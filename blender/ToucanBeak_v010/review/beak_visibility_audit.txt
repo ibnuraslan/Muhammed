@@ -1,0 +1,7 @@
+RUN 1 ['Toucan_beak_lower', 'Toucan_beak_upper']
+RUN 128 ['Beak_shard_0', 'Beak_shard_1', 'Beak_shard_2', 'Beak_shard_3', 'Beak_shard_4', 'Beak_shard_5', 'Beak_shard_6', 'Beak_shard_7', 'Beak_shard_8', 'Beak_tip_broken', 'Toucan_beak_lower', 'Toucan_beak_upper_broken']
+RUN 300 ['Toucan_beak_lower', 'Toucan_beak_upper_broken']
+RUN 504 ['Toucan_beak_lower', 'Toucan_beak_upper_broken', 'V_Demo_beak_heavy', 'V_Demo_beak_lower', 'V_PrintBeak', 'V_Ref_low', 'V_Ref_up', 'V_Scan_low', 'V_Scan_low_wire', 'V_Scan_up', 'V_Scan_up_wire']
+RUN 806 ['Toucan_beak_lower', 'Toucan_beak_upper_broken', 'V_Demo_beak_heavy', 'V_Demo_beak_lower', 'V_NewHalf', 'V_NewHalf_wire', 'V_PrintBeak', 'V_Ref_low', 'V_Ref_up', 'V_Scan_low', 'V_Scan_low_wire', 'V_Scan_up', 'V_Scan_up_wire']
+RUN 1250 ['Prosthetic_beak', 'Toucan_beak_lower', 'Toucan_beak_upper_broken', 'V_Demo_beak_heavy', 'V_Demo_beak_lower', 'V_NewHalf', 'V_NewHalf_wire', 'V_PrintBeak', 'V_Ref_low', 'V_Ref_up', 'V_Scan_low', 'V_Scan_low_wire', 'V_Scan_up', 'V_Scan_up_wire']
+RUN 1640 ['Prosthetic_beak', 'Toucan_beak_lower', 'Toucan_beak_upper_broken', 'V_NewHalf', 'V_NewHalf_wire']

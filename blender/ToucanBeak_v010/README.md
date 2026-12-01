@@ -26,6 +26,10 @@ head moves); no holds over ~1 s; no black end frames; the fitted beak shown clea
   (hands into the lower beak, covering the new beak, or the beak floating off the hand). Re-staged per R10: a positioning rig aligns and
   presses the beak on and drives the pin; the vet's gloved hands work the rig's knobs. Contact audit: every hand and prop ≥ 7 cm from the bird.
 
+## Client fix: one beak at every moment
+- The extra beak at the start and end was a leftover v009 broken-tip mesh (`Beak_tip_piece`) that came in with the asset library and was never hidden. It is now hidden all film.
+- Each beak object shows only in its beat: the broken tip and shards only while they fly (f128–299), the explainer models only in the explainer room (f504–1639), the new beak from f1250. A per-frame visibility audit (every frame 1–1932) confirms the toucan has exactly one upper beak at every moment. The strike stick is hidden after f236.
+
 ## Known residual points (my watch of the final preview)
 - f511–546: the vet's grip on the scanner reads weakly (the handle is mostly hidden behind the scanner head from this angle).
 - f1–96 and f1751–1796: the end of the overhead branch that the fig's twig hangs from shows at the top of the frame (pale bark); it is scenery, not the strike stick.
@@ -37,5 +41,5 @@ On the exact file `ToucanBeak_v010_60fps.blend` (74 MB), opened with `blender --
 - No linked libraries, no unpacked images, no drivers, no texts/Python; one packed VO sound strip `VO` at frame 1.
 - Camera `CAM_Film`, 1080×1920 at 100 %, 60 fps, frames 1–1932, PNG to `//render/ToucanBeak_v010_####.png`, AgX Punchy, 18 adaptive samples + OIDN.
 - No errors; the only console line is a Blender deprecation notice from the check script itself.
-- Full-resolution test frames on a 4-core CPU, no GPU: **f300 98.2 s, f1250 46.2 s, f1900 91.1 s** (limit 120 s). None black, empty or pink.
-- After the check, one patch on this file: the strike stick's `hide_render` is keyed off from f236 (it had left the shot); frames 1641–1932 of the preview were re-rendered from the patched file.
+- Full-resolution test frames on a 4-core CPU, no GPU, re-measured on this final file: **f300 102.8 s, f1250 47.0 s, f1900 97.9 s** (limit 120 s). None black, empty or pink.
+- `review/preview.mp4` and `review/pages/` were rendered from this exact final file.
