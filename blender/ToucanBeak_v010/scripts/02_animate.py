@@ -463,94 +463,96 @@ def twz_at(points):
     xl = TW_UP if TIP_X < 0 else -TW_UP
     R = Vector((1, 0, 0)).rotation_difference(xl).to_matrix().to_4x4()
     M = R.copy(); M.translation = Vector(points) - (R.to_3x3() @ Vector((TIP_X, 0, 0))); return M
-def wrist_w(sd): upd(); return VET.matrix_world @ VET.pose.bones["wrist." + sd].matrix
-def tip_w(sd, k): upd(); return VET.matrix_world @ VET.pose.bones["finger%d-3.%s" % (k, sd)].tail
+# ---- the positioning rig (re-staged: eight hand-carried fits failed): a stand behind the bird with a sliding arm whose
+#      soft clip holds the new beak by its top; it slides the beak along the beak axis onto the stump. A pin driver on
+#      the same stand lowers the pin. The vet's hands rest on the two knobs (simple, reachable, far from the bird).
 TWZ_TRAY = Matrix.Translation(Vector((CX - 0.36, 0.06, TT + 0.006))) @ Euler((0, 0, math.radians(80))).to_matrix().to_4x4()
-key_basis(TWZ, 1, TWZ_TRAY); key_basis(TWZ, 1200, TWZ_TRAY)
-# 1) the new beak at the fit; the tweezers' points on its top, over the distal half
+key_basis(TWZ, 1, TWZ_TRAY)
+M_RIG = bpy.data.materials.get("M_SteelTable"); M_KNOB = bpy.data.materials.get("M_ScannerOrange"); M_PADM = bpy.data.materials.get("M_ScannerDark")
+def bx(name, size, loc, m):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o = bpy.context.active_object; o.name = name; o.scale = size
+    bpy.ops.object.transform_apply(scale=True); o.data.materials.append(m)
+    bv = o.modifiers.new("bev", 'BEVEL'); bv.width = min(size) * 0.2; bv.segments = 2
+    for c_ in list(o.users_collection): c_.objects.unlink(o)
+    bpy.data.collections["CLINIC"].objects.link(o); return o
+def cy(name, r, h, loc, m, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=loc, rotation=rot, vertices=24); o = bpy.context.active_object
+    o.name = name; o.data.materials.append(m); bpy.ops.object.shade_smooth()
+    for c_ in list(o.users_collection): c_.objects.unlink(o)
+    bpy.data.collections["CLINIC"].objects.link(o); return o
 fs(FIT1); PROS.matrix_world = pros_M(0.0); upd()
 tipw = FIT_W @ (Vector(UP_TIP) - FIT)
 g0 = FIT_W.translation.lerp(tipw, 0.55)
 pw = [PROS.matrix_world @ v.co for v in PROS.data.vertices]
 st = [p for p in pw if abs((p - g0).dot(AXW)) < 0.004]
-G = max(st, key=lambda p: p.z) if st else g0
-# 2) a natural palm-down hand 11 cm above it, fingers forward; pinch pose; read where the hand really is
-place_hand(VET, "R", FIT1, G + Vector((0, 0.03, 0.11)), Vector((0, 0, -1)), Vector((0, -1, 0)), skin=0.0)
-apply_pose(VET, "R", "pinch", FIT1)
-fs(FIT1); IKF = ik_world("R")
-PINCH = (tip_w("R", 1) + tip_w("R", 2)) / 2
-log("tweezer hand: pinch point", PINCH, "above the beak top by (cm)", round((PINCH - G).z * 100, 1))
-# 3) the tweezers run from that pinch point down to G (points on the beak)
-TW_UP = (PINCH - G).normalized()
-def twz_at(points, up=None):
-    up = up or TW_UP
-    xl = up if TIP_X < 0 else -up
-    R = Vector((1, 0, 0)).rotation_difference(xl).to_matrix().to_4x4()
-    M = R.copy(); M.translation = Vector(points) - (R.to_3x3() @ Vector((TIP_X, 0, 0))); return M
-TF = twz_at(G)
-# 4) hand, tweezers and beak all slide together along the beak axis (exact, no IK guessing of orientations)
-def slide(d): return Matrix.Translation(AXW * d)
-key_basis(PROS, 1, pros_M(0.16)); vis(PROS, 1, False); vis(PROS, 1250, True)
-for f in list(range(1250, FIT1 + 1, 3)) + [FIT1]:
-    d = ppath(f)
-    fs(f); set_ik("R", f, slide(d) @ IKF)
-    key_basis(TWZ, f, slide(d) @ TF); key_basis(PROS, f, pros_M(d))
-# let go: tweezers and hand lift straight up together, then down to his side
-LIFT = Matrix.Translation(Vector((0, 0.03, 0.09)))
-for f, M in ((1556, Matrix.Identity(4)), (1574, LIFT), (1600, Matrix.Translation(Vector((-0.12, 0.10, -0.12))))):
-    fs(f); set_ik("R", f, M @ IKF); key_basis(TWZ, f, M @ TF)
-set_ik("R", END, Matrix.Translation(Vector((-0.12, 0.10, -0.12))) @ IKF); key_basis(TWZ, END, Matrix.Translation(Vector((-0.12, 0.10, -0.12))) @ TF)
-owner_switch(PROS, FIT1 + 1, RIG, "head", log=log)
-key_pole("R", 1250, Vector((CX - 0.60, 0.85, 0.85)))
-# check: the hand really carries the tweezers (pinch point vs tweezers hinge end) on every carried frame
-errs = []
-for f in range(1250, 1601, 10):
-    fs(f); hp = (tip_w("R", 1) + tip_w("R", 2)) / 2
-    errs.append(((hp - (TWZ.matrix_world @ Vector((-TIP_X * 0.15, 0, 0)))).length, f))
-log("tweezer hand-to-tweezers worst (mm)", round(max(errs)[0] * 1000, 1), "at", max(errs)[1])
-# the scanner went down on the tray while the camera was in the explainer room
-owner_switch(SCN, 760, None, None, log=log)
-key_world_while_owned(SCN, 760, SCN_REST)
-SYR.rotation_mode = 'QUATERNION'
-key_basis(SYR, 1, Matrix.Translation(Vector((CX + 0.44, 0.12, TT + 0.012 + 0.007))) @ Euler((0, math.radians(90), math.radians(-10))).to_matrix().to_4x4())
-
-# ---- the pin, LEFT hand (finger and thumb), from above: same method (natural hand pose at the insert, then slide)
+G = max(st, key=lambda p: p.z) if st else g0                    # the clip's contact point at the fit
+BASE = Vector((G.x + 0.02, 0.20, TT + 0.012))
+RB = bx("RIG_Base", (0.16, 0.10, 0.03), BASE + Vector((0, 0, 0.015)), M_RIG)
+RC = cy("RIG_Collar", 0.016, 0.06, BASE + Vector((0, 0, 0.06)), M_RIG)
+POST_TOP = Vector((G.x, 0.20, G.z + 0.035))
+POST_H = POST_TOP.z - BASE.z
+CAR = bpy.data.objects.new("RIG_Carriage", None); bpy.data.collections["CLINIC"].objects.link(CAR)
+CAR.location = (0, 0, 0)
+RP = cy("RIG_Post", 0.009, POST_H + 0.08, Vector((G.x, 0.20, BASE.z + (POST_H + 0.08) / 2 - 0.06)), M_RIG)
+ARM_L = 0.20 - G.y
+RA = cy("RIG_Arm", 0.007, ARM_L, Vector((G.x, (0.20 + G.y) / 2, POST_TOP.z)), M_RIG, rot=(math.radians(90), 0, 0))
+RD = cy("RIG_ClipStem", 0.005, 0.030, Vector((G.x, G.y, G.z + 0.020)), M_RIG)
+RPAD = cy("RIG_ClipPad", 0.008, 0.006, Vector((G.x, G.y, G.z + 0.003)), M_PADM)
+for o in (RP, RA, RD, RPAD):
+    o.parent = CAR
+KB1 = cy("RIG_Knob1", 0.018, 0.022, BASE + Vector((0.05, 0.02, 0.041)), M_KNOB)
+KB2 = cy("RIG_Knob2", 0.018, 0.022, BASE + Vector((-0.05, 0.02, 0.041)), M_KNOB)
+# pin driver: a second arm on its own post (behind the seam) with a vertical plunger above the pin site
 PIN_TOP_RIG = Vector(sc["GLUE_C"]) + AX * 0.010
 HXp = head_xf()
 upw = [HXp @ p for p in UP_PTS if abs((p - PIN_TOP_RIG).dot(AX)) < 0.002]
 PIN_SURF = max(upw, key=lambda p: p.z) if upw else HXp @ (PIN_TOP_RIG + Vector((0, 0, 0.012)))
 pvz = [v.co.z for v in PIN.data.vertices]; PIN_LEN = max(pvz) - min(pvz)
-PIN_TRAY = Matrix.Translation(Vector((CX + 0.40, 0.02, TT + 0.012 + 0.001))) @ Euler((0, math.radians(90), 0)).to_matrix().to_4x4()
-key_basis(PIN, 1, PIN_TRAY); key_basis(PIN, 1300, PIN_TRAY)
-FI_ = 1618
-fs(FI_)
-place_hand(VET, "L", FI_, PIN_SURF + Vector((0.0, 0.02, 0.06)), Vector((0, 0, -1)), Vector((0, -1, 0)), skin=0.0)
-apply_pose(VET, "L", "pinch", FI_)
-fs(FI_); IKL = ik_world("L")
-LP = (tip_w("L", 1) + tip_w("L", 2)) / 2
-PIN_DIR = (PIN_SURF - LP).normalized()                       # the pin points from the fingertips down to the beak
-def pin_from(head):
-    R = Vector((0, 0, -1)).rotation_difference(PIN_DIR).to_matrix().to_4x4()
-    M = R.copy(); M.translation = Vector(head) + PIN_DIR * (PIN_LEN / 2); return M
-insert_depth = 0.010
-gap = (PIN_SURF - LP).length                                  # fingertips -> surface
-head0 = LP                                                     # pin head held between the fingertips
-# at FI_ the pin tip is insert_depth into the beak: the fingertips sit (PIN_LEN - insert_depth) above the surface
-off_fit = PIN_DIR * (gap - (PIN_LEN - insert_depth))
-log("pin: fingertips above the surface at the insert (mm)", round((PIN_LEN - insert_depth) * 1000, 1), "gap", round(gap * 1000, 1))
-def pin_pose(extra):          # hand translation `extra` relative to the solved pose (plus the fit offset)
-    T = Matrix.Translation(off_fit + extra); return T @ IKL, T @ pin_from(head0)
-for f, ex in ((1330, Vector((0.10, 0.18, -0.14))), (1560, Vector((0.10, 0.18, -0.14))), (1588, -PIN_DIR * 0.035),
-              (1598, -PIN_DIR * 0.012), (FI_, Vector())):
-    hk, pk = pin_pose(ex); fs(f); set_ik("L", f, hk); key_basis(PIN, f, pk)
-for f in range(1562, FI_, 4):
-    u = smoothstep((f - 1560) / (FI_ - 1560))
-    ex = Vector((0.10, 0.18, -0.14)).lerp(Vector(), min(1.0, u * 1.25))
-    hk, pk = pin_pose(ex); fs(f); set_ik("L", f, hk); key_basis(PIN, f, pk)
-owner_switch(PIN, FI_ + 1, RIG, "head", log=log)
-hk, _ = pin_pose(Vector((0.04, 0.12, 0.08)))
-set_ik("L", 1636, hk); apply_pose(VET, "L", "relaxed", 1636, amount=0.7); set_ik("L", END, hk)
-key_pole("L", 1300, Vector((CX + 0.60, 0.80, 0.85)))
+PD = bpy.data.objects.new("RIG_PinDriver", None); bpy.data.collections["CLINIC"].objects.link(PD)
+P2 = cy("RIG_Post2", 0.008, PIN_SURF.z + 0.075 - BASE.z, Vector((BASE.x - 0.05, 0.20, (PIN_SURF.z + 0.075 + BASE.z) / 2)), M_RIG)
+A2 = cy("RIG_Arm2", 0.006, 0.20 - PIN_SURF.y, Vector((BASE.x - 0.05, (0.20 + PIN_SURF.y) / 2, PIN_SURF.z + 0.075)), M_RIG, rot=(math.radians(90), 0, 0))
+A2b = cy("RIG_Arm2b", 0.006, abs(BASE.x - 0.05 - PIN_SURF.x) + 0.006, Vector(((BASE.x - 0.05 + PIN_SURF.x) / 2, PIN_SURF.y, PIN_SURF.z + 0.075)), M_RIG, rot=(0, math.radians(90), 0))
+PL = cy("RIG_Plunger", 0.004, 0.05, Vector((PIN_SURF.x, PIN_SURF.y, PIN_SURF.z + 0.022 + PIN_LEN + 0.025)), M_RIG)
+PL.parent = PD
+# keys: the carriage (arm + clip) slides with the new beak; the plunger and pin go down together
+def slide(d): return Matrix.Translation(AXW * d)
+key_basis(PROS, 1, pros_M(0.16)); vis(PROS, 1, False); vis(PROS, 1250, True)
+for o in [RB, RC, RP, RA, RD, RPAD, KB1, KB2, P2, A2, A2b, PL]:
+    vis(o, 1, False); vis(o, 1250, True)
+CAR.rotation_mode = 'QUATERNION'
+for f in list(range(1250, FIT1 + 1, 3)) + [FIT1]:
+    d = ppath(f)
+    key_basis(CAR, f, slide(d)); key_basis(PROS, f, pros_M(d))
+owner_switch(PROS, FIT1 + 1, RIG, "head", log=log)
+# the clip lets go: the carriage rises 2 cm after the fit
+key_basis(CAR, 1556, slide(0.0)); key_basis(CAR, 1572, Matrix.Translation(Vector((0, 0, 0.02))))
+PIN_DIR = Vector((0, 0, -1))
+def pin_at(tip_depth):        # pin tip at the surface + depth along PIN_DIR
+    tip = PIN_SURF + PIN_DIR * tip_depth
+    M = Matrix.Translation(tip - PIN_DIR * (PIN_LEN / 2)); return M
+PD.rotation_mode = 'QUATERNION'; PIN.rotation_mode = 'QUATERNION'
+key_basis(PIN, 1, pin_at(-0.022)); vis(PIN, 1, False); vis(PIN, 1250, True)
+for f, dep in ((1250, -0.022), (1585, -0.022), (1600, -0.002), (1618, 0.010)):
+    key_basis(PIN, f, pin_at(dep)); key_basis(PD, f, Matrix.Translation(PIN_DIR * (dep + 0.022)))
+key_basis(PD, 1634, Matrix.Translation(Vector((0, 0, 0.0))))
+owner_switch(PIN, 1619, RIG, "head", log=log)
+# hands on the knobs (palm down), turning gently
+def on_knob(sd, f, knob, twist=0.0):
+    top = knob.location + Vector((0, 0, 0.011))
+    fd = Vector((math.sin(math.radians(twist)), -1.0, 0.0))
+    place_hand(VET, sd, f, top, Vector((0, 0, -1)), fd, skin=0.012)
+    apply_pose(VET, sd, "cup_hold", f, amount=0.6)
+for f, tw in ((1250, 0), (1390, 4), (1440, -4), (1490, 4), (1545, 0), (1600, 0)):
+    on_knob("L", f, KB1, tw)
+for f, tw in ((1250, 0), (1560, 0), (1590, -6), (1618, 4), (1640, 0)):
+    on_knob("R", f, KB2, tw)
+key_pole("L", 1250, Vector((CX + 0.55, 0.85, 0.80))); key_pole("R", 1250, Vector((CX - 0.55, 0.85, 0.80)))
+fs(1500); hk = ik_world("L").translation; log("hand on knob L (world)", hk, "knob", KB1.location)
+# the scanner went down on the tray while the camera was in the explainer room
+owner_switch(SCN, 760, None, None, log=log)
+key_world_while_owned(SCN, 760, SCN_REST)
+SYR.rotation_mode = 'QUATERNION'
+key_basis(SYR, 1, Matrix.Translation(Vector((CX + 0.44, 0.12, TT + 0.012 + 0.007))) @ Euler((0, math.radians(90), math.radians(-10))).to_matrix().to_4x4())
 # ---- vet head/face: looks at the bird's stump/beak while working; blinks; a small smile when it's done
 for f, yaw, pitch in ((1, 8, 24), (SW1, 8, 26), (560, 4, 28), (620, 12, 18), (700, 6, 22), (1380, 6, 26),
                       (1470, 4, 30), (1530, 6, 30), (1600, 0, 30), (1630, 4, 20), (END, 4, 16)):
