@@ -227,6 +227,7 @@ A_ = ang_full
 for f, a in ((1, A_), (50, A_), (78, A_ * 0.62), (104, A_ * 0.28), (120, A_ * 0.07), (FI, 0), (FI + 6, 4), (FI + 24, 12), (170, A_ * 0.45), (205, A_), (END, A_)):
     key_stick(f, a)
 set_interp(SPIV, 'BEZIER')
+vis(STK, 1, True); vis(STK, 236, False)        # the stick is out of the story (and out of every later frame) after it leaves the shot
 STK.hide_render = False
 # beak swap at the impact frame (the break): intact -> stump; the broken tip and shards fly
 for o, show in ((UP, (1, 0)), (BRK, (0, 1))):
