@@ -296,11 +296,11 @@ FPIV = bpy.data.objects.new("Fig_pivot", None); C_J.objects.link(FPIV); FPIV.loc
 TW.data.transform(Matrix.Translation(-tcen))
 TW.matrix_world = Matrix.Translation(FIG_HANG)
 TW.scale = (1, 1, 0.44 / (tz1 - tz0))
-TW.parent = FPIV; TW.matrix_parent_inverse = FPIV.matrix_world.inverted()
+TW.parent = FPIV; TW.matrix_parent_inverse = Matrix.Translation(-FIG_HANG)
 fv = [FIG.matrix_world @ v.co for v in FIG.data.vertices]
 fz1 = max(p.z for p in fv); ftop = [p for p in fv if p.z > fz1 - 0.004]; ftc = sum(ftop, Vector()) / len(ftop)
 FIG.data.transform(Matrix.Translation(-ftc)); FIG.matrix_world = Matrix.Translation(FIG_HANG + Vector((0, 0, -0.44 + 0.004)))
-FIG.parent = FPIV; FIG.matrix_parent_inverse = FPIV.matrix_world.inverted()
+FIG.parent = FPIV; FIG.matrix_parent_inverse = Matrix.Translation(-FIG_HANG)
 print("FIG centre z", FIG_HANG.z - 0.44 - 0.022)
 # the strike stick on a pivot high above (outside frame); it swings down in the plane x = bird x
 STK = O["Strike_stick"]
@@ -420,9 +420,10 @@ SYR = O["Glue_syringe"]; to_col(SYR, C_P)
 TWZ = O["Tweezers"]; to_col(TWZ, C_P)
 PIN = O["Pin"]; to_col(PIN, C_P)
 for o in (SYR, TWZ, PIN):
-    v_ = [o.matrix_world @ v.co for v in o.data.vertices]
-    c_ = sum(v_, Vector()) / len(v_); o.data.transform(o.matrix_world.inverted() @ Matrix.Translation(-c_) @ o.matrix_world)
-    o.data.transform(Matrix.Translation(Vector()))
+    o.parent = None
+    o.data.transform(o.matrix_world); o.matrix_world = Matrix.Identity(4)
+    c_ = sum((v.co for v in o.data.vertices), Vector()) / len(o.data.vertices)
+    o.data.transform(Matrix.Translation(-c_)); o.location = c_
     print("PROP", o.name, o.dimensions, "centre", c_)
 # the logo sign on the back wall, left of the vet (DA KRAS FILMS, readable in the clinic wide)
 logo = bpy.data.images.load(os.path.join(PKG, "..", "assets", "brand", "DaKrasFilms_logo_dark.png")); logo.name = "DaKrasFilms_logo_dark"
@@ -695,6 +696,7 @@ sc["SCR"] = [SCR["x0"], SCR["x1"], SCR["z0"], SCR["z1"], WY]; sc["FIG_HANG"] = l
 for o in O:
     if o.type == 'MESH':
         for p in o.data.polygons: pass
-for m_ in bpy.data.materials: m_.use_fake_user = False
+for m_ in bpy.data.materials:
+    if m_.name not in ("M_Glue",): m_.use_fake_user = False
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("BUILD_DONE", OUT)
