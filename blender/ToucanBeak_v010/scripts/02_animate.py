@@ -487,7 +487,7 @@ pw = [PROS.matrix_world @ v.co for v in PROS.data.vertices]
 st = [p for p in pw if abs((p - g0).dot(AXW)) < 0.004]
 G = max(st, key=lambda p: p.z) if st else g0                    # the clip's contact point at the fit
 BASE = Vector((G.x + 0.02, 0.20, TT + 0.012))
-RB = bx("RIG_Base", (0.16, 0.10, 0.03), BASE + Vector((0, 0, 0.015)), M_RIG)
+RB = bx("RIG_Base", (0.16, 0.20, 0.03), BASE + Vector((0, 0.05, 0.015)), M_RIG)
 RC = cy("RIG_Collar", 0.016, 0.06, BASE + Vector((0, 0, 0.06)), M_RIG)
 POST_TOP = Vector((G.x, 0.20, G.z + 0.035))
 POST_H = POST_TOP.z - BASE.z
@@ -500,8 +500,8 @@ RD = cy("RIG_ClipStem", 0.005, 0.030, Vector((G.x, G.y, G.z + 0.020)), M_RIG)
 RPAD = cy("RIG_ClipPad", 0.008, 0.006, Vector((G.x, G.y, G.z + 0.003)), M_PADM)
 for o in (RP, RA, RD, RPAD):
     o.parent = CAR
-KB1 = cy("RIG_Knob1", 0.018, 0.022, BASE + Vector((0.05, 0.02, 0.041)), M_KNOB)
-KB2 = cy("RIG_Knob2", 0.018, 0.022, BASE + Vector((-0.05, 0.02, 0.041)), M_KNOB)
+KB1 = cy("RIG_Knob1", 0.018, 0.022, BASE + Vector((0.05, 0.09, 0.041)), M_KNOB)
+KB2 = cy("RIG_Knob2", 0.018, 0.022, BASE + Vector((-0.05, 0.09, 0.041)), M_KNOB)
 # pin driver: a second arm on its own post (behind the seam) with a vertical plunger above the pin site
 PIN_TOP_RIG = Vector(sc["GLUE_C"]) + AX * 0.010
 HXp = head_xf()
@@ -547,7 +547,7 @@ for f, tw in ((1250, 0), (1390, 4), (1440, -4), (1490, 4), (1545, 0), (1600, 0))
 for f, tw in ((1250, 0), (1560, 0), (1590, -6), (1618, 4), (1640, 0)):
     on_knob("R", f, KB2, tw)
 key_pole("L", 1250, Vector((CX + 0.55, 0.85, 0.80))); key_pole("R", 1250, Vector((CX - 0.55, 0.85, 0.80)))
-fs(1500); hk = ik_world("L").translation; log("hand on knob L (world)", hk, "knob", KB1.location)
+fs(1500); upd(); log("palm-to-knob L (mm)", round((((VET.matrix_world @ VET.pose.bones["wrist.L"].matrix).translation.lerp(VET.matrix_world @ VET.pose.bones["finger3-1.L"].head, 0.6)) - KB1.location).length * 1000, 1))
 # the scanner went down on the tray while the camera was in the explainer room
 owner_switch(SCN, 760, None, None, log=log)
 key_world_while_owned(SCN, 760, SCN_REST)
