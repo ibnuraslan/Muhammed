@@ -7,11 +7,11 @@ goat keyed
 owner hands keyed
 owner Stick 2 Owner wrist.R jump_mm 0.0
 owner Stick 792 None None jump_mm 0.0
-stick tip f62 (0.21, 2.78, 0.23)
-stick tip f114 (0.25, 2.78, 0.28)
-stick tip f318 (0.24, 2.78, 0.29)
-stick tip f388 (0.25, 2.79, 0.29)
-stick tip f444 (0.25, 2.79, 0.29)
+stick tip f62 (0.6, 2.63, -0.04)
+stick tip f114 (0.6, 2.63, -0.03)
+stick tip f318 (0.59, 2.63, -0.03)
+stick tip f388 (0.6, 2.64, -0.03)
+stick tip f444 (0.6, 2.64, -0.02)
 rescuer hands keyed
 rope keyed
 dust events 21

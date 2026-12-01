@@ -154,12 +154,12 @@ def ok(f, pos, yaw, drop=0.0, fr=0.0, sf=0.0, tw=0.0, sd=0.0, hy=0.0, hp=0.0):
 ok(1, OA, YA, 0.01, 2, 6, 0, 0, 0, 14)
 ok(20, OA, YA, 0.02, 0, 2, 12, 0, 0, 10)
 ok(44, OA, YA + 4, 0.00, -4, -8, 26, 2, 4, -4)       # stick overhead, leaning back, twisted to his right
-ok(58, OA, YA, 0.08, 8, 22, -6, 0, 0, 18)            # the strike: forward, down
-ok(66, OA, YA, 0.09, 8, 24, -10, 0, 0, 20)
+ok(58, OA, YA, 0.15, 10, 34, -6, 0, 0, 14)            # the strike: forward, down
+ok(66, OA, YA, 0.16, 10, 36, -10, 0, 0, 14)
 ok(84, OA, YA, 0.03, 2, 8, 6, 0, 0, 12)
 ok(100, OA, YA + 3, 0.00, -4, -8, 24, 2, 4, -4)
-ok(112, OA, YA, 0.05, 6, 16, -6, 0, 0, 18)
-ok(120, OA, YA, 0.06, 6, 20, -10, 0, 0, 20)
+ok(112, OA, YA, 0.15, 10, 34, -6, 0, 0, 14)
+ok(120, OA, YA, 0.16, 10, 36, -10, 0, 0, 14)
 # B: points the stick at the yard ("guard his property"), then threatens again; the goat stands rigid
 ok(140, OA, YA, 0.02, 2, 6, 0, 0, 0, 12)
 ok(175, OA, YA - 10, 0.01, 0, 2, -14, 0, -26, 2)     # turns his chest to the shed/truck and points
@@ -167,15 +167,15 @@ ok(215, OA, YA - 12, 0.01, 0, 2, -16, 0, 10, 8)
 ok(245, OA, YA, 0.02, 2, 6, 0, 0, 0, 12)
 ok(275, OA, YA + 3, 0.00, -4, -8, 24, 2, 4, -4)      # raises it again
 ok(300, OA, YA + 3, 0.00, -4, -8, 26, 2, 4, -6)
-ok(318, OA, YA, 0.05, 6, 16, -6, 0, 0, 18)           # strike 3 (f318) into the dirt
+ok(318, OA, YA, 0.15, 10, 34, -6, 0, 0, 14)           # strike 3 (f318) into the dirt
 ok(330, OA, YA, 0.05, 6, 18, -8, 0, 0, 18)
 # C: time passes (the sun sweeps): two more threats
 ok(352, OA, YA, 0.02, 2, 8, 6, 0, 0, 12)
 ok(372, OA, YA + 3, 0.00, -4, -8, 24, 2, 4, -4)
-ok(388, OA, YA, 0.05, 6, 16, -6, 0, 0, 18)           # strike 4 (f388)
+ok(388, OA, YA, 0.15, 10, 34, -6, 0, 0, 14)           # strike 4 (f388)
 ok(405, OA, YA, 0.04, 4, 12, 0, 0, 0, 16)
 ok(428, OA, YA + 3, 0.00, -4, -8, 24, 2, 4, -4)
-ok(444, OA, YA, 0.05, 6, 16, -6, 0, 0, 18)           # strike 5 (f444)
+ok(444, OA, YA, 0.15, 10, 34, -6, 0, 0, 14)           # strike 5 (f444)
 ok(462, OA, YA, 0.03, 2, 8, 0, 0, 0, 12)
 # D: he walks away a few steps east (back to the goat), turns, raises the stick and walks back toward it
 O_D1 = V((2.55, 2.95))
@@ -612,7 +612,7 @@ def owner_right(f):
     LOW = (sh + Rt * 0.20 + F * 0.22 - U * 0.48, -U * 1.0 + F * 0.40 + Rt * 0.40)   # wrist, stick axis
     HIGH = (sh + Rt * 0.24 + F * 0.02 + U * 0.40, (-F * 0.8 + Rt * 0.7 + U * 0.2))
     gp = V((x, y, 0.0)) if (f < 902 or f > 1078) else V((0, 0, 0))
-    STR = (sh + Rt * 0.30 + F * 0.45 - U * 0.14, -U * 1.0 + F * 0.10 + Rt * 0.25)   # forearm level forward, stick hanging down to the dirt
+    STR = (sh + Rt * 0.30 + F * 0.45 - U * 0.43, -U * 1.0 + F * 0.10 + Rt * 0.25)   # the tip reaches the dirt (real contact)   # forearm level forward, stick hanging down to the dirt
     if ph <= 1.0:
         Wp = LOW[0].lerp(HIGH[0], ss(ph)); ax = LOW[1].normalized().lerp(HIGH[1].normalized(), ss(ph))
     else:

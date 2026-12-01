@@ -43,8 +43,13 @@ issues = []
 prev_g = None
 def flag(kind, f, msg):
     issues.append({"kind": kind, "frame": f, "msg": msg}); print("FLAG", kind, f, msg)
+STORY = {"goat": ("Goat_body",), "stick": ("Stick",), "rope": ("Rope",), "owner": ("Owner.body",), "rescuer": ("Rescuer.body",)}
 for f in range(1, sc.frame_end + 1, STEP):
     sc.frame_set(f)
+    # VIS: exactly one instance of each story object (no duplicates left on screen)
+    for k, names in STORY.items():
+        n = sum(1 for o in O if o.type in ('MESH', 'CURVE') and not o.hide_render and (o.name.split(".")[0] + ("." + o.name.split(".")[1] if "." in o.name and o.name.split(".")[1] in ("body",) else "")) in names)
+        if n > 1: flag("VIS", f, "%d visible copies of the %s" % (n, k))
     gb, gv, gf = bvh(GB)
     # FRAME: a readable subject (a head) in every frame; POP: the goat may only jump where it is out of view
     heads = [("owner", (bone_w(OW, "eye.L") + bone_w(OW, "eye.R")) / 2, True), ("goat", bone_w(GR, "head"), True),
