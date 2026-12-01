@@ -1,6 +1,6 @@
 # EscapeArtist_v011: the from-scratch rebuild (batch 1, film 34)
 
-**Status: ON HOLD.** Pushed after my fix rounds, as the brief asks. My own watch of the final preview passes most beats, but a fresh reviewer graded the final preview **FAIL**. Its points and my assessment are listed below. Watch `review/preview.mp4` (every 5th frame, with the VO) before this goes to the client. The director decides whether to spend one of the client's approved fix rounds on the open items.
+**Status: client fix round 1 done (relayed by the director), ready for the director's watch.** This round covered the client-approved items 1–4 plus an aged face (see "Fix round 1" below). `review/preview.mp4` is the preview of exactly this build: every 5th frame with the VO, watched start to finish, with the re-aimed tally-wall range spliced in from the same build.
 
 One prisoner, one guard, the prisoner as a boy, one continuous camera, built to the client's VO (the v010 recording, frames **1–2815** at 60 fps, 46.9 s). The render sheet is `SETTINGS.md`. Attribution, with ready-to-paste CC-BY lines, is in `CREDITS.md`. The beat frames are in `beats.json`. The scripts are in `scripts/`:
 - `00_textures`: the orange tee
@@ -17,7 +17,7 @@ One prisoner, one guard, the prisoner as a boy, one continuous camera, built to 
 5. **15–19 s.** Police lights flash red and blue through the window onto his worried face. The camera pushes into the window lights.
 6. **19–20.7 s, "four years".** Back in cell A at the bars. The camera rises to the back window and the searchlight glare.
 7. **20.7–24.4 s, the yard at night.** The camera comes out of the searchlight, past the blanket thrown over the razor wire and over the fence, to him outside. He rises from a crouch and runs.
-8. **24.4–31 s, solitary.** The searchlight finds him. The camera comes out of the light of the door slot. He stands at the barred window, grips one bar, takes his makeshift saw from the sill and saws the other bar; filings drop.
+8. **24.4–31 s, solitary.** The searchlight finds him. Seen from outside his barred window, he looks out, grips one bar, takes his makeshift saw from the sill and saws the other bar, his face above it; filings drop.
 9. **31–36 s, the corridor.** He holds a toothpaste tube bent into an L, points it at the guards (the camera) and runs out through the bright doorway.
 10. **36–42.8 s, the decades.** The tally-mark wall, then him on the bunk. The window light cycles day and night, and his hair greys (the same hair texture, desaturated).
 11. **42.8–45 s.** The camera flies out through the window, over the yard and the fence, to candles and blank placards tied to the fence outside.
@@ -29,22 +29,31 @@ One prisoner, one guard, the prisoner as a boy, one continuous camera, built to 
 - One camera with no cuts. Scene changes happen inside real lights (a lamp, a police light, a searchlight, the door slot, the doorway, the window), with short flashes.
 - AgX Punchy, with saturated sets: teal cell, purple corridor, rust solitary, mustard workshop, night-blue yard.
 
-## Open items (from the fresh reviewer's FAIL and my full-resolution test frames)
-- **No face for long stretches**, the most important:
-  - the sawing is filmed over his shoulder (about 27.3–31 s);
-  - the fly-out to the protest (about 42.8–45.5 s);
-  - the key macro (about 0.7–3 s);
-  - the tally wall (about 36.4–38.2 s).
-- **Near-static holds**: the police-light stare (about 15.7–17.9 s) and the seated decades (about 38.2–40.9 s). Only the light and slow camera pushes move.
-- **Props at preview size**:
-  - the saw and the bent toothpaste tube read weakly at 270 px;
-  - in full-resolution frame 300 the file sits just above the blank's edge;
-  - in frame 2780 the old man's right hand is open beside the bar.
-- **Ageing**: the hair greys, but the face stays young.
-- The reviewer also listed some items I believe are misreads at tile size: the key is in the lock during the unlock, and the logo reads for about 1.6–2 s.
+## Fix round 1 (client-approved, relayed by the director)
+1. **Faces in frame:**
+   - **Solitary (sawing):** now filmed from outside the barred window, with his face between the bars above the saw (about 25–31 s).
+   - **Key macro:** shortened to about 1 s, with the glow tracing inside it, then back to his face (the glow keeps running).
+   - **Tally-wall shot:** looks along the wall to him on the bunk.
+   - **Fly-out to the protest:** shorter (about 1.9 s).
+   - **Opening:** his head now turns TO the keys. The head-aim helper's mirrored yaw on this rig was fixed, so his face reads in the glance.
+2. **Motion on the holds:**
+   - In the police-light beat, the boy looks back into the room, steps back, then looks up at the window again.
+   - In the decades, he rocks on the bunk and his gaze shifts between the window and the floor.
+3. **Contacts:**
+   - The old man's right hand grips its bar like the left.
+   - The file blade is bigger and its face is turned to the camera.
+4. **Props:** the saw is 1.5× and the toothpaste tube 1.45×, re-calibrated to the grips.
+5. **Aged face:** from f2240 to f2520, the MPFB old-skin texture (wrinkles and spots) blends into his skin, a jowl and under-eye sag shape key comes in, and his eyebrows grey with his hair.
+
+## Known limits after this round
+- **The file** at the desk (about 4–6.5 s) works the blank from about 2 cm above its edge. The strokes read in motion, but the file and the blank don't visibly touch in close frames such as f300.
+- **No face:**
+  - the fly-out to the protest still has no face for about 1.9 s (it shows the candles and placards);
+  - the corridor exit ends on his back, running into the bright doorway (about 35.5–36.3 s).
+- **The ageing** is clear at full resolution (see test frame 2780) but modest at 270 px preview size.
 
 ## Render check: PASS
-Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (31 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
+Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (33 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
 - **Opens cleanly**: no errors or warnings from the file. The only console lines are Cycles' "no CUDA library" notice on this GPU-less machine and a deprecation notice from the check script itself.
 - **Packing**: no linked libraries, no unpacked or missing images, the VO sound is packed, and the VO strip is at frame 1.
 - **No code**: no drivers and no Python text blocks.
@@ -53,12 +62,12 @@ Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (31 MB), opened
   - 1080 × 1920 at 100 %, 60 fps (fps_base 1.0), frames 1–2815;
   - PNG to `//render/EscapeArtist_v011_####.png`.
 - **Look**: AgX Punchy. Cycles 14 adaptive samples (threshold 0.08), OIDN, short light paths, persistent data on.
-- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU. All are within the 120 s budget; none is black, empty or pink:
+- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 1. All are within the 120 s budget; none is black, empty or pink:
 
 | Frame | Render time | Content |
 |---|---|---|
-| 300 | 99 s | filing the key at the desk (the first frame of the job, including scene sync) |
-| 1420 | 57 s | running outside the fence at night |
-| 2780 | 98 s | the ending: the old man at the barred window |
+| 300 | 83 s | filing the key at the desk (the first frame of the job, including scene sync) |
+| 1420 | 52 s | running outside the fence at night |
+| 2780 | 84 s | the ending: the aged man at the barred window, both hands on the bars |
 
 - **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, with the VO), watched start to finish. The last fixed ranges are spliced in from the same build.
