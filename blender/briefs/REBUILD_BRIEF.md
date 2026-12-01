@@ -53,3 +53,8 @@ Reuse the VO and timing from the latest package of your film. Find it on the `cl
 - ALWAYS push `review/preview.mp4` after every check, pass or fail.
 - Push the .blend only on PASS, or when the director relays client approval, and only with the "Render check: PASS" block in README.md.
 - Report each push to the director (session_01XfwPSmLbHQF2WV66wM8mt5) via send_message.
+
+## Added for films 27–35
+- Render time: 120 s per frame or less at 1080x1920 on a 4-core CPU. Use adaptive samples (14–28) with OIDN and short light paths. Measure it and record it in README.md.
+- Always `git add -f` the .blend (a copied .gitignore may exclude *.blend), then verify it with `git ls-tree origin/<branch>`.
+- Check each film's CREDITS.md: any CC-BY asset must have a ready-to-paste credit line.
