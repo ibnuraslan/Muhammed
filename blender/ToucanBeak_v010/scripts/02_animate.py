@@ -271,6 +271,8 @@ for i, sh in enumerate(SHARDS):
         rest_z=ground_z(0.2, 0.5) + 0.005)
     sh.hide_viewport = False
 # after SW1 the tip and shards are far away on the jungle floor (out of every later frame)
+for o_ in [TIP] + SHARDS:
+    vis(o_, 300, False)     # shown only while they fly (f128-299): one beak at any moment
 
 # ================================================================== the fig (pendulum from the overhead twig)
 FPIV.rotation_mode = 'QUATERNION'
@@ -573,7 +575,7 @@ def grow_at(a): return NEW.location + AX * (a * 5.0)
 for f, a in ((1, 0.0), (812, 0.025), (900, 0.118), (END, 0.118)):
     GROW.location = grow_at(a); GROW.keyframe_insert("location", frame=f)
 for n in ("V_NewHalf", "V_NewHalf_wire"):
-    vis(O[n], 1, False); vis(O[n], 806, True)
+    vis(O[n], 1, False); vis(O[n], 806, True); vis(O[n], SW2, False)
 # weight demo: heavy dark beak drags the head forward/down, the red arrow pushes down
 DR = O["V_DemoRig"]
 for pb in DR.pose.bones: pb.rotation_mode = 'QUATERNION'

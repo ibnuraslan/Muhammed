@@ -239,6 +239,7 @@ sc_c = sum(seam_pts, Vector()) / len(seam_pts)
 print("seam centre", sc_c, len(seam_pts))
 GLUE_C = sc_c
 
+bpy.data.objects.remove(O["Beak_tip_piece"], do_unlink=True)     # the v009 tip piece (unused; it was a second beak beside the bird)
 # ================================================================== JUNGLE set
 for o in list(O):
     if o.name.startswith("Plant_") or o.name in ("monstera", "plant2", "plant3", "Ground", "Perch", "Fig", "Fig_twig", "Strike_stick"):
