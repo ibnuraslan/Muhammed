@@ -121,7 +121,7 @@ bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(FAR.data); bm.free(
 
 # ================================================================== the ICEBERG
 def ice_mat():
-    m = mat("M_Ice", (0.78, 0.92, 1.0), rough=0.22, coat=0.6)
+    m = mat("M_Ice", (0.85, 0.95, 1.0), rough=0.42, coat=0.15)
     nt = m.node_tree; p = nt.nodes["Principled BSDF"]; L = nt.links.new
     tc = nt.nodes.new("ShaderNodeTexCoord")
     gm = nt.nodes.new("ShaderNodeNewGeometry"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); L(gm.outputs["Normal"], sep.inputs[0])
@@ -133,9 +133,9 @@ def ice_mat():
     nzs = nt.nodes.new("ShaderNodeMath"); nzs.operation = 'MULTIPLY_ADD'; nzs.inputs[1].default_value = 0.35; nzs.inputs[2].default_value = -0.17
     L(nz0.outputs["Fac"], nzs.inputs[0]); L(nzs.outputs[0], fz2.inputs[1])
     cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].color = (0.02, 0.22, 0.75, 1); cr.color_ramp.elements[0].position = 0.15
-    cr.color_ramp.elements[1].color = (0.93, 0.98, 1.0, 1); cr.color_ramp.elements[1].position = 0.85
-    e_ = cr.color_ramp.elements.new(0.5); e_.color = (0.30, 0.75, 0.98, 1)
+    cr.color_ramp.elements[0].color = (0.04, 0.32, 0.80, 1); cr.color_ramp.elements[0].position = 0.12
+    cr.color_ramp.elements[1].color = (0.98, 0.99, 1.0, 1); cr.color_ramp.elements[1].position = 0.80
+    e_ = cr.color_ramp.elements.new(0.45); e_.color = (0.55, 0.86, 1.0, 1)
     L(fz2.outputs[0], cr.inputs["Fac"])
     vor = nt.nodes.new("ShaderNodeTexVoronoi"); vor.inputs["Scale"].default_value = 0.8; vor.feature = 'DISTANCE_TO_EDGE'
     L(tc.outputs["Object"], vor.inputs["Vector"])
@@ -150,10 +150,10 @@ def ice_mat():
     L(cr.outputs["Color"], mix1.inputs["A"]); L(tx.outputs["Color"], mix1.inputs["B"])
     # waterline: a wet, deeper turquoise band just above the sea
     sepo = nt.nodes.new("ShaderNodeSeparateXYZ"); L(tc.outputs["Object"], sepo.inputs[0])
-    wl = nt.nodes.new("ShaderNodeMapRange"); wl.inputs["From Min"].default_value = 0.0; wl.inputs["From Max"].default_value = 1.2
+    wl = nt.nodes.new("ShaderNodeMapRange"); wl.inputs["From Min"].default_value = -0.2; wl.inputs["From Max"].default_value = 0.5
     wl.inputs["To Min"].default_value = 1.0; wl.inputs["To Max"].default_value = 0.0; L(sepo.outputs["Z"], wl.inputs["Value"])
     mix2 = nt.nodes.new("ShaderNodeMix"); mix2.data_type = 'RGBA'; L(wl.outputs["Result"], mix2.inputs["Factor"])
-    L(mix1.outputs["Result"], mix2.inputs["A"]); mix2.inputs["B"].default_value = (0.02, 0.45, 0.62, 1)
+    L(mix1.outputs["Result"], mix2.inputs["A"]); mix2.inputs["B"].default_value = (0.02, 0.22, 0.55, 1)
     # ---- the red hull-paint smear: band at the waterline, on the spur, revealed along +X by the keyed property
     attr = nt.nodes.new("ShaderNodeAttribute"); attr.attribute_type = 'OBJECT'; attr.attribute_name = '["reveal"]'
     zb = nt.nodes.new("ShaderNodeTexNoise"); zb.inputs["Scale"].default_value = 0.6; zb.inputs["Detail"].default_value = 4.0
@@ -165,11 +165,11 @@ def ice_mat():
             if isinstance(v, (int, float)): n.inputs[i].default_value = v
             else: L(v, n.inputs[i])
         return n.outputs[0]
-    zz = m_('ADD', sepo.outputs["Z"], m_('MULTIPLY', m_('SUBTRACT', zb.outputs["Fac"], 0.5), 0.9))
+    zz = m_('ADD', sepo.outputs["Z"], m_('MULTIPLY', m_('SUBTRACT', zb.outputs["Fac"], 0.5), 2.2))
     band = m_('MULTIPLY', m_('GREATER_THAN', zz, SMEAR_Z[0]), m_('LESS_THAN', zz, SMEAR_Z[1]))
     yy = m_('GREATER_THAN', sepo.outputs["Y"], SPUR_Y - 7.0)
     xr = m_('ADD', SMEAR_X[0], m_('MULTIPLY', attr.outputs["Fac"], SMEAR_X[1] - SMEAR_X[0]))
-    xm = m_('MULTIPLY', m_('LESS_THAN', sepo.outputs["X"], xr), m_('GREATER_THAN', sepo.outputs["X"], SMEAR_X[0] - 0.5))
+    xm = m_('MULTIPLY', m_('LESS_THAN', m_('ADD', sepo.outputs["X"], m_('MULTIPLY', m_('SUBTRACT', zb.outputs["Fac"], 0.5), 3.0)), xr), m_('GREATER_THAN', sepo.outputs["X"], SMEAR_X[0] - 0.5))
     # streaks: noise stretched along x (the scrape direction)
     st = nt.nodes.new("ShaderNodeTexNoise"); st.inputs["Scale"].default_value = 1.6; st.inputs["Detail"].default_value = 8.0
     st.inputs["Roughness"].default_value = 0.6
@@ -187,7 +187,7 @@ def ice_mat():
     em = nt.nodes.new("ShaderNodeMapRange"); em.inputs["From Min"].default_value = 0.0; em.inputs["From Max"].default_value = 0.06
     em.inputs["To Min"].default_value = 0.35; em.inputs["To Max"].default_value = 0.0; L(vor.outputs["Distance"], em.inputs["Value"])
     p.inputs["Emission Color"].default_value = (0.1, 0.6, 1.0, 1)
-    L(m_('MULTIPLY', m_('MULTIPLY', fz.outputs[0], 0.06), m_('SUBTRACT', 1.0, mask)), p.inputs["Emission Strength"])
+    L(m_('MULTIPLY', m_('MULTIPLY', fz.outputs[0], 0.02), m_('SUBTRACT', 1.0, mask)), p.inputs["Emission Strength"])
     # crystal bump (fine voronoi + noise), stronger facets
     v2 = nt.nodes.new("ShaderNodeTexVoronoi"); v2.inputs["Scale"].default_value = 4.0; L(tc.outputs["Object"], v2.inputs["Vector"])
     n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 9.0; L(tc.outputs["Object"], n2.inputs["Vector"])
@@ -202,26 +202,32 @@ def blob(loc, scale, subd=5):
     o = bpy.context.active_object; o.scale = scale; bpy.ops.object.transform_apply(scale=True)
     return o
 parts = [blob((0, -140, 2), (27, 22, 20)), blob((-9, -146, 10), (15, 13, 26)), blob((10, -136, 6), (14, 12, 15)),
-         blob((1, -121, 0.8), (9.0, 9.0, 5.0)), blob((-14, -128, 3), (10, 9, 10))]
+         blob((0, -124, 3.0), (21.0, 12.5, 11.0)), blob((-14, -128, 3), (10, 9, 10))]
 BERG = join(parts, "BERG_Ice"); to_col(BERG, C_BERG)
 rm = BERG.modifiers.new("remesh", 'REMESH'); rm.mode = 'VOXEL'; rm.voxel_size = 0.55
 t1 = bpy.data.textures.new("berg_facets", 'VORONOI'); t1.noise_scale = 9.0; t1.distance_metric = 'DISTANCE'
 d1 = BERG.modifiers.new("facets", 'DISPLACE'); d1.texture = t1; d1.strength = 4.5; d1.mid_level = 0.5; d1.texture_coords = 'GLOBAL'
 t2 = bpy.data.textures.new("berg_noise", 'CLOUDS'); t2.noise_scale = 2.5; t2.noise_depth = 3
 d2 = BERG.modifiers.new("noise", 'DISPLACE'); d2.texture = t2; d2.strength = 0.9; d2.mid_level = 0.5; d2.texture_coords = 'GLOBAL'
-dc = BERG.modifiers.new("facet_cut", 'DECIMATE'); dc.decimate_type = 'COLLAPSE'; dc.ratio = 0.12
+dc = BERG.modifiers.new("facet_cut", 'DECIMATE'); dc.decimate_type = 'COLLAPSE'; dc.ratio = 0.3
 bpy.context.view_layer.objects.active = BERG
 for md in list(BERG.modifiers): bpy.ops.object.modifier_apply(modifier=md.name)
 # keep everything above z=3.5 leaning AWAY from the liner lane; the spur's waterline tip is the only contact
 me = BERG.data
 low = [v.co.y for v in me.vertices if 0.4 < v.co.z < 3.2 and abs(v.co.x) < 6]
-SPUR_Y = max(low)
+SPUR_Y = max(low) - 1.5
+# the berg's lane side is one steep ice cliff: the waterline foot is the contact, the face above leans back;
+# the face keeps small irregular facets (only ever pushed AWAY from the lane)
 for v in me.vertices:
-    lim = SPUR_Y - 0.15 if v.co.z < 3.5 else SPUR_Y - 1.2 - 0.25 * (v.co.z - 3.5)
-    if v.co.y > lim: v.co.y = lim - (v.co.y - lim) * 0.15
+    lim = SPUR_Y - 0.15 if v.co.z < 3.5 else SPUR_Y - 1.2 - 0.22 * (v.co.z - 3.5)
+    if v.co.y > lim:
+        v.co.y = lim - (v.co.y - lim) * 0.05 - 0.18 * (1.0 + math.sin(v.co.x * 1.7 + v.co.z * 0.9)) * (0.4 if v.co.z < 3.5 else 1.0)
 SPUR_Y = max(v.co.y for v in me.vertices if v.co.z > -12)
 for p_ in me.polygons: p_.use_smooth = False
-SMEAR_Z = (0.35, 2.7); SMEAR_X = (-9.0, 11.0)
+SMEAR_Z = (0.6, 2.6)
+_wx = [v.co.x for v in me.vertices if v.co.y > SPUR_Y - 0.9 and 0.5 < v.co.z < 2.5]
+SMEAR_X = (min(_wx) + 1.5, max(_wx) - 1.5)
+print("LOG cliff contact x range", round(min(_wx), 1), round(max(_wx), 1))
 BERG["reveal"] = 1.0
 BERG.data.materials.append(ice_mat())
 print("LOG berg faces", len(me.polygons), "spur tip y", round(SPUR_Y, 3))
@@ -420,7 +426,7 @@ BUOY.rotation_euler = (math.radians(90), 0, 0)
 bpy.context.view_layer.objects.active = BUOY; bpy.ops.object.select_all(action='DESELECT'); BUOY.select_set(True)
 bpy.ops.object.transform_apply(rotation=True)
 bbz = [Vector(c) for c in BUOY.bound_box]
-BUOY.location = (-1.55, RAIL_Y - 0.12 - max(v.y for v in bbz), RAIL_TOP - 0.06 - max(v.z for v in bbz)); to_col(BUOY, C_SHIP)
+BUOY.location = (-1.20, RAIL_Y - 0.12 - max(v.y for v in bbz), RAIL_TOP - 0.06 - max(v.z for v in bbz)); to_col(BUOY, C_SHIP)
 def logo_mat(name, dark=True, base=(0.93, 0.91, 0.85), rough=0.35):
     m = mat(name, base, rough=rough, coat=0.3)
     nt = m.node_tree; p = nt.nodes["Principled BSDF"]
@@ -445,9 +451,9 @@ def logo_plane(name, w, h, loc, rot, material, margin=0.12):
             uvl.data[li].uv = (0.5 + v.x / lw, 0.5 + v.y / lh)
     o.data.materials.append(material)
     return o
-BOARD = box("PROP_NameBoard", (0.78, 0.035, 0.30), (-0.62, RAIL_Y - 0.10, RAIL_TOP - 0.24), M_TEAK, bevel=0.01)
+BOARD = box("PROP_NameBoard", (0.56, 0.035, 0.24), (-0.50, RAIL_Y - 0.10, RAIL_TOP - 0.24), M_TEAK, bevel=0.01)
 to_col(BOARD, C_SHIP)
-LOGO1 = logo_plane("PROP_NameBoardLogo", 0.70, 0.24, (-0.62, RAIL_Y - 0.10 - 0.0185, RAIL_TOP - 0.24), (math.radians(90), 0, 0),
+LOGO1 = logo_plane("PROP_NameBoardLogo", 0.50, 0.19, (-0.50, RAIL_Y - 0.10 - 0.0185, RAIL_TOP - 0.24), (math.radians(90), 0, 0),
                    logo_mat("M_LogoBoard", base=(0.95, 0.93, 0.86)), margin=0.05)
 to_col(LOGO1, C_SHIP)
 
@@ -460,9 +466,9 @@ def plank(name, L_):
     o = box(name, (L_, 0.22, 0.06), (0, 0, 0), M_TEAK, bevel=0.01); return o
 deb = []
 rng = random.Random(4)
-spots = [(-8.0, 3.5), (-3.5, -1.0), (2.5, 2.0), (6.5, -4.5), (11.0, 1.0), (-12.0, -3.0), (0.5, -7.5), (-6.0, -11.0), (8.5, -12.0), (15.0, -6.0),
-         (-16.0, 2.5), (4.0, 6.0)]
-kinds = ["chair", "plank", "crate", "buoy", "plank", "chair", "plank", "crate", "plank", "chair", "plank", "buoy"]
+spots = [(0, 0)] * 22
+kinds = ["chair", "plank", "crate", "buoy", "plank", "chair", "plank", "crate", "plank", "chair", "plank", "buoy",
+         "chair", "plank", "crate", "plank", "chair", "buoy", "plank", "crate", "plank", "chair"]
 for i, ((x, y), k) in enumerate(zip(spots, kinds)):
     if k == "chair": o = CHAIR if i == 0 else CHAIR.copy()
     elif k == "crate": o = CRATE if i == 2 else CRATE.copy()
@@ -581,9 +587,9 @@ print("LOG liner half-beam", round(LIN_HB, 2), "lane y", round(LANE_Y, 2), "bow 
 # scrape effects: an emitter that rides the contact point (sparks) + ice chunks + splash rings
 bpy.ops.mesh.primitive_plane_add(size=0.6, location=(0, SPUR_Y + 0.05, 1.6), rotation=(math.radians(90), 0, 0))
 EMI = bpy.context.active_object; EMI.name = "FX_SparkEmitter"; to_col(EMI, C_LINER)
-M_SPARK = mat("M_Spark", (1.0, 0.6, 0.2), emit=((1.0, 0.55, 0.15), 40.0))
-bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.05, location=(0, 0, -50))
-SPK = bpy.context.active_object; SPK.name = "FX_Spark"; SPK.data.materials.append(M_SPARK); SPK.scale = (1, 1, 3.5); to_col(SPK, C_LINER)
+M_SPARK = mat("M_Spark", (1.0, 0.5, 0.1), emit=((1.0, 0.45, 0.08), 25.0))
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.022, location=(0, 0, -50))
+SPK = bpy.context.active_object; SPK.name = "FX_Spark"; SPK.data.materials.append(M_SPARK); SPK.scale = (1, 1, 2.5); to_col(SPK, C_LINER)
 ps = EMI.modifiers.new("sparks", 'PARTICLE_SYSTEM').particle_system; pst = ps.settings
 pst.count = 900; pst.frame_start = 726; pst.frame_end = 806; pst.lifetime = 22; pst.lifetime_random = 0.5
 pst.emit_from = 'FACE'; pst.normal_factor = 6.0; pst.factor_random = 4.0; pst.object_align_factor = (14.0, 0, 0)
@@ -689,7 +695,7 @@ M_PRINT_TRAY = print_mat("M_PrintTray")
 PRINT_TRAY = print_plane("DR_PrintInTray", PR_W, PR_H, (X0 - 0.15, -0.80, BENCH_TOP + 0.012), (0, 0, math.radians(180)), M_PRINT_TRAY)
 for i, tr in enumerate(TR):
     liq = print_plane("DR_Liquid%d" % i, 0.425, 0.325, (tr.location.x, -0.80, BENCH_TOP + 0.03), (0, 0, 0), mat("M_Liquid%d" % i, (0.25, 0.16, 0.10), rough=0.03))
-    liq.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.35
+    liq.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.10
 # bottles on a shelf, a print line with prints drying, the safelight lamp housing over the bench
 M_BOTTLE = mat("M_BrownGlass", (0.35, 0.12, 0.02), rough=0.08, coat=0.6)
 to_col(box("DR_Shelf", (2.2, 0.22, 0.03), (X0 - 0.2, -1.08, 1.62), M_BENCH, bevel=0.004), C_ROOM)
@@ -701,6 +707,8 @@ to_col(box("DR_SafeHousing", (0.34, 0.20, 0.24), (X0 + 0.95, -1.0, 2.15), M_IRON
 SAFEGL = box("DR_SafeGlass", (0.28, 0.01, 0.18), (X0 + 0.95, -0.895, 2.15), M_SAFE, bevel=0.0); to_col(SAFEGL, C_ROOM)
 light("DR_SafeKey", 'AREA', 260.0, (X0 + 0.7, -0.7, 2.25), rot=(math.radians(25), math.radians(-18), 0), size=0.5, color=(1.0, 0.07, 0.02), c=C_ROOM)
 light("DR_SafeFill", 'AREA', 90.0, (X0 - 0.4, 0.9, 2.2), rot=(math.radians(-40), 0, 0), size=1.2, color=(1.0, 0.18, 0.08), c=C_ROOM)
+light("DR_TrayAmber", 'AREA', 14.0, (X0 - 0.15, -0.95, 1.50), rot=(math.radians(-30), 0, 0), size=0.6, color=(1.0, 0.55, 0.28), c=C_ROOM)
+light("OF_DoorGlow", 'POINT', 25.0, (X0 + 2.4, -0.7, 2.2), size=0.3, color=(1.0, 0.8, 0.6), c=C_ROOM)
 light("DR_FaceFill", 'AREA', 40.0, (X0 + 0.2, -1.05, 1.35), rot=(math.radians(-90), 0, 0), size=0.6, color=(1.0, 0.35, 0.22), c=C_ROOM)
 cu = bpy.data.curves.new("DR_Line", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.002
 sp_ = cu.splines.new('POLY'); sp_.points.add(1); sp_.points[0].co = (X0 - 1.55, 1.2, 2.05, 1); sp_.points[1].co = (X0 + 1.2, 1.2, 2.05, 1)
@@ -722,7 +730,7 @@ MOUNT = box("OF_Mount", (MOUNT_W, MOUNT_H, 0.006), MC + Vector((0, 0, -0.001)), 
 to_col(MOUNT, C_ROOM)
 M_PRINT_DESK = print_mat("M_PrintDesk")
 PRINT_DESK = print_plane("OF_PrintOnMount", 0.30, 0.40, MC + Vector((0, 0.05, 0.0035)), (0, 0, 0), M_PRINT_DESK)
-LOGO2 = logo_plane("OF_MountStamp", 0.24, 0.08, MC + Vector((0, -0.225, 0.0032)), (0, 0, 0), logo_mat("M_LogoMount", base=(0.86, 0.80, 0.66), rough=0.6), margin=0.02)
+LOGO2 = logo_plane("OF_MountStamp", 0.30, 0.10, MC + Vector((0, -0.225, 0.0032)), (0, 0, 0), logo_mat("M_LogoMount", base=(0.86, 0.80, 0.66), rough=0.6), margin=0.02)
 to_col(LOGO2, C_ROOM)
 # stand magnifier: brass foot, column, arm, the lens head (imported magnifier with its handle in the arm's clamp)
 MAG = imp(os.path.join(DL, "magnifier", "magnifier.glb"), "OF_MagnifierHead", target_dim=0.36, axis=2)
@@ -773,9 +781,9 @@ EZ.rotation_euler.z = math.radians(-90)
 sc["EASEL"] = (EASEL_C.x, EASEL_C.y, 1.40)
 # office lights: warm practical, a window-like key from the north-east, a cool rim
 light("OF_LampLight", 'POINT', 30.0, (LAMP.location.x + 0.05, LAMP.location.y - 0.12, DESK_TOP + 0.33), size=0.08, color=(1.0, 0.72, 0.42), c=C_ROOM)
-light("OF_Key", 'AREA', 260.0, (X0 + 3.4, -2.2, 2.6), rot=(math.radians(55), 0, math.radians(-35)), size=1.6, color=(1.0, 0.88, 0.72), c=C_ROOM)
+light("OF_Key", 'AREA', 200.0, (X0 + 3.4, -2.2, 2.6), rot=(math.radians(55), 0, math.radians(-35)), size=1.6, color=(1.0, 0.88, 0.72), c=C_ROOM)
 light("OF_Fill", 'AREA', 120.0, (X0 + 6.8, -3.2, 2.5), rot=(math.radians(50), 0, math.radians(40)), size=1.8, color=(0.85, 0.92, 1.0), c=C_ROOM)
-light("OF_Rim", 'AREA', 90.0, (X0 + 4.6, 1.8, 2.7), rot=(math.radians(-45), 0, 0), size=2.0, color=(1.0, 0.85, 0.7), c=C_ROOM)
+light("OF_Rim", 'AREA', 45.0, (X0 + 4.6, 1.8, 2.5), rot=(math.radians(-45), 0, 0), size=2.0, color=(1.0, 0.85, 0.7), c=C_ROOM)
 light("OF_TableKey", 'AREA', 60.0, (X0 + 5.1, -3.6, 1.6), rot=(math.radians(80), 0, 0), size=1.0, color=(1.0, 0.92, 0.82), c=C_ROOM)
 light("OF_EaselKey", 'AREA', 70.0, (X0 + 6.2, -3.4, 2.2), rot=(math.radians(60), 0, math.radians(-60)), size=1.0, color=(1.0, 0.92, 0.82), c=C_ROOM)
 # wall pictures (sea charts: plain coloured frames, no text) and a wainscot
@@ -857,11 +865,11 @@ bgd = nt.nodes.new("ShaderNodeBackground"); bgd.inputs["Strength"].default_value
 # night: deep purple-blue with stars
 mrn = nt.nodes.new("ShaderNodeMapRange"); mrn.inputs["From Min"].default_value = 0.0; mrn.inputs["From Max"].default_value = 0.6; L(sp.outputs["Z"], mrn.inputs["Value"])
 crn = nt.nodes.new("ShaderNodeValToRGB")
-crn.color_ramp.elements[0].color = (0.10, 0.06, 0.28, 1); crn.color_ramp.elements[1].color = (0.01, 0.015, 0.08, 1)
+crn.color_ramp.elements[0].color = (0.07, 0.05, 0.24, 1); crn.color_ramp.elements[1].color = (0.004, 0.008, 0.05, 1)
 L(mrn.outputs["Result"], crn.inputs["Fac"])
-star = nt.nodes.new("ShaderNodeTexVoronoi"); star.inputs["Scale"].default_value = 900.0; L(tc.outputs["Generated"], star.inputs["Vector"])
+star = nt.nodes.new("ShaderNodeTexVoronoi"); star.inputs["Scale"].default_value = 600.0; L(tc.outputs["Generated"], star.inputs["Vector"])
 stc = nt.nodes.new("ShaderNodeMapRange"); stc.inputs["From Min"].default_value = 0.0; stc.inputs["From Max"].default_value = 0.05
-stc.inputs["To Min"].default_value = 3.0; stc.inputs["To Max"].default_value = 0.0; L(star.outputs["Distance"], stc.inputs["Value"])
+stc.inputs["To Min"].default_value = 9.0; stc.inputs["To Max"].default_value = 0.0; L(star.outputs["Distance"], stc.inputs["Value"])
 stm = nt.nodes.new("ShaderNodeMath"); stm.operation = 'MULTIPLY'; L(stc.outputs["Result"], stm.inputs[0]); L(mrn.outputs["Result"], stm.inputs[1])
 adn = nt.nodes.new("ShaderNodeMix"); adn.data_type = 'RGBA'; adn.blend_type = 'ADD'; adn.inputs["Factor"].default_value = 1.0
 L(crn.outputs["Color"], adn.inputs["A"]); L(stm.outputs[0], adn.inputs["B"])
