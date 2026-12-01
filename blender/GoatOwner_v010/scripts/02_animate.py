@@ -755,7 +755,7 @@ for f in range(R_F1 + 1, END + 1, 2):
     fs(f); f_, r_, u_ = chest_frame(RS)
     gdir = (GR.matrix_world @ GR.pose.bones["neck1"].head - GR.matrix_world @ GR.pose.bones["hips"].head).normalized()
     d_on = (gdir - nrm * gdir.dot(nrm)).normalized()
-    W_on = pnt + nrm * 0.035 - d_on * 0.09
+    W_on = pnt + nrm * 0.055 - d_on * 0.09
     W_, d, n, pole = hang_target(RS, "L", swing=0.10, out=0.10, drop=0.46, fwd_=0.06)
     pole_on = shoulder_w(RS, "L") - f_ * 0.55 - u_ * 0.35 + r_ * 0.10
     AR.hand("L", f, W_.lerp(W_on, u), d.lerp(d_on, u).normalized(), n.lerp(-nrm, u).normalized(), pole=pole.lerp(pole_on, u),
@@ -768,7 +768,7 @@ for f in range(R_F1 + 1, END + 1, 2):
     # right hand on her right knee
     kn = Wh(RS, "lowerleg01.R"); hp_ = Wh(RS, "upperleg01.R")
     tdir = (kn - hp_); tdir.z = 0; tdir.normalize()
-    W_k = kn + tdir * 0.13 + V((0, 0, 0.03)) - r_ * 0.03       # the forearm on her thigh, the hand hanging over the knee
+    W_k = kn + tdir * 0.15 + V((0, 0, 0.05)) - r_ * 0.05       # the forearm on her thigh, the hand hanging over the knee
     W2, d2, n2, pole2 = hang_target(RS, "R", swing=0.0, out=0.08)
     AR.hand("R", f, W2.lerp(W_k, ss((f - 1610) / 30.0)), d2.lerp((V((0, 0, -1)) + tdir * 0.35).normalized(), ss((f - 1610) / 30.0)).normalized(),
             n2.lerp(-tdir, ss((f - 1610) / 30.0)).normalized(), pole=pole2, pose="relaxed")

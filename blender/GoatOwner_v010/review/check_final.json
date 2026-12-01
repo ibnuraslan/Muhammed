@@ -2,12 +2,12 @@
  {
   "kind": "HAND",
   "frame": 161,
-  "msg": "owner L hand into own clothes (188)"
+  "msg": "owner L hand into own clothes (189)"
  },
  {
   "kind": "HAND",
   "frame": 165,
-  "msg": "owner L hand into own clothes (480)"
+  "msg": "owner L hand into own clothes (478)"
  },
  {
   "kind": "HAND",
@@ -702,71 +702,56 @@
  {
   "kind": "HAND",
   "frame": 1617,
-  "msg": "rescuer R hand into own clothes (14)"
+  "msg": "rescuer R hand into own clothes (18)"
  },
  {
   "kind": "HAND",
   "frame": 1619,
-  "msg": "rescuer R hand into own clothes (24)"
+  "msg": "rescuer R hand into own clothes (26)"
  },
  {
   "kind": "HAND",
   "frame": 1621,
-  "msg": "rescuer R hand into own clothes (29)"
+  "msg": "rescuer R hand into own clothes (32)"
  },
  {
   "kind": "HAND",
   "frame": 1623,
-  "msg": "rescuer R hand into own clothes (44)"
+  "msg": "rescuer R hand into own clothes (54)"
  },
  {
   "kind": "HAND",
   "frame": 1625,
-  "msg": "rescuer R hand into own clothes (128)"
+  "msg": "rescuer R hand into own clothes (384)"
  },
  {
   "kind": "GOAT-PERSON",
   "frame": 1627,
-  "msg": "goat into rescuer body (49)"
+  "msg": "goat into rescuer body (16)"
  },
  {
   "kind": "HAND",
   "frame": 1627,
-  "msg": "rescuer L hand into the goat (44)"
- },
- {
-  "kind": "HAND",
-  "frame": 1627,
-  "msg": "rescuer R hand into own clothes (272)"
- },
- {
-  "kind": "GOAT-PERSON",
-  "frame": 1629,
-  "msg": "goat into rescuer body (38)"
+  "msg": "rescuer R hand into own clothes (223)"
  },
  {
   "kind": "HAND",
   "frame": 1629,
-  "msg": "rescuer L hand into the goat (31)"
- },
- {
-  "kind": "HAND",
-  "frame": 1629,
-  "msg": "rescuer R hand into own clothes (291)"
+  "msg": "rescuer R hand into own clothes (401)"
  },
  {
   "kind": "HAND",
   "frame": 1631,
-  "msg": "rescuer R hand into own clothes (301)"
+  "msg": "rescuer R hand into own clothes (162)"
  },
  {
   "kind": "HAND",
   "frame": 1633,
-  "msg": "rescuer R hand into own clothes (403)"
+  "msg": "rescuer R hand into own clothes (246)"
  },
  {
   "kind": "HAND",
   "frame": 1635,
-  "msg": "rescuer R hand into own clothes (126)"
+  "msg": "rescuer R hand into own clothes (26)"
  }
 ]
