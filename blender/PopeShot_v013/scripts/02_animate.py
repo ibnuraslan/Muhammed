@@ -238,6 +238,7 @@ def rail_grip(f):
     fs(f); upd(); sh = Wh(POPE, "upperarm01.R")
     C = Vector((sh.x - 0.04, RAIL_Y, RAIL_Z + 0.017))
     grip_object(POPE, "R", f, RAIL, C, (0, 0, -1), finger_dir=(0, -1, 0))
+    apply_pose(POPE, "R", "wrap_grip", f)
 for f in (1, 120, F_HIT, F_HIT + 14, 300, 440, 500, 556):
     rail_grip(f)
 WAVE = [(f, (0.30 + (0.06 if k % 2 else 0.0), -0.16, 0.30 + (0.02 if k % 2 else 0.0))) for k, f in enumerate([1, 14, 28, 42, 56, 70, 84, 100, 116, 132, 148, 164, 180, 196, 212])] + [(F_HIT, (0.32, -0.16, 0.30))]
@@ -262,7 +263,7 @@ for f in (557, 697):
     fs(f); upd()
     for s, sg in (("L", 1), ("R", -1)):
         hp = Wh(POPE, "pelvis." + s) if ("pelvis." + s) in POPE.pose.bones else Wh(POPE, "root")
-        W = P_TH + Vector((sg * 0.23, hp.y - P_TH.y + 0.02, 0.92 + 0.045))
+        W = P_TH + Vector((sg * 0.29, hp.y - P_TH.y + 0.02, 0.92 + 0.045))
         place_hand(POPE, s, f, W - Vector((0, 0, 0.03)), Vector((0, 0, -1)), Vector((0, -1, 0)), skin=0.03)
         apply_pose(POPE, s, "relaxed", f)
 # CE: left hand hangs; right hand rises to the shooter's left shoulder at "forgave" (779) and stays
@@ -534,9 +535,7 @@ BD = bvh_eval(DRAPE)
 for f in (1, 557, 610, 650, 697, END):
     for s, dy in (("L", 0.10), ("R", -0.12)):
         x = TX.x - 0.10; y = TX.y + dy
-        h = BD.ray_cast(Vector((x, y, 2.0)), Vector((0, 0, -1)), 3.0)
-        place_hand(SURG, s, f, h[0], Vector((0, 0, -1)), Vector((1, 0.15 if s == "R" else -0.15, -0.1)).normalized(), skin=0.016)
-        apply_pose(SURG, s, "flat_palm", f)
+        A_U.hang(s, f, U_YAW, fwd=0.08, drop=0.50, out=0.04, ref=f)
 fix_switches(SURG)
 
 # ================================================================== ECG: irregular -> steady (keyed node values, no scene clock)
@@ -714,8 +713,8 @@ ck(556, pfe + Vector((0.0, -1.10, -0.20)), pfe + Vector((-0.10, 1.0, 3.2)), 30)
 fpT = face(POPE, 600); LC = TX + Vector((0.35, -0.25, 2.05)); MONP = TX + Vector((-0.62, 0.85, 1.45))
 ck(557, LC + Vector((-0.25, -0.45, -0.55)), LC + Vector((0, 0, -0.05)), 30)
 fsT = face(SURG, 620)
-ck(575, TX + Vector((1.15, -0.35, 1.72)), fpT.lerp(fsT, 0.62), 22)
-ck(620, TX + Vector((1.20, 0.0, 1.62)), fpT.lerp(fsT, 0.62), 22)
+ck(575, TX + Vector((1.15, -0.35, 1.72)), fpT.lerp(fsT, 0.45), 22)
+ck(620, TX + Vector((1.20, 0.0, 1.62)), fpT.lerp(fsT, 0.45), 22)
 ck(665, TX + Vector((0.95, 0.30, 1.50)), fpT.lerp(MONP, 0.45), 26)
 ck(690, TX + Vector((0.90, 0.34, 1.50)), fpT.lerp(MONP, 0.45), 26)
 ck(697, LC + Vector((-0.10, -0.40, -0.45)), LC + Vector((0, 0, -0.04)), 30)
@@ -735,7 +734,7 @@ ck(1044, fpC2 + Vector((0.50, -0.70, 0.12)), fsC2 + Vector((0, 0, 0.0)), 33)
 ck(1056, WIN + Vector((0.0, -0.38, -0.12)), WIN + Vector((0, 0.3, 0.02)), 30)
 # SH1: from the bright round window across to him and the statue; crane to the crown; macro on the bullet; pull back; push into its glint
 fpS = face(POPE, 1100); RW = HX + Vector((-2.98, 0.6, 3.2)); MH = Vector((CR_FRONT.x, CR_FRONT.y, CR_FRONT.z))
-CAMS = HX + Vector((0.10, 0.70, 1.56)); LOOKS = fpS.lerp(MH, 0.32)
+CAMS = HX + Vector((0.10, 0.70, 1.56)); LOOKS = fpS.lerp(MH, 0.24)
 ck(1057, CAMS + Vector((-0.20, -0.20, 0.10)), LOOKS, 22)
 ck(1100, CAMS + Vector((0.0, 0.05, 0.02)), LOOKS, 23)
 ck(1130, CAMS + Vector((0.05, 0.35, 0.25)), LOOKS.lerp(MH, 0.4), 25)
@@ -751,9 +750,9 @@ for f in range(1263, 1401, 20):
 ck(1400, P1[3] + Vector((0.24, -0.38, 0.12)), P1[3].lerp(AX + Vector((0.02, yA - AX.y, 1.05)), 0.5), 40)
 # SH2: his face lifted to the crowned statue, a slow push
 fpE = face(POPE, 1440); STH = Vector((CR_FRONT.x, CR_FRONT.y, CR_FRONT.z - 0.25))
-ck(1401, CAMS + Vector((-0.12, -0.12, -0.05)), fpE.lerp(STH, 0.32), 22)
-ck(1440, CAMS + Vector((0.0, 0.0, -0.04)), fpE.lerp(STH, 0.32), 23)
-ck(END, CAMS + Vector((0.08, 0.10, -0.03)), fpE.lerp(STH, 0.32), 24)
+ck(1401, CAMS + Vector((-0.12, -0.12, -0.05)), fpE.lerp(STH, 0.24), 22)
+ck(1440, CAMS + Vector((0.0, 0.0, -0.04)), fpE.lerp(STH, 0.24), 23)
+ck(END, CAMS + Vector((0.08, 0.10, -0.03)), fpE.lerp(STH, 0.24), 24)
 CAMK.sort(key=lambda k: k[0])
 def seg_interp(f):
     for a_, b_, _ in SETS:
