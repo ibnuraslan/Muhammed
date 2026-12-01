@@ -454,7 +454,7 @@ for x in (-14.0, -10.0, -6.0, -2.0, 2.0, 6.0, 10.0, 14.0, 18.0, 22.0):     # coi
 # the blanket thrown over the wire where he climbed (x = -4): a draped cloth over the coil, both sides hanging
 bm = bmesh.new()
 NU, NV = 28, 40
-BX0, BX1 = -4.55, -3.45
+BX0, BX1 = -4.45, -3.55
 for j in range(NV + 1):
     for i in range(NU + 1):
         u = i / NU; v = j / NV
@@ -468,7 +468,7 @@ for j in range(NV + 1):
             y0 = 10.0 + (R_COIL + 0.03) * math.sin(a0); z0 = FENCE_TOP + 0.26 + (R_COIL + 0.03) * math.cos(a0)
             hang = (abs(s) - 0.62) / 0.38
             y = y0 + math.copysign(0.05 * hang, s) - math.copysign(0.10 * hang * hang, s) * 0.3
-            z = z0 - 0.85 * hang
+            z = z0 - 0.55 * hang
         wob = 0.025 * math.sin(u * 9.0 + v * 3.0) + 0.015 * math.sin(u * 23.0 - v * 7.0)
         bm.verts.new((x + 0.02 * math.sin(v * 11), y + (wob if abs(s) >= 0.62 else 0.0), z + (wob if abs(s) < 0.62 else 0.0)))
 bm.verts.ensure_lookup_table()
@@ -559,11 +559,11 @@ for nm, sz, lc in (("WS_WinL", (0.06, 0.18, 1.0), (WX - 0.52, 1.27, 1.55)), ("WS
     to_col(box(nm, sz, lc, mat("M_WinWhite", (0.92, 0.92, 0.90), rough=0.35, coat=0.3), bevel=0.004), C)
 to_col(box("WS_Street", (14.0, 0.1, 6.0), (WX, 9.0, 2.0), noisy("M_Street", (0.01, 0.02, 0.10), (0.03, 0.05, 0.18), scale=3), bevel=0), C)
 to_col(box("WS_StreetGround", (14.0, 8.0, 0.1), (WX, 5.0, -0.2), noisy("M_Asphalt", (0.02, 0.02, 0.04), (0.05, 0.05, 0.08), scale=30), bevel=0), C)
-POL_R = to_col(box("WS_PoliceRed", (0.30, 0.12, 0.10), (WX - 0.35, 4.5, 1.25), emis("M_PolRed", (1.0, 0.02, 0.02), 0.0), bevel=0.02), C)
-POL_B = to_col(box("WS_PoliceBlue", (0.30, 0.12, 0.10), (WX + 0.0, 4.5, 1.25), emis("M_PolBlue", (0.02, 0.15, 1.0), 0.0), bevel=0.02), C)
+POL_R = to_col(box("WS_PoliceRed", (0.42, 0.18, 0.14), (WX - 0.40, 3.4, 1.30), emis("M_PolRed", (1.0, 0.02, 0.02), 0.0), bevel=0.02), C)
+POL_B = to_col(box("WS_PoliceBlue", (0.42, 0.18, 0.14), (WX + 0.05, 3.4, 1.30), emis("M_PolBlue", (0.02, 0.15, 1.0), 0.0), bevel=0.02), C)
 POL_R.visible_shadow = POL_B.visible_shadow = False
-to_col(box("WS_CarRoof", (1.5, 2.4, 0.08), (WX - 0.17, 5.4, 1.17), mat("M_CarBody", (0.9, 0.9, 0.95), rough=0.25, coat=0.6), bevel=0.04), C)
-to_col(box("WS_CarBody", (1.8, 4.4, 0.75), (WX - 0.17, 5.6, 0.62), mat("M_CarBody2", (0.02, 0.04, 0.20), rough=0.25, coat=0.6), bevel=0.12), C)
+to_col(box("WS_CarRoof", (1.5, 2.4, 0.08), (WX - 0.17, 4.3, 1.22), mat("M_CarBody", (0.9, 0.9, 0.95), rough=0.25, coat=0.6), bevel=0.04), C)
+to_col(box("WS_CarBody", (1.8, 4.4, 0.75), (WX - 0.17, 4.5, 0.82), mat("M_CarBody2", (0.02, 0.04, 0.20), rough=0.25, coat=0.6), bevel=0.12), C)
 # workbench (CC-BY) under the window
 wb_src = imp_raw(os.path.join(GLB, "workbench.glb"))
 for o in wb_src:
@@ -642,7 +642,7 @@ TB.data.transform(Matrix.Translation(-Vector(((mn.x + mx_.x) / 2, (mn.y + mx_.y)
 if d_.y > d_.x: TB.data.transform(Matrix.Rotation(R_(90), 4, 'Z')); d_ = Vector((d_.y, d_.x, d_.z))
 s_ = 0.46 / d_.x; TB.data.transform(Matrix.Scale(s_, 4))
 TB.data.materials.clear(); TB.data.materials.append(mat("M_Toolbox", (0.80, 0.02, 0.02), rough=0.35, metal=0.3, coat=0.6))
-TB.location = (WX - 0.40, BENCH_Y - 0.03, BENCH_TOP); TB.rotation_euler = (0, 0, R_(8)); to_col(TB, C)
+TB.location = (WX - 0.44, BENCH_Y - 0.01, BENCH_TOP); TB.rotation_euler = (0, 0, R_(-30)); to_col(TB, C)
 bpy.context.view_layer.update()
 tb_mn, tb_mx = vbb(TB, True)
 print("TOOLBOX bbox", tuple(round(v, 3) for v in tb_mn), tuple(round(v, 3) for v in tb_mx))
@@ -655,19 +655,19 @@ pb_.inputs["Roughness"].default_value = 0.4
 try: lm.surface_render_method = 'DITHERED'
 except Exception: pass
 asp = lg.size[0] / max(1, lg.size[1])
-LW_ = 0.30; LH_ = LW_ / asp
+LW_ = 0.27; LH_ = LW_ / asp
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0), rotation=(R_(90), 0, 0))
 DEC = bpy.context.active_object; DEC.name = "WS_ToolboxLogo"; DEC.scale = (LW_, LH_, 1); bpy.ops.object.transform_apply(scale=True)
 DEC.data.materials.append(lm); to_col(DEC, C)
 # find the box front by a ray cast from the front toward the box centre
 cen = (tb_mn + tb_mx) / 2
-fwd = Matrix.Rotation(R_(8), 3, 'Z') @ Vector((0, -1, 0))
+fwd = Matrix.Rotation(R_(-30), 3, 'Z') @ Vector((0, -1, 0))
 dg = bpy.context.evaluated_depsgraph_get(); e = TB.evaluated_get(dg); me_ = e.to_mesh()
 bvh = BVHTree.FromPolygons([TB.matrix_world @ v.co for v in me_.vertices], [p.vertices[:] for p in me_.polygons]); e.to_mesh_clear()
 zc = tb_mn.z + 0.42 * (tb_mx.z - tb_mn.z)
 hit = bvh.ray_cast(Vector((cen.x, cen.y, zc)) + fwd * 0.6, -fwd, 2.0)
 front = hit[0] if hit[0] is not None else Vector((cen.x, cen.y, zc)) + fwd * 0.12
-DEC.location = front + fwd * 0.0015; DEC.rotation_euler = (0, 0, R_(8))
+DEC.location = front + fwd * 0.0015; DEC.rotation_euler = (0, 0, R_(-30))
 sc["LOGO_PT"] = tuple(DEC.location)
 print("LOGO at", tuple(round(v, 3) for v in DEC.location), "size", LW_, round(LH_, 3))
 # the bench lamp (articulated): base, two arms, shade, bulb (the flash source of the memory)

@@ -46,7 +46,7 @@ def rig_vis(rig, f, show):
         vis(o, f, show)
 
 # ---- grip calibrations (prop relative to the wrist bone)
-R_PINCH_PR = pinch_rel(PRIS, "R")
+R_PINCH_PR = pinch_rel(PRIS, "R"); R_PINCH_PL = pinch_rel(PRIS, "L")
 R_PINCH_BR = pinch_rel(BOY, "R")
 def wrap_axis_rel(rig, s, grip_local, axis_local=Vector((1, 0, 0)), fwd_local=None):
     """prop frame in the wrist frame for a wrap grip whose handle axis (prop local `axis_local`) runs across the palm
@@ -78,12 +78,12 @@ bp_.inputs["Strength"].default_value = 0.6; fm.node_tree.links.new(wv.outputs["F
 bpy.ops.object.select_all(action='DESELECT')
 for o in fp: o.select_set(True)
 bpy.context.view_layer.objects.active = fp[0]; bpy.ops.object.join(); FILE = bpy.context.active_object; FILE.name = "MetalFile"
-R_FILE = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((1, 0, 0)), fwd_local=Vector((0, 0, -1)))
+R_FILE = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((1, 0, 0)), fwd_local=Vector((0, -1, 0)))
 SAW = O["MakeshiftSaw"]
-R_SAW = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((1, 0, 0)), fwd_local=Vector((0, 0, 1)))
+R_SAW = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((1, 0, 0)), fwd_local=Vector((0, -1, 0)))
 TUBE = O["ToothpasteTube"]
 TG = Vector(sc["TUBE_GRIP"])
-R_TUBE = wrap_axis_rel(PRIS, "R", TG, axis_local=Vector((0, 0, -1)), fwd_local=Vector((1, 0, 0)))
+R_TUBE = wrap_axis_rel(PRIS, "R", TG, axis_local=Vector((0, 0, 1)), fwd_local=Vector((1, 0, 0)))
 SCREW = O["WS_Screwdriver"]
 for r in (PRIS, BOY): clear_keys_at(r, CAL)
 fs(1)
@@ -106,179 +106,196 @@ def hold_bar(ctrl, s, f, proxy, z, pole):
     rep = grip_object(rig, s, f, proxy, C_, appr)
     return rep
 
-# ================================================================== S1  CELL A (1-239): he studies the guard's key
-PA = Vector((-0.40, 0.42, 0.0))
-for f in list(range(1, 240, 12)) + [239]:
-    br = math.sin(2 * math.pi * f / 210.0)
-    stand(HP, PR, f, PA + Vector((0.004 * math.sin(f / 41.0), 0, 0)), 0.0, flex=3.0 + 0.8 * br)
-    key_spine(PR, f, flex=2.0 + 0.8 * br)
-for f in (1, 120, 239):
-    hold_bar(PR, "L", f, GP_A7, 1.32, PA + Vector((0.45, 0.25, 1.05)))
-    hold_bar(PR, "R", f, GP_A5, 1.27, PA + Vector((-0.45, 0.25, 1.05)))
-# the guard: in the corridor, side-on to the cell, idle (breath, head turns); keys on his right hip toward the bars
-PG = Vector((-0.05, -0.62, 0.0)); G_YAW = -90.0
-for f in list(range(1, 300, 12)) + [300]:
-    br = math.sin(2 * math.pi * f / 230.0 + 1.0)
-    stand(HG, GRc, f, PG + Vector((0, 0.004 * math.sin(f / 37.0), 0)), G_YAW, flex=2.5 + 0.8 * br)
-    key_spine(GRc, f, flex=2.0 + 0.8 * br, twist=-4.0)
-    for s in "LR": hang_hand(GRc, s, f, swing=0.03 if s == "L" else -0.02, out=0.035 if s == "R" else 0.01, bend=0.18)
-for f, yw, pt in ((1, 10, 4), (60, 18, 6), (110, 30, 8), (170, 24, 4), (240, 8, 2), (300, 6, 2)):
-    key_head(GRc, f, yw, pt)
-for f, sm, br in ((1, 0.15, 0.0), (120, 0.25, 0.1), (300, 0.15, 0.0)):
-    key_face(GUARD, f, smile=sm, brow=br)
-blinks(GUARD, [40, 150, 260])
-saccades(GRc, 1, 300, every=50, amp=(2, 4), seed=5)
-# the key ring on the guard's right hip: Child Of his pelvis, clip on the trouser surface (ray cast)
-RING, GKEY, OUTL = O["KeyRing"], O["GuardKey"], O["GuardKeyOutline"]
-fs(1)
-fwd_g = yaw_dir(G_YAW); right_g = Vector((-fwd_g.y, fwd_g.x, 0)) * -1          # rig's right
-hipc = Wh(GUARD, "pelvis.R") if "pelvis.R" in GUARD.pose.bones else Wh(GUARD, "root")
-probe = hipc + right_g * 0.5 + fwd_g * 0.06 + Vector((0, 0, -0.02))
-from mathutils.bvhtree import BVHTree
-def bvh_eval(obj):
-    upd(); dg = bpy.context.evaluated_depsgraph_get(); e = obj.evaluated_get(dg); me = e.to_mesh(); Mw = obj.matrix_world
-    b = BVHTree.FromPolygons([Mw @ v.co for v in me.vertices], [p.vertices[:] for p in me.polygons]); e.to_mesh_clear(); return b
-hit = bvh_eval(G_CL).ray_cast(probe, -right_g, 1.0)
-clip_pt = (hit[0] if hit[0] is not None else hipc + right_g * 0.19) + right_g * 0.008
-RING.location = clip_pt; RING.rotation_euler = (0, 0, math.radians(G_YAW))
+# ================================================================== S1-S3  CELL A (1-545): one place, no relocation.
+# He sits at the desk beside the cell door (facing the right wall, the bars at his right). The guard stands just outside
+# with his keys on his hip. He glances through the bars, memorises the key, files the blank held in his left hand,
+# stands, takes two steps to the door, turns the new key in the lock and pushes the door open.
+DESK, STOOL = O["CELLA_Desk"], O["CELLA_Stool"]
+DESK.location.y -= 1.25; STOOL.location = STOOL.location + Vector((0.03, -1.25, 0.0))
 upd()
-c = RING.constraints.new('CHILD_OF'); c.target = GUARD; c.subtarget = "root"
-fs(1); c.inverse_matrix = (GUARD.matrix_world @ GUARD.pose.bones["root"].matrix).inverted()
-log("ring clip", tuple(round(v, 3) for v in clip_pt))
-# the ring swings a little on its clip (as he breathes and turns)
-RING.rotation_mode = 'XYZ'
-for f in range(1, 301, 10):
-    RING.rotation_euler = (math.radians(4 * math.sin(f / 23.0)), math.radians(3 * math.sin(f / 31.0)), math.radians(G_YAW))
-    RING.keyframe_insert("rotation_euler", frame=f)
-# "memorise every notch": the outline traces the teeth, the key glows warm
-cdat = OUTL.data
-for f, v in ((1, 0.0), (118, 0.0), (185, 1.0), (240, 1.0)):
-    cdat.bevel_factor_end = v; cdat.keyframe_insert("bevel_factor_end", frame=f)
-gm = bpy.data.materials["M_KeyOutline"].node_tree.nodes["Emission"]
-for f, v in ((1, 0.0), (112, 0.0), (125, 9.0), (225, 9.0), (240, 0.0)):
-    gm.inputs["Strength"].default_value = v; gm.inputs["Strength"].keyframe_insert("default_value", frame=f)
-km = bpy.data.materials["M_GuardKey"].node_tree.nodes["Principled BSDF"]
-for f, v in ((1, 0.0), (115, 0.0), (150, 1.2), (220, 1.2), (240, 0.0)):
-    km.inputs["Emission Strength"].default_value = v; km.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
-# his face: focus, eyes on the keys
-fs(1); KEYPT = lambda f: (fs(f), GKEY.matrix_world @ Vector((0.03, 0, 0)))[1]
-for f in (1, 17, 30, 63, 120, 181, 239):
-    tgt = KEYPT(f) if f >= 17 else Vector((-2.0, -1.5, 1.6))
-    look_at(PR, f, tgt, blend=0.85)
-for f, sm, br, sq in ((1, 0.0, 0.0, 0.0), (30, 0.0, -0.3, 0.3), (120, 0.05, -0.5, 0.45), (181, 0.2, -0.3, 0.3), (239, 0.3, 0.0, 0.1)):
-    key_face(PRIS, f, smile=sm, brow=br, squint=sq)
-blinks(PRIS, [8, 100, 200])
-rig_vis(GUARD, 1, True); rig_vis(GUARD, 301, False)
-log("S1 done")
-
-# ================================================================== S2  CELL A desk (240-446): he files the scrap into the key
-# relocation (240): hidden; the camera sits on the guard's key macro and swings to the desk
-cut(PRIS, 239)
-P_SEAT = Vector((0.52, 2.05, 0.62)); S_YAW = 90.0
-fs(240)
-PZ = seat_snap(HP, PR, 240, P_SEAT, S_YAW, P_CL, 0.46, (0.52, 2.05)); P_SEAT.z = PZ
-FEET_S = {"L": Vector((0.84, 2.17, PR.BN["foot.L"].head_local.z)), "R": Vector((0.84, 1.93, PR.BN["foot.R"].head_local.z))}
+P_SEAT = Vector((0.55, 0.80, 0.62)); S_YAW = 90.0
+fs(1)
+PZ = seat_snap(HP, PR, 1, P_SEAT, S_YAW, P_CL, 0.46, (0.55, 0.80)); P_SEAT.z = PZ
+FEET_S = {"L": Vector((0.76, 0.91, PR.BN["foot.L"].head_local.z)), "R": Vector((0.76, 0.69, PR.BN["foot.R"].head_local.z))}
 def pris_seated(f0, f1, flexf, seat, yaw, feet, twistf=lambda f: 0.0, step=10):
     for f in list(range(f0, f1, step)) + [f1]:
         br = 1.2 * math.sin(2 * math.pi * f / 210.0)
         seat_root(HP, PR, f, seat, yaw, flex=flexf(f) * 0.35)
         key_spine(PR, f, flex=flexf(f) * 0.65 + br, twist=twistf(f))
         plant_feet(PR, f, feet, yaw)
-pris_seated(240, 446, pchip([(240, 14.0), (300, 18.0), (400, 18.0), (446, 14.0)]), P_SEAT, S_YAW, FEET_S)
+pris_seated(1, 410, pchip([(1, 8.0), (200, 8.0), (260, 16.0), (390, 18.0), (410, 14.0)]), P_SEAT, S_YAW, FEET_S,
+            twistf=pchip([(1, -14.0), (220, -12.0), (250, 0.0), (410, 0.0)]))
+# the guard, just outside the door bars, side-on; idle
+PG = Vector((0.80, -0.64, 0.0)); G_YAW = -90.0
+for f in list(range(1, 300, 12)) + [300]:
+    br = math.sin(2 * math.pi * f / 230.0 + 1.0)
+    stand(HG, GRc, f, PG + Vector((0, 0.004 * math.sin(f / 37.0), 0)), G_YAW, flex=2.5 + 0.8 * br)
+    key_spine(GRc, f, flex=2.0 + 0.8 * br, twist=-4.0)
+    hang_hand(GRc, "L", f, swing=0.03, out=0.01, bend=0.18)
+    hang_hand(GRc, "R", f, swing=-0.08, out=0.07, bend=0.20)
+for f, yw, pt in ((1, 10, 4), (60, 18, 6), (110, 30, 8), (170, 24, 4), (240, 8, 2), (300, 6, 2)):
+    key_head(GRc, f, yw, pt)
+for f, sm, br in ((1, 0.15, 0.0), (120, 0.25, 0.1), (300, 0.15, 0.0)):
+    key_face(GUARD, f, smile=sm, brow=br)
+blinks(GUARD, [40, 150, 260])
+saccades(GRc, 1, 300, every=50, amp=(2, 4), seed=5)
+rig_vis(GUARD, 1, True); rig_vis(GUARD, 301, False)
+# the key ring on the guard's right hip (belt, front-side): keys hang flat, faces toward the cell
+RING, GKEY, OUTL = O["KeyRing"], O["GuardKey"], O["GuardKeyOutline"]
+fs(1)
+fwd_g = yaw_dir(G_YAW); right_g = -Vector((-fwd_g.y, fwd_g.x, 0))
+hipc = Wh(GUARD, "root")
+from mathutils.bvhtree import BVHTree
+def bvh_eval(obj):
+    upd(); dg = bpy.context.evaluated_depsgraph_get(); e = obj.evaluated_get(dg); me = e.to_mesh(); Mw = obj.matrix_world
+    b = BVHTree.FromPolygons([Mw @ v.co for v in me.vertices], [p.vertices[:] for p in me.polygons]); e.to_mesh_clear(); return b
+probe = hipc + right_g * 0.5 + fwd_g * 0.10 + Vector((0, 0, -0.03))
+hit = bvh_eval(G_CL).ray_cast(probe, -right_g, 1.0)
+clip_pt = (hit[0] if hit[0] is not None else hipc + right_g * 0.19 + fwd_g * 0.10) + right_g * 0.010
+RING.rotation_mode = 'XYZ'; RING.location = clip_pt; RING.rotation_euler = (0, 0, 0)
+upd()
+# key frames in world (X blade down, Z face normal toward the cell = +y), then parented with the world kept
+def kmat(p, ang_deg):
+    X = Matrix.Rotation(math.radians(ang_deg), 3, 'Y') @ Vector((0, 0, -1)); Z = Vector((0, 1, 0)); Y = Z.cross(X)
+    M = Matrix((X, Y, Z)).transposed().to_4x4(); M.translation = p; return M
+loop_bot = clip_pt + Vector((0, 0, -0.052))
+for o, dx, ang, dy in ((GKEY, 0.0, 0.0, 0.006), (O["RingKey0"], -0.012, -22.0, 0.003), (O["RingKey1"], 0.012, 24.0, 0.0), (O["RingKey2"], 0.004, 10.0, -0.003)):
+    o.parent = None; o.matrix_world = kmat(loop_bot + Vector((dx, dy, -0.013)), ang)
+    o.parent = RING; o.matrix_parent_inverse = RING.matrix_world.inverted()
+c = RING.constraints.new('CHILD_OF'); c.target = GUARD; c.subtarget = "root"
+fs(1); c.inverse_matrix = (GUARD.matrix_world @ GUARD.pose.bones["root"].matrix).inverted()
+log("ring clip", tuple(round(v, 3) for v in clip_pt))
+for f in range(1, 301, 10):
+    RING.rotation_euler = (0.0, math.radians(5 * math.sin(f / 23.0)), 0.0); RING.keyframe_insert("rotation_euler", frame=f)
+# "memorise every notch": the outline traces the teeth, the key glows warm
+cdat = OUTL.data
+for f, v in ((1, 0.0), (118, 0.0), (180, 1.0), (240, 1.0)):
+    cdat.bevel_factor_end = v; cdat.keyframe_insert("bevel_factor_end", frame=f)
+gm = bpy.data.materials["M_KeyOutline"].node_tree.nodes["Emission"]
+for f, v in ((1, 0.0), (112, 0.0), (125, 9.0), (215, 9.0), (240, 0.0)):
+    gm.inputs["Strength"].default_value = v; gm.inputs["Strength"].keyframe_insert("default_value", frame=f)
+km = bpy.data.materials["M_GuardKey"].node_tree.nodes["Principled BSDF"]
+for f, v in ((1, 0.0), (115, 0.0), (150, 1.2), (215, 1.2), (240, 0.0)):
+    km.inputs["Emission Strength"].default_value = v; km.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+# ---- the blank in his LEFT hand (pinched at the bow), held over the desk; teeth edge up, the face toward the wall
 FILED = O["FiledKey"]
-KEY_DESK = Matrix.Translation((1.00, 2.13, 0.7615)) @ Matrix.Rotation(math.radians(-90), 4, 'Z')
-key_basis(FILED, 1, KEY_DESK); set_interp(FILED, 'CONSTANT')
-sk = FILED.data.shape_keys.key_blocks["filed"]
-for f, v in ((1, 0.0), (275, 0.0), (300, 0.12), (340, 0.45), (380, 0.85), (403, 1.0)):
-    sk.value = v; sk.keyframe_insert("value", frame=f)
-# left hand flat on the bow end, holding the blank down (lifts off at 405)
-for f in (240, 300, 360, 404):
-    surface_hand(PR, "L", f, Vector((1.005, 2.145, 0.7643)), Vector((1.0, 0.25, 0)), pose="flat_palm", pole=Vector((0.9, 2.6, 0.8)), skin=0.011)
-surface_hand(PR, "L", 425, Vector((0.92, 2.32, 0.762)), Vector((1.0, 0.3, 0)), pose="relaxed", pole=Vector((0.9, 2.7, 0.8)))
-surface_hand(PR, "L", 446, Vector((0.92, 2.32, 0.762)), Vector((1.0, 0.3, 0)), pose="relaxed", pole=Vector((0.9, 2.7, 0.8)))
-# the file in the right hand: strokes along the teeth edge (y) from 275; the file face against the edge (x = 0.99)
-def file_pose(f):
-    stroke = 0.0 if f < 275 or f > 400 else 0.022 * math.sin((f - 275) * 2 * math.pi / 22.0)
-    tip_y = 2.085 + stroke
-    X = Vector((0.05, 1.0, -0.12)).normalized()             # file axis: pointing +y along the edge, a little down to the blank
-    P0 = Vector((0.979, tip_y, 0.7655)) - X * 0.175        # handle centre 17.5 cm behind the contact point
-    if f < 268: P0 = P0 + Vector((-0.06, -0.02, 0.07))     # lifted before the first stroke
-    if f > 404: P0 = P0 + Vector((-0.14, -0.06, 0.06)) * min(1.0, (f - 404) / 14.0)
-    return KM(P0, X, (0, 0, 1))
-FILE.rotation_mode = 'QUATERNION'
-for f in sorted(set(list(range(240, 447, 3)) + [446])):
-    key_prop_hand(PR, "R", f, file_pose(f), R_FILE, pose="wrap_grip", pole=Vector((0.55, 1.55, 0.75)), search=(f % 30 == 0))
-fs(240); FILE.matrix_world = W(PRIS, "wrist.R") @ R_FILE
-c = FILE.constraints.new('CHILD_OF'); c.target = PRIS; c.subtarget = "wrist.R"; c.influence = 1.0
-fs(240); c.inverse_matrix = (PRIS.matrix_world @ PRIS.pose.bones["wrist.R"].matrix).inverted() @ FILE.matrix_world
-FILE.matrix_basis = Matrix.Identity(4)
-FILE.location = (0, 0, 0); FILE.rotation_quaternion = (1, 0, 0, 0)
-vis(FILE, 1, False); vis(FILE, 240, True); vis(FILE, 447, False)
-for f in (240, 268, 330, 400, 425, 446):
-    fs(f); look_at(PR, f, Vector((0.99, 2.07, 0.765)) if f < 430 else Vector((0.99, 2.08, 0.77)), blend=0.95)
-for f, sm, br, sq in ((240, 0.0, -0.4, 0.3), (330, 0.05, -0.6, 0.45), (400, 0.3, -0.2, 0.2), (420, 0.55, 0.2, 0.0), (446, 0.55, 0.2, 0.0)):
-    key_face(PRIS, f, smile=sm, brow=br, squint=sq)
-blinks(PRIS, [262, 352, 415])
-log("S2 done")
-
-# ================================================================== S3  CELL A door (447-540): the key turns, the door swings open
-# matched macro (440 -> 447): the camera sits 1.5 cm off the key bow (frame filled with steel) while the key moves
-# from the desk into the lock; the same key-relative camera both sides (02c_camera)
-cut(PRIS, 446)
-PD = Vector((0.52, 0.44, 0.0))
-LOCK_IN = Vector((0.36, 0.0451, 1.065))
+def K_hold(f):
+    rock = math.radians(3.0 * math.sin(f / 27.0))
+    X = Vector((0, -1, 0)); Y = Vector((0, 0, -1))
+    R = Matrix.Rotation(rock, 3, 'Y') @ Matrix((X, Y, X.cross(Y))).transposed()
+    M = R.to_4x4(); M.translation = Vector((0.985, 0.935, 0.865)); return M
+K_LIFT = KM(Vector((0.80, 0.70, 1.12)), Vector((0, -1, 0)), (0, 0, -1))
 def key_lock(ang):
-    """the key in the inner keyhole: blade along -Y into the lock, bow outside; turned by ang about the blade axis"""
-    R0 = Matrix(((0, 0, -1), (-1, 0, 0), (0, 1, 0))).transposed()      # cols: X -> -y, Y -> +z, Z -> -x
     R0 = Matrix((Vector((0, -1, 0)), Vector((0, 0, 1)), Vector((-1, 0, 0)))).transposed()
-    M = Matrix.Translation(LOCK_IN + Vector((0, 0.021, 0))) @ Matrix.Rotation(math.radians(ang), 4, Vector((0, -1, 0))) @ R0.to_4x4()
-    return M
-def turn(f): return pchip([(447, 0.0), (452, 0.0), (472, 75.0), (540, 75.0)])(f)
-for f in list(range(447, 541, 6)) + [540]:
-    br = math.sin(2 * math.pi * f / 200.0)
-    lean = pchip([(447, 6.0), (480, 5.0), (505, 9.0), (540, 6.0)])(f)
-    stand(HP, PR, f, PD + Vector((0, -0.04 * smoothstep((f - 488) / 30.0), 0)), 0.0, flex=lean + 0.6 * br)
-    key_spine(PR, f, flex=3.0 + 0.6 * br, twist=-6.0)
-key_basis(FILED, 446, KEY_DESK); key_basis(FILED, 447, key_lock(0.0)); set_interp(FILED, 'CONSTANT')
-for f in (447, 452, 458, 464, 470, 476, 482):
-    key_basis(FILED, f, key_lock(turn(f)))
-set_interp(FILED, 'LINEAR')
+    return Matrix.Translation(LOCK_IN + Vector((0, 0.021, 0))) @ Matrix.Rotation(math.radians(ang), 4, Vector((0, -1, 0))) @ R0.to_4x4()
+LOCK_IN = Vector((0.36, 0.0451, 1.065))
+def turn(f): return pchip([(462, 0.0), (466, 0.0), (482, 70.0), (545, 70.0)])(f)
+def key_path(f):
+    if f <= 410: return K_hold(f)
+    if f >= 462: return key_lock(turn(f))
+    return interp_mats([(410, K_hold(410)), (436, K_LIFT), (456, Matrix.Translation((0, 0.05, 0)) @ key_lock(0.0)), (462, key_lock(0.0))], f)
+for f in sorted(set(list(range(1, 483, 3)) + [482])):
+    pole = Vector((1.0, 1.35, 0.75)) if f < 430 else Vector((0.75, 0.95, 0.85))
+    key_prop_hand(PR, "L", f, key_path(f), R_PINCH_PL, pose="pinch", pole=pole, search=(f % 30 == 0))
+fs(1); FILED.matrix_world = W(PRIS, "wrist.L") @ R_PINCH_PL
+c = FILED.constraints.new('CHILD_OF'); c.name = "hand"; c.target = PRIS; c.subtarget = "wrist.L"
+c.inverse_matrix = (PRIS.matrix_world @ PRIS.pose.bones["wrist.L"].matrix).inverted() @ FILED.matrix_world
+FILED.matrix_basis = Matrix.Identity(4)
+# 483: released into the lock; then it rides the door
+c.influence = 1.0; c.keyframe_insert("influence", frame=482); c.influence = 0.0; c.keyframe_insert("influence", frame=483)
 DOOR = O["CellDoor"]
-def door_ang(f): return pchip([(447, 0.0), (488, 0.0), (500, 12.0), (520, 52.0), (545, 70.0)])(f)
+def door_ang(f): return pchip([(1, 0.0), (488, 0.0), (500, 15.0), (520, 55.0), (545, 75.0)])(f)
 DOOR.rotation_mode = 'XYZ'
 for f in (1, 488, 494, 500, 506, 512, 520, 530, 545):
     DOOR.rotation_euler = (0, 0, math.radians(door_ang(f))); DOOR.keyframe_insert("rotation_euler", frame=f)
-for f in (1000,):      # closed again before he is next in the cell (hidden: the camera is in the workshop)
-    DOOR.rotation_euler = (0, 0, math.radians(70)); DOOR.keyframe_insert("rotation_euler", frame=f)
-    DOOR.rotation_euler = (0, 0, 0.0); DOOR.keyframe_insert("rotation_euler", frame=f + 1)
-# the key rides the door after the turn (Child Of the door from 483), until the workshop
-upd()
-c = FILED.constraints.new('CHILD_OF'); c.name = "door"; c.target = DOOR
-c.influence = 0.0; c.keyframe_insert("influence", frame=482); c.influence = 1.0; c.keyframe_insert("influence", frame=483)
-fs(483); c.inverse_matrix = DOOR.matrix_world.inverted()
+DOOR.rotation_euler = (0, 0, math.radians(75)); DOOR.keyframe_insert("rotation_euler", frame=1000)
+DOOR.rotation_euler = (0, 0, 0.0); DOOR.keyframe_insert("rotation_euler", frame=1001)
+fs(483); KL = key_lock(70.0)
+c2 = FILED.constraints.new('CHILD_OF'); c2.name = "door"; c2.target = DOOR
+c2.influence = 0.0; c2.keyframe_insert("influence", frame=482); c2.influence = 1.0; c2.keyframe_insert("influence", frame=483)
+c2.inverse_matrix = DOOR.matrix_world.inverted()
+key_basis(FILED, 482, Matrix.Identity(4)); key_basis(FILED, 483, KL); set_interp(FILED, 'CONSTANT')
 set_interp(FILED, 'CONSTANT', "constraints")
-# right hand pinches the bow and turns it (447-482), then lets go; left hand pushes the door rail (488-512)
-for f in list(range(447, 483, 3)) + [482]:
-    fs(f); key_prop_hand(PR, "R", f, key_lock(turn(f)), R_PINCH_PR, pose="pinch", pole=Vector((0.05, 0.90, 0.85)))
-hang_hand(PR, "R", 498, swing=0.06, bend=0.25); hang_hand(PR, "R", 540, swing=0.04, bend=0.2)
+sk = FILED.data.shape_keys.key_blocks["filed"]
+for f, v in ((1, 0.0), (275, 0.0), (300, 0.12), (340, 0.45), (370, 0.80), (390, 1.0)):
+    sk.value = v; sk.keyframe_insert("value", frame=f)
+# ---- the file in his right hand: across the top edge at the notches, strokes along its length (275-390)
+def file_pose(f):
+    fs(f); Ka = W(PRIS, "wrist.L") @ R_PINCH_PL
+    Xf = (Ka.to_3x3() @ Vector((0, 0, 1))).normalized()          # perpendicular to the key face (+x, toward the wall)
+    Zf = (Ka.to_3x3() @ Vector((0, -1, 0))).normalized()         # up out of the teeth edge
+    Cw = Ka @ Vector((0.050, -0.0085, 0.0013))
+    stroke = 0.0 if (f < 275 or f > 390) else 0.022 * math.sin((f - 275) * 2 * math.pi / 20.0)
+    M = KM(Cw - Xf * (0.12 + stroke) + Zf * 0.0019, Xf, Zf)
+    return M
+FILE_DESK0 = KM(Vector((0.95, 0.62, 0.7605 + 0.0035)), Vector((0.30, 1, 0)), (0, 0, 1))
+def file_path(f):
+    if f < 232: return FILE_DESK0
+    if f < 268:
+        return interp_mats([(232, FILE_DESK0), (250, Matrix.Translation((0, 0, 0.06)) @ file_pose(268)), (268, file_pose(268))], f)
+    return file_pose(f)
+FILE_DESK = KM(Vector((0.97, 0.56, 0.7605 + 0.0035)), Vector((0.25, -1, 0)), (0, 0, 1))
+F392 = None
+for f in sorted(set(list(range(1, 230, 12)) + list(range(230, 393, 2)) + [392])):
+    key_prop_hand(PR, "R", f, file_path(f), R_FILE, pose="wrap_grip", pole=Vector((0.62, 0.30, 0.70)), search=(f % 30 == 0))
+fs(392); F392 = W(PRIS, "wrist.R") @ R_FILE
+for f in range(394, 406, 2):
+    key_prop_hand(PR, "R", f, interp_mats([(392, F392), (405, FILE_DESK)], f), R_FILE, pose="wrap_grip", pole=Vector((0.62, 0.30, 0.70)))
+fs(1); FILE.matrix_world = W(PRIS, "wrist.R") @ R_FILE
+c = FILE.constraints.new('CHILD_OF'); c.target = PRIS; c.subtarget = "wrist.R"
+c.inverse_matrix = (PRIS.matrix_world @ PRIS.pose.bones["wrist.R"].matrix).inverted() @ FILE.matrix_world
+FILE.matrix_basis = Matrix.Identity(4)
+# the file is in his hand (resting on the desk) from frame 1, laid back down at 405
+c.influence = 1.0; c.keyframe_insert("influence", frame=1); c.keyframe_insert("influence", frame=405)
+c.influence = 0.0; c.keyframe_insert("influence", frame=406)
+key_basis(FILE, 1, Matrix.Identity(4)); key_basis(FILE, 405, Matrix.Identity(4))
+key_basis(FILE, 406, FILE_DESK); set_interp(FILE, 'CONSTANT'); set_interp(FILE, 'CONSTANT', "constraints")
+vis(FILE, 1, True); vis(FILE, 548, False)
+# ---- he stands (410-436), two steps to the door (436-462), the key turns (462-482), the door is pushed open (486-512)
+PD = Vector((0.22, 0.52, 0.0))
+stand(HP, PR, 436, Vector((0.70, 0.80, 0.0)), S_YAW, flex=6.0)
+key_spine(PR, 436, flex=4.0)
+for f in (420, 428):
+    u = (f - 410) / 26.0
+    seat_root(HP, PR, f, P_SEAT.lerp(Vector((0.70, 0.80, HP.root_head.z - 0.015)), smoothstep(u)), S_YAW, flex=(14.0 * (1 - u) + 6 * u) * 0.5)
+    key_spine(PR, f, flex=14.0 * (1 - u) + 4.0 * u)
+    plant_feet(PR, f, FEET_S, S_YAW)
+WALKP = path_fn([(436, (0.70, 0.80)), (440, (0.66, 0.78)), (452, (0.38, 0.62)), (462, (0.22, 0.52))])
+def wyaw(f): return pchip([(436, 90.0), (444, 60.0), (456, 10.0), (462, 0.0)])(f)
+HP.walk(WALKP, wyaw, 436, 462, stride=0.55, duty=0.62, lift=0.06, bob=0.012, lean=4.0, step=1)
+for f in list(range(462, 546, 6)) + [545]:
+    br = math.sin(2 * math.pi * f / 200.0)
+    lean = pchip([(462, 5.0), (486, 5.0), (500, 9.0), (545, 6.0)])(f)
+    stand(HP, PR, f, PD + Vector((0, -0.05 * smoothstep((f - 492) / 30.0), 0)), 0.0, flex=lean + 0.6 * br)
+    key_spine(PR, f, flex=3.0 + 0.6 * br, twist=6.0)
+for f in (412, 436, 450, 462, 500, 545):
+    hang_hand(PR, "R", f, swing=0.04, bend=0.25, out=0.02)
 def door_pt(f, local_rest):
     a = math.radians(door_ang(f)); h = Vector((1.15, 0.0, 0.0)); v = Vector(local_rest) - h
     return h + Vector((v.x * math.cos(a) - v.y * math.sin(a), v.x * math.sin(a) + v.y * math.cos(a), v.z))
-RAIL = Vector((0.66, 0.018, 1.25))
-for f in (447, 470):
-    hang_hand(PR, "L", f, swing=0.05, bend=0.25)
-for f in (484, 488, 494, 500, 506, 512):
+RAIL = Vector((0.47, 0.018, 1.25))
+for f in (486, 490, 494, 498, 502):
     P = door_pt(f, RAIL); a = math.radians(door_ang(f))
     nrm = Vector((math.sin(a), -math.cos(a), 0.0))
     surface_hand(PR, "L", f, P, Vector((0, 0, 1)), pose="flat_palm", pole=PD + Vector((0.55, 0.3, 0.9)), normal=nrm, skin=0.026)
-hang_hand(PR, "L", 526, swing=0.08, bend=0.3); hang_hand(PR, "L", 540, swing=0.05, bend=0.2)
-for f, tgt in ((447, LOCK_IN), (482, LOCK_IN), (496, Vector((0.6, -1.0, 1.4))), (540, Vector((0.0, -2.0, 1.8)))):
+hang_hand(PR, "L", 516, swing=0.10, bend=0.35); hang_hand(PR, "L", 545, swing=0.05, bend=0.2)
+# head + face
+fs(1); KEYPT = lambda f: (fs(f), GKEY.matrix_world @ Vector((0.03, 0, 0)))[1]
+for f in (1, 17, 40, 63, 120, 181, 215):
+    tgt = KEYPT(f) if f >= 17 else Vector((1.38, 0.85, 1.0))
+    look_at(PR, f, tgt, blend=0.85)
+for f in (245, 280, 330, 390):
+    fs(f); look_at(PR, f, FILED.matrix_world @ Vector((0.045, 0, 0)), blend=0.95)
+for f, tgt in ((412, FILED.matrix_world @ Vector((0.03, 0, 0))), (440, LOCK_IN), (482, LOCK_IN), (498, Vector((0.6, -1.0, 1.4))), (545, Vector((0.0, -2.0, 1.8)))):
+    if f == 412: fs(412); tgt = FILED.matrix_world @ Vector((0.03, 0, 0))
     look_at(PR, f, tgt, blend=0.9)
-for f, sm, br in ((447, 0.2, -0.2), (482, 0.5, 0.3), (540, 0.4, 0.4)):
-    key_face(PRIS, f, smile=sm, brow=br)
+for f, sm, br, sq in ((1, 0.0, 0.0, 0.0), (30, 0.0, -0.3, 0.3), (120, 0.05, -0.5, 0.45), (181, 0.2, -0.3, 0.3), (240, 0.15, -0.4, 0.3),
+                      (330, 0.05, -0.6, 0.45), (392, 0.5, 0.1, 0.1), (420, 0.55, 0.3, 0.0), (482, 0.5, 0.3, 0.0), (545, 0.4, 0.4, 0.0)):
+    key_face(PRIS, f, smile=sm, brow=br, squint=sq)
+blinks(PRIS, [8, 100, 200, 262, 352, 430, 505])
 rig_vis(PRIS, 1, True); rig_vis(PRIS, 548, False); rig_vis(PRIS, 1140, True)
 vis(FILED, 1, True); vis(FILED, 548, False)
-log("S3 done")
+log("S1-3 done")
 
 # ================================================================== S4-S6  WORKSHOP (543-1147): the boy, the gears, his father's tools, the police lights
 rig_vis(BOY, 1, False); rig_vis(BOY, 536, True); rig_vis(BOY, 1152, False)
@@ -359,6 +376,7 @@ log("S4-6 done")
 
 # ================================================================== S7  CELL A (1148-1242): four years. At the bars again.
 cut(PRIS, 1147)
+PA = Vector((-0.40, 0.42, 0.0))
 for f in list(range(1148, 1243, 12)) + [1242]:
     br = math.sin(2 * math.pi * f / 200.0)
     stand(HP, PR, f, PA, 0.0, flex=4.0 + 0.8 * br)
@@ -439,7 +457,7 @@ for f in list(range(1496, 1857, 10)) + [1856]:
     stand(HP, PR, f, PS, W_YAW, flex=3.0 + 0.8 * br + (2.0 if sawing else 0.0))
     key_spine(PR, f, flex=2.0 + 0.6 * br, twist=(-5.0 if f > 1700 else 0.0))
 for f in (1496, 1700, 1856):
-    hold_bar(PR, "L", f, GP_S1, 1.52, PS + Vector((-0.55, -0.15, 1.0)))
+    hold_bar(PR, "L", f, GP_S1, 1.46, PS + Vector((-0.55, -0.15, 0.95)))
 # right hand: rests on the sill beside the saw (1496-1690), grips it (1700), lifts it to the bar and saws (1725-1807)
 SILL_Z = 1.12
 SAW_REST = KM(Vector((5.36, 3.04, SILL_Z + 0.0165)), Vector((1, 0.15, 0)), (0, 0, 1))
@@ -459,7 +477,7 @@ def saw_pose(f):
     depth = 0.0 if f < 1730 else min(0.024, 0.024 * (f - 1730) / 77.0)
     stroke = 0.0 if f > 1808 else 0.045 * math.sin((f - 1724) * 2 * math.pi / 16.0)
     # blade horizontal, teeth toward +y into the bar; contact at blade local x = 0.14 +- stroke
-    X = Vector((1, 0, 0)); Y = Vector((0, -1, 0)); Z = X.cross(Y)
+    X = Vector((-1, 0, 0)); Y = Vector((0, -1, 0)); Z = X.cross(Y)
     R = Matrix((X, Y, Z)).transposed().to_4x4()
     contact = Vector((BAR_X, 3.125 - 0.014 + depth + 0.0078, CUT_Z))
     R.translation = contact - Matrix((X, Y, Z)).transposed() @ Vector((0.14 + stroke, 0.0, 0.0))
@@ -573,17 +591,22 @@ for f in list(range(2179, 2621, 40)) + [2620]:
         fwd = yaw_dir(B2_YAW); lat = Vector((-fwd.y, fwd.x, 0)) * sg
         surface_hand(PR, s, f, kn + fwd * 0.07 - lat * 0.03 + Vector((0, 0, 0.055)), (fwd * 0.7 - lat * 0.5).normalized(), pose="relaxed",
                      pole=kn + lat * 0.4 + Vector((0, 0, 0.35)) - fwd * 0.2, normal=Vector((0, 0, -1)), skin=0.03)
-for f, yw, pt in ((2179, 0, 10), (2260, -18, 4), (2340, -6, 14), (2420, 10, 8), (2500, 0, 18), (2560, -4, 6), (2620, 0, 4)):
+for f, yw, pt in ((2179, 0, 3), (2260, -18, 0), (2340, -6, 5), (2420, 10, 2), (2500, 0, 7), (2560, -4, 1), (2620, 0, 0)):
     key_head(PR, f, yw, pt)
 for f, sm, br, sq in ((2179, -0.2, -0.3, 0.1), (2300, -0.3, -0.4, 0.2), (2450, -0.35, -0.2, 0.2), (2560, -0.1, 0.1, 0.1), (2620, 0.0, 0.0, 0.0)):
     key_face(PRIS, f, smile=sm, brow=br, squint=sq)
 blinks(PRIS, [2215, 2290, 2370, 2440, 2520, 2590])
 saccades(PR, 2179, 2620, every=60, amp=(2, 3), seed=4)
-# the hair greys over the decades (one model, one hair mesh)
+# the hair greys over the decades (one model, one hair mesh): toward a desaturated, lighter copy of the same strand texture
 for m_ in bpy.data.materials:
     nd = m_.node_tree.nodes.get("AGE_MIX") if m_.use_nodes else None
     if nd:
-        for f, v in ((1, 0.0), (2240, 0.0), (2520, 0.92), (2815, 0.92)):
+        src = nd.inputs['A'].links[0].from_socket if nd.inputs['A'].is_linked else None
+        if src is not None:
+            hs = m_.node_tree.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.12
+            hs.inputs["Value"].default_value = 2.6
+            m_.node_tree.links.new(src, hs.inputs["Color"]); m_.node_tree.links.new(hs.outputs["Color"], nd.inputs['B'])
+        for f, v in ((1, 0.0), (2240, 0.0), (2520, 0.85), (2815, 0.85)):
             nd.inputs["Factor"].default_value = v; nd.inputs["Factor"].keyframe_insert("default_value", frame=f)
 # time-lapse light through the window: day/night cycles (sun patch sweeps), then dusk for the ending
 SW = O["SOL_Win"]
@@ -607,8 +630,8 @@ for f in list(range(2621, 2816, 12)) + [2815]:
     stand(HP, PR, f, PS2, W_YAW, flex=5.0 + 0.8 * br)
     key_spine(PR, f, flex=5.0 + 0.7 * br)
 for f in (2621, 2815):
-    hold_bar(PR, "L", f, GP_S1, 1.52, PS2 + Vector((-0.55, -0.15, 1.0)))
-    hold_bar(PR, "R", f, GP_S2, 1.50, PS2 + Vector((0.55, -0.15, 1.0)))
+    hold_bar(PR, "L", f, GP_S1, 1.40, PS2 + Vector((-0.55, -0.15, 0.9)))
+    hold_bar(PR, "R", f, GP_S2, 1.38, PS2 + Vector((0.55, -0.15, 0.9)))
 for f, tgt in ((2621, Vector((5.2, 10.4, 0.3))), (2700, Vector((5.2, 10.4, 0.3))), (2760, Vector((5.1, 9.0, 1.2))), (2815, Vector((5.1, 8.0, 1.4)))):
     look_at(PR, f, tgt, blend=0.85)
 for f, sm, br in ((2621, 0.0, 0.2), (2720, 0.15, 0.3), (2815, 0.25, 0.2)):
