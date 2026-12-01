@@ -173,7 +173,7 @@ def ice_mat():
     # streaks: noise stretched along x (the scrape direction)
     st = nt.nodes.new("ShaderNodeTexNoise"); st.inputs["Scale"].default_value = 2.2; st.inputs["Detail"].default_value = 10.0
     st.inputs["Roughness"].default_value = 0.6
-    smp = nt.nodes.new("ShaderNodeMapping"); smp.inputs["Scale"].default_value = (0.05, 1.0, 5.5)
+    smp = nt.nodes.new("ShaderNodeMapping"); smp.inputs["Scale"].default_value = (0.07, 1.0, 3.2)
     smp.inputs["Rotation"].default_value = (0.0, math.radians(4.0), 0.0)
     L(tc.outputs["Object"], smp.inputs["Vector"]); L(smp.outputs["Vector"], st.inputs["Vector"])
     st2 = nt.nodes.new("ShaderNodeTexNoise"); st2.inputs["Scale"].default_value = 0.6; st2.inputs["Detail"].default_value = 3.0
@@ -183,7 +183,10 @@ def ice_mat():
     dist = m_('ABSOLUTE', m_('SUBTRACT', sepo.outputs["Z"], core_z))
     thr = m_('ADD', 0.36, m_('MULTIPLY', dist, 0.22))
     streak = m_('GREATER_THAN', st.outputs["Fac"], thr)
-    core = m_('LESS_THAN', dist, m_('ADD', 0.12, m_('MULTIPLY', st2.outputs["Fac"], 0.18)))
+    st3 = nt.nodes.new("ShaderNodeTexNoise"); st3.inputs["Scale"].default_value = 1.1; st3.inputs["Detail"].default_value = 6.0
+    sm3 = nt.nodes.new("ShaderNodeMapping"); sm3.inputs["Scale"].default_value = (0.35, 1.0, 1.4); L(tc.outputs["Object"], sm3.inputs["Vector"]); L(sm3.outputs["Vector"], st3.inputs["Vector"])
+    # the core is worn through in ragged patches (a scrape, not a painted stripe)
+    core = m_('MULTIPLY', m_('LESS_THAN', dist, m_('ADD', 0.10, m_('MULTIPLY', st2.outputs["Fac"], 0.16))), m_('GREATER_THAN', st3.outputs["Fac"], 0.42))
     mask = m_('MULTIPLY', m_('MULTIPLY', band, yy), m_('MULTIPLY', xm, m_('MAXIMUM', streak, core)))
     mix3 = nt.nodes.new("ShaderNodeMix"); mix3.data_type = 'RGBA'; L(mask, mix3.inputs["Factor"])
     L(mix2.outputs["Result"], mix3.inputs["A"]); mix3.inputs["B"].default_value = (*PAINT_RED, 1)
@@ -234,10 +237,24 @@ SPUR_Y = max(low) - 1.5
 from mathutils import noise as mnoise, Vector
 # the berg's lane side is one steep ice cliff: the waterline foot is the contact, the face above leans back;
 # the face keeps small irregular facets (only ever pushed AWAY from the lane)
+_wall = []
 for v in me.vertices:
     lim = SPUR_Y - 0.15 if v.co.z < 3.5 else SPUR_Y - 1.2 - 0.22 * (v.co.z - 3.5)
+    if v.co.y > lim + 0.6: _wall.append(v.index)          # near the cliff plane: these get the cliff's own ice texture
     if v.co.y > lim:
-        v.co.y = lim - (v.co.y - lim) * 0.05 - 0.20 * (1.0 + max(-1.0, min(1.0, 1.6 * mnoise.fractal(Vector((v.co.x * 0.55, v.co.z * 0.55, 3.1)), 0.6, 2.1, 4)))) * (0.4 if v.co.z < 3.5 else 1.0)
+        _wall.append(v.index)
+        v.co.y = lim - (v.co.y - lim) * 0.05 - 0.32 * (1.0 + max(-1.0, min(1.0, 1.4 * mnoise.fractal(Vector((v.co.x * 0.16, v.co.z * 0.22, 3.1)), 0.5, 2.0, 2)))) * (0.4 if v.co.z < 3.5 else 1.0)
+# the clamped cliff gets the same natural ice as the rest: smoothed seams, then an INWARD-only displacement
+# (mid level 1.0: every offset points away from the lane), only on the cliff's vertex group
+vg = BERG.vertex_groups.new(name="cliff"); vg.add(sorted(set(_wall)), 1.0, 'REPLACE')
+sm_ = BERG.modifiers.new("cliff_smooth", 'SMOOTH'); sm_.factor = 0.6; sm_.iterations = 6; sm_.vertex_group = "cliff"
+d5 = BERG.modifiers.new("cliff_ice", 'DISPLACE'); d5.texture = t3; d5.strength = 0.5; d5.mid_level = 1.0
+d5.texture_coords = 'GLOBAL'; d5.vertex_group = "cliff"
+d6 = BERG.modifiers.new("cliff_fine", 'DISPLACE'); d6.texture = t4; d6.strength = 0.12; d6.mid_level = 1.0
+d6.texture_coords = 'GLOBAL'; d6.vertex_group = "cliff"
+bpy.context.view_layer.objects.active = BERG
+for md in list(BERG.modifiers): bpy.ops.object.modifier_apply(modifier=md.name)
+me = BERG.data
 SPUR_Y = max(v.co.y for v in me.vertices if v.co.z > -12)
 for p_ in me.polygons: p_.use_smooth = True
 SMEAR_Z = (0.6, 2.6)
@@ -548,18 +565,29 @@ for m in LIN.data.materials:
         L_(tc_.outputs["Object"], mp_.inputs["Vector"])
         sw_ = nt_.nodes.new("ShaderNodeSeparateXYZ"); L_(mp_.outputs["Vector"], sw_.inputs[0])
         cxz = nt_.nodes.new("ShaderNodeCombineXYZ"); L_(sw_.outputs["X"], cxz.inputs[0]); L_(sw_.outputs["Z"], cxz.inputs[1])
-        br_ = nt_.nodes.new("ShaderNodeTexBrick"); br_.inputs["Scale"].default_value = 1.0; br_.inputs["Mortar Size"].default_value = 0.012
+        br_ = nt_.nodes.new("ShaderNodeTexBrick"); br_.inputs["Scale"].default_value = 1.0; br_.inputs["Mortar Size"].default_value = 0.008
         br_.inputs["Brick Width"].default_value = 1.0; br_.inputs["Row Height"].default_value = 0.25; br_.offset = 0.5
-        br_.inputs["Color1"].default_value = (1, 1, 1, 1); br_.inputs["Color2"].default_value = (0.92, 0.92, 0.92, 1); br_.inputs["Mortar"].default_value = (0, 0, 0, 1)
+        br_.inputs["Color1"].default_value = (1, 1, 1, 1); br_.inputs["Color2"].default_value = (0.86, 0.86, 0.86, 1); br_.inputs["Mortar"].default_value = (0.25, 0.25, 0.25, 1)
         L_(cxz.outputs[0], br_.inputs["Vector"])
-        rv_ = nt_.nodes.new("ShaderNodeTexVoronoi"); rv_.inputs["Scale"].default_value = 60.0; L_(cxz.outputs[0], rv_.inputs["Vector"])
-        rr_ = nt_.nodes.new("ShaderNodeMath"); rr_.operation = 'LESS_THAN'; rr_.inputs[1].default_value = 0.08; L_(rv_.outputs["Distance"], rr_.inputs[0])
-        bp_ = nt_.nodes.new("ShaderNodeBump"); bp_.inputs["Strength"].default_value = 0.45; bp_.inputs["Distance"].default_value = 0.4
-        hh_ = nt_.nodes.new("ShaderNodeMath"); hh_.operation = 'ADD'; L_(br_.outputs["Fac"], hh_.inputs[0]); L_(rr_.outputs[0], hh_.inputs[1])
-        L_(hh_.outputs[0], bp_.inputs["Height"]); L_(bp_.outputs["Normal"], p.inputs["Normal"])
+        def mm_(op, a, b):
+            n_ = nt_.nodes.new("ShaderNodeMath"); n_.operation = op
+            for i_, x_ in enumerate((a, b)):
+                if isinstance(x_, (int, float)): n_.inputs[i_].default_value = x_
+                else: L_(x_, n_.inputs[i_])
+            return n_.outputs[0]
+        sx_ = nt_.nodes.new("ShaderNodeSeparateXYZ"); L_(cxz.outputs[0], sx_.inputs[0])
+        rr_ = nt_.nodes.new("ShaderNodeMath"); rr_.operation = 'MULTIPLY'
+        L_(mm_('GREATER_THAN', mm_('COSINE', mm_('MULTIPLY', sx_.outputs["X"], 6.2832 * 60.0), 0), 0.93), rr_.inputs[0])
+        L_(mm_('GREATER_THAN', mm_('COSINE', mm_('MULTIPLY', sx_.outputs["Y"], 6.2832 * 8.0), 0), 0.80), rr_.inputs[1])
+        # no Bump node (it cost ~10 s a frame): dark seam lines and plate tone in the colour, rivet heads lighter and glossier
         tone = nt_.nodes.new("ShaderNodeMix"); tone.data_type = 'RGBA'; tone.blend_type = 'MULTIPLY'; tone.inputs["Factor"].default_value = 1.0
         tone.inputs["A"].default_value = p.inputs["Base Color"].default_value[:]; L_(br_.outputs["Color"], tone.inputs["B"])
-        L_(tone.outputs["Result"], p.inputs["Base Color"])
+        riv = nt_.nodes.new("ShaderNodeMix"); riv.data_type = 'RGBA'; riv.blend_type = 'MIX'; L_(rr_.outputs[0], riv.inputs["Factor"])
+        L_(tone.outputs["Result"], riv.inputs["A"]); riv.inputs["B"].default_value = tuple(min(1.0, c_ * 2.6) for c_ in p.inputs["Base Color"].default_value[:3]) + (1,)
+        L_(riv.outputs["Result"], p.inputs["Base Color"])
+        rgh = nt_.nodes.new("ShaderNodeMapRange"); L_(rr_.outputs[0], rgh.inputs["Value"])
+        rgh.inputs["To Min"].default_value = p.inputs["Roughness"].default_value; rgh.inputs["To Max"].default_value = 0.18
+        L_(rgh.outputs["Result"], p.inputs["Roughness"])
     if m.name.startswith("Color_D06"): p.inputs["Base Color"].default_value = (0.95, 0.62, 0.12, 1)
     if "Glass" in m.name: p.inputs["Emission Color"].default_value = (1.0, 0.75, 0.4, 1); p.inputs["Emission Strength"].default_value = 3.0
 # plates of hull paint over the letter recesses: ray-sample the hull's outer envelope (window max ignores the recesses)

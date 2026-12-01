@@ -38,8 +38,8 @@ for m in bpy.data.materials:
     if m.use_nodes:
         for n in [n for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image is None]:
             m.node_tree.nodes.remove(n); print("REMOVED empty image node in", m.name)
-# render budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 10-20 samples, OIDN
-sc.cycles.samples = 20; sc.cycles.adaptive_min_samples = 10; sc.cycles.adaptive_threshold = 0.06
+# render budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 8-16 samples, OIDN
+sc.cycles.samples = 16; sc.cycles.adaptive_min_samples = 8; sc.cycles.adaptive_threshold = 0.06
 bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
 bpy.ops.file.pack_all()
 for snd in bpy.data.sounds:
