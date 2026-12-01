@@ -424,6 +424,15 @@ for o in (SYR, TWZ, PIN):
     o.data.transform(o.matrix_world); o.matrix_world = Matrix.Identity(4)
     c_ = sum((v.co for v in o.data.vertices), Vector()) / len(o.data.vertices)
     o.data.transform(Matrix.Translation(-c_)); o.location = c_
+    want = 0 if o.name == "Tweezers" else 2           # long axis: X for the tweezers, Z for syringe and pin
+    vs_ = [v.co for v in o.data.vertices]; ext = [max(v[i] for v in vs_) - min(v[i] for v in vs_) for i in range(3)]
+    la = max(range(3), key=lambda i: ext[i])
+    if la != want:
+        src_ = Vector([1.0 if i == la else 0.0 for i in range(3)]); dst_ = Vector([1.0 if i == want else 0.0 for i in range(3)])
+        o.data.transform(src_.rotation_difference(dst_).to_matrix().to_4x4())
+    if o.name == "Tweezers":                          # thinnest axis up (lies flat)
+        vs_ = [v.co for v in o.data.vertices]; ext = [max(v[i] for v in vs_) - min(v[i] for v in vs_) for i in range(3)]
+        if ext[1] < ext[2]: o.data.transform(Matrix.Rotation(math.pi / 2, 4, 'X'))
     print("PROP", o.name, o.dimensions, "centre", c_)
 # the logo sign on the back wall, left of the vet (DA KRAS FILMS, readable in the clinic wide)
 logo = bpy.data.images.load(os.path.join(PKG, "..", "assets", "brand", "DaKrasFilms_logo_dark.png")); logo.name = "DaKrasFilms_logo_dark"
