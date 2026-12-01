@@ -241,12 +241,12 @@ fs(20); face = Wh(STW.rig, "head") + Vector((0, -0.02, 0.06))
 K1 = []
 for f, loc, tgt, lens in ((1, (0.30, RAIL_Y - 2.65, DZ + 1.50), (-0.26, RAIL_Y + 0.30, DZ + 1.18), 32.0),
                           (60, (0.22, RAIL_Y - 2.50, DZ + 1.52), (-0.25, RAIL_Y + 0.30, DZ + 1.20), 32.0),
-                          (84, (0.30, RAIL_Y - 2.35, DZ + 1.52), (-0.22, RAIL_Y + 0.30, DZ + 1.22), 32.0)):
+                          (92, (0.22, RAIL_Y - 2.45, DZ + 1.52), (-0.27, RAIL_Y + 0.30, DZ + 1.20), 32.0)):
     y, p = aim(loc, tgt); K1.append((f, Vector(loc), y, p, lens))
 # whip to the berg (yaw 90 -> -90 via 0: across the hull and the open sea), then the push to the spur
 tgt_b = Vector((0.0, -128.0, 9.0))
-K1.append((99, Vector((1.6, RAIL_Y - 3.4, DZ - 0.8)), 8.0, -4.0, 30.0))
-loc = Vector((2.2, RAIL_Y - 4.5, DZ + 2.0)); y, p = aim(loc, tgt_b); K1.append((112, loc, -90.0 + (y + 90.0), p, 40.0))
+K1.append((106, Vector((1.6, RAIL_Y - 3.4, DZ - 0.8)), 8.0, -4.0, 30.0))
+loc = Vector((2.2, RAIL_Y - 4.5, DZ + 2.0)); y, p = aim(loc, tgt_b); K1.append((119, loc, -90.0 + (y + 90.0), p, 40.0))
 # the push ends at the spur front with the smear starting at frame centre
 hit = berg_hit((-6.0, -90.0, 1.8), (0, -1, 0))
 s0 = hit[0] if hit[0] else Vector((-6.0, SPUR_Y - 1.0, 1.8))
@@ -257,10 +257,10 @@ for f, x in ((278, -11.0), (340, -4.0), (400, 3.0), (450, 8.0)):
     h_ = berg_hit((x, -95.0, 1.8), (0, -1, 0))
     sp = h_[0] if h_[0] else Vector((x, SPUR_Y, 1.8))
     n = h_[1].copy() if h_[0] else Vector((0, 1, 0)); n.z = 0; n.normalize()
-    loc = sp + n * 20.0 + Vector((-3.0, 0, 0)); loc.z = 2.4; y, p = aim(loc, sp + Vector((2.0, 0, 2.4)))
+    loc = sp + n * 28.0 + Vector((-4.0, 0, 0)); loc.z = 1.8; y, p = aim(loc, sp + Vector((2.5, 0, 3.2)))
     K1.append((f, loc, y, p, 32.0)); mac.append((f, sp))
 # --- fly back over the debris to him at the rail (he looks down at the debris)
-loc = Vector((10.0, SPUR_Y + 26.0, 6.0)); y, p = aim(loc, (0.0, 10.0, 4.0)); K1.append((500, loc, y, p, 30.0))
+loc = Vector((10.0, SPUR_Y + 34.0, 6.0)); y, p = aim(loc, (0.0, 10.0, 4.0)); K1.append((464, loc, y, p, 30.0))
 loc = Vector((8.0, -60.0, 6.0)); y, p = aim(loc, (0.0, 10.0, 3.0)); K1.append((532, loc, y, p, 30.0))
 loc = Vector((4.0, -17.0, 2.6)); y, p = aim(loc, (0.0, 10.4, 1.2)); K1.append((562, loc, y, p, 26.0))
 loc = Vector((2.0, -5.0, 2.4)); y, p = aim(loc, (0.0, 10.4, 2.6)); K1.append((596, loc, y, p, 26.0))
@@ -287,8 +287,8 @@ _yl = SPUR_Y - 0.9
 _h = berg_hit((80.0, _yl, 1.5), (-1, 0, 0)); _hx = _h[0].x if _h[0] else 16.0
 _h2 = berg_hit((80.0, SPUR_Y - 1.8, 1.6), (-1, 0, 0)); _hx2 = _h2[0].x if _h2[0] else _hx
 CLOSE = Vector((max(_hx, _hx2) + 4.5, SPUR_Y - 1.8, 1.7)); C_TGT = Vector((_hx - 7.0, SPUR_Y - 0.3, 1.4))
-loc = Vector((_hx + 9.0, SPUR_Y - 3.0, 2.2)); y, p = aim(loc, C_TGT); K1.append((800, loc, y, p, 30.0))
-y, p = aim(CLOSE, C_TGT); K1.append((SWAP1 - 1, CLOSE, y, p, 36.0))
+loc = NIGHT_LOC + Vector((-4.5, 0.5, 0.4)); y, p = aim(loc, TIP + Vector((2, -1, 1.2))); K1.append((800, loc, y, p, 30.0))
+CLOSE = NIGHT_LOC + Vector((-6.5, 0.6, 0.5)); y, p = aim(CLOSE, TIP + Vector((1.5, -0.5, 1.2))); K1.append((SWAP1 - 1, CLOSE, y, p, 32.0))
 log("night close camera", tuple(round(c, 2) for c in CLOSE), "berg flank x", round(_hx, 2))
 # yaw continuity for the whips: 90 -> -90 must pass through 0 (decreasing), not through 180
 def unwrap(keys):
@@ -318,10 +318,11 @@ K2 = []
 STK_T = pt + Vector(((U_S - 0.5) * 0.24, (V_S - 0.5) * 0.32, 0.0))
 loc = STK_T + Vector((0.0, -0.10, 0.34)); K2.append((SWAP1, loc, 90.0, -74.0, 30.0))
 loc = pt + Vector((0.0, -0.10, 0.62)); K2.append((834, loc, 90.0, -86.0, 24.0))
-loc = pt + Vector((0.0, -0.16, 0.60)); K2.append((838, loc, 90.0, -84.0, 24.0))
+K2.append((840, Vector((pt.x + 0.05, -1.00, 1.45)), 25.0, -45.0, 24.0))
+K2.append((845, Vector((X0 - 0.05, -1.05, 1.38)), 55.0, -6.0, 23.0))
 fs(846); face = Wh(STW.rig, "head") + Vector((0, 0, 0.02))
-DR_CAM = Vector((X0 - 0.12, -1.02, 1.24))
-y, p = aim(DR_CAM, face); K2.append((846, DR_CAM, y, p, 22.0))
+DR_CAM = Vector((X0 - 0.12, -1.08, 1.33))
+y, p = aim(DR_CAM, face); K2.append((852, DR_CAM, y, p, 22.0))
 K2.append((870, DR_CAM + Vector((0.04, 0.01, 0.02)), y, p + 1.0, 22.0))
 fs(895); face2 = Wh(STW.rig, "head") + Vector((0, 0, 0.05))
 y, p = aim(DR_CAM + Vector((0.1, 0.02, 0.04)), face2); K2.append((900, DR_CAM + Vector((0.1, 0.02, 0.04)), y, p, 22.0))
@@ -341,6 +342,7 @@ band_z = sc["MODEL_BAND_Z"]
 ms = MODEL.scale.x; mx0 = MODEL.location.x; my = MODEL.location.y
 side_y = my - LANE_Y * 0 - (sc["LANE_Y"] - SPUR_Y) * ms - 0.0     # starboard side of the model (half-beam scaled)
 side_y = my - (LANE_Y - SPUR_Y) * ms
+K2.append((1024, Vector((mx0 - 1.75, my + 0.30, 1.32)), -20.0, -14.0, 26.0))
 K2.append((1040, Vector((mx0 - 1.05, side_y - 0.22, band_z + 0.06)), 7.0, -2.0, 28.0))
 K2.append((1090, Vector((mx0 - 0.60, side_y - 0.16, band_z)), 5.0, 0.0, 28.0))
 K2.append((1150, Vector((mx0 - 0.05, side_y - 0.14, band_z)), 3.0, 0.0, 28.0))
@@ -370,7 +372,7 @@ K2 = unwrap(K2)
 pl = PC.location.copy(); pdir = PC.matrix_world.to_3x3() @ Vector((0, 0, -1))
 py_, pp_ = math.degrees(math.atan2(pdir.y, pdir.x)), math.degrees(math.asin(pdir.z))
 K3 = [(SWAP2, pl, py_, pp_, PC.data.lens)]
-for f, loc, ln in ((1335, (-10.0, -22.0, 8.0), 28.0), (1395, (-60.0, -50.0, 10.0), 26.0), (END, (-105.0, -100.0, 12.0), 24.0)):
+for f, loc, ln in ((1335, (-10.0, -22.0, 8.0), 28.0), (1395, (-60.0, -50.0, 10.0), 26.0), (END, (-130.0, -112.0, 13.0), 24.0)):
     y, p = aim(loc, (0.0, -132.0, 10.0)); K3.append((f, Vector(loc), y, p, ln))
 K3 = unwrap(K3)
 if K3[0][2] - K3[1][2] > 180: pass
@@ -405,7 +407,7 @@ for f, v in ((1, 4.2), (656, 4.2), (680, 0.0), (SWAP1 - 1, 0.0), (SWAP1, 4.2), (
     SUN.data.energy = v; SUN.data.keyframe_insert("energy", frame=f)
 for f, v in ((1, 0.0), (654, 0.0), (676, 1.8), (SWAP1 - 1, 1.8), (SWAP1, 0.0), (END, 0.0)):
     MOON.data.energy = v; MOON.data.keyframe_insert("energy", frame=f)
-for f, v in ((1, 0.0), (654, 0.0), (676, 0.9), (SWAP1 - 1, 0.9), (SWAP1, 0.0), (END, 0.0)):
+for f, v in ((1, 0.0), (654, 0.0), (676, 0.9), (808, 0.9), (SWAP1 - 1, 4.5), (SWAP1, 4.0), (SWAP1 + 9, 0.0), (END, 0.0)):   # the spark glow flashes up and clears in the darkroom
     sc.view_settings.exposure = v; sc.view_settings.keyframe_insert("exposure", frame=f)
 MOONM = bpy.data.materials.new("M_Moon"); MOONM.use_nodes = True; mn = MOONM.node_tree
 for n_ in list(mn.nodes):

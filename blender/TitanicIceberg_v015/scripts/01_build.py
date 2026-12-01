@@ -187,7 +187,9 @@ def ice_mat():
     em = nt.nodes.new("ShaderNodeMapRange"); em.inputs["From Min"].default_value = 0.0; em.inputs["From Max"].default_value = 0.06
     em.inputs["To Min"].default_value = 0.35; em.inputs["To Max"].default_value = 0.0; L(vor.outputs["Distance"], em.inputs["Value"])
     p.inputs["Emission Color"].default_value = (0.1, 0.6, 1.0, 1)
-    L(m_('MULTIPLY', m_('MULTIPLY', fz.outputs[0], 0.02), m_('SUBTRACT', 1.0, mask)), p.inputs["Emission Strength"])
+    L(m_('ADD', m_('MULTIPLY', m_('MULTIPLY', fz.outputs[0], 0.02), m_('SUBTRACT', 1.0, mask)), m_('MULTIPLY', mask, 0.35)), p.inputs["Emission Strength"])
+    _ec = nt.nodes.new("ShaderNodeMix"); _ec.data_type = 'RGBA'; L(mask, _ec.inputs["Factor"]); _ec.inputs["A"].default_value = (0.1, 0.6, 1.0, 1); _ec.inputs["B"].default_value = (*PAINT_RED, 1)
+    L(_ec.outputs["Result"], p.inputs["Emission Color"])
     # crystal bump (fine voronoi + noise), stronger facets
     v2 = nt.nodes.new("ShaderNodeTexVoronoi"); v2.inputs["Scale"].default_value = 4.0; L(tc.outputs["Object"], v2.inputs["Vector"])
     n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 9.0; L(tc.outputs["Object"], n2.inputs["Vector"])
@@ -196,7 +198,7 @@ def ice_mat():
     L(hsum, bp.inputs["Height"]); L(bp.outputs["Normal"], p.inputs["Normal"])
     return m
 
-PAINT_RED = (0.62, 0.05, 0.015)
+PAINT_RED = (0.78, 0.06, 0.02)
 def blob(loc, scale, subd=5):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=subd, radius=1.0, location=loc)
     o = bpy.context.active_object; o.scale = scale; bpy.ops.object.transform_apply(scale=True)
@@ -883,7 +885,8 @@ L(mxw.outputs[0], [n for n in nt.nodes if n.type == 'OUTPUT_WORLD'][0].inputs["S
 #       a moon for the night replay (from behind the night camera)
 def sun_dir_rot(d):
     return Vector(d).normalized().to_track_quat('-Z', 'Y').to_euler()
-SUN = light("SUN_Dawn", 'SUN', 4.2, (0, 0, 50), rot=sun_dir_rot((-0.80, 0.22, -0.32)), size=1.5, color=(1.0, 0.72, 0.48), c=C_SEA)
+SUN = light("SUN_Dawn", 'SUN', 4.2, (0, 0, 50), rot=sun_dir_rot((-0.85, -0.25, -0.35)), size=1.5, color=(1.0, 0.72, 0.48), c=C_SEA)
+light("SHIP_FaceFill", 'AREA', 160.0, (0.6, 7.4, DZ + 2.3), rot=sun_dir_rot((-0.2, 0.9, -0.35)), size=2.5, color=(1.0, 0.82, 0.68), c=C_SHIP)
 MOON = light("SUN_Moon", 'SUN', 0.0, (0, 0, 60), rot=sun_dir_rot((-0.70, 0.35, -0.55)), size=1.0, color=(0.55, 0.68, 1.0), c=C_SEA)
 # finale mist: a thin homogeneous volume slab over the sea (hidden until the finale, keyed in 02)
 bpy.ops.mesh.primitive_cylinder_add(radius=330, depth=14, location=(0, -120, 5), vertices=48)
