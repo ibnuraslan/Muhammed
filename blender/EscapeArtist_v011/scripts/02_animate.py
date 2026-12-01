@@ -1,0 +1,628 @@
+"""EscapeArtist v011 stage B: staging, acting, props (keyed in time order), then 02c_camera.py (the ONE camera, flashes, VO).
+blender -b a.blend --python 02_animate.py -- <vo.mp3> <out.blend> [no_camera]
+Built to the client's VO from the start (vo_words.json, frame = 1 + round(t*60)); END 2815.
+Scene changes happen inside the camera move, through a light that fills the frame (lamp, police light, searchlight, slot,
+doorway) or a matched key macro; characters relocate only while the camera cannot see them."""
+import bpy, bmesh, sys, math, random, json, os
+from mathutils import Vector, Matrix, Quaternion, Euler
+PIPE = "/home/user/Muhammed/blender/pipeline"
+HERE = os.path.dirname(os.path.abspath(__file__))
+exec(open(PIPE + "/anim_lib.py").read())
+exec(open(PIPE + "/hand_poses.py").read())
+exec(open(HERE + "/lib_anim.py").read())
+args = sys.argv[sys.argv.index("--") + 1:]
+VO, OUT = args[0], args[1]
+NOCAM = len(args) > 2
+random.seed(34)
+END = 2815
+LOG = []
+def log(*a):
+    s = " ".join(str(x) for x in a); LOG.append(s); print("LOG", s)
+O = bpy.data.objects
+PRIS, GUARD, BOY = O["Pris"], O["Guard"], O["Boy"]
+P_CL, G_CL, B_CL = O["Pris.clothes"], O["Guard.clothes"], O["Boy.clothes"]
+for o in O:
+    for m in getattr(o, "modifiers", []):
+        if m.type == 'SUBSURF': m.show_viewport = False
+def F(t): return 1 + round(t * 60)
+WX = 40.0
+BENCH_TOP, BENCH_Y = sc["BENCH_TOP"], sc["BENCH_Y"]
+
+# ================================================================== rigs
+CTRL = {}
+for r in (PRIS, GUARD, BOY):
+    CTRL[r.name] = make_human_ctrl(r)
+    add_hand_limits(r)
+    for pb in r.pose.bones: pb.rotation_mode = 'QUATERNION'
+    for s in "LR":
+        lo = r.pose.bones["lowerarm01." + s]; lo.use_ik_limit_x = True; lo.ik_min_x = math.radians(-40); lo.ik_max_x = math.radians(145)
+PR, GRc, BRc = CTRL["Pris"], CTRL["Guard"], CTRL["Boy"]
+HP, HG, HB = Human(PR), Human(GRc), Human(BRc)
+HUM = {"Pris": HP, "Guard": HG, "Boy": HB}
+exec(open(HERE + "/lib_story.py").read())
+
+def rig_vis(rig, f, show):
+    for o in [rig] + [c for c in rig.children]:
+        vis(o, f, show)
+
+# ---- grip calibrations (prop relative to the wrist bone)
+R_PINCH_PR = pinch_rel(PRIS, "R")
+R_PINCH_BR = pinch_rel(BOY, "R")
+def wrap_axis_rel(rig, s, grip_local, axis_local=Vector((1, 0, 0)), fwd_local=None):
+    """prop frame in the wrist frame for a wrap grip whose handle axis (prop local `axis_local`) runs across the palm
+    (toward the index side) and whose grip point `grip_local` sits inside the curled fingers"""
+    Ww = calib(rig, s, "wrap_grip")
+    wr, d, n, a = hand_frame_world(rig, s)
+    pc = wr.lerp(Wh(rig, "finger3-1." + s), 0.85) + n * 0.022
+    A = a.normalized(); D = (d - A * d.dot(A)).normalized()
+    # build the prop rotation: prop axis_local -> A ; prop fwd_local (or a perpendicular) -> D
+    al = Vector(axis_local).normalized()
+    fl = Vector(fwd_local).normalized() if fwd_local is not None else (Vector((0, 1, 0)) if abs(al.y) < 0.9 else Vector((1, 0, 0)))
+    fl = (fl - al * fl.dot(al)).normalized()
+    Lp = Matrix((al, fl, al.cross(fl))).transposed()
+    Lw = Matrix((A, D, A.cross(D))).transposed()
+    R = Lw @ Lp.inverted()
+    M = R.to_4x4(); M.translation = pc - R @ Vector(grip_local)
+    return Ww.inverted() @ M
+# the file (made here): a flat steel file with a wooden handle; local +X = along the file toward the tip, origin = handle centre
+M_WOOD = bpy.data.materials["M_Wood"]; M_STEEL = bpy.data.materials["M_Steel"]
+fp = []
+bpy.ops.mesh.primitive_cylinder_add(radius=0.011, depth=0.085, location=(0, 0, 0), rotation=(0, math.radians(90), 0), vertices=16)
+h_ = bpy.context.active_object; h_.data.materials.append(M_WOOD); fp.append(h_)
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0.115, 0, 0)); b_ = bpy.context.active_object; b_.scale = (0.15, 0.014, 0.0035)
+bpy.ops.object.transform_apply(scale=True); b_.data.materials.append(bpy.data.materials.new("M_FileSteel")); fp.append(b_)
+fm = b_.data.materials[0]; fm.use_nodes = True; p_ = fm.node_tree.nodes["Principled BSDF"]
+p_.inputs["Base Color"].default_value = (0.35, 0.37, 0.40, 1); p_.inputs["Metallic"].default_value = 1.0; p_.inputs["Roughness"].default_value = 0.55
+wv = fm.node_tree.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 400; bp_ = fm.node_tree.nodes.new("ShaderNodeBump")
+bp_.inputs["Strength"].default_value = 0.6; fm.node_tree.links.new(wv.outputs["Fac"], bp_.inputs["Height"]); fm.node_tree.links.new(bp_.outputs["Normal"], p_.inputs["Normal"])
+bpy.ops.object.select_all(action='DESELECT')
+for o in fp: o.select_set(True)
+bpy.context.view_layer.objects.active = fp[0]; bpy.ops.object.join(); FILE = bpy.context.active_object; FILE.name = "MetalFile"
+R_FILE = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((1, 0, 0)), fwd_local=Vector((0, 0, -1)))
+SAW = O["MakeshiftSaw"]
+R_SAW = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((1, 0, 0)), fwd_local=Vector((0, 0, 1)))
+TUBE = O["ToothpasteTube"]
+TG = Vector(sc["TUBE_GRIP"])
+R_TUBE = wrap_axis_rel(PRIS, "R", TG, axis_local=Vector((0, 0, -1)), fwd_local=Vector((1, 0, 0)))
+SCREW = O["WS_Screwdriver"]
+for r in (PRIS, BOY): clear_keys_at(r, CAL)
+fs(1)
+
+def grip_proxy(name, loc, r, h):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=loc, vertices=24)
+    o = bpy.context.active_object; o.name = name; o.hide_render = True
+    return o
+GP_A5 = grip_proxy("GP_A5", (-1.38 + 5 * 0.153, 0.0, 1.30), 0.0135, 0.6)
+GP_A7 = grip_proxy("GP_A7", (-1.38 + 7 * 0.153, 0.0, 1.30), 0.0135, 0.6)
+GP_S1 = grip_proxy("GP_S1", (4.97, 3.125, 1.44), 0.014, 0.6)
+GP_S2 = grip_proxy("GP_S2", (5.23, 3.125, 1.44), 0.014, 0.6)
+def hold_bar(ctrl, s, f, proxy, z, pole):
+    rig = ctrl.o; fs(f)
+    C = Vector((proxy.location.x, proxy.location.y, z))
+    sh = Wh(rig, "upperarm01." + s)
+    appr = (C - sh); appr.z = 0; appr.normalize()
+    C_ = C - appr * 0.0135
+    key_pole(ctrl, s, f, pole)
+    rep = grip_object(rig, s, f, proxy, C_, appr)
+    return rep
+
+# ================================================================== S1  CELL A (1-239): he studies the guard's key
+PA = Vector((-0.40, 0.42, 0.0))
+for f in list(range(1, 240, 12)) + [239]:
+    br = math.sin(2 * math.pi * f / 210.0)
+    stand(HP, PR, f, PA + Vector((0.004 * math.sin(f / 41.0), 0, 0)), 0.0, flex=3.0 + 0.8 * br)
+    key_spine(PR, f, flex=2.0 + 0.8 * br)
+for f in (1, 120, 239):
+    hold_bar(PR, "L", f, GP_A7, 1.32, PA + Vector((0.45, 0.25, 1.05)))
+    hold_bar(PR, "R", f, GP_A5, 1.27, PA + Vector((-0.45, 0.25, 1.05)))
+# the guard: in the corridor, side-on to the cell, idle (breath, head turns); keys on his right hip toward the bars
+PG = Vector((-0.05, -0.62, 0.0)); G_YAW = -90.0
+for f in list(range(1, 300, 12)) + [300]:
+    br = math.sin(2 * math.pi * f / 230.0 + 1.0)
+    stand(HG, GRc, f, PG + Vector((0, 0.004 * math.sin(f / 37.0), 0)), G_YAW, flex=2.5 + 0.8 * br)
+    key_spine(GRc, f, flex=2.0 + 0.8 * br, twist=-4.0)
+    for s in "LR": hang_hand(GRc, s, f, swing=0.03 if s == "L" else -0.02, out=0.035 if s == "R" else 0.01, bend=0.18)
+for f, yw, pt in ((1, 10, 4), (60, 18, 6), (110, 30, 8), (170, 24, 4), (240, 8, 2), (300, 6, 2)):
+    key_head(GRc, f, yw, pt)
+for f, sm, br in ((1, 0.15, 0.0), (120, 0.25, 0.1), (300, 0.15, 0.0)):
+    key_face(GUARD, f, smile=sm, brow=br)
+blinks(GUARD, [40, 150, 260])
+saccades(GRc, 1, 300, every=50, amp=(2, 4), seed=5)
+# the key ring on the guard's right hip: Child Of his pelvis, clip on the trouser surface (ray cast)
+RING, GKEY, OUTL = O["KeyRing"], O["GuardKey"], O["GuardKeyOutline"]
+fs(1)
+fwd_g = yaw_dir(G_YAW); right_g = Vector((-fwd_g.y, fwd_g.x, 0)) * -1          # rig's right
+hipc = Wh(GUARD, "pelvis.R") if "pelvis.R" in GUARD.pose.bones else Wh(GUARD, "root")
+probe = hipc + right_g * 0.5 + fwd_g * 0.06 + Vector((0, 0, -0.02))
+from mathutils.bvhtree import BVHTree
+def bvh_eval(obj):
+    upd(); dg = bpy.context.evaluated_depsgraph_get(); e = obj.evaluated_get(dg); me = e.to_mesh(); Mw = obj.matrix_world
+    b = BVHTree.FromPolygons([Mw @ v.co for v in me.vertices], [p.vertices[:] for p in me.polygons]); e.to_mesh_clear(); return b
+hit = bvh_eval(G_CL).ray_cast(probe, -right_g, 1.0)
+clip_pt = (hit[0] if hit[0] is not None else hipc + right_g * 0.19) + right_g * 0.008
+RING.location = clip_pt; RING.rotation_euler = (0, 0, math.radians(G_YAW))
+upd()
+c = RING.constraints.new('CHILD_OF'); c.target = GUARD; c.subtarget = "root"
+fs(1); c.inverse_matrix = (GUARD.matrix_world @ GUARD.pose.bones["root"].matrix).inverted()
+log("ring clip", tuple(round(v, 3) for v in clip_pt))
+# the ring swings a little on its clip (as he breathes and turns)
+RING.rotation_mode = 'XYZ'
+for f in range(1, 301, 10):
+    RING.rotation_euler = (math.radians(4 * math.sin(f / 23.0)), math.radians(3 * math.sin(f / 31.0)), math.radians(G_YAW))
+    RING.keyframe_insert("rotation_euler", frame=f)
+# "memorise every notch": the outline traces the teeth, the key glows warm
+cdat = OUTL.data
+for f, v in ((1, 0.0), (118, 0.0), (185, 1.0), (240, 1.0)):
+    cdat.bevel_factor_end = v; cdat.keyframe_insert("bevel_factor_end", frame=f)
+gm = bpy.data.materials["M_KeyOutline"].node_tree.nodes["Emission"]
+for f, v in ((1, 0.0), (112, 0.0), (125, 9.0), (225, 9.0), (240, 0.0)):
+    gm.inputs["Strength"].default_value = v; gm.inputs["Strength"].keyframe_insert("default_value", frame=f)
+km = bpy.data.materials["M_GuardKey"].node_tree.nodes["Principled BSDF"]
+for f, v in ((1, 0.0), (115, 0.0), (150, 1.2), (220, 1.2), (240, 0.0)):
+    km.inputs["Emission Strength"].default_value = v; km.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+# his face: focus, eyes on the keys
+fs(1); KEYPT = lambda f: (fs(f), GKEY.matrix_world @ Vector((0.03, 0, 0)))[1]
+for f in (1, 17, 30, 63, 120, 181, 239):
+    tgt = KEYPT(f) if f >= 17 else Vector((-2.0, -1.5, 1.6))
+    look_at(PR, f, tgt, blend=0.85)
+for f, sm, br, sq in ((1, 0.0, 0.0, 0.0), (30, 0.0, -0.3, 0.3), (120, 0.05, -0.5, 0.45), (181, 0.2, -0.3, 0.3), (239, 0.3, 0.0, 0.1)):
+    key_face(PRIS, f, smile=sm, brow=br, squint=sq)
+blinks(PRIS, [8, 100, 200])
+rig_vis(GUARD, 1, True); rig_vis(GUARD, 301, False)
+log("S1 done")
+
+# ================================================================== S2  CELL A desk (240-446): he files the scrap into the key
+# relocation (240): hidden; the camera sits on the guard's key macro and swings to the desk
+cut(PRIS, 239)
+P_SEAT = Vector((0.52, 2.05, 0.62)); S_YAW = 90.0
+fs(240)
+PZ = seat_snap(HP, PR, 240, P_SEAT, S_YAW, P_CL, 0.46, (0.52, 2.05)); P_SEAT.z = PZ
+FEET_S = {"L": Vector((0.84, 2.17, PR.BN["foot.L"].head_local.z)), "R": Vector((0.84, 1.93, PR.BN["foot.R"].head_local.z))}
+def pris_seated(f0, f1, flexf, seat, yaw, feet, twistf=lambda f: 0.0, step=10):
+    for f in list(range(f0, f1, step)) + [f1]:
+        br = 1.2 * math.sin(2 * math.pi * f / 210.0)
+        seat_root(HP, PR, f, seat, yaw, flex=flexf(f) * 0.35)
+        key_spine(PR, f, flex=flexf(f) * 0.65 + br, twist=twistf(f))
+        plant_feet(PR, f, feet, yaw)
+pris_seated(240, 446, pchip([(240, 14.0), (300, 18.0), (400, 18.0), (446, 14.0)]), P_SEAT, S_YAW, FEET_S)
+FILED = O["FiledKey"]
+KEY_DESK = Matrix.Translation((1.00, 2.13, 0.7615)) @ Matrix.Rotation(math.radians(-90), 4, 'Z')
+key_basis(FILED, 1, KEY_DESK); set_interp(FILED, 'CONSTANT')
+sk = FILED.data.shape_keys.key_blocks["filed"]
+for f, v in ((1, 0.0), (275, 0.0), (300, 0.12), (340, 0.45), (380, 0.85), (403, 1.0)):
+    sk.value = v; sk.keyframe_insert("value", frame=f)
+# left hand flat on the bow end, holding the blank down (lifts off at 405)
+for f in (240, 300, 360, 404):
+    surface_hand(PR, "L", f, Vector((1.005, 2.145, 0.7643)), Vector((1.0, 0.25, 0)), pose="flat_palm", pole=Vector((0.9, 2.6, 0.8)), skin=0.011)
+surface_hand(PR, "L", 425, Vector((0.92, 2.32, 0.762)), Vector((1.0, 0.3, 0)), pose="relaxed", pole=Vector((0.9, 2.7, 0.8)))
+surface_hand(PR, "L", 446, Vector((0.92, 2.32, 0.762)), Vector((1.0, 0.3, 0)), pose="relaxed", pole=Vector((0.9, 2.7, 0.8)))
+# the file in the right hand: strokes along the teeth edge (y) from 275; the file face against the edge (x = 0.99)
+def file_pose(f):
+    stroke = 0.0 if f < 275 or f > 400 else 0.022 * math.sin((f - 275) * 2 * math.pi / 22.0)
+    tip_y = 2.085 + stroke
+    X = Vector((0.05, 1.0, -0.12)).normalized()             # file axis: pointing +y along the edge, a little down to the blank
+    P0 = Vector((0.979, tip_y, 0.7655)) - X * 0.175        # handle centre 17.5 cm behind the contact point
+    if f < 268: P0 = P0 + Vector((-0.06, -0.02, 0.07))     # lifted before the first stroke
+    if f > 404: P0 = P0 + Vector((-0.14, -0.06, 0.06)) * min(1.0, (f - 404) / 14.0)
+    return KM(P0, X, (0, 0, 1))
+FILE.rotation_mode = 'QUATERNION'
+for f in sorted(set(list(range(240, 447, 3)) + [446])):
+    key_prop_hand(PR, "R", f, file_pose(f), R_FILE, pose="wrap_grip", pole=Vector((0.55, 1.55, 0.75)), search=(f % 30 == 0))
+fs(240); FILE.matrix_world = W(PRIS, "wrist.R") @ R_FILE
+c = FILE.constraints.new('CHILD_OF'); c.target = PRIS; c.subtarget = "wrist.R"; c.influence = 1.0
+fs(240); c.inverse_matrix = (PRIS.matrix_world @ PRIS.pose.bones["wrist.R"].matrix).inverted() @ FILE.matrix_world
+FILE.matrix_basis = Matrix.Identity(4)
+FILE.location = (0, 0, 0); FILE.rotation_quaternion = (1, 0, 0, 0)
+vis(FILE, 1, False); vis(FILE, 240, True); vis(FILE, 447, False)
+for f in (240, 268, 330, 400, 425, 446):
+    fs(f); look_at(PR, f, Vector((0.99, 2.07, 0.765)) if f < 430 else Vector((0.99, 2.08, 0.77)), blend=0.95)
+for f, sm, br, sq in ((240, 0.0, -0.4, 0.3), (330, 0.05, -0.6, 0.45), (400, 0.3, -0.2, 0.2), (420, 0.55, 0.2, 0.0), (446, 0.55, 0.2, 0.0)):
+    key_face(PRIS, f, smile=sm, brow=br, squint=sq)
+blinks(PRIS, [262, 352, 415])
+log("S2 done")
+
+# ================================================================== S3  CELL A door (447-540): the key turns, the door swings open
+# matched macro (440 -> 447): the camera sits 1.5 cm off the key bow (frame filled with steel) while the key moves
+# from the desk into the lock; the same key-relative camera both sides (02c_camera)
+cut(PRIS, 446)
+PD = Vector((0.52, 0.44, 0.0))
+LOCK_IN = Vector((0.36, 0.0451, 1.065))
+def key_lock(ang):
+    """the key in the inner keyhole: blade along -Y into the lock, bow outside; turned by ang about the blade axis"""
+    R0 = Matrix(((0, 0, -1), (-1, 0, 0), (0, 1, 0))).transposed()      # cols: X -> -y, Y -> +z, Z -> -x
+    R0 = Matrix((Vector((0, -1, 0)), Vector((0, 0, 1)), Vector((-1, 0, 0)))).transposed()
+    M = Matrix.Translation(LOCK_IN + Vector((0, 0.021, 0))) @ Matrix.Rotation(math.radians(ang), 4, Vector((0, -1, 0))) @ R0.to_4x4()
+    return M
+def turn(f): return pchip([(447, 0.0), (452, 0.0), (472, 75.0), (540, 75.0)])(f)
+for f in list(range(447, 541, 6)) + [540]:
+    br = math.sin(2 * math.pi * f / 200.0)
+    lean = pchip([(447, 6.0), (480, 5.0), (505, 9.0), (540, 6.0)])(f)
+    stand(HP, PR, f, PD + Vector((0, -0.04 * smoothstep((f - 488) / 30.0), 0)), 0.0, flex=lean + 0.6 * br)
+    key_spine(PR, f, flex=3.0 + 0.6 * br, twist=-6.0)
+key_basis(FILED, 446, KEY_DESK); key_basis(FILED, 447, key_lock(0.0)); set_interp(FILED, 'CONSTANT')
+for f in (447, 452, 458, 464, 470, 476, 482):
+    key_basis(FILED, f, key_lock(turn(f)))
+set_interp(FILED, 'LINEAR')
+DOOR = O["CellDoor"]
+def door_ang(f): return pchip([(447, 0.0), (488, 0.0), (500, 12.0), (520, 52.0), (545, 70.0)])(f)
+DOOR.rotation_mode = 'XYZ'
+for f in (1, 488, 494, 500, 506, 512, 520, 530, 545):
+    DOOR.rotation_euler = (0, 0, math.radians(door_ang(f))); DOOR.keyframe_insert("rotation_euler", frame=f)
+for f in (1000,):      # closed again before he is next in the cell (hidden: the camera is in the workshop)
+    DOOR.rotation_euler = (0, 0, math.radians(70)); DOOR.keyframe_insert("rotation_euler", frame=f)
+    DOOR.rotation_euler = (0, 0, 0.0); DOOR.keyframe_insert("rotation_euler", frame=f + 1)
+# the key rides the door after the turn (Child Of the door from 483), until the workshop
+upd()
+c = FILED.constraints.new('CHILD_OF'); c.name = "door"; c.target = DOOR
+c.influence = 0.0; c.keyframe_insert("influence", frame=482); c.influence = 1.0; c.keyframe_insert("influence", frame=483)
+fs(483); c.inverse_matrix = DOOR.matrix_world.inverted()
+set_interp(FILED, 'CONSTANT', "constraints")
+# right hand pinches the bow and turns it (447-482), then lets go; left hand pushes the door rail (488-512)
+for f in list(range(447, 483, 3)) + [482]:
+    fs(f); key_prop_hand(PR, "R", f, key_lock(turn(f)), R_PINCH_PR, pose="pinch", pole=Vector((0.05, 0.90, 0.85)))
+hang_hand(PR, "R", 498, swing=0.06, bend=0.25); hang_hand(PR, "R", 540, swing=0.04, bend=0.2)
+def door_pt(f, local_rest):
+    a = math.radians(door_ang(f)); h = Vector((1.15, 0.0, 0.0)); v = Vector(local_rest) - h
+    return h + Vector((v.x * math.cos(a) - v.y * math.sin(a), v.x * math.sin(a) + v.y * math.cos(a), v.z))
+RAIL = Vector((0.66, 0.018, 1.25))
+for f in (447, 470):
+    hang_hand(PR, "L", f, swing=0.05, bend=0.25)
+for f in (484, 488, 494, 500, 506, 512):
+    P = door_pt(f, RAIL); a = math.radians(door_ang(f))
+    nrm = Vector((math.sin(a), -math.cos(a), 0.0))
+    surface_hand(PR, "L", f, P, Vector((0, 0, 1)), pose="flat_palm", pole=PD + Vector((0.55, 0.3, 0.9)), normal=nrm, skin=0.026)
+hang_hand(PR, "L", 526, swing=0.08, bend=0.3); hang_hand(PR, "L", 540, swing=0.05, bend=0.2)
+for f, tgt in ((447, LOCK_IN), (482, LOCK_IN), (496, Vector((0.6, -1.0, 1.4))), (540, Vector((0.0, -2.0, 1.8)))):
+    look_at(PR, f, tgt, blend=0.9)
+for f, sm, br in ((447, 0.2, -0.2), (482, 0.5, 0.3), (540, 0.4, 0.4)):
+    key_face(PRIS, f, smile=sm, brow=br)
+rig_vis(PRIS, 1, True); rig_vis(PRIS, 548, False); rig_vis(PRIS, 1140, True)
+vis(FILED, 1, True); vis(FILED, 548, False)
+log("S3 done")
+
+# ================================================================== S4-S6  WORKSHOP (543-1147): the boy, the gears, his father's tools, the police lights
+rig_vis(BOY, 1, False); rig_vis(BOY, 536, True); rig_vis(BOY, 1152, False)
+O["WS_Stool"].hide_render = True; O["WS_Stool"].hide_viewport = True
+PBY = Vector((WX + 0.06, BENCH_Y - 0.40, 0.0)); B_YAW = 180.0
+for f in list(range(530, 1152, 12)) + [1151]:
+    br = math.sin(2 * math.pi * f / 190.0)
+    lean = pchip([(530, 9.0), (760, 9.0), (800, 6.0), (930, 5.0), (1000, 2.0), (1151, 2.0)])(f)
+    stand(HB, BRc, f, PBY, B_YAW, flex=lean + 0.7 * br, stance=0.09)
+    key_spine(BRc, f, flex=4.0 + 0.7 * br, twist=pchip([(530, 0), (780, 0), (820, -10), (920, -8), (960, 0), (1151, 0)])(f))
+G1, G2, G3 = O["WS_Gear1"], O["WS_Gear2"], O["WS_Gear3"]
+for g, rate in ((G1, 1.0), (G2, -60 / 36.0), (G3, 60 / 24.0)):
+    g.rotation_mode = 'XYZ'
+    for f in (1, 2815):
+        g.rotation_euler = (0, 0, math.radians(rate * 0.9 * (f - 1))); g.keyframe_insert("rotation_euler", frame=f)
+    set_interp(g, 'LINEAR')
+# right hand: screwdriver tip on the big gear's hub screw (a small turning motion); left hand flat on the bench
+HUB = G1.location + Vector((0, 0, 0.0095))
+def sd_pose(f):
+    tw = 6.0 * math.sin((f - 560) / 9.0) if 590 <= f <= 760 else 0.0
+    X = Vector((-0.10, 0.45, -1.0)).normalized()            # shaft: down onto the hub, leaning toward him
+    R = Matrix.Rotation(math.radians(tw), 4, X)
+    tip_local = 0.1125
+    lift = 0.0 if 580 <= f <= 770 else 0.03
+    P0 = HUB - X * tip_local + Vector((0, 0, lift))
+    return Matrix.Translation(P0) @ R @ KM((0, 0, 0), X, (0.0, -1.0, 0.0))
+SCREW.rotation_mode = 'QUATERNION'
+for f in sorted(set(list(range(536, 800, 4)) + [799])):
+    key_prop_hand(BRc, "R", f, sd_pose(f), R_PINCH_BR, pose="pinch", pole=PBY + Vector((-0.35, 0.10, 0.55)), search=(f % 40 == 0))
+c = SCREW.constraints.new('CHILD_OF'); c.target = BOY; c.subtarget = "wrist.R"
+fs(560); SCREW.matrix_world = W(BOY, "wrist.R") @ R_PINCH_BR
+c.inverse_matrix = (BOY.matrix_world @ BOY.pose.bones["wrist.R"].matrix).inverted() @ SCREW.matrix_world
+SCREW.matrix_basis = Matrix.Identity(4)
+# 800: he lays the screwdriver down on the board (owner -> none, resting flat), the hand rests on the bench
+c.influence = 1.0; c.keyframe_insert("influence", frame=799); c.influence = 0.0; c.keyframe_insert("influence", frame=800)
+set_interp(SCREW, 'CONSTANT', "constraints")
+SD_REST = KM(Vector((WX + 0.20, BENCH_Y - 0.115, BENCH_TOP + 0.0215 + 0.008)), Vector((-1, 0.3, 0)), (0, 0, 1))
+key_basis(SCREW, 0, Matrix.Identity(4)); key_basis(SCREW, 799, Matrix.Identity(4)); key_basis(SCREW, 800, SD_REST); set_interp(SCREW, 'CONSTANT')
+# the hand that laid it down: lower it onto the board beside the tool at 800 (hidden by the camera move to the toolbox)
+surface_hand(BRc, "R", 806, Vector((WX + 0.22, BENCH_Y - 0.16, BENCH_TOP + 0.022)), Vector((0.3, 1, 0)), pose="relaxed", pole=PBY + Vector((-0.4, 0.1, 0.5)))
+surface_hand(BRc, "R", 1151, Vector((WX + 0.22, BENCH_Y - 0.16, BENCH_TOP + 0.022)), Vector((0.3, 1, 0)), pose="relaxed", pole=PBY + Vector((-0.4, 0.1, 0.5)))
+# left hand: flat on the bench (536-790), then on the toolbox end (820-1151): his father's box
+for f in (536, 640, 760, 790):
+    surface_hand(BRc, "L", f, Vector((WX - 0.12, BENCH_Y - 0.13, BENCH_TOP)), Vector((0.2, 1, 0)), pose="relaxed", pole=PBY + Vector((0.45, 0.1, 0.5)))
+TB = O["WS_Toolbox"]
+upd()
+tb_end = TB.matrix_world @ Vector((0.23, 0.0, 0.0))
+hitb = bvh_eval(TB).ray_cast(Vector((WX + 0.2, tb_end.y - 0.02, BENCH_TOP + 0.20)), Vector((-1, 0, 0)), 1.0)
+END_PT = hitb[0] if hitb[0] is not None else Vector((WX - 0.17, BENCH_Y - 0.05, BENCH_TOP + 0.20))
+END_N = (hitb[1] if hitb[0] is not None else Vector((1, 0, 0))).normalized()
+log("toolbox end", tuple(round(v, 3) for v in END_PT), tuple(round(v, 2) for v in END_N))
+for f in (822, 870, 930, 1000, 1080, 1151):
+    surface_hand(BRc, "L", f, END_PT + Vector((0, 0.01 * math.sin(f / 40.0), 0)), Vector((0, 0.3, 1.0)), pose="flat_palm",
+                 pole=PBY + Vector((0.45, 0.05, 0.5)), normal=-END_N, skin=0.012)
+# head + face: absorbed by the gears (smile) -> turns to the toolbox -> looks up at the flashing window, worried
+GEARPT = G1.location + Vector((0.03, 0, 0.01)); TBPT = (TB.matrix_world.translation + Vector((0, 0, 0.18)))
+WINPT = Vector((WX, 1.3, 1.6))
+for f, tgt in ((536, GEARPT), (700, GEARPT), (770, GEARPT), (800, TBPT), (900, TBPT), (930, TBPT), (950, WINPT), (1060, WINPT), (1100, WINPT + Vector((-0.2, 0, 0))), (1151, WINPT)):
+    look_at(BRc, f, tgt, blend=0.9)
+for f, sm, br, sq, jw in ((536, 0.35, 0.2, 0.0, 0.0), (650, 0.55, 0.3, 0.1, 0.0), (760, 0.45, 0.2, 0.0, 0.0), (800, 0.1, -0.2, 0.0, 0.0),
+                          (880, -0.1, -0.4, 0.0, 0.0), (950, -0.2, 0.7, 0.0, 0.15), (1050, -0.35, 0.5, 0.0, 0.1), (1151, -0.3, 0.6, 0.0, 0.1)):
+    key_face(BOY, f, smile=sm, brow=br, squint=sq, jaw=jw)
+blinks(BOY, [600, 690, 820, 905, 1010, 1095])
+saccades(BRc, 536, 1150, every=45, amp=(2, 3), seed=9)
+# police lights: red/blue alternate (6 per s) from 930
+pr = bpy.data.materials["M_PolRed"].node_tree.nodes["Emission"]; pbm = bpy.data.materials["M_PolBlue"].node_tree.nodes["Emission"]
+LR_, LB_ = O["WS_PolRedL"], O["WS_PolBlueL"]
+for f in range(1, 1160, 5):
+    on = f >= 930
+    ph = ((f - 930) // 10) % 2 if on else -1
+    rv = 30.0 if ph == 0 else (1.0 if on else 0.0); bv = 30.0 if ph == 1 else (1.0 if on else 0.0)
+    pr.inputs["Strength"].default_value = rv; pr.inputs["Strength"].keyframe_insert("default_value", frame=f)
+    pbm.inputs["Strength"].default_value = bv; pbm.inputs["Strength"].keyframe_insert("default_value", frame=f)
+    LR_.data.energy = 500.0 if ph == 0 else 0.0; LR_.data.keyframe_insert("energy", frame=f)
+    LB_.data.energy = 700.0 if ph == 1 else 0.0; LB_.data.keyframe_insert("energy", frame=f)
+for d_ in (LR_.data, LB_.data): set_interp(d_, 'CONSTANT')
+log("S4-6 done")
+
+# ================================================================== S7  CELL A (1148-1242): four years. At the bars again.
+cut(PRIS, 1147)
+for f in list(range(1148, 1243, 12)) + [1242]:
+    br = math.sin(2 * math.pi * f / 200.0)
+    stand(HP, PR, f, PA, 0.0, flex=4.0 + 0.8 * br)
+    key_spine(PR, f, flex=3.0 + 0.8 * br)
+for f in (1148, 1242):
+    hold_bar(PR, "L", f, GP_A7, 1.40, PA + Vector((0.45, 0.25, 1.05)))
+    hold_bar(PR, "R", f, GP_A5, 1.36, PA + Vector((-0.45, 0.25, 1.05)))
+for f, yw, pt in ((1148, -8, -4), (1200, -4, -8), (1242, 0, -12)):
+    key_head(PR, f, yw, pt)
+for f, sm, br, sq in ((1148, -0.3, -0.5, 0.2), (1242, -0.35, 0.3, 0.0)):
+    key_face(PRIS, f, smile=sm, brow=br, squint=sq)
+blinks(PRIS, [1170, 1225])
+log("S7 done")
+
+# ================================================================== S8  YARD (1243-1495): over the wire, he runs
+cut(PRIS, 1242)
+PC = Vector((-4.05, 10.75, 0.0)); Y_RUN = 90.0
+def run_arms(f, ph, amp=1.0):
+    """pumping running arms: elbows ~90 deg, hands swing fore/aft at chest-waist height, close to the body but clear of it"""
+    fs(f); fwd = yaw_dir(HP_yaw(f))
+    for s in "LR":
+        sg = 1 if s == "L" else -1
+        sh = Wh(PRIS, "upperarm01." + s); lat = Vector((-fwd.y, fwd.x, 0)) * sg
+        sw = math.sin(ph + (0 if s == "L" else math.pi)) * amp
+        Wp = sh + fwd * (0.10 + 0.20 * sw) + Vector((0, 0, -0.34 + 0.10 * max(0, sw))) + lat * 0.10
+        d = (fwd * 0.9 + Vector((0, 0, 0.25 + 0.3 * sw)) - lat * 0.25).normalized()
+        apply_pose(PRIS, s, "relaxed", f, amount=1.0)
+        apply_pose(PRIS, s, "power_fist", f, amount=0.5)
+        HP.key_hand(s, f, Wp, d, -lat, pole=sh + Vector((0, 0, -0.30)) - fwd * 0.45 + lat * 0.20)
+RUNP = path_fn([(1391, (-4.05, 10.75)), (1400, (-3.92, 10.80)), (1420, (-3.2, 11.0)), (1495, (0.6, 11.6))])
+_yr = yaw_from_path(RUNP, 1391, 1495, end_yaw=80.0)
+def HP_yaw(f): return 70.0 if f < 1391 else _yr(f)
+# crouched at the fence foot (he has just dropped down): rise 1292-1380, turn to run
+for f in (1243, 1292, 1310, 1330, 1350, 1370, 1385, 1391):
+    u = smoothstep((f - 1300) / 80.0)
+    stand(HP, PR, f, PC, 70.0, flex=28.0 * (1 - u) + 6.0, dz=-0.30 * (1 - u) - 0.02)
+    key_spine(PR, f, flex=22.0 * (1 - u) + 4.0, twist=-8.0 * (1 - u))
+    for s in "LR":
+        sg = 1 if s == "L" else -1
+        fs(f); fwd = yaw_dir(70.0); lat = Vector((-fwd.y, fwd.x, 0)) * sg
+        knee = Wh(PRIS, "lowerleg01." + s)
+        # hands rest on the knees while crouched, then drop to the sides as he stands
+        if f < 1350:
+            surface_hand(PR, s, f, knee + fwd * 0.05 + Vector((0, 0, 0.06)), fwd * 0.6 + Vector((0, 0, -0.3)), pose="relaxed",
+                         pole=knee + lat * 0.35 + Vector((0, 0, 0.3)), normal=Vector((0, 0, -1)), skin=0.03)
+        else:
+            hang_hand(PR, s, f, swing=0.06, bend=0.35, out=0.03)
+HP.walk(RUNP, HP_yaw, 1391, 1495, stride=1.15, duty=0.42, lift=0.14, bob=0.03, crouch=0.06, lean=12.0, step=1)
+dist = 0.0; prev = RUNP(1391)
+for f in range(1391, 1496):
+    p = RUNP(f); dist += (p - prev).length; prev = p
+    if (f - 1391) % 2 and f != 1495: continue
+    run_arms(f, 2 * math.pi * dist / 1.15, amp=min(1.0, (f - 1391) / 12.0))
+for f, tgt in ((1243, Vector((-4.0, 10.0, 3.4))), (1300, Vector((-4.0, 10.0, 3.0))), (1360, Vector((6.0, 13.0, 1.5))), (1430, Vector((6.0, 12.0, 1.6))), (1470, Vector((-8.0, 6.5, 6.5))), (1495, Vector((-8.0, 6.5, 6.5)))):
+    look_at(PR, f, tgt, blend=0.8)
+for f, sm, br, jw in ((1243, -0.2, 0.6, 0.2), (1340, -0.1, 0.4, 0.3), (1420, 0.0, 0.2, 0.35), (1470, -0.3, 0.9, 0.3)):
+    key_face(PRIS, f, smile=sm, brow=br, jaw=jw)
+blinks(PRIS, [1280, 1360, 1440])
+# the searchlight sweeps the yard, finds him at 1445
+SEARCH = O["YARD_SearchPivot"]; SEARCH.rotation_mode = 'XYZ'
+def aim_search(f, tgt):
+    d = Vector(tgt) - SEARCH.location
+    yaw = math.atan2(-d.x, d.y) + math.pi       # pivot local -Y faces the target
+    pitch = math.atan2(d.z, d.to_2d().length)
+    SEARCH.rotation_euler = (-pitch, 0, yaw); SEARCH.keyframe_insert("rotation_euler", frame=f)
+for f, tgt in ((1, (2.0, 14.0, 0.0)), (1243, (-4.0, 10.0, 3.0)), (1300, (-1.0, 12.0, 0.0)), (1380, (2.5, 14.0, 0.0)), (1430, (0.0, 11.5, 0.5)), (1450, (-0.2, 11.4, 1.0)), (1495, (0.6, 11.6, 1.2))):
+    fs(f); tg = Vector(tgt)
+    if f >= 1450: tg = (Wh(PRIS, "spine03") if f < 1496 else tg)
+    aim_search(f, tg)
+log("S8 done")
+
+# ================================================================== S9-S10  SOLITARY (1496-1856): at the window; the saw; the bars
+cut(PRIS, 1495)
+PS = Vector((5.13, 2.74, 0.0)); W_YAW = 180.0
+for f in list(range(1496, 1857, 10)) + [1856]:
+    br = math.sin(2 * math.pi * f / 210.0)
+    sawing = 1725 <= f <= 1810
+    stand(HP, PR, f, PS, W_YAW, flex=3.0 + 0.8 * br + (2.0 if sawing else 0.0))
+    key_spine(PR, f, flex=2.0 + 0.6 * br, twist=(-5.0 if f > 1700 else 0.0))
+for f in (1496, 1700, 1856):
+    hold_bar(PR, "L", f, GP_S1, 1.52, PS + Vector((-0.55, -0.15, 1.0)))
+# right hand: rests on the sill beside the saw (1496-1690), grips it (1700), lifts it to the bar and saws (1725-1807)
+SILL_Z = 1.12
+SAW_REST = KM(Vector((5.36, 3.04, SILL_Z + 0.0165)), Vector((1, 0.15, 0)), (0, 0, 1))
+key_basis(SAW, 1, SAW_REST)
+for f in (1496, 1600, 1680):
+    surface_hand(PR, "R", f, Vector((5.42, 2.97, SILL_Z + 0.002)), Vector((0.1, 1, 0)), pose="relaxed", pole=PS + Vector((0.6, -0.2, 0.9)), skin=0.012)
+BAR_X = 5.23; CUT_Z = 1.30
+def saw_pose(f):
+    if f <= 1700: return SAW_REST
+    if f < 1724:
+        u = smoothstep((f - 1700) / 24.0)
+        A = SAW_REST
+        B = saw_pose(1724)
+        la, qa, _ = A.decompose(); lb, qb, _ = B.decompose()
+        if qa.dot(qb) < 0: qb = -qb
+        M = qa.slerp(qb, u).to_matrix().to_4x4(); M.translation = la.lerp(lb, u) + Vector((0, -0.06, 0.05)) * math.sin(math.pi * u); return M
+    depth = 0.0 if f < 1730 else min(0.024, 0.024 * (f - 1730) / 77.0)
+    stroke = 0.0 if f > 1808 else 0.045 * math.sin((f - 1724) * 2 * math.pi / 16.0)
+    # blade horizontal, teeth toward +y into the bar; contact at blade local x = 0.14 +- stroke
+    X = Vector((1, 0, 0)); Y = Vector((0, -1, 0)); Z = X.cross(Y)
+    R = Matrix((X, Y, Z)).transposed().to_4x4()
+    contact = Vector((BAR_X, 3.125 - 0.014 + depth + 0.0078, CUT_Z))
+    R.translation = contact - Matrix((X, Y, Z)).transposed() @ Vector((0.14 + stroke, 0.0, 0.0))
+    return R
+SAW.rotation_mode = 'QUATERNION'
+for f in sorted(set(list(range(1700, 1857, 2)) + [1856])):
+    key_prop_hand(PR, "R", f, saw_pose(f), R_SAW, pose="wrap_grip", pole=PS + Vector((0.65, -0.1, 0.8)), search=(f % 20 == 0))
+for f in (1690, 1696):
+    surface_hand(PR, "R", f, Vector((5.40, 3.00, SILL_Z + 0.03)), Vector((0.1, 1, 0)), pose="relaxed", pole=PS + Vector((0.6, -0.2, 0.9)))
+upd()
+c = SAW.constraints.new('CHILD_OF'); c.target = PRIS; c.subtarget = "wrist.R"
+c.influence = 0.0; c.keyframe_insert("influence", frame=1699); c.influence = 1.0; c.keyframe_insert("influence", frame=1700)
+fs(1700); c.inverse_matrix = (PRIS.matrix_world @ PRIS.pose.bones["wrist.R"].matrix).inverted() @ SAW_REST
+key_basis(SAW, 1699, SAW_REST); key_basis(SAW, 1700, Matrix.Identity(4)); set_interp(SAW, 'CONSTANT')
+set_interp(SAW, 'CONSTANT', "constraints")
+vis(SAW, 1, False); vis(SAW, 1490, True); vis(SAW, 1860, False)
+# the cut: a dark groove ring that deepens on the bar; filings drop as he saws
+M_GROOVE = bpy.data.materials.new("M_Groove"); M_GROOVE.use_nodes = True
+M_GROOVE.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.75, 0.78, 0.82, 1)
+M_GROOVE.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
+bpy.ops.mesh.primitive_cylinder_add(radius=0.0146, depth=0.0016, location=(BAR_X, 3.125, CUT_Z), vertices=24)
+GRV = bpy.context.active_object; GRV.name = "SOL_CutRing"; GRV.data.materials.append(M_GROOVE)
+GRV.scale = (1, 1, 0.01); GRV.keyframe_insert("scale", frame=1730); GRV.scale = (1, 1, 1.0); GRV.keyframe_insert("scale", frame=1760)
+vis(GRV, 1, False); vis(GRV, 1730, True); vis(GRV, 1860, False)
+# filings: a small particle emitter at the cut
+bpy.ops.mesh.primitive_plane_add(size=0.01, location=(BAR_X, 3.10, CUT_Z - 0.004))
+EM = bpy.context.active_object; EM.name = "SOL_FilingEmitter"
+bpy.ops.mesh.primitive_ico_sphere_add(radius=0.0012, subdivisions=1, location=(0, -50, -50)); DUST = bpy.context.active_object; DUST.name = "SOL_Filing"
+DUST.data.materials.append(M_STEEL)
+ps = EM.modifiers.new("filings", 'PARTICLE_SYSTEM').particle_system.settings
+ps.count = 260; ps.frame_start = 1732; ps.frame_end = 1806; ps.lifetime = 40; ps.emit_from = 'FACE'
+ps.normal_factor = 0.0; ps.factor_random = 0.25; ps.object_align_factor = (0, -0.3, -0.2); ps.render_type = 'OBJECT'; ps.instance_object = DUST
+ps.particle_size = 1.0; ps.size_random = 0.6; ps.effector_weights.gravity = 1.0; ps.use_rotations = True; ps.rotation_factor_random = 1.0
+EM.show_instancer_for_render = False
+for f, tgt in ((1496, Vector((5.1, 3.6, 1.9))), (1560, Vector((5.1, 3.8, 1.8))), (1620, Vector((5.3, 3.3, 1.3))), (1690, Vector((5.36, 3.04, 1.14))),
+               (1720, Vector((5.25, 3.1, 1.30))), (1810, Vector((5.23, 3.12, 1.30))), (1856, Vector((5.1, 3.8, 1.6)))):
+    look_at(PR, f, tgt, blend=0.9)
+for f, sm, br, sq in ((1496, -0.3, -0.5, 0.1), (1590, -0.4, -0.3, 0.0), (1640, 0.0, -0.4, 0.3), (1700, 0.2, -0.5, 0.4), (1800, 0.1, -0.6, 0.4), (1850, 0.45, 0.2, 0.0)):
+    key_face(PRIS, f, smile=sm, brow=br, squint=sq)
+blinks(PRIS, [1530, 1610, 1680, 1770, 1840])
+log("S9-10 done")
+
+# ================================================================== S11  CORRIDOR (1858-2178): the toothpaste "gun", silhouetted in the doorway, then out
+cut(PRIS, 1857)
+PT = Vector((-7.85, -1.20, 0.0)); T_YAW = 90.0           # facing +x, down the corridor toward the guards (the camera)
+for f in list(range(1858, 2106, 10)) + [2105]:
+    br = math.sin(2 * math.pi * f / 180.0)
+    back = 0.10 * smoothstep((f - 2040) / 60.0)            # a half step back as he points
+    stand(HP, PR, f, PT + Vector((-back, 0, 0)), T_YAW, flex=1.0 + 0.8 * br - 4.0 * smoothstep((f - 2030) / 30.0))
+    key_spine(PR, f, flex=1.0 + 0.6 * br, twist=-8.0 * smoothstep((f - 2030) / 30.0))
+def tube_pose(f):
+    fs(f); fwd = yaw_dir(T_YAW); up = Vector((0, 0, 1))
+    sh = Wh(PRIS, "upperarm01.R")
+    if f < 2030:      # held at chest height in front of him, looking at it (turning it slowly)
+        tw = 10.0 * math.sin((f - 1858) / 40.0)
+        P = sh + fwd * 0.30 + Vector((0, 0, -0.18)) + Vector((-fwd.y, fwd.x, 0)) * 0.10
+        X = (fwd * math.cos(math.radians(tw)) + Vector((-fwd.y, fwd.x, 0)) * math.sin(math.radians(tw)) * 0.6).normalized()
+        X = (X + up * 0.15).normalized()
+    else:             # pointed at the guards: arm extended, the "barrel" level, toward the camera line
+        u = smoothstep((f - 2030) / 18.0)
+        P0 = sh + fwd * 0.30 + Vector((0, 0, -0.18)) + Vector((-fwd.y, fwd.x, 0)) * 0.10
+        P1 = sh + fwd * 0.52 + Vector((0, 0, -0.06)) + Vector((-fwd.y, fwd.x, 0)) * 0.06
+        P = P0.lerp(P1, u); X = (fwd + up * 0.15 * (1 - u)).normalized()
+    M = KM(P, X, up)
+    return M @ Matrix.Translation(-Vector((0.03, 0, 0)))
+TUBE.rotation_mode = 'QUATERNION'
+for f in sorted(set(list(range(1858, 2106, 3)) + [2105])):
+    key_prop_hand(PR, "R", f, tube_pose(f), R_TUBE, pose="wrap_grip", pole=None, search=False, tol_deg=12.0)
+    # the elbow down and out
+    fs(f); sh = Wh(PRIS, "upperarm01.R"); fwd = yaw_dir(T_YAW); lat = -Vector((-fwd.y, fwd.x, 0))
+    key_pole(PR, "R", f, sh + Vector((0, 0, -0.5)) + lat * 0.35 - fwd * 0.1)
+for f in (1858, 1960, 2040, 2105):
+    hang_hand(PR, "L", f, swing=0.04, bend=0.3, out=0.02)
+c = TUBE.constraints.new('CHILD_OF'); c.target = PRIS; c.subtarget = "wrist.R"
+fs(1900); TUBE.matrix_world = W(PRIS, "wrist.R") @ R_TUBE
+c.inverse_matrix = (PRIS.matrix_world @ PRIS.pose.bones["wrist.R"].matrix).inverted() @ TUBE.matrix_world
+TUBE.matrix_basis = Matrix.Identity(4)
+vis(TUBE, 1, False); vis(TUBE, 1850, True); vis(TUBE, 2185, False)
+# turn and run out through the bright doorway (2105-2178)
+OUTP = path_fn([(2105, (-7.95, -1.20)), (2118, (-8.05, -1.20)), (2178, (-9.55, -1.18))])
+def out_yaw(f): return pchip([(2105, 90.0), (2122, -90.0), (2178, -90.0)])(f)
+HP.walk(OUTP, out_yaw, 2105, 2178, stride=0.95, duty=0.5, lift=0.11, bob=0.025, crouch=0.04, lean=9.0, step=1)
+for f in range(2106, 2179, 3):
+    hang_hand(PR, "L", f, swing=0.12 * math.sin((f - 2106) / 6.0), bend=0.45)
+    fs(f); fwd = yaw_dir(out_yaw(f)); sh = Wh(PRIS, "upperarm01.R"); lat = -Vector((-fwd.y, fwd.x, 0))
+    Mt = KM(sh + fwd * 0.18 + Vector((0, 0, -0.30)) + lat * 0.08, (fwd + Vector((0, 0, 0.3))).normalized(), (0, 0, 1)) @ Matrix.Translation(-Vector((0.03, 0, 0)))
+    key_prop_hand(PR, "R", f, Mt, R_TUBE, pose="wrap_grip", search=False, tol_deg=15.0)
+for f, tgt in ((1858, None), (1960, None), (2040, Vector((-3.0, -1.2, 1.55))), (2100, Vector((-3.0, -1.2, 1.55))), (2125, Vector((-12.0, -1.2, 1.5)))):
+    if tgt is None:
+        fs(f); tgt = O["ToothpasteTube"].matrix_world.translation if f > 1858 else Vector((-6.0, -1.2, 1.1))
+    look_at(PR, f, tgt, blend=0.9)
+for f, sm, br, sq in ((1858, 0.1, -0.2, 0.2), (1960, 0.25, -0.2, 0.3), (2040, -0.1, -0.7, 0.5), (2100, -0.1, -0.7, 0.5), (2150, 0.0, 0.3, 0.0)):
+    key_face(PRIS, f, smile=sm, brow=br, squint=sq)
+blinks(PRIS, [1890, 1990, 2080])
+log("S11 done")
+
+# ================================================================== S12-S13  SOLITARY (2179-2620): the decades. He sits on the bunk; his hair greys.
+cut(PRIS, 2178)
+P_BUNK = Vector((5.72, 1.45, 0.60)); B2_YAW = -90.0
+fs(2179)
+PZ2 = seat_snap(HP, PR, 2179, P_BUNK, B2_YAW, P_CL, 0.53, (5.72, 1.45), r=0.14); P_BUNK.z = PZ2
+FEET_B = {"L": Vector((5.28, 1.33, PR.BN["foot.L"].head_local.z)), "R": Vector((5.28, 1.58, PR.BN["foot.R"].head_local.z))}
+pris_seated(2179, 2620, pchip([(2179, 16.0), (2300, 20.0), (2450, 24.0), (2560, 20.0), (2620, 18.0)]), P_BUNK, B2_YAW, FEET_B,
+            twistf=lambda f: 4.0 * math.sin(f / 90.0), step=12)
+# forearms on the thighs, hands loosely together over the knees
+for f in list(range(2179, 2621, 40)) + [2620]:
+    fs(f)
+    for s in "LR":
+        sg = 1 if s == "L" else -1
+        kn = Wh(PRIS, "lowerleg01." + s)
+        fwd = yaw_dir(B2_YAW); lat = Vector((-fwd.y, fwd.x, 0)) * sg
+        surface_hand(PR, s, f, kn + fwd * 0.07 - lat * 0.03 + Vector((0, 0, 0.055)), (fwd * 0.7 - lat * 0.5).normalized(), pose="relaxed",
+                     pole=kn + lat * 0.4 + Vector((0, 0, 0.35)) - fwd * 0.2, normal=Vector((0, 0, -1)), skin=0.03)
+for f, yw, pt in ((2179, 0, 10), (2260, -18, 4), (2340, -6, 14), (2420, 10, 8), (2500, 0, 18), (2560, -4, 6), (2620, 0, 4)):
+    key_head(PR, f, yw, pt)
+for f, sm, br, sq in ((2179, -0.2, -0.3, 0.1), (2300, -0.3, -0.4, 0.2), (2450, -0.35, -0.2, 0.2), (2560, -0.1, 0.1, 0.1), (2620, 0.0, 0.0, 0.0)):
+    key_face(PRIS, f, smile=sm, brow=br, squint=sq)
+blinks(PRIS, [2215, 2290, 2370, 2440, 2520, 2590])
+saccades(PR, 2179, 2620, every=60, amp=(2, 3), seed=4)
+# the hair greys over the decades (one model, one hair mesh)
+for m_ in bpy.data.materials:
+    nd = m_.node_tree.nodes.get("AGE_MIX") if m_.use_nodes else None
+    if nd:
+        for f, v in ((1, 0.0), (2240, 0.0), (2520, 0.92), (2815, 0.92)):
+            nd.inputs["Factor"].default_value = v; nd.inputs["Factor"].keyframe_insert("default_value", frame=f)
+# time-lapse light through the window: day/night cycles (sun patch sweeps), then dusk for the ending
+SW = O["SOL_Win"]
+for f in range(1, 2816, 6):
+    if f < 2190: e, col_ = 120.0, (0.85, 0.92, 1.0)
+    elif f < 2570:
+        ph = ((f - 2190) % 76) / 76.0; dayv = max(0.0, math.sin(2 * math.pi * ph))
+        e = 40.0 + 520.0 * dayv; col_ = (1.0, 0.85 + 0.1 * dayv, 0.65 + 0.3 * dayv)
+    else: e, col_ = 160.0, (1.0, 0.60, 0.35)
+    SW.data.energy = e; SW.data.keyframe_insert("energy", frame=f)
+    SW.data.color = col_; SW.data.keyframe_insert("color", frame=f)
+    ang = ((f - 2190) % 76) / 76.0 if 2190 <= f < 2570 else 0.5
+    SW.location = (5.10 + 0.9 * (ang - 0.5), 3.6, 1.6 + 0.6 * math.sin(math.pi * ang)); SW.keyframe_insert("location", frame=f)
+log("S12-13 done")
+
+# ================================================================== S15  SOLITARY window (2621-2815): an old man at the bars, still inside
+cut(PRIS, 2620)
+PS2 = Vector((5.11, 2.76, 0.0))
+for f in list(range(2621, 2816, 12)) + [2815]:
+    br = math.sin(2 * math.pi * f / 220.0)
+    stand(HP, PR, f, PS2, W_YAW, flex=5.0 + 0.8 * br)
+    key_spine(PR, f, flex=5.0 + 0.7 * br)
+for f in (2621, 2815):
+    hold_bar(PR, "L", f, GP_S1, 1.52, PS2 + Vector((-0.55, -0.15, 1.0)))
+    hold_bar(PR, "R", f, GP_S2, 1.50, PS2 + Vector((0.55, -0.15, 1.0)))
+for f, tgt in ((2621, Vector((5.2, 10.4, 0.3))), (2700, Vector((5.2, 10.4, 0.3))), (2760, Vector((5.1, 9.0, 1.2))), (2815, Vector((5.1, 8.0, 1.4)))):
+    look_at(PR, f, tgt, blend=0.85)
+for f, sm, br in ((2621, 0.0, 0.2), (2720, 0.15, 0.3), (2815, 0.25, 0.2)):
+    key_face(PRIS, f, smile=sm, brow=br)
+blinks(PRIS, [2660, 2740, 2800])
+log("S15 done")
+
+for r in (PRIS, GUARD, BOY):
+    n = quat_continuity(r); log("quat flips fixed", r.name, n)
+
+if not NOCAM:
+    exec(open(HERE + "/02c_camera.py").read())
+for o_ in O:
+    for m_ in getattr(o_, "modifiers", []):
+        if m_.type == 'SUBSURF': m_.show_viewport = True
+open(OUT + ".log.txt", "w").write("\n".join(LOG))
+bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True); print("ANIM_OK", OUT)
