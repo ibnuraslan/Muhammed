@@ -171,12 +171,19 @@ def ice_mat():
     xr = m_('ADD', SMEAR_X[0], m_('MULTIPLY', attr.outputs["Fac"], SMEAR_X[1] - SMEAR_X[0]))
     xm = m_('MULTIPLY', m_('LESS_THAN', m_('ADD', sepo.outputs["X"], m_('MULTIPLY', m_('SUBTRACT', zb.outputs["Fac"], 0.5), 3.0)), xr), m_('GREATER_THAN', sepo.outputs["X"], SMEAR_X[0] - 0.5))
     # streaks: noise stretched along x (the scrape direction)
-    st = nt.nodes.new("ShaderNodeTexNoise"); st.inputs["Scale"].default_value = 1.6; st.inputs["Detail"].default_value = 8.0
+    st = nt.nodes.new("ShaderNodeTexNoise"); st.inputs["Scale"].default_value = 2.2; st.inputs["Detail"].default_value = 10.0
     st.inputs["Roughness"].default_value = 0.6
-    smp = nt.nodes.new("ShaderNodeMapping"); smp.inputs["Scale"].default_value = (0.10, 1.0, 2.6)
+    smp = nt.nodes.new("ShaderNodeMapping"); smp.inputs["Scale"].default_value = (0.05, 1.0, 5.5)
+    smp.inputs["Rotation"].default_value = (0.0, math.radians(4.0), 0.0)
     L(tc.outputs["Object"], smp.inputs["Vector"]); L(smp.outputs["Vector"], st.inputs["Vector"])
-    streak = m_('GREATER_THAN', st.outputs["Fac"], 0.47)
-    core = m_('MULTIPLY', m_('GREATER_THAN', zz, 1.25), m_('LESS_THAN', zz, 1.65))
+    st2 = nt.nodes.new("ShaderNodeTexNoise"); st2.inputs["Scale"].default_value = 0.6; st2.inputs["Detail"].default_value = 3.0
+    L(tc.outputs["Object"], st2.inputs["Vector"])
+    # density: 1 on a wavering core line ~1.45 m up, falling to 0 at the band edges; streak threshold rises with distance from it
+    core_z = m_('ADD', 1.45, m_('MULTIPLY', m_('SUBTRACT', st2.outputs["Fac"], 0.5), 0.8))
+    dist = m_('ABSOLUTE', m_('SUBTRACT', sepo.outputs["Z"], core_z))
+    thr = m_('ADD', 0.36, m_('MULTIPLY', dist, 0.22))
+    streak = m_('GREATER_THAN', st.outputs["Fac"], thr)
+    core = m_('LESS_THAN', dist, m_('ADD', 0.12, m_('MULTIPLY', st2.outputs["Fac"], 0.18)))
     mask = m_('MULTIPLY', m_('MULTIPLY', band, yy), m_('MULTIPLY', xm, m_('MAXIMUM', streak, core)))
     mix3 = nt.nodes.new("ShaderNodeMix"); mix3.data_type = 'RGBA'; L(mask, mix3.inputs["Factor"])
     L(mix2.outputs["Result"], mix3.inputs["A"]); mix3.inputs["B"].default_value = (*PAINT_RED, 1)
@@ -214,18 +221,25 @@ d2 = BERG.modifiers.new("noise", 'DISPLACE'); d2.texture = t2; d2.strength = 0.9
 dc = BERG.modifiers.new("facet_cut", 'DECIMATE'); dc.decimate_type = 'COLLAPSE'; dc.ratio = 0.3
 bpy.context.view_layer.objects.active = BERG
 for md in list(BERG.modifiers): bpy.ops.object.modifier_apply(modifier=md.name)
+sdb = BERG.modifiers.new("soften", 'SUBSURF'); sdb.levels = 2; sdb.render_levels = 2
+t3 = bpy.data.textures.new("berg_ice_noise", 'CLOUDS'); t3.noise_scale = 1.6; t3.noise_depth = 4; t3.noise_basis = 'VORONOI_F2'
+d3 = BERG.modifiers.new("ice_noise", 'DISPLACE'); d3.texture = t3; d3.strength = 0.55; d3.mid_level = 0.5; d3.texture_coords = 'GLOBAL'
+t4 = bpy.data.textures.new("berg_ice_fine", 'CLOUDS'); t4.noise_scale = 0.45; t4.noise_depth = 2
+d4 = BERG.modifiers.new("ice_fine", 'DISPLACE'); d4.texture = t4; d4.strength = 0.14; d4.mid_level = 0.5; d4.texture_coords = 'GLOBAL'
+for md in list(BERG.modifiers): bpy.ops.object.modifier_apply(modifier=md.name)
 # keep everything above z=3.5 leaning AWAY from the liner lane; the spur's waterline tip is the only contact
 me = BERG.data
 low = [v.co.y for v in me.vertices if 0.4 < v.co.z < 3.2 and abs(v.co.x) < 6]
 SPUR_Y = max(low) - 1.5
+from mathutils import noise as mnoise, Vector
 # the berg's lane side is one steep ice cliff: the waterline foot is the contact, the face above leans back;
 # the face keeps small irregular facets (only ever pushed AWAY from the lane)
 for v in me.vertices:
     lim = SPUR_Y - 0.15 if v.co.z < 3.5 else SPUR_Y - 1.2 - 0.22 * (v.co.z - 3.5)
     if v.co.y > lim:
-        v.co.y = lim - (v.co.y - lim) * 0.05 - 0.18 * (1.0 + math.sin(v.co.x * 1.7 + v.co.z * 0.9)) * (0.4 if v.co.z < 3.5 else 1.0)
+        v.co.y = lim - (v.co.y - lim) * 0.05 - 0.20 * (1.0 + max(-1.0, min(1.0, 1.6 * mnoise.fractal(Vector((v.co.x * 0.55, v.co.z * 0.55, 3.1)), 0.6, 2.1, 4)))) * (0.4 if v.co.z < 3.5 else 1.0)
 SPUR_Y = max(v.co.y for v in me.vertices if v.co.z > -12)
-for p_ in me.polygons: p_.use_smooth = False
+for p_ in me.polygons: p_.use_smooth = True
 SMEAR_Z = (0.6, 2.6)
 _wx = [v.co.x for v in me.vertices if v.co.y > SPUR_Y - 0.9 and 0.5 < v.co.z < 2.5]
 SMEAR_X = (min(_wx) + 1.5, max(_wx) - 1.5)
@@ -526,7 +540,26 @@ for m in LIN.data.materials:
     p = m.node_tree.nodes.get("Principled BSDF")
     if not p: continue
     if m.name.startswith("Color_B11"): p.inputs["Base Color"].default_value = (*PAINT_RED, 1); p.inputs["Roughness"].default_value = 0.4
-    if m.name.startswith("Color_008"): p.inputs["Base Color"].default_value = (0.01, 0.012, 0.016, 1); p.inputs["Roughness"].default_value = 0.3
+    if m.name.startswith("Color_008"): p.inputs["Base Color"].default_value = (0.022, 0.024, 0.03, 1); p.inputs["Roughness"].default_value = 0.35
+    if m.name.startswith("Color_008") or m.name.startswith("Color_B11"):
+        nt_ = m.node_tree; L_ = nt_.links.new
+        tc_ = nt_.nodes.new("ShaderNodeTexCoord"); mp_ = nt_.nodes.new("ShaderNodeMapping")
+        mp_.inputs["Scale"].default_value = (1.0 / 360.0, 1.0, 1.0 / 90.0)          # model units: plates ~9 m x 2.3 m
+        L_(tc_.outputs["Object"], mp_.inputs["Vector"])
+        sw_ = nt_.nodes.new("ShaderNodeSeparateXYZ"); L_(mp_.outputs["Vector"], sw_.inputs[0])
+        cxz = nt_.nodes.new("ShaderNodeCombineXYZ"); L_(sw_.outputs["X"], cxz.inputs[0]); L_(sw_.outputs["Z"], cxz.inputs[1])
+        br_ = nt_.nodes.new("ShaderNodeTexBrick"); br_.inputs["Scale"].default_value = 1.0; br_.inputs["Mortar Size"].default_value = 0.012
+        br_.inputs["Brick Width"].default_value = 1.0; br_.inputs["Row Height"].default_value = 0.25; br_.offset = 0.5
+        br_.inputs["Color1"].default_value = (1, 1, 1, 1); br_.inputs["Color2"].default_value = (0.92, 0.92, 0.92, 1); br_.inputs["Mortar"].default_value = (0, 0, 0, 1)
+        L_(cxz.outputs[0], br_.inputs["Vector"])
+        rv_ = nt_.nodes.new("ShaderNodeTexVoronoi"); rv_.inputs["Scale"].default_value = 60.0; L_(cxz.outputs[0], rv_.inputs["Vector"])
+        rr_ = nt_.nodes.new("ShaderNodeMath"); rr_.operation = 'LESS_THAN'; rr_.inputs[1].default_value = 0.08; L_(rv_.outputs["Distance"], rr_.inputs[0])
+        bp_ = nt_.nodes.new("ShaderNodeBump"); bp_.inputs["Strength"].default_value = 0.45; bp_.inputs["Distance"].default_value = 0.4
+        hh_ = nt_.nodes.new("ShaderNodeMath"); hh_.operation = 'ADD'; L_(br_.outputs["Fac"], hh_.inputs[0]); L_(rr_.outputs[0], hh_.inputs[1])
+        L_(hh_.outputs[0], bp_.inputs["Height"]); L_(bp_.outputs["Normal"], p.inputs["Normal"])
+        tone = nt_.nodes.new("ShaderNodeMix"); tone.data_type = 'RGBA'; tone.blend_type = 'MULTIPLY'; tone.inputs["Factor"].default_value = 1.0
+        tone.inputs["A"].default_value = p.inputs["Base Color"].default_value[:]; L_(br_.outputs["Color"], tone.inputs["B"])
+        L_(tone.outputs["Result"], p.inputs["Base Color"])
     if m.name.startswith("Color_D06"): p.inputs["Base Color"].default_value = (0.95, 0.62, 0.12, 1)
     if "Glass" in m.name: p.inputs["Emission Color"].default_value = (1.0, 0.75, 0.4, 1); p.inputs["Emission Strength"].default_value = 3.0
 # plates of hull paint over the letter recesses: ray-sample the hull's outer envelope (window max ignores the recesses)

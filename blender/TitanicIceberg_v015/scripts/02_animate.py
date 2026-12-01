@@ -495,7 +495,7 @@ rest = {}
 for o, (x, y) in zip(deb, homes):
     k = o["kind"]; o.rotation_mode = 'XYZ'
     bb = [Vector(c) for c in o.bound_box]; zmin = min(v.z for v in bb); zmax = max(v.z for v in bb)
-    if k == "chair": rot = (math.radians(172), 0, rnd.uniform(0, 6.28)); dz = 0.42
+    if k == "chair": rot = (math.radians(166), 0, rnd.uniform(0, 6.28)); dz = 0.16
     elif k == "crate": rot = (0, 0, rnd.uniform(0, 6.28)); dz = -0.62 * (zmax - zmin)
     elif k == "buoy": rot = (math.radians(-90), 0, 0); dz = -0.04
     else: rot = (0, 0, rnd.uniform(0, 6.28)); dz = -0.025

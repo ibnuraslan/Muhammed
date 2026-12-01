@@ -4,23 +4,35 @@ import bpy, sys, os
 a = sys.argv[sys.argv.index("--") + 1:]; PNG, OUT = a[0], a[1]
 sc = bpy.context.scene; O = bpy.data.objects
 cam0 = sc.camera; sc.camera = O["CAM_Photo"]; sc.frame_set(40)
+# the live view after the f1292 swap has no debris near the berg, so the photo leaves it out too (no pop at the swap)
+_deb = [o for o in O if o.name.startswith("DEB_")]
+_act = [(o.animation_data.action, o.animation_data.action_slot) if o.animation_data else None for o in _deb]
+for o in _deb:                                   # unhook the keys for this one render, else they re-show the debris
+    if o.animation_data: o.animation_data.action = None
+    o.hide_render = True
 r = sc.render; rx, ry = r.resolution_x, r.resolution_y; smp = sc.cycles.samples
 r.resolution_x, r.resolution_y = 900, 1200; sc.cycles.samples = 48
-r.image_settings.file_format = 'PNG'; r.filepath = PNG
+# the photo is kept SCENE-LINEAR (half-float EXR), so the enlargement can show it as emission through the same view
+# transform as the live shot: at the f1292 swap the grade matches exactly
+EXR = os.path.splitext(PNG)[0] + ".exr"
+r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_depth = '16'; r.image_settings.exr_codec = 'ZIP'
+r.image_settings.color_mode = 'RGB'; r.filepath = EXR
 bpy.ops.render.render(write_still=True)
+for o, a_ in zip(_deb, _act):
+    if a_: o.animation_data.action = a_[0]; o.animation_data.action_slot = a_[1]
+sc.frame_set(40)
+print("PHOTO debris re-keyed", sum(1 for o in _deb if o.animation_data and o.animation_data.action))
 r.resolution_x, r.resolution_y = rx, ry; sc.cycles.samples = smp; sc.camera = cam0
-# a 1912 print: warm paper tone, slightly lifted blacks, a soft vignette; the red streak keeps its colour (numpy, no PIL)
-import numpy as np
-img = bpy.data.images.load(PNG); img.name = "PhotoPrint_src"
-w, h = img.size; px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)
-rgb = px[..., :3]; lum = rgb @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
-rgb = lum[..., None] + (rgb - lum[..., None]) * 0.93
-rgb = rgb * np.array([1.02, 1.0, 0.96], dtype=np.float32) + np.array([0.012, 0.01, 0.008], dtype=np.float32)
-yy, xx = np.mgrid[0:h, 0:w]; rr = np.sqrt(((xx - w / 2) / (w * 0.62)) ** 2 + ((yy - h / 2) / (h * 0.62)) ** 2)
-vig = np.clip(1.0 - 0.18 * np.clip(rr - 0.55, 0, 1) / 0.45, 0.6, 1.0)
-px[..., :3] = np.clip(rgb * vig[..., None], 0, 1)
-pr = bpy.data.images["PhotoPrint"]; pr.scale(w, h); pr.source = 'GENERATED'
-pr.pixels.foreach_set(px.ravel()); pr.filepath_raw = PNG; pr.file_format = 'PNG'; pr.save(); pr.source = 'FILE'; pr.filepath = PNG; pr.reload(); pr.pack()
-bpy.data.images.remove(img)
+r.image_settings.file_format = 'PNG'; r.image_settings.color_depth = '8'; r.image_settings.color_mode = 'RGB'
+pr = bpy.data.images["PhotoPrint"]; pr.source = 'FILE'; pr.filepath = EXR; pr.reload(); pr.colorspace_settings.name = 'Linear Rec.709'; pr.pack()
+for mm in bpy.data.materials:                               # the small prints: linear photo as paper albedo, kept <= 1
+    if mm.node_tree and "DEVELOP" in mm.node_tree.nodes: mm.node_tree.nodes["DEVELOP"].clamp_result = True
+print("PHOTO image", pr.size[:], pr.colorspace_settings.name)
+# the enlargement: the photo as emission (no light falls on it), a dark matte base -> the same pixel values as the live render
+m = bpy.data.materials["M_PrintBig"]; nt = m.node_tree; p = nt.nodes["Principled BSDF"]
+for lk in list(p.inputs["Base Color"].links): nt.links.remove(lk)
+p.inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1); p.inputs["Roughness"].default_value = 0.9
+p.inputs["Specular IOR Level"].default_value = 0.0; p.inputs["Coat Weight"].default_value = 0.0
+nt.links.new(nt.nodes["PHOTO"].outputs["Color"], p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = 1.0
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print("PHOTO_DONE", OUT)

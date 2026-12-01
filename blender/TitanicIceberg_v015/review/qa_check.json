@@ -511,7 +511,7 @@
    ],
    [
     "PROPMOVE",
-    "FX_Chunk2 moves 162.2 cm with no hand on it (nearest finger 498458 cm)"
+    "FX_Chunk2 moves 162.2 cm with no hand on it (nearest finger 498409 cm)"
    ]
   ],
   "799": [
@@ -521,7 +521,7 @@
    ],
    [
     "PROPMOVE",
-    "FX_Chunk2 moves 176.3 cm with no hand on it (nearest finger 498444 cm)"
+    "FX_Chunk2 moves 176.3 cm with no hand on it (nearest finger 498396 cm)"
    ]
   ],
   "805": [
@@ -531,7 +531,7 @@
    ],
    [
     "PROPMOVE",
-    "FX_Chunk2 moves 117.6 cm with no hand on it (nearest finger 498411 cm)"
+    "FX_Chunk2 moves 117.6 cm with no hand on it (nearest finger 498363 cm)"
    ]
   ],
   "811": [
@@ -541,7 +541,7 @@
    ],
    [
     "PROPMOVE",
-    "FX_Chunk2 moves 19.3 cm with no hand on it (nearest finger 498392 cm)"
+    "FX_Chunk2 moves 19.3 cm with no hand on it (nearest finger 498343 cm)"
    ]
   ],
   "817": [
@@ -551,7 +551,7 @@
    ],
    [
     "PROPMOVE",
-    "FX_Chunk2 moves 16.8 cm with no hand on it (nearest finger 498375 cm)"
+    "FX_Chunk2 moves 16.8 cm with no hand on it (nearest finger 498326 cm)"
    ]
   ],
   "823": [
@@ -1259,7 +1259,7 @@
   "818": [
    [
     "CAMJUMP",
-    "cut: 4963.77 m, 98 deg in one frame (neighbours 0.02 m, 0 deg)"
+    "cut: 4963.77 m, 99 deg in one frame (neighbours 0.02 m, 0 deg)"
    ]
   ],
   "1292": [
