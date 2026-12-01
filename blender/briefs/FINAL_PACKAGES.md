@@ -137,3 +137,4 @@ Check each film's CREDITS.md for any other CC-BY asset before captioning.
 | 29 | AIAsleep | claude/rebuild29-ai-asleep: blender/AIAsleep_v008/AIAsleep_v008_60fps.blend (client-approved, Render check PASS) | 1–2040 |
 | 30 | FanCancer | claude/rebuild30-fan-cancer: blender/FanCancer_v012/FanCancer_v012_60fps.blend (client-approved, Render check PASS) | 1–2120 |
 | 33 | WaterTubes | claude/rebuild33-water-tubes: blender/WaterTubes_v007/WaterTubes_v007_60fps.blend (client-approved, Render check PASS; CC-BY credits) | 1–1769 |
+| 27 | SwedishCoffee | claude/rebuild27-swedish-coffee: blender/SwedishCoffee_v014/SwedishCoffee_v014_60fps.blend (client-approved with hat fix, Render check PASS) | 1–1995 |
