@@ -1,0 +1,167 @@
+{
+ "hand_vs_Toucan_body": {
+  "min": 0.0001,
+  "frame": 1524,
+  "n_bad": 6
+ },
+ "hand_vs_Toucan_beak_lower": {
+  "min": 0.0,
+  "frame": 1416,
+  "n_bad": 97
+ },
+ "hand_vs_Toucan_beak_upper_broken": {
+  "min": 0.0,
+  "frame": 1458,
+  "n_bad": 61
+ },
+ "hand_vs_Toucan_eye.L": {
+  "min": 0.0128,
+  "frame": 1524,
+  "n_bad": 0
+ },
+ "hand_vs_Toucan_eye.R": {
+  "min": 0.0331,
+  "frame": 1524,
+  "n_bad": 0
+ },
+ "hand_vs_C_TableTop": {
+  "min": 0.0,
+  "frame": 504,
+  "n_bad": 0
+ },
+ "hand_vs_C_TablePad": {
+  "min": 0.0,
+  "frame": 528,
+  "n_bad": 0
+ },
+ "hand_vs_C_PerchBar": {
+  "min": 0.1501,
+  "frame": 1558,
+  "n_bad": 0
+ },
+ "hand_vs_C_PerchPost": {
+  "min": 0.1727,
+  "frame": 552,
+  "n_bad": 0
+ },
+ "Scanner_vs_Toucan_body": {
+  "min": 0.0758,
+  "frame": 560,
+  "n_bad": 0
+ },
+ "Scanner_vs_Toucan_beak_lower": {
+  "min": 0.0981,
+  "frame": 560,
+  "n_bad": 0
+ },
+ "Scanner_vs_Toucan_beak_upper_broken": {
+  "min": 0.0981,
+  "frame": 560,
+  "n_bad": 0
+ },
+ "Scanner_vs_Toucan_eye.L": {
+  "min": 0.1434,
+  "frame": 560,
+  "n_bad": 0
+ },
+ "Scanner_vs_Toucan_eye.R": {
+  "min": 0.0835,
+  "frame": 560,
+  "n_bad": 0
+ },
+ "Glue_syringe_vs_Toucan_body": {
+  "min": 0.4578,
+  "frame": 504,
+  "n_bad": 0
+ },
+ "Glue_syringe_vs_Toucan_beak_lower": {
+  "min": 0.4099,
+  "frame": 508,
+  "n_bad": 0
+ },
+ "Glue_syringe_vs_Toucan_beak_upper_broken": {
+  "min": 0.4887,
+  "frame": 504,
+  "n_bad": 0
+ },
+ "Glue_syringe_vs_Toucan_eye.L": {
+  "min": 0.5713,
+  "frame": 508,
+  "n_bad": 0
+ },
+ "Glue_syringe_vs_Toucan_eye.R": {
+  "min": 0.56,
+  "frame": 508,
+  "n_bad": 0
+ },
+ "Tweezers_vs_Toucan_body": {
+  "min": 0.1209,
+  "frame": 644,
+  "n_bad": 0
+ },
+ "Tweezers_vs_Toucan_beak_lower": {
+  "min": 0.0984,
+  "frame": 1568,
+  "n_bad": 0
+ },
+ "Tweezers_vs_Toucan_beak_upper_broken": {
+  "min": 0.1187,
+  "frame": 1570,
+  "n_bad": 0
+ },
+ "Tweezers_vs_Toucan_eye.L": {
+  "min": 0.2067,
+  "frame": 1568,
+  "n_bad": 0
+ },
+ "Tweezers_vs_Toucan_eye.R": {
+  "min": 0.1771,
+  "frame": 1568,
+  "n_bad": 0
+ },
+ "Prosthetic_vs_Toucan_body": {
+  "min": 0.0663,
+  "frame": 1476,
+  "n_bad": 0
+ },
+ "Prosthetic_vs_Toucan_eye.L": {
+  "min": 0.0904,
+  "frame": 1476,
+  "n_bad": 0
+ },
+ "Prosthetic_vs_Toucan_eye.R": {
+  "min": 0.0847,
+  "frame": 1476,
+  "n_bad": 0
+ },
+ "fig_vs_Toucan_beak_lower": {
+  "min": 0.0183,
+  "frame": 318,
+  "n_bad": 0
+ },
+ "twig_vs_Toucan_beak_lower": {
+  "min": 0.0234,
+  "frame": 318,
+  "n_bad": 0
+ },
+ "fig_vs_Toucan_beak_upper_broken": {
+  "min": 0.07,
+  "frame": 446,
+  "n_bad": 0
+ },
+ "twig_vs_Toucan_beak_upper_broken": {
+  "min": 0.0516,
+  "frame": 444,
+  "n_bad": 0
+ },
+ "payfig_vs_Toucan_beak_lower": {
+  "min": 0.0,
+  "frame": 1698,
+  "n_bad": 0
+ },
+ "payfig_vs_Prosthetic_beak": {
+  "min": 0.0236,
+  "frame": 1706,
+  "n_bad": 0
+ }
+}
