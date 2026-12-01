@@ -65,8 +65,46 @@ GR_, GB_ = human("Guard", 1.0, 0.62, {"asian": 0.05, "caucasian": 0.25, "african
 BR_, BB_ = human("Boy", 1.0, 0.16, {"asian": 0.05, "caucasian": 0.85, "african": 0.10}, "short04/short04.mhclo",
                  "young_caucasian_male/young_caucasian_male.mhmat", "eyebrow001/eyebrow001.mhclo", height=0.5, weight=0.45,
                  muscle=0.4, clothes=["male_casualsuit03/male_casualsuit03.mhclo", "shoes05/shoes05.mhclo"])
-for r, b in ((PR_, PB_), (GR_, GB_), (BR_, BB_)):
-    bake_keys(b); eye_fix(r); flatten_chest(r, b)
+PROT_SPEC = [  # name, gender, age, race, hair, skin, eyebrow, height, weight, clothes, hair colour, clothes tint
+    ("Prot1", 0.0, 0.40, {"african": 0.85, "caucasian": 0.10, "asian": 0.05}, "afro01/afro01.mhclo", "young_african_female/young_african_female.mhmat",
+     "eyebrow010/eyebrow010.mhclo", 0.45, 0.5, ["female_casualsuit02/female_casualsuit02.mhclo", "shoes01/shoes01.mhclo"], (0.05, 0.03, 0.02), (1.0, 0.75, 0.6)),
+    ("Prot2", 1.0, 0.70, {"caucasian": 0.90, "asian": 0.05, "african": 0.05}, "short03/short03.mhclo", "middleage_caucasian_male/middleage_caucasian_male.mhmat",
+     "eyebrow002/eyebrow002.mhclo", 0.55, 0.6, ["male_casualsuit02/male_casualsuit02.mhclo", "shoes02/shoes02.mhclo"], (0.45, 0.42, 0.40), (0.7, 0.9, 1.2)),
+    ("Prot3", 0.0, 0.45, {"asian": 0.85, "caucasian": 0.15, "african": 0.0}, "bob02/bob02.mhclo", "young_asian_female/young_asian_female.mhmat",
+     "eyebrow011/eyebrow011.mhclo", 0.40, 0.45, ["female_sportsuit01/female_sportsuit01.mhclo", "shoes06/shoes06.mhclo"], (0.04, 0.03, 0.03), (1.2, 0.6, 0.7)),
+    ("Prot4", 1.0, 0.45, {"african": 0.60, "caucasian": 0.30, "asian": 0.10}, "short01/short01.mhclo", "young_african_male/young_african_male.mhmat",
+     "eyebrow003/eyebrow003.mhclo", 0.60, 0.5, ["male_casualsuit04/male_casualsuit04.mhclo", "shoes04/shoes04.mhclo"], (0.04, 0.03, 0.02), (1.0, 1.0, 1.0)),
+]
+PROTS = []
+for nm, g, ag, rc, hr, sk_, eb, ht, wt, cl, hcol, ctint in PROT_SPEC:
+    r_, b_ = human(nm, g, ag, rc, hr, sk_, eb, height=ht, weight=wt, muscle=0.5, clothes=cl)
+    PROTS.append((r_, b_, hcol, ctint))
+for r, b in [(PR_, PB_), (GR_, GB_), (BR_, BB_)] + [(r_, b_) for r_, b_, _, _ in PROTS]:
+    bake_keys(b); eye_fix(r)
+    if r.name in ("Pris", "Guard", "Boy", "Prot2", "Prot4"): flatten_chest(r, b)
+for r_, b_, hcol, ctint in PROTS:
+    for c in r_.children:
+        if c.type != 'MESH': continue
+        nl = c.name.lower()
+        if any(k in nl for k in ("afro", "bob", "short", "eyebrow")):
+            for m in c.data.materials: tint(m, hcol)
+        if "suit" in nl:
+            for m in c.data.materials: tint(m, ctint)
+        if "teeth" in nl:
+            for m in c.data.materials: tint(m, (1.5, 1.45, 1.4))
+        if c.name.endswith(".body"):
+            for m in c.data.materials: tint(m, (1.0, 0.86, 0.74))
+        if "suit" in nl or "shoes" in nl:
+            so = c.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.003; so.offset = 1.0; so.use_rim = True
+            i = c.modifiers.find("solid")
+            while i > c.modifiers.find("Armature") + 1:
+                c.modifiers.move(i, i - 1); i -= 1
+        to_col(c, C_CHAR)
+    to_col(r_, C_CHAR)
+    for m in [m for c in r_.children if c.type == 'MESH' and "high-poly" in c.name for m in c.data.materials]:
+        for n in m.node_tree.nodes:
+            if n.type == 'GROUP' and "IrisMajorColor" in n.inputs:
+                n.inputs["IrisMajorColor"].default_value = (0.13, 0.07, 0.03, 1); n.inputs["IrisMinorColor"].default_value = (0.05, 0.03, 0.01, 1)
 eye_group_fix()
 EG = bpy.data.node_groups.get("EnhancedEye")
 for n in (EG.nodes if EG else []):
@@ -518,7 +556,7 @@ CAND_OBJS = []
 rnd = random.Random(11)
 for k_ in range(9):
     c_ = CAND.copy(); c_.data = CAND.data; C.objects.link(c_)
-    c_.location = (3.9 + k_ * 0.30 + rnd.uniform(-0.06, 0.06), 10.35 + rnd.uniform(-0.05, 0.25), 0.0)
+    c_.location = (3.9 + k_ * 0.36 + rnd.uniform(-0.06, 0.06), 11.95 + rnd.uniform(-0.05, 0.20), 0.0)
     c_.rotation_euler = (0, 0, rnd.uniform(0, 6.28)); s__ = rnd.uniform(0.9, 1.2); c_.scale = (s__, s__, s__)
     CAND_OBJS.append(c_)
 bpy.data.objects.remove(CAND, do_unlink=True)
@@ -543,6 +581,23 @@ for k_ in range(40):
     t_ = bpy.context.active_object; t_.name = "YARD_Tree"; t_.data.materials.append(mat("M_Pine", (0.01, 0.07, 0.04), rough=0.9)); to_col(t_, C)
 MOONS = to_col(cyl("YARD_Moon", 1.6, 0.1, (8.0, 45.0, 16.0), emis("M_MoonDisc", (1.0, 0.95, 0.82), 6.0), rot=(R_(90), 0, 0), verts=48), C)
 MOONS.visible_shadow = False
+
+# the street outside the fence: pavement, kerb, asphalt road, a streetlamp; the protest signs on poles (blank boards)
+to_col(box("STREET_Pavement", (40.0, 3.4, 0.12), (2.0, 12.0, 0.06), noisy("M_Pavement", (0.30, 0.28, 0.32), (0.40, 0.38, 0.42), scale=6, rough=0.8, bump=0.3), bevel=0), C_YARD)
+to_col(box("STREET_Kerb", (40.0, 0.18, 0.16), (2.0, 13.75, 0.08), mat("M_Kerb", (0.55, 0.55, 0.58), rough=0.7), bevel=0.01), C_YARD)
+to_col(box("STREET_Road", (40.0, 8.0, 0.1), (2.0, 17.8, 0.0), noisy("M_Road", (0.03, 0.03, 0.05), (0.07, 0.07, 0.10), scale=40, rough=0.6, bump=0.2), bevel=0), C_YARD)
+for k_ in range(14):
+    to_col(box("STREET_Line", (1.2, 0.12, 0.004), (-12.0 + k_ * 3.0, 17.8, 0.052), emis("M_RoadLine", (0.9, 0.8, 0.3), 0.4), bevel=0), C_YARD)
+to_col(cyl("STREET_LampPole", 0.06, 4.6, (2.6, 13.3, 2.3), M_IRON), C_YARD)
+to_col(box("STREET_LampArm", (0.9, 0.08, 0.08), (3.0, 13.3, 4.55), M_IRON, bevel=0.01), C_YARD)
+lamp_g = to_col(box("STREET_LampGlow", (0.45, 0.22, 0.05), (3.35, 13.3, 4.5), emis("M_StreetLamp", (1.0, 0.82, 0.55), 25.0), bevel=0.01), C_YARD)
+lamp_g.visible_shadow = False
+SIGN_COLS = [(0.98, 0.80, 0.02), (0.02, 0.55, 0.95), (0.95, 0.95, 0.92), (0.95, 0.20, 0.50)]
+for k_, colr in enumerate(SIGN_COLS):
+    pole = cyl("PROT_Pole%d" % (k_ + 1), 0.016, 1.9, (0, 0, 0.95), mat("M_SignPole", (0.45, 0.25, 0.10), rough=0.6), verts=16)
+    bd = box("PROT_Sign%d" % (k_ + 1), (0.62, 0.015, 0.44), (0, -0.02, 1.62), mat("M_Sign%d" % k_, colr, rough=0.55), bevel=0.006)
+    bd.parent = pole; to_col(bd, C_YARD); to_col(pole, C_YARD)
+    pole.location = (-30 + k_, -30, 0)
 
 # ================================================================== WORKSHOP island (x = 40): the boy's memory
 C = C_WS
@@ -600,6 +655,8 @@ GBY = BENCH_Y - 0.10
 BASE = to_col(box("WS_GearBoard", (0.34, 0.20, 0.02), (WX + 0.10, GBY, BENCH_TOP + 0.01), M_WOOD, bevel=0.003), C)
 GZ = BENCH_TOP + 0.02
 G1 = gear("WS_Gear1", 0.060, 24); G1.location = (WX + 0.04, GBY, GZ)
+KNOB = cyl("WS_GearKnob", 0.0065, 0.024, (0, 0, 0), mat("M_Knob", (0.85, 0.05, 0.03), rough=0.3, coat=0.5), verts=20, bevel=0.002)
+to_col(KNOB, C); KNOB.parent = G1; KNOB.location = (0.040, 0.0, 0.004 + 0.012)
 G2 = gear("WS_Gear2", 0.036, 14); G2.location = (WX + 0.04 + 0.060 * 0.93 + 0.036 * 0.93, GBY, GZ)
 G3 = gear("WS_Gear3", 0.024, 10); G3.location = (G2.location.x + 0.036 * 0.93 * 0.75, GBY + 0.036 * 0.93 * 0.66 + 0.024 * 0.6, GZ + 0.0045)
 for gname, x, y in (("WS_Pin1", G1.location.x, G1.location.y), ("WS_Pin2", G2.location.x, G2.location.y), ("WS_Pin3", G3.location.x, G3.location.y)):
@@ -783,6 +840,16 @@ sc["TUBE_GRIP"] = (XB - RB, 0.0, -RB - 0.035)
 mn, mx_ = vbb(TUBE)
 print("TUBE bent bbox", tuple(round(v, 3) for v in mn), tuple(round(v, 3) for v in mx_))
 TUBE.location = (0, 0, 0)
+
+# the bench vise on the cell desk (desk moved to y 0.80 in stage B): base + two jaws + a screw bar
+VX, VY = 0.99, 0.82
+M_VISE = mat("M_Vise", (0.05, 0.30, 0.10), rough=0.35, metal=0.4, coat=0.3)
+vp = [box("Vise_Base", (0.10, 0.12, 0.03), (VX, VY + 0.01, 0.7605 + 0.015), M_VISE, bevel=0.004),
+      box("Vise_JawA", (0.06, 0.015, 0.05), (VX + 0.002, VY - 0.0075, 0.7905 + 0.025), M_VISE, bevel=0.003),
+      box("Vise_JawB", (0.06, 0.015, 0.05), (VX + 0.002, VY + 0.0026 + 0.0075, 0.7905 + 0.025), M_VISE, bevel=0.003),
+      cyl("Vise_Screw", 0.005, 0.09, (VX + 0.002, VY + 0.06, 0.81), M_STEEL, rot=(R_(90), 0, 0), verts=12)]
+VISE = join(vp, "CELLA_Vise"); to_col(VISE, C_PRISON)
+VISE.location.y -= 0.0                      # (built at the desk's moved position)
 
 # ================================================================== look + fast render settings
 sc.view_settings.view_transform = 'AgX'
