@@ -137,7 +137,7 @@ def holo(name, col_, alpha=0.55, strength=2.0):
 M_BARK = bark("M_Bark", (0.10, 0.06, 0.035), (0.30, 0.20, 0.11))
 M_MOSS = noise_mat("M_Moss", (0.05, 0.22, 0.02), (0.20, 0.45, 0.04), scale=40, rough=0.9, bump=0.5)
 M_WALL = noise_mat("M_ClinicWall", (0.85, 0.52, 0.04), (0.95, 0.62, 0.08), scale=6, rough=0.8, bump=0.05)       # warm saffron walls
-M_WALL2 = noise_mat("M_ClinicWall2", (0.02, 0.30, 0.18), (0.03, 0.36, 0.22), scale=6, rough=0.8, bump=0.05)     # deep emerald back wall
+M_WALL2 = noise_mat("M_ClinicWall2", (0.005, 0.16, 0.09), (0.01, 0.21, 0.12), scale=6, rough=0.8, bump=0.05)     # deep emerald back wall
 M_FLOOR = tiles("M_ClinicFloor", (0.80, 0.80, 0.78), (0.70, 0.72, 0.72), (0.35, 0.35, 0.36), scale=2.5)
 M_CEIL = mat("M_Ceiling", (0.92, 0.92, 0.90), rough=0.9)
 M_STEEL = mat("M_SteelTable", (0.80, 0.82, 0.85), rough=0.25, metal=1.0)
@@ -154,9 +154,9 @@ M_GLUE = mat("M_Glue", (0.95, 0.92, 0.70), rough=0.05, coat=1.0)
 M_BRASS = mat("M_Brass", (0.95, 0.62, 0.20), rough=0.25, metal=1.0)
 M_BED = noise_mat("M_PrintBed", (0.02, 0.02, 0.025), (0.06, 0.06, 0.07), scale=200, rough=0.35, bump=0.1)
 M_GANTRY = mat("M_Gantry", (0.85, 0.15, 0.05), rough=0.35, metal=0.3, coat=0.3)
-M_VOIDBG = gradient_emit("M_VoidSky", (0.02, 0.45, 0.85), (0.80, 0.95, 1.0), 0.2, 3.6, strength=1.0)
+M_VOIDBG = gradient_emit("M_VoidSky", (0.0, 0.30, 0.80), (0.45, 0.80, 1.0), 0.2, 3.6, strength=1.0)
 M_VOIDFLOOR = mat("M_VoidFloor", (0.55, 0.80, 0.95), rough=0.35, coat=0.3)
-M_HOLO_C = holo("M_HoloCyan", (0.0, 0.55, 1.0), alpha=0.55, strength=1.5)
+M_HOLO_C = holo("M_HoloCyan", (0.0, 0.35, 1.0), alpha=0.6, strength=0.7)
 M_WIRE = emit_mat("M_HoloWire", (0.2, 0.9, 1.0), 6.0)
 M_CAD = mat("M_CADNew", (0.95, 0.95, 0.98), rough=0.3, coat=0.5)
 M_CADEDGE = emit_mat("M_CADEdge", (0.1, 1.0, 0.6), 15.0)
@@ -276,11 +276,11 @@ def trunk(name, base, top, r0, r1, c=C_J, m=M_BARK):
     tex = bpy.data.textures.new(name + "_bumps", 'CLOUDS'); tex.noise_scale = 0.25
     dp = o.modifiers.new("knots", 'DISPLACE'); dp.texture = tex; dp.strength = r0 * 0.25; dp.texture_coords = 'LOCAL'
     return o
-TRUNK = trunk("J_Trunk", (px0 - 0.10, 0.02, -0.1), (px0 - 0.02, 0.05, 4.8), 0.20, 0.10)
+TRUNK = trunk("J_Trunk", (-1.9, -1.5, -0.1), (px0 + 0.04, -0.07, 1.63), 0.15, 0.075)     # the branch runs down-back out of frame (no trunk behind the bird)
 # overhead branch: from the trunk out over the bird, the fig twig hangs from it in front of the beak
 FIG_C = Vector((0.15, 0.175, 1.885))          # fig centre (the bird reaches it with a head turn to its left)
 FIG_HANG = FIG_C + Vector((0, 0, 0.44 - 0.004 + 0.022))
-_A = Vector((px0 - 0.05, 0.03, 2.62)); _H = FIG_HANG + Vector((0, 0, 0.028))
+_A = Vector((-1.5, -1.1, 3.7)); _H = FIG_HANG + Vector((0, 0, 0.028))
 BR2 = trunk("J_Branch2", _A, _A + (_H - _A) * 1.35, 0.055, 0.022)
 # small leafy plants on the branch tips, mossy rings
 for i, (p, s) in enumerate((((0.50, 0.40, 2.31), 0.35), ((px0 + 0.02, 0.0, 1.62), 0.0))):
@@ -295,7 +295,7 @@ print("TWIG top", tcen, "bot", bcen, "fig loc", FIG.matrix_world.translation, FI
 FPIV = bpy.data.objects.new("Fig_pivot", None); C_J.objects.link(FPIV); FPIV.location = FIG_HANG; FPIV.empty_display_size = 0.05
 TW.data.transform(Matrix.Translation(-tcen))
 TW.matrix_world = Matrix.Translation(FIG_HANG)
-TW.scale = (1, 1, 0.44 / (tz1 - tz0))
+TW.scale = (0.35, 0.35, 0.44 / (tz1 - tz0))
 TW.parent = FPIV; TW.matrix_parent_inverse = Matrix.Translation(-FIG_HANG)
 fv = [FIG.matrix_world @ v.co for v in FIG.data.vertices]
 fz1 = max(p.z for p in fv); ftop = [p for p in fv if p.z > fz1 - 0.004]; ftc = sum(ftop, Vector()) / len(ftop)
@@ -334,7 +334,7 @@ for i in range(34):
 # a few big leafy plants raised on mossy stumps behind the bird so the background at head height is green, not sky
 for i, (x, y, z, s) in enumerate(((-1.4, 0.6, 1.0, 2.2), (-1.8, -0.9, 1.2, 2.6), (-2.6, 1.6, 1.5, 3.0), (-1.2, 2.2, 0.9, 2.0),
                                  (-2.2, -2.4, 1.4, 2.6), (-3.2, 0.0, 2.2, 3.4))):
-    st = trunk("J_Stump_%d" % i, (x, y, -0.05), (x, y, z), 0.16, 0.12, m=M_MOSS)
+    st = trunk("J_Stump_%d" % i, (x, y, -0.05), (x, y, z), 0.16, 0.12)
     p = dup(srcs[i % len(srcs)], "J_HighPlant_%d" % i, C_J); p.hide_render = False; p.hide_viewport = False
     p.scale = (s, s, s); p.location = (x, y, z - 0.05); p.rotation_euler = (0, 0, rnd.uniform(0, 6.28))
 for i, (x, y, r) in enumerate(((-2.6, -1.2, 0.30), (-3.6, 2.4, 0.38), (-4.4, -0.6, 0.45), (-1.9, 3.4, 0.25), (-5.0, 3.0, 0.5),
@@ -395,7 +395,7 @@ LAMP = O["Exam_lamp"]; to_col(LAMP, C_C)
 
 
 # exam table: steel top + blue pad, 4 legs; the T-perch stand on it
-TT = 0.90
+TT = 0.80
 TABLE_C = Vector((CX - 0.05, -0.02, TT))
 B("C_TableTop", (1.10, 0.56, 0.035), (TABLE_C.x, TABLE_C.y, TT - 0.0175), M_STEEL, bevel=0.006)
 B("C_TablePad", (0.70, 0.42, 0.02), (TABLE_C.x + 0.05, TABLE_C.y, TT + 0.01), M_PAD, bevel=0.008)
@@ -403,14 +403,14 @@ for i, (dx, dy) in enumerate(((-0.5, -0.24), (0.5, -0.24), (-0.5, 0.24), (0.5, 0
     CY("C_TableLeg%d" % i, 0.02, TT - 0.035, (TABLE_C.x + dx, TABLE_C.y + dy, (TT - 0.035) / 2), M_STEEL)
 B("C_TableShelf", (1.0, 0.5, 0.015), (TABLE_C.x, TABLE_C.y, 0.25), M_STEEL, bevel=0.003)
 PADTOP = TT + 0.02
-BAR_Z = PADTOP + 0.15; BAR_R = 0.016
-BAR_X = CX + 0.12
+BAR_Z = PADTOP + 0.12; BAR_R = 0.016
+BAR_X = CX - 0.10
 CY("C_PerchBase", 0.075, 0.016, (BAR_X, 0.0, PADTOP + 0.008), M_WOOD, bevel=0.003)
 CY("C_PerchPost", 0.012, BAR_Z - PADTOP - 0.008, (BAR_X, 0.0, PADTOP + 0.008 + (BAR_Z - PADTOP - 0.008) / 2), M_WOOD)
 CY("C_PerchBar", BAR_R, 0.22, (BAR_X, 0.0, BAR_Z), M_WOOD, rot=(math.radians(90), 0, 0))
 # the bird in the clinic: yaw +90 (beak to -X); grip point = bar top
 CLIN_GRIP = Vector((BAR_X, 0.0, BAR_Z + BAR_R))
-Rz = Matrix.Rotation(math.radians(90), 3, 'Z')
+Rz = Matrix.Rotation(math.radians(-90), 3, 'Z')     # beak to +X (the camera sees its left side)
 CLIN_RIG = CLIN_GRIP + Rz @ RIG_OFF
 JUNG_RIG = Vector(RIG.location)
 print("CLIN_RIG", CLIN_RIG)
@@ -438,8 +438,8 @@ for o in (SYR, TWZ, PIN):
 logo = bpy.data.images.load(os.path.join(PKG, "..", "assets", "brand", "DaKrasFilms_logo_dark.png")); logo.name = "DaKrasFilms_logo_dark"
 lw_, lh_ = logo.size
 SIGN_W = 0.80; SIGN_H = SIGN_W * lh_ / lw_
-B("C_SignBoard", (SIGN_W + 0.08, 0.02, SIGN_H + 0.08), (CX - 0.75, WY - 0.012, 1.95), M_SIGN, bevel=0.006)
-bpy.ops.mesh.primitive_plane_add(size=1, location=(CX - 0.75, WY - 0.0235, 1.95), rotation=(math.radians(90), 0, 0))
+B("C_SignBoard", (SIGN_W + 0.08, 0.02, SIGN_H + 0.08), (CX + 1.24, WY - 0.012, 2.27), M_SIGN, bevel=0.006)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(CX + 1.24, WY - 0.0235, 2.27), rotation=(math.radians(90), 0, 0))
 lg = put_new(C_C); lg.name = "C_Logo"; lg.scale = (SIGN_W, SIGN_H, 1)
 ml = bpy.data.materials.new("M_Logo"); ml.use_nodes = True; nt = ml.node_tree; p = nt.nodes["Principled BSDF"]
 ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = logo
@@ -448,15 +448,15 @@ lg.data.materials.append(ml)
 print("LOGO size", lw_, lh_)
 # clinic lights: ceiling panels (emissive) + area lights; window-like warm key
 for i, (x, y) in enumerate(((CX - 0.6, -0.4), (CX + 0.9, -0.4), (CX - 0.6, -1.9), (CX + 0.9, -1.9))):
-    B("C_Panel%d" % i, (1.0, 0.30, 0.02), (x, y, 2.985), emit_mat("M_Panel%d" % i, (1.0, 0.97, 0.92), 6.0), bevel=0.0)
-    L = bpy.data.lights.new("C_Area%d" % i, 'AREA'); L.energy = 120; L.size = 1.0; L.shape = 'RECTANGLE'; L.size_y = 0.3
+    B("C_Panel%d" % i, (1.0, 0.30, 0.02), (x, y, 2.985), emit_mat("M_Panel%d" % i, (1.0, 0.97, 0.92), 4.0), bevel=0.0)
+    L = bpy.data.lights.new("C_Area%d" % i, 'AREA'); L.energy = 70; L.size = 1.0; L.shape = 'RECTANGLE'; L.size_y = 0.3
     lo = bpy.data.objects.new("C_Area%d" % i, L); C_C.objects.link(lo); lo.location = (x, y, 2.95)
-K = bpy.data.lights.new("C_Key", 'AREA'); K.energy = 90; K.size = 1.0; K.color = (1.0, 0.93, 0.85)
+K = bpy.data.lights.new("C_Key", 'AREA'); K.energy = 60; K.size = 1.0; K.color = (1.0, 0.93, 0.85)
 ko = bpy.data.objects.new("C_Key", K); C_C.objects.link(ko); ko.location = (CX - 1.3, -1.4, 2.1)
 ko.rotation_euler = (Vector((CX, 0.2, 1.3)) - ko.location).to_track_quat('-Z', 'Y').to_euler()
 
 # ================================================================== the vet (ONE model): real MPFB garments, gloves
-VET, VB = human("Vet", 1.0, 0.45, {"asian": 0.15, "caucasian": 0.25, "african": 0.60}, "short02/short02.mhclo",
+VET, VB = human("Vet", 1.0, 0.45, {"asian": 0.15, "caucasian": 0.25, "african": 0.60}, "short04/short04.mhclo",
                 "middleage_african_male/middleage_african_male.mhmat", "eyebrow001/eyebrow001.mhclo",
                 height=0.55, weight=0.55, muscle=0.5,
                 clothes=["male_casualsuit01/male_casualsuit01.mhclo", "shoes02/shoes02.mhclo"])
@@ -465,8 +465,8 @@ EG = bpy.data.node_groups.get("EnhancedEye")
 for n in (EG.nodes if EG else []):
     if n.type == 'MATH' and abs(n.inputs[1].default_value - 0.92) < 1e-4: n.inputs[1].default_value = 0.96
 for c in VET.children:
-    if c.type == 'MESH' and any(k in c.name.lower() for k in ("short02", "eyebrow")):
-        for m in c.data.materials: tint(m, (0.25, 0.22, 0.20))
+    if c.type == 'MESH' and any(k in c.name.lower() for k in ("short04", "eyebrow")):
+        for m in c.data.materials: tint(m, (0.10, 0.08, 0.07))
     if c.type == 'MESH' and "teeth" in c.name:
         for m in c.data.materials: tint(m, (1.5, 1.45, 1.4))
 # purple nitrile gloves: the hand faces of the body get the glove material (no separate glove mesh)
@@ -513,7 +513,7 @@ bm.faces.new((v0, v1, v2)); me = bpy.data.meshes.new("LaserFan"); bm.to_mesh(me)
 FAN = bpy.data.objects.new("LaserFan", me); C_P.objects.link(FAN); FAN.parent = SCN; me.materials.append(M_LASER)
 
 # ================================================================== VOID room (behind the clinic back wall)
-VC = Vector((CX + 1.24, 3.2, 1.48))         # centre of the explainer content
+VC = Vector((CX + 1.24, 3.6, 1.48))         # centre of the explainer content
 B("V_Box_floor", (7.0, 8.0, 0.05), (VC.x, 5.7, 0.0), M_VOIDFLOOR, c=C_V, bevel=0.0)
 for nm, sz, lc in (("back", (7.0, 0.05, 5.0), (VC.x, 9.7, 2.4)), ("left", (0.05, 8.0, 5.0), (VC.x - 3.5, 5.7, 2.4)),
                    ("right", (0.05, 8.0, 5.0), (VC.x + 3.5, 5.7, 2.4)), ("top", (7.0, 8.0, 0.05), (VC.x, 5.7, 4.9))):
@@ -635,8 +635,10 @@ full.data.transform(Matrix.Translation(Vector((-cxy.x, -cxy.y, -mn_z))))
 fb = BVHTree.FromPolygons([v.co for v in full.data.vertices], [p.vertices[:] for p in full.data.polygons])
 def inside(p, margin):
     loc, nrm, idx, dist = fb.find_nearest(p)
-    if loc is None: return False
-    return (p - loc).dot(nrm) < 0 and dist > margin
+    if loc is None or dist < margin: return False
+    for d_ in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)):
+        if fb.ray_cast(p, Vector(d_), 0.2)[0] is None: return False
+    return True
 hr = 0.0042; hh = 0.0045                    # cell radius, layer height (object space, before x5)
 zmax = max(v.co.z for v in full.data.vertices)
 bm = bmesh.new()

@@ -46,7 +46,7 @@ for o in O:
 # ================================================================== the bird: where it is (constant jumps only at SW1/SW2)
 def bird_place(f):
     if f < SW1: return JUNG, 0.0
-    if f < SW2: return CLIN, 90.0
+    if f < SW2: return CLIN, -90.0
     return JUNG, 0.0
 def rigM(f):
     p, yaw = bird_place(f); return Matrix.Translation(p) @ Matrix.Rotation(math.radians(yaw), 4, 'Z')
@@ -110,7 +110,7 @@ K(FI + 60, hp=-4, hy=-6, np=0, bp=0, wing=0, hr=-2)
 K(230, hp=-6, hy=4, hr=0); K(266, hp=-2, hy=12)
 # the reach (solved below so the lower bill tip lands on the fig's surface); placeholder keys are filled in after the solve
 REACH = (322, 344)
-FIT0 = 1390; FIT1 = 1478
+FIT0 = 1390; FIT1 = 1545
 FC = O["Fig"].matrix_world.translation.copy()
 fs(1); upd()
 FIG_R = 0.023
@@ -326,7 +326,7 @@ for pb in VET.pose.bones: pb.rotation_mode = 'QUATERNION'
 for s in "LR":
     lo = VET.pose.bones["lowerarm01." + s]; lo.use_ik_limit_x = True; lo.ik_min_x = math.radians(-40); lo.ik_max_x = math.radians(145)
 H = Human(CT)
-VPOS = Vector((CX - 0.03, 0.47, 0.0))
+VPOS = Vector((CX + 0.02, 0.50, 0.0))
 def key_pole(s, f, target, kind="elbow"):
     n = ("Pole_elbow." if kind == "elbow" else "Pole_knee.") + s; pb = CT.PB[n]
     pb.location = CT.rest(n).to_3x3().inverted() @ (Vector(target) - CT.BN[n].head_local)
@@ -357,13 +357,13 @@ def stand(f, flex=6.0, side=0.0, dz=0.0, dx=0.0):
         M = Matrix.Translation(tgt) @ Matrix.Translation(-a) @ CT.rest("IK_foot." + s)
         CT.key_world("IK_foot." + s, f, M)
         key_pole(s, f, tgt + Vector((sg * 0.05, -0.8, 0.45)), kind="knee")
-for f, flex, side, dz in ((1, 8, 0, 0), (SW1, 8, 0, 0), (600, 9, 1.0, -0.004), (700, 8, 0, 0), (1380, 10, 0, -0.006),
-                          (1480, 12, -0.5, -0.008), (1560, 12, 0.6, -0.008), (1640, 9, 0, -0.004), (END, 8, 0, 0)):
+for f, flex, side, dz in ((1, 4, 0, 0), (SW1, 4, 0, 0), (600, 5, 1.0, -0.004), (700, 4, 0, 0), (1380, 5, 0, -0.004),
+                          (1480, 6, -0.5, -0.006), (1560, 6, 0.6, -0.006), (1640, 4, 0, -0.002), (END, 4, 0, 0)):
     stand(f, flex=flex, side=side, dz=dz)
 def breath(f): return 1.2 * math.sin(2 * math.pi * f / 210.0)
 for f in list(range(1, END + 1, 20)) + [END]:
-    key_spine(f, flex=pchip([(1, 6), (SW1, 6), (1380, 9), (1480, 11), (1640, 8), (END, 6)])(f) + breath(f),
-              twist=pchip([(1, 0), (SW1, -4), (640, -2), (1380, -6), (1500, -4), (1640, 0), (END, 0)])(f))
+    key_spine(f, flex=pchip([(1, 3), (SW1, 3), (1380, 5), (1480, 6), (1640, 4), (END, 3)])(f) + breath(f),
+              twist=pchip([(1, 0), (SW1, 4), (640, 2), (1380, 5), (1500, 4), (1640, 0), (END, 0)])(f))
 VEQ = vis  # (alias)
 
 # ---- surfaces for clearance
@@ -393,178 +393,134 @@ def drive(prop, s, path, rel):
     for f, M in path:
         fs(f); set_ik(s, f, M @ rel)
 
-# ================================================================== the scan (SW1 .. 700): scanner in his right hand
+# ================================================================== the scan (SW1 .. 700): scanner in his LEFT hand (beak side, +X)
+TT = 0.80
 fs(SW1 - 30)
 BIRD_C = rigM(SW1)
-def bw(p_rig):         # rig-rest-space point -> world in the clinic (head pose ~ static there)
+def bw(p_rig):         # rig-rest-space point -> world in the clinic
     return BIRD_C @ Vector(p_rig)
 STUMP_W = bw(AX * 0.012 + Vector((0, 0.0, 0.252)))
 log("clinic stump centre", STUMP_W)
-# scanner pose: face (-Y local) aims at the stump from above-front; grip (-Z local) points back to the vet
 def scanner_M(aim_from, aim_at):
-    fwd = (Vector(aim_at) - Vector(aim_from)).normalized()        # local -Y
-    grip = Vector((0.0, 1.0, 0.35)); grip = (grip - fwd * grip.dot(fwd)).normalized()   # local -Z: toward the vet, up a bit
+    fwd = (Vector(aim_at) - Vector(aim_from)).normalized()        # local -Y (the lens face)
+    grip = Vector((0.15, 1.0, 0.2)); grip = (grip - fwd * grip.dot(fwd)).normalized()   # local -Z: back toward the vet
     y = -fwd; z = -grip; x = y.cross(z)
     M = Matrix((x, y, z)).transposed().to_4x4(); M.translation = Vector(aim_from); return M
-SCAN_FROM = [(SW1 - 30, (-0.05, 0.13, 0.15)), (540, (0.03, 0.12, 0.14)), (575, (-0.06, 0.11, 0.15)), (610, (0.02, 0.13, 0.13)),
-             (640, (-0.03, 0.14, 0.16)), (672, (0.02, 0.18, 0.22)), (700, (0.05, 0.20, 0.26))]
-SCAN_AT = [(SW1 - 30, (0.0, 0, 0)), (540, (0.0, 0, 0.0)), (575, (-0.012, 0, 0)), (610, (0.012, 0, 0)), (640, (0, 0, 0)), (700, (0, 0, 0))]
+SCAN_FROM = [(SW1 - 30, (0.06, 0.16, 0.12)), (540, (0.10, 0.15, 0.11)), (575, (0.02, 0.15, 0.12)), (610, (0.09, 0.16, 0.10)),
+             (640, (0.04, 0.17, 0.12)), (672, (0.08, 0.20, 0.16)), (700, (0.10, 0.22, 0.18))]
+SCAN_AT = [(SW1 - 30, (0.0, 0, 0)), (540, (0.012, 0, 0.0)), (575, (-0.01, 0, 0)), (610, (0.012, 0, 0)), (640, (0, 0, 0)), (700, (0, 0, 0))]
 fsx = catmull([(f, Vector(v)) for f, v in SCAN_FROM]); fat = catmull([(f, Vector(v)) for f, v in SCAN_AT])
 def scan_M(f): return scanner_M(STUMP_W + fsx(f), STUMP_W + fat(f))
 SCN.rotation_mode = 'QUATERNION'
 f0 = SW1 - 30
 fs(f0); SCN.matrix_world = scan_M(f0); upd()
-# grip: the palm wraps the grip cylinder (local z -0.075, radius 0.016)
 gp = SCN.matrix_world @ Vector((0, 0.0, -0.075)); gax = (SCN.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
-approach = (gp - (gp + Vector((0.0, 0.25, 0.05)))).normalized()          # from the vet's side toward the grip
-approach = (approach - gax * approach.dot(gax)).normalized()
-rep = grip_object(VET, "R", f0, SCN, gp - approach * 0.016, approach, finger_dir=None)
+approach = Vector((0.0, -1.0, -0.2)); approach = (approach - gax * approach.dot(gax)).normalized()
+rep = grip_object(VET, "L", f0, SCN, gp - approach * 0.016, approach, finger_dir=None)
 log("scanner grip", rep)
-REL_SCN = SCN.matrix_world.inverted() @ ik_world("R")
+REL_SCN = SCN.matrix_world.inverted() @ ik_world("L")
 key_basis(SCN, 1, scan_M(f0))
-owner_switch(SCN, f0, VET, "wrist.R", log=log)
-drive(SCN, "R", [(f, scan_M(f)) for f in range(f0, 701, 6)], REL_SCN)
-key_pole("R", f0, Vector((CX - 0.45, 0.75, 1.0)))
-# laser fan: on while scanning
+owner_switch(SCN, f0, VET, "wrist.L", log=log)
+drive(SCN, "L", [(f, scan_M(f)) for f in range(f0, 701, 6)], REL_SCN)
+key_pole("L", f0, Vector((CX + 0.55, 0.80, 0.85)))
 FAN = O["LaserFan"]
 vis(FAN, 1, False); vis(FAN, SW1 - 10, True); vis(FAN, 668, False)
-# after the scan the scanner goes down on the table (released lying on the pad, far right), hand to rest
-SCN_REST = Matrix.Translation(Vector((CX + 0.42, -0.14, 0.92 + 0.04))) @ Euler((math.radians(90), 0, math.radians(20))).to_matrix().to_4x4()
+SCN_REST = Matrix.Translation(Vector((CX + 0.40, 0.06, TT + 0.012 + 0.035))) @ Euler((math.radians(90), 0, math.radians(-20))).to_matrix().to_4x4()
+# the right hand rests flat on the table edge through the scan and the fit
+def rest_right(f):
+    place_hand(VET, "R", f, Vector((CX - 0.24, 0.16, TT)), Vector((0, 0, -1)), Vector((0.3, -1.0, 0)), skin=0.012)
+    apply_pose(VET, "R", "relaxed", f)
+for f in (1, SW1, 700, 1380, 1556):
+    rest_right(f)
+key_pole("R", 1, Vector((CX - 0.55, 0.85, 0.85)))
 
-# the left hand rests on the table edge (palm down) through the scan
-def rest_left(f):
-    place_hand(VET, "L", f, Vector((CX + 0.24, 0.20, 0.92)), Vector((0, 0, -1)), Vector((-0.3, -1.0, 0)), skin=0.012)
-    apply_pose(VET, "L", "relaxed", f)
-for f in (1, SW1, 700, 1384, 1446):
-    rest_left(f)
-key_pole("L", 1, Vector((CX + 0.55, 0.85, 1.0)))
-
-# ================================================================== the fit (FIT0..1640): prosthetic in his right hand
-# prosthetic path: aligned on the beak axis, 7 cm out -> slides onto the stump -> fitted at FIT1 (owned by the head)
+# ================================================================== the fit: prosthetic in his LEFT hand
+# 1390-1470 lined up on the beak axis (7 cm -> 2 cm out); 1500-1545 pressed on (the glue squeezes out along the seam)
 fs(FIT0); upd()
 HXc = head_xf()
 FIT_W = HXc @ Matrix.Translation(FIT)
 AXW = (HXc.to_3x3() @ AX).normalized()
 def pros_M(dist): return Matrix.Translation(AXW * dist) @ FIT_W
-PROS_PATH = [(1300, 0.20), (FIT0, 0.075), (1420, 0.055), (1446, 0.030), (1466, 0.008), (FIT1, 0.0)]
+PROS_PATH = [(1300, 0.16), (FIT0, 0.07), (1430, 0.045), (1470, 0.022), (1500, 0.020), (1525, 0.008), (FIT1, 0.0)]
 ppath = pchip(PROS_PATH)
-# the vet brings it in from the tray side (before FIT0 the camera is still in the explainer room)
 PROS.rotation_mode = 'QUATERNION'
-fs(1300); PROS.matrix_world = pros_M(0.20); upd()
-# grip: the palm comes from above-behind (the vet's side) onto the distal half, fingers wrap down round it
+fs(1300); PROS.matrix_world = pros_M(0.16); upd()
 tip_w = FIT_W @ (Vector(UP_TIP) - FIT)
-gpt = FIT_W.translation.lerp(Matrix.Translation(AXW * 0.20) @ tip_w, 0.55) + AXW * 0.20 * 0
-gpt = (Matrix.Translation(AXW * 0.20) @ FIT_W).translation.lerp(Matrix.Translation(AXW * 0.20) @ tip_w, 0.55)
-appr = Vector((0.0, -0.55, -0.8)).normalized()
-rep = grip_object(VET, "R", 1300, PROS, gpt - appr * 0.012, appr, finger_dir=Vector((-0.2, -0.3, -1.0)))
+gpt = (Matrix.Translation(AXW * 0.16) @ FIT_W).translation.lerp(Matrix.Translation(AXW * 0.16) @ tip_w, 0.45)
+appr = Vector((0.0, -0.45, -0.9)).normalized()
+rep = grip_object(VET, "L", 1300, PROS, gpt - appr * 0.010, appr, finger_dir=Vector((0.15, -0.5, -1.0)))
 log("prosthetic grip", rep)
-REL_P = PROS.matrix_world.inverted() @ ik_world("R")
+REL_P = PROS.matrix_world.inverted() @ ik_world("L")
 key_basis(PROS, 1, PROS.matrix_world.copy())
 vis(PROS, 1, False); vis(PROS, 1250, True)
-owner_switch(PROS, 1300, VET, "wrist.R", log=log)
-drive(PROS, "R", [(f, pros_M(ppath(f))) for f in range(1300, FIT1 + 1, 4)] + [(FIT1, pros_M(0.0))], REL_P)
+owner_switch(PROS, 1300, VET, "wrist.L", log=log)
+drive(PROS, "L", [(f, pros_M(ppath(f))) for f in range(1300, FIT1 + 1, 3)] + [(FIT1, pros_M(0.0))], REL_P)
 owner_switch(PROS, FIT1 + 1, RIG, "head", log=log)
-# the hand stays on it while the glue goes on, then lets go and comes back to rest (1560 ->)
-for f in (FIT1 + 1, 1540, 1556):
-    fs(f); set_ik("R", f, pros_M(0.0) @ REL_P)
-fs(1556); Mrel = ik_world("R")
-set_ik("R", 1574, Matrix.Translation(Vector((0.02, 0.10, 0.06))) @ Mrel)
-apply_pose(VET, "R", "relaxed", 1574, amount=0.8)
-set_ik("R", 1600, Matrix.Translation(Vector((0.04, 0.16, -0.10))) @ Mrel)
-set_ik("R", END, Matrix.Translation(Vector((0.04, 0.16, -0.10))) @ Mrel)
-key_pole("R", 1300, Vector((CX - 0.55, 0.80, 1.0)))
-
-# the scanner moved to the table between 700 and 1300 (off screen: the camera is in the explainer room)
+for f in (FIT1 + 1, 1580):
+    fs(f); set_ik("L", f, pros_M(0.0) @ REL_P)
+fs(1580); Mrel = ik_world("L")
+set_ik("L", 1596, Matrix.Translation(Vector((0.02, 0.08, 0.06))) @ Mrel)
+apply_pose(VET, "L", "relaxed", 1596, amount=0.8)
+set_ik("L", 1615, Matrix.Translation(Vector((0.06, 0.16, -0.06))) @ Mrel)
+set_ik("L", END, Matrix.Translation(Vector((0.06, 0.16, -0.06))) @ Mrel)
+key_pole("L", 1300, Vector((CX + 0.60, 0.80, 0.85)))
+# the scanner went down on the tray while the camera was in the explainer room
 owner_switch(SCN, 760, None, None, log=log)
 key_world_while_owned(SCN, 760, SCN_REST)
 
-# ================================================================== glue (left hand, from above) and pin (tweezers)
-# the syringe: long axis = local Z; the needle end is the thinner end
-sv = [v.co for v in SYR.data.vertices]
-zlo, zhi = min(p.z for p in sv), max(p.z for p in sv)
-def rad_at(z0): pts = [p.to_2d().length for p in sv if abs(p.z - z0) < 0.006]; return max(pts) if pts else 0
-NEEDLE_DOWN = rad_at(zlo + 0.003) < rad_at(zhi - 0.003)       # True: the needle end is at -Z
-NEEDLE_Z = zlo if NEEDLE_DOWN else zhi
-log("syringe needle at local z", NEEDLE_Z, "needle down", NEEDLE_DOWN)
-SEAM_TOP = HXc @ (Vector(sc["GLUE_C"]) + Vector((0, 0, 0.018)))
-def syr_M(tip_world, tilt=0.0):
-    """syringe standing above the seam, needle down onto tip_world (a little tilted toward the vet)"""
-    down = Vector((0, 0.25 + tilt, -1)).normalized()
-    zl = -down if NEEDLE_DOWN else down
-    R = Vector((0, 0, 1)).rotation_difference(zl).to_matrix().to_4x4()
-    M = R.copy(); M.translation = Vector(tip_world) - (R.to_3x3() @ Vector((0, 0, NEEDLE_Z)))
-    return M
-SYR_TRAY = Matrix.Translation(Vector((CX + 0.42, 0.10, 0.92 + 0.012 + 0.007))) @ Euler((0, math.radians(90), math.radians(-10))).to_matrix().to_4x4()
 SYR.rotation_mode = 'QUATERNION'
-# the syringe starts on the tray; he picks it up at 1470 (hand from the table edge), glue 1504-1556, back on the tray 1584
-key_basis(SYR, 1, SYR_TRAY)
-fs(1470); upd()
-gp = SYR.matrix_world.translation.copy()
-rep = grip_object(VET, "L", 1470, SYR, gp + Vector((0, 0, 0.004)), Vector((0, 0, -1)), finger_dir=Vector((0, -1, 0)))
-log("syringe grip", rep)
-REL_S = SYR.matrix_world.inverted() @ ik_world("L")
-fs(1446); M_ = ik_world("L"); fs(1470); M2_ = ik_world("L")
-set_ik("L", 1458, Matrix.Translation((M_.translation + M2_.translation) / 2 + Vector((0, 0, 0.06)) - M_.translation) @ M_)
-owner_switch(SYR, 1470, VET, "wrist.L", log=log)
-seam_side = HXc.to_3x3() @ Vector((1, 0, 0))     # across the beak
-SYR_PATH = [(1470, SYR_TRAY), (1486, syr_M(SEAM_TOP + Vector((0.0, 0.03, 0.10)))), (1500, syr_M(SEAM_TOP + Vector((0, 0, 0.012)))),
-            (1506, syr_M(SEAM_TOP)), (1530, syr_M(SEAM_TOP - seam_side * 0.008)), (1552, syr_M(SEAM_TOP + seam_side * 0.008)),
-            (1560, syr_M(SEAM_TOP + Vector((0, 0.01, 0.03)))), (1576, syr_M(SEAM_TOP + Vector((0.08, 0.06, 0.12)))), (1590, SYR_TRAY)]
+key_basis(SYR, 1, Matrix.Translation(Vector((CX + 0.44, 0.12, TT + 0.012 + 0.007))) @ Euler((0, math.radians(90), math.radians(-10))).to_matrix().to_4x4())
+# ================================================================== the pin: tweezers in his RIGHT hand, from above
+PIN_TOP_RIG = Vector(sc["GLUE_C"]) + AX * 0.010
+HXp = head_xf()
+upw = [HXp @ p for p in UP_PTS if abs((p - PIN_TOP_RIG).dot(AX)) < 0.002]
+PIN_SURF = max(upw, key=lambda p: p.z) if upw else HXp @ (PIN_TOP_RIG + Vector((0, 0, 0.012)))
+PIN_DIR = Vector((0, 0.05, -1)).normalized()
+pvz = [v.co.z for v in PIN.data.vertices]; PIN_LEN = max(pvz) - min(pvz)
+tw_v = [v.co for v in TWZ.data.vertices]; xlo = min(p.x for p in tw_v); xhi = max(p.x for p in tw_v)
+def wid_at(x0):
+    pts = [abs(p.y) for p in tw_v if abs(p.x - x0) < 0.006]; return max(pts) if pts else 0
+TIP_X = xlo if wid_at(xlo + 0.003) < wid_at(xhi - 0.003) else xhi        # the tweezers' points (the hinge end is wider)
+log("tweezer tip x", TIP_X, "pin len", PIN_LEN, "pin surface", PIN_SURF)
+def twz_M(pin_tip):
+    """tweezers along the pin direction, points down, pinching the pin near its head"""
+    xl = PIN_DIR if TIP_X > 0 else -PIN_DIR
+    R = Vector((1, 0, 0)).rotation_difference(xl).to_matrix().to_4x4()
+    grip_pt = Vector(pin_tip) - PIN_DIR * PIN_LEN * 0.8
+    M = R.copy(); M.translation = grip_pt - (R.to_3x3() @ Vector((TIP_X, 0, 0))); return M
+def pin_M(pin_tip):
+    R = Vector((0, 0, -1)).rotation_difference(PIN_DIR).to_matrix().to_4x4()
+    M = R.copy(); M.translation = Vector(pin_tip) - PIN_DIR * (PIN_LEN / 2); return M
+TWZ.rotation_mode = 'QUATERNION'; PIN.rotation_mode = 'QUATERNION'
+HOLD = PIN_SURF + Vector((-0.06, 0.12, 0.16))           # held low beside him, out of the work, until 1560
+TWZ_PATH = [(1300, twz_M(HOLD)), (1560, twz_M(HOLD)), (1590, twz_M(PIN_SURF + Vector((0, 0.01, 0.05)))),
+            (1600, twz_M(PIN_SURF + PIN_DIR * -0.003)), (1618, twz_M(PIN_SURF + PIN_DIR * 0.014))]
 def interp_M(path, f):
     for (fa, Ma), (fb, Mb) in zip(path, path[1:]):
         if fa <= f <= fb:
             u = smoothstep((f - fa) / (fb - fa)); la, qa, _ = Ma.decompose(); lb, qb, _ = Mb.decompose()
             return Matrix.Translation(la.lerp(lb, u)) @ qa.slerp(qb, u).to_matrix().to_4x4()
     return path[-1][1]
-drive(SYR, "L", [(f, interp_M(SYR_PATH, f)) for f in range(1470, 1591, 3)], REL_S)
-owner_switch(SYR, 1591, None, None, log=log)
-key_world_while_owned(SYR, 1591, SYR_TRAY)
-key_pole("L", 1470, Vector((CX + 0.6, 0.85, 1.05)))
-# the glue bead along the seam (a curve whose bevel end is keyed: it follows the needle)
-G = O.get("GlueBead")
-# the pin: tweezers pick it up from the tray (1592), push it in at the top of the new beak just past the seam (1612-1626)
-PIN_TOP_RIG = Vector(sc["GLUE_C"]) + AX * 0.012
-PIN_IN = HXc @ (PIN_TOP_RIG + Vector((0, 0, 0.010)))
-PIN_DIR = (HXc.to_3x3() @ Vector((0, 0.15, -1))).normalized()
-pvz = [v.co.z for v in PIN.data.vertices]; PIN_LEN = max(pvz) - min(pvz)
-def pin_M(tip_world):
-    R = Vector((0, 0, -1)).rotation_difference(PIN_DIR).to_matrix().to_4x4()
-    M = R.copy(); M.translation = Vector(tip_world) - PIN_DIR * (PIN_LEN / 2); return M
-tw_v = [v.co for v in TWZ.data.vertices]; xlo = min(p.x for p in tw_v); xhi = max(p.x for p in tw_v)
-def wid_at(x0): pts = [abs(p.y) for p in tw_v if abs(p.x - x0) < 0.005]; return max(pts) if pts else 0
-TIP_X = xlo if wid_at(xlo + 0.003) < wid_at(xhi - 0.003) else xhi        # the tweezers' tips (closed end is wide)
-def twz_M(pin_tip_world):
-    """tweezers pointing along the pin direction, their tips holding the pin's head end"""
-    head = Vector(pin_tip_world) - PIN_DIR * PIN_LEN * 0.85
-    xl = -PIN_DIR if TIP_X > 0 else PIN_DIR                       # local +X toward/away from the tips
-    xl = (-PIN_DIR) if TIP_X < 0 else PIN_DIR
-    R = Vector((1, 0, 0)).rotation_difference(xl).to_matrix().to_4x4()
-    M = R.copy(); M.translation = head - (R.to_3x3() @ Vector((TIP_X, 0, 0))); return M
-TWZ_TRAY = Matrix.Translation(Vector((CX + 0.40, 0.05, 0.92 + 0.012 + 0.006))) @ Euler((0, 0, math.radians(100))).to_matrix().to_4x4()
-TWZ.rotation_mode = 'QUATERNION'; PIN.rotation_mode = 'QUATERNION'
-key_basis(TWZ, 1, TWZ_TRAY)
-PIN_TRAY = Matrix.Translation(TWZ_TRAY @ Vector((TIP_X * 0.92, 0, 0.0))) @ Euler((0, math.radians(90), 0)).to_matrix().to_4x4()
-key_basis(PIN, 1, PIN_TRAY)
-owner_switch(PIN, 2, TWZ, None, log=log)                                    # the pin sits in the tweezers' tips from the start
-fs(1598); upd()
-gp = TWZ.matrix_world @ Vector(((TIP_X * -0.45), 0, 0))
-rep = grip_object(VET, "L", 1598, TWZ, gp + Vector((0, 0, 0.003)), Vector((0, 0, -1)), grip="pinch")
+fs(1300); TWZ.matrix_world = twz_M(HOLD); PIN.matrix_world = pin_M(HOLD); upd()
+key_basis(TWZ, 1, twz_M(HOLD)); key_basis(PIN, 1, pin_M(HOLD))
+owner_switch(PIN, 2, TWZ, None, log=log)
+gp = TWZ.matrix_world @ Vector((-TIP_X * 0.35, 0, 0))
+rep = grip_object(VET, "R", 1300, TWZ, gp, Vector((0, -1, 0)), grip="pinch")
 log("tweezers grip", rep)
-REL_T = TWZ.matrix_world.inverted() @ ik_world("L")
-owner_switch(TWZ, 1598, VET, "wrist.L", log=log)
-TWZ_PATH = [(1598, TWZ_TRAY), (1610, twz_M(PIN_IN + PIN_DIR * -0.03)), (1616, twz_M(PIN_IN + PIN_DIR * -0.002)),
-            (1628, twz_M(PIN_IN + PIN_DIR * 0.012))]
-drive(TWZ, "L", [(f, interp_M(TWZ_PATH, f)) for f in range(1598, 1629, 2)], REL_T)
-owner_switch(PIN, 1629, RIG, "head", log=log)                               # the pin stays in the beak
-fs(1628); Mt = ik_world("L")
-set_ik("L", 1640, Matrix.Translation(Vector((0.03, 0.10, 0.10))) @ Mt)
-set_ik("L", END, Matrix.Translation(Vector((0.03, 0.10, 0.10))) @ Mt)
-
+REL_T = TWZ.matrix_world.inverted() @ ik_world("R")
+owner_switch(TWZ, 1300, VET, "wrist.R", log=log)
+drive(TWZ, "R", [(f, interp_M(TWZ_PATH, f)) for f in list(range(1300, 1561, 20)) + list(range(1562, 1619, 2))], REL_T)
+owner_switch(PIN, 1619, RIG, "head", log=log)
+fs(1618); Mt = ik_world("R")
+set_ik("R", 1634, Matrix.Translation(Vector((-0.03, 0.10, 0.10))) @ Mt)
+set_ik("R", END, Matrix.Translation(Vector((-0.03, 0.10, 0.10))) @ Mt)
+key_pole("R", 1300, Vector((CX - 0.60, 0.85, 0.85)))
+# (the right hand's table rest keys after 1300 are overridden by the tweezers drive)
 # ---- vet head/face: looks at the bird's stump/beak while working; blinks; a small smile when it's done
-for f, yaw, pitch in ((1, -10, 22), (SW1, -10, 24), (560, -6, 26), (620, -14, 20), (700, -8, 22), (1380, -12, 26),
-                      (1470, -8, 30), (1530, -10, 32), (1600, -6, 30), (1630, -8, 24), (END, -8, 18)):
+for f, yaw, pitch in ((1, 8, 14), (SW1, 8, 16), (560, 4, 18), (620, 12, 12), (700, 6, 14), (1380, 6, 16),
+                      (1470, 4, 18), (1530, 6, 18), (1600, 0, 18), (1630, 4, 12), (END, 4, 10)):
     key_head(f, yaw, pitch)
-blinks(VET, [SW1 + 20, 590, 655, 1300, 1395, 1455, 1548, 1618])
+blinks(VET, [SW1 + 20, 590, 655, 1300, 1395, 1455, 1560, 1626])
 for f, sm, br in ((1, 0.15, 0.1), (SW1, 0.2, 0.2), (600, 0.1, 0.4), (1380, 0.1, 0.2), (1500, 0.0, 0.3), (1628, 0.6, 0.4), (END, 0.5, 0.3)):
     key_face(VET, f, smile=sm, brow=br)
 
@@ -645,9 +601,9 @@ GB.matrix_parent_inverse = Matrix.Identity(4)
 # with parent_type BONE the child sits at the bone TAIL; set its basis so rig-rest points map correctly
 GB.matrix_basis = (RIG.data.bones["head"].matrix_local @ Matrix.Translation((0, RIG.data.bones["head"].length, 0))).inverted()
 cu.bevel_factor_start = 0.0
-for f, e in ((1, 0.0), (1506, 0.0), (1552, 1.0), (END, 1.0)):
+for f, e in ((1, 0.0), (1500, 0.0), (FIT1, 1.0), (END, 1.0)):
     cu.bevel_factor_end = e; cu.keyframe_insert("bevel_factor_end", frame=f)
-vis(GB, 1, False); vis(GB, 1505, True)
+vis(GB, 1, False); vis(GB, 1499, True)
 log("glue seam points", len(pts))
 
 # ================================================================== payoff fig: grabbed by the beak tip, tossed, swallowed
@@ -683,26 +639,26 @@ def j2c(p):      # a jungle-world point -> the same place relative to the bird i
     return rigM(SW1) @ (rigM(1).inverted() @ Vector(p))
 CAMC = [   # clinic + explainer room, world
     (SW1, j2c(CAMJ[-1][1]), j2c(CAMJ[-1][2]), 40), (530, j2c((0.40, 0.26, 2.00)), j2c((0.05, 0.08, 1.96)), 38),
-    (575, (CX - 0.28, -0.80, 1.52), (CX + 0.02, 0.15, 1.42), 32), (615, (CX - 0.05, -1.20, 1.55), (CX + 0.05, 0.40, 1.45), 32),
-    (650, (CX + 0.60, -0.55, 1.50), (CX + 1.24, 1.6, 1.48), 32), (676, (CX + 1.24, 0.75, 1.48), (CX + 1.24, 3.0, 1.48), 32),
-    (692, (CX + 1.24, 1.70, 1.50), (VC.x, VC.y, 1.55), 32), (712, (VC.x + 0.10, 2.05, 1.58), (VC.x, VC.y, 1.50), 30),
-    (760, (VC.x - 0.12, 2.20, 1.60), (VC.x, VC.y, 1.55), 30), (820, (VC.x + 0.25, 2.30, 1.78), (VC.x, VC.y, 1.74), 32),
-    (900, (VC.x - 0.20, 2.45, 1.82), (VC.x - 0.05, VC.y, 1.76), 34),
+    (575, (CX + 0.25, -0.95, 1.38), (CX + 0.10, 0.25, 1.24), 30), (615, (CX + 0.70, -1.15, 1.52), (CX + 0.80, 0.60, 1.62), 28),
+    (650, (CX + 1.00, -0.60, 1.60), (CX + 1.24, 1.6, 1.70), 30), (676, (CX + 1.24, 0.75, 1.50), (CX + 1.24, 3.0, 1.50), 32),
+    (692, (CX + 1.24, 1.70, 1.50), (VC.x, VC.y, 1.55), 32), (715, (VC.x + 0.10, 2.10, 1.56), (VC.x, VC.y, 1.50), 30),
+    (765, (VC.x - 0.15, 2.05, 1.60), (VC.x, VC.y, 1.55), 30), (825, (VC.x + 0.20, 2.05, 1.78), (VC.x, VC.y, 1.76), 30),
+    (900, (VC.x - 0.15, 2.15, 1.80), (VC.x - 0.02, VC.y, 1.76), 32),
     (950, (VC.x + 0.9, 2.55, 1.35), (VC.x + 1.9, 4.6, 1.30), 30), (1010, (VC.x + 1.05, 2.75, 1.30), (VC.x + 1.95, 4.6, 1.20), 30),
     (1080, (VC.x + 1.25, 2.95, 1.25), (VC.x + 2.0, 4.6, 1.12), 30),
-    (1135, (VC.x - 0.9, 2.45, 1.05), (VC.x - 1.6, 3.7, 0.55), 30), (1200, (VC.x - 2.15, 2.70, 0.88), (VC.x - 1.6, 3.7, 0.55), 32),
-    (1270, (VC.x - 2.45, 3.15, 0.84), (VC.x - 1.6, 3.7, 0.56), 32), (1320, (VC.x - 2.25, 2.70, 0.92), (VC.x - 1.6, 3.7, 0.58), 30),
+    (1135, (VC.x - 0.9, 2.30, 1.05), (VC.x - 1.6, 3.7, 0.55), 30), (1200, (VC.x - 2.30, 2.60, 0.85), (VC.x - 1.6, 3.7, 0.55), 32),
+    (1270, (VC.x - 2.80, 3.50, 0.78), (VC.x - 1.6, 3.7, 0.56), 32), (1320, (VC.x - 2.60, 3.00, 0.85), (VC.x - 1.6, 3.7, 0.58), 30),
     (1350, (CX + 0.7, 2.15, 1.30), (VC.x - 1.3, 3.7, 0.9), 30), (1366, (CX + 1.24, 1.20, 1.48), (CX + 1.24, 3.2, 1.48), 30),
-    (1384, (CX + 0.55, -0.55, 1.55), (CX + 0.20, 1.2, 1.40), 30), (1400, (CX - 0.10, -0.80, 1.50), (CX + 0.0, 0.3, 1.35), 32),
-    (1440, (CX - 0.18, -0.55, 1.42), (CX - 0.02, 0.15, 1.33), 36), (1490, (CX - 0.10, -0.42, 1.42), (CX + 0.02, 0.10, 1.33), 40),
-    (1540, (CX + 0.02, -0.40, 1.48), (CX + 0.04, 0.08, 1.36), 40), (1600, (CX - 0.08, -0.38, 1.47), (CX + 0.03, 0.08, 1.35), 40),
-    (1625, (CX - 0.12, -0.26, 1.42), (CX + 0.0, 0.03, 1.36), 40)]
+    (1384, (CX + 0.75, -0.50, 1.50), (CX + 0.50, 1.2, 1.40), 30), (1400, (CX + 0.25, -0.85, 1.38), (CX + 0.08, 0.20, 1.30), 32),
+    (1440, (CX + 0.22, -0.60, 1.32), (CX + 0.06, 0.12, 1.24), 36), (1500, (CX + 0.18, -0.45, 1.30), (CX + 0.05, 0.08, 1.22), 40),
+    (1545, (CX + 0.12, -0.38, 1.30), (CX + 0.04, 0.06, 1.22), 40), (1600, (CX + 0.06, -0.32, 1.32), (CX + 0.04, 0.04, 1.24), 40),
+    (1625, (CX + 0.05, -0.26, 1.28), (CX + 0.04, 0.03, 1.22), 40)]
 # the flash macro: same bird-relative pose as the SW1 macro, mirrored to the fitted beak
 MAC_J = ((0.26, 0.15, 1.965), (0.05, 0.10, 1.95))
 CAMC.append((SW2 - 1, j2c(MAC_J[0]), j2c(MAC_J[1]), 40))
 CAMJ2 = [(SW2, MAC_J[0], MAC_J[1], 40), (1666, (0.55, 0.40, 1.98), (0.08, 0.12, 1.92), 38), (1700, (0.80, 0.52, 1.98), (0.10, 0.14, 1.92), 36),
-         (1760, (0.95, 0.70, 2.02), (0.06, 0.12, 1.98), 36), (1820, (0.90, 0.95, 2.00), (0.04, 0.12, 1.95), 36),
-         (1880, (0.62, 1.08, 1.98), (0.03, 0.10, 1.94), 36), (END, (0.40, 1.12, 1.98), (0.03, 0.10, 1.94), 36)]
+         (1760, (0.95, 0.70, 2.02), (0.06, 0.12, 1.98), 36), (1820, (0.72, 0.78, 2.00), (0.05, 0.12, 1.93), 36),
+         (1880, (0.56, 0.86, 1.98), (0.04, 0.10, 1.93), 36), (END, (0.46, 0.82, 1.97), (0.04, 0.10, 1.93), 36)]
 def run(keys):
     fl = catmull([(f, Vector(l)) for f, l, t, lens in keys]); ft = catmull([(f, Vector(t)) for f, l, t, lens in keys])
     fn = pchip([(f, lens) for f, l, t, lens in keys]); return fl, ft, fn
@@ -722,7 +678,7 @@ set_interp(CAM, 'LINEAR'); set_interp(CAM.data, 'LINEAR')
 # ================================================================== flashes (the set switches happen inside them)
 FLM = bpy.data.materials["M_Flash"].node_tree.nodes["FlashMix"].inputs["Fac"]
 for c_, peak in ((SW1, 0.85), (SW2, 0.85)):
-    for df, v in ((-6, 0.0), (-2, peak), (2, peak), (6, 0.0)):
+    for df, v in ((-5, 0.0), (-1, 1.0), (1, 1.0), (5, 0.0)):
         FLM.default_value = v; FLM.keyframe_insert("default_value", frame=c_ + df)
 FLM.default_value = 0.0; FLM.keyframe_insert("default_value", frame=1)
 
