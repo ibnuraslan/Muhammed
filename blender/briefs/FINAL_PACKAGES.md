@@ -134,3 +134,6 @@ Small white text (Inter Medium 24 px, 85 % opacity, soft shadow), centred at y =
 - 12 NoPilotPlane: Seat 3D models: "Seat" by maximmus, "Plane Seat" by icenvain (CC BY 4.0)
 - 23 CaveRescue: Ambulance 3D model: "Shvan 92 Ambulance" by Daniel Zhabotinsky (CC BY 4.0)
 Check each film's CREDITS.md for any other CC-BY asset before captioning.
+| 29 | AIAsleep | claude/rebuild29-ai-asleep: blender/AIAsleep_v008/AIAsleep_v008_60fps.blend (client-approved, Render check PASS) | 1–2040 |
+| 30 | FanCancer | claude/rebuild30-fan-cancer: blender/FanCancer_v012/FanCancer_v012_60fps.blend (client-approved, Render check PASS) | 1–2120 |
+| 33 | WaterTubes | claude/rebuild33-water-tubes: blender/WaterTubes_v007/WaterTubes_v007_60fps.blend (client-approved, Render check PASS; CC-BY credits) | 1–1769 |

@@ -225,3 +225,10 @@ and was caught only by watching. New films start from `pipeline/CONNECT_BRIEF_v2
 - Faces must be readable: smiles come from sculpted mouth-corner shape keys (as in BellyFat v018). Blinks use both eyes.
 - Released objects land exactly on the surface (no drop), and arms never fold behind the back.
 - Camera passes close to people and set pieces must not block the lens. Check the frustum for near objects on every frame.
+
+## Lessons from the client review of films 27–34 (Dec 2026)
+- Hats, caps and crowns sit ON the head: Child Of the head bone, with the inner rim touching the scalp or hair. Never let one float. Check in close renders.
+- Visibility audit: exactly one instance of each story object is visible per frame (no duplicate beak, prop or limb left on screen). Keyframe hide_render on every swap.
+- Tool work (carving, filing, turning gears) needs visible blade-to-material or hand-to-part contact, a natural grip and a neutral wrist. Never mime in the air.
+- Crowds and protests are at human scale, with a human-height camera. A miniature diorama reads as a toy.
+- Sleeves follow the arm (no balloons), and hands have clearly defined fingers.
