@@ -730,15 +730,17 @@ for i, r in enumerate(PROTS):
         stand(H, ctrl, f, pos + Vector((0.006 * math.sin(f / 31.0 + ph), 0, 0)), yaw, flex=1.5 + 0.8 * br, dz=PZ0)
         key_spine(ctrl, f, flex=1.0 + 0.6 * br, twist=3.0 * math.sin(f / 40.0 + ph))
         fs(f); fwd = yaw_dir(yaw); chest = Wh(r, "spine03")
-        bob = 0.06 * max(0.0, math.sin(2 * math.pi * (f - 2556) / per + ph))
+        shz = (Wh(r, "upperarm01.L").z + Wh(r, "upperarm01.R").z) / 2
+        bob = 0.05 * max(0.0, math.sin(2 * math.pi * (f - 2556) / per + ph))
         P = chest + fwd * 0.30
-        pole.location = (P.x, P.y, PZ0 + 0.40 + bob); pole.rotation_euler = (0, 0, math.radians(yaw - 180.0))
+        base = shz - 0.12 - 1.00 + bob                  # upper hand 12 cm below the shoulders, lower hand 26 cm under it
+        pole.location = (P.x, P.y, base); pole.rotation_euler = (0, 0, math.radians(yaw - 180.0))
         pole.keyframe_insert("location", frame=f); pole.keyframe_insert("rotation_euler", frame=f)
         fs(f)
-        for s_, zh in (("R", 1.00), ("L", 0.74)):
+        for s_, zh in (("R", 1.00), ("L", 0.74)):     # heights on the pole, measured from its base
             sg = 1 if s_ == "L" else -1
             sh = Wh(r, "upperarm01." + s_); lat = Vector((-fwd.y, fwd.x, 0)) * sg
-            C = Vector((P.x, P.y, PZ0 + 0.40 + bob + zh))
+            C = Vector((P.x, P.y, base + zh))
             appr = (C - Vector((sh.x, sh.y, C.z))); appr.normalize()
             key_pole(ctrl, s_, f, sh + Vector((0, 0, -0.35)) + lat * 0.30 - fwd * 0.15)
             grip_object(r, s_, f, pole, C - appr * 0.016, appr)
