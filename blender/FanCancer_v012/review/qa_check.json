@@ -1,0 +1,1790 @@
+{
+ "frames": {
+  "253": [
+   [
+    "FILL",
+    "hair / top of head 33%"
+   ]
+  ],
+  "259": [
+   [
+    "FILL",
+    "hair / top of head 41%"
+   ]
+  ],
+  "265": [
+   [
+    "FILL",
+    "hair / top of head 40%"
+   ],
+   [
+    "ATTACH",
+    "BoardCapFar is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ]
+  ],
+  "271": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "FILL",
+    "hair / top of head 37%"
+   ]
+  ],
+  "277": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "FILL",
+    "hair / top of head 31%"
+   ]
+  ],
+  "283": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ]
+  ],
+  "289": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "ATTACH",
+    "BoardCapFar is 50.0 cm off Man's skin (median)"
+   ]
+  ],
+  "295": [
+   [
+    "FILL",
+    "X_Mole"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "301": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "307": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "313": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "319": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "325": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "331": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "337": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "343": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "349": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "355": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "361": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "367": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "373": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "379": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "385": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "391": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "397": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "403": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "409": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "415": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "421": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "427": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "433": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "439": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "445": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "451": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "457": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "463": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "469": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "475": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "481": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "487": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "493": [
+   [
+    "FILL",
+    "X_Mole"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "499": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ]
+  ],
+  "505": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ]
+  ],
+  "511": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "FILL",
+    "hair / top of head 32%"
+   ]
+  ],
+  "517": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "FILL",
+    "hair / top of head 38%"
+   ]
+  ],
+  "523": [
+   [
+    "FILL",
+    "hair / top of head 40%"
+   ]
+  ],
+  "529": [
+   [
+    "FILL",
+    "hair / top of head 28%"
+   ]
+  ],
+  "547": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "859": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 42 deg (index vs little)"
+   ]
+  ],
+  "895": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ]
+  ],
+  "901": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "907": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "913": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "919": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "925": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "931": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "937": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "943": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "949": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "955": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "961": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "967": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "973": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "979": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "985": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "991": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "997": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "1003": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "1009": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "1015": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 40 deg (index vs little)"
+   ]
+  ],
+  "1021": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 40 deg (index vs little)"
+   ]
+  ],
+  "1027": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 40 deg (index vs little)"
+   ]
+  ],
+  "1033": [
+   [
+    "CLAW",
+    "Woman.L curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 39 deg (index vs little)"
+   ]
+  ],
+  "1111": [
+   [
+    "FILL",
+    "hair / top of head 29%"
+   ]
+  ],
+  "1117": [
+   [
+    "FILL",
+    "hair / top of head 32%"
+   ]
+  ],
+  "1123": [
+   [
+    "FILL",
+    "hair / top of head 36%"
+   ]
+  ],
+  "1129": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "FILL",
+    "hair / top of head 33%"
+   ]
+  ],
+  "1135": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ]
+  ],
+  "1141": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "CAMJUMP",
+    "cut: 60.64 m, 90 deg in one frame (neighbours 0.00 m, 2 deg)"
+   ]
+  ],
+  "1147": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "FILL",
+    "hair / top of head 35%"
+   ]
+  ],
+  "1153": [
+   [
+    "FILL",
+    "hair / top of head 41%"
+   ]
+  ],
+  "1459": [
+   [
+    "FILL",
+    "hair / top of head 25%"
+   ]
+  ],
+  "1465": [
+   [
+    "FILL",
+    "hair / top of head 28%"
+   ]
+  ],
+  "1717": [
+   [
+    "FILL",
+    "PhoneMScreen"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "1723": [
+   [
+    "FILL",
+    "PhoneMScreen"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only PhoneMScreen in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1729": [
+   [
+    "FILL",
+    "PhoneWScreen"
+   ]
+  ],
+  "2095": [
+   [
+    "CLAW",
+    "Woman.R curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Woman.R fingers fanned 42 deg (index vs little)"
+   ]
+  ],
+  "2101": [
+   [
+    "CLAW",
+    "Woman.R curl 35"
+   ],
+   [
+    "FAN",
+    "Woman.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "2107": [
+   [
+    "CLAW",
+    "Woman.R curl 35"
+   ],
+   [
+    "FAN",
+    "Woman.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "2113": [
+   [
+    "CLAW",
+    "Woman.R curl 36"
+   ],
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "FAN",
+    "Woman.R fingers fanned 42 deg (index vs little)"
+   ]
+  ],
+  "2119": [
+   [
+    "CLAW",
+    "Woman.R curl 36"
+   ],
+   [
+    "FAN",
+    "Woman.R fingers fanned 40 deg (index vs little)"
+   ]
+  ],
+  "291": [
+   [
+    "CAMJUMP",
+    "cut: 60.02 m, 178 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "497": [
+   [
+    "CAMJUMP",
+    "cut: 60.03 m, 175 deg in one frame (neighbours 0.00 m, 2 deg)"
+   ]
+  ],
+  "1726": [
+   [
+    "CAMJUMP",
+    "cut: 84.68 m, 34 deg in one frame (neighbours 0.00 m, 2 deg)"
+   ]
+  ],
+  "1841": [
+   [
+    "CAMJUMP",
+    "cut: 60.64 m, 173 deg in one frame (neighbours 0.01 m, 1 deg)"
+   ]
+  ],
+  "1732": [
+   [
+    "ROLL",
+    "horizon tilted 45 deg"
+   ]
+  ],
+  "1735": [
+   [
+    "ROLL",
+    "horizon tilted 29 deg"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "1822": [
+   [
+    "ROLL",
+    "horizon tilted 33 deg"
+   ]
+  ],
+  "1825": [
+   [
+    "ROLL",
+    "horizon tilted 31 deg"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "1": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Woman's skin (median)"
+   ]
+  ],
+  "25": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Woman's skin (median)"
+   ]
+  ],
+  "49": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off PlayerBlue's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Woman's skin (median)"
+   ]
+  ],
+  "73": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Woman's skin (median)"
+   ]
+  ],
+  "97": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Woman's skin (median)"
+   ]
+  ],
+  "121": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Woman's skin (median)"
+   ]
+  ],
+  "145": [
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Woman's skin (median)"
+   ]
+  ],
+  "169": [
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Woman's skin (median)"
+   ]
+  ],
+  "853": [
+   [
+    "PROPMOVE",
+    "PhoneW moves 3.6 cm with no hand on it (nearest finger 4 cm)"
+   ],
+   [
+    "FAN",
+    "Woman.R fingers fanned 30 deg (index vs little)"
+   ]
+  ],
+  "1177": [
+   [
+    "PROPMOVE",
+    "Dermatoscope moves 10.0 cm with no hand on it (nearest finger 3 cm)"
+   ]
+  ],
+  "1657": [
+   [
+    "PROPMOVE",
+    "Icon00 moves 1.3 cm with no hand on it (nearest finger 7 cm)"
+   ]
+  ],
+  "1663": [
+   [
+    "PROPMOVE",
+    "Icon00 moves 2.1 cm with no hand on it (nearest finger 8 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon01 moves 2.1 cm with no hand on it (nearest finger 7 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon02 moves 2.7 cm with no hand on it (nearest finger 7 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon03 moves 1.5 cm with no hand on it (nearest finger 7 cm)"
+   ]
+  ],
+  "1669": [
+   [
+    "PROPMOVE",
+    "Icon00 moves 1.8 cm with no hand on it (nearest finger 9 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon01 moves 2.0 cm with no hand on it (nearest finger 9 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon02 moves 3.1 cm with no hand on it (nearest finger 7 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon03 moves 2.3 cm with no hand on it (nearest finger 9 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon04 moves 2.1 cm with no hand on it (nearest finger 7 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon05 moves 3.2 cm with no hand on it (nearest finger 7 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon06 moves 1.6 cm with no hand on it (nearest finger 7 cm)"
+   ]
+  ],
+  "1675": [
+   [
+    "PROPMOVE",
+    "Icon00 moves 1.4 cm with no hand on it (nearest finger 10 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon01 moves 1.6 cm with no hand on it (nearest finger 10 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon02 moves 2.5 cm with no hand on it (nearest finger 8 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon03 moves 1.9 cm with no hand on it (nearest finger 10 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon04 moves 1.9 cm with no hand on it (nearest finger 9 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon05 moves 3.6 cm with no hand on it (nearest finger 8 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon06 moves 2.5 cm with no hand on it (nearest finger 7 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon07 moves 3.8 cm with no hand on it (nearest finger 5 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon08 moves 2.9 cm with no hand on it (nearest finger 8 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon09 moves 1.9 cm with no hand on it (nearest finger 5 cm)"
+   ]
+  ],
+  "1681": [
+   [
+    "PROPMOVE",
+    "Icon00 moves 1.3 cm with no hand on it (nearest finger 11 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon01 moves 1.4 cm with no hand on it (nearest finger 11 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon02 moves 2.1 cm with no hand on it (nearest finger 9 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon03 moves 1.5 cm with no hand on it (nearest finger 11 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon04 moves 1.5 cm with no hand on it (nearest finger 10 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon05 moves 2.7 cm with no hand on it (nearest finger 9 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon06 moves 2.0 cm with no hand on it (nearest finger 7 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon07 moves 3.4 cm with no hand on it (nearest finger 6 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon08 moves 3.1 cm with no hand on it (nearest finger 8 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon09 moves 2.8 cm with no hand on it (nearest finger 5 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon10 moves 4.4 cm with no hand on it (nearest finger 7 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon11 moves 3.1 cm with no hand on it (nearest finger 7 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon12 moves 3.5 cm with no hand on it (nearest finger 8 cm)"
+   ]
+  ],
+  "1687": [
+   [
+    "PROPMOVE",
+    "Icon00 moves 1.3 cm with no hand on it (nearest finger 12 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon01 moves 1.4 cm with no hand on it (nearest finger 11 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon03 moves 1.4 cm with no hand on it (nearest finger 13 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon04 moves 1.4 cm with no hand on it (nearest finger 11 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon06 moves 1.6 cm with no hand on it (nearest finger 7 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon08 moves 2.4 cm with no hand on it (nearest finger 8 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon09 moves 2.1 cm with no hand on it (nearest finger 5 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon11 moves 3.2 cm with no hand on it (nearest finger 6 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon13 moves 4.1 cm with no hand on it (nearest finger 7 cm)"
+   ]
+  ],
+  "1693": [
+   [
+    "PROPMOVE",
+    "Icon00 moves 1.6 cm with no hand on it (nearest finger 13 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon03 moves 1.6 cm with no hand on it (nearest finger 14 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon04 moves 1.5 cm with no hand on it (nearest finger 12 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon06 moves 1.8 cm with no hand on it (nearest finger 8 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon13 moves 3.3 cm with no hand on it (nearest finger 7 cm)"
+   ]
+  ],
+  "1699": [
+   [
+    "PROPMOVE",
+    "Icon00 moves 2.0 cm with no hand on it (nearest finger 15 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon03 moves 2.1 cm with no hand on it (nearest finger 16 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon04 moves 2.0 cm with no hand on it (nearest finger 13 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Icon06 moves 2.3 cm with no hand on it (nearest finger 9 cm)"
+   ]
+  ],
+  "1705": [
+   [
+    "PROPMOVE",
+    "Icon03 moves 1.8 cm with no hand on it (nearest finger 18 cm)"
+   ]
+  ],
+  "1849": [
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ]
+  ],
+  "1873": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ]
+  ],
+  "1897": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1921": [
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ]
+  ],
+  "1945": [
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ]
+  ],
+  "1969": [
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ]
+  ],
+  "1993": [
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ]
+  ],
+  "2017": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ]
+  ],
+  "2041": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 35 deg (index vs little)"
+   ]
+  ],
+  "2065": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 33 deg (index vs little)"
+   ]
+  ],
+  "2089": [
+   [
+    "ATTACH",
+    "BoardCapNear is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "ATTACH",
+    "KickWallCap is 50.0 cm off Man's skin (median)"
+   ],
+   [
+    "FAN",
+    "Woman.L fingers fanned 31 deg (index vs little)"
+   ]
+  ],
+  "709": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 92 deg (index vs little)"
+   ]
+  ],
+  "715": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "721": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "727": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "733": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "739": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "745": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "751": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "757": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "763": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "769": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "775": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "781": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "787": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "793": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "799": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "805": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "811": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "817": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "823": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "829": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "835": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "841": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 91 deg (index vs little)"
+   ]
+  ],
+  "847": [
+   [
+    "FAN",
+    "Woman.R fingers fanned 63 deg (index vs little)"
+   ]
+  ],
+  "1567": [
+   [
+    "FAN",
+    "Man.R fingers fanned 67 deg (index vs little)"
+   ]
+  ],
+  "1573": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1579": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1585": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1591": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1597": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1603": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1609": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1615": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1621": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1627": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1633": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1639": [
+   [
+    "FAN",
+    "Man.R fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "1645": [
+   [
+    "FAN",
+    "Man.R fingers fanned 93 deg (index vs little)"
+   ]
+  ],
+  "1741": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "1747": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "1753": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "1807": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "1813": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "1819": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "1831": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "1903": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "2047": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 37 deg (index vs little)"
+   ]
+  ],
+  "2053": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 37 deg (index vs little)"
+   ]
+  ],
+  "2059": [
+   [
+    "FAN",
+    "Woman.L fingers fanned 35 deg (index vs little)"
+   ]
+  ]
+ },
+ "counts": {
+  "FILL": 62,
+  "EMPTY": 73,
+  "CLAW": 30,
+  "CAMJUMP": 5,
+  "ROLL": 4,
+  "ATTACH": 39,
+  "PROPMOVE": 56,
+  "FAN": 86
+ }
+}

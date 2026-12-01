@@ -181,7 +181,7 @@ SEAT_Z = 0.806
 def m_sit(f, flex=0.0, dz=0.0):
     x, y = CX.x, CX.y + 0.02
     MA.state[f] = (V(x, y, SEAT_Z), 0.0)
-    MA.h.key_root(f, V(x, y, SEAT_Z + 0.13 + dz), yaw=0.0, flex=-2.0)
+    MA.h.key_root(f, V(x, y, SEAT_Z + 0.155 + dz), yaw=0.0, flex=-2.0)
     for s, sg in (("L", 1), ("R", -1)):
         MA.h.key_foot(s, f, V(x + sg * 0.12, CX.y - 0.50), 0.0, lift=0.0 + 0.20 - 0.0)   # on the step (top z=0.20)
         pb = MA.ct.PB["Pole_knee." + s]; n = "Pole_knee." + s
@@ -356,7 +356,7 @@ for i, f in enumerate(range(712, 846, 9)):
     tgt = Mp.translation + Z * (0.0045 + hover) + Xp * (0.018 * math.sin(i * 1.7)) + Yp * (0.012 * math.cos(i * 1.3) - 0.01)
     d = (-Z * 0.8 + Yp * 0.6 - Xp * 0.2).normalized(); n = (-Z * 0.6 - Yp * 0.8).normalized()
     pos, yaw = WO.pose_at(f)
-    tap_err.append(tap(WO, "R", f, tgt, d, n, pole=pos + V(-0.45, 0.20, 1.10)))
+    tap_err.append(tap(WO, "R", f, tgt, d, n, pole=pos + V(-0.65, 0.05, 1.00)))
 log("typing tip err mm max", round(max(tap_err) * 1000, 1))
 for f in (858, 900, 1000, 1100, 1140):
     WO.hang("R", f, out=0.045, fwd=0.05)
@@ -480,7 +480,7 @@ def ds_hold(f, mode):
     p, n = mole_w(f)
     up = V(0, 0, 1); up = (up - n * n.dot(up)).normalized()
     if mode in ("exam", "back"):
-        head_c = p + n * (0.030 if mode == "exam" else 0.22)
+        head_c = p + n * (0.030 if mode == "exam" else 0.11)
         pos, yaw = DO.pose_at(f); side = (pos - p); side = side - n * side.dot(n); side.z = 0; side.normalize()
         up = -(V(0, 0, -1) * 0.15 + side * 0.90); up = (up - n * up.dot(n)).normalized()   # handle runs from the head toward her and down (fist at her chest height)
     else:                    # lowered to her waist
@@ -500,7 +500,7 @@ def ds_hold(f, mode):
     DO.hand("L", f, W, d, nh, pole=sh + DO.R(yaw) @ V(0.30, 0.25, -0.35))
     apply_pose(DO.o, "L", "wrap_grip", f)
     return Mds
-DS_KEYS = [(SW3, "low"), (1172, "low"), (1205, "exam"), (1230, "exam"), (1260, "exam"), (1290, "exam"), (1320, "exam"), (1336, "back"), (1352, "low"), (1400, "low"), (SW4 - 1, "low")]
+DS_KEYS = [(SW3, "low"), (1172, "low"), (1190, "back"), (1205, "exam"), (1230, "exam"), (1260, "exam"), (1290, "exam"), (1320, "exam"), (1336, "back"), (1352, "low"), (1400, "low"), (SW4 - 1, "low")]
 DSM = {}
 for f, mode in DS_KEYS:
     DSM[f] = ds_hold(f, mode)
@@ -523,7 +523,7 @@ def wave(ch, s, f, k):
     ch.hand(s, f, W, d, n, pole=sh + Rm @ V(sx * 0.6, 0.2, -0.3)); apply_pose(ch.o, s, "open_alarm", f)
 for ch, s in ((PB_, "R"), (PR_, "L"), (MA, "R")):
     other = "L" if s == "R" else "R"
-    for i, f in enumerate(range(SW5 - 1, END + 1, 14)):
+    for i, f in enumerate(range(SW5, END + 1, 14)):
         if f < 1860: ch.hang(s, f, out=0.05)
         else: wave(ch, s, f, i * 1.6)
         ch.hang(other, f, out=0.05)

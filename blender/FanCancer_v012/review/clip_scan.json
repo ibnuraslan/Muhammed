@@ -1,43 +1,22 @@
 {
  "frames": {
-  "709": {
-   "Woman": {
-    "self": 1,
-    "clothes": 0,
-    "other": 0
-   }
-  },
   "721": {
-   "Woman": {
-    "self": 7,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "727": {
-   "Woman": {
-    "self": 4,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "733": {
    "Woman": {
     "self": 5,
     "clothes": 0,
     "other": 0
    }
   },
-  "739": {
+  "727": {
    "Woman": {
-    "self": 3,
+    "self": 1,
     "clothes": 0,
     "other": 0
    }
   },
   "751": {
    "Woman": {
-    "self": 2,
+    "self": 1,
     "clothes": 0,
     "other": 0
    }
@@ -49,86 +28,93 @@
     "other": 0
    }
   },
-  "769": {
-   "Woman": {
-    "self": 1,
-    "clothes": 0,
-    "other": 0
-   }
-  },
   "775": {
    "Woman": {
-    "self": 6,
+    "self": 1,
     "clothes": 0,
     "other": 0
    }
   },
   "781": {
    "Woman": {
-    "self": 14,
+    "self": 4,
     "clothes": 0,
     "other": 0
    }
   },
   "787": {
    "Woman": {
-    "self": 13,
+    "self": 5,
     "clothes": 0,
     "other": 0
    }
   },
   "793": {
    "Woman": {
-    "self": 3,
+    "self": 2,
     "clothes": 0,
     "other": 0
    }
   },
   "811": {
    "Woman": {
-    "self": 6,
+    "self": 1,
     "clothes": 0,
     "other": 0
    }
   },
   "817": {
    "Woman": {
-    "self": 22,
+    "self": 10,
     "clothes": 0,
     "other": 0
    }
   },
   "823": {
    "Woman": {
-    "self": 23,
+    "self": 8,
     "clothes": 0,
     "other": 0
    }
   },
   "829": {
    "Woman": {
-    "self": 10,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "835": {
-   "Woman": {
     "self": 1,
     "clothes": 0,
     "other": 0
-   }
-  },
-  "1195": {
-   "Doctor": {
-    "self": 0,
-    "clothes": 0,
-    "other": 2
    }
   },
   "1345": {
    "Doctor": {
-    "self": 1,
+    "self": 2,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1543": {
+   "Man": {
+    "self": 19,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1549": {
+   "Man": {
+    "self": 13,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1555": {
+   "Man": {
+    "self": 5,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1561": {
+   "Man": {
+    "self": 2,
     "clothes": 0,
     "other": 0
    }

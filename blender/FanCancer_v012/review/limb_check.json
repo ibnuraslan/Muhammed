@@ -1,0 +1,5558 @@
+{
+ "frames": {
+  "1": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "5": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "9": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "13": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "17": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "21": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "25": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "29": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "33": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "37": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "41": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "45": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "49": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "53": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "57": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "61": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "65": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "69": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "73": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "77": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "81": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "85": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "89": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "93": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "97": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "101": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "105": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "109": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "113": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "117": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "121": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "125": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "129": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "133": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "137": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "141": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "145": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "149": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "153": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "157": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "161": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "165": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "169": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "173": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "177": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "181": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "185": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "189": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "193": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "197": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "201": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "205": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "209": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "213": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "217": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "221": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "225": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "229": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "233": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "237": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "241": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "245": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "529": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "533": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "537": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "541": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "557": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "561": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "565": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "569": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "573": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "577": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "581": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "585": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "589": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "593": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "597": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "601": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "605": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "609": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "613": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "617": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "621": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "625": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "629": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "633": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "637": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "641": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "645": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "649": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "653": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "657": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "661": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "665": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "669": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "673": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "677": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "681": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "685": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "689": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "693": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "697": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "701": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "705": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "709": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "713": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "717": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "721": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "725": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "729": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "733": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "737": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "741": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "753": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "757": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "761": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "765": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "769": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "773": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "777": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "781": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "785": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "789": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "793": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "797": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "801": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "805": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "809": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "813": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "817": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "821": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "825": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "829": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "833": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "837": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "841": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "845": [
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "865": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "869": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "873": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "877": [
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "881": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "885": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "889": [
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "893": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "897": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "901": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "905": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "909": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "913": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "917": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "921": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "925": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "929": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "933": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "937": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "941": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "945": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "949": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "953": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "957": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "961": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "965": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "969": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "973": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "977": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "981": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "985": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "989": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "993": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "997": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1001": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1005": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1009": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1013": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1017": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1021": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1025": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1029": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1033": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1037": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1041": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1045": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1049": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1053": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1057": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1061": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1065": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1069": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1073": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1077": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1081": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1085": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1089": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1093": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1097": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1101": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1193": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1197": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1201": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1205": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1209": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1213": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1217": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1221": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1225": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1229": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1233": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1237": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1241": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1245": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1277": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1281": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1285": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1289": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1293": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1297": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1301": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1305": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1309": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1313": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1317": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1321": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1325": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1329": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1337": [
+   [
+    "PROPHEAD",
+    "Dermatoscope inside Doctor's head/face (20 pts)"
+   ]
+  ],
+  "1381": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1385": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1389": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1393": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1397": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1401": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1405": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1409": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1413": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1417": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1421": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1425": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1429": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1565": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1569": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1573": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1577": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1581": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1585": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1589": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1593": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1597": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1601": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1605": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1609": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1613": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1617": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1621": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1625": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1629": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1633": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1637": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1641": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1645": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1649": [
+   [
+    "ARMBODY",
+    "Doctor arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1737": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1741": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1745": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1749": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1753": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1757": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1761": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1765": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1769": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1773": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1777": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1781": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1785": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1789": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1793": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1797": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1801": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1805": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1809": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1813": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1817": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1821": [
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1841": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1845": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1849": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1853": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1857": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1861": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1865": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1869": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1873": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1877": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1881": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1885": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1889": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1893": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1897": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1901": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1905": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1909": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1913": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1917": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1921": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1925": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1929": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1933": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1937": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1941": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1945": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1949": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1953": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1957": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1961": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1965": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1969": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1973": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1977": [
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1981": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1985": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1989": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1993": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1997": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "2001": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2005": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2009": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2013": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2017": [
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2021": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2025": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2029": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2033": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2037": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2041": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2045": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2049": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2053": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2057": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2061": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2065": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2069": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2073": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2077": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2081": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2085": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2089": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2093": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2097": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2101": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2105": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2109": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2113": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "2117": [
+   [
+    "ARMBODY",
+    "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerBlue arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "PlayerRed arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecA arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "SpecC arm.R inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman arm.R inside own torso (4 pts)"
+   ]
+  ]
+ },
+ "counts": {
+  "ARMBODY": 1210,
+  "PROPHEAD": 1
+ }
+}
