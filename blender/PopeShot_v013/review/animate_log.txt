@@ -10,4 +10,4 @@ aide hold 556 True True
 muzzle (1.25, -2.777, 1.563) hit (-0.602, -0.214, 1.759) dist 3.168
 spine front y 0.052 n 9763
 left hand centre (0.222, 0.062, 0.775)
-crown front (399.975, 2.451, 2.536)
+crown front (399.975, 2.451, 2.513)
