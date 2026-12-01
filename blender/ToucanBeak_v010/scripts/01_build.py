@@ -154,8 +154,8 @@ M_GLUE = mat("M_Glue", (0.95, 0.92, 0.70), rough=0.05, coat=1.0)
 M_BRASS = mat("M_Brass", (0.95, 0.62, 0.20), rough=0.25, metal=1.0)
 M_BED = noise_mat("M_PrintBed", (0.02, 0.02, 0.025), (0.06, 0.06, 0.07), scale=200, rough=0.35, bump=0.1)
 M_GANTRY = mat("M_Gantry", (0.85, 0.15, 0.05), rough=0.35, metal=0.3, coat=0.3)
-M_VOIDBG = gradient_emit("M_VoidSky", (0.0, 0.30, 0.80), (0.45, 0.80, 1.0), 0.2, 3.6, strength=1.0)
-M_VOIDFLOOR = mat("M_VoidFloor", (0.55, 0.80, 0.95), rough=0.35, coat=0.3)
+M_VOIDBG = gradient_emit("M_VoidSky", (0.0, 0.22, 0.75), (0.20, 0.70, 1.0), 0.2, 3.6, strength=0.8)
+M_VOIDFLOOR = mat("M_VoidFloor", (0.08, 0.40, 0.85), rough=0.35, coat=0.3)
 M_HOLO_C = holo("M_HoloCyan", (0.0, 0.35, 1.0), alpha=0.6, strength=0.7)
 M_WIRE = emit_mat("M_HoloWire", (0.2, 0.9, 1.0), 6.0)
 M_CAD = mat("M_CADNew", (0.95, 0.95, 0.98), rough=0.3, coat=0.5)
@@ -276,7 +276,7 @@ def trunk(name, base, top, r0, r1, c=C_J, m=M_BARK):
     tex = bpy.data.textures.new(name + "_bumps", 'CLOUDS'); tex.noise_scale = 0.25
     dp = o.modifiers.new("knots", 'DISPLACE'); dp.texture = tex; dp.strength = r0 * 0.25; dp.texture_coords = 'LOCAL'
     return o
-TRUNK = trunk("J_Trunk", (-1.9, -1.5, -0.1), (px0 + 0.04, -0.07, 1.63), 0.15, 0.075)     # the branch runs down-back out of frame (no trunk behind the bird)
+TRUNK = trunk("J_Trunk", (-1.9, -1.5, -0.1), (px0 + 0.12, -0.07, 1.60), 0.15, 0.05)     # the branch runs down-back out of frame (no trunk behind the bird)
 # overhead branch: from the trunk out over the bird, the fig twig hangs from it in front of the beak
 FIG_C = Vector((0.15, 0.175, 1.885))          # fig centre (the bird reaches it with a head turn to its left)
 FIG_HANG = FIG_C + Vector((0, 0, 0.44 - 0.004 + 0.022))
@@ -312,6 +312,7 @@ SPIV = bpy.data.objects.new("Stick_pivot", None); C_J.objects.link(SPIV)
 SPIV.location = (0.05, 0.80, 3.55)
 STK.parent = SPIV; STK.matrix_parent_inverse = Matrix.Identity(4); STK.location = (0, 0, 0)
 STK["length"] = sz1 - sz0
+STK.data.materials.clear(); STK.data.materials.append(M_BARK)
 print("STICK length", sz1 - sz0)
 
 # plants: background ring (x<-0.4 behind the bird as seen from +X), sides; nothing between the +X camera arc and the bird
@@ -603,7 +604,7 @@ ARW = bpy.data.objects.new("V_Arrow", me); C_V.objects.link(ARW); me.materials.a
 for p in me.polygons: p.use_smooth = True
 
 # 5) the printer: bed, gantry, nozzle; the printed beak (prosthetic shape, base down) with a honeycomb inside
-PR_ROOT = bpy.data.objects.new("V_PrintRoot", None); C_V.objects.link(PR_ROOT); PR_ROOT.location = Vector((VC.x - 1.6, 3.7, 0.0))
+PR_ROOT = bpy.data.objects.new("V_PrintRoot", None); C_V.objects.link(PR_ROOT); PR_ROOT.location = Vector((VC.x + 0.2, 5.6, 0.0))
 B("V_PrintBedBase", (1.3, 1.1, 0.30), PR_ROOT.location + Vector((0, 0, 0.15)), M_GANTRY, c=C_V, bevel=0.02)
 B("V_PrintBed", (1.1, 0.9, 0.03), PR_ROOT.location + Vector((0, 0, 0.315)), M_BED, c=C_V, bevel=0.004)
 BED_Z = PR_ROOT.location.z + 0.33
@@ -663,6 +664,7 @@ HC.location = PB.location; HC.scale = (S5,) * 3
 so = HC.modifiers.new("wall", 'SOLIDIFY'); so.thickness = 0.0005; so.offset = 0.0
 bpy.data.objects.remove(full, do_unlink=True)
 print("HONEYCOMB cells", ncell)
+for o_ in (PB, HC): o_.rotation_euler = (0, 0, math.radians(90))     # the cut face looks toward the room front (-Y)
 # print growth: both clipped by V_PrintCtl (world z)
 PCTL = bpy.data.objects.new("V_PrintCtl", None); C_V.objects.link(PCTL); PCTL.location = (PB.location.x, PB.location.y, BED_Z)
 clip_gn(PB, PCTL, (0, 0, 1), "GN_Print"); clip_gn(HC, PCTL, (0, 0, 1), "GN_PrintHC")

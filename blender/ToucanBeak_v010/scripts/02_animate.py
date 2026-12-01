@@ -208,21 +208,21 @@ cand = [p for p, q in zip(up_w, UP_PTS) if abs(q.dot(AX) - 0.075) < 0.004]
 PIMP = max(cand, key=lambda p: p.z)
 log("impact point", PIMP)
 L = STK["length"]
-u_imp = Vector((-0.22, 0.40, 0.89)).normalized()         # from the impact point up to the pivot (stick comes from the front-left)
+u_imp = Vector((-0.55, 0.12, 0.83)).normalized()         # from the impact point up to the pivot (behind the bird, seen from +X)
 PIV = PIMP + u_imp * (L - 0.01)
 SPIV.location = PIV
 d_imp = -u_imp
-k = d_imp.cross(Vector((0, 1, 0))).normalized()
-def stick_dir(ang):
-    return (Quaternion(k, math.radians(ang)) @ d_imp)
-# sign so positive angles move the tip toward +Y (away from the bird, in front)
-if stick_dir(30).y < stick_dir(0).y: k = -k
+d_up = Vector((0.30, 0.20, 0.93)).normalized()            # raised: the stick points up out of the top of the frame
+k = d_up.cross(d_imp).normalized(); ang_full = math.degrees(d_up.angle(d_imp))
+def stick_dir(ang):         # ang = degrees still to go before the hit (0 = hit, ang_full = raised)
+    return Quaternion(k, math.radians(ang_full - ang)) @ d_up
 def key_stick(f, ang):
     d = stick_dir(ang)
     q = Vector((0, 0, -1)).rotation_difference(d)        # the stick hangs along -Z from its pivot at rest
     SPIV.rotation_mode = 'QUATERNION'; SPIV.rotation_quaternion = q; SPIV.keyframe_insert("rotation_quaternion", frame=f)
 # swing (slow motion): out of frame high in front -> down onto the beak; recoils and leaves upward
-for f, a in ((1, 95), (55, 92), (75, 70), (100, 38), (118, 12), (FI, 0), (FI + 6, 5), (FI + 24, 14), (170, 40), (205, 80), (230, 100), (END, 100)):
+A_ = ang_full
+for f, a in ((1, A_), (50, A_), (78, A_ * 0.62), (104, A_ * 0.28), (120, A_ * 0.07), (FI, 0), (FI + 6, 4), (FI + 24, 12), (170, A_ * 0.45), (205, A_), (END, A_)):
     key_stick(f, a)
 set_interp(SPIV, 'BEZIER')
 STK.hide_render = False
@@ -430,7 +430,7 @@ SCN_REST = Matrix.Translation(Vector((CX + 0.40, 0.06, TT + 0.012 + 0.035))) @ E
 def rest_right(f):
     place_hand(VET, "R", f, Vector((CX - 0.24, 0.16, TT)), Vector((0, 0, -1)), Vector((0.3, -1.0, 0)), skin=0.012)
     apply_pose(VET, "R", "relaxed", f)
-for f in (1, SW1, 700, 1380, 1556):
+for f in (1, SW1, 700, 940):
     rest_right(f)
 key_pole("R", 1, Vector((CX - 0.55, 0.85, 0.85)))
 
@@ -446,7 +446,7 @@ ppath = pchip(PROS_PATH)
 PROS.rotation_mode = 'QUATERNION'
 fs(1300); PROS.matrix_world = pros_M(0.16); upd()
 tip_w = FIT_W @ (Vector(UP_TIP) - FIT)
-gpt = (Matrix.Translation(AXW * 0.16) @ FIT_W).translation.lerp(Matrix.Translation(AXW * 0.16) @ tip_w, 0.45)
+gpt = (Matrix.Translation(AXW * 0.16) @ FIT_W).translation.lerp(Matrix.Translation(AXW * 0.16) @ tip_w, 0.80)
 appr = Vector((0.0, -0.45, -0.9)).normalized()
 rep = grip_object(VET, "L", 1300, PROS, gpt - appr * 0.010, appr, finger_dir=Vector((0.15, -0.5, -1.0)))
 log("prosthetic grip", rep)
@@ -456,13 +456,13 @@ vis(PROS, 1, False); vis(PROS, 1250, True)
 owner_switch(PROS, 1300, VET, "wrist.L", log=log)
 drive(PROS, "L", [(f, pros_M(ppath(f))) for f in range(1300, FIT1 + 1, 3)] + [(FIT1, pros_M(0.0))], REL_P)
 owner_switch(PROS, FIT1 + 1, RIG, "head", log=log)
-for f in (FIT1 + 1, 1580):
+for f in (FIT1 + 1, 1558):
     fs(f); set_ik("L", f, pros_M(0.0) @ REL_P)
-fs(1580); Mrel = ik_world("L")
-set_ik("L", 1596, Matrix.Translation(Vector((0.02, 0.08, 0.06))) @ Mrel)
-apply_pose(VET, "L", "relaxed", 1596, amount=0.8)
-set_ik("L", 1615, Matrix.Translation(Vector((0.06, 0.16, -0.06))) @ Mrel)
-set_ik("L", END, Matrix.Translation(Vector((0.06, 0.16, -0.06))) @ Mrel)
+fs(1558); Mrel = ik_world("L")
+set_ik("L", 1568, Matrix.Translation(Vector((0.03, 0.06, 0.03))) @ Mrel)
+apply_pose(VET, "L", "relaxed", 1568, amount=0.8)
+set_ik("L", 1584, Matrix.Translation(Vector((0.10, 0.18, -0.10))) @ Mrel)
+set_ik("L", END, Matrix.Translation(Vector((0.10, 0.18, -0.10))) @ Mrel)
 key_pole("L", 1300, Vector((CX + 0.60, 0.80, 0.85)))
 # the scanner went down on the tray while the camera was in the explainer room
 owner_switch(SCN, 760, None, None, log=log)
@@ -492,8 +492,9 @@ def pin_M(pin_tip):
     R = Vector((0, 0, -1)).rotation_difference(PIN_DIR).to_matrix().to_4x4()
     M = R.copy(); M.translation = Vector(pin_tip) - PIN_DIR * (PIN_LEN / 2); return M
 TWZ.rotation_mode = 'QUATERNION'; PIN.rotation_mode = 'QUATERNION'
-HOLD = PIN_SURF + Vector((-0.06, 0.12, 0.16))           # held low beside him, out of the work, until 1560
-TWZ_PATH = [(1300, twz_M(HOLD)), (1560, twz_M(HOLD)), (1590, twz_M(PIN_SURF + Vector((0, 0.01, 0.05)))),
+HOLD = PIN_SURF + Vector((-0.16, 0.20, -0.06))          # held low at his side, out of the work, until 1560
+TWZ_TRAY = Matrix.Translation(Vector((CX - 0.36, 0.06, TT + 0.006))) @ Euler((0, 0, math.radians(80))).to_matrix().to_4x4()
+TWZ_PATH = [(1000, TWZ_TRAY), (1060, twz_M(HOLD)), (1560, twz_M(HOLD)), (1590, twz_M(PIN_SURF + Vector((0, 0.01, 0.05)))),
             (1600, twz_M(PIN_SURF + PIN_DIR * -0.003)), (1618, twz_M(PIN_SURF + PIN_DIR * 0.014))]
 def interp_M(path, f):
     for (fa, Ma), (fb, Mb) in zip(path, path[1:]):
@@ -501,15 +502,16 @@ def interp_M(path, f):
             u = smoothstep((f - fa) / (fb - fa)); la, qa, _ = Ma.decompose(); lb, qb, _ = Mb.decompose()
             return Matrix.Translation(la.lerp(lb, u)) @ qa.slerp(qb, u).to_matrix().to_4x4()
     return path[-1][1]
-fs(1300); TWZ.matrix_world = twz_M(HOLD); PIN.matrix_world = pin_M(HOLD); upd()
-key_basis(TWZ, 1, twz_M(HOLD)); key_basis(PIN, 1, pin_M(HOLD))
+fs(1000); TWZ.matrix_world = TWZ_TRAY; upd()
+PIN.matrix_world = TWZ_TRAY @ Matrix.Translation((TIP_X * 0.85, 0, 0.0)) @ Euler((0, math.radians(90), 0)).to_matrix().to_4x4(); upd()
+key_basis(TWZ, 1, TWZ_TRAY); key_basis(PIN, 1, PIN.matrix_world.copy())
 owner_switch(PIN, 2, TWZ, None, log=log)
 gp = TWZ.matrix_world @ Vector((-TIP_X * 0.35, 0, 0))
-rep = grip_object(VET, "R", 1300, TWZ, gp, Vector((0, -1, 0)), grip="pinch")
+rep = grip_object(VET, "R", 1000, TWZ, gp + Vector((0, 0, 0.004)), Vector((0, 0, -1)), grip="pinch")
 log("tweezers grip", rep)
 REL_T = TWZ.matrix_world.inverted() @ ik_world("R")
-owner_switch(TWZ, 1300, VET, "wrist.R", log=log)
-drive(TWZ, "R", [(f, interp_M(TWZ_PATH, f)) for f in list(range(1300, 1561, 20)) + list(range(1562, 1619, 2))], REL_T)
+owner_switch(TWZ, 1000, VET, "wrist.R", log=log)
+drive(TWZ, "R", [(f, interp_M(TWZ_PATH, f)) for f in list(range(1000, 1561, 20)) + list(range(1562, 1619, 2))], REL_T)
 owner_switch(PIN, 1619, RIG, "head", log=log)
 fs(1618); Mt = ik_world("R")
 set_ik("R", 1634, Matrix.Translation(Vector((-0.03, 0.10, 0.10))) @ Mt)
@@ -569,7 +571,7 @@ for f in range(1, END + 1, 2):
     zz = math.sin(f * 0.9) * 0.07 if printing else 0.0
     yy = math.cos(f * 0.37) * 0.05 if printing else 0.0
     nz_h = 0.06 + 0.06 * 1.4          # head bottom -> nozzle tip
-    hz = z + 0.004 + nz_h + 0.06 if f <= P1 else PTOP + 0.20 + nz_h
+    hz = z + 0.004 + nz_h if f <= P1 else PTOP + 0.20 + nz_h
     HEADP.location = (pcx + zz, pcy + yy, hz); HEADP.keyframe_insert("location", frame=f)
     O["V_CrossBar"].location.z = hz + 0.02; O["V_CrossBar"].keyframe_insert("location", index=2, frame=f)
 vis(O["V_Bead"], 1, False); vis(O["V_Bead"], P0, True); vis(O["V_Bead"], P1 + 2, False)
@@ -638,27 +640,28 @@ CAMJ = [   # jungle, world
 def j2c(p):      # a jungle-world point -> the same place relative to the bird in the clinic
     return rigM(SW1) @ (rigM(1).inverted() @ Vector(p))
 CAMC = [   # clinic + explainer room, world
-    (SW1, j2c(CAMJ[-1][1]), j2c(CAMJ[-1][2]), 40), (530, j2c((0.40, 0.26, 2.00)), j2c((0.05, 0.08, 1.96)), 38),
-    (575, (CX + 0.25, -0.95, 1.38), (CX + 0.10, 0.25, 1.24), 30), (615, (CX + 0.70, -1.15, 1.52), (CX + 0.80, 0.60, 1.62), 28),
+    (SW1, j2c(CAMJ[-1][1]), j2c(CAMJ[-1][2]), 40),
+    (550, (CX + 0.30, -0.80, 1.38), (CX + 0.08, 0.25, 1.30), 30), (575, (CX + 0.25, -1.00, 1.42), (CX + 0.10, 0.25, 1.32), 30), (615, (CX + 0.70, -1.15, 1.52), (CX + 0.80, 0.60, 1.62), 28),
     (650, (CX + 1.00, -0.60, 1.60), (CX + 1.24, 1.6, 1.70), 30), (676, (CX + 1.24, 0.75, 1.50), (CX + 1.24, 3.0, 1.50), 32),
     (692, (CX + 1.24, 1.70, 1.50), (VC.x, VC.y, 1.55), 32), (715, (VC.x + 0.10, 2.10, 1.56), (VC.x, VC.y, 1.50), 30),
     (765, (VC.x - 0.15, 2.05, 1.60), (VC.x, VC.y, 1.55), 30), (825, (VC.x + 0.20, 2.05, 1.78), (VC.x, VC.y, 1.76), 30),
     (900, (VC.x - 0.15, 2.15, 1.80), (VC.x - 0.02, VC.y, 1.76), 32),
     (950, (VC.x + 0.9, 2.55, 1.35), (VC.x + 1.9, 4.6, 1.30), 30), (1010, (VC.x + 1.05, 2.75, 1.30), (VC.x + 1.95, 4.6, 1.20), 30),
     (1080, (VC.x + 1.25, 2.95, 1.25), (VC.x + 2.0, 4.6, 1.12), 30),
-    (1135, (VC.x - 0.9, 2.30, 1.05), (VC.x - 1.6, 3.7, 0.55), 30), (1200, (VC.x - 2.30, 2.60, 0.85), (VC.x - 1.6, 3.7, 0.55), 32),
-    (1270, (VC.x - 2.80, 3.50, 0.78), (VC.x - 1.6, 3.7, 0.56), 32), (1320, (VC.x - 2.60, 3.00, 0.85), (VC.x - 1.6, 3.7, 0.58), 30),
-    (1350, (CX + 0.7, 2.15, 1.30), (VC.x - 1.3, 3.7, 0.9), 30), (1366, (CX + 1.24, 1.20, 1.48), (CX + 1.24, 3.2, 1.48), 30),
-    (1384, (CX + 0.75, -0.50, 1.50), (CX + 0.50, 1.2, 1.40), 30), (1400, (CX + 0.25, -0.85, 1.38), (CX + 0.08, 0.20, 1.30), 32),
-    (1440, (CX + 0.22, -0.60, 1.32), (CX + 0.06, 0.12, 1.24), 36), (1500, (CX + 0.18, -0.45, 1.30), (CX + 0.05, 0.08, 1.22), 40),
-    (1545, (CX + 0.12, -0.38, 1.30), (CX + 0.04, 0.06, 1.22), 40), (1600, (CX + 0.06, -0.32, 1.32), (CX + 0.04, 0.04, 1.24), 40),
-    (1625, (CX + 0.05, -0.26, 1.28), (CX + 0.04, 0.03, 1.22), 40)]
+    (1120, (VC.x + 0.85, 3.30, 1.10), (VC.x + 0.9, 5.3, 0.75), 30), (1160, (VC.x + 0.35, 3.85, 1.00), (VC.x + 0.2, 5.6, 0.55), 30),
+    (1210, (VC.x + 0.05, 4.45, 0.86), (VC.x + 0.2, 5.6, 0.55), 32), (1270, (VC.x + 0.30, 4.60, 0.80), (VC.x + 0.2, 5.6, 0.57), 32),
+    (1305, (VC.x + 0.10, 4.20, 0.95), (VC.x + 0.2, 5.6, 0.62), 30),
+    (1338, (CX + 1.10, 2.45, 1.38), (VC.x + 0.1, 5.6, 0.9), 30), (1366, (CX + 1.24, 1.20, 1.48), (CX + 1.24, 3.2, 1.48), 30),
+    (1384, (CX + 0.75, -0.55, 1.52), (CX + 0.50, 1.2, 1.45), 30), (1405, (CX + 0.22, -1.05, 1.44), (CX + 0.05, 0.20, 1.36), 32),
+    (1455, (CX + 0.18, -0.95, 1.42), (CX + 0.05, 0.20, 1.35), 32), (1492, (CX + 0.12, -0.42, 1.25), (CX + 0.04, 0.05, 1.21), 40),
+    (1545, (CX + 0.10, -0.36, 1.24), (CX + 0.04, 0.05, 1.21), 40), (1600, (CX + 0.07, -0.33, 1.25), (CX + 0.04, 0.04, 1.21), 40),
+    (1625, (CX + 0.06, -0.27, 1.24), (CX + 0.04, 0.03, 1.21), 40)]
 # the flash macro: same bird-relative pose as the SW1 macro, mirrored to the fitted beak
 MAC_J = ((0.26, 0.15, 1.965), (0.05, 0.10, 1.95))
 CAMC.append((SW2 - 1, j2c(MAC_J[0]), j2c(MAC_J[1]), 40))
 CAMJ2 = [(SW2, MAC_J[0], MAC_J[1], 40), (1666, (0.55, 0.40, 1.98), (0.08, 0.12, 1.92), 38), (1700, (0.80, 0.52, 1.98), (0.10, 0.14, 1.92), 36),
-         (1760, (0.95, 0.70, 2.02), (0.06, 0.12, 1.98), 36), (1820, (0.72, 0.78, 2.00), (0.05, 0.12, 1.93), 36),
-         (1880, (0.56, 0.86, 1.98), (0.04, 0.10, 1.93), 36), (END, (0.46, 0.82, 1.97), (0.04, 0.10, 1.93), 36)]
+         (1760, (0.95, 0.70, 2.02), (0.06, 0.12, 1.98), 36), (1820, (0.72, 0.70, 1.95), (0.05, 0.06, 1.84), 36),
+         (1880, (0.58, 0.80, 1.94), (0.04, 0.05, 1.84), 36), (END, (0.50, 0.78, 1.93), (0.04, 0.05, 1.84), 36)]
 def run(keys):
     fl = catmull([(f, Vector(l)) for f, l, t, lens in keys]); ft = catmull([(f, Vector(t)) for f, l, t, lens in keys])
     fn = pchip([(f, lens) for f, l, t, lens in keys]); return fl, ft, fn
