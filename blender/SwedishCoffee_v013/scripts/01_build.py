@@ -1038,7 +1038,7 @@ light("EX_Fill", 'AREA', 900, (0, -6, 6), rot=(math.radians(60), 0, 0), size=8, 
 light("EX_BalcKey", 'AREA', 160, (-1.0, 3.6, 6.4), rot=(math.radians(45), 0, math.radians(-30)), size=1.5, color=(1.0, 0.93, 0.85))
 light("EX_StallKey", 'AREA', 120, (1.6, 3.2, 2.6), rot=(math.radians(55), 0, math.radians(-20)), size=1.5, color=(1.0, 0.92, 0.82))
 # interior: a cool daylight from W1 + a warm key over the action + candle glow; keyed per dressing in 02
-light("IN_Window", 'AREA', 500, (3.0, IY0 + 0.25, 2.2), rot=(math.radians(-90), 0, 0), size=1.6, color=(0.85, 0.90, 1.0), c=C_INT)
+light("IN_Window", 'AREA', 500, (3.0, IY0 + 0.25, 2.2), rot=(math.radians(80), 0, 0), size=1.6, color=(0.85, 0.90, 1.0), c=C_INT)
 light("IN_Key", 'AREA', 260, (2.2, 7.3, 3.6), rot=(math.radians(40), 0, math.radians(-25)), size=2.0, color=(1.0, 0.85, 0.65), c=C_INT)
 light("IN_Fill", 'AREA', 140, (5.5, 7.0, 3.0), rot=(math.radians(50), 0, math.radians(35)), size=2.0, color=(0.85, 0.85, 1.0), c=C_INT)
 light("IN_Rim", 'AREA', 150, (3.0, 12.8, 3.6), rot=(math.radians(-50), 0, 0), size=2.5, color=(1.0, 0.75, 0.5), c=C_INT)
