@@ -154,7 +154,7 @@ M_GLUE = mat("M_Glue", (0.95, 0.92, 0.70), rough=0.05, coat=1.0)
 M_BRASS = mat("M_Brass", (0.95, 0.62, 0.20), rough=0.25, metal=1.0)
 M_BED = noise_mat("M_PrintBed", (0.02, 0.02, 0.025), (0.06, 0.06, 0.07), scale=200, rough=0.35, bump=0.1)
 M_GANTRY = mat("M_Gantry", (0.85, 0.15, 0.05), rough=0.35, metal=0.3, coat=0.3)
-M_VOIDBG = gradient_emit("M_VoidSky", (0.0, 0.22, 0.75), (0.20, 0.70, 1.0), 0.2, 3.6, strength=0.8)
+M_VOIDBG = gradient_emit("M_VoidSky", (0.0, 0.18, 0.80), (0.02, 0.55, 1.0), 0.2, 3.6, strength=0.85)
 M_VOIDFLOOR = mat("M_VoidFloor", (0.08, 0.40, 0.85), rough=0.35, coat=0.3)
 M_HOLO_C = holo("M_HoloCyan", (0.0, 0.35, 1.0), alpha=0.6, strength=0.7)
 M_WIRE = emit_mat("M_HoloWire", (0.2, 0.9, 1.0), 6.0)
@@ -174,7 +174,7 @@ for n in list(nt.nodes):
 envt = nt.nodes.new("ShaderNodeTexEnvironment"); envt.image = bpy.data.images["forest_slope_1k.hdr"]
 mp = nt.nodes.new("ShaderNodeMapping"); tcw = nt.nodes.new("ShaderNodeTexCoord"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(200))
 nt.links.new(tcw.outputs["Generated"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], envt.inputs["Vector"])
-bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = 1.0
+bg = nt.nodes.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = 1.5
 nt.links.new(envt.outputs["Color"], bg.inputs["Color"])
 nt.links.new(bg.outputs[0], nt.nodes["World Output"].inputs["Surface"])
 
@@ -351,9 +351,9 @@ for o in [o for o in C_J.objects if o.name.startswith(("J_Plant_", "J_HighPlant_
     if min((p - HEAD_J).length for p in vs_) < 0.55:
         print("PLANT removed near the bird", o.name); bpy.data.objects.remove(o, do_unlink=True)
 
-SUN = bpy.data.lights.new("J_Sun", 'SUN'); SUN.energy = 4.0; SUN.color = (1.0, 0.92, 0.78); SUN.angle = math.radians(3)
+SUN = bpy.data.lights.new("J_Sun", 'SUN'); SUN.energy = 6.5; SUN.color = (1.0, 0.92, 0.78); SUN.angle = math.radians(3)
 so_ = bpy.data.objects.new("J_Sun", SUN); C_J.objects.link(so_); so_.rotation_euler = (math.radians(40), math.radians(-25), math.radians(120))
-FILL = bpy.data.lights.new("J_BirdKey", 'AREA'); FILL.energy = 60; FILL.size = 1.2; FILL.color = (1.0, 0.95, 0.88)
+FILL = bpy.data.lights.new("J_BirdKey", 'AREA'); FILL.energy = 140; FILL.size = 1.2; FILL.color = (1.0, 0.95, 0.88)
 fo = bpy.data.objects.new("J_BirdKey", FILL); C_J.objects.link(fo); fo.location = (1.4, 0.9, 2.6)
 fo.rotation_euler = (Vector((0.05, 0.1, 1.9)) - fo.location).to_track_quat('-Z', 'Y').to_euler()
 

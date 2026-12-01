@@ -101,13 +101,13 @@ log("lower tip rig", LO_TIP, "upper tip", UP_TIP)
 # 1-128: calm on the branch, looks around (the camera), the stick comes; 128: hit -> flinch back, blink, wings;
 # 266-505: tries to eat the fig, it slips away; frustrated shakes; looks down at its stump.
 K(1, hp=2, hy=-8, hr=0, np=0, ny=0, bp=0, jaw=0, wing=0, tail=0)
-K(40, hy=4, hp=4); K(80, hy=10, hp=2); K(112, hy=6, hp=0, hr=-3)
+K(30, hy=12, hp=6, hr=5); K(60, hy=-6, hp=2, hr=-4); K(90, hy=14, hp=6, hr=4); K(112, hy=6, hp=0, hr=-3)
 K(FI - 1, hp=0, hy=6, np=0, bp=0, wing=0, jaw=0, hr=-3)
 K(FI + 6, hp=14, hy=-2, np=-6, bp=6, wing=10, jaw=6, hr=6)       # flinch: head snaps up/back, beak opens
 K(FI + 20, hp=8, hy=-10, np=-4, bp=4, wing=7, jaw=3, hr=-4)
 K(FI + 40, hp=4, hy=8, np=-2, bp=2, wing=3, jaw=0, hr=4)
 K(FI + 60, hp=-4, hy=-6, np=0, bp=0, wing=0, hr=-2)
-K(230, hp=-6, hy=4, hr=0); K(266, hp=-2, hy=12)
+K(205, hp=4, hy=-12, hr=6); K(230, hp=-6, hy=8, hr=-5); K(250, hp=2, hy=-4, hr=3); K(266, hp=-2, hy=12)
 # the reach (solved below so the lower bill tip lands on the fig's surface); placeholder keys are filled in after the solve
 REACH = (322, 344)
 FIT0 = 1390; FIT1 = 1545
@@ -194,7 +194,7 @@ for f in list(range(1, END + 1, 2)) + [END, FI - 1, FI, FI + 1, SW1 - 1, SW1, SW
 quat_continuity(RIG)
 # blinks: the eyes squash shut (the blue eye-ring stays): fast, both eyes
 EYES = [O["Toucan_eye.L"], O["Toucan_eye.R"]]
-BLINKS = [70, FI + 4, 236, 398, 486, 566, 650, 1404, 1520, 1600, 1664, 1790, 1868]
+BLINKS = [40, 92, FI + 4, 214, 262, 340, 398, 486, 566, 650, 1404, 1520, 1600, 1664, 1790, 1830, 1868, 1906]
 for e in EYES:
     e.scale = (1, 1, 1); e.keyframe_insert("scale", frame=1)
     for b in BLINKS:
@@ -413,8 +413,8 @@ def scanner_M(aim_from, aim_at):
     grip = Vector((0.15, 1.0, 0.2)); grip = (grip - fwd * grip.dot(fwd)).normalized()   # local -Z: back toward the vet
     y = -fwd; z = -grip; x = y.cross(z)
     M = Matrix((x, y, z)).transposed().to_4x4(); M.translation = Vector(aim_from); return M
-SCAN_FROM = [(SW1 - 30, (0.06, 0.16, 0.12)), (540, (0.10, 0.15, 0.11)), (575, (0.02, 0.15, 0.12)), (610, (0.09, 0.16, 0.10)),
-             (640, (0.04, 0.17, 0.12)), (672, (0.08, 0.20, 0.16)), (700, (0.10, 0.22, 0.18))]
+SCAN_FROM = [(SW1 - 30, (0.17, 0.10, 0.15)), (540, (0.20, 0.09, 0.14)), (575, (0.14, 0.10, 0.15)), (610, (0.19, 0.10, 0.14)),
+             (640, (0.16, 0.11, 0.15)), (672, (0.18, 0.14, 0.18)), (700, (0.20, 0.16, 0.20))]
 SCAN_AT = [(SW1 - 30, (0.0, 0, 0)), (540, (0.012, 0, 0.0)), (575, (-0.01, 0, 0)), (610, (0.012, 0, 0)), (640, (0, 0, 0)), (700, (0, 0, 0))]
 fsx = catmull([(f, Vector(v)) for f, v in SCAN_FROM]); fat = catmull([(f, Vector(v)) for f, v in SCAN_AT])
 def scan_M(f): return scanner_M(STUMP_W + fsx(f), STUMP_W + fat(f))
@@ -500,8 +500,9 @@ RD = cy("RIG_ClipStem", 0.005, 0.030, Vector((G.x, G.y, G.z + 0.020)), M_RIG)
 RPAD = cy("RIG_ClipPad", 0.008, 0.006, Vector((G.x, G.y, G.z + 0.003)), M_PADM)
 for o in (RP, RA, RD, RPAD):
     o.parent = CAR
-KB1 = cy("RIG_Knob1", 0.018, 0.022, BASE + Vector((0.05, 0.09, 0.041)), M_KNOB)
-KB2 = cy("RIG_Knob2", 0.018, 0.022, BASE + Vector((-0.05, 0.09, 0.041)), M_KNOB)
+CTRL = bx("RIG_Control", (0.34, 0.09, 0.20), Vector((G.x + 0.02, 0.215, TT + 0.012 + 0.10)), M_RIG)
+KB1 = cy("RIG_Knob1", 0.020, 0.024, Vector((G.x + 0.13, 0.215, TT + 0.012 + 0.212)), M_KNOB)
+KB2 = cy("RIG_Knob2", 0.020, 0.024, Vector((G.x - 0.09, 0.215, TT + 0.012 + 0.212)), M_KNOB)
 # pin driver: a second arm on its own post (behind the seam) with a vertical plunger above the pin site
 PIN_TOP_RIG = Vector(sc["GLUE_C"]) + AX * 0.010
 HXp = head_xf()
@@ -517,7 +518,7 @@ PL.parent = PD
 # keys: the carriage (arm + clip) slides with the new beak; the plunger and pin go down together
 def slide(d): return Matrix.Translation(AXW * d)
 key_basis(PROS, 1, pros_M(0.16)); vis(PROS, 1, False); vis(PROS, 1250, True)
-for o in [RB, RC, RP, RA, RD, RPAD, KB1, KB2, P2, A2, A2b, PL]:
+for o in [RB, RC, RP, RA, RD, RPAD, KB1, KB2, CTRL, P2, A2, A2b, PL]:
     vis(o, 1, False); vis(o, 1250, True)
 CAR.rotation_mode = 'QUATERNION'
 for f in list(range(1250, FIT1 + 1, 3)) + [FIT1]:
@@ -538,7 +539,7 @@ key_basis(PD, 1634, Matrix.Translation(Vector((0, 0, 0.0))))
 owner_switch(PIN, 1619, RIG, "head", log=log)
 # hands on the knobs (palm down), turning gently
 def on_knob(sd, f, knob, twist=0.0):
-    top = knob.location + Vector((0, 0, 0.011))
+    top = knob.location + Vector((0, 0, 0.013))
     fd = Vector((math.sin(math.radians(twist)), -1.0, 0.0))
     place_hand(VET, sd, f, top, Vector((0, 0, -1)), fd, skin=0.012)
     apply_pose(VET, sd, "cup_hold", f, amount=0.6)
@@ -546,7 +547,7 @@ for f, tw in ((1250, 0), (1390, 4), (1440, -4), (1490, 4), (1545, 0), (1600, 0))
     on_knob("L", f, KB1, tw)
 for f, tw in ((1250, 0), (1560, 0), (1590, -6), (1618, 4), (1640, 0)):
     on_knob("R", f, KB2, tw)
-key_pole("L", 1250, Vector((CX + 0.55, 0.85, 0.80))); key_pole("R", 1250, Vector((CX - 0.55, 0.85, 0.80)))
+key_pole("L", 1250, Vector((CX + 0.60, 0.55, 0.95))); key_pole("R", 1250, Vector((CX - 0.55, 0.55, 0.95)))
 fs(1500); upd(); log("palm-to-knob L (mm)", round((((VET.matrix_world @ VET.pose.bones["wrist.L"].matrix).translation.lerp(VET.matrix_world @ VET.pose.bones["finger3-1.L"].head, 0.6)) - KB1.location).length * 1000, 1))
 # the scanner went down on the tray while the camera was in the explainer room
 owner_switch(SCN, 760, None, None, log=log)
@@ -688,15 +689,15 @@ CAMC = [   # clinic + explainer room, world
     (1305, (VC.x + 0.10, 4.20, 0.95), (VC.x + 0.2, 5.6, 0.62), 30),
     (1338, (CX + 1.10, 2.45, 1.38), (VC.x + 0.1, 5.6, 0.9), 30), (1366, (CX + 1.24, 1.20, 1.48), (CX + 1.24, 3.2, 1.48), 30),
     (1384, (CX + 0.75, -0.55, 1.52), (CX + 0.50, 1.2, 1.45), 30), (1405, (CX + 0.08, -1.05, 1.44), (CX - 0.04, 0.20, 1.36), 32),
-    (1455, (CX + 0.06, -0.95, 1.42), (CX - 0.04, 0.20, 1.35), 32), (1492, (CX + 0.12, -0.42, 1.20), (CX + 0.04, 0.05, 1.17), 40),
-    (1545, (CX + 0.10, -0.36, 1.20), (CX + 0.04, 0.05, 1.17), 40), (1572, (CX + 0.10, -0.80, 1.40), (CX + 0.02, 0.20, 1.33), 34),
+    (1455, (CX + 0.06, -0.95, 1.42), (CX - 0.04, 0.20, 1.35), 32), (1492, (CX + 0.08, -0.82, 1.38), (CX + 0.04, 0.20, 1.32), 42),
+    (1545, (CX + 0.07, -0.74, 1.37), (CX + 0.04, 0.20, 1.31), 44), (1572, (CX + 0.10, -0.80, 1.40), (CX + 0.02, 0.20, 1.33), 34),
     (1612, (CX + 0.08, -0.72, 1.38), (CX + 0.02, 0.18, 1.32), 34), (1630, (CX + 0.08, -0.40, 1.24), (CX + 0.04, 0.05, 1.19), 40)]
 # the flash macro: same bird-relative pose as the SW1 macro, mirrored to the fitted beak
 MAC_J = ((0.28, 0.02, 1.975), (0.05, 0.09, 1.95))
 CAMC.append((SW2 - 1, j2c(MAC_J[0]), j2c(MAC_J[1]), 40))
 CAMJ2 = [(SW2, MAC_J[0], MAC_J[1], 40), (1666, (0.55, 0.40, 1.98), (0.08, 0.12, 1.92), 38), (1700, (0.80, 0.52, 1.98), (0.10, 0.14, 1.92), 36),
-         (1760, (0.95, 0.70, 2.02), (0.06, 0.12, 1.98), 36), (1820, (0.72, 0.70, 1.95), (0.05, 0.06, 1.84), 36),
-         (1880, (0.58, 0.80, 1.94), (0.04, 0.05, 1.84), 36), (END, (0.50, 0.78, 1.93), (0.04, 0.05, 1.84), 36)]
+         (1760, (0.95, 0.70, 2.02), (0.06, 0.12, 1.98), 36), (1820, (0.95, 0.30, 1.96), (0.04, 0.02, 1.85), 36),
+         (1880, (0.88, 0.12, 1.95), (0.04, 0.00, 1.85), 36), (END, (0.84, 0.02, 1.95), (0.04, 0.00, 1.85), 36)]
 def run(keys):
     fl = catmull([(f, Vector(l)) for f, l, t, lens in keys]); ft = catmull([(f, Vector(t)) for f, l, t, lens in keys])
     fn = pchip([(f, lens) for f, l, t, lens in keys]); return fl, ft, fn
@@ -738,7 +739,7 @@ set_coll_vis("CLINIC", [(SW1, SW2 - 1)])
 set_coll_vis("VOID", [(SW1, SW2 - 1)])
 # world: forest HDRI in the jungle, the clinic is lit by its own lights (dim world)
 bgn = [n for n in sc.world.node_tree.nodes if n.type == 'BACKGROUND'][0]
-for f, s_ in ((1, 1.0), (SW1, 0.15), (SW2, 1.0)):
+for f, s_ in ((1, 1.5), (SW1, 0.15), (SW2, 1.5)):
     bgn.inputs["Strength"].default_value = s_; bgn.inputs["Strength"].keyframe_insert("default_value", frame=f)
 if sc.world.node_tree.animation_data and sc.world.node_tree.animation_data.action:
     for fc in iter_fcurves(sc.world.node_tree.animation_data.action):
