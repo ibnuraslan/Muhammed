@@ -516,7 +516,7 @@ def window_deco(name, cx, y, z0, w, h, coll, frame_mat=M_TRIM, glass=True, shutt
 
 # ================================================================== EXT: the square
 FY = 6.0                                      # facade front plane
-gnd = boxo("EX_Ground", (60, 60, 0.2), (0, 0, -0.1), M_COBBLE, C_EXT, bevel=0)
+gnd = boxo("EX_Ground", (60, 60, 0.2), (0, 0, -0.106), M_COBBLE, C_EXT, bevel=0)      # 6 mm under the room floor (no z-fight)
 # palace facade with W1 (the camera's way in), the balcony door, and a row of windows
 W1 = (2.2, 3.8, 0.9, 3.1)
 BAL_DOOR = (-3.0, -1.8, 4.2, 6.6)
