@@ -1,0 +1,27 @@
+{
+"visible_frames": [],
+"frames": {
+"309": {
+"finger3-2.R|SHIP_RailCap|off": 16,
+"finger3-3.R|SHIP_RailCap|off": 25,
+"finger4-1.R|SHIP_RailCap|off": 21,
+"finger4-2.R|SHIP_RailCap|off": 14,
+"finger5-1.R|SHIP_RailCap|off": 17,
+"finger5-2.R|SHIP_RailCap|off": 15
+},
+"313": {
+"finger3-2.R|SHIP_RailCap|off": 14,
+"finger3-1.R|SHIP_RailCap|off": 15,
+"finger3-3.R|SHIP_RailCap|off": 21,
+"finger4-1.R|SHIP_RailCap|off": 16,
+"finger4-2.R|SHIP_RailCap|off": 17,
+"finger2-1.R|SHIP_RailCap|off": 15,
+"metacarpal1.R|SHIP_RailCap|off": 14,
+"metacarpal2.R|SHIP_RailCap|off": 4
+},
+"317": {
+"finger1-3.R|SHIP_RailCap|off": 19,
+"finger1-2.R|SHIP_RailCap|off": 12
+}
+}
+}

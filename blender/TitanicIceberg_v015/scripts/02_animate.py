@@ -99,15 +99,15 @@ STW = Actor("Steward"); EXA = Actor("ExpertA"); EXB = Actor("ExpertB")
 ACT = (STW, EXA, EXB)
 
 # ================================================================== the steward
-P_DECK = Vector((0.0, RAIL_Y + 0.42, DZ))
+P_DECK = Vector((-0.55, RAIL_Y + 0.46, DZ))   # rail lean: beside the camera, never over it
 P_DARK = Vector((X0 - 0.15, BENCH_FRONT + 0.43, 0.0))
 TELE = 700                                   # off camera (the camera is on the night berg), he moves to the darkroom
 def spline_keys(actor, keys, fn, step=6):
     for f in list(range(keys[0][0], keys[-1][0] + 1, step)) + [keys[-1][0]]:
         fn(f)
 # body (root/feet/spine): deck lean over the camera -> straighten -> (off) -> lean on the rail looking down -> darkroom lean
-DECK_FLEX = pchip([(1, 6.0), (16, 7.0), (30, 13.0), (44, 13.0), (62, 5.0), (110, 4.0), (300, 4.0), (560, 16.0), (600, 24.0), (640, 23.0), (655, 14.0), (TELE - 1, 12.0)])
-P_DECK1 = Vector((0.0, RAIL_Y + 0.50, DZ))
+DECK_FLEX = pchip([(1, 4.0), (16, 5.0), (30, 8.0), (44, 8.0), (62, 4.0), (110, 4.0), (300, 4.0), (560, 6.0), (600, 8.0), (640, 7.0), (655, 5.0), (TELE - 1, 5.0)])
+P_DECK1 = Vector((0.0, RAIL_Y + 0.56, DZ))
 for f in list(range(1, TELE, 6)) + [TELE - 1]:
     STW.stand(f, P_DECK1 if f < 330 else P_DECK, 0.0, flex=DECK_FLEX(f) * 0.35, side=0.4 * math.sin(f / 70.0))
     STW.spine(f, flex=DECK_FLEX(f) * 0.65 + 0.8 * math.sin(2 * math.pi * f / 210), twist=pchip([(1, 0), (60, 0), (90, 4), (TELE, 0)])(f))
@@ -116,7 +116,7 @@ for f in list(range(TELE, END + 1, 6)) + [END]:
     STW.stand(f, P_DARK, 0.0, flex=DARK_FLEX(f) * 0.35, side=0.3 * math.sin(f / 60.0))
     STW.spine(f, flex=DARK_FLEX(f) * 0.65 + 0.8 * math.sin(2 * math.pi * f / 200))
 # head: down into the finder, up to the berg, (off), down over the rail at the debris, up toward the berg; darkroom down at the tray
-HEADK = [(1, -4, 2), (16, -3, 4), (30, 0, 24), (42, 0, 26), (52, 2, 12), (64, 6, -2), (100, 8, -3), (300, 0, 0), (560, 0, 14), (600, -4, 20), (628, 4, 16),
+HEADK = [(1, -4, 2), (16, -3, 4), (30, 0, 24), (42, 0, 26), (52, 2, 12), (64, 6, -2), (100, 8, -3), (300, 0, 0), (560, 0, 24), (600, -4, 30), (628, 4, 26),
          (645, 8, 2), (TELE - 1, 8, 0), (TELE, 0, 12), (865, 2, 14), (884, -4, 2), (905, -8, 0), (END, -6, 2)]
 hy = pchip([(f, y) for f, y, p in HEADK if f < TELE]); hp = pchip([(f, p) for f, y, p in HEADK if f < TELE])
 hy2 = pchip([(f, y) for f, y, p in HEADK if f >= TELE]); hp2 = pchip([(f, p) for f, y, p in HEADK if f >= TELE])
@@ -134,37 +134,46 @@ saccades(STW.ct, 820, 960, every=28, amp=(1.0, 1.5), seed=5)
 # hands. Deck: L palm on the camera's left side, R palm on its top (presses the button at f38-44); R moves to the rail cap at f50-66;
 # for the rail look (f560+) the L hand moves from the camera to the rail cap too. Darkroom: both on the bench front edge.
 cx = CAMP.location.x
-CAM_SIDE_L = Vector((cx + CAM_HALF_X, CAMP.location.y + 0.05, RAIL_TOP + 0.10))
+CAM_SIDE_L = Vector((cx + CAM_HALF_X + 0.004, CAMP.location.y + 0.07, RAIL_TOP + 0.10))
+upd(); _cb = [CAMP.matrix_world @ Vector(c_) for c_ in CAMP.bound_box]
+CAM_SIDE_R = Vector((min(p_.x for p_ in _cb) - 0.012, CAMP.location.y + 0.07, RAIL_TOP + 0.10))
+CAM_SIDE_L = Vector((max(p_.x for p_ in _cb) + 0.012, CAMP.location.y + 0.07, RAIL_TOP + 0.10))
+log("camera prop x range", round(min(p_.x for p_ in _cb), 3), round(max(p_.x for p_ in _cb), 3))
 CAM_TOP_R = Vector((cx - 0.05, CAMP.location.y + 0.10, CAM_TOP_Z))
-RAIL_R = Vector((-0.30, RAIL_Y + 0.02, RAIL_TOP)); RAIL_L = Vector((0.32, RAIL_Y + 0.02, RAIL_TOP))
+RAIL_R = Vector((-0.86, RAIL_Y + 0.11, RAIL_TOP)); RAIL_L = Vector((-0.28, RAIL_Y + 0.11, RAIL_TOP))
 def elbow_pole(actor, s, f):
     sx = 1 if s == "L" else -1
     sh = actor.shoulder(s, f)
     return sh + actor.R((sx * 0.45, 0.35, -0.45))
 def hold(actor, s, f, point, normal, fdir, pose="relaxed", skin=0.012):
     actor.palm(s, f, point, normal, fdir, pose=pose, pole=elbow_pole(actor, s, f), skin=skin)
+def hang(actor, s, f, fwd=0.07, out=0.075, drop=0.53):
+    """relaxed arm hanging by the side, elbow slightly bent, hand clear of the hip (no contact)"""
+    sx = 1 if s == "L" else -1
+    sh = actor.shoulder(s, f)
+    wr = sh + actor.R((sx * out, -fwd, -drop))
+    actor.h.key_hand(s, f, wr, actor.R((sx * 0.08, -0.25, -1.0)), actor.R((-sx, 0.0, 0.0)), pole=sh + actor.R((sx * 0.25, 0.45, -0.25)))
+    apply_pose(actor.rig, s, "relaxed", f)
 for f in (1, 20, 36, 50, 300):
-    hold(STW, "L", f, CAM_SIDE_L, (-1, 0, 0), (0, -1, -0.25), pose="hold_flat_object", skin=0.010)
-for f, dz_ in ((1, 0.0), (36, 0.0), (40, -0.008), (44, 0.0), (48, 0.0)):
-    hold(STW, "R", f, CAM_TOP_R + Vector((0, 0, dz_)), (0, 0, -1), (0, -1, 0), pose="relaxed", skin=0.012)
+    hang(STW, "L", f, fwd=0.09, out=0.07)
+for f in (1, 20, 36, 50):
+    hold(STW, "R", f, CAM_SIDE_R, (1, 0, 0), (0, -1, -0.25), pose="flat_palm", skin=0.03)
 for f in (70, 110, 300):
-    hold(STW, "R", f, CAM_TOP_R + Vector((0.0, 0.03, 0.0)), (0, 0, -1), (0, -1, 0))
-hold(STW, "R", 330, (CAM_TOP_R + RAIL_R) / 2 + Vector((0, 0.05, 0.08)), (0, 0, -1), (0, -1, 0))
-for f in (360, 560, 600, 628, 650, TELE - 1):
-    hold(STW, "R", f, RAIL_R, (0, 0, -1), (0, -1, -0.15))
-hold(STW, "L", 330, (CAM_SIDE_L + RAIL_L) / 2 + Vector((0.05, 0.05, 0.10)), (0, 0, -1), (0, -1, 0))
-for f in (360, 560, 600, 628, 650, TELE - 1):
-    hold(STW, "L", f, RAIL_L, (0, 0, -1), (0, -1, -0.15))
+    hold(STW, "R", f, CAM_SIDE_R, (1, 0, 0), (0, -1, -0.25), pose="flat_palm", skin=0.03)
+for f in (340, 560, 600, 628, 650, TELE - 1):
+    hang(STW, "R", f, fwd=0.07 + 0.02 * ((f // 20) % 2))
+for f in (340, 560, 600, 628, 650, TELE - 1):
+    hang(STW, "L", f, fwd=0.08 - 0.02 * ((f // 20) % 2))
 BENCH_L = Vector((X0 - 0.15 + 0.30, BENCH_FRONT - 0.07, BENCH_TOP)); BENCH_R = Vector((X0 - 0.15 - 0.30, BENCH_FRONT - 0.07, BENCH_TOP))
 for f in (TELE, 860, 890, END):
-    hold(STW, "L", f, BENCH_L, (0, 0, -1), (0, -1, -0.1))
-    hold(STW, "R", f, BENCH_R, (0, 0, -1), (0, -1, -0.1))
+    hang(STW, "L", f, fwd=0.12, out=0.07)
+    hang(STW, "R", f, fwd=0.12, out=0.07)
 
 # ================================================================== the experts (office), from f700 (the office is only seen f930-1011)
 MOUNT = O["OF_Mount"]; MC = centre(MOUNT)
 P_A = Vector((MC.x - 0.10, DESK_Y[1] + 0.34, 0.0))
 P_B = Vector((DESK_X[1] + 0.36, MC.y + 0.30, 0.0))
-A_FLEX = pchip([(1, 26.0), (960, 27.0), (985, 22.0), (1011, 21.0), (END, 20.0)])
+A_FLEX = pchip([(1, 14.0), (960, 15.0), (985, 11.0), (1011, 10.0), (END, 10.0)])
 for f in list(range(1, END + 1, 6)) + [END]:
     EXA.stand(f, P_A, 0.0, flex=A_FLEX(f) * 0.35, side=0.3 * math.sin(f / 50.0))
     EXA.spine(f, flex=A_FLEX(f) * 0.65 + 0.8 * math.sin(2 * math.pi * f / 190))
@@ -181,22 +190,22 @@ for f, sm, br, jaw, sq in ((1, 0.1, 0.2, 0.0, 0.1), (985, 0.1, 0.5, 0.1, 0.0), (
 blinks(EXA.rig, [940, 996]); blinks(EXB.rig, [955, 1004])
 saccades(EXA.ct, 930, 1011, every=26, amp=(1.0, 1.5), seed=6); saccades(EXB.ct, 930, 1011, every=30, amp=(1.0, 1.5), seed=7)
 for f in (1, 960, 990, END):
-    hold(EXA, "L", f, (P_A.x + 0.30, DESK_Y[1] - 0.06, DESK_TOP), (0, 0, -1), (0.3, -1, 0))
-    hold(EXA, "R", f, (P_A.x - 0.30, DESK_Y[1] - 0.06, DESK_TOP), (0, 0, -1), (-0.3, -1, 0))
+    hang(EXA, "L", f, fwd=0.08, out=0.08)
+    hang(EXA, "R", f, fwd=0.08, out=0.08)
 # B: left hand on the desk corner; right hand points at the streak on the print (fingertip 25 cm above it, never touching)
 STREAK = MC + Vector((0.0, 0.03, 0.004))
-for f in (1, 960, END):
-    hold(EXB, "L", f, (DESK_X[1] - 0.10, MC.y + 0.48, DESK_TOP), (0, 0, -1), (-1, 0, 0))
+for f in (1, 960, 990, END):
+    hang(EXB, "R", f, fwd=0.06, out=0.09)
 fs(970)
 def point_at(f, reach):
-    sh = EXB.shoulder("R", f)
+    sh = EXB.shoulder("L", f)
     d = (STREAK + Vector((0, 0, 0.25)) - sh); dist = d.length; d.normalize()
     p = sh + d * min(reach, dist - 0.12)
-    hold(EXB, "R", f, p, Vector((0, 0, -1)), d, pose="point" if reach > 0.3 else "relaxed")
-fs(1); hang = EXB.shoulder("R", 1) + EXB.R((-0.05, -0.12, -0.52))
+    hold(EXB, "L", f, p, Vector((0, 0, -1)), d, pose="point" if reach > 0.3 else "relaxed")
+fs(1); hang_b = EXB.shoulder("L", 1) + EXB.R((0.06, -0.10, -0.52))
 for f in (1, 965):
-    hold(EXB, "R", f, hang, EXB.R((1, 0, 0)), Vector((0, 0, -1)))
-for f, r in ((985, 0.32), (1011, 0.34), (END, 0.34)):
+    hold(EXB, "L", f, hang_b, EXB.R((-1, 0, 0)), Vector((0, 0, -1)))
+for f, r in ((985, 0.42), (1011, 0.44), (END, 0.44)):
     point_at(f, r)
 
 # ================================================================== the liner's hull profile (ray-measured, local coords) and the contact plan
@@ -264,7 +273,7 @@ loc = Vector((10.0, SPUR_Y + 34.0, 6.0)); y, p = aim(loc, (0.0, 10.0, 4.0)); K1.
 loc = Vector((8.0, -60.0, 6.0)); y, p = aim(loc, (0.0, 10.0, 3.0)); K1.append((532, loc, y, p, 30.0))
 loc = Vector((4.0, -17.0, 2.6)); y, p = aim(loc, (0.0, 10.4, 1.2)); K1.append((562, loc, y, p, 26.0))
 loc = Vector((2.0, -5.0, 2.4)); y, p = aim(loc, (0.0, 10.4, 2.6)); K1.append((596, loc, y, p, 26.0))
-D_LOC = Vector((0.9, RAIL_Y - 5.6, DZ + 0.9)); D_TGT = Vector((0.0, RAIL_Y + 0.5, DZ + 1.25))
+D_LOC = Vector((0.2, RAIL_Y - 5.6, DZ + 0.9)); D_TGT = Vector((-0.45, RAIL_Y + 0.5, DZ + 1.20))
 y, p = aim(D_LOC, D_TGT); K1.append((630, D_LOC, y, p, 34.0))
 loc = D_LOC + Vector((-0.2, 0.6, 0.1)); y, p = aim(loc, D_TGT + Vector((0, 0, 0.1))); K1.append((650, loc, y, p, 34.0))
 # --- whip to the night berg (yaw ~90 -> -90 via 0) while the day turns to night; fly round to the gap beside the spur

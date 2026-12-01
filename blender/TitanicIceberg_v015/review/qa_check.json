@@ -511,7 +511,7 @@
    ],
    [
     "PROPMOVE",
-    "FX_Chunk2 moves 162.2 cm with no hand on it (nearest finger 498449 cm)"
+    "FX_Chunk2 moves 162.2 cm with no hand on it (nearest finger 498458 cm)"
    ]
   ],
   "799": [
@@ -521,7 +521,7 @@
    ],
    [
     "PROPMOVE",
-    "FX_Chunk2 moves 176.3 cm with no hand on it (nearest finger 498436 cm)"
+    "FX_Chunk2 moves 176.3 cm with no hand on it (nearest finger 498444 cm)"
    ]
   ],
   "805": [
@@ -531,7 +531,7 @@
    ],
    [
     "PROPMOVE",
-    "FX_Chunk2 moves 117.6 cm with no hand on it (nearest finger 498403 cm)"
+    "FX_Chunk2 moves 117.6 cm with no hand on it (nearest finger 498411 cm)"
    ]
   ],
   "811": [
@@ -541,7 +541,7 @@
    ],
    [
     "PROPMOVE",
-    "FX_Chunk2 moves 19.3 cm with no hand on it (nearest finger 498384 cm)"
+    "FX_Chunk2 moves 19.3 cm with no hand on it (nearest finger 498392 cm)"
    ]
   ],
   "817": [
@@ -551,7 +551,7 @@
    ],
    [
     "PROPMOVE",
-    "FX_Chunk2 moves 16.8 cm with no hand on it (nearest finger 498367 cm)"
+    "FX_Chunk2 moves 16.8 cm with no hand on it (nearest finger 498375 cm)"
    ]
   ],
   "823": [
@@ -1233,7 +1233,7 @@
    ],
    [
     "FAN",
-    "ExpertB.R fingers fanned 96 deg (index vs little)"
+    "ExpertB.L fingers fanned 96 deg (index vs little)"
    ]
   ],
   "1453": [
@@ -1243,7 +1243,7 @@
    ],
    [
     "FAN",
-    "ExpertB.R fingers fanned 97 deg (index vs little)"
+    "ExpertB.L fingers fanned 96 deg (index vs little)"
    ]
   ],
   "1459": [
@@ -1253,7 +1253,7 @@
    ],
    [
     "FAN",
-    "ExpertB.R fingers fanned 97 deg (index vs little)"
+    "ExpertB.L fingers fanned 96 deg (index vs little)"
    ]
   ],
   "818": [
@@ -1295,57 +1295,57 @@
   "463": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 3.9 cm with no hand on it (nearest finger 943 cm)"
+    "DEB_Buoy11 moves 3.9 cm with no hand on it (nearest finger 976 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.7 cm with no hand on it (nearest finger 2003 cm)"
+    "DEB_Buoy17 moves 3.7 cm with no hand on it (nearest finger 2055 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.6 cm with no hand on it (nearest finger 1154 cm)"
+    "DEB_Buoy3 moves 3.6 cm with no hand on it (nearest finger 1196 cm)"
    ]
   ],
   "469": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 4.2 cm with no hand on it (nearest finger 947 cm)"
+    "DEB_Buoy11 moves 4.2 cm with no hand on it (nearest finger 979 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.7 cm with no hand on it (nearest finger 2005 cm)"
+    "DEB_Buoy17 moves 3.7 cm with no hand on it (nearest finger 2057 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.6 cm with no hand on it (nearest finger 1156 cm)"
+    "DEB_Buoy3 moves 3.6 cm with no hand on it (nearest finger 1198 cm)"
    ]
   ],
   "475": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 4.2 cm with no hand on it (nearest finger 950 cm)"
+    "DEB_Buoy11 moves 4.2 cm with no hand on it (nearest finger 983 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.8 cm with no hand on it (nearest finger 2006 cm)"
+    "DEB_Buoy17 moves 3.8 cm with no hand on it (nearest finger 2058 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.6 cm with no hand on it (nearest finger 1158 cm)"
+    "DEB_Buoy3 moves 3.6 cm with no hand on it (nearest finger 1200 cm)"
    ]
   ],
   "481": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 4.5 cm with no hand on it (nearest finger 954 cm)"
+    "DEB_Buoy11 moves 4.5 cm with no hand on it (nearest finger 987 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.8 cm with no hand on it (nearest finger 2007 cm)"
+    "DEB_Buoy17 moves 3.8 cm with no hand on it (nearest finger 2060 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.6 cm with no hand on it (nearest finger 1160 cm)"
+    "DEB_Buoy3 moves 3.6 cm with no hand on it (nearest finger 1202 cm)"
    ],
    [
     "ATTACH",
@@ -1359,57 +1359,57 @@
   "487": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 4.6 cm with no hand on it (nearest finger 959 cm)"
+    "DEB_Buoy11 moves 4.6 cm with no hand on it (nearest finger 991 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2009 cm)"
+    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2061 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1162 cm)"
+    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1205 cm)"
    ]
   ],
   "493": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 4.6 cm with no hand on it (nearest finger 963 cm)"
+    "DEB_Buoy11 moves 4.6 cm with no hand on it (nearest finger 996 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2010 cm)"
+    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2062 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1165 cm)"
+    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1207 cm)"
    ]
   ],
   "499": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 4.8 cm with no hand on it (nearest finger 968 cm)"
+    "DEB_Buoy11 moves 4.8 cm with no hand on it (nearest finger 1001 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2012 cm)"
+    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2064 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1167 cm)"
+    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1210 cm)"
    ]
   ],
   "505": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 4.6 cm with no hand on it (nearest finger 973 cm)"
+    "DEB_Buoy11 moves 4.6 cm with no hand on it (nearest finger 1006 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2013 cm)"
+    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2066 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1170 cm)"
+    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1212 cm)"
    ],
    [
     "ATTACH",
@@ -1423,57 +1423,57 @@
   "511": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 4.3 cm with no hand on it (nearest finger 978 cm)"
+    "DEB_Buoy11 moves 4.3 cm with no hand on it (nearest finger 1010 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2015 cm)"
+    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2067 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1173 cm)"
+    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1215 cm)"
    ]
   ],
   "517": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 6.2 cm with no hand on it (nearest finger 985 cm)"
+    "DEB_Buoy11 moves 6.2 cm with no hand on it (nearest finger 1017 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2017 cm)"
+    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2069 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1176 cm)"
+    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1218 cm)"
    ]
   ],
   "523": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 6.2 cm with no hand on it (nearest finger 991 cm)"
+    "DEB_Buoy11 moves 6.2 cm with no hand on it (nearest finger 1023 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2019 cm)"
+    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2071 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1178 cm)"
+    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1220 cm)"
    ]
   ],
   "529": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 4.2 cm with no hand on it (nearest finger 994 cm)"
+    "DEB_Buoy11 moves 4.2 cm with no hand on it (nearest finger 1026 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2021 cm)"
+    "DEB_Buoy17 moves 3.9 cm with no hand on it (nearest finger 2074 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1179 cm)"
+    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1221 cm)"
    ],
    [
     "ATTACH",
@@ -1487,37 +1487,37 @@
   "535": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 4.0 cm with no hand on it (nearest finger 996 cm)"
+    "DEB_Buoy11 moves 4.0 cm with no hand on it (nearest finger 1028 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1180 cm)"
+    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1223 cm)"
    ]
   ],
   "541": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 3.8 cm with no hand on it (nearest finger 999 cm)"
+    "DEB_Buoy11 moves 3.8 cm with no hand on it (nearest finger 1031 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1182 cm)"
+    "DEB_Buoy3 moves 3.7 cm with no hand on it (nearest finger 1225 cm)"
    ]
   ],
   "547": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 3.6 cm with no hand on it (nearest finger 1001 cm)"
+    "DEB_Buoy11 moves 3.6 cm with no hand on it (nearest finger 1033 cm)"
    ],
    [
     "PROPMOVE",
-    "DEB_Buoy3 moves 3.6 cm with no hand on it (nearest finger 1184 cm)"
+    "DEB_Buoy3 moves 3.6 cm with no hand on it (nearest finger 1227 cm)"
    ]
   ],
   "553": [
    [
     "PROPMOVE",
-    "DEB_Buoy11 moves 3.6 cm with no hand on it (nearest finger 1003 cm)"
+    "DEB_Buoy11 moves 3.6 cm with no hand on it (nearest finger 1035 cm)"
    ],
    [
     "ATTACH",
@@ -1563,43 +1563,43 @@
   "973": [
    [
     "FAN",
-    "ExpertB.R fingers fanned 45 deg (index vs little)"
+    "ExpertB.L fingers fanned 45 deg (index vs little)"
    ]
   ],
   "979": [
    [
     "FAN",
-    "ExpertB.R fingers fanned 79 deg (index vs little)"
+    "ExpertB.L fingers fanned 80 deg (index vs little)"
    ]
   ],
   "985": [
    [
     "FAN",
-    "ExpertB.R fingers fanned 97 deg (index vs little)"
+    "ExpertB.L fingers fanned 96 deg (index vs little)"
    ]
   ],
   "991": [
    [
     "FAN",
-    "ExpertB.R fingers fanned 96 deg (index vs little)"
+    "ExpertB.L fingers fanned 96 deg (index vs little)"
    ]
   ],
   "997": [
    [
     "FAN",
-    "ExpertB.R fingers fanned 96 deg (index vs little)"
+    "ExpertB.L fingers fanned 96 deg (index vs little)"
    ]
   ],
   "1003": [
    [
     "FAN",
-    "ExpertB.R fingers fanned 97 deg (index vs little)"
+    "ExpertB.L fingers fanned 96 deg (index vs little)"
    ]
   ],
   "1009": [
    [
     "FAN",
-    "ExpertB.R fingers fanned 96 deg (index vs little)"
+    "ExpertB.L fingers fanned 96 deg (index vs little)"
    ]
   ]
  },
