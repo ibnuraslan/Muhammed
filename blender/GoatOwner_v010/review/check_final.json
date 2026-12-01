@@ -725,11 +725,6 @@
   "msg": "rescuer R hand into own clothes (384)"
  },
  {
-  "kind": "GOAT-PERSON",
-  "frame": 1627,
-  "msg": "goat into rescuer body (16)"
- },
- {
   "kind": "HAND",
   "frame": 1627,
   "msg": "rescuer R hand into own clothes (223)"
@@ -750,8 +745,518 @@
   "msg": "rescuer R hand into own clothes (246)"
  },
  {
+  "kind": "GOAT-PERSON",
+  "frame": 1635,
+  "msg": "goat into rescuer body (22)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1635,
+  "msg": "rescuer L hand into the goat (22)"
+ },
+ {
   "kind": "HAND",
   "frame": 1635,
   "msg": "rescuer R hand into own clothes (26)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1637,
+  "msg": "goat into rescuer body (61)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1637,
+  "msg": "rescuer L hand into the goat (61)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1639,
+  "msg": "goat into rescuer body (62)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1639,
+  "msg": "rescuer L hand into the goat (62)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1641,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1641,
+  "msg": "rescuer L hand into the goat (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1643,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1643,
+  "msg": "rescuer L hand into the goat (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1645,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1645,
+  "msg": "rescuer L hand into the goat (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1647,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1647,
+  "msg": "rescuer L hand into the goat (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1649,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1649,
+  "msg": "rescuer L hand into the goat (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1651,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1651,
+  "msg": "rescuer L hand into the goat (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1653,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1653,
+  "msg": "rescuer L hand into the goat (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1655,
+  "msg": "goat into rescuer body (71)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1655,
+  "msg": "rescuer L hand into the goat (71)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1657,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1657,
+  "msg": "rescuer L hand into the goat (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1659,
+  "msg": "goat into rescuer body (14)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1659,
+  "msg": "rescuer L hand into the goat (14)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1683,
+  "msg": "goat into rescuer body (42)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1683,
+  "msg": "rescuer L hand into the goat (42)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1685,
+  "msg": "goat into rescuer body (70)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1685,
+  "msg": "rescuer L hand into the goat (70)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1687,
+  "msg": "goat into rescuer body (116)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1687,
+  "msg": "rescuer L hand into the goat (116)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1689,
+  "msg": "goat into rescuer body (110)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1689,
+  "msg": "rescuer L hand into the goat (110)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1691,
+  "msg": "goat into rescuer body (94)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1691,
+  "msg": "rescuer L hand into the goat (94)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1693,
+  "msg": "goat into rescuer body (92)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1693,
+  "msg": "rescuer L hand into the goat (92)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1695,
+  "msg": "goat into rescuer body (90)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1695,
+  "msg": "rescuer L hand into the goat (90)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1697,
+  "msg": "goat into rescuer body (105)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1697,
+  "msg": "rescuer L hand into the goat (105)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1699,
+  "msg": "goat into rescuer body (109)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1699,
+  "msg": "rescuer L hand into the goat (109)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1701,
+  "msg": "goat into rescuer body (124)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1701,
+  "msg": "rescuer L hand into the goat (124)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1703,
+  "msg": "goat into rescuer body (118)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1703,
+  "msg": "rescuer L hand into the goat (118)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1705,
+  "msg": "goat into rescuer body (121)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1705,
+  "msg": "rescuer L hand into the goat (121)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1707,
+  "msg": "goat into rescuer body (124)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1707,
+  "msg": "rescuer L hand into the goat (124)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1709,
+  "msg": "goat into rescuer body (108)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1709,
+  "msg": "rescuer L hand into the goat (108)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1711,
+  "msg": "goat into rescuer body (93)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1711,
+  "msg": "rescuer L hand into the goat (93)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1713,
+  "msg": "goat into rescuer body (93)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1713,
+  "msg": "rescuer L hand into the goat (93)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1715,
+  "msg": "goat into rescuer body (53)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1715,
+  "msg": "rescuer L hand into the goat (53)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1717,
+  "msg": "goat into rescuer body (20)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1717,
+  "msg": "rescuer L hand into the goat (20)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1755,
+  "msg": "goat into rescuer body (8)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1755,
+  "msg": "rescuer L hand into the goat (8)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1757,
+  "msg": "goat into rescuer body (14)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1757,
+  "msg": "rescuer L hand into the goat (14)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1759,
+  "msg": "goat into rescuer body (14)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1759,
+  "msg": "rescuer L hand into the goat (14)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1761,
+  "msg": "goat into rescuer body (80)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1761,
+  "msg": "rescuer L hand into the goat (80)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1763,
+  "msg": "goat into rescuer body (88)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1763,
+  "msg": "rescuer L hand into the goat (88)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1765,
+  "msg": "goat into rescuer body (102)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1765,
+  "msg": "rescuer L hand into the goat (102)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1767,
+  "msg": "goat into rescuer body (119)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1767,
+  "msg": "rescuer L hand into the goat (119)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1769,
+  "msg": "goat into rescuer body (116)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1769,
+  "msg": "rescuer L hand into the goat (116)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1771,
+  "msg": "goat into rescuer body (119)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1771,
+  "msg": "rescuer L hand into the goat (119)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1773,
+  "msg": "goat into rescuer body (116)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1773,
+  "msg": "rescuer L hand into the goat (116)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1775,
+  "msg": "goat into rescuer body (119)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1775,
+  "msg": "rescuer L hand into the goat (119)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1777,
+  "msg": "goat into rescuer body (120)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1777,
+  "msg": "rescuer L hand into the goat (120)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1779,
+  "msg": "goat into rescuer body (107)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1779,
+  "msg": "rescuer L hand into the goat (107)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1781,
+  "msg": "goat into rescuer body (96)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1781,
+  "msg": "rescuer L hand into the goat (96)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1783,
+  "msg": "goat into rescuer body (90)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1783,
+  "msg": "rescuer L hand into the goat (90)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1785,
+  "msg": "goat into rescuer body (47)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1785,
+  "msg": "rescuer L hand into the goat (47)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1787,
+  "msg": "goat into rescuer body (57)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1787,
+  "msg": "rescuer L hand into the goat (57)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1789,
+  "msg": "goat into rescuer body (12)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1789,
+  "msg": "rescuer L hand into the goat (12)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1791,
+  "msg": "goat into rescuer body (4)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1791,
+  "msg": "rescuer L hand into the goat (4)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1793,
+  "msg": "goat into rescuer body (8)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1793,
+  "msg": "rescuer L hand into the goat (8)"
  }
 ]

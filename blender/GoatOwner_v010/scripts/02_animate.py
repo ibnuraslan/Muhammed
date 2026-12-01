@@ -759,7 +759,7 @@ for f in range(R_F1 + 1, END + 1, 2):
     fs(f); f_, r_, u_ = chest_frame(RS)
     gdir = (GR.matrix_world @ GR.pose.bones["neck1"].head - GR.matrix_world @ GR.pose.bones["hips"].head).normalized()
     d_on = V((0, 0, -0.75)) - gd_ * 0.35; d_on = (d_on - nrm * d_on.dot(nrm)).normalized()   # fingers down its shoulder
-    W_on = pnt + nrm * 0.030 - d_on * 0.085
+    W_on = pnt + nrm * 0.046 - d_on * 0.085
     W_, d, n, pole = hang_target(RS, "L", swing=0.10, out=0.10, drop=0.46, fwd_=0.06)
     pole_on = shoulder_w(RS, "L") - f_ * 0.55 - u_ * 0.35 + r_ * 0.10
     AR.hand("L", f, W_.lerp(W_on, u), d.lerp(d_on, u).normalized(), n.lerp(-nrm, u).normalized(), pole=pole.lerp(pole_on, u),
