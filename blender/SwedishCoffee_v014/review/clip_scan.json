@@ -1,0 +1,118 @@
+{
+ "frames": {
+  "625": {
+   "Guard": {
+    "self": 20,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1489": {
+   "King": {
+    "self": 416,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1495": {
+   "King": {
+    "self": 542,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1651": {
+   "OldA": {
+    "self": 2,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1735": {
+   "OldA": {
+    "self": 3,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1741": {
+   "OldA": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1747": {
+   "OldA": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1753": {
+   "OldA": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1759": {
+   "OldA": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1765": {
+   "OldA": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1771": {
+   "OldA": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1777": {
+   "OldA": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1783": {
+   "OldA": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1789": {
+   "OldA": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1795": {
+   "OldA": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  }
+ },
+ "step": 6,
+ "depth_cm": 2.0,
+ "bad_ranges": [
+  [
+   1489,
+   1495
+  ]
+ ],
+ "fps": 60
+}
