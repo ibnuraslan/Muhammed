@@ -139,7 +139,7 @@ def img_mat(name, path, rough=0.5, emit=0.0, coat=0.0):
         nt.links.new(ti.outputs["Color"], p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = emit
     return m
 
-def thin_glass(name, tint=(0.84, 0.94, 1.0), refl=0.025):
+def thin_glass(name, tint=(0.84, 0.94, 1.0), refl=0.012):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
     for n in list(nt.nodes):
         if n.type != 'OUTPUT_MATERIAL': nt.nodes.remove(n)
@@ -363,7 +363,7 @@ def mole_mesh(name):
     return me
 MOLE_ME = mole_mesh("Mole")
 MM = mat("M_Mole", (0.15, 0.07, 0.03), rough=0.5, coat=0.0); nt = MM.node_tree; p_ = nt.nodes["Principled BSDF"]
-tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 420; nz.inputs["Detail"].default_value = 6
+tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 420; nz.inputs["Detail"].default_value = 12; nz.inputs["Roughness"].default_value = 0.62
 nz2 = nt.nodes.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 1500; nz2.inputs["Detail"].default_value = 3
 nz.noise_dimensions = '2D'; nz2.noise_dimensions = '2D'
 nt.links.new(tc.outputs["Object"], nz.inputs["Vector"]); nt.links.new(tc.outputs["Object"], nz2.inputs["Vector"])

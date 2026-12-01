@@ -188,7 +188,7 @@ def m_sit(f, flex=0.0, dz=0.0):
         pole = V(x + sg * 0.14, CX.y - 1.2, SEAT_Z + 0.1)
         pb.location = MA.ct.rest(n).to_3x3().inverted() @ (pole - MA.ct.BN[n].head_local); pb.keyframe_insert("location", frame=f, group=n)
     MA.spine(f, flex=flex)
-for f, fl in ((SW3, 12.0), (1250, 13.0), (1320, 11.0), (1345, 4.0), (1420, 5.0), (1470, 3.0), (1500, 1.0), (1530, 6.0), (1600, 8.0), (1680, 7.0), (SW4 - 1, 7.0)):
+for f, fl in ((SW3, 4.0), (1250, 5.0), (1320, 4.0), (1345, 4.0), (1420, 5.0), (1470, 3.0), (1500, 1.0), (1530, 6.0), (1600, 8.0), (1680, 7.0), (SW4 - 1, 7.0)):
     m_sit(f, flex=fl)
 # the presentation (rink end)
 for f in (SW5, 1900, 1960, 2030, END):
@@ -283,7 +283,7 @@ def phone_in_hand(ch, s, f, Mp, pole=None, along=None, pose="cup_hold"):
     else:            # his phone: across the palm, fingers round one long edge
         pos, yaw = ch.pose_at(f); toward = ch.R(yaw) @ V(-1 if s == "L" else 1, 0, 0)
         d = X if X.dot(toward) > 0 else -X
-        W = c - d * 0.070 - n * 0.024
+        W = c - d * 0.070 - n * 0.018
     ch.hand(s, f, W, d, n, pole=pole)
     apply_pose(ch.o, s, pose, f)
 def look_phone(c, toward, up_hint):
@@ -367,7 +367,7 @@ for f in list(range(SW4, SW5 - 1, 6)) + [SW5 - 1]:
     fs(f); Mp = PH_W.matrix_world.copy(); ya = Mp.col[1].to_3d()
     grip_object(WO.o, "L", f, PH_W, Mp.translation - ya * 0.074, ya)        # pinched at the bottom edge (outside the fill view)
 WO.hang("R", SW4, out=0.045); WO.hang("R", 1756, out=0.045)
-def hand_to_mouth(f, gap=0.03):
+def hand_to_mouth(f, gap=0.014):
     # (staged as a hand to her chest: safer than a hand at the mouth) palm 3 cm off the shirt, below the collarbone
     fs(f); pos, yaw = WO.pose_at(f); fwd = WO.R(yaw) @ V(0, -1, 0)
     z = eyes(WO, f).z - 0.30; c = V(pos.x - 0.03, pos.y, z)
@@ -464,42 +464,44 @@ hd_ = O["DS_Head"]; ln_ = O["DS_Lens"]; led_ = O["DS_LED"]
 for o_ in (hd_, ln_):
     o_.location = (0, 0, 0.080); o_.rotation_euler = (math.pi / 2, 0, 0)
 led_.location = (0, -0.0135, 0.080); led_.rotation_euler = (math.pi / 2, 0, 0)
-DOC_POS = (CX.x + 0.38, CX.y + 0.50, -45.0)
-for f in (SW3, 1250, 1330, 1380, 1450, 1520, 1600, SW4 - 1):
-    DO.stand(f, DOC_POS[0], DOC_POS[1], yaw=DOC_POS[2] + (4 if f in (1250, 1450) else 0), flex=6.0 if f < 1340 else 3.0)
+DOC_POS = (CX.x + 0.34, CX.y + 0.46, -40.0)
+for f in (SW3, 1180, 1200, 1250, 1330, 1350, 1380, 1450, 1520, 1600, SW4 - 1):
+    DO.stand(f, DOC_POS[0], DOC_POS[1], yaw=DOC_POS[2] + (4 if f in (1250, 1450) else 0), flex=(13.0 if 1195 <= f <= 1330 else 6.0) if f < 1340 else 3.0)
 def mole_w(f): fs(f); return MOLE.matrix_world.translation.copy(), (MOLE.matrix_world.to_3x3() @ V(0, 0, 1)).normalized()
-TS = hand_basis(DO, "R")
+TS = hand_basis(DO, "L")
 def ds_hold(f, mode):
     p, n = mole_w(f)
     up = V(0, 0, 1); up = (up - n * n.dot(up)).normalized()
     if mode == "exam":
         head_c = p + n * 0.030
         pos, yaw = DO.pose_at(f); side = (pos - p); side = side - n * side.dot(n); side.z = 0; side.normalize()
-        up = (V(0, 0, 1) * 0.75 + side * 0.65); up = (up - n * up.dot(n)).normalized()
+        up = -(V(0, 0, -1) * 0.15 + side * 0.90); up = (up - n * up.dot(n)).normalized()   # handle runs from the head toward her and down (fist at her chest height)
     else:                    # lowered to her waist
-        pos, yaw = DO.pose_at(f); head_c = pos + DO.R(yaw) @ V(-0.18, -0.30, 1.02); n = DO.R(yaw) @ V(0, -1, 0); up = V(0, 0, 1)
+        pos, yaw = DO.pose_at(f); head_c = pos + DO.R(yaw) @ V(0.18, -0.30, 1.02); n = DO.R(yaw) @ V(0, -1, 0); up = V(0, 0, 1)
     Y = n; Z = up; X = Y.cross(Z); Mds = frame_m(X, Y, Z, head_c - Z * 0.080)
     hc = Mds.translation + Z * 0.00               # handle centre (handle spans z -0.065..0.065)
-    pos, yaw = DO.pose_at(f); sh = DO.shoulder("R", f)
+    pos, yaw = DO.pose_at(f); sh = DO.shoulder("L", f)
     nh = (hc - sh); nh = (nh - Z * nh.dot(Z)); nh.z = 0; nh.normalize()
     best = None
     for sg in (1, -1):
         d = Z.cross(nh) * sg
-        a_ = d.cross(nh)          # basis for R: a = d x n
+        a_ = nh.cross(d)          # basis for L: a = n x d
         score = a_.dot(Z) * TS
         if best is None or score > best[0]: best = (score, d)
     d = best[1]
     W = hc - d * 0.055 - nh * 0.028
-    DO.hand("R", f, W, d, nh, pole=sh + DO.R(yaw) @ V(-0.30, 0.25, -0.35))
-    apply_pose(DO.o, "R", "wrap_grip", f)
+    DO.hand("L", f, W, d, nh, pole=sh + DO.R(yaw) @ V(0.30, 0.25, -0.35))
+    apply_pose(DO.o, "L", "wrap_grip", f)
     return Mds
-DS_KEYS = [(SW3, "low"), (1172, "low"), (1205, "exam"), (1260, "exam"), (1320, "exam"), (1352, "low"), (SW4 - 1, "low")]
+DS_KEYS = [(SW3, "low"), (1172, "low"), (1205, "exam"), (1230, "exam"), (1260, "exam"), (1290, "exam"), (1320, "exam"), (1352, "low"), (1400, "low"), (SW4 - 1, "low")]
 DSM = {}
 for f, mode in DS_KEYS:
     DSM[f] = ds_hold(f, mode)
-fs(SW3); c3 = DS.constraints.new('CHILD_OF'); c3.target = DO.o; c3.subtarget = "wrist.R"
-c3.inverse_matrix = bone_world(DO.o, "wrist.R").inverted(); DS.matrix_basis = DSM[SW3]
-for f in (SW3, 1330, 1380, 1460, SW4 - 1): DO.hang("L", f, out=0.05, fwd=0.06)
+# the dermatoscope is keyed in the world at the same frames as the fist that holds it (as the cheque), so the lens
+# always faces the mole in the exam and the handle is always in her fist
+for f, M_ in DSM.items(): key_basis(DS, f, M_)
+set_interp(DS, 'LINEAR')
+for f in (SW3, 1330, 1380, 1460, SW4 - 1): DO.hang("R", f, out=0.05, fwd=0.06)
 for f in (SW3, 1240, 1320):
     DO.look_at(f, NP if False else mole_w(f)[0], base_pitch=0.0)
 for f in (1360, 1420): DO.look_at(f, eyes(MA, f) if False else CX + V(0, -0.10, 1.55))
@@ -534,7 +536,7 @@ for f, tgt in ((1, V(-3, -8, 1.0)), (60, V(-1, -9, 1.0)), (130, V(2, -8, 1.0)), 
 for f in (975, 995, 1028):
     MA.look_at(f, V(0.02, GLASS_IN, 1.80), base_pitch=0.0, roll=6.0 if f == 995 else 0.0)
 MA.head(1040, 0, 4); MA.head(1055, 0, 6); MA.head(1110, 0, 10); MA.head(1140, 0, 10)
-MA.head(SW3, 0, 26); MA.head(1320, 0, 24); MA.head(1345, 0, 6); MA.head(1420, -6, 8); MA.head(1470, 0, 2); MA.head(1500, 4, -4)
+MA.head(SW3, 0, 14); MA.head(1320, 0, 14); MA.head(1345, 0, 6); MA.head(1420, -6, 8); MA.head(1470, 0, 2); MA.head(1500, 4, -4)
 MA.head(1545, 0, 22); MA.head(1640, 0, 24); MA.head(SW4 - 1, 0, 24)
 for f in (SW5, 1900, 1980, 2060, END):
     MA.look_at(f, eyes(WO, f) if f < 1960 else V(0.0, -3.5, 2.2))
@@ -569,7 +571,7 @@ WO.head(1765, 0, 4); WO.head(1795, 3, 0, -6); WO.head(1820, 0, 10); WO.head(SW5 
 WO.face(SW4, smile=0.0, brow=0.3); WO.face(1752, smile=0.0, brow=1.0, jaw=0.45); WO.face(1790, smile=0.2, brow=1.0, jaw=0.35)
 WO.face(1812, smile=0.9, brow=0.6, jaw=0.1); WO.face(SW5 - 1, smile=1.0, brow=0.5)
 for f in (SW5, 1900, 1960, 2040, END):
-    WO.look_at(f, V(-0.2, -3.6, 2.3) if f > 1930 else eyes(MA, f))
+    WO.look_at(f, V(0.05, -2.8, 1.75) if f < 1930 else V(-0.2, -3.6, 2.3))
 WO.face(SW5, smile=1.0, brow=0.6, jaw=0.2); WO.face(1940, smile=1.0, brow=0.6, jaw=0.3); WO.face(1990, smile=1.0, brow=0.5, jaw=0.12); WO.face(2040, smile=1.0, brow=0.6, jaw=0.3); WO.face(END, smile=1.0, brow=0.5, jaw=0.15)
 blinks(WO.o, [40, 160, 520, 610, 760, 930, 1060, 1760, 1880, 2000, 2090])
 # the doctor
@@ -608,18 +610,19 @@ for pn in ("PlayerBlue", "PlayerRed"):
 ICONS = [o for o in O if o.name.startswith("Icon") and not o.name.startswith("IconHeart")]
 rnd = random.Random(4)
 for k, ic in enumerate(ICONS):
-    f0 = 1650 + k * 4
-    ang = rnd.uniform(0, 2 * math.pi); rad = rnd.uniform(0.08, 0.20); rise = rnd.uniform(0.18, 0.42)
+    f0 = 1650 + k * 2
+    ang = rnd.uniform(0, 2 * math.pi); rad = rnd.uniform(0.06, 0.14); rise = rnd.uniform(0.10, 0.20)
     ic.rotation_mode = 'QUATERNION'
-    for f in (f0, f0 + 14, SW4 - 1):
+    fe = 1706
+    for f in (f0, f0 + 12, fe - 8, fe):
         fs(f); Mp = PH_M.matrix_world.copy(); c = Mp.translation + Mp.col[2].to_3d() * 0.01
-        u = (f - f0) / (SW4 - 1 - f0)
-        p = c + V(math.cos(ang) * rad * u, math.sin(ang) * rad * u * 0.6, rise * u)
-        s_ = 0.001 if f == f0 else 1.0
+        u = (f - f0) / (fe - f0)
+        p = c + V(math.cos(ang) * (rad * u + 0.05), math.sin(ang) * rad * u * 0.6, rise * u)
+        s_ = 0.001 if f in (f0, fe) else 0.8
         ic.location = p; ic.scale = (s_,) * 3
         ic.keyframe_insert("location", frame=f); ic.keyframe_insert("scale", frame=f)
-    vis_ranges(ic, [(f0, SW4 - 1)])
-    for ch_ in ic.children: vis_ranges(ch_, [(f0, SW4 - 1)])
+    vis_ranges(ic, [(f0, 1706)])
+    for ch_ in ic.children: vis_ranges(ch_, [(f0, 1706)])
 
 # ================================================================== screens: her phone's note is typed in (reveal), the post, the call
 def screen_nodes(phone):
@@ -698,11 +701,9 @@ SEG.append((SW1, SW2 - 1, MAC))
 pa = mole_frame(SW2)
 R2 = [K(SW2, pa[0] + pa[1] * 0.016, pa[0], 50, pa[2]), K(522, pa[0] + pa[1] * 0.14 + V(-0.05, 0, 0.03), pa[0], 40),
       K(538, V(-0.32, -0.20, 1.90), V(0.0, -0.58, 1.82), 36), K(566, V(-0.24, -0.30, 1.86), face_c(WO, 566), 40),
-      K(640, V(-0.13, -0.28, 1.92), face_c(WO, 640), 44), K(684, V(-0.08, -0.30, 2.30), face_c(WO, 684), 40),
-      K(700, V(-0.02, -0.18, 3.06), face_c(WO, 700), 36), K(716, V(0.10, 0.24, 3.06), face_c(WO, 716), 34),
-      K(748, V(0.55, 0.06, 1.82), V(0.0, 0.30, 1.95), 26), K(790, V(0.52, 0.06, 1.76), V(0.0, 0.30, 1.92), 27),
-      K(842, V(0.48, 0.06, 1.76), V(0.0, 0.30, 1.92), 28), K(866, V(0.20, 0.20, 2.70), face_c(WO, 866), 36),
-      K(885, V(0.05, 0.24, 3.08), face_c(WO, 885), 34), K(901, V(-0.05, -0.20, 3.06), V(0.02, 0.05, 1.86), 32),
+      K(640, V(-0.13, -0.28, 1.92), face_c(WO, 640), 44), K(690, V(-0.06, -0.24, 1.86), V(0.02, 0.30, 1.95), 38),
+      K(745, V(0.10, -0.18, 1.80), V(0.02, 0.28, 1.88), 34), K(800, V(0.20, -0.20, 1.83), V(0.02, 0.28, 1.88), 36),
+      K(850, V(0.12, -0.24, 1.86), V(0.02, 0.20, 1.86), 34), K(900, V(-0.12, -0.30, 1.90), V(0.02, 0.06, 1.84), 32),
       K(935, V(-0.42, -0.40, 2.00), V(0.02, 0.05, 1.86), 34), K(975, V(-1.25, -0.12, 1.95), V(0.0, -0.12, 1.92), 22),
       K(1015, V(-1.15, -0.18, 1.93), V(0.0, -0.14, 1.90), 22), K(1042, V(-0.80, -0.78, 1.86), V(0.05, -0.50, 1.84), 30),
       K(1072, V(-0.30, -0.66, 1.80), V(0.8, -0.64, 1.72), 34)]
@@ -712,7 +713,7 @@ pd = mole_frame(SW3 - 1); R2.append(K(SW3 - 1, pd[0] + pd[1] * 0.016, pd[0], 50,
 SEG.append((SW2, SW3 - 1, R2))
 # ---- CLINIC: out of the mole, the dermatoscope and the doctor; round to his face (cancer); back to the bandage; his phone
 pe = mole_frame(SW3); neck = pe[0]
-CL = [K(SW3, pe[0] + pe[1] * 0.016, pe[0], 50, pe[2]), K(1172, CX + V(-0.55, 0.15, 1.62), CX + V(0.18, 0.35, 1.52), 30),
+CL = [K(SW3, pe[0] + pe[1] * 0.016, pe[0], 50, pe[2]), K(1156, pe[0] + pe[1] * 0.22 + V(-0.05, 0, 0.04), pe[0], 40), K(1172, CX + V(-0.55, 0.15, 1.62), CX + V(0.18, 0.35, 1.52), 30),
       K(1215, neck + V(-0.50, 0.0, 0.15), neck + V(0.20, 0.20, 0.08), 30), K(1262, neck + V(-0.28, 0.14, 0.08), neck + V(0.02, 0.05, 0.0), 40),
       K(1300, CX + V(-0.80, -0.30, 1.48), CX + V(0.0, 0.0, 1.45), 32), K(1345, CX + V(-0.50, -0.90, 1.44), face_c(MA, 1345) + V(0.0, 0.15, -0.02), 32),
       K(1392, CX + V(0.10, -0.98, 1.46), face_c(MA, 1392) + V(0.0, 0.2, -0.05), 32), K(1428, CX + V(-0.85, -0.25, 1.55), CX + V(0.0, 0.05, 1.45), 30)]
@@ -729,7 +730,7 @@ h1 = scr(PH_W, SW4, 0.150)
 HM = [K(SW4, h1[0], h1[1], 50, h1[2]), K(1744, HX + V(-0.40, -0.36, 1.45), HX + V(0.02, 0.10, 1.42), 34),
       K(1768, HX + V(-0.58, -0.30, 1.55), face_c(WO, 1768), 36), K(1795, HX + V(-0.36, -0.58, 1.50), face_c(WO, 1795), 40),
       K(1815, HX + V(-0.45, -0.42, 1.42), HX + V(0.02, 0.05, 1.30), 34)]
-h3 = scr(PH_W, 1830, 0.40); HM.append(K(1830, h3[0] + V(-0.06, -0.08, 0.0), h3[1], 44, h3[2]))
+h3 = scr(PH_W, 1830, 0.40); HM.append(K(1830, h3[0] + V(-0.10, -0.15, 0.10), h3[1], 44, h3[2]))
 h4 = scr(PH_W, SW5 - 1, 0.150); HM.append(K(SW5 - 1, h4[0], h4[1], 50, h4[2]))
 SEG.append((SW4, SW5 - 1, HM))
 # ---- END: the rink (the call's own view), pan to her with the cheque, push, crane up and settle in the confetti
