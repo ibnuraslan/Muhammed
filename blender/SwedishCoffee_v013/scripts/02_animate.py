@@ -274,7 +274,7 @@ for nm in ("TwinA", "TwinB"):
     for f, fl in ((S1, 10), (1380, 12), (S2 - 1, 11)):
         T.stand(f, CP_XY[nm], 0, flex=fl, dz=-0.01)
     breath_spine(T, S1, S2 - 1, base=12, amp=1.5, per=110)
-    for f, y, p in ((S1, 0, 28), (1370, 8 if nm == "TwinA" else -8, 30), (S2 - 1, 0, 26)):
+    for f, y, p in ((S1, 0, 14), (1370, 10 if nm == "TwinA" else -10, 16), (S2 - 1, 0, 12)):
         T.head(f, y, p)
     for f, sm, br in ((S1, -0.5, -0.4), (S2 - 1, -0.5, -0.4)):
         key_face(T.rig, f, smile=sm, brow=br)
@@ -328,7 +328,8 @@ for s in "LR":
     for f in (S3, END):
         B_.CT.key_world("IK_foot." + s, f, Mroot @ B_.CT.rest("IK_foot." + s))
         B_.pole(s, f, Mroot @ (B_.CT.BN["lowerleg01." + s].head_local + Vector((0, -0.6, 0))), "knee")
-        B_.CT.key_world("IK_hand." + s, f, Mroot @ (Matrix.Translation(Vector((0.04 if s == "L" else -0.04, -0.02, 0.05))) @ B_.CT.rest("IK_hand." + s)))
+        wr = B_.CT.BN["wrist." + s].head_local; tgt_ = Vector(((0.27 if s == "L" else -0.27), wr.y + 0.04, B_.hip_h - 0.02))
+        B_.CT.key_world("IK_hand." + s, f, Mroot @ (Matrix.Translation(tgt_ - wr) @ B_.CT.rest("IK_hand." + s)))
 breath_spine(B_, S3, END, base=0, amp=0.6, per=240)
 B_.head(S3, 0, -6); B_.head(END, 0, -6)
 eyes_closed(B_.rig, S3 - 20, END + 20, ramp=1)
@@ -724,8 +725,10 @@ dxy = Vector((wt_xy.x, wt_xy.y, 0)) - Vector((2.45, 7.0, 0))
 for nm in ("BE_WinTable", "BE_CupOld", "BE_CupOld_saucer", "BE_Pot"):
     O[nm].location += dxy
 bpy.context.view_layer.update()
-drink(A_, "R", WT_CUP, AYAW, 1690, 1730, 1770, END + 40, None, release=False, tilt=20)
-A_.head(1730, 30, -6); A_.head(1770, 30, -10); A_.head(1800, 32, -6)
+drink(A_, "R", WT_CUP, AYAW, 1690, 1725, 1752, 1790, 1798, tilt=20)
+owner_switch(WT_CUP, 1798, None, log=log)
+knee_hands(1815); knee_hands(END)
+A_.head(1725, 30, -6); A_.head(1752, 30, -10); A_.head(1790, 32, 0)
 log("old A drink done")
 
 # ---- the blanket over old B: a draped sheet from his chest to past his feet, laid over body and mattress (ray-cast), solid
@@ -845,23 +848,23 @@ FL1 = flame_c("CH_DeskCandle"); FL2 = flame_c("CP_MatchStand_c")
 d1 = (FL1 - Vector((6.40, 8.60, 1.50))).normalized()
 CK += [(1270, tuple(FL1 - d1 * 0.65), tuple(FL1), 36), (1292, tuple(FL1 - d1 * 0.12), tuple(FL1), 40), (S1 - 1, tuple(FL1 - d1 * 0.035), tuple(FL1), 40)]
 CK2 = [(S1, tuple(FL2 - d1 * 0.035), tuple(FL2), 40), (1310, tuple(FL2 - d1 * 0.25), tuple(FL2), 38),
-       (1345, (4.80, 7.60, 2.60), (3.0, 9.7, 0.95), 26), (1395, (3.10, 7.50, 2.40), (3.0, 10.3, 1.20), 28),
-       (1426, (3.00, 8.75, 2.30), (3.0, 10.2, 3.55), 30), (S2 - 1, (3.00, 9.20, 2.55), (3.0, 10.2, 3.70), 30)]
-CK3 = [(S2, (3.00, 9.20, 2.55), (3.0, 10.2, 3.70), 30), (1452, (2.75, 7.75, 2.00), (2.95, 10.5, 1.65), 26),
-       (1478, (2.80, 7.85, 1.80), (3.15, 10.6, 1.55), 28), (1500, (2.80, 8.15, 1.50), (3.05, 10.4, 1.25), 34),
-       (1528, (2.90, 8.45, 1.30), (3.0, 10.3, 0.85), 32), (1548, (3.00, 8.90, 1.85), (3.0, 10.2, 2.9), 30), (S3 - 1, (3.00, 9.20, 2.55), (3.0, 10.2, 3.70), 30)]
+       (1322, (5.30, 7.90, 2.05), (3.4, 10.3, 1.35), 28), (1350, (4.70, 7.70, 2.05), (3.0, 10.1, 1.30), 26), (1400, (3.20, 7.55, 1.85), (3.0, 10.5, 1.40), 28),
+       (1428, (3.00, 8.60, 2.00), (3.0, 10.2, 3.00), 30), (S2 - 1, (3.00, 9.20, 2.55), (3.0, 10.2, 3.70), 30)]
+CK3 = [(S2, (3.00, 9.20, 2.55), (3.0, 10.2, 3.70), 30), (1446, (2.60, 8.20, 2.10), (2.6, 10.5, 1.80), 26), (1458, (2.70, 7.75, 1.90), (2.7, 10.5, 1.60), 24),
+       (1478, (3.10, 7.65, 1.80), (3.55, 10.8, 1.55), 24), (1500, (2.80, 8.15, 1.50), (3.05, 10.4, 1.25), 34),
+       (1528, (2.90, 8.45, 1.30), (3.0, 10.3, 0.85), 32), (1551, (3.00, 8.80, 1.80), (3.0, 10.2, 2.9), 30), (S3 - 1, (3.00, 9.20, 2.55), (3.0, 10.2, 3.70), 30)]
 fs(S3)
 SO = SEAT_OLD; Bface = B_.bh("head") + Vector((0, 0, 0.05)); Aface = A_.bh("head") + Vector((0, 0, 0.06))
 CK4 = [(S3, (3.00, 9.20, 2.55), (3.0, 10.2, 3.70), 30),
-       (1580, (2.70, 9.40, 2.20), tuple(mid + Vector((0, 0, 0.7))), 28),
-       (1615, tuple(Bface + Vector((-0.9 * hd_dir.x, 0.75, 0.55))), tuple((Bface + Aface) / 2), 30),
-       (1648, tuple(Bface + Vector((-0.6 * hd_dir.x, 0.45, 0.35))), tuple(Bface.lerp(Aface, 0.35)), 32),
+       (1570, (3.30, 9.60, 2.30), tuple(mid + Vector((0, 0, 0.8))), 28),
+       (1600, (3.90, 9.90, 1.90), tuple(Bface.lerp(Aface, 0.5) - Vector((0, 0, 0.1))), 28),
+       (1645, (3.75, 9.55, 1.70), tuple(Bface.lerp(Aface, 0.6)), 32),
        (1690, (SO.x + 1.00, SO.y + 1.55, 1.70), tuple(Aface - Vector((0, 0, 0.15))), 26),
        (1760, (SO.x + 0.80, SO.y + 1.45, 1.60), tuple(Aface - Vector((0, 0, 0.12))), 28),
        (1825, (SO.x + 0.50, SO.y + 1.30, 1.70), tuple(Aface + Vector((0, -0.3, -0.1))), 26),
        (1850, (SO.x - 0.05, SO.y + 0.20, 1.95), (2.0, 4.5, 1.60), 28),
-       (1872, (2.95, 6.15, 2.00), (1.2, 4.4, 1.50), 28),
-       (1892, (2.60, 3.30, 2.30), (0.9, 4.5, 1.85), 28),
+       (1872, (3.20, 6.15, 2.00), (1.4, 4.2, 1.50), 28),
+       (1895, (3.40, 3.30, 2.35), (0.9, 4.5, 1.85), 28),
        (1945, (2.10, 1.40, 2.30), (0.65, 4.2, 1.65), 26),
        (END, (1.85, 0.85, 2.60), (0.65, 4.3, 1.75), 26)]
 def bake_cam(keys, f0, f1):
