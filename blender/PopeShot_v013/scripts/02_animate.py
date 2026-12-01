@@ -215,8 +215,8 @@ def pope_body():
 pope_body()
 fix_switches(POPE)
 # head and face
-HEADK = [(1, -10, -4), (60, -18, -6), (120, -6, -5), (180, -14, -6), (F_HIT, -8, -4), (F_HIT + 6, -4, 8), (F_HIT + 20, -6, 22),
-         (440, -8, 26), (500, -10, 30), (556, -10, 32),
+HEADK = [(1, -10, -4), (60, -18, -6), (120, -6, -5), (180, -14, -6), (F_HIT, -8, -4), (F_HIT + 6, -4, 8), (F_HIT + 20, -6, 12),
+         (440, -8, 12), (500, -10, 14), (556, -10, 14),
          (557, 0, 0), (697, 0, 0),
          (698, 0, 6), (760, 0, 4), (800, 3, 8), (877, 0, 3), (960, -3, 5), (1056, 0, 4),
          (1057, -24, -16), (1120, -28, -22), (1180, -26, -24), (1262, -26, -20), (1401, -26, -18), (1440, -28, -22), (END, -28, -24)]
@@ -435,7 +435,7 @@ fix_switches(AIDEB)
 for f, flex in ((1, 22.0), (557, 22.0), (600, 24.0), (650, 18.0), (697, 20.0), (END, 20.0)):
     A_U.stand(f, U_TH, U_YAW, flex=flex * 0.4)
     A_U.key_spine(f, flex=flex)
-for f, y, p in ((1, 0, 14), (557, 0, 14), (610, -4, 16), (635, 25, -6), (660, 28, -8), (697, 10, 18), (END, 10, 18)):
+for f, y, p in ((1, 0, 8), (557, 0, 8), (610, -4, 10), (635, 25, -6), (660, 28, -8), (697, 10, 18), (END, 10, 18)):
     A_U.key_head(f, y, p)
 blinks(A_U.rig, [580, 640, 690])
 # hands rest on the drape over his chest/abdomen: placed after the drape is built (below)
@@ -706,19 +706,19 @@ ck(420, LH + Vector((0.26, -0.55, 0.18)), LH.lerp(AX + Vector((0.05, 0, 1.0)), 0
 ck(440, LH + Vector((0.30, -0.62, 0.26)), LH.lerp(AX + Vector((0.05, 0, 1.05)), 0.5), 36)
 # SQ2: close on his face and the aide behind; a slow arc; then a tilt up to the sun-bright sky
 pf = face(POPE, 441); pfe = face(POPE, 540)
-ck(441, pf + Vector((0.55, -1.05, -0.10)), pf + Vector((-0.05, 0, -0.22)), 34)
-ck(480, pf + Vector((0.35, -0.95, -0.14)), pf + Vector((-0.08, 0, -0.22)), 34)
-ck(520, pfe + Vector((0.10, -0.92, -0.08)), pfe + Vector((-0.10, 0, -0.16)), 34)
-ck(545, pfe + Vector((0.0, -0.98, 0.05)), pfe + Vector((-0.10, 0.6, 1.4)), 32)
-ck(556, pfe + Vector((0.0, -0.95, 0.10)), pfe + Vector((-0.10, 1.0, 3.2)), 30)
+ck(441, pf + Vector((0.50, -1.25, -0.34)), pf + Vector((-0.18, 0, -0.02)), 30)
+ck(480, pf + Vector((0.35, -1.20, -0.36)), pf + Vector((-0.20, 0, -0.02)), 30)
+ck(520, pfe + Vector((0.15, -1.15, -0.34)), pfe + Vector((-0.20, 0, 0.0)), 30)
+ck(547, pfe + Vector((0.05, -1.15, -0.30)), pfe + Vector((-0.18, 0, 0.05)), 30)
+ck(556, pfe + Vector((0.0, -1.10, -0.20)), pfe + Vector((-0.10, 1.0, 3.2)), 30)
 # TH: down from the lamp to his face, the surgeon, then the steady trace
 fpT = face(POPE, 600); LC = TX + Vector((0.35, -0.25, 2.05)); MONP = TX + Vector((-0.62, 0.85, 1.45))
 ck(557, LC + Vector((-0.25, -0.45, -0.55)), LC + Vector((0, 0, -0.05)), 30)
 fsT = face(SURG, 620)
-ck(575, TX + Vector((0.72, -0.25, 1.64)), fpT.lerp(fsT, 0.35), 28)
-ck(620, TX + Vector((0.80, 0.10, 1.50)), fpT.lerp(fsT, 0.30), 28)
-ck(665, TX + Vector((0.70, 0.30, 1.42)), fpT.lerp(MONP, 0.5), 30)
-ck(688, TX + Vector((0.66, 0.34, 1.44)), fpT.lerp(MONP, 0.5), 30)
+ck(575, TX + Vector((1.15, -0.35, 1.72)), fpT.lerp(fsT, 0.62), 22)
+ck(620, TX + Vector((1.20, 0.0, 1.62)), fpT.lerp(fsT, 0.62), 22)
+ck(665, TX + Vector((0.95, 0.30, 1.50)), fpT.lerp(MONP, 0.45), 26)
+ck(690, TX + Vector((0.90, 0.34, 1.50)), fpT.lerp(MONP, 0.45), 26)
 ck(697, LC + Vector((-0.10, -0.40, -0.45)), LC + Vector((0, 0, -0.04)), 30)
 # CE: from the bright window down to the two men; the forgiving hand; orbit to the face-to-face profile two-shot; up to the window
 fpC = face(POPE, 779); fsC = face(SHOOT, 779); mid = (fpC + fsC) / 2
@@ -732,11 +732,11 @@ ck(880, fsC2 + Vector((-0.40, -0.75, 0.04)), fpC2.lerp(fsC2, 0.25) + Vector((0, 
 ck(915, mid2 + Vector((0.0, -1.15, 0.02)), mid2 + Vector((0, 0, -0.06)), 30)
 ck(950, fpC2 + Vector((0.42, -0.70, 0.04)), fsC2.lerp(fpC2, 0.25) + Vector((0, 0, -0.05)), 33)
 ck(990, fpC2 + Vector((0.55, -0.55, 0.06)), fsC2 + Vector((0, 0, -0.05)), 34)
-ck(1030, fpC2 + Vector((0.45, -0.75, 0.35)), mid2.lerp(WIN, 0.4), 32)
+ck(1044, fpC2 + Vector((0.50, -0.70, 0.12)), fsC2 + Vector((0, 0, 0.0)), 33)
 ck(1056, WIN + Vector((0.0, -0.38, -0.12)), WIN + Vector((0, 0.3, 0.02)), 30)
 # SH1: from the bright round window across to him and the statue; crane to the crown; macro on the bullet; pull back; push into its glint
 fpS = face(POPE, 1100); RW = HX + Vector((-2.98, 0.6, 3.2)); MH = Vector((CR_FRONT.x, CR_FRONT.y, CR_FRONT.z))
-CAMS = HX + Vector((0.0, 0.42, 1.58)); LOOKS = fpS.lerp(MH, 0.45)
+CAMS = HX + Vector((0.10, 0.70, 1.56)); LOOKS = fpS.lerp(MH, 0.32)
 ck(1057, CAMS + Vector((-0.20, -0.20, 0.10)), LOOKS, 22)
 ck(1100, CAMS + Vector((0.0, 0.05, 0.02)), LOOKS, 23)
 ck(1130, CAMS + Vector((0.05, 0.35, 0.25)), LOOKS.lerp(MH, 0.4), 25)
@@ -752,9 +752,9 @@ for f in range(1263, 1401, 20):
 ck(1400, P1[3] + Vector((0.24, -0.38, 0.12)), P1[3].lerp(AX + Vector((0.02, yA - AX.y, 1.05)), 0.5), 40)
 # SH2: his face lifted to the crowned statue, a slow push
 fpE = face(POPE, 1440); STH = Vector((CR_FRONT.x, CR_FRONT.y, CR_FRONT.z - 0.25))
-ck(1401, CAMS + Vector((-0.15, -0.10, -0.05)), fpE.lerp(STH, 0.5), 22)
-ck(1440, CAMS + Vector((0.0, 0.05, -0.04)), fpE.lerp(STH, 0.5), 23)
-ck(END, CAMS + Vector((0.10, 0.18, -0.03)), fpE.lerp(STH, 0.5), 24)
+ck(1401, CAMS + Vector((-0.12, -0.12, -0.05)), fpE.lerp(STH, 0.32), 22)
+ck(1440, CAMS + Vector((0.0, 0.0, -0.04)), fpE.lerp(STH, 0.32), 23)
+ck(END, CAMS + Vector((0.08, 0.10, -0.03)), fpE.lerp(STH, 0.32), 24)
 CAMK.sort(key=lambda k: k[0])
 def seg_interp(f):
     for a_, b_, _ in SETS:

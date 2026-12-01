@@ -307,7 +307,7 @@ ZU = bpy.context.active_object; ZU.name = "Pope.zucchetto"
 bm = bmesh.new(); bm.from_mesh(ZU.data)
 bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context='VERTS'); bm.to_mesh(ZU.data); bm.free()
 ZU.scale = (0.066, 0.072, 0.040); bpy.ops.object.transform_apply(scale=True)
-so = ZU.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.003; so.use_rim = True
+bm = bmesh.new(); bm.from_mesh(ZU.data); bmesh.ops.holes_fill(bm, edges=bm.edges[:], sides=0); bm.to_mesh(ZU.data); bm.free()
 for p in ZU.data.polygons: p.use_smooth = True
 ZU.data.materials.append(fabric("M_Zucchetto", (0.96, 0.95, 0.93), scale=1500, bump=0.1))
 head_c = bz(POPE, "head")
@@ -315,7 +315,7 @@ phair = [c for c in POPE.children if "short04" in c.name][0]
 hv_ = [phair.matrix_world @ v.co for v in phair.data.vertices]
 hzt = max(v.z for v in hv_); top_ = [v for v in hv_ if v.z > hzt - 0.03]
 hc = Vector((sum(v.x for v in top_) / len(top_), sum(v.y for v in top_) / len(top_), 0))
-ZU.location = Vector((hc.x, hc.y + 0.01, hzt - 0.022)); ZU.rotation_euler = (math.radians(-10), 0, 0)
+ZU.location = Vector((hc.x, hc.y + 0.01, hzt - 0.030)); ZU.rotation_euler = (math.radians(-10), 0, 0)
 to_col(ZU, C_CHAR)
 bpy.context.view_layer.update()
 cz = ZU.constraints.new('CHILD_OF'); cz.target = POPE; cz.subtarget = "head"
