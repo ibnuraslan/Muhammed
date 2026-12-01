@@ -1,0 +1,2621 @@
+{
+ "frames": {
+  "1": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "5": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "9": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "13": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "17": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "21": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "25": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "29": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "33": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "37": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "41": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "45": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "49": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "53": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "57": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "61": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "65": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "69": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "73": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "77": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "81": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "85": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "89": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "93": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "97": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "101": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "105": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "109": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "113": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "117": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "121": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "125": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "129": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "133": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "137": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "141": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "145": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "149": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "153": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "157": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "161": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "165": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "169": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "173": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "177": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "181": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "185": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "189": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "193": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "197": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "201": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "205": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "209": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "213": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "217": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "221": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "225": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "229": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "233": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "237": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "241": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "245": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "249": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "253": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "257": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "261": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "265": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "269": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "273": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "277": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "281": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "285": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "289": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "293": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "297": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "301": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "305": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "309": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "313": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "317": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "321": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "325": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "329": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "333": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "337": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "341": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "345": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "349": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "353": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "357": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "361": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "365": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "369": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "373": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "377": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "381": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "385": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "389": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "393": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "397": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "401": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "405": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "409": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "413": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "417": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "421": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "425": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "717": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "721": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "725": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "729": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "733": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "737": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "741": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "745": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "749": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "753": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "757": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "761": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "765": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "769": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "773": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "777": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "781": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "785": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "789": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "793": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "797": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "801": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "805": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "809": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "813": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "817": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "821": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "825": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1093": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1097": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1101": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1105": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1109": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1113": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1117": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1121": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1125": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1129": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1133": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1137": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1141": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1145": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1149": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1153": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1157": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1161": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1165": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1169": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1173": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1177": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1181": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1185": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1189": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1193": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1197": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1201": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1205": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1209": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1213": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1217": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1221": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1225": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1229": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1233": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1237": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1241": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1245": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1249": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1253": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1257": [
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1261": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1265": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1269": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1273": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1277": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1281": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1285": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1289": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1293": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1297": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1301": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1305": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1309": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1313": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1317": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1369": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1373": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1377": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1381": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1385": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1389": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1393": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1397": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1401": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1405": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1409": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1413": [
+   [
+    "ARMBODY",
+    "Neighbour arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Neighbour arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1449": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1453": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1457": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1461": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1465": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1469": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1473": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1477": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1481": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1485": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1489": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1493": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1497": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1501": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1505": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1509": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1513": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1517": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1521": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1525": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1529": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1533": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1537": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1541": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1545": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1549": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1553": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1557": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1561": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1565": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1569": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1573": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1577": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1581": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1585": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1589": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1593": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1597": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1601": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1605": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1609": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1613": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1617": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1621": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1625": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1629": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1633": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1637": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1641": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1645": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1649": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1653": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1657": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1661": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1665": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1669": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1673": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1677": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1681": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1685": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1689": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1693": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1697": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1701": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1705": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1709": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1713": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1717": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1721": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1725": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1729": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1733": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1737": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1741": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1745": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1749": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1753": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1757": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1761": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1765": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ],
+  "1769": [
+   [
+    "ARMBODY",
+    "Hero arm.L inside own torso (6 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Hero arm.R inside own torso (6 pts)"
+   ]
+  ]
+ },
+ "counts": {
+  "ARMBODY": 511
+ }
+}
