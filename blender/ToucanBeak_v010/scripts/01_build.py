@@ -281,7 +281,7 @@ TRUNK = trunk("J_Trunk", (-1.9, -1.5, -0.1), (px0 + 0.12, -0.07, 1.60), 0.15, 0.
 FIG_C = Vector((0.15, 0.175, 1.885))          # fig centre (the bird reaches it with a head turn to its left)
 FIG_HANG = FIG_C + Vector((0, 0, 0.44 - 0.004 + 0.022))
 _A = Vector((-1.5, -1.1, 3.7)); _H = FIG_HANG + Vector((0, 0, 0.028))
-BR2 = trunk("J_Branch2", _A, _A + (_H - _A) * 1.35, 0.055, 0.022)
+BR2 = trunk("J_Branch2", _A, _A + (_H - _A) * 1.05, 0.055, 0.026)     # ends just past the fig twig (never toward the camera)
 # small leafy plants on the branch tips, mossy rings
 for i, (p, s) in enumerate((((0.50, 0.40, 2.31), 0.35), ((px0 + 0.02, 0.0, 1.62), 0.0))):
     pass
