@@ -816,7 +816,7 @@ for i, (f, p, size) in enumerate(EV):
     d = DUST[i % len(DUST)]
     life = 34 if size < 0.5 else 60
     for df, sc_, al in ((-1, 0.05, 0.0), (0, 0.10, 0.0), (4, 0.6, 0.45), (life // 2, 0.9, 0.25), (life, 1.15, 0.0)):
-        d.location = p + V((0, 0, size * sc_ * 0.35)) + V((0, 0, 0.004 * df)); d.scale = (size * sc_,) * 3; d.color = (1, 1, 1, al)
+        d.location = p + V((0, 0, size * sc_ * 0.18)) + V((0, 0, 0.003 * df)); d.scale = (size * sc_ * 1.3, size * sc_ * 1.3, size * sc_ * 0.45); d.color = (1, 1, 1, al * 0.8)
         for k in ("location", "scale", "color"): d.keyframe_insert(k, frame=f + df)
 log("dust events", len(EV))
 
@@ -846,24 +846,35 @@ def gt(f):
 CK = []     # (frame, cam pos, aim, lens)
 def ck(f, p, a, lens): CK.append((f, V(p), V(a), lens))
 mid = lambda a, b, t=0.5: a.lerp(b, t)
-def rel(f, back, side, z, wA, lens, dz=-0.10, A=None, B=None):
+def rel(f, back, side, z, wA, lens, dz=-0.10, A=None, B=None, fit=True):
     """camera placed relative to the goat head A and the owner's eyes B: `back` m behind A along A->B, `side` m to the
     south side of that line (negative = north), at height z; aimed at A.lerp(B, wA)"""
     A_ = gh(f) if A is None else A(f); B_ = oh(f) if B is None else B(f)
     u = (B_ - A_); u.z = 0; u.normalize(); perp = V((u.y, -u.x, 0))
-    p = V((A_.x, A_.y, 0)) - u * back + perp * side; p.z = z
-    ck(f, p, A_.lerp(B_, wA) + V((0, 0, dz)), lens)
-# A: medium two-shot from the south, slowly pushing in and arcing (owner face + the cowering goat, both whole)
-rel(1, 0.2, 2.9, 1.45, 0.5, 24, dz=-0.30)
-rel(70, 0.1, 2.55, 1.35, 0.5, 24, dz=-0.25)
-rel(136, 0.0, 2.25, 1.25, 0.5, 25, dz=-0.22)
-# B: in on the tense goat's face (the owner pointing behind it), then out to the pair again
-rel(200, -0.20, 1.95, 1.00, 0.40, 24, dz=-0.05)
-rel(262, -0.25, 1.75, 1.00, 0.35, 25, dz=-0.05)
-rel(330, 0.2, 2.30, 1.40, 0.5, 24, dz=-0.20)
+    T_ = gt(f); aim = A_.lerp(B_, wA) + V((0, 0, dz))
+    half = math.atan(10.125 / lens) * 0.90; halfv = math.atan(18.0 / lens) * 0.90
+    off = V((A_.x, A_.y, 0)) - u * back + perp * side - V((aim.x, aim.y, 0))
+    for it in range(40 if fit else 1):         # push back until goat head, goat body, his head and feet all fit
+        p = V((aim.x, aim.y, 0)) + off; p.z = z
+        fwd_ = (aim - p).normalized(); rt = fwd_.cross(V((0, 0, 1))).normalized(); up_ = rt.cross(fwd_)
+        ok_ = True
+        for q in (A_, B_, T_, T_ - (gh(f) - T_) * 0.45, V((B_.x, B_.y, 0.55)), B_ + V((0, 0, 0.15))):
+            d = q - p; x = math.atan2(d.dot(rt), d.dot(fwd_)); y = math.atan2(d.dot(up_), d.dot(fwd_))
+            if abs(x) > half or abs(y) > halfv or d.dot(fwd_) < 0.3: ok_ = False; break
+        if ok_ or not fit: break
+        off *= 1.06
+    ck(f, p, aim, lens)
+# A: over the cowering goat's shoulder toward him (goat big in the foreground, his face and the stick above)
+rel(1, 1.45, 1.25, 1.25, 0.58, 26, dz=-0.15)
+rel(70, 1.25, 1.35, 1.20, 0.58, 26, dz=-0.15)
+rel(136, 1.00, 1.45, 1.10, 0.55, 26, dz=-0.12)
+# B: in close on the tense goat's face (rigid, head low), then out over its shoulder to him pointing at the yard
+rel(200, -0.55, 0.95, 0.80, 0.12, 28, dz=0.0, fit=False)
+rel(250, 0.40, 1.40, 1.05, 0.45, 26, dz=-0.10)
+rel(330, 1.20, 1.30, 1.30, 0.58, 26, dz=-0.15)
 # C: crane up and orbit round behind the goat (time passing, the shadows sweep)
-rel(400, 0.6, 2.20, 2.70, 0.5, 24, dz=-0.35)
-rel(470, 1.30, 1.10, 2.00, 0.55, 25, dz=-0.20)
+rel(400, 1.00, 1.90, 2.60, 0.55, 25, dz=-0.30)
+rel(470, 1.50, 1.00, 1.90, 0.55, 25, dz=-0.20)
 # D: down to the goat's eye line, beside and just behind its head; the owner walks off and comes back (faces it)
 rel(540, 1.70, 0.75, 1.05, 0.42, 26, dz=-0.10)
 rel(622, 1.55, 0.85, 1.00, 0.42, 26, dz=-0.10)
@@ -874,27 +885,29 @@ rel(790, -0.10, 2.15, 1.05, 0.55, 25, dz=0.0)
 rel(845, -0.15, 2.25, 1.10, 0.6, 25, dz=0.0)
 rel(880, -0.20, 2.35, 1.20, 0.6, 25, dz=0.0)
 # G: the chase seen from the west side (both in profile), up the treads; H: side-on from the west for the knock-off
-ck(960, (1.35, 4.90, 1.40), gh(960).lerp(oh(960), 0.55), 25)
+ck(918, (0.55, 1.55, 1.45), gh(918).lerp(oh(918), 0.55), 24)
+ck(960, (1.20, 4.70, 1.45), gh(960).lerp(oh(960), 0.55), 24)
 ck(1020, (2.15, 6.70, 1.60), gh(1020).lerp(oh(1020), 0.55), 25)
 ck(1060, (2.60, 5.10, 1.75), gh(1060).lerp(oh(1060), 0.55), 26)
 ck(1100, (3.05, 3.75, 1.60), gh(1100).lerp(oh(1100), 0.5), 27)
 ck(1135, (3.15, 3.30, 1.55), V((5.75, 2.95, 0.75)), 27)
 # I: he lies still; the camera cranes up over him and turns slowly (no static hold)
 ck(1175, (3.40, 2.70, 1.75), V((5.80, 2.40, 0.25)), 28)
-ck(1225, (4.60, 1.10, 3.00), V((5.80, 2.40, 0.10)), 30)
-ck(1275, (5.40, 1.30, 4.10), V((5.75, 2.35, 0.05)), 34)
+ck(1225, (4.40, 1.30, 3.00), V((5.80, 2.40, 0.10)), 30)
+ck(1255, (5.10, 0.90, 3.80), V((5.78, 2.35, 0.05)), 32)
+ck(1285, (6.30, 1.05, 4.00), V((5.75, 2.30, 0.05)), 33)
 # J: south and down: he stays at the top of the frame while the rescuer and the goat come in at the bottom; then
 #    over the fence west of the gate (clear of the sign) and round to look back north at the gateway
 ck(1320, (5.00, -0.70, 3.70), V((5.10, 1.30, 0.30)), 28)
 ck(1360, (4.30, -2.30, 2.90), rh(1360).lerp(gt(1360), 0.5) - V((0, 0, 0.2)), 26)
-ck(1400, (2.00, -3.40, 2.30), rh(1400).lerp(gt(1400), 0.5), 26)
+ck(1400, (0.70, -2.70, 2.40), rh(1400).lerp(gt(1400), 0.5), 26)
 ck(1440, (0.10, -6.30, 2.00), rh(1440).lerp(gt(1440), 0.5) + V((0, 0, 0.3)), 26)
 ck(1485, (1.90, -8.10, 1.75), V((2.55, -3.90, 1.50)), 29)
 ck(1525, (2.30, -8.55, 1.60), V((2.60, -4.30, 1.30)), 30)
 # K: she crouches beside the goat; the camera pushes in on her smile, the shirt logo and the goat's face
 ck(1600, (2.55, -8.45, 1.40), mid(rh(1600), gh(1600), 0.45) - V((0, 0, 0.15)), 30)
 ck(1680, (2.45, -7.95, 1.20), mid(rh(1680), gh(1680), 0.40) - V((0, 0, 0.10)), 31)
-ck(END, (2.20, -7.65, 1.12), mid(rh(END), gh(END), 0.38) - V((0, 0, 0.06)), 32)
+ck(END, (2.45, -7.80, 1.12), mid(rh(END), gh(END), 0.48) - V((0, 0, 0.06)), 31)
 CK.sort(key=lambda k: k[0])
 fx = [pchip([(k[0], k[1][i]) for k in CK]) for i in range(3)]
 ax_ = [pchip([(k[0], k[2][i]) for k in CK]) for i in range(3)]

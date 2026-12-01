@@ -1,0 +1,17 @@
+[
+ {
+  "kind": "POP",
+  "frame": 989,
+  "msg": "goat jumps 0.28 m in view"
+ },
+ {
+  "kind": "GROUND",
+  "frame": 999,
+  "msg": "owner -0.016 m under the surface"
+ },
+ {
+  "kind": "GROUND",
+  "frame": 1059,
+  "msg": "goat -0.030 m under the surface"
+ }
+]

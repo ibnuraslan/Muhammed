@@ -253,7 +253,7 @@ o = cyl("Bucket", 0.14, 0.30, (D["x1"] - 0.45, D["y1"] - 0.6, D["top"] + 0.15), 
 
 # ================================================================== yard props: shed, truck, crate, tyres, rocks, trees
 place(A["Shed"], (-4.6, 6.2, 0.0))
-for m in A["Shed"].data.materials: tint(m, (1.3, 0.75, 0.6))
+for m in A["Shed"].data.materials: tint(m, (2.6, 1.0, 0.75) if "Wood" in m.name else (1.8, 1.6, 1.5))
 place(A["truck"], (-1.2, 11.6, 0.0), rot_z=math.radians(-12))
 place(A["crate"], (-2.6, 4.0, 0.0))
 c2 = A["crate"].copy(); c2.data = A["crate"].data; C_SET.objects.link(c2); c2.name = "crate.2"; place(c2, (-2.0, 9.0, 0.0), rot_z=0.5)
