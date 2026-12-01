@@ -452,7 +452,7 @@ for f, n1, n2, hx, z, hz in (
         (150, 8, 4, 2, 0, 0), (196, 18, 10, 14, 0, 0), (230, 22, 12, 16, 3, 2), (260, 20, 12, 16, -3, -2), (300, 22, 12, 16, 0, 0),
         (312, 24, 12, 12, -20, -14), (336, 18, 10, 10, -10, -6), (378, 20, 10, 10, 0, 0), (384, 24, 12, 12, -22, -14),
         (406, 18, 10, 10, -10, -6), (436, 20, 12, 14, 0, 0), (446, 24, 12, 12, -18, -12), (470, 22, 12, 16, 0, 0),
-        (520, 26, 14, 18, 0, 0), (552, 26, 14, 18, 6, 6), (560, 26, 14, 18, -6, -6), (568, 26, 14, 18, 6, 6), (580, 28, 14, 20, 0, 0),
+        (520, 14, 8, 6, 0, 0), (540, 16, 8, 8, -10, -8), (552, 14, 8, 6, 10, 8), (560, 14, 8, 6, -10, -8), (568, 14, 8, 6, 8, 6), (590, 18, 10, 10, 0, 0),
         (630, 30, 16, 22, 0, 0), (641, 34, 18, 24, 0, 0), (770, 34, 18, 24, 0, 0),
         (784, 24, 10, 12, 0, 0), (790, -16, -10, -16, 0, 0), (796, -10, -8, -12, 0, 0), (812, 14, 8, 6, 8, 6), (830, 24, 12, 14, -6, -4),
         (840, 32, 16, 22, 0, 0), (850, 24, 10, 12, 0, 0), (856, -16, -10, -16, 0, 0), (864, -10, -8, -12, 0, 0), (880, 14, 8, 8, 0, 0),
@@ -481,7 +481,7 @@ for f in range(R_F0, R_F1 + 1, 6): AR.head(f, 18 * ss((f - 1440) / 60.0) * (1 - 
 R_END = R_PTS[-1]; Y_REND = 32.0
 # the crouch beside the goat (1590-1640), facing the camera (south); she looks at the goat, smiles, then at the camera
 for f, drop, fl, sf, hy, hp in ((1588, 0.03, 2, 4, 10, 4), (1600, 0.12, 6, 10, 30, 10), (1625, 0.40, 14, 18, 40, 14), (1640, 0.44, 12, 16, 42, 14),
-                                (1700, 0.44, 12, 17, 38, 12), (1745, 0.44, 12, 16, 14, 4), (1770, 0.44, 12, 16, 8, 2), (END, 0.44, 12, 16, 10, 3)):
+                                (1700, 0.44, 12, 17, 38, 14), (1725, 0.42, 10, 15, 30, 8), (1745, 0.43, 11, 16, 4, 2), (1770, 0.42, 10, 15, 0, 0), (END, 0.43, 11, 15, 6, 2)):
     AR.root(f, R_END, Y_REND, flex=fl, drop=drop); AR.spine(f, sf + 1.0 * math.sin(f / 30.0), twist=6 * ss((f - 1600) / 40.0)); AR.head(f, hy, hp)
 for f in (1588, 1600, 1625, 1640, END):
     AR.stance(f, R_END, Y_REND, width=1.35, l_off=(0.04, 0), r_off=(-0.06, 0))
@@ -497,7 +497,7 @@ def goat_follow(f):
 GJ0 = goat_follow(R_F0)
 G_hold(G_TP - 1, G_AWAY, hd(G_AWAY, G_AWAY + V((0.1, 1.0))))
 G_hold(G_TP, GJ0, hd(GJ0, goat_follow(R_F0 + 40)))
-G_FIN = V((R_END.x + 0.74, R_END.y + 0.10))
+G_FIN = V((R_END.x + 0.64, R_END.y + 0.12))
 J_PTS = [GJ0] + [goat_follow(f) for f in range(R_F0 + 40, R_F1 - 60, 40)] + [G_FIN + V((0.10, 0.55)), G_FIN]
 pJ = catmull([(R_F0 + (R_F1 + 20 - R_F0) * i / (len(J_PTS) - 1), V((p.x, p.y, 0))) for i, p in enumerate(J_PTS)])
 quad_move(GQ, pJ, R_F0, R_F1 + 20, 0.42, gait="walk", lift=0.06, body_bob=0.01, step=2)
@@ -652,9 +652,9 @@ def belly_hand(s, f):
 def lying_hand(s, f):
     fs(f); f_, r_, u_ = chest_frame(OW); side = r_ if s == "R" else -r_
     sh = shoulder_w(OW, s)
-    W_ = V((sh.x, sh.y, 0.0)) + side * 0.32 + V((0, 0, 0.045)) - u_ * 0.10
-    d_ = (side * 0.6 - u_ * 0.6); d_.z = 0
-    return W_, d_.normalized(), V((0, 0, 1)), sh + side * 0.2 + V((0, 0, 0.3))
+    W_ = V((sh.x, sh.y, 0.0)) + side * 0.46 - u_ * 0.22 + V((0, 0, 0.045))
+    d_ = (side * 0.7 - u_ * 0.5); d_.z = 0
+    return W_, d_.normalized(), V((0, 0, 1)), V((sh.x, sh.y, 0.0)) + side * 0.35 + u_ * 0.10 + V((0, 0, 0.03))
 def flail_hand(s, f):
     fs(f); f_, r_, u_ = chest_frame(OW); side = r_ if s == "R" else -r_
     sh = shoulder_w(OW, s); ph_ = f / 3.2 + (0 if s == "L" else math.pi)
@@ -750,16 +750,21 @@ def withers_point(f, back=0.0):
     return (h[0], h[1]) if h[0] is not None else (t + V((0, 0, 0.12)), V((0, 0, 1)))
 for f in range(R_F1 + 1, END + 1, 2):
     u = ss((f - 1600) / 36.0)
-    stroke = 0.06 * math.sin(2 * math.pi * max(0, f - 1650) / 70.0) * ss((f - 1650) / 20.0)
+    stroke = 0.10 * math.sin(2 * math.pi * max(0, f - 1650) / 70.0) * ss((f - 1650) / 20.0)
     pnt, nrm = withers_point(f, back=stroke)
     fs(f); f_, r_, u_ = chest_frame(RS)
     gdir = (GR.matrix_world @ GR.pose.bones["neck1"].head - GR.matrix_world @ GR.pose.bones["hips"].head).normalized()
     d_on = (gdir - nrm * gdir.dot(nrm)).normalized()
-    W_on = pnt + nrm * 0.058 - d_on * 0.08
+    W_on = pnt + nrm * 0.035 - d_on * 0.09
     W_, d, n, pole = hang_target(RS, "L", swing=0.10, out=0.10, drop=0.46, fwd_=0.06)
     pole_on = shoulder_w(RS, "L") - f_ * 0.55 - u_ * 0.35 + r_ * 0.10
     AR.hand("L", f, W_.lerp(W_on, u), d.lerp(d_on, u).normalized(), n.lerp(-nrm, u).normalized(), pole=pole.lerp(pole_on, u),
             pose="power_fist" if u < 0.5 else "flat_palm", amount=0.8)
+    if u > 0.3:      # palm down, fingers continuing the forearm (inside the wrist limits)
+        fs(f); fa = (RS.matrix_world.to_3x3() @ RS.pose.bones["lowerarm02.L"].matrix.to_3x3() @ V((0, 1, 0))).normalized()
+        nd = -nrm; dd = (fa - nd * fa.dot(nd)).normalized()
+        AR.hand("L", f, W_.lerp(W_on, u), d.lerp(dd, u).normalized(), n.lerp(nd, u).normalized(), pole=pole.lerp(pole_on, u),
+                pose="power_fist" if u < 0.5 else "relaxed", amount=0.6)
     # right hand on her right knee
     kn = Wh(RS, "lowerleg01.R"); hp_ = Wh(RS, "upperleg01.R")
     tdir = (kn - hp_); tdir.z = 0; tdir.normalize()
@@ -783,7 +788,7 @@ for f in list(range(R_SHOW - 2, END + 1, 2)) + [END]:
     for i, pt in enumerate(sp.points):
         t = i / (NR - 1); q = c_.lerp(a_, t) - V((0, 0, sag * 4 * t * (1 - t))); q.z = max(q.z, 0.02)
         h = gbv.find_nearest(q)
-        if h[0] is not None and (q - h[0]).dot(h[1]) < 0.012 and 0.15 < t < 0.92: q = h[0] + h[1] * 0.014
+        if h[0] is not None and (q - h[0]).dot(h[1]) < 0.015 and 0.05 < t < 0.97: q = h[0] + h[1] * 0.018
         pt.co = (q.x, q.y, q.z, 1.0); pt.keyframe_insert("co", frame=f)
 log("rope keyed")
 
@@ -807,7 +812,7 @@ saccades(CTR, 1280, END, every=36, amp=(1.5, 2.5), seed=6)
 
 # ================================================================== the sun sweeps during "this went on for a long time" (shadows turn)
 SUN = O["Key_Sun"]; SUN.rotation_mode = 'XYZ'
-for f, z in ((1, -38.0), (336, -38.0), (470, 18.0), (END, 18.0)):
+for f, z in ((1, -38.0), (336, -38.0), (470, -12.0), (END, -12.0)):
     SUN.rotation_euler = (math.radians(48), 0, math.radians(z)); SUN.keyframe_insert("rotation_euler", frame=f)
 
 # ================================================================== dust (soft puffs): strikes, stamps, the charge, impacts, the landing
@@ -888,8 +893,8 @@ rel(330, 1.20, 1.30, 1.30, 0.58, 26, dz=-0.15)
 rel(400, 1.00, 1.90, 2.60, 0.55, 25, dz=-0.30)
 rel(470, 0.20, 1.70, 1.60, 0.40, 25, dz=-0.20)
 # D: down to the goat's eye line, beside and just behind its head; the owner walks off and comes back (faces it)
-rel(520, -0.80, 0.80, 0.72, 0.0, 30, dz=0.0, fit=False)
-rel(575, -0.65, 0.70, 0.66, 0.0, 33, dz=0.0, fit=False)
+rel(520, -0.85, 0.55, 0.78, 0.0, 30, dz=0.02, fit=False)
+rel(575, -0.70, 1.00, 0.70, 0.0, 32, dz=0.02, fit=False)
 rel(622, -0.60, 0.95, 0.74, 0.08, 30, dz=0.0, fit=False)
 rel(652, -0.10, 1.45, 0.85, 0.30, 26, dz=-0.05)
 # E: the charge, trailing beside the goat (its profile, his face toward us), swinging to a square side-on at impact
@@ -899,7 +904,7 @@ rel(790, -0.10, 2.15, 1.05, 0.55, 25, dz=0.0)
 rel(845, -0.15, 2.25, 1.10, 0.6, 25, dz=0.0)
 rel(880, -0.20, 2.35, 1.20, 0.6, 25, dz=0.0)
 # G: the chase seen from the west side (both in profile), up the treads; H: side-on from the west for the knock-off
-ck(905, (1.00, 1.40, 1.40), gh(905).lerp(oh(905), 0.55), 24)
+ck(905, (0.55, 0.85, 1.55), gh(905).lerp(oh(905), 0.6), 24)
 ck(932, (0.90, 4.60, 1.50), gh(932).lerp(oh(932), 0.6), 25)
 ck(965, (2.00, 6.50, 1.55), gh(965).lerp(oh(965), 0.6), 25)
 ck(1020, (2.30, 6.80, 1.65), gh(1020).lerp(oh(1020), 0.55), 25)

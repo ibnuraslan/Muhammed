@@ -1,0 +1,19 @@
+owner body keyed
+goat A-C spots (-0.45, 2.0) (-1.25, 1.95) dist to owner 2.29
+goat chase (5.73, 4.96) edge (5.8, 4.35)
+hoof keys moved off tread edges 36
+contact separator max cm 34.8 frames 85
+goat keyed
+owner hands keyed
+owner Stick 2 Owner wrist.R jump_mm 0.0
+owner Stick 792 None None jump_mm 0.0
+stick tip f62 (0.21, 2.78, 0.23)
+stick tip f114 (0.25, 2.78, 0.28)
+stick tip f318 (0.24, 2.78, 0.29)
+stick tip f388 (0.25, 2.79, 0.29)
+stick tip f444 (0.25, 2.79, 0.29)
+rescuer hands keyed
+rope keyed
+dust events 21
+visibility keyed
+camera keyed
