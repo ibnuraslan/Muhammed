@@ -71,7 +71,7 @@ PROT_SPEC = [  # name, gender, age, race, hair, skin, eyebrow, height, weight, c
     ("Prot2", 1.0, 0.70, {"caucasian": 0.90, "asian": 0.05, "african": 0.05}, "short03/short03.mhclo", "middleage_caucasian_male/middleage_caucasian_male.mhmat",
      "eyebrow002/eyebrow002.mhclo", 0.55, 0.6, ["male_casualsuit02/male_casualsuit02.mhclo", "shoes02/shoes02.mhclo"], (0.45, 0.42, 0.40), (0.7, 0.9, 1.2)),
     ("Prot3", 0.0, 0.45, {"asian": 0.85, "caucasian": 0.15, "african": 0.0}, "bob02/bob02.mhclo", "young_asian_female/young_asian_female.mhmat",
-     "eyebrow011/eyebrow011.mhclo", 0.40, 0.45, ["female_sportsuit01/female_sportsuit01.mhclo", "shoes06/shoes06.mhclo"], (0.04, 0.03, 0.03), (1.2, 0.6, 0.7)),
+     "eyebrow011/eyebrow011.mhclo", 0.40, 0.45, ["female_casualsuit01/female_casualsuit01.mhclo", "shoes06/shoes06.mhclo"], (0.04, 0.03, 0.03), (1.25, 0.55, 0.75)),
     ("Prot4", 1.0, 0.45, {"african": 0.60, "caucasian": 0.30, "asian": 0.10}, "short01/short01.mhclo", "young_african_male/young_african_male.mhmat",
      "eyebrow003/eyebrow003.mhclo", 0.60, 0.5, ["male_casualsuit04/male_casualsuit04.mhclo", "shoes04/shoes04.mhclo"], (0.04, 0.03, 0.02), (1.0, 1.0, 1.0)),
 ]

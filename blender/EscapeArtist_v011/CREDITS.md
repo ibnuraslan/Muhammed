@@ -20,7 +20,7 @@ Edits: rescaled and re-materialed; the tube is bent into an L shape.
 
 ## Characters and clothes (CC0)
 - MPFB / MakeHuman characters, hair, eyebrows and garments (male_casualsuit06, male_casualsuit01, male_casualsuit03,
-  male_casualsuit02, male_casualsuit04, female_casualsuit02, female_sportsuit01, shoes01–06; the old-skin texture
+  male_casualsuit02, male_casualsuit04, female_casualsuit02, female_casualsuit01, shoes01–06; the old-skin texture
   old_lightskinned_male for his ageing): CC0, MakeHuman community (makehumancommunity.org). The prisoner's T-shirt is the casualsuit06
   texture recoloured orange with the MakeHuman print removed (`scripts/00_textures.py`).
 
