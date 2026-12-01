@@ -341,6 +341,10 @@
    ],
    [
     "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "Shooter arm.R inside own torso (2 pts)"
    ],
    [
@@ -375,6 +379,10 @@
    ],
    [
     "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "Shooter arm.R inside own torso (2 pts)"
    ],
    [
@@ -406,6 +414,10 @@
    [
     "ARMBODY",
     "Pope arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -670,6 +682,10 @@
     "Pope arm.L inside own torso (2 pts)"
    ],
    [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
+   ],
+   [
     "PROPHEAD",
     "Pope.zucchetto inside Pope's head/face (6 pts)"
    ]
@@ -690,6 +706,10 @@
    [
     "ARMBODY",
     "Pope arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
    ],
    [
     "PROPHEAD",
@@ -716,6 +736,10 @@
    [
     "ARMBODY",
     "Pope arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
    ],
    [
     "PROPHEAD",
@@ -1160,6 +1184,10 @@
     "Pope arm.L inside own torso (3 pts)"
    ],
    [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
+   ],
+   [
     "PROPHEAD",
     "Pope.zucchetto inside Pope's head/face (6 pts)"
    ]
@@ -1184,6 +1212,10 @@
    [
     "ARMBODY",
     "Pope arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
    ],
    [
     "PROPHEAD",
@@ -1212,6 +1244,10 @@
     "Pope arm.L inside own torso (3 pts)"
    ],
    [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
+   ],
+   [
     "PROPHEAD",
     "Pope.zucchetto inside Pope's head/face (6 pts)"
    ]
@@ -1236,6 +1272,10 @@
    [
     "ARMBODY",
     "Pope arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
    ],
    [
     "PROPHEAD",
@@ -1264,6 +1304,10 @@
     "Pope arm.L inside own torso (2 pts)"
    ],
    [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
+   ],
+   [
     "PROPHEAD",
     "Pope.zucchetto inside Pope's head/face (6 pts)"
    ]
@@ -1290,6 +1334,10 @@
     "Pope arm.L inside own torso (2 pts)"
    ],
    [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
+   ],
+   [
     "PROPHEAD",
     "Pope.zucchetto inside Pope's head/face (6 pts)"
    ]
@@ -1310,6 +1358,10 @@
    [
     "ARMBODY",
     "Pope arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
    ],
    [
     "PROPHEAD",
@@ -1334,6 +1386,10 @@
     "Pope arm.L inside own torso (2 pts)"
    ],
    [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
+   ],
+   [
     "PROPHEAD",
     "Pope.zucchetto inside Pope's head/face (6 pts)"
    ]
@@ -1354,6 +1410,10 @@
    [
     "ARMBODY",
     "Pope arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
    ],
    [
     "PROPHEAD",
@@ -1378,6 +1438,10 @@
     "Pope arm.L inside own torso (3 pts)"
    ],
    [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
+   ],
+   [
     "PROPHEAD",
     "Pope.zucchetto inside Pope's head/face (6 pts)"
    ]
@@ -1398,6 +1462,10 @@
    [
     "ARMBODY",
     "Pope arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Pope arm.R inside own torso (2 pts)"
    ],
    [
     "PROPHEAD",
@@ -1563,7 +1631,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1581,7 +1649,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1599,7 +1667,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1617,7 +1685,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1635,7 +1703,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1653,7 +1721,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1671,7 +1739,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1689,7 +1757,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1707,7 +1775,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1725,7 +1793,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1743,7 +1811,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1761,7 +1829,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1779,7 +1847,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1797,7 +1865,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1815,7 +1883,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1833,7 +1901,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1851,7 +1919,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1869,7 +1937,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1887,7 +1955,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1905,7 +1973,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1923,7 +1991,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1941,7 +2009,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1959,7 +2027,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1977,7 +2045,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -1995,7 +2063,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -2013,7 +2081,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -2031,7 +2099,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -2049,7 +2117,7 @@
    ],
    [
     "ARMBODY",
-    "Pope arm.R inside own torso (3 pts)"
+    "Pope arm.R inside own torso (4 pts)"
    ],
    [
     "PROPHEAD",
@@ -3386,7 +3454,7 @@
   ]
  },
  "counts": {
-  "ARMBODY": 520,
+  "ARMBODY": 537,
   "PROPHEAD": 207
  }
 }

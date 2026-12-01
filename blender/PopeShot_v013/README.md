@@ -10,7 +10,7 @@ Built from scratch to the client's VO (the v012 recording, 24.1 s). Frames **1â€
 ## The film
 - **The square:** a sunny square with a double colonnade and a dome, and a crowd behind steel barriers on both sides.
   - Over the gunman's shoulder (the same man as in the cell), the pistol fires twice (f20, f44).
-  - The Pope stands in the open white vehicle, waving, his right hand braced on its chrome rail. The vehicle carries the DA KRAS FILMS panel.
+  - The Pope stands in the open white vehicle, waving, his right hand resting on its chrome rail. The vehicle carries the DA KRAS FILMS panel.
   - The camera chases the bullet in slow motion to his stomach.
 - **The explainer:** inside a flash, the same bullet continues into a clean anatomy explainer on a blue gradient (skeleton, stomach and bowel, aorta).
   - It cuts its glowing path into the abdomen ("one in the stomach", f327).
