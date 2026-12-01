@@ -133,6 +133,14 @@ TARGET = FC + toward * (FIG_R + 0.004) + Vector((0, 0, -0.004))
 sol = solve_reach(REACH[0], TARGET)
 log("reach solve", sol, "target", TARGET)
 _, RHY, RHP, RBP = sol
+# the fig (and its twig and branch) move the last few cm so the solved pose touches it exactly
+pose_bird(REACH[0], keyit=False, ov=dict(hy=RHY, hp=RHP, np=RBP * 0.5, bp=RBP, jaw=8))
+DELTA = (jaw_xf() @ LO_TIP) - TARGET
+for o in (FPIV, O["J_Branch2"]):
+    o.location = o.location + DELTA
+FIG_H = O["Fig"]   # child of the pivot: follows
+FC = FC + DELTA; TARGET = TARGET + DELTA
+upd(); log("fig moved by", DELTA, "new centre", FIG.matrix_world.translation)
 K(290, hp=-4, hy=RHY * 0.6, bp=-2, np=-1, jaw=2)
 K(REACH[0], hp=RHP, hy=RHY, bp=RBP, np=RBP * 0.5, jaw=8)
 K(REACH[1], hp=RHP - 2, hy=RHY + 2, bp=RBP - 3, np=RBP * 0.5 - 1, jaw=10)     # pushes a little further: the fig swings off
@@ -721,6 +729,7 @@ FLM.default_value = 0.0; FLM.keyframe_insert("default_value", frame=1)
 # ================================================================== set visibility (only the set in use renders)
 def set_coll_vis(name, ranges):
     for o in bpy.data.collections[name].all_objects:
+        if o is None: continue
         if o.animation_data and o.animation_data.action and any("hide_render" in fc.data_path for fc in iter_fcurves(o.animation_data.action)):
             continue
         on_prev = None
