@@ -341,7 +341,7 @@ CHB.location = (mid.x - 0.35, by0 - 0.84, 0); CHB.rotation_euler = (0, 0, math.r
 SEAT_OLD = ray_hit([CHB], CHB.location + Vector((0, 0.06, 2.0)), (0, 0, -1))[0]
 AYAW = 180.0   # facing +Y (the bed)
 for f, fl, tw in ((S3, 14, 0), (1640, 14, 0), (1670, 8, 0), (1760, 6, 0), (END, 6, 0)):
-    A_.sit(f, SEAT_OLD, AYAW, flex=fl, side=0)
+    A_.sit(f, SEAT_OLD + Vector((0, 0, 0.03)), AYAW, flex=fl, side=0)
 breath_spine(A_, S3, 1650, base=14, per=170); breath_spine(A_, 1652, END, base=6, per=150, twist=0)
 for f, y, p in ((S3, -10, 12), (1610, -14, 14), (1650, 0, 10), (1675, 30, 10), (1700, 25, 0), (1800, 30, -2), (1840, 35, -4), (END, 35, -4)):
     A_.head(f, y, p)
@@ -514,9 +514,9 @@ def stop_hand(f, lift=1.0):
     palm = sh + Vector((-0.16, -0.36, 0.30 * lift))
     K.hand("R", f, palm, Vector((0, -1, 0.1)), Vector((0.05, -0.1, 1.0)).normalized(), pose="flat_palm", skin=0.0, pole=sh + Vector((-0.5, 0.1, -0.4)))
 for f in (172, 200, 285): stop_hand(f, 1.0 if f != 285 else 0.9)
-for f in (161, 298):
+for f, off in ((157, (-0.40, -0.02, -0.40)), (163, (-0.45, -0.10, -0.22)), (298, (-0.45, -0.10, -0.22)), (305, (-0.40, -0.02, -0.40))):
     bpy.context.scene.frame_set(f); sh_ = K.bh("upperarm01.R")
-    K.hand("R", f, sh_ + Vector((-0.32, -0.22, -0.18)), Vector((0, -0.3, -1)).normalized(), Vector((-0.4, -0.3, -0.6)).normalized(), pose="relaxed", skin=0.0, pole=sh_ + Vector((-0.5, 0.2, -0.3)))
+    K.hand("R", f, sh_ + Vector(off), Vector((0, -0.3, -1)).normalized(), Vector((-0.4, -0.3, -0.6)).normalized(), pose="relaxed", skin=0.0, pole=sh_ + Vector((-0.5, 0.2, -0.3)))
 for f in (310, 330, 735): K.hang("R", f, 0 if f < 330 else 30)
 for f in (172, 330, 390): K.hang("L", f, 0 if f < 330 else 30)
 CUPK = O["EX_KingCup"]
@@ -534,7 +534,7 @@ def chest_hand(f, s="R"):
     F = (K.bw("spine02").to_3x3() @ Vector((0, 0, 1))).normalized() if False else fwd_of(0)
     hit = ray_hit([o for o in (K.clothes, K.body) if o], c + Vector((-0.04, -0.7, 0.10)), Vector((0, 1, -0.05)))
     p = hit[0] if hit else c + Vector((0, -0.15, 0.1)); n = hit[1] if hit else Vector((0, -1, 0))
-    K.hand(s, f, p + n * 0.02, -n, Vector((0.6, 0, 0.8)).normalized(), pose="flat_palm", skin=0.02, pole=K.bh("upperarm01." + s) + Vector((-0.4, -0.1, -0.4)))
+    K.hand(s, f, p + n * (0.045 if f < 1500 else 0.025), -n, Vector((0.6, 0, 0.8)).normalized(), pose="flat_palm", skin=0.02, pole=K.bh("upperarm01." + s) + Vector((-0.4, -0.1, -0.4)))
 for f in (1486, 1500, 1522, 1545, S3 - 1): chest_hand(f)
 for f in (1490, 1522): K.hang("L", f, 0, out=0.07)
 for f in (1545, S3 - 1):
@@ -547,7 +547,7 @@ for f in (1, 300, 580, S3):
     bpy.context.scene.frame_set(f)
     for s, sx in (("L", 1), ("R", -1)):
         sh = M_.bh("upperarm01." + s)
-        M_.hand(s, f, Vector((sh.x + sx * 0.06, 5.05 + 0.08, ctop + 0.012)), Vector((0, 0, -1)), Vector((0, -1, 0)), pose="flat_palm", skin=0.0, pole=sh + Vector((sx * 0.45, 0.3, -0.3)))
+        M_.hand(s, f, Vector((sh.x + sx * 0.06, 4.98, ctop + 0.025)), Vector((0, 0, -1)), Vector((0, -1, 0)), pose="flat_palm", skin=0.0, pole=sh + Vector((sx * 0.45, 0.3, -0.3)))
 for f in (596, 640, 735):
     bpy.context.scene.frame_set(f)
     for s, sx in (("L", 1), ("R", -1)):
@@ -566,7 +566,7 @@ for i, n in enumerate(("Man1", "Woman2", "Man3", "Merchant")):
     if cu.animation_data: cu.animation_data_clear()
     bpy.context.scene.frame_set(S3)
     sh = C.bh("upperarm01.R"); F = fwd_of(yw); L = left_of(yw)
-    hold = sh + F * 0.30 - L * 0.02 - Vector((0, 0, 0.36))
+    hold = sh + F * (0.24 if n == "Merchant" else 0.30) - L * 0.02 - Vector((0, 0, 0.24 if n == "Merchant" else 0.36))
     cu.location = hold; cu.rotation_mode = 'XYZ'; cu.rotation_euler = (0, 0, math.radians(yw))
     for c_ in list(cu.constraints): cu.constraints.remove(c_)
     bpy.context.view_layer.update()
@@ -589,7 +589,7 @@ for i, n in enumerate(("Man1", "Woman2", "Man3", "Merchant")):
 for f in (S3, END):
     bpy.context.scene.frame_set(f)
     sh = M_.bh("upperarm01.L")
-    M_.hand("L", f, Vector((sh.x + 0.06, 5.13, ctop + 0.012)), Vector((0, 0, -1)), Vector((0, -1, 0)), pose="flat_palm", skin=0.0, pole=sh + Vector((0.45, 0.3, -0.3)))
+    M_.hand("L", f, Vector((sh.x + 0.06, 4.98, ctop + 0.025)), Vector((0, 0, -1)), Vector((0, -1, 0)), pose="flat_palm", skin=0.0, pole=sh + Vector((0.45, 0.3, -0.3)))
 # ---- ball: dancers hold one hand up (palms toward the partner, 30 cm apart, never touching); alarm after the shot
 for n, (xy, yw) in BALL.items():
     if n == "Man3": continue
