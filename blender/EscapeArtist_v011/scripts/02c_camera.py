@@ -122,8 +122,8 @@ SEGS = [
   ],
   [  # G: the decades in solitary -> out through the window to the protest at the fence -> back to the old man at the bars
     (2179, lambda: P(5.10, 2.88, 1.45), lambda: P(5.10, 3.7, 1.45), 30),
-    (2205, lambda: P(4.45, 2.60, 1.35), lambda: P(4.12, 1.9, 1.2).lerp(hd(PRIS, 2205), 0.5), 24),
-    (2265, lambda: P(4.42, 2.25, 1.30), lambda: P(4.12, 1.5, 1.15).lerp(hd(PRIS, 2265), 0.55), 24),
+    (2210, lambda: P(4.38, 0.40, 1.35), lambda: P(4.12, 1.9, 1.15).lerp(hd(PRIS, 2210), 0.45), 22),
+    (2265, lambda: P(4.45, 0.62, 1.30), lambda: P(4.12, 1.6, 1.10).lerp(hd(PRIS, 2265), 0.6), 24),
     (2330, lambda: P(4.70, 1.20, 1.05), lambda: hd(PRIS, 2330), 28),
     (2440, lambda: P(4.98, 1.35, 1.10), lambda: hd(PRIS, 2440), 34),
     (2500, lambda: P(5.05, 0.72, 1.45), lambda: hd(PRIS, 2500), 30),
