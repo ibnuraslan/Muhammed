@@ -636,21 +636,21 @@ fb = BVHTree.FromPolygons([v.co for v in full.data.vertices], [p.vertices[:] for
 def inside(p, margin):
     loc, nrm, idx, dist = fb.find_nearest(p)
     if loc is None or dist < margin: return False
-    for d_ in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)):
-        if fb.ray_cast(p, Vector(d_), 0.2)[0] is None: return False
-    return True
-hr = 0.0042; hh = 0.0045                    # cell radius, layer height (object space, before x5)
+    hit = lambda d_: fb.ray_cast(p, Vector(d_), 0.2)[0] is not None
+    # the scanned mandible is open underneath: inside = walled to the side and above, and front or back
+    return hit((1, 0, 0)) and hit((0, 0, 1)) and (hit((0, 1, 0)) or hit((0, -1, 0)))
+hr = 0.0021; hh = 0.0026                    # cell radius, layer height (object space, before x5)
 zmax = max(v.co.z for v in full.data.vertices)
 bm = bmesh.new()
 ncell = 0
 for k in range(0, int(zmax / hh) + 1):
     z0 = k * hh; z1 = z0 + hh
-    for i in range(-12, 13):
-        for j in range(-12, 13):
+    for i in range(-2, 14):
+        for j in range(-10, 16):
             cx_ = i * hr * 1.5; cy_ = j * hr * math.sqrt(3) + (hr * math.sqrt(3) / 2 if i % 2 else 0)
             if cx_ < 0.0005: continue                  # the cutaway half only
             c3 = Vector((cx_, cy_, (z0 + z1) / 2))
-            if not inside(c3, hr * 1.0): continue
+            if not inside(c3, hr * 0.55): continue
             ring0 = [bm.verts.new((cx_ + hr * math.cos(a * math.pi / 3), cy_ + hr * math.sin(a * math.pi / 3), z0)) for a in range(6)]
             ring1 = [bm.verts.new((v.co.x, v.co.y, z1)) for v in ring0]
             for a in range(6):
