@@ -2590,6 +2590,12 @@
     "Man arm.L inside own torso (2 pts)"
    ]
   ],
+  "1189": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
   "1193": [
    [
     "ARMBODY",
@@ -2605,7 +2611,7 @@
   "1201": [
    [
     "ARMBODY",
-    "Doctor arm.L inside own torso (2 pts)"
+    "Doctor arm.L inside own torso (3 pts)"
    ]
   ],
   "1205": [
@@ -2758,10 +2764,16 @@
     "Doctor arm.L inside own torso (2 pts)"
    ]
   ],
+  "1333": [
+   [
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
+   ]
+  ],
   "1337": [
    [
-    "PROPHEAD",
-    "Dermatoscope inside Doctor's head/face (20 pts)"
+    "ARMBODY",
+    "Doctor arm.L inside own torso (2 pts)"
    ]
   ],
   "1381": [
@@ -5552,7 +5564,6 @@
   ]
  },
  "counts": {
-  "ARMBODY": 1210,
-  "PROPHEAD": 1
+  "ARMBODY": 1213
  }
 }

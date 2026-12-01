@@ -9,7 +9,7 @@
 | Frame rate | 60 fps (fps_base 1.0) |
 | Frame range | **1–2120**, step 1 (35.3 s). Built to the client's VO (the v011 recording) from the start, so no retime. |
 | Camera | One camera, `CAM_Film`, keyed on every frame, in **one continuous move with no cuts and no camera markers**. DOF off. Clip start 2 mm (for the real-scale skin cross-section). |
-| Samples | 24 max, adaptive sampling on (min 8), noise threshold 0.05 |
+| Samples | 24 max, adaptive sampling on (min 8), noise threshold 0.05 (measured 71–90 s per full-res frame on a 4-core CPU) |
 | Denoising | On (OpenImageDenoise, albedo + normal) |
 | Light paths | Max 6, diffuse 2, glossy 2, transmission 4, transparent 12. Caustics off. Persistent data on. Simplify: subdivision 2, texture limit 2048. |
 | Motion blur | Off (animated look) |
@@ -45,3 +45,6 @@ DA KRAS FILMS is printed on the dasher-board ad panels in front of the team box 
 - **1000**: he reads the phone on the glass
 - **1345**: the clinic, his face
 - **1950**: her with the cheque
+
+## Measured render time
+Full-resolution test frames on a 4-core CPU (no GPU), from the delivered file: **f60 71 s, f1000 73 s, f1950 90 s**, all 120 s or less. Expect it to be much faster on the farm's GPUs.

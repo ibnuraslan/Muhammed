@@ -22,3 +22,13 @@ It is one continuous camera through five sets: the rink, a skin cross-section, t
 - **No hats** (the old "floating hat" fault). A real short hairstyle, with the fringe trimmed off her eyes.
 - **Every held prop is gripped.** Her phone sits in her palm or is pinched at its edge. The dermatoscope and the cheque are keyed in the world with the fist keyed on them.
 - **Mandatory checks on the final file:** clip_scan has 0 bad ranges. The other flags are listed in `review/CHECK3.md`.
+
+## Render check: PASS
+On the exact file `FanCancer_v012_60fps.blend` (90 MB, md5 c94d8931b39f13267a2aa80603738138), opened with `blender --factory-startup -b`:
+- No linked libraries, no unpacked images, and the VO sound is packed.
+- No drivers, no Python and no errors. The only console warnings are a Blender deprecation notice from the check script itself and the CUDA-not-found notice on this GPU-less machine.
+- Camera `CAM_Film`, 1080×1920 at 100 %, 60 fps, frames 1–2120, PNG to `//render/FanCancer_v012_####.png`, and the VO strip at frame 1.
+- Cycles, 24 max samples, adaptive (threshold 0.05), OIDN, AgX Punchy.
+- Three test frames rendered at full resolution on a 4-core CPU with no GPU: **f60 in 71 s, f1000 in 73 s, f1950 in 90 s** (all 120 s or less). None is black, empty or pink.
+
+Mandatory checks on this file: clip_scan has 0 bad ranges, and limb_check has no ARMBACK and no PROPHEAD. The remaining flags are explained in `review/CHECK3.md`.
