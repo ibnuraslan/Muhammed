@@ -89,7 +89,16 @@ for r_, b_, hcol, ctint in PROTS:
         if any(k in nl for k in ("afro", "bob", "short", "eyebrow")):
             for m in c.data.materials: tint(m, hcol)
         if "suit" in nl:
-            for m in c.data.materials: tint(m, ctint)
+            for m in c.data.materials:
+                for nd in m.node_tree.nodes:      # the tee with the MakeHuman print painted out (00_textures.py)
+                    if nd.type == 'TEX_IMAGE' and nd.image and "diffuse" in nd.image.name.lower():
+                        base = nd.image.name.replace("_diffuse", "").split(".")[0]
+                        pth = os.path.join(PKG, "assets/tex/prot_%s_diffuse.png" % base)
+                        if os.path.exists(pth):
+                            im_ = bpy.data.images.get("prot_%s_diffuse" % base) or bpy.data.images.load(pth)
+                            im_.name = "prot_%s_diffuse" % base; nd.image = im_
+                            print("TEE print removed", c.name, base)
+                tint(m, ctint)
         if "teeth" in nl:
             for m in c.data.materials: tint(m, (1.5, 1.45, 1.4))
         if c.name.endswith(".body"):
