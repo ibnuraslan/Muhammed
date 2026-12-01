@@ -1,0 +1,2103 @@
+{
+ "frames": {
+  "1": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "11": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "21": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "31": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "41": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "51": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "61": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "71": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "81": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "91": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "191": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "201": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "211": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "221": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "231": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "241": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "261": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "521": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "531": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "541": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "551": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "561": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "571": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "581": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "591": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "601": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "611": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "621": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "631": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "641": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "651": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "661": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "671": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "681": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "691": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "701": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "711": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "721": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "731": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ]
+  ],
+  "861": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "871": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "881": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "891": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "901": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "1121": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ]
+  ],
+  "1131": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ]
+  ],
+  "1171": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ]
+  ],
+  "1181": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ]
+  ],
+  "1191": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ]
+  ],
+  "1201": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ]
+  ],
+  "1211": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ]
+  ],
+  "1221": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ]
+  ],
+  "1231": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "1241": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "1251": [
+   [
+    "CLAW",
+    "Man.L curl 61"
+   ],
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "1261": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1271": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1281": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1291": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "CB_Screen"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1301": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1311": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1321": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1331": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1341": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1351": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1361": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1371": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1381": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1391": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Lashes moves 0.8 cm with no hand on it (nearest finger 900 cm)"
+   ]
+  ],
+  "1401": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1411": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1421": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1431": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1441": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1451": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Lashes moves 0.7 cm with no hand on it (nearest finger 900 cm)"
+   ]
+  ],
+  "1461": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1471": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1481": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1491": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1501": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1511": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1521": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1531": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1541": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1551": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1561": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1571": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1581": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1591": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Fat moves 0.6 cm with no hand on it (nearest finger 900 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Muscle moves 0.6 cm with no hand on it (nearest finger 900 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Skin moves 0.6 cm with no hand on it (nearest finger 900 cm)"
+   ]
+  ],
+  "1601": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1611": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1621": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1631": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1641": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1651": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1661": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1671": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1681": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1691": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1701": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1711": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1721": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1731": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Fat moves 0.5 cm with no hand on it (nearest finger 900 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Muscle moves 0.5 cm with no hand on it (nearest finger 900 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Skin moves 0.5 cm with no hand on it (nearest finger 900 cm)"
+   ]
+  ],
+  "1741": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Cutter"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Fat moves 0.6 cm with no hand on it (nearest finger 900 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Muscle moves 0.6 cm with no hand on it (nearest finger 900 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "MC_Skin moves 0.6 cm with no hand on it (nearest finger 900 cm)"
+   ]
+  ],
+  "1751": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1761": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1771": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1781": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1791": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1801": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1811": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1821": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1831": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1841": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1851": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1861": [
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1871": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1881": [
+   [
+    "INSIDE",
+    "camera inside geometry"
+   ]
+  ],
+  "2021": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ]
+  ],
+  "2031": [
+   [
+    "CLAW",
+    "Man.R curl 61"
+   ],
+   [
+    "FAN",
+    "Man.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "1300": [
+   [
+    "CAMJUMP",
+    "cut: 30.42 m, 150 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "1878": [
+   [
+    "CAMJUMP",
+    "cut: 30.42 m, 42 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "181": [
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "251": [
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "851": [
+   [
+    "FAN",
+    "Man.L fingers fanned 43 deg (index vs little)"
+   ]
+  ]
+ },
+ "counts": {
+  "CLAW": 77,
+  "EMPTY": 168,
+  "INSIDE": 22,
+  "FILL": 112,
+  "CAMJUMP": 2,
+  "PROPMOVE": 11,
+  "FAN": 68
+ }
+}

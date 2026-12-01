@@ -1,0 +1,11 @@
+seat: lowest body point under the thighs z 0.3895
+backrest offset -0.348 headrest y 0.377 z 1.099
+grip L {'finger2-3.L': 0.625, 'finger3-3.L': 0.75, 'finger4-3.L': 0.825, 'finger5-3.L': 0.95, 'finger1-3.L': 0.0122}
+grip R {'finger2-3.R': 0.625, 'finger3-3.R': 0.75, 'finger4-3.R': 0.825, 'finger5-3.R': 0.95, 'finger1-3.R': 0.0122}
+shoulder L (0.183, 0.211, 0.857) knee (0.13, -0.215, 0.427) eye (0.029, 0.114, 1.092)
+elbow angle deg L 109.2
+shoulder R (-0.183, 0.211, 0.857) knee (-0.13, -0.215, 0.427) eye (-0.029, 0.114, 1.092)
+elbow angle deg R 109.2
+road distance m 1082.9
+camera keyed 2040
+quat flips fixed 0
