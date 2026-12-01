@@ -325,11 +325,12 @@ def sd_pose(f):
     return Matrix.Translation(P0) @ R @ KM((0, 0, 0), X, (0.0, -1.0, 0.0))
 SD_REST = KM(Vector((WX + 0.20, BENCH_Y - 0.115, BENCH_TOP + 0.0215 + 0.008)), Vector((-1, 0.3, 0)), (0, 0, 1))
 key_basis(SCREW, 1, SD_REST); set_interp(SCREW, 'CONSTANT')
+SCREW.hide_render = True; SCREW.hide_viewport = True
 RIM = G1.location + Vector((-0.010, -0.058, 0.004))       # the front of the big gear's rim, toward him
 for f in list(range(536, 800, 8)) + [799]:
     nud = 0.012 * math.sin((f - 536) / 14.0) if 590 <= f <= 770 else 0.0
     lift = 0.0 if 580 <= f <= 775 else 0.035
-    surface_hand(BRc, "R", f, RIM + Vector((nud, -0.075, 0.035 + lift)), Vector((0.0, 1.0, -0.35)), pose="point",
+    surface_hand(BRc, "R", f, RIM + Vector((nud, -0.070, 0.020 + lift)), Vector((0.0, 1.0, -0.62)), pose="point",
                  pole=PBY + Vector((-0.35, 0.10, 0.55)), normal=Vector((0, 0, -1)), skin=0.02)
 # the hand that laid it down: lower it onto the board beside the tool at 800 (hidden by the camera move to the toolbox)
 surface_hand(BRc, "R", 806, Vector((WX + 0.22, BENCH_Y - 0.16, BENCH_TOP + 0.022)), Vector((0.3, 1, 0)), pose="relaxed", pole=PBY + Vector((-0.4, 0.1, 0.5)))
@@ -436,9 +437,9 @@ def aim_search(f, tgt):
     yaw = math.atan2(-d.x, d.y) + math.pi       # pivot local -Y faces the target
     pitch = math.atan2(d.z, d.to_2d().length)
     SEARCH.rotation_euler = (-pitch, 0, yaw); SEARCH.keyframe_insert("rotation_euler", frame=f)
-for f, tgt in ((1, (2.0, 14.0, 0.0)), (1243, (-4.0, 10.0, 3.0)), (1300, (-1.0, 12.0, 0.0)), (1380, (2.5, 14.0, 0.0)), (1430, (0.0, 11.5, 0.5)), (1450, (-0.2, 11.4, 1.0)), (1495, (0.6, 11.6, 1.2))):
+for f, tgt in ((1, (2.0, 14.0, 0.0)), (1243, (-4.0, 10.0, 3.0)), (1300, (-1.0, 12.0, 0.0)), (1380, (2.5, 14.0, 0.0)), (1430, (0.0, 11.5, 0.5)), (1450, (-0.2, 11.4, 1.0)), (1495, (0.6, 11.6, 1.2)), (2400, (0.6, 11.6, 1.2)), (2560, (-9.0, 16.0, 0.0)), (2815, (-12.0, 15.0, 0.0))):
     fs(f); tg = Vector(tgt)
-    if f >= 1450: tg = (Wh(PRIS, "spine03") if f < 1496 else tg)
+    if 1450 <= f < 1496: tg = Wh(PRIS, "spine03")
     aim_search(f, tg)
 log("S8 done")
 
