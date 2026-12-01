@@ -106,17 +106,18 @@ def spline_keys(actor, keys, fn, step=6):
     for f in list(range(keys[0][0], keys[-1][0] + 1, step)) + [keys[-1][0]]:
         fn(f)
 # body (root/feet/spine): deck lean over the camera -> straighten -> (off) -> lean on the rail looking down -> darkroom lean
-DECK_FLEX = pchip([(1, 13.0), (36, 14.0), (44, 13.0), (62, 5.0), (110, 4.0), (300, 4.0), (560, 16.0), (600, 24.0), (640, 23.0), (655, 14.0), (TELE - 1, 12.0)])
+DECK_FLEX = pchip([(1, 6.0), (16, 7.0), (30, 13.0), (44, 13.0), (62, 5.0), (110, 4.0), (300, 4.0), (560, 16.0), (600, 24.0), (640, 23.0), (655, 14.0), (TELE - 1, 12.0)])
+P_DECK1 = Vector((0.0, RAIL_Y + 0.50, DZ))
 for f in list(range(1, TELE, 6)) + [TELE - 1]:
-    STW.stand(f, P_DECK, 0.0, flex=DECK_FLEX(f) * 0.35, side=0.4 * math.sin(f / 70.0))
+    STW.stand(f, P_DECK1 if f < 330 else P_DECK, 0.0, flex=DECK_FLEX(f) * 0.35, side=0.4 * math.sin(f / 70.0))
     STW.spine(f, flex=DECK_FLEX(f) * 0.65 + 0.8 * math.sin(2 * math.pi * f / 210), twist=pchip([(1, 0), (60, 0), (90, 4), (TELE, 0)])(f))
 DARK_FLEX = pchip([(TELE, 18.0), (860, 19.0), (885, 9.0), (END, 8.0)])
 for f in list(range(TELE, END + 1, 6)) + [END]:
     STW.stand(f, P_DARK, 0.0, flex=DARK_FLEX(f) * 0.35, side=0.3 * math.sin(f / 60.0))
     STW.spine(f, flex=DARK_FLEX(f) * 0.65 + 0.8 * math.sin(2 * math.pi * f / 200))
 # head: down into the finder, up to the berg, (off), down over the rail at the debris, up toward the berg; darkroom down at the tray
-HEADK = [(1, 0, 24), (36, 0, 26), (46, 2, 18), (64, 6, -2), (100, 8, -3), (300, 0, 0), (560, 0, 14), (600, -4, 20), (628, 4, 16),
-         (645, 8, 2), (TELE - 1, 8, 0), (TELE, 0, 20), (865, 2, 22), (884, -4, 4), (905, -8, 2), (END, -6, 4)]
+HEADK = [(1, -4, 2), (16, -3, 4), (30, 0, 24), (42, 0, 26), (52, 2, 12), (64, 6, -2), (100, 8, -3), (300, 0, 0), (560, 0, 14), (600, -4, 20), (628, 4, 16),
+         (645, 8, 2), (TELE - 1, 8, 0), (TELE, 0, 12), (865, 2, 14), (884, -4, 2), (905, -8, 0), (END, -6, 2)]
 hy = pchip([(f, y) for f, y, p in HEADK if f < TELE]); hp = pchip([(f, p) for f, y, p in HEADK if f < TELE])
 hy2 = pchip([(f, y) for f, y, p in HEADK if f >= TELE]); hp2 = pchip([(f, p) for f, y, p in HEADK if f >= TELE])
 for f in list(range(1, END + 1, 4)) + [TELE - 1, END]:
@@ -126,7 +127,7 @@ for f, sm, br, jaw, sq in ((1, 0.0, 0.2, 0.0, 0.25), (40, 0.0, 0.1, 0.0, 0.35), 
                            (560, 0.0, -0.2, 0.0, 0.1), (610, -0.25, -0.5, 0.1, 0.2), (640, -0.1, 0.5, 0.15, 0.0), (TELE - 1, 0.0, 0.3, 0.05, 0.0),
                            (TELE, 0.0, 0.0, 0.0, 0.2), (850, 0.0, 0.2, 0.0, 0.25), (880, 0.45, 0.7, 0.15, 0.0), (END, 0.5, 0.4, 0.05, 0.0)):
     key_face(STW.rig, f, smile=sm, brow=br, jaw=jaw, squint=sq)
-blinks(STW.rig, [20, 70, 588, 636, 828, 870, 915])
+blinks(STW.rig, [12, 70, 588, 636, 852, 878, 896])
 saccades(STW.ct, 46, 120, every=30, amp=(1.0, 2.0), seed=3)
 saccades(STW.ct, 600, 660, every=24, amp=(1.0, 2.0), seed=4)
 saccades(STW.ct, 820, 960, every=28, amp=(1.0, 1.5), seed=5)
@@ -163,7 +164,7 @@ for f in (TELE, 860, 890, END):
 MOUNT = O["OF_Mount"]; MC = centre(MOUNT)
 P_A = Vector((MC.x - 0.10, DESK_Y[1] + 0.34, 0.0))
 P_B = Vector((DESK_X[1] + 0.36, MC.y + 0.30, 0.0))
-A_FLEX = pchip([(1, 20.0), (960, 21.0), (985, 16.0), (1011, 15.0), (END, 14.0)])
+A_FLEX = pchip([(1, 26.0), (960, 27.0), (985, 22.0), (1011, 21.0), (END, 20.0)])
 for f in list(range(1, END + 1, 6)) + [END]:
     EXA.stand(f, P_A, 0.0, flex=A_FLEX(f) * 0.35, side=0.3 * math.sin(f / 50.0))
     EXA.spine(f, flex=A_FLEX(f) * 0.65 + 0.8 * math.sin(2 * math.pi * f / 190))
@@ -180,8 +181,8 @@ for f, sm, br, jaw, sq in ((1, 0.1, 0.2, 0.0, 0.1), (985, 0.1, 0.5, 0.1, 0.0), (
 blinks(EXA.rig, [940, 996]); blinks(EXB.rig, [955, 1004])
 saccades(EXA.ct, 930, 1011, every=26, amp=(1.0, 1.5), seed=6); saccades(EXB.ct, 930, 1011, every=30, amp=(1.0, 1.5), seed=7)
 for f in (1, 960, 990, END):
-    hold(EXA, "L", f, (P_A.x + 0.27, DESK_Y[1] - 0.10, DESK_TOP), (0, 0, -1), (0, -1, 0))
-    hold(EXA, "R", f, (P_A.x - 0.27, DESK_Y[1] - 0.10, DESK_TOP), (0, 0, -1), (0, -1, 0))
+    hold(EXA, "L", f, (P_A.x + 0.30, DESK_Y[1] - 0.06, DESK_TOP), (0, 0, -1), (0.3, -1, 0))
+    hold(EXA, "R", f, (P_A.x - 0.30, DESK_Y[1] - 0.06, DESK_TOP), (0, 0, -1), (-0.3, -1, 0))
 # B: left hand on the desk corner; right hand points at the streak on the print (fingertip 25 cm above it, never touching)
 STREAK = MC + Vector((0.0, 0.03, 0.004))
 for f in (1, 960, END):
@@ -239,12 +240,12 @@ def berg_hit(o, d):
 fs(20); face = Wh(STW.rig, "head") + Vector((0, -0.02, 0.06))
 K1 = []
 for f, loc, tgt, lens in ((1, (0.30, RAIL_Y - 2.65, DZ + 1.50), (-0.26, RAIL_Y + 0.30, DZ + 1.18), 32.0),
-                          (60, (0.20, RAIL_Y - 2.40, DZ + 1.55), (-0.22, RAIL_Y + 0.30, DZ + 1.24), 32.0),
-                          (84, (0.35, RAIL_Y - 2.20, DZ + 1.55), (-0.10, RAIL_Y + 0.30, DZ + 1.30), 32.0)):
+                          (60, (0.22, RAIL_Y - 2.50, DZ + 1.52), (-0.25, RAIL_Y + 0.30, DZ + 1.20), 32.0),
+                          (84, (0.30, RAIL_Y - 2.35, DZ + 1.52), (-0.22, RAIL_Y + 0.30, DZ + 1.22), 32.0)):
     y, p = aim(loc, tgt); K1.append((f, Vector(loc), y, p, lens))
 # whip to the berg (yaw 90 -> -90 via 0: across the hull and the open sea), then the push to the spur
 tgt_b = Vector((0.0, -128.0, 9.0))
-K1.append((97, Vector((1.6, RAIL_Y - 3.4, DZ - 0.8)), 8.0, -4.0, 30.0))
+K1.append((99, Vector((1.6, RAIL_Y - 3.4, DZ - 0.8)), 8.0, -4.0, 30.0))
 loc = Vector((2.2, RAIL_Y - 4.5, DZ + 2.0)); y, p = aim(loc, tgt_b); K1.append((112, loc, -90.0 + (y + 90.0), p, 40.0))
 # the push ends at the spur front with the smear starting at frame centre
 hit = berg_hit((-6.0, -90.0, 1.8), (0, -1, 0))
@@ -252,11 +253,11 @@ s0 = hit[0] if hit[0] else Vector((-6.0, SPUR_Y - 1.0, 1.8))
 loc = Vector((s0.x - 1.0, s0.y + 16.0, 3.0)); y, p = aim(loc, s0 + Vector((1.5, 0, 0.2))); K1.append((250, loc, y, p, 32.0))
 # --- macro along the smear (3 m off the ice, eye at 1.9 m, lens 35)
 mac = []
-for f, x in ((278, -9.0), (330, -5.0), (390, -0.5), (440, 4.0), (472, 6.5)):
+for f, x in ((278, -11.0), (340, -4.0), (400, 3.0), (450, 8.0)):
     h_ = berg_hit((x, -95.0, 1.8), (0, -1, 0))
     sp = h_[0] if h_[0] else Vector((x, SPUR_Y, 1.8))
     n = h_[1].copy() if h_[0] else Vector((0, 1, 0)); n.z = 0; n.normalize()
-    loc = sp + n * 13.0 + Vector((-2.5, 0, -0.2)); loc.z = 1.7; y, p = aim(loc, sp + Vector((1.5, 0, 0.6)))
+    loc = sp + n * 20.0 + Vector((-3.0, 0, 0)); loc.z = 2.4; y, p = aim(loc, sp + Vector((2.0, 0, 2.4)))
     K1.append((f, loc, y, p, 32.0)); mac.append((f, sp))
 # --- fly back over the debris to him at the rail (he looks down at the debris)
 loc = Vector((10.0, SPUR_Y + 26.0, 6.0)); y, p = aim(loc, (0.0, 10.0, 4.0)); K1.append((500, loc, y, p, 30.0))
@@ -268,8 +269,8 @@ y, p = aim(D_LOC, D_TGT); K1.append((630, D_LOC, y, p, 34.0))
 loc = D_LOC + Vector((-0.2, 0.6, 0.1)); y, p = aim(loc, D_TGT + Vector((0, 0, 0.1))); K1.append((650, loc, y, p, 34.0))
 # --- whip to the night berg (yaw ~90 -> -90 via 0) while the day turns to night; fly round to the gap beside the spur
 # a short look up into the sky (f663-673, 0.17 s) while the day turns to night: the ship/liner/paint switches happen there
-K1.append((661, D_LOC + Vector((0.8, -1.0, 1.0)), 40.0, 52.0, 26.0))
-K1.append((669, Vector((6.0, -6.0, 9.0)), -40.0, 50.0, 26.0))
+K1.append((661, D_LOC + Vector((0.8, -1.0, 1.0)), 30.0, 40.0, 26.0))
+K1.append((669, Vector((6.0, -6.0, 9.0)), -30.0, 38.0, 26.0))
 loc = Vector((14.0, -18.0, 11.0)); y, p = aim(loc, (0, -125, 6)); K1.append((684, loc, y, p, 30.0))
 NIGHT_LOC = Vector((44.0, SPUR_Y - 8.5, 4.6))
 # the smear point on the spur's +X flank (seen from the gap), for the final push
@@ -284,7 +285,8 @@ loc = NIGHT_LOC + Vector((-3.0, 0.6, 0.3)); y, p = aim(loc, TIP + Vector((2, -1,
 # the last night look: grazing along the freshly painted cliff foot, the hull sliding past on the right
 _yl = SPUR_Y - 0.9
 _h = berg_hit((80.0, _yl, 1.5), (-1, 0, 0)); _hx = _h[0].x if _h[0] else 16.0
-CLOSE = Vector((_hx + 6.0, _yl - 0.3, 2.0)); C_TGT = Vector((_hx - 8.0, SPUR_Y - 0.2, 1.3))
+_h2 = berg_hit((80.0, SPUR_Y - 1.8, 1.6), (-1, 0, 0)); _hx2 = _h2[0].x if _h2[0] else _hx
+CLOSE = Vector((max(_hx, _hx2) + 4.5, SPUR_Y - 1.8, 1.7)); C_TGT = Vector((_hx - 7.0, SPUR_Y - 0.3, 1.4))
 loc = Vector((_hx + 9.0, SPUR_Y - 3.0, 2.2)); y, p = aim(loc, C_TGT); K1.append((800, loc, y, p, 30.0))
 y, p = aim(CLOSE, C_TGT); K1.append((SWAP1 - 1, CLOSE, y, p, 36.0))
 log("night close camera", tuple(round(c, 2) for c in CLOSE), "berg flank x", round(_hx, 2))
@@ -315,20 +317,22 @@ fs(SWAP1)
 K2 = []
 STK_T = pt + Vector(((U_S - 0.5) * 0.24, (V_S - 0.5) * 0.32, 0.0))
 loc = STK_T + Vector((0.0, -0.10, 0.34)); K2.append((SWAP1, loc, 90.0, -74.0, 30.0))
-loc = pt + Vector((0.0, -0.32, 0.60)); K2.append((836, loc, 90.0, -40.0, 26.0))
-fs(862); face = Wh(STW.rig, "head") + Vector((0, 0, 0.02))
-DR_CAM = Vector((X0 - 0.12, -1.02, 1.30))
-y, p = aim(DR_CAM, face); K2.append((862, DR_CAM, y, p, 22.0))
+loc = pt + Vector((0.0, -0.10, 0.62)); K2.append((834, loc, 90.0, -86.0, 24.0))
+loc = pt + Vector((0.0, -0.16, 0.60)); K2.append((838, loc, 90.0, -84.0, 24.0))
+fs(846); face = Wh(STW.rig, "head") + Vector((0, 0, 0.02))
+DR_CAM = Vector((X0 - 0.12, -1.02, 1.24))
+y, p = aim(DR_CAM, face); K2.append((846, DR_CAM, y, p, 22.0))
+K2.append((870, DR_CAM + Vector((0.04, 0.01, 0.02)), y, p + 1.0, 22.0))
 fs(895); face2 = Wh(STW.rig, "head") + Vector((0, 0, 0.05))
 y, p = aim(DR_CAM + Vector((0.1, 0.02, 0.04)), face2); K2.append((900, DR_CAM + Vector((0.1, 0.02, 0.04)), y, p, 22.0))
 # out through the door (y -0.65, z 1.45) into the office, turning to face the experts (+Y)
 K2.append((916, Vector((X0 + 0.85, -0.75, 1.45)), 0.0, -2.0, 22.0))
 K2.append((928, Vector((X0 + 1.65, -0.65, 1.45)), 0.0, -3.0, 22.0))
-K2.append((942, Vector((X0 + 2.9, -1.1, 1.50)), 45.0, -10.0, 24.0))
+K2.append((942, Vector((X0 + 2.9, -1.1, 1.50)), 45.0, -16.0, 22.0))
 fs(975); fa = Wh(EXA.rig, "head"); fb = Wh(EXB.rig, "head")
 mid = (fa + fb) / 2 * 0.5 + (MC + Vector((0, 0, 0.05))) * 0.5
 OF_CAM = Vector(((P_A.x + P_B.x) / 2 + 0.05, MC.y - 2.35, 1.60))
-mid = (fa + fb) / 2 * 0.55 + (MC + Vector((0, 0, 0.05))) * 0.45
+mid = Vector(((fa.x + fb.x) / 2, (fa.y + fb.y) / 2 * 0.5 + MC.y * 0.5, (fa.z + fb.z) / 2 * 0.6 + MC.z * 0.4))
 y, p = aim(OF_CAM, mid); K2.append((962, OF_CAM, y, p, 20.0))
 y, p = aim(OF_CAM + Vector((-0.08, 0.40, -0.06)), mid); K2.append((1006, OF_CAM + Vector((-0.08, 0.40, -0.06)), y, p, 20.0))
 # --- along the model's red band to the enlargement at its bow end
@@ -337,10 +341,10 @@ band_z = sc["MODEL_BAND_Z"]
 ms = MODEL.scale.x; mx0 = MODEL.location.x; my = MODEL.location.y
 side_y = my - LANE_Y * 0 - (sc["LANE_Y"] - SPUR_Y) * ms - 0.0     # starboard side of the model (half-beam scaled)
 side_y = my - (LANE_Y - SPUR_Y) * ms
-K2.append((1022, Vector((mx0 - 1.55, my + 0.45, 1.45)), -45.0, -14.0, 26.0))
-K2.append((1040, Vector((mx0 - 1.10, side_y - 0.30, band_z + 0.12)), 8.0, -3.0, 30.0))
-K2.append((1120, Vector((mx0 - 0.65, side_y - 0.22, band_z + 0.04)), 5.0, -1.0, 30.0))
-K2.append((1200, Vector((mx0 - 0.15, side_y - 0.20, band_z + 0.03)), 3.0, 0.0, 30.0))
+K2.append((1040, Vector((mx0 - 1.05, side_y - 0.22, band_z + 0.06)), 7.0, -2.0, 28.0))
+K2.append((1090, Vector((mx0 - 0.60, side_y - 0.16, band_z)), 5.0, 0.0, 28.0))
+K2.append((1150, Vector((mx0 - 0.05, side_y - 0.14, band_z)), 3.0, 0.0, 28.0))
+K2.append((1205, Vector((mx0 + 0.55, side_y - 0.13, band_z)), 1.5, 0.0, 28.0))
 # the enlargement: its centre height puts the streak at the band height (the streak's height in the photo, from the photo camera)
 from bpy_extras.object_utils import world_to_camera_view
 fs(40)
@@ -359,14 +363,14 @@ upd()
 bc = centre(BIG)
 d_fill = (EZ_H / 2) / math.tan(vfov / 2)
 SW2 = Vector((bc.x - d_fill, bc.y, bc.z))
-K2.append((1250, Vector((mx0 + 0.92, side_y - 0.12, band_z + 0.03)), 1.0, 0.0, 29.0))
+K2.append((1245, Vector((mx0 + 0.95, side_y - 0.10, band_z + 0.02)), 0.5, 0.0, 28.0))
 K2.append((SWAP2 - 1, SW2, 0.0, 0.0, PC.data.lens))
 K2 = unwrap(K2)
 # --- SWAP2: the photographer's view (same vertical field) -> push out and drift round the berg in the mist
 pl = PC.location.copy(); pdir = PC.matrix_world.to_3x3() @ Vector((0, 0, -1))
 py_, pp_ = math.degrees(math.atan2(pdir.y, pdir.x)), math.degrees(math.asin(pdir.z))
 K3 = [(SWAP2, pl, py_, pp_, PC.data.lens)]
-for f, loc, ln in ((1340, (-6.0, -24.0, 8.0), 30.0), (1400, (-42.0, -46.0, 10.0), 30.0), (END, (-80.0, -82.0, 11.0), 32.0)):
+for f, loc, ln in ((1335, (-10.0, -22.0, 8.0), 28.0), (1395, (-60.0, -50.0, 10.0), 26.0), (END, (-105.0, -100.0, 12.0), 24.0)):
     y, p = aim(loc, (0.0, -132.0, 10.0)); K3.append((f, Vector(loc), y, p, ln))
 K3 = unwrap(K3)
 if K3[0][2] - K3[1][2] > 180: pass
@@ -403,6 +407,20 @@ for f, v in ((1, 0.0), (654, 0.0), (676, 1.8), (SWAP1 - 1, 1.8), (SWAP1, 0.0), (
     MOON.data.energy = v; MOON.data.keyframe_insert("energy", frame=f)
 for f, v in ((1, 0.0), (654, 0.0), (676, 0.9), (SWAP1 - 1, 0.9), (SWAP1, 0.0), (END, 0.0)):
     sc.view_settings.exposure = v; sc.view_settings.keyframe_insert("exposure", frame=f)
+MOONM = bpy.data.materials.new("M_Moon"); MOONM.use_nodes = True; mn = MOONM.node_tree
+for n_ in list(mn.nodes):
+    if n_.type != 'OUTPUT_MATERIAL': mn.nodes.remove(n_)
+em_ = mn.nodes.new("ShaderNodeEmission"); em_.inputs["Color"].default_value = (1.0, 0.96, 0.85, 1); em_.inputs["Strength"].default_value = 6.0
+tr_ = mn.nodes.new("ShaderNodeBsdfTransparent"); mx_ = mn.nodes.new("ShaderNodeMixShader"); mx_.name = "MOONMIX"
+mn.links.new(tr_.outputs[0], mx_.inputs[1]); mn.links.new(em_.outputs[0], mx_.inputs[2]); mn.links.new(mx_.outputs[0], mn.nodes["Material Output"].inputs["Surface"])
+bpy.ops.mesh.primitive_uv_sphere_add(radius=18.0, location=(0, 0, 0)); MO = bpy.context.active_object; MO.name = "FX_Moon"
+MO.data.materials.append(MOONM); MO.visible_shadow = False
+for o_ in list(MO.users_collection): o_.objects.unlink(MO)
+bpy.data.collections["SEA"].objects.link(MO)
+md_ = Vector((math.cos(math.radians(-10)) * math.cos(math.radians(36)), math.sin(math.radians(-10)) * math.cos(math.radians(36)), math.sin(math.radians(36))))
+MO.location = Vector((6.0, -6.0, 9.0)) + md_ * 900.0
+for f, v in ((1, 0.0), (654, 0.0), (676, 1.0), (SWAP1 - 1, 1.0), (SWAP1, 0.0), (END, 0.0)): kv(mx_.inputs["Fac"], f, v)
+set_interp(MOONM.node_tree, 'LINEAR')
 set_interp(w.node_tree, 'LINEAR'); set_interp(SUN.data, 'LINEAR'); set_interp(MOON.data, 'LINEAR')
 for f, v in ((SWAP1 - 1, 0.0), (SWAP1, 1.0)): pass
 # the ship, the steward's deck and the debris: on until the night whip has turned away, off for the replay, on again for the
@@ -466,7 +484,7 @@ rest = {}
 for o, (x, y) in zip(deb, homes):
     k = o["kind"]; o.rotation_mode = 'XYZ'
     bb = [Vector(c) for c in o.bound_box]; zmin = min(v.z for v in bb); zmax = max(v.z for v in bb)
-    if k == "chair": rot = (math.radians(78), 0, rnd.uniform(0, 6.28)); dz = -0.25
+    if k == "chair": rot = (math.radians(172), 0, rnd.uniform(0, 6.28)); dz = 0.42
     elif k == "crate": rot = (0, 0, rnd.uniform(0, 6.28)); dz = -0.62 * (zmax - zmin)
     elif k == "buoy": rot = (math.radians(-90), 0, 0); dz = -0.04
     else: rot = (0, 0, rnd.uniform(0, 6.28)); dz = -0.025

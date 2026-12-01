@@ -72,7 +72,7 @@ def texmat(name, tid, scale=1.0, tint=(1, 1, 1), rough=0.55, bump=0.25, coat=0.0
 
 M_DECK = texmat("M_Deck", "wood_floor_deck", scale=0.35, tint=(1.05, 0.80, 0.55), rough=0.5)
 M_TEAK = texmat("M_Teak", "wood_table_worn", scale=1.5, tint=(0.95, 0.55, 0.30), rough=0.35, coat=0.3)
-M_BENCH = texmat("M_Bench", "old_wood_floor", scale=0.8, tint=(0.75, 0.45, 0.25), rough=0.45)
+M_BENCH = texmat("M_Bench", "old_wood_floor", scale=0.8, tint=(0.80, 0.38, 0.16), rough=0.4, sat=1.5)
 M_FLOORW = texmat("M_FloorWood", "old_wood_floor", scale=0.6, tint=(0.9, 0.5, 0.25), rough=0.4, coat=0.2)
 M_WHITE = mat("M_WhitePaint", (0.88, 0.86, 0.80), rough=0.35, coat=0.2)
 M_BLACK = mat("M_HullBlack", (0.012, 0.014, 0.02), rough=0.3, coat=0.4)
@@ -91,7 +91,7 @@ def sea_mat(name):
     nt.links.new(lw.outputs["Facing"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], p.inputs["Base Color"])
     return m
 M_SEA = sea_mat("M_Sea")
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -60, 0))
+bpy.ops.mesh.primitive_plane_add(size=1, location=(-200, -260, 0))   # the Ocean tile grows +X/+Y from its origin: this centres it on (0,-60)
 SEA = bpy.context.active_object; SEA.name = "SEA_Ocean"
 oc = SEA.modifiers.new("Ocean", 'OCEAN'); oc.geometry_mode = 'GENERATE'
 oc.resolution = 12; oc.spatial_size = 80; oc.repeat_x = 6; oc.repeat_y = 6
@@ -362,7 +362,7 @@ FUN = cyl("SHIP_Funnel", 2.6, 14.0, (-8, SY, DZ + 5.6 + 7.0), M_FUNNEL, verts=48
 FUN.scale = (1.0, 0.82, 1.0); FUN.rotation_euler = (0, math.radians(-8), 0); to_col(FUN, C_SHIP)
 FTOP = cyl("SHIP_FunnelTop", 2.63, 2.6, (-8 - 1.8, SY, DZ + 5.6 + 12.9), M_BLACK, verts=48)
 FTOP.scale = (1.0, 0.82, 1.0); FTOP.rotation_euler = (0, math.radians(-8), 0); to_col(FTOP, C_SHIP)
-for k, zz in enumerate((DZ + 9.0, DZ + 15.4)):
+for k, zz in enumerate(()):
     b_ = cyl("SHIP_FunnelBand%d" % k, 2.66, 0.18, (-8 - (zz - DZ - 5.6) * math.tan(math.radians(8)), SY, zz), M_BLACK, verts=48)
     b_.scale = (1.0, 0.82, 1.0); b_.rotation_euler = (0, math.radians(-8), 0); to_col(b_, C_SHIP)
 # masts with a yard, stays down to the deck edge
@@ -599,9 +599,11 @@ pst.effector_weights.gravity = 1.0
 EMI.show_instancer_for_render = False
 M_ICECHUNK = BERG.data.materials[0]
 for i in range(9):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1.0, location=(0, 0, -60))
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0, location=(0, 0, -60))
     o = bpy.context.active_object; o.name = "FX_Chunk%d" % i
-    sz = random.uniform(0.35, 0.9); o.scale = (sz * random.uniform(0.8, 1.4), sz, sz * random.uniform(0.7, 1.2))
+    tch = bpy.data.textures.get("chunk_facets") or bpy.data.textures.new("chunk_facets", 'VORONOI')
+    dch = o.modifiers.new("facets", 'DISPLACE'); dch.texture = tch; dch.strength = 0.35
+    sz = random.uniform(0.22, 0.55); o.scale = (sz * random.uniform(0.8, 1.4), sz, sz * random.uniform(0.7, 1.2))
     for v in o.data.vertices: v.co *= random.uniform(0.75, 1.15)
     o.data.materials.append(M_ICECHUNK); to_col(o, C_LINER)
 M_FOAM = mat("M_Foam", (0.95, 0.98, 1.0), rough=0.6, emit=((0.8, 0.9, 1.0), 0.4))
@@ -881,7 +883,7 @@ L(mxw.outputs[0], [n for n in nt.nodes if n.type == 'OUTPUT_WORLD'][0].inputs["S
 #       a moon for the night replay (from behind the night camera)
 def sun_dir_rot(d):
     return Vector(d).normalized().to_track_quat('-Z', 'Y').to_euler()
-SUN = light("SUN_Dawn", 'SUN', 4.2, (0, 0, 50), rot=sun_dir_rot((0.45, 0.80, -0.30)), size=1.5, color=(1.0, 0.72, 0.48), c=C_SEA)
+SUN = light("SUN_Dawn", 'SUN', 4.2, (0, 0, 50), rot=sun_dir_rot((-0.80, 0.22, -0.32)), size=1.5, color=(1.0, 0.72, 0.48), c=C_SEA)
 MOON = light("SUN_Moon", 'SUN', 0.0, (0, 0, 60), rot=sun_dir_rot((-0.70, 0.35, -0.55)), size=1.0, color=(0.55, 0.68, 1.0), c=C_SEA)
 # finale mist: a thin homogeneous volume slab over the sea (hidden until the finale, keyed in 02)
 bpy.ops.mesh.primitive_cylinder_add(radius=330, depth=14, location=(0, -120, 5), vertices=48)
