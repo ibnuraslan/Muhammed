@@ -146,7 +146,7 @@ M_WOOD = mat("M_PerchWood", (0.33, 0.16, 0.06), rough=0.55, coat=0.2)
 M_BEZEL = mat("M_Bezel", (0.015, 0.015, 0.02), rough=0.25, coat=0.6)
 M_GLOVE = mat("M_Glove", (0.18, 0.05, 0.55), rough=0.35, sss=0.0)                          # purple nitrile
 M_PLASTIC_O = mat("M_ScannerOrange", (0.95, 0.30, 0.02), rough=0.35, coat=0.3)
-M_PLASTIC_D = mat("M_ScannerDark", (0.03, 0.03, 0.035), rough=0.4)
+M_PLASTIC_D = mat("M_ScannerDark", (0.55, 0.57, 0.60), rough=0.4)          # light grey handle (reads against his navy shirt)
 M_LENS = mat("M_ScannerLens", (0.02, 0.02, 0.05), rough=0.05, coat=1.0)
 M_LASER = emit_mat("M_Laser", (1.0, 0.03, 0.02), 12.0, alpha=0.35)
 M_LASERLINE = emit_mat("M_LaserLine", (1.0, 0.05, 0.03), 25.0)
