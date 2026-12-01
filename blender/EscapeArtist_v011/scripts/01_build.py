@@ -564,39 +564,22 @@ POL_B = to_col(box("WS_PoliceBlue", (0.42, 0.18, 0.14), (WX + 0.05, 3.4, 1.30), 
 POL_R.visible_shadow = POL_B.visible_shadow = False
 to_col(box("WS_CarRoof", (1.5, 2.4, 0.08), (WX - 0.17, 4.3, 1.22), mat("M_CarBody", (0.9, 0.9, 0.95), rough=0.25, coat=0.6), bevel=0.04), C)
 to_col(box("WS_CarBody", (1.8, 4.4, 0.75), (WX - 0.17, 4.5, 0.82), mat("M_CarBody2", (0.02, 0.04, 0.20), rough=0.25, coat=0.6), bevel=0.12), C)
-# workbench (CC-BY) under the window
-wb_src = imp_raw(os.path.join(GLB, "workbench.glb"))
-for o in wb_src:
-    o.data.transform(o.matrix_world); o.matrix_world = Matrix.Identity(4)
-WB = join(wb_src, "WS_Workbench")
-mn, mx_ = vbb(WB)
-d_ = mx_ - mn
-WB.data.transform(Matrix.Translation(-Vector(((mn.x + mx_.x) / 2, (mn.y + mx_.y) / 2, mn.z))))
-if d_.y > d_.x: WB.data.transform(Matrix.Rotation(R_(90), 4, 'Z')); d_ = Vector((d_.y, d_.x, d_.z))
-sw = 1.9 / d_.x; WB.data.transform(Matrix.Scale(sw, 4))
-mn, mx_ = vbb(WB)
-WB.location = (WX, 1.20 - mx_.y - 0.01, 0.0); to_col(WB, C); soften(WB)
-print("WORKBENCH dims", tuple(round(v, 3) for v in (mx_ - mn)))
-bpy.context.view_layer.update()
-# bench-top height by ray cast down at the centre
-from mathutils.bvhtree import BVHTree
-def top_z(obj, x, y, z0=3.0):
-    dg = bpy.context.evaluated_depsgraph_get(); e = obj.evaluated_get(dg); me_ = e.to_mesh(); Mw = obj.matrix_world
-    b = BVHTree.FromPolygons([Mw @ v.co for v in me_.vertices], [p.vertices[:] for p in me_.polygons]); e.to_mesh_clear()
-    h = b.ray_cast(Vector((x, y, z0)), Vector((0, 0, -1)), 10.0)
-    return h[0].z if h[0] is not None else None
-BENCH_Y = WB.location.y + (mn.y + mx_.y) / 2
-BENCH_TOP = top_z(WB, WX, BENCH_Y) or 0.85
-print("BENCH top", BENCH_TOP, "y", BENCH_Y)
+# the workbench under the window (modelled): a thick wooden top on square legs, a lower shelf, a pegboard back
+BENCH_TOP, BENCH_Y = 0.765, 0.92
+M_BENCH = woodmat("M_Bench", (0.48, 0.24, 0.08), (0.34, 0.15, 0.05), scale=3.0)
+bp = [box("WB_Top", (1.90, 0.52, 0.05), (WX, BENCH_Y, BENCH_TOP - 0.025), M_BENCH, bevel=0.008)]
+for dx in (-0.90, 0.90):
+    for dy in (-0.22, 0.22):
+        bp.append(box("WB_Leg", (0.07, 0.07, BENCH_TOP - 0.05), (WX + dx, BENCH_Y + dy, (BENCH_TOP - 0.05) / 2), M_BENCH, bevel=0.005))
+bp.append(box("WB_Shelf", (1.82, 0.46, 0.03), (WX, BENCH_Y, 0.18), M_BENCH, bevel=0.004))
+bp.append(box("WB_Apron", (1.80, 0.025, 0.09), (WX, BENCH_Y - 0.24, BENCH_TOP - 0.095), M_BENCH, bevel=0.004))
+WB = join(bp, "WS_Workbench"); to_col(WB, C)
 sc["BENCH_TOP"] = BENCH_TOP; sc["BENCH_Y"] = BENCH_Y
-# the boy's stool
-sp = [cyl("WSStoolTop", 0.16, 0.04, (WX, BENCH_Y - 0.62, 0.56), M_WOOD, bevel=0.006)]
-for k_ in range(3):
-    t = k_ * 2 * math.pi / 3 + 0.3
-    sp.append(cyl("WSStoolLeg", 0.017, 0.54, (WX + 0.10 * math.cos(t), BENCH_Y - 0.62 + 0.10 * math.sin(t), 0.27), M_WOOD))
+from mathutils.bvhtree import BVHTree
+# the boy's stool (unused: he stands at the bench; hidden in stage B)
+sp = [cyl("WSStoolTop", 0.16, 0.04, (WX + 0.9, BENCH_Y - 0.9, 0.56), M_WOOD, bevel=0.006)]
 WS_STOOL = join(sp, "WS_Stool"); to_col(WS_STOOL, C)
-sc["WS_STOOL_TOP"] = 0.58
-# the clockwork: three brass gears meshing on a small wooden base, a clock face plate leaning on the wall
+# the clockwork: three brass gears meshing on a small wooden board, a clock face leaning on the wall
 M_BRASS = mat("M_Brass", (0.95, 0.62, 0.12), rough=0.25, metal=1.0)
 def gear(name, r, teeth, th=0.004, hole=0.004):
     bm = bmesh.new(); top = []; bot = []
@@ -610,43 +593,40 @@ def gear(name, r, teeth, th=0.004, hole=0.004):
         j = (i + 1) % N; bm.faces.new((bot[i], bot[j], top[j], top[i]))
     me_ = bpy.data.meshes.new(name); bm.to_mesh(me_); bm.free()
     o = bpy.data.objects.new(name, me_); C.objects.link(o); me_.materials.append(M_BRASS)
-    # spokes look: a hub
     hub = cyl(name + "_hub", r * 0.22, th * 2.2, (0, 0, th / 2), M_STEEL, verts=16); to_col(hub, C); hub.parent = o
     bv = o.modifiers.new("bev", 'BEVEL'); bv.width = 0.0006; bv.segments = 1
     return o
-BASE = to_col(box("WS_GearBoard", (0.34, 0.20, 0.02), (WX + 0.10, BENCH_Y - 0.06, BENCH_TOP + 0.01), M_WOOD, bevel=0.003), C)
+GBY = BENCH_Y - 0.10
+BASE = to_col(box("WS_GearBoard", (0.34, 0.20, 0.02), (WX + 0.10, GBY, BENCH_TOP + 0.01), M_WOOD, bevel=0.003), C)
 GZ = BENCH_TOP + 0.02
-G1 = gear("WS_Gear1", 0.060, 24); G1.location = (WX + 0.04, BENCH_Y - 0.06, GZ)
-G2 = gear("WS_Gear2", 0.036, 14); G2.location = (WX + 0.04 + 0.060 * 0.93 + 0.036 * 0.93, BENCH_Y - 0.06, GZ)
-G3 = gear("WS_Gear3", 0.024, 10); G3.location = (G2.location.x + 0.036 * 0.93 * 0.75, BENCH_Y - 0.06 + 0.036 * 0.93 * 0.66 + 0.024 * 0.6, GZ + 0.0045)
+G1 = gear("WS_Gear1", 0.060, 24); G1.location = (WX + 0.04, GBY, GZ)
+G2 = gear("WS_Gear2", 0.036, 14); G2.location = (WX + 0.04 + 0.060 * 0.93 + 0.036 * 0.93, GBY, GZ)
+G3 = gear("WS_Gear3", 0.024, 10); G3.location = (G2.location.x + 0.036 * 0.93 * 0.75, GBY + 0.036 * 0.93 * 0.66 + 0.024 * 0.6, GZ + 0.0045)
 for gname, x, y in (("WS_Pin1", G1.location.x, G1.location.y), ("WS_Pin2", G2.location.x, G2.location.y), ("WS_Pin3", G3.location.x, G3.location.y)):
     to_col(cyl(gname, 0.003, 0.03, (x, y, GZ + 0.012), M_STEEL, verts=12), C)
-FACE = to_col(cyl("WS_ClockFace", 0.11, 0.012, (WX + 0.40, BENCH_Y + 0.10, BENCH_TOP + 0.11), mat("M_ClockFace", (0.95, 0.92, 0.80), rough=0.4), rot=(R_(70), 0, 0), verts=48), C)
-RIM = to_col(cyl("WS_ClockRim", 0.118, 0.016, (WX + 0.40, BENCH_Y + 0.101, BENCH_TOP + 0.111), M_BRASS, rot=(R_(70), 0, 0), verts=48), C)
-for k_ in range(12):     # hour ticks (no numbers)
+FACE = to_col(cyl("WS_ClockFace", 0.11, 0.012, (WX + 0.62, BENCH_Y + 0.18, BENCH_TOP + 0.11), mat("M_ClockFace", (0.95, 0.92, 0.80), rough=0.4), rot=(R_(70), 0, 0), verts=48), C)
+RIM = to_col(cyl("WS_ClockRim", 0.118, 0.016, (WX + 0.62, BENCH_Y + 0.181, BENCH_TOP + 0.111), M_BRASS, rot=(R_(70), 0, 0), verts=48), C)
+for k_ in range(12):
     a_ = 2 * math.pi * k_ / 12
     t_ = box("WS_Tick", (0.004, 0.003, 0.018), (0, 0, 0), M_IRON, bevel=0); to_col(t_, C)
     t_.parent = FACE; t_.location = (0.09 * math.cos(a_), 0.09 * math.sin(a_), 0.007); t_.rotation_euler = (0, 0, a_ + math.pi / 2)
-# screwdriver (the boy's tool): handle + shaft; local +X = shaft toward the tip, origin = handle centre
 sdp = [cyl("SD_Handle", 0.008, 0.075, (0, 0, 0), mat("M_SDHandle", (0.85, 0.05, 0.03), rough=0.35, coat=0.4), rot=(0, R_(90), 0), verts=16, bevel=0.002),
        cyl("SD_Shaft", 0.0022, 0.075, (0.075, 0, 0), M_STEEL, rot=(0, R_(90), 0), verts=12)]
 SCREWDRIVER = join(sdp, "WS_Screwdriver"); to_col(SCREWDRIVER, C_PROP)
-# the father's toolbox (CC-BY model), painted red, the DA KRAS FILMS logo on its front, at the boy's left on the bench
-tb_src = imp_raw(os.path.join(GLB, "toolbox.glb"))
-for o in tb_src:
-    o.data.transform(o.matrix_world); o.matrix_world = Matrix.Identity(4)
-TB = join(tb_src, "WS_Toolbox")
-mn, mx_ = vbb(TB)
-d_ = mx_ - mn
-TB.data.transform(Matrix.Translation(-Vector(((mn.x + mx_.x) / 2, (mn.y + mx_.y) / 2, mn.z))))
-if d_.y > d_.x: TB.data.transform(Matrix.Rotation(R_(90), 4, 'Z')); d_ = Vector((d_.y, d_.x, d_.z))
-s_ = 0.46 / d_.x; TB.data.transform(Matrix.Scale(s_, 4))
-TB.data.materials.clear(); TB.data.materials.append(mat("M_Toolbox", (0.80, 0.02, 0.02), rough=0.35, metal=0.3, coat=0.6))
-TB.location = (WX - 0.44, BENCH_Y - 0.01, BENCH_TOP); TB.rotation_euler = (0, 0, R_(-30)); to_col(TB, C)
+# the father's toolbox (modelled): a red steel box with a lid, latches and a carry handle; the logo on its flat front
+M_TBOX = mat("M_Toolbox", (0.80, 0.02, 0.02), rough=0.35, metal=0.3, coat=0.6)
+TBL, TBW, TBH = 0.44, 0.22, 0.19
+tp = [box("TB_Body", (TBL, TBW, TBH), (0, 0, TBH / 2), M_TBOX, bevel=0.008),
+      box("TB_Lid", (TBL + 0.012, TBW + 0.012, 0.035), (0, 0, TBH + 0.0175), M_TBOX, bevel=0.008)]
+for dx in (-0.16, 0.16):
+    tp.append(box("TB_Latch", (0.035, 0.008, 0.03), (dx, -TBW / 2 - 0.004, TBH - 0.005), M_STEEL, bevel=0.002))
+    tp.append(box("TB_HandlePost", (0.02, 0.02, 0.045), (dx * 0.55, 0, TBH + 0.035 + 0.0225), M_IRON, bevel=0.003))
+tp.append(cyl("TB_Handle", 0.011, 0.20, (0, 0, TBH + 0.035 + 0.05), M_IRON, rot=(0, R_(90), 0), verts=16))
+TB = join(tp, "WS_Toolbox"); to_col(TB, C)
+TB_ROT = -25.0
+TB.location = (WX - 0.36, BENCH_Y - 0.06, BENCH_TOP); TB.rotation_euler = (0, 0, R_(TB_ROT))
 bpy.context.view_layer.update()
-tb_mn, tb_mx = vbb(TB, True)
-print("TOOLBOX bbox", tuple(round(v, 3) for v in tb_mn), tuple(round(v, 3) for v in tb_mx))
-# logo decal on the front face (-Y side): a plane slightly proud of the box front, along the box's rotated x axis
+sc["TB_LID_Z"] = BENCH_TOP + TBH + 0.035
 lg = bpy.data.images.load(LOGO_W); lg.name = "DaKrasFilms_logo_white"
 lm = bpy.data.materials.new("M_LogoDecal"); lm.use_nodes = True; nt = lm.node_tree
 pb_ = nt.nodes["Principled BSDF"]; ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = lg; ti.extension = 'CLIP'
@@ -655,24 +635,17 @@ pb_.inputs["Roughness"].default_value = 0.4
 try: lm.surface_render_method = 'DITHERED'
 except Exception: pass
 asp = lg.size[0] / max(1, lg.size[1])
-LW_ = 0.27; LH_ = LW_ / asp
+LW_ = 0.34; LH_ = LW_ / asp
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0), rotation=(R_(90), 0, 0))
 DEC = bpy.context.active_object; DEC.name = "WS_ToolboxLogo"; DEC.scale = (LW_, LH_, 1); bpy.ops.object.transform_apply(scale=True)
 DEC.data.materials.append(lm); to_col(DEC, C)
-# find the box front by a ray cast from the front toward the box centre
-cen = (tb_mn + tb_mx) / 2
-fwd = Matrix.Rotation(R_(-30), 3, 'Z') @ Vector((0, -1, 0))
-dg = bpy.context.evaluated_depsgraph_get(); e = TB.evaluated_get(dg); me_ = e.to_mesh()
-bvh = BVHTree.FromPolygons([TB.matrix_world @ v.co for v in me_.vertices], [p.vertices[:] for p in me_.polygons]); e.to_mesh_clear()
-zc = tb_mn.z + 0.42 * (tb_mx.z - tb_mn.z)
-hit = bvh.ray_cast(Vector((cen.x, cen.y, zc)) + fwd * 0.6, -fwd, 2.0)
-front = hit[0] if hit[0] is not None else Vector((cen.x, cen.y, zc)) + fwd * 0.12
-DEC.location = front + fwd * 0.0015; DEC.rotation_euler = (0, 0, R_(-30))
-sc["LOGO_PT"] = tuple(DEC.location)
-print("LOGO at", tuple(round(v, 3) for v in DEC.location), "size", LW_, round(LH_, 3))
+DEC.parent = TB; DEC.location = (0.0, -TBW / 2 - 0.0012, TBH * 0.47); DEC.rotation_euler = (0, 0, 0)
+bpy.context.view_layer.update()
+sc["LOGO_PT"] = tuple(DEC.matrix_world.translation)
+print("LOGO at", tuple(round(v, 3) for v in DEC.matrix_world.translation), "size", LW_, round(LH_, 3))
 # the bench lamp (articulated): base, two arms, shade, bulb (the flash source of the memory)
-lp = [cyl("LampBase", 0.07, 0.02, (WX + 0.62, BENCH_Y + 0.12, BENCH_TOP + 0.01), M_IRON, bevel=0.004)]
-a1 = Vector((WX + 0.62, BENCH_Y + 0.12, BENCH_TOP + 0.02)); a2 = a1 + Vector((-0.05, -0.02, 0.38)); a3 = a2 + Vector((-0.28, -0.10, 0.02))
+lp = [cyl("LampBase", 0.07, 0.02, (WX + 0.85, BENCH_Y + 0.12, BENCH_TOP + 0.01), M_IRON, bevel=0.004)]
+a1 = Vector((WX + 0.85, BENCH_Y + 0.12, BENCH_TOP + 0.02)); a2 = a1 + Vector((-0.05, -0.02, 0.38)); a3 = a2 + Vector((-0.28, -0.10, 0.02))
 for p0, p1 in ((a1, a2), (a2, a3)):
     d = p1 - p0; c_ = cyl("LampArm", 0.008, d.length, (p0 + p1) / 2, mat("M_LampArm", (0.02, 0.30, 0.55), rough=0.3, metal=0.5))
     c_.rotation_mode = 'QUATERNION'; c_.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized()); lp.append(c_)
