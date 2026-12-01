@@ -457,7 +457,7 @@ side = max(st, key=lambda p: p.y)                      # the +Y (vet's) side at 
 zmid = (max(p.z for p in st) + min(p.z for p in st)) / 2
 palm_pt = Vector((gpt.x, side.y, zmid))
 fd = Vector((AXW.x, 0.0, AXW.z)).normalized()
-place_hand(VET, "L", 1300, palm_pt, Vector((0, -1, 0)), fd, skin=0.011)
+place_hand(VET, "L", 1300, palm_pt, Vector((0, 1, 0)), fd, skin=0.011)    # (this rig: +Y puts the palm on the far side)
 apply_pose(VET, "L", "relaxed", 1300)
 rep = {"palm": tuple(round(x, 3) for x in palm_pt)}
 log("prosthetic grip", rep)
