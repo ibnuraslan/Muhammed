@@ -157,8 +157,10 @@ K(SW1 - 1, hy=-6, hp=-10, bp=-3, np=-4, jaw=0, hr=-4)
 K(SW1, hy=-6, hp=-10, bp=-3, np=-4, jaw=0, hr=-4)
 K(560, hy=-2, hp=-4, bp=-1, np=-2, hr=0); K(620, hy=4, hp=0, np=0, bp=0)
 K(700, hy=0, hp=-2); K(1380, hy=0, hp=-2, hr=0, bp=0, np=0)
-K(FIT0, hy=0, hp=-2, hr=0, bp=0, np=0, jaw=0)
-K(1630, hy=0, hp=-2, hr=0, bp=0, np=0, jaw=0)                  # held still through the fitting (no head motion)
+K(1360, jaw=0)
+K(FIT0, hy=0, hp=-2, hr=0, bp=0, np=0, jaw=11)
+K(1600, hy=0, hp=-2, hr=0, bp=0, np=0, jaw=11)
+K(1632, jaw=2)                  # held still through the fitting (no head motion)
 K(SW2 - 1, hy=0, hp=-2, hr=0)
 # ================================================================== PAYOFF in the jungle: reach, grab the fig, toss, swallow
 K(SW2, hy=0, hp=-2, hr=0, bp=0, np=0, jaw=0, wing=0, tail=0)
@@ -447,8 +449,8 @@ PROS.rotation_mode = 'QUATERNION'
 fs(1300); PROS.matrix_world = pros_M(0.16); upd()
 tip_w = FIT_W @ (Vector(UP_TIP) - FIT)
 gpt = (Matrix.Translation(AXW * 0.16) @ FIT_W).translation.lerp(Matrix.Translation(AXW * 0.16) @ tip_w, 0.80)
-appr = Vector((0.0, -0.45, -0.9)).normalized()
-rep = grip_object(VET, "L", 1300, PROS, gpt - appr * 0.010, appr, finger_dir=Vector((0.15, -0.5, -1.0)))
+appr = Vector((0.0, -0.15, -1.0)).normalized()
+rep = grip_object(VET, "L", 1300, PROS, gpt - appr * 0.010, appr, finger_dir=Vector((0.15, -1.0, 0.0)))
 log("prosthetic grip", rep)
 REL_P = PROS.matrix_world.inverted() @ ik_world("L")
 key_basis(PROS, 1, PROS.matrix_world.copy())
@@ -519,8 +521,8 @@ set_ik("R", END, Matrix.Translation(Vector((-0.03, 0.10, 0.10))) @ Mt)
 key_pole("R", 1300, Vector((CX - 0.60, 0.85, 0.85)))
 # (the right hand's table rest keys after 1300 are overridden by the tweezers drive)
 # ---- vet head/face: looks at the bird's stump/beak while working; blinks; a small smile when it's done
-for f, yaw, pitch in ((1, 8, 14), (SW1, 8, 16), (560, 4, 18), (620, 12, 12), (700, 6, 14), (1380, 6, 16),
-                      (1470, 4, 18), (1530, 6, 18), (1600, 0, 18), (1630, 4, 12), (END, 4, 10)):
+for f, yaw, pitch in ((1, 8, 24), (SW1, 8, 26), (560, 4, 28), (620, 12, 18), (700, 6, 22), (1380, 6, 26),
+                      (1470, 4, 30), (1530, 6, 30), (1600, 0, 30), (1630, 4, 20), (END, 4, 16)):
     key_head(f, yaw, pitch)
 blinks(VET, [SW1 + 20, 590, 655, 1300, 1395, 1455, 1560, 1626])
 for f, sm, br in ((1, 0.15, 0.1), (SW1, 0.2, 0.2), (600, 0.1, 0.4), (1380, 0.1, 0.2), (1500, 0.0, 0.3), (1628, 0.6, 0.4), (END, 0.5, 0.3)):
@@ -636,7 +638,7 @@ CAMJ = [   # jungle, world
     (105, (0.78, 0.66, 2.02), (0.05, 0.12, 1.95), 40), (FI, (0.64, 0.54, 1.99), (0.05, 0.11, 1.94), 40),
     (200, (0.70, 0.44, 1.93), (0.05, 0.06, 1.90), 40), (266, (0.92, 0.58, 1.96), (0.09, 0.11, 1.90), 38),
     (330, (0.84, 0.44, 1.93), (0.11, 0.12, 1.89), 38), (420, (0.76, 0.32, 1.96), (0.08, 0.08, 1.92), 40),
-    (466, (0.46, 0.20, 1.96), (0.05, 0.09, 1.95), 40), (SW1 - 1, (0.24, 0.13, 1.965), (0.05, 0.095, 1.95), 40)]
+    (466, (0.48, 0.06, 1.97), (0.05, 0.09, 1.95), 40), (SW1 - 1, (0.28, 0.02, 1.975), (0.05, 0.09, 1.95), 40)]
 def j2c(p):      # a jungle-world point -> the same place relative to the bird in the clinic
     return rigM(SW1) @ (rigM(1).inverted() @ Vector(p))
 CAMC = [   # clinic + explainer room, world
@@ -654,10 +656,10 @@ CAMC = [   # clinic + explainer room, world
     (1338, (CX + 1.10, 2.45, 1.38), (VC.x + 0.1, 5.6, 0.9), 30), (1366, (CX + 1.24, 1.20, 1.48), (CX + 1.24, 3.2, 1.48), 30),
     (1384, (CX + 0.75, -0.55, 1.52), (CX + 0.50, 1.2, 1.45), 30), (1405, (CX + 0.08, -1.05, 1.44), (CX - 0.04, 0.20, 1.36), 32),
     (1455, (CX + 0.06, -0.95, 1.42), (CX - 0.04, 0.20, 1.35), 32), (1492, (CX + 0.12, -0.42, 1.20), (CX + 0.04, 0.05, 1.17), 40),
-    (1545, (CX + 0.10, -0.36, 1.20), (CX + 0.04, 0.05, 1.17), 40), (1600, (CX + 0.07, -0.33, 1.21), (CX + 0.04, 0.04, 1.18), 40),
-    (1625, (CX + 0.06, -0.27, 1.21), (CX + 0.04, 0.03, 1.18), 40)]
+    (1545, (CX + 0.10, -0.36, 1.20), (CX + 0.04, 0.05, 1.17), 40), (1572, (CX + 0.10, -0.80, 1.40), (CX + 0.02, 0.20, 1.33), 34),
+    (1612, (CX + 0.08, -0.72, 1.38), (CX + 0.02, 0.18, 1.32), 34), (1630, (CX + 0.08, -0.40, 1.24), (CX + 0.04, 0.05, 1.19), 40)]
 # the flash macro: same bird-relative pose as the SW1 macro, mirrored to the fitted beak
-MAC_J = ((0.26, 0.15, 1.965), (0.05, 0.10, 1.95))
+MAC_J = ((0.28, 0.02, 1.975), (0.05, 0.09, 1.95))
 CAMC.append((SW2 - 1, j2c(MAC_J[0]), j2c(MAC_J[1]), 40))
 CAMJ2 = [(SW2, MAC_J[0], MAC_J[1], 40), (1666, (0.55, 0.40, 1.98), (0.08, 0.12, 1.92), 38), (1700, (0.80, 0.52, 1.98), (0.10, 0.14, 1.92), 36),
          (1760, (0.95, 0.70, 2.02), (0.06, 0.12, 1.98), 36), (1820, (0.72, 0.70, 1.95), (0.05, 0.06, 1.84), 36),

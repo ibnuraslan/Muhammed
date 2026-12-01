@@ -343,6 +343,13 @@ for i, (x, y, r) in enumerate(((-2.6, -1.2, 0.30), (-3.6, 2.4, 0.38), (-4.4, -0.
     trunk("J_Tree_%d" % i, (x, y, -0.1), (x + 0.1, y, 9.0), r, r * 0.6)
 for o in srcs:
     bpy.data.objects.remove(o, do_unlink=True)
+# nothing leafy within reach of the bird's head and beak (no beak-through-leaves frames)
+HEAD_J = Vector((0.10, 0.10, 1.92))
+for o in [o for o in C_J.objects if o.name.startswith(("J_Plant_", "J_HighPlant_"))]:
+    bpy.context.view_layer.update()
+    vs_ = [o.matrix_world @ v.co for v in o.data.vertices[:]][::7]
+    if min((p - HEAD_J).length for p in vs_) < 0.55:
+        print("PLANT removed near the bird", o.name); bpy.data.objects.remove(o, do_unlink=True)
 
 SUN = bpy.data.lights.new("J_Sun", 'SUN'); SUN.energy = 4.0; SUN.color = (1.0, 0.92, 0.78); SUN.angle = math.radians(3)
 so_ = bpy.data.objects.new("J_Sun", SUN); C_J.objects.link(so_); so_.rotation_euler = (math.radians(40), math.radians(-25), math.radians(120))
