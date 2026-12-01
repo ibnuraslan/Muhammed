@@ -742,29 +742,33 @@ def goat_bvh():
     b = BVHTree.FromPolygons([GBo.matrix_world @ v.co for v in me.vertices], [p.vertices[:] for p in me.polygons]); e.to_mesh_clear(); return b
 def withers_point(f, back=0.0):
     fs(f); b = goat_bvh()
-    t = GR.matrix_world @ GR.pose.bones["spine1"].head + (GR.matrix_world @ GR.pose.bones["spine2"].head - GR.matrix_world @ GR.pose.bones["spine1"].head) * (0.6 - back)
     sh = shoulder_w(RS, "L")
+    legs = [GR.matrix_world @ GR.pose.bones[n].head for n in ("upper.FL", "upper.FR")]
+    t = min(legs, key=lambda p: (p - sh).length)                 # the goat's shoulder on her side
+    gd = (GR.matrix_world @ GR.pose.bones["hips"].head - GR.matrix_world @ GR.pose.bones["chest"].head); gd.z = 0; gd.normalize()
+    t = t + V((0, 0, 0.02)) + gd * (0.04 + back)
     hz = V((sh.x - t.x, sh.y - t.y, 0)).normalized()
-    o = t + hz * 0.06 + V((0, 0, 0.6))          # onto the top of its back, on her side of the spine
-    h = b.ray_cast(o, V((0, 0, -1)), 2.0)
+    o = t + hz * 0.6                                             # side-on onto its shoulder: her arm stays low
+    h = b.ray_cast(o, -hz, 2.0)
     return (h[0], h[1]) if h[0] is not None else (t + V((0, 0, 0.12)), V((0, 0, 1)))
 for f in range(R_F1 + 1, END + 1, 2):
     u = ss((f - 1600) / 36.0)
     stroke = 0.10 * math.sin(2 * math.pi * max(0, f - 1650) / 70.0) * ss((f - 1650) / 20.0)
     pnt, nrm = withers_point(f, back=stroke)
+    gd_ = (GR.matrix_world @ GR.pose.bones["hips"].head - GR.matrix_world @ GR.pose.bones["chest"].head); gd_.z = 0; gd_.normalize()
     fs(f); f_, r_, u_ = chest_frame(RS)
     gdir = (GR.matrix_world @ GR.pose.bones["neck1"].head - GR.matrix_world @ GR.pose.bones["hips"].head).normalized()
-    d_on = (gdir - nrm * gdir.dot(nrm)).normalized()
-    W_on = pnt + nrm * 0.055 - d_on * 0.09
+    d_on = V((0, 0, -0.75)) - gd_ * 0.35; d_on = (d_on - nrm * d_on.dot(nrm)).normalized()   # fingers down its shoulder
+    W_on = pnt + nrm * 0.030 - d_on * 0.085
     W_, d, n, pole = hang_target(RS, "L", swing=0.10, out=0.10, drop=0.46, fwd_=0.06)
     pole_on = shoulder_w(RS, "L") - f_ * 0.55 - u_ * 0.35 + r_ * 0.10
     AR.hand("L", f, W_.lerp(W_on, u), d.lerp(d_on, u).normalized(), n.lerp(-nrm, u).normalized(), pole=pole.lerp(pole_on, u),
             pose="power_fist" if u < 0.5 else "flat_palm", amount=0.8)
     if u > 0.3:      # palm down, fingers continuing the forearm (inside the wrist limits)
         fs(f); fa = (RS.matrix_world.to_3x3() @ RS.pose.bones["lowerarm02.L"].matrix.to_3x3() @ V((0, 1, 0))).normalized()
-        nd = -nrm; dd = (fa - nd * fa.dot(nd)).normalized()
+        nd = -nrm; dd = d_on
         AR.hand("L", f, W_.lerp(W_on, u), d.lerp(dd, u).normalized(), n.lerp(nd, u).normalized(), pole=pole.lerp(pole_on, u),
-                pose="power_fist" if u < 0.5 else "relaxed", amount=0.6)
+                pose="power_fist" if u < 0.5 else "flat_palm", amount=0.9)
     # right hand on her right knee
     kn = Wh(RS, "lowerleg01.R"); hp_ = Wh(RS, "upperleg01.R")
     tdir = (kn - hp_); tdir.z = 0; tdir.normalize()
@@ -893,9 +897,9 @@ rel(330, 1.20, 1.30, 1.30, 0.58, 26, dz=-0.15)
 rel(400, 1.00, 1.90, 2.60, 0.55, 25, dz=-0.30)
 rel(470, 0.20, 1.70, 1.60, 0.40, 25, dz=-0.20)
 # D: down to the goat's eye line, beside and just behind its head; the owner walks off and comes back (faces it)
-rel(520, -0.85, 0.55, 0.78, 0.0, 30, dz=0.02, fit=False)
-rel(575, -0.70, 1.00, 0.70, 0.0, 32, dz=0.02, fit=False)
-rel(622, -0.60, 0.95, 0.74, 0.08, 30, dz=0.0, fit=False)
+rel(520, 0.30, 1.90, 0.90, 0.40, 24, dz=-0.05)
+rel(575, 0.15, 1.95, 0.85, 0.40, 24, dz=-0.05)
+rel(622, 0.05, 1.90, 0.88, 0.42, 24, dz=-0.05)
 rel(652, -0.10, 1.45, 0.85, 0.30, 26, dz=-0.05)
 # E: the charge, trailing beside the goat (its profile, his face toward us), swinging to a square side-on at impact
 rel(680, 0.30, 1.80, 0.95, 0.45, 24, dz=-0.05)
