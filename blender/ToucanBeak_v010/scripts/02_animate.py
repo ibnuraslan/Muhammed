@@ -449,8 +449,12 @@ PROS.rotation_mode = 'QUATERNION'
 fs(1300); PROS.matrix_world = pros_M(0.16); upd()
 tip_w = FIT_W @ (Vector(UP_TIP) - FIT)
 gpt = (Matrix.Translation(AXW * 0.16) @ FIT_W).translation.lerp(Matrix.Translation(AXW * 0.16) @ tip_w, 0.80)
-appr = Vector((0.0, -0.15, -1.0)).normalized()
-rep = grip_object(VET, "L", 1300, PROS, gpt - appr * 0.010, appr, finger_dir=Vector((0.15, -1.0, 0.0)))
+# a pinch from above on the sides of the distal half (thumb and index high on the sides: nothing reaches under it)
+pw = [PROS.matrix_world @ v.co for v in PROS.data.vertices]
+st = [p for p in pw if abs((p - gpt).dot(AXW)) < 0.004]
+top = max(st, key=lambda p: p.z) if st else gpt
+appr = Vector((0.0, 0.25, -1.0)).normalized()
+rep = grip_object(VET, "L", 1300, PROS, top - Vector((0, 0, 0.007)), appr, grip="pinch")
 log("prosthetic grip", rep)
 REL_P = PROS.matrix_world.inverted() @ ik_world("L")
 key_basis(PROS, 1, PROS.matrix_world.copy())
@@ -494,7 +498,7 @@ def pin_M(pin_tip):
     R = Vector((0, 0, -1)).rotation_difference(PIN_DIR).to_matrix().to_4x4()
     M = R.copy(); M.translation = Vector(pin_tip) - PIN_DIR * (PIN_LEN / 2); return M
 TWZ.rotation_mode = 'QUATERNION'; PIN.rotation_mode = 'QUATERNION'
-HOLD = PIN_SURF + Vector((-0.16, 0.20, -0.06))          # held low at his side, out of the work, until 1560
+HOLD = PIN_SURF + Vector((-0.25, 0.30, -0.12))          # held low at his side, out of the work, until 1560
 TWZ_TRAY = Matrix.Translation(Vector((CX - 0.36, 0.06, TT + 0.006))) @ Euler((0, 0, math.radians(80))).to_matrix().to_4x4()
 TWZ_PATH = [(1000, TWZ_TRAY), (1060, twz_M(HOLD)), (1560, twz_M(HOLD)), (1590, twz_M(PIN_SURF + Vector((0, 0.01, 0.05)))),
             (1600, twz_M(PIN_SURF + PIN_DIR * -0.003)), (1618, twz_M(PIN_SURF + PIN_DIR * 0.014))]
