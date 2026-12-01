@@ -310,10 +310,6 @@
    [
     "ARMBODY",
     "Man arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "Man arm.R inside own torso (2 pts)"
    ]
   ],
   "521": [
@@ -540,6 +536,10 @@
    [
     "ARMBODY",
     "Man arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Man arm.R inside own torso (2 pts)"
    ]
   ],
   "751": [
@@ -732,10 +732,6 @@
    [
     "ARMBODY",
     "Man arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "Man arm.R inside own torso (2 pts)"
    ]
   ],
   "1111": [
@@ -942,10 +938,6 @@
    [
     "ARMBODY",
     "Man arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "Man arm.R inside own torso (2 pts)"
    ]
   ],
   "1991": [
@@ -1000,6 +992,6 @@
   ]
  },
  "counts": {
-  "ARMBODY": 185
+  "ARMBODY": 183
  }
 }

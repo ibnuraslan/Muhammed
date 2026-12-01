@@ -507,7 +507,9 @@ EB.data.materials.append(msc)
 # a dark inner lining: rays through the iris opening at an angle see darkness, not the white inside of the sclera
 bpy.ops.mesh.primitive_uv_sphere_add(radius=REYE - 0.0006, segments=64, ring_count=32, location=MX); EI = new_in(C_MAC); EI.name = "MC_EyeInner"
 EI.data.materials.append(mat("M_EyeInner", (0.03, 0.012, 0.008), rough=0.6))
-bo = EI.modifiers.new("cut", 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.object = CUT; bo.solver = 'EXACT'
+bm = bmesh.new(); bm.from_mesh(EI.data)              # no front cap: it must never cover the iris
+bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -0.0085], context='VERTS'); bm.to_mesh(EI.data); bm.free()
+bpy.ops.object.shade_smooth()
 bpy.ops.mesh.primitive_circle_add(vertices=128, radius=0.0060, fill_type='TRIFAN', location=MX + Vector((0, -0.01045, 0)), rotation=(R(90), 0, 0))
 IR = new_in(C_MAC); IR.name = "MC_Iris"
 mi = bpy.data.materials.new("M_Iris"); mi.use_nodes = True; nt = mi.node_tree; p = nt.nodes["Principled BSDF"]

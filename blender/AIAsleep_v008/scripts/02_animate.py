@@ -111,6 +111,7 @@ for k in range(7):
 SECT = [(y0, z_ if z_ is not None else SECT[-1][1]) for y0, z_ in SECT]
 log("seat sections", [(round(a_, 2), round(b_, 3)) for a_, b_ in SECT])
 for k, (y0, z_) in enumerate(SECT):
+    z_ -= 0.02 if k < 2 else (0.01 if k == 3 else 0.0)       # the front edge sits a little lower: thighs move over it
     sbox("SEAT_Cushion%d" % k, (0.52, 0.104, 0.14), (0.0, y0 + 0.05, z_ - 0.07), M_SEAT, bevel=0.025)
 CUSH_TOP = SECT[-1][1]
 sbox("SEAT_Bolster", (0.07, 0.60, 0.08), (0.275, 0.26, CUSH_TOP - 0.01), M_SEAT_IN, bevel=0.03)
@@ -168,8 +169,8 @@ def grip(s, f):
         fs(f); sh = Wh(MR, "upperarm01." + s); key_pole(s, f, sh + Vector((sx * 0.45, -0.05, -0.35)))
         apply_pose(MR, s, "wheel_grip", f)
         c_ = rim_clear(s, f)
-        if c_ >= 0.0: break
-        skin += -c_ + 0.0015
+        if c_ >= 0.002: break
+        skin += -c_ + 0.0035
     return {"skin_mm": round(skin * 1000, 1), "clear_mm": round(c_ * 1000, 1)}
 for s in "LR":
     log("grip", s, grip(s, 1))
@@ -215,10 +216,10 @@ tf = [pchip([(k[0], k[i]) for k in TORSO]) for i in range(1, 5)]
 def breath(f): return 1.0 * math.sin(2 * math.pi * f / 230.0)
 for f in list(range(1, END + 1, 10)) + [END]:
     sit(f, recline=tf[0](f), dz=tf[1](f), dy=tf[2](f))
-    tw = 6.0 * math.sin(2 * math.pi * (f - 560) / 80.0) * smoothstep((f - 560) / 20.0) * (1 - smoothstep((f - 690) / 25.0)) if 540 < f < 730 else 0.0
+    tw = 10.0 * math.sin(2 * math.pi * (f - 560) / 80.0) * smoothstep((f - 560) / 20.0) * (1 - smoothstep((f - 690) / 25.0)) if 540 < f < 730 else 0.0
     key_spine(f, flex=tf[3](f) + breath(f), twist=tw)
 #   head: (frame, yaw +left/window, pitch +down, roll)
-HEAD = [(1, 0, 4, 0), (60, -3, 3, 0), (150, 2, 4, 0), (193, 2, 4, 0), (205, -24, 8, -4), (260, -28, 9, -5), (300, -20, 6, 0),
+HEAD = [(1, 0, 4, 0), (40, -3, 3, 0), (75, 12, 2, -3), (105, 9, 3, -2), (135, -8, 5, 3), (160, 2, 4, 0), (193, 2, 4, 0), (205, -24, 8, -4), (260, -28, 9, -5), (290, -16, 4, 6), (315, -26, 8, -6), (340, -10, 3, 8),
         (353, -8, 2, 10), (380, -26, 8, 12), (405, -4, 0, -8), (430, -24, 7, 10), (455, 6, 1, -10), (480, -10, 4, 6), (505, 2, 2, -4), (523, 0, 3, 0),
         (560, 0, 4, 0), (585, 14, 5, -3), (610, -14, 5, 3), (635, 12, 4, -2), (660, -10, 5, 2), (690, 4, 4, 0), (719, 0, 4, 0),
         (735, -22, 6, 0), (790, -20, 5, 3), (822, -6, 2, 0), (850, -12, 2, 0), (900, -4, 3, 0), (948, 0, 3, 0),
@@ -493,7 +494,8 @@ for o in CABO:
 for o in MACO:
     vis(o, 1, False); vis(o, SW1, True); vis(o, SW2, False)
 vis(O["MC_Caruncle"], 1540, False); vis(O["MC_Caruncle"], 1770, True)
-vis(O["MC_Socket"], 1572, False); vis(O["MC_Socket"], 1738, True)     # the socket would read as a pink ball in the section view
+vis(O["MC_Socket"], 1572, False); vis(O["MC_Socket"], 1738, True)
+vis(O["MC_EyeInner"], 1572, False); vis(O["MC_EyeInner"], 1738, True)   # hidden while the eyeball is cut open     # the socket would read as a pink ball in the section view
 O["MC_Cutter"].hide_render = True
 
 # ================================================================== VO, output

@@ -1,155 +1,9 @@
 {
  "frames": {
-  "1": [
+  "181": [
    [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "11": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "21": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "31": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "41": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "51": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "61": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "71": [
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "81": [
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "91": [
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
    ]
   ],
   "191": [
@@ -212,396 +66,16 @@
     "no character in view"
    ]
   ],
-  "261": [
+  "251": [
    [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "521": [
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "531": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "541": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "551": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "561": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "571": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "581": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "591": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "601": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "611": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "621": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "631": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "641": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "651": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "661": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "671": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "681": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "691": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "701": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "711": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "721": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "731": [
-   [
-    "CLAW",
-    "Man.R curl 61"
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
    ]
   ],
   "861": [
    [
     "EMPTY",
-    "no character in view"
+    "wall/prop fills the frame, character only 1%"
    ]
   ],
   "871": [
@@ -628,114 +102,6 @@
    [
     "EMPTY",
     "wall/prop fills the frame, character only 6%"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "901": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "1121": [
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ]
-  ],
-  "1131": [
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ]
-  ],
-  "1171": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ]
-  ],
-  "1181": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ]
-  ],
-  "1191": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ]
-  ],
-  "1201": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ]
-  ],
-  "1211": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ]
-  ],
-  "1221": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ]
-  ],
-  "1231": [
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "1241": [
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "1251": [
-   [
-    "CLAW",
-    "Man.L curl 61"
-   ],
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
    ]
   ],
   "1261": [
@@ -774,10 +140,6 @@
     "camera inside geometry"
    ],
    [
-    "FILL",
-    "CB_Screen"
-   ],
-   [
     "EMPTY",
     "wall/prop fills the frame, character only 0%"
    ],
@@ -790,6 +152,10 @@
    [
     "INSIDE",
     "camera inside geometry"
+   ],
+   [
+    "FILL",
+    "MC_Skin"
    ],
    [
     "FILL",
@@ -807,6 +173,10 @@
   "1311": [
    [
     "FILL",
+    "MC_Skin"
+   ],
+   [
+    "FILL",
     "surface <12 cm"
    ],
    [
@@ -819,6 +189,10 @@
    ]
   ],
   "1321": [
+   [
+    "FILL",
+    "MC_Skin"
+   ],
    [
     "FILL",
     "surface <12 cm"
@@ -963,7 +337,7 @@
    ],
    [
     "PROPMOVE",
-    "MC_Lashes moves 0.8 cm with no hand on it (nearest finger 900 cm)"
+    "MC_Lashes moves 0.7 cm with no hand on it (nearest finger 900 cm)"
    ]
   ],
   "1401": [
@@ -1095,7 +469,7 @@
    ],
    [
     "PROPMOVE",
-    "MC_Lashes moves 0.7 cm with no hand on it (nearest finger 900 cm)"
+    "MC_Lashes moves 0.6 cm with no hand on it (nearest finger 900 cm)"
    ]
   ],
   "1461": [
@@ -1221,6 +595,10 @@
    ],
    [
     "EMPTY",
+    "only MC_Skin in view"
+   ],
+   [
+    "EMPTY",
     "no character in view"
    ]
   ],
@@ -1236,10 +614,6 @@
    [
     "EMPTY",
     "wall/prop fills the frame, character only 0%"
-   ],
-   [
-    "EMPTY",
-    "only MC_Skin in view"
    ],
    [
     "EMPTY",
@@ -1261,10 +635,6 @@
    ],
    [
     "EMPTY",
-    "only MC_Skin in view"
-   ],
-   [
-    "EMPTY",
     "no character in view"
    ]
   ],
@@ -1283,17 +653,13 @@
    ],
    [
     "EMPTY",
-    "only MC_Skin in view"
-   ],
-   [
-    "EMPTY",
     "no character in view"
    ]
   ],
   "1561": [
    [
     "FILL",
-    "MC_Skin"
+    "MC_Cutter"
    ],
    [
     "FILL",
@@ -1305,7 +671,7 @@
    ],
    [
     "EMPTY",
-    "only MC_Skin in view"
+    "only MC_Cutter in view"
    ],
    [
     "EMPTY",
@@ -1313,10 +679,6 @@
    ]
   ],
   "1571": [
-   [
-    "INSIDE",
-    "camera inside geometry"
-   ],
    [
     "FILL",
     "MC_Cutter"
@@ -1388,18 +750,6 @@
    [
     "EMPTY",
     "no character in view"
-   ],
-   [
-    "PROPMOVE",
-    "MC_Fat moves 0.6 cm with no hand on it (nearest finger 900 cm)"
-   ],
-   [
-    "PROPMOVE",
-    "MC_Muscle moves 0.6 cm with no hand on it (nearest finger 900 cm)"
-   ],
-   [
-    "PROPMOVE",
-    "MC_Skin moves 0.6 cm with no hand on it (nearest finger 900 cm)"
    ]
   ],
   "1601": [
@@ -1418,6 +768,10 @@
    [
     "EMPTY",
     "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only MC_Cutter in view"
    ],
    [
     "EMPTY",
@@ -1699,10 +1053,6 @@
    ],
    [
     "EMPTY",
-    "only MC_Cutter in view"
-   ],
-   [
-    "EMPTY",
     "no character in view"
    ]
   ],
@@ -1756,25 +1106,9 @@
    [
     "EMPTY",
     "no character in view"
-   ],
-   [
-    "PROPMOVE",
-    "MC_Fat moves 0.5 cm with no hand on it (nearest finger 900 cm)"
-   ],
-   [
-    "PROPMOVE",
-    "MC_Muscle moves 0.5 cm with no hand on it (nearest finger 900 cm)"
-   ],
-   [
-    "PROPMOVE",
-    "MC_Skin moves 0.5 cm with no hand on it (nearest finger 900 cm)"
    ]
   ],
   "1741": [
-   [
-    "INSIDE",
-    "camera inside geometry"
-   ],
    [
     "FILL",
     "MC_Cutter"
@@ -1794,18 +1128,6 @@
    [
     "EMPTY",
     "no character in view"
-   ],
-   [
-    "PROPMOVE",
-    "MC_Fat moves 0.6 cm with no hand on it (nearest finger 900 cm)"
-   ],
-   [
-    "PROPMOVE",
-    "MC_Muscle moves 0.6 cm with no hand on it (nearest finger 900 cm)"
-   ],
-   [
-    "PROPMOVE",
-    "MC_Skin moves 0.6 cm with no hand on it (nearest finger 900 cm)"
    ]
   ],
   "1751": [
@@ -2044,22 +1366,6 @@
     "camera inside geometry"
    ]
   ],
-  "2021": [
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ]
-  ],
-  "2031": [
-   [
-    "CLAW",
-    "Man.R curl 61"
-   ],
-   [
-    "FAN",
-    "Man.R fingers fanned 43 deg (index vs little)"
-   ]
-  ],
   "1300": [
    [
     "CAMJUMP",
@@ -2069,35 +1375,15 @@
   "1878": [
    [
     "CAMJUMP",
-    "cut: 30.42 m, 42 deg in one frame (neighbours 0.00 m, 0 deg)"
-   ]
-  ],
-  "181": [
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "251": [
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
-   ]
-  ],
-  "851": [
-   [
-    "FAN",
-    "Man.L fingers fanned 43 deg (index vs little)"
+    "cut: 30.42 m, 44 deg in one frame (neighbours 0.00 m, 0 deg)"
    ]
   ]
  },
  "counts": {
-  "CLAW": 77,
   "EMPTY": 168,
-  "INSIDE": 22,
-  "FILL": 112,
+  "INSIDE": 20,
+  "FILL": 114,
   "CAMJUMP": 2,
-  "PROPMOVE": 11,
-  "FAN": 68
+  "PROPMOVE": 2
  }
 }
