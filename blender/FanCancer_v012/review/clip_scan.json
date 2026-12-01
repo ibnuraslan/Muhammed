@@ -1,0 +1,148 @@
+{
+ "frames": {
+  "709": {
+   "Woman": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "721": {
+   "Woman": {
+    "self": 7,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "727": {
+   "Woman": {
+    "self": 4,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "733": {
+   "Woman": {
+    "self": 5,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "739": {
+   "Woman": {
+    "self": 3,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "751": {
+   "Woman": {
+    "self": 2,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "757": {
+   "Woman": {
+    "self": 2,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "769": {
+   "Woman": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "775": {
+   "Woman": {
+    "self": 6,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "781": {
+   "Woman": {
+    "self": 14,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "787": {
+   "Woman": {
+    "self": 13,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "793": {
+   "Woman": {
+    "self": 3,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "811": {
+   "Woman": {
+    "self": 6,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "817": {
+   "Woman": {
+    "self": 22,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "823": {
+   "Woman": {
+    "self": 23,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "829": {
+   "Woman": {
+    "self": 10,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "835": {
+   "Woman": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1195": {
+   "Doctor": {
+    "self": 0,
+    "clothes": 0,
+    "other": 2
+   }
+  },
+  "1345": {
+   "Doctor": {
+    "self": 1,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1801": {
+   "Woman": {
+    "self": 14,
+    "clothes": 0,
+    "other": 0
+   }
+  }
+ },
+ "step": 6,
+ "depth_cm": 2.0,
+ "bad_ranges": [],
+ "fps": 60
+}

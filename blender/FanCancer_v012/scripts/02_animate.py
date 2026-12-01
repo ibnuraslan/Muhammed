@@ -226,7 +226,12 @@ def glide(ch, f0, f1, x0, x1, y, yaw, push_per=36):
 for ch, f0, f1, x0, x1, y, yw in ((PB_, 1, 100, -4.4, 3.6, -2.45, 90.0),):
     glide(ch, f0, f1, x0, x1, y, yw)
     for s in "LR":
-        for f in range(f0, f1 + 1, 12): ch.hang(s, f, fwd=0.10, out=0.06, swing=0.10 * math.sin(f / 12.0 + (0 if s == "L" else math.pi)))
+        for f in range(f0, f1 + 1, 12):
+            sx = 1 if s == "L" else -1; Rm = ch.R(ch.pose_at(f)[1]); sh = ch.shoulder(s, f)
+            sw = 0.06 * math.sin(f / 12.0 + (0 if s == "L" else math.pi))
+            ch.hand(s, f, sh + Rm @ V(sx * 0.24, -0.30 - sw, -0.36), (Rm @ V(sx * 0.2, -0.6, -1)).normalized(), Rm @ V(-sx, 0, 0),
+                    pole=sh + Rm @ V(sx * 0.45, 0.25, -0.2))
+            apply_pose(ch.o, s, "relaxed", f)
     ch.state[f1 + 2] = (V(9.0, -26.0, 0.0), yw)
     ch.h.key_root(f1 + 2, V(9.0, -26.0, ch.h.root_head.z - 0.13), yaw=yw, flex=24.0)
 PR_.state[1] = (V(9.0, -26.0, 0.0), -90.0); PR_.h.key_root(1, V(9.0, -26.0, PR_.h.root_head.z), yaw=-90.0)
@@ -254,7 +259,7 @@ def idle_arms(ch, frames, s_list="LR", **kw):
         for s in s_list: ch.hang(s, f, **kw)
 for nm in ("SpecA", "SpecB", "SpecC"):
     idle_arms(C[nm], list(range(1, SW5, 180)) + [SW5 - 1])
-idle_arms(MA, (1, 200, 290, 497, 700, 938, 990, 1028, 1112, 1140), out=0.05)
+idle_arms(MA, (1, 200, 290, 497, 700, 938, 948, 956, 964, 972, 980, 990, 1028, 1036, 1044, 1052, 1112, 1140), out=0.06)
 for f in range(WALK0, WALK1 + 1, 6):           # arm swing while walking
     ph = math.sin(2 * math.pi * (f - WALK0) / 40.0)
     MA.hang("L", f, swing=0.10 * ph, out=0.05); MA.hang("R", f, swing=-0.10 * ph, out=0.05)
@@ -293,10 +298,10 @@ def look_phone(c, toward, up_hint):
 def eyes(ch, f): fs(f); return (Wh(ch.o, "eye.L") + Wh(ch.o, "eye.R")) / 2
 FW_ = V(0, -1, 0)
 def w_phone_low(f):          # resting at her waist, screen up toward her
-    p0 = V(0.04, W_RINK.y - 0.20, 0.55 + 0.98)
+    p0 = V(0.06, W_RINK.y - 0.33, 0.55 + 1.02)
     return look_phone(p0, p0 + V(0, 0.35, 1.0), V(-0.4, -1.0, 0.2))
 def w_phone_chest(f, dx=0.0):
-    p0 = V(0.03 + dx, W_RINK.y - 0.26, 0.55 + 1.18)
+    p0 = V(0.05 + dx, W_RINK.y - 0.36, 0.55 + 1.18)
     return look_phone(p0, eyes(WO, f), V(-0.25, -1.0, 0.35))
 def w_phone_glass(f, z=1.80):
     c = V(0.02, GLASS_IN + 0.0045 + 0.010, z)
@@ -305,7 +310,7 @@ PHONE_W_KEYS = [(1, w_phone_low), (100, w_phone_low), (290, w_phone_low), (497, 
                 (700, w_phone_chest), (842, w_phone_chest), (1095, w_phone_chest), (1140, w_phone_chest)]
 def w_pole(f):
     pos, yaw = WO.pose_at(f)
-    return pos + (V(0.55, 0.05, 1.45) if 860 <= f <= 1065 else V(0.40, 0.25, 1.15))
+    return pos + (V(0.55, 0.05, 1.45) if 860 <= f <= 1065 else V(0.60, 0.05, 1.05))
 for f, fn in PHONE_W_KEYS:
     phone_in_hand(WO, "L", f, fn(f), pole=w_pole(f))
 fs(1); PH_W.matrix_world = w_phone_low(1)
@@ -377,9 +382,10 @@ def hand_to_mouth(f, gap=0.014):
     left = V(0, 0, 1).cross(fwd).normalized() * -1
     place_hand(WO.o, "R", f, palm, -fwd, (left * 0.6 + V(0, 0, 0.8)).normalized())
     apply_pose(WO.o, "R", "relaxed", f)
+WO.hand("R", 1764, *(lambda pos_: (pos_ + V(-0.10, -0.42, 1.25), V(0.2, -0.3, 1).normalized(), V(0.3, 1, 0).normalized()))(WO.pose_at(1764)[0]))
 for f in (1772, 1798):
     hand_to_mouth(f)
-WO.hang("R", 1818, out=0.045, fwd=0.06); WO.hang("R", SW5 - 1, out=0.045)
+WO.hang("R", 1808, out=0.09, fwd=0.16); WO.hang("R", 1818, out=0.06, fwd=0.08); WO.hang("R", SW5 - 1, out=0.045)
 
 # ---- the cheque at the presentation: held by both hands at its side edges (pinch), small happy bounce
 CHQ = O["Cheque"]
@@ -423,8 +429,9 @@ for i, f in enumerate(range(1572, 1645, 10)):
     tgt = Mp.translation + Z * (0.0045 + (0.004 if i % 2 == 0 else 0.015)) + Xp * (0.012 * math.sin(i)) + Yp * (-0.02 + 0.01 * i / 7)
     d = (-Z * 0.8 + Yp * 0.6 + Xp * 0.2).normalized(); n = (-Z * 0.6 - Yp * 0.8).normalized()
     tap(MA, "R", f, tgt, d, n, pole=CX + V(-0.45, 0.1, 1.05))
-for f in (1662, 1690, SW4 - 1):
-    p_ = CX + V(-0.17, -0.20, SEAT_Z + 0.17)
+place_hand(MA.o, "R", 1652, CX + V(-0.15, -0.45, SEAT_Z + 0.40), V(0, 0, -1), V(0.1, -1, 0).normalized(), skin=0.03)
+for f in (1668, 1690, SW4 - 1):
+    p_ = CX + V(-0.15, -0.40, SEAT_Z + 0.22)
     place_hand(MA.o, "R", f, p_, V(0, 0, -1), V(0.1, -1, 0).normalized(), skin=0.035); apply_pose(MA.o, "R", "relaxed", f)
 
 # ---- the neck mole and the bandage on his neck (bone-parented, shrink-wrapped onto the skin)
@@ -472,8 +479,8 @@ TS = hand_basis(DO, "L")
 def ds_hold(f, mode):
     p, n = mole_w(f)
     up = V(0, 0, 1); up = (up - n * n.dot(up)).normalized()
-    if mode == "exam":
-        head_c = p + n * 0.030
+    if mode in ("exam", "back"):
+        head_c = p + n * (0.030 if mode == "exam" else 0.22)
         pos, yaw = DO.pose_at(f); side = (pos - p); side = side - n * side.dot(n); side.z = 0; side.normalize()
         up = -(V(0, 0, -1) * 0.15 + side * 0.90); up = (up - n * up.dot(n)).normalized()   # handle runs from the head toward her and down (fist at her chest height)
     else:                    # lowered to her waist
@@ -493,7 +500,7 @@ def ds_hold(f, mode):
     DO.hand("L", f, W, d, nh, pole=sh + DO.R(yaw) @ V(0.30, 0.25, -0.35))
     apply_pose(DO.o, "L", "wrap_grip", f)
     return Mds
-DS_KEYS = [(SW3, "low"), (1172, "low"), (1205, "exam"), (1230, "exam"), (1260, "exam"), (1290, "exam"), (1320, "exam"), (1352, "low"), (1400, "low"), (SW4 - 1, "low")]
+DS_KEYS = [(SW3, "low"), (1172, "low"), (1205, "exam"), (1230, "exam"), (1260, "exam"), (1290, "exam"), (1320, "exam"), (1336, "back"), (1352, "low"), (1400, "low"), (SW4 - 1, "low")]
 DSM = {}
 for f, mode in DS_KEYS:
     DSM[f] = ds_hold(f, mode)
