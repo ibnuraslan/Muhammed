@@ -144,7 +144,7 @@ END_POS = {"PlayerBlue": (-1.42, -0.50, 8.0), "Woman": (-0.55, -0.50, 0.0), "Man
 # ================================================================== the man
 # rink: watching the game (head follows play), turns round to the glass, reads, turns to the tunnel side and walks off
 def m_stand(f, yaw=0.0, x=0.0, y=-0.64, flex=1.5, dz=0.0): MA.stand(f, x, y, yaw=yaw, flex=flex, dz=dz)
-for f in (1, 120, 290, 497, 700, 948):
+for f in (1, 120, 290, 497, 700, 938):
     m_stand(f, flex=1.5 + 0.6 * math.sin(f / 50))
 # turn in place to face the glass (yaw 0 -> 180) with two steps
 def step_turn(ch, f0, f1, x, y, y0, y1, first="L"):
@@ -164,17 +164,17 @@ def step_turn(ch, f0, f1, x, y, y0, y1, first="L"):
     ch.h.key_foot(s2, f0 + (f1 - f0) * 0.45, ch.h.foot_xy(s2, pos, y0), y0)
     ch.h.key_foot(s2, f0 + (f1 - f0) * 0.70, ch.h.foot_xy(s2, pos, (y0 + y1) / 2), (y0 + y1) / 2, lift=0.06, pitch=10)
     ch.h.key_foot(s2, f1, ch.h.foot_xy(s2, pos, y1), y1)
-step_turn(MA, 950, 988, 0.0, -0.64, 0.0, 180.0, first="L")
-for f in (1000, 1018):
-    MA.stand(f, 0.0, -0.64, yaw=180.0, flex=4.0 if f == 1000 else 3.0)
-step_turn(MA, 1020, 1042, 0.0, -0.64, 180.0, 90.0, first="R")
+step_turn(MA, 940, 972, 0.0, -0.64, 0.0, 180.0, first="L")
+for f in (990, 1028):
+    MA.stand(f, 0.0, -0.64, yaw=180.0, flex=5.0 if f == 990 else 4.0)
+step_turn(MA, 1031, 1052, 0.0, -0.64, 180.0, 90.0, first="R")
 # walk along the team box toward +X (the tunnel), stop at x=2.05
-WALK0, WALK1, WX1 = 1043, 1104, 2.05
+WALK0, WALK1, WX1 = 1053, 1110, 1.90
 def mpath(f):
     u = smoothstep((f - WALK0) / (WALK1 - WALK0)); return V(WX1 * u, -0.64, 0.15)
 MA.h.walk(mpath, lambda f: 90.0, WALK0, WALK1, stride=0.62, lift=0.07, bob=0.018, crouch=0.025, lean=4.0)
 for f in range(WALK0, WALK1 + 1, 2): MA.state[f] = (mpath(f), 90.0)
-for f in (1106, 1125, 1140):
+for f in (1112, 1126, 1140):
     MA.stand(f, WX1, -0.64, yaw=90.0, flex=2.0)
 # the clinic: sitting on the exam table edge (table top z=0.80+paper), facing -Y; feet on the step
 SEAT_Z = 0.806
@@ -223,12 +223,13 @@ def glide(ch, f0, f1, x0, x1, y, yaw, push_per=36):
             else:
                 e = math.sin(math.pi * (k - 1)); o = Rm @ V(sg * 0.10, -0.05 * e, 0.0); lift = 0.05 * e
             ch.h.key_foot(s, f, V(x + o.x, y + o.y), yaw + sg * 12 * (1 if k < 1 else 0), lift=lift)
-for ch, f0, f1, x0, x1, y, yw in ((PB_, 1, 130, -4.6, 4.2, -2.90, 90.0), (PR_, 30, 170, 4.8, -4.4, -2.30, -90.0)):
+for ch, f0, f1, x0, x1, y, yw in ((PB_, 1, 100, -4.4, 3.6, -2.45, 90.0),):
     glide(ch, f0, f1, x0, x1, y, yw)
     for s in "LR":
         for f in range(f0, f1 + 1, 12): ch.hang(s, f, fwd=0.10, out=0.06, swing=0.10 * math.sin(f / 12.0 + (0 if s == "L" else math.pi)))
     ch.state[f1 + 2] = (V(9.0, -26.0, 0.0), yw)
     ch.h.key_root(f1 + 2, V(9.0, -26.0, ch.h.root_head.z - 0.13), yaw=yw, flex=24.0)
+PR_.state[1] = (V(9.0, -26.0, 0.0), -90.0); PR_.h.key_root(1, V(9.0, -26.0, PR_.h.root_head.z), yaw=-90.0)
 for ch in (PB_, PR_):
     x, y, yw = END_POS[ch.n]
     for f in (SW5 - 1, SW5, 1890, 1950, 2020, END):
@@ -253,7 +254,7 @@ def idle_arms(ch, frames, s_list="LR", **kw):
         for s in s_list: ch.hang(s, f, **kw)
 for nm in ("SpecA", "SpecB", "SpecC"):
     idle_arms(C[nm], list(range(1, SW5, 180)) + [SW5 - 1])
-idle_arms(MA, (1, 200, 290, 497, 700, 948, 1000, 1018, 1106, 1140), out=0.05)
+idle_arms(MA, (1, 200, 290, 497, 700, 938, 990, 1028, 1112, 1140), out=0.05)
 for f in range(WALK0, WALK1 + 1, 6):           # arm swing while walking
     ph = math.sin(2 * math.pi * (f - WALK0) / 40.0)
     MA.hang("L", f, swing=0.10 * ph, out=0.05); MA.hang("R", f, swing=-0.10 * ph, out=0.05)
@@ -273,12 +274,18 @@ def frame_m(X, Y, Z, o):
 
 # ---- her phone: lies on the left palm, long axis along the fingers, screen away from the palm
 PH_W = O["PhoneW"]
-def phone_in_hand(ch, s, f, Mp, pole=None):
+def phone_in_hand(ch, s, f, Mp, pole=None, along=None, pose="cup_hold"):
     """key the hand so the phone (world matrix Mp: Y = long axis to the top, Z = screen normal) lies on the palm"""
-    d = Mp.col[1].to_3d().normalized(); n = Mp.col[2].to_3d().normalized(); c = Mp.translation
-    W = c - d * 0.065 - n * 0.024
+    n = Mp.col[2].to_3d().normalized(); c = Mp.translation; X = Mp.col[0].to_3d().normalized()
+    along = (ch is WO) if along is None else along
+    if along:        # her phone: long axis along the fingers, pushed out so the thumb sits on the bottom bezel
+        d = Mp.col[1].to_3d().normalized(); W = c - d * 0.095 - n * 0.024
+    else:            # his phone: across the palm, fingers round one long edge
+        pos, yaw = ch.pose_at(f); toward = ch.R(yaw) @ V(-1 if s == "L" else 1, 0, 0)
+        d = X if X.dot(toward) > 0 else -X
+        W = c - d * 0.070 - n * 0.024
     ch.hand(s, f, W, d, n, pole=pole)
-    apply_pose(ch.o, s, "cup_hold", f)
+    apply_pose(ch.o, s, pose, f)
 def look_phone(c, toward, up_hint):
     """phone matrix at c, screen facing `toward` (a point), top of the phone along up_hint"""
     Z = (Vector(toward) - c).normalized(); Y = (Vector(up_hint) - Z * Vector(up_hint).dot(Z)).normalized(); X = Y.cross(Z)
@@ -352,8 +359,13 @@ for f in (858, 900, 1000, 1100, 1140):
 def w_home_phone(f):
     p0 = HX + V(0.03, 0.30 - 0.36, 1.06)
     return look_phone(p0, p0 + V(0, 0.15, 1.0), V(-0.2, -1.0, 0.1))
+# home: the phone is pinched at its side edge (as on the glass), so no finger lies over the screen at the screen pushes
+owner_switch(PH_W, SW4, None, log=log)
 for f in (SW4, 1760, 1800, 1830, SW5 - 1):
-    phone_in_hand(WO, "L", f, w_home_phone(f), pole=WO.pose_at(f)[0] + V(0.40, 0.25, 1.05))
+    key_basis(PH_W, f, w_home_phone(f))
+for f in list(range(SW4, SW5 - 1, 6)) + [SW5 - 1]:
+    fs(f); Mp = PH_W.matrix_world.copy(); ya = Mp.col[1].to_3d()
+    grip_object(WO.o, "L", f, PH_W, Mp.translation - ya * 0.074, ya)        # pinched at the bottom edge (outside the fill view)
 WO.hang("R", SW4, out=0.045); WO.hang("R", 1756, out=0.045)
 def hand_to_mouth(f, gap=0.03):
     # (staged as a hand to her chest: safer than a hand at the mouth) palm 3 cm off the shirt, below the collarbone
@@ -461,7 +473,9 @@ def ds_hold(f, mode):
     p, n = mole_w(f)
     up = V(0, 0, 1); up = (up - n * n.dot(up)).normalized()
     if mode == "exam":
-        head_c = p + n * 0.030 + V(0.0, 0, 0.0)
+        head_c = p + n * 0.030
+        pos, yaw = DO.pose_at(f); side = (pos - p); side = side - n * side.dot(n); side.z = 0; side.normalize()
+        up = (V(0, 0, 1) * 0.75 + side * 0.65); up = (up - n * up.dot(n)).normalized()
     else:                    # lowered to her waist
         pos, yaw = DO.pose_at(f); head_c = pos + DO.R(yaw) @ V(-0.18, -0.30, 1.02); n = DO.R(yaw) @ V(0, -1, 0); up = V(0, 0, 1)
     Y = n; Z = up; X = Y.cross(Z); Mds = frame_m(X, Y, Z, head_c - Z * 0.080)
@@ -479,7 +493,7 @@ def ds_hold(f, mode):
     DO.hand("R", f, W, d, nh, pole=sh + DO.R(yaw) @ V(-0.30, 0.25, -0.35))
     apply_pose(DO.o, "R", "wrap_grip", f)
     return Mds
-DS_KEYS = [(SW3, "exam"), (1200, "exam"), (1260, "exam"), (1320, "exam"), (1352, "low"), (SW4 - 1, "low")]
+DS_KEYS = [(SW3, "low"), (1172, "low"), (1205, "exam"), (1260, "exam"), (1320, "exam"), (1352, "low"), (SW4 - 1, "low")]
 DSM = {}
 for f, mode in DS_KEYS:
     DSM[f] = ds_hold(f, mode)
@@ -495,7 +509,7 @@ for f in (1470, 1520, SW4 - 1): DO.look_at(f, CX + V(0, 0.02, 1.45))
 def wave(ch, s, f, k):
     pos, yaw = ch.pose_at(f); sx = 1 if s == "L" else -1; Rm = ch.R(yaw)
     sh = ch.shoulder(s, f)
-    W = sh + Rm @ V(sx * (0.30 + 0.05 * math.sin(k)), -0.10, 0.30)
+    W = sh + Rm @ V(sx * (0.20 + 0.04 * math.sin(k)), -0.15, 0.25 + 0.03 * math.cos(k))
     d = (Rm @ V(sx * 0.15 * math.sin(k), -0.2, 1.0)).normalized(); n = Rm @ V(0, -1, 0)
     ch.hand(s, f, W, d, n, pole=sh + Rm @ V(sx * 0.6, 0.2, -0.3)); apply_pose(ch.o, s, "open_alarm", f)
 for ch, s in ((PB_, "R"), (PR_, "L"), (MA, "R")):
@@ -507,22 +521,25 @@ for ch, s in ((PB_, "R"), (PR_, "L"), (MA, "R")):
 # spectators cheer at the presentation (arms up, open hands), idle before
 for nm in ("SpecA", "SpecB", "SpecC"):
     ch = C[nm]
-    for i, f in enumerate(range(SW5, END + 1, 16)):
-        for s in "LR": wave(ch, s, f, i * 1.3 + (0 if s == "L" else 1.0))
+    arms = {"SpecA": "LR", "SpecB": "L", "SpecC": "R"}[nm]
+    for i, f in enumerate(range(SW5 + 3 * len(nm), END + 1, 15 + len(nm) % 3)):
+        for s in "LR":
+            if s in arms: wave(ch, s, f, i * 1.3 + (0 if s == "L" else 1.0) + len(nm))
+            else: ch.hang(s, f, out=0.05)
 
 # ================================================================== heads, faces, blinks
 for f, tgt in ((1, V(-3, -8, 1.0)), (60, V(-1, -9, 1.0)), (130, V(2, -8, 1.0)), (200, V(3, -10, 1.0)), (290, V(1, -9, 1.0)),
                (497, V(-2, -9, 1.0)), (620, V(1, -8, 1.0)), (760, V(3, -9, 1.0)), (900, V(-1, -8, 1.0)), (948, V(0, -8, 1.1))):
     MA.look_at(f, tgt, base_pitch=2.0)
-for f in (988, 1000, 1012):
-    MA.look_at(f, V(0.02, GLASS_IN, 1.80), base_pitch=0.0, roll=6.0 if f == 1000 else 0.0)
-MA.head(1030, 0, 4); MA.head(1045, 0, 6); MA.head(1104, 0, 10); MA.head(1140, 0, 10)
+for f in (975, 995, 1028):
+    MA.look_at(f, V(0.02, GLASS_IN, 1.80), base_pitch=0.0, roll=6.0 if f == 995 else 0.0)
+MA.head(1040, 0, 4); MA.head(1055, 0, 6); MA.head(1110, 0, 10); MA.head(1140, 0, 10)
 MA.head(SW3, 0, 26); MA.head(1320, 0, 24); MA.head(1345, 0, 6); MA.head(1420, -6, 8); MA.head(1470, 0, 2); MA.head(1500, 4, -4)
 MA.head(1545, 0, 22); MA.head(1640, 0, 24); MA.head(SW4 - 1, 0, 24)
 for f in (SW5, 1900, 1980, 2060, END):
     MA.look_at(f, eyes(WO, f) if f < 1960 else V(0.0, -3.5, 2.2))
 MA.face(1, smile=0.1, brow=0.0); MA.face(948, smile=0.0, brow=0.2); MA.face(985, smile=0.0, brow=-0.5, squint=0.4)
-MA.face(1012, smile=-0.2, brow=-0.7, squint=0.5); MA.face(1040, smile=0.0, brow=0.0)
+MA.face(1012, smile=-0.2, brow=-0.7, squint=0.5); MA.face(1030, smile=-0.2, brow=-0.6); MA.face(1050, smile=0.0, brow=0.0)
 MA.face(SW3, smile=0.0, brow=0.0); MA.face(1340, smile=-0.4, brow=-0.6, jaw=0.15); MA.face(1420, smile=-0.3, brow=-0.5)
 MA.face(1470, smile=0.4, brow=0.4, jaw=0.1); MA.face(1505, smile=0.8, brow=0.3); MA.face(1560, smile=0.3, brow=0.0)
 MA.face(SW5, smile=0.9, brow=0.4); MA.face(END, smile=0.9, brow=0.4)
@@ -553,7 +570,7 @@ WO.face(SW4, smile=0.0, brow=0.3); WO.face(1752, smile=0.0, brow=1.0, jaw=0.45);
 WO.face(1812, smile=0.9, brow=0.6, jaw=0.1); WO.face(SW5 - 1, smile=1.0, brow=0.5)
 for f in (SW5, 1900, 1960, 2040, END):
     WO.look_at(f, V(-0.2, -3.6, 2.3) if f > 1930 else eyes(MA, f))
-WO.face(SW5, smile=1.0, brow=0.6, jaw=0.2); WO.face(1940, smile=1.0, brow=0.5, jaw=0.05); WO.face(END, smile=1.0, brow=0.5, jaw=0.15)
+WO.face(SW5, smile=1.0, brow=0.6, jaw=0.2); WO.face(1940, smile=1.0, brow=0.6, jaw=0.3); WO.face(1990, smile=1.0, brow=0.5, jaw=0.12); WO.face(2040, smile=1.0, brow=0.6, jaw=0.3); WO.face(END, smile=1.0, brow=0.5, jaw=0.15)
 blinks(WO.o, [40, 160, 520, 610, 760, 930, 1060, 1760, 1880, 2000, 2090])
 # the doctor
 DO.face(SW3, smile=0.0, brow=-0.2, squint=0.3); DO.face(1340, smile=-0.1, brow=0.2, jaw=0.25); DO.face(1365, smile=-0.1, brow=0.3, jaw=0.05)
@@ -666,7 +683,8 @@ SEG = []
 fs(1)
 R1 = [K(1, V(-1.95, -4.95, 1.52), V(0.15, -0.62, 1.66), 28), K(60, V(-1.55, -4.25, 1.60), V(0.10, -0.50, 1.74), 30),
       K(120, V(-1.00, -3.15, 1.74), V(0.05, -0.30, 1.86), 33), K(165, V(-0.95, -2.05, 1.84), V(0.0, -0.45, 1.80), 34),
-      K(200, V(-0.88, -1.05, 1.80), V(0.0, -0.50, 1.74), 36), K(235, V(-0.55, -0.16, 1.77), V(0.0, -0.55, 1.70), 40)]
+      K(200, V(-0.88, -0.95, 1.95), V(0.0, -0.70, 1.88), 30), K(218, V(-0.75, -0.42, 1.95), V(0.0, -0.68, 1.84), 32),
+      K(238, V(-0.45, -0.24, 1.90), V(0.0, -0.72, 1.74), 38)]
 p7 = mole_frame(262); R1.append(K(262, p7[0] + p7[1] * 0.20 + V(-0.03, 0, 0.01), p7[0], 46))
 p8 = mole_frame(SW1 - 1); R1.append(K(SW1 - 1, p8[0] + p8[1] * 0.016, p8[0], 50, p8[2]))
 SEG.append((1, SW1 - 1, R1))
@@ -679,42 +697,45 @@ SEG.append((SW1, SW2 - 1, MAC))
 # ---- R2: out of his neck, turn to her face through the glass, crane over the glass, typing, back over, he reads, walks off
 pa = mole_frame(SW2)
 R2 = [K(SW2, pa[0] + pa[1] * 0.016, pa[0], 50, pa[2]), K(522, pa[0] + pa[1] * 0.14 + V(-0.05, 0, 0.03), pa[0], 40),
-      K(552, V(-0.34, -0.26, 1.80), V(-0.05, 0.10, 1.95), 36), K(578, V(-0.24, -0.30, 1.86), face_c(WO, 578), 40),
-      K(640, V(-0.13, -0.28, 1.92), face_c(WO, 640), 44), K(684, V(-0.08, -0.20, 2.34), face_c(WO, 684), 40),
-      K(708, V(0.05, 0.04, 3.02), face_c(WO, 708), 36), K(744, V(0.50, 0.10, 2.40), V(0.02, 0.32, 1.95), 30),
-      K(790, V(0.50, 0.10, 2.26), V(0.02, 0.31, 1.90), 32), K(842, V(0.46, 0.10, 2.24), V(0.02, 0.31, 1.90), 33),
-      K(872, V(0.25, 0.14, 2.60), face_c(WO, 872), 38), K(899, V(0.02, 0.04, 3.06), face_c(WO, 899), 36),
-      K(932, V(-0.42, -0.40, 2.00), V(0.02, 0.05, 1.86), 34), K(985, V(-0.62, -0.42, 1.92), V(-0.02, -0.15, 1.88), 30),
-      K(1020, V(-0.80, -0.78, 1.86), V(0.05, -0.45, 1.84), 30), K(1062, V(-0.30, -0.66, 1.80), V(0.8, -0.64, 1.72), 34)]
-pb_ = mole_frame(1104); R2.append(K(1104, pb_[0] + pb_[1] * 0.42 + V(0, 0, 0.02), pb_[0], 40))
-pc = mole_frame(1126); R2.append(K(1126, pc[0] + pc[1] * 0.10, pc[0], 46))
+      K(538, V(-0.32, -0.20, 1.90), V(0.0, -0.58, 1.82), 36), K(566, V(-0.24, -0.30, 1.86), face_c(WO, 566), 40),
+      K(640, V(-0.13, -0.28, 1.92), face_c(WO, 640), 44), K(684, V(-0.08, -0.30, 2.30), face_c(WO, 684), 40),
+      K(700, V(-0.02, -0.18, 3.06), face_c(WO, 700), 36), K(716, V(0.10, 0.24, 3.06), face_c(WO, 716), 34),
+      K(748, V(0.55, 0.06, 1.82), V(0.0, 0.30, 1.95), 26), K(790, V(0.52, 0.06, 1.76), V(0.0, 0.30, 1.92), 27),
+      K(842, V(0.48, 0.06, 1.76), V(0.0, 0.30, 1.92), 28), K(866, V(0.20, 0.20, 2.70), face_c(WO, 866), 36),
+      K(885, V(0.05, 0.24, 3.08), face_c(WO, 885), 34), K(901, V(-0.05, -0.20, 3.06), V(0.02, 0.05, 1.86), 32),
+      K(935, V(-0.42, -0.40, 2.00), V(0.02, 0.05, 1.86), 34), K(975, V(-1.25, -0.12, 1.95), V(0.0, -0.12, 1.92), 22),
+      K(1015, V(-1.15, -0.18, 1.93), V(0.0, -0.14, 1.90), 22), K(1042, V(-0.80, -0.78, 1.86), V(0.05, -0.50, 1.84), 30),
+      K(1072, V(-0.30, -0.66, 1.80), V(0.8, -0.64, 1.72), 34)]
+pb_ = mole_frame(1110); R2.append(K(1110, pb_[0] + pb_[1] * 0.42 + V(0, 0, 0.02), pb_[0], 40))
+pc = mole_frame(1128); R2.append(K(1128, pc[0] + pc[1] * 0.10, pc[0], 46))
 pd = mole_frame(SW3 - 1); R2.append(K(SW3 - 1, pd[0] + pd[1] * 0.016, pd[0], 50, pd[2]))
 SEG.append((SW2, SW3 - 1, R2))
 # ---- CLINIC: out of the mole, the dermatoscope and the doctor; round to his face (cancer); back to the bandage; his phone
 pe = mole_frame(SW3); neck = pe[0]
-CL = [K(SW3, pe[0] + pe[1] * 0.016, pe[0], 50, pe[2]), K(1172, neck + V(-0.42, 0.06, 0.14), neck + V(0.15, 0.15, 0.02), 32),
-      K(1215, neck + V(-0.50, 0.0, 0.15), neck + V(0.20, 0.20, 0.08), 30), K(1262, neck + V(-0.24, 0.10, 0.02), neck + V(0.0, 0.04, -0.05), 40),
+CL = [K(SW3, pe[0] + pe[1] * 0.016, pe[0], 50, pe[2]), K(1172, CX + V(-0.55, 0.15, 1.62), CX + V(0.18, 0.35, 1.52), 30),
+      K(1215, neck + V(-0.50, 0.0, 0.15), neck + V(0.20, 0.20, 0.08), 30), K(1262, neck + V(-0.28, 0.14, 0.08), neck + V(0.02, 0.05, 0.0), 40),
       K(1300, CX + V(-0.80, -0.30, 1.48), CX + V(0.0, 0.0, 1.45), 32), K(1345, CX + V(-0.50, -0.90, 1.44), face_c(MA, 1345) + V(0.0, 0.15, -0.02), 32),
-      K(1392, CX + V(0.10, -0.98, 1.46), face_c(MA, 1392) + V(0.0, 0.2, -0.05), 32), K(1428, CX + V(0.85, -0.30, 1.55), CX + V(0.0, 0.05, 1.45), 30)]
+      K(1392, CX + V(0.10, -0.98, 1.46), face_c(MA, 1392) + V(0.0, 0.2, -0.05), 32), K(1428, CX + V(-0.85, -0.25, 1.55), CX + V(0.0, 0.05, 1.45), 30)]
 fs(1468); bw = BAND.matrix_world.translation.copy()
-CL += [K(1468, bw + V(-0.20, 0.24, 0.10), bw, 36), K(1505, CX + V(0.72, -0.55, 1.50), face_c(MA, 1505), 34),
-       K(1550, CX + V(-0.30, -0.10, 1.75), CX + V(0.04, -0.40, 1.12), 40), K(1610, CX + V(-0.30, 0.08, 1.80), CX + V(0.04, -0.40, 1.12), 46),
-       K(1660, CX + V(-0.30, 0.06, 1.88), CX + V(0.04, -0.40, 1.26), 40)]
-s1 = scr(PH_M, 1700, 0.34); CL.append(K(1700, s1[0], s1[1], 46, s1[2]))
+CL += [K(1462, bw + V(-0.30, 0.22, 0.10), bw, 36), K(1490, CX + V(-0.75, 0.0, 1.55), face_c(MA, 1490), 34),
+       K(1515, CX + V(-0.70, -0.55, 1.50), face_c(MA, 1515), 34),
+       K(1550, CX + V(-0.45, -0.80, 1.50), CX + V(0.02, -0.28, 1.32), 34), K(1610, CX + V(-0.25, -0.80, 1.55), CX + V(0.02, -0.28, 1.32), 36),
+       K(1660, CX + V(-0.12, -0.72, 1.58), CX + V(0.04, -0.40, 1.28), 36)]
+s1 = scr(PH_M, 1700, 0.30); CL.append(K(1700, s1[0] + V(0, -0.10, 0), s1[1], 44, s1[2]))
 s2 = scr(PH_M, SW4 - 1, 0.150); CL.append(K(SW4 - 1, s2[0], s2[1], 50, s2[2]))
 SEG.append((SW3, SW4 - 1, CL))
 # ---- HOME: out of her screen (the same post), round to her face (found), back into her screen (the video call)
 h1 = scr(PH_W, SW4, 0.150)
-HM = [K(SW4, h1[0], h1[1], 50, h1[2]), K(1744, HX + V(-0.38, -0.32, 1.42), HX + V(0.02, 0.0, 1.30), 36),
+HM = [K(SW4, h1[0], h1[1], 50, h1[2]), K(1744, HX + V(-0.40, -0.36, 1.45), HX + V(0.02, 0.10, 1.42), 34),
       K(1768, HX + V(-0.58, -0.30, 1.55), face_c(WO, 1768), 36), K(1795, HX + V(-0.36, -0.58, 1.50), face_c(WO, 1795), 40),
-      K(1815, HX + V(-0.45, -0.42, 1.42), HX + V(0.02, 0.05, 1.25), 38)]
+      K(1815, HX + V(-0.45, -0.42, 1.42), HX + V(0.02, 0.05, 1.30), 34)]
 h3 = scr(PH_W, 1830, 0.40); HM.append(K(1830, h3[0] + V(-0.06, -0.08, 0.0), h3[1], 44, h3[2]))
 h4 = scr(PH_W, SW5 - 1, 0.150); HM.append(K(SW5 - 1, h4[0], h4[1], 50, h4[2]))
 SEG.append((SW4, SW5 - 1, HM))
 # ---- END: the rink (the call's own view), pan to her with the cheque, push, crane up and settle in the confetti
-EN = [K(SW5, V(0.62, -2.55, 1.62), V(0.62, -0.55, 1.70), 32), K(1886, V(0.05, -2.70, 1.64), V(-0.30, -0.55, 1.58), 30),
+EN = [K(SW5, V(0.62, -2.55, 1.62), V(0.62, -0.55, 1.70), 32), K(1886, V(0.05, -2.80, 1.64), V(-0.45, -0.55, 1.55), 26),
       K(1950, V(-0.48, -2.20, 1.56), V(-0.55, -0.62, 1.40), 34), K(2010, V(-0.32, -2.62, 2.10), V(-0.30, -0.55, 1.52), 30),
-      K(2070, V(-0.12, -3.30, 2.60), V(-0.20, -0.50, 1.55), 28), K(END, V(-0.06, -3.45, 2.70), V(-0.18, -0.50, 1.57), 28)]
+      K(2070, V(-0.15, -3.55, 2.45), V(-0.16, -0.50, 1.42), 22), K(END, V(-0.15, -3.68, 2.52), V(-0.16, -0.50, 1.44), 22)]
 SEG.append((SW5, END, EN))
 CAMKEYS = {}
 for f0, f1, keys in SEG:
@@ -764,9 +785,10 @@ WO.vis([(1, SW1 - 1), (SW2, SW3 - 1), (SW4, END)])
 MA.vis([(1, SW1 - 1), (SW2, SW4 - 1), (SW5, END)])
 DO.vis([(SW3, SW4 - 1)])
 for nm in ("PlayerBlue", "PlayerRed"):
-    C[nm].vis([(1, 175), (SW5, END)])
+    rg_ = [(1, 175), (SW5, END)] if nm == "PlayerBlue" else [(SW5, END)]
+    C[nm].vis(rg_)
     for s in "LR":
-        for o_ in (O["Blade_%s_%s" % (nm, s)], O["BladeHolder_%s_%s" % (nm, s)]): vis_ranges(o_, [(1, 175), (SW5, END)])
+        for o_ in (O["Blade_%s_%s" % (nm, s)], O["BladeHolder_%s_%s" % (nm, s)]): vis_ranges(o_, rg_)
 for nm in ("SpecA", "SpecB", "SpecC"): C[nm].vis(RINK_R)
 for o_ in [PH_W] + list(PH_W.children): vis_ranges(o_, [(1, SW1 - 1), (SW2, SW3 - 1), (SW4, SW5 - 1)])
 for o_ in [PH_M] + list(PH_M.children): vis_ranges(o_, [(SW3, SW4 - 1)])

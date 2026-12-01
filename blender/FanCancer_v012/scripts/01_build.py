@@ -101,6 +101,12 @@ for (nm, g, age, race, hair, skin, brow, hgt, wgt, mus, clothes, tex, htint) in 
                 if m.type == 'SUBSURF': m.render_levels = 0
     RIGS[nm] = rig
 eye_group_fix()
+# her braid01 fringe: cut the strands that hang in front of the eyes (faces must read, LESSONS 2.10)
+wh = [c for c in RIGS["Woman"].children if c.type == 'MESH' and "braid01" in c.name][0]
+eyz = RIGS["Woman"].data.bones["eye.L"].head_local
+bm = bmesh.new(); bm.from_mesh(wh.data)
+kill = [v for v in bm.verts if v.co.y < eyz.y + 0.04 and eyz.z - 0.03 < v.co.z < eyz.z + 0.018 and abs(v.co.x) < 0.075]
+bmesh.ops.delete(bm, geom=kill, context='VERTS'); bm.to_mesh(wh.data); bm.free(); print("FRINGE cut", len(kill))
 EG = bpy.data.node_groups.get("EnhancedEye")
 for n in (EG.nodes if EG else []):
     if n.type == 'MATH' and abs(n.inputs[1].default_value - 0.92) < 1e-4: n.inputs[1].default_value = 0.96
@@ -133,7 +139,7 @@ def img_mat(name, path, rough=0.5, emit=0.0, coat=0.0):
         nt.links.new(ti.outputs["Color"], p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = emit
     return m
 
-def thin_glass(name, tint=(0.90, 0.97, 1.0), refl=0.0):
+def thin_glass(name, tint=(0.84, 0.94, 1.0), refl=0.025):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
     for n in list(nt.nodes):
         if n.type != 'OUTPUT_MATERIAL': nt.nodes.remove(n)
@@ -327,8 +333,8 @@ nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
 bd.data.materials.append(bm_); bd.visible_diffuse = False; bd.visible_glossy = False; bd.visible_shadow = False
 for p in bd.data.polygons: p.use_smooth = True
 put(bd, C_MACRO)
-area("L_MacroKey", (1.0, 0.96, 0.92), 0.7, 0.12, MX + Vector((-0.08, -0.12, 0.12)), (math.radians(50), 0, math.radians(-35)), C_MACRO)
-area("L_MacroFill", (0.85, 0.92, 1.0), 0.5, 0.15, MX + Vector((0.12, -0.10, 0.02)), (math.radians(80), 0, math.radians(50)), C_MACRO)
+area("L_MacroKey", (1.0, 0.96, 0.92), 0.45, 0.12, MX + Vector((-0.08, -0.12, 0.12)), (math.radians(50), 0, math.radians(-35)), C_MACRO)
+area("L_MacroFill", (0.85, 0.92, 1.0), 0.3, 0.15, MX + Vector((0.12, -0.10, 0.02)), (math.radians(80), 0, math.radians(50)), C_MACRO)
 area("L_MacroTop", (1.0, 0.95, 0.9), 0.3, 0.10, MX + Vector((0.0, 0.03, 0.12)), (0, 0, 0), C_MACRO)
 
 # ---- the mole: ONE mesh (irregular, slightly raised) shared by the neck mole and the macro mole, one material
@@ -654,5 +660,7 @@ try: sc.view_settings.look = 'AgX - Punchy'
 except Exception: sc.view_settings.look = 'Punchy'
 sc.view_settings.exposure = -0.3
 sc.render.use_motion_blur = False
+for L_ in ("L_IceKey", "L_BoxKey", "L_Stands", "L_StandsFill"):
+    bpy.data.objects[L_].visible_glossy = False          # no light-panel reflections on the glass
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print("BUILD_DONE", OUT, len(bpy.data.objects), "objects")
