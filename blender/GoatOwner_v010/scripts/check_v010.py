@@ -75,19 +75,22 @@ for f in range(1, sc.frame_end + 1, STEP):
             if n:
                 # the resting hand on the goat's back: only count if it is not her hand
                 flag("GOAT-PERSON", f, "goat into rescuer %s (%d)" % (k, n))
-    # HAND: hand skin inside own clothes / other hand
+    # HAND: skin near the hand bones (evaluated mesh, by distance) inside the own clothes / the other hand / the goat
     for who, d, rig in (("owner", own, OW), ("rescuer", res, RS)):
         if not visible(rig): continue
         bv, bf = ev(d["body"]); cb = BVHTree.FromPolygons(*ev(d["clothes"]))
-        for s in "LR":
-            hv = HV[(who, s)]
-            hf = [p for p in bf if all(i in hv for i in p)]
+        hands = {}
+        for s_ in "LR":
+            pts = [bone_w(rig, b.name) for b in rig.data.bones if b.name.endswith("." + s_) and b.name.startswith("finger") and not b.name.startswith("finger1-1")]
+            sel = {i for i, v in enumerate(bv) if min((v - p).length for p in pts) < 0.035}
+            hf = [p for p in bf if all(i in sel for i in p)]
             if not hf: continue
-            hb = BVHTree.FromPolygons(bv, hf)
+            hb = BVHTree.FromPolygons(bv, hf); hands[s_] = hb
             n = len(hb.overlap(cb))
-            if n > 6: flag("HAND", f, "%s %s hand into own clothes (%d)" % (who, s, n))
-        hl = [p for p in bf if all(i in HV[(who, "L")] for i in p)]; hr = [p for p in bf if all(i in HV[(who, "R")] for i in p)]
-        if hl and hr and BVHTree.FromPolygons(bv, hl).overlap(BVHTree.FromPolygons(bv, hr)): flag("HAND", f, "%s hands into each other" % who)
+            if n > 4: flag("HAND", f, "%s %s hand into own clothes (%d)" % (who, s_, n))
+            n = len(hb.overlap(gb))
+            if n > 2: flag("HAND", f, "%s %s hand into the goat (%d)" % (who, s_, n))
+        if len(hands) == 2 and hands["L"].overlap(hands["R"]): flag("HAND", f, "%s hands into each other" % who)
     # ROPE
     if visible(RO):
         dg = bpy.context.evaluated_depsgraph_get(); e = RO.evaluated_get(dg); me = e.to_mesh()

@@ -1,0 +1,772 @@
+[
+ {
+  "kind": "HAND",
+  "frame": 161,
+  "msg": "owner L hand into own clothes (188)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 165,
+  "msg": "owner L hand into own clothes (480)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 235,
+  "msg": "owner L hand into own clothes (121)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 729,
+  "msg": "owner L hand into own clothes (203)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 793,
+  "msg": "owner R hand into own clothes (13)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 841,
+  "msg": "owner L hand into own clothes (7)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 843,
+  "msg": "owner L hand into own clothes (8)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 845,
+  "msg": "owner L hand into own clothes (9)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 847,
+  "msg": "owner L hand into own clothes (11)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 847,
+  "msg": "owner R hand into own clothes (6)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 849,
+  "msg": "owner L hand into own clothes (11)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 849,
+  "msg": "owner R hand into own clothes (6)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 851,
+  "msg": "owner L hand into own clothes (11)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 851,
+  "msg": "owner R hand into own clothes (6)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 853,
+  "msg": "owner L hand into own clothes (11)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 853,
+  "msg": "owner R hand into own clothes (6)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 855,
+  "msg": "owner L hand into own clothes (11)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 855,
+  "msg": "owner R hand into own clothes (6)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 857,
+  "msg": "owner L hand into own clothes (11)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 857,
+  "msg": "owner R hand into own clothes (6)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 889,
+  "msg": "owner L hand into own clothes (8)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 891,
+  "msg": "owner L hand into own clothes (8)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 891,
+  "msg": "owner R hand into own clothes (6)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 893,
+  "msg": "owner L hand into own clothes (11)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 893,
+  "msg": "owner R hand into own clothes (6)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 895,
+  "msg": "owner L hand into own clothes (12)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 895,
+  "msg": "owner R hand into own clothes (11)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 897,
+  "msg": "owner L hand into own clothes (13)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 897,
+  "msg": "owner R hand into own clothes (13)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 899,
+  "msg": "owner L hand into own clothes (13)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 899,
+  "msg": "owner R hand into own clothes (14)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 901,
+  "msg": "owner L hand into own clothes (14)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 901,
+  "msg": "owner R hand into own clothes (15)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 903,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 903,
+  "msg": "owner R hand into own clothes (23)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 905,
+  "msg": "owner L hand into own clothes (23)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 907,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 909,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 911,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 913,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 915,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 917,
+  "msg": "owner L hand into own clothes (24)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 919,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 921,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 923,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 925,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 927,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 929,
+  "msg": "owner L hand into own clothes (24)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 931,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 933,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 935,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 937,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 939,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 941,
+  "msg": "owner L hand into own clothes (24)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 943,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 945,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 947,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 949,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 951,
+  "msg": "owner L hand into own clothes (24)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 953,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 955,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 957,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 959,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 961,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 963,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 965,
+  "msg": "owner L hand into own clothes (24)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 967,
+  "msg": "owner L hand into own clothes (24)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 969,
+  "msg": "owner L hand into own clothes (24)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 971,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 973,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 975,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 977,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 979,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 981,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 983,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 985,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 987,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "POP",
+  "frame": 989,
+  "msg": "goat jumps 0.28 m in view"
+ },
+ {
+  "kind": "HAND",
+  "frame": 989,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 991,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 993,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 995,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 997,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 999,
+  "msg": "owner L hand into own clothes (24)"
+ },
+ {
+  "kind": "GROUND",
+  "frame": 999,
+  "msg": "owner -0.016 m under the surface"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1001,
+  "msg": "owner L hand into own clothes (24)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1001,
+  "msg": "owner R hand into own clothes (169)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1003,
+  "msg": "owner L hand into own clothes (24)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1003,
+  "msg": "owner R hand into own clothes (296)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1005,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1005,
+  "msg": "owner R hand into own clothes (194)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1007,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1009,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1009,
+  "msg": "owner R hand into own clothes (69)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1011,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1011,
+  "msg": "owner R hand into own clothes (119)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1013,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1013,
+  "msg": "owner R hand into own clothes (215)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1015,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1015,
+  "msg": "owner R hand into own clothes (260)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1017,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1017,
+  "msg": "owner R hand into own clothes (168)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1019,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1019,
+  "msg": "owner R hand into own clothes (62)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1021,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1023,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1025,
+  "msg": "owner L hand into own clothes (21)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1027,
+  "msg": "owner L hand into own clothes (21)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1029,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1031,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1033,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1035,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1037,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1039,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1041,
+  "msg": "owner L hand into own clothes (21)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1043,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1045,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1047,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1049,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1051,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1053,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1055,
+  "msg": "owner L hand into own clothes (21)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1057,
+  "msg": "owner L hand into own clothes (21)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1059,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "GROUND",
+  "frame": 1059,
+  "msg": "goat -0.030 m under the surface"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1061,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1063,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1065,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1067,
+  "msg": "owner L hand into own clothes (26)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1069,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1071,
+  "msg": "owner L hand into own clothes (21)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1073,
+  "msg": "owner L hand into own clothes (21)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1075,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1077,
+  "msg": "owner L hand into own clothes (25)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1081,
+  "msg": "owner L hand into own clothes (16)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1081,
+  "msg": "owner R hand into own clothes (22)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1083,
+  "msg": "owner L hand into own clothes (20)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1083,
+  "msg": "owner R hand into own clothes (21)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1587,
+  "msg": "rescuer R hand into own clothes (7)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1589,
+  "msg": "rescuer R hand into own clothes (16)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1617,
+  "msg": "rescuer R hand into own clothes (14)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1619,
+  "msg": "rescuer R hand into own clothes (24)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1621,
+  "msg": "rescuer R hand into own clothes (29)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1623,
+  "msg": "rescuer R hand into own clothes (44)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1625,
+  "msg": "rescuer R hand into own clothes (128)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1627,
+  "msg": "goat into rescuer body (49)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1627,
+  "msg": "rescuer L hand into the goat (44)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1627,
+  "msg": "rescuer R hand into own clothes (272)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1629,
+  "msg": "goat into rescuer body (38)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1629,
+  "msg": "rescuer L hand into the goat (31)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1629,
+  "msg": "rescuer R hand into own clothes (291)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1631,
+  "msg": "rescuer R hand into own clothes (301)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1633,
+  "msg": "rescuer R hand into own clothes (403)"
+ },
+ {
+  "kind": "HAND",
+  "frame": 1635,
+  "msg": "rescuer R hand into own clothes (126)"
+ }
+]

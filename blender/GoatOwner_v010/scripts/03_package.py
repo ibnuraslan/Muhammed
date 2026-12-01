@@ -21,6 +21,13 @@ sc.camera = bpy.data.objects["CAM_Film"]
 for t in list(bpy.data.texts): bpy.data.texts.remove(t)
 # hidden helper collection (grass instances) stays: the particle systems use it
 for _ in range(3): bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+KEEP = ("rescuer_tee", "DaKrasFilms")
+for im in bpy.data.images:          # 1K textures (2K only for the logo print on the tee): keeps the .blend under 95 MB
+    if im.source == 'FILE' and im.size[0] > 1024 and not any(k in im.name for k in KEEP):
+        f = 1024.0 / max(im.size); im.scale(int(im.size[0] * f), int(im.size[1] * f))
+        if im.packed_file: im.pack()
+    if im.name.startswith("rescuer_tee") and im.size[0] > 2048:
+        im.scale(2048, 2048)
 for im in bpy.data.images:
     if im.source == 'FILE' and not im.packed_file:
         try: im.pack()

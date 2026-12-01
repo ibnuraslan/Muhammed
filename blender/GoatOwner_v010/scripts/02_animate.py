@@ -521,6 +521,18 @@ for f in range(1, END + 1, 4):
     stiff = -18 if (137 <= f <= 330 or 470 <= f <= 790) else (-8 if f < 1270 else 10)
     GQ.key_rot("tail1", f, [("X", stiff), ("Z", wag * 0.5)]); GQ.key_rot("tail2", f, [("X", stiff * 0.5), ("Z", wag)])
 for f, leg in STAMPS: stamp(f, leg)
+def rear(fa, fpk, fb, ang):
+    for f in range(fa, fb + 1, 2):
+        a_ = ang * (ss((f - fa) / max(1, fpk - fa)) if f <= fpk else 1 - ss((f - fpk) / max(1, fb - fpk)))
+        if a_ <= 0.01: continue
+        fs(f); M = GQ.PB["torso"].matrix.copy(); piv = GQ.PB["hips"].head.copy()
+        lat = (M.to_3x3() @ V((1, 0, 0))).normalized()
+        Rr = Matrix.Translation(piv) @ Matrix.Rotation(math.radians(-a_), 4, lat) @ Matrix.Translation(-piv)
+        Rt_ = Rr @ M
+        if (Rt_.to_3x3() @ V((0, -1, 0))).z < (M.to_3x3() @ V((0, -1, 0))).z:   # sign: the nose must go up
+            Rt_ = Matrix.Translation(piv) @ Matrix.Rotation(math.radians(a_), 4, lat) @ Matrix.Translation(-piv) @ M
+        GQ.key_world("torso", f, Rt_)
+rear(780, 790, 804, 16); rear(846, 856, 868, 16); rear(1094, 1101, 1112, 14)
 EDGES = [TREADS[0]["x0"], TREADS[1]["x0"], DECK["x0"]]
 nshift = 0
 for f in range(940, 1096, 2):
@@ -626,16 +638,16 @@ def rest_belly(rig, clothes, z, side):
     upd(); dg = bpy.context.evaluated_depsgraph_get(); e = clothes.evaluated_get(dg); me = e.to_mesh()
     b = BVHTree.FromPolygons([clothes.matrix_world @ v.co for v in me.vertices], [p.vertices[:] for p in me.polygons]); e.to_mesh_clear()
     h = b.ray_cast(o + Fw * 0.8, -Fw, 2.0)
-    pnt = (h[0] if h[0] is not None else o + Fw * 0.15) + Fw * 0.025
+    pnt = (h[0] if h[0] is not None else o + Fw * 0.15) + Fw * 0.055
     return bone_M(rig, "spine01").inverted() @ pnt
 OWC = O["Owner.clothes"]
-BELLY = {s: rest_belly(OW, OWC, 1.02, (0.07 if s == "L" else -0.07)) for s in "LR"}
+BELLY = {s: rest_belly(OW, OWC, 1.02, (0.11 if s == "L" else -0.11)) for s in "LR"}
 def belly_hand(s, f):
     fs(f); M = bone_M(OW, "spine01"); p = M @ BELLY[s]
     f_, r_, u_ = chest_frame(OW); side = r_ if s == "R" else -r_
     n = -f_                                    # palm toward the belly
-    d = (-side * 0.6 - u_ * 0.5).normalized()  # fingers across the belly, a little down
-    W_ = p - d * 0.085 + f_ * 0.01             # wrist sits back from the palm centre
+    d = (-u_ * 1.0 - side * 0.20 + f_ * 0.25).normalized()  # fingers down the belly (its curve falls away under them)
+    W_ = p - d * 0.085 + f_ * 0.02             # wrist sits back from the palm centre
     return W_, d, n, shoulder_w(OW, s) + side * 0.30 - f_ * 0.30 - u_ * 0.35
 def lying_hand(s, f):
     fs(f); f_, r_, u_ = chest_frame(OW); side = r_ if s == "R" else -r_
@@ -723,8 +735,8 @@ for f in (62, 114, 318, 388, 444):
 for f in range(1, R_F1 + 1, 2):
     if f < R_SHOW - 4 and f > 3: continue
     ph = getattr(AR, "phase", {}).get(f, 0.0)
-    W_, d, n, pole = hang_target(RS, "L", swing=0.06, out=0.07, drop=0.47, fwd_=0.04); AR.hand("L", f, W_, d, n, pole=pole, pose="power_fist", amount=0.8)
-    W_, d, n, pole = hang_target(RS, "R", swing=0.13 * ph, out=0.08); AR.hand("R", f, W_, d, n, pole=pole, pose="relaxed")
+    W_, d, n, pole = hang_target(RS, "L", swing=0.06, out=0.10, drop=0.47, fwd_=0.05); AR.hand("L", f, W_, d, n, pole=pole, pose="power_fist", amount=0.8)
+    W_, d, n, pole = hang_target(RS, "R", swing=0.13 * ph, out=0.115); AR.hand("R", f, W_, d, n, pole=pole, pose="relaxed")
 def goat_bvh():
     upd(); dg = bpy.context.evaluated_depsgraph_get(); GBo = O["Goat_body"]; e = GBo.evaluated_get(dg); me = e.to_mesh()
     b = BVHTree.FromPolygons([GBo.matrix_world @ v.co for v in me.vertices], [p.vertices[:] for p in me.polygons]); e.to_mesh_clear(); return b
@@ -733,9 +745,8 @@ def withers_point(f, back=0.0):
     t = GR.matrix_world @ GR.pose.bones["spine1"].head + (GR.matrix_world @ GR.pose.bones["spine2"].head - GR.matrix_world @ GR.pose.bones["spine1"].head) * (0.6 - back)
     sh = shoulder_w(RS, "L")
     hz = V((sh.x - t.x, sh.y - t.y, 0)).normalized()
-    t = t + V((0, 0, 0.04))
-    o = t + hz * 0.8
-    h = b.ray_cast(o, -hz, 2.0)
+    o = t + hz * 0.06 + V((0, 0, 0.6))          # onto the top of its back, on her side of the spine
+    h = b.ray_cast(o, V((0, 0, -1)), 2.0)
     return (h[0], h[1]) if h[0] is not None else (t + V((0, 0, 0.12)), V((0, 0, 1)))
 for f in range(R_F1 + 1, END + 1, 2):
     u = ss((f - 1600) / 36.0)
@@ -744,17 +755,18 @@ for f in range(R_F1 + 1, END + 1, 2):
     fs(f); f_, r_, u_ = chest_frame(RS)
     gdir = (GR.matrix_world @ GR.pose.bones["neck1"].head - GR.matrix_world @ GR.pose.bones["hips"].head).normalized()
     d_on = (gdir - nrm * gdir.dot(nrm)).normalized()
-    W_on = pnt + nrm * 0.040 - d_on * 0.08
+    W_on = pnt + nrm * 0.058 - d_on * 0.08
     W_, d, n, pole = hang_target(RS, "L", swing=0.10, out=0.10, drop=0.46, fwd_=0.06)
     pole_on = shoulder_w(RS, "L") - f_ * 0.55 - u_ * 0.35 + r_ * 0.10
     AR.hand("L", f, W_.lerp(W_on, u), d.lerp(d_on, u).normalized(), n.lerp(-nrm, u).normalized(), pole=pole.lerp(pole_on, u),
             pose="power_fist" if u < 0.5 else "flat_palm", amount=0.8)
     # right hand on her right knee
-    kn = Wh(RS, "lowerleg01.R")
-    W_k = kn + u_ * 0.05 + f_ * 0.02 + V((0, 0, 0.07)) - r_ * 0.02
+    kn = Wh(RS, "lowerleg01.R"); hp_ = Wh(RS, "upperleg01.R")
+    tdir = (kn - hp_); tdir.z = 0; tdir.normalize()
+    W_k = kn + tdir * 0.13 + V((0, 0, 0.03)) - r_ * 0.03       # the forearm on her thigh, the hand hanging over the knee
     W2, d2, n2, pole2 = hang_target(RS, "R", swing=0.0, out=0.08)
-    AR.hand("R", f, W2.lerp(W_k, ss((f - 1610) / 30.0)), d2.lerp((f_ - u_ * 0.6).normalized(), ss((f - 1610) / 30.0)).normalized(),
-            n2.lerp(V((0, 0, -1)), ss((f - 1610) / 30.0)).normalized(), pole=pole2, pose="relaxed")
+    AR.hand("R", f, W2.lerp(W_k, ss((f - 1610) / 30.0)), d2.lerp((V((0, 0, -1)) + tdir * 0.35).normalized(), ss((f - 1610) / 30.0)).normalized(),
+            n2.lerp(-tdir, ss((f - 1610) / 30.0)).normalized(), pole=pole2, pose="relaxed")
 log("rescuer hands keyed")
 
 # ---- the rope: rescuer's left fist -> the goat's collar, a gentle sag (3 bezier points keyed every 2 frames)
@@ -869,25 +881,28 @@ rel(1, 1.45, 1.25, 1.25, 0.58, 26, dz=-0.15)
 rel(70, 1.25, 1.35, 1.20, 0.58, 26, dz=-0.15)
 rel(136, 1.00, 1.45, 1.10, 0.55, 26, dz=-0.12)
 # B: in close on the tense goat's face (rigid, head low), then out over its shoulder to him pointing at the yard
-rel(200, -0.55, 0.95, 0.80, 0.12, 28, dz=0.0, fit=False)
+rel(200, -0.30, 1.30, 0.90, 0.30, 26, dz=-0.05)
 rel(250, 0.40, 1.40, 1.05, 0.45, 26, dz=-0.10)
 rel(330, 1.20, 1.30, 1.30, 0.58, 26, dz=-0.15)
 # C: crane up and orbit round behind the goat (time passing, the shadows sweep)
 rel(400, 1.00, 1.90, 2.60, 0.55, 25, dz=-0.30)
-rel(470, 1.50, 1.00, 1.90, 0.55, 25, dz=-0.20)
+rel(470, 0.20, 1.70, 1.60, 0.40, 25, dz=-0.20)
 # D: down to the goat's eye line, beside and just behind its head; the owner walks off and comes back (faces it)
-rel(540, 1.70, 0.75, 1.05, 0.42, 26, dz=-0.10)
-rel(622, 1.55, 0.85, 1.00, 0.42, 26, dz=-0.10)
+rel(520, -0.80, 0.80, 0.72, 0.0, 30, dz=0.0, fit=False)
+rel(575, -0.65, 0.70, 0.66, 0.0, 33, dz=0.0, fit=False)
+rel(622, -0.60, 0.95, 0.74, 0.08, 30, dz=0.0, fit=False)
+rel(652, -0.10, 1.45, 0.85, 0.30, 26, dz=-0.05)
 # E: the charge, trailing beside the goat (its profile, his face toward us), swinging to a square side-on at impact
-rel(680, 1.30, 1.10, 1.00, 0.45, 24, dz=-0.05)
-rel(740, 0.70, 1.60, 1.00, 0.48, 24, dz=-0.05)
+rel(680, 0.30, 1.80, 0.95, 0.45, 24, dz=-0.05)
+rel(740, 0.15, 1.90, 1.00, 0.48, 24, dz=-0.05)
 rel(790, -0.10, 2.15, 1.05, 0.55, 25, dz=0.0)
 rel(845, -0.15, 2.25, 1.10, 0.6, 25, dz=0.0)
 rel(880, -0.20, 2.35, 1.20, 0.6, 25, dz=0.0)
 # G: the chase seen from the west side (both in profile), up the treads; H: side-on from the west for the knock-off
-ck(918, (0.55, 1.55, 1.45), gh(918).lerp(oh(918), 0.55), 24)
-ck(960, (1.20, 4.70, 1.45), gh(960).lerp(oh(960), 0.55), 24)
-ck(1020, (2.15, 6.70, 1.60), gh(1020).lerp(oh(1020), 0.55), 25)
+ck(905, (1.00, 1.40, 1.40), gh(905).lerp(oh(905), 0.55), 24)
+ck(932, (0.90, 4.60, 1.50), gh(932).lerp(oh(932), 0.6), 25)
+ck(965, (2.00, 6.50, 1.55), gh(965).lerp(oh(965), 0.6), 25)
+ck(1020, (2.30, 6.80, 1.65), gh(1020).lerp(oh(1020), 0.55), 25)
 ck(1060, (2.60, 5.10, 1.75), gh(1060).lerp(oh(1060), 0.55), 26)
 ck(1100, (3.05, 3.75, 1.60), gh(1100).lerp(oh(1100), 0.5), 27)
 ck(1135, (3.15, 3.30, 1.55), V((5.75, 2.95, 0.75)), 27)
