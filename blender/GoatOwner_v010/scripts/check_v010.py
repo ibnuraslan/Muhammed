@@ -36,12 +36,24 @@ def hand_verts(body, rig, s):
         if best is not None and best.group in idx and best.weight > 0.5: out.add(v.index)
     return out
 HV = {(n, s): hand_verts(b, r, s) for n, b, r in (("owner", own["body"], OW), ("rescuer", res["body"], RS)) for s in "LR"}
+from bpy_extras.object_utils import world_to_camera_view as w2c
+def in_view(p, m=0.0):
+    c = w2c(sc, sc.camera, p); return c.z > 0 and -m <= c.x <= 1 + m and -m <= c.y <= 1 + m
 issues = []
+prev_g = None
 def flag(kind, f, msg):
     issues.append({"kind": kind, "frame": f, "msg": msg}); print("FLAG", kind, f, msg)
 for f in range(1, sc.frame_end + 1, STEP):
     sc.frame_set(f)
     gb, gv, gf = bvh(GB)
+    # FRAME: a readable subject (a head) in every frame; POP: the goat may only jump where it is out of view
+    heads = [("owner", (bone_w(OW, "eye.L") + bone_w(OW, "eye.R")) / 2, True), ("goat", bone_w(GR, "head"), True),
+             ("rescuer", (bone_w(RS, "eye.L") + bone_w(RS, "eye.R")) / 2, visible(RS))]
+    if not any(v and in_view(p, -0.03) for n, p, v in heads): flag("FRAME", f, "no head in view")
+    gp = bone_w(GR, "torso")
+    if prev_g is not None and (gp - prev_g).length > 0.12 * STEP and (in_view(gp, 0.1) or in_view(prev_g, 0.1)):
+        flag("POP", f, "goat jumps %.2f m in view" % (gp - prev_g).length)
+    prev_g = gp
     ob = {k: bvh(v) for k, v in own.items()}
     # PROP: stick
     if visible(ST):

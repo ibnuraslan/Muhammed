@@ -162,8 +162,8 @@ ok(112, OA, YA, 0.05, 6, 16, -6, 0, 0, 18)
 ok(120, OA, YA, 0.06, 6, 20, -10, 0, 0, 20)
 # B: points the stick at the yard ("guard his property"), then threatens again; the goat stands rigid
 ok(140, OA, YA, 0.02, 2, 6, 0, 0, 0, 12)
-ok(175, OA, YA - 20, 0.01, 0, 2, -22, 0, -30, 2)     # turns his chest to the truck/shed and points
-ok(215, OA, YA - 24, 0.01, 0, 2, -26, 0, -34, 0)
+ok(175, OA, YA - 10, 0.01, 0, 2, -14, 0, -26, 2)     # turns his chest to the shed/truck and points
+ok(215, OA, YA - 12, 0.01, 0, 2, -16, 0, 10, 8)
 ok(245, OA, YA, 0.02, 2, 6, 0, 0, 0, 12)
 ok(275, OA, YA + 3, 0.00, -4, -8, 24, 2, 4, -4)      # raises it again
 ok(300, OA, YA + 3, 0.00, -4, -8, 26, 2, 4, -6)
@@ -333,7 +333,7 @@ def key_fall(f):
     RM = Matrix.Rotation(math.radians(yw), 3, 'Z') @ Matrix.Rotation(math.radians(fl), 3, 'X')
     for s in "LR":
         a = HO.ankle[s]; off = a - HO.root_head
-        bend = sample([(1100, 0.0), (1136, 0.0), (1146, 0.18), (1156, 0.24), (1163, 0.06), (1167, 0.0), (1180, 0.0)], f)
+        bend = sample([(1100, 0.0), (1136, 0.04), (1146, 0.30), (1156, 0.34), (1163, 0.10), (1167, 0.02), (1180, 0.0)], f)
         lift_up = V((0, 0, 1)) * 0.0
         world = p + RM @ (off + V((0, -bend, bend * 0.6)))
         if f <= 1136:
@@ -469,7 +469,7 @@ STAMPS = [(204, "FL"), (238, "FR"), (286, "FL"), (500, "FL"), (532, "FR"), (590,
 
 # ================================================================== RESCUER: hidden until the camera has left her spot; leads the goat
 R_SHOW = 1276
-R_PTS = [V((4.05, -0.55)), V((3.45, -1.70)), V((2.45, -3.40)), V((2.38, -4.60)), V((2.40, -5.90))]
+R_PTS = [V((4.30, 0.05)), V((3.45, -1.70)), V((2.45, -3.40)), V((2.38, -4.60)), V((2.40, -5.90))]
 R_F0, R_F1 = 1300, 1585
 pR = catmull([(R_F0 + (R_F1 - R_F0) * i / (len(R_PTS) - 1), V((p.x, p.y, 0))) for i, p in enumerate(R_PTS)])
 def yR(f):
@@ -478,7 +478,7 @@ for f in (1, R_SHOW, R_F0):
     AR.root(f, R_PTS[0], yR(R_F0)); AR.stance(f, R_PTS[0], yR(R_F0)); AR.spine(f, 3); AR.head(f, 0, 4)
 walk_custom(AR, pR, yR, R_F0, R_F1, stride=0.70, lift=0.08, bob=0.02, crouch=0.03, lean=4)
 for f in range(R_F0, R_F1 + 1, 6): AR.head(f, 18 * ss((f - 1440) / 60.0) * (1 - ss((f - 1520) / 40.0)), 4)
-R_END = R_PTS[-1]; Y_REND = 0.0
+R_END = R_PTS[-1]; Y_REND = 32.0
 # the crouch beside the goat (1590-1640), facing the camera (south); she looks at the goat, smiles, then at the camera
 for f, drop, fl, sf, hy, hp in ((1588, 0.03, 2, 4, 10, 4), (1600, 0.12, 6, 10, 30, 10), (1625, 0.40, 14, 18, 40, 14), (1640, 0.44, 12, 16, 42, 14),
                                 (1700, 0.44, 12, 17, 38, 12), (1745, 0.44, 12, 16, 14, 4), (1770, 0.44, 12, 16, 8, 2), (END, 0.44, 12, 16, 10, 3)):
@@ -495,16 +495,17 @@ GJ_off = lambda f: right_of(yR(f)) * -0.90
 def goat_follow(f):
     g = pR(max(R_F0, f - 10)); return V((g.x, g.y)) + GJ_off(max(R_F0, f - 10)).to_2d()
 GJ0 = goat_follow(R_F0)
+G_hold(G_TP - 1, G_AWAY, hd(G_AWAY, G_AWAY + V((0.1, 1.0))))
 G_hold(G_TP, GJ0, hd(GJ0, goat_follow(R_F0 + 40)))
-G_FIN = V((R_END.x + 0.64, R_END.y + 0.08))
-J_PTS = [GJ0] + [goat_follow(f) for f in range(R_F0 + 40, R_F1 + 1, 40)] + [G_FIN + V((0.02, 0.35)), G_FIN]
+G_FIN = V((R_END.x + 0.74, R_END.y + 0.10))
+J_PTS = [GJ0] + [goat_follow(f) for f in range(R_F0 + 40, R_F1 - 60, 40)] + [G_FIN + V((0.10, 0.55)), G_FIN]
 pJ = catmull([(R_F0 + (R_F1 + 20 - R_F0) * i / (len(J_PTS) - 1), V((p.x, p.y, 0))) for i, p in enumerate(J_PTS)])
 quad_move(GQ, pJ, R_F0, R_F1 + 20, 0.42, gait="walk", lift=0.06, body_bob=0.01, step=2)
 h_fin = hd(G_FIN, G_FIN + V((-0.35, -1.0)))
 for f in (R_F1 + 26, R_F1 + 40, END):
     G_hold(f, G_FIN, h_fin + (0.0 if f < R_F1 + 40 else 0.12))
-for f, n1, n2, hx, z, hz in ((1270, 10, 6, 6, 0, 0), (1500, 8, 4, 4, 0, 0), (1600, 10, 6, 6, -6, -4), (1640, 12, 6, 6, -22, -16),
-                             (1680, 14, 8, 10, -30, -20), (1710, 10, 6, 6, -26, -16), (1740, 14, 8, 8, -32, -22), (1770, 10, 6, 6, -24, -16), (END, 12, 6, 8, -28, -18)):
+for f, n1, n2, hx, z, hz in ((1270, 10, 6, 6, 0, 0), (1500, 8, 4, 4, 0, 0), (1600, 10, 6, 6, -6, -4), (1640, 12, 6, 6, -14, -10),
+                             (1680, 14, 8, 10, -18, -12), (1705, 24, 12, 16, -22, -14), (1725, 12, 6, 8, -14, -8), (1750, 22, 12, 14, -24, -14), (1772, 10, 6, 6, -12, -8), (END, 18, 8, 12, -20, -12)):
     nk(f, n1, n2, hx, z, hz)
 
 # neck/head/tail keys (relative to the body)
@@ -562,10 +563,15 @@ for (fa, fb, dvec) in ((776, 804, dirE), (842, 870, dirE), (871, 1091, None), (1
 GR.location = (0, 0, 0)
 # smooth the correction (a running max over +-3 frames, then a short blur), key it on the goat object
 fr_ = sorted(SEP)
+MX_ = {}
 for f in fr_:
-    win = [SEP[g] for g in range(f - 3, f + 4) if g in SEP]
-    best = max(win, key=lambda v: v.length)
-    GR.location = best; GR.keyframe_insert("location", frame=f)
+    win = [SEP[g] for g in range(f - 4, f + 5) if g in SEP]
+    MX_[f] = max(win, key=lambda v: v.length)
+for f in fr_:                                   # then a blur, so the correction never reads as a slide
+    win = [(MX_[g], 1.0 / (1 + abs(g - f))) for g in range(f - 8, f + 9) if g in MX_]
+    v_ = sum((w * x for x, w in win), V()) / sum(w for x, w in win)
+    if v_.length < MX_[f].length: v_ = v_.normalized() * MX_[f].length if v_.length > 1e-6 else MX_[f]
+    GR.location = v_; GR.keyframe_insert("location", frame=f)
 for f in (fr_[0] - 6, fr_[-1] + 6, 1, END):
     GR.location = (0, 0, 0); GR.keyframe_insert("location", frame=f)
 for a_, b_ in ((804, 842),):
@@ -605,8 +611,8 @@ def owner_right(f):
         tgt = V((-1.2, 11.0, 1.2)); dd = (tgt - sh).normalized()
         Wp = Wp.lerp(sh + dd * 0.52, pt); ax = ax.lerp(dd, pt)
     if 470 <= f <= 615:    # walking away and back: the stick carried pointing ahead and down, clear of his legs
-        cw = ss((f - 470) / 12.0) * (1 - ss((f - 600) / 15.0))
-        Wp = Wp.lerp(sh + Rt * 0.16 + F * 0.10 - U * 0.50, cw); ax = ax.lerp((F * 1.0 - U * 0.45 + Rt * 0.15).normalized(), cw)
+        cw = ss((f - 458) / 14.0) * (1 - ss((f - 600) / 15.0))
+        Wp = Wp.lerp(sh + Rt * 0.18 + F * 0.28 - U * 0.40, cw); ax = ax.lerp((F * 1.0 - U * 0.22 + Rt * 0.30).normalized(), cw)
     d, n = palm_frame_for_axis(ax, -Rt + U * 0.2)
     return Wp, d, n, sh + Rt * 0.30 - F * 0.35 - U * 0.25, "power_fist"
 # belly anchor (rest pose, relative to spine01): a point on his shirt front, used by the clutching hands
@@ -660,6 +666,11 @@ for f in O_HAND_F:
         if f < 790:
             ph = getattr(AO, "phase", {}).get(f, 0.0)
             W_, d, n, pole = hang_target(OW, s, swing=(-0.10 * ph if s == "L" else 0.10 * ph) if (478 <= f <= 690) else 0.02, out=0.08)
+            pt_ = ss((f - 158) / 14.0) * (1 - ss((f - 222) / 16.0)) if s == "L" else 0.0
+            if pt_ > 0:
+                shl = shoulder_w(OW, "L"); dd_ = (V((-3.5, 9.0, 1.3)) - shl).normalized()
+                W_ = W_.lerp(shl + dd_ * 0.50, pt_); d = d.lerp(dd_, pt_).normalized(); n = n.lerp(V((0, 0, -1)), pt_).normalized()
+                AO.hand(s, f, W_, d, n, pole=pole, pose="point" if pt_ > 0.5 else "relaxed"); continue
             AO.hand(s, f, W_, d, n, pole=pole, pose="relaxed"); continue
         if f < 1096:
             if s == "R" and 905 <= f <= 1078:     # the right arm swings loose for balance while staggering
@@ -721,20 +732,23 @@ def withers_point(f, back=0.0):
     fs(f); b = goat_bvh()
     t = GR.matrix_world @ GR.pose.bones["spine1"].head + (GR.matrix_world @ GR.pose.bones["spine2"].head - GR.matrix_world @ GR.pose.bones["spine1"].head) * (0.6 - back)
     sh = shoulder_w(RS, "L")
-    o = t + (sh - t).normalized() * 0.6 + V((0, 0, 0.25))
-    h = b.ray_cast(o, (t - o).normalized(), 2.0)
+    hz = V((sh.x - t.x, sh.y - t.y, 0)).normalized()
+    t = t + V((0, 0, 0.04))
+    o = t + hz * 0.8
+    h = b.ray_cast(o, -hz, 2.0)
     return (h[0], h[1]) if h[0] is not None else (t + V((0, 0, 0.12)), V((0, 0, 1)))
 for f in range(R_F1 + 1, END + 1, 2):
     u = ss((f - 1600) / 36.0)
-    stroke = 0.10 * math.sin(2 * math.pi * max(0, f - 1650) / 70.0) * ss((f - 1650) / 20.0)
+    stroke = 0.06 * math.sin(2 * math.pi * max(0, f - 1650) / 70.0) * ss((f - 1650) / 20.0)
     pnt, nrm = withers_point(f, back=stroke)
     fs(f); f_, r_, u_ = chest_frame(RS)
     gdir = (GR.matrix_world @ GR.pose.bones["neck1"].head - GR.matrix_world @ GR.pose.bones["hips"].head).normalized()
     d_on = (gdir - nrm * gdir.dot(nrm)).normalized()
-    W_on = pnt + nrm * 0.048 - d_on * 0.08
+    W_on = pnt + nrm * 0.040 - d_on * 0.08
     W_, d, n, pole = hang_target(RS, "L", swing=0.10, out=0.10, drop=0.46, fwd_=0.06)
-    AR.hand("L", f, W_.lerp(W_on, u), d.lerp(d_on, u).normalized(), n.lerp(-nrm, u).normalized(), pole=pole + V((0, 0, 0.1)),
-            pose="power_fist" if u < 0.5 else "cup_hold", amount=0.8)
+    pole_on = shoulder_w(RS, "L") - f_ * 0.55 - u_ * 0.35 + r_ * 0.10
+    AR.hand("L", f, W_.lerp(W_on, u), d.lerp(d_on, u).normalized(), n.lerp(-nrm, u).normalized(), pole=pole.lerp(pole_on, u),
+            pose="power_fist" if u < 0.5 else "flat_palm", amount=0.8)
     # right hand on her right knee
     kn = Wh(RS, "lowerleg01.R")
     W_k = kn + u_ * 0.05 + f_ * 0.02 + V((0, 0, 0.07)) - r_ * 0.02
@@ -796,7 +810,7 @@ for f in (650, 700, 750):
 for f in (790, 856):
     fs(f); p = (GR.matrix_world @ GR.pose.bones["head"].head + Wh(OW, "spine01")) / 2; EV.append((f, V((p.x, p.y, 0.15)), 0.55))
     EV.append((f + 2, V((p.x, p.y, 0.02)) + dirE.to_3d() * 0.2, 0.5))
-fs(1167); EV.append((1167, V((O_land.x + 0.45, O_land.y + 0.2, 0.04)), 0.55)); EV.append((1169, V((O_land.x - 0.5, O_land.y - 0.4, 0.04)), 0.45))
+fs(1167); EV.append((1167, V((O_land.x + 0.50, O_land.y + 0.25, 0.02)), 0.40)); EV.append((1169, V((O_land.x - 0.55, O_land.y - 0.45, 0.02)), 0.35))
 EV.sort(key=lambda e: e[0])
 for i, (f, p, size) in enumerate(EV):
     d = DUST[i % len(DUST)]
@@ -832,47 +846,55 @@ def gt(f):
 CK = []     # (frame, cam pos, aim, lens)
 def ck(f, p, a, lens): CK.append((f, V(p), V(a), lens))
 mid = lambda a, b, t=0.5: a.lerp(b, t)
-# A: medium two-shot, slowly arcing in (owner face + goat)
-ck(1, (-1.10, -1.55, 1.40), mid(oh(1), gh(1), 0.45) - V((0, 0, 0.12)), 27)
-ck(70, (-0.75, -1.05, 1.32), mid(oh(70), gh(70), 0.45) - V((0, 0, 0.10)), 28)
-ck(136, (-0.55, -0.40, 1.20), mid(oh(136), gh(136), 0.5) - V((0, 0, 0.10)), 30)
-# B: push in close on the tense goat's face (owner behind it), then arc to its shoulder to see the yard it 'guards'
-ck(200, (-0.25, 0.75, 0.90), gh(200).lerp(oh(200), 0.25), 30)
-ck(262, (-0.55, 0.62, 0.80), gh(262) + V((0.25, 0.15, 0.05)), 32)
-ck(330, (-1.45, 0.70, 1.25), mid(gh(330), oh(330), 0.5), 28)
-# C: crane up and orbit (time passing, the shadows sweep)
-ck(400, (-2.30, 2.30, 2.60), mid(gh(400), oh(400), 0.5) - V((0, 0, 0.3)), 26)
-ck(470, (-2.20, 3.85, 2.05), mid(gh(470), oh(470), 0.4) - V((0, 0, 0.2)), 28)
-# D: down to the goat's eye line, the owner coming back in the background
-ck(540, (-1.95, 2.55, 0.80), gh(540).lerp(oh(540), 0.35), 34)
-ck(622, (-0.85, 0.55, 0.85), gh(622).lerp(oh(622), 0.4), 26)
-# E: the charge, tracked from the side (both faces), landing square on the impact at 790
-ck(700, (-0.45, -0.70, 1.00), gt(700).lerp(oh(700), 0.6), 24)
-ck(760, (0.45, 0.25, 0.95), gt(760).lerp(oh(760), 0.55), 28)
-ck(790, (0.75, 0.55, 1.00), gh(790).lerp(oh(790), 0.5), 30)
-ck(845, (1.05, 0.65, 1.05), gh(845).lerp(oh(845), 0.5), 30)
-# F/G: the second ram, then follow the stagger to the porch, rising with him onto the deck
-ck(880, (1.10, 0.30, 1.25), gh(880).lerp(oh(880), 0.6), 26)
-ck(960, (2.20, 1.95, 1.45), gh(960).lerp(oh(960), 0.6), 27)
-ck(1030, (3.30, 2.65, 1.75), gh(1030).lerp(oh(1030), 0.6), 27)
-# H: on the porch, the goat knocks him off the edge toward us
-ck(1075, (3.25, 3.25, 1.70), gh(1075).lerp(oh(1075), 0.55), 28)
-ck(1100, (3.05, 3.75, 1.60), gh(1100).lerp(oh(1100), 0.5), 28)
+def rel(f, back, side, z, wA, lens, dz=-0.10, A=None, B=None):
+    """camera placed relative to the goat head A and the owner's eyes B: `back` m behind A along A->B, `side` m to the
+    south side of that line (negative = north), at height z; aimed at A.lerp(B, wA)"""
+    A_ = gh(f) if A is None else A(f); B_ = oh(f) if B is None else B(f)
+    u = (B_ - A_); u.z = 0; u.normalize(); perp = V((u.y, -u.x, 0))
+    p = V((A_.x, A_.y, 0)) - u * back + perp * side; p.z = z
+    ck(f, p, A_.lerp(B_, wA) + V((0, 0, dz)), lens)
+# A: medium two-shot from the south, slowly pushing in and arcing (owner face + the cowering goat, both whole)
+rel(1, 0.2, 2.9, 1.45, 0.5, 24, dz=-0.30)
+rel(70, 0.1, 2.55, 1.35, 0.5, 24, dz=-0.25)
+rel(136, 0.0, 2.25, 1.25, 0.5, 25, dz=-0.22)
+# B: in on the tense goat's face (the owner pointing behind it), then out to the pair again
+rel(200, -0.20, 1.95, 1.00, 0.40, 24, dz=-0.05)
+rel(262, -0.25, 1.75, 1.00, 0.35, 25, dz=-0.05)
+rel(330, 0.2, 2.30, 1.40, 0.5, 24, dz=-0.20)
+# C: crane up and orbit round behind the goat (time passing, the shadows sweep)
+rel(400, 0.6, 2.20, 2.70, 0.5, 24, dz=-0.35)
+rel(470, 1.30, 1.10, 2.00, 0.55, 25, dz=-0.20)
+# D: down to the goat's eye line, beside and just behind its head; the owner walks off and comes back (faces it)
+rel(540, 1.70, 0.75, 1.05, 0.42, 26, dz=-0.10)
+rel(622, 1.55, 0.85, 1.00, 0.42, 26, dz=-0.10)
+# E: the charge, trailing beside the goat (its profile, his face toward us), swinging to a square side-on at impact
+rel(680, 1.30, 1.10, 1.00, 0.45, 24, dz=-0.05)
+rel(740, 0.70, 1.60, 1.00, 0.48, 24, dz=-0.05)
+rel(790, -0.10, 2.15, 1.05, 0.55, 25, dz=0.0)
+rel(845, -0.15, 2.25, 1.10, 0.6, 25, dz=0.0)
+rel(880, -0.20, 2.35, 1.20, 0.6, 25, dz=0.0)
+# G: the chase seen from the west side (both in profile), up the treads; H: side-on from the west for the knock-off
+ck(960, (1.35, 4.90, 1.40), gh(960).lerp(oh(960), 0.55), 25)
+ck(1020, (2.15, 6.70, 1.60), gh(1020).lerp(oh(1020), 0.55), 25)
+ck(1060, (2.60, 5.10, 1.75), gh(1060).lerp(oh(1060), 0.55), 26)
+ck(1100, (3.05, 3.75, 1.60), gh(1100).lerp(oh(1100), 0.5), 27)
 ck(1135, (3.15, 3.30, 1.55), V((5.75, 2.95, 0.75)), 27)
-# I: he lies still; the camera cranes up and away (the goat on the porch above him, then it walks off)
+# I: he lies still; the camera cranes up over him and turns slowly (no static hold)
 ck(1175, (3.40, 2.70, 1.75), V((5.80, 2.40, 0.25)), 28)
-ck(1235, (5.10, 0.70, 3.20), V((5.80, 2.40, 0.10)), 30)
-ck(1290, (5.50, 1.70, 4.40), V((5.75, 2.45, 0.05)), 38)
-# J: back and up over the front fence (west of the gate) into the pasture, looking back north at the gateway and sign
-ck(1350, (4.20, -1.60, 4.20), rh(1350).lerp(gt(1350), 0.5) - V((0, 0, 0.4)), 28)
-ck(1390, (1.20, -2.90, 3.70), rh(1390).lerp(gt(1390), 0.5) - V((0, 0, 0.2)), 27)
-ck(1435, (0.70, -6.20, 2.70), rh(1435).lerp(gt(1435), 0.5) + V((0, 0, 0.3)), 27)
-ck(1480, (2.20, -8.10, 1.80), V((2.55, -3.90, 1.55)), 30)
-ck(1520, (2.30, -8.60, 1.60), V((2.55, -4.20, 1.35)), 30)
-# K: she crouches beside the goat; the camera pushes in on her smile, the logo on her shirt and the goat's face
-ck(1600, (2.45, -8.75, 1.40), mid(rh(1600), gh(1600), 0.4) - V((0, 0, 0.15)), 30)
-ck(1680, (2.55, -8.35, 1.20), mid(rh(1680), gh(1680), 0.4) - V((0, 0, 0.12)), 31)
-ck(END, (2.70, -7.95, 1.08), mid(rh(END), gh(END), 0.4) - V((0, 0, 0.10)), 32)
+ck(1225, (4.60, 1.10, 3.00), V((5.80, 2.40, 0.10)), 30)
+ck(1275, (5.40, 1.30, 4.10), V((5.75, 2.35, 0.05)), 34)
+# J: south and down: he stays at the top of the frame while the rescuer and the goat come in at the bottom; then
+#    over the fence west of the gate (clear of the sign) and round to look back north at the gateway
+ck(1320, (5.00, -0.70, 3.70), V((5.10, 1.30, 0.30)), 28)
+ck(1360, (4.30, -2.30, 2.90), rh(1360).lerp(gt(1360), 0.5) - V((0, 0, 0.2)), 26)
+ck(1400, (2.00, -3.40, 2.30), rh(1400).lerp(gt(1400), 0.5), 26)
+ck(1440, (0.10, -6.30, 2.00), rh(1440).lerp(gt(1440), 0.5) + V((0, 0, 0.3)), 26)
+ck(1485, (1.90, -8.10, 1.75), V((2.55, -3.90, 1.50)), 29)
+ck(1525, (2.30, -8.55, 1.60), V((2.60, -4.30, 1.30)), 30)
+# K: she crouches beside the goat; the camera pushes in on her smile, the shirt logo and the goat's face
+ck(1600, (2.55, -8.45, 1.40), mid(rh(1600), gh(1600), 0.45) - V((0, 0, 0.15)), 30)
+ck(1680, (2.45, -7.95, 1.20), mid(rh(1680), gh(1680), 0.40) - V((0, 0, 0.10)), 31)
+ck(END, (2.20, -7.65, 1.12), mid(rh(END), gh(END), 0.38) - V((0, 0, 0.06)), 32)
 CK.sort(key=lambda k: k[0])
 fx = [pchip([(k[0], k[1][i]) for k in CK]) for i in range(3)]
 ax_ = [pchip([(k[0], k[2][i]) for k in CK]) for i in range(3)]

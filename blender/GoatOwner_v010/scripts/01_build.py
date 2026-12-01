@@ -258,8 +258,9 @@ place(A["truck"], (-1.2, 11.6, 0.0), rot_z=math.radians(-12))
 place(A["crate"], (-2.6, 4.0, 0.0))
 c2 = A["crate"].copy(); c2.data = A["crate"].data; C_SET.objects.link(c2); c2.name = "crate.2"; place(c2, (-2.0, 9.0, 0.0), rot_z=0.5)
 place(A["tires_shed"], (-12.5, 9.5, 0.0), rot_z=math.radians(90))
-for n, loc in (("Rock_0", (-7.2, 1.0)), ("Rock_3", (8.6, -6.6)), ("Rock_11", (-3.8, -7.4)), ("Rock_6", (11.0, -12.0))):
+for n, loc in (("Rock_3", (9.0, -9.5)), ("Rock_11", (-5.5, -10.5)), ("Rock_6", (12.0, -13.0))):
     place(A[n], (loc[0], loc[1], -0.05))
+bpy.data.objects.remove(A["Rock_0"], do_unlink=True)
 TR = A["Tree_0"]
 mn, mx = bbox(TR)
 tree_spots = [(-11.0, 15.0, 0.9), (-14.5, 3.0, 1.0), (13.5, 16.0, 1.1), (-9.0, -14.0, 1.0), (7.0, -16.0, 0.95), (-1.0, -21.0, 1.2),
@@ -370,7 +371,7 @@ to_col(ST, C_CHR)
 OW, OWB = human("Owner", 1.0, 0.68, {"asian": 0.05, "caucasian": 0.85, "african": 0.10}, "short02/short02.mhclo",
                 "middleage_caucasian_male/middleage_caucasian_male.mhmat", "eyebrow001/eyebrow001.mhclo",
                 height=0.55, weight=0.72, muscle=0.6, clothes=["male_casualsuit03/male_casualsuit03.mhclo", "shoes02/shoes02.mhclo"])
-RS, RSB = human("Rescuer", 0.0, 0.42, {"asian": 0.05, "caucasian": 0.25, "african": 0.70}, "braid01/braid01.mhclo",
+RS, RSB = human("Rescuer", 0.0, 0.42, {"asian": 0.05, "caucasian": 0.25, "african": 0.70}, "ponytail01/ponytail01.mhclo",
                 "young_african_female/young_african_female.mhmat", "eyebrow010/eyebrow010.mhclo",
                 height=0.48, weight=0.55, muscle=0.5, clothes=["female_casualsuit01/female_casualsuit01.mhclo", "shoes01/shoes01.mhclo"])
 eye_group_fix()
@@ -392,7 +393,7 @@ for c_ in OW.children:
         for m in c_.data.materials: tint(m, (0.55, 0.45, 0.38))
 for m in OWB.data.materials: tint(m, (1.05, 0.80, 0.66))
 for c_ in RS.children:
-    if c_.type == 'MESH' and any(k in c_.name.lower() for k in ("braid01", "eyebrow")):
+    if c_.type == 'MESH' and any(k in c_.name.lower() for k in ("ponytail01", "eyebrow")):
         for m in c_.data.materials: tint(m, (0.25, 0.14, 0.09))
 for m in RSB.data.materials: tint(m, (1.0, 0.82, 0.70))
 def retex(rig, key, path, name):
