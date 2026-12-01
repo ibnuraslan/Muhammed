@@ -619,7 +619,7 @@ mx = gt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.name = "AGE_SKIN"
 outs = list(dt.outputs["Color"].links)
 gt.links.new(dt.outputs["Color"], mx.inputs["A"]); gt.links.new(ot.outputs["Color"], mx.inputs["B"])
 for lk in outs: gt.links.new(mx.outputs["Result"], lk.to_socket)
-for f, v in ((1, 0.0), (2240, 0.0), (2520, 0.85), (2815, 0.85)):
+for f, v in ((1, 0.0), (2240, 0.0), (2520, 1.0), (2815, 1.0)):
     mx.inputs["Factor"].default_value = v; mx.inputs["Factor"].keyframe_insert("default_value", frame=f)
 me = PB_.data
 if not me.shape_keys: PB_.shape_key_add(name="Basis")
@@ -632,11 +632,11 @@ for i, v in enumerate(me.vertices):
     # jowls / lower cheeks: between mouth and chin, lateral
     if ez - 0.135 < co.z < ez - 0.045 and 0.025 < dx < 0.075:
         w = min(1.0, (dx - 0.025) / 0.03) * math.sin(math.pi * (co.z - (ez - 0.135)) / 0.09)
-        sag.data[i].co = co + Vector((0, 0.0015 * w, -0.0045 * w))
+        sag.data[i].co = co + Vector((0, 0.002 * w, -0.008 * w))
     # under-eye bags
     elif ez - 0.032 < co.z < ez - 0.012 and 0.012 < dx < 0.048:
         w = math.sin(math.pi * (co.z - (ez - 0.032)) / 0.02) * math.sin(math.pi * (dx - 0.012) / 0.036)
-        sag.data[i].co = co + Vector((0, -0.0016 * w, -0.0008 * w))
+        sag.data[i].co = co + Vector((0, -0.0026 * w, -0.0014 * w))
 for f, v in ((1, 0.0), (2240, 0.0), (2520, 1.0), (2815, 1.0)):
     sag.value = v; sag.keyframe_insert("value", frame=f)
 for c_ in PRIS.children:
@@ -652,6 +652,8 @@ for c_ in PRIS.children:
             for f, v in ((1, 0.0), (2240, 0.0), (2520, 0.8), (2815, 0.8)):
                 mxb.inputs["Factor"].default_value = v; mxb.inputs["Factor"].keyframe_insert("default_value", frame=f)
 log("ageing: skin mix, sag shape key, eyebrows")
+for m_ in bpy.data.materials:
+    if m_.name.startswith("M_Slot"): m_.node_tree.nodes["Emission"].inputs["Strength"].default_value = 2.5
 # time-lapse light through the window: day/night cycles (sun patch sweeps), then dusk for the ending
 SW = O["SOL_Win"]
 for f in range(1, 2816, 6):

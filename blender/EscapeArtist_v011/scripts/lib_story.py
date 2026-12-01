@@ -47,6 +47,13 @@ def look_at(ctrl, f, target, limit=(70, 45), blend=1.0, base=(0.0, 0.0)):
     # eye forward already points slightly down at rest
     yaw = max(-limit[0], min(limit[0], yaw)) * blend + base[0]
     pitch = max(-limit[1], min(limit[1], pitch - 4.0)) * blend + base[1]
+    # EscapeArtist v011: verify the yaw sign on this rig (the solved sign was mirrored on the seated prisoner)
+    def _err(yv):
+        key_head(ctrl, f, yv, pitch); fs(f)
+        e2 = (Wh(rig, "eye.L") + Wh(rig, "eye.R")) / 2; h2 = Wh(rig, "head"); d2 = (e2 - h2); d2.z = 0; t2 = Vector(target) - e2; t2.z = 0
+        return d2.normalized().angle(t2.normalized()) if d2.length > 1e-5 and t2.length > 1e-5 else 0.0
+    alt = 2 * base[0] - yaw
+    if _err(alt) < _err(yaw) - 1e-3: yaw = alt
     key_head(ctrl, f, yaw, pitch)
 
 def yaw_dir(yaw):   # facing direction of a rig turned by yaw degrees (rest faces -Y)
