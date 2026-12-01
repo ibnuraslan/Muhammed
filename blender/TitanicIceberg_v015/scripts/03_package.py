@@ -21,7 +21,8 @@ sc.cycles.device = 'CPU'
 first = {}
 for im in list(bpy.data.images):
     key = re.sub(r"\.\d{3}$", "", im.name)
-    if key in first and im.size[:] == first[key].size[:]:
+    # only true duplicates (same source file): embedded glTF images share generic names (Image_0...) but differ
+    if key in first and im.size[:] == first[key].size[:] and im.filepath and im.filepath == first[key].filepath:
         im.user_remap(first[key]); bpy.data.images.remove(im)
     else:
         first.setdefault(key, im)
@@ -32,6 +33,13 @@ for im in bpy.data.images:
     if big > tgt:
         im.scale(int(im.size[0] * tgt / big), int(im.size[1] * tgt / big)); im.pack(); print("SHRUNK", im.name, tgt)
 # remove helper objects that never render (the unused photographer camera stays: it documents the print view)
+# zero-error: no image nodes without an image (MPFB fedora material ships one)
+for m in bpy.data.materials:
+    if m.use_nodes:
+        for n in [n for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image is None]:
+            m.node_tree.nodes.remove(n); print("REMOVED empty image node in", m.name)
+# render budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 10-20 samples, OIDN
+sc.cycles.samples = 20; sc.cycles.adaptive_min_samples = 10; sc.cycles.adaptive_threshold = 0.06
 bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
 bpy.ops.file.pack_all()
 for snd in bpy.data.sounds:
