@@ -69,7 +69,7 @@ M_WOOD = bpy.data.materials["M_Wood"]; M_STEEL = bpy.data.materials["M_Steel"]
 fp = []
 bpy.ops.mesh.primitive_cylinder_add(radius=0.011, depth=0.085, location=(0, 0, 0), rotation=(0, math.radians(90), 0), vertices=16)
 h_ = bpy.context.active_object; h_.data.materials.append(M_WOOD); fp.append(h_)
-bpy.ops.mesh.primitive_cube_add(size=1, location=(0.115, 0, 0)); b_ = bpy.context.active_object; b_.scale = (0.15, 0.014, 0.0035)
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0.115, 0, 0)); b_ = bpy.context.active_object; b_.scale = (0.16, 0.022, 0.0045)
 bpy.ops.object.transform_apply(scale=True); b_.data.materials.append(bpy.data.materials.new("M_FileSteel")); fp.append(b_)
 fm = b_.data.materials[0]; fm.use_nodes = True; p_ = fm.node_tree.nodes["Principled BSDF"]
 p_.inputs["Base Color"].default_value = (0.35, 0.37, 0.40, 1); p_.inputs["Metallic"].default_value = 1.0; p_.inputs["Roughness"].default_value = 0.55
@@ -78,11 +78,13 @@ bp_.inputs["Strength"].default_value = 0.6; fm.node_tree.links.new(wv.outputs["F
 bpy.ops.object.select_all(action='DESELECT')
 for o in fp: o.select_set(True)
 bpy.context.view_layer.objects.active = fp[0]; bpy.ops.object.join(); FILE = bpy.context.active_object; FILE.name = "MetalFile"
-R_FILE = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((-1, 0, 0)), fwd_local=Vector((0, -1, 0)))
+R_FILE = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((-1, 0, 0)), fwd_local=Vector((0, 0, 1)))
 SAW = O["MakeshiftSaw"]
+SAW.data.transform(Matrix.Scale(1.5, 4)); SAW_S = 1.5
 R_SAW = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((1, 0, 0)), fwd_local=Vector((0, -1, 0)))
 TUBE = O["ToothpasteTube"]
-TG = Vector(sc["TUBE_GRIP"])
+TUBE.data.transform(Matrix.Scale(1.45, 4))
+TG = Vector(sc["TUBE_GRIP"]) * 1.45
 R_TUBE = wrap_axis_rel(PRIS, "R", TG, axis_local=Vector((0, 0, 1)), fwd_local=Vector((1, 0, 0)))
 SCREW = O["WS_Screwdriver"]
 R_SD = wrap_axis_rel(BOY, "R", Vector((-0.02, 0, 0)), axis_local=Vector((-1, 0, 0)), fwd_local=Vector((0, 0, -1)))
@@ -171,13 +173,13 @@ for f in range(1, 301, 10):
     RING.rotation_euler = (0.0, math.radians(5 * math.sin(f / 23.0)), 0.0); RING.keyframe_insert("rotation_euler", frame=f)
 # "memorise every notch": the outline traces the teeth, the key glows warm
 cdat = OUTL.data
-for f, v in ((1, 0.0), (118, 0.0), (180, 1.0), (240, 1.0)):
+for f, v in ((1, 0.0), (66, 0.0), (116, 1.0), (240, 1.0)):
     cdat.bevel_factor_end = v; cdat.keyframe_insert("bevel_factor_end", frame=f)
 gm = bpy.data.materials["M_KeyOutline"].node_tree.nodes["Emission"]
-for f, v in ((1, 0.0), (112, 0.0), (125, 9.0), (215, 9.0), (240, 0.0)):
+for f, v in ((1, 0.0), (60, 0.0), (70, 9.0), (215, 9.0), (240, 0.0)):
     gm.inputs["Strength"].default_value = v; gm.inputs["Strength"].keyframe_insert("default_value", frame=f)
 km = bpy.data.materials["M_GuardKey"].node_tree.nodes["Principled BSDF"]
-for f, v in ((1, 0.0), (115, 0.0), (150, 1.2), (215, 1.2), (240, 0.0)):
+for f, v in ((1, 0.0), (62, 0.0), (95, 1.2), (215, 1.2), (240, 0.0)):
     km.inputs["Emission Strength"].default_value = v; km.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
 # ---- the blank in his LEFT hand (pinched at the bow), held over the desk; teeth edge up, the face toward the wall
 FILED = O["FiledKey"]
@@ -227,7 +229,7 @@ def file_pose(f):
     Xf = Vector((0, 0, -1))                                      # the file points down onto the teeth edge
     Cw = Ka @ Vector((0.050, -0.0095, 0.0013))
     stroke = 0.0 if (f < 275 or f > 390) else 0.012 * math.sin((f - 275) * 2 * math.pi / 18.0)
-    M = KM(Cw - Xf * (0.15 + 0.012 + stroke), Xf, (0, 1, 0))
+    M = KM(Cw - Xf * (0.15 + 0.012 + stroke) + Vector((0.004, 0, 0)), Xf, (1, 0, 0))
     return M
 FILE_DESK0 = KM(Vector((0.91, 0.64, 0.7605 + 0.0035)), Vector((0.1, 1, 0)), (0, 0, 1))
 def file_path(f):
@@ -305,7 +307,7 @@ PBY = Vector((WX + 0.06, BENCH_Y - 0.46, 0.0)); B_YAW = 180.0
 for f in list(range(530, 1152, 12)) + [1151]:
     br = math.sin(2 * math.pi * f / 190.0)
     lean = pchip([(530, 9.0), (760, 9.0), (800, 6.0), (930, 5.0), (1000, 2.0), (1151, 2.0)])(f)
-    stand(HB, BRc, f, PBY, B_YAW, flex=lean + 0.7 * br, stance=0.09)
+    stand(HB, BRc, f, PBY + Vector((0, -0.05 * smoothstep((f - 990) / 40.0), 0)), B_YAW, flex=lean + 0.7 * br, stance=0.09)
     key_spine(BRc, f, flex=4.0 + 0.7 * br, twist=pchip([(530, 0), (780, 0), (820, -10), (920, -8), (960, 0), (1151, 0)])(f))
 G1, G2, G3 = O["WS_Gear1"], O["WS_Gear2"], O["WS_Gear3"]
 for g, rate in ((G1, 1.0), (G2, -60 / 36.0), (G3, 60 / 24.0)):
@@ -349,7 +351,7 @@ for f in (822, 870, 930, 1000, 1080, 1151):
 # head + face: absorbed by the gears (smile) -> turns to the toolbox -> looks up at the flashing window, worried
 GEARPT = G1.location + Vector((0.03, 0, 0.01)); TBPT = (TB.matrix_world.translation + Vector((0, 0, 0.18)))
 WINPT = Vector((WX, 1.3, 1.6))
-for f, tgt in ((536, GEARPT), (700, GEARPT), (770, GEARPT), (800, TBPT), (900, TBPT), (930, TBPT), (950, WINPT), (1060, WINPT), (1100, WINPT + Vector((-0.2, 0, 0))), (1151, WINPT)):
+for f, tgt in ((536, GEARPT), (700, GEARPT), (770, GEARPT), (800, TBPT), (900, TBPT), (930, TBPT), (950, WINPT), (985, WINPT + Vector((0.5, 0, -0.2))), (1012, Vector((WX + 1.5, -1.5, 1.2))), (1040, Vector((WX + 1.2, -1.0, 1.1))), (1068, WINPT), (1100, WINPT + Vector((-0.2, 0, 0))), (1151, WINPT)):
     look_at(BRc, f, tgt, blend=0.9)
 for f, sm, br, sq, jw in ((536, 0.35, 0.2, 0.0, 0.0), (650, 0.55, 0.3, 0.1, 0.0), (760, 0.45, 0.2, 0.0, 0.0), (800, 0.1, -0.2, 0.0, 0.0),
                           (880, -0.1, -0.4, 0.0, 0.0), (950, -0.2, 0.7, 0.0, 0.15), (1050, -0.35, 0.5, 0.0, 0.1), (1151, -0.3, 0.6, 0.0, 0.1)):
@@ -438,7 +440,7 @@ def aim_search(f, tgt):
     yaw = math.atan2(-d.x, d.y) + math.pi       # pivot local -Y faces the target
     pitch = math.atan2(d.z, d.to_2d().length)
     SEARCH.rotation_euler = (-pitch, 0, yaw); SEARCH.keyframe_insert("rotation_euler", frame=f)
-for f, tgt in ((1, (2.0, 14.0, 0.0)), (1243, (-4.0, 10.0, 3.0)), (1300, (-1.0, 12.0, 0.0)), (1380, (2.5, 14.0, 0.0)), (1430, (0.0, 11.5, 0.5)), (1450, (-0.2, 11.4, 1.0)), (1495, (0.6, 11.6, 1.2)), (2400, (0.6, 11.6, 1.2)), (2560, (-9.0, 16.0, 0.0)), (2815, (-12.0, 15.0, 0.0))):
+for f, tgt in ((1, (2.0, 14.0, 0.0)), (1243, (-4.0, 10.0, 3.0)), (1300, (-1.0, 12.0, 0.0)), (1380, (2.5, 14.0, 0.0)), (1430, (0.0, 11.5, 0.5)), (1450, (-0.2, 11.4, 1.0)), (1495, (0.6, 11.6, 1.2)), (1820, (0.6, 11.6, 1.2)), (1848, (5.05, 4.6, 1.75)), (1860, (5.0, 4.7, 1.8)), (1900, (0.6, 11.6, 1.2)), (2400, (0.6, 11.6, 1.2)), (2560, (-9.0, 16.0, 0.0)), (2815, (-12.0, 15.0, 0.0))):
     fs(f); tg = Vector(tgt)
     if 1450 <= f < 1496: tg = Wh(PRIS, "spine03")
     aim_search(f, tg)
@@ -456,7 +458,7 @@ for f in (1496, 1700, 1856):
     hold_bar(PR, "L", f, GP_S1, 1.46, PS + Vector((-0.55, -0.15, 0.95)))
 # right hand: rests on the sill beside the saw (1496-1690), grips it (1700), lifts it to the bar and saws (1725-1807)
 SILL_Z = 1.12
-SAW_REST = KM(Vector((5.38, 3.04, SILL_Z + 0.0165)), Vector((-1, -0.12, 0)), (0, 0, 1))
+SAW_REST = KM(Vector((5.44, 3.04, SILL_Z + 0.0165 * 1.5)), Vector((-1, -0.12, 0)), (0, 0, 1))
 key_basis(SAW, 1, SAW_REST)
 for f in (1496, 1600, 1680):
     surface_hand(PR, "R", f, Vector((5.42, 2.97, SILL_Z + 0.002)), Vector((0.1, 1, 0)), pose="relaxed", pole=PS + Vector((0.6, -0.2, 0.9)), skin=0.012)
@@ -475,8 +477,8 @@ def saw_pose(f):
     # blade horizontal, teeth toward +y into the bar; contact at blade local x = 0.14 +- stroke
     X = Vector((-1, 0, 0)); Y = Vector((0, -1, 0)); Z = X.cross(Y)
     R = Matrix((X, Y, Z)).transposed().to_4x4()
-    contact = Vector((BAR_X, 3.125 - 0.014 + depth + 0.0078, CUT_Z))
-    R.translation = contact - Matrix((X, Y, Z)).transposed() @ Vector((0.14 + stroke, 0.0, 0.0))
+    contact = Vector((BAR_X, 3.125 - 0.014 + depth + 0.0078 * SAW_S, CUT_Z))
+    R.translation = contact - Matrix((X, Y, Z)).transposed() @ Vector((0.14 * SAW_S + stroke, 0.0, 0.0))
     return R
 SAW.rotation_mode = 'QUATERNION'
 for f in sorted(set(list(range(1700, 1857, 2)) + [1856])):
@@ -575,8 +577,8 @@ P_BUNK = Vector((5.72, 1.45, 0.60)); B2_YAW = -90.0
 fs(2179)
 PZ2 = seat_snap(HP, PR, 2179, P_BUNK, B2_YAW, P_CL, 0.53, (5.72, 1.45), r=0.14); P_BUNK.z = PZ2
 FEET_B = {"L": Vector((5.28, 1.33, PR.BN["foot.L"].head_local.z)), "R": Vector((5.28, 1.58, PR.BN["foot.R"].head_local.z))}
-pris_seated(2179, 2620, pchip([(2179, 16.0), (2300, 20.0), (2450, 24.0), (2560, 20.0), (2620, 18.0)]), P_BUNK, B2_YAW, FEET_B,
-            twistf=lambda f: 4.0 * math.sin(f / 90.0), step=12)
+pris_seated(2179, 2620, lambda f: pchip([(2179, 16.0), (2300, 20.0), (2450, 24.0), (2560, 20.0), (2620, 18.0)])(f) + 5.0 * math.sin((f - 2179) / 17.0),
+            P_BUNK, B2_YAW, FEET_B, twistf=lambda f: 9.0 * math.sin(f / 45.0), step=8)
 # forearms on the thighs, hands loosely together over the knees
 for f in list(range(2179, 2621, 40)) + [2620]:
     fs(f)
@@ -586,7 +588,7 @@ for f in list(range(2179, 2621, 40)) + [2620]:
         fwd = yaw_dir(B2_YAW); lat = Vector((-fwd.y, fwd.x, 0)) * sg
         surface_hand(PR, s, f, kn + fwd * 0.07 - lat * 0.03 + Vector((0, 0, 0.055)), (fwd * 0.7 - lat * 0.5).normalized(), pose="relaxed",
                      pole=kn + lat * 0.4 + Vector((0, 0, 0.35)) - fwd * 0.2, normal=Vector((0, 0, -1)), skin=0.03)
-for f, yw, pt in ((2179, 0, 3), (2260, -18, 0), (2340, -6, 5), (2420, 10, 2), (2500, 0, 7), (2560, -4, 1), (2620, 0, 0)):
+for f, yw, pt in ((2179, 0, 3), (2225, -30, -12), (2270, -10, 6), (2310, 22, -8), (2350, 5, 8), (2395, -28, -14), (2440, 8, 4), (2480, 25, -10), (2520, 0, 6), (2560, -20, -6), (2620, 0, 0)):
     key_head(PR, f, yw, pt)
 for f, sm, br, sq in ((2179, -0.2, -0.3, 0.1), (2300, -0.3, -0.4, 0.2), (2450, -0.35, -0.2, 0.2), (2560, -0.1, 0.1, 0.1), (2620, 0.0, 0.0, 0.0)):
     key_face(PRIS, f, smile=sm, brow=br, squint=sq)
@@ -604,6 +606,52 @@ for m_ in bpy.data.materials:
             m_.node_tree.links.new(src, hs.inputs["Color"]); m_.node_tree.links.new(hs.outputs["Color"], nd.inputs['B'])
         for f, v in ((1, 0.0), (2240, 0.0), (2520, 0.85), (2815, 0.85)):
             nd.inputs["Factor"].default_value = v; nd.inputs["Factor"].keyframe_insert("default_value", frame=f)
+# ageing his face with the decades (2240-2520): MPFB's old skin texture (wrinkles, spots) blended into the same
+# skin, and a small sag shape key (jowls and cheeks a few mm down, under-eye bags); his eyebrows grey with the hair
+PB_ = O["Pris.body"]
+OLD = bpy.data.images.load("/root/.config/blender/5.2/extensions/.user/user_default/mpfb/data/skins/old_caucasian_male/old_lightskinned_male_diffuse.png")
+OLD.name = "old_lightskinned_male_diffuse"
+gnode = [n for n in PB_.data.materials[0].node_tree.nodes if n.type == 'GROUP'][0]; gt = gnode.node_tree
+dt = gt.nodes["DiffuseTexture"]
+ot = gt.nodes.new("ShaderNodeTexImage"); ot.image = OLD; ot.name = "OldTexture"
+if dt.inputs["Vector"].is_linked: gt.links.new(dt.inputs["Vector"].links[0].from_socket, ot.inputs["Vector"])
+mx = gt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.name = "AGE_SKIN"
+outs = list(dt.outputs["Color"].links)
+gt.links.new(dt.outputs["Color"], mx.inputs["A"]); gt.links.new(ot.outputs["Color"], mx.inputs["B"])
+for lk in outs: gt.links.new(mx.outputs["Result"], lk.to_socket)
+for f, v in ((1, 0.0), (2240, 0.0), (2520, 0.85), (2815, 0.85)):
+    mx.inputs["Factor"].default_value = v; mx.inputs["Factor"].keyframe_insert("default_value", frame=f)
+me = PB_.data
+if not me.shape_keys: PB_.shape_key_add(name="Basis")
+sag = PB_.shape_key_add(name="age_sag")
+eyeL = PR.BN["eye.L"].head_local; hd_ = PR.BN["head"].head_local
+ez = eyeL.z; fy = eyeL.y
+for i, v in enumerate(me.vertices):
+    co = v.co; dx = abs(co.x)
+    if co.y > fy + 0.06 or co.y < fy - 0.05: continue           # face front only
+    # jowls / lower cheeks: between mouth and chin, lateral
+    if ez - 0.135 < co.z < ez - 0.045 and 0.025 < dx < 0.075:
+        w = min(1.0, (dx - 0.025) / 0.03) * math.sin(math.pi * (co.z - (ez - 0.135)) / 0.09)
+        sag.data[i].co = co + Vector((0, 0.0015 * w, -0.0045 * w))
+    # under-eye bags
+    elif ez - 0.032 < co.z < ez - 0.012 and 0.012 < dx < 0.048:
+        w = math.sin(math.pi * (co.z - (ez - 0.032)) / 0.02) * math.sin(math.pi * (dx - 0.012) / 0.036)
+        sag.data[i].co = co + Vector((0, -0.0016 * w, -0.0008 * w))
+for f, v in ((1, 0.0), (2240, 0.0), (2520, 1.0), (2815, 1.0)):
+    sag.value = v; sag.keyframe_insert("value", frame=f)
+for c_ in PRIS.children:
+    if c_.type == 'MESH' and "eyebrow" in c_.name.lower():
+        for m_ in c_.data.materials:
+            p_ = m_.node_tree.nodes.get("Principled BSDF")
+            src_ = p_.inputs["Base Color"].links[0].from_socket if p_ and p_.inputs["Base Color"].is_linked else None
+            if src_ is None: continue
+            hs = m_.node_tree.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.0; hs.inputs["Value"].default_value = 3.0
+            mxb = m_.node_tree.nodes.new("ShaderNodeMix"); mxb.data_type = 'RGBA'
+            m_.node_tree.links.new(src_, hs.inputs["Color"]); m_.node_tree.links.new(src_, mxb.inputs["A"]); m_.node_tree.links.new(hs.outputs["Color"], mxb.inputs["B"])
+            m_.node_tree.links.new(mxb.outputs["Result"], p_.inputs["Base Color"])
+            for f, v in ((1, 0.0), (2240, 0.0), (2520, 0.8), (2815, 0.8)):
+                mxb.inputs["Factor"].default_value = v; mxb.inputs["Factor"].keyframe_insert("default_value", frame=f)
+log("ageing: skin mix, sag shape key, eyebrows")
 # time-lapse light through the window: day/night cycles (sun patch sweeps), then dusk for the ending
 SW = O["SOL_Win"]
 for f in range(1, 2816, 6):
@@ -627,7 +675,7 @@ for f in list(range(2621, 2816, 12)) + [2815]:
     key_spine(PR, f, flex=5.0 + 0.7 * br)
 for f in (2621, 2815):
     hold_bar(PR, "L", f, GP_S1, 1.46, PS2 + Vector((-0.55, -0.15, 0.95)))
-    hold_bar(PR, "R", f, GP_S2, 1.38, PS2 + Vector((0.55, -0.15, 0.9)))
+    hold_bar(PR, "R", f, GP_S2, 1.46, PS2 + Vector((0.55, -0.15, 0.95)))
 for f, tgt in ((2621, Vector((5.2, 10.4, 0.3))), (2700, Vector((5.2, 10.4, 0.3))), (2760, Vector((5.1, 9.0, 1.2))), (2815, Vector((5.1, 8.0, 1.4)))):
     look_at(PR, f, tgt, blend=0.85)
 for f, sm, br in ((2621, 0.0, 0.2), (2720, 0.15, 0.3), (2815, 0.25, 0.2)):

@@ -22,7 +22,7 @@ em_ = nt_.nodes.new("ShaderNodeEmission"); tr_ = nt_.nodes.new("ShaderNodeBsdfTr
 em_.inputs["Color"].default_value = (0.85, 0.92, 1.0, 1)
 nt_.links.new(tr_.outputs[0], mx_.inputs[1]); nt_.links.new(em_.outputs[0], mx_.inputs[2]); nt_.links.new(mx_.outputs[0], nt_.nodes["Material Output"].inputs["Surface"])
 GS.data.materials.append(mg)
-for f, v, s_ in ((1, 0.0, 0.0), (1849, 0.0, 0.0), (1856, 1.0, 40.0), (1859, 0.0, 0.0), (2178, 0.0, 0.0), (2179, 1.0, 30.0), (2215, 0.0, 0.0)):
+for f, v, s_ in ((1, 0.0, 0.0), (1488, 0.0, 0.0), (1494, 1.0, 30.0), (1504, 0.0, 0.0), (2178, 0.0, 0.0), (2179, 1.0, 30.0), (2215, 0.0, 0.0)):
     mx_.inputs["Fac"].default_value = v; mx_.inputs["Fac"].keyframe_insert("default_value", frame=f)
     em_.inputs["Strength"].default_value = s_; em_.inputs["Strength"].keyframe_insert("default_value", frame=f)
 
@@ -43,10 +43,10 @@ SEGS = [
     (30,  lambda: P(0.78, 0.28, 1.31), lambda: FACE_A(30), 28),
     (44,  lambda: P(0.72, 0.21, 1.24), lambda: GP(44), 52),
     (63,  lambda: P(0.705, 0.18, 1.21), lambda: GP(63), 70),
-    (120, lambda: P(0.700, 0.145, 1.15), lambda: GP(120), 92),
-    (181, lambda: P(0.708, 0.125, 1.12), lambda: GP(181), 100),
-    (200, lambda: P(0.74, 0.22, 1.25), lambda: GP(200).lerp(FACE_A(200), 0.6), 40),
-    (220, lambda: P(0.82, 0.32, 1.32), lambda: FACE_A(220), 30),
+    (116, lambda: P(0.700, 0.14, 1.15), lambda: GP(116), 95),
+    (140, lambda: P(0.76, 0.24, 1.27), lambda: FACE_A(140).lerp(GP(140), 0.3), 34),
+    (181, lambda: P(0.84, 0.36, 1.31), lambda: FACE_A(181), 32),
+    (220, lambda: P(0.86, 0.38, 1.30), lambda: FACE_A(220), 30),
     (255, lambda: P(1.30, 0.55, 1.06), lambda: ow(FILED, 255, (0.03, 0, 0)).lerp(FACE_A(255), 0.30), 34),
     (300, lambda: P(1.28, 0.62, 1.00), lambda: ow(FILED, 300, (0.045, -0.008, 0)), 42),
     (360, lambda: P(1.23, 0.70, 0.96), lambda: ow(FILED, 360, (0.045, -0.008, 0)), 46),
@@ -97,18 +97,17 @@ SEGS = [
     (1475, lambda: runner(1475) + P(1.2, 1.8, 0.45), lambda: runner(1475).lerp(lens_pt(1475), 0.25), 28),
     (1495, lambda: runner(1495) + P(0.6, 1.0, 0.75), lambda: lens_pt(1495), 34),
   ],
-  [  # E: solitary: out of the door slot's light -> him at the window -> the saw -> sawing the bar -> the window glare
-    (1496, lambda: P(5.05, 0.075, 1.50), lambda: P(5.05, 0.0, 1.50), 30),
-    (1525, lambda: P(5.00, 0.85, 1.62), lambda: P(5.05, 0.0, 1.45), 24),
-    (1560, lambda: P(4.55, 2.55, 1.70), lambda: hd(PRIS, 1560), 26),
-    (1610, lambda: P(4.48, 2.90, 1.62), lambda: hd(PRIS, 1610).lerp(P(5.1, 3.2, 1.6), 0.3), 26),
-    (1650, lambda: P(4.70, 2.25, 1.75), lambda: hd(PRIS, 1650), 26),
-    (1680, lambda: P(5.62, 2.45, 1.62), lambda: P(5.36, 3.04, 1.14).lerp(hd(PRIS, 1680), 0.4), 28),
-    (1700, lambda: P(5.62, 2.60, 1.50), lambda: P(5.36, 3.04, 1.15).lerp(hd(PRIS, 1700), 0.3), 30),
-    (1730, lambda: P(5.66, 2.70, 1.56), lambda: P(5.24, 3.10, 1.31).lerp(hd(PRIS, 1730), 0.3), 30),
-    (1790, lambda: P(5.62, 2.76, 1.50), lambda: P(5.23, 3.11, 1.30).lerp(hd(PRIS, 1790), 0.2), 34),
-    (1830, lambda: P(5.50, 2.80, 1.55), lambda: P(5.18, 3.3, 1.42), 30),
-    (1857, lambda: P(5.45, 2.95, 1.62), lambda: P(5.10, 3.75, 1.44), 30),
+  [  # E: solitary, seen from OUTSIDE the barred window (his face between the bars): out of the window glare -> him
+     #    looking out -> the saw on the sill -> sawing the bar (his face above it) -> the searchlight finds the window
+    (1496, lambda: P(5.10, 4.30, 1.60), lambda: hd(PRIS, 1496), 30),
+    (1530, lambda: P(5.10, 4.05, 1.56), lambda: hd(PRIS, 1530), 34),
+    (1600, lambda: P(5.06, 3.86, 1.52), lambda: hd(PRIS, 1600), 36),
+    (1650, lambda: P(5.20, 3.80, 1.42), lambda: P(5.42, 3.04, 1.15).lerp(hd(PRIS, 1650), 0.45), 34),
+    (1700, lambda: P(5.22, 3.74, 1.38), lambda: P(5.42, 3.04, 1.16).lerp(hd(PRIS, 1700), 0.35), 34),
+    (1730, lambda: P(5.18, 3.64, 1.40), lambda: P(5.24, 3.10, 1.31).lerp(hd(PRIS, 1730), 0.40), 34),
+    (1790, lambda: P(5.14, 3.60, 1.42), lambda: P(5.23, 3.11, 1.30).lerp(hd(PRIS, 1790), 0.40), 38),
+    (1830, lambda: P(5.12, 3.82, 1.50), lambda: hd(PRIS, 1830), 32),
+    (1857, lambda: P(5.00, 4.45, 1.85), lambda: lens_pt(1857), 30),
   ],
   [  # F: the corridor: out of the doorway's daylight -> the toothpaste "gun" -> pointed at the guards -> he runs out
     (1858, lambda: P(-7.90, -0.55, 1.62), lambda: P(-9.3, -1.2, 1.40).lerp(hd(PRIS, 1858), 0.6), 30),
@@ -123,8 +122,8 @@ SEGS = [
   ],
   [  # G: the decades in solitary -> out through the window to the protest at the fence -> back to the old man at the bars
     (2179, lambda: P(5.10, 2.88, 1.45), lambda: P(5.10, 3.7, 1.45), 30),
-    (2215, lambda: P(4.70, 2.55, 1.40), lambda: P(4.12, 2.2, 1.25), 26),
-    (2265, lambda: P(4.62, 1.95, 1.32), lambda: P(4.12, 1.45, 1.15).lerp(hd(PRIS, 2265), 0.25), 26),
+    (2205, lambda: P(4.45, 2.60, 1.35), lambda: P(4.12, 1.9, 1.2).lerp(hd(PRIS, 2205), 0.5), 24),
+    (2265, lambda: P(4.42, 2.25, 1.30), lambda: P(4.12, 1.5, 1.15).lerp(hd(PRIS, 2265), 0.55), 24),
     (2330, lambda: P(4.70, 1.20, 1.05), lambda: hd(PRIS, 2330), 28),
     (2440, lambda: P(4.98, 1.35, 1.10), lambda: hd(PRIS, 2440), 34),
     (2500, lambda: P(5.05, 0.72, 1.45), lambda: hd(PRIS, 2500), 30),
@@ -132,14 +131,14 @@ SEGS = [
     (2580, lambda: P(5.10, 2.05, 1.48), lambda: P(5.10, 3.2, 1.44), 34),
     (2600, lambda: P(5.10, 2.90, 1.44), lambda: P(5.10, 4.0, 1.46), 35),
     (2612, lambda: P(5.10, 3.42, 1.50), lambda: P(5.10, 6.0, 1.9), 35),
-    (2636, lambda: P(5.10, 6.4, 3.4), lambda: P(5.2, 10.2, 2.6), 30),
-    (2656, lambda: P(5.20, 9.3, 6.2), lambda: P(5.2, 10.6, 0.6), 28),
-    (2668, lambda: P(5.22, 10.9, 4.9), lambda: P(5.2, 10.5, 0.6), 28),
-    (2684, lambda: P(5.25, 11.75, 1.35), lambda: P(5.15, 10.3, 0.55), 30),
-    (2700, lambda: P(5.22, 11.85, 1.45), lambda: P(5.15, 10.25, 0.75), 30),
-    (2708, lambda: P(5.20, 10.9, 4.9), lambda: P(5.1, 6.0, 2.5), 30),
-    (2716, lambda: P(5.18, 9.6, 6.0), lambda: P(5.1, 3.2, 1.6), 30),
-    (2742, lambda: P(5.12, 5.2, 2.1), lambda: P(5.11, 2.9, 1.65), 34),
+    (2628, lambda: P(5.10, 6.2, 3.6), lambda: P(5.2, 10.3, 2.4), 30),
+    (2642, lambda: P(5.20, 9.3, 6.0), lambda: P(5.2, 10.6, 0.6), 28),
+    (2652, lambda: P(5.22, 10.9, 4.8), lambda: P(5.2, 10.5, 0.6), 28),
+    (2664, lambda: P(5.25, 11.70, 1.35), lambda: P(5.15, 10.3, 0.55), 30),
+    (2676, lambda: P(5.22, 11.80, 1.45), lambda: P(5.15, 10.25, 0.75), 30),
+    (2686, lambda: P(5.20, 10.9, 4.9), lambda: P(5.1, 6.0, 2.5), 30),
+    (2696, lambda: P(5.18, 9.6, 5.8), lambda: P(5.1, 3.2, 1.6), 30),
+    (2725, lambda: P(5.12, 5.0, 2.0), lambda: hd(PRIS, 2725), 34),
     (2768, lambda: P(5.10, 3.98, 1.66), lambda: hd(PRIS, 2768), 42),
     (2815, lambda: P(5.10, 4.38, 1.62), lambda: hd(PRIS, 2815), 40),
   ],
