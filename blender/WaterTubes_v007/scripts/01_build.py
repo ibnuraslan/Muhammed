@@ -136,11 +136,10 @@ for o in [o for o in bpy.data.collections["Houses"].objects if o.type == 'MESH' 
     to_col(pl, bpy.data.collections["Houses"])
 add_mud(M_FOUND)
 # the fence between his lot and the east neighbour (it falls in the flood)
-for i, n_ in enumerate(("Fence_0", "Fence_1", "Fence_2")):
-    if i == 0: continue
+for i, n_ in enumerate(()):
     f = O[n_]; f.location = (13.2, -9.4 + i * 3.1, 0.0); f.rotation_euler = (0, 0, 0)
 O["WetSofa"].location = (22.3, -7.9, 0.0); O["WetSofa"].rotation_euler = (0, 0, math.radians(-34))
-bpy.data.objects.remove(O["Fence_0"], do_unlink=True)                   # keep the lens clear on the street side
+for n_ in ("Fence_0", "Fence_1", "Fence_2"): bpy.data.objects.remove(O[n_], do_unlink=True)   # keep the lens clear on the swings
 O["Shrub_22"].location = (12.2, -5.6, 0.0)
 O["Lamp_4_-11.3"].location.x = 36.0                                       # out of the B4 line of sight                              # was on the tube line
 O["Tree_1"].location = (12.8, 2.2, 0.0)                                 # was in the camera path by the neighbour
@@ -437,7 +436,7 @@ def flood_material():
     l.new(nz.outputs["Fac"], pat.inputs["Value"])
     cell = n.new("ShaderNodeMapRange"); cell.inputs["From Min"].default_value = 0.08; cell.inputs["From Max"].default_value = 0.0
     l.new(vor.outputs["Distance"], cell.inputs["Value"])
-    mx_ = n.new("ShaderNodeMath"); mx_.operation = 'MAXIMUM'; l.new(pat.outputs[0], mx_.inputs[0]); l.new(cell.outputs[0], mx_.inputs[1])
+    mx_ = n.new("ShaderNodeMath"); mx_.operation = 'MULTIPLY_ADD'; l.new(cell.outputs[0], mx_.inputs[0]); mx_.inputs[1].default_value = 0.25; l.new(pat.outputs[0], mx_.inputs[2])   # mostly streaky foam, faint cells
     l.new(fo.outputs["Fac"], mul.inputs[0]); l.new(mx_.outputs[0], mul.inputs[1])
     pw = n.new("ShaderNodeMath"); pw.operation = 'MINIMUM'; pw.inputs[1].default_value = 1.0
     add = n.new("ShaderNodeMath"); add.operation = 'MULTIPLY_ADD'; l.new(mul.outputs[0], add.inputs[0]); add.inputs[1].default_value = 1.6
@@ -448,7 +447,7 @@ def flood_material():
     cr = n.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.045, 0.020, 0.005, 1); cr.color_ramp.elements[1].color = (0.15, 0.068, 0.018, 1)
     l.new(nz.outputs["Fac"], cr.inputs["Fac"])
     col_ = n.new("ShaderNodeMix"); col_.data_type = 'RGBA'; l.new(pw.outputs[0], col_.inputs['Factor'])
-    l.new(cr.outputs["Color"], col_.inputs['A']); col_.inputs['B'].default_value = (0.70, 0.60, 0.46, 1)
+    l.new(cr.outputs["Color"], col_.inputs['A']); col_.inputs['B'].default_value = (0.62, 0.50, 0.36, 1)
     l.new(col_.outputs['Result'], p.inputs["Base Color"])
     rg = n.new("ShaderNodeMapRange"); l.new(pw.outputs[0], rg.inputs["Value"]); rg.inputs["To Min"].default_value = 0.03; rg.inputs["To Max"].default_value = 0.6
     l.new(rg.outputs[0], p.inputs["Roughness"])
