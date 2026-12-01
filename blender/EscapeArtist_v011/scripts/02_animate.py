@@ -326,12 +326,13 @@ def sd_pose(f):
 SD_REST = KM(Vector((WX + 0.20, BENCH_Y - 0.115, BENCH_TOP + 0.0215 + 0.008)), Vector((-1, 0.3, 0)), (0, 0, 1))
 key_basis(SCREW, 1, SD_REST); set_interp(SCREW, 'CONSTANT')
 SCREW.hide_render = True; SCREW.hide_viewport = True
-RIM = G1.location + Vector((-0.010, -0.058, 0.004))       # the front of the big gear's rim, toward him
+GBY_ = BENCH_Y - 0.10
 for f in list(range(536, 800, 8)) + [799]:
     nud = 0.012 * math.sin((f - 536) / 14.0) if 590 <= f <= 770 else 0.0
     lift = 0.0 if 580 <= f <= 775 else 0.035
-    surface_hand(BRc, "R", f, RIM + Vector((nud, -0.070, 0.020 + lift)), Vector((0.0, 1.0, -0.62)), pose="point",
-                 pole=PBY + Vector((-0.35, 0.10, 0.55)), normal=Vector((0, 0, -1)), skin=0.02)
+    # his right hand rests flat on the board beside the spinning gear train he built (a real contact, no hover)
+    surface_hand(BRc, "R", f, Vector((WX + 0.235, GBY_ - 0.055 + 0.25 * nud, BENCH_TOP + 0.021)), Vector((-0.15, 1.0, 0.0)), pose="relaxed",
+                 pole=PBY + Vector((-0.35, 0.10, 0.55)), normal=Vector((0, 0, -1)), skin=0.012)
 # the hand that laid it down: lower it onto the board beside the tool at 800 (hidden by the camera move to the toolbox)
 surface_hand(BRc, "R", 806, Vector((WX + 0.22, BENCH_Y - 0.16, BENCH_TOP + 0.022)), Vector((0.3, 1, 0)), pose="relaxed", pole=PBY + Vector((-0.4, 0.1, 0.5)))
 surface_hand(BRc, "R", 1151, Vector((WX + 0.22, BENCH_Y - 0.16, BENCH_TOP + 0.022)), Vector((0.3, 1, 0)), pose="relaxed", pole=PBY + Vector((-0.4, 0.1, 0.5)))
