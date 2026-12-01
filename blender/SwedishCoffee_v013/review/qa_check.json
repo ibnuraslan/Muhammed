@@ -1,0 +1,2529 @@
+{
+ "frames": {
+  "49": [
+   [
+    "CLAW",
+    "Guard.L curl 75"
+   ]
+  ],
+  "55": [
+   [
+    "CLAW",
+    "Guard.L curl 74"
+   ]
+  ],
+  "61": [
+   [
+    "CLAW",
+    "Guard.L curl 73"
+   ]
+  ],
+  "67": [
+   [
+    "CLAW",
+    "Guard.L curl 72"
+   ]
+  ],
+  "73": [
+   [
+    "CLAW",
+    "Guard.L curl 71"
+   ]
+  ],
+  "79": [
+   [
+    "CLAW",
+    "Guard.L curl 69"
+   ]
+  ],
+  "85": [
+   [
+    "CLAW",
+    "Guard.L curl 68"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "91": [
+   [
+    "CLAW",
+    "Guard.L curl 67"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 37 deg (index vs little)"
+   ]
+  ],
+  "97": [
+   [
+    "CLAW",
+    "Guard.L curl 66"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "103": [
+   [
+    "CLAW",
+    "Guard.L curl 65"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 45 deg (index vs little)"
+   ]
+  ],
+  "109": [
+   [
+    "CLAW",
+    "Guard.L curl 64"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "115": [
+   [
+    "CLAW",
+    "Guard.L curl 64"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 53 deg (index vs little)"
+   ]
+  ],
+  "121": [
+   [
+    "CLAW",
+    "Guard.L curl 63"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 56 deg (index vs little)"
+   ]
+  ],
+  "127": [
+   [
+    "CLAW",
+    "Guard.L curl 62"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 59 deg (index vs little)"
+   ]
+  ],
+  "133": [
+   [
+    "CLAW",
+    "Guard.L curl 62"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 61 deg (index vs little)"
+   ]
+  ],
+  "523": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "571": [
+   [
+    "CLAW",
+    "Guard.L curl 60"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 35 deg (index vs little)"
+   ]
+  ],
+  "577": [
+   [
+    "CLAW",
+    "Guard.L curl 60"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 59 deg (index vs little)"
+   ]
+  ],
+  "589": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 86 deg (index vs little)"
+   ]
+  ],
+  "595": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ],
+   [
+    "CLAW",
+    "Guard.L curl 68"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 64 deg (index vs little)"
+   ]
+  ],
+  "601": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ],
+   [
+    "CLAW",
+    "Guard.L curl 73"
+   ],
+   [
+    "FAN",
+    "Guard.L fingers fanned 39 deg (index vs little)"
+   ]
+  ],
+  "607": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ],
+   [
+    "PROPMOVE",
+    "EX_BeanSpill moves 0.9 cm with no hand on it (nearest finger 143 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean10 moves 22.4 cm with no hand on it (nearest finger 141 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean12 moves 14.3 cm with no hand on it (nearest finger 148 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean15 moves 17.3 cm with no hand on it (nearest finger 141 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean16 moves 20.1 cm with no hand on it (nearest finger 136 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean18 moves 27.0 cm with no hand on it (nearest finger 140 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean22 moves 15.8 cm with no hand on it (nearest finger 142 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean4 moves 23.4 cm with no hand on it (nearest finger 140 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean5 moves 26.8 cm with no hand on it (nearest finger 139 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean8 moves 19.3 cm with no hand on it (nearest finger 138 cm)"
+   ]
+  ],
+  "613": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ],
+   [
+    "PROPMOVE",
+    "EX_BeanSpill moves 0.5 cm with no hand on it (nearest finger 137 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean0 moves 18.7 cm with no hand on it (nearest finger 143 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean10 moves 22.7 cm with no hand on it (nearest finger 141 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean11 moves 24.2 cm with no hand on it (nearest finger 146 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean12 moves 13.6 cm with no hand on it (nearest finger 152 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean13 moves 14.8 cm with no hand on it (nearest finger 141 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean14 moves 23.1 cm with no hand on it (nearest finger 143 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean15 moves 15.7 cm with no hand on it (nearest finger 145 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean16 moves 17.9 cm with no hand on it (nearest finger 133 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean18 moves 26.6 cm with no hand on it (nearest finger 138 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean19 moves 19.1 cm with no hand on it (nearest finger 137 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean2 moves 16.7 cm with no hand on it (nearest finger 146 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean21 moves 19.0 cm with no hand on it (nearest finger 145 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean22 moves 16.9 cm with no hand on it (nearest finger 142 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean23 moves 25.4 cm with no hand on it (nearest finger 147 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean3 moves 18.1 cm with no hand on it (nearest finger 136 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean4 moves 23.1 cm with no hand on it (nearest finger 140 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean5 moves 26.2 cm with no hand on it (nearest finger 136 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean6 moves 24.8 cm with no hand on it (nearest finger 146 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean7 moves 25.8 cm with no hand on it (nearest finger 136 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean8 moves 21.8 cm with no hand on it (nearest finger 141 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean9 moves 23.4 cm with no hand on it (nearest finger 138 cm)"
+   ]
+  ],
+  "619": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean0 moves 15.7 cm with no hand on it (nearest finger 142 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean1 moves 26.1 cm with no hand on it (nearest finger 151 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean10 moves 24.2 cm with no hand on it (nearest finger 147 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean11 moves 25.8 cm with no hand on it (nearest finger 155 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean12 moves 18.7 cm with no hand on it (nearest finger 164 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean13 moves 18.3 cm with no hand on it (nearest finger 146 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean14 moves 19.4 cm with no hand on it (nearest finger 143 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean15 moves 19.4 cm with no hand on it (nearest finger 156 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean16 moves 22.0 cm with no hand on it (nearest finger 140 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean17 moves 21.9 cm with no hand on it (nearest finger 141 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean19 moves 21.9 cm with no hand on it (nearest finger 141 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean2 moves 19.8 cm with no hand on it (nearest finger 153 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean20 moves 23.1 cm with no hand on it (nearest finger 152 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean21 moves 21.3 cm with no hand on it (nearest finger 155 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean22 moves 16.2 cm with no hand on it (nearest finger 143 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean23 moves 25.6 cm with no hand on it (nearest finger 157 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean3 moves 20.1 cm with no hand on it (nearest finger 139 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean4 moves 23.5 cm with no hand on it (nearest finger 146 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean6 moves 26.3 cm with no hand on it (nearest finger 157 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean7 moves 23.1 cm with no hand on it (nearest finger 130 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean8 moves 20.5 cm with no hand on it (nearest finger 144 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean9 moves 22.1 cm with no hand on it (nearest finger 137 cm)"
+   ]
+  ],
+  "625": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean0 moves 18.4 cm with no hand on it (nearest finger 150 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean1 moves 27.9 cm with no hand on it (nearest finger 166 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean12 moves 13.0 cm with no hand on it (nearest finger 167 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean13 moves 15.5 cm with no hand on it (nearest finger 146 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean14 moves 20.3 cm with no hand on it (nearest finger 152 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean15 moves 20.7 cm with no hand on it (nearest finger 170 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean16 moves 18.3 cm with no hand on it (nearest finger 142 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean17 moves 22.0 cm with no hand on it (nearest finger 149 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean19 moves 19.7 cm with no hand on it (nearest finger 144 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean2 moves 16.3 cm with no hand on it (nearest finger 153 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean20 moves 25.7 cm with no hand on it (nearest finger 166 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean21 moves 20.8 cm with no hand on it (nearest finger 165 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean22 moves 14.9 cm with no hand on it (nearest finger 139 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean3 moves 20.7 cm with no hand on it (nearest finger 146 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean7 moves 24.3 cm with no hand on it (nearest finger 136 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean9 moves 25.1 cm with no hand on it (nearest finger 146 cm)"
+   ]
+  ],
+  "631": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean0 moves 19.8 cm with no hand on it (nearest finger 162 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean12 moves 13.0 cm with no hand on it (nearest finger 170 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean13 moves 14.8 cm with no hand on it (nearest finger 145 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean14 moves 25.3 cm with no hand on it (nearest finger 170 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean15 moves 8.0 cm with no hand on it (nearest finger 173 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean16 moves 14.7 cm with no hand on it (nearest finger 139 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean17 moves 26.2 cm with no hand on it (nearest finger 166 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean2 moves 16.3 cm with no hand on it (nearest finger 154 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean22 moves 12.3 cm with no hand on it (nearest finger 138 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean3 moves 18.1 cm with no hand on it (nearest finger 144 cm)"
+   ]
+  ],
+  "637": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 2%"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean0 moves 15.7 cm with no hand on it (nearest finger 165 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean11 moves 16.2 cm with no hand on it (nearest finger 171 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean13 moves 7.7 cm with no hand on it (nearest finger 145 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean19 moves 6.4 cm with no hand on it (nearest finger 140 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean2 moves 5.4 cm with no hand on it (nearest finger 153 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean21 moves 2.2 cm with no hand on it (nearest finger 169 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean3 moves 6.0 cm with no hand on it (nearest finger 144 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean7 moves 23.0 cm with no hand on it (nearest finger 150 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "EX_FlyBean9 moves 17.9 cm with no hand on it (nearest finger 143 cm)"
+   ]
+  ],
+  "643": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 1%"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ]
+  ],
+  "673": [
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ]
+  ],
+  "817": [
+   [
+    "CLAW",
+    "TwinA.R curl 49"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 53 deg (index vs little)"
+   ]
+  ],
+  "823": [
+   [
+    "CLAW",
+    "TwinA.R curl 53"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 57 deg (index vs little)"
+   ]
+  ],
+  "829": [
+   [
+    "CLAW",
+    "TwinA.R curl 52"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 57 deg (index vs little)"
+   ]
+  ],
+  "835": [
+   [
+    "CLAW",
+    "TwinA.R curl 51"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 55 deg (index vs little)"
+   ]
+  ],
+  "841": [
+   [
+    "CLAW",
+    "TwinA.R curl 49"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 53 deg (index vs little)"
+   ]
+  ],
+  "847": [
+   [
+    "CLAW",
+    "TwinA.R curl 47"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 51 deg (index vs little)"
+   ]
+  ],
+  "853": [
+   [
+    "CLAW",
+    "TwinA.R curl 45"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 48 deg (index vs little)"
+   ]
+  ],
+  "859": [
+   [
+    "CLAW",
+    "TwinA.R curl 43"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 45 deg (index vs little)"
+   ]
+  ],
+  "865": [
+   [
+    "CLAW",
+    "TwinA.R curl 40"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 42 deg (index vs little)"
+   ]
+  ],
+  "871": [
+   [
+    "CLAW",
+    "TwinA.R curl 37"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 38 deg (index vs little)"
+   ]
+  ],
+  "877": [
+   [
+    "CLAW",
+    "TwinA.R curl 34"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 35 deg (index vs little)"
+   ]
+  ],
+  "883": [
+   [
+    "CLAW",
+    "TwinA.R curl 31"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 31 deg (index vs little)"
+   ]
+  ],
+  "937": [
+   [
+    "CLAW",
+    "TwinB.R curl 33"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 33 deg (index vs little)"
+   ]
+  ],
+  "943": [
+   [
+    "CLAW",
+    "TwinB.R curl 51"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 55 deg (index vs little)"
+   ]
+  ],
+  "949": [
+   [
+    "CLAW",
+    "TwinB.R curl 53"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 57 deg (index vs little)"
+   ]
+  ],
+  "955": [
+   [
+    "CLAW",
+    "TwinB.R curl 52"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 56 deg (index vs little)"
+   ]
+  ],
+  "961": [
+   [
+    "CLAW",
+    "TwinB.R curl 51"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 55 deg (index vs little)"
+   ]
+  ],
+  "967": [
+   [
+    "CLAW",
+    "TwinB.R curl 49"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 53 deg (index vs little)"
+   ]
+  ],
+  "973": [
+   [
+    "CLAW",
+    "TwinB.R curl 47"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 50 deg (index vs little)"
+   ]
+  ],
+  "979": [
+   [
+    "CLAW",
+    "TwinB.R curl 44"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 47 deg (index vs little)"
+   ]
+  ],
+  "985": [
+   [
+    "CLAW",
+    "TwinB.R curl 41"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 44 deg (index vs little)"
+   ]
+  ],
+  "991": [
+   [
+    "CLAW",
+    "TwinB.R curl 38"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 40 deg (index vs little)"
+   ]
+  ],
+  "997": [
+   [
+    "CLAW",
+    "TwinB.R curl 35"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 36 deg (index vs little)"
+   ]
+  ],
+  "1003": [
+   [
+    "CLAW",
+    "TwinB.R curl 33"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 33 deg (index vs little)"
+   ]
+  ],
+  "1057": [
+   [
+    "CLAW",
+    "TwinA.R curl 42"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 45 deg (index vs little)"
+   ]
+  ],
+  "1063": [
+   [
+    "CLAW",
+    "TwinA.R curl 53"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 57 deg (index vs little)"
+   ]
+  ],
+  "1069": [
+   [
+    "CLAW",
+    "TwinA.R curl 51"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 55 deg (index vs little)"
+   ]
+  ],
+  "1075": [
+   [
+    "CLAW",
+    "TwinA.R curl 48"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 52 deg (index vs little)"
+   ]
+  ],
+  "1081": [
+   [
+    "CLAW",
+    "TwinA.R curl 44"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 47 deg (index vs little)"
+   ]
+  ],
+  "1087": [
+   [
+    "CLAW",
+    "TwinA.R curl 39"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.5 cm with no hand on it (nearest finger 44 cm)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "1093": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 35"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 48"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 35 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 51 deg (index vs little)"
+   ]
+  ],
+  "1099": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 52"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 30 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 57 deg (index vs little)"
+   ]
+  ],
+  "1105": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 50"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 54 deg (index vs little)"
+   ]
+  ],
+  "1111": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 46"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.6 cm with no hand on it (nearest finger 53 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 50 deg (index vs little)"
+   ]
+  ],
+  "1117": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 42"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.8 cm with no hand on it (nearest finger 54 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 44 deg (index vs little)"
+   ]
+  ],
+  "1123": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 37"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.8 cm with no hand on it (nearest finger 42 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.7 cm with no hand on it (nearest finger 53 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 38 deg (index vs little)"
+   ]
+  ],
+  "1129": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 31"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.8 cm with no hand on it (nearest finger 42 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 31 deg (index vs little)"
+   ]
+  ],
+  "1135": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 53"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.6 cm with no hand on it (nearest finger 41 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 57 deg (index vs little)"
+   ]
+  ],
+  "1141": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 52"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 56 deg (index vs little)"
+   ]
+  ],
+  "1147": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 49"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 53 deg (index vs little)"
+   ]
+  ],
+  "1153": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 45"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.7 cm with no hand on it (nearest finger 47 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 48 deg (index vs little)"
+   ]
+  ],
+  "1159": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 40"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.6 cm with no hand on it (nearest finger 40 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.9 cm with no hand on it (nearest finger 46 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 42 deg (index vs little)"
+   ]
+  ],
+  "1165": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 35"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.9 cm with no hand on it (nearest finger 39 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.9 cm with no hand on it (nearest finger 47 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 36 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 30 deg (index vs little)"
+   ]
+  ],
+  "1171": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 53"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.9 cm with no hand on it (nearest finger 39 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.6 cm with no hand on it (nearest finger 44 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 29 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 57 deg (index vs little)"
+   ]
+  ],
+  "1177": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 51"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.7 cm with no hand on it (nearest finger 38 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 56 deg (index vs little)"
+   ]
+  ],
+  "1183": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 48"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 52 deg (index vs little)"
+   ]
+  ],
+  "1189": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 44"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 47 deg (index vs little)"
+   ]
+  ],
+  "1195": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 39"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.7 cm with no hand on it (nearest finger 52 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 41 deg (index vs little)"
+   ]
+  ],
+  "1201": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 34"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.6 cm with no hand on it (nearest finger 37 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.9 cm with no hand on it (nearest finger 49 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 35 deg (index vs little)"
+   ]
+  ],
+  "1207": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 42"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.8 cm with no hand on it (nearest finger 36 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.8 cm with no hand on it (nearest finger 45 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 45 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 28 deg (index vs little)"
+   ]
+  ],
+  "1213": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 52"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.9 cm with no hand on it (nearest finger 36 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.6 cm with no hand on it (nearest finger 43 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 57 deg (index vs little)"
+   ]
+  ],
+  "1219": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 51"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.7 cm with no hand on it (nearest finger 36 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 55 deg (index vs little)"
+   ]
+  ],
+  "1225": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 47"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 51 deg (index vs little)"
+   ]
+  ],
+  "1231": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 43"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 45 deg (index vs little)"
+   ]
+  ],
+  "1237": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 38"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.5 cm with no hand on it (nearest finger 41 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 39 deg (index vs little)"
+   ]
+  ],
+  "1243": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinA.R curl 32"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 48"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.7 cm with no hand on it (nearest finger 43 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinA.R fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 51 deg (index vs little)"
+   ]
+  ],
+  "1249": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 52"
+   ],
+   [
+    "PROPMOVE",
+    "CH_TabCandle1_flame moves 0.7 cm with no hand on it (nearest finger 43 cm)"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 57 deg (index vs little)"
+   ]
+  ],
+  "1255": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "Doctor2.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 50"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 54 deg (index vs little)"
+   ]
+  ],
+  "1261": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 46"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "1267": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 40"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 43 deg (index vs little)"
+   ]
+  ],
+  "1273": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "CLAW",
+    "TwinB.R curl 35"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 36 deg (index vs little)"
+   ]
+  ],
+  "1279": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "TwinB.R fingers fanned 29 deg (index vs little)"
+   ]
+  ],
+  "1285": [
+   [
+    "CLAW",
+    "Doctor1.R curl 45"
+   ],
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ]
+  ],
+  "1297": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 2%"
+   ]
+  ],
+  "1303": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 1%"
+   ]
+  ],
+  "1429": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1435": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1441": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1549": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1555": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1561": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1567": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ],
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1573": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ],
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1579": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ],
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1585": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ],
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1591": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ],
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1597": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot21 moves 0.6 cm with no hand on it (nearest finger 39 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1603": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot11 moves 0.6 cm with no hand on it (nearest finger 33 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot21 moves 0.6 cm with no hand on it (nearest finger 40 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1609": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot21 moves 0.6 cm with no hand on it (nearest finger 41 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1615": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot21 moves 0.6 cm with no hand on it (nearest finger 41 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1657": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1663": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 12%"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1669": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot01 moves 0.5 cm with no hand on it (nearest finger 42 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot11 moves 0.5 cm with no hand on it (nearest finger 34 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot21 moves 0.5 cm with no hand on it (nearest finger 41 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1681": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot01 moves 0.5 cm with no hand on it (nearest finger 42 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot11 moves 0.5 cm with no hand on it (nearest finger 34 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot21 moves 0.5 cm with no hand on it (nearest finger 40 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1723": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1741": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1565": [
+   [
+    "CAMJUMP",
+    "cut: 0.07 m, 75 deg in one frame (neighbours 0.07 m, 13 deg)"
+   ]
+  ],
+  "403": [
+   [
+    "PROPMOVE",
+    "FX_SteamSkull moves 0.6 cm with no hand on it (nearest finger 13 cm)"
+   ],
+   [
+    "FAN",
+    "King.L fingers fanned 49 deg (index vs little)"
+   ]
+  ],
+  "409": [
+   [
+    "PROPMOVE",
+    "FX_SteamSkull moves 0.6 cm with no hand on it (nearest finger 5 cm)"
+   ],
+   [
+    "FAN",
+    "King.L fingers fanned 73 deg (index vs little)"
+   ]
+  ],
+  "517": [
+   [
+    "PROPMOVE",
+    "FX_SteamSkull moves 0.6 cm with no hand on it (nearest finger 4 cm)"
+   ],
+   [
+    "FAN",
+    "King.L fingers fanned 66 deg (index vs little)"
+   ]
+  ],
+  "1621": [
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot21 moves 0.5 cm with no hand on it (nearest finger 41 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1675": [
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot01 moves 0.5 cm with no hand on it (nearest finger 42 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot11 moves 0.5 cm with no hand on it (nearest finger 34 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot21 moves 0.5 cm with no hand on it (nearest finger 40 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1693": [
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot00 moves 0.6 cm with no hand on it (nearest finger 43 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot10 moves 0.6 cm with no hand on it (nearest finger 34 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot20 moves 0.6 cm with no hand on it (nearest finger 41 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1699": [
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot00 moves 0.6 cm with no hand on it (nearest finger 42 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot10 moves 0.6 cm with no hand on it (nearest finger 34 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot20 moves 0.6 cm with no hand on it (nearest finger 40 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1705": [
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot00 moves 0.6 cm with no hand on it (nearest finger 42 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot10 moves 0.6 cm with no hand on it (nearest finger 33 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot20 moves 0.6 cm with no hand on it (nearest finger 39 cm)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "139": [
+   [
+    "FAN",
+    "Guard.L fingers fanned 63 deg (index vs little)"
+   ]
+  ],
+  "145": [
+   [
+    "FAN",
+    "Guard.L fingers fanned 64 deg (index vs little)"
+   ]
+  ],
+  "397": [
+   [
+    "FAN",
+    "King.L fingers fanned 29 deg (index vs little)"
+   ]
+  ],
+  "415": [
+   [
+    "FAN",
+    "King.L fingers fanned 91 deg (index vs little)"
+   ]
+  ],
+  "421": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "427": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "433": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "439": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "445": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "451": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "457": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "463": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "469": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "475": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "481": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "487": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "493": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "499": [
+   [
+    "FAN",
+    "King.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "505": [
+   [
+    "FAN",
+    "King.L fingers fanned 93 deg (index vs little)"
+   ]
+  ],
+  "511": [
+   [
+    "FAN",
+    "King.L fingers fanned 82 deg (index vs little)"
+   ]
+  ],
+  "529": [
+   [
+    "FAN",
+    "Guard.L fingers fanned 61 deg (index vs little)"
+   ]
+  ],
+  "535": [
+   [
+    "FAN",
+    "Guard.L fingers fanned 67 deg (index vs little)"
+   ]
+  ],
+  "541": [
+   [
+    "FAN",
+    "Guard.L fingers fanned 70 deg (index vs little)"
+   ]
+  ],
+  "547": [
+   [
+    "FAN",
+    "Guard.L fingers fanned 72 deg (index vs little)"
+   ]
+  ],
+  "553": [
+   [
+    "FAN",
+    "Guard.L fingers fanned 72 deg (index vs little)"
+   ]
+  ],
+  "559": [
+   [
+    "FAN",
+    "Guard.L fingers fanned 72 deg (index vs little)"
+   ]
+  ],
+  "565": [
+   [
+    "FAN",
+    "Guard.L fingers fanned 72 deg (index vs little)"
+   ]
+  ],
+  "583": [
+   [
+    "FAN",
+    "Guard.L fingers fanned 96 deg (index vs little)"
+   ]
+  ],
+  "649": [
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ]
+  ],
+  "655": [
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ]
+  ],
+  "661": [
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ]
+  ],
+  "667": [
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "Doctor2.R fingers fanned 34 deg (index vs little)"
+   ]
+  ],
+  "679": [
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ]
+  ],
+  "685": [
+   [
+    "FAN",
+    "Doctor1.R fingers fanned 34 deg (index vs little)"
+   ]
+  ],
+  "811": [
+   [
+    "FAN",
+    "TwinA.R fingers fanned 29 deg (index vs little)"
+   ]
+  ],
+  "1009": [
+   [
+    "FAN",
+    "TwinB.R fingers fanned 29 deg (index vs little)"
+   ]
+  ],
+  "1627": [
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1633": [
+   [
+    "FAN",
+    "OldB.L fingers fanned 32 deg (index vs little)"
+   ],
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1639": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1645": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1651": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1687": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1711": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1717": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1729": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1735": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1747": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1753": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1759": [
+   [
+    "FAN",
+    "OldB.R fingers fanned 32 deg (index vs little)"
+   ]
+  ]
+ },
+ "counts": {
+  "CLAW": 138,
+  "EMPTY": 36,
+  "CAMJUMP": 1,
+  "PROPMOVE": 142,
+  "FAN": 226
+ }
+}

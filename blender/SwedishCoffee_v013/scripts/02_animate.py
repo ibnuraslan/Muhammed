@@ -222,7 +222,7 @@ for i, n in enumerate(("Man1", "Woman2", "Man3")):
     for f, sm, br, jw in ((S3, 0.7, 0.4, 0.1), (1900, 1.0, 0.6, 0.3), (END, 0.9, 0.4, 0.1)):
         key_face(C.rig, f, smile=sm, brow=br, jaw=jw)
     blinks(C.rig, [40 + 30 * i, 400 + 20 * i, 1840 + 15 * i, 1950])
-BALL = {"Man1": ((1.95, 10.55), 90), "Woman2": ((2.45, 10.55), -90), "Man3": ((4.25, 11.35), yaw_to(-1.25, -0.95))}
+BALL = {"Man1": ((1.70, 10.55), 90), "Woman2": ((2.50, 10.55), -90), "Man3": ((4.25, 11.35), yaw_to(-1.25, -0.95))}
 KB = Vector((3.0, 10.4))
 for n, (xy, yw) in BALL.items():
     C = P[n]
@@ -317,7 +317,7 @@ mz = ray_hit([BED], mid + Vector((0, 0, 3)), (0, 0, -1))[0].z
 log("bed x", round(bx0, 2), round(bx1, 2), "y", round(by0, 2), round(by1, 2), "mattress z", round(mz, 3), "head at +x", HEAD_AT_HI)
 B_ = P["OldB"]
 hd_dir = Vector((1, 0, 0)) if HEAD_AT_HI else Vector((-1, 0, 0))
-pelvis = mid - hd_dir * 0.05 + Vector((0, 0, mz + 0.11))
+pelvis = mid - hd_dir * 0.25 + Vector((0, 0, mz + 0.14))
 yaw_lie = -90 if HEAD_AT_HI else 90
 for f in (S3, END):
     B_.root(f, pelvis + Vector((0, 0, B_.H.root_head.z - B_.hip_h)), yaw=yaw_lie, flex=-90)
@@ -337,7 +337,7 @@ key_face(B_.rig, S3, smile=0.15, brow=-0.1); key_face(B_.rig, END, smile=0.15, b
 A_ = P["OldA"]
 CHB = O["BE_Chair"]
 # chair beside the bed side nearest the window, facing the sleeper; window table to his right
-CHB.location = (mid.x - 0.35, by0 - 0.62, 0); CHB.rotation_euler = (0, 0, math.radians(180))
+CHB.location = (mid.x - 0.35, by0 - 0.84, 0); CHB.rotation_euler = (0, 0, math.radians(180))
 SEAT_OLD = ray_hit([CHB], CHB.location + Vector((0, 0.06, 2.0)), (0, 0, -1))[0]
 AYAW = 180.0   # facing +Y (the bed)
 for f, fl, tw in ((S3, 14, 0), (1640, 14, 0), (1670, 8, 0), (1760, 6, 0), (END, 6, 0)):
@@ -383,7 +383,7 @@ def drink(Pp, s, cup, yaw, f_grip, f_up, f_sip, f_down, f_rel, Off=None, release
     Wrest = Mrest @ Off.inverted()
     Pp.wrist_world_key(s, f_grip, Wrest)
     T1 = cup_target(Pp, f_up, cup, tilt=tilt * 0.6, gap=0.05)
-    mid = Matrix.LocRotScale(T1.translation + fwd_of(yaw) * 0.05 - Vector((0, 0, 0.06)), T1.to_quaternion(), T1.to_scale())
+    mid = Matrix.LocRotScale(T1.translation + fwd_of(yaw) * 0.12 - Vector((0, 0, 0.09)), T1.to_quaternion(), T1.to_scale())
     Pp.wrist_world_key(s, (f_grip + f_up) // 2, (Mrest.lerp(mid, 0.5) if False else Matrix.LocRotScale(Mrest.translation.lerp(mid.translation, 0.55) + Vector((0, 0, 0.05)), Mrest.to_quaternion().slerp(mid.to_quaternion(), 0.5), Mrest.to_scale())) @ Off.inverted())
     Pp.wrist_world_key(s, f_up, cup_target(Pp, f_up, cup, tilt=tilt, gap=0.014) @ Off.inverted())
     Pp.wrist_world_key(s, f_sip, cup_target(Pp, f_sip, cup, tilt=tilt + 8, gap=0.012) @ Off.inverted())
@@ -514,6 +514,9 @@ def stop_hand(f, lift=1.0):
     palm = sh + Vector((-0.16, -0.36, 0.30 * lift))
     K.hand("R", f, palm, Vector((0, -1, 0.1)), Vector((0.05, -0.1, 1.0)).normalized(), pose="flat_palm", skin=0.0, pole=sh + Vector((-0.5, 0.1, -0.4)))
 for f in (172, 200, 285): stop_hand(f, 1.0 if f != 285 else 0.9)
+for f in (161, 298):
+    bpy.context.scene.frame_set(f); sh_ = K.bh("upperarm01.R")
+    K.hand("R", f, sh_ + Vector((-0.32, -0.22, -0.18)), Vector((0, -0.3, -1)).normalized(), Vector((-0.4, -0.3, -0.6)).normalized(), pose="relaxed", skin=0.0, pole=sh_ + Vector((-0.5, 0.2, -0.3)))
 for f in (310, 330, 735): K.hang("R", f, 0 if f < 330 else 30)
 for f in (172, 330, 390): K.hang("L", f, 0 if f < 330 else 30)
 CUPK = O["EX_KingCup"]
@@ -531,7 +534,7 @@ def chest_hand(f, s="R"):
     F = (K.bw("spine02").to_3x3() @ Vector((0, 0, 1))).normalized() if False else fwd_of(0)
     hit = ray_hit([o for o in (K.clothes, K.body) if o], c + Vector((-0.04, -0.7, 0.10)), Vector((0, 1, -0.05)))
     p = hit[0] if hit else c + Vector((0, -0.15, 0.1)); n = hit[1] if hit else Vector((0, -1, 0))
-    K.hand(s, f, p + n * 0.006, -n, Vector((0.6, 0, 0.8)).normalized(), pose="relaxed", skin=0.012, pole=K.bh("upperarm01." + s) + Vector((-0.4, -0.1, -0.4)))
+    K.hand(s, f, p + n * 0.02, -n, Vector((0.6, 0, 0.8)).normalized(), pose="flat_palm", skin=0.02, pole=K.bh("upperarm01." + s) + Vector((-0.4, -0.1, -0.4)))
 for f in (1486, 1500, 1522, 1545, S3 - 1): chest_hand(f)
 for f in (1490, 1522): K.hang("L", f, 0, out=0.07)
 for f in (1545, S3 - 1):
@@ -570,7 +573,7 @@ for i, n in enumerate(("Man1", "Woman2", "Man3", "Merchant")):
     set_vis([cu], [(S3, END)])
     Off = hold_cup(C, "R", S3, cu, yw)
     bpy.context.scene.frame_set(S3); W0 = C.bw("wrist.R")
-    up = Matrix.Translation(F * 0.08 + Vector((0, 0, 0.62)) - L * 0.05) @ W0
+    up = Matrix.Translation(F * 0.18 + Vector((0, 0, 0.36)) - L * 0.08) @ W0
     t_up = 1888 + 6 * i
     C.wrist_world_key("R", S3, W0); C.wrist_world_key("R", t_up - 22, W0)
     C.wrist_world_key("R", t_up, up); C.wrist_world_key("R", t_up + 10, Matrix.Translation(Vector((0, 0, 0.04))) @ up)
@@ -669,7 +672,7 @@ log("drinks done")
 # the twins in the chapel: hands hang at their sides
 for nm in ("TwinA", "TwinB"):
     for f in (S1, S2 - 1):
-        P[nm].hang("L", f, 0, fwd=0.03); P[nm].hang("R", f, 0, fwd=0.03)
+        shackle_hands(P[nm], f, 0, 0.0)
 
 # ---- the doctors write: quill (right hand, tripod grip) on the ledger page; left hand flat on the desk
 DT = 1.05 + 0.025
@@ -713,7 +716,7 @@ def knee_hands(f):
     bpy.context.scene.frame_set(f)
     for s, sx in (("L", 1), ("R", -1)):
         kn = A_.bh("lowerleg01." + s)
-        A_.hand(s, f, kn + Vector((0, 0, 0.075)) - fwd_of(AYAW) * 0.06, Vector((0, 0, -1)), fwd_of(AYAW), pose="relaxed", skin=0.0,
+        A_.hand(s, f, kn + Vector((0, 0, 0.10)) - fwd_of(AYAW) * 0.06, Vector((0, 0, -1)), fwd_of(AYAW), pose="flat_palm", skin=0.015,
                 pole=A_.bh("upperarm01." + s) + left_of(AYAW) * sx * 0.4 - Vector((0, 0, 0.3)))
 for f in (S3, 1640, 1665): knee_hands(f)
 # the window table sits at his right hand
@@ -857,7 +860,7 @@ CK3 = [(S2, (3.00, 9.20, 2.55), (3.0, 10.2, 3.70), 30), (1443, (2.60, 8.30, 2.15
 fs(S3)
 SO = SEAT_OLD; Bface = B_.bh("head") + Vector((0, 0, 0.05)); Aface = A_.bh("head") + Vector((0, 0, 0.06))
 CK4 = [(S3, (3.00, 9.20, 2.55), (3.0, 10.2, 3.70), 30),
-       (1566, (3.20, 9.50, 2.40), tuple(mid + Vector((0, 0, 1.0))), 28),
+       (1576, (3.20, 9.50, 2.40), tuple(mid + Vector((0, 0, 1.0))), 28),
        (1600, (3.90, 9.90, 1.90), tuple(Bface.lerp(Aface, 0.5) - Vector((0, 0, 0.1))), 28),
        (1645, (3.75, 9.55, 1.70), tuple(Bface.lerp(Aface, 0.6)), 32),
        (1690, (SO.x + 1.00, SO.y + 1.55, 1.70), tuple(Aface - Vector((0, 0, 0.15))), 26),
