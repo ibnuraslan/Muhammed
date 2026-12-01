@@ -22,7 +22,7 @@ em_ = nt_.nodes.new("ShaderNodeEmission"); tr_ = nt_.nodes.new("ShaderNodeBsdfTr
 em_.inputs["Color"].default_value = (0.85, 0.92, 1.0, 1)
 nt_.links.new(tr_.outputs[0], mx_.inputs[1]); nt_.links.new(em_.outputs[0], mx_.inputs[2]); nt_.links.new(mx_.outputs[0], nt_.nodes["Material Output"].inputs["Surface"])
 GS.data.materials.append(mg)
-for f, v, s_ in ((1, 0.0, 0.0), (1843, 0.0, 0.0), (1855, 1.0, 40.0), (1860, 0.0, 0.0), (2178, 0.0, 0.0), (2179, 1.0, 30.0), (2215, 0.0, 0.0)):
+for f, v, s_ in ((1, 0.0, 0.0), (1849, 0.0, 0.0), (1856, 1.0, 40.0), (1859, 0.0, 0.0), (2178, 0.0, 0.0), (2179, 1.0, 30.0), (2215, 0.0, 0.0)):
     mx_.inputs["Fac"].default_value = v; mx_.inputs["Fac"].keyframe_insert("default_value", frame=f)
     em_.inputs["Strength"].default_value = s_; em_.inputs["Strength"].keyframe_insert("default_value", frame=f)
 
@@ -64,15 +64,18 @@ SEGS = [
     (544, lambda: BULB + P(-0.02, -0.035, -0.012), lambda: BULB, 30),
     (570, lambda: P(WX + 0.42, 1.00, 1.02), lambda: hd(BOY, 570).lerp(BULB, 0.25), 24),
     (600, lambda: P(WX + 0.38, 1.00, 0.97), lambda: hd(BOY, 600).lerp(O["WS_Gear1"].location, 0.40), 24),
-    (700, lambda: P(WX + 0.32, 1.02, 0.95), lambda: hd(BOY, 700).lerp(O["WS_Gear1"].location, 0.45), 26),
-    (760, lambda: P(WX + 0.24, 1.04, 1.00), lambda: hd(BOY, 760).lerp(O["WS_Gear1"].location, 0.40), 26),
+    (650, lambda: P(WX + 0.30, 0.98, 0.90), lambda: O["WS_Gear1"].location.lerp(hd(BOY, 650), 0.35), 30),
+    (700, lambda: P(WX + 0.22, 1.04, 0.95), lambda: hd(BOY, 700).lerp(O["WS_Gear1"].location, 0.45), 28),
+    (760, lambda: P(WX + 0.36, 1.00, 1.06), lambda: hd(BOY, 760).lerp(O["WS_Gear1"].location, 0.40), 26),
     (785, lambda: P(WX - 0.05, 1.04, 1.30), lambda: hd(BOY, 785).lerp(LOGO, 0.5), 24),
     (815, lambda: P(WX - 0.95, 0.32, 1.10), lambda: LOGO.lerp(hd(BOY, 815), 0.45), 24),
     (860, lambda: P(WX - 0.92, 0.36, 1.08), lambda: LOGO.lerp(hd(BOY, 860), 0.42), 25),
     (910, lambda: P(WX - 0.88, 0.40, 1.08), lambda: LOGO.lerp(hd(BOY, 910), 0.45), 25),
-    (960, lambda: P(WX - 0.10, 1.05, 1.25), lambda: hd(BOY, 960), 26),
-    (1050, lambda: P(WX - 0.05, 1.06, 1.30), lambda: hd(BOY, 1050), 28),
-    (1085, lambda: P(WX + 0.02, 1.05, 1.36), lambda: hd(BOY, 1085), 28),
+    (960, lambda: P(WX - 0.12, 1.05, 1.22), lambda: hd(BOY, 960), 26),
+    (1010, lambda: P(WX + 0.02, 1.00, 1.18), lambda: hd(BOY, 1010), 30),
+    (1050, lambda: P(WX + 0.10, 1.06, 1.32), lambda: hd(BOY, 1050), 34),
+    (1085, lambda: P(WX + 0.10, 1.06, 1.40), lambda: hd(BOY, 1085).lerp(P(WX + 0.2, 1.25, 1.55), 0.5), 30),
+    (1096, lambda: P(WX + 0.14, 1.05, 1.50), lambda: P(WX + 0.2, 1.4, 1.6), 28),
     (1108, lambda: P(WX + 0.18, 1.04, 1.62), lambda: P(WX + 0.22, 3.4, 1.45), 28),
     (1147, lambda: P(WX + 0.26, 1.16, 1.79), lambda: P(WX + 0.20, 3.4, 1.40), 30),
   ],
@@ -108,13 +111,13 @@ SEGS = [
     (1857, lambda: P(5.45, 2.95, 1.62), lambda: P(5.10, 3.75, 1.44), 30),
   ],
   [  # F: the corridor: out of the doorway's daylight -> the toothpaste "gun" -> pointed at the guards -> he runs out
-    (1858, lambda: P(-8.20, -0.72, 1.65), lambda: P(-9.3, -1.2, 1.40), 30),
-    (1880, lambda: P(-7.95, -0.55, 1.62), lambda: P(-9.0, -1.15, 1.5), 26),
+    (1858, lambda: P(-7.90, -0.55, 1.62), lambda: P(-9.3, -1.2, 1.40).lerp(hd(PRIS, 1858), 0.6), 30),
+    (1880, lambda: P(-7.50, -0.55, 1.60), lambda: hd(PRIS, 1880), 26),
     (1910, lambda: P(-7.20, -0.72, 1.55), lambda: hd(PRIS, 1910), 28),
     (1950, lambda: P(-7.38, -0.92, 1.38), lambda: ow(TUBE, 1950).lerp(hd(PRIS, 1950), 0.35), 34),
     (2000, lambda: P(-7.28, -1.12, 1.28), lambda: ow(TUBE, 2000).lerp(hd(PRIS, 2000), 0.35), 36),
-    (2040, lambda: P(-6.40, -1.05, 1.52), lambda: hd(PRIS, 2040).lerp(ow(TUBE, 2040), 0.4), 30),
-    (2100, lambda: P(-6.20, -1.10, 1.50), lambda: hd(PRIS, 2100).lerp(ow(TUBE, 2100), 0.4), 31),
+    (2040, lambda: P(-6.70, -0.45, 1.52), lambda: hd(PRIS, 2040).lerp(ow(TUBE, 2040), 0.45), 30),
+    (2100, lambda: P(-6.45, -0.62, 1.50), lambda: hd(PRIS, 2100).lerp(ow(TUBE, 2100), 0.45), 32),
     (2140, lambda: P(-7.10, -1.12, 1.58), lambda: P(-9.6, -1.2, 1.3), 28),
     (2178, lambda: P(-8.30, -1.18, 1.60), lambda: P(-9.9, -1.2, 1.5), 30),
   ],

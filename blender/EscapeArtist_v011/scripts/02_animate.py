@@ -78,7 +78,7 @@ bp_.inputs["Strength"].default_value = 0.6; fm.node_tree.links.new(wv.outputs["F
 bpy.ops.object.select_all(action='DESELECT')
 for o in fp: o.select_set(True)
 bpy.context.view_layer.objects.active = fp[0]; bpy.ops.object.join(); FILE = bpy.context.active_object; FILE.name = "MetalFile"
-R_FILE = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((-1, 0, 0)), fwd_local=Vector((0, 1, 0)))
+R_FILE = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((-1, 0, 0)), fwd_local=Vector((0, -1, 0)))
 SAW = O["MakeshiftSaw"]
 R_SAW = wrap_axis_rel(PRIS, "R", Vector((0, 0, 0)), axis_local=Vector((1, 0, 0)), fwd_local=Vector((0, -1, 0)))
 TUBE = O["ToothpasteTube"]
@@ -224,19 +224,18 @@ for f, v in ((1, 0.0), (275, 0.0), (300, 0.12), (340, 0.45), (370, 0.80), (390, 
 # ---- the file in his right hand: across the top edge at the notches, strokes along its length (275-390)
 def file_pose(f):
     fs(f); Ka = W(PRIS, "wrist.L") @ R_PINCH_PL
-    Xf = (Ka.to_3x3() @ Vector((0, 0, 1))).normalized()          # perpendicular to the key face (+x, toward the wall)
-    Zf = (Ka.to_3x3() @ Vector((0, -1, 0))).normalized()         # up out of the teeth edge
-    Cw = Ka @ Vector((0.050, -0.0085, 0.0013))
-    stroke = 0.0 if (f < 275 or f > 390) else 0.022 * math.sin((f - 275) * 2 * math.pi / 20.0)
-    M = KM(Cw - Xf * (0.12 + stroke) + Zf * 0.0019, Xf, Zf)
+    Xf = Vector((0, 0, -1))                                      # the file points down onto the teeth edge
+    Cw = Ka @ Vector((0.050, -0.0095, 0.0013))
+    stroke = 0.0 if (f < 275 or f > 390) else 0.012 * math.sin((f - 275) * 2 * math.pi / 18.0)
+    M = KM(Cw - Xf * (0.15 + 0.012 + stroke), Xf, (0, 1, 0))
     return M
-FILE_DESK0 = KM(Vector((0.91, 0.64, 0.7605 + 0.0035)), Vector((1, -0.08, 0)), (0, 0, 1))
+FILE_DESK0 = KM(Vector((0.91, 0.64, 0.7605 + 0.0035)), Vector((0.1, 1, 0)), (0, 0, 1))
 def file_path(f):
     if f < 232: return FILE_DESK0
     if f < 268:
         return interp_mats([(232, FILE_DESK0), (250, Matrix.Translation((0, 0, 0.06)) @ file_pose(268)), (268, file_pose(268))], f)
     return file_pose(f)
-FILE_DESK = KM(Vector((0.93, 0.58, 0.7605 + 0.0035)), Vector((1, -0.12, 0)), (0, 0, 1))
+FILE_DESK = KM(Vector((0.93, 0.58, 0.7605 + 0.0035)), Vector((0.1, 1, 0)), (0, 0, 1))
 F392 = None
 for f in sorted(set(list(range(1, 230, 12)) + list(range(230, 393, 2)) + [392])):
     key_prop_hand(PR, "R", f, file_path(f), R_FILE, pose="wrap_grip", pole=Vector((0.62, 0.30, 0.70)), search=False)
@@ -324,18 +323,14 @@ def sd_pose(f):
     lift = 0.0 if 580 <= f <= 770 else 0.03
     P0 = HUB - X * tip_local + Vector((0, 0, lift))
     return Matrix.Translation(P0) @ R @ KM((0, 0, 0), X, (0.0, -1.0, 0.0))
-SCREW.rotation_mode = 'QUATERNION'
-for f in sorted(set(list(range(536, 800, 4)) + [799])):
-    key_prop_hand(BRc, "R", f, sd_pose(f), R_PINCH_BR, pose="wrap_grip", pole=PBY + Vector((-0.35, 0.10, 0.55)), search=(f % 40 == 0))
-c = SCREW.constraints.new('CHILD_OF'); c.target = BOY; c.subtarget = "wrist.R"
-fs(560); SCREW.matrix_world = W(BOY, "wrist.R") @ R_PINCH_BR
-c.inverse_matrix = (BOY.matrix_world @ BOY.pose.bones["wrist.R"].matrix).inverted() @ SCREW.matrix_world
-SCREW.matrix_basis = Matrix.Identity(4)
-# 800: he lays the screwdriver down on the board (owner -> none, resting flat), the hand rests on the bench
-c.influence = 1.0; c.keyframe_insert("influence", frame=799); c.influence = 0.0; c.keyframe_insert("influence", frame=800)
-set_interp(SCREW, 'CONSTANT', "constraints")
 SD_REST = KM(Vector((WX + 0.20, BENCH_Y - 0.115, BENCH_TOP + 0.0215 + 0.008)), Vector((-1, 0.3, 0)), (0, 0, 1))
-key_basis(SCREW, 0, Matrix.Identity(4)); key_basis(SCREW, 799, Matrix.Identity(4)); key_basis(SCREW, 800, SD_REST); set_interp(SCREW, 'CONSTANT')
+key_basis(SCREW, 1, SD_REST); set_interp(SCREW, 'CONSTANT')
+RIM = G1.location + Vector((-0.010, -0.058, 0.004))       # the front of the big gear's rim, toward him
+for f in list(range(536, 800, 8)) + [799]:
+    nud = 0.012 * math.sin((f - 536) / 14.0) if 590 <= f <= 770 else 0.0
+    lift = 0.0 if 580 <= f <= 775 else 0.035
+    surface_hand(BRc, "R", f, RIM + Vector((nud, -0.075, 0.035 + lift)), Vector((0.0, 1.0, -0.35)), pose="point",
+                 pole=PBY + Vector((-0.35, 0.10, 0.55)), normal=Vector((0, 0, -1)), skin=0.02)
 # the hand that laid it down: lower it onto the board beside the tool at 800 (hidden by the camera move to the toolbox)
 surface_hand(BRc, "R", 806, Vector((WX + 0.22, BENCH_Y - 0.16, BENCH_TOP + 0.022)), Vector((0.3, 1, 0)), pose="relaxed", pole=PBY + Vector((-0.4, 0.1, 0.5)))
 surface_hand(BRc, "R", 1151, Vector((WX + 0.22, BENCH_Y - 0.16, BENCH_TOP + 0.022)), Vector((0.3, 1, 0)), pose="relaxed", pole=PBY + Vector((-0.4, 0.1, 0.5)))
@@ -535,11 +530,11 @@ def tube_hand(f, phase=None):
         Wp = sh + fwd * 0.16 + Vector((0, 0, -0.32)) + lat_in * 0.06; d = (fwd + up * 0.35).normalized()
     elif f < 2030:   # held in front of his chest, turned slowly as he looks at it
         tw = math.radians(14.0 * math.sin((f - 1858) / 35.0))
-        Wp = sh + fwd * 0.24 + lat_in * 0.12 + Vector((0, 0, -0.30))
+        Wp = sh + fwd * 0.26 + lat_in * 0.12 + Vector((0, 0, -0.17))
         d = (fwd * math.cos(0.7 + tw) + lat_in * math.sin(0.7 + tw)).normalized()
     else:            # raised and pointed at the guards (the camera line), arm almost straight, at shoulder height
         u = smoothstep((f - 2030) / 16.0)
-        W0 = sh + fwd * 0.24 + lat_in * 0.12 + Vector((0, 0, -0.30)); W1 = sh + fwd * 0.46 + lat_in * 0.05 + Vector((0, 0, -0.07))
+        W0 = sh + fwd * 0.26 + lat_in * 0.12 + Vector((0, 0, -0.17)); W1 = sh + fwd * 0.46 + lat_in * 0.05 + Vector((0, 0, -0.07))
         Wp = W0.lerp(W1, u)
         d0 = (fwd * math.cos(0.7) + lat_in * math.sin(0.7)).normalized(); d = d0.lerp(fwd, u).normalized()
         if f > 2046: Wp = Wp + fwd * 0.01 * math.sin((f - 2046) / 9.0)
@@ -602,8 +597,8 @@ for m_ in bpy.data.materials:
         tex = [n_ for n_ in m_.node_tree.nodes if n_.type == 'TEX_IMAGE']
         src = tex[0].outputs["Color"] if tex else (nd.inputs['A'].links[0].from_socket if nd.inputs['A'].is_linked else None)
         if src is not None:
-            hs = m_.node_tree.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.06
-            hs.inputs["Value"].default_value = 1.35
+            hs = m_.node_tree.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.0
+            hs.inputs["Value"].default_value = 2.3
             m_.node_tree.links.new(src, hs.inputs["Color"]); m_.node_tree.links.new(hs.outputs["Color"], nd.inputs['B'])
         for f, v in ((1, 0.0), (2240, 0.0), (2520, 0.85), (2815, 0.85)):
             nd.inputs["Factor"].default_value = v; nd.inputs["Factor"].keyframe_insert("default_value", frame=f)
