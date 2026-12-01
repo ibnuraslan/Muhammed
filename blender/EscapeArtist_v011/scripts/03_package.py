@@ -19,6 +19,13 @@ sc.render.image_settings.color_mode = 'RGB'
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
 sc.render.fps, sc.render.fps_base = 60, 1.0
 sc.frame_start, sc.frame_end = 1, 2815
+# render-time budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 14 samples with OIDN, short light paths
+cy = sc.cycles
+cy.samples = 14; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4
+cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 3; cy.transparent_max_bounces = 6
+cy.use_denoising = True
+try: cy.denoiser = 'OPENIMAGEDENOISE'
+except Exception: pass
 first = {}
 for im in list(bpy.data.images):
     key = re.sub(r"\.\d{3}$", "", im.name)
