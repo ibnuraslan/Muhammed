@@ -1,0 +1,562 @@
+[
+ {
+  "kind": "PROP",
+  "frame": 479,
+  "msg": "stick through owner clothes (456 tris)"
+ },
+ {
+  "kind": "PROP",
+  "frame": 481,
+  "msg": "stick through owner clothes (378 tris)"
+ },
+ {
+  "kind": "PROP",
+  "frame": 483,
+  "msg": "stick through owner clothes (376 tris)"
+ },
+ {
+  "kind": "PROP",
+  "frame": 485,
+  "msg": "stick through owner clothes (365 tris)"
+ },
+ {
+  "kind": "PROP",
+  "frame": 487,
+  "msg": "stick through owner clothes (410 tris)"
+ },
+ {
+  "kind": "PROP",
+  "frame": 489,
+  "msg": "stick through owner clothes (299 tris)"
+ },
+ {
+  "kind": "PROP",
+  "frame": 491,
+  "msg": "stick through owner clothes (161 tris)"
+ },
+ {
+  "kind": "PROP",
+  "frame": 493,
+  "msg": "stick through owner clothes (181 tris)"
+ },
+ {
+  "kind": "PROP",
+  "frame": 495,
+  "msg": "stick through owner clothes (170 tris)"
+ },
+ {
+  "kind": "PROP",
+  "frame": 497,
+  "msg": "stick through owner clothes (110 tris)"
+ },
+ {
+  "kind": "PROP",
+  "frame": 499,
+  "msg": "stick through owner clothes (35 tris)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 987,
+  "msg": "goat into owner clothes (52)"
+ },
+ {
+  "kind": "GROUND",
+  "frame": 999,
+  "msg": "owner -0.016 m under the surface"
+ },
+ {
+  "kind": "GROUND",
+  "frame": 1003,
+  "msg": "goat -0.020 m under the surface"
+ },
+ {
+  "kind": "GROUND",
+  "frame": 1059,
+  "msg": "goat -0.030 m under the surface"
+ },
+ {
+  "kind": "GROUND",
+  "frame": 1263,
+  "msg": "goat -0.025 m under the surface"
+ },
+ {
+  "kind": "GROUND",
+  "frame": 1265,
+  "msg": "goat -0.187 m under the surface"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1545,
+  "msg": "goat into rescuer body (55)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1545,
+  "msg": "goat into rescuer clothes (713)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1547,
+  "msg": "goat into rescuer body (121)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1547,
+  "msg": "goat into rescuer clothes (147)"
+ },
+ {
+  "kind": "ROPE",
+  "frame": 1547,
+  "msg": "rope inside the goat (5 pts)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1549,
+  "msg": "goat into rescuer body (99)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1569,
+  "msg": "goat into rescuer body (218)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1569,
+  "msg": "goat into rescuer clothes (126)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1571,
+  "msg": "goat into rescuer clothes (643)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1623,
+  "msg": "goat into rescuer body (80)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1625,
+  "msg": "goat into rescuer body (70)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1627,
+  "msg": "goat into rescuer body (50)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1629,
+  "msg": "goat into rescuer body (73)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1631,
+  "msg": "goat into rescuer body (65)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1633,
+  "msg": "goat into rescuer body (59)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1635,
+  "msg": "goat into rescuer body (75)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1637,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1639,
+  "msg": "goat into rescuer body (54)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1641,
+  "msg": "goat into rescuer body (54)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1643,
+  "msg": "goat into rescuer body (54)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1645,
+  "msg": "goat into rescuer body (54)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1647,
+  "msg": "goat into rescuer body (54)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1649,
+  "msg": "goat into rescuer body (54)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1651,
+  "msg": "goat into rescuer body (54)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1653,
+  "msg": "goat into rescuer body (54)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1655,
+  "msg": "goat into rescuer body (52)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1657,
+  "msg": "goat into rescuer body (54)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1659,
+  "msg": "goat into rescuer body (54)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1661,
+  "msg": "goat into rescuer body (55)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1663,
+  "msg": "goat into rescuer body (57)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1665,
+  "msg": "goat into rescuer body (58)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1667,
+  "msg": "goat into rescuer body (60)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1669,
+  "msg": "goat into rescuer body (62)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1671,
+  "msg": "goat into rescuer body (62)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1673,
+  "msg": "goat into rescuer body (60)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1675,
+  "msg": "goat into rescuer body (56)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1677,
+  "msg": "goat into rescuer body (58)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1679,
+  "msg": "goat into rescuer body (57)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1681,
+  "msg": "goat into rescuer body (55)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1683,
+  "msg": "goat into rescuer body (56)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1685,
+  "msg": "goat into rescuer body (57)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1687,
+  "msg": "goat into rescuer body (75)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1689,
+  "msg": "goat into rescuer body (72)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1691,
+  "msg": "goat into rescuer body (72)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1693,
+  "msg": "goat into rescuer body (70)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1695,
+  "msg": "goat into rescuer body (70)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1697,
+  "msg": "goat into rescuer body (70)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1699,
+  "msg": "goat into rescuer body (72)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1701,
+  "msg": "goat into rescuer body (72)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1703,
+  "msg": "goat into rescuer body (72)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1705,
+  "msg": "goat into rescuer body (72)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1707,
+  "msg": "goat into rescuer body (72)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1709,
+  "msg": "goat into rescuer body (70)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1711,
+  "msg": "goat into rescuer body (70)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1713,
+  "msg": "goat into rescuer body (74)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1715,
+  "msg": "goat into rescuer body (72)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1717,
+  "msg": "goat into rescuer body (75)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1719,
+  "msg": "goat into rescuer body (80)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1721,
+  "msg": "goat into rescuer body (57)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1723,
+  "msg": "goat into rescuer body (55)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1725,
+  "msg": "goat into rescuer body (57)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1727,
+  "msg": "goat into rescuer body (58)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1729,
+  "msg": "goat into rescuer body (58)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1731,
+  "msg": "goat into rescuer body (60)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1733,
+  "msg": "goat into rescuer body (62)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1735,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1737,
+  "msg": "goat into rescuer body (66)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1739,
+  "msg": "goat into rescuer body (65)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1741,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1743,
+  "msg": "goat into rescuer body (60)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1745,
+  "msg": "goat into rescuer body (58)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1747,
+  "msg": "goat into rescuer body (56)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1749,
+  "msg": "goat into rescuer body (57)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1751,
+  "msg": "goat into rescuer body (55)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1753,
+  "msg": "goat into rescuer body (56)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1755,
+  "msg": "goat into rescuer body (57)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1757,
+  "msg": "goat into rescuer body (76)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1759,
+  "msg": "goat into rescuer body (74)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1761,
+  "msg": "goat into rescuer body (76)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1763,
+  "msg": "goat into rescuer body (72)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1765,
+  "msg": "goat into rescuer body (74)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1767,
+  "msg": "goat into rescuer body (74)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1769,
+  "msg": "goat into rescuer body (70)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1771,
+  "msg": "goat into rescuer body (70)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1773,
+  "msg": "goat into rescuer body (70)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1775,
+  "msg": "goat into rescuer body (74)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1777,
+  "msg": "goat into rescuer body (74)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1779,
+  "msg": "goat into rescuer body (78)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1781,
+  "msg": "goat into rescuer body (75)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1783,
+  "msg": "goat into rescuer body (75)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1785,
+  "msg": "goat into rescuer body (77)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1787,
+  "msg": "goat into rescuer body (80)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1789,
+  "msg": "goat into rescuer body (64)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1791,
+  "msg": "goat into rescuer body (56)"
+ },
+ {
+  "kind": "GOAT-PERSON",
+  "frame": 1793,
+  "msg": "goat into rescuer body (54)"
+ }
+]
