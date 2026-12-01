@@ -463,75 +463,93 @@ def twz_at(points):
     xl = TW_UP if TIP_X < 0 else -TW_UP
     R = Vector((1, 0, 0)).rotation_difference(xl).to_matrix().to_4x4()
     M = R.copy(); M.translation = Vector(points) - (R.to_3x3() @ Vector((TIP_X, 0, 0))); return M
-fs(1250); PROS.matrix_world = pros_M(0.16); upd()
-tip_w = FIT_W @ (Vector(UP_TIP) - FIT)
-gpt = (Matrix.Translation(AXW * 0.16) @ FIT_W).translation.lerp(Matrix.Translation(AXW * 0.16) @ tip_w, 0.55)
-pw = [PROS.matrix_world @ v.co for v in PROS.data.vertices]
-st = [p for p in pw if abs((p - gpt).dot(AXW)) < 0.004]
-G = max(st, key=lambda p: p.z) if st else gpt
-CARRY = pros_M(0.16).inverted() @ twz_at(G + Vector((0, 0, 0.001)))     # tweezers relative to the new beak
-def twc(f): return pros_M(ppath(f)) @ CARRY
-HOLD = FIT_W.translation + Vector((-0.30, 0.30, -0.10))                  # low at his right side, out of the work
+def wrist_w(sd): upd(); return VET.matrix_world @ VET.pose.bones["wrist." + sd].matrix
+def tip_w(sd, k): upd(); return VET.matrix_world @ VET.pose.bones["finger%d-3.%s" % (k, sd)].tail
 TWZ_TRAY = Matrix.Translation(Vector((CX - 0.36, 0.06, TT + 0.006))) @ Euler((0, 0, math.radians(80))).to_matrix().to_4x4()
-key_basis(TWZ, 1, TWZ_TRAY)
-fs(1000); TWZ.matrix_world = TWZ_TRAY; upd()
-gp = TWZ.matrix_world @ Vector((-TIP_X * 0.35, 0, 0))
-rep = grip_object(VET, "R", 1000, TWZ, gp + Vector((0, 0, 0.004)), Vector((0, 0, -1)), grip="pinch")
-log("tweezers grip", rep)
-REL_T = TWZ.matrix_world.inverted() @ ik_world("R")
-owner_switch(TWZ, 1000, VET, "wrist.R", log=log)
-def interp_M(path, f):
-    for (fa, Ma), (fb, Mb) in zip(path, path[1:]):
-        if fa <= f <= fb:
-            u = smoothstep((f - fa) / (fb - fa)); la, qa, _ = Ma.decompose(); lb, qb, _ = Mb.decompose()
-            return Matrix.Translation(la.lerp(lb, u)) @ qa.slerp(qb, u).to_matrix().to_4x4()
-    return path[-1][1]
-LIFT = Matrix.Translation(TW_UP * 0.08 + Vector((0, 0.04, 0))) @ twc(FIT1)
-TW_PATH = [(1000, TWZ_TRAY), (1060, twz_at(HOLD)), (1200, twz_at(HOLD)), (1250, twc(1250))]
-drive(TWZ, "R", [(f, interp_M(TW_PATH, f)) for f in range(1000, 1251, 25)], REL_T)
-drive(TWZ, "R", [(f, twc(f)) for f in range(1252, FIT1 + 1, 3)] + [(FIT1, twc(FIT1))], REL_T)
-key_basis(PROS, 1, pros_M(0.16))
-vis(PROS, 1, False); vis(PROS, 1250, True)
-owner_switch(PROS, 1250, TWZ, None, log=log)
-fs(FIT1); upd(); log("prosthetic reach error at the fit (mm)", round((PROS.matrix_world.translation - FIT_W.translation).length * 1000, 1))
+key_basis(TWZ, 1, TWZ_TRAY); key_basis(TWZ, 1200, TWZ_TRAY)
+# 1) the new beak at the fit; the tweezers' points on its top, over the distal half
+fs(FIT1); PROS.matrix_world = pros_M(0.0); upd()
+tipw = FIT_W @ (Vector(UP_TIP) - FIT)
+g0 = FIT_W.translation.lerp(tipw, 0.55)
+pw = [PROS.matrix_world @ v.co for v in PROS.data.vertices]
+st = [p for p in pw if abs((p - g0).dot(AXW)) < 0.004]
+G = max(st, key=lambda p: p.z) if st else g0
+# 2) a natural palm-down hand 11 cm above it, fingers forward; pinch pose; read where the hand really is
+place_hand(VET, "R", FIT1, G + Vector((0, 0.03, 0.11)), Vector((0, 0, -1)), Vector((0, -1, 0)), skin=0.0)
+apply_pose(VET, "R", "pinch", FIT1)
+fs(FIT1); IKF = ik_world("R")
+PINCH = (tip_w("R", 1) + tip_w("R", 2)) / 2
+log("tweezer hand: pinch point", PINCH, "above the beak top by (cm)", round((PINCH - G).z * 100, 1))
+# 3) the tweezers run from that pinch point down to G (points on the beak)
+TW_UP = (PINCH - G).normalized()
+def twz_at(points, up=None):
+    up = up or TW_UP
+    xl = up if TIP_X < 0 else -up
+    R = Vector((1, 0, 0)).rotation_difference(xl).to_matrix().to_4x4()
+    M = R.copy(); M.translation = Vector(points) - (R.to_3x3() @ Vector((TIP_X, 0, 0))); return M
+TF = twz_at(G)
+# 4) hand, tweezers and beak all slide together along the beak axis (exact, no IK guessing of orientations)
+def slide(d): return Matrix.Translation(AXW * d)
+key_basis(PROS, 1, pros_M(0.16)); vis(PROS, 1, False); vis(PROS, 1250, True)
+for f in list(range(1250, FIT1 + 1, 3)) + [FIT1]:
+    d = ppath(f)
+    fs(f); set_ik("R", f, slide(d) @ IKF)
+    key_basis(TWZ, f, slide(d) @ TF); key_basis(PROS, f, pros_M(d))
+# let go: tweezers and hand lift straight up together, then down to his side
+LIFT = Matrix.Translation(Vector((0, 0.03, 0.09)))
+for f, M in ((1556, Matrix.Identity(4)), (1574, LIFT), (1600, Matrix.Translation(Vector((-0.12, 0.10, -0.12))))):
+    fs(f); set_ik("R", f, M @ IKF); key_basis(TWZ, f, M @ TF)
+set_ik("R", END, Matrix.Translation(Vector((-0.12, 0.10, -0.12))) @ IKF); key_basis(TWZ, END, Matrix.Translation(Vector((-0.12, 0.10, -0.12))) @ TF)
 owner_switch(PROS, FIT1 + 1, RIG, "head", log=log)
-TW_PATH2 = [(FIT1, twc(FIT1)), (1556, twc(FIT1)), (1572, LIFT), (1596, twz_at(HOLD))]
-drive(TWZ, "R", [(f, interp_M(TW_PATH2, f)) for f in range(FIT1 + 1, 1597, 3)], REL_T)
-fs(1596); Mt = ik_world("R"); set_ik("R", END, Mt)
-key_pole("R", 1000, Vector((CX - 0.60, 0.85, 0.85)))
+key_pole("R", 1250, Vector((CX - 0.60, 0.85, 0.85)))
+# check: the hand really carries the tweezers (pinch point vs tweezers hinge end) on every carried frame
+errs = []
+for f in range(1250, 1601, 10):
+    fs(f); hp = (tip_w("R", 1) + tip_w("R", 2)) / 2
+    errs.append(((hp - (TWZ.matrix_world @ Vector((-TIP_X * 0.15, 0, 0)))).length, f))
+log("tweezer hand-to-tweezers worst (mm)", round(max(errs)[0] * 1000, 1), "at", max(errs)[1])
 # the scanner went down on the tray while the camera was in the explainer room
 owner_switch(SCN, 760, None, None, log=log)
 key_world_while_owned(SCN, 760, SCN_REST)
 SYR.rotation_mode = 'QUATERNION'
 key_basis(SYR, 1, Matrix.Translation(Vector((CX + 0.44, 0.12, TT + 0.012 + 0.007))) @ Euler((0, math.radians(90), math.radians(-10))).to_matrix().to_4x4())
 
-# ---- the pin, LEFT hand (finger and thumb), from above
+# ---- the pin, LEFT hand (finger and thumb), from above: same method (natural hand pose at the insert, then slide)
 PIN_TOP_RIG = Vector(sc["GLUE_C"]) + AX * 0.010
 HXp = head_xf()
 upw = [HXp @ p for p in UP_PTS if abs((p - PIN_TOP_RIG).dot(AX)) < 0.002]
 PIN_SURF = max(upw, key=lambda p: p.z) if upw else HXp @ (PIN_TOP_RIG + Vector((0, 0, 0.012)))
-PIN_DIR = Vector((0, 0.05, -1)).normalized()
 pvz = [v.co.z for v in PIN.data.vertices]; PIN_LEN = max(pvz) - min(pvz)
-def pin_M(pin_tip):
-    R = Vector((0, 0, -1)).rotation_difference(PIN_DIR).to_matrix().to_4x4()
-    M = R.copy(); M.translation = Vector(pin_tip) - PIN_DIR * (PIN_LEN / 2); return M
 PIN_TRAY = Matrix.Translation(Vector((CX + 0.40, 0.02, TT + 0.012 + 0.001))) @ Euler((0, math.radians(90), 0)).to_matrix().to_4x4()
-key_basis(PIN, 1, PIN_TRAY)
-LHOLD = FIT_W.translation + Vector((0.22, 0.26, -0.08))
-fs(1300); PIN.matrix_world = PIN_TRAY; upd()
-ph = PIN.matrix_world @ Vector((0, 0, max(pvz) * 0.8))
-rep = grip_object(VET, "L", 1300, PIN, ph, Vector((0, 0, -1)))
-log("pin grip", rep)
-REL_N = PIN.matrix_world.inverted() @ ik_world("L")
-owner_switch(PIN, 1300, VET, "wrist.L", log=log)
-PIN_PATH = [(1300, PIN_TRAY), (1330, pin_M(LHOLD)), (1560, pin_M(LHOLD)), (1588, pin_M(PIN_SURF + Vector((0, 0.01, 0.04)))),
-            (1598, pin_M(PIN_SURF + PIN_DIR * -0.002)), (1618, pin_M(PIN_SURF + PIN_DIR * 0.010))]
-drive(PIN, "L", [(f, interp_M(PIN_PATH, f)) for f in list(range(1300, 1561, 26)) + list(range(1562, 1619, 2))], REL_N)
-owner_switch(PIN, 1619, RIG, "head", log=log)
-fs(1618); Ml = ik_world("L")
-set_ik("L", 1636, Matrix.Translation(Vector((0.04, 0.12, 0.08))) @ Ml)
-apply_pose(VET, "L", "relaxed", 1636, amount=0.7)
-set_ik("L", END, Matrix.Translation(Vector((0.04, 0.12, 0.08))) @ Ml)
+key_basis(PIN, 1, PIN_TRAY); key_basis(PIN, 1300, PIN_TRAY)
+FI_ = 1618
+fs(FI_)
+place_hand(VET, "L", FI_, PIN_SURF + Vector((0.0, 0.02, 0.06)), Vector((0, 0, -1)), Vector((0, -1, 0)), skin=0.0)
+apply_pose(VET, "L", "pinch", FI_)
+fs(FI_); IKL = ik_world("L")
+LP = (tip_w("L", 1) + tip_w("L", 2)) / 2
+PIN_DIR = (PIN_SURF - LP).normalized()                       # the pin points from the fingertips down to the beak
+def pin_from(head):
+    R = Vector((0, 0, -1)).rotation_difference(PIN_DIR).to_matrix().to_4x4()
+    M = R.copy(); M.translation = Vector(head) + PIN_DIR * (PIN_LEN / 2); return M
+insert_depth = 0.010
+gap = (PIN_SURF - LP).length                                  # fingertips -> surface
+head0 = LP                                                     # pin head held between the fingertips
+# at FI_ the pin tip is insert_depth into the beak: the fingertips sit (PIN_LEN - insert_depth) above the surface
+off_fit = PIN_DIR * (gap - (PIN_LEN - insert_depth))
+log("pin: fingertips above the surface at the insert (mm)", round((PIN_LEN - insert_depth) * 1000, 1), "gap", round(gap * 1000, 1))
+def pin_pose(extra):          # hand translation `extra` relative to the solved pose (plus the fit offset)
+    T = Matrix.Translation(off_fit + extra); return T @ IKL, T @ pin_from(head0)
+for f, ex in ((1330, Vector((0.10, 0.18, -0.14))), (1560, Vector((0.10, 0.18, -0.14))), (1588, -PIN_DIR * 0.035),
+              (1598, -PIN_DIR * 0.012), (FI_, Vector())):
+    hk, pk = pin_pose(ex); fs(f); set_ik("L", f, hk); key_basis(PIN, f, pk)
+for f in range(1562, FI_, 4):
+    u = smoothstep((f - 1560) / (FI_ - 1560))
+    ex = Vector((0.10, 0.18, -0.14)).lerp(Vector(), min(1.0, u * 1.25))
+    hk, pk = pin_pose(ex); fs(f); set_ik("L", f, hk); key_basis(PIN, f, pk)
+owner_switch(PIN, FI_ + 1, RIG, "head", log=log)
+hk, _ = pin_pose(Vector((0.04, 0.12, 0.08)))
+set_ik("L", 1636, hk); apply_pose(VET, "L", "relaxed", 1636, amount=0.7); set_ik("L", END, hk)
 key_pole("L", 1300, Vector((CX + 0.60, 0.80, 0.85)))
 # ---- vet head/face: looks at the bird's stump/beak while working; blinks; a small smile when it's done
 for f, yaw, pitch in ((1, 8, 24), (SW1, 8, 26), (560, 4, 28), (620, 12, 18), (700, 6, 22), (1380, 6, 26),
