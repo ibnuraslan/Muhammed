@@ -55,7 +55,7 @@ One prisoner, one guard, the prisoner as a boy, four protesters, one continuous 
    - **Audit** (every 4th frame of f576–780): pinch point to knob ≤ 0.2 mm; wrist bend ≤ 40°.
    - His left hand rests on the bench.
 3. **Protest**: four new real-scale MPFB characters (one model each), on a pavement and kerb by a road under a streetlamp, outside the fence.
-   - Clothes are real CC0 MakeHuman garments: casualsuit02, casualsuit04, sportsuit01 and female casualsuit02.
+   - Clothes are real CC0 MakeHuman garments: male casualsuit02 and casualsuit04, female casualsuit02 and casualsuit01 (T-shirt and jeans).
    - Each grips the sign pole with both hands (`grip_object` on the pole), at heights set from their own shoulders.
    - The signs are blank coloured boards. The camera is at eye height (about 1.65 m), 2 m from them.
 4. The earlier fixes are kept: both hands on the bars, faces in frame, the larger saw and tube, and the aged face.
@@ -63,10 +63,10 @@ One prisoner, one guard, the prisoner as a boy, four protesters, one continuous 
 ## Known limits after this round
 - **No face:** the flights out of and back into the solitary window (about 43.0–43.9 s and 45.1–45.6 s) are short moves with no face. The corridor exit ends on his back, running into the bright doorway (about 35.5–36.3 s).
 - **Ageing:** clear at full resolution (see test frame 2780), modest at 270 px preview size.
-- **Protest wardrobe:** one protester wears the sportsuit crop top (MakeHuman CC0 asset), so her midriff shows.
+- **Tee print:** three protesters' MakeHuman tees carry the small stick-figure print from the CC0 texture. It can be painted out, as was done for the prisoner's tee, if wanted.
 
 ## Render check: PASS
-Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (61 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
+Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (62 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
 - **Opens cleanly**: no errors or warnings from the file. The only console lines are Cycles' "no CUDA library" notice on this GPU-less machine and a deprecation notice from the check script itself.
 - **Packing**: no linked libraries, no unpacked or missing images, the VO sound is packed, and the VO strip is at frame 1.
 - **No code**: no drivers and no Python text blocks.
@@ -75,13 +75,13 @@ Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (61 MB), opened
   - 1080 × 1920 at 100 %, 60 fps (fps_base 1.0), frames 1–2815;
   - PNG to `//render/EscapeArtist_v011_####.png`.
 - **Look**: AgX Punchy. Cycles 14 adaptive samples (threshold 0.08), OIDN, short light paths, persistent data on.
-- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 2. All are within the 120 s budget; none is black, empty or pink:
+- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 2 and the protester wardrobe change. All are within the 120 s budget; none is black, empty or pink:
 
 | Frame | Render time | Content |
 |---|---|---|
-| 300 | 78 s | filing the key in the vise (the first frame of the job, including scene sync) |
-| 1420 | 50 s | running outside the fence at night |
+| 300 | 79 s | filing the key in the vise (the first frame of the job, including scene sync) |
+| 1420 | 55 s | running outside the fence at night |
 | 2670 | 54 s | the street protest, four people with signs |
-| 2780 | 75 s | the ending: the aged man at the barred window, both hands on the bars |
+| 2780 | 77 s | the ending: the aged man at the barred window, both hands on the bars |
 
 - **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, with the VO), watched start to finish. The last fixed ranges are spliced in from the same build.
