@@ -953,6 +953,10 @@
    ],
    [
     "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.6 cm with no hand on it (nearest finger 43 cm)"
+   ],
+   [
+    "PROPMOVE",
     "CH_TabCandle1_flame moves 0.7 cm with no hand on it (nearest finger 44 cm)"
    ],
    [
@@ -979,7 +983,7 @@
    ],
    [
     "PROPMOVE",
-    "CH_TabCandle0_flame moves 0.6 cm with no hand on it (nearest finger 43 cm)"
+    "CH_TabCandle0_flame moves 0.7 cm with no hand on it (nearest finger 43 cm)"
    ],
    [
     "PROPMOVE",
@@ -1005,7 +1009,7 @@
    ],
    [
     "PROPMOVE",
-    "CH_TabCandle0_flame moves 0.7 cm with no hand on it (nearest finger 43 cm)"
+    "CH_TabCandle0_flame moves 0.6 cm with no hand on it (nearest finger 43 cm)"
    ],
    [
     "FAN",
@@ -1028,10 +1032,6 @@
    [
     "CLAW",
     "TwinB.R curl 42"
-   ],
-   [
-    "PROPMOVE",
-    "CH_TabCandle0_flame moves 0.7 cm with no hand on it (nearest finger 42 cm)"
    ],
    [
     "FAN",
@@ -1131,6 +1131,10 @@
    ],
    [
     "PROPMOVE",
+    "CH_TabCandle0_flame moves 0.8 cm with no hand on it (nearest finger 41 cm)"
+   ],
+   [
+    "PROPMOVE",
     "CH_TabCandle1_flame moves 0.9 cm with no hand on it (nearest finger 46 cm)"
    ],
    [
@@ -1161,7 +1165,7 @@
    ],
    [
     "PROPMOVE",
-    "CH_TabCandle0_flame moves 0.7 cm with no hand on it (nearest finger 40 cm)"
+    "CH_TabCandle0_flame moves 0.9 cm with no hand on it (nearest finger 40 cm)"
    ],
    [
     "PROPMOVE",
@@ -1195,7 +1199,7 @@
    ],
    [
     "PROPMOVE",
-    "CH_TabCandle0_flame moves 0.9 cm with no hand on it (nearest finger 40 cm)"
+    "CH_TabCandle0_flame moves 0.8 cm with no hand on it (nearest finger 40 cm)"
    ],
    [
     "FAN",
@@ -1567,93 +1571,35 @@
   "1573": [
    [
     "EMPTY",
-    "wall/prop fills the frame, character only 2%"
-   ],
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
+    "wall/prop fills the frame, character only 1%"
    ]
   ],
   "1579": [
    [
     "EMPTY",
-    "wall/prop fills the frame, character only 7%"
-   ],
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
+    "wall/prop fills the frame, character only 9%"
    ]
   ],
   "1585": [
    [
     "EMPTY",
     "wall/prop fills the frame, character only 6%"
-   ],
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
    ]
   ],
   "1591": [
    [
     "EMPTY",
     "wall/prop fills the frame, character only 5%"
-   ],
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
    ]
   ],
   "1597": [
-   [
-    "EMPTY",
-    "wall/prop fills the frame, character only 6%"
-   ],
-   [
-    "PROPMOVE",
-    "FX_Wisp_pot21 moves 0.6 cm with no hand on it (nearest finger 28 cm)"
-   ],
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
-   ]
-  ],
-  "1603": [
    [
     "EMPTY",
     "wall/prop fills the frame, character only 7%"
    ],
    [
     "PROPMOVE",
-    "FX_Wisp_pot21 moves 0.6 cm with no hand on it (nearest finger 29 cm)"
-   ],
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
+    "FX_Wisp_pot21 moves 0.6 cm with no hand on it (nearest finger 28 cm)"
    ]
   ],
   "1675": [
@@ -1672,10 +1618,6 @@
    [
     "PROPMOVE",
     "FX_Wisp_pot21 moves 0.5 cm with no hand on it (nearest finger 29 cm)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
    ]
   ],
   "1681": [
@@ -1694,26 +1636,18 @@
    [
     "PROPMOVE",
     "FX_Wisp_pot21 moves 0.5 cm with no hand on it (nearest finger 29 cm)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
    ]
   ],
   "1687": [
    [
     "EMPTY",
     "wall/prop fills the frame, character only 12%"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
    ]
   ],
   "1693": [
    [
     "EMPTY",
-    "wall/prop fills the frame, character only 12%"
+    "wall/prop fills the frame, character only 14%"
    ],
    [
     "PROPMOVE",
@@ -1726,16 +1660,12 @@
    [
     "PROPMOVE",
     "FX_Wisp_pot20 moves 0.6 cm with no hand on it (nearest finger 29 cm)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
    ]
   ],
   "1699": [
    [
     "EMPTY",
-    "wall/prop fills the frame, character only 11%"
+    "wall/prop fills the frame, character only 12%"
    ],
    [
     "PROPMOVE",
@@ -1748,10 +1678,6 @@
    [
     "PROPMOVE",
     "FX_Wisp_pot20 moves 0.6 cm with no hand on it (nearest finger 29 cm)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
    ]
   ],
   "1705": [
@@ -1781,7 +1707,7 @@
   "1717": [
    [
     "EMPTY",
-    "wall/prop fills the frame, character only 12%"
+    "wall/prop fills the frame, character only 14%"
    ]
   ],
   "1723": [
@@ -1816,32 +1742,22 @@
     "King.L fingers fanned 73 deg (index vs little)"
    ]
   ],
+  "1603": [
+   [
+    "PROPMOVE",
+    "FX_Wisp_pot21 moves 0.6 cm with no hand on it (nearest finger 29 cm)"
+   ]
+  ],
   "1609": [
    [
     "PROPMOVE",
     "FX_Wisp_pot21 moves 0.6 cm with no hand on it (nearest finger 29 cm)"
-   ],
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
    ]
   ],
   "1615": [
    [
     "PROPMOVE",
     "FX_Wisp_pot21 moves 0.6 cm with no hand on it (nearest finger 30 cm)"
-   ],
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
    ]
   ],
   "1669": [
@@ -1856,10 +1772,6 @@
    [
     "PROPMOVE",
     "FX_Wisp_pot21 moves 0.5 cm with no hand on it (nearest finger 29 cm)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
    ]
   ],
   "139": [
@@ -2145,73 +2057,13 @@
     "FAN",
     "TwinB.R fingers fanned 29 deg (index vs little)"
    ]
-  ],
-  "1621": [
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
-   ]
-  ],
-  "1627": [
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
-   ]
-  ],
-  "1633": [
-   [
-    "FAN",
-    "OldB.L fingers fanned 32 deg (index vs little)"
-   ],
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
-   ]
-  ],
-  "1639": [
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
-   ]
-  ],
-  "1645": [
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
-   ]
-  ],
-  "1651": [
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
-   ]
-  ],
-  "1657": [
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
-   ]
-  ],
-  "1663": [
-   [
-    "FAN",
-    "OldB.R fingers fanned 32 deg (index vs little)"
-   ]
   ]
  },
  "counts": {
   "CLAW": 120,
-  "EMPTY": 37,
+  "EMPTY": 36,
   "BACKHEAD": 1,
-  "PROPMOVE": 124,
-  "FAN": 184
+  "PROPMOVE": 125,
+  "FAN": 151
  }
 }
