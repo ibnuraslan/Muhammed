@@ -93,25 +93,29 @@ def under_extent(y, x=0.0):
     return best
 def low_under(ys):
     return min(z for z in (under_extent(y, x) for y in ys for x in (-0.14, -0.09, -0.04, 0.0, 0.04, 0.09, 0.14)) if z is not None)
-seat_z = low_under((0.30, 0.36, 0.42, 0.48, 0.54))            # under his seat
-front_z = low_under((0.04, 0.10, 0.16, 0.22, 0.28))           # under his thighs
-log("seat: lowest body point under the thighs z", round(seat_z, 4))
 M_SEAT = bpy.data.materials["M_SeatLeather"]; M_SEAT_IN = mat("M_SeatInsert", (0.20, 0.045, 0.012), rough=0.45, coat=0.15)
 C_CAB = bpy.data.collections["CABIN"]
 def sbox(name, size, loc, m, rot=(0, 0, 0), bevel=0.04):
     o = box(name, size, loc, m, bevel=bevel, rot=rot)
     for c in list(o.users_collection): c.objects.unlink(o)
     C_CAB.objects.link(o); return o
-CUSH_TOP = seat_z - 0.006
-FRONT_TOP = front_z - 0.006
-sbox("SEAT_Cushion", (0.52, 0.30, 0.14), (0.0, 0.44, CUSH_TOP - 0.07), M_SEAT)
-# the front cushion slopes up under the thighs (its top runs from the rear cushion height to FRONT_TOP at y=0.05)
-ang_ = math.atan2(FRONT_TOP - CUSH_TOP, 0.24)
-sbox("SEAT_CushionFront", (0.52, 0.27, 0.14), (0.0, 0.17, (CUSH_TOP + FRONT_TOP) / 2 - 0.07), M_SEAT, rot=(-ang_, 0, 0))
-log("seat front top z", round(FRONT_TOP, 4))
-sbox("SEAT_Bolster", (0.07, 0.50, 0.08), (0.275, 0.34, CUSH_TOP - 0.01), M_SEAT_IN, bevel=0.03)
-sbox("SEAT_BolsterR", (0.07, 0.50, 0.08), (-0.275, 0.34, CUSH_TOP - 0.01), M_SEAT_IN, bevel=0.03)
-sbox("SEAT_Base", (0.40, 0.45, 0.20), (0.0, 0.34, CUSH_TOP - 0.24), bpy.data.materials["M_BlackPlastic"], bevel=0.02)
+# the cushion is built in 10 cm sections along y, each topped 6 mm under the lowest body point above it (seat and thighs)
+SECT = []
+last = None
+for k in range(7):
+    y0 = -0.06 + 0.10 * k
+    try: z_ = low_under((y0 + 0.02, y0 + 0.05, y0 + 0.08)) - 0.006
+    except ValueError: z_ = None
+    if z_ is None or z_ > 0.55: z_ = last
+    SECT.append((y0, z_)); last = z_
+SECT = [(y0, z_ if z_ is not None else SECT[-1][1]) for y0, z_ in SECT]
+log("seat sections", [(round(a_, 2), round(b_, 3)) for a_, b_ in SECT])
+for k, (y0, z_) in enumerate(SECT):
+    sbox("SEAT_Cushion%d" % k, (0.52, 0.104, 0.14), (0.0, y0 + 0.05, z_ - 0.07), M_SEAT, bevel=0.025)
+CUSH_TOP = SECT[-1][1]
+sbox("SEAT_Bolster", (0.07, 0.60, 0.08), (0.275, 0.26, CUSH_TOP - 0.01), M_SEAT_IN, bevel=0.03)
+sbox("SEAT_BolsterR", (0.07, 0.60, 0.08), (-0.275, 0.26, CUSH_TOP - 0.01), M_SEAT_IN, bevel=0.03)
+sbox("SEAT_Base", (0.40, 0.55, 0.20), (0.0, 0.26, min(z_ for _, z_ in SECT) - 0.24), bpy.data.materials["M_BlackPlastic"], bevel=0.02)
 # backrest: reclined; its front face 8 mm behind the furthest-back point of his back between z 0.55 and 1.0
 REC = R(16)
 bdir = Vector((0, math.sin(REC), math.cos(REC)))           # up the backrest
@@ -201,22 +205,23 @@ for f in STEER_F:
 
 # ================================================================== his acting (beats: see the docstring)
 #   torso: (frame, recline deg, lift dz, forward dy, spine flex)
-TORSO = [(1, -9, 0.0, 0.0, 4), (180, -9, 0.0, 0.0, 4), (200, -6, 0.004, -0.01, 6), (260, -7, 0.003, -0.008, 6),
-         (353, -8, 0.001, 0.0, 5), (523, -8, 0.001, 0.0, 5), (560, -2, 0.022, -0.035, -2), (620, -1, 0.026, -0.04, -3),
-         (719, -2, 0.022, -0.035, -2), (760, -3, 0.018, -0.03, 0), (822, -2, 0.024, -0.035, -3), (900, -2, 0.022, -0.035, -2),
-         (948, -4, 0.015, -0.02, 2), (1000, -8, 0.002, 0.0, 9), (1060, -8, 0.001, 0.0, 12), (1135, -8, 0.001, 0.0, 10),
+TORSO = [(1, -9, 0.0, 0.0, 4), (180, -9, 0.0, 0.0, 4), (200, -7, 0.003, -0.006, 6), (260, -8, 0.002, -0.004, 6),
+         (353, -8, 0.001, 0.0, 5), (523, -8, 0.001, 0.0, 5), (545, -8, 0.001, 0.0, 7), (585, -6, 0.006, -0.012, -9), (620, -6, 0.006, -0.012, -10),
+         (719, -6, 0.006, -0.012, -9), (760, -7, 0.004, -0.008, -3), (822, -7, 0.005, -0.010, -6), (900, -7, 0.005, -0.010, -5),
+         (948, -7, 0.004, -0.006, 2), (1000, -8, 0.002, 0.0, 9), (1060, -8, 0.001, 0.0, 12), (1135, -8, 0.001, 0.0, 10),
          (1200, -8, 0.001, 0.0, 13), (1289, -8, 0.001, 0.0, 12), (1300, -8, 0.001, 0.0, 12),
          (1878, -8, 0.001, 0.0, 10), (1930, -8, 0.001, 0.0, 13), (1990, -8, 0.001, 0.0, 9), (END, -8, 0.001, 0.0, 9)]
 tf = [pchip([(k[0], k[i]) for k in TORSO]) for i in range(1, 5)]
 def breath(f): return 1.0 * math.sin(2 * math.pi * f / 230.0)
 for f in list(range(1, END + 1, 10)) + [END]:
     sit(f, recline=tf[0](f), dz=tf[1](f), dy=tf[2](f))
-    key_spine(f, flex=tf[3](f) + breath(f))
+    tw = 6.0 * math.sin(2 * math.pi * (f - 560) / 80.0) * smoothstep((f - 560) / 20.0) * (1 - smoothstep((f - 690) / 25.0)) if 540 < f < 730 else 0.0
+    key_spine(f, flex=tf[3](f) + breath(f), twist=tw)
 #   head: (frame, yaw +left/window, pitch +down, roll)
 HEAD = [(1, 0, 4, 0), (60, -3, 3, 0), (150, 2, 4, 0), (193, 2, 4, 0), (205, -24, 8, -4), (260, -28, 9, -5), (300, -20, 6, 0),
-        (353, -8, 2, 6), (400, -22, 6, 8), (440, -6, 3, 4), (480, 4, 2, -6), (523, 0, 3, 0),
-        (570, 0, -2, 0), (600, 8, -3, 0), (625, -8, -3, 0), (650, 6, -3, 0), (675, -4, -3, 0), (719, 0, -3, 0),
-        (735, -22, 4, 0), (790, -20, 3, 3), (822, -6, -4, 0), (850, -12, -4, 0), (900, -4, -3, 0), (948, 0, 0, 0),
+        (353, -8, 2, 10), (380, -26, 8, 12), (405, -4, 0, -8), (430, -24, 7, 10), (455, 6, 1, -10), (480, -10, 4, 6), (505, 2, 2, -4), (523, 0, 3, 0),
+        (560, 0, 4, 0), (585, 14, 5, -3), (610, -14, 5, 3), (635, 12, 4, -2), (660, -10, 5, 2), (690, 4, 4, 0), (719, 0, 4, 0),
+        (735, -22, 6, 0), (790, -20, 5, 3), (822, -6, 2, 0), (850, -12, 2, 0), (900, -4, 3, 0), (948, 0, 3, 0),
         (990, -6, 3, 0), (1040, -24, 6, -4), (1075, -14, 0, 4), (1135, -4, 2, 0), (1170, 6, 6, -6), (1210, -4, 4, 3),
         (1250, -18, 5, 0), (1289, -20, 5, 0), (1300, -20, 5, 0),
         (1878, -20, 6, -3), (1910, -10, 8, 4), (1940, -2, 4, 0), (1980, 6, 2, -3), (2010, 0, 3, 0), (END, -2, 3, 0)]
@@ -225,7 +230,7 @@ for f in list(range(1, END + 1, 5)) + [END]:
     key_head(f, hy_(f), hp_(f), hr_(f))
 #   face: (frame, smile, brow, jaw, squint)
 FACE = [(1, 0.10, 0.0, 0.0, 0.0), (180, 0.10, 0.0, 0.0, 0.0), (200, -0.1, 0.9, 0.25, 0.0), (300, -0.15, 0.6, 0.12, 0.0),
-        (353, -0.25, -0.7, 0.05, 0.3), (430, -0.3, -0.8, 0.10, 0.35), (500, -0.1, 0.3, 0.0, 0.0),
+        (353, -0.25, -0.7, 0.05, 0.3), (385, -0.35, 0.8, 0.25, 0.0), (410, -0.3, -0.9, 0.05, 0.4), (440, -0.2, 0.9, 0.30, 0.0), (470, -0.4, -0.8, 0.10, 0.3), (500, -0.1, 0.4, 0.15, 0.0),
         (560, 0.05, 0.4, 0.0, 0.0), (700, 0.1, 0.3, 0.0, 0.0), (735, -0.2, -0.6, 0.1, 0.2), (800, -0.25, -0.7, 0.05, 0.25),
         (822, 0.0, 1.0, 0.18, 0.0), (900, 0.15, 1.0, 0.15, 0.0), (948, 0.05, 0.3, 0.0, 0.0), (1000, -0.1, -0.2, 0.0, 0.1),
         (1040, -0.35, -0.9, 0.2, 0.3), (1080, -0.3, -0.6, 0.35, 0.1), (1135, -0.2, -0.5, 0.05, 0.2),
@@ -256,7 +261,7 @@ SM = bpy.data.materials["M_Screen"].node_tree
 ST = SM.nodes["ScreenState"].outputs[0]; SP = SM.nodes["ScreenPulse"].outputs[0]
 SLo = O["CB_ScreenLight"]; SLd = SLo.data; AW = O["CB_AlarmWash"].data
 STATE = [(1, 0), (193, 1), (421, 0), (720, 1), (850, 2), (1030, 1), (1136, 1)]
-TL = list(range(1136, 1270, 16))                     # time-lapse: the alarm comes back again and again
+TL = list(range(1136, 1270, 28))                     # time-lapse: the alarm comes back again and again
 for k, f in enumerate(TL): STATE.append((f, 1 if k % 2 == 0 else 0))
 STATE += [(1270, 0), (SW2, 1)]
 STATE.sort()
@@ -312,21 +317,32 @@ for s, (lo_, y0, x_) in LS.items():
 
 # ================================================================== MACRO: lids, cutter, overlay
 LAYOBJ = [O[n] for n in ("MC_Skin", "MC_Muscle", "MC_Fat", "MC_Lashes")]
-LIDS = [(SW1, 0.0, 0.0), (1380, 0.0, 0.0), (1392, 0.0, 1.0), (1438, 0.0, 1.0), (1452, 0.0, 0.0), (1490, 0.0, 0.0),
-        (1530, 0.45, 0.0), (1777, 0.45, 0.0), (1805, 1.0, 0.0), (SW2, 1.0, 0.0)]
+RELAX = pchip([(SW1, 0.0), (1490, 0.0), (1530, 0.45), (1610, 0.45), (1670, 1.0), (1700, 1.0), (1740, 0.45), (1777, 0.45), (1805, 1.0), (SW2, 1.0)])
+CLOSE = [(SW1, 0.0), (1380, 0.0), (1394, 1.0), (1436, 1.0), (1452, 0.0), (SW2, 0.0)]
+def close_t(f):
+    for (f0, v0), (f1, v1) in zip(CLOSE, CLOSE[1:]):
+        if f0 <= f <= f1: return v0 + (v1 - v0) * smoothstep((f - f0) / max(1, f1 - f0))
+    return 0.0
+def stage_w(t):
+    if t <= 0.33: return {"c33": t / 0.33, "c66": 0.0, "closed": 0.0}
+    if t <= 0.66: u = (t - 0.33) / 0.33; return {"c33": 1 - u, "c66": u, "closed": 0.0}
+    u = (t - 0.66) / 0.34; return {"c33": 0.0, "c66": 1 - u, "closed": u}
 for o in LAYOBJ:
     kb = o.data.shape_keys.key_blocks
-    for f, rl, cl in LIDS:
-        kb["relax"].value = rl; kb["relax"].keyframe_insert("value", frame=f)
-        kb["closed"].value = cl; kb["closed"].keyframe_insert("value", frame=f)
+    for f in list(range(SW1, SW2, 2)) + [SW2 - 1]:
+        w = stage_w(close_t(f)); r_ = RELAX(f) * (1.0 - close_t(f))
+        kb["relax"].value = r_; kb["relax"].keyframe_insert("value", frame=f)
+        for k_, v_ in w.items():
+            kb[k_].value = v_; kb[k_].keyframe_insert("value", frame=f)
 CUT = O["MC_Cutter"]; XC = -0.0075
-for f, x in ((1, -0.12), (1545, -0.12), (1595, XC - 0.04), (1720, XC - 0.04), (1765, -0.12)):
+for f, x in ((1, -0.12), (1550, -0.12), (1556, -0.034 - 0.04), (1604, XC - 0.04), (1718, XC - 0.04), (1764, -0.034 - 0.04), (1770, -0.12)):
     CUT.location = MX + Vector((x, 0, 0)); CUT.keyframe_insert("location", frame=f)
+set_interp(CUT, 'LINEAR')                          # a slow, even wipe across the specimen (no pop)
 OVS = bpy.data.materials["M_Overlay"].node_tree.nodes
 OST, OAL = OVS["OverlayState"].outputs[0], OVS["OverlayAlpha"].outputs[0]
 for f, v in ((1, 0.0), (1393, 1.0), (1450, 0.0), (1812, 1.0)):
     OST.default_value = v; OST.keyframe_insert("default_value", frame=f)
-for f, v in ((1, 1.0), (1515, 1.0), (1530, 0.0), (1755, 0.0), (1770, 1.0)):
+for f, v in ((1, 1.0), (1490, 1.0), (1498, 0.0), (1765, 0.0), (1776, 1.0)):
     OAL.default_value = v; OAL.keyframe_insert("default_value", frame=f)
 ad_ = bpy.data.materials["M_Overlay"].node_tree.animation_data
 for fc in iter_fcurves(ad_.action):
@@ -344,27 +360,30 @@ SCREEN_C = O["CB_Screen"].matrix_world.translation.copy()
 def fc(f): return face_c(f)
 def mix(a_, b_, t): return a_.lerp(b_, t)
 PF = P(-0.46, -0.38, 1.08)       # 3/4 front of his face, from the passenger side, under the (raised) mirror
-PS = P(-0.62, -0.25, 1.04)       # the screen insert position
+_scr = O["CB_Screen"]; _n = (_scr.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
+if _n.dot(P(0.0, 0.11, 1.05) - SCREEN_C) < 0: _n = -_n
+PS = SCREEN_C + _n * 0.26          # the screen insert: square on to the screen, between it and the wheel (clear of the rim)
+log("screen insert camera", tuple(round(x, 3) for x in PS))
 def pf(dx=0.0, dy=0.0, dz=0.0): return PF + P(dx, dy, dz)
 SEG_A = [   # (frame, pos, aim, lens)
     (1,    lambda: P(-0.80, -0.30, 1.06), lambda: fc(1) + P(0, 0, -0.12), 22),
     (70,   lambda: P(-0.66, -0.34, 1.07), lambda: fc(70) + P(0, 0, -0.07), 26),
     (140,  lambda: pf(0.02, 0.0, 0.0), lambda: fc(140), 34),
-    (172,  lambda: pf(-0.06, 0.05, -0.01), lambda: mix(fc(172), SCREEN_C, 0.3), 32),
+    (172,  lambda: pf(-0.06, 0.05, -0.01), lambda: mix(fc(172), SCREEN_C, 0.3) + P(0, 0, 0.03), 32),
     (196,  lambda: PS, lambda: SCREEN_C + P(0.02, 0, 0.0), 34),
     (232,  lambda: PS + P(0.02, -0.01, 0.0), lambda: SCREEN_C + P(0.03, 0, 0.0), 34),
-    (262,  lambda: pf(-0.08, 0.06, -0.01), lambda: mix(fc(262), SCREEN_C, 0.25), 32),
+    (262,  lambda: pf(-0.08, 0.06, -0.01), lambda: mix(fc(262), SCREEN_C, 0.25) + P(0, 0, 0.03), 32),
     (300,  lambda: pf(0.0, 0.0, 0.0), lambda: fc(300), 38),
     (380,  lambda: pf(0.05, -0.01, 0.0), lambda: fc(380), 44),
     (480,  lambda: pf(0.02, 0.0, 0.0), lambda: fc(480), 40),
-    (545,  lambda: P(-0.72, -0.30, 1.05), lambda: fc(545) + P(0, 0, -0.15), 24),
-    (620,  lambda: P(-0.78, -0.24, 1.03), lambda: fc(620) + P(0, 0, -0.17), 22),
-    (700,  lambda: P(-0.72, -0.30, 1.05), lambda: fc(700) + P(0, 0, -0.14), 24),
+    (545,  lambda: P(-0.70, -0.32, 1.06), lambda: fc(545) + P(0, 0, -0.15), 24),
+    (620,  lambda: P(-0.84, -0.16, 1.00), lambda: fc(620) + P(0, 0, -0.17), 22),
+    (700,  lambda: P(-0.66, -0.34, 1.07), lambda: fc(700) + P(0, 0, -0.10), 28),
     (760,  lambda: pf(-0.02, 0.0, 0.0), lambda: fc(760), 36),
     (822,  lambda: pf(0.05, -0.01, 0.0), lambda: fc(822), 46),
-    (850,  lambda: pf(-0.06, 0.05, -0.01), lambda: mix(fc(850), SCREEN_C, 0.4), 32),
+    (850,  lambda: pf(-0.06, 0.05, -0.01), lambda: mix(fc(850), SCREEN_C, 0.4) + P(0, 0, 0.03), 32),
     (872,  lambda: PS, lambda: SCREEN_C + P(0.03, 0, 0.0), 34),
-    (900,  lambda: pf(-0.08, 0.06, -0.01), lambda: mix(fc(900), SCREEN_C, 0.35), 32),
+    (900,  lambda: pf(-0.08, 0.06, -0.01), lambda: mix(fc(900), SCREEN_C, 0.35) + P(0, 0, 0.03), 32),
     (930,  lambda: pf(0.0, 0.0, 0.0), lambda: fc(930), 42),
     (1000, lambda: pf(0.04, -0.01, 0.0), lambda: fc(1000), 44),
     (1070, lambda: pf(-0.04, 0.02, 0.0), lambda: fc(1070), 38),
@@ -377,14 +396,14 @@ SEG_A = [   # (frame, pos, aim, lens)
 ]
 def mp(x, y, z): return MX + Vector((x, y, z))
 SEG_M = [
-    (SW1,  lambda: mp(0.0, -0.045, 0.002), lambda: mp(0, 0, 0.001), 50),
+    (SW1,  lambda: mp(0.0, -0.066, 0.002), lambda: mp(0, 0, 0.001), 50),
     (1340, lambda: mp(0.004, -0.075, 0.004), lambda: mp(0, 0, 0.001), 50),
     (1420, lambda: mp(-0.004, -0.072, 0.003), lambda: mp(0, 0, 0.001), 50),
     (1490, lambda: mp(-0.010, -0.074, 0.006), lambda: mp(-0.002, 0, 0.002), 50),
-    (1545, lambda: mp(-0.040, -0.062, 0.010), lambda: mp(-0.006, -0.004, 0.003), 50),
-    (1600, lambda: mp(-0.070, -0.042, 0.014), lambda: mp(-0.0075, -0.007, 0.004), 50),
-    (1660, lambda: mp(-0.078, -0.030, 0.012), lambda: mp(-0.0075, -0.008, 0.004), 54),
-    (1715, lambda: mp(-0.072, -0.038, 0.010), lambda: mp(-0.0075, -0.007, 0.003), 54),
+    (1545, lambda: mp(-0.030, -0.070, 0.007), lambda: mp(0.001, -0.004, 0.001), 44),
+    (1600, lambda: mp(-0.070, -0.046, 0.012), lambda: mp(-0.0060, -0.007, 0.003), 48),
+    (1660, lambda: mp(-0.080, -0.022, 0.016), lambda: mp(-0.0075, -0.008, 0.004), 52),
+    (1715, lambda: mp(-0.068, -0.046, 0.008), lambda: mp(-0.0060, -0.007, 0.003), 50),
     (1765, lambda: mp(-0.012, -0.070, 0.006), lambda: mp(-0.002, 0, 0.002), 50),
     (1820, lambda: mp(-0.004, -0.060, 0.004), lambda: mp(-0.002, 0, 0.002), 54),
     (SW2 - 1, lambda: mp(-0.002, -0.050, 0.003), lambda: mp(-0.002, 0, 0.002), 56),
@@ -421,6 +440,7 @@ log("camera keyed", len(CAMKEYS))
 # catchlight riding with the camera (no black-hole eyes), CABIN only
 cl = bpy.data.lights.new("Catch", 'AREA'); cl.energy = 1.0; cl.size = 0.2; cl.color = (1, 0.96, 0.92)
 clo = bpy.data.objects.new("Catchlight", cl); C_CAB.objects.link(clo); clo.parent = CAM; clo.location = (0.0, 0.06, 0.0)
+clo.visible_camera = False; clo.visible_glossy = False    # never a glare patch in the screen glass
 for f in list(range(1, END + 1, 6)) + [END]:
     fs(f); d_ = (CAM.matrix_world.translation - fc(f)).length
     cl.energy = max(0.05, min(1.2, 1.2 * (d_ / 0.6) ** 2)); cl.keyframe_insert("energy", frame=f)
@@ -453,7 +473,7 @@ FL.data.materials.append(fm)
 FL.visible_shadow = False; FL.visible_diffuse = False; FL.visible_glossy = False; FL.visible_transmission = False
 for c in list(FL.users_collection): c.objects.unlink(FL)
 sc.collection.objects.link(FL)
-FL.parent = CAM; FL.matrix_parent_inverse = Matrix.Identity(4); FL.location = (0, 0, 0); FL.scale = (0.0025,) * 3
+FL.parent = CAM; FL.matrix_parent_inverse = Matrix.Identity(4); FL.location = (0, 0, 0); FL.scale = (0.015,) * 3      # outside the 3 mm clip start
 VA = av.outputs[0]
 for f, a_ in ((1, 0.0), (1290, 0.0), (1296, 1.0), (1303, 1.0), (1310, 0.0), (1872, 0.0), (1876, 1.0), (1881, 1.0), (1888, 0.0), (END, 0.0)):
     VA.default_value = a_; VA.keyframe_insert("default_value", frame=f)
@@ -472,7 +492,8 @@ for o in CABO:
     vis(o, 1, True); vis(o, SW1, False); vis(o, SW2, True)
 for o in MACO:
     vis(o, 1, False); vis(o, SW1, True); vis(o, SW2, False)
-CAR = O["MC_Caruncle"]; vis(CAR, 1540, False); vis(CAR, 1770, True)
+vis(O["MC_Caruncle"], 1540, False); vis(O["MC_Caruncle"], 1770, True)
+vis(O["MC_Socket"], 1572, False); vis(O["MC_Socket"], 1738, True)     # the socket would read as a pink ball in the section view
 O["MC_Cutter"].hide_render = True
 
 # ================================================================== VO, output

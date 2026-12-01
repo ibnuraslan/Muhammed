@@ -175,15 +175,14 @@ em = nt.nodes.new("ShaderNodeEmission"); nt.links.new(m2.outputs["Result"], em.i
 mul = nt.nodes.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 2.2
 nt.links.new(pulse.outputs[0], mul.inputs[0]); nt.links.new(mul.outputs[0], em.inputs["Strength"])
 gl = nt.nodes.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.08; gl.inputs["Color"].default_value = (0.3, 0.3, 0.3, 1)
-ad = nt.nodes.new("ShaderNodeAddShader"); nt.links.new(em.outputs[0], ad.inputs[0]); nt.links.new(gl.outputs[0], ad.inputs[1])
-nt.links.new(ad.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])      # pure emission: no reflections on the screen
 SCR.data.materials.append(ms)
 # windscreen frame: A-pillars, roof header, roof, the windscreen glass (sloped), the side windows
 WS_BOT = (-0.86, 0.92); WS_TOP = (-0.20, 1.27)          # (y, z) bottom and top edges of the windscreen
 def slab_between(name, p0, p1, width, thick, x, m, bevel=0.01):
     p0 = Vector(p0); p1 = Vector(p1); d = p1 - p0; ln = d.length; ang = math.atan2(d.y, d.x)   # in the (y,z) plane
     return cb(name, (width, ln, thick), (x, (p0.x + p1.x) / 2, (p0.y + p1.y) / 2), m, bevel=bevel, rot=(ang, 0, 0))
-GL_WS = slab_between("CB_Windscreen", WS_BOT, WS_TOP, 1.72, 0.006, -0.40, M_GLASS, bevel=0.0)
+GL_WS = slab_between("CB_Windscreen", WS_BOT, WS_TOP, 1.72, 0.006, -0.40, thin_glass("M_GlassWS", refl=0.0), bevel=0.0)   # no grazing-angle mirror of the dash
 GL_WS.visible_shadow = False
 for nm, x in (("CB_PillarL", 0.46), ("CB_PillarR", -1.26)):
     slab_between(nm, (WS_BOT[0] + 0.02, WS_BOT[1]), (WS_TOP[0] + 0.02, WS_TOP[1]), 0.09, 0.07, x, M_HEAD)
@@ -316,12 +315,13 @@ def light(name, kind, energy, loc, rot=(0, 0, 0), size=1.0, color=(1, 1, 1), c=C
     return o
 light("CB_Moon", 'SUN', 0.35, (0, 0, 10), rot=(R(55), R(-25), R(-70)), color=(0.55, 0.70, 1.0))
 # soft key on his face from the passenger side (screen / cabin glow), warm-neutral; rim from his door window (cool)
-light("CB_Key", 'AREA', 9.0, (-0.62, -0.30, 1.12), rot=(R(70), 0, R(-120)), size=0.45, color=(1.0, 0.86, 0.74))
+light("CB_Key", 'AREA', 12.0, (-0.62, -0.30, 1.12), rot=(R(70), 0, R(-120)), size=0.45, color=(1.0, 0.86, 0.74))
 light("CB_Rim", 'AREA', 7.0, (0.70, 0.55, 1.15), rot=(R(80), 0, R(65)), size=0.5, color=(0.35, 0.65, 1.0))
 light("CB_Fill", 'AREA', 2.5, (-0.30, -0.45, 0.70), rot=(R(-60), 0, R(-20)), size=0.4, color=(0.45, 0.75, 1.0))
 # the screen light: its colour and strength are keyed with the screen state (cyan / red flood / green)
 SL = light("CB_ScreenLight", 'AREA', 6.0, SCREEN_C + Vector((0.03, 0.06, 0.0)), size=0.30, color=(0.30, 0.75, 1.0))
 SL.data.shape = 'RECTANGLE'; SL.data.size_y = 0.2
+SL.visible_glossy = False                      # no glare patch reflected in the screen glass
 SL.rotation_mode = 'QUATERNION'; SL.rotation_quaternion = (Vector((0.0, 0.12, 1.02)) - SL.location).to_track_quat('-Z', 'Y')   # at his face
 light("CB_AlarmWash", 'AREA', 0.0, (-0.35, 0.20, 1.17), rot=(0, 0, 0), size=0.45, color=(1.0, 0.03, 0.02))
 # passing street lamps: one warm light rides the lamp rhythm past the driver window (keyed in stage B)
@@ -373,6 +373,8 @@ STATES = {   # upper-lid opening, fold strength (0..1), closed flag
     "Basis": dict(up=0.0080, fold=0.45, closed=0.0),
     "relax": dict(up=0.0052, fold=1.0, closed=0.0),
     "closed": dict(up=0.0052, fold=0.45, closed=1.0),
+    "c33": dict(up=0.0080, fold=0.45, closed=0.33),     # in-betweens: the lid slides ON the eyeball (no chord through it)
+    "c66": dict(up=0.0070, fold=0.45, closed=0.66),
 }
 def upper_z(x, S):
     t = min(max((x - XI) / (XO - XI), 0.0), 1.0)
@@ -460,7 +462,7 @@ def build_layer(li):
     bm.normal_update(); bm.to_mesh(me); bm.free()
     for p_ in me.polygons: p_.use_smooth = True
     ob.shape_key_add(name="Basis")
-    for sn in ("relax", "closed"):
+    for sn in ("relax", "closed", "c33", "c66"):
         k = ob.shape_key_add(name=sn); cs = coords(STATES[sn])
         for vi, c in enumerate(cs): k.data[vi].co = c
     ob.location = MX
@@ -502,6 +504,10 @@ trs = nt.nodes.new("ShaderNodeBsdfTransparent"); mxo = nt.nodes.new("ShaderNodeM
 nt.links.new(c3_.outputs[0], mxo.inputs["Fac"]); nt.links.new(ps_.outputs["BSDF"], mxo.inputs[1]); nt.links.new(trs.outputs[0], mxo.inputs[2])
 nt.links.new(mxo.outputs[0], out_.inputs["Surface"])
 EB.data.materials.append(msc)
+# a dark inner lining: rays through the iris opening at an angle see darkness, not the white inside of the sclera
+bpy.ops.mesh.primitive_uv_sphere_add(radius=REYE - 0.0006, segments=64, ring_count=32, location=MX); EI = new_in(C_MAC); EI.name = "MC_EyeInner"
+EI.data.materials.append(mat("M_EyeInner", (0.03, 0.012, 0.008), rough=0.6))
+bo = EI.modifiers.new("cut", 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.object = CUT; bo.solver = 'EXACT'
 bpy.ops.mesh.primitive_circle_add(vertices=128, radius=0.0060, fill_type='TRIFAN', location=MX + Vector((0, -0.01045, 0)), rotation=(R(90), 0, 0))
 IR = new_in(C_MAC); IR.name = "MC_Iris"
 mi = bpy.data.materials.new("M_Iris"); mi.use_nodes = True; nt = mi.node_tree; p = nt.nodes["Principled BSDF"]
@@ -528,9 +534,15 @@ bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0080, segments=96, ring_count=48, 
 bpy.ops.object.shade_smooth()
 bm = bmesh.new(); bm.from_mesh(CO.data)
 bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y > -0.0050], context='VERTS'); bm.to_mesh(CO.data); bm.free()
-mco = thin_glass("M_Cornea", tint=(1, 1, 1), refl=0.08); CO.data.materials.append(mco)
+mco = thin_glass("M_Cornea", tint=(1, 1, 1), refl=0.025); CO.data.materials.append(mco)
+# the eye socket lining (pink conjunctiva) behind the eyeball: fills the canthi, no backdrop shows through the corners
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.012, segments=64, ring_count=32, location=MX + Vector((0.0003, 0.0035, 0.0004)))
+SO = new_in(C_MAC); SO.name = "MC_Socket"; SO.scale = (1.33, 1.0, 1.05); bpy.ops.object.shade_smooth()
+SO.data.materials.append(mat("M_Conjunctiva", (0.50, 0.17, 0.16), rough=0.35, sss=0.2))
+for o_ in (EB, SO):                            # the eyeball and its socket lining are cut with the lid layers
+    bo = o_.modifiers.new("cut", 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.object = CUT; bo.solver = 'EXACT'
 # the caruncle at the inner corner (pink), lashes (shape-keyed with the upper lid)
-bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0016, location=MX + Vector((XI + 0.0022, eye_front(XI + 0.0022, ZI) + 0.0006, ZI)))
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0012, location=MX + Vector((XI + 0.0024, eye_front(XI + 0.0022, ZI) + 0.0006, ZI)))
 CA = new_in(C_MAC); CA.name = "MC_Caruncle"; bpy.ops.object.shade_smooth(); CA.scale = (1.0, 0.7, 0.8)
 CA.data.materials.append(mat("M_Caruncle", (0.85, 0.30, 0.32), rough=0.25, sss=0.3))
 def lash_mesh():
@@ -563,7 +575,7 @@ def lash_mesh():
         for s in range(3): faces.append((b0 + 2 * s, b0 + 2 * s + 1, b0 + 2 * s + 3, b0 + 2 * s + 2))
     me.from_pydata([tuple(v) for v in vs], [], faces); me.update()
     ob.shape_key_add(name="Basis")
-    for sn in ("relax", "closed"):
+    for sn in ("relax", "closed", "c33", "c66"):
         kk = ob.shape_key_add(name=sn); cs = build(STATES[sn])
         for vi, c in enumerate(cs): kk.data[vi].co = c
     ob.data.materials.append(mat("M_Lash", (0.01, 0.008, 0.006), rough=0.4))
@@ -613,14 +625,14 @@ nt.links.new(lpb.outputs["Is Camera Ray"], mrb.inputs["Value"]); nt.links.new(mr
 nt.links.new(eb_.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
 BG.data.materials.append(mb); BG.visible_shadow = False
 # macro lights: soft high-key
-light("MC_Key", 'AREA', 1.1, MX + Vector((-0.05, -0.09, 0.07)), rot=(R(55), 0, R(-30)), size=0.06, color=(1.0, 0.95, 0.90), c=C_MAC)
-light("MC_Fill", 'AREA', 0.45, MX + Vector((0.08, -0.08, -0.02)), rot=(R(95), 0, R(45)), size=0.08, color=(0.85, 0.93, 1.0), c=C_MAC)
+light("MC_Key", 'AREA', 1.1, MX + Vector((-0.05, -0.09, 0.07)), rot=(R(55), 0, R(-30)), size=0.025, color=(1.0, 0.95, 0.90), c=C_MAC)
+light("MC_Fill", 'AREA', 0.45, MX + Vector((0.08, -0.08, -0.02)), rot=(R(95), 0, R(45)), size=0.03, color=(0.85, 0.93, 1.0), c=C_MAC)
 for nm_ in ("MC_Key", "MC_Fill"): bpy.data.objects[nm_].data.shape = 'DISK'
 light("MC_Side", 'AREA', 0.35, MX + Vector((-0.09, 0.0, 0.03)), rot=(R(80), 0, R(-90)), size=0.06, color=(1.0, 0.95, 0.9), c=C_MAC)
 
 # ================================================================== look and render settings (fast, zero-error)
 sc.render.engine = 'CYCLES'; cy_ = sc.cycles
-cy_.samples = 24; cy_.use_adaptive_sampling = True; cy_.adaptive_threshold = 0.05; cy_.adaptive_min_samples = 8
+cy_.samples = 16; cy_.use_adaptive_sampling = True; cy_.adaptive_threshold = 0.06; cy_.adaptive_min_samples = 6
 cy_.use_denoising = True; cy_.denoiser = 'OPENIMAGEDENOISE'
 cy_.max_bounces = 6; cy_.diffuse_bounces = 2; cy_.glossy_bounces = 2; cy_.transmission_bounces = 4; cy_.transparent_max_bounces = 12
 cy_.volume_bounces = 0
