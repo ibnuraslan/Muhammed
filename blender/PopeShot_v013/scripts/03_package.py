@@ -18,9 +18,9 @@ sc.render.fps, sc.render.fps_base = 60, 1.0
 sc.frame_start, sc.frame_end = 1, 1475
 # fast render (client direction): adaptive 14-28 samples, OIDN, short light paths
 cy = sc.cycles
-cy.samples = 28; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 14
+cy.samples = 20; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 10
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 12
+cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 10
 cy.caustics_reflective = False; cy.caustics_refractive = False; cy.device = 'CPU'
 sc.render.use_persistent_data = True; sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 1
 cy.texture_limit_render = '2048'; sc.render.use_motion_blur = False

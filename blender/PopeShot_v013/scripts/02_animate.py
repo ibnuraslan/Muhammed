@@ -89,7 +89,7 @@ class Actor:
         self.H.key_hand(s, f, W, R @ Vector(d_loc), R @ Vector(n_loc), pole=sh + R @ Vector(pole_loc))
         if pose: apply_pose(self.rig, s, pose, f, amount=amount)
         return W
-    def hang(self, s, f, yaw, fwd=0.05, drop=0.50, out=0.035, ref=None):
+    def hang(self, s, f, yaw, fwd=0.11, drop=0.45, out=0.05, ref=None):
         sx = 1 if s == "L" else -1
         return self.hand(s, f, (sx * (0.075 + out), -fwd, -drop), (sx * 0.08, -0.25, -1.0), (-sx, 0.0, 0.0),
                          (sx * 0.25, 0.45, -0.25), yaw, pose="relaxed", ref=ref)
@@ -219,7 +219,7 @@ HEADK = [(1, -10, -4), (60, -18, -6), (120, -6, -5), (180, -14, -6), (F_HIT, -8,
          (440, -8, 12), (500, -10, 14), (556, -10, 14),
          (557, 0, 0), (697, 0, 0),
          (698, 0, 6), (760, 0, 4), (800, 3, 8), (877, 0, 3), (960, -3, 5), (1056, 0, 4),
-         (1057, -24, -16), (1120, -28, -22), (1180, -26, -24), (1262, -26, -20), (1401, -26, -18), (1440, -28, -22), (END, -28, -24)]
+         (1057, -24, -16), (1120, -28, -22), (1180, -26, -24), (1262, -26, -20), (1401, -26, -18), (1440, -28, -20), (1460, -24, -8), (END, -24, -6)]
 for f, y, p in HEADK: A_P.key_head(f, y, p)
 for f, sm, br, jaw, sq in ((1, 0.55, 0.3, 0.05, 0.1), (F_HIT, 0.5, 0.3, 0.05, 0.1), (F_HIT + 6, 0.0, -0.6, 0.35, 0.5), (300, 0.0, -0.7, 0.25, 0.6),
                            (440, -0.2, -0.8, 0.30, 0.7), (556, -0.2, -0.8, 0.25, 0.7), (557, 0.0, 0.0, 0.0, 0.0), (697, 0.0, 0.0, 0.0, 0.0),
@@ -241,20 +241,21 @@ def rail_grip(f):
     apply_pose(POPE, "R", "wrap_grip", f)
 for f in (1, 120, F_HIT, F_HIT + 14, 300, 440, 500, 556):
     rail_grip(f)
-WAVE = [(f, (0.30 + (0.06 if k % 2 else 0.0), -0.16, 0.30 + (0.02 if k % 2 else 0.0))) for k, f in enumerate([1, 14, 28, 42, 56, 70, 84, 100, 116, 132, 148, 164, 180, 196, 212])] + [(F_HIT, (0.32, -0.16, 0.30))]
+WAVE = [(f, (0.30 + (0.07 if k % 2 else 0.0), -0.20, 0.12 + (0.03 if k % 2 else 0.0))) for k, f in enumerate([1, 14, 28, 42, 56, 70, 84, 100, 116, 132, 148, 164, 180, 196, 212])] + [(F_HIT, (0.33, -0.20, 0.13))]
 for f, off in WAVE:
     A_P.hand("L", f, off, (0.05, -0.05, 1.0), (0.0, -1.0, 0.0), (0.45, 0.15, -0.20), P_YAW, pose="open_alarm", ref=f)
 # after the hit the left hand comes down and presses flat on his stomach (palm 1.2 cm off the bodice surface)
 BOD = O["Pope.bodice"]
-def stomach_hand(f, side="L", up=0.0):
+def stomach_hand(f, side="L", up=0.0, yaw=None):
+    yaw = P_YAW if yaw is None else yaw
     fs(f); upd(); bv = bvh_eval(BOD)
-    sp = Wh(POPE, "spine03"); fwd = (rz(P_YAW) @ Vector((0, -1, 0)))
+    sp = Wh(POPE, "spine03"); fwd = (rz(yaw) @ Vector((0, -1, 0)))
     sx = (0.05 if side == "L" else -0.05)
-    o_ = sp + rz(P_YAW) @ Vector((sx, -0.5, 0.02 + up))
+    o_ = sp + rz(yaw) @ Vector((sx, -0.5, 0.02 + up))
     hit = bv.ray_cast(o_, -fwd, 1.0)
     if hit[0] is None: log("stomach ray miss", f); return
     n = hit[1] if hit[1].dot(fwd) > 0 else -hit[1]
-    place_hand(POPE, side, f, hit[0], -n, (rz(P_YAW) @ Vector((-1 if side == "L" else 1, 0, -0.6))).normalized(), skin=0.020)
+    place_hand(POPE, side, f, hit[0], -n, (rz(yaw) @ Vector((-1 if side == "L" else 1, 0, -0.6 if up < 0.1 else 0.3))).normalized(), skin=0.020)
     apply_pose(POPE, side, "flat_palm", f)
 for f in [F_HIT + 10, F_HIT + 20] + list(range(260, 557, 15)) + [556]:
     stomach_hand(f, "L")
@@ -274,8 +275,11 @@ for f in (698, 745):
 # (the shoulder contact is keyed after the shooter is posed, below)
 # SH: both hands hang relaxed, a slight lift of the right hand to the chest at the end
 for f in (1057, 1150, 1262, 1401, END):
-    A_P.hang("L", f, P_SH_YAW, ref=f); A_P.hang("R", f, P_SH_YAW, ref=f)
+    A_P.hang("L", f, P_SH_YAW, ref=f)
+for f in (1057, 1150, 1262, 1401, 1418):
+    A_P.hang("R", f, P_SH_YAW, ref=f)
 
+# (the right hand to his heart at the end is keyed after the shrine poses: see below)
 # ================================================================== SHOOTER
 for f, flex, side in ((1, 4.0, 0.0), (F_SHOT1, 5.0, 0.0), (F_SHOT1 + 6, 2.0, 1.0), (F_SHOT2, 5.0, 0.0), (F_SHOT2 + 6, 1.5, 1.5), (120, 3.0, 0.5), (232, 2.0, 0.0),
                        (441, 3.0, 0.0), (556, 3.0, 0.0)):
@@ -361,8 +365,8 @@ c.inverse_matrix = (SHOOT.matrix_world @ SHOOT.pose.bones["wrist.R"].matrix).inv
 GUNP.matrix_basis = Matrix.Translation(loc) @ Rw.to_4x4(); upd()
 FL.parent = GUNP; FL.matrix_parent_inverse = Matrix.Identity(4); FL.location = MUZ_L + Vector((0, 0.005, 0)); FL.rotation_mode = 'XYZ'; FL.rotation_euler = (-math.pi / 2, 0, 0)
 FLL.parent = GUNP; FLL.matrix_parent_inverse = Matrix.Identity(4); FLL.location = MUZ_L + Vector((0, 0.08, 0.01))
-for f, s_, e in ((1, 0.001, 0), (F_SHOT1 - 1, 0.001, 0), (F_SHOT1, 1.0, 3000), (F_SHOT1 + 3, 1.3, 1800), (F_SHOT1 + 6, 0.5, 400), (F_SHOT1 + 9, 0.001, 0),
-                 (F_SHOT2 - 1, 0.001, 0), (F_SHOT2, 1.0, 3000), (F_SHOT2 + 3, 1.4, 1800), (F_SHOT2 + 6, 0.5, 400), (F_SHOT2 + 9, 0.001, 0)):
+for f, s_, e in ((1, 0.001, 0), (F_SHOT1 - 1, 0.001, 0), (F_SHOT1, 1.0, 300), (F_SHOT1 + 3, 1.3, 180), (F_SHOT1 + 6, 0.5, 40), (F_SHOT1 + 9, 0.001, 0),
+                 (F_SHOT2 - 1, 0.001, 0), (F_SHOT2, 1.0, 300), (F_SHOT2 + 3, 1.4, 180), (F_SHOT2 + 6, 0.5, 40), (F_SHOT2 + 9, 0.001, 0)):
     FL.scale = (s_,) * 3; FL.keyframe_insert("scale", frame=f); FLL.data.energy = e; FLL.data.keyframe_insert("energy", frame=f)
 vis(FL, 1, False); vis(FL, F_SHOT1, True); vis(FL, F_SHOT1 + 9, False); vis(FL, F_SHOT2, True); vis(FL, F_SHOT2 + 9, False)
 vis(GUNP, 1, True); vis(GUNP, 557, False)
@@ -383,6 +387,8 @@ for f in (785, 810, 850):
     apply_pose(POPE, "R", "cup_hold", f)
 for f in (885, 960, 1056):
     A_P.hang("R", f, P_CE_YAW, ref=f)
+for f in (1440, 1458, END):
+    stomach_hand(f, "R", up=0.20, yaw=P_SH_YAW)
 fix_switches(POPE)
 
 # ================================================================== AIDES
@@ -408,7 +414,7 @@ def aide_hold(f):
     h1 = bv.ray_cast(shR + Vector((0.02, 0.03, 0.30)), Vector((0, 0, -1)), 0.6)          # top of his right shoulder
     h2 = bv.ray_cast(back + Vector((-0.02, 0.45, 0.06)), Vector((0, -1, 0)), 0.8)        # his upper back
     if h1[0] is not None:
-        place_hand(AIDEA, "L", f, h1[0], Vector((0, 0, -1)), Vector((0.2, -1, 0)).normalized(), skin=0.014); apply_pose(AIDEA, "L", "cup_hold", f)
+        place_hand(AIDEA, "L", f, h1[0], Vector((0, 0, -1)), Vector((0.2, -1, 0)).normalized(), skin=0.007); apply_pose(AIDEA, "L", "cup_hold", f)
     A_A.hang("R", f, -70.0, fwd=0.10, drop=0.48, out=0.06, ref=f)
     log("aide hold", f, h1[0] is not None, h2[0] is not None)
 for f in (F_HIT + 24, 300, 440, 500, 556):
@@ -722,19 +728,20 @@ ck(697, LC + Vector((-0.10, -0.40, -0.45)), LC + Vector((0, 0, -0.04)), 30)
 fpC = face(POPE, 779); fsC = face(SHOOT, 779); mid = (fpC + fsC) / 2
 WIN = CX + Vector((0, 1.95, 2.15))
 ck(698, WIN + Vector((0.05, -0.30, -0.05)), WIN + Vector((0, 0.3, 0)), 30)
-ck(725, mid + Vector((0.35, -1.25, 0.35)), mid + Vector((0, 0, -0.15)), 30)
-ck(779, mid + Vector((0.55, -1.15, 0.10)), mid + Vector((0, 0, -0.18)), 32)
+ck(725, mid + Vector((-0.30, -1.30, 0.30)), mid + Vector((0.05, 0, -0.15)), 30)
+ck(779, mid + Vector((-0.50, -1.15, 0.10)), mid + Vector((0.08, 0, -0.16)), 32)
 fpC2 = face(POPE, 900); fsC2 = face(SHOOT, 960); mid2 = (fpC2 + fsC2) / 2
 ck(840, fsC2 + Vector((-0.55, -0.55, 0.06)), fpC2 + Vector((0, 0, -0.05)), 34)
 ck(880, fsC2 + Vector((-0.40, -0.75, 0.04)), fpC2.lerp(fsC2, 0.25) + Vector((0, 0, -0.05)), 33)
 ck(915, mid2 + Vector((0.0, -1.15, 0.02)), mid2 + Vector((0, 0, -0.06)), 30)
 ck(950, fpC2 + Vector((0.42, -0.70, 0.04)), fsC2.lerp(fpC2, 0.25) + Vector((0, 0, -0.05)), 33)
-ck(990, fpC2 + Vector((0.55, -0.55, 0.06)), fsC2 + Vector((0, 0, -0.05)), 34)
-ck(1044, fpC2 + Vector((0.50, -0.70, 0.12)), fsC2 + Vector((0, 0, 0.0)), 33)
+ck(990, mid2 + Vector((0.18, -1.05, 0.02)), mid2 + Vector((0, 0, -0.05)), 31)
+ck(1020, mid2 + Vector((-0.30, -1.00, 0.06)), mid2 + Vector((0, 0, -0.05)), 31)
+ck(1044, mid2 + Vector((-0.45, -0.90, 0.25)), mid2.lerp(WIN, 0.25), 31)
 ck(1056, WIN + Vector((0.0, -0.38, -0.12)), WIN + Vector((0, 0.3, 0.02)), 30)
 # SH1: from the bright round window across to him and the statue; crane to the crown; macro on the bullet; pull back; push into its glint
 fpS = face(POPE, 1100); RW = HX + Vector((-2.98, 0.6, 3.2)); MH = Vector((CR_FRONT.x, CR_FRONT.y, CR_FRONT.z))
-CAMS = HX + Vector((0.10, 0.70, 1.56)); LOOKS = fpS.lerp(MH, 0.24)
+CAMS = HX + Vector((0.10, 0.55, 1.45)); LOOKS = fpS.lerp(MH, 0.24) + Vector((0, 0, -0.12))
 ck(1057, CAMS + Vector((-0.20, -0.20, 0.10)), LOOKS, 22)
 ck(1100, CAMS + Vector((0.0, 0.05, 0.02)), LOOKS, 23)
 ck(1125, CAMS + Vector((0.05, 0.20, 0.15)), LOOKS.lerp(MH, 0.15), 24)
@@ -750,9 +757,9 @@ for f in range(1263, 1401, 20):
 ck(1400, P1[3] + Vector((0.24, -0.38, 0.12)), P1[3].lerp(AX + Vector((0.02, yA - AX.y, 1.05)), 0.5), 40)
 # SH2: his face lifted to the crowned statue, a slow push
 fpE = face(POPE, 1440); STH = Vector((CR_FRONT.x, CR_FRONT.y, CR_FRONT.z - 0.25))
-ck(1401, CAMS + Vector((-0.12, -0.12, -0.05)), fpE.lerp(STH, 0.24), 22)
-ck(1440, CAMS + Vector((0.0, 0.0, -0.04)), fpE.lerp(STH, 0.24), 23)
-ck(END, CAMS + Vector((0.08, 0.10, -0.03)), fpE.lerp(STH, 0.24), 24)
+ck(1401, CAMS + Vector((-0.12, -0.12, -0.05)), fpE.lerp(STH, 0.24) + Vector((0, 0, -0.14)), 22)
+ck(1440, CAMS + Vector((0.0, 0.0, -0.04)), fpE.lerp(STH, 0.24) + Vector((0, 0, -0.14)), 23)
+ck(END, CAMS + Vector((0.08, 0.10, -0.03)), fpE.lerp(STH, 0.24) + Vector((0, 0, -0.14)), 24)
 CAMK.sort(key=lambda k: k[0])
 def seg_interp(f):
     for a_, b_, _ in SETS:

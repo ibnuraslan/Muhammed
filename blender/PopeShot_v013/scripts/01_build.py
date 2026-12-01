@@ -375,7 +375,7 @@ eye_group_fix()
 
 # ================================================================== props carried across sets
 M_GOLD = mat("M_Gold", (1.0, 0.70, 0.22), rough=0.22, metal=1.0)
-M_BULLET = mat("M_Bullet", (0.95, 0.55, 0.22), rough=0.2, metal=1.0)
+M_BULLET = mat("M_Bullet", (0.62, 0.63, 0.66), rough=0.18, metal=1.0)
 def bullet():
     """a 9 mm round-nose, origin at its base centre, nose along local +Z (one object for the whole film)"""
     prof = [(0.0, 0.0), (0.0045, 0.0), (0.0046, 0.0004), (0.0046, 0.0085)]
@@ -753,7 +753,7 @@ hw = max(max(abs(v.x - hcx) for v in headv), max(abs(v.y - hcy) for v in headv))
 cs = (hw * 1.12) / max(CROWN.dimensions.x, CROWN.dimensions.y)
 CROWN.scale = (cs, cs, cs); bpy.context.view_layer.update()
 bbc = [CROWN.matrix_world @ Vector(c) for c in CROWN.bound_box]
-CROWN.location += Vector((hcx, hcy, mtop - 0.30 * (max(v.z for v in bbc) - min(v.z for v in bbc)))) - Vector(((min(v.x for v in bbc) + max(v.x for v in bbc)) / 2, (min(v.y for v in bbc) + max(v.y for v in bbc)) / 2, min(v.z for v in bbc)))
+CROWN.location += Vector((hcx, hcy, mtop - 0.50 * (max(v.z for v in bbc) - min(v.z for v in bbc)))) - Vector(((min(v.x for v in bbc) + max(v.x for v in bbc)) / 2, (min(v.y for v in bbc) + max(v.y for v in bbc)) / 2, min(v.z for v in bbc)))
 print("MARY head", round(hcx, 3), round(hcy, 3), round(mtop, 3), "width", round(hw, 3), "crown scale", round(cs, 3))
 for k, (x_, y_) in enumerate(((-0.75, -0.35), (0.75, -0.35), (-1.15, 0.0), (1.15, 0.0))):
     st_ = box("SH_CandleStand%d" % k, (0.5, 0.3, 0.04), HX + Vector((x_, SB_Y - HX.y + y_, 0.9)), M_GOLD, bevel=0.01)
