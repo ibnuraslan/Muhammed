@@ -6,8 +6,13 @@ sc = bpy.context.scene
 name = "ToucanBeak_v010"
 vo = os.path.join(pkg, name + "_VO.mp3")
 se = sc.sequence_editor; strips = se.strips if hasattr(se, "strips") else se.sequences
+for s_ in list(strips):              # exactly one VO strip: the v010 voiceover at frame 1 (the v009 strip came in with the asset library)
+    if s_.type == 'SOUND' and s_.name != "VO.001" and "v010" not in s_.sound.filepath and "v010" not in s_.sound.name:
+        print("REMOVED old sound strip", s_.name, s_.sound.filepath); strips.remove(s_)
 for s_ in list(strips):
-    if s_.type == 'SOUND': s_.sound.filepath = vo
+    if s_.type == 'SOUND': s_.sound.filepath = vo; s_.name = "VO"
+for snd in list(bpy.data.sounds):
+    if snd.users == 0: bpy.data.sounds.remove(snd)
 for o in bpy.data.objects:
     for m in getattr(o, "modifiers", []):
         if m.type == 'SUBSURF': m.show_viewport = False

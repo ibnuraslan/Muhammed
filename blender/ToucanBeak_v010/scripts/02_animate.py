@@ -763,6 +763,8 @@ sc.render.filepath = "//render/ToucanBeak_v010_####.png"
 sc.frame_start, sc.frame_end = 1, END
 if not sc.sequence_editor: sc.sequence_editor_create()
 seqs = sc.sequence_editor.strips if hasattr(sc.sequence_editor, "strips") else sc.sequence_editor.sequences
+for s_ in list(seqs):
+    if s_.type == 'SOUND': seqs.remove(s_)        # the asset library brought the v009 strip
 st = seqs.new_sound("VO", VO, 1, 1)
 for m in _VPOFF: m.show_viewport = True
 open(os.path.join(os.path.dirname(OUT), "animate_log.txt"), "w").write("\n".join(LOG))
