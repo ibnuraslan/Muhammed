@@ -123,6 +123,18 @@ for cn in ("Set", "Houses", "Props"):
 for m in mud_mats:
     add_mud(m)
 
+# foundations: the re-used house models have no base under their walls (they read as hovering)
+M_FOUND = mat("M_Foundation", (0.34, 0.30, 0.27), rough=0.85)
+for o in [o for o in bpy.data.collections["Houses"].objects if o.type == 'MESH' and o.name != "HeroHouse"]:
+    W_ = [o.matrix_world @ v.co for v in o.data.vertices]
+    up = [p for p in W_ if p.z > 0.35]
+    if not up: continue
+    top = min(p.z for p in up)
+    wall = [p for p in up if p.z < top + 2.0]
+    x0, x1 = min(p.x for p in wall), max(p.x for p in wall); y0, y1 = min(p.y for p in wall), max(p.y for p in wall)
+    pl = box("Plinth_" + o.name, (x1 - x0 - 0.10, y1 - y0 - 0.10, top + 0.25), ((x0 + x1) / 2, (y0 + y1) / 2, (top + 0.25) / 2 - 0.2), M_FOUND, bevel=0.02)
+    to_col(pl, bpy.data.collections["Houses"])
+add_mud(M_FOUND)
 # the fence between his lot and the east neighbour (it falls in the flood)
 for i, n_ in enumerate(("Fence_0", "Fence_1", "Fence_2")):
     if i == 0: continue
@@ -295,7 +307,7 @@ def empty(name, loc=(0, 0, 0), coll=None):
     e = bpy.data.objects.new(name, None); (coll or C_MAIN).objects.link(e); e.location = loc; e.empty_display_size = 0.3
     return e
 TUBE_CTL = empty("TubeCtl"); FLOOD_CTL = empty("FloodCtl", (90.0, 0.0, 0.0)); FLOOD_CTL2 = empty("FloodCtl2")
-CLOCK = empty("ClockCtl")
+CLOCK = empty("ClockCtl"); HOUSE_CTL = empty("HouseCtl")
 
 # GN_TubeFill: shape = mix(flat, full, fill(s)); fill front A runs west from the valve, B east (keyed on TubeCtl)
 ng, gi, go = gn_tree("GN_TubeFill"); G = GB_(ng)
@@ -315,7 +327,7 @@ md = TUBE.modifiers.new("GN_TubeFill", 'NODES'); md.node_group = ng
 # ================================================================== 5. valve, hose and the wall tap
 M_YEL = mat("M_ValveYellow", (0.95, 0.62, 0.02), rough=0.35, coat=0.3)
 M_BLK = mat("M_Rubber", (0.02, 0.02, 0.02), rough=0.6)
-M_HOSE = mat("M_HoseGreen", (0.04, 0.42, 0.06), rough=0.38, coat=0.4)
+M_HOSE = mat("M_HoseGreen", (0.05, 0.62, 0.05), rough=0.38, coat=0.4)
 M_BRASS = mat("M_Brass", (0.95, 0.62, 0.20), rough=0.25, metal=1.0)
 s_valve = 0.35
 pv = [p for p in PTS if abs(p[2] - s_valve) < 0.06][0]
@@ -329,7 +341,7 @@ TAP_P = Vector((5.25, -5.56, 0.55))
 tap = cyl("WallTap", 0.03, 0.12, (TAP_P.x, TAP_P.y - 0.05, TAP_P.z), M_BRASS, rot=(math.radians(90), 0, 0), verts=16)
 knob = cyl("WallTapKnob", 0.04, 0.02, (TAP_P.x, TAP_P.y - 0.06, TAP_P.z + 0.06), M_BRASS, verts=6); to_col(tap, C_MAIN); to_col(knob, C_MAIN)
 # the hose: tap -> down the wall -> across the lawn -> over the inner side of the tube -> valve (last points hooked to the valve)
-cu = bpy.data.curves.new("Hose", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.014; cu.bevel_resolution = 3
+cu = bpy.data.curves.new("Hose", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.021; cu.bevel_resolution = 3
 cu.resolution_u = 10
 sp = cu.splines.new('BEZIER')
 zl = lambda x, y: gz(x, y) + 0.012
@@ -387,13 +399,19 @@ lnq = G.m('SQRT', G.m('ADD', G.m('POWER', G.m('MAXIMUM', qx, 0.0), 2.0), G.m('PO
 sdf = G.m('MAXIMUM', G.m('SUBTRACT', G.m('ADD', lnq, G.m('MINIMUM', G.m('MAXIMUM', qx, qy), 0.0)), RR + TUBE_HW), 0.0)
 near = G.m('EXPONENT', G.m('MULTIPLY', sdf, -2.6))
 pile = G.m('MULTIPLY', G.m('MULTIPLY', pileA, near), aa)
+hP, hF, _ = G.sep(G.obj_loc(HOUSE_CTL))
+hx = G.m('SUBTRACT', G.m('ABSOLUTE', G.m('SUBTRACT', x_, 22.0)), 7.6); hy = G.m('SUBTRACT', G.m('ABSOLUTE', y_), 3.3)
+hd = G.m('MAXIMUM', G.m('ADD', G.m('SQRT', G.m('ADD', G.m('POWER', G.m('MAXIMUM', hx, 0.0), 2.0), G.m('POWER', G.m('MAXIMUM', hy, 0.0), 2.0))),
+                              G.m('MINIMUM', G.m('MAXIMUM', hx, hy), 0.0)), 0.0)
+hnear = G.m('EXPONENT', G.m('MULTIPLY', hd, -1.4))
+pile = G.m('ADD', pile, G.m('MULTIPLY', G.m('MULTIPLY', hP, hnear), aa))
 zw = G.m('ADD', G.m('ADD', G.m('ADD', L_, crest), wav), pile)
 z_ = G.m('ADD', G.m('MULTIPLY', zw, aa), G.m('MULTIPLY', G.m('SUBTRACT', 1.0, aa), -0.7))
 spn = G.node("GeometryNodeSetPosition"); G.l.new(gi.outputs[0], spn.inputs["Geometry"])
 G.l.new(G.comb(x_, y_, z_), spn.inputs["Position"])
 edge = G.m('MULTIPLY', G.maprange(d_, 0.2, 0.9), G.maprange(d_, 2.4, 1.0))
 foam = G.m('MINIMUM', G.m('ADD', G.m('ADD', G.m('DIVIDE', crest, 0.8), G.m('MULTIPLY', edge, 0.25)),
-                            G.m('MULTIPLY', G.m('MULTIPLY', near, foamA), aa)), 1.0)
+                            G.m('ADD', G.m('MULTIPLY', G.m('MULTIPLY', near, foamA), aa), G.m('MULTIPLY', G.m('MULTIPLY', hnear, hF), aa))), 1.0)
 g2 = G.store(spn.outputs["Geometry"], "foam", foam)
 g3 = G.store(g2, "flowx", G.m('ADD', x_, ph_))
 G.l.new(g3, go.inputs[0])
@@ -448,7 +466,7 @@ FLOOD.data.materials.append(flood_material())
 # ================================================================== 7. spray (points with impact frames; GN moves them by the keyed clock)
 M_SPRAY = mat("M_Spray", (0.78, 0.70, 0.58), rough=0.12)
 M_SPRAY.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.35
-def spray_object(name, emit, n_pts, seed):
+def spray_object(name, emit, n_pts, seed, size=(0.018, 0.06)):
     """emit: list of (p0, p1, frame0, frame1, out_dir); a point's impact frame interpolates along p0->p1"""
     rnd = random.Random(seed)
     me = bpy.data.meshes.new(name); bm = bmesh.new()
@@ -461,7 +479,7 @@ def spray_object(name, emit, n_pts, seed):
             v[t0l] = f0 + (f1 - f0) * u + rnd.uniform(-4, 18)
             o_ = Vector(out).normalized()
             v[vel] = o_ * rnd.uniform(0.8, 3.6) + Vector((rnd.uniform(-0.9, 0.9), rnd.uniform(-0.9, 0.9), rnd.uniform(2.4, 6.0)))
-            v[szl] = rnd.uniform(0.018, 0.06); v[lfl] = rnd.uniform(0.5, 1.1)
+            v[szl] = rnd.uniform(*size); v[lfl] = rnd.uniform(0.5, 1.1)
     bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(name, me); C_MAIN.objects.link(o)
     ng, gi, go = gn_tree("GN_" + name); G = GB_(ng)
@@ -484,14 +502,14 @@ def spray_object(name, emit, n_pts, seed):
     return o
 # impact frames are set in 02_animate (it knows the flood keys); placeholders here, rewritten there
 SPRAY_HOUSE = spray_object("SprayHouse", [((29.7, -3.3, 0.3), (29.7, 3.3, 0.3), 9000, 9000, (1, 0, 0)),
-                                          ((29.7, -3.3, 0.3), (14.3, -3.3, 0.3), 9000, 9000, (0.3, -1, 0))], 1400, 1)
+                                          ((29.7, -3.3, 0.3), (14.3, -3.3, 0.3), 9000, 9000, (0.3, -1, 0))], 700, 1, size=(0.010, 0.032))
 SPRAY_RING = spray_object("SprayRing", [((RC.x + RH.x + TUBE_HW, RC.y - RH.y + RR, 0.6), (RC.x + RH.x + TUBE_HW, RC.y + RH.y - RR, 0.6), 9000, 9000, (1, 0, 0)),
                                         ((RC.x + RH.x - RR, RC.y - RH.y - TUBE_HW, 0.6), (RC.x - RH.x + RR, RC.y - RH.y - TUBE_HW, 0.6), 9000, 9000, (0, -1, 0))], 1600, 2)
 
 # ================================================================== 8. debris that floats (planks) + bins already appended
 M_PLANK = wood("M_Plank", (0.42, 0.22, 0.09), (0.55, 0.32, 0.14), scale=4.0) if 'wood' in globals() else mat("M_Plank", (0.45, 0.25, 0.10), rough=0.7)
 PLANKS = []
-for i in range(7):
+for i in range(12):
     b = box("Plank_%d" % i, (random.uniform(1.2, 2.2), 0.16, 0.03), (40 + i * 4.0, -15.0 + random.uniform(-2.5, 2.5), -0.08), M_PLANK, bevel=0.005)
     to_col(b, C_PROPS); PLANKS.append(b)
 
@@ -555,7 +573,7 @@ vo_ = n.new("ShaderNodeTexVoronoi"); vo_.inputs["Scale"].default_value = 14.0; l
 pb_ = n.new("ShaderNodeMapRange"); pb_.inputs["From Min"].default_value = 0.16; pb_.inputs["From Max"].default_value = 0.10
 l.new(vo_.outputs["Distance"], pb_.inputs["Value"])
 pm = n.new("ShaderNodeMix"); pm.data_type = 'RGBA'; l.new(pb_.outputs[0], pm.inputs['Factor'])
-l.new(cr.outputs["Color"], pm.inputs['A']); pm.inputs['B'].default_value = (0.45, 0.38, 0.30, 1)
+l.new(cr.outputs["Color"], pm.inputs['A']); pm.inputs['B'].default_value = (0.20, 0.15, 0.11, 1)
 l.new(pm.outputs['Result'], p.inputs["Base Color"])
 bp = n.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.4; l.new(nz.outputs["Fac"], bp.inputs["Height"]); l.new(bp.outputs["Normal"], p.inputs["Normal"])
 soil = box("CUT_Soil", (18.0, 60.0, 1.4), (X0.x, X0.y + 30.0, -0.7), M_SOIL, bevel=0.0)
@@ -580,7 +598,7 @@ def straight_tube(name, length, shrink=0.0, cap0=False):
             th = 2 * math.pi * k / M_SEG
             lF, zF = profile(th, 1.0); lF *= (1 - 0.06 * jn); zF *= (1 - 0.04 * jn)
             c_ = Vector((0, 0, TUBE_H * 0.5)); pt = Vector((lF, 0, zF - 0.012))
-            if shrink: pt = c_ + (pt - c_) * (1 - shrink / 0.45); pt.z = max(pt.z, 0.0 + shrink * 0.6 - 0.012)
+            if shrink: pt = c_ + (pt - c_) * (1 - shrink / 0.45); pt.z = min(max(pt.z, 0.0 + shrink * 0.6 - 0.012), 0.76)
             row.append(bm.verts.new((X0.x + pt.x, X0.y + y, pt.z)))
         rows.append(row)
     for i in range(ns - 1):
@@ -634,6 +652,13 @@ for i, z in enumerate((0.16, 0.40, 0.64)):
 for i, x in enumerate((-0.26, 0.0, 0.26)):
     ar = arrow("CUT_ArrowWeight_%d" % i, 0.50, 0.028, M_AR_W)
     ar.rotation_euler = (math.radians(180), 0, 0); ar.location = (X0.x + x, X0.y + 0.15, 1.65)    # tip down
+bm_ = bmesh.new(); bmesh.ops.create_cube(bm_, size=1.0)
+mef = bpy.data.meshes.new("CUT_Flood"); bm_.to_mesh(mef); bm_.free()
+cf = bpy.data.objects.new("CUT_Flood", mef); C_CUT.objects.link(cf)
+cf.scale = (7.0, 40.0, 1.0); cf.location = (X0.x - 3.5 - 0.30, X0.y + 20.006, -0.5)     # top face = water level (keyed), front face just behind the cut plane
+M_CF = mat("M_CutFlood", (0.16, 0.075, 0.02), rough=0.06)
+M_CF.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.5
+cf.data.materials.append(M_CF)
 # backdrop: his house and trees behind the section (linked duplicates, same assets)
 hh = O["HeroHouse"].copy(); hh.name = "CUT_House"; C_CUT.objects.link(hh); hh.location = (X0.x + 9.5, X0.y + 14.0, 0.0)
 hh.rotation_euler = (0, 0, math.radians(90))
@@ -659,7 +684,7 @@ cam_d = bpy.data.cameras.new("CAM_Film"); cam_d.lens = 28; cam_d.sensor_fit = 'A
 cam_d.clip_start = 0.05; cam_d.clip_end = 600
 cam = bpy.data.objects.new("CAM_Film", cam_d); sc.collection.objects.link(cam); sc.camera = cam
 
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = 0.2
 sc.render.engine = 'CYCLES'
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("BUILD OK", OUT, "perimeter", round(PERIM, 2), "valve", VALVE_XY[:], "tube verts", len(TUBE.data.vertices), "flood verts", len(FLOOD.data.vertices))

@@ -31,7 +31,7 @@ c.volume_bounces = 0; c.caustics_reflective = False; c.caustics_refractive = Fal
 c.sample_clamp_indirect = 6.0
 r.use_persistent_data = True
 r.use_simplify = True; r.simplify_subdivision_render = 2; c.texture_limit_render = '2048'
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = 0.2
 sc.camera = bpy.data.objects["CAM_Film"]
 sc.timeline_markers.clear()
 # de-duplicate images appended twice (same file)
