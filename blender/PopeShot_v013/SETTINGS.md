@@ -30,6 +30,6 @@
 ## Measured render time (4-core CPU, no GPU, full resolution)
 | Frame | Render time |
 |---|---|
-| f20 | 95 s |
-| f740 | 91 s |
-| f1440 | 77 s |
+| f20 | 80 s |
+| f740 | 84 s |
+| f1440 | 72 s |

@@ -4,7 +4,7 @@ Built from scratch to the client's VO (the v012 recording, 24.1 s). Frames **1â€
 - Render sheet: `SETTINGS.md`.
 - Attribution: `CREDITS.md`.
 - Scripts: `scripts/` (01 build, 02 animate, 03 package).
-- Review notes: `review/CHECK1.md` to `CHECK3.md`.
+- Review notes: `review/CHECK1.md` to `CHECK4.md` (CHECK4: client fix 1, the Pope's sleeve and hand at the rail).
 - **Watch `review/preview.mp4` before rendering.**
 
 ## The film
@@ -57,8 +57,8 @@ On the exact file `PopeShot_v013_60fps.blend` (86 MB), opened with `blender --fa
 
   | Frame | Render time |
   |---|---|
-  | f20 | **95 s** |
-  | f740 | **91 s** |
-  | f1440 | **77 s** |
+  | f20 | **80 s** |
+  | f740 | **84 s** |
+  | f1440 | **72 s** |
 
   All are 120 s or less. None is black, empty or pink.
