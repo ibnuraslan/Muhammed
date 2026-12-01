@@ -459,7 +459,7 @@ gpt = (Matrix.Translation(AXW * 0.16) @ FIT_W).translation.lerp(Matrix.Translati
 pw = [PROS.matrix_world @ v.co for v in PROS.data.vertices]
 st = [p for p in pw if abs((p - gpt).dot(AXW)) < 0.004]
 G = max(st, key=lambda p: p.z) if st else gpt
-place_hand(VET, "L", 1300, G, Vector((0, 0, -1)), Vector((0.25, -1.0, 0.0)), skin=0.010)
+place_hand(VET, "L", 1300, G, Vector((0, 0, 1)), Vector((0.25, -1.0, 0.0)), skin=0.010)    # (this rig: +Z lands the palm on top)
 apply_pose(VET, "L", "relaxed", 1300)
 rep = {"palm on top at": tuple(round(x, 3) for x in G)}
 log("prosthetic grip", rep)
