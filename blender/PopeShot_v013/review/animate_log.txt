@@ -1,0 +1,13 @@
+pope floor {'L': 0.653, 'R': 0.671}
+aide deck 0.94
+pistol flip -1.0 grip axis (-0.001, -0.484, -0.875) grip centre (0.0, -0.056, 0.045) muzzle (0.0, 0.095, 0.121)
+pistol grip: finger points inside 0 near 9
+aide hold 252 True True
+aide hold 300 True True
+aide hold 440 True True
+aide hold 500 True True
+aide hold 556 True True
+muzzle (1.25, -2.777, 1.563) hit (-0.602, -0.214, 1.759) dist 3.168
+spine front y 0.052 n 9763
+left hand centre (0.222, 0.062, 0.775)
+crown front (399.975, 2.451, 2.536)
