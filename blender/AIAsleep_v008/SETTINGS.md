@@ -2,14 +2,14 @@
 
 | Item | Value |
 |---|---|
-| File | `AIAsleep_v008_60fps.blend`, compressed. Everything is packed, including the VO. No linked libraries, no drivers, no Python. Stored as a regular git file (no LFS). |
+| File | `AIAsleep_v008_60fps.blend`, 17 MB, compressed. Everything is packed, including the VO. No linked libraries, no drivers, no Python. Stored as a regular git file (no LFS). |
 | Blender | 5.2.2 |
 | Engine | Cycles. The device is saved as CPU; GPU also works, and no special features are used. |
 | Resolution | 1080 × 1920 at 100 % |
 | Frame rate | 60 fps (fps_base 1.0) |
 | Frame range | **1–2040**, step 1 (34.0 s). Built to the client's VO (the v007 recording) from the start, so no retime. |
 | Camera | One camera, `CAM_Film`, keyed on every frame, in **one continuous move with no cuts and no camera markers**. DOF off. Clip start 3 mm (for the real-scale macro eye). |
-| Samples | 24 max, adaptive sampling on (min 8, noise threshold 0.05) |
+| Samples | 16 max, adaptive sampling on (min 6, noise threshold 0.06) |
 | Denoising | On (OpenImageDenoise) |
 | Light paths | Max 6, diffuse 2, glossy 2, transmission 4, transparent 12, volume 0. Caustics off. Indirect clamp 10. Persistent data on. Simplify: subdivision 2, texture limit 2048. |
 | Motion blur | Off |
@@ -39,3 +39,9 @@
 
 ## Logo
 DA KRAS FILMS is printed on his tee (white on burnt orange). It reads in full in **f1–170** (2.8 s) and **f521–716** (3.3 s), and in part in most cabin close-ups.
+
+## Measured render time
+Full-resolution test frames (1080×1920, the saved settings) on a 4-core CPU with no GPU, opened with `--factory-startup`: f100 93.9 s, f640 95.6 s, f1640 48.2 s, f1950 99.2 s. All are under the 120 s cap.
+
+## Suggested test frames before the full job
+100 (opening medium, logo), 200 (red screen), 640 (sit-up, logo), 860 (green screen), 1420 (macro eye closed, red ring), 1650 (eyelid section), 1850 (fold over the iris, red ring), 1950 (his face in the red light).

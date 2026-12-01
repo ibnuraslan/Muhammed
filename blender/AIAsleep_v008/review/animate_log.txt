@@ -1,11 +1,12 @@
-seat: lowest body point under the thighs z 0.3895
-backrest offset -0.348 headrest y 0.377 z 1.099
-grip L {'finger2-3.L': 0.625, 'finger3-3.L': 0.75, 'finger4-3.L': 0.825, 'finger5-3.L': 0.95, 'finger1-3.L': 0.0122}
-grip R {'finger2-3.R': 0.625, 'finger3-3.R': 0.75, 'finger4-3.R': 0.825, 'finger5-3.R': 0.95, 'finger1-3.R': 0.0122}
+seat sections [(-0.06, 0.356), (0.04, 0.338), (0.14, 0.333), (0.24, 0.361), (0.34, 0.361), (0.44, 0.361), (0.54, 0.361)]
+backrest offset -0.355 headrest y 0.377 z 1.099
+grip L {'skin_mm': 10.0, 'clear_mm': 5.0}
+grip R {'skin_mm': 10.0, 'clear_mm': 5.0}
 shoulder L (0.183, 0.211, 0.857) knee (0.13, -0.215, 0.427) eye (0.029, 0.114, 1.092)
-elbow angle deg L 109.2
+elbow angle deg L 119.2
 shoulder R (-0.183, 0.211, 0.857) knee (-0.13, -0.215, 0.427) eye (-0.029, 0.114, 1.092)
-elbow angle deg R 109.2
+elbow angle deg R 119.2
 road distance m 1082.9
+screen insert camera (-0.45, -0.283, 1.036)
 camera keyed 2040
 quat flips fixed 0
