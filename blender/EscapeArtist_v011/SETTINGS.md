@@ -19,6 +19,7 @@
 DA KRAS FILMS, printed on the father's red toolbox in the workshop memory: in full and sharp at frames ~805–925 (about 2 s).
 
 ## Test frames before the full job
-- **300**: filing the key at the desk
+- **300**: filing the key in the vise
 - **1420**: running outside the fence at night
+- **2670**: the street protest
 - **2780**: the ending, the old man at the barred window

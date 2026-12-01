@@ -1,8 +1,8 @@
 # EscapeArtist_v011: the from-scratch rebuild (batch 1, film 34)
 
-**Status: client fix round 1 done (relayed by the director), ready for the director's watch.** This round covered the client-approved items 1–4 plus an aged face (see "Fix round 1" below). `review/preview.mp4` is the preview of exactly this build: every 5th frame with the VO, watched start to finish, with the re-aimed tally-wall range spliced in from the same build.
+**Status: client fix round 2 done (relayed by the director), ready for the director's watch.** Round 2 re-staged the key filing with real contact, made the boy's hand turn the gears and replaced the protest with a real-scale street protest (see "Fix round 2" below). `review/preview.mp4` is the preview of exactly this build: every 5th frame with the VO, watched start to finish, with the final camera and grip ranges (f221–421 and f2556–2741) spliced in from the same build.
 
-One prisoner, one guard, the prisoner as a boy, one continuous camera, built to the client's VO (the v010 recording, frames **1–2815** at 60 fps, 46.9 s). The render sheet is `SETTINGS.md`. Attribution, with ready-to-paste CC-BY lines, is in `CREDITS.md`. The beat frames are in `beats.json`. The scripts are in `scripts/`:
+One prisoner, one guard, the prisoner as a boy, four protesters, one continuous camera, built to the client's VO (the v010 recording, frames **1–2815** at 60 fps, 46.9 s). The render sheet is `SETTINGS.md`. Attribution, with ready-to-paste CC-BY lines, is in `CREDITS.md`. The beat frames are in `beats.json`. The scripts are in `scripts/`:
 - `00_textures`: the orange tee
 - `01_build`: the sets, characters and props
 - `02_animate` + `02c_camera`: the acting and the one camera
@@ -11,16 +11,16 @@ One prisoner, one guard, the prisoner as a boy, one continuous camera, built to 
 
 ## The film (in VO order)
 1. **0–4 s, cell A at night.** He sits at the desk beside the barred cell door. The guard stands just outside, with his keys on his hip. He glances through the door bars. A key macro shows the outline glowing as it traces every notch.
-2. **4–7.4 s.** He files a metal blank held in his left hand into the same key, with up-and-down strokes on the notches. The key shape emerges (a shape key).
+2. **4–7.4 s.** The metal blank stands clamped upright in a small bench vise on the desk. He draws the file along its teeth edge, and the file face stays on the edge on every frame. Filings drop, and the key shape emerges (a shape key). He then pulls the new key out of the vise.
 3. **7.4–9 s.** He stands, steps to the door and turns the new key in the lock. He pushes the door open, and the camera rises out through the doorway into the corridor lamp.
-4. **9–15 s, the memory.** Out of the bench lamp, the boy stands at his workbench watching the brass gear train he built turn. His father's red toolbox sits beside it, and his hand rests on its lid. **DA KRAS FILMS** is printed on the toolbox front and reads in full at about frames 805–925.
+4. **9–15 s, the memory.** Out of the bench lamp, the boy stands at his workbench, turning the brass gear train he built by the red crank knob on the big gear. His fingers hold the knob as it goes round. His father's red toolbox sits beside it, and his hand rests on its lid. **DA KRAS FILMS** is printed on the toolbox front and reads in full at about frames 805–925.
 5. **15–19 s.** Police lights flash red and blue through the window onto his worried face. The camera pushes into the window lights.
 6. **19–20.7 s, "four years".** Back in cell A at the bars. The camera rises to the back window and the searchlight glare.
 7. **20.7–24.4 s, the yard at night.** The camera comes out of the searchlight, past the blanket thrown over the razor wire and over the fence, to him outside. He rises from a crouch and runs.
 8. **24.4–31 s, solitary.** The searchlight finds him. Seen from outside his barred window, he looks out, grips one bar, takes his makeshift saw from the sill and saws the other bar, his face above it; filings drop.
 9. **31–36 s, the corridor.** He holds a toothpaste tube bent into an L, points it at the guards (the camera) and runs out through the bright doorway.
 10. **36–42.8 s, the decades.** The tally-mark wall, then him on the bunk. The window light cycles day and night, and his hair greys (the same hair texture, desaturated).
-11. **42.8–45 s.** The camera flies out through the window, over the yard and the fence, to candles and blank placards tied to the fence outside.
+11. **42.8–45 s, the protest.** The camera flies out through the window and over the fence, then drops to eye height on the street outside the prison. Four protesters stand on the pavement with candles at their feet, each holding a blank sign on a pole with both hands, pumping it and chanting. The fence and the prison, with his lit window, are behind them.
 12. **45–46.9 s.** Back to the old man at the barred window, both hands on the bars.
 
 ## Built to the client's lessons
@@ -45,15 +45,28 @@ One prisoner, one guard, the prisoner as a boy, one continuous camera, built to 
 4. **Props:** the saw is 1.5× and the toothpaste tube 1.45×, re-calibrated to the grips.
 5. **Aged face:** from f2240 to f2520, the MPFB old-skin texture (wrinkles and spots) blends into his skin, a jowl and under-eye sag shape key comes in, and his eyebrows grey with his hair.
 
+## Fix round 2 (client must-fixes, relayed by the director)
+1. **Key filing**: re-staged so the file visibly works the blank.
+   - The blank is clamped upright in a bench vise.
+   - The file is held in a diagonal tool grip, chosen by a reach and wrist-bend search; the wrist stays near neutral.
+   - The file's face is driven along the teeth edge, and filings drop.
+   - **Contact audit** (in `02_animate.py`, every 2nd frame of f268–392): file face to teeth edge ≤ 0.3 mm; file handle to the grip ≤ 2.2 mm; right-wrist bend ≤ 30°. The earlier staging bent the wrist 41–80°.
+2. **Gears**: the boy's right hand pinches the crank knob on the big gear and follows it round as he turns the train.
+   - **Audit** (every 4th frame of f576–780): pinch point to knob ≤ 0.2 mm; wrist bend ≤ 40°.
+   - His left hand rests on the bench.
+3. **Protest**: four new real-scale MPFB characters (one model each), on a pavement and kerb by a road under a streetlamp, outside the fence.
+   - Clothes are real CC0 MakeHuman garments: casualsuit02, casualsuit04, sportsuit01 and female casualsuit02.
+   - Each grips the sign pole with both hands (`grip_object` on the pole), at heights set from their own shoulders.
+   - The signs are blank coloured boards. The camera is at eye height (about 1.65 m), 2 m from them.
+4. The earlier fixes are kept: both hands on the bars, faces in frame, the larger saw and tube, and the aged face.
+
 ## Known limits after this round
-- **The file** at the desk (about 4–6.5 s) works the blank from about 2 cm above its edge. The strokes read in motion, but the file and the blank don't visibly touch in close frames such as f300.
-- **No face:**
-  - the fly-out to the protest still has no face for about 1.9 s (it shows the candles and placards);
-  - the corridor exit ends on his back, running into the bright doorway (about 35.5–36.3 s).
-- **The ageing** is clear at full resolution (see test frame 2780) but modest at 270 px preview size.
+- **No face:** the flights out of and back into the solitary window (about 43.0–43.9 s and 45.1–45.6 s) are short moves with no face. The corridor exit ends on his back, running into the bright doorway (about 35.5–36.3 s).
+- **Ageing:** clear at full resolution (see test frame 2780), modest at 270 px preview size.
+- **Protest wardrobe:** one protester wears the sportsuit crop top (MakeHuman CC0 asset), so her midriff shows.
 
 ## Render check: PASS
-Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (33 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
+Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (61 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
 - **Opens cleanly**: no errors or warnings from the file. The only console lines are Cycles' "no CUDA library" notice on this GPU-less machine and a deprecation notice from the check script itself.
 - **Packing**: no linked libraries, no unpacked or missing images, the VO sound is packed, and the VO strip is at frame 1.
 - **No code**: no drivers and no Python text blocks.
@@ -62,12 +75,13 @@ Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (33 MB), opened
   - 1080 × 1920 at 100 %, 60 fps (fps_base 1.0), frames 1–2815;
   - PNG to `//render/EscapeArtist_v011_####.png`.
 - **Look**: AgX Punchy. Cycles 14 adaptive samples (threshold 0.08), OIDN, short light paths, persistent data on.
-- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 1. All are within the 120 s budget; none is black, empty or pink:
+- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 2. All are within the 120 s budget; none is black, empty or pink:
 
 | Frame | Render time | Content |
 |---|---|---|
-| 300 | 83 s | filing the key at the desk (the first frame of the job, including scene sync) |
-| 1420 | 52 s | running outside the fence at night |
-| 2780 | 84 s | the ending: the aged man at the barred window, both hands on the bars |
+| 300 | 78 s | filing the key in the vise (the first frame of the job, including scene sync) |
+| 1420 | 50 s | running outside the fence at night |
+| 2670 | 54 s | the street protest, four people with signs |
+| 2780 | 75 s | the ending: the aged man at the barred window, both hands on the bars |
 
 - **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, with the VO), watched start to finish. The last fixed ranges are spliced in from the same build.
