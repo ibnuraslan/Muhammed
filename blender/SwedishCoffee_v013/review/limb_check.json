@@ -925,6 +925,10 @@
    ],
    [
     "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinB arm.L inside own torso (2 pts)"
    ],
    [
@@ -944,6 +948,10 @@
    [
     "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -969,6 +977,10 @@
    ],
    [
     "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinB arm.L inside own torso (2 pts)"
    ],
    [
@@ -984,6 +996,22 @@
    [
     "ARMBODY",
     "Guard arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "157": [
@@ -998,6 +1026,22 @@
    [
     "ARMBODY",
     "King arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "161": [
@@ -1012,6 +1056,22 @@
    [
     "ARMBODY",
     "King arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "165": [
@@ -1026,6 +1086,22 @@
    [
     "ARMBODY",
     "King arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "169": [
@@ -1040,69 +1116,317 @@
    [
     "ARMBODY",
     "King arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "173": [
    [
     "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "King arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "177": [
    [
     "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "King arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "181": [
    [
     "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "King arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "185": [
    [
     "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "King arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "189": [
    [
     "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "King arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "193": [
    [
     "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "King arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "197": [
    [
     "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "King arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "201": [
    [
     "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "King arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "205": [
    [
     "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "King arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "209": [
+   [
+    "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
    [
     "ARMBODY",
     "King arm.R inside own torso (3 pts)"
    ]
   ],
   "213": [
+   [
+    "ARMBODY",
+    "Guard arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Guard arm.R inside own torso (2 pts)"
+   ],
    [
     "ARMBODY",
     "King arm.R inside own torso (3 pts)"
@@ -1241,6 +1565,24 @@
    ]
   ],
   "305": [
+   [
+    "ARMBODY",
+    "King arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "309": [
+   [
+    "ARMBODY",
+    "King arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "313": [
+   [
+    "ARMBODY",
+    "King arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "317": [
    [
     "ARMBODY",
     "King arm.R inside own torso (2 pts)"
@@ -1669,7 +2011,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (2 pts)"
    ]
   ],
   "621": [
@@ -1679,7 +2021,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (2 pts)"
    ]
   ],
   "625": [
@@ -1689,7 +2031,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (2 pts)"
    ]
   ],
   "629": [
@@ -3097,10 +3439,6 @@
   "1025": [
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "TwinB arm.L inside own torso (2 pts)"
    ],
    [
@@ -3265,6 +3603,10 @@
   "1065": [
    [
     "ARMBODY",
+    "Doctor1 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
    ],
    [
@@ -3281,6 +3623,10 @@
    ]
   ],
   "1069": [
+   [
+    "ARMBODY",
+    "Doctor1 arm.R inside own torso (2 pts)"
+   ],
    [
     "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
@@ -3301,6 +3647,10 @@
   "1073": [
    [
     "ARMBODY",
+    "Doctor1 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
    ],
    [
@@ -3317,6 +3667,10 @@
    ]
   ],
   "1077": [
+   [
+    "ARMBODY",
+    "Doctor1 arm.R inside own torso (2 pts)"
+   ],
    [
     "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
@@ -3337,6 +3691,10 @@
   "1081": [
    [
     "ARMBODY",
+    "Doctor1 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
    ],
    [
@@ -3353,6 +3711,10 @@
    ]
   ],
   "1085": [
+   [
+    "ARMBODY",
+    "Doctor1 arm.R inside own torso (2 pts)"
+   ],
    [
     "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
@@ -3373,6 +3735,10 @@
   "1089": [
    [
     "ARMBODY",
+    "Doctor1 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
    ],
    [
@@ -3389,6 +3755,14 @@
    ]
   ],
   "1093": [
+   [
+    "ARMBODY",
+    "Doctor1 arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Doctor1 arm.R inside own torso (2 pts)"
+   ],
    [
     "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
@@ -3409,6 +3783,14 @@
   "1097": [
    [
     "ARMBODY",
+    "Doctor1 arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Doctor1 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
    ],
    [
@@ -3425,6 +3807,10 @@
    ]
   ],
   "1101": [
+   [
+    "ARMBODY",
+    "Doctor1 arm.L inside own torso (2 pts)"
+   ],
    [
     "ARMBODY",
     "Doctor1 arm.R inside own torso (2 pts)"
@@ -3449,6 +3835,10 @@
   "1105": [
    [
     "ARMBODY",
+    "Doctor1 arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "Doctor1 arm.R inside own torso (2 pts)"
    ],
    [
@@ -3469,6 +3859,10 @@
    ]
   ],
   "1109": [
+   [
+    "ARMBODY",
+    "Doctor1 arm.L inside own torso (2 pts)"
+   ],
    [
     "ARMBODY",
     "Doctor1 arm.R inside own torso (2 pts)"
@@ -3493,6 +3887,10 @@
   "1113": [
    [
     "ARMBODY",
+    "Doctor1 arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "Doctor1 arm.R inside own torso (2 pts)"
    ],
    [
@@ -3515,7 +3913,15 @@
   "1117": [
    [
     "ARMBODY",
+    "Doctor1 arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "Doctor1 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Doctor2 arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -3545,6 +3951,10 @@
    ],
    [
     "ARMBODY",
+    "Doctor2 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
    ],
    [
@@ -3568,6 +3978,10 @@
    [
     "ARMBODY",
     "Doctor1 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Doctor2 arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -3597,6 +4011,10 @@
    ],
    [
     "ARMBODY",
+    "Doctor2 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
    ],
    [
@@ -3620,6 +4038,10 @@
    [
     "ARMBODY",
     "Doctor1 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Doctor2 arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -3649,6 +4071,10 @@
    ],
    [
     "ARMBODY",
+    "Doctor2 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
    ],
    [
@@ -3675,6 +4101,10 @@
    ],
    [
     "ARMBODY",
+    "Doctor2 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "TwinA arm.L inside own torso (2 pts)"
    ],
    [
@@ -3698,6 +4128,10 @@
    [
     "ARMBODY",
     "Doctor1 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Doctor2 arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -3855,10 +4289,6 @@
    ],
    [
     "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "TwinB arm.L inside own torso (2 pts)"
    ],
    [
@@ -3885,10 +4315,6 @@
    ],
    [
     "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "TwinB arm.L inside own torso (2 pts)"
    ],
    [
@@ -3908,14 +4334,6 @@
    [
     "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -3941,14 +4359,6 @@
    ],
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "TwinB arm.L inside own torso (2 pts)"
    ],
    [
@@ -3968,14 +4378,6 @@
    [
     "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -4001,14 +4403,6 @@
    ],
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "TwinB arm.L inside own torso (2 pts)"
    ],
    [
@@ -4031,19 +4425,7 @@
    ],
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1193": [
@@ -4061,19 +4443,7 @@
    ],
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1197": [
@@ -4088,22 +4458,6 @@
    [
     "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1201": [
@@ -4118,22 +4472,6 @@
    [
     "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1205": [
@@ -4147,27 +4485,7 @@
    ],
    [
     "ARMBODY",
-    "Doctor2 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1209": [
@@ -4181,27 +4499,7 @@
    ],
    [
     "ARMBODY",
-    "Doctor2 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1213": [
@@ -4215,27 +4513,7 @@
    ],
    [
     "ARMBODY",
-    "Doctor2 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1217": [
@@ -4249,27 +4527,7 @@
    ],
    [
     "ARMBODY",
-    "Doctor2 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1221": [
@@ -4283,27 +4541,7 @@
    ],
    [
     "ARMBODY",
-    "Doctor2 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1225": [
@@ -4317,27 +4555,7 @@
    ],
    [
     "ARMBODY",
-    "Doctor2 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1229": [
@@ -4351,27 +4569,7 @@
    ],
    [
     "ARMBODY",
-    "Doctor2 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1233": [
@@ -4385,27 +4583,7 @@
    ],
    [
     "ARMBODY",
-    "Doctor2 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1237": [
@@ -4419,27 +4597,7 @@
    ],
    [
     "ARMBODY",
-    "Doctor2 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1241": [
@@ -4453,27 +4611,7 @@
    ],
    [
     "ARMBODY",
-    "Doctor2 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1245": [
@@ -4488,22 +4626,6 @@
    [
     "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1249": [
@@ -4518,22 +4640,6 @@
    [
     "ARMBODY",
     "Doctor2 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
    ]
   ],
   "1253": [
@@ -4547,19 +4653,7 @@
    ],
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1257": [
@@ -4569,234 +4663,84 @@
    ],
    [
     "ARMBODY",
-    "Doctor1 arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1261": [
    [
     "ARMBODY",
-    "Doctor1 arm.R inside own torso (2 pts)"
+    "Doctor1 arm.L inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1265": [
    [
     "ARMBODY",
-    "Doctor1 arm.R inside own torso (2 pts)"
+    "Doctor1 arm.L inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1269": [
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
+    "Doctor1 arm.L inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1273": [
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
+    "Doctor1 arm.L inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1277": [
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
+    "Doctor1 arm.L inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1281": [
    [
     "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1285": [
    [
     "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1289": [
    [
     "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1293": [
    [
     "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
-   ]
-  ],
-  "1297": [
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
-   ]
-  ],
-  "1301": [
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
-   ]
-  ],
-  "1305": [
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
-   ]
-  ],
-  "1309": [
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "TwinB arm.R inside own torso (2 pts)"
-   ]
-  ],
-  "1313": [
-   [
-    "ARMBODY",
-    "TwinB arm.L inside own torso (2 pts)"
+    "Doctor2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1317": [
-   [
-    "ARMBODY",
-    "TwinA arm.L inside own torso (2 pts)"
-   ],
    [
     "ARMBODY",
     "TwinB arm.L inside own torso (2 pts)"
@@ -5459,7 +5403,7 @@
   "1493": [
    [
     "ARMBODY",
-    "King arm.R inside own torso (4 pts)"
+    "King arm.R inside own torso (3 pts)"
    ],
    [
     "ARMBODY",
@@ -5477,7 +5421,7 @@
   "1497": [
    [
     "ARMBODY",
-    "King arm.R inside own torso (3 pts)"
+    "King arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -5920,6 +5864,10 @@
    [
     "ARMBODY",
     "OldB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1625": [
@@ -5938,6 +5886,10 @@
    [
     "ARMBODY",
     "OldB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1629": [
@@ -5956,6 +5908,10 @@
    [
     "ARMBODY",
     "OldB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1633": [
@@ -5974,6 +5930,10 @@
    [
     "ARMBODY",
     "OldB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1637": [
@@ -6037,7 +5997,7 @@
    ],
    [
     "ARMBODY",
-    "OldA arm.L inside own torso (2 pts)"
+    "OldA arm.L inside own torso (3 pts)"
    ],
    [
     "ARMBODY",
@@ -6064,6 +6024,10 @@
    [
     "ARMBODY",
     "OldB arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1657": [
@@ -6077,7 +6041,7 @@
    ],
    [
     "ARMBODY",
-    "OldA arm.R inside own torso (2 pts)"
+    "OldA arm.R inside own torso (3 pts)"
    ],
    [
     "ARMBODY",
@@ -6111,6 +6075,10 @@
    ]
   ],
   "1665": [
+   [
+    "ARMBODY",
+    "Man1 arm.R inside own torso (2 pts)"
+   ],
    [
     "ARMBODY",
     "Man3 arm.R inside own torso (2 pts)"
@@ -6189,7 +6157,7 @@
    ],
    [
     "ARMBODY",
-    "OldB arm.R inside own torso (3 pts)"
+    "OldB arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -6220,10 +6188,6 @@
    [
     "ARMBODY",
     "OldA arm.R inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "OldB arm.R inside own torso (3 pts)"
    ],
    [
     "ARMBODY",
@@ -6331,7 +6295,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -6357,7 +6321,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -6387,7 +6351,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -6417,7 +6381,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -6443,7 +6407,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -6545,7 +6509,7 @@
    ],
    [
     "PROPHEAD",
-    "BE_CupOld inside OldA's head/face (5 pts)"
+    "BE_CupOld inside OldA's head/face (7 pts)"
    ]
   ],
   "1725": [
@@ -6571,7 +6535,7 @@
    ],
    [
     "ARMBODY",
-    "OldA arm.R inside own torso (5 pts)"
+    "OldA arm.R inside own torso (6 pts)"
    ],
    [
     "ARMBODY",
@@ -6601,7 +6565,7 @@
    ],
    [
     "ARMBODY",
-    "OldA arm.R inside own torso (3 pts)"
+    "OldA arm.R inside own torso (5 pts)"
    ],
    [
     "ARMBODY",
@@ -6721,7 +6685,7 @@
    ],
    [
     "ARMBODY",
-    "OldA arm.R inside own torso (3 pts)"
+    "OldA arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -6837,6 +6801,10 @@
    ],
    [
     "ARMBODY",
+    "OldA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
     "Woman2 arm.R inside own torso (3 pts)"
    ]
   ],
@@ -6890,6 +6858,10 @@
    [
     "ARMBODY",
     "OldA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "OldA arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -7147,7 +7119,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (2 pts)"
+    "Merchant arm.R inside own torso (3 pts)"
    ],
    [
     "ARMBODY",
@@ -7359,10 +7331,6 @@
    ],
    [
     "ARMBODY",
-    "OldA arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
     "Woman2 arm.R inside own torso (3 pts)"
    ]
   ],
@@ -7503,10 +7471,6 @@
    ],
    [
     "ARMBODY",
-    "Man3 arm.R inside own torso (3 pts)"
-   ],
-   [
-    "ARMBODY",
     "Woman2 arm.R inside own torso (3 pts)"
    ]
   ],
@@ -7521,53 +7485,41 @@
    ],
    [
     "ARMBODY",
-    "Man3 arm.R inside own torso (3 pts)"
+    "Merchant arm.L inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
-    "Woman2 arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (3 pts)"
    ]
   ],
   "1877": [
    [
     "ARMBODY",
-    "Man1 arm.L inside own torso (2 pts)"
+    "Merchant arm.L inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
-    "Man1 arm.R inside own torso (3 pts)"
-   ],
+    "Merchant arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1881": [
    [
     "ARMBODY",
     "Man3 arm.R inside own torso (3 pts)"
    ],
    [
     "ARMBODY",
-    "Woman2 arm.R inside own torso (3 pts)"
-   ]
-  ],
-  "1881": [
-   [
-    "ARMBODY",
-    "Man1 arm.L inside own torso (2 pts)"
+    "Merchant arm.L inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
-    "Man1 arm.R inside own torso (3 pts)"
-   ],
-   [
-    "ARMBODY",
-    "Woman2 arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (3 pts)"
    ]
   ],
   "1885": [
    [
     "ARMBODY",
-    "Man1 arm.L inside own torso (2 pts)"
-   ],
-   [
-    "ARMBODY",
-    "Man1 arm.R inside own torso (3 pts)"
+    "Man3 arm.R inside own torso (3 pts)"
    ],
    [
     "ARMBODY",
@@ -7581,6 +7533,10 @@
   "1889": [
    [
     "ARMBODY",
+    "Man3 arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
     "Merchant arm.L inside own torso (2 pts)"
    ],
    [
@@ -7589,6 +7545,10 @@
    ]
   ],
   "1893": [
+   [
+    "ARMBODY",
+    "Man3 arm.R inside own torso (3 pts)"
+   ],
    [
     "ARMBODY",
     "Merchant arm.L inside own torso (2 pts)"
@@ -7609,7 +7569,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (4 pts)"
+    "Merchant arm.R inside own torso (3 pts)"
    ]
   ],
   "1901": [
@@ -7623,7 +7583,7 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (4 pts)"
+    "Merchant arm.R inside own torso (3 pts)"
    ]
   ],
   "1905": [
@@ -7643,7 +7603,7 @@
   "1909": [
    [
     "ARMBODY",
-    "Man3 arm.R inside own torso (3 pts)"
+    "Man3 arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -7657,7 +7617,7 @@
   "1913": [
    [
     "ARMBODY",
-    "Man3 arm.R inside own torso (3 pts)"
+    "Man3 arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -7671,7 +7631,7 @@
   "1917": [
    [
     "ARMBODY",
-    "Man3 arm.R inside own torso (3 pts)"
+    "Man3 arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
@@ -7680,6 +7640,10 @@
    [
     "ARMBODY",
     "Merchant arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1921": [
@@ -7694,6 +7658,10 @@
    [
     "ARMBODY",
     "Merchant arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Woman2 arm.R inside own torso (3 pts)"
    ]
   ],
   "1925": [
@@ -7783,7 +7751,7 @@
    ],
    [
     "ARMBODY",
-    "Woman2 arm.R inside own torso (3 pts)"
+    "Woman2 arm.R inside own torso (2 pts)"
    ]
   ],
   "1945": [
@@ -7867,11 +7835,15 @@
    ],
    [
     "ARMBODY",
-    "Merchant arm.R inside own torso (3 pts)"
+    "Merchant arm.R inside own torso (2 pts)"
    ],
    [
     "ARMBODY",
     "Woman2 arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "EX_ToastCup_Man3 inside Man3's head/face (2 pts)"
    ]
   ],
   "1961": [
@@ -8074,7 +8046,7 @@
   ]
  },
  "counts": {
-  "ARMBODY": 1785,
-  "PROPHEAD": 1
+  "ARMBODY": 1778,
+  "PROPHEAD": 2
  }
 }
