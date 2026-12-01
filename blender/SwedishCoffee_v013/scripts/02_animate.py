@@ -317,7 +317,7 @@ mz = ray_hit([BED], mid + Vector((0, 0, 3)), (0, 0, -1))[0].z
 log("bed x", round(bx0, 2), round(bx1, 2), "y", round(by0, 2), round(by1, 2), "mattress z", round(mz, 3), "head at +x", HEAD_AT_HI)
 B_ = P["OldB"]
 hd_dir = Vector((1, 0, 0)) if HEAD_AT_HI else Vector((-1, 0, 0))
-pelvis = mid - hd_dir * 0.25 + Vector((0, 0, mz + 0.14))
+pelvis = mid - hd_dir * 0.06 + Vector((0, 0, mz + 0.14))
 yaw_lie = -90 if HEAD_AT_HI else 90
 for f in (S3, END):
     B_.root(f, pelvis + Vector((0, 0, B_.H.root_head.z - B_.hip_h)), yaw=yaw_lie, flex=-90)
@@ -552,7 +552,7 @@ for f in (596, 640, 735):
     bpy.context.scene.frame_set(f)
     for s, sx in (("L", 1), ("R", -1)):
         sh = M_.bh("upperarm01." + s)
-        M_.hand(s, f, sh + Vector((sx * 0.08, -0.25, 0.05)), Vector((0, 1, 0)), Vector((sx * 0.1, 0, 1)).normalized(), pose="open_alarm", skin=0.0, pole=sh + Vector((sx * 0.5, 0.2, -0.35)))
+        M_.hand(s, f, sh + Vector((-sx * 0.04, -0.30, -0.06)), Vector((0, 1, 0)), Vector((sx * 0.1, 0, 1)).normalized(), pose="open_alarm", skin=0.0, pole=sh + Vector((sx * 0.5, 0.2, -0.35)))
 # ---- crowd hands: relaxed at their sides at the scaffold; the women and men hold cups for the final toast
 for n in ("Man1", "Woman2", "Man3"):
     C = P[n]; xy, yw = CROWD0[n]
@@ -573,7 +573,7 @@ for i, n in enumerate(("Man1", "Woman2", "Man3", "Merchant")):
     set_vis([cu], [(S3, END)])
     Off = hold_cup(C, "R", S3, cu, yw)
     bpy.context.scene.frame_set(S3); W0 = C.bw("wrist.R")
-    up = Matrix.Translation(F * 0.18 + Vector((0, 0, 0.36)) - L * 0.08) @ W0
+    up = Matrix.Translation(F * 0.10 + Vector((0, 0, 0.32)) - L * 0.06) @ W0
     t_up = 1888 + 6 * i
     C.wrist_world_key("R", S3, W0); C.wrist_world_key("R", t_up - 22, W0)
     C.wrist_world_key("R", t_up, up); C.wrist_world_key("R", t_up + 10, Matrix.Translation(Vector((0, 0, 0.04))) @ up)
@@ -630,7 +630,11 @@ bpy.context.scene.frame_set(1478)
 muzzle = PIS.matrix_world @ Vector((0.27, 0, 0))
 FL = O["FX_MuzzleFlash"]; FL.rotation_mode = 'QUATERNION'; FL.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(PIS.matrix_world.to_3x3() @ Vector((1, 0, 0)))
 FL.location = muzzle; set_vis([FL], [(1478, 1481)])
-for f, s_ in ((1478, 0.6), (1479, 1.3), (1481, 0.8)):
+fl_l = bpy.data.lights.new("BA_MuzzleLight", 'POINT'); fl_l.color = (1.0, 0.7, 0.35); fl_l.shadow_soft_size = 0.05
+flo = bpy.data.objects.new("BA_MuzzleLight", fl_l); bpy.data.collections["BALL"].objects.link(flo); flo.location = muzzle
+for f, e in ((1, 0), (1477, 0), (1478, 1500), (1480, 800), (1483, 0)):
+    fl_l.energy = e; fl_l.keyframe_insert("energy", frame=f)
+for f, s_ in ((1478, 1.6), (1479, 2.6), (1481, 1.6)):
     FL.scale = (s_,) * 3; FL.keyframe_insert("scale", frame=f)
 PUF = O["FX_GunSmoke"]; PUF.location = muzzle + (PIS.matrix_world.to_3x3() @ Vector((0.05, 0, 0.02)))
 for f, s_ in ((1478, 0.15), (1484, 0.6), (1510, 1.0), (1559, 1.3)):
@@ -748,7 +752,7 @@ def drape(name, x0, x1, y0, y1, nx=60, ny=40, over=(), hang=0.35, floor_z=0.45, 
                 h = b.ray_cast(Vector((x, y, 3.0)), Vector((0, 0, -1)), 5.0)
                 if h[0] is not None and (z is None or h[0].z > z): z = h[0].z
             fz = floor_z if (edge is None or edge[0] <= y <= edge[1]) else floor_z - 2.2 * min(abs(y - edge[0]), abs(y - edge[1]))
-            grid[i, j] = [x, y, max(z if z is not None else 0.0, fz) + 0.03]
+            grid[i, j] = [x, y, max(z if z is not None else 0.0, fz) + 0.06]
     # smooth the top so it drapes (no body-hugging), keep the minimum clearance
     for _ in range(6):
         new = {}
@@ -823,8 +827,8 @@ CK = [  # (frame, position, target, lens)
     (1, (-2.45, -2.6, 2.10), (-2.4, 2.0, 2.45), 28),
     (70, (-2.35, -1.2, 2.40), (-2.4, 2.0, 2.65), 28),
     (135, (-2.30, -0.40, 2.75), (-2.4, 2.0, 2.80), 28),
-    (152, (-2.05, -0.15, 3.30), (-2.4, 4.0, 4.30), 30),
-    (180, (-1.50, 0.20, 3.60), (-2.4, 4.6, 4.70), 32),
+    (175, (-2.40, -2.40, 3.30), (-2.4, 3.6, 3.60), 24),
+    (205, (-2.10, -1.20, 4.20), (-2.4, 4.6, 4.60), 26),
     (235, (-1.40, 1.60, 4.80), (-2.4, 5.4, 5.55), 34),
     (300, (-1.55, 3.10, 5.55), (-2.4, 5.4, 5.80), 38),
     (360, (-1.20, 3.50, 5.60), (-2.30, 5.35, 5.45), 32),
@@ -842,14 +846,14 @@ CK = [  # (frame, position, target, lens)
     (870, (2.05, 8.45, 1.40), (2.45, 10.4, 1.35), 36),
     (935, (3.10, 8.45, 1.40), (3.40, 10.4, 1.35), 36),
     (1000, (3.85, 8.45, 1.40), (3.55, 10.4, 1.35), 36),
-    (1056, (5.40, 7.70, 1.85), (3.6, 10.2, 1.20), 24),
-    (1140, (6.60, 8.10, 1.75), (3.4, 10.4, 1.20), 24),
-    (1230, (6.70, 8.50, 1.60), (4.6, 9.9, 1.25), 28),
+    (1056, (5.20, 7.40, 1.85), (3.8, 10.2, 1.20), 20),
+    (1140, (5.90, 7.30, 1.85), (4.4, 10.2, 1.25), 18),
+    (1230, (4.70, 7.90, 1.65), (5.4, 9.5, 1.30), 26),
 ]
 def flame_c(name):
     fo = O[name + "_flame"]; return fo.matrix_world.translation + Vector((0, 0, 0.03))
 FL1 = flame_c("CH_DeskCandle"); FL2 = flame_c("CP_MatchStand_c")
-d1 = (FL1 - Vector((6.40, 8.60, 1.50))).normalized()
+d1 = (FL1 - Vector((4.60, 8.20, 1.55))).normalized()
 CK += [(1270, tuple(FL1 - d1 * 0.65), tuple(FL1), 36), (1292, tuple(FL1 - d1 * 0.12), tuple(FL1), 40), (S1 - 1, tuple(FL1 - d1 * 0.035), tuple(FL1), 40)]
 CK2 = [(S1, tuple(FL2 - d1 * 0.035), tuple(FL2), 40), (1310, tuple(FL2 - d1 * 0.25), tuple(FL2), 38),
        (1322, (5.30, 7.90, 2.05), (3.4, 10.3, 1.35), 28), (1350, (4.70, 7.70, 2.05), (3.0, 10.1, 1.30), 26), (1400, (3.20, 7.55, 1.85), (3.0, 10.5, 1.40), 28),
@@ -866,9 +870,9 @@ CK4 = [(S3, (3.00, 9.20, 2.55), (3.0, 10.2, 3.70), 30),
        (1690, (SO.x + 1.00, SO.y + 1.55, 1.70), tuple(Aface - Vector((0, 0, 0.15))), 26),
        (1760, (SO.x + 0.80, SO.y + 1.45, 1.60), tuple(Aface - Vector((0, 0, 0.12))), 28),
        (1825, (SO.x + 0.50, SO.y + 1.30, 1.70), tuple(Aface + Vector((0, -0.3, -0.1))), 26),
-       (1850, (SO.x - 0.05, SO.y + 0.20, 1.95), (2.0, 4.5, 1.60), 28),
-       (1872, (3.20, 6.15, 2.00), (1.4, 4.2, 1.50), 28),
-       (1895, (3.90, 3.00, 2.40), (0.9, 4.5, 1.85), 28),
+       (1845, (SO.x - 0.05, SO.y + 0.20, 1.95), (2.0, 4.5, 1.60), 28),
+       (1862, (3.20, 6.15, 2.00), (1.4, 4.2, 1.50), 28),
+       (1882, (3.90, 3.00, 2.40), (0.9, 4.5, 1.85), 28),
        (1945, (2.10, 1.40, 2.30), (0.65, 4.2, 1.65), 26),
        (END, (1.85, 0.85, 2.60), (0.65, 4.3, 1.75), 26)]
 def bake_cam(keys, f0, f1):
