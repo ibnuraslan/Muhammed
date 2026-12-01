@@ -328,7 +328,7 @@ for pb in VET.pose.bones: pb.rotation_mode = 'QUATERNION'
 for s in "LR":
     lo = VET.pose.bones["lowerarm01." + s]; lo.use_ik_limit_x = True; lo.ik_min_x = math.radians(-40); lo.ik_max_x = math.radians(145)
 H = Human(CT)
-VPOS = Vector((CX + 0.02, 0.50, 0.0))
+VPOS = Vector((CX + 0.10, 0.46, 0.0))
 def key_pole(s, f, target, kind="elbow"):
     n = ("Pole_elbow." if kind == "elbow" else "Pole_knee.") + s; pb = CT.PB[n]
     pb.location = CT.rest(n).to_3x3().inverted() @ (Vector(target) - CT.BN[n].head_local)
@@ -390,10 +390,15 @@ def set_ik(s, f, Mw):
     q = pb.rotation_quaternion
     pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
 
-def drive(prop, s, path, rel):
-    """prop world path [(f, M)] -> IK_hand keys (IK = prop @ rel); the prop itself follows the wrist (Child Of)"""
+def drive(prop, s, path, rel, passes=4):
+    """prop world path [(f, M)] -> IK_hand keys (IK = prop @ rel); the prop itself follows the wrist (Child Of).
+    Correction passes: where the arm falls short, move the IK target by the remaining prop error."""
     for f, M in path:
-        fs(f); set_ik(s, f, M @ rel)
+        fs(f); T = M @ rel; set_ik(s, f, T)
+        for _ in range(passes):
+            fs(f); upd(); e = M.translation - prop.matrix_world.translation
+            if e.length < 0.0015: break
+            T = Matrix.Translation(e) @ T; set_ik(s, f, T)
 
 # ================================================================== the scan (SW1 .. 700): scanner in his LEFT hand (beak side, +X)
 TT = 0.80
