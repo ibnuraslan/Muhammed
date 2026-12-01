@@ -1,5 +1,5 @@
 pope floor {'L': 0.653, 'R': 0.671}
-aide deck 0.94
+aide deck 0.974
 pistol flip -1.0 grip axis (-0.001, -0.484, -0.875) grip centre (0.0, -0.056, 0.045) muzzle (0.0, 0.095, 0.121)
 pistol grip: finger points inside 0 near 9
 aide hold 252 True True

@@ -149,7 +149,7 @@ for s in "LR":
     fzP[s] = max(floor_at(xs + dx, P_SQ.y + dy) for dx in (-0.03, 0.0, 0.03) for dy in (-0.12, 0.0, 0.06))
 P_SQ.z = max(fzP.values())
 log("pope floor", {k: round(v, 3) for k, v in fzP.items()})
-A_POS = Vector((-1.15, 0.30, 0.0)); A_POS.z = max(floor_at(A_POS.x + dx, A_POS.y + dy) for dx in (-0.1, 0.0, 0.1) for dy in (-0.1, 0.1))
+A_POS = Vector((-1.22, 0.44, 0.0)); A_POS.z = max(floor_at(A_POS.x + dx, A_POS.y + dy) for dx in (-0.1, 0.0, 0.1) for dy in (-0.1, 0.1))
 fzA = {"L": A_POS.z, "R": A_POS.z}
 log("aide deck", round(A_POS.z, 3))
 # the front grab rail (chrome) the Pope braces on: along X in front of him at hip height, two posts to the floor
@@ -179,7 +179,7 @@ P_CE = CX + Vector((0.37, 0.55, 0.0)); P_CE_YAW = -90.0
 S_CE = CX + Vector((-0.37, 0.55, 0.0)); S_CE_YAW = 90.0
 SB_Y = HX.y + 2.6
 P_SH = HX + Vector((0.70, 1.75, 0.0)); P_SH_YAW = -90.0
-U_TH = TX + Vector((-0.50, 0.02, 0.0)); U_YAW = 90.0           # surgeon at the +X side of the table, facing -X
+U_TH = TX + Vector((-0.60, 0.02, 0.0)); U_YAW = 90.0           # surgeon at the +X side of the table, facing -X
 
 # ================================================================== POPE body (all sets)
 def pope_body():
@@ -262,7 +262,7 @@ for f in (557, 697):
     fs(f); upd()
     for s, sg in (("L", 1), ("R", -1)):
         hp = Wh(POPE, "pelvis." + s) if ("pelvis." + s) in POPE.pose.bones else Wh(POPE, "root")
-        W = P_TH + Vector((sg * 0.27, hp.y - P_TH.y + 0.02, 0.92 + 0.045))
+        W = P_TH + Vector((sg * 0.23, hp.y - P_TH.y + 0.02, 0.92 + 0.045))
         place_hand(POPE, s, f, W - Vector((0, 0, 0.03)), Vector((0, 0, -1)), Vector((0, -1, 0)), skin=0.03)
         apply_pose(POPE, s, "relaxed", f)
 # CE: left hand hangs; right hand rises to the shooter's left shoulder at "forgave" (779) and stays
@@ -427,15 +427,14 @@ for f in (F_SHOT2 + 16, 120, 232):
     A_B.hand("R", f, (-0.10, -0.55, 0.05), (0.0, -1.0, 0.05), (1.0, 0.0, 0.0), (-0.35, 0.1, -0.35), B_YAW + 12, pose="point", ref=f)
     A_B.hang("L", f, B_YAW + 12, ref=f)
 for f in (441, 556):
-    A_B.hand("R", f, (-0.22, -0.44, 0.16), (0.0, -0.6, 1.0), (0.0, -1.0, 0.0), (-0.4, 0.1, -0.3), 300.0, pose="open_alarm", ref=f)
-    A_B.hand("L", f, (0.22, -0.44, 0.16), (0.0, -0.6, 1.0), (0.0, -1.0, 0.0), (0.4, 0.1, -0.3), 300.0, pose="open_alarm", ref=f)
+    A_B.hang("R", f, 300.0, ref=f); A_B.hang("L", f, 300.0, ref=f)
 fix_switches(AIDEB)
 
 # ================================================================== SURGEON (theatre only; parked in the theatre the whole film)
-for f, flex in ((1, 22.0), (557, 22.0), (600, 24.0), (650, 18.0), (697, 20.0), (END, 20.0)):
+for f, flex in ((1, 9.0), (557, 9.0), (600, 10.0), (650, 6.0), (697, 8.0), (END, 8.0)):
     A_U.stand(f, U_TH, U_YAW, flex=flex * 0.4)
     A_U.key_spine(f, flex=flex)
-for f, y, p in ((1, 0, 8), (557, 0, 8), (610, -4, 10), (635, 25, -6), (660, 28, -8), (697, 10, 18), (END, 10, 18)):
+for f, y, p in ((1, 0, 4), (557, 0, 4), (610, -4, 6), (635, 25, -6), (660, 28, -8), (697, 10, 18), (END, 10, 18)):
     A_U.key_head(f, y, p)
 blinks(A_U.rig, [580, 640, 690])
 # hands rest on the drape over his chest/abdomen: placed after the drape is built (below)
@@ -476,7 +475,7 @@ for i, (a, base, near) in enumerate(spots):
         for f in (1, 120, 232, 441, 556):
             a.hang("R", f, yaw, ref=f)
     # left hand: relaxed; after the hit some raise both open hands in alarm at chest height (clear of the face)
-    alarm = (i % 2 == 0)
+    alarm = False
     for f in (1, 120, F_HIT):
         a.hang("L", f, yaw, ref=f)
     if alarm:
@@ -534,7 +533,7 @@ for nm in ("Pope.cassock", "Pope.sash", "Pope.zucchetto", "Pope.bodice", "Pope.s
 BD = bvh_eval(DRAPE)
 for f in (1, 557, 610, 650, 697, END):
     for s, dy in (("L", 0.10), ("R", -0.12)):
-        x = TX.x - 0.14; y = TX.y + dy
+        x = TX.x - 0.10; y = TX.y + dy
         h = BD.ray_cast(Vector((x, y, 2.0)), Vector((0, 0, -1)), 3.0)
         place_hand(SURG, s, f, h[0], Vector((0, 0, -1)), Vector((1, 0.15 if s == "R" else -0.15, -0.1)).normalized(), skin=0.016)
         apply_pose(SURG, s, "flat_palm", f)
