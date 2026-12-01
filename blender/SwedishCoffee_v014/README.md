@@ -2,7 +2,7 @@
 
 **v014 = v013 plus ONE client fix (relayed by the director):** the guard's cocked hat and the king's crown sat above the heads. Their fit now reads the characters' real (shaped) scalp and hair. The inner rim follows the hair's cross-section all the way round, 3 mm off it. Each is held by a **Child Of constraint on the head bone** (the crown's gems too). Close renders from 4 angles at f1, f300 and f600 (guard) and f250, f450, f1460 and f1530 (king) show no gap: `review/hats_v014.jpg`. Nothing else changed: the same scripts and the same timing. The only edits are in `scripts/01_build.py` (the hat and crown fit) and `scripts/lib_people.py` (visibility keys also reach the head-held props).
 
-**Status: PASS on my own watch of the final preview (fix round 3 of the 3 the client approved), the four checks and the render check.** Watch `review/preview.mp4` (the exact package, every 5th frame, with the VO) before rendering.
+**Status: PASS.** The client approved the v013 film except the hats. This version carries that one fix, watched in a full new preview and checked in close renders. Watch `review/preview.mp4` (the exact package, every 5th frame, with the VO) before rendering.
 
 One continuous camera, no cuts, built to the client's VO (the v012 sync): frames **1–1995** at 60 fps (33.25 s).
 Render sheet: `SETTINGS.md`. Credits: `CREDITS.md` (all CC0, no credit line needed). Scripts: `scripts/` (01 build, 02 animate, 03 package).
@@ -25,11 +25,11 @@ Render sheet: `SETTINGS.md`. Credits: `CREDITS.md` (all CC0, no credit line need
 DA KRAS FILMS (white on deep green) is on the coffee stall's sign board. It reads in full from **f1871 to f1995** (about 2.1 s), and briefly at f630–655.
 
 ## Render check: PASS
-On the exact file `SwedishCoffee_v014_60fps.blend` (87 MB), opened with `blender --factory-startup -b`:
+On the exact file `SwedishCoffee_v014_60fps.blend` (86.8 MB), opened with `blender --factory-startup -b`:
 - No linked libraries, no unpacked images, and the VO sound is packed. The sound strip `VO` starts at frame 1.
 - No drivers, no Python text blocks, no errors or warnings. The only console line is one deprecation notice from the check script itself.
 - Camera `CAM_Film` (the only camera, no markers). 1080×1920 at 100 %, 60 fps, frames 1–1995, PNG to `//render/SwedishCoffee_v014_####.png`.
-- Test frames rendered at full resolution on a 4-core CPU (no GPU), 24 adaptive samples plus OIDN: **f20 100.1 s, f900 97.5 s, f1700 112.8 s** (all 120 s or less). None is black, empty or pink.
+- Test frames rendered at full resolution on a 4-core CPU (no GPU), 24 adaptive samples plus OIDN: **f20 98.0 s, f900 92.3 s, f1700 106.2 s** (all 120 s or less). None is black, empty or pink.
 
 ## Review trail
 `review/CHECK1.md`, `CHECK2.md`, `CHECK3.md` (with the fresh reviewer's grade) and `CHECK4.md` (final). The four mandatory check outputs are the `review/*.json` files.

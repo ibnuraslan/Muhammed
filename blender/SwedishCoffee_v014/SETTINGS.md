@@ -20,7 +20,7 @@
 | Add-ons | None needed. MPFB2 was used only to build the characters. |
 
 ## Measured render time (full resolution, 4-core CPU, no GPU)
-f20 100.1 s, f900 97.5 s, f1700 112.8 s. Expect it to be much faster on the farm's GPUs.
+f20 98.0 s, f900 92.3 s, f1700 106.2 s. Expect it to be much faster on the farm's GPUs.
 
 ## Suggested test frames before the full job
 f20 (scaffold and balcony), f450 (king and steam skull), f870 (red twin drinking), f1200 (doctors and twins), f1500 (king falling at the ball), f1600 (deathbed), f1950 (stall, logo and toast).
