@@ -213,7 +213,7 @@ def body_pts(body, rig, exclude=("upperarm", "lowerarm", "wrist", "finger", "met
     return pts
 
 def envelope_garment(name, rig, body, z_top, z_bot, nring, segs, margin, flare, fold_amp, folds, window, material,
-                     exclude=("upperarm", "lowerarm", "wrist", "finger", "metacarpal", "thumb"), center=None, top_r=None):
+                     exclude=("upperarm", "lowerarm", "wrist", "finger", "metacarpal", "thumb"), center=None, top_r=None, weight_bones=None):
     pts = body_pts(body, rig, exclude)
     cx = center or Vector((sum(p.x for p, _ in pts) / len(pts), sum(p.y for p, _ in pts) / len(pts), 0))
     bm = bmesh.new(); rings = []
@@ -249,14 +249,18 @@ def envelope_garment(name, rig, body, z_top, z_bot, nring, segs, margin, flare, 
     kd = KDTree(len(body.data.vertices))
     for v in body.data.vertices: kd.insert(body.matrix_world @ v.co, v.index)
     kd.balance()
-    gnames = [vg.name for vg in body.vertex_groups if vg.name in BONES]
+    gnames = [vg.name for vg in body.vertex_groups if vg.name in BONES and (weight_bones is None or vg.name.startswith(weight_bones))]
     gidx = {body.vertex_groups[n].index: n for n in gnames}
     W = []
     for v in me.vertices:
-        acc = {}
-        for co, i, d in kd.find_n(v.co, 10):
+        acc = {}; used = 0
+        for co, i, d in kd.find_n(v.co, 10 if weight_bones is None else 400):
+            got = False
             for gg in body.data.vertices[i].groups:
-                if gg.group in gidx: acc[gidx[gg.group]] = acc.get(gidx[gg.group], 0) + gg.weight / (d + 0.01)
+                if gg.group in gidx and gg.weight > 0.01:
+                    acc[gidx[gg.group]] = acc.get(gidx[gg.group], 0) + gg.weight / (d + 0.01); got = True
+            used += got
+            if used >= 10: break
         tot = sum(acc.values()) or 1
         W.append({k: w / tot for k, w in acc.items()})
     for _ in range(6):
@@ -285,7 +289,8 @@ SKIRT = envelope_garment("Pope.cassock", POPE, PB, z_waist, z_ank, 24, 56, 0.010
 z_neck = bz(POPE, "neck01").z + 0.015
 z_sh = bz(POPE, "upperarm01.L").z
 
-BODICE = envelope_garment("Pope.bodice", POPE, PB, bz(POPE, "neck01").z - 0.005, z_waist - 0.03, 18, 56, 0.006, 0.0, 0.0, 1, 0.02, M_WHITE_ROBE, top_r=0.006)
+BODICE = envelope_garment("Pope.bodice", POPE, PB, bz(POPE, "neck01").z - 0.005, z_waist - 0.03, 18, 56, 0.006, 0.0, 0.0, 1, 0.02, M_WHITE_ROBE, top_r=0.006,
+                          weight_bones=("spine", "neck", "pelvis", "root", "breast"))   # torso bones only: no balloon round the arm
 # sash: a band at the waist over the skirt top
 SASH = envelope_garment("Pope.sash", POPE, PB, z_waist + 0.05, z_waist - 0.05, 5, 56, 0.020, 0.0, 0.0, 1, 0.10, M_SASH)
 # zucchetto: a shallow white skull cap on top of the hair, Child Of the head bone

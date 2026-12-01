@@ -236,9 +236,9 @@ blinks(POPE, [90, 170, 470, 730, 850, 990, 1110, 1230, 1430])
 fs(1); upd()
 def rail_grip(f):
     fs(f); upd(); sh = Wh(POPE, "upperarm01.R")
-    C = Vector((sh.x - 0.04, RAIL_Y, RAIL_Z + 0.017))
-    grip_object(POPE, "R", f, RAIL, C, (0, 0, -1), finger_dir=(0, -1, 0))
-    apply_pose(POPE, "R", "wrap_grip", f)
+    C = Vector((sh.x - 0.04, RAIL_Y + 0.025, RAIL_Z + 0.017 - 0.025))      # palm on top of the bar, fingers draped over its front
+    place_hand(POPE, "R", f, C, Vector((0, 0, -1)), Vector((0.0, -1.0, -0.35)).normalized(), skin=0.008)
+    apply_pose(POPE, "R", "cup_hold", f)
 for f in (1, 120, F_HIT, F_HIT + 14, 300, 440, 500, 556):
     rail_grip(f)
 WAVE = [(f, (0.30 + (0.07 if k % 2 else 0.0), -0.20, 0.12 + (0.03 if k % 2 else 0.0))) for k, f in enumerate([1, 14, 28, 42, 56, 70, 84, 100, 116, 132, 148, 164, 180, 196, 212])] + [(F_HIT, (0.33, -0.20, 0.13))]
