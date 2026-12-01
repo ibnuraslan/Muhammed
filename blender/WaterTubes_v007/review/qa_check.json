@@ -282,6 +282,24 @@
     "no character in view"
    ]
   ],
+  "715": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "721": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "727": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
   "829": [
    [
     "EMPTY",
@@ -1010,12 +1028,6 @@
     "ValveCap is 50.0 cm off Hero's skin (median)"
    ]
   ],
-  "721": [
-   [
-    "ATTACH",
-    "ValveCap is 50.0 cm off Hero's skin (median)"
-   ]
-  ],
   "745": [
    [
     "ATTACH",
@@ -1184,18 +1196,6 @@
     "ValveCap is 50.0 cm off Hero's skin (median)"
    ]
   ],
-  "727": [
-   [
-    "FAN",
-    "Hero.R fingers fanned 30 deg (index vs little)"
-   ]
-  ],
-  "733": [
-   [
-    "FAN",
-    "Hero.R fingers fanned 63 deg (index vs little)"
-   ]
-  ],
   "739": [
    [
     "FAN",
@@ -1252,10 +1252,10 @@
   ]
  },
  "counts": {
-  "EMPTY": 110,
+  "EMPTY": 113,
   "CAMJUMP": 2,
-  "ATTACH": 39,
+  "ATTACH": 38,
   "PROPMOVE": 73,
-  "FAN": 14
+  "FAN": 12
  }
 }

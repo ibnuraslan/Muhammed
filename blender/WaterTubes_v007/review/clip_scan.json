@@ -1,20 +1,7 @@
 {
- "frames": {
-  "1435": {
-   "Neighbour": {
-    "self": 98,
-    "clothes": 0,
-    "other": 0
-   }
-  }
- },
+ "frames": {},
  "step": 6,
  "depth_cm": 2.0,
- "bad_ranges": [
-  [
-   1435,
-   1435
-  ]
- ],
+ "bad_ranges": [],
  "fps": 60
 }
