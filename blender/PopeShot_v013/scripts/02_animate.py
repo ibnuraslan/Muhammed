@@ -693,8 +693,8 @@ for f in range(F_SHOT2 + 18, F_HIT - 10, 20):
     ck(f, nose - BDIR * back + rightG * (0.10 + 0.25 * math.sin(math.pi * u)) + Vector((0, 0, 0.06 + lift)),
        nose.lerp(pc1.lerp(pf1, 0.5), 0.35 + 0.3 * u), 34)
 fh = face(POPE, F_HIT)
-ck(F_HIT - 4, B_HIT - BDIR * 0.95 + rightG * 0.15 + Vector((0, 0, 0.28)), B_HIT.lerp(fh, 0.55), 30)
-ck(232, B_HIT - BDIR * 0.80 + rightG * 0.12 + Vector((0, 0, 0.26)), B_HIT.lerp(fh, 0.5), 30)
+ck(F_HIT - 4, B_HIT - BDIR * 0.95 + rightG * 0.42 + Vector((0, 0, 0.22)), B_HIT.lerp(fh, 0.55), 30)
+ck(232, B_HIT - BDIR * 0.80 + rightG * 0.38 + Vector((0, 0, 0.20)), B_HIT.lerp(fh, 0.5), 30)
 # AN1: chase bullet 1 in, then down to the hand
 for f in range(233, 368, 15):
     p, d = path_pt(P1, U1(f))
@@ -737,7 +737,7 @@ fpS = face(POPE, 1100); RW = HX + Vector((-2.98, 0.6, 3.2)); MH = Vector((CR_FRO
 CAMS = HX + Vector((0.10, 0.70, 1.56)); LOOKS = fpS.lerp(MH, 0.24)
 ck(1057, CAMS + Vector((-0.20, -0.20, 0.10)), LOOKS, 22)
 ck(1100, CAMS + Vector((0.0, 0.05, 0.02)), LOOKS, 23)
-ck(1130, CAMS + Vector((0.05, 0.35, 0.25)), LOOKS.lerp(MH, 0.4), 25)
+ck(1125, CAMS + Vector((0.05, 0.20, 0.15)), LOOKS.lerp(MH, 0.15), 24)
 ck(1155, MH + Vector((0.30, -0.50, -0.02)), MH, 34)
 ck(1182, CR_FRONT + CDIR * 0.01 + Vector((-0.015, -0.068, 0.012)), CR_FRONT + CDIR * 0.008, 50)
 ck(1205, CR_FRONT + Vector((-0.04, -0.16, 0.02)), CR_FRONT + Vector((0, 0, 0.005)), 50)

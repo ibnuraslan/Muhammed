@@ -1,223 +1,29 @@
 {
  "frames": {
-  "445": {
-   "AideA": {
-    "self": 74,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 4,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "451": {
-   "AideA": {
-    "self": 76,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 4,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "457": {
-   "AideA": {
-    "self": 82,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 4,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "463": {
-   "AideA": {
-    "self": 84,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 4,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "469": {
-   "AideA": {
-    "self": 86,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 4,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "475": {
-   "AideA": {
-    "self": 91,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 4,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "481": {
-   "AideA": {
-    "self": 95,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 4,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "487": {
-   "AideA": {
-    "self": 101,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 6,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "493": {
-   "AideA": {
-    "self": 104,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 6,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "499": {
-   "AideA": {
-    "self": 109,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 6,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "505": {
-   "AideA": {
-    "self": 114,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 31,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "511": {
-   "AideA": {
-    "self": 121,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 55,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "517": {
-   "AideA": {
-    "self": 125,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 65,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "523": {
-   "AideA": {
-    "self": 129,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 71,
-    "clothes": 0,
-    "other": 0
-   }
-  },
-  "529": {
-   "AideA": {
-    "self": 134,
-    "clothes": 0,
-    "other": 0
-   },
-   "Pope": {
-    "self": 72,
-    "clothes": 0,
-    "other": 0
-   }
-  },
   "535": {
-   "AideA": {
-    "self": 137,
-    "clothes": 0,
-    "other": 0
-   },
    "Pope": {
-    "self": 89,
+    "self": 1,
     "clothes": 0,
     "other": 0
    }
   },
-  "775": {
+  "541": {
    "Pope": {
-    "self": 0,
+    "self": 1,
     "clothes": 0,
-    "other": 532
+    "other": 0
    }
   },
-  "781": {
+  "547": {
    "Pope": {
-    "self": 0,
+    "self": 1,
     "clothes": 0,
-    "other": 13
+    "other": 0
    }
   }
  },
  "step": 6,
  "depth_cm": 2.0,
- "bad_ranges": [
-  [
-   445,
-   535
-  ],
-  [
-   775,
-   775
-  ]
- ],
+ "bad_ranges": [],
  "fps": 60
 }

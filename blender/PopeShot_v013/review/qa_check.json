@@ -1,0 +1,1745 @@
+{
+ "frames": {
+  "1": [
+   [
+    "BACKHEAD",
+    "Shooter"
+   ]
+  ],
+  "235": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 10069.1 cm with no hand on it (nearest finger 9519 cm)"
+   ]
+  ],
+  "241": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 0.8 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "247": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 1.7 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "253": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 2.4 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "259": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.0 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "265": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.5 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "271": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.8 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "277": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.9 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "283": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.9 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "289": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.8 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "295": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.5 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "301": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.1 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "307": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 2.7 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "313": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 2.6 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "319": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 2.8 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "325": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.4 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "331": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 4.5 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "337": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 5.9 cm with no hand on it (nearest finger 9516 cm)"
+   ]
+  ],
+  "343": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 7.3 cm with no hand on it (nearest finger 9516 cm)"
+   ]
+  ],
+  "349": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 8.6 cm with no hand on it (nearest finger 9515 cm)"
+   ]
+  ],
+  "355": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 13.9 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "361": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "367": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 37.2 cm with no hand on it (nearest finger 9526 cm)"
+   ]
+  ],
+  "373": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "379": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "385": [
+   [
+    "EMPTY",
+    "only AN_Backdrop in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 22.3 cm with no hand on it (nearest finger 9532 cm)"
+   ]
+  ],
+  "391": [
+   [
+    "EMPTY",
+    "only AN_Backdrop in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 19.5 cm with no hand on it (nearest finger 9531 cm)"
+   ]
+  ],
+  "397": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 21.8 cm with no hand on it (nearest finger 9531 cm)"
+   ]
+  ],
+  "403": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "409": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "415": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "421": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "427": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "433": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "439": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "553": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "559": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "571": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 1%"
+   ]
+  ],
+  "577": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 2%"
+   ]
+  ],
+  "583": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 2%"
+   ]
+  ],
+  "589": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 2%"
+   ]
+  ],
+  "607": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "613": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ],
+   [
+    "PROPMOVE",
+    "Surgeon.cap moves 0.8 cm with no hand on it (nearest finger 34 cm)"
+   ]
+  ],
+  "619": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ],
+   [
+    "PROPMOVE",
+    "Surgeon.cap moves 1.6 cm with no hand on it (nearest finger 35 cm)"
+   ]
+  ],
+  "697": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "703": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "709": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "715": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "877": [
+   [
+    "BACKHEAD",
+    "Shooter"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 75 cm)"
+   ]
+  ],
+  "1051": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1057": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ],
+   [
+    "CAMJUMP",
+    "cut: 99.91 m, 21 deg in one frame (neighbours 0.04 m, 1 deg)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 10048.9 cm with no hand on it (nearest finger 77 cm)"
+   ]
+  ],
+  "1063": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ]
+  ],
+  "1069": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ]
+  ],
+  "1075": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ]
+  ],
+  "1081": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ]
+  ],
+  "1087": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ]
+  ],
+  "1093": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ]
+  ],
+  "1099": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 12%"
+   ]
+  ],
+  "1105": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 12%"
+   ]
+  ],
+  "1111": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ]
+  ],
+  "1117": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1123": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "1129": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1135": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only SH_Niche in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1141": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only SH_Niche in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1147": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only SH_Niche in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1153": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only SH_Niche in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1159": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "only SH_Niche in view"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1165": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1171": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1177": [
+   [
+    "FILL",
+    "SH_Crown"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1183": [
+   [
+    "FILL",
+    "SH_Crown"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1189": [
+   [
+    "FILL",
+    "SH_Crown"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1195": [
+   [
+    "FILL",
+    "SH_Crown"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1201": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1207": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1213": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1219": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1225": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1231": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1237": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1243": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1249": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1255": [
+   [
+    "FILL",
+    "SH_Crown"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1261": [
+   [
+    "FILL",
+    "SH_Crown"
+   ],
+   [
+    "FILL",
+    "surface <12 cm"
+   ],
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1267": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1273": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1279": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1285": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 7.0 cm with no hand on it (nearest finger 9520 cm)"
+   ]
+  ],
+  "1291": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 7.1 cm with no hand on it (nearest finger 9519 cm)"
+   ]
+  ],
+  "1297": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 6.2 cm with no hand on it (nearest finger 9519 cm)"
+   ]
+  ],
+  "1303": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 4.6 cm with no hand on it (nearest finger 9519 cm)"
+   ]
+  ],
+  "1309": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 4.1 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "1315": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.8 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "1321": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.6 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "1327": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.5 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "1333": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.4 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "1339": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.3 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "1345": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.3 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "1351": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.3 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "1357": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.2 cm with no hand on it (nearest finger 9516 cm)"
+   ]
+  ],
+  "1363": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 3.0 cm with no hand on it (nearest finger 9517 cm)"
+   ]
+  ],
+  "1369": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 2.9 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "1375": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 2.7 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "1381": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 2.5 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "1387": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 2.6 cm with no hand on it (nearest finger 9518 cm)"
+   ]
+  ],
+  "1393": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 2.4 cm with no hand on it (nearest finger 9519 cm)"
+   ]
+  ],
+  "1399": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 1.2 cm with no hand on it (nearest finger 9519 cm)"
+   ]
+  ],
+  "1405": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ],
+   [
+    "PROPMOVE",
+    "Bullet moves 29989.3 cm with no hand on it (nearest finger 179 cm)"
+   ]
+  ],
+  "1411": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 75 cm)"
+   ]
+  ],
+  "1417": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 75 cm)"
+   ]
+  ],
+  "1423": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 75 cm)"
+   ]
+  ],
+  "1429": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 12%"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.5 cm with no hand on it (nearest finger 75 cm)"
+   ]
+  ],
+  "1441": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ]
+  ],
+  "1447": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ]
+  ],
+  "1453": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ]
+  ],
+  "1459": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ]
+  ],
+  "1465": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ]
+  ],
+  "233": [
+   [
+    "CAMJUMP",
+    "cut: 100.33 m, 32 deg in one frame (neighbours 0.01 m, 0 deg)"
+   ]
+  ],
+  "441": [
+   [
+    "CAMJUMP",
+    "cut: 100.72 m, 23 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "557": [
+   [
+    "CAMJUMP",
+    "cut: 200.78 m, 35 deg in one frame (neighbours 0.01 m, 2 deg)"
+   ]
+  ],
+  "698": [
+   [
+    "CAMJUMP",
+    "cut: 99.83 m, 44 deg in one frame (neighbours 0.07 m, 10 deg)"
+   ]
+  ],
+  "1263": [
+   [
+    "CAMJUMP",
+    "cut: 299.59 m, 29 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "1401": [
+   [
+    "CAMJUMP",
+    "cut: 299.67 m, 60 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "25": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.5 cm with no hand on it (nearest finger 34 cm)"
+   ]
+  ],
+  "31": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 35 cm)"
+   ]
+  ],
+  "37": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 37 cm)"
+   ]
+  ],
+  "43": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.5 cm with no hand on it (nearest finger 38 cm)"
+   ]
+  ],
+  "55": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 31 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.4 cm with no hand on it (nearest finger 29 cm)"
+   ]
+  ],
+  "61": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 41 cm)"
+   ]
+  ],
+  "73": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 38 cm)"
+   ]
+  ],
+  "79": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 71 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.8 cm with no hand on it (nearest finger 36 cm)"
+   ]
+  ],
+  "85": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 81 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 78 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.9 cm with no hand on it (nearest finger 34 cm)"
+   ]
+  ],
+  "91": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 91 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 88 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 1.0 cm with no hand on it (nearest finger 36 cm)"
+   ]
+  ],
+  "97": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 100 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 98 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 1.0 cm with no hand on it (nearest finger 36 cm)"
+   ]
+  ],
+  "103": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 103 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 102 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.9 cm with no hand on it (nearest finger 36 cm)"
+   ]
+  ],
+  "109": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 97 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 96 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 35 cm)"
+   ]
+  ],
+  "115": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 92 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 91 cm)"
+   ]
+  ],
+  "121": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 88 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 87 cm)"
+   ]
+  ],
+  "127": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 84 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 83 cm)"
+   ]
+  ],
+  "133": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 82 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 81 cm)"
+   ]
+  ],
+  "139": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 81 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 81 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 35 cm)"
+   ]
+  ],
+  "145": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 82 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 81 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.8 cm with no hand on it (nearest finger 33 cm)"
+   ]
+  ],
+  "151": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 84 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 83 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.8 cm with no hand on it (nearest finger 34 cm)"
+   ]
+  ],
+  "157": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 87 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 86 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.8 cm with no hand on it (nearest finger 37 cm)"
+   ]
+  ],
+  "163": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 91 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 90 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 38 cm)"
+   ]
+  ],
+  "169": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 96 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 95 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 38 cm)"
+   ]
+  ],
+  "175": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 91 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 90 cm)"
+   ]
+  ],
+  "181": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 83 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 83 cm)"
+   ]
+  ],
+  "187": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 77 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 77 cm)"
+   ]
+  ],
+  "193": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 71 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 71 cm)"
+   ]
+  ],
+  "199": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 67 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 67 cm)"
+   ]
+  ],
+  "205": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 64 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 64 cm)"
+   ]
+  ],
+  "211": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 56 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 56 cm)"
+   ]
+  ],
+  "217": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 49 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.3 cm with no hand on it (nearest finger 50 cm)"
+   ]
+  ],
+  "223": [
+   [
+    "PROPMOVE",
+    "Bullet moves 10.3 cm with no hand on it (nearest finger 43 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "BulletTrail moves 10.4 cm with no hand on it (nearest finger 44 cm)"
+   ]
+  ],
+  "229": [
+   [
+    "PROPMOVE",
+    "Bullet moves 8.6 cm with no hand on it (nearest finger 39 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 1.8 cm with no hand on it (nearest finger 36 cm)"
+   ]
+  ],
+  "445": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 6.4 cm with no hand on it (nearest finger 33 cm)"
+   ]
+  ],
+  "493": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 32 cm)"
+   ]
+  ],
+  "499": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 32 cm)"
+   ]
+  ],
+  "505": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 32 cm)"
+   ]
+  ],
+  "511": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 31 cm)"
+   ]
+  ],
+  "517": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 31 cm)"
+   ]
+  ],
+  "625": [
+   [
+    "PROPMOVE",
+    "Surgeon.cap moves 2.0 cm with no hand on it (nearest finger 36 cm)"
+   ]
+  ],
+  "631": [
+   [
+    "PROPMOVE",
+    "Surgeon.cap moves 2.0 cm with no hand on it (nearest finger 38 cm)"
+   ]
+  ],
+  "637": [
+   [
+    "PROPMOVE",
+    "Surgeon.cap moves 1.4 cm with no hand on it (nearest finger 39 cm)"
+   ]
+  ],
+  "643": [
+   [
+    "PROPMOVE",
+    "Surgeon.cap moves 0.9 cm with no hand on it (nearest finger 40 cm)"
+   ]
+  ],
+  "751": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 79 cm)"
+   ]
+  ],
+  "757": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 73 cm)"
+   ]
+  ],
+  "763": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 1.1 cm with no hand on it (nearest finger 61 cm)"
+   ]
+  ],
+  "769": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 2.1 cm with no hand on it (nearest finger 48 cm)"
+   ]
+  ],
+  "775": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 2.0 cm with no hand on it (nearest finger 37 cm)"
+   ]
+  ],
+  "781": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 31 cm)"
+   ]
+  ],
+  "847": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.5 cm with no hand on it (nearest finger 33 cm)"
+   ]
+  ],
+  "853": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 34 cm)"
+   ]
+  ],
+  "859": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.6 cm with no hand on it (nearest finger 38 cm)"
+   ]
+  ],
+  "865": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 48 cm)"
+   ]
+  ],
+  "871": [
+   [
+    "PROPMOVE",
+    "Pope.zucchetto moves 0.7 cm with no hand on it (nearest finger 62 cm)"
+   ]
+  ]
+ },
+ "counts": {
+  "BACKHEAD": 2,
+  "EMPTY": 178,
+  "FILL": 11,
+  "CAMJUMP": 7,
+  "PROPMOVE": 146
+ }
+}
