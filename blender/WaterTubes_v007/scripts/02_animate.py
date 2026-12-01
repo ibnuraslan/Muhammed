@@ -58,10 +58,10 @@ set_interp(VALVE, 'LINEAR')
 
 # ================================================================== the flood (FloodCtl: x = front, y = flow phase, z = level)
 FC, FC2, CLK = O["FloodCtl"], O["FloodCtl2"], O["ClockCtl"]
-FRONT = [(1, 140.0), (440, 62.0), (470, 41.0), (528, 37.0), (600, 30.0), (660, 25.0), (720, 20.0), (780, 17.6), (818, 16.7),
+FRONT = [(1, 140.0), (430, 80.0), (470, 58.0), (528, 42.0), (600, 31.0), (660, 25.0), (720, 20.0), (780, 17.6), (818, 16.7),
          (1060, 14.6), (1087, 13.6), (1100, 12.0), (1118, 9.0), (1180, 0.0), (1232, -10.5), (1280, -18.0), (1400, -62.0),
          (1500, -120.0), (END, -200.0)]
-LEVEL = [(1, 0.30), (528, 0.40), (700, 0.50), (1118, 0.56), (1284, 0.56), (1296, 0.50), (1326, 0.04), (1338, -0.08), (END, -0.10)]
+LEVEL = [(1, 0.30), (528, 0.40), (700, 0.50), (1118, 0.56), (1284, 0.56), (1294, 0.45), (1316, 0.0), (1326, -0.10), (END, -0.10)]
 fF = pchip(FRONT); fL = pchip(LEVEL)
 for f in list(range(1, END + 1, 4)) + [END]:
     FC.location = (fF(f), 1.8 * (f - 1) / 60.0, fL(f)); FC.keyframe_insert("location", frame=f)
@@ -97,7 +97,7 @@ log("spray t0 set")
 
 # mud after the flood (MudMask group value)
 mud = bpy.data.node_groups["MudMask"].nodes["MudAmt"].outputs[0]
-for f, v in ((1, 0.0), (1288, 0.0), (1334, 1.0), (END, 1.0)):
+for f, v in ((1, 0.0), (1286, 0.0), (1320, 1.0), (END, 1.0)):
     mud.default_value = v; mud.keyframe_insert("default_value", frame=f)
 
 # ================================================================== ground + floaters
@@ -150,19 +150,13 @@ car = O["FloatCar"]
 end = float_sim(car, 0.30, Vector((-0.55, 0.12, 0)), yclamp=(-18.6, -13.4), spin=0.12, bob=0.01, seed=20)
 log("car ends", tuple(round(x, 2) for x in end))
 # fence between the lots: pushed over (toward the west) when the water reaches it
-for i in range(3):
+for i in (1, 2):
     fe = O["Fence_%d" % i]; fe.rotation_mode = 'XYZ'
     f0 = front_frame(fe.location.x + 0.3, fe.location.y + 1.5)
     fe.rotation_euler = (0, 0, 0); fe.keyframe_insert("rotation_euler", frame=max(2, f0 + 2 + i * 3))
     fe.rotation_euler = (0, math.radians(-12), 0); fe.keyframe_insert("rotation_euler", frame=f0 + 14 + i * 3)
     fe.rotation_euler = (0, math.radians(-84), 0); fe.keyframe_insert("rotation_euler", frame=f0 + 34 + i * 3)
     log("fence", i, "falls at", f0)
-for i in range(4):
-    pf_ = O["PicketFence_%d" % i]; pf_.rotation_mode = 'XYZ'
-    f0 = front_frame(pf_.location.x + 1.2, pf_.location.y)
-    for df, ang in ((0, 0), (10, 10), (24, 50), (34, 82), (40, 80)):
-        pf_.rotation_euler = (0, math.radians(-ang), math.radians(90)); pf_.keyframe_insert("rotation_euler", frame=max(2, f0 + df))
-    log("picket", i, "falls at", f0)
 # the wet sofa on the neighbour's lawn appears while the camera is on the far side of the ring (see review) and rests on the ground
 so = O["WetSofa"]; upd()
 bbz = min((so.matrix_world @ Vector(c)).z for c in so.bound_box); so.location.z += gz(so.location.x, so.location.y) - bbz + 0.005
@@ -221,9 +215,9 @@ class Actor:
         z = sh.z - drop; y = sh.y - fwd
         hit = ray_surface([s_.cl, s_.body], (sh.x + sx * 0.8, y, z), (-sx, 0, 0))
         surf_x = hit[0].x if hit else sh.x + sx * 0.05
-        wrist = Vector((surf_x + sx * (0.05 + out_extra), y, z))
+        wrist = Vector((surf_x + sx * (0.025 + out_extra), y, z))
         d = Vector((sx * 0.08, -0.25, -1.0)).normalized(); n = Vector((-sx, 0.0, 0.0))
-        s_.H.key_hand(side, f, wrist, d, n, pole=sh + Vector((sx * 0.25, 0.45, -0.25)))
+        s_.H.key_hand(side, f, wrist, d, n, pole=sh + Vector((sx * 0.12, 0.50, -0.30)))
         apply_pose(s_.rig, side, pose, f)
 def ray_surface(objs, origin, direction):
     best = None
@@ -271,22 +265,22 @@ def hang_both(act, frames, seed=1):
     rnd = random.Random(seed)
     for f in frames:
         for sd in "LR":
-            act.hang(sd, f, fwd=0.05 + rnd.uniform(-0.015, 0.015), drop=0.50 + rnd.uniform(-0.01, 0.01))
+            act.hang(sd, f, fwd=0.09 + rnd.uniform(-0.015, 0.015), drop=0.50 + rnd.uniform(-0.01, 0.01))
 R_HANG = [1, 50, 96, 172, 230, 320, 414, 470, 600, 720, 900, 1100, 1118, 1180, 1273, 1380, 1460, 1520, 1600, 1700, END]
 for f in R_HANG:
     fs(f)
 for f in [1, 50, 96, 172, 230, 320, 414, 470, 600, 720, 900, 1100, 1118, 1180, 1273, 1380, 1460, 1520, 1600, 1700, END]:
-    HERO.hang("L", f)
+    HERO.hang("L", f, fwd=0.09, drop=0.48)
 for f in [1, 50, 96, 172, 230, 320, 414, 470, 600, 720, 900, 1100, 1118, 1180, 1273, 1380, 1460, 1520, 1600, 1700, END]:
-    HERO.hang("R", f)
+    HERO.hang("R", f, fwd=0.09, drop=0.48)
 # (blocking pass: a palm-on-tube test failed the reach audit -- wrist 42 mm short, fingers into the vinyl -- so it was
 #  re-staged without any hand contact: he watches the fill, nods, and both hands hang relaxed; LESSONS rule 15)
 # ================================================================== NEIGHBOUR acting (only seen after the flood, on her muddy lawn)
 for f, fl_, sd in ((1, 2.0, 0.0), (1300, 6.0, 0.4), (1380, 9.0, -0.4), (1439, 7.0, 0.0), (END, 7.0, 0.0)):
     NEI.stand(f, flex=fl_, side=sd)
 for f in list(range(1, END + 1, 20)) + [END]:
-    NEI.spine(f, flex=6.0 + 1.2 * math.sin(2 * math.pi * f / 150), twist=pchip([(1, 0), (1300, -8), (1360, 6), (1420, -4), (END, 0)])(f))
-NHEAD = [(1, 0, 10), (1300, -20, 16), (1340, -22, 14), (1360, 8, 12), (1380, -14, 14), (1400, 10, 10), (1420, -6, 12), (END, 0, 8)]
+    NEI.spine(f, flex=6.0 + 1.2 * math.sin(2 * math.pi * f / 150), twist=pchip([(1, 0), (1300, -14), (1360, -12), (1400, 14), (1440, 6), (END, 0)])(f))
+NHEAD = [(1, 0, 10), (1300, -20, 8), (1340, -40, 4), (1352, -18, 6), (1362, -38, 6), (1374, -16, 8), (1392, 30, 16), (1410, 44, 22), (1428, 20, 10), (1446, 4, 6), (END, 0, 8)]
 hy2 = pchip([(f, y) for f, y, p in NHEAD]); hp2 = pchip([(f, p) for f, y, p in NHEAD])
 for f in list(range(1, END + 1, 4)) + [END]:
     NEI.head(f, hy2(f), hp2(f))
@@ -307,27 +301,27 @@ def sky(p, toward, pitch=74):
     return Vector(p) + (d * math.cos(math.radians(pitch)) + Vector((0, 0, math.sin(math.radians(pitch))))) * 10.0
 V3 = lambda *x: Vector(x)
 P1 = [  # MAIN part 1: (frame, position, target, lens)
-    (1, V3(5.55, -12.90, 1.55), V3(5.25, -8.10, 0.95), 30), (60, V3(5.25, -12.45, 1.50), V3(5.00, -8.10, 0.95), 31),
+    (1, V3(6.60, -12.80, 1.40), V3(5.35, -8.10, 0.95), 30), (60, V3(5.60, -12.35, 1.55), V3(5.05, -8.10, 0.95), 31),
     (110, V3(4.95, -12.10, 1.48), V3(4.85, -8.05, 0.98), 32), (160, V3(4.55, -12.30, 1.70), V3(4.60, -7.90, 1.00), 30),
     (230, V3(6.80, -14.20, 3.60), V3(2.80, -3.80, 0.70), 27), (320, V3(13.0, -18.6, 7.6), V3(0.8, -0.6, 0.0), 24),
     (405, V3(17.0, -21.2, 10.0), V3(0.2, 0.8, 0.0), 24), (470, V3(18.6, -21.4, 8.2), V3(36.0, -15.0, 0.6), 26),
-    (528, V3(18.4, -20.2, 6.0), V3(34.0, -12.0, 0.6), 27), (600, V3(13.4, -17.2, 3.6), V3(25.5, -5.0, 0.5), 27),
-    (660, V3(13.8, -16.4, 3.3), V3(22.0, -5.0, 0.5), 27), (705, V3(13.4, -14.8, 2.6), V3(9.5, -8.8, 0.8), 28),
-    (760, V3(11.9, -12.5, 1.60), V3(6.4, -8.30, 0.95), 30), (805, V3(10.7, -11.9, 1.40), V3(6.0, -8.30, 0.90), 31),
-    (818, V3(10.5, -11.8, 1.40), V3(5.9, -8.30, 1.05), 31), (SW_IN, V3(10.4, -11.75, 1.45), sky((10.4, -11.75, 1.45), (5.0, -8.3, 1.4)), 31)]
+    (528, V3(18.4, -20.2, 6.0), V3(34.0, -12.0, 0.6), 27), (600, V3(21.5, -14.6, 3.0), V3(28.0, -4.2, 0.5), 27), (650, V3(20.6, -14.0, 2.8), V3(25.5, -4.0, 0.5), 27),
+    (690, V3(18.5, -13.4, 2.6), V3(21.5, -4.5, 0.6), 27), (715, V3(15.2, -12.8, 2.4), V3(11.0, -8.3, 0.9), 28),
+    (760, V3(10.2, -11.4, 1.80), V3(5.8, -8.0, 1.20), 34), (805, V3(9.4, -10.95, 1.75), V3(5.7, -7.9, 1.30), 36),
+    (818, V3(9.3, -10.9, 1.75), V3(5.7, -7.9, 1.40), 36), (SW_IN, V3(9.25, -10.85, 1.80), sky((9.25, -10.85, 1.8), (5.0, -8.3, 1.8)), 36)]
 CX = X0.x
 P2 = [  # CUT
     (SW_IN, V3(CX - 0.40, -3.25, 0.80), sky((CX - 0.40, -3.25, 0.80), (CX, 0.4, 0.8)), 31),
-    (845, V3(CX - 0.35, -3.10, 0.70), V3(CX - 0.02, 0.40, 0.42), 30), (926, V3(CX + 0.40, -2.75, 0.74), V3(CX + 0.02, 0.40, 0.44), 30),
-    (990, V3(CX - 0.70, -2.65, 0.98), V3(CX - 0.25, 0.40, 0.46), 30), (1060, V3(CX - 0.25, -2.30, 0.86), V3(CX - 0.05, 0.40, 0.46), 30),
-    (1074, V3(CX - 0.22, -2.25, 0.86), V3(CX - 0.05, 0.40, 0.60), 30), (SW_OUT, V3(CX - 0.20, -2.20, 0.90), sky((CX - 0.2, -2.2, 0.9), (CX - 4, 1.0, 0.9)), 30)]
+    (845, V3(CX - 0.35, -3.00, 1.00), V3(CX - 0.02, 0.40, 0.42), 30), (926, V3(CX + 0.40, -2.70, 1.02), V3(CX + 0.02, 0.40, 0.44), 30),
+    (990, V3(CX - 0.70, -2.60, 1.15), V3(CX - 0.25, 0.40, 0.46), 30), (1060, V3(CX - 0.25, -2.30, 1.05), V3(CX - 0.05, 0.40, 0.46), 30),
+    (1074, V3(CX - 0.22, -2.25, 1.05), V3(CX - 0.05, 0.40, 0.60), 30), (SW_OUT, V3(CX - 0.20, -2.20, 0.90), sky((CX - 0.2, -2.2, 0.9), (CX - 4, 1.0, 0.9)), 30)]
 P3 = [  # MAIN part 2
     (SW_OUT, V3(14.9, -15.8, 3.50), sky((14.9, -15.8, 3.5), (8.5, -7.5, 3.5)), 26),
     (1100, V3(14.6, -15.6, 3.30), V3(8.6, -7.4, 0.55), 26), (1150, V3(13.8, -16.6, 3.9), V3(6.8, -6.6, 0.45), 26),
     (1232, V3(10.6, -20.2, 7.0), V3(2.4, -3.2, 0.3), 25), (1273, V3(11.4, -20.6, 7.0), V3(3.4, -3.0, 0.3), 25),
-    (1340, V3(17.6, -11.4, 1.85), V3(19.5, -6.9, 1.30), 34), (1430, V3(17.9, -10.8, 1.75), V3(19.5, -6.9, 1.38), 36),
-    (1480, V3(7.60, -11.20, 1.85), V3(5.6, -7.8, 1.32), 35), (1559, V3(7.00, -10.55, 1.80), V3(5.6, -7.8, 1.45), 38),
-    (1650, V3(9.6, -15.6, 4.6), V3(4.0, -5.0, 0.8), 28), (END, V3(12.2, -19.2, 8.2), V3(2.6, -2.6, 0.5), 26)]
+    (1310, V3(14.0, -15.2, 3.6), V3(19.5, -6.0, 0.9), 30), (1345, V3(18.0, -11.4, 1.95), V3(19.9, -6.9, 1.25), 34), (1395, V3(19.6, -11.2, 1.85), V3(20.2, -6.9, 1.30), 35), (1430, V3(20.4, -10.9, 1.80), V3(20.0, -6.9, 1.35), 36), (1456, V3(12.0, -14.2, 3.3), V3(6.5, -8.0, 1.1), 32),
+    (1480, V3(7.70, -11.40, 2.45), V3(5.6, -7.8, 1.30), 35), (1559, V3(7.10, -10.70, 2.30), V3(5.6, -7.8, 1.45), 38),
+    (1650, V3(9.8, -15.6, 4.8), V3(4.0, -5.0, 0.8), 28), (1710, V3(12.0, -18.6, 7.4), V3(2.8, -2.8, 0.5), 26), (END, V3(14.8, -21.0, 9.8), V3(1.8, -1.2, 0.3), 25)]
 CAMK = {}
 for seg in (P1, P2, P3):
     fr0, fr1 = seg[0][0], seg[-1][0]

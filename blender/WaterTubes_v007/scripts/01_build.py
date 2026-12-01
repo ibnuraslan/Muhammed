@@ -125,11 +125,13 @@ for m in mud_mats:
 
 # the fence between his lot and the east neighbour (it falls in the flood)
 for i, n_ in enumerate(("Fence_0", "Fence_1", "Fence_2")):
+    if i == 0: continue
     f = O[n_]; f.location = (13.2, -9.4 + i * 3.1, 0.0); f.rotation_euler = (0, 0, 0)
-for i in range(4):
-    pf_ = O["Fence_0"].copy(); pf_.name = "PicketFence_%d" % i; C_PROPS.objects.link(pf_)
-    pf_.location = (16.2 + i * 3.15, -9.7, 0.0); pf_.rotation_euler = (0, 0, math.radians(90))
-O["WetSofa"].location = (19.6, -8.6, 0.0); O["WetSofa"].rotation_euler = (0, 0, math.radians(-16))
+O["WetSofa"].location = (22.3, -7.9, 0.0); O["WetSofa"].rotation_euler = (0, 0, math.radians(-34))
+bpy.data.objects.remove(O["Fence_0"], do_unlink=True)                   # keep the lens clear on the street side
+O["Shrub_22"].location = (12.2, -5.6, 0.0)
+O["Lamp_4_-11.3"].location.x = 36.0                                       # out of the B4 line of sight                              # was on the tube line
+O["Tree_1"].location = (12.8, 2.2, 0.0)                                 # was in the camera path by the neighbour
 O["FloatCar"].location = (31.0, -17.6, -0.11); O["FloatCar"].rotation_euler = (0, 0, math.radians(90))
 
 # ================================================================== 3. ground heights (for the tube and the people)
@@ -367,6 +369,8 @@ P_ = G.node("GeometryNodeInputPosition").outputs[0]; x_, y_, _ = G.sep(P_)
 F_, ph_, L_ = G.sep(G.obj_loc(FLOOD_CTL)); crestH, pileA, foamA = G.sep(G.obj_loc(FLOOD_CTL2))
 street = G.m('MAXIMUM', G.m('SUBTRACT', 1.0, G.m('DIVIDE', G.m('ABSOLUTE', G.m('ADD', y_, 16.0)), 5.0)), 0.0)
 wob = G.m('ADD', G.m('MULTIPLY', G.m('SINE', G.m('MULTIPLY_ADD', y_, 0.21, 0.7)), 1.2), G.m('MULTIPLY', G.m('SINE', G.m('MULTIPLY', y_, 0.53)), 0.8))
+nzF = G.node("ShaderNodeTexNoise", {"Vector": G.comb(0.0, G.m('MULTIPLY', y_, 0.35), 0.0), "Scale": 1.0, "Detail": 4.0})
+wob = G.m('ADD', wob, G.m('MULTIPLY', G.m('SUBTRACT', nzF.outputs["Fac"], 0.5), 3.5))
 Feff = G.m('ADD', G.m('SUBTRACT', F_, G.m('MULTIPLY', street, 3.0)), wob)
 d_ = G.m('SUBTRACT', x_, Feff)
 aa = G.maprange(d_, 0.0, 3.0)
@@ -375,20 +379,20 @@ n1v = G.comb(G.m('MULTIPLY', G.m('ADD', x_, ph_), 0.22), G.m('MULTIPLY', y_, 0.2
 nz1 = G.node("ShaderNodeTexNoise", {"Vector": n1v, "W": G.m('MULTIPLY', ph_, 0.04), "Scale": 1.0, "Detail": 3.0}, noise_dimensions='4D')
 n2v = G.comb(G.m('MULTIPLY', G.m('ADD', x_, G.m('MULTIPLY', ph_, 1.4)), 1.1), G.m('MULTIPLY', y_, 1.1), 0.0)
 nz2 = G.node("ShaderNodeTexNoise", {"Vector": n2v, "W": G.m('MULTIPLY', ph_, 0.1), "Scale": 1.0, "Detail": 2.0}, noise_dimensions='4D')
-wav = G.m('ADD', G.m('MULTIPLY', G.m('SUBTRACT', nz1.outputs["Fac"], 0.5), 0.20), G.m('MULTIPLY', G.m('SUBTRACT', nz2.outputs["Fac"], 0.5), 0.06))
+wav = G.m('ADD', G.m('MULTIPLY', G.m('SUBTRACT', nz1.outputs["Fac"], 0.5), 0.30), G.m('MULTIPLY', G.m('SUBTRACT', nz2.outputs["Fac"], 0.5), 0.12))
 # distance to the outside of the tube ring (rounded rectangle SDF)
 qx = G.m('SUBTRACT', G.m('ABSOLUTE', G.m('SUBTRACT', x_, RC.x)), RH.x - RR)
 qy = G.m('SUBTRACT', G.m('ABSOLUTE', G.m('SUBTRACT', y_, RC.y)), RH.y - RR)
 lnq = G.m('SQRT', G.m('ADD', G.m('POWER', G.m('MAXIMUM', qx, 0.0), 2.0), G.m('POWER', G.m('MAXIMUM', qy, 0.0), 2.0)))
 sdf = G.m('MAXIMUM', G.m('SUBTRACT', G.m('ADD', lnq, G.m('MINIMUM', G.m('MAXIMUM', qx, qy), 0.0)), RR + TUBE_HW), 0.0)
-near = G.m('EXPONENT', G.m('MULTIPLY', sdf, -1.6))
+near = G.m('EXPONENT', G.m('MULTIPLY', sdf, -2.6))
 pile = G.m('MULTIPLY', G.m('MULTIPLY', pileA, near), aa)
 zw = G.m('ADD', G.m('ADD', G.m('ADD', L_, crest), wav), pile)
 z_ = G.m('ADD', G.m('MULTIPLY', zw, aa), G.m('MULTIPLY', G.m('SUBTRACT', 1.0, aa), -0.7))
 spn = G.node("GeometryNodeSetPosition"); G.l.new(gi.outputs[0], spn.inputs["Geometry"])
 G.l.new(G.comb(x_, y_, z_), spn.inputs["Position"])
 edge = G.m('MULTIPLY', G.maprange(d_, 0.2, 0.9), G.maprange(d_, 2.4, 1.0))
-foam = G.m('MINIMUM', G.m('ADD', G.m('ADD', G.m('DIVIDE', crest, 0.55), G.m('MULTIPLY', edge, 0.45)),
+foam = G.m('MINIMUM', G.m('ADD', G.m('ADD', G.m('DIVIDE', crest, 0.8), G.m('MULTIPLY', edge, 0.25)),
                             G.m('MULTIPLY', G.m('MULTIPLY', near, foamA), aa)), 1.0)
 g2 = G.store(spn.outputs["Geometry"], "foam", foam)
 g3 = G.store(g2, "flowx", G.m('ADD', x_, ph_))
@@ -400,7 +404,7 @@ def flood_material():
     p = n["Principled BSDF"]
     p.inputs["Base Color"].default_value = (0.12, 0.055, 0.014, 1)
     p.inputs["Roughness"].default_value = 0.03; p.inputs["IOR"].default_value = 1.33
-    p.inputs["Specular IOR Level"].default_value = 0.40
+    p.inputs["Specular IOR Level"].default_value = 0.55
     fo = n.new("ShaderNodeAttribute"); fo.attribute_name = "foam"
     fx = n.new("ShaderNodeAttribute"); fx.attribute_name = "flowx"
     geo = n.new("ShaderNodeNewGeometry"); sp = n.new("ShaderNodeSeparateXYZ"); l.new(geo.outputs["Position"], sp.inputs[0])
@@ -423,14 +427,14 @@ def flood_material():
     add.inputs[2].default_value = 0.0
     l.new(add.outputs[0], pw.inputs[0])
     # brown water colour varies (silt streaks)
-    cr = n.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.075, 0.032, 0.008, 1); cr.color_ramp.elements[1].color = (0.20, 0.095, 0.025, 1)
+    cr = n.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.045, 0.020, 0.005, 1); cr.color_ramp.elements[1].color = (0.15, 0.068, 0.018, 1)
     l.new(nz.outputs["Fac"], cr.inputs["Fac"])
     col_ = n.new("ShaderNodeMix"); col_.data_type = 'RGBA'; l.new(pw.outputs[0], col_.inputs['Factor'])
     l.new(cr.outputs["Color"], col_.inputs['A']); col_.inputs['B'].default_value = (0.70, 0.60, 0.46, 1)
     l.new(col_.outputs['Result'], p.inputs["Base Color"])
     rg = n.new("ShaderNodeMapRange"); l.new(pw.outputs[0], rg.inputs["Value"]); rg.inputs["To Min"].default_value = 0.03; rg.inputs["To Max"].default_value = 0.6
     l.new(rg.outputs[0], p.inputs["Roughness"])
-    bp = n.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5; bp.inputs["Distance"].default_value = 0.03
+    bp = n.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8; bp.inputs["Distance"].default_value = 0.05
     nzb = n.new("ShaderNodeTexNoise"); nzb.inputs["Scale"].default_value = 3.0; nzb.inputs["Detail"].default_value = 6
     st = n.new("ShaderNodeMapping"); st.inputs["Scale"].default_value = (0.35, 1.6, 1.0); l.new(cmb.outputs[0], st.inputs[0])
     l.new(st.outputs[0], nzb.inputs["Vector"])
@@ -546,7 +550,13 @@ cr = n.new("ShaderNodeValToRGB"); cr.color_ramp.interpolation = 'EASE'
 el = cr.color_ramp.elements; el[0].position = 0.0; el[0].color = (0.30, 0.13, 0.04, 1); el[1].position = 1.0; el[1].color = (0.13, 0.055, 0.02, 1)
 e2 = el.new(0.55); e2.color = (0.55, 0.27, 0.08, 1); e3 = el.new(0.80); e3.color = (0.20, 0.085, 0.03, 1)
 mr = n.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -1.4; mr.inputs["From Max"].default_value = 0.0
-l.new(mz.outputs[0], mr.inputs["Value"]); l.new(mr.outputs[0], cr.inputs["Fac"]); l.new(cr.outputs["Color"], p.inputs["Base Color"])
+l.new(mz.outputs[0], mr.inputs["Value"]); l.new(mr.outputs[0], cr.inputs["Fac"])
+vo_ = n.new("ShaderNodeTexVoronoi"); vo_.inputs["Scale"].default_value = 14.0; l.new(tc.outputs["Object"], vo_.inputs["Vector"])
+pb_ = n.new("ShaderNodeMapRange"); pb_.inputs["From Min"].default_value = 0.16; pb_.inputs["From Max"].default_value = 0.10
+l.new(vo_.outputs["Distance"], pb_.inputs["Value"])
+pm = n.new("ShaderNodeMix"); pm.data_type = 'RGBA'; l.new(pb_.outputs[0], pm.inputs['Factor'])
+l.new(cr.outputs["Color"], pm.inputs['A']); pm.inputs['B'].default_value = (0.45, 0.38, 0.30, 1)
+l.new(pm.outputs['Result'], p.inputs["Base Color"])
 bp = n.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.4; l.new(nz.outputs["Fac"], bp.inputs["Height"]); l.new(bp.outputs["Normal"], p.inputs["Normal"])
 soil = box("CUT_Soil", (18.0, 60.0, 1.4), (X0.x, X0.y + 30.0, -0.7), M_SOIL, bevel=0.0)
 to_col(soil, C_CUT)
