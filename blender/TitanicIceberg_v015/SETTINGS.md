@@ -2,14 +2,14 @@
 
 | Item | Value |
 |---|---|
-| File | `TitanicIceberg_v015_60fps.blend`, 83 MB, compressed. Everything is packed, including the VO. There are no linked libraries, no drivers, no Python and no text blocks. Textures are at most 1024 px (2048 px for character diffuse, hair and the photo print). It is stored as a regular git file (no LFS). |
+| File | `TitanicIceberg_v015_60fps.blend`, 93 MB, compressed. Everything is packed, including the VO. There are no linked libraries, no drivers, no Python and no text blocks. Textures are at most 1024 px (2048 px for character diffuse, hair and the photo print). It is stored as a regular git file (no LFS). |
 | Blender | 5.2.2 |
 | Engine | Cycles. The device is saved as CPU; GPU also works. |
 | Resolution | 1080 × 1920 at 100 % |
 | Frame rate | 60 fps (fps_base 1.0) |
 | Frame range | **1–1464**, step 1 (24.4 s). Built to the client's VO (the v014 recording) from the start, so there is no retime. |
 | Camera | One camera, `CAM_Film`, keyed on every frame, in one continuous move with no camera markers. It has two hidden swaps inside the move: at f818, the night scrape becomes the darkroom print under a short spark-glow flash; at f1292, the push into the photo enlargement becomes the same view live. DOF is off. |
-| Samples | 20 max, 10 min, adaptive, noise threshold 0.06 |
+| Samples | 16 max, 8 min, adaptive, noise threshold 0.06 |
 | Denoising | On (OpenImageDenoise, albedo + normal) |
 | Light paths | Max 4, diffuse 2, glossy 2, transmission 4, transparent 8, volume 0. Caustics off. Persistent data on. Simplify: subdivision 2, texture limit 2048. |
 | Motion blur | Off (animated look) |
@@ -23,9 +23,9 @@
 ## Measured render time (exact file, `blender --factory-startup -b`, 4-core CPU, no GPU, 1080 × 1920)
 | Frame | What | Seconds |
 |---|---|---|
-| 40 | the photographer at the rail with the logo board | 83.9 |
-| 780 | the night scrape: the liner, the berg, sparks and ice | 113.6 |
-| 975 | the office with the two experts | 73.7 |
+| 40 | the photographer at the rail with the logo board | 77.5 |
+| 780 | the night scrape: the liner, the berg, sparks and ice | 114.0 |
+| 975 | the office with the two experts | 63.5 |
 
 ## Test frames before the full job
 - **40**: the deck and the logo board

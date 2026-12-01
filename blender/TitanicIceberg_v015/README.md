@@ -1,6 +1,6 @@
 # TitanicIceberg_v015: the from-scratch rebuild (batch 1, film 35)
 
-**Status: ON HOLD.** I'm pushing it after the 3 client-approved fix rounds, as the director instructed, with the render check passed. My own watch and all four mandatory checks pass. The latest fresh reviewer (check 4) still marked it FAIL on look; the items are listed below. Watch `review/preview.mp4` (made from this exact file) before it goes to the client.
+**Status: round 4 (client-approved look round) done, for the director's review.** My own full watch of the moving preview and all four mandatory checks pass, and the render check passes at 120 s or less. Watch `review/preview.mp4` (made from this exact file) before it goes to the client.
 
 One photographer, one iceberg, one four-funnel liner, two experts, one continuous camera. Built to the client's VO (the v014 recording) from the start: frames **1–1464** at 60 fps.
 - Render sheet: `SETTINGS.md`.
@@ -49,18 +49,24 @@ One photographer, one iceberg, one four-funnel liner, two experts, one continuou
   - the liner hull is a plain black;
   - the floating deck chair sits high;
   - the photo's grade pops slightly at the f1292 swap.
-- Check 5 (contact re-staging from the mandatory checks) and the final preview: rendered from this exact file.
+- Check 5 (contact re-staging from the mandatory checks).
+- Round 4 (client-approved, the check-4 look items), rendered and watched from this exact file:
+  - **Iceberg:** subdivided and given two layers of noise displacement, with smooth shading: natural ice, not facets. The cliff on the lane side gets its own inward-only ice displacement, so the 10 cm hull clearance is unchanged.
+  - **Paint smear:** a ragged scrape. Long streaks along the hull's direction run around a wavering core line, the core is worn through in patches, and the density falls off at the edges.
+  - **Liner hull:** charcoal plating with plate seams and rivet rows, a red waterline band and a white superstructure.
+  - **Deck chair:** floats low, mostly under water.
+  - **f1292 swap:** the photo is now kept scene-linear (half-float EXR) and shown as emission, so it goes through the view transform once, the same as the live shot. It leaves out the floating debris, which the live shot doesn't show. The swap no longer pops.
 
 ## Render check: PASS
-On the exact file `TitanicIceberg_v015_60fps.blend` (83 MB), opened with `blender --factory-startup -b`:
+On the exact file `TitanicIceberg_v015_60fps.blend` (93 MB), opened with `blender --factory-startup -b`:
 - No linked libraries, no unpacked images, and the VO sound is packed.
 - No drivers, no Python and no text blocks.
 - No errors or warnings in the console. The MPFB fedora's empty image node was removed, and the one remaining notice is Blender's own deprecation note about the check script.
 - Camera `CAM_Film`; 1080 × 1920 at 100 %; 60 fps; frames 1–1464; PNG to `//render/TitanicIceberg_v015_####.png`; VO strip at frame 1.
-- Test frames at full resolution: 20 max adaptive samples, OIDN, on a 4-core CPU with no GPU. None is black, empty or pink.
+- Test frames at full resolution: 16 max adaptive samples, OIDN, on a 4-core CPU with no GPU. None is black, empty or pink.
 
 | Frame | Render time |
 |---|---|
-| f40 | 83.9 s |
-| f780 | 113.6 s |
-| f975 | 73.7 s |
+| f40 | 77.5 s |
+| f780 | 114.0 s |
+| f975 | 63.5 s |
