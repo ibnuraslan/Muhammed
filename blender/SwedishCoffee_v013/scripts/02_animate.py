@@ -326,13 +326,18 @@ bpy.context.scene.frame_set(S3)
 Mroot = B_.rig.pose.bones["root"].matrix @ B_.CT.rest("root").inverted()
 for s in "LR":
     for f in (S3, END):
-        B_.CT.key_world("IK_foot." + s, f, Mroot @ B_.CT.rest("IK_foot." + s))
+        B_.CT.key_world("IK_foot." + s, f, Mroot @ (Matrix.Translation(Vector((0, 0, 0.14))) @ B_.CT.rest("IK_foot." + s)))     # knees a little up: feet clear of the footboard
         B_.pole(s, f, Mroot @ (B_.CT.BN["lowerleg01." + s].head_local + Vector((0, -0.6, 0))), "knee")
-        wr = B_.CT.BN["wrist." + s].head_local; tgt_ = Vector(((0.27 if s == "L" else -0.27), wr.y + 0.04, B_.hip_h - 0.02))
+        wr = B_.CT.BN["wrist." + s].head_local; tgt_ = Vector(((0.27 if s == "L" else -0.27), wr.y + 0.16, B_.hip_h - 0.02))     # hands flat at mattress level, well under the blanket
         B_.CT.key_world("IK_hand." + s, f, Mroot @ (Matrix.Translation(tgt_ - wr) @ B_.CT.rest("IK_hand." + s)))
 breath_spine(B_, S3, END, base=0, amp=0.6, per=240)
 B_.head(S3, 0, -6); B_.head(END, 0, -6)
-eyes_closed(B_.rig, S3 - 20, END + 20, ramp=1)
+for s in "LR":                      # eyelids closed along the LYING head (lid-down = toward his feet)
+    b_ = "orbicularis03." + s; pb_ = B_.rig.pose.bones[b_]; q_ = nudge_q(B_.rig, b_, -hd_dir, 26)
+    for f in (S3 - 20, END + 20):
+        pb_.rotation_quaternion = q_; pb_.keyframe_insert("rotation_quaternion", frame=f)
+for s in "LR":
+    apply_pose(B_.rig, s, "power_fist", S3); apply_pose(B_.rig, s, "power_fist", END)
 key_face(B_.rig, S3, smile=0.15, brow=-0.1); key_face(B_.rig, END, smile=0.15, brow=-0.1)
 A_ = P["OldA"]
 CHB = O["BE_Chair"]
@@ -741,7 +746,7 @@ log("old A drink done")
 # ---- the blanket over old B: a draped sheet from his chest to past his feet, laid over body and mattress (ray-cast), solid
 bpy.context.scene.frame_set(S3)
 import bmesh
-def drape(name, x0, x1, y0, y1, nx=60, ny=40, over=(), hang=0.35, floor_z=0.45, edge=None):
+def drape(name, x0, x1, y0, y1, nx=110, ny=70, over=(), hang=0.35, floor_z=0.45, edge=None):
     bm = bmesh.new(); grid = {}
     sources = [bvh_eval(o) for o in over]
     for i in range(nx + 1):
