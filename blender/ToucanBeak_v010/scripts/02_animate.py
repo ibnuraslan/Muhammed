@@ -449,29 +449,49 @@ PROS.rotation_mode = 'QUATERNION'
 fs(1300); PROS.matrix_world = pros_M(0.16); upd()
 tip_w = FIT_W @ (Vector(UP_TIP) - FIT)
 gpt = (Matrix.Translation(AXW * 0.16) @ FIT_W).translation.lerp(Matrix.Translation(AXW * 0.16) @ tip_w, 0.80)
-# the palm lies flat on the vet's side of the distal half, fingers along the beak toward the tip, thumb over the top:
-# full contact, and nothing reaches down toward the (slightly open) lower beak
+# the vet holds the new beak by its tip with forceps (a second pair of the clinic's tweezers): his hand stays ~10 cm out
+# in front of the beak, clear of the bird, the join and the lower beak (re-staged: two hand holds failed)
+tw_v = [v.co for v in TWZ.data.vertices]; _xlo = min(p.x for p in tw_v); _xhi = max(p.x for p in tw_v)
+def _wid(x0):
+    pts = [abs(p.y) for p in tw_v if abs(p.x - x0) < 0.006]; return max(pts) if pts else 0
+FTIP_X = _xlo if _wid(_xlo + 0.003) < _wid(_xhi - 0.003) else _xhi
+FORC = TWZ.copy(); FORC.name = "Forceps"; FORC.animation_data_clear()
+for c_ in list(FORC.constraints): FORC.constraints.remove(c_)
+TWZ.users_collection[0].objects.link(FORC); FORC.rotation_mode = 'QUATERNION'
 pw = [PROS.matrix_world @ v.co for v in PROS.data.vertices]
-st = [p for p in pw if abs((p - gpt).dot(AXW)) < 0.005]
-side = max(st, key=lambda p: p.y)                      # the +Y (vet's) side at that station
-zmid = (max(p.z for p in st) + min(p.z for p in st)) / 2
-palm_pt = Vector((gpt.x, side.y, zmid))
-fd = Vector((AXW.x, 0.0, AXW.z)).normalized()
-place_hand(VET, "L", 1300, palm_pt, Vector((0, 1, 0)), fd, skin=0.011)    # (this rig: +Y puts the palm on the far side)
-apply_pose(VET, "L", "relaxed", 1300)
-rep = {"palm": tuple(round(x, 3) for x in palm_pt)}
+st = [p for p in pw if abs((p - gpt).dot(AXW)) < 0.004]
+G = max(st, key=lambda p: p.z) if st else gpt                     # top of the distal half: the forceps' points
+d_ = (AXW + Vector((0, 0.35, 0.55))).normalized()                  # the forceps run forward, up and toward the vet
+xs = d_ if FTIP_X < 0 else -d_                                     # local +X from the points to the hinge
+zt = Vector((0, 1, 0)); zs = (zt - xs * zt.dot(xs)).normalized(); ys = zs.cross(xs)
+FR = Matrix((xs, ys, zs)).transposed().to_4x4()
+FM = FR.copy(); FM.translation = G - FR.to_3x3() @ Vector((FTIP_X, 0, 0))
+FORC.matrix_world = FM; upd()
+FORC_TRAY = Matrix.Translation(Vector((CX + 0.36, 0.15, TT + 0.012 + 0.006))) @ Euler((0, 0, math.radians(70))).to_matrix().to_4x4()
+key_basis(FORC, 1, FORC_TRAY)
+# his hand over the handle half (palm down, fingers toward the points)
+hp_ = FM @ Vector((-FTIP_X * 0.45, 0, 0))
+fs(1300); FORC.matrix_world = FM; upd()
+place_hand(VET, "L", 1300, hp_, Vector((0, 0, -1)), -xs if FTIP_X > 0 else (FR.to_3x3() @ Vector((-1, 0, 0))), skin=0.009)
+apply_pose(VET, "L", "pinch", 1300)
+rep = {"forceps points": tuple(round(x, 3) for x in G)}
 log("prosthetic grip", rep)
 REL_P = PROS.matrix_world.inverted() @ ik_world("L")
 key_basis(PROS, 1, PROS.matrix_world.copy())
 vis(PROS, 1, False); vis(PROS, 1250, True)
-owner_switch(PROS, 1300, VET, "wrist.L", log=log)
+# chain: the prosthetic sits in the forceps' points; the forceps are in his left hand (from 1100, off screen)
+REL_F = FM.inverted() @ ik_world("L")
+key_basis(FORC, 1099, FORC_TRAY)
+owner_switch(FORC, 1100, VET, "wrist.L", log=log)
+fs(1100); set_ik("L", 1100, FORC_TRAY @ REL_F)
+fs(1300); set_ik("L", 1300, FM @ REL_F)
+owner_switch(PROS, 1300, FORC, None, log=log)
 drive(PROS, "L", [(f, pros_M(ppath(f))) for f in range(1300, FIT1 + 1, 3)] + [(FIT1, pros_M(0.0))], REL_P)
 owner_switch(PROS, FIT1 + 1, RIG, "head", log=log)
 for f in (FIT1 + 1, 1558):
     fs(f); set_ik("L", f, pros_M(0.0) @ REL_P)
 fs(1558); Mrel = ik_world("L")
-set_ik("L", 1568, Matrix.Translation(Vector((0.03, 0.06, 0.03))) @ Mrel)
-apply_pose(VET, "L", "relaxed", 1568, amount=0.8)
+set_ik("L", 1568, Matrix.Translation(Vector((0.04, 0.05, 0.04))) @ Mrel)
 set_ik("L", 1584, Matrix.Translation(Vector((0.10, 0.18, -0.10))) @ Mrel)
 set_ik("L", END, Matrix.Translation(Vector((0.10, 0.18, -0.10))) @ Mrel)
 key_pole("L", 1300, Vector((CX + 0.60, 0.80, 0.85)))
