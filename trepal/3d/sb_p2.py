@@ -222,11 +222,21 @@ def s16(out):
 
 @shot("P2-17")
 def s17(out):
+    """Clinical lab: a technician loads a sample tube into the spectrometer; a rack of tubes beside it."""
     L = T.lab()
-    t = tk.Fig("tech", "woman", "w_blouse").place((-1.5, 1.35, 0), 180).stand(lean=12, weight="L", look=(28, 0))
-    t.reach("R", (-1.2, 1.95, 1.05)); t.reach("L", (-1.8, 1.95, 1.0))
-    rk.camera((1.3, -1.6, 1.7), (-1.4, 2.1, 1.0), lens=34)
-    return finish(out, center=(-1, 1.5, 0), extent=6, fig_target=(-1.5, 1.4, 1.2), luma=15)
+    gl = rk.mat("tube_glass", (0.85, 0.88, 0.86), 0.05); liq = rk.mat("sample_liq", (0.75, 0.62, 0.2), 0.1)
+    T.box("rack", (-0.75, 2.05, 1.0), (0.32, 0.1, 0.06), rk.mat("rack_white", (0.8, 0.8, 0.78), 0.5))
+    for i in range(8):
+        x = -0.88 + i * 0.037
+        T.lathe(f"tube{i}", [(0, 0), (0.007, 0.004), (0.007, 0.1), (0, 0.1)], gl, (x, 2.05, 0.96))
+        T.lathe(f"liq{i}", [(0, 0.004), (0.006, 0.006), (0.006, 0.05), (0, 0.05)], liq, (x, 2.05, 0.96))
+    t = tk.Fig("tech", "woman", "w_blouse_navy").place((-1.25, 1.62, 0), 180).stand(lean=10, weight="L", look=(22, -10))
+    t.reach("R", (-1.05, 1.98, 1.18), elbow=(0.6, -0.2, -1))
+    t.reach("L", (-1.42, 1.96, 1.05), elbow=(0.6, -0.2, -1))
+    T.lathe("held_tube", [(0, 0), (0.007, 0.004), (0.007, 0.1), (0, 0.1)], gl, (-1.05, 1.98, 1.13))
+    rk.spot("bench_key", (0.4, 0.6, 2.4), (-0.9, 2.1, 1.0), 500, (0.95, 0.95, 1.0), 40, 0.6, 0.1)
+    rk.camera((0.55, 0.55, 1.62), (-1.0, 2.1, 1.08), lens=32)
+    return finish(out, center=(-0.5, 2, 0), extent=5, fig_target=(-1.25, 1.62, 1.2), luma=17)
 
 
 @shot("P2-18")
