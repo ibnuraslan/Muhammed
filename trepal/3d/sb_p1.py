@@ -144,8 +144,8 @@ def s05(out):
     """Macro, low 3/4 (no hands): a clue envelope and a suspect card on the tablecloth by a candle."""
     B = T.banquet(tables=((0, 0),))
     cards = [T.img_mat(f"clue{i}.png", 0.7, f"clue{i}") for i in range(3)]
-    T.box("card1", (0.15, -0.35, 0.77), (0.1, 0.15, 0.002), cards[0], rot=(0, 0, math.radians(18)))
-    T.box("card2", (0.27, -0.28, 0.771), (0.1, 0.15, 0.002), cards[1], rot=(0, 0, math.radians(-8)))
+    T.paper("card1", (0.15, -0.35, 0.77), (0.1, 0.15), cards[0], rz=math.radians(18))
+    T.paper("card2", (0.27, -0.28, 0.771), (0.1, 0.15), cards[1], rz=math.radians(-8))
     env = T.box("envelope", (0.0, -0.42, 0.772), (0.2, 0.11, 0.004), rk.mat("env_paper", (0.75, 0.72, 0.64), 0.8), rot=(0, 0, math.radians(-12)))
     T.box("env_flap", (0.0, -0.39, 0.775), (0.19, 0.05, 0.002), rk.mat("env_paper2", (0.7, 0.67, 0.6), 0.8), rot=(0, 0, math.radians(-12)))
     clear_near((0.12, -0.36), 0.35)
@@ -172,7 +172,7 @@ def s07(out):
     B = T.banquet(tables=((0, 0),))
     cards = [T.img_mat(f"clue{i}.png", 0.7, f"clue{i}") for i in range(4)]
     for i in range(4):
-        T.box(f"card{i}", (-0.35 + i * 0.13, -0.3 + (i % 2) * 0.04, 0.77 + i * 0.001), (0.1, 0.15, 0.002), cards[i], rot=(0, 0, math.radians(-15 + i * 9)))
+        T.paper(f"card{i}", (-0.35 + i * 0.13, -0.3 + (i % 2) * 0.04, 0.771 + i * 0.001), (0.1, 0.15), cards[i], rz=math.radians(-15 + i * 9))
     try:
         d, _ = tk.ph("ornate_medieval_dagger", (0.2, -0.45, 0.77), rz=30, width=0.3)
     except Exception as e:
@@ -197,7 +197,9 @@ def s08(out):
     g = tk.Fig("guest", "woman", "w_blouse_rose").place((-5.95, 3.3, 0), 200).stand(weight="R", look=(10, 0))
     hp = Vector((-6.25, 3.95, 1.1))
     t.reach("R", hp + Vector((-0.05, 0.06, 0)), elbow=(0.6, 0.5, -1)); g.reach("L", hp + Vector((0.07, -0.05, 0)), elbow=(0.6, 0.5, -1))
-    T.box("handed_booklet", tuple(hp), (0.21, 0.28, 0.012), T.img_mat("booklet_page.png", 0.7, "bk2"), rot=(math.radians(70), 0, math.radians(30)))
+    hb = T.paper("handed_booklet", tuple(hp), (0.21, 0.28), T.img_mat("booklet_page.png", 0.7, "bk2"), thick=0.01)
+    for o in (hb, bpy.data.objects["handed_booklet_back"]):
+        o.rotation_euler = (math.radians(70), 0, math.radians(30))
     banquet_people(B, n_seated=6, seed=12)
     rk.camera((-3.4, 1.0, 1.65), (-6.3, 4.0, 1.15), lens=42, fstop=3.5)
     return finish(out, center=(-6, 4, 0), extent=7, fig_target=(-6.3, 3.9, 1.2), luma=15, key_from=(3, -3, 3))

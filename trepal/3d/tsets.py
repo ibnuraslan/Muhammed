@@ -410,6 +410,14 @@ def plane_uv(name, c, size, m, rot=(0, 0, 0)):
     return o
 
 
+def paper(name, c, size, m, rz=0.0, thick=0.002, edge=(0.8, 0.78, 0.72)):
+    """Printed sheet/card: a full-UV top plane carrying the image over a thin plain backing (cube UVs would only show
+    a patch of the image)."""
+    back = box(name + "_back", (c[0], c[1], c[2] - thick / 2), (size[0], size[1], thick), mat("paper_edge", edge, 0.8), rot=(0, 0, rz))
+    top = plane_uv(name, (c[0], c[1], c[2] + 0.0003), size, m, rot=(0, 0, rz))
+    return top
+
+
 def lathe(name, prof, m, loc=(0, 0, 0), seg=40, smooth=True):
     """Surface of revolution from a (r, z) profile list (bottom to top)."""
     verts = []; faces = []
@@ -644,7 +652,7 @@ def banquet(tables=((0, 0), (2.9, 1.5), (-2.9, 1.3), (1.5, -2.4), (-1.8, -2.6), 
     bk = img_mat("booklet_page.png", 0.7, "booklet")
     for i in range(5):
         for j in range(3):
-            out.append(box("booklet", (-7.3 + i * 0.4, 3.85 + (j % 2) * 0.03, 0.775 + j * 0.012), (0.21, 0.28, 0.01), bk, rot=(0, 0, math.radians(rng.uniform(-6, 6)))))
+            out.append(paper("booklet", (-7.3 + i * 0.4, 3.85 + (j % 2) * 0.03, 0.78 + j * 0.006), (0.21, 0.28), bk, rz=math.radians(rng.uniform(-6, 6)), thick=0.006))
     out.append(rk.area("bq_fill", (0, 0, 3.8), (0, 0, 0), 9.0, 500, (1.0, 0.7, 0.4)))
     return dict(seats=seats, tables=tables, side=(-6.5, 4.0, 0.77), stage=(0, 5.2, 0.5))
 
@@ -922,7 +930,7 @@ def instrument(name, loc, rz=0.0):
          box(name + "_hood", (0.25, 0, 0.5), (0.3, 0.3, 0.28), mat("inst_steel", (0.6, 0.6, 0.6), 0.3, 0.8)),
          box(name + "_panel", (-0.25, -0.252, 0.2), (0.5, 0.01, 0.2), dark),
          box(name + "_rec", (-0.75, 0.0, 0.12), (0.4, 0.42, 0.24), beige, bevel=0.01),
-         box(name + "_paper", (-0.75, -0.06, 0.245), (0.32, 0.25, 0.004), img_mat("notepad.png", 0.7, "chartpaper"))]
+         plane_uv(name + "_paper", (-0.75, -0.06, 0.247), (0.32, 0.25), img_mat("notepad.png", 0.7, "chartpaper"))]
     for i in range(6):
         p.append(cyl(name + "_knob", (-0.4 + i * 0.07, -0.26, 0.15), (-0.4 + i * 0.07, -0.28, 0.15), 0.014, dark, verts=12))
     g = empty(name, loc, math.radians(rz)); parent_all(p, g)
@@ -1015,7 +1023,7 @@ def home_office():
     out.append(box("kbd", (-0.15, 1.2, 0.775), (0.46, 0.17, 0.03), beige, rot=(math.radians(4), 0, 0)))
     out.append(box("printer", (0.5, 1.5, 0.84), (0.42, 0.32, 0.16), beige, bevel=0.01))
     out.append(box("fanfold", (0.5, 1.34, 0.93), (0.36, 0.12, 0.003), img_mat("booklet_page.png", 0.7, "fanfold"), rot=(math.radians(-60), 0, 0)))
-    out.append(box("fanstack", (0.5, 1.12, 0.36), (0.38, 0.27, 0.06), img_mat("booklet_page.png", 0.7, "fanfold2")))
+    out.append(box("fanstack", (0.5, 1.12, 0.36), (0.38, 0.27, 0.06), mat("paper_stack", (0.8, 0.78, 0.72), 0.8)))
     try_ph("wooden_bookshelf_worn", (1.9, 1.75, 0), height=1.9)
     try_ph("decorative_book_set_01", (1.9, 1.7, 1.2), width=0.6)
     try_ph("desk_lamp_arm_01", (-0.65, 1.55, 0.76), height=0.45)
@@ -1037,7 +1045,7 @@ def dining_room(game=False, meal=False):
     if game:
         cards = [img_mat(f"clue{i}.png", 0.7, f"gclue{i}") for i in range(4)]
         for i in range(10):
-            box(f"gcard{i}", (-0.6 + (i % 5) * 0.28, 0.25 + (i // 5) * 0.3, 0.77 + i * 0.0005), (0.1, 0.15, 0.002), cards[i % 4], rot=(0, 0, math.radians(-20 + i * 7)))
+            paper(f"gcard{i}", (-0.6 + (i % 5) * 0.28, 0.25 + (i // 5) * 0.3, 0.771 + i * 0.0005), (0.1, 0.15), cards[i % 4], rz=math.radians(-20 + i * 7))
         plane_uv("floorplan", (0.35, 0.55, 0.768), (0.5, 0.36), img_mat("register.png", 0.7, "floorplan"))
         for i in range(3):
             box(f"folder{i}", (-0.55 + i * 0.25, 0.75, 0.775 + i * 0.01), (0.22, 0.3, 0.012), mat("folder", (0.6, 0.55, 0.42), 0.7), rot=(0, 0, math.radians(i * 8)))

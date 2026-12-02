@@ -196,8 +196,8 @@ def p6_15(out):
 def p6_17(out):
     T.exp_slab()
     pg = T.img_mat("booklet_page.png", 0.7, "bk")
-    T.box("booklet", (-0.9, 0.2, 0.01), (0.42, 0.56, 0.02), pg)
-    T.box("letter", (0.9, 0.2, 0.01), (0.42, 0.56, 0.02), T.img_mat("letter.png", 0.75, "lt"))
+    T.paper("booklet", (-0.9, 0.2, 0.01), (0.42, 0.56), pg, rz=0)
+    T.paper("letter", (0.9, 0.2, 0.01), (0.42, 0.56), T.img_mat("letter.png", 0.75, "lt"), rz=0)
     for i, lab in enumerate(("THREAT", "NEIGHBOUR", "POISON")):
         T.tile(f"k{i}", (0, 0.45 - i * 0.35, 0), lab, size=(0.7, 0.24, 0.05), hot_=True, font_size=0.07)
         T.link_line((-0.68, 0.2), (-0.35, 0.45 - i * 0.35), z=0.04, r=0.01)
@@ -209,8 +209,8 @@ def p6_17(out):
 @shot("P6-18")
 def p6_18(out):
     T.exp_slab()
-    T.box("booklet", (-0.9, 0.2, 0.01), (0.42, 0.56, 0.02), T.img_mat("booklet_page.png", 0.7, "bk"))
-    T.box("letter", (0.9, 0.2, 0.01), (0.42, 0.56, 0.02), T.img_mat("letter.png", 0.75, "lt"))
+    T.paper("booklet", (-0.9, 0.2, 0.01), (0.42, 0.56), T.img_mat("booklet_page.png", 0.7, "bk"), rz=0)
+    T.paper("letter", (0.9, 0.2, 0.01), (0.42, 0.56), T.img_mat("letter.png", 0.75, "lt"), rz=0)
     for i, lab in enumerate(("THREAT", "NEIGHBOUR", "POISON")):
         T.tile(f"k{i}", (0, 0.45 - i * 0.35, 0), lab, size=(0.7, 0.24, 0.05), dim=True, font_size=0.07)
         T.link_line((-0.68, 0.2), (-0.35, 0.45 - i * 0.35), hot_=False, dashed=True, z=0.04, r=0.01)
