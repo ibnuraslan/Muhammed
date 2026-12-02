@@ -396,14 +396,22 @@ def s28(out):
 
 @shot("P2-29")
 def s29(out):
+    """Normal afternoon in the yard (crane up): Pye carries a crate to the carport, Peggy waters the shrubs, a teen walks by."""
     carr, trep = alt_world()
-    T.sun_key(elev=40, azim=-60, energy=2.4)
-    W = carr["world"]; cx, cy, _ = carr["carport"]
-    tk.Fig("m1", "man", "work").place(tuple(W((cx + 0.5, -6.5, 0))), 30).walk(0.2)
-    tk.Fig("m2", "woman", "w_casual").place(tuple(W((-3.0, -6.0, 0))), 120).stand(weight="L", look=(10, 0))
-    tk.Fig("m3", "teen", "teen").place(tuple(W((cx + 1.5, -3.5, 0))), 200).walk(0.7)
-    rk.camera(tuple(W((-4, -24, 12))), tuple(W((0, -4, 0))), lens=32)
-    return finish(out, center=tuple(W((0, -3, 0))), extent=16, luma=17)
+    T.sun_key(elev=40, azim=-60, energy=3.0)
+    W = carr["world"]; cx, cy, _ = carr["carport"]; d = carr["d"]
+    pye = tk.Fig("pye", "man", "work").place(tuple(W((cx - 1.0, -d / 2 - 2.0, 0))), 90).walk(0.25, swing=4)
+    bpy.context.view_layer.update()
+    c = (pye.h.bone_tail("wrist.L") + pye.h.bone_tail("wrist.R")) / 2
+    tgt = c + Vector((0.3, 0, 0.3))
+    pye.reach("L", tgt + Vector((0, 0.18, 0))); pye.reach("R", tgt + Vector((0, -0.18, 0)))
+    T.try_ph("wooden_crate_01", tuple(tgt + Vector((0.12, 0, -0.12))), height=0.3, floor=False)
+    pg = tk.Fig("peggy", "woman", "w_casual").place(tuple(W((-3.2, -d / 2 - 1.4, 0))), 0).stand(lean=6, weight="L", look=(25, 0))
+    pg.reach("R", tuple(W((-3.0, -d / 2 - 0.95, 0.85))), elbow=(0.6, 0.3, -1))
+    T.try_ph("watering_can_metal_01", tuple(W((-2.95, -d / 2 - 0.85, 0.6))), rz=90, height=0.3, floor=False)
+    tk.Fig("teen", "teen", "teen").place(tuple(W((1.0, -d / 2 - 4.5, 0))), 270).walk(0.7)
+    rk.camera(tuple(W((-6, -d / 2 - 13, 6.5))), tuple(W((0, -d / 2 - 1.5, 0.6))), lens=32)
+    return finish(out, center=tuple(W((0, -d / 2, 0))), extent=12, fig_target=tuple(W((0, -d / 2 - 2, 1))), luma=20)
 
 
 @shot("P2-30")
