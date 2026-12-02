@@ -284,18 +284,19 @@ def s31():   # The murders happen in January 1993.
 
 # ================================================================================================ WHO, the study, the money
 def s28():   # The investigation will discover that the researcher has no job,
-    V.ground("plaza", (44, 34), V.tex("precast_stone_paving", 0.3, 0.7), fade=(11, 18))
-    B = RA.sf("office", (0, 10.0, 0), 90, size=26.0, name="who")
-    PR.flagpoles("flags", (-6.0, 2.0, 0), n=6, gap=1.3, h=7.0)
+    V.ground("plaza", (56, 40), V.tex("precast_stone_paving", 0.3, 0.75), fade=(14, 22))
+    B = RA.sf("institution", (0, 12.0, 0), 0, height=18.0, name="who")
     blo, bhi = RA.box_of(B)
-    yb = blo.y - 1.4
-    ro = P("romand", (0.5, min(-1.0, yb - 2.0)), (6.0, min(-1.4, yb - 2.4)), pose="carry_case", seed=1)
+    yb = blo.y - 2.0
+    V.flags("flags", (0.0, yb, 0), n=7, gap=1.8, h=8.0)
+    ro = P("romand", (2.4, yb - 3.2), (8.0, yb - 3.4), pose="walk", seed=1)
     h = rk.bone_world(ro, "hand_r_051")
     case = rk.box("briefcase", h + Vector((0, 0, -0.37)), (0.42, 0.1, 0.32), M()["dark"], bevel=0.01)
-    P("worker1", (-2.2, yb), (-1.0, yb + 6.0), pose="walk", seed=2)
-    P("worker2", (2.8, yb - 0.4), (1.5, yb + 6.0), pose="walk", kind="woman", seed=3)
-    V.lights(Vector((0, 2.0, 0)), 14, fill=1.3, pool=(0.5, -0.5, 0), pool_e=1.0, fig_target=(0.5, -1.0, 1.1), moon=1.4)
-    rk.camera((-6.5, -11.0 + min(0.0, yb), 4.2), (0.5, yb + 1.5, 2.6), lens=30)
+    P("worker1", (-3.5, yb - 1.0), (-3.0, yb + 6.0), pose="walk", seed=2)
+    P("worker2", (-1.2, yb - 1.6), (0.5, yb + 6.0), pose="walk", kind="woman", seed=3)
+    V.lights(Vector((0, yb, 0)), 18, fill=1.3, pool=(2.4, yb - 3.2, 0), pool_e=1.1, fig_target=(2.4, yb - 3.2, 1.1), moon=1.4)
+    rk.area("facade_wash", (0, yb - 14.0, 10.0), (0, blo.y + 1.0, 6.0), 14.0, 9000, (1.0, 0.62, 0.22))
+    rk.camera((-7.0, yb - 15.0, 3.6), (1.0, yb + 1.0, 5.0), lens=26)
 
 
 def s29():   # the doctor has no qualification,
@@ -318,14 +319,14 @@ def s29():   # the doctor has no qualification,
 def s30():   # and the money supporting his household belongs to people who think he is investing it for them.
     sofa, arm = _living("old")
     V.sit_on("old_w", sofa, 0, "old_woman", "sit", seed=61)
-    om = P("old_m", (0.4, 0.0), (1.4, -0.6), pose="hold_out", kind="old_man", seed=62)
-    ro = P("romand", (1.4, -0.6), (0.4, 0.0), pose="hold_out", seed=1, extra=[("lowerarm_l_025", Vector((1, 0, 0)), 30),
-                                                                              ("lowerarm_r_050", Vector((1, 0, 0)), 30)])
+    om = P("old_m", (-0.35, -0.3), (1.15, -0.3), pose="hold_out", kind="old_man", seed=62)
+    ro = P("romand", (1.15, -0.3), (-0.35, -0.3), pose="hold_out", seed=1, extra=[("lowerarm_l_025", Vector((1, 0, 0)), 20),
+                                                                                ("lowerarm_r_050", Vector((1, 0, 0)), 20)])
     h1 = rk.bone_world(om, "hand_l_026"); h2 = rk.bone_world(om, "hand_r_051")
-    V.hot_envelope("money", (h1 + h2) / 2 + Vector((0, 0, 0.02)), rz=face((0.4, 0), (1.4, -0.6)))
+    V.hot_envelope("money", (h1 + h2) / 2 + Vector((0.06, 0, 0.03)), rz=0)
     V.lamp("old_lamp", (-2.2, 1.9, 1.6), 70, 0.08)
-    V.lights(Vector((0.4, 0.3, 0.8)), 6, fill=0.9, pool=(0.8, -0.2, 0), pool_e=0.9, fig_target=(0.9, -0.3, 1.1), key_from=(-1.5, -3.0, 2.5))
-    rk.camera((3.6, -3.8, 2.4), (0.4, 0.4, 0.95), lens=32)
+    V.lights(Vector((0.4, 0.0, 0.8)), 6, fill=0.9, pool=(0.4, -0.3, 0), pool_e=0.9, fig_target=(0.4, -0.3, 1.1), key_from=(0.5, -3.5, 2.5))
+    rk.camera((0.55, -4.6, 1.75), (0.4, 0.2, 1.0), lens=32)
 
 
 # ================================================================================================ Lyon, 1975

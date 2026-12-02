@@ -24,6 +24,7 @@ SF_IDS = dict(
     paris="4b99125447d64031bcd4b18cff451e8d",            # Parisian building diorama (maheylah), CC-BY
     faculty="05d1a493f875482893e6df756420746d",          # Neoclassical Building | Modular (rumesic), CC-BY
     office="b9771e5fed0e4b08abd96fd9aae7d379",           # office building (iagoDev), CC-BY
+    institution="52e0cf82ead3489689163dd05b0d8dc4",      # Office Building Environment (amirchyk), CC-BY
 )
 
 
@@ -124,7 +125,7 @@ def _not_ground(o):
     return not (dz < 0.02 * max(dx, dy) and max(dx, dy) > 0)
 
 
-KEEP = dict(manor=_not_ground, faculty=lambda o: o.name.endswith(".013"))
+KEEP = dict(manor=_not_ground, institution=_not_ground, faculty=lambda o: o.name.endswith(".013"))
 
 
 def sf(key_or_uid, loc=(0, 0, 0), rz=0.0, size=None, height=None, name=None, k=1.0, keep=None):

@@ -23,8 +23,8 @@ def P(name, at, look_at=None, pose="stand", kind="man", heading=None, seed=0, ex
     return rk.person(name, (at[0], at[1], at[2] if len(at) > 2 else 0.0), h, pose, kind, extra=extra, seed=seed)
 
 
-def car_people(car, driver=True, passenger=True, dpose="car_drive", ppose="car_sit", dextra=(), pextra=()):
-    if dextra:
+def car_people(car, driver=True, passenger=True, dpose="car_drive", ppose="car_sit", dextra=(), pextra=(), keep_drive=False):
+    if dextra and not keep_drive:
         dpose = "car_sit"          # any gesture: start from hands-on-lap, never from the hands-on-wheel pose
     import ranim
     out = {}
@@ -129,7 +129,8 @@ def s06():   # at the country home of an important politician.
 
 def s07():   # Now he says he wants to give her a necklace.
     in_car()
-    f = car_people(V_car(), dextra=TURN_D + [("lowerarm_l_025", X_, -18), ("lowerarm_r_050", X_, -18), ("lowerarm_r_050", Z_, -20)],
+    f = car_people(V_car(), dpose="car_drive", keep_drive=True,
+                   dextra=TURN_D + [("upperarm_r_049", Z_, -28), ("upperarm_r_049", X_, 18), ("lowerarm_r_050", X_, 30), ("hand_r_051", Y_, 40)],
                    pextra=TURN_P + [("neck_06", X_, 10)])
     V.lights(W((0, 0, 1.0)), 6, fill=0.6, fig_target=W((0, 0, 1.15)), key=1.4, rim=1.3, key_from=(0.4, 2.6, 1.0), rim_from=(1.4, -1.6, 1.4))
     car_key(side=1)
@@ -170,16 +171,16 @@ def s09():   # is a nylon cord.
 
 def s10():   # The woman turns, and the encounter becomes an attack.
     in_car(dome=45.0)
-    f = car_people(V_car(), dextra=[("spine_02_04", Z_, -24), ("spine_01_03", Y_, 6), ("upperarm_l_024", X_, -34), ("upperarm_r_049", X_, -34),
-                                    ("lowerarm_l_025", X_, -20), ("lowerarm_r_050", X_, -20), ("lowerarm_l_025", Z_, 30), ("lowerarm_r_050", Z_, -30),
-                                    ("neck_06", Z_, -20)],
-                   ppose="car_sit", pextra=[("spine_02_04", Z_, 18), ("spine_01_03", Y_, -8), ("upperarm_l_024", X_, -40), ("upperarm_r_049", X_, -40),
-                           ("lowerarm_l_025", X_, -55), ("lowerarm_r_050", X_, -55), ("neck_06", X_, -10)])
+    f = car_people(V_car(), dextra=[("spine_02_04", Z_, -30), ("spine_01_03", Y_, -12), ("upperarm_l_024", X_, -45), ("upperarm_r_049", X_, -40),
+                                    ("upperarm_l_024", Z_, -18), ("upperarm_r_049", Z_, -18), ("lowerarm_l_025", X_, -10), ("lowerarm_r_050", X_, -10),
+                                    ("neck_06", Z_, -25)],
+                   pextra=[("spine_02_04", Z_, -22), ("neck_06", Z_, -40), ("upperarm_l_024", X_, -55), ("upperarm_l_024", Z_, 30),
+                           ("lowerarm_l_025", X_, -20), ("upperarm_r_049", X_, -20)])
     a, b = hands(f["romand"])
-    cord_between("cord", a, b, sag=0.06)
+    cord_between("cord", a, b, sag=0.008)
     V.lights(W((0, 0, 1.0)), 6, fill=0.6, fig_target=W((0, 0, 1.15)), key=1.5, rim=1.5, key_from=(2.4, -0.6, 1.4), rim_from=(-1.6, 1.2, 1.6))
-    rk.area("hood_fill", W((2.6, -0.3, 1.6)), W((0, 0, 1.0)), 1.2, 160, (1.0, 0.8, 0.55))
     rk.area("cab_top", W((0.0, 0.0, 1.9)), W((0.0, 0.0, 1.0)), 1.2, 60, (1.0, 0.8, 0.55))
+    rk.area("hood_fill", W((2.6, -0.3, 1.6)), W((0, 0, 1.0)), 1.2, 160, (1.0, 0.8, 0.55))
     rk.camera(W((2.35, -1.25, 1.42)), W((0.0, 0.0, 1.0)), lens=34)
 
 

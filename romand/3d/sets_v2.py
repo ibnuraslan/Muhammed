@@ -257,3 +257,28 @@ def bistro_table(name, loc, r=0.36, h=0.74, rect=None):
         parts.append(rk.cyl(name + "_post", (x, y, 0.02), (x, y, h - 0.03), 0.035, P["steel"], 16))
         parts.append(rk.cyl(name + "_foot", (x, y, 0.0), (x, y, 0.02), 0.24, P["steel"], 32))
     return parts
+
+
+def flags(name, loc, n=6, gap=1.6, h=8.0, rz=0.0, seed=3):
+    """A row of steel flagpoles with cloth flags rippling in the wind (plain, no emblems or logos)."""
+    import bmesh
+    P = M(); rng = random.Random(seed); parts = []
+    cloth = rk.mat(name + "_cloth", (0.62, 0.6, 0.56), 0.9)
+    for i in range(n):
+        x = (i - (n - 1) / 2) * gap
+        parts.append(rk.cyl(f"{name}_pole{i}", (x, 0, 0), (x, 0, h), 0.04, P["steel"], 16))
+        parts.append(rk.sphere(f"{name}_finial{i}", (x, 0, h + 0.05), 0.06, P["steel"]))
+        me = bpy.data.meshes.new(f"{name}_flag{i}"); bm = bmesh.new()
+        W_, H_, nx, nz = 1.5, 1.0, 16, 6
+        vs = [[bm.verts.new((x + 0.05 + W_ * u / nx, 0.18 * (u / nx) * math.sin(u / nx * 7.0 + rng.uniform(0, 6)),
+                             h - 0.08 - H_ * v / nz - 0.12 * (u / nx) ** 2)) for v in range(nz + 1)] for u in range(nx + 1)]
+        for u in range(nx):
+            for v in range(nz):
+                bm.faces.new((vs[u][v], vs[u + 1][v], vs[u + 1][v + 1], vs[u][v + 1]))
+        bm.to_mesh(me); bm.free()
+        o = bpy.data.objects.new(f"{name}_flag{i}", me); bpy.context.scene.collection.objects.link(o)
+        me.materials.append(cloth); o.modifiers.new("sol", "SOLIDIFY").thickness = 0.01
+        for p_ in me.polygons:
+            p_.use_smooth = True
+        parts.append(o)
+    return rk.group(name, parts, loc, math.radians(rz))

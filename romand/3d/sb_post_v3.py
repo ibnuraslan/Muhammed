@@ -23,10 +23,10 @@ NOTES = {
     "P1-04": "Through the windscreen: both in their seats, he gestures to her.",
     "P1-05": "From the back seat: driver and passenger, the road ahead in the headlights.",
     "P1-06": "Both seen through the side glass, dome light on.",
-    "P1-07": "He stays in the car: turned to her, hands out.",
+    "P1-07": "He stays in the car: one hand on the wheel, the other open toward her.",
     "P1-08": "In the car: the red cord coiled in his lap, a strand in his hand.",
     "P1-09": "Closer on his hand and the red cord (no face).",
-    "P1-10": "The attack in the car: he lunges with the cord, she shields herself. No contact shown, no face close-up.",
+    "P1-10": "The attack in the car: he leans over her, the cord taut in his hands; she turns away, pushing his arm. Cord off her neck, no face close-up.",
     "P1-11": "By the open door: he sprays the tear gas at her, she recoils.",
     "P1-12": "In the headlights: she pleads, he holds the cord. Runs on over P1-13's line (P1-13 cut). Chantal card.",
     "P1-14": "The café: the two of them seated naturally at a small table.",
@@ -38,12 +38,12 @@ NOTES = {
     "P1-20": "The Prévessin house in snow at night, real detail; Florence outside under the porch light.",
     "P1-21": "MERGED P1-21+22+23: the family home and the parents' home in the snow, every window dark; Romand walks to his car.",
     "P1-24": "Title slot: plate only (no placeholder title).",
-    "P1-25": "Disclaimer (discretion) over the dimmed Paris street.",
+    "P1-25": "Disclaimer (discretion) over the forest road plate, lightly dimmed.",
     "P1-26": "Sunday lunch in the parents' garden: Romand at the head of the table, talking. Romand card: real photo slot.",
     "P1-27": "Family link board: real photo slots.",
-    "P1-28": "The WHO building with its flags; Romand walks past with his briefcase. No text.",
+    "P1-28": "A modern glass-and-concrete institutional building, a row of flags (no logos); Romand walks past with his briefcase.",
     "P1-29": "His study: the empty diploma frame lit on the wall behind him. No text.",
-    "P1-30": "An elderly couple hand him their savings in their living room.",
+    "P1-30": "In their living room the elderly man holds out the envelope of savings; Romand reaches for it, his wife on the sofa.",
     "P1-31": "January 1993: Romand alone in the snow before the house, porch light on. JANUARY 1993 stamp.",
     "P1-32": "1975: young Romand unpacking in his student room; the timeline runs over it.",
     "P1-33": "The Lyon faculty courtyard, students crossing, young Romand with his satchel. LYON card: real photo slot.",
@@ -89,7 +89,8 @@ def overlays():
     }
 
 
-PLATE_FROM = {"P1-27": "P1-26"}      # 2D cards sit over a dimmed 3D frame, never black
+PLATE_FROM = {"P1-27": "P1-26"}
+BRIGHT = {"P1-25": "P1-24"}          # the disclaimer sits over a brighter, lightly dimmed plate      # 2D cards sit over a dimmed 3D frame, never black
 
 
 def rows():
@@ -109,7 +110,7 @@ def build():
     ov = overlays(); done = []
     for r in rows():
         sid = r["id"]
-        src = PLATE_FROM.get(sid, sid)
+        src = BRIGHT.get(sid, PLATE_FROM.get(sid, sid))
         bg = plate(src)
         if bg is None:
             print("MISSING plate", sid); continue
@@ -117,7 +118,10 @@ def build():
             from PIL import ImageFilter, ImageEnhance
             bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(10))).enhance(0.45)
         for (tpl, params, t) in ov.get(sid, []):
-            bg = K.composite(bg, K.TEMPLATES[tpl](t, **params))
+            fr = K.TEMPLATES[tpl](t, **params)
+            if sid in BRIGHT and getattr(fr, "bg", None):
+                fr.bg = dict(fr.bg, dim=min(fr.bg.get("dim", 0), 0.55), blur=min(fr.bg.get("blur", 0), 6))
+            bg = K.composite(bg, fr)
         bg.save(os.path.join(FR, sid + ".jpg"), quality=90); done.append(r)
     return done
 
