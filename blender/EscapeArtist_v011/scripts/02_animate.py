@@ -728,7 +728,9 @@ for i, r in enumerate(PROTS):
     ctrl = CTRL[r.name]; H = HUM[r.name]; x, y, yaw = PROT_POS[i]; pos = Vector((x, y, PZ0))
     pole = O["PROT_Pole%d" % (i + 1)]; pole.rotation_mode = 'XYZ'
     ph = i * 1.7; per = 52.0 + 6 * i
-    for f in list(range(2556, 2726, 8)) + [2725]:
+    KEYS_P = list(range(2556, 2726, 8)) + [2725]
+    MP = {}
+    for f in KEYS_P:
         br = math.sin(2 * math.pi * f / 190.0 + ph)
         stand(H, ctrl, f, pos + Vector((0.006 * math.sin(f / 31.0 + ph), 0, 0)), yaw, flex=1.5 + 0.8 * br, dz=PZ0)
         key_spine(ctrl, f, flex=1.0 + 0.6 * br, twist=3.0 * math.sin(f / 40.0 + ph))
@@ -736,32 +738,35 @@ for i, r in enumerate(PROTS):
         shz = (Wh(r, "upperarm01.L").z + Wh(r, "upperarm01.R").z) / 2
         bob = 0.05 * max(0.0, math.sin(2 * math.pi * (f - 2556) / per + ph))
         rgt = -Vector((-fwd.y, fwd.x, 0))                # the person's right
-        P = chest + fwd * 0.24 + rgt * 0.17             # the pole at their right side: it never crosses the face
-        base = shz - 0.15 - 1.00 + bob                  # upper hand 15 cm below the shoulders, lower hand 26 cm under it
-        pole.location = (P.x, P.y, base); pole.rotation_euler = (0, 0, math.radians(yaw - 180.0))
-        pole.keyframe_insert("location", frame=f); pole.keyframe_insert("rotation_euler", frame=f)
-        fs(f)
-        for s_, zh in (("R", 1.00), ("L", 0.74)):     # heights on the pole, measured from its base
+        P = chest + fwd * 0.25 + rgt * 0.12             # the pole at their right side, clear of the face
+        base = shz - 0.05 - 1.00 + bob                  # upper hand just below the shoulders (pole z 1.00), lower hand at 0.76
+        MP[f] = Matrix.Translation((P.x, P.y, base)) @ Matrix.Rotation(math.radians(yaw - 180.0), 4, 'Z')
+        for s_ in "RL":
             sg = 1 if s_ == "L" else -1
             sh = Wh(r, "upperarm01." + s_); lat = Vector((-fwd.y, fwd.x, 0)) * sg
-            C = Vector((P.x, P.y, base + zh))
-            appr = (C - Vector((sh.x, sh.y, C.z))); appr.normalize()
             key_pole(ctrl, s_, f, sh + Vector((0, 0, -0.35)) + lat * 0.30 - fwd * 0.15)
-            grip_object(r, s_, f, pole, C - appr * 0.024, appr)
-    set_interp(pole, 'LINEAR')
-    # the pole rides the right hand (Child Of wrist.R); the left hand re-grips the hand-driven pole at every key
-    KEYS_P = list(range(2556, 2726, 8)) + [2725]
-    fs(2556); relP = W(r, "wrist.R").inverted() @ pole.matrix_world
+    # one right-hand grip, solved on the upright pole at the first key; the hand then follows the upright pole path
+    f0 = KEYS_P[0]; fs(f0); pole.matrix_world = MP[f0]; upd()
+    fs(f0); C = MP[f0] @ Vector((0, 0, 1.00)); sh = Wh(r, "upperarm01.R")
+    appr = (C - Vector((sh.x, sh.y, C.z))).normalized()
+    grip_object(r, "R", f0, pole, C - appr * 0.024, appr)
+    fs(f0); relR = W(r, "wrist.R").inverted() @ MP[f0]
+    for f in KEYS_P[1:]:
+        fs(f); sh = Wh(r, "upperarm01.R")
+        key_prop_hand(ctrl, "R", f, MP[f], relR, pole=None, search=False, tol_deg=90)
+    # the pole rides the right hand (Child Of wrist.R): it stays upright because the hand follows the upright path
     pole.animation_data_clear()
     cP = pole.constraints.new('CHILD_OF'); cP.target = r; cP.subtarget = "wrist.R"; cP.inverse_matrix = Matrix.Identity(4)
-    pole.matrix_basis = relP
+    pole.matrix_basis = relR
+    # the left hand wraps the pole 24 cm below the right at every key (grip_object on the hand-driven pole)
     for f in KEYS_P:
         fs(f); Mp = pole.matrix_world; ax = (Mp.to_3x3() @ Vector((0, 0, 1))).normalized()
-        C = Mp @ Vector((0, 0, 0.74))
-        sh = Wh(r, "upperarm01.L"); appr = (C - sh); appr = (appr - ax * appr.dot(ax)).normalized()
+        C = Mp @ Vector((0, 0, 0.76)); sh = Wh(r, "upperarm01.L")
+        appr = (C - sh); appr = (appr - ax * appr.dot(ax)).normalized()
         grip_object(r, "L", f, pole, C - appr * 0.024, appr)
         if f in (2556, 2636, 2716):
-            fs(f); log("POLE L grip", r.name, f, "palm-axis mm", round(((Wh(r, "wrist.L").lerp(Wh(r, "finger3-1.L"), 0.55)) - C).length * 1000))
+            fs(f); log("POLE grips", r.name, f, "L palm-axis mm", round((Wh(r, "wrist.L").lerp(Wh(r, "finger3-1.L"), 0.55) - C).length * 1000),
+                       "pole tilt deg", round(math.degrees(ax.angle(Vector((0, 0, 1))))))
     for f, yw, pt in ((2556, 4 * (i % 2) - 2, -2), (2600, -10 + 6 * i, 0), (2640, 8 - 5 * i, -3), (2680, -6 + 4 * i, -1), (2725, 0, -2)):
         key_head(ctrl, f, yw, pt)
     for f in range(2556, 2726, 20):
@@ -807,7 +812,9 @@ for f in range(2560, 2722, 2):
         pole = O["PROT_Pole%d" % (i + 1)]; Mp = pole.matrix_world; bd = O["PROT_Sign%d" % (i + 1)]
         for s_ in "RL":
             d = dist_axis(Mp, palm_pt(r, s_)); worst[(r.name, s_)] = max(worst.get((r.name, s_), 0.0), d)
-        db = dist_axis(Mp, bd.matrix_world @ Vector((0, 0, -0.22)))
+        bv = [bd.matrix_world @ v.co for v in bd.data.vertices]; zmin = min(v.z for v in bv)
+        bot = sum((v for v in bv if v.z < zmin + 0.01), Vector()) / max(1, len([v for v in bv if v.z < zmin + 0.01]))
+        db = dist_axis(Mp, bot)
         worst[(r.name, "board")] = max(worst.get((r.name, "board"), 0.0), db)
 log("AUDIT poles 2560-2720 (palm centre / sign-board bottom to the pole axis, max mm): " +
     ", ".join("%s %s %.0f" % (k[0], k[1], v * 1000) for k, v in sorted(worst.items())))
