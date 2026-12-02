@@ -73,7 +73,7 @@ sh(8, (t, lt, d) => { K.polder('storm', { target: [40, 0, 40] }); U.plug.visible
 // ---------- 9 ice_road ----------
 sh(9, (t, lt, d) => { K.winter('wnight', { target: [8000, 0, 4000] }); const p = 60 - lt * 1.4; column(U.wFr.slice(0, 18), t, p, 0, [-1, 0], 0, { cols: 3, sp: 1.3, rs: 1.6, y: .5 }); U.wFr.slice(0, 18).forEach((m, i) => { if (m.userData.torch) X.act(m, t, 'hold'); });
   light(0, 'winter', p - 2, 2.5, 0, 12, 0xffa040, 14); light(1, 'winter', p + 4, 2.5, 0, 10, 0xffa040, 12);
-  U.wSnow.visible = true; U.wSnow.userData.update(t); U.wSnow.position.set(60, 0, 0);
+  U.wSnow.visible = false; overlay(c => K.snow2d(c, t, .7, 220));
   ct('winter', lt, d, [44, 1.3, 13, 58, 2, 0], [46, 1.4, 12, 56, 2.2, 0], [40, 40]); overlay(c => bigText(c, ['WINTER COULD TURN WATER', 'INTO A ROAD'], fade(lt, d) * clamp((lt - .6) / .4), { y: 180, size: 44 })); });
 // ---------- 10 rampjaar_title ----------
 sh(10, (t, lt, d) => { K.hq({ amb: .25, i: 10 }); ct('hq', lt, d, [0, 3.2, .6, 0, .9, 0], [0, 2.9, .5, 0, .9, 0], [40, 40]);
@@ -157,7 +157,7 @@ sh(26, (t, lt, d) => mapShot(c => { const pr = D.view(5.4, 52.25, 3.0); D.base(c
 // ---------- 27 belt_map ----------
 sh(27, (t, lt, d) => mapShot(c => { const pr = D.viewLerp([4.95, 52.08, 1.35], [4.9, 52.08, 1.15], ease(clamp(lt / d))); D.base(c, pr, { provFill: { Holland: '#ead89a' } });
   D.belt(c, pr, clamp((lt - .2) / 3.2), { w: 40 }); [['Muiden', 2.4], ['Nieuwerbrug', 3.1], ['Gouda', 3.8], ['Schoonhoven', 4.5], ['Gorinchem', 5.2]].forEach(([n, t0]) => D.city(c, pr, n, { a: clamp((lt - t0) / .3), square: true, dot: '#f2c050', size: 22, dx: n === 'Gouda' ? -70 : 70, dy: 8 }));
-  const [ux, uy] = D.P(pr, 'Utrecht'); D.city(c, pr, 'Utrecht', { a: 1, dot: '#9aa8d8', size: 22 }); D.arrow(c, [ux + 10, uy], [ux - 130, uy + 5], clamp((lt - 5.8) / .6), '#c8241c', 12);
+  const [ux, uy] = D.P(pr, 'Utrecht'); D.city(c, pr, 'Utrecht', { a: 1, dot: '#9aa8d8', size: 22 }); D.arrow(c, [ux + 40, uy + 30], [ux - 40, uy + 34], clamp((lt - 5.8) / .6), '#c8241c', 12);
   D.tag(c, 'DEFENDED POSTS', L.W - 330, L.H - 140, 30, '#f2c050', clamp((lt - 2.6) / .4)); D.title(c, 'THE WATER LINE', 'FLOODED LAND + DEFENDED ROUTES', clamp(lt / .5)); M.vignette(c, .5); }));
 // ---------- 28 waterline_title ----------
 sh(28, (t, lt, d) => { K.front('day', { target: [7900, 0, 0], fogD: .0012 }); ct('front', lt, d, [40, 60, 110, -150, 0, 0], [20, 52, 100, -150, 0, 0], [44, 44]);
@@ -169,10 +169,10 @@ sh(29, (t, lt, d) => { K.front('grey', { target: [7980, 0, -60] });
   overlay(c => cap(c, 'LEIDEN · 1574', 'FLOODWATER AGAINST THE SPANISH ARMY', fade(lt, d) * clamp((lt - .3) / .4))); });
 // ---------- 30 spain_older:2 ----------
 sh(30, (t, lt, d) => { K.front('morning', { target: [7960, 0, -30] }); const bx = -10 - lt * 1.1;
-  at(U.rowboat, bx, .1, -30, Math.PI); at(U.supply, bx + 10, .1, -24, Math.PI); U.rowboat.rotation.z = Math.sin(t * 1.5) * .02; U.supply.rotation.z = Math.sin(t * 1.3 + 1) * .02;
-  const dk = b => b.position.y + b.userData.deck + .02; stand(U.beggars.slice(0, 3), t, [[bx - 1.6, -30, [-1, 0], dk(U.rowboat), 'present'], [bx + .4, -29.6, [-1, 0], dk(U.rowboat)], [bx + 1.6, -30.4, [-1, 0], dk(U.rowboat), 'present']]);
-  stand(U.beggars.slice(3, 6), t, [[bx + 8, -24, [-1, 0], dk(U.supply), 'present'], [bx + 10, -23.6, [-1, 0], dk(U.supply)], [bx + 12, -24.4, [-1, 0], dk(U.supply), 'present']]); X.act(U.beggars[1], t, 'point'); hide(U.beggars.slice(6));
-  ct('front', lt, d, [bx + 6, 2.2, -42, bx - 6, 1.6, -27], [bx + 3, 2.4, -41, bx - 9, 1.8, -27], [42, 40]); overlay(c => cap(c, 'THE RELIEF OF LEIDEN', 'BOATS OVER FLOODED FIELDS', fade(lt, d) * clamp((lt - .3) / .4))); });
+  at(U.rowboat, bx, .1, -46, Math.PI); at(U.supply, bx + 10, .1, -40, Math.PI); U.rowboat.rotation.z = Math.sin(t * 1.5) * .02; U.supply.rotation.z = Math.sin(t * 1.3 + 1) * .02;
+  const dk = b => b.position.y + b.userData.deck + .02; stand(U.beggars.slice(0, 3), t, [[bx - 1.6, -46, [-1, 0], dk(U.rowboat), 'present'], [bx + .4, -45.6, [-1, 0], dk(U.rowboat)], [bx + 1.6, -46.4, [-1, 0], dk(U.rowboat), 'present']]);
+  stand(U.beggars.slice(3, 6), t, [[bx + 8, -40, [-1, 0], dk(U.supply), 'present'], [bx + 10, -39.6, [-1, 0], dk(U.supply)], [bx + 12, -40.4, [-1, 0], dk(U.supply), 'present']]); X.act(U.beggars[1], t, 'point'); hide(U.beggars.slice(6));
+  ct('front', lt, d, [bx + 6, 2.2, -58, bx - 6, 1.6, -43], [bx + 3, 2.4, -57, bx - 9, 1.8, -43], [42, 40]); overlay(c => cap(c, 'THE RELIEF OF LEIDEN', 'BOATS OVER FLOODED FIELDS', fade(lt, d) * clamp((lt - .3) / .4))); });
 // ---------- 31 front_race ----------
 sh(31, (t, lt, d) => mapShot(c => { const pr = D.view(4.95, 52.1, 1.35); D.base(c, pr, { provFill: { Holland: '#ead89a' } }); D.belt(c, pr, clamp(lt / (d * .8)), { w: 38 });
   const [ux, uy] = D.P(pr, 'Utrecht'), p = clamp(lt / (d * .9)); D.city(c, pr, 'Utrecht', { dot: '#9aa8d8', size: 22 }); D.arrow(c, [ux, uy + 30], [ux - 200, uy + 20], p * .75, '#c8241c', 16); D.arrow(c, [ux - 20, uy - 40], [ux - 190, uy - 150], p * .7, '#c8241c', 12);

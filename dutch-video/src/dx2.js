@@ -113,7 +113,7 @@ sh(52, (t, lt, d) => { K.front('golden', { target: [7960, 0, 0] }); stand(U.du.s
 sh(53, (t, lt, d) => mapShot(c => { const pr = D.view(4.95, 52.08, 1.15); D.base(c, pr, { provFill: { Holland: '#ead89a' } }); const k = clamp((lt - .6) / 1.6);
   D.line(c, pr, D.LINE, `rgba(200,36,28,${1 - k})`, 10, 1, { dash: [14, 10] }); D.belt(c, pr, 1, { a: .3 + k * .45 });
   ['Muiden', 'Nieuwerbrug', 'Gouda', 'Schoonhoven', 'Gorinchem'].forEach((n, i) => D.city(c, pr, n, { a: clamp((lt - 1.2 - i * .3) / .3), square: true, dot: '#f2c050', size: 20, dx: 80, dy: 8 }));
-  D.tag(c, 'A WHOLE FRONT TO HOLD…', L.W / 2 + 300, 260, 34, '#fff4e0', 1 - k); D.tag(c, '…OR A FEW CROSSINGS', L.W / 2 + 300, 260, 34, '#f2c050', k); D.title(c, 'LESS GROUND TO DEFEND', '', clamp(lt / .5)); M.vignette(c, .5); }));
+  D.tag(c, 'A WHOLE FRONT TO HOLD…', L.W / 2 + 260, L.H - 130, 40, '#fff4e0', 1 - clamp(k * 2)); D.tag(c, '…OR A FEW CROSSINGS', L.W / 2 + 260, L.H - 130, 40, '#f2c050', clamp(k * 2 - 1)); D.title(c, 'LESS GROUND TO DEFEND', '', clamp(lt / .5)); M.vignette(c, .5); }));
 // ---------- 54 gaps ----------
 sh(54, (t, lt, d) => { K.polder('dusk', { target: [60, 0, -30] }); const open = clamp(lt / 3.5); U.sl.userData.update(open, t);
   if (open > .15) { U.slCasc.visible = true; U.slCasc.scale.x = clamp((open - .15) * 3); }

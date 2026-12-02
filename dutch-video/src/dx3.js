@@ -96,7 +96,7 @@ sh(71, (t, lt, d) => { K.polder('grey', { target: [0, 0, -30] }); pReset(); U.pl
 // ---------- 72 coercion:2 ----------
 sh(72, (t, lt, d) => { K.polder('grey', { target: [-25, 0, 38] }); pReset(); U.plug.visible = false; U.flood(400, .5); U.cows.forEach(c => c.visible = false); const A = lt < 3.2;
   stand(U.diggers.slice(4, 6), t, [[-26.4, 41, [.2, 1], 0, 'present'], [-31.4, 41, [-.2, 1], 0, 'present']]); stand([U.fam[0], U.fam[1]], t, [[-28.6, 44.6, [0, -1], 0, 'fist'], [-30, 45.4, [.2, -1], 0, 'mourn']]);
-  if (A) ct('polder', lt, 3.2, [-22, 1.9, 48, -29, 1.5, 41], [-22.6, 1.85, 47.4, -29, 1.5, 41], [42, 40]); else ct('polder', lt - 3.2, d - 3.2, [-33, 1.75, 39, -28.6, 1.6, 44.6], [-32.6, 1.7, 39.4, -28.6, 1.6, 44.6], [38, 36]);
+  if (A) ct('polder', lt, 3.2, [-22, 1.9, 48, -29, 1.5, 41], [-22.6, 1.85, 47.4, -29, 1.5, 41], [42, 40]); else ct('polder', lt - 3.2, d - 3.2, [-35.6, 1.75, 41.2, -28.6, 1.6, 44.6], [-35.3, 1.7, 41.5, -28.6, 1.6, 44.6], [38, 36]);
   overlay(c => cap(c, 'PROPERTY BORE THE COST', '', A ? fade(lt, 3.2) * clamp((lt - .4) / .4) : 0)); });
 // ---------- 73 functioned ----------
 sh(73, (t, lt, d) => { K.front('golden', { target: [7850, 0, 0], fogD: .0009 }); ct('front', lt, d, [-300, 40, -140, -80, 0, 40], [-280, 38, -150, -60, 0, 40], [46, 46]); overlay(c => bigText(c, ['THE BARRIER HELD'], fade(lt, d), { y: 160, size: 50 })); });

@@ -114,6 +114,7 @@ export function figure(o = {}) {
   U.pose(0);
   g.scale.setScalar(o.height || ((fem ? .93 : .97) + r() * .06)); if (o.child) { g.scale.setScalar(o.height || .6); head.scale.setScalar(1.25); }
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  g.traverse(o => { const ey = o.userData && o.userData.eyes; if (!ey || o.userData.eyeFix) return; o.userData.eyeFix = 1; const S0 = ey[0].geometry.parameters.radius / .14; ey.forEach((e, k) => { e.position.x += .09 * S0; e.scale.setScalar(1.15); const l = o.userData.lids && o.userData.lids[k]; if (l) { l.position.x += .09 * S0; l.scale.setScalar(1.15); } }); });
   return g;
 }
 // keep hand-held tools upright in world space (counter the arm/spine rotation)
@@ -130,7 +131,7 @@ export function act(m, t, k, p = {}) { const r = m.userData.rig, u = m.userData;
   if (k === 'shake') { r.arms[1].sh.rotation.z = 1.9 + Math.sin(t * 9) * .35; r.arms[1].el.rotation.z = .9 + Math.sin(t * 9) * .3; r.arms[1].sh.rotation.x = -.25; upright(u, u.torch || u.fork || u.pike, .3 * Math.sin(t * 9)); }
   if (k === 'pikeUp') { r.arms[1].sh.rotation.z = .3; r.arms[1].el.rotation.z = .9; r.arms[0].sh.rotation.z = .5; r.arms[0].el.rotation.z = 1.1; upright(u, u.pike); }
   if (k === 'pikeLevel') { r.arms[1].sh.rotation.z = .6; r.arms[1].el.rotation.z = .6; r.arms[0].sh.rotation.z = 1.1; r.arms[0].el.rotation.z = .3; if (u.pike) u.pike.rotation.set(0, 0, -(1.2 + r.spine.rotation.z) - Math.PI / 2 + .1 + 1.2); }
-  if (k === 'shoulder') { if (u.rifle) { u.rifle.quaternion.setFromUnitVectors(V3(1, 0, 0), V3(-.05, -.95, .25).normalize()); u.rifle.position.set(.02, .6, -.25); } r.arms[0].sh.rotation.z = .1; r.arms[0].sh.rotation.x = .35; r.arms[0].el.rotation.z = 1.9; }
+  if (k === 'shoulder') { if (u.rifle) { u.rifle.quaternion.setFromUnitVectors(V3(1, 0, 0), V3(-.2, .97, 0).normalize()); u.rifle.position.set(-.03, .83, -.27); } r.arms[0].sh.rotation.z = .15; r.arms[0].sh.rotation.x = .05; r.arms[0].el.rotation.z = .55; }
   if (k === 'present') { if (u.rifle) { u.rifle.quaternion.setFromUnitVectors(V3(1, 0, 0), V3(.1, .97, .2).normalize()); u.rifle.position.set(.25, .25, .02); } r.arms[1].sh.rotation.z = .35; r.arms[1].el.rotation.z = 1.2; r.arms[0].sh.rotation.z = .5; r.arms[0].el.rotation.z = 1.4; r.arms[0].sh.rotation.x = .3; }
   if (k === 'crouch') { r.legs[0].hip.rotation.z = 1.9; r.legs[1].hip.rotation.z = 1.7; r.legs[0].knee.rotation.z = -2.3; r.legs[1].knee.rotation.z = -2.3; r.pelvis.position.y = .4; r.spine.position.y = .4; r.spine.rotation.z = -.35; r.head.rotation.z = -.35;
     r.arms[1].sh.rotation.z = 1.2; r.arms[1].el.rotation.z = .3; r.arms[0].sh.rotation.z = .9; r.arms[0].el.rotation.z = .6; if (u.skirt) { u.skirt.visible = false; if (u.skirt.userData.ap) u.skirt.userData.ap.visible = false; u.lap.visible = true; } }

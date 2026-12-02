@@ -51,7 +51,7 @@ sh(117, (t, lt, d) => { const A = lt < 3.6; K.polder(A ? 'day' : 'golden', { tar
   overlay(c => cap(c, A ? 'STARTING AGAIN' : 'ANOTHER STAGE OF WORK', '', A ? fade(lt, 3.6) * clamp((lt - .4) / .4) : fade(lt - 3.6, d - 3.6))); });
 // ---------- 118 centuries ----------
 sh(118, (t, lt, d) => mapShot(c => { c.fillStyle = '#1a140e'; c.fillRect(0, 0, L.W, L.H); const y = L.H / 2, x0 = 220, x1 = L.W - 220, p = clamp(lt / 2.6); c.save(); c.strokeStyle = '#c9a24d'; c.lineWidth = 6; c.beginPath(); c.moveTo(x0, y); c.lineTo(lerp(x0, x1, p), y); c.stroke(); c.restore();
-  [[1672, 'OLD WATER LINE'], [1815, 'NEW DUTCH WATER LINE'], [1880, 'DEFENCE LINE OF AMSTERDAM'], [2021, 'UNESCO']].forEach(([yr, s], i) => { const x = lerp(x0, x1, (yr - 1672) / (2021 - 1672)), a = clamp((p - (yr - 1672) / 349) * 6 + .01); c.save(); c.globalAlpha = a; c.fillStyle = '#f2c050'; c.beginPath(); c.arc(x, y, 14, 0, 7); c.fill(); c.restore(); M.label(c, String(yr), x, y - 40, 44, '#f2e8d2', a); D.tag(c, s, x, y + (i % 2 ? 110 : 70), 24, '#fff4e0', a); });
+  [[1672, 'OLD WATER LINE'], [1815, 'NEW DUTCH WATER LINE'], [1880, 'DEFENCE LINE OF AMSTERDAM'], [2021, 'UNESCO']].forEach(([yr, s], i) => { const x = lerp(x0, x1, (yr - 1672) / (2021 - 1672)), a = clamp((p - (yr - 1672) / 349 * .92) * 8 + .01); c.save(); c.globalAlpha = a; c.fillStyle = '#f2c050'; c.beginPath(); c.arc(x, y, 14, 0, 7); c.fill(); c.restore(); M.label(c, String(yr), x, y - 40, 44, '#f2e8d2', a); D.tag(c, s, x, y + (i % 2 ? 110 : 70), 24, '#fff4e0', a); });
   D.title(c, 'CENTURIES OF WATER DEFENCE', '', clamp(lt / .5)); M.vignette(c, .5); }));
 // ---------- 119 new_line ----------
 sh(119, (t, lt, d) => { const A = lt < 4.6;

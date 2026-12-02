@@ -37,7 +37,7 @@ sh(93, (t, lt, d) => { const A = lt < 3.9;
     ct('winter', l2, d - 3.9, [-4, 3.6, 48, 2, 2.2, 39], [-2, 3.4, 47, 4, 2.2, 39], [44, 42]); } });
 // ---------- 94 ice_work ----------
 sh(94, (t, lt, d) => { K.winter('winter', { target: [7980, 0, 4010] }); ws(); const H = [[-22, 10], [-18, 12], [-14, 9.5]]; H.forEach(([x, z], i) => { U.holes[i].position.set(x, .53, z); U.holes[i].scale.setScalar(.9 + i * .2); });
-  stand(U.wWork.slice(0, 5), t, [[-23.6, 10.2, [1, 0], .5, 'chop'], [-20.6, 10.4, [-1, .2], .5, 'chop'], [-18, 13.8, [0, -1], .5, 'chop'], [-14, 11.4, [0, -1], .5, 'chop'], [-12.4, 9.4, [-1, 0], .5, 'chop']], { ap: { rate: 4 } });
+  stand(U.wWork.slice(0, 5), t, [[-23.6, 10.2, [1, 0], .5, 'chop'], [-20.6, 10.4, [-1, .2], .5, 'chop'], [-18, 14.4, [0, -1], .5, 'chop'], [-14, 11.4, [0, -1], .5, 'chop'], [-12.4, 9.4, [-1, 0], .5, 'chop']], { ap: { rate: 4 } });
   stand(U.wDu.slice(0, 2), t, [[-26, 14, [.6, -1], .5, 'pikeUp'], [-10, 15, [-.6, -1], .5, 'shoulder']]); U.floes.slice(0, 6).forEach((f, i) => f.position.set(-22 + (i % 3) * 3.6 + .5, .56, 10.5 + Math.floor(i / 3) * .9));
   ct('winter', lt, d, [-17, 2.6, 20, -18, 1, 10.5], [-18.5, 2.4, 19.5, -18, 1, 10.5], [42, 40]); overlay(c => cap(c, 'BREAKING THE ICE', 'WINTER WORK ON THE WATER LINE', fade(lt, d) * clamp((lt - .4) / .4))); });
 // ---------- 95 labourers ----------
@@ -84,11 +84,11 @@ sh(104, (t, lt, d) => { K.winter('grey', { thaw: true, target: [7980, 0, 4020] }
   column(U.wFr.slice(0, 18), t, -10, 0, [-1, 0], 0, { cols: 3, sp: 1.4, rs: 1.7, y: .5, walk: false }); U.wFr.slice(0, 18).forEach(m => { if (m.userData.pike) X.act(m, t, 'pikeUp'); });
   stand(U.wDu.slice(0, 6), t, [[-60, 38.6, [1, -.4], 1.6, 'aimMusket'], [-58, 38.8, [1, -.4], 1.6, 'aimMusket'], [-56, 39, [1, -.4], 1.6, 'aimMusket'], [-62, 41.4, [1, -.4], 1.6, 'pikeUp'], [-54, 41.2, [1, -.4], 1.6, 'pikeUp'], [-64, 39.2, [1, -.4], 1.6]]);
   U.wSmoke.forEach((s, i) => { s.visible = true; s.userData.update(lt + i, wp('winter', -58 + i * 2, 3.2, 38)); });
-  ct('winter', lt, d, [-30, 34, 84, -26, 0, 20], [-26, 32, 82, -22, 0, 20], [52, 50]); overlay(c => { const a = fade(lt, d) * clamp((lt - .5) / .3); K.pin(c, 'winter', [-58, 2, 39], 'DUTCH TROOPS AHEAD', a); K.pin(c, 'winter', [12, .6, 20], 'ICE BREAKING BEHIND', a * clamp((lt - 1.6) / .3)); }); });
+  ct('winter', lt, d, [-30, 34, 84, -26, 0, 20], [-26, 32, 82, -22, 0, 20], [52, 50]); overlay(c => { const a = fade(lt, d) * clamp((lt - .5) / .3); K.pin(c, 'winter', [-58, 2, 39], 'DUTCH TROOPS AHEAD', a, { up: 140 }); K.pin(c, 'winter', [12, .6, 20], 'ICE BREAKING BEHIND', a * clamp((lt - 1.6) / .3)); }); });
 // ---------- 105 no_return ----------
 sh(105, (t, lt, d) => { K.winter('grey', { thaw: true, target: [8030, 0, 4000] }); ws(); U.channel.visible = true; U.channel.position.set(40, .53, 0); U.floes.forEach((f, i) => f.position.set(40 + Math.sin(i * 2) * .7, .56, -20 + i * 2.2));
   const off = U.wFr[1]; stand([off], t, [[30, 0, [1, .1], .5, 'lookDown']]); stand(U.wFr.slice(2, 6), t, [[28, 2, [1, 0], .5], [27, -2, [1, .2], .5], [26, 1, [-1, 0], .5], [25, -1, [1, 0], .5]]);
-  ct('winter', lt, d, [26.6, 2.0, 2.4, 40, .8, -2], [27, 2.0, 2.2, 40, .8, -3], [40, 38]); overlay(c => bigText(c, ['NO WAY BACK IF THE ICE WENT'], fade(lt, d) * clamp((lt - .8) / .4), { y: 150, size: 42 })); });
+  ct('winter', lt, d, [22.5, 2.3, 5.5, 34, .8, -2], [23, 2.3, 5.2, 34, .8, -3], [42, 40]); overlay(c => bigText(c, ['NO WAY BACK IF THE ICE WENT'], fade(lt, d) * clamp((lt - .8) / .4), { y: 150, size: 42 })); });
 // ---------- 106 withdrew ----------
 sh(106, (t, lt, d) => { K.winter('winter', { thaw: true, target: [8120, 0, 4000] }); ws(); const p = lt * 1.6; column(U.wFr.slice(0, 18), t, 150 + p, 0, [1, 0], 0, { cols: 3, sp: 1.3, rs: 1.7, y: .5 }); U.wFr.slice(0, 18).forEach(m => { if (m.userData.pike) X.act(m, t, 'pikeUp'); });
   ct('winter', lt, d, [134, 2.4, 8, 190, 6, 0], [136, 2.4, 7, 190, 6, 0], [42, 42]); overlay(c => cap(c, 'BACK TOWARD WOERDEN', '', fade(lt, d) * clamp((lt - .3) / .4))); });

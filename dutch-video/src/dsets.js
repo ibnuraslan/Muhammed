@@ -171,7 +171,7 @@ export function frontSet(o = {}) { const g = L.addSet('front', ...POS.front); fi
   U.beggars = addAll(g, crowd(8, 650, (i, s) => X.figure({ u: 'beggar', seed: s, musket: true })));
   U.spFlag = poleFlag(4, X.flagsDraw.spain); g.add(U.spFlag);
   U.splash = fx(L.smoke(V3(), { n: 18, color: 0xe8f2f6, wind: [0, 0], rise: 2.2, size: .4, grow: 2, life: 1, opacity: .8 }));
-  U.gsmoke = [0, 1, 2].map(() => fx(L.smoke(V3(), { n: 26, color: 0xd8d8d0, wind: [2, .5], rise: 3, size: 1.2, grow: 4, life: 3, opacity: .85 })));
+  U.gsmoke = [0, 1, 2].map(() => fx(L.smoke(V3(), { n: 26, color: 0x8a8a84, wind: [2, .5], rise: 3, size: 1.2, grow: 4, life: 3, opacity: .85 })));
   hide(U.fr, U.du, U.frOfficer, U.frHorses, U.frCannon, U.frCart, U.frCart2, U.spain, U.beggars, U.supply, U.rowboat, U.frRider, U.spFlag);
   return g; }
 
@@ -282,7 +282,7 @@ export function winterSet() { const g = L.addSet('winter', ...POS.winter); L.gro
   const bc = X.church({ th: 22, spire: 12 }); at(bc, -300, 1.4, 70, 0); g.add(bc);
   U.bFire = [0, 1, 2, 3].map(i => { const f = L.fire(16, 5); f.position.set(-325 + i * 14, 6, 26 + (i % 2) * 20); g.add(f); U.fires.push(f); return f; });
   U.bSmoke = [0, 1, 2].map(() => fx(L.smoke(V3(), { n: 40, color: 0x2a2624, wind: [2, .5], rise: 26, size: 3, grow: 4, life: 7, opacity: .8 })));
-  U.ruin = [0, 1, 2].map(i => { const r = new THREE.Group(), ch = mat(0x2a2420, 1); mesh(new THREE.BoxGeometry(6, 3, .4), ch, [0, 1.5, -4], [0, 0, .05], r); mesh(new THREE.BoxGeometry(.4, 4.5, 8), ch, [3, 2.2, 0], [0, 0, -.06], r); for (let k = 0; k < 6; k++) mesh(new THREE.BoxGeometry(.2, .2, 3), ch, [(k - 3) * .9, .3, (k % 2) * 1.5], [k, k * .7, .3], r); g.add(r); return r; });
+  U.ruin = [0, 1, 2].map(i => { const r = new THREE.Group(), ch = mat(0x3a2e28, 1), br = X.brickMat('#5a3428', [2, 1]); mesh(new THREE.BoxGeometry(6, 2.4, .4), br, [0, 1.2, -4], [0, 0, .05], r); mesh(new THREE.BoxGeometry(.4, 3.2, 8), br, [3, 1.6, 0], [0, 0, -.06], r); for (let k = 0; k < 6; k++) mesh(new THREE.BoxGeometry(.2, .2, 3), ch, [(k - 3) * .9, .3, (k % 2) * 1.5], [k, k * .7, .3], r); g.add(r); return r; });
   // landscape: bare willows, windmills with snow, poplars
   for (let i = 0; i < 50; i++) { const r = rng(i + 2400); const w = X.willow(i + 2400, { bare: true }); at(w, -250 + r() * 420, 0, -200 + r() * 400, r() * 6); if (Math.abs(w.position.z - 40) > 8) g.add(w); }
   for (let i = 0; i < 20; i++) { const w = X.willow(i + 2500, { bare: true }); at(w, -240 + i * 20, 1.6, 44.5); if (Math.abs(-240 + i * 20) > 25) g.add(w); }
