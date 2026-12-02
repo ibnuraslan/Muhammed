@@ -222,6 +222,8 @@ export function person(o = {}) {
     if (g.userData.goggles) { g.userData.goggles.rotation.set(0, 0, -.35); g.userData.goggles.position.set(.07, .095, 0); }
   };
   g.userData.pose(0);
+  // eyes sit slightly forward so they read at film distance (coordinator eye fix)
+  g.traverse(q => { const ey = q.userData && q.userData.eyes; if (!ey || q.userData.eyeFix) return; q.userData.eyeFix = 1; const S0 = ey[0].geometry.parameters.radius / .14; ey.forEach((e, k) => { e.position.x += .09 * S0; e.scale.setScalar(1.15); const l = q.userData.lids && q.userData.lids[k]; if (l) { l.position.x += .09 * S0; l.scale.setScalar(1.15); } }); });
   const sc = o.height || ((male ? 1.0 : .94) + r() * .05); g.scale.setScalar(sc);
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   return g; }
