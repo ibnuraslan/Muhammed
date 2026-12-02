@@ -295,20 +295,20 @@ def s18(out):
     """Peggy and Pye carry grocery bags in from the carport (track past the porch, from the yard)."""
     carr, trep = alt_world(grove=False)
     T.sun_key(elev=30, azim=-60, energy=2.2)
-    W = carr["world"]; cx, cy, _ = carr["carport"]
-    pc = W((cx - 0.6, -1.5, 0))
-    a = tk.Fig("peggy", "woman", "w_casual").place(tuple(pc), 90).walk(0.15)
-    b = tk.Fig("pye", "man", "work").place(tuple(W((cx + 0.6, -2.6, 0))), 90).walk(0.62)
+    W = carr["world"]; cx, cy, _ = carr["carport"]; d = carr["d"]
+    a = tk.Fig("peggy", "woman", "w_casual").place(tuple(W((cx - 2.6, -d / 2 - 1.3, 0))), 270).walk(0.15)
+    b = tk.Fig("pye", "man", "work").place(tuple(W((cx - 1.2, -d / 2 - 1.6, 0))), 270).walk(0.62)
     bag_m = rk.mat("paper_bag", (0.55, 0.45, 0.32), 0.85)
     for f in (a, b):
         bpy.context.view_layer.update()
-        hnd = f.h.arm.matrix_world @ f.h.arm.pose.bones["wrist.R"].tail
-        f.reach("R", hnd + Vector((0, -0.05, 0.25)), elbow=(0.5, 0.3, -1))
+        sh = f.h.bone_head("upperarm01.L")
+        tgt = sh + Vector((-0.28, 0.0, -0.32))
+        f.reach("L", tgt, elbow=(0.6, 0.3, -1))
         bpy.context.view_layer.update()
-        hnd = f.h.arm.matrix_world @ f.h.arm.pose.bones["wrist.R"].tail
-        T.box(f.name + "_bag", tuple(hnd + Vector((0, -0.17, -0.02))), (0.3, 0.2, 0.42), bag_m, bevel=0.01)
-    rk.camera(tuple(W((cx - 6, -12, 2.2))), tuple(W((cx, -2, 1.0))), lens=40)
-    return finish(out, center=tuple(W((cx, 0, 0))), extent=10, fig_target=tuple(W((cx, -2, 1))), luma=17)
+        hnd = f.h.bone_tail("wrist.L")
+        T.box(f.name + "_bag", tuple(hnd + Vector((-0.1, -0.03, -0.02))), (0.2, 0.3, 0.4), bag_m, bevel=0.01)
+    rk.camera(tuple(W((cx - 5.5, -d / 2 - 9.5, 1.9))), tuple(W((cx - 2.2, -d / 2 - 1.2, 1.0))), lens=36)
+    return finish(out, center=tuple(W((cx - 2, -d / 2, 0))), extent=10, fig_target=tuple(W((cx - 2, -d / 2 - 1.4, 1))), luma=17)
 
 
 @shot("P1-19")
