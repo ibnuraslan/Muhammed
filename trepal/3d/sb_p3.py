@@ -124,18 +124,14 @@ def s06(out):
     K = T.kitchen()
     x, y, z = K["counter"]
     g, b = T.carrier8((x + 0.6, y - 0.05, z), rz=-8)
-    try:
-        tk.ph("desk_lamp_arm_01", (x + 1.1, y + 0.05, z), height=0.5)
-    except Exception:
-        pass
-    rk.spot("worklamp", (x + 0.9, y - 0.2, z + 0.55), (x + 0.6, y - 0.05, z), 80, (1.0, 0.85, 0.6), 40, 0.5, 0.05)
-    rk.camera((x - 1.6, y - 3.6, 1.7), (x + 0.2, y, 0.9), lens=26)
+    rk.spot("worklamp", (x + 0.9, y - 0.4, z + 0.8), (x + 0.6, y - 0.05, z), 160, (1.0, 0.85, 0.6), 35, 0.5, 0.05)
+    rk.camera((x - 0.5, y - 2.3, 1.45), (x + 0.45, y, 1.0), lens=30)
     return finish(out, center=(x, y - 1, 0), extent=6, luma=17)
 
 
 def carrier_top(highlight):
     T.exp_slab()
-    g, b = T.carrier8((0, 0, 0), rz=0)
+    g, b = T.carrier8((0, 0, 0), rz=0, handle=False)
     for k, parts in b:
         if k in highlight:
             T.hot(parts)
@@ -147,7 +143,7 @@ def carrier_top(highlight):
 @shot("P3-07")
 def s07(out):
     carrier_top(("empty",))
-    rk.camera((0.0, -0.32, 0.62), (0, 0, 0.08), lens=40)
+    rk.camera((0.0, -0.12, 0.72), (0, 0, 0.06), lens=40)
     return exp_finish(out)
 
 
@@ -155,15 +151,15 @@ def s07(out):
 def s08(out):
     T.box("floor", (0, 0, -0.05), (2, 2, 0.1), T.tex("old_linoleum_flooring_01", 0.8))
     g, b = T.carrier8((0, 0, 0))
-    rk.area("k", (-0.3, -0.5, 0.8), (0.05, 0.04, 0.2), 0.3, 18, (1.0, 0.8, 0.55))
-    rk.camera((-0.32, -0.36, 0.3), (0.05, 0.03, 0.22), lens=60, fstop=4.0)
+    rk.area("k", (-0.3, -0.5, 0.8), (0, -0.04, 0.22), 0.3, 18, (1.0, 0.8, 0.55))
+    rk.camera((-0.12, -0.42, 0.42), (-0.02, -0.04, 0.2), lens=55, fstop=5.0)
     return finish(out, center=(0, 0, 0.1), extent=1.5, luma=22)
 
 
 @shot("P3-09")
 def s09(out):
     carrier_top(("broken",))
-    rk.camera((0.12, -0.3, 0.55), (0.06, 0.02, 0.05), lens=45)
+    rk.camera((0.02, -0.14, 0.62), (0.02, 0.0, 0.05), lens=40)
     return exp_finish(out)
 
 

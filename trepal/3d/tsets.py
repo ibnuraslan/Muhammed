@@ -913,7 +913,7 @@ def kitchen():
     return dict(counter=(-0.85, y - 0.1, 0.94), table=(0.2, -0.6, 0.76), fridge=(2.75, y, 0))
 
 
-def carrier8(loc, rz=0.0, empties=4, full=3, broken=1, accent_full=False):
+def carrier8(loc, rz=0.0, empties=4, full=3, broken=1, accent_full=False, handle=True):
     """Cardboard 8-bottle carrier with dividers; bottles in slots: empty / full (cap) / broken (base + shards)."""
     card = mat("carrier_card", (0.55, 0.46, 0.34), 0.85)
     p = [box("car_base", (0, 0, 0.004), (0.29, 0.15, 0.008), card)]
@@ -921,12 +921,15 @@ def carrier8(loc, rz=0.0, empties=4, full=3, broken=1, accent_full=False):
         p.append(box("car_end", (sx, 0, 0.09), (0.006, 0.15, 0.18), card))
     for sy in (-0.076, 0.076):
         p.append(box("car_side", (0, sy, 0.06), (0.29, 0.006, 0.12), card))
-    p.append(box("car_mid", (0, 0, 0.14), (0.29, 0.006, 0.28), card))
-    p.append(box("car_handle", (0, 0, 0.29), (0.12, 0.008, 0.03), card))
+    if handle:
+        p.append(box("car_mid", (0, 0, 0.14), (0.29, 0.006, 0.28), card))
+        p.append(box("car_handle", (0, 0, 0.29), (0.12, 0.008, 0.03), card))
+    else:
+        p.append(box("car_mid", (0, 0, 0.06), (0.29, 0.006, 0.12), card))
     for k in range(1, 4):
         p.append(box("car_div", (-0.146 + k * 0.073, 0, 0.06), (0.004, 0.15, 0.12), card))
     slots = [(-0.11 + i * 0.073, s * 0.037) for s in (-1, 1) for i in range(4)]
-    kinds = ["empty"] * empties + ["full"] * full + ["broken"] * broken
+    kinds = ["full"] * full + ["broken"] * broken + ["empty"] * empties     # front row (-Y): full + broken
     bottles = []
     for (x, y), k in zip(slots, kinds):
         if k == "broken":
