@@ -760,6 +760,8 @@ for i, r in enumerate(PROTS):
         C = Mp @ Vector((0, 0, 0.74))
         sh = Wh(r, "upperarm01.L"); appr = (C - sh); appr = (appr - ax * appr.dot(ax)).normalized()
         grip_object(r, "L", f, pole, C - appr * 0.024, appr)
+        if f in (2556, 2636, 2716):
+            fs(f); log("POLE L grip", r.name, f, "palm-axis mm", round(((Wh(r, "wrist.L").lerp(Wh(r, "finger3-1.L"), 0.55)) - C).length * 1000))
     for f, yw, pt in ((2556, 4 * (i % 2) - 2, -2), (2600, -10 + 6 * i, 0), (2640, 8 - 5 * i, -3), (2680, -6 + 4 * i, -1), (2725, 0, -2)):
         key_head(ctrl, f, yw, pt)
     for f in range(2556, 2726, 20):

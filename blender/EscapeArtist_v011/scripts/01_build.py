@@ -604,6 +604,7 @@ lamp_g.visible_shadow = False
 SIGN_COLS = [(0.98, 0.80, 0.02), (0.02, 0.55, 0.95), (0.95, 0.95, 0.92), (0.95, 0.20, 0.50)]
 for k_, colr in enumerate(SIGN_COLS):
     pole = cyl("PROT_Pole%d" % (k_ + 1), 0.024, 1.9, (0, 0, 0.95), mat("M_SignPole", (0.08, 0.04, 0.02), rough=0.5), verts=20)
+    pole.data.transform(Matrix.Translation((0, 0, 0.95))); pole.location = (0, 0, 0)     # pivot at the pole's foot (0..1.9 m)
     bd = box("PROT_Sign%d" % (k_ + 1), (0.62, 0.015, 0.44), (0, -0.028, 1.66), mat("M_Sign%d" % k_, colr, rough=0.55), bevel=0.006)
     bd.parent = pole; to_col(bd, C_YARD); to_col(pole, C_YARD)
     pole.location = (-30 + k_, -30, 0)
