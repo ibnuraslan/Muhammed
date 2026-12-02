@@ -349,10 +349,13 @@ def s25(out):
     T.box("strip", (0, 0, 0.03), (4.4, 0.25, 0.06), rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7))
     for k in range(22):
         T.box("tick", (-2.1 + k * 0.2, 0, 0.065), (0.015, 0.25, 0.01), rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
-    T.tile("expo", (-2.1, -0.45, 0), "DAY 0", size=(0.5, 0.3, 0.06), font_size=0.09)
-    T.tile("symp", (-1.6, 0.45, 0), "DAYS 1-3", size=(0.6, 0.3, 0.06), font_size=0.09)
-    T.tile("hair", (1.7, 0.45, 0), "WEEKS LATER", size=(0.85, 0.3, 0.06), hot_=True, font_size=0.09)
-    rk.camera((0.0, -3.0, 2.6), (0, 0, 0), lens=36)
+    T.tile("expo", (-1.95, -0.5, 0), "DAY 0", size=(0.75, 0.38, 0.06), font_size=0.13)
+    T.tile("symp", (-1.35, 0.5, 0), "DAYS 1-3", size=(0.95, 0.38, 0.06), font_size=0.13)
+    T.tile("hair", (1.55, 0.5, 0), "WEEKS LATER", size=(1.25, 0.38, 0.06), hot_=True, font_size=0.13)
+    pin = rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6)
+    for x, y in ((-2.1, -0.25), (-1.5, 0.25), (1.7, 0.25)):
+        T.cyl("tl_pin", (x, y * 0.4, 0.06), (x, y, 0.06), 0.012, pin, verts=8)
+    rk.camera((0.0, -3.4, 3.4), (0, 0, 0), lens=32)
     return exp_finish(out)
 
 
