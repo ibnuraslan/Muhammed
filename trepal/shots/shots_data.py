@@ -94,7 +94,7 @@ PARTS[2] = dict(title="The illness", shots=[
       "Living room, afternoon: Peggy sits forward on the sofa edge, one hand on her chest; a glass on the side table.",
       'date("OCTOBER 1988")', "TV murmur, heartbeat bed"),
     S("pain in her chest and limbs,", "CRH", "CIN", "ORBIT R slow-fast",
-      "She tries to stand, steadying herself on the armrest; Pye moves in from the kitchen doorway.",
+      "She has stood up and sways, bent forward by the sofa; Pye hurries in toward her.",
       "", "breath"),
     S("difficulty breathing.", "EXP", "EXP", "TOP-DOWN slab, pulse",
       "A neutral body silhouette on the slab; chest, arms and legs light up #E3FF00 in turn.",
