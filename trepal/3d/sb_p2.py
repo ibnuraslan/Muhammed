@@ -304,7 +304,7 @@ def s21(out):
     # two icon tiles (tongue / nose shapes as simple engraved words on tiles), both dimmed with a bar across
     for i, (x, lab) in enumerate(((-0.45, "TASTE"), (0.45, "SMELL"))):
         T.tile(f"ic{i}", (x, 0, 0), lab, size=(0.75, 0.5, 0.1), dim=True, font_size=0.12)
-        T.box(f"bar{i}", (x, 0, 0.115), (0.85, 0.05, 0.02), T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6), rot=(0, 0, math.radians(-30)))
+        T.box(f"bar{i}", (x, 0, 0.112), (0.78, 0.022, 0.012), T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6))
     rk.camera((0, -1.9, 2.0), (0, 0, 0), lens=40)
     return exp_finish(out)
 
