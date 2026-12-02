@@ -52,6 +52,14 @@ def alt_world(lit_trepal=False, lit_carr=False, grove=True, dress=True, seed=0):
     return carr, trep
 
 
+def clear_near(xy, r):
+    """Hide table settings (plates, glasses) within r of a macro target so nothing blurs across the frame."""
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and (o.name.startswith("bq_plate") or o.name.startswith("bq_glass")):
+            if (Vector((o.location.x, o.location.y)) - Vector(xy)).length < r:
+                o.hide_render = True
+
+
 # ================================================================================================ the hook
 @shot("P1-01")
 def s01(out):
@@ -140,8 +148,9 @@ def s05(out):
     T.box("card2", (0.27, -0.28, 0.771), (0.1, 0.15, 0.002), cards[1], rot=(0, 0, math.radians(-8)))
     env = T.box("envelope", (0.0, -0.42, 0.772), (0.2, 0.11, 0.004), rk.mat("env_paper", (0.75, 0.72, 0.64), 0.8), rot=(0, 0, math.radians(-12)))
     T.box("env_flap", (0.0, -0.39, 0.775), (0.19, 0.05, 0.002), rk.mat("env_paper2", (0.7, 0.67, 0.6), 0.8), rot=(0, 0, math.radians(-12)))
+    clear_near((0.12, -0.36), 0.35)
     rk.spot("macro_key", (0.5, -0.8, 1.4), (0.12, -0.36, 0.77), 60, (1.0, 0.82, 0.55), 30, 0.6, 0.15)
-    rk.camera((0.42, -0.78, 0.9), (0.12, -0.36, 0.77), lens=50, fstop=6.3)
+    rk.camera((0.36, -0.72, 1.12), (0.13, -0.33, 0.77), lens=50, fstop=6.3)
     return finish(out, center=(0, 0, 0.8), extent=3, luma=22)
 
 
@@ -174,8 +183,9 @@ def s07(out):
     T.lathe("cork", [(0, 0), (0.007, 0), (0.0075, 0.018), (0, 0.018)], rk.mat("cork", (0.45, 0.32, 0.2), 0.9), (-0.05, -0.5, 0.85))
     bpy.ops.mesh.primitive_torus_add(major_radius=0.05, minor_radius=0.003, location=(-0.3, -0.52, 0.769))
     bpy.context.active_object.data.materials.append(rk.mat("string", (0.7, 0.66, 0.58), 0.9))
+    clear_near((-0.05, -0.42), 0.4)
     rk.spot("macro_key", (-0.4, -0.9, 1.5), (-0.05, -0.42, 0.77), 60, (1.0, 0.82, 0.55), 30, 0.6, 0.15)
-    rk.camera((-0.55, -0.85, 0.95), (-0.05, -0.42, 0.775), lens=50, fstop=6.3)
+    rk.camera((-0.5, -0.88, 1.15), (-0.05, -0.4, 0.775), lens=45, fstop=6.3)
     return finish(out, center=(0, 0, 0.8), extent=3, luma=22)
 
 

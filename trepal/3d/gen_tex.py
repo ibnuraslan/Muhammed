@@ -47,11 +47,11 @@ def calendar(name="calendar_1988.png", w=1024, h=1400):
     im.save(os.path.join(OUT, name.replace(".png", "_struck.png")))
 
 
-def card(name, w=600, h=900, seed=1, base=(228, 222, 204)):
+def card(name, w=600, h=900, seed=1, base=(246, 241, 226)):
     rng = random.Random(seed)
     im = Image.new("RGB", (w, h), base); d = ImageDraw.Draw(im)
     d.rectangle([20, 20, w - 20, h - 20], outline=(70, 66, 58), width=4)
-    d.rectangle([60, 80, w - 60, int(h * 0.45)], fill=(150, 145, 132))
+    d.rectangle([60, 80, w - 60, int(h * 0.45)], fill=(205, 198, 182)); d.ellipse([w // 2 - 80, 110, w // 2 + 80, int(h * 0.42)], fill=(170, 163, 148))
     lines(d, 60, int(h * 0.52), w - 60, 7, 44, rng, size=24)
     im = im.filter(ImageFilter.GaussianBlur(1.8)); im.save(os.path.join(OUT, name))
 
