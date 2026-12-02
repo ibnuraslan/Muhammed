@@ -82,13 +82,21 @@ def s05(out):
 
 @shot("P2-06")
 def s06(out):
-    T.room("corr", (3.2, 18), floor="floor_tiles_06", wall="painted_plaster_wall", wall_tint=(0.86, 0.88, 0.86), walls=("left", "right"))
+    T.room("corr", (3.2, 18), floor="linoleum_brown", wall="painted_plaster_wall", wall_tint=(0.86, 0.88, 0.86), walls=("left", "right"))
     for k in range(6):
         rk.area("corr_light", (0, -7 + k * 3, 2.6), (0, -7 + k * 3, 0), 0.8, 160, (0.95, 0.96, 1.0))
         T.door(f"cd{k}", (-1.54, -6 + k * 3, 0), (1, 0, 0), w=1.0, color=(0.55, 0.55, 0.5))
-    T.box("exit_glow", (0, 9.0, 1.2), (2.2, 0.1, 2.4), rk.M()["win"])
+    T.box("exit_sky", (0, 9.4, 1.3), (3.0, 0.1, 2.8), rk.emission("exit_day", (1.0, 0.85, 0.65), 2.2))
+    alu = rk.mat("alu_frame", (0.55, 0.55, 0.52), 0.35, 0.8)
+    for x in (-1.1, 0.0, 1.1):
+        T.box("exit_mull", (x, 9.0, 1.2), (0.07, 0.07, 2.4), alu)
+    T.box("exit_head", (0, 9.0, 2.43), (2.3, 0.08, 0.1), alu); T.box("exit_bar", (0, 8.97, 1.05), (2.2, 0.04, 0.05), alu)
+    rk.area("exit_spill", (0, 8.6, 1.6), (0, 2, 0.4), 2.0, 300, (1.0, 0.82, 0.55))
     p = tk.Fig("peggy", "woman", "w_blouse").place((-0.3, 1.0, 0), 180).walk(0.3, stride=14)
-    y = tk.Fig("pye", "man", "work").place((0.45, 0.8, 0), 180).walk(0.75)
+    y = tk.Fig("pye", "man", "work").place((0.45, 0.8, 0), 180).walk(0.75, swing=6)
+    bpy.context.view_layer.update()
+    w = y.h.bone_tail("wrist.R")
+    T.box("hosp_bag", (w.x, w.y, w.z - 0.2), (0.12, 0.38, 0.28), rk.mat("bag_vinyl", (0.2, 0.18, 0.16), 0.5), bevel=0.02)
     rk.camera((0.2, -5.5, 1.7), (0.1, 2.0, 1.1), lens=40)
     return finish(out, center=(0, 0, 0), extent=8, fig_target=(0, 1, 1), luma=14, key_from=(1, -4, 3))
 

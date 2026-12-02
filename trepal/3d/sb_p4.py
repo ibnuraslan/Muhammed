@@ -51,7 +51,7 @@ def p4_02(out):
 
 @shot("P4-03")
 def p4_03(out):
-    T.room("corr", (3.2, 16), floor="floor_tiles_06", wall="painted_plaster_wall", wall_tint=(0.86, 0.88, 0.86), walls=("left", "right"))
+    T.room("corr", (3.2, 16), floor="linoleum_brown", wall="painted_plaster_wall", wall_tint=(0.86, 0.88, 0.86), walls=("left", "right"))
     for k in range(5):
         rk.area("corr_light", (0, -6 + k * 3, 2.6), (0, -6 + k * 3, 0), 0.8, 120, (0.95, 0.96, 1.0))
     for k, y in enumerate((-1.0, 2.0)):
