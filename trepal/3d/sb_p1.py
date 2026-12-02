@@ -372,7 +372,7 @@ def s22(out):
     T.sun_key(elev=6, azim=-120, energy=1.2, color=(1.0, 0.45, 0.15))
     W = carr["world"]
     rk.point("carr_porch_light", tuple(W((-14 * 0.12, -4.5 - 0.7, 2.4))), 150, (1.0, 0.6, 0.25), 0.1)
-    rk.camera((-30, -36, 15), (-8, 0, 0), lens=36)
+    rk.camera((-36, -33, 14), (-8, 0, 0), lens=36)
     return finish(out, center=(-8, 0, 0), extent=26, luma=13)
 
 
