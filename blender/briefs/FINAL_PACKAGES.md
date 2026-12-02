@@ -141,3 +141,4 @@ Check each film's CREDITS.md for any other CC-BY asset before captioning.
 | 28 | ToucanBeak | claude/rebuild28-toucan-beak: blender/ToucanBeak_v010/ToucanBeak_v010_60fps.blend (client-approved, Render check PASS; CC-BY credits) | 1–1932 |
 | 32 | GoatOwner | claude/rebuild32-goat-owner: blender/GoatOwner_v010/GoatOwner_v010_60fps.blend (client-approved, Render check PASS) | 1–1793 |
 | 35 | TitanicIceberg | claude/rebuild35-titanic-iceberg: blender/TitanicIceberg_v015/TitanicIceberg_v015_60fps.blend (client-approved, Render check PASS; CC-BY credits) | 1–1464 |
+| 34 | EscapeArtist | claude/rebuild34-escape-artist: blender/EscapeArtist_v011/EscapeArtist_v011_60fps.blend (client-approved, Render check PASS) | 1–2815 |
