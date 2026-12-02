@@ -199,6 +199,16 @@ M_SASH = fabric("M_PopeSash", (0.95, 0.94, 0.90), scale=900, bump=0.25)
 for c in POPE.children:
     if c.type == 'MESH' and "casualsuit01" in c.name:
         c.data.materials.clear(); c.data.materials.append(M_WHITE_ROBE); c.name = "Pope.shirt"
+        # client fix 2: cut the shirt collar away (the cassock bodice closes the neck) and smooth the crumpled sleeve folds
+        zc = (c.matrix_world.inverted() @ (POPE.matrix_world @ POPE.data.bones["neck01"].head_local)).z - 0.035
+        bm_ = bmesh.new(); bm_.from_mesh(c.data)
+        bmesh.ops.delete(bm_, geom=[v for v in bm_.verts if v.co.z > zc and abs(v.co.x) < 0.11], context='VERTS')
+        bm_.to_mesh(c.data); bm_.free()
+        sm = c.modifiers.new("smooth_folds", 'CORRECTIVE_SMOOTH'); sm.factor = 1.0; sm.iterations = 12; sm.smooth_type = 'SIMPLE'
+        sm.use_only_smooth = True
+        i = c.modifiers.find("smooth_folds")
+        while i > c.modifiers.find("Armature") + 1:
+            c.modifiers.move(i, i - 1); i -= 1
 BONES = {b.name for b in POPE.data.bones}
 def body_pts(body, rig, exclude=("upperarm", "lowerarm", "wrist", "finger", "metacarpal", "thumb")):
     i2n = {vg.index: vg.name for vg in body.vertex_groups if vg.name in BONES}
@@ -291,6 +301,10 @@ z_sh = bz(POPE, "upperarm01.L").z
 
 BODICE = envelope_garment("Pope.bodice", POPE, PB, bz(POPE, "neck01").z - 0.005, z_waist - 0.03, 18, 56, 0.006, 0.0, 0.0, 1, 0.02, M_WHITE_ROBE, top_r=0.006,
                           weight_bones=("spine", "neck", "pelvis", "root", "breast"))   # torso bones only: no balloon round the arm
+_bs = BODICE.modifiers.new("smooth", 'CORRECTIVE_SMOOTH'); _bs.factor = 0.8; _bs.iterations = 6; _bs.smooth_type = 'SIMPLE'
+BODICE.modifiers.move(BODICE.modifiers.find("smooth"), BODICE.modifiers.find("Armature") + 1)
+_bs2 = BODICE.modifiers.new("round", 'SMOOTH'); _bs2.factor = 0.5; _bs2.iterations = 5     # round the squared shoulder corner
+BODICE.modifiers.move(BODICE.modifiers.find("round"), BODICE.modifiers.find("smooth") + 1)
 # sash: a band at the waist over the skirt top
 SASH = envelope_garment("Pope.sash", POPE, PB, z_waist + 0.05, z_waist - 0.05, 5, 56, 0.020, 0.0, 0.0, 1, 0.10, M_SASH)
 # zucchetto: a shallow white skull cap on top of the hair, Child Of the head bone

@@ -239,8 +239,9 @@ def rail_grip(f):
     C = Vector((sh.x - 0.04, RAIL_Y + 0.025, RAIL_Z + 0.017 - 0.025))      # palm on top of the bar, fingers draped over its front
     place_hand(POPE, "R", f, C, Vector((0, 0, -1)), Vector((0.0, -1.0, -0.35)).normalized(), skin=0.008)
     apply_pose(POPE, "R", "cup_hold", f)
+# client fix 2: the right hand no longer touches the rail; it hangs relaxed at his side, every finger from the preset
 for f in (1, 120, F_HIT, F_HIT + 14, 300, 440, 500, 556):
-    rail_grip(f)
+    A_P.hang("R", f, P_YAW, fwd=0.08, drop=0.46, out=0.07, ref=f)
 WAVE = [(f, (0.30 + (0.07 if k % 2 else 0.0), -0.20, 0.12 + (0.03 if k % 2 else 0.0))) for k, f in enumerate([1, 14, 28, 42, 56, 70, 84, 100, 116, 132, 148, 164, 180, 196, 212])] + [(F_HIT, (0.33, -0.20, 0.13))]
 for f, off in WAVE:
     A_P.hand("L", f, off, (0.05, -0.05, 1.0), (0.0, -1.0, 0.0), (0.45, 0.15, -0.20), P_YAW, pose="open_alarm", ref=f)
@@ -699,8 +700,8 @@ for f in range(F_SHOT2 + 18, F_HIT - 10, 20):
     ck(f, nose - BDIR * back + rightG * (0.10 + 0.25 * math.sin(math.pi * u)) + Vector((0, 0, 0.06 + lift)),
        nose.lerp(pc1.lerp(pf1, 0.5), 0.35 + 0.3 * u), 34)
 fh = face(POPE, F_HIT)
-ck(F_HIT - 4, B_HIT - BDIR * 0.95 + rightG * 0.42 + Vector((0, 0, 0.22)), B_HIT.lerp(fh, 0.55), 30)
-ck(232, B_HIT - BDIR * 0.80 + rightG * 0.38 + Vector((0, 0, 0.20)), B_HIT.lerp(fh, 0.5), 30)
+ck(F_HIT - 4, B_HIT - BDIR * 0.85 + rightG * 0.62 + Vector((0, 0, 0.42)), B_HIT.lerp(fh, 0.72), 32)
+ck(232, B_HIT - BDIR * 0.72 + rightG * 0.55 + Vector((0, 0, 0.40)), B_HIT.lerp(fh, 0.68), 32)
 # AN1: chase bullet 1 in, then down to the hand
 for f in range(233, 368, 15):
     p, d = path_pt(P1, U1(f))
@@ -710,10 +711,10 @@ ck(420, LH + Vector((0.26, -0.55, 0.18)), LH.lerp(AX + Vector((0.05, 0, 1.0)), 0
 ck(440, LH + Vector((0.30, -0.62, 0.26)), LH.lerp(AX + Vector((0.05, 0, 1.05)), 0.5), 36)
 # SQ2: close on his face and the aide behind; a slow arc; then a tilt up to the sun-bright sky
 pf = face(POPE, 441); pfe = face(POPE, 540)
-ck(441, pf + Vector((0.50, -1.25, -0.34)), pf + Vector((-0.18, 0, -0.02)), 30)
-ck(480, pf + Vector((0.35, -1.20, -0.36)), pf + Vector((-0.20, 0, -0.02)), 30)
-ck(520, pfe + Vector((0.15, -1.15, -0.34)), pfe + Vector((-0.20, 0, 0.0)), 30)
-ck(547, pfe + Vector((0.05, -1.15, -0.30)), pfe + Vector((-0.18, 0, 0.05)), 30)
+ck(441, pf + Vector((0.50, -1.15, -0.12)), pf + Vector((-0.18, 0, 0.10)), 32)
+ck(480, pf + Vector((0.35, -1.10, -0.14)), pf + Vector((-0.20, 0, 0.10)), 32)
+ck(520, pfe + Vector((0.15, -1.05, -0.12)), pfe + Vector((-0.20, 0, 0.12)), 32)
+ck(547, pfe + Vector((0.05, -1.05, -0.10)), pfe + Vector((-0.18, 0, 0.15)), 32)
 ck(556, pfe + Vector((0.0, -1.10, -0.20)), pfe + Vector((-0.10, 1.0, 3.2)), 30)
 # TH: down from the lamp to his face, the surgeon, then the steady trace
 fpT = face(POPE, 600); LC = TX + Vector((0.35, -0.25, 2.05)); MONP = TX + Vector((-0.62, 0.85, 1.45))
