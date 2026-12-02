@@ -424,9 +424,9 @@ def s30(out):
     if c_ is not None:
         c_.location.z += 0.16
     f = tk.Fig("peggy", "woman", "w_blouse")
-    tk.seat(f, (px, py + 0.75, 0.16 + 0.45), -90, lean=32, look=(px, py - 1, 0.2))
+    tk.seat(f, (px, py + 0.75, 0.16 + 0.45), -90, lean=32, look=(px, py - 1, 0.2), knees_out=0.3, hands=((px - 0.08, py + 0.25, 0.75), (px + 0.08, py + 0.25, 0.75)))
     rk.point("porch_bulb", (px, py, 2.4), 60, (1.0, 0.6, 0.25), 0.05)
-    rk.camera((px - 0.5, py - 4.0, 1.5), (px, py + 0.6, 0.9), lens=40)
+    rk.camera((px + 0.55, py - 3.6, 1.45), (px, py + 0.6, 0.85), lens=40)
     return finish(out, center=(px, py, 0), extent=6, fig_target=(px, py + 0.6, 0.9), luma=12, night=True)
 
 
