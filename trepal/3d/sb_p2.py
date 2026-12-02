@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Vector
 import tk, rk, tsets as T
-from sb_p1 import finish, alt_world, SHOTS as _S1
+from sb_p1 import finish, alt_world, clear_near, SHOTS as _S1
 
 SHOTS = {}
 
@@ -17,8 +17,9 @@ def shot(sid):
 
 
 def exp_finish(out, luma=26):
-    rk.grade()
-    return rk.render_to_luma(out, target=luma, lo=luma - 4, hi=luma + 5)
+    from sb_p1 import render_balanced
+    rk.grade(bloom=0.05)
+    return render_balanced(out, luma)
 
 
 def exp_body(name, loc, zones=(), heading=0.0):
