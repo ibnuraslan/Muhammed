@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Vector
 import tk, rk, tsets as T
-from sb_p1 import finish, alt_world
+from sb_p1 import finish, alt_world, clear_near
 from sb_p2 import exp_finish, bench_scene
 
 SHOTS = {}
