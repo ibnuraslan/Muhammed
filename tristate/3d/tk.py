@@ -129,6 +129,9 @@ def render_to_luma(path, target=16.0, lo=13.0, hi=20.0, tries=4):
         pass
     sc.render.resolution_percentage = pct; sc.cycles.samples = spp
     render(path); L = luma(path)
+    if not (lo - 2 <= L <= hi + 2):            # the quarter-res probe misjudged: one corrective full render
+        sc.view_settings.exposure += max(-2.0, min(2.0, math.log2(target / max(L, 0.2)) * 0.9))
+        render(path); L = luma(path)
     print(f"LUMA {os.path.basename(path)} {L:.1f} (view exposure {sc.view_settings.exposure:+.2f})")
     return L
 

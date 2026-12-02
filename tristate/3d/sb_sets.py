@@ -177,22 +177,89 @@ def build_GOV():
 
 
 # ----------------------------------------------------------------------------------------------- MRG temporary morgue
-def tent(name, c, w=6.0, d=10.0, h=2.4, peak=1.0, open_front=True):
-    """A white frame tent: canvas roof (two slopes), canvas side walls, steel poles."""
-    canvas = TS.cloth_white("canvas", (0.75, 0.74, 0.7), 0.2)
-    pole = T.mat("steel_pole", (0.5, 0.5, 0.48), 0.4, 1.0)
+def tent(name, c, w=6.0, d=10.0, h=2.4, peak=1.0, open_front=True, walls=0.35):
+    """White frame tent (event/disaster-response style): galvanised frame with base plates, canvas roof sagging
+    between rafters, a scalloped valance, side walls rolled up to `walls` (fraction down), guy lines to stakes."""
+    canvas = TS.cloth_white("canvas", (0.8, 0.79, 0.75), 0.15)
+    pole = T.mat("steel_pole", (0.6, 0.6, 0.58), 0.35, 1.0)
+    rope = T.mat("guy_rope", (0.7, 0.68, 0.6), 0.8)
     x, y = c
-    for s in (-1, 1):
-        r = T.box(f"{name}_roof{s}", (x + s * w / 4, y, h + peak / 2), (math.hypot(w / 2, peak) + 0.05, d, 0.02), canvas,
-                  rot=(0, math.atan2(peak, w / 2) * -s, 0))
-        T.box(f"{name}_side{s}", (x + s * w / 2, y, h / 2), (0.02, d, h), canvas)
+    ys = np.linspace(y - d / 2, y + d / 2, int(d / 2.5) + 1)
+    # roof: two slopes, each a subdivided grid sagging between rafters
+    for s_ in (-1, 1):
+        bpy.ops.mesh.primitive_grid_add(x_subdivisions=8, y_subdivisions=int(d * 4), size=1)
+        r = bpy.context.active_object; r.name = f"{name}_roof{s_}"
+        L_ = math.hypot(w / 2, peak) + 0.1
+        r.scale = (L_, d + 0.2, 1); bpy.ops.object.transform_apply(scale=True)
+        for v in r.data.vertices:
+            fy = (v.co.y + (d + 0.2) / 2) / (d / (len(ys) - 1))
+            v.co.z = -0.05 * math.sin(math.pi * (fy % 1.0)) * (1 - abs(v.co.x) / L_ * 1.6)
+        r.data.update()
+        r.rotation_euler = (0, math.atan2(peak, w / 2) * -s_, 0); r.location = (x + s_ * w / 4, y, h + peak / 2)
+        r.data.materials.append(canvas)
+        so = r.modifiers.new("so", "SOLIDIFY"); so.thickness = 0.01
+        bpy.ops.object.shade_smooth()
+        # valance: scalloped strip along the eave
+        for k in range(int(d / 0.5)):
+            T.cyl(f"{name}_val", (x + s_ * (w / 2 + 0.02), y - d / 2 + 0.25 + k * 0.5, h - 0.08), 0.25, 0.01, canvas, verts=16,
+                  rot=(0, math.pi / 2, 0)).scale = (1, 1, 1)
+        T.box(f"{name}_valstrip", (x + s_ * (w / 2 + 0.02), y, h + 0.02), (0.01, d, 0.22), canvas)
+        # rolled-up side wall
+        T.box(f"{name}_wall{s_}", (x + s_ * w / 2, y, h - h * walls / 2), (0.02, d, h * walls), canvas)
+        T.cyl(f"{name}_roll{s_}", (x + s_ * w / 2, y, h - h * walls), 0.07, d, canvas, verts=16, rot=(math.pi / 2, 0, 0))
     if not open_front:
         T.box(f"{name}_front", (x, y - d / 2, h / 2), (w, 0.02, h), canvas)
     T.box(f"{name}_back", (x, y + d / 2, h / 2), (w, 0.02, h), canvas)
-    for yy in np.linspace(y - d / 2, y + d / 2, 5):
-        for s in (-1, 1):
-            T.cyl(f"{name}_pole", (x + s * w / 2, yy, h / 2), 0.025, h, pole, verts=8)
-        T.cyl(f"{name}_ridge", (x, yy, h + peak / 2), 0.02, peak, pole, verts=8)
+    for s_ in (-1, 1):
+        g = T.box(f"{name}_gable{s_}", (x, y + s_ * d / 2, h + peak / 2), (w * 0.98, 0.02, peak), canvas)
+    for yy in ys:
+        for s_ in (-1, 1):
+            T.cyl(f"{name}_pole", (x + s_ * w / 2, yy, h / 2), 0.025, h, pole, verts=10)
+            T.box(f"{name}_plate", (x + s_ * w / 2, yy, 0.005), (0.2, 0.2, 0.01), pole)
+            p0 = V((x + s_ * w / 2, yy, h - 0.1)); p1 = V((x + s_ * (w / 2 + 1.6), yy, 0.0)); d_ = p1 - p0
+            rp = T.cyl(f"{name}_guy", tuple((p0 + p1) / 2), 0.004, d_.length, rope, verts=6); rp.rotation_euler = d_.to_track_quat('Z', 'Y').to_euler()
+            T.cyl(f"{name}_stake", tuple(p1 + V((0, 0, 0.08))), 0.012, 0.18, pole, verts=6)
+            for s2 in (-1, 1):            # rafters
+                pa = V((x + s_ * w / 2, yy, h)); pb = V((x, yy, h + peak)); dd = pb - pa
+                rf = T.cyl(f"{name}_rafter", tuple((pa + pb) / 2), 0.02, dd.length, pole, verts=8); rf.rotation_euler = dd.to_track_quat('Z', 'Y').to_euler()
+                break
+    T.cyl(f"{name}_ridge", (x, y, h + peak), 0.022, d, pole, verts=8, rot=(math.pi / 2, 0, 0))
+
+
+def reefer(loc, rz=0.0, name="reefer"):
+    """53 ft refrigerated trailer: white ribbed box, nose-mounted refrigeration unit with grille, landing gear,
+    tandem axle with duals, rear doors with lock bars, mud flaps, marker lights."""
+    x, y, z = loc
+    white = T.mat("trailer_white", (0.72, 0.72, 0.7), 0.35, 0.2)
+    steel = T.mat("steel_dark", (0.12, 0.12, 0.12), 0.45, 0.8)
+    piv = T.empty(name, loc); P = []
+    L_, W_, H_ = 12.0, 2.55, 2.8
+    P.append(T.box(name + "_box", (0, 0, 1.25 + H_ / 2), (W_, L_, H_), white, bevel=0.03))
+    for k in range(40):                           # vertical ribs (side posts)
+        for s_ in (-1, 1):
+            P.append(T.box(name + "_rib", (s_ * (W_ / 2 + 0.01), -L_ / 2 + 0.15 + k * (L_ - 0.3) / 39, 1.25 + H_ / 2), (0.02, 0.05, H_ - 0.1), white))
+    for s_ in (-1, 1):
+        P.append(T.box(name + "_rail", (s_ * (W_ / 2 + 0.02), 0, 1.3), (0.03, L_, 0.12), steel))
+    P.append(T.box(name + "_unit", (0, L_ / 2 + 0.3, 2.8), (2.2, 0.55, 1.6), T.mat("unit_grey", (0.55, 0.55, 0.53), 0.4, 0.2), bevel=0.05))
+    for k in range(10):
+        P.append(T.box(name + "_grille", (0, L_ / 2 + 0.58, 2.3 + k * 0.1), (1.8, 0.01, 0.03), steel))
+    for sx in (-0.7, 0.7):
+        P.append(T.box(name + "_leg", (sx, L_ / 2 - 2.0, 0.65), (0.1, 0.1, 1.2), steel))
+        P.append(T.box(name + "_foot", (sx, L_ / 2 - 2.0, 0.05), (0.25, 0.25, 0.05), steel))
+    for yy in (-L_ / 2 + 1.0, -L_ / 2 + 2.3):
+        for s_ in (-1, 1):
+            for dual in (0.0, 0.3):
+                P += TS._wheel(f"{name}_w", (s_ * (0.95 - dual), yy, 0.5), r=0.5, w=0.26, rot=math.pi / 2)
+    for k in range(4):
+        P.append(T.cyl(name + "_lockbar", (-0.9 + k * 0.6, -L_ / 2 - 0.03, 1.25 + H_ / 2), 0.02, H_ - 0.2, steel, verts=8))
+    P.append(T.box(name + "_doorseam", (0, -L_ / 2 - 0.015, 1.25 + H_ / 2), (0.02, 0.01, H_ - 0.1), steel))
+    for s_ in (-1, 1):
+        P.append(T.box(name + "_flap", (s_ * 0.95, -L_ / 2 + 0.3, 0.45), (0.5, 0.02, 0.6), T.mat("rubber", (0.02, 0.02, 0.02), 0.8)))
+        P.append(T.box(name + "_marker", (s_ * (W_ / 2 + 0.03), -L_ / 2 + 0.2, 4.0), (0.02, 0.08, 0.05), T.emission("marker_amber", (1.0, 0.5, 0.1), 4.0)))
+    for o in P:
+        o.parent = piv
+    piv.rotation_euler.z = math.radians(rz)
+    return piv
 
 
 def build_MRG():
@@ -204,12 +271,7 @@ def build_MRG():
     for row in range(3):
         for k in range(5):
             TS.gurney((-2.2 + row * 2.2, -1.2 + k * 2.4, 0), 0 if row % 2 else 180, name=f"g{row}_{k}")
-    trl = T.tex("rusty_painted_metal", scale=0.5, name="trailer_skin")
-    T.box("reefer", (-9, 3, 2.1), (2.5, 12, 2.7), T.mat("trailer_white", (0.7, 0.7, 0.68), 0.4, 0.2), bevel=0.04)
-    T.box("reefer_unit", (-9, 9.2, 2.8), (2.2, 0.5, 1.4), T.mat("unit_grey", (0.3, 0.3, 0.3), 0.5))
-    for y in (-2.0, 7.0):
-        for s in (-1, 1):
-            TS._wheel(f"reefer_w{y}{s}", (-9 + s * 1.0, y, 0.5), r=0.5, w=0.3, rot=math.pi / 2)
+    reefer((-9.5, 3, 0), 0)
     for (x, y, rz) in ((-4.8, -4.5, 30), (4.5, -4.5, -30), (-5, 10, 150)):
         T.model("flood_lights", (x, y, 0), rz, height=2.4)
         T.spot(f"flood_{x}", (x, y, 2.5), (0, 3, 0), 3000, (1.0, 0.85, 0.65), size_deg=70, blend=0.6, soft=0.3)
@@ -245,11 +307,10 @@ def exp_slab(size=(9, 6)):
 
 # ----------------------------------------------------------------------------------------------- MAP
 def build_MAP():
-    """Stylised 3D map of the Georgia-Tennessee-Alabama corner: state shapes extruded as slabs (us-atlas 10m, from US
-    Census public-domain boundaries), Georgia raised and amber-lit, the others blue-grey; ocean = black void."""
+    """Stylised 3D relief map of the Georgia-Tennessee-Alabama corner: AWS Terrain Tiles elevation (exaggerated),
+    us-atlas state boundaries (US Census, public domain) as colour + light borders; Georgia warm amber."""
     import mapgeo
-    mapgeo.states(["Georgia", "Tennessee", "Alabama", "North Carolina", "South Carolina", "Florida", "Mississippi",
-                   "Kentucky", "Virginia"], hi=("Georgia",))
+    mapgeo.relief()
 
 
 # ----------------------------------------------------------------------------------------------- KIT kitchen (family home)

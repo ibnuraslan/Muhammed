@@ -79,3 +79,81 @@ def pin(name, lonlat=None, h=1.4, z0=0.5):
     T.sphere("pin_head_" + name, (x, y, z0 + h), 0.3, hot)
     T.point("pin_glow_" + name, (x, y, z0 + h + 0.3), 30, (0.9, 1.0, 0.3), soft=0.2)
     return V((x, y, z0))
+
+
+# ------------------------------------------------------------------------------------------------ relief map
+TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"   # AWS Terrain Tiles (public)
+
+
+def _tile(z, x, y):
+    import urllib.request
+    d = os.path.join(os.environ.get("SCRATCH", "/tmp"), "tri_cache", "terrain"); os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, f"{z}_{x}_{y}.png")
+    if not os.path.exists(p):
+        urllib.request.urlretrieve(TILES.format(z=z, x=x, y=y), p)
+    return p
+
+
+def _elev_sampler(lon0, lon1, lat0, lat1, z=7):
+    import numpy as np
+    from PIL import Image
+    def gx(lon):
+        return (lon + 180) / 360 * 2 ** z * 256
+    def gy(lat):
+        r = math.radians(lat); return (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * 2 ** z * 256
+    x0, x1 = int(gx(lon0) // 256), int(gx(lon1) // 256); y0, y1 = int(gy(lat1) // 256), int(gy(lat0) // 256)
+    mos = np.zeros(((y1 - y0 + 1) * 256, (x1 - x0 + 1) * 256), np.float32)
+    for tx in range(x0, x1 + 1):
+        for ty in range(y0, y1 + 1):
+            a = np.asarray(Image.open(_tile(z, tx, ty)).convert("RGB"), np.float32)
+            h = a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+            mos[(ty - y0) * 256:(ty - y0 + 1) * 256, (tx - x0) * 256:(tx - x0 + 1) * 256] = h
+    def f(lon, lat):
+        px = gx(lon) - x0 * 256; py = gy(lat) - y0 * 256
+        px = np.clip(px, 0, mos.shape[1] - 1).astype(int); py = np.clip(py, 0, mos.shape[0] - 1).astype(int)
+        return np.maximum(mos[py, px], 0)
+    return f
+
+
+def relief(lon0=-88.6, lon1=-82.2, lat0=32.3, lat1=36.9, n=320, exag=0.0009, hi=("Georgia",)):
+    """Terrain relief (AWS Terrain Tiles, z7) for the region, coloured per state from us-atlas boundaries: the
+    highlighted state warm amber, the others blue-grey, light state borders; dark outside the states."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+    f = _elev_sampler(lon0, lon1, lat0, lat1)
+    xa, ya = xy(lon0, lat0); xb, yb = xy(lon1, lat1)
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=n, y_subdivisions=n, size=1)
+    g = bpy.context.active_object; g.name = "relief"
+    co = np.array([v.co[:] for v in g.data.vertices])
+    u = co[:, 0] + 0.5; v_ = co[:, 1] + 0.5
+    lon = lon0 + u * (lon1 - lon0); lat = lat0 + v_ * (lat1 - lat0)
+    h = f(lon, lat)
+    X = xa + u * (xb - xa); Y = ya + v_ * (yb - ya); Z = 0.25 + h * exag
+    for vv, x_, y_, z_ in zip(g.data.vertices, X, Y, Z):
+        vv.co = (x_, y_, z_)
+    g.data.update()
+    for p in g.data.polygons:
+        p.use_smooth = True
+    # state colour map
+    W_ = 2048
+    im = Image.new("RGB", (W_, W_), (14, 16, 20)); d = ImageDraw.Draw(im)
+    topo = json.load(open(DATA)); arcs = _arcs(topo)
+    to_px = lambda lo, la: ((lo - lon0) / (lon1 - lon0) * W_, (1 - (la - lat0) / (lat1 - lat0)) * W_)
+    rings = []
+    for gm in topo["objects"]["states"]["geometries"]:
+        nm = gm["properties"]["name"]
+        polys = gm["arcs"] if gm["type"] == "MultiPolygon" else [gm["arcs"]]
+        for poly in polys:
+            ring = [to_px(lo, la) for lo, la in _ring(arcs, poly[0])]
+            if len(ring) > 3:
+                d.polygon(ring, fill=(176, 122, 52) if nm in hi else (62, 70, 84)); rings.append(ring)
+    for ring in rings:
+        d.line(ring + [ring[0]], fill=(232, 226, 210), width=4)
+    p = os.path.join(os.environ.get("SCRATCH", "/tmp"), "tri_cache", "map_states.png"); im.save(p)
+    m = bpy.data.materials.new("relief_mat"); m.use_nodes = True
+    N = m.node_tree.nodes; L = m.node_tree.links; pb = N["Principled BSDF"]
+    t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(p); t.extension = 'EXTEND'
+    L.new(t.outputs['Color'], pb.inputs['Base Color']); pb.inputs['Roughness'].default_value = 0.75
+    g.data.materials.append(m)
+    T.world((0.02, 0.022, 0.028), 1.0)
+    return g

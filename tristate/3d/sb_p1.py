@@ -79,10 +79,15 @@ def P1_04():
 
 
 def P1_05():
+    """Macro at ground level: the stained sheet's hem on the leaf litter, its mound (a human-sized covered form)
+    silhouetted against the dark tree line; a corner lifts in the wind. Nothing beneath is ever visible."""
     tsp()
-    T.look((-1.2, 10.4, 0), 6, **DUSK)
-    T.spot("sheet_rake", (2.6, 9.6, 0.6), (-1.2, 10.4, 0.1), 900, (1.0, 0.85, 0.6), 25, 0.6)
-    return dict(cams=[((-0.1, 9.5, 0.3), (-1.3, 10.5, 0.15), 32, 4.0)], luma=(11, 19))
+    c = bpy.data.objects.get("cover1"); p = c.location if c else V((-1.2, 10.4, 0))
+    TS.leaves((p.x, p.y), 1.6, 60, seed=55)
+    T.look((p.x, p.y, 0.2), 4, **DUSK)
+    T.spot("sheet_rake", (p.x + 2.5, p.y - 0.6, 0.5), (p.x, p.y, 0.15), 1800, (1.0, 0.8, 0.5), 35, 0.7)
+    T.spot("sheet_rim", (p.x - 1.5, p.y + 2.5, 1.2), (p.x, p.y, 0.2), 900, (1.0, 0.9, 0.7), 35, 0.7)
+    return dict(cams=[((p.x + 1.6, p.y - 1.7, 0.28), (p.x - 0.1, p.y + 0.1, 0.16), 45, 3.5)])
 
 
 # ============================================================================ teaser
@@ -100,8 +105,8 @@ def P1_07():
 
 def P1_08():
     tsp(); TS.propane_truck((-3.5, -11.0, 0), 80, lights=False)
-    stander("worker", (-7.1, -3.6), 90, look=(-7.1, -2.6, 1.6), name="cook",
-            act=lambda st: st.hand("R", (-6.75, -2.95, 1.45), elbow=(0.7, 0.2, -0.8)))
+    stander("worker", (-7.25, -3.3), 80, look=(-7.0, -2.7, 1.55), name="cook",
+            act=lambda st: st.hand("R", (-6.95, -2.86, 1.42), elbow=(0.3, 0.1, -1.0), hand_dir=(0.1, 1.0, 0.2)))
     T.look((-7, -3, 1), 8, **DUSK)
     return dict(cams=[((-5.4, -4.9, 1.6), (-7.2, -2.9, 1.3), 35)])
 
@@ -110,7 +115,7 @@ def P1_09():
     tsp()
     walker("worker", (-3.4, 4.1), 0, 0.6, look=(2, 4.5, 1.2), name="cook")
     T.look((-3, 4, 1), 9, **DUSK)
-    return dict(cams=[((-4.4, 7.6, 1.5), (-2.6, 3.8, 1.1), 28)])
+    return dict(cams=[((-4.4, 7.6, 1.5), (-2.6, 3.8, 1.1), 28), ((6.2, 5.0, 1.6), (9.0, 1.5, 0.9), 35, 4.0)])
 
 
 def P1_10():
@@ -133,7 +138,7 @@ def P1_12():
     tsp()
     stander("worker", (-0.8, 7.2), 95, look=(-1, 11, 0.2), name="cook")
     T.look((0, 10, 1), 12, **DUSK)
-    return dict(cams=[((6.5, 3.0, 5.6), (0.0, 10.8, 0.0), 26)])
+    return dict(cams=[((3.6, 5.8, 2.9), (0.2, 10.6, 0.0), 30), ((1.2, 8.9, 0.4), (-0.4, 10.2, 0.12), 35, 3.2)])
 
 
 def P1_13():
@@ -232,7 +237,7 @@ def P1_23():
     import mapgeo as MG
     MG.pin("NOBLE, GA", h=2.2)
     for nm in ("CHATTANOOGA",):
-        x, y = MG.xy(*MG.PLACES[nm]); T.sphere("city_" + nm, (x, y, 0.3), 0.07, T.mat("city", (0.9, 0.9, 0.85), 0.4, emit=(1, 1, 1), estr=1))
+        x, y = MG.xy(*MG.PLACES[nm]); T.sphere("city_" + nm, (x, y, 0.62), 0.14, T.mat("city", (0.9, 0.9, 0.85), 0.4, emit=(1, 1, 1), estr=1))
     x, y = MG.xy(*MG.PLACES["NOBLE, GA"])
     T.area("map_key", (x - 6, y - 10, 18), (x, y - 2, 0), 14, 6000, (1.0, 0.85, 0.6))
     T.area("map_fill", (x + 6, y + 6, 12), (x, y, 0), 14, 1500, (0.7, 0.8, 1.0))
@@ -288,19 +293,17 @@ def bldg(name, loc, w, d, h, mat, roof=True):
 
 
 def P1_24():
-    T.setup(); SS.exp_slab((10, 6))
-    hot = T.mat("exp_hot", T.YEL, 0.4, emit=T.YEL, estr=2.5); clay = T.mat("exp_clay", (0.3, 0.33, 0.38), 0.7)
-    bldg("driver_office", (-3.2, 0.3, 0), 1.2, 0.9, 0.7, clay)
-    bldg("epa", (0, 0.6, 0), 1.6, 1.0, 1.4, hot)
-    star("sheriff", (3.2, 0.0, 0.0), 0.55, 0.14, clay)
-    for (pa, pb) in (((-2.5, 0.2), (-0.9, 0.5)), ((0.9, 0.5), (2.6, 0.1))):
-        pa, pb = V((*pa, 0.06)), V((*pb, 0.06)); d = pb - pa
-        c = T.cyl("link", tuple((pa + pb) / 2), 0.035, d.length, hot, verts=10); c.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
-    for i, x in enumerate((-4.2, -2.6, 2.0, 4.3)):
-        piv, ms = T.model("pine_sapling_small", (x, 1.9 - (i % 2) * 0.4, 0), i * 50, height=0.7)
-        for o in ms:
-            o.data.materials.clear(); o.data.materials.append(clay)
-    return dict(cams=[((0, -4.6, 7.4), (0, 0.3, 0), 32), ((-1.2, -2.0, 4.0), (0.6, 0.4, 0.4), 40)], luma=(22, 34), clip=False)
+    """A tip: phone call -> EPA office -> sheriff. Real-detail miniatures on the explainer slab."""
+    import exp as X
+    X.slab((10, 6))
+    X.desk_phone((-3.4, -0.2, 0), 5.0, rz=20)
+    X.office_building((0.2, 0.8, 0), 0.065, hot=True)
+    X.sheriff_badge((3.5, -0.3, 0.02), 11.0, rz=-10)
+    X.line((-2.6, -0.1), (-0.9, 0.2), z=0.03); X.line((1.4, 0.2), (2.9, -0.2), z=0.03)
+    for (x, y) in ((-4.2, 1.8), (-1.6, 2.2), (2.2, 2.0), (4.3, 1.4)):
+        TS.tree((x, y), 1.2, x * 40, var=int(abs(x) * 3) % 6)
+    X.restyle_instances()
+    return dict(cams=[((0, -4.8, 6.4), (0, 0.3, 0), 32), ((3.0, -1.6, 1.0), (3.5, -0.3, 0.1), 50, 2.8)], clip=False)
 
 
 def P1_25():
@@ -363,14 +366,12 @@ def P1_30():
 
 def P1_31():
     tsp()
-    hd = bpy.data.objects.get("hearse")
-    T.spot("hearse_deck", (-4.2, -3.6, 2.4), (-7.2, -6.0, 0.8), 600, (1.0, 0.85, 0.6), 25)
-    TS.body_bag("hearse_bag", (0, 0), 0, L=1.9, z0=0.64)
-    bag = bpy.data.objects["hearse_bag"]; bag.parent = hd; bag.location = (-1.6, 0, 0.64); bag.rotation_euler = (0, 0, 0)
-    tape = T.mat("tape_yel", (0.75, 0.62, 0.05), 0.5)
-    T.look((-8, -7, 1), 8, **MORN)
-    T.spot("hearse_in", (-5.5, -6.0, 2.4), (-8.0, -6.0, 0.7), 400, (1.0, 0.85, 0.6), 30)
-    return dict(cams=[((-3.6, -6.9, 1.5), (-6.9, -5.9, 0.9), 30)])
+    hd = bpy.data.objects.get("hearse"); bpy.context.view_layer.update(); M = hd.matrix_world
+    bag = TS.body_bag("hearse_bag", (0, 0), 0, L=1.9, z0=0.64); bag.parent = hd; bag.location = (-1.6, 0, 0.64); bag.rotation_euler = (0, 0, 0)
+    TS.tag("hearse_tag", tuple(M @ V((-2.6, -0.25, 0.75))))
+    T.spot("hearse_deck", tuple(M @ V((-5.5, 1.5, 2.4))), tuple(M @ V((-2.0, 0, 0.8))), 700, (1.0, 0.85, 0.6), 30)
+    T.look(tuple(M @ V((-2.5, 0, 0.8))), 8, **MORN)
+    return dict(cams=[(tuple(M @ V((-6.8, 2.4, 1.5))), tuple(M @ V((-2.4, 0.0, 0.85))), 30)])
 
 
 def P1_32():
@@ -397,15 +398,16 @@ def P1_33():
         st = Kneel(m, (x, -1.35, 0), hd, lean=25)
         st.finish(density=0.0)
         objs = T._restyle(m, "detective" if i else "deputy"); T.ST["figs"].append(dict(m=m, st=st, objs=objs, name=m.name))
-    T.spot("torch_a", (-0.4, -1.9, 1.3), (0.0, -0.6, 0.5), 500, (1.0, 0.92, 0.8), 30)
-    T.look((0.2, -1, 0.6), 5, fill=0.25, moon=0.2)
+    T.spot("torch_a", (-0.4, -1.9, 1.3), (0.0, -0.6, 0.5), 900, (1.0, 0.92, 0.8), 30)
+    T.spot("box_key", (0.8, -2.4, 2.4), (0.2, -0.6, 0.4), 900, (1.0, 0.85, 0.65), 45, 0.6)
+    T.look((0.2, -1, 0.6), 5, fill=0.5, moon=0.4)
     return dict(cams=[((1.6, -2.9, 1.3), (0.2, -0.7, 0.5), 30)], luma=(11, 19))
 
 
 def P1_34():
     shd()
-    T.spot("torch_a", (0.0, -2.3, 1.2), (-0.4, -0.9, 0.45), 300, (1.0, 0.92, 0.8), 22)
-    T.look((0, -0.8, 0.5), 3, fill=0.2, moon=0.2)
+    T.spot("torch_a", (0.2, -2.3, 1.2), (0.6, -0.9, 0.42), 900, (1.0, 0.92, 0.8), 40)
+    T.look((0, -0.8, 0.5), 3, fill=0.5, moon=0.4)
     return dict(cams=[((1.55, -1.5, 0.55), (1.22, -0.92, 0.38), 50, 2.4), ((-0.95, -1.45, 0.62), (-0.62, -0.9, 0.46), 50, 2.4)], luma=(10, 18))
 
 
@@ -428,18 +430,20 @@ def P1_36():
 
 
 def P1_37():
-    fun(); T.look((11.15, 0.45, 0.8), 2, fill=0.3, moon=0.3)
+    fun(); T.look((11.15, 0.45, 0.8), 2, fill=0.6, moon=0.5)
+    T.spot("form_key", (11.6, 0.9, 1.6), (11.15, 0.45, 0.77), 300, (1.0, 0.82, 0.6), 30, 0.6)
     return dict(cams=[((10.75, 0.0, 0.95), (11.2, 0.48, 0.77), 45, 2.0)], luma=(12, 20))
 
 
 def P1_38():
     tsp(); T.look((4.3, 2.3, 4), 14, **DUSK)
-    return dict(cams=[((-1.0, -9.0, 1.0), (4.3, 2.3, 7.0), 28)])
+    return dict(cams=[((-1.0, -9.0, 1.0), (4.3, 2.3, 7.0), 28), ((0.5, -3.5, 7.5), (4.3, 2.3, 9.6), 55, 4.0)])
 
 
 def P1_39():
-    shd(); T.look((0, 0, 0.5), 6, fill=0.15, moon=0.15)
-    return dict(cams=[((0.0, -4.0, 1.4), (0.0, 0.6, 0.3), 24)], luma=(9, 16))
+    shd(); T.look((0, 0, 0.5), 6, fill=0.5, moon=0.4)
+    T.spot("row_key", (0.5, -1.5, 2.6), (0.0, 0.3, 0.2), 900, (1.0, 0.85, 0.65), 60, 0.6)
+    return dict(cams=[((0.0, -4.0, 1.4), (0.0, 0.6, 0.3), 24), ((-2.6, -0.9, 0.45), (1.5, 0.3, 0.3), 40, 2.4)])
 
 
 # ============================================================================ emergency + morgue
@@ -487,7 +491,8 @@ def P1_43():
 
 def P1_44():
     mrg(); T.look((0, 0, 0), 30, fill=0.8)
-    return dict(cams=[((10, -30, 26), (0, 3, 0), 30)])
+    stander("tech", (-4.4, -4.0), 60, name="t_edge")
+    return dict(cams=[((10, -30, 26), (0, 3, 0), 30), ((-2.2, -8.6, 1.5), (-4.8, -4.4, 1.6), 32)])
 
 
 def P1_45():
@@ -496,25 +501,27 @@ def P1_45():
         if o.instance_type == 'COLLECTION' and (o.location.length > 26):
             bpy.data.objects.remove(o)
     SS.exp_restyle()
-    hot = T.mat("exp_hot", T.YEL, 0.4, emit=T.YEL, estr=1.2)
-    edge = T.mat("grid_line", (0.6, 0.65, 0.7), 0.5)
+    hot = T.mat("exp_hot", T.YEL, 0.4, emit=T.YEL, estr=1.0)
+    line_m = T.mat("grid_line", (0.85, 0.88, 0.92), 0.4, emit=(0.85, 0.88, 0.92), estr=0.6)
     for i in range(-4, 5):
-        T.box("gx", (i * 6, 0, 0.6), (0.06, 48, 0.02), edge); T.box("gy", (0, i * 6, 0.6), (48, 0.06, 0.02), edge)
-    for (i, j) in ((0, 1), (-1, 1), (1, 2), (0, 2), (-2, 0), (2, 1)):
-        T.box(f"sq{i}{j}", (i * 6 + 3, j * 6 + 3, 0.55), (5.9, 5.9, 0.02), hot)
+        T.box("gx", (i * 6, 0, 0.62), (0.05, 48, 0.01), line_m); T.box("gy", (0, i * 6, 0.62), (48, 0.05, 0.01), line_m)
+    done = [(i, j) for j in range(1, 4) for i in range(-4, 4)][:13]
+    for (i, j) in done:
+        T.box(f"sq{i}{j}", (i * 6 + 3, j * 6 + 3, 0.6), (5.7, 5.7, 0.01), hot)
     T.area("exp_key", (-10, -20, 40), (0, 0, 0), 20, 30000, (0.9, 0.95, 1.0))
-    return dict(cams=[((0, -4, 60), (0, 4, 0), 30)], luma=(25, 35), clip=False)
+    return dict(cams=[((0, -4, 60), (0, 4, 0), 30)], clip=False)
 
 
 def P1_46():
-    mrg(); T.look((0, 3, 1), 8, fill=0.6, moon=0.5)
+    mrg(); T.look((0, 3, 1), 8, fill=1.0, moon=0.8)
     for i in range(5):
         T.area(f"tent_panel{i}", (-2.2, -1.2 + i * 2.4, 2.6), (-2.2, -1.2 + i * 2.4, 0.8), 1.2, 120, (1.0, 0.88, 0.7))
     return dict(cams=[((-2.2, -3.4, 1.2), (-2.2, 4.0, 0.8), 30)], luma=(12, 20))
 
 
 def P1_47():
-    mrg(); T.look((0, 3, 1), 14, fill=0.5, moon=0.4)
+    mrg(); T.look((0, 3, 1), 14, fill=1.2, moon=0.9)
+    T.area("rows_top", (0, 4, 9), (0, 4, 0), 8, 2500, (1.0, 0.88, 0.7))
     for o in list(bpy.data.objects):        # crane up high: open the roof so we see the rows
         if o.name.startswith("tentA_roof"):
             bpy.data.objects.remove(o)

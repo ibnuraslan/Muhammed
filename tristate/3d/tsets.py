@@ -245,7 +245,7 @@ def crematory(origin=(0, 0, 0), rz=0.0, door_open=0.0, lit=False):
         hinge.rotation_euler.z = math.radians(-100 * door_open if nm == "cr_door" else 0)
         doors[nm] = hinge; parts += [hinge, d, kb]
     # large roller door on the furnace room (east of the front)
-    shut = T.tex("rusty_metal_shutter", scale=0.8, name="shutter")
+    shut = T.tex("rusty_metal_shutter", scale=0.8, tint=(0.55, 0.57, 0.6), name="shutter")
     parts.append(T.box("roller_door", (ox + 4.0, oy - Dp / 2 + 0.02, oz + 1.25), (2.6, 0.04, 2.5), shut))
     parts.append(T.box("roller_box", (ox + 4.0, oy - Dp / 2 - 0.16, oz + 2.68), (2.8, 0.3, 0.3), steel, bevel=0.02))
     gl = T.mat("dark_glass", (0.02, 0.02, 0.02), 0.08, coat=1.0)
@@ -255,13 +255,24 @@ def crematory(origin=(0, 0, 0), rz=0.0, door_open=0.0, lit=False):
             parts.append(T.box("win_frame", (wx + fx, wy - 0.06, wz + fz), (fw, 0.08, fh), trim))
         if lit:
             parts.append(T.box("win_lit", (wx, wy + 0.05, wz), (ww, 0.01, wh), T.emission("winlit", (1.0, 0.6, 0.25), 3.0)))
-    # chimney stack: 0.5 m steel flue, 7 m above the roof, guy wires, rain cap
+    # chimney: a plain steel flue (0.36 m), 6.5 m above grade, rust streaks, a 'china hat' rain cap on three legs, a
+    # flashing collar at the roof, and three guy wires down to roof anchors
     cx, cy = ox + W / 2 - 1.2, oy + Dp / 2 - 1.2
-    st = T.cyl("chimney", (cx, cy, oz + 5.5), 0.28, 7.0, pipe, verts=40); parts.append(st)
-    parts.append(T.cyl("chimney_band", (cx, cy, oz + 4.0), 0.31, 0.12, pipe, verts=40))
-    parts.append(T.cyl("chimney_cap", (cx, cy, oz + 9.25), 0.45, 0.06, pipe, verts=40))
-    for k in range(4):
-        parts.append(T.cyl(f"chim_leg{k}", (cx + 0.3 * math.cos(k * 1.57), cy + 0.3 * math.sin(k * 1.57), oz + 9.1), 0.015, 0.25, pipe, verts=8))
+    flue = T.tex("rusty_metal_03", scale=1.6, tint=(0.75, 0.72, 0.68), name="flue_steel")
+    top = oz + Hh + 6.0
+    parts.append(T.cyl("chimney", (cx, cy, (oz + Hh + top) / 2), 0.18, top - oz - Hh, flue, verts=32))
+    parts.append(T.cyl("chimney_collar", (cx, cy, oz + Hh + 0.32), 0.3, 0.12, steel, verts=32))
+    for k in range(3):
+        a_ = k * 2.094
+        parts.append(T.cyl(f"chim_leg{k}", (cx + 0.16 * math.cos(a_), cy + 0.16 * math.sin(a_), top + 0.12), 0.008, 0.24, steel, verts=6))
+    bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.42, radius2=0.02, depth=0.18, location=(cx, cy, top + 0.32))
+    cap = bpy.context.active_object; cap.name = "chimney_cap"; cap.data.materials.append(flue); parts.append(cap)
+    wire = T.mat("guy_wire", (0.25, 0.25, 0.25), 0.4, 0.8)
+    for k in range(3):
+        a_ = 0.5 + k * 2.094; ax_, ay_ = cx + 1.6 * math.cos(a_), cy + 1.6 * math.sin(a_)
+        p0 = V((cx, cy, top - 1.2)); p1 = V((ax_, ay_, oz + Hh + 0.3)); d_ = p1 - p0
+        g = T.cyl(f"guy{k}", tuple((p0 + p1) / 2), 0.004, d_.length, wire, verts=6); g.rotation_euler = d_.to_track_quat('Z', 'Y').to_euler()
+        parts.append(g)
     # concrete pad / step + gutters
     conc = T.tex("concrete_floor_worn_001", scale=0.6, name="pad")
     parts.append(T.box("cr_step", (ox + 1.5, oy - Dp / 2 - 0.45, oz + 0.07), (1.8, 0.8, 0.14), conc))
@@ -382,6 +393,37 @@ def sheet(name, loc, rz=0.0, L=1.8, Wd=0.9, mat=None, kind="person", drape=0.35,
     return o
 
 
+def leaves(center, radius, n, z_fn=None, seed=0, name="leaf"):
+    """Scatter fallen leaves (small curled blades, browns) on top of whatever is below (ray-cast onto sheets/ground)."""
+    rng = random.Random(seed)
+    cols = [(0.28, 0.14, 0.05), (0.35, 0.2, 0.07), (0.2, 0.1, 0.04), (0.42, 0.28, 0.1)]
+    mats = [T.mat(f"leaf{i}", c, 0.7) for i, c in enumerate(cols)]
+    dg = bpy.context.evaluated_depsgraph_get()
+    for i in range(n):
+        a = rng.uniform(0, 6.283); r = radius * math.sqrt(rng.random())
+        x, y = center[0] + r * math.cos(a), center[1] + r * math.sin(a)
+        hit = bpy.context.scene.ray_cast(dg, V((x, y, 5.0)), V((0, 0, -1)))
+        z = hit[1].z if hit[0] else ground_z(x, y)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, z + 0.006))
+        o = bpy.context.active_object; o.name = name; o.scale = (rng.uniform(0.04, 0.07), rng.uniform(0.02, 0.035), 1)
+        o.rotation_euler = (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), rng.uniform(0, 6.283))
+        sd = o.modifiers.new("curl", "SIMPLE_DEFORM"); sd.deform_method = 'BEND'; sd.angle = rng.uniform(0.3, 1.2); sd.deform_axis = 'X'
+        o.data.materials.append(rng.choice(mats))
+
+
+def weigh_down(sheet_obj, n=3, seed=0):
+    """Rocks and a branch holding a tarp's edges down (what you see on tarps left outside)."""
+    rng = random.Random(seed)
+    bpy.context.view_layer.update()
+    m = sheet_obj.matrix_world
+    for k in range(n):
+        ang = rng.uniform(0, 6.283)
+        p = m @ V((0.95 * math.cos(ang) * 1.0, 0.55 * math.sin(ang), 0.0))
+        T.model("stone_01", (p.x, p.y, ground_z(p.x, p.y)), rng.uniform(0, 360), height=rng.uniform(0.1, 0.16))
+    p = m @ V((rng.uniform(-0.6, 0.6), 0.5, 0))
+    piv, _ = T.model("dry_branches_medium_01", (p.x, p.y, ground_z(p.x, p.y)), rng.uniform(0, 360), height=0.12)
+
+
 def cloth_white(name="sheet_white", c=(0.62, 0.6, 0.56), dirt=0.35):
     m = bpy.data.materials.get(name)
     if m:
@@ -389,15 +431,24 @@ def cloth_white(name="sheet_white", c=(0.62, 0.6, 0.56), dirt=0.35):
     m = bpy.data.materials.new(name); m.use_nodes = True
     N = m.node_tree.nodes; L = m.node_tree.links; p = N["Principled BSDF"]
     nz = N.new("ShaderNodeTexNoise"); nz.inputs['Scale'].default_value = 3.0; nz.inputs['Detail'].default_value = 8
-    ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = (*[x * (1 - dirt) for x in c], 1)
+    ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = (*[x * (1 - dirt) * k for x, k in zip(c, (1.0, 0.85, 0.65))], 1)
     ramp.color_ramp.elements[1].color = (*c, 1); ramp.color_ramp.elements[0].position = 0.35
     L.new(nz.outputs['Fac'], ramp.inputs['Fac']); L.new(ramp.outputs['Color'], p.inputs['Base Color'])
     p.inputs['Roughness'].default_value = 0.85; p.inputs['Sheen Weight'].default_value = 0.4
     return m
 
 
-def tarp_mat(c=(0.12, 0.16, 0.22)):
-    return T.mat("tarp", c, 0.45, coat=0.2)
+def tarp_mat(c=(0.12, 0.18, 0.26)):
+    """Woven polyethylene tarp: blue, slightly glossy, with a fine weave bump."""
+    m = bpy.data.materials.get("tarp_poly")
+    if m:
+        return m
+    m = bpy.data.materials.new("tarp_poly"); m.use_nodes = True
+    N = m.node_tree.nodes; L = m.node_tree.links; p = N["Principled BSDF"]
+    p.inputs['Base Color'].default_value = (*c, 1); p.inputs['Roughness'].default_value = 0.42; p.inputs['Coat Weight'].default_value = 0.3
+    w = N.new("ShaderNodeTexWave"); w.inputs['Scale'].default_value = 400; bm_ = N.new("ShaderNodeBump"); bm_.inputs['Strength'].default_value = 0.15
+    L.new(w.outputs['Fac'], bm_.inputs['Height']); L.new(bm_.outputs['Normal'], p.inputs['Normal'])
+    return m
 
 
 def body_bag(name, loc, rz=0.0, L=2.0, z0=None, color=(0.05, 0.05, 0.055), tag=True):
@@ -460,13 +511,20 @@ def _car_paint(c, name):
 
 
 def _wheel(name, c, r=0.36, w=0.24, rot=0.0):
-    tyre = T.cyl(name + "_tyre", c, r, w, T.mat("tyre", (0.025, 0.025, 0.025), 0.75), verts=40, rot=(math.pi / 2, 0, rot))
-    bv = tyre.modifiers.new("bev", "BEVEL"); bv.width = 0.05; bv.segments = 4
-    rim = T.cyl(name + "_rim", (c[0], c[1] + (w / 2 + 0.002) * (1 if c[1] > 0 else -1), c[2]), r * 0.58, 0.02,
-                T.mat("rim_steel", (0.5, 0.5, 0.48), 0.3, 1.0), verts=32, rot=(math.pi / 2, 0, rot))
-    hub = T.cyl(name + "_hub", (c[0], c[1] + (w / 2 + 0.01) * (1 if c[1] > 0 else -1), c[2]), r * 0.2, 0.03,
-                T.mat("chrome", (0.6, 0.58, 0.55), 0.25, 1.0), verts=20, rot=(math.pi / 2, 0, rot))
-    return [tyre, rim, hub]
+    """Tyre (bevelled, rounded shoulders, tread rings) + steel rim + chrome hub cap. Axle along y (rot=0) or x (rot=pi/2)."""
+    ax = V((0, 1, 0)) if abs(rot) < 0.1 else V((1, 0, 0))
+    sg = 1 if (c[1] if abs(rot) < 0.1 else c[0]) > 0 else -1
+    tm = T.mat("tyre", (0.025, 0.025, 0.025), 0.75)
+    tyre = T.cyl(name + "_tyre", c, r, w, tm, verts=48, rot=(math.pi / 2, 0, rot))
+    bv = tyre.modifiers.new("bev", "BEVEL"); bv.width = r * 0.18; bv.segments = 5
+    out = []
+    for k in (-0.25, 0.0, 0.25):            # tread grooves
+        g = T.cyl(name + "_tread", tuple(V(c) + ax * k * w), r + 0.002, 0.012, T.mat("tread", (0.01, 0.01, 0.01), 0.9), verts=48, rot=(math.pi / 2, 0, rot))
+        out.append(g)
+    rim = T.cyl(name + "_rim", tuple(V(c) + ax * sg * (w / 2 - 0.01)), r * 0.62, 0.03, T.mat("rim_steel", (0.5, 0.5, 0.48), 0.3, 1.0), verts=40, rot=(math.pi / 2, 0, rot))
+    dish = T.cyl(name + "_dish", tuple(V(c) + ax * sg * (w / 2 - 0.025)), r * 0.5, 0.02, T.mat("rim_dark", (0.08, 0.08, 0.08), 0.5, 0.5), verts=40, rot=(math.pi / 2, 0, rot))
+    hub = T.cyl(name + "_hub", tuple(V(c) + ax * sg * (w / 2 + 0.005)), r * 0.2, 0.03, T.mat("chrome", (0.6, 0.58, 0.55), 0.25, 1.0), verts=24, rot=(math.pi / 2, 0, rot))
+    return [tyre, rim, dish, hub] + out
 
 
 def _rounded(name, verts_xz, width, mat, bevel=0.06, segs=4):
@@ -489,6 +547,11 @@ def _rounded(name, verts_xz, width, mat, bevel=0.06, segs=4):
 
 
 def van(loc, rz=0.0, color=(0.75, 0.74, 0.7), side_open=0.0, name="van"):
+    import vehicles as VH
+    return VH.cargo_van(loc, rz, color=color, side_open=side_open, name=name)
+
+
+def _van_old(loc, rz=0.0, color=(0.75, 0.74, 0.7), side_open=0.0, name="van"):
     """1990s full-size cargo van (Ford Econoline class): 5.4 x 2.0 x 2.1 m, short hood, sliding side door."""
     paint = _car_paint(color, name + "_paint")
     gl = T.mat("auto_glass", (0.03, 0.035, 0.04), 0.03, coat=1.0)
@@ -527,6 +590,12 @@ def van(loc, rz=0.0, color=(0.75, 0.74, 0.7), side_open=0.0, name="van"):
 
 
 def hearse(loc, rz=0.0, color=(0.03, 0.03, 0.035), rear_open=0.0, name="hearse"):
+    import vehicles as VH
+    p = VH.funeral_coach(loc, rz, color=color, rear_open=rear_open, name=name)
+    return dict(piv=p, deck=(-1.6, 0, 0.63))
+
+
+def _hearse_old(loc, rz=0.0, color=(0.03, 0.03, 0.035), rear_open=0.0, name="hearse"):
     """Older Cadillac-style funeral coach: long 6.1 m body, landau panel with S-bar, rear door hinged at the top-left
     side (opens sideways), curtained side glass."""
     paint = _car_paint(color, name + "_paint")
@@ -575,18 +644,8 @@ def propane_truck(loc, rz=0.0, name="bobtail", lights=True):
     chrome = T.mat("chrome", (0.6, 0.58, 0.55), 0.25, 1.0)
     gl = T.mat("auto_glass", (0.03, 0.035, 0.04), 0.03, coat=1.0)
     piv = T.empty(name, (0, 0, 0)); P = []
-    cab = _rounded(name + "_cabbody", [(1.6, 0.75), (1.6, 2.6), (2.55, 2.6), (2.75, 1.75), (4.1, 1.7), (4.15, 0.75)], 2.3, cab_paint, 0.08)
-    P.append(cab)
-    P.append(T.box(name + "_ws", (2.66, 0, 2.18), (0.02, 2.0, 0.72), gl, rot=(0, math.radians(-14), 0)))
-    for s in (-1, 1):
-        P.append(T.box(name + "_sidewin", (2.15, s * 1.152, 2.15), (0.75, 0.02, 0.6), gl))
-        P.append(T.cyl(name + "_mirror_arm", (2.55, s * 1.35, 2.1), 0.012, 0.5, chrome, verts=8))
-        P.append(T.box(name + "_mirror", (2.55, s * 1.45, 2.1), (0.06, 0.18, 0.4), blk))
-    P.append(T.box(name + "_grille", (4.16, 0, 1.25), (0.04, 1.2, 0.6), chrome))
-    P.append(T.box(name + "_fbump", (4.25, 0, 0.6), (0.18, 2.35, 0.22), chrome, bevel=0.03))
-    for s in (-1, 1):
-        P.append(T.box(name + "_head", (4.16, s * 0.85, 1.25), (0.05, 0.28, 0.2),
-                       T.emission("headlamp", (1.0, 0.9, 0.7), 6.0) if lights else T.mat("headlens", (0.7, 0.68, 0.6), 0.1)))
+    import vehicles as VH
+    P += VH.bobtail_cab(name, cab_paint, VH.M())
     if lights:
         for sd in (-1, 1):
             P.append(T.spot(name + "_beam", (4.3, sd * 0.85, 1.25), (14, sd * 0.85, 0.0), 2500, (1.0, 0.88, 0.65), 45, 0.5))
@@ -597,13 +656,36 @@ def propane_truck(loc, rz=0.0, name="bobtail", lights=True):
     for x in (-2.4, -0.9, 0.6):
         P.append(T.box(name + "_saddle", (x, 0, 0.95), (0.2, 1.7, 0.3), blk))
     P.append(T.box(name + "_dome", (-0.9, 0, 2.66), (0.7, 0.5, 0.12), chrome))
-    # rear cabinet + hose reel + nozzle
-    P.append(T.box(name + "_cabinet", (-3.65, 0, 1.25), (0.7, 2.2, 1.3), T.mat("cab_grey", (0.35, 0.35, 0.33), 0.5, 0.3)))
-    reel = T.cyl(name + "_reel", (-3.75, 0, 1.25), 0.45, 1.4, T.mat("reel_red", (0.25, 0.05, 0.03), 0.5, 0.2), verts=40, rot=(math.pi / 2, 0, 0))
-    P.append(reel)
-    hose = T.cyl(name + "_hose", (-3.75, 0, 1.25), 0.5, 1.2, T.mat("hose", (0.03, 0.03, 0.03), 0.6), verts=40, rot=(math.pi / 2, 0, 0))
-    P.append(hose)
-    P.append(T.box(name + "_meter", (-3.98, 0.7, 1.6), (0.06, 0.4, 0.3), T.mat("meter_face", (0.75, 0.72, 0.65), 0.4)))
+    # rear compartment (open at the back) with a real-looking hose reel: two spoked flanges, a drum wound with
+    # coils of black delivery hose, the hose end dropping to a brass nozzle hung on a hook, and a round meter dial
+    grey = T.mat("cab_grey", (0.35, 0.35, 0.33), 0.5, 0.3)
+    for sy_ in (-1, 1):
+        P.append(T.box(name + "_cmp_side", (-3.65, sy_ * 1.08, 1.3), (0.8, 0.04, 1.3), grey))
+    P.append(T.box(name + "_cmp_top", (-3.65, 0, 1.97), (0.8, 2.2, 0.04), grey))
+    P.append(T.box(name + "_cmp_floor", (-3.65, 0, 0.67), (0.8, 2.2, 0.04), grey))
+    P.append(T.box(name + "_cmp_back", (-3.27, 0, 1.3), (0.04, 2.2, 1.3), grey))
+    reelm = T.mat("reel_red", (0.35, 0.06, 0.03), 0.45, 0.3)
+    hosem = T.mat("hose", (0.025, 0.025, 0.025), 0.55)
+    rx, rz_ = -3.7, 1.3
+    for sy_ in (-0.42, 0.42):
+        P.append(T.cyl(name + "_flange", (rx, sy_, rz_), 0.5, 0.025, reelm, verts=48, rot=(math.pi / 2, 0, 0)))
+        for k in range(6):
+            a_ = k * math.pi / 3
+            sp = T.box(name + "_spoke", (rx + 0.25 * math.cos(a_), sy_ * 1.04, rz_ + 0.25 * math.sin(a_)), (0.5, 0.02, 0.035), reelm)
+            sp.rotation_euler = (0, -a_, 0)
+            P.append(sp)
+    P.append(T.cyl(name + "_drum", (rx, 0, rz_), 0.17, 0.82, reelm, verts=32, rot=(math.pi / 2, 0, 0)))
+    for i in range(7):
+        for j in range(3):
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.2 + j * 0.055, minor_radius=0.026, major_segments=48, minor_segments=10,
+                                             location=(rx, -0.36 + i * 0.12, rz_), rotation=(math.pi / 2, 0, 0))
+            t_ = bpy.context.active_object; t_.name = name + "_coil"; t_.data.materials.append(hosem); bpy.ops.object.shade_smooth(); P.append(t_)
+    hz = T.cyl(name + "_hose_drop", (rx - 0.38, -0.2, 0.95), 0.026, 0.7, hosem, verts=12); P.append(hz)
+    P.append(T.cyl(name + "_nozzle", (rx - 0.38, -0.2, 0.56), 0.035, 0.14, T.mat("brass", (0.6, 0.45, 0.25), 0.3, 1.0), verts=16))
+    P.append(T.box(name + "_lever", (rx - 0.42, -0.2, 0.6), (0.04, 0.02, 0.1), T.mat("lever_red", (0.4, 0.05, 0.03), 0.4)))
+    P.append(T.cyl(name + "_meter", (-4.02, 0.78, 1.65), 0.13, 0.05, T.mat("meter_rim", (0.08, 0.08, 0.08), 0.4, 0.5), verts=32, rot=(0, math.pi / 2, 0)))
+    P.append(T.cyl(name + "_meter_face", (-4.05, 0.78, 1.65), 0.11, 0.01, T.mat("meter_face", (0.8, 0.78, 0.7), 0.4), verts=32, rot=(0, math.pi / 2, 0)))
+    P.append(T.box(name + "_meter_needle", (-4.06, 0.78, 1.68), (0.004, 0.006, 0.08), T.mat("needle", (0.3, 0.02, 0.02), 0.4)))
     P.append(T.box(name + "_rbump", (-4.0, 0, 0.6), (0.15, 2.3, 0.2), chrome))
     for (x, s) in ((3.4, 1), (3.4, -1), (-1.8, 1), (-1.8, -1)):
         P += _wheel(f"{name}_w{x}{s}", (x, s * 1.0, 0.5), r=0.5, w=0.3)
@@ -614,6 +696,11 @@ def propane_truck(loc, rz=0.0, name="bobtail", lights=True):
 
 
 def patrol_car(loc, rz=0.0, lights_on=True, name="patrol"):
+    import vehicles as VH
+    return VH.police_sedan(loc, rz, lights_on=lights_on, name=name)
+
+
+def _patrol_old(loc, rz=0.0, lights_on=True, name="patrol"):
     """2000-era sheriff's sedan (Crown Victoria class), two-tone, roof light bar (blue/amber emissive)."""
     paint = _car_paint((0.7, 0.7, 0.68), name + "_paint")
     dark = _car_paint((0.06, 0.06, 0.07), name + "_dark")
@@ -692,9 +779,13 @@ def property_tsp(trees=110, covered=True, vehicles=True, police=0, morgue=False,
         rng = random.Random(seed)
         for i, (x, y) in enumerate([(-3, 9.5), (-1.2, 10.4), (1.5, 9.8), (3.2, 11.2), (-4.8, 11.6), (5.4, 10.0), (0.2, 12.4)]):
             mat_ = cloth_white() if i % 3 else tarp_mat()
-            A["covered"].append(sheet(f"cover{i}", (x, y), rng.uniform(0, 180), mat=mat_, seed=i))
+            sh_ = sheet(f"cover{i}", (x, y), rng.uniform(0, 180), mat=mat_, seed=i, drape=0.22)
+            A["covered"].append(sh_)
+            weigh_down(sh_, 3, seed=i)
+        for i, o in enumerate(A["covered"]):
+            leaves((o.location.x, o.location.y), 1.1, 26, seed=i)
     if vehicles:
-        A["hearse"] = hearse((-9.5, -6.8, 0), 200, rear_open=0.9)
+        A["hearse"] = hearse((-12.0, -9.5, 0), 200, rear_open=0.9)
         A["van"] = van((-14.5, -3.5, 0), 250, side_open=1.0)
     A["police"] = []
     for i in range(police):

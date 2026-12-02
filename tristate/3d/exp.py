@@ -132,3 +132,82 @@ def restyle_instances():
             for o in c.objects:
                 if o.type == 'MESH':
                     o.data.materials.clear(); o.data.materials.append(CLAY)
+
+
+def office_building(loc, scale=0.05, hot=False, rz=0.0, floors=4):
+    """A detailed federal-style office block miniature: recessed window bays with mullions and sills on every floor,
+    stepped parapet, entrance portico with canopy and columns, steps, rooftop HVAC units and a flag pole."""
+    def b():
+        m = T.mat("x", (0.3, 0.3, 0.3), 0.7)
+        W, D, fh = 24.0, 14.0, 3.6; H = floors * fh
+        T.box("ob_core", (0, 0, H / 2), (W, D, H), m, bevel=0.05)
+        T.box("ob_parapet", (0, 0, H + 0.4), (W + 0.4, D + 0.4, 0.8), m, bevel=0.05)
+        T.box("ob_base", (0, 0, 0.5), (W + 0.6, D + 0.6, 1.0), m, bevel=0.05)
+        for f in range(floors):
+            z = f * fh + fh * 0.55
+            for side, (cx, cy, nx) in {"S": (0, -D / 2, True), "N": (0, D / 2, True), "E": (W / 2, 0, False), "W": (-W / 2, 0, False)}.items():
+                n = 10 if nx else 6
+                span = W if nx else D
+                for k in range(n):
+                    o = -span / 2 + (k + 0.5) * span / n
+                    if nx:
+                        T.box("ob_win", (o, cy * 1.004, z), (span / n * 0.6, 0.3, fh * 0.5), m)
+                        T.box("ob_sill", (o, cy * 1.02, z - fh * 0.27), (span / n * 0.7, 0.4, 0.12), m)
+                    else:
+                        T.box("ob_win", (cx * 1.004, o, z), (0.3, span / n * 0.6, fh * 0.5), m)
+        T.box("ob_canopy", (0, -D / 2 - 2.2, 4.2), (8, 4.4, 0.4), m, bevel=0.05)
+        for x in (-3.4, -1.1, 1.1, 3.4):
+            T.cyl("ob_col", (x, -D / 2 - 4.0, 2.1), 0.3, 4.2, m, verts=16)
+        for k in range(4):
+            T.box("ob_step", (0, -D / 2 - 4.6 - k * 0.4, 0.15 + (3 - k) * 0.15), (9, 0.4, 0.3), m)
+        for (x, y) in ((-6, 2), (5, -2), (8, 3)):
+            T.box("ob_hvac", (x, y, H + 1.3), (2.4, 1.6, 1.2), m, bevel=0.05)
+        T.cyl("ob_flagpole", (W / 2 - 1, -D / 2 - 6, 4.5), 0.08, 9.0, m, verts=8)
+        T.box("ob_flag", (W / 2 - 1 + 0.8, -D / 2 - 6, 8.3), (1.6, 0.05, 1.0), m)
+    return mini(b, loc, scale, rz, hot, "mini_office")
+
+
+def desk_phone(loc, scale=4.0, hot=False, rz=0.0):
+    """A 1990s desk telephone: wedge base, 12-key pad, handset in the cradle, coiled cord."""
+    def b():
+        m = T.mat("x", (0.3, 0.3, 0.3), 0.7)
+        base = T.box("ph_base", (0, 0, 0.035), (0.2, 0.22, 0.07), m, bevel=0.012)
+        T.box("ph_slope", (0, -0.03, 0.075), (0.19, 0.14, 0.02), m, rot=(math.radians(14), 0, 0), bevel=0.006)
+        for r in range(4):
+            for c in range(3):
+                T.box("ph_key", (-0.03 + c * 0.03, -0.075 + r * 0.022, 0.088 + r * 0.005), (0.022, 0.016, 0.008), m, bevel=0.002)
+        T.box("ph_cradle", (0, 0.07, 0.09), (0.21, 0.07, 0.03), m, bevel=0.01)
+        T.cyl("ph_handle", (0, 0.07, 0.125), 0.017, 0.2, m, verts=16, rot=(0, math.pi / 2, 0))
+        for s in (-1, 1):
+            T.cyl("ph_cup", (s * 0.095, 0.07, 0.115), 0.032, 0.04, m, verts=20)
+        for k in range(18):
+            a = k * 0.9
+            T.sphere("ph_coil", (-0.13 - k * 0.008, 0.02 + 0.012 * math.cos(a), 0.02 + 0.012 * math.sin(a)), 0.006, m)
+    return mini(b, loc, scale, rz, hot, "mini_phone")
+
+
+def sheriff_badge(loc, scale=6.0, hot=False, rz=0.0):
+    """Six-point sheriff's star with ball tips, raised rim and a central seal disc (no text, no real insignia)."""
+    def b():
+        import bmesh
+        m = T.mat("x", (0.3, 0.3, 0.3), 0.7)
+        R, r = 0.035, 0.019
+        me = bpy.data.meshes.new("badge"); bm = bmesh.new()
+        pts = [bm.verts.new((R * math.cos(math.pi / 2 + i * math.pi / 6) if i % 2 == 0 else r * math.cos(math.pi / 2 + i * math.pi / 6),
+                             R * math.sin(math.pi / 2 + i * math.pi / 6) if i % 2 == 0 else r * math.sin(math.pi / 2 + i * math.pi / 6), 0)) for i in range(12)]
+        f = bm.faces.new(pts); ex = bmesh.ops.extrude_face_region(bm, geom=[f])
+        for v in [e for e in ex["geom"] if isinstance(e, bmesh.types.BMVert)]:
+            v.co.z += 0.004
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+        o = bpy.data.objects.new("badge_star", me); T.link(o); me.materials.append(m)
+        bv = o.modifiers.new("bev", "BEVEL"); bv.width = 0.0012; bv.segments = 3
+        for i in range(6):
+            a = math.pi / 2 + i * math.pi / 3
+            T.sphere("badge_ball", (R * 1.08 * math.cos(a), R * 1.08 * math.sin(a), 0.002), 0.0045, m)
+        T.cyl("badge_seal", (0, 0, 0.005), 0.012, 0.003, m, verts=40)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.0125, minor_radius=0.0012, location=(0, 0, 0.0065))
+        t = bpy.context.active_object; t.name = "badge_ring"; t.data.materials.append(m)
+        for i in range(12):
+            a = i * math.pi / 6
+            T.sphere("badge_dot", (0.0095 * math.cos(a), 0.0095 * math.sin(a), 0.0068), 0.0008, m)
+    return mini(b, loc, scale, rz, hot, "mini_badge")

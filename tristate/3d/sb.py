@@ -65,7 +65,11 @@ def run(base):
     spec = fn()
     ids = [i for i in ROWS if i == base or (i.startswith(base) and len(i) == len(base) + 1)]
     cams = spec["cams"]
-    lo, hi = spec.get("luma", (12.0, 22.0))
+    lo, hi = spec.get("luma", (24.0, 30.0))
+    if ROWS[base]["kind"] in ("CIN", "MAC"):
+        lo, hi = max(lo, 24.0), max(hi, 30.0)          # hub v2: readable frames, mean luma ~24-30
+    else:
+        lo, hi = max(lo, 32.0), max(hi, 44.0)          # explainers / maps: blue-grey ground, never black
     c0 = V(spec["cams"][0][0])
     far = c0.z > 12                        # aerials: thinner fog that starts further out
     gk = dict(fog=None if ROWS[base]["kind"] in ("EXP", "MAP") else
