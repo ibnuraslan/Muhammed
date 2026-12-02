@@ -738,7 +738,7 @@ for i, r in enumerate(PROTS):
         shz = (Wh(r, "upperarm01.L").z + Wh(r, "upperarm01.R").z) / 2
         bob = 0.05 * max(0.0, math.sin(2 * math.pi * (f - 2556) / per + ph))
         rgt = -Vector((-fwd.y, fwd.x, 0))                # the person's right
-        P = chest + fwd * 0.25 + rgt * 0.12             # the pole at their right side, clear of the face
+        P = chest + fwd * (0.25 if i != 1 else 0.15) + rgt * (0.12 if i != 1 else 0.07)   # the pole at their right side, within both hands' reach
         base = shz - 0.05 - 1.00 + bob                  # upper hand just below the shoulders (pole z 1.00), lower hand at 0.76
         MP[f] = Matrix.Translation((P.x, P.y, base)) @ Matrix.Rotation(math.radians(yaw - 180.0), 4, 'Z')
         for s_ in "RL":
