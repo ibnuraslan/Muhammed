@@ -142,17 +142,22 @@ def s06():
 
 
 def s07():
+    """The woman's hand (wrist and sleeve, no face) holds the dropper over the tumbler; one drop falls."""
+    import poses as PP
     S = MS.apartment(obs=False)
     t = S["table_top"]
-    g = V((-0.55, -0.3, t))
-    w = woman(); w.place((-0.55, 0.15, 0), -90); w.stand(lean=22)
-    tip = g + V((0.0, 0.0, 0.16))
-    w.reach("R", tip + V((0.0, 0.0, 0.1))); w.grip("R", 0.75)
+    w = woman(); w.place((-0.55, 0.4, 0), -90); w.stand(lean=26)
+    w.reach("R", V((-0.5, 0.02, t + 0.3)), out=0.7, back=0.3, hand_dir=(0.0, -0.4, -1.0)); w.grip("R", 0.45)
+    palm = w.M @ PP.palm_point(w.h, "R")
+    grip_pt = palm.lerp(w.M @ w.h.bone_tail("finger3-3.R"), 0.45)
+    tip = grip_pt + V((0.0, 0.0, -0.105))
     PR.pipette("dropper", tip)
-    PR.dropper_bottle("dbottle", (-0.32, -0.15, t))
-    light_apt(fig=True, key_target=tuple(tip))
+    g = V((tip.x, tip.y, t))
+    PR.tumbler("dosed", g, fill=0.5)
+    PR.dropper_bottle("dbottle", (g.x + 0.2, g.y + 0.12, t))
+    light_apt(fig=True, key_target=tuple(palm))
     mk.spot("drop_kiss", tip + V((-0.6, -0.6, 0.5)), tip, 40, (1.0, 0.9, 0.75), 12)
-    mk.camera(g + V((0.0, -0.42, 0.2)), g + V((0, 0, 0.12)), lens=60, fstop=2.2)
+    mk.camera(g + V((0.14, -0.7, 0.2)), (palm + g) / 2 + V((0, 0, 0.1)), lens=32, fstop=5.6)
     finish("P1-07", "macro")
 
 
@@ -238,7 +243,8 @@ def badge(c, rz=0.0):
 
 def s14():
     S = desk_scene(); t = S["top"]
-    badge((0.05, -0.1, t + 0.006), rz=-12)
+    badge((0.05, -0.1, t + 0.006), rz=-12).scale = (1.6, 1.6, 1.6)
+    mk.spot("badge_kiss", (-0.3, -0.5, t + 0.6), (0.05, -0.1, t), 60, (1.0, 0.85, 0.6), 12)
     h, hm = mk.asset("ph_dummy", (0, 0, 0)) if False else (None, None)
     w = mk.Person("hatonly", sex="m", hat=True)
     # use just the hat: move it onto the desk, drop the man
@@ -251,7 +257,7 @@ def s14():
         if o is not hat:
             bpy.data.objects.remove(o, do_unlink=True)
     PR.paper_sheet("casefile", (0.35, 0.05, t + 0.008), 0.24, 0.31, rot=(0, 0, 0.15), col=(0.75, 0.62, 0.42))
-    mk.camera((0.3, -0.42, t + 0.24), (-0.05, -0.06, t), lens=50, fstop=4.0)
+    mk.camera((0.2, -0.36, t + 0.22), (0.03, -0.1, t + 0.01), lens=55, fstop=5.6)
     finish("P1-14", "macro")
 
 
@@ -293,7 +299,8 @@ def s18():
     p = bl.node_tree.nodes["Principled BSDF"]; p.inputs['Transmission Weight'].default_value = 0.85; p.inputs['Roughness'].default_value = 0.9
     mk.box("bay01_sheer", (2.0, -0.6, 4.95), (1.15, 0.01, 1.3), bl)
     PR.table_lamp("win_lamp", (2.25, -0.35, 4.05 + 0.75), on=True, energy=40)
-    mk.area("room_back", (2.0, -0.03, 5.0), (2.0, -1.0, 4.9), 0.9, 600, (1.0, 0.66, 0.32))
+    mk.area("room_back", (2.0, -0.03, 5.0), (2.0, -1.0, 4.9), 0.9, 2600, (1.0, 0.66, 0.32))
+    mk.point("room_fill", (2.0, -0.35, 5.4), 120, (1.0, 0.7, 0.35))
     mk.camera((0.2, -7.5, 2.4), (2.0, -0.4, 4.7), lens=40)
     finish("P1-18")
 
@@ -451,23 +458,28 @@ def s35():
 
 def s36():
     S = MS.apartment(obs=False)
-    v = visitor(); seat_on(v, -0.65, -1.5, 90, lean=-2, hands=None)
-    knot = v.M @ (v.h.bone_head("neck01") + V((0, -0.1, -0.06)))
-    v.reach("R", knot + V((0.0, -0.02, 0.0)), out=1.0, back=0.0); v.grip("R", 0.7)
-    v.look(-10, -15)
+    v = visitor(); seat_on(v, -0.65, -1.5, 90, lean=-2, hands="lap")
+    knot = v.M @ (v.h.bone_head("neck01") + V((-0.02, -0.1, -0.16)))
+    v.reach("R", knot, out=0.6, back=0.3); v.grip("R", 0.7)
+    v.look(-12, -10)
     light_apt(key_target=(-0.65, -1.4, 1.1))
-    mk.camera((0.9, -0.25, 1.35), (-0.6, -1.5, 1.05), lens=38)
+    mk.camera((0.75, -0.55, 1.35), (-0.62, -1.5, 1.0), lens=36)
     finish("P1-36")
 
 
 def s37():
+    """Readable medium shot: the visitor seated, holding his half-finished glass on his knee."""
     S = MS.apartment(obs=False)
     v = visitor(); seat_on(v, -0.65, -1.5, 90, lean=4, hands="lap")
-    kn = v.M @ v.h.bone_tail("lowerarm02.R")
-    PR.tumbler("held", kn + V((0.0, 0.03, -0.02)), fill=0.25)
-    light_apt(key_target=tuple(kn))
-    mk.camera(kn + V((0.55, -0.35, 0.3)), kn + V((0, 0.03, 0.0)), lens=45, fstop=4.0)
-    finish("P1-37", "macro")
+    import poses as PP
+    v.reach("R", V((-0.48, -1.2, 0.74)), out=0.6, back=0.4, hand_dir=(0.0, -1.0, -0.2)); v.grip("R", 0.5)
+    palm = v.M @ PP.palm_point(v.h, "R")
+    PR.tumbler("held", palm + V((0.0, -0.02, -0.045)), fill=0.25)
+    v.look(18, 0)
+    light_apt(key_target=(-0.65, -1.4, 1.0))
+    mk.spot("glass_kiss", palm + V((0.6, 0.5, 0.6)), palm, 60, (1.0, 0.8, 0.5), 12)
+    mk.camera((0.9, -0.35, 1.4), (-0.62, -1.42, 0.95), lens=35, fstop=4.0)
+    finish("P1-37")
 
 
 def s38():

@@ -40,7 +40,7 @@ for r in rows:
 # contact sheet (5 columns, thumbnails)
 cw, ch = 480, 355; cols = 5; n = len(cards); rr = (n + cols - 1) // cols
 sheet = Image.new("RGB", (cols * cw, rr * ch + 60), (10, 10, 12)); d = ImageDraw.Draw(sheet)
-d.text((16, 16), f"MIDNIGHT · Part {part} storyboard v1 · {n} shots · est. {t:.0f} s", font=f_id, fill=(227, 255, 0))
+d.text((16, 16), f"MIDNIGHT · Part {part} storyboard v2 · {n} shots · est. {t:.0f} s", font=f_id, fill=(227, 255, 0))
 for i, c in enumerate(cards):
     sheet.paste(c.resize((cw - 8, ch - 8)), ((i % cols) * cw + 4, 60 + (i // cols) * ch + 4))
 sheet.save(os.path.join(out, "contact_sheet.jpg"), quality=85)

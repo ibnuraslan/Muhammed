@@ -1,4 +1,8 @@
-# Midnight Part 1: storyboard v1 (stills only, for hub review)
+# Midnight Part 1: storyboard v2 (stills only, for hub review)
+
+v2 (hub notes): P1-07 hand + sleeve hold the dropper over the glass; P1-37 readable medium shot of the visitor holding his
+glass; P1-14 badge larger and lit; P1-18 window brightened; P1-22 (and P1-21) highlighted district is a clean rounded shape;
+P1-36 hand at the collar loosening the tie. Photo slots on hold.
 
 - `contact_sheet.jpg` / `contact_sheet_small.jpg` (40 shots with VO + camera/action/overlay/SFX), `storyboard.pdf` (4 per page),
   `frames/P1-xx.jpg` (960x540, Cycles 16 spp, OIDN). No animation or preview video rendered.
@@ -15,9 +19,5 @@
 - One-way mirror works physically: a mirror from the room, dark see-through glass from the observer's closet.
 - Non-explicit throughout: drinks, mirror, recorder, door, couples clothed and seated.
 
-## Known gaps (fixing in the next pass / animation pass)
-1. P1-14: the agent's badge reads small; will replace with a closer macro.
-2. P1-37: hand + tumbler macro is soft; the suit trouser reads pale under warm light. Will reframe.
-3. P1-07: the dropper is shown without the woman's hand (hand enters in the animation).
-4. P1-18: lamp behind the sheer reads faintly; will brighten.
-5. Photo slot P1-01 (George H. White) is empty and labelled: no real photo sourced yet (Wikimedia/NSArchive unreachable from here).
+## Known gaps
+- Photo slots on hold (hub sourcing).

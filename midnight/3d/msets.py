@@ -366,6 +366,33 @@ def neon_cocktail(c, col=(1.0, 0.12, 0.35), strength=25.0):
 
 
 # ================================================================================================== MAP
+def _hull(pts):
+    pts = sorted(set(pts))
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for p in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:
+            lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(up) >= 2 and cross(up[-2], up[-1], p) <= 0:
+            up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]
+
+
+def _round_poly(pts, n=3):
+    """Chaikin corner cutting."""
+    for _ in range(n):
+        q = []
+        for i in range(len(pts)):
+            a, b = pts[i], pts[(i + 1) % len(pts)]
+            q += [(0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]), (0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1])]
+        pts = q
+    return pts
+
+
 def sf_map(highlight=("North Beach", "Telegraph Hill"), pin=(37.80431, -122.40715), pin_h=0.9, explain=True):
     """Stylised 3D map of San Francisco (37 neighbourhood slabs, SF open data via click_that_hood), dark blue-grey
     ground, water around, the 225 Chestnut St pin in Seldom yellow. 1 unit = 1 km."""
@@ -397,6 +424,11 @@ def sf_map(highlight=("North Beach", "Telegraph Hill"), pin=(37.80431, -122.4071
                 bm.free(); continue
             hot = any(h_ in nm for h_ in highlight)
             hgt = 0.12 if hot else 0.06
+            if hot:      # clean district shape: convex hull, corners rounded (no jagged piers)
+                pts = _round_poly(_hull(pts), 3)
+                bm.free(); bm = bmesh.new()
+                vs = [bm.verts.new((x, y, 0)) for x, y in pts]
+                face = bm.faces.new(vs)
             r = bmesh.ops.extrude_face_region(bm, geom=[face])
             for v in [e for e in r["geom"] if isinstance(e, bmesh.types.BMVert)]:
                 v.co.z = hgt
