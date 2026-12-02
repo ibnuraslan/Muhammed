@@ -1,0 +1,390 @@
+"""Trepal Part 1 storyboard: one key frame per shot (960x540, 16 spp, OIDN). Run one shot per process:
+    python3 sb_p1.py P1-03 /out/dir
+Each function builds its set, figures and camera; finish() lights, grades and renders to the house luma."""
+import sys, os, math, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bpy
+from mathutils import Vector
+import tk, rk, tsets as T
+
+SHOTS = {}
+
+
+def shot(sid):
+    def d(f):
+        SHOTS[sid] = f
+        return f
+    return d
+
+
+def finish(path, center=(0, 0, 0), extent=8.0, fig_target=None, luma=14.0, key_from=(-3, -5, 4.5), rim_from=(1.5, 1.5, 2.2), **kw):
+    rk.look(center=center, extent=extent, fig_target=fig_target, key_from=key_from, rim_from=rim_from, **kw)
+    rk.grade()
+    return rk.render_to_luma(path, target=luma, lo=luma - 2, hi=luma + 2)
+
+
+def alt_world(lit_trepal=False, lit_carr=False, grove=True, dress=True, seed=0):
+    """ALT: the two lots on the sandy grove road (Carr house left, Trepal house right, hedge between)."""
+    P = rk.M()
+    sand = T.tex("dense_sand", 0.25, (0.9, 0.85, 0.75)); grass = T.tex("sparse_grass", 0.3)
+    gm = T.mixed("yard", sand, grass)
+    T.ground("ground", (0, 0), (120, 100), gm)
+    T.ground("road", (0, -15), (120, 5), T.tex("gravelly_sand", 0.3, (0.8, 0.75, 0.65)), z=0.01)
+    g1, carr = T.ranch_house("carr", (-9, 0, 0), 0, lit=lit_carr, seed=1)
+    g2, trep = T.ranch_house("trepal", (13, 3, 0), 0, w=12, d=8.5, carport=False, porch=False, lit=lit_trepal,
+                             wall_tint=(0.85, 0.86, 0.82), seed=2)
+    # Trepal's detached garage behind his house
+    T.ranch_house("tgarage", (20.5, 12.5, 0), 0, w=6.5, d=6.0, carport=False, porch=False, wall_tint=(0.85, 0.86, 0.82), seed=3)
+    T.hedge((4, -10, 0), (4, 14, 0))
+    mb, _ = T.mailbox((-13.5, -12.2, 0))
+    if dress:
+        T.yard_dressing(carr, 1); T.yard_dressing(trep, 2, hoop_on=False)
+        T.power_line((-50, -18, 0), (50, -18, 0), n=5)
+    if grove:
+        T.grove((-40, 20), rows=4, cols=13, fruit=45, seed=seed + 1)
+        T.grove((-40, -26), rows=2, cols=13, fruit=45, seed=seed + 2, skip=lambda p: abs(p.y + 15) < 4)
+        T.grove((29, -8), rows=4, cols=3, fruit=45, seed=seed + 3)
+        T.grove((-40, -6), rows=4, cols=3, dx=6.5, fruit=45, seed=seed + 4)
+    T.fade([gm], (0, 0), 30, 48)
+    return carr, trep
+
+
+# ================================================================================================ the hook
+@shot("P1-01")
+def s01(out):
+    """Night, the resort hotel: lit porte-cochere; Goreck walks in under the canopy with a weekend bag."""
+    rk.world_color((0, 0, 0))
+    H = T.hotel_ext(night=True)
+    g = tk.Fig("goreck", "woman", "w_blouse").place((1.2, -7.2, 0), 175).walk(0.3)
+    try:
+        bag, _ = tk.ph("vintage_suitcase", (0, 0, 0), height=0.42)
+        hand = g.h.bone_tail("wrist.R") if False else None
+    except Exception as e:
+        bag = None
+    if bag is not None:
+        bpy.context.view_layer.update()
+        w = g.h.arm.matrix_world @ g.h.arm.pose.bones["wrist.R"].tail
+        bag.location = (w.x, w.y, w.z - 0.42); bag.rotation_euler.z = math.radians(85)
+    T.sun_key(elev=12, azim=-140, energy=0.6, color=(1.0, 0.55, 0.2))
+    rk.camera((-15, -27, 9.5), (0.5, -4.5, 2.6), lens=32)
+    return finish(out, center=(0, -4, 0), extent=26, fig_target=(1.2, -7.2, 1), luma=15)
+
+
+@shot("P1-02")
+def s02(out):
+    """Lobby: Goreck signs the register at the front desk, clerk behind; from behind her left shoulder, low 3/4."""
+    L = T.lobby()
+    g = tk.Fig("goreck", "woman", "w_blouse").place((0.3, 0.5, 0), 180 + 8).stand(lean=12, weight="R", look=(32, 0))
+    g.reach("L", (0.22, 0.86, 1.16), elbow=(0.2, 0.6, -1))
+    c = tk.Fig("clerk", "man", "shirt").place((0.05, 1.85, 0), 0).stand(weight="L", look=(25, 8))
+    c.reach("R", (-0.25, 1.45, 1.16), elbow=(-0.3, -0.6, -1))
+    rk.camera((-1.5, -1.8, 1.6), (0.2, 1.0, 1.2), lens=34)
+    return finish(out, center=(0, 1, 0), extent=7, fig_target=(0.2, 0.8, 1.2), luma=15, key_from=(-2.5, -3.5, 3))
+
+
+def banquet_people(B, n_seated=10, n_standing=5, seed=7, skip_tables=()):
+    rng = random.Random(seed); figs = []
+    outfits = ["shirt", "suit", "stripe", "w_blouse", "polo"]
+    seats = [s for s in B["seats"] if s[2] not in skip_tables]
+    rng.shuffle(seats)
+    for i, ((x, y), face, tc) in enumerate(seats[:n_seated]):
+        o = rng.choice(outfits); kind = "woman" if o.startswith("w_") else rng.choice(["man", "man", "heavy"])
+        f = tk.Fig(f"guest{i}", kind, o)
+        a = math.radians(face + 90 - 90)
+        # chair behind the seat point
+        try:
+            ch, _ = tk.ph("dining_chair_02", (x, y, 0), rz=face - 90, height=0.92)
+        except Exception as e:
+            print("chair skip", e)
+        tk.seat(f, (x, y, 0.47), face, feet_fwd=0.42, hands=("thigh", (tc[0] + (x - tc[0]) * 0.55, tc[1] + (y - tc[1]) * 0.55, 0.79)),
+                lean=10, look=(tc[0], tc[1], 1.0))
+        figs.append(f)
+    return figs
+
+
+@shot("P1-03")
+def s03(out):
+    """Crane reveal over the banquet room set for the game."""
+    rk.world_color((0, 0, 0))
+    B = T.banquet()
+    banquet_people(B, n_seated=18, seed=3)
+    for i, (p, hd) in enumerate((((-5.6, 2.6, 0), 30), ((-4.9, 3.0, 0), 210), ((5.6, 3.3, 0), 160))):
+        tk.Fig(f"stand{i}", ["man", "woman", "heavy"][i], ["suit", "w_blouse", "shirt"][i]).place(p, hd).stand(weight="LR"[i % 2], look=(5, 0))
+    rk.camera((-7.6, -7.4, 4.6), (0.2, 0.6, 0.6), lens=28)
+    return finish(out, center=(0, 0.5, 0), extent=14, fig_target=(0, 0, 1), luma=15)
+
+
+@shot("P1-04")
+def s04(out):
+    """Whip pan lands on the stage: an actor in a coat 'collapses' onto the chaise (game theatre); guests turn."""
+    B = T.banquet()
+    a = tk.Fig("actor", "man", "suit")
+    try:
+        import sitpose as SP
+    except Exception:
+        pass
+    tk.seat(a, (-0.6, 5.25, 0.5 + 0.42), -90, feet_fwd=0.55, hands=("thigh", (-0.25, 5.9, 1.45)), lean=-18, look=(-0.6, 4.0, 2.5))
+    banquet_people(B, n_seated=8, seed=9)
+    rk.camera((3.6, -1.6, 1.7), (-0.4, 5.2, 1.0), lens=40, fstop=4.0)
+    return finish(out, center=(0, 3, 0), extent=10, fig_target=(-0.6, 5.2, 1.2), luma=15)
+
+
+@shot("P1-05")
+def s05(out):
+    """Macro, low 3/4 (no hands): a clue envelope and a suspect card on the tablecloth by a candle."""
+    B = T.banquet(tables=((0, 0),))
+    cards = [T.img_mat(f"clue{i}.png", 0.7, f"clue{i}") for i in range(3)]
+    T.box("card1", (0.15, -0.35, 0.77), (0.1, 0.15, 0.002), cards[0], rot=(0, 0, math.radians(18)))
+    T.box("card2", (0.27, -0.28, 0.771), (0.1, 0.15, 0.002), cards[1], rot=(0, 0, math.radians(-8)))
+    env = T.box("envelope", (0.0, -0.42, 0.772), (0.2, 0.11, 0.004), rk.mat("env_paper", (0.75, 0.72, 0.64), 0.8), rot=(0, 0, math.radians(-12)))
+    T.box("env_flap", (0.0, -0.39, 0.775), (0.19, 0.05, 0.002), rk.mat("env_paper2", (0.7, 0.67, 0.6), 0.8), rot=(0, 0, math.radians(-12)))
+    rk.area("macro_key", (0.6, -0.9, 1.6), (0.1, -0.35, 0.77), 0.6, 40, (1.0, 0.78, 0.5))
+    rk.camera((0.5, -0.95, 0.98), (0.12, -0.34, 0.77), lens=60, fstop=5.6)
+    return finish(out, center=(0, 0, 0.8), extent=3, luma=15)
+
+
+@shot("P1-06")
+def s06(out):
+    """Trepal at the side table arranging stacks of booklets; seen 3/4 from behind through out-of-focus guests."""
+    B = T.banquet()
+    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.75, 0), 180).stand(lean=14, weight="L", look=(35, 0))
+    t.reach("R", (-6.8, 4.0, 0.83), elbow=(0.5, 0.5, -1)); t.reach("L", (-6.2, 3.95, 0.83), elbow=(-0.5, 0.5, -1))
+    banquet_people(B, n_seated=8, seed=11)
+    g1 = tk.Fig("fg1", "man", "suit").place((-4.3, 0.8, 0), 70).stand(weight="R")
+    rk.camera((-2.0, -0.6, 1.75), (-6.4, 4.4, 1.05), lens=50, fstop=2.8, focus=6.4)
+    return finish(out, center=(-5, 3, 0), extent=8, fig_target=(-6.5, 4.6, 1.2), luma=15, key_from=(2.5, -3, 3))
+
+
+@shot("P1-07")
+def s07(out):
+    """Macro slide (low angle, no hands): the game kit on a tablecloth: clue cards, toy dagger, prop vial, string."""
+    B = T.banquet(tables=((0, 0),))
+    cards = [T.img_mat(f"clue{i}.png", 0.7, f"clue{i}") for i in range(4)]
+    for i in range(4):
+        T.box(f"card{i}", (-0.35 + i * 0.13, -0.3 + (i % 2) * 0.04, 0.77 + i * 0.001), (0.1, 0.15, 0.002), cards[i], rot=(0, 0, math.radians(-15 + i * 9)))
+    try:
+        d, _ = tk.ph("ornate_medieval_dagger", (0.2, -0.45, 0.77), rz=30, width=0.3)
+    except Exception as e:
+        print("dagger skip", e)
+    vial = T.lathe("vial", [(0, 0), (0.012, 0), (0.012, 0.07), (0.006, 0.08), (0.006, 0.09), (0, 0.09)],
+                   rk.mat("vial_glass", (0.7, 0.75, 0.72), 0.05), (-0.05, -0.5, 0.765))
+    vial.data.materials[0].node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
+    T.lathe("cork", [(0, 0), (0.007, 0), (0.0075, 0.018), (0, 0.018)], rk.mat("cork", (0.45, 0.32, 0.2), 0.9), (-0.05, -0.5, 0.85))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.05, minor_radius=0.003, location=(-0.3, -0.52, 0.769))
+    bpy.context.active_object.data.materials.append(rk.mat("string", (0.7, 0.66, 0.58), 0.9))
+    rk.area("macro_key", (-0.5, -1.0, 1.6), (-0.05, -0.4, 0.77), 0.6, 40, (1.0, 0.78, 0.5))
+    rk.camera((-0.7, -1.0, 1.02), (-0.05, -0.42, 0.77), lens=50, fstop=5.6)
+    return finish(out, center=(0, 0, 0.8), extent=3, luma=15)
+
+
+@shot("P1-08")
+def s08(out):
+    """Trepal hands a booklet to a guest at the side table (orbit R)."""
+    B = T.banquet()
+    t = tk.Fig("trepal", "man", "polo").place((-6.9, 4.75, 0), 160).stand(weight="L", look=(15, -20))
+    g = tk.Fig("guest", "woman", "w_blouse").place((-5.7, 3.1, 0), -20).stand(weight="R", look=(10, 15))
+    hp = Vector((-6.3, 3.85, 1.12))
+    t.reach("R", hp + Vector((-0.05, 0.05, 0)), elbow=(0.6, 0.2, -1)); g.reach("L", hp + Vector((0.08, -0.04, 0)), elbow=(-0.6, -0.2, -1))
+    T.box("handed_booklet", tuple(hp), (0.21, 0.28, 0.012), T.img_mat("booklet_page.png", 0.7, "bk2"), rot=(math.radians(70), 0, math.radians(30)))
+    banquet_people(B, n_seated=6, seed=12)
+    rk.camera((-3.4, 1.0, 1.65), (-6.3, 4.0, 1.15), lens=42, fstop=3.5)
+    return finish(out, center=(-6, 4, 0), extent=7, fig_target=(-6.3, 3.9, 1.2), luma=15, key_from=(3, -3, 3))
+
+
+@shot("P1-09")
+def s09(out):
+    """Long lens across the room: Goreck seated with a glass, turned toward Trepal; guests between, out of focus."""
+    B = T.banquet()
+    banquet_people(B, n_seated=9, seed=13, skip_tables=((4.6, -1.6),))
+    gk = tk.Fig("goreck", "woman", "w_blouse")
+    try:
+        tk.ph("dining_chair_02", (4.6 - 1.2, -1.6 - 0.35, 0), rz=-90 + 10, height=0.92)
+    except Exception:
+        pass
+    tk.seat(gk, (3.4, -1.95, 0.47), 10, hands=("thigh", (3.95, -1.85, 0.86)), lean=4, look=(-6.5, 4.5, 1.6))
+    T.glass_tumbler("gk_glass", (3.97, -1.84, 0.765))
+    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.75, 0), 200).stand(weight="L", look=(20, 0))
+    rk.camera((-7.6, 5.8, 1.7), (3.6, -1.8, 1.0), lens=85, fstop=2.8, focus=13.3)
+    return finish(out, center=(0, 1, 0), extent=12, fig_target=(3.4, -1.9, 1.0), luma=15, key_from=(-4, 3, 3))
+
+
+@shot("P1-10")
+def s10(out):
+    """Night crane down: the two houses among orange trees, Trepal's lit, the Carr house dark."""
+    carr, trep = alt_world(lit_trepal=True, lit_carr=False)
+    T.sun_key(elev=20, azim=-30, energy=0.35, color=(0.9, 0.6, 0.3))
+    rk.point("trepal_porch_light", (13 - 1.4, 3 - 4.25 - 0.6, 2.3), 120, (1.0, 0.6, 0.25), 0.1)
+    rk.camera((2, -38, 19), (3, 1, 0), lens=34)
+    return finish(out, center=(2, 0, 0), extent=30, luma=13)
+
+
+@shot("P1-11")
+def s11(out):
+    """Goreck sets her glass on the cloth and rises; from behind her, push-in (then HARD STOP to black)."""
+    B = T.banquet()
+    banquet_people(B, n_seated=8, seed=14, skip_tables=((4.6, -1.6),))
+    gk = tk.Fig("goreck", "woman", "w_blouse").place((3.55, -1.95, 0), -70).stand(lean=18, weight="R", look=(30, 0))
+    gk.reach("R", (4.0, -1.75, 0.83), elbow=(0.6, 0.4, -1))
+    T.glass_tumbler("gk_glass", (4.02, -1.72, 0.765))
+    try:
+        tk.ph("dining_chair_02", (3.15, -2.15, 0), rz=-80, height=0.92)
+    except Exception:
+        pass
+    rk.camera((1.7, -3.6, 1.6), (4.0, -1.5, 1.0), lens=45, fstop=3.0)
+    return finish(out, center=(3, -1, 0), extent=7, fig_target=(3.6, -1.9, 1.2), luma=14, key_from=(3, -3, 3))
+
+
+# ================================================================================================ the Carrs, Alturas
+@shot("P1-13")
+def s13(out):
+    """Morning: a family member walks down the drive to the mailbox (track)."""
+    carr, trep = alt_world()
+    T.sun_key(elev=24, azim=-60, energy=2.4)
+    f = tk.Fig("carr_m", "man", "work").place((-13.2, -10.6, 0), 180).stand(lean=6, weight="L", look=(15, 0))
+    f.reach("R", (-13.5, -11.85, 1.12), elbow=(0.5, 0.4, -1))
+    rk.camera((-20.5, -19.5, 3.4), (-11.5, -8.0, 1.2), lens=32)
+    return finish(out, center=(-10, -6, 0), extent=16, fig_target=(-13.2, -10.6, 1), luma=14)
+
+
+@shot("P1-14")
+def s14(out):
+    """Macro push across the typed letter (illustrative) on a kitchen table; the RED margin line is the accent."""
+    wood = T.tex("wood_table_001", 1.0) if False else T.tex("wood_floor", 1.2, (0.55, 0.42, 0.3))
+    T.box("table", (0, 0, 0.73), (1.6, 1.0, 0.04), wood)
+    let = T.plane_uv("letter", (0.0, 0.0, 0.752), (0.216, 0.279), T.img_mat("letter.png", 0.75, "letter"), rot=(0, 0, math.radians(-12)))
+    let.modifiers.new("sub", "SUBSURF")
+    T.box("fold_env", (0.3, 0.18, 0.753), (0.24, 0.11, 0.004), rk.mat("env_paper", (0.72, 0.69, 0.6), 0.8), rot=(0, 0, math.radians(20)))
+    T.glass_tumbler("tumbler", (-0.32, 0.2, 0.75))
+    rk.accent((0.0, 0.0, 0.76), energy=60, size_deg=25)
+    rk.camera((-0.35, -0.42, 0.98), (0.0, 0.02, 0.75), lens=60, fstop=2.4)
+    return finish(out, center=(0, 0, 0.75), extent=2.5, luma=15)
+
+
+@shot("P1-15")
+def s15(out):
+    """Inside the screen porch: two adults stand over the letter on a table (push from the screen)."""
+    carr, trep = alt_world(grove=False)
+    T.sun_key(elev=30, azim=-70, energy=2.0)
+    px, py, pz = carr["porch"]
+    W = carr["world"]
+    tbl = T.box("porch_table", (px, py + 0.4, 0.16 + 0.37), (1.1, 0.7, 0.74), T.tex("wood_floor", 1.0, (0.5, 0.4, 0.3)))
+    T.plane_uv("letter_p", (px, py + 0.35, 0.16 + 0.745), (0.216, 0.279), T.img_mat("letter.png", 0.75, "letter2"), rot=(0, 0, 0.3))
+    a = tk.Fig("peggy", "woman", "w_casual").place((px - 0.5, py + 1.1, 0.16), 200).stand(lean=16, weight="L", look=(40, 0))
+    b = tk.Fig("pye", "man", "work").place((px + 0.6, py + 1.05, 0.16), 160).stand(lean=10, weight="R", look=(35, 0))
+    b.reach("R", (px + 0.3, py + 0.75, 0.16 + 0.76), elbow=(0.5, 0.5, -1))
+    rk.camera((px - 0.6, py - 3.4, 1.65), (px, py + 0.6, 1.0), lens=38)
+    return finish(out, center=(px, py, 0), extent=6, fig_target=(px, py + 1.0, 1.1), luma=14)
+
+
+@shot("P1-16")
+def s16(out):
+    """3D map: Florida on the explainer slab, a yellow pin on Alturas (east of Bartow)."""
+    T.exp_slab()
+    land, pins, Pm = T.florida_map(scale=0.9, pins=((-81.715, 27.871, "Alturas"),))
+    x, y = Pm(-81.715, 27.871)
+    rk.camera((x - 0.8, y - 4.2, 3.6), (x - 0.2, y - 0.3, 0), lens=34)
+    rk.grade()
+    return rk.render_to_luma(out, target=24, lo=20, hi=30)
+
+
+@shot("P1-17")
+def s17(out):
+    """Crane up over the grove rows; the two houses small at the end of the rows."""
+    carr, trep = alt_world()
+    T.grove((-40, 34), rows=3, cols=13, fruit=45, seed=40)
+    T.sun_key(elev=28, azim=-40, energy=2.4)
+    rk.camera((-28, 46, 14), (-2, 4, 0), lens=30)
+    return finish(out, center=(-8, 18, 0), extent=30, luma=14)
+
+
+@shot("P1-18")
+def s18(out):
+    """Peggy and Pye carry grocery bags in from the carport (track past the porch, from the yard)."""
+    carr, trep = alt_world(grove=False)
+    T.sun_key(elev=30, azim=-60, energy=2.2)
+    W = carr["world"]; cx, cy, _ = carr["carport"]
+    pc = W((cx - 0.6, -1.5, 0))
+    a = tk.Fig("peggy", "woman", "w_casual").place(tuple(pc), 90).walk(0.15)
+    b = tk.Fig("pye", "man", "work").place(tuple(W((cx + 0.6, -2.6, 0))), 90).walk(0.62)
+    bag_m = rk.mat("paper_bag", (0.55, 0.45, 0.32), 0.85)
+    for f in (a, b):
+        bpy.context.view_layer.update()
+        hnd = f.h.arm.matrix_world @ f.h.arm.pose.bones["wrist.R"].tail
+        f.reach("R", hnd + Vector((0, -0.05, 0.25)), elbow=(0.5, 0.3, -1))
+        bpy.context.view_layer.update()
+        hnd = f.h.arm.matrix_world @ f.h.arm.pose.bones["wrist.R"].tail
+        T.box(f.name + "_bag", tuple(hnd + Vector((0, -0.17, -0.02))), (0.3, 0.2, 0.42), bag_m, bevel=0.01)
+    rk.camera(tuple(W((cx - 6, -12, 2.2))), tuple(W((cx, -2, 1.0))), lens=40)
+    return finish(out, center=tuple(W((cx, 0, 0))), extent=10, fig_target=tuple(W((cx, -2, 1))), luma=14)
+
+
+@shot("P1-19")
+def s19(out):
+    """Two teenage boys shoot hoops at the carport; ball in the air (orbit L)."""
+    carr, trep = alt_world(grove=False)
+    T.sun_key(elev=34, azim=-50, energy=2.2)
+    W = carr["world"]; cx, cy, _ = carr["carport"]
+    hoop_base = W((cx + 2.2, -carr["d"] / 2 - 1.2, 0))
+    a = tk.Fig("duane", "teen", "teen").place(tuple(hoop_base + Vector((-1.3, -3.4, 0))), 160).stand(weight="L", look=(-20, 0))
+    a.reach("R", tuple(hoop_base + Vector((-1.25, -3.1, 2.25))), elbow=(0.5, 0.5, -0.4)); a.reach("L", tuple(hoop_base + Vector((-1.4, -3.15, 2.2))), elbow=(-0.5, 0.5, -0.4))
+    b = tk.Fig("travis", "teen", "polo").place(tuple(hoop_base + Vector((1.2, -2.3, 0))), 140).stand(weight="R", look=(-15, 10))
+    T.basketball(tuple(hoop_base + Vector((-0.6, -1.6, 3.0))))
+    rk.camera(tuple(hoop_base + Vector((-7.5, -7.5, 2.4))), tuple(hoop_base + Vector((-0.4, -1.6, 1.6))), lens=36)
+    return finish(out, center=tuple(hoop_base), extent=9, fig_target=tuple(hoop_base + Vector((0, -3, 1))), luma=14)
+
+
+@shot("P1-20")
+def s20(out):
+    """Explainer: the property from above on the blue-grey slab; the converted garage in #E3FF00."""
+    T.exp_slab()
+    P = rk.M()
+    g1, carr = T.ranch_house("carr", (-2.6, 0, 0), 0, w=14, d=9, porch=True, carport=True)
+    g3, gar = T.ranch_house("conv_garage", (-2.6 + 12.5, 9.0, 0), 0, w=6, d=6, carport=False, porch=False)
+    g2, trep = T.ranch_house("trepal", (22, 3, 0), 0, w=12, d=8.5, carport=False, porch=False)
+    for g in (g1, g2):
+        T.clay_override([g])
+    T.hot([g3])
+    root = rk.empty("model_root");
+    for g in (g1, g2, g3):
+        g.parent = root
+    root.scale = (0.12, 0.12, 0.12); root.location = (-1.0, -0.5, 0)
+    rk.camera((0.6, -4.6, 4.7), (0.6, 0.4, 0), lens=36)
+    rk.grade()
+    return rk.render_to_luma(out, target=26, lo=22, hi=32)
+
+
+@shot("P1-21")
+def s21(out):
+    """Macro on a 1988 wall calendar, the days struck through; page lifting."""
+    wl = T.tex("beige_wall_001", 0.6, (0.9, 0.85, 0.72))
+    T.box("kwall", (0, 0.05, 1.5), (2.5, 0.1, 3.0), wl)
+    cal = T.plane_uv("calendar", (0, -0.005, 1.55), (0.36, 0.5), T.img_mat("calendar_1988.png", 0.7, "cal"), rot=(math.radians(90), 0, 0))
+    cal.rotation_euler.x = math.radians(84)
+    pen = rk.mat("pen_ink", (0.05, 0.05, 0.06), 0.4)
+    for r in range(3):
+        for c_ in range(7):
+            x = -0.16 + c_ * 0.0457; z = 1.42 + 0.0 - r * 0.04
+            if r == 2 and c_ > 3:
+                break
+            T.box("strike", (x + 0.02, -0.012, z), (0.036, 0.002, 0.003), pen, rot=(0, math.radians(-20), 0))
+    rk.camera((0.35, -0.9, 1.6), (0.0, 0.0, 1.5), lens=55, fstop=2.8)
+    rk.area("kitchen_win", (0.8, -1.2, 2.2), (0, 0, 1.5), 1.0, 60, (1.0, 0.7, 0.4))
+    return finish(out, center=(0, 0, 1.5), extent=2.5, luma=15)
+
+
+@shot("P1-22")
+def s22(out):
+    """Dusk: the Carr house lights come on, grove going dark around it (pull back and up)."""
+    carr, trep = alt_world(lit_carr=True)
+    T.sun_key(elev=6, azim=-120, energy=1.2, color=(1.0, 0.45, 0.15))
+    W = carr["world"]
+    rk.point("carr_porch_light", tuple(W((-14 * 0.12, -4.5 - 0.7, 2.4))), 150, (1.0, 0.6, 0.25), 0.1)
+    rk.camera((-30, -36, 15), (-8, 0, 0), lens=36)
+    return finish(out, center=(-8, 0, 0), extent=26, luma=13)
+
+
+if __name__ == "__main__":
+    sid, outdir = sys.argv[-2], sys.argv[-1]
+    rk.setup(res=(960, 540), spp=16)
+    os.makedirs(outdir, exist_ok=True)
+    SHOTS[sid](os.path.join(outdir, sid + ".png"))

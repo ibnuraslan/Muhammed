@@ -1,0 +1,12 @@
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import tk, rk, bpy, math
+sc = rk.setup(res=(960, 540), spp=16)
+P = rk.M()
+fl = tk.box("floor", (0, 0, -0.05), (8, 8, 0.1), P["wet"])
+a = tk.Fig("trepal", "man", "polo").place((-0.6, 0, 0), 20).stand(weight="L", look=(5, -10))
+b = tk.Fig("goreck", "woman", "w_blouse").place((0.6, 0.1, 0), -25).stand(weight="R", look=(3, 15))
+print("BONES", [bb.name for bb in a.h.arm.data.bones][:80])
+rk.look(center=(0, 0, 0), extent=5)
+rk.camera((0.3, -4.2, 1.7), (0, 0, 1.0), lens=40)
+rk.grade()
+rk.render_to_luma(sys.argv[-1])

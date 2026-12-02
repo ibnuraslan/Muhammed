@@ -19,9 +19,9 @@
     "set": "HTL",
     "kind": "CIN",
     "cam": "FAST PUSH-IN, high 3/4 crane down",
-    "act": "Night. A two-storey 1980s Florida resort hotel with royal palms and a lit porte-cochere; a sedan pulls in under the canopy, its headlights sweeping the wet drive.",
+    "act": "Night. A two-storey 1980s Florida resort hotel with tropical planting and a lit porte-cochere; Goreck walks in under the canopy with a weekend bag across the wet drive.",
     "ov": "date(\"APRIL 1989\"); tag(\"FLORIDA\")",
-    "sfx": "palms in wind, tyres on wet asphalt; low drone in"
+    "sfx": "wind in trees, heels on wet asphalt; low drone in"
    },
    {
     "cuts": [
@@ -115,7 +115,7 @@
     "set": "MAC",
     "kind": "MAC",
     "cam": "MACRO RACK FOCUS across a place card",
-    "act": "A clue envelope and a printed suspect card on a tablecloth beside a candle; a guest's hand slides the envelope away.",
+    "act": "Low 3/4 macro, no hands: a clue envelope and printed suspect cards on a tablecloth beside a candle.",
     "ov": "",
     "sfx": "paper slide, candle flutter"
    },
@@ -142,7 +142,7 @@
     "set": "MMW",
     "kind": "CIN",
     "cam": "SLOW-FAST PUSH through guests to a man at the side table",
-    "act": "Trepal (late 30s, beard, large glasses, short-sleeved shirt) stands at a side table arranging stacks of booklets; seen 3/4 from behind at medium distance.",
+    "act": "Trepal (late 30s, short-sleeved shirt) stands at a side table arranging stacks of booklets; seen 3/4 from behind at medium distance.",
     "ov": "photo(\"George Trepal\", src=\"REAL PHOTO SLOT\")",
     "sfx": "murmur dips; single low piano note"
    },
@@ -152,7 +152,7 @@
       "id": "P1-07a",
       "t0": 19.68,
       "dur": 1.71,
-      "cam": "MACRO top-down slide over the game table (props only)"
+      "cam": "MACRO low-angle slide across the game table (props only, no hands)"
      },
      {
       "id": "P1-07b",
@@ -168,7 +168,7 @@
     "words": 8,
     "set": "MAC",
     "kind": "MAC",
-    "cam": "MACRO top-down slide over the game table (props only)",
+    "cam": "MACRO low-angle slide across the game table (props only, no hands)",
     "act": "Game kit on a tablecloth: numbered clue cards, a toy dagger, a stoppered prop vial, a coil of string. Theatre props.",
     "ov": "",
     "sfx": "card flick x3 on the beats"
@@ -550,9 +550,9 @@
     "set": "ALT",
     "kind": "CIN",
     "cam": "PULL BACK and up, dusk",
-    "act": "Dusk: the Carr house lights come on, a sprinkler turns on the lawn, the grove goes dark around it.",
+    "act": "Dusk: the Carr house lights come on, the porch light glows, the grove goes dark around it.",
     "ov": "",
-    "sfx": "sprinkler, crickets; score drops out"
+    "sfx": "crickets; score drops out"
    }
   ],
   "total": 84.64,

@@ -1,0 +1,705 @@
+"""Trepal film: reusable sets. Every surface uses Poly Haven CC0 PBR textures or scanned models; buildings are built
+from real architectural parts (hip roof with overhang + fascia + gutters, framed windows with sills and blinds, panel
+doors, carport posts, screen porch frames), never bare boxes."""
+import math, random, os
+import bpy, bmesh
+from mathutils import Vector, Matrix, Euler
+import tk, rk
+from rk import box, cyl, sphere, empty, mat
+
+TEX = {}
+
+
+def tex(aid, scale=1.0, tint=None):
+    k = (aid, scale, tint)
+    if k not in TEX:
+        TEX[k] = tk.ph_tex(aid, scale=scale, tint=tint, name=f"{aid}_{scale}")
+    return TEX[k]
+
+
+def fade(mats, center, r0, r1):
+    rk.fade_to_void(mats, center=center, r0=r0, r1=r1)
+
+
+def mesh_from(name, verts, faces, m=None, smooth=False):
+    me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.update()
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    if m is not None:
+        me.materials.append(m)
+    if smooth:
+        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    return o
+
+
+def parent_all(objs, g):
+    for o in objs:
+        if o.parent is None:
+            o.parent = g
+
+
+# ------------------------------------------------------------------------------------------------ ground
+def mixed(name, a, b, scale=0.08, lo=0.45, hi=0.62):
+    """Blend two textured materials by large noise patches (sandy soil with patches of grass)."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
+    out = N["Material Output"]; N.remove(N["Principled BSDF"])
+    def grp(src):
+        gnt = src.node_tree
+        # copy the source material's node tree into a group-like shader by appending: use the material's output shader
+        return gnt
+    sa = N.new("ShaderNodeGroup") if False else None
+    # simple path: reuse each material's Principled via 'Mix Shader' of two copies
+    ma = a.copy(); mb = b.copy()
+    def shader_from(mm):
+        nn = mm.node_tree.nodes
+        return nn
+    tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 4
+    L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs['From Min'].default_value = lo; mr.inputs['From Max'].default_value = hi
+    L.new(nz.outputs['Fac'], mr.inputs['Value'])
+    mix = N.new("ShaderNodeMixShader"); L.new(mr.outputs[0], mix.inputs[0])
+    # rebuild both PBR stacks inside this material
+    for k, src in ((1, a), (2, b)):
+        mp = {}
+        for n in src.node_tree.nodes:
+            if n.type == 'OUTPUT_MATERIAL':
+                continue
+            c = N.new(n.bl_idname); mp[n.name] = c
+            for attr in ("image", "projection", "projection_blend", "operation", "data_type", "blend_type", "interpolation_type"):
+                if hasattr(n, attr):
+                    try:
+                        setattr(c, attr, getattr(n, attr))
+                    except Exception:
+                        pass
+            for i, inp in enumerate(n.inputs):
+                if hasattr(inp, "default_value") and not inp.is_linked:
+                    try:
+                        c.inputs[i].default_value = inp.default_value
+                    except Exception:
+                        pass
+        for l in src.node_tree.links:
+            if l.to_node.type == 'OUTPUT_MATERIAL':
+                L.new(mp[l.from_node.name].outputs[l.from_socket.name], mix.inputs[k])
+                continue
+            fi = list(l.from_node.outputs).index(l.from_socket); ti = list(l.to_node.inputs).index(l.to_socket)
+            L.new(mp[l.from_node.name].outputs[fi], mp[l.to_node.name].inputs[ti])
+    L.new(mix.outputs[0], out.inputs['Surface'])
+    return m
+
+
+def ground(name, center, size, m, z=0.0):
+    o = box(name, (center[0], center[1], z - 0.05), (size[0], size[1], 0.1), m)
+    return o
+
+
+# ------------------------------------------------------------------------------------------------ house parts
+def hip_roof(name, w, d, h, over, m, fascia_m, z0):
+    """Hip roof over a w x d footprint (centred at origin), eaves overhang `over`, ridge height h above z0."""
+    W, D = w / 2 + over, d / 2 + over
+    r = min(W, D)
+    if W >= D:
+        ridge = [(-W + r, 0, z0 + h), (W - r, 0, z0 + h)]
+    else:
+        ridge = [(0, -D + r, z0 + h), (0, D - r, z0 + h)]
+    c = [(-W, -D, z0), (W, -D, z0), (W, D, z0), (-W, D, z0)]
+    v = c + ridge
+    if W >= D:
+        f = [(0, 1, 5, 4), (1, 2, 5), (2, 3, 4, 5), (3, 0, 4)]
+    else:
+        f = [(0, 1, 4), (1, 2, 5, 4), (2, 3, 5), (3, 0, 4, 5)]
+    roof = mesh_from(name, v, f, m)
+    sol = roof.modifiers.new("sol", "SOLIDIFY"); sol.thickness = 0.06; sol.offset = 1.0
+    # fascia board + gutter all round
+    parts = [roof]
+    for (a, b) in ((c[0], c[1]), (c[1], c[2]), (c[2], c[3]), (c[3], c[0])):
+        a, b = Vector(a), Vector(b); mid = (a + b) / 2; L = (b - a).length
+        horiz = abs(b.x - a.x) > abs(b.y - a.y)
+        fb = box(name + "_fascia", (mid.x, mid.y, z0 - 0.08), (L + 0.04 if horiz else 0.03, 0.03 if horiz else L + 0.04, 0.2), fascia_m)
+        out = Vector((0, 1 if mid.y > 0 else -1, 0)) if horiz else Vector((1 if mid.x > 0 else -1, 0, 0))
+        g = cyl(name + "_gutter", mid - (Vector((L / 2, 0, 0)) if horiz else Vector((0, L / 2, 0))) + out * 0.07 + Vector((0, 0, -0.05)),
+                mid + (Vector((L / 2, 0, 0)) if horiz else Vector((0, L / 2, 0))) + out * 0.07 + Vector((0, 0, -0.05)), 0.055, fascia_m, verts=12)
+        parts += [fb, g]
+    # soffit
+    so = box(name + "_soffit", (0, 0, z0 - 0.17), (2 * W - 0.05, 2 * D - 0.05, 0.02), fascia_m)
+    parts.append(so)
+    return parts
+
+
+def window(name, c, facing, w=1.2, h=1.1, lit=False, blinds=True, P=None):
+    """A 1980s aluminium window set on a wall: frame, sill, glass, mullion, blinds; facing = outward normal (x/y)."""
+    P = P or rk.M()
+    fx = Vector(facing).normalized(); side = Vector((-fx.y, fx.x, 0))
+    alu = mat("alu_frame", (0.55, 0.55, 0.52), 0.35, 0.8)
+    parts = []
+    def B(nm, off_n, off_s, off_z, sn, ss, sz, m):
+        p = Vector(c) + fx * off_n + side * off_s + Vector((0, 0, off_z))
+        size = (abs(fx.x) * sn + abs(side.x) * ss, abs(fx.y) * sn + abs(side.y) * ss, sz)
+        parts.append(box(nm, tuple(p), size, m))
+    t = 0.05
+    B(name + "_ft", 0.03, 0, h / 2, 0.06, w + 0.1, t, alu); B(name + "_fb", 0.03, 0, -h / 2, 0.06, w + 0.1, t, alu)
+    B(name + "_fl", 0.03, -w / 2, 0, 0.06, t, h, alu); B(name + "_fr", 0.03, w / 2, 0, 0.06, t, h, alu)
+    B(name + "_mul", 0.03, 0, 0, 0.05, 0.035, h, alu)
+    B(name + "_sill", 0.07, 0, -h / 2 - 0.05, 0.14, w + 0.22, 0.05, mat("sill", (0.6, 0.59, 0.56), 0.6))
+    gl = mat("win_glass", (0.02, 0.02, 0.02), 0.04, coat=1.0)
+    B(name + "_glass", 0.0, 0, 0, 0.01, w, h, gl)
+    if lit:
+        B(name + "_glow", -0.06, 0, 0, 0.01, w, h, P["win"])
+    if blinds:
+        bl = mat("blinds", (0.5, 0.48, 0.44), 0.6)
+        n = int(h / 0.06)
+        for i in range(n):
+            if lit and i % 2:
+                continue
+            B(name + f"_sl{i}", -0.03, 0, -h / 2 + 0.03 + i * 0.06, 0.008, w - 0.04, 0.035 if not lit else 0.02, bl)
+    return parts
+
+
+def door(name, c, facing, P=None, w=0.92, h=2.05, color=(0.45, 0.43, 0.38), screen=False):
+    fx = Vector(facing).normalized(); side = Vector((-fx.y, fx.x, 0))
+    dm = mat(name + "_m", color, 0.45, coat=0.3)
+    parts = []
+    def B(nm, off_n, off_s, off_z, sn, ss, sz, m):
+        p = Vector(c) + fx * off_n + side * off_s + Vector((0, 0, off_z))
+        parts.append(box(nm, tuple(p), (abs(fx.x) * sn + abs(side.x) * ss, abs(fx.y) * sn + abs(side.y) * ss, sz), m))
+    B(name + "_leaf", 0.01, 0, h / 2, 0.05, w, h, dm)
+    for i, (zz, hh) in enumerate(((0.45, 0.6), (1.2, 0.6), (1.75, 0.3))):
+        for s_ in (-0.2, 0.2):
+            B(name + f"_pan{i}{s_}", 0.04, s_, zz, 0.015, 0.3, hh, dm)
+    B(name + "_frame_t", 0.03, 0, h + 0.04, 0.08, w + 0.16, 0.08, mat("trim", (0.62, 0.6, 0.56), 0.5))
+    B(name + "_frame_l", 0.03, -w / 2 - 0.04, h / 2, 0.08, 0.08, h, mat("trim", (0.62, 0.6, 0.56), 0.5))
+    B(name + "_frame_r", 0.03, w / 2 + 0.04, h / 2, 0.08, 0.08, h, mat("trim", (0.62, 0.6, 0.56), 0.5))
+    knob = sphere(name + "_knob", tuple(Vector(c) + fx * 0.08 + side * (w / 2 - 0.1) + Vector((0, 0, 1.0))), 0.03, mat("brass", (0.6, 0.45, 0.2), 0.3, 1.0))
+    parts.append(knob)
+    B(name + "_step", 0.35, 0, -0.08, 0.7, w + 0.6, 0.16, tex("concrete_floor_02", 1.0))
+    return parts
+
+
+def ranch_house(name, origin=(0, 0, 0), rz=0.0, w=14.0, d=9.0, wall_h=2.75, lit=False, carport=True, porch=True,
+                wall_tex="white_stucco", wall_tint=(0.95, 0.9, 0.78), roof_tex="grey_roof_tiles", seed=0):
+    """Single-storey 1960s-70s Florida block ranch house. Front faces -Y (local). Returns (group, info dict)."""
+    P = rk.M(); rng = random.Random(seed)
+    wm = tex(wall_tex, 0.6, wall_tint)
+    rm = tex(roof_tex, 0.5, (0.75, 0.72, 0.68))
+    trim = mat("fascia", (0.72, 0.7, 0.66), 0.55)
+    parts = []
+    # walls (slab-on-grade + block walls)
+    parts.append(box(name + "_slab", (0, 0, 0.08), (w + 0.2, d + 0.2, 0.16), tex("concrete_floor_02", 1.0)))
+    parts.append(box(name + "_walls", (0, 0, 0.16 + wall_h / 2), (w, d, wall_h), wm, bevel=0.01))
+    z0 = 0.16 + wall_h
+    parts += hip_roof(name + "_roof", w, d, 1.9, 0.6, rm, trim, z0)
+    # front: door + windows
+    fy = -d / 2
+    parts += door(name + "_door", (-w * 0.12, fy, 0.16), (0, -1, 0), P)
+    for i, x in enumerate([-w * 0.38, w * 0.08, w * 0.3]):
+        parts += window(name + f"_wf{i}", (x, fy, 0.16 + 1.45), (0, -1, 0), w=1.5 if i == 0 else 1.2, lit=lit and i != 2, P=P)
+    # sides + back windows
+    for i, y in enumerate([-d * 0.2, d * 0.25]):
+        parts += window(name + f"_wl{i}", (-w / 2, y, 0.16 + 1.5), (-1, 0, 0), w=1.0, h=1.0, lit=lit and i == 0, P=P)
+        parts += window(name + f"_wr{i}", (w / 2, y, 0.16 + 1.5), (1, 0, 0), w=1.0, h=1.0, lit=False, P=P)
+    for i, x in enumerate([-w * 0.3, w * 0.2]):
+        parts += window(name + f"_wb{i}", (x, d / 2, 0.16 + 1.5), (0, 1, 0), w=1.2, h=1.0, lit=lit and i == 1, P=P)
+    # AC unit on the side
+    try:
+        ac, _ = tk.ph("exterior_aircon_unit", (w / 2 + 0.45, d * 0.05, 0.0), rz=90, height=0.85, only="exterior_aircon_unit")
+        parts.append(ac)
+    except Exception as e:
+        print("ac skipped", e)
+    info = dict(front_y=fy, w=w, d=d, z_eave=z0, door=(-w * 0.12, fy - 0.5, 0))
+    if carport:   # flat carport on steel posts on the right side
+        cx0 = w / 2; cw = 3.6
+        steel = mat("post_white", (0.7, 0.69, 0.66), 0.4, 0.3)
+        for (px, py) in ((cx0 + cw, -d / 2 + 0.3), (cx0 + cw, d / 2 - 0.3), (cx0 + cw, 0)):
+            parts.append(box(name + "_cpost", (px, py, 1.3), (0.1, 0.1, 2.6), steel))
+        parts.append(box(name + "_cproof", (cx0 + cw / 2 + 0.05, 0, 2.66), (cw + 0.5, d + 0.4, 0.12), mat("alu_roof", (0.62, 0.61, 0.58), 0.45, 0.4)))
+        parts.append(box(name + "_cpfascia", (cx0 + cw + 0.28, 0, 2.62), (0.04, d + 0.4, 0.22), trim))
+        parts.append(box(name + "_cpslab", (cx0 + cw / 2, 0, 0.03), (cw + 0.2, d + 0.2, 0.06), tex("concrete_floor_02", 1.0)))
+        info["carport"] = (cx0 + cw / 2, 0, 0)
+    if porch:     # screened porch on the left front
+        px0 = -w / 2; pw = 3.2; pd = 4.0
+        frame_m = mat("porch_frame", (0.68, 0.66, 0.6), 0.5)
+        scr = mat("screen", (0.05, 0.05, 0.05), 0.8, alpha=0.35)
+        scr.surface_render_method = 'BLENDED' if hasattr(scr, "surface_render_method") else None
+        x0, x1, y0, y1 = px0 - pw, px0, -d / 2 + 0.5, -d / 2 + 0.5 + pd
+        parts.append(box(name + "_pslab", ((x0 + x1) / 2, (y0 + y1) / 2, 0.08), (pw, pd, 0.16), tex("concrete_floor_02", 1.0)))
+        for xx in (x0, x0 + pw / 3, x0 + 2 * pw / 3):
+            parts.append(box(name + "_ppost", (xx, y0, 1.4), (0.09, 0.09, 2.5), frame_m))
+        for yy in (y0, y0 + pd / 2, y1):
+            parts.append(box(name + "_ppost", (x0, yy, 1.4), (0.09, 0.09, 2.5), frame_m))
+        parts.append(box(name + "_prail", ((x0 + x1) / 2, y0, 0.9), (pw, 0.06, 0.06), frame_m))
+        parts.append(box(name + "_prail2", (x0, (y0 + y1) / 2, 0.9), (0.06, pd, 0.06), frame_m))
+        parts.append(box(name + "_pscreenF", ((x0 + x1) / 2, y0, 1.45), (pw, 0.01, 2.4), scr))
+        parts.append(box(name + "_pscreenS", (x0, (y0 + y1) / 2, 1.45), (0.01, pd, 2.4), scr))
+        # shed roof
+        rf = box(name + "_proof", ((x0 + x1) / 2 - 0.1, (y0 + y1) / 2, 2.72), (pw + 0.5, pd + 0.5, 0.1), rm)
+        rf.rotation_euler.y = math.radians(-6); parts.append(rf)
+        info["porch"] = ((x0 + x1) / 2, (y0 + y1) / 2, 0.16)
+    g = empty(name, (0, 0, 0))
+    parent_all(parts, g)
+    g.location = origin; g.rotation_euler.z = math.radians(rz)
+    bpy.context.view_layer.update()
+    info["group"] = g
+    info["world"] = lambda p: g.matrix_world @ Vector(p)
+    return g, info
+
+
+# ------------------------------------------------------------------------------------------------ vegetation
+_TREE = {}
+
+
+def _src(aid, height):
+    """Import a Poly Haven plant once (hidden template), return its meshes for linked duplicates."""
+    if aid not in _TREE:
+        root, ms = tk.ph(aid, (0, 0, -100), height=height)
+        _TREE[aid] = (root, ms)
+    return _TREE[aid]
+
+
+def linked(aid, loc, rz=0.0, s=1.0, height=4.0):
+    root, ms = _src(aid, height)
+    g = empty(aid + "_inst", loc, math.radians(rz)); g.scale = (s, s, s)
+    for m_ in ms:
+        o = bpy.data.objects.new(m_.name + "_i", m_.data); bpy.context.scene.collection.objects.link(o)
+        o.matrix_world = Matrix.Translation(Vector((0, 0, 100))) @ m_.matrix_world   # template sits at z=-100
+        o.parent = g; o.matrix_parent_inverse = Matrix.Identity(4)
+        o.matrix_basis = Matrix.Translation(Vector((0, 0, 100))) @ m_.matrix_world
+    return g
+
+
+_ORANGES = {}
+
+
+def orange_tree(loc, rz=0.0, s=1.0, seed=0, fruit=60, height=3.6):
+    """A citrus tree: scanned Poly Haven tree crown (jacaranda_tree, dense rounded crown) + orange fruit on its skin."""
+    g = linked("jacaranda_tree", loc, rz, s, height)
+    rng = random.Random(seed)
+    if "m" not in _ORANGES:
+        _ORANGES["m"] = mat("orange_fruit", (0.9, 0.32, 0.02), 0.45, coat=0.3)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, segments=12, ring_count=8, location=(0, 0, -200))
+        o = bpy.context.active_object; o.data.materials.append(_ORANGES["m"]); o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))
+        _ORANGES["src"] = o
+    # fruit on an ellipsoid shell inside the crown
+    for i in range(fruit):
+        a = rng.uniform(0, 2 * math.pi); e = rng.uniform(-0.6, 0.9)
+        r = height * 0.34 * s
+        p = Vector((math.cos(a) * math.cos(e) * r, math.sin(a) * math.cos(e) * r, height * s * 0.55 + math.sin(e) * r * 0.75))
+        o = bpy.data.objects.new("orange", _ORANGES["src"].data); bpy.context.scene.collection.objects.link(o)
+        o.location = p; o.parent = g; o.matrix_parent_inverse = Matrix.Identity(4); o.scale = (1 / s,) * 3
+    return g
+
+
+def grove(origin, rows=6, cols=10, dx=6.5, dy=6.0, seed=1, skip=None, fruit=40):
+    rng = random.Random(seed); out = []
+    for i in range(rows):
+        for j in range(cols):
+            p = Vector((origin[0], origin[1], 0)) + Vector((j * dx + rng.uniform(-0.3, 0.3), i * dy + rng.uniform(-0.3, 0.3), 0))
+            if skip and skip(p):
+                continue
+            out.append(orange_tree(tuple(p), rng.uniform(0, 360), rng.uniform(0.85, 1.1), seed=rng.randrange(9999), fruit=fruit))
+    return out
+
+
+def hedge(p0, p1, aid="shrub_02", spacing=0.9, height=1.6, seed=3):
+    rng = random.Random(seed); p0, p1 = Vector(p0), Vector(p1); n = max(1, int((p1 - p0).length / spacing))
+    return [linked(aid, tuple(p0.lerp(p1, i / n)), rng.uniform(0, 360), rng.uniform(0.85, 1.15), height) for i in range(n + 1)]
+
+
+# ------------------------------------------------------------------------------------------------ props
+def mailbox(loc, rz=0.0):
+    m_ = mat("mailbox_metal", (0.55, 0.55, 0.52), 0.4, 0.7)
+    post = box("mb_post", (loc[0], loc[1], loc[2] + 0.55), (0.1, 0.1, 1.1), tex("wood_floor_worn", 1.0) if False else mat("post_wood", (0.3, 0.25, 0.18), 0.8))
+    b = cyl("mb_box", (loc[0], loc[1] - 0.25, loc[2] + 1.15), (loc[0], loc[1] + 0.25, loc[2] + 1.15), 0.11, m_, verts=24)
+    flag = box("mb_flag", (loc[0] + 0.12, loc[1] + 0.1, loc[2] + 1.25), (0.01, 0.04, 0.18), mat("flag_grey", (0.5, 0.5, 0.48), 0.5))
+    g = empty("mailbox", loc);
+    for o in (post, b, flag):
+        o.parent = g; o.matrix_parent_inverse = g.matrix_world.inverted()
+    g.rotation_euler.z = math.radians(rz)
+    return g, flag
+
+
+def sun_key(elev=32, azim=-55, energy=2.2, color=(1.0, 0.62, 0.22), angle=2.0):
+    """Low warm sun so roofs, walls and trees model (one side lit, one in shadow)."""
+    l = bpy.data.lights.new("sun_key", 'SUN'); l.energy = energy; l.color = color; l.angle = math.radians(angle)
+    o = bpy.data.objects.new("sun_key", l); bpy.context.scene.collection.objects.link(o)
+    o.rotation_euler = Euler((math.radians(90 - elev), 0, math.radians(azim)))
+    return o
+
+
+def hoop(loc, rz=0.0):
+    steel = mat("hoop_steel", (0.35, 0.35, 0.34), 0.4, 0.8)
+    parts = [cyl("hoop_pole", (0, 0, 0), (0, 0, 3.2), 0.05, steel),
+             box("hoop_arm", (0, 0.25, 3.05), (0.06, 0.5, 0.06), steel),
+             box("hoop_board", (0, 0.52, 3.15), (1.2, 0.03, 0.8), mat("backboard", (0.72, 0.71, 0.68), 0.4))]
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.23, minor_radius=0.01, location=(0, 0.78, 3.05))
+    rim = bpy.context.active_object; rim.data.materials.append(steel); parts.append(rim)
+    net = rk.cone("hoop_net", (0, 0.78, 2.84), 0.23, 0.15, 0.4, mat("net", (0.8, 0.8, 0.78), 0.9, alpha=0.6), verts=16)
+    w = net.modifiers.new("wf", "WIREFRAME"); w.thickness = 0.008
+    parts.append(net)
+    g = empty("hoop", loc, math.radians(rz)); parent_all(parts, g)
+    return g
+
+
+def basketball(loc):
+    b = sphere("basketball", loc, 0.12, mat("ball", (0.55, 0.2, 0.05), 0.6), seg=24)
+    return b
+
+
+def power_line(p0, p1, n=3, height=8.5):
+    """Wooden utility poles with cross-arms and sagging wires along a road."""
+    wood = tex("bark_brown_02", 1.0) if False else mat("pole_wood", (0.25, 0.2, 0.15), 0.85)
+    wire = mat("wire", (0.02, 0.02, 0.02), 0.5)
+    p0, p1 = Vector(p0), Vector(p1); pts = [p0.lerp(p1, i / (n - 1)) for i in range(n)]
+    out = []
+    d = (p1 - p0).normalized(); side = Vector((-d.y, d.x, 0))
+    for i, p in enumerate(pts):
+        out.append(cyl(f"pole{i}", p, p + Vector((0, 0, height)), 0.13, wood, verts=12))
+        out.append(box(f"xarm{i}", tuple(p + Vector((0, 0, height - 0.6))), (abs(side.x) * 1.8 + 0.1, abs(side.y) * 1.8 + 0.1, 0.1), wood))
+    for k in (-0.75, 0.0, 0.75):
+        for a, b in zip(pts[:-1], pts[1:]):
+            A = a + side * k + Vector((0, 0, height - 0.5)); B = b + side * k + Vector((0, 0, height - 0.5))
+            seg = 10; prev = A
+            for j in range(1, seg + 1):
+                t = j / seg; q = A.lerp(B, t) - Vector((0, 0, 0.6 * 4 * t * (1 - t)))
+                out.append(cyl("wire", prev, q, 0.012, wire, verts=6, caps=False)); prev = q
+    return out
+
+
+def yard_dressing(info, seed=0, hoop_on=True):
+    """Foundation shrubs along the front, a shade tree, bins, hose reel, hoop on the carport."""
+    rng = random.Random(seed); g = info["group"]; W = info["world"]
+    w, d = info["w"], info["d"]
+    out = []
+    for i in range(7):
+        x = -w / 2 + 0.8 + i * (w - 1.6) / 6
+        if abs(x - info["door"][0]) < 1.0:
+            continue
+        out.append(linked(rng.choice(["shrub_01", "shrub_03", "shrub_04"]), tuple(W((x, -d / 2 - 0.6, 0.0))), rng.uniform(0, 360), rng.uniform(0.8, 1.1), 1.2))
+    out.append(linked("island_tree_01", tuple(W((-w / 2 - 4.5, -d / 2 - 5.5, 0))), rng.uniform(0, 360), 1.0, 7.5))
+    try:
+        tc, _ = tk.ph("metal_trash_can", tuple(W((w / 2 + 0.6, d / 2 - 0.4, 0))), height=0.95)
+        out.append(tc)
+    except Exception as e:
+        print("bin skipped", e)
+    if hoop_on and "carport" in info:
+        cx, cy, _ = info["carport"]
+        out.append(hoop(tuple(W((cx + 2.2, -d / 2 - 1.2, 0))), rz=180 + math.degrees(g.rotation_euler.z)))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ generic builders
+TEXD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tex") if False else None
+
+
+def img_mat(fname, rough=0.8, name=None, emit=0.0):
+    import os as _os
+    path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "tex", fname)
+    m = bpy.data.materials.new(name or fname); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
+    p = N["Principled BSDF"]; t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(path, check_existing=True)
+    L.new(t.outputs['Color'], p.inputs['Base Color']); p.inputs['Roughness'].default_value = rough
+    if emit:
+        L.new(t.outputs['Color'], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = emit
+    return m
+
+
+def plane_uv(name, c, size, m, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=c, rotation=rot)
+    o = bpy.context.active_object; o.name = name; o.scale = (size[0], size[1], 1)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    o.data.materials.append(m)
+    return o
+
+
+def lathe(name, prof, m, loc=(0, 0, 0), seg=40, smooth=True):
+    """Surface of revolution from a (r, z) profile list (bottom to top)."""
+    verts = []; faces = []
+    n = len(prof)
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        for (r, z) in prof:
+            verts.append((r * math.cos(a), r * math.sin(a), z))
+    for i in range(seg):
+        j = (i + 1) % seg
+        for k in range(n - 1):
+            faces.append((i * n + k, j * n + k, j * n + k + 1, i * n + k + 1))
+    o = mesh_from(name, verts, faces, m, smooth=smooth)
+    o.location = loc
+    return o
+
+
+BOTTLE = [(0.0, 0.0), (0.028, 0.0), (0.031, 0.004), (0.032, 0.02), (0.032, 0.13), (0.03, 0.15), (0.022, 0.175),
+          (0.014, 0.2), (0.0125, 0.225), (0.0135, 0.229), (0.0125, 0.232)]
+
+
+def cola_bottle(name, loc, fill=1.0, cap=True, P=None, accent=False):
+    """Generic straight-sided glass soda bottle (no logo, not the trademark contour), crown cap, dark cola inside."""
+    gl = mat("bottle_glass", (0.82, 0.86, 0.84), 0.03)
+    gl.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
+    gl.node_tree.nodes["Principled BSDF"].inputs['IOR'].default_value = 1.5
+    parts = [lathe(name, BOTTLE, gl, loc)]
+    if fill > 0:
+        liq = mat("cola", (0.08, 0.025, 0.005), 0.05)
+        pl = liq.node_tree.nodes["Principled BSDF"]; pl.inputs['Transmission Weight'].default_value = 0.6
+        top = 0.004 + fill * 0.18
+        prof = [(r * 0.94, z) for (r, z) in BOTTLE if z <= top] + [(0.0, top)]
+        prof = [(0.0, 0.004)] + [(r, max(z, 0.004)) for r, z in prof[1:]]
+        parts.append(lathe(name + "_cola", prof, liq, loc))
+    if cap:
+        cm = rk.M()["red"] if accent else mat("crown_cap", (0.55, 0.53, 0.5), 0.3, 0.9)
+        c = lathe(name + "_cap", [(0.0, 0.229), (0.0145, 0.228), (0.0148, 0.234), (0.013, 0.238), (0.0, 0.239)], cm, loc, seg=21)
+        parts.append(c)
+    return parts
+
+
+def tablecloth_table(name, loc, r=0.9, h=0.76, cloth=None):
+    cloth = cloth or mat("tablecloth", (0.78, 0.76, 0.72), 0.85)
+    prof = [(0.0, h + 0.005), (r, h + 0.005), (r + 0.02, h - 0.02)]
+    for k in range(1, 12):
+        z = h - 0.02 - (h - 0.03) * k / 11
+        prof.append((r + 0.02 + 0.015 * k / 11, z))
+    o = lathe(name, prof[::-1], cloth, loc, seg=64)
+    d = o.modifiers.new("folds", "DISPLACE"); tx = bpy.data.textures.new(name + "_wav", 'WOOD'); tx.wood_type = 'RINGS'
+    tx.noise_basis_2 = 'SIN'; tx.turbulence = 0.0
+    d.texture = tx; d.strength = 0.0
+    return o
+
+
+def glass_tumbler(name, loc, h=0.12):
+    gl = mat("glass_clear", (0.9, 0.9, 0.88), 0.02)
+    gl.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
+    return lathe(name, [(0.0, 0.0), (0.03, 0.0), (0.032, 0.005), (0.036, h), (0.034, h)], gl, loc, seg=24)
+
+
+def plate(name, loc, r=0.13):
+    return lathe(name, [(0.0, 0.0), (r * 0.6, 0.0), (r * 0.65, 0.008), (r, 0.018), (r * 0.98, 0.02), (r * 0.62, 0.012), (0.0, 0.012)],
+                 mat("china", (0.82, 0.81, 0.78), 0.25, coat=0.6), loc, seg=40)
+
+
+def candle(name, loc, h=0.2):
+    P = rk.M()
+    parts = [lathe(name, [(0.0, 0.0), (0.012, 0.0), (0.012, h), (0.0, h)], mat("wax", (0.82, 0.8, 0.74), 0.6), loc, seg=16),
+             sphere(name + "_flame", (loc[0], loc[1], loc[2] + h + 0.02), 0.009, P["candle"], (0.7, 0.7, 1.8), seg=12)]
+    parts.append(rk.point(name + "_light", (loc[0], loc[1], loc[2] + h + 0.12), 0.5, (1.0, 0.6, 0.25), 0.03))
+    return parts
+
+
+# ------------------------------------------------------------------------------------------------ HTL: resort hotel exterior
+def hotel_ext(seed=4, night=True):
+    """Two-storey 1970s/80s Florida resort hotel wing with walkway balconies, a porte-cochere and tropical planting."""
+    P = rk.M(); rng = random.Random(seed)
+    wm = tex("white_stucco", 0.5, (0.95, 0.9, 0.8)); trim = mat("hotel_trim", (0.7, 0.68, 0.62), 0.5)
+    rail = mat("rail", (0.66, 0.64, 0.6), 0.35, 0.6)
+    L, D, Hh = 46.0, 11.0, 7.2
+    out = [box("hotel_block", (0, 6, Hh / 2), (L, D, Hh), wm, bevel=0.02)]
+    out += hip_roof("hotel_roof", L, D, 2.2, 0.8, tex("clay_roof_tiles_02", 0.4, (0.8, 0.7, 0.6)), trim, Hh)
+    for o in out[1:]:
+        if o.parent is None and o.name.startswith("hotel_roof"):
+            o.location.y += 6
+    # walkway balcony (second floor) along the front with railings and room doors/windows
+    out.append(box("hotel_walk", (0, 0.1, 3.5), (L, 1.8, 0.18), tex("concrete_floor_02", 1.0)))
+    for x in [-L / 2 + 0.3 + i * 2.0 for i in range(int(L / 2.0) + 1)]:
+        out.append(cyl("hotel_bal", (x, -0.75, 3.6), (x, -0.75, 4.6), 0.02, rail, verts=8))
+        out.append(box("hotel_col", (x, -0.75, 1.75), (0.25, 0.25, 3.5), trim) if abs(x) > 6 and int(x) % 6 == 0 else None) if False else None
+    out.append(box("hotel_handrail", (0, -0.75, 4.62), (L, 0.06, 0.06), rail))
+    for k in range(int(L / 4.0)):
+        x = -L / 2 + 2 + k * 4.0
+        for fl, z in ((0, 0.0), (1, 3.6)):
+            lit = night and rng.random() < 0.55
+            out += window(f"hw{k}{fl}", (x + 0.9, 0.5, z + 1.6), (0, -1, 0), w=1.4, h=1.2, lit=lit, P=P)
+            out += door(f"hd{k}{fl}", (x - 0.8, 0.5, z), (0, -1, 0), P, w=0.9, color=(0.5, 0.46, 0.38))
+        out.append(box(f"hpost{k}", (x - 2.0, -0.75, 1.75), (0.22, 0.22, 3.5), trim))
+    # porte-cochere: flat canopy on 4 columns over the drive, downlights, glass lobby doors
+    out.append(box("pc_canopy", (0, -6.5, 4.2), (10, 8, 0.45), wm))
+    out.append(box("pc_fascia", (0, -10.5, 4.15), (10.2, 0.2, 0.7), trim))
+    for x in (-4.6, 4.6):
+        for y in (-3.2, -10.0):
+            out.append(cyl("pc_col", (x, y, 0), (x, y, 4.0), 0.22, trim, verts=24))
+    for x in (-3, 0, 3):
+        for y in (-5, -8):
+            out.append(rk.spot("pc_down", (x, y, 3.95), (x, y, 0), 260, (1.0, 0.72, 0.4), 70, 0.6, 0.15))
+            out.append(sphere("pc_lamp", (x, y, 3.96), 0.12, P["lamp"], (1, 1, 0.3), seg=12))
+    gl = mat("lobby_glass", (0.03, 0.03, 0.03), 0.03, coat=1.0)
+    out.append(box("lobby_glass", (0, -2.9, 1.4), (7.0, 0.05, 2.8), gl))
+    out.append(box("lobby_glow", (0, -2.6, 1.4), (7.0, 0.05, 2.8), P["win"]))
+    for x in (-3.5, -1.2, 1.2, 3.5):
+        out.append(box("lobby_mull", (x, -2.95, 1.4), (0.08, 0.08, 2.8), rail))
+    # drive (wet asphalt) + kerbs + planting
+    out.append(ground("drive", (0, -10), (60, 22), P["wet"], z=0.0))
+    for x in (-8, 8):
+        out.append(box("planter", (x, -4.0, 0.25), (4.5, 1.6, 0.5), tex("concrete_floor_02", 1.0)))
+        for k in range(4):
+            out.append(linked(rng.choice(["shrub_01", "shrub_03"]), (x - 1.6 + k * 1.05, -4.0, 0.5), rng.uniform(0, 360), 1.0, 1.3))
+    for x in (-14, -20, 14, 20):
+        out.append(linked("island_tree_02", (x, -3.5, 0), rng.uniform(0, 360), 1.0, 6.5))
+    return dict(center=(0, -4, 0), L=L)
+
+
+def T_bell(loc):
+    br = mat("bell_brass", (0.7, 0.52, 0.25), 0.25, 1.0)
+    return [lathe("bell", [(0.0, 0.0), (0.04, 0.0), (0.04, 0.008), (0.033, 0.02), (0.02, 0.045), (0.0, 0.05)], br, loc, seg=32),
+            cyl("bell_pin", (loc[0], loc[1], loc[2] + 0.05), (loc[0], loc[1], loc[2] + 0.065), 0.004, br, verts=8)]
+
+
+# ------------------------------------------------------------------------------------------------ lobby
+def lobby():
+    P = rk.M()
+    fl = tex("floor_tiles_06", 0.6, (0.85, 0.82, 0.75))
+    wl = tex("beige_wall_001", 0.6, (0.95, 0.9, 0.8))
+    wood = tex("wood_floor", 1.2, (0.7, 0.55, 0.4))
+    out = [ground("lobby_floor", (0, 0), (16, 12), fl), box("lobby_backwall", (0, 3.0, 1.75), (16, 0.2, 3.5), wl),
+           box("lobby_sidewall", (-6, 0, 1.75), (0.2, 12, 3.5), wl)]
+    # front desk: panelled counter with top + kick
+    out.append(box("desk_body", (0, 1.2, 0.55), (4.2, 0.7, 1.1), wood, bevel=0.01))
+    out.append(box("desk_top", (0, 1.1, 1.12), (4.4, 0.85, 0.05), mat("desk_top", (0.25, 0.18, 0.12), 0.3, coat=0.8)))
+    for i in range(7):
+        out.append(box("desk_pan", (-1.8 + i * 0.6, 0.83, 0.55), (0.45, 0.02, 0.8), wood))
+    # key pigeonholes on the back wall
+    pm = mat("pigeon", (0.3, 0.22, 0.15), 0.6)
+    for r in range(4):
+        for c in range(10):
+            out.append(box("pigeon", (-1.6 + c * 0.36, 2.85, 1.3 + r * 0.32), (0.34, 0.25, 0.3), pm))
+    reg = plane_uv("register", (0.2, 0.92, 1.147), (0.42, 0.3), img_mat("register.png", 0.7), rot=(0, 0, math.radians(8)))
+    out.append(reg)
+    for aid, p, h in (("potted_plant_02", (-4.5, 1.5, 0), 1.2), ("potted_plant_01", (4.5, 1.8, 0), 1.4)):
+        try:
+            out.append(tk.ph(aid, p, height=h)[0])
+        except Exception as e:
+            print("skip", aid, e)
+    try:
+        out.append(tk.ph("ceiling_fan", (0, -1.5, 3.3), height=0.45, floor=False)[0])
+    except Exception as e:
+        print("fan skip", e)
+    for x in (-3.2, 3.2):
+        try:
+            out.append(tk.ph("fancy_picture_frame_01", (x, 2.88, 1.9), rz=0, height=0.7, floor=False)[0])
+        except Exception as e:
+            print("frame skip", e)
+        try:
+            out.append(tk.ph("industrial_wall_sconce", (x + 1.0, 2.85, 2.2), height=0.3, floor=False)[0])
+        except Exception as e:
+            print("sconce skip", e)
+    try:
+        out.append(tk.ph("brass_candleholders", (1.6, 1.05, 1.145), height=0.001 + 0.25)[0]) if False else None
+        out.append(tk.ph("vintage_telephone_wall_clock", (-1.4, 1.05, 1.145), height=0.2)[0]) if False else None
+    except Exception:
+        pass
+    bell = T_bell((1.2, 1.0, 1.145))
+    out.append(rk.area("lobby_ceiling", (0, 0, 3.4), (0, 0, 0), 4.0, 350, (1.0, 0.75, 0.45)))
+    return dict(desk=(0, 1.1, 1.12), register=reg)
+
+
+# ------------------------------------------------------------------------------------------------ MMW: banquet room
+def banquet(tables=((0, 0), (2.9, 1.5), (-2.9, 1.3), (1.5, -2.4), (-1.8, -2.6), (4.3, -1.5), (-4.4, -0.8)), seed=5):
+    P = rk.M(); rng = random.Random(seed)
+    carpet = tex("quatrefoil_jacquard_fabric", 1.6, (0.35, 0.42, 0.55))
+    wl = tex("plastered_wall_02", 0.5, (0.9, 0.85, 0.72))
+    out = [ground("bq_floor", (0, 0), (22, 18), carpet), box("bq_wall_back", (0, 7.2, 2.0), (22, 0.2, 4.0), wl),
+           box("bq_wall_left", (-9, 0, 2.0), (0.2, 18, 4.0), wl)]
+    wood = tex("wood_floor", 1.0, (0.65, 0.5, 0.35))
+    for x in range(-8, 9, 2):
+        out.append(box("bq_wainscot", (x, 7.08, 0.5), (1.9, 0.04, 1.0), wood))
+    # stage with lectern and a chaise
+    out.append(box("stage", (0, 5.2, 0.25), (7, 3.0, 0.5), wood, bevel=0.01))
+    out.append(box("lectern", (2.4, 5.6, 1.05), (0.6, 0.45, 1.1), wood, bevel=0.01))
+    try:
+        out.append(tk.ph("vintage_day_bed", (-0.6, 5.3, 0.5), width=1.9)[0])
+    except Exception as e:
+        print("daybed skip", e)
+    try:
+        for x in (-4, 0, 4):
+            out.append(tk.ph("Chandelier_02", (x, 0.5, 3.0), height=0.9, floor=False)[0])
+    except Exception as e:
+        print("chandelier skip", e)
+    seats = []
+    for ti, (tx, ty) in enumerate(tables):
+        out.append(tablecloth_table(f"bq_table{ti}", (tx, ty, 0)))
+        out += candle(f"bq_candle{ti}", (tx, ty, 0.765))
+        for k in range(6):
+            a = 2 * math.pi * k / 6 + ti
+            out.append(plate(f"bq_plate{ti}{k}", (tx + math.cos(a) * 0.62, ty + math.sin(a) * 0.62, 0.765)))
+            out.append(glass_tumbler(f"bq_glass{ti}{k}", (tx + math.cos(a + 0.35) * 0.6, ty + math.sin(a + 0.35) * 0.6, 0.765)))
+            seats.append(((tx + math.cos(a) * 1.25, ty + math.sin(a) * 1.25), math.degrees(a) + 180, (tx, ty)))
+    # side table with booklets
+    out.append(box("side_table", (-6.5, 4.0, 0.38), (2.2, 0.8, 0.76), mat("side_cloth", (0.75, 0.73, 0.69), 0.85)))
+    bk = img_mat("booklet_page.png", 0.7, "booklet")
+    for i in range(5):
+        for j in range(3):
+            out.append(box("booklet", (-7.3 + i * 0.4, 3.85 + (j % 2) * 0.03, 0.77 + j * 0.012), (0.21, 0.28, 0.01), bk, rot=(0, 0, math.radians(rng.uniform(-6, 6)))))
+    out.append(rk.area("bq_fill", (0, 0, 3.8), (0, 0, 0), 9.0, 500, (1.0, 0.7, 0.4)))
+    return dict(seats=seats, tables=tables, side=(-6.5, 4.0, 0.77), stage=(0, 5.2, 0.5))
+
+
+# ------------------------------------------------------------------------------------------------ explainer slab
+SLAB_BG = (0.035, 0.045, 0.06)
+
+
+def exp_slab(size=(10, 6)):
+    """ENGAGEMENT_RULES explainer: dark blue-grey ground (never black), pale clay models, key item #E3FF00."""
+    slab = mat("exp_slab", (0.06, 0.075, 0.095), 0.75)
+    rk.world_color((0.02, 0.025, 0.035), 1.0)
+    g = box("exp_ground", (0, 0, -0.05), (60, 60, 0.1), slab)
+    rk.area("exp_top", (0, 0, 9), (0, 0, 0), 8, 1800, (0.9, 0.95, 1.0))
+    rk.area("exp_side", (-6, -6, 5), (0, 0, 0), 4, 500, (1.0, 0.9, 0.75))
+    return g
+
+
+def clay_override(objs, m=None):
+    m = m or mat("exp_clay", (0.72, 0.72, 0.7), 0.6)
+    for o in objs:
+        for c in [o] + list(o.children_recursive):
+            if c.type == 'MESH':
+                c.data.materials.clear(); c.data.materials.append(m)
+    return m
+
+
+def hot(objs):
+    """Mark objects Seldom yellow (#E3FF00) for explainers."""
+    m = mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6)
+    clay_override(objs, m)
+    return m
+
+
+# ------------------------------------------------------------------------------------------------ 3D Florida map
+def florida_map(center=(0, 0), scale=0.9, pins=(), hi=None):
+    """Extruded Florida (us-atlas 3.0.1 / Natural Earth-derived US Census outlines, public domain) on the explainer
+    slab; neighbouring states darker; yellow pins with a light."""
+    import json, os as _os
+    data = json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "graphics", "data", "states-10m.json")))
+    tr = data["transform"]; sc_, tl = tr["scale"], tr["translate"]
+    arcs = []
+    for arc in data["arcs"]:
+        x = y = 0; pts = []
+        for dx, dy in arc:
+            x += dx; y += dy; pts.append((x * sc_[0] + tl[0], y * sc_[1] + tl[1]))
+        arcs.append(pts)
+    def ring(idx):
+        pts = []
+        for i in idx:
+            a = arcs[i] if i >= 0 else arcs[~i][::-1]
+            pts += a[1:] if pts else a
+        return pts
+    lon0, lat0 = -81.6, 27.9; k = math.cos(math.radians(lat0))
+    def P(lon, lat):
+        return (center[0] + (lon - lon0) * k * scale, center[1] + (lat - lat0) * scale)
+    out = []
+    land = mat("map_land", (0.5, 0.5, 0.48), 0.6); fl_m = mat("map_fl", (0.78, 0.76, 0.72), 0.5)
+    for geo in data["objects"]["states"]["geometries"]:
+        nm = geo["properties"]["name"]
+        if nm not in ("Florida", "Georgia", "Alabama", "South Carolina"):
+            continue
+        polys = geo["arcs"] if geo["type"] == "MultiPolygon" else [geo["arcs"]]
+        for poly in polys:
+            r = ring(poly[0])
+            if len(r) < 8:
+                continue
+            v = [(*P(lo, la), 0.0) for lo, la in r]
+            area2 = sum(v[i][0] * v[(i + 1) % len(v)][1] - v[(i + 1) % len(v)][0] * v[i][1] for i in range(len(v)))
+            if area2 < 0:
+                v = v[::-1]
+            o = mesh_from(f"map_{nm}", v, [list(range(len(v)))], fl_m if nm == "Florida" else land)
+            s = o.modifiers.new("ex", "SOLIDIFY"); s.thickness = 0.12 if nm == "Florida" else 0.05; s.offset = 1.0
+            out.append(o)
+    pin_objs = []
+    for (lo, la, nm) in pins:
+        x, y = P(lo, la)
+        pm = rk.mat("pin_yellow", (0.78, 1.0, 0.0), 0.3, emit=(0.78, 1.0, 0.0), estr=3.0)
+        pin_objs += [cyl("pin_stem", (x, y, 0.12), (x, y, 0.75), 0.02, pm, verts=12), sphere("pin_head", (x, y, 0.82), 0.11, pm, seg=24)]
+        rk.point("pin_light", (x, y, 0.8), 25, (0.8, 1.0, 0.1), 0.05)
+    return out, pin_objs, P

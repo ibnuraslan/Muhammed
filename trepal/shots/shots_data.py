@@ -23,8 +23,8 @@ PARTS = {}
 # ================================================================================================ PART 1: THE GAME
 PARTS[1] = dict(title="The game", cold_open_until=9, shots=[
     S("Florida hotel", "HTL", "CIN", "FAST PUSH-IN, high 3/4 crane down",
-      "Night. A two-storey 1980s Florida resort hotel with royal palms and a lit porte-cochere; a sedan pulls in under the canopy, its headlights sweeping the wet drive.",
-      'date("APRIL 1989"); tag("FLORIDA")', "palms in wind, tyres on wet asphalt; low drone in"),
+      "Night. A two-storey 1980s Florida resort hotel with tropical planting and a lit porte-cochere; Goreck walks in under the canopy with a weekend bag across the wet drive.",
+      'date("APRIL 1989"); tag("FLORIDA")', "wind in trees, heels on wet asphalt; low drone in"),
     S("under a false name.", "HTL", "CIN", "TRACK L along the desk, low 3/4 behind her",
       "Lobby: Goreck (40s, blouse and slacks, shoulder bag) signs the guest register at the front desk; the clerk turns the book back. We see her from behind and side, never the face.",
       'label("SUSAN GORECK"); label2("checks in as \\"Sherry Guin\\"")', "pen on paper, desk bell"),
@@ -35,12 +35,12 @@ PARTS[1] = dict(title="The game", cold_open_until=9, shots=[
       "On the stage a man in a trench coat 'collapses' theatrically onto a chaise as guests turn to look; a game prop, clearly theatre.",
       "", "whoosh; mock scream, laughter"),
     S("identify a killer.", "MAC", "MAC", "MACRO RACK FOCUS across a place card",
-      "A clue envelope and a printed suspect card on a tablecloth beside a candle; a guest's hand slides the envelope away.",
+      "Low 3/4 macro, no hands: a clue envelope and printed suspect cards on a tablecloth beside a candle.",
       "", "paper slide, candle flutter"),
     S("George Trepal.", "MMW", "CIN", "SLOW-FAST PUSH through guests to a man at the side table",
-      "Trepal (late 30s, beard, large glasses, short-sleeved shirt) stands at a side table arranging stacks of booklets; seen 3/4 from behind at medium distance.",
+      "Trepal (late 30s, short-sleeved shirt) stands at a side table arranging stacks of booklets; seen 3/4 from behind at medium distance.",
       'photo("George Trepal", src="REAL PHOTO SLOT")', "murmur dips; single low piano note"),
-    S("the clues,", "MAC", "MAC", "MACRO top-down slide over the game table (props only)",
+    S("the clues,", "MAC", "MAC", "MACRO low-angle slide across the game table (props only, no hands)",
       "Game kit on a tablecloth: numbered clue cards, a toy dagger, a stoppered prop vial, a coil of string. Theatre props.",
       "", "card flick x3 on the beats"),
     S("a booklet for the players.", "MMW", "CIN", "ORBIT R around the side table",
@@ -84,8 +84,8 @@ PARTS[1] = dict(title="The game", cold_open_until=9, shots=[
       "A 1988 wall calendar in the kitchen; a pen line strikes through the days; the page lifts in a draught.",
       "", "clock tick, page flutter"),
     S("The family remains.", "ALT", "CIN", "PULL BACK and up, dusk",
-      "Dusk: the Carr house lights come on, a sprinkler turns on the lawn, the grove goes dark around it.",
-      "", "sprinkler, crickets; score drops out"),
+      "Dusk: the Carr house lights come on, the porch light glows, the grove goes dark around it.",
+      "", "crickets; score drops out"),
 ])
 
 # ================================================================================================ PART 2: THE ILLNESS
