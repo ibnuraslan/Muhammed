@@ -296,9 +296,10 @@ def fridge_interior(full=6, extra=False):
 @shot("P3-14")
 def s14(out):
     """Inside the fridge, cold light: the carrier with more bottles behind milk and jars."""
-    fridge_interior(full=6)
-    rk.camera((0.05, -0.9, 0.45), (0.0, 0.05, 0.18), lens=35, fstop=5.6)
-    return finish(out, center=(0, 0, 0.4), extent=2, luma=22)
+    fridge_interior(full=8)
+    rk.spot("shelf_key", (-0.1, -0.5, 0.5), (0.08, 0.12, 0.15), 25, (0.92, 0.96, 1.0), 35, 0.6, 0.05)
+    rk.camera((0.18, -0.78, 0.4), (0.06, 0.1, 0.17), lens=38, fstop=5.6)
+    return finish(out, center=(0, 0, 0.3), extent=2, luma=28)
 
 
 @shot("P3-15")
