@@ -200,15 +200,34 @@ def s11(out):
     return finish(out, center=(0, 0, 1), extent=2, luma=22)
 
 
+def chart_trace(x0, y0, z, w=0.3, spike_at=0.55, h=0.07, ink=None, name="trace"):
+    """Strip-chart recorder trace: a flat inked line with one sharp peak (the thallium line), on the paper plane."""
+    ink = ink or rk.mat("chart_ink", (0.08, 0.1, 0.25), 0.4)
+    rng = random.Random(4); n = 60; prev = None
+    for i in range(n + 1):
+        t = i / n
+        dy = 0.004 * rng.uniform(-1, 1) + h * math.exp(-((t - spike_at) / 0.025) ** 2)
+        p = Vector((x0 + t * w, y0 + dy, z))
+        if prev is not None:
+            T.cyl(name, prev, p, 0.0012, ink, verts=6, caps=False)
+        prev = p
+
+
 @shot("P3-12")
 def s12(out):
+    """The recorder's paper: the trace jumps in one sharp peak; behind it, soft, the full bottle caught in RED."""
     bench_scene()
-    T.lab  # noqa
-    T.instrument("aa", (0.1, 0.15, 0.94))
-    T.cola_bottle("bottle", (0.65, 0.2, 0.94), fill=0.9)
-    rk.accent((0.65, 0.2, 1.05), energy=80, size_deg=14, offset=(0.4, 0.6, 0.6))
-    rk.camera((-0.9, -0.75, 1.35), (-0.55, 0.12, 1.18), lens=45, fstop=3.5)
-    return finish(out, center=(0, 0, 1), extent=3, luma=15)
+    T.box("recorder", (0, 0, 1.0), (0.42, 0.34, 0.12), rk.mat("inst_beige", (0.74, 0.72, 0.66), 0.45), bevel=0.01)
+    T.paper("chart", (0, -0.02, 1.062), (0.32, 0.24), T.img_mat("notepad.png", 0.7, "chartpaper2"))
+    for k in range(9):
+        T.box("grid", (-0.15 + k * 0.0375, -0.02, 1.0625), (0.001, 0.24, 0.0003), rk.mat("chart_grid", (0.55, 0.45, 0.4), 0.6))
+    chart_trace(-0.15, -0.08, 1.064)
+    T.cyl("pen_arm", (0.02, -0.01, 1.07), (0.2, 0.12, 1.09), 0.003, rk.mat("pen_arm", (0.3, 0.3, 0.3), 0.3, 0.8))
+    T.cola_bottle("bottle", (0.12, 0.42, 0.94), fill=0.9)
+    rk.accent((0.12, 0.42, 1.06), energy=60, size_deg=12, offset=(0.4, 0.5, 0.4))
+    rk.spot("chart_key", (-0.3, -0.5, 1.6), (0, -0.02, 1.06), 60, (1.0, 0.95, 0.85), 25, 0.5, 0.1)
+    rk.camera((-0.05, -0.42, 1.3), (0.02, 0.05, 1.07), lens=45, fstop=3.5, focus=0.48)
+    return finish(out, center=(0, 0, 1.0), extent=2, luma=22)
 
 
 @shot("P3-13")
