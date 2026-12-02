@@ -318,11 +318,15 @@ def s19(out):
     T.sun_key(elev=34, azim=-50, energy=2.2)
     W = carr["world"]; cx, cy, _ = carr["carport"]
     hoop_base = W((cx + 2.2, -carr["d"] / 2 - 1.2, 0))
+    for o in [o for o in bpy.data.objects if o.name.startswith("island_tree_01_inst")]:
+        if (o.location - hoop_base).length < 12:
+            for c in [o] + list(o.children_recursive):
+                c.hide_render = True
     a = tk.Fig("duane", "teen", "teen").place(tuple(hoop_base + Vector((-1.3, -3.4, 0))), 160).stand(weight="L", look=(-20, 0))
     a.reach("R", tuple(hoop_base + Vector((-1.25, -3.1, 2.25))), elbow=(0.5, 0.5, -0.4)); a.reach("L", tuple(hoop_base + Vector((-1.4, -3.15, 2.2))), elbow=(-0.5, 0.5, -0.4))
     b = tk.Fig("travis", "teen", "polo").place(tuple(hoop_base + Vector((1.2, -2.3, 0))), 140).stand(weight="R", look=(-15, 10))
     T.basketball(tuple(hoop_base + Vector((-0.6, -1.6, 3.0))))
-    rk.camera(tuple(hoop_base + Vector((-7.5, -7.5, 2.4))), tuple(hoop_base + Vector((-0.4, -1.6, 1.6))), lens=36)
+    rk.camera(tuple(hoop_base + Vector((-6.5, -6.8, 2.6))), tuple(hoop_base + Vector((-0.5, -1.4, 2.0))), lens=34)
     return finish(out, center=tuple(hoop_base), extent=9, fig_target=tuple(hoop_base + Vector((0, -3, 1))), luma=17)
 
 
