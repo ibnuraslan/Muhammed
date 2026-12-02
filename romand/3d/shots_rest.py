@@ -77,8 +77,8 @@ def _cafe():
 def s14():   # She has trusted this man
     _cafe()
     V.bistro_table("ctab_main", (0.2, 0.0), r=0.38)
-    a = V.seat_obj("painted_wooden_chair_01", (-0.42, 0.0, 0), 90, name="ch_r")
-    b = V.seat_obj("painted_wooden_chair_01", (0.82, 0.0, 0), -90, name="ch_c")
+    a = V.seat_obj("painted_wooden_chair_01", (-0.52, 0.0, 0), 90, name="ch_r")
+    b = V.seat_obj("painted_wooden_chair_01", (0.92, 0.0, 0), -90, name="ch_c")
     V.sit_on("romand", a, 90, "man", "sit_rest", seed=1)
     V.sit_on("chantal", b, -90, "woman", "sit_rest", seed=2, extra=[("neck_06", Vector((1, 0, 0)), 6)])
     RA.ph("tea_set_01", (0.2, 0.0, 0.74), 0, scale=0.35, name="cups")
@@ -100,9 +100,9 @@ def _apartment(prefix="apt"):
 
 def s15():   # with a large amount of money.
     _apartment()
-    V.bistro_table("atable", (-0.6, 0.2), rect=(1.0, 0.7))
-    a = V.seat_obj("painted_wooden_chair_01", (-1.32, 0.2, 0), 90, name="ach_c")
-    b = V.seat_obj("painted_wooden_chair_01", (0.12, 0.2, 0), -90, name="ach_r")
+    V.bistro_table("atable", (-0.6, 0.2), rect=(0.9, 0.7))
+    a = V.seat_obj("painted_wooden_chair_01", (-1.45, 0.2, 0), 90, name="ach_c")
+    b = V.seat_obj("painted_wooden_chair_01", (0.25, 0.2, 0), -90, name="ach_r")
     V.sit_on("chantal", a, 90, "woman", "sit_rest", seed=2)
     V.sit_on("romand", b, -90, "man", "sit_rest", seed=1)
     env = V.hot_envelope("money", (-0.6, 0.2, 0.74 + 0.026), rz=8)

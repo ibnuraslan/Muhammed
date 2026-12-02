@@ -61,7 +61,7 @@ def s02():   # in a forest outside Paris
 Z_ = Vector((0, 0, 1)); X_ = Vector((1, 0, 0)); Y_ = Vector((0, 1, 0))
 
 
-def cord_between(name, a, b, sag=0.08, thick=0.006, n=24):
+def cord_between(name, a, b, sag=0.08, thick=0.009, n=24):
     """The red nylon cord held taut-ish between two hands (a, b world points), a slight sag."""
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = thick; cu.bevel_resolution = 3
     sp = cu.splines.new('POLY'); sp.points.add(n)
@@ -138,7 +138,7 @@ def s07():   # Now he says he wants to give her a necklace.
 
 def s08():   # But the object he has brought
     in_car()
-    f = car_people(V_car(), dextra=[("neck_06", X_, 22), ("lowerarm_l_025", X_, -12), ("lowerarm_r_050", X_, -12)], pextra=TURN_P)
+    f = car_people(V_car(), dextra=[("neck_06", X_, 22), ("lowerarm_l_025", X_, -16), ("lowerarm_r_050", X_, -16), ("lowerarm_l_025", Z_, 34), ("lowerarm_r_050", Z_, -34)], pextra=TURN_P)
     a, b = hands(f["romand"])
     cord_between("cord", a + Vector((0, 0, 0.01)), b + Vector((0, 0, 0.01)), sag=0.1)
     V.lights(W((0, 0.2, 1.0)), 5, fill=0.5, fig_target=W((0, 0.3, 1.0)), key=1.3, rim=1.3, key_from=(0.5, 2.4, 1.2), rim_from=(1.2, -1.6, 1.2))
@@ -149,19 +149,20 @@ def s08():   # But the object he has brought
 
 def s09():   # is a nylon cord.
     in_car()
-    f = car_people(V_car(), dextra=[("neck_06", X_, 22), ("lowerarm_l_025", X_, -16), ("lowerarm_r_050", X_, -16)], pextra=TURN_P)
+    f = car_people(V_car(), dextra=[("neck_06", X_, 22), ("lowerarm_l_025", X_, -22), ("lowerarm_r_050", X_, -22), ("lowerarm_l_025", Z_, 34), ("lowerarm_r_050", Z_, -34)], pextra=TURN_P)
     a, b = hands(f["romand"])
     cord_between("cord", a + Vector((0, 0, 0.01)), b + Vector((0, 0, 0.01)), sag=0.12)
     V.lights(W((0.2, 0.3, 0.9)), 4, fill=0.4, moon=0.4, fig_target=W((0.1, 0.36, 0.9)), key=1.2, rim=1.5, key_from=(0.8, 1.6, 0.6))
     car_key(target_local=(0.1, 0.3, 0.85), side=1, e=1.0)
     rk.accent(W((0.15, 0.36, 0.85)), energy=60, size_deg=12, offset=(0.5, 0.9, 0.6))
     m = (a + b) / 2
-    rk.camera(m + Vector((0.55, 0.95, 0.55)), m + Vector((0, 0, -0.02)), lens=40, fstop=4.0)
+    rk.camera(W((1.35, 0.45, 1.08)), m + Vector((0, 0, -0.03)), lens=40, fstop=4.0)
 
 
 def s10():   # The woman turns, and the encounter becomes an attack.
     in_car(dome=45.0)
-    f = car_people(V_car(), dextra=[("spine_02_04", Z_, -24), ("spine_01_03", Y_, 6), ("upperarm_l_024", X_, -28), ("upperarm_r_049", X_, -28),
+    f = car_people(V_car(), dextra=[("spine_02_04", Z_, -24), ("spine_01_03", Y_, 6), ("upperarm_l_024", X_, -34), ("upperarm_r_049", X_, -34),
+                                    ("lowerarm_l_025", X_, -20), ("lowerarm_r_050", X_, -20), ("lowerarm_l_025", Z_, 30), ("lowerarm_r_050", Z_, -30),
                                     ("neck_06", Z_, -20)],
                    ppose="car_sit", pextra=[("spine_02_04", Z_, 18), ("spine_01_03", Y_, -8), ("upperarm_l_024", X_, -40), ("upperarm_r_049", X_, -40),
                            ("lowerarm_l_025", X_, -55), ("lowerarm_r_050", X_, -55), ("neck_06", X_, -10)])
@@ -169,7 +170,8 @@ def s10():   # The woman turns, and the encounter becomes an attack.
     cord_between("cord", a, b, sag=0.06)
     V.lights(W((0, 0, 1.0)), 6, fill=0.6, fig_target=W((0, 0, 1.15)), key=1.5, rim=1.5, key_from=(2.4, -0.6, 1.4), rim_from=(-1.6, 1.2, 1.6))
     rk.area("hood_fill", W((2.6, -0.3, 1.6)), W((0, 0, 1.0)), 1.2, 160, (1.0, 0.8, 0.55))
-    rk.camera(W((3.0, -1.9, 1.5)), W((0.0, -0.05, 1.05)), lens=32)
+    rk.area("cab_top", W((0.0, 0.0, 1.9)), W((0.0, 0.0, 1.0)), 1.2, 60, (1.0, 0.8, 0.55))
+    rk.camera(W((2.35, -1.25, 1.42)), W((0.0, 0.0, 1.0)), lens=34)
 
 
 def s11():   # Romand sprays her with tear gas.
@@ -209,10 +211,11 @@ def V_car():
 def s16():   # She also believes he is a doctor.
     in_car(dome=40.0)
     car_people(V_car(), pextra=[("neck_06", Z_, 10)])
-    bag = RA.sf("9cb08f68851e4edb9d0e0c5604f0eba6", W((-1.0, -0.25, 0.49)), 80, size=0.62, name="doctor_bag")
+    bag = RA.sf("9cb08f68851e4edb9d0e0c5604f0eba6", W((-1.0, -0.2, 0.49)), 80, height=0.3, name="doctor_bag",
+                keep=lambda o: "spike" in o.name)
     V.lights(W((-0.3, 0, 1.0)), 5, fill=0.5, fig_target=W((0, 0, 1.15)), key=1.0, rim=1.3, key_from=(-1.2, -0.6, 0.8))
     rk.spot("bag_spot", W((-1.0, -0.25, 1.35)), W((-1.0, -0.25, 0.55)), 60, (1.0, 0.85, 0.6), size_deg=40, blend=0.7)
-    rk.camera(W((-1.25, 1.95, 1.45)), W((-0.75, -0.15, 0.65)), lens=30)
+    rk.camera(W((-1.55, 1.6, 1.75)), W((-0.7, -0.15, 0.7)), lens=28)
 
 
 def s17():   # Before this night is over
