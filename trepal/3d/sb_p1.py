@@ -23,7 +23,50 @@ def finish(path, center=(0, 0, 0), extent=8.0, fig_target=None, luma=14.0, key_f
         luma = min(luma, 11.0)
     rk.look(center=center, extent=extent, fig_target=fig_target, key_from=key_from, rim_from=rim_from, **kw)
     rk.grade(sat=0.8 if night else 1.1, bloom=0.03 if luma >= 18 else 0.25)
-    return rk.render_to_luma(path, target=luma, lo=luma - 2, hi=luma + 2)
+    return render_balanced(path, luma)
+
+
+def scale_light(k):
+    """Scale every light, emitter and the world by k (keeps the grade's shoulder working on sane levels)."""
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT':
+            o.data.energy *= k
+    for m in bpy.data.materials:
+        if m.node_tree:
+            for n in m.node_tree.nodes:
+                if n.type == 'EMISSION':
+                    n.inputs['Strength'].default_value *= k
+                elif n.type == 'BSDF_PRINCIPLED':
+                    n.inputs['Emission Strength'].default_value *= k
+    w = bpy.context.scene.world
+    if w and w.node_tree and "Background" in w.node_tree.nodes:
+        w.node_tree.nodes["Background"].inputs['Strength'].default_value *= k
+
+
+def render_balanced(path, luma):
+    """render_to_luma, but a needed darkening is done on the lights, not the view exposure (the grade's highlight
+    shoulder sits before view exposure: darkening there flattens bright sets into a grey veil)."""
+    sc = bpy.context.scene
+    pct, spp = sc.render.resolution_percentage, sc.cycles.samples
+    sc.render.resolution_percentage = 25; sc.cycles.samples = 4
+    probe = path.replace(".png", "_probe.png")
+    for _ in range(3):
+        rk.render(probe); L = rk.luma(probe)
+        if abs(math.log2(luma / max(L, 0.1))) < 0.25:
+            break
+        ev = max(-4.0, min(4.0, math.log2(luma / max(L, 0.1)) * 1.1))
+        if ev < 0 or sc.view_settings.exposure < 0:
+            scale_light(2 ** ev)
+        else:
+            sc.view_settings.exposure = min(5.0, sc.view_settings.exposure + ev)
+    try:
+        os.remove(probe)
+    except OSError:
+        pass
+    sc.render.resolution_percentage = pct; sc.cycles.samples = spp
+    rk.render(path); L = rk.luma(path)
+    print(f"LUMA {os.path.basename(path)} {L:.1f} (view exposure {sc.view_settings.exposure:+.2f})")
+    return L
 
 
 def alt_world(lit_trepal=False, lit_carr=False, grove=True, dress=True, seed=0):
