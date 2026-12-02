@@ -330,18 +330,19 @@ def s30():   # and the money supporting his household belongs to people who thin
 
 # ================================================================================================ Lyon, 1975
 def s32():   # The deception that precedes them takes us back eighteen years,
-    V.room("stu", 4.0, 3.6, 2.6, floor="rectangular_parquet", wall="painted_plaster_wall", walls=("back", "left"))
-    P_ = M()
-    rk.box("bed", (-1.0, 1.0, 0.22), (0.95, 1.95, 0.44), P_["cloth"], bevel=0.03)
-    rk.box("bed_pillow", (-1.0, 1.75, 0.5), (0.6, 0.3, 0.12), P_["paper"], bevel=0.04)
-    case = rk.box("suitcase", (-1.0, 0.6, 0.56), (0.62, 0.42, 0.2), P_["dark"], bevel=0.02)
-    rk.box("suitcase_lid", (-1.0, 0.98, 0.62), (0.62, 0.36, 0.04), P_["dark"], rot=(math.radians(-70), 0, 0), bevel=0.01)
-    RA.ph("WoodenTable_01", (1.0, 1.4, 0), 90, scale=0.9, name="sdesk")
-    RA.ph("desk_lamp_arm_01", (1.1, 1.6, 0.5), 0, scale=0.7, name="slamp")
-    V.lamp("stu_l", (0.4, 0.5, 2.2), 60, 0.07)
-    ro = P("romand", (-0.25, 0.35), (-1.0, 0.6), pose="reach", seed=70)
-    V.lights(Vector((-0.5, 0.6, 0.6)), 5, fill=0.8, pool=(-0.6, 0.6, 0.4), pool_e=1.0, fig_target=(-0.4, 0.4, 1.0), key_from=(1.5, -2.5, 2.5))
-    rk.camera((1.4, -2.8, 2.6), (-0.6, 0.8, 0.7), lens=30)
+    V.room("stu", 4.2, 3.8, 2.6, floor="rectangular_parquet", wall="painted_plaster_wall", walls=("back", "left"))
+    RA.ph("old_bed_frame", (-1.15, 1.0, 0), 90, name="sbed")
+    RA.ph("vintage_suitcase", (0.2, -0.9, 0), 0, scale=0.8, name="cases")
+    D = RA.ph("WoodenTable_01", (1.15, 1.35, 0), 90, scale=0.9, name="sdesk")
+    lo, hi = RA.box_of(D)
+    RA.ph("desk_lamp_arm_01", (1.2, 1.6, hi.z), 0, scale=0.7, name="slamp")
+    RA.ph("book_encyclopedia_set_01", (1.05, 1.1, hi.z), 90, scale=0.5, name="sbooks")
+    RA.ph("wooden_bookshelf_worn", (0.2, 1.75, 0), 0, scale=0.8, name="sshelf")
+    V.lamp("stu_l", (0.3, 0.4, 2.2), 70, 0.07)
+    V.lamp("stu_desk", (1.15, 1.45, hi.z + 0.35), 25, 0.04, bulb=False)
+    ro = P("romand", (0.35, 0.2), (0.25, 1.75), pose="reach", seed=70)
+    V.lights(Vector((0.2, 0.6, 0.6)), 5, fill=0.9, pool=(0.3, 0.4, 0.0), pool_e=1.1, fig_target=(0.35, 0.2, 1.0), key_from=(1.5, -2.5, 2.5))
+    rk.camera((2.2, -2.9, 2.3), (-0.1, 0.8, 0.9), lens=30)
 
 
 def s33():   # to medical school in Lyon.
@@ -353,6 +354,6 @@ def s33():   # to medical school in Lyon.
     for i, (x, y) in enumerate(spots):
         P(f"st{i}", (x, y), (x + rng.uniform(-3, 3), 9.0 if i % 2 else -6.0), pose="walk", kind="woman" if i % 3 == 1 else "man", seed=80 + i)
     ro = P("romand", (0.6, -0.8), (0.0, 7.0), pose="walk", seed=70)
-    case = rk.box("satchel", rk.bone_world(ro, "hand_r_051") + Vector((0, 0, -0.18)), (0.36, 0.1, 0.28), M()["dark"], bevel=0.01)
+    case = rk.box("satchel", rk.bone_world(ro, "hand_r_051") + Vector((0, 0, -0.36)), (0.36, 0.1, 0.28), M()["dark"], bevel=0.01)
     V.lights(Vector((0, 3.0, 0)), 15, fill=1.3, pool=(0.5, 1.0, 0), pool_e=1.0, fig_target=(0.6, -0.8, 1.1), moon=1.4)
     rk.camera((-6.0, -12.0, 5.0), (0.5, 3.5, 3.5), lens=32)

@@ -134,6 +134,14 @@ def house_ext(key, loc=(0, 0, 0), rz=0.0, size=None, height=None, ground_tex="sp
     rng = random.Random(seed)
     g = ground(key + "_ground", gsize, tex("snow_02" if snow else ground_tex, gscale, 0.95 if snow else gk), center=loc[:2], fade=fade)
     h = RA.sf(key, loc, rz, size=size, height=height, name=key)
+    for o in h.children:          # matte the window glass: no mirror reflections of the actors reading as people inside
+        for m in o.data.materials:
+            if m and "glass" in m.name.lower() and m.use_nodes:
+                pb = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+                if pb:
+                    pb.inputs['Roughness'].default_value = 0.85
+                    if 'Specular IOR Level' in pb.inputs:
+                        pb.inputs['Specular IOR Level'].default_value = 0.1
     lo, hi = RA.box_of(h)
     pad = [((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, max(hi.x - lo.x, hi.y - lo.y) * 0.62)] + list(keep)
     if drive:
