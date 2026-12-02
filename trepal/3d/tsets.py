@@ -1002,9 +1002,9 @@ def body_zones(fig, zones=(), m_hot=None):
     drives a clay/yellow shader mix (no stair-stepped face boundaries)."""
     h = fig.h; b = h.body
     groups = {"chest": ["spine01", "spine02", "spine03", "breast.L", "breast.R", "clavicle.L", "clavicle.R"],
-              "stomach": ["spine04", "spine05"],
+              "stomach": ["spine04", "spine05", "pelvis.L", "pelvis.R", "root"],
               "arms": [f"{a}.{s}" for a in ("upperarm01", "upperarm02", "lowerarm01", "lowerarm02") for s in "LR"],
-              "legs": [f"{a}.{s}" for a in ("upperleg01", "upperleg02", "lowerleg01", "lowerleg02") for s in "LR"]}
+              "legs": [f"{a}.{s}" for a in ("upperleg01", "upperleg02", "lowerleg01", "lowerleg02") for s in "LR"] + ["pelvis.L", "pelvis.R"]}
     import numpy as np
     w = np.zeros(len(b.data.vertices))
     gi = {vg.name: vg.index for vg in b.vertex_groups}
@@ -1019,18 +1019,21 @@ def body_zones(fig, zones=(), m_hot=None):
     w[zs > neck_z] = 0.0          # never glow at the neck: under the egg head it reads like a mouth
     at = b.data.attributes.get("zone") or b.data.attributes.new("zone", 'FLOAT', 'POINT')
     at.data.foreach_set("value", w.astype(np.float32))
+    # stylised anatomical figure: one smooth matte milky-glass shell; zones glow from inside it
     m = bpy.data.materials.new(fig.name + "_zones"); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
-    clay = N["Principled BSDF"]; clay.inputs['Base Color'].default_value = (0.72, 0.72, 0.7, 1); clay.inputs['Roughness'].default_value = 0.6
-    hot = N.new("ShaderNodeBsdfPrincipled"); hot.inputs['Base Color'].default_value = (0.78, 1.0, 0.0, 1)
-    hot.inputs['Emission Color'].default_value = (0.78, 1.0, 0.0, 1); hot.inputs['Emission Strength'].default_value = 0.6; hot.inputs['Roughness'].default_value = 0.4
+    shell = N["Principled BSDF"]; shell.inputs['Base Color'].default_value = (0.62, 0.66, 0.7, 1)
+    shell.inputs['Roughness'].default_value = 0.35; shell.inputs['Transmission Weight'].default_value = 0.55
+    shell.inputs['Subsurface Weight'].default_value = 0.3; shell.inputs['Coat Weight'].default_value = 0.5
+    hot = N.new("ShaderNodeEmission"); hot.inputs['Color'].default_value = (0.78, 1.0, 0.0, 1); hot.inputs['Strength'].default_value = 1.4
     atn = N.new("ShaderNodeAttribute"); atn.attribute_name = "zone"
-    mr = N.new("ShaderNodeMapRange"); mr.inputs['From Min'].default_value = 0.3; mr.inputs['From Max'].default_value = 0.6
+    mr = N.new("ShaderNodeMapRange"); mr.inputs['From Min'].default_value = 0.25; mr.inputs['From Max'].default_value = 0.65
     mr.interpolation_type = 'SMOOTHSTEP'; L.new(atn.outputs['Fac'], mr.inputs['Value'])
-    geo = N.new("ShaderNodeNewGeometry")                 # inner surfaces seen through the neck opening stay clay
+    geo = N.new("ShaderNodeNewGeometry")
     front = N.new("ShaderNodeMath"); front.operation = 'SUBTRACT'; front.inputs[0].default_value = 1.0
     L.new(geo.outputs['Backfacing'], front.inputs[1])
     fac = N.new("ShaderNodeMath"); fac.operation = 'MULTIPLY'; L.new(mr.outputs[0], fac.inputs[0]); L.new(front.outputs[0], fac.inputs[1])
-    mix = N.new("ShaderNodeMixShader"); L.new(fac.outputs[0], mix.inputs[0]); L.new(clay.outputs[0], mix.inputs[1]); L.new(hot.outputs[0], mix.inputs[2])
+    k = N.new("ShaderNodeMath"); k.operation = 'MULTIPLY'; k.inputs[1].default_value = 0.8; L.new(fac.outputs[0], k.inputs[0])
+    mix = N.new("ShaderNodeMixShader"); L.new(k.outputs[0], mix.inputs[0]); L.new(shell.outputs[0], mix.inputs[1]); L.new(hot.outputs[0], mix.inputs[2])
     L.new(mix.outputs[0], N["Material Output"].inputs['Surface'])
     b.data.materials.clear(); b.data.materials.append(m)
     for p_ in b.data.polygons:
@@ -1042,9 +1045,59 @@ def body_zones(fig, zones=(), m_hot=None):
 PAWN = [(0.0, 0.0), (0.09, 0.0), (0.09, 0.02), (0.06, 0.04), (0.045, 0.12), (0.06, 0.135), (0.035, 0.15), (0.05, 0.19), (0.04, 0.23), (0.0, 0.24)]
 
 
-def pawn(name, loc, hot_=False, s=1.0):
+_MINI = {}
+MINI_KINDS = (("man", "shirt"), ("woman", "w_blouse_cream"), ("teen", "teen"), ("heavy", "polo"))
+
+
+def _mini_data(kind, outfit):
+    """Bake a standing cast figure (faceless, clothed) into one static mesh for miniatures (made once)."""
+    key = (kind, outfit)
+    if key in _MINI:
+        return _MINI[key]
+    import bmesh
+    f = tk.Fig("minitpl_" + kind, kind, outfit).place((0, 0, -500), 0).stand(weight="L")
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    bm = bmesh.new()
+    for o in f.all_meshes():
+        oe = o.evaluated_get(dg)
+        me = bpy.data.meshes.new_from_object(oe, preserve_all_data_layers=False, depsgraph=dg)
+        me.transform(Matrix.Translation((0, 0, 500)) @ o.matrix_world)
+        bm.from_mesh(me); bpy.data.meshes.remove(me)
+    data = bpy.data.meshes.new("mini_" + kind); bm.to_mesh(data); bm.free()
+    data.materials.clear()
+    for p_ in data.polygons:
+        p_.use_smooth = True
+    zs = [v.co.z for v in data.vertices]; data["h"] = max(zs) - min(zs)
+    for o in [f.root] + list(f.root.children_recursive) + [f.h.arm] + list(f.h.arm.children_recursive):
+        if o.name in bpy.data.objects:
+            bpy.data.objects.remove(o)
+    if f.root in rk.STATE["figs"]:
+        rk.STATE["figs"].remove(f.root)
+    _MINI[key] = data
+    return data
+
+
+def set_obj_mat(o, m):
+    """Per-object material (miniatures share mesh data)."""
+    if not o.material_slots:
+        o.data.materials.append(None)
+    for sl in o.material_slots:
+        sl.link = 'OBJECT'; sl.material = m
+
+
+def pawn(name, loc, hot_=False, s=1.0, kind=None, heading=None):
+    """Explainer person marker: a small faceless clay figure miniature in the cast style (no chess pawns).
+    Height = 0.28 * s (same footprint as the old pawn)."""
+    import zlib
+    k = kind or MINI_KINDS[zlib.crc32(name.encode()) % len(MINI_KINDS)]
+    data = _mini_data(*k)
+    o = bpy.data.objects.new(name, data); bpy.context.scene.collection.objects.link(o)
+    sc = 0.28 * s / data["h"]; o.scale = (sc, sc, sc); o.location = loc
+    o.rotation_euler.z = math.radians(heading if heading is not None else (zlib.crc32(name.encode()) % 40) - 20)
     m = mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if hot_ else mat("exp_clay", (0.72, 0.72, 0.7), 0.6)
-    return lathe(name, [(r * s, z * s) for r, z in PAWN], m, loc, seg=32)
+    set_obj_mat(o, m)
+    return o
 
 
 def tile(name, loc, text="", size=(0.6, 0.6, 0.08), hot_=False, dim=False, font_size=0.22):
@@ -1342,3 +1395,42 @@ def sky_backdrop(center=(0, 0), dist=45.0, warm=(1.0, 0.62, 0.3), cool=(0.32, 0.
     for o in out:
         o.visible_shadow = False
     return out
+
+
+def anatomical(fig, zones=()):
+    """Stylised anatomical explainer: the whole figure is one smooth milky semi-transparent shell (no skin detail,
+    no colour blocks); symptoms glow INSIDE it as #E3FF00 shapes: nerve lines along the limbs, soft glows in the
+    chest and stomach."""
+    h = fig.h
+    shell = bpy.data.materials.new(fig.name + "_shell"); shell.use_nodes = True
+    pb = shell.node_tree.nodes["Principled BSDF"]
+    pb.inputs['Base Color'].default_value = (0.75, 0.8, 0.85, 1); pb.inputs['Roughness'].default_value = 0.4
+    pb.inputs['Transmission Weight'].default_value = 0.88; pb.inputs['IOR'].default_value = 1.05
+    pb.inputs['Coat Weight'].default_value = 0.4
+    for o in fig.all_meshes():
+        o.data.materials.clear(); o.data.materials.append(shell)
+        o.visible_shadow = False
+    glow = rk.emission("anat_glow", (0.78, 1.0, 0.0), 6.0)
+    soft = rk.emission("anat_glow_soft", (0.78, 1.0, 0.0), 2.5)
+    bpy.context.view_layer.update()
+    out = []
+    def chain(bones, r):
+        pts = [h.bone_head(bones[0])] + [h.bone_tail(b) for b in bones]
+        for a, b in zip(pts[:-1], pts[1:]):
+            out.append(cyl("nerve", a, b, r, glow, verts=10))
+            out.append(sphere("nerve_j", b, r * 1.1, glow, seg=10))
+    if "arms" in zones:
+        for sd in "LR":
+            chain([f"clavicle.{sd}", f"upperarm01.{sd}", f"upperarm02.{sd}", f"lowerarm01.{sd}", f"lowerarm02.{sd}"], 0.012)
+    if "legs" in zones:
+        for sd in "LR":
+            chain([f"upperleg01.{sd}", f"upperleg02.{sd}", f"lowerleg01.{sd}", f"lowerleg02.{sd}", f"foot.{sd}"], 0.014)
+    if ("arms" in zones) or ("legs" in zones):
+        chain(["spine05", "spine04", "spine03", "spine02", "spine01", "neck01"], 0.014)
+    if "chest" in zones:
+        c = (h.bone_head("spine02") + h.bone_head("spine01")) / 2 + Vector((0, -0.02, 0))
+        out.append(sphere("chest_glow", c, 0.12, soft, (1.15, 0.7, 0.9), seg=24))
+    if "stomach" in zones:
+        c = (h.bone_head("spine04") + h.bone_head("spine03")) / 2 + Vector((0, -0.03, 0))
+        out.append(sphere("stomach_glow", c, 0.1, soft, (1.1, 0.75, 0.85), seg=24))
+    return shell, out

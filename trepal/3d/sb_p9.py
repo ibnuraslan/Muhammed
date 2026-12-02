@@ -62,7 +62,7 @@ def s03(out):
     """HYPOTHETICAL ONLY: an anonymous dark pawn near a generic bottle, inside a dashed outline. Not a depiction."""
     T.exp_slab()
     dark = rk.mat("hyp_dark", (0.05, 0.05, 0.06), 0.6)
-    p = T.pawn("anon", (-0.35, 0, 0), s=2.2); p.data.materials.clear(); p.data.materials.append(dark)
+    p = T.pawn("anon", (-0.35, 0, 0), s=2.2, kind=("man", "shirt")); T.set_obj_mat(p, dark)
     b = T.cola_bottle("b", (0.3, 0, 0), fill=0.9)
     T.clay_override(b, rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
     for i in range(24):

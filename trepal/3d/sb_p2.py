@@ -24,9 +24,8 @@ def exp_finish(out, luma=26):
 
 def exp_body(name, loc, zones=(), heading=0.0):
     f = tk.Fig(name, "man", None)
-    T.clay_override([f.h.body], rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
     f.place(loc, heading).stand(weight="L")
-    T.body_zones(f, zones)
+    T.anatomical(f, zones)
     return f
 
 
@@ -55,7 +54,7 @@ def s02(out):
 @shot("P2-03")
 def s03(out):
     T.exp_slab()
-    f = exp_body("body", (0, 0, 0), zones=("chest", "arms", "legs"))
+    f = exp_body("body", (0, 0, 0), zones=("chest", "stomach", "arms", "legs"))
     rk.camera((0.0, -3.4, 2.6), (0, 0, 0.95), lens=40)
     return exp_finish(out)
 
@@ -131,19 +130,24 @@ def s08(out):
 
 @shot("P2-09")
 def s09(out):
-    """Afternoon, front yard: Duane sits heavily on the front step, Travis beside him doubled over, hands on knees."""
+    """Afternoon by the carport: Duane sits on the step, elbows on his knees, head down; Travis leans on the carport
+    post, one hand on his stomach."""
     carr, trep = alt_world(grove=False)
-    T.sun_key(elev=30, azim=-60, energy=3.0)
-    W = carr["world"]; dx, dy, _ = carr["door"]
-    step = W((dx, dy + 0.15, 0))
+    T.sun_key(elev=32, azim=-50, energy=3.4)
+    W = carr["world"]; cx, cy, _ = carr["carport"]; d = carr["d"]
+    step = W((carr["w"] / 2 + 0.4, -d / 2 + 0.9, 0))
+    T.box("cp_step", (step.x, step.y, 0.1), (0.5, 0.9, 0.2), T.tex("concrete_floor_02", 1.0))
     a = tk.Fig("duane", "teen", "teen")
-    tk.seat(a, (step.x, step.y, 0.2), -90, feet_fwd=0.5, lean=30, hands=("thigh", "thigh"), look=(step.x, step.y - 2.0, 0.0))
-    b = tk.Fig("travis", "teen", "shirt_blue")
-    step2 = W((dx + 0.75, dy + 0.15, 0))
-    T.box("step2", (step2.x, step2.y - 0.05, 0.1), (0.7, 0.45, 0.2), T.tex("concrete_floor_02", 1.0))
-    tk.seat(b, (step2.x, step2.y, 0.2), -90, feet_fwd=0.5, lean=36, hands=("thigh", "thigh"), look=(step2.x, step2.y - 2.0, 0.0))
-    rk.camera(tuple(W((dx - 2.4, dy - 5.2, 1.4))), tuple(W((dx + 0.5, dy - 0.3, 0.75))), lens=36)
-    return finish(out, center=tuple(W((dx, dy, 0))), extent=7, fig_target=tuple(W((dx + 0.5, dy - 0.4, 0.8))), luma=20)
+    tk.seat(a, (step.x, step.y, 0.2), 0, feet_fwd=0.5, lean=34, hands=("thigh", "thigh"), look=(step.x + 2, step.y, 0.0))
+    post = W((cx + 1.8, -d / 2 + 0.3, 0))
+    b = tk.Fig("travis", "teen", "shirt_blue").place((post.x - 0.4, post.y - 0.25, 0), 250).stand(lean=10, weight="R", look=(18, 0))
+    b.reach("R", (post.x - 0.06, post.y - 0.02, 1.45), elbow=(0.6, -0.2, -0.6))
+    bpy.context.view_layer.update()
+    sp = b.h.bone_head("spine04")
+    b.reach("L", sp + Vector((0.0, -0.16, 0.02)) if False else (sp.x - 0.15, sp.y - 0.05, sp.z), elbow=(0.6, 0.3, -1))
+    rk.spot("boys_key", tuple(W((cx - 2.5, -d / 2 - 4.5, 3.5))), tuple(W((cx, -d / 2 + 0.6, 0.8))), 2500, (1.0, 0.85, 0.65), 35, 0.5, 0.1)
+    rk.camera(tuple(W((cx - 2.6, -d / 2 - 5.2, 1.5))), tuple(W((cx + 0.2, -d / 2 + 0.5, 0.8))), lens=34)
+    return finish(out, center=tuple(W((cx, -d / 2, 0))), extent=7, fig_target=tuple(W((cx, -d / 2 + 0.5, 0.9))), luma=22)
 
 
 @shot("P2-10")
@@ -278,18 +282,25 @@ def beaker(loc, h=0.14, r=0.045, water=0.6):
 
 @shot("P2-19")
 def s19(out):
-    """Product-shot macro: a clear beaker of water against a soft pale backdrop; white crystals fall in and vanish."""
-    T.box("sweep", (0, 0.5, 0.94), (3, 0.02, 1.6), rk.mat("sweep", (0.55, 0.53, 0.5), 0.9))
-    T.box("table", (0, 0, 0.92), (3, 1.2, 0.04), rk.mat("sweep_floor", (0.5, 0.48, 0.45), 0.85))
+    """Side-lit glass beaker of clear water on a pale bench; a steel spatula tips white crystals that fall mid-air."""
+    T.box("sweep", (0, 0.5, 0.94), (3, 0.02, 1.6), rk.mat("sweep", (0.42, 0.44, 0.46), 0.9))
+    T.box("table", (0, 0, 0.92), (3, 1.2, 0.04), rk.mat("sweep_floor", (0.55, 0.56, 0.56), 0.6))
     beaker((0, -0.1, 0.94))
-    crys = rk.mat("crystal", (0.92, 0.92, 0.9), 0.3)
+    steel = rk.mat("spatula_steel", (0.75, 0.75, 0.74), 0.2, 1.0)
+    sp0 = Vector((0.03, -0.1, 1.19)); sp1 = Vector((0.28, -0.08, 1.27))
+    T.cyl("spat_handle", sp0 + Vector((0.07, 0.005, 0.02)), sp1, 0.004, steel, verts=10)
+    T.box("spat_blade", tuple(sp0 + Vector((0.02, 0, 0.01))), (0.06, 0.018, 0.002), steel, rot=(0, math.radians(-25), 0))
+    crys = rk.mat("crystal", (0.95, 0.95, 0.93), 0.3)
     rng = random.Random(3)
-    for i in range(9):
-        T.box("crystal", (rng.uniform(-0.01, 0.01), -0.1 + rng.uniform(-0.006, 0.006), 0.94 + 0.17 + i * 0.02), (0.006, 0.006, 0.006), crys, rot=(rng.random(), rng.random(), 0))
-    bg = rk.area("bg_light", (0, 0.1, 1.9), (0, 0.5, 1.0), 1.2, 90, (1.0, 0.85, 0.65)); bg.visible_camera = False
-    k = rk.area("key", (-0.5, -0.6, 1.3), (0, -0.1, 1.02), 0.4, 10, (1.0, 0.9, 0.75)); k.visible_camera = False
-    rk.camera((0.0, -0.9, 1.04), (0, -0.1, 1.04), lens=70, fstop=8.0)
-    return finish(out, center=(0, 0, 1), extent=2, luma=30)
+    for i in range(14):
+        z = 1.17 - i * 0.012; x = 0.012 - i * 0.0012
+        T.box("crystal", (x + rng.uniform(-0.004, 0.004), -0.1 + rng.uniform(-0.004, 0.004), z), (0.004, 0.004, 0.004), crys, rot=(rng.random(), rng.random(), 0))
+    for i in range(6):
+        T.box("cryst_pile", (0.035 + rng.uniform(-0.01, 0.01), -0.1 + rng.uniform(-0.006, 0.006), 1.2), (0.004, 0.004, 0.003), crys)
+    for nm, loc, tgt, e in (("side", (-0.9, -0.1, 1.1), (0, -0.1, 1.02), 120), ("rim", (0.5, 0.4, 1.3), (0, -0.1, 1.05), 40), ("fill", (0.3, -0.9, 1.2), (0, -0.1, 1.02), 15)):
+        l = rk.area(nm, loc, tgt, 0.4, e, (1.0, 0.95, 0.88)); l.visible_camera = False
+    rk.camera((0.04, -0.85, 1.08), (0.04, -0.1, 1.08), lens=65, fstop=8.0)
+    return finish(out, center=(0, 0, 1), extent=2, luma=34)
 
 
 @shot("P2-20")
@@ -440,7 +451,7 @@ def s30(out):
     tk.seat(f, (px, py + 0.75, 0.16 + 0.45), -90, lean=32, look=(px, py - 1, 0.2), knees_out=0.3, hands=((px + 0.09, py + 0.3, 0.72), (px - 0.09, py + 0.3, 0.72)))
     rk.point("porch_bulb", (px, py, 2.4), 60, (1.0, 0.6, 0.25), 0.05)
     rk.camera((px + 0.55, py - 3.6, 1.45), (px, py + 0.6, 0.85), lens=40)
-    return finish(out, center=(px, py, 0), extent=6, fig_target=(px, py + 0.6, 0.9), luma=12, night=True)
+    return finish(out, center=(px, py, 0), extent=6, fig_target=(px, py + 0.6, 0.9), luma=16, night=True)
 
 
 @shot("P2-31")
@@ -473,16 +484,23 @@ def s32(out):
 
 @shot("P2-33")
 def s33(out):
-    """Family pawns: Peggy and the two boys in bright yellow at the front, four more relatives now lit softer behind."""
+    """Family tree of small clay figures: Peggy + Pye at the top, the two boys below lit #E3FF00 with Peggy; the
+    other relatives (from the converted garage) light softer as the exposure spreads."""
     T.exp_slab()
-    soft = rk.mat("exp_soft_yel2", (0.38, 0.42, 0.22), 0.6)
-    for i, x in enumerate((-0.55, 0.0, 0.55)):
-        T.pawn(f"front{i}", (x, -0.45, 0), hot_=True, s=2.0 if i == 1 else 1.7)
-    for i, x in enumerate((-1.2, -0.4, 0.4, 1.2)):
-        p = T.pawn(f"back{i}", (x, 0.6, 0), s=1.6)
-        p.data.materials.clear(); p.data.materials.append(soft)
-    T.link_line((-1.4, 0.05), (1.4, 0.05), hot_=False, z=0.01, r=0.008)
-    rk.camera((0, -3.2, 2.4), (0, 0.05, 0.25), lens=36)
+    soft = rk.mat("exp_soft_yel2", (0.5, 0.56, 0.22), 0.6)
+    peggy = T.pawn("peggy", (-0.35, 0.55, 0), hot_=True, s=1.7, kind=("woman", "w_blouse_cream"), heading=0)
+    pye = T.pawn("pye", (0.35, 0.55, 0), s=1.7, kind=("man", "shirt"), heading=0); T.set_obj_mat(pye, soft)
+    T.link_line((-0.2, 0.55), (0.2, 0.55), hot_=False, z=0.01, r=0.008)
+    T.link_line((0, 0.55), (0, 0.15), hot_=False, z=0.01, r=0.008)
+    T.link_line((-0.4, 0.15), (0.4, 0.15), hot_=False, z=0.01, r=0.008)
+    for i, x in enumerate((-0.4, 0.4)):
+        T.pawn(f"boy{i}", (x, -0.15, 0), hot_=True, s=1.45, kind=("teen", "teen"), heading=0)
+        T.link_line((x, 0.15), (x, 0.0), hot_=False, z=0.01, r=0.008)
+    for i, x in enumerate((1.15, 1.55, 1.95)):
+        r = T.pawn(f"rel{i}", (x, 0.25 - (i % 2) * 0.25, 0), s=1.5, heading=-10)
+        T.set_obj_mat(r, soft)
+    T.box("garage_tag", (1.55, 0.6, 0.01), (1.2, 0.03, 0.01), rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7))
+    rk.camera((0.65, -2.9, 1.9), (0.6, 0.15, 0.2), lens=34)
     return exp_finish(out)
 
 
