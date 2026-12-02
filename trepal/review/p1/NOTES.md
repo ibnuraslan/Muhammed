@@ -1,4 +1,4 @@
-# Trepal Part 1: storyboard v1 (for hub review)
+# Trepal Part 1: storyboard v1.1 (hub notes applied)
 
 - `contact_sheet.jpg` (22 shots with VO, camera, action, post overlays, SFX), `contact_sheet_small.jpg`, `storyboard.pdf`
   (6 per page), `frames/P1-xx.jpg` (960x540 plates, 16 spp, OIDN). No animation or preview video rendered.
@@ -24,3 +24,14 @@
 - P1-06 carries `photo("George Trepal")` as a post overlay. Candidate: Wikimedia Commons `File:George_Trepal.jpg`
   (the Wikipedia infobox mugshot). Licence NOT yet verified (Wikimedia API rate-limited this environment). Until
   verified, the slot stays empty and labelled.
+
+## v1.1: hub notes applied
+- P1-01: lit two-storey 1980s resort wing (walkway sconces, facade uplights, 78% of rooms lit), porte-cochere,
+  hand-modelled royal palms (tsets.royal_palm), Goreck in the foreground walking in with her suitcase.
+- P1-09: over-the-shoulder past a seated guest in soft focus; no blurred head blob.
+- P1-13: morning sun, medium figure at the mailbox, white envelope in hand.
+- P1-19: jump shot (ball released) plus a defender contesting, knees bent.
+- P1-21: 1988 wall calendar with a painted citrus-grove picture page, on the kitchen wall between the cabinet edge
+  and the fridge, pen strikes visible (no month name: the script doesn't give the deadline month).
+- Kit-wide: plain-colour outfits now tint the real garment texture (shirt and trousers stay distinct).
+- Photo: Trepal Commons candidate held until its licence is verified.
