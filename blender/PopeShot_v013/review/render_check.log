@@ -1,10 +1,10 @@
-00:00.345  blend            | Read blend: "/home/user/Muhammed/blender/PopeShot_v013/PopeShot_v013_60fps.blend"
+00:00.476  blend            | Read blend: "/home/user/Muhammed/blender/PopeShot_v013/PopeShot_v013_60fps.blend"
 /tmp/claude-0/-home-user-Muhammed/e17c93c1-dc1d-55bb-801f-4f8a25bfd011/scratchpad/scripts/rcheck.py:10: DeprecationWarning: 'SoundStrip.frame_start' is expected to be removed in Blender 6.0
   "range", sc.frame_start, sc.frame_end, "out", sc.render.filepath, sc.render.image_settings.file_format, "vo", [(s.name, s.frame_start) for s in strips])
-00:00.934  cycles           | WARNING CUEW initialization failed: Error opening the library
-01:20.711  render           | Saved: '/tmp/claude-0/-home-user-Muhammed/e17c93c1-dc1d-55bb-801f-4f8a25bfd011/scratchpad/rc/rc_0020.png'
-02:45.206  render           | Saved: '/tmp/claude-0/-home-user-Muhammed/e17c93c1-dc1d-55bb-801f-4f8a25bfd011/scratchpad/rc/rc_0740.png'
-03:56.989  render           | Saved: '/tmp/claude-0/-home-user-Muhammed/e17c93c1-dc1d-55bb-801f-4f8a25bfd011/scratchpad/rc/rc_1440.png'
+00:01.228  cycles           | WARNING CUEW initialization failed: Error opening the library
+01:33.986  render           | Saved: '/tmp/claude-0/-home-user-Muhammed/e17c93c1-dc1d-55bb-801f-4f8a25bfd011/scratchpad/rc/rc_0020.png'
+03:12.105  render           | Saved: '/tmp/claude-0/-home-user-Muhammed/e17c93c1-dc1d-55bb-801f-4f8a25bfd011/scratchpad/rc/rc_0740.png'
+04:35.854  render           | Saved: '/tmp/claude-0/-home-user-Muhammed/e17c93c1-dc1d-55bb-801f-4f8a25bfd011/scratchpad/rc/rc_1440.png'
 RC libraries 0
 RC unpacked images []
 RC sounds packed [('PopeShot_v013_VO.mp3', True)]
@@ -12,9 +12,9 @@ RC drivers 0
 RC texts 0
 RC camera CAM_Film res 1080 1920 100 fps 60 1.0 range 1 1475 out //render/PopeShot_v013_####.png PNG vo [('VO', 1.0)]
 RC samples 20 10 0.05000000074505806 True OPENIMAGEDENOISE
-RC frame 20 seconds 79.8
-RC frame 740 seconds 84.4
-RC frame 1440 seconds 71.7
+RC frame 20 seconds 92.8
+RC frame 740 seconds 98.0
+RC frame 1440 seconds 83.7
 Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
 
 Blender quit

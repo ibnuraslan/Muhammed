@@ -4,13 +4,13 @@ Built from scratch to the client's VO (the v012 recording, 24.1 s). Frames **1â€
 - Render sheet: `SETTINGS.md`.
 - Attribution: `CREDITS.md`.
 - Scripts: `scripts/` (01 build, 02 animate, 03 package).
-- Review notes: `review/CHECK1.md` to `CHECK4.md` (CHECK4: client fix 1, the Pope's sleeve and hand at the rail).
+- Review notes: `review/CHECK1.md` to `CHECK5.md` (CHECK4-5: the client's fixes to the Pope's hands and cassock in the vehicle scene).
 - **Watch `review/preview.mp4` before rendering.**
 
 ## The film
 - **The square:** a sunny square with a double colonnade and a dome, and a crowd behind steel barriers on both sides.
   - Over the gunman's shoulder (the same man as in the cell), the pistol fires twice (f20, f44).
-  - The Pope stands in the open white vehicle, waving, his right hand resting on its chrome rail. The vehicle carries the DA KRAS FILMS panel.
+  - The Pope stands in the open white vehicle, waving, his other hand relaxed at his side. The vehicle carries the DA KRAS FILMS panel.
   - The camera chases the bullet in slow motion to his stomach.
 - **The explainer:** inside a flash, the same bullet continues into a clean anatomy explainer on a blue gradient (skeleton, stomach and bowel, aorta).
   - It cuts its glowing path into the abdomen ("one in the stomach", f327).
@@ -28,7 +28,6 @@ Built from scratch to the client's VO (the v012 recording, 24.1 s). Frames **1â€
 - Everyone else wears real CC0 MakeHuman garments (jacket and jeans, suits, scrubs).
 - No blood or wound close-ups. The bullet paths are shown only in the explainer.
 - The fewest possible hand contacts. Each one is staged so it can be reached, and checked:
-  - the rail grip
   - the hand on the stomach
   - the aide's hand on the shoulder
   - the Pope's hand on the man's shoulder
@@ -57,8 +56,8 @@ On the exact file `PopeShot_v013_60fps.blend` (86 MB), opened with `blender --fa
 
   | Frame | Render time |
   |---|---|
-  | f20 | **80 s** |
-  | f740 | **84 s** |
-  | f1440 | **72 s** |
+  | f20 | **93 s** |
+  | f740 | **98 s** |
+  | f1440 | **84 s** |
 
   All are 120 s or less. None is black, empty or pink.
