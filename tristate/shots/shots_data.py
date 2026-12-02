@@ -9,12 +9,7 @@ Sensitivity: remains are only ever covered shapes (sheets, tarps, body bags), ta
 People: faceless pale-clay mannequins (egg heads), never close on a face. Real people are never re-created with likeness."""
 
 
-def S(end, set_, kind, cam, act, ov="", sfx=""):
-    return dict(end=end, set=set_, kind=kind, cam=cam, act=act, ov=ov, sfx=sfx)
-
-
-def NV(dur, set_, kind, cam, act, ov="", sfx=""):
-    return dict(end=None, dur=dur, set=set_, kind=kind, cam=cam, act=act, ov=ov, sfx=sfx)
+from shots_data_base import S, NV
 
 
 PARTS = {}

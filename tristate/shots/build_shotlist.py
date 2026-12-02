@@ -2,7 +2,7 @@
 The VO segment of each shot is sliced out of tristate/vo/TRISTATE_Pn_VO.txt itself (never retyped), and the slices are
 checked to rebuild the file exactly. Timing: 140 wpm, +0.25 s per sentence stop, +0.5 s after a paragraph break, NV shots use their own length.
     python3 build_shotlist.py"""
-import os, re, json, csv
+import os, re, json, csv, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 from shots_data import PARTS
@@ -31,6 +31,45 @@ SETS = {
 }
 
 
+MAX_SHOT = 3.4
+ALT = {
+    "CIN": ["REVERSE ANGLE, slow push", "CUT CLOSER, side 3/4, drift R", "LOW ANGLE, crane up", "HIGH 3/4, slide L"],
+    "EXP": ["TOP-DOWN, push closer on the key object", "TOP-DOWN, slide to the next element"],
+    "MAC": ["MACRO, second detail, rack focus", "MACRO, slide along"],
+    "MAP": ["MAP, push in closer on the pin"],
+    "2D": ["-"],
+}
+
+
+def split_seg(seg, dur):
+    """Split a long VO segment into pieces of <= MAX_SHOT s at punctuation (else word boundaries), durations
+    proportional to word counts (pauses stay with the piece they follow)."""
+    n = math.ceil(dur / MAX_SHOT)
+    if n <= 1:
+        return [(seg, dur)]
+    ws = seg.split(" ")
+    if len(ws) < 2 * n:
+        n = max(1, len(ws) // 2)
+        if n <= 1:
+            return [(seg, dur)]
+    cuts = []
+    for i in range(1, n):
+        target = len(ws) * i / n
+        best = None
+        for j in range(1, len(ws)):
+            sc = abs(j - target) - (1.6 if re.search(r"[,.;:]$", ws[j - 1]) else 0)
+            if j in cuts or (cuts and j <= cuts[-1] + 1):
+                continue
+            if best is None or sc < best[0]:
+                best = (sc, j)
+        cuts.append(best[1])
+    parts = []; prev = 0
+    for c in cuts + [len(ws)]:
+        parts.append(" ".join(ws[prev:c])); prev = c
+    tot = sum(words(p) for p in parts) or 1
+    return [(p, dur * words(p) / tot) for p in parts]
+
+
 def words(t):
     return len(re.findall(r"[\w'’%-]+", t))
 
@@ -55,8 +94,16 @@ def build():
                 para = "\n" in body[cur:cur + 3] or cur >= len(body)
                 seg = raw.strip()
                 dur = words(seg) * 60.0 / WPM + (PARA_PAUSE if para else 0.0) + SENT_PAUSE * len(re.findall(r"[.?!;:](?=\s|$|[\u201d\"])", seg))
-            rows.append(dict(id=sid, t0=round(t, 2), dur=round(dur, 2), vo=seg, words=words(seg), **{k_: sh[k_] for k_ in ("set", "kind", "cam", "act", "ov", "sfx")}))
-            t += dur
+            pieces = split_seg(seg, dur) if seg else [(seg, dur)]
+            for pi, (pseg, pdur) in enumerate(pieces):
+                base = {k_: sh[k_] for k_ in ("set", "kind", "cam", "act", "ov", "sfx")}
+                if pi:
+                    base["cam"] = ALT[sh["kind"]][(k + pi) % len(ALT[sh["kind"]])]
+                    base["act"] = "Second angle on the same beat: " + sh["act"]
+                    base["ov"] = ""
+                rows.append(dict(id=sid + ("" if pi == 0 else "bcd"[pi - 1]), t0=round(t, 2), dur=round(pdur, 2), vo=pseg,
+                                 words=words(pseg), **base))
+                t += pdur
         rest = body[cur:].strip()
         if rest:
             raise SystemExit(f"P{pn}: VO left uncovered: {rest[:80]!r}")
