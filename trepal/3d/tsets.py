@@ -841,12 +841,12 @@ def ward(name="ward", beds=1, occupied=True):
         bl.append(hospital_bed(f"{name}_bed{i}", (x, 1.4, 0), 0, occupied=occupied))
         iv_stand(f"{name}_iv{i}", (x + 0.75, 2.0, 0)); monitor_cart(f"{name}_mon{i}", (x - 0.85, 2.2, 0), 10)
     # window with blinds on the left wall and daylight bars
-    window(name + "_win", (-3.43, 0.2, 1.5), (1, 0, 0), w=1.8, h=1.3, lit=False, blinds=True)
-    # daylight: the window pane glows (sky), and a sun spot through it throws slatted light bars on floor and bed
-    box(name + "_sky", (-3.42, 0.2, 1.5), (0.004, 1.8, 1.3), rk.emission("ward_sky", (1.0, 0.85, 0.65), 2.5))
-    rk.spot(name + "_sun", (-3.3, 0.2, 2.1), (0.2, 1.0, 0.0), 1400, (1.0, 0.78, 0.5), 55, 0.3, 0.02)
+    window(name + "_win", (-3.43, 0.2, 1.5), (1, 0, 0), w=1.8, h=1.3, lit=True, blinds=True)
+    # daylight: a sun spot through the blinds throws slatted light bars across floor and bed
+    rk.spot(name + "_sun", (-3.6, 0.2, 2.3), (-0.4, 1.2, 0.4), 4500, (1.0, 0.8, 0.55), 50, 0.2, 0.01)
     for i in range(10):     # blind slat shadows (gobo) in front of the spot
-        box(name + "_gobo", (-3.2, 0.2, 1.0 + i * 0.12), (0.02, 1.9, 0.045), mat("gobo", (0.02, 0.02, 0.02), 0.9))
+        g_ = box(name + "_gobo", (-3.3, 0.2, 0.95 + i * 0.12), (0.02, 1.9, 0.05), mat("gobo", (0.02, 0.02, 0.02), 0.9))
+        g_.visible_camera = False
     chair = None
     rk.area(name + "_ceiling", (0, 0.5, 2.55), (0, 0.5, 0), 2.0, 250, (0.95, 0.95, 1.0))
     return bl
