@@ -1,0 +1,145 @@
+dike_mob|It is sixteen seventy-two. A French army is advancing into the Dutch Republic, and villagers near Schoonhoven are threatening to burn down their own town.
+dike_cutters|They are trying to stop Dutch officials from cutting through a dike.
+fields_beyond|Beyond that dike lie the fields that feed their families.
+water_enters|Once the water enters, crops and grazing land will disappear beneath it.
+officials_map|The authorities intend to let that happen.
+barrier_map|They need a barrier between the invading army and the province of Holland.
+sacrifice|To create it, they will sacrifice part of the land they are defending.
+scales|The villagers face a terrible calculation: accept destruction now, or risk what the invaders might bring later.
+storm_clouds|And even if the flooding works, another danger is approaching.
+ice_road|Winter could turn their water barrier into a road.
+
+rampjaar_title|The Dutch remember sixteen seventy-two as the Disaster Year.
+enemies_map|The republic faced war with France, England, and the German bishoprics of Munster and Cologne.
+sea_battle|At sea, Dutch forces resisted the Anglo-French threat.
+sea_battle:2|On land, the situation deteriorated rapidly.
+invasion_map|French troops advanced through the republic's eastern defences.
+invasion_map:2|Large parts of Gelderland, Overijssel, and Utrecht fell under occupation.
+wealth|The republic possessed immense commercial wealth, but wealth alone could not stop an army already moving through its territory.
+holland_cities|Holland contained vital cities, financial resources, and centres of government.
+heartland|If the invaders reached that heartland, the consequences could be catastrophic.
+reorganise|The defenders needed time to reorganise.
+landscape|Their landscape offered a way to buy it.
+
+polder_wide|Much of the Dutch landscape depended on water management.
+dike_channel|Dikes held water back. Channels carried it away.
+dike_channel:2|Managed water levels allowed people to cultivate land that could otherwise become waterlogged or submerged.
+reverse|That system could be reversed.
+sluice_open|By opening sluices, breaching embankments, and controlling drainage, the defenders could deliberately flood selected areas.
+not_entire|They did not intend to submerge the entire country.
+belt_map|The objective was a connected belt of flooded land protecting Holland, with defended towns and military positions guarding the routes through it.
+waterline_title|This became the Old Dutch Water Line.
+spain_older|The principle was older than the emergency of sixteen seventy-two.
+spain_older:2|Flooding had already been used against enemy forces during the Dutch struggle with Spain.
+front_race|Now it had to work across a threatened front, before the French could get through.
+
+shallow|The water did not need to be especially deep.
+half_metre|Across much of the flooded ground, roughly half a metre could create a formidable obstacle.
+manageable|That sounds manageable, until you consider what the water concealed.
+ditches_cut|The countryside was divided by drainage ditches.
+ditches_cut:2|Once water covered the fields, those deeper channels became difficult to see.
+soldier_falls|A soldier wading forward could suddenly lose his footing.
+soldier_falls:2|Horses, carts, and artillery faced mud and hidden obstacles.
+boats_aground|Meanwhile, shallow water restricted the use of heavily loaded boats.
+supplies|An army needed more than a few determined men reaching the opposite side.
+supplies:2|It needed weapons, ammunition, food, and reliable routes behind them.
+disrupted|Flooding disrupted that entire movement.
+lost_org|A field that appeared almost passable could become the place where an advance lost its organisation.
+
+ways_through|There were still ways through.
+raised_dikes|Raised dikes remained above the water.
+raised_dikes:2|Rivers could carry boats. Towns and higher ground interrupted the flooded belt.
+defended|Those places had to be defended.
+fort_town|Fortified towns and earthworks guarded vulnerable approaches.
+fort_town:2|Armed vessels helped control waterways.
+fort_town:3|Obstacles could close smaller channels.
+funnel_map|The water shaped the battlefield, directing attackers toward routes the defenders could concentrate on protecting.
+strength|That was the system's strength.
+reduced|It reduced the ground that Dutch troops had to hold directly.
+gaps|But it also meant that opening the sluices was only one part of the operation.
+gaps:2|Without troops in the right positions, gaps in the line could remain dangerous.
+
+difficult|Getting the water into place proved difficult.
+from_somewhere|It had to come from somewhere, reach the intended polders, and remain at a useful level.
+lek_low|Near Schoonhoven, low water in the River Lek slowed the flooding.
+lek_low:2|Officials adjusted their arrangements, including raising an embankment to keep part of the surrounding area dry.
+opposition|Elsewhere, local opposition complicated the work.
+commander_view|For commanders, a flooded field was an obstacle placed in front of the enemy.
+owner_view|For its owner, that field represented food, income, and years of effort.
+accept_damage|The defence required people to accept damage to their own livelihoods, often without knowing how long it would last.
+
+organised|Resistance could become organised.
+gouda_hall|In Gouda, armed villagers occupied the town hall and demanded that sluices remain closed.
+deputation|They sent representatives to William of Orange.
+william_rejects|He rejected their demands and threatened severe punishment for interference with the defences.
+secret_drain|Other accounts describe farmers secretly draining flooded ground or trying to close breaches.
+household|These actions made sense at the scale of a household trying to preserve its land.
+reopen_route|At the scale of the military line, they could reopen a route for the enemy.
+coercion|The republic's defence therefore involved coercion as well as engineering.
+coercion:2|Authorities needed enough soldiers to enforce flooding against people whose property would bear the cost.
+
+functioned|The barrier eventually functioned.
+no_sweep|French forces did not sweep through Holland as they had advanced through earlier defences.
+not_alone|But water alone did not produce that result.
+negotiations|After Utrecht fell, negotiations gave the Dutch additional time.
+negotiations:2|More ground could be flooded, positions strengthened, and troops reorganised.
+william_army|William's army provided the force needed to hold the line.
+william_army:2|Allied assistance also mattered, drawing French attention and resources toward other threats.
+effective|The inundations made that resistance more effective.
+not_decided|Their achievement was to keep the situation from being decided immediately.
+delay|For a republic facing military collapse, delay was a strategic resource.
+
+active_front|For civilians near the defences, however, holding the line meant living beside an active front.
+billets|Soldiers needed accommodation and supplies.
+gouda_stats|By the end of sixteen seventy-two, Gouda contained around thirty-six hundred military personnel alongside a civilian population of approximately twelve thousand.
+lodged|Troops were lodged in residents' homes.
+lodged:2|The crowded town faced growing pressure, and local historical accounts associate the period with infectious disease and increased deaths.
+burden|Flooded farmland was only one part of the civilian burden.
+reorganised_town|Even a town protected from direct attack could find its households reorganised around the army defending it.
+
+cold|Then temperatures fell.
+freezing|The water began freezing.
+rijnland_order|The danger had been anticipated.
+rijnland_order:2|In November, authorities instructed the Rijnland water board to identify the men and equipment needed to break open frozen waterways.
+ice_work|Keeping water unfrozen became military work.
+labourers|It required labourers, tools, organisation, and repeated effort across substantial distances.
+unattended|A barrier created by flooding could not simply be left unattended through winter.
+preserve|The defenders now had to preserve the very quality that made it useful: its inability to support an advancing army.
+change_sides|If the ice became strong enough, the landscape could change sides.
+
+luxembourg|On December twenty-seventh, French troops under the Duke of Luxembourg attempted to exploit that change.
+woerden_out|They moved from occupied Woerden onto the frozen inundations.
+months_obstructed|For months, water had obstructed the advance.
+crossing|Now soldiers were crossing its surface.
+thaw|But the ice was unreliable, and a thaw was beginning.
+trapped|The French faced Dutch troops ahead while the route behind them threatened to deteriorate.
+no_return|Continuing deeper into Holland risked leaving them unable to return.
+withdrew|They withdrew toward Woerden.
+plunder|During the operation, French troops plundered and devastated Zwammerdam and Bodegraven.
+no_breakthrough|The barrier had not delivered the attackers a lasting breakthrough.
+little_comfort|That offered little comfort to the communities caught along their route.
+
+conditions|The winter attack exposed the system's dependence on conditions its defenders could influence but never fully command.
+factors|Water levels, weather, labour, and military readiness all mattered.
+withdraw_1673|The line remained in operation while the wider war continued.
+withdraw_1673:2|In November sixteen seventy-three, French forces withdrew from Utrecht and other occupied positions.
+drain|The following month, Dutch authorities began arrangements to drain the flooded polders.
+not_restore|That reversal could not instantly restore what had been lost.
+recover|Land had to become usable again.
+recover:2|Households had to recover. For people living along the line, the end of its military purpose began another stage of work.
+
+centuries|The experience shaped Dutch defence for centuries.
+new_line|From eighteen fifteen, the New Dutch Water Line developed a more systematic arrangement of inundation areas, forts, sluices, and other hydraulic works.
+amsterdam|Together with the later Defence Line of Amsterdam, it became an extensive military landscape.
+unesco|These later structures are the Dutch Water Defence Lines recognised by UNESCO.
+insight|They grew from the same strategic insight: knowledge used to keep land dry could also make it difficult to invade.
+
+ingenious|The water line is often remembered as an ingenious national defence.
+who_cost|It was also a decision about who would absorb the cost of survival.
+winners_losers|Cities behind the barrier gained protection.
+winners_losers:2|Farmers inside it lost the use of their fields.
+winners_losers:3|Towns accommodated troops. Villagers risked punishment for trying to keep their own land dry.
+winter_civilians|And when winter opened a route across the water, civilians again faced the invading soldiers.
+preserve_rep|In sixteen seventy-two, the Dutch helped preserve their republic by making part of it temporarily unusable.
+map_success|From a commander's map, that flooded belt looked like a successful defence.
+home_end|For the people who lived there, it was home, and they would still have to make a living from it when the armies moved on.

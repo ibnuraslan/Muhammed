@@ -1,0 +1,1061 @@
+{
+"duration": 601.808,
+"shots": [
+{
+"shot": "dike_mob",
+"text": "It is sixteen seventy-two. A French army is advancing into the Dutch Republic, and villagers near Schoonhoven are threatening to burn down their own town.",
+"start": 0.0,
+"vs": 0.0,
+"ve": 8.288,
+"end": 8.158
+},
+{
+"shot": "dike_cutters",
+"text": "They are trying to stop Dutch officials from cutting through a dike.",
+"start": 8.158,
+"vs": 8.408,
+"ve": 12.005,
+"end": 11.875
+},
+{
+"shot": "fields_beyond",
+"text": "Beyond that dike lie the fields that feed their families.",
+"start": 11.875,
+"vs": 12.125,
+"ve": 15.564,
+"end": 15.434
+},
+{
+"shot": "water_enters",
+"text": "Once the water enters, crops and grazing land will disappear beneath it.",
+"start": 15.434,
+"vs": 15.684,
+"ve": 20.045,
+"end": 19.915
+},
+{
+"shot": "officials_map",
+"text": "The authorities intend to let that happen.",
+"start": 19.915,
+"vs": 20.165,
+"ve": 23.102,
+"end": 22.972
+},
+{
+"shot": "barrier_map",
+"text": "They need a barrier between the invading army and the province of Holland.",
+"start": 22.972,
+"vs": 23.222,
+"ve": 27.219,
+"end": 27.089
+},
+{
+"shot": "sacrifice",
+"text": "To create it, they will sacrifice part of the land they are defending.",
+"start": 27.089,
+"vs": 27.339,
+"ve": 31.216,
+"end": 31.086
+},
+{
+"shot": "scales",
+"text": "The villagers face a terrible calculation: accept destruction now, or risk what the invaders might bring later.",
+"start": 31.086,
+"vs": 31.336,
+"ve": 38.078,
+"end": 37.948
+},
+{
+"shot": "storm_clouds",
+"text": "And even if the flooding works, another danger is approaching.",
+"start": 37.948,
+"vs": 38.198,
+"ve": 42.119,
+"end": 41.989
+},
+{
+"shot": "ice_road",
+"text": "Winter could turn their water barrier into a road.",
+"start": 41.989,
+"vs": 42.239,
+"ve": 45.27,
+"end": 45.34
+},
+{
+"shot": "rampjaar_title",
+"text": "The Dutch remember sixteen seventy-two as the Disaster Year.",
+"start": 45.34,
+"vs": 45.59,
+"ve": 49.61,
+"end": 49.48
+},
+{
+"shot": "enemies_map",
+"text": "The republic faced war with France, England, and the German bishoprics of Munster and Cologne.",
+"start": 49.48,
+"vs": 49.73,
+"ve": 54.947,
+"end": 54.817
+},
+{
+"shot": "sea_battle",
+"text": "At sea, Dutch forces resisted the Anglo-French threat.",
+"start": 54.817,
+"vs": 55.067,
+"ve": 58.691,
+"end": 58.561
+},
+{
+"shot": "sea_battle:2",
+"text": "On land, the situation deteriorated rapidly.",
+"start": 58.561,
+"vs": 58.811,
+"ve": 62.235,
+"end": 62.105
+},
+{
+"shot": "invasion_map",
+"text": "French troops advanced through the republic's eastern defences.",
+"start": 62.105,
+"vs": 62.355,
+"ve": 66.248,
+"end": 66.118
+},
+{
+"shot": "invasion_map:2",
+"text": "Large parts of Gelderland, Overijssel, and Utrecht fell under occupation.",
+"start": 66.118,
+"vs": 66.368,
+"ve": 70.953,
+"end": 70.823
+},
+{
+"shot": "wealth",
+"text": "The republic possessed immense commercial wealth, but wealth alone could not stop an army already moving through its territory.",
+"start": 70.823,
+"vs": 71.073,
+"ve": 77.358,
+"end": 77.228
+},
+{
+"shot": "holland_cities",
+"text": "Holland contained vital cities, financial resources, and centres of government.",
+"start": 77.228,
+"vs": 77.478,
+"ve": 82.496,
+"end": 82.366
+},
+{
+"shot": "heartland",
+"text": "If the invaders reached that heartland, the consequences could be catastrophic.",
+"start": 82.366,
+"vs": 82.616,
+"ve": 87.284,
+"end": 87.154
+},
+{
+"shot": "reorganise",
+"text": "The defenders needed time to reorganise.",
+"start": 87.154,
+"vs": 87.404,
+"ve": 90.445,
+"end": 90.315
+},
+{
+"shot": "landscape",
+"text": "Their landscape offered a way to buy it.",
+"start": 90.315,
+"vs": 90.565,
+"ve": 93.3,
+"end": 93.37
+},
+{
+"shot": "polder_wide",
+"text": "Much of the Dutch landscape depended on water management.",
+"start": 93.37,
+"vs": 93.62,
+"ve": 97.207,
+"end": 97.077
+},
+{
+"shot": "dike_channel",
+"text": "Dikes held water back. Channels carried it away.",
+"start": 97.077,
+"vs": 97.327,
+"ve": 100.622,
+"end": 100.492
+},
+{
+"shot": "dike_channel:2",
+"text": "Managed water levels allowed people to cultivate land that could otherwise become waterlogged or submerged.",
+"start": 100.492,
+"vs": 100.742,
+"ve": 107.057,
+"end": 106.927
+},
+{
+"shot": "reverse",
+"text": "That system could be reversed.",
+"start": 106.927,
+"vs": 107.177,
+"ve": 109.295,
+"end": 109.165
+},
+{
+"shot": "sluice_open",
+"text": "By opening sluices, breaching embankments, and controlling drainage, the defenders could deliberately flood selected areas.",
+"start": 109.165,
+"vs": 109.415,
+"ve": 116.087,
+"end": 115.957
+},
+{
+"shot": "not_entire",
+"text": "They did not intend to submerge the entire country.",
+"start": 115.957,
+"vs": 116.207,
+"ve": 119.715,
+"end": 119.585
+},
+{
+"shot": "belt_map",
+"text": "The objective was a connected belt of flooded land protecting Holland, with defended towns and military positions guarding the routes through it.",
+"start": 119.585,
+"vs": 119.835,
+"ve": 127.654,
+"end": 127.524
+},
+{
+"shot": "waterline_title",
+"text": "This became the Old Dutch Water Line.",
+"start": 127.524,
+"vs": 127.774,
+"ve": 130.284,
+"end": 130.154
+},
+{
+"shot": "spain_older",
+"text": "The principle was older than the emergency of sixteen seventy-two.",
+"start": 130.154,
+"vs": 130.404,
+"ve": 134.219,
+"end": 134.089
+},
+{
+"shot": "spain_older:2",
+"text": "Flooding had already been used against enemy forces during the Dutch struggle with Spain.",
+"start": 134.089,
+"vs": 134.339,
+"ve": 138.956,
+"end": 138.826
+},
+{
+"shot": "front_race",
+"text": "Now it had to work across a threatened front, before the French could get through.",
+"start": 138.826,
+"vs": 139.076,
+"ve": 143.445,
+"end": 143.515
+},
+{
+"shot": "shallow",
+"text": "The water did not need to be especially deep.",
+"start": 143.515,
+"vs": 143.765,
+"ve": 146.725,
+"end": 146.595
+},
+{
+"shot": "half_metre",
+"text": "Across much of the flooded ground, roughly half a metre could create a formidable obstacle.",
+"start": 146.595,
+"vs": 146.845,
+"ve": 152.289,
+"end": 152.159
+},
+{
+"shot": "manageable",
+"text": "That sounds manageable, until you consider what the water concealed.",
+"start": 152.159,
+"vs": 152.409,
+"ve": 156.447,
+"end": 156.317
+},
+{
+"shot": "ditches_cut",
+"text": "The countryside was divided by drainage ditches.",
+"start": 156.317,
+"vs": 156.567,
+"ve": 159.911,
+"end": 159.781
+},
+{
+"shot": "ditches_cut:2",
+"text": "Once water covered the fields, those deeper channels became difficult to see.",
+"start": 159.781,
+"vs": 160.031,
+"ve": 164.723,
+"end": 164.593
+},
+{
+"shot": "soldier_falls",
+"text": "A soldier wading forward could suddenly lose his footing.",
+"start": 164.593,
+"vs": 164.843,
+"ve": 168.438,
+"end": 168.308
+},
+{
+"shot": "soldier_falls:2",
+"text": "Horses, carts, and artillery faced mud and hidden obstacles.",
+"start": 168.308,
+"vs": 168.558,
+"ve": 172.603,
+"end": 172.473
+},
+{
+"shot": "boats_aground",
+"text": "Meanwhile, shallow water restricted the use of heavily loaded boats.",
+"start": 172.473,
+"vs": 172.723,
+"ve": 176.959,
+"end": 176.829
+},
+{
+"shot": "supplies",
+"text": "An army needed more than a few determined men reaching the opposite side.",
+"start": 176.829,
+"vs": 177.079,
+"ve": 181.038,
+"end": 180.908
+},
+{
+"shot": "supplies:2",
+"text": "It needed weapons, ammunition, food, and reliable routes behind them.",
+"start": 180.908,
+"vs": 181.158,
+"ve": 185.21,
+"end": 185.08
+},
+{
+"shot": "disrupted",
+"text": "Flooding disrupted that entire movement.",
+"start": 185.08,
+"vs": 185.33,
+"ve": 188.301,
+"end": 188.171
+},
+{
+"shot": "lost_org",
+"text": "A field that appeared almost passable could become the place where an advance lost its organisation.",
+"start": 188.171,
+"vs": 188.421,
+"ve": 193.55,
+"end": 193.62
+},
+{
+"shot": "ways_through",
+"text": "There were still ways through.",
+"start": 193.62,
+"vs": 193.87,
+"ve": 195.798,
+"end": 195.668
+},
+{
+"shot": "raised_dikes",
+"text": "Raised dikes remained above the water.",
+"start": 195.668,
+"vs": 195.918,
+"ve": 198.832,
+"end": 198.702
+},
+{
+"shot": "raised_dikes:2",
+"text": "Rivers could carry boats. Towns and higher ground interrupted the flooded belt.",
+"start": 198.702,
+"vs": 198.952,
+"ve": 203.755,
+"end": 203.625
+},
+{
+"shot": "defended",
+"text": "Those places had to be defended.",
+"start": 203.625,
+"vs": 203.875,
+"ve": 206.438,
+"end": 206.308
+},
+{
+"shot": "fort_town",
+"text": "Fortified towns and earthworks guarded vulnerable approaches.",
+"start": 206.308,
+"vs": 206.558,
+"ve": 210.7,
+"end": 210.57
+},
+{
+"shot": "fort_town:2",
+"text": "Armed vessels helped control waterways.",
+"start": 210.57,
+"vs": 210.82,
+"ve": 213.76,
+"end": 213.63
+},
+{
+"shot": "fort_town:3",
+"text": "Obstacles could close smaller channels.",
+"start": 213.63,
+"vs": 213.88,
+"ve": 216.78,
+"end": 216.65
+},
+{
+"shot": "funnel_map",
+"text": "The water shaped the battlefield, directing attackers toward routes the defenders could concentrate on protecting.",
+"start": 216.65,
+"vs": 216.9,
+"ve": 223.381,
+"end": 223.251
+},
+{
+"shot": "strength",
+"text": "That was the system's strength.",
+"start": 223.251,
+"vs": 223.501,
+"ve": 225.759,
+"end": 225.629
+},
+{
+"shot": "reduced",
+"text": "It reduced the ground that Dutch troops had to hold directly.",
+"start": 225.629,
+"vs": 225.879,
+"ve": 229.842,
+"end": 229.712
+},
+{
+"shot": "gaps",
+"text": "But it also meant that opening the sluices was only one part of the operation.",
+"start": 229.712,
+"vs": 229.962,
+"ve": 234.463,
+"end": 234.333
+},
+{
+"shot": "gaps:2",
+"text": "Without troops in the right positions, gaps in the line could remain dangerous.",
+"start": 234.333,
+"vs": 234.583,
+"ve": 239.244,
+"end": 239.314
+},
+{
+"shot": "difficult",
+"text": "Getting the water into place proved difficult.",
+"start": 239.314,
+"vs": 239.564,
+"ve": 242.466,
+"end": 242.336
+},
+{
+"shot": "from_somewhere",
+"text": "It had to come from somewhere, reach the intended polders, and remain at a useful level.",
+"start": 242.336,
+"vs": 242.586,
+"ve": 247.878,
+"end": 247.748
+},
+{
+"shot": "lek_low",
+"text": "Near Schoonhoven, low water in the River Lek slowed the flooding.",
+"start": 247.748,
+"vs": 247.998,
+"ve": 252.047,
+"end": 251.917
+},
+{
+"shot": "lek_low:2",
+"text": "Officials adjusted their arrangements, including raising an embankment to keep part of the surrounding area dry.",
+"start": 251.917,
+"vs": 252.167,
+"ve": 258.325,
+"end": 258.195
+},
+{
+"shot": "opposition",
+"text": "Elsewhere, local opposition complicated the work.",
+"start": 258.195,
+"vs": 258.445,
+"ve": 261.979,
+"end": 261.849
+},
+{
+"shot": "commander_view",
+"text": "For commanders, a flooded field was an obstacle placed in front of the enemy.",
+"start": 261.849,
+"vs": 262.099,
+"ve": 266.693,
+"end": 266.563
+},
+{
+"shot": "owner_view",
+"text": "For its owner, that field represented food, income, and years of effort.",
+"start": 266.563,
+"vs": 266.813,
+"ve": 271.269,
+"end": 271.139
+},
+{
+"shot": "accept_damage",
+"text": "The defence required people to accept damage to their own livelihoods, often without knowing how long it would last.",
+"start": 271.139,
+"vs": 271.389,
+"ve": 277.32,
+"end": 277.39
+},
+{
+"shot": "organised",
+"text": "Resistance could become organised.",
+"start": 277.39,
+"vs": 277.64,
+"ve": 280.253,
+"end": 280.123
+},
+{
+"shot": "gouda_hall",
+"text": "In Gouda, armed villagers occupied the town hall and demanded that sluices remain closed.",
+"start": 280.123,
+"vs": 280.373,
+"ve": 285.887,
+"end": 285.757
+},
+{
+"shot": "deputation",
+"text": "They sent representatives to William of Orange.",
+"start": 285.757,
+"vs": 286.007,
+"ve": 289.298,
+"end": 289.168
+},
+{
+"shot": "william_rejects",
+"text": "He rejected their demands and threatened severe punishment for interference with the defences.",
+"start": 289.168,
+"vs": 289.418,
+"ve": 295.109,
+"end": 294.979
+},
+{
+"shot": "secret_drain",
+"text": "Other accounts describe farmers secretly draining flooded ground or trying to close breaches.",
+"start": 294.979,
+"vs": 295.229,
+"ve": 301.015,
+"end": 300.885
+},
+{
+"shot": "household",
+"text": "These actions made sense at the scale of a household trying to preserve its land.",
+"start": 300.885,
+"vs": 301.135,
+"ve": 305.873,
+"end": 305.743
+},
+{
+"shot": "reopen_route",
+"text": "At the scale of the military line, they could reopen a route for the enemy.",
+"start": 305.743,
+"vs": 305.993,
+"ve": 310.162,
+"end": 310.032
+},
+{
+"shot": "coercion",
+"text": "The republic's defence therefore involved coercion as well as engineering.",
+"start": 310.032,
+"vs": 310.282,
+"ve": 314.466,
+"end": 314.336
+},
+{
+"shot": "coercion:2",
+"text": "Authorities needed enough soldiers to enforce flooding against people whose property would bear the cost.",
+"start": 314.336,
+"vs": 314.586,
+"ve": 320.678,
+"end": 320.748
+},
+{
+"shot": "functioned",
+"text": "The barrier eventually functioned.",
+"start": 320.748,
+"vs": 320.998,
+"ve": 323.509,
+"end": 323.379
+},
+{
+"shot": "no_sweep",
+"text": "French forces did not sweep through Holland as they had advanced through earlier defences.",
+"start": 323.379,
+"vs": 323.629,
+"ve": 328.646,
+"end": 328.516
+},
+{
+"shot": "not_alone",
+"text": "But water alone did not produce that result.",
+"start": 328.516,
+"vs": 328.766,
+"ve": 331.615,
+"end": 331.485
+},
+{
+"shot": "negotiations",
+"text": "After Utrecht fell, negotiations gave the Dutch additional time.",
+"start": 331.485,
+"vs": 331.735,
+"ve": 335.957,
+"end": 335.827
+},
+{
+"shot": "negotiations:2",
+"text": "More ground could be flooded, positions strengthened, and troops reorganised.",
+"start": 335.827,
+"vs": 336.077,
+"ve": 340.488,
+"end": 340.358
+},
+{
+"shot": "william_army",
+"text": "William's army provided the force needed to hold the line.",
+"start": 340.358,
+"vs": 340.608,
+"ve": 344.352,
+"end": 344.222
+},
+{
+"shot": "william_army:2",
+"text": "Allied assistance also mattered, drawing French attention and resources toward other threats.",
+"start": 344.222,
+"vs": 344.472,
+"ve": 350.059,
+"end": 349.929
+},
+{
+"shot": "effective",
+"text": "The inundations made that resistance more effective.",
+"start": 349.929,
+"vs": 350.179,
+"ve": 353.55,
+"end": 353.42
+},
+{
+"shot": "not_decided",
+"text": "Their achievement was to keep the situation from being decided immediately.",
+"start": 353.42,
+"vs": 353.67,
+"ve": 358.364,
+"end": 358.234
+},
+{
+"shot": "delay",
+"text": "For a republic facing military collapse, delay was a strategic resource.",
+"start": 358.234,
+"vs": 358.484,
+"ve": 363.224,
+"end": 363.294
+},
+{
+"shot": "active_front",
+"text": "For civilians near the defences, however, holding the line meant living beside an active front.",
+"start": 363.294,
+"vs": 363.544,
+"ve": 368.562,
+"end": 368.432
+},
+{
+"shot": "billets",
+"text": "Soldiers needed accommodation and supplies.",
+"start": 368.432,
+"vs": 368.682,
+"ve": 371.897,
+"end": 371.767
+},
+{
+"shot": "gouda_stats",
+"text": "By the end of sixteen seventy-two, Gouda contained around thirty-six hundred military personnel alongside a civilian population of approximately twelve thousand.",
+"start": 371.767,
+"vs": 372.017,
+"ve": 381.029,
+"end": 380.899
+},
+{
+"shot": "lodged",
+"text": "Troops were lodged in residents' homes.",
+"start": 380.899,
+"vs": 381.149,
+"ve": 383.751,
+"end": 383.621
+},
+{
+"shot": "lodged:2",
+"text": "The crowded town faced growing pressure, and local historical accounts associate the period with infectious disease and increased deaths.",
+"start": 383.621,
+"vs": 383.871,
+"ve": 391.512,
+"end": 391.382
+},
+{
+"shot": "burden",
+"text": "Flooded farmland was only one part of the civilian burden.",
+"start": 391.382,
+"vs": 391.632,
+"ve": 395.576,
+"end": 395.446
+},
+{
+"shot": "reorganised_town",
+"text": "Even a town protected from direct attack could find its households reorganised around the army defending it.",
+"start": 395.446,
+"vs": 395.696,
+"ve": 401.798,
+"end": 401.868
+},
+{
+"shot": "cold",
+"text": "Then temperatures fell.",
+"start": 401.868,
+"vs": 402.118,
+"ve": 404.095,
+"end": 403.965
+},
+{
+"shot": "freezing",
+"text": "The water began freezing.",
+"start": 403.965,
+"vs": 404.215,
+"ve": 406.401,
+"end": 406.271
+},
+{
+"shot": "rijnland_order",
+"text": "The danger had been anticipated.",
+"start": 406.271,
+"vs": 406.521,
+"ve": 409.135,
+"end": 409.005
+},
+{
+"shot": "rijnland_order:2",
+"text": "In November, authorities instructed the Rijnland water board to identify the men and equipment needed to break open frozen waterways.",
+"start": 409.005,
+"vs": 409.255,
+"ve": 416.931,
+"end": 416.801
+},
+{
+"shot": "ice_work",
+"text": "Keeping water unfrozen became military work.",
+"start": 416.801,
+"vs": 417.051,
+"ve": 420.376,
+"end": 420.246
+},
+{
+"shot": "labourers",
+"text": "It required labourers, tools, organisation, and repeated effort across substantial distances.",
+"start": 420.246,
+"vs": 420.496,
+"ve": 426.191,
+"end": 426.061
+},
+{
+"shot": "unattended",
+"text": "A barrier created by flooding could not simply be left unattended through winter.",
+"start": 426.061,
+"vs": 426.311,
+"ve": 431.21,
+"end": 431.08
+},
+{
+"shot": "preserve",
+"text": "The defenders now had to preserve the very quality that made it useful: its inability to support an advancing army.",
+"start": 431.08,
+"vs": 431.33,
+"ve": 437.645,
+"end": 437.515
+},
+{
+"shot": "change_sides",
+"text": "If the ice became strong enough, the landscape could change sides.",
+"start": 437.515,
+"vs": 437.765,
+"ve": 441.81,
+"end": 441.88
+},
+{
+"shot": "luxembourg",
+"text": "On December twenty-seventh, French troops under the Duke of Luxembourg attempted to exploit that change.",
+"start": 441.88,
+"vs": 442.13,
+"ve": 448.394,
+"end": 448.264
+},
+{
+"shot": "woerden_out",
+"text": "They moved from occupied Woerden onto the frozen inundations.",
+"start": 448.264,
+"vs": 448.514,
+"ve": 452.426,
+"end": 452.296
+},
+{
+"shot": "months_obstructed",
+"text": "For months, water had obstructed the advance.",
+"start": 452.296,
+"vs": 452.546,
+"ve": 455.68,
+"end": 455.55
+},
+{
+"shot": "crossing",
+"text": "Now soldiers were crossing its surface.",
+"start": 455.55,
+"vs": 455.8,
+"ve": 458.616,
+"end": 458.486
+},
+{
+"shot": "thaw",
+"text": "But the ice was unreliable, and a thaw was beginning.",
+"start": 458.486,
+"vs": 458.736,
+"ve": 462.202,
+"end": 462.072
+},
+{
+"shot": "trapped",
+"text": "The French faced Dutch troops ahead while the route behind them threatened to deteriorate.",
+"start": 462.072,
+"vs": 462.322,
+"ve": 467.436,
+"end": 467.306
+},
+{
+"shot": "no_return",
+"text": "Continuing deeper into Holland risked leaving them unable to return.",
+"start": 467.306,
+"vs": 467.556,
+"ve": 472.141,
+"end": 472.011
+},
+{
+"shot": "withdrew",
+"text": "They withdrew toward Woerden.",
+"start": 472.011,
+"vs": 472.261,
+"ve": 474.488,
+"end": 474.358
+},
+{
+"shot": "plunder",
+"text": "During the operation, French troops plundered and devastated Zwammerdam and Bodegraven.",
+"start": 474.358,
+"vs": 474.608,
+"ve": 479.364,
+"end": 479.234
+},
+{
+"shot": "no_breakthrough",
+"text": "The barrier had not delivered the attackers a lasting breakthrough.",
+"start": 479.234,
+"vs": 479.484,
+"ve": 483.326,
+"end": 483.196
+},
+{
+"shot": "little_comfort",
+"text": "That offered little comfort to the communities caught along their route.",
+"start": 483.196,
+"vs": 483.446,
+"ve": 487.538,
+"end": 487.608
+},
+{
+"shot": "conditions",
+"text": "The winter attack exposed the system's dependence on conditions its defenders could influence but never fully command.",
+"start": 487.608,
+"vs": 487.858,
+"ve": 494.245,
+"end": 494.115
+},
+{
+"shot": "factors",
+"text": "Water levels, weather, labour, and military readiness all mattered.",
+"start": 494.115,
+"vs": 494.365,
+"ve": 498.573,
+"end": 498.443
+},
+{
+"shot": "withdraw_1673",
+"text": "The line remained in operation while the wider war continued.",
+"start": 498.443,
+"vs": 498.693,
+"ve": 502.143,
+"end": 502.013
+},
+{
+"shot": "withdraw_1673:2",
+"text": "In November sixteen seventy-three, French forces withdrew from Utrecht and other occupied positions.",
+"start": 502.013,
+"vs": 502.263,
+"ve": 508.422,
+"end": 508.292
+},
+{
+"shot": "drain",
+"text": "The following month, Dutch authorities began arrangements to drain the flooded polders.",
+"start": 508.292,
+"vs": 508.542,
+"ve": 513.661,
+"end": 513.531
+},
+{
+"shot": "not_restore",
+"text": "That reversal could not instantly restore what had been lost.",
+"start": 513.531,
+"vs": 513.781,
+"ve": 517.522,
+"end": 517.392
+},
+{
+"shot": "recover",
+"text": "Land had to become usable again.",
+"start": 517.392,
+"vs": 517.642,
+"ve": 520.156,
+"end": 520.026
+},
+{
+"shot": "recover:2",
+"text": "Households had to recover. For people living along the line, the end of its military purpose began another stage of work.",
+"start": 520.026,
+"vs": 520.276,
+"ve": 526.867,
+"end": 526.937
+},
+{
+"shot": "centuries",
+"text": "The experience shaped Dutch defence for centuries.",
+"start": 526.937,
+"vs": 527.187,
+"ve": 530.578,
+"end": 530.448
+},
+{
+"shot": "new_line",
+"text": "From eighteen fifteen, the New Dutch Water Line developed a more systematic arrangement of inundation areas, forts, sluices, and other hydraulic works.",
+"start": 530.448,
+"vs": 530.698,
+"ve": 539.248,
+"end": 539.118
+},
+{
+"shot": "amsterdam",
+"text": "Together with the later Defence Line of Amsterdam, it became an extensive military landscape.",
+"start": 539.118,
+"vs": 539.368,
+"ve": 544.541,
+"end": 544.411
+},
+{
+"shot": "unesco",
+"text": "These later structures are the Dutch Water Defence Lines recognised by UNESCO.",
+"start": 544.411,
+"vs": 544.661,
+"ve": 549.529,
+"end": 549.399
+},
+{
+"shot": "insight",
+"text": "They grew from the same strategic insight: knowledge used to keep land dry could also make it difficult to invade.",
+"start": 549.399,
+"vs": 549.649,
+"ve": 556.341,
+"end": 556.411
+},
+{
+"shot": "ingenious",
+"text": "The water line is often remembered as an ingenious national defence.",
+"start": 556.411,
+"vs": 556.661,
+"ve": 561.094,
+"end": 560.964
+},
+{
+"shot": "who_cost",
+"text": "It was also a decision about who would absorb the cost of survival.",
+"start": 560.964,
+"vs": 561.214,
+"ve": 565.255,
+"end": 565.125
+},
+{
+"shot": "winners_losers",
+"text": "Cities behind the barrier gained protection.",
+"start": 565.125,
+"vs": 565.375,
+"ve": 568.316,
+"end": 568.186
+},
+{
+"shot": "winners_losers:2",
+"text": "Farmers inside it lost the use of their fields.",
+"start": 568.186,
+"vs": 568.436,
+"ve": 571.652,
+"end": 571.522
+},
+{
+"shot": "winners_losers:3",
+"text": "Towns accommodated troops. Villagers risked punishment for trying to keep their own land dry.",
+"start": 571.522,
+"vs": 571.772,
+"ve": 577.324,
+"end": 577.194
+},
+{
+"shot": "winter_civilians",
+"text": "And when winter opened a route across the water, civilians again faced the invading soldiers.",
+"start": 577.194,
+"vs": 577.444,
+"ve": 582.642,
+"end": 582.512
+},
+{
+"shot": "preserve_rep",
+"text": "In sixteen seventy-two, the Dutch helped preserve their republic by making part of it temporarily unusable.",
+"start": 582.512,
+"vs": 582.762,
+"ve": 588.667,
+"end": 588.537
+},
+{
+"shot": "map_success",
+"text": "From a commander's map, that flooded belt looked like a successful defence.",
+"start": 588.537,
+"vs": 588.787,
+"ve": 593.1,
+"end": 592.97
+},
+{
+"shot": "home_end",
+"text": "For the people who lived there, it was home, and they would still have to make a living from it when the armies moved on.",
+"start": 592.97,
+"vs": 593.22,
+"ve": 598.988,
+"end": 601.808
+}
+]
+}
