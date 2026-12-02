@@ -1089,9 +1089,11 @@ def _mini_data(kind, outfit):
     for p_ in data.polygons:
         p_.use_smooth = True
     zs = [v.co.z for v in data.vertices]; data["h"] = max(zs) - min(zs)
-    for o in [f.root] + list(f.root.children_recursive) + [f.h.arm] + list(f.h.arm.children_recursive):
-        if o.name in bpy.data.objects:
-            bpy.data.objects.remove(o)
+    names = {o.name for o in [f.root] + list(f.root.children_recursive) + [f.h.arm] + list(f.h.arm.children_recursive)}
+    for nm in names:
+        ob = bpy.data.objects.get(nm)
+        if ob is not None:
+            bpy.data.objects.remove(ob)
     if f.root in rk.STATE["figs"]:
         rk.STATE["figs"].remove(f.root)
     _MINI[key] = data
