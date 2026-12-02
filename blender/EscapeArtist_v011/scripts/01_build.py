@@ -603,8 +603,8 @@ lamp_g = to_col(box("STREET_LampGlow", (0.45, 0.22, 0.05), (3.35, 13.3, 4.5), em
 lamp_g.visible_shadow = False
 SIGN_COLS = [(0.98, 0.80, 0.02), (0.02, 0.55, 0.95), (0.95, 0.95, 0.92), (0.95, 0.20, 0.50)]
 for k_, colr in enumerate(SIGN_COLS):
-    pole = cyl("PROT_Pole%d" % (k_ + 1), 0.016, 1.9, (0, 0, 0.95), mat("M_SignPole", (0.45, 0.25, 0.10), rough=0.6), verts=16)
-    bd = box("PROT_Sign%d" % (k_ + 1), (0.62, 0.015, 0.44), (0, -0.02, 1.62), mat("M_Sign%d" % k_, colr, rough=0.55), bevel=0.006)
+    pole = cyl("PROT_Pole%d" % (k_ + 1), 0.024, 1.9, (0, 0, 0.95), mat("M_SignPole", (0.08, 0.04, 0.02), rough=0.5), verts=20)
+    bd = box("PROT_Sign%d" % (k_ + 1), (0.62, 0.015, 0.44), (0, -0.028, 1.66), mat("M_Sign%d" % k_, colr, rough=0.55), bevel=0.006)
     bd.parent = pole; to_col(bd, C_YARD); to_col(pole, C_YARD)
     pole.location = (-30 + k_, -30, 0)
 
@@ -664,8 +664,10 @@ GBY = BENCH_Y - 0.10
 BASE = to_col(box("WS_GearBoard", (0.34, 0.20, 0.02), (WX + 0.10, GBY, BENCH_TOP + 0.01), M_WOOD, bevel=0.003), C)
 GZ = BENCH_TOP + 0.02
 G1 = gear("WS_Gear1", 0.060, 24); G1.location = (WX + 0.04, GBY, GZ)
-KNOB = cyl("WS_GearKnob", 0.0065, 0.024, (0, 0, 0), mat("M_Knob", (0.85, 0.05, 0.03), rough=0.3, coat=0.5), verts=20, bevel=0.002)
-to_col(KNOB, C); KNOB.parent = G1; KNOB.location = (0.040, 0.0, 0.004 + 0.012)
+KNOB = cyl("WS_GearKnob", 0.0085, 0.052, (0, 0, 0), mat("M_Knob", (0.55, 0.22, 0.06), rough=0.45, coat=0.3), verts=24, bevel=0.003)
+cap_ = cyl("WS_GearKnobCap", 0.0095, 0.008, (0, 0, 0.028), mat("M_KnobCap", (0.85, 0.05, 0.03), rough=0.3, coat=0.5), verts=24, bevel=0.002)
+KNOB = join([KNOB, cap_], "WS_GearKnob")
+to_col(KNOB, C); KNOB.parent = G1; KNOB.location = (0.040, 0.0, 0.004 + 0.026)       # a wooden crank handle, red cap
 G2 = gear("WS_Gear2", 0.036, 14); G2.location = (WX + 0.04 + 0.060 * 0.93 + 0.036 * 0.93, GBY, GZ)
 G3 = gear("WS_Gear3", 0.024, 10); G3.location = (G2.location.x + 0.036 * 0.93 * 0.75, GBY + 0.036 * 0.93 * 0.66 + 0.024 * 0.6, GZ + 0.0045)
 for gname, x, y in (("WS_Pin1", G1.location.x, G1.location.y), ("WS_Pin2", G2.location.x, G2.location.y), ("WS_Pin3", G3.location.x, G3.location.y)):

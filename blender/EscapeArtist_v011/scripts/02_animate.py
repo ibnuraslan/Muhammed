@@ -352,17 +352,20 @@ SD_REST = KM(Vector((WX + 0.20, BENCH_Y - 0.115, BENCH_TOP + 0.0215 + 0.008)), V
 key_basis(SCREW, 1, SD_REST); set_interp(SCREW, 'CONSTANT')
 SCREW.hide_render = True; SCREW.hide_viewport = True
 GBY_ = BENCH_Y - 0.10
-# his right hand pinches the red crank knob on the big gear and turns it: the hand follows the knob round (575-780)
+# his right hand holds the wooden crank handle on the big gear in a wrap grip (palm toward his left, fingers round the
+# handle, thumb on the near side, wrist straight) and turns it: the hand follows the handle round (575-780)
 KNOB = O["WS_GearKnob"]
-KX = Vector((0.0, 1.0, -0.3)).normalized()
-def knob_grip(f):
-    fs(f); P = KNOB.matrix_world @ Vector((0, 0, 0.005))
-    return KM(P - KX * 0.011, KX, (0, 0, 1))
 for f in (536, 556, 566):
     surface_hand(BRc, "R", f, Vector((WX + 0.235, GBY_ - 0.055, BENCH_TOP + 0.021)), Vector((-0.15, 1.0, 0.0)), pose="relaxed",
                  pole=PBY + Vector((-0.35, 0.10, 0.55)), normal=Vector((0, 0, -1)), skin=0.012)
-for f in list(range(576, 781, 3)) + [780]:
-    key_prop_hand(BRc, "R", f, knob_grip(f), R_PINCH_BOY, pose="pinch", pole=PBY + Vector((-0.35, 0.10, 0.55)), search=(f % 30 == 0), tol_deg=10)
+APPR = Vector((-1.0, 0.0, 0.0))
+def knob_contact(f):
+    fs(f); P = KNOB.matrix_world @ Vector((0, 0, 0.008))
+    return P - APPR * 0.0085
+for f in list(range(576, 781, 4)) + [780]:
+    fs(f); sh = Wh(BOY, "upperarm01.R")
+    key_pole(BRc, "R", f, sh + Vector((0.30, -0.25, -0.30)))
+    grip_object(BOY, "R", f, KNOB, knob_contact(f), APPR, finger_dir=Vector((0.0, 1.0, 0.0)))
 for f in (792, 799):
     surface_hand(BRc, "R", f, Vector((WX + 0.235, GBY_ - 0.055, BENCH_TOP + 0.021)), Vector((-0.15, 1.0, 0.0)), pose="relaxed",
                  pole=PBY + Vector((-0.35, 0.10, 0.55)), normal=Vector((0, 0, -1)), skin=0.012)
@@ -732,8 +735,9 @@ for i, r in enumerate(PROTS):
         fs(f); fwd = yaw_dir(yaw); chest = Wh(r, "spine03")
         shz = (Wh(r, "upperarm01.L").z + Wh(r, "upperarm01.R").z) / 2
         bob = 0.05 * max(0.0, math.sin(2 * math.pi * (f - 2556) / per + ph))
-        P = chest + fwd * 0.30
-        base = shz - 0.12 - 1.00 + bob                  # upper hand 12 cm below the shoulders, lower hand 26 cm under it
+        rgt = -Vector((-fwd.y, fwd.x, 0))                # the person's right
+        P = chest + fwd * 0.24 + rgt * 0.17             # the pole at their right side: it never crosses the face
+        base = shz - 0.15 - 1.00 + bob                  # upper hand 15 cm below the shoulders, lower hand 26 cm under it
         pole.location = (P.x, P.y, base); pole.rotation_euler = (0, 0, math.radians(yaw - 180.0))
         pole.keyframe_insert("location", frame=f); pole.keyframe_insert("rotation_euler", frame=f)
         fs(f)
@@ -743,8 +747,19 @@ for i, r in enumerate(PROTS):
             C = Vector((P.x, P.y, base + zh))
             appr = (C - Vector((sh.x, sh.y, C.z))); appr.normalize()
             key_pole(ctrl, s_, f, sh + Vector((0, 0, -0.35)) + lat * 0.30 - fwd * 0.15)
-            grip_object(r, s_, f, pole, C - appr * 0.016, appr)
+            grip_object(r, s_, f, pole, C - appr * 0.024, appr)
     set_interp(pole, 'LINEAR')
+    # the pole rides the right hand (Child Of wrist.R); the left hand re-grips the hand-driven pole at every key
+    KEYS_P = list(range(2556, 2726, 8)) + [2725]
+    fs(2556); relP = W(r, "wrist.R").inverted() @ pole.matrix_world
+    pole.animation_data_clear()
+    cP = pole.constraints.new('CHILD_OF'); cP.target = r; cP.subtarget = "wrist.R"; cP.inverse_matrix = Matrix.Identity(4)
+    pole.matrix_basis = relP
+    for f in KEYS_P:
+        fs(f); Mp = pole.matrix_world; ax = (Mp.to_3x3() @ Vector((0, 0, 1))).normalized()
+        C = Mp @ Vector((0, 0, 0.74))
+        sh = Wh(r, "upperarm01.L"); appr = (C - sh); appr = (appr - ax * appr.dot(ax)).normalized()
+        grip_object(r, "L", f, pole, C - appr * 0.024, appr)
     for f, yw, pt in ((2556, 4 * (i % 2) - 2, -2), (2600, -10 + 6 * i, 0), (2640, 8 - 5 * i, -3), (2680, -6 + 4 * i, -1), (2725, 0, -2)):
         key_head(ctrl, f, yw, pt)
     for f in range(2556, 2726, 20):
@@ -775,9 +790,25 @@ log("AUDIT filing 268-392: file face to teeth edge max %.1f mm, handle to grip m
 mb = 0.0; mk = 0.0
 for f in range(576, 781, 4):
     fs(f); mb = max(mb, wbend(BOY, "R"))
-    pinch = (Wt(BOY, "finger1-3.R") + Wt(BOY, "finger2-3.R")) / 2
-    mk = max(mk, (pinch - (KNOB.matrix_world @ Vector((0, 0, 0.005)))).length)
-log("AUDIT knob 576-780: pinch point to knob max %.1f mm, wrist bend max %.0f deg" % (mk * 1000, mb))
+    hp = Wh(BOY, "wrist.R").lerp(Wh(BOY, "finger3-1.R"), 0.55); ka = KNOB.matrix_world @ Vector((0, 0, 0.008))
+    mk = max(mk, (Vector((hp.x, hp.y, 0)) - Vector((ka.x, ka.y, 0))).length)
+log("AUDIT knob 576-780: palm centre to handle axis max %.1f mm, wrist bend max %.0f deg" % (mk * 1000, mb))
+def palm_pt(rig, s_):
+    return Wh(rig, "wrist." + s_).lerp(Wh(rig, "finger3-1." + s_), 0.55)
+def dist_axis(Mp, p, L=1.9):
+    a0 = Mp @ Vector((0, 0, 0)); a1 = Mp @ Vector((0, 0, L)); d = (a1 - a0); t = max(0.0, min(1.0, (p - a0).dot(d) / d.length_squared))
+    return (p - (a0 + d * t)).length
+worst = {}
+for f in range(2560, 2722, 2):
+    fs(f)
+    for i, r in enumerate(PROTS):
+        pole = O["PROT_Pole%d" % (i + 1)]; Mp = pole.matrix_world; bd = O["PROT_Sign%d" % (i + 1)]
+        for s_ in "RL":
+            d = dist_axis(Mp, palm_pt(r, s_)); worst[(r.name, s_)] = max(worst.get((r.name, s_), 0.0), d)
+        db = dist_axis(Mp, bd.matrix_world @ Vector((0, 0, -0.22)))
+        worst[(r.name, "board")] = max(worst.get((r.name, "board"), 0.0), db)
+log("AUDIT poles 2560-2720 (palm centre / sign-board bottom to the pole axis, max mm): " +
+    ", ".join("%s %s %.0f" % (k[0], k[1], v * 1000) for k, v in sorted(worst.items())))
 
 for r in [PRIS, GUARD, BOY] + PROTS:
     n = quat_continuity(r); log("quat flips fixed", r.name, n)
