@@ -270,18 +270,25 @@ def s14(out):
 
 @shot("P1-15")
 def s15(out):
-    """Inside the screen porch: two adults stand over the letter on a table (push from the screen)."""
-    carr, trep = alt_world(grove=False)
+    """Inside the screen porch: two adults stand over the letter on a table (push in through the screen)."""
+    wm = T.tex("white_stucco", 0.6, (0.9, 0.86, 0.76))
+    T.ground("porch_floor", (0, 0), (5, 5), T.tex("concrete_floor_02", 1.0))
+    T.box("house_wall", (0, 2.0, 1.4), (5, 0.2, 2.8), wm)
+    T.door("pdoor", (1.1, 1.9, 0), (0, -1, 0), w=0.9)
+    T.window("pwin", (-1.0, 1.9, 1.5), (0, -1, 0), w=1.2, h=1.0, lit=False, blinds=True)
+    fr = rk.mat("porch_frame", (0.68, 0.66, 0.6), 0.5)
+    for x in (-2.4, 2.4):
+        T.box("ppost", (x, -1.6, 1.3), (0.09, 0.09, 2.6), fr)
+    T.box("prail", (0, -1.6, 0.9), (4.8, 0.06, 0.06), fr)
+    T.box("pscreen", (0, -1.6, 1.3), (4.8, 0.01, 2.6), rk.mat("screen", (0.05, 0.05, 0.05), 0.8, alpha=0.18))
+    tb = T.try_ph("round_wooden_table_01", (0, 0.35, 0), height=0.76)
+    T.paper("letter_p", (0.02, 0.32, 0.765), (0.216, 0.279), T.img_mat("letter.png", 0.75, "letter2"), rz=0.3)
+    a = tk.Fig("peggy", "woman", "w_casual").place((-0.6, 0.95, 0), 40).stand(lean=18, weight="L", look=(18, 0))
+    b = tk.Fig("pye", "man", "shirt_blue").place((0.65, 0.9, 0), -45).stand(lean=14, weight="R", look=(18, 0))
+    b.reach("R", (0.3, 0.55, 0.8), elbow=(0.5, 0.5, -1))
     T.sun_key(elev=30, azim=-70, energy=2.0)
-    px, py, pz = carr["porch"]
-    W = carr["world"]
-    tbl = T.box("porch_table", (px, py + 0.4, 0.16 + 0.37), (1.1, 0.7, 0.74), T.tex("wood_floor", 1.0, (0.5, 0.4, 0.3)))
-    T.plane_uv("letter_p", (px, py + 0.35, 0.16 + 0.745), (0.216, 0.279), T.img_mat("letter.png", 0.75, "letter2"), rot=(0, 0, 0.3))
-    a = tk.Fig("peggy", "woman", "w_casual").place((px - 0.5, py + 1.1, 0.16), 200).stand(lean=16, weight="L", look=(40, 0))
-    b = tk.Fig("pye", "man", "work").place((px + 0.6, py + 1.05, 0.16), 160).stand(lean=10, weight="R", look=(35, 0))
-    b.reach("R", (px + 0.3, py + 0.75, 0.16 + 0.76), elbow=(0.5, 0.5, -1))
-    rk.camera((px - 0.6, py - 3.4, 1.65), (px, py + 0.6, 1.0), lens=38)
-    return finish(out, center=(px, py, 0), extent=6, fig_target=(px, py + 1.0, 1.1), luma=17)
+    rk.camera((0.6, -3.0, 1.55), (0.0, 0.5, 0.95), lens=36)
+    return finish(out, center=(0, 0.5, 0), extent=5, fig_target=(0, 0.9, 1.1), luma=17)
 
 
 @shot("P1-16")
