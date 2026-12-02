@@ -267,9 +267,41 @@ POSES = {
              ("upperarm_l_024", Y, 30), ("upperarm_r_049", Y, -30), ("upperarm_l_024", X, -40), ("upperarm_r_049", X, -55),
              ("lowerarm_l_025", X, -20), ("lowerarm_r_050", X, -20)],
 }
+# v2 acting poses (arms always in front of / beside the body, never crossed, never behind the back)
+POSES.update({
+    "gesture": ARMS_DOWN + [("upperarm_r_049", X, -30), ("lowerarm_r_050", X, -70), ("lowerarm_r_050", Z, 20), ("neck_06", X, 4)],
+    "listen": ARMS_DOWN + [("upperarm_l_024", X, -14), ("lowerarm_l_025", X, -40), ("neck_06", X, 8), ("head_07", Y, 6)],
+    "hold_out": ARMS_DOWN + [("upperarm_l_024", X, -42), ("upperarm_r_049", X, -42), ("lowerarm_l_025", X, -40),
+                             ("lowerarm_r_050", X, -40), ("spine_02_04", X, 6), ("neck_06", X, 12)],
+    "spray": ARMS_DOWN + [("upperarm_r_049", X, -82), ("upperarm_r_049", Z, 10), ("lowerarm_r_050", X, -8),
+                          ("upperarm_l_024", X, -10), ("spine_02_04", X, 4)],
+    "recoil": ARMS_DOWN + [("spine_01_03", X, -10), ("spine_02_04", Z, 20), ("upperarm_l_024", X, -70), ("upperarm_r_049", X, -60),
+                           ("lowerarm_l_025", X, -75), ("lowerarm_r_050", X, -70), ("upperarm_l_024", Z, -12), ("upperarm_r_049", Z, 12),
+                           ("neck_06", X, 16)],
+    "plead": ARMS_DOWN + [("spine_01_03", X, 10), ("spine_02_04", X, 6), ("upperarm_l_024", X, -48), ("upperarm_r_049", X, -48),
+                          ("lowerarm_l_025", X, -30), ("lowerarm_r_050", X, -30), ("upperarm_l_024", Z, 8), ("upperarm_r_049", Z, -8),
+                          ("neck_06", X, -8), ("upperleg_l_074", X, -14), ("lowerleg_l_075", X, 12)],
+    "point": ARMS_DOWN + [("upperarm_r_049", X, -78), ("lowerarm_r_050", X, -4)],
+    "hand_up": ARMS_DOWN + [("upperarm_r_049", X, -40), ("lowerarm_r_050", X, -95), ("neck_06", X, 6)],
+    "reach": ARMS_DOWN + [("spine_01_03", X, 16), ("spine_02_04", X, 10), ("upperarm_r_049", X, -60), ("lowerarm_r_050", X, -14),
+                          ("upperarm_l_024", X, -20), ("neck_06", X, 10), ("upperleg_l_074", X, -12), ("lowerleg_l_075", X, 14)],
+    "look_down": ARMS_DOWN + [("neck_06", X, 24), ("head_07", X, 10), ("spine_02_04", X, 6)],
+    "carry_case": ARMS_DOWN + [("upperarm_r_049", Y, 6), ("lowerarm_r_050", X, 4)],
+    "sit_talk": [("upperleg_l_074", X, -88), ("upperleg_r_081", X, -88), ("lowerleg_l_075", X, 88), ("lowerleg_r_082", X, 88),
+                 ("upperarm_l_024", Y, 40), ("upperarm_r_049", Y, -40), ("upperarm_l_024", X, -22), ("upperarm_r_049", X, -40),
+                 ("lowerarm_l_025", X, -70), ("lowerarm_r_050", X, -80), ("lowerarm_r_050", Z, 20), ("spine_01_03", X, 6)],
+    "sit_rest": [("upperleg_l_074", X, -88), ("upperleg_r_081", X, -88), ("lowerleg_l_075", X, 88), ("lowerleg_r_082", X, 88),
+                 ("upperarm_l_024", Y, 40), ("upperarm_r_049", Y, -40), ("upperarm_l_024", X, -6), ("upperarm_r_049", X, -6),
+                 ("lowerarm_l_025", X, -38), ("lowerarm_r_050", X, -38), ("lowerarm_l_025", Z, -14), ("lowerarm_r_050", Z, 14),
+                 ("spine_01_03", X, 2)],
+    "sit_relax": [("upperleg_l_074", X, -80), ("upperleg_r_081", X, -80), ("lowerleg_l_075", X, 70), ("lowerleg_r_082", X, 70),
+                  ("upperarm_l_024", Y, 42), ("upperarm_r_049", Y, -42), ("upperarm_l_024", X, -6), ("upperarm_r_049", X, -6),
+                  ("lowerarm_l_025", X, -50), ("lowerarm_r_050", X, -50), ("spine_01_03", X, -12)],
+})
 KINDS = {  # height scale, clothes, skirt
-    "man": dict(s=1.0, skirt=False), "woman": dict(s=0.93, skirt=True), "child": dict(s=0.6, skirt=False, headk=1.18),
-    "girl": dict(s=0.62, skirt=True, headk=1.18), "old_man": dict(s=0.97, skirt=False), "old_woman": dict(s=0.9, skirt=True),
+    "man": dict(s=1.0, skirt=False), "woman": dict(s=0.93, skirt=False, hair=True), "child": dict(s=0.6, skirt=False, headk=1.18),
+    "girl": dict(s=0.62, skirt=False, headk=1.18, hair=True), "old_man": dict(s=0.97, skirt=False),
+    "old_woman": dict(s=0.9, skirt=False, hair=True),
 }
 
 
@@ -323,6 +355,11 @@ def person(name, loc=(0, 0, 0), heading=0.0, pose="stand", kind="man", extra=(),
     hd.rotation_euler = up.to_track_quat('Z', 'Y').to_euler()
     mw_ = hd.matrix_world.copy(); hd.parent = arm; hd.parent_type = 'BONE'; hd.parent_bone = "head_07"
     bpy.context.view_layer.update(); hd.matrix_world = mw_; parts.append(hd)
+    if K.get("hair"):      # a simple clay hair shell over the back/top of the blank head (still no face)
+        hr = sphere(name + "_hair", base + (top - base) * 0.62 - fwd_ * 0.028 * K["s"] * hk, hs * 1.08, P["coat"], (1.04, 1.04, 1.12), seg=40)
+        hr.rotation_euler = up.to_track_quat('Z', 'Y').to_euler()
+        mw_ = hr.matrix_world.copy(); hr.parent = arm; hr.parent_type = 'BONE'; hr.parent_bone = "head_07"
+        bpy.context.view_layer.update(); hr.matrix_world = mw_; parts.append(hr)
     if K["skirt"] and pose not in ("sit", "sit_table", "sit_child", "drive", "car_drive", "car_sit"):
         hz = (arm.matrix_world @ arm.pose.bones["hip_02"].head).z
         sk = cone(name + "_skirt", (0, 0, hz - 0.3 * K["s"]), 0.27 * K["s"], 0.17 * K["s"], 0.62 * K["s"], P["coat"], verts=32)

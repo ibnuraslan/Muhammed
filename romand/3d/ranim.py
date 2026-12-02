@@ -182,7 +182,7 @@ def hold_pose(fig, f0, f1):
 
 
 # ------------------------------------------------------------------------------------------------- clip check
-FLOORISH = ("floor", "slab", "road", "verge", "lawn", "ground", "court", "plaza", "pavement", "street", "drive", "mat", "rug")
+FLOORISH = ("floor", "slab", "road", "verge", "lawn", "ground", "court", "plaza", "pavement", "pave", "street", "drive", "mat", "rug")
 SEATISH = ("seat", "chair", "rearseat", "sofa", "back_", "bench", "dock")
 
 
