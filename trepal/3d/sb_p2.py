@@ -388,9 +388,9 @@ def s28(out):
     x, y, z = K["counter"]
     T.cola_bottle("bottle", (x + 0.3, y - 0.05, z), fill=0.9)
     T.glass_tumbler("tumbler", (x + 0.45, y - 0.12, z))
-    p = tk.Fig("fam", "woman", "w_casual").place((x + 0.95, y - 0.75, 0), 160).stand(lean=10, weight="R", look=(25, 20))
-    p.reach("R", (x + 0.35, y - 0.08, z + 0.1), elbow=(0.5, 0.5, -1))
-    rk.camera((x - 1.3, y - 2.1, 1.35), (x + 0.4, y - 0.1, 1.0), lens=40, fstop=4.0)
+    p = tk.Fig("fam", "woman", "w_casual").place((x + 0.55, y - 0.55, 0), 170).stand(lean=12, weight="R", look=(30, 10))
+    p.reach("R", (x + 0.32, y - 0.07, z + 0.12), elbow=(0.6, 0.3, -1))
+    rk.camera((x - 1.2, y - 1.9, 1.4), (x + 0.4, y - 0.2, 1.05), lens=36, fstop=4.0)
     return finish(out, center=(x, y, 0), extent=5, fig_target=(x + 0.9, y - 0.7, 1.1), luma=17)
 
 
