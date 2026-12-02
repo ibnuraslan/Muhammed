@@ -1007,9 +1007,13 @@ def body_zones(fig, zones=(), m_hot=None):
               "legs": [f"{a}.{s}" for a in ("upperleg01", "upperleg02", "lowerleg01", "lowerleg02") for s in "LR"]}
     import numpy as np
     w = np.zeros(len(b.data.vertices))
+    gi = {vg.name: vg.index for vg in b.vertex_groups}
     for z in zones:
-        idx = [h.rig.bones.index(n) for n in groups[z] if n in h.rig.bones]
-        w = np.maximum(w, h.W[:len(w), idx].sum(1))
+        want = {gi[n] for n in groups[z] if n in gi}
+        for v in b.data.vertices:            # skin weights straight from this mesh's own vertex groups
+            t = sum(g.weight for g in v.groups if g.group in want)
+            if t > w[v.index]:
+                w[v.index] = t
     neck_z = h.bone_head("neck01").z - 0.09 if "neck01" in h.arm.pose.bones else 1.36
     zs = np.array([(b.matrix_world @ v.co).z for v in b.data.vertices])
     w[zs > neck_z] = 0.0          # never glow at the neck: under the egg head it reads like a mouth
