@@ -340,7 +340,7 @@ def hoop(loc, rz=0.0):
 
 
 def basketball(loc):
-    b = sphere("basketball", loc, 0.12, mat("ball", (0.55, 0.2, 0.05), 0.6), seg=24)
+    b = sphere("basketball", loc, 0.12, mat("ball", (0.48, 0.28, 0.1), 0.6), seg=24)
     return b
 
 
