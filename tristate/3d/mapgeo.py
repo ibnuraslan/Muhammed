@@ -98,9 +98,9 @@ def _elev_sampler(lon0, lon1, lat0, lat1, z=7):
     import numpy as np
     from PIL import Image
     def gx(lon):
-        return (lon + 180) / 360 * 2 ** z * 256
+        return (np.asarray(lon, float) + 180) / 360 * 2 ** z * 256
     def gy(lat):
-        r = math.radians(lat); return (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * 2 ** z * 256
+        r = np.radians(np.asarray(lat, float)); return (1 - np.log(np.tan(r) + 1 / np.cos(r)) / np.pi) / 2 * 2 ** z * 256
     x0, x1 = int(gx(lon0) // 256), int(gx(lon1) // 256); y0, y1 = int(gy(lat1) // 256), int(gy(lat0) // 256)
     mos = np.zeros(((y1 - y0 + 1) * 256, (x1 - x0 + 1) * 256), np.float32)
     for tx in range(x0, x1 + 1):
