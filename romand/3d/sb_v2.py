@@ -94,6 +94,23 @@ TURN_D = [("neck_06", Z_, -24), ("spine_02_04", Z_, -8)]          # driver turns
 TURN_P = [("neck_06", Z_, 20), ("spine_02_04", Z_, 6)]            # passenger turns toward him
 
 
+def ease_apart(f_move, f_other, steps, max_iter=40):
+    """Back the moving figure's reach/lean off in small steps (the inverse of the given (bone, axis, deg) list) until
+    it no longer intersects the other figure: contact is suggested, never passed through."""
+    import ranim
+    pa = ranim.fig_parts(f_move["pivot"])
+    pb = f_other if isinstance(f_other, list) else ranim.fig_parts(f_other["pivot"])
+    for it in range(max_iter):
+        bpy.context.view_layer.update()
+        n = ranim.overlaps(pa, pb)
+        if n == 0:
+            print("EASE apart ok after", it); return True
+        R = f_move["pivot"].matrix_world.to_3x3().normalized()
+        for (b, ax, d) in steps:
+            rk._rot(f_move["arm"], b, R @ ax, -d)
+    print("EASE apart unresolved"); return False
+
+
 def s03():   # and tells the woman with him
     in_car(door_r=0.0)
     car_people(V_car(), dextra=TURN_D, pextra=TURN_P)
@@ -132,9 +149,10 @@ def s07():   # Now he says he wants to give her a necklace.
     f = car_people(V_car(), dpose="car_drive", keep_drive=True,
                    dextra=TURN_D + [("upperarm_r_049", Z_, -28), ("upperarm_r_049", X_, 18), ("lowerarm_r_050", X_, 30), ("hand_r_051", Y_, 40)],
                    pextra=TURN_P + [("neck_06", X_, 10)])
+    ease_apart(f["romand"], f["chantal"], [("upperarm_r_049", Z_, -2.0), ("lowerarm_r_050", X_, -2.0)])
     V.lights(W((0, 0, 1.0)), 6, fill=0.6, fig_target=W((0, 0, 1.15)), key=1.4, rim=1.3, key_from=(0.4, 2.6, 1.0), rim_from=(1.4, -1.6, 1.4))
-    car_key(side=1)
-    rk.camera(W((0.35, 2.5, 1.3)), W((-0.05, -0.1, 1.0)), lens=28)
+    rk.area("hood_fill", W((2.6, 0.4, 1.6)), W((0, 0.2, 1.0)), 1.2, 140, (1.0, 0.8, 0.55))
+    rk.camera(W((3.1, 1.35, 1.5)), W((0.0, 0.05, 1.0)), lens=32)
 
 
 def lap_cord(f):
@@ -176,6 +194,12 @@ def s10():   # The woman turns, and the encounter becomes an attack.
                                     ("neck_06", Z_, -25)],
                    pextra=[("spine_02_04", Z_, -22), ("neck_06", Z_, -40), ("upperarm_l_024", X_, -55), ("upperarm_l_024", Z_, 30),
                            ("lowerarm_l_025", X_, -20), ("upperarm_r_049", X_, -20)])
+    ease_apart(f["romand"], f["chantal"], [("spine_02_04", Z_, -2.0), ("spine_01_03", Y_, -1.0), ("upperarm_l_024", Z_, -1.5),
+                                          ("upperarm_r_049", Z_, -1.5)])
+    ease_apart(f["chantal"], f["romand"], [("upperarm_l_024", Z_, 3.0), ("upperarm_l_024", X_, -2.0)])
+    import ranim
+    ranim.seat_fit(f["romand"]); ranim.seat_fit(f["chantal"])          # resolve against the cabin (wheel, dash, doors)
+    ease_apart(f["romand"], f["chantal"], [("spine_02_04", Z_, -2.0), ("upperarm_l_024", Z_, -1.5), ("upperarm_r_049", Z_, -1.5)])
     a, b = hands(f["romand"])
     cord_between("cord", a, b, sag=0.008)
     V.lights(W((0, 0, 1.0)), 6, fill=0.6, fig_target=W((0, 0, 1.15)), key=1.5, rim=1.5, key_from=(2.4, -0.6, 1.4), rim_from=(-1.6, 1.2, 1.6))
