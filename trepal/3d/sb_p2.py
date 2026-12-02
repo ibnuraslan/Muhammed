@@ -133,11 +133,8 @@ def s09(out):
     step = W((dx, dy + 0.15, 0))
     a = tk.Fig("duane", "teen", "teen")
     tk.seat(a, (step.x, step.y, 0.2), -90, feet_fwd=0.5, lean=30, hands=("thigh", "thigh"), look=(step.x, step.y - 2.0, 0.0))
-    b = tk.Fig("travis", "teen", "polo_green").place(tuple(W((dx + 1.1, dy - 0.7, 0))), 200).stand(lean=38, weight="L", look=(5, 0))
-    bpy.context.view_layer.update()
-    for sd in ("L", "R"):
-        knee = b.h.bone_tail(f"upperleg02.{sd}")
-        b.reach(sd, knee + Vector((0, 0, 0.06)), elbow=(0.6, 0.2, -0.6))
+    b = tk.Fig("travis", "teen", "polo_green").place(tuple(W((dx + 1.6, dy - 0.55, 0))), 150).stand(lean=14, weight="R", look=(30, 0))
+    b.reach("L", tuple(W((dx + 1.9, dy - 0.03, 1.35))), elbow=(0.6, -0.2, -0.6))
     rk.camera(tuple(W((dx - 2.4, dy - 5.2, 1.4))), tuple(W((dx + 0.5, dy - 0.3, 0.75))), lens=36)
     return finish(out, center=tuple(W((dx, dy, 0))), extent=7, fig_target=tuple(W((dx + 0.5, dy - 0.4, 0.8))), luma=20)
 
