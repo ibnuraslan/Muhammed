@@ -1,6 +1,6 @@
 # EscapeArtist_v011: the from-scratch rebuild (batch 1, film 34)
 
-**Status: client fix round 3 done (relayed by the director), plus the director's thumb fix on the bar grips, ready for the director's watch.** Round 3 fixed the boy's hand on the gear crank, the protest signs (attached to poles in the protesters' hands), every hand grip and the thumbs on the bars, all checked in full-resolution 1080×1920 crops (see "Fix round 3" and `review/hands_*.jpg`). `review/preview.mp4` is the preview of exactly this build, every 5th frame with the VO, watched start to finish.
+**Status: client fix round 3 done (relayed by the director), plus the director's thumb fix on the bar grips (thumbs behind the bars), ready for the director's watch.** Round 3 fixed the boy's hand on the gear crank, the protest signs (attached to poles in the protesters' hands), every hand grip and the thumbs on the bars, all checked in full-resolution 1080×1920 crops (see "Fix round 3" and `review/hands_*.jpg`). `review/preview.mp4` is the preview of exactly this build, every 5th frame with the VO, watched start to finish.
 
 One prisoner, one guard, the prisoner as a boy, four protesters, one continuous camera, built to the client's VO (the v010 recording, frames **1–2815** at 60 fps, 46.9 s). The render sheet is `SETTINGS.md`. Attribution, with ready-to-paste CC-BY lines, is in `CREDITS.md`. The beat frames are in `beats.json`. The scripts are in `scripts/`:
 - `00_textures`: the orange tee
@@ -75,11 +75,12 @@ One prisoner, one guard, the prisoner as a boy, four protesters, one continuous 
 4. **All hands, checked in full-resolution crops**
    - **Fixed:** the prisoner's bar grips (window, ending) now use the same calibrated wrap grip, and the fists close round the bars.
    - **Passed:** the guard, the file grip, the desk hand, the key pinch, the door push, the running fists, the saw grip and the tube grip (`review/hands_bars_and_protest.jpg`).
-5. **Thumbs on the bars (director's check after round 3)**
-   - **Before:** on the prisoner's bar grips (f1530, f1600, f2760, f2800), the thumb stuck straight out sideways like a horn.
-   - **Now:** a real power grip. The thumb wraps round the bar the opposite way to the fingers and crosses over the index, with its pad resting on the middle finger. It is solved per grip key in `02_animate.py` (`bar_thumb`) and kept outside the bar and the fingers. The thumb's MCP and IP joints may flex to 80° (anatomical).
-   - **Audit:** thumb pad within 11 mm of its rest point on the middle finger (mean 7 mm) on all 11 grip keys.
-   - **Crops:** the full-res crops of all six visible bar grips are in `review/hands_bar_thumbs_fullres.jpg`, plus the full frames `bars_f1530_fullres.jpg` and `bars_f2760_fullres.jpg`.
+5. **Thumbs on the bars (director's checks after round 3)**
+   - **Before:** on the prisoner's bar grips (f1530, f1600, f2760, f2800), the thumb stuck straight out sideways like a horn. A first fix still left it sticking up diagonally beside the index.
+   - **Now (the director's option B):** the thumb wraps behind the bar, on the palm side away from the knuckles the camera sees. From the front only the four curled fingers show. It is solved per grip key in `02_animate.py` (`bar_thumb`) and kept outside the bar and the fingers. The thumb's MCP and IP joints may flex to 80° (anatomical).
+   - **Why not option A** (the thumb flat across the front of the fingers): the thumb could not reach the outer face of the curled fingers on this rig; it fell 24–28 mm short.
+   - **Audit:** on all 11 grip keys, the thumb's two outer bones stay inside the curled-finger outline in the front view, at most 0.2 mm past it.
+   - **Crops:** all six visible bar grips at full resolution in `review/hands_bar_thumbs_fullres.jpg`, plus the full frames `bars_f1530_fullres.jpg` and `bars_f2760_fullres.jpg`.
 
 ## Known limits after this round
 - **No face:** the flights out of and back into the solitary window (about 43.0–43.9 s and 45.1–45.6 s) are short moves with no face. The corridor exit ends on his back, running into the bright doorway (about 35.5–36.3 s).
@@ -95,7 +96,7 @@ Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (62 MB), opened
   - 1080 × 1920 at 100 %, 60 fps (fps_base 1.0), frames 1–2815;
   - PNG to `//render/EscapeArtist_v011_####.png`.
 - **Look**: AgX Punchy. Cycles 14 adaptive samples (threshold 0.08), OIDN, short light paths, persistent data on.
-- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 3 and the bar-grip thumb fix (the crank handle, the sign poles, the hand grips and the thumbs). All are within the 120 s budget; none is black, empty or pink:
+- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 3 and the bar-grip thumb fix, option B (the crank handle, the sign poles, the hand grips and the thumbs). All are within the 120 s budget; none is black, empty or pink:
 
 | Frame | Render time | Content |
 |---|---|---|
@@ -104,4 +105,4 @@ Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (62 MB), opened
 | 2670 | 54 s | the street protest, four people with signs |
 | 2780 | 78 s | the ending: the aged man at the barred window, both hands on the bars |
 
-- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, with the VO), rendered in full from this build after the bar-grip thumb fix and watched start to finish.
+- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, with the VO), rendered in full from this build after the bar-grip thumb fix (option B) and watched start to finish.
