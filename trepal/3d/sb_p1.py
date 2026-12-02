@@ -20,7 +20,7 @@ def shot(sid):
 def finish(path, center=(0, 0, 0), extent=8.0, fig_target=None, luma=14.0, key_from=(-3, -5, 4.5), rim_from=(1.5, 1.5, 2.2), night=False, **kw):
     if night:
         kw.setdefault("fill", 45.0); kw.setdefault("moon", 80.0)
-        luma = min(luma, 11.0)
+        luma = min(luma, 11.0) if luma < 16 else luma
     rk.look(center=center, extent=extent, fig_target=fig_target, key_from=key_from, rim_from=rim_from, **kw)
     rk.grade(sat=0.8 if night else 1.1, bloom=0.03 if luma >= 18 else 0.25)
     return render_balanced(path, luma)
@@ -113,22 +113,20 @@ def clear_near(xy, r):
 # ================================================================================================ the hook
 @shot("P1-01")
 def s01(out):
-    """Night, the resort hotel: lit porte-cochere; Goreck walks in under the canopy with a weekend bag."""
-    rk.world_color((0, 0, 0))
+    """Night: the lit two-storey resort wing with its porte-cochere and royal palms; Goreck walks in with a weekend bag."""
+    rk.world_color((0.004, 0.003, 0.002))
     H = T.hotel_ext(night=True)
-    g = tk.Fig("goreck", "woman", "w_blouse").place((-1.6, -11.2, 0), 160).walk(0.3)
+    g = tk.Fig("goreck", "woman", "w_blouse_cream").place((-2.0, -17.4, 0), 170).walk(0.3)
+    bpy.context.view_layer.update()
     try:
         bag, _ = tk.ph("vintage_suitcase", (0, 0, 0), height=0.42)
-        hand = g.h.bone_tail("wrist.R") if False else None
+        w = g.h.bone_tail("wrist.R")
+        bag.location = (w.x - 0.04, w.y, w.z - 0.43); bag.rotation_euler.z = math.radians(80)
     except Exception as e:
-        bag = None
-    if bag is not None:
-        bpy.context.view_layer.update()
-        w = g.h.arm.matrix_world @ g.h.arm.pose.bones["wrist.R"].tail
-        bag.location = (w.x, w.y, w.z - 0.42); bag.rotation_euler.z = math.radians(85)
-    T.sun_key(elev=12, azim=-140, energy=0.6, color=(1.0, 0.55, 0.2))
-    rk.camera((-6.2, -18.5, 2.4), (-0.4, -6.5, 2.0), lens=30)
-    return finish(out, center=(0, -4, 0), extent=26, fig_target=(-1.6, -11.2, 1), luma=14, night=True)
+        print("bag skip", e)
+    rk.spot("gk_follow", (-5.0, -21.5, 4.0), (-2.0, -17.4, 1.0), 1400, (1.0, 0.85, 0.65), 16, 0.5, 0.1)
+    rk.camera((-7.0, -27.0, 3.4), (0.0, -4.0, 3.9), lens=24)
+    return finish(out, center=(0, -4, 0), extent=26, fig_target=(-2.0, -17.4, 1), luma=17, night=True)
 
 
 @shot("P1-02")
@@ -259,17 +257,18 @@ def s08(out):
 
 @shot("P1-09")
 def s09(out):
-    """Long lens across the room: Goreck seated with a glass, turned toward Trepal; guests between, out of focus."""
+    """Over the shoulder of a seated guest (soft, readable): Goreck at the next table, turned toward Trepal."""
     B = T.banquet()
-    banquet_people(B, n_seated=9, seed=13, skip_tables=((4.6, -1.6),))
+    banquet_people(B, n_seated=7, seed=13, skip_tables=((4.3, -1.5), (1.5, -2.4)))
     gk = tk.Fig("goreck", "woman", "w_blouse")
     tk.chair((3.4, -1.95), 115)
-    rk.spot("gk_key", (1.5, -0.5, 2.6), (3.4, -1.95, 1.0), 300, (1.0, 0.85, 0.65), 20, 0.5, 0.1)
     tk.seat(gk, (3.4, -1.95, 0.45), 115, hands=("thigh", "thigh"), lean=6, look=(-6.5, 4.5, 1.6))
-    T.glass_tumbler("gk_glass", (3.97, -1.84, 0.765))
-    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.75, 0), 20).stand(weight="L", look=(15, 0))
-    rk.camera((-2.6, 2.6, 1.55), (3.5, -1.85, 1.05), lens=75, fstop=2.8, focus=7.55)
-    return finish(out, center=(0, 1, 0), extent=12, fig_target=(3.4, -1.9, 1.0), luma=15, key_from=(-4, 3, 3))
+    fg = tk.Fig("fg_guest", "man", "suit_grey")
+    tk.chair((1.0, -3.2), 20)
+    tk.seat(fg, (1.0, -3.2, 0.45), 20, hands=("thigh", "thigh"), lean=4, look=(3.4, -1.95, 1.1))
+    rk.spot("gk_key", (1.5, -0.5, 2.6), (3.4, -1.95, 1.0), 300, (1.0, 0.85, 0.65), 20, 0.5, 0.1)
+    rk.camera((0.15, -4.35, 1.42), (3.3, -1.95, 1.0), lens=50, fstop=3.2, focus=3.75)
+    return finish(out, center=(2, -2, 0), extent=7, fig_target=(3.4, -1.9, 1.0), luma=16, key_from=(-3, -2, 3))
 
 
 @shot("P1-10")
@@ -298,13 +297,16 @@ def s11(out):
 # ================================================================================================ the Carrs, Alturas
 @shot("P1-13")
 def s13(out):
-    """Morning: a family member walks down the drive to the mailbox (track)."""
+    """Bright morning: a family member at the roadside mailbox lifts out a single white envelope (medium shot)."""
     carr, trep = alt_world()
-    T.sun_key(elev=24, azim=-60, energy=2.4)
-    f = tk.Fig("carr_m", "man", "shirt_blue").place((-13.62, -11.55, 0), 0).stand(lean=8, weight="L", look=(14, 0))
-    f.reach("R", (-13.55, -12.05, 1.2), elbow=(0.5, 0.4, -1))
-    rk.camera((-8.2, -14.6, 1.9), (-13.0, -10.0, 1.2), lens=32)
-    return finish(out, center=(-10, -6, 0), extent=16, fig_target=(-13.2, -10.6, 1), luma=17)
+    T.sun_key(elev=24, azim=-35, energy=4.5, color=(1.0, 0.72, 0.38))
+    rk.world_color((0.05, 0.045, 0.035), 1.0)
+    f = tk.Fig("carr_m", "man", "shirt_blue").place((-13.55, -11.55, 0), 0).stand(lean=4, weight="L", look=(12, -5))
+    hand = Vector((-13.3, -11.95, 1.32))
+    f.reach("R", hand, elbow=(0.5, 0.3, -1))
+    env = T.box("envelope", tuple(hand + Vector((0.05, -0.06, 0.04))), (0.23, 0.005, 0.11), rk.mat("env_white", (0.86, 0.85, 0.8), 0.6), rot=(0, math.radians(-20), math.radians(15)))
+    rk.camera((-10.6, -15.4, 1.7), (-13.4, -11.6, 1.15), lens=40, fstop=4.0, focus=4.8)
+    return finish(out, center=(-13, -11, 0), extent=8, fig_target=(-13.5, -11.6, 1.2), luma=22)
 
 
 @shot("P1-14")
@@ -387,21 +389,30 @@ def s18(out):
 
 @shot("P1-19")
 def s19(out):
-    """Two teenage boys shoot hoops at the carport; ball in the air (orbit L)."""
+    """Two teens playing one-on-one at the carport hoop: a jump shot (ball just released), a defender arm up."""
     carr, trep = alt_world(grove=False)
-    T.sun_key(elev=34, azim=-50, energy=2.2)
+    T.sun_key(elev=34, azim=-50, energy=3.0)
     W = carr["world"]; cx, cy, _ = carr["carport"]
     hoop_base = W((cx + 2.2, -carr["d"] / 2 - 1.2, 0))
     for o in [o for o in bpy.data.objects if o.name.startswith("island_tree_01_inst")]:
         if (o.location - hoop_base).length < 12:
             for c in [o] + list(o.children_recursive):
                 c.hide_render = True
-    a = tk.Fig("duane", "teen", "teen").place(tuple(hoop_base + Vector((-1.3, -3.4, 0))), 160).stand(weight="L", look=(-20, 0))
-    a.reach("R", tuple(hoop_base + Vector((-1.25, -3.1, 2.25))), elbow=(0.5, 0.5, -0.4)); a.reach("L", tuple(hoop_base + Vector((-1.4, -3.15, 2.2))), elbow=(-0.5, 0.5, -0.4))
-    b = tk.Fig("travis", "teen", "polo").place(tuple(hoop_base + Vector((1.2, -2.3, 0))), 140).stand(weight="R", look=(-15, 10))
-    T.basketball(tuple(hoop_base + Vector((-0.6, -1.6, 3.0))))
-    rk.camera(tuple(hoop_base + Vector((-6.5, -6.8, 2.6))), tuple(hoop_base + Vector((-0.5, -1.4, 2.0))), lens=34)
-    return finish(out, center=tuple(hoop_base), extent=9, fig_target=tuple(hoop_base + Vector((0, -3, 1))), luma=17)
+    hb = Vector(hoop_base)
+    # shooter: facing the hoop (+Y), right hand up over the head (follow-through), left guide hand at the side of the head
+    sh = tk.Fig("duane", "teen", "teen").place(tuple(hb + Vector((-0.4, -3.2, 0.12))), 180).stand(weight="R", look=(-22, 0))
+    h = sh.h
+    sh.reach("R", tuple(hb + Vector((-0.28, -2.95, 2.25))), elbow=(0.3, -0.6, 0.2))
+    sh.reach("L", tuple(hb + Vector((-0.6, -3.0, 1.95))), elbow=(0.6, -0.4, -0.2))
+    h.rot("foot.L", (1, 0, 0), -20); h.rot("foot.R", (1, 0, 0), -20)
+    sh.root.location.z = 0.12
+    # defender: facing the shooter, one arm up to contest, knees bent
+    de = tk.Fig("travis", "teen", "polo_green").place(tuple(hb + Vector((-0.2, -2.2, 0))), 0).stand(lean=6, weight="L", look=(-15, 0))
+    de.reach("L", tuple(hb + Vector((-0.15, -2.45, 2.15))), elbow=(0.4, 0.3, -0.3))
+    de.h.rot("lowerleg01.L", (1, 0, 0), 14); de.h.rot("lowerleg01.R", (1, 0, 0), 14)
+    T.basketball(tuple(hb + Vector((-0.2, -2.2, 2.95))))
+    rk.camera(tuple(hb + Vector((-4.6, -6.4, 1.7))), tuple(hb + Vector((-0.3, -2.4, 1.6))), lens=36)
+    return finish(out, center=tuple(hb), extent=9, fig_target=tuple(hb + Vector((-0.3, -2.7, 1.2))), luma=17)
 
 
 @shot("P1-20")
@@ -428,15 +439,17 @@ def s20(out):
 
 @shot("P1-21")
 def s21(out):
-    """Macro on a 1988 wall calendar, the days struck through; page lifting."""
-    wl = T.tex("beige_wall_001", 0.6, (0.9, 0.85, 0.72))
-    T.box("kwall", (0, 0.05, 1.5), (2.5, 0.1, 3.0), wl)
-    cal = T.plane_uv("calendar", (0, -0.006, 1.55), (0.36, 0.5), T.img_mat("calendar_1988_struck.png", 0.7, "cal"), rot=(math.radians(90), 0, 0))
-    T.cyl("nail", (0, 0.0, 1.81), (0, -0.03, 1.81), 0.003, rk.mat("nail", (0.5, 0.5, 0.5), 0.3, 1.0))
-    rk.spot("cal_rake", (0.9, -0.7, 2.1), (0, 0, 1.5), 120, (1.0, 0.85, 0.6), 30, 0.5, 0.1)
-    rk.camera((0.35, -0.9, 1.6), (0.0, 0.0, 1.5), lens=55, fstop=2.8)
-    rk.area("kitchen_win", (0.8, -1.2, 2.2), (0, 0, 1.5), 1.0, 60, (1.0, 0.7, 0.4))
-    return finish(out, center=(0, 0, 1.5), extent=2.5, luma=22)
+    """The Carr kitchen: a 1988 picture calendar on the wall beside the fridge and cabinets, days struck in pen."""
+    K = T.kitchen()
+    fx, fy, _ = K["fridge"]
+    # calendar on the back wall between the upper cabinets and the fridge
+    cx, cy, cz = fx - 0.85, 2.75 - 0.075, 1.5
+    T.plane_uv("calendar", (cx, cy, cz), (0.38, 0.59), T.img_mat("calendar_1988_kitchen.png", 0.7, "kcal"), rot=(math.radians(90), 0, 0))
+    T.cyl("nail", (cx, cy + 0.01, cz + 0.27), (cx, cy - 0.02, cz + 0.27), 0.003, rk.mat("nail", (0.5, 0.5, 0.5), 0.3, 1.0))
+    T.try_ph("vintage_telephone_wall_clock", (cx - 0.55, cy - 0.05, 1.75), height=0.3, floor=False)
+    rk.spot("cal_rake", (cx + 0.9, cy - 1.2, 2.3), (cx, cy, cz), 160, (1.0, 0.85, 0.6), 22, 0.5, 0.1)
+    rk.camera((cx - 0.55, cy - 1.55, 1.55), (cx + 0.12, cy, 1.42), lens=40, fstop=4.0)
+    return finish(out, center=(cx, cy, 1.2), extent=4, luma=18)
 
 
 @shot("P1-22")

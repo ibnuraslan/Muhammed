@@ -528,10 +528,15 @@ def hotel_ext(seed=4, night=True):
     for k in range(int(L / 4.0)):
         x = -L / 2 + 2 + k * 4.0
         for fl, z in ((0, 0.0), (1, 3.6)):
-            lit = night and rng.random() < 0.55
+            lit = night and rng.random() < 0.78
             out += window(f"hw{k}{fl}", (x + 0.9, 0.5, z + 1.6), (0, -1, 0), w=1.4, h=1.2, lit=lit, P=P)
             out += door(f"hd{k}{fl}", (x - 0.8, 0.5, z), (0, -1, 0), P, w=0.9, color=(0.5, 0.46, 0.38))
         out.append(box(f"hpost{k}", (x - 2.0, -0.75, 1.75), (0.22, 0.22, 3.5), trim))
+        if night:
+            for z in (2.4, 6.0):   # walkway sconces by each room door
+                out.append(box(f"sconce{k}{z}", (x - 0.15, 0.45, z), (0.12, 0.08, 0.2), rk.emission("sconce", (1.0, 0.7, 0.4), 8.0)))
+            if k % 2 == 0:          # warm uplight washing the facade
+                rk.spot(f"uplight{k}", (x, -1.6, 0.1), (x, 0.5, 5.0), 700, (1.0, 0.7, 0.4), 50, 0.7, 0.2)
     # porte-cochere: flat canopy on 4 columns over the drive, downlights, glass lobby doors
     out.append(box("pc_canopy", (0, -6.5, 4.2), (10, 8, 0.45), wm))
     out.append(box("pc_fascia", (0, -10.5, 4.15), (10.2, 0.2, 0.7), trim))
@@ -545,7 +550,9 @@ def hotel_ext(seed=4, night=True):
     gl = mat("lobby_glass_t", (0.8, 0.8, 0.78), 0.03)
     gl.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
     out.append(box("lobby_glass", (0, -2.9, 1.4), (7.0, 0.05, 2.8), gl))
-    out.append(box("lobby_glow", (0, -2.2, 1.4), (7.0, 0.05, 2.8), rk.emission("lobby_soft", (1.0, 0.7, 0.4), 1.2)))
+    out.append(box("lobby_glow", (0, 0.6, 1.4), (7.0, 0.05, 2.8), rk.emission("lobby_soft", (1.0, 0.7, 0.4), 1.2)))
+    out.append(ground("lobby_inner_floor", (0, -0.9), (7, 3.4), tex("floor_tiles_06", 0.6, (0.85, 0.82, 0.75)), z=0.01))
+    rk.area("lobby_inner", (0, -0.9, 2.7), (0, -0.9, 0), 3.0, 260, (1.0, 0.75, 0.45))
     for x in (-2.2, 1.8):   # silhouettes of lobby furniture behind the glass
         out.append(box("lobby_desk_sil", (x, -2.5, 0.55), (1.6, 0.5, 1.1), mat("lobby_sil", (0.08, 0.07, 0.06), 0.7)))
     for x in (-3.5, -1.2, 1.2, 3.5):
@@ -556,8 +563,12 @@ def hotel_ext(seed=4, night=True):
         out.append(box("planter", (x, -4.0, 0.25), (4.5, 1.6, 0.5), tex("concrete_floor_02", 1.0)))
         for k in range(4):
             out.append(linked(rng.choice(["shrub_01", "shrub_03"]), (x - 1.6 + k * 1.05, -4.0, 0.5), rng.uniform(0, 360), 1.0, 1.3))
-    for x in (-14, -20, 14, 20):
-        out.append(linked("island_tree_02", (x, -3.5, 0), rng.uniform(0, 360), 1.0, 6.5))
+    for x in (-12.5, -18, -23.5, 12.5, 18, 23.5):
+        out.append(royal_palm((x, -2.8, 0), h=rng.uniform(0.85, 1.0), seed=int(abs(x) * 7)))
+        if night:
+            rk.spot("palm_up", (x + 0.8, -4.2, 0.1), (x, -2.8, 9.5), 700, (1.0, 0.75, 0.45), 22, 0.5, 0.1)
+    for x in (-8, 8):
+        out.append(royal_palm((x, -4.0, 0.5), h=0.55, seed=int(abs(x) * 3)))
     return dict(center=(0, -4, 0), L=L)
 
 
@@ -1187,3 +1198,74 @@ def doj_office():
     rk.area("doj_lamp", (0.6, 0.9, 1.4), (0.1, 0.9, 0.77), 0.3, 40, (1.0, 0.8, 0.5))
     rk.area("doj_ceiling", (0, 0.5, 2.6), (0, 0.5, 0), 2.0, 160, (1.0, 0.85, 0.65))
     return dict(desk=(0, 1.0, 0.77))
+
+
+# ------------------------------------------------------------------------------------------------ hand-modelled royal palm
+_PALM = {}
+
+
+def _palm_parts():
+    """Template meshes: a smooth grey royal-palm trunk (swollen base, crownshaft) and one arching frond with
+    ~70 leaflet pairs. Built once; palms are linked duplicates."""
+    if _PALM:
+        return _PALM
+    bark = mat("palm_trunk", (0.55, 0.53, 0.48), 0.8)
+    shaft = mat("palm_crownshaft", (0.32, 0.38, 0.22), 0.6)
+    leaf = mat("palm_leaf", (0.2, 0.3, 0.1), 0.65)
+    prof = [(0.0, 0.0), (0.32, 0.0), (0.3, 0.6), (0.22, 2.0), (0.2, 4.0), (0.23, 6.5), (0.2, 8.5), (0.19, 9.0)]
+    tr = lathe("palm_trunk_t", prof, bark, (0, 0, -300), seg=20)
+    for i in range(1, 18):   # leaf-scar rings
+        z = 0.4 + i * 0.48
+        r = 0.2 + 0.05 * math.exp(-z) + (0.03 if z > 6 else 0.0)
+        bpy.ops.mesh.primitive_torus_add(major_radius=r + 0.005, minor_radius=0.012, location=(0, 0, -300 + z))
+        t = bpy.context.active_object; t.data.materials.append(bark)
+    cs = lathe("palm_shaft_t", [(0.0, 9.0), (0.21, 9.0), (0.25, 9.6), (0.22, 10.6), (0.12, 11.0), (0.0, 11.05)], shaft, (0, 0, -300), seg=20)
+    # frond: rachis arc + leaflets (quads) along it
+    verts, faces = [], []
+    n = 36; L = 4.2
+    pts = []
+    for i in range(n + 1):
+        t = i / n
+        pts.append(Vector((t * L, 0, 0.9 * math.sin(t * math.pi * 0.55) - 1.4 * t * t)))
+    for i in range(n):
+        a, b = pts[i], pts[i + 1]
+        d = (b - a).normalized()
+        side = Vector((0, 1, 0))
+        ll = 0.95 * math.sin(math.pi * (i + 0.5) / n) + 0.15
+        droop = Vector((0, 0, -0.35 * ll))
+        for sg in (-1, 1):
+            base = a
+            tip = a + side * sg * ll + droop + d * 0.15
+            k = len(verts)
+            verts += [tuple(base), tuple(base + d * 0.06), tuple(tip + d * 0.03), tuple(tip)]
+            faces.append((k, k + 1, k + 2, k + 3))
+        k = len(verts)
+        w = 0.025
+        verts += [tuple(a + Vector((0, -w, 0))), tuple(b + Vector((0, -w, 0))), tuple(b + Vector((0, w, 0))), tuple(a + Vector((0, w, 0)))]
+        faces.append((k, k + 1, k + 2, k + 3))
+    fr = mesh_from("palm_frond_t", verts, faces, leaf)
+    fr.location = (0, 0, -300)
+    sol = fr.modifiers.new("sol", "SOLIDIFY"); sol.thickness = 0.01
+    _PALM.update(trunk=[o for o in bpy.data.objects if o.name.startswith(("palm_trunk_t", "Torus")) and o.location.z < -250], shaft=cs, frond=fr)
+    return _PALM
+
+
+def royal_palm(loc, h=1.0, seed=0, rz=0.0):
+    """A royal palm (Roystonea, common at 1980s Florida resorts): trunk + crownshaft + 14 arching fronds."""
+    P_ = _palm_parts(); rng = random.Random(seed)
+    g = empty("royal_palm", loc, math.radians(rz)); g.scale = (h, h, h)
+    def dup(src, mw):
+        o = bpy.data.objects.new(src.name + "_i", src.data); bpy.context.scene.collection.objects.link(o)
+        for m_ in src.modifiers:
+            if m_.type == 'SOLIDIFY':
+                s_ = o.modifiers.new("sol", "SOLIDIFY"); s_.thickness = m_.thickness
+        o.parent = g; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = mw
+        return o
+    for src in P_["trunk"] + [P_["shaft"]]:
+        dup(src, Matrix.Translation((0, 0, 300)) @ src.matrix_basis)
+    for i in range(18):
+        a = 2 * math.pi * i / 18 + rng.uniform(-0.12, 0.12)
+        tilt = rng.uniform(-25, 30)
+        mw = Matrix.Translation((0, 0, 10.7)) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Rotation(math.radians(-tilt), 4, 'Y') @ Matrix.Translation((0, 0, 300)) @ P_["frond"].matrix_basis
+        dup(P_["frond"], mw)
+    return g

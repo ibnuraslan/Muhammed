@@ -56,7 +56,52 @@ def card(name, w=600, h=900, seed=1, base=(246, 241, 226)):
     im = im.filter(ImageFilter.GaussianBlur(1.8)); im.save(os.path.join(OUT, name))
 
 
+def kitchen_calendar(name="calendar_1988_kitchen.png", w=1100, h=1700, struck=18):
+    """A 1988 bank/feed-store style wall calendar: a picture page (Florida citrus grove landscape painted in
+    flat colour, no real artwork copied), a month grid, days struck through in pen, a hanging hole."""
+    rng = random.Random(4)
+    im = Image.new("RGB", (w, h), (240, 234, 220)); d = ImageDraw.Draw(im)
+    ph = int(h * 0.48)
+    # picture: sky gradient, sun, grove rows in perspective, sandy road
+    for y in range(ph):
+        t = y / ph
+        d.line([(0, y), (w, y)], fill=(int(120 + 110 * t), int(160 + 70 * t), int(205 - 40 * t)))
+    d.ellipse([w * 0.68, ph * 0.12, w * 0.8, ph * 0.12 + w * 0.12], fill=(250, 226, 150))
+    hz = int(ph * 0.5)
+    d.rectangle([0, hz, w, ph], fill=(150, 170, 90))
+    for r in range(9):
+        y = hz + int((ph - hz) * (r / 9) ** 1.6)
+        sz = 6 + r * 7
+        for c in range(0, w + sz, int(sz * 2.2)):
+            x = c + (r % 2) * sz
+            d.ellipse([x - sz, y - sz * 0.8, x + sz, y + sz * 0.6], fill=(40 + r * 4, 90 + r * 5, 40))
+            if r > 3:
+                for _ in range(3):
+                    fx, fy = x + rng.randint(-sz // 2, sz // 2), y + rng.randint(-sz // 2, 0)
+                    d.ellipse([fx - 3, fy - 3, fx + 3, fy + 3], fill=(240, 140, 30))
+    d.polygon([(w * 0.47, ph), (w * 0.53, ph), (w * 0.505, hz), (w * 0.495, hz)], fill=(215, 195, 150))
+    d.rectangle([0, 0, w - 1, ph], outline=(60, 55, 45), width=6)
+    d.ellipse([w // 2 - 14, 18, w // 2 + 14, 46], fill=(40, 36, 30))
+    # header band
+    F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 64)
+    d.rectangle([0, ph + 8, w, ph + 110], fill=(170, 40, 30) if False else (60, 70, 95))
+    d.text((w - 250, ph + 22), "1988", font=F, fill=(240, 234, 220))
+    gx0, gy0, cw, ch = 30, ph + 140, (w - 60) // 7, (h - ph - 170) // 6
+    f2 = ImageFont.truetype(MONO, 34)
+    for r in range(6):
+        for c in range(7):
+            d.rectangle([gx0 + c * cw, gy0 + r * ch, gx0 + (c + 1) * cw, gy0 + (r + 1) * ch], outline=(90, 86, 78), width=2)
+            k = r * 7 + c - 5
+            if 1 <= k <= 31:
+                d.text((gx0 + c * cw + 10, gy0 + r * ch + 6), str(k), fill=(50, 46, 40), font=f2)
+                if k <= struck:
+                    x0, y0 = gx0 + c * cw + 12, gy0 + r * ch + 14
+                    d.line([(x0, y0 + ch - 30), (x0 + cw - 24, y0)], fill=(20, 26, 70), width=8)
+    im = im.filter(ImageFilter.GaussianBlur(0.6)); im.save(os.path.join(OUT, name))
+
+
 if __name__ == "__main__":
+    kitchen_calendar()
     paper("letter.png", 1700, 2200, blur=3.4, red_margin=True, seed=3, n=10)
     paper("notepad.png", 1200, 1600, blur=3.0, seed=5, n=14, base=(238, 232, 190))
     paper("register.png", 2000, 1400, blur=2.8, seed=7, n=20)
