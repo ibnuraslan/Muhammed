@@ -368,7 +368,7 @@ def s26(out):
     y = tk.Fig("pye", "man", "work")
     tk.chair((0.6, 0.1), 160, aid="painted_wooden_chair_01", height=0.9)
     tk.seat(y, (0.6, 0.1, 0.45), 160, lean=18, look=(-1.2, 1.4, 0.8))
-    rk.camera((2.6, -2.4, 1.6), (-0.6, 1.3, 0.9), lens=30)
+    rk.camera((2.9, 0.4, 1.6), (-0.6, 1.1, 0.9), lens=30)
     return finish(out, center=(0, 1, 0), extent=6, fig_target=(0, 1, 1), luma=17)
 
 
@@ -391,6 +391,13 @@ def s28(out):
     T.glass_tumbler("tumbler", (x + 0.45, y - 0.12, z))
     p = tk.Fig("fam", "woman", "w_casual").place((x + 0.55, y - 0.55, 0), 170).stand(lean=12, weight="R", look=(30, 10))
     p.reach("R", (x + 0.32, y - 0.07, z + 0.12), elbow=(0.6, 0.3, -1))
+    import poses as PO
+    PO.grip(p.h, "R", 0.85)
+    bpy.context.view_layer.update()
+    pp = PO.palm_point(p.h, "R")
+    for o in [o for o in bpy.data.objects if o.name.startswith("bottle")]:
+        bpy.data.objects.remove(o)
+    T.cola_bottle("bottle", (pp.x, pp.y, z + 0.005), fill=0.9)
     rk.camera((x - 1.2, y - 1.9, 1.4), (x + 0.4, y - 0.2, 1.05), lens=36, fstop=4.0)
     return finish(out, center=(x, y, 0), extent=5, fig_target=(x + 0.9, y - 0.7, 1.1), luma=17)
 
