@@ -96,6 +96,20 @@ def alt_world(lit_trepal=False, lit_carr=False, grove=True, dress=True, seed=0):
     return carr, trep
 
 
+def holding_glass(fig, side="R"):
+    """A standing guest holds a drink in front of the chest (hands in front of the body, never behind)."""
+    import poses as PO
+    bpy.context.view_layer.update()
+    R = fig.root.matrix_world.to_3x3()
+    sh = fig.h.bone_head(f"upperarm01.{side}")
+    tgt = sh + R @ Vector((0.1 if side == "L" else -0.1, -0.3, -0.28))
+    fig.reach(side, tgt, elbow=(0.6, 0.3, -1))
+    PO.grip(fig.h, side, 0.7)
+    bpy.context.view_layer.update()
+    pp = PO.palm_point(fig.h, side)
+    T.glass_tumbler(fig.name + "_drink", (pp.x, pp.y, pp.z - 0.06), h=0.11)
+
+
 def clear_near(xy, r):
     """Hide table settings (plates, glasses) within r of a macro target so nothing blurs across the frame."""
     for o in bpy.data.objects:
@@ -181,8 +195,9 @@ def s04(out):
         if o.type == 'MESH' and o.name.startswith("vintage_day_bed"):
             T.clay_override([o], rk.mat("daybed_fabric", (0.45, 0.42, 0.36), 0.8))
     rk.spot("stage_spot", (2.5, 1.0, 4.5), (0.8, 4.7, 1.2), 1600, (1.0, 0.8, 0.55), 22, 0.35, 0.1)
-    for i, (x, y, hd) in enumerate(((2.2, 1.9, 200), (3.1, 2.5, 190), (-0.6, 2.2, 165))):
-        tk.Fig(f"watch{i}", ["man", "woman", "heavy"][i], ["shirt", "w_blouse", "stripe"][i]).place((x, y, 0), hd).stand(weight="LR"[i % 2], look=(-5, 0))
+    for i, (x, y, hd) in enumerate(((2.6, 1.6, 225), (3.3, 2.6, 200), (-0.9, 2.0, 150))):
+        w_ = tk.Fig(f"watch{i}", ["man", "woman", "heavy"][i], ["shirt", "w_blouse", "stripe"][i]).place((x, y, 0), hd).stand(weight="LR"[i % 2], look=(-5, 0))
+        holding_glass(w_)
     rk.camera((3.4, -1.4, 1.65), (0.6, 4.5, 1.5), lens=36, fstop=4.0, focus=6.4)
     return finish(out, center=(1, 3, 0), extent=9, fig_target=(0.9, 4.7, 1.6), luma=15, key_from=(2, -4, 3))
 
