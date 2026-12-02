@@ -170,15 +170,23 @@ def fbi_lab():
 
 @shot("P3-10")
 def s10(out):
+    """FBI lab: an empty bottle upright in an evidence stand; a technician rinses it into a test tube with a pipette."""
     L = fbi_lab()
     bx, by, bz = L["island"]
-    T.cola_bottle("ev_bottle", (bx - 0.2, by, bz), fill=0.0, cap=False)
+    py = by - 0.3
+    T.cola_bottle("ev_bottle", (bx - 0.15, py, bz), fill=0.0, cap=False)
+    T.box("ev_stand", (bx - 0.15, py, bz + 0.01), (0.12, 0.12, 0.02), rk.mat("stand_steel", (0.6, 0.6, 0.6), 0.3, 0.8))
+    T.box("tube_rack", (bx + 0.2, py + 0.05, bz + 0.03), (0.22, 0.06, 0.06), rk.mat("rack_white", (0.8, 0.8, 0.78), 0.5))
     for i in range(6):
-        T.lathe(f"tube{i}", [(0, 0), (0.008, 0.005), (0.008, 0.1), (0, 0.1)], rk.mat("tube_glass", (0.85, 0.88, 0.86), 0.05), (bx + 0.2 + i * 0.03, by + 0.1, bz))
-    t = tk.Fig("tech", "man", "shirt").place((bx, by - 0.85, 0), 180).stand(lean=16, weight="L", look=(35, 0))
-    t.reach("R", (bx - 0.15, by - 0.05, bz + 0.25)); t.reach("L", (bx - 0.22, by - 0.1, bz + 0.1))
-    rk.camera((bx + 1.8, by - 2.2, 1.6), (bx - 0.1, by, 1.0), lens=36)
-    return finish(out, center=(bx, by, 0), extent=5, fig_target=(bx, by - 0.8, 1.1), luma=15)
+        T.lathe(f"tube{i}", [(0, 0), (0.008, 0.005), (0.008, 0.1), (0, 0.1)], rk.mat("tube_glass", (0.85, 0.88, 0.86), 0.05), (bx + 0.11 + i * 0.035, py + 0.05, bz + 0.02))
+    t = tk.Fig("tech", "man", "shirt").place((bx, by - 0.95, 0), 180).stand(lean=14, weight="L", look=(32, 5))
+    pip_tip = Vector((bx - 0.15, py, bz + 0.26))
+    t.reach("R", pip_tip + Vector((0.02, -0.03, 0.14)), elbow=(0.6, 0.4, -1))
+    t.reach("L", (bx - 0.12, py - 0.06, bz + 0.12), elbow=(0.6, 0.4, -1))
+    T.cyl("pipette", pip_tip, pip_tip + Vector((0.02, -0.03, 0.16)), 0.005, rk.mat("pipette", (0.85, 0.88, 0.86), 0.1))
+    rk.spot("lab_key", (bx + 1.0, by - 1.5, 2.4), (bx - 0.1, py, bz + 0.1), 600, (0.95, 0.95, 1.0), 30, 0.5, 0.1)
+    rk.camera((bx + 1.25, by - 1.65, 1.5), (bx - 0.1, py, bz + 0.15), lens=40)
+    return finish(out, center=(bx, by, 0), extent=4, fig_target=(bx, by - 0.8, 1.1), luma=18)
 
 
 @shot("P3-11")
@@ -188,7 +196,7 @@ def s11(out):
     bpy.ops.mesh.primitive_torus_add(major_radius=0.14, minor_radius=0.012, location=(0, 0, 1.25))
     bpy.context.active_object.data.materials.append(rk.emission("ringlight", (1.0, 0.95, 0.85), 3.0))
     rk.area("k", (-0.5, -0.6, 1.3), (0, 0, 1.05), 0.4, 15, (1.0, 0.9, 0.8))
-    rk.camera((0.3, -0.62, 1.12), (0, 0, 1.06), lens=60, fstop=4.0)
+    rk.camera((0.32, -0.75, 1.2), (0, 0, 1.1), lens=50, fstop=5.6)
     return finish(out, center=(0, 0, 1), extent=2, luma=22)
 
 
