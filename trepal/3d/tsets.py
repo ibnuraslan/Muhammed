@@ -945,8 +945,8 @@ def carrier8(loc, rz=0.0, empties=4, full=3, broken=1, accent_full=False):
 # ------------------------------------------------------------------------------------------------ CRH: living room
 def living_room():
     out = room("liv", (7, 6), floor="dirty_carpet", wall="beige_wall_001", wall_tint=(0.9, 0.84, 0.72), floor_scale=1.0)
-    sofa = try_ph("Sofa_01", (0, 1.9, 0), rz=180, width=2.1)
-    arm = try_ph("ArmChair_01", (-2.2, 0.4, 0), rz=-110, width=0.9)
+    sofa = try_ph("Sofa_01", (0, 1.9, 0), rz=0, width=2.1)
+    arm = try_ph("ArmChair_01", (-2.2, 0.4, 0), rz=110, width=0.9)
     try_ph("CoffeeTable_01", (0, 0.6, 0), width=1.1)
     tv = try_ph("Television_01", (0.2, -1.8, 0), rz=0, height=0.95)
     try_ph("side_table_01", (1.35, 2.0, 0), height=0.55)
