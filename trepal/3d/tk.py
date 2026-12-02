@@ -68,7 +68,17 @@ class Fig:
         for (asset, hu, sa, va) in WARDROBE[outfit if outfit in WARDROBE else outfit.rsplit("_", 1)[0]]:
             o = H.add_asset(h, "clothes", asset, hue=hu, sat=sa, val=va, rough=0.85, sheen=0.3)
             if plain and "shoes" not in asset:
-                o.data.materials.clear(); o.data.materials.append(rk.mat("cloth_" + outfit, plain, 0.85))
+                if outfit == "w_casual":       # a dress: one fabric is right
+                    o.data.materials.clear(); o.data.materials.append(rk.mat("cloth_" + outfit, plain, 0.85))
+                else:                          # tint the real garment texture (keeps shirt vs jeans contrast)
+                    m = o.data.materials[0]; N = m.node_tree.nodes; L = m.node_tree.links
+                    pb = N["Principled BSDF"]
+                    src = pb.inputs['Base Color'].links[0].from_socket if pb.inputs['Base Color'].links else None
+                    if src is not None:
+                        mx = N.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
+                        mx.inputs['Factor'].default_value = 0.85
+                        L.new(src, mx.inputs[6]); mx.inputs[7].default_value = (*[min(1.0, c * 2.2) for c in plain], 1)
+                        L.new(mx.outputs[2], pb.inputs['Base Color'])
         if hair:
             H.add_asset(h, "hair", HAIR[hair], hue=0.5, sat=0.0, val=0.55, rough=0.5)
         self.h = h; self.name = name; self.kind = kind

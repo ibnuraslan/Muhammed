@@ -301,7 +301,7 @@ def s13(out):
     carr, trep = alt_world()
     T.sun_key(elev=24, azim=-35, energy=4.5, color=(1.0, 0.72, 0.38))
     rk.world_color((0.05, 0.045, 0.035), 1.0)
-    f = tk.Fig("carr_m", "man", "shirt_blue").place((-13.55, -11.55, 0), 0).stand(lean=4, weight="L", look=(12, -5))
+    f = tk.Fig("carr_m", "man", "shirt_blue").place((-13.55, -11.55, 0), 0).stand(lean=4, weight="L", look=(18, 0))
     hand = Vector((-13.3, -11.95, 1.32))
     f.reach("R", hand, elbow=(0.5, 0.3, -1))
     env = T.box("envelope", tuple(hand + Vector((0.05, -0.06, 0.04))), (0.23, 0.005, 0.11), rk.mat("env_white", (0.86, 0.85, 0.8), 0.6), rot=(0, math.radians(-20), math.radians(15)))
