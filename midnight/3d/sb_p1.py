@@ -145,19 +145,30 @@ def s07():
     """The woman's hand (wrist and sleeve, no face) holds the dropper over the tumbler; one drop falls."""
     import poses as PP
     S = MS.apartment(obs=False)
-    t = S["table_top"]
-    w = woman(); w.place((-0.55, 0.4, 0), -90); w.stand(lean=26)
-    w.reach("R", V((-0.5, 0.02, t + 0.3)), out=0.7, back=0.3, hand_dir=(0.0, -0.4, -1.0)); w.grip("R", 0.45)
+    t = S["console_top"]
+    gx, gy = MX - 0.32, MS.WALL_Y - 0.5
+    w = woman(); w.place((gx + 0.12, gy - 0.42, 0), 90); w.stand(lean=8)
+    w.reach("R", V((gx, gy, t + float(os.environ.get("WZ", "0.28")))), out=0.75, back=0.35, hand_dir=(0.0, -0.6, -1.0))
+    import poses as PP0
+    for f in (4, 5):                                  # ring + little finger curl in, index + middle pinch with the thumb
+        for k in (1, 2, 3):
+            w.h.rot(f"finger{f}-{k}.R", (1, 0, 0), 55)
+    for f in (2, 3):
+        for k, a in ((1, 35), (2, 40), (3, 25)):
+            w.h.rot(f"finger{f}-{k}.R", (1, 0, 0), a)
+    for k in (1, 2, 3):
+        w.h.rot(f"finger1-{k}.R", (0, 0, -1), 28)
     palm = w.M @ PP.palm_point(w.h, "R")
     grip_pt = palm.lerp(w.M @ w.h.bone_tail("finger3-3.R"), 0.45)
-    tip = grip_pt + V((0.0, 0.0, -0.105))
+    tip = V((grip_pt.x, grip_pt.y, t + 0.105))
+    print("GRIP_ABOVE_TIP", grip_pt.z - tip.z)
     PR.pipette("dropper", tip)
     g = V((tip.x, tip.y, t))
     PR.tumbler("dosed", g, fill=0.5)
-    PR.dropper_bottle("dbottle", (g.x + 0.2, g.y + 0.12, t))
+    PR.dropper_bottle("dbottle", (g.x - 0.12, g.y + 0.06, t))
     light_apt(fig=True, key_target=tuple(palm))
     mk.spot("drop_kiss", tip + V((-0.6, -0.6, 0.5)), tip, 40, (1.0, 0.9, 0.75), 12)
-    mk.camera(g + V((0.14, -0.7, 0.2)), (palm + g) / 2 + V((0, 0, 0.1)), lens=32, fstop=5.6)
+    mk.camera(g + V((0.42, -0.3, 0.08)), g + V((0, 0, 0.1)), lens=50, fstop=5.6)
     finish("P1-07", "macro")
 
 
@@ -243,8 +254,10 @@ def badge(c, rz=0.0):
 
 def s14():
     S = desk_scene(); t = S["top"]
-    badge((0.05, -0.1, t + 0.006), rz=-12).scale = (1.6, 1.6, 1.6)
-    mk.spot("badge_kiss", (-0.3, -0.5, t + 0.6), (0.05, -0.1, t), 60, (1.0, 0.85, 0.6), 12)
+    PR.fed_badge("badge", (0.05, -0.1, t + 0.006), rz=-8)
+    mk.spot("badge_kiss", (-0.25, -0.45, t + 0.55), (0.05, -0.1, t), 70, (1.0, 0.85, 0.6), 10)
+    mk.spot("badge_rim", (0.4, 0.3, t + 0.3), (0.05, -0.1, t), 30, (1.0, 0.7, 0.35), 10)
+    mk.area("badge_soft", (0.02, 0.15, t + 0.35), (0.0, -0.1, t), 0.5, 7, (1.0, 0.85, 0.65))
     h, hm = mk.asset("ph_dummy", (0, 0, 0)) if False else (None, None)
     w = mk.Person("hatonly", sex="m", hat=True)
     # use just the hat: move it onto the desk, drop the man
@@ -257,7 +270,7 @@ def s14():
         if o is not hat:
             bpy.data.objects.remove(o, do_unlink=True)
     PR.paper_sheet("casefile", (0.35, 0.05, t + 0.008), 0.24, 0.31, rot=(0, 0, 0.15), col=(0.75, 0.62, 0.42))
-    mk.camera((0.2, -0.36, t + 0.22), (0.03, -0.1, t + 0.01), lens=55, fstop=5.6)
+    mk.camera((0.08, -0.3, t + 0.3), (0.035, -0.09, t + 0.005), lens=55, fstop=8.0)
     finish("P1-14", "macro")
 
 

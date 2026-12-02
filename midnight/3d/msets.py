@@ -8,7 +8,7 @@ OBS  the observation post behind the mirror: closet x [-1.2, 1.2], y [2.15, 3.5]
      reel-to-reel recorder + headphones + clipboard, ashtray, thermos, the portable camp toilet in the corner.
 Built together so cutaway shots (camera through the wall) are real.
 """
-import math
+import math, json, os
 import bpy
 from mathutils import Vector
 import mk, props as PR
@@ -366,6 +366,30 @@ def neon_cocktail(c, col=(1.0, 0.12, 0.35), strength=25.0):
 
 
 # ================================================================================================== MAP
+def _street_grid(m, dark=0.6, block=0.085, line=0.005):
+    """Faint street grid on the map slabs (world XY, SF's grid rotated ~9.5 deg), multiplied into the base colour."""
+    N = m.node_tree.nodes; L = m.node_tree.links; p = N["Principled BSDF"]
+    geo = N.new("ShaderNodeNewGeometry")
+    rot = N.new("ShaderNodeVectorRotate"); rot.rotation_type = 'Z_AXIS'; rot.inputs['Angle'].default_value = math.radians(9.5)
+    L.new(geo.outputs['Position'], rot.inputs['Vector'])
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(rot.outputs[0], sep.inputs[0])
+    acc = None
+    for ax in ('X', 'Y'):
+        md = N.new("ShaderNodeMath"); md.operation = 'PINGPONG'; md.inputs[1].default_value = block / 2
+        L.new(sep.outputs[ax], md.inputs[0])
+        st = N.new("ShaderNodeMath"); st.operation = 'LESS_THAN'; st.inputs[1].default_value = line / 2
+        L.new(md.outputs[0], st.inputs[0])
+        if acc is None:
+            acc = st
+        else:
+            mx = N.new("ShaderNodeMath"); mx.operation = 'MAXIMUM'; L.new(acc.outputs[0], mx.inputs[0]); L.new(st.outputs[0], mx.inputs[1]); acc = mx
+    mix = N.new("ShaderNodeMix"); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'
+    L.new(acc.outputs[0], mix.inputs['Factor'])
+    mix.inputs[6].default_value = p.inputs['Base Color'].default_value; mix.inputs[7].default_value = (dark, dark, dark, 1)
+    L.new(mix.outputs[2], p.inputs['Base Color'])
+    return m
+
+
 def _hull(pts):
     pts = sorted(set(pts))
     def cross(o, a, b):
@@ -396,14 +420,13 @@ def _round_poly(pts, n=3):
 def sf_map(highlight=("North Beach", "Telegraph Hill"), pin=(37.80431, -122.40715), pin_h=0.9, explain=True):
     """Stylised 3D map of San Francisco (37 neighbourhood slabs, SF open data via click_that_hood), dark blue-grey
     ground, water around, the 225 Chestnut St pin in Seldom yellow. 1 unit = 1 km."""
-    import json, os
     d = json.load(open(os.path.join(mk.HERE, "data", "sf_neighborhoods.geojson")))
     lat0, lon0 = 37.77, -122.44
     kx = 111.32 * math.cos(math.radians(lat0)); ky = 110.57
     def P(lon, lat):
         return ((lon - lon0) * kx, (lat - lat0) * ky)
-    land = mat("map_land", (0.2, 0.22, 0.26), 0.55)
-    hi_m = mat("map_hot", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6)
+    land = _street_grid(mat("map_land", (0.2, 0.22, 0.26), 0.55), 0.82)
+    hi_m = _street_grid(mat("map_hot", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6), 0.86)
     edge = mat("map_edge", (0.3, 0.33, 0.37), 0.5)
     water = mat("map_water", (0.05, 0.07, 0.1), 0.25, coat=0.6)
     S = {"slabs": []}
@@ -424,8 +447,8 @@ def sf_map(highlight=("North Beach", "Telegraph Hill"), pin=(37.80431, -122.4071
                 bm.free(); continue
             hot = any(h_ in nm for h_ in highlight)
             hgt = 0.12 if hot else 0.06
-            if hot:      # clean district shape: convex hull, corners rounded (no jagged piers)
-                pts = _round_poly(_hull(pts), 3)
+            if hot:      # real district outline (SF open data), smoothed by a morphological opening (no jagged piers)
+                pts = [tuple(c) for c in json.load(open(os.path.join(mk.HERE, "data", "district_northbeach_smooth.json")))["ring"][:-1]]
                 bm.free(); bm = bmesh.new()
                 vs = [bm.verts.new((x, y, 0)) for x, y in pts]
                 face = bm.faces.new(vs)
@@ -440,7 +463,7 @@ def sf_map(highlight=("North Beach", "Telegraph Hill"), pin=(37.80431, -122.4071
             for v in me.vertices:
                 v.co.x = cx + (v.co.x - cx) * 0.985; v.co.y = cy + (v.co.y - cy) * 0.985
             me.materials.append(hi_m if hot else land)
-            bv = o.modifiers.new("bev", "BEVEL"); bv.width = 0.01; bv.segments = 2; bv.limit_method = 'ANGLE'
+            bv = o.modifiers.new("bev", "BEVEL"); bv.width = 0.025 if hot else 0.01; bv.segments = 3; bv.limit_method = 'ANGLE'
             S["slabs"].append(o)
     S["water"] = box("water", (0, 0, -0.03), (60, 60, 0.02), water)
     px, py = P(pin[1], pin[0])

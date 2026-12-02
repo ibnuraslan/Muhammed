@@ -355,3 +355,91 @@ def ampoules(name, c, n=6, rz=0.0):
                                          (0.003, 0.063), (0.0025, 0.075), (0.0, 0.077)], gl, (x, 0, 0.02)))
         o.append(lathe(name + f"_l{i}", [(0.0, 0.003), (0.0058, 0.003), (0.0058, 0.02), (0.0, 0.02)], mk.liquid(name + "_lq", (0.95, 0.93, 0.85)), (x, 0, 0.02)))
     return group(name, o, c, math.radians(rz))
+
+
+# ------------------------------------------------------------------------------------------------------ badge
+def _poly_obj(name, pts, z0, z1, m, bevel=0.0008):
+    """Extrude a 2D outline (list of (x, y)) from z0 to z1 with a soft bevel."""
+    bm = bmesh.new()
+    vs = [bm.verts.new((x, y, z0)) for x, y in pts]
+    f = bm.faces.new(vs)
+    r = bmesh.ops.extrude_face_region(bm, geom=[f])
+    for v in [e for e in r["geom"] if isinstance(e, bmesh.types.BMVert)]:
+        v.co.z = z1
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    me.materials.append(m)
+    if bevel:
+        b = o.modifiers.new("bev", "BEVEL"); b.width = bevel; b.segments = 3; b.limit_method = 'ANGLE'
+    return o
+
+
+def _shield_outline(w=0.05, h=0.058, n=40):
+    """Classic US federal badge shield: flat top with notched shoulders, convex sides, pointed base."""
+    pts = []
+    for i in range(n + 1):                       # right side, top -> point
+        t = i / n
+        x = w / 2 * (1 - t ** 2.2) * (1.0 + 0.12 * math.sin(math.pi * t))
+        y = h / 2 - t * h
+        pts.append((x, y))
+    left = [(-x, y) for x, y in reversed(pts[:-1])]
+    top = [(-w / 2, h / 2), (-w * 0.3, h / 2 + 0.003), (-w * 0.12, h / 2 - 0.002), (0, h / 2 + 0.004),
+           (w * 0.12, h / 2 - 0.002), (w * 0.3, h / 2 + 0.003)]
+    return top + pts + left[:-1]
+
+
+def _eagle_outline(s=0.042, n=30):
+    """Stylised spread-wing eagle crest: broad swept wings with three feather notches on the lower edge, rounded head."""
+    up, lo = [], []
+    for i in range(n + 1):
+        t = i / n
+        up.append((t, 0.18 + 0.34 * math.sin(math.pi * 0.5 * min(1.0, t * 1.25)) - 0.1 * t ** 3))
+        notch = 0.05 * abs(math.sin(t * math.pi * 3.5)) * (t > 0.25)
+        lo.append((t, 0.06 + 0.22 * t ** 1.6 - notch))
+    right = [(x * s, y * s) for x, y in lo] + [(x * s, y * s) for x, y in reversed(up)]
+    head = [(0.1 * s * math.cos(a), (0.48 + 0.1 * math.sin(a)) * s) for a in [math.pi * k / 12 for k in range(0, 13)]]
+    left = [(-x, y) for x, y in reversed(right)]
+    return right + head + left
+
+
+def fed_badge(name, c, rz=0.0, s=1.0):
+    """A 1950s federal agent's badge (generic: eagle-topped shield, embossed rim, central seal, no text or real
+    insignia) in an open leather wallet with stitching and a blank ID card under a celluloid window."""
+    gold = mat("badge_gold", (0.92, 0.7, 0.32), 0.22, 1.0)
+    p = gold.node_tree.nodes["Principled BSDF"]; N = gold.node_tree.nodes; L = gold.node_tree.links
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs['Scale'].default_value = 900.0; bp = N.new("ShaderNodeBump")
+    bp.inputs['Strength'].default_value = 0.08; L.new(nz.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs['Normal'], p.inputs['Normal'])
+    gold_dk = mat("badge_gold_dark", (0.55, 0.38, 0.15), 0.38, 1.0)
+    lea = mk.tex_mat("brown_leather", 1.2, tint=(0.32, 0.2, 0.12))
+    stitch = mat("stitch", (0.75, 0.65, 0.45), 0.7)
+    o = []
+    # wallet: two leaves, open flat, a soft fold between
+    for k, x0 in enumerate((-0.0505, 0.0505)):
+        o.append(box(name + f"_leaf{k}", (x0, 0, 0.003), (0.098, 0.075, 0.006), lea, bevel=0.0025))
+        for j in range(18):
+            xx = x0 - 0.045 + j * 0.0053
+            for yy in (-0.0335, 0.0335):
+                o.append(box(name + f"_st{k}{j}{yy}", (xx, yy, 0.0062), (0.0028, 0.0008, 0.0005), stitch))
+    o.append(cyl(name + "_fold", (0, -0.037, 0.004), (0, 0.037, 0.004), 0.004, lea, 16))
+    # ID side: blank card under a clear window
+    o.append(box(name + "_card", (0.0505, 0, 0.0066), (0.08, 0.052, 0.0008), mat("id_card2", (0.9, 0.86, 0.74), 0.55)))
+    for k in range(4):     # blank typed-line placeholders (no text)
+        o.append(box(name + f"_line{k}", (0.062, 0.012 - k * 0.008, 0.00705), (0.034, 0.0016, 0.0002), mat("id_ink", (0.35, 0.33, 0.3), 0.7)))
+    o.append(box(name + "_photo_blank", (0.032, 0.004, 0.0072), (0.024, 0.03, 0.0003), mat("id_blank", (0.6, 0.58, 0.52), 0.7)))
+    # badge on the left leaf
+    bx = -0.0505
+    sh = _shield_outline()
+    o.append(_poly_obj(name + "_shield", [(bx + x, y - 0.004) for x, y in sh], 0.006, 0.0085, gold))
+    inner = [(bx + x * 0.84, y * 0.84 - 0.004) for x, y in sh]
+    o.append(_poly_obj(name + "_field", inner, 0.0085, 0.0089, gold_dk, bevel=0.0003))
+    o.append(_poly_obj(name + "_eagle", [(bx + x, y + 0.019) for x, y in _eagle_outline()], 0.006, 0.0094, gold))
+    seal = lathe(name + "_seal", [(0.0, 0.0089), (0.012, 0.0089), (0.0125, 0.0097), (0.0115, 0.0102), (0.0, 0.0104)], gold, (bx, -0.006, 0))
+    o.append(seal)
+    for k in range(5):                              # star points on the seal (generic)
+        a = math.pi / 2 + k * 2 * math.pi / 5
+        o.append(box(name + f"_ray{k}", (bx + math.cos(a) * 0.0055, -0.006 + math.sin(a) * 0.0055, 0.0106), (0.0022, 0.0075, 0.0006), gold,
+                     rot=(0, 0, a - math.pi / 2)))
+    g = group(name, o, c, math.radians(rz))
+    g.scale = (s, s, s)
+    return g
