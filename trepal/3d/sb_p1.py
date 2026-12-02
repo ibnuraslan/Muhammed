@@ -66,7 +66,7 @@ def s01(out):
     """Night, the resort hotel: lit porte-cochere; Goreck walks in under the canopy with a weekend bag."""
     rk.world_color((0, 0, 0))
     H = T.hotel_ext(night=True)
-    g = tk.Fig("goreck", "woman", "w_blouse").place((1.0, -8.0, 0), 170).walk(0.3)
+    g = tk.Fig("goreck", "woman", "w_blouse").place((-1.6, -11.2, 0), 160).walk(0.3)
     try:
         bag, _ = tk.ph("vintage_suitcase", (0, 0, 0), height=0.42)
         hand = g.h.bone_tail("wrist.R") if False else None
@@ -77,8 +77,8 @@ def s01(out):
         w = g.h.arm.matrix_world @ g.h.arm.pose.bones["wrist.R"].tail
         bag.location = (w.x, w.y, w.z - 0.42); bag.rotation_euler.z = math.radians(85)
     T.sun_key(elev=12, azim=-140, energy=0.6, color=(1.0, 0.55, 0.2))
-    rk.camera((-7.5, -19, 3.2), (0.8, -5.5, 1.9), lens=30)
-    return finish(out, center=(0, -4, 0), extent=26, fig_target=(1.0, -8.0, 1), luma=14, night=True)
+    rk.camera((-6.2, -18.5, 2.4), (-0.4, -6.5, 2.0), lens=30)
+    return finish(out, center=(0, -4, 0), extent=26, fig_target=(-1.6, -11.2, 1), luma=14, night=True)
 
 
 @shot("P1-02")

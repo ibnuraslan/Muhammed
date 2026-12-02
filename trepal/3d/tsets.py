@@ -545,7 +545,9 @@ def hotel_ext(seed=4, night=True):
     gl = mat("lobby_glass_t", (0.8, 0.8, 0.78), 0.03)
     gl.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
     out.append(box("lobby_glass", (0, -2.9, 1.4), (7.0, 0.05, 2.8), gl))
-    out.append(box("lobby_glow", (0, -2.6, 1.4), (7.0, 0.05, 2.8), P["win"]))
+    out.append(box("lobby_glow", (0, -2.2, 1.4), (7.0, 0.05, 2.8), rk.emission("lobby_soft", (1.0, 0.7, 0.4), 1.2)))
+    for x in (-2.2, 1.8):   # silhouettes of lobby furniture behind the glass
+        out.append(box("lobby_desk_sil", (x, -2.5, 0.55), (1.6, 0.5, 1.1), mat("lobby_sil", (0.08, 0.07, 0.06), 0.7)))
     for x in (-3.5, -1.2, 1.2, 3.5):
         out.append(box("lobby_mull", (x, -2.95, 1.4), (0.08, 0.08, 2.8), rail))
     # drive (wet asphalt) + kerbs + planting
