@@ -1,6 +1,6 @@
 # EscapeArtist_v011: the from-scratch rebuild (batch 1, film 34)
 
-**Status: client fix round 2 done (relayed by the director), ready for the director's watch.** Round 2 re-staged the key filing with real contact, made the boy's hand turn the gears and replaced the protest with a real-scale street protest (see "Fix round 2" below). `review/preview.mp4` is the preview of exactly this build: every 5th frame with the VO, watched start to finish, with the final camera and grip ranges (f221–421 and f2556–2741) spliced in from the same build.
+**Status: client fix round 3 done (relayed by the director), ready for the director's watch.** Round 3 fixed the boy's hand on the gear crank, the protest signs (attached to poles in the protesters' hands) and every hand grip, all checked in full-resolution 1080×1920 crops (see "Fix round 3" and `review/hands_*.jpg`). `review/preview.mp4` is the preview of exactly this build, every 5th frame with the VO, watched start to finish.
 
 One prisoner, one guard, the prisoner as a boy, four protesters, one continuous camera, built to the client's VO (the v010 recording, frames **1–2815** at 60 fps, 46.9 s). The render sheet is `SETTINGS.md`. Attribution, with ready-to-paste CC-BY lines, is in `CREDITS.md`. The beat frames are in `beats.json`. The scripts are in `scripts/`:
 - `00_textures`: the orange tee
@@ -60,6 +60,22 @@ One prisoner, one guard, the prisoner as a boy, four protesters, one continuous 
    - The signs are blank coloured boards. The camera is at eye height (about 1.65 m), 2 m from them.
 4. The earlier fixes are kept: both hands on the bars, faces in frame, the larger saw and tube, and the aged face.
 
+## Fix round 3 (client must-fixes, relayed by the director)
+1. **The boy's hand on the gears**
+   - **Before:** the pinch on a small knob came out malformed at full resolution.
+   - **Now:** the gear has a taller wooden crank handle with a red cap. His right hand holds it in a wrap grip: palm toward his left, fingers curled round it, thumb over the top, wrist straight. The hand follows the handle round.
+   - **Audit:** palm centre within 2.1 cm of the handle axis; wrist bend ≤ 43°.
+   - **Crops:** every 10 frames from f580 to f780 in `review/hands_boy_crank_f580-780.jpg`, plus the full frame `boy_crank_f0700_fullres.jpg`.
+2. **Protest signs**
+   - **Cause of the float:** the poles' pivot was at their middle, so the boards sat about 0.7 m above the poles and the hands were near the pole tops.
+   - **Poles now:** the pivot is at the foot. Each pole is 4.8 cm thick and dark, and the board is mounted on its top. The pole is a Child Of the right wrist (location only, so it stays upright).
+   - **Grips:** both hands are posed with a calibrated wrap grip, the pole across the palm and the thumb up. Prot2 carries his sign one-handed, his left arm relaxed.
+   - **Per-frame audit (f2560–2720):** sign-board bottom 2.8 cm from the pole axis; every palm 3.3–4.2 cm from the axis (the pole's radius is 2.4 cm); pole tilt 0°.
+3. **Wardrobe:** every protester wears a full tee to the jeans or shorts, with no midriff. The MakeHuman print is painted out.
+4. **All hands, checked in full-resolution crops**
+   - **Fixed:** the prisoner's bar grips (window, ending) now use the same calibrated wrap grip, and the fists close round the bars.
+   - **Passed:** the guard, the file grip, the desk hand, the key pinch, the door push, the running fists, the saw grip and the tube grip (`review/hands_bars_and_protest.jpg`).
+
 ## Known limits after this round
 - **No face:** the flights out of and back into the solitary window (about 43.0–43.9 s and 45.1–45.6 s) are short moves with no face. The corridor exit ends on his back, running into the bright doorway (about 35.5–36.3 s).
 - **Ageing:** clear at full resolution (see test frame 2780), modest at 270 px preview size.
@@ -74,13 +90,13 @@ Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (62 MB), opened
   - 1080 × 1920 at 100 %, 60 fps (fps_base 1.0), frames 1–2815;
   - PNG to `//render/EscapeArtist_v011_####.png`.
 - **Look**: AgX Punchy. Cycles 14 adaptive samples (threshold 0.08), OIDN, short light paths, persistent data on.
-- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 2, the protester wardrobe change and the tee-print removal. All are within the 120 s budget; none is black, empty or pink:
+- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 3 (the crank handle, the sign poles and the hand grips). All are within the 120 s budget; none is black, empty or pink:
 
 | Frame | Render time | Content |
 |---|---|---|
-| 300 | 77 s | filing the key in the vise (the first frame of the job, including scene sync) |
-| 1420 | 51 s | running outside the fence at night |
-| 2670 | 53 s | the street protest, four people with signs |
-| 2780 | 76 s | the ending: the aged man at the barred window, both hands on the bars |
+| 300 | 80 s | filing the key in the vise (the first frame of the job, including scene sync) |
+| 1420 | 53 s | running outside the fence at night |
+| 2670 | 55 s | the street protest, four people with signs |
+| 2780 | 79 s | the ending: the aged man at the barred window, both hands on the bars |
 
-- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, with the VO), watched start to finish. The last fixed ranges are spliced in from the same build.
+- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, with the VO), rendered in full from this build after fix round 3 and watched start to finish.
