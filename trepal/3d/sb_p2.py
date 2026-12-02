@@ -137,8 +137,10 @@ def s09(out):
     step = W((dx, dy + 0.15, 0))
     a = tk.Fig("duane", "teen", "teen")
     tk.seat(a, (step.x, step.y, 0.2), -90, feet_fwd=0.5, lean=30, hands=("thigh", "thigh"), look=(step.x, step.y - 2.0, 0.0))
-    b = tk.Fig("travis", "teen", "polo_green").place(tuple(W((dx + 1.6, dy - 0.55, 0))), 150).stand(lean=14, weight="R", look=(30, 0))
-    b.reach("L", tuple(W((dx + 1.9, dy - 0.03, 1.35))), elbow=(0.6, -0.2, -0.6))
+    b = tk.Fig("travis", "teen", "shirt_blue")
+    step2 = W((dx + 0.75, dy + 0.15, 0))
+    T.box("step2", (step2.x, step2.y - 0.05, 0.1), (0.7, 0.45, 0.2), T.tex("concrete_floor_02", 1.0))
+    tk.seat(b, (step2.x, step2.y, 0.2), -90, feet_fwd=0.5, lean=36, hands=("thigh", "thigh"), look=(step2.x, step2.y - 2.0, 0.0))
     rk.camera(tuple(W((dx - 2.4, dy - 5.2, 1.4))), tuple(W((dx + 0.5, dy - 0.3, 0.75))), lens=36)
     return finish(out, center=tuple(W((dx, dy, 0))), extent=7, fig_target=tuple(W((dx + 0.5, dy - 0.4, 0.8))), luma=20)
 
