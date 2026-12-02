@@ -475,10 +475,12 @@ def s33(out):
 
 @shot("P2-34")
 def s34(out):
+    """Dusk: the Carr house from above, every window dark, the family gone; sky glow behind the grove."""
     carr, trep = alt_world()
-    T.sun_key(elev=4, azim=-130, energy=0.8, color=(1.0, 0.4, 0.12))
+    T.sky_backdrop(center=(0, 0), dist=60, warm=(1.0, 0.5, 0.25), cool=(0.12, 0.14, 0.22), strength=1.0)
+    T.sun_key(elev=4, azim=-130, energy=0.8, color=(1.0, 0.5, 0.2))
     rk.camera((-20, -40, 24), (-6, -2, 0), lens=36)
-    return finish(out, center=(-6, -2, 0), extent=26, luma=12)
+    return finish(out, center=(-6, -2, 0), extent=26, luma=14, night=True)
 
 
 if __name__ == "__main__":
