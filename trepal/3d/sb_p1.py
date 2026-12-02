@@ -31,7 +31,7 @@ def alt_world(lit_trepal=False, lit_carr=False, grove=True, dress=True, seed=0):
     sand = T.tex("dense_sand", 0.25, (0.62, 0.64, 0.62)); grass = T.tex("sparse_grass", 0.3, (0.7, 0.78, 0.7))
     gm = T.mixed("yard", sand, grass)
     T.ground("ground", (0, 0), (120, 100), gm)
-    T.ground("road", (0, -15), (120, 5), T.tex("gravelly_sand", 0.3, (0.55, 0.56, 0.55)), z=0.01)
+    T.ground("road", (0, -15), (120, 5), T.tex("gravelly_sand", 0.3, (0.36, 0.37, 0.37)), z=0.01)
     g1, carr = T.ranch_house("carr", (-9, 0, 0), 0, lit=lit_carr, seed=1)
     g2, trep = T.ranch_house("trepal", (13, 3, 0), 0, w=12, d=8.5, carport=False, porch=False, lit=lit_trepal,
                              wall_tint=(0.85, 0.86, 0.82), seed=2)
@@ -394,7 +394,7 @@ def s22(out):
     T.sun_key(elev=6, azim=-120, energy=1.2, color=(1.0, 0.45, 0.15))
     W = carr["world"]
     rk.point("carr_porch_light", tuple(W((-14 * 0.12, -4.5 - 0.7, 2.4))), 150, (1.0, 0.6, 0.25), 0.1)
-    rk.camera((-36, -33, 14), (-8, 0, 0), lens=36)
+    rk.camera((-6, -40, 15), (-8, -1, 0), lens=36)
     return finish(out, center=(-8, 0, 0), extent=26, luma=13)
 
 
