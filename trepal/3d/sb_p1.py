@@ -249,8 +249,8 @@ def s13(out):
     """Morning: a family member walks down the drive to the mailbox (track)."""
     carr, trep = alt_world()
     T.sun_key(elev=24, azim=-60, energy=2.4)
-    f = tk.Fig("carr_m", "man", "work").place((-13.2, -10.6, 0), 180).stand(lean=6, weight="L", look=(15, 0))
-    f.reach("R", (-13.5, -11.85, 1.12), elbow=(0.5, 0.4, -1))
+    f = tk.Fig("carr_m", "man", "shirt_blue").place((-13.5, -11.1, 0), 0).stand(lean=6, weight="L", look=(12, 0))
+    f.reach("R", (-13.55, -12.5, 1.18), elbow=(0.5, 0.4, -1))
     rk.camera((-8.2, -14.6, 1.9), (-13.0, -10.0, 1.2), lens=32)
     return finish(out, center=(-10, -6, 0), extent=16, fig_target=(-13.2, -10.6, 1), luma=17)
 

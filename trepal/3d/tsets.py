@@ -307,15 +307,14 @@ def hedge(p0, p1, aid="shrub_02", spacing=0.9, height=1.6, seed=3):
 
 # ------------------------------------------------------------------------------------------------ props
 def mailbox(loc, rz=0.0):
+    """Rural mailbox on a wooden post (built in place; the box runs along +-Y, the door faces the road at -Y)."""
     m_ = mat("mailbox_metal", (0.55, 0.55, 0.52), 0.4, 0.7)
-    post = box("mb_post", (loc[0], loc[1], loc[2] + 0.55), (0.1, 0.1, 1.1), tex("wood_floor_worn", 1.0) if False else mat("post_wood", (0.3, 0.25, 0.18), 0.8))
-    b = cyl("mb_box", (loc[0], loc[1] - 0.25, loc[2] + 1.15), (loc[0], loc[1] + 0.25, loc[2] + 1.15), 0.11, m_, verts=24)
-    flag = box("mb_flag", (loc[0] + 0.12, loc[1] + 0.1, loc[2] + 1.25), (0.01, 0.04, 0.18), mat("flag_grey", (0.5, 0.5, 0.48), 0.5))
-    g = empty("mailbox", loc);
-    for o in (post, b, flag):
-        o.parent = g; o.matrix_parent_inverse = g.matrix_world.inverted()
-    g.rotation_euler.z = math.radians(rz)
-    return g, flag
+    x, y, z = loc
+    post = box("mb_post", (x, y, z + 0.55), (0.1, 0.1, 1.1), mat("post_wood", (0.3, 0.25, 0.18), 0.8))
+    arm = box("mb_arm", (x, y - 0.1, z + 1.05), (0.12, 0.45, 0.06), mat("post_wood", (0.3, 0.25, 0.18), 0.8))
+    b = cyl("mb_box", (x, y - 0.32, z + 1.18), (x, y + 0.12, z + 1.18), 0.11, m_, verts=24)
+    flag = box("mb_flag", (x + 0.12, y + 0.02, z + 1.27), (0.01, 0.04, 0.18), mat("flag_grey", (0.5, 0.5, 0.48), 0.5))
+    return b, flag
 
 
 def sun_key(elev=32, azim=-55, energy=2.2, color=(1.0, 0.62, 0.22), angle=2.0):
