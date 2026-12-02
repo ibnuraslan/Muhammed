@@ -268,7 +268,9 @@ def beaker(loc, h=0.14, r=0.045, water=0.6):
     gl.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
     b = T.lathe("beaker", [(0.0, 0.0), (r, 0.0), (r, h), (r + 0.006, h + 0.004)], gl, loc, seg=40)
     w = rk.mat("water", (0.9, 0.95, 0.95), 0.0); w.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
-    w.node_tree.nodes["Principled BSDF"].inputs['IOR'].default_value = 1.33
+    w.node_tree.nodes["Principled BSDF"].inputs['IOR'].default_value = 1.03       # clear read, no lens inversion
+    gl.node_tree.nodes["Principled BSDF"].inputs['IOR'].default_value = 1.05
+    w.node_tree.nodes["Principled BSDF"].inputs['Base Color'].default_value = (0.85, 0.92, 0.95, 1)
     T.lathe("beaker_water", [(0.0, 0.003), (r - 0.003, 0.003), (r - 0.003, h * water), (0.0, h * water)], w, loc, seg=40)
     return b
 
