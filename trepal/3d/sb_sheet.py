@@ -42,6 +42,19 @@ def disclaimer_mock(prev):
     return base
 
 
+def photo_slot(r):
+    """Empty, labelled real-photo slot (never a render, never a generated likeness)."""
+    import re
+    nm = re.search(r'photo\("([^"]+)"', r["ov"]); nm = nm.group(1) if nm else "?"
+    im = Image.new("RGB", (960, 540), (14, 14, 16)); d = ImageDraw.Draw(im)
+    d.rectangle([330, 90, 630, 450], outline=(200, 196, 180), width=2)
+    d.text((345, 250), "REAL PHOTO SLOT", font=F(30), fill=(200, 196, 180))
+    d.text((345, 290), nm.upper(), font=F(24), fill=YEL)
+    d.text((345, 330), "empty until a usable photo", font=M(16), fill=(150, 146, 136))
+    d.text((345, 352), "is sourced and cleared", font=M(16), fill=(150, 146, 136))
+    return im
+
+
 def outro_mock():
     im = Image.new("RGB", (960, 540), (6, 6, 6))
     lg = os.path.join(TR, "..", "brand", "seldom_logo.png")
@@ -59,6 +72,8 @@ def plates():
             im = Image.open(p).convert("RGB")
         elif "disclaimer" in r["ov"]:
             im = disclaimer_mock(prev)
+        elif r["kind"] == "PHO":
+            im = photo_slot(r)
         elif "outro" in r["ov"]:
             im = outro_mock()
         else:
