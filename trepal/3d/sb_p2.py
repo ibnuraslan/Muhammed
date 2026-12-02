@@ -330,13 +330,16 @@ def s23(out):
 def s24(out):
     """Low 3/4 macro on the pillow (not top-down), a few strands of hair; no head in frame."""
     T.ward("ward", beds=1, occupied=False)
-    hair = rk.mat("hair_strand", (0.12, 0.09, 0.06), 0.5)
+    hair = rk.mat("hair_strand", (0.16, 0.12, 0.08), 0.45)
     rng = random.Random(5)
-    for i in range(7):
-        p0 = Vector((-1.2 + rng.uniform(-0.12, 0.12), 2.15 + rng.uniform(-0.08, 0.08), 0.805))
-        d = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(0.08, 0.16)
-        T.cyl("hair", p0, p0 + d, 0.0009, hair, verts=5, caps=False)
-    rk.camera((-0.7, 1.55, 1.0), (-1.2, 2.15, 0.8), lens=60, fstop=3.0)
+    for i in range(9):     # curved strands lying on the pillow top (z of pillow top ~0.8)
+        p0 = Vector((-1.2 + rng.uniform(-0.1, 0.1), 2.12 + rng.uniform(-0.07, 0.07), 0.802))
+        a = rng.uniform(0, 2 * math.pi); bend = rng.uniform(-0.6, 0.6); L = rng.uniform(0.09, 0.17); prev = p0
+        for k in range(1, 9):
+            t = k / 8
+            q = p0 + Vector((math.cos(a + bend * t) * L * t, math.sin(a + bend * t) * L * t, 0.0004 * math.sin(t * 9)))
+            T.cyl("hair", prev, q, 0.0005, hair, verts=5, caps=False); prev = q
+    rk.camera((-0.82, 1.72, 0.98), (-1.2, 2.12, 0.8), lens=70, fstop=5.6)
     return finish(out, center=(-1.2, 2.1, 0.8), extent=2, luma=22)
 
 
