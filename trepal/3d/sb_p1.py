@@ -119,8 +119,11 @@ def s04(out):
     """Whip pan lands on the stage: an actor in a suit staggers back toward the chaise, hand to chest (game
     theatre) under a stage spot; guests' backs in the foreground turn to watch."""
     B = T.banquet()
-    a = tk.Fig("actor", "man", "suit").place((0.9, 4.7, 0.5), 200).stand(lean=-14, weight="R", look=(-20, 15))
-    a.reach("R", (0.82, 4.55, 1.85), elbow=(0.6, -0.2, -1)); a.reach("L", (1.6, 4.4, 1.6), elbow=(-0.3, 0.6, -0.5))
+    a = tk.Fig("actor", "man", "suit").place((0.9, 4.5, 0.5), 15).stand(lean=-16, weight="R", look=(-18, -10))
+    a.reach("R", (0.86, 4.32, 1.78), elbow=(0.6, 0.2, -1)); a.reach("L", (1.55, 4.3, 1.55), elbow=(0.6, 0.4, -0.5))
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith("vintage_day_bed"):
+            T.clay_override([o], rk.mat("daybed_fabric", (0.45, 0.42, 0.36), 0.8))
     rk.spot("stage_spot", (2.5, 1.0, 4.5), (0.8, 4.7, 1.2), 1600, (1.0, 0.8, 0.55), 22, 0.35, 0.1)
     for i, (x, y, hd) in enumerate(((2.2, 1.9, 200), (3.1, 2.5, 190), (-0.6, 2.2, 165))):
         tk.Fig(f"watch{i}", ["man", "woman", "heavy"][i], ["shirt", "w_blouse", "stripe"][i]).place((x, y, 0), hd).stand(weight="LR"[i % 2], look=(-5, 0))

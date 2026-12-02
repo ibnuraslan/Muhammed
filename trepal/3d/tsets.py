@@ -620,7 +620,9 @@ def banquet(tables=((0, 0), (2.9, 1.5), (-2.9, 1.3), (1.5, -2.4), (-1.8, -2.6), 
     out.append(box("stage", (0, 5.2, 0.25), (7, 3.0, 0.5), wood, bevel=0.01))
     out.append(box("lectern", (2.4, 5.6, 1.05), (0.6, 0.45, 1.1), wood, bevel=0.01))
     try:
-        out.append(tk.ph("vintage_day_bed", (-0.6, 5.3, 0.5), width=1.9)[0])
+        db = tk.ph("vintage_day_bed", (-0.6, 5.3, 0.5), width=1.9)
+        clay_override([db[0]], mat("daybed_fabric", (0.45, 0.42, 0.36), 0.8))
+        out.append(db[0])
     except Exception as e:
         print("daybed skip", e)
     try:
