@@ -299,7 +299,7 @@ def s19(out):
         T.box("cryst_pile", (0.035 + rng.uniform(-0.01, 0.01), -0.1 + rng.uniform(-0.006, 0.006), 1.2), (0.004, 0.004, 0.003), crys)
     for nm, loc, tgt, e in (("side", (-0.9, -0.1, 1.1), (0, -0.1, 1.02), 120), ("rim", (0.5, 0.4, 1.3), (0, -0.1, 1.05), 40), ("fill", (0.3, -0.9, 1.2), (0, -0.1, 1.02), 15)):
         l = rk.area(nm, loc, tgt, 0.4, e, (1.0, 0.95, 0.88)); l.visible_camera = False
-    rk.camera((0.04, -0.85, 1.08), (0.04, -0.1, 1.08), lens=65, fstop=8.0)
+    rk.camera((0.08, -1.05, 1.1), (0.08, -0.1, 1.08), lens=50, fstop=8.0)
     return finish(out, center=(0, 0, 1), extent=2, luma=34)
 
 
