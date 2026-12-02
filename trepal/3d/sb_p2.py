@@ -212,7 +212,7 @@ def s15(out):
 def s16(out):
     T.box("desk", (0, 0, 0.73), (1.4, 0.8, 0.04), T.tex("wood_floor", 1.2, (0.55, 0.42, 0.3)))
     T.plane_uv("pad", (0.0, 0.0, 0.752), (0.21, 0.29), T.img_mat("notepad.png", 0.7, "pad"), rot=(0, 0, math.radians(8)))
-    pen = T.cyl("pen", (0.05, -0.08, 0.758), (0.17, 0.05, 0.765), 0.005, rk.mat("pen", (0.1, 0.1, 0.12), 0.3))
+    pen = T.cyl("pen", (0.06, -0.12, 0.757), (0.2, -0.17, 0.757), 0.005, rk.mat("pen", (0.1, 0.1, 0.12), 0.3))
     bpy.ops.mesh.primitive_torus_add(major_radius=0.035, minor_radius=0.0012, location=(0.02, 0.02, 0.753))
     ring = bpy.context.active_object; ring.scale = (1.8, 1.0, 1.0); ring.data.materials.append(rk.mat("ink", (0.05, 0.06, 0.12), 0.4))
     rk.area("k", (0.4, -0.5, 1.4), (0, 0, 0.75), 0.6, 30, (1.0, 0.8, 0.55))
