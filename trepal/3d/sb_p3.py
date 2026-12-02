@@ -214,17 +214,30 @@ def s13(out):
     return finish(out, center=(tx, ty, 0), extent=5, luma=17)
 
 
+def fridge_interior(full=6, extra=False):
+    """Inside a 1980s fridge: liner walls, glass shelves, the cardboard carrier of cola bottles, milk, jars, the
+    open door edge with its shelves at frame right, cold interior light."""
+    w = rk.mat("fridge_in", (0.82, 0.82, 0.8), 0.4)
+    T.box("f_back", (0, 0.32, 0.6), (0.7, 0.02, 1.2), w); T.box("f_l", (-0.35, 0, 0.6), (0.02, 0.66, 1.2), w); T.box("f_r", (0.35, 0, 0.6), (0.02, 0.66, 1.2), w)
+    T.box("f_floor", (0, 0, -0.01), (0.7, 0.66, 0.02), w)
+    for z in (0.42, 0.8):
+        T.box("f_shelf", (0, 0, z), (0.7, 0.64, 0.012), rk.mat("f_glass", (0.85, 0.9, 0.9), 0.05, alpha=0.5))
+    T.carrier8((0.02, 0.08, 0.0), rz=0, empties=0, full=full, broken=0)
+    T.box("milk", (-0.22, -0.12, 0.13), (0.1, 0.1, 0.25), rk.mat("milk_carton", (0.85, 0.83, 0.8), 0.6))
+    T.lathe("jar", [(0, 0), (0.04, 0), (0.04, 0.12), (0, 0.12)], rk.mat("jar_glass", (0.8, 0.82, 0.8), 0.05), (0.22, -0.15, 0.43))
+    if extra:
+        for i, x in enumerate((-0.2, 0.0, 0.2)):
+            T.lathe(f"cont{i}", [(0, 0), (0.07, 0), (0.07, 0.08), (0, 0.08)], rk.mat("tupper", (0.7, 0.72, 0.68), 0.4), (x, 0.0, 0.81))
+        T.try_ph("food_apple_01", (-0.1, -0.15, 0.43), height=0.07)
+    door = rk.mat("fridge_door_in", (0.78, 0.74, 0.62), 0.4)
+    T.box("door_edge", (0.55, -0.45, 0.6), (0.05, 0.7, 1.2), door, rot=(0, 0, math.radians(-70)))
+    rk.area("fridge_lamp", (0, 0.0, 1.15), (0, 0, 0), 0.25, 40, (0.85, 0.93, 1.0))
+
+
 @shot("P3-14")
 def s14(out):
     """Inside the fridge, cold light: the carrier with more bottles behind milk and jars."""
-    w = rk.mat("fridge_in", (0.82, 0.82, 0.8), 0.4)
-    T.box("f_back", (0, 0.32, 0.6), (0.7, 0.02, 1.2), w); T.box("f_l", (-0.35, 0, 0.6), (0.02, 0.66, 1.2), w); T.box("f_r", (0.35, 0, 0.6), (0.02, 0.66, 1.2), w)
-    for z in (0.0, 0.42):
-        T.box("f_shelf", (0, 0, z), (0.7, 0.64, 0.012), rk.mat("f_glass", (0.85, 0.9, 0.9), 0.05, alpha=0.5))
-    T.carrier8((0.02, 0.06, 0.006), rz=0, empties=0, full=6, broken=0)
-    T.box("milk", (-0.22, -0.12, 0.13), (0.1, 0.1, 0.25), rk.mat("milk_carton", (0.85, 0.83, 0.8), 0.6))
-    T.lathe("jar", [(0, 0), (0.04, 0), (0.04, 0.12), (0, 0.12)], rk.mat("jar_glass", (0.8, 0.82, 0.8), 0.05), (0.22, -0.15, 0.43))
-    rk.area("fridge_lamp", (0, 0.0, 1.15), (0, 0, 0), 0.25, 40, (0.85, 0.93, 1.0))
+    fridge_interior(full=6)
     rk.camera((0.05, -0.9, 0.45), (0.0, 0.05, 0.18), lens=35, fstop=5.6)
     return finish(out, center=(0, 0, 0.4), extent=2, luma=22)
 

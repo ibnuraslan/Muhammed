@@ -451,12 +451,11 @@ def s31(out):
 
 @shot("P2-32")
 def s32(out):
-    K = T.kitchen()
-    fx, fy, _ = K["fridge"]
-    rk.area("fridge_light", (fx, fy - 0.2, 1.5), (fx, fy - 1.5, 1.0), 0.4, 50, (0.85, 0.92, 1.0))
-    g, b = T.carrier8((fx + 0.1, fy - 1.4, 0), rz=10, empties=0, full=8, broken=0)
-    rk.camera((fx - 1.6, fy - 2.6, 1.3), (fx, fy - 0.8, 0.8), lens=36)
-    return finish(out, center=(fx, fy, 0), extent=5, luma=17)
+    """The fridge swings open on ordinary groceries; the carton of cola bottles sits at the back."""
+    from sb_p3 import fridge_interior
+    fridge_interior(full=6, extra=True)
+    rk.camera((0.2, -0.95, 0.62), (0.0, 0.05, 0.28), lens=32, fstop=5.6)
+    return finish(out, center=(0, 0, 0.4), extent=2, luma=20)
 
 
 @shot("P2-33")
