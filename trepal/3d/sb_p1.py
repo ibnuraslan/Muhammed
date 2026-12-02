@@ -158,10 +158,10 @@ def s05(out):
 def s06(out):
     """Trepal at the side table arranging stacks of booklets; seen 3/4 from behind through out-of-focus guests."""
     B = T.banquet()
-    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.75, 0), 180).stand(lean=16, weight="L", look=(38, 0))
+    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.75, 0), 0).stand(lean=16, weight="L", look=(18, 0))
     t.reach("R", (-6.75, 4.1, 0.86), elbow=(0.5, 0.5, -1)); t.reach("L", (-6.25, 4.1, 0.86), elbow=(0.5, 0.5, -1))
     banquet_people(B, n_seated=8, seed=11)
-    g1 = tk.Fig("fg1", "man", "suit").place((-3.7, 1.6, 0), 60).stand(weight="R")
+    g1 = tk.Fig("fg1", "man", "suit").place((-3.35, 1.5, 0), 60).stand(weight="R")
     rk.camera((-3.0, 0.2, 1.7), (-6.4, 4.3, 1.1), lens=55, fstop=2.8, focus=5.2)
     return finish(out, center=(-5, 3, 0), extent=8, fig_target=(-6.5, 4.6, 1.2), luma=15, key_from=(2.5, -3, 3))
 
@@ -193,8 +193,8 @@ def s07(out):
 def s08(out):
     """Trepal hands a booklet to a guest at the side table (orbit R)."""
     B = T.banquet()
-    t = tk.Fig("trepal", "man", "polo").place((-6.55, 4.6, 0), 160).stand(weight="L", look=(15, -20))
-    g = tk.Fig("guest", "woman", "w_blouse").place((-5.95, 3.3, 0), -20).stand(weight="R", look=(10, 15))
+    t = tk.Fig("trepal", "man", "polo").place((-6.55, 4.6, 0), 20).stand(weight="L", look=(15, 0))
+    g = tk.Fig("guest", "woman", "w_blouse_rose").place((-5.95, 3.3, 0), 200).stand(weight="R", look=(10, 0))
     hp = Vector((-6.25, 3.95, 1.1))
     t.reach("R", hp + Vector((-0.05, 0.06, 0)), elbow=(0.6, 0.5, -1)); g.reach("L", hp + Vector((0.07, -0.05, 0)), elbow=(0.6, 0.5, -1))
     T.box("handed_booklet", tuple(hp), (0.21, 0.28, 0.012), T.img_mat("booklet_page.png", 0.7, "bk2"), rot=(math.radians(70), 0, math.radians(30)))
@@ -213,7 +213,7 @@ def s09(out):
     rk.spot("gk_key", (1.5, -0.5, 2.6), (3.4, -1.95, 1.0), 300, (1.0, 0.85, 0.65), 20, 0.5, 0.1)
     tk.seat(gk, (3.4, -1.95, 0.47), 10, hands=("thigh", (3.95, -1.85, 0.86)), lean=4, look=(-6.5, 4.5, 1.6))
     T.glass_tumbler("gk_glass", (3.97, -1.84, 0.765))
-    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.75, 0), 200).stand(weight="L", look=(20, 0))
+    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.75, 0), 20).stand(weight="L", look=(15, 0))
     rk.camera((-2.6, 2.6, 1.55), (3.5, -1.85, 1.05), lens=75, fstop=2.8, focus=7.55)
     return finish(out, center=(0, 1, 0), extent=12, fig_target=(3.4, -1.9, 1.0), luma=15, key_from=(-4, 3, 3))
 

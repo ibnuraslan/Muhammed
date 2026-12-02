@@ -234,7 +234,7 @@ def p6_19(out):
 @shot("P6-20")
 def p6_20(out):
     B = T.banquet()
-    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.6, 0), 180).stand(lean=14, weight="L", look=(35, 0))
+    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.6, 0), 0).stand(lean=14, weight="L", look=(18, 0))
     t.reach("R", (-6.75, 4.1, 0.86), elbow=(0.5, 0.5, -1)); t.reach("L", (-6.25, 4.1, 0.86), elbow=(0.5, 0.5, -1))
     g = tk.Fig("goreck", "woman", "w_blouse_cream").place((-3.8, 0.9, 0), 225).stand(weight="R", look=(5, 0))
     rk.camera((-2.9, -0.4, 1.65), (-6.3, 4.3, 1.1), lens=60, fstop=2.8, focus=5.7)
