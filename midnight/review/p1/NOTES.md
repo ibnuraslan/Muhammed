@@ -2,7 +2,7 @@
 
 v3 (hub notes): P1-21/22 district = real SF open-data outline, smoothed (60 m opening), bevelled, faint street grid. It is
 North Beach / Telegraph Hill, not Marina/Cow Hollow: 225 Chestnut St geocodes to Telegraph Hill (OSM, 37.80431, -122.40715).
-P1-14 eagle-topped shield badge with embossed rim and seal (no text/insignia) in an open stitched wallet with a blank ID card.
+P1-14 (v3.1) classic US shield badge: symmetric pointed shield, raised scalloped rim, star-ringed seal, small perched eagle, polished brass, low 3/4 with specular; no text or real insignia.
 P1-07 dosing moved to the drinks console: pinch grip, dropper tip 2 cm above the rim, drop mid-air.
 
 

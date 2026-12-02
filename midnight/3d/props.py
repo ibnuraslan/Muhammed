@@ -375,46 +375,87 @@ def _poly_obj(name, pts, z0, z1, m, bevel=0.0008):
     return o
 
 
-def _shield_outline(w=0.05, h=0.058, n=40):
-    """Classic US federal badge shield: flat top with notched shoulders, convex sides, pointed base."""
-    pts = []
-    for i in range(n + 1):                       # right side, top -> point
+def _shield_outline(w=0.05, h=0.06, n=36):
+    """Classic US federal shield: flat top with small notched corners, straight sides for the upper half,
+    then convex curves meeting in a point at the base. Symmetric. Counter-clockwise from the top-left."""
+    half = w / 2; top = h / 2; mid = top - h * 0.45
+    right = [(half - 0.004, top), (half - 0.004, top - 0.003), (half, top - 0.004), (half, mid)]
+    for i in range(1, n + 1):
         t = i / n
-        x = w / 2 * (1 - t ** 2.2) * (1.0 + 0.12 * math.sin(math.pi * t))
-        y = h / 2 - t * h
-        pts.append((x, y))
-    left = [(-x, y) for x, y in reversed(pts[:-1])]
-    top = [(-w / 2, h / 2), (-w * 0.3, h / 2 + 0.003), (-w * 0.12, h / 2 - 0.002), (0, h / 2 + 0.004),
-           (w * 0.12, h / 2 - 0.002), (w * 0.3, h / 2 + 0.003)]
-    return top + pts + left[:-1]
+        x = half * (1 - t) ** 0.85 * (1 + 0.0 * t)
+        y = mid - (mid + top) * 0.0 - t * (mid + h / 2)
+        right.append((x * (1 - 0.15 * math.sin(math.pi * t) * 0) , y))
+    left = [(-x, y) for x, y in reversed(right[:-1])]
+    pts = left[:-1] + [(-half + 0.004, top)] + right[:]
+    # de-duplicate the apex
+    out = []
+    for p_ in pts:
+        if not out or (abs(out[-1][0] - p_[0]) > 1e-6 or abs(out[-1][1] - p_[1]) > 1e-6):
+            out.append(p_)
+    return [p_ for p_ in reversed(out)]
 
 
-def _eagle_outline(s=0.042, n=30):
-    """Stylised spread-wing eagle crest: broad swept wings with three feather notches on the lower edge, rounded head."""
-    up, lo = [], []
-    for i in range(n + 1):
-        t = i / n
-        up.append((t, 0.18 + 0.34 * math.sin(math.pi * 0.5 * min(1.0, t * 1.25)) - 0.1 * t ** 3))
-        notch = 0.05 * abs(math.sin(t * math.pi * 3.5)) * (t > 0.25)
-        lo.append((t, 0.06 + 0.22 * t ** 1.6 - notch))
-    right = [(x * s, y * s) for x, y in lo] + [(x * s, y * s) for x, y in reversed(up)]
-    head = [(0.1 * s * math.cos(a), (0.48 + 0.1 * math.sin(a)) * s) for a in [math.pi * k / 12 for k in range(0, 13)]]
-    left = [(-x, y) for x, y in reversed(right)]
-    return right + head + left
+def _star(r=0.0018, ri=0.0008):
+    return [((r if k % 2 == 0 else ri) * math.cos(math.pi / 2 + k * math.pi / 5), (r if k % 2 == 0 else ri) * math.sin(math.pi / 2 + k * math.pi / 5)) for k in range(10)]
+
+
+def _rim_curve(name, pts, z, r, m, scallop=0.0009, k=46):
+    """A raised scalloped bead running round an outline (curve with a round bevel)."""
+    import itertools
+    # resample the outline evenly
+    seg = list(zip(pts, pts[1:] + pts[:1])); L = sum(math.dist(a, b) for a, b in seg)
+    n = 220; out = []
+    for i in range(n):
+        d = L * i / n; acc = 0
+        for a_, b_ in seg:
+            sl = math.dist(a_, b_)
+            if acc + sl >= d:
+                t = (d - acc) / max(sl, 1e-9); out.append((a_[0] + (b_[0] - a_[0]) * t, a_[1] + (b_[1] - a_[1]) * t)); break
+            acc += sl
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 4
+    sp = cu.splines.new('POLY'); sp.points.add(len(out) - 1)
+    for i, (x, y) in enumerate(out):
+        sp.points[i].co = (x, y, z + scallop * abs(math.sin(i / n * k * math.pi)), 1)
+    sp.use_cyclic_u = True
+    o = bpy.data.objects.new(name, cu); bpy.context.collection.objects.link(o); cu.materials.append(m)
+    return o
+
+
+def _eagle(name, c, m, s=1.0):
+    """Small perched eagle, wings spread and raised (stylised, smooth)."""
+    c = V(c); o = []
+    o.append(sphere(name + "_body", c + V((0, 0, 0.004 * s)), 0.0045 * s, m, scale=(0.8, 0.6, 1.3)))
+    o.append(sphere(name + "_head", c + V((0, -0.001 * s, 0.0105 * s)), 0.0026 * s, m))
+    o.append(sphere(name + "_beak", c + V((0.0022 * s, -0.0012 * s, 0.0102 * s)), 0.0011 * s, m, scale=(1.4, 1, 0.8)))
+    for sd in (-1, 1):
+        wing = [(0, 0), (0.006, 0.0035), (0.012, 0.009), (0.0165, 0.012), (0.017, 0.0085), (0.0145, 0.0055), (0.0155, 0.004),
+                (0.0125, 0.0025), (0.013, 0.0008), (0.009, 0.0005), (0.0045, -0.001)]
+        wpts = [(c.x + sd * (0.002 * s + x * s), c.y, ) for x, y in wing]
+        bm = bmesh.new()
+        vs = [bm.verts.new((c.x + sd * (0.002 + x) * s, c.y + 0.0005, c.z + (0.003 + y) * s)) for x, y in wing]
+        f = bm.faces.new(vs if sd > 0 else list(reversed(vs)))
+        r_ = bmesh.ops.extrude_face_region(bm, geom=[f])
+        for v in [e for e in r_["geom"] if isinstance(e, bmesh.types.BMVert)]:
+            v.co.y -= 0.0012 * s
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        me = bpy.data.meshes.new(name + f"_wing{sd}"); bm.to_mesh(me); bm.free()
+        ob = bpy.data.objects.new(name + f"_wing{sd}", me); bpy.context.collection.objects.link(ob); me.materials.append(m)
+        bv = ob.modifiers.new("bev", "BEVEL"); bv.width = 0.0004; bv.segments = 2
+        o.append(ob)
+    # perch: a small ball under the feet
+    o.append(sphere(name + "_perch", c + V((0, 0, -0.0005 * s)), 0.003 * s, m, scale=(1.6, 1, 0.6)))
+    return o
 
 
 def fed_badge(name, c, rz=0.0, s=1.0):
-    """A 1950s federal agent's badge (generic: eagle-topped shield, embossed rim, central seal, no text or real
-    insignia) in an open leather wallet with stitching and a blank ID card under a celluloid window."""
-    gold = mat("badge_gold", (0.92, 0.7, 0.32), 0.22, 1.0)
-    p = gold.node_tree.nodes["Principled BSDF"]; N = gold.node_tree.nodes; L = gold.node_tree.links
-    nz = N.new("ShaderNodeTexNoise"); nz.inputs['Scale'].default_value = 900.0; bp = N.new("ShaderNodeBump")
-    bp.inputs['Strength'].default_value = 0.08; L.new(nz.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs['Normal'], p.inputs['Normal'])
-    gold_dk = mat("badge_gold_dark", (0.55, 0.38, 0.15), 0.38, 1.0)
+    """1950s US federal agent's shield badge (generic: no text, no real insignia): symmetric pointed shield, raised
+    scalloped rim, central round seal ringed with stars, a small eagle perched on top with wings spread; polished
+    brass; in an open stitched leather wallet with a blank ID card."""
+    brass = mat("badge_brass", (0.95, 0.72, 0.36), 0.16, 1.0)
+    brass_dk = mat("badge_brass_dk", (0.62, 0.43, 0.18), 0.32, 1.0)
     lea = mk.tex_mat("brown_leather", 1.2, tint=(0.32, 0.2, 0.12))
     stitch = mat("stitch", (0.75, 0.65, 0.45), 0.7)
     o = []
-    # wallet: two leaves, open flat, a soft fold between
     for k, x0 in enumerate((-0.0505, 0.0505)):
         o.append(box(name + f"_leaf{k}", (x0, 0, 0.003), (0.098, 0.075, 0.006), lea, bevel=0.0025))
         for j in range(18):
@@ -422,24 +463,27 @@ def fed_badge(name, c, rz=0.0, s=1.0):
             for yy in (-0.0335, 0.0335):
                 o.append(box(name + f"_st{k}{j}{yy}", (xx, yy, 0.0062), (0.0028, 0.0008, 0.0005), stitch))
     o.append(cyl(name + "_fold", (0, -0.037, 0.004), (0, 0.037, 0.004), 0.004, lea, 16))
-    # ID side: blank card under a clear window
     o.append(box(name + "_card", (0.0505, 0, 0.0066), (0.08, 0.052, 0.0008), mat("id_card2", (0.9, 0.86, 0.74), 0.55)))
-    for k in range(4):     # blank typed-line placeholders (no text)
-        o.append(box(name + f"_line{k}", (0.062, 0.012 - k * 0.008, 0.00705), (0.034, 0.0016, 0.0002), mat("id_ink", (0.35, 0.33, 0.3), 0.7)))
     o.append(box(name + "_photo_blank", (0.032, 0.004, 0.0072), (0.024, 0.03, 0.0003), mat("id_blank", (0.6, 0.58, 0.52), 0.7)))
-    # badge on the left leaf
-    bx = -0.0505
-    sh = _shield_outline()
-    o.append(_poly_obj(name + "_shield", [(bx + x, y - 0.004) for x, y in sh], 0.006, 0.0085, gold))
-    inner = [(bx + x * 0.84, y * 0.84 - 0.004) for x, y in sh]
-    o.append(_poly_obj(name + "_field", inner, 0.0085, 0.0089, gold_dk, bevel=0.0003))
-    o.append(_poly_obj(name + "_eagle", [(bx + x, y + 0.019) for x, y in _eagle_outline()], 0.006, 0.0094, gold))
-    seal = lathe(name + "_seal", [(0.0, 0.0089), (0.012, 0.0089), (0.0125, 0.0097), (0.0115, 0.0102), (0.0, 0.0104)], gold, (bx, -0.006, 0))
-    o.append(seal)
-    for k in range(5):                              # star points on the seal (generic)
-        a = math.pi / 2 + k * 2 * math.pi / 5
-        o.append(box(name + f"_ray{k}", (bx + math.cos(a) * 0.0055, -0.006 + math.sin(a) * 0.0055, 0.0106), (0.0022, 0.0075, 0.0006), gold,
-                     rot=(0, 0, a - math.pi / 2)))
+    for k in range(4):
+        o.append(box(name + f"_line{k}", (0.062, 0.012 - k * 0.008, 0.00705), (0.034, 0.0016, 0.0002), mat("id_ink", (0.35, 0.33, 0.3), 0.7)))
+    bx, by = -0.0505, -0.006
+    sh = [(bx + x, by + y) for x, y in _shield_outline()]
+    o.append(_poly_obj(name + "_shield", sh, 0.006, 0.0082, brass_dk, bevel=0.0006))
+    o.append(_rim_curve(name + "_rim", sh, 0.0084, 0.0011, brass))
+    inner = [(bx + x * 0.8, by + y * 0.8 - 0.001) for x, y in _shield_outline()]
+    o.append(_rim_curve(name + "_rim2", inner, 0.0084, 0.0005, brass, scallop=0.0, k=1))
+    sc = (bx, by - 0.002)
+    o.append(lathe(name + "_seal", [(0.0, 0.0082), (0.0135, 0.0082), (0.014, 0.0092), (0.0128, 0.0098), (0.0105, 0.0098),
+                                    (0.0102, 0.0094), (0.0, 0.0094)], brass, (sc[0], sc[1], 0)))
+    for k in range(13):
+        a = math.pi / 2 + k * 2 * math.pi / 13
+        o.append(_poly_obj(name + f"_star{k}", [(sc[0] + 0.0118 * math.cos(a) + x * 0.55, sc[1] + 0.0118 * math.sin(a) + y * 0.55) for x, y in _star()],
+                           0.0097, 0.01, brass, bevel=0.0))
+    o.append(_poly_obj(name + "_cstar", [(sc[0] + x * 3.2, sc[1] + y * 3.2) for x, y in _star()], 0.0094, 0.0101, brass, bevel=0.0002))
+    o += _eagle(name + "_eagle", (bx, by + 0.031, 0.0075), brass, 1.0)
+    for e in o[-6:]:
+        e.rotation_euler.x = 0.0
     g = group(name, o, c, math.radians(rz))
     g.scale = (s, s, s)
     return g

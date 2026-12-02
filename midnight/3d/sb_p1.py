@@ -255,9 +255,9 @@ def badge(c, rz=0.0):
 def s14():
     S = desk_scene(); t = S["top"]
     PR.fed_badge("badge", (0.05, -0.1, t + 0.006), rz=-8)
-    mk.spot("badge_kiss", (-0.25, -0.45, t + 0.55), (0.05, -0.1, t), 70, (1.0, 0.85, 0.6), 10)
+    mk.spot("badge_kiss", (-0.25, -0.45, t + 0.55), (-0.05, -0.1, t), 160, (1.0, 0.85, 0.6), 8)
     mk.spot("badge_rim", (0.4, 0.3, t + 0.3), (0.05, -0.1, t), 30, (1.0, 0.7, 0.35), 10)
-    mk.area("badge_soft", (0.02, 0.15, t + 0.35), (0.0, -0.1, t), 0.5, 7, (1.0, 0.85, 0.65))
+    mk.area("badge_spec", (0.05, 0.2, t + 0.25), (0.0, -0.1, t), 0.12, 2.5, (1.0, 0.92, 0.8))
     h, hm = mk.asset("ph_dummy", (0, 0, 0)) if False else (None, None)
     w = mk.Person("hatonly", sex="m", hat=True)
     # use just the hat: move it onto the desk, drop the man
@@ -270,7 +270,7 @@ def s14():
         if o is not hat:
             bpy.data.objects.remove(o, do_unlink=True)
     PR.paper_sheet("casefile", (0.35, 0.05, t + 0.008), 0.24, 0.31, rot=(0, 0, 0.15), col=(0.75, 0.62, 0.42))
-    mk.camera((0.08, -0.3, t + 0.3), (0.035, -0.09, t + 0.005), lens=55, fstop=8.0)
+    mk.camera((-0.02, -0.33, t + 0.14), (-0.005, -0.1, t + 0.008), lens=60, fstop=8.0)
     finish("P1-14", "macro")
 
 
