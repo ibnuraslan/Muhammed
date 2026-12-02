@@ -138,3 +138,6 @@ Check each film's CREDITS.md for any other CC-BY asset before captioning.
 | 30 | FanCancer | claude/rebuild30-fan-cancer: blender/FanCancer_v012/FanCancer_v012_60fps.blend (client-approved, Render check PASS) | 1–2120 |
 | 33 | WaterTubes | claude/rebuild33-water-tubes: blender/WaterTubes_v007/WaterTubes_v007_60fps.blend (client-approved, Render check PASS; CC-BY credits) | 1–1769 |
 | 27 | SwedishCoffee | claude/rebuild27-swedish-coffee: blender/SwedishCoffee_v014/SwedishCoffee_v014_60fps.blend (client-approved with hat fix, Render check PASS) | 1–1995 |
+| 28 | ToucanBeak | claude/rebuild28-toucan-beak: blender/ToucanBeak_v010/ToucanBeak_v010_60fps.blend (client-approved, Render check PASS; CC-BY credits) | 1–1932 |
+| 32 | GoatOwner | claude/rebuild32-goat-owner: blender/GoatOwner_v010/GoatOwner_v010_60fps.blend (client-approved, Render check PASS) | 1–1793 |
+| 35 | TitanicIceberg | claude/rebuild35-titanic-iceberg: blender/TitanicIceberg_v015/TitanicIceberg_v015_60fps.blend (client-approved, Render check PASS; CC-BY credits) | 1–1464 |

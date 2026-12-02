@@ -232,3 +232,5 @@ and was caught only by watching. New films start from `pipeline/CONNECT_BRIEF_v2
 - Tool work (carving, filing, turning gears) needs visible blade-to-material or hand-to-part contact, a natural grip and a neutral wrist. Never mime in the air.
 - Crowds and protests are at human scale, with a human-height camera. A miniature diorama reads as a toy.
 - Sleeves follow the arm (no balloons), and hands have clearly defined fingers.
+- HANDS (repeated client rejection): never ship a hand you haven't seen in a full-resolution 1080x1920 crop. Pose fingers by setting each bone's rotation directly (no IK-solved fingers in close shots). If a hand can't look clean, frame it out of shot.
+- Held signs, poles and tools must visibly connect to the hand. Nothing floats above heads.
