@@ -322,7 +322,7 @@ def s22(out):
 def s23(out):
     T.exp_slab()
     exp_body("body", (0, 0, 0), zones=("arms", "legs"))
-    rk.camera((0.9, -2.4, 1.3), (0, 0, 0.75), lens=38)
+    rk.camera((1.3, -3.6, 1.5), (0, 0, 0.92), lens=38)
     return exp_finish(out)
 
 
