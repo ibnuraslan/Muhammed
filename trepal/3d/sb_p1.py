@@ -58,6 +58,9 @@ def clear_near(xy, r):
         if o.type == 'MESH' and (o.name.startswith("bq_plate") or o.name.startswith("bq_glass")):
             if (Vector((o.location.x, o.location.y)) - Vector(xy)).length < r:
                 o.hide_render = True
+    for o in bpy.data.objects:      # macro: let the key spot shape the props, not the room fill
+        if o.type == 'LIGHT' and o.name.startswith("bq_fill"):
+            o.data.energy = 40
 
 
 # ================================================================================================ the hook
