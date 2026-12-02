@@ -700,8 +700,8 @@ for f in range(F_SHOT2 + 18, F_HIT - 10, 20):
     ck(f, nose - BDIR * back + rightG * (0.10 + 0.25 * math.sin(math.pi * u)) + Vector((0, 0, 0.06 + lift)),
        nose.lerp(pc1.lerp(pf1, 0.5), 0.35 + 0.3 * u), 34)
 fh = face(POPE, F_HIT)
-ck(F_HIT - 4, B_HIT - BDIR * 0.85 + rightG * 0.62 + Vector((0, 0, 0.42)), B_HIT.lerp(fh, 0.72), 32)
-ck(232, B_HIT - BDIR * 0.72 + rightG * 0.55 + Vector((0, 0, 0.40)), B_HIT.lerp(fh, 0.68), 32)
+ck(F_HIT - 4, B_HIT - BDIR * 0.85 + rightG * 0.42 + Vector((0, 0, 0.42)), B_HIT.lerp(fh, 0.72), 32)
+ck(232, B_HIT - BDIR * 0.72 + rightG * 0.38 + Vector((0, 0, 0.40)), B_HIT.lerp(fh, 0.68), 32)
 # AN1: chase bullet 1 in, then down to the hand
 for f in range(233, 368, 15):
     p, d = path_pt(P1, U1(f))
