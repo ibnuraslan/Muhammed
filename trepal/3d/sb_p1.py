@@ -19,9 +19,10 @@ def shot(sid):
 
 def finish(path, center=(0, 0, 0), extent=8.0, fig_target=None, luma=14.0, key_from=(-3, -5, 4.5), rim_from=(1.5, 1.5, 2.2), night=False, **kw):
     if night:
-        kw.setdefault("fill", 25.0); kw.setdefault("moon", 60.0)
+        kw.setdefault("fill", 45.0); kw.setdefault("moon", 80.0)
+        luma = min(luma, 11.0)
     rk.look(center=center, extent=extent, fig_target=fig_target, key_from=key_from, rim_from=rim_from, **kw)
-    rk.grade()
+    rk.grade(sat=0.8 if night else 1.1)
     return rk.render_to_luma(path, target=luma, lo=luma - 2, hi=luma + 2)
 
 
