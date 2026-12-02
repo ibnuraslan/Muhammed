@@ -1010,7 +1010,7 @@ def body_zones(fig, zones=(), m_hot=None):
     for z in zones:
         idx = [h.rig.bones.index(n) for n in groups[z] if n in h.rig.bones]
         w = np.maximum(w, h.W[:len(w), idx].sum(1))
-    neck_z = h.bone_head("neck01").z - 0.02 if "neck01" in h.arm.pose.bones else 1.4
+    neck_z = h.bone_head("neck01").z - 0.09 if "neck01" in h.arm.pose.bones else 1.36
     zs = np.array([(b.matrix_world @ v.co).z for v in b.data.vertices])
     w[zs > neck_z] = 0.0          # never glow at the neck: under the egg head it reads like a mouth
     at = b.data.attributes.get("zone") or b.data.attributes.new("zone", 'FLOAT', 'POINT')
