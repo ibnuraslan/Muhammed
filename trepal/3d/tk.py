@@ -32,7 +32,7 @@ WARDROBE = {
     "teen":      [("male_casualsuit04", 0.5, 0.15, 1.0), ("shoes06", 0.5, 0.4, 0.9)],
 }
 # plain-colour variants (same garment mesh, solid fabric) so crowds don't all wear the same print
-PLAIN = {"w_blouse_navy": (0.08, 0.1, 0.16), "w_blouse_cream": (0.7, 0.65, 0.55), "w_blouse_rose": (0.45, 0.3, 0.3),
+PLAIN = {"suit_white": (0.46, 0.46, 0.44), "w_blouse_navy": (0.08, 0.1, 0.16), "w_blouse_cream": (0.7, 0.65, 0.55), "w_blouse_rose": (0.45, 0.3, 0.3),
          "suit_grey": (0.25, 0.25, 0.25), "shirt_blue": (0.25, 0.32, 0.45), "polo_green": (0.2, 0.3, 0.22)}
 WARDROBE["work"] = WARDROBE["shirt"]          # Pye: plain khaki work shirt + jeans (overalls read as bare clay)
 PLAIN["work"] = (0.42, 0.36, 0.26)

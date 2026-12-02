@@ -197,18 +197,14 @@ def s15(out):
     T.box("lightbox", (0, 1.93, 1.55), (1.4, 0.08, 0.6), rk.emission("lightbox_glow", (0.85, 0.9, 1.0), 6.0))
     for i in range(3):
         T.box("film", (-0.45 + i * 0.45, 1.88, 1.55), (0.38, 0.01, 0.5), rk.mat("xray", (0.15, 0.16, 0.18), 0.3, alpha=0.6))
-    T.box("desk", (0, 1.0, 0.73), (1.6, 0.75, 0.04), T.tex("wood_floor", 1.2, (0.55, 0.42, 0.3)))
+    T.box("desk", (-1.0, 0.6, 0.73), (1.4, 0.7, 0.04), T.tex("wood_floor", 1.2, (0.55, 0.42, 0.3)))
     try:
-        tk.ph("book_encyclopedia_set_01", (0.55, 1.1, 0.75), width=0.4)
+        tk.ph("book_encyclopedia_set_01", (-0.6, 0.65, 0.75), width=0.4)
     except Exception:
         pass
-    d = tk.Fig("doctor", "man", "shirt").place((-0.1, 1.35, 0), 0).stand(lean=-4, weight="R", look=(-8, 0))
-    d.reach("R", (0.25, 1.75, 1.55), elbow=(0.5, -0.3, -1))
-    coat = rk.mat("white_coat", (0.85, 0.85, 0.83), 0.8)
-    for o in d.all_meshes():
-        if "casualsuit" in o.name:
-            o.data.materials.clear(); o.data.materials.append(coat)
-    rk.camera((-1.6, -1.4, 1.65), (0.0, 1.5, 1.3), lens=34)
+    d = tk.Fig("doctor", "man", "suit_white").place((0.55, 1.5, 0), 180).stand(weight="R", look=(-6, 0))
+    d.reach("L", (0.28, 1.86, 1.55), elbow=(0.6, 0.1, -0.7))
+    rk.camera((1.9, -0.6, 1.6), (0.2, 1.7, 1.35), lens=34)
     return finish(out, center=(0, 1, 0), extent=5, fig_target=(-0.1, 1.35, 1.2), luma=15, key_from=(-2, -3, 3))
 
 
