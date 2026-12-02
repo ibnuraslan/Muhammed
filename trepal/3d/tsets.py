@@ -306,15 +306,29 @@ def hedge(p0, p1, aid="shrub_02", spacing=0.9, height=1.6, seed=3):
 
 
 # ------------------------------------------------------------------------------------------------ props
-def mailbox(loc, rz=0.0):
-    """Rural mailbox on a wooden post (built in place; the box runs along +-Y, the door faces the road at -Y)."""
-    m_ = mat("mailbox_metal", (0.55, 0.55, 0.52), 0.4, 0.7)
+def mailbox(loc, rz=0.0, flag_up=True):
+    """US rural mailbox: an arched galvanised box (flat bottom, half-round top) on a 4x4 post, front door facing the
+    road (-Y), red-orange flag on the side (raised when flag_up). Built in place."""
     x, y, z = loc
-    post = box("mb_post", (x, y, z + 0.55), (0.1, 0.1, 1.1), mat("post_wood", (0.3, 0.25, 0.18), 0.8))
-    arm = box("mb_arm", (x, y - 0.1, z + 1.05), (0.12, 0.45, 0.06), mat("post_wood", (0.3, 0.25, 0.18), 0.8))
-    b = cyl("mb_box", (x, y - 0.32, z + 1.18), (x, y + 0.12, z + 1.18), 0.11, m_, verts=24)
-    flag = box("mb_flag", (x + 0.12, y + 0.02, z + 1.27), (0.01, 0.04, 0.18), mat("flag_grey", (0.5, 0.5, 0.48), 0.5))
-    return b, flag
+    galv = mat("mailbox_galv", (0.62, 0.62, 0.6), 0.35, 0.85)
+    wood = mat("post_wood", (0.32, 0.26, 0.19), 0.85)
+    L, W, H = 0.48, 0.17, 0.13           # box length (along Y), width, height of the straight sides
+    zb = z + 1.05
+    post = box("mb_post", (x, y + 0.08, z + 0.52), (0.09, 0.09, 1.04), wood)
+    plank = box("mb_plank", (x, y, zb - 0.02), (0.14, 0.52, 0.04), wood)
+    sides = box("mb_sides", (x, y, zb + H / 2), (W, L, H), galv)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=W / 2, depth=L, location=(x, y, zb + H), rotation=(math.radians(90), 0, 0))
+    arch = bpy.context.active_object; arch.name = "mb_arch"; arch.data.materials.append(galv)
+    for p_ in arch.data.polygons:
+        p_.use_smooth = True
+    door = box("mb_door", (x, y - L / 2 - 0.006, zb + H / 2), (W + 0.012, 0.012, H), galv)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=W / 2 + 0.006, depth=0.012, location=(x, y - L / 2 - 0.006, zb + H), rotation=(math.radians(90), 0, 0))
+    darc = bpy.context.active_object; darc.data.materials.append(galv)
+    latch = box("mb_latch", (x, y - L / 2 - 0.016, zb + H + 0.05), (0.03, 0.01, 0.02), galv)
+    fm = mat("mb_flag", (0.5, 0.16, 0.06), 0.55)
+    arm = box("mb_flag_arm", (x + W / 2 + 0.008, y + 0.12, zb + H + (0.1 if flag_up else 0.0)), (0.008, 0.02, 0.24 if flag_up else 0.02), fm)
+    flag = box("mb_flag", (x + W / 2 + 0.008, y + 0.07 if flag_up else y + 0.02, zb + H + (0.19 if flag_up else 0.02)), (0.008, 0.1, 0.07), fm)
+    return sides, flag
 
 
 def sun_key(elev=32, azim=-55, energy=2.2, color=(1.0, 0.62, 0.22), angle=2.0):

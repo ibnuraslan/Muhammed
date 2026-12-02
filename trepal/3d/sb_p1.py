@@ -116,7 +116,7 @@ def s01(out):
     """Night: the lit two-storey resort wing with its porte-cochere and royal palms; Goreck walks in with a weekend bag."""
     rk.world_color((0.004, 0.003, 0.002))
     H = T.hotel_ext(night=True)
-    g = tk.Fig("goreck", "woman", "w_blouse_cream").place((-2.0, -17.4, 0), 170).walk(0.3)
+    g = tk.Fig("goreck", "woman", "w_blouse_cream").place((-2.4, -19.6, 0), 170).walk(0.3)
     bpy.context.view_layer.update()
     try:
         bag, _ = tk.ph("vintage_suitcase", (0, 0, 0), height=0.42)
@@ -124,9 +124,9 @@ def s01(out):
         bag.location = (w.x - 0.04, w.y, w.z - 0.43); bag.rotation_euler.z = math.radians(80)
     except Exception as e:
         print("bag skip", e)
-    rk.spot("gk_follow", (-5.0, -21.5, 4.0), (-2.0, -17.4, 1.0), 1400, (1.0, 0.85, 0.65), 16, 0.5, 0.1)
-    rk.camera((-7.0, -27.0, 3.4), (0.0, -4.0, 3.9), lens=24)
-    return finish(out, center=(0, -4, 0), extent=26, fig_target=(-2.0, -17.4, 1), luma=17, night=True)
+    rk.spot("gk_follow", (-5.5, -23.5, 4.0), (-2.4, -19.6, 1.0), 1400, (1.0, 0.85, 0.65), 18, 0.5, 0.1)
+    rk.camera((-4.6, -25.6, 1.5), (-0.8, -10.0, 3.0), lens=28)
+    return finish(out, center=(0, -4, 0), extent=26, fig_target=(-2.4, -19.6, 1), luma=17, night=True)
 
 
 @shot("P1-02")
@@ -297,16 +297,36 @@ def s11(out):
 # ================================================================================================ the Carrs, Alturas
 @shot("P1-13")
 def s13(out):
-    """Bright morning: a family member at the roadside mailbox lifts out a single white envelope (medium shot)."""
+    """A sunny morning: a family member stands at the roadside mailbox, a single white envelope in his hand at waist
+    height, just taken from the open box; flag up."""
     carr, trep = alt_world()
-    T.sun_key(elev=24, azim=-35, energy=4.5, color=(1.0, 0.72, 0.38))
-    rk.world_color((0.05, 0.045, 0.035), 1.0)
-    f = tk.Fig("carr_m", "man", "shirt_blue").place((-13.55, -11.55, 0), 0).stand(lean=4, weight="L", look=(18, 0))
-    hand = Vector((-13.3, -11.95, 1.32))
-    f.reach("R", hand, elbow=(0.5, 0.3, -1))
-    env = T.box("envelope", tuple(hand + Vector((0.05, -0.06, 0.04))), (0.23, 0.005, 0.11), rk.mat("env_white", (0.86, 0.85, 0.8), 0.6), rot=(0, math.radians(-20), math.radians(15)))
-    rk.camera((-10.6, -15.4, 1.7), (-13.4, -11.6, 1.15), lens=40, fstop=4.0, focus=4.8)
-    return finish(out, center=(-13, -11, 0), extent=8, fig_target=(-13.5, -11.6, 1.2), luma=22)
+    for o in list(bpy.data.objects):            # replace the default mailbox with the flag-up one
+        if o.name.startswith(("mb_",)):
+            bpy.data.objects.remove(o)
+    mb, flag = T.mailbox((-13.5, -12.2, 0), flag_up=True)
+    T.sun_key(elev=14, azim=-25, energy=6.0, color=(1.0, 0.7, 0.36))
+    rk.world_color((0.09, 0.07, 0.05), 1.0)
+    # morning sky glow behind the grove (a warm gradient backdrop, far away)
+    sky = rk.mat("sky_glow", (0, 0, 0), 1.0)
+    N = sky.node_tree.nodes; Lk = sky.node_tree.links
+    N.remove(N["Principled BSDF"]); em = N.new("ShaderNodeEmission"); em.inputs['Strength'].default_value = 1.6
+    tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); Lk.new(tc.outputs['Generated'], sep.inputs[0])
+    ramp = N.new("ShaderNodeValToRGB"); Lk.new(sep.outputs['Z'], ramp.inputs['Fac'])
+    ramp.color_ramp.elements[0].color = (1.0, 0.68, 0.36, 1); ramp.color_ramp.elements[1].color = (0.45, 0.5, 0.58, 1)
+    Lk.new(ramp.outputs['Color'], em.inputs['Color']); Lk.new(em.outputs[0], N["Material Output"].inputs['Surface'])
+    T.box("sky_backdrop", (-30, 45, 12), (140, 0.5, 30), sky)
+    T.box("sky_backdrop2", (-75, 0, 12), (0.5, 140, 30), sky)
+    f = tk.Fig("carr_m", "man", "shirt_blue").place((-13.05, -12.45, 0), 210).stand(lean=6, weight="R", look=(24, 8))
+    bpy.context.view_layer.update()
+    hand = f.h.bone_head("upperarm01.R") + Vector((0.0, 0.0, 0.0))
+    tgt = Vector((-13.25, -12.85, 0.98))
+    f.reach("R", tgt, elbow=(0.6, 0.2, -1))
+    bpy.context.view_layer.update()
+    w = f.h.bone_tail("wrist.R")
+    env = T.box("envelope", (w.x - 0.04, w.y - 0.07, w.z - 0.03), (0.24, 0.11, 0.004), rk.mat("env_white", (0.88, 0.87, 0.82), 0.6),
+                rot=(math.radians(-55), math.radians(10), math.radians(30)))
+    rk.camera((-10.3, -16.2, 1.55), (-13.2, -12.2, 1.0), lens=38, fstop=4.0, focus=4.9)
+    return finish(out, center=(-13, -11, 0), extent=8, fig_target=(-13.1, -12.5, 1.1), luma=30)
 
 
 @shot("P1-14")
