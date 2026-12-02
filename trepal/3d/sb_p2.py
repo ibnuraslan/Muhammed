@@ -375,10 +375,10 @@ def s26(out):
 def s27(out):
     T.exp_slab()
     T.box("strip", (0, 0, 0.03), (4.4, 0.25, 0.06), rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7))
-    T.tile("expo", (-1.9, -0.45, 0), "EXPOSURE", size=(0.8, 0.3, 0.06), hot_=True, font_size=0.09)
-    T.tile("symp", (1.2, 0.45, 0), "SYMPTOMS", size=(0.8, 0.3, 0.06), font_size=0.09)
-    T.link_line((-1.5, -0.25), (0.8, 0.25), hot_=True, dashed=True, z=0.07)
-    rk.camera((0.2, -3.0, 2.4), (0, 0, 0), lens=36)
+    T.tile("expo", (-1.7, -0.5, 0), "EXPOSURE", size=(1.05, 0.38, 0.06), hot_=True, font_size=0.12)
+    T.tile("symp", (1.4, 0.5, 0), "SYMPTOMS", size=(1.05, 0.38, 0.06), font_size=0.12)
+    T.link_line((-1.15, -0.4), (0.85, 0.4), hot_=True, dashed=True, z=0.07)
+    rk.camera((0.0, -3.4, 3.4), (0, 0, 0), lens=32)
     return exp_finish(out)
 
 
