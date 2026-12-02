@@ -316,16 +316,16 @@ def s13(out):
     Lk.new(ramp.outputs['Color'], em.inputs['Color']); Lk.new(em.outputs[0], N["Material Output"].inputs['Surface'])
     T.box("sky_backdrop", (-30, 45, 12), (140, 0.5, 30), sky)
     T.box("sky_backdrop2", (-75, 0, 12), (0.5, 140, 30), sky)
-    f = tk.Fig("carr_m", "man", "shirt_blue").place((-13.05, -12.45, 0), 210).stand(lean=6, weight="R", look=(24, 8))
-    bpy.context.view_layer.update()
-    hand = f.h.bone_head("upperarm01.R") + Vector((0.0, 0.0, 0.0))
-    tgt = Vector((-13.25, -12.85, 0.98))
-    f.reach("R", tgt, elbow=(0.6, 0.2, -1))
+    th = math.radians(25); fw = Vector((math.sin(th), -math.cos(th), 0)); rt = Vector((-math.cos(th), -math.sin(th), 0))
+    pos = Vector((-12.95, -12.85, 0))
+    f = tk.Fig("carr_m", "man", "shirt_blue").place(tuple(pos), 25).stand(lean=8, weight="R", look=(30, 0))
+    tgt = pos + fw * 0.3 + rt * 0.12 + Vector((0, 0, 1.0))
+    f.reach("R", tgt, elbow=(0.6, 0.3, -1))
     bpy.context.view_layer.update()
     w = f.h.bone_tail("wrist.R")
-    env = T.box("envelope", (w.x - 0.04, w.y - 0.07, w.z - 0.03), (0.24, 0.11, 0.004), rk.mat("env_white", (0.88, 0.87, 0.82), 0.6),
-                rot=(math.radians(-55), math.radians(10), math.radians(30)))
-    rk.camera((-10.3, -16.2, 1.55), (-13.2, -12.2, 1.0), lens=38, fstop=4.0, focus=4.9)
+    T.box("envelope", tuple(w + fw * 0.06 + Vector((0, 0, 0.02))), (0.24, 0.11, 0.004), rk.mat("env_white", (0.9, 0.89, 0.84), 0.55),
+          rot=(math.radians(-35), 0, th))
+    rk.camera((-10.6, -16.4, 1.5), (-13.1, -12.6, 1.05), lens=36, fstop=4.0, focus=4.4)
     return finish(out, center=(-13, -11, 0), extent=8, fig_target=(-13.1, -12.5, 1.1), luma=30)
 
 
