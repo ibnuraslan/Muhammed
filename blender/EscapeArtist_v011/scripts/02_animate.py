@@ -115,15 +115,26 @@ GP_A5 = grip_proxy("GP_A5", (-1.38 + 5 * 0.153, 0.0, 1.30), 0.0135, 0.6)
 GP_A7 = grip_proxy("GP_A7", (-1.38 + 7 * 0.153, 0.0, 1.30), 0.0135, 0.6)
 GP_S1 = grip_proxy("GP_S1", (4.97, 3.125, 1.44), 0.014, 0.6)
 GP_S2 = grip_proxy("GP_S2", (5.23, 3.125, 1.44), 0.014, 0.6)
+def pose_grip(rig, s_, f, C, axis, n, pose="power_fist", hole=0.020, pole=None):
+    """a hand-posed grip round a cylinder (bar, pole, handle) whose axis passes through C: the palm faces the
+    cylinder along n, the thumb points along +axis (up), the fingers curl round it in a fixed clean pose (no solver):
+    the fist's hole (palm side, at the knuckle line) is put on the axis"""
+    ctrl = CTRL[rig.name]; H = HUM[rig.name]
+    axis = Vector(axis).normalized(); n = Vector(n); n = (n - axis * n.dot(axis)).normalized()
+    d = axis.cross(n)
+    a_ = d.cross(n) if s_ == "R" else n.cross(d)
+    if a_.dot(axis) < 0: d = -d
+    L = (ctrl.BN["finger3-1." + s_].head_local - ctrl.BN["wrist." + s_].head_local).length
+    W_ = Vector(C) - d * 0.85 * L - n * hole
+    H.key_hand(s_, f, W_, d, n, pole=pole)
+    apply_pose(rig, s_, pose, f)
+
 def hold_bar(ctrl, s, f, proxy, z, pole):
     rig = ctrl.o; fs(f)
     C = Vector((proxy.location.x, proxy.location.y, z))
     sh = Wh(rig, "upperarm01." + s)
     appr = (C - sh); appr.z = 0; appr.normalize()
-    C_ = C - appr * 0.0135
-    key_pole(ctrl, s, f, pole)
-    rep = grip_object(rig, s, f, proxy, C_, appr)
-    return rep
+    pose_grip(rig, s, f, C, (0, 0, 1), appr, pose="power_fist", hole=0.016, pole=pole)
 
 # ================================================================== S1-S3  CELL A (1-545): one place, no relocation.
 # He sits at the desk beside the cell door (facing the right wall, the bars at his right). The guard stands just outside
@@ -745,16 +756,13 @@ for i, r in enumerate(PROTS):
             sg = 1 if s_ == "L" else -1
             sh = Wh(r, "upperarm01." + s_); lat = Vector((-fwd.y, fwd.x, 0)) * sg
             key_pole(ctrl, s_, f, sh + Vector((0, 0, -0.35)) + lat * 0.30 - fwd * 0.15)
-    # one right-hand grip, solved on the upright pole at the first key; the hand then follows the upright pole path
-    f0 = KEYS_P[0]; fs(f0); pole.matrix_world = MP[f0]; upd()
-    fs(f0); C = MP[f0] @ Vector((0, 0, 1.00)); sh = Wh(r, "upperarm01.R")
-    appr = (C - Vector((sh.x, sh.y, C.z))).normalized()
-    grip_object(r, "R", f0, pole, C - appr * 0.024, appr)
-    fs(f0); relR = W(r, "wrist.R").inverted() @ MP[f0]
-    for f in KEYS_P[1:]:
-        fs(f); sh = Wh(r, "upperarm01.R")
-        key_prop_hand(ctrl, "R", f, MP[f], relR, pole=None, search=False, tol_deg=90)
-    # the pole rides the right hand (Child Of wrist.R): it stays upright because the hand follows the upright path
+    # the right hand is posed round the upright pole path at every key (thumb up, fingers wrapped), the pole follows it
+    for f in KEYS_P:
+        fs(f); C = MP[f] @ Vector((0, 0, 1.00)); sh = Wh(r, "upperarm01.R")
+        appr = (C - sh); appr.z = 0; appr.normalize()
+        pose_grip(r, "R", f, C, (0, 0, 1), appr, pose="wrap_grip", hole=0.026,
+                  pole=sh + Vector((0, 0, -0.35)) - Vector((-yaw_dir(yaw).y, yaw_dir(yaw).x, 0)) * 0.30 - yaw_dir(yaw) * 0.15)
+    f0 = KEYS_P[0]
     pole.animation_data_clear()
     # Child Of the right wrist for LOCATION only: the pole goes wherever the hand goes and stays upright
     cP = pole.constraints.new('CHILD_OF'); cP.target = r; cP.subtarget = "wrist.R"; cP.inverse_matrix = Matrix.Identity(4)
@@ -762,25 +770,17 @@ for i, r in enumerate(PROTS):
     cP.use_scale_x = cP.use_scale_y = cP.use_scale_z = False
     fs(f0); wpos = W(r, "wrist.R").translation.copy()
     pole.matrix_basis = Matrix.Translation(MP[f0].translation - wpos) @ MP[f0].to_3x3().to_4x4()
-    # the left hand wraps the pole 16 cm below the right, keyed every 4 frames (grip_object on the hand-driven pole)
     if i == 1:     # Prot2 carries his sign one-handed (right hand on the pole), left arm relaxed at his side
         for f in KEYS_P:
             hang_hand(ctrl, "L", f, swing=0.03 * math.sin(f / 30.0), bend=0.25, out=0.02)
-    for f in ([] if i == 1 else sorted(set(list(range(2556, 2726, 4)) + [2725]))):
-        fs(f); Mp = pole.matrix_world; ax = (Mp.to_3x3() @ Vector((0, 0, 1))).normalized()
+    for f in ([] if i == 1 else KEYS_P):
+        fs(f); Mp = pole.matrix_world
         C = Mp @ Vector((0, 0, 0.84)); sh = Wh(r, "upperarm01.L")
-        key_pole(ctrl, "L", f, sh + Vector((0, 0, -0.35)) + Vector((-yaw_dir(yaw).y, yaw_dir(yaw).x, 0)) * 0.30 - yaw_dir(yaw) * 0.15)
-        appr = (C - sh); appr = (appr - ax * appr.dot(ax)).normalized()
-        grip_object(r, "L", f, pole, C - appr * 0.024, appr)
-        # pull the closed hand onto the pole if the grip solver backed it off (palm centre 3.5 cm from the axis)
-        for _ in range(3):
-            fs(f); pc = Wh(r, "wrist.L").lerp(Wh(r, "finger3-1.L"), 0.55); a0 = pole.matrix_world.translation
-            q = a0 + ax * (pc - a0).dot(ax); dv = (q - pc); dl = dv.length
-            if dl <= 0.040: break
-            M = W(r, "IK_hand.L").copy(); M.translation += dv.normalized() * (dl - 0.035); key_ik_world(ctrl, "L", f, M)
+        appr = (C - sh); appr.z = 0; appr.normalize()
+        pose_grip(r, "L", f, C, (0, 0, 1), appr, pose="wrap_grip", hole=0.026,
+                  pole=sh + Vector((0, 0, -0.35)) + Vector((-yaw_dir(yaw).y, yaw_dir(yaw).x, 0)) * 0.30 - yaw_dir(yaw) * 0.15)
         if f in (2556, 2636, 2716):
-            fs(f); log("POLE grips", r.name, f, "L palm-axis mm", round((Wh(r, "wrist.L").lerp(Wh(r, "finger3-1.L"), 0.55) - C).length * 1000),
-                       "pole tilt deg", round(math.degrees(ax.angle(Vector((0, 0, 1))))))
+            fs(f); log("POLE grips", r.name, f, "L palm-axis mm", round((Wh(r, "wrist.L").lerp(Wh(r, "finger3-1.L"), 0.55) - C).length * 1000))
     for f, yw, pt in ((2556, 4 * (i % 2) - 2, -2), (2600, -10 + 6 * i, 0), (2640, 8 - 5 * i, -3), (2680, -6 + 4 * i, -1), (2725, 0, -2)):
         key_head(ctrl, f, yw, pt)
     for f in range(2556, 2726, 20):
