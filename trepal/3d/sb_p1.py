@@ -22,7 +22,7 @@ def finish(path, center=(0, 0, 0), extent=8.0, fig_target=None, luma=14.0, key_f
         kw.setdefault("fill", 45.0); kw.setdefault("moon", 80.0)
         luma = min(luma, 11.0)
     rk.look(center=center, extent=extent, fig_target=fig_target, key_from=key_from, rim_from=rim_from, **kw)
-    rk.grade(sat=0.8 if night else 1.1)
+    rk.grade(sat=0.8 if night else 1.1, bloom=0.03 if luma >= 18 else 0.25)
     return rk.render_to_luma(path, target=luma, lo=luma - 2, hi=luma + 2)
 
 
