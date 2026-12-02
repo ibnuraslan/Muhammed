@@ -1,0 +1,1085 @@
+{
+"duration": 598.857,
+"shots": [
+{
+"shot": "medal_desk",
+"text": "It is eighteen fifty-seven.",
+"start": 0.0,
+"vs": 0.0,
+"ve": 2.403,
+"end": 2.273
+},
+{
+"shot": "old_men_queue",
+"text": "Across France, officials are asking elderly men to recover details of a life that ended decades ago.",
+"start": 2.273,
+"vs": 2.523,
+"ve": 8.363,
+"end": 8.233
+},
+{
+"shot": "q_regiment",
+"text": "Which regiment did you serve in?",
+"start": 8.233,
+"vs": 8.483,
+"ve": 10.743,
+"end": 10.613
+},
+{
+"shot": "q_enlist",
+"text": "When did you enlist?",
+"start": 10.613,
+"vs": 10.863,
+"ve": 12.216,
+"end": 12.086
+},
+{
+"shot": "q_campaigns",
+"text": "Which campaigns did you survive?",
+"start": 12.086,
+"vs": 12.336,
+"ve": 14.626,
+"end": 14.696
+},
+{
+"shot": "veterans_hands",
+"text": "The men are veterans of the Revolutionary and Napoleonic wars.",
+"start": 14.696,
+"vs": 14.946,
+"ve": 18.982,
+"end": 18.852
+},
+{
+"shot": "nap3_decree",
+"text": "A new emperor, Napoleon the Third, has created a medal to honour them.",
+"start": 18.852,
+"vs": 19.102,
+"ve": 23.388,
+"end": 23.458
+},
+{
+"shot": "flashback",
+"text": "Forty-two years earlier, Napoleon's defeat had left those same men facing a very different country.",
+"start": 23.458,
+"vs": 23.708,
+"ve": 30.021,
+"end": 30.091
+},
+{
+"shot": "lost_careers",
+"text": "Some lost their careers.",
+"start": 30.091,
+"vs": 30.341,
+"ve": 32.379,
+"end": 32.249
+},
+{
+"shot": "fled_abroad",
+"text": "Some fled abroad.",
+"start": 32.249,
+"vs": 32.499,
+"ve": 34.013,
+"end": 33.883
+},
+{
+"shot": "executed",
+"text": "A few were executed.",
+"start": 33.883,
+"vs": 34.133,
+"ve": 36.082,
+"end": 36.152
+},
+{
+"shot": "families",
+"text": "Others returned to their families and spent the rest of their lives rebuilding an existence that no longer depended on the next campaign.",
+"start": 36.152,
+"vs": 36.402,
+"ve": 43.55,
+"end": 43.62
+},
+{
+"shot": "waterloo_end",
+"text": "Waterloo ended Napoleon's rule.",
+"start": 43.62,
+"vs": 43.87,
+"ve": 46.267,
+"end": 46.137
+},
+{
+"shot": "walked_away",
+"text": "But what happened to the men who walked away from it?",
+"start": 46.137,
+"vs": 46.387,
+"ve": 49.277,
+"end": 49.347
+},
+{
+"shot": "evening_attack",
+"text": "On the evening of June eighteenth, eighteen fifteen, the French army's final attack failed.",
+"start": 49.347,
+"vs": 49.597,
+"ve": 55.015,
+"end": 54.885
+},
+{
+"shot": "wellington_held",
+"text": "Wellington's forces held their ground.",
+"start": 54.885,
+"vs": 55.135,
+"ve": 57.757,
+"end": 57.627
+},
+{
+"shot": "prussians",
+"text": "Prussian troops pressed into the battle.",
+"start": 57.627,
+"vs": 57.877,
+"ve": 60.498,
+"end": 60.368
+},
+{
+"shot": "collapse",
+"text": "French resistance collapsed into retreat.",
+"start": 60.368,
+"vs": 60.618,
+"ve": 63.529,
+"end": 63.599
+},
+{
+"shot": "survival",
+"text": "For soldiers caught in that collapse, the immediate objective was survival:",
+"start": 63.599,
+"vs": 63.849,
+"ve": 68.268,
+"end": 68.138
+},
+{
+"shot": "escape_route",
+"text": "escape pursuit, stay with comrades, and find a route back toward France.",
+"start": 68.138,
+"vs": 68.388,
+"ve": 72.862,
+"end": 72.732
+},
+{
+"shot": "wounded",
+"text": "Others could not leave.",
+"start": 72.732,
+"vs": 72.982,
+"ve": 74.773,
+"end": 74.643
+},
+{
+"shot": "captivity",
+"text": "They remained wounded on the battlefield or entered captivity.",
+"start": 74.643,
+"vs": 74.893,
+"ve": 78.889,
+"end": 78.959
+},
+{
+"shot": "defeats_before",
+"text": "Napoleon had suffered defeats before.",
+"start": 78.959,
+"vs": 79.209,
+"ve": 82.07,
+"end": 81.94
+},
+{
+"shot": "retreats",
+"text": "His soldiers had endured catastrophic retreats and returned to fight again.",
+"start": 81.94,
+"vs": 82.19,
+"ve": 87.042,
+"end": 86.912
+},
+{
+"shot": "political_collapse",
+"text": "But this time, the political world behind the army was collapsing too.",
+"start": 86.912,
+"vs": 87.162,
+"ve": 91.434,
+"end": 91.504
+},
+{
+"shot": "paris_arrive",
+"text": "The emperor reached Paris.",
+"start": 91.504,
+"vs": 91.754,
+"ve": 93.837,
+"end": 93.707
+},
+{
+"shot": "abdication",
+"text": "Four days after Waterloo, he abdicated.",
+"start": 93.707,
+"vs": 93.957,
+"ve": 96.946,
+"end": 96.816
+},
+{
+"shot": "orphan_army",
+"text": "The soldiers still carrying his weapons and wearing his uniforms now belonged to a regime that had ceased to govern.",
+"start": 96.816,
+"vs": 97.066,
+"ve": 103.229,
+"end": 103.299
+},
+{
+"shot": "fighting_continues",
+"text": "The fighting did not stop everywhere when Napoleon stepped down.",
+"start": 103.299,
+"vs": 103.549,
+"ve": 107.19,
+"end": 107.06
+},
+{
+"shot": "under_arms",
+"text": "French formations remained under arms.",
+"start": 107.06,
+"vs": 107.31,
+"ve": 109.978,
+"end": 109.848
+},
+{
+"shot": "coalition_map",
+"text": "The armies of the victorious coalition advanced into France, while political leaders negotiated what would happen next.",
+"start": 109.848,
+"vs": 110.098,
+"ve": 116.499,
+"end": 116.369
+},
+{
+"shot": "paris_capitulates",
+"text": "Paris capitulated in early July.",
+"start": 116.369,
+"vs": 116.619,
+"ve": 119.532,
+"end": 119.402
+},
+{
+"shot": "louis_returns",
+"text": "Louis the Eighteenth returned to the capital on July eighth.",
+"start": 119.402,
+"vs": 119.652,
+"ve": 123.513,
+"end": 123.583
+},
+{
+"shot": "first_restoration",
+"text": "The Bourbon monarchy had been restored once already, after Napoleon's first abdication in eighteen fourteen.",
+"start": 123.583,
+"vs": 123.833,
+"ve": 129.532,
+"end": 129.402
+},
+{
+"shot": "elba_escape",
+"text": "Then the emperor escaped Elba, returned to France, and recovered power.",
+"start": 129.402,
+"vs": 129.652,
+"ve": 133.984,
+"end": 133.854
+},
+{
+"shot": "rallied",
+"text": "Many soldiers had rallied to him.",
+"start": 133.854,
+"vs": 134.104,
+"ve": 136.618,
+"end": 136.488
+},
+{
+"shot": "king_problem",
+"text": "For the returning king, that recent experience made the army a problem.",
+"start": 136.488,
+"vs": 136.738,
+"ve": 140.922,
+"end": 140.792
+},
+{
+"shot": "loyalties",
+"text": "Its loyalties could not simply be assumed.",
+"start": 140.792,
+"vs": 141.042,
+"ve": 143.888,
+"end": 143.758
+},
+{
+"shot": "challenge",
+"text": "A force capable of restoring Napoleon once might become the centre of another challenge.",
+"start": 143.758,
+"vs": 144.008,
+"ve": 149.568,
+"end": 149.438
+},
+{
+"shot": "needed_soldiers",
+"text": "The monarchy needed soldiers.",
+"start": 149.438,
+"vs": 149.688,
+"ve": 151.951,
+"end": 151.821
+},
+{
+"shot": "trust",
+"text": "It also needed to decide which soldiers it could trust.",
+"start": 151.821,
+"vs": 152.071,
+"ve": 155.644,
+"end": 155.714
+},
+{
+"shot": "loire_map",
+"text": "The remaining imperial army withdrew south of the Loire.",
+"start": 155.714,
+"vs": 155.964,
+"ve": 159.555,
+"end": 159.425
+},
+{
+"shot": "loire_camp",
+"text": "By August, approximately seventy thousand men were gathered there when the order for its dissolution reached them.",
+"start": 159.425,
+"vs": 159.675,
+"ve": 165.189,
+"end": 165.059
+},
+{
+"shot": "units_vanish",
+"text": "Their units were to disappear.",
+"start": 165.059,
+"vs": 165.309,
+"ve": 167.472,
+"end": 167.542
+},
+{
+"shot": "regiment_life",
+"text": "For an ordinary soldier, a regiment supplied much more than orders.",
+"start": 167.542,
+"vs": 167.792,
+"ve": 171.979,
+"end": 171.849
+},
+{
+"shot": "mess_fire",
+"text": "It organised his food, pay, companions, and daily purpose.",
+"start": 171.849,
+"vs": 172.099,
+"ve": 176.242,
+"end": 176.112
+},
+{
+"shot": "marching_years",
+"text": "Years of marching could make the military world more familiar than the home he had left.",
+"start": 176.112,
+"vs": 176.362,
+"ve": 180.951,
+"end": 180.821
+},
+{
+"shot": "disband",
+"text": "Disbandment broke those connections.",
+"start": 180.821,
+"vs": 181.071,
+"ve": 183.74,
+"end": 183.61
+},
+{
+"shot": "sorting",
+"text": "France then faced the practical task of sorting through a vast body of former military personnel.",
+"start": 183.61,
+"vs": 183.86,
+"ve": 189.433,
+"end": 189.303
+},
+{
+"shot": "reorganised",
+"text": "Some men could enter the reorganised army.",
+"start": 189.303,
+"vs": 189.553,
+"ve": 192.398,
+"end": 192.268
+},
+{
+"shot": "discharge",
+"text": "Others received their discharge.",
+"start": 192.268,
+"vs": 192.518,
+"ve": 194.983,
+"end": 194.853
+},
+{
+"shot": "criteria",
+"text": "Age, physical condition, service history, and family circumstances all mattered.",
+"start": 194.853,
+"vs": 195.103,
+"ve": 200.484,
+"end": 200.354
+},
+{
+"shot": "beyond_field",
+"text": "Waterloo had been one battle. Demobilisation reached far beyond the men who had fought on its field.",
+"start": 200.354,
+"vs": 200.604,
+"ve": 206.368,
+"end": 206.438
+},
+{
+"shot": "going_home",
+"text": "Going home could be welcome.",
+"start": 206.438,
+"vs": 206.688,
+"ve": 208.783,
+"end": 208.653
+},
+{
+"shot": "taken_away",
+"text": "Military service had taken men away from families and civilian occupations.",
+"start": 208.653,
+"vs": 208.903,
+"ve": 213.327,
+"end": 213.197
+},
+{
+"shot": "peace_life",
+"text": "Peace offered the possibility of remaining in one place, earning a living, and watching children grow up.",
+"start": 213.197,
+"vs": 213.447,
+"ve": 218.874,
+"end": 218.744
+},
+{
+"shot": "no_living",
+"text": "But a discharge did not automatically provide that living.",
+"start": 218.744,
+"vs": 218.994,
+"ve": 222.689,
+"end": 222.559
+},
+{
+"shot": "officer_income",
+"text": "An officer whose career had been built around command now needed an income outside active service.",
+"start": 222.559,
+"vs": 222.809,
+"ve": 228.467,
+"end": 228.337
+},
+{
+"shot": "wounded_work",
+"text": "A wounded man had to discover what work his body could still perform.",
+"start": 228.337,
+"vs": 228.587,
+"ve": 232.957,
+"end": 232.827
+},
+{
+"shot": "households",
+"text": "Some former soldiers returned to households able to support them.",
+"start": 232.827,
+"vs": 233.077,
+"ve": 237.393,
+"end": 237.263
+},
+{
+"shot": "insecure",
+"text": "Others faced a much less secure adjustment.",
+"start": 237.263,
+"vs": 237.513,
+"ve": 240.703,
+"end": 240.573
+},
+{
+"shot": "waiting",
+"text": "Around regiments being reorganised, men waited in the hope that another position would become available.",
+"start": 240.573,
+"vs": 240.823,
+"ve": 246.79,
+"end": 246.66
+},
+{
+"shot": "fewer_places",
+"text": "Their military experience remained valuable. There were simply fewer places for it.",
+"start": 246.66,
+"vs": 246.91,
+"ve": 251.745,
+"end": 251.815
+},
+{
+"shot": "half_pay",
+"text": "Thousands of officers were placed on half-pay.",
+"start": 251.815,
+"vs": 252.065,
+"ve": 255.037,
+"end": 254.907
+},
+{
+"shot": "demi_soldes",
+"text": "They became known as the demi-soldes, men without an active appointment, receiving reduced military income.",
+"start": 254.907,
+"vs": 255.157,
+"ve": 260.964,
+"end": 260.834
+},
+{
+"shot": "legend_image",
+"text": "Popular memory would turn them into a familiar figure:",
+"start": 260.834,
+"vs": 261.084,
+"ve": 264.346,
+"end": 264.216
+},
+{
+"shot": "worn_coat",
+"text": "the impoverished veteran in a worn coat, remembering imperial glory and waiting for Napoleon's return.",
+"start": 264.216,
+"vs": 264.466,
+"ve": 270.286,
+"end": 270.156
+},
+{
+"shot": "flattened",
+"text": "That image captured something real, but it also flattened a complicated population.",
+"start": 270.156,
+"vs": 270.406,
+"ve": 275.357,
+"end": 275.227
+},
+{
+"shot": "politics",
+"text": "Former imperial officers did not all share the same politics.",
+"start": 275.227,
+"vs": 275.477,
+"ve": 279.539,
+"end": 279.409
+},
+{
+"shot": "not_bonapartist",
+"text": "Military service under Napoleon did not make every veteran a committed Bonapartist.",
+"start": 279.409,
+"vs": 279.659,
+"ve": 285.139,
+"end": 285.009
+},
+{
+"shot": "wants",
+"text": "Some wanted another command. Some wanted financial security.",
+"start": 285.009,
+"vs": 285.259,
+"ve": 289.405,
+"end": 289.275
+},
+{
+"shot": "accommodated",
+"text": "Some accommodated themselves to the restored monarchy.",
+"start": 289.275,
+"vs": 289.525,
+"ve": 293.031,
+"end": 292.901
+},
+{
+"shot": "hostile",
+"text": "Others remained hostile to it.",
+"start": 292.901,
+"vs": 293.151,
+"ve": 295.615,
+"end": 295.485
+},
+{
+"shot": "conspiracy",
+"text": "The difficulty for the government was distinguishing dissatisfaction from conspiracy.",
+"start": 295.485,
+"vs": 295.735,
+"ve": 300.878,
+"end": 300.748
+},
+{
+"shot": "suspicion",
+"text": "The difficulty for the veteran was living beneath that suspicion.",
+"start": 300.748,
+"vs": 300.998,
+"ve": 304.919,
+"end": 304.989
+},
+{
+"shot": "commanders",
+"text": "For certain prominent commanders, the danger was immediate.",
+"start": 304.989,
+"vs": 305.239,
+"ve": 308.973,
+"end": 308.843
+},
+{
+"shot": "ney_intro",
+"text": "Marshal Michel Ney had joined Napoleon during the Hundred Days after previously serving the restored king.",
+"start": 308.843,
+"vs": 309.093,
+"ve": 314.849,
+"end": 314.719
+},
+{
+"shot": "ney_arrest",
+"text": "Following Waterloo, he was arrested and brought to trial.",
+"start": 314.719,
+"vs": 314.969,
+"ve": 318.584,
+"end": 318.454
+},
+{
+"shot": "ney_trial",
+"text": "His military reputation could not protect him from the charge of treason.",
+"start": 318.454,
+"vs": 318.704,
+"ve": 323.099,
+"end": 322.969
+},
+{
+"shot": "ney_condemned",
+"text": "In December eighteen fifteen, the Chamber of Peers condemned him to death.",
+"start": 322.969,
+"vs": 323.219,
+"ve": 327.609,
+"end": 327.479
+},
+{
+"shot": "comrades_judge",
+"text": "Several former comrades participated in the proceedings.",
+"start": 327.479,
+"vs": 327.729,
+"ve": 331.444,
+"end": 331.314
+},
+{
+"shot": "ney_execution",
+"text": "On December seventh, Ney was executed in Paris.",
+"start": 331.314,
+"vs": 331.564,
+"ve": 335.078,
+"end": 334.948
+},
+{
+"shot": "ney_survived",
+"text": "He had survived decades of campaigning, including some of the empire's most dangerous battles.",
+"start": 334.948,
+"vs": 335.198,
+"ve": 340.941,
+"end": 340.811
+},
+{
+"shot": "ney_settlement",
+"text": "He did not survive the settlement that followed its final defeat.",
+"start": 340.811,
+"vs": 341.061,
+"ve": 344.954,
+"end": 344.824
+},
+{
+"shot": "ney_exceptional",
+"text": "His fate was exceptional among Napoleon's marshals.",
+"start": 344.824,
+"vs": 345.074,
+"ve": 348.538,
+"end": 348.408
+},
+{
+"shot": "ney_evidence",
+"text": "But it demonstrated that distinguished service under the emperor could become evidence against a man when the monarchy returned.",
+"start": 348.408,
+"vs": 348.658,
+"ve": 355.059,
+"end": 355.129
+},
+{
+"shot": "reprisals",
+"text": "Reprisals also occurred beyond the courtroom.",
+"start": 355.129,
+"vs": 355.379,
+"ve": 358.454,
+"end": 358.324
+},
+{
+"shot": "white_terror",
+"text": "During the violence remembered as the White Terror, royalist partisans pursued people associated with the defeated regime.",
+"start": 358.324,
+"vs": 358.574,
+"ve": 365.218,
+"end": 365.088
+},
+{
+"shot": "leave_france",
+"text": "For officers who believed themselves threatened, remaining in France could seem more dangerous than leaving.",
+"start": 365.088,
+"vs": 365.338,
+"ve": 370.889,
+"end": 370.759
+},
+{
+"shot": "exile",
+"text": "Exile offered safety, but it stripped away familiar connections.",
+"start": 370.759,
+"vs": 371.009,
+"ve": 375.052,
+"end": 374.922
+},
+{
+"shot": "rank_abroad",
+"text": "An officer's rank might command respect abroad. It did not necessarily provide employment, land, or money.",
+"start": 374.922,
+"vs": 375.172,
+"ve": 381.051,
+"end": 380.921
+},
+{
+"shot": "atlantic",
+"text": "Some refugees crossed the Atlantic.",
+"start": 380.921,
+"vs": 381.171,
+"ve": 383.783,
+"end": 383.653
+},
+{
+"shot": "lallemand",
+"text": "One of them, General Charles Lallemand, would attempt something far more ambitious than finding another military appointment.",
+"start": 383.653,
+"vs": 383.903,
+"ve": 390.104,
+"end": 389.974
+},
+{
+"shot": "texas_refuge",
+"text": "He would help establish a refuge for exiles in Texas.",
+"start": 389.974,
+"vs": 390.224,
+"ve": 393.965,
+"end": 394.035
+},
+{
+"shot": "champ_found",
+"text": "In eighteen eighteen, Lallemand and fellow settlers established Champ d'Asile, the Field of Asylum, near the Trinity River.",
+"start": 394.035,
+"vs": 394.285,
+"ve": 400.708,
+"end": 400.578
+},
+{
+"shot": "promise",
+"text": "The name promised somewhere men displaced by European politics could begin again.",
+"start": 400.578,
+"vs": 400.828,
+"ve": 405.29,
+"end": 405.16
+},
+{
+"shot": "spanish_texas",
+"text": "But Texas was then Spanish territory.",
+"start": 405.16,
+"vs": 405.41,
+"ve": 408.209,
+"end": 408.079
+},
+{
+"shot": "suspicion_texas",
+"text": "A settlement associated with French military exiles attracted suspicion.",
+"start": 408.079,
+"vs": 408.329,
+"ve": 413.259,
+"end": 413.129
+},
+{
+"shot": "spanish_expedition",
+"text": "Spanish authorities prepared an expedition against it.",
+"start": 413.129,
+"vs": 413.379,
+"ve": 416.863,
+"end": 416.733
+},
+{
+"shot": "colonists_hard",
+"text": "The colonists faced the practical difficulties of establishing themselves while also confronting the possibility of another armed confrontation.",
+"start": 416.733,
+"vs": 416.983,
+"ve": 424.743,
+"end": 424.613
+},
+{
+"shot": "few_months",
+"text": "The settlement lasted only a few months.",
+"start": 424.613,
+"vs": 424.863,
+"ve": 427.704,
+"end": 427.574
+},
+{
+"shot": "no_escape",
+"text": "Men who had crossed an ocean to escape the consequences of Napoleon's defeat found that they could not easily escape international politics.",
+"start": 427.574,
+"vs": 427.824,
+"ve": 435.231,
+"end": 435.101
+},
+{
+"shot": "abandon",
+"text": "Their refuge became another place they had to abandon.",
+"start": 435.101,
+"vs": 435.351,
+"ve": 438.844,
+"end": 438.914
+},
+{
+"shot": "no_single",
+"text": "There was no single destination for Napoleon's veterans.",
+"start": 438.914,
+"vs": 439.164,
+"ve": 442.827,
+"end": 442.697
+},
+{
+"shot": "paths",
+"text": "Some remained military men. Some became civilians. Some lived abroad.",
+"start": 442.697,
+"vs": 442.947,
+"ve": 447.265,
+"end": 447.135
+},
+{
+"shot": "care",
+"text": "Men whose health had been broken by service needed continuing care.",
+"start": 447.135,
+"vs": 447.385,
+"ve": 451.829,
+"end": 451.699
+},
+{
+"shot": "invalides_ext",
+"text": "At Les Invalides in Paris, more than five thousand survivors of the Grande Arm\u00e9e were listed after Napoleon's abdication in eighteen fifteen.",
+"start": 451.699,
+"vs": 451.949,
+"ve": 459.834,
+"end": 459.704
+},
+{
+"shot": "scale",
+"text": "Their presence gives the aftermath a different scale.",
+"start": 459.704,
+"vs": 459.954,
+"ve": 463.106,
+"end": 462.976
+},
+{
+"shot": "across_europe",
+"text": "The empire's armies had travelled across Europe.",
+"start": 462.976,
+"vs": 463.226,
+"ve": 466.423,
+"end": 466.293
+},
+{
+"shot": "institution",
+"text": "Their surviving members now included thousands whose lives centred on an institution for former soldiers.",
+"start": 466.293,
+"vs": 466.543,
+"ve": 472.657,
+"end": 472.527
+},
+{
+"shot": "records",
+"text": "The campaigns remained in their service records.",
+"start": 472.527,
+"vs": 472.777,
+"ve": 475.874,
+"end": 475.744
+},
+{
+"shot": "bodies",
+"text": "For many, they also remained in bodies that peace could not restore.",
+"start": 475.744,
+"vs": 475.994,
+"ve": 479.915,
+"end": 479.985
+},
+{
+"shot": "years_pass",
+"text": "As the years passed, Napoleon's position in French public life changed.",
+"start": 479.985,
+"vs": 480.235,
+"ve": 484.952,
+"end": 484.822
+},
+{
+"shot": "st_helena",
+"text": "He died on Saint Helena in eighteen twenty-one.",
+"start": 484.822,
+"vs": 485.072,
+"ve": 488.294,
+"end": 488.164
+},
+{
+"shot": "circulating",
+"text": "His story continued circulating through recollections, publications, and images.",
+"start": 488.164,
+"vs": 488.414,
+"ve": 493.582,
+"end": 493.452
+},
+{
+"shot": "legend",
+"text": "The defeated ruler became the centre of a powerful legend.",
+"start": 493.452,
+"vs": 493.702,
+"ve": 497.641,
+"end": 497.511
+},
+{
+"shot": "louis_philippe",
+"text": "In eighteen forty, King Louis-Philippe authorised the return of his remains to France.",
+"start": 497.511,
+"vs": 497.761,
+"ve": 502.954,
+"end": 502.824
+},
+{
+"shot": "coffin_arrives",
+"text": "Napoleon's coffin reached Les Invalides in December, amid an elaborate national ceremony.",
+"start": 502.824,
+"vs": 503.074,
+"ve": 508.367,
+"end": 508.237
+},
+{
+"shot": "monarchy_honours",
+"text": "A monarchy was now honouring the emperor whose memory had once appeared politically dangerous.",
+"start": 508.237,
+"vs": 508.487,
+"ve": 514.116,
+"end": 513.986
+},
+{
+"shot": "veterans_watch",
+"text": "For veterans still alive, the nation's public treatment of their former commander had changed dramatically within their own lifetimes.",
+"start": 513.986,
+"vs": 514.236,
+"ve": 521.284,
+"end": 521.354
+},
+{
+"shot": "then_medal",
+"text": "Then came the medal.",
+"start": 521.354,
+"vs": 521.604,
+"ve": 523.302,
+"end": 523.172
+},
+{
+"shot": "established",
+"text": "In eighteen fifty-seven, Napoleon the Third established the Saint Helena Medal for surviving veterans who had served under the French flag between seventeen ninety-two and eighteen fifteen.",
+"start": 523.172,
+"vs": 523.422,
+"ve": 533.485,
+"end": 533.355
+},
+{
+"shot": "bronze",
+"text": "Its bronze surface carried Napoleon's portrait.",
+"start": 533.355,
+"vs": 533.605,
+"ve": 536.86,
+"end": 536.73
+},
+{
+"shot": "foreign",
+"text": "The award recognised French and foreign veterans, reaching beyond the soldiers of a single campaign.",
+"start": 536.73,
+"vs": 536.98,
+"ve": 542.595,
+"end": 542.465
+},
+{
+"shot": "elderly",
+"text": "By then, even a young recruit from Waterloo was an elderly man.",
+"start": 542.465,
+"vs": 542.715,
+"ve": 546.777,
+"end": 546.647
+},
+{
+"shot": "recognition",
+"text": "Recognition had arrived after decades in which survivors had made their own accommodations with defeat, work, disability, exile, and changing governments.",
+"start": 546.647,
+"vs": 546.897,
+"ve": 555.28,
+"end": 555.35
+},
+{
+"shot": "honour",
+"text": "The medal could honour that service.",
+"start": 555.35,
+"vs": 555.6,
+"ve": 557.961,
+"end": 557.831
+},
+{
+"shot": "could_not",
+"text": "It could not recover a lost career, restore a damaged body, or return a dead comrade.",
+"start": 557.831,
+"vs": 558.081,
+"ve": 563.312,
+"end": 563.182
+},
+{
+"shot": "continues",
+"text": "That is why the story of Napoleon's soldiers continues long after the last French attack at Waterloo.",
+"start": 563.182,
+"vs": 563.432,
+"ve": 569.06,
+"end": 568.93
+},
+{
+"shot": "decided",
+"text": "The battle decided that their emperor would not rule again.",
+"start": 568.93,
+"vs": 569.18,
+"ve": 572.693,
+"end": 572.563
+},
+{
+"shot": "worth",
+"text": "It left the survivors to discover what their experience was worth in a country trying to move beyond him.",
+"start": 572.563,
+"vs": 572.813,
+"ve": 578.704,
+"end": 578.574
+},
+{
+"shot": "another_place",
+"text": "Some found another place in its army. Others built lives far from military service.",
+"start": 578.574,
+"vs": 578.824,
+"ve": 583.621,
+"end": 583.491
+},
+{
+"shot": "officials_asked",
+"text": "And decades later, when officials asked them to name their regiments and campaigns,",
+"start": 583.491,
+"vs": 583.741,
+"ve": 588.402,
+"end": 588.272
+},
+{
+"shot": "recording",
+"text": "they were recording the lives of men who had survived something less celebrated than victory:",
+"start": 588.272,
+"vs": 588.522,
+"ve": 593.582,
+"end": 593.452
+},
+{
+"shot": "aftermath",
+"text": "the long aftermath of defeat.",
+"start": 593.452,
+"vs": 593.702,
+"ve": 596.037,
+"end": 598.857
+}
+]
+}
