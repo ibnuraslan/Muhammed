@@ -654,9 +654,9 @@
     "set": "HOS",
     "kind": "CIN",
     "cam": "CRANE DOWN on the hospital entrance",
-    "act": "A 1980s hospital entrance at night; an ambulance backs in under the canopy, rear doors open.",
+    "act": "A 1980s hospital entrance at night; two attendants wheel a stretcher in under the lit canopy.",
     "ov": "tag(\"HOSPITAL\")",
-    "sfx": "ambulance reversing beeper"
+    "sfx": "distant siren, stretcher wheels"
    },
    {
     "cuts": [
@@ -1039,7 +1039,7 @@
       "id": "P2-22a",
       "t0": 54.61,
       "dur": 2.14,
-      "cam": "TOP-DOWN slab, silhouette"
+      "cam": "SLOW PUSH across the ward"
      }
     ],
     "id": "P2-22",
@@ -1047,12 +1047,12 @@
     "dur": 2.14,
     "vo": "It can cause gastrointestinal illness,",
     "words": 5,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN slab, silhouette",
-    "act": "Silhouette: stomach zone lights #E3FF00.",
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "SLOW PUSH across the ward",
+    "act": "Wide: a patient curled on her side in the hospital bed under the blanket, a kidney basin on the over-bed table.",
     "ov": "",
-    "sfx": "tick"
+    "sfx": "monitor beep"
    },
    {
     "cuts": [
@@ -1257,7 +1257,7 @@
     "set": "SHF",
     "kind": "CIN",
     "cam": "ORBIT around a desk",
-    "act": "Investigators' desk: receipts, a food diary and a household list spread out, a detective's hand ticks items.",
+    "act": "Investigators' desk, wide 3/4: a detective seated with receipts, a food diary and a household list spread out, ticking items.",
     "ov": "tag(\"POLK COUNTY SHERIFF\")",
     "sfx": "pen ticks"
    },
@@ -1515,7 +1515,7 @@
       "id": "P3-08a",
       "t0": 18.29,
       "dur": 1.96,
-      "cam": "TOP-DOWN, same frame"
+      "cam": "MACRO low orbit on the carrier"
      }
     ],
     "id": "P3-08",
@@ -1523,10 +1523,10 @@
     "dur": 1.96,
     "vo": "Three are still full.",
     "words": 4,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN, same frame",
-    "act": "Three full bottles light #E3FF00.",
+    "set": "CRK",
+    "kind": "MAC",
+    "cam": "MACRO low orbit on the carrier",
+    "act": "Low macro: the three full bottles in their slots, crown caps glinting.",
     "ov": "label(\"3 full\")",
     "sfx": "tick"
    },
@@ -2409,9 +2409,9 @@
     "set": "ALT",
     "kind": "CIN",
     "cam": "WHIP PAN to the road",
-    "act": "A dirt bike rides along the sandy road; dust.",
+    "act": "Teens toss a football on the sandy road in front of the houses; dust in the low sun.",
     "ov": "",
-    "sfx": "dirt bike"
+    "sfx": "shouts, ball thud"
    },
    {
     "cuts": [
@@ -2575,13 +2575,13 @@
       "id": "P5-10a",
       "t0": 35.07,
       "dur": 2.09,
-      "cam": "TOP-DOWN link board, card 3"
+      "cam": "SLOW-FAST TRACK along the garage shelves"
      },
      {
       "id": "P5-10b",
       "t0": 37.16,
       "dur": 2.09,
-      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+      "cam": "B: reverse 3/4 insert on the action, push-in"
      }
     ],
     "id": "P5-10",
@@ -2589,12 +2589,12 @@
     "dur": 4.18,
     "vo": "chemical knowledge, and opportunities to approach the property.",
     "words": 8,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN link board, card 3",
-    "act": "'CHEMISTRY' then 'OPPORTUNITY' tiles light.",
-    "ov": "",
-    "sfx": "tick"
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "SLOW-FAST TRACK along the garage shelves",
+    "act": "Trepal's garage: glassware and a chemistry set on the shelves; through the open side door, the Carr house across the hedge.",
+    "ov": "label(\"chemical knowledge\"); label(\"opportunity\")",
+    "sfx": "glass clink, crickets"
    },
    {
     "cuts": [
@@ -3409,9 +3409,9 @@
     "set": "ALT",
     "kind": "CIN",
     "cam": "TRACK with her car on the sandy road",
-    "act": "A sedan drives the grove road toward the two houses.",
+    "act": "Goreck walks the sandy grove road toward the two houses, bag on her shoulder.",
     "ov": "",
-    "sfx": "car on sand"
+    "sfx": "footsteps on sand, birds"
    },
    {
     "cuts": [
@@ -3457,7 +3457,7 @@
     "set": "TRX",
     "kind": "CIN",
     "cam": "TIME-LAPSE CRANE",
-    "act": "Same front door, different light: day, dusk, day; her car in the drive each time.",
+    "act": "Same front door, different light: day, dusk, day; Goreck at the door each time.",
     "ov": "",
     "sfx": "time whoosh"
    },
@@ -3667,9 +3667,9 @@
     "set": "TRX",
     "kind": "CIN",
     "cam": "CRANE DOWN on moving boxes",
-    "act": "Moving boxes stacked in the carport, a rental truck backing in.",
+    "act": "Moving boxes stacked by the front door, a hand truck loaded; the house being emptied.",
     "ov": "",
-    "sfx": "reversing beeper"
+    "sfx": "tape gun, boxes"
    },
    {
     "cuts": [
@@ -3775,7 +3775,7 @@
     "set": "ALT",
     "kind": "CIN",
     "cam": "FAST CRANE UP between the houses",
-    "act": "From above: her car at the Trepal house, the dark Carr house next door.",
+    "act": "From above: Goreck at the Trepal house door, the dark Carr house next door.",
     "ov": "",
     "sfx": "wind"
    },
@@ -4237,13 +4237,13 @@
       "id": "P8-18a",
       "t0": 57.93,
       "dur": 2.27,
-      "cam": "TOP-DOWN link 1"
+      "cam": "MACRO on the tampered cap in its evidence bag"
      },
      {
       "id": "P8-18b",
       "t0": 60.2,
       "dur": 2.27,
-      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+      "cam": "B: rack focus to the second detail, micro push"
      }
     ],
     "id": "P8-18",
@@ -4251,12 +4251,12 @@
     "dur": 4.54,
     "vo": "The contaminated drinks have caps that were removed and replaced.",
     "words": 10,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN link 1",
-    "act": "CAPS tile lights #E3FF00.",
+    "set": "LAB",
+    "kind": "MAC",
+    "cam": "MACRO on the tampered cap in its evidence bag",
+    "act": "The tampered crown cap in a clear evidence bag on the lab bench, RED rim light on the tool marks.",
     "ov": "label(\"caps removed and replaced\")",
-    "sfx": "tick"
+    "sfx": "plastic"
    },
    {
     "cuts": [
@@ -4264,13 +4264,13 @@
       "id": "P8-19a",
       "t0": 62.46,
       "dur": 1.62,
-      "cam": "TOP-DOWN link 2"
+      "cam": "SLOW PUSH on the bench capper"
      },
      {
       "id": "P8-19b",
       "t0": 64.09,
       "dur": 1.62,
-      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+      "cam": "B: reverse 3/4 insert on the action, push-in"
      }
     ],
     "id": "P8-19",
@@ -4278,12 +4278,12 @@
     "dur": 3.25,
     "vo": "Trepal possesses equipment capable of capping bottles.",
     "words": 7,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN link 2",
-    "act": "CAPPER links to CAPS.",
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "SLOW PUSH on the bench capper",
+    "act": "The bench capper on the garage shelf with an evidence tag, wide enough to read the garage around it.",
     "ov": "label(\"capper\")",
-    "sfx": "tick"
+    "sfx": "metal clunk"
    },
    {
     "cuts": [
@@ -4318,13 +4318,13 @@
       "id": "P8-21a",
       "t0": 69.39,
       "dur": 2.05,
-      "cam": "TOP-DOWN link 4"
+      "cam": "TRACK along the garage shelves"
      },
      {
       "id": "P8-21b",
       "t0": 71.45,
       "dur": 2.05,
-      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+      "cam": "B: reverse 3/4 insert on the action, push-in"
      }
     ],
     "id": "P8-21",
@@ -4332,12 +4332,12 @@
     "dur": 4.11,
     "vo": "He has the chemical knowledge to understand the poison.",
     "words": 9,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN link 4",
-    "act": "CHEMISTRY links in.",
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "TRACK along the garage shelves",
+    "act": "Glassware and the chemistry set on the shelves, evidence markers beside them.",
     "ov": "label(\"chemical knowledge\")",
-    "sfx": "tick"
+    "sfx": "glass"
    },
    {
     "cuts": [
@@ -4345,13 +4345,13 @@
       "id": "P8-22a",
       "t0": 73.5,
       "dur": 2.09,
-      "cam": "TOP-DOWN link 5"
+      "cam": "LONG-LENS across the hedge"
      },
      {
       "id": "P8-22b",
       "t0": 75.59,
       "dur": 2.09,
-      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+      "cam": "B: reverse 3/4 insert on the action, push-in"
      }
     ],
     "id": "P8-22",
@@ -4359,12 +4359,12 @@
     "dur": 4.18,
     "vo": "Witnesses describe his longstanding hostility toward the family.",
     "words": 8,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN link 5",
-    "act": "HOSTILITY links in.",
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "LONG-LENS across the hedge",
+    "act": "From the Trepal side, the Carr house across the hedge line at dusk.",
     "ov": "label(\"hostility\")",
-    "sfx": "tick"
+    "sfx": "crickets"
    },
    {
     "cuts": [

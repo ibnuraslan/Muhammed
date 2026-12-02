@@ -24,7 +24,7 @@ P1-22,1,1:22.6,2.04,ALT,CIN,"PULL BACK and up, dusk","Dusk: the Carr house light
 P2-01,2,0:00.0,3.75,CRH,CIN,FAST PUSH-IN through the living room,"Living room, afternoon: Peggy sits forward on the sofa edge, one hand on her chest; a glass on the side table.","date(""OCTOBER 1988"")","TV murmur, heartbeat bed","Then, in October 1988, Peggy becomes ill."
 P2-02,2,0:03.8,3.86,CRH,CIN,ORBIT R slow-fast,"She tries to stand, steadying herself on the armrest; Pye moves in from the kitchen doorway.",,breath,"She has nausea, pain in her chest and limbs,"
 P2-03,1,0:07.6,1.54,EXP,EXP,"TOP-DOWN slab, pulse","A neutral body silhouette on the slab; chest, arms and legs light up #E3FF00 in turn.","label(""nausea""); label(""chest pain""); label(""breathing"")",three soft ticks,and difficulty breathing.
-P2-04,1,0:09.1,1.71,HOS,CIN,CRANE DOWN on the hospital entrance,"A 1980s hospital entrance at night; an ambulance backs in under the canopy, rear doors open.","tag(""HOSPITAL"")",ambulance reversing beeper,"She goes into hospital,"
+P2-04,1,0:09.1,1.71,HOS,CIN,CRANE DOWN on the hospital entrance,A 1980s hospital entrance at night; two attendants wheel a stretcher in under the lit canopy.,"tag(""HOSPITAL"")","distant siren, stretcher wheels","She goes into hospital,"
 P2-05,1,0:10.9,1.71,HOS,CIN,TRACK along the ward,"A ward room seen through the door: a bed with Peggy under the blanket (wide), IV stand, blinds; daylight bars move across the floor.",,monitor beep,"stays for several days,"
 P2-06,1,0:12.6,1.54,HOS,CIN,PULL BACK down the corridor,"Peggy walks slowly down the corridor with Pye, a bag in his hand, toward the exit doors.",,"footsteps, doors",and is discharged.
 P2-07,2,0:14.1,4.11,MAC,MAC,MACRO RACK FOCUS on a hospital discharge form,A clipboard with a generic discharge form; the 'diagnosis' box is empty.,,pen click,Whatever is wrong with her has not been resolved.
@@ -42,7 +42,7 @@ P2-18,1,0:43.4,2.39,EXP,EXP,"TOP-DOWN slab, element tile rises","A periodic-tabl
 P2-19,1,0:45.8,3.0,MAC,MAC,MACRO side-on through a glass beaker,"White crystals drop into a beaker of water and vanish, the water stays clear.",,fizz-less drop; silence,"Some of its compounds dissolve in water,"
 P2-20,1,0:48.8,3.0,MAC,MAC,MACRO RACK from the beaker to a generic glass bottle,"Behind the beaker, a generic glass cola bottle on the lab bench (no logo), the liquid dark and clear.",,low tone,allowing the poison to enter a drink
 P2-21,1,0:51.8,2.82,EXP,EXP,"TOP-DOWN slab, icons cross out",Icons for taste and smell on the slab; each greys out.,"label(""no taste""); label(""no smell"")",two dull ticks,without an obvious taste or smell.
-P2-22,1,0:54.6,2.14,EXP,EXP,"TOP-DOWN slab, silhouette",Silhouette: stomach zone lights #E3FF00.,,tick,"It can cause gastrointestinal illness,"
+P2-22,1,0:54.6,2.14,HOS,CIN,SLOW PUSH across the ward,"Wide: a patient curled on her side in the hospital bed under the blanket, a kidney basin on the over-bed table.",,monitor beep,"It can cause gastrointestinal illness,"
 P2-23,1,0:56.8,2.39,EXP,EXP,SLOW-FAST ZOOM along the limbs,Nerve lines along the arms and legs light #E3FF00 from the spine outward.,,electric crackle,severe pain and nerve damage.
 P2-24,1,0:59.1,2.14,MAC,MAC,MACRO top-down on a pillow,"A white hospital pillow; a few strands of hair on it (no face, no head in frame).",,silence,"Hair loss may follow later,"
 P2-25,1,1:01.3,1.71,EXP,EXP,"TOP-DOWN slab, timeline","A day-by-day timeline strip: 'exposure' at day 0, symptoms at day 1–3, hair loss far right at week 2–3, lit #E3FF00.","label(""exposure""); label(""hair loss: weeks later"")",tick track,making a distinctive clue
@@ -51,7 +51,7 @@ P2-27,2,1:07.2,4.96,EXP,EXP,"TOP-DOWN slab, the timeline slides",The 'exposure' 
 P2-28,1,1:12.1,2.57,CRK,CIN,"TRACK L, kitchen, day","A generic glass cola bottle on the kitchen counter, a figure's hand lifts it out of frame (no drinking close-up).",,bottle on counter,"A person can swallow the poison,"
 P2-29,1,1:14.7,1.29,ALT,CIN,FAST CRANE UP over the yard,"Family members go about the yard: one to the car, one with a hose; normal afternoon.",,birds,"continue their day,"
 P2-30,1,1:16.0,1.96,CRH,CIN,TIME-SLICE PUSH,"Same porch, same chair; light changes to night and a figure now sits hunched.",,clock ticks speed up,and become sick afterward.
-P2-31,2,1:18.0,3.43,SHF,CIN,ORBIT around a desk,"Investigators' desk: receipts, a food diary and a household list spread out, a detective's hand ticks items.","tag(""POLK COUNTY SHERIFF"")",pen ticks,Finding the source means retracing what they consumed
+P2-31,2,1:18.0,3.43,SHF,CIN,ORBIT around a desk,"Investigators' desk, wide 3/4: a detective seated with receipts, a food diary and a household list spread out, ticking items.","tag(""POLK COUNTY SHERIFF"")",pen ticks,Finding the source means retracing what they consumed
 P2-32,2,1:21.4,3.75,CRK,CIN,SLOW-FAST PUSH into the fridge,"The fridge door swings open on ordinary groceries, milk, a carton of cola bottles at the back.",,fridge hum,before anyone knew there was a danger.
 P2-33,2,1:25.1,4.96,EXP,EXP,"TOP-DOWN slab, family tree","Family pawns on the slab; Peggy and the boys lit #E3FF00, then more pawns light up.",,ticks,Tests show that the exposure extends beyond Peggy and the boys.
 P2-34,2,1:30.1,4.61,ALT,CIN,CRANE UP and away at dusk,"The Carr house from above, every window dark, a car leaving down the sandy road.","label(""7 family members exposed"")",car fades; drone,Other family members have thallium in their bodies too.
@@ -62,7 +62,7 @@ P3-04,1,0:10.0,1.71,CRK,CIN,SLOW-FAST DOLLY to the pantry corner,An investigator
 P3-05,1,0:11.7,2.57,CRK,MAC,MACRO CRANE DOWN on the carrier,"The 8-bottle carrier: generic glass cola bottles, no logo, caps catching the light.",,glass clink,an eight-pack of glass Coca-Cola bottles
 P3-06,1,0:14.3,2.04,CRK,CIN,PULL BACK to reveal the kitchen,"Full 1980s kitchen: wood cabinets, linoleum floor, the carrier on the counter now under a work lamp.",,room tone,in the kitchen.
 P3-07,1,0:16.3,1.96,EXP,EXP,"TOP-DOWN on the carrier, one beat per line",Carrier from above: four empty bottles light #E3FF00.,"label(""4 empty"")",tick,Four bottles are empty.
-P3-08,1,0:18.3,1.96,EXP,EXP,"TOP-DOWN, same frame",Three full bottles light #E3FF00.,"label(""3 full"")",tick,Three are still full.
+P3-08,1,0:18.3,1.96,CRK,MAC,MACRO low orbit on the carrier,"Low macro: the three full bottles in their slots, crown caps glinting.","label(""3 full"")",tick,Three are still full.
 P3-09,1,0:20.2,2.46,EXP,EXP,"TOP-DOWN, same frame",The eighth slot: a broken bottle base and shards.,"label(""1 broken"")",glass crunch,The eighth is broken.
 P3-10,2,0:22.7,3.75,LAB,CIN,FAST PUSH on a lab bench,"FBI lab: an empty bottle in an evidence stand, a pipette rinses it into a tube.","tag(""LABORATORY"")",pipette,The empty bottles contain traces of thallium.
 P3-11,1,0:26.5,2.82,LAB,MAC,MACRO on a full bottle,A full bottle on the bench under a ring light; a technician's gloved hand turns it.,,glass on steel,Then the full bottles are tested.
@@ -97,14 +97,14 @@ P4-20,1,1:06.4,2.39,TRH,CIN,TRACK past the hall,"A doctor's bag and white coat o
 P4-21,2,1:08.8,3.75,TRH,CIN,CRANE UP over the dining table,"The dining table covered with game materials: typed scenarios, clue cards, a floor plan of a mansion, a toy revolver; the couple sorting them (wide).",,"paper, playful score sting","Together, they enjoy organizing elaborate murder-mystery events."
 P5-01,3,0:00.0,6.32,ALT,CIN,TIME-LAPSE ORBIT,"Seasons turn: grove blossom, fruit, bare sand; the hedge grows; the light shifts.","date(""1980s"")",time whoosh,"Next door, their relationship with the Carr household has been deteriorating for years."
 P5-02,1,0:06.3,2.14,ALT,CIN,TRACK across the yard,"Evening: the Carr carport with a boombox and teens; a figure from next door stands at the property line, arm raised toward the music.",,muffled 80s rock from a boombox,There are arguments over noise
-P5-03,1,0:08.5,2.39,ALT,CIN,WHIP PAN to the road,A dirt bike rides along the sandy road; dust.,,dirt bike,and complaints about the children.
+P5-03,1,0:08.5,2.39,ALT,CIN,WHIP PAN to the road,Teens toss a football on the sandy road in front of the houses; dust in the low sun.,,"shouts, ball thud",and complaints about the children.
 P5-04,1,0:10.9,2.39,CRT,CIN,SLOW-FAST PUSH on the witness stand (later),"Courtroom witness stand, a witness seated, seen from the back of the room.","tag(""LATER: AT TRIAL"")",room hush,Witnesses will later describe threats.
 P5-05,2,0:13.2,4.29,EXP,EXP,"TOP-DOWN slab, two houses",Two model houses on the slab; small speech-mark chips bounce between them.,,ticks,What sounds at first like an ordinary dispute between neighbors
 P5-06,2,0:17.5,5.04,EXP,EXP,SNAP ZOOM on one chip,One chip turns RED and grows; the rest fade.,"label(""witnesses: a threat to kill"")",sub hit,includes Trepal threatening to kill one of the Carr children.
 P5-07,2,0:22.6,5.39,TRX,CIN,LONG-LENS from behind a window blind (Trepal side),"Through venetian blinds of a dark window: the Carr yard, a teen at the carport. No figure at the window in frame.",,blind slats,The homes are close enough for him to observe the family’s movements.
 P5-08,2,0:28.0,3.25,CRH,CIN,SLOW PUSH on the kitchen door,"The Carr back door ajar, screen door swinging slowly in the breeze.",,screen door creak,The Carr house is sometimes left unlocked.
 P5-09,2,0:31.2,3.86,EXP,EXP,"TOP-DOWN link board, card 1",Link board: 'HOSTILITY' tile lights #E3FF00.,,tick,"Investigators have a suspect with hostility toward the family,"
-P5-10,2,0:35.1,4.18,EXP,EXP,"TOP-DOWN link board, card 3",'CHEMISTRY' then 'OPPORTUNITY' tiles light.,,tick,"chemical knowledge, and opportunities to approach the property."
+P5-10,2,0:35.1,4.18,TGA,CIN,SLOW-FAST TRACK along the garage shelves,"Trepal's garage: glassware and a chemistry set on the shelves; through the open side door, the Carr house across the hedge.","label(""chemical knowledge""); label(""opportunity"")","glass clink, crickets","chemical knowledge, and opportunities to approach the property."
 P5-11,2,0:39.2,5.89,EXP,EXP,"PULL BACK, the fourth tile","The fourth tile 'WITNESS' stays dark, an empty outline.","label(""no witness"")",silence,They do not have a witness who saw him poison the drinks.
 P5-12,1,0:45.1,2.39,HOS,CIN,SLOW-FAST TRACK into the ICU,"ICU at night: a bed (wide), monitors, ventilator; Pye in a chair, back to camera.",,"ventilator, monitor",Peggy’s condition continues to deteriorate.
 P5-13,2,0:47.5,3.68,HOS,CIN,SLOW CRANE UP over the ICU,"Overhead of the ICU bay, lights low.",,breath of the ventilator,She falls into a coma and never wakes.
@@ -135,9 +135,9 @@ P6-21,1,1:20.3,2.89,EXP,EXP,"TOP-DOWN, three tiles","Three tiles light #E3FF00 i
 P7-01,2,0:00.0,5.82,MMW,CIN,ORBIT around the game table,"During a break: Trepal talks, a hand gesturing; Goreck listens with a coffee cup.",,murmur,"During the weekend, Trepal mentions that he and his wife plan to move."
 P7-02,2,0:05.8,3.32,TRX,CIN,CRANE DOWN on the Trepal house,The Trepal house by day with a realtor's 'FOR SALE' sign post at the road (board blank in render).,,birds,Their home may be for sale.
 P7-03,2,0:09.1,4.61,MMW,CIN,SLOW-FAST PUSH on Goreck,"Goreck leans in across the table, notebook closed, from behind her shoulder.",,pulse,Goreck says she would like to look at it.
-P7-04,1,0:13.8,1.71,ALT,CIN,TRACK with her car on the sandy road,A sedan drives the grove road toward the two houses.,,car on sand,"A few days later,"
+P7-04,1,0:13.8,1.71,ALT,CIN,TRACK with her car on the sandy road,"Goreck walks the sandy grove road toward the two houses, bag on her shoulder.",,"footsteps on sand, birds","A few days later,"
 P7-05,2,0:15.5,3.68,TRX,CIN,SLOW PUSH up the path,Goreck walks up the path; Trepal opens the door and shows her in. Wide.,"label(""as \""Sherry\"""")",door,she visits the property as a prospective buyer.
-P7-06,1,0:19.1,1.54,TRX,CIN,TIME-LAPSE CRANE,"Same front door, different light: day, dusk, day; her car in the drive each time.",,time whoosh,Further visits follow.
+P7-06,1,0:19.1,1.54,TRX,CIN,TIME-LAPSE CRANE,"Same front door, different light: day, dusk, day; Goreck at the door each time.",,time whoosh,Further visits follow.
 P7-07,2,0:20.7,5.04,TRH,CIN,ORBIT around the living room,"Living room: the three seated on sofa and armchair with coffee, a board game on the table; natural relaxed poses, wide.",,soft laughter,"Over the coming months, she becomes friends with the couple."
 P7-08,1,0:25.7,1.29,TRH,CIN,TRACK along the dining table,"Dinner: the three at the dining table, plates, a salad bowl, iced tea in glasses; seen wide from the doorway.",,cutlery,She shares meals
 P7-09,2,0:27.0,5.89,TRX,CIN,PULL BACK through the window to the dark house next door,"From inside the dining room, past the window, the dark Carr house across the hedge.",,silence,with the man suspected of secretly putting poison into another family’s drinks.
@@ -145,11 +145,11 @@ P7-10,2,0:32.9,3.25,MAC,MAC,MACRO on her coffee cup set down,"Her cup goes down 
 P7-11,2,0:36.1,3.43,EXP,EXP,TOP-DOWN link board,"Tiles: ARGUMENTS, BOOKLET lit; a gap to THALLIUM.",,tick,An arrest based only on the neighbor’s arguments
 P7-12,1,0:39.6,1.71,MAC,MAC,MACRO on the booklet on a desk,The booklet in an evidence sleeve.,,plastic,and his murder-game booklet
 P7-13,3,0:41.3,8.71,EXP,EXP,SNAP ZOOM on the empty link,The empty link between the suspect pawn and the thallium tile pulses.,"label(""evidence?"")",pulse; drop,would leave the central question unanswered: where is the evidence connecting him to the substance that killed Peggy?
-P7-14,2,0:50.0,3.32,TRX,CIN,CRANE DOWN on moving boxes,"Moving boxes stacked in the carport, a rental truck backing in.",,reversing beeper,The planned move creates another opportunity.
+P7-14,2,0:50.0,3.32,TRX,CIN,CRANE DOWN on moving boxes,"Moving boxes stacked by the front door, a hand truck loaded; the house being emptied.",,"tape gun, boxes",The planned move creates another opportunity.
 P7-15,2,0:53.3,4.54,MAP,MAP,MAP move,Florida map: a yellow line from Alturas south-east to Sebring.,"map(pins=[""Alturas"",""Sebring""])",line draw,"In November 1989, Trepal and his wife relocate to Sebring."
 P7-16,2,0:57.9,4.11,MAC,MAC,MACRO on house keys on a lease,A set of keys dropped on a rental agreement form (illustrative).,"date(""NOVEMBER 1989"")",keys drop,Goreck arranges to rent their former home in Alturas.
 P7-17,1,1:02.0,2.57,TRX,CIN,SLOW PUSH on Goreck carrying a box in,Goreck carries a box up the path into the empty house.,,footsteps,The woman they know as Sherry
-P7-18,3,1:04.5,6.32,ALT,CIN,FAST CRANE UP between the houses,"From above: her car at the Trepal house, the dark Carr house next door.",,wind,now has possession of the property next door to the poisoning victims’ house.
+P7-18,3,1:04.5,6.32,ALT,CIN,FAST CRANE UP between the houses,"From above: Goreck at the Trepal house door, the dark Carr house next door.",,wind,now has possession of the property next door to the poisoning victims’ house.
 P7-19,2,1:10.9,3.75,TGA,CIN,FAST PUSH up to the garage door,Officers in FBI windbreakers (lettering blank) at the detached garage; the up-and-over door rises.,"tag(""SEARCH"")",garage door rumble,"While she is renting it, officers search."
 P8-01,2,0:00.0,3.43,TGA,CIN,CRANE DOWN inside the garage,"Garage interior: workbench along the wall, pegboard tools, shelves of jars, bare bulb.",,bulb buzz,"In a workbench drawer in the detached garage,"
 P8-02,1,0:03.4,1.71,TGA,CIN,TRACK to the workbench,"An agent (shirt, tie, gloves) pulls open a workbench drawer; wide, 3/4 from behind.","label(""FBI AGENT BRAD BREKKE"")",drawer slide,FBI agent Brad Brekke
@@ -168,11 +168,11 @@ P8-14,2,0:40.1,3.32,TGA,CIN,SLOW-FAST PUSH onto the shelf,"A hand-lever bottle c
 P8-15,2,0:43.4,4.11,EXP,EXP,"TOP-DOWN, objects on slab","The found objects laid out on the slab, each alone, unlinked, grey.",,silence,"None of those objects, taken alone, records a murder."
 P8-16,2,0:47.5,5.39,MAC,MAC,MACRO on a home-brew kit,Home-brew style bottles and caps in a box: ordinary hobby use.,,bottle clink,A person can own chemistry books or bottle-making equipment for innocent reasons.
 P8-17,2,0:52.9,5.04,EXP,EXP,"TOP-DOWN, objects slide into a pattern",The objects slide into a ring on the slab.,,slide,The prosecution’s case depends on how the discoveries fit together.
-P8-18,2,0:57.9,4.54,EXP,EXP,TOP-DOWN link 1,CAPS tile lights #E3FF00.,"label(""caps removed and replaced"")",tick,The contaminated drinks have caps that were removed and replaced.
-P8-19,2,1:02.5,3.25,EXP,EXP,TOP-DOWN link 2,CAPPER links to CAPS.,"label(""capper"")",tick,Trepal possesses equipment capable of capping bottles.
+P8-18,2,0:57.9,4.54,LAB,MAC,MACRO on the tampered cap in its evidence bag,"The tampered crown cap in a clear evidence bag on the lab bench, RED rim light on the tool marks.","label(""caps removed and replaced"")",plastic,The contaminated drinks have caps that were removed and replaced.
+P8-19,2,1:02.5,3.25,TGA,CIN,SLOW PUSH on the bench capper,"The bench capper on the garage shelf with an evidence tag, wide enough to read the garage around it.","label(""capper"")",metal clunk,Trepal possesses equipment capable of capping bottles.
 P8-20,2,1:05.7,3.68,EXP,EXP,TOP-DOWN link 3,BROWN BOTTLE links in.,"label(""thallium in his garage"")",tick,The poison is found in his former garage.
-P8-21,2,1:09.4,4.11,EXP,EXP,TOP-DOWN link 4,CHEMISTRY links in.,"label(""chemical knowledge"")",tick,He has the chemical knowledge to understand the poison.
-P8-22,2,1:13.5,4.18,EXP,EXP,TOP-DOWN link 5,HOSTILITY links in.,"label(""hostility"")",tick,Witnesses describe his longstanding hostility toward the family.
+P8-21,2,1:09.4,4.11,TGA,CIN,TRACK along the garage shelves,"Glassware and the chemistry set on the shelves, evidence markers beside them.","label(""chemical knowledge"")",glass,He has the chemical knowledge to understand the poison.
+P8-22,2,1:13.5,4.18,ALT,CIN,LONG-LENS across the hedge,"From the Trepal side, the Carr house across the hedge line at dusk.","label(""hostility"")",crickets,Witnesses describe his longstanding hostility toward the family.
 P8-23,2,1:17.7,3.86,MAC,MAC,MACRO on the letter in its sleeve,"The letter, RED margin line glowing.",,paper,And the family has received a warning to leave
 P8-24,2,1:21.5,3.32,ALT,CIN,PULL BACK and up from the empty Carr house,"The empty Carr house at dusk, the sprinkler stopped, grass grown.",,wind; score drop,before the poisoning forces them out.
 P9-01,2,0:00.0,3.25,CRT,CIN,CRANE DOWN on the courtroom,"A 1990s Florida courtroom: bench, seal (generic), jury box, counsel tables, gallery full.","tag(""TRIAL"")","gavel tap, room hush","At trial, prosecutors present a circumstantial case."

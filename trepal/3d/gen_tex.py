@@ -51,10 +51,10 @@ def card(name, w=600, h=900, seed=1, base=(228, 222, 204)):
 
 
 if __name__ == "__main__":
-    paper("letter.png", 1700, 2200, blur=2.2, red_margin=True, seed=3, n=10)
-    paper("notepad.png", 1200, 1600, blur=2.0, seed=5, n=14, base=(238, 232, 190))
-    paper("register.png", 2000, 1400, blur=1.8, seed=7, n=20)
-    paper("booklet_page.png", 1100, 1500, blur=2.0, seed=9, n=22)
+    paper("letter.png", 1700, 2200, blur=3.4, red_margin=True, seed=3, n=10)
+    paper("notepad.png", 1200, 1600, blur=3.0, seed=5, n=14, base=(238, 232, 190))
+    paper("register.png", 2000, 1400, blur=2.8, seed=7, n=20)
+    paper("booklet_page.png", 1100, 1500, blur=2.8, seed=9, n=22)
     calendar()
     for i in range(4):
         card(f"clue{i}.png", seed=10 + i)

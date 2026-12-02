@@ -1,0 +1,307 @@
+"""Trepal Part 8 (the drawer) storyboard.   python3 sb_p8.py P8-03 /out/dir"""
+import sys, os, math, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bpy
+from mathutils import Vector
+import tk, rk, tsets as T
+from sb_p1 import finish, alt_world
+from sb_p2 import exp_finish, bench_scene
+from sb_p3 import evidence_bag
+from sb_p4 import desk_macro
+
+SHOTS = {}
+
+
+def shot(sid):
+    def d(f):
+        SHOTS[sid] = f
+        return f
+    return d
+
+
+def drawer_open(G, pull=0.32, bottle=True):
+    """The open workbench drawer with screws and rags, the brown bottle inside."""
+    x, y, z = G["drawer"]
+    wood = T.tex("wood_floor_worn", 1.2, (0.55, 0.45, 0.32))
+    yy = y - pull
+    T.box("dr_front", (x, yy - 0.01, z), (0.68, 0.02, 0.18), wood)
+    T.box("dr_bottom", (x, yy + 0.25, z - 0.08), (0.64, 0.5, 0.01), wood)
+    for sx in (-0.32, 0.32):
+        T.box("dr_side", (x + sx, yy + 0.25, z - 0.02), (0.015, 0.5, 0.13), wood)
+    rng = random.Random(1)
+    steel = rk.mat("screw", (0.55, 0.55, 0.52), 0.3, 0.9)
+    for i in range(18):
+        T.cyl("screw", (x + rng.uniform(-0.28, 0.28), yy + rng.uniform(0.05, 0.45), z - 0.07), (x + rng.uniform(-0.28, 0.28), yy + rng.uniform(0.05, 0.45), z - 0.068), 0.003, steel, verts=6)
+    T.box("rag", (x - 0.15, yy + 0.3, z - 0.06), (0.22, 0.18, 0.02), rk.mat("rag", (0.45, 0.42, 0.36), 0.95), bevel=0.008)
+    bb = None
+    if bottle:
+        bb = T.brown_bottle((x + 0.1, yy + 0.2, z - 0.075))
+    return (x + 0.1, yy + 0.2, z - 0.075), bb
+
+
+@shot("P8-01")
+def s01(out):
+    G = T.garage()
+    rk.camera((0.6, -2.6, 1.8), (0, 2.2, 1.2), lens=26)
+    return finish(out, center=(0, 1, 0), extent=6, luma=15)
+
+
+@shot("P8-02")
+def s02(out):
+    G = T.garage()
+    p, bb = drawer_open(G)
+    x, y, z = G["drawer"]
+    a = tk.Fig("brekke", "man", "suit").place((x - 0.15, y - 0.85, 0), 180).stand(lean=22, weight="L", look=(28, 0))
+    a.reach("R", (x, y - 0.33, z), elbow=(0.5, 0.4, -1))
+    rk.camera((x - 2.0, y - 2.6, 1.7), (x, y - 0.4, 1.0), lens=34)
+    return finish(out, center=(x, y, 0), extent=5, fig_target=(x, y - 0.8, 1.1), luma=15)
+
+
+@shot("P8-03")
+def s03(out):
+    G = T.garage()
+    p, bb = drawer_open(G)
+    rk.accent(p, energy=40, size_deg=10, offset=(0.25, -0.3, 0.45))
+    rk.spot("dk", (p[0] - 0.3, p[1] - 0.5, p[2] + 0.7), p, 30, (1.0, 0.8, 0.5), 35, 0.6, 0.1)
+    rk.camera((p[0] - 0.12, p[1] - 0.42, p[2] + 0.3), (p[0], p[1], p[2] + 0.04), lens=50, fstop=4.0)
+    return finish(out, center=p, extent=1.5, luma=20)
+
+
+@shot("P8-04")
+def s04(out):
+    G = T.garage()
+    a = tk.Fig("brekke", "man", "suit").place((0.3, 0.9, 0), 0).stand(weight="L", look=(-12, 0))
+    hp = Vector((0.18, 0.55, 1.62))
+    a.reach("R", hp, elbow=(0.6, 0.3, -0.8))
+    T.brown_bottle(tuple(hp + Vector((0, -0.02, 0.02))))
+    rk.accent(tuple(hp), energy=40, size_deg=10, offset=(0.3, -0.4, 0.3))
+    rk.camera((0.55, -0.3, 1.5), tuple(hp + Vector((0, 0, 0.06))), lens=60, fstop=3.2)
+    return finish(out, center=(0, 1, 1.4), extent=3, fig_target=(0.3, 0.9, 1.3), luma=18)
+
+
+@shot("P8-05")
+def s05(out):
+    L = T.lab("fbilab")
+    bx, by, bz = L["island"]
+    evidence_bag("bag", (bx, by, bz + 0.006), size=(0.18, 0.26))
+    T.brown_bottle((bx, by - 0.02, bz + 0.012))
+    rk.camera((bx + 0.9, by - 1.2, 1.35), (bx - 0.4, by + 0.8, 1.0), lens=36, fstop=4.0, focus=1.5)
+    return finish(out, center=(bx, by, 0), extent=4, luma=16)
+
+
+@shot("P8-06")
+def s06(out):
+    bench_scene()
+    T.instrument("aa", (0.0, 0.1, 0.94))
+    # strip-chart: a red trace spike on the paper (the RED accent)
+    pts = [(-0.88 + i * 0.012, 0.0) for i in range(24)]
+    red = rk.M()["red"]
+    for i in range(len(pts) - 1):
+        y0 = 0.0 if not (10 <= i <= 13) else (0.05 if i in (11, 12) else 0.02)
+        y1 = 0.0 if not (10 <= i + 1 <= 13) else (0.05 if i + 1 in (11, 12) else 0.02)
+        T.cyl("trace", (pts[i][0], 0.06 - 0.06 + y0 - 0.02, 1.188), (pts[i + 1][0], y1 - 0.02, 1.188), 0.0015, red, verts=6)
+    rk.accent((-0.75, -0.0, 1.19), energy=20, size_deg=10, offset=(0.2, -0.3, 0.4))
+    rk.camera((-0.72, -0.36, 1.42), (-0.76, 0.02, 1.19), lens=55, fstop=4.0)
+    return finish(out, center=(-0.7, 0, 1.2), extent=1.5, luma=20)
+
+
+@shot("P8-07")
+def s07(out):
+    D = T.dining_room()
+    for (x, y), f in D["seats"]:
+        a = math.radians(f)
+        tk.chair((x + math.cos(a) * 0.15, y + math.sin(a) * 0.15), f)
+    rk.camera((2.0, -2.2, 1.6), (0, 0.4, 0.7), lens=30)
+    return finish(out, center=(0, 0.4, 0), extent=5, luma=13)
+
+
+@shot("P8-08")
+def s08(out):
+    G = T.garage()
+    p, bb = drawer_open(G)
+    x, y, z = G["drawer"]
+    T.box("marker", (x + 0.5, y - 0.35, 0.96), (0.08, 0.06, 0.05), rk.mat("marker_yellow", (0.75, 0.6, 0.1), 0.5), rot=(math.radians(30), 0, 0))
+    rk.camera((x + 0.9, y - 1.6, 1.4), (x, y - 0.3, 0.8), lens=40, fstop=4.0)
+    return finish(out, center=(x, y, 0.8), extent=3, luma=16)
+
+
+def evidence_ring(linked_ids=(), all_hot=False, ring=False):
+    T.exp_slab()
+    items = [("BROWN BOTTLE", 0), ("CAPPER", 1), ("CHEMISTRY", 2), ("FILES", 3), ("CAPS", 4), ("HOSTILITY", 5)]
+    pos = {}
+    for lab, i in items:
+        a = 2 * math.pi * i / len(items) + math.pi / 2
+        r = 1.0 if ring else 1.4
+        x, y = (math.cos(a) * r, math.sin(a) * r * 0.75) if ring else (-1.75 + (i % 3) * 1.75, 0.5 - (i // 3) * 1.0)
+        pos[lab] = (x, y)
+        hot_ = all_hot or lab in linked_ids
+        T.tile(f"ev{i}", (x, y, 0), lab, size=(0.95, 0.36, 0.07), hot_=hot_, dim=not hot_, font_size=0.08)
+    return pos
+
+
+@shot("P8-09")
+def s09(out):
+    T.exp_slab()
+    T.tile("thal", (0, 0.5, 0), "Tl", size=(0.5, 0.5, 0.1), hot_=True, font_size=0.2)
+    for i in range(7):
+        x = -1.5 + i * 0.5
+        T.pawn(f"fp{i}", (x, -0.6, 0), hot_=True, s=1.3)
+        T.link_line((0, 0.3), (x, -0.45), z=0.03, r=0.01)
+    rk.camera((0, -2.6, 2.2), (0, 0, 0), lens=36)
+    return exp_finish(out)
+
+
+@shot("P8-10")
+def s10(out):
+    T.exp_slab()
+    T.tile("thal", (0, 0.2, 0), "Tl", size=(0.5, 0.5, 0.1), hot_=True, font_size=0.2)
+    bb = T.brown_bottle((0, -0.9, 0)); [o.scale.__setitem__(slice(None), (3, 3, 3)) for o in bb]
+    g, b = T.carrier8((1.3, 0.2, 0)); g.scale = (2.4, 2.4, 2.4)
+    for i in range(3):
+        T.pawn(f"fp{i}", (-1.6 + i * 0.35, 0.2, 0), hot_=True, s=1.2)
+    T.link_line((0, -0.6), (0, -0.05), z=0.03); T.link_line((0.25, 0.2), (0.9, 0.2), z=0.03); T.link_line((-0.25, 0.2), (-0.9, 0.2), z=0.03)
+    rk.camera((0, -2.8, 2.4), (0, -0.1, 0), lens=36)
+    return exp_finish(out)
+
+
+@shot("P8-11")
+def s11(out):
+    G = T.garage()
+    sx, sy, sz = G["shelf"]
+    rk.spot("shelf_key", (-1.2, 0.0, 2.2), (sx, sy, sz), 250, (1.0, 0.82, 0.55), 35, 0.5, 0.1)
+    a = tk.Fig("agent", "man", "shirt_blue").place((-1.5, 0.4, 0), 270 - 20).stand(weight="R", look=(5, 0))
+    T.try_ph("Camera_01", (-1.7, 0.55, 1.45), height=0.12, floor=False)
+    a.reach("R", (-1.72, 0.55, 1.45), elbow=(0.5, 0.2, -1)); a.reach("L", (-1.72, 0.75, 1.42), elbow=(0.5, 0.2, -1))
+    rk.camera((0.9, -1.8, 1.7), (-2.0, 1.0, 1.2), lens=30)
+    return finish(out, center=(-1.5, 0.8, 0), extent=5, fig_target=(-1.5, 0.4, 1.2), luma=15)
+
+
+@shot("P8-12")
+def s12(out):
+    desk_macro()
+    pg = T.img_mat("booklet_page.png", 0.7, "binder")
+    T.box("binder", (0, 0, 0.752), (0.5, 0.33, 0.012), rk.mat("binder_cover", (0.25, 0.28, 0.32), 0.5))
+    T.plane_uv("bl", (-0.12, 0, 0.761), (0.21, 0.29), pg); T.plane_uv("br", (0.12, 0, 0.761), (0.21, 0.29), pg)
+    for i in range(3):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.018, minor_radius=0.002, location=(0, -0.08 + i * 0.08, 0.77), rotation=(0, math.radians(90), 0))
+        bpy.context.active_object.data.materials.append(rk.mat("ring_steel", (0.7, 0.7, 0.68), 0.2, 1.0))
+    rk.camera((-0.3, -0.42, 0.98), (0, 0, 0.76), lens=50, fstop=4.5)
+    return finish(out, center=(0, 0, 0.75), extent=2, luma=22)
+
+
+@shot("P8-13")
+def s13(out):
+    desk_macro()
+    pg = T.img_mat("booklet_page.png", 0.7, "binder")
+    T.box("binder", (0, 0, 0.752), (0.5, 0.33, 0.012), rk.mat("binder_cover", (0.25, 0.28, 0.32), 0.5))
+    T.plane_uv("br", (0.12, 0, 0.761), (0.21, 0.29), pg)
+    T.box("tab", (0.24, 0.06, 0.763), (0.04, 0.03, 0.002), T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.3))
+    rk.camera((0.35, -0.15, 0.86), (0.18, 0.04, 0.762), lens=70, fstop=3.5)
+    return finish(out, center=(0, 0, 0.75), extent=1.5, luma=22)
+
+
+@shot("P8-14")
+def s14(out):
+    G = T.garage()
+    T.bench_capper((-2.55, 0.45, 1.05), accent=False)
+    rk.accent((-2.55, 0.45, 1.25), energy=50, size_deg=12, offset=(0.6, -0.6, 0.6))
+    rk.camera((-1.3, -0.5, 1.5), (-2.55, 0.45, 1.25), lens=45, fstop=4.0)
+    return finish(out, center=(-2.5, 0.5, 1.2), extent=3, luma=17)
+
+
+@shot("P8-15")
+def s15(out):
+    evidence_ring()
+    rk.camera((0, -3.2, 3.0), (0, 0, 0), lens=36)
+    return exp_finish(out)
+
+
+@shot("P8-16")
+def s16(out):
+    desk_macro()
+    T.box("hb_box", (0, 0.05, 0.82), (0.42, 0.3, 0.14), rk.mat("cardbox", (0.6, 0.48, 0.32), 0.85))
+    for i in range(4):
+        T.cola_bottle(f"hb{i}", (-0.12 + i * 0.08, 0.08, 0.75), fill=0.0, cap=False)
+    steel = rk.mat("crown_cap", (0.55, 0.53, 0.5), 0.3, 0.9)
+    for i in range(10):
+        T.lathe(f"cap{i}", [(0, 0), (0.0145, 0), (0.0148, 0.006), (0, 0.007)], steel, (-0.2 + i * 0.035, -0.2 + (i % 3) * 0.02, 0.752), seg=16)
+    rk.camera((0.0, -0.75, 1.05), (0, 0.0, 0.85), lens=45, fstop=5.0)
+    return finish(out, center=(0, 0, 0.8), extent=2, luma=20)
+
+
+@shot("P8-17")
+def s17(out):
+    evidence_ring(ring=True)
+    rk.camera((0, -2.8, 3.0), (0, 0, 0), lens=36)
+    return exp_finish(out)
+
+
+@shot("P8-18")
+def s18(out):
+    bench_scene()
+    evidence_bag("bag", (0, 0, 0.946), size=(0.16, 0.22))
+    T.lathe("tcap", [(0, 0), (0.0145, 0), (0.0148, 0.006), (0, 0.007)], rk.M()["red"], (0, -0.02, 0.952), seg=21)
+    rk.accent((0, -0.02, 0.955), energy=25, size_deg=10, offset=(0.25, -0.3, 0.4))
+    rk.camera((0.12, -0.24, 1.12), (0, -0.02, 0.955), lens=70, fstop=5.0)
+    return finish(out, center=(0, 0, 0.95), extent=1.5, luma=20)
+
+
+@shot("P8-19")
+def s19(out):
+    G = T.garage()
+    T.bench_capper((-2.55, 0.45, 1.05))
+    T.box("evtag", (-2.4, 0.3, 1.06), (0.06, 0.04, 0.002), rk.mat("evtag", (0.85, 0.8, 0.6), 0.7))
+    rk.camera((-0.4, -1.3, 1.6), (-2.4, 0.6, 1.1), lens=34)
+    return finish(out, center=(-2, 0.5, 1), extent=4, luma=16)
+
+
+@shot("P8-20")
+def s20(out):
+    evidence_ring(linked_ids=("CAPS", "CAPPER", "BROWN BOTTLE"), ring=True)
+    rk.camera((0.3, -2.4, 2.6), (0, 0.1, 0), lens=36)
+    return exp_finish(out)
+
+
+@shot("P8-21")
+def s21(out):
+    G = T.garage()
+    sx, sy, sz = G["shelf"]
+    for i in range(3):
+        T.box(f"mk{i}", (sx + 0.15, sy - 0.5 + i * 0.4, sz + 0.03), (0.06, 0.04, 0.04), rk.mat("marker_yellow", (0.75, 0.6, 0.1), 0.5))
+    rk.spot("shelf_key", (-1.2, 0.0, 2.2), (sx, sy, sz), 250, (1.0, 0.82, 0.55), 35, 0.5, 0.1)
+    rk.camera((-1.0, -0.6, 1.4), (-2.6, 1.1, 1.15), lens=40)
+    return finish(out, center=(-2, 1, 1), extent=3, luma=16)
+
+
+@shot("P8-22")
+def s22(out):
+    carr, trep = alt_world()
+    T.sun_key(elev=8, azim=-110, energy=1.0, color=(1.0, 0.45, 0.15))
+    rk.camera((9.5, 2.0, 1.6), (-8, 0, 1.4), lens=70, fstop=4.0, focus=17)
+    return finish(out, center=(0, 0, 0), extent=16, luma=13)
+
+
+@shot("P8-23")
+def s23(out):
+    desk_macro()
+    T.plane_uv("letter", (0, 0, 0.752), (0.216, 0.279), T.img_mat("letter.png", 0.75, "letter"), rot=(0, 0, -0.15))
+    T.box("sleeve", (0, 0, 0.758), (0.25, 0.31, 0.004), rk.mat("sleeve", (0.92, 0.92, 0.9), 0.08, alpha=0.3), rot=(0, 0, -0.15))
+    rk.accent((-0.08, 0.0, 0.755), energy=25, size_deg=12, offset=(-0.2, -0.3, 0.5))
+    rk.camera((-0.25, -0.3, 0.92), (-0.06, 0.0, 0.755), lens=60, fstop=4.0)
+    return finish(out, center=(0, 0, 0.75), extent=2, luma=20)
+
+
+@shot("P8-24")
+def s24(out):
+    carr, trep = alt_world()
+    T.sun_key(elev=5, azim=-120, energy=0.9, color=(1.0, 0.42, 0.14))
+    W = carr["world"]
+    rk.camera(tuple(W((-6, -16, 3.5))), tuple(W((0, 0, 1))), lens=32)
+    return finish(out, center=tuple(W((0, 0, 0))), extent=14, luma=12)
+
+
+if __name__ == "__main__":
+    sid, outdir = sys.argv[-2], sys.argv[-1]
+    rk.setup(res=(960, 540), spp=16)
+    os.makedirs(outdir, exist_ok=True)
+    SHOTS[sid](os.path.join(outdir, sid + ".png"))

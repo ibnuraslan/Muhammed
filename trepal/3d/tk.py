@@ -31,6 +31,11 @@ WARDROBE = {
     "w_casual":  [("female_casualsuit02", 0.5, 0.0, 1.0), ("shoes05", 0.5, 0.5, 0.8)],     # tee + shorts (print hidden by post grade? check)
     "teen":      [("male_casualsuit04", 0.5, 0.15, 1.0), ("shoes06", 0.5, 0.4, 0.9)],
 }
+# plain-colour variants (same garment mesh, solid fabric) so crowds don't all wear the same print
+PLAIN = {"w_blouse_navy": (0.08, 0.1, 0.16), "w_blouse_cream": (0.7, 0.65, 0.55), "w_blouse_rose": (0.45, 0.3, 0.3),
+         "suit_grey": (0.25, 0.25, 0.25), "shirt_blue": (0.25, 0.32, 0.45), "polo_green": (0.2, 0.3, 0.22)}
+for _k in PLAIN:
+    WARDROBE[_k] = WARDROBE[_k.rsplit("_", 1)[0]]
 HAIR = {"man": "short02", "beard": "short04", "woman": "bob02", "teen": "short01", "long": "long01", "pony": "ponytail01"}
 KIND = {   # MakeHuman body
     "man": dict(gender=1.0, years=40, muscle=0.5, weight=0.5, height=0.5),
@@ -53,8 +58,11 @@ class Fig:
         h = H.Human(name, eyebrows=None, eyelashes=None, eyes=False, skin=None, **K)
         sk = clay_skin(name + "_clay")
         h.body.data.materials.clear(); h.body.data.materials.append(sk)
-        for (asset, hu, sa, va) in WARDROBE[outfit]:
-            H.add_asset(h, "clothes", asset, hue=hu, sat=sa, val=va, rough=0.85, sheen=0.3)
+        plain = PLAIN.get(outfit)
+        for (asset, hu, sa, va) in WARDROBE[outfit if outfit in WARDROBE else outfit.rsplit("_", 1)[0]]:
+            o = H.add_asset(h, "clothes", asset, hue=hu, sat=sa, val=va, rough=0.85, sheen=0.3)
+            if plain and "shoes" not in asset:
+                o.data.materials.clear(); o.data.materials.append(rk.mat("cloth_" + outfit, plain, 0.85))
         if hair:
             H.add_asset(h, "hair", HAIR[hair], hue=0.5, sat=0.0, val=0.55, rough=0.5)
         self.h = h; self.name = name; self.kind = kind
@@ -82,12 +90,17 @@ class Fig:
         bmesh.ops.delete(bm, geom=kill, context='FACES_ONLY'); bm.to_mesh(h.body.data); bm.free()
         base = h.bone_head("head"); top = h.bone_tail("head")
         L = (top - base).length
-        c = base + Vector((0, -0.016, 0.06))
-        e = sphere(self.name + "_egg", c, 0.095, sk, (0.84, 1.04, 1.25), seg=48)
+        c = base + Vector((0, -0.014, 0.048))
+        e = sphere(self.name + "_egg", c, 0.095, sk, (0.84, 1.04, 1.33), seg=48)
         e.rotation_euler = Euler((math.radians(-8), 0, 0))
         mw = e.matrix_world.copy(); e.parent = h.arm; e.parent_type = 'BONE'; e.parent_bone = "head"
         bpy.context.view_layer.update(); e.matrix_world = mw
         h.parts.append(e)
+        # neck plug: fills the cut between collar and egg whatever the head pitch
+        nk = sphere(self.name + "_neckplug", base + Vector((0, 0.0, 0.0)), 0.055, sk, (1.0, 1.0, 1.35), seg=24)
+        mw = nk.matrix_world.copy(); nk.parent = h.arm; nk.parent_type = 'BONE'; nk.parent_bone = "neck02" if "neck02" in h.arm.pose.bones else "head"
+        bpy.context.view_layer.update(); nk.matrix_world = mw
+        h.parts.append(nk)
 
     def place(self, loc, heading=0.0):
         """heading: degrees about Z; 0 faces -Y (rest pose)."""
@@ -99,7 +112,7 @@ class Fig:
     def stand(self, lean=0.0, weight="L", twist=0.0, look=(0, 0)):
         H.reset_pose(self.h); PO.stand(self.h, lean=lean, weight=weight, twist=twist)
         PO.arm_down(self.h, "L", out=0.07, fwd=0.07, bend=20); PO.arm_down(self.h, "R", out=0.07, fwd=0.05, bend=16); PO.rest_hand(self.h, "L"); PO.rest_hand(self.h, "R")
-        PO.head(self.h, pitch=look[0], yaw=look[1])
+        PO.head(self.h, pitch=max(-20, min(18, look[0])), yaw=look[1])
         return self
 
     def walk(self, phase=0.25, stride=24, swing=18):
@@ -129,7 +142,8 @@ class Fig:
         """Hand to a world point (temporarily works in rig space)."""
         bpy.context.view_layer.update()
         R = self.root.matrix_world.to_3x3()
-        PO.hand_reach(self.h, side, Vector(world_target), elbow=tuple(R @ Vector(elbow)))
+        el = Vector((abs(elbow[0]) * H.SIDE[side], elbow[1], elbow[2]))   # x = outward, whatever the side
+        PO.hand_reach(self.h, side, Vector(world_target), elbow=tuple(R @ el))
         PO.rest_hand(self.h, side, 30)
         return self
 
@@ -162,6 +176,17 @@ def seat(fig, seat_world, facing_deg, feet_fwd=0.48, hands=("thigh", "thigh"), l
     fig.h.arm.matrix_world = s.M
     bpy.context.view_layer.update()
     return s
+
+
+def chair(seat_xy, face_deg, aid="painted_wooden_chair_02", back=0.06, height=0.92):
+    """Chair whose front faces face_deg (0 = +X), seat centre a little behind the pelvis point. Poly Haven chairs
+    face -Y at rz=0, so rz = face + 90."""
+    a = math.radians(face_deg)
+    p = (seat_xy[0] - math.cos(a) * back, seat_xy[1] - math.sin(a) * back, 0)
+    try:
+        return ph(aid, p, rz=face_deg + 90, height=height)[0]
+    except Exception as e:
+        print("chair skip", e)
 
 
 # ------------------------------------------------------------------------------------------------ Poly Haven props

@@ -1,0 +1,297 @@
+"""Trepal Part 3 storyboard (the bottles).   python3 sb_p3.py P3-05 /out/dir"""
+import sys, os, math, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bpy
+from mathutils import Vector
+import tk, rk, tsets as T
+from sb_p1 import finish, alt_world
+from sb_p2 import exp_finish, bench_scene
+
+SHOTS = {}
+
+
+def shot(sid):
+    def d(f):
+        SHOTS[sid] = f
+        return f
+    return d
+
+
+def evidence_bag(name, loc, size=(0.2, 0.3), rz=0.0):
+    m = rk.mat("evbag", (0.9, 0.9, 0.88), 0.15, alpha=0.35)
+    o = T.box(name, loc, (size[0], size[1], 0.01), m, rot=(0, 0, math.radians(rz)), bevel=0.004)
+    T.box(name + "_label", (loc[0], loc[1] + size[1] * 0.35, loc[2] + 0.006), (size[0] * 0.8, size[1] * 0.18, 0.001), rk.mat("evlabel", (0.85, 0.82, 0.7), 0.7), rot=(0, 0, math.radians(rz)))
+    return o
+
+
+def gloved(fig):
+    """Investigators wear pale latex gloves: tint the hands (gloves = a material swap on the hand region)."""
+    return fig
+
+
+@shot("P3-01")
+def s01(out):
+    carr, trep = alt_world(grove=True)
+    T.sun_key(elev=40, azim=-60, energy=2.4)
+    W = carr["world"]
+    try:
+        tk.ph("covered_car", tuple(W((2.0, -10.5, 0))), rz=90, width=4.6)
+    except Exception:
+        pass
+    box_m = rk.mat("evbox", (0.62, 0.52, 0.38), 0.85)
+    for i, (x, y, hd) in enumerate(((-1.6, -6.2, 0), (-0.2, -7.4, 10), (1.4, -8.5, -10))):
+        f = tk.Fig(f"inv{i}", "man", ["shirt", "polo", "stripe"][i]).place(tuple(W((x, y, 0))), 180 + hd).walk(0.2 + i * 0.3)
+        bpy.context.view_layer.update()
+        c = (f.h.bone_tail("wrist.L") + f.h.bone_tail("wrist.R")) / 2
+        f.reach("L", c + Vector((0.15, -0.25, 0.35))); f.reach("R", c + Vector((-0.15, -0.25, 0.35)))
+        bpy.context.view_layer.update()
+        c = (f.h.bone_tail("wrist.L") + f.h.bone_tail("wrist.R")) / 2
+        T.box(f"evbox{i}", tuple(c + Vector((0, -0.12, 0.02))), (0.45, 0.32, 0.28), box_m)
+    rk.camera(tuple(W((-9, -20, 4.5))), tuple(W((-0.5, -5, 1.2))), lens=32)
+    return finish(out, center=tuple(W((0, -6, 0))), extent=14, fig_target=tuple(W((0, -7, 1))), luma=17)
+
+
+@shot("P3-02")
+def s02(out):
+    K = T.kitchen()
+    x, y, z = K["counter"]
+    for i in range(4):
+        T.lathe(f"jar{i}", [(0, 0), (0.045, 0), (0.045, 0.14), (0.035, 0.16), (0, 0.16)], rk.mat("jar_glass", (0.8, 0.82, 0.8), 0.05), (x - 1.2 + i * 0.25, y - 0.05, z))
+    evidence_bag("bag1", (x - 0.3, y - 0.12, z + 0.01))
+    evidence_bag("bag2", (x - 0.05, y - 0.1, z + 0.01), rz=12)
+    a = tk.Fig("inv1", "man", "shirt").place((x - 0.6, y - 0.75, 0), 180).stand(lean=14, weight="L", look=(30, 0))
+    a.reach("R", (x - 0.3, y - 0.15, z + 0.08)); a.reach("L", (x - 0.9, y - 0.12, z + 0.1))
+    b = tk.Fig("inv2", "woman", "w_blouse").place((x + 0.7, y - 0.9, 0), 160).stand(lean=10, weight="R", look=(25, 10))
+    b.reach("L", (x + 0.15, y - 0.2, z + 0.08))
+    rk.camera((x - 2.3, y - 2.6, 1.6), (x - 0.1, y - 0.3, 1.0), lens=34)
+    return finish(out, center=(x, y, 0), extent=6, fig_target=(x, y - 0.7, 1.1), luma=17)
+
+
+@shot("P3-03")
+def s03(out):
+    T.exp_slab()
+    clay = rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6); dim = rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7)
+    items = [("jug", 0), ("milk", 1), ("flour", 2), ("can", 3), ("bottle", 4), ("can2", 5)]
+    for i, (nm, k) in enumerate(items):
+        x = -1.25 + (i % 3) * 1.25; y = 0.45 - (i // 3) * 0.9
+        keep = nm == "bottle"
+        m = T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if keep else dim
+        if nm == "bottle":
+            T.cola_bottle("b", (x, y, 0), fill=0.0, cap=False)
+            T.clay_override([o for o in bpy.data.objects if o.name.startswith("b")], m)
+        elif nm.startswith("can"):
+            T.lathe(nm, [(0, 0), (0.033, 0), (0.033, 0.12), (0, 0.12)], m, (x, y, 0))
+        elif nm == "milk":
+            T.box(nm, (x, y, 0.12), (0.1, 0.1, 0.24), m)
+        elif nm == "flour":
+            T.box(nm, (x, y, 0.1), (0.16, 0.1, 0.2), m, bevel=0.02)
+        else:
+            T.lathe(nm, [(0, 0), (0.07, 0), (0.075, 0.2), (0.02, 0.26), (0, 0.27)], m, (x, y, 0))
+    rk.camera((0, -2.6, 2.1), (0, 0, 0.05), lens=36)
+    return exp_finish(out)
+
+
+@shot("P3-04")
+def s04(out):
+    K = T.kitchen()
+    fx, fy, _ = K["fridge"]
+    g, b = T.carrier8((fx - 0.75, fy - 0.15, 0), rz=0)
+    a = tk.Fig("inv", "man", "shirt")
+    # crouch: seat-like pose low on the heels, facing the carrier
+    tk.seat(a, (fx - 0.75, fy - 0.85, 0.32), 90, feet_fwd=0.3, lean=30, hands=("thigh", (fx - 0.75, fy - 0.3, 0.3)), look=(fx - 0.75, fy - 0.15, 0.1))
+    rk.camera((fx - 2.6, fy - 2.4, 1.3), (fx - 0.7, fy - 0.4, 0.4), lens=36)
+    return finish(out, center=(fx, fy, 0), extent=5, fig_target=(fx - 0.75, fy - 0.8, 0.6), luma=17)
+
+
+@shot("P3-05")
+def s05(out):
+    T.box("floor", (0, 0, -0.05), (2, 2, 0.1), T.tex("old_linoleum_flooring_01", 0.8))
+    g, b = T.carrier8((0, 0, 0))
+    rk.area("k", (0.3, -0.5, 0.9), (0, 0, 0.1), 0.4, 18, (1.0, 0.8, 0.55))
+    rk.area("rim", (-0.2, 0.6, 0.6), (0, 0, 0.12), 0.3, 10, (1.0, 0.7, 0.4))
+    rk.camera((0.22, -0.48, 0.42), (0, 0, 0.13), lens=50, fstop=5.6)
+    return finish(out, center=(0, 0, 0.1), extent=1.5, luma=22)
+
+
+@shot("P3-06")
+def s06(out):
+    K = T.kitchen()
+    x, y, z = K["counter"]
+    g, b = T.carrier8((x + 0.6, y - 0.05, z), rz=-8)
+    try:
+        tk.ph("desk_lamp_arm_01", (x + 1.1, y + 0.05, z), height=0.5)
+    except Exception:
+        pass
+    rk.spot("worklamp", (x + 0.9, y - 0.2, z + 0.55), (x + 0.6, y - 0.05, z), 80, (1.0, 0.85, 0.6), 40, 0.5, 0.05)
+    rk.camera((x - 1.6, y - 3.6, 1.7), (x + 0.2, y, 0.9), lens=26)
+    return finish(out, center=(x, y - 1, 0), extent=6, luma=17)
+
+
+def carrier_top(highlight):
+    T.exp_slab()
+    g, b = T.carrier8((0, 0, 0), rz=0)
+    for k, parts in b:
+        if k in highlight:
+            T.hot(parts)
+        else:
+            T.clay_override(parts, rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7))
+    T.clay_override([o for o in g.children if o.name.startswith("car_")], rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
+
+
+@shot("P3-07")
+def s07(out):
+    carrier_top(("empty",))
+    rk.camera((0.0, -0.32, 0.62), (0, 0, 0.08), lens=40)
+    return exp_finish(out)
+
+
+@shot("P3-08")
+def s08(out):
+    T.box("floor", (0, 0, -0.05), (2, 2, 0.1), T.tex("old_linoleum_flooring_01", 0.8))
+    g, b = T.carrier8((0, 0, 0))
+    rk.area("k", (-0.3, -0.5, 0.8), (0.05, 0.04, 0.2), 0.3, 18, (1.0, 0.8, 0.55))
+    rk.camera((-0.32, -0.36, 0.3), (0.05, 0.03, 0.22), lens=60, fstop=4.0)
+    return finish(out, center=(0, 0, 0.1), extent=1.5, luma=22)
+
+
+@shot("P3-09")
+def s09(out):
+    carrier_top(("broken",))
+    rk.camera((0.12, -0.3, 0.55), (0.06, 0.02, 0.05), lens=45)
+    return exp_finish(out)
+
+
+def fbi_lab():
+    L = T.lab("fbilab")
+    return L
+
+
+@shot("P3-10")
+def s10(out):
+    L = fbi_lab()
+    bx, by, bz = L["island"]
+    T.cola_bottle("ev_bottle", (bx - 0.2, by, bz), fill=0.0, cap=False)
+    for i in range(6):
+        T.lathe(f"tube{i}", [(0, 0), (0.008, 0.005), (0.008, 0.1), (0, 0.1)], rk.mat("tube_glass", (0.85, 0.88, 0.86), 0.05), (bx + 0.2 + i * 0.03, by + 0.1, bz))
+    t = tk.Fig("tech", "man", "shirt").place((bx, by - 0.85, 0), 180).stand(lean=16, weight="L", look=(35, 0))
+    t.reach("R", (bx - 0.15, by - 0.05, bz + 0.25)); t.reach("L", (bx - 0.22, by - 0.1, bz + 0.1))
+    rk.camera((bx + 1.8, by - 2.2, 1.6), (bx - 0.1, by, 1.0), lens=36)
+    return finish(out, center=(bx, by, 0), extent=5, fig_target=(bx, by - 0.8, 1.1), luma=15)
+
+
+@shot("P3-11")
+def s11(out):
+    bench_scene()
+    T.cola_bottle("bottle", (0, 0, 0.94), fill=0.9)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.14, minor_radius=0.012, location=(0, 0, 1.25))
+    bpy.context.active_object.data.materials.append(rk.emission("ringlight", (1.0, 0.95, 0.85), 3.0))
+    rk.area("k", (-0.5, -0.6, 1.3), (0, 0, 1.05), 0.4, 15, (1.0, 0.9, 0.8))
+    rk.camera((0.3, -0.62, 1.12), (0, 0, 1.06), lens=60, fstop=4.0)
+    return finish(out, center=(0, 0, 1), extent=2, luma=22)
+
+
+@shot("P3-12")
+def s12(out):
+    bench_scene()
+    T.lab  # noqa
+    T.instrument("aa", (0.1, 0.15, 0.94))
+    T.cola_bottle("bottle", (0.65, 0.2, 0.94), fill=0.9)
+    rk.accent((0.65, 0.2, 1.05), energy=80, size_deg=14, offset=(0.4, 0.6, 0.6))
+    rk.camera((-0.9, -0.75, 1.35), (-0.55, 0.12, 1.18), lens=45, fstop=3.5)
+    return finish(out, center=(0, 0, 1), extent=3, luma=15)
+
+
+@shot("P3-13")
+def s13(out):
+    K = T.kitchen()
+    tx, ty, tz = K["table"]
+    for i, (dx, dy) in enumerate(((-0.4, -0.25), (0.4, -0.25), (-0.4, 0.25), (0.4, 0.25))):
+        T.plate(f"pl{i}", (tx + dx, ty + dy, tz))
+        T.glass_tumbler(f"gl{i}", (tx + dx + 0.15, ty + dy * 1.4, tz))
+    for i in range(2):
+        T.cola_bottle(f"b{i}", (tx - 0.05 + i * 0.12, ty, tz), fill=0.6 - i * 0.4)
+    rk.camera((tx + 1.8, ty - 1.9, 1.5), (tx, ty, 0.8), lens=36, fstop=5.6)
+    return finish(out, center=(tx, ty, 0), extent=5, luma=17)
+
+
+@shot("P3-14")
+def s14(out):
+    """Inside the fridge, cold light: the carrier with more bottles behind milk and jars."""
+    w = rk.mat("fridge_in", (0.82, 0.82, 0.8), 0.4)
+    T.box("f_back", (0, 0.32, 0.6), (0.7, 0.02, 1.2), w); T.box("f_l", (-0.35, 0, 0.6), (0.02, 0.66, 1.2), w); T.box("f_r", (0.35, 0, 0.6), (0.02, 0.66, 1.2), w)
+    for z in (0.0, 0.42):
+        T.box("f_shelf", (0, 0, z), (0.7, 0.64, 0.012), rk.mat("f_glass", (0.85, 0.9, 0.9), 0.05, alpha=0.5))
+    T.carrier8((0.02, 0.06, 0.006), rz=0, empties=0, full=6, broken=0)
+    T.box("milk", (-0.22, -0.12, 0.13), (0.1, 0.1, 0.25), rk.mat("milk_carton", (0.85, 0.83, 0.8), 0.6))
+    T.lathe("jar", [(0, 0), (0.04, 0), (0.04, 0.12), (0, 0.12)], rk.mat("jar_glass", (0.8, 0.82, 0.8), 0.05), (0.22, -0.15, 0.43))
+    rk.area("fridge_lamp", (0, 0.0, 1.15), (0, 0, 0), 0.25, 40, (0.85, 0.93, 1.0))
+    rk.camera((0.05, -0.9, 0.45), (0.0, 0.05, 0.18), lens=35, fstop=5.6)
+    return finish(out, center=(0, 0, 0.4), extent=2, luma=22)
+
+
+@shot("P3-15")
+def s15(out):
+    bench_scene()
+    T.cola_bottle("bottle", (0, 0, 0.94), fill=0.9)
+    rk.area("k", (-0.3, -0.3, 1.4), (0, 0, 1.17), 0.3, 12, (1.0, 0.85, 0.6))
+    rk.area("rim", (0.3, 0.35, 1.3), (0, 0, 1.17), 0.2, 8, (1.0, 0.7, 0.4))
+    rk.camera((0.09, -0.16, 1.215), (0, 0, 1.172), lens=85, fstop=8.0)
+    return finish(out, center=(0, 0, 1.17), extent=1, luma=22)
+
+
+@shot("P3-16")
+def s16(out):
+    bench_scene()
+    parts = T.cola_bottle("bottle", (0, 0, 0.94), fill=0.9, accent=True)
+    try:
+        tk.ph("magnifying_glass_01", (0.12, -0.12, 1.2), rz=40, width=0.25, floor=False)
+    except Exception:
+        pass
+    rk.accent((0, 0, 1.17), energy=25, size_deg=10, offset=(0.25, -0.3, 0.3))
+    rk.area("k", (-0.3, -0.3, 1.4), (0, 0, 1.17), 0.3, 8, (1.0, 0.85, 0.6))
+    rk.camera((0.08, -0.15, 1.22), (0, 0, 1.175), lens=85, fstop=8.0)
+    return finish(out, center=(0, 0, 1.17), extent=1, luma=22)
+
+
+@shot("P3-17")
+def s17(out):
+    T.exp_slab()
+    b = T.cola_bottle("bottle", (0, 0, 0), fill=0.0, cap=False)
+    T.clay_override(b, rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
+    cap = T.lathe("cap", [(0.0, 0.229), (0.0145, 0.228), (0.0148, 0.234), (0.013, 0.238), (0.0, 0.239)], rk.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6), (0, 0, 0.08), seg=21)
+    for k in range(3):   # ghost trail of the lift
+        g = T.lathe(f"ghost{k}", [(0.0, 0.229), (0.0145, 0.228), (0.0148, 0.234), (0.013, 0.238), (0.0, 0.239)], rk.mat("ghost", (0.78, 1.0, 0.0), 0.4, alpha=0.25 - k * 0.07), (0, 0, 0.02 + k * 0.02), seg=21)
+    rk.camera((0.18, -0.32, 0.36), (0, 0, 0.25), lens=50)
+    return exp_finish(out)
+
+
+@shot("P3-18")
+def s18(out):
+    T.exp_slab()
+    T.tile("thal", (-0.9, 0, 0), "THALLIUM", size=(0.9, 0.4, 0.08), hot_=True, font_size=0.11)
+    T.tile("bott", (0.3, 0, 0), "BOTTLES", size=(0.9, 0.4, 0.08), hot_=True, font_size=0.11)
+    T.tile("pers", (1.5, 0, 0), "?", size=(0.6, 0.4, 0.08), dim=True, font_size=0.18)
+    T.link_line((-0.45, 0), (-0.15, 0), z=0.05)
+    T.link_line((0.75, 0), (1.2, 0), hot_=False, dashed=True, z=0.05)
+    rk.camera((0.3, -2.2, 1.9), (0.3, 0, 0), lens=36)
+    return exp_finish(out)
+
+
+@shot("P3-19")
+def s19(out):
+    K = T.kitchen()
+    x, y, z = K["counter"]
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT' and o.name.startswith("kit_ceiling"):
+            o.data.energy = 30
+    g, b = T.carrier8((x + 0.6, y - 0.05, z), rz=-8)
+    rk.spot("worklamp", (x + 0.9, y - 0.2, z + 0.6), (x + 0.6, y - 0.05, z), 60, (1.0, 0.85, 0.6), 35, 0.5, 0.05)
+    rk.camera((x - 2.2, y - 3.6, 1.8), (x + 0.4, y, 0.9), lens=30)
+    return finish(out, center=(x, y - 1, 0), extent=6, luma=11)
+
+
+if __name__ == "__main__":
+    sid, outdir = sys.argv[-2], sys.argv[-1]
+    rk.setup(res=(960, 540), spp=16)
+    os.makedirs(outdir, exist_ok=True)
+    SHOTS[sid](os.path.join(outdir, sid + ".png"))

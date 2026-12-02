@@ -139,17 +139,20 @@ def window(name, c, facing, w=1.2, h=1.1, lit=False, blinds=True, P=None):
     B(name + "_fl", 0.03, -w / 2, 0, 0.06, t, h, alu); B(name + "_fr", 0.03, w / 2, 0, 0.06, t, h, alu)
     B(name + "_mul", 0.03, 0, 0, 0.05, 0.035, h, alu)
     B(name + "_sill", 0.07, 0, -h / 2 - 0.05, 0.14, w + 0.22, 0.05, mat("sill", (0.6, 0.59, 0.56), 0.6))
-    gl = mat("win_glass", (0.02, 0.02, 0.02), 0.04, coat=1.0)
-    B(name + "_glass", 0.0, 0, 0, 0.01, w, h, gl)
+    gl = mat("win_glass_t", (0.6, 0.62, 0.6), 0.04)
+    gl.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
+    B(name + "_glass", 0.018, 0, 0, 0.004, w, h, gl)
     if lit:
-        B(name + "_glow", -0.06, 0, 0, 0.01, w, h, P["win"])
+        B(name + "_glow", 0.006, 0, 0, 0.004, w, h, P["win"])
+    else:
+        B(name + "_dark", 0.006, 0, 0, 0.004, w, h, mat("win_interior", (0.015, 0.014, 0.012), 0.6))
     if blinds:
         bl = mat("blinds", (0.5, 0.48, 0.44), 0.6)
         n = int(h / 0.06)
         for i in range(n):
             if lit and i % 2:
                 continue
-            B(name + f"_sl{i}", -0.03, 0, -h / 2 + 0.03 + i * 0.06, 0.008, w - 0.04, 0.035 if not lit else 0.02, bl)
+            B(name + f"_sl{i}", 0.012, 0, -h / 2 + 0.03 + i * 0.06, 0.008, w - 0.04, 0.035 if not lit else 0.02, bl)
     return parts
 
 
@@ -448,6 +451,23 @@ def cola_bottle(name, loc, fill=1.0, cap=True, P=None, accent=False):
     return parts
 
 
+def skirted_table(name, loc, w, d, h=0.76, cloth=None):
+    """Banquet trestle table with a cloth top and a pleated skirt (pleats are real folds, not a box)."""
+    cloth = cloth or mat("tablecloth", (0.78, 0.76, 0.72), 0.85)
+    x, y, _ = loc; out = [box(name + "_top", (x, y, h - 0.01), (w + 0.04, d + 0.04, 0.03), cloth, bevel=0.008)]
+    n = int(w / 0.07)
+    for side in (-1, 1):
+        for i in range(n):
+            px = x - w / 2 + (i + 0.5) * w / n
+            out.append(box(name + "_pl", (px, y + side * (d / 2 + 0.02 + 0.008 * (i % 2)), (h - 0.02) / 2), (w / n * 1.05, 0.012, h - 0.03), cloth))
+    m = int(d / 0.07)
+    for side in (-1, 1):
+        for i in range(m):
+            py = y - d / 2 + (i + 0.5) * d / m
+            out.append(box(name + "_pl", (x + side * (w / 2 + 0.02 + 0.008 * (i % 2)), py, (h - 0.02) / 2), (0.012, d / m * 1.05, h - 0.03), cloth))
+    return out
+
+
 def tablecloth_table(name, loc, r=0.9, h=0.76, cloth=None):
     cloth = cloth or mat("tablecloth", (0.78, 0.76, 0.72), 0.85)
     prof = [(0.0, h + 0.005), (r, h + 0.005), (r + 0.02, h - 0.02)]
@@ -475,7 +495,7 @@ def plate(name, loc, r=0.13):
 def candle(name, loc, h=0.2):
     P = rk.M()
     parts = [lathe(name, [(0.0, 0.0), (0.012, 0.0), (0.012, h), (0.0, h)], mat("wax", (0.82, 0.8, 0.74), 0.6), loc, seg=16),
-             sphere(name + "_flame", (loc[0], loc[1], loc[2] + h + 0.02), 0.009, P["candle"], (0.7, 0.7, 1.8), seg=12)]
+             sphere(name + "_flame", (loc[0], loc[1], loc[2] + h + 0.02), 0.009, rk.emission("candle_soft", (1.0, 0.6, 0.2), 5.0), (0.7, 0.7, 1.8), seg=12)]
     parts.append(rk.point(name + "_light", (loc[0], loc[1], loc[2] + h + 0.12), 0.5, (1.0, 0.6, 0.25), 0.03))
     return parts
 
@@ -488,7 +508,7 @@ def hotel_ext(seed=4, night=True):
     rail = mat("rail", (0.66, 0.64, 0.6), 0.35, 0.6)
     L, D, Hh = 46.0, 11.0, 7.2
     out = [box("hotel_block", (0, 6, Hh / 2), (L, D, Hh), wm, bevel=0.02)]
-    out += hip_roof("hotel_roof", L, D, 2.2, 0.8, tex("clay_roof_tiles_02", 0.4, (0.8, 0.7, 0.6)), trim, Hh)
+    out += hip_roof("hotel_roof", L, D, 2.2, 0.8, tex("clay_roof_tiles_02", 0.4, (0.55, 0.6, 0.62)), trim, Hh)
     for o in out[1:]:
         if o.parent is None and o.name.startswith("hotel_roof"):
             o.location.y += 6
@@ -513,7 +533,7 @@ def hotel_ext(seed=4, night=True):
             out.append(cyl("pc_col", (x, y, 0), (x, y, 4.0), 0.22, trim, verts=24))
     for x in (-3, 0, 3):
         for y in (-5, -8):
-            out.append(rk.spot("pc_down", (x, y, 3.95), (x, y, 0), 260, (1.0, 0.72, 0.4), 70, 0.6, 0.15))
+            out.append(rk.spot("pc_down", (x, y, 3.95), (x, y, 0), 900, (1.0, 0.72, 0.4), 70, 0.6, 0.15))
             out.append(sphere("pc_lamp", (x, y, 3.96), 0.12, P["lamp"], (1, 1, 0.3), seg=12))
     gl = mat("lobby_glass", (0.03, 0.03, 0.03), 0.03, coat=1.0)
     out.append(box("lobby_glass", (0, -2.9, 1.4), (7.0, 0.05, 2.8), gl))
@@ -588,7 +608,7 @@ def lobby():
 # ------------------------------------------------------------------------------------------------ MMW: banquet room
 def banquet(tables=((0, 0), (2.9, 1.5), (-2.9, 1.3), (1.5, -2.4), (-1.8, -2.6), (4.3, -1.5), (-4.4, -0.8)), seed=5):
     P = rk.M(); rng = random.Random(seed)
-    carpet = tex("quatrefoil_jacquard_fabric", 1.6, (0.35, 0.42, 0.55))
+    carpet = tex("quatrefoil_jacquard_fabric", 1.6, (0.25, 0.35, 0.5))
     wl = tex("plastered_wall_02", 0.5, (0.9, 0.85, 0.72))
     out = [ground("bq_floor", (0, 0), (22, 18), carpet), box("bq_wall_back", (0, 7.2, 2.0), (22, 0.2, 4.0), wl),
            box("bq_wall_left", (-9, 0, 2.0), (0.2, 18, 4.0), wl)]
@@ -617,11 +637,11 @@ def banquet(tables=((0, 0), (2.9, 1.5), (-2.9, 1.3), (1.5, -2.4), (-1.8, -2.6), 
             out.append(glass_tumbler(f"bq_glass{ti}{k}", (tx + math.cos(a + 0.35) * 0.6, ty + math.sin(a + 0.35) * 0.6, 0.765)))
             seats.append(((tx + math.cos(a) * 1.25, ty + math.sin(a) * 1.25), math.degrees(a) + 180, (tx, ty)))
     # side table with booklets
-    out.append(box("side_table", (-6.5, 4.0, 0.38), (2.2, 0.8, 0.76), mat("side_cloth", (0.75, 0.73, 0.69), 0.85)))
+    out += skirted_table("side_table", (-6.5, 4.0, 0), 2.2, 0.8)
     bk = img_mat("booklet_page.png", 0.7, "booklet")
     for i in range(5):
         for j in range(3):
-            out.append(box("booklet", (-7.3 + i * 0.4, 3.85 + (j % 2) * 0.03, 0.77 + j * 0.012), (0.21, 0.28, 0.01), bk, rot=(0, 0, math.radians(rng.uniform(-6, 6)))))
+            out.append(box("booklet", (-7.3 + i * 0.4, 3.85 + (j % 2) * 0.03, 0.775 + j * 0.012), (0.21, 0.28, 0.01), bk, rot=(0, 0, math.radians(rng.uniform(-6, 6)))))
     out.append(rk.area("bq_fill", (0, 0, 3.8), (0, 0, 0), 9.0, 500, (1.0, 0.7, 0.4)))
     return dict(seats=seats, tables=tables, side=(-6.5, 4.0, 0.77), stage=(0, 5.2, 0.5))
 
@@ -703,3 +723,455 @@ def florida_map(center=(0, 0), scale=0.9, pins=(), hi=None):
         pin_objs += [cyl("pin_stem", (x, y, 0.12), (x, y, 0.75), 0.02, pm, verts=12), sphere("pin_head", (x, y, 0.82), 0.11, pm, seg=24)]
         rk.point("pin_light", (x, y, 0.8), 25, (0.8, 1.0, 0.1), 0.05)
     return out, pin_objs, P
+
+
+# ------------------------------------------------------------------------------------------------ interiors: shared
+def room(name, size=(8, 6), h=2.6, floor="old_linoleum_flooring_01", wall="beige_wall_001", wall_tint=(0.92, 0.88, 0.78),
+         floor_scale=0.8, walls=("back", "left")):
+    """Open-cut room (two walls so the camera sees in), PBR floor and walls, skirting board."""
+    W_, D_ = size
+    fm = tex(floor, floor_scale); wm = tex(wall, 0.6, wall_tint)
+    out = [ground(name + "_floor", (0, 0), (W_, D_), fm)]
+    sk = mat("skirting", (0.6, 0.58, 0.54), 0.5)
+    if "back" in walls:
+        out += [box(name + "_wb", (0, D_ / 2, h / 2), (W_, 0.12, h), wm), box(name + "_skb", (0, D_ / 2 - 0.07, 0.05), (W_, 0.02, 0.1), sk)]
+    if "left" in walls:
+        out += [box(name + "_wl", (-W_ / 2, 0, h / 2), (0.12, D_, h), wm), box(name + "_skl", (-W_ / 2 + 0.07, 0, 0.05), (0.02, D_, 0.1), sk)]
+    if "right" in walls:
+        out += [box(name + "_wr", (W_ / 2, 0, h / 2), (0.12, D_, h), wm)]
+    return out
+
+
+def try_ph(aid, loc, rz=0.0, **kw):
+    try:
+        return tk.ph(aid, loc, rz=rz, **kw)[0]
+    except Exception as e:
+        print("skip", aid, e)
+        return None
+
+
+# ------------------------------------------------------------------------------------------------ HOS: hospital
+def hospital_bed(name, loc, rz=0.0, occupied=None):
+    """Late-80s hospital bed: steel frame, side rails, mattress, folded blanket, pillow, wheels."""
+    steel = mat("bed_steel", (0.62, 0.62, 0.6), 0.35, 0.8)
+    sheet = mat("sheet", (0.82, 0.82, 0.8), 0.85); blanket = mat("blanket", (0.55, 0.6, 0.64), 0.9)
+    p = []
+    p.append(box(name + "_frame", (0, 0, 0.5), (0.95, 2.05, 0.08), steel))
+    p.append(box(name + "_matt", (0, 0, 0.62), (0.9, 1.95, 0.16), sheet, bevel=0.04))
+    p.append(box(name + "_blanket", (0, -0.25, 0.71), (0.94, 1.3, 0.04), blanket, bevel=0.015))
+    p.append(box(name + "_pillow", (0, 0.75, 0.74), (0.6, 0.38, 0.12), sheet, bevel=0.05))
+    p.append(box(name + "_head", (0, 1.03, 0.85), (0.95, 0.05, 0.75), steel))
+    p.append(box(name + "_foot", (0, -1.03, 0.75), (0.95, 0.05, 0.5), steel))
+    for sx in (-0.5, 0.5):
+        p.append(box(name + "_rail", (sx, 0.25, 0.85), (0.03, 1.1, 0.03), steel))
+        p.append(box(name + "_rail2", (sx, 0.25, 0.73), (0.03, 1.1, 0.03), steel))
+        for sy in (-0.9, 0.9):
+            p.append(cyl(name + "_leg", (sx * 0.9, sy, 0.1), (sx * 0.9, sy, 0.5), 0.02, steel, verts=8))
+            p.append(sphere(name + "_wheel", (sx * 0.9, sy, 0.06), 0.06, mat("castor", (0.05, 0.05, 0.05), 0.5), seg=12))
+    if occupied:   # a covered shape under the blanket (no face shown)
+        p.append(box(name + "_body", (0, -0.05, 0.76), (0.42, 1.5, 0.12), blanket, bevel=0.06))
+        p.append(sphere(name + "_headshape", (0, 0.72, 0.84), 0.1, tk.clay_skin("patient_clay"), (0.85, 1.0, 1.1), seg=24))
+    g = empty(name, loc, math.radians(rz)); parent_all(p, g)
+    return g
+
+
+def iv_stand(name, loc):
+    steel = mat("iv_steel", (0.65, 0.65, 0.63), 0.3, 0.9)
+    bag = mat("iv_bag", (0.85, 0.88, 0.86), 0.2, alpha=0.7)
+    p = [cyl(name, (0, 0, 0.05), (0, 0, 1.9), 0.015, steel, verts=8), box(name + "_hook", (0, 0, 1.9), (0.35, 0.02, 0.02), steel),
+         box(name + "_bag", (0.15, 0, 1.75), (0.1, 0.03, 0.2), bag, bevel=0.01)]
+    for a in range(5):
+        aa = 2 * math.pi * a / 5
+        p.append(box(name + "_foot", (0.15 * math.cos(aa), 0.15 * math.sin(aa), 0.04), (0.3, 0.03, 0.02), steel, rot=(0, 0, aa)))
+    g = empty(name + "_g", loc); parent_all(p, g)
+    return g
+
+
+def monitor_cart(name, loc, rz=0.0):
+    P = rk.M()
+    p = [box(name + "_cart", (0, 0, 0.5), (0.5, 0.45, 1.0), mat("cart_beige", (0.7, 0.68, 0.62), 0.5)),
+         box(name + "_mon", (0, 0, 1.2), (0.45, 0.4, 0.38), mat("mon_body", (0.6, 0.58, 0.54), 0.45), bevel=0.02),
+         box(name + "_scr", (0, -0.205, 1.22), (0.34, 0.01, 0.26), rk.emission("mon_screen", (0.4, 1.0, 0.6), 2.0))]
+    g = empty(name, loc, math.radians(rz)); parent_all(p, g)
+    return g
+
+
+def ward(name="ward", beds=1, occupied=True):
+    out = room(name, (7, 6), floor="floor_tiles_06", wall="painted_plaster_wall", wall_tint=(0.85, 0.88, 0.86))
+    bl = []
+    for i in range(beds):
+        x = -1.2 + i * 2.4
+        bl.append(hospital_bed(f"{name}_bed{i}", (x, 1.4, 0), 0, occupied=occupied))
+        iv_stand(f"{name}_iv{i}", (x + 0.75, 2.0, 0)); monitor_cart(f"{name}_mon{i}", (x - 0.85, 2.2, 0), 10)
+    # window with blinds on the left wall and daylight bars
+    window(name + "_win", (-3.43, 0.2, 1.5), (1, 0, 0), w=1.8, h=1.3, lit=False, blinds=True)
+    rk.area(name + "_daylight", (-4.5, 0.2, 2.2), (0, 0.6, 0.0), 1.6, 900, (1.0, 0.78, 0.5))
+    chair = None
+    rk.area(name + "_ceiling", (0, 0.5, 2.55), (0, 0.5, 0), 2.0, 250, (0.95, 0.95, 1.0))
+    return bl
+
+
+def hospital_ext():
+    """1980s hospital block: three storeys of ribbon windows, entrance canopy, ambulance bay kerb."""
+    P = rk.M(); rng = random.Random(11)
+    wm = tex("concrete_tile_facade", 0.4, (0.85, 0.83, 0.78)) if True else None
+    out = [box("hosp_block", (0, 8, 6), (40, 14, 12), wm)]
+    for fl in range(3):
+        for k in range(14):
+            out += window(f"hosw{fl}{k}", (-18 + k * 2.75, 0.98, 2.0 + fl * 3.6), (0, -1, 0), w=2.2, h=1.4, lit=rng.random() < 0.6, P=P)
+    out.append(box("hosp_canopy", (0, -3, 3.4), (12, 6, 0.35), mat("canopy", (0.7, 0.69, 0.65), 0.5)))
+    for x in (-5.5, 5.5):
+        out.append(cyl("hosp_col", (x, -5.6, 0), (x, -5.6, 3.25), 0.18, mat("col", (0.7, 0.69, 0.65), 0.5), verts=20))
+    out.append(box("hosp_doorglow", (0, 0.92, 1.3), (5, 0.1, 2.6), P["win"]))
+    out.append(ground("hosp_drive", (0, -10), (70, 26), P["wet"]))
+    for x in (-3, 0, 3):
+        rk.spot("hosp_down", (x, -3, 3.2), (x, -3, 0), 700, (1.0, 0.75, 0.45), 70, 0.6, 0.15)
+    for x in (-14, 14, -22, 22):
+        linked("island_tree_02", (x, -2.5, 0), rng.uniform(0, 360), 1.0, 6.0)
+    return dict(door=(0, -1, 0))
+
+
+# ------------------------------------------------------------------------------------------------ CRK: Carr kitchen 1988
+def kitchen():
+    out = room("kit", (7, 5.5), floor="old_linoleum_flooring_01", wall="beige_wall_002", wall_tint=(0.95, 0.9, 0.78))
+    wood = tex("wood_floor", 1.4, (0.62, 0.45, 0.3)); lam = mat("laminate_top", (0.75, 0.72, 0.62), 0.35, coat=0.4)
+    knob = mat("cab_knob", (0.65, 0.5, 0.25), 0.3, 1.0)
+    y = 2.75 - 0.32
+    for i in range(7):   # base cabinets + uppers with panel doors along the back wall
+        x = -3.0 + 0.6 + i * 0.62
+        out.append(box("kit_base", (x, y, 0.45), (0.6, 0.6, 0.9), wood))
+        out.append(box("kit_basepan", (x, y - 0.305, 0.48), (0.46, 0.015, 0.62), wood))
+        out.append(sphere("kit_knob", (x + 0.2, y - 0.32, 0.72), 0.015, knob, seg=10))
+        if i not in (3, 4):
+            out.append(box("kit_upper", (x, 2.75 - 0.2, 1.85), (0.6, 0.35, 0.75), wood))
+            out.append(box("kit_upan", (x, 2.75 - 0.38, 1.85), (0.46, 0.015, 0.6), wood))
+    out.append(box("kit_counter", (-0.85, y - 0.02, 0.92), (4.4, 0.66, 0.04), lam))
+    out.append(box("kit_sink", (0.05, y - 0.05, 0.9), (0.75, 0.45, 0.04), mat("sink_steel", (0.7, 0.7, 0.68), 0.25, 1.0)))
+    window("kit_win", (0.05, 2.7, 1.55), (0, -1, 0), w=1.1, h=0.9, lit=False, blinds=True)
+    st = try_ph("electric_stove", (-2.6, y, 0), rz=0, height=0.92) if False else None
+    try_ph("vintage_microwave", (-1.6, y, 0.94), height=0.3)
+    # fridge (almond 1980s) with handle
+    fr = mat("fridge_almond", (0.78, 0.74, 0.62), 0.35, coat=0.6)
+    out.append(box("kit_fridge", (2.75, y, 0.88), (0.8, 0.72, 1.76), fr, bevel=0.03))
+    out.append(box("kit_fridge_gap", (2.75, y - 0.365, 1.22), (0.78, 0.01, 0.01), mat("gap", (0.1, 0.1, 0.1), 0.8)))
+    out.append(box("kit_fridge_h1", (2.42, y - 0.39, 1.45), (0.03, 0.04, 0.35), fr))
+    out.append(box("kit_fridge_h2", (2.42, y - 0.39, 0.9), (0.03, 0.04, 0.35), fr))
+    # table + chairs
+    out.append(try_ph("WoodenTable_02", (0.2, -0.6, 0), height=0.76) if False else box("kit_table", (0.2, -0.6, 0.74), (1.4, 0.9, 0.04), wood))
+    for sx in (-0.6, 0.6):
+        for sy in (-0.42, 0.42):
+            out.append(cyl("kit_tleg", (0.2 + sx, -0.6 + sy, 0), (0.2 + sx, -0.6 + sy, 0.72), 0.03, wood, verts=10))
+    for (cx, cy, f) in ((-0.65, -0.6, 0), (1.05, -0.6, 180), (0.2, -1.25, 90)):
+        tk.chair((cx, cy), f)
+    out.append(rk.area("kit_ceiling", (0, 0, 2.5), (0, 0, 0), 2.5, 260, (1.0, 0.85, 0.65)))
+    return dict(counter=(-0.85, y - 0.1, 0.94), table=(0.2, -0.6, 0.76), fridge=(2.75, y, 0))
+
+
+def carrier8(loc, rz=0.0, empties=4, full=3, broken=1, accent_full=False):
+    """Cardboard 8-bottle carrier with dividers; bottles in slots: empty / full (cap) / broken (base + shards)."""
+    card = mat("carrier_card", (0.55, 0.46, 0.34), 0.85)
+    p = [box("car_base", (0, 0, 0.004), (0.29, 0.15, 0.008), card)]
+    for sx in (-0.146, 0.146):
+        p.append(box("car_end", (sx, 0, 0.09), (0.006, 0.15, 0.18), card))
+    for sy in (-0.076, 0.076):
+        p.append(box("car_side", (0, sy, 0.06), (0.29, 0.006, 0.12), card))
+    p.append(box("car_mid", (0, 0, 0.14), (0.29, 0.006, 0.28), card))
+    p.append(box("car_handle", (0, 0, 0.29), (0.12, 0.008, 0.03), card))
+    for k in range(1, 4):
+        p.append(box("car_div", (-0.146 + k * 0.073, 0, 0.06), (0.004, 0.15, 0.12), card))
+    slots = [(-0.11 + i * 0.073, s * 0.037) for s in (-1, 1) for i in range(4)]
+    kinds = ["empty"] * empties + ["full"] * full + ["broken"] * broken
+    bottles = []
+    for (x, y), k in zip(slots, kinds):
+        if k == "broken":
+            gl = mat("bottle_glass", (0.82, 0.86, 0.84), 0.03)
+            b = lathe("broken_base", [(0.0, 0.0), (0.028, 0.0), (0.031, 0.004), (0.032, 0.02), (0.032, 0.045)], gl, (x, y, 0.008))
+            p.append(b)
+            for j in range(5):
+                p.append(box("shard", (x + 0.02 * math.cos(j * 1.3), y + 0.02 * math.sin(j * 1.3), 0.012), (0.02, 0.012, 0.002), gl, rot=(0.3, 0.2, j)))
+        else:
+            bb = cola_bottle(f"bottle_{k}", (x, y, 0.008), fill=0.92 if k == "full" else 0.0, cap=(k == "full"), accent=(accent_full and k == "full"))
+            p += bb; bottles.append((k, bb))
+    g = empty("carrier8", loc, math.radians(rz)); parent_all(p, g)
+    return g, bottles
+
+
+# ------------------------------------------------------------------------------------------------ CRH: living room
+def living_room():
+    out = room("liv", (7, 6), floor="dirty_carpet", wall="beige_wall_001", wall_tint=(0.9, 0.84, 0.72), floor_scale=1.0)
+    sofa = try_ph("Sofa_01", (0, 1.9, 0), rz=180, width=2.1)
+    arm = try_ph("ArmChair_01", (-2.2, 0.4, 0), rz=-110, width=0.9)
+    try_ph("CoffeeTable_01", (0, 0.6, 0), width=1.1)
+    tv = try_ph("Television_01", (0.2, -1.8, 0), rz=0, height=0.95)
+    try_ph("side_table_01", (1.35, 2.0, 0), height=0.55)
+    try_ph("ceiling_fan", (0, 0.5, 2.4), height=0.4, floor=False)
+    window("liv_win", (-3.43, 1.0, 1.4), (1, 0, 0), w=1.6, h=1.2, lit=False, blinds=True)
+    rk.area("liv_lamp", (1.4, 2.0, 1.4), (0, 1, 0.5), 0.5, 120, (1.0, 0.7, 0.4))
+    rk.area("liv_ceiling", (0, 0.5, 2.5), (0, 0.5, 0), 2.5, 200, (1.0, 0.82, 0.6))
+    return dict(sofa=(0, 1.9, 0), tv=(0.2, -1.8, 0))
+
+
+# ------------------------------------------------------------------------------------------------ LAB
+def instrument(name, loc, rz=0.0):
+    """Benchtop atomic-absorption style spectrometer + strip-chart recorder (generic, no brand)."""
+    beige = mat("inst_beige", (0.74, 0.72, 0.66), 0.45); dark = mat("inst_dark", (0.12, 0.12, 0.12), 0.5)
+    p = [box(name + "_body", (0, 0, 0.18), (1.1, 0.5, 0.36), beige, bevel=0.01),
+         box(name + "_hood", (0.25, 0, 0.5), (0.3, 0.3, 0.28), mat("inst_steel", (0.6, 0.6, 0.6), 0.3, 0.8)),
+         box(name + "_panel", (-0.25, -0.252, 0.2), (0.5, 0.01, 0.2), dark),
+         box(name + "_rec", (-0.75, 0.0, 0.12), (0.4, 0.42, 0.24), beige, bevel=0.01),
+         box(name + "_paper", (-0.75, -0.06, 0.245), (0.32, 0.25, 0.004), img_mat("notepad.png", 0.7, "chartpaper"))]
+    for i in range(6):
+        p.append(cyl(name + "_knob", (-0.4 + i * 0.07, -0.26, 0.15), (-0.4 + i * 0.07, -0.28, 0.15), 0.014, dark, verts=12))
+    g = empty(name, loc, math.radians(rz)); parent_all(p, g)
+    return g
+
+
+def lab(name="lab"):
+    out = room(name, (8, 6), floor="floor_tiles_08", wall="painted_plaster_wall", wall_tint=(0.86, 0.88, 0.88))
+    steel = mat("bench_steel", (0.55, 0.56, 0.56), 0.3, 0.7); top = mat("bench_top", (0.12, 0.12, 0.12), 0.35, coat=0.5)
+    out.append(box(name + "_bench", (0, 2.2, 0.45), (6, 0.8, 0.9), steel))
+    out.append(box(name + "_benchtop", (0, 2.2, 0.92), (6.1, 0.85, 0.04), top))
+    out.append(box(name + "_island", (0.5, -0.2, 0.45), (3.0, 1.2, 0.9), steel))
+    out.append(box(name + "_islandtop", (0.5, -0.2, 0.92), (3.1, 1.25, 0.04), top))
+    instrument(name + "_aa", (-1.5, 2.2, 0.94))
+    try_ph("chemistry_set", (1.3, 2.25, 0.94), width=0.6)
+    try_ph("vintage_microscope", (2.4, 2.2, 0.94), height=0.35)
+    try_ph("bunsen_burner", (0.6, 2.1, 0.94), height=0.2)
+    try_ph("steel_frame_shelves_01", (-3.0, 2.6, 0), height=2.0) if False else None
+    rk.area(name + "_ceiling", (0, 0.8, 2.6), (0, 0.8, 0), 3.0, 320, (0.95, 0.97, 1.0))
+    return dict(bench=(0, 2.2, 0.94), island=(0.5, -0.2, 0.94))
+
+
+# ------------------------------------------------------------------------------------------------ explainer: body silhouette
+def body_zones(fig, zones=(), m_hot=None):
+    """Explainer body: a neutral clay figure on the slab, chosen zones (bone groups) lit #E3FF00 via a second material slot."""
+    m_hot = m_hot or mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6)
+    h = fig.h; b = h.body
+    if len(b.data.materials) < 2:
+        b.data.materials.append(m_hot)
+    groups = {"chest": ["spine01", "spine02", "spine03", "breast.L", "breast.R", "clavicle.L", "clavicle.R"],
+              "stomach": ["spine04", "spine05"],
+              "arms": [f"{a}.{s}" for a in ("upperarm01", "upperarm02", "lowerarm01", "lowerarm02") for s in "LR"],
+              "legs": [f"{a}.{s}" for a in ("upperleg01", "upperleg02", "lowerleg01", "lowerleg02") for s in "LR"]}
+    idx = set()
+    for z in zones:
+        idx |= set(h.vertex_region(groups[z], 0.4).tolist())
+    for p_ in b.data.polygons:
+        p_.material_index = 1 if all(v in idx for v in p_.vertices) else 0
+    return m_hot
+
+
+# ------------------------------------------------------------------------------------------------ explainer pieces
+PAWN = [(0.0, 0.0), (0.09, 0.0), (0.09, 0.02), (0.06, 0.04), (0.045, 0.12), (0.06, 0.135), (0.035, 0.15), (0.05, 0.19), (0.04, 0.23), (0.0, 0.24)]
+
+
+def pawn(name, loc, hot_=False, s=1.0):
+    m = mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if hot_ else mat("exp_clay", (0.72, 0.72, 0.7), 0.6)
+    return lathe(name, [(r * s, z * s) for r, z in PAWN], m, loc, seg=32)
+
+
+def tile(name, loc, text="", size=(0.6, 0.6, 0.08), hot_=False, dim=False, font_size=0.22):
+    """A clay tile with an engraved label (a 3D prop, not a caption)."""
+    m = mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if hot_ else \
+        (mat("exp_dim", (0.22, 0.23, 0.24), 0.7) if dim else mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
+    t = box(name, (loc[0], loc[1], loc[2] + size[2] / 2), size, m, bevel=0.01)
+    if text:
+        cu = bpy.data.curves.new(name + "_txt", 'FONT'); cu.body = text; cu.size = font_size; cu.extrude = 0.006
+        cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+        f = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+        if os.path.exists(f):
+            cu.font = bpy.data.fonts.load(f, check_existing=True)
+        o = bpy.data.objects.new(name + "_txt", cu); bpy.context.scene.collection.objects.link(o)
+        o.location = (loc[0], loc[1], loc[2] + size[2] + 0.001)
+        o.data.materials.append(mat("tile_ink", (0.05, 0.06, 0.07), 0.5))
+    return t
+
+
+def link_line(a, b, hot_=True, dashed=False, z=0.02, r=0.018):
+    m = mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if hot_ else mat("exp_dim", (0.22, 0.23, 0.24), 0.7)
+    a, b = Vector((a[0], a[1], z)), Vector((b[0], b[1], z))
+    if not dashed:
+        return [cyl("link", a, b, r, m, verts=10)]
+    n = int((b - a).length / 0.12); out = []
+    for i in range(0, n, 2):
+        out.append(cyl("link_d", a.lerp(b, i / n), a.lerp(b, (i + 1) / n), r, m, verts=10))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ TRH: Trepal house interiors
+def home_office():
+    out = room("hof", (5, 4), floor="dirty_carpet", wall="beige_wall_002", wall_tint=(0.88, 0.86, 0.8))
+    wood = tex("wood_floor", 1.2, (0.5, 0.38, 0.26)); beige = mat("pc_beige", (0.78, 0.75, 0.66), 0.45)
+    out.append(box("hof_desk", (0, 1.4, 0.74), (1.6, 0.75, 0.04), wood))
+    for sx in (-0.75, 0.75):
+        out.append(box("hof_ped", (sx, 1.4, 0.37), (0.08, 0.7, 0.74), wood))
+    # 1980s PC: system unit, CRT monitor, keyboard; dot-matrix printer with fanfold paper
+    out.append(box("pc_unit", (-0.15, 1.55, 0.83), (0.5, 0.42, 0.14), beige, bevel=0.01))
+    out.append(box("crt", (-0.15, 1.58, 1.08), (0.36, 0.36, 0.34), beige, bevel=0.03))
+    out.append(box("crt_scr", (-0.15, 1.395, 1.09), (0.27, 0.01, 0.2), rk.emission("crt_glow", (0.5, 1.0, 0.55), 1.2)))
+    out.append(box("kbd", (-0.15, 1.2, 0.775), (0.46, 0.17, 0.03), beige, rot=(math.radians(4), 0, 0)))
+    out.append(box("printer", (0.5, 1.5, 0.84), (0.42, 0.32, 0.16), beige, bevel=0.01))
+    out.append(box("fanfold", (0.5, 1.34, 0.93), (0.36, 0.12, 0.003), img_mat("booklet_page.png", 0.7, "fanfold"), rot=(math.radians(-60), 0, 0)))
+    out.append(box("fanstack", (0.5, 1.12, 0.36), (0.38, 0.27, 0.06), img_mat("booklet_page.png", 0.7, "fanfold2")))
+    try_ph("wooden_bookshelf_worn", (1.9, 1.75, 0), height=1.9)
+    try_ph("decorative_book_set_01", (1.9, 1.7, 1.2), width=0.6)
+    try_ph("desk_lamp_arm_01", (-0.65, 1.55, 0.76), height=0.45)
+    rk.area("hof_ceiling", (0, 0.5, 2.5), (0, 0.5, 0), 2.0, 160, (1.0, 0.8, 0.55))
+    return dict(chair=(-0.15, 0.75), desk=(0, 1.4, 0.76))
+
+
+def dining_room(game=False, meal=False):
+    out = room("dr", (6, 5), floor="wood_floor", wall="beige_wall_001", wall_tint=(0.9, 0.86, 0.76), floor_scale=1.0)
+    wood = tex("wood_floor", 1.0, (0.5, 0.36, 0.24))
+    out.append(box("dr_table", (0, 0.4, 0.74), (1.8, 1.0, 0.05), wood, bevel=0.01))
+    for sx in (-0.8, 0.8):
+        for sy in (-0.4, 0.4):
+            out.append(cyl("dr_leg", (sx, 0.4 + sy, 0), (sx, 0.4 + sy, 0.72), 0.035, wood, verts=12))
+    try_ph("Chandelier_01", (0, 0.4, 2.0), height=0.6, floor=False)
+    try_ph("vintage_cabinet_01", (0, 2.3, 0), height=1.6)
+    window("dr_win", (-2.94, 0.4, 1.4), (1, 0, 0), w=1.6, h=1.3, lit=False, blinds=True)
+    seats = [((-1.25, 0.4), 0), ((1.25, 0.4), 180), ((0, -0.4), 90), ((0, 1.2), -90)]
+    if game:
+        cards = [img_mat(f"clue{i}.png", 0.7, f"gclue{i}") for i in range(4)]
+        for i in range(10):
+            box(f"gcard{i}", (-0.6 + (i % 5) * 0.28, 0.25 + (i // 5) * 0.3, 0.77 + i * 0.0005), (0.1, 0.15, 0.002), cards[i % 4], rot=(0, 0, math.radians(-20 + i * 7)))
+        plane_uv("floorplan", (0.35, 0.55, 0.768), (0.5, 0.36), img_mat("register.png", 0.7, "floorplan"))
+        for i in range(3):
+            box(f"folder{i}", (-0.55 + i * 0.25, 0.75, 0.775 + i * 0.01), (0.22, 0.3, 0.012), mat("folder", (0.6, 0.55, 0.42), 0.7), rot=(0, 0, math.radians(i * 8)))
+    if meal:
+        for (x, y), f in seats[:3]:
+            a = math.radians(f)
+            plate("dplate", (x + math.cos(a) * 0.45, y + math.sin(a) * 0.45, 0.765))
+            glass_tumbler("dglass", (x + math.cos(a) * 0.45 + 0.15, y + math.sin(a) * 0.45 + 0.1, 0.765))
+        lathe("salad", [(0, 0), (0.06, 0), (0.13, 0.08), (0.135, 0.085)], mat("bowl", (0.7, 0.68, 0.6), 0.3, coat=0.5), (0, 0.45, 0.765))
+    rk.area("dr_ceiling", (0, 0.4, 2.4), (0, 0.4, 0), 2.0, 200, (1.0, 0.78, 0.5))
+    return dict(seats=seats, table=(0, 0.4, 0.765))
+
+
+# ------------------------------------------------------------------------------------------------ TGA: Trepal's detached garage
+def garage(search=False):
+    out = room("gar", (6, 6.5), floor="concrete_floor_worn_001", wall="concrete_block_wall", wall_tint=(0.85, 0.84, 0.8), floor_scale=0.6)
+    wood = tex("wood_floor_worn", 1.2, (0.55, 0.45, 0.32))
+    # workbench along the back wall with drawers
+    out.append(box("wb_top", (0, 2.85, 0.9), (3.2, 0.7, 0.06), wood))
+    out.append(box("wb_body", (0, 2.9, 0.45), (3.1, 0.6, 0.86), wood))
+    for i in range(4):
+        out.append(box("wb_drawer", (-1.15 + i * 0.75, 2.59, 0.75), (0.68, 0.02, 0.18), wood))
+        out.append(box("wb_pull", (-1.15 + i * 0.75, 2.57, 0.75), (0.12, 0.02, 0.02), mat("pull", (0.4, 0.4, 0.38), 0.3, 0.9)))
+    # pegboard + tools
+    out.append(box("pegboard", (0, 3.18, 1.7), (2.6, 0.03, 1.0), mat("pegboard", (0.55, 0.45, 0.32), 0.8)))
+    for i, aid in enumerate(("adjustable_wrench", "cross_pein_hammer", "screwdriver", "pliers", "rusted_hacksaw")):
+        try_ph(aid, (-1.0 + i * 0.5, 3.15, 1.85), height=0.25 if aid != "rusted_hacksaw" else 0.2, floor=False)
+    try_ph("bench_vice_01", (1.35, 2.85, 0.93), height=0.2)
+    # shelves with glassware / chemistry set and a bench capper
+    out.append(box("shelf_unit", (-2.6, 1.2, 1.0), (0.45, 1.6, 2.0), mat("shelf_steel", (0.45, 0.45, 0.43), 0.4, 0.6)) if False else None)
+    try_ph("steel_frame_shelves_02", (-2.6, 1.2, 0), rz=90, height=1.9)
+    try_ph("chemistry_set", (-2.6, 1.0, 1.05), rz=90, width=0.5)
+    try_ph("bunsen_burner", (-2.55, 1.6, 1.05), height=0.18)
+    try_ph("metal_toolbox", (0.9, 2.85, 0.93), width=0.45)
+    try_ph("old_drill_press", (2.4, 2.7, 0), height=1.6)
+    try_ph("cardboard_box_01", (2.3, 0.4, 0), height=0.45)
+    # bare bulb
+    out.append(sphere("bulb", (0, 1.5, 2.35), 0.05, rk.emission("bulb", (1.0, 0.75, 0.4), 30.0)))
+    rk.point("bulb_light", (0, 1.5, 2.3), 140, (1.0, 0.72, 0.4), 0.05)
+    return dict(drawer=(0.35, 2.59, 0.75), bench=(0, 2.85, 0.93), shelf=(-2.6, 1.2, 1.05))
+
+
+def bench_capper(loc, accent=False):
+    steel = mat("capper_steel", (0.45, 0.46, 0.46), 0.3, 0.9) if not accent else rk.M()["red"]
+    p = [box("cap_base", (0, 0, 0.02), (0.22, 0.16, 0.04), steel), cyl("cap_col", (0, 0.05, 0.04), (0, 0.05, 0.42), 0.015, steel),
+         box("cap_head", (0, 0.0, 0.36), (0.07, 0.12, 0.06), steel), cyl("cap_lever", (0, 0.0, 0.38), (0.0, -0.3, 0.46), 0.008, steel),
+         cyl("cap_press", (0, -0.03, 0.33), (0, -0.03, 0.27), 0.016, steel)]
+    g = empty("capper", loc); parent_all(p, g)
+    return g
+
+
+def brown_bottle(loc, accent=True):
+    amber = mat("amber_glass", (0.35, 0.15, 0.04), 0.05)
+    amber.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 0.8
+    b = lathe("brown_bottle", [(0, 0), (0.022, 0), (0.024, 0.004), (0.024, 0.06), (0.012, 0.075), (0.01, 0.085), (0.0105, 0.095), (0, 0.095)], amber, loc, seg=32)
+    res = lathe("residue", [(0, 0.004), (0.02, 0.004), (0.02, 0.012), (0, 0.012)], mat("residue", (0.85, 0.82, 0.72), 0.8), loc, seg=24)
+    cap = lathe("bb_cap", [(0, 0.093), (0.012, 0.093), (0.012, 0.11), (0, 0.11)], mat("bb_cap", (0.08, 0.08, 0.08), 0.5), loc, seg=24)
+    return [b, res, cap]
+
+
+# ------------------------------------------------------------------------------------------------ SHF: sheriff's office
+def sheriff_office():
+    out = room("shf", (9, 7), floor="laminate_floor_03", wall="painted_plaster_wall", wall_tint=(0.82, 0.84, 0.8))
+    for i, (x, y) in enumerate(((-1.6, 0.6), (1.6, 0.6))):
+        try_ph("metal_office_desk", (x, y, 0), height=0.76)
+        try_ph("office_notepads", (x + 0.2, y - 0.05, 0.77), width=0.25)
+    # evidence board on the back wall: cork + pinned papers + strings
+    out.append(box("board", (0, 3.42, 1.6), (2.6, 0.04, 1.3), mat("cork", (0.55, 0.42, 0.28), 0.9)))
+    for i in range(7):
+        plane_uv(f"pin{i}", (-1.0 + (i % 4) * 0.62, 3.395, 1.95 - (i // 4) * 0.6), (0.3, 0.38), img_mat("letter.png" if i == 0 else "notepad.png", 0.7, f"bp{i}"), rot=(math.radians(90), 0, 0))
+    try_ph("vintage_cabinet_01", (3.6, 3.0, 0), height=1.4)
+    try_ph("hanging_industrial_lamp", (0, 1.0, 2.6), height=0.4, floor=False)
+    rk.area("shf_ceiling", (0, 1, 2.8), (0, 1, 0), 3.0, 300, (0.95, 0.95, 0.9))
+    return dict(board=(0, 3.4, 1.6), desks=((-1.6, 0.6), (1.6, 0.6)))
+
+
+# ------------------------------------------------------------------------------------------------ CRT: courtroom
+def courtroom():
+    out = room("crt", (14, 12), floor="wood_floor", wall="plastered_wall_02", wall_tint=(0.88, 0.84, 0.74), floor_scale=1.0)
+    wood = tex("wood_floor", 1.0, (0.45, 0.32, 0.2))
+    out.append(box("bench", (0, 4.6, 0.7), (4.0, 1.0, 1.4), wood, bevel=0.01))
+    out.append(box("bench_top", (0, 4.6, 1.42), (4.2, 1.1, 0.05), wood))
+    out.append(box("bench_dais", (0, 5.2, 0.25), (4.6, 2.0, 0.5), wood))
+    out.append(box("witness", (2.9, 4.0, 0.55), (1.2, 1.0, 1.1), wood))
+    out.append(box("jury_box", (-4.3, 1.2, 0.5), (0.08, 4.4, 1.0), wood))
+    for i in range(6):
+        out.append(box("jury_row", (-5.2, -0.5 + i * 0.65, 0.22), (0.5, 0.5, 0.44), mat("jury_seat", (0.35, 0.3, 0.25), 0.7)))
+    for x in (-1.6, 1.6):
+        out.append(box("counsel", (x, 1.4, 0.74), (2.0, 0.85, 0.05), wood))
+        for sx in (-0.9, 0.9):
+            out.append(box("counsel_leg", (x + sx, 1.4, 0.37), (0.06, 0.75, 0.72), wood))
+    out.append(box("bar_rail", (0, 0.3, 0.5), (9, 0.08, 1.0), wood))
+    for r in range(4):
+        out.append(box("gallery", (0, -0.8 - r * 1.0, 0.22), (8.0, 0.45, 0.44), wood))
+        out.append(box("gallery_back", (0, -0.8 - r * 1.0 - 0.22, 0.65), (8.0, 0.06, 0.5), wood))
+    out.append(cyl("seal", (0, 5.75, 3.0), (0, 5.7, 3.0), 0.55, mat("seal_brass", (0.6, 0.48, 0.25), 0.35, 0.8), verts=48))
+    out.append(box("exhibit_table", (2.6, 2.6, 0.74), (1.4, 0.7, 0.05), wood))
+    rk.area("crt_ceiling", (0, 1, 4.5), (0, 1, 0), 6.0, 900, (1.0, 0.85, 0.65))
+    return dict(bench=(0, 4.6, 1.45), witness=(2.9, 4.0, 0), jury=(-5.0, 1.2, 0), exhibit=(2.6, 2.6, 0.765))
+
+
+# ------------------------------------------------------------------------------------------------ PRS / DOJ
+def prison_ext():
+    out = []
+    P = rk.M(); rng = random.Random(9)
+    wm = tex("concrete_block_wall_02", 0.4, (0.8, 0.8, 0.76))
+    out.append(box("prs_block", (0, 14, 5), (50, 14, 10), wm))
+    for k in range(18):
+        out.append(box("prs_slit", (-23 + k * 2.7, 6.95, 6), (0.25, 0.1, 1.6), P["win"] if rng.random() < 0.5 else mat("slit_dark", (0.03, 0.03, 0.03), 0.5)))
+    out.append(ground("prs_ground", (0, 0), (90, 60), tex("sparse_grass", 0.3)))
+    fence = mat("fence_wire", (0.55, 0.55, 0.53), 0.4, 0.8)
+    for row, y in enumerate((-2.0, -5.0)):
+        for i in range(31):
+            x = -30 + i * 2
+            out.append(cyl("fpost", (x, y, 0), (x, y, 4.2), 0.05, fence, verts=8))
+        out.append(box("fmesh", (0, y, 2.0), (60, 0.01, 4.0), mat("chainlink", (0.5, 0.5, 0.48), 0.5, alpha=0.25)))
+        for i in range(120):
+            a = i * 0.5
+            out.append(cyl("razor", (-30 + a, y, 4.25), (-29.5 + a, y, 4.25), 0.18, fence, verts=8, caps=False))
+    for x in (-24, 0, 24):
+        out.append(cyl("flood_pole", (x, -8, 0), (x, -8, 12), 0.12, fence, verts=10))
+        rk.spot("flood", (x, -8, 12), (x, 2, 0), 4000, (1.0, 0.85, 0.6), 60, 0.5, 0.3)
+    return out
+
+
+def doj_office():
+    out = room("doj", (6, 5), floor="dirty_carpet", wall="beige_wall_002", wall_tint=(0.85, 0.85, 0.82))
+    wood = tex("wood_floor", 1.2, (0.45, 0.32, 0.22))
+    out.append(box("doj_desk", (0, 1.0, 0.74), (1.8, 0.85, 0.05), wood))
+    for sx in (-0.82, 0.82):
+        out.append(box("doj_ped", (sx, 1.0, 0.37), (0.12, 0.8, 0.74), wood))
+    rep = mat("report_cover", (0.72, 0.7, 0.62), 0.7)
+    out.append(box("report", (0.1, 0.9, 0.79), (0.24, 0.31, 0.045), rep, bevel=0.003))
+    plane_uv("report_page", (-0.25, 0.85, 0.768), (0.21, 0.28), img_mat("booklet_page.png", 0.7, "rp"), rot=(0, 0, 0.1))
+    try_ph("desk_lamp_arm_01", (0.7, 1.2, 0.765), height=0.45)
+    try_ph("wooden_bookshelf_worn", (-2.4, 2.2, 0), height=2.0)
+    window("doj_win", (0, 2.44, 1.5), (0, -1, 0), w=1.6, h=1.3, lit=False, blinds=True)
+    rk.area("doj_lamp", (0.6, 0.9, 1.4), (0.1, 0.9, 0.77), 0.3, 40, (1.0, 0.8, 0.5))
+    rk.area("doj_ceiling", (0, 0.5, 2.6), (0, 0.5, 0), 2.0, 160, (1.0, 0.85, 0.65))
+    return dict(desk=(0, 1.0, 0.77))

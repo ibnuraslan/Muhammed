@@ -1,0 +1,440 @@
+"""Trepal Part 2 storyboard (the illness): one key frame per shot.   python3 sb_p2.py P2-03 /out/dir"""
+import sys, os, math, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bpy
+from mathutils import Vector
+import tk, rk, tsets as T
+from sb_p1 import finish, alt_world, SHOTS as _S1
+
+SHOTS = {}
+
+
+def shot(sid):
+    def d(f):
+        SHOTS[sid] = f
+        return f
+    return d
+
+
+def exp_finish(out, luma=26):
+    rk.grade()
+    return rk.render_to_luma(out, target=luma, lo=luma - 4, hi=luma + 5)
+
+
+def exp_body(name, loc, zones=(), heading=0.0):
+    f = tk.Fig(name, "woman", None) if False else tk.Fig(name, "man", "polo")
+    for o in f.all_meshes():
+        if o != f.h.body:
+            o.hide_render = True
+    T.clay_override([f.h.body], rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
+    f.place(loc, heading).stand(weight="L")
+    T.body_zones(f, zones)
+    return f
+
+
+# ------------------------------------------------------------------------------------------------ living room / house
+@shot("P2-01")
+def s01(out):
+    L = T.living_room()
+    p = tk.Fig("peggy", "woman", "w_blouse")
+    tk.seat(p, (0.15, 1.65, 0.45), -90, feet_fwd=0.5, hands=("thigh", (0.12, 1.42, 1.25)), lean=22, look=(0.2, -1.0, 0.6))
+    T.glass_tumbler("glass", (1.35, 2.0, 0.56))
+    rk.camera((2.3, -1.3, 1.45), (0.1, 1.5, 0.85), lens=36)
+    return finish(out, center=(0, 1, 0), extent=6, fig_target=(0.15, 1.5, 1.0), luma=17)
+
+
+@shot("P2-02")
+def s02(out):
+    L = T.living_room()
+    p = tk.Fig("peggy", "woman", "w_blouse").place((-0.6, 1.3, 0), 160).stand(lean=26, weight="L", look=(30, 0))
+    p.reach("L", (-1.05, 1.9, 0.62), elbow=(-0.4, 0.3, -1))
+    y = tk.Fig("pye", "man", "work").place((-2.2, -1.2, 0), 210).walk(0.3)
+    rk.camera((2.4, -1.8, 1.6), (-1.0, 1.0, 0.9), lens=32)
+    return finish(out, center=(-1, 0.5, 0), extent=6, fig_target=(-0.8, 1.0, 1.0), luma=17)
+
+
+@shot("P2-03")
+def s03(out):
+    T.exp_slab()
+    f = exp_body("body", (0, 0, 0), zones=("chest", "arms", "legs"))
+    rk.camera((0.0, -3.4, 2.6), (0, 0, 0.95), lens=40)
+    return exp_finish(out)
+
+
+# ------------------------------------------------------------------------------------------------ hospital
+@shot("P2-04")
+def s04(out):
+    rk.world_color((0, 0, 0))
+    H = T.hospital_ext()
+    g = T.hospital_bed("gurney", (0.6, -4.2, 0), 15, occupied=True)
+    g.scale = (0.75, 0.95, 0.85)
+    a = tk.Fig("att1", "man", "shirt").place((0.5, -5.7, 0), 195).stand(lean=14, weight="L", look=(15, 0))
+    a.reach("R", (0.45, -5.15, 0.85)); a.reach("L", (0.85, -5.1, 0.85))
+    b = tk.Fig("att2", "man", "polo").place((1.35, -3.3, 0), 15).walk(0.6)
+    rk.camera((-9, -17, 5.0), (0.5, -3.5, 2.0), lens=32)
+    return finish(out, center=(0, -3, 0), extent=16, fig_target=(0.8, -4.5, 1), luma=13, night=True)
+
+
+@shot("P2-05")
+def s05(out):
+    T.ward("ward", beds=1, occupied=True)
+    rk.camera((2.2, -2.6, 1.6), (-1.0, 1.3, 0.8), lens=30)
+    return finish(out, center=(0, 0.5, 0), extent=6, luma=17)
+
+
+@shot("P2-06")
+def s06(out):
+    T.room("corr", (3.2, 18), floor="floor_tiles_06", wall="painted_plaster_wall", wall_tint=(0.86, 0.88, 0.86), walls=("left", "right"))
+    for k in range(6):
+        rk.area("corr_light", (0, -7 + k * 3, 2.6), (0, -7 + k * 3, 0), 0.8, 160, (0.95, 0.96, 1.0))
+        T.door(f"cd{k}", (-1.54, -6 + k * 3, 0), (1, 0, 0), w=1.0, color=(0.55, 0.55, 0.5))
+    T.box("exit_glow", (0, 9.0, 1.2), (2.2, 0.1, 2.4), rk.M()["win"])
+    p = tk.Fig("peggy", "woman", "w_blouse").place((-0.3, 1.0, 0), 180).walk(0.3, stride=14)
+    y = tk.Fig("pye", "man", "work").place((0.45, 0.8, 0), 180).walk(0.75)
+    rk.camera((0.2, -5.5, 1.7), (0.1, 2.0, 1.1), lens=40)
+    return finish(out, center=(0, 0, 0), extent=8, fig_target=(0, 1, 1), luma=14, key_from=(1, -4, 3))
+
+
+@shot("P2-07")
+def s07(out):
+    T.box("desk", (0, 0, 0.73), (1.4, 0.8, 0.04), T.tex("wood_floor", 1.2, (0.55, 0.42, 0.3)))
+    try:
+        tk.ph("clipboard", (0, 0, 0.75), rz=-10, width=0.33)
+    except Exception as e:
+        print(e)
+    T.plane_uv("form", (0.0, 0.0, 0.762), (0.2, 0.27), T.img_mat("notepad.png", 0.7, "form"), rot=(0, 0, math.radians(-10)))
+    rk.area("k", (0.5, -0.6, 1.5), (0, 0, 0.75), 0.6, 30, (1.0, 0.8, 0.55))
+    rk.camera((0.28, -0.42, 0.98), (0.0, 0.0, 0.76), lens=55, fstop=4.0)
+    return finish(out, center=(0, 0, 0.75), extent=2, luma=22)
+
+
+@shot("P2-08")
+def s08(out):
+    carr, trep = alt_world(lit_carr=True, grove=True)
+    T.sun_key(elev=15, azim=-30, energy=0.25, color=(0.8, 0.55, 0.3))
+    W = carr["world"]
+    rk.camera(tuple(W((-9, -16, 2.6))), tuple(W((-2, 0, 1.6))), lens=40)
+    return finish(out, center=tuple(W((0, 0, 0))), extent=14, luma=12, night=True)
+
+
+@shot("P2-09")
+def s09(out):
+    carr, trep = alt_world(grove=False)
+    T.sun_key(elev=30, azim=-60, energy=2.2)
+    W = carr["world"]; cx, cy, _ = carr["carport"]
+    a = tk.Fig("duane", "teen", "teen")
+    T.box("step", tuple(W((cx - 1.6, -3.0, 0.1))), (0.8, 0.4, 0.2), T.tex("concrete_floor_02", 1.0))
+    tk.seat(a, tuple(W((cx - 1.6, -3.0, 0.2))), -90 + math.degrees(carr["group"].rotation_euler.z), feet_fwd=0.45, lean=28)
+    b = tk.Fig("travis", "teen", "polo").place(tuple(W((cx + 0.4, -2.6, 0))), 170).stand(lean=8, weight="L", look=(25, -20))
+    b.reach("R", tuple(W((cx + 1.0, -2.6, 1.3))))
+    T.box("carport_post_lean", tuple(W((cx + 1.05, -2.6, 1.3))), (0.01, 0.01, 0.01), None) if False else None
+    rk.camera(tuple(W((cx - 5.5, -10, 2.0))), tuple(W((cx - 0.5, -2.8, 0.8))), lens=38)
+    return finish(out, center=tuple(W((cx, -2, 0))), extent=9, fig_target=tuple(W((cx - 0.6, -2.8, 0.9))), luma=17)
+
+
+@shot("P2-10")
+def s10(out):
+    T.exp_slab()
+    for i, x in enumerate((-1.2, 0, 1.2)):
+        exp_body(f"b{i}", (x, 0, 0), zones=("chest", "arms", "legs"))
+    rk.camera((0, -4.8, 3.2), (0, 0, 0.9), lens=36)
+    return exp_finish(out)
+
+
+@shot("P2-12")
+def s12(out):
+    T.ward("cward", beds=2, occupied=True)
+    tk.chair((0.0, 0.6), 90, aid="painted_wooden_chair_01", height=0.9)
+    rk.camera((2.8, -2.8, 1.75), (-0.2, 1.4, 0.7), lens=28)
+    return finish(out, center=(0, 0.5, 0), extent=6, luma=17)
+
+
+@shot("P2-13")
+def s13(out):
+    rk.world_color((0, 0, 0))
+    H = T.hospital_ext()
+    T.sun_key(elev=5, azim=-120, energy=0.6, color=(1.0, 0.45, 0.15))
+    rk.camera((-16, -26, 2.0), (2, 4, 6.5), lens=30)
+    return finish(out, center=(0, 2, 0), extent=20, luma=13)
+
+
+@shot("P2-14")
+def s14(out):
+    T.exp_slab()
+    # house plan: floor slab, wall stubs, rooms; three rooms lit
+    clay = rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6)
+    T.box("plan_floor", (0, 0, 0.02), (4.2, 2.8, 0.04), rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7))
+    rooms = [(-1.4, 0.7, 1.4, 1.4), (0.0, 0.7, 1.4, 1.4), (1.4, 0.7, 1.4, 1.4), (-1.05, -0.7, 2.1, 1.4), (1.05, -0.7, 2.1, 1.4)]
+    for i, (x, y, w, d) in enumerate(rooms):
+        T.box(f"room{i}", (x, y, 0.045), (w - 0.06, d - 0.06, 0.01), T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if i in (0, 1, 3) else clay)
+        for (cx, cy, sx, sy) in ((x, y + d / 2, w, 0.05), (x, y - d / 2, w, 0.05), (x - w / 2, y, 0.05, d), (x + w / 2, y, 0.05, d)):
+            T.box(f"wall{i}", (cx, cy, 0.16), (sx, sy, 0.3), clay)
+    rk.camera((0.3, -3.6, 4.2), (0, 0, 0), lens=36)
+    return exp_finish(out)
+
+
+@shot("P2-15")
+def s15(out):
+    T.room("office", (5, 4), floor="laminate_floor_02", wall="painted_plaster_wall", wall_tint=(0.86, 0.88, 0.86))
+    T.box("lightbox", (0, 1.93, 1.55), (1.4, 0.08, 0.6), rk.emission("lightbox_glow", (0.85, 0.9, 1.0), 6.0))
+    for i in range(3):
+        T.box("film", (-0.45 + i * 0.45, 1.88, 1.55), (0.38, 0.01, 0.5), rk.mat("xray", (0.15, 0.16, 0.18), 0.3, alpha=0.6))
+    T.box("desk", (0, 1.0, 0.73), (1.6, 0.75, 0.04), T.tex("wood_floor", 1.2, (0.55, 0.42, 0.3)))
+    try:
+        tk.ph("book_encyclopedia_set_01", (0.55, 1.1, 0.75), width=0.4)
+    except Exception:
+        pass
+    d = tk.Fig("doctor", "man", "shirt").place((-0.1, 1.35, 0), 0).stand(lean=-4, weight="R", look=(-8, 0))
+    d.reach("R", (0.25, 1.75, 1.55), elbow=(0.5, -0.3, -1))
+    coat = rk.mat("white_coat", (0.85, 0.85, 0.83), 0.8)
+    for o in d.all_meshes():
+        if "casualsuit" in o.name:
+            o.data.materials.clear(); o.data.materials.append(coat)
+    rk.camera((-1.6, -1.4, 1.65), (0.0, 1.5, 1.3), lens=34)
+    return finish(out, center=(0, 1, 0), extent=5, fig_target=(-0.1, 1.35, 1.2), luma=15, key_from=(-2, -3, 3))
+
+
+@shot("P2-16")
+def s16(out):
+    T.box("desk", (0, 0, 0.73), (1.4, 0.8, 0.04), T.tex("wood_floor", 1.2, (0.55, 0.42, 0.3)))
+    T.plane_uv("pad", (0.0, 0.0, 0.752), (0.21, 0.29), T.img_mat("notepad.png", 0.7, "pad"), rot=(0, 0, math.radians(8)))
+    pen = T.cyl("pen", (0.05, -0.08, 0.758), (0.17, 0.05, 0.765), 0.005, rk.mat("pen", (0.1, 0.1, 0.12), 0.3))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.035, minor_radius=0.0012, location=(0.02, 0.02, 0.753))
+    ring = bpy.context.active_object; ring.scale = (1.8, 1.0, 1.0); ring.data.materials.append(rk.mat("ink", (0.05, 0.06, 0.12), 0.4))
+    rk.area("k", (0.4, -0.5, 1.4), (0, 0, 0.75), 0.6, 30, (1.0, 0.8, 0.55))
+    rk.camera((-0.22, -0.36, 0.95), (0.02, 0.01, 0.755), lens=60, fstop=3.5)
+    return finish(out, center=(0, 0, 0.75), extent=2, luma=22)
+
+
+@shot("P2-17")
+def s17(out):
+    L = T.lab()
+    t = tk.Fig("tech", "woman", "w_blouse").place((-1.5, 1.35, 0), 180).stand(lean=12, weight="L", look=(28, 0))
+    t.reach("R", (-1.2, 1.95, 1.05)); t.reach("L", (-1.8, 1.95, 1.0))
+    rk.camera((1.3, -1.6, 1.7), (-1.4, 2.1, 1.0), lens=34)
+    return finish(out, center=(-1, 1.5, 0), extent=6, fig_target=(-1.5, 1.4, 1.2), luma=15)
+
+
+@shot("P2-18")
+def s18(out):
+    T.exp_slab()
+    syms = [["Hg", "Tl", "Pb"], ["Cd", "In", "Sn"]]
+    for r, row in enumerate(syms):
+        for c, sy in enumerate(row):
+            hot_ = sy == "Tl"
+            T.tile(f"t_{sy}", ((c - 1) * 0.7, (0.35 - r * 0.7), 0.25 if hot_ else 0.0), sy, size=(0.6, 0.6, 0.1 if not hot_ else 0.12), hot_=hot_, dim=not hot_)
+    rk.camera((0.2, -2.3, 2.6), (0, -0.1, 0), lens=40)
+    return exp_finish(out)
+
+
+def bench_scene():
+    T.box("bench", (0, 0, 0.45), (2.2, 0.9, 0.9), rk.mat("bench_steel", (0.55, 0.56, 0.56), 0.3, 0.7))
+    T.box("benchtop", (0, 0, 0.92), (2.3, 0.95, 0.04), rk.mat("bench_top", (0.12, 0.12, 0.12), 0.35, coat=0.5))
+    T.box("bg_wall", (0, 0.9, 1.5), (4, 0.1, 3), T.tex("painted_plaster_wall", 0.6, (0.82, 0.84, 0.84)))
+
+
+def beaker(loc, h=0.14, r=0.045, water=0.6):
+    gl = rk.mat("beaker_glass", (0.9, 0.92, 0.9), 0.02)
+    gl.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
+    b = T.lathe("beaker", [(0.0, 0.0), (r, 0.0), (r, h), (r + 0.006, h + 0.004)], gl, loc, seg=40)
+    w = rk.mat("water", (0.9, 0.95, 0.95), 0.0); w.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
+    w.node_tree.nodes["Principled BSDF"].inputs['IOR'].default_value = 1.33
+    T.lathe("beaker_water", [(0.0, 0.003), (r - 0.003, 0.003), (r - 0.003, h * water), (0.0, h * water)], w, loc, seg=40)
+    return b
+
+
+@shot("P2-19")
+def s19(out):
+    bench_scene()
+    beaker((0, -0.1, 0.94))
+    crys = rk.mat("crystal", (0.95, 0.95, 0.92), 0.2)
+    rng = random.Random(3)
+    for i in range(14):
+        T.box("crystal", (rng.uniform(-0.012, 0.012), -0.1 + rng.uniform(-0.01, 0.01), 0.94 + 0.09 + i * 0.012), (0.004, 0.004, 0.004), crys, rot=(rng.random(), rng.random(), 0))
+    rk.area("back", (0, 0.7, 1.2), (0, -0.1, 1.0), 0.6, 60, (1.0, 0.85, 0.6))
+    rk.area("key", (-0.6, -0.8, 1.4), (0, -0.1, 1.0), 0.5, 25, (1.0, 0.95, 0.9))
+    rk.camera((0.0, -0.62, 1.03), (0, -0.1, 1.02), lens=70, fstop=4.0)
+    return finish(out, center=(0, 0, 1), extent=2, luma=22)
+
+
+@shot("P2-20")
+def s20(out):
+    bench_scene()
+    beaker((-0.12, -0.25, 0.94))
+    T.cola_bottle("bottle", (0.08, 0.12, 0.94), fill=0.9)
+    rk.area("back", (0.3, 0.7, 1.3), (0.08, 0.12, 1.0), 0.6, 60, (1.0, 0.8, 0.5))
+    rk.area("key", (-0.6, -0.8, 1.4), (0, 0, 1.0), 0.5, 25, (1.0, 0.95, 0.9))
+    rk.camera((-0.25, -0.8, 1.05), (0.02, 0.05, 1.03), lens=65, fstop=3.2, focus=0.95)
+    return finish(out, center=(0, 0, 1), extent=2, luma=22)
+
+
+@shot("P2-21")
+def s21(out):
+    T.exp_slab()
+    # two icon tiles (tongue / nose shapes as simple engraved words on tiles), both dimmed with a bar across
+    for i, (x, lab) in enumerate(((-0.45, "TASTE"), (0.45, "SMELL"))):
+        T.tile(f"ic{i}", (x, 0, 0), lab, size=(0.75, 0.5, 0.1), dim=True, font_size=0.12)
+        T.box(f"bar{i}", (x, 0, 0.115), (0.85, 0.05, 0.02), T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6), rot=(0, 0, math.radians(-30)))
+    rk.camera((0, -1.9, 2.0), (0, 0, 0), lens=40)
+    return exp_finish(out)
+
+
+@shot("P2-22")
+def s22(out):
+    T.ward("ward", beds=1, occupied=True)
+    T.box("overbed", (-0.4, 0.9, 0.95), (0.8, 0.4, 0.03), rk.mat("table_beige", (0.72, 0.7, 0.64), 0.5))
+    T.lathe("basin", [(0.0, 0.0), (0.08, 0.0), (0.11, 0.05), (0.115, 0.055)], rk.mat("basin_steel", (0.7, 0.7, 0.68), 0.25, 1.0), (-0.4, 0.9, 0.965))
+    rk.camera((1.7, -1.6, 1.4), (-1.0, 1.4, 0.8), lens=34)
+    return finish(out, center=(-0.5, 1, 0), extent=5, luma=17)
+
+
+@shot("P2-23")
+def s23(out):
+    T.exp_slab()
+    exp_body("body", (0, 0, 0), zones=("arms", "legs"))
+    rk.camera((0.9, -2.4, 1.3), (0, 0, 0.75), lens=38)
+    return exp_finish(out)
+
+
+@shot("P2-24")
+def s24(out):
+    """Low 3/4 macro on the pillow (not top-down), a few strands of hair; no head in frame."""
+    T.ward("ward", beds=1, occupied=False)
+    hair = rk.mat("hair_strand", (0.12, 0.09, 0.06), 0.5)
+    rng = random.Random(5)
+    for i in range(7):
+        p0 = Vector((-1.2 + rng.uniform(-0.12, 0.12), 2.15 + rng.uniform(-0.08, 0.08), 0.805))
+        d = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(0.08, 0.16)
+        T.cyl("hair", p0, p0 + d, 0.0009, hair, verts=5, caps=False)
+    rk.camera((-0.7, 1.55, 1.0), (-1.2, 2.15, 0.8), lens=60, fstop=3.0)
+    return finish(out, center=(-1.2, 2.1, 0.8), extent=2, luma=22)
+
+
+@shot("P2-25")
+def s25(out):
+    T.exp_slab()
+    T.box("strip", (0, 0, 0.03), (4.4, 0.25, 0.06), rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7))
+    for k in range(22):
+        T.box("tick", (-2.1 + k * 0.2, 0, 0.065), (0.015, 0.25, 0.01), rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
+    T.tile("expo", (-2.1, -0.45, 0), "DAY 0", size=(0.5, 0.3, 0.06), font_size=0.09)
+    T.tile("symp", (-1.6, 0.45, 0), "DAYS 1-3", size=(0.6, 0.3, 0.06), font_size=0.09)
+    T.tile("hair", (1.7, 0.45, 0), "WEEKS LATER", size=(0.85, 0.3, 0.06), hot_=True, font_size=0.09)
+    rk.camera((0.0, -3.0, 2.6), (0, 0, 0), lens=36)
+    return exp_finish(out)
+
+
+@shot("P2-26")
+def s26(out):
+    T.ward("ward", beds=1, occupied=True)
+    n = tk.Fig("nurse", "woman", "w_blouse").place((-0.35, 1.9, 0), 120).stand(weight="R", look=(-10, 0))
+    n.reach("R", (-0.4, 2.05, 1.72), elbow=(0.5, 0.5, -0.3))
+    y = tk.Fig("pye", "man", "work")
+    tk.chair((0.6, 0.1), 160, aid="painted_wooden_chair_01", height=0.9)
+    tk.seat(y, (0.6, 0.1, 0.45), 160, lean=18, look=(-1.2, 1.4, 0.8))
+    rk.camera((2.6, -2.4, 1.6), (-0.6, 1.3, 0.9), lens=30)
+    return finish(out, center=(0, 1, 0), extent=6, fig_target=(0, 1, 1), luma=17)
+
+
+@shot("P2-27")
+def s27(out):
+    T.exp_slab()
+    T.box("strip", (0, 0, 0.03), (4.4, 0.25, 0.06), rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7))
+    T.tile("expo", (-1.9, -0.45, 0), "EXPOSURE", size=(0.8, 0.3, 0.06), hot_=True, font_size=0.09)
+    T.tile("symp", (1.2, 0.45, 0), "SYMPTOMS", size=(0.8, 0.3, 0.06), font_size=0.09)
+    T.link_line((-1.5, -0.25), (0.8, 0.25), hot_=True, dashed=True, z=0.07)
+    rk.camera((0.2, -3.0, 2.4), (0, 0, 0), lens=36)
+    return exp_finish(out)
+
+
+@shot("P2-28")
+def s28(out):
+    K = T.kitchen()
+    x, y, z = K["counter"]
+    T.cola_bottle("bottle", (x + 0.3, y - 0.05, z), fill=0.9)
+    T.glass_tumbler("tumbler", (x + 0.45, y - 0.12, z))
+    p = tk.Fig("fam", "woman", "w_casual").place((x + 0.95, y - 0.75, 0), 160).stand(lean=10, weight="R", look=(25, 20))
+    p.reach("R", (x + 0.35, y - 0.08, z + 0.1), elbow=(0.5, 0.5, -1))
+    rk.camera((x - 1.3, y - 2.1, 1.35), (x + 0.4, y - 0.1, 1.0), lens=40, fstop=4.0)
+    return finish(out, center=(x, y, 0), extent=5, fig_target=(x + 0.9, y - 0.7, 1.1), luma=17)
+
+
+@shot("P2-29")
+def s29(out):
+    carr, trep = alt_world()
+    T.sun_key(elev=40, azim=-60, energy=2.4)
+    W = carr["world"]; cx, cy, _ = carr["carport"]
+    tk.Fig("m1", "man", "work").place(tuple(W((cx + 0.5, -6.5, 0))), 30).walk(0.2)
+    tk.Fig("m2", "woman", "w_casual").place(tuple(W((-3.0, -6.0, 0))), 120).stand(weight="L", look=(10, 0))
+    tk.Fig("m3", "teen", "teen").place(tuple(W((cx + 1.5, -3.5, 0))), 200).walk(0.7)
+    rk.camera(tuple(W((-4, -24, 12))), tuple(W((0, -4, 0))), lens=32)
+    return finish(out, center=tuple(W((0, -3, 0))), extent=16, luma=17)
+
+
+@shot("P2-30")
+def s30(out):
+    """Night: same porch, a figure sits hunched in a chair inside the screen."""
+    carr, trep = alt_world(grove=False, lit_carr=True)
+    T.sun_key(elev=12, azim=-40, energy=0.2, color=(0.7, 0.5, 0.3))
+    px, py, pz = carr["porch"]
+    c_ = tk.chair((px, py + 0.75), -90, aid="painted_wooden_chair_01", height=0.9)
+    if c_ is not None:
+        c_.location.z += 0.16
+    f = tk.Fig("peggy", "woman", "w_blouse")
+    tk.seat(f, (px, py + 0.75, 0.16 + 0.45), -90, lean=32, look=(px, py - 1, 0.2))
+    rk.point("porch_bulb", (px, py, 2.4), 60, (1.0, 0.6, 0.25), 0.05)
+    rk.camera((px - 0.5, py - 4.0, 1.5), (px, py + 0.6, 0.9), lens=40)
+    return finish(out, center=(px, py, 0), extent=6, fig_target=(px, py + 0.6, 0.9), luma=12, night=True)
+
+
+@shot("P2-31")
+def s31(out):
+    T.room("sheriff", (7, 5), floor="laminate_floor", wall="painted_plaster_wall", wall_tint=(0.85, 0.85, 0.8))
+    try:
+        tk.ph("metal_office_desk", (0, 0.8, 0), height=0.76)
+        tk.ph("office_notepads", (0.25, 0.75, 0.77), width=0.3)
+        tk.ph("vintage_telephone_wall_clock", (-1.0, 2.4, 2.0), height=0.35, floor=False) if False else None
+    except Exception as e:
+        print(e)
+    for i in range(5):
+        T.plane_uv(f"rcpt{i}", (-0.45 + i * 0.17, 0.65 + (i % 2) * 0.08, 0.775), (0.09, 0.18), T.img_mat("notepad.png", 0.7, f"r{i}"), rot=(0, 0, math.radians(-15 + i * 7)))
+    d = tk.Fig("det", "man", "suit")
+    tk.chair((0, 1.55), -90, aid="SchoolChair_01", height=0.85)
+    tk.seat(d, (0, 1.55, 0.47), -90, hands=((-0.15, 0.85, 0.8), (0.2, 0.8, 0.8)), lean=16, look=(0, 0.7, 0.78))
+    rk.camera((2.2, -1.4, 1.75), (0, 0.9, 0.9), lens=34)
+    return finish(out, center=(0, 1, 0), extent=5, fig_target=(0, 1.4, 1), luma=17)
+
+
+@shot("P2-32")
+def s32(out):
+    K = T.kitchen()
+    fx, fy, _ = K["fridge"]
+    rk.area("fridge_light", (fx, fy - 0.2, 1.5), (fx, fy - 1.5, 1.0), 0.4, 50, (0.85, 0.92, 1.0))
+    g, b = T.carrier8((fx + 0.1, fy - 1.4, 0), rz=10, empties=0, full=8, broken=0)
+    rk.camera((fx - 1.6, fy - 2.6, 1.3), (fx, fy - 0.8, 0.8), lens=36)
+    return finish(out, center=(fx, fy, 0), extent=5, luma=17)
+
+
+@shot("P2-33")
+def s33(out):
+    T.exp_slab()
+    for i in range(7):
+        a = 2 * math.pi * i / 7
+        T.pawn(f"p{i}", (math.cos(a) * 1.1, math.sin(a) * 1.1, 0), hot_=True, s=1.6)
+    T.pawn("p_hl", (0, 0, 0), hot_=True, s=2.0)
+    rk.camera((0, -3.4, 3.2), (0, 0, 0.2), lens=36)
+    return exp_finish(out)
+
+
+@shot("P2-34")
+def s34(out):
+    carr, trep = alt_world()
+    T.sun_key(elev=4, azim=-130, energy=0.8, color=(1.0, 0.4, 0.12))
+    rk.camera((-20, -40, 24), (-6, -2, 0), lens=36)
+    return finish(out, center=(-6, -2, 0), extent=26, luma=12)
+
+
+if __name__ == "__main__":
+    sid, outdir = sys.argv[-2], sys.argv[-1]
+    rk.setup(res=(960, 540), spp=16)
+    os.makedirs(outdir, exist_ok=True)
+    SHOTS[sid](os.path.join(outdir, sid + ".png"))
