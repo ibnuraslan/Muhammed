@@ -27,16 +27,21 @@ def stander(role, feet, heading, look=None, name=None, act=None):
 
 
 def torch(fig, target, energy=600, side="R", size=22):
-    """A flashlight beam from the figure's hand toward target (the hand is raised there by the pose)."""
-    st = fig["st"]; h = st.wrist(side)
-    T.spot("torch", tuple(h + V((0, 0, 0.05))), target, energy, (1.0, 0.92, 0.8), size_deg=size, blend=0.5, soft=0.02)
-    fl = T.cyl("flashlight", tuple(h), 0.02, 0.22, T.mat("torch_black", (0.03, 0.03, 0.03), 0.4), verts=12)
-    d = (V(target) - h).normalized(); fl.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+    """A flashlight held in the figure's hand, beam toward target: the barrel sits in front of the palm (never inside
+    the forearm), and the spot starts at its lens."""
+    st = fig["st"]; w = st.wrist(side)
+    d = (V(target) - w); d.normalize()
+    c = w + d * 0.23
+    fl = T.cyl("flashlight", tuple(c), 0.022, 0.16, T.mat("torch_black", (0.03, 0.03, 0.03), 0.4), verts=12)
+    fl.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+    T.spot("torch", tuple(c + d * 0.11), target, energy, (1.0, 0.92, 0.8), size_deg=size, blend=0.5, soft=0.02)
 
 
 def torch_pose(target, side="R"):
     def f(st):
+        import poses as PO
         st.hand(side, target_near(st, target, side), elbow=(0.7, 0.2, -0.8))
+        PO.grip(st.m.h, side, 1.0)              # closed fist round the barrel
     return f
 
 
@@ -63,7 +68,7 @@ def P1_03():
     tsp(); TS.propane_truck((-3.0, -10.0, 0), 80, lights=False)
     w = walker("worker", (6.4, -1.2), 75, 0.3, look=(9, 1.5, 1.0), name="cook")
     T.look((6.5, 0, 1), 10, **DUSK)
-    return dict(cams=[((7.6, -4.4, 1.6), (8.4, 1.0, 1.0), 30, 4.5)])
+    return dict(cams=[((6.2, -4.4, 1.7), (8.2, 1.2, 1.0), 35, 4.5)])
 
 
 def P1_04():
@@ -77,14 +82,14 @@ def P1_05():
     tsp()
     T.look((-1.2, 10.4, 0), 6, **DUSK)
     T.spot("sheet_rake", (2.6, 9.6, 0.6), (-1.2, 10.4, 0.1), 900, (1.0, 0.85, 0.6), 25, 0.6)
-    return dict(cams=[((0.35, 8.75, 0.22), (-1.4, 10.6, 0.14), 40, 2.8)], luma=(11, 19))
+    return dict(cams=[((-0.1, 9.5, 0.3), (-1.3, 10.5, 0.15), 32, 4.0)], luma=(11, 19))
 
 
 # ============================================================================ teaser
 def P1_06():
     tsp()
     T.look((2, 0, 2), 14, **DUSK)
-    return dict(cams=[((-2.5, -15.0, 1.6), (2.0, 0, 3.5), 30)])
+    return dict(cams=[((-6.0, -13.0, 2.2), (1.5, -1.0, 2.5), 32)])
 
 
 def P1_07():
@@ -98,7 +103,7 @@ def P1_08():
     stander("worker", (-7.1, -3.6), 90, look=(-7.1, -2.6, 1.6), name="cook",
             act=lambda st: st.hand("R", (-6.75, -2.95, 1.45), elbow=(0.7, 0.2, -0.8)))
     T.look((-7, -3, 1), 8, **DUSK)
-    return dict(cams=[((-5.0, -6.4, 1.6), (-7.2, -2.9, 1.3), 32)])
+    return dict(cams=[((-5.4, -4.9, 1.6), (-7.2, -2.9, 1.3), 35)])
 
 
 def P1_09():
@@ -109,9 +114,12 @@ def P1_09():
 
 
 def P1_10():
-    tsp(); TS.propane_truck((-3.0, -10.0, 0), 80, lights=False)
-    T.look((-3.6, -13.8, 1.2), 5, **DUSK)
-    return dict(cams=[((-2.0, -15.3, 1.5), (-3.65, -13.6, 1.25), 40, 2.8)], luma=(12, 20))
+    tsp(); tr = TS.propane_truck((-3.0, -10.0, 0), 80, lights=False)
+    bpy.context.view_layer.update(); M = tr.matrix_world
+    tgt = M @ V((-3.8, 0.0, 1.25)); cam = M @ V((-6.2, 2.4, 1.55))
+    T.spot("reel_key", tuple(M @ V((-5.5, -2.0, 2.6))), tuple(tgt), 500, (1.0, 0.85, 0.6), 30)
+    T.look(tuple(tgt), 5, **DUSK)
+    return dict(cams=[(tuple(cam), tuple(tgt), 35, 4.0)], luma=(12, 20))
 
 
 def P1_11():
@@ -156,7 +164,7 @@ def P1_15():
     SS.exp_restyle()
     hot = T.mat("exp_hot", T.YEL, 0.4, emit=T.YEL, estr=3.0)
     for i, p in enumerate(pins):
-        T.cyl(f"pin{i}", (p.x, p.y, 1.2), 0.06, 2.4, hot, verts=10); T.sphere(f"pinh{i}", (p.x, p.y, 2.5), 0.32, hot)
+        T.cyl(f"pin{i}", (p.x, p.y, 1.6), 0.14, 3.2, hot, verts=12); T.sphere(f"pinh{i}", (p.x, p.y, 3.4), 0.7, hot)
     T.area("exp_key", (-10, -20, 40), (0, 0, 0), 20, 30000, (0.9, 0.95, 1.0))
     return dict(cams=[((0, -6, 58), (0, 3, 0), 30)], luma=(25, 35), clip=False)
 
@@ -169,13 +177,13 @@ def P1_16():
     b = walker("deputy", (-3.2, -8.3), 68, 0.55, name="dep2")
     torch(a, (1.0, -3.4, 1.0))
     T.look((-2.5, -8, 1), 10, sun_e=0.4, sun_dir=(5, 240))
-    return dict(cams=[((-4.6, -12.6, 1.4), (-1.4, -5.0, 1.3), 30, 4.0)])
+    return dict(cams=[((-0.6, -12.6, 1.4), (-1.9, -5.5, 1.3), 30, 4.0)])
 
 
 def P1_17():
     tsp()
     a = stander("deputy", (0.9, -5.2), 75, name="dep1", act=torch_pose((1.5, -3.3, 1.2)))
-    b = stander("deputy", (2.4, -5.4), 100, name="dep2", act=torch_pose((1.6, -3.3, 1.3), side="L"))
+    b = stander("deputy", (2.0, -5.5), 100, name="dep2", act=torch_pose((1.6, -3.3, 1.3), side="L"))
     torch(a, (1.5, -2.0, 1.0)); torch(b, (1.6, -2.0, 1.3), side="L")
     T.look((1.5, -4, 1), 8, sun_e=0.3, sun_dir=(5, 240))
     return dict(cams=[((1.6, -8.6, 1.6), (1.5, -3.4, 1.25), 30)], luma=(10, 18))
@@ -211,7 +219,7 @@ def P1_22():
     h = bpy.data.objects.get("cr_door_hinge")
     if h:
         h.rotation_euler.z = math.radians(-100)
-    a = walker("deputy", (1.5, -4.4), 90, 0.3, name="dep1")
+    a = walker("deputy", (1.5, -5.15), 90, 0.3, name="dep1")
     b = stander("deputy", (0.5, -5.4), 75, name="dep2", act=torch_pose((1.5, -3.0, 1.4)))
     torch(b, (1.5, -1.0, 1.1))
     T.point("inside_dark", (1.5, -1.5, 2.2), 5, (1.0, 0.7, 0.4))
@@ -222,13 +230,13 @@ def P1_22():
 def P1_23():
     open_set("MAP", SS.build_MAP)
     import mapgeo as MG
-    MG.pin("NOBLE, GA")
+    MG.pin("NOBLE, GA", h=2.2)
     for nm in ("CHATTANOOGA",):
         x, y = MG.xy(*MG.PLACES[nm]); T.sphere("city_" + nm, (x, y, 0.3), 0.07, T.mat("city", (0.9, 0.9, 0.85), 0.4, emit=(1, 1, 1), estr=1))
     x, y = MG.xy(*MG.PLACES["NOBLE, GA"])
-    T.area("map_key", (x - 6, y - 8, 14), (x, y, 0), 8, 2500, (1.0, 0.85, 0.6))
-    T.area("map_fill", (x + 4, y + 6, 10), (x, y, 0), 10, 600, (0.7, 0.8, 1.0))
-    return dict(cams=[((x - 1.5, y - 7.5, 7.5), (x, y - 0.5, 0.3), 30)], luma=(14, 26), clip=False)
+    T.area("map_key", (x - 6, y - 10, 18), (x, y - 2, 0), 14, 6000, (1.0, 0.85, 0.6))
+    T.area("map_fill", (x + 6, y + 6, 12), (x, y, 0), 14, 1500, (0.7, 0.8, 1.0))
+    return dict(cams=[((x - 0.8, y - 10.5, 11.0), (x - 0.4, y - 2.2, 0.3), 30), ((x - 0.6, y - 4.0, 4.6), (x, y - 0.3, 0.4), 35)], luma=(16, 28), clip=False)
 
 
 def exp_chain(items, hot=(), lines=(), size=(9, 6)):
@@ -334,6 +342,10 @@ def P1_28():
 
 def P1_29():
     shd()
+    for n in ("shd_cov3", "shd_tag3", "shd_tag3_string"):
+        o = bpy.data.objects.get(n)
+        if o:
+            bpy.data.objects.remove(o)
     f = stander("detective", (2.2, -1.9), 160, name="inv", act=torch_pose((0, 0, 0.3)))
     torch(f, (-1.6, 0.4, 0.3), energy=700)
     T.look((0, 0, 0.6), 6, fill=0.2, moon=0.2)
@@ -344,20 +356,21 @@ def P1_30():
     tsp()
     from acts import Kneel
     T.look((15, 11, 0.6), 8, **MORN)
-    f = stander("detective", (15.0, 10.4), 95, name="inv", act=torch_pose((14.9, 11.5, 0.6)))
-    torch(f, (15.0, 11.6, 0.5))
+    f = stander("detective", (12.5, 10.0), 35, name="inv", act=torch_pose((14.9, 11.5, 0.6)))
+    torch(f, (14.9, 11.6, 0.6))
     return dict(cams=[((11.0, 7.6, 1.6), (15.2, 11.4, 0.6), 30)])
 
 
 def P1_31():
     tsp()
     hd = bpy.data.objects.get("hearse")
+    T.spot("hearse_deck", (-4.2, -3.6, 2.4), (-7.2, -6.0, 0.8), 600, (1.0, 0.85, 0.6), 25)
     TS.body_bag("hearse_bag", (0, 0), 0, L=1.9, z0=0.64)
     bag = bpy.data.objects["hearse_bag"]; bag.parent = hd; bag.location = (-1.6, 0, 0.64); bag.rotation_euler = (0, 0, 0)
     tape = T.mat("tape_yel", (0.75, 0.62, 0.05), 0.5)
     T.look((-8, -7, 1), 8, **MORN)
     T.spot("hearse_in", (-5.5, -6.0, 2.4), (-8.0, -6.0, 0.7), 400, (1.0, 0.85, 0.6), 30)
-    return dict(cams=[((-4.6, -5.3, 1.35), (-7.6, -6.2, 0.8), 30)])
+    return dict(cams=[((-3.6, -6.9, 1.5), (-6.9, -5.9, 0.9), 30)])
 
 
 def P1_32():
@@ -369,11 +382,15 @@ def P1_32():
     f = stander("deputy", (-13.0, -5.9), 160, name="dep1", act=torch_pose((-14.2, -4.4, 1.0)))
     torch(f, (-14.6, -3.4, 0.6))
     T.look((-14, -4.5, 1), 8, **MORN)
-    return dict(cams=[((-10.8, -8.8, 1.5), (-14.4, -4.0, 1.0), 30)])
+    return dict(cams=[((-17.8, -8.6, 1.7), (-14.2, -4.0, 1.1), 32)])
 
 
 def P1_33():
     shd()
+    for n in ("shd_cov3", "shd_tag3", "shd_tag3_string"):
+        o = bpy.data.objects.get(n)
+        if o:
+            bpy.data.objects.remove(o)
     from acts import Kneel
     for i, (x, hd) in enumerate(((-0.4, 90), (0.9, 90))):
         m = T.Tri(f"kneel{i}", **{k: v for k, v in T.ROLES["detective" if i else "deputy"].items()})
@@ -382,14 +399,14 @@ def P1_33():
         objs = T._restyle(m, "detective" if i else "deputy"); T.ST["figs"].append(dict(m=m, st=st, objs=objs, name=m.name))
     T.spot("torch_a", (-0.4, -1.9, 1.3), (0.0, -0.6, 0.5), 500, (1.0, 0.92, 0.8), 30)
     T.look((0.2, -1, 0.6), 5, fill=0.25, moon=0.2)
-    return dict(cams=[((-1.4, -3.2, 0.7), (0.4, -0.9, 0.45), 28)], luma=(11, 19))
+    return dict(cams=[((1.6, -2.9, 1.3), (0.2, -0.7, 0.5), 30)], luma=(11, 19))
 
 
 def P1_34():
     shd()
     T.spot("torch_a", (0.0, -2.3, 1.2), (-0.4, -0.9, 0.45), 300, (1.0, 0.92, 0.8), 22)
     T.look((0, -0.8, 0.5), 3, fill=0.2, moon=0.2)
-    return dict(cams=[((-1.0, -1.55, 0.62), (0.2, -0.9, 0.45), 50, 2.2)], luma=(10, 18))
+    return dict(cams=[((1.55, -1.5, 0.55), (1.22, -0.92, 0.38), 50, 2.4), ((-0.95, -1.45, 0.62), (-0.62, -0.9, 0.46), 50, 2.4)], luma=(10, 18))
 
 
 # ============================================================================ funerals
@@ -399,13 +416,13 @@ def fun():
 
 def P1_35():
     fun(); T.look((-4, 1, 1), 8, fill=0.3, moon=0.2)
-    return dict(cams=[((-3.0, -3.2, 1.35), (-4.0, 3.2, 0.7), 26)])
+    return dict(cams=[((-4.8, -3.0, 2.3), (-4.8, 3.4, 0.6), 32)])
 
 
 def P1_36():
     fun()
-    T.person("official", None, -90, name="director", seated=dict(seat=(11.0, 1.75, 0.45)))
-    T.person("civil", None, 90, name="rel1", seated=dict(seat=(10.4, -0.42, 0.47)))
+    T.person("official", None, -90, name="director", seated=dict(seat=T.seat_at(11.0, 1.75)))
+    T.person("civil", None, 90, name="rel1", seated=dict(seat=T.seat_at(10.4, -0.42)))
     T.look((11, 0.6, 0.9), 5, fill=0.3, moon=0.25)
     return dict(cams=[((8.7, -2.3, 1.6), (11.0, 0.7, 0.85), 28)])
 
@@ -439,8 +456,8 @@ def P1_40():
 
 def P1_41():
     gov()
-    T.person("official", None, -90, name="gov", seated=dict(seat=(0.0, 2.45, 0.48)),
-             act=lambda st: (st.hand("R", (0.22, 1.5, 0.81), elbow=(0.8, 0.2, -0.6)), st.hand("L", (-0.25, 1.55, 0.8), elbow=(0.8, 0.2, -0.6))))
+    T.person("official", None, -90, name="gov", seated=dict(seat=T.seat_at(0.0, 2.6), feet_fwd=0.36),
+             act=lambda st: (st.hand("L", (0.22, 1.78, 0.81), elbow=(0.8, 0.2, -0.6)), st.hand("R", (-0.22, 1.8, 0.8), elbow=(0.8, 0.2, -0.6))))
     T.look((0, 2, 1), 5, fill=0.3, moon=0.3)
     return dict(cams=[((-1.8, 0.4, 1.35), (0.0, 1.9, 0.95), 30)])
 
@@ -463,7 +480,7 @@ def P1_43():
     tr = TS.gurney((5.0, -9.0, 0), 90, name="carry")
     for i, (y, hd) in enumerate(((-10.15, 90), (-7.85, 90))):
         stander("tech", (5.0, y + (-0.25 if i == 0 else 0.25)), hd, name=f"c{i}",
-                act=lambda st, y=y: (st.hand("L", (5.27, y, 0.86), elbow=(0.7, 0.2, -0.8)), st.hand("R", (4.73, y, 0.86), elbow=(0.7, 0.2, -0.8))))
+                act=lambda st, y=y: (st.hand("L", (4.73, y, 0.86), elbow=(0.7, 0.2, -0.8)), st.hand("R", (5.27, y, 0.86), elbow=(0.7, 0.2, -0.8))))
     T.look((5, -9, 1), 7, fill=0.5, moon=0.4)
     return dict(cams=[((8.2, -12.6, 1.5), (5.0, -8.8, 0.9), 30)])
 
@@ -490,8 +507,10 @@ def P1_45():
 
 
 def P1_46():
-    mrg(); T.look((0, 3, 1), 8, fill=0.4, moon=0.3)
-    return dict(cams=[((-0.2, -5.0, 1.55), (0.0, 6.0, 0.8), 26)])
+    mrg(); T.look((0, 3, 1), 8, fill=0.6, moon=0.5)
+    for i in range(5):
+        T.area(f"tent_panel{i}", (-2.2, -1.2 + i * 2.4, 2.6), (-2.2, -1.2 + i * 2.4, 0.8), 1.2, 120, (1.0, 0.88, 0.7))
+    return dict(cams=[((-2.2, -3.4, 1.2), (-2.2, 4.0, 0.8), 30)], luma=(12, 20))
 
 
 def P1_47():

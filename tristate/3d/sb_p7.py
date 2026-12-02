@@ -36,9 +36,9 @@ def P7_03():
 
 def P7_04():
     fun(); container((11.0, 0.3, 0.77))
-    T.person("official", None, -90, name="director", seated=dict(seat=(11.0, 1.75, 0.45)),
+    T.person("official", None, -90, name="director", seated=dict(seat=T.seat_at(11.0, 1.75)),
              act=lambda st: st.hand("R", (11.05, 0.45, 0.86), elbow=(0.8, 0.2, -0.6)))
-    T.person("civil", None, 90, name="rel", seated=dict(seat=(10.4, -0.42, 0.47)))
+    T.person("civil", None, 90, name="rel", seated=dict(seat=T.seat_at(10.4, -0.42)))
     T.look((11, 0.4, 0.9), 4, fill=0.3, moon=0.25)
     return dict(cams=[((12.9, -0.8, 1.2), (11.0, 0.4, 0.9), 40, 2.8)])
 

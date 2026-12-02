@@ -228,7 +228,7 @@ def P6_26():
 def P6_27():
     off()
     T.model("binder_notebook", (0.3, 0.8, 0.77), 0, height=0.08); T.model("binder_notebook", (0.0, 0.7, 0.77), 30, height=0.08)
-    T.person("lawyer", None, -90, name="lawyer", seated=dict(seat=(0.4, 1.65, 0.47)),
+    T.person("lawyer", None, -90, name="lawyer", seated=dict(seat=T.seat_at(0.4, 1.65)),
              act=lambda st: (st.hand("L", (0.7, 0.8, 0.8), elbow=(0.8, 0.2, -0.6)), st.hand("R", (0.1, 0.8, 0.8), elbow=(0.8, 0.2, -0.6))))
     T.look((0.4, 1.2, 0.9), 4, fill=0.3, moon=0.3)
     return dict(cams=[((-1.8, -0.4, 1.4), (0.4, 1.2, 0.9), 32)])

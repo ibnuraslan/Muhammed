@@ -30,7 +30,7 @@ def gar():
 
 def P2_01():
     hom()
-    T.person("civil", None, -90, name="viewer", seated=dict(seat=(-0.8, 1.45, 0.45)))
+    T.person("civil", None, -90, name="viewer", seated=dict(seat=T.seat_at(-0.8, 1.45)))
     T.area("tv_glow", (-0.8, -1.7, 0.9), (-0.8, 1.2, 0.9), 0.6, 60, (0.6, 0.75, 1.0))
     T.look((-0.8, 1.2, 0.8), 5, **NIGHT)
     return dict(cams=[((-2.6, -1.4, 1.3), (-0.8, 1.3, 0.75), 30)])
@@ -129,11 +129,11 @@ def P2_13():
 def P2_14():
     mrg()
     T.model("WoodenTable_03", (2.0, -6.0, 0), 0, height=0.76)
-    T.person("official", None, 90, name="clerk", seated=dict(seat=(2.0, -5.4, 0.47)))
+    T.person("official", None, 90, name="clerk", seated=dict(seat=T.seat_at(2.0, -5.4)))
     for i in range(4):
         y = -7.0 - i * 0.9
         f = stander("civil" if i % 2 else "worker", (2.0 + (i % 2) * 0.15, y), 90, name=f"q{i}",
-                    act=lambda st, y=y: (st.hand("L", (2.12, y + 0.35, 1.05), elbow=(0.7, 0.2, -0.8)), st.hand("R", (1.88, y + 0.35, 1.05), elbow=(0.7, 0.2, -0.8))))
+                    act=lambda st, y=y: (st.hand("R", (2.12, y + 0.35, 1.05), elbow=(0.7, 0.2, -0.8)), st.hand("L", (1.88, y + 0.35, 1.05), elbow=(0.7, 0.2, -0.8))))
         T.box(f"qbox{i}", (2.0 + (i % 2) * 0.15, y + 0.38, 1.08), (0.26, 0.2, 0.22), T.mat("urn_box", (0.08, 0.08, 0.08), 0.5), bevel=0.01)
     T.look((2, -7, 1), 7, fill=0.5, moon=0.4)
     return dict(cams=[((4.6, -11.6, 1.7), (2.0, -6.5, 1.1), 30)])
@@ -143,7 +143,7 @@ def P2_15():
     lab()
     for i, (x, hd) in enumerate(((-1.5, 90), (0.2, 90))):
         stander("tech", (x, 0.55), hd, name=f"lt{i}", look=(x + 0.3, 1.3, 0.92),
-                act=lambda st, x=x: (st.hand("L", (x + 0.12, 1.05, 1.0), elbow=(0.7, 0.2, -0.8)), st.hand("R", (x - 0.12, 1.05, 1.0), elbow=(0.7, 0.2, -0.8))))
+                act=lambda st, x=x: (st.hand("R", (x + 0.12, 1.05, 1.0), elbow=(0.7, 0.2, -0.8)), st.hand("L", (x - 0.12, 1.05, 1.0), elbow=(0.7, 0.2, -0.8))))
     T.look((-0.5, 1, 1), 5, fill=0.35, moon=0.3)
     return dict(cams=[((2.6, -1.6, 1.7), (-0.6, 1.1, 1.0), 30)])
 
@@ -195,7 +195,7 @@ def P2_21():
 
 def P2_22():
     fun()
-    T.person("official", None, -90, name="director", seated=dict(seat=(11.0, 1.75, 0.45)))
+    T.person("official", None, -90, name="director", seated=dict(seat=T.seat_at(11.0, 1.75)))
     for i, x in enumerate((10.4, 11.6)):
         T.person("civil", None, 90, name=f"rel{i}", seated=dict(seat=(x, -0.42, 0.47)))
     T.look((11, 0.6, 0.9), 5, fill=0.3, moon=0.25)

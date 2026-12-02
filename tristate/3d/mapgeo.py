@@ -39,8 +39,8 @@ def _ring(arcs, idx):
 def states(names, hi=(), thick=0.25, hi_lift=0.25):
     topo = json.load(open(DATA)); arcs = _arcs(topo)
     geoms = topo["objects"]["states"]["geometries"]
-    mat_lo = T.mat("map_state", (0.16, 0.17, 0.19), 0.6)
-    mat_hi = T.mat("map_hi", (0.55, 0.42, 0.22), 0.5)
+    mat_lo = T.mat("map_state", (0.3, 0.32, 0.36), 0.6)
+    mat_hi = T.mat("map_hi", (0.6, 0.45, 0.2), 0.5)
     edge = T.mat("map_edge", (0.8, 0.78, 0.7), 0.4, emit=(1.0, 0.85, 0.6), estr=0.4)
     objs = {}
     for g in geoms:
@@ -75,7 +75,7 @@ def states(names, hi=(), thick=0.25, hi_lift=0.25):
 def pin(name, lonlat=None, h=1.4, z0=0.5):
     x, y = xy(*(lonlat or PLACES[name]))
     hot = T.mat("pin_yel", T.YEL, 0.4, emit=T.YEL, estr=3.0)
-    T.cyl("pin_stem_" + name, (x, y, z0 + h / 2), 0.03, h, hot, verts=12)
-    T.sphere("pin_head_" + name, (x, y, z0 + h), 0.16, hot)
+    T.cyl("pin_stem_" + name, (x, y, z0 + h / 2), 0.05, h, hot, verts=12)
+    T.sphere("pin_head_" + name, (x, y, z0 + h), 0.3, hot)
     T.point("pin_glow_" + name, (x, y, z0 + h + 0.3), 30, (0.9, 1.0, 0.3), soft=0.2)
     return V((x, y, z0))

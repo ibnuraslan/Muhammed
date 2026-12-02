@@ -80,20 +80,20 @@ def build_HOM():
     mantel clock, TV, window with curtains, rug. The urn: a plain bronze cremation urn (Poly Haven brass vase family)."""
     room("hom", -3.2, -2.6, 3.2, 2.6, h=2.6, wall="beige_wall_002", floor="wood_floor_worn", open_sides=("-y",),
          win=[("+x", -0.6, 1.45, 1.3, 1.2)])
-    T.model("Sofa_01", (-0.8, 1.7, 0), 180, height=0.85)
+    T.model("Sofa_01", (-0.8, 1.7, 0), 0, height=0.85)
     T.model("CoffeeTable_01", (-0.8, 0.5, 0), 0, height=0.45)
     T.model("side_table_01", (1.05, 2.0, 0), 0, height=0.6)
     T.model("wooden_display_shelves_01", (2.6, 1.4, 0), -90, height=1.8)
-    T.model("Television_01", (-0.8, -1.9, 0.0), 0, height=0.6)
+    T.model("Television_01", (-0.8, -1.9, 0.0), 180, height=0.6)
     T.model("ArmChair_01", (1.8, -0.4, 0), 120, height=0.95)
     T.model("Ottoman_01", (0.8, -0.6, 0), 0, height=0.4)
-    T.model("throw_pillows_01", (-1.3, 1.65, 0.45), 180, height=0.35)
+    T.model("throw_pillows_01", (-1.3, 1.65, 0.45), 0, height=0.35)
     lamp, _ = T.model("desk_lamp_arm_01", (1.05, 2.0, 0.6), 200, height=0.5)
     T.point("lamp_bulb", (1.0, 1.9, 1.08), 25, (1.0, 0.65, 0.3), soft=0.06)
     # the urn on the shelf, a mantel clock beside it, books
     T.model("brass_vase_04", (2.55, 1.25, 1.03), 0, height=0.3)
     T.model("mantel_clock_01", (2.55, 1.75, 1.03), -90, height=0.24)
-    T.model("decorative_book_set_01", (2.55, 0.8, 1.03), -90, height=0.22)
+    T.model("book_encyclopedia_set_01", (2.55, 0.8, 1.03), -90, height=0.22)
     T.model("potted_plant_02", (2.8, -2.2, 0), 0, height=0.9)
     rug = T.tex("dirty_carpet", scale=0.8, name="rug"); T.box("rug", (-0.6, 0.3, 0.005), (3.0, 2.2, 0.01), rug)
     cur = T.mat("curtain", (0.32, 0.25, 0.18), 0.9)
@@ -124,7 +124,7 @@ def build_FUN():
     """Two rooms of a small funeral home: (A) chapel at x<0: closed casket on a stand, flowers, rows of chairs,
     floor lamps; (B) arrangement office at x>8: desk, three chairs, urn brochure, form and pen, shelf of sample urns."""
     room("chap", -8, -4, 0, 5, h=3.2, wall="beige_wall_001", floor="dirty_carpet", fscale=0.6, open_sides=("-y",))
-    casket((-4, 3.4, 0))
+    casket((-4.8, 3.4, 0))
     for (x, k) in ((-5.6, "anthurium_botany_01"), (-2.4, "calathea_orbifolia_01")):
         T.model(k, (x, 3.6, 0), 0, height=1.0)
     for row in range(4):
@@ -143,28 +143,29 @@ def build_FUN():
     for k, y in enumerate((1.0, 1.5, 2.0)):
         T.model(["brass_vase_04", "ceramic_vase_03", "brass_vase_02"][k], (13.6, y, 1.2), 0, height=0.25)
     T.model("office_notepads", (10.7, 0.55, 0.77), 10, height=0.03)
-    T.model("ArmChair_01", (11, 1.8, 0), 180, height=1.0)
+    T.model("dining_chair_02", (11, 1.8, 0), 0, height=0.95)
     for x in (10.4, 11.6):
-        T.model("dining_chair_02", (x, -0.4, 0), 0, height=0.95)
+        T.model("dining_chair_02", (x, -0.4, 0), 180, height=0.95)
     T.model("desk_lamp_arm_01", (12.0, 0.95, 0.77), 220, height=0.45)
     T.point("desk_lamp", (11.9, 0.85, 1.15), 20, (1.0, 0.65, 0.3), soft=0.05)
     T.area("arr_fill", (11, -1, 2.6), (11, 0.6, 0.7), 3, 80, (1.0, 0.75, 0.45))
-    T.box("form", (11.15, 0.45, 0.772), (0.21, 0.297, 0.002), T.mat("paper", (0.78, 0.76, 0.7), 0.85))
-    T.cyl("pen", (11.32, 0.42, 0.78), 0.005, 0.14, T.mat("pen_black", (0.02, 0.02, 0.02), 0.3), verts=10, rot=(0, math.pi / 2, 0.3))
+    T.sheet_of_paper("form", (11.15, 0.45, 0.772), 0, "form", 1)
+    T.cyl("pen", (11.28, 0.36, 0.778), 0.005, 0.14, T.mat("pen_black", (0.02, 0.02, 0.02), 0.3), verts=10, rot=(0, math.pi / 2, 0.5))
+    T.box("brochure", (10.75, 0.6, 0.773), (0.3, 0.21, 0.004), T.mat("brochure", (0.25, 0.22, 0.18), 0.5), rot=(0, 0, 0.2))
 
 
 # ----------------------------------------------------------------------------------------------- GOV state office
 def build_GOV():
     room("gov", -4, -3, 4, 4, h=3.6, wall="beige_wall_001", floor="dark_wood", fscale=0.5,
          open_sides=("-y",), win=[("+y", -2.2, 1.9, 1.3, 2.4), ("+y", 2.2, 1.9, 1.3, 2.4)])
-    T.model("WoodenTable_03", (0, 1.7, 0), 0, height=0.78)
-    T.model("ArmChair_01", (0, 2.6, 0), 180, height=1.05)
+    T.model("WoodenTable_02", (0, 1.7, 0), 0, height=0.78)
+    T.model("dining_chair_02", (0, 2.6, 0), 0, height=0.95)
     T.model("ClassicConsole_01", (-3.4, 0.8, 0), 90, height=0.8)
     T.model("Chandelier_02", (0, 0.5, 3.0), 0, height=0.8, ground=False)
     T.model("desk_lamp_arm_01", (0.8, 1.9, 0.79), 200, height=0.45)
     T.point("desk_lamp", (0.7, 1.8, 1.2), 30, (1.0, 0.65, 0.3), soft=0.05)
-    T.box("decl", (0.05, 1.45, 0.792), (0.21, 0.297, 0.002), T.mat("paper", (0.78, 0.76, 0.7), 0.85))
-    T.cyl("pen", (0.25, 1.42, 0.80), 0.005, 0.14, T.mat("pen_black", (0.02, 0.02, 0.02), 0.3), verts=10, rot=(0, math.pi / 2, 0.4))
+    T.sheet_of_paper("decl", (0.05, 1.72, 0.792), 0, "form", 2)
+    T.cyl("pen", (0.25, 1.7, 0.80), 0.005, 0.14, T.mat("pen_black", (0.02, 0.02, 0.02), 0.3), verts=10, rot=(0, math.pi / 2, 0.4))
     # flags on poles behind the desk (US + a plain state flag: folded cloth, no design detail needed at this distance)
     pole = T.mat("brass", (0.6, 0.45, 0.25), 0.3, 1.0)
     for (x, col) in ((-1.3, (0.04, 0.06, 0.2)), (1.3, (0.05, 0.08, 0.25))):
@@ -340,7 +341,7 @@ def build_OFF():
     T.model("metal_office_desk", (0.4, 0.9, 0), 0, height=0.76)
     T.model("drawer_cabinet", (-2.9, 1.8, 0), 0, height=1.3)
     T.model("drawer_cabinet", (-2.3, 1.8, 0), 0, height=1.3)
-    T.model("SchoolChair_01", (0.4, 1.7, 0), 180, height=0.9)
+    T.model("SchoolChair_01", (0.4, 1.7, 0), 0, height=0.9)
     T.model("binder_notebook", (0.0, 0.8, 0.77), 15, height=0.05)
     T.model("office_notepads", (0.9, 0.7, 0.77), -20, height=0.03)
     T.model("desk_lamp_arm_01", (1.25, 1.1, 0.77), 220, height=0.45)
@@ -486,17 +487,17 @@ def build_CRT():
     T.box("wainscot_back", (0, 5.94, 0.6), (12, 0.04, 1.2), panel)
     T.box("bench_dais", (0, 4.7, 0.3), (5, 1.6, 0.6), panel)
     T.box("bench_desk", (0, 4.3, 1.15), (4.2, 0.5, 1.1), panel, bevel=0.01)
-    T.model("ArmChair_01", (0, 5.0, 0.6), 180, height=1.15)
+    T.model("ArmChair_01", (0, 5.0, 0.6), 0, height=1.15)
     T.box("seal_plaque", (0, 5.92, 2.7), (1.0, 0.04, 1.0), T.mat("seal_brass", (0.55, 0.42, 0.22), 0.35, 1.0), bevel=0.4)
     for x in (-2.0, 2.0):
         T.model("WoodenTable_03", (x, 1.6, 0), 0, height=0.78)
         for k in (-0.5, 0.5):
-            T.model("dining_chair_02", (x + k, 1.05, 0), 0, height=0.95)
+            T.model("dining_chair_02", (x + k, 1.05, 0), 180, height=0.95)
     T.box("lectern", (0, 2.6, 0.6), (0.6, 0.5, 1.2), panel, bevel=0.02)
     T.box("bar_rail", (0, 0.2, 0.5), (11, 0.08, 1.0), panel)
     for row in range(4):
         for s in (-1, 1):
-            T.model("painted_wooden_bench", (s * 3.0, -1.0 - row * 1.1, 0), 0, height=0.9)
+            T.model("painted_wooden_bench", (s * 3.0, -1.0 - row * 1.1, 0), 180, height=0.9)
     for x in (-5.6, 5.6):
         T.cyl("flag_pole", (x, 5.6, 1.2), 0.018, 2.4, T.mat("brass", (0.6, 0.45, 0.25), 0.3, 1.0), verts=8)
         fl = T.box("flag", (x + 0.05, 5.55, 1.7), (0.12, 0.08, 1.3), T.mat("flag_cloth", (0.06, 0.08, 0.2), 0.8), bevel=0.04)

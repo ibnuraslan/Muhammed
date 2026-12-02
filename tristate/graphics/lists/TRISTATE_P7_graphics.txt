@@ -1,0 +1,11 @@
+TRI-STATE PART 7 - graphics list (post overlays; estimated timecodes, retime to VO)
+
+00:03.32-00:05.03  P7-02   tag        GEORGIA LAW
+00:09.57-00:12.49  P7-05   phrase     affidavit
+00:18.29-00:20.43  P7-07   date       2012
+00:20.43-00:23.00  P7-08   number     $750,000  |  EMOTIONAL DISTRESS AWARD
+00:36.75-00:38.46  P7-12   date       29 JUN 2016
+00:46.82-00:48.96  P7-15   tag        GEORGIA BUREAU OF INVESTIGATION
+00:53.07-00:55.21  P7-17   label      NO USABLE DNA RESULT
+00:57.36-01:00.74  P7-18   label      PROFILE, NO MATCH
+01:47.79-01:53.79  P7-28   outro      

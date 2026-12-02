@@ -100,7 +100,7 @@ def P5_10():
 
 def P5_11():
     off(); container((0.6, 0.75, 0.77))
-    T.person("detective", None, -90, name="inv", seated=dict(seat=(0.4, 1.65, 0.47)))
+    T.person("detective", None, -90, name="inv", seated=dict(seat=T.seat_at(0.4, 1.65)))
     stander("civil", (0.9, -0.05), 90, name="mother", act=lambda st: st.hand("R", (0.62, 0.62, 0.86), elbow=(0.7, 0.2, -0.8)))
     T.look((0.6, 0.7, 0.9), 4, fill=0.3, moon=0.3)
     return dict(cams=[((2.4, 0.4, 1.15), (0.6, 0.75, 0.9), 40, 2.8)])
@@ -135,7 +135,7 @@ def P5_15():
     lab(); sieve((-0.3, 1.0, 1.05))
     for i, (x, hd) in enumerate(((-1.2, 90), (0.6, 90))):
         stander("tech", (x, 0.55), hd, name=f"ex{i}", look=(x + 0.4, 1.2, 0.95),
-                act=lambda st, x=x: (st.hand("L", (x + 0.15, 1.0, 1.05), elbow=(0.7, 0.2, -0.8)), st.hand("R", (x - 0.15, 1.0, 1.05), elbow=(0.7, 0.2, -0.8))))
+                act=lambda st, x=x: (st.hand("R", (x + 0.15, 1.0, 1.05), elbow=(0.7, 0.2, -0.8)), st.hand("L", (x - 0.15, 1.0, 1.05), elbow=(0.7, 0.2, -0.8))))
     T.look((-0.3, 1, 1), 5, fill=0.35, moon=0.3)
     return dict(cams=[((-2.8, -1.2, 1.7), (-0.3, 1.1, 1.0), 30)])
 
@@ -164,7 +164,7 @@ def P5_19():
     lab()
     T.model("magnifying_glass_01", (0.4, 1.2, 1.05), 40, height=0.03)
     stander("tech", (0.3, 0.6), 90, name="ex", look=(0.4, 1.3, 0.93),
-            act=lambda st: (st.hand("R", (0.32, 1.12, 1.0), elbow=(0.7, 0.2, -0.8)), st.hand("L", (0.6, 1.05, 0.98), elbow=(0.7, 0.2, -0.8))))
+            act=lambda st: (st.hand("L", (0.32, 1.12, 1.0), elbow=(0.7, 0.2, -0.8)), st.hand("R", (0.6, 1.05, 0.98), elbow=(0.7, 0.2, -0.8))))
     T.look((0.4, 1.1, 1), 4, fill=0.3, moon=0.3)
     return dict(cams=[((1.9, 0.2, 1.4), (0.4, 1.1, 1.0), 40, 2.8)])
 

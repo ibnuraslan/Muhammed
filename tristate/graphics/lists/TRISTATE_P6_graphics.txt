@@ -1,0 +1,13 @@
+TRI-STATE PART 6 - graphics list (post overlays; estimated timecodes, retime to VO)
+
+00:04.29-00:06.00  P6-02   person     DR HUGH BERRYMAN  |  FORENSIC ANTHROPOLOGIST  [PHOTO NEEDED (real photo only)]
+00:08.46-00:10.85  P6-04   phrase     badly deteriorated
+00:15.82-00:17.78  P6-06   label      BONE / TEETH / METAL
+00:53.18-00:54.47  P6-16   date       NOV 2004
+00:54.46-00:55.75  P6-17   phrase     GUILTY
+00:55.75-00:58.75  P6-18   number     787  |  COUNTS
+00:58.75-01:01.70  P6-19   list       THEFT / ABUSE OF A CORPSE / BURIAL SERVICE FRAUD / FALSE STATEMENTS
+01:13.29-01:16.11  P6-22   number     12  |  YEARS
+01:16.11-01:17.82  P6-23   number     75  |  YEARS PROBATION
+01:31.57-01:34.14  P6-28   phrase     mercury exposure
+01:39.11-01:41.49  P6-30   phrase     a defense explanation

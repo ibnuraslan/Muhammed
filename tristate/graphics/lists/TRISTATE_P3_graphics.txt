@@ -1,0 +1,11 @@
+TRI-STATE PART 3 - graphics list (post overlays; estimated timecodes, retime to VO)
+
+00:00.00-00:01.29  P3-01   date       NOV 2001
+00:01.29-00:03.99  P3-02   person     RONDAL DOUGLAS AKERS III  |  DIED NOV 2001, AGE 34  [PHOTO NEEDED (real photo only)]
+00:08.82-00:12.07  P3-04   place      CLEVELAND  |  TENNESSEE
+00:22.39-00:24.96  P3-09   person     RONDAL & LUCINDA AKERS  |  PARENTS  [PHOTO NEEDED (real photo only)]
+00:29.07-00:30.36  P3-11   date       FEB 2002
+00:43.79-00:45.62  P3-14   person     RAY BRENT MARSH  |  OPERATOR, AGE 28  [PHOTO NEEDED (real photo only)]
+00:47.89-00:50.16  P3-15   tag        FAMILY BUSINESS
+01:13.46-01:16.71  P3-20   phrase     not working
+01:22.61-01:25.07  P3-23   phrase     it works

@@ -21,8 +21,8 @@ def desk_papers(n=8, seed=1, area=((-0.3, 0.3), (0.5, 1.1)), z=0.772):
 
 def P4_01():
     off(); desk_papers()
-    T.model("decorative_book_set_01", (-0.2, 1.15, 0.77), 0, height=0.2)
-    T.person("detective", None, -90, name="inv", seated=dict(seat=(0.4, 1.65, 0.47)),
+    T.model("book_encyclopedia_set_01", (-0.2, 1.15, 0.77), 0, height=0.2)
+    T.person("detective", None, -90, name="inv", seated=dict(seat=T.seat_at(0.4, 1.65)),
              act=lambda st: (st.hand("L", (0.7, 0.8, 0.8), elbow=(0.8, 0.2, -0.6)), st.hand("R", (0.1, 0.8, 0.8), elbow=(0.8, 0.2, -0.6))))
     T.look((0.4, 1, 0.9), 4, **NIGHT)
     return dict(cams=[((2.4, -0.4, 1.4), (0.4, 1.0, 0.85), 32)])
@@ -86,7 +86,7 @@ def P4_08():
 
 def P4_09():
     off()
-    T.person("civil", None, -90, name="secretary", seated=dict(seat=(0.4, 1.65, 0.47)),
+    T.person("civil", None, -90, name="secretary", seated=dict(seat=T.seat_at(0.4, 1.65)),
              act=lambda st: (st.hand("R", (0.1, 0.9, 0.8), elbow=(0.8, 0.2, -0.6)), st.hand("L", (0.75, 0.7, 0.8), elbow=(0.8, 0.2, -0.6))))
     T.look((0.4, 1.2, 0.9), 4, fill=0.3, moon=0.3)
     return dict(cams=[((2.6, 0.2, 1.3), (0.4, 1.2, 0.9), 32)])
@@ -219,7 +219,7 @@ def P4_22():
 
 def P4_23():
     mrg()
-    stander("tech", (-2.2, -3.2), 90, name="w", act=lambda st: (st.hand("L", (-2.0, -2.55, 0.95), elbow=(0.7, 0.2, -0.8)), st.hand("R", (-2.4, -2.55, 0.95), elbow=(0.7, 0.2, -0.8))))
+    stander("tech", (-2.2, -3.2), 90, name="w", act=lambda st: (st.hand("R", (-2.0, -2.55, 0.95), elbow=(0.7, 0.2, -0.8)), st.hand("L", (-2.4, -2.55, 0.95), elbow=(0.7, 0.2, -0.8))))
     T.look((-2.2, -2, 1), 4, fill=0.4, moon=0.3)
     return dict(cams=[((-0.2, -5.0, 1.5), (-2.2, -2.0, 0.9), 34)])
 
@@ -270,7 +270,7 @@ def P4_27():
 
 def P4_28():
     off()
-    T.person("civil", None, -90, name="relA", seated=dict(seat=(0.4, 1.65, 0.47)),
+    T.person("civil", None, -90, name="relA", seated=dict(seat=T.seat_at(0.4, 1.65)),
              act=lambda st: st.hand("R", (0.25, 0.8, 0.8), elbow=(0.8, 0.2, -0.6)))
     desk_papers(3, seed=5)
     T.look((0.4, 1.2, 0.9), 4, fill=0.3, moon=0.3)
@@ -290,7 +290,7 @@ def P4_30():
     lab()
     desk_papers(4, seed=7, area=((-0.6, 0.4), (1.1, 1.5)), z=0.922)
     stander("tech", (-0.1, 0.55), 90, name="examiner", look=(-0.1, 1.3, 0.92),
-            act=lambda st: (st.hand("L", (0.15, 1.1, 0.95), elbow=(0.7, 0.2, -0.8)), st.hand("R", (-0.35, 1.1, 0.95), elbow=(0.7, 0.2, -0.8))))
+            act=lambda st: (st.hand("R", (0.15, 1.1, 0.95), elbow=(0.7, 0.2, -0.8)), st.hand("L", (-0.35, 1.1, 0.95), elbow=(0.7, 0.2, -0.8))))
     T.look((0, 1, 1), 4, fill=0.3, moon=0.3)
     return dict(cams=[((1.8, -0.8, 1.6), (-0.1, 1.1, 1.0), 34)])
 

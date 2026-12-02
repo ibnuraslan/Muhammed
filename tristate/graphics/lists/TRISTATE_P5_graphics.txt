@@ -1,0 +1,9 @@
+TRI-STATE PART 5 - graphics list (post overlays; estimated timecodes, retime to VO)
+
+00:11.54-00:14.86  P5-05   number     6,000,000  |  GALLONS
+00:19.57-00:21.84  P5-07   phrase     a tree stump
+00:42.82-00:44.87  P5-12   phrase     potting soil and cement
+00:47.43-00:49.57  P5-13   date       2002 2008
+00:57.79-00:59.84  P5-16   phrase     cremated human remains
+01:17.11-01:18.82  P5-20   label      JEANS RIVET
+01:18.82-01:20.36  P5-21   label      SURGICAL WIRE

@@ -77,7 +77,7 @@ def P3_02():
 
 def P3_03():
     fun()
-    T.person("official", None, -90, name="director", seated=dict(seat=(11.0, 1.75, 0.45)))
+    T.person("official", None, -90, name="director", seated=dict(seat=T.seat_at(11.0, 1.75)))
     for i, x in enumerate((10.4, 11.6)):
         T.person("civil" if i else "official", None, 90, name=f"akers{i}", seated=dict(seat=(x, -0.42, 0.47)))
     T.look((11, 0.6, 0.9), 5, fill=0.3, moon=0.25)
@@ -96,8 +96,8 @@ def P3_05():
 
 def P3_06():
     fun()
-    T.person("official", None, 90, name="father", seated=dict(seat=(10.4, -0.42, 0.47)))
-    T.person("civil", None, 90, name="mother", seated=dict(seat=(11.6, -0.42, 0.47)),
+    T.person("official", None, 90, name="father", seated=dict(seat=T.seat_at(10.4, -0.42)))
+    T.person("civil", None, 90, name="mother", seated=dict(seat=T.seat_at(11.6, -0.42)),
              act=lambda st: st.hand("R", (11.3, 0.42, 0.79), elbow=(0.8, 0.2, -0.6)))
     T.look((11, 0.2, 0.9), 4, fill=0.3, moon=0.25)
     return dict(cams=[((13.3, 0.2, 1.05), (11.0, 0.0, 0.85), 38, 2.8)])
@@ -210,8 +210,8 @@ def P3_18():
 
 def P3_19():
     off()
-    T.person("detective", None, 0, name="inv", seated=dict(seat=(-0.5, 0.9, 0.47)))
-    T.person("worker", None, 180, name="marsh", seated=dict(seat=(1.3, 0.9, 0.47)))
+    T.person("detective", None, 0, name="inv", seated=dict(seat=T.seat_at(-0.5, 0.9)))
+    T.person("worker", None, 180, name="marsh", seated=dict(seat=T.seat_at(1.3, 0.9)))
     T.look((0.4, 0.9, 0.9), 5, fill=0.25, moon=0.2)
     return dict(cams=[((0.4, -2.4, 1.3), (0.4, 0.9, 0.9), 30)])
 

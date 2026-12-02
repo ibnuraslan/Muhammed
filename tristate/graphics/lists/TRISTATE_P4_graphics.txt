@@ -1,0 +1,10 @@
+TRI-STATE PART 4 - graphics list (post overlays; estimated timecodes, retime to VO)
+
+00:08.46-00:09.75  P4-03   date       APR 2001
+00:09.75-00:11.59  P4-04   phrase     decomposing bodies
+00:17.11-00:18.82  P4-06   phrase     a regulatory issue
+00:24.29-00:25.58  P4-08   date       NOV 2001
+00:25.57-00:28.26  P4-09   tag        FBI FIELD OFFICE
+01:21.93-01:24.32  P4-21   tag        DMORT
+01:41.86-01:44.68  P4-26   phrase     hospital identification tags
+01:48.00-01:50.39  P4-28   tag        FAMILY ASSISTANCE CENTRE

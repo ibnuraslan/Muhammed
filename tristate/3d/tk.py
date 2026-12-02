@@ -397,9 +397,18 @@ def person(role, feet, heading, name=None, act=None, seated=None, look=None, see
     _N = globals().get("_N", 0) + 1
     name = name or f"{role}{_N}"
     kw = dict(ROLES[role])
+    if seated:
+        kw["jacket"] = None          # shirt-sleeves when seated: no coat hem through the seat
     m = Tri(name, seated=bool(seated), **kw)
     if seated:
-        st = AC.Seated(m, seated["seat"], heading, **{k: v for k, v in seated.items() if k != "seat"})
+        f = V((math.cos(math.radians(heading)), math.sin(math.radians(heading)), 0))
+        sx, sy, sz = seated["seat"]
+        seat = (sx + f.x * seated.get("fwd", 0.06), sy + f.y * seated.get("fwd", 0.06), sz)   # hips forward of the backrest
+        extra = {k: v for k, v in seated.items() if k not in ("seat", "fwd", "feet_fwd")}
+        if "feet_fwd" in seated:
+            sd = V((-f.y, f.x, 0)); s0 = V(seat); ff = seated["feet_fwd"]; fl = extra.get("floor", 0.0)
+            extra["feet"] = {"L": s0 + f * ff + sd * 0.14 + V((0, 0, -s0.z + fl + 0.08)), "R": s0 + f * ff - sd * 0.14 + V((0, 0, -s0.z + fl + 0.08))}
+        st = AC.Seated(m, seat, heading, **extra)
     else:
         st = AC.Stand(m, feet, heading)
     if act:
@@ -480,4 +489,83 @@ def accent(at, energy=300.0, size_deg=16, offset=(-0.6, -1.2, 2.6), color=(1.0, 
 # ============================================================================ clip check
 def clipcheck(shot, limit=60):
     import clipcheck as CC
-    return CC.check(shot, limit=limit)
+    held = ("flashlight", "Chair", "chair", "Table", "table", "desk", "Desk", "gurney", "carry", "container", "qbox",
+            "urn", "brass_vase", "phone", "sieve", "magnifying", "floor", "seat", "swing", "bench", "counter")
+    return CC.check(shot, limit=limit, hand_ok=held)
+
+
+# ============================================================================ printed paper (generic, no legible text)
+def paper_mat(kind="form", seed=0):
+    """Paper with a printed layout drawn as grey bars (header, fields, lines, a signature line): reads as a real
+    form/letter at storyboard distance without any legible words. kind: form | letter | xray."""
+    key = ("paper", kind, seed)
+    if key in ST["mats"]:
+        return ST["mats"][key]
+    from PIL import Image, ImageDraw
+    import random as _r
+    rng = _r.Random(seed)
+    W_, H_ = 620, 880
+    im = Image.new("RGB", (W_, H_), (226, 222, 210)); d = ImageDraw.Draw(im)
+    ink = (70, 70, 72)
+    if kind == "form":
+        d.rectangle([40, 40, W_ - 40, 110], outline=ink, width=3)
+        d.rectangle([60, 60, 360, 90], fill=(110, 110, 112))
+        y = 140
+        while y < H_ - 170:
+            d.rectangle([50, y, 50 + rng.randint(80, 160), y + 10], fill=(120, 120, 122))
+            d.line([(230, y + 12), (W_ - 50, y + 12)], fill=ink, width=2)
+            if rng.random() < 0.3:
+                d.rectangle([W_ - 90, y - 6, W_ - 70, y + 14], outline=ink, width=2)
+            y += 42
+        d.line([(60, H_ - 110), (330, H_ - 110)], fill=ink, width=2)
+        d.line([(90, H_ - 120), (150, H_ - 140), (200, H_ - 118), (260, H_ - 136), (300, H_ - 122)], fill=(30, 40, 90), width=3)
+    else:
+        y = 120
+        while y < H_ - 120:
+            d.rectangle([60, y, W_ - 60 - rng.randint(0, 120), y + 8], fill=(125, 125, 128)); y += 24
+    p = os.path.join(os.environ.get("SCRATCH", "/tmp"), "tri_cache", f"paper_{kind}_{seed}.png"); im.save(p)
+    m = bpy.data.materials.new(f"paper_{kind}"); m.use_nodes = True
+    N = m.node_tree.nodes; L = m.node_tree.links; pb = N["Principled BSDF"]
+    t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(p); L.new(t.outputs['Color'], pb.inputs['Base Color'])
+    pb.inputs['Roughness'].default_value = 0.85
+    ST["mats"][key] = m
+    return m
+
+
+def sheet_of_paper(name, loc, rz=0.0, kind="form", seed=0, size=(0.215, 0.28)):
+    """A printed sheet lying flat (plane with the printed layout facing up)."""
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=(0, 0, math.radians(rz)))
+    o = bpy.context.active_object; o.name = name; o.scale = (size[0], size[1], 1)
+    bpy.ops.object.transform_apply(scale=True)
+    o.data.materials.append(paper_mat(kind, seed))
+    return o
+
+
+def seat_at(x, y, names=("chair", "Chair", "bench", "Bench", "swing", "sofa", "Sofa", "stool", "Stool", "seat")):
+    """The real seat surface under (x, y): ray-cast down over seating meshes only (top hit below 0.8 m above the
+    floor it stands on). Returns (x, y, z) for acts.Seated."""
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    best = None
+    for o in bpy.data.objects:
+        if o.type != 'MESH':
+            continue
+        anc = o; nm = o.name
+        while anc.parent is not None:
+            anc = anc.parent; nm += "|" + anc.name
+        if not any(k in nm for k in names):
+            continue
+        bb = [o.matrix_world @ V(c) for c in o.bound_box]
+        if not (min(b.x for b in bb) - 0.05 < x < max(b.x for b in bb) + 0.05 and min(b.y for b in bb) - 0.05 < y < max(b.y for b in bb) + 0.05):
+            continue
+        bvh = BVHTree.FromObject(o, dg)
+        z0 = min(b.z for b in bb)
+        hit = bvh.ray_cast(o.matrix_world.inverted() @ V((x, y, z0 + 0.8)), (o.matrix_world.inverted().to_3x3() @ V((0, 0, -1))).normalized())
+        if hit[0] is not None:
+            hz = (o.matrix_world @ hit[0]).z
+            if best is None or hz > best:
+                best = hz
+    if best is None:
+        print("SEAT_NOT_FOUND", x, y)
+        return (x, y, 0.47)
+    return (x, y, best)

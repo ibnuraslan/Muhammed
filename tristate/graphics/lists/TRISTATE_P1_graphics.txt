@@ -1,0 +1,14 @@
+TRI-STATE PART 1 - graphics list (post overlays; estimated timecodes, retime to VO)
+
+00:11.46-00:13.00  P1-07   place      NOBLE  |  WALKER COUNTY, GEORGIA
+00:28.14-00:30.53  P1-13   person     GERALD COOK  |  PROPANE DELIVERYMAN  [PHOTO NEEDED (real photo only)]
+00:46.36-00:54.36  P1-20   disclaimer 
+00:54.36-00:56.07  P1-21   date       15 FEB 2002
+00:56.07-00:58.21  P1-22   tag        TRI-STATE CREMATORY
+00:58.21-00:59.50  P1-23   map        NOBLE, GA
+00:59.50-01:01.33  P1-24   label      EPA
+01:24.21-01:26.30  P1-34   phrase     still wearing a suit
+01:43.25-01:45.82  P1-40   date       16 FEB 2002
+01:45.82-01:48.64  P1-41   phrase     STATE OF EMERGENCY
+01:48.64-01:51.03  P1-42   tag        TEMPORARY MORGUE
+02:02.07-02:04.53  P1-47   number     339
