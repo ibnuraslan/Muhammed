@@ -968,6 +968,14 @@ def instrument(name, loc, rz=0.0):
          plane_uv(name + "_paper", (-0.75, -0.06, 0.247), (0.32, 0.25), img_mat("notepad.png", 0.7, "chartpaper"))]
     for i in range(6):
         p.append(cyl(name + "_knob", (-0.4 + i * 0.07, -0.26, 0.15), (-0.4 + i * 0.07, -0.28, 0.15), 0.014, dark, verts=12))
+    # readout window, sample port with a funnel, side vents, nameplate strip, lamp housing
+    p.append(box(name + "_readout", (-0.25, -0.257, 0.27), (0.22, 0.006, 0.06), rk.emission("readout", (1.0, 0.45, 0.1), 2.0)))
+    p.append(box(name + "_port", (0.25, -0.2, 0.37), (0.12, 0.12, 0.02), dark))
+    p.append(lathe(name + "_funnel", [(0.0, 0.0), (0.012, 0.0), (0.035, 0.05), (0.036, 0.052)], mat("inst_steel", (0.6, 0.6, 0.6), 0.3, 0.8), (0.25, -0.2, 0.38), seg=24))
+    for i in range(7):
+        p.append(box(name + "_vent", (0.552, -0.1 + i * 0.035, 0.18), (0.004, 0.02, 0.18), dark))
+    p.append(box(name + "_strip", (0.0, -0.252, 0.33), (1.08, 0.004, 0.02), mat("inst_strip", (0.25, 0.28, 0.32), 0.4)))
+    p.append(cyl(name + "_lamp", (0.4, 0.15, 0.36), (0.4, 0.15, 0.48), 0.06, mat("inst_steel", (0.6, 0.6, 0.6), 0.3, 0.8), verts=24))
     g = empty(name, loc, math.radians(rz)); parent_all(p, g)
     return g
 
