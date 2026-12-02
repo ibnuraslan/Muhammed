@@ -136,27 +136,36 @@ def s07():   # Now he says he wants to give her a necklace.
     rk.camera(W((0.35, 2.5, 1.3)), W((-0.05, -0.1, 1.0)), lens=28)
 
 
+def lap_cord(f):
+    """The red cord in his hands: a loose coil on his lap, a strand running up into his right hand."""
+    arm = f["arm"]
+    hip = arm.matrix_world @ arm.pose.bones["hip_02"].head
+    fwd = (f["pivot"].matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+    c = hip + fwd * 0.3 + Vector((0, 0, 0.1))
+    PR.cord_coil("cord", c, 0.075, turns=4, thick=0.008)
+    h = rk.bone_world(f, "hand_r_051")
+    cord_between("cord_strand", c + Vector((0, 0, 0.05)), h + Vector((0, 0, -0.02)), sag=0.05, thick=0.008)
+    return c
+
+
 def s08():   # But the object he has brought
     in_car()
-    f = car_people(V_car(), dextra=[("neck_06", X_, 22), ("lowerarm_l_025", X_, -16), ("lowerarm_r_050", X_, -16), ("lowerarm_l_025", Z_, 34), ("lowerarm_r_050", Z_, -34)], pextra=TURN_P)
-    a, b = hands(f["romand"])
-    cord_between("cord", a + Vector((0, 0, 0.01)), b + Vector((0, 0, 0.01)), sag=0.1)
+    f = car_people(V_car(), dextra=[("neck_06", X_, 26)], pextra=TURN_P)
+    c = lap_cord(f["romand"])
     V.lights(W((0, 0.2, 1.0)), 5, fill=0.5, fig_target=W((0, 0.3, 1.0)), key=1.3, rim=1.3, key_from=(0.5, 2.4, 1.2), rim_from=(1.2, -1.6, 1.2))
     car_key(target_local=(0, 0.3, 0.9), side=1, e=1.2)
-    rk.accent(W((0.15, 0.36, 0.85)), energy=40, size_deg=14, offset=(0.3, 1.0, 0.7))
-    rk.camera(W((0.6, 2.15, 1.7)), W((0.0, 0.3, 0.85)), lens=30)
+    rk.accent(c, energy=50, size_deg=14, offset=(0.3, 1.0, 0.9))
+    rk.camera(W((0.75, 1.95, 1.85)), c + Vector((-0.1, 0, 0.15)), lens=30)
 
 
 def s09():   # is a nylon cord.
     in_car()
-    f = car_people(V_car(), dextra=[("neck_06", X_, 22), ("lowerarm_l_025", X_, -22), ("lowerarm_r_050", X_, -22), ("lowerarm_l_025", Z_, 34), ("lowerarm_r_050", Z_, -34)], pextra=TURN_P)
-    a, b = hands(f["romand"])
-    cord_between("cord", a + Vector((0, 0, 0.01)), b + Vector((0, 0, 0.01)), sag=0.12)
-    V.lights(W((0.2, 0.3, 0.9)), 4, fill=0.4, moon=0.4, fig_target=W((0.1, 0.36, 0.9)), key=1.2, rim=1.5, key_from=(0.8, 1.6, 0.6))
+    f = car_people(V_car(), dextra=[("neck_06", X_, 26)], pextra=TURN_P)
+    c = lap_cord(f["romand"])
+    V.lights(W((0.2, 0.3, 0.9)), 4, fill=0.4, moon=0.4, fig_target=c, key=1.2, rim=1.5, key_from=(0.6, 1.4, 1.0))
     car_key(target_local=(0.1, 0.3, 0.85), side=1, e=1.0)
-    rk.accent(W((0.15, 0.36, 0.85)), energy=60, size_deg=12, offset=(0.5, 0.9, 0.6))
-    m = (a + b) / 2
-    rk.camera(W((1.35, 0.45, 1.08)), m + Vector((0, 0, -0.03)), lens=40, fstop=4.0)
+    rk.accent(c, energy=70, size_deg=12, offset=(0.4, 0.8, 0.8))
+    rk.camera(c + Vector((0.45, 0.75, 0.75)), c, lens=40, fstop=4.0)
 
 
 def s10():   # The woman turns, and the encounter becomes an attack.
@@ -215,7 +224,7 @@ def s16():   # She also believes he is a doctor.
                 keep=lambda o: "spike" in o.name)
     V.lights(W((-0.3, 0, 1.0)), 5, fill=0.5, fig_target=W((0, 0, 1.15)), key=1.0, rim=1.3, key_from=(-1.2, -0.6, 0.8))
     rk.spot("bag_spot", W((-1.0, -0.25, 1.35)), W((-1.0, -0.25, 0.55)), 60, (1.0, 0.85, 0.6), size_deg=40, blend=0.7)
-    rk.camera(W((-1.55, 1.6, 1.75)), W((-0.7, -0.15, 0.7)), lens=28)
+    rk.camera(W((-1.15, 1.55, 1.95)), W((-1.0, -0.2, 0.6)), lens=28)
 
 
 def s17():   # Before this night is over

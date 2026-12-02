@@ -133,13 +133,13 @@ def s18():   # he will drive her back to her apartment
 def s19():   # and ask her to keep quiet
     c = _paris(car_kw=dict(lights=False, door_r=1.0, dome=10.0))
     lo, hi = RA.box_of(bpy.data.objects["pbuild"])
-    door = Vector((0.6, 2.05, 0.12))
+    door = Vector((0.6, 4.85, 0.384))          # on the building's own raised pavement, just in front of the facade
     ch = P("chantal", door + Vector((0.3, 0.15, 0)), door + Vector((-0.9, -0.7, 0)), pose="listen", kind="woman", seed=2)
     ro = P("romand", door + Vector((-0.95, -0.7, 0)), door + Vector((0.3, 0.15, 0)), pose="hand_up", seed=1)
     V.lamp("door_lamp", door + Vector((0.3, 0.6, 2.6)), 80, 0.06)
     V.lights(door + Vector((-0.3, -0.3, 0)), 7, fill=0.9, pool=door + Vector((-0.3, -0.3, 0)), pool_e=1.0,
              fig_target=door + Vector((-0.3, -0.3, 1.1)), key_from=(-2.0, -3.0, 2.5))
-    rk.camera(door + Vector((-4.2, -6.8, 3.4)), door + Vector((0.0, 0.6, 2.2)), lens=32)
+    rk.camera(door + Vector((-3.6, -6.2, 2.6)), door + Vector((0.0, 0.4, 1.9)), lens=32)
 
 
 def s25():   # (disclaimer plate, no VO): the empty Paris street at night
