@@ -127,12 +127,11 @@ def pose_grip(rig, s_, f, C, axis, n, pose="wrap_grip", hole=None, pole=None):
     Kw = KM(Vector(C), X, Vector(axis))
     key_prop_hand(CTRL[rig.name], s_, f, Kw, RBAR[key], pose=pose, pole=pole, search=False, tol_deg=40)
 
-# ---- bar power grip thumb (fix after round 3: the thumb stuck straight out sideways)
-THUMB_AROUND = 35         # deg past the middle phalanges round the bar (55 bends the thumb IP to its limit: hooked)
+# ---- bar power grip thumb (fix after round 3: the thumb stuck out sideways; director's option B: hidden behind the bar)
 THUMB_PHAL = (-10, 80)     # thumb MCP/IP flex range used for the bar power grip (anatomical: MCP ~60, IP ~80)
 def bar_thumb(rig, s, f, proxy, z, key=True):
-    """power grip on a bar: the thumb wraps round the bar the opposite way to the fingers and its pad rests across the
-    middle phalanges of the index and middle fingers (a real power grip), never inside the bar or the fingers"""
+    """power grip on a bar: the thumb wraps behind the bar (palm side, hidden by the bar and the
+    fingers from the knuckle side), its silhouette inside the fist outline, never inside the bar or the fingers"""
     bpy.context.scene.frame_set(int(f))
     H = _Hand(rig, s); wr, d, n, a = H.frame()
     PB = rig.pose.bones
@@ -144,15 +143,15 @@ def bar_thumb(rig, s, f, proxy, z, key=True):
     def rad(p): r = p - C; return r - ax * r.dot(ax)
     mid2 = lambda k: (F[_b(k, 2, s)][0] + F[_b(k, 2, s)][1]) / 2
     dors = -n - ax * (-n).dot(ax); dors.normalize()        # toward the back of the hand (the knuckle side)
-    out = lambda q: q + (rad(q).normalized() * 3.0 + dors).normalized() * 0.011
-    # continue round the bar past the middle phalanges (the direction the fingers wrap), so the thumb tucks in
-    k0 = rad(F[_b(3, 1, s)][0]).normalized(); m3 = mid2(3)
-    sgn = 1.0 if ax.dot(k0.cross(rad(m3).normalized())) >= 0 else -1.0
-    def around(q, deg, dr):
-        r = rad(q); base = q - r
-        return base + (Quaternion(ax, math.radians(deg) * sgn) @ r).normalized() * (r.length + dr)
-    tgt = around(m3, THUMB_AROUND, 0.004)                 # thumb pad on the middle finger, past its middle phalanx
-    tgt_ip = around(mid2(2), THUMB_AROUND * 0.5, 0.008)   # thumb IP joint over the index: the thumb crosses both
+    # director's option B: the thumb wraps BEHIND the bar (the palm side, away from the knuckles the camera sees), its
+    # tip pressing on the far face of the bar at index height, and its whole silhouette stays inside the fist outline
+    m2 = mid2(2)
+    tgt = C - dors * (R_BAR + 0.010) + ax * (m2 - C).dot(ax)
+    tgt_ip = tgt
+    lat = ax.cross(dors).normalized()
+    pts = [p for k in FING for j in (1, 2, 3) for p in F[_b(k, j, s)]]
+    Lmin = min((p - C).dot(lat) for p in pts) + 0.004; Lmax = max((p - C).dot(lat) for p in pts) - 0.004
+    Amin = min((p - C).dot(ax) for p in pts) + 0.004; Amax = max((p - C).dot(ax) for p in pts) - 0.004
     b1, b2, b3 = _b(1, 1, s), _b(1, 2, s), _b(1, 3, s)
     (xl, xh), (yl, yh), (zl, zh) = LIMITS["thumb"]
     fl, fh = THUMB_PHAL
@@ -161,7 +160,12 @@ def bar_thumb(rig, s, f, proxy, z, key=True):
     segs = [F[_b(k, j, s)] for k in FING for j in (1, 2, 3)]
     def cost(x):
         G = H.fk({**rot, **q_of(*x)}); tip = G[b3][1]
-        c = (tip - tgt).length + 0.6 * (G[b3][0] - tgt_ip).length
+        c = (tip - tgt).length
+        for bn in (b1, b2, b3):                                            # inside the fist outline seen from the front
+            h, t = G[bn]
+            for u in ((0.5, 1.0) if bn == b1 else (0.35, 0.7, 1.0)):
+                q = h.lerp(t, u) - C; l_ = q.dot(lat); a_ = q.dot(ax)
+                c += 8 * (max(0, Lmin - l_) + max(0, l_ - Lmax) + max(0, Amin - a_) + max(0, a_ - Amax))
         for bn in (b2, b3):
             h, t = G[bn]
             for u in (0.35, 0.7, 1.0):
@@ -190,9 +194,15 @@ def bar_thumb(rig, s, f, proxy, z, key=True):
                     y = list(x); y[i] = max(lo[i], min(hi[i], y[i] + sg * step[i])); c = cost(y)
                     if c < best[0] - 1e-7: best = (c, y); x = y; improved = True
         step = [v / 2 for v in step]
-    Q = q_of(*x); tip = H.fk({**rot, **Q})[b3][1]
+    Q = q_of(*x); G = H.fk({**rot, **Q})
+    out_mm = 0.0                    # audit: how far the thumb's two outer bones pass the curled-finger outline (front view)
+    for bn in (b2, b3):
+        h, t = G[bn]
+        for u in (0.5, 1.0):
+            q = h.lerp(t, u) - C; l_ = q.dot(lat); a_ = q.dot(ax)
+            out_mm = max(out_mm, Lmin - l_, l_ - Lmax, Amin - a_, a_ - Amax)
     if key: _key(rig, s, Q, f, 1.0)
-    return (tip - tgt).length, [round(v) for v in x]
+    return out_mm, [round(v) for v in x]
 def widen_thumb(rig):
     for s in "LR":
         for j in (2, 3):
@@ -209,7 +219,7 @@ def hold_bar(ctrl, s, f, proxy, z, pole):
     sh = Wh(rig, "upperarm01." + s)
     appr = (C - sh); appr.z = 0; appr.normalize()
     pose_grip(rig, s, f, C, (0, 0, 1), appr, pose="wrap_grip", pole=pole)
-    e, x = bar_thumb(rig, s, f, proxy, z)          # client fix: the thumb wraps the bar over the fingers (no 'horn')
+    e, x = bar_thumb(rig, s, f, proxy, z)          # director's fix: the thumb wraps behind the bar, inside the fist outline
     THUMB_AUDIT.append((f, s, round(e * 1000, 1), x))
 
 # ================================================================== S1-S3  CELL A (1-545): one place, no relocation.
@@ -917,5 +927,5 @@ for o_ in O:
     for m_ in getattr(o_, "modifiers", []):
         if m_.type == 'SUBSURF': m_.show_viewport = True
 open(OUT + ".log.txt", "w").write("\n".join(LOG))
-if THUMB_AUDIT: print("THUMB_AUDIT n", len(THUMB_AUDIT), "max_err_mm", max(t[2] for t in THUMB_AUDIT), "mean", round(sum(t[2] for t in THUMB_AUDIT) / len(THUMB_AUDIT), 1))
+if THUMB_AUDIT: print("THUMB_AUDIT n", len(THUMB_AUDIT), "thumb outer bones past the curled-finger outline (front view) max_mm", max(t[2] for t in THUMB_AUDIT), [t[:3] for t in THUMB_AUDIT])
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True); print("ANIM_OK", OUT)
