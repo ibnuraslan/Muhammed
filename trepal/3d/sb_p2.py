@@ -125,17 +125,20 @@ def s08(out):
 
 @shot("P2-09")
 def s09(out):
+    """Afternoon, front yard: Duane sits heavily on the front step, Travis beside him doubled over, hands on knees."""
     carr, trep = alt_world(grove=False)
-    T.sun_key(elev=30, azim=-60, energy=2.2)
-    W = carr["world"]; cx, cy, _ = carr["carport"]
+    T.sun_key(elev=30, azim=-60, energy=3.0)
+    W = carr["world"]; dx, dy, _ = carr["door"]
+    step = W((dx, dy + 0.15, 0))
     a = tk.Fig("duane", "teen", "teen")
-    T.box("step", tuple(W((cx - 1.6, -3.0, 0.1))), (0.8, 0.4, 0.2), T.tex("concrete_floor_02", 1.0))
-    tk.seat(a, tuple(W((cx - 1.6, -3.0, 0.2))), -90 + math.degrees(carr["group"].rotation_euler.z), feet_fwd=0.45, lean=28)
-    b = tk.Fig("travis", "teen", "polo").place(tuple(W((cx + 0.4, -2.6, 0))), 170).stand(lean=8, weight="L", look=(25, -20))
-    b.reach("R", tuple(W((cx + 1.0, -2.6, 1.3))))
-    T.box("carport_post_lean", tuple(W((cx + 1.05, -2.6, 1.3))), (0.01, 0.01, 0.01), None) if False else None
-    rk.camera(tuple(W((cx - 5.5, -10, 2.0))), tuple(W((cx - 0.5, -2.8, 0.8))), lens=38)
-    return finish(out, center=tuple(W((cx, -2, 0))), extent=9, fig_target=tuple(W((cx - 0.6, -2.8, 0.9))), luma=17)
+    tk.seat(a, (step.x, step.y, 0.2), -90, feet_fwd=0.5, lean=30, hands=("thigh", "thigh"), look=(step.x, step.y - 2.0, 0.0))
+    b = tk.Fig("travis", "teen", "polo_green").place(tuple(W((dx + 1.1, dy - 0.7, 0))), 200).stand(lean=38, weight="L", look=(5, 0))
+    bpy.context.view_layer.update()
+    for sd in ("L", "R"):
+        knee = b.h.bone_tail(f"upperleg02.{sd}")
+        b.reach(sd, knee + Vector((0, 0, 0.06)), elbow=(0.6, 0.2, -0.6))
+    rk.camera(tuple(W((dx - 2.4, dy - 5.2, 1.4))), tuple(W((dx + 0.5, dy - 0.3, 0.75))), lens=36)
+    return finish(out, center=tuple(W((dx, dy, 0))), extent=7, fig_target=tuple(W((dx + 0.5, dy - 0.4, 0.8))), luma=20)
 
 
 @shot("P2-10")
