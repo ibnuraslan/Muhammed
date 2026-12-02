@@ -60,7 +60,7 @@ def clear_near(xy, r):
                 o.hide_render = True
     for o in bpy.data.objects:      # macro: let the key spot shape the props, not the room fill
         if o.type == 'LIGHT' and o.name.startswith("bq_fill"):
-            o.data.energy = 40
+            o.data.energy = 8
 
 
 # ================================================================================================ the hook
@@ -152,9 +152,9 @@ def s05(out):
     env = T.box("envelope", (0.0, -0.42, 0.772), (0.2, 0.11, 0.004), rk.mat("env_paper", (0.75, 0.72, 0.64), 0.8), rot=(0, 0, math.radians(-12)))
     T.box("env_flap", (0.0, -0.39, 0.775), (0.19, 0.05, 0.002), rk.mat("env_paper2", (0.7, 0.67, 0.6), 0.8), rot=(0, 0, math.radians(-12)))
     clear_near((0.12, -0.36), 0.35)
-    rk.spot("macro_key", (0.5, -0.8, 1.4), (0.12, -0.36, 0.77), 60, (1.0, 0.82, 0.55), 30, 0.6, 0.15)
+    rk.spot("macro_key", (0.5, -0.8, 1.4), (0.12, -0.36, 0.77), 90, (1.0, 0.82, 0.55), 16, 0.5, 0.1)
     rk.camera((0.36, -0.72, 1.12), (0.13, -0.33, 0.77), lens=50, fstop=6.3)
-    return finish(out, center=(0, 0, 0.8), extent=3, luma=22)
+    return finish(out, center=(0, 0, 0.8), extent=3, luma=26)
 
 
 @shot("P1-06")
@@ -189,9 +189,9 @@ def s07(out):
     bpy.ops.mesh.primitive_torus_add(major_radius=0.05, minor_radius=0.003, location=(-0.3, -0.52, 0.769))
     bpy.context.active_object.data.materials.append(rk.mat("string", (0.7, 0.66, 0.58), 0.9))
     clear_near((-0.05, -0.42), 0.4)
-    rk.spot("macro_key", (-0.4, -0.9, 1.5), (-0.05, -0.42, 0.77), 60, (1.0, 0.82, 0.55), 30, 0.6, 0.15)
+    rk.spot("macro_key", (-0.4, -0.9, 1.5), (-0.05, -0.42, 0.77), 90, (1.0, 0.82, 0.55), 18, 0.5, 0.1)
     rk.camera((-0.5, -0.88, 1.15), (-0.05, -0.4, 0.775), lens=45, fstop=6.3)
-    return finish(out, center=(0, 0, 0.8), extent=3, luma=22)
+    return finish(out, center=(0, 0, 0.8), extent=3, luma=26)
 
 
 @shot("P1-08")
