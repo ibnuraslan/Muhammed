@@ -111,7 +111,7 @@ class Fig:
     # ---- poses (all natural: weight on one leg, arms at the sides or doing something; never behind the body)
     def stand(self, lean=0.0, weight="L", twist=0.0, look=(0, 0)):
         H.reset_pose(self.h); PO.stand(self.h, lean=lean, weight=weight, twist=twist)
-        PO.arm_down(self.h, "L", out=0.07, fwd=0.07, bend=20); PO.arm_down(self.h, "R", out=0.07, fwd=0.05, bend=16); PO.rest_hand(self.h, "L"); PO.rest_hand(self.h, "R")
+        PO.arm_down(self.h, "L", out=0.08, fwd=0.16, bend=22); PO.arm_down(self.h, "R", out=0.08, fwd=0.14, bend=20); PO.rest_hand(self.h, "L"); PO.rest_hand(self.h, "R")
         PO.head(self.h, pitch=max(-20, min(18, look[0])), yaw=look[1])
         return self
 
