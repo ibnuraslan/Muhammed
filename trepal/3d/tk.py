@@ -180,7 +180,8 @@ def seat(fig, seat_world, facing_deg, feet_fwd=0.48, hands=("thigh", "thigh"), l
     s = SP.Seat(p, seat_world, facing_deg)
     a = math.radians(facing_deg); fw = Vector((math.cos(a), math.sin(a), 0)); sd = Vector((-fw.y, fw.x, 0))
     base = Vector((seat_world[0], seat_world[1], 0.09))
-    s.legs({"L": base + fw * feet_fwd - sd * 0.13, "R": base + fw * (feet_fwd - 0.04) + sd * 0.13}, knees_out=knees_out)
+    # character's left is +sd (sd = fw rotated +90 deg): left foot on the left, no crossed legs
+    s.legs({"L": base + fw * feet_fwd + sd * 0.13, "R": base + fw * (feet_fwd - 0.04) - sd * 0.13}, knees_out=knees_out)
     s.lean(lean)
     for side, hnd in zip(("L", "R"), hands):
         if hnd == "thigh":
