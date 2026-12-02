@@ -269,16 +269,22 @@ def beaker(loc, h=0.14, r=0.045, water=0.6):
 
 @shot("P2-19")
 def s19(out):
+    """Side-on: white crystals drop into a beaker of clear water and vanish; dark backdrop, rim-lit glass."""
     bench_scene()
     beaker((0, -0.1, 0.94))
-    crys = rk.mat("crystal", (0.95, 0.95, 0.92), 0.2)
+    crys = rk.mat("crystal", (0.95, 0.95, 0.92), 0.25, emit=(0.9, 0.9, 0.85), estr=0.4)
     rng = random.Random(3)
-    for i in range(14):
-        T.box("crystal", (rng.uniform(-0.012, 0.012), -0.1 + rng.uniform(-0.01, 0.01), 0.94 + 0.09 + i * 0.012), (0.004, 0.004, 0.004), crys, rot=(rng.random(), rng.random(), 0))
-    rk.area("back", (0, 0.7, 1.2), (0, -0.1, 1.0), 0.6, 60, (1.0, 0.85, 0.6))
-    rk.area("key", (-0.6, -0.8, 1.4), (0, -0.1, 1.0), 0.5, 25, (1.0, 0.95, 0.9))
-    rk.camera((0.0, -0.62, 1.03), (0, -0.1, 1.02), lens=70, fstop=4.0)
-    return finish(out, center=(0, 0, 1), extent=2, luma=22)
+    for i in range(10):
+        T.box("crystal", (rng.uniform(-0.01, 0.01), -0.1 + rng.uniform(-0.008, 0.008), 0.94 + 0.16 + i * 0.018), (0.005, 0.005, 0.005), crys, rot=(rng.random(), rng.random(), 0))
+    for i in range(5):   # dissolving: faint just under the surface
+        T.box("cryst_d", (rng.uniform(-0.015, 0.015), -0.1, 0.94 + 0.075 - i * 0.008), (0.003, 0.003, 0.003), rk.mat("cryst_fade", (0.9, 0.9, 0.88), 0.3, alpha=0.35), rot=(rng.random(), 0, 0))
+    for nm, loc, tgt, e in (("rim_l", (-0.35, 0.35, 1.2), (0, -0.1, 1.0), 40), ("rim_r", (0.35, 0.35, 1.2), (0, -0.1, 1.0), 40), ("key", (-0.5, -0.7, 1.3), (0, -0.1, 1.02), 12)):
+        l = rk.area(nm, loc, tgt, 0.25, e, (1.0, 0.9, 0.75)); l.visible_camera = False
+    for o in bpy.data.objects:
+        if o.name == "bg_wall":
+            o.data.materials.clear(); o.data.materials.append(rk.mat("bg_dark", (0.02, 0.02, 0.02), 0.8))
+    rk.camera((0.0, -0.95, 1.06), (0, -0.1, 1.04), lens=65, fstop=5.6)
+    return finish(out, center=(0, 0, 1), extent=2, luma=18)
 
 
 @shot("P2-20")
