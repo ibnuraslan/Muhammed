@@ -95,13 +95,13 @@ Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (62 MB), opened
   - 1080 × 1920 at 100 %, 60 fps (fps_base 1.0), frames 1–2815;
   - PNG to `//render/EscapeArtist_v011_####.png`.
 - **Look**: AgX Punchy. Cycles 14 adaptive samples (threshold 0.08), OIDN, short light paths, persistent data on.
-- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 3 (the crank handle, the sign poles and the hand grips). All are within the 120 s budget; none is black, empty or pink:
+- **Test frames**, rendered at full resolution with the file's own settings on a 4-core CPU with no GPU, after fix round 3 and the bar-grip thumb fix (the crank handle, the sign poles, the hand grips and the thumbs). All are within the 120 s budget; none is black, empty or pink:
 
 | Frame | Render time | Content |
 |---|---|---|
-| 300 | 80 s | filing the key in the vise (the first frame of the job, including scene sync) |
+| 300 | 79 s | filing the key in the vise (the first frame of the job, including scene sync) |
 | 1420 | 53 s | running outside the fence at night |
-| 2670 | 55 s | the street protest, four people with signs |
-| 2780 | 79 s | the ending: the aged man at the barred window, both hands on the bars |
+| 2670 | 54 s | the street protest, four people with signs |
+| 2780 | 78 s | the ending: the aged man at the barred window, both hands on the bars |
 
-- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, with the VO), rendered in full from this build after fix round 3 and watched start to finish.
+- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, with the VO), rendered in full from this build after the bar-grip thumb fix and watched start to finish.
