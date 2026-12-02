@@ -30,7 +30,7 @@ def paper(name, w, h, blur=1.6, red_margin=False, seed=0, n=18, base=(236, 230, 
 
 def calendar(name="calendar_1988.png", w=1024, h=1400):
     im = Image.new("RGB", (w, h), (232, 226, 210)); d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, w, int(h * 0.42)], fill=(120, 116, 104))   # picture area (neutral)
+    d.rectangle([0, 0, w, int(h * 0.42)], fill=(178, 170, 150)); d.polygon([(0, int(h * 0.42)), (w * 0.35, int(h * 0.22)), (w * 0.6, int(h * 0.3)), (w, int(h * 0.18)), (w, int(h * 0.42))], fill=(130, 124, 108))   # picture area (neutral)
     gx0, gy0, cw, ch = 40, int(h * 0.48), (w - 80) // 7, int(h * 0.48) // 6
     for r in range(6):
         for c in range(7):
