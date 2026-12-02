@@ -1,0 +1,228 @@
+holes_count|Nadezhda Popova returned from a mission and counted forty-two bullet holes in her aircraft.
+helmet_map|Her helmet and navigation map had also been struck.
+alive_pair|She and her navigator were alive.
+bomber_home|Their bomber had brought them home.
+
+danger_life|For most people, that would have been enough danger for a lifetime.
+again_night|For the women of her regiment, returning from a mission could mean preparing for another one that same night.
+
+slow_biplanes|Their aircraft were slow, lightly built biplanes.
+open_cockpit|Their cockpits were open.
+searchlights_wait|German searchlights and anti-aircraft guns waited around their targets.
+
+keep_taking|Yet these women kept taking off.
+title_witches|They became known as the Night Witches.
+
+question|Their story begins with a question the Soviet military had been reluctant to answer: if a woman could already fly, why should she be kept out of the fight?
+
+aviation_craze|Before the war, aviation had captured the Soviet public imagination.
+
+flying_club|Flying clubs offered young people an opportunity to learn skills associated with modernity, adventure, and national achievement.
+women_aviators|Women participated, and celebrated female aviators demonstrated what they could accomplish.
+
+raskova_intro|Among the most famous was Marina Raskova.
+
+raskova_record|Her record-breaking aviation achievements made her a national figure.
+invasion|When Germany invaded the Soviet Union in June nineteen forty-one, women who wanted to serve as military aviators appealed to her.
+
+experience|Some already possessed flying experience.
+combat_ask|They wanted combat assignments.
+
+raskova_press|Raskova used her influence to press their case.
+
+three_regiments|In October nineteen forty-one, the Soviet government authorised three women's aviation regiments: one for fighters, one for conventional bombers, and one for night bombing.
+
+the_588|That last formation became the five eighty-eighth Night Bomber Regiment.
+
+permission|Getting permission was only the beginning.
+
+organisation|The recruits had to become a functioning military organisation while their country was fighting for survival.
+
+roles|Pilots needed navigators.
+mechanics|Aircraft needed mechanics.
+support|Missions required armourers, planners, and support personnel.
+
+roles_women|Women filled those roles too.
+
+unnamed|The regiment's effectiveness would depend on people whose names rarely appeared in accounts of the raids.
+prepared|A pilot could reach the target only if someone had prepared her aircraft properly.
+
+system|The new formations also encountered a military system poorly equipped for them.
+
+boots|Recruits received oversized men's clothing and boots.
+stuffing|Some stuffed material into their footwear to make it fit.
+
+adapting|Even before reaching the enemy, they were adapting equipment that had not been prepared with their bodies in mind.
+
+aircraft_challenge|The five eighty-eighth's aircraft presented a much greater challenge.
+
+u2_reveal|The Polikarpov U-2, later renamed the Po-2, had first flown in nineteen twenty-eight.
+
+trainer|It was designed as a trainer.
+crop|Its straightforward construction made it useful for flying schools and civilian work, including agriculture.
+
+short_field|It was easy to maintain and could operate from short landing grounds.
+
+practical|Those qualities made it available and practical.
+
+not_modern|They did not turn it into a modern combat aircraft.
+
+generation|Against the machines fighting over the Eastern Front, its appearance belonged to another generation: two wings, fixed landing gear, and exposed cockpits.
+
+into_battle|The regiment would take that aircraft into battle.
+
+strengths|Its crews had to discover how to make its strengths useful without allowing its weaknesses to kill them.
+
+darkness|Darkness offered their best protection.
+
+combat_1942|The regiment began combat operations in nineteen forty-two, attacking German positions at night.
+
+two_women|The work demanded close cooperation between two women.
+pilot_role|The pilot controlled the aircraft.
+nav_role|The navigator helped find the objective and handled the bombing.
+
+nav_tools|Finding a target meant working with maps, a compass, timing, and what could be recognised below.
+
+cloud|Cloud, poor visibility, and darkness complicated that task.
+
+weather|The women also faced the weather directly.
+cold|Open cockpits exposed them to wind, rain, and bitter cold.
+
+strain|A mission required concentration from people whose bodies were already under strain.
+
+approach|Then came the approach to the defended target.
+
+glide|The crews could reduce engine power and glide toward the release point.
+
+quiet|That made their approach quieter.
+
+judging|It also required judging the aircraft's movement carefully.
+height_speed|Height, speed, and the distance to the target still mattered, even when the engine noise faded.
+
+brooms|Accounts commonly explain the name "Night Witches" through this gliding approach: German soldiers supposedly compared the sound of air passing through the aircraft's structure to sweeping broomsticks.
+
+legend|The nickname became part of the regiment's legend.
+
+practical_purpose|But the technique itself had a practical purpose.
+less_warning|Less warning gave defenders less time to locate the incoming bomber.
+
+complete|The attack still had to be completed.
+
+escape|After releasing its bombs, the aircraft had to escape the target area and return to its landing ground.
+
+beams|Searchlights threatened to remove the protection darkness provided.
+
+caught|Once a beam found an aircraft, gunners had a clearer target.
+
+coordinated|Crews used coordinated approaches to divide the defenders' attention.
+decoy|Aircraft drawing searchlights and gunfire could create an opportunity for another bomber to attack.
+
+noticed|That required someone to accept being noticed.
+
+manoeuvre|The small aircraft's manoeuvrability helped, but its construction left little margin when fire struck.
+
+elegant|The image of a nearly silent bomber drifting through darkness can sound elegant.
+
+cockpit_truth|Inside the cockpit, it was a dangerous sequence of navigation, timing, evasion, and trust in the woman sharing the aircraft.
+
+both_ground|A successful attack ended only when both were back on the ground.
+
+not_over|Even then, their night might be far from over.
+
+bomb_load|The aircraft carried a limited bomb load.
+repeated|Keeping pressure on German positions required repeated flights.
+
+cycle|Land. Refuel. Reload. Take off again.
+
+dozen|During intense operations, crews could fly more than a dozen sorties in twenty-four hours.
+
+central|That repetition was central to their role.
+
+german_dark|The Germans needed darkness to move, recover, and rest.
+disrupt|Repeated attacks disrupted those activities and forced defenders to remain alert.
+
+cost|A small bomber did not need to destroy an entire position to impose a cost.
+
+sleep|It could interrupt sleep, delay work, and make men below wonder whether the next aircraft was already approaching.
+
+routine|The pressure depended on the regiment sustaining its own exhausting routine.
+
+airfield_wide|That routine extended across the airfield.
+
+ground_wait|While aircrews were away, ground personnel prepared for their return.
+repair|Damaged aircraft required inspection and repair.
+fuel_bombs|Fuel and bombs had to be ready.
+
+maintenance|The regiment's pace was an achievement of maintenance as much as flying.
+
+photo|A memorable photograph might capture a pilot beside her aircraft.
+not_shown|It could not show every task that allowed her to depart again.
+
+wheels_left|The women working on the ground shared responsibility for what happened once the wheels left it.
+
+multiplied|Their labour multiplied the combat value of a small collection of aircraft.
+
+network|The regiment operated as an interconnected organisation, with each flight depending on work completed before it.
+
+objectives|The raids also had tangible military objectives.
+
+targets|The women attacked supply facilities, transport connections, and troop positions.
+supply_drop|They carried supplies to Soviet forces as well.
+
+campaign|Their contribution belonged within the wider campaign on the Eastern Front.
+
+not_command|They did not command the entire night sky, and their small bombers could not replace larger aircraft.
+
+persistent|What they offered was persistent, local pressure.
+
+advance|As Soviet forces recovered ground, the regiment continued operating.
+
+guards|In nineteen forty-three, it received Guards status and became the forty-sixth Guards Night Bomber Aviation Regiment.
+
+elite|The formation created under the emergency conditions of nineteen forty-one had earned an elite designation.
+
+tested|Its crews were no longer an untested experiment.
+
+never_safe|Yet experience could never make the work safe.
+
+next_mission|An aircraft that survived one mission might not survive the next.
+absence|A crew's absence meant the loss of people who had trained, worked, and lived beside their comrades.
+
+obscure|The nickname can obscure that vulnerability.
+
+no_magic|There was no supernatural protection in the darkness.
+decisions|There were trained women making decisions under pressure, using modest equipment against an enemy capable of killing them.
+
+courage|Their courage included continuing after the danger had become familiar.
+
+popova_plane|Popova's damaged aircraft makes that reality visible.
+
+holes_evidence|Forty-two holes were evidence that German fire had reached her.
+
+close_call|Her survival demonstrated how close success could come to disaster.
+
+sorties_total|By the war's end, the regiment had flown more than twenty-three thousand combat sorties.
+
+medals|Its achievements brought decorations and public recognition.
+disband|The unit was disbanded after the fighting ended, and its members followed different paths into postwar life.
+
+popova_survived|Popova survived.
+
+kharlamov|She married fellow aviator Semyon Kharlamov and worked as a flight instructor.
+
+old_memory|Decades later, she still pictured herself as a young woman at the controls of her bomber, looking back with astonishment at what she had done.
+
+lasting|That is the lasting power of their story.
+
+ordinary|Their aircraft were ordinary machines, adapted to a dangerous job.
+effectiveness|Their effectiveness came from training, coordination, maintenance, and repeated exposure to fear.
+
+needed_argue|The women who flew them had once needed someone influential to argue that they should be allowed into combat.
+
+answered|They answered that doubt through years of operational service.
+
+returned|And when a bomber returned, the achievement was larger than the bombs it had dropped.
+
+found_way|Two women had found their way through the darkness and brought each other home.
+
+again_final|Then, while the night lasted, they prepared to do it again.
