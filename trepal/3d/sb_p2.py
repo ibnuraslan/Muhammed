@@ -470,7 +470,7 @@ def s32(out):
 def s33(out):
     """Family pawns: Peggy and the two boys in bright yellow at the front, four more relatives now lit softer behind."""
     T.exp_slab()
-    soft = rk.mat("exp_soft_yel", (0.55, 0.7, 0.05), 0.5, emit=(0.6, 0.78, 0.0), estr=0.15)
+    soft = rk.mat("exp_soft_yel2", (0.38, 0.42, 0.22), 0.6)
     for i, x in enumerate((-0.55, 0.0, 0.55)):
         T.pawn(f"front{i}", (x, -0.45, 0), hot_=True, s=2.0 if i == 1 else 1.7)
     for i, x in enumerate((-1.2, -0.4, 0.4, 1.2)):
