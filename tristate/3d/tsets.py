@@ -121,49 +121,62 @@ def ground_z(x, y):
 TREES = ("pine_tree_01", "fir_tree_01")
 
 
-def forest(center=(0, 0), r_in=14, r_out=45, n=90, seed=2, clear=(), kinds=TREES, h=(13, 19), under=0.5):
-    """Scatter real pine/fir trees (linked instances) in an annulus, avoiding clear [(x,y,r)]. Undergrowth too."""
+VEG = {}
+
+
+def veg(prefix):
+    """Source objects (decimated variants) from tri_cache/veg.blend whose names start with veg_<prefix>."""
+    if not VEG:
+        path = os.path.join(CACHE, "veg.blend")
+        with bpy.data.libraries.load(path, link=False) as (src, dst):
+            dst.objects = [n for n in src.objects if n.startswith("veg_")]
+        col = bpy.data.collections.new("veg_src")          # not linked to the scene: sources stay invisible
+        for o in dst.objects:
+            col.objects.link(o)
+            c1 = bpy.data.collections.new("vc_" + o.name); c1.objects.link(o); VEG[o.name] = c1
+    return [c for n, c in VEG.items() if n.startswith("veg_" + prefix)]
+
+
+def inst_c(col, loc, rz=0.0, scale=1.0):
+    o = bpy.data.objects.new(col.name + "_i", None); T.link(o)
+    o.instance_type = 'COLLECTION'; o.instance_collection = col
+    o.location = loc; o.rotation_euler.z = math.radians(rz); o.scale = (scale,) * 3
+    return o
+
+
+def forest(center=(0, 0), r_in=14, r_out=45, n=90, seed=2, clear=(), kinds=TREES, h=(13, 19), under=0.6):
+    """Scatter real pine/fir trees (instanced variants) in an annulus, avoiding clear [(x,y,r)], plus undergrowth."""
     rng = random.Random(seed)
-    src = {}
-    for k in kinds:
-        piv, ms = T.model(k, (0, 0, -200), 0, height=16)      # source parked out of sight
-        src[k] = piv
-    placed = []
-    tries = 0
+    src = [c for k in kinds for c in veg(k)]
+    placed = []; tries = 0
     while len(placed) < n and tries < n * 30:
         tries += 1
         a = rng.uniform(0, 2 * math.pi); r = math.sqrt(rng.uniform(r_in ** 2, r_out ** 2))
         x, y = center[0] + r * math.cos(a), center[1] + r * math.sin(a)
-        if any(math.hypot(x - cx, y - cy) < cr for (cx, cy, cr) in clear):
-            continue
-        if any(math.hypot(x - px, y - py) < 2.6 for (px, py) in placed):
+        if any(math.hypot(x - cx, y - cy) < cr for (cx, cy, cr) in clear) or any(math.hypot(x - px, y - py) < 2.6 for (px, py) in placed):
             continue
         placed.append((x, y))
-        k = rng.choice(kinds); s = rng.uniform(*h) / 16
-        inst(src[k], (x, y, ground_z(x, y) - 0.05), rng.uniform(0, 360), s)
+        c = rng.choice(src); hh = c.objects[0].get("height", 16.0)
+        inst_c(c, (x, y, ground_z(x, y) - 0.05), rng.uniform(0, 360), rng.uniform(*h) / hh)
     if under:
         shrubs(center, r_in - 2, r_out, int(n * under), seed + 1, clear)
     return placed
 
 
-def inst(src_piv, loc, rz=0.0, scale=1.0):
-    col = T._model_collection(src_piv)
-    o = bpy.data.objects.new(src_piv.name + "_i", None); T.link(o)
-    o.instance_type = 'COLLECTION'; o.instance_collection = col
-    col.instance_offset = src_piv.location.copy()
-    o.location = loc; o.rotation_euler.z = math.radians(rz); o.scale = (scale,) * 3
-    return o
+def tree(loc, height=16, rz=0.0, kind="pine_tree_01", var=0):
+    c = veg(kind)[var % len(veg(kind))]
+    return inst_c(c, (loc[0], loc[1], ground_z(loc[0], loc[1]) - 0.05), rz, height / c.objects[0].get("height", 16.0))
 
 
 def shrubs(center, r_in, r_out, n, seed, clear=()):
     rng = random.Random(seed)
-    src = [T.model(k, (0, 0, -300), 0)[0] for k in ("shrub_01", "shrub_03", "fern_02", "dry_branches_medium_01", "pine_sapling_small")]
+    src = [c for k in ("shrub_01", "shrub_03", "fern_02", "dry_branches", "pine_sapling") for c in veg(k)]
     for _ in range(n):
         a = rng.uniform(0, 2 * math.pi); r = rng.uniform(r_in, r_out)
         x, y = center[0] + r * math.cos(a), center[1] + r * math.sin(a)
         if any(math.hypot(x - cx, y - cy) < cr for (cx, cy, cr) in clear):
             continue
-        inst(rng.choice(src), (x, y, ground_z(x, y)), rng.uniform(0, 360), rng.uniform(0.7, 1.3))
+        inst_c(rng.choice(src), (x, y, ground_z(x, y)), rng.uniform(0, 360), rng.uniform(0.7, 1.3))
 
 
 # ============================================================================ buildings
@@ -633,10 +646,8 @@ def property_tsp(trees=110, covered=True, vehicles=True, police=0, morgue=False,
         A["police"].append(patrol_car((x, y, ground_z(x, y)), 75 + i * 5, name=f"patrol{i}"))
     A["trees"] = forest((0, 0), 13, 60, trees, seed, clear=[(-2, -10, 6), (-5, -30, 4.5), (-8, -50, 4.5), (-17, 5, 6), (15, 11, 4)])
     # tree line close behind the building (where the covered shapes lie)
-    src = bpy.data.objects.get("pine_tree_01_piv")
-    if src:
-        rng = random.Random(seed + 7)
-        for x in np.linspace(-12, 12, 9):
-            y = 13 + rng.uniform(0, 3)
-            inst(src, (x + rng.uniform(-1, 1), y, ground_z(x, y)), rng.uniform(0, 360), rng.uniform(0.85, 1.1))
+    rng = random.Random(seed + 7)
+    for i, x in enumerate(np.linspace(-12, 12, 9)):
+        y = 13.5 + rng.uniform(0, 3)
+        tree((x + rng.uniform(-1, 1), y), rng.uniform(14, 18), rng.uniform(0, 360), var=i)
     return A
