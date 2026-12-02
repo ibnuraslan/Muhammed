@@ -219,12 +219,18 @@ def V_car():
 
 def s16():   # She also believes he is a doctor.
     in_car(dome=40.0)
-    car_people(V_car(), pextra=[("neck_06", Z_, 10)])
-    bag = RA.sf("9cb08f68851e4edb9d0e0c5604f0eba6", W((-1.0, -0.2, 0.49)), 80, height=0.3, name="doctor_bag",
-                keep=lambda o: "spike" in o.name)
-    V.lights(W((-0.3, 0, 1.0)), 5, fill=0.5, fig_target=W((0, 0, 1.15)), key=1.0, rim=1.3, key_from=(-1.2, -0.6, 0.8))
-    rk.spot("bag_spot", W((-1.0, -0.25, 1.35)), W((-1.0, -0.25, 0.55)), 60, (1.0, 0.85, 0.6), size_deg=40, blend=0.7)
-    rk.camera(W((-1.15, 1.55, 1.95)), W((-1.0, -0.2, 0.6)), lens=28)
+    car_people(V_car(), driver=False, pextra=[("neck_06", Z_, 30)])
+    ro = P("romand", W((0.1, 2.35)), W((0.3, 4.6)), pose="stand", seed=1, extra=[("neck_06", Z_, 40)])
+    h = rk.bone_world(ro, "hand_r_051")
+    right = (ro["pivot"].matrix_world.to_3x3() @ Vector((-1, 0, 0))).normalized()
+    fwd = (ro["pivot"].matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+    at = ro["pivot"].matrix_world.translation + right * 0.62 + fwd * 0.15
+    bag = RA.sf("9cb08f68851e4edb9d0e0c5604f0eba6", (at.x, at.y, 0.0), 20, height=0.34, name="doctor_bag",
+                keep=lambda o: "spike" in o.name)      # set down on the road at his side
+    V.lights(W((0.1, 1.5, 0.9)), 6, fill=0.8, pool=W((0.1, 1.6, 0)), pool_e=0.9, fig_target=W((0.1, 1.75, 1.1)),
+             key_from=(1.5, 3.0, 2.5), rim_from=(-1.5, -1.0, 2.0))
+    rk.spot("bag_spot", h + Vector((0.6, 1.0, 1.2)), h + Vector((0, 0, -0.25)), 90, (1.0, 0.85, 0.6), size_deg=18, blend=0.6)
+    rk.camera(W((2.8, 5.6, 1.5)), W((0.0, 1.8, 0.85)), lens=35)
 
 
 def s17():   # Before this night is over
