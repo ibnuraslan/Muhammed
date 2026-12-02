@@ -224,11 +224,12 @@ def fridge_interior(full=6, extra=False):
         T.box("f_shelf", (0, 0, z), (0.7, 0.64, 0.012), rk.mat("f_glass", (0.85, 0.9, 0.9), 0.05, alpha=0.5))
     T.carrier8((0.02, 0.08, 0.0), rz=0, empties=0, full=full, broken=0)
     T.box("milk", (-0.22, -0.12, 0.13), (0.1, 0.1, 0.25), rk.mat("milk_carton", (0.85, 0.83, 0.8), 0.6))
-    T.lathe("jar", [(0, 0), (0.04, 0), (0.04, 0.12), (0, 0.12)], rk.mat("jar_glass", (0.8, 0.82, 0.8), 0.05), (0.22, -0.15, 0.43))
+    T.lathe("jar", [(0, 0), (0.04, 0), (0.04, 0.12), (0, 0.12)], rk.mat("pickle_jar", (0.3, 0.38, 0.15), 0.2), (0.22, -0.15, 0.43))
+    T.lathe("jar_lid", [(0, 0.12), (0.042, 0.12), (0.042, 0.135), (0, 0.135)], rk.mat("jar_lid", (0.55, 0.55, 0.5), 0.3, 0.8), (0.22, -0.15, 0.43))
     if extra:
         for i, x in enumerate((-0.2, 0.0, 0.2)):
             T.lathe(f"cont{i}", [(0, 0), (0.07, 0), (0.07, 0.08), (0, 0.08)], rk.mat("tupper", (0.7, 0.72, 0.68), 0.4), (x, 0.0, 0.81))
-        T.try_ph("food_apple_01", (-0.1, -0.15, 0.43), height=0.07)
+        T.try_ph("food_pears_asian_01", (-0.1, -0.15, 0.43), height=0.08)
     door = rk.mat("fridge_door_in", (0.78, 0.74, 0.62), 0.4)
     T.box("door_edge", (0.55, -0.45, 0.6), (0.05, 0.7, 1.2), door, rot=(0, 0, math.radians(-70)))
     rk.area("fridge_lamp", (0, 0.0, 1.15), (0, 0, 0), 0.25, 40, (0.85, 0.93, 1.0))
