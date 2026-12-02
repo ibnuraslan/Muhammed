@@ -102,6 +102,9 @@ def clear_near(xy, r):
         if o.type == 'MESH' and (o.name.startswith("bq_plate") or o.name.startswith("bq_glass")):
             if (Vector((o.location.x, o.location.y)) - Vector(xy)).length < r:
                 o.hide_render = True
+    m = bpy.data.materials.get("tablecloth")    # the game table under the cards: dark charcoal cloth so cream cards read
+    if m:
+        m.node_tree.nodes["Principled BSDF"].inputs['Base Color'].default_value = (0.05, 0.05, 0.055, 1)
     for o in bpy.data.objects:      # macro: let the key spot shape the props, not the room fill
         if o.type == 'LIGHT' and o.name.startswith("bq_fill"):
             o.data.energy = 8
