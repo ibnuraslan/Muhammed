@@ -36,10 +36,11 @@ PLAIN = {"w_blouse_navy": (0.08, 0.1, 0.16), "w_blouse_cream": (0.7, 0.65, 0.55)
          "suit_grey": (0.25, 0.25, 0.25), "shirt_blue": (0.25, 0.32, 0.45), "polo_green": (0.2, 0.3, 0.22)}
 WARDROBE["work"] = WARDROBE["shirt"]          # Pye: plain khaki work shirt + jeans (overalls read as bare clay)
 PLAIN["work"] = (0.42, 0.36, 0.26)
-PLAIN["w_casual"] = (0.3, 0.36, 0.42)          # no printed logo on the tee
-PLAIN["teen"] = (0.32, 0.34, 0.3)              # male_casualsuit04 tee carries the same print
-PLAIN["polo"] = (0.55, 0.52, 0.46)             # small chest print on the polo
-for _k in [k for k in PLAIN if k not in ("work", "w_casual", "teen", "polo")]:
+# printed tees (female_casualsuit01/02, male_casualsuit02/04) are never used: their print reads as a logo
+WARDROBE["teen"] = [("male_casualsuit01", 0.5, 0.1, 0.85), ("shoes06", 0.5, 0.4, 0.9)]
+WARDROBE["w_casual"] = WARDROBE["w_blouse"]
+PLAIN["w_casual"] = (0.3, 0.36, 0.42)          # Peggy at home: a plain cotton dress
+for _k in [k for k in PLAIN if k not in ("work", "w_casual")]:
     WARDROBE[_k] = WARDROBE[_k.rsplit("_", 1)[0]]
 HAIR = {"man": "short02", "beard": "short04", "woman": "bob02", "teen": "short01", "long": "long01", "pony": "ponytail01"}
 KIND = {   # MakeHuman body
