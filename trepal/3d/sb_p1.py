@@ -345,7 +345,9 @@ def s20(out):
     for g in (g1, g2, g3):
         g.parent = root
     root.scale = (0.12, 0.12, 0.12); root.location = (-1.0, -0.5, 0)
-    rk.camera((0.6, -4.6, 4.7), (0.6, 0.4, 0), lens=36)
+    T.box("exp_road", (0, -1.75, 0.005), (8, 0.45, 0.01), rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7))
+    T.box("exp_drive", (-0.2, -1.2, 0.006), (0.35, 0.7, 0.01), rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7))
+    rk.camera((0.0, -5.9, 5.4), (-0.1, 0.1, 0), lens=32)
     rk.grade()
     return rk.render_to_luma(out, target=26, lo=22, hi=32)
 
