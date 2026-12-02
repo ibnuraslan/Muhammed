@@ -215,24 +215,53 @@ def s13(out):
 
 
 def fridge_interior(full=6, extra=False):
-    """Inside a 1980s fridge: liner walls, glass shelves, the cardboard carrier of cola bottles, milk, jars, the
-    open door edge with its shelves at frame right, cold interior light."""
-    w = rk.mat("fridge_in", (0.82, 0.82, 0.8), 0.4)
-    T.box("f_back", (0, 0.32, 0.6), (0.7, 0.02, 1.2), w); T.box("f_l", (-0.35, 0, 0.6), (0.02, 0.66, 1.2), w); T.box("f_r", (0.35, 0, 0.6), (0.02, 0.66, 1.2), w)
-    T.box("f_floor", (0, 0, -0.01), (0.7, 0.66, 0.02), w)
+    """Inside a 1980s fridge, interior light on: almond liner, wire shelves, a plastic gallon milk jug, an egg carton,
+    a butter dish, condiment jars, leftovers, a lettuce in the crisper, the cardboard carrier of glass cola bottles
+    at the back of the bottom shelf, the open door with its own shelves at frame right."""
+    liner = rk.mat("fridge_in", (0.86, 0.84, 0.78), 0.4)
+    T.box("f_back", (0, 0.32, 0.6), (0.7, 0.02, 1.2), liner); T.box("f_l", (-0.35, 0, 0.6), (0.02, 0.66, 1.2), liner)
+    T.box("f_r", (0.35, 0, 0.6), (0.02, 0.66, 1.2), liner); T.box("f_floor", (0, 0, -0.01), (0.7, 0.66, 0.02), liner)
+    T.box("f_top", (0, 0, 1.2), (0.7, 0.66, 0.02), liner)
+    wire = rk.mat("f_wire", (0.75, 0.75, 0.72), 0.3, 0.7)
     for z in (0.42, 0.8):
-        T.box("f_shelf", (0, 0, z), (0.7, 0.64, 0.012), rk.mat("f_glass", (0.85, 0.9, 0.9), 0.05, alpha=0.5))
-    T.carrier8((0.02, 0.08, 0.0), rz=0, empties=0, full=full, broken=0)
-    T.box("milk", (-0.22, -0.12, 0.13), (0.1, 0.1, 0.25), rk.mat("milk_carton", (0.85, 0.83, 0.8), 0.6))
-    T.lathe("jar", [(0, 0), (0.04, 0), (0.04, 0.12), (0, 0.12)], rk.mat("pickle_jar", (0.3, 0.38, 0.15), 0.2), (0.22, -0.15, 0.43))
-    T.lathe("jar_lid", [(0, 0.12), (0.042, 0.12), (0.042, 0.135), (0, 0.135)], rk.mat("jar_lid", (0.55, 0.55, 0.5), 0.3, 0.8), (0.22, -0.15, 0.43))
-    if extra:
-        for i, x in enumerate((-0.2, 0.0, 0.2)):
-            T.lathe(f"cont{i}", [(0, 0), (0.07, 0), (0.07, 0.08), (0, 0.08)], rk.mat("tupper", (0.7, 0.72, 0.68), 0.4), (x, 0.0, 0.81))
-        T.try_ph("food_pears_asian_01", (-0.1, -0.15, 0.43), height=0.08)
-    door = rk.mat("fridge_door_in", (0.78, 0.74, 0.62), 0.4)
-    T.box("door_edge", (0.55, -0.45, 0.6), (0.05, 0.7, 1.2), door, rot=(0, 0, math.radians(-70)))
-    rk.area("fridge_lamp", (0, 0.0, 1.15), (0, 0, 0), 0.25, 40, (0.85, 0.93, 1.0))
+        T.box("f_shelf_frame", (0, -0.31, z), (0.68, 0.015, 0.015), wire)
+        for k in range(14):
+            T.box("f_wire", (-0.32 + k * 0.05, 0, z), (0.006, 0.62, 0.006), wire)
+    # bottom shelf: the carrier at the back, crisper drawer front-left
+    T.carrier8((0.08, 0.12, 0.0), rz=0, empties=0, full=full, broken=0)
+    T.box("crisper", (-0.2, -0.12, 0.08), (0.26, 0.36, 0.16), rk.mat("crisper", (0.85, 0.88, 0.86), 0.1, alpha=0.45))
+    T.sphere("lettuce", (-0.2, -0.12, 0.09), 0.07, rk.mat("lettuce", (0.4, 0.55, 0.25), 0.6), (1.1, 1.0, 0.8), seg=20)
+    # middle shelf: milk jug, egg carton, butter dish
+    jug = rk.mat("milk_jug", (0.92, 0.92, 0.9), 0.3, alpha=0.9)
+    T.lathe("milk", [(0, 0), (0.07, 0), (0.075, 0.02), (0.075, 0.2), (0.04, 0.25), (0.022, 0.27), (0.022, 0.29), (0, 0.29)], jug, (-0.2, 0.05, 0.43), seg=4)
+    T.lathe("milk_cap", [(0, 0.29), (0.024, 0.29), (0.024, 0.31), (0, 0.31)], rk.mat("jug_cap", (0.25, 0.35, 0.55), 0.4), (-0.2, 0.05, 0.43))
+    eggm = rk.mat("egg", (0.92, 0.86, 0.72), 0.5); cart = rk.mat("egg_carton", (0.7, 0.68, 0.6), 0.9)
+    T.box("egg_carton", (0.08, -0.05, 0.455), (0.3, 0.12, 0.05), cart)
+    for i in range(6):
+        for j in range(2):
+            T.sphere("egg", (-0.045 + i * 0.05, -0.075 + j * 0.05, 0.49), 0.021, eggm, (1, 1, 1.3), seg=14)
+    T.box("butter_dish", (0.24, 0.1, 0.45), (0.17, 0.08, 0.04), rk.mat("dish_glass", (0.85, 0.88, 0.86), 0.1))
+    T.box("butter", (0.24, 0.1, 0.48), (0.12, 0.05, 0.03), rk.mat("butter", (0.92, 0.82, 0.48), 0.5))
+    # top shelf: condiment jars (mustard, pickles, mayonnaise), leftovers in a covered bowl
+    for i, (col, h_) in enumerate((((0.75, 0.58, 0.1), 0.14), ((0.3, 0.38, 0.15), 0.12), ((0.9, 0.88, 0.8), 0.11))):
+        x = -0.24 + i * 0.1
+        T.lathe(f"jar{i}", [(0, 0), (0.035, 0), (0.035, h_), (0, h_)], rk.mat(f"jar{i}", col, 0.25), (x, 0.0, 0.81))
+        T.lathe(f"jar{i}_lid", [(0, h_), (0.037, h_), (0.037, h_ + 0.015), (0, h_ + 0.015)], rk.mat("jar_lid", (0.6, 0.6, 0.55), 0.3, 0.8), (x, 0.0, 0.81))
+    T.lathe("bowl", [(0, 0), (0.05, 0), (0.09, 0.06), (0.092, 0.065)], rk.mat("bowl", (0.7, 0.75, 0.7), 0.3), (0.18, 0.08, 0.81))
+    T.box("bowl_foil", (0.18, 0.08, 0.878), (0.19, 0.19, 0.004), rk.mat("foil", (0.75, 0.75, 0.73), 0.25, 1.0))
+    # open door with door shelves
+    door = rk.mat("fridge_door_in", (0.86, 0.82, 0.72), 0.4)
+    dg = rk.empty("door_g", (0.36, -0.34, 0)); dg.rotation_euler.z = math.radians(-70)
+    parts = [T.box("door_panel", (0.35, 0, 0.6), (0.7, 0.04, 1.2), door)]
+    for z in (0.25, 0.6, 0.95):
+        parts.append(T.box("door_shelf", (0.35, -0.06, z), (0.6, 0.1, 0.012), door))
+        parts.append(T.box("door_lip", (0.35, -0.11, z + 0.04), (0.6, 0.008, 0.08), rk.mat("door_lip", (0.85, 0.88, 0.86), 0.1, alpha=0.5)))
+    for i in range(3):
+        parts.append(T.lathe(f"dbottle{i}", [(0, 0), (0.025, 0), (0.025, 0.16), (0.012, 0.2), (0, 0.2)], rk.mat("juice", (0.85, 0.6, 0.2), 0.2), (0.15 + i * 0.07, -0.06, 0.612)))
+    for o in parts:
+        o.parent = dg
+    rk.area("fridge_lamp", (0.2, 0.15, 1.12), (0, 0, 0.4), 0.15, 45, (0.92, 0.96, 1.0))
+    rk.area("fridge_fill", (0.0, -0.5, 0.7), (0, 0.1, 0.4), 0.6, 15, (0.9, 0.95, 1.0))
 
 
 @shot("P3-14")

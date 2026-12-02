@@ -477,9 +477,9 @@ def s31(out):
 def s32(out):
     """The fridge swings open on ordinary groceries; the carton of cola bottles sits at the back."""
     from sb_p3 import fridge_interior
-    fridge_interior(full=6, extra=True)
-    rk.camera((0.2, -0.95, 0.62), (0.0, 0.05, 0.28), lens=32, fstop=5.6)
-    return finish(out, center=(0, 0, 0.4), extent=2, luma=20)
+    fridge_interior(full=8, extra=True)
+    rk.camera((0.05, -1.4, 0.52), (0.0, 0.05, 0.4), lens=30, fstop=6.3)
+    return finish(out, center=(0, 0, 0.5), extent=2, luma=26)
 
 
 @shot("P2-33")
