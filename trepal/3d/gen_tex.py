@@ -100,7 +100,25 @@ def kitchen_calendar(name="calendar_1988_kitchen.png", w=1100, h=1700, struck=18
     im = im.filter(ImageFilter.GaussianBlur(0.6)); im.save(os.path.join(OUT, name))
 
 
+def xray(name="xray_chest.png", w=600, h=760, seed=2):
+    """Generic chest radiograph look (no real patient image): dark field, spine, rib arcs, lung fields."""
+    rng = random.Random(seed)
+    im = Image.new("L", (w, h), 18); d = ImageDraw.Draw(im)
+    d.ellipse([60, 80, w // 2 - 20, h - 120], fill=40); d.ellipse([w // 2 + 20, 80, w - 60, h - 120], fill=40)
+    d.rectangle([w // 2 - 22, 40, w // 2 + 22, h - 40], fill=150)
+    for i in range(10):
+        y = 120 + i * 52
+        for sg in (-1, 1):
+            x0 = w // 2 + sg * 25
+            box_ = [x0 - (220 if sg < 0 else 0), y - 30, x0 + (0 if sg < 0 else 220), y + 60]
+            d.arc(box_, 180 if sg < 0 else 270, 270 if sg < 0 else 360, fill=120, width=10)
+    d.ellipse([w // 2 - 20, h - 250, w // 2 + 150, h - 120], fill=95)   # heart shadow
+    d.line([(60, 70), (w // 2 - 30, 40)], fill=130, width=14); d.line([(w - 60, 70), (w // 2 + 30, 40)], fill=130, width=14)
+    im = im.filter(ImageFilter.GaussianBlur(6)).convert("RGB"); im.save(os.path.join(OUT, name))
+
+
 if __name__ == "__main__":
+    xray()
     kitchen_calendar()
     paper("letter.png", 1700, 2200, blur=3.4, red_margin=True, seed=3, n=10)
     paper("notepad.png", 1200, 1600, blur=3.0, seed=5, n=14, base=(238, 232, 190))
