@@ -112,7 +112,7 @@ PARTS[2] = dict(title="The illness", shots=[
       "A clipboard with a generic discharge form; the 'diagnosis' box is empty.",
       "", "pen click"),
     S("her condition worsens.", "CRH", "CIN", "SLOW-FAST PUSH on the bedroom door, night",
-      "The Carr house at night, one bedroom window lit; a figure crosses behind the curtain.",
+      "The Carr house late at night, the windows still lit behind the blinds while everything around is dark.",
       "", "low drone rises"),
     S("Duane and stepson Travis", "ALT", "CIN", "WHIP PAN across the yard",
       "The two teenage boys by the carport; one sits down heavily on the step, the other leans on the car.",
