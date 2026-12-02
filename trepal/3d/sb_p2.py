@@ -179,7 +179,15 @@ def s14(out):
         T.box(f"room{i}", (x, y, 0.045), (w - 0.06, d - 0.06, 0.01), T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if i in (0, 1, 3) else clay)
         for (cx, cy, sx, sy) in ((x, y + d / 2, w, 0.05), (x, y - d / 2, w, 0.05), (x - w / 2, y, 0.05, d), (x + w / 2, y, 0.05, d)):
             T.box(f"wall{i}", (cx, cy, 0.16), (sx, sy, 0.3), clay)
-    rk.camera((0.3, -3.6, 4.2), (0, 0, 0), lens=36)
+    furn = rk.mat("exp_furn", (0.5, 0.5, 0.48), 0.6)
+    for (x, y, sx, sy) in ((-1.55, 0.75, 0.5, 0.8), (-1.15, 0.85, 0.25, 0.25),      # bed + nightstand
+                           (0.0, 0.8, 0.45, 0.75), (1.4, 0.8, 0.45, 0.75),           # beds
+                           (-1.3, -0.75, 1.0, 0.35), (-0.8, -0.4, 0.4, 0.4),         # sofa + coffee table
+                           (1.05, -0.7, 0.7, 0.5)):                                  # kitchen table
+        T.box("furn", (x, y, 0.08), (sx, sy, 0.1), furn, bevel=0.02)
+    for (x, y) in ((-0.55, 0.0), (0.7, 0.0), (0.0, -0.7)):                           # door gaps
+        T.box("doorgap", (x, y, 0.16), (0.3, 0.07, 0.31), rk.mat("exp_slab", (0.06, 0.075, 0.095), 0.75))
+    rk.camera((0.6, -4.6, 3.6), (0, -0.1, 0), lens=34)
     return exp_finish(out)
 
 
