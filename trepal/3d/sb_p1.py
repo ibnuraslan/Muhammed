@@ -201,7 +201,7 @@ def s05(out):
     clear_near((0.12, -0.36), 0.35)
     rk.spot("macro_key", (0.5, -0.8, 1.4), (0.12, -0.36, 0.77), 90, (1.0, 0.82, 0.55), 16, 0.5, 0.1)
     rk.camera((0.36, -0.72, 1.12), (0.13, -0.33, 0.77), lens=50, fstop=6.3)
-    return finish(out, center=(0, 0, 0.8), extent=3, luma=26)
+    return finish(out, center=(0, 0, 0.8), extent=3, luma=18)
 
 
 @shot("P1-06")
@@ -238,7 +238,7 @@ def s07(out):
     clear_near((-0.05, -0.42), 0.4)
     rk.spot("macro_key", (-0.4, -0.9, 1.5), (-0.05, -0.42, 0.77), 90, (1.0, 0.82, 0.55), 18, 0.5, 0.1)
     rk.camera((-0.5, -0.88, 1.15), (-0.05, -0.4, 0.775), lens=45, fstop=6.3)
-    return finish(out, center=(0, 0, 0.8), extent=3, luma=26)
+    return finish(out, center=(0, 0, 0.8), extent=3, luma=18)
 
 
 @shot("P1-08")
