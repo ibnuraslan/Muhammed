@@ -616,7 +616,7 @@ def lobby():
 # ------------------------------------------------------------------------------------------------ MMW: banquet room
 def banquet(tables=((0, 0), (2.9, 1.5), (-2.9, 1.3), (1.5, -2.4), (-1.8, -2.6), (4.3, -1.5), (-4.4, -0.8)), seed=5):
     P = rk.M(); rng = random.Random(seed)
-    carpet = tex("quatrefoil_jacquard_fabric", 1.6, (0.25, 0.35, 0.5))
+    carpet = tex("dirty_carpet", 1.2, (0.55, 0.56, 0.58))
     wl = tex("plastered_wall_02", 0.5, (0.9, 0.85, 0.72))
     out = [ground("bq_floor", (0, 0), (22, 18), carpet), box("bq_wall_back", (0, 7.2, 2.0), (22, 0.2, 4.0), wl),
            box("bq_wall_left", (-9, 0, 2.0), (0.2, 18, 4.0), wl)]
