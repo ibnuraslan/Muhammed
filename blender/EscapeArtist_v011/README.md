@@ -100,9 +100,9 @@ Run on the exact delivered file, `EscapeArtist_v011_60fps.blend` (62 MB), opened
 
 | Frame | Render time | Content |
 |---|---|---|
-| 300 | 79 s | filing the key in the vise (the first frame of the job, including scene sync) |
-| 1420 | 53 s | running outside the fence at night |
-| 2670 | 54 s | the street protest, four people with signs |
-| 2780 | 78 s | the ending: the aged man at the barred window, both hands on the bars |
+| 300 | 74 s | filing the key in the vise (the first frame of the job, including scene sync) |
+| 1420 | 49 s | running outside the fence at night |
+| 2670 | 51 s | the street protest, four people with signs |
+| 2780 | 71 s | the ending: the aged man at the barred window, both hands on the bars |
 
 - **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, with the VO), rendered in full from this build after the bar-grip thumb fix (option B) and watched start to finish.
