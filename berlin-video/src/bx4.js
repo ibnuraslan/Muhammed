@@ -82,7 +82,7 @@ SHOTS[97] = (t, lt, d) => { Z.checkLook('winter', { snow: true }); snowOn(t); ct
 // ===== 98 visits_stat: queue at the permit office, counters =====
 SHOTS[98] = (t, lt, d) => { Z.checkLook('winter', { snow: true }); snowOn(t); const C = U.cCrowd; for (let i = 0; i < 40; i++) stand(C[i], t, 56 - i * .75, .16, -9 + (i % 2) * .5, [1, 0], { look: Math.sin(t + i) * .3 });
   ct('check', lt, d, [30, 4, -1, 48, 1.4, -10], [28, 3.6, -2, 46, 1.4, -10], [42, 42]);
-  overlay(c => { const k = ease(clamp((lt - .3) / 2)); BM.statCard(c, Math.round(700000 * k).toLocaleString('en-US') + '+', 'WEST BERLINERS', 480, 340, clamp((lt - .2) / .3), { size: 100 }); BM.statCard(c, '≈ ' + (1.2 * ease(clamp((lt - 1.6) / 2))).toFixed(1) + ' MILLION', 'VISITS', 1440, 340, clamp((lt - 1.5) / .3), { size: 90 }); }); };
+  overlay(c => { const k = ease(clamp((lt - .3) / 2)); BM.statCard(c, Math.round(700000 * k).toLocaleString('en-US') + '+', 'WEST BERLINERS', 480, 340, clamp((lt - .2) / .3), { size: 100 }); BM.statCard(c, '≈ 1.2 MILLION', 'VISITS', 1440, 340, clamp((lt - 1.5) / .3), { size: 90 }); }); };
 // ===== 99 scale: aerial over the long queue =====
 SHOTS[99] = (t, lt, d) => { Z.checkLook('winter', { snow: true }); snowOn(t); const C = U.cCrowd; for (let i = 0; i < 60; i++) stand(C[i], t, 56 - i * .72, .16, -9.6 + (i % 3) * .5, [1, 0], {});
   ct('check', lt, d, [70, 22, 6, 35, 0, -9], [60, 18, 8, 25, 0, -9], [44, 44]); };

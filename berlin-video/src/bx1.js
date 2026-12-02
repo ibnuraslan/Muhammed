@@ -23,7 +23,7 @@ SHOTS[1] = (t, lt, d) => { Z.bernLook('summer'); westWalkers(t, lt + 4, 4, { x0:
   overlay(c => { const s = sp('bern', 0, 15, 0); tag(c, 'EAST BERLIN', s[0], Math.max(120, s[1]), 54, '#f2c8b8', clamp(lt / .5)); tag(c, 'SOVIET SECTOR', s[0], Math.max(120, s[1]) + 56, 28, '#f2e8d2', clamp((lt - .4) / .5)); }); };
 // ===== 2 pavement_west: low along the pavement, border line at the facade =====
 SHOTS[2] = (t, lt, d) => { Z.bernLook('summer'); westWalkers(t, lt + 6, 6, { x0: 8, z0: 1.0, dz: .6 }); hide(U.idaP);
-  ct('bern', lt, d, [-14, .7, 4.0, 10, .8, 1.4], [-11, .75, 4.1, 12, .9, 1.4], [44, 44]);
+  ct('bern', lt, d, [-11.6, .7, 4.0, 12, .8, 1.4], [-9, .75, 4.1, 14, .9, 1.4], [44, 44]);
   overlay(c => { const a = sp('bern', -60, .16, .02), b = sp('bern', 60, .16, .02); const p = clamp((lt - .5) / 1.2); c.save(); c.strokeStyle = '#e83a2a'; c.lineWidth = 6; c.setLineDash([22, 12]); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 8; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(lerp(a[0], b[0], p), lerp(a[1], b[1], p)); c.stroke(); c.restore();
     const q = sp('bern', 6, .2, 3.2); tag(c, 'WEST BERLIN', q[0], q[1] - 150, 54, '#c8d8f2', clamp((lt - .3) / .5)); tag(c, 'THE PAVEMENT', q[0], q[1] - 96, 28, '#f2e8d2', clamp((lt - .7) / .5)); }); };
 // ===== 3 sister_visit: memory, sepia — she steps out and walks off =====
@@ -71,12 +71,12 @@ SHOTS[11] = (t, lt, d) => { Z.streetLook('night', { coils: false, wire: false })
   ct('street', lt, d, [12, 2.2, 6, -20, 1.5, 0], [10, 2.0, 5, -20, 1.6, 0], [40, 38]);
   overlay(c => { const s = ease(clamp(lt / .6)); BM.calendar(c, L.W / 2, lerp(-300, L.H / 2 - 20, s), 13, 'AUGUST', 1961, 1, { weekday: 'SUNDAY', w: 380, h: 440 }); }); };
 // ===== 12 night_closing: trucks arrive, guards deploy, floodlights =====
-SHOTS[12] = (t, lt, d) => { Z.streetLook('night', { coils: false, wire: false }); const k = ease(clamp(lt / 3));
+SHOTS[12] = (t, lt, d) => { Z.streetLook('night', { coils: false, wire: false, hemi: .95 }); const k = ease(clamp(lt / 3));
   U.sTrucks.forEach((tr, i) => { at(tr, lerp(-60 - i * 10, -14 - i * 9, k), 0, -3 + i * 6); tr.userData.hl.forEach(h => h.material.emissiveIntensity = 1.4); });
   U.sGuards.forEach((m, i) => { if (lt < 3) { m.position.y = -80; return; } walk(m, t, lt, [-16 - (i % 3), 0, -4 + i * .9], [-3.2, 0, -12 + i * 2.6], 3, 1.6, { run: true, endFace: facing([1, 0]) }); });
   U.floods.forEach((f, i) => at(f, -6, 0, -12 + i * 24, i ? -Math.PI / 4 : Math.PI / 4)); Z.light(0, 'street', -4, 3, -10, 2.5 * clamp((lt - 2) / .3), 0xfff4d8, 26); Z.light(1, 'street', -4, 3, 10, 2.5 * clamp((lt - 2.2) / .3), 0xfff4d8, 26); Z.light(2, 'street', -14, 2, 0, 1.8, 0xfff0d0, 25);
   mill(U.sCrowd.slice(0, 8), t, 6, 12, -7, 7, 0, [-1, 0], { seed: 3 });
-  ct('street', lt, d, [22, 9, 11, -10, 0, 0], [16, 7, 10, -8, 0, 0], [44, 44]); };
+  ct('street', lt, d, [20, 12, 6, -10, 0, 0], [15, 10, 5.5, -8, 0, 0], [44, 44]); };
 // ===== 13 tear_roads: drills, picks, wire unrolled =====
 SHOTS[13] = (t, lt, d) => { Z.streetLook('night', { debris: true, coils: true, wire: false }); const W = U.workers;
   [[-4.5, -3], [-4.2, 1], [-4.8, 4.5]].forEach(([x, z], i) => { stand(W[i], t, x, 0, z, [1, 0], {}); B.act(W[i], t + i, i === 1 ? 'pick' : 'drill'); if (i !== 1) { const h = U.hammers[i]; at(h, x + .55, 0, z); h.position.y = Math.abs(Math.sin(t * 40)) * .02; } });

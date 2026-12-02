@@ -115,7 +115,7 @@ SHOTS[43] = (t, lt, d) => { const late = lt > 4.2; if (!late) Z.streetLook('dusk
   ct('street', late ? lt - 4.2 : lt, late ? d - 4.2 : 4.2, late ? [9, 2, 2, -2, 1.2, 7] : [3, 2, 0, -1, 1.2, 8], late ? [8, 2, 1.5, -2, 1.2, 7.5] : [5, 2, 1, 1, 1.2, 7.5], [42, 40]);
   overlay(c => { tag(c, late ? '13 AUGUST · MORNING' : '12 AUGUST · EVENING', 90, 110, 38, '#f2e8d2', 1, 'left'); if (Math.abs(lt - 4.2) < .2) BM.darken(c, 1 - Math.abs(lt - 4.2) / .2); }); };
 // ===== 44 households: morning radio, the news =====
-SHOTS[44] = (t, lt, d) => { roomLook({ sky: 'morning', sun: 1.2, hemi: .9 }); const P = U.rPeople; stand(P[1], t, -.62, 0, 1.4, [1, 0], { look: -.2 }); B.act(P[1], t, 'sit'); stand(P[2], t, 1.42, 0, 1.4, [-1, 0], {}); B.act(P[2], t, 'sit'); B.act(P[2], t, 'handsFace');
+SHOTS[44] = (t, lt, d) => { roomLook({ sky: 'morning', sun: 1.6, hemi: 1.4 }); Z.light(0, 'room', 1.5, 2.4, 0, 1.6, 0xfff0d8, 8); const P = U.rPeople; stand(P[1], t, -.62, 0, 1.4, [1, 0], { look: -.2 }); B.act(P[1], t, 'sit'); stand(P[2], t, 1.42, 0, 1.4, [-1, 0], {}); B.act(P[2], t, 'sit'); B.act(P[2], t, 'handsFace');
   stand(P[0], t, 2.3, 0, -.6, [1, .3], { look: .2 }); ct('room', lt, d, [-1.8, 1.7, -1.0, .6, 1.0, 1.3], [-1.6, 1.6, -.4, .6, 1.0, 1.3], [44, 40]); };
 // ===== factory helpers =====
 function factoryLook() { L.show('factory'); Z.dayLook('factory', 'grey', { fogC: 0xc0c4c8, sunPos: [-30, 60, 60] }); U.fSign.visible = true; U.campSign.visible = false; U.gateL.rotation.y = 0; U.clock.position.y = 0; hide(U.cases, U.fWorkers); }
@@ -139,4 +139,4 @@ SHOTS[49] = (t, lt, d) => { L.show('rail'); Z.dayLook('rail', 'grey', { fogC: 0x
 SHOTS[50] = (t, lt, d) => { OV.noGL = true; overlay(c => { const pr = BM.railMap(c, lt + 1.5, { ghost: 0 }); const a = pr(13.379, 52.545), b = pr(13.3875, 52.532); BM.arrow(c, a, b, clamp((lt - .6) / .9), '#f2c050', 7, { bend: 30 }); tag(c, 'ONE STOP AWAY', b[0] + 170, b[1] + 8, 28, '#f2c050', clamp((lt - 1.3) / .4)); tag(c, 'BERLIN RAIL NETWORK', 90, 110, 44, '#f2e8d2', 1, 'left'); }); };
 // ===== 51 no_guarantee: the route is cut =====
 SHOTS[51] = (t, lt, d) => { OV.noGL = true; overlay(c => { const pr = BM.railMap(c, 3, { ghost: 0 }); const a = pr(13.379, 52.545), b = pr(13.3875, 52.532); BM.arrow(c, a, b, 1, '#6a6a6a', 7, { bend: 30 }); const m = pr(13.383, 52.5385); const k = clamp((lt - .3) / .3), s = 34 * k; c.save(); c.strokeStyle = '#e83a2a'; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath(); c.moveTo(m[0] - s, m[1] - s); c.lineTo(m[0] + s, m[1] + s); c.moveTo(m[0] + s, m[1] - s); c.lineTo(m[0] - s, m[1] + s); c.stroke(); c.restore();
-  tag(c, 'NO LONGER REACHABLE', L.W / 2, L.H - 110, 40, '#f2a898', clamp((lt - .7) / .4)); tag(c, 'BERLIN RAIL NETWORK', 90, 110, 44, '#f2e8d2', 1, 'left'); }); };
+  tag(c, 'NO LONGER REACHABLE', L.W - 90, 110, 40, '#f2a898', clamp((lt - .7) / .4), 'right'); tag(c, 'BERLIN RAIL NETWORK', 90, 110, 44, '#f2e8d2', 1, 'left'); }); };

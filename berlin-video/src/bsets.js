@@ -28,7 +28,7 @@ export function crowd(set, n, seed, o = {}) { const g = SETS[set]; return [...Ar
 
 // ---------------- BERNAUER STRASSE (1961) ----------------
 // south side tenements (East) fronts at z=0, west pavement z 0..4.5, road 4.5..13.5, north pavement 13.5..17.5, north buildings (West)
-export function bernSet() { const g = L.addSet('bern', ...POS.bern); L.ground(g, 'cobble');
+export function bernSet() { const g = L.addSet('bern', ...POS.bern); L.ground(g, 'cobble').position.y = -.05;
   const cob = B.cobbleTex(), slab = B.slabTex(), mos = B.mosaicTex();
   plane(260, 9, texMat(cob, 60, 2.2), g, [0, .01, 9]);
   for (const [z0, z1] of [[0, 4.5], [13.5, 17.5]]) { const p = plane(260, z1 - z0, texMat(slab, 260 / 4, 1), g, [0, .14, (z0 + z1) / 2]); mesh(new THREE.BoxGeometry(260, .14, z1 - z0), toon(0x8a8680), [0, .07, (z0 + z1) / 2], [0, 0, 0], g).userData.noOutline = true; }
@@ -77,7 +77,7 @@ export const IDA_WIN = () => { const w = U.ida.userData.wins[3][2]; return { x: 
 
 // ---------------- STREET (Aug 13 closure; also open 1950s street) ----------------
 // street runs along x; sector line at x=0 across the street (z -9..9); east is x<0, west x>0
-export function streetSet() { const g = L.addSet('street', ...POS.street); L.ground(g, 'cobble');
+export function streetSet() { const g = L.addSet('street', ...POS.street); L.ground(g, 'cobble').position.y = -.05;
   const cob = B.cobbleTex(), slab = B.slabTex(), asph = B.asphaltTex();
   plane(300, 18, texMat(asph, 70, 4), g, [0, .01, 0]);
   for (const s of [-1, 1]) { plane(300, 5, texMat(slab, 75, 1), g, [0, .14, s * 11.5]); mesh(new THREE.BoxGeometry(300, .14, 5), toon(0x8a8680), [0, .07, s * 11.5], [0, 0, 0], g).userData.noOutline = true; mesh(new THREE.BoxGeometry(300, .18, .25), toon(0xb8b4aa), [0, .09, s * 9], [0, 0, 0], g); }
@@ -142,7 +142,8 @@ export function underSet() { const g = L.addSet('under', ...POS.under);
 
 // ---------------- BORDER STRIP (1970s-80s) ----------------
 // east hinterland at z<0, outer wall at z=0 facing west (+z)
-export function stripSet() { const g = L.addSet('strip', ...POS.strip); L.ground(g, 'grass');
+export function stripSet() { const g = L.addSet('strip', ...POS.strip); L.ground(g, 'grass').position.y = -.06;
+  { const gm = L.groundMat('grass'); const mk = (w, d, z) => { const m = gm.clone(); m.map = gm.map.clone(); m.map.needsUpdate = true; m.map.repeat.set(w / 15, d / 15); const p = plane(w, d, m, g, [0, .02, z]); p.userData.noToon = true; }; mk(400, 200, 100); mk(400, 170, -115); }
   plane(400, 30, texMat(B.sandTex(), 100, 8), g, [0, .02, -15]);
   plane(400, 5, texMat(B.asphaltTex(), 80, 1, 0xa8a8a0), g, [0, .04, -24]);
   U.outer = B.wall75(400, { graffiti: true, seed: 5 }); at(U.outer, 0, 0, 0); g.add(U.outer);
@@ -167,7 +168,7 @@ export function stripSet() { const g = L.addSet('strip', ...POS.strip); L.ground
 
 // ---------------- CHECKPOINT (1963 winter / 1989 night) ----------------
 // road along x; border at x=0; east x<0; west x>0
-export function checkSet() { const g = L.addSet('check', ...POS.check); L.ground(g, 'cobble');
+export function checkSet() { const g = L.addSet('check', ...POS.check); L.ground(g, 'cobble').position.y = -.05;
   U.chkGroundSnow = mesh(new THREE.PlaneGeometry(400, 400), L.groundMat('snow').clone(), [0, .02, 0], [-Math.PI / 2, 0, 0], g); U.chkGroundSnow.userData.noToon = true; U.chkGroundSnow.receiveShadow = true;
   plane(300, 12, texMat(B.asphaltTex(), 70, 3), g, [0, .03, 0]);
   for (const s of [-1, 1]) { plane(300, 5, texMat(B.slabTex(), 75, 1), g, [0, .16, s * 8.5]); mesh(new THREE.BoxGeometry(300, .16, 5), toon(0x8a8680), [0, .08, s * 8.5], [0, 0, 0], g).userData.noOutline = true; }
@@ -230,7 +231,7 @@ export function officeSet() { const g = L.addSet('office', ...POS.office); roomB
   return g; }
 export function gdrEmblem(x) { x.save(); x.translate(64, 40); x.fillStyle = '#c8241c'; x.beginPath(); x.arc(0, 0, 15, 0, 7); x.fill(); x.strokeStyle = '#e8c020'; x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 13, Math.PI * .65, Math.PI * 2.35); x.stroke(); x.fillStyle = '#e8c020'; x.fillRect(-1.5, -9, 3, 14); x.fillRect(-6, -9, 12, 3); x.beginPath(); x.arc(0, 2, 8, Math.PI * .1, Math.PI * .9); x.lineWidth = 2.5; x.stroke(); x.restore(); }
 // ---------------- GOVERNMENT QUARTER (East Berlin, 1950s) ----------------
-export function govSet() { const g = L.addSet('gov', ...POS.gov); L.ground(g, 'cobble'); plane(200, 40, texMat(B.slabTex(), 50, 10, 0xc8c4b8), g, [0, .02, 10]);
+export function govSet() { const g = L.addSet('gov', ...POS.gov); L.ground(g, 'cobble').position.y = -.05; plane(200, 40, texMat(B.slabTex(), 50, 10, 0xc8c4b8), g, [0, .02, 10]);
   const hall = new THREE.Group(), m = toon(0xd8ccb0), dk = toon(0xb8ac90); mesh(new THREE.BoxGeometry(70, 18, 18), toon(0xffffff, { map: B.plasterTex(0xd8ccb0, 31) }), [0, 9, -12], [0, 0, 0], hall);
   for (let i = 0; i < 14; i++) mesh(new THREE.CylinderGeometry(.6, .7, 12, 12), m, [-26 + i * 4, 7, -2.6], [0, 0, 0], hall); mesh(new THREE.BoxGeometry(60, 1.6, 4), dk, [0, 13.8, -2.5], [0, 0, 0], hall); mesh(new THREE.BoxGeometry(60, 1.0, 5), dk, [0, .5, -2.5], [0, 0, 0], hall);
   for (let f = 0; f < 3; f++) for (let i = 0; i < 16; i++) mesh(new THREE.PlaneGeometry(1.6, 2.2), toon(0x2a3440), [-30 + i * 4, 3 + f * 4.5, -2.95 - .1], [0, 0, 0], hall);
@@ -266,7 +267,7 @@ export function railSet() { const g = L.addSet('rail', ...POS.rail); L.ground(g,
   U.rGuard = B.guard61(950); g.add(U.rGuard);
   return g; }
 // ---------------- BRANDENBURG GATE ----------------
-export function gateSet() { const g = L.addSet('gate', ...POS.gate); L.ground(g, 'cobble'); plane(200, 120, texMat(B.slabTex(), 40, 24, 0xb8b4aa), g, [0, .02, 0]);
+export function gateSet() { const g = L.addSet('gate', ...POS.gate); L.ground(g, 'cobble').position.y = -.05; plane(200, 120, texMat(B.slabTex(), 40, 24, 0xb8b4aa), g, [0, .02, 0]);
   U.bgate = B.brandenburgGate(); at(U.bgate, 0, 0, -40, 0); g.add(U.bgate);
   // thick flat-topped wall in front of the gate (1961 onward) and early wire variant
   U.gWall = new THREE.Group(); mesh(new THREE.BoxGeometry(80, 2.4, 2.2), toon(0xd8d6cc), [0, 1.2, 0], [0, 0, 0], U.gWall); mesh(new THREE.BoxGeometry(80, .1, 2.3), toon(0xb8b6ac), [0, 2.45, 0], [0, 0, 0], U.gWall); at(U.gWall, 0, 0, -12); g.add(U.gWall);

@@ -37,8 +37,8 @@ SHOTS[57] = (t, lt, d) => { Z.bernLook('summer', { doors: 1 }); const h = hole(5
   ct('bern', tt, 2.75, [h.x + 7, 1.6, 10, h.x, 2.6, 1], [h.x + 6, 1.6, 9.5, h.x, 2.6, 1], [42, 42]);
   overlay(c => { const k = clamp((lt - 2.75) / .1), fl = lt > 2.75 ? clamp(1 - (lt - 2.75) / .35) : 0; if (lt > 2.75) { BM.sepia(c, .7); c.fillStyle = 'rgba(0,0,0,.08)'; c.fillRect(0, 0, L.W, L.H); BM.photoFrame(c, k, { b: 50 }); tag(c, 'PRESS PHOTOGRAPH · AUGUST 1961', L.W / 2, L.H - 120, 28, '#f2e8d2', k); } BM.flash(c, fl); }); };
 // ===== 58 own_apts: down a rope of bedsheets =====
-SHOTS[58] = (t, lt, d) => { Z.bernLook('summer', { doors: 1 }); const h = hole(6, 1); U.openWins.forEach(w => w.visible = true); at(U.sheetRope, h.x, h.y0 - .4, .08); const m = U.bPeople[9];
-  stand(m, t, h.x, lerp(h.y0 - 2.0, h.y0 - 3.6, ease(clamp(lt / d))), .22, [0, -1], {}); B.act(m, t, 'climb');
+SHOTS[58] = (t, lt, d) => { Z.bernLook('summer', { doors: 1 }); const h = hole(6, 1); U.openWins.forEach(w => w.visible = true); at(U.sheetRope, h.x, h.y0 - .3, .22); const m = U.bPeople[9];
+  stand(m, t, h.x, lerp(h.y0 - 2.0, h.y0 - 3.6, ease(clamp(lt / d))), .42, [0, -1], {}); B.act(m, t, 'climb');
   ct('bern', lt, d, [h.x + 4, 1.4, 6, h.x, 3, 0], [h.x + 3.4, 1.6, 5.4, h.x, 3, 0], [42, 42]); };
 // ===== 59 officials_see: a policeman watches from an upper window =====
 SHOTS[59] = (t, lt, d) => { Z.bernLook('summer', { doors: 1 }); const h = hole(3, 2); const g = U.bGuards[0]; stand(g, t, h.x, h.fl + .3, -.7, [0, 1], { lean: .1 }); B.act(g, t, 'binoc');
@@ -66,7 +66,7 @@ SHOTS[65] = (t, lt, d) => { Z.bernLook('grey', { doors: 1, bricked: 1, fogC: 0xb
   ct('bern', lt, d, [4, 1.2, 9, w.x, 8.5, 0], [4, 1.2, 8.8, w.x, 7.5, 0], [44, 44]); overlay(c => BM.darken(c, .15)); };
 // ===== 66 died: flowers and candles on the pavement =====
 SHOTS[66] = (t, lt, d) => { Z.bernLook('grey', { doors: 1, bricked: 1, fogC: 0xb8bcc0 }); at(U.flowers, .4, .14, 1.2); U.candles.forEach((c, i) => { at(c, -.3 + i * .3, .14, 1.6 + (i % 2) * .2); c.userData.flame.scale.set(.12, .2 + Math.sin(t * 9 + i) * .03, 1); }); Z.light(0, 'bern', 0, .6, 1.8, .8, 0xffb060, 4);
-  U.firemen.slice(0, 3).forEach((m, i) => stand(m, t, -2.5 + i * 1.1, .14, 3.2 + (i % 2) * .3, [.2, -1], { nod: -.35, armL: .05, armR: .05 }));
+  U.firemen.slice(0, 3).forEach((m, i) => stand(m, t, -4.6 + i * 1.1, .14, 2.6 + (i % 2) * .3, [.2, -1], { nod: -.35, armL: .05, armR: .05 }));
   ct('bern', lt, d, [2.2, .6, 3.2, 0, .3, 1.3], [1.6, .9, 4.2, 0, .5, 1.3], [40, 42]); overlay(c => { tag(c, 'IDA SIEKMANN · 23.8.1902 – 22.8.1961', L.W / 2, L.H - 110, 34, '#f2e8d2', clamp((lt - .5) / .5)); }); };
 // ===== 67 sister_west: map, two sides of one city =====
 SHOTS[67] = (t, lt, d) => { OV.noGL = true; overlay(c => { const pr = BM.proj(13.36, 52.52, 4200); BM.berlinMap(c, pr, {}); BM.wallLine(c, pr, 1); const a = pr(13.396, 52.5375), b = pr(13.3, 52.5); BM.dot(c, a[0], a[1], 11, '#f2c050'); BM.dot(c, b[0], b[1], 11, '#a8c8f2');
@@ -89,7 +89,7 @@ SHOTS[72] = (t, lt, d) => { Z.bernLook('grey', { doors: 1, bricked: 1, fogC: 0xb
   ct('bern', lt, d, [-12, 3, -24, 0, 1.5, -14], [-9, 2.6, -23, 0, 1.5, -14], [42, 42]); };
 // ===== 73 demolished: dust, then only ground floors remain =====
 SHOTS[73] = (t, lt, d) => { const late = lt > d * .55; Z.bernLook('grey', { doors: 1, bricked: 1, remnants: late, rubble: late, fogC: 0xb8bcc0, sign: false }); if (late) U.south.forEach(b => b.visible = false);
-  U.dust.forEach((s, i) => { s.visible = true; s.userData.update(t + i * 2, Z.wp('bern', -20 + i * 20, 0, -6)); });
+  U.dust.forEach((s, i) => { s.visible = true; s.userData.update(t + i * 2, Z.wp('bern', -20 + i * 20, 2, -10)); s.children.forEach(q => q.material.opacity *= .7); });
   ct('bern', lt, d, [-26, 7, 12, 0, 6, -4], [-20, 6, 11.5, 0, 5, -4], [46, 46]); overlay(c => { const x = Math.abs(lt - d * .55); if (x < .25) BM.darken(c, 1 - x / .25); }); };
 // ===== 74 facades_remain =====
 SHOTS[74] = (t, lt, d) => { Z.bernLook('dawn', { remnants: true, rubble: false, sign: false }); U.south.forEach(b => b.visible = false); U.bGuards.slice(0, 2).forEach((g, i) => walk(g, t, lt, [-20 + i * 3, 0, -5], [10 + i * 3, 0, -5], 0, 12, { p: { port: true } }));

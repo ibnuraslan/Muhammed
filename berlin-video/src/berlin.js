@@ -96,6 +96,7 @@ export function person(o = {}) {
   const sc = o.child ? (o.height || (.6 + r() * .1)) : (o.height || ((fem ? .93 : .98) + r() * .05));
   g.scale.setScalar(sc); if (o.child) head.scale.setScalar(1.25);
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  g.traverse(o2 => { const ey = o2.userData && o2.userData.eyes; if (!ey || o2.userData.eyeFix) return; o2.userData.eyeFix = 1; const S0 = ey[0].geometry.parameters.radius / .14; ey.forEach((e, k) => { e.position.x += .09 * S0; e.scale.setScalar(1.15); const l = o2.userData.lids && o2.userData.lids[k]; if (l) { l.position.x += .09 * S0; l.scale.setScalar(1.15); } }); });
   return g;
 }
 // presets

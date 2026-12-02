@@ -16,7 +16,7 @@ export async function build() { Z.skies(); Z.stripSet(); Z.checkSet(); Z.roomSet
   U.spot = new THREE.SpotLight(0xfff4d0, 0, 120, .12, .4, 1); L.S.add(U.spot); L.S.add(U.spot.target);
 }
 function stripLook(sky = 'day', o = {}) { L.show('strip'); if (sky === 'night') Z.nightLook('strip', { tz: -15, ...o }); else Z.dayLook('strip', sky, { sunPos: [-40, 60, 40], tz: -15, ...o });
-  hide(U.stGuards, U.stPeople, U.kids, U.ball, U.ladder, U.crane, U.seg, U.gapCover); U.outer.visible = !o.gap; U.outerL.visible = U.outerR.visible = !!o.gap; U.spot.intensity = 0;
+  hide(U.stGuards, U.stPeople, U.kids, U.ball, U.ladder, U.crane, U.seg, U.gapCover, U.crane.userData.cable); U.outer.visible = !o.gap; U.outerL.visible = U.outerR.visible = !!o.gap; U.spot.intensity = 0;
   U.lamps.forEach(l => l.userData.glow.material.emissiveIntensity = sky === 'night' ? 1.8 : .2); U.towers.forEach(tw => tw.userData.lens.material.emissiveIntensity = sky === 'night' ? 1.4 : .2); }
 // ===== 103 formidable =====
 SHOTS[103] = (t, lt, d) => { stripLook('day'); U.stGuards.slice(0, 2).forEach((g, i) => walk(g, t, lt, [-30 + i * 2.5, .04, -23.5], [-10 + i * 2.5, .04, -23.5], 0, 14, { p: { port: true } }));
@@ -59,7 +59,7 @@ SHOTS[112] = (t, lt, d) => { stripLook('autumn'); const m = U.stPeople[3]; stand
     c.fillStyle = '#6a5a44'; for (let i = 0; i < 6; i++) c.fillRect(-230 + i * 78, -110 + (i % 2) * 20, 60, 130 - (i % 2) * 20); c.fillStyle = '#4a3e30'; c.beginPath(); c.moveTo(-230, 110); c.lineTo(-20, -10); c.lineTo(20, -10); c.lineTo(230, 110); c.fill(); for (let i = 0; i < 4; i++) { c.fillStyle = '#2a2018'; c.fillRect(-80 + i * 50, 30 + i * 6, 10, 30); }
     c.fillStyle = '#2a2018'; c.font = 'italic 24px DejaVu Serif, serif'; c.textAlign = 'center'; c.fillText('the open street, 1950s', 0, 150); c.restore(); BM.sepia(c, 0); }); };
 // ===== 113 nov9: date card over the night checkpoint =====
-SHOTS[113] = (t, lt, d) => { Z.checkLook('night'); stand(U.cGuards[0], t, -10, .03, -1, [1, 0], {}); stand(U.cGuards[1], t, -14, .03, 3, [1, 0], {}); ct('check', lt, d, [14, 3, 8, -10, 1.6, 0], [12, 2.8, 7, -10, 1.6, 0], [40, 38]);
+SHOTS[113] = (t, lt, d) => { Z.checkLook('night'); stand(U.cGuards[0], t, -10, .03, -1, [1, 0], {}); stand(U.cGuards[1], t, -14, .03, 3, [1, 0], {}); ct('check', lt, d, [14, 3, 3, -10, 1.6, 0], [12, 2.8, 2.5, -10, 1.6, 0], [40, 38]);
   overlay(c => { const s = ease(clamp(lt / .6)); BM.calendar(c, L.W / 2, lerp(-300, L.H / 2 - 20, s), 9, 'NOVEMBER', 1989, 1, { weekday: 'THURSDAY', w: 380, h: 440 }); }); };
 // ===== 114 announcement: the news on television, then the streets =====
 SHOTS[114] = (t, lt, d) => { if (lt < 2.8) { L.show('room'); L.look('black', null, .6, .2, 0xfff0d8, [60, 30, 0], [Z.POS.room[0], 0, Z.POS.room[1]]); U.outside.material.map = L.SKY.night; hide(U.rPeople, U.rBundles, U.rCase); U.tv.visible = true; Z.light(0, 'room', -1.6, 1.2, -.4, 1.6, 0xa8c0d8, 6); Z.light(1, 'room', .4, 2.4, 1, .8, 0xffc880, 6);
@@ -80,7 +80,7 @@ SHOTS[117] = (t, lt, d) => { Z.checkLook('night'); U.booms.forEach(b => b.userDa
   for (let i = 0; i < 44; i++) { const z = -5.2 + r() * 10.4, x = -22 + r() * 14 + lt * (1.1 + r() * .3); at(C[i], x, .03, z, facing([1, 0])); pose(C[i], t + i, { walk: true, speed: 6 }); if (i % 6 === 0) B.act(C[i], t + i, 'cheer'); }
   for (let i = 44; i < 56; i++) { stand(C[i], t, 9 + r() * 5, .03, -5.5 + r() * 11, [-1, 0], {}); B.act(C[i], t + i, i % 2 ? 'cheer' : 'wave'); } U.cars.slice(0, 3).forEach((c, i) => at(c, -30 + lt * 2.2 - i * 6, .03, i % 2 ? 2.8 : -2.8, 0));
   U.fireworks.forEach((f, i) => { f.visible = true; f.position.set(10 + i * 14, 18 + i * 3, -30 + i * 8); f.userData.update(t + i * .4); }); Z.light(0, 'check', -4, 5, 0, 3.2, 0xfff0d0, 26); Z.light(1, 'check', 8, 5, 0, 2.6, 0xfff0d0, 22);
-  ct('check', lt, d, [10, 3.4, 8, -6, 1.2, 0], [7, 3, 7.5, -6, 1.2, 0], [44, 44]); overlay(c => cap(c, '9 NOVEMBER 1989', 'THE CROSSINGS OPEN', fade(lt, d))); };
+  Z.light(2, 'check', -8, 4, 3, 2.4, 0xfff0d0, 18); ct('check', lt, d, [3, 2.1, 6.5, -12, 1.4, -.5], [1.5, 2.0, 6, -12, 1.4, -.5], [44, 44]); overlay(c => cap(c, '9 NOVEMBER 1989', 'THE CROSSINGS OPEN', fade(lt, d))); };
 // ===== 118 concrete_longer: on the wall at the Brandenburg Gate =====
 SHOTS[118] = (t, lt, d) => { L.show('gate'); Z.nightLook('gate', { tz: -20, hemi: .8 }); U.gWire.visible = false; U.gGuards.forEach(g => g.position.y = -80); const P = U.gPeople; const r = M.mulberry(6);
   for (let i = 0; i < 18; i++) { stand(P[i], t, -24 + i * 2.7 + r(), 2.45, -12 + (r() - .5) * 1.2, [0, 1], {}); B.act(P[i], t + i, i % 3 ? 'cheer' : 'wave'); }
@@ -89,7 +89,7 @@ SHOTS[118] = (t, lt, d) => { L.show('gate'); Z.nightLook('gate', { tz: -20, hemi
   Z.light(0, 'gate', 0, 8, -6, 2.4, 0xfff0d0, 40); Z.light(1, 'gate', 0, 14, -40, 2.4, 0xffd890, 50);
   ct('gate', lt, d, [10, 2.2, 6, 0, 5, -20], [8, 2.6, 5, 0, 6, -20], [46, 46]); };
 // ===== 119 reconnect: a segment lifted out =====
-SHOTS[119] = (t, lt, d) => { stripLook('grey', { gap: true, fogC: 0xc0c4c8 }); const k = ease(clamp(lt / (d - .4))); at(U.crane, 0, .04, 14, Math.PI); U.crane.userData.boom.rotation.x = -.5 - k * .1; at(U.seg, 0, k * 4, k * 3); U.seg.rotation.y = k * .3;
+SHOTS[119] = (t, lt, d) => { stripLook('grey', { gap: true, fogC: 0xc0c4c8 }); const k = ease(clamp(lt / (d - .4))); at(U.crane, 0, .04, 12, Math.PI); U.crane.userData.boom.rotation.x = -.5; const tipY = .04 + 2 + 14 * Math.sin(.5), tipZ = 12 - 14 * Math.cos(.5); at(U.seg, 0, k * 3, tipZ + .55); U.seg.rotation.y = k * .2; const cb = U.crane.userData.cable, top = 3.4 + k * 3, len = Math.max(.2, tipY - top); cb.position.set(0, top + len / 2, tipZ); cb.scale.set(1, len, 1);
   stand(U.stPeople[0], t, 4, .02, 4, [-.4, -1], {}); stand(U.stPeople[1], t, -4, .02, 5, [.5, -1], {}); B.act(U.stPeople[1], t, 'pocket'); ct('strip', lt, d, [16, 4, 22, 0, 3, 2], [13, 4, 20, 0, 3, 2], [42, 42]); };
 // ===== 120 choose_cross: stepping through the gap =====
 SHOTS[120] = (t, lt, d) => { stripLook('autumn', { gap: true }); const m = U.stPeople[2]; walk(m, t, lt, [0, .02, -10], [0, .02, 6], .3, 4.6, { speed: 6 });
