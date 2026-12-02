@@ -346,7 +346,7 @@ def s18(out):
     T.tile("pers", (1.5, 0, 0), "?", size=(0.6, 0.4, 0.08), dim=True, font_size=0.18)
     T.link_line((-0.45, 0), (-0.15, 0), z=0.05)
     T.link_line((0.75, 0), (1.2, 0), hot_=False, dashed=True, z=0.05)
-    rk.camera((0.3, -2.2, 1.9), (0.3, 0, 0), lens=36)
+    rk.camera((0.3, -3.1, 2.5), (0.3, 0, 0), lens=34)
     return exp_finish(out)
 
 
