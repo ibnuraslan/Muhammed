@@ -763,7 +763,10 @@ for i, r in enumerate(PROTS):
     fs(f0); wpos = W(r, "wrist.R").translation.copy()
     pole.matrix_basis = Matrix.Translation(MP[f0].translation - wpos) @ MP[f0].to_3x3().to_4x4()
     # the left hand wraps the pole 16 cm below the right, keyed every 4 frames (grip_object on the hand-driven pole)
-    for f in sorted(set(list(range(2556, 2726, 4)) + [2725])):
+    if i == 1:     # Prot2 carries his sign one-handed (right hand on the pole), left arm relaxed at his side
+        for f in KEYS_P:
+            hang_hand(ctrl, "L", f, swing=0.03 * math.sin(f / 30.0), bend=0.25, out=0.02)
+    for f in ([] if i == 1 else sorted(set(list(range(2556, 2726, 4)) + [2725]))):
         fs(f); Mp = pole.matrix_world; ax = (Mp.to_3x3() @ Vector((0, 0, 1))).normalized()
         C = Mp @ Vector((0, 0, 0.84)); sh = Wh(r, "upperarm01.L")
         key_pole(ctrl, "L", f, sh + Vector((0, 0, -0.35)) + Vector((-yaw_dir(yaw).y, yaw_dir(yaw).x, 0)) * 0.30 - yaw_dir(yaw) * 0.15)
@@ -818,7 +821,7 @@ for f in range(2560, 2722, 2):
     fs(f)
     for i, r in enumerate(PROTS):
         pole = O["PROT_Pole%d" % (i + 1)]; Pi = pole.matrix_world.inverted(); bd = O["PROT_Sign%d" % (i + 1)]
-        for s_ in "RL":
+        for s_ in ("R" if i == 1 else "RL"):
             pl = Pi @ palm_pt(r, s_); d = Vector((pl.x, pl.y)).length
             worst[(r.name, s_)] = max(worst.get((r.name, s_), 0.0), d)
         bl = [Pi @ (bd.matrix_world @ v.co) for v in bd.data.vertices]; zmin = min(v.z for v in bl)
