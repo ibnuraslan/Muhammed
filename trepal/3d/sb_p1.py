@@ -161,8 +161,10 @@ def s05(out):
 def s06(out):
     """Trepal at the side table arranging stacks of booklets; seen 3/4 from behind through out-of-focus guests."""
     B = T.banquet()
-    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.75, 0), 0).stand(lean=16, weight="L", look=(18, 0))
-    t.reach("R", (-6.75, 4.1, 0.86), elbow=(0.5, 0.5, -1)); t.reach("L", (-6.25, 4.1, 0.86), elbow=(0.5, 0.5, -1))
+    for k in range(6):
+        T.paper(f"tstack{k}", (-6.5, 4.22, 0.78 + k * 0.006), (0.21, 0.28), T.img_mat("booklet_page.png", 0.7, "tst"), rz=math.radians(90 + k * 2), thick=0.006)
+    t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.62, 0), 0).stand(lean=22, weight="L", look=(18, 0))
+    t.reach("R", (-6.64, 4.24, 0.83), elbow=(0.5, 0.5, -1)); t.reach("L", (-6.36, 4.22, 0.83), elbow=(0.5, 0.5, -1))
     banquet_people(B, n_seated=8, seed=11)
     g1 = tk.Fig("fg1", "man", "suit").place((-3.35, 1.5, 0), 60).stand(weight="R")
     rk.camera((-3.0, 0.2, 1.7), (-6.4, 4.3, 1.1), lens=55, fstop=2.8, focus=5.2)
