@@ -863,7 +863,10 @@ def hospital_ext():
     out.append(box("hosp_canopy", (0, -3, 3.4), (12, 6, 0.35), mat("canopy", (0.7, 0.69, 0.65), 0.5)))
     for x in (-5.5, 5.5):
         out.append(cyl("hosp_col", (x, -5.6, 0), (x, -5.6, 3.25), 0.18, mat("col", (0.7, 0.69, 0.65), 0.5), verts=20))
-    out.append(box("hosp_doorglow", (0, 0.92, 1.3), (5, 0.1, 2.6), P["win"]))
+    out.append(box("hosp_doorglow", (0, 0.92, 1.3), (5, 0.1, 2.6), rk.emission("hosp_door_soft", (1.0, 0.85, 0.65), 1.5)))
+    alu = mat("alu_frame", (0.55, 0.55, 0.52), 0.35, 0.8)
+    for x in (-2.5, -1.25, 0, 1.25, 2.5):
+        out.append(box("hosp_door_mull", (x, 0.86, 1.3), (0.07, 0.07, 2.6), alu))
     out.append(ground("hosp_drive", (0, -10), (70, 26), P["wet"]))
     for x in (-3, 0, 3):
         rk.spot("hosp_down", (x, -3, 3.2), (x, -3, 0), 700, (1.0, 0.75, 0.45), 70, 0.6, 0.15)

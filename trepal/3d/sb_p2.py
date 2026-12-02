@@ -69,7 +69,8 @@ def s04(out):
     a = tk.Fig("att1", "man", "shirt").place((0.5, -5.7, 0), 195).stand(lean=14, weight="L", look=(15, 0))
     a.reach("R", (0.45, -5.15, 0.85)); a.reach("L", (0.85, -5.1, 0.85))
     b = tk.Fig("att2", "man", "polo").place((1.35, -3.3, 0), 15).walk(0.6)
-    rk.camera((-3.4, -10.5, 2.0), (0.6, -4.4, 1.2), lens=32)
+    rk.spot("gurney_key", (-1.5, -7.0, 3.1), (0.6, -4.4, 0.8), 1200, (1.0, 0.85, 0.65), 25, 0.5, 0.1)
+    rk.camera((-4.5, -13.5, 2.4), (0.3, -4.2, 1.1), lens=34)
     return finish(out, center=(0, -3, 0), extent=16, fig_target=(0.8, -4.5, 1), luma=13, night=True)
 
 
