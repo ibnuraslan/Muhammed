@@ -207,13 +207,9 @@ def s15(out):
         tk.ph("book_encyclopedia_set_01", (-0.6, 0.65, 0.75), width=0.4)
     except Exception:
         pass
-    d = tk.Fig("doctor", "man", "shirt").place((0.55, 1.5, 0), 180).stand(weight="R", look=(-6, 0))
-    coat = rk.mat("lab_coat", (0.82, 0.82, 0.8), 0.75)
-    for o in d.all_meshes():
-        if "casualsuit" in o.name:
-            o.data.materials.clear(); o.data.materials.append(coat)
-    d.reach("L", (0.28, 1.86, 1.55), elbow=(0.6, 0.1, -0.7))
-    rk.camera((1.9, -0.6, 1.6), (0.2, 1.7, 1.35), lens=34)
+    d = tk.Fig("doctor", "man", "shirt").place((0.75, 1.35, 0), 160).stand(weight="R", look=(-6, 8))
+    d.reach("R", (0.35, 1.84, 1.6), elbow=(0.6, 0.1, -0.7))
+    rk.camera((2.4, 0.2, 1.55), (0.3, 1.6, 1.35), lens=34)
     return finish(out, center=(0, 1, 0), extent=5, fig_target=(-0.1, 1.35, 1.2), luma=15, key_from=(-2, -3, 3))
 
 
