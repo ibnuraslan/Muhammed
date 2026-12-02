@@ -1,0 +1,26 @@
+# Trepal Part 1: storyboard v1 (for hub review)
+
+- `contact_sheet.jpg` (22 shots with VO, camera, action, post overlays, SFX), `contact_sheet_small.jpg`, `storyboard.pdf`
+  (6 per page), `frames/P1-xx.jpg` (960x540 plates, 16 spp, OIDN). No animation or preview video rendered.
+- Every frame went through self-review; 17 were re-rendered (up to five passes) for: chair orientation, crossed or
+  behind-the-body arms, reach distances, a camera inside a wall, blocked subjects, non-glowing windows, red-reading
+  ground/carpet/roof (red is kept for evidence only), logo prints on clothing, and grey veils on macros.
+
+## Look and assets
+- STYLE_V2 amber world, faceless figures (blank egg heads), natural late-80s Florida clothes (MakeHuman CC0 garments),
+  Poly Haven CC0 scans for trees (citrus crowns + fruit), chairs, tables, day bed, chandeliers, AC units, suitcase,
+  bins, props; PBR textures for stucco, roof tiles, sand, grass, carpet, linoleum, wood.
+- Buildings are built from real parts (hip roofs with fascia and gutters, framed windows with blinds, panel doors,
+  carport, screen porch), not boxes. 3D Florida map from US Census outlines (us-atlas, public domain).
+- Documents are illustrative, text blurred; real wording goes in as post overlays.
+
+## Deviations from the shot list
+1. No usable CC0 car or palm model is reachable here (Sketchfab needs a key that isn't set up), so P1-01 shows
+   Goreck arriving on foot under the porte-cochere, and the hotel has tropical planting instead of royal palms.
+2. P1-12 (disclaimer) is a post-only mock over the blurred previous plate.
+3. Macros are low 3/4, never top-down with hands.
+
+## Photo slot
+- P1-06 carries `photo("George Trepal")` as a post overlay. Candidate: Wikimedia Commons `File:George_Trepal.jpg`
+  (the Wikipedia infobox mugshot). Licence NOT yet verified (Wikimedia API rate-limited this environment). Until
+  verified, the slot stays empty and labelled.
