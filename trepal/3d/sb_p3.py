@@ -47,6 +47,8 @@ def s01(out):
         bpy.context.view_layer.update()
         c = (f.h.bone_tail("wrist.L") + f.h.bone_tail("wrist.R")) / 2
         T.box(f"evbox{i}", tuple(c + Vector((0, -0.12, 0.02))), (0.45, 0.32, 0.28), box_m)
+    for o in [o for o in bpy.data.objects if o.name.startswith("mb_")]:
+        bpy.data.objects.remove(o, do_unlink=True)   # mailbox sat cut off at the frame corner
     rk.camera(tuple(W((-6.5, -13.2, 2.4))), tuple(W((-0.5, -6.0, 1.1))), lens=32)
     return finish(out, center=tuple(W((0, -6, 0))), extent=14, fig_target=tuple(W((0, -7, 1))), luma=17)
 
@@ -59,11 +61,11 @@ def s02(out):
         T.lathe(f"jar{i}", [(0, 0), (0.045, 0), (0.045, 0.14), (0.035, 0.16), (0, 0.16)], rk.mat("jar_glass", (0.8, 0.82, 0.8), 0.05), (x - 1.2 + i * 0.25, y - 0.05, z))
     evidence_bag("bag1", (x - 0.3, y - 0.12, z + 0.01))
     evidence_bag("bag2", (x - 0.05, y - 0.1, z + 0.01), rz=12)
-    a = tk.Fig("inv1", "man", "shirt").place((x - 0.55, y - 0.55, 0), 180).stand(lean=12, weight="L", look=(32, 0))
-    a.reach("R", (x - 0.4, y - 0.2, z + 0.1), elbow=(0.6, 0.4, -1)); a.reach("L", (x - 0.75, y - 0.18, z + 0.12), elbow=(0.6, 0.4, -1))
-    b = tk.Fig("inv2", "woman", "w_blouse_navy").place((x + 0.35, y - 0.62, 0), 165).stand(lean=10, weight="R", look=(28, 10))
-    b.reach("L", (x + 0.1, y - 0.2, z + 0.1), elbow=(0.6, 0.4, -1))
-    rk.camera((x - 2.3, y - 2.6, 1.6), (x - 0.1, y - 0.3, 1.0), lens=34)
+    a = tk.Fig("inv1", "man", "shirt").place((x - 0.42, y - 0.5, 0), 180).stand(lean=14, weight="L", look=(35, 0))
+    a.reach("L", (x - 0.4, y - 0.14, z + 0.05)); a.reach("R", (x - 0.22, y - 0.14, z + 0.05))
+    b = tk.Fig("inv2", "woman", "w_blouse_navy").place((x + 0.08, y - 0.5, 0), 175).stand(lean=12, weight="R", look=(35, 0))
+    b.reach("L", (x - 0.1, y - 0.12, z + 0.05)); b.reach("R", (x + 0.06, y - 0.12, z + 0.05))
+    rk.camera((x - 2.1, y - 1.8, 1.75), (x - 0.15, y - 0.25, 0.95), lens=36)
     return finish(out, center=(x, y, 0), extent=6, fig_target=(x, y - 0.7, 1.1), luma=17)
 
 
@@ -101,12 +103,13 @@ def s03(out):
 def s04(out):
     K = T.kitchen()
     fx, fy, _ = K["fridge"]
-    g, b = T.carrier8((fx - 0.75, fy - 0.15, 0), rz=0)
+    cx, cy = fx - 0.45, fy - 0.8          # carrier on the floor in front of the fridge, out in the open
+    g, b = T.carrier8((cx, cy, 0), rz=90)
     a = tk.Fig("inv", "man", "shirt")
-    # crouch: seat-like pose low on the heels, facing the carrier
-    tk.seat(a, (fx - 0.75, fy - 0.85, 0.32), 90, feet_fwd=0.3, lean=30, hands=("thigh", (fx - 0.75, fy - 0.3, 0.3)), look=(fx - 0.75, fy - 0.15, 0.1))
-    rk.camera((fx - 2.6, fy - 2.4, 1.3), (fx - 0.7, fy - 0.4, 0.4), lens=36)
-    return finish(out, center=(fx, fy, 0), extent=5, fig_target=(fx - 0.75, fy - 0.8, 0.6), luma=17)
+    # crouch beside it, side-on to camera, one hand on the carrier handle, the other on the thigh
+    tk.seat(a, (cx - 0.62, cy, 0.34), 0, feet_fwd=0.32, lean=22, hands=("thigh", (cx - 0.05, cy, 0.3)), look=(cx, cy, 0.1))
+    rk.camera((cx - 0.9, cy - 2.4, 1.15), (cx - 0.3, cy, 0.4), lens=36)
+    return finish(out, center=(fx, fy, 0), extent=5, fig_target=(cx - 0.5, cy, 0.6), luma=17)
 
 
 @shot("P3-05")
@@ -125,7 +128,7 @@ def s06(out):
     x, y, z = K["counter"]
     g, b = T.carrier8((x + 0.6, y - 0.05, z), rz=-8)
     rk.spot("worklamp", (x + 0.9, y - 0.4, z + 0.8), (x + 0.6, y - 0.05, z), 160, (1.0, 0.85, 0.6), 35, 0.5, 0.05)
-    rk.camera((x - 0.5, y - 2.3, 1.45), (x + 0.45, y, 1.0), lens=30)
+    rk.camera((x + 0.05, y - 1.05, z + 0.45), (x + 0.6, y - 0.05, z + 0.13), lens=40)
     return finish(out, center=(x, y - 1, 0), extent=6, luma=17)
 
 
@@ -179,14 +182,14 @@ def s10(out):
     T.box("tube_rack", (bx + 0.2, py + 0.05, bz + 0.03), (0.22, 0.06, 0.06), rk.mat("rack_white", (0.8, 0.8, 0.78), 0.5))
     for i in range(6):
         T.lathe(f"tube{i}", [(0, 0), (0.008, 0.005), (0.008, 0.1), (0, 0.1)], rk.mat("tube_glass", (0.85, 0.88, 0.86), 0.05), (bx + 0.11 + i * 0.035, py + 0.05, bz + 0.02))
-    t = tk.Fig("tech", "man", "shirt").place((bx, by - 0.95, 0), 180).stand(lean=14, weight="L", look=(32, 5))
+    t = tk.Fig("tech", "man", "shirt").place((bx - 0.3, py - 0.42, 0), 180).stand(lean=12, weight="L", look=(30, 0))
     pip_tip = Vector((bx - 0.15, py, bz + 0.26))
-    t.reach("R", pip_tip + Vector((0.02, -0.03, 0.14)), elbow=(0.6, 0.4, -1))
-    t.reach("L", (bx - 0.12, py - 0.06, bz + 0.12), elbow=(0.6, 0.4, -1))
+    t.reach("R", pip_tip + Vector((0.02, -0.03, 0.15)))
+    t.reach("L", (bx - 0.19, py - 0.04, bz + 0.12))
     T.cyl("pipette", pip_tip, pip_tip + Vector((0.02, -0.03, 0.16)), 0.005, rk.mat("pipette", (0.85, 0.88, 0.86), 0.1))
     rk.spot("lab_key", (bx + 1.0, by - 1.5, 2.4), (bx - 0.1, py, bz + 0.1), 600, (0.95, 0.95, 1.0), 30, 0.5, 0.1)
-    rk.camera((bx + 1.25, by - 1.65, 1.5), (bx - 0.1, py, bz + 0.15), lens=40)
-    return finish(out, center=(bx, by, 0), extent=4, fig_target=(bx, by - 0.8, 1.1), luma=18)
+    rk.camera((bx + 1.05, by - 1.45, 1.55), (bx - 0.15, py - 0.1, bz + 0.15), lens=38)
+    return finish(out, center=(bx, by, 0), extent=4, fig_target=(bx - 0.3, py - 0.4, 1.1), luma=18)
 
 
 @shot("P3-11")
@@ -195,7 +198,9 @@ def s11(out):
     T.cola_bottle("bottle", (0, 0, 0.94), fill=0.9)
     bpy.ops.mesh.primitive_torus_add(major_radius=0.14, minor_radius=0.012, location=(0, 0, 1.25))
     bpy.context.active_object.data.materials.append(rk.emission("ringlight", (1.0, 0.95, 0.85), 3.0))
+    bpy.context.active_object.visible_camera = False      # ring light lights the glass but stays out of frame
     rk.area("k", (-0.5, -0.6, 1.3), (0, 0, 1.05), 0.4, 15, (1.0, 0.9, 0.8))
+    rk.area("rim", (0.45, 0.5, 1.3), (0, 0, 1.1), 0.3, 25, (1.0, 0.95, 0.9))
     rk.camera((0.32, -0.75, 1.2), (0, 0, 1.1), lens=50, fstop=5.6)
     return finish(out, center=(0, 0, 1), extent=2, luma=22)
 
@@ -218,14 +223,17 @@ def s12(out):
     """The recorder's paper: the trace jumps in one sharp peak; behind it, soft, the full bottle caught in RED."""
     bench_scene()
     T.box("recorder", (0, 0, 1.0), (0.42, 0.34, 0.12), rk.mat("inst_beige", (0.74, 0.72, 0.66), 0.45), bevel=0.01)
-    T.paper("chart", (0, -0.02, 1.062), (0.32, 0.24), T.img_mat("notepad.png", 0.7, "chartpaper2"))
+    T.paper("chart", (0, -0.02, 1.062), (0.32, 0.24), rk.mat("chart_paper", (0.86, 0.85, 0.8), 0.8))
+    gm = rk.mat("chart_grid", (0.5, 0.55, 0.6), 0.6)
     for k in range(9):
-        T.box("grid", (-0.15 + k * 0.0375, -0.02, 1.0625), (0.001, 0.24, 0.0003), rk.mat("chart_grid", (0.55, 0.45, 0.4), 0.6))
+        T.box("grid", (-0.15 + k * 0.0375, -0.02, 1.0625), (0.0008, 0.24, 0.0003), gm)
+    for k in range(7):
+        T.box("gridh", (0, -0.13 + k * 0.0367, 1.0625), (0.32, 0.0008, 0.0003), gm)
     chart_trace(-0.15, -0.08, 1.064)
     T.cyl("pen_arm", (0.02, -0.01, 1.07), (0.2, 0.12, 1.09), 0.003, rk.mat("pen_arm", (0.3, 0.3, 0.3), 0.3, 0.8))
     T.cola_bottle("bottle", (0.12, 0.42, 0.94), fill=0.9)
-    rk.accent((0.12, 0.42, 1.06), energy=60, size_deg=12, offset=(0.4, 0.5, 0.4))
-    rk.spot("chart_key", (-0.3, -0.5, 1.6), (0, -0.02, 1.06), 60, (1.0, 0.95, 0.85), 25, 0.5, 0.1)
+    rk.accent((0.12, 0.42, 1.06), energy=220, size_deg=14, offset=(0.4, 0.5, 0.4))
+    rk.spot("chart_key", (-0.3, -0.5, 1.6), (0, -0.02, 1.06), 160, (1.0, 0.95, 0.85), 25, 0.5, 0.1)
     rk.camera((-0.05, -0.42, 1.3), (0.02, 0.05, 1.07), lens=45, fstop=3.5, focus=0.48)
     return finish(out, center=(0, 0, 1.0), extent=2, luma=22)
 
@@ -236,7 +244,7 @@ def s13(out):
     tx, ty, tz = K["table"]
     for i, (dx, dy) in enumerate(((-0.4, -0.25), (0.4, -0.25), (-0.4, 0.25), (0.4, 0.25))):
         T.plate(f"pl{i}", (tx + dx, ty + dy, tz))
-        T.glass_tumbler(f"gl{i}", (tx + dx + 0.15, ty + dy * 1.4, tz))
+        T.glass_tumbler(f"gl{i}", (tx + dx + 0.2, ty + dy * 1.75, tz))
     for i in range(2):
         T.cola_bottle(f"b{i}", (tx - 0.05 + i * 0.12, ty, tz), fill=0.6 - i * 0.4)
     rk.camera((tx + 1.8, ty - 1.9, 1.5), (tx, ty, 0.8), lens=36, fstop=5.6)
@@ -296,10 +304,10 @@ def fridge_interior(full=6, extra=False):
 @shot("P3-14")
 def s14(out):
     """Inside the fridge, cold light: the carrier with more bottles behind milk and jars."""
-    fridge_interior(full=8)
+    fridge_interior(full=8, extra=True)
     rk.spot("shelf_key", (-0.1, -0.5, 0.5), (0.08, 0.12, 0.15), 25, (0.92, 0.96, 1.0), 35, 0.6, 0.05)
-    rk.camera((0.18, -0.78, 0.4), (0.06, 0.1, 0.17), lens=38, fstop=5.6)
-    return finish(out, center=(0, 0, 0.3), extent=2, luma=28)
+    rk.camera((-0.14, -1.0, 0.38), (0.05, 0.1, 0.2), lens=36, fstop=8)
+    return finish(out, center=(0, 0, 0.3), extent=2, luma=26)
 
 
 @shot("P3-15")
