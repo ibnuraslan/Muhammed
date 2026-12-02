@@ -1,0 +1,1037 @@
+{
+"duration": 549.449,
+"shots": [
+{
+"shot": "bern_door",
+"text": "On Bernauer Strasse in Berlin, a woman's front door has become a border crossing.",
+"start": 0.0,
+"vs": 0.0,
+"ve": 4.494,
+"end": 4.364
+},
+{
+"shot": "apt_east",
+"text": "Her apartment stands in East Berlin.",
+"start": 4.364,
+"vs": 4.614,
+"ve": 7.302,
+"end": 7.172
+},
+{
+"shot": "pavement_west",
+"text": "The pavement outside belongs to West Berlin.",
+"start": 7.172,
+"vs": 7.422,
+"ve": 10.592,
+"end": 10.462
+},
+{
+"shot": "sister_visit",
+"text": "For years, she could step through that doorway and visit her sister on the other side of the city.",
+"start": 10.462,
+"vs": 10.712,
+"ve": 15.907,
+"end": 15.777
+},
+{
+"shot": "door_sealed",
+"text": "Now the entrance has been sealed.",
+"start": 15.777,
+"vs": 16.027,
+"ve": 18.462,
+"end": 18.332
+},
+{
+"shot": "ida_name",
+"text": "Her name is Ida Siekmann.",
+"start": 18.332,
+"vs": 18.582,
+"ve": 20.791,
+"end": 20.661
+},
+{
+"shot": "ida_age",
+"text": "She is fifty-eight years old, and within days, she will try to leave through her window.",
+"start": 20.661,
+"vs": 20.911,
+"ve": 25.52,
+"end": 25.39
+},
+{
+"shot": "across_berlin",
+"text": "Across Berlin, people are discovering the same terrifying change.",
+"start": 25.39,
+"vs": 25.64,
+"ve": 29.641,
+"end": 29.511
+},
+{
+"shot": "relatives_still",
+"text": "Their relatives, workplaces, and familiar streets are still where they were yesterday.",
+"start": 29.511,
+"vs": 29.761,
+"ve": 34.576,
+"end": 34.446
+},
+{
+"shot": "permission",
+"text": "But reaching them now requires permission.",
+"start": 34.446,
+"vs": 34.696,
+"ve": 37.362,
+"end": 37.232
+},
+{
+"shot": "routes_vanish",
+"text": "And the routes around the guards are disappearing.",
+"start": 37.232,
+"vs": 37.482,
+"ve": 40.457,
+"end": 40.527
+},
+{
+"shot": "date_card",
+"text": "It is August thirteenth, nineteen sixty-one.",
+"start": 40.527,
+"vs": 40.777,
+"ve": 43.864,
+"end": 43.734
+},
+{
+"shot": "night_closing",
+"text": "During the night, East German security forces have begun closing the border around West Berlin.",
+"start": 43.734,
+"vs": 43.984,
+"ve": 49.591,
+"end": 49.461
+},
+{
+"shot": "tear_roads",
+"text": "They tear up roads, erect barricades, and unroll barbed wire.",
+"start": 49.461,
+"vs": 49.711,
+"ve": 53.906,
+"end": 53.776
+},
+{
+"shot": "armed_streets",
+"text": "Armed personnel stand beside streets that residents have crossed countless times before.",
+"start": 53.776,
+"vs": 54.026,
+"ve": 59.228,
+"end": 59.098
+},
+{
+"shot": "not_formed",
+"text": "The concrete barrier remembered as the Berlin Wall does not appear fully formed that morning.",
+"start": 59.098,
+"vs": 59.348,
+"ve": 64.159,
+"end": 64.029
+},
+{
+"shot": "develop_years",
+"text": "It will develop over days, then be expanded and reinforced for years.",
+"start": 64.029,
+"vs": 64.279,
+"ve": 68.573,
+"end": 68.443
+},
+{
+"shot": "closure_first",
+"text": "The closure comes first.",
+"start": 68.443,
+"vs": 68.693,
+"ve": 70.633,
+"end": 70.503
+},
+{
+"shot": "wake_discover",
+"text": "Berliners wake to discover that a political division has become a physical obstacle.",
+"start": 70.503,
+"vs": 70.753,
+"ve": 75.946,
+"end": 75.816
+},
+{
+"shot": "decide",
+"text": "Those who reach the border must decide what to do while the barriers are still being assembled.",
+"start": 75.816,
+"vs": 76.066,
+"ve": 81.28,
+"end": 81.15
+},
+{
+"shot": "wait_expl",
+"text": "Wait for an explanation?",
+"start": 81.15,
+"vs": 81.4,
+"ve": 83.286,
+"end": 83.156
+},
+{
+"shot": "another_crossing",
+"text": "Try another crossing?",
+"start": 83.156,
+"vs": 83.406,
+"ve": 85.163,
+"end": 85.033
+},
+{
+"shot": "leave_now",
+"text": "Or leave immediately, before the chance disappears?",
+"start": 85.033,
+"vs": 85.283,
+"ve": 88.522,
+"end": 88.592
+},
+{
+"shot": "divided_since",
+"text": "Berlin had been divided since the end of the Second World War.",
+"start": 88.592,
+"vs": 88.842,
+"ve": 92.712,
+"end": 92.582
+},
+{
+"shot": "allies_sectors",
+"text": "The victorious Allies occupied separate sectors of the city.",
+"start": 92.582,
+"vs": 92.832,
+"ve": 96.803,
+"end": 96.673
+},
+{
+"shot": "soviet_east",
+"text": "The Soviet Union controlled the east.",
+"start": 96.673,
+"vs": 96.923,
+"ve": 99.612,
+"end": 99.482
+},
+{
+"shot": "west_sectors",
+"text": "The United States, Britain, and France controlled the western sectors.",
+"start": 99.482,
+"vs": 99.732,
+"ve": 103.952,
+"end": 103.822
+},
+{
+"shot": "cold_war",
+"text": "As the wartime alliance collapsed into the Cold War, those sectors became parts of opposing political systems.",
+"start": 103.822,
+"vs": 104.072,
+"ve": 110.198,
+"end": 110.068
+},
+{
+"shot": "two_states",
+"text": "Two German states emerged in nineteen forty-nine.",
+"start": 110.068,
+"vs": 110.318,
+"ve": 113.715,
+"end": 113.585
+},
+{
+"shot": "enclave",
+"text": "West Berlin remained a Western-controlled enclave surrounded by East German territory.",
+"start": 113.585,
+"vs": 113.835,
+"ve": 118.843,
+"end": 118.713
+},
+{
+"shot": "east_centre",
+"text": "East Berlin became the centre of the East German government.",
+"start": 118.713,
+"vs": 118.963,
+"ve": 122.7,
+"end": 122.57
+},
+{
+"shot": "not_severed",
+"text": "Yet the division had not entirely severed the city's daily life.",
+"start": 122.57,
+"vs": 122.82,
+"ve": 126.634,
+"end": 126.504
+},
+{
+"shot": "still_crossed",
+"text": "People still crossed between its halves.",
+"start": 126.504,
+"vs": 126.754,
+"ve": 129.416,
+"end": 129.286
+},
+{
+"shot": "relationships",
+"text": "Personal relationships and working routines extended across the sector boundary.",
+"start": 129.286,
+"vs": 129.536,
+"ve": 134.361,
+"end": 134.231
+},
+{
+"shot": "route_west",
+"text": "For East Germans who wanted to leave permanently, Berlin also offered a route to the West.",
+"start": 134.231,
+"vs": 134.481,
+"ve": 139.568,
+"end": 139.438
+},
+{
+"shot": "intolerable",
+"text": "That route had become intolerable to the East German leadership.",
+"start": 139.438,
+"vs": 139.688,
+"ve": 143.632,
+"end": 143.702
+},
+{
+"shot": "drivers",
+"text": "Political repression, economic dissatisfaction, and personal circumstances drove people to leave.",
+"start": 143.702,
+"vs": 143.952,
+"ve": 150.307,
+"end": 150.177
+},
+{
+"shot": "workforce",
+"text": "The departures threatened the state's workforce and its authority.",
+"start": 150.177,
+"vs": 150.427,
+"ve": 154.421,
+"end": 154.291
+},
+{
+"shot": "demonstrated",
+"text": "Every person who settled in the West demonstrated that the government could not persuade everyone to remain.",
+"start": 154.291,
+"vs": 154.541,
+"ve": 160.28,
+"end": 160.15
+},
+{
+"shot": "inner_1952",
+"text": "East Germany had already sealed much of its border with West Germany in nineteen fifty-two.",
+"start": 160.15,
+"vs": 160.4,
+"ve": 165.585,
+"end": 165.455
+},
+{
+"shot": "opening",
+"text": "Berlin remained the opening.",
+"start": 165.455,
+"vs": 165.705,
+"ve": 167.74,
+"end": 167.61
+},
+{
+"shot": "soviet_approval",
+"text": "With Soviet approval, the East German leadership prepared to close it.",
+"start": 167.61,
+"vs": 167.86,
+"ve": 171.849,
+"end": 171.719
+},
+{
+"shot": "secrecy",
+"text": "The operation was organised in secrecy, leaving residents little opportunity to arrange their lives around what was coming.",
+"start": 171.719,
+"vs": 171.969,
+"ve": 178.814,
+"end": 178.684
+},
+{
+"shot": "evening_choice",
+"text": "When the barriers appeared, an ordinary decision made the previous evening, where to spend the night, could suddenly have consequences far beyond the morning.",
+"start": 178.684,
+"vs": 178.934,
+"ve": 186.658,
+"end": 186.728
+},
+{
+"shot": "households",
+"text": "The first practical consequences reached deep into households.",
+"start": 186.728,
+"vs": 186.978,
+"ve": 191.069,
+"end": 190.939
+},
+{
+"shot": "fifty_thousand",
+"text": "More than fifty thousand East Berliners were cut off from their workplaces in the West.",
+"start": 190.939,
+"vs": 191.189,
+"ve": 195.976,
+"end": 195.846
+},
+{
+"shot": "jobs_not_moved",
+"text": "Their jobs had not moved. The route to them had closed.",
+"start": 195.846,
+"vs": 196.096,
+"ve": 199.713,
+"end": 199.583
+},
+{
+"shot": "families_problem",
+"text": "Across the city, families confronted the same problem in different forms.",
+"start": 199.583,
+"vs": 199.833,
+"ve": 204.184,
+"end": 204.054
+},
+{
+"shot": "depended",
+"text": "Visiting someone, getting to work, or following a familiar journey now depended on which side of the barrier a person occupied.",
+"start": 204.054,
+"vs": 204.304,
+"ve": 211.038,
+"end": 210.908
+},
+{
+"shot": "transport",
+"text": "The closure also divided a transport network built to carry people through a connected city.",
+"start": 210.908,
+"vs": 211.158,
+"ve": 216.802,
+"end": 216.672
+},
+{
+"shot": "rail_map",
+"text": "A railway map could still show a destination nearby.",
+"start": 216.672,
+"vs": 216.922,
+"ve": 220.394,
+"end": 220.264
+},
+{
+"shot": "no_guarantee",
+"text": "It no longer guaranteed that a passenger could reach it.",
+"start": 220.264,
+"vs": 220.514,
+"ve": 224.063,
+"end": 224.133
+},
+{
+"shot": "bern_geo",
+"text": "On Bernauer Strasse, the geography made the consequences especially brutal.",
+"start": 224.133,
+"vs": 224.383,
+"ve": 229.153,
+"end": 229.023
+},
+{
+"shot": "south_side",
+"text": "The buildings along the southern side stood in the Soviet sector.",
+"start": 229.023,
+"vs": 229.273,
+"ve": 233.307,
+"end": 233.177
+},
+{
+"shot": "pavement_french",
+"text": "The pavement directly in front belonged to the French sector.",
+"start": 233.177,
+"vs": 233.427,
+"ve": 237.22,
+"end": 237.09
+},
+{
+"shot": "inside_outside",
+"text": "A person could be in East Berlin while standing inside a building, then reach West Berlin by stepping outside.",
+"start": 237.09,
+"vs": 237.34,
+"ve": 243.095,
+"end": 242.965
+},
+{
+"shot": "windows_used",
+"text": "Once the authorities blocked the entrances, residents began using the windows.",
+"start": 242.965,
+"vs": 243.215,
+"ve": 247.957,
+"end": 247.827
+},
+{
+"shot": "photographs",
+"text": "Photographs captured people climbing down or jumping toward the western pavement.",
+"start": 247.827,
+"vs": 248.077,
+"ve": 253.045,
+"end": 252.915
+},
+{
+"shot": "own_apts",
+"text": "Their own apartments had become escape routes.",
+"start": 252.915,
+"vs": 253.165,
+"ve": 256.353,
+"end": 256.223
+},
+{
+"shot": "officials_see",
+"text": "But officials could see those routes too.",
+"start": 256.223,
+"vs": 256.473,
+"ve": 259.113,
+"end": 258.983
+},
+{
+"shot": "bricked",
+"text": "Ground-floor windows were bricked up.",
+"start": 258.983,
+"vs": 259.233,
+"ve": 261.654,
+"end": 261.524
+},
+{
+"shot": "higher",
+"text": "Higher windows became the remaining openings.",
+"start": 261.524,
+"vs": 261.774,
+"ve": 264.805,
+"end": 264.675
+},
+{
+"shot": "every_section",
+"text": "Every section sealed made departure more difficult and potentially more dangerous.",
+"start": 264.675,
+"vs": 264.925,
+"ve": 269.816,
+"end": 269.886
+},
+{
+"shot": "number48",
+"text": "Ida Siekmann lived at Number forty-eight.",
+"start": 269.886,
+"vs": 270.136,
+"ve": 272.917,
+"end": 272.787
+},
+{
+"shot": "aug22",
+"text": "On August twenty-second, she threw belongings from her apartment toward the street below.",
+"start": 272.787,
+"vs": 273.037,
+"ve": 278.355,
+"end": 278.225
+},
+{
+"shot": "jumped",
+"text": "Then she jumped.",
+"start": 278.225,
+"vs": 278.475,
+"ve": 279.718,
+"end": 279.588
+},
+{
+"shot": "died",
+"text": "She died from the fall, one day before her fifty-ninth birthday.",
+"start": 279.588,
+"vs": 279.838,
+"ve": 283.601,
+"end": 283.471
+},
+{
+"shot": "sister_west",
+"text": "Her sister lived in West Berlin.",
+"start": 283.471,
+"vs": 283.721,
+"ve": 286.134,
+"end": 286.004
+},
+{
+"shot": "journey_escape",
+"text": "A journey that had once taken place through the city had become an escape attempt from an upper-floor window.",
+"start": 286.004,
+"vs": 286.254,
+"ve": 292.063,
+"end": 291.933
+},
+{
+"shot": "first_death",
+"text": "Siekmann became the first person to die at the Berlin Wall.",
+"start": 291.933,
+"vs": 292.183,
+"ve": 295.788,
+"end": 295.658
+},
+{
+"shot": "nine_days",
+"text": "The border had been closed for nine days.",
+"start": 295.658,
+"vs": 295.908,
+"ve": 298.695,
+"end": 298.765
+},
+{
+"shot": "continued_closing",
+"text": "The authorities continued closing the openings.",
+"start": 298.765,
+"vs": 299.015,
+"ve": 302.213,
+"end": 302.083
+},
+{
+"shot": "forced_leave",
+"text": "Residents of the border buildings were forced to leave their homes.",
+"start": 302.083,
+"vs": 302.333,
+"ve": 306.172,
+"end": 306.042
+},
+{
+"shot": "demolished",
+"text": "Many buildings were later demolished, removing the possibility of using them to cross.",
+"start": 306.042,
+"vs": 306.292,
+"ve": 311.299,
+"end": 311.169
+},
+{
+"shot": "facades_remain",
+"text": "Along Bernauer Strasse, sections of the ground-floor facades remained as part of the barrier.",
+"start": 311.169,
+"vs": 311.419,
+"ve": 316.469,
+"end": 316.339
+},
+{
+"shot": "absorbed",
+"text": "Places built for domestic life were absorbed into a system designed to prevent movement.",
+"start": 316.339,
+"vs": 316.589,
+"ve": 321.8,
+"end": 321.67
+},
+{
+"shot": "reshaped",
+"text": "The response to escape attempts repeatedly reshaped the border.",
+"start": 321.67,
+"vs": 321.92,
+"ve": 326.082,
+"end": 325.952
+},
+{
+"shot": "weakness",
+"text": "A weakness discovered by someone trying to leave became something for the authorities to eliminate.",
+"start": 325.952,
+"vs": 326.202,
+"ve": 331.542,
+"end": 331.412
+},
+{
+"shot": "harder",
+"text": "The city grew harder to cross as officials learned how people were crossing it.",
+"start": 331.412,
+"vs": 331.662,
+"ve": 336.227,
+"end": 336.297
+},
+{
+"shot": "underground",
+"text": "That struggle extended underground.",
+"start": 336.297,
+"vs": 336.547,
+"ve": 339.095,
+"end": 338.965
+},
+{
+"shot": "lines_beneath",
+"text": "Some West Berlin railway lines passed beneath East Berlin before returning to the West.",
+"start": 338.965,
+"vs": 339.215,
+"ve": 344.051,
+"end": 343.921
+},
+{
+"shot": "no_stop",
+"text": "After the closure, trains continued through certain eastern stations without stopping.",
+"start": 343.921,
+"vs": 344.171,
+"ve": 348.89,
+"end": 348.76
+},
+{
+"shot": "platforms",
+"text": "Passengers travelled slowly past deserted platforms guarded by armed men.",
+"start": 348.76,
+"vs": 349.01,
+"ve": 353.498,
+"end": 353.368
+},
+{
+"shot": "ghost_name",
+"text": "These became known as ghost stations.",
+"start": 353.368,
+"vs": 353.618,
+"ve": 356.455,
+"end": 356.325
+},
+{
+"shot": "sealed_above",
+"text": "Above ground, entrances were sealed and signs removed.",
+"start": 356.325,
+"vs": 356.575,
+"ve": 360.235,
+"end": 360.105
+},
+{
+"shot": "below_connected",
+"text": "Below ground, the tracks still connected places that the border was supposed to separate.",
+"start": 360.105,
+"vs": 360.355,
+"ve": 365.516,
+"end": 365.386
+},
+{
+"shot": "travel_through",
+"text": "Passengers could travel through part of East Berlin without being allowed to step onto its platforms.",
+"start": 365.386,
+"vs": 365.636,
+"ve": 371.226,
+"end": 371.096
+},
+{
+"shot": "tunnels",
+"text": "The authorities developed additional underground barriers, while would-be escapees continued looking for routes through the tunnels.",
+"start": 371.096,
+"vs": 371.346,
+"ve": 377.612,
+"end": 377.682
+},
+{
+"shot": "closeness",
+"text": "For separated families, physical closeness could make the division especially painful.",
+"start": 377.682,
+"vs": 377.932,
+"ve": 382.675,
+"end": 382.545
+},
+{
+"shot": "same_city",
+"text": "Someone could remain within the same city and still become inaccessible.",
+"start": 382.545,
+"vs": 382.795,
+"ve": 387.185,
+"end": 387.055
+},
+{
+"shot": "political_q",
+"text": "The border transformed visits into a political question.",
+"start": 387.055,
+"vs": 387.305,
+"ve": 390.924,
+"end": 390.794
+},
+{
+"shot": "who_cross",
+"text": "Who could cross?",
+"start": 390.794,
+"vs": 391.044,
+"ve": 392.333,
+"end": 392.203
+},
+{
+"shot": "conditions",
+"text": "Under what conditions?",
+"start": 392.203,
+"vs": 392.453,
+"ve": 394.235,
+"end": 394.105
+},
+{
+"shot": "how_long",
+"text": "For how long?",
+"start": 394.105,
+"vs": 394.355,
+"ve": 395.625,
+"end": 395.495
+},
+{
+"shot": "answers_changed",
+"text": "The answers changed over time and differed depending on where a person lived.",
+"start": 395.495,
+"vs": 395.745,
+"ve": 400.203,
+"end": 400.073
+},
+{
+"shot": "xmas63",
+"text": "For West Berliners seeking to visit relatives in East Berlin, an important opening finally came at Christmas in nineteen sixty-three.",
+"start": 400.073,
+"vs": 400.323,
+"ve": 407.496,
+"end": 407.366
+},
+{
+"shot": "months28",
+"text": "Twenty-eight months had passed since the closure.",
+"start": 407.366,
+"vs": 407.616,
+"ve": 410.754,
+"end": 410.624
+},
+{
+"shot": "permit",
+"text": "A negotiated permit agreement allowed family visits during a limited holiday period.",
+"start": 410.624,
+"vs": 410.874,
+"ve": 416.113,
+"end": 415.983
+},
+{
+"shot": "visits_stat",
+"text": "More than seven hundred thousand West Berliners made approximately one point two million visits.",
+"start": 415.983,
+"vs": 416.233,
+"ve": 421.349,
+"end": 421.219
+},
+{
+"shot": "scale",
+"text": "The scale reveals how much ordinary contact had been interrupted.",
+"start": 421.219,
+"vs": 421.469,
+"ve": 425.688,
+"end": 425.758
+},
+{
+"shot": "not_restore",
+"text": "But a permitted visit did not restore the old city.",
+"start": 425.758,
+"vs": 426.008,
+"ve": 429.306,
+"end": 429.176
+},
+{
+"shot": "dates_conditions",
+"text": "The agreement had dates and conditions. Further arrangements required negotiation.",
+"start": 429.176,
+"vs": 429.426,
+"ve": 434.629,
+"end": 434.499
+},
+{
+"shot": "goodbye",
+"text": "Families could meet, then face another goodbye governed by the border.",
+"start": 434.499,
+"vs": 434.749,
+"ve": 438.935,
+"end": 438.805
+},
+{
+"shot": "formidable",
+"text": "Meanwhile, the barrier itself became increasingly formidable.",
+"start": 438.805,
+"vs": 439.055,
+"ve": 442.987,
+"end": 442.857
+},
+{
+"shot": "layered",
+"text": "Barbed wire and early walls developed into a layered border system, with patrol routes, lighting, observation towers, and additional obstacles.",
+"start": 442.857,
+"vs": 443.107,
+"ve": 450.895,
+"end": 450.765
+},
+{
+"shot": "fatal",
+"text": "Crossing without permission could be fatal.",
+"start": 450.765,
+"vs": 451.015,
+"ve": 453.874,
+"end": 453.744
+},
+{
+"shot": "purpose",
+"text": "Its purpose was to stop people leaving East Berlin and East Germany through the western enclave.",
+"start": 453.744,
+"vs": 453.994,
+"ve": 459.562,
+"end": 459.432
+},
+{
+"shot": "elaborate",
+"text": "The system grew more elaborate because people continued trying.",
+"start": 459.432,
+"vs": 459.682,
+"ve": 463.601,
+"end": 463.471
+},
+{
+"shot": "escape_success",
+"text": "Each successful escape challenged the claim that the border was secure.",
+"start": 463.471,
+"vs": 463.721,
+"ve": 468.047,
+"end": 467.917
+},
+{
+"shot": "each_death",
+"text": "Each death showed the cost of enforcing it.",
+"start": 467.917,
+"vs": 468.167,
+"ve": 471.165,
+"end": 471.235
+},
+{
+"shot": "years28",
+"text": "The division lasted twenty-eight years.",
+"start": 471.235,
+"vs": 471.485,
+"ve": 474.254,
+"end": 474.124
+},
+{
+"shot": "children_grew",
+"text": "Children born after its construction grew up with closed streets and guarded boundaries as part of their city.",
+"start": 474.124,
+"vs": 474.374,
+"ve": 479.966,
+"end": 479.836
+},
+{
+"shot": "older_mem",
+"text": "For older residents, those same places carried memories of journeys that had once been simple.",
+"start": 479.836,
+"vs": 480.086,
+"ve": 485.139,
+"end": 485.009
+},
+{
+"shot": "nov9",
+"text": "Then, on November ninth, nineteen eighty-nine, another evening changed Berlin.",
+"start": 485.009,
+"vs": 485.259,
+"ve": 490.182,
+"end": 490.052
+},
+{
+"shot": "announcement",
+"text": "After months of mounting pressure, an announcement about new travel rules brought crowds to the checkpoints.",
+"start": 490.052,
+"vs": 490.302,
+"ve": 495.598,
+"end": 495.468
+},
+{
+"shot": "unprepared",
+"text": "The guards were unprepared for the numbers demanding passage.",
+"start": 495.468,
+"vs": 495.718,
+"ve": 499.329,
+"end": 499.199
+},
+{
+"shot": "opened",
+"text": "Under pressure, crossings opened.",
+"start": 499.199,
+"vs": 499.449,
+"ve": 501.853,
+"end": 501.723
+},
+{
+"shot": "walked_through",
+"text": "People walked through boundaries that had controlled their lives for decades.",
+"start": 501.723,
+"vs": 501.973,
+"ve": 506.06,
+"end": 506.13
+},
+{
+"shot": "concrete_longer",
+"text": "The concrete would take longer to remove.",
+"start": 506.13,
+"vs": 506.38,
+"ve": 509.155,
+"end": 509.025
+},
+{
+"shot": "reconnect",
+"text": "Reconnecting the city would take longer still.",
+"start": 509.025,
+"vs": 509.275,
+"ve": 512.359,
+"end": 512.229
+},
+{
+"shot": "choose_cross",
+"text": "But that night, people could begin doing something the border had denied them: choose to cross.",
+"start": 512.229,
+"vs": 512.479,
+"ve": 517.692,
+"end": 517.562
+},
+{
+"shot": "world_image",
+"text": "For the world, the Wall's opening became an image of the Cold War ending.",
+"start": 517.562,
+"vs": 517.812,
+"ve": 521.725,
+"end": 521.595
+},
+{
+"shot": "recovering",
+"text": "For Berliners, it also meant recovering individual journeys.",
+"start": 521.595,
+"vs": 521.845,
+"ve": 525.741,
+"end": 525.611
+},
+{
+"shot": "visit_rel",
+"text": "A visit to a relative.",
+"start": 525.611,
+"vs": 525.861,
+"ve": 527.909,
+"end": 527.779
+},
+{
+"shot": "walk_street",
+"text": "A walk along a familiar street.",
+"start": 527.779,
+"vs": 528.029,
+"ve": 530.387,
+"end": 530.257
+},
+{
+"shot": "childhood",
+"text": "A trip to somewhere remembered from childhood, or known only through someone else's stories.",
+"start": 530.257,
+"vs": 530.507,
+"ve": 535.704,
+"end": 535.574
+},
+{
+"shot": "aug61_perm",
+"text": "In August nineteen sixty-one, the authorities had turned those journeys into acts requiring permission.",
+"start": 535.574,
+"vs": 535.824,
+"ve": 541.391,
+"end": 541.261
+},
+{
+"shot": "waited_years",
+"text": "Some people waited years to make them again.",
+"start": 541.261,
+"vs": 541.511,
+"ve": 544.4,
+"end": 544.27
+},
+{
+"shot": "ida_never",
+"text": "Ida Siekmann never did.",
+"start": 544.27,
+"vs": 544.52,
+"ve": 546.629,
+"end": 549.449
+}
+]
+}

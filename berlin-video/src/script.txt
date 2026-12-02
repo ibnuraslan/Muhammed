@@ -1,0 +1,141 @@
+bern_door|On Bernauer Strasse in Berlin, a woman's front door has become a border crossing.
+apt_east|Her apartment stands in East Berlin.
+pavement_west|The pavement outside belongs to West Berlin.
+sister_visit|For years, she could step through that doorway and visit her sister on the other side of the city.
+door_sealed|Now the entrance has been sealed.
+ida_name|Her name is Ida Siekmann.
+ida_age|She is fifty-eight years old, and within days, she will try to leave through her window.
+across_berlin|Across Berlin, people are discovering the same terrifying change.
+relatives_still|Their relatives, workplaces, and familiar streets are still where they were yesterday.
+permission|But reaching them now requires permission.
+routes_vanish|And the routes around the guards are disappearing.
+
+date_card|It is August thirteenth, nineteen sixty-one.
+night_closing|During the night, East German security forces have begun closing the border around West Berlin.
+tear_roads|They tear up roads, erect barricades, and unroll barbed wire.
+armed_streets|Armed personnel stand beside streets that residents have crossed countless times before.
+not_formed|The concrete barrier remembered as the Berlin Wall does not appear fully formed that morning.
+develop_years|It will develop over days, then be expanded and reinforced for years.
+closure_first|The closure comes first.
+wake_discover|Berliners wake to discover that a political division has become a physical obstacle.
+decide|Those who reach the border must decide what to do while the barriers are still being assembled.
+wait_expl|Wait for an explanation?
+another_crossing|Try another crossing?
+leave_now|Or leave immediately, before the chance disappears?
+
+divided_since|Berlin had been divided since the end of the Second World War.
+allies_sectors|The victorious Allies occupied separate sectors of the city.
+soviet_east|The Soviet Union controlled the east.
+west_sectors|The United States, Britain, and France controlled the western sectors.
+cold_war|As the wartime alliance collapsed into the Cold War, those sectors became parts of opposing political systems.
+two_states|Two German states emerged in nineteen forty-nine.
+enclave|West Berlin remained a Western-controlled enclave surrounded by East German territory.
+east_centre|East Berlin became the centre of the East German government.
+not_severed|Yet the division had not entirely severed the city's daily life.
+still_crossed|People still crossed between its halves.
+relationships|Personal relationships and working routines extended across the sector boundary.
+route_west|For East Germans who wanted to leave permanently, Berlin also offered a route to the West.
+intolerable|That route had become intolerable to the East German leadership.
+
+drivers|Political repression, economic dissatisfaction, and personal circumstances drove people to leave.
+workforce|The departures threatened the state's workforce and its authority.
+demonstrated|Every person who settled in the West demonstrated that the government could not persuade everyone to remain.
+inner_1952|East Germany had already sealed much of its border with West Germany in nineteen fifty-two.
+opening|Berlin remained the opening.
+soviet_approval|With Soviet approval, the East German leadership prepared to close it.
+secrecy|The operation was organised in secrecy, leaving residents little opportunity to arrange their lives around what was coming.
+evening_choice|When the barriers appeared, an ordinary decision made the previous evening, where to spend the night, could suddenly have consequences far beyond the morning.
+
+households|The first practical consequences reached deep into households.
+fifty_thousand|More than fifty thousand East Berliners were cut off from their workplaces in the West.
+jobs_not_moved|Their jobs had not moved. The route to them had closed.
+families_problem|Across the city, families confronted the same problem in different forms.
+depended|Visiting someone, getting to work, or following a familiar journey now depended on which side of the barrier a person occupied.
+transport|The closure also divided a transport network built to carry people through a connected city.
+rail_map|A railway map could still show a destination nearby.
+no_guarantee|It no longer guaranteed that a passenger could reach it.
+
+bern_geo|On Bernauer Strasse, the geography made the consequences especially brutal.
+south_side|The buildings along the southern side stood in the Soviet sector.
+pavement_french|The pavement directly in front belonged to the French sector.
+inside_outside|A person could be in East Berlin while standing inside a building, then reach West Berlin by stepping outside.
+windows_used|Once the authorities blocked the entrances, residents began using the windows.
+photographs|Photographs captured people climbing down or jumping toward the western pavement.
+own_apts|Their own apartments had become escape routes.
+officials_see|But officials could see those routes too.
+bricked|Ground-floor windows were bricked up.
+higher|Higher windows became the remaining openings.
+every_section|Every section sealed made departure more difficult and potentially more dangerous.
+
+number48|Ida Siekmann lived at Number forty-eight.
+aug22|On August twenty-second, she threw belongings from her apartment toward the street below.
+jumped|Then she jumped.
+died|She died from the fall, one day before her fifty-ninth birthday.
+sister_west|Her sister lived in West Berlin.
+journey_escape|A journey that had once taken place through the city had become an escape attempt from an upper-floor window.
+first_death|Siekmann became the first person to die at the Berlin Wall.
+nine_days|The border had been closed for nine days.
+
+continued_closing|The authorities continued closing the openings.
+forced_leave|Residents of the border buildings were forced to leave their homes.
+demolished|Many buildings were later demolished, removing the possibility of using them to cross.
+facades_remain|Along Bernauer Strasse, sections of the ground-floor facades remained as part of the barrier.
+absorbed|Places built for domestic life were absorbed into a system designed to prevent movement.
+reshaped|The response to escape attempts repeatedly reshaped the border.
+weakness|A weakness discovered by someone trying to leave became something for the authorities to eliminate.
+harder|The city grew harder to cross as officials learned how people were crossing it.
+
+underground|That struggle extended underground.
+lines_beneath|Some West Berlin railway lines passed beneath East Berlin before returning to the West.
+no_stop|After the closure, trains continued through certain eastern stations without stopping.
+platforms|Passengers travelled slowly past deserted platforms guarded by armed men.
+ghost_name|These became known as ghost stations.
+sealed_above|Above ground, entrances were sealed and signs removed.
+below_connected|Below ground, the tracks still connected places that the border was supposed to separate.
+travel_through|Passengers could travel through part of East Berlin without being allowed to step onto its platforms.
+tunnels|The authorities developed additional underground barriers, while would-be escapees continued looking for routes through the tunnels.
+
+closeness|For separated families, physical closeness could make the division especially painful.
+same_city|Someone could remain within the same city and still become inaccessible.
+political_q|The border transformed visits into a political question.
+who_cross|Who could cross?
+conditions|Under what conditions?
+how_long|For how long?
+answers_changed|The answers changed over time and differed depending on where a person lived.
+xmas63|For West Berliners seeking to visit relatives in East Berlin, an important opening finally came at Christmas in nineteen sixty-three.
+months28|Twenty-eight months had passed since the closure.
+permit|A negotiated permit agreement allowed family visits during a limited holiday period.
+visits_stat|More than seven hundred thousand West Berliners made approximately one point two million visits.
+scale|The scale reveals how much ordinary contact had been interrupted.
+
+not_restore|But a permitted visit did not restore the old city.
+dates_conditions|The agreement had dates and conditions. Further arrangements required negotiation.
+goodbye|Families could meet, then face another goodbye governed by the border.
+formidable|Meanwhile, the barrier itself became increasingly formidable.
+layered|Barbed wire and early walls developed into a layered border system, with patrol routes, lighting, observation towers, and additional obstacles.
+fatal|Crossing without permission could be fatal.
+purpose|Its purpose was to stop people leaving East Berlin and East Germany through the western enclave.
+elaborate|The system grew more elaborate because people continued trying.
+escape_success|Each successful escape challenged the claim that the border was secure.
+each_death|Each death showed the cost of enforcing it.
+
+years28|The division lasted twenty-eight years.
+children_grew|Children born after its construction grew up with closed streets and guarded boundaries as part of their city.
+older_mem|For older residents, those same places carried memories of journeys that had once been simple.
+nov9|Then, on November ninth, nineteen eighty-nine, another evening changed Berlin.
+announcement|After months of mounting pressure, an announcement about new travel rules brought crowds to the checkpoints.
+unprepared|The guards were unprepared for the numbers demanding passage.
+opened|Under pressure, crossings opened.
+walked_through|People walked through boundaries that had controlled their lives for decades.
+
+concrete_longer|The concrete would take longer to remove.
+reconnect|Reconnecting the city would take longer still.
+choose_cross|But that night, people could begin doing something the border had denied them: choose to cross.
+world_image|For the world, the Wall's opening became an image of the Cold War ending.
+recovering|For Berliners, it also meant recovering individual journeys.
+visit_rel|A visit to a relative.
+walk_street|A walk along a familiar street.
+childhood|A trip to somewhere remembered from childhood, or known only through someone else's stories.
+aug61_perm|In August nineteen sixty-one, the authorities had turned those journeys into acts requiring permission.
+waited_years|Some people waited years to make them again.
+ida_never|Ida Siekmann never did.
