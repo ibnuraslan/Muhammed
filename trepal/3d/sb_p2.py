@@ -43,12 +43,13 @@ def s01(out):
 
 @shot("P2-02")
 def s02(out):
+    """Peggy pushes herself up from the sofa, one hand on its arm; Pye hurries in from the kitchen doorway."""
     L = T.living_room()
-    p = tk.Fig("peggy", "woman", "w_blouse").place((-0.6, 1.3, 0), 160).stand(lean=26, weight="L", look=(30, 0))
-    p.reach("L", (-1.05, 1.9, 0.62), elbow=(-0.4, 0.3, -1))
-    y = tk.Fig("pye", "man", "work").place((-2.2, -1.2, 0), 210).walk(0.3)
-    rk.camera((2.4, -1.8, 1.6), (-1.0, 1.0, 0.9), lens=32)
-    return finish(out, center=(-1, 0.5, 0), extent=6, fig_target=(-0.8, 1.0, 1.0), luma=17)
+    p = tk.Fig("peggy", "woman", "w_blouse").place((-0.62, 1.22, 0), 0).stand(lean=30, weight="L", look=(30, 0))
+    p.reach("R", (-0.93, 1.7, 0.66), elbow=(0.6, 0.3, -1))
+    y = tk.Fig("pye", "man", "work").place((-1.55, 0.05, 0), -40).walk(0.3)
+    rk.camera((1.9, -1.6, 1.55), (-0.9, 1.0, 0.9), lens=30)
+    return finish(out, center=(-0.8, 0.8, 0), extent=6, fig_target=(-0.9, 0.8, 1.0), luma=17)
 
 
 @shot("P2-03")
