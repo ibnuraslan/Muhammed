@@ -28,10 +28,10 @@ def finish(path, center=(0, 0, 0), extent=8.0, fig_target=None, luma=14.0, key_f
 def alt_world(lit_trepal=False, lit_carr=False, grove=True, dress=True, seed=0):
     """ALT: the two lots on the sandy grove road (Carr house left, Trepal house right, hedge between)."""
     P = rk.M()
-    sand = T.tex("dense_sand", 0.25, (0.9, 0.85, 0.75)); grass = T.tex("sparse_grass", 0.3)
+    sand = T.tex("dense_sand", 0.25, (0.62, 0.64, 0.62)); grass = T.tex("sparse_grass", 0.3, (0.7, 0.78, 0.7))
     gm = T.mixed("yard", sand, grass)
     T.ground("ground", (0, 0), (120, 100), gm)
-    T.ground("road", (0, -15), (120, 5), T.tex("gravelly_sand", 0.3, (0.8, 0.75, 0.65)), z=0.01)
+    T.ground("road", (0, -15), (120, 5), T.tex("gravelly_sand", 0.3, (0.55, 0.56, 0.55)), z=0.01)
     g1, carr = T.ranch_house("carr", (-9, 0, 0), 0, lit=lit_carr, seed=1)
     g2, trep = T.ranch_house("trepal", (13, 3, 0), 0, w=12, d=8.5, carport=False, porch=False, lit=lit_trepal,
                              wall_tint=(0.85, 0.86, 0.82), seed=2)
