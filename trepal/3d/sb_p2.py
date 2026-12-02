@@ -273,22 +273,18 @@ def beaker(loc, h=0.14, r=0.045, water=0.6):
 
 @shot("P2-19")
 def s19(out):
-    """Side-on: white crystals drop into a beaker of clear water and vanish; dark backdrop, rim-lit glass."""
-    bench_scene()
+    """Product-shot macro: a clear beaker of water against a soft pale backdrop; white crystals fall in and vanish."""
+    T.box("sweep", (0, 0.5, 0.94), (3, 0.02, 1.6), rk.mat("sweep", (0.55, 0.53, 0.5), 0.9))
+    T.box("table", (0, 0, 0.92), (3, 1.2, 0.04), rk.mat("sweep_floor", (0.5, 0.48, 0.45), 0.85))
     beaker((0, -0.1, 0.94))
-    crys = rk.mat("crystal", (0.95, 0.95, 0.92), 0.25, emit=(0.9, 0.9, 0.85), estr=0.4)
+    crys = rk.mat("crystal", (0.92, 0.92, 0.9), 0.3)
     rng = random.Random(3)
-    for i in range(10):
-        T.box("crystal", (rng.uniform(-0.01, 0.01), -0.1 + rng.uniform(-0.008, 0.008), 0.94 + 0.16 + i * 0.018), (0.005, 0.005, 0.005), crys, rot=(rng.random(), rng.random(), 0))
-    for i in range(5):   # dissolving: faint just under the surface
-        T.box("cryst_d", (rng.uniform(-0.015, 0.015), -0.1, 0.94 + 0.075 - i * 0.008), (0.003, 0.003, 0.003), rk.mat("cryst_fade", (0.9, 0.9, 0.88), 0.3, alpha=0.35), rot=(rng.random(), 0, 0))
-    for nm, loc, tgt, e in (("rim_l", (-0.35, 0.35, 1.2), (0, -0.1, 1.0), 40), ("rim_r", (0.35, 0.35, 1.2), (0, -0.1, 1.0), 40), ("key", (-0.5, -0.7, 1.3), (0, -0.1, 1.02), 12)):
-        l = rk.area(nm, loc, tgt, 0.25, e, (1.0, 0.9, 0.75)); l.visible_camera = False
-    for o in bpy.data.objects:
-        if o.name == "bg_wall":
-            o.data.materials.clear(); o.data.materials.append(rk.mat("bg_dark", (0.02, 0.02, 0.02), 0.8))
-    rk.camera((0.0, -0.95, 1.06), (0, -0.1, 1.04), lens=65, fstop=5.6)
-    return finish(out, center=(0, 0, 1), extent=2, luma=18)
+    for i in range(9):
+        T.box("crystal", (rng.uniform(-0.01, 0.01), -0.1 + rng.uniform(-0.006, 0.006), 0.94 + 0.17 + i * 0.02), (0.006, 0.006, 0.006), crys, rot=(rng.random(), rng.random(), 0))
+    bg = rk.area("bg_light", (0, 0.1, 1.9), (0, 0.5, 1.0), 1.2, 90, (1.0, 0.85, 0.65)); bg.visible_camera = False
+    k = rk.area("key", (-0.5, -0.6, 1.3), (0, -0.1, 1.02), 0.4, 10, (1.0, 0.9, 0.75)); k.visible_camera = False
+    rk.camera((0.0, -0.9, 1.04), (0, -0.1, 1.04), lens=70, fstop=8.0)
+    return finish(out, center=(0, 0, 1), extent=2, luma=30)
 
 
 @shot("P2-20")
@@ -307,8 +303,9 @@ def s21(out):
     T.exp_slab()
     # two icon tiles (tongue / nose shapes as simple engraved words on tiles), both dimmed with a bar across
     for i, (x, lab) in enumerate(((-0.45, "TASTE"), (0.45, "SMELL"))):
-        T.tile(f"ic{i}", (x, 0, 0), lab, size=(0.75, 0.5, 0.1), dim=True, font_size=0.12)
-        T.box(f"bar{i}", (x, 0, 0.112), (0.78, 0.022, 0.012), T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6))
+        T.tile(f"ic{i}", (x, 0, 0), lab, size=(0.8, 0.5, 0.1), dim=True, font_size=0.15)
+        bpy.data.objects[f"ic{i}_txt"].data.materials[0] = rk.mat("tile_ink_light", (0.85, 0.85, 0.82), 0.5)
+        T.box(f"bar{i}", (x, 0, 0.113), (0.7, 0.012, 0.008), T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6))
     rk.camera((0, -1.9, 2.0), (0, 0, 0), lens=40)
     return exp_finish(out)
 
