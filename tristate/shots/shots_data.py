@@ -168,3 +168,21 @@ try:
     PARTS.update(_P)
 except ImportError:
     pass
+
+
+# Second shots of long VO segments: each is its own composition (new scale or subject), never a re-angle.
+NOSPLIT = {"P1-34"}
+BALT = {
+    "P1-09b": dict(kind="CIN", cam="POV PUSH round the corner",
+                   act="His point of view: the white 1,000-gallon propane tank on its blocks at the edge of the woods, nobody about."),
+    "P1-12b": dict(kind="MAC", cam="GROUND-LEVEL MACRO SLIDE",
+                   act="Inches above the leaf litter: a tarp's weighted edge, a stone on its hem, leaves on the plastic; the human-length shape rises beyond."),
+    "P1-24b": dict(kind="MAC", cam="MACRO ORBIT on the badge",
+                   act="The sheriff's six-point star close: ball tips, raised rim, seal; the yellow line arrives at it."),
+    "P1-38b": dict(kind="MAC", cam="LOW TILT UP to the cap",
+                   act="The flue's rain cap against the dusk sky: cold steel, rust streaks, guy wire; no smoke at all."),
+    "P1-39b": dict(kind="MAC", cam="FLOOR-LEVEL RACK along the tags",
+                   act="Ground level inside the shed: one manila tag on a string in focus, the row of covered shapes soft behind it."),
+    "P1-44b": dict(kind="CIN", cam="SLOW PUSH at the tree line",
+                   act="A flood light on its stand throws white light into the pines; a recovery worker in coveralls stands at the edge of the woods."),
+}

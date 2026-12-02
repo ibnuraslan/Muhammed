@@ -297,13 +297,19 @@ def P1_24():
     import exp as X
     X.slab((10, 6))
     X.desk_phone((-3.4, -0.2, 0), 5.0, rz=20)
-    X.office_building((0.2, 0.8, 0), 0.065, hot=True)
+    ob = X.office_building((0.2, 0.8, 0), 0.065, hot=False)
+    bpy.context.view_layer.update()
+    W, D, H = 24 * 0.065, 14 * 0.065, (4 * 3.6 + 0.8) * 0.065
+    for (dx, dy, sx, sy) in ((0, -D / 2 - 0.013, W + 0.05, 0.02), (0, D / 2 + 0.013, W + 0.05, 0.02), (W / 2 + 0.013, 0, 0.02, D + 0.05), (-W / 2 - 0.013, 0, 0.02, D + 0.05)):
+        T.box("epa_rim", (0.2 + dx, 0.8 + dy, H + 0.01), (sx, sy, 0.025), X.HOT)
+    T.box("epa_door_glow", (0.2, 0.8 - D / 2 - 0.02, 0.15), (0.35, 0.01, 0.2), X.HOT)
+    T.point("epa_glow", (0.2, 0.8 - D / 2 - 0.4, 0.4), 15, (0.85, 1.0, 0.2), soft=0.2)
     X.sheriff_badge((3.5, -0.3, 0.02), 11.0, rz=-10)
     X.line((-2.6, -0.1), (-0.9, 0.2), z=0.03); X.line((1.4, 0.2), (2.9, -0.2), z=0.03)
     for (x, y) in ((-4.2, 1.8), (-1.6, 2.2), (2.2, 2.0), (4.3, 1.4)):
         TS.tree((x, y), 1.2, x * 40, var=int(abs(x) * 3) % 6)
     X.restyle_instances()
-    return dict(cams=[((0, -4.8, 6.4), (0, 0.3, 0), 32), ((3.0, -1.6, 1.0), (3.5, -0.3, 0.1), 50, 2.8)], clip=False)
+    return dict(cams=[((0, -5.6, 4.4), (0, 0.4, 0.3), 32), ((3.0, -1.6, 1.0), (3.5, -0.3, 0.1), 50, 2.8)], clip=False)
 
 
 def P1_25():
@@ -375,15 +381,17 @@ def P1_31():
 
 
 def P1_32():
+    """The white cargo van, sliding door open on the passenger side: covered shapes inside, the deputy's flashlight on them."""
     tsp()
-    vn = bpy.data.objects.get("van")
-    for i in range(2):
-        s = TS.sheet(f"van_cov{i}", (0, 0), 0, L=1.7, Wd=0.9, drape=0.15, mat=TS.cloth_white(), gz=0.37)
-        s.parent = vn; s.location = (-0.9 + i * 0.0, -0.4 + i * 0.75, 0.37)
-    f = stander("deputy", (-13.0, -5.9), 160, name="dep1", act=torch_pose((-14.2, -4.4, 1.0)))
-    torch(f, (-14.6, -3.4, 0.6))
-    T.look((-14, -4.5, 1), 8, **MORN)
-    return dict(cams=[((-17.8, -8.6, 1.7), (-14.2, -4.0, 1.1), 32)])
+    vn = bpy.data.objects.get("van"); bpy.context.view_layer.update(); M = vn.matrix_world
+    for i, y in enumerate((-0.35, 0.35)):
+        bg = TS.body_bag(f"van_bag{i}", (0, 0), 0, L=1.8, z0=0.44); bg.parent = vn; bg.location = (-0.9, y, 0.44); bg.rotation_euler = (0, 0, 0)
+    dp = M @ V((-0.3, -2.6, 0)); hd = math.degrees(math.atan2((M @ V((-0.4, 0, 0)) - dp).y, (M @ V((-0.4, 0, 0)) - dp).x))
+    f = stander("deputy", (dp.x, dp.y), hd, name="dep1", act=torch_pose(tuple(M @ V((-0.4, -0.6, 1.0)))))
+    torch(f, tuple(M @ V((-0.8, 0.0, 0.6))), energy=900, size=30)
+    T.spot("van_cool", tuple(M @ V((1.5, -4.5, 3.0))), tuple(M @ V((-0.3, -1.0, 1.1))), 1200, (0.85, 0.9, 1.0), 40, 0.6)
+    T.look(tuple(M @ V((-0.3, -1.0, 1.0))), 8, **MORN)
+    return dict(cams=[(tuple(M @ V((2.6, -5.4, 1.6))), tuple(M @ V((-0.4, -0.6, 1.0))), 30)])
 
 
 def P1_33():
@@ -399,16 +407,18 @@ def P1_33():
         st.finish(density=0.0)
         objs = T._restyle(m, "detective" if i else "deputy"); T.ST["figs"].append(dict(m=m, st=st, objs=objs, name=m.name))
     T.spot("torch_a", (-0.4, -1.9, 1.3), (0.0, -0.6, 0.5), 900, (1.0, 0.92, 0.8), 30)
-    T.spot("box_key", (0.8, -2.4, 2.4), (0.2, -0.6, 0.4), 900, (1.0, 0.85, 0.65), 45, 0.6)
+    T.spot("box_key", (0.8, -2.4, 2.4), (0.2, -0.6, 0.4), 2500, (1.0, 0.88, 0.7), 50, 0.6)
+    T.area("box_fill", (-1.5, -3.0, 1.6), (0.2, -0.6, 0.4), 1.5, 300, (0.9, 0.92, 1.0))
     T.look((0.2, -1, 0.6), 5, fill=0.5, moon=0.4)
     return dict(cams=[((1.6, -2.9, 1.3), (0.2, -0.7, 0.5), 30)], luma=(11, 19))
 
 
 def P1_34():
     shd()
-    T.spot("torch_a", (0.2, -2.3, 1.2), (0.6, -0.9, 0.42), 900, (1.0, 0.92, 0.8), 40)
+    T.spot("torch_a", (0.2, -2.3, 1.2), (0.9, -0.9, 0.4), 2500, (1.0, 0.92, 0.8), 40)
+    T.area("tag_fill", (1.9, -2.0, 0.9), (1.22, -0.92, 0.38), 0.6, 120, (0.9, 0.92, 1.0))
     T.look((0, -0.8, 0.5), 3, fill=0.5, moon=0.4)
-    return dict(cams=[((1.55, -1.5, 0.55), (1.22, -0.92, 0.38), 50, 2.4), ((-0.95, -1.45, 0.62), (-0.62, -0.9, 0.46), 50, 2.4)], luma=(10, 18))
+    return dict(cams=[((1.75, -1.75, 0.8), (1.0, -0.85, 0.4), 40, 3.5)])
 
 
 # ============================================================================ funerals

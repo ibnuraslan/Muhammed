@@ -127,8 +127,8 @@
     "words": 5,
     "set": "TSP",
     "kind": "CIN",
-    "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: He walks along the back wall past drums and a rusted hand truck toward the propane tank.",
+    "cam": "POV PUSH round the corner",
+    "act": "His point of view: the white 1,000-gallon propane tank on its blocks at the edge of the woods, nobody about.",
     "ov": "",
     "sfx": "footsteps, gravel"
    },
@@ -178,9 +178,9 @@
     "vo": "have been left outside.",
     "words": 4,
     "set": "TSP",
-    "kind": "CIN",
-    "cam": "CUT CLOSER, side 3/4, drift R",
-    "act": "Second angle on the same beat: The tree line behind the building: several sheet- and tarp-covered shapes lie among the leaves; he is small at the edge.",
+    "kind": "MAC",
+    "cam": "GROUND-LEVEL MACRO SLIDE",
+    "act": "Inches above the leaf litter: a tarp's weighted edge, a stone on its hem, leaves on the plastic; the human-length shape rises beyond.",
     "ov": "",
     "sfx": "low string swell"
    },
@@ -347,9 +347,9 @@
     "vo": "to the Environmental Protection Agency.",
     "words": 5,
     "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Blue-grey slab: a phone, an EPA office block and a sheriff's star; a #E3FF00 line runs phone -> EPA -> sheriff.",
+    "kind": "MAC",
+    "cam": "MACRO ORBIT on the badge",
+    "act": "The sheriff's six-point star close: ball tips, raised rim, seal; the yellow line arrives at it.",
     "ov": "",
     "sfx": "line draw, phone ring"
    },
@@ -473,27 +473,14 @@
    {
     "id": "P1-34",
     "t0": 84.21,
-    "dur": 2.09,
-    "vo": "a partially mummified man",
-    "words": 4,
+    "dur": 4.18,
+    "vo": "a partially mummified man still wearing a suit.",
+    "words": 8,
     "set": "SHD",
     "kind": "MAC",
     "cam": "MACRO SLIDE along the box",
     "act": "The box lid's edge and a dark suit-cloth cuff barely visible in the gap; an evidence tag tied to the handle. Nothing else shown.",
     "ov": "phrase(text=\"still wearing a suit\")",
-    "sfx": "typewriter keys"
-   },
-   {
-    "id": "P1-34b",
-    "t0": 86.3,
-    "dur": 2.09,
-    "vo": "still wearing a suit.",
-    "words": 4,
-    "set": "SHD",
-    "kind": "MAC",
-    "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: The box lid's edge and a dark suit-cloth cuff barely visible in the gap; an evidence tag tied to the handle. Nothing else shown.",
-    "ov": "",
     "sfx": "typewriter keys"
    },
    {
@@ -555,9 +542,9 @@
     "vo": "here to be cremated.",
     "words": 4,
     "set": "TSP",
-    "kind": "CIN",
-    "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: The crematory building at dusk; the steel chimney stack cold, no smoke.",
+    "kind": "MAC",
+    "cam": "LOW TILT UP to the cap",
+    "act": "The flue's rain cap against the dusk sky: cold steel, rust streaks, guy wire; no smoke at all.",
     "ov": "",
     "sfx": "wind; music thins"
    },
@@ -581,9 +568,9 @@
     "vo": "have been left behind.",
     "words": 4,
     "set": "SHD",
-    "kind": "CIN",
-    "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: Inside the storage building: a row of covered shapes, tags hanging; we pull back until the door frame closes the shot.",
+    "kind": "MAC",
+    "cam": "FLOOR-LEVEL RACK along the tags",
+    "act": "Ground level inside the shed: one manila tag on a string in focus, the row of covered shapes soft behind it.",
     "ov": "",
     "sfx": "silence, one heartbeat-like low hit"
    },
@@ -660,8 +647,8 @@
     "words": 4,
     "set": "TSP",
     "kind": "CIN",
-    "cam": "CUT CLOSER, side 3/4, drift R",
-    "act": "Second angle on the same beat: Above the pines at dusk: flood lights in the woods, figures in white working between the trees.",
+    "cam": "SLOW PUSH at the tree line",
+    "act": "A flood light on its stand throws white light into the pines; a recovery worker in coveralls stands at the edge of the woods.",
     "ov": "",
     "sfx": "generator, radio"
    },
@@ -747,7 +734,7 @@
     "set": "MRG",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: Morgue tent: the numbered tags on a row of covered body bags, out of focus beyond the first.",
+    "act": "Cutaway: Morgue tent: the numbered tags on a row of covered body bags, out of focus beyond the first.",
     "ov": "",
     "sfx": "generator hum"
    },
@@ -812,7 +799,7 @@
     "set": "OFF",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: An investigator's desk at the temporary morgue: a file folder and a numbered tag beside a phone receiver lifted.",
+    "act": "Cutaway: An investigator's desk at the temporary morgue: a file folder and a numbered tag beside a phone receiver lifted.",
     "ov": "",
     "sfx": "phone ring cut short"
    },
@@ -851,7 +838,7 @@
     "set": "SHD",
     "kind": "CIN",
     "cam": "CUT CLOSER, side 3/4, drift R",
-    "act": "Second angle on the same beat: Inside the storage building: one covered shape, a hospital tag on a string catching a flashlight beam.",
+    "act": "Cutaway: Inside the storage building: one covered shape, a hospital tag on a string catching a flashlight beam.",
     "ov": "",
     "sfx": "low hit"
    },
@@ -903,7 +890,7 @@
     "set": "LAB",
     "kind": "MAC",
     "cam": "MACRO, second detail, rack focus",
-    "act": "Second angle on the same beat: Coarse charred wood chips and grey grit spread on a paper sheet under a lamp; the ONE accent: a single charred chip lit warm.",
+    "act": "Cutaway: Coarse charred wood chips and grey grit spread on a paper sheet under a lamp; the ONE accent: a single charred chip lit warm.",
     "ov": "",
     "sfx": "dry crackle"
    },
@@ -929,7 +916,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "CUT CLOSER, side 3/4, drift R",
-    "act": "Second angle on the same beat: The open urn on the kitchen table; the man stands back from it, one hand on the chair back.",
+    "act": "Cutaway: The open urn on the kitchen table; the man stands back from it, one hand on the chair back.",
     "ov": "",
     "sfx": "fridge hum"
    },
@@ -955,7 +942,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: Dusk, the crematory building seen through the pines, the chimney cold.",
+    "act": "Cutaway: Dusk, the crematory building seen through the pines, the chimney cold.",
     "ov": "",
     "sfx": "wind"
    },
@@ -1033,7 +1020,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Blue-grey slab: a small clay figure on one side, an urn on the other; the figure is lifted away and the urn glows #E3FF00 alone.",
+    "act": "Cutaway: Blue-grey slab: a small clay figure on one side, an urn on the other; the figure is lifted away and the urn glows #E3FF00 alone.",
     "ov": "",
     "sfx": "soft whoosh"
    },
@@ -1059,7 +1046,7 @@
     "set": "SHD",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: The storage building: rows of covered shapes; the doorway light narrows as the door swings shut.",
+    "act": "Cutaway: The storage building: rows of covered shapes; the doorway light narrows as the door swings shut.",
     "ov": "",
     "sfx": "door groan, latch"
    },
@@ -1085,7 +1072,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Blue-grey slab: the whole chain laid out as small models - a house, a funeral home, a road, the crematory.",
+    "act": "Cutaway: Blue-grey slab: the whole chain laid out as small models - a house, a funeral home, a road, the crematory.",
     "ov": "",
     "sfx": "low pulse"
    },
@@ -1111,7 +1098,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, push closer on the key object",
-    "act": "Second angle on the same beat: A small hearse model travels the road from the funeral home to the crematory; its path draws in #E3FF00.",
+    "act": "Cutaway: A small hearse model travels the road from the funeral home to the crematory; its path draws in #E3FF00.",
     "ov": "",
     "sfx": "tick, engine-like hum"
    },
@@ -1163,7 +1150,7 @@
     "set": "FUN",
     "kind": "CIN",
     "cam": "CUT CLOSER, side 3/4, drift R",
-    "act": "Second angle on the same beat: Funeral home garage at night: a covered stretcher rolled toward the rear door of a removal van.",
+    "act": "Cutaway: Funeral home garage at night: a covered stretcher rolled toward the rear door of a removal van.",
     "ov": "",
     "sfx": "wheels, van door"
    },
@@ -1254,7 +1241,7 @@
     "set": "FUN",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).",
+    "act": "Cutaway: A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).",
     "ov": "",
     "sfx": "gravel, van door"
    },
@@ -1267,7 +1254,7 @@
     "set": "FUN",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).",
+    "act": "Cutaway: A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).",
     "ov": "",
     "sfx": "gravel, van door"
    },
@@ -1306,7 +1293,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: One small tag on the chain lit #E3FF00; everything else dims.",
+    "act": "Cutaway: One small tag on the chain lit #E3FF00; everything else dims.",
     "ov": "",
     "sfx": "single tone, silence"
    }
@@ -1353,7 +1340,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: An empty hospital corridor at night, a door half open with soft light beyond.",
+    "act": "Cutaway: An empty hospital corridor at night, a door half open with soft light beyond.",
     "ov": "",
     "sfx": "monitor beep fades"
    },
@@ -1418,7 +1405,7 @@
     "set": "FUN",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: The father's hand rests on the mother's shoulder; the mother picks up the pen (seen from the side, no faces).",
+    "act": "Cutaway: The father's hand rests on the mother's shoulder; the mother picks up the pen (seen from the side, no faces).",
     "ov": "",
     "sfx": "pen lifted"
    },
@@ -1483,7 +1470,7 @@
     "set": "HOM",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: The plain black plastic container on the porch table, name label blank.",
+    "act": "Cutaway: The plain black plastic container on the porch table, name label blank.",
     "ov": "",
     "sfx": "crickets"
    },
@@ -1522,7 +1509,7 @@
     "set": "TSP",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: Crime-scene tape snapping in the wind between two pines, the building soft behind.",
+    "act": "Cutaway: Crime-scene tape snapping in the wind between two pines, the building soft behind.",
     "ov": "",
     "sfx": "tape flutter"
    },
@@ -1548,7 +1535,7 @@
     "set": "CRE",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: Crematory interior: the steel retort, its heavy door closed, a single bulb above.",
+    "act": "Cutaway: Crematory interior: the steel retort, its heavy door closed, a single bulb above.",
     "ov": "",
     "sfx": "metal ticks, cold hum"
    },
@@ -1561,7 +1548,7 @@
     "set": "CRE",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: Crematory interior: the steel retort, its heavy door closed, a single bulb above.",
+    "act": "Cutaway: Crematory interior: the steel retort, its heavy door closed, a single bulb above.",
     "ov": "",
     "sfx": "metal ticks, cold hum"
    },
@@ -1587,7 +1574,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: A young man in a work shirt walks across the property toward the office (back to camera).",
+    "act": "Cutaway: A young man in a work shirt walks across the property toward the office (back to camera).",
     "ov": "",
     "sfx": "footsteps, birds"
    },
@@ -1613,7 +1600,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: The office building with a plain business sign board on the wall (lettering handled in post).",
+    "act": "Cutaway: The office building with a plain business sign board on the wall (lettering handled in post).",
     "ov": "",
     "sfx": "wind"
    },
@@ -1639,7 +1626,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "CUT CLOSER, side 3/4, drift R",
-    "act": "Second angle on the same beat: The rural road past the property: a church, a few houses, a pickup driving by.",
+    "act": "Cutaway: The rural road past the property: a church, a few houses, a pickup driving by.",
     "ov": "",
     "sfx": "truck passes"
    },
@@ -1665,7 +1652,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: A neighbour's porch across the road at dusk, an empty rocking chair moving slightly.",
+    "act": "Cutaway: A neighbour's porch across the road at dusk, an empty rocking chair moving slightly.",
     "ov": "",
     "sfx": "rocker creak"
    },
@@ -1691,7 +1678,7 @@
     "set": "FUN",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: A handshake between a funeral director and the young operator at a van's rear door (hands at mid-shot, no faces).",
+    "act": "Cutaway: A handshake between a funeral director and the young operator at a van's rear door (hands at mid-shot, no faces).",
     "ov": "",
     "sfx": "soft tone"
    },
@@ -1717,7 +1704,7 @@
     "set": "OFF",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: An interview room: an investigator across a table from the young operator (both seen side-on, faces in shadow).",
+    "act": "Cutaway: An interview room: an investigator across a table from the young operator (both seen side-on, faces in shadow).",
     "ov": "",
     "sfx": "room tone"
    },
@@ -1756,7 +1743,7 @@
     "set": "CRE",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: Investigators with a technician stand in front of the retort, the door now open on a dark chamber.",
+    "act": "Cutaway: Investigators with a technician stand in front of the retort, the door now open on a dark chamber.",
     "ov": "",
     "sfx": "boots on concrete"
    },
@@ -1808,7 +1795,7 @@
     "set": "CRE",
     "kind": "CIN",
     "cam": "CUT CLOSER, side 3/4, drift R",
-    "act": "Second angle on the same beat: The retort running, its glow on the cracked concrete floor; the investigators step back.",
+    "act": "Cutaway: The retort running, its glow on the cracked concrete floor; the investigators step back.",
     "ov": "",
     "sfx": "furnace roar settles"
    },
@@ -1834,7 +1821,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, push closer on the key object",
-    "act": "Second angle on the same beat: Blue-grey slab: a furnace model with a broken-link icon; the icon fades out, the furnace glows #E3FF00.",
+    "act": "Cutaway: Blue-grey slab: a furnace model with a broken-link icon; the icon fades out, the furnace glows #E3FF00.",
     "ov": "",
     "sfx": "tone"
    },
@@ -1860,7 +1847,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: The chain again: bodies arriving at the crematory model, one after another.",
+    "act": "Cutaway: The chain again: bodies arriving at the crematory model, one after another.",
     "ov": "",
     "sfx": "ticks"
    },
@@ -1886,7 +1873,7 @@
     "set": "MRG",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: A shelf of identical black plastic containers, one lit at the end of the row. Hold. Silence.",
+    "act": "Cutaway: A shelf of identical black plastic containers, one lit at the end of the row. Hold. Silence.",
     "ov": "",
     "sfx": "music drops; silence"
    }
@@ -1933,7 +1920,7 @@
     "set": "OFF",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: A row of manila folders; one older folder pulled half out, its tab blank.",
+    "act": "Cutaway: A row of manila folders; one older folder pulled half out, its tab blank.",
     "ov": "",
     "sfx": "drawer slides"
    },
@@ -1972,7 +1959,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "CUT CLOSER, side 3/4, drift R",
-    "act": "Second angle on the same beat: A fuel driver stands frozen by the tree line, looking at dark tarp-covered shapes among the bushes (from behind).",
+    "act": "Cutaway: A fuel driver stands frozen by the tree line, looking at dark tarp-covered shapes among the bushes (from behind).",
     "ov": "",
     "sfx": "drone, flies far off"
    },
@@ -1998,7 +1985,7 @@
     "set": "OFF",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: A small company office: a manager on the phone at a counter (side-on), a fuel price board behind.",
+    "act": "Cutaway: A small company office: a manager on the phone at a counter (side-on), a fuel price board behind.",
     "ov": "",
     "sfx": "phone, hold music"
    },
@@ -2024,7 +2011,7 @@
     "set": "OFF",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: A complaint form being stamped and dropped into an out-tray marked only by its shape.",
+    "act": "Cutaway: A complaint form being stamped and dropped into an out-tray marked only by its shape.",
     "ov": "",
     "sfx": "stamp thud"
    },
@@ -2050,7 +2037,7 @@
     "set": "OFF",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: The form in the tray, the office light switched off; darkness.",
+    "act": "Cutaway: The form in the tray, the office light switched off; darkness.",
     "ov": "",
     "sfx": "light switch, silence"
    },
@@ -2089,7 +2076,7 @@
     "set": "OFF",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: A small federal field office front desk: a secretary takes a call, writing on a pad (side-on).",
+    "act": "Cutaway: A small federal field office front desk: a secretary takes a call, writing on a pad (side-on).",
     "ov": "",
     "sfx": "phone, pen"
    },
@@ -2115,7 +2102,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Blue-grey slab: a #E3FF00 line runs phone -> FBI desk -> EPA office -> sheriff's star, and loops back.",
+    "act": "Cutaway: Blue-grey slab: a #E3FF00 line runs phone -> FBI desk -> EPA office -> sheriff's star, and loops back.",
     "ov": "",
     "sfx": "line draw, loop tick"
    },
@@ -2141,7 +2128,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, push closer on the key object",
-    "act": "Second angle on the same beat: The loop closes and fades; only the crematory model remains lit, still working.",
+    "act": "Cutaway: The loop closes and fades; only the crematory model remains lit, still working.",
     "ov": "",
     "sfx": "tone"
    },
@@ -2193,7 +2180,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Blue-grey slab: licensed crematories as models inside a #E3FF00 outlined zone; Tri-State sits just outside the line.",
+    "act": "Cutaway: Blue-grey slab: licensed crematories as models inside a #E3FF00 outlined zone; Tri-State sits just outside the line.",
     "ov": "",
     "sfx": "tone"
    },
@@ -2219,7 +2206,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, push closer on the key object",
-    "act": "Second angle on the same beat: Small family figures connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",
+    "act": "Cutaway: Small family figures connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",
     "ov": "",
     "sfx": "ticks"
    },
@@ -2245,7 +2232,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Small inspector figures visit each crematory inside the zone; none walk to Tri-State.",
+    "act": "Cutaway: Small inspector figures visit each crematory inside the zone; none walk to Tri-State.",
     "ov": "",
     "sfx": "footstep ticks"
    },
@@ -2271,7 +2258,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: The crematory seen through dense pines from the road: almost hidden.",
+    "act": "Cutaway: The crematory seen through dense pines from the road: almost hidden.",
     "ov": "",
     "sfx": "wind"
    },
@@ -2284,7 +2271,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: The crematory seen through dense pines from the road: almost hidden.",
+    "act": "Cutaway: The crematory seen through dense pines from the road: almost hidden.",
     "ov": "",
     "sfx": "wind"
    },
@@ -2310,7 +2297,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: Ground level: survey stakes and string lines being set out across the yard.",
+    "act": "Cutaway: Ground level: survey stakes and string lines being set out across the yard.",
     "ov": "",
     "sfx": "stake hammering"
    },
@@ -2336,7 +2323,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: Recovery team in white coveralls walk a line across the woods with probes and rakes.",
+    "act": "Cutaway: Recovery team in white coveralls walk a line across the woods with probes and rakes.",
     "ov": "",
     "sfx": "rakes in leaves, radio"
    },
@@ -2388,7 +2375,7 @@
     "set": "MRG",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: A sealed evidence bag with a chain-of-custody label on a steel table.",
+    "act": "Cutaway: A sealed evidence bag with a chain-of-custody label on a steel table.",
     "ov": "",
     "sfx": "seal rip"
    },
@@ -2414,7 +2401,7 @@
     "set": "MRG",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: A covered gurney with a tag, a folded blanket placed over the bag by a worker.",
+    "act": "Cutaway: A covered gurney with a tag, a folded blanket placed over the bag by a worker.",
     "ov": "",
     "sfx": "soft piano"
    },
@@ -2440,7 +2427,7 @@
     "set": "MRG",
     "kind": "CIN",
     "cam": "CUT CLOSER, side 3/4, drift R",
-    "act": "Second angle on the same beat: A large whiteboard grid of numbered cases, most cells empty.",
+    "act": "Cutaway: A large whiteboard grid of numbered cases, most cells empty.",
     "ov": "",
     "sfx": "marker squeak"
    },
@@ -2531,7 +2518,7 @@
     "set": "LAB",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: An examiner compares a family's folder with a case file side by side at a desk lamp.",
+    "act": "Cutaway: An examiner compares a family's folder with a case file side by side at a desk lamp.",
     "ov": "",
     "sfx": "page turn"
    },
@@ -2557,7 +2544,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, push closer on the key object",
-    "act": "Second angle on the same beat: Blue-grey slab: a folder on one side, a numbered tag on the other; a #E3FF00 line tries to join them and stops halfway.",
+    "act": "Cutaway: Blue-grey slab: a folder on one side, a numbered tag on the other; a #E3FF00 line tries to join them and stops halfway.",
     "ov": "",
     "sfx": "line draw, stop"
    }
@@ -2617,7 +2604,7 @@
     "set": "LAK",
     "kind": "MAC",
     "cam": "MACRO, second detail, rack focus",
-    "act": "Second angle on the same beat: A rugged field monitor in the boat showing a murky green blur (image only, nothing identifiable).",
+    "act": "Cutaway: A rugged field monitor in the boat showing a murky green blur (image only, nothing identifiable).",
     "ov": "",
     "sfx": "camera hiss"
    },
@@ -2669,7 +2656,7 @@
     "set": "LAK",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: Searchers in waders and white suits walk a line across the exposed mud.",
+    "act": "Cutaway: Searchers in waders and white suits walk a line across the exposed mud.",
     "ov": "",
     "sfx": "boots in mud"
    },
@@ -2695,7 +2682,7 @@
     "set": "LAK",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: A blackened tree stump in the mud, roots splayed; the searchers stand around it.",
+    "act": "Cutaway: A blackened tree stump in the mud, roots splayed; the searchers stand around it.",
     "ov": "",
     "sfx": "music drops"
    },
@@ -2734,7 +2721,7 @@
     "set": "MRG",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: The case whiteboard again: still mostly empty cells.",
+    "act": "Cutaway: The case whiteboard again: still mostly empty cells.",
     "ov": "",
     "sfx": "clock"
    },
@@ -2760,7 +2747,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: The Akers' porch: the parents sit with the boxed container between them on the table.",
+    "act": "Cutaway: The Akers' porch: the parents sit with the boxed container between them on the table.",
     "ov": "",
     "sfx": "crickets"
    },
@@ -2786,7 +2773,7 @@
     "set": "OFF",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: At an investigator's desk the mother slides the container across to him (hands and box at mid-shot, no faces).",
+    "act": "Cutaway: At an investigator's desk the mother slides the container across to him (hands and box at mid-shot, no faces).",
     "ov": "",
     "sfx": "box slides"
    },
@@ -2812,7 +2799,7 @@
     "set": "LAB",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: A tray of dark soil-like granules mixed with grey cement dust under a lamp.",
+    "act": "Cutaway: A tray of dark soil-like granules mixed with grey cement dust under a lamp.",
     "ov": "",
     "sfx": "dry hiss"
    },
@@ -2851,7 +2838,7 @@
     "set": "HOM",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: An opened envelope on the kitchen table, the letter folded (no text).",
+    "act": "Cutaway: An opened envelope on the kitchen table, the letter folded (no text).",
     "ov": "",
     "sfx": "paper"
    },
@@ -2890,7 +2877,7 @@
     "set": "LAB",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: Pale grey cremated granules in a steel tray, lit soft (no identifiable bone shapes).",
+    "act": "Cutaway: Pale grey cremated granules in a steel tray, lit soft (no identifiable bone shapes).",
     "ov": "",
     "sfx": "low tone"
    },
@@ -2916,7 +2903,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: The mother standing at the kitchen window, the container on the counter behind her.",
+    "act": "Cutaway: The mother standing at the kitchen window, the container on the counter behind her.",
     "ov": "",
     "sfx": "clock"
    },
@@ -2942,7 +2929,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Blue-grey slab: a container model and a small figure; a #E3FF00 question mark-shaped gap between them (line stops).",
+    "act": "Cutaway: Blue-grey slab: a container model and a small figure; a #E3FF00 question mark-shaped gap between them (line stops).",
     "ov": "",
     "sfx": "tone"
    },
@@ -2968,7 +2955,7 @@
     "set": "LAB",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: An examiner lifts something small from the tray with forceps under a magnifier lamp (hand in frame with her body).",
+    "act": "Cutaway: An examiner lifts something small from the tray with forceps under a magnifier lamp (hand in frame with her body).",
     "ov": "",
     "sfx": "metal tick"
    },
@@ -3020,7 +3007,7 @@
     "set": "FUN",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: A viewing room: a closed casket with flowers; a folded suit jacket on a chair beside it.",
+    "act": "Cutaway: A viewing room: a closed casket with flowers; a folded suit jacket on a chair beside it.",
     "ov": "",
     "sfx": "organ far off"
    },
@@ -3046,7 +3033,7 @@
     "set": "OFF",
     "kind": "MAC",
     "cam": "MACRO, second detail, rack focus",
-    "act": "Second angle on the same beat: A medical file folder open on a desk beside the evidence card with the wire.",
+    "act": "Cutaway: A medical file folder open on a desk beside the evidence card with the wire.",
     "ov": "",
     "sfx": "page"
    },
@@ -3072,7 +3059,7 @@
     "set": "LAB",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: The tray of grey granules under the microscope lamp.",
+    "act": "Cutaway: The tray of grey granules under the microscope lamp.",
     "ov": "",
     "sfx": "microscope click"
    },
@@ -3098,7 +3085,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: The container alone on the Akers' kitchen table in lamp light. Silence.",
+    "act": "Cutaway: The container alone on the Akers' kitchen table in lamp light. Silence.",
     "ov": "",
     "sfx": "silence"
    }
@@ -3132,7 +3119,7 @@
     "set": "CRE",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: The crematory interior, cold: the open retort door, a work light on a stand aimed inside.",
+    "act": "Cutaway: The crematory interior, cold: the open retort door, a work light on a stand aimed inside.",
     "ov": "",
     "sfx": "hum, drip"
    },
@@ -3197,7 +3184,7 @@
     "set": "CRE",
     "kind": "MAC",
     "cam": "MACRO, second detail, rack focus",
-    "act": "Second angle on the same beat: Deep in a crack: grey grit and a small dull metal fragment catching the light.",
+    "act": "Cutaway: Deep in a crack: grey grit and a small dull metal fragment catching the light.",
     "ov": "",
     "sfx": "tick"
    },
@@ -3236,7 +3223,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, push closer on the key object",
-    "act": "Second angle on the same beat: Cutaway model of the chamber floor in strata; layers lift away one by one.",
+    "act": "Cutaway: Cutaway model of the chamber floor in strata; layers lift away one by one.",
     "ov": "",
     "sfx": "scrape per layer"
    },
@@ -3288,7 +3275,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Strata model: a top layer lifts and carries grains from the layers beneath it, marked #E3FF00.",
+    "act": "Cutaway: Strata model: a top layer lifts and carries grains from the layers beneath it, marked #E3FF00.",
     "ov": "",
     "sfx": "tone"
    },
@@ -3340,7 +3327,7 @@
     "set": "CRE",
     "kind": "MAC",
     "cam": "MACRO, second detail, rack focus",
-    "act": "Second angle on the same beat: The cremains processor (a steel drum grinder) on a bench, its bowl dusty grey.",
+    "act": "Cutaway: The cremains processor (a steel drum grinder) on a bench, its bowl dusty grey.",
     "ov": "",
     "sfx": "motor whir"
    },
@@ -3366,7 +3353,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: The Akers' kitchen: the container beside a folded letter, lamp on.",
+    "act": "Cutaway: The Akers' kitchen: the container beside a folded letter, lamp on.",
     "ov": "",
     "sfx": "clock"
    },
@@ -3379,7 +3366,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: The Akers' kitchen: the container beside a folded letter, lamp on.",
+    "act": "Cutaway: The Akers' kitchen: the container beside a folded letter, lamp on.",
     "ov": "",
     "sfx": "clock"
    },
@@ -3405,7 +3392,7 @@
     "set": "MRG",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: The morgue rows from above again, now with many gurneys empty.",
+    "act": "Cutaway: The morgue rows from above again, now with many gurneys empty.",
     "ov": "",
     "sfx": "wind on canvas"
    },
@@ -3470,7 +3457,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, push closer on the key object",
-    "act": "Second angle on the same beat: Blue-grey slab: four stacks of paper blocks, each lit #E3FF00 on its charge.",
+    "act": "Cutaway: Blue-grey slab: four stacks of paper blocks, each lit #E3FF00 on its charge.",
     "ov": "",
     "sfx": "four ticks"
    },
@@ -3509,7 +3496,7 @@
     "set": "CRT",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: From behind the families: the defendant standing at the lectern facing the bench, small in frame.",
+    "act": "Cutaway: From behind the families: the defendant standing at the lectern facing the bench, small in frame.",
     "ov": "",
     "sfx": "room tone"
    },
@@ -3548,7 +3535,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, push closer on the key object",
-    "act": "Second angle on the same beat: A long timeline bar: 12 years lit, then 75 years in a longer #E3FF00 bar.",
+    "act": "Cutaway: A long timeline bar: 12 years lit, then 75 years in a longer #E3FF00 bar.",
     "ov": "",
     "sfx": "line draws"
    },
@@ -3574,7 +3561,7 @@
     "set": "PRI",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: A cell desk: a ruled pad and a pen, a stack of envelopes (no text).",
+    "act": "Cutaway: A cell desk: a ruled pad and a pen, a stack of envelopes (no text).",
     "ov": "",
     "sfx": "pen scratch"
    },
@@ -3613,7 +3600,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: The crematory at dusk, empty, tape gone, the chimney cold.",
+    "act": "Cutaway: The crematory at dusk, empty, tape gone, the chimney cold.",
     "ov": "",
     "sfx": "wind"
    },
@@ -3652,7 +3639,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a small figure.",
+    "act": "Cutaway: Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a small figure.",
     "ov": "",
     "sfx": "hiss"
    },
@@ -3691,7 +3678,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: The property from above at dusk; the woods closing in on the buildings.",
+    "act": "Cutaway: The property from above at dusk; the woods closing in on the buildings.",
     "ov": "",
     "sfx": "music swells and thins"
    },
@@ -3704,7 +3691,7 @@
     "set": "TSP",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: The property from above at dusk; the woods closing in on the buildings.",
+    "act": "Cutaway: The property from above at dusk; the woods closing in on the buildings.",
     "ov": "",
     "sfx": "music swells and thins"
    }
@@ -3790,7 +3777,7 @@
     "set": "FUN",
     "kind": "MAC",
     "cam": "MACRO, second detail, rack focus",
-    "act": "Second angle on the same beat: A signed affidavit form on top of a container box.",
+    "act": "Cutaway: A signed affidavit form on top of a container box.",
     "ov": "",
     "sfx": "pen"
    },
@@ -3868,7 +3855,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: The couple sit side by side on the porch swing (from behind, 3/4).",
+    "act": "Cutaway: The couple sit side by side on the porch swing (from behind, 3/4).",
     "ov": "",
     "sfx": "porch creak"
    },
@@ -3894,7 +3881,7 @@
     "set": "HOM",
     "kind": "MAC",
     "cam": "MACRO, second detail, rack focus",
-    "act": "Second angle on the same beat: The container, close; its blank label.",
+    "act": "Cutaway: The container, close; its blank label.",
     "ov": "",
     "sfx": "silence"
    },
@@ -3933,7 +3920,7 @@
     "set": "PRI",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: A man in plain clothes walks out through the gate toward a waiting car (back to camera, far).",
+    "act": "Cutaway: A man in plain clothes walks out through the gate toward a waiting car (back to camera, far).",
     "ov": "",
     "sfx": "gate clang"
    },
@@ -3985,7 +3972,7 @@
     "set": "GBI",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: Monitor close: a generic grid of case entries as blurred blocks (no real page copy).",
+    "act": "Cutaway: Monitor close: a generic grid of case entries as blurred blocks (no real page copy).",
     "ov": "",
     "sfx": "mouse click"
    },
@@ -4011,7 +3998,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, push closer on the key object",
-    "act": "Second angle on the same beat: Blue-grey slab split: left group of tag models dim (no usable DNA result).",
+    "act": "Cutaway: Blue-grey slab split: left group of tag models dim (no usable DNA result).",
     "ov": "",
     "sfx": "tone"
    },
@@ -4037,7 +4024,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Right group: tags with a #E3FF00 profile icon, waiting for a match.",
+    "act": "Cutaway: Right group: tags with a #E3FF00 profile icon, waiting for a match.",
     "ov": "",
     "sfx": "tone"
    },
@@ -4063,7 +4050,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: A kitchen table: a DNA swab kit box and a family photo album closed beside it.",
+    "act": "Cutaway: A kitchen table: a DNA swab kit box and a family photo album closed beside it.",
     "ov": "",
     "sfx": "clock"
    },
@@ -4089,7 +4076,7 @@
     "set": "LAB",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: A swab tube placed into a rack beside others.",
+    "act": "Cutaway: A swab tube placed into a rack beside others.",
     "ov": "",
     "sfx": "tube click"
    },
@@ -4115,7 +4102,7 @@
     "set": "LAB",
     "kind": "CIN",
     "cam": "LOW ANGLE, crane up",
-    "act": "Second angle on the same beat: The lab at night, the sequencer idle, one rack under a lamp.",
+    "act": "Cutaway: The lab at night, the sequencer idle, one rack under a lamp.",
     "ov": "",
     "sfx": "hum fades"
    },
@@ -4141,7 +4128,7 @@
     "set": "GBI",
     "kind": "MAC",
     "cam": "MACRO, slide along",
-    "act": "Second angle on the same beat: The monitor: entries with mostly empty fields (blurred blocks).",
+    "act": "Cutaway: The monitor: entries with mostly empty fields (blurred blocks).",
     "ov": "",
     "sfx": "click"
    },
@@ -4167,7 +4154,7 @@
     "set": "MRG",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: Archive shelves: unlabelled boxes.",
+    "act": "Cutaway: Archive shelves: unlabelled boxes.",
     "ov": "",
     "sfx": "silence"
    },
@@ -4193,7 +4180,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "CUT CLOSER, side 3/4, drift R",
-    "act": "Second angle on the same beat: Memory of the handover: the funeral director placing the container in the mother's hands (mid-shot, no faces).",
+    "act": "Cutaway: Memory of the handover: the funeral director placing the container in the mother's hands (mid-shot, no faces).",
     "ov": "",
     "sfx": "soft piano"
    },
@@ -4219,7 +4206,7 @@
     "set": "LAB",
     "kind": "MAC",
     "cam": "MACRO, second detail, rack focus",
-    "act": "Second angle on the same beat: The grey granules in the tray.",
+    "act": "Cutaway: The grey granules in the tray.",
     "ov": "",
     "sfx": "tone"
    },
@@ -4245,7 +4232,7 @@
     "set": "CRT",
     "kind": "CIN",
     "cam": "HIGH 3/4, slide L",
-    "act": "Second angle on the same beat: The empty courtroom again.",
+    "act": "Cutaway: The empty courtroom again.",
     "ov": "",
     "sfx": "tone"
    },
@@ -4271,7 +4258,7 @@
     "set": "HOM",
     "kind": "CIN",
     "cam": "REVERSE ANGLE, slow push",
-    "act": "Second angle on the same beat: The container on the Akers' table by the window at dusk; we pull back out of the house into darkness. Hold.",
+    "act": "Cutaway: The container on the Akers' table by the window at dusk; we pull back out of the house into darkness. Hold.",
     "ov": "",
     "sfx": "music resolves; silence"
    },

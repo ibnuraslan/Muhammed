@@ -48,16 +48,16 @@ def build_SHD():
             T.box("pallet_slat", (x, y - 0.5 + k * 0.25, 0.13), (1.2, 0.12, 0.025), pal).rotation_euler.z = math.radians(rz)
         for k in (-0.5, 0, 0.5):
             T.box("pallet_runner", (x + k, y, 0.06), (0.1, 1.2, 0.1), pal)
-    TS.sheet("shd_cov0", (-1.8, 0.4, 0.15), 92, mat=TS.cloth_white(), gz=0.0, seed=1)
-    TS.sheet("shd_cov1", (1.2, 0.2, 0.15), 88, mat=TS.tarp_mat(), gz=0.0, seed=2)
-    TS.sheet("shd_cov2", (-2.4, -1.4, 0.0), 4, mat=TS.cloth_white(), gz=0.0, seed=3)
-    TS.sheet("shd_cov3", (1.9, -1.5, 0.0), -6, mat=TS.cloth_white("sheet_grey", (0.42, 0.41, 0.38)), gz=0.0, seed=4)
+    TS.cloth_tarp("shd_cov0", (-1.8, 0.4), 92, mat=TS.cloth_white(), gz=0.155, seed=1, size=(2.2, 1.4))
+    TS.cloth_tarp("shd_cov1", (1.2, 0.2), 88, mat=TS.tarp_mat(), gz=0.155, seed=2, size=(2.2, 1.4))
+    TS.cloth_tarp("shd_cov2", (-2.4, -1.4), 4, mat=TS.cloth_white(), gz=0.0, seed=3, size=(2.2, 1.4))
+    TS.cloth_tarp("shd_cov3", (1.9, -1.5), -6, mat=TS.cloth_white("sheet_grey", (0.42, 0.41, 0.38)), gz=0.0, seed=4, size=(2.2, 1.4))
     for i, (x, y) in enumerate(((-0.9, 0.5), (2.1, 0.3), (-1.4, -1.0), (1.1, -1.1))):
         TS.tag(f"shd_tag{i}", (x, y, 0.33))
     T.model("metal_trash_can", (3.0, -1.9, 0), 0, height=0.7)
     T.model("rusted_spade_01", (3.2, 0.8, 0), 80, height=1.1)
     # the long wooden box (P1-33/34): plain pine, lid on, tag on the handle
-    box_w = T.tex("brown_planks_05", scale=1.2, name="box_pine")
+    box_w = T.tex("plywood", scale=1.2, name="box_pine")
     T.box("long_box", (0.2, -0.6, 0.25), (2.0, 0.62, 0.48), box_w, bevel=0.01)
     T.box("long_box_lid", (0.26, -0.58, 0.505), (2.04, 0.66, 0.03), box_w, bevel=0.005)
     T.box("suit_cuff", (-0.62, -0.905, 0.46), (0.14, 0.02, 0.035), T.mat("suit_wool", (0.035, 0.035, 0.04), 0.85))

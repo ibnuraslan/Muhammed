@@ -6,6 +6,10 @@ import os, re, json, csv, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 from shots_data import PARTS
+try:
+    from shots_data import BALT, NOSPLIT
+except ImportError:
+    BALT, NOSPLIT = {}, set()
 
 WPM = 140.0
 PARA_PAUSE = 0.5
@@ -94,12 +98,16 @@ def build():
                 para = "\n" in body[cur:cur + 3] or cur >= len(body)
                 seg = raw.strip()
                 dur = words(seg) * 60.0 / WPM + (PARA_PAUSE if para else 0.0) + SENT_PAUSE * len(re.findall(r"[.?!;:](?=\s|$|[\u201d\"])", seg))
-            pieces = split_seg(seg, dur) if seg else [(seg, dur)]
+            pieces = split_seg(seg, dur) if (seg and sid not in NOSPLIT) else [(seg, dur)]
             for pi, (pseg, pdur) in enumerate(pieces):
                 base = {k_: sh[k_] for k_ in ("set", "kind", "cam", "act", "ov", "sfx")}
                 if pi:
-                    base["cam"] = ALT[sh["kind"]][(k + pi) % len(ALT[sh["kind"]])]
-                    base["act"] = "Second angle on the same beat: " + sh["act"]
+                    bid = sid + "bcd"[pi - 1]
+                    if bid in BALT:
+                        base.update(BALT[bid])
+                    else:
+                        base["cam"] = ALT[sh["kind"]][(k + pi) % len(ALT[sh["kind"]])]
+                        base["act"] = "Cutaway: " + sh["act"]
                     base["ov"] = ""
                 rows.append(dict(id=sid + ("" if pi == 0 else "bcd"[pi - 1]), t0=round(t, 2), dur=round(pdur, 2), vo=pseg,
                                  words=words(pseg), **base))

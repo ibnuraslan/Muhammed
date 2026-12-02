@@ -405,7 +405,7 @@ def leaves(center, radius, n, z_fn=None, seed=0, name="leaf"):
         hit = bpy.context.scene.ray_cast(dg, V((x, y, 5.0)), V((0, 0, -1)))
         z = hit[1].z if hit[0] else ground_z(x, y)
         bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, z + 0.006))
-        o = bpy.context.active_object; o.name = name; o.scale = (rng.uniform(0.04, 0.07), rng.uniform(0.02, 0.035), 1)
+        o = bpy.context.active_object; o.name = name; o.scale = (rng.uniform(0.08, 0.13), rng.uniform(0.04, 0.065), 1)
         o.rotation_euler = (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), rng.uniform(0, 6.283))
         sd = o.modifiers.new("curl", "SIMPLE_DEFORM"); sd.deform_method = 'BEND'; sd.angle = rng.uniform(0.3, 1.2); sd.deform_axis = 'X'
         o.data.materials.append(rng.choice(mats))
@@ -438,12 +438,12 @@ def cloth_white(name="sheet_white", c=(0.62, 0.6, 0.56), dirt=0.35):
     return m
 
 
-def tarp_mat(c=(0.12, 0.18, 0.26)):
+def tarp_mat(c=(0.07, 0.085, 0.1)):
     """Woven polyethylene tarp: blue, slightly glossy, with a fine weave bump."""
-    m = bpy.data.materials.get("tarp_poly")
+    m = bpy.data.materials.get("tarp_poly2")
     if m:
         return m
-    m = bpy.data.materials.new("tarp_poly"); m.use_nodes = True
+    m = bpy.data.materials.new("tarp_poly2"); m.use_nodes = True
     N = m.node_tree.nodes; L = m.node_tree.links; p = N["Principled BSDF"]
     p.inputs['Base Color'].default_value = (*c, 1); p.inputs['Roughness'].default_value = 0.42; p.inputs['Coat Weight'].default_value = 0.3
     w = N.new("ShaderNodeTexWave"); w.inputs['Scale'].default_value = 400; bm_ = N.new("ShaderNodeBump"); bm_.inputs['Strength'].default_value = 0.15
@@ -779,14 +779,14 @@ def property_tsp(trees=110, covered=True, vehicles=True, police=0, morgue=False,
         rng = random.Random(seed)
         for i, (x, y) in enumerate([(-3, 9.5), (-1.2, 10.4), (1.5, 9.8), (3.2, 11.2), (-4.8, 11.6), (5.4, 10.0), (0.2, 12.4)]):
             mat_ = cloth_white() if i % 3 else tarp_mat()
-            sh_ = sheet(f"cover{i}", (x, y), rng.uniform(0, 180), mat=mat_, seed=i, drape=0.22)
+            sh_ = cloth_tarp(f"cover{i}", (x, y), rng.uniform(0, 180), mat=tarp_mat() if i % 3 else cloth_white(), seed=i)
             A["covered"].append(sh_)
             weigh_down(sh_, 3, seed=i)
         for i, o in enumerate(A["covered"]):
             leaves((o.location.x, o.location.y), 1.1, 26, seed=i)
     if vehicles:
         A["hearse"] = hearse((-12.0, -9.5, 0), 200, rear_open=0.9)
-        A["van"] = van((-14.5, -3.5, 0), 250, side_open=1.0)
+        A["van"] = van((-14.5, -3.5, 0), 250, color=(0.86, 0.86, 0.85), side_open=1.0)
     A["police"] = []
     for i in range(police):
         x, y = -4.5 - i * 1.0, -12 - i * 7.0
@@ -798,3 +798,59 @@ def property_tsp(trees=110, covered=True, vehicles=True, police=0, morgue=False,
         y = 13.5 + rng.uniform(0, 3)
         tree((x + rng.uniform(-1, 1), y), rng.uniform(14, 18), rng.uniform(0, 360), var=i)
     return A
+
+
+def _hidden_form(name, z0, L=1.78):
+    """Collider only (deleted after the sim): a lying human-length form - head, shoulders/chest, hips, legs, feet -
+    so the cloth drapes with real head/shoulder/feet bumps. Built along +x (head at +x), centred at the origin."""
+    parts = []
+    def add(o):
+        o.name = name + "_col"; parts.append(o); return o
+    m = None
+    add(T.sphere("c", (0.78, 0, z0 + 0.11), 0.11, m, scale=(1.05, 0.9, 0.95)))                 # head
+    add(T.box("c", (0.42, 0, z0 + 0.12), (0.5, 0.44, 0.22), m, bevel=0.08))                       # chest/shoulders
+    add(T.box("c", (0.02, 0, z0 + 0.1), (0.36, 0.38, 0.19), m, bevel=0.07))                       # hips
+    for s in (-1, 1):
+        add(T.cyl("c", (-0.42, s * 0.1, z0 + 0.07), 0.07, 0.5, m, verts=16, rot=(0, math.pi / 2, 0)))   # thighs
+        add(T.cyl("c", (-0.78, s * 0.1, z0 + 0.055), 0.055, 0.3, m, verts=16, rot=(0, math.pi / 2, 0)))  # shins
+        add(T.box("c", (-0.9, s * 0.11, z0 + 0.1), (0.08, 0.09, 0.2), m, bevel=0.03))              # feet up
+    for o in parts:
+        bpy.context.view_layer.objects.active = o
+        o.modifiers.new("col", "COLLISION")
+        o.collision.thickness_outer = 0.01
+    return parts
+
+
+def cloth_tarp(name, loc, rz=0.0, mat=None, size=(2.5, 1.7), res=(56, 38), gz=None, seed=0, frames=70):
+    """A real cloth simulation: a tarp/sheet dropped over a hidden human-length form onto the ground, then frozen.
+    Head/shoulder/feet bumps and folds to the ground; the form is deleted afterwards (nothing beneath is ever shown)."""
+    sc = bpy.context.scene
+    gz = ground_z(loc[0], loc[1]) if gz is None else gz
+    col = _hidden_form(name, 0.0)
+    gr = T.plane(name + "_gcol", (0, 0, 0), (4, 3), None); gr.modifiers.new("col", "COLLISION"); gr.collision.thickness_outer = 0.005
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=res[0], y_subdivisions=res[1], size=1, location=(0, 0, 0.55))
+    o = bpy.context.active_object; o.name = name; o.scale = (size[0], size[1], 1); bpy.ops.object.transform_apply(scale=True)
+    rng = random.Random(seed)
+    for v in o.data.vertices:        # slight initial wrinkle so folds don't come out symmetric
+        v.co.z += rng.uniform(-0.01, 0.01)
+    cl = o.modifiers.new("cloth", "CLOTH"); cs = cl.settings
+    cs.quality = 6; cs.mass = 0.4; cs.tension_stiffness = 15; cs.compression_stiffness = 15; cs.bending_stiffness = 0.6
+    cs.air_damping = 1.5
+    cl.collision_settings.distance_min = 0.008; cl.collision_settings.use_self_collision = False
+    cl.point_cache.frame_start = 1; cl.point_cache.frame_end = frames
+    for f in range(1, frames + 1):
+        sc.frame_set(f)
+    bpy.context.view_layer.objects.active = o
+    for s_ in bpy.context.selected_objects:
+        s_.select_set(False)
+    o.select_set(True)
+    bpy.ops.object.modifier_apply(modifier="cloth")
+    sc.frame_set(1)
+    for c in col + [gr]:
+        bpy.data.objects.remove(c, do_unlink=True)
+    so = o.modifiers.new("solid", "SOLIDIFY"); so.thickness = 0.003
+    o.modifiers.new("sub", "SUBSURF").levels = 1
+    bpy.ops.object.shade_smooth()
+    o.data.materials.append(mat or tarp_mat())
+    o.location = (loc[0], loc[1], gz + 0.005); o.rotation_euler.z = math.radians(rz)
+    return o
