@@ -402,13 +402,14 @@ def s19(out):
     # shooter: facing the hoop (+Y), right hand up over the head (follow-through), left guide hand at the side of the head
     sh = tk.Fig("duane", "teen", "teen").place(tuple(hb + Vector((-0.4, -3.2, 0.12))), 180).stand(weight="R", look=(-22, 0))
     h = sh.h
-    sh.reach("R", tuple(hb + Vector((-0.28, -2.95, 2.25))), elbow=(0.3, -0.6, 0.2))
-    sh.reach("L", tuple(hb + Vector((-0.6, -3.0, 1.95))), elbow=(0.6, -0.4, -0.2))
+    sh.reach("R", tuple(hb + Vector((-0.34, -2.92, 2.02))), elbow=(0.25, -0.8, 0.1))
+    sh.reach("L", tuple(hb + Vector((-0.55, -3.0, 1.84))), elbow=(0.7, -0.2, -0.5))
     h.rot("foot.L", (1, 0, 0), -20); h.rot("foot.R", (1, 0, 0), -20)
     sh.root.location.z = 0.12
     # defender: facing the shooter, one arm up to contest, knees bent
     de = tk.Fig("travis", "teen", "polo_green").place(tuple(hb + Vector((-0.2, -2.2, 0))), 0).stand(lean=6, weight="L", look=(-15, 0))
-    de.reach("L", tuple(hb + Vector((-0.15, -2.45, 2.15))), elbow=(0.4, 0.3, -0.3))
+    de.reach("L", tuple(hb + Vector((-0.12, -2.5, 2.0))), elbow=(0.6, -0.3, -0.4))
+    de.reach("R", tuple(hb + Vector((0.25, -2.4, 1.0))), elbow=(0.6, 0.2, -0.6))
     de.h.rot("lowerleg01.L", (1, 0, 0), 14); de.h.rot("lowerleg01.R", (1, 0, 0), 14)
     T.basketball(tuple(hb + Vector((-0.2, -2.2, 2.95))))
     rk.camera(tuple(hb + Vector((-4.6, -6.4, 1.7))), tuple(hb + Vector((-0.3, -2.4, 1.6))), lens=36)
