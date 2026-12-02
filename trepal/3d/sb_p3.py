@@ -47,7 +47,7 @@ def s01(out):
         bpy.context.view_layer.update()
         c = (f.h.bone_tail("wrist.L") + f.h.bone_tail("wrist.R")) / 2
         T.box(f"evbox{i}", tuple(c + Vector((0, -0.12, 0.02))), (0.45, 0.32, 0.28), box_m)
-    rk.camera(tuple(W((-9, -20, 4.5))), tuple(W((-0.5, -5, 1.2))), lens=32)
+    rk.camera(tuple(W((-6.5, -13.2, 2.4))), tuple(W((-0.5, -6.0, 1.1))), lens=32)
     return finish(out, center=tuple(W((0, -6, 0))), extent=14, fig_target=tuple(W((0, -7, 1))), luma=17)
 
 
@@ -59,35 +59,41 @@ def s02(out):
         T.lathe(f"jar{i}", [(0, 0), (0.045, 0), (0.045, 0.14), (0.035, 0.16), (0, 0.16)], rk.mat("jar_glass", (0.8, 0.82, 0.8), 0.05), (x - 1.2 + i * 0.25, y - 0.05, z))
     evidence_bag("bag1", (x - 0.3, y - 0.12, z + 0.01))
     evidence_bag("bag2", (x - 0.05, y - 0.1, z + 0.01), rz=12)
-    a = tk.Fig("inv1", "man", "shirt").place((x - 0.6, y - 0.75, 0), 180).stand(lean=14, weight="L", look=(30, 0))
-    a.reach("R", (x - 0.3, y - 0.15, z + 0.08)); a.reach("L", (x - 0.9, y - 0.12, z + 0.1))
-    b = tk.Fig("inv2", "woman", "w_blouse").place((x + 0.7, y - 0.9, 0), 160).stand(lean=10, weight="R", look=(25, 10))
-    b.reach("L", (x + 0.15, y - 0.2, z + 0.08))
+    a = tk.Fig("inv1", "man", "shirt").place((x - 0.55, y - 0.55, 0), 180).stand(lean=12, weight="L", look=(32, 0))
+    a.reach("R", (x - 0.4, y - 0.2, z + 0.1), elbow=(0.6, 0.4, -1)); a.reach("L", (x - 0.75, y - 0.18, z + 0.12), elbow=(0.6, 0.4, -1))
+    b = tk.Fig("inv2", "woman", "w_blouse_navy").place((x + 0.35, y - 0.62, 0), 165).stand(lean=10, weight="R", look=(28, 10))
+    b.reach("L", (x + 0.1, y - 0.2, z + 0.1), elbow=(0.6, 0.4, -1))
     rk.camera((x - 2.3, y - 2.6, 1.6), (x - 0.1, y - 0.3, 1.0), lens=34)
     return finish(out, center=(x, y, 0), extent=6, fig_target=(x, y - 0.7, 1.1), luma=17)
 
 
 @shot("P3-03")
 def s03(out):
+    """Explainer: what everyone in the house consumed. Household items in a grid; everything fades except the
+    glass cola bottle, the one item they all shared."""
     T.exp_slab()
-    clay = rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6); dim = rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7)
-    items = [("jug", 0), ("milk", 1), ("flour", 2), ("can", 3), ("bottle", 4), ("can2", 5)]
-    for i, (nm, k) in enumerate(items):
-        x = -1.25 + (i % 3) * 1.25; y = 0.45 - (i // 3) * 0.9
-        keep = nm == "bottle"
-        m = T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if keep else dim
-        if nm == "bottle":
-            T.cola_bottle("b", (x, y, 0), fill=0.0, cap=False)
-            T.clay_override([o for o in bpy.data.objects if o.name.startswith("b")], m)
-        elif nm.startswith("can"):
-            T.lathe(nm, [(0, 0), (0.033, 0), (0.033, 0.12), (0, 0.12)], m, (x, y, 0))
-        elif nm == "milk":
-            T.box(nm, (x, y, 0.12), (0.1, 0.1, 0.24), m)
-        elif nm == "flour":
-            T.box(nm, (x, y, 0.1), (0.16, 0.1, 0.2), m, bevel=0.02)
-        else:
-            T.lathe(nm, [(0, 0), (0.07, 0), (0.075, 0.2), (0.02, 0.26), (0, 0.27)], m, (x, y, 0))
-    rk.camera((0, -2.6, 2.1), (0, 0, 0.05), lens=36)
+    dim = rk.mat("exp_dim", (0.3, 0.31, 0.33), 0.7)
+    hot = T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6)
+    sc = 2.2
+    def place(k, x, y, m):
+        if k == "bottle":
+            T.clay_override(T.cola_bottle("b", (0, 0, 0), fill=0.0, cap=False), m)
+            for o in [o for o in bpy.data.objects if o.name == "b"]:
+                o.location = (x, y, 0); o.scale = (sc, sc, sc)
+        elif k == "can":
+            o = T.lathe("can", [(0, 0), (0.033, 0), (0.033, 0.12), (0, 0.12)], m, (x, y, 0)); o.scale = (sc,) * 3
+        elif k == "milk":
+            T.box("milk", (x, y, 0.12 * sc), (0.1 * sc, 0.1 * sc, 0.24 * sc), m)
+        elif k == "flour":
+            T.box("flour", (x, y, 0.1 * sc), (0.16 * sc, 0.1 * sc, 0.2 * sc), m, bevel=0.02)
+        elif k == "jug":
+            o = T.lathe("jug", [(0, 0), (0.07, 0), (0.075, 0.2), (0.02, 0.26), (0, 0.27)], m, (x, y, 0)); o.scale = (sc * 0.8,) * 3
+        elif k == "bread":
+            T.box("bread", (x, y, 0.06 * sc), (0.24 * sc, 0.12 * sc, 0.12 * sc), m, bevel=0.03)
+    for i, k in enumerate(("jug", "milk", "flour", "can", "bottle", "bread")):
+        x = -0.75 + (i % 3) * 0.75; y = 0.35 - (i // 3) * 0.7
+        place(k, x, y, hot if k == "bottle" else dim)
+    rk.camera((0, -2.5, 1.9), (0, -0.05, 0.15), lens=34)
     return exp_finish(out)
 
 
