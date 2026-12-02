@@ -1148,7 +1148,7 @@ def home_office():
     out.append(box("fanstack", (0.5, 1.12, 0.36), (0.38, 0.27, 0.06), mat("paper_stack", (0.8, 0.78, 0.72), 0.8)))
     try_ph("wooden_bookshelf_worn", (1.9, 1.75, 0), height=1.9)
     try_ph("decorative_book_set_01", (1.9, 1.7, 1.2), width=0.6)
-    try_ph("desk_lamp_arm_01", (-0.65, 1.55, 0.76), height=0.45)
+    lamp_ = try_ph("desk_lamp_arm_01", (-0.65, 1.55, 0.76), height=0.45); clay_override([lamp_], mat("lamp_metal", (0.32, 0.33, 0.33), 0.35, 0.8)) if lamp_ else None
     rk.area("hof_ceiling", (0, 0.5, 2.5), (0, 0.5, 0), 2.0, 160, (1.0, 0.8, 0.55))
     return dict(chair=(-0.15, 0.75), desk=(0, 1.4, 0.76))
 
@@ -1302,7 +1302,7 @@ def doj_office():
     rep = mat("report_cover", (0.72, 0.7, 0.62), 0.7)
     out.append(box("report", (0.1, 0.9, 0.79), (0.24, 0.31, 0.045), rep, bevel=0.003))
     plane_uv("report_page", (-0.25, 0.85, 0.768), (0.21, 0.28), img_mat("booklet_page.png", 0.7, "rp"), rot=(0, 0, 0.1))
-    try_ph("desk_lamp_arm_01", (0.7, 1.2, 0.765), height=0.45)
+    lamp_ = try_ph("desk_lamp_arm_01", (0.7, 1.2, 0.765), height=0.45); clay_override([lamp_], mat("lamp_metal", (0.32, 0.33, 0.33), 0.35, 0.8)) if lamp_ else None
     try_ph("wooden_bookshelf_worn", (-2.4, 2.2, 0), height=2.0)
     window("doj_win", (0, 2.44, 1.5), (0, -1, 0), w=1.6, h=1.3, lit=False, blinds=True)
     rk.area("doj_lamp", (0.6, 0.9, 1.4), (0.1, 0.9, 0.77), 0.3, 40, (1.0, 0.8, 0.5))
