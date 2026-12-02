@@ -125,7 +125,7 @@ def s01(out):
     except Exception as e:
         print("bag skip", e)
     rk.spot("gk_follow", (-5.5, -23.5, 4.0), (-2.4, -19.6, 1.0), 1400, (1.0, 0.85, 0.65), 18, 0.5, 0.1)
-    rk.camera((-4.6, -25.6, 1.5), (-0.8, -10.0, 3.0), lens=28)
+    rk.camera((-4.6, -25.6, 1.6), (-1.0, -10.0, 2.3), lens=28)
     return finish(out, center=(0, -4, 0), extent=26, fig_target=(-2.4, -19.6, 1), luma=17, night=True)
 
 
