@@ -1,0 +1,5587 @@
+{
+ "1": {
+  "title": "The game",
+  "rows": [
+   {
+    "cuts": [
+     {
+      "id": "P1-01a",
+      "t0": 0.0,
+      "dur": 3.0,
+      "cam": "FAST PUSH-IN, high 3/4 crane down"
+     }
+    ],
+    "id": "P1-01",
+    "t0": 0.0,
+    "dur": 3.0,
+    "vo": "Susan Goreck arrives at a Florida hotel",
+    "words": 7,
+    "set": "HTL",
+    "kind": "CIN",
+    "cam": "FAST PUSH-IN, high 3/4 crane down",
+    "act": "Night. A two-storey 1980s Florida resort hotel with royal palms and a lit porte-cochere; a sedan pulls in under the canopy, its headlights sweeping the wet drive.",
+    "ov": "date(\"APRIL 1989\"); tag(\"FLORIDA\")",
+    "sfx": "palms in wind, tyres on wet asphalt; low drone in"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-02a",
+      "t0": 3.0,
+      "dur": 1.96,
+      "cam": "TRACK L along the desk, low 3/4 behind her"
+     }
+    ],
+    "id": "P1-02",
+    "t0": 3.0,
+    "dur": 1.96,
+    "vo": "under a false name.",
+    "words": 4,
+    "set": "HTL",
+    "kind": "CIN",
+    "cam": "TRACK L along the desk, low 3/4 behind her",
+    "act": "Lobby: Goreck (40s, blouse and slacks, shoulder bag) signs the guest register at the front desk; the clerk turns the book back. We see her from behind and side, never the face.",
+    "ov": "label(\"SUSAN GORECK\"); label2(\"checks in as \\\"Sherry Guin\\\"\")",
+    "sfx": "pen on paper, desk bell"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-03a",
+      "t0": 4.96,
+      "dur": 3.0,
+      "cam": "CRANE REVEAL over the banquet room"
+     }
+    ],
+    "id": "P1-03",
+    "t0": 4.96,
+    "dur": 3.0,
+    "vo": "She is here for a murder-mystery weekend,",
+    "words": 7,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "CRANE REVEAL over the banquet room",
+    "act": "A banquet room set for the game: round tables, white cloths, candles, place cards, a small stage with a lectern; guests in late-80s evening wear mingle.",
+    "ov": "",
+    "sfx": "crowd murmur, glasses clink"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-04a",
+      "t0": 7.96,
+      "dur": 1.71,
+      "cam": "WHIP PAN to the stage"
+     },
+     {
+      "id": "P1-04b",
+      "t0": 9.68,
+      "dur": 1.71,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P1-04",
+    "t0": 7.96,
+    "dur": 3.43,
+    "vo": "where the guests will act out a story",
+    "words": 8,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "WHIP PAN to the stage",
+    "act": "On the stage a man in a trench coat 'collapses' theatrically onto a chaise as guests turn to look; a game prop, clearly theatre.",
+    "ov": "",
+    "sfx": "whoosh; mock scream, laughter"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-05a",
+      "t0": 11.39,
+      "dur": 1.66,
+      "cam": "MACRO RACK FOCUS across a place card"
+     },
+     {
+      "id": "P1-05b",
+      "t0": 13.05,
+      "dur": 1.66,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P1-05",
+    "t0": 11.39,
+    "dur": 3.32,
+    "vo": "and try to identify a killer.",
+    "words": 6,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO RACK FOCUS across a place card",
+    "act": "A clue envelope and a printed suspect card on a tablecloth beside a candle; a guest's hand slides the envelope away.",
+    "ov": "",
+    "sfx": "paper slide, candle flutter"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-06a",
+      "t0": 14.71,
+      "dur": 2.48,
+      "cam": "SLOW-FAST PUSH through guests to a man at the side table"
+     },
+     {
+      "id": "P1-06b",
+      "t0": 17.2,
+      "dur": 2.48,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P1-06",
+    "t0": 14.71,
+    "dur": 4.96,
+    "vo": "One of the men helping run the game is George Trepal.",
+    "words": 11,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH through guests to a man at the side table",
+    "act": "Trepal (late 30s, beard, large glasses, short-sleeved shirt) stands at a side table arranging stacks of booklets; seen 3/4 from behind at medium distance.",
+    "ov": "photo(\"George Trepal\", src=\"REAL PHOTO SLOT\")",
+    "sfx": "murmur dips; single low piano note"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-07a",
+      "t0": 19.68,
+      "dur": 1.71,
+      "cam": "MACRO top-down slide over the game table (props only)"
+     },
+     {
+      "id": "P1-07b",
+      "t0": 21.39,
+      "dur": 1.71,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P1-07",
+    "t0": 19.68,
+    "dur": 3.43,
+    "vo": "He has helped prepare the murders, the clues,",
+    "words": 8,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO top-down slide over the game table (props only)",
+    "act": "Game kit on a tablecloth: numbered clue cards, a toy dagger, a stoppered prop vial, a coil of string. Theatre props.",
+    "ov": "",
+    "sfx": "card flick x3 on the beats"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-08a",
+      "t0": 23.11,
+      "dur": 2.82,
+      "cam": "ORBIT R around the side table"
+     }
+    ],
+    "id": "P1-08",
+    "t0": 23.11,
+    "dur": 2.82,
+    "vo": "and a booklet for the players.",
+    "words": 6,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "ORBIT R around the side table",
+    "act": "Trepal hands a booklet to a guest; the cover is a plain printed cover (no readable title).",
+    "ov": "",
+    "sfx": "paper"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-09a",
+      "t0": 25.93,
+      "dur": 2.95,
+      "cam": "LONG-LENS DOLLY across the room, foreground guests wipe"
+     },
+     {
+      "id": "P1-09b",
+      "t0": 28.88,
+      "dur": 2.95,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P1-09",
+    "t0": 25.93,
+    "dur": 5.89,
+    "vo": "Goreck needs to get close to him without revealing who she is.",
+    "words": 12,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "LONG-LENS DOLLY across the room, foreground guests wipe",
+    "act": "Goreck at a table across the room, glass in hand, turned toward Trepal; guests pass between them.",
+    "ov": "",
+    "sfx": "murmur; low pulse begins"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-10a",
+      "t0": 31.82,
+      "dur": 2.08,
+      "cam": "FAST CRANE DOWN on two houses at night"
+     },
+     {
+      "id": "P1-10b",
+      "t0": 33.9,
+      "dur": 2.08,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     },
+     {
+      "id": "P1-10c",
+      "t0": 35.99,
+      "dur": 2.08,
+      "cam": "C: high wide crane-down on the same moment"
+     }
+    ],
+    "id": "P1-10",
+    "t0": 31.82,
+    "dur": 6.25,
+    "vo": "Because the woman who lived next door to Trepal has just died from poisoning.",
+    "words": 14,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "FAST CRANE DOWN on two houses at night",
+    "act": "Alturas: two single-storey houses side by side among orange trees, one lit (Trepal), one dark (Carr), a hedge line between them.",
+    "ov": "",
+    "sfx": "crickets; pulse stops"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-11a",
+      "t0": 38.07,
+      "dur": 2.25,
+      "cam": "SNAP DOLLY-ZOOM on Goreck's back as she sets down her glass"
+     },
+     {
+      "id": "P1-11b",
+      "t0": 40.32,
+      "dur": 2.25,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     },
+     {
+      "id": "P1-11c",
+      "t0": 42.57,
+      "dur": 2.25,
+      "cam": "C: high wide crane-down on the same moment"
+     }
+    ],
+    "id": "P1-11",
+    "t0": 38.07,
+    "dur": 6.75,
+    "vo": "And the detective pretending to play his game is investigating whether he killed her.",
+    "words": 14,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "SNAP DOLLY-ZOOM on Goreck's back as she sets down her glass",
+    "act": "She puts the glass on the cloth and stands. HARD STOP: cut to black for 0.5 s.",
+    "ov": "",
+    "sfx": "glass on cloth, then total silence (hook ends ~23 s)"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-12a",
+      "t0": 44.82,
+      "dur": 7.0,
+      "cam": "-"
+     }
+    ],
+    "id": "P1-12",
+    "t0": 44.82,
+    "dur": 7.0,
+    "vo": "",
+    "words": 0,
+    "set": "2D",
+    "kind": "2D",
+    "cam": "-",
+    "act": "Two-part disclaimer card (post).",
+    "ov": "disclaimer(part=1); disclaimer(part=2)",
+    "sfx": "room tone only"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-13a",
+      "t0": 51.82,
+      "dur": 2.05,
+      "cam": "TRACK with a figure walking to the mailbox"
+     },
+     {
+      "id": "P1-13b",
+      "t0": 53.88,
+      "dur": 2.05,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P1-13",
+    "t0": 51.82,
+    "dur": 4.11,
+    "vo": "Months earlier, the Carr family receives an unsigned letter.",
+    "words": 9,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "TRACK with a figure walking to the mailbox",
+    "act": "Morning. The Carr house (cream block ranch, carport, screen porch); a family member walks down the drive to the mailbox and takes out a single envelope.",
+    "ov": "date(\"1988\"); tag(\"ALTURAS, FL\")",
+    "sfx": "birds; mailbox squeak"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-14a",
+      "t0": 55.93,
+      "dur": 1.71,
+      "cam": "MACRO PUSH across a typed letter (illustrative)"
+     },
+     {
+      "id": "P1-14b",
+      "t0": 57.64,
+      "dur": 1.71,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P1-14",
+    "t0": 55.93,
+    "dur": 3.43,
+    "vo": "It gives them two weeks to leave Florida",
+    "words": 8,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO PUSH across a typed letter (illustrative)",
+    "act": "An unfolded typed page on a kitchen table; the text is a generic blur, the only RED is a ruled red margin line.",
+    "ov": "doc(\"Unsigned letter\", note=\"illustrative recreation\")",
+    "sfx": "paper unfold; sub hit"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-15a",
+      "t0": 59.36,
+      "dur": 2.09,
+      "cam": "SLOW-FAST PUSH from the porch screen"
+     },
+     {
+      "id": "P1-15b",
+      "t0": 61.45,
+      "dur": 2.09,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P1-15",
+    "t0": 59.36,
+    "dur": 4.18,
+    "vo": "and threatens to kill them if they stay.",
+    "words": 8,
+    "set": "CRH",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH from the porch screen",
+    "act": "Inside the screen porch two adults stand over the letter on a table, one hand on the back of a chair.",
+    "ov": "phrase(\"Leave Florida in two weeks\")",
+    "sfx": "screen door creak"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-16a",
+      "t0": 63.54,
+      "dur": 1.71,
+      "cam": "MAP PUSH from Florida to Polk County"
+     }
+    ],
+    "id": "P1-16",
+    "t0": 63.54,
+    "dur": 1.71,
+    "vo": "They live in Alturas,",
+    "words": 4,
+    "set": "MAP",
+    "kind": "MAP",
+    "cam": "MAP PUSH from Florida to Polk County",
+    "act": "Stylised Florida: a yellow pin drops on Alturas, east of Bartow.",
+    "ov": "map(pin=\"Alturas\")",
+    "sfx": "pin tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-17a",
+      "t0": 65.25,
+      "dur": 1.62,
+      "cam": "FAST CRANE UP over the grove rows"
+     },
+     {
+      "id": "P1-17b",
+      "t0": 66.88,
+      "dur": 1.62,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P1-17",
+    "t0": 65.25,
+    "dur": 3.25,
+    "vo": "among the orange groves of central Florida.",
+    "words": 7,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "FAST CRANE UP over the grove rows",
+    "act": "Rows of orange trees in sandy soil, fruit glowing; the two houses small at the end of the rows.",
+    "ov": "",
+    "sfx": "wind in leaves"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-18a",
+      "t0": 68.5,
+      "dur": 1.84,
+      "cam": "TRACK past the porch"
+     },
+     {
+      "id": "P1-18b",
+      "t0": 70.34,
+      "dur": 1.84,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P1-18",
+    "t0": 68.5,
+    "dur": 3.68,
+    "vo": "Peggy Carr has recently married her husband, Pye.",
+    "words": 8,
+    "set": "CRH",
+    "kind": "CIN",
+    "cam": "TRACK past the porch",
+    "act": "On the porch, Peggy and Pye (40s, casual 80s clothes) carry grocery bags in from the carport; seen from the yard.",
+    "ov": "label(\"PEGGY & PYE CARR\")",
+    "sfx": "car door, bags"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-19a",
+      "t0": 72.18,
+      "dur": 2.14,
+      "cam": "ORBIT L around the yard"
+     }
+    ],
+    "id": "P1-19",
+    "t0": 72.18,
+    "dur": 2.14,
+    "vo": "Their household includes teenage sons,",
+    "words": 5,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "ORBIT L around the yard",
+    "act": "Two teenage boys (jeans, T-shirts) shoot a basketball at a hoop on the carport; ball in motion.",
+    "ov": "",
+    "sfx": "ball bounce, net"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-20a",
+      "t0": 74.32,
+      "dur": 2.73,
+      "cam": "TOP-DOWN explainer slab, slow rotate"
+     },
+     {
+      "id": "P1-20b",
+      "t0": 77.05,
+      "dur": 2.73,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P1-20",
+    "t0": 74.32,
+    "dur": 5.46,
+    "vo": "with other relatives living in a converted garage on the property.",
+    "words": 11,
+    "set": "ALT",
+    "kind": "EXP",
+    "cam": "TOP-DOWN explainer slab, slow rotate",
+    "act": "Property layout from above: the main house, the converted garage (highlighted #E3FF00), the drive, the neighbour's house next door.",
+    "ov": "label(\"converted garage\"); label(\"main house\")",
+    "sfx": "soft UI tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-21a",
+      "t0": 79.79,
+      "dur": 2.82,
+      "cam": "MACRO on a wall calendar"
+     }
+    ],
+    "id": "P1-21",
+    "t0": 79.79,
+    "dur": 2.82,
+    "vo": "The deadline in the letter passes.",
+    "words": 6,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on a wall calendar",
+    "act": "A 1988 wall calendar in the kitchen; a pen line strikes through the days; the page lifts in a draught.",
+    "ov": "",
+    "sfx": "clock tick, page flutter"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P1-22a",
+      "t0": 82.61,
+      "dur": 2.04,
+      "cam": "PULL BACK and up, dusk"
+     }
+    ],
+    "id": "P1-22",
+    "t0": 82.61,
+    "dur": 2.04,
+    "vo": "The family remains.",
+    "words": 3,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "PULL BACK and up, dusk",
+    "act": "Dusk: the Carr house lights come on, a sprinkler turns on the lawn, the grove goes dark around it.",
+    "ov": "",
+    "sfx": "sprinkler, crickets; score drops out"
+   }
+  ],
+  "total": 84.64,
+  "words": 166,
+  "cold": 9
+ },
+ "2": {
+  "title": "The illness",
+  "rows": [
+   {
+    "cuts": [
+     {
+      "id": "P2-01a",
+      "t0": 0.0,
+      "dur": 1.88,
+      "cam": "FAST PUSH-IN through the living room"
+     },
+     {
+      "id": "P2-01b",
+      "t0": 1.88,
+      "dur": 1.88,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P2-01",
+    "t0": 0.0,
+    "dur": 3.75,
+    "vo": "Then, in October 1988, Peggy becomes ill.",
+    "words": 7,
+    "set": "CRH",
+    "kind": "CIN",
+    "cam": "FAST PUSH-IN through the living room",
+    "act": "Living room, afternoon: Peggy sits forward on the sofa edge, one hand on her chest; a glass on the side table.",
+    "ov": "date(\"OCTOBER 1988\")",
+    "sfx": "TV murmur, heartbeat bed"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-02a",
+      "t0": 3.75,
+      "dur": 1.93,
+      "cam": "ORBIT R slow-fast"
+     },
+     {
+      "id": "P2-02b",
+      "t0": 5.68,
+      "dur": 1.93,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P2-02",
+    "t0": 3.75,
+    "dur": 3.86,
+    "vo": "She has nausea, pain in her chest and limbs,",
+    "words": 9,
+    "set": "CRH",
+    "kind": "CIN",
+    "cam": "ORBIT R slow-fast",
+    "act": "She tries to stand, steadying herself on the armrest; Pye moves in from the kitchen doorway.",
+    "ov": "",
+    "sfx": "breath"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-03a",
+      "t0": 7.61,
+      "dur": 1.54,
+      "cam": "TOP-DOWN slab, pulse"
+     }
+    ],
+    "id": "P2-03",
+    "t0": 7.61,
+    "dur": 1.54,
+    "vo": "and difficulty breathing.",
+    "words": 3,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, pulse",
+    "act": "A neutral body silhouette on the slab; chest, arms and legs light up #E3FF00 in turn.",
+    "ov": "label(\"nausea\"); label(\"chest pain\"); label(\"breathing\")",
+    "sfx": "three soft ticks"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-04a",
+      "t0": 9.14,
+      "dur": 1.71,
+      "cam": "CRANE DOWN on the hospital entrance"
+     }
+    ],
+    "id": "P2-04",
+    "t0": 9.14,
+    "dur": 1.71,
+    "vo": "She goes into hospital,",
+    "words": 4,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "CRANE DOWN on the hospital entrance",
+    "act": "A 1980s hospital entrance at night; an ambulance backs in under the canopy, rear doors open.",
+    "ov": "tag(\"HOSPITAL\")",
+    "sfx": "ambulance reversing beeper"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-05a",
+      "t0": 10.86,
+      "dur": 1.71,
+      "cam": "TRACK along the ward"
+     }
+    ],
+    "id": "P2-05",
+    "t0": 10.86,
+    "dur": 1.71,
+    "vo": "stays for several days,",
+    "words": 4,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "TRACK along the ward",
+    "act": "A ward room seen through the door: a bed with Peggy under the blanket (wide), IV stand, blinds; daylight bars move across the floor.",
+    "ov": "",
+    "sfx": "monitor beep"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-06a",
+      "t0": 12.57,
+      "dur": 1.54,
+      "cam": "PULL BACK down the corridor"
+     }
+    ],
+    "id": "P2-06",
+    "t0": 12.57,
+    "dur": 1.54,
+    "vo": "and is discharged.",
+    "words": 3,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "PULL BACK down the corridor",
+    "act": "Peggy walks slowly down the corridor with Pye, a bag in his hand, toward the exit doors.",
+    "ov": "",
+    "sfx": "footsteps, doors"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-07a",
+      "t0": 14.11,
+      "dur": 2.05,
+      "cam": "MACRO RACK FOCUS on a hospital discharge form"
+     },
+     {
+      "id": "P2-07b",
+      "t0": 16.16,
+      "dur": 2.05,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P2-07",
+    "t0": 14.11,
+    "dur": 4.11,
+    "vo": "Whatever is wrong with her has not been resolved.",
+    "words": 9,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO RACK FOCUS on a hospital discharge form",
+    "act": "A clipboard with a generic discharge form; the 'diagnosis' box is empty.",
+    "ov": "",
+    "sfx": "pen click"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-08a",
+      "t0": 18.21,
+      "dur": 1.66,
+      "cam": "SLOW-FAST PUSH on the bedroom door, night"
+     },
+     {
+      "id": "P2-08b",
+      "t0": 19.88,
+      "dur": 1.66,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P2-08",
+    "t0": 18.21,
+    "dur": 3.32,
+    "vo": "Back at home, her condition worsens.",
+    "words": 6,
+    "set": "CRH",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH on the bedroom door, night",
+    "act": "The Carr house at night, one bedroom window lit; a figure crosses behind the curtain.",
+    "ov": "",
+    "sfx": "low drone rises"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-09a",
+      "t0": 21.54,
+      "dur": 3.0,
+      "cam": "WHIP PAN across the yard"
+     }
+    ],
+    "id": "P2-09",
+    "t0": 21.54,
+    "dur": 3.0,
+    "vo": "Then her son Duane and stepson Travis",
+    "words": 7,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "WHIP PAN across the yard",
+    "act": "The two teenage boys by the carport; one sits down heavily on the step, the other leans on the car.",
+    "ov": "label(\"DUANE\"); label(\"TRAVIS\")",
+    "sfx": "whoosh"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-10a",
+      "t0": 24.54,
+      "dur": 2.46,
+      "cam": "TOP-DOWN slab, three silhouettes"
+     }
+    ],
+    "id": "P2-10",
+    "t0": 24.54,
+    "dur": 2.46,
+    "vo": "begin developing similar symptoms.",
+    "words": 4,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, three silhouettes",
+    "act": "Three silhouettes side by side; the same zones light #E3FF00 on all three.",
+    "ov": "",
+    "sfx": "tick x3"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-11a",
+      "t0": 27.0,
+      "dur": 1.54,
+      "cam": "SLOW PUSH on the photo frame"
+     }
+    ],
+    "id": "P2-11",
+    "t0": 27.0,
+    "dur": 1.54,
+    "vo": "Peggy is forty-one.",
+    "words": 3,
+    "set": "PHO",
+    "kind": "PHO",
+    "cam": "SLOW PUSH on the photo frame",
+    "act": "Real photo slot: Peggy Carr (only a published real photo; else empty, labelled).",
+    "ov": "photo(\"Peggy Carr\", src=\"REAL PHOTO SLOT\"); label(\"41\")",
+    "sfx": "soft piano note"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-12a",
+      "t0": 28.54,
+      "dur": 1.96,
+      "cam": "TRACK past two beds"
+     }
+    ],
+    "id": "P2-12",
+    "t0": 28.54,
+    "dur": 1.96,
+    "vo": "The boys are teenagers.",
+    "words": 4,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "TRACK past two beds",
+    "act": "Children's ward: two beds side by side, wide, blankets, a parent's chair between them.",
+    "ov": "",
+    "sfx": "monitor beeps, two tones"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-13a",
+      "t0": 30.5,
+      "dur": 2.57,
+      "cam": "CRANE UP the hospital facade"
+     }
+    ],
+    "id": "P2-13",
+    "t0": 30.5,
+    "dur": 2.57,
+    "vo": "Now all three need hospital treatment,",
+    "words": 6,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "CRANE UP the hospital facade",
+    "act": "The hospital block at dusk, rows of lit windows; three windows highlighted warm.",
+    "ov": "",
+    "sfx": "distant siren"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-14a",
+      "t0": 33.07,
+      "dur": 2.73,
+      "cam": "TOP-DOWN slab of the Carr house plan"
+     },
+     {
+      "id": "P2-14b",
+      "t0": 35.8,
+      "dur": 2.73,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P2-14",
+    "t0": 33.07,
+    "dur": 5.46,
+    "vo": "and doctors have to explain an illness spreading through one household.",
+    "words": 11,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab of the Carr house plan",
+    "act": "The house plan from above; rooms light up #E3FF00 one by one as the 'illness' spreads.",
+    "ov": "",
+    "sfx": "rising tone"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-15a",
+      "t0": 38.54,
+      "dur": 1.29,
+      "cam": "SLOW-FAST PUSH into a doctor's office"
+     }
+    ],
+    "id": "P2-15",
+    "t0": 38.54,
+    "dur": 1.29,
+    "vo": "Neurologist Richard Hostler",
+    "words": 3,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH into a doctor's office",
+    "act": "A doctor (white coat) at a lightbox reads charts, back to camera; a reflex hammer and a neurology textbook on the desk.",
+    "ov": "label(\"DR RICHARD HOSTLER, neurologist\")",
+    "sfx": "lightbox hum"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-16a",
+      "t0": 39.82,
+      "dur": 1.54,
+      "cam": "MACRO RACK FOCUS onto a handwritten note"
+     }
+    ],
+    "id": "P2-16",
+    "t0": 39.82,
+    "dur": 1.54,
+    "vo": "suspects thallium poisoning.",
+    "words": 3,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO RACK FOCUS onto a handwritten note",
+    "act": "A note pad on the desk; a pen writes a single line, out of focus, and circles it.",
+    "ov": "phrase(\"Thallium?\")",
+    "sfx": "pen scratch; sub hit"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-17a",
+      "t0": 41.36,
+      "dur": 2.04,
+      "cam": "FAST PUSH on a lab bench"
+     }
+    ],
+    "id": "P2-17",
+    "t0": 41.36,
+    "dur": 2.04,
+    "vo": "Tests confirm it.",
+    "words": 3,
+    "set": "LAB",
+    "kind": "CIN",
+    "cam": "FAST PUSH on a lab bench",
+    "act": "A clinical lab: urine sample tubes in a rack go into an atomic-absorption instrument; a strip-chart pen jumps.",
+    "ov": "label(\"POSITIVE: THALLIUM\")",
+    "sfx": "machine clunk, pen jump"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-18a",
+      "t0": 43.39,
+      "dur": 2.39,
+      "cam": "TOP-DOWN slab, element tile rises"
+     }
+    ],
+    "id": "P2-18",
+    "t0": 43.39,
+    "dur": 2.39,
+    "vo": "Thallium is a toxic metal.",
+    "words": 5,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, element tile rises",
+    "act": "A periodic-table tile 'Tl 81' rises from the slab, lit #E3FF00; the neighbouring tiles stay grey.",
+    "ov": "label(\"Tl · 81 · thallium\")",
+    "sfx": "UI rise"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-19a",
+      "t0": 45.79,
+      "dur": 3.0,
+      "cam": "MACRO side-on through a glass beaker"
+     }
+    ],
+    "id": "P2-19",
+    "t0": 45.79,
+    "dur": 3.0,
+    "vo": "Some of its compounds dissolve in water,",
+    "words": 7,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO side-on through a glass beaker",
+    "act": "White crystals drop into a beaker of water and vanish, the water stays clear.",
+    "ov": "",
+    "sfx": "fizz-less drop; silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-20a",
+      "t0": 48.79,
+      "dur": 3.0,
+      "cam": "MACRO RACK from the beaker to a generic glass bottle"
+     }
+    ],
+    "id": "P2-20",
+    "t0": 48.79,
+    "dur": 3.0,
+    "vo": "allowing the poison to enter a drink",
+    "words": 7,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO RACK from the beaker to a generic glass bottle",
+    "act": "Behind the beaker, a generic glass cola bottle on the lab bench (no logo), the liquid dark and clear.",
+    "ov": "",
+    "sfx": "low tone"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-21a",
+      "t0": 51.79,
+      "dur": 2.82,
+      "cam": "TOP-DOWN slab, icons cross out"
+     }
+    ],
+    "id": "P2-21",
+    "t0": 51.79,
+    "dur": 2.82,
+    "vo": "without an obvious taste or smell.",
+    "words": 6,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, icons cross out",
+    "act": "Icons for taste and smell on the slab; each greys out.",
+    "ov": "label(\"no taste\"); label(\"no smell\")",
+    "sfx": "two dull ticks"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-22a",
+      "t0": 54.61,
+      "dur": 2.14,
+      "cam": "TOP-DOWN slab, silhouette"
+     }
+    ],
+    "id": "P2-22",
+    "t0": 54.61,
+    "dur": 2.14,
+    "vo": "It can cause gastrointestinal illness,",
+    "words": 5,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, silhouette",
+    "act": "Silhouette: stomach zone lights #E3FF00.",
+    "ov": "",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-23a",
+      "t0": 56.75,
+      "dur": 2.39,
+      "cam": "SLOW-FAST ZOOM along the limbs"
+     }
+    ],
+    "id": "P2-23",
+    "t0": 56.75,
+    "dur": 2.39,
+    "vo": "severe pain and nerve damage.",
+    "words": 5,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "SLOW-FAST ZOOM along the limbs",
+    "act": "Nerve lines along the arms and legs light #E3FF00 from the spine outward.",
+    "ov": "",
+    "sfx": "electric crackle"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-24a",
+      "t0": 59.14,
+      "dur": 2.14,
+      "cam": "MACRO top-down on a pillow"
+     }
+    ],
+    "id": "P2-24",
+    "t0": 59.14,
+    "dur": 2.14,
+    "vo": "Hair loss may follow later,",
+    "words": 5,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO top-down on a pillow",
+    "act": "A white hospital pillow; a few strands of hair on it (no face, no head in frame).",
+    "ov": "",
+    "sfx": "silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-25a",
+      "t0": 61.29,
+      "dur": 1.71,
+      "cam": "TOP-DOWN slab, timeline"
+     }
+    ],
+    "id": "P2-25",
+    "t0": 61.29,
+    "dur": 1.71,
+    "vo": "making a distinctive clue",
+    "words": 4,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, timeline",
+    "act": "A day-by-day timeline strip: 'exposure' at day 0, symptoms at day 1–3, hair loss far right at week 2–3, lit #E3FF00.",
+    "ov": "label(\"exposure\"); label(\"hair loss: weeks later\")",
+    "sfx": "tick track"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-26a",
+      "t0": 63.0,
+      "dur": 2.09,
+      "cam": "PULL BACK through the ward door"
+     },
+     {
+      "id": "P2-26b",
+      "t0": 65.09,
+      "dur": 2.09,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P2-26",
+    "t0": 63.0,
+    "dur": 4.18,
+    "vo": "appear only after someone is already seriously ill.",
+    "words": 8,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "PULL BACK through the ward door",
+    "act": "Peggy's bed (wide); a nurse adjusts the IV, Pye in the chair.",
+    "ov": "",
+    "sfx": "monitor"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-27a",
+      "t0": 67.18,
+      "dur": 2.48,
+      "cam": "TOP-DOWN slab, the timeline slides"
+     },
+     {
+      "id": "P2-27b",
+      "t0": 69.66,
+      "dur": 2.48,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P2-27",
+    "t0": 67.18,
+    "dur": 4.96,
+    "vo": "The symptoms do not necessarily begin at the moment of exposure.",
+    "words": 11,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, the timeline slides",
+    "act": "The 'exposure' marker slides left away from the symptom marker; a gap opens between them.",
+    "ov": "",
+    "sfx": "slide"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-28a",
+      "t0": 72.14,
+      "dur": 2.57,
+      "cam": "TRACK L, kitchen, day"
+     }
+    ],
+    "id": "P2-28",
+    "t0": 72.14,
+    "dur": 2.57,
+    "vo": "A person can swallow the poison,",
+    "words": 6,
+    "set": "CRK",
+    "kind": "CIN",
+    "cam": "TRACK L, kitchen, day",
+    "act": "A generic glass cola bottle on the kitchen counter, a figure's hand lifts it out of frame (no drinking close-up).",
+    "ov": "",
+    "sfx": "bottle on counter"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-29a",
+      "t0": 74.71,
+      "dur": 1.29,
+      "cam": "FAST CRANE UP over the yard"
+     }
+    ],
+    "id": "P2-29",
+    "t0": 74.71,
+    "dur": 1.29,
+    "vo": "continue their day,",
+    "words": 3,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "FAST CRANE UP over the yard",
+    "act": "Family members go about the yard: one to the car, one with a hose; normal afternoon.",
+    "ov": "",
+    "sfx": "birds"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-30a",
+      "t0": 76.0,
+      "dur": 1.96,
+      "cam": "TIME-SLICE PUSH"
+     }
+    ],
+    "id": "P2-30",
+    "t0": 76.0,
+    "dur": 1.96,
+    "vo": "and become sick afterward.",
+    "words": 4,
+    "set": "CRH",
+    "kind": "CIN",
+    "cam": "TIME-SLICE PUSH",
+    "act": "Same porch, same chair; light changes to night and a figure now sits hunched.",
+    "ov": "",
+    "sfx": "clock ticks speed up"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-31a",
+      "t0": 77.96,
+      "dur": 1.71,
+      "cam": "ORBIT around a desk"
+     },
+     {
+      "id": "P2-31b",
+      "t0": 79.68,
+      "dur": 1.71,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P2-31",
+    "t0": 77.96,
+    "dur": 3.43,
+    "vo": "Finding the source means retracing what they consumed",
+    "words": 8,
+    "set": "SHF",
+    "kind": "CIN",
+    "cam": "ORBIT around a desk",
+    "act": "Investigators' desk: receipts, a food diary and a household list spread out, a detective's hand ticks items.",
+    "ov": "tag(\"POLK COUNTY SHERIFF\")",
+    "sfx": "pen ticks"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-32a",
+      "t0": 81.39,
+      "dur": 1.88,
+      "cam": "SLOW-FAST PUSH into the fridge"
+     },
+     {
+      "id": "P2-32b",
+      "t0": 83.27,
+      "dur": 1.88,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P2-32",
+    "t0": 81.39,
+    "dur": 3.75,
+    "vo": "before anyone knew there was a danger.",
+    "words": 7,
+    "set": "CRK",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH into the fridge",
+    "act": "The fridge door swings open on ordinary groceries, milk, a carton of cola bottles at the back.",
+    "ov": "",
+    "sfx": "fridge hum"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-33a",
+      "t0": 85.14,
+      "dur": 2.48,
+      "cam": "TOP-DOWN slab, family tree"
+     },
+     {
+      "id": "P2-33b",
+      "t0": 87.63,
+      "dur": 2.48,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P2-33",
+    "t0": 85.14,
+    "dur": 4.96,
+    "vo": "Tests show that the exposure extends beyond Peggy and the boys.",
+    "words": 11,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, family tree",
+    "act": "Family pawns on the slab; Peggy and the boys lit #E3FF00, then more pawns light up.",
+    "ov": "",
+    "sfx": "ticks"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P2-34a",
+      "t0": 90.11,
+      "dur": 2.3,
+      "cam": "CRANE UP and away at dusk"
+     },
+     {
+      "id": "P2-34b",
+      "t0": 92.41,
+      "dur": 2.3,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P2-34",
+    "t0": 90.11,
+    "dur": 4.61,
+    "vo": "Other family members have thallium in their bodies too.",
+    "words": 9,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "CRANE UP and away at dusk",
+    "act": "The Carr house from above, every window dark, a car leaving down the sandy road.",
+    "ov": "label(\"7 family members exposed\")",
+    "sfx": "car fades; drone"
+   }
+  ],
+  "total": 94.71,
+  "words": 200,
+  "cold": null
+ },
+ "3": {
+  "title": "The bottles",
+  "rows": [
+   {
+    "cuts": [
+     {
+      "id": "P3-01a",
+      "t0": 0.0,
+      "dur": 1.66,
+      "cam": "FAST PUSH up the drive"
+     },
+     {
+      "id": "P3-01b",
+      "t0": 1.66,
+      "dur": 1.66,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P3-01",
+    "t0": 0.0,
+    "dur": 3.32,
+    "vo": "The search moves into their home.",
+    "words": 6,
+    "set": "CRH",
+    "kind": "CIN",
+    "cam": "FAST PUSH up the drive",
+    "act": "Day. Two unmarked cars and a sheriff's car at the Carr house; investigators in short sleeves carry evidence boxes inside.",
+    "ov": "tag(\"THE CARR HOUSE\")",
+    "sfx": "car doors, radio chatter"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-02a",
+      "t0": 3.32,
+      "dur": 2.14,
+      "cam": "TRACK along the counter"
+     }
+    ],
+    "id": "P3-02",
+    "t0": 3.32,
+    "dur": 2.14,
+    "vo": "Investigators collect material for testing,",
+    "words": 5,
+    "set": "CRK",
+    "kind": "CIN",
+    "cam": "TRACK along the counter",
+    "act": "Kitchen: gloved investigators bag jars, cans and a water jug into labelled evidence bags.",
+    "ov": "",
+    "sfx": "bags rustle"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-03a",
+      "t0": 5.46,
+      "dur": 2.27,
+      "cam": "TOP-DOWN slab, sorting"
+     },
+     {
+      "id": "P3-03b",
+      "t0": 7.73,
+      "dur": 2.27,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P3-03",
+    "t0": 5.46,
+    "dur": 4.54,
+    "vo": "trying to find what these people have encountered in common.",
+    "words": 10,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, sorting",
+    "act": "Household items in a grid on the slab (water, milk, flour, cans, bottles); items not shared by all fade out.",
+    "ov": "",
+    "sfx": "ticks"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-04a",
+      "t0": 10.0,
+      "dur": 1.71,
+      "cam": "SLOW-FAST DOLLY to the pantry corner"
+     }
+    ],
+    "id": "P3-04",
+    "t0": 10.0,
+    "dur": 1.71,
+    "vo": "The work eventually reaches",
+    "words": 4,
+    "set": "CRK",
+    "kind": "CIN",
+    "cam": "SLOW-FAST DOLLY to the pantry corner",
+    "act": "An investigator crouches by the corner by the fridge; a cardboard 8-bottle carrier on the floor.",
+    "ov": "",
+    "sfx": "pulse"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-05a",
+      "t0": 11.71,
+      "dur": 2.57,
+      "cam": "MACRO CRANE DOWN on the carrier"
+     }
+    ],
+    "id": "P3-05",
+    "t0": 11.71,
+    "dur": 2.57,
+    "vo": "an eight-pack of glass Coca-Cola bottles",
+    "words": 6,
+    "set": "CRK",
+    "kind": "MAC",
+    "cam": "MACRO CRANE DOWN on the carrier",
+    "act": "The 8-bottle carrier: generic glass cola bottles, no logo, caps catching the light.",
+    "ov": "",
+    "sfx": "glass clink"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-06a",
+      "t0": 14.29,
+      "dur": 2.04,
+      "cam": "PULL BACK to reveal the kitchen"
+     }
+    ],
+    "id": "P3-06",
+    "t0": 14.29,
+    "dur": 2.04,
+    "vo": "in the kitchen.",
+    "words": 3,
+    "set": "CRK",
+    "kind": "CIN",
+    "cam": "PULL BACK to reveal the kitchen",
+    "act": "Full 1980s kitchen: wood cabinets, linoleum floor, the carrier on the counter now under a work lamp.",
+    "ov": "",
+    "sfx": "room tone"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-07a",
+      "t0": 16.32,
+      "dur": 1.96,
+      "cam": "TOP-DOWN on the carrier, one beat per line"
+     }
+    ],
+    "id": "P3-07",
+    "t0": 16.32,
+    "dur": 1.96,
+    "vo": "Four bottles are empty.",
+    "words": 4,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN on the carrier, one beat per line",
+    "act": "Carrier from above: four empty bottles light #E3FF00.",
+    "ov": "label(\"4 empty\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-08a",
+      "t0": 18.29,
+      "dur": 1.96,
+      "cam": "TOP-DOWN, same frame"
+     }
+    ],
+    "id": "P3-08",
+    "t0": 18.29,
+    "dur": 1.96,
+    "vo": "Three are still full.",
+    "words": 4,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, same frame",
+    "act": "Three full bottles light #E3FF00.",
+    "ov": "label(\"3 full\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-09a",
+      "t0": 20.25,
+      "dur": 2.46,
+      "cam": "TOP-DOWN, same frame"
+     }
+    ],
+    "id": "P3-09",
+    "t0": 20.25,
+    "dur": 2.46,
+    "vo": "The eighth is broken.",
+    "words": 4,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, same frame",
+    "act": "The eighth slot: a broken bottle base and shards.",
+    "ov": "label(\"1 broken\")",
+    "sfx": "glass crunch"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-10a",
+      "t0": 22.71,
+      "dur": 1.88,
+      "cam": "FAST PUSH on a lab bench"
+     },
+     {
+      "id": "P3-10b",
+      "t0": 24.59,
+      "dur": 1.88,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P3-10",
+    "t0": 22.71,
+    "dur": 3.75,
+    "vo": "The empty bottles contain traces of thallium.",
+    "words": 7,
+    "set": "LAB",
+    "kind": "CIN",
+    "cam": "FAST PUSH on a lab bench",
+    "act": "FBI lab: an empty bottle in an evidence stand, a pipette rinses it into a tube.",
+    "ov": "tag(\"LABORATORY\")",
+    "sfx": "pipette"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-11a",
+      "t0": 26.46,
+      "dur": 2.82,
+      "cam": "MACRO on a full bottle"
+     }
+    ],
+    "id": "P3-11",
+    "t0": 26.46,
+    "dur": 2.82,
+    "vo": "Then the full bottles are tested.",
+    "words": 6,
+    "set": "LAB",
+    "kind": "MAC",
+    "cam": "MACRO on a full bottle",
+    "act": "A full bottle on the bench under a ring light; a technician's gloved hand turns it.",
+    "ov": "",
+    "sfx": "glass on steel"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-12a",
+      "t0": 29.29,
+      "dur": 1.66,
+      "cam": "SNAP ZOOM on the instrument trace"
+     },
+     {
+      "id": "P3-12b",
+      "t0": 30.95,
+      "dur": 1.66,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P3-12",
+    "t0": 29.29,
+    "dur": 3.32,
+    "vo": "The poison is inside those too.",
+    "words": 6,
+    "set": "LAB",
+    "kind": "CIN",
+    "cam": "SNAP ZOOM on the instrument trace",
+    "act": "Instrument readout: a spike on a paper trace; the bottle behind it now lit with the RED accent rim.",
+    "ov": "label(\"THALLIUM\")",
+    "sfx": "sub hit"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-13a",
+      "t0": 32.61,
+      "dur": 1.71,
+      "cam": "ORBIT around the kitchen table"
+     },
+     {
+      "id": "P3-13b",
+      "t0": 34.32,
+      "dur": 1.71,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P3-13",
+    "t0": 32.61,
+    "dur": 3.43,
+    "vo": "The family has been drinking from contaminated bottles",
+    "words": 8,
+    "set": "CRK",
+    "kind": "CIN",
+    "cam": "ORBIT around the kitchen table",
+    "act": "The kitchen table at dinner time (earlier, wide): glasses, plates, bottles; nobody in focus.",
+    "ov": "",
+    "sfx": "cutlery, low"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-14a",
+      "t0": 36.04,
+      "dur": 2.48,
+      "cam": "SLOW-FAST PUSH into the fridge"
+     },
+     {
+      "id": "P3-14b",
+      "t0": 38.52,
+      "dur": 2.48,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P3-14",
+    "t0": 36.04,
+    "dur": 4.96,
+    "vo": "while more of the same drink remains available in their home.",
+    "words": 11,
+    "set": "CRK",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH into the fridge",
+    "act": "Fridge interior: more bottles in the carrier, cold light.",
+    "ov": "",
+    "sfx": "fridge hum"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-15a",
+      "t0": 41.0,
+      "dur": 1.71,
+      "cam": "MACRO ORBIT around a crown cap"
+     },
+     {
+      "id": "P3-15b",
+      "t0": 42.71,
+      "dur": 1.71,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P3-15",
+    "t0": 41.0,
+    "dur": 3.43,
+    "vo": "The caps on the full bottles appear closed,",
+    "words": 8,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO ORBIT around a crown cap",
+    "act": "A crown cap on a bottle neck, crimped evenly; looks factory sealed.",
+    "ov": "",
+    "sfx": "silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-16a",
+      "t0": 44.43,
+      "dur": 2.73,
+      "cam": "MACRO RACK FOCUS under a magnifier"
+     },
+     {
+      "id": "P3-16b",
+      "t0": 47.16,
+      "dur": 2.73,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P3-16",
+    "t0": 44.43,
+    "dur": 5.46,
+    "vo": "but examination reveals evidence that they have been removed and replaced.",
+    "words": 11,
+    "set": "LAB",
+    "kind": "MAC",
+    "cam": "MACRO RACK FOCUS under a magnifier",
+    "act": "Under a lab magnifier, fine tool marks on the crimp edge, ringed with the RED accent light.",
+    "ov": "label(\"tool marks on the cap\")",
+    "sfx": "metal scrape tone"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-17a",
+      "t0": 49.89,
+      "dur": 1.88,
+      "cam": "TOP-DOWN slab, exploded cap"
+     },
+     {
+      "id": "P3-17b",
+      "t0": 51.77,
+      "dur": 1.88,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P3-17",
+    "t0": 49.89,
+    "dur": 3.75,
+    "vo": "Someone has made the bottles look unopened.",
+    "words": 7,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, exploded cap",
+    "act": "Exploded view: bottle, cap lifts off, floats, presses back on; the cap glows #E3FF00. No hand, no person.",
+    "ov": "",
+    "sfx": "click"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-18a",
+      "t0": 53.64,
+      "dur": 1.62,
+      "cam": "TOP-DOWN slab, link board"
+     },
+     {
+      "id": "P3-18b",
+      "t0": 55.27,
+      "dur": 1.62,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P3-18",
+    "t0": 53.64,
+    "dur": 3.25,
+    "vo": "The investigation now has a delivery method.",
+    "words": 7,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, link board",
+    "act": "Link board on the slab: 'THALLIUM' → 'BOTTLES' connected by a yellow line.",
+    "ov": "",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P3-19a",
+      "t0": 56.89,
+      "dur": 2.89,
+      "cam": "PULL BACK slowly, then hold"
+     }
+    ],
+    "id": "P3-19",
+    "t0": 56.89,
+    "dur": 2.89,
+    "vo": "It still needs a person.",
+    "words": 5,
+    "set": "CRK",
+    "kind": "CIN",
+    "cam": "PULL BACK slowly, then hold",
+    "act": "The empty kitchen at night; the carrier alone on the counter under the work lamp. Third box on the link board empty.",
+    "ov": "label(\"?\")",
+    "sfx": "score drops; silence"
+   }
+  ],
+  "total": 59.79,
+  "words": 122,
+  "cold": null
+ },
+ "4": {
+  "title": "The neighbour",
+  "rows": [
+   {
+    "cuts": [
+     {
+      "id": "P4-01a",
+      "t0": 0.0,
+      "dur": 1.84,
+      "cam": "MACRO PUSH on the letter in an evidence sleeve"
+     },
+     {
+      "id": "P4-01b",
+      "t0": 1.84,
+      "dur": 1.84,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P4-01",
+    "t0": 0.0,
+    "dur": 3.68,
+    "vo": "The threatening letter takes on a different significance.",
+    "words": 8,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO PUSH on the letter in an evidence sleeve",
+    "act": "The typed letter (illustrative) now in a clear evidence sleeve with an evidence tag.",
+    "ov": "",
+    "sfx": "plastic crinkle"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-02a",
+      "t0": 3.68,
+      "dur": 1.84,
+      "cam": "ORBIT around the evidence board"
+     },
+     {
+      "id": "P4-02b",
+      "t0": 5.52,
+      "dur": 1.84,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P4-02",
+    "t0": 3.68,
+    "dur": 3.68,
+    "vo": "Someone has already told the Carrs to leave.",
+    "words": 8,
+    "set": "SHF",
+    "kind": "CIN",
+    "cam": "ORBIT around the evidence board",
+    "act": "Sheriff's office: an evidence board with the letter, the bottle photos and a house plan; a detective pins the letter.",
+    "ov": "tag(\"POLK COUNTY SHERIFF\")",
+    "sfx": "pin push"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-03a",
+      "t0": 7.36,
+      "dur": 3.0,
+      "cam": "TRACK past ward doors"
+     }
+    ],
+    "id": "P4-03",
+    "t0": 7.36,
+    "dur": 3.0,
+    "vo": "Now members of the family are hospitalized,",
+    "words": 7,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "TRACK past ward doors",
+    "act": "Hospital corridor, two doors with lit windows.",
+    "ov": "",
+    "sfx": "monitor"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-04a",
+      "t0": 10.36,
+      "dur": 1.88,
+      "cam": "SLOW-FAST CRANE DOWN, day"
+     },
+     {
+      "id": "P4-04b",
+      "t0": 12.23,
+      "dur": 1.88,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P4-04",
+    "t0": 10.36,
+    "dur": 3.75,
+    "vo": "and the rest have abandoned the house.",
+    "words": 7,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "SLOW-FAST CRANE DOWN, day",
+    "act": "The Carr house empty: blinds drawn, a toy left on the lawn, the carport empty.",
+    "ov": "",
+    "sfx": "wind, screen door tapping"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-05a",
+      "t0": 14.11,
+      "dur": 2.73,
+      "cam": "TRACK with two detectives on the road"
+     },
+     {
+      "id": "P4-05b",
+      "t0": 16.84,
+      "dur": 2.73,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P4-05",
+    "t0": 14.11,
+    "dur": 5.46,
+    "vo": "Detectives begin asking people why anyone would want to poison them.",
+    "words": 11,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "TRACK with two detectives on the road",
+    "act": "Two detectives (shirt, tie, notebook) walk along the sandy road toward the neighbouring houses.",
+    "ov": "",
+    "sfx": "footsteps on sand"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-06a",
+      "t0": 19.57,
+      "dur": 2.14,
+      "cam": "SLOW-FAST PUSH up the path"
+     }
+    ],
+    "id": "P4-06",
+    "t0": 19.57,
+    "dur": 2.14,
+    "vo": "When they interview the neighbor,",
+    "words": 5,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH up the path",
+    "act": "Trepal house: a single-storey ranch house with a detached garage; a detective knocks on the door.",
+    "ov": "tag(\"NEXT DOOR\"); label(\"GEORGE TREPAL\")",
+    "sfx": "knock knock"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-07a",
+      "t0": 21.71,
+      "dur": 2.82,
+      "cam": "ORBIT around the doorway"
+     }
+    ],
+    "id": "P4-07",
+    "t0": 21.71,
+    "dur": 2.82,
+    "vo": "George Trepal, he offers an explanation:",
+    "words": 6,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "ORBIT around the doorway",
+    "act": "On the front step, Trepal stands in the doorway talking with the two detectives; one writes in a notebook. Wide, 3/4 from behind the detectives.",
+    "ov": "",
+    "sfx": "muffled voices"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-08a",
+      "t0": 24.54,
+      "dur": 2.09,
+      "cam": "MACRO on the detective's notebook"
+     },
+     {
+      "id": "P4-08b",
+      "t0": 26.63,
+      "dur": 2.09,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P4-08",
+    "t0": 24.54,
+    "dur": 4.18,
+    "vo": "perhaps someone wanted the family to move away.",
+    "words": 8,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on the detective's notebook",
+    "act": "Notebook page, pen moving; handwriting a soft blur.",
+    "ov": "phrase(\"Perhaps someone wanted them to move away\")",
+    "sfx": "pen scratch"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-09a",
+      "t0": 28.71,
+      "dur": 2.09,
+      "cam": "TOP-DOWN link board"
+     },
+     {
+      "id": "P4-09b",
+      "t0": 30.8,
+      "dur": 2.09,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P4-09",
+    "t0": 28.71,
+    "dur": 4.18,
+    "vo": "That is the outcome threatened in the letter.",
+    "words": 8,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link board",
+    "act": "The notebook line and the letter on the slab slide together; a yellow link snaps between them.",
+    "ov": "",
+    "sfx": "snap"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-10a",
+      "t0": 32.89,
+      "dur": 2.14,
+      "cam": "LONG-LENS PUSH from the Carr yard"
+     },
+     {
+      "id": "P4-10b",
+      "t0": 35.04,
+      "dur": 2.14,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P4-10",
+    "t0": 32.89,
+    "dur": 4.29,
+    "vo": "It is a reason to look more closely at him,",
+    "words": 10,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "LONG-LENS PUSH from the Carr yard",
+    "act": "From the Carr yard, the Trepal house across the hedge; a figure at its window.",
+    "ov": "",
+    "sfx": "crickets"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-11a",
+      "t0": 37.18,
+      "dur": 1.62,
+      "cam": "TOP-DOWN, link turns dashed"
+     },
+     {
+      "id": "P4-11b",
+      "t0": 38.8,
+      "dur": 1.62,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P4-11",
+    "t0": 37.18,
+    "dur": 3.25,
+    "vo": "rather than proof that he wrote it.",
+    "words": 7,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, link turns dashed",
+    "act": "The yellow link becomes dashed and dims.",
+    "ov": "label(\"motive ≠ proof\")",
+    "sfx": "soft tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-12a",
+      "t0": 40.43,
+      "dur": 2.73,
+      "cam": "TOP-DOWN link board"
+     },
+     {
+      "id": "P4-12b",
+      "t0": 43.16,
+      "dur": 2.73,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P4-12",
+    "t0": 40.43,
+    "dur": 5.46,
+    "vo": "Investigators need to establish what connects him to the poison itself.",
+    "words": 11,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link board",
+    "act": "Board: 'NEIGHBOUR' pawn on the left, 'THALLIUM' tile on the right, empty gap between.",
+    "ov": "",
+    "sfx": "drone"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-13a",
+      "t0": 45.89,
+      "dur": 3.0,
+      "cam": "SLOW-FAST TRACK across a home office"
+     }
+    ],
+    "id": "P4-13",
+    "t0": 45.89,
+    "dur": 3.0,
+    "vo": "Trepal presents himself as a computer programmer",
+    "words": 7,
+    "set": "TRH",
+    "kind": "CIN",
+    "cam": "SLOW-FAST TRACK across a home office",
+    "act": "Trepal's home office: a beige 1980s PC, dot-matrix printer feeding paper, shelves of manuals; Trepal seen from behind at the desk.",
+    "ov": "",
+    "sfx": "keyboard clatter, printer"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-14a",
+      "t0": 48.89,
+      "dur": 1.54,
+      "cam": "MACRO on the printer"
+     }
+    ],
+    "id": "P4-14",
+    "t0": 48.89,
+    "dur": 1.54,
+    "vo": "and technical writer.",
+    "words": 3,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on the printer",
+    "act": "Dot-matrix printer pushing out a printed manual page.",
+    "ov": "",
+    "sfx": "printer buzz"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-15a",
+      "t0": 50.43,
+      "dur": 2.57,
+      "cam": "FAST CRANE DOWN on a workbench"
+     }
+    ],
+    "id": "P4-15",
+    "t0": 50.43,
+    "dur": 2.57,
+    "vo": "But his background also includes chemistry",
+    "words": 6,
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "FAST CRANE DOWN on a workbench",
+    "act": "Garage workbench: glassware, a ring stand, a Bunsen burner, reagent bottles on a shelf.",
+    "ov": "",
+    "sfx": "glass clink"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-16a",
+      "t0": 53.0,
+      "dur": 2.09,
+      "cam": "MACRO on a court document (illustrative)"
+     },
+     {
+      "id": "P4-16b",
+      "t0": 55.09,
+      "dur": 2.09,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P4-16",
+    "t0": 53.0,
+    "dur": 4.18,
+    "vo": "and a conviction connected to a methamphetamine laboratory.",
+    "words": 8,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on a court document (illustrative)",
+    "act": "An old conviction record page in a folder (generic illustrative form, no readable names).",
+    "ov": "doc(\"1970s conviction: methamphetamine lab\", note=\"illustrative\")",
+    "sfx": "stamp thud"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-17a",
+      "t0": 57.18,
+      "dur": 2.57,
+      "cam": "ORBIT around a bookshelf"
+     }
+    ],
+    "id": "P4-17",
+    "t0": 57.18,
+    "dur": 2.57,
+    "vo": "He is a member of Mensa,",
+    "words": 6,
+    "set": "TRH",
+    "kind": "CIN",
+    "cam": "ORBIT around a bookshelf",
+    "act": "A living-room bookshelf: puzzle books, chess set, encyclopedias; a framed certificate (generic, no logo).",
+    "ov": "",
+    "sfx": "page turn"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-18a",
+      "t0": 59.75,
+      "dur": 2.36,
+      "cam": "TOP-DOWN slab, 100 pawns"
+     },
+     {
+      "id": "P4-18b",
+      "t0": 62.11,
+      "dur": 2.36,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P4-18",
+    "t0": 59.75,
+    "dur": 4.71,
+    "vo": "an organization for people who score in the top two percent",
+    "words": 11,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, 100 pawns",
+    "act": "A grid of 100 pawns; two light #E3FF00.",
+    "ov": "label(\"top 2%\")",
+    "sfx": "tick tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-19a",
+      "t0": 64.46,
+      "dur": 1.96,
+      "cam": "MACRO on a test booklet"
+     }
+    ],
+    "id": "P4-19",
+    "t0": 64.46,
+    "dur": 1.96,
+    "vo": "on accepted intelligence tests.",
+    "words": 4,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on a test booklet",
+    "act": "A pencil and an answer sheet with filled bubbles.",
+    "ov": "",
+    "sfx": "pencil"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-20a",
+      "t0": 66.43,
+      "dur": 2.39,
+      "cam": "TRACK past the hall"
+     }
+    ],
+    "id": "P4-20",
+    "t0": 66.43,
+    "dur": 2.39,
+    "vo": "His wife is a doctor.",
+    "words": 5,
+    "set": "TRH",
+    "kind": "CIN",
+    "cam": "TRACK past the hall",
+    "act": "A doctor's bag and white coat on a hall chair by the front door; a woman (his wife) puts on her coat to go out, wide.",
+    "ov": "label(\"his wife: a physician\")",
+    "sfx": "keys"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P4-21a",
+      "t0": 68.82,
+      "dur": 1.88,
+      "cam": "CRANE UP over the dining table"
+     },
+     {
+      "id": "P4-21b",
+      "t0": 70.7,
+      "dur": 1.88,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P4-21",
+    "t0": 68.82,
+    "dur": 3.75,
+    "vo": "Together, they enjoy organizing elaborate murder-mystery events.",
+    "words": 7,
+    "set": "TRH",
+    "kind": "CIN",
+    "cam": "CRANE UP over the dining table",
+    "act": "The dining table covered with game materials: typed scenarios, clue cards, a floor plan of a mansion, a toy revolver; the couple sorting them (wide).",
+    "ov": "",
+    "sfx": "paper, playful score sting"
+   }
+  ],
+  "total": 72.57,
+  "words": 153,
+  "cold": null
+ },
+ "5": {
+  "title": "Next door",
+  "rows": [
+   {
+    "cuts": [
+     {
+      "id": "P5-01a",
+      "t0": 0.0,
+      "dur": 2.11,
+      "cam": "TIME-LAPSE ORBIT"
+     },
+     {
+      "id": "P5-01b",
+      "t0": 2.11,
+      "dur": 2.11,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     },
+     {
+      "id": "P5-01c",
+      "t0": 4.21,
+      "dur": 2.11,
+      "cam": "C: high wide crane-down on the same moment"
+     }
+    ],
+    "id": "P5-01",
+    "t0": 0.0,
+    "dur": 6.32,
+    "vo": "Next door, their relationship with the Carr household has been deteriorating for years.",
+    "words": 13,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "TIME-LAPSE ORBIT",
+    "act": "Seasons turn: grove blossom, fruit, bare sand; the hedge grows; the light shifts.",
+    "ov": "date(\"1980s\")",
+    "sfx": "time whoosh"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-02a",
+      "t0": 6.32,
+      "dur": 2.14,
+      "cam": "TRACK across the yard"
+     }
+    ],
+    "id": "P5-02",
+    "t0": 6.32,
+    "dur": 2.14,
+    "vo": "There are arguments over noise",
+    "words": 5,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "TRACK across the yard",
+    "act": "Evening: the Carr carport with a boombox and teens; a figure from next door stands at the property line, arm raised toward the music.",
+    "ov": "",
+    "sfx": "muffled 80s rock from a boombox"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-03a",
+      "t0": 8.46,
+      "dur": 2.39,
+      "cam": "WHIP PAN to the road"
+     }
+    ],
+    "id": "P5-03",
+    "t0": 8.46,
+    "dur": 2.39,
+    "vo": "and complaints about the children.",
+    "words": 5,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "WHIP PAN to the road",
+    "act": "A dirt bike rides along the sandy road; dust.",
+    "ov": "",
+    "sfx": "dirt bike"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-04a",
+      "t0": 10.86,
+      "dur": 2.39,
+      "cam": "SLOW-FAST PUSH on the witness stand (later)"
+     }
+    ],
+    "id": "P5-04",
+    "t0": 10.86,
+    "dur": 2.39,
+    "vo": "Witnesses will later describe threats.",
+    "words": 5,
+    "set": "CRT",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH on the witness stand (later)",
+    "act": "Courtroom witness stand, a witness seated, seen from the back of the room.",
+    "ov": "tag(\"LATER: AT TRIAL\")",
+    "sfx": "room hush"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-05a",
+      "t0": 13.25,
+      "dur": 2.14,
+      "cam": "TOP-DOWN slab, two houses"
+     },
+     {
+      "id": "P5-05b",
+      "t0": 15.39,
+      "dur": 2.14,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P5-05",
+    "t0": 13.25,
+    "dur": 4.29,
+    "vo": "What sounds at first like an ordinary dispute between neighbors",
+    "words": 10,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, two houses",
+    "act": "Two model houses on the slab; small speech-mark chips bounce between them.",
+    "ov": "",
+    "sfx": "ticks"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-06a",
+      "t0": 17.54,
+      "dur": 2.52,
+      "cam": "SNAP ZOOM on one chip"
+     },
+     {
+      "id": "P5-06b",
+      "t0": 20.05,
+      "dur": 2.52,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P5-06",
+    "t0": 17.54,
+    "dur": 5.04,
+    "vo": "includes Trepal threatening to kill one of the Carr children.",
+    "words": 10,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "SNAP ZOOM on one chip",
+    "act": "One chip turns RED and grows; the rest fade.",
+    "ov": "label(\"witnesses: a threat to kill\")",
+    "sfx": "sub hit"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-07a",
+      "t0": 22.57,
+      "dur": 2.7,
+      "cam": "LONG-LENS from behind a window blind (Trepal side)"
+     },
+     {
+      "id": "P5-07b",
+      "t0": 25.27,
+      "dur": 2.7,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P5-07",
+    "t0": 22.57,
+    "dur": 5.39,
+    "vo": "The homes are close enough for him to observe the family’s movements.",
+    "words": 12,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "LONG-LENS from behind a window blind (Trepal side)",
+    "act": "Through venetian blinds of a dark window: the Carr yard, a teen at the carport. No figure at the window in frame.",
+    "ov": "",
+    "sfx": "blind slats"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-08a",
+      "t0": 27.96,
+      "dur": 1.62,
+      "cam": "SLOW PUSH on the kitchen door"
+     },
+     {
+      "id": "P5-08b",
+      "t0": 29.59,
+      "dur": 1.62,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P5-08",
+    "t0": 27.96,
+    "dur": 3.25,
+    "vo": "The Carr house is sometimes left unlocked.",
+    "words": 7,
+    "set": "CRH",
+    "kind": "CIN",
+    "cam": "SLOW PUSH on the kitchen door",
+    "act": "The Carr back door ajar, screen door swinging slowly in the breeze.",
+    "ov": "",
+    "sfx": "screen door creak"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-09a",
+      "t0": 31.21,
+      "dur": 1.93,
+      "cam": "TOP-DOWN link board, card 1"
+     },
+     {
+      "id": "P5-09b",
+      "t0": 33.14,
+      "dur": 1.93,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P5-09",
+    "t0": 31.21,
+    "dur": 3.86,
+    "vo": "Investigators have a suspect with hostility toward the family,",
+    "words": 9,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link board, card 1",
+    "act": "Link board: 'HOSTILITY' tile lights #E3FF00.",
+    "ov": "",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-10a",
+      "t0": 35.07,
+      "dur": 2.09,
+      "cam": "TOP-DOWN link board, card 3"
+     },
+     {
+      "id": "P5-10b",
+      "t0": 37.16,
+      "dur": 2.09,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P5-10",
+    "t0": 35.07,
+    "dur": 4.18,
+    "vo": "chemical knowledge, and opportunities to approach the property.",
+    "words": 8,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link board, card 3",
+    "act": "'CHEMISTRY' then 'OPPORTUNITY' tiles light.",
+    "ov": "",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-11a",
+      "t0": 39.25,
+      "dur": 2.95,
+      "cam": "PULL BACK, the fourth tile"
+     },
+     {
+      "id": "P5-11b",
+      "t0": 42.2,
+      "dur": 2.95,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P5-11",
+    "t0": 39.25,
+    "dur": 5.89,
+    "vo": "They do not have a witness who saw him poison the drinks.",
+    "words": 12,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "PULL BACK, the fourth tile",
+    "act": "The fourth tile 'WITNESS' stays dark, an empty outline.",
+    "ov": "label(\"no witness\")",
+    "sfx": "silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-12a",
+      "t0": 45.14,
+      "dur": 2.39,
+      "cam": "SLOW-FAST TRACK into the ICU"
+     }
+    ],
+    "id": "P5-12",
+    "t0": 45.14,
+    "dur": 2.39,
+    "vo": "Peggy’s condition continues to deteriorate.",
+    "words": 5,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "SLOW-FAST TRACK into the ICU",
+    "act": "ICU at night: a bed (wide), monitors, ventilator; Pye in a chair, back to camera.",
+    "ov": "",
+    "sfx": "ventilator, monitor"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-13a",
+      "t0": 47.54,
+      "dur": 1.84,
+      "cam": "SLOW CRANE UP over the ICU"
+     },
+     {
+      "id": "P5-13b",
+      "t0": 49.38,
+      "dur": 1.84,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P5-13",
+    "t0": 47.54,
+    "dur": 3.68,
+    "vo": "She falls into a coma and never wakes.",
+    "words": 8,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "SLOW CRANE UP over the ICU",
+    "act": "Overhead of the ICU bay, lights low.",
+    "ov": "",
+    "sfx": "breath of the ventilator"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-14a",
+      "t0": 51.21,
+      "dur": 1.71,
+      "cam": "MACRO on a wall calendar"
+     }
+    ],
+    "id": "P5-14",
+    "t0": 51.21,
+    "dur": 1.71,
+    "vo": "On March third, 1989,",
+    "words": 4,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on a wall calendar",
+    "act": "Hospital wall calendar: March 1989, the 3rd.",
+    "ov": "date(\"MARCH 3, 1989\")",
+    "sfx": "clock tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-15a",
+      "t0": 52.93,
+      "dur": 1.88,
+      "cam": "PULL BACK through the window"
+     },
+     {
+      "id": "P5-15b",
+      "t0": 54.8,
+      "dur": 1.88,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P5-15",
+    "t0": 52.93,
+    "dur": 3.75,
+    "vo": "she dies after life support is withdrawn.",
+    "words": 7,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "PULL BACK through the window",
+    "act": "From outside, the ICU window light dims. Silence.",
+    "ov": "",
+    "sfx": "monitor stops; score drop to silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P5-16a",
+      "t0": 56.68,
+      "dur": 2.09,
+      "cam": "TRACK with the boys walking out"
+     },
+     {
+      "id": "P5-16b",
+      "t0": 58.77,
+      "dur": 2.09,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P5-16",
+    "t0": 56.68,
+    "dur": 4.18,
+    "vo": "Duane and Travis survive, following lengthy hospital stays.",
+    "words": 8,
+    "set": "HOS",
+    "kind": "CIN",
+    "cam": "TRACK with the boys walking out",
+    "act": "Two teens walk out of the hospital doors with an adult, into daylight; seen from behind.",
+    "ov": "",
+    "sfx": "doors, birds"
+   }
+  ],
+  "total": 60.86,
+  "words": 128,
+  "cold": null
+ },
+ "6": {
+  "title": "Sherry Guin",
+  "rows": [
+   {
+    "cuts": [
+     {
+      "id": "P6-01a",
+      "t0": 0.0,
+      "dur": 1.62,
+      "cam": "FAST PUSH on the evidence board"
+     },
+     {
+      "id": "P6-01b",
+      "t0": 1.62,
+      "dur": 1.62,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P6-01",
+    "t0": 0.0,
+    "dur": 3.25,
+    "vo": "The investigation has become a murder case.",
+    "words": 7,
+    "set": "SHF",
+    "kind": "CIN",
+    "cam": "FAST PUSH on the evidence board",
+    "act": "The board: a new card 'HOMICIDE' pinned above the others.",
+    "ov": "tag(\"POLK COUNTY SHERIFF\")",
+    "sfx": "pin; drone"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-02a",
+      "t0": 3.25,
+      "dur": 1.71,
+      "cam": "ORBIT around a desk"
+     },
+     {
+      "id": "P6-02b",
+      "t0": 4.96,
+      "dur": 1.71,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P6-02",
+    "t0": 3.25,
+    "dur": 3.43,
+    "vo": "To move it forward, Susan Goreck needs access",
+    "words": 8,
+    "set": "SHF",
+    "kind": "CIN",
+    "cam": "ORBIT around a desk",
+    "act": "Goreck (detective, 40s) at a desk with the case file open, seen from behind and the side; a second detective leans on the desk.",
+    "ov": "label(\"DET. SUSAN GORECK\")",
+    "sfx": "office hum"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-03a",
+      "t0": 6.68,
+      "dur": 1.88,
+      "cam": "SLOW-FAST PUSH through an interview-room window"
+     },
+     {
+      "id": "P6-03b",
+      "t0": 8.55,
+      "dur": 1.88,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P6-03",
+    "t0": 6.68,
+    "dur": 3.75,
+    "vo": "that an ordinary police interview cannot provide.",
+    "words": 7,
+    "set": "SHF",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH through an interview-room window",
+    "act": "An empty interview room: table, two chairs, tape recorder. Nobody inside.",
+    "ov": "",
+    "sfx": "fluorescent buzz"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-04a",
+      "t0": 10.43,
+      "dur": 2.52,
+      "cam": "CRANE DOWN on the hotel, day"
+     },
+     {
+      "id": "P6-04b",
+      "t0": 12.95,
+      "dur": 2.52,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P6-04",
+    "t0": 10.43,
+    "dur": 5.04,
+    "vo": "In April, she attends the murder-mystery weekend as Sherry Guin.",
+    "words": 10,
+    "set": "HTL",
+    "kind": "CIN",
+    "cam": "CRANE DOWN on the hotel, day",
+    "act": "The resort hotel by day; Goreck walks from the car park to the entrance with a weekend bag.",
+    "ov": "date(\"APRIL 1989\"); label(\"\\\"Sherry Guin\\\"\")",
+    "sfx": "palms, pool splash"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-05a",
+      "t0": 15.46,
+      "dur": 2.57,
+      "cam": "TRACK through the banquet room"
+     }
+    ],
+    "id": "P6-05",
+    "t0": 15.46,
+    "dur": 2.57,
+    "vo": "The event gives her an introduction",
+    "words": 6,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "TRACK through the banquet room",
+    "act": "Goreck crosses the room past guests to a table where Trepal and his wife sit; handshakes, wide.",
+    "ov": "",
+    "sfx": "murmur"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-06a",
+      "t0": 18.04,
+      "dur": 1.62,
+      "cam": "CRANE UP over the tables"
+     },
+     {
+      "id": "P6-06b",
+      "t0": 19.66,
+      "dur": 1.62,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P6-06",
+    "t0": 18.04,
+    "dur": 3.25,
+    "vo": "that makes sense inside Trepal’s social world.",
+    "words": 7,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "CRANE UP over the tables",
+    "act": "The whole banquet room from above: tables of puzzle-minded guests, clue sheets, candles.",
+    "ov": "",
+    "sfx": "laughter"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-07a",
+      "t0": 21.29,
+      "dur": 1.93,
+      "cam": "ORBIT around the table"
+     },
+     {
+      "id": "P6-07b",
+      "t0": 23.21,
+      "dur": 1.93,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P6-07",
+    "t0": 21.29,
+    "dur": 3.86,
+    "vo": "She can spend time with him as another participant,",
+    "words": 9,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "ORBIT around the table",
+    "act": "Goreck seated at the game table with clue cards in hand, opposite Trepal, both looking at a shared floor plan.",
+    "ov": "",
+    "sfx": "cards"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-08a",
+      "t0": 25.14,
+      "dur": 2.95,
+      "cam": "MATCH CUT: the dark Carr house at night"
+     },
+     {
+      "id": "P6-08b",
+      "t0": 28.09,
+      "dur": 2.95,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P6-08",
+    "t0": 25.14,
+    "dur": 5.89,
+    "vo": "rather than approach him as the detective investigating the death next door.",
+    "words": 12,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "MATCH CUT: the dark Carr house at night",
+    "act": "The empty Carr house, police tape on the porch rail.",
+    "ov": "",
+    "sfx": "crickets; silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-09a",
+      "t0": 31.04,
+      "dur": 1.62,
+      "cam": "TOP-DOWN slab, four game cards"
+     },
+     {
+      "id": "P6-09b",
+      "t0": 32.66,
+      "dur": 1.62,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P6-09",
+    "t0": 31.04,
+    "dur": 3.25,
+    "vo": "The guests are solving four fictional murders.",
+    "words": 7,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, four game cards",
+    "act": "Four game 'victim' cards flip up one by one, #E3FF00 edge.",
+    "ov": "label(\"4 fictional murders\")",
+    "sfx": "card flips x4"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-10a",
+      "t0": 34.29,
+      "dur": 1.88,
+      "cam": "MACRO on a game envelope"
+     },
+     {
+      "id": "P6-10b",
+      "t0": 36.16,
+      "dur": 1.88,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P6-10",
+    "t0": 34.29,
+    "dur": 3.75,
+    "vo": "Each is preceded by a threatening note.",
+    "words": 7,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on a game envelope",
+    "act": "A theatrical game note pulled from an envelope; the text area is blank (post).",
+    "ov": "",
+    "sfx": "envelope tear"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-11a",
+      "t0": 38.04,
+      "dur": 2.05,
+      "cam": "SLOW-FAST TRACK over the dining table"
+     },
+     {
+      "id": "P6-11b",
+      "t0": 40.09,
+      "dur": 2.05,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P6-11",
+    "t0": 38.04,
+    "dur": 4.11,
+    "vo": "Trepal’s wife has written the scenarios with his help.",
+    "words": 9,
+    "set": "TRH",
+    "kind": "CIN",
+    "cam": "SLOW-FAST TRACK over the dining table",
+    "act": "Earlier at their home: typed scenarios being collated into folders.",
+    "ov": "",
+    "sfx": "typewriter, stapler"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-12a",
+      "t0": 42.14,
+      "dur": 2.48,
+      "cam": "MACRO page-turn on the booklet"
+     },
+     {
+      "id": "P6-12b",
+      "t0": 44.63,
+      "dur": 2.48,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P6-12",
+    "t0": 42.14,
+    "dur": 4.96,
+    "vo": "He has also prepared a booklet discussing voodoo, threats and poisoning.",
+    "words": 11,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO page-turn on the booklet",
+    "act": "The players' booklet opens; headings blurred; a voodoo doll illustration in the margin (generic drawing).",
+    "ov": "doc(\"Players\\u2019 booklet\", note=\"illustrative recreation\")",
+    "sfx": "page turn x3"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-13a",
+      "t0": 47.11,
+      "dur": 1.71,
+      "cam": "MACRO RACK FOCUS on the booklet"
+     },
+     {
+      "id": "P6-13b",
+      "t0": 48.82,
+      "dur": 1.71,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P6-13",
+    "t0": 47.11,
+    "dur": 3.43,
+    "vo": "One passage explains that an apparent supernatural threat",
+    "words": 8,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO RACK FOCUS on the booklet",
+    "act": "Candle flame in the foreground, the booklet page behind.",
+    "ov": "",
+    "sfx": "flame"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-14a",
+      "t0": 50.54,
+      "dur": 2.3,
+      "cam": "TOP-DOWN slab, the booklet idea"
+     },
+     {
+      "id": "P6-14b",
+      "t0": 52.84,
+      "dur": 2.3,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P6-14",
+    "t0": 50.54,
+    "dur": 4.61,
+    "vo": "can really be a neighbor telling someone to move.",
+    "words": 9,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN slab, the booklet idea",
+    "act": "A 'ghost' icon on the slab dissolves into a house pawn pointing at a neighbouring house pawn.",
+    "ov": "",
+    "sfx": "whoosh"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-15a",
+      "t0": 55.14,
+      "dur": 1.96,
+      "cam": "SNAP PUSH on the line"
+     }
+    ],
+    "id": "P6-15",
+    "t0": 55.14,
+    "dur": 1.96,
+    "vo": "The phrase is blunt:",
+    "words": 4,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "SNAP PUSH on the line",
+    "act": "The booklet line area, lit hard, RED underline.",
+    "ov": "",
+    "sfx": "silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-16a",
+      "t0": 57.11,
+      "dur": 2.0,
+      "cam": "Over the frozen booklet plate"
+     },
+     {
+      "id": "P6-16b",
+      "t0": 59.11,
+      "dur": 2.0,
+      "cam": "B: hold"
+     }
+    ],
+    "id": "P6-16",
+    "t0": 57.11,
+    "dur": 4.0,
+    "vo": "“I don’t like you. Move or else!”",
+    "words": 7,
+    "set": "2D",
+    "kind": "2D",
+    "cam": "Over the frozen booklet plate",
+    "act": "Quote overlay in post over the blurred plate.",
+    "ov": "quote(\"I don\\u2019t like you. Move or else!\")",
+    "sfx": "typewriter keys; sub hit"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-17a",
+      "t0": 61.11,
+      "dur": 2.27,
+      "cam": "TOP-DOWN split slab"
+     },
+     {
+      "id": "P6-17b",
+      "t0": 63.38,
+      "dur": 2.27,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P6-17",
+    "t0": 61.11,
+    "dur": 4.54,
+    "vo": "For Goreck, the resemblance to the Carr case is significant.",
+    "words": 10,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN split slab",
+    "act": "Left: the booklet. Right: the Carr letter. Yellow links between 'threat', 'neighbour', 'poison' on both.",
+    "ov": "",
+    "sfx": "three ticks"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-18a",
+      "t0": 65.64,
+      "dur": 2.39,
+      "cam": "SAME, links dim"
+     }
+    ],
+    "id": "P6-18",
+    "t0": 65.64,
+    "dur": 2.39,
+    "vo": "It is not an admission.",
+    "words": 5,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "SAME, links dim",
+    "act": "The links dim to dashed lines.",
+    "ov": "label(\"not an admission\")",
+    "sfx": "soft tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-19a",
+      "t0": 68.04,
+      "dur": 2.91,
+      "cam": "PULL BACK from the game table"
+     },
+     {
+      "id": "P6-19b",
+      "t0": 70.95,
+      "dur": 2.91,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P6-19",
+    "t0": 68.04,
+    "dur": 5.82,
+    "vo": "Writing a fictional poisoning does not establish that someone committed a real one.",
+    "words": 13,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "PULL BACK from the game table",
+    "act": "Guests laugh over a fictional 'body' on the stage chaise; theatre.",
+    "ov": "",
+    "sfx": "laughter fades"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-20a",
+      "t0": 73.86,
+      "dur": 2.14,
+      "cam": "LONG-LENS PUSH on Trepal across the room"
+     },
+     {
+      "id": "P6-20b",
+      "t0": 76.0,
+      "dur": 2.14,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     },
+     {
+      "id": "P6-20c",
+      "t0": 78.14,
+      "dur": 2.14,
+      "cam": "C: high wide crane-down on the same moment"
+     }
+    ],
+    "id": "P6-20",
+    "t0": 73.86,
+    "dur": 6.43,
+    "vo": "But the man she is investigating has produced a story built around the same combination",
+    "words": 15,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "LONG-LENS PUSH on Trepal across the room",
+    "act": "Trepal at the side table, Goreck in the foreground out of focus.",
+    "ov": "",
+    "sfx": "pulse"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P6-21a",
+      "t0": 80.29,
+      "dur": 2.89,
+      "cam": "TOP-DOWN, three tiles"
+     }
+    ],
+    "id": "P6-21",
+    "t0": 80.29,
+    "dur": 2.89,
+    "vo": "of threats, neighbors and poison.",
+    "words": 5,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, three tiles",
+    "act": "Three tiles light #E3FF00 in time: THREATS, NEIGHBOURS, POISON.",
+    "ov": "",
+    "sfx": "tick tick tick; drop"
+   }
+  ],
+  "total": 83.18,
+  "words": 176,
+  "cold": null
+ },
+ "7": {
+  "title": "The house",
+  "rows": [
+   {
+    "cuts": [
+     {
+      "id": "P7-01a",
+      "t0": 0.0,
+      "dur": 2.91,
+      "cam": "ORBIT around the game table"
+     },
+     {
+      "id": "P7-01b",
+      "t0": 2.91,
+      "dur": 2.91,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P7-01",
+    "t0": 0.0,
+    "dur": 5.82,
+    "vo": "During the weekend, Trepal mentions that he and his wife plan to move.",
+    "words": 13,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "ORBIT around the game table",
+    "act": "During a break: Trepal talks, a hand gesturing; Goreck listens with a coffee cup.",
+    "ov": "",
+    "sfx": "murmur"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-02a",
+      "t0": 5.82,
+      "dur": 1.66,
+      "cam": "CRANE DOWN on the Trepal house"
+     },
+     {
+      "id": "P7-02b",
+      "t0": 7.48,
+      "dur": 1.66,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P7-02",
+    "t0": 5.82,
+    "dur": 3.32,
+    "vo": "Their home may be for sale.",
+    "words": 6,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "CRANE DOWN on the Trepal house",
+    "act": "The Trepal house by day with a realtor's 'FOR SALE' sign post at the road (board blank in render).",
+    "ov": "",
+    "sfx": "birds"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-03a",
+      "t0": 9.14,
+      "dur": 2.3,
+      "cam": "SLOW-FAST PUSH on Goreck"
+     },
+     {
+      "id": "P7-03b",
+      "t0": 11.45,
+      "dur": 2.3,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P7-03",
+    "t0": 9.14,
+    "dur": 4.61,
+    "vo": "Goreck says she would like to look at it.",
+    "words": 9,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH on Goreck",
+    "act": "Goreck leans in across the table, notebook closed, from behind her shoulder.",
+    "ov": "",
+    "sfx": "pulse"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-04a",
+      "t0": 13.75,
+      "dur": 1.71,
+      "cam": "TRACK with her car on the sandy road"
+     }
+    ],
+    "id": "P7-04",
+    "t0": 13.75,
+    "dur": 1.71,
+    "vo": "A few days later,",
+    "words": 4,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "TRACK with her car on the sandy road",
+    "act": "A sedan drives the grove road toward the two houses.",
+    "ov": "",
+    "sfx": "car on sand"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-05a",
+      "t0": 15.46,
+      "dur": 1.84,
+      "cam": "SLOW PUSH up the path"
+     },
+     {
+      "id": "P7-05b",
+      "t0": 17.3,
+      "dur": 1.84,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P7-05",
+    "t0": 15.46,
+    "dur": 3.68,
+    "vo": "she visits the property as a prospective buyer.",
+    "words": 8,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "SLOW PUSH up the path",
+    "act": "Goreck walks up the path; Trepal opens the door and shows her in. Wide.",
+    "ov": "label(\"as \\\"Sherry\\\"\")",
+    "sfx": "door"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-06a",
+      "t0": 19.14,
+      "dur": 1.54,
+      "cam": "TIME-LAPSE CRANE"
+     }
+    ],
+    "id": "P7-06",
+    "t0": 19.14,
+    "dur": 1.54,
+    "vo": "Further visits follow.",
+    "words": 3,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "TIME-LAPSE CRANE",
+    "act": "Same front door, different light: day, dusk, day; her car in the drive each time.",
+    "ov": "",
+    "sfx": "time whoosh"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-07a",
+      "t0": 20.68,
+      "dur": 2.52,
+      "cam": "ORBIT around the living room"
+     },
+     {
+      "id": "P7-07b",
+      "t0": 23.2,
+      "dur": 2.52,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P7-07",
+    "t0": 20.68,
+    "dur": 5.04,
+    "vo": "Over the coming months, she becomes friends with the couple.",
+    "words": 10,
+    "set": "TRH",
+    "kind": "CIN",
+    "cam": "ORBIT around the living room",
+    "act": "Living room: the three seated on sofa and armchair with coffee, a board game on the table; natural relaxed poses, wide.",
+    "ov": "",
+    "sfx": "soft laughter"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-08a",
+      "t0": 25.71,
+      "dur": 1.29,
+      "cam": "TRACK along the dining table"
+     }
+    ],
+    "id": "P7-08",
+    "t0": 25.71,
+    "dur": 1.29,
+    "vo": "She shares meals",
+    "words": 3,
+    "set": "TRH",
+    "kind": "CIN",
+    "cam": "TRACK along the dining table",
+    "act": "Dinner: the three at the dining table, plates, a salad bowl, iced tea in glasses; seen wide from the doorway.",
+    "ov": "",
+    "sfx": "cutlery"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-09a",
+      "t0": 27.0,
+      "dur": 2.95,
+      "cam": "PULL BACK through the window to the dark house next door"
+     },
+     {
+      "id": "P7-09b",
+      "t0": 29.95,
+      "dur": 2.95,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P7-09",
+    "t0": 27.0,
+    "dur": 5.89,
+    "vo": "with the man suspected of secretly putting poison into another family’s drinks.",
+    "words": 12,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "PULL BACK through the window to the dark house next door",
+    "act": "From inside the dining room, past the window, the dark Carr house across the hedge.",
+    "ov": "",
+    "sfx": "silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-10a",
+      "t0": 32.89,
+      "dur": 1.62,
+      "cam": "MACRO on her coffee cup set down"
+     },
+     {
+      "id": "P7-10b",
+      "t0": 34.52,
+      "dur": 1.62,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P7-10",
+    "t0": 32.89,
+    "dur": 3.25,
+    "vo": "Her assignment depends on maintaining that friendship.",
+    "words": 7,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on her coffee cup set down",
+    "act": "Her cup goes down on a saucer next to his; two cups, one table.",
+    "ov": "",
+    "sfx": "porcelain clink"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-11a",
+      "t0": 36.14,
+      "dur": 1.71,
+      "cam": "TOP-DOWN link board"
+     },
+     {
+      "id": "P7-11b",
+      "t0": 37.86,
+      "dur": 1.71,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P7-11",
+    "t0": 36.14,
+    "dur": 3.43,
+    "vo": "An arrest based only on the neighbor’s arguments",
+    "words": 8,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link board",
+    "act": "Tiles: ARGUMENTS, BOOKLET lit; a gap to THALLIUM.",
+    "ov": "",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-12a",
+      "t0": 39.57,
+      "dur": 1.71,
+      "cam": "MACRO on the booklet on a desk"
+     }
+    ],
+    "id": "P7-12",
+    "t0": 39.57,
+    "dur": 1.71,
+    "vo": "and his murder-game booklet",
+    "words": 4,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on the booklet on a desk",
+    "act": "The booklet in an evidence sleeve.",
+    "ov": "",
+    "sfx": "plastic"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-13a",
+      "t0": 41.29,
+      "dur": 2.9,
+      "cam": "SNAP ZOOM on the empty link"
+     },
+     {
+      "id": "P7-13b",
+      "t0": 44.19,
+      "dur": 2.9,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     },
+     {
+      "id": "P7-13c",
+      "t0": 47.1,
+      "dur": 2.9,
+      "cam": "C: pull up to the full slab"
+     }
+    ],
+    "id": "P7-13",
+    "t0": 41.29,
+    "dur": 8.71,
+    "vo": "would leave the central question unanswered: where is the evidence connecting him to the substance that killed Peggy?",
+    "words": 18,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "SNAP ZOOM on the empty link",
+    "act": "The empty link between the suspect pawn and the thallium tile pulses.",
+    "ov": "label(\"evidence?\")",
+    "sfx": "pulse; drop"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-14a",
+      "t0": 50.0,
+      "dur": 1.66,
+      "cam": "CRANE DOWN on moving boxes"
+     },
+     {
+      "id": "P7-14b",
+      "t0": 51.66,
+      "dur": 1.66,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P7-14",
+    "t0": 50.0,
+    "dur": 3.32,
+    "vo": "The planned move creates another opportunity.",
+    "words": 6,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "CRANE DOWN on moving boxes",
+    "act": "Moving boxes stacked in the carport, a rental truck backing in.",
+    "ov": "",
+    "sfx": "reversing beeper"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-15a",
+      "t0": 53.32,
+      "dur": 2.27,
+      "cam": "MAP move"
+     },
+     {
+      "id": "P7-15b",
+      "t0": 55.59,
+      "dur": 2.27,
+      "cam": "B: zoom to the pin, labels pop"
+     }
+    ],
+    "id": "P7-15",
+    "t0": 53.32,
+    "dur": 4.54,
+    "vo": "In November 1989, Trepal and his wife relocate to Sebring.",
+    "words": 10,
+    "set": "MAP",
+    "kind": "MAP",
+    "cam": "MAP move",
+    "act": "Florida map: a yellow line from Alturas south-east to Sebring.",
+    "ov": "map(pins=[\"Alturas\",\"Sebring\"])",
+    "sfx": "line draw"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-16a",
+      "t0": 57.86,
+      "dur": 2.05,
+      "cam": "MACRO on house keys on a lease"
+     },
+     {
+      "id": "P7-16b",
+      "t0": 59.91,
+      "dur": 2.05,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P7-16",
+    "t0": 57.86,
+    "dur": 4.11,
+    "vo": "Goreck arranges to rent their former home in Alturas.",
+    "words": 9,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on house keys on a lease",
+    "act": "A set of keys dropped on a rental agreement form (illustrative).",
+    "ov": "date(\"NOVEMBER 1989\")",
+    "sfx": "keys drop"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-17a",
+      "t0": 61.96,
+      "dur": 2.57,
+      "cam": "SLOW PUSH on Goreck carrying a box in"
+     }
+    ],
+    "id": "P7-17",
+    "t0": 61.96,
+    "dur": 2.57,
+    "vo": "The woman they know as Sherry",
+    "words": 6,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "SLOW PUSH on Goreck carrying a box in",
+    "act": "Goreck carries a box up the path into the empty house.",
+    "ov": "",
+    "sfx": "footsteps"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-18a",
+      "t0": 64.54,
+      "dur": 2.11,
+      "cam": "FAST CRANE UP between the houses"
+     },
+     {
+      "id": "P7-18b",
+      "t0": 66.64,
+      "dur": 2.11,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     },
+     {
+      "id": "P7-18c",
+      "t0": 68.75,
+      "dur": 2.11,
+      "cam": "C: high wide crane-down on the same moment"
+     }
+    ],
+    "id": "P7-18",
+    "t0": 64.54,
+    "dur": 6.32,
+    "vo": "now has possession of the property next door to the poisoning victims’ house.",
+    "words": 13,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "FAST CRANE UP between the houses",
+    "act": "From above: her car at the Trepal house, the dark Carr house next door.",
+    "ov": "",
+    "sfx": "wind"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P7-19a",
+      "t0": 70.86,
+      "dur": 1.88,
+      "cam": "FAST PUSH up to the garage door"
+     },
+     {
+      "id": "P7-19b",
+      "t0": 72.73,
+      "dur": 1.88,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P7-19",
+    "t0": 70.86,
+    "dur": 3.75,
+    "vo": "While she is renting it, officers search.",
+    "words": 7,
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "FAST PUSH up to the garage door",
+    "act": "Officers in FBI windbreakers (lettering blank) at the detached garage; the up-and-over door rises.",
+    "ov": "tag(\"SEARCH\")",
+    "sfx": "garage door rumble"
+   }
+  ],
+  "total": 74.61,
+  "words": 156,
+  "cold": null
+ },
+ "8": {
+  "title": "The drawer",
+  "rows": [
+   {
+    "cuts": [
+     {
+      "id": "P8-01a",
+      "t0": 0.0,
+      "dur": 1.71,
+      "cam": "CRANE DOWN inside the garage"
+     },
+     {
+      "id": "P8-01b",
+      "t0": 1.71,
+      "dur": 1.71,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P8-01",
+    "t0": 0.0,
+    "dur": 3.43,
+    "vo": "In a workbench drawer in the detached garage,",
+    "words": 8,
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "CRANE DOWN inside the garage",
+    "act": "Garage interior: workbench along the wall, pegboard tools, shelves of jars, bare bulb.",
+    "ov": "",
+    "sfx": "bulb buzz"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-02a",
+      "t0": 3.43,
+      "dur": 1.71,
+      "cam": "TRACK to the workbench"
+     }
+    ],
+    "id": "P8-02",
+    "t0": 3.43,
+    "dur": 1.71,
+    "vo": "FBI agent Brad Brekke",
+    "words": 4,
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "TRACK to the workbench",
+    "act": "An agent (shirt, tie, gloves) pulls open a workbench drawer; wide, 3/4 from behind.",
+    "ov": "label(\"FBI AGENT BRAD BREKKE\")",
+    "sfx": "drawer slide"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-03a",
+      "t0": 5.14,
+      "dur": 2.39,
+      "cam": "MACRO PUSH into the drawer"
+     }
+    ],
+    "id": "P8-03",
+    "t0": 5.14,
+    "dur": 2.39,
+    "vo": "finds a small brown bottle.",
+    "words": 5,
+    "set": "TGA",
+    "kind": "MAC",
+    "cam": "MACRO PUSH into the drawer",
+    "act": "In the drawer among screws and rags: a small brown glass bottle, the RED accent rim light on it.",
+    "ov": "",
+    "sfx": "sub hit"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-04a",
+      "t0": 7.54,
+      "dur": 2.89,
+      "cam": "MACRO ORBIT on the bottle held by tweezers"
+     }
+    ],
+    "id": "P8-04",
+    "t0": 7.54,
+    "dur": 2.89,
+    "vo": "Inside is a pale residue.",
+    "words": 5,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO ORBIT on the bottle held by tweezers",
+    "act": "Held up in a gloved hand against the bulb: pale residue inside the brown glass.",
+    "ov": "",
+    "sfx": "glass"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-05a",
+      "t0": 10.43,
+      "dur": 1.66,
+      "cam": "FAST PUSH along the lab bench"
+     },
+     {
+      "id": "P8-05b",
+      "t0": 12.09,
+      "dur": 1.66,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P8-05",
+    "t0": 10.43,
+    "dur": 3.32,
+    "vo": "The bottle goes for laboratory analysis.",
+    "words": 6,
+    "set": "LAB",
+    "kind": "CIN",
+    "cam": "FAST PUSH along the lab bench",
+    "act": "The bottle in an evidence bag on a lab bench; instrument in the background.",
+    "ov": "tag(\"FBI LABORATORY\")",
+    "sfx": "bag"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-06a",
+      "t0": 13.75,
+      "dur": 2.04,
+      "cam": "SNAP ZOOM on the trace"
+     }
+    ],
+    "id": "P8-06",
+    "t0": 13.75,
+    "dur": 2.04,
+    "vo": "It contains thallium.",
+    "words": 3,
+    "set": "LAB",
+    "kind": "MAC",
+    "cam": "SNAP ZOOM on the trace",
+    "act": "Instrument trace spike, RED.",
+    "ov": "label(\"THALLIUM\")",
+    "sfx": "sub hit; silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-07a",
+      "t0": 15.79,
+      "dur": 2.57,
+      "cam": "SLOW CRANE across the empty dining room"
+     }
+    ],
+    "id": "P8-07",
+    "t0": 15.79,
+    "dur": 2.57,
+    "vo": "After months of developing the relationship,",
+    "words": 6,
+    "set": "TRH",
+    "kind": "CIN",
+    "cam": "SLOW CRANE across the empty dining room",
+    "act": "The empty Trepal dining room: the table where they ate, chairs pushed in.",
+    "ov": "",
+    "sfx": "room tone"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-08a",
+      "t0": 18.36,
+      "dur": 1.93,
+      "cam": "PULL BACK from the drawer"
+     },
+     {
+      "id": "P8-08b",
+      "t0": 20.29,
+      "dur": 1.93,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P8-08",
+    "t0": 18.36,
+    "dur": 3.86,
+    "vo": "the undercover investigation has led to a physical discovery",
+    "words": 9,
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "PULL BACK from the drawer",
+    "act": "The open drawer with an evidence marker '1' beside it.",
+    "ov": "",
+    "sfx": "camera flash"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-09a",
+      "t0": 22.21,
+      "dur": 2.7,
+      "cam": "TOP-DOWN link board"
+     },
+     {
+      "id": "P8-09b",
+      "t0": 24.91,
+      "dur": 2.7,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P8-09",
+    "t0": 22.21,
+    "dur": 5.39,
+    "vo": "at Trepal’s property: the same toxic element found in the family’s bodies",
+    "words": 12,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link board",
+    "act": "Thallium tile links to the family pawns.",
+    "ov": "",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-10a",
+      "t0": 27.61,
+      "dur": 2.04,
+      "cam": "TOP-DOWN, link to bottles"
+     }
+    ],
+    "id": "P8-10",
+    "t0": 27.61,
+    "dur": 2.04,
+    "vo": "and their Coca-Cola.",
+    "words": 3,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, link to bottles",
+    "act": "And to the bottle carrier. All three links meet at the brown bottle.",
+    "ov": "",
+    "sfx": "tick; drop"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-11a",
+      "t0": 29.64,
+      "dur": 2.14,
+      "cam": "TRACK along the shelves"
+     }
+    ],
+    "id": "P8-11",
+    "t0": 29.64,
+    "dur": 2.14,
+    "vo": "Other searches reveal chemistry equipment",
+    "words": 5,
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "TRACK along the shelves",
+    "act": "Shelves: glassware, a chemistry set, reagent bottles, a microscope; agents photograph them.",
+    "ov": "",
+    "sfx": "flash x2"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-12a",
+      "t0": 31.79,
+      "dur": 1.84,
+      "cam": "MACRO page-turn on a binder"
+     },
+     {
+      "id": "P8-12b",
+      "t0": 33.62,
+      "dur": 1.84,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P8-12",
+    "t0": 31.79,
+    "dur": 3.68,
+    "vo": "and a homemade collection of material about poisons.",
+    "words": 8,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO page-turn on a binder",
+    "act": "A ring binder of photocopied pages (blurred text).",
+    "ov": "",
+    "sfx": "page turn"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-13a",
+      "t0": 35.46,
+      "dur": 2.3,
+      "cam": "MACRO RACK FOCUS on a tabbed section"
+     },
+     {
+      "id": "P8-13b",
+      "t0": 37.77,
+      "dur": 2.3,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P8-13",
+    "t0": 35.46,
+    "dur": 4.61,
+    "vo": "It includes information about detecting poison in human organs.",
+    "words": 9,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO RACK FOCUS on a tabbed section",
+    "act": "A tabbed divider in the binder; page diagram is a generic anatomy outline.",
+    "ov": "",
+    "sfx": "page"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-14a",
+      "t0": 40.07,
+      "dur": 1.66,
+      "cam": "SLOW-FAST PUSH onto the shelf"
+     },
+     {
+      "id": "P8-14b",
+      "t0": 41.73,
+      "dur": 1.66,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P8-14",
+    "t0": 40.07,
+    "dur": 3.32,
+    "vo": "Investigators also find a bottle-capping device.",
+    "words": 6,
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH onto the shelf",
+    "act": "A hand-lever bottle capper (bench capper) on the shelf, RED accent light.",
+    "ov": "label(\"bottle capper\")",
+    "sfx": "metal clunk"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-15a",
+      "t0": 43.39,
+      "dur": 2.05,
+      "cam": "TOP-DOWN, objects on slab"
+     },
+     {
+      "id": "P8-15b",
+      "t0": 45.45,
+      "dur": 2.05,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P8-15",
+    "t0": 43.39,
+    "dur": 4.11,
+    "vo": "None of those objects, taken alone, records a murder.",
+    "words": 9,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, objects on slab",
+    "act": "The found objects laid out on the slab, each alone, unlinked, grey.",
+    "ov": "",
+    "sfx": "silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-16a",
+      "t0": 47.5,
+      "dur": 2.7,
+      "cam": "MACRO on a home-brew kit"
+     },
+     {
+      "id": "P8-16b",
+      "t0": 50.2,
+      "dur": 2.7,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P8-16",
+    "t0": 47.5,
+    "dur": 5.39,
+    "vo": "A person can own chemistry books or bottle-making equipment for innocent reasons.",
+    "words": 12,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on a home-brew kit",
+    "act": "Home-brew style bottles and caps in a box: ordinary hobby use.",
+    "ov": "",
+    "sfx": "bottle clink"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-17a",
+      "t0": 52.89,
+      "dur": 2.52,
+      "cam": "TOP-DOWN, objects slide into a pattern"
+     },
+     {
+      "id": "P8-17b",
+      "t0": 55.41,
+      "dur": 2.52,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P8-17",
+    "t0": 52.89,
+    "dur": 5.04,
+    "vo": "The prosecution’s case depends on how the discoveries fit together.",
+    "words": 10,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, objects slide into a pattern",
+    "act": "The objects slide into a ring on the slab.",
+    "ov": "",
+    "sfx": "slide"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-18a",
+      "t0": 57.93,
+      "dur": 2.27,
+      "cam": "TOP-DOWN link 1"
+     },
+     {
+      "id": "P8-18b",
+      "t0": 60.2,
+      "dur": 2.27,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P8-18",
+    "t0": 57.93,
+    "dur": 4.54,
+    "vo": "The contaminated drinks have caps that were removed and replaced.",
+    "words": 10,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link 1",
+    "act": "CAPS tile lights #E3FF00.",
+    "ov": "label(\"caps removed and replaced\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-19a",
+      "t0": 62.46,
+      "dur": 1.62,
+      "cam": "TOP-DOWN link 2"
+     },
+     {
+      "id": "P8-19b",
+      "t0": 64.09,
+      "dur": 1.62,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P8-19",
+    "t0": 62.46,
+    "dur": 3.25,
+    "vo": "Trepal possesses equipment capable of capping bottles.",
+    "words": 7,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link 2",
+    "act": "CAPPER links to CAPS.",
+    "ov": "label(\"capper\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-20a",
+      "t0": 65.71,
+      "dur": 1.84,
+      "cam": "TOP-DOWN link 3"
+     },
+     {
+      "id": "P8-20b",
+      "t0": 67.55,
+      "dur": 1.84,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P8-20",
+    "t0": 65.71,
+    "dur": 3.68,
+    "vo": "The poison is found in his former garage.",
+    "words": 8,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link 3",
+    "act": "BROWN BOTTLE links in.",
+    "ov": "label(\"thallium in his garage\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-21a",
+      "t0": 69.39,
+      "dur": 2.05,
+      "cam": "TOP-DOWN link 4"
+     },
+     {
+      "id": "P8-21b",
+      "t0": 71.45,
+      "dur": 2.05,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P8-21",
+    "t0": 69.39,
+    "dur": 4.11,
+    "vo": "He has the chemical knowledge to understand the poison.",
+    "words": 9,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link 4",
+    "act": "CHEMISTRY links in.",
+    "ov": "label(\"chemical knowledge\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-22a",
+      "t0": 73.5,
+      "dur": 2.09,
+      "cam": "TOP-DOWN link 5"
+     },
+     {
+      "id": "P8-22b",
+      "t0": 75.59,
+      "dur": 2.09,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P8-22",
+    "t0": 73.5,
+    "dur": 4.18,
+    "vo": "Witnesses describe his longstanding hostility toward the family.",
+    "words": 8,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN link 5",
+    "act": "HOSTILITY links in.",
+    "ov": "label(\"hostility\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-23a",
+      "t0": 77.68,
+      "dur": 1.93,
+      "cam": "MACRO on the letter in its sleeve"
+     },
+     {
+      "id": "P8-23b",
+      "t0": 79.61,
+      "dur": 1.93,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P8-23",
+    "t0": 77.68,
+    "dur": 3.86,
+    "vo": "And the family has received a warning to leave",
+    "words": 9,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on the letter in its sleeve",
+    "act": "The letter, RED margin line glowing.",
+    "ov": "",
+    "sfx": "paper"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P8-24a",
+      "t0": 81.54,
+      "dur": 1.66,
+      "cam": "PULL BACK and up from the empty Carr house"
+     },
+     {
+      "id": "P8-24b",
+      "t0": 83.2,
+      "dur": 1.66,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P8-24",
+    "t0": 81.54,
+    "dur": 3.32,
+    "vo": "before the poisoning forces them out.",
+    "words": 6,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "PULL BACK and up from the empty Carr house",
+    "act": "The empty Carr house at dusk, the sprinkler stopped, grass grown.",
+    "ov": "",
+    "sfx": "wind; score drop"
+   }
+  ],
+  "total": 84.86,
+  "words": 177,
+  "cold": null
+ },
+ "9": {
+  "title": "The trial",
+  "rows": [
+   {
+    "cuts": [
+     {
+      "id": "P9-01a",
+      "t0": 0.0,
+      "dur": 1.62,
+      "cam": "CRANE DOWN on the courtroom"
+     },
+     {
+      "id": "P9-01b",
+      "t0": 1.62,
+      "dur": 1.62,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P9-01",
+    "t0": 0.0,
+    "dur": 3.25,
+    "vo": "At trial, prosecutors present a circumstantial case.",
+    "words": 7,
+    "set": "CRT",
+    "kind": "CIN",
+    "cam": "CRANE DOWN on the courtroom",
+    "act": "A 1990s Florida courtroom: bench, seal (generic), jury box, counsel tables, gallery full.",
+    "ov": "tag(\"TRIAL\")",
+    "sfx": "gavel tap, room hush"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-02a",
+      "t0": 3.25,
+      "dur": 1.93,
+      "cam": "SLOW PUSH, kitchen empty"
+     },
+     {
+      "id": "P9-02b",
+      "t0": 5.18,
+      "dur": 1.93,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P9-02",
+    "t0": 3.25,
+    "dur": 3.86,
+    "vo": "There is no filmed intrusion into the Carr kitchen",
+    "words": 9,
+    "set": "CRK",
+    "kind": "CIN",
+    "cam": "SLOW PUSH, kitchen empty",
+    "act": "The Carr kitchen, empty, door shut; nobody in frame.",
+    "ov": "",
+    "sfx": "silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-03a",
+      "t0": 7.11,
+      "dur": 1.84,
+      "cam": "TOP-DOWN, hypothetical silhouette"
+     },
+     {
+      "id": "P9-03b",
+      "t0": 8.95,
+      "dur": 1.84,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P9-03",
+    "t0": 7.11,
+    "dur": 3.68,
+    "vo": "and no eyewitness account of Trepal adding poison.",
+    "words": 8,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, hypothetical silhouette",
+    "act": "On the slab, an anonymous dark silhouette pawn near a bottle, struck through with a dashed outline. HYPOTHETICAL, not a depiction of events.",
+    "ov": "label(\"never witnessed\")",
+    "sfx": "low tone"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-04a",
+      "t0": 10.79,
+      "dur": 2.57,
+      "cam": "TRACK past the exhibits table"
+     }
+    ],
+    "id": "P9-04",
+    "t0": 10.79,
+    "dur": 2.57,
+    "vo": "The evidence has to establish responsibility",
+    "words": 6,
+    "set": "CRT",
+    "kind": "CIN",
+    "cam": "TRACK past the exhibits table",
+    "act": "Exhibit table: the bottle carrier in a box, the brown bottle in a bag, the capper with a tag.",
+    "ov": "",
+    "sfx": "evidence tags"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-05a",
+      "t0": 13.36,
+      "dur": 2.52,
+      "cam": "TOP-DOWN, four tiles"
+     },
+     {
+      "id": "P9-05b",
+      "t0": 15.88,
+      "dur": 2.52,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P9-05",
+    "t0": 13.36,
+    "dur": 5.04,
+    "vo": "through the combination of opportunity, threats, knowledge and physical discoveries.",
+    "words": 10,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, four tiles",
+    "act": "Four tiles slot together into one block.",
+    "ov": "",
+    "sfx": "4 ticks, thud"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-06a",
+      "t0": 18.39,
+      "dur": 1.29,
+      "cam": "SLOW-FAST PUSH on the jury box"
+     }
+    ],
+    "id": "P9-06",
+    "t0": 18.39,
+    "dur": 1.29,
+    "vo": "In February 1991,",
+    "words": 3,
+    "set": "CRT",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH on the jury box",
+    "act": "The jury box from the side, foreperson stands holding a folded form.",
+    "ov": "date(\"FEBRUARY 1991\")",
+    "sfx": "chairs creak"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-07a",
+      "t0": 19.68,
+      "dur": 3.0,
+      "cam": "MACRO on a verdict form (illustrative)"
+     }
+    ],
+    "id": "P9-07",
+    "t0": 19.68,
+    "dur": 3.0,
+    "vo": "the jury convicts him of Peggy’s murder",
+    "words": 7,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on a verdict form (illustrative)",
+    "act": "A generic verdict form, a 'GUILTY' line blurred.",
+    "ov": "doc(\"Verdict\", note=\"illustrative\")",
+    "sfx": "paper"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-08a",
+      "t0": 22.68,
+      "dur": 1.71,
+      "cam": "TOP-DOWN, pawns"
+     }
+    ],
+    "id": "P9-08",
+    "t0": 22.68,
+    "dur": 1.71,
+    "vo": "and six attempted murders,",
+    "words": 4,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, pawns",
+    "act": "Seven family pawns: one dark (Peggy), six lit #E3FF00.",
+    "ov": "label(\"1 murder · 6 attempted murders\")",
+    "sfx": "ticks"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-09a",
+      "t0": 24.39,
+      "dur": 1.66,
+      "cam": "MACRO on the bottle cap"
+     },
+     {
+      "id": "P9-09b",
+      "t0": 26.05,
+      "dur": 1.66,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P9-09",
+    "t0": 24.39,
+    "dur": 3.32,
+    "vo": "along with poisoning and product-tampering offenses.",
+    "words": 6,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on the bottle cap",
+    "act": "The tampered cap in an evidence bag.",
+    "ov": "label(\"poisoning · product tampering\")",
+    "sfx": "plastic"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-10a",
+      "t0": 27.71,
+      "dur": 2.09,
+      "cam": "PULL BACK down the aisle"
+     },
+     {
+      "id": "P9-10b",
+      "t0": 29.8,
+      "dur": 2.09,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P9-10",
+    "t0": 27.71,
+    "dur": 4.18,
+    "vo": "The following month, he is sentenced to death.",
+    "words": 8,
+    "set": "CRT",
+    "kind": "CIN",
+    "cam": "PULL BACK down the aisle",
+    "act": "The courtroom from the back; the defence table, a figure standing; gavel.",
+    "ov": "date(\"MARCH 1991\")",
+    "sfx": "gavel; silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-11a",
+      "t0": 31.89,
+      "dur": 2.39,
+      "cam": "TRACK through an empty FBI lab at night"
+     },
+     {
+      "id": "P9-11b",
+      "t0": 34.29,
+      "dur": 2.39,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     },
+     {
+      "id": "P9-11c",
+      "t0": 36.68,
+      "dur": 2.39,
+      "cam": "C: high wide crane-down on the same moment"
+     }
+    ],
+    "id": "P9-11",
+    "t0": 31.89,
+    "dur": 7.18,
+    "vo": "But the case will face another serious examination, this time because of an FBI scientist.",
+    "words": 15,
+    "set": "LAB",
+    "kind": "CIN",
+    "cam": "TRACK through an empty FBI lab at night",
+    "act": "The FBI lab, lights half on.",
+    "ov": "",
+    "sfx": "hum"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-12a",
+      "t0": 39.07,
+      "dur": 1.93,
+      "cam": "MACRO page-turn on the report"
+     },
+     {
+      "id": "P9-12b",
+      "t0": 41.0,
+      "dur": 1.93,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P9-12",
+    "t0": 39.07,
+    "dur": 3.86,
+    "vo": "In 1997, a Justice Department investigation criticizes work performed",
+    "words": 9,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO page-turn on the report",
+    "act": "Report pages turning; headings blurred.",
+    "ov": "date(\"1997\"); doc(\"DOJ Inspector General report, 1997\")",
+    "sfx": "pages"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-13a",
+      "t0": 42.93,
+      "dur": 2.14,
+      "cam": "SLOW PUSH on photo slot"
+     }
+    ],
+    "id": "P9-13",
+    "t0": 42.93,
+    "dur": 2.14,
+    "vo": "by laboratory examiner Roger Martz,",
+    "words": 5,
+    "set": "PHO",
+    "kind": "PHO",
+    "cam": "SLOW PUSH on photo slot",
+    "act": "Real photo slot: Roger Martz (public photo only; else empty, labelled).",
+    "ov": "photo(\"Roger Martz\", src=\"REAL PHOTO SLOT\")",
+    "sfx": "note"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-14a",
+      "t0": 45.07,
+      "dur": 2.89,
+      "cam": "SLOW PUSH on the witness stand"
+     }
+    ],
+    "id": "P9-14",
+    "t0": 45.07,
+    "dur": 2.89,
+    "vo": "who testified at Trepal’s trial.",
+    "words": 5,
+    "set": "CRT",
+    "kind": "CIN",
+    "cam": "SLOW PUSH on the witness stand",
+    "act": "A witness in suit on the stand pointing to a chart easel; seen from the gallery.",
+    "ov": "",
+    "sfx": "murmur"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-15a",
+      "t0": 47.96,
+      "dur": 1.96,
+      "cam": "ORBIT around the desk"
+     }
+    ],
+    "id": "P9-15",
+    "t0": 47.96,
+    "dur": 1.96,
+    "vo": "The problems are substantial.",
+    "words": 4,
+    "set": "DOJ",
+    "kind": "CIN",
+    "cam": "ORBIT around the desk",
+    "act": "Reviewer at the desk flags pages with tabs.",
+    "ov": "",
+    "sfx": "tab"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-16a",
+      "t0": 49.93,
+      "dur": 1.96,
+      "cam": "TOP-DOWN, criticism 1"
+     }
+    ],
+    "id": "P9-16",
+    "t0": 49.93,
+    "dur": 1.96,
+    "vo": "His records are deficient.",
+    "words": 4,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, criticism 1",
+    "act": "A lab notebook icon with missing pages, lit.",
+    "ov": "label(\"deficient records\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-17a",
+      "t0": 51.89,
+      "dur": 2.05,
+      "cam": "TOP-DOWN, criticism 2"
+     },
+     {
+      "id": "P9-17b",
+      "t0": 53.95,
+      "dur": 2.05,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P9-17",
+    "t0": 51.89,
+    "dur": 4.11,
+    "vo": "Some conclusions go beyond the tests he actually performed.",
+    "words": 9,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, criticism 2",
+    "act": "A conclusion card overshoots the test card under it.",
+    "ov": "label(\"conclusions beyond the tests\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-18a",
+      "t0": 56.0,
+      "dur": 2.11,
+      "cam": "TOP-DOWN, criticism 3"
+     },
+     {
+      "id": "P9-18b",
+      "t0": 58.11,
+      "dur": 2.11,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     },
+     {
+      "id": "P9-18c",
+      "t0": 60.21,
+      "dur": 2.11,
+      "cam": "C: pull up to the full slab"
+     }
+    ],
+    "id": "P9-18",
+    "t0": 56.0,
+    "dur": 6.32,
+    "vo": "His courtroom claims are stronger than the findings described in his laboratory report.",
+    "words": 13,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, criticism 3",
+    "act": "A courtroom claim bar taller than the lab report bar.",
+    "ov": "label(\"testimony stronger than the report\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P9-19a",
+      "t0": 62.32,
+      "dur": 2.46,
+      "cam": "CRANE DOWN on a prison exterior"
+     }
+    ],
+    "id": "P9-19",
+    "t0": 62.32,
+    "dur": 2.46,
+    "vo": "Trepal challenges his conviction.",
+    "words": 4,
+    "set": "PRS",
+    "kind": "CIN",
+    "cam": "CRANE DOWN on a prison exterior",
+    "act": "Florida State Prison style exterior: fences, lights, night.",
+    "ov": "tag(\"DEATH ROW\")",
+    "sfx": "wind, fence hum"
+   }
+  ],
+  "total": 64.79,
+  "words": 136,
+  "cold": null
+ },
+ "10": {
+  "title": "What remains",
+  "rows": [
+   {
+    "cuts": [
+     {
+      "id": "P10-01a",
+      "t0": 0.0,
+      "dur": 2.91,
+      "cam": "SLOW-FAST PUSH on the lab bench"
+     },
+     {
+      "id": "P10-01b",
+      "t0": 2.91,
+      "dur": 2.91,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P10-01",
+    "t0": 0.0,
+    "dur": 5.82,
+    "vo": "To understand what this means for the case, there is an important distinction.",
+    "words": 13,
+    "set": "LAB",
+    "kind": "CIN",
+    "cam": "SLOW-FAST PUSH on the lab bench",
+    "act": "Two sample vials side by side under lab light.",
+    "ov": "",
+    "sfx": "hum"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-02a",
+      "t0": 5.82,
+      "dur": 2.05,
+      "cam": "TOP-DOWN, step 1"
+     },
+     {
+      "id": "P10-02b",
+      "t0": 7.88,
+      "dur": 2.05,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P10-02",
+    "t0": 5.82,
+    "dur": 4.11,
+    "vo": "Detecting thallium establishes that the toxic element is present.",
+    "words": 9,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, step 1",
+    "act": "Tile 'Tl: PRESENT' lights #E3FF00.",
+    "ov": "label(\"element: thallium present\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-03a",
+      "t0": 9.93,
+      "dur": 2.95,
+      "cam": "TOP-DOWN, step 2"
+     },
+     {
+      "id": "P10-03b",
+      "t0": 12.88,
+      "dur": 2.95,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P10-03",
+    "t0": 9.93,
+    "dur": 5.89,
+    "vo": "Identifying the particular chemical compound containing that thallium is a further question.",
+    "words": 12,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN, step 2",
+    "act": "A second tile above it, 'WHICH COMPOUND?', stays grey with a question mark.",
+    "ov": "label(\"compound: further question\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-04a",
+      "t0": 15.82,
+      "dur": 2.57,
+      "cam": "TRACK across two different labs"
+     }
+    ],
+    "id": "P10-04",
+    "t0": 15.82,
+    "dur": 2.57,
+    "vo": "Other analysts have independently identified thallium",
+    "words": 6,
+    "set": "LAB",
+    "kind": "CIN",
+    "cam": "TRACK across two different labs",
+    "act": "A second lab bench, different instrument, a different analyst (back to camera).",
+    "ov": "",
+    "sfx": "instrument hum"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-05a",
+      "t0": 18.39,
+      "dur": 1.54,
+      "cam": "TOP-DOWN"
+     }
+    ],
+    "id": "P10-05",
+    "t0": 18.39,
+    "dur": 1.54,
+    "vo": "in the evidence.",
+    "words": 3,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN",
+    "act": "The first tile gets a second check mark.",
+    "ov": "",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-06a",
+      "t0": 19.93,
+      "dur": 2.11,
+      "cam": "TOP-DOWN"
+     },
+     {
+      "id": "P10-06b",
+      "t0": 22.04,
+      "dur": 2.11,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     },
+     {
+      "id": "P10-06c",
+      "t0": 24.14,
+      "dur": 2.11,
+      "cam": "C: pull up to the full slab"
+     }
+    ],
+    "id": "P10-06",
+    "t0": 19.93,
+    "dur": 6.32,
+    "vo": "Martz’s disputed work concerns additional conclusions about its chemical form and other properties.",
+    "words": 13,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN",
+    "act": "The grey compound tile is the one marked 'disputed'.",
+    "ov": "label(\"Martz: disputed\")",
+    "sfx": "tick"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-07a",
+      "t0": 26.25,
+      "dur": 1.84,
+      "cam": "TOP-DOWN"
+     },
+     {
+      "id": "P10-07b",
+      "t0": 28.09,
+      "dur": 1.84,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P10-07",
+    "t0": 26.25,
+    "dur": 3.68,
+    "vo": "The criticism damages part of the forensic presentation.",
+    "words": 8,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN",
+    "act": "A crack runs through the compound tile.",
+    "ov": "",
+    "sfx": "crack"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-08a",
+      "t0": 29.93,
+      "dur": 1.88,
+      "cam": "TOP-DOWN"
+     },
+     {
+      "id": "P10-08b",
+      "t0": 31.8,
+      "dur": 1.88,
+      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+     }
+    ],
+    "id": "P10-08",
+    "t0": 29.93,
+    "dur": 3.75,
+    "vo": "It does not erase every laboratory result.",
+    "words": 7,
+    "set": "EXP",
+    "kind": "EXP",
+    "cam": "TOP-DOWN",
+    "act": "The 'present' tile stays solid and lit.",
+    "ov": "",
+    "sfx": "hold"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-09a",
+      "t0": 33.68,
+      "dur": 2.05,
+      "cam": "CRANE DOWN on an appeals court"
+     },
+     {
+      "id": "P10-09b",
+      "t0": 35.73,
+      "dur": 2.05,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P10-09",
+    "t0": 33.68,
+    "dur": 4.11,
+    "vo": "The courts examine those problems alongside the remaining evidence.",
+    "words": 9,
+    "set": "CRT",
+    "kind": "CIN",
+    "cam": "CRANE DOWN on an appeals court",
+    "act": "An appellate courtroom: a long bench, empty counsel tables.",
+    "ov": "tag(\"APPEALS\")",
+    "sfx": "room tone"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-10a",
+      "t0": 37.79,
+      "dur": 2.57,
+      "cam": "MACRO on a court ruling (illustrative)"
+     }
+    ],
+    "id": "P10-10",
+    "t0": 37.79,
+    "dur": 2.57,
+    "vo": "Trepal is denied a new trial,",
+    "words": 6,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on a court ruling (illustrative)",
+    "act": "A generic opinion page lifted from a stack.",
+    "ov": "doc(\"Florida Supreme Court, 2003\", note=\"illustrative\")",
+    "sfx": "page"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-11a",
+      "t0": 40.36,
+      "dur": 2.7,
+      "cam": "MACRO stamp"
+     },
+     {
+      "id": "P10-11b",
+      "t0": 43.05,
+      "dur": 2.7,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P10-11",
+    "t0": 40.36,
+    "dur": 5.39,
+    "vo": "and in 2012 a federal appeals court upholds the denial of relief.",
+    "words": 12,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO stamp",
+    "act": "A filed-stamp lands on a page (blank text).",
+    "ov": "date(\"2012\"); label(\"Eleventh Circuit\")",
+    "sfx": "stamp thud"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-12a",
+      "t0": 45.75,
+      "dur": 2.89,
+      "cam": "PULL BACK from the prison"
+     }
+    ],
+    "id": "P10-12",
+    "t0": 45.75,
+    "dur": 2.89,
+    "vo": "The conviction remains in place.",
+    "words": 5,
+    "set": "PRS",
+    "kind": "CIN",
+    "cam": "PULL BACK from the prison",
+    "act": "Prison exterior, dusk, lights coming on.",
+    "ov": "",
+    "sfx": "wind"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-13a",
+      "t0": 48.64,
+      "dur": 2.27,
+      "cam": "TIME-LAPSE CRANE"
+     },
+     {
+      "id": "P10-13b",
+      "t0": 50.91,
+      "dur": 2.27,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P10-13",
+    "t0": 48.64,
+    "dur": 4.54,
+    "vo": "He spends more than three decades on Florida’s death row.",
+    "words": 10,
+    "set": "PRS",
+    "kind": "CIN",
+    "cam": "TIME-LAPSE CRANE",
+    "act": "Years pass over the prison: day, night, seasons.",
+    "ov": "label(\"30+ years\")",
+    "sfx": "time whoosh"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-14a",
+      "t0": 53.18,
+      "dur": 2.05,
+      "cam": "MACRO on a news page (illustrative)"
+     },
+     {
+      "id": "P10-14b",
+      "t0": 55.23,
+      "dur": 2.05,
+      "cam": "B: rack focus to the second detail, micro push"
+     }
+    ],
+    "id": "P10-14",
+    "t0": 53.18,
+    "dur": 4.11,
+    "vo": "In November 2026, his death in custody is reported.",
+    "words": 9,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on a news page (illustrative)",
+    "act": "A generic news printout on a desk.",
+    "ov": "date(\"NOVEMBER 2026\")",
+    "sfx": "paper"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-15a",
+      "t0": 57.29,
+      "dur": 2.04,
+      "cam": "SLOW PUSH on photo slot"
+     }
+    ],
+    "id": "P10-15",
+    "t0": 57.29,
+    "dur": 2.04,
+    "vo": "He is seventy-seven.",
+    "words": 3,
+    "set": "PHO",
+    "kind": "PHO",
+    "cam": "SLOW PUSH on photo slot",
+    "act": "Real photo slot: George Trepal (public-record photo only; else empty, labelled).",
+    "ov": "photo(\"George Trepal\", src=\"REAL PHOTO SLOT\"); label(\"1949 – 2026\")",
+    "sfx": "low note"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-16a",
+      "t0": 59.32,
+      "dur": 1.62,
+      "cam": "CRANE UP over the Carr house"
+     },
+     {
+      "id": "P10-16b",
+      "t0": 60.95,
+      "dur": 1.62,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P10-16",
+    "t0": 59.32,
+    "dur": 3.25,
+    "vo": "Peggy Carr never returns from the hospital.",
+    "words": 7,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "CRANE UP over the Carr house",
+    "act": "The Carr house, morning light, orange groves.",
+    "ov": "",
+    "sfx": "birds"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-17a",
+      "t0": 62.57,
+      "dur": 1.62,
+      "cam": "TRACK along the grove road"
+     },
+     {
+      "id": "P10-17b",
+      "t0": 64.2,
+      "dur": 1.62,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P10-17",
+    "t0": 62.57,
+    "dur": 3.25,
+    "vo": "Her son and stepson survive the poisoning.",
+    "words": 7,
+    "set": "ALT",
+    "kind": "CIN",
+    "cam": "TRACK along the grove road",
+    "act": "The sandy road between the groves, early sun.",
+    "ov": "",
+    "sfx": "birds, wind"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-18a",
+      "t0": 65.82,
+      "dur": 2.79,
+      "cam": "SLOW PUSH on a plaque"
+     },
+     {
+      "id": "P10-18b",
+      "t0": 68.61,
+      "dur": 2.79,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P10-18",
+    "t0": 65.82,
+    "dur": 5.57,
+    "vo": "Susan Goreck receives her state sheriffs association’s Deputy Sheriff of the Year award",
+    "words": 13,
+    "set": "SHF",
+    "kind": "CIN",
+    "cam": "SLOW PUSH on a plaque",
+    "act": "An award plaque on an office wall (blank text in render).",
+    "ov": "label(\"Deputy Sheriff of the Year\")",
+    "sfx": "soft swell"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-19a",
+      "t0": 71.39,
+      "dur": 1.66,
+      "cam": "SLOW PUSH on photo slot"
+     },
+     {
+      "id": "P10-19b",
+      "t0": 73.05,
+      "dur": 1.66,
+      "cam": "B: slow push on the photo detail"
+     }
+    ],
+    "id": "P10-19",
+    "t0": 71.39,
+    "dur": 3.32,
+    "vo": "for her role in the investigation.",
+    "words": 6,
+    "set": "PHO",
+    "kind": "PHO",
+    "cam": "SLOW PUSH on photo slot",
+    "act": "Real photo slot: Susan Goreck (public photo only; else empty, labelled).",
+    "ov": "photo(\"Susan Goreck\", src=\"REAL PHOTO SLOT\")",
+    "sfx": "note"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-20a",
+      "t0": 74.71,
+      "dur": 2.23,
+      "cam": "CRANE UP over the empty banquet room"
+     },
+     {
+      "id": "P10-20b",
+      "t0": 76.94,
+      "dur": 2.23,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     },
+     {
+      "id": "P10-20c",
+      "t0": 79.17,
+      "dur": 2.23,
+      "cam": "C: high wide crane-down on the same moment"
+     }
+    ],
+    "id": "P10-20",
+    "t0": 74.71,
+    "dur": 6.68,
+    "vo": "The murder-mystery weekend did not produce a confession or solve the case in an afternoon.",
+    "words": 15,
+    "set": "MMW",
+    "kind": "CIN",
+    "cam": "CRANE UP over the empty banquet room",
+    "act": "The banquet room after the game: chairs pushed back, candles out.",
+    "ov": "",
+    "sfx": "room tone"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-21a",
+      "t0": 81.39,
+      "dur": 1.84,
+      "cam": "SLOW PUSH up the path"
+     },
+     {
+      "id": "P10-21b",
+      "t0": 83.23,
+      "dur": 1.84,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P10-21",
+    "t0": 81.39,
+    "dur": 3.68,
+    "vo": "It gave Goreck a way into Trepal’s life.",
+    "words": 8,
+    "set": "TRX",
+    "kind": "CIN",
+    "cam": "SLOW PUSH up the path",
+    "act": "The Trepal front door, open.",
+    "ov": "",
+    "sfx": "door"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-22a",
+      "t0": 85.07,
+      "dur": 3.0,
+      "cam": "TRACK through the empty house"
+     }
+    ],
+    "id": "P10-22",
+    "t0": 85.07,
+    "dur": 3.0,
+    "vo": "The friendship brought her to his house,",
+    "words": 7,
+    "set": "TRH",
+    "kind": "CIN",
+    "cam": "TRACK through the empty house",
+    "act": "Empty rooms, moving-day dust in the light.",
+    "ov": "",
+    "sfx": "footsteps"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-23a",
+      "t0": 88.07,
+      "dur": 2.09,
+      "cam": "PUSH through the open garage door"
+     },
+     {
+      "id": "P10-23b",
+      "t0": 90.16,
+      "dur": 2.09,
+      "cam": "B: reverse 3/4 insert on the action, push-in"
+     }
+    ],
+    "id": "P10-23",
+    "t0": 88.07,
+    "dur": 4.18,
+    "vo": "and the tenancy brought investigators to the garage.",
+    "words": 8,
+    "set": "TGA",
+    "kind": "CIN",
+    "cam": "PUSH through the open garage door",
+    "act": "The garage, the workbench at the end.",
+    "ov": "",
+    "sfx": "bulb buzz"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-24a",
+      "t0": 92.25,
+      "dur": 2.82,
+      "cam": "MACRO on the game booklet"
+     }
+    ],
+    "id": "P10-24",
+    "t0": 92.25,
+    "dur": 2.82,
+    "vo": "The game gave her an introduction.",
+    "words": 6,
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO on the game booklet",
+    "act": "The players' booklet on a tablecloth, candle.",
+    "ov": "",
+    "sfx": "flame"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-25a",
+      "t0": 95.07,
+      "dur": 2.54,
+      "cam": "MACRO PUSH into the open drawer, final"
+     },
+     {
+      "id": "P10-25b",
+      "t0": 97.61,
+      "dur": 2.54,
+      "cam": "B: rack focus to the second detail, micro push"
+     },
+     {
+      "id": "P10-25c",
+      "t0": 100.14,
+      "dur": 2.54,
+      "cam": "C: top-down macro slide"
+     }
+    ],
+    "id": "P10-25",
+    "t0": 95.07,
+    "dur": 7.61,
+    "vo": "The bottle in the workbench drawer gave the investigation the evidence it had been looking for.",
+    "words": 16,
+    "set": "TGA",
+    "kind": "MAC",
+    "cam": "MACRO PUSH into the open drawer, final",
+    "act": "The small brown bottle in the drawer, RED rim light; slow fade to black.",
+    "ov": "",
+    "sfx": "score resolves; silence"
+   },
+   {
+    "cuts": [
+     {
+      "id": "P10-26a",
+      "t0": 102.68,
+      "dur": 10.0,
+      "cam": "-"
+     }
+    ],
+    "id": "P10-26",
+    "t0": 102.68,
+    "dur": 10.0,
+    "vo": "",
+    "words": 0,
+    "set": "2D",
+    "kind": "2D",
+    "cam": "-",
+    "act": "End card (official Seldom logo, outro only).",
+    "ov": "outro()",
+    "sfx": "score tail"
+   }
+  ],
+  "total": 112.68,
+  "words": 218,
+  "cold": null
+ }
+}
