@@ -64,8 +64,8 @@ class Fig:
         h = H.Human(name, eyebrows=None, eyelashes=None, eyes=False, skin=None, **K)
         sk = clay_skin(name + "_clay")
         h.body.data.materials.clear(); h.body.data.materials.append(sk)
-        plain = PLAIN.get(outfit)
-        for (asset, hu, sa, va) in WARDROBE[outfit if outfit in WARDROBE else outfit.rsplit("_", 1)[0]]:
+        plain = PLAIN.get(outfit) if outfit else None
+        for (asset, hu, sa, va) in (WARDROBE[outfit if outfit in WARDROBE else outfit.rsplit("_", 1)[0]] if outfit else []):
             o = H.add_asset(h, "clothes", asset, hue=hu, sat=sa, val=va, rough=0.85, sheen=0.3)
             if plain and "shoes" not in asset:
                 if outfit == "w_casual":       # a dress: one fabric is right

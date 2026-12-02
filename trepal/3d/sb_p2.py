@@ -23,10 +23,7 @@ def exp_finish(out, luma=26):
 
 
 def exp_body(name, loc, zones=(), heading=0.0):
-    f = tk.Fig(name, "woman", None) if False else tk.Fig(name, "man", "polo")
-    for o in f.all_meshes():
-        if o != f.h.body:
-            o.hide_render = True
+    f = tk.Fig(name, "man", None)
     T.clay_override([f.h.body], rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
     f.place(loc, heading).stand(weight="L")
     T.body_zones(f, zones)
@@ -38,7 +35,7 @@ def exp_body(name, loc, zones=(), heading=0.0):
 def s01(out):
     L = T.living_room()
     p = tk.Fig("peggy", "woman", "w_blouse")
-    tk.seat(p, (0.15, 1.65, 0.45), -90, feet_fwd=0.5, hands=("thigh", (0.12, 1.42, 1.25)), lean=22, look=(0.2, -1.0, 0.6))
+    tk.seat(p, (0.15, 1.65, 0.45), -90, feet_fwd=0.5, hands=("thigh", (0.18, 1.5, 0.98)), lean=22, look=(0.2, -1.0, 0.6))
     T.glass_tumbler("glass", (1.35, 2.0, 0.56))
     rk.camera((2.3, -1.3, 1.45), (0.1, 1.5, 0.85), lens=36)
     return finish(out, center=(0, 1, 0), extent=6, fig_target=(0.15, 1.5, 1.0), luma=17)
@@ -72,7 +69,7 @@ def s04(out):
     a = tk.Fig("att1", "man", "shirt").place((0.5, -5.7, 0), 195).stand(lean=14, weight="L", look=(15, 0))
     a.reach("R", (0.45, -5.15, 0.85)); a.reach("L", (0.85, -5.1, 0.85))
     b = tk.Fig("att2", "man", "polo").place((1.35, -3.3, 0), 15).walk(0.6)
-    rk.camera((-9, -17, 5.0), (0.5, -3.5, 2.0), lens=32)
+    rk.camera((-3.4, -10.5, 2.0), (0.6, -4.4, 1.2), lens=32)
     return finish(out, center=(0, -3, 0), extent=16, fig_target=(0.8, -4.5, 1), luma=13, night=True)
 
 
