@@ -317,7 +317,7 @@ def s13(out):
     T.box("sky_backdrop", (-30, 45, 12), (140, 0.5, 30), sky)
     T.box("sky_backdrop2", (-75, 0, 12), (0.5, 140, 30), sky)
     th = math.radians(25); fw = Vector((math.sin(th), -math.cos(th), 0)); rt = Vector((-math.cos(th), -math.sin(th), 0))
-    pos = Vector((-12.95, -12.85, 0))
+    pos = Vector((-12.75, -12.55, 0))
     f = tk.Fig("carr_m", "man", "shirt_blue").place(tuple(pos), 25).stand(lean=8, weight="R", look=(30, 0))
     tgt = pos + fw * 0.3 + rt * 0.12 + Vector((0, 0, 1.0))
     f.reach("R", tgt, elbow=(0.6, 0.3, -1))
@@ -325,7 +325,7 @@ def s13(out):
     w = f.h.bone_tail("wrist.R")
     T.box("envelope", tuple(w + fw * 0.06 + Vector((0, 0, 0.02))), (0.24, 0.11, 0.004), rk.mat("env_white", (0.9, 0.89, 0.84), 0.55),
           rot=(math.radians(-35), 0, th))
-    rk.camera((-10.6, -16.4, 1.5), (-13.1, -12.6, 1.05), lens=36, fstop=4.0, focus=4.4)
+    rk.camera((-11.4, -16.6, 1.5), (-13.15, -12.4, 1.05), lens=36, fstop=4.0, focus=4.3)
     return finish(out, center=(-13, -11, 0), extent=8, fig_target=(-13.1, -12.5, 1.1), luma=30)
 
 
