@@ -762,10 +762,11 @@ for i, r in enumerate(PROTS):
     cP.use_scale_x = cP.use_scale_y = cP.use_scale_z = False
     fs(f0); wpos = W(r, "wrist.R").translation.copy()
     pole.matrix_basis = Matrix.Translation(MP[f0].translation - wpos) @ MP[f0].to_3x3().to_4x4()
-    # the left hand wraps the pole 24 cm below the right at every key (grip_object on the hand-driven pole)
-    for f in KEYS_P:
+    # the left hand wraps the pole 16 cm below the right, keyed every 4 frames (grip_object on the hand-driven pole)
+    for f in sorted(set(list(range(2556, 2726, 4)) + [2725])):
         fs(f); Mp = pole.matrix_world; ax = (Mp.to_3x3() @ Vector((0, 0, 1))).normalized()
-        C = Mp @ Vector((0, 0, 0.76)); sh = Wh(r, "upperarm01.L")
+        C = Mp @ Vector((0, 0, 0.84)); sh = Wh(r, "upperarm01.L")
+        key_pole(ctrl, "L", f, sh + Vector((0, 0, -0.35)) + Vector((-yaw_dir(yaw).y, yaw_dir(yaw).x, 0)) * 0.30 - yaw_dir(yaw) * 0.15)
         appr = (C - sh); appr = (appr - ax * appr.dot(ax)).normalized()
         grip_object(r, "L", f, pole, C - appr * 0.024, appr)
         # pull the closed hand onto the pole if the grip solver backed it off (palm centre 3.5 cm from the axis)
