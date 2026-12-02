@@ -867,6 +867,8 @@ def hospital_ext():
     out.append(ground("hosp_drive", (0, -10), (70, 26), P["wet"]))
     for x in (-3, 0, 3):
         rk.spot("hosp_down", (x, -3, 3.2), (x, -3, 0), 700, (1.0, 0.75, 0.45), 70, 0.6, 0.15)
+    for x in range(-18, 20, 6):     # facade uplights so the block reads, not just its windows
+        rk.spot("hosp_up", (x, -1.2, 0.1), (x, 1.0, 9.0), 900, (1.0, 0.75, 0.5), 45, 0.7, 0.2)
     for x in (-14, 14, -22, 22):
         linked("island_tree_02", (x, -2.5, 0), rng.uniform(0, 360), 1.0, 6.0)
     return dict(door=(0, -1, 0))
@@ -1287,3 +1289,21 @@ def royal_palm(loc, h=1.0, seed=0, rz=0.0):
         mw = Matrix.Translation((0, 0, 10.7)) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Rotation(math.radians(-tilt), 4, 'Y') @ Matrix.Translation((0, 0, 300)) @ P_["frond"].matrix_basis
         dup(P_["frond"], mw)
     return g
+
+
+def sky_backdrop(center=(0, 0), dist=45.0, warm=(1.0, 0.62, 0.3), cool=(0.32, 0.36, 0.46), strength=1.4, height=30.0):
+    """A far gradient wall (warm horizon to cool sky) behind the set, for morning/dusk shots."""
+    m = bpy.data.materials.new("sky_glow_" + str(len(bpy.data.materials))); m.use_nodes = True
+    N = m.node_tree.nodes; L = m.node_tree.links
+    N.remove(N["Principled BSDF"]); em = N.new("ShaderNodeEmission"); em.inputs['Strength'].default_value = strength
+    tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs['Generated'], sep.inputs[0])
+    ramp = N.new("ShaderNodeValToRGB"); L.new(sep.outputs['Z'], ramp.inputs['Fac'])
+    ramp.color_ramp.elements[0].color = (*warm, 1); ramp.color_ramp.elements[1].color = (*cool, 1)
+    L.new(ramp.outputs['Color'], em.inputs['Color']); L.new(em.outputs[0], N["Material Output"].inputs['Surface'])
+    cx, cy = center
+    out = [box("sky_n", (cx, cy + dist, height / 2 - 2), (dist * 3, 0.5, height), m),
+           box("sky_w", (cx - dist, cy, height / 2 - 2), (0.5, dist * 3, height), m),
+           box("sky_e", (cx + dist, cy, height / 2 - 2), (0.5, dist * 3, height), m)]
+    for o in out:
+        o.visible_shadow = False
+    return out

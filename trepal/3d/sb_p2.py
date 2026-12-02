@@ -162,6 +162,7 @@ def s12(out):
 def s13(out):
     rk.world_color((0, 0, 0))
     H = T.hospital_ext()
+    T.sky_backdrop(center=(0, 8), dist=40, warm=(1.0, 0.5, 0.25), cool=(0.15, 0.17, 0.25), strength=1.2)
     T.sun_key(elev=5, azim=-120, energy=0.6, color=(1.0, 0.45, 0.15))
     rk.camera((-16, -26, 2.0), (2, 4, 6.5), lens=30)
     return finish(out, center=(0, 2, 0), extent=20, luma=13)
