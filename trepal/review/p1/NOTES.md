@@ -35,3 +35,8 @@
   and the fridge, pen strikes visible (no month name: the script doesn't give the deadline month).
 - Kit-wide: plain-colour outfits now tint the real garment texture (shirt and trousers stay distinct).
 - Photo: Trepal Commons candidate held until its licence is verified.
+
+## v1.2: hub round 2
+- P1-01: camera low and close behind Goreck (about 1/3 of frame height, full figure, suitcase), resort behind.
+- P1-13: sunny morning (low warm sun, sky glow), US rural mailbox (arched galvanised box, post, flag up), figure
+  three-quarters to camera beside it, envelope in hand at waist height.
