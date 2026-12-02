@@ -384,11 +384,11 @@ def P1_32():
     """The white cargo van, sliding door open on the passenger side: covered shapes inside, the deputy's flashlight on them."""
     tsp()
     vn = bpy.data.objects.get("van"); bpy.context.view_layer.update(); M = vn.matrix_world
-    for i, y in enumerate((-0.35, 0.35)):
-        bg = TS.body_bag(f"van_bag{i}", (0, 0), 0, L=1.8, z0=0.44); bg.parent = vn; bg.location = (-0.9, y, 0.44); bg.rotation_euler = (0, 0, 0)
+    for i in range(2):
+        bg = TS.body_bag(f"van_bag{i}", (0, 0), 90, L=1.75, z0=0.38); bg.parent = vn; bg.location = (-0.32 + (i - 0.5) * 0.55, -0.1, 0.38); bg.rotation_euler = (0, 0, math.radians(90))
     dp = M @ V((-0.3, -2.6, 0)); hd = math.degrees(math.atan2((M @ V((-0.4, 0, 0)) - dp).y, (M @ V((-0.4, 0, 0)) - dp).x))
     f = stander("deputy", (dp.x, dp.y), hd, name="dep1", act=torch_pose(tuple(M @ V((-0.4, -0.6, 1.0)))))
-    torch(f, tuple(M @ V((-0.8, 0.0, 0.6))), energy=900, size=30)
+    torch(f, tuple(M @ V((-0.32, -0.1, 0.5))), energy=1200, size=30)
     T.spot("van_cool", tuple(M @ V((1.5, -4.5, 3.0))), tuple(M @ V((-0.3, -1.0, 1.1))), 1200, (0.85, 0.9, 1.0), 40, 0.6)
     T.look(tuple(M @ V((-0.3, -1.0, 1.0))), 8, **MORN)
     return dict(cams=[(tuple(M @ V((2.6, -5.4, 1.6))), tuple(M @ V((-0.4, -0.6, 1.0))), 30)])
@@ -410,7 +410,7 @@ def P1_33():
     T.spot("box_key", (0.8, -2.4, 2.4), (0.2, -0.6, 0.4), 2500, (1.0, 0.88, 0.7), 50, 0.6)
     T.area("box_fill", (-1.5, -3.0, 1.6), (0.2, -0.6, 0.4), 1.5, 300, (0.9, 0.92, 1.0))
     T.look((0.2, -1, 0.6), 5, fill=0.5, moon=0.4)
-    return dict(cams=[((1.6, -2.9, 1.3), (0.2, -0.7, 0.5), 30)], luma=(11, 19))
+    return dict(cams=[((1.3, -2.2, 1.35), (0.2, -0.7, 0.45), 30)])
 
 
 def P1_34():

@@ -779,7 +779,7 @@ def property_tsp(trees=110, covered=True, vehicles=True, police=0, morgue=False,
         rng = random.Random(seed)
         for i, (x, y) in enumerate([(-3, 9.5), (-1.2, 10.4), (1.5, 9.8), (3.2, 11.2), (-4.8, 11.6), (5.4, 10.0), (0.2, 12.4)]):
             mat_ = cloth_white() if i % 3 else tarp_mat()
-            sh_ = cloth_tarp(f"cover{i}", (x, y), rng.uniform(0, 180), mat=tarp_mat() if i % 3 else cloth_white(), seed=i)
+            sh_ = cloth_tarp(f"cover{i}", (x, y), rng.uniform(0, 180), mat=tarp_mat() if i % 3 else cloth_white(), seed=i, size=(2.15, 1.15))
             A["covered"].append(sh_)
             weigh_down(sh_, 3, seed=i)
         for i, o in enumerate(A["covered"]):

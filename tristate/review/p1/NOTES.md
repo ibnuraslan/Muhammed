@@ -1,4 +1,12 @@
-# Tri-State Part 1: storyboard v2 (hub review)
+# Tri-State Part 1: storyboard v3 (hub review)
+
+v3 (hub notes): tarps/sheets are real cloth simulations over hidden human-length forms (head, shoulder, feet bumps,
+folds to the ground), dark blue-grey plastic, weighted with stones, leaves on top (P1-04/05/11/12/12b, shed P1-28/29/39);
+P1-32 white cargo van, sliding door open on a lined cargo bay with two closed bags inside, lit by the deputy's
+flashlight; P1-24 EPA = grey multi-storey office miniature (window grids, canopy, parapet) with a yellow rim/door-glow
+accent; every second shot has its own composition and caption (P1-34b removed, P1-34 extended); P1-33/34 lit (box,
+tag, investigators readable).
+
 
 v2 (hub notes): exposure lifted (cinematic frames mean luma 29-31, explainers ~42); second angles are new shots
 (P1-09b tank POV, P1-12b ground-level tarp edge, P1-24b badge macro, P1-34b cuff macro, P1-38b flue cap, P1-39b tag row,

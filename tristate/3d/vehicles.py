@@ -103,13 +103,19 @@ def cargo_van(loc, rz=0.0, color=(0.78, 0.77, 0.73), side_open=0.0, name="van"):
     P.append(seam(name + "_slideB", (0.3, -0.985, 1.1), (0.012, 0.012, 1.6), mm["black"]))
     P.append(seam(name + "_slidetrack", (-1.3, -0.97, 1.42), (2.6, 0.015, 0.02), mm["black"]))
     if side_open:
-        hole = T.box(name + "_hole", (-0.32, -1.0, 1.12), (1.22, 0.3, 1.56), None)
+        # a real opening into the cargo bay: cut deep into the shell, then line the bay (dark ribbed walls, floor, roof)
+        hole = T.box(name + "_hole", (-0.32, -0.15, 1.12), (1.22, 1.9, 1.56), None)
         md = body.modifiers.new("door", "BOOLEAN"); md.object = hole; md.operation = 'DIFFERENCE'
         bpy.context.view_layer.objects.active = body; bpy.ops.object.modifier_apply(modifier="door"); bpy.data.objects.remove(hole)
         P.append(T.box(name + "_sdoor", (-0.32 - 1.2 * side_open, -1.06, 1.12), (1.24, 0.04, 1.56), paint, bevel=0.02))
-        P.append(T.box(name + "_floor_in", (-0.8, 0, 0.42), (3.6, 1.86, 0.02), T.mat("van_floor", (0.08, 0.08, 0.08), 0.7)))
-        P.append(T.box(name + "_wall_in", (-0.8, 0.9, 1.2), (3.6, 0.02, 1.6), T.mat("van_wall", (0.2, 0.2, 0.19), 0.8)))
-        P.append(T.point(name + "_dome", (-0.6, 0, 1.9), 15, (1.0, 0.8, 0.55), soft=0.05))
+        liner = T.mat("van_liner", (0.06, 0.06, 0.06), 0.8)
+        P.append(T.box(name + "_bay_floor", (-0.32, -0.15, 0.36), (1.24, 1.92, 0.03), T.mat("van_floor", (0.05, 0.05, 0.05), 0.7)))
+        P.append(T.box(name + "_bay_back", (-0.32, 0.79, 1.12), (1.24, 0.02, 1.58), liner))
+        P.append(T.box(name + "_bay_roof", (-0.32, -0.15, 1.9), (1.24, 1.92, 0.02), liner))
+        for sx in (-1, 1):
+            P.append(T.box(name + "_bay_end", (-0.32 + sx * 0.61, -0.15, 1.12), (0.02, 1.92, 1.58), liner))
+        for k in range(5):
+            P.append(T.box(name + "_bay_rib", (-0.85 + k * 0.26, 0.77, 1.12), (0.04, 0.03, 1.5), T.mat("van_rib", (0.12, 0.12, 0.12), 0.6)))
     P.append(seam(name + "_rearseam", (-2.725, 0, 1.15), (0.012, 0.012, 1.6), mm["black"]))
     for s in (-1, 1):
         P.append(T.box(f"{name}_rearwin{s}", (-2.725, s * 0.45, 1.62), (0.02, 0.7, 0.42), mm["glass"]))
