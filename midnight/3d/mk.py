@@ -41,8 +41,8 @@ def setup(res=(960, 540), spp=16, fps=24):
         sc.cycles.denoiser = 'OPENIMAGEDENOISE'
     except Exception:
         pass
-    sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3
-    sc.cycles.transmission_bounces = 6; sc.cycles.transparent_max_bounces = 12; sc.cycles.volume_bounces = 0
+    sc.cycles.max_bounces = 10; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3
+    sc.cycles.transmission_bounces = 12; sc.cycles.transparent_max_bounces = 12; sc.cycles.volume_bounces = 0
     sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
     sc.cycles.sample_clamp_indirect = 4.0; sc.cycles.blur_glossy = 1.0
     sc.view_settings.view_transform = 'AgX'
@@ -116,7 +116,13 @@ def glass(name="glass", tint=(0.9, 0.9, 0.88), rough=0.02, ior=1.5):
 
 
 def liquid(name="whisky", tint=(0.75, 0.35, 0.08)):
-    m = glass(name, tint, 0.0, 1.33)
+    """Readable liquid: glossy amber with a little transmission and subsurface glow (pure glass-in-glass reads black)."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; p = m.node_tree.nodes["Principled BSDF"]
+    p.inputs['Base Color'].default_value = (*tint, 1); p.inputs['Roughness'].default_value = 0.05
+    p.inputs['Transmission Weight'].default_value = 0.35; p.inputs['IOR'].default_value = 1.33
+    p.inputs['Subsurface Weight'].default_value = 0.6; p.inputs['Subsurface Radius'].default_value = tint
+    p.inputs['Subsurface Scale'].default_value = 0.05
+    p.inputs['Emission Color'].default_value = (*tint, 1); p.inputs['Emission Strength'].default_value = 0.15
     return m
 
 

@@ -21,7 +21,7 @@ def white(hat=False, jacket=True):
 
 def visitor(hat=False):
     return mk.Person("visitor", sex="m", outfit="suit", hat=hat, years=34, weight=0.5, muscle=0.55, height=0.6,
-                     cloth_tint=(0.62, 0.66, 0.72), hat_col=(0.22, 0.2, 0.18))
+                     cloth_tint=(0.42, 0.45, 0.52), hat_col=(0.22, 0.2, 0.18))
 
 
 def woman():
@@ -162,6 +162,7 @@ def s08():
     t = S["table_top"]
     light_apt(key_target=(-0.55, -0.3, t + 0.1))
     mk.spot("glass_kiss", (-1.2, -0.9, t + 0.8), (-0.55, -0.3, t), 50, (1.0, 0.85, 0.6), 14)
+    mk.spot("glass_back", (-0.6, 0.5, t + 0.35), (-0.55, -0.3, t + 0.05), 120, (1.0, 0.62, 0.25), 10)
     mk.camera((-0.2, -0.75, t + 0.14), (-0.55, -0.3, t + 0.05), lens=50, fstop=2.0)
     finish("P1-08", "macro")
 
@@ -184,7 +185,7 @@ def s10(cut_to_obs=False):
     seat_on(v, -0.65, -1.5, 90, lean=4); seat_on(wo, -0.05, -1.5, 90, lean=2)
     light_apt(key_target=(-0.3, -1.0, 1.0)); light_obs(160)
     mk.area("obs_top", (MX, Y0 + 0.7, 4.0), (MX, Y0 + 0.7, 0), 1.5, 120, mk.AMBER)
-    mk.camera((7.4, 0.2, 4.4), (0.0, 0.7, 0.7), lens=26)
+    mk.camera((6.4, 3.4, 4.6), (-0.2, 1.0, 0.6), lens=26)
     finish("P1-10")
 
 
@@ -245,11 +246,12 @@ def s14():
     hat.parent = None; hat.modifiers.clear(); hat.matrix_world = mw
     lo, hi = mk.dims([hat])
     hat.location += V((-0.35, 0.12, t + 0.004)) - V(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+    mk.STATE["figs"].remove(w)
     for o in w.h.parts + [w.h.arm]:
         if o is not hat:
             bpy.data.objects.remove(o, do_unlink=True)
     PR.paper_sheet("casefile", (0.35, 0.05, t + 0.008), 0.24, 0.31, rot=(0, 0, 0.15), col=(0.75, 0.62, 0.42))
-    mk.camera((0.45, -0.62, t + 0.32), (0.0, -0.02, t), lens=50, fstop=2.4)
+    mk.camera((0.3, -0.42, t + 0.24), (-0.05, -0.06, t), lens=50, fstop=4.0)
     finish("P1-14", "macro")
 
 
@@ -289,23 +291,20 @@ def s18():
             o.hide_render = True
     bl = mk.mat("blind_trans", (0.95, 0.85, 0.65), 0.6)
     p = bl.node_tree.nodes["Principled BSDF"]; p.inputs['Transmission Weight'].default_value = 0.85; p.inputs['Roughness'].default_value = 0.9
-    mk.box("bay01_sheer", (2.0, -0.45, 4.95), (1.15, 0.01, 1.3), bl)
-    v = visitor(); v.place((1.8, 0.15, 3.95), -95); v.stand(); v.look(0, -20)
-    wo = woman(); wo.place((2.25, 0.2, 3.95), -80); wo.stand(); wo.look(0, 15)
-    mk.area("room_back", (2.0, 1.5, 5.3), (2.0, -0.4, 4.9), 1.2, 900, (1.0, 0.66, 0.32))
-    mk.camera((1.4, -6.2, 3.2), (2.0, -0.4, 4.85), lens=55)
+    mk.box("bay01_sheer", (2.0, -0.6, 4.95), (1.15, 0.01, 1.3), bl)
+    PR.table_lamp("win_lamp", (2.25, -0.35, 4.05 + 0.75), on=True, energy=40)
+    mk.area("room_back", (2.0, -0.03, 5.0), (2.0, -1.0, 4.9), 0.9, 600, (1.0, 0.66, 0.32))
+    mk.camera((0.2, -7.5, 2.4), (2.0, -0.4, 4.7), lens=40)
     finish("P1-18")
 
 
 def s19():
-    S = MS.apartment(obs=False, door_open=75)
-    mk.plane("hall_wall", (-4.2, 1.0, 1.3), (2.6, 3.0), mk.emission("hall_bright", (1.0, 0.72, 0.4), 2.5), rot=(0, math.radians(90), 0))
-    v = visitor(hat=False); v.place((-3.0, 0.75, 0), 0); v.stand(weight="R")
-    v.reach("R", V((-2.82, 0.6, 1.25))); v.grip("R", 0.8)
-    wo = woman(); wo.place((-2.45, 1.05, 0), 10); wo.walk(0.1)
-    # his hat in his right hand
-    light_apt(key_target=(-2.7, 0.9, 1.2))
-    mk.camera((0.3, -0.9, 1.6), (-3.0, 1.0, 1.15), lens=26)
+    S = MS.apartment(obs=False, door_open=100)
+    mk.plane("hall_wall", (-4.3, 1.0, 1.3), (2.6, 3.0), mk.emission("hall_bright", (1.0, 0.72, 0.4), 2.0), rot=(0, math.radians(90), 0))
+    wo = woman(); wo.place((-2.75, 1.0, 0), 0); wo.walk(0.15)
+    v = visitor(hat=True); v.place((-3.55, 0.92, 0), 0); v.stand(weight="R")
+    light_apt(key_target=(-2.8, 1.0, 1.2))
+    mk.camera((-0.4, 0.35, 1.5), (-3.1, 1.0, 1.15), lens=30)
     finish("P1-19")
 
 
@@ -367,7 +366,7 @@ def s24():
     PR.ampoules("amp", (0.0, -0.05, t + 0.006), n=8, rz=-8)
     PR.ampoules("amp2", (0.06, 0.12, t + 0.006), n=6, rz=4)
     mk.spot("amp_kiss", (-0.4, -0.5, t + 0.5), (0, 0, t), 40, (1.0, 0.85, 0.65), 18)
-    mk.camera((0.24, -0.3, t + 0.09), (-0.03, -0.03, t + 0.04), lens=60, fstop=1.8)
+    mk.camera((0.3, -0.42, t + 0.16), (0.0, -0.03, t + 0.04), lens=50, fstop=5.6)
     finish("P1-24", "macro")
 
 
@@ -379,7 +378,7 @@ def s25():
     PR.tumbler("drink", mouth + V((0.06, -0.06, -0.12)), fill=0.35)
     v.look(-14, 0)
     light_apt(key_target=(-0.65, -1.4, 1.2))
-    mk.camera((1.0, -0.9, 1.25), (-0.6, -1.45, 1.05), lens=40)
+    mk.camera((-1.55, -2.45, 1.55), (-0.45, -1.3, 1.15), lens=35)
     finish("P1-25")
 
 
@@ -397,7 +396,7 @@ def s30():
     S = MS.apartment(obs=False)
     light_apt(fig=False)
     m = S["mirror"].matrix_world.translation
-    mk.camera((MX + 0.75, MS.WALL_Y - 0.35, MS.MIRROR_Z0 + 0.9), (MX + 0.1, MS.WALL_Y - 0.03, MS.MIRROR_Z0 + 0.7), lens=45, fstop=2.4)
+    mk.camera((MX + 0.55, MS.WALL_Y - 0.6, MS.MIRROR_Z0 + 1.0), (MX + 0.18, MS.WALL_Y - 0.03, MS.MIRROR_Z0 + 1.05), lens=40, fstop=4.0)
     finish("P1-30", "macro")
 
 
@@ -430,12 +429,12 @@ def s34():
     S = MS.apartment()
     mk.hide(["rwall", "apt_window", "obs_r", "skirt_r", "rail_r"])
     f = S["frame2"]; c = f.matrix_world.translation
-    PR.cable("wall_run", [V((c.x + 0.3, MS.WALL_Y + 0.075, 2.3)), V((MX - 0.5, MS.WALL_Y + 0.075, 2.4)), V((MX - 0.3, Y0 + 0.05, 1.0))], r=0.004,
+    PR.cable("wall_run_", [V((c.x + 0.3, MS.WALL_Y + 0.075, 2.3)), V((MX - 0.5, MS.WALL_Y + 0.075, 2.4)), V((MX - 0.3, Y0 + 0.05, 1.0))], r=0.004,
              m=mk.mat("cable_hot", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=3.0))
     w = white(); seat_on(w, MX - 0.05, Y0 + 0.82, -90, lean=14)
     light_apt(); light_obs(160)
     mk.area("obs_top", (MX, Y0 + 0.7, 4.0), (MX, Y0 + 0.7, 0), 1.5, 140, mk.AMBER)
-    mk.camera((4.8, 0.6, 3.2), (0.0, 2.1, 1.3), lens=28)
+    mk.camera((5.6, 4.6, 3.6), (0.2, 1.6, 1.0), lens=30)
     finish("P1-34")
 
 
@@ -467,7 +466,7 @@ def s37():
     kn = v.M @ v.h.bone_tail("lowerarm02.R")
     PR.tumbler("held", kn + V((0.0, 0.03, -0.02)), fill=0.25)
     light_apt(key_target=tuple(kn))
-    mk.camera(kn + V((0.42, 0.05, 0.12)), kn + V((0, 0.02, 0.0)), lens=55, fstop=2.2)
+    mk.camera(kn + V((0.55, -0.35, 0.3)), kn + V((0, 0.03, 0.0)), lens=45, fstop=4.0)
     finish("P1-37", "macro")
 
 

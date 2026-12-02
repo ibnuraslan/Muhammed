@@ -41,7 +41,7 @@ def tumbler(name, loc, fill=0.45, liquid_col=(1.0, 0.62, 0.25), s=1.0):
     objs = [o]
     if fill > 0:
         h = 0.02 + fill * 0.06
-        lq = lathe(name + "_liq", [(0.0, 0.0205 * s), (0.0355 * s, 0.0205 * s), (0.0378 * s, h * s), (0.0, h * s)], mk.liquid(name + "_lq", liquid_col), loc)
+        lq = lathe(name + "_liq", [(0.0, 0.0205 * s), (0.0335 * s, 0.0205 * s), (0.0352 * s, h * s), (0.0, h * s)], mk.liquid(name + "_lq", liquid_col), loc)
         objs.append(lq)
     return objs
 
