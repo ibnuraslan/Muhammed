@@ -987,21 +987,33 @@ def lab(name="lab"):
 
 # ------------------------------------------------------------------------------------------------ explainer: body silhouette
 def body_zones(fig, zones=(), m_hot=None):
-    """Explainer body: a neutral clay figure on the slab, chosen zones (bone groups) lit #E3FF00 via a second material slot."""
-    m_hot = m_hot or mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6)
+    """Explainer body: chosen zones (bone groups) glow #E3FF00 with soft edges: a per-vertex weight attribute
+    drives a clay/yellow shader mix (no stair-stepped face boundaries)."""
     h = fig.h; b = h.body
-    if len(b.data.materials) < 2:
-        b.data.materials.append(m_hot)
     groups = {"chest": ["spine01", "spine02", "spine03", "breast.L", "breast.R", "clavicle.L", "clavicle.R"],
               "stomach": ["spine04", "spine05"],
               "arms": [f"{a}.{s}" for a in ("upperarm01", "upperarm02", "lowerarm01", "lowerarm02") for s in "LR"],
               "legs": [f"{a}.{s}" for a in ("upperleg01", "upperleg02", "lowerleg01", "lowerleg02") for s in "LR"]}
-    idx = set()
+    import numpy as np
+    w = np.zeros(len(b.data.vertices))
     for z in zones:
-        idx |= set(h.vertex_region(groups[z], 0.4).tolist())
+        idx = [h.rig.bones.index(n) for n in groups[z] if n in h.rig.bones]
+        w = np.maximum(w, h.W[:len(w), idx].sum(1))
+    at = b.data.attributes.get("zone") or b.data.attributes.new("zone", 'FLOAT', 'POINT')
+    at.data.foreach_set("value", w.astype(np.float32))
+    m = bpy.data.materials.new(fig.name + "_zones"); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
+    clay = N["Principled BSDF"]; clay.inputs['Base Color'].default_value = (0.72, 0.72, 0.7, 1); clay.inputs['Roughness'].default_value = 0.6
+    hot = N.new("ShaderNodeBsdfPrincipled"); hot.inputs['Base Color'].default_value = (0.78, 1.0, 0.0, 1)
+    hot.inputs['Emission Color'].default_value = (0.78, 1.0, 0.0, 1); hot.inputs['Emission Strength'].default_value = 0.6; hot.inputs['Roughness'].default_value = 0.4
+    atn = N.new("ShaderNodeAttribute"); atn.attribute_name = "zone"
+    mr = N.new("ShaderNodeMapRange"); mr.inputs['From Min'].default_value = 0.3; mr.inputs['From Max'].default_value = 0.6
+    mr.interpolation_type = 'SMOOTHSTEP'; L.new(atn.outputs['Fac'], mr.inputs['Value'])
+    mix = N.new("ShaderNodeMixShader"); L.new(mr.outputs[0], mix.inputs[0]); L.new(clay.outputs[0], mix.inputs[1]); L.new(hot.outputs[0], mix.inputs[2])
+    L.new(mix.outputs[0], N["Material Output"].inputs['Surface'])
+    b.data.materials.clear(); b.data.materials.append(m)
     for p_ in b.data.polygons:
-        p_.material_index = 1 if all(v in idx for v in p_.vertices) else 0
-    return m_hot
+        p_.material_index = 0
+    return m
 
 
 # ------------------------------------------------------------------------------------------------ explainer pieces
