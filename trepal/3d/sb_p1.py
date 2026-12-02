@@ -333,7 +333,7 @@ def s15(out):
     tb = T.try_ph("round_wooden_table_01", (0, 0.35, 0), height=0.76)
     T.paper("letter_p", (0.02, 0.32, 0.765), (0.216, 0.279), T.img_mat("letter.png", 0.75, "letter2"), rz=0.3)
     a = tk.Fig("peggy", "woman", "w_casual").place((-0.6, 0.95, 0), 40).stand(lean=18, weight="L", look=(18, 0))
-    b = tk.Fig("pye", "man", "shirt_blue").place((0.65, 0.9, 0), -45).stand(lean=14, weight="R", look=(18, 0))
+    b = tk.Fig("pye", "man", "work").place((0.65, 0.9, 0), -45).stand(lean=14, weight="R", look=(18, 0))
     b.reach("R", (0.3, 0.55, 0.8), elbow=(0.5, 0.5, -1))
     T.sun_key(elev=30, azim=-70, energy=2.0)
     rk.camera((0.6, -3.0, 1.55), (0.0, 0.5, 0.95), lens=36)
