@@ -127,12 +127,90 @@ def pose_grip(rig, s_, f, C, axis, n, pose="wrap_grip", hole=None, pole=None):
     Kw = KM(Vector(C), X, Vector(axis))
     key_prop_hand(CTRL[rig.name], s_, f, Kw, RBAR[key], pose=pose, pole=pole, search=False, tol_deg=40)
 
+# ---- bar power grip thumb (fix after round 3: the thumb stuck straight out sideways)
+THUMB_AROUND = 35         # deg past the middle phalanges round the bar (55 bends the thumb IP to its limit: hooked)
+THUMB_PHAL = (-10, 80)     # thumb MCP/IP flex range used for the bar power grip (anatomical: MCP ~60, IP ~80)
+def bar_thumb(rig, s, f, proxy, z, key=True):
+    """power grip on a bar: the thumb wraps round the bar the opposite way to the fingers and its pad rests across the
+    middle phalanges of the index and middle fingers (a real power grip), never inside the bar or the fingers"""
+    bpy.context.scene.frame_set(int(f))
+    H = _Hand(rig, s); wr, d, n, a = H.frame()
+    PB = rig.pose.bones
+    rot = {nm: PB[nm].rotation_quaternion.copy() for nm in _chain(s) if not nm.startswith("finger1")}
+    F = H.fk(rot)
+    Mw = rig.matrix_world; inv = Mw.inverted(); ax = (inv.to_3x3() @ Vector((0, 0, 1))).normalized()
+    C = inv @ Vector((proxy.location.x, proxy.location.y, z))
+    R_BAR = proxy.dimensions.x / 2
+    def rad(p): r = p - C; return r - ax * r.dot(ax)
+    mid2 = lambda k: (F[_b(k, 2, s)][0] + F[_b(k, 2, s)][1]) / 2
+    dors = -n - ax * (-n).dot(ax); dors.normalize()        # toward the back of the hand (the knuckle side)
+    out = lambda q: q + (rad(q).normalized() * 3.0 + dors).normalized() * 0.011
+    # continue round the bar past the middle phalanges (the direction the fingers wrap), so the thumb tucks in
+    k0 = rad(F[_b(3, 1, s)][0]).normalized(); m3 = mid2(3)
+    sgn = 1.0 if ax.dot(k0.cross(rad(m3).normalized())) >= 0 else -1.0
+    def around(q, deg, dr):
+        r = rad(q); base = q - r
+        return base + (Quaternion(ax, math.radians(deg) * sgn) @ r).normalized() * (r.length + dr)
+    tgt = around(m3, THUMB_AROUND, 0.004)                 # thumb pad on the middle finger, past its middle phalanx
+    tgt_ip = around(mid2(2), THUMB_AROUND * 0.5, 0.008)   # thumb IP joint over the index: the thumb crosses both
+    b1, b2, b3 = _b(1, 1, s), _b(1, 2, s), _b(1, 3, s)
+    (xl, xh), (yl, yh), (zl, zh) = LIMITS["thumb"]
+    fl, fh = THUMB_PHAL
+    def q_of(x1, y1, z1, f2, f3):
+        return {b1: Quaternion(Euler((_R(x1), _R(y1), _R(z1)), 'XYZ')), b2: Quaternion((1, 0, 0), _R(f2)), b3: Quaternion((1, 0, 0), _R(f3))}
+    segs = [F[_b(k, j, s)] for k in FING for j in (1, 2, 3)]
+    def cost(x):
+        G = H.fk({**rot, **q_of(*x)}); tip = G[b3][1]
+        c = (tip - tgt).length + 0.6 * (G[b3][0] - tgt_ip).length
+        for bn in (b2, b3):
+            h, t = G[bn]
+            for u in (0.35, 0.7, 1.0):
+                q = h.lerp(t, u); rr = rad(q).length
+                if rr < R_BAR + 0.009: c += (R_BAR + 0.009 - rr) * 6          # thumb flesh outside the bar
+                for (sh, st) in segs:                                          # and outside the fingers
+                    w = max(0, min(1, (q - sh).dot(st - sh) / max(1e-9, (st - sh).length_squared)))
+                    dd = (q - sh.lerp(st, w)).length
+                    if dd < 0.0115: c += (0.0115 - dd) * 4
+        return c
+    best = None
+    for x1 in range(xl, xh + 1, 15):
+        for y1 in (yl, 0, yh):
+            for z1 in range(zl, zh + 1, 10):
+                for f2 in range(fl, fh + 1, 30):
+                    for f3 in range(fl, fh + 1, 30):
+                        x = (x1, y1, z1, f2, f3); c = cost(x)
+                        if best is None or c < best[0]: best = (c, list(x))
+    x = best[1]; step = [6, 6, 6, 8, 8]; lo = [xl, yl, zl, fl, fl]; hi = [xh, yh, zh, fh, fh]
+    for _ in range(4):
+        improved = True
+        while improved:
+            improved = False
+            for i in range(5):
+                for sg in (-1, 1):
+                    y = list(x); y[i] = max(lo[i], min(hi[i], y[i] + sg * step[i])); c = cost(y)
+                    if c < best[0] - 1e-7: best = (c, y); x = y; improved = True
+        step = [v / 2 for v in step]
+    Q = q_of(*x); tip = H.fk({**rot, **Q})[b3][1]
+    if key: _key(rig, s, Q, f, 1.0)
+    return (tip - tgt).length, [round(v) for v in x]
+def widen_thumb(rig):
+    for s in "LR":
+        for j in (2, 3):
+            c = rig.pose.bones[_b(1, j, s)].constraints.get("HandLimit")
+            if c: c.min_x, c.max_x = _R(THUMB_PHAL[0]), _R(THUMB_PHAL[1])
+
+THUMB_AUDIT = []
+widen_thumb(PRIS)
+print('THUMB_LIMITS', [round(math.degrees(PRIS.pose.bones[_b(1, j, sd)].constraints['HandLimit'].max_x)) for sd in 'LR' for j in (2, 3)])
+
 def hold_bar(ctrl, s, f, proxy, z, pole):
     rig = ctrl.o; fs(f)
     C = Vector((proxy.location.x, proxy.location.y, z))
     sh = Wh(rig, "upperarm01." + s)
     appr = (C - sh); appr.z = 0; appr.normalize()
     pose_grip(rig, s, f, C, (0, 0, 1), appr, pose="wrap_grip", pole=pole)
+    e, x = bar_thumb(rig, s, f, proxy, z)          # client fix: the thumb wraps the bar over the fingers (no 'horn')
+    THUMB_AUDIT.append((f, s, round(e * 1000, 1), x))
 
 # ================================================================== S1-S3  CELL A (1-545): one place, no relocation.
 # He sits at the desk beside the cell door (facing the right wall, the bars at his right). The guard stands just outside
@@ -839,4 +917,5 @@ for o_ in O:
     for m_ in getattr(o_, "modifiers", []):
         if m_.type == 'SUBSURF': m_.show_viewport = True
 open(OUT + ".log.txt", "w").write("\n".join(LOG))
+if THUMB_AUDIT: print("THUMB_AUDIT n", len(THUMB_AUDIT), "max_err_mm", max(t[2] for t in THUMB_AUDIT), "mean", round(sum(t[2] for t in THUMB_AUDIT) / len(THUMB_AUDIT), 1))
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True); print("ANIM_OK", OUT)
