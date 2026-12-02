@@ -45,10 +45,10 @@ def s01(out):
 def s02(out):
     """Peggy pushes herself up from the sofa, one hand on its arm; Pye hurries in from the kitchen doorway."""
     L = T.living_room()
-    p = tk.Fig("peggy", "woman", "w_blouse").place((-0.62, 1.22, 0), 0).stand(lean=30, weight="L", look=(30, 0))
-    p.reach("R", (-0.93, 1.7, 0.66), elbow=(0.6, 0.3, -1))
-    y = tk.Fig("pye", "man", "work").place((-1.55, 0.05, 0), -40).walk(0.3)
-    rk.camera((1.9, -1.6, 1.55), (-0.9, 1.0, 0.9), lens=30)
+    p = tk.Fig("peggy", "woman", "w_blouse").place((-1.32, 1.45, 0), 0).stand(lean=28, weight="R", look=(30, 20))
+    p.reach("L", (-1.0, 1.42, 0.68), elbow=(0.6, 0.3, -1))
+    y = tk.Fig("pye", "man", "work").place((-2.0, 0.1, 0), 142).walk(0.3)
+    rk.camera((1.2, -1.9, 1.55), (-1.3, 0.9, 0.9), lens=30)
     return finish(out, center=(-0.8, 0.8, 0), extent=6, fig_target=(-0.9, 0.8, 1.0), luma=17)
 
 
