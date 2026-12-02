@@ -535,7 +535,8 @@ def hotel_ext(seed=4, night=True):
         for y in (-5, -8):
             out.append(rk.spot("pc_down", (x, y, 3.95), (x, y, 0), 900, (1.0, 0.72, 0.4), 70, 0.6, 0.15))
             out.append(sphere("pc_lamp", (x, y, 3.96), 0.12, P["lamp"], (1, 1, 0.3), seg=12))
-    gl = mat("lobby_glass", (0.03, 0.03, 0.03), 0.03, coat=1.0)
+    gl = mat("lobby_glass_t", (0.8, 0.8, 0.78), 0.03)
+    gl.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 1.0
     out.append(box("lobby_glass", (0, -2.9, 1.4), (7.0, 0.05, 2.8), gl))
     out.append(box("lobby_glow", (0, -2.6, 1.4), (7.0, 0.05, 2.8), P["win"]))
     for x in (-3.5, -1.2, 1.2, 3.5):
