@@ -14,7 +14,7 @@ OUT = os.path.join(ROOT, "review", "p1_v3"); FR = os.path.join(OUT, "frames"); o
 ROWS = json.load(open(os.path.join(ROOT, "shots", "shots.json")))["1"]["rows"]
 W, H = 1920, 1080
 CUT = {"P1-13": "P1-12", "P1-22": "P1-21", "P1-23": "P1-21"}       # cut/merged shot -> the shot that carries its line
-KEEP_V1 = {"P1-26", "P1-31", "P1-33"}
+KEEP_V1 = set()
 
 NOTES = {
     "P1-01": "Natural forest (real fir + bare-tree scans, ferns, logs); the 405 stops on the gravel road.",
@@ -36,17 +36,17 @@ NOTES = {
     "P1-18": "Paris at night: the 405 pulls up at her building. PARIS place card (real photo slot).",
     "P1-19": "At her door (Paris apartment building, no orange blocks): he raises a hand: keep quiet.",
     "P1-20": "The Prévessin house in snow, real detail; Florence at the lit door.",
-    "P1-21": "MERGED P1-21+22+23: the family home and the parents' home side by side in the snow, every window dark.",
+    "P1-21": "MERGED P1-21+22+23: the family home and the parents' home in the snow, every window dark; Romand walks to his car.",
     "P1-24": "Title slot: plate only (no placeholder title).",
     "P1-25": "Disclaimer (discretion) over the dimmed Paris street.",
-    "P1-26": "Unchanged (v1). Romand card: real photo slot.",
+    "P1-26": "Sunday lunch in the parents' garden: Romand at the head of the table, talking. Romand card: real photo slot.",
     "P1-27": "Family link board: real photo slots.",
     "P1-28": "The WHO building with its flags; Romand walks past with his briefcase. No text.",
     "P1-29": "His study: the empty diploma frame lit on the wall behind him. No text.",
     "P1-30": "An elderly couple hand him their savings in their living room.",
-    "P1-31": "Unchanged (v1).",
-    "P1-32": "Timeline over the dimmed frame.",
-    "P1-33": "Unchanged (v1) 3D; LYON place card: real photo slot.",
+    "P1-31": "January 1993: Romand alone in the snow before the house, porch light on. JANUARY 1993 stamp.",
+    "P1-32": "1975: young Romand unpacking in his student room; the timeline runs over it.",
+    "P1-33": "The Lyon faculty courtyard, students crossing, young Romand with his satchel. LYON card: real photo slot.",
 }
 
 
@@ -90,7 +90,7 @@ def overlays():
     }
 
 
-PLATE_FROM = {"P1-27": "P1-26", "P1-32": "P1-31"}      # 2D cards sit over a dimmed 3D frame, never black
+PLATE_FROM = {"P1-27": "P1-26"}      # 2D cards sit over a dimmed 3D frame, never black
 
 
 def rows():

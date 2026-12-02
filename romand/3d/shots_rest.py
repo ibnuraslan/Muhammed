@@ -185,8 +185,11 @@ def s21():   # his two children, / and both his parents / are already dead. (P1-
         PR.bare_tree(f"snow_tree{i}", (x, y, 0), rng.uniform(7, 11), seed=400 + i)
     for i, x in enumerate((-8.5, 9.0)):
         rk.area(f"house_wash{i}", (x - 2.0, -9.0, 7.0), (x, 4.0, 2.5), 6.0, 2600, (1.0, 0.62, 0.22))
-    V.lights(Vector((0, 3.0, 0)), 20, fill=1.0, moon=1.3)
-    rk.camera((0.0, -24.0, 9.0), (0.0, 4.0, 2.6), lens=32)
+    # dawn after: Romand alone, walking away from the dark family home to his car
+    PR.car405("car", (-3.0, -3.2, 0), math.radians(10), lights=False, beams=False, dome=0.0)
+    P("romand", (-6.2, -1.4), (-3.5, -3.0), pose="walk", seed=1)
+    V.lights(Vector((-4.5, -1.5, 0)), 20, fill=1.0, moon=1.3, pool=(-5.0, -2.0, 0), pool_e=1.0, fig_target=(-6.2, -1.4, 1.1))
+    rk.camera((-1.0, -24.0, 9.0), (-1.0, 3.0, 2.2), lens=32)
 
 
 def x21_old():   # his two children,
