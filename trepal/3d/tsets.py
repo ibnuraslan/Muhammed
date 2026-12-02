@@ -843,9 +843,9 @@ def ward(name="ward", beds=1, occupied=True):
     # window with blinds on the left wall and daylight bars
     window(name + "_win", (-3.43, 0.2, 1.5), (1, 0, 0), w=1.8, h=1.3, lit=True, blinds=True)
     # daylight: a sun spot through the blinds throws slatted light bars across floor and bed
-    rk.spot(name + "_sun", (-3.6, 0.2, 2.3), (-0.4, 1.2, 0.4), 4500, (1.0, 0.8, 0.55), 50, 0.2, 0.01)
+    rk.spot(name + "_sun", (-3.34, 0.2, 2.25), (-0.4, 1.2, 0.2), 4500, (1.0, 0.8, 0.55), 60, 0.2, 0.01)
     for i in range(10):     # blind slat shadows (gobo) in front of the spot
-        g_ = box(name + "_gobo", (-3.3, 0.2, 0.95 + i * 0.12), (0.02, 1.9, 0.05), mat("gobo", (0.02, 0.02, 0.02), 0.9))
+        g_ = box(name + "_gobo", (-3.18, 0.2, 1.0 + i * 0.11), (0.02, 1.9, 0.05), mat("gobo", (0.02, 0.02, 0.02), 0.9))
         g_.visible_camera = False
     chair = None
     rk.area(name + "_ceiling", (0, 0.5, 2.55), (0, 0.5, 0), 2.0, 250, (0.95, 0.95, 1.0))
