@@ -76,7 +76,7 @@ def s04(out):
 @shot("P2-05")
 def s05(out):
     T.ward("ward", beds=1, occupied=True)
-    rk.camera((2.2, -2.6, 1.6), (-1.0, 1.3, 0.8), lens=30)
+    rk.camera((1.0, -1.6, 1.5), (-1.2, 1.3, 0.75), lens=30)
     return finish(out, center=(0, 0.5, 0), extent=6, luma=17)
 
 
