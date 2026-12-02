@@ -756,14 +756,24 @@ for i, r in enumerate(PROTS):
         key_prop_hand(ctrl, "R", f, MP[f], relR, pole=None, search=False, tol_deg=90)
     # the pole rides the right hand (Child Of wrist.R): it stays upright because the hand follows the upright path
     pole.animation_data_clear()
+    # Child Of the right wrist for LOCATION only: the pole goes wherever the hand goes and stays upright
     cP = pole.constraints.new('CHILD_OF'); cP.target = r; cP.subtarget = "wrist.R"; cP.inverse_matrix = Matrix.Identity(4)
-    pole.matrix_basis = relR
+    cP.use_rotation_x = cP.use_rotation_y = cP.use_rotation_z = False
+    cP.use_scale_x = cP.use_scale_y = cP.use_scale_z = False
+    fs(f0); wpos = W(r, "wrist.R").translation.copy()
+    pole.matrix_basis = Matrix.Translation(MP[f0].translation - wpos) @ MP[f0].to_3x3().to_4x4()
     # the left hand wraps the pole 24 cm below the right at every key (grip_object on the hand-driven pole)
     for f in KEYS_P:
         fs(f); Mp = pole.matrix_world; ax = (Mp.to_3x3() @ Vector((0, 0, 1))).normalized()
         C = Mp @ Vector((0, 0, 0.76)); sh = Wh(r, "upperarm01.L")
         appr = (C - sh); appr = (appr - ax * appr.dot(ax)).normalized()
         grip_object(r, "L", f, pole, C - appr * 0.024, appr)
+        # pull the closed hand onto the pole if the grip solver backed it off (palm centre 3.5 cm from the axis)
+        for _ in range(3):
+            fs(f); pc = Wh(r, "wrist.L").lerp(Wh(r, "finger3-1.L"), 0.55); a0 = pole.matrix_world.translation
+            q = a0 + ax * (pc - a0).dot(ax); dv = (q - pc); dl = dv.length
+            if dl <= 0.040: break
+            M = W(r, "IK_hand.L").copy(); M.translation += dv.normalized() * (dl - 0.035); key_ik_world(ctrl, "L", f, M)
         if f in (2556, 2636, 2716):
             fs(f); log("POLE grips", r.name, f, "L palm-axis mm", round((Wh(r, "wrist.L").lerp(Wh(r, "finger3-1.L"), 0.55) - C).length * 1000),
                        "pole tilt deg", round(math.degrees(ax.angle(Vector((0, 0, 1))))))
@@ -802,21 +812,20 @@ for f in range(576, 781, 4):
 log("AUDIT knob 576-780: palm centre to handle axis max %.1f mm, wrist bend max %.0f deg" % (mk * 1000, mb))
 def palm_pt(rig, s_):
     return Wh(rig, "wrist." + s_).lerp(Wh(rig, "finger3-1." + s_), 0.55)
-def dist_axis(Mp, p, L=1.9):
-    a0 = Mp @ Vector((0, 0, 0)); a1 = Mp @ Vector((0, 0, L)); d = (a1 - a0); t = max(0.0, min(1.0, (p - a0).dot(d) / d.length_squared))
-    return (p - (a0 + d * t)).length
 worst = {}
 for f in range(2560, 2722, 2):
     fs(f)
     for i, r in enumerate(PROTS):
-        pole = O["PROT_Pole%d" % (i + 1)]; Mp = pole.matrix_world; bd = O["PROT_Sign%d" % (i + 1)]
+        pole = O["PROT_Pole%d" % (i + 1)]; Pi = pole.matrix_world.inverted(); bd = O["PROT_Sign%d" % (i + 1)]
         for s_ in "RL":
-            d = dist_axis(Mp, palm_pt(r, s_)); worst[(r.name, s_)] = max(worst.get((r.name, s_), 0.0), d)
-        bv = [bd.matrix_world @ v.co for v in bd.data.vertices]; zmin = min(v.z for v in bv)
-        bot = sum((v for v in bv if v.z < zmin + 0.01), Vector()) / max(1, len([v for v in bv if v.z < zmin + 0.01]))
-        db = dist_axis(Mp, bot)
-        worst[(r.name, "board")] = max(worst.get((r.name, "board"), 0.0), db)
-log("AUDIT poles 2560-2720 (palm centre / sign-board bottom to the pole axis, max mm): " +
+            pl = Pi @ palm_pt(r, s_); d = Vector((pl.x, pl.y)).length
+            worst[(r.name, s_)] = max(worst.get((r.name, s_), 0.0), d)
+        bl = [Pi @ (bd.matrix_world @ v.co) for v in bd.data.vertices]; zmin = min(v.z for v in bl)
+        bot = [v for v in bl if v.z < zmin + 0.01]; c = sum(bot, Vector()) / len(bot)
+        worst[(r.name, "board")] = max(worst.get((r.name, "board"), 0.0), Vector((c.x, c.y)).length)
+        ax = (pole.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
+        worst[(r.name, "tilt_deg")] = max(worst.get((r.name, "tilt_deg"), 0.0), math.degrees(ax.angle(Vector((0, 0, 1)))) / 1000.0)
+log("AUDIT poles 2560-2720 (palm centre / sign-board bottom to the pole axis in mm; tilt in deg): " +
     ", ".join("%s %s %.0f" % (k[0], k[1], v * 1000) for k, v in sorted(worst.items())))
 
 for r in [PRIS, GUARD, BOY] + PROTS:
