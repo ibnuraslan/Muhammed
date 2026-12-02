@@ -1,4 +1,14 @@
-# Tri-State Part 1: storyboard v1 (hub review)
+# Tri-State Part 1: storyboard v2 (hub review)
+
+v2 (hub notes): exposure lifted (cinematic frames mean luma 29-31, explainers ~42); second angles are new shots
+(P1-09b tank POV, P1-12b ground-level tarp edge, P1-24b badge macro, P1-34b cuff macro, P1-38b flue cap, P1-39b tag row,
+P1-44b flood light + tech); detailed hand-modelled vehicles (funeral coach with landau bar + curtains, cargo van,
+police sedan with light bar, bobtail with a real hose reel + nozzle + meter); plain steel flue with rain cap and guy
+wires; white frame tents with rafters, valance, rolled walls, guy lines + a ribbed reefer trailer; relief map
+(AWS Terrain Tiles + US Census state borders, Georgia amber, Noble pin, Chattanooga dot); EPA explainer = detailed
+office-block miniature + desk phone + six-point badge; clean search grid; tarps weighted with stones/branches and
+covered in leaves; dark interiors keyed; P1-08 natural knock. 0 clipping on every frame.
+
 
 `contact_sheet.jpg` / `contact_sheet_small.jpg` (all 54 frames with VO, camera, action), `storyboard.pdf` (6 per page),
 `frames/P1-xx.jpg` (1920x1080 with the post overlay laid on), `raw/` (clean 960x540 plates, no overlays).
@@ -15,6 +25,5 @@ Stills only, 960x540, 12 spp + OIDN. No animation rendered.
 - Remains appear only as draped sheets/tarps, closed body bags, tags, boxes and containers.
 
 ## Self-review: known weak spots (will improve in the animation pass)
-- P1-23 map is plain (state slabs + pin; labels are post). P1-05 sheet macro reads only as a covered shape.
-- Vehicles (truck, hearse, van, patrol cars) are hand-modelled and still a little boxy up close.
+- Vehicles are hand-modelled (no Sketchfab token); P1-32 van front still reads a little simple.
 - Person cards are EMPTY "PHOTO NEEDED" slots (real photos only): see tristate/PHOTO_SLOTS.md.

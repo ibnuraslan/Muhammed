@@ -491,7 +491,7 @@ def P1_43():
 
 def P1_44():
     mrg(); T.look((0, 0, 0), 30, fill=0.8)
-    stander("tech", (-3.6, -5.4), 60, name="t_edge")
+    stander("tech", (-2.9, -6.0), 60, name="t_edge")
     return dict(cams=[((10, -30, 26), (0, 3, 0), 30), ((-1.6, -9.4, 1.5), (-4.2, -4.6, 1.6), 32)])
 
 
