@@ -74,9 +74,9 @@ def s04(out):
     for o in b.all_meshes():
         if "elegantsuit" in o.name:
             o.data.materials.clear(); o.data.materials.append(rk.mat("scrubs", (0.6, 0.66, 0.66), 0.8))
-    rk.spot("gurney_key", (-1.2, -5.5, 3.2), (0.5, -3.8, 0.8), 3000, (1.0, 0.85, 0.65), 35, 0.5, 0.1)
+    rk.spot("gurney_key", (-2.0, -6.5, 3.0), (0.5, -3.8, 1.0), 6000, (1.0, 0.85, 0.65), 35, 0.5, 0.1)
     rk.camera((-3.6, -9.2, 1.6), (0.5, -3.4, 1.3), lens=34)
-    return finish(out, center=(0, -3, 0), extent=10, fig_target=(0.6, -3.8, 1), luma=15, night=True)
+    return finish(out, center=(0, -3, 0), extent=10, fig_target=(0.6, -3.8, 1), luma=18, night=True)
 
 
 @shot("P2-05")
