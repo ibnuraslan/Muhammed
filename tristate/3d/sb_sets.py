@@ -249,3 +249,315 @@ def build_MAP():
     import mapgeo
     mapgeo.states(["Georgia", "Tennessee", "Alabama", "North Carolina", "South Carolina", "Florida", "Mississippi",
                    "Kentucky", "Virginia"], hi=("Georgia",))
+
+
+# ----------------------------------------------------------------------------------------------- KIT kitchen (family home)
+def build_KIT():
+    """A family kitchen at night: wooden table + chairs under a pendant lamp, counter run with cabinets, fridge, window,
+    wall phone by the counter. The urn sits on the table in shots that need it."""
+    room("kit", -3.0, -2.5, 3.0, 2.5, h=2.55, wall="beige_wall_002", floor="dirty_tiles", fscale=0.7, open_sides=("-y",),
+         win=[("+y", 1.6, 1.5, 1.1, 0.9)])
+    wood = T.tex("kitchen_wood", scale=0.8, name="cab_wood")
+    top = T.tex("brushed_concrete", scale=1.0, name="counter_top")
+    T.box("counter", (1.3, 2.15, 0.45), (3.2, 0.62, 0.9), wood, bevel=0.01)
+    T.box("counter_top", (1.3, 2.13, 0.92), (3.25, 0.66, 0.04), top)
+    T.box("wall_cab", (1.3, 2.3, 1.85), (3.2, 0.36, 0.7), wood, bevel=0.01)
+    T.box("fridge", (-2.45, 2.1, 0.9), (0.8, 0.72, 1.8), T.mat("fridge_white", (0.7, 0.69, 0.66), 0.35, coat=0.4), bevel=0.03)
+    T.model("WoodenTable_01", (-0.3, 0.1, 0), 0, height=0.76)
+    for (x, y, rz) in ((-1.05, 0.1, -90), (0.45, 0.1, 90), (-0.3, -0.65, 0)):
+        T.model("dining_chair_02", (x, y, 0), rz, height=0.95)
+    T.model("vintage_electric_kettle", (0.6, 2.1, 0.94), 20, height=0.22)
+    T.model("wooden_cutting_board", (1.6, 2.1, 0.94), 10, height=0.03)
+    T.model("ceramic_pot", (2.3, 2.1, 0.94), 0, height=0.15)
+    # pendant over the table
+    T.cyl("pend_cord", (-0.3, 0.1, 2.2), 0.004, 0.7, T.mat("cord", (0.02, 0.02, 0.02), 0.6), verts=6)
+    T.cyl("pend_shade", (-0.3, 0.1, 1.8), 0.22, 0.16, T.mat("shade_metal", (0.25, 0.2, 0.12), 0.4, 0.6), verts=32)
+    T.point("pendant", (-0.3, 0.1, 1.68), 70, (1.0, 0.68, 0.35), soft=0.05)
+    T.box("wall_phone", (2.98, 0.6, 1.4), (0.06, 0.1, 0.22), T.mat("phone_beige", (0.55, 0.5, 0.42), 0.4))
+    T.area("kit_window", (1.6, 4.5, 2.2), (1.6, 1.5, 0.8), 1.2, 60, (0.6, 0.7, 1.0))
+
+
+def urn(loc, rz=0.0, open_=False, name="urn"):
+    """Plain cremation urn (Poly Haven brass vase as the vessel), optionally with its lid set beside it."""
+    piv, ms = T.model("brass_vase_04", loc, rz, height=0.3)
+    return piv
+
+
+# ----------------------------------------------------------------------------------------------- LAB forensic lab
+def build_LAB():
+    """Forensic lab bench: stainless bench, steel trays of material (grey grit, cement-like powder, charred chips),
+    a magnifier lamp, microscope, evidence cards, sieves; tiled wall, fluorescent fixtures."""
+    room("lab", -4, -3, 4, 3, h=2.8, wall="concrete_wall_003", floor="concrete_floor_painted",
+         wscale=0.6, open_sides=("-y",))
+    steel = T.mat("steel_brushed", (0.55, 0.55, 0.53), 0.3, 1.0)
+    T.box("bench_top", (0, 1.4, 0.9), (4.5, 0.9, 0.04), steel, bevel=0.005)
+    T.box("bench_body", (0, 1.45, 0.45), (4.4, 0.8, 0.86), T.mat("bench_grey", (0.3, 0.3, 0.29), 0.5, 0.3))
+    T.model("industrial_microscope", (1.6, 1.6, 0.92), 200, height=0.42)
+    T.model("magnifying_glass_01", (0.75, 1.15, 0.925), 40, height=0.03)
+    T.model("medical_box", (-1.9, 1.7, 0.92), 10, height=0.15)
+    T.model("clipboard", (1.0, 1.0, 0.925), -10, height=0.02)
+    for k in range(3):
+        tray(f"tray{k}", (-1.1 + k * 0.75, 1.3, 0.92), ("powder", "chips", "grit")[k])
+    T.model("mounted_fluorescent_lights", (0, 1.2, 2.75), 0, height=0.12, ground=False)
+    T.area("fluoro", (0, 1.2, 2.6), (0, 1.2, 0), 1.2, 250, (0.95, 0.97, 1.0), size_y=0.2)
+    T.spot("bench_lamp", (0.2, 0.4, 1.8), (-0.4, 1.3, 0.92), 150, (1.0, 0.85, 0.65), 35)
+
+
+def tray(name, loc, kind="grit"):
+    """Steel tray with cremated-material-like contents (grey grit, fine powder, or wood chips in grit): granular
+    surface only, nothing identifiable."""
+    steel = T.mat("steel_brushed", (0.55, 0.55, 0.53), 0.3, 1.0)
+    x, y, z = loc
+    T.box(name + "_base", (x, y, z + 0.005), (0.55, 0.38, 0.01), steel)
+    for (dx, dy, sx, sy) in ((0, 0.185, 0.55, 0.01), (0, -0.185, 0.55, 0.01), (0.27, 0, 0.01, 0.38), (-0.27, 0, 0.01, 0.38)):
+        T.box(name + "_rim", (x + dx, y + dy, z + 0.025), (sx, sy, 0.04), steel)
+    c = {"grit": (0.42, 0.41, 0.39), "powder": (0.5, 0.49, 0.47), "chips": (0.12, 0.09, 0.06)}[kind]
+    mm = T.tex("gravel_floor_02" if kind != "powder" else "concrete", scale=6.0, tint=c, name=name + "_contents")
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=60, y_subdivisions=40, size=1, location=(x, y, z + 0.02))
+    g = bpy.context.active_object; g.name = name + "_heap"; g.scale = (0.5, 0.33, 1); bpy.ops.object.transform_apply(scale=True)
+    for v in g.data.vertices:
+        r = (v.co.x / 0.25) ** 2 + (v.co.y / 0.16) ** 2
+        v.co.z = max(0.0, 0.03 * (1 - r)) + 0.004
+    dp = g.modifiers.new("d", "DISPLACE"); tx = bpy.data.textures.new(name + "_t", 'CLOUDS'); tx.noise_scale = 0.01
+    dp.texture = tx; dp.strength = 0.006 if kind == "powder" else 0.012
+    g.data.materials.append(mm)
+    if kind == "chips":
+        wood = T.mat("charred_wood", (0.05, 0.035, 0.02), 0.8)
+        import random as _r
+        rng = _r.Random(hash(name) % 100)
+        for i in range(40):
+            T.box(name + "_chip", (x + rng.uniform(-0.2, 0.2), y + rng.uniform(-0.12, 0.12), z + 0.03),
+                  (rng.uniform(0.012, 0.03), rng.uniform(0.006, 0.014), 0.004), wood,
+                  rot=(rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), rng.uniform(0, 3.14)))
+
+
+# ----------------------------------------------------------------------------------------------- OFF offices
+def build_OFF():
+    """Investigator's office (used for the morgue desk, sheriff's desk, FBI front desk, interview room by dressing):
+    metal desk, phone, files, desk lamp, filing cabinets, blinds window, notice board."""
+    room("off", -3.5, -2.5, 3.5, 2.5, h=2.6, wall="beige_wall_001", floor="concrete_floor_painted", open_sides=("-y",),
+         win=[("+y", -1.6, 1.5, 1.4, 1.0)])
+    T.model("metal_office_desk", (0.4, 0.9, 0), 0, height=0.76)
+    T.model("drawer_cabinet", (-2.9, 1.8, 0), 0, height=1.3)
+    T.model("drawer_cabinet", (-2.3, 1.8, 0), 0, height=1.3)
+    T.model("SchoolChair_01", (0.4, 1.7, 0), 180, height=0.9)
+    T.model("binder_notebook", (0.0, 0.8, 0.77), 15, height=0.05)
+    T.model("office_notepads", (0.9, 0.7, 0.77), -20, height=0.03)
+    T.model("desk_lamp_arm_01", (1.25, 1.1, 0.77), 220, height=0.45)
+    T.point("desk_lamp", (1.15, 1.0, 1.15), 25, (1.0, 0.65, 0.3), soft=0.05)
+    T.model("stationery_supplies", (-0.4, 1.1, 0.77), 0, height=0.12)
+    T.box("folder", (0.35, 0.6, 0.772), (0.24, 0.32, 0.01), T.mat("manila", (0.6, 0.5, 0.3), 0.8))
+    T.box("phone_base", (-0.35, 0.55, 0.8), (0.2, 0.22, 0.07), T.mat("phone_grey", (0.2, 0.2, 0.2), 0.4), bevel=0.02)
+    T.box("phone_rcv", (-0.35, 0.47, 0.85), (0.22, 0.05, 0.04), T.mat("phone_grey", (0.2, 0.2, 0.2), 0.4), bevel=0.015)
+    T.box("board", (2.0, 2.45, 1.5), (1.4, 0.03, 0.9), T.tex("rough_wood", scale=1.0, name="corkboard"))
+    T.area("off_window", (-1.6, 5.0, 2.2), (-1.6, 1, 0.8), 1.5, 120, (0.6, 0.7, 1.0))
+    T.area("off_fill", (0.4, -1.5, 2.4), (0.4, 0.9, 0.7), 2, 60, (1.0, 0.8, 0.55))
+
+
+# ----------------------------------------------------------------------------------------------- GAR funeral home garage
+def build_GAR():
+    """Funeral home garage / loading bay at night: concrete floor, roller door open to the dark yard, the removal van
+    backed in with its rear doors open, a covered stretcher (gurney + sheet), shelving."""
+    room("gar", -4, -4, 4, 4, h=3.0, wall="concrete_block_wall_02", floor="concrete_floor_worn_001", wscale=0.5, open_sides=("-y",))
+    TS.van((1.4, 0.8, 0), 90, color=(0.62, 0.62, 0.6))
+    g = TS.gurney((-1.4, -0.6, 0), 90, bag=False, name="stretcher")
+    s = TS.sheet("stretcher_sheet", (0, 0), 0, L=1.75, Wd=0.6, drape=0.15, mat=TS.cloth_white(), gz=0.0)
+    s.parent = g; s.location = (0, 0, 0.84)
+    T.model("steel_frame_shelves_01", (-3.6, 2.5, 0), 90, height=2.0)
+    T.model("plastic_crate_02", (-3.5, 1.5, 0), 0, height=0.3)
+    T.model("hanging_industrial_lamp", (0, 0, 2.95), 0, height=0.5, ground=False)
+    T.point("gar_lamp", (0, 0, 2.4), 120, (1.0, 0.75, 0.45), soft=0.08)
+
+
+# ----------------------------------------------------------------------------------------------- CRE crematory interior
+def retort(loc, door_open=0.0, lit=False, name="retort"):
+    """Cremation retort: a steel-cased box 3.4 x 1.7 x 2.1 m on a plinth, refractory-lined chamber behind a vertical
+    guillotine door (door_open 0..1 lifts it), sight glass, burner housing on the side, control panel, flue to the roof.
+    Chamber hearth = cracked, pitted refractory (badly deteriorated floor for P6)."""
+    x, y, z = loc
+    case = T.tex("rusty_painted_metal", scale=0.9, tint=(0.6, 0.6, 0.62), name="retort_case")
+    steel = T.mat("steel_dark", (0.12, 0.12, 0.12), 0.45, 0.8)
+    brick = T.tex("castle_brick_02_white", scale=1.6, tint=(0.55, 0.5, 0.45), name="firebrick")
+    hearth = T.tex("concrete_floor_damaged_01", scale=2.5, tint=(0.4, 0.37, 0.33), name="hearth")
+    P = []
+    outer = T.box(name + "_case", (x, y, z + 1.25), (3.4, 1.7, 2.1), case, bevel=0.02)
+    cav = T.box(name + "_cav", (x - 0.1, y, z + 1.15), (3.3, 1.0, 0.9), None)
+    md = outer.modifiers.new("cav", "BOOLEAN"); md.object = cav; md.operation = 'DIFFERENCE'
+    bpy.context.view_layer.objects.active = outer; bpy.ops.object.modifier_apply(modifier="cav"); bpy.data.objects.remove(cav)
+    P.append(outer)
+    # chamber lining: walls + vault + hearth
+    P.append(T.box(name + "_hearth", (x - 0.1, y, z + 0.72), (3.25, 0.98, 0.04), hearth))
+    for s in (-1, 1):
+        P.append(T.box(name + "_wall", (x - 0.1, y + s * 0.47, z + 1.15), (3.25, 0.04, 0.88), brick))
+    P.append(T.box(name + "_roof", (x - 0.1, y, z + 1.58), (3.25, 0.98, 0.04), brick))
+    P.append(T.box(name + "_back", (x + 1.55, y, z + 1.15), (0.04, 0.98, 0.88), brick))
+    P.append(T.box(name + "_plinth", (x, y, z + 0.1), (3.5, 1.8, 0.2), T.tex("concrete_floor_worn_001", scale=1, name="pad")))
+    # guillotine door on the front (-x end) + frame + counterweight track
+    P.append(T.box(name + "_frame", (x - 1.72, y, z + 1.25), (0.08, 1.7, 2.1), steel))
+    door = T.box(name + "_door", (x - 1.78, y, z + 1.15 + door_open * 1.0), (0.1, 1.15, 1.0), case, bevel=0.02); P.append(door)
+    P.append(T.cyl(name + "_sight", (x - 1.84, y + 0.3, z + 1.25 + door_open), 0.04, 0.03, T.mat("sight_glass", (0.1, 0.05, 0.02), 0.1,
+                   emit=(1.0, 0.45, 0.1) if lit else None, estr=8.0 if lit else 0.0), rot=(0, math.pi / 2, 0)))
+    for s in (-1, 1):
+        P.append(T.box(name + "_track", (x - 1.8, y + s * 0.62, z + 2.0), (0.06, 0.06, 1.6), steel))
+    # burner housing + gas train on the +y side, control panel on the -y side
+    P.append(T.cyl(name + "_burner", (x + 0.4, y + 0.98, z + 1.3), 0.22, 0.5, steel, verts=24, rot=(math.pi / 2, 0, 0)))
+    P.append(T.cyl(name + "_gas", (x + 0.4, y + 1.1, z + 2.0), 0.04, 1.4, T.mat("gas_yellow", (0.5, 0.4, 0.05), 0.5), verts=10))
+    panel = T.box(name + "_panel", (x - 1.0, y - 0.9, z + 1.5), (0.6, 0.12, 0.8), T.mat("panel_grey", (0.35, 0.36, 0.38), 0.5, 0.3), bevel=0.01)
+    P.append(panel)
+    for i in range(3):
+        P.append(T.cyl(name + "_dial", (x - 1.18 + i * 0.18, y - 0.965, z + 1.7), 0.05, 0.02, T.mat("dial_face", (0.8, 0.78, 0.7), 0.4), verts=24, rot=(math.pi / 2, 0, 0)))
+        P.append(T.cyl(name + "_switch", (x - 1.18 + i * 0.18, y - 0.97, z + 1.4), 0.015, 0.04, T.mat("switch_black", (0.03, 0.03, 0.03), 0.4), verts=10, rot=(math.pi / 2, 0, 0)))
+    P.append(T.sphere(name + "_lamp", (x - 0.8, y - 0.97, z + 1.25), 0.025, T.mat("ind_lamp", (0.3, 0.05, 0.02), 0.2,
+                      emit=(1.0, 0.15, 0.05) if lit else None, estr=10 if lit else 0)))
+    # flue
+    P.append(T.box(name + "_flue_base", (x + 1.2, y, z + 2.45), (0.7, 0.7, 0.3), steel))
+    P.append(T.cyl(name + "_flue", (x + 1.2, y, z + 3.2), 0.28, 1.4, T.tex("rusty_metal_02", scale=0.6, name="chimney"), verts=32))
+    if lit:
+        T.point(name + "_fire", (x, y, z + 1.15), 400, (1.0, 0.45, 0.12), soft=0.4)
+    return dict(door=door, mouth=V((x - 1.72, y, z + 1.15)))
+
+
+def build_CRE():
+    """The furnace room inside the crematory: block walls, stained concrete floor, the retort, the cremains processor
+    on a steel bench, a work light on a stand, a hand truck, roller door (closed) behind."""
+    room("cre", -4.5, -3.5, 4.5, 3.5, h=3.6, wall="concrete_block_wall", floor="concrete_floor_damaged_01", wscale=0.7,
+         open_sides=("-y",), wall_tint=(0.7, 0.68, 0.64))
+    retort((0.8, 1.2, 0), door_open=0.0)
+    steel = T.mat("steel_brushed", (0.55, 0.55, 0.53), 0.3, 1.0)
+    T.box("bench2", (-3.2, 2.6, 0.45), (1.6, 0.7, 0.9), T.mat("bench_grey", (0.3, 0.3, 0.29), 0.5, 0.3))
+    T.cyl("processor", (-3.4, 2.6, 1.15), 0.25, 0.45, steel, verts=32)
+    T.cyl("processor_bowl", (-3.4, 2.6, 1.4), 0.2, 0.06, T.mat("ash_grey", (0.4, 0.39, 0.37), 0.9), verts=32)
+    T.model("hand_truck", (3.8, -1.5, 0), 200, height=1.2)
+    T.model("metal_toolbox", (-2.6, -1.2, 0), 30, height=0.25)
+    T.model("hanging_industrial_lamp", (0.8, 0.0, 3.55), 0, height=0.5, ground=False)
+    T.point("cre_bulb", (0.8, 0.0, 3.0), 80, (1.0, 0.75, 0.45), soft=0.05)
+    T.area("cre_fill", (0, -4, 3), (0, 1, 1), 4, 120, (1.0, 0.75, 0.45))
+
+
+# ----------------------------------------------------------------------------------------------- POR porch (Akers home)
+def build_POR():
+    """A Tennessee family house front porch at dusk: plank floor, railing, posts, a porch swing on chains, a small
+    table, a rocking chair, the lit window behind; yard + trees beyond."""
+    TS.ground(60, (0, 6), None, a="leafy_grass", disp=0.1, sub=5)
+    planks = T.tex("weathered_planks", scale=0.8, name="porch_planks")
+    siding = T.tex("white_planks_clean", scale=0.7, tint=(0.75, 0.72, 0.65), name="house_siding")
+    T.box("porch_floor", (0, 0, 0.45), (7, 3, 0.1), planks)
+    T.box("porch_step", (0, -1.75, 0.2), (1.6, 0.5, 0.2), planks)
+    T.box("house_wall", (0, 1.55, 1.9), (8, 0.15, 3.0), siding)
+    T.box("porch_roof", (0, 0, 3.2), (7.4, 3.4, 0.12), planks)
+    for x in (-3.4, -1.2, 1.2, 3.4):
+        T.box("post", (x, -1.4, 1.85), (0.12, 0.12, 2.7), T.mat("post_white", (0.7, 0.68, 0.62), 0.6))
+    for x0, x1 in ((-3.4, -1.2), (1.2, 3.4)):
+        T.box("rail", ((x0 + x1) / 2, -1.4, 1.35), (x1 - x0, 0.06, 0.06), T.mat("post_white", (0.7, 0.68, 0.62), 0.6))
+        for k in range(int((x1 - x0) / 0.15)):
+            T.box("baluster", (x0 + 0.1 + k * 0.15, -1.4, 0.95), (0.03, 0.03, 0.8), T.mat("post_white", (0.7, 0.68, 0.62), 0.6))
+    # window (lit) + door
+    T.box("window", (-1.6, 1.47, 1.9), (1.2, 0.02, 1.2), T.emission("win_warm", (1.0, 0.62, 0.3), 2.5))
+    T.box("door", (1.4, 1.47, 1.55), (0.95, 0.04, 2.1), T.tex("dark_wooden_planks", scale=1, name="door_wood"))
+    # swing on chains
+    T.box("swing_seat", (-1.8, 0.4, 0.95), (1.4, 0.5, 0.06), planks)
+    T.box("swing_back", (-1.8, 0.63, 1.2), (1.4, 0.05, 0.45), planks, rot=(math.radians(-10), 0, 0))
+    for x in (-2.45, -1.15):
+        T.cyl("chain", (x, 0.4, 2.1), 0.008, 2.2, T.mat("chain", (0.3, 0.3, 0.3), 0.4, 1.0), verts=6)
+    T.model("Rockingchair_01", (1.8, 0.3, 0.5), 200, height=1.0)
+    T.model("side_table_01", (-0.6, 0.35, 0.5), 0, height=0.5)
+    T.point("porch_lamp", (0.3, 1.2, 2.6), 40, (1.0, 0.65, 0.3), soft=0.05)
+    TS.forest((0, 8), 8, 40, 45, seed=21, under=0.3)
+
+
+# ----------------------------------------------------------------------------------------------- HOS hospital corridor
+def build_HOS():
+    room("hos", -1.5, -8, 1.5, 6, h=2.7, wall="beige_wall_001", floor="concrete_floor_painted", fscale=0.8, open_sides=("-y",),
+         win=[("-x", -2, 1.05, 1.0, 2.1), ("+x", 1.5, 1.05, 1.0, 2.1), ("-x", 3.5, 1.05, 1.0, 2.1)])
+    for y in np.linspace(-6, 5, 6):
+        T.box("fluoro", (0, y, 2.68), (0.3, 1.2, 0.03), T.emission("fluoro_e", (0.95, 0.97, 1.0), 4.0))
+    T.area("room_glow", (2.5, 1.5, 1.2), (1.4, 1.5, 1.0), 1.0, 60, (1.0, 0.75, 0.45))
+    T.box("handrail", (-1.45, 0, 0.9), (0.04, 14, 0.06), T.mat("rail_steel", (0.5, 0.5, 0.48), 0.3, 1.0))
+    T.model("wheelchair_01", (-1.0, -3.5, 0), 20, height=0.95)
+
+
+# ----------------------------------------------------------------------------------------------- CRT courtroom + courthouse
+def build_CRT():
+    """A county courtroom (wood panelled, raised bench, defence and state tables, a lectern, rows of public benches)
+    and, at x>30, the courthouse exterior (brick, white portico columns, steps, news tripods)."""
+    room("crt", -6, -6, 6, 6, h=4.2, wall="beige_wall_001", floor="dark_wood", open_sides=("-y",),
+         win=[("-x", 1, 2.4, 1.2, 2.2), ("+x", 1, 2.4, 1.2, 2.2)])
+    panel = T.tex("dark_wood", scale=0.8, name="panel_wood")
+    T.box("wainscot_back", (0, 5.94, 0.6), (12, 0.04, 1.2), panel)
+    T.box("bench_dais", (0, 4.7, 0.3), (5, 1.6, 0.6), panel)
+    T.box("bench_desk", (0, 4.3, 1.15), (4.2, 0.5, 1.1), panel, bevel=0.01)
+    T.model("ArmChair_01", (0, 5.0, 0.6), 180, height=1.15)
+    T.box("seal_plaque", (0, 5.92, 2.7), (1.0, 0.04, 1.0), T.mat("seal_brass", (0.55, 0.42, 0.22), 0.35, 1.0), bevel=0.4)
+    for x in (-2.0, 2.0):
+        T.model("WoodenTable_03", (x, 1.6, 0), 0, height=0.78)
+        for k in (-0.5, 0.5):
+            T.model("dining_chair_02", (x + k, 1.05, 0), 0, height=0.95)
+    T.box("lectern", (0, 2.6, 0.6), (0.6, 0.5, 1.2), panel, bevel=0.02)
+    T.box("bar_rail", (0, 0.2, 0.5), (11, 0.08, 1.0), panel)
+    for row in range(4):
+        for s in (-1, 1):
+            T.model("painted_wooden_bench", (s * 3.0, -1.0 - row * 1.1, 0), 0, height=0.9)
+    for x in (-5.6, 5.6):
+        T.cyl("flag_pole", (x, 5.6, 1.2), 0.018, 2.4, T.mat("brass", (0.6, 0.45, 0.25), 0.3, 1.0), verts=8)
+        fl = T.box("flag", (x + 0.05, 5.55, 1.7), (0.12, 0.08, 1.3), T.mat("flag_cloth", (0.06, 0.08, 0.2), 0.8), bevel=0.04)
+        fl.modifiers.new("ss", "SUBSURF").levels = 2
+    T.model("Chandelier_02", (0, 1, 4.1), 0, height=0.8, ground=False)
+    T.area("crt_win", (-9, 1, 3), (0, 1, 1), 2, 400, (1.0, 0.82, 0.55), size_y=2)
+    T.area("crt_fill", (0, -4, 4), (0, 2, 1), 6, 200, (1.0, 0.8, 0.55))
+    # courthouse exterior at x = 40
+    brick = T.tex("brick_wall_02", scale=0.6, name="ch_brick")
+    white = T.mat("ch_white", (0.72, 0.7, 0.66), 0.5)
+    T.box("ch_body", (40, 8, 5), (22, 12, 10), brick)
+    T.box("ch_pediment", (40, 1.6, 10.6), (10, 1.2, 1.2), white)
+    T.box("ch_entab", (40, 1.6, 9.6), (10.4, 1.4, 0.8), white)
+    for x in np.linspace(36.2, 43.8, 6):
+        T.cyl("ch_col", (x, 1.6, 4.6), 0.38, 8.6, white, verts=24)
+    for k in range(6):
+        T.box("ch_step", (40, -0.4 - k * 0.35, 0.15 + (5 - k) * 0.17), (12, 0.35, 0.17), white)
+    TS.ground(80, (40, 0), None, a="concrete_pavement", disp=0.0, sub=4)
+    for x in (34, 46):
+        T.model("street_lamp_01", (x, -3, 0), 0, height=4)
+
+
+# ----------------------------------------------------------------------------------------------- PRI prison exterior
+def build_PRI():
+    TS.ground(120, (0, 0), None, a="dry_ground_01", disp=0.1, sub=5)
+    con = T.tex("concrete_wall_006", scale=0.5, name="prison_wall")
+    T.box("pr_block", (0, 30, 5), (40, 14, 10), con)
+    for x in np.linspace(-20, 20, 11):
+        T.model("modular_chainlink_fence", (x, 8, 0), 0, height=3.6)
+    T.box("gate_house", (0, 12, 1.6), (4, 3, 3.2), con)
+    T.model("security_light", (-2, 10.4, 3.2), 0, height=0.5, ground=False)
+    T.model("street_lamp_02", (6, 4, 0), 0, height=6)
+    TS.patrol_car((5.0, -2.0, 0), 180, lights_on=False, name="waiting_car")
+    for o in bpy.data.objects:
+        if o.name.startswith("waiting_car_bar") or o.name.startswith("waiting_car_lamp"):
+            bpy.data.objects.remove(o)
+
+
+# ----------------------------------------------------------------------------------------------- LAK the lake
+def build_LAK(drained=False):
+    """A small pond in the pines: a mud basin, the water surface (or the exposed lakebed with the tree stump), a low
+    earth dam with pumps and hoses."""
+    g = TS.ground(140, (0, 0), None, a="forest_leaves_02", disp=0.3)
+    # carve a basin
+    for v in g.data.vertices:
+        r = math.hypot(v.co.x / 18, v.co.y / 12)
+        if r < 1.15:
+            v.co.z -= 2.2 * max(0, 1 - r ** 2)
+    g.data.update(); T.ST.pop("_bvh", None)
+    mud = T.tex("brown_mud_02", scale=0.4, name="lake_mud")
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=80, y_subdivisions=60, size=1)
+    bed = bpy.context.active_object; bed.name = "lakebed"; bed.scale = (40, 28, 1); bpy.ops.object.transform_apply(scale=True)
+    for v in bed.data.vertices:
+        r = math.hypot(v.co.x / 18, v.co.y / 12); v.co.z = -2.15 * max(0, 1 - r ** 2) + 0.02
+    bed.data.materials.append(mud)
+    T.model("tree_stump_01", (2.5, 1.0, -2.0), 30, height=0.9)
+    T.model("single_root", (3.4, 0.4, -2.0), 120, height=0.5)
+    water = T.mat("water", (0.02, 0.025, 0.02), 0.04, coat=1.0)
+    T.plane("water", (0, 0, -0.3 if not drained else -2.6), (42, 30), water)
+    for i, (x, y) in enumerate(((-19, -3), (-19.5, 0.5))):
+        T.model("old_military_compressor", (x, y, 0), 90, height=1.1)
+        T.cyl("hose", (x + 3, y, -0.2), 0.09, 6, T.mat("hose", (0.03, 0.03, 0.03), 0.6), verts=16, rot=(0, math.radians(80), 0))
+    T.model("portable_generator", (-21, 3, 0), 20, height=0.7)
+    TS.forest((0, 0), 22, 60, 80, seed=31, under=0.4)

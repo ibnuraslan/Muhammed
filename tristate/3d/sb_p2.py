@@ -1,0 +1,295 @@
+"""Part 2 storyboard shots."""
+import math
+import bpy
+from mathutils import Vector as V
+import tk as T
+import tsets as TS
+import sb_sets as SS
+import exp as X
+from sb import open_set
+from sb_p1 import tsp, hom, shd, fun, mrg, stander, walker, torch, torch_pose, DUSK, MORN
+
+NIGHT = dict(fill=0.25, moon=0.2)
+
+
+def kit():
+    return open_set("KIT", SS.build_KIT)
+
+
+def lab():
+    return open_set("LAB", SS.build_LAB)
+
+
+def off():
+    return open_set("OFF", SS.build_OFF)
+
+
+def gar():
+    return open_set("GAR", SS.build_GAR)
+
+
+def P2_01():
+    hom()
+    T.person("civil", None, -90, name="viewer", seated=dict(seat=(-0.8, 1.45, 0.45)))
+    T.area("tv_glow", (-0.8, -1.7, 0.9), (-0.8, 1.2, 0.9), 0.6, 60, (0.6, 0.75, 1.0))
+    T.look((-0.8, 1.2, 0.8), 5, **NIGHT)
+    return dict(cams=[((-2.6, -1.4, 1.3), (-0.8, 1.3, 0.75), 30)])
+
+
+def P2_02():
+    mrg(); T.look((-2.2, 2, 1), 6, fill=0.4, moon=0.3)
+    return dict(cams=[((-1.3, -2.6, 1.05), (-2.0, 3.5, 0.75), 50, 2.0)])
+
+
+def P2_03():
+    from sb_p1 import P1_18
+    s = P1_18(); return dict(cams=[((0.8, -0.6, 1.4), (2.55, 1.3, 1.15), 34)])
+
+
+def P2_04():
+    from sb_p1 import P1_19
+    s = P1_19(); return dict(cams=[((1.95, 1.05, 1.22), (2.55, 1.25, 1.2), 85, 2.0)], luma=(10, 18))
+
+
+def P2_05():
+    kit()
+    stander("worker", (2.3, 0.7), 10, name="cash", look=(3.0, 0.6, 1.4),
+            act=lambda st: st.hand("R", (2.55, 0.86, 1.62), elbow=(0.8, 0.1, -0.6)))
+    T.look((2.3, 0.7, 1), 5, **NIGHT)
+    return dict(cams=[((0.2, -1.6, 1.55), (2.4, 0.8, 1.3), 32)])
+
+
+def P2_06():
+    off()
+    TS.tag("desk_tag", (0.75, 0.55, 0.8))
+    T.look((0.3, 0.8, 0.8), 4, fill=0.3, moon=0.3)
+    return dict(cams=[((-0.6, -0.9, 1.25), (0.3, 0.75, 0.78), 40, 2.8)])
+
+
+def P2_07():
+    fun()
+    T.model("side_table_tall_01", (-6.8, 4.1, 0), 0, height=0.95)
+    T.model("standing_picture_frame_01", (-6.85, 4.15, 0.95), 180, height=0.3)
+    T.model("brass_candleholders", (-6.55, 4.0, 0.95), 0, height=0.25)
+    T.point("candle", (-6.55, 4.0, 1.25), 6, (1.0, 0.6, 0.25), soft=0.01)
+    T.model("anthurium_botany_01", (-7.2, 4.1, 0.95), 0, height=0.45)
+    T.look((-6.8, 4, 1), 4, fill=0.3, moon=0.2)
+    return dict(cams=[((-5.5, 2.4, 1.3), (-6.85, 4.1, 1.05), 40, 2.8)])
+
+
+def P2_08():
+    shd()
+    T.spot("torch", (0.9, -1.6, 1.4), (-1.4, -1.0, 0.3), 700, (1.0, 0.92, 0.8), 14, 0.4)
+    T.look((-1.4, -1.2, 0.4), 4, fill=0.15, moon=0.15)
+    return dict(cams=[((-0.2, -2.3, 0.6), (-1.4, -1.1, 0.3), 45, 2.4)], luma=(9, 17))
+
+
+def kit_urn():
+    piv = SS.urn((-0.3, 0.1, 0.76))
+    return piv
+
+
+def P2_09():
+    kit(); kit_urn()
+    T.model("brass_pot_01", (-0.75, 0.3, 0.76), 0, height=0.05)        # lid set aside (a brass lid-like dish)
+    stander("worker", (-0.3, -0.45), 90, name="cash", look=(-0.3, 0.1, 0.9),
+            act=lambda st: (st.hand("L", (-0.42, 0.12, 1.05), elbow=(0.7, 0.2, -0.8)), st.hand("R", (-0.18, 0.12, 1.05), elbow=(0.7, 0.2, -0.8))))
+    T.look((-0.3, 0, 0.9), 4, **NIGHT)
+    return dict(cams=[((-2.2, -0.9, 0.95), (-0.3, 0.0, 0.95), 34)])
+
+
+def P2_10():
+    kit(); kit_urn()
+    bag = T.sphere("urn_bag", (-0.3, 0.1, 1.04), 0.06, T.mat("plastic_bag", (0.35, 0.33, 0.3), 0.25, trans=0.4), scale=(1, 1, 0.5))
+    T.spot("into_urn", (-0.3, 0.1, 1.9), (-0.3, 0.1, 1.0), 120, (1.0, 0.75, 0.45), 15)
+    T.look((-0.3, 0.1, 1), 2, **NIGHT)
+    return dict(cams=[((-0.1, -0.2, 1.35), (-0.3, 0.1, 1.02), 55, 2.0)], luma=(9, 17))
+
+
+def P2_11():
+    lab()
+    T.spot("chip_kiss", (-0.2, 0.7, 1.5), (-0.35, 1.3, 0.95), 120, (1.0, 0.7, 0.4), 8)
+    T.look((-0.35, 1.3, 0.95), 2, fill=0.3, moon=0.3)
+    return dict(cams=[((-0.4, 0.85, 1.15), (-0.35, 1.3, 0.93), 60, 2.0)], luma=(11, 19))
+
+
+def P2_12():
+    kit(); kit_urn()
+    stander("worker", (-1.2, -0.6), 45, name="cash", look=(-0.3, 0.1, 0.85),
+            act=lambda st: st.hand("R", (-1.05, -0.35, 0.95), elbow=(0.8, 0.2, -0.6)))
+    T.look((-0.6, -0.2, 0.9), 5, **NIGHT)
+    return dict(cams=[((1.6, -2.2, 1.6), (-0.6, -0.1, 0.9), 30)])
+
+
+def P2_13():
+    tsp(); T.look((0, 0, 2), 14, **DUSK)
+    return dict(cams=[((-9.0, -19.0, 1.6), (1.0, 0.0, 3.0), 40)])
+
+
+def P2_14():
+    mrg()
+    T.model("WoodenTable_03", (2.0, -6.0, 0), 0, height=0.76)
+    T.person("official", None, 90, name="clerk", seated=dict(seat=(2.0, -5.4, 0.47)))
+    for i in range(4):
+        y = -7.0 - i * 0.9
+        f = stander("civil" if i % 2 else "worker", (2.0 + (i % 2) * 0.15, y), 90, name=f"q{i}",
+                    act=lambda st, y=y: (st.hand("L", (2.12, y + 0.35, 1.05), elbow=(0.7, 0.2, -0.8)), st.hand("R", (1.88, y + 0.35, 1.05), elbow=(0.7, 0.2, -0.8))))
+        T.box(f"qbox{i}", (2.0 + (i % 2) * 0.15, y + 0.38, 1.08), (0.26, 0.2, 0.22), T.mat("urn_box", (0.08, 0.08, 0.08), 0.5), bevel=0.01)
+    T.look((2, -7, 1), 7, fill=0.5, moon=0.4)
+    return dict(cams=[((4.6, -11.6, 1.7), (2.0, -6.5, 1.1), 30)])
+
+
+def P2_15():
+    lab()
+    for i, (x, hd) in enumerate(((-1.5, 90), (0.2, 90))):
+        stander("tech", (x, 0.55), hd, name=f"lt{i}", look=(x + 0.3, 1.3, 0.92),
+                act=lambda st, x=x: (st.hand("L", (x + 0.12, 1.05, 1.0), elbow=(0.7, 0.2, -0.8)), st.hand("R", (x - 0.12, 1.05, 1.0), elbow=(0.7, 0.2, -0.8))))
+    T.look((-0.5, 1, 1), 5, fill=0.35, moon=0.3)
+    return dict(cams=[((2.6, -1.6, 1.7), (-0.6, 1.1, 1.0), 30)])
+
+
+def P2_16():
+    lab(); T.look((-1.1, 1.3, 0.95), 2, fill=0.3, moon=0.3)
+    return dict(cams=[((-1.25, 0.95, 1.12), (-1.1, 1.3, 0.94), 60, 2.0)], luma=(12, 20))
+
+
+def P2_17():
+    lab(); T.look((-0.35, 1.3, 0.95), 2, fill=0.3, moon=0.3)
+    return dict(cams=[((-0.1, 0.92, 1.1), (-0.35, 1.32, 0.94), 60, 2.0)], luma=(12, 20))
+
+
+def P2_18():
+    X.slab((6, 4))
+    X.figure("civil", (-1.2, 0, 0), 0, scale=0.35, name="person")
+    u = SS.urn((1.2, 0, 0)); X.paint(list(u.children_recursive), hot=True)
+    return dict(cams=[((0, -2.4, 3.4), (0, 0.1, 0.25), 40)], luma=(22, 34), clip=False)
+
+
+def chain_scene(hot=()):
+    X.slab((12, 6))
+    X.house((-4.6, 0.6, 0), 0.07, hot="house" in hot)
+    X.funeral_home((-1.6, 0.2, 0), 0.07, hot="fh" in hot)
+    X.road((-1.0, -0.4), (3.0, -0.4)); X.road((3.0, -0.4), (3.0, 1.0))
+    X.crematory((3.6, 1.8, 0), 0.07, hot="crem" in hot)
+    for (x, y) in ((2.0, 2.4), (4.8, 0.2), (5.2, 2.6), (2.4, 0.9)):
+        TS.tree((x, y), 1.1, x * 40, var=int(x * 3) % 6)
+    X.restyle_instances()
+
+
+def P2_19():
+    shd(); T.look((0, 0, 0.5), 6, fill=0.12, moon=0.12)
+    return dict(cams=[((-2.6, 1.6, 1.6), (0.0, -1.8, 0.6), 24)], luma=(9, 16))
+
+
+def P2_20():
+    chain_scene()
+    return dict(cams=[((0, -4.6, 6.4), (0, 0.6, 0), 32)], luma=(20, 32), clip=False)
+
+
+def P2_21():
+    chain_scene()
+    X.hearse((1.2, -0.4, 0), 0.07, hot=True, rz=0)
+    X.line((-1.0, -0.4), (1.0, -0.4), z=0.02)
+    return dict(cams=[((-0.4, -3.2, 3.6), (1.0, 0.0, 0.1), 38)], luma=(20, 32), clip=False)
+
+
+def P2_22():
+    fun()
+    T.person("official", None, -90, name="director", seated=dict(seat=(11.0, 1.75, 0.45)))
+    for i, x in enumerate((10.4, 11.6)):
+        T.person("civil", None, 90, name=f"rel{i}", seated=dict(seat=(x, -0.42, 0.47)))
+    T.look((11, 0.6, 0.9), 5, fill=0.3, moon=0.25)
+    return dict(cams=[((13.4, -2.4, 1.6), (11.0, 0.6, 0.85), 30)])
+
+
+def P2_23():
+    from sb_p1 import P1_37
+    P1_37(); return dict(cams=[((11.45, 0.1, 0.93), (11.15, 0.47, 0.775), 55, 2.0)], luma=(12, 20))
+
+
+def P2_24():
+    gar()
+    stander("official", (-2.5, -0.6), 0, name="driver",
+            act=lambda st: (st.hand("L", (-2.35, -0.33, 0.9), elbow=(0.7, 0.2, -0.8)), st.hand("R", (-2.35, -0.87, 0.9), elbow=(0.7, 0.2, -0.8))))
+    T.look((-0.5, 0, 1), 6, fill=0.3, moon=0.3)
+    return dict(cams=[((-3.6, -3.6, 1.6), (0.0, 0.4, 0.9), 26)])
+
+
+def P2_25():
+    X.slab((12, 8))
+    X.crematory((0, 0.4, 0), 0.06, hot=True)
+    import math as m
+    for i in range(9):
+        a = i / 9 * 2 * m.pi; p = (4.2 * m.cos(a), 0.4 + 2.8 * m.sin(a))
+        X.funeral_home((p[0], p[1], 0), 0.035, rz=math.degrees(a) + 90)
+        X.line((0, 0.4), p, z=0.02, r=0.018)
+    return dict(cams=[((0, -3.0, 9.5), (0, 0.4, 0), 34)], luma=(20, 32), clip=False)
+
+
+def P2_26():
+    open_set("MAP", SS.build_MAP)
+    import mapgeo as MG
+    hub = MG.pin("NOBLE, GA")
+    for nm, ll in (("CLEVELAND, TN", None), ("ATLANTA", None), ("BIRMINGHAM", None), ("CHATTANOOGA", None),
+                   ("KNOXVILLE", (-83.92, 35.96)), ("ROME, GA", (-85.16, 34.26)), ("GADSDEN", (-86.01, 34.01)), ("DALTON", (-84.97, 34.77))):
+        p = MG.pin(nm, ll, h=0.6)
+        X.mats(); X.line(hub, p, z=0.55, r=0.03)
+    T.area("map_key", (-6, -8, 16), (0, 2, 0), 10, 3500, (1.0, 0.85, 0.6))
+    return dict(cams=[((0.5, -9.5, 10.0), (-0.2, 0.6, 0.3), 30)], luma=(14, 26), clip=False)
+
+
+def split_scene(lit_far=False):
+    X.slab((10, 6))
+    X.house((-3.2, -1.2, 0), 0.06)
+    X.funeral_home((-0.4, -0.6, 0), 0.06)
+    for i, x in enumerate((-3.9, -3.6)):
+        X.figure("civil", (x, -2.0, 0), 90, scale=0.06, name=f"fam{i}")
+    X.crematory((2.8, 1.6, 0), 0.06, hot=lit_far)
+    T.box("divider", (1.1, 0.4, 0.15), (0.04, 5.6, 0.3), X.CLAY)
+    if not lit_far:
+        T.spot("near_only", (-2, -4, 6), (-1.6, -1, 0), 2500, (0.9, 0.95, 1.0), 40)
+
+
+def P2_27():
+    split_scene(False)
+    return dict(cams=[((-1.0, -4.8, 5.0), (0.2, 0.2, 0), 34)], luma=(16, 28), clip=False)
+
+
+def P2_28():
+    split_scene(True)
+    return dict(cams=[((-1.0, -4.8, 5.0), (1.8, 1.0, 0), 50, 1.4)], luma=(16, 28), clip=False)
+
+
+def P2_29():
+    tsp(); T.look((-4, -25, 1), 14, **DUSK)
+    return dict(cams=[((-9.5, -52, 1.6), (-4.5, -22, 1.4), 35)])
+
+
+def P2_30():
+    tsp()
+    h = bpy.data.objects.get("cr_door_hinge")
+    if h:
+        h.rotation_euler.z = math.radians(-95)
+    TS.van((-2.0, -9.5, 0), 0, color=(0.62, 0.62, 0.6), name="removal")
+    f = walker("official", (0.6, -5.6), 225, 0.3, name="driver")
+    T.look((0.5, -6, 1), 8, **DUSK)
+    return dict(cams=[((3.2, -2.6, 1.7), (-0.6, -7.6, 1.0), 30)])
+
+
+def P2_31():
+    X.slab((12, 5))
+    xs = (-4.0, -2.0, 0.0, 2.0, 4.0)
+    for i, x in enumerate(xs):
+        X.figure(["civil", "official", "worker", "official", "civil"][i], (x, 0, 0), 0 if i % 2 else 180, scale=0.11, name=f"relay{i}")
+    X.box((0.25, -0.12, 0.09), 0.08)
+    for a, b in zip(xs, xs[1:]):
+        X.line((a + 0.3, 0.3), (b - 0.3, 0.3), z=0.02, r=0.012)
+    return dict(cams=[((0, -4.0, 4.0), (0, 0.2, 0.1), 36)], luma=(20, 32), clip=False)
+
+
+def P2_32():
+    X.slab((8, 5))
+    for i, x in enumerate((-2.4, -1.2, 0.0, 1.2, 2.4)):
+        TS.tag(f"ctag{i}", (x, 0, 0.12), accent=(i == 2))
+        o = bpy.data.objects[f"ctag{i}"]; o.scale = (4, 4, 4)
+    return dict(cams=[((0, -1.6, 1.6), (0, 0, 0.15), 50, 2.0)], luma=(16, 28), clip=False)

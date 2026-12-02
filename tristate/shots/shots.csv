@@ -76,8 +76,8 @@ P2-14,0:39.9,3.25,MRG,CIN,TRACK along a queue,"A line of relatives at a folding 
 P2-15,0:43.2,2.39,LAB,CIN,ORBIT L around the bench,Two investigators in white coats at a lab bench pour an urn's contents onto a steel tray under a lamp.,,"pour, tray rattle",Investigators examine the material inside.
 P2-16,0:45.6,1.71,LAB,MAC,MACRO PUSH on the tray,"Grey powder in a steel tray, fine and uniform like cement dust, a scoop resting in it.","phrase(text=""concrete powder"")",dry hiss,Some contain concrete powder
 P2-17,0:47.3,1.54,LAB,MAC,MACRO SLIDE to the next tray,The next tray: wood chips mixed into grey grit.,,crackle,and wood chips.
-P2-18,0:48.8,1.71,EXP,EXP,TOP-DOWN PUSH,"Blue-grey slab: a pale pawn on one side, an urn on the other; the pawn is lifted away and the urn glows #E3FF00 alone.",,soft whoosh,Something has been delivered
-P2-18b,0:50.5,2.14,EXP,EXP,"TOP-DOWN, slide to the next element","Second angle on the same beat: Blue-grey slab: a pale pawn on one side, an urn on the other; the pawn is lifted away and the urn glows #E3FF00 alone.",,soft whoosh,"in place of a person,"
+P2-18,0:48.8,1.71,EXP,EXP,TOP-DOWN PUSH,"Blue-grey slab: a small clay figure on one side, an urn on the other; the figure is lifted away and the urn glows #E3FF00 alone.",,soft whoosh,Something has been delivered
+P2-18b,0:50.5,2.14,EXP,EXP,"TOP-DOWN, slide to the next element","Second angle on the same beat: Blue-grey slab: a small clay figure on one side, an urn on the other; the figure is lifted away and the urn glows #E3FF00 alone.",,soft whoosh,"in place of a person,"
 P2-19,0:52.7,2.95,SHD,CIN,SLOW PULL-BACK down the aisle,The storage building: rows of covered shapes; the doorway light narrows as the door swings shut.,,"door groan, latch",and the delivery itself has helped
 P2-19b,0:55.6,2.95,SHD,CIN,"REVERSE ANGLE, slow push",Second angle on the same beat: The storage building: rows of covered shapes; the doorway light narrows as the door swings shut.,,"door groan, latch",conceal what happened to the body.
 P2-20,0:58.6,1.71,EXP,EXP,TOP-DOWN CRANE IN,"Blue-grey slab: the whole chain laid out as small models - a house, a funeral home, a road, the crematory.",,low pulse,To understand how so
@@ -90,13 +90,13 @@ P2-24,1:11.1,3.12,FUN,CIN,TRACK at the loading bay,Funeral home garage at night:
 P2-24b,1:14.3,3.12,FUN,CIN,"CUT CLOSER, side 3/4, drift R",Second angle on the same beat: Funeral home garage at night: a covered stretcher rolled toward the rear door of a removal van.,,"wheels, van door",to another business to carry it out.
 P2-25,1:17.4,3.0,EXP,EXP,TOP-DOWN PULL-OUT,"The crematory model at the centre; many small funeral-home models around it, each linked by a #E3FF00 line.",,lines draw,Tri-State does this work for funeral homes
 P2-26,1:20.4,2.89,MAP,MAP,MAP PULL-OUT over three states,"3D relief map: lines from Noble out to towns in Georgia, Tennessee and Alabama, yellow pins at each.","map(pin=""NOBLE, GA"", show=[""GEORGIA"", ""TENNESSEE"", ""ALABAMA""], spokes=True)",pins tick,"across Georgia, Tennessee and Alabama."
-P2-27,1:23.3,3.25,EXP,EXP,"TOP-DOWN, split",Blue-grey slab split in two: on the near side the family pawns and the funeral home lit; the far side dark.,,tone,The family deals with the funeral home.
+P2-27,1:23.3,3.25,EXP,EXP,"TOP-DOWN, split",Blue-grey slab split in two: on the near side the small family figures and the funeral home lit; the far side dark.,,tone,The family deals with the funeral home.
 P2-28,1:26.5,2.89,EXP,EXP,TOP-DOWN RACK to the far side,"Focus racks to the dark far side: the crematory model, now lit #E3FF00, hidden behind the funeral home.",,low hit,The crematory works behind it.
 P2-29,1:29.4,1.54,TSP,CIN,SLOW PUSH down the dirt track,"The long dirt track into the woods toward the crematory, no one on it.",,wind,That distance matters.
 P2-30,1:31.0,2.65,FUN,CIN,TRACK behind a driver,A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).,,"gravel, van door",The people expecting ashes are not
 P2-30b,1:33.6,2.65,FUN,CIN,"HIGH 3/4, slide L",Second angle on the same beat: A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).,,"gravel, van door",necessarily the people who deliver the
 P2-30c,1:36.3,2.65,FUN,CIN,"REVERSE ANGLE, slow push",Second angle on the same beat: A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).,,"gravel, van door",body or collect the container afterward.
-P2-31,1:38.9,2.57,EXP,EXP,TOP-DOWN TRACK along the chain,Hands-free relay on the slab: the container passes pawn to pawn along the chain.,,ticks,They depend on everyone in between
+P2-31,1:38.9,2.57,EXP,EXP,TOP-DOWN TRACK along the chain,Hands-free relay on the slab: the container passes figure to figure along the chain.,,ticks,They depend on everyone in between
 P2-32,1:41.5,1.61,EXP,EXP,TOP-DOWN PUSH on one tag,One small tag on the chain lit #E3FF00; everything else dims.,,"single tone, silence",to keep track
 P2-32b,1:43.1,2.14,EXP,EXP,"TOP-DOWN, slide to the next element",Second angle on the same beat: One small tag on the chain lit #E3FF00; everything else dims.,,"single tone, silence",of the same person.
 P3-01,0:00.0,1.29,HOM,CIN,SLOW PUSH through a window,"A family house in Tennessee at dusk, autumn leaves on the lawn, one window lit.","date(day=""NOV"", year=""2001"")","wind, leaves","In November 2001,"
@@ -166,10 +166,10 @@ P4-12,0:43.1,2.39,OFF,CIN,SLOW PUSH on a desk,A sheriff's office desk: a stack o
 P4-13,0:45.5,3.32,TSP,CIN,SLOW CRANE UP over the building,"The crematory at night, one window lit, a van backing up to the door.",,reverse beeper far off,They had not stopped the operation.
 P4-14,0:48.8,1.83,EXP,EXP,"TOP-DOWN, regulatory map",Blue-grey slab: licensed crematories as models inside a #E3FF00 outlined zone; Tri-State sits just outside the line.,,tone,Tri-State also occupied a
 P4-14b,0:50.6,2.28,EXP,EXP,"TOP-DOWN, slide to the next element",Second angle on the same beat: Blue-grey slab: licensed crematories as models inside a #E3FF00 outlined zone; Tri-State sits just outside the line.,,tone,gap in Georgia’s crematory rules.
-P4-15,0:52.9,2.57,EXP,EXP,TOP-DOWN TRACK,"Family pawns connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",,ticks,Because it worked through funeral homes
-P4-15b,0:55.5,2.57,EXP,EXP,"TOP-DOWN, push closer on the key object","Second angle on the same beat: Family pawns connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",,ticks,"rather than directly with the public,"
-P4-16,0:58.1,2.7,EXP,EXP,TOP-DOWN PUSH,Inspector pawns visit each crematory inside the zone; none walk to Tri-State.,,footstep ticks,it fell outside the licensing and
-P4-16b,1:00.8,2.7,EXP,EXP,"TOP-DOWN, slide to the next element",Second angle on the same beat: Inspector pawns visit each crematory inside the zone; none walk to Tri-State.,,footstep ticks,inspection requirements applied to other crematories.
+P4-15,0:52.9,2.57,EXP,EXP,TOP-DOWN TRACK,"Small family figures connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",,ticks,Because it worked through funeral homes
+P4-15b,0:55.5,2.57,EXP,EXP,"TOP-DOWN, push closer on the key object","Second angle on the same beat: Small family figures connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",,ticks,"rather than directly with the public,"
+P4-16,0:58.1,2.7,EXP,EXP,TOP-DOWN PUSH,Small inspector figures visit each crematory inside the zone; none walk to Tri-State.,,footstep ticks,it fell outside the licensing and
+P4-16b,1:00.8,2.7,EXP,EXP,"TOP-DOWN, slide to the next element",Second angle on the same beat: Small inspector figures visit each crematory inside the zone; none walk to Tri-State.,,footstep ticks,inspection requirements applied to other crematories.
 P4-17,1:03.5,2.39,TSP,CIN,SLOW PUSH through trees,The crematory seen through dense pines from the road: almost hidden.,,wind,The business handling the bodies
 P4-17b,1:05.9,2.39,TSP,CIN,"LOW ANGLE, crane up",Second angle on the same beat: The crematory seen through dense pines from the road: almost hidden.,,wind,was precisely the part families
 P4-17c,1:08.2,2.39,TSP,CIN,"HIGH 3/4, slide L",Second angle on the same beat: The crematory seen through dense pines from the road: almost hidden.,,wind,were least likely to see.
@@ -221,8 +221,8 @@ P5-16,0:57.8,2.05,LAB,MAC,MACRO RACK on the tray,"Pale grey cremated granules in
 P5-16b,0:59.8,2.56,LAB,MAC,"MACRO, slide along","Second angle on the same beat: Pale grey cremated granules in a steel tray, lit soft (no identifiable bone shapes).",,low tone,does contain cremated human remains.
 P5-17,1:02.4,2.27,HOM,CIN,SLOW PULL-BACK,"The mother standing at the kitchen window, the container on the counter behind her.",,clock,That sounds like the answer
 P5-17b,1:04.7,2.27,HOM,CIN,"LOW ANGLE, crane up","Second angle on the same beat: The mother standing at the kitchen window, the container on the counter behind her.",,clock,they have been waiting for.
-P5-18,1:06.9,2.48,EXP,EXP,TOP-DOWN PUSH,Blue-grey slab: a container model and a pawn; a #E3FF00 question mark-shaped gap between them (line stops).,,tone,But human remains are not
-P5-18b,1:09.4,2.98,EXP,EXP,"TOP-DOWN, slide to the next element",Second angle on the same beat: Blue-grey slab: a container model and a pawn; a #E3FF00 question mark-shaped gap between them (line stops).,,tone,the same as their son’s remains.
+P5-18,1:06.9,2.48,EXP,EXP,TOP-DOWN PUSH,Blue-grey slab: a container model and a small figure; a #E3FF00 question mark-shaped gap between them (line stops).,,tone,But human remains are not
+P5-18b,1:09.4,2.98,EXP,EXP,"TOP-DOWN, slide to the next element",Second angle on the same beat: Blue-grey slab: a container model and a small figure; a #E3FF00 question mark-shaped gap between them (line stops).,,tone,the same as their son’s remains.
 P5-19,1:12.4,2.14,LAB,CIN,PUSH-IN over tweezers,An examiner lifts something small from the tray with forceps under a magnifier lamp (hand in frame with her body).,,metal tick,Mixed into the material are
 P5-19b,1:14.5,2.57,LAB,CIN,"REVERSE ANGLE, slow push",Second angle on the same beat: An examiner lifts something small from the tray with forceps under a magnifier lamp (hand in frame with her body).,,metal tick,"objects that should not be there,"
 P5-20,1:17.1,1.71,LAB,MAC,MACRO ORBIT,"A copper jeans rivet on a white evidence card, scorched; the accent object lit warm.","label(text=""JEANS RIVET"")",tiny metal ring,including a jeans rivet
@@ -275,8 +275,8 @@ P6-25,1:23.3,2.39,CRT,CIN,SLOW PULL-BACK,"The empty courtroom after the hearing,
 P6-26,1:25.7,2.52,TSP,CIN,SLOW PUSH,"The crematory at dusk, empty, tape gone, the chimney cold.",,wind,It does not establish a
 P6-26b,1:28.2,2.52,TSP,CIN,"HIGH 3/4, slide L","Second angle on the same beat: The crematory at dusk, empty, tape gone, the chimney cold.",,wind,complete explanation for the behavior.
 P6-27,1:30.7,0.86,OFF,CIN,SLOW ORBIT,A lawyer's office: a figure in a suit at a desk with case binders.,,clock,"Years later,"
-P6-28,1:31.6,2.57,EXP,EXP,TOP-DOWN PUSH,Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a pawn.,"phrase(text=""mercury exposure"")",hiss,his lawyer argues that mercury exposure
-P6-28b,1:34.1,2.57,EXP,EXP,"TOP-DOWN, slide to the next element",Second angle on the same beat: Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a pawn.,,hiss,from cremating bodies with dental fillings
+P6-28,1:31.6,2.57,EXP,EXP,TOP-DOWN PUSH,Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a small figure.,"phrase(text=""mercury exposure"")",hiss,his lawyer argues that mercury exposure
+P6-28b,1:34.1,2.57,EXP,EXP,"TOP-DOWN, slide to the next element",Second angle on the same beat: Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a small figure.,,hiss,from cremating bodies with dental fillings
 P6-29,1:36.7,2.39,OFF,MAC,MACRO PUSH,A defence motion binder with a medical report tab.,,page,affected Marsh’s health and judgment.
 P6-30,1:39.1,2.38,TSP,CIN,HIGH CRANE UP,The property from above at dusk; the woods closing in on the buildings.,"phrase(text=""a defense explanation"")",music swells and thins,"That remains a defense explanation,"
 P6-30b,1:41.5,2.85,TSP,CIN,"HIGH 3/4, slide L",Second angle on the same beat: The property from above at dusk; the woods closing in on the buildings.,,music swells and thins,not an established finding that accounts

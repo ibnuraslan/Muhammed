@@ -77,11 +77,25 @@ def camera(loc, target, lens=35, fstop=None, focus=None, roll=0.0):
     return cam
 
 
-def grade(expo=0.0, vig=0.8, bloom=0.25, contrast=1.12, sat=1.05):
+def grade(expo=0.0, vig=0.8, bloom=0.25, contrast=1.12, sat=1.05, fog=None):
+    """House grade (antwerp lib/grade.py, cinematic) + optional depth fog from the mist pass (no volumes):
+    fog=dict(start=m, depth=m, amount=0..1, color=(r,g,b)) - layers forests and yards into the dark."""
     import grade as G
     sc = bpy.context.scene
-    G.add_grade(sc, bloom=bloom, vignette=vig, look="cinematic",
-                cine={"exposure": expo, "contrast": contrast, "sat": sat, "knee": 0.6, "span": 1.4})
+    nt = G.add_grade(sc, bloom=bloom, vignette=vig, look="cinematic",
+                     cine={"exposure": expo, "contrast": contrast, "sat": sat, "knee": 0.6, "span": 1.4})
+    if fog:
+        vl = sc.view_layers[0]; vl.use_pass_mist = True
+        ms = sc.world.mist_settings; ms.start = fog.get("start", 6.0); ms.depth = fog.get("depth", 40.0); ms.falloff = 'QUADRATIC'
+        rl = [n for n in nt.nodes if n.bl_idname == "CompositorNodeRLayers"][0]
+        lk = [l for l in nt.links if l.from_node == rl and l.from_socket.name == "Image"][0]
+        dst = lk.to_socket; nt.links.remove(lk)
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'
+        mul = nt.nodes.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = fog.get("amount", 0.6)
+        nt.links.new(rl.outputs["Mist"], mul.inputs[0]); nt.links.new(mul.outputs[0], mx.inputs['Factor'])
+        nt.links.new(rl.outputs["Image"], mx.inputs[6]); mx.inputs[7].default_value = (*fog.get("color", (0.09, 0.05, 0.015)), 1)
+        nt.links.new(mx.outputs[2], dst)
+    return nt
 
 
 def render(path):
@@ -308,7 +322,7 @@ def _restyle(m, role):
     # 1) remove eyes, corneas, hair, brows
     for o in list(objs):
         n = o.name.lower()
-        if any(k in n for k in ("eye", "cornea", "hair", "brow", "lash", "stubble", "beard", "moust")) or o.type == 'CURVES':
+        if any(k in n for k in ("eye", "cornea", "hair", "brow", "lash", "stubble", "beard", "moust", "_zip")) or o.type == 'CURVES':
             objs.remove(o); bpy.data.objects.remove(o, do_unlink=True)
     for o in list(bpy.data.objects):
         if o.type in ('CURVES',) and o.name.startswith(m.name):

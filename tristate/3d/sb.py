@@ -41,6 +41,22 @@ def alt_cam(cam, k):
     return (tuple(tgt + nd), tuple(tgt), lens * 1.15) + tuple(cam[3:])
 
 
+def cam_inside(loc):
+    """Names of solid objects whose world bounding box contains the camera (camera inside furniture / vehicles)."""
+    p = V(loc); bad = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.hide_render:
+            continue
+        bb = [o.matrix_world @ V(c) for c in o.bound_box]
+        lo = V((min(b.x for b in bb), min(b.y for b in bb), min(b.z for b in bb)))
+        hi = V((max(b.x for b in bb), max(b.y for b in bb), max(b.z for b in bb)))
+        if (hi - lo).x * (hi - lo).y * (hi - lo).z > 60 or min(hi - lo) < 0.05:
+            continue                      # rooms, ground, walls (thin) are not 'solids'
+        if all(lo[i] < p[i] < hi[i] for i in range(3)):
+            bad.append(o.name)
+    return bad
+
+
 def run(base):
     pn = int(base[1:base.index("-")])
     mod = importlib.import_module(f"sb_p{pn}")
@@ -50,10 +66,18 @@ def run(base):
     ids = [i for i in ROWS if i == base or (i.startswith(base) and len(i) == len(base) + 1)]
     cams = spec["cams"]
     lo, hi = spec.get("luma", (12.0, 22.0))
-    T.grade(**spec.get("grade", {}))
+    c0 = V(spec["cams"][0][0])
+    far = c0.z > 12                        # aerials: thinner fog that starts further out
+    gk = dict(fog=None if ROWS[base]["kind"] in ("EXP", "MAP") else
+              (dict(start=25, depth=90, amount=0.35) if far else dict(start=7, depth=45, amount=0.5)))
+    gk.update(spec.get("grade", {}))
+    T.grade(**gk)
     for k, sid in enumerate(sorted(ids)):
         c = cams[k] if k < len(cams) else alt_cam(cams[0], k)
         cam = T.camera(c[0], c[1], lens=c[2], fstop=c[3] if len(c) > 3 else None)
+        bad = cam_inside(c[0])
+        if bad:
+            print("CAM_INSIDE", sid, bad[:5])
         bpy.context.scene.camera = cam
         p = os.path.join(OUT, sid + ".png")
         T.render_to_luma(p, target=(lo + hi) / 2, lo=lo, hi=hi)

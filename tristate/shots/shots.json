@@ -1020,7 +1020,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN PUSH",
-    "act": "Blue-grey slab: a pale pawn on one side, an urn on the other; the pawn is lifted away and the urn glows #E3FF00 alone.",
+    "act": "Blue-grey slab: a small clay figure on one side, an urn on the other; the figure is lifted away and the urn glows #E3FF00 alone.",
     "ov": "",
     "sfx": "soft whoosh"
    },
@@ -1033,7 +1033,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Blue-grey slab: a pale pawn on one side, an urn on the other; the pawn is lifted away and the urn glows #E3FF00 alone.",
+    "act": "Second angle on the same beat: Blue-grey slab: a small clay figure on one side, an urn on the other; the figure is lifted away and the urn glows #E3FF00 alone.",
     "ov": "",
     "sfx": "soft whoosh"
    },
@@ -1202,7 +1202,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, split",
-    "act": "Blue-grey slab split in two: on the near side the family pawns and the funeral home lit; the far side dark.",
+    "act": "Blue-grey slab split in two: on the near side the small family figures and the funeral home lit; the far side dark.",
     "ov": "",
     "sfx": "tone"
    },
@@ -1280,7 +1280,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN TRACK along the chain",
-    "act": "Hands-free relay on the slab: the container passes pawn to pawn along the chain.",
+    "act": "Hands-free relay on the slab: the container passes figure to figure along the chain.",
     "ov": "",
     "sfx": "ticks"
    },
@@ -2206,7 +2206,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN TRACK",
-    "act": "Family pawns connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",
+    "act": "Small family figures connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",
     "ov": "",
     "sfx": "ticks"
    },
@@ -2219,7 +2219,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, push closer on the key object",
-    "act": "Second angle on the same beat: Family pawns connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",
+    "act": "Second angle on the same beat: Small family figures connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",
     "ov": "",
     "sfx": "ticks"
    },
@@ -2232,7 +2232,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN PUSH",
-    "act": "Inspector pawns visit each crematory inside the zone; none walk to Tri-State.",
+    "act": "Small inspector figures visit each crematory inside the zone; none walk to Tri-State.",
     "ov": "",
     "sfx": "footstep ticks"
    },
@@ -2245,7 +2245,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Inspector pawns visit each crematory inside the zone; none walk to Tri-State.",
+    "act": "Second angle on the same beat: Small inspector figures visit each crematory inside the zone; none walk to Tri-State.",
     "ov": "",
     "sfx": "footstep ticks"
    },
@@ -2929,7 +2929,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN PUSH",
-    "act": "Blue-grey slab: a container model and a pawn; a #E3FF00 question mark-shaped gap between them (line stops).",
+    "act": "Blue-grey slab: a container model and a small figure; a #E3FF00 question mark-shaped gap between them (line stops).",
     "ov": "",
     "sfx": "tone"
    },
@@ -2942,7 +2942,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Blue-grey slab: a container model and a pawn; a #E3FF00 question mark-shaped gap between them (line stops).",
+    "act": "Second angle on the same beat: Blue-grey slab: a container model and a small figure; a #E3FF00 question mark-shaped gap between them (line stops).",
     "ov": "",
     "sfx": "tone"
    },
@@ -3639,7 +3639,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN PUSH",
-    "act": "Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a pawn.",
+    "act": "Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a small figure.",
     "ov": "phrase(text=\"mercury exposure\")",
     "sfx": "hiss"
    },
@@ -3652,7 +3652,7 @@
     "set": "EXP",
     "kind": "EXP",
     "cam": "TOP-DOWN, slide to the next element",
-    "act": "Second angle on the same beat: Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a pawn.",
+    "act": "Second angle on the same beat: Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a small figure.",
     "ov": "",
     "sfx": "hiss"
    },

@@ -25,7 +25,7 @@ SETS = {
     "OFF": "Offices: sheriff's desk, FBI office secretary desk, phone, EPA",
     "PRI": "Prison exterior / gate (2016 release)",
     "GBI": "Investigator's desk with a monitor showing a generic remains page (no real page copy)",
-    "EXP": "Explainer slab: top-down, dark blue-grey, pale pawns/models, key object #E3FF00",
+    "EXP": "Explainer slab: top-down, dark blue-grey, small clay figures/models, key object #E3FF00",
     "MAP": "Stylised 3D relief map GA/TN/AL with yellow pins",
     "2D": "Post card only (disclaimer)",
 }

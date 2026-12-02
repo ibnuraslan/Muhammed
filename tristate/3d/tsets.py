@@ -207,7 +207,7 @@ def crematory(origin=(0, 0, 0), rz=0.0, door_open=0.0, lit=False):
     """The crematory: cinder-block building 11 x 7 m with a low-pitch corrugated roof, a steel door + window on the
     -y face, an office annex (west) with its own door/window, and the steel chimney stack at the NE corner."""
     ox, oy, oz = origin
-    blk = T.tex("concrete_block_wall_02", scale=0.5, name="cinder")
+    blk = T.tex("concrete_block_wall", scale=0.7, tint=(0.85, 0.83, 0.78), name="cinder")
     roofm = T.tex("rusty_corrugated_iron", scale=0.35, name="roof")
     steel = T.tex("rusty_painted_metal", scale=0.8, name="door_steel")
     pipe = T.tex("rusty_metal_02", scale=0.6, name="chimney")
@@ -245,8 +245,9 @@ def crematory(origin=(0, 0, 0), rz=0.0, door_open=0.0, lit=False):
         hinge.rotation_euler.z = math.radians(-100 * door_open if nm == "cr_door" else 0)
         doors[nm] = hinge; parts += [hinge, d, kb]
     # large roller door on the furnace room (east of the front)
-    rd, rdm = T.model("rollershutter_door", (ox + 4.0, oy - Dp / 2 - 0.05, oz), 0, height=2.6)
-    parts.append(rd)
+    shut = T.tex("rusty_metal_shutter", scale=0.8, name="shutter")
+    parts.append(T.box("roller_door", (ox + 4.0, oy - Dp / 2 + 0.02, oz + 1.25), (2.6, 0.04, 2.5), shut))
+    parts.append(T.box("roller_box", (ox + 4.0, oy - Dp / 2 - 0.16, oz + 2.68), (2.8, 0.3, 0.3), steel, bevel=0.02))
     gl = T.mat("dark_glass", (0.02, 0.02, 0.02), 0.08, coat=1.0)
     for (wx, wy, wz, ww, wh) in ((ox - 1.6, oy - Dp / 2, oz + 1.7, 1.4, 0.9), (ax - 1.2, oy - ad / 2, oz + 1.6, 1.2, 0.9)):
         parts.append(T.box("win_glass", (wx, wy, wz), (ww, 0.03, wh), gl))
@@ -320,19 +321,21 @@ def vault(loc, rz=0.0, lid_off=0.0, name="vault"):
 
 # ============================================================================ covered remains (never modelled)
 def _form(kind="person", L=1.75):
-    """Hidden support form (a soft human-sized mound profile) used only to drape sheets/bags over."""
-    def h(u, v):     # u along the length 0..1 (head at 1), v across -1..1 -> height (m)
+    """Hidden support form (a human-sized mound: feet, shins, hips, chest, head) used only to drape cloth over."""
+    def h(u, v):     # u along the length 0..1 (head at 1), v across in metres -> height (m)
         if kind == "person":
-            prof = 0.10 + 0.08 * np.exp(-((u - 0.62) / 0.16) ** 2) + 0.06 * np.exp(-((u - 0.92) / 0.05) ** 2) \
-                + 0.04 * np.exp(-((u - 0.12) / 0.08) ** 2)
-            wid = 0.21 + 0.06 * np.exp(-((u - 0.65) / 0.15) ** 2) - 0.08 * np.exp(-((u - 0.86) / 0.03) ** 2)
+            prof = 0.07 + 0.10 * np.exp(-((u - 0.07) / 0.05) ** 2) + 0.06 * np.exp(-((u - 0.3) / 0.12) ** 2) \
+                + 0.13 * np.exp(-((u - 0.55) / 0.1) ** 2) + 0.17 * np.exp(-((u - 0.72) / 0.09) ** 2) \
+                + 0.12 * np.exp(-((u - 0.92) / 0.05) ** 2)
+            wid = 0.17 + 0.07 * np.exp(-((u - 0.68) / 0.14) ** 2) + 0.04 * np.exp(-((u - 0.5) / 0.1) ** 2) \
+                - 0.06 * np.exp(-((u - 0.85) / 0.025) ** 2)
         else:
-            prof = 0.16 + 0 * u; wid = 0.3 + 0 * u
-        return prof * np.clip(1 - (v / np.maximum(wid / 0.3, 0.2)) ** 2, 0, 1) ** 0.5
+            prof = 0.18 + 0 * u; wid = 0.3 + 0 * u
+        return prof * np.clip(1 - (v / wid) ** 2, 0, 1) ** 0.45
     return h
 
 
-def sheet(name, loc, rz=0.0, L=1.8, Wd=1.2, mat=None, kind="person", drape=0.6, wrinkle=0.012, seed=0, gz=None):
+def sheet(name, loc, rz=0.0, L=1.8, Wd=0.9, mat=None, kind="person", drape=0.35, wrinkle=0.016, seed=0, gz=None, hem=True):
     """A sheet / tarp draped over a hidden human-sized form: the form height is dilated and smoothed, then the cloth
     falls to the ground at its edges with soft folds. Nothing of the form is ever visible."""
     rng = np.random.default_rng(seed)
@@ -342,22 +345,35 @@ def sheet(name, loc, rz=0.0, L=1.8, Wd=1.2, mat=None, kind="person", drape=0.6, 
     o = bpy.context.active_object; o.name = name; o.scale = (LL, WW, 1); bpy.ops.object.transform_apply(scale=True)
     f = _form(kind, L)
     co = np.array([v.co[:] for v in o.data.vertices])
-    u = co[:, 0] / L + 0.5; v = co[:, 1] / 0.3 / (Wd / 0.6)
-    hgt = np.where((u >= 0) & (u <= 1), f(np.clip(u, 0, 1), v * 0.6), 0.0)
+    u = co[:, 0] / L + 0.5; v = co[:, 1]
+    hgt = np.where((u >= 0) & (u <= 1), f(np.clip(u, 0, 1), v), 0.0)
     # distance outside the form -> droop
     du = np.maximum(np.maximum(-u, u - 1) * L, 0); dv = np.maximum(np.abs(co[:, 1]) - Wd * 0.38, 0)
     dout = np.hypot(du, dv)
     top = hgt.copy()
-    top = np.maximum(top, 0.17 * np.exp(-(dout / 0.22) ** 2) * (hgt.max() > 0))
+    top = np.maximum(top, 0.12 * np.exp(-(dout / 0.12) ** 2) * (hgt.max() > 0))
     # folds
     k = rng.random(4) * 6.28
-    fold = wrinkle * (np.sin(co[:, 0] * 17 + k[0]) * np.sin(co[:, 1] * 9 + k[1]) + 0.6 * np.sin(co[:, 0] * 31 + co[:, 1] * 7 + k[2]))
-    fold += 0.03 * np.exp(-(dout / 0.3) ** 2) * np.sin(np.arctan2(co[:, 1], co[:, 0]) * 9 + k[3]) * (dout > 0.05)
+    # folds: a few long creases running off the high points + a soft hem ripple (no regular bumps)
+    fold = np.zeros(len(co))
+    for q in range(5):
+        a = rng.uniform(0, np.pi); c0 = rng.uniform(-0.6, 0.6, 2) * [L / 2, Wd / 2]
+        dd = (co[:, 0] - c0[0]) * np.cos(a) + (co[:, 1] - c0[1]) * np.sin(a)
+        fold += wrinkle * np.exp(-(dd / rng.uniform(0.03, 0.07)) ** 2) * rng.choice([-1, 1])
+    fold += 0.025 * np.exp(-(dout / 0.25) ** 2) * np.sin(np.arctan2(co[:, 1], co[:, 0]) * 7 + k[3]) * (dout > 0.08)
     z = np.maximum(top + fold, 0.004)
     for vv, zz in zip(o.data.vertices, z):
         vv.co.z = zz
     o.data.update()
-    sm = o.modifiers.new("smooth", "SMOOTH"); sm.factor = 0.8; sm.iterations = 6
+    # ragged hem: drop the corners so the outline is a cloth, not a rectangle
+    keep = np.ones(len(co), bool) if not hem else (np.abs(co[:, 0]) / (LL / 2)) ** 4 + (np.abs(co[:, 1]) / (WW / 2)) ** 4 + rng.random(len(co)) * 0.15 < 1.05
+    import bmesh as _bm
+    bmm = _bm.new(); bmm.from_mesh(o.data); bmm.verts.ensure_lookup_table()
+    _bm.ops.delete(bmm, geom=[bmm.verts[i] for i in np.nonzero(~keep)[0]], context='VERTS'); bmm.to_mesh(o.data); bmm.free()
+    sm = o.modifiers.new("smooth", "SMOOTH"); sm.factor = 0.8; sm.iterations = 4
+    tx = bpy.data.textures.new(name + "_n", 'CLOUDS'); tx.noise_scale = 0.35
+    dp = o.modifiers.new("cloth_noise", "DISPLACE"); dp.texture = tx; dp.strength = wrinkle * 0.8; dp.texture_coords = 'OBJECT'
+    sm2 = o.modifiers.new("smooth2", "SMOOTH"); sm2.factor = 0.6; sm2.iterations = 2
     so = o.modifiers.new("solid", "SOLIDIFY"); so.thickness = 0.004
     bpy.ops.object.shade_smooth()
     o.data.materials.append(mat or cloth_white())
@@ -385,11 +401,27 @@ def tarp_mat(c=(0.12, 0.16, 0.22)):
 
 
 def body_bag(name, loc, rz=0.0, L=2.0, z0=None, color=(0.05, 0.05, 0.055), tag=True):
-    """A closed vinyl body bag: soft capsule over the hidden form, a zip seam along the top, a paper ID tag on the
-    head-end handle."""
-    o = sheet(name, (loc[0], loc[1], 0), rz, L=L - 0.15, Wd=0.95, drape=0.08, wrinkle=0.006,
-              mat=T.mat("bag_vinyl", color, 0.35, coat=0.6), seed=hash(name) % 99, gz=z0)
-    o.modifiers["smooth"].iterations = 14
+    """A closed vinyl body bag: smooth capsule over the hidden form, a zip seam along the top."""
+    o = sheet(name, (loc[0], loc[1], 0), rz, L=L - 0.2, Wd=0.8, drape=0.1, wrinkle=0.004,
+              mat=T.mat("bag_vinyl", color, 0.32, coat=0.7), seed=hash(name) % 99, gz=z0, hem=False)
+    o.modifiers["smooth"].iterations = 20
+    bpy.context.view_layer.update()
+    # zip seam: a thin dark bead along the top ridge, following the evaluated surface
+    dg = bpy.context.evaluated_depsgraph_get(); oe = o.evaluated_get(dg)
+    bvh = BVHTree.FromObject(o, dg)
+    pts = []
+    for t in np.linspace(-0.45, 0.45, 40):
+        p_local = V((t * (L - 0.2), 0.0, 1.0))
+        hit = bvh.ray_cast(o.matrix_world @ p_local, V((0, 0, -1)))
+        if hit[0]:
+            pts.append(hit[0] + V((0, 0, 0.004)))
+    if len(pts) > 2:
+        cu = bpy.data.curves.new(name + "_zip", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.006
+        sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+        for i, p in enumerate(pts):
+            sp.points[i].co = (*p, 1)
+        z = bpy.data.objects.new(name + "_zip", cu); T.link(z); cu.materials.append(T.mat("zip", (0.01, 0.01, 0.01), 0.4))
+        z.parent = o; z.matrix_parent_inverse = o.matrix_world.inverted()
     return o
 
 
@@ -554,7 +586,10 @@ def propane_truck(loc, rz=0.0, name="bobtail", lights=True):
     P.append(T.box(name + "_fbump", (4.25, 0, 0.6), (0.18, 2.35, 0.22), chrome, bevel=0.03))
     for s in (-1, 1):
         P.append(T.box(name + "_head", (4.16, s * 0.85, 1.25), (0.05, 0.28, 0.2),
-                       T.emission("headlamp", (1.0, 0.9, 0.7), 30.0) if lights else T.mat("headlens", (0.7, 0.68, 0.6), 0.1)))
+                       T.emission("headlamp", (1.0, 0.9, 0.7), 6.0) if lights else T.mat("headlens", (0.7, 0.68, 0.6), 0.1)))
+    if lights:
+        for sd in (-1, 1):
+            P.append(T.spot(name + "_beam", (4.3, sd * 0.85, 1.25), (14, sd * 0.85, 0.0), 2500, (1.0, 0.88, 0.65), 45, 0.5))
     P.append(T.box(name + "_frame", (-0.2, 0, 0.7), (7.4, 1.0, 0.25), blk))
     tank = T.cyl(name + "_tank", (-0.9, 0, 1.68), 0.92, 4.6, tankm, verts=48, rot=(0, math.pi / 2, 0)); P.append(tank)
     for s in (-1, 1):
@@ -608,6 +643,27 @@ def patrol_car(loc, rz=0.0, lights_on=True, name="patrol"):
     return piv
 
 
+def propane_pig(loc, rz=0.0, name="pig"):
+    """1,000-gallon horizontal propane storage tank ('pig'): white steel capsule 3.0 m x 1.0 m on two concrete
+    blocks, valve dome with a hinged cover, gauge, and the fill valve on the end."""
+    x, y, z = loc
+    white = T.mat("pig_white", (0.62, 0.62, 0.6), 0.35, coat=0.5)
+    con = T.tex("concrete_wall_008", scale=0.8, name="vault_con")
+    piv = T.empty(name, loc); P = []
+    P.append(T.cyl(name + "_shell", (0, 0, 0.95), 0.5, 2.1, white, verts=48, rot=(0, math.pi / 2, 0)))
+    for s_ in (-1, 1):
+        P.append(T.sphere(name + "_end", (s_ * 1.05, 0, 0.95), 0.5, white, scale=(0.45, 1, 1), seg=40))
+        P.append(T.box(name + "_block", (s_ * 0.8, 0, 0.22), (0.35, 0.8, 0.44), con, bevel=0.01))
+        P.append(T.box(name + "_saddle", (s_ * 0.8, 0, 0.5), (0.12, 0.7, 0.12), T.mat("rust_steel", (0.15, 0.08, 0.04), 0.7, 0.4)))
+    P.append(T.cyl(name + "_dome", (0, 0, 1.48), 0.22, 0.12, T.mat("dome_grey", (0.45, 0.45, 0.43), 0.4, 0.5), verts=32))
+    P.append(T.box(name + "_domecap", (0.05, 0, 1.56), (0.46, 0.46, 0.03), T.mat("dome_grey", (0.45, 0.45, 0.43), 0.4, 0.5), bevel=0.01))
+    P.append(T.cyl(name + "_valve", (1.52, 0, 1.05), 0.04, 0.12, T.mat("brass", (0.6, 0.45, 0.25), 0.3, 1.0), verts=12, rot=(0, math.pi / 2, 0)))
+    for o in P:
+        o.parent = piv
+    piv.rotation_euler.z = math.radians(rz)
+    return piv
+
+
 # ============================================================================ the property (TSP)
 def property_tsp(trees=110, covered=True, vehicles=True, police=0, morgue=False, flags=0, door_open=0.0, dusk=True, seed=4):
     """Build the whole Tri-State property; returns anchor points for shots."""
@@ -618,7 +674,7 @@ def property_tsp(trees=110, covered=True, vehicles=True, police=0, morgue=False,
     cr = crematory((0, 0, 0), 0, door_open=door_open)
     sh = shed((-17, 5, 0), 0)
     A = dict(cr=cr, shed=sh)
-    pt, _ = T.model("propane_tank", (9.0, 1.5, 0), 90, height=1.5); A["tank"] = V((9.0, 1.5, 0))
+    propane_pig((9.0, 1.5, 0), 90); A["tank"] = V((9.0, 1.5, 0))
     for k, (x, y, r) in enumerate([(-6.8, 4.2, 20), (-5.9, 4.4, 0)]):
         T.model("barrel_03", (x, y, 0), r, height=0.9)
     T.model("hand_truck", (-4.5, 4.3, 0), 160, height=1.2)
