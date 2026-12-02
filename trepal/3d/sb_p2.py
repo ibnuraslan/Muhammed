@@ -62,16 +62,20 @@ def s03(out):
 # ------------------------------------------------------------------------------------------------ hospital
 @shot("P2-04")
 def s04(out):
+    """Night, hospital entrance: two attendants wheel Peggy in on a stretcher under the lit canopy."""
     rk.world_color((0, 0, 0))
     H = T.hospital_ext()
-    g = T.hospital_bed("gurney", (0.6, -4.2, 0), 15, occupied=True)
+    g = T.hospital_bed("gurney", (0.4, -3.6, 0), 10, occupied=True)
     g.scale = (0.75, 0.95, 0.85)
-    a = tk.Fig("att1", "man", "shirt").place((0.5, -5.7, 0), 195).stand(lean=14, weight="L", look=(15, 0))
-    a.reach("R", (0.45, -5.15, 0.85)); a.reach("L", (0.85, -5.1, 0.85))
-    b = tk.Fig("att2", "man", "polo").place((1.35, -3.3, 0), 15).walk(0.6)
-    rk.spot("gurney_key", (-1.5, -7.0, 3.1), (0.6, -4.4, 0.8), 1200, (1.0, 0.85, 0.65), 25, 0.5, 0.1)
-    rk.camera((-4.5, -13.5, 2.4), (0.3, -4.2, 1.1), lens=34)
-    return finish(out, center=(0, -3, 0), extent=16, fig_target=(0.8, -4.5, 1), luma=13, night=True)
+    a = tk.Fig("att1", "man", "shirt_blue").place((0.25, -5.0, 0), 190).stand(lean=14, weight="L", look=(15, 0))
+    a.reach("R", (0.15, -4.5, 0.82)); a.reach("L", (0.6, -4.5, 0.82))
+    b = tk.Fig("att2", "man", "suit_white").place((1.25, -2.7, 0), 10).walk(0.6)
+    for o in b.all_meshes():
+        if "elegantsuit" in o.name:
+            o.data.materials.clear(); o.data.materials.append(rk.mat("scrubs", (0.6, 0.66, 0.66), 0.8))
+    rk.spot("gurney_key", (-1.2, -5.5, 3.2), (0.5, -3.8, 0.8), 3000, (1.0, 0.85, 0.65), 35, 0.5, 0.1)
+    rk.camera((-3.6, -9.2, 1.6), (0.5, -3.4, 1.3), lens=34)
+    return finish(out, center=(0, -3, 0), extent=10, fig_target=(0.6, -3.8, 1), luma=15, night=True)
 
 
 @shot("P2-05")
