@@ -443,7 +443,8 @@ def s31(out):
         T.plane_uv(f"rcpt{i}", (-0.45 + i * 0.17, 0.65 + (i % 2) * 0.08, 0.775), (0.09, 0.18), T.img_mat("notepad.png", 0.7, f"r{i}"), rot=(0, 0, math.radians(-15 + i * 7)))
     d = tk.Fig("det", "man", "suit")
     tk.chair((0, 1.55), -90, aid="SchoolChair_01", height=0.85)
-    tk.seat(d, (0, 1.55, 0.47), -90, hands=((-0.15, 0.85, 0.8), (0.2, 0.8, 0.8)), lean=16, look=(0, 0.7, 0.78))
+    tk.seat(d, (0, 1.55, 0.47), -90, hands=((0.22, 0.88, 0.79), (-0.2, 0.85, 0.79)), lean=16, look=(-0.1, 0.75, 0.78))
+    T.cyl("det_pen", (-0.22, 0.83, 0.785), (-0.15, 0.72, 0.785), 0.004, rk.mat("pen", (0.1, 0.1, 0.12), 0.3))
     rk.camera((2.2, -1.4, 1.75), (0, 0.9, 0.9), lens=34)
     return finish(out, center=(0, 1, 0), extent=5, fig_target=(0, 1.4, 1), luma=17)
 
