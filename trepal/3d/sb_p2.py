@@ -460,12 +460,16 @@ def s32(out):
 
 @shot("P2-33")
 def s33(out):
+    """Family pawns: Peggy and the two boys in bright yellow at the front, four more relatives now lit softer behind."""
     T.exp_slab()
-    for i in range(7):
-        a = 2 * math.pi * i / 7
-        T.pawn(f"p{i}", (math.cos(a) * 1.1, math.sin(a) * 1.1, 0), hot_=True, s=1.6)
-    T.pawn("p_hl", (0, 0, 0), hot_=True, s=2.0)
-    rk.camera((0, -3.4, 3.2), (0, 0, 0.2), lens=36)
+    soft = rk.mat("exp_soft_yel", (0.55, 0.7, 0.05), 0.5, emit=(0.6, 0.78, 0.0), estr=0.15)
+    for i, x in enumerate((-0.55, 0.0, 0.55)):
+        T.pawn(f"front{i}", (x, -0.45, 0), hot_=True, s=2.0 if i == 1 else 1.7)
+    for i, x in enumerate((-1.2, -0.4, 0.4, 1.2)):
+        p = T.pawn(f"back{i}", (x, 0.6, 0), s=1.6)
+        p.data.materials.clear(); p.data.materials.append(soft)
+    T.link_line((-1.4, 0.05), (1.4, 0.05), hot_=False, z=0.01, r=0.008)
+    rk.camera((0, -3.2, 2.4), (0, 0.05, 0.25), lens=36)
     return exp_finish(out)
 
 
