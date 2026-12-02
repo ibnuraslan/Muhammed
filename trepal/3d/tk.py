@@ -229,8 +229,12 @@ def ph(aid, loc=(0, 0, 0), rz=0.0, scale=1.0, height=None, width=None, floor=Tru
     bpy.context.view_layer.update()
     # rotate about the placed centre
     if rz:
-        piv = empty(aid + "_piv", loc); root.parent = piv; root.matrix_parent_inverse = piv.matrix_world.inverted()
-        piv.rotation_euler.z = math.radians(rz); bpy.context.view_layer.update()
+        piv = empty(aid + "_piv", (0, 0, 0))
+        bpy.context.view_layer.update()
+        root.parent = piv; root.matrix_parent_inverse = Matrix.Identity(4)
+        root.location = root.location - Vector((loc[0], loc[1], 0))     # model centred on the pivot origin
+        piv.location = (loc[0], loc[1], 0); piv.rotation_euler.z = math.radians(rz)
+        bpy.context.view_layer.update()
         return piv, ms
     return root, ms
 
