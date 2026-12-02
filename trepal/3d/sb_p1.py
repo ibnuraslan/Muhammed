@@ -357,15 +357,9 @@ def s21(out):
     """Macro on a 1988 wall calendar, the days struck through; page lifting."""
     wl = T.tex("beige_wall_001", 0.6, (0.9, 0.85, 0.72))
     T.box("kwall", (0, 0.05, 1.5), (2.5, 0.1, 3.0), wl)
-    cal = T.plane_uv("calendar", (0, -0.005, 1.55), (0.36, 0.5), T.img_mat("calendar_1988.png", 0.7, "cal"), rot=(math.radians(90), 0, 0))
-    cal.rotation_euler.x = math.radians(84)
-    pen = rk.mat("pen_ink", (0.05, 0.05, 0.06), 0.4)
-    for r in range(3):
-        for c_ in range(7):
-            x = -0.16 + c_ * 0.0457; z = 1.42 + 0.0 - r * 0.04
-            if r == 2 and c_ > 3:
-                break
-            T.box("strike", (x + 0.02, -0.012, z), (0.036, 0.002, 0.003), pen, rot=(0, math.radians(-20), 0))
+    cal = T.plane_uv("calendar", (0, -0.006, 1.55), (0.36, 0.5), T.img_mat("calendar_1988_struck.png", 0.7, "cal"), rot=(math.radians(90), 0, 0))
+    T.cyl("nail", (0, 0.0, 1.81), (0, -0.03, 1.81), 0.003, rk.mat("nail", (0.5, 0.5, 0.5), 0.3, 1.0))
+    rk.spot("cal_rake", (0.9, -0.7, 2.1), (0, 0, 1.5), 120, (1.0, 0.85, 0.6), 30, 0.5, 0.1)
     rk.camera((0.35, -0.9, 1.6), (0.0, 0.0, 1.5), lens=55, fstop=2.8)
     rk.area("kitchen_win", (0.8, -1.2, 2.2), (0, 0, 1.5), 1.0, 60, (1.0, 0.7, 0.4))
     return finish(out, center=(0, 0, 1.5), extent=2.5, luma=22)

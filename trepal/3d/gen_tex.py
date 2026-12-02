@@ -39,6 +39,12 @@ def calendar(name="calendar_1988.png", w=1024, h=1400):
             if 1 <= k <= 31:
                 d.text((gx0 + c * cw + 8, gy0 + r * ch + 6), str(k), fill=(60, 56, 50), font=ImageFont.truetype(MONO, 28))
     im = im.filter(ImageFilter.GaussianBlur(0.8)); im.save(os.path.join(OUT, name))
+    d = ImageDraw.Draw(im)
+    for k in range(1, 19):   # days struck through in pen
+        c, r = (k + 2) % 7, (k + 2) // 7
+        x0, y0 = gx0 + c * cw + 10, gy0 + r * ch + 12
+        d.line([(x0, y0 + ch - 24), (x0 + cw - 20, y0)], fill=(25, 30, 70), width=7)
+    im.save(os.path.join(OUT, name.replace(".png", "_struck.png")))
 
 
 def card(name, w=600, h=900, seed=1, base=(228, 222, 204)):
