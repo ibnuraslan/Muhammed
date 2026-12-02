@@ -1026,7 +1026,11 @@ def body_zones(fig, zones=(), m_hot=None):
     atn = N.new("ShaderNodeAttribute"); atn.attribute_name = "zone"
     mr = N.new("ShaderNodeMapRange"); mr.inputs['From Min'].default_value = 0.3; mr.inputs['From Max'].default_value = 0.6
     mr.interpolation_type = 'SMOOTHSTEP'; L.new(atn.outputs['Fac'], mr.inputs['Value'])
-    mix = N.new("ShaderNodeMixShader"); L.new(mr.outputs[0], mix.inputs[0]); L.new(clay.outputs[0], mix.inputs[1]); L.new(hot.outputs[0], mix.inputs[2])
+    geo = N.new("ShaderNodeNewGeometry")                 # inner surfaces seen through the neck opening stay clay
+    front = N.new("ShaderNodeMath"); front.operation = 'SUBTRACT'; front.inputs[0].default_value = 1.0
+    L.new(geo.outputs['Backfacing'], front.inputs[1])
+    fac = N.new("ShaderNodeMath"); fac.operation = 'MULTIPLY'; L.new(mr.outputs[0], fac.inputs[0]); L.new(front.outputs[0], fac.inputs[1])
+    mix = N.new("ShaderNodeMixShader"); L.new(fac.outputs[0], mix.inputs[0]); L.new(clay.outputs[0], mix.inputs[1]); L.new(hot.outputs[0], mix.inputs[2])
     L.new(mix.outputs[0], N["Material Output"].inputs['Surface'])
     b.data.materials.clear(); b.data.materials.append(m)
     for p_ in b.data.polygons:
