@@ -133,7 +133,7 @@ def s18():   # he will drive her back to her apartment
 def s19():   # and ask her to keep quiet
     c = _paris(car_kw=dict(lights=False, door_r=1.0, dome=10.0))
     lo, hi = RA.box_of(bpy.data.objects["pbuild"])
-    door = Vector((0.6, 2.75, 0.12))
+    door = Vector((0.6, 2.05, 0.12))
     ch = P("chantal", door + Vector((0.3, 0.15, 0)), door + Vector((-0.9, -0.7, 0)), pose="listen", kind="woman", seed=2)
     ro = P("romand", door + Vector((-0.95, -0.7, 0)), door + Vector((0.3, 0.15, 0)), pose="hand_up", seed=1)
     V.lamp("door_lamp", door + Vector((0.3, 0.6, 2.6)), 80, 0.06)
@@ -291,7 +291,7 @@ def s28():   # The investigation will discover that the researcher has no job,
     yb = blo.y - 1.4
     ro = P("romand", (0.5, min(-1.0, yb - 2.0)), (6.0, min(-1.4, yb - 2.4)), pose="carry_case", seed=1)
     h = rk.bone_world(ro, "hand_r_051")
-    case = rk.box("briefcase", h + Vector((0, 0, -0.29)), (0.42, 0.1, 0.32), M()["dark"], bevel=0.01)
+    case = rk.box("briefcase", h + Vector((0, 0, -0.37)), (0.42, 0.1, 0.32), M()["dark"], bevel=0.01)
     P("worker1", (-2.2, yb), (-1.0, yb + 6.0), pose="walk", seed=2)
     P("worker2", (2.8, yb - 0.4), (1.5, yb + 6.0), pose="walk", kind="woman", seed=3)
     V.lights(Vector((0, 2.0, 0)), 14, fill=1.3, pool=(0.5, -0.5, 0), pool_e=1.0, fig_target=(0.5, -1.0, 1.1), moon=1.4)
