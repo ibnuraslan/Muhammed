@@ -240,7 +240,7 @@ def s17(out):
 def s18(out):
     bench_scene()
     evidence_bag("bag", (0, 0, 0.946), size=(0.16, 0.22))
-    T.lathe("tcap", [(0, 0), (0.0145, 0), (0.0148, 0.006), (0, 0.007)], rk.M()["red"], (0, -0.02, 0.952), seg=21)
+    T.crown_cap("tcap", (0, -0.02, 0.952 - 0.2275), rk.M()["red"])
     rk.accent((0, -0.02, 0.955), energy=25, size_deg=10, offset=(0.25, -0.3, 0.4))
     rk.camera((0.12, -0.24, 1.12), (0, -0.02, 0.955), lens=70, fstop=5.0)
     return finish(out, center=(0, 0, 0.95), extent=1.5, luma=20)

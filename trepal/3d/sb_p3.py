@@ -331,7 +331,7 @@ def s17(out):
     T.exp_slab()
     b = T.cola_bottle("bottle", (0, 0, 0), fill=0.0, cap=False)
     T.clay_override(b, rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
-    cap = T.lathe("cap", [(0.0, 0.229), (0.0145, 0.228), (0.0148, 0.234), (0.013, 0.238), (0.0, 0.239)], rk.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6), (0, 0, 0.08), seg=21)
+    cap = T.crown_cap("cap", (0, 0, 0.08), rk.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6))
     for k in range(3):   # ghost trail of the lift
         g = T.lathe(f"ghost{k}", [(0.0, 0.229), (0.0145, 0.228), (0.0148, 0.234), (0.013, 0.238), (0.0, 0.239)], rk.mat("ghost", (0.78, 1.0, 0.0), 0.4, alpha=0.25 - k * 0.07), (0, 0, 0.02 + k * 0.02), seg=21)
     rk.camera((0.18, -0.32, 0.36), (0, 0, 0.25), lens=50)

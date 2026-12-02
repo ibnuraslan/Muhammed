@@ -452,6 +452,24 @@ BOTTLE = [(0.0, 0.0), (0.028, 0.0), (0.031, 0.004), (0.032, 0.02), (0.032, 0.13)
           (0.014, 0.2), (0.0125, 0.225), (0.0135, 0.229), (0.0125, 0.232)]
 
 
+def crown_cap(name, loc, m, z0=0.2275, flutes=21, seg=126):
+    """Crown cork: a flat top with a rolled edge and a skirt crimped into 21 flutes (real bottle-cap geometry)."""
+    prof = [(0.0, z0 + 0.0085), (0.011, z0 + 0.0085), (0.0135, z0 + 0.008), (0.0148, z0 + 0.0065), (0.0152, z0 + 0.004),
+            (0.0155, z0 + 0.0015), (0.0158, z0)]
+    verts = []; faces = []; n = len(prof)
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        crimp = 0.5 + 0.5 * math.cos(flutes * a)
+        for k, (r, z) in enumerate(prof):
+            rr = r + (0.0013 * crimp * (k / (n - 1)) ** 1.5 if k >= 3 else 0.0)
+            verts.append((loc[0] + rr * math.cos(a), loc[1] + rr * math.sin(a), loc[2] + z))
+    for i in range(seg):
+        j = (i + 1) % seg
+        for k in range(n - 1):
+            faces.append((i * n + k, j * n + k, j * n + k + 1, i * n + k + 1))
+    return mesh_from(name, verts, faces, m, smooth=True)
+
+
 def cola_bottle(name, loc, fill=1.0, cap=True, P=None, accent=False):
     """Generic straight-sided glass soda bottle (no logo, not the trademark contour), crown cap, dark cola inside."""
     gl = mat("bottle_glass", (0.82, 0.86, 0.84), 0.03)
@@ -467,8 +485,7 @@ def cola_bottle(name, loc, fill=1.0, cap=True, P=None, accent=False):
         parts.append(lathe(name + "_cola", prof, liq, loc))
     if cap:
         cm = rk.M()["red"] if accent else mat("crown_cap", (0.55, 0.53, 0.5), 0.3, 0.9)
-        c = lathe(name + "_cap", [(0.0, 0.229), (0.0145, 0.228), (0.0148, 0.234), (0.013, 0.238), (0.0, 0.239)], cm, loc, seg=21)
-        parts.append(c)
+        parts.append(crown_cap(name + "_cap", loc, cm))
     return parts
 
 

@@ -130,7 +130,7 @@ def s08(out):
 def s09(out):
     bench_scene()
     evidence_bag("bag", (0, 0, 0.946), size=(0.16, 0.22))
-    T.lathe("tcap", [(0, 0), (0.0145, 0), (0.0148, 0.006), (0, 0.007)], rk.mat("crown_cap", (0.55, 0.53, 0.5), 0.3, 0.9), (0, -0.02, 0.952), seg=21)
+    T.crown_cap("tcap", (0, -0.02, 0.952 - 0.2275), rk.mat("crown_cap", (0.55, 0.53, 0.5), 0.3, 0.9))
     rk.camera((-0.15, -0.25, 1.1), (0, -0.02, 0.955), lens=60, fstop=4.0)
     return finish(out, center=(0, 0, 0.95), extent=1.5, luma=20)
 
