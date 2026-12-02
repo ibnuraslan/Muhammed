@@ -115,26 +115,24 @@ GP_A5 = grip_proxy("GP_A5", (-1.38 + 5 * 0.153, 0.0, 1.30), 0.0135, 0.6)
 GP_A7 = grip_proxy("GP_A7", (-1.38 + 7 * 0.153, 0.0, 1.30), 0.0135, 0.6)
 GP_S1 = grip_proxy("GP_S1", (4.97, 3.125, 1.44), 0.014, 0.6)
 GP_S2 = grip_proxy("GP_S2", (5.23, 3.125, 1.44), 0.014, 0.6)
-def pose_grip(rig, s_, f, C, axis, n, pose="power_fist", hole=0.020, pole=None):
-    """a hand-posed grip round a cylinder (bar, pole, handle) whose axis passes through C: the palm faces the
-    cylinder along n, the thumb points along +axis (up), the fingers curl round it in a fixed clean pose (no solver):
-    the fist's hole (palm side, at the knuckle line) is put on the axis"""
-    ctrl = CTRL[rig.name]; H = HUM[rig.name]
-    axis = Vector(axis).normalized(); n = Vector(n); n = (n - axis * n.dot(axis)).normalized()
-    d = axis.cross(n)
-    a_ = d.cross(n) if s_ == "R" else n.cross(d)
-    if a_.dot(axis) < 0: d = -d
-    L = (ctrl.BN["finger3-1." + s_].head_local - ctrl.BN["wrist." + s_].head_local).length
-    W_ = Vector(C) - d * 0.85 * L - n * hole
-    H.key_hand(s_, f, W_, d, n, pole=pole)
-    apply_pose(rig, s_, pose, f)
+RBAR = {}
+def pose_grip(rig, s_, f, C, axis, n, pose="wrap_grip", hole=None, pole=None):
+    """a calibrated wrap grip round a vertical cylinder (bar, pole) whose axis passes through C: the axis runs across
+    the palm inside the curled fingers (as the saw and file grips), thumb up, the fingers pointing along n"""
+    key = (rig.name, s_)
+    if key not in RBAR:
+        RBAR[key] = wrap_axis_rel(rig, s_, Vector((0, 0, 0)), axis_local=Vector((0, 0, 1)), fwd_local=Vector((1, 0, 0)))
+        clear_keys_at(rig, CAL)
+    X = Vector(n); X = (X - Vector(axis) * X.dot(Vector(axis))).normalized()
+    Kw = KM(Vector(C), X, Vector(axis))
+    key_prop_hand(CTRL[rig.name], s_, f, Kw, RBAR[key], pose=pose, pole=pole, search=False, tol_deg=40)
 
 def hold_bar(ctrl, s, f, proxy, z, pole):
     rig = ctrl.o; fs(f)
     C = Vector((proxy.location.x, proxy.location.y, z))
     sh = Wh(rig, "upperarm01." + s)
     appr = (C - sh); appr.z = 0; appr.normalize()
-    pose_grip(rig, s, f, C, (0, 0, 1), appr, pose="power_fist", hole=0.016, pole=pole)
+    pose_grip(rig, s, f, C, (0, 0, 1), appr, pose="wrap_grip", pole=pole)
 
 # ================================================================== S1-S3  CELL A (1-545): one place, no relocation.
 # He sits at the desk beside the cell door (facing the right wall, the bars at his right). The guard stands just outside
