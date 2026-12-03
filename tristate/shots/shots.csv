@@ -76,20 +76,20 @@ P2-15,0:43.2,2.39,LAB,CIN,ORBIT L around the bench,Two investigators in white co
 P2-16,0:45.6,1.71,LAB,MAC,MACRO PUSH on the tray,"Grey powder in a steel tray, fine and uniform like cement dust, a scoop resting in it.","phrase(text=""concrete powder"")",dry hiss,Some contain concrete powder
 P2-17,0:47.3,1.54,LAB,MAC,MACRO SLIDE to the next tray,The next tray: wood chips mixed into grey grit.,,crackle,and wood chips.
 P2-18,0:48.8,1.71,EXP,EXP,TOP-DOWN PUSH,"Blue-grey slab: a small clay figure on one side, an urn on the other; the figure is lifted away and the urn glows #E3FF00 alone.",,soft whoosh,Something has been delivered
-P2-18b,0:50.5,2.14,EXP,MAC,LOW CLOSE on the urn,"The #E3FF00 urn alone on the slab, close and low.",,soft whoosh,"in place of a person,"
+P2-18b,0:50.5,2.14,FUN,CIN,LOW 3/4 ON THE COUNTER,"A boxed container handed across a funeral-home counter from the director to a relative (hands and box at mid-shot, no faces).",,soft whoosh,"in place of a person,"
 P2-19,0:52.7,2.95,SHD,CIN,SLOW PULL-BACK down the aisle,The storage building: rows of covered shapes; the doorway light narrows as the door swings shut.,,"door groan, latch",and the delivery itself has helped
 P2-19b,0:55.6,2.95,SHD,MAC,MACRO on a tag,"A manila tag on a string on one covered shape, close.",,"door groan, latch",conceal what happened to the body.
 P2-20,0:58.6,1.71,EXP,EXP,TOP-DOWN CRANE IN,"Blue-grey slab: the whole chain laid out as small models - a house, a funeral home, a road, the crematory.",,low pulse,To understand how so
-P2-20b,1:00.3,2.14,EXP,EXP,CLOSE on the family house,"The family's house miniature at the start of the chain, close.",,low pulse,"many families could be deceived,"
+P2-20b,1:00.3,2.14,FUN,CIN,WIDE from the doorway,"A family at the funeral home's front counter, the director facing them (all side-on or from behind).",,low pulse,"many families could be deceived,"
 P2-21,1:02.4,2.05,EXP,EXP,TOP-DOWN TRACK along the road,A small hearse model travels the road from the funeral home to the crematory; its path draws in #E3FF00.,,"tick, engine-like hum",follow the journey they
-P2-21b,1:04.5,2.56,EXP,EXP,CLOSE on the crematory,"The crematory miniature at the end of the road, close.",,"tick, engine-like hum",thought their relatives were making.
+P2-21b,1:04.5,2.56,FUN,CIN,"LOW, hearse pulls out","Evening: a hearse pulls out of the funeral home's bay onto the street, headlights on.",,"tick, engine-like hum",thought their relatives were making.
 P2-22,1:07.0,2.39,FUN,CIN,SLOW ORBIT around the desk,Funeral home arrangement office: a couple sit across from the director; a brochure of urns between them.,,muffled voices,A family arranges a funeral.
 P2-23,1:09.4,1.71,FUN,MAC,MACRO PUSH on the form,"A cremation authorisation form on the desk, a pen resting on the signature line.","phrase(text=""cremation"")",pen tap,"If they choose cremation,"
 P2-24,1:11.1,3.12,FUN,CIN,TRACK at the loading bay,Funeral home garage at night: a covered stretcher rolled toward the rear door of a removal van.,,"wheels, van door",the funeral home may send the body
 P2-24b,1:14.3,3.12,FUN,MAC,LOW DETAIL on the stretcher,"The covered stretcher's wheels and sheet edge, low and close.",,"wheels, van door",to another business to carry it out.
 P2-25,1:17.4,3.0,EXP,EXP,TOP-DOWN PULL-OUT,"The crematory model at the centre; many small funeral-home models around it, each linked by a #E3FF00 line.",,lines draw,Tri-State does this work for funeral homes
 P2-26,1:20.4,2.89,MAP,MAP,MAP PULL-OUT over three states,"3D relief map: lines from Noble out to towns in Georgia, Tennessee and Alabama, yellow pins at each.","map(pin=""NOBLE, GA"", show=[""GEORGIA"", ""TENNESSEE"", ""ALABAMA""], spokes=True)",pins tick,"across Georgia, Tennessee and Alabama."
-P2-27,1:23.3,3.25,EXP,EXP,"TOP-DOWN, split",Blue-grey slab split in two: on the near side the small family figures and the funeral home lit; the far side dark.,,tone,The family deals with the funeral home.
+P2-27,1:23.3,3.25,FUN,CIN,SLOW PUSH on the director,"A funeral director on the phone at his desk in the arrangement office (side-on, mid-shot), a brochure of urns open in front of him.",,phone murmur,The family deals with the funeral home.
 P2-28,1:26.5,2.89,EXP,EXP,TOP-DOWN RACK to the far side,"Focus racks to the dark far side: the crematory model, now lit #E3FF00, hidden behind the funeral home.",,low hit,The crematory works behind it.
 P2-29,1:29.4,1.54,TSP,CIN,SLOW PUSH down the dirt track,"The long dirt track into the woods toward the crematory, no one on it.",,wind,That distance matters.
 P2-30,1:31.0,2.65,FUN,CIN,TRACK behind a driver,"A removal driver walks from the crematory door to the van, a small boxed container in his hand (back to camera).",,"gravel, van door",The people expecting ashes are not
@@ -97,7 +97,7 @@ P2-30b,1:33.6,2.65,FUN,CIN,WIDE on the van,"The removal van parked on the gravel
 P2-30c,1:36.3,2.65,FUN,CIN,PUSH on the open door,"The crematory door standing open, dark inside.",,"gravel, van door",body or collect the container afterward.
 P2-31,1:38.9,2.57,EXP,EXP,TOP-DOWN TRACK along the chain,Hands-free relay on the slab: the container passes figure to figure along the chain.,,ticks,They depend on everyone in between
 P2-32,1:41.5,1.61,EXP,EXP,TOP-DOWN PUSH on one tag,One small tag on the chain lit #E3FF00; everything else dims.,,"single tone, silence",to keep track
-P2-32b,1:43.1,2.14,EXP,EXP,PULL-OUT,All the tags on the chain; only one is lit.,,"single tone, silence",of the same person.
+P2-32b,1:43.1,2.14,FUN,MAC,MACRO on the signature,"A hand signs a release form on the funeral-home counter, sleeve in frame; the boxed container beside it.",,"single tone, silence",of the same person.
 P3-01,0:00.0,1.29,HOM,CIN,SLOW PUSH through a window,"A family house in Tennessee at dusk, autumn leaves on the lawn, one window lit.","date(day=""NOV"", year=""2001"")","wind, leaves","In November 2001,"
 P3-02,0:01.3,2.7,HOM,CIN,SLOW DOLLY along a hospital corridor,"An empty hospital corridor at night, a door half open with soft light beyond.","person(photo=None, name=""RONDAL DOUGLAS AKERS III"", role=""DIED NOV 2001, AGE 34"")",monitor beep fades,Rondal Douglas Akers the Third dies
 P3-02b,0:04.0,2.7,HOM,CIN,SLOW PUSH on the door,"The half-open hospital door, soft light beyond it.",,monitor beep fades,at thirty-four after a brief illness.
@@ -137,9 +137,9 @@ P3-23,1:22.6,2.46,CRE,MAC,MACRO PUSH on the sight glass,The retort open and firi
 P3-24,1:25.1,2.26,CRE,CIN,SLOW PULL-BACK,"The retort running, its glow on the cracked concrete floor; the investigators step back.",,furnace roar settles,This does not establish that
 P3-24b,1:27.3,2.71,CRE,MAC,MACRO on the panel,"The control panel lit: dials alive, indicator lamp on.",,furnace roar settles,the machine has always worked properly.
 P3-25,1:30.0,3.12,EXP,EXP,TOP-DOWN PUSH,"Blue-grey slab: a furnace model with a broken-link icon; the icon fades out, the furnace glows #E3FF00.",,tone,But it does undermine a simple explanation
-P3-25b,1:33.2,3.56,EXP,EXP,CLOSE on the flue,"The miniature's #E3FF00 flue stack, close: the furnace works.",,tone,in which a broken furnace makes cremation impossible.
+P3-25b,1:33.2,3.56,CRE,CIN,"HIGH CORNER, slow push","High in the corner: the technician beside the running retort, the chamber glowing orange through the open door.",,tone,in which a broken furnace makes cremation impossible.
 P3-26,1:36.7,2.27,EXP,EXP,TOP-DOWN TRACK,"The chain again: bodies arriving at the crematory model, one after another.",,ticks,And even a broken machine
-P3-26b,1:39.0,2.27,EXP,EXP,CLOSE on the hearses,"The line of hearse miniatures on the road, close.",,ticks,would leave another decision unexplained:
+P3-26b,1:39.0,2.27,TSP,CIN,WIDE at night,"Night: a hearse backed up to the crematory door, rear hatch open, the yard dark.",,ticks,would leave another decision unexplained:
 P3-27,1:41.2,2.09,MRG,CIN,SLOW PUSH on a shelf,"A shelf of identical black plastic containers, one lit at the end of the row. Hold. Silence.",,music drops; silence,why keep accepting bodies
 P3-27b,1:43.3,2.09,MRG,CIN,WIDE of the shelf room,"The storage building: the row of black containers on the shelf, covered shapes on the floor.",,music drops; silence,and returning supposed ashes?
 P4-01,0:00.0,3.0,OFF,CIN,SLOW PUSH over a desk,"An investigator's desk at night: ledgers, invoices and funeral-home paperwork spread under a lamp; a figure turns a page (side-on).",,"paper, clock","As investigators work backward through the business,"
@@ -158,17 +158,17 @@ P4-08,0:24.3,1.29,TSP,CIN,FAST PUSH,"Autumn on the property: brown leaves, the s
 P4-09,0:25.6,2.69,OFF,CIN,SLOW ORBIT,"A small federal field office front desk: a secretary takes a call, writing on a pad (side-on).","tag(text=""FBI FIELD OFFICE"")","phone, pen",the driver reported more bodies to
 P4-09b,0:28.3,3.13,OFF,MAC,MACRO on the pad,"The secretary's message pad and pen on the desk, close.",,"phone, pen",a secretary at a local FBI office.
 P4-10,0:31.4,2.7,EXP,EXP,TOP-DOWN TRACK,"Blue-grey slab: a #E3FF00 line runs phone -> FBI desk -> EPA office -> sheriff's star, and loops back.",,"line draw, loop tick",The information went to the EPA
-P4-10b,0:34.1,2.7,EXP,EXP,CLOSE on the FBI office,"The FBI field office miniature, the #E3FF00 line passing it.",,"line draw, loop tick",and back to the sheriff’s department.
+P4-10b,0:34.1,2.7,GOV,CIN,SLOW PUSH on the entrance,"A federal office building at dusk: the entrance and lit windows, a car pulling away.",,"line draw, loop tick",and back to the sheriff’s department.
 P4-11,0:36.8,2.92,EXP,EXP,TOP-DOWN PUSH,"The loop closes and fades; only the crematory model remains lit, still working.",,tone,It did not produce the search
-P4-11b,0:39.7,3.4,EXP,EXP,PULL-OUT,"The whole loop from above, every office dim except the crematory.",,tone,that finally exposed the property in February.
+P4-11b,0:39.7,3.4,TSP,CIN,WIDE through the pines,"The crematory at dusk, untouched: the yard quiet, the flue standing above the roof.",,tone,that finally exposed the property in February.
 P4-12,0:43.1,2.39,OFF,CIN,SLOW PUSH on a desk,A sheriff's office desk: a stack of message slips under a paperweight.,,clock,The warnings had reached authorities.
 P4-13,0:45.5,3.32,TSP,CIN,SLOW CRANE UP over the building,"The crematory at night, one window lit, a van backing up to the door.",,reverse beeper far off,They had not stopped the operation.
 P4-14,0:48.8,1.83,EXP,EXP,"TOP-DOWN, regulatory map",Blue-grey slab: licensed crematories as models inside a #E3FF00 outlined zone; Tri-State sits just outside the line.,,tone,Tri-State also occupied a
-P4-14b,0:50.6,2.28,EXP,EXP,CLOSE outside the line,"Tri-State's miniature alone, just outside the #E3FF00 licensing line.",,tone,gap in Georgia’s crematory rules.
+P4-14b,0:50.6,2.28,OFF,CIN,SLOW TRACK along the cabinets,"A state licensing office: filing cabinets of crematory licences, one drawer open, nothing filed for Tri-State.",,tone,gap in Georgia’s crematory rules.
 P4-15,0:52.9,2.57,EXP,EXP,TOP-DOWN TRACK,"Small family figures connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",,ticks,Because it worked through funeral homes
-P4-15b,0:55.5,2.57,EXP,EXP,CLOSE on the funeral homes,The small family figures beside the funeral-home miniatures.,,ticks,"rather than directly with the public,"
+P4-15b,0:55.5,2.57,FUN,CIN,WIDE from the doorway,A family at a funeral home's front counter; the director is the only business they deal with.,,ticks,"rather than directly with the public,"
 P4-16,0:58.1,2.7,EXP,EXP,TOP-DOWN PUSH,Small inspector figures visit each crematory inside the zone; none walk to Tri-State.,,footstep ticks,it fell outside the licensing and
-P4-16b,1:00.8,2.7,EXP,EXP,CLOSE on an inspector,A small inspector figure at a licensed crematory inside the zone.,,footstep ticks,inspection requirements applied to other crematories.
+P4-16b,1:00.8,2.7,TSP,CIN,LOW on the empty drive,"The dirt drive into Tri-State: no inspector's car, no visitors, the gate open on nothing.",,footstep ticks,inspection requirements applied to other crematories.
 P4-17,1:03.5,2.39,TSP,CIN,SLOW PUSH through trees,The crematory seen through dense pines from the road: almost hidden.,,wind,The business handling the bodies
 P4-17b,1:05.9,2.39,TSP,CIN,CLOSER through the trees,The crematory's roof and flue half hidden by pine trunks.,,wind,was precisely the part families
 P4-17c,1:08.2,2.39,TSP,CIN,HIGH OVER THE CANOPY,From above the pines: the buildings almost invisible in the woods.,,wind,were least likely to see.

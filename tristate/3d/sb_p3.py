@@ -291,14 +291,14 @@ def P3_25():
         if o.name.startswith(("chimney", "chim_leg", "guy")) and o.type == 'MESH':
             o.data.materials.clear(); o.data.materials.append(X.HOT)
     T.point("furnace_glow", (0.35, 0.2, 0.5), 40, (0.85, 1.0, 0.2), soft=0.3)
-    return dict(cams=[((1.6, -2.2, 1.3), (0, 0, 0.35), 35), ((0.9, -0.9, 1.2), (0.5, 0.3, 0.9), 40)], clip=False)
+    return dict(cams=[((1.6, -2.2, 1.3), (0, 0, 0.35), 35)], clip=False)
 
 
 def P3_26():
     chain_scene(hot=("crem",))
     for i, x in enumerate((-0.6, 0.6, 1.8)):
         X.hearse((x, -0.4, 0), 0.06, hot=False)
-    return dict(cams=[((1.0, -3.4, 4.2), (1.6, 0.2, 0.1), 36), ((-0.4, -1.6, 0.8), (0.6, -0.4, 0.1), 45)], clip=False)
+    return dict(cams=[((1.0, -3.4, 4.2), (1.6, 0.2, 0.1), 36)], clip=False)
 
 
 def P3_27():
@@ -308,3 +308,26 @@ def P3_27():
     T.spot("one_box", (0.4, 0.6, 2.4), (-0.06, 1.95, 0.88), 200, (1.0, 0.75, 0.45), 8)
     T.look((-1.5, 1.9, 0.9), 4, fill=0.12, moon=0.12)
     return dict(cams=[((-3.0, 0.6, 1.0), (0.2, 2.0, 0.85), 40, 2.4), ((3.0, -2.0, 1.5), (-1.0, 2.0, 0.8), 30)])
+
+
+def P3_25b():
+    """Hub v2 (no explainer runs): the technician closes the burner housing; behind him the retort runs."""
+    cre_open(lit=True)
+    stander("tech", (0.75, 2.85), -90, name="techn", look=(1.0, 2.4, 1.2),
+            act=lambda st: (st.hand("R", (0.95, 2.6, 1.2), elbow=(0.7, 0.2, -0.8)), st.hand("L", (1.2, 2.62, 1.05), elbow=(0.7, 0.2, -0.8))))
+    T.model("metal_toolbox", (0.2, 2.75, 0), 10, height=0.25)
+    T.spot("worklight", (-1.2, 3.6, 2.0), (0.8, 2.6, 1.1), 450, (1.0, 0.9, 0.7), 45, 0.7)
+    T.look((0.0, 1.8, 1), 5, fill=0.3, moon=0.25, key_from=(-2.5, 0.5, 1.5))
+    return dict(cams=[((-4.0, 3.2, 3.0), (0.6, 2.1, 0.9), 26)])
+
+
+def P3_26b():
+    """Night: a hearse backed up to the crematory door, rear hatch open, the yard dark."""
+    tsp()
+    d = bpy.data.objects.get("cr_door_hinge"); bpy.context.view_layer.update()
+    c = d.matrix_world.translation
+    TS.hearse((c.x + 0.6, c.y - 4.0, 0), -90, rear_open=1.0, name="night_hearse")
+    T.point("door_bulb", (c.x + 0.6, c.y - 0.25, 2.4), 60, (1.0, 0.7, 0.35), soft=0.1)
+    T.spot("hearse_key", (c.x + 5.0, c.y - 2.0, 3.2), (c.x + 0.6, c.y - 3.0, 0.9), 900, (0.85, 0.9, 1.0), 45, 0.6)
+    T.look((c.x, c.y - 3, 1), 8, fill=0.35, moon=0.4)
+    return dict(cams=[((c.x + 5.8, c.y - 5.0, 1.5), (c.x + 0.5, c.y - 2.4, 1.0), 30)])

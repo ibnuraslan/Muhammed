@@ -63,7 +63,11 @@ def run(base):
     fn = getattr(mod, base.replace("-", "_"))
     t0 = time.time()
     spec = fn()
-    ids = [i for i in ROWS if i == base or (i.startswith(base) and len(i) == len(base) + 1)]
+    if base[-1].isalpha():               # a second shot with its own scene (own function, e.g. P2_18b)
+        ids = [base]
+    else:
+        ids = [i for i in ROWS if i == base or (i.startswith(base) and len(i) == len(base) + 1
+                                                 and not hasattr(mod, i.replace("-", "_")))]
     cams = spec["cams"]
     lo, hi = spec.get("luma", (24.0, 30.0))
     if ROWS[base]["kind"] in ("CIN", "MAC"):
@@ -76,8 +80,13 @@ def run(base):
               (dict(start=25, depth=90, amount=0.35) if far else dict(start=7, depth=45, amount=0.5)))
     gk.update(spec.get("grade", {}))
     T.grade(**gk)
+    for o in bpy.data.objects:                 # lamps never show as glowing balls in frame
+        if o.type == 'LIGHT':
+            o.visible_camera = False
     for k, sid in enumerate(sorted(ids)):
         c = cams[k] if k < len(cams) else alt_cam(cams[0], k)
+        if base[-1].isalpha():
+            c = cams[0]
         cam = T.camera(c[0], c[1], lens=c[2], fstop=c[3] if len(c) > 3 else None)
         bad = cam_inside(c[0])
         if bad:

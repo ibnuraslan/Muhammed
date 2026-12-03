@@ -56,10 +56,10 @@ def P2_04():
 
 def P2_05():
     kit()
-    stander("worker", (2.3, 0.7), 10, name="cash", look=(3.0, 0.6, 1.4),
-            act=lambda st: st.hand("R", (2.55, 0.86, 1.62), elbow=(0.8, 0.1, -0.6)))
-    T.look((2.3, 0.7, 1), 5, **NIGHT)
-    return dict(cams=[((0.2, -1.6, 1.55), (2.4, 0.8, 1.3), 32)])
+    stander("worker", (2.0, 0.05), 10, name="cash", look=(3.0, 0.2, 1.4), act=lambda st: st.phone("R", phone_prop()))
+    T.area("cash_soft", (0.6, -1.4, 2.3), (2.0, 0.1, 1.3), 2.5, 120, (1.0, 0.75, 0.48))
+    T.look((2.0, 0.1, 1), 5, fill=0.45, moon=0.35)
+    return dict(cams=[((0.0, -2.1, 1.55), (2.1, 0.2, 1.3), 32)])
 
 
 def P2_06():
@@ -140,7 +140,21 @@ def P2_12():
 
 def P2_13():
     tsp(); T.look((0, 0, 2), 14, **DUSK)
-    return dict(cams=[((-9.0, -19.0, 1.6), (1.0, 0.0, 3.0), 40), ((2.8, -6.4, 1.4), (1.5, -3.5, 1.1), 50, 4.0)])
+    bpy.data.objects["cr_door_hinge"].rotation_euler.z = 0.0
+    d = bpy.data.objects.get("cr_door"); bpy.context.view_layer.update()
+    c = d.matrix_world.translation
+    trim = T.mat("door_frame", (0.16, 0.15, 0.14), 0.5, 0.6)
+    for dx in (-0.64, 0.64):
+        T.box("door_jamb", (c.x + dx, c.y - 0.04, 1.08), (0.08, 0.1, 2.16), trim, bevel=0.006)
+    T.box("door_head", (c.x, c.y - 0.04, 2.16), (1.36, 0.1, 0.08), trim, bevel=0.006)
+    T.box("door_kick", (c.x, c.y - 0.05, 0.16), (1.1, 0.008, 0.28), T.mat("kick_steel", (0.4, 0.4, 0.38), 0.35, 1.0))
+    T.box("door_slab", (c.x, c.y - 0.03, 1.05), (1.16, 0.05, 2.08),
+          T.tex("metal_plate", scale=1.0, tint=(0.55, 0.6, 0.62), name="door_steel_lit"), bevel=0.006)
+    for zz in (0.55, 1.55):
+        T.box("door_rib", (c.x, c.y - 0.058, zz), (1.0, 0.006, 0.02), T.mat("door_rib", (0.25, 0.26, 0.25), 0.5, 0.6))
+    T.box("door_lever", (c.x + 0.4, c.y - 0.1, 1.02), (0.14, 0.03, 0.025), T.mat("chrome", (0.6, 0.58, 0.55), 0.25, 1.0), bevel=0.006)
+    T.spot("door_key", (c.x + 1.8, c.y - 3.0, 2.8), (c.x, c.y, 1.1), 500, (1.0, 0.8, 0.55), 30, 0.5)
+    return dict(cams=[((-9.0, -19.0, 1.6), (1.0, 0.0, 3.0), 40), ((c.x + 1.0, c.y - 3.2, 1.4), (c.x, c.y, 1.1), 40, 4.0)])
 
 
 def P2_14():
@@ -189,7 +203,7 @@ def P2_18():
     X.slab((6, 4))
     X.figure("civil", (-0.7, 0, 0), 0, scale=1.0, name="person")
     u = SS.urn((0.8, 0, 0), s=3.0); X.paint([u] + list(u.children_recursive), hot=True)
-    return dict(cams=[((0.1, -3.4, 1.7), (0.0, 0.0, 0.75), 35), ((1.9, -1.3, 0.7), (0.8, 0.0, 0.4), 45, 2.4)], clip=False)
+    return dict(cams=[((0.1, -3.4, 1.7), (0.0, 0.0, 0.75), 35)], clip=False)
 
 
 def chain_scene(hot=()):
@@ -210,14 +224,14 @@ def P2_19():
 
 def P2_20():
     chain_scene()
-    return dict(cams=[((-0.5, -5.6, 4.2), (-0.5, 0.6, 0.0), 30), ((-3.9, -1.0, 1.0), (-4.6, 0.6, 0.25), 40)], clip=False)
+    return dict(cams=[((-0.5, -5.6, 4.2), (-0.5, 0.6, 0.0), 30)], clip=False)
 
 
 def P2_21():
     chain_scene()
     X.hearse((1.2, -0.4, 0), 0.07, hot=True, rz=0)
     X.line((-1.0, -0.4), (1.0, -0.4), z=0.02)
-    return dict(cams=[((0.2, -2.2, 1.8), (1.0, 0.0, 0.1), 40), ((2.8, 0.1, 0.9), (3.6, 1.8, 0.25), 40)], clip=False)
+    return dict(cams=[((0.2, -2.2, 1.8), (1.0, 0.0, 0.1), 40)], clip=False)
 
 
 def P2_22():
@@ -277,11 +291,6 @@ def split_scene(lit_far=False):
         T.spot("near_only", (-2, -4, 6), (-1.6, -1, 0), 2500, (0.9, 0.95, 1.0), 40)
 
 
-def P2_27():
-    split_scene(False)
-    return dict(cams=[((-0.6, -3.4, 2.8), (0.2, 0.0, 0.2), 36)], clip=False)
-
-
 def P2_28():
     split_scene(True)
     return dict(cams=[((-0.6, -3.4, 2.8), (2.4, 1.4, 0.2), 45, 1.6)], clip=False)
@@ -293,19 +302,26 @@ def P2_29():
 
 
 def P2_30():
-    """A removal driver carries a small boxed container out of the crematory door toward the van (back to camera)."""
+    """A removal driver walks from the crematory door to the white cargo van (side door open), the boxed container
+    carried in one hand at his side (back to camera)."""
+    import poses as PO
     tsp()
     h = bpy.data.objects.get("cr_door_hinge")
     if h:
         h.rotation_euler.z = math.radians(-95)
-    TS.van((-2.0, -9.5, 0), 0, color=(0.86, 0.86, 0.85), name="removal")
-    f = walker("official", (0.6, -5.6), 225, 0.3, name="driver")
-    def mk():
-        b_ = T.box("carried_box", (0, 0, 0), (0.2, 0.14, 0.22), T.mat("black_plastic", (0.02, 0.02, 0.022), 0.4, coat=0.3), bevel=0.008)
-        return b_
-    f["st"].carry_bag("R", mk, full=0.2)
-    T.look((0.5, -6, 1), 8, **DUSK)
-    return dict(cams=[((2.2, -4.1, 1.7), (-1.5, -8.0, 1.0), 30), ((-7.5, -14.0, 1.8), (-2.0, -9.5, 1.0), 30),
+    vn = TS.van((-2.0, -9.5, 0), 200, color=(0.86, 0.86, 0.85), side_open=1.0, name="removal")
+    def pose(st):
+        st.walk(0.25, stride=20)
+        PO.arm_down(st.m.h, "R", out=0.14, fwd=0.02, bend=6); PO.grip(st.m.h, "R", 0.9)
+    f = T.person("official", (0.2, -6.0), 228, name="driver", act=pose)
+    bpy.context.view_layer.update()
+    w = f["st"].wrist("R")
+    rt = V((math.cos(math.radians(138)), math.sin(math.radians(138)), 0)) * 0.07
+    T.box("carried_box", (w.x + rt.x * 1.6, w.y + rt.y * 1.6, w.z - 0.15), (0.14, 0.2, 0.22), T.mat("black_plastic", (0.02, 0.02, 0.022), 0.4, coat=0.3),
+          bevel=0.008, rot=(0, 0, math.radians(228)))
+    T.spot("van_cool", (1.0, -5.0, 3.0), (-2.0, -9.0, 1.1), 1000, (0.85, 0.9, 1.0), 40, 0.6)
+    T.look((0.0, -7, 1), 8, **DUSK)
+    return dict(cams=[((2.4, -3.95, 1.7), (-1.6, -8.6, 1.0), 30), ((-6.5, -6.0, 1.5), (-2.0, -9.5, 1.0), 30),
                       ((3.2, -7.4, 1.6), (1.5, -3.5, 1.2), 34)])
 
 
@@ -329,4 +345,87 @@ def P2_32():
         c = T.box(f"ctag{i}", (x, 0, 0.36), (0.16, 0.01, 0.28), m, rot=(0, 0, math.radians((i - 2) * 9)), bevel=0.01)
         T.cyl(f"ctag_str{i}", (x, 0, 0.56), 0.003, 0.14, X.CLAY, verts=6)
         T.cyl(f"ctag_eye{i}", (x, -0.008, 0.47), 0.012, 0.004, X.CLAY, verts=16, rot=(math.pi / 2, 0, 0))
-    return dict(cams=[((0.4, -1.4, 0.55), (0.0, 0.0, 0.38), 45, 2.8), ((0, -2.8, 1.2), (0, 0, 0.35), 35)], clip=False)
+    return dict(cams=[((0.4, -1.4, 0.55), (0.0, 0.0, 0.38), 45, 2.8)], clip=False)
+
+
+# ---- funeral-home front counter (hub v2: cinematic beats in place of explainer runs)
+CTR = (9.5, -1.8)
+
+
+def counter(lamp=True):
+    """A reception counter in the funeral home's office: panelled wood front, a darker top, a lamp and a card stand."""
+    fun()
+    wood = T.tex("dark_wooden_planks", scale=1.2, name="ctr_wood"); top = T.mat("ctr_top", (0.12, 0.08, 0.05), 0.35, coat=0.4)
+    x, y = CTR
+    T.box("counter_body", (x, y, 0.5), (2.4, 0.6, 1.0), wood, bevel=0.01)
+    T.box("counter_top", (x, y, 1.02), (2.5, 0.66, 0.04), top, bevel=0.008)
+    for k in range(4):
+        T.box("counter_panel", (x - 0.9 + k * 0.6, y - 0.305, 0.5), (0.5, 0.01, 0.8), top, bevel=0.004)
+    if lamp:
+        T.model("desk_lamp_arm_01", (x + 0.95, y + 0.12, 1.04), 200, height=0.4)
+    T.point("ctr_lamp", (x + 0.85, y + 0.0, 1.35), 25, (1.0, 0.68, 0.35), soft=0.05)
+    T.area("ctr_fill", (x + 1.5, y - 2.2, 2.5), (x, y, 1.0), 2.5, 90, (1.0, 0.78, 0.5))
+    return x, y
+
+
+def ctr_box(loc, name="ctr_container"):
+    return T.box(name, loc, (0.2, 0.15, 0.22), T.mat("black_plastic", (0.02, 0.02, 0.022), 0.4, coat=0.3), bevel=0.008)
+
+
+def phone_prop(name="phone"):
+    return T.box(name, (0, 0, 0), (0.012, 0.036, 0.09), T.mat("phone_black", (0.02, 0.02, 0.025), 0.3), bevel=0.006)
+
+
+def P2_18b():
+    x, y = counter(lamp=False)
+    ctr_box((x - 0.05, y + 0.02, 1.15))
+    stander("official", (x + 0.15, y + 0.6), -90, name="director",
+            act=lambda st: st.hand("R", (x + 0.07, y + 0.03, 1.13), elbow=(0.7, 0.2, -0.8)))
+    stander("civil", (x - 0.25, y - 0.6), 90, name="relative",
+            act=lambda st: st.hand("R", (x - 0.17, y - 0.03, 1.13), elbow=(0.7, -0.2, -0.8)))
+    T.look((x, y, 1.1), 3, fill=0.4, moon=0.3)
+    return dict(cams=[((x + 1.7, y - 0.3, 1.3), (x, y, 1.12), 40, 2.8)])
+
+
+def P2_20b():
+    x, y = counter()
+    stander("official", (x + 0.2, y + 0.75), -90, name="director", look=(x, y - 0.8, 1.5))
+    for i, (dx, role) in enumerate(((-0.45, "civil"), (0.15, "worker"))):
+        stander(role, (x + dx, y - 0.85), 90, name=f"fam{i}", look=(x + 0.2, y + 0.75, 1.5))
+    T.look((x, y, 1.1), 4, fill=0.4, moon=0.3)
+    return dict(cams=[((x + 3.4, y - 3.6, 1.7), (x - 0.2, y + 0.1, 1.1), 30)])
+
+
+def P2_21b():
+    from sb_p3 import fhx
+    fhx()
+    h = TS.hearse((3.0, -4.6, 0), 205)
+    for s_ in (-1, 1):
+        T.spot(f"hearse_hl{s_}", (3.0 - 2.7 * math.cos(math.radians(205)) + s_ * 0.3, -4.6 - 2.7 * math.sin(math.radians(205)), 0.8),
+               (-3.0, -8.5, 0.0), 300, (1.0, 0.9, 0.7), 40, 0.5)
+    T.look((3, -4.6, 1), 10, sun_e=0.6, sun_dir=(4, 250))
+    return dict(cams=[((-2.8, -9.2, 0.6), (2.6, -4.4, 1.0), 30)])
+
+
+def P2_27():
+    fun()
+    stander("official", (12.2, 1.25), 200, name="director", look=(10.5, 0.4, 1.3), act=lambda st: st.phone("R", phone_prop()))
+    T.look((11.6, 1.0, 1.2), 4, fill=0.35, moon=0.3)
+    return dict(cams=[((9.0, -1.4, 1.45), (11.8, 1.1, 1.25), 34)])
+
+
+def P2_32b():
+    import poses as PO
+    x, y = counter(lamp=False)
+    T.sheet_of_paper("release_form", (x - 0.25, y - 0.05, 1.042), 10, "form", 2)
+    ctr_box((x + 0.25, y + 0.05, 1.15))
+    f = stander("civil", (x - 0.25, y - 0.6), 90, name="signer",
+                act=lambda st: (st.hand("R", (x - 0.2, y - 0.08, 1.1), elbow=(0.7, -0.2, -0.8)), PO.grip(st.m.h, "R", 0.75)))
+    bpy.context.view_layer.update()
+    w = f["st"].wrist("R"); tgt = V((x - 0.2, y - 0.08, 1.1)); d = tgt - w; d.z = 0; d.normalize()
+    tip = V((tgt.x + d.x * 0.07, tgt.y + d.y * 0.07, 1.046)); top = tip - d * 0.05 + V((0, 0, 0.13))
+    ax = top - tip
+    pen = T.cyl("pen", tuple((tip + top) / 2), 0.0045, ax.length, T.mat("pen_black", (0.02, 0.02, 0.02), 0.3), verts=10)
+    pen.rotation_euler = ax.to_track_quat('Z', 'Y').to_euler()
+    T.look((x, y, 1.05), 2, fill=0.4, moon=0.3)
+    return dict(cams=[((x + 0.55, y - 0.75, 1.5), (x - 0.18, y - 0.05, 1.05), 45, 2.8)])

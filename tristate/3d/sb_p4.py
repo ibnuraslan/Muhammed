@@ -125,12 +125,12 @@ def warn_loop(hot_last=False):
 
 def P4_10():
     warn_loop(False)
-    return dict(cams=[((0, -4.8, 6.8), (0, 0.0, 0), 32), ((-0.4, -0.6, 1.2), (-1.0, 1.4, 0.5), 40)], clip=False)
+    return dict(cams=[((0, -4.8, 6.8), (0, 0.0, 0), 32)], clip=False)
 
 
 def P4_11():
     warn_loop(True)
-    return dict(cams=[((0.2, -3.4, 3.4), (0.0, -1.4, 0.1), 40), ((0, -4.8, 6.8), (0, 0, 0), 32)], clip=False)
+    return dict(cams=[((0.2, -3.4, 3.4), (0.0, -1.4, 0.1), 40)], clip=False)
 
 
 def P4_12():
@@ -175,17 +175,17 @@ def zone_scene(inspectors=False, families=False):
 
 def P4_14():
     zone_scene()
-    return dict(cams=[((0, -5.0, 7.0), (0, 0.2, 0), 34), ((4.4, -2.6, 1.2), (3.6, -1.4, 0.2), 40)], clip=False)
+    return dict(cams=[((0, -5.0, 7.0), (0, 0.2, 0), 34)], clip=False)
 
 
 def P4_15():
     zone_scene(families=True)
-    return dict(cams=[((3.0, -4.8, 4.6), (2.8, 0.1, 0), 32), ((2.0, -0.6, 0.9), (2.0, 1.2, 0.1), 40)], clip=False)
+    return dict(cams=[((3.0, -4.8, 4.6), (2.8, 0.1, 0), 32)], clip=False)
 
 
 def P4_16():
     zone_scene(inspectors=True)
-    return dict(cams=[((-1.6, -3.6, 4.8), (-1.2, 0.8, 0), 36), ((-3.0, -0.4, 0.6), (-3.3, 0.8, 0.1), 45)], clip=False)
+    return dict(cams=[((-1.6, -3.6, 4.8), (-1.2, 0.8, 0), 36)], clip=False)
 
 
 def P4_17():
@@ -337,3 +337,69 @@ def P4_31():
     TS.tag("exp_tag", (1.5, -0.85, 0.08), accent=True); bpy.data.objects["exp_tag"].scale = (2, 2, 2)
     X.line((-1.2, 0.0), (0.9, 0.0), z=0.03)
     return dict(cams=[((0, -3.6, 3.6), (0, 0.1, 0.1), 34), ((1.2, -2.8, 1.5), (-0.3, 0.3, 0.25), 32)], clip=False)
+
+
+# ---- hub v2: no more than two explainer shots in a row; these second shots are cinematic
+def P4_10b():
+    from sb_p3 import fhx
+    fhx()
+    names = set()
+    for o in bpy.data.objects:
+        if o.name.startswith("hearse") and o.parent is None:
+            names |= {c.name for c in o.children_recursive} | {o.name}
+    for n in names:
+        if n in bpy.data.objects:
+            bpy.data.objects.remove(bpy.data.objects[n], do_unlink=True)
+    TS.patrol_car((-5.0, -5.5, 0), 15, lights_on=False, name="sheriff_car")
+    T.cyl("lot_pole", (-7.5, -3.5, 3.0), 0.07, 6.0, T.mat("pole_grey", (0.3, 0.3, 0.3), 0.5, 0.8), verts=12)
+    T.spot("lot_light", (-7.3, -3.6, 5.9), (-5.0, -5.5, 0.0), 1500, (1.0, 0.8, 0.55), 70, 0.5)
+    T.look((-3, -3, 1.5), 12, fill=0.3, moon=0.35)
+    return dict(cams=[((-13.0, -14.0, 1.6), (-3.0, -1.0, 2.2), 30)])
+
+
+def P4_11b():
+    tsp(); T.look((0, 0, 2), 14, **DUSK)
+    return dict(cams=[((-6.5, -24.0, 1.3), (0.0, -2.0, 2.5), 35, 6.0)])
+
+
+def file_cabinet(x, y, open_k=None, name="fcab"):
+    """A four-drawer steel filing cabinet against the +x wall (fronts facing -x): drawer fronts, pull handles,
+    label holders; open_k pulls one drawer out with hanging folders in it."""
+    body = T.mat("cab_steel", (0.42, 0.44, 0.43), 0.45, 0.5); dk = T.mat("cab_dark", (0.08, 0.08, 0.08), 0.5)
+    chrome = T.mat("chrome", (0.6, 0.58, 0.55), 0.25, 1.0); mn = T.mat("manila", (0.6, 0.5, 0.3), 0.8)
+    W, D, H = 0.47, 0.62, 1.32
+    T.box(name, (x + D / 2, y, H / 2), (D, W, H), body, bevel=0.01)
+    for k in range(4):
+        z = 0.2 + k * 0.315; dx = -0.42 if k == open_k else 0.0
+        T.box(name + "_front", (x - 0.012 + dx, y, z), (0.025, W - 0.03, 0.29), body, bevel=0.006)
+        T.box(name + "_pull", (x - 0.04 + dx, y, z + 0.06), (0.02, 0.14, 0.025), chrome, bevel=0.006)
+        T.box(name + "_label", (x - 0.027 + dx, y, z + 0.1), (0.004, 0.08, 0.04), T.mat("label_white", (0.75, 0.73, 0.68), 0.8))
+        if k == open_k:
+            T.box(name + "_drawer", (x + dx / 2 + 0.0, y, z - 0.02), (0.42, W - 0.06, 0.25), dk)
+            for f in range(14):
+                T.box(name + "_folder", (x - 0.38 + f * 0.028, y, z + 0.06), (0.008, W - 0.1, 0.24 - (f % 3) * 0.02), mn)
+    T.box(name + "_toe", (x + 0.05, y, 0.03), (0.06, W - 0.04, 0.06), dk)
+
+
+def P4_14b():
+    off()
+    for k, y in enumerate((-0.9, -0.42, 0.06, 0.54)):
+        file_cabinet(2.86, y, open_k=2 if k == 2 else None, name=f"fcab{k}")
+    T.spot("cab_light", (1.0, -1.2, 2.5), (2.8, -0.2, 0.9), 300, (1.0, 0.8, 0.55), 40, 0.5)
+    T.look((2.5, -0.2, 1.0), 3, fill=0.35, moon=0.3)
+    return dict(cams=[((0.6, -2.0, 1.35), (2.8, -0.1, 0.85), 32)])
+
+
+def P4_15b():
+    from sb_p2 import counter
+    x, y = counter()
+    stander("official", (x + 0.2, y + 0.75), -90, name="director", look=(x, y - 0.8, 1.5))
+    for i, (dx, role) in enumerate(((-0.4, "civil"), (0.2, "civil"))):
+        stander(role, (x + dx, y - 0.85), 90, name=f"fam{i}", look=(x + 0.2, y + 0.75, 1.5))
+    T.look((x, y, 1.1), 4, fill=0.4, moon=0.3)
+    return dict(cams=[((x - 1.0, y - 3.4, 1.65), (x + 0.15, y + 0.3, 1.3), 34)])
+
+
+def P4_16b():
+    tsp(); T.look((0, -20, 1), 14, **MORN)
+    return dict(cams=[((-2.5, -36.0, 0.45), (-4.0, -12.0, 1.2), 35)])
