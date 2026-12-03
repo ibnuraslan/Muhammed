@@ -1127,7 +1127,8 @@ TILE_TEXT = False      # hub: no words in 3D; tile labels go in as post overlays
 TILE_ICON = {"THREAT": "letter", "THREATS": "letter", "HOSTILITY": "letter", "ARGUMENTS": "letter", "LETTER": "letter",
              "NEIGHBOUR": "house", "NEIGHBOURS": "house", "POISON": "flask", "THALLIUM": "flask", "CHEMISTRY": "flask",
              "OPPORTUNITY": "key", "WITNESS": "eye", "BOOKLET": "book", "BOTTLES": "bottle", "NOTEBOOK": "notebook", "TL": "flask",
-             "BROWN BOTTLE": "brown", "FILES": "book", "CAPPER": "capper", "CAPS": "cap"}
+             "BROWN BOTTLE": "brown", "FILES": "book", "CAPPER": "capper", "CAPS": "cap",
+             "KNOWLEDGE": "book", "DISCOVERIES": "brown"}
 
 
 def tile(name, loc, text="", size=(0.6, 0.6, 0.08), hot_=False, dim=False, font_size=0.22, icon_scale=None):

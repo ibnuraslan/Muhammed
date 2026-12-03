@@ -46,7 +46,7 @@ def s01(out):
     court_people(C)
     j = tk.Fig("judge", "man", "suit_grey")
     tk.seat(j, (0, 5.0, 1.0), -90, lean=6, feet_fwd=0.35, look=(0, 0, 1.4))
-    rk.camera((-4.5, -6.5, 5.0), (0, 2.5, 0.8), lens=26)
+    rk.camera((-4.5, -6.5, 2.9), (0, 2.5, 1.0), lens=26)
     return finish(out, center=(0, 1, 0), extent=12, fig_target=(0, 1, 1), luma=15)
 
 
@@ -69,7 +69,7 @@ def s03(out):
         a0 = 2 * math.pi * i / 24; a1 = a0 + math.pi / 24
         T.cyl("dash", (math.cos(a0) * 0.85, math.sin(a0) * 0.6, 0.01), (math.cos(a1) * 0.85, math.sin(a1) * 0.6, 0.01), 0.012,
               T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6), verts=8)
-    rk.camera((0, -2.0, 1.4), (0, 0, 0.25), lens=40)
+    rk.camera((0, -2.9, 1.9), (0, 0, 0.25), lens=40)
     return exp_finish(out)
 
 
@@ -90,8 +90,8 @@ def s04(out):
 def s05(out):
     T.exp_slab()
     for i, lab in enumerate(("OPPORTUNITY", "THREATS", "KNOWLEDGE", "DISCOVERIES")):
-        T.tile(f"k{i}", (-0.45 + (i % 2) * 0.92, 0.22 - (i // 2) * 0.44, 0), lab, size=(0.9, 0.42, 0.08), hot_=True, font_size=0.08)
-    rk.camera((0, -1.8, 1.7), (0, 0, 0), lens=40)
+        T.tile(f"k{i}", (-0.47 + (i % 2) * 0.94, 0.23 - (i // 2) * 0.46, 0), lab, size=(0.9, 0.42, 0.08), hot_=True, font_size=0.08)
+    rk.camera((0, -2.6, 2.4), (0, 0, 0), lens=40)
     return exp_finish(out)
 
 
@@ -103,7 +103,8 @@ def s06(out):
         if o.name.startswith("juror0"):
             pass
     fp = tk.Fig("foreperson", "man", "suit_grey").place((-5.2, 2.75, 0.0), 90).stand(weight="L", look=(0, 0))
-    fp.reach("R", (-4.85, 2.65, 1.15), elbow=(0.5, 0.5, -1))
+    fp.reach("R", (-4.88, 2.62, 1.1)); fp.reach("L", (-4.88, 2.88, 1.08))      # folded verdict form held in front
+    T.box("verdict_form", (-4.86, 2.75, 1.1), (0.02, 0.22, 0.14), rk.mat("form_paper", (0.88, 0.87, 0.82), 0.7), rot=(0, math.radians(-15), 0))
     rk.camera((-2.0, -2.5, 1.7), (-4.8, 1.6, 1.2), lens=34)
     return finish(out, center=(-4.5, 1, 0), extent=6, fig_target=(-4.6, 2.0, 1.2), luma=15)
 
@@ -121,8 +122,10 @@ def s08(out):
     T.exp_slab()
     dark = rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7)
     for i in range(7):
-        T.pawn(f"fp{i}", (-1.5 + i * 0.5, 0, 0), hot_=(i != 0), s=1.6)
-    rk.camera((0, -2.4, 1.6), (0, 0, 0.2), lens=38)
+        p_ = T.pawn(f"fp{i}", (-1.5 + i * 0.5, 0, 0), hot_=(i != 0), s=1.6)
+        if i == 0:
+            T.set_obj_mat(p_, dark)
+    rk.camera((0, -3.6, 2.0), (0, 0, 0.2), lens=38)
     return exp_finish(out)
 
 
