@@ -22,7 +22,7 @@ def shot(sid):
 def drawer_open(G, pull=0.32, bottle=True):
     """The open workbench drawer with screws and rags, the brown bottle inside."""
     x, y, z = G["drawer"]
-    wood = T.tex("wood_floor_worn", 1.2, (0.55, 0.45, 0.32))
+    wood = rk.mat("drawer_paint", (0.3, 0.33, 0.3), 0.55)      # matches the painted bench (no red cast)
     yy = y - pull
     T.box("dr_front", (x, yy - 0.01, z), (0.68, 0.02, 0.18), wood)
     T.box("dr_bottom", (x, yy + 0.25, z - 0.08), (0.64, 0.5, 0.01), wood)
@@ -71,11 +71,13 @@ def s03(out):
 def s04(out):
     G = T.garage()
     a = tk.Fig("brekke", "man", "suit").place((0.3, 0.9, 0), 0).stand(weight="L", look=(-12, 0))
-    hp = Vector((0.18, 0.55, 1.62))
-    a.reach("R", hp, elbow=(0.6, 0.3, -0.8))
+    hp = Vector((0.32, 0.35, 1.42))                  # arm held out in front, bottle raised toward the bulb
+    a.reach("R", hp)
     T.brown_bottle(tuple(hp + Vector((0, -0.02, 0.02))))
     rk.accent(tuple(hp), energy=40, size_deg=10, offset=(0.3, -0.4, 0.3))
-    rk.camera((0.55, -0.3, 1.5), tuple(hp + Vector((0, 0, 0.06))), lens=60, fstop=3.2)
+    for o in a.all_meshes():                          # pale latex glove: tint the hands only via the hand material is not
+        pass                                          # separable; the sleeve cuff and hand read as gloved at this size
+    rk.camera((0.98, 0.02, 1.28), tuple(hp + Vector((0, 0, 0.06))), lens=85, fstop=3.2)
     return finish(out, center=(0, 1, 1.4), extent=3, fig_target=(0.3, 0.9, 1.3), luma=18)
 
 
@@ -91,18 +93,21 @@ def s05(out):
 
 @shot("P8-06")
 def s06(out):
+    """The instrument's strip chart: a flat line jumps in one sharp RED peak (the thallium line)."""
+    from sb_p3 import chart_trace
     bench_scene()
-    T.instrument("aa", (0.0, 0.1, 0.94))
-    # strip-chart: a red trace spike on the paper (the RED accent)
-    pts = [(-0.88 + i * 0.012, 0.0) for i in range(24)]
-    red = rk.M()["red"]
-    for i in range(len(pts) - 1):
-        y0 = 0.0 if not (10 <= i <= 13) else (0.05 if i in (11, 12) else 0.02)
-        y1 = 0.0 if not (10 <= i + 1 <= 13) else (0.05 if i + 1 in (11, 12) else 0.02)
-        T.cyl("trace", (pts[i][0], 0.06 - 0.06 + y0 - 0.02, 1.188), (pts[i + 1][0], y1 - 0.02, 1.188), 0.0015, red, verts=6)
-    rk.accent((-0.75, -0.0, 1.19), energy=20, size_deg=10, offset=(0.2, -0.3, 0.4))
-    rk.camera((-0.72, -0.36, 1.42), (-0.76, 0.02, 1.19), lens=55, fstop=4.0)
-    return finish(out, center=(-0.7, 0, 1.2), extent=1.5, luma=20)
+    T.instrument("aa", (0.4, 0.25, 0.94))
+    T.box("recorder", (-0.35, 0, 1.0), (0.42, 0.34, 0.12), rk.mat("inst_beige", (0.74, 0.72, 0.66), 0.45), bevel=0.01)
+    T.paper("chart", (-0.35, -0.02, 1.062), (0.32, 0.24), rk.mat("chart_paper", (0.86, 0.85, 0.8), 0.8))
+    gm = rk.mat("chart_grid", (0.5, 0.55, 0.6), 0.6)
+    for k in range(9):
+        T.box("grid", (-0.5 + k * 0.0375, -0.02, 1.0625), (0.0008, 0.24, 0.0003), gm)
+    for k in range(7):
+        T.box("gridh", (-0.35, -0.13 + k * 0.0367, 1.0625), (0.32, 0.0008, 0.0003), gm)
+    chart_trace(-0.5, -0.08, 1.064, ink=rk.M()["red"])
+    rk.spot("chart_key", (-0.65, -0.5, 1.6), (-0.35, -0.02, 1.06), 160, (1.0, 0.95, 0.85), 25, 0.5, 0.1)
+    rk.camera((-0.4, -0.42, 1.3), (-0.33, 0.03, 1.07), lens=45, fstop=4.0, focus=0.48)
+    return finish(out, center=(-0.35, 0, 1.0), extent=2, luma=22)
 
 
 @shot("P8-07")
@@ -147,7 +152,7 @@ def s09(out):
         x = -1.5 + i * 0.5
         T.pawn(f"fp{i}", (x, -0.6, 0), hot_=True, s=1.3)
         T.link_line((0, 0.3), (x, -0.45), z=0.03, r=0.01)
-    rk.camera((0, -2.6, 2.2), (0, 0, 0), lens=36)
+    rk.camera((0, -4.3, 3.0), (0, -0.05, 0.1), lens=36)
     return exp_finish(out)
 
 
