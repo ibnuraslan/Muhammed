@@ -437,7 +437,7 @@ PARTS[8] = dict(title="The drawer", shots=[
     S("and their Coca-Cola.", "EXP", "EXP", "TOP-DOWN, link to bottles",
       "And to the bottle carrier. All three links meet at the brown bottle.", "", "tick; drop"),
     S("chemistry equipment", "TGA", "CIN", "TRACK along the shelves",
-      "Shelves: glassware, a chemistry set, reagent bottles, a microscope; agents photograph them.", "", "flash x2"),
+      "Shelves: glassware, a chemistry set, reagent bottles; an agent with a camera catalogues them.", "", "flash x2"),
     S("material about poisons.", "MAC", "MAC", "MACRO page-turn on a binder",
       "A ring binder of photocopied pages (blurred text).", "", "page turn"),
     S("in human organs.", "MAC", "MAC", "MACRO RACK FOCUS on a tabbed section",

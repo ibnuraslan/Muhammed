@@ -140,7 +140,7 @@ def evidence_ring(linked_ids=(), all_hot=False, ring=False):
         x, y = (math.cos(a) * r, math.sin(a) * r * 0.75) if ring else (-1.75 + (i % 3) * 1.75, 0.5 - (i // 3) * 1.0)
         pos[lab] = (x, y)
         hot_ = all_hot or lab in linked_ids
-        T.tile(f"ev{i}", (x, y, 0), lab, size=(0.95, 0.36, 0.07), hot_=hot_, dim=not hot_, font_size=0.08)
+        T.tile(f"ev{i}", (x, y, 0), lab, size=(0.95, 0.36, 0.07), hot_=hot_, dim=not hot_, font_size=0.08, icon_scale=1.6)
     return pos
 
 
@@ -174,10 +174,19 @@ def s11(out):
     G = T.garage()
     sx, sy, sz = G["shelf"]
     rk.spot("shelf_key", (-1.2, 0.0, 2.2), (sx, sy, sz), 250, (1.0, 0.82, 0.55), 35, 0.5, 0.1)
-    a = tk.Fig("agent", "man", "shirt_blue").place((-1.5, 0.4, 0), 270 - 20).stand(weight="R", look=(5, 0))
-    T.try_ph("Camera_01", (-1.7, 0.55, 1.45), height=0.12, floor=False)
-    a.reach("R", (-1.72, 0.55, 1.45), elbow=(0.5, 0.2, -1)); a.reach("L", (-1.72, 0.75, 1.42), elbow=(0.5, 0.2, -1))
-    rk.camera((0.9, -1.8, 1.7), (-2.0, 1.0, 1.2), lens=30)
+    # agent in profile beside the shelves, checking the 35 mm camera in both hands at chest height
+    a = tk.Fig("agent", "man", "shirt_blue").place((-1.4, 0.9, 0), 256).stand(lean=8, weight="R", look=(22, 0))
+    bpy.context.view_layer.update()
+    fw = Vector((math.sin(math.radians(256)), -math.cos(math.radians(256)), 0))
+    cp = Vector((-1.4, 0.9, 1.18)) + fw * 0.3
+    side = Vector((-fw.y, fw.x, 0))
+    a.reach("R", cp - side * 0.08); a.reach("L", cp + side * 0.08)
+    blk = rk.mat("cam_black", (0.04, 0.04, 0.045), 0.4); chrome = rk.mat("cam_chrome", (0.7, 0.7, 0.7), 0.25, 1.0)
+    rz_ = math.atan2(fw.y, fw.x)
+    T.box("cam_body", tuple(cp), (0.04, 0.13, 0.08), blk, rot=(0, 0, rz_))
+    T.box("cam_top", tuple(cp + Vector((0, 0, 0.045))), (0.035, 0.1, 0.012), chrome, rot=(0, 0, rz_))
+    T.cyl("cam_lens", tuple(cp + fw * 0.02), tuple(cp + fw * 0.08), 0.026, blk, verts=24)
+    rk.camera((-0.6, -1.9, 1.6), (-2.3, 1.05, 1.15), lens=28)
     return finish(out, center=(-1.5, 0.8, 0), extent=5, fig_target=(-1.5, 0.4, 1.2), luma=15)
 
 
@@ -217,20 +226,31 @@ def s14(out):
 @shot("P8-15")
 def s15(out):
     evidence_ring()
-    rk.camera((0, -3.2, 3.0), (0, 0, 0), lens=36)
+    rk.camera((0, -4.3, 3.5), (0, -0.05, 0), lens=38)
     return exp_finish(out)
 
 
 @shot("P8-16")
 def s16(out):
     desk_macro()
-    T.box("hb_box", (0, 0.05, 0.82), (0.42, 0.3, 0.14), rk.mat("cardbox", (0.6, 0.48, 0.32), 0.85))
-    for i in range(4):
-        T.cola_bottle(f"hb{i}", (-0.12 + i * 0.08, 0.08, 0.75), fill=0.0, cap=False)
-    steel = rk.mat("crown_cap", (0.55, 0.53, 0.5), 0.3, 0.9)
-    for i in range(10):
-        T.lathe(f"cap{i}", [(0, 0), (0.0145, 0), (0.0148, 0.006), (0, 0.007)], steel, (-0.2 + i * 0.035, -0.2 + (i % 3) * 0.02, 0.752), seg=16)
-    rk.camera((0.0, -0.75, 1.05), (0, 0.0, 0.85), lens=45, fstop=5.0)
+    # an open cardboard home-brew kit: empty brown beer bottles standing in it, a bag of loose crown caps beside
+    card = rk.mat("cardbox", (0.6, 0.48, 0.32), 0.85)
+    bx, by, bz = 0.0, 0.08, 0.752
+    T.box("hb_floor", (bx, by, bz + 0.003), (0.42, 0.3, 0.006), card)
+    for sx in (-0.21, 0.21):
+        T.box("hb_end", (bx + sx, by, bz + 0.07), (0.006, 0.3, 0.14), card)
+    for sy in (-0.15, 0.15):
+        T.box("hb_side", (bx, by + sy, bz + 0.07), (0.42, 0.006, 0.14), card)
+    T.box("hb_flap", (bx, by - 0.22, bz + 0.003), (0.42, 0.14, 0.004), card, rot=(math.radians(-8), 0, 0))
+    amber = rk.mat("beer_amber", (0.32, 0.14, 0.04), 0.05)
+    amber.node_tree.nodes["Principled BSDF"].inputs['Transmission Weight'].default_value = 0.85
+    for i in range(6):     # empty amber beer bottles (no residue, no caps)
+        T.lathe(f"beer{i}", T.BOTTLE, amber, (bx - 0.13 + (i % 3) * 0.13, by - 0.06 + (i // 3) * 0.12, bz + 0.006), seg=32)
+    steel = rk.mat("crown_cap", (0.6, 0.58, 0.55), 0.3, 0.9)
+    rng = random.Random(4)
+    for i in range(14):
+        T.crown_cap(f"cap{i}", (0.33 + rng.uniform(-0.07, 0.07), -0.12 + rng.uniform(-0.06, 0.06), bz - 0.2275 + 0.001), steel)
+    rk.camera((0.18, -0.95, 1.38), (0.1, 0.0, 0.82), lens=40, fstop=5.6)
     return finish(out, center=(0, 0, 0.8), extent=2, luma=20)
 
 

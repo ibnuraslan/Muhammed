@@ -1126,17 +1126,18 @@ TILE_TEXT = False      # hub: no words in 3D; tile labels go in as post overlays
 # hub: bare slabs don't read; a tile whose label is one of these carries a small clay icon instead of the word
 TILE_ICON = {"THREAT": "letter", "THREATS": "letter", "HOSTILITY": "letter", "ARGUMENTS": "letter", "LETTER": "letter",
              "NEIGHBOUR": "house", "NEIGHBOURS": "house", "POISON": "flask", "THALLIUM": "flask", "CHEMISTRY": "flask",
-             "OPPORTUNITY": "key", "WITNESS": "eye", "BOOKLET": "book", "BOTTLES": "bottle", "NOTEBOOK": "notebook", "TL": "flask"}
+             "OPPORTUNITY": "key", "WITNESS": "eye", "BOOKLET": "book", "BOTTLES": "bottle", "NOTEBOOK": "notebook", "TL": "flask",
+             "BROWN BOTTLE": "brown", "FILES": "book", "CAPPER": "capper", "CAPS": "cap"}
 
 
-def tile(name, loc, text="", size=(0.6, 0.6, 0.08), hot_=False, dim=False, font_size=0.22):
+def tile(name, loc, text="", size=(0.6, 0.6, 0.08), hot_=False, dim=False, font_size=0.22, icon_scale=None):
     """A clay tile. Its label is NOT engraved (TILE_TEXT False): the text goes into the overlay list for post."""
     m = mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if hot_ else \
         (mat("exp_dim", (0.22, 0.23, 0.24), 0.7) if dim else mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
     t = box(name, (loc[0], loc[1], loc[2] + size[2] / 2), size, m, bevel=0.01)
     ic = TILE_ICON.get(str(text).strip().upper())
     if ic and not TILE_TEXT:
-        tile_icon(ic, (loc[0], loc[1], loc[2] + size[2]), s=min(1.2, min(size[0], size[1]) / 0.36), hot_tile=hot_)
+        tile_icon(ic, (loc[0], loc[1], loc[2] + size[2]), s=icon_scale or min(1.2, min(size[0], size[1]) / 0.36), hot_tile=hot_)
     if text and TILE_TEXT:
         cu = bpy.data.curves.new(name + "_txt", 'FONT'); cu.body = text; cu.size = font_size; cu.extrude = 0.006
         cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
@@ -1571,6 +1572,17 @@ def tile_icon(kind, loc, s=1.0, hot_tile=True):
     elif kind == "book":
         parts.append(box("ic_book", (x, y, z + 0.015 * s), (0.16 * s, 0.21 * s, 0.03 * s), m, bevel=0.004))
         parts.append(box("ic_pages", (x + 0.004 * s, y, z + 0.015 * s), (0.155 * s, 0.2 * s, 0.024 * s), mat("icon_pale", (0.78, 0.78, 0.76), 0.55)))
+    elif kind == "brown":
+        parts.append(lathe("ic_brown", [(0, 0), (0.04 * s, 0), (0.04 * s, 0.09 * s), (0.018 * s, 0.11 * s), (0.016 * s, 0.13 * s), (0, 0.13 * s)], m, (x, y, z), seg=32))
+    elif kind == "capper":
+        parts.append(box("ic_cap_base", (x, y, z + 0.008 * s), (0.14 * s, 0.1 * s, 0.016 * s), m))
+        parts.append(cyl("ic_cap_col", (x, y + 0.03 * s, z), (x, y + 0.03 * s, z + 0.2 * s), 0.008 * s, m))
+        parts.append(box("ic_cap_head", (x, y, z + 0.17 * s), (0.04 * s, 0.07 * s, 0.035 * s), m))
+        parts.append(cyl("ic_cap_lever", (x, y, z + 0.18 * s), (x, y - 0.15 * s, z + 0.22 * s), 0.005 * s, m))
+    elif kind == "cap":
+        for k, (dx, dy) in enumerate(((-0.04, 0), (0.04, 0.02), (0, -0.04))):
+            parts.append(crown_cap(f"ic_crown{k}", (x + dx * s, y + dy * s, z - 0.2275 * s * 0), m, z0=0.0) if False else
+                         cyl(f"ic_crown{k}", (x + dx * s, y + dy * s, z), (x + dx * s, y + dy * s, z + 0.012 * s), 0.028 * s, m, verts=21))
     elif kind == "bottle":
         parts.append(lathe("ic_bottle", [(p_[0] * 0.75 * s, p_[1] * 0.75 * s) for p_ in BOTTLE] + [(0, BOTTLE[-1][1] * 0.75 * s)], m, (x, y, z), seg=32))
     return parts
