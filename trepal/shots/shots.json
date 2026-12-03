@@ -1114,7 +1114,7 @@
     "kind": "EXP",
     "cam": "TOP-DOWN slab, timeline",
     "act": "A day-by-day timeline strip: 'exposure' at day 0, symptoms at day 1–3, hair loss far right at week 2–3, lit #E3FF00.",
-    "ov": "label(\"exposure\"); label(\"hair loss: weeks later\")",
+    "ov": "label(\"exposure: day 0\"); label(\"symptoms: days 1–3\"); label(\"hair loss: weeks later\")",
     "sfx": "tick track"
    },
    {
@@ -2039,7 +2039,7 @@
     "kind": "EXP",
     "cam": "TOP-DOWN link board",
     "act": "The notebook line and the letter on the slab slide together; a yellow link snaps between them.",
-    "ov": "",
+    "ov": "label(\"the neighbour’s words\"); label(\"the letter\")",
     "sfx": "snap"
    },
    {
@@ -2120,7 +2120,7 @@
     "kind": "EXP",
     "cam": "TOP-DOWN link board",
     "act": "Board: 'NEIGHBOUR' pawn on the left, 'THALLIUM' tile on the right, empty gap between.",
-    "ov": "",
+    "ov": "label(\"NEIGHBOUR\"); label(\"THALLIUM\")",
     "sfx": "drone"
    },
    {
@@ -2566,7 +2566,7 @@
     "kind": "EXP",
     "cam": "TOP-DOWN link board, card 1",
     "act": "Link board: 'HOSTILITY' tile lights #E3FF00.",
-    "ov": "",
+    "ov": "label(\"HOSTILITY\"); label(\"CHEMISTRY\"); label(\"OPPORTUNITY\"); label(\"WITNESS\")",
     "sfx": "tick"
    },
    {

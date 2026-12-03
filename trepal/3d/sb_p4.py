@@ -412,7 +412,7 @@ def p5_07(out):
     cam = Vector((6.4, -2.2, 1.5)); tgt = Vector(W((cx, -1.8, 1.1)))
     clear_view(cam, tgt, r=1.2)
     bl = rk.mat("blinds_fg", (0.02, 0.02, 0.02), 0.9)
-    for z in (1.27, 1.31, 1.35, 1.66, 1.70, 1.74, 1.78):   # dark slats above and below the gap we look through
+    for z in (1.395, 1.415, 1.435, 1.565, 1.585, 1.605):   # dark slats above and below the gap we look through
         o = T.box("slat", (5.9, -2.2, z), (0.012, 1.2, 0.018), bl)
         o.visible_shadow = False
     rk.camera(tuple(cam), tuple(tgt), lens=55, fstop=2.8, focus=(tgt - cam).length)
@@ -533,9 +533,12 @@ def p5_16(out):
     south = sky[0].copy(); south.data = sky[0].data; south.location.y = -8 - 60      # close the sky behind the car park
     bpy.context.scene.collection.objects.link(south)
     T.ground("lot", (0, -40), (160, 70), T.tex("concrete_floor_02", 8.0, (0.45, 0.45, 0.45)), z=-0.005)
+    for o in bpy.data.objects:                 # dry daytime paving, not the night-wet drive
+        if o.name.startswith("hosp_drive"):
+            o.data.materials.clear(); o.data.materials.append(T.tex("concrete_floor_02", 8.0, (0.5, 0.5, 0.5)))
     for k in range(-3, 4):
-        T.royal_palm((k * 5.0, -17.0, 0), h=1.0, seed=k + 4)
-    T.hedge((-16, -19.5, 0), (16, -19.5, 0), height=0.9)
+        T.royal_palm((k * 5.0, -19.0, 0), h=0.6, seed=k + 4)
+    T.hedge((-16, -21.5, 0), (16, -21.5, 0), height=0.9)
     for x in (-6.5, 3.5):
         try:
             tk.ph("covered_car", (x, -13.0, 0), rz=0, width=4.6)
@@ -543,7 +546,7 @@ def p5_16(out):
             pass
     for i, (x, k, o) in enumerate(((-0.75, "teen", "teen"), (0.1, "man", "work"), (0.95, "teen", "polo_green"))):
         tk.Fig(f"w{i}", k, o).place((x, -9.4 - (i % 2) * 0.35, 0), 5 * (i - 1)).walk(0.15 + i * 0.32, stride=30)
-    rk.camera((0.6, -6.4, 1.75), (0.0, -16, 2.0), lens=30)
+    rk.camera((2.2, -5.2, 2.9), (0.0, -14.5, 1.2), lens=28)
     return finish(out, center=(0, -10, 0), extent=12, fig_target=(0.1, -9.5, 1), luma=32)
 
 
