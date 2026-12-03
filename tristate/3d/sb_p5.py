@@ -93,7 +93,7 @@ def P5_09():
 def P5_10():
     por(); container((-0.6, 0.35, 1.0))
     for i, x in enumerate((-2.15, -1.45)):
-        T.person("official" if i == 0 else "civil", None, 90, name=f"ak{i}", seated=dict(seat=(x, 0.38, 1.0), floor=0.5))
+        T.person("official" if i == 0 else "civil", None, -90, name=f"ak{i}", seated=dict(seat=T.seat_at(x, 0.42), floor=0.5))
     T.look((-1.5, 0.3, 1.2), 5, sun_e=0.6, sun_dir=(5, 240))
     return dict(cams=[((-4.2, -2.6, 1.7), (-1.2, 0.4, 1.2), 32)])
 

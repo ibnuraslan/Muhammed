@@ -91,7 +91,7 @@ def P7_09():
 def P7_10():
     por(); container((-0.6, 0.35, 1.0))
     for i, x in enumerate((-2.15, -1.45)):
-        T.person("official" if i == 0 else "civil", None, -90, name=f"ak{i}", seated=dict(seat=(x, 0.38, 1.0), floor=0.5))
+        T.person("official" if i == 0 else "civil", None, -90, name=f"ak{i}", seated=dict(seat=T.seat_at(x, 0.42), floor=0.5))
     T.look((-1.8, 0.4, 1.2), 4, sun_e=0.5, sun_dir=(4, 240))
     return dict(cams=[((-0.4, 2.4, 2.0), (-1.8, 0.3, 1.2), 32)])
 

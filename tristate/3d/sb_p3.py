@@ -72,7 +72,7 @@ def P3_01():
 
 def P3_02():
     open_set("HOS", SS.build_HOS); T.look((0, 0, 1.2), 8, fill=0.3, moon=0.2)
-    return dict(cams=[((0.3, -7.5, 1.6), (-0.2, 3.0, 1.1), 26)])
+    return dict(cams=[((0.3, -7.5, 1.6), (-0.2, 3.0, 1.1), 26), ((-0.8, -4.0, 1.5), (1.4, 1.5, 1.1), 35)])
 
 
 def P3_03():
@@ -98,9 +98,9 @@ def P3_06():
     fun()
     T.person("official", None, 90, name="father", seated=dict(seat=T.seat_at(10.4, -0.42)))
     T.person("civil", None, 90, name="mother", seated=dict(seat=T.seat_at(11.6, -0.42)),
-             act=lambda st: st.hand("R", (11.3, 0.42, 0.79), elbow=(0.8, 0.2, -0.6)))
+             act=lambda st: st.hand("R", (11.42, 0.18, 0.8), elbow=(0.8, 0.2, -0.6)))
     T.look((11, 0.2, 0.9), 4, fill=0.3, moon=0.25)
-    return dict(cams=[((13.3, 0.2, 1.05), (11.0, 0.0, 0.85), 38, 2.8)])
+    return dict(cams=[((13.3, 0.2, 1.05), (11.0, 0.0, 0.85), 38, 2.8), ((11.4, 0.05, 1.0), (11.3, 0.42, 0.78), 55, 2.2)])
 
 
 def p3_map_road():
@@ -137,7 +137,7 @@ def container(loc, rz=0.0, name="container"):
 def P3_09():
     por(); container((-0.6, 0.35, 1.0))
     for i, x in enumerate((-2.15, -1.45)):
-        T.person("official" if i == 0 else "civil", None, -90 + 180, name=f"ak{i}", seated=dict(seat=(x, 0.38, 1.0), floor=0.5))
+        T.person("official" if i == 0 else "civil", None, -90, name=f"ak{i}", seated=dict(seat=T.seat_at(x, 0.42), floor=0.5))
     T.look((-1.5, 0.3, 1.2), 5, sun_e=0.6, sun_dir=(5, 240))
     return dict(cams=[((1.2, -3.6, 1.9), (-1.4, 0.4, 1.3), 32)])
 
@@ -145,15 +145,27 @@ def P3_09():
 def P3_10():
     por(); container((-0.6, 0.35, 1.0))
     T.look((-0.6, 0.35, 1.1), 2, sun_e=0.5, sun_dir=(5, 240))
-    return dict(cams=[((-0.25, -0.25, 1.2), (-0.6, 0.35, 1.11), 55, 2.0)], luma=(11, 19))
+    return dict(cams=[((-0.25, -0.25, 1.2), (-0.6, 0.35, 1.11), 55, 2.0), ((2.0, -3.6, 1.8), (-1.0, 0.4, 1.1), 30)])
 
 
 def tape(points, z=0.95, name="tape"):
+    """Crime-scene tape: a flat ribbon (curve with extrude) sagging between wooden stakes."""
     tm = T.mat("tape_yel", (0.75, 0.62, 0.05), 0.5)
+    wood = T.mat("stake_wood", (0.35, 0.27, 0.16), 0.8)
+    pts = []
+    for p in points:
+        T.box(name + "_stake", (p[0], p[1], TS.ground_z(*p) + z / 2 + 0.05), (0.05, 0.05, z + 0.1), wood)
     for a, b in zip(points, points[1:]):
-        a, b = V((*a, z)), V((*b, z)); d = b - a
-        o = T.box(name, tuple((a + b) / 2), (d.length, 0.004, 0.07), tm)
-        o.rotation_euler.z = math.atan2(d.y, d.x)
+        A = V((*a, TS.ground_z(*a) + z)); B = V((*b, TS.ground_z(*b) + z))
+        for k in range(12):
+            t = k / 12; pts.append(A.lerp(B, t) - V((0, 0, 0.1 * 4 * t * (1 - t))))
+    pts.append(V((*points[-1], TS.ground_z(*points[-1]) + z)))
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.extrude = 0.035; cu.twist_mode = 'Z_UP'
+    sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+    for i, p in enumerate(pts):
+        sp.points[i].co = (*p, 1)
+    o = bpy.data.objects.new(name, cu); T.link(o); cu.materials.append(tm)
+    return o
 
 
 def P3_11():
@@ -166,63 +178,69 @@ def P3_11():
 
 
 def P3_12():
-    tsp(); tape([(-3.2, -8.0), (-0.6, -8.4)], z=1.05)
+    tsp(); tape([(-4.0, -7.8), (-1.6, -8.3), (0.8, -8.0)], z=1.0)
     T.look((-2, -8, 1), 6, **MORN)
-    return dict(cams=[((-2.4, -9.6, 1.1), (-1.6, -8.2, 1.05), 50, 2.0)])
+    return dict(cams=[((-2.9, -9.3, 1.05), (-1.6, -8.25, 0.95), 45, 2.8), ((-4.6, -13.0, 1.6), (0.5, -3.0, 1.8), 30)])
 
 
 def P3_13():
     cre(); T.look((0.8, 1.2, 1.2), 6, fill=0.25, moon=0.2)
-    return dict(cams=[((-3.6, -2.4, 1.5), (0.0, 1.2, 1.2), 26)])
+    T.spot("door_key", (-2.6, -0.4, 2.6), (-0.98, 1.2, 1.2), 900, (1.0, 0.85, 0.65), 35, 0.6)
+    return dict(cams=[((-3.6, -2.4, 1.5), (0.0, 1.2, 1.2), 26), ((3.8, -2.8, 1.6), (0.8, 1.2, 1.6), 30), ((-2.8, -2.6, 3.3), (0.8, 1.2, 1.5), 28)])
 
 
 def P3_14():
     tsp(); walker("worker", (-3.6, -5.5), 160, 0.3, name="marsh")
     T.look((-4, -5, 1), 8, **MORN)
-    return dict(cams=[((0.6, -10.2, 1.6), (-4.6, -4.0, 1.2), 30)])
+    return dict(cams=[((0.6, -10.2, 1.6), (-4.6, -4.0, 1.2), 30), ((-2.4, -7.4, 1.6), (-3.6, -5.5, 1.3), 45, 2.8)])
 
 
 def P3_15():
     tsp()
     T.box("sign_board", (-8.0, -2.88, 2.1), (2.2, 0.04, 0.6), T.mat("sign_white", (0.62, 0.6, 0.55), 0.6))
     T.look((-8, -3, 1.5), 8, **MORN)
-    return dict(cams=[((-5.4, -8.4, 1.6), (-8.0, -2.9, 1.8), 34)])
+    return dict(cams=[((-5.4, -8.4, 1.6), (-8.0, -2.9, 1.8), 34), ((-6.0, -6.5, 1.7), (-7.3, -2.8, 1.6), 35)])
 
 
 def P3_16():
     tsp(); TS.van((-10.0, -42, 0), 100, color=(0.3, 0.12, 0.08), name="pickup")
     T.look((-6, -40, 1), 18, sun_e=1.5, sun_dir=(10, 230))
-    return dict(cams=[((8, -58, 7), (-8, -38, 1), 30)])
+    return dict(cams=[((8, -58, 7), (-8, -38, 1), 30), ((-14.0, -46.0, 1.4), (-10.0, -42.0, 1.0), 35)])
 
 
 def P3_17():
     por(); T.look((1.8, 0.3, 1.0), 4, sun_e=0.5, sun_dir=(5, 240))
-    return dict(cams=[((3.6, -3.4, 1.4), (1.6, 0.4, 1.0), 34)])
+    return dict(cams=[((3.6, -3.4, 1.4), (1.6, 0.4, 1.0), 34), ((0.0, -6.0, 2.2), (0.0, 1.0, 1.6), 30)])
 
 
 def P3_18():
     gar()
-    a = stander("official", (0.6, -1.6), 90, name="director", act=lambda st: st.hand("R", (1.0, -1.15, 1.05), elbow=(0.8, 0.2, -0.7)))
-    b = stander("worker", (1.4, -0.7), 270, name="marsh", act=lambda st: st.hand("R", (1.05, -1.12, 1.05), elbow=(0.8, 0.2, -0.7)))
-    T.look((1.0, -1.1, 1), 5, fill=0.3, moon=0.3)
-    return dict(cams=[((3.6, -2.6, 1.25), (1.0, -1.1, 1.05), 45, 2.8)])
+    a = stander("official", (0.62, -2.7), 0, name="director", act=lambda st: st.hand("R", (1.03, -2.75, 1.05), elbow=(0.8, 0.2, -0.7)))
+    b = stander("worker", (1.48, -2.62), 180, name="marsh", act=lambda st: st.hand("R", (1.07, -2.6, 1.05), elbow=(0.8, 0.2, -0.7)))
+    T.look((1.05, -2.6, 1), 5, fill=0.3, moon=0.3)
+    return dict(cams=[((1.05, -4.4, 1.25), (1.05, -2.65, 1.05), 45, 2.8), ((-3.4, -3.8, 1.6), (1.0, -1.0, 1.0), 26)])
 
 
 def P3_19():
     off()
-    T.person("detective", None, 0, name="inv", seated=dict(seat=T.seat_at(-0.5, 0.9)))
-    T.person("worker", None, 180, name="marsh", seated=dict(seat=T.seat_at(1.3, 0.9)))
+    for o in list(bpy.data.objects):
+        if o.name.startswith("SchoolChair_01") and o.type == 'EMPTY' and o.parent is None:
+            o.location.y += 0.3
+    T.model("dining_chair_02", (0.4, -0.05, 0), 180, height=0.95)
+    T.person("detective", None, -90, name="inv", seated=dict(seat=T.seat_at(0.4, 2.0), fwd=0.04, feet_fwd=0.32))
+    T.person("worker", None, 90, name="marsh", seated=dict(seat=T.seat_at(0.4, -0.08), fwd=0.1))
     T.look((0.4, 0.9, 0.9), 5, fill=0.25, moon=0.2)
-    return dict(cams=[((0.4, -2.4, 1.3), (0.4, 0.9, 0.9), 30)])
+    return dict(cams=[((-2.4, 0.9, 1.3), (0.4, 0.85, 0.9), 30), ((1.6, 2.4, 1.5), (0.4, 0.0, 0.95), 32)])
 
 
 def P3_20():
-    cre(); T.look((-0.2, 0.3, 1.6), 2, fill=0.3, moon=0.25)
-    return dict(cams=[((-0.55, -0.3, 1.62), (-0.2, 0.3, 1.55), 50, 2.0)], luma=(11, 19))
+    cre(); T.spot("panel_key", (-1.4, -1.6, 2.4), (-0.2, 0.25, 1.5), 700, (1.0, 0.85, 0.65), 30, 0.6); T.look((-0.2, 0.3, 1.6), 2, fill=0.3, moon=0.25)
+    return dict(cams=[((-0.6, -0.9, 1.6), (-0.2, 0.3, 1.5), 40, 2.8)], luma=(11, 19))
 
 
 def cre_open(lit=False):
     cre()
+    T.spot("front_key", (-3.0, -0.8, 2.6), (-0.9, 1.0, 1.2), 1200, (1.0, 0.85, 0.65), 40, 0.6)
     d = bpy.data.objects.get("retort_door")
     if d:
         d.location.z += 1.0
@@ -235,47 +253,52 @@ def cre_open(lit=False):
 
 def P3_21():
     cre_open()
+    T.point("chamber_fill", (0.6, 1.2, 1.2), 60, (1.0, 0.8, 0.55), soft=0.3)
     for i, (x, y, hd) in enumerate(((-2.4, 0.3, 20), (-2.6, 1.8, -20), (-1.6, -0.6, 60))):
         stander("detective" if i < 2 else "tech", (x, y), hd, name=f"cr{i}", look=(-0.9, 1.2, 1.1))
     T.look((-1, 1, 1), 6, fill=0.3, moon=0.25)
-    return dict(cams=[((-4.2, -2.8, 1.6), (-0.6, 1.2, 1.1), 26)])
+    return dict(cams=[((-4.2, -2.8, 1.6), (-0.6, 1.2, 1.1), 26), ((-1.6, 1.2, 1.15), (1.5, 1.2, 0.9), 30)])
 
 
 def P3_22():
+    """The manufacturer's technician at the burner housing, toolbox at his feet, work light on the burner."""
     cre_open()
-    from acts import Kneel
-    m = T.Tri("tech_k", **T.ROLES["tech"]); st = Kneel(m, (1.2, 2.5, 0), 270, lean=20); st.finish(density=0.0)
-    objs = T._restyle(m, "tech"); T.ST["figs"].append(dict(m=m, st=st, objs=objs, name=m.name))
-    T.model("metal_toolbox", (0.5, 2.6, 0), 10, height=0.25)
-    T.spot("worklight", (2.4, 3.2, 1.2), (1.2, 2.2, 1.2), 600, (1.0, 0.9, 0.7), 40)
-    T.look((1.2, 2.4, 1), 4, fill=0.25, moon=0.2)
-    return dict(cams=[((3.4, 4.6, 1.5), (1.0, 2.0, 1.0), 30)])
+    stander("tech", (0.75, 2.85), -90, name="techn", look=(1.2, 2.2, 1.3),
+            act=lambda st: (st.hand("L", (1.0, 2.52, 1.3), elbow=(0.7, 0.2, -0.8)), st.hand("R", (0.55, 2.45, 1.1), elbow=(0.7, 0.2, -0.8))))
+    T.model("metal_toolbox", (0.2, 2.75, 0), 10, height=0.25)
+    T.spot("worklight", (-0.6, 3.2, 1.9), (1.1, 2.3, 1.2), 450, (1.0, 0.9, 0.7), 45, 0.7)
+    T.look((0.8, 2.6, 1), 4, fill=0.4, moon=0.35, key_from=(-2.5, 0.5, 1.5))
+    return dict(cams=[((-1.8, 3.1, 1.6), (0.9, 2.4, 1.15), 30)])
 
 
 def P3_23():
     cre_open(lit=True); T.look((-0.9, 1.5, 2.2), 2, fill=0.2, moon=0.2)
-    return dict(cams=[((-1.5, 1.2, 2.25), (-0.95, 1.5, 2.25), 55, 2.0)], luma=(10, 18))
+    return dict(cams=[((-2.0, 1.0, 1.3), (0.8, 1.2, 1.0), 30)], luma=(10, 18))
 
 
 def P3_24():
     cre_open(lit=True)
-    for i, (x, y, hd) in enumerate(((-3.0, 0.0, 30), (-3.2, 2.2, -25))):
+    for i, (x, y, hd) in enumerate(((-3.0, 0.0, 30), (-3.0, 1.35, -25))):
         stander("detective", (x, y), hd, name=f"cr{i}", look=(-0.9, 1.2, 1.1))
     T.look((-1, 1, 1), 6, fill=0.15, moon=0.15)
-    return dict(cams=[((-4.6, -1.6, 0.6), (-0.9, 1.2, 1.0), 26)], luma=(10, 18))
+    return dict(cams=[((-4.1, -1.6, 0.7), (-0.9, 1.2, 1.0), 26), ((-0.6, -0.9, 1.6), (-0.2, 0.3, 1.5), 40, 2.8)])
 
 
 def P3_25():
     X.slab((6, 4))
-    X.crematory((0, 0, 0), 0.12, hot=True)
-    return dict(cams=[((0, -2.6, 3.2), (0, 0.2, 0.25), 40)], luma=(20, 32), clip=False)
+    X.crematory((0, 0, 0), 0.12, hot=False)
+    for o in bpy.data.objects:
+        if o.name.startswith(("chimney", "chim_leg", "guy")) and o.type == 'MESH':
+            o.data.materials.clear(); o.data.materials.append(X.HOT)
+    T.point("furnace_glow", (0.35, 0.2, 0.5), 40, (0.85, 1.0, 0.2), soft=0.3)
+    return dict(cams=[((1.6, -2.2, 1.3), (0, 0, 0.35), 35), ((0.9, -0.9, 1.2), (0.5, 0.3, 0.9), 40)], clip=False)
 
 
 def P3_26():
     chain_scene(hot=("crem",))
     for i, x in enumerate((-0.6, 0.6, 1.8)):
         X.hearse((x, -0.4, 0), 0.06, hot=False)
-    return dict(cams=[((1.0, -3.4, 4.2), (1.6, 0.2, 0.1), 36)], luma=(20, 32), clip=False)
+    return dict(cams=[((1.0, -3.4, 4.2), (1.6, 0.2, 0.1), 36), ((-0.4, -1.6, 0.8), (0.6, -0.4, 0.1), 45)], clip=False)
 
 
 def P3_27():
@@ -284,4 +307,4 @@ def P3_27():
         container((-3.0 + i * 0.42, 1.95, 0.77))
     T.spot("one_box", (0.4, 0.6, 2.4), (-0.06, 1.95, 0.88), 200, (1.0, 0.75, 0.45), 8)
     T.look((-1.5, 1.9, 0.9), 4, fill=0.12, moon=0.12)
-    return dict(cams=[((-3.6, 0.6, 1.0), (0.2, 2.0, 0.85), 40, 2.4)], luma=(9, 17))
+    return dict(cams=[((-3.0, 0.6, 1.0), (0.2, 2.0, 0.85), 40, 2.4), ((3.0, -2.0, 1.5), (-1.0, 2.0, 0.8), 30)])

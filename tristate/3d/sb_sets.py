@@ -464,7 +464,7 @@ def retort(loc, door_open=0.0, lit=False, name="retort"):
     guillotine door (door_open 0..1 lifts it), sight glass, burner housing on the side, control panel, flue to the roof.
     Chamber hearth = cracked, pitted refractory (badly deteriorated floor for P6)."""
     x, y, z = loc
-    case = T.tex("rusty_painted_metal", scale=0.9, tint=(0.6, 0.6, 0.62), name="retort_case")
+    case = T.mat("retort_paint", (0.3, 0.31, 0.32), 0.42, 0.35)
     steel = T.mat("steel_dark", (0.12, 0.12, 0.12), 0.45, 0.8)
     brick = T.tex("castle_brick_02_white", scale=1.6, tint=(0.55, 0.5, 0.45), name="firebrick")
     hearth = T.tex("concrete_floor_damaged_01", scale=2.5, tint=(0.4, 0.37, 0.33), name="hearth")
@@ -482,7 +482,14 @@ def retort(loc, door_open=0.0, lit=False, name="retort"):
     P.append(T.box(name + "_back", (x + 1.55, y, z + 1.15), (0.04, 0.98, 0.88), brick))
     P.append(T.box(name + "_plinth", (x, y, z + 0.1), (3.5, 1.8, 0.2), T.tex("concrete_floor_worn_001", scale=1, name="pad")))
     # guillotine door on the front (-x end) + frame + counterweight track
-    P.append(T.box(name + "_frame", (x - 1.72, y, z + 1.25), (0.08, 1.7, 2.1), steel))
+    fr = T.box(name + "_frame", (x - 1.72, y, z + 1.25), (0.08, 1.7, 2.1), steel)
+    fh = T.box(name + "_fhole", (x - 1.72, y, z + 1.15), (0.3, 1.0, 0.9), None)
+    mdf = fr.modifiers.new("h", "BOOLEAN"); mdf.object = fh; mdf.operation = 'DIFFERENCE'
+    bpy.context.view_layer.objects.active = fr; bpy.ops.object.modifier_apply(modifier="h"); bpy.data.objects.remove(fh)
+    P.append(fr)
+    for k in range(6):                    # rivet rows on the casing
+        for s_ in (-1, 1):
+            P.append(T.box(name + "_seam", (x - 1.0 + k * 0.6, y + s_ * 0.851, z + 1.25), (0.012, 0.004, 2.0), steel))
     door = T.box(name + "_door", (x - 1.78, y, z + 1.15 + door_open * 1.0), (0.1, 1.15, 1.0), case, bevel=0.02); P.append(door)
     P.append(T.cyl(name + "_sight", (x - 1.84, y + 0.3, z + 1.25 + door_open), 0.04, 0.03, T.mat("sight_glass", (0.1, 0.05, 0.02), 0.1,
                    emit=(1.0, 0.45, 0.1) if lit else None, estr=8.0 if lit else 0.0), rot=(0, math.pi / 2, 0)))

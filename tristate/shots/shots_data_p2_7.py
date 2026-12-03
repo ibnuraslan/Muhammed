@@ -172,7 +172,7 @@ PARTS[3] = dict(title="A son, a furnace", shots=[
       "A technician kneels at the burner housing with a toolbox and work light.",
       "", "tools, clicks"),
     S("successfully operates it.", "CRE", "MAC", "MACRO PUSH on the sight glass",
-      "The retort's small sight-glass: orange burner light blooms inside. The panel lamp turns on.",
+      "The retort open and firing: orange burner light fills the chamber.",
       'phrase(text="it works")', "burner ignition roar"),
     S("always worked properly.", "CRE", "CIN", "SLOW PULL-BACK",
       "The retort running, its glow on the cracked concrete floor; the investigators step back.",
@@ -562,3 +562,23 @@ BALT = {
     "P2-30c": dict(kind="CIN", cam="PUSH on the open door", act="The crematory door standing open, dark inside."),
     "P2-32b": dict(kind="EXP", cam="PULL-OUT", act="All the tags on the chain; only one is lit."),
 }
+
+BALT.update({
+    "P3-02b": dict(kind="CIN", cam="SLOW PUSH on the door", act="The half-open hospital door, soft light beyond it."),
+    "P3-06b": dict(kind="MAC", cam="MACRO on the signature", act="The mother's hand with the pen on the cremation form, signing (hand with her sleeve in frame)."),
+    "P3-10b": dict(kind="CIN", cam="WIDE of the porch", act="The porch at dusk: the swing, the small table with the container, the lit window."),
+    "P3-12b": dict(kind="CIN", cam="WIDE through the tape", act="The crematory behind the tape line strung between the pines."),
+    "P3-13b": dict(kind="CIN", cam="WIDE SIDE ANGLE", act="The whole retort from the side: steel casing, burner, the flue rising through the roof."),
+    "P3-13c": dict(kind="CIN", cam="HIGH ANGLE", act="High over the cold retort and its flue, the furnace room dark around it."),
+    "P3-14b": dict(kind="CIN", cam="CLOSER, from behind", act="Marsh walking toward the office, closer, back to camera."),
+    "P3-15b": dict(kind="CIN", cam="PUSH on the office door", act="The office door with the plain business sign above it."),
+    "P3-16b": dict(kind="CIN", cam="GROUND LEVEL on the road", act="The pickup on the rural road past the property, at road level."),
+    "P3-17b": dict(kind="CIN", cam="WIDE of the house", act="The neighbour's house across the road at dusk, porch lamp on."),
+    "P3-18b": dict(kind="CIN", cam="WIDE of the garage", act="The two men at the van's rear door in the funeral-home garage, wide."),
+    "P3-19b": dict(kind="CIN", cam="OVER THE SHOULDER", act="Over the investigator's shoulder toward the operator across the table (no faces)."),
+    "P3-21b": dict(kind="CIN", cam="INTO the chamber", act="The open retort mouth: firebrick walls and hearth under the work light."),
+    "P3-24b": dict(kind="MAC", cam="MACRO on the panel", act="The control panel lit: dials alive, indicator lamp on."),
+    "P3-25b": dict(kind="EXP", cam="CLOSE on the flue", act="The miniature's #E3FF00 flue stack, close: the furnace works."),
+    "P3-26b": dict(kind="EXP", cam="CLOSE on the hearses", act="The line of hearse miniatures on the road, close."),
+    "P3-27b": dict(kind="CIN", cam="WIDE of the shelf room", act="The storage building: the row of black containers on the shelf, covered shapes on the floor."),
+})

@@ -281,7 +281,7 @@ def _model_collection(piv):
 
 # ============================================================================ people (faceless clay mannequins)
 CLAY = (0.86, 0.84, 0.79)
-CLOTH = dict(light=(0.74, 0.72, 0.67), mid=(0.48, 0.46, 0.42), dark=(0.22, 0.21, 0.19), white=(0.88, 0.88, 0.86))
+CLOTH = dict(light=(0.62, 0.6, 0.55), mid=(0.42, 0.42, 0.42), dark=(0.2, 0.2, 0.21), white=(0.6, 0.66, 0.74))
 FACE_BONES = ("head", "jaw", "eye", "oculi", "oris", "levator", "risorius", "temporalis", "special", "orbicularis", "tongue")
 
 
@@ -317,9 +317,12 @@ def _clay_mat(name, c, rough=0.75):
     return m
 
 
-def _restyle(m, role):
-    """Turn a finished man into a faceless clay mannequin: clay body, egg head, garments in clay tones, no eyes/hair."""
+def _restyle(m, role, seated=False):
+    """Turn a finished man into a faceless clay mannequin: clay body, egg head, garments in clay tones, no eyes/hair.
+    Seated figures are in shirt-sleeves, so their shirt takes the blue-grey 'white' tone (never skin-like cream)."""
     tones = TONES[role]
+    if seated:
+        tones = ("dark",) + tuple(tones[1:])
     objs = [o for o in bpy.data.objects if o.get("person") == m.name]
     body = m.h.body
     # 1) remove eyes, corneas, hair, brows
@@ -422,7 +425,7 @@ def person(role, feet, heading, name=None, act=None, seated=None, look=None, see
         except Exception:
             pass
     st.finish(density=0.0)
-    objs = _restyle(m, role)
+    objs = _restyle(m, role, seated=bool(seated))
     ST["figs"].append(dict(m=m, st=st, objs=objs, name=name))
     return dict(m=m, st=st, objs=objs, name=name)
 

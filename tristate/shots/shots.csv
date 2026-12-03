@@ -100,48 +100,48 @@ P2-32,1:41.5,1.61,EXP,EXP,TOP-DOWN PUSH on one tag,One small tag on the chain li
 P2-32b,1:43.1,2.14,EXP,EXP,PULL-OUT,All the tags on the chain; only one is lit.,,"single tone, silence",of the same person.
 P3-01,0:00.0,1.29,HOM,CIN,SLOW PUSH through a window,"A family house in Tennessee at dusk, autumn leaves on the lawn, one window lit.","date(day=""NOV"", year=""2001"")","wind, leaves","In November 2001,"
 P3-02,0:01.3,2.7,HOM,CIN,SLOW DOLLY along a hospital corridor,"An empty hospital corridor at night, a door half open with soft light beyond.","person(photo=None, name=""RONDAL DOUGLAS AKERS III"", role=""DIED NOV 2001, AGE 34"")",monitor beep fades,Rondal Douglas Akers the Third dies
-P3-02b,0:04.0,2.7,HOM,CIN,"HIGH 3/4, slide L","Cutaway: An empty hospital corridor at night, a door half open with soft light beyond.",,monitor beep fades,at thirty-four after a brief illness.
+P3-02b,0:04.0,2.7,HOM,CIN,SLOW PUSH on the door,"The half-open hospital door, soft light beyond it.",,monitor beep fades,at thirty-four after a brief illness.
 P3-03,0:06.7,2.14,FUN,CIN,SLOW ORBIT around the desk,Arrangement office: an older couple sit side by side across from the funeral director.,,muffled voices,His parents arrange his funeral
 P3-04,0:08.8,3.25,FUN,CIN,CRANE DOWN to the entrance,"A small-town funeral home exterior at evening: brick, white columns, lamp by the door.","place(name=""CLEVELAND"", sub=""TENNESSEE"")",traffic far off,"through Buckner-Rush Funeral Home in Cleveland, Tennessee."
 P3-05,0:12.1,1.71,FUN,MAC,MACRO PUSH,The cremation form on the desk; the pen lies untouched beside it.,,clock tick,"Although they oppose cremation,"
 P3-06,0:13.8,1.61,FUN,CIN,LOW 3/4 on the couple,"The father's hand rests on the mother's shoulder; the mother picks up the pen (seen from the side, no faces).",,pen lifted,they agree to
-P3-06b,0:15.4,2.14,FUN,CIN,"HIGH 3/4, slide L","Cutaway: The father's hand rests on the mother's shoulder; the mother picks up the pen (seen from the side, no faces).",,pen lifted,honor their son’s wishes.
+P3-06b,0:15.4,2.14,FUN,MAC,MACRO on the signature,"The mother's hand with the pen on the cremation form, signing (hand with her sleeve in frame).",,pen lifted,honor their son’s wishes.
 P3-07,0:17.5,2.39,EXP,EXP,TOP-DOWN TRACK along the road,Map-slab: the hearse model leaves the Cleveland funeral home and drives south to the crematory model.,,hum,His body goes to Tri-State.
 P3-08,0:19.9,2.46,EXP,EXP,"TOP-DOWN, reverse",A small box model travels back up the same road; it glows #E3FF00 as it arrives.,,tick,A container comes back.
 P3-09,0:22.4,2.57,HOM,CIN,SLOW PUSH toward the couple,"An older couple sit on a porch swing at dusk, a boxed container on the table beside them (backs 3/4).","person(photo=None, name=""RONDAL & LUCINDA AKERS"", role=""PARENTS"")","porch creak, crickets","For his parents, Rondal and Lucinda,"
 P3-10,0:25.0,1.83,HOM,MAC,MACRO ORBIT on the box,"The plain black plastic container on the porch table, name label blank.",,crickets,that should complete the
-P3-10b,0:26.8,2.28,HOM,MAC,"MACRO, slide along","Cutaway: The plain black plastic container on the porch table, name label blank.",,crickets,arrangement they made for him.
+P3-10b,0:26.8,2.28,HOM,CIN,WIDE of the porch,"The porch at dusk: the swing, the small table with the container, the lit window.",,crickets,arrangement they made for him.
 P3-11,0:29.1,1.29,TSP,CIN,FAST CRANE DOWN,February: patrol cars and tape at the crematory property.,"date(day=""FEB"", year=""2002"")","radio, sirens far","Three months later,"
 P3-12,0:30.4,3.12,TSP,MAC,MACRO SLIDE along the tape,"Crime-scene tape snapping in the wind between two pines, the building soft behind.",,tape flutter,they learn that the business entrusted with
-P3-12b,0:33.5,3.12,TSP,MAC,"MACRO, slide along","Cutaway: Crime-scene tape snapping in the wind between two pines, the building soft behind.",,tape flutter,his body has become a crime scene.
+P3-12b,0:33.5,3.12,TSP,CIN,WIDE through the tape,The crematory behind the tape line strung between the pines.,,tape flutter,his body has become a crime scene.
 P3-13,0:36.6,2.39,CRE,CIN,SLOW PUSH-IN on the furnace door,"Crematory interior: the steel retort, its heavy door closed, a single bulb above.",,"metal ticks, cold hum",They now need investigators to
-P3-13b,0:39.0,2.39,CRE,CIN,"LOW ANGLE, crane up","Cutaway: Crematory interior: the steel retort, its heavy door closed, a single bulb above.",,"metal ticks, cold hum",find out whether their son
-P3-13c,0:41.4,2.39,CRE,CIN,"HIGH 3/4, slide L","Cutaway: Crematory interior: the steel retort, its heavy door closed, a single bulb above.",,"metal ticks, cold hum",ever went into the furnace.
+P3-13b,0:39.0,2.39,CRE,CIN,WIDE SIDE ANGLE,"The whole retort from the side: steel casing, burner, the flue rising through the roof.",,"metal ticks, cold hum",find out whether their son
+P3-13c,0:41.4,2.39,CRE,CIN,HIGH ANGLE,"High over the cold retort and its flue, the furnace room dark around it.",,"metal ticks, cold hum",ever went into the furnace.
 P3-14,0:43.8,1.83,TSP,CIN,SLOW TRACK behind him,A young man in a work shirt walks across the property toward the office (back to camera).,"person(photo=None, name=""RAY BRENT MARSH"", role=""OPERATOR, AGE 28"")","footsteps, birds",The man operating Tri-State
-P3-14b,0:45.6,2.28,TSP,CIN,"HIGH 3/4, slide L",Cutaway: A young man in a work shirt walks across the property toward the office (back to camera).,,"footsteps, birds",is twenty-eight-year-old Ray Brent Marsh.
+P3-14b,0:45.6,2.28,TSP,CIN,"CLOSER, from behind","Marsh walking toward the office, closer, back to camera.",,"footsteps, birds",is twenty-eight-year-old Ray Brent Marsh.
 P3-15,0:47.9,2.27,TSP,CIN,SLOW DOLLY past the sign,The office building with a plain business sign board on the wall (lettering handled in post).,"tag(text=""FAMILY BUSINESS"")",wind,He has taken over a
-P3-15b,0:50.2,2.27,TSP,CIN,"REVERSE ANGLE, slow push",Cutaway: The office building with a plain business sign board on the wall (lettering handled in post).,,wind,family business from his parents.
+P3-15b,0:50.2,2.27,TSP,CIN,PUSH on the office door,The office door with the plain business sign above it.,,wind,family business from his parents.
 P3-16,0:52.4,3.13,TSP,CIN,WIDE CRANE over the road,"The rural road past the property: a church, a few houses, a pickup driving by.",,truck passes,"To some people in the surrounding community,"
-P3-16b,0:55.6,2.69,TSP,CIN,"CUT CLOSER, side 3/4, drift R","Cutaway: The rural road past the property: a church, a few houses, a pickup driving by.",,truck passes,the Marsh family are familiar faces.
+P3-16b,0:55.6,2.69,TSP,CIN,GROUND LEVEL on the road,"The pickup on the rural road past the property, at road level.",,truck passes,the Marsh family are familiar faces.
 P3-17,0:58.2,2.92,HOM,CIN,SLOW PUSH on a porch,"A neighbour's porch across the road at dusk, an empty rocking chair moving slightly.",,rocker creak,One man whose mother’s remains went
-P3-17b,1:01.2,3.4,HOM,CIN,"LOW ANGLE, crane up","Cutaway: A neighbour's porch across the road at dusk, an empty rocking chair moving slightly.",,rocker creak,there says he grew up with them.
+P3-17b,1:01.2,3.4,HOM,CIN,WIDE of the house,"The neighbour's house across the road at dusk, porch lamp on.",,rocker creak,there says he grew up with them.
 P3-18,1:04.6,2.09,FUN,CIN,SLOW ORBIT,"A handshake between a funeral director and the young operator at a van's rear door (hands at mid-shot, no faces).",,soft tone,The trust is personal
-P3-18b,1:06.7,2.09,FUN,CIN,"HIGH 3/4, slide L","Cutaway: A handshake between a funeral director and the young operator at a van's rear door (hands at mid-shot, no faces).",,soft tone,as well as professional.
+P3-18b,1:06.7,2.09,FUN,CIN,WIDE of the garage,"The two men at the van's rear door in the funeral-home garage, wide.",,soft tone,as well as professional.
 P3-19,1:08.8,2.14,OFF,CIN,SLOW PUSH across the room,"An interview room: an investigator across a table from the young operator (both seen side-on, faces in shadow).",,room tone,When Marsh is asked why
-P3-19b,1:10.9,2.57,OFF,CIN,"REVERSE ANGLE, slow push","Cutaway: An interview room: an investigator across a table from the young operator (both seen side-on, faces in shadow).",,room tone,"the bodies have not been cremated,"
+P3-19b,1:10.9,2.57,OFF,CIN,OVER THE SHOULDER,Over the investigator's shoulder toward the operator across the table (no faces).,,room tone,"the bodies have not been cremated,"
 P3-20,1:13.5,3.25,CRE,MAC,MACRO SLIDE over the panel,"The furnace control panel: switches, a dial at zero, a dead indicator lamp.","phrase(text=""not working"")","switch click, nothing",he says the incinerator is not working.
 P3-21,1:16.7,1.61,CRE,CIN,LOW PUSH-IN,"Investigators with a technician stand in front of the retort, the door now open on a dark chamber.",,boots on concrete,That gives investigators
-P3-21b,1:18.3,2.14,CRE,CIN,"LOW ANGLE, crane up","Cutaway: Investigators with a technician stand in front of the retort, the door now open on a dark chamber.",,boots on concrete,something they can test.
+P3-21b,1:18.3,2.14,CRE,CIN,INTO the chamber,The open retort mouth: firebrick walls and hearth under the work light.,,boots on concrete,something they can test.
 P3-22,1:20.5,2.14,CRE,CIN,TRACK along the retort,A technician kneels at the burner housing with a toolbox and work light.,,"tools, clicks",The manufacturer examines the furnace
-P3-23,1:22.6,2.46,CRE,MAC,MACRO PUSH on the sight glass,The retort's small sight-glass: orange burner light blooms inside. The panel lamp turns on.,"phrase(text=""it works"")",burner ignition roar,and successfully operates it.
+P3-23,1:22.6,2.46,CRE,MAC,MACRO PUSH on the sight glass,The retort open and firing: orange burner light fills the chamber.,"phrase(text=""it works"")",burner ignition roar,and successfully operates it.
 P3-24,1:25.1,2.26,CRE,CIN,SLOW PULL-BACK,"The retort running, its glow on the cracked concrete floor; the investigators step back.",,furnace roar settles,This does not establish that
-P3-24b,1:27.3,2.71,CRE,CIN,"CUT CLOSER, side 3/4, drift R","Cutaway: The retort running, its glow on the cracked concrete floor; the investigators step back.",,furnace roar settles,the machine has always worked properly.
+P3-24b,1:27.3,2.71,CRE,MAC,MACRO on the panel,"The control panel lit: dials alive, indicator lamp on.",,furnace roar settles,the machine has always worked properly.
 P3-25,1:30.0,3.12,EXP,EXP,TOP-DOWN PUSH,"Blue-grey slab: a furnace model with a broken-link icon; the icon fades out, the furnace glows #E3FF00.",,tone,But it does undermine a simple explanation
-P3-25b,1:33.2,3.56,EXP,EXP,"TOP-DOWN, push closer on the key object","Cutaway: Blue-grey slab: a furnace model with a broken-link icon; the icon fades out, the furnace glows #E3FF00.",,tone,in which a broken furnace makes cremation impossible.
+P3-25b,1:33.2,3.56,EXP,EXP,CLOSE on the flue,"The miniature's #E3FF00 flue stack, close: the furnace works.",,tone,in which a broken furnace makes cremation impossible.
 P3-26,1:36.7,2.27,EXP,EXP,TOP-DOWN TRACK,"The chain again: bodies arriving at the crematory model, one after another.",,ticks,And even a broken machine
-P3-26b,1:39.0,2.27,EXP,EXP,"TOP-DOWN, slide to the next element","Cutaway: The chain again: bodies arriving at the crematory model, one after another.",,ticks,would leave another decision unexplained:
+P3-26b,1:39.0,2.27,EXP,EXP,CLOSE on the hearses,"The line of hearse miniatures on the road, close.",,ticks,would leave another decision unexplained:
 P3-27,1:41.2,2.09,MRG,CIN,SLOW PUSH on a shelf,"A shelf of identical black plastic containers, one lit at the end of the row. Hold. Silence.",,music drops; silence,why keep accepting bodies
-P3-27b,1:43.3,2.09,MRG,CIN,"REVERSE ANGLE, slow push","Cutaway: A shelf of identical black plastic containers, one lit at the end of the row. Hold. Silence.",,music drops; silence,and returning supposed ashes?
+P3-27b,1:43.3,2.09,MRG,CIN,WIDE of the shelf room,"The storage building: the row of black containers on the shelf, covered shapes on the floor.",,music drops; silence,and returning supposed ashes?
 P4-01,0:00.0,3.0,OFF,CIN,SLOW PUSH over a desk,"An investigator's desk at night: ledgers, invoices and funeral-home paperwork spread under a lamp; a figure turns a page (side-on).",,"paper, clock","As investigators work backward through the business,"
 P4-02,0:03.0,2.48,OFF,MAC,MACRO RACK along the files,"A row of manila folders; one older folder pulled half out, its tab blank.",,drawer slides,it becomes clear that February’s
 P4-02b,0:05.5,2.98,OFF,MAC,"MACRO, slide along","Cutaway: A row of manila folders; one older folder pulled half out, its tab blank.",,drawer slides,discovery was not the first warning.
