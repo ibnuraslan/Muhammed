@@ -1459,3 +1459,15 @@ def anatomical(fig, zones=()):
         c = (h.bone_head("spine04") + h.bone_head("spine03")) / 2 + Vector((0, -0.03, 0))
         out.append(sphere("stomach_glow", c, 0.1, soft, (1.1, 0.75, 0.85), seg=24))
     return shell, out
+
+
+def open_doorway(prefix, glow=(0.55, 0.42, 0.28), strength=0.25):
+    """Show a door as open: the leaf becomes the dim hallway seen through the opening, the panel mouldings go."""
+    for o in list(bpy.data.objects):
+        if o.name.startswith(prefix + "_pan"):
+            bpy.data.objects.remove(o, do_unlink=True)
+    leaf = bpy.data.objects.get(prefix + "_leaf")
+    if leaf:
+        leaf.data.materials.clear()
+        leaf.data.materials.append(mat("hall_dim", (0.05, 0.04, 0.03), 0.9, emit=glow, estr=strength))
+    return leaf

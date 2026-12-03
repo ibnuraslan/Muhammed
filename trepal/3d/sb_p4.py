@@ -106,13 +106,14 @@ def p4_07(out):
     carr, trep = trx()
     W = trep["world"]; dx, dy, _ = trep["door"]
     day(tuple(W((0, 0, 0)))[:2])
-    t = tk.Fig("trepal", "man", "polo").place(tuple(W((dx, dy + 0.35, 0.16))), 0).stand(weight="R", look=(5, 0))
-    d = tk.Fig("det1", "man", "suit").place(tuple(W((dx - 0.4, dy - 0.85, 0))), 175).stand(weight="L", look=(-5, 0))
-    e = tk.Fig("det2", "man", "shirt_blue").place(tuple(W((dx + 0.55, dy - 1.05, 0))), 165).stand(weight="R", look=(30, 0))
-    hp = Vector(W((dx + 0.45, dy - 0.75, 1.15)))
+    T.open_doorway("trepal_door")
+    t = tk.Fig("trepal", "man", "polo").place(tuple(W((dx, dy - 0.12, 0.16))), 0).stand(weight="R", look=(5, 0))
+    d = tk.Fig("det1", "man", "suit").place(tuple(W((dx - 0.75, dy - 1.2, 0))), 165).stand(weight="L", look=(-5, 0))
+    e = tk.Fig("det2", "man", "shirt_blue").place(tuple(W((dx + 0.85, dy - 1.35, 0))), 200).stand(weight="R", look=(30, 0))
+    hp = Vector(W((dx + 0.78, dy - 1.05, 1.15)))
     e.reach("L", hp + Vector((-0.06, 0, 0)), elbow=(0.5, 0.5, -1)); e.reach("R", hp + Vector((0.06, -0.02, 0.02)), elbow=(0.5, 0.5, -1))
     T.box("notebook", tuple(hp + Vector((0, 0.02, 0.01))), (0.1, 0.15, 0.012), rk.mat("nb", (0.75, 0.72, 0.62), 0.7), rot=(math.radians(50), 0, 0))
-    rk.camera(tuple(W((dx + 2.6, dy - 5.2, 1.7))), tuple(W((dx, dy - 0.3, 1.35))), lens=40)
+    rk.camera(tuple(W((dx - 1.6, dy - 5.6, 1.75))), tuple(W((dx, dy - 0.6, 1.3))), lens=38)
     return finish(out, center=tuple(W((dx, dy, 0))), extent=7, fig_target=tuple(W((dx, dy - 0.4, 1.3))), luma=30)
 
 
@@ -133,9 +134,12 @@ def link_board(left, right, link="solid", right_dim=False, extra=()):
         T.link_line((-0.27, 0), (0.27, 0), z=0.05)
     elif link == "dashed":
         T.link_line((-0.27, 0), (0.27, 0), hot_=False, dashed=True, z=0.05)
+    # what each tile stands for, as a prop on it (words go in post): the detective's notebook / the typed letter
+    T.paper("L_nb", (-0.75, 0.0, 0.082), (0.16, 0.22), T.img_mat("notepad.png", 0.7, "nb_tile"), rz=0.12)
+    T.paper("R_letter", (0.75, 0.0, 0.082), (0.19, 0.25), T.img_mat("letter.png", 0.75, "letter_tile"), rz=-0.1)
     for e in extra:
         e()
-    rk.camera((0.0, -1.9, 1.6), (0, 0, 0), lens=40)
+    rk.camera((0.0, -2.5, 2.1), (0, 0.05, 0), lens=40)
 
 
 @shot("P4-09")
