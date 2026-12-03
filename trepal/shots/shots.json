@@ -4940,13 +4940,13 @@
       "id": "P10-02a",
       "t0": 5.82,
       "dur": 2.05,
-      "cam": "TOP-DOWN, step 1"
+      "cam": "MACRO PUSH on the evidence bottle"
      },
      {
       "id": "P10-02b",
       "t0": 7.88,
       "dur": 2.05,
-      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+      "cam": "B: rack focus to the second detail, micro push"
      }
     ],
     "id": "P10-02",
@@ -4954,12 +4954,12 @@
     "dur": 4.11,
     "vo": "Detecting thallium establishes that the toxic element is present.",
     "words": 9,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN, step 1",
-    "act": "Tile 'Tl: PRESENT' lights #E3FF00.",
+    "set": "LAB",
+    "kind": "MAC",
+    "cam": "MACRO PUSH on the evidence bottle",
+    "act": "The brown evidence bottle in its bag under a lab lamp, sharp, the bench soft behind.",
     "ov": "label(\"element: thallium present\")",
-    "sfx": "tick"
+    "sfx": "lamp hum"
    },
    {
     "cuts": [
@@ -4967,7 +4967,7 @@
       "id": "P10-03a",
       "t0": 9.93,
       "dur": 2.95,
-      "cam": "TOP-DOWN, step 2"
+      "cam": "TOP-DOWN, element vs compound"
      },
      {
       "id": "P10-03b",
@@ -4983,7 +4983,7 @@
     "words": 12,
     "set": "EXP",
     "kind": "EXP",
-    "cam": "TOP-DOWN, step 2",
+    "cam": "TOP-DOWN, element vs compound",
     "act": "A second tile above it, 'WHICH COMPOUND?', stays grey with a question mark.",
     "ov": "label(\"compound: further question\")",
     "sfx": "tick"
@@ -5015,7 +5015,7 @@
       "id": "P10-05a",
       "t0": 18.39,
       "dur": 1.54,
-      "cam": "TOP-DOWN"
+      "cam": "SLOW PUSH on the instrument"
      }
     ],
     "id": "P10-05",
@@ -5023,12 +5023,12 @@
     "dur": 1.54,
     "vo": "in the evidence.",
     "words": 3,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN",
-    "act": "The first tile gets a second check mark.",
+    "set": "LAB",
+    "kind": "CIN",
+    "cam": "SLOW PUSH on the instrument",
+    "act": "An analyst at an atomic-absorption instrument, side-on, reading the display; sample tubes in a rack.",
     "ov": "",
-    "sfx": "tick"
+    "sfx": "instrument hum"
    },
    {
     "cuts": [
@@ -5036,19 +5036,19 @@
       "id": "P10-06a",
       "t0": 19.93,
       "dur": 2.11,
-      "cam": "TOP-DOWN"
+      "cam": "MACRO RACK FOCUS down a report page"
      },
      {
       "id": "P10-06b",
       "t0": 22.04,
       "dur": 2.11,
-      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+      "cam": "B: rack focus to the second detail, micro push"
      },
      {
       "id": "P10-06c",
       "t0": 24.14,
       "dur": 2.11,
-      "cam": "C: pull up to the full slab"
+      "cam": "C: top-down macro slide"
      }
     ],
     "id": "P10-06",
@@ -5056,12 +5056,12 @@
     "dur": 6.32,
     "vo": "Martz’s disputed work concerns additional conclusions about its chemical form and other properties.",
     "words": 13,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN",
-    "act": "The grey compound tile is the one marked 'disputed'.",
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO RACK FOCUS down a report page",
+    "act": "A lab report page (blurred text) with red-pencil lines and query marks in the margins (illustrative).",
     "ov": "label(\"Martz: disputed\")",
-    "sfx": "tick"
+    "sfx": "pencil scratch"
    },
    {
     "cuts": [
@@ -5069,7 +5069,7 @@
       "id": "P10-07a",
       "t0": 26.25,
       "dur": 1.84,
-      "cam": "TOP-DOWN"
+      "cam": "TOP-DOWN, the crack"
      },
      {
       "id": "P10-07b",
@@ -5085,7 +5085,7 @@
     "words": 8,
     "set": "EXP",
     "kind": "EXP",
-    "cam": "TOP-DOWN",
+    "cam": "TOP-DOWN, the crack",
     "act": "A crack runs through the compound tile.",
     "ov": "",
     "sfx": "crack"
@@ -5096,13 +5096,13 @@
       "id": "P10-08a",
       "t0": 29.93,
       "dur": 1.88,
-      "cam": "TOP-DOWN"
+      "cam": "MACRO TRACK along a printout"
      },
      {
       "id": "P10-08b",
       "t0": 31.8,
       "dur": 1.88,
-      "cam": "B: slab rotates 45 deg, fast push on the lit item"
+      "cam": "B: rack focus to the second detail, micro push"
      }
     ],
     "id": "P10-08",
@@ -5110,12 +5110,12 @@
     "dur": 3.75,
     "vo": "It does not erase every laboratory result.",
     "words": 7,
-    "set": "EXP",
-    "kind": "EXP",
-    "cam": "TOP-DOWN",
-    "act": "The 'present' tile stays solid and lit.",
+    "set": "MAC",
+    "kind": "MAC",
+    "cam": "MACRO TRACK along a printout",
+    "act": "A spectrometer printout on fanfold paper: a flat trace with one sharp peak, the peak marked in pen.",
     "ov": "",
-    "sfx": "hold"
+    "sfx": "printer feed"
    },
    {
     "cuts": [

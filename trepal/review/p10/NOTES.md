@@ -4,8 +4,10 @@
   P10-15 and P10-19 (REAL PHOTO SLOTS: George Trepal and Susan Goreck, left empty and labelled), and P10-26 (the outro
   end card, official logo, 2D in post).
 - Self-reviewed. Fixes over 2-3 passes:
-  - Element/compound explainers: a flask icon on the lit "thallium present" tile, a clay question mark on the grey
-    compound tile, raised ticks, and a jagged crack when it is disputed.
+  - v1.1 (hub): only two tile beats remain, the element-vs-compound split (P10-03) and the crack (P10-07). The others
+    are now cinematic and macro shots: P10-02 the bagged brown bottle under a lab lamp, P10-05 an analyst at an
+    atomic-absorption instrument, P10-06 a lab report page with red-pencil margin marks (illustrative), and P10-08 a
+    fanfold spectrometer printout with one peak circled in pen.
   - P10-09: the appellate bench and empty counsel tables.
   - P10-16/17: morning light over the groves and road (no red mailbox flag).
   - P10-18: an award plaque with a seal and blank engraved lines.

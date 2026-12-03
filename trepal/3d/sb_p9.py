@@ -296,9 +296,16 @@ def tiles_present_compound(present_hot=True, compound="dim", checks=1, crack=Fal
 
 @shot("P10-02")
 def p10_02(out):
-    tiles_present_compound(compound="none") if False else tiles_present_compound(compound="dim")
-    return exp_finish(out)
-
+    """The brown evidence bottle, bagged, upright under a lab lamp on the bench; the lab soft behind."""
+    L = T.lab("lab")
+    bx, by, bz = L["island"]
+    T.brown_bottle((bx, by, bz), accent=False)
+    evidence_bag("bag", (bx, by + 0.06, bz + 0.002), size=(0.16, 0.24))
+    T.box("bag_upright", (bx, by + 0.005, bz + 0.07), (0.075, 0.075, 0.14), rk.mat("evbag", (0.9, 0.9, 0.88), 0.15, alpha=0.18), bevel=0.01)
+    rk.spot("lab_lamp", (bx + 0.25, by - 0.25, bz + 0.6), (bx, by, bz + 0.05), 140, (1.0, 0.95, 0.88), 25, 0.4, 0.05)
+    rk.accent((bx, by, bz + 0.06), energy=50, size_deg=8, offset=(0.15, 0.35, 0.2))
+    rk.camera((bx - 0.12, by - 0.42, bz + 0.16), (bx, by, bz + 0.06), lens=60, fstop=3.2)
+    return finish(out, center=(bx, by, bz), extent=2, luma=22)
 
 @shot("P10-03")
 def p10_03(out):
@@ -317,15 +324,36 @@ def p10_04(out):
 
 @shot("P10-05")
 def p10_05(out):
-    tiles_present_compound(checks=2)
-    return exp_finish(out)
-
+    """An analyst at an atomic-absorption instrument, side-on, reading its display; sample tubes in a rack."""
+    L = T.lab("lab2")
+    ix, iy, iz = -1.5, 2.2, 0.94
+    gl = rk.mat("tube_glass", (0.85, 0.88, 0.86), 0.05)
+    T.box("rack", (ix + 0.55, iy - 0.15, iz + 0.03), (0.3, 0.08, 0.06), rk.mat("rack_white", (0.8, 0.8, 0.78), 0.5))
+    for k in range(7):
+        T.lathe(f"tube{k}", [(0, 0), (0.007, 0.004), (0.007, 0.1), (0, 0.1)], gl, (ix + 0.42 + k * 0.04, iy - 0.15, iz + 0.02))
+    a = tk.Fig("analyst3", "man", "shirt_blue").place((ix + 0.05, iy - 0.95, 0), 175).stand(lean=8, weight="L", look=(10, 8))
+    a.reach("R", (ix + 0.18, iy - 0.33, iz + 0.22))
+    rk.spot("ana_key", (ix + 1.2, iy - 1.6, 2.4), (ix, iy, iz + 0.2), 500, (0.95, 0.97, 1.0), 35, 0.5, 0.1)
+    rk.camera((ix + 2.2, iy - 2.3, 1.55), (ix + 0.05, iy - 0.45, 1.2), lens=34)
+    return finish(out, center=(ix, iy, 0), extent=4, fig_target=(ix + 0.15, iy - 0.75, 1.2), luma=20)
 
 @shot("P10-06")
 def p10_06(out):
-    tiles_present_compound(checks=2, label2="DISPUTED", cam=((0.5, -2.0, 1.7), (0, 0.15, 0.05), 40))
-    return exp_finish(out)
-
+    """Illustrative: a lab report page (blurred text) with red-pencil lines and query marks in the margins."""
+    desk_macro()
+    T.plane_uv("report", (0, 0, 0.752), (0.216, 0.279), T.img_mat("booklet_page.png", 0.75, "rep_pg"), rot=(0, 0, 0.08))
+    red = rk.mat("redline", (0.6, 0.05, 0.04), 0.5)
+    rng = random.Random(7)
+    for k in range(6):                     # margin strokes and underlines in red pencil
+        y = -0.1 + k * 0.04
+        T.cyl("red_margin", (-0.095, y, 0.7535), (-0.095, y + 0.025, 0.7535), 0.0012, red, verts=6)
+        if k % 2 == 0:
+            T.cyl("red_under", (-0.07, y + 0.006, 0.7535), (0.03 + rng.uniform(0, 0.05), y + 0.008, 0.7535), 0.0009, red, verts=6)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.012, minor_radius=0.0012, location=(0.08, 0.06, 0.7535))
+    bpy.context.active_object.data.materials.append(red)
+    rk.spot("rep_key", (0.3, -0.4, 1.3), (0, 0, 0.755), 180, (1.0, 0.92, 0.8), 35, 0.6, 0.15)
+    rk.camera((-0.2, -0.26, 0.9), (-0.04, 0.0, 0.752), lens=55, fstop=3.2)
+    return finish(out, center=(0, 0, 0.75), extent=1.5, luma=24)
 
 @shot("P10-07")
 def p10_07(out):
@@ -335,9 +363,22 @@ def p10_07(out):
 
 @shot("P10-08")
 def p10_08(out):
-    tiles_present_compound(checks=2, label2="DISPUTED", crack=True, cam=((0.2, -2.0, 1.1), (0, -0.05, 0.05), 40))
-    return exp_finish(out)
-
+    """A spectrometer printout on fanfold paper: a flat trace with one sharp peak, the peak circled in pen."""
+    from sb_p3 import chart_trace
+    desk_macro()
+    T.paper("printout", (0, 0, 0.752), (0.24, 0.34), rk.mat("chart_paper", (0.88, 0.87, 0.82), 0.8))
+    T.paper("printout2", (0.01, 0.35, 0.751), (0.24, 0.34), rk.mat("chart_paper", (0.88, 0.87, 0.82), 0.8), rz=0.03)
+    for x in (-0.11, 0.11):
+        T.plane_uv("sprk", (x, 0.15, 0.7535), (0.018, 0.68), T.img_mat("sprocket.png", 0.7, "sprk"))
+    gm = rk.mat("chart_grid", (0.5, 0.55, 0.6), 0.6)
+    for k in range(8):
+        T.box("pgrid", (-0.09 + k * 0.026, 0, 0.7532), (0.0006, 0.3, 0.0003), gm)
+    chart_trace(-0.09, -0.04, 0.7536, w=0.18, h=0.08, ink=rk.mat("ink_blue", (0.08, 0.1, 0.3), 0.4))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.016, minor_radius=0.0011, location=(0.009, 0.036, 0.7536))
+    bpy.context.active_object.data.materials.append(rk.mat("pen_ring", (0.1, 0.1, 0.12), 0.4))
+    rk.spot("pr_key", (0.3, -0.4, 1.3), (0, 0, 0.755), 180, (1.0, 0.92, 0.8), 35, 0.6, 0.15)
+    rk.camera((0.14, -0.26, 0.9), (0.0, 0.02, 0.752), lens=55, fstop=3.2)
+    return finish(out, center=(0, 0, 0.75), extent=1.5, luma=24)
 
 @shot("P10-09")
 def p10_09(out):
