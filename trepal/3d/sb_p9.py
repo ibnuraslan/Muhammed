@@ -455,11 +455,19 @@ def p10_21(out):
 @shot("P10-22")
 def p10_22(out):
     T.room("empty", (6, 5), floor="wood_floor", wall="beige_wall_001", wall_tint=(0.9, 0.86, 0.76))
-    T.window("ew", (-2.94, 0.4, 1.4), (1, 0, 0), w=1.6, h=1.3, lit=False, blinds=False)
-    rk.spot("sunbeam", (-5.0, 0.6, 2.8), (0.5, 0.2, 0), 900, (1.0, 0.75, 0.45), 18, 0.2, 0.05)
-    T.try_ph("cardboard_box_01", (1.6, 1.4, 0), rz=15, height=0.45)
+    T.window("ew", (-2.94, 0.4, 1.4), (1, 0, 0), w=1.6, h=1.3, lit=True, blinds=False)     # bright day in the window
+    # the window's sun patch on the floor and the shaft through the dust (light placed just inside the window)
+    rk.spot("sunbeam", (-2.85, 0.4, 1.9), (-0.6, 0.0, 0.0), 2500, (1.0, 0.82, 0.58), 30, 0.05, 0.05)
+    # moving-day dust: a soft volume in the beam
+    vol = bpy.data.materials.new("dust_vol"); vol.use_nodes = True
+    N = vol.node_tree.nodes; N.remove(N["Principled BSDF"])
+    pv = N.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.035
+    vol.node_tree.links.new(pv.outputs[0], N["Material Output"].inputs["Volume"])
+    d = T.box("dust", (-1.0, 0.3, 1.0), (3.6, 2.6, 2.0), vol)
+    for i, (x, y) in enumerate(((1.6, 1.4), (1.1, 1.7), (1.5, 0.9))):
+        T.try_ph("cardboard_box_01", (x, y, 0.45 * (i == 1)), rz=15 + i * 20, height=0.45)
     rk.camera((2.4, -2.0, 1.5), (-0.6, 0.6, 0.8), lens=28)
-    return finish(out, center=(0, 0, 0), extent=5, luma=14)
+    return finish(out, center=(0, 0, 0), extent=5, luma=24)
 
 
 @shot("P10-23")
@@ -473,8 +481,12 @@ def p10_23(out):
 def p10_24(out):
     B = T.banquet(tables=((0, 0),))
     booklet_open((0.1, -0.3, 0.765))
-    rk.camera((0.55, -0.85, 0.95), (0.1, -0.3, 0.78), lens=50, fstop=4.0)
-    return finish(out, center=(0, 0, 0.8), extent=3, luma=18)
+    from sb_p1 import clear_near
+    clear_near((0.1, -0.3), 0.45)                 # no plate or glass between the lens and the booklet
+    T.candle("bk_candle", (-0.2, -0.05, 0.765), h=0.16)
+    rk.point("bk_glow", (-0.2, -0.05, 0.95), 8, (1.0, 0.6, 0.25), 0.02)
+    rk.camera((0.42, -0.78, 1.08), (0.05, -0.25, 0.78), lens=45, fstop=4.0)
+    return finish(out, center=(0, 0, 0.8), extent=3, luma=22)
 
 
 @shot("P10-25")
@@ -484,9 +496,11 @@ def p10_25(out):
     for o in bpy.data.objects:
         if o.type == 'LIGHT' and "bulb" in o.name:
             o.data.energy = 40
-    rk.accent(p, energy=40, size_deg=10, offset=(0.25, -0.3, 0.45))
-    rk.camera((p[0] - 0.05, p[1] - 0.35, p[2] + 0.25), (p[0], p[1], p[2] + 0.04), lens=55, fstop=4.0)
-    return finish(out, center=p, extent=1.5, luma=14)
+    # the closing image: the bottle in the open drawer, a clean red rim, the garage dark around it (fades in post)
+    rk.accent(p, energy=300, size_deg=8, offset=(0.15, 0.3, 0.25))
+    rk.spot("last_key", (p[0] - 0.25, p[1] - 0.25, p[2] + 0.35), (p[0], p[1], p[2] + 0.05), 60, (1.0, 0.9, 0.75), 20, 0.5, 0.05)
+    rk.camera((p[0] - 0.08, p[1] - 0.36, p[2] + 0.3), (p[0] - 0.01, p[1] + 0.02, p[2] + 0.045), lens=45, fstop=5.6)
+    return finish(out, center=p, extent=1.5, luma=18)
 
 
 if __name__ == "__main__":
