@@ -377,18 +377,21 @@ def p7_08(out):
 @shot("P7-09")
 def p7_09(out):
     """Night: from the Trepal side window, between dark blind slats, the unlit Carr house across the yard."""
-    carr, trep = alt_world(lit_trepal=True)
-    T.sun_key(elev=35, azim=-30, energy=1.1, color=(0.6, 0.7, 0.95))      # moonlight
+    carr, trep = alt_world(lit_trepal=False, lit_carr=False)
+    T.sun_key(elev=30, azim=100, energy=1.6, color=(0.6, 0.7, 0.95))      # moonlight from the east, on the facing walls
     rk.world_color((0.03, 0.04, 0.07), 1.0)
     W = carr["world"]
-    cam = Vector((6.4, -1.0, 1.55)); tgt = Vector(W((carr["w"] * 0.2, -1.0, 1.3)))
+    cam = Vector((6.4, -4.2, 1.55)); tgt = Vector(W((carr["w"] * 0.1, -carr["d"] / 2, 1.8)))
     clear_view(cam, tgt, r=1.2)
+    for o in bpy.data.objects:            # the Carr house stands empty: every window dark
+        if "_glow" in o.name and o.name.startswith("carr"):
+            o.hide_render = True
     bl = rk.mat("blinds_fg", (0.02, 0.02, 0.02), 0.9)
     for z in (1.395, 1.415, 1.435, 1.565, 1.585, 1.605):
-        o = T.box("slat", (5.9, -1.0, z), (0.012, 1.2, 0.018), bl)
+        o = T.box("slat", (5.9, -4.2, z), (0.012, 1.2, 0.018), bl)
         o.visible_shadow = False
-    rk.camera(tuple(cam), tuple(tgt), lens=45, fstop=2.8, focus=(tgt - cam).length)
-    return finish(out, center=tuple(tgt), extent=16, luma=13, night=True)
+    rk.camera(tuple(cam), tuple(tgt), lens=32, fstop=2.8, focus=(tgt - cam).length)
+    return finish(out, center=tuple(tgt), extent=16, luma=15, night=True)
 
 
 @shot("P7-10")
