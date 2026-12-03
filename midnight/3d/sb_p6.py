@@ -52,10 +52,10 @@ def s04():
     t = S["top"]
     g = mk.Person("gottlieb73", sex="m", outfit="suit", years=55, weight=0.4, cloth_tint=(0.48, 0.48, 0.5))
     B.seat_on(g, 0.0, 1.62, -90, lean=14, hands=None, ignore=("gottlieb73",))
-    g.reach("R", V((0.2, 0.85, t + 0.15))); g.grip("R", 0.8)
-    g.reach("L", V((-0.15, 0.85, t + 0.03))); g.grip("L", 0.3)
-    f = M2.file_stack("held", (0.2, 0.83, t + 0.15), n=1, rz=0); f.rotation_euler.x = math.radians(50)
-    cardboard((-0.45, 0.85, t), rz=-10, h=0.3)
+    g.reach("R", V((-0.22, 0.9, t + 0.13))); g.grip("R", 0.8)
+    g.reach("L", V((0.22, 0.95, t + 0.03))); g.grip("L", 0.3)
+    f = M2.file_stack("held", (-0.22, 0.86, t + 0.11), n=1, rz=0); f.rotation_euler.x = math.radians(50)
+    cardboard((0.5, 0.85, t), rz=-10, h=0.3)
     mk.fig_lights((0.0, 1.3, 1.0), key=110, rim=180)
     mk.camera((1.5, -0.4, 1.5), (0.0, 1.15, 0.95), lens=30)
     finish("P6-04")
@@ -108,7 +108,8 @@ def s09():
     mk.box("burn_ground", (0, 0, -0.03), (6, 6, 0.06), mk.tex_mat("concrete_floor_worn_001", 1.5, tint=(0.45, 0.43, 0.4)))
     root, o = M2.burn_drum("drum", (0, 0, 0))
     mk.area("cold", (-3, -3, 3), (0, 0, 0.6), 2, 40, (0.6, 0.7, 1.0))
-    mk.camera((0.55, -0.95, 1.25), (0.0, 0.0, 0.95), lens=40, fstop=4.0)
+    mk.area("drum_rim", (1.2, 1.0, 1.4), (0, 0, 0.6), 1.0, 60, (0.9, 0.6, 0.4))
+    mk.camera((0.75, -1.35, 1.05), (0.0, 0.0, 0.92), lens=40, fstop=4.0)
     finish("P6-09", "macro")
 
 
@@ -118,8 +119,11 @@ def s10():
     for nm in ("sofa", "armchair"):
         g = S[nm]; lo, hi = mk.dims([o for o in g.children_recursive if o.type == 'MESH'])
         c = (lo + hi) / 2; sz = hi - lo
-        ds = mk.box(f"dust_{nm}", (c.x, c.y, c.z + 0.02), (sz.x + 0.06, sz.y + 0.06, sz.z + 0.04), sheet, bevel=min(sz.x, sz.y) * 0.2)
-        sub = ds.modifiers.new("sub", "SUBSURF"); sub.levels = 2; sub.render_levels = 2
+        H = hi.z + 0.04
+        ds = mk.box(f"dust_{nm}", (c.x, c.y, H / 2), (sz.x + 0.08, sz.y + 0.08, H), sheet, bevel=min(sz.x, sz.y) * 0.15)
+        sub = ds.modifiers.new("sub", "SUBSURF"); sub.levels = 3; sub.render_levels = 3
+        tx = bpy.data.textures.new(f"wrinkle_{nm}", "CLOUDS"); tx.noise_scale = 0.3; tx.noise_depth = 1
+        dp = ds.modifiers.new("wr", "DISPLACE"); dp.texture = tx; dp.strength = 0.015; dp.mid_level = 0.5
     mk.area("grey_day", (3.5, -0.7, 2.0), (0, -0.5, 1.0), 1.4, 300, (0.75, 0.82, 1.0))
     mk.area("amber_fill", (0, -1.0, 5.5), (0, 0, 0), 5, 120, mk.AMBER)
     mk.camera((2.3, -2.4, 1.4), (-0.6, 0.6, 1.0), lens=24)
@@ -137,7 +141,7 @@ def senate_people(turner=False, n_senators=7):
     if turner:
         t = mk.Person("turner", sex="m", outfit="suit", years=54, weight=0.5, height=0.6, cloth_tint=(0.36, 0.38, 0.45))
         B.seat_on(t, -0.45, 0.05, 90, lean=12, hands=None, ignore=("turner", "sen"))
-        t.reach("R", V((-0.35, 0.45, 0.8))); t.grip("R", 0.3); t.reach("L", V((-0.6, 0.45, 0.8))); t.grip("L", 0.3)
+        t.reach("R", V((-0.18, 0.42, 0.79))); t.grip("R", 0.3); t.reach("L", V((-0.74, 0.42, 0.79))); t.grip("L", 0.3)
         S["turner"] = t
     for k in range(n_senators):
         a = math.radians(-30 + k * 10); x = math.sin(a) * 5.0; yy = 3.9 - 5.0 * (1 - math.cos(a))
@@ -159,26 +163,45 @@ def s12():
 def s13():
     S = M2.archive(); arc_light()
     c = C.official("clerk", tint=(0.6, 0.58, 0.54), years=35)
-    c.place((0.25, -1.0, 0), 160); c.stand(lean=30)
-    c.reach("R", V((-0.85, -0.88, 0.75)), out=0.5, back=0.3); c.grip("R", 0.7)
-    c.reach("L", V((-0.85, -1.25, 0.75)), out=0.5, back=0.3); c.grip("L", 0.7)
-    mk.spot("flashlight", (0.2, -1.3, 1.2), (-1.0, -1.0, 0.7), 300, (1.0, 0.95, 0.85), 18, blend=0.2)
+    c.place((-0.3, -1.05, 0), 160); c.stand(lean=18)
+    c.reach("R", V((-0.78, -0.9, 0.78))); c.grip("R", 0.7)
+    c.reach("L", V((-0.78, -1.22, 0.78))); c.grip("L", 0.7)
+    mk.spot("flashlight", (-0.35, -0.4, 1.9), (-0.85, -1.05, 0.75), 300, (1.0, 0.95, 0.85), 16, blend=0.3)
     mk.fig_lights((0.0, -1.0, 1.0), key=90, rim=180)
-    mk.camera((1.3, -3.0, 1.6), (-0.4, -0.9, 0.85), lens=30)
+    mk.camera((0.35, 1.3, 1.65), (-0.5, -1.05, 1.05), lens=26)
     finish("P6-13")
+
+
+def open_box(name, loc, w=0.42, d=0.32, h=0.28):
+    """Open archive carton: walls + four flaps folded outward, cardboard material from the CC0 box asset."""
+    r, ms = mk.asset("cardboard_box_01", (50, 50, 0), height=0.3)
+    m = ms[0].active_material
+    for o in [r] + list(r.children_recursive):
+        bpy.data.objects.remove(o, do_unlink=True)
+    x, y, z = loc; t = 0.006
+    parts = [mk.box(name + "_base", (x, y, z + t / 2), (w, d, t), m)]
+    for sx in (-1, 1):
+        parts.append(mk.box(name + f"_wx{sx}", (x + sx * w / 2, y, z + h / 2), (t, d, h), m))
+        f = mk.box(name + f"_fx{sx}", (x + sx * (w / 2 + 0.06), y, z + h + 0.02), (0.13, d - 0.01, t), m)
+        f.rotation_euler.y = math.radians(-sx * 25)
+    for sy in (-1, 1):
+        parts.append(mk.box(name + f"_wy{sy}", (x, y + sy * d / 2, z + h / 2), (w, t, h), m))
+        f = mk.box(name + f"_fy{sy}", (x, y + sy * (d / 2 + 0.07), z + h + 0.025), (w - 0.01, 0.15, t), m)
+        f.rotation_euler.x = math.radians(sy * 25)
+    return parts
 
 
 def s14():
     mk.box("arc_floor2", (0, 0, -0.03), (4, 4, 0.06), mk.tex_mat("concrete_floor_worn_001", 1.5, tint=(0.55, 0.55, 0.52)))
-    b = cardboard((0, 0, 0), h=0.3)
-    for k in range(6):
-        f = M2.file_stack(f"fin{k}", (0, -0.1 + k * 0.035, 0.12), n=1, rz=90); f.rotation_euler.x = math.radians(88)
-    PR.ledger("fin_ledger", (0.32, -0.1, 0.004), rz=20)
+    open_box("finbox", (0, 0, 0))
+    for k in range(7):
+        f = M2.file_stack(f"fin{k}", (0, -0.11 + k * 0.034, 0.165), n=1, rz=0); f.rotation_euler.x = math.radians(82)
+    PR.ledger("fin_ledger", (0.36, -0.2, 0.004), rz=20)
     for k in range(3):
-        PR.paper_sheet(f"fin_rcpt{k}", (-0.3 + k * 0.05, -0.32, 0.004 + k * 0.001), 0.18, 0.104, img=os.path.join(TEX, "receipt_blank.png"), rot=(0, 0, 0.2 * k))
+        PR.paper_sheet(f"fin_rcpt{k}", (-0.32 + k * 0.05, -0.36, 0.004 + k * 0.001), 0.18, 0.104, img=os.path.join(TEX, "receipt_blank.png"), rot=(0, 0, 0.2 * k))
     mk.spot("flash", (0.4, -0.9, 1.0), (0, 0, 0.2), 260, (1.0, 0.95, 0.85), 22, blend=0.3)
     mk.area("amb", (0, -2, 3), (0, 0, 0), 2, 40, mk.AMBER)
-    mk.camera((0.35, -0.85, 0.75), (0.0, -0.05, 0.15), lens=35, fstop=4.0)
+    mk.camera((0.22, -0.62, 1.0), (0.0, -0.02, 0.14), lens=35, fstop=5.6)
     finish("P6-14", "macro")
 
 

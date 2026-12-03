@@ -676,19 +676,42 @@ def shredder(name, loc, rz=0.0):
     return group(name, o, loc, math.radians(rz))
 
 
+def _flame_volume(z0):
+    """Emissive volume: noisy flame tongues that fade with height (object-space Z from 0 to ~0.7)."""
+    m = bpy.data.materials.new("flame_vol"); m.use_nodes = True
+    nt = m.node_tree; N = nt.nodes; L = nt.links
+    for n in list(N):
+        if n.type != 'OUTPUT_MATERIAL':
+            N.remove(n)
+    out = [n for n in N if n.type == 'OUTPUT_MATERIAL'][0]
+    tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
+    mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (6.0, 6.0, 2.2); L.new(tc.outputs["Object"], mp.inputs[0])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.5; nz.inputs["Detail"].default_value = 6; nz.inputs["Distortion"].default_value = 1.5
+    L.new(mp.outputs[0], nz.inputs["Vector"])
+    h = N.new("ShaderNodeMapRange"); h.inputs["From Min"].default_value = 0.0; h.inputs["From Max"].default_value = 0.6
+    h.inputs["To Min"].default_value = 1.0; h.inputs["To Max"].default_value = 0.0; L.new(sep.outputs["Z"], h.inputs["Value"])
+    mul = N.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; L.new(nz.outputs["Fac"], mul.inputs[0]); L.new(h.outputs[0], mul.inputs[1])
+    th = N.new("ShaderNodeMapRange"); th.inputs["From Min"].default_value = 0.3; th.inputs["From Max"].default_value = 0.6
+    L.new(mul.outputs[0], th.inputs["Value"])
+    ramp = N.new("ShaderNodeValToRGB"); L.new(th.outputs[0], ramp.inputs["Fac"])
+    ramp.color_ramp.elements[0].color = (0.6, 0.08, 0.0, 1); ramp.color_ramp.elements[1].color = (1.0, 0.75, 0.35, 1)
+    em = N.new("ShaderNodeEmission"); L.new(ramp.outputs[0], em.inputs["Color"])
+    st = N.new("ShaderNodeMath"); st.operation = 'MULTIPLY'; st.inputs[1].default_value = 60.0; L.new(th.outputs[0], st.inputs[0])
+    L.new(st.outputs[0], em.inputs["Strength"])
+    L.new(em.outputs[0], out.inputs["Volume"])
+    return m
+
+
 def burn_drum(name, loc, fire=True):
     """Incinerator drum (rusted steel barrel, Poly Haven) with burning papers and embers."""
     root, ms = mk.asset("barrel_stove", loc, height=0.86)
     top = mk.dims(ms)[1].z
     o = []
     if fire:
-        fl = mat("flame", (1.0, 0.45, 0.1), 0.5, emit=(1.0, 0.45, 0.08), estr=18.0)
         random.seed(4)
-        for k in range(9):
-            a = random.uniform(0, 6.28); r = random.uniform(0.0, 0.18)
-            f = lathe(name + f"_flame{k}", [(0.0, 0.0), (0.05, 0.04), (0.035, 0.2), (0.0, 0.35 + random.uniform(0, 0.2))], fl,
-                      (loc[0] + math.cos(a) * r, loc[1] + math.sin(a) * r, top - 0.05))
-            f.rotation_euler = (random.uniform(-0.2, 0.2), random.uniform(-0.2, 0.2), 0); o.append(f)
+        f = lathe(name + "_flamevol", [(0.0, 0.0), (0.24, 0.0), (0.22, 0.15), (0.12, 0.45), (0.0, 0.7)], _flame_volume(top - 0.05),
+                  (loc[0], loc[1], top - 0.05), seg=32)
+        o.append(f)
         for k in range(30):
             o.append(sphere(name + f"_ember{k}", (loc[0] + random.uniform(-0.3, 0.3), loc[1] + random.uniform(-0.3, 0.3), top + random.uniform(0.2, 1.4)),
                             0.004, mk.emission("ember", (1.0, 0.35, 0.05), 40.0)))
