@@ -16,7 +16,7 @@ def q1979():
     S = M2.deposition(); C.off_light(160)
     g = mk.Person("gottlieb_old", sex="m", outfit="suit", years=61, weight=0.4, cloth_tint=(0.45, 0.45, 0.47))
     B.seat_on(g, -0.55, 0.4, 0, lean=12, ignore=("gottlieb_old", "officer"))
-    for k, y in enumerate((0.0, 0.8)):
+    for k, y in enumerate((0.4, 1.2)):   # on the room's real chairs (x=+0.55, y=0.4 / 1.2)
         o = C.official(f"officer{k}", tint=F.TINTS[k + 2], years=40 + k * 5)
         B.seat_on(o, 0.55, y, 180, lean=12, ignore=("gottlieb_old", "officer"))
     mk.fig_lights((0, 0.4, 1.0), key=110, rim=190)
@@ -24,7 +24,7 @@ def q1979():
 
 
 def s01():
-    q1979(); mk.camera((2.4, -2.2, 2.0), (0.0, 0.5, 0.9), lens=26); finish("P8-01")
+    q1979(); mk.camera((-0.15, -2.5, 1.65), (0.0, 0.4, 0.95), lens=28); finish("P8-01")
 
 
 def s02():
@@ -33,19 +33,25 @@ def s02():
 
 
 def s03():
-    S, t = D.desk_base()
-    for k in range(4):
-        PR.paper_sheet(f"hw{k}", (-0.05 + k * 0.04, -0.06 + k * 0.01, t + 0.006 + k * 0.001), 0.216, 0.279, img=os.path.join(TEX, "handwritten.png"), rot=(0, 0, -0.2 + k * 0.12))
-    mk.spot("kiss", (-0.3, -0.5, t + 0.6), (0.02, -0.05, t), 60, (1.0, 0.88, 0.7), 16)
-    mk.camera((0.3, -0.42, t + 0.26), (0.03, -0.04, t), lens=42, fstop=4.0); finish("P8-03", "macro")
-
+    """White at his desk writing a report by hand under the lamp."""
+    S = M2.office("cia"); C.off_light(140)
+    t = S["top"]
+    w = B.white(); B.seat_on(w, 0.0, 1.62, -90, lean=22, hands=None, ignore=("white",))
+    PR.paper_sheet("hw_sheet", (-0.05, 0.92, t + 0.006), 0.216, 0.279, img=os.path.join(TEX, "handwritten.png"), rot=(0, 0, math.pi + 0.15))
+    for k in range(3):
+        PR.paper_sheet(f"hw_done{k}", (0.32, 0.9, t + 0.006 + k * 0.001), 0.216, 0.279, img=os.path.join(TEX, "handwritten.png"), rot=(0, 0, math.pi - 0.1 + 0.08 * k))
+    w.reach("R", V((-0.12, 0.88, t + 0.04))); w.grip("R", 0.85)
+    w.reach("L", V((0.12, 0.95, t + 0.03))); w.grip("L", 0.3)
+    mk.cyl("fpen_w", (-0.12, 0.85, t + 0.01), (-0.08, 0.95, t + 0.08), 0.005, mk.mat("pen_black", (0.02, 0.02, 0.02), 0.2, coat=0.8))
+    mk.fig_lights((0.0, 1.3, 1.0), key=110, rim=180)
+    mk.camera((-1.35, -0.2, 1.45), (0.0, 1.15, 0.92), lens=32); finish("P8-03")
 
 def s04():
     S, t = D.desk_base()
     PR.paper_sheet("hw_one", (0.0, -0.06, t + 0.006), 0.216, 0.279, img=os.path.join(TEX, "handwritten.png"), rot=(0, 0, 0.05))
     mk.box("name_field", (-0.072, 0.065, t + 0.0072), (0.065, 0.012, 0.0003), mk.mat("hl", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=1.2), rot=(0, 0, 0.05))
     mk.spot("kiss", (-0.3, -0.5, t + 0.6), (0, -0.05, t), 60, (1.0, 0.88, 0.7), 14)
-    mk.camera((-0.02, -0.12, t + 0.16), (-0.06, 0.05, t), lens=50, fstop=4.0); finish("P8-04", "macro")
+    mk.camera((-0.02, -0.12, t + 0.16), (-0.06, 0.05, t), lens=50, fstop=4.0); finish("P8-04", "doc")
 
 
 def s05():
@@ -81,11 +87,11 @@ def s08():
     PR.ledger("tot_ledger", (0.0, -0.05, t + 0.004), rz=6)
     mk.box("total_line", (0.12, -0.17, t + 0.0128), (0.12, 0.0025, 0.0003), mk.mat("ink", (0.25, 0.24, 0.22), 0.7), rot=(0, 0, math.radians(6)))
     mk.spot("kiss", (-0.3, -0.5, t + 0.6), (0.1, -0.15, t), 60, (1.0, 0.88, 0.7), 14)
-    mk.camera((0.24, -0.33, t + 0.12), (0.12, -0.16, t), lens=50, fstop=3.5); finish("P8-08", "macro")
+    mk.camera((0.24, -0.33, t + 0.12), (0.12, -0.16, t), lens=50, fstop=3.5); finish("P8-08", "doc")
 
 
 def s09():
-    S = q1979()
+    S = q1979(); mk.hide(["officer0"])   # no foreground head
     mk.camera((0.9, 0.05, 1.35), (-0.55, 0.4, 0.95), lens=36, fstop=4.0); finish("P8-09")
 
 
@@ -102,7 +108,7 @@ def s10():
 def s11():
     S, t = D.desk_base(); D.memo(t, img="memo_typed.png")
     mk.cyl("pen_sig", (0.08, -0.2, t + 0.012), (0.2, -0.12, t + 0.012), 0.005, mk.mat("pen_black", (0.02, 0.02, 0.02), 0.2, coat=0.8))
-    mk.camera((0.2, -0.3, t + 0.15), (0.08, -0.17, t), lens=50, fstop=3.5); finish("P8-11", "macro")
+    mk.camera((0.2, -0.3, t + 0.15), (0.08, -0.17, t), lens=50, fstop=3.5); finish("P8-11", "doc")
 
 
 def s12():
@@ -135,7 +141,7 @@ def s16():
     B.seat_on(v, -0.65, -1.5, 90, lean=4); B.seat_on(wo, -0.05, -1.5, 90, lean=2)
     mk.area("couple_key", (-0.4, 0.8, 2.4), (-0.4, -1.5, 0.9), 1.5, 220, (1.0, 0.78, 0.5))
     B.light_apt(); B.light_obs(160)
-    mk.camera((MX + 0.38, Y0 + 0.95, 1.38), (MX - 0.3, -1.4, 0.85), lens=26, fstop=4.0, focus=3.6); finish("P8-16")
+    mk.camera((MX + 0.42, Y0 + 1.2, 2.05), (MX - 0.3, -1.4, 0.85), lens=26, fstop=4.0, focus=3.6); finish("P8-16")
 
 
 def s17():
@@ -148,7 +154,7 @@ def s17():
 
 def s18():
     E.exp_apt(lambda S, g, wo, w: w.objects() + [S["recorder"]] + list(S["recorder"].children_recursive),
-              cam=((2.5, 0.0, 6.0), (0.3, 2.2, 0.8)), lens=35)
+              cam=((0.3, -2.0, 8.0), (0.3, 1.4, 0.4)), lens=32)
     finish("P8-18", "explainer")
 
 
@@ -161,7 +167,8 @@ def s19():
 def s20():
     S = MS.apartment()
     B.light_apt(fig=False, fill=110); B.light_obs(60)
-    mk.camera((MX + 0.2, Y0 + 1.25, 1.45), (MX - 0.4, -1.5, 0.75), lens=30, fstop=4.0, focus=3.8); finish("P8-20")
+    mk.camera((MX + 0.2, Y0 + 1.25, 1.45), (MX - 0.4, -1.5, 0.75), lens=30, fstop=4.0, focus=3.8)
+    mk.grade(); mk.render_to_luma(os.path.join(B.OUT, "P8-20.png"), target=13, lo=10, hi=16)   # outro plate: held, darker
 
 
 SHOTS = {f"P8-{i:02d}": f for i, f in enumerate([s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17,
