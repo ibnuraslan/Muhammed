@@ -1168,7 +1168,7 @@
     "kind": "EXP",
     "cam": "TOP-DOWN slab, the timeline slides",
     "act": "The 'exposure' marker slides left away from the symptom marker; a gap opens between them.",
-    "ov": "",
+    "ov": "label(\"exposure\"); label(\"symptoms\")",
     "sfx": "slide"
    },
    {
@@ -1785,7 +1785,7 @@
     "kind": "EXP",
     "cam": "TOP-DOWN slab, link board",
     "act": "Link board on the slab: 'THALLIUM' → 'BOTTLES' connected by a yellow line.",
-    "ov": "",
+    "ov": "label(\"THALLIUM\"); label(\"BOTTLES\"); label(\"?\")",
     "sfx": "tick"
    },
    {

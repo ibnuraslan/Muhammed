@@ -24,6 +24,13 @@ def desk_macro():
     rk.spot("mkey", (0.4, -0.6, 1.5), (0, 0, 0.75), 180, (1.0, 0.85, 0.62), 40, 0.7, 0.15)
 
 
+def day(center=(0, 0), elev=48, azim=-50):
+    """Clear Florida daytime: high warm-white sun, bright blue-grey sky fill, a far sky backdrop."""
+    T.sun_key(elev=elev, azim=azim, energy=5.5, color=(1.0, 0.88, 0.7), angle=1.5)
+    rk.world_color((0.42, 0.5, 0.62), 1.2)
+    T.sky_backdrop(center=center, dist=60, warm=(0.95, 0.85, 0.7), cool=(0.45, 0.6, 0.85), strength=2.2)
+
+
 def trx(lit=False):
     """TRX: the Trepal house front (from alt_world); returns (carr, trep) info."""
     return alt_world(lit_trepal=lit)
@@ -54,51 +61,51 @@ def p4_02(out):
 def p4_03(out):
     T.room("corr", (3.2, 16), floor="linoleum_brown", wall="painted_plaster_wall", wall_tint=(0.86, 0.88, 0.86), walls=("left", "right"))
     for k in range(5):
-        rk.area("corr_light", (0, -6 + k * 3, 2.6), (0, -6 + k * 3, 0), 0.8, 120, (0.95, 0.96, 1.0))
+        rk.area("corr_light", (0, -6 + k * 3, 2.6), (0, -6 + k * 3, 0), 0.8, 260, (0.95, 0.96, 1.0))
     for k, y in enumerate((-1.0, 2.0)):
         T.door(f"cd{k}", (-1.54, y, 0), (1, 0, 0), w=1.0, color=(0.55, 0.55, 0.5))
         T.box(f"cdwin{k}", (-1.48, y, 1.55), (0.02, 0.3, 0.4), rk.M()["win"])
     rk.camera((0.9, -6.5, 1.6), (-0.6, 1.5, 1.3), lens=34)
-    return finish(out, center=(0, 0, 0), extent=8, luma=17)
+    return finish(out, center=(0, 0, 0), extent=8, luma=24)
 
 
 @shot("P4-04")
 def p4_04(out):
     carr, trep = alt_world(grove=True)
-    T.sun_key(elev=35, azim=-60, energy=2.2)
     W = carr["world"]
+    day(tuple(W((0, 0, 0)))[:2], azim=-60)
     T.basketball(tuple(W((-2.0, -7.0, 0.12))))
     rk.camera(tuple(W((-6, -17, 3.0))), tuple(W((1.5, -2, 1.2))), lens=32)
-    return finish(out, center=tuple(W((0, -3, 0))), extent=14, luma=17)
+    return finish(out, center=tuple(W((0, -3, 0))), extent=14, luma=30)
 
 
 @shot("P4-05")
 def p4_05(out):
     carr, trep = alt_world()
-    T.sun_key(elev=35, azim=-50, energy=2.3)
-    a = tk.Fig("det1", "man", "suit").place((2.0, -15.2, 0), 270).walk(0.2)
-    b = tk.Fig("det2", "man", "shirt_blue").place((2.6, -14.4, 0), 270).walk(0.7)
-    rk.camera((-6.5, -21, 2.4), (6, -12, 1.2), lens=34)
-    return finish(out, center=(4, -12, 0), extent=14, fig_target=(2.3, -14.8, 1), luma=17)
+    day((2, -12))
+    a = tk.Fig("det1", "man", "suit").place((2.0, -15.4, 0), 270).walk(0.2)
+    b = tk.Fig("det2", "man", "shirt_blue").place((2.15, -14.6, 0), 270).walk(0.7)
+    rk.camera((-4.5, -19.5, 1.9), (2.0, -14.8, 1.1), lens=38)
+    return finish(out, center=(2, -14, 0), extent=10, fig_target=(2.1, -15, 1), luma=30)
 
 
 @shot("P4-06")
 def p4_06(out):
     carr, trep = trx()
-    T.sun_key(elev=35, azim=-50, energy=2.3)
     W = trep["world"]; dx, dy, _ = trep["door"]
+    day(tuple(W((0, 0, 0)))[:2])
     d = tk.Fig("det1", "man", "suit").place(tuple(W((dx, dy - 0.25, 0.16))), 180).stand(weight="L", look=(0, 0))
     d.reach("R", tuple(W((dx + 0.05, dy + 0.42, 1.45))), elbow=(0.6, 0.2, -0.8))
     e = tk.Fig("det2", "man", "shirt_blue").place(tuple(W((dx + 1.1, dy - 1.3, 0))), 200).stand(weight="R", look=(5, 0))
     rk.camera(tuple(W((dx - 3.8, dy - 7.0, 1.8))), tuple(W((dx, dy, 1.4))), lens=34)
-    return finish(out, center=tuple(W((dx, dy, 0))), extent=8, fig_target=tuple(W((dx, dy - 0.6, 1.2))), luma=17)
+    return finish(out, center=tuple(W((dx, dy, 0))), extent=8, fig_target=tuple(W((dx, dy - 0.6, 1.2))), luma=30)
 
 
 @shot("P4-07")
 def p4_07(out):
     carr, trep = trx()
-    T.sun_key(elev=35, azim=-50, energy=2.3)
     W = trep["world"]; dx, dy, _ = trep["door"]
+    day(tuple(W((0, 0, 0)))[:2])
     t = tk.Fig("trepal", "man", "polo").place(tuple(W((dx, dy + 0.35, 0.16))), 0).stand(weight="R", look=(5, 0))
     d = tk.Fig("det1", "man", "suit").place(tuple(W((dx - 0.4, dy - 0.85, 0))), 175).stand(weight="L", look=(-5, 0))
     e = tk.Fig("det2", "man", "shirt_blue").place(tuple(W((dx + 0.55, dy - 1.05, 0))), 165).stand(weight="R", look=(30, 0))
@@ -106,7 +113,7 @@ def p4_07(out):
     e.reach("L", hp + Vector((-0.06, 0, 0)), elbow=(0.5, 0.5, -1)); e.reach("R", hp + Vector((0.06, -0.02, 0.02)), elbow=(0.5, 0.5, -1))
     T.box("notebook", tuple(hp + Vector((0, 0.02, 0.01))), (0.1, 0.15, 0.012), rk.mat("nb", (0.75, 0.72, 0.62), 0.7), rot=(math.radians(50), 0, 0))
     rk.camera(tuple(W((dx + 2.6, dy - 5.2, 1.7))), tuple(W((dx, dy - 0.3, 1.35))), lens=40)
-    return finish(out, center=tuple(W((dx, dy, 0))), extent=7, fig_target=tuple(W((dx, dy - 0.4, 1.3))), luma=17)
+    return finish(out, center=tuple(W((dx, dy, 0))), extent=7, fig_target=tuple(W((dx, dy - 0.4, 1.3))), luma=30)
 
 
 @shot("P4-08")

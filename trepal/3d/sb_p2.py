@@ -332,7 +332,8 @@ def s21(out):
     # two icon tiles (tongue / nose shapes as simple engraved words on tiles), both dimmed with a bar across
     for i, (x, lab) in enumerate(((-0.45, "TASTE"), (0.45, "SMELL"))):
         T.tile(f"ic{i}", (x, 0, 0), lab, size=(0.8, 0.5, 0.1), dim=True, font_size=0.15)
-        bpy.data.objects[f"ic{i}_txt"].data.materials[0] = rk.mat("tile_ink_light", (0.85, 0.85, 0.82), 0.5)
+        if f"ic{i}_txt" in bpy.data.objects:
+            bpy.data.objects[f"ic{i}_txt"].data.materials[0] = rk.mat("tile_ink_light", (0.85, 0.85, 0.82), 0.5)
         T.box(f"bar{i}", (x, 0, 0.113), (0.7, 0.012, 0.008), T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6))
     rk.camera((0, -1.9, 2.0), (0, 0, 0), lens=40)
     return exp_finish(out)

@@ -275,7 +275,7 @@ def orange_tree(loc, rz=0.0, s=1.0, seed=0, fruit=60, height=3.6):
     g = linked("jacaranda_tree", loc, rz, s, height)
     rng = random.Random(seed)
     if "m" not in _ORANGES:
-        _ORANGES["m"] = mat("orange_fruit", (0.9, 0.32, 0.02), 0.45, coat=0.3)
+        _ORANGES["m"] = mat("orange_fruit", (0.95, 0.52, 0.05), 0.45, coat=0.3)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, segments=12, ring_count=8, location=(0, 0, -200))
         o = bpy.context.active_object; o.data.materials.append(_ORANGES["m"]); o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))
         _ORANGES["src"] = o
@@ -1122,12 +1122,15 @@ def pawn(name, loc, hot_=False, s=1.0, kind=None, heading=None):
     return o
 
 
+TILE_TEXT = False      # hub: no words in 3D; tile labels go in as post overlays (graphics list)
+
+
 def tile(name, loc, text="", size=(0.6, 0.6, 0.08), hot_=False, dim=False, font_size=0.22):
-    """A clay tile with an engraved label (a 3D prop, not a caption)."""
+    """A clay tile. Its label is NOT engraved (TILE_TEXT False): the text goes into the overlay list for post."""
     m = mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if hot_ else \
         (mat("exp_dim", (0.22, 0.23, 0.24), 0.7) if dim else mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
     t = box(name, (loc[0], loc[1], loc[2] + size[2] / 2), size, m, bevel=0.01)
-    if text:
+    if text and TILE_TEXT:
         cu = bpy.data.curves.new(name + "_txt", 'FONT'); cu.body = text; cu.size = font_size; cu.extrude = 0.006
         cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
         f = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"

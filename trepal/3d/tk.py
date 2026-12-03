@@ -125,7 +125,23 @@ class Fig:
         return self
 
     # ---- poses (all natural: weight on one leg, arms at the sides or doing something; never behind the body)
+    def _neutral(self):
+        """The pose library rotates bones about WORLD axes (rest pose faces -Y). Pose with the root un-rotated, then
+        restore the heading, so lean / look / arm 'forward' are relative to the body whatever way it faces."""
+        rz = self.root.rotation_euler.z
+        self.root.rotation_euler.z = 0.0; bpy.context.view_layer.update()
+        return rz
+
+    def _restore(self, rz):
+        self.root.rotation_euler.z = rz; bpy.context.view_layer.update()
+
     def stand(self, lean=0.0, weight="L", twist=0.0, look=(0, 0)):
+        rz = self._neutral()
+        self._stand(lean, weight, twist, look)
+        self._restore(rz)
+        return self
+
+    def _stand(self, lean=0.0, weight="L", twist=0.0, look=(0, 0)):
         H.reset_pose(self.h); PO.stand(self.h, lean=lean, weight=weight, twist=twist)
         PO.arm_down(self.h, "L", out=0.08, fwd=0.16, bend=22); PO.arm_down(self.h, "R", out=0.08, fwd=0.14, bend=20); PO.rest_hand(self.h, "L"); PO.rest_hand(self.h, "R")
         PO.head(self.h, pitch=max(-20, min(18, look[0])), yaw=look[1])
@@ -133,6 +149,7 @@ class Fig:
 
     def walk(self, phase=0.25, stride=24, swing=18):
         """Mid-stride walk frame (legs from the lib cycle, arms hanging and swinging, never raised)."""
+        rz = self._neutral()
         h = self.h
         H.reset_pose(h)
         ph = 2 * math.pi * phase
@@ -152,6 +169,7 @@ class Fig:
         bpy.context.view_layer.update()
         lo = min(h.bone_tail(f"foot.{sd}").z for sd in ("L", "R"))
         self.h.arm.location.z -= lo - 0.02
+        self._restore(rz)
         return self
 
     def reach(self, side, world_target, elbow=(0, 0.4, -1)):

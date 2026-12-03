@@ -77,22 +77,23 @@ def s03(out):
     dim = rk.mat("exp_dim", (0.3, 0.31, 0.33), 0.7)
     hot = T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6)
     sc = 2.2
+    # real Poly Haven household items in matte clay: milk jug, groceries (cans + carton), flour sack, water pitcher,
+    # fruit; only the glass cola bottle lights up
+    items = {"milk": ("plastic_bottle_gallon", 0.62), "groceries": ("long_life_food", 0.42), "flour": ("cement_bag", 0.32),
+             "jug": ("jug_01", 0.5), "fruit": ("food_apple_01", 0.2)}
     def place(k, x, y, m):
         if k == "bottle":
             T.clay_override(T.cola_bottle("b", (0, 0, 0), fill=0.0, cap=False), m)
             for o in [o for o in bpy.data.objects if o.name == "b"]:
                 o.location = (x, y, 0); o.scale = (sc, sc, sc)
-        elif k == "can":
-            o = T.lathe("can", [(0, 0), (0.033, 0), (0.033, 0.12), (0, 0.12)], m, (x, y, 0)); o.scale = (sc,) * 3
-        elif k == "milk":
-            T.box("milk", (x, y, 0.12 * sc), (0.1 * sc, 0.1 * sc, 0.24 * sc), m)
-        elif k == "flour":
-            T.box("flour", (x, y, 0.1 * sc), (0.16 * sc, 0.1 * sc, 0.2 * sc), m, bevel=0.02)
-        elif k == "jug":
-            o = T.lathe("jug", [(0, 0), (0.07, 0), (0.075, 0.2), (0.02, 0.26), (0, 0.27)], m, (x, y, 0)); o.scale = (sc * 0.8,) * 3
-        elif k == "bread":
-            T.box("bread", (x, y, 0.06 * sc), (0.24 * sc, 0.12 * sc, 0.12 * sc), m, bevel=0.03)
-    for i, k in enumerate(("jug", "milk", "flour", "can", "bottle", "bread")):
+            return
+        aid, h = items[k]
+        root, ms = tk.ph(aid, (x, y, 0), rz=20, height=h if k != "flour" else None, width=0.5 if k == "flour" else None)
+        T.clay_override(ms, m)
+        if k == "fruit":
+            for dx, dy in ((0.14, 0.06), (-0.1, 0.1)):
+                r2, m2 = tk.ph(aid, (x + dx, y + dy, 0), rz=dx * 300, height=h); T.clay_override(m2, m)
+    for i, k in enumerate(("jug", "milk", "flour", "groceries", "bottle", "fruit")):
         x = -0.75 + (i % 3) * 0.75; y = 0.35 - (i // 3) * 0.7
         place(k, x, y, hot if k == "bottle" else dim)
     rk.camera((0, -2.5, 1.9), (0, -0.05, 0.15), lens=34)
@@ -104,7 +105,7 @@ def s04(out):
     K = T.kitchen()
     fx, fy, _ = K["fridge"]
     cx, cy = fx - 0.45, fy - 0.85         # the investigator lifts the carrier off the floor in front of the fridge
-    a = tk.Fig("inv", "man", "shirt").place((cx, cy - 0.32, 0), 180).stand(lean=8, weight="R", look=(30, 0))
+    a = tk.Fig("inv", "man", "shirt").place((cx, cy - 0.32, 0), 180).stand(lean=14, weight="R", look=(18, 0))
     hz = 0.86                              # carried at waist height, held by the end panels
     a.reach("L", (cx - 0.15, cy, hz)); a.reach("R", (cx + 0.15, cy, hz))
     g, b = T.carrier8((cx, cy, hz - 0.12), rz=0)
