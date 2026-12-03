@@ -420,11 +420,14 @@ def p10_17(out):
 @shot("P10-18")
 def p10_18(out):
     S = T.sheriff_office()
-    T.box("plaque", (2.6, 3.39, 1.7), (0.35, 0.03, 0.45), T.tex("wood_floor", 1.0, (0.45, 0.32, 0.2)))
-    T.box("plaque_plate", (2.6, 3.37, 1.7), (0.26, 0.01, 0.3), rk.mat("brass_plate", (0.6, 0.48, 0.25), 0.3, 0.9))
-    rk.spot("pk", (2.2, 2.2, 2.4), (2.6, 3.4, 1.7), 80, (1.0, 0.85, 0.6), 25, 0.5, 0.1)
-    rk.camera((1.9, 2.3, 1.55), (2.6, 3.4, 1.7), lens=45, fstop=3.5)
-    return finish(out, center=(2.6, 3, 1.5), extent=3, luma=17)
+    T.box("plaque", (2.6, 3.39, 1.7), (0.35, 0.03, 0.45), rk.mat("plaque_wood", (0.3, 0.2, 0.12), 0.35, coat=0.6), bevel=0.01)
+    T.box("plaque_plate", (2.6, 3.37, 1.7), (0.26, 0.01, 0.3), rk.mat("brass_plate", (0.75, 0.6, 0.3), 0.25, 1.0), bevel=0.004)
+    T.cyl("plaque_seal", (2.6, 3.362, 1.79), (2.6, 3.358, 1.79), 0.045, rk.mat("seal_gold", (0.8, 0.65, 0.3), 0.3, 1.0), verts=32)
+    for k in range(3):                    # engraved lines (blank; the award text is a post label)
+        T.box("plaque_line", (2.6, 3.363, 1.68 - k * 0.045), (0.18 - k * 0.03, 0.002, 0.008), rk.mat("engr", (0.35, 0.28, 0.14), 0.4, 0.8))
+    rk.spot("pk", (2.2, 2.6, 2.4), (2.6, 3.4, 1.7), 260, (1.0, 0.88, 0.65), 25, 0.5, 0.1)
+    rk.camera((2.1, 2.3, 1.6), (2.6, 3.4, 1.7), lens=50, fstop=3.5)
+    return finish(out, center=(2.6, 3, 1.5), extent=3, luma=24)
 
 
 @shot("P10-20")
