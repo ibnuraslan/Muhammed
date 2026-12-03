@@ -248,7 +248,7 @@ def s17(out):
         T.lathe(f"tube{i}", [(0, 0), (0.007, 0.004), (0.007, 0.1), (0, 0.1)], gl, (x, 2.05, 0.96))
         T.lathe(f"liq{i}", [(0, 0.004), (0.006, 0.006), (0.006, 0.05), (0, 0.05)], liq, (x, 2.05, 0.96))
     # instrument sits at (-1.5, 2.2, 0.94); its sample funnel is at about (-1.25, 2.0, 1.36)
-    t = tk.Fig("tech", "woman", "w_blouse_navy").place((-1.05, 1.45, 0), 200).stand(lean=6, weight="L", look=(10, -10))
+    t = tk.Fig("tech", "woman", "w_blouse_navy").place((-1.05, 1.45, 0), 200).stand(lean=0, weight="L", look=(-8, -18))
     t.reach("R", (-1.22, 1.95, 1.42), elbow=(0.6, -0.3, -0.8))
     t.reach("L", (-0.85, 1.85, 1.02), elbow=(0.6, -0.1, -1))
     T.lathe("held_tube", [(0, 0), (0.007, 0.004), (0.007, 0.1), (0, 0.1)], gl, (-1.22, 1.97, 1.4))
