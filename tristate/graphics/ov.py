@@ -103,7 +103,7 @@ def place(name="", sub="", photo=None, box=False, **_):
 def phrase(text="", **_):
     im = _new(); d = ImageDraw.Draw(im)
     _ctext(d, (W / 2, H / 2), f"“{text}”", F("zilla", 84), YEL)
-    return _shadow(im, 10, 200), dict(blur=9, dim=0.35)
+    return _shadow(im, 10, 200), dict(dim=0.35)          # plate stays sharp (hub: no defocus behind phrases)
 
 
 def label(text="", x=None, y=None, **_):
