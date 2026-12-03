@@ -7,7 +7,7 @@ import tk, rk, tsets as T
 from sb_p1 import finish, alt_world, banquet_people
 from sb_p2 import exp_finish
 from sb_p3 import evidence_bag
-from sb_p4 import desk_macro, link_board
+from sb_p4 import desk_macro, link_board, day, clear_view
 
 SHOTS = {}
 
@@ -61,14 +61,17 @@ def p6_03(out):
     T.try_ph("cassette_player", (0.3, 0.45, 0.76), width=0.3)
     rk.area("ir_light", (0, 0.4, 2.5), (0, 0.4, 0), 0.6, 150, (0.95, 0.97, 1.0))
     T.box("ir_window", (0, -1.9, 1.5), (1.2, 0.05, 0.8), rk.mat("ir_glass", (0.2, 0.2, 0.2), 0.05, alpha=0.3))
-    rk.camera((0.6, -2.4, 1.6), (0, 0.5, 0.8), lens=30)
-    return finish(out, center=(0, 0.4, 0), extent=4, luma=17)
+    fr = rk.mat("ir_frame", (0.35, 0.35, 0.34), 0.4, 0.6)
+    for (x, z, sx, sz) in ((0, 1.9, 1.3, 0.05), (0, 1.1, 1.3, 0.05), (-0.63, 1.5, 0.05, 0.85), (0.63, 1.5, 0.05, 0.85), (0, 1.5, 0.03, 0.8)):
+        T.box("ir_wframe", (x, -1.95, z), (sx, 0.06, sz), fr)
+    rk.camera((0.35, -2.6, 1.55), (0, 0.5, 0.85), lens=30)
+    return finish(out, center=(0, 0.4, 0), extent=4, luma=22)
 
 
 @shot("P6-04")
 def p6_04(out):
     H = T.hotel_ext(night=False)
-    T.sun_key(elev=45, azim=-50, energy=2.6)
+    day((0, -4), elev=50, azim=-40)
     g = tk.Fig("goreck", "woman", "w_blouse_cream").place((1.0, -9.0, 0), 170).walk(0.3)
     bpy.context.view_layer.update()
     try:
@@ -77,8 +80,8 @@ def p6_04(out):
         bag.location = (w.x - 0.05, w.y, w.z - 0.42); bag.rotation_euler.z = math.radians(85)
     except Exception:
         pass
-    rk.camera((-7, -20, 3.4), (0.8, -6, 2.0), lens=30)
-    return finish(out, center=(0, -4, 0), extent=26, fig_target=(1.0, -9.0, 1), luma=15)
+    rk.camera((-2.0, -15.5, 2.2), (0.8, -7.5, 1.8), lens=30)
+    return finish(out, center=(0, -4, 0), extent=26, fig_target=(1.0, -9.0, 1), luma=30)
 
 
 @shot("P6-05")
@@ -118,12 +121,14 @@ def p6_07(out):
 @shot("P6-08")
 def p6_08(out):
     carr, trep = alt_world(grove=True)
-    T.sun_key(elev=10, azim=-30, energy=0.3, color=(0.7, 0.5, 0.3))
+    T.sun_key(elev=35, azim=-30, energy=1.2, color=(0.6, 0.7, 0.95))       # moonlight
+    rk.world_color((0.03, 0.04, 0.07), 1.0)
     W = carr["world"]; px, py, pz = carr["porch"]
+    rk.point("street_lamp", (px + 4.0, py - 6.0, 4.5), 900, (1.0, 0.75, 0.45), 0.1)
     tape = rk.mat("police_tape", (0.75, 0.72, 0.5), 0.6)
     T.box("tape", (px + 0.2, py - 2.0, 0.95), (3.6, 0.01, 0.06), tape, rot=(0, math.radians(3), 0))
     rk.camera((px - 3.5, py - 8.5, 1.6), (px + 1.5, py, 1.2), lens=34)
-    return finish(out, center=(px, py, 0), extent=10, luma=12, night=True)
+    return finish(out, center=(px, py, 0), extent=10, luma=15, night=True)
 
 
 @shot("P6-09")
@@ -131,7 +136,8 @@ def p6_09(out):
     T.exp_slab()
     for i in range(4):
         T.tile(f"vc{i}", (-1.2 + i * 0.8, 0, 0.0), f"#{i + 1}", size=(0.5, 0.7, 0.04), hot_=(i == 3), font_size=0.15)
-    rk.camera((0.2, -2.0, 1.7), (0, 0, 0), lens=40)
+        T.pawn(f"vcp{i}", (-1.2 + i * 0.8, 0.05, 0.04), hot_=False, s=0.9)       # the game's fictional victim
+    rk.camera((0.0, -2.9, 2.1), (0, 0, 0.1), lens=36)
     return exp_finish(out)
 
 
