@@ -1304,7 +1304,22 @@ def courtroom():
     for r in range(4):
         out.append(box("gallery", (0, -0.8 - r * 1.0, 0.22), (8.0, 0.45, 0.44), wood))
         out.append(box("gallery_back", (0, -0.8 - r * 1.0 - 0.22, 0.65), (8.0, 0.06, 0.5), wood))
-    out.append(cyl("seal", (0, 5.75, 3.0), (0, 5.7, 3.0), 0.55, mat("seal_brass", (0.6, 0.48, 0.25), 0.35, 0.8), verts=48))
+    # bench detail: raised panels and a moulded cap on the front, a tall leather chair behind; witness-box rail
+    pan = tex("wood_floor", 1.0, (0.38, 0.26, 0.16))
+    for k in range(5):
+        out.append(box("bench_panel", (-1.6 + k * 0.8, 4.085, 0.72), (0.62, 0.03, 0.9), pan, bevel=0.01))
+    out.append(box("bench_cap", (0, 4.04, 1.36), (4.3, 0.08, 0.06), wood, bevel=0.01))
+    out.append(box("judge_chair_back", (0, 5.35, 1.55), (0.7, 0.12, 1.1), mat("chair_leather", (0.12, 0.08, 0.06), 0.45), bevel=0.04))
+    out.append(box("witness_rail", (2.9, 3.52, 1.13), (1.25, 0.06, 0.05), wood, bevel=0.01))
+    for k in range(3):
+        out.append(box("witness_panel", (2.5 + k * 0.4, 3.495, 0.55), (0.3, 0.02, 0.8), pan, bevel=0.008))
+    # ceiling: drum pendant lights in two rows (no floating discs on the wall)
+    shade = mat("pendant_shade", (0.75, 0.72, 0.66), 0.5)
+    for x in (-3.0, 0.0, 3.0):
+        for y in (-1.5, 2.5):
+            out.append(cyl("pendant_rod", (x, y, 4.0), (x, y, 3.3), 0.012, mat("rod", (0.3, 0.3, 0.3), 0.4, 0.8)))
+            out.append(lathe("pendant", [(0.0, 3.3), (0.22, 3.3), (0.26, 3.12), (0.0, 3.12)], shade, (x, y, 0)))
+            out.append(cyl("pendant_glow", (x, y, 3.125), (x, y, 3.115), 0.24, rk.emission("pendant_soft", (1.0, 0.88, 0.7), 3.0)))
     out.append(box("exhibit_table", (2.6, 2.6, 0.74), (1.4, 0.7, 0.05), wood))
     rk.area("crt_ceiling", (0, 1, 4.5), (0, 1, 0), 6.0, 900, (1.0, 0.85, 0.65))
     return dict(bench=(0, 4.6, 1.45), witness=(2.9, 4.0, 0), jury=(-5.0, 1.2, 0), exhibit=(2.6, 2.6, 0.765))
@@ -1490,3 +1505,46 @@ def open_doorway(prefix, glow=(0.55, 0.42, 0.28), strength=0.25):
         leaf.data.materials.clear()
         leaf.data.materials.append(mat("hall_dim", (0.05, 0.04, 0.03), 0.9, emit=glow, estr=strength))
     return leaf
+
+
+def tile_icon(kind, loc, s=1.0, hot_tile=True):
+    """Small clay icon standing on a tile so it reads without words: letter (envelope), notebook, flask, key, eye,
+    house, book, bottle. On a lit tile the icon is dark charcoal clay; on a dim tile it is pale clay."""
+    m = mat("icon_dark", (0.12, 0.12, 0.13), 0.5) if hot_tile else mat("icon_pale", (0.78, 0.78, 0.76), 0.55)
+    x, y, z = loc
+    parts = []
+    if kind == "letter":
+        parts.append(box("ic_env", (x, y, z + 0.006 * s), (0.22 * s, 0.14 * s, 0.012 * s), m, bevel=0.002))
+        for sx in (-1, 1):   # flap folds as two ridges meeting at the centre
+            parts.append(box("ic_flap", (x + sx * 0.055 * s, y + 0.03 * s, z + 0.014 * s), (0.12 * s, 0.008 * s, 0.006 * s), m,
+                             rot=(0, 0, sx * math.radians(-32))))
+    elif kind == "notebook":
+        parts.append(box("ic_nb", (x, y, z + 0.012 * s), (0.15 * s, 0.2 * s, 0.024 * s), m, bevel=0.003))
+        for k in range(6):
+            yy = y - 0.08 * s + k * 0.032 * s
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.012 * s, minor_radius=0.003 * s, location=(x - 0.075 * s, yy, z + 0.02 * s),
+                                             rotation=(math.radians(90), 0, 0))
+            o = bpy.context.active_object; o.data.materials.append(m); parts.append(o)
+    elif kind == "flask":
+        parts.append(lathe("ic_flask", [(0, 0), (0.07 * s, 0), (0.075 * s, 0.01 * s), (0.02 * s, 0.11 * s), (0.02 * s, 0.16 * s),
+                                        (0.026 * s, 0.17 * s), (0, 0.17 * s)], m, (x, y, z), seg=32))
+    elif kind == "key":
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.04 * s, minor_radius=0.012 * s, location=(x - 0.08 * s, y, z + 0.012 * s))
+        o = bpy.context.active_object; o.data.materials.append(m); parts.append(o)
+        parts.append(cyl("ic_shaft", (x - 0.04 * s, y, z + 0.012 * s), (x + 0.1 * s, y, z + 0.012 * s), 0.01 * s, m))
+        for k in range(2):
+            parts.append(box("ic_tooth", (x + 0.06 * s + k * 0.03 * s, y - 0.02 * s, z + 0.012 * s), (0.014 * s, 0.03 * s, 0.018 * s), m))
+    elif kind == "eye":
+        parts.append(sphere("ic_eye", (x, y, z + 0.02 * s), 0.1 * s, m, (1.0, 0.55, 0.22), seg=32))
+        iris = mat("icon_iris", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.8) if not hot_tile else mat("icon_pale", (0.78, 0.78, 0.76), 0.55)
+        parts.append(cyl("ic_iris", (x, y, z + 0.04 * s), (x, y, z + 0.043 * s), 0.035 * s, iris))
+    elif kind == "house":
+        parts.append(box("ic_house", (x, y, z + 0.05 * s), (0.16 * s, 0.12 * s, 0.1 * s), m))
+        parts += hip_roof("ic_roof", 0.16 * s, 0.12 * s, 0.05 * s, 0.01 * s, m, m, z + 0.1 * s) if False else []
+        parts.append(box("ic_roof", (x, y, z + 0.115 * s), (0.18 * s, 0.14 * s, 0.03 * s), m, bevel=0.01))
+    elif kind == "book":
+        parts.append(box("ic_book", (x, y, z + 0.015 * s), (0.16 * s, 0.21 * s, 0.03 * s), m, bevel=0.004))
+        parts.append(box("ic_pages", (x + 0.004 * s, y, z + 0.015 * s), (0.155 * s, 0.2 * s, 0.024 * s), mat("icon_pale", (0.78, 0.78, 0.76), 0.55)))
+    elif kind == "bottle":
+        parts.append(lathe("ic_bottle", [(p_[0] * 0.75 * s, p_[1] * 0.75 * s) for p_ in BOTTLE] + [(0, BOTTLE[-1][1] * 0.75 * s)], m, (x, y, z), seg=32))
+    return parts

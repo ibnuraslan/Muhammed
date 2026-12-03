@@ -161,8 +161,8 @@ def link_board(left, right, link="solid", right_dim=False, extra=()):
     elif link == "dashed":
         T.link_line((-0.27, 0), (0.27, 0), hot_=False, dashed=True, z=0.05)
     # what each tile stands for, as a prop on it (words go in post): the detective's notebook / the typed letter
-    T.paper("L_nb", (-0.75, 0.0, 0.082), (0.16, 0.22), T.img_mat("notepad.png", 0.7, "nb_tile"), rz=0.12)
-    T.paper("R_letter", (0.75, 0.0, 0.082), (0.19, 0.25), T.img_mat("letter.png", 0.75, "letter_tile"), rz=-0.1)
+    T.tile_icon("notebook", (-0.75, 0.0, 0.08), s=1.4)
+    T.tile_icon("letter", (0.75, 0.0, 0.08), s=1.4, hot_tile=not right_dim)
     for e in extra:
         e()
     rk.camera((0.0, -2.5, 2.1), (0, 0.05, 0), lens=40)
@@ -338,8 +338,11 @@ def p5_02(out):
     T.try_ph("boombox", tuple(W((cx - 0.8, -2.0, 0.06))), height=0.25)
     tk.Fig("teen1", "teen", "teen").place(tuple(W((cx - 0.2, -2.6, 0.06))), 30).stand(weight="L", look=(0, 20))
     tk.Fig("teen2", "teen", "polo_green").place(tuple(W((cx + 0.8, -1.5, 0.06))), 60).stand(weight="R")
-    t = tk.Fig("neighbour", "man", "polo").place((3.6, -3.0, 0), 90).stand(weight="L", look=(0, 0))
-    t.reach("L", (2.95, -3.0, 1.35), elbow=(0.5, 0.3, -1))
+    # the neighbour faces the carport: weight forward, right forearm raised, fist shaken toward the music
+    t = tk.Fig("neighbour", "man", "polo").place((3.6, -3.0, 0), 270).stand(lean=10, weight="L", look=(-4, 0))
+    t.reach("R", (3.2, -2.8, 1.5), elbow=(0.5, 0.2, -1))
+    import poses as PO
+    PO.grip(t.h, "R", 0.9)
     clear_view((5.5, -9.5, 2.0), (1.0, -2.5, 1.1))
     rk.camera((5.5, -9.5, 2.0), (1.0, -2.5, 1.1), lens=36)
     return finish(out, center=(2, -2, 0), extent=12, fig_target=(2, -2.5, 1), luma=15)
@@ -349,11 +352,13 @@ def p5_02(out):
 def p5_03(out):
     carr, trep = alt_world()
     T.sun_key(elev=12, azim=-100, energy=1.6, color=(1.0, 0.5, 0.18))
-    t1 = tk.Fig("t1", "teen", "teen").place((-2.3, -14.8, 0), 90).stand(lean=4, weight="R", look=(-12, 0))
-    t1.reach("R", (-2.15, -14.95, 1.75))                 # follow-through after the throw
-    t2 = tk.Fig("t2", "teen", "polo_green").place((2.4, -14.6, 0), 270).stand(lean=6, weight="L", look=(-15, 0))
-    t2.reach("L", (2.2, -14.45, 1.45)); t2.reach("R", (2.2, -14.8, 1.45))   # hands up to catch
-    T.try_ph("american_football", (0.2, -14.7, 2.2), height=0.18, floor=False)
+    # thrower: follow-through, throwing hand coming down across the body, other hand low in front
+    t1 = tk.Fig("t1", "teen", "teen").place((-2.3, -14.8, 0), 90).stand(lean=12, weight="L", twist=-10, look=(-8, 0))
+    t1.reach("R", (-1.9, -14.62, 1.1)); t1.reach("L", (-2.0, -14.98, 0.95))
+    # catcher: hands up in front of the face, elbows bent, eyes on the ball
+    t2 = tk.Fig("t2", "teen", "polo_green").place((2.4, -14.6, 0), 270).stand(lean=6, weight="R", look=(-14, 0))
+    t2.reach("L", (2.02, -14.74, 1.48)); t2.reach("R", (2.02, -14.46, 1.48))
+    T.try_ph("american_football", (0.7, -14.65, 1.85), height=0.18, floor=False)
     clear_view((0.3, -20.5, 1.5), (0, -14.7, 1.3))
     rk.camera((0.3, -20.5, 1.5), (0, -14.7, 1.35), lens=34)
     return finish(out, center=(0, -13, 0), extent=12, fig_target=(0, -14.8, 1), luma=20)
@@ -365,9 +370,11 @@ def p5_04(out):
     w = tk.Fig("witness", "woman", "w_blouse_cream")
     tk.chair((2.9, 4.2), -90, aid="painted_wooden_chair_02")
     tk.seat(w, (2.9, 4.2, 0.45), -90, lean=6, look=(0, -2, 1.2))
+    j = tk.Fig("judge", "man", "suit_grey")
+    tk.seat(j, (0, 5.0, 1.0), -90, lean=6, feet_fwd=0.35, look=(0, 0, 1.4))
     from sb_p9 import court_people
     court_people(C, gallery=True, jury=False)
-    rk.camera((-1.5, -6.5, 2.3), (1.5, 3.5, 1.2), lens=30)
+    rk.camera((-0.5, -4.8, 2.3), (1.0, 4.0, 1.4), lens=32)
     return finish(out, center=(0, 1, 0), extent=10, luma=17)
 
 
@@ -445,8 +452,9 @@ def p5_08(out):
 @shot("P5-09")
 def p5_09(out):
     T.exp_slab()
-    for i, (lab, hot_) in enumerate((("HOSTILITY", True), ("CHEMISTRY", False), ("OPPORTUNITY", False), ("WITNESS", False))):
+    for i, (lab, hot_, ic) in enumerate((("HOSTILITY", True, "letter"), ("CHEMISTRY", False, "flask"), ("OPPORTUNITY", False, "key"), ("WITNESS", False, "eye"))):
         T.tile(f"t{i}", (-1.5 + i * 1.0, 0, 0), lab, size=(0.9, 0.4, 0.08), hot_=hot_, dim=not hot_, font_size=0.09)
+        T.tile_icon(ic, (-1.5 + i * 1.0, 0, 0.08), s=1.2, hot_tile=hot_)
     rk.camera((0.0, -3.4, 2.8), (0, 0, 0), lens=36)
     return exp_finish(out)
 
@@ -468,8 +476,9 @@ def p5_10(out):
 @shot("P5-11")
 def p5_11(out):
     T.exp_slab()
-    for i, (lab, hot_) in enumerate((("HOSTILITY", True), ("CHEMISTRY", True), ("OPPORTUNITY", True), ("WITNESS", False))):
+    for i, (lab, hot_, ic) in enumerate((("HOSTILITY", True, "letter"), ("CHEMISTRY", True, "flask"), ("OPPORTUNITY", True, "key"), ("WITNESS", False, "eye"))):
         T.tile(f"t{i}", (-1.5 + i * 1.0, 0, 0), lab, size=(0.9, 0.4, 0.08), hot_=hot_, dim=not hot_, font_size=0.09)
+        T.tile_icon(ic, (-1.5 + i * 1.0, 0, 0.08), s=1.2, hot_tile=hot_)
     rk.camera((0.6, -3.0, 2.2), (0.4, 0.05, 0), lens=36)
     return exp_finish(out)
 
