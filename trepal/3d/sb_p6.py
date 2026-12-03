@@ -88,7 +88,7 @@ def p6_04(out):
 def p6_05(out):
     B = T.banquet()
     tk.chair((2.9 - 1.25, 1.5), 0); tk.chair((2.9 + 1.25, 1.5), 180)
-    t = tk.Fig("trepal", "man", "polo"); w = tk.Fig("wife", "woman", "w_blouse_navy")
+    t = tk.Fig("trepal", "man", "polo"); w = tk.Fig("wife", "woman", "w_blouse_rose")
     tk.seat(t, (2.9 - 1.25, 1.5, 0.45), 0, look=(2.4, 0.2, 1.5), lean=6, hands=("thigh", "thigh"))
     tk.seat(w, (2.9 + 1.25, 1.5, 0.45), 180, look=(2.4, 0.2, 1.5), lean=6)
     g = tk.Fig("goreck", "woman", "w_blouse_cream").place((2.35, 0.25, 0), 160).stand(weight="R", look=(10, 0))
@@ -155,7 +155,7 @@ def p6_10(out):
 def p6_11(out):
     D = T.dining_room(game=True)
     tk.chair((-1.25, 0.4), 0)
-    w = tk.Fig("wife", "woman", "w_blouse_navy")
+    w = tk.Fig("wife", "woman", "w_blouse_rose")
     tk.seat(w, (-1.25, 0.4, 0.45), 0, hands=((-0.75, 0.3, 0.8), (-0.7, 0.55, 0.8)), lean=14, look=(-0.5, 0.4, 0.77))
     t = tk.Fig("trepal", "man", "polo").place((0.6, -0.5, 0), 160).stand(lean=14, weight="L", look=(30, 0))
     t.reach("R", (0.35, 0.05, 0.83)); t.reach("L", (0.75, 0.0, 0.83))
@@ -352,7 +352,7 @@ def p7_06(out):
 @shot("P7-07")
 def p7_07(out):
     L = T.living_room()
-    a = tk.Fig("trepal", "man", "polo"); b = tk.Fig("wife", "woman", "w_blouse_navy"); g = tk.Fig("goreck", "woman", "w_blouse_cream")
+    a = tk.Fig("trepal", "man", "polo"); b = tk.Fig("wife", "woman", "w_blouse_rose"); g = tk.Fig("goreck", "woman", "w_blouse_cream")
     tk.seat(a, (-0.45, 1.65, 0.45), -90, lean=8, look=(-2.0, 0.4, 1.0))
     tk.seat(b, (0.45, 1.65, 0.45), -90, lean=8, look=(-2.0, 0.4, 1.0))
     tk.seat(g, (-2.05, 0.4, 0.45), 20, lean=10, look=(0, 1.6, 1.0))
@@ -364,7 +364,7 @@ def p7_07(out):
 @shot("P7-08")
 def p7_08(out):
     D = T.dining_room(meal=True)
-    figs = [("trepal", "man", "polo"), ("wife", "woman", "w_blouse_navy"), ("goreck", "woman", "w_blouse_cream")]
+    figs = [("trepal", "man", "polo"), ("wife", "woman", "w_blouse_rose"), ("goreck", "woman", "w_blouse_cream")]
     for (nm, k, o), ((x, y), f) in zip(figs, D["seats"][:3]):
         tk.chair((x, y), f)
         a = math.radians(f)
