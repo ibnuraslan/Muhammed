@@ -344,8 +344,8 @@ def p10_09(out):
     C = T.courtroom()
     for i, x in enumerate((-1.2, 0, 1.2)):
         tk.chair((x, 5.0), -90, aid="painted_wooden_chair_02") if False else None
-    rk.camera((0.0, -5.0, 2.2), (0, 4.0, 1.4), lens=28)
-    return finish(out, center=(0, 2, 0), extent=10, luma=13)
+    rk.camera((-1.5, -0.6, 2.7), (0.3, 4.2, 0.9), lens=28)      # over the bar rail: the long bench and empty counsel tables
+    return finish(out, center=(0, 2, 0), extent=10, luma=17)
 
 
 @shot("P10-10")
@@ -393,18 +393,28 @@ def p10_14(out):
 @shot("P10-16")
 def p10_16(out):
     carr, trep = alt_world()
-    T.sun_key(elev=12, azim=-80, energy=2.0, color=(1.0, 0.6, 0.25))
     W = carr["world"]
+    T.sun_key(elev=18, azim=-80, energy=5.0, color=(1.0, 0.8, 0.55))       # clear early-morning sun
+    rk.world_color((0.4, 0.48, 0.6), 1.0)
+    T.sky_backdrop(center=(0, 0), dist=60, warm=(1.0, 0.8, 0.6), cool=(0.5, 0.62, 0.85), strength=1.3)
+    for o in bpy.data.objects:            # the mailbox flag is red-orange: keep red for evidence only
+        if o.name.startswith(("mb_flag",)):
+            o.hide_render = True
     rk.camera(tuple(W((-22, -26, 12))), tuple(W((0, 0, 0))), lens=34)
-    return finish(out, center=tuple(W((0, 0, 0))), extent=24, luma=15)
+    return finish(out, center=tuple(W((0, 0, 0))), extent=24, luma=28)
 
 
 @shot("P10-17")
 def p10_17(out):
     carr, trep = alt_world()
-    T.sun_key(elev=8, azim=-90, energy=1.8, color=(1.0, 0.55, 0.2))
+    T.sun_key(elev=10, azim=-90, energy=4.5, color=(1.0, 0.75, 0.45))       # early sun low down the road
+    rk.world_color((0.4, 0.48, 0.6), 1.0)
+    T.sky_backdrop(center=(0, 0), dist=60, warm=(1.0, 0.8, 0.6), cool=(0.5, 0.62, 0.85), strength=1.3)
+    for o in bpy.data.objects:
+        if o.name.startswith(("mb_flag",)):
+            o.hide_render = True
     rk.camera((-30, -15.5, 1.7), (10, -14.5, 1.2), lens=32)
-    return finish(out, center=(-10, -15, 0), extent=24, luma=15)
+    return finish(out, center=(-10, -15, 0), extent=24, luma=26)
 
 
 @shot("P10-18")
