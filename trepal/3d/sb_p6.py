@@ -469,11 +469,20 @@ def p7_15(out):
 def p7_16(out):
     desk_macro()
     T.plane_uv("lease", (0, 0, 0.752), (0.216, 0.279), T.img_mat("register.png", 0.75, "lease"), rot=(0, 0, 0.1))
-    steel = rk.mat("key_steel", (0.7, 0.68, 0.6), 0.25, 1.0)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.014, minor_radius=0.0018, location=(0.03, -0.02, 0.7545))
+    brass = rk.mat("key_brass", (0.72, 0.58, 0.3), 0.3, 1.0); steel = rk.mat("key_steel", (0.7, 0.7, 0.68), 0.3, 1.0)
+    ring = Vector((0.02, -0.02, 0.7545))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.012, minor_radius=0.0016, location=tuple(ring))
     bpy.context.active_object.data.materials.append(steel)
-    for i, a in enumerate((0.3, 0.9)):
-        T.box(f"key{i}", (0.03 + math.cos(a) * 0.04, -0.02 + math.sin(a) * 0.04, 0.755), (0.05, 0.012, 0.002), steel, rot=(0, 0, a))
+    rng = random.Random(5)
+    for i, (ang, m) in enumerate(((0.25, brass), (0.85, steel))):
+        u = Vector((math.cos(ang), math.sin(ang), 0)); v = Vector((-u.y, u.x, 0))
+        head = ring + u * 0.024
+        T.cyl(f"key_head{i}", tuple(head + Vector((0, 0, -0.001))), tuple(head + Vector((0, 0, 0.0012))), 0.011, m, verts=24)
+        blade_c = head + u * 0.03
+        T.box(f"key_blade{i}", tuple(blade_c + Vector((0, 0, 0.0001))), (0.036, 0.006, 0.0019), m, rot=(0, 0, ang))
+        for k in range(5):   # cut teeth along one edge
+            tp = head + u * (0.017 + k * 0.0065) - v * 0.004
+            T.box(f"key_tooth{i}{k}", tuple(tp + Vector((0, 0, 0.0001))), (0.004, 0.003 + rng.random() * 0.002, 0.0019), m, rot=(0, 0, ang))
     rk.camera((0.16, -0.18, 0.86), (0.03, 0.0, 0.754), lens=70, fstop=5.0)
     return finish(out, center=(0, 0, 0.75), extent=1.5, luma=22)
 
