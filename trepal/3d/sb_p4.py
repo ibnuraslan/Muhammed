@@ -412,9 +412,19 @@ def p5_08(out):
     carr, trep = alt_world(grove=False)
     W = carr["world"]
     day(tuple(W((0, 0, 0)))[:2], elev=40, azim=150)
-    bx, by = 2.5, carr["d"] / 2
+    bx, by = -1.0, carr["d"] / 2          # between the two back windows
     T.door("back", tuple(W((bx, by, 0.16))), (0, 1, 0), color=(0.5, 0.48, 0.42))
-    scr = T.box("screen_door", tuple(W((bx - 0.25, by + 0.45, 1.2))), (0.03, 0.9, 2.05), rk.mat("screen", (0.05, 0.05, 0.05), 0.8, alpha=0.4), rot=(0, 0, math.radians(30)))
+    # aluminium screen door swung half open on its hinge at the door's right edge
+    ang = math.radians(55); hinge = Vector(W((bx + 0.5, by + 0.06, 0.16)))
+    dirv = Vector((-math.cos(ang), math.sin(ang), 0)); ctr = hinge + dirv * 0.46
+    alu = rk.mat("scr_alu", (0.6, 0.6, 0.58), 0.35, 0.8); mesh_ = rk.mat("screen", (0.08, 0.08, 0.08), 0.8, alpha=0.3)
+    rz_ = math.atan2(dirv.y, dirv.x)
+    T.box("screen_panel", (ctr.x, ctr.y, 0.16 + 1.03), (0.9, 0.01, 2.0), mesh_, rot=(0, 0, rz_))
+    for dz, hgt in ((0.03, 0.05), (1.03, 0.05), (2.03, 0.05)):
+        T.box("scr_rail", (ctr.x, ctr.y, 0.16 + dz), (0.92, 0.03, hgt), alu, rot=(0, 0, rz_))
+    for k in (-1, 1):
+        p_ = ctr + dirv * 0.45 * k
+        T.box("scr_stile", (p_.x, p_.y, 0.16 + 1.03), (0.04, 0.03, 2.05), alu, rot=(0, 0, rz_))
     T.open_doorway("back")
     rk.camera(tuple(W((bx + 2.4, by + 4.4, 1.5))), tuple(W((bx, by, 1.1))), lens=36)
     return finish(out, center=tuple(W((bx, by, 0))), extent=6, luma=28)
