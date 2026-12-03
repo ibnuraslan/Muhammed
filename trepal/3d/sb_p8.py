@@ -61,9 +61,9 @@ def s02(out):
 def s03(out):
     G = T.garage()
     p, bb = drawer_open(G)
-    rk.accent(p, energy=40, size_deg=10, offset=(0.25, -0.3, 0.45))
-    rk.spot("dk", (p[0] - 0.3, p[1] - 0.5, p[2] + 0.7), p, 30, (1.0, 0.8, 0.5), 35, 0.6, 0.1)
-    rk.camera((p[0] - 0.12, p[1] - 0.42, p[2] + 0.3), (p[0], p[1], p[2] + 0.04), lens=50, fstop=4.0)
+    rk.accent(p, energy=120, size_deg=8, offset=(0.35, 0.25, 0.4))          # red rim from behind the bottle
+    rk.spot("dk", (p[0] - 0.3, p[1] - 0.5, p[2] + 0.9), p, 60, (1.0, 0.85, 0.6), 40, 0.6, 0.1)
+    rk.camera((p[0] - 0.1, p[1] - 0.34, p[2] + 0.46), (p[0] - 0.02, p[1] + 0.02, p[2] + 0.03), lens=45, fstop=5.6)
     return finish(out, center=p, extent=1.5, luma=20)
 
 
