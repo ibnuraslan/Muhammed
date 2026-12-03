@@ -34,8 +34,11 @@ def drawer_open(G, pull=0.32, bottle=True):
         T.box("dr_side", (x + sx, yy + 0.25, z - 0.02), (0.015, 0.5, 0.13), wood)
     rng = random.Random(1)
     steel = rk.mat("screw", (0.55, 0.55, 0.52), 0.3, 0.9)
-    for i in range(18):
-        T.cyl("screw", (x + rng.uniform(-0.28, 0.28), yy + rng.uniform(0.05, 0.45), z - 0.07), (x + rng.uniform(-0.28, 0.28), yy + rng.uniform(0.05, 0.45), z - 0.068), 0.003, steel, verts=6)
+    for i in range(22):     # loose screws: short shafts with a flat head, lying at random angles
+        sx_, sy_ = x + rng.uniform(-0.28, 0.28), yy + rng.uniform(0.05, 0.45); a_ = rng.uniform(0, math.pi)
+        e_ = (sx_ + 0.03 * math.cos(a_), sy_ + 0.03 * math.sin(a_), z - 0.071)
+        T.cyl("screw", (sx_, sy_, z - 0.071), e_, 0.0025, steel, verts=6)
+        T.cyl("screw_head", (sx_ - 0.002 * math.cos(a_), sy_ - 0.002 * math.sin(a_), z - 0.071), (sx_, sy_, z - 0.071), 0.005, steel, verts=10)
     T.box("rag", (x - 0.15, yy + 0.3, z - 0.06), (0.22, 0.18, 0.02), rk.mat("rag", (0.45, 0.42, 0.36), 0.95), bevel=0.008)
     bb = None
     if bottle:
@@ -65,7 +68,7 @@ def s02(out):
 def s03(out):
     G = T.garage()
     p, bb = drawer_open(G)
-    rk.accent(p, energy=120, size_deg=8, offset=(0.35, 0.25, 0.4))          # red rim from behind the bottle
+    rk.accent(p, energy=300, size_deg=8, offset=(0.15, 0.3, 0.25))          # red rim from behind the bottle
     rk.spot("dk", (p[0] - 0.3, p[1] - 0.5, p[2] + 0.9), p, 60, (1.0, 0.85, 0.6), 40, 0.6, 0.1)
     rk.camera((p[0] - 0.1, p[1] - 0.34, p[2] + 0.46), (p[0] - 0.02, p[1] + 0.02, p[2] + 0.03), lens=45, fstop=5.6)
     return finish(out, center=p, extent=1.5, luma=20)
