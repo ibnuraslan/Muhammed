@@ -411,9 +411,10 @@ def p5_07(out):
     T.try_ph("boombox", tuple(W((cx - 0.6, -2.3, 0.06))), height=0.25)
     cam = Vector((6.4, -2.2, 1.5)); tgt = Vector(W((cx, -1.8, 1.1)))
     clear_view(cam, tgt, r=1.2)
-    bl = rk.mat("blinds_fg", (0.12, 0.11, 0.1), 0.6)
-    for i in range(9):      # dark slats just in front of the lens, tilted open; we look between them
-        T.box("slat", (5.9, -2.2, 1.26 + i * 0.07), (0.015, 0.9, 0.008), bl, rot=(math.radians(20), 0, 0))
+    bl = rk.mat("blinds_fg", (0.02, 0.02, 0.02), 0.9)
+    for z in (1.27, 1.31, 1.35, 1.66, 1.70, 1.74, 1.78):   # dark slats above and below the gap we look through
+        o = T.box("slat", (5.9, -2.2, z), (0.012, 1.2, 0.018), bl)
+        o.visible_shadow = False
     rk.camera(tuple(cam), tuple(tgt), lens=55, fstop=2.8, focus=(tgt - cam).length)
     return finish(out, center=tuple(tgt), extent=12, fig_target=tuple(tgt), luma=22)
 
