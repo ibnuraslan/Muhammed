@@ -134,9 +134,9 @@ def s08(out):
     x, y, z = G["drawer"]
     my = rk.mat("marker_yellow", (0.8, 0.65, 0.08), 0.5)       # folded A-frame evidence tent on the bench top (number in post)
     for sgn in (-1, 1):
-        T.box("marker", (x + 0.5, y + 0.03 * sgn + 0.26, 0.975), (0.1, 0.002, 0.075), my, rot=(math.radians(-25 * sgn), 0, 0))
+        T.box("marker", (x + 0.48, 2.66 + 0.03 * sgn, 0.975), (0.1, 0.002, 0.075), my, rot=(math.radians(-25 * sgn), 0, 0))
     rk.camera((x + 0.9, y - 1.6, 1.4), (x, y - 0.3, 0.8), lens=40, fstop=4.0)
-    return finish(out, center=(x, y, 0.8), extent=3, luma=16)
+    return finish(out, center=(x, y, 0.8), extent=3, luma=22)
 
 
 def evidence_ring(linked_ids=(), all_hot=False, ring=False):
