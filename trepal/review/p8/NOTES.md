@@ -6,7 +6,7 @@
     drawers, so nothing reads red except evidence.
   - P8-02/03/08: the open drawer replaces its closed front; loose screws and a rag in it; a red rim on the brown bottle;
     a folded evidence tent on the bench.
-  - P8-04: just the gloved hand holding the bottle up to the bulb (no head in frame).
+  - P8-04: steel forceps grip the bottle neck against the bulb; the hand stays just out of frame (the figure hand at macro scale read cartoonish).
   - P8-06: the red thallium spike on a strip chart.
   - P8-11: an agent with a camera beside the shelves.
   - P8-16: an open home-brew kit with amber beer bottles and loose caps.

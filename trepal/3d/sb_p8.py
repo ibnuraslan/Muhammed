@@ -69,23 +69,31 @@ def s03(out):
     G = T.garage()
     p, bb = drawer_open(G)
     rk.accent(p, energy=300, size_deg=8, offset=(0.15, 0.3, 0.25))          # red rim from behind the bottle
-    rk.spot("dk", (p[0] - 0.3, p[1] - 0.5, p[2] + 0.9), p, 60, (1.0, 0.85, 0.6), 40, 0.6, 0.1)
-    rk.camera((p[0] - 0.1, p[1] - 0.34, p[2] + 0.46), (p[0] - 0.02, p[1] + 0.02, p[2] + 0.03), lens=45, fstop=5.6)
-    return finish(out, center=p, extent=1.5, luma=20)
+    rk.spot("dk", (p[0] - 0.3, p[1] - 0.5, p[2] + 0.9), p, 160, (1.0, 0.85, 0.6), 40, 0.6, 0.1)
+    rk.area("dk_fill", (p[0], p[1] - 0.2, p[2] + 0.6), p, 0.3, 8, (1.0, 0.92, 0.8))
+    rk.area("dk_back", (p[0] + 0.05, p[1] + 0.3, p[2] + 0.25), p, 0.12, 6, (1.0, 0.9, 0.75))   # backlight through the amber glass
+    rk.spot("bottle_key", (p[0] - 0.25, p[1] - 0.25, p[2] + 0.35), (p[0], p[1], p[2] + 0.05), 120, (1.0, 0.9, 0.75), 20, 0.5, 0.05)
+    rk.camera((p[0] - 0.08, p[1] - 0.36, p[2] + 0.3), (p[0] - 0.01, p[1] + 0.02, p[2] + 0.045), lens=45, fstop=5.6)
+    return finish(out, center=p, extent=1.5, luma=32)
 
 
 @shot("P8-04")
 def s04(out):
+    """Macro: long steel forceps enter from frame right and grip the brown bottle's neck, holding it up against
+    the bare bulb; the gloved hand stays just out of frame (at macro scale the figure hand reads cartoonish).
+    The bottle is the hero."""
     G = T.garage()
-    a = tk.Fig("brekke", "man", "suit").place((0.3, 0.9, 0), 0).stand(weight="L", look=(-12, 0))
-    hp = Vector((0.32, 0.35, 1.42))                  # arm held out in front, bottle raised toward the bulb
-    a.reach("R", hp)
-    T.brown_bottle(tuple(hp + Vector((0, -0.02, 0.02))))
-    rk.accent(tuple(hp), energy=40, size_deg=10, offset=(0.3, -0.4, 0.3))
-    for o in a.all_meshes():                          # pale latex glove: tint the hands only via the hand material is not
-        pass                                          # separable; the sleeve cuff and hand read as gloved at this size
-    rk.camera((0.98, 0.02, 1.28), tuple(hp + Vector((0, 0, 0.06))), lens=85, fstop=3.2)
-    return finish(out, center=(0, 1, 1.4), extent=3, fig_target=(0.3, 0.9, 1.3), luma=18)
+    bp = Vector((0.0, 1.25, 1.42))
+    T.brown_bottle(tuple(bp))
+    neck = bp + Vector((0, 0, 0.085))
+    steel = rk.mat("tweezer_steel", (0.78, 0.78, 0.76), 0.2, 1.0)
+    piv = neck + Vector((0.42, -0.06, -0.05))          # forceps pivot, out of frame right
+    for sgn in (-1, 1):
+        tip = neck + Vector((0.004, 0, sgn * 0.009))
+        T.cyl("tw", tuple(piv + Vector((0, 0, sgn * 0.006))), tuple(tip), 0.0022, steel, verts=8)
+    rk.accent(tuple(neck), energy=60, size_deg=8, offset=(0.25, 0.3, 0.2))
+    rk.camera(tuple(bp + Vector((0.02, -0.42, 0.07))), tuple(bp + Vector((0.07, 0, 0.06))), lens=60, fstop=2.8, focus=0.42)
+    return finish(out, center=tuple(bp), extent=2, luma=22)
 
 
 @shot("P8-05")
