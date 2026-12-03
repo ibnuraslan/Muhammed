@@ -507,8 +507,8 @@ def p5_15(out):
     H = T.hospital_ext()
     rk.world_color((0.05, 0.06, 0.1), 1.0)
     T.sky_backdrop(center=(0, 0), dist=60, warm=(0.35, 0.2, 0.15), cool=(0.05, 0.06, 0.12), strength=1.2)
-    rk.spot("facade_wash", (2, -14, 1.0), (2, 1, 7), 3000, (0.75, 0.8, 0.95), 40, 0.8, 0.5)
-    rk.camera((5.5, -12, 6.5), (2, 1, 6.5), lens=40)
+    rk.spot("facade_wash", (2, -22, 16), (2, 1, 6), 9000, (0.7, 0.76, 0.95), 45, 0.8, 1.0)   # moonlight on the facade
+    rk.camera((9, -30, 4.0), (1, 1, 7.0), lens=35)       # the whole block against the dusk sky, one window going dark
     return finish(out, center=(2, 1, 6), extent=14, luma=15, night=True)
 
 
