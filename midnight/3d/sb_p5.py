@@ -198,7 +198,7 @@ def s21():
     t = S["top"]
     for k in range(3):
         M2.file_stack(f"high{k}", (-0.15 + k * 0.15, 0.5, t + 0.004 + k * 0.0), n=8 + k * 2, rz=k * 6)
-    mk.camera((0.9, -0.9, t + 0.15), (-0.05, 0.55, t + 0.2), lens=26)
+    mk.camera((0.04, -0.86, t + 0.07), (0.0, 0.5, t + 0.2), lens=32, fstop=2.8, focus=1.35)
     finish("P5-21")
 
 
@@ -224,12 +224,18 @@ def s23():
 
 def s24():
     S, t = D.desk_base()
-    b = M2.flask("serum_bottle", (0.0, -0.05, t), "bottle")
-    for o in b:
-        if o.name.endswith("_stop"):
-            o.location += V((0.07, -0.02, -0.14)); o.rotation_euler.x = math.radians(90)
+    amber = mk.mat("amber_bottle", (0.3, 0.12, 0.025), 0.06, coat=1.0)
+    prof = [(0.0, 0.0), (0.034, 0.0), (0.036, 0.004), (0.036, 0.095), (0.033, 0.104), (0.022, 0.116), (0.0135, 0.122), (0.0135, 0.136),
+            (0.0165, 0.138), (0.0165, 0.146), (0.0135, 0.148), (0.0105, 0.148), (0.0105, 0.124), (0.0, 0.122)]
+    mk.lathe("serum_bottle", prof, amber, (0.0, -0.05, t))
+    lab = mk.mat("bottle_label", (0.72, 0.66, 0.52), 0.8)
+    mk.lathe("serum_label", [(0.0365, 0.035), (0.0365, 0.075)], lab, (0.0, -0.05, t))
+    cork = mk.mat("stopper_glass", (0.25, 0.1, 0.03), 0.15, coat=1.0)
+    mk.lathe("stopper_flat", [(0.0, 0.0), (0.012, 0.0), (0.0125, 0.003), (0.0105, 0.012), (0.0095, 0.024), (0.0, 0.025)], cork, (0.07, -0.14, t + 0.0118))
+    bpy.data.objects["stopper_flat"].rotation_euler = (0, math.radians(90), math.radians(-30))
     mk.spot("kiss", (-0.3, -0.5, t + 0.6), (0, -0.05, t), 60, (1.0, 0.88, 0.7), 14)
-    mk.camera((0.22, -0.3, t + 0.12), (0.02, -0.05, t + 0.06), lens=50, fstop=4.0)
+    mk.spot("rim", (0.25, 0.4, t + 0.35), (0, -0.05, t + 0.07), 80, (1.0, 0.8, 0.55), 12)
+    mk.camera((0.26, -0.44, t + 0.14), (0.02, -0.07, t + 0.065), lens=50, fstop=5.6)
     finish("P5-24", "macro")
 
 
@@ -238,8 +244,10 @@ def s25():
     tin = mk.mat("tin", (0.6, 0.6, 0.62), 0.3, 0.8)
     mk.box("pillbox", (0.0, -0.05, t + 0.012), (0.08, 0.05, 0.016), tin, bevel=0.004)
     lid = mk.box("pillbox_lid", (0.0, 0.015, t + 0.04), (0.08, 0.004, 0.05), tin, rot=(math.radians(-15), 0, 0), bevel=0.002)
+    felt = mk.mat("pill_felt", (0.05, 0.04, 0.035), 0.9)
+    mk.box("pillbox_in", (0.0, -0.05, t + 0.0202), (0.07, 0.04, 0.0006), felt)
     mk.spot("kiss", (-0.3, -0.5, t + 0.6), (0, -0.05, t), 60, (1.0, 0.88, 0.7), 14)
-    mk.camera((0.15, -0.25, t + 0.12), (0.0, -0.04, t + 0.015), lens=60, fstop=4.0)
+    mk.camera((0.1, -0.24, t + 0.17), (0.0, -0.04, t + 0.018), lens=60, fstop=5.6)
     finish("P5-25", "macro")
 
 
@@ -249,8 +257,11 @@ def s26():
     for o in tray.children_recursive:
         if o.name.startswith("empty_tray_a") or o.name.startswith("empty_tray_l"):
             o.hide_render = True
+    hole = mk.mat("socket_dark", (0.02, 0.015, 0.012), 0.9)
+    for i in range(8):
+        mk.cyl(f"sock{i}", (-0.105 + 0.03 * i, -0.05, t + 0.0278), (-0.105 + 0.03 * i, -0.05, t + 0.0285), 0.007, hole)
     mk.spot("kiss", (-0.3, -0.5, t + 0.6), (0, -0.05, t), 60, (1.0, 0.88, 0.7), 14)
-    mk.camera((0.2, -0.3, t + 0.14), (0.0, -0.05, t + 0.01), lens=55, fstop=4.0)
+    mk.camera((0.14, -0.3, t + 0.22), (0.0, -0.05, t + 0.02), lens=55, fstop=5.6)
     finish("P5-26", "macro")
 
 

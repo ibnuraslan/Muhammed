@@ -42,7 +42,7 @@ SHOTS = [
  ("P5-20", "Once covert testing has been accepted as necessary,", "explainer", "EXP",
   "Explainer: the chain of plinths (CIA - White - apartment), all lit", "Accepted", "", "tick"),
  ("P5-21", "the people running it can argue that stopping it will leave the agency unprepared.", "cine", "MEET",
-  "Low angle on the table, files stacked high, a hand flat on top", "Unprepared", "", "low drone"),
+  "Low angle along the table, files stacked high between the officials", "Unprepared", "", "low drone"),
  ("P5-22", "And the results do not justify the popular image of a successful mind-control machine.", "cine", "LAB",
   "The lab at night, empty, lamp swinging slightly", "No machine", "", "hum fades"),
  ("P5-23", "The CIA’s own assessment acknowledges that the drugs are unpredictable.", "macro", "LAB",
