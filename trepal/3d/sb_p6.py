@@ -230,8 +230,16 @@ def p6_18(out):
 @shot("P6-19")
 def p6_19(out):
     B = T.banquet()
-    a = tk.Fig("actor", "man", "suit")
-    tk.seat(a, (-0.6, 5.3, 0.5 + 0.43), -90, feet_fwd=0.55, lean=-24, hands=("thigh", "thigh"), look=(-0.6, 4.0, 3.0))
+    # the game's theatrical 'body': an actor lying full length on the stage day bed, arms at his sides
+    import human as H
+    bed = [o for o in bpy.data.objects if o.type == 'MESH' and "day_bed" in o.name.lower()]
+    pts = [o.matrix_world @ Vector(c) for o in bed for c in o.bound_box] if bed else []
+    zlo = min(p.z for p in pts) if pts else 0.5; zhi = max(p.z for p in pts) if pts else 1.3
+    a = tk.Fig("actor", "man", "suit").place((-0.6, 5.3, 0), 0).stand(weight="L", look=(0, 0))
+    a.root.rotation_euler = (math.radians(-90), 0, math.radians(90))      # lying along X, face up
+    a.root.location = (-0.6 + 0.85, 5.3 - 0.05, zlo + 0.6)
+    bpy.context.view_layer.update()
+    H.settle(a.h, zlo + 0.43 * (zhi - zlo), along=0, iters=1)
     rk.spot("stage_spot", (1.0, 1.5, 4.5), (-0.6, 5.2, 1.2), 1400, (1.0, 0.8, 0.55), 22, 0.35, 0.1)
     for i, (x, y, hd) in enumerate(((0.8, 2.6, 200), (-1.2, 2.8, 160), (1.9, 3.0, 210), (-2.4, 2.4, 150))):
         tk.Fig(f"watch{i}", ["man", "woman", "heavy", "woman"][i], ["shirt_blue", "w_blouse_rose", "suit", "w_blouse_navy"][i]).place((x, y, 0), hd).stand(weight="LR"[i % 2], look=(-5, 0))
@@ -256,7 +264,7 @@ def p6_21(out):
     T.exp_slab()
     for i, lab in enumerate(("THREATS", "NEIGHBOURS", "POISON")):
         T.tile(f"k{i}", (-1.0 + i * 1.0, 0, 0), lab, size=(0.9, 0.4, 0.08), hot_=True, font_size=0.09)
-    rk.camera((0, -1.9, 1.5), (0, 0, 0), lens=40)
+    rk.camera((0, -3.0, 2.3), (0, 0, 0.05), lens=38)
     return exp_finish(out)
 
 
@@ -265,7 +273,7 @@ def p6_21(out):
 def p7_01(out):
     B = T.banquet(tables=((0, 0),))
     t = tk.Fig("trepal", "man", "polo").place((-0.5, -1.35, 0), 30).stand(weight="L", look=(0, 15))
-    t.reach("R", (-0.55, -1.05, 1.25), elbow=(0.6, 0.3, -1))
+    t.reach("R", (-0.25, -1.68, 1.18))          # gesturing toward her, in front of his body
     g = tk.Fig("goreck", "woman", "w_blouse_cream").place((0.4, -1.75, 0), 220).stand(weight="R", look=(5, -10))
     g.reach("R", (0.25, -1.45, 1.1), elbow=(0.5, 0.4, -1))
     T.lathe("cup", [(0, 0), (0.03, 0), (0.04, 0.08), (0.041, 0.085)], rk.mat("cup", (0.85, 0.84, 0.8), 0.3), (0.24, -1.43, 1.06))
