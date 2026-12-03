@@ -91,9 +91,12 @@ def build_HOM():
     lamp, _ = T.model("desk_lamp_arm_01", (1.05, 2.0, 0.6), 200, height=0.5)
     T.point("lamp_bulb", (1.0, 1.9, 1.08), 25, (1.0, 0.65, 0.3), soft=0.06)
     # the urn on the shelf, a mantel clock beside it, books
-    T.model("brass_vase_04", (2.55, 1.25, 1.03), 0, height=0.3)
-    T.model("mantel_clock_01", (2.55, 1.75, 1.03), -90, height=0.24)
-    T.model("book_encyclopedia_set_01", (2.55, 0.8, 1.03), -90, height=0.22)
+    # the urn sits on a console against the back wall, in plain view of the room, beside the mantel clock + photo
+    T.model("ClassicConsole_01", (1.7, 2.32, 0), 0, height=0.82)
+    urn((1.55, 2.3, 0.82))
+    T.model("mantel_clock_01", (2.05, 2.32, 0.82), 0, height=0.24)
+    T.model("book_encyclopedia_set_01", (1.15, 2.35, 0.82), 0, height=0.2)
+    T.point("console_lamp", (1.6, 1.6, 1.6), 20, (1.0, 0.68, 0.35), soft=0.1)
     T.model("potted_plant_02", (2.8, -2.2, 0), 0, height=0.9)
     rug = T.tex("dirty_carpet", scale=0.8, name="rug"); T.box("rug", (-0.6, 0.3, 0.005), (3.0, 2.2, 0.01), rug)
     cur = T.mat("curtain", (0.32, 0.25, 0.18), 0.9)
@@ -141,7 +144,7 @@ def build_FUN():
     T.model("WoodenTable_02", (11, 0.6, 0), 0, height=0.76)
     T.model("painted_wooden_shelves", (13.6, 1.5, 0), -90, height=1.9)
     for k, y in enumerate((1.0, 1.5, 2.0)):
-        T.model(["brass_vase_04", "ceramic_vase_03", "brass_vase_02"][k], (13.6, y, 1.2), 0, height=0.25)
+        urn((13.6, y, 1.2), name=f"sample_urn{k}", s=0.9)
     T.model("office_notepads", (10.7, 0.55, 0.77), 10, height=0.03)
     T.model("dining_chair_02", (11, 1.8, 0), 0, height=0.95)
     for x in (10.4, 11.6):
@@ -339,10 +342,34 @@ def build_KIT():
     T.area("kit_window", (1.6, 4.5, 2.2), (1.6, 1.5, 0.8), 1.2, 60, (0.6, 0.7, 1.0))
 
 
-def urn(loc, rz=0.0, open_=False, name="urn"):
-    """Plain cremation urn (Poly Haven brass vase as the vessel), optionally with its lid set beside it."""
-    piv, ms = T.model("brass_vase_04", loc, rz, height=0.3)
-    return piv
+def urn(loc, rz=0.0, open_=False, name="urn", s=1.0):
+    """A classic bronze cremation urn (lathe profile: footed base, rounded body, shoulder, neck) with a domed lid and
+    finial; open_=True sets the lid down beside it. ~28 cm tall."""
+    import bmesh
+    prof = [(0.0, 0.0), (0.055, 0.0), (0.06, 0.012), (0.045, 0.025), (0.05, 0.04), (0.085, 0.09), (0.095, 0.14),
+            (0.09, 0.18), (0.07, 0.21), (0.05, 0.225), (0.048, 0.235), (0.055, 0.24), (0.0, 0.24)]
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    vs = [bm.verts.new((r, 0, z)) for r, z in prof]
+    for a, b in zip(vs, vs[1:]):
+        bm.edges.new((a, b))
+    bmesh.ops.spin(bm, geom=bm.verts[:] + bm.edges[:], cent=(0, 0, 0), axis=(0, 0, 1), angle=math.radians(360), steps=48)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); T.link(o)
+    bronze = T.mat("urn_bronze", (0.32, 0.2, 0.1), 0.32, 1.0)
+    me.materials.append(bronze)
+    for p in me.polygons:
+        p.use_smooth = True
+    sub = o.modifiers.new("sub", "SUBSURF"); sub.levels = 2
+    lid_loc = (0.16, 0.02, 0.0) if open_ else (0.0, 0.0, 0.24)
+    lid = T.sphere(name + "_lid", lid_loc, 0.058, bronze, scale=(1, 1, 0.45), seg=40)
+    fin = T.sphere(name + "_finial", (lid_loc[0], lid_loc[1], lid_loc[2] + 0.028), 0.014, bronze)
+    for k in (0.1, 0.14):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.092 if k == 0.14 else 0.087, minor_radius=0.003, location=(0, 0, k))
+        t = bpy.context.active_object; t.name = name + "_band"; t.data.materials.append(bronze); t.parent = o
+    lid.parent = o; fin.parent = o
+    o.location = loc; o.rotation_euler.z = math.radians(rz); o.scale = (s, s, s)
+    return o
 
 
 # ----------------------------------------------------------------------------------------------- LAB forensic lab
@@ -374,22 +401,22 @@ def tray(name, loc, kind="grit"):
     for (dx, dy, sx, sy) in ((0, 0.185, 0.55, 0.01), (0, -0.185, 0.55, 0.01), (0.27, 0, 0.01, 0.38), (-0.27, 0, 0.01, 0.38)):
         T.box(name + "_rim", (x + dx, y + dy, z + 0.025), (sx, sy, 0.04), steel)
     c = {"grit": (0.42, 0.41, 0.39), "powder": (0.5, 0.49, 0.47), "chips": (0.12, 0.09, 0.06)}[kind]
-    mm = T.tex("gravel_floor_02" if kind != "powder" else "concrete", scale=6.0, tint=c, name=name + "_contents")
+    mm = T.tex("gravel_floor_02" if kind != "powder" else "gravelly_sand", scale=6.0 if kind != "powder" else 9.0, tint=c, name=name + "_contents")
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=60, y_subdivisions=40, size=1, location=(x, y, z + 0.02))
     g = bpy.context.active_object; g.name = name + "_heap"; g.scale = (0.5, 0.33, 1); bpy.ops.object.transform_apply(scale=True)
     for v in g.data.vertices:
         r = (v.co.x / 0.25) ** 2 + (v.co.y / 0.16) ** 2
         v.co.z = max(0.0, 0.03 * (1 - r)) + 0.004
     dp = g.modifiers.new("d", "DISPLACE"); tx = bpy.data.textures.new(name + "_t", 'CLOUDS'); tx.noise_scale = 0.01
-    dp.texture = tx; dp.strength = 0.006 if kind == "powder" else 0.012
+    dp.texture = tx; dp.strength = 0.01 if kind == "powder" else 0.012
     g.data.materials.append(mm)
     if kind == "chips":
         wood = T.mat("charred_wood", (0.05, 0.035, 0.02), 0.8)
         import random as _r
         rng = _r.Random(hash(name) % 100)
         for i in range(40):
-            T.box(name + "_chip", (x + rng.uniform(-0.2, 0.2), y + rng.uniform(-0.12, 0.12), z + 0.03),
-                  (rng.uniform(0.012, 0.03), rng.uniform(0.006, 0.014), 0.004), wood,
+            T.box(name + "_chip", (x + rng.uniform(-0.2, 0.2), y + rng.uniform(-0.12, 0.12), z + 0.035),
+                  (rng.uniform(0.02, 0.04), rng.uniform(0.015, 0.028), rng.uniform(0.008, 0.014)), wood,
                   rot=(rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), rng.uniform(0, 3.14)))
 
 

@@ -186,3 +186,9 @@ BALT = {
     "P1-44b": dict(kind="CIN", cam="SLOW PUSH at the tree line",
                    act="A flood light on its stand throws white light into the pines; a recovery worker in coveralls stands at the edge of the woods."),
 }
+
+try:
+    from shots_data_p2_7 import BALT as _B
+    BALT.update(_B)
+except ImportError:
+    pass

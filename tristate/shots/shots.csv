@@ -54,50 +54,50 @@ P1-46,1:59.5,2.57,MRG,CIN,SLOW TRACK down the row,"Inside the morgue tent: a lon
 P1-47,2:02.1,2.46,MRG,CIN,FAST CRANE UP high,From high above: rows and rows of covered gurneys and bags under the tent lights. Hard cut to silence.,"number(value=""339"")",music cuts; silence,three hundred and thirty-nine.
 P2-01,0:00.0,3.0,HOM,CIN,SLOW PUSH-IN from the hallway,"Night, a family living room: a figure sits on the sofa edge in front of a TV glowing with the news (screen is soft light only).",,"TV murmur, low drone",But the first families hearing the news
 P2-02,0:03.0,1.83,MRG,CIN,SLOW TRACK along the tags,"Morgue tent: the numbered tags on a row of covered body bags, out of focus beyond the first.",,generator hum,do not know whether
-P2-02b,0:04.8,2.28,MRG,CIN,"HIGH 3/4, slide L","Cutaway: Morgue tent: the numbered tags on a row of covered body bags, out of focus beyond the first.",,generator hum,their relatives are among them.
+P2-02b,0:04.8,2.28,MRG,CIN,WIDE from the tent entrance,"The whole morgue tent: rows of covered gurneys under the work lights, receding.",,generator hum,their relatives are among them.
 P2-03,0:07.1,2.57,HOM,CIN,ORBIT R around the shelf,"A bookshelf at home: a plain bronze urn between books and a mantel clock, lamp-lit.",,clock tick,Some have a container at home
 P2-04,0:09.7,2.39,HOM,MAC,MACRO PUSH on the urn,The urn's surface close: lamp light curling round its shoulder. It looks reassuring.,,soft tone,that appears to prove otherwise.
 P2-05,0:12.1,1.29,HOM,CIN,SLOW PUSH toward him,"A man in a work jacket stands by a kitchen counter, phone to his ear, back three-quarters to camera.","person(photo=None, name=""RUSTY CASH"", role=""SON"")",phone line hiss,"For Rusty Cash,"
 P2-06,0:13.4,2.09,OFF,CIN,TRACK past a desk,An investigator's desk at the temporary morgue: a file folder and a numbered tag beside a phone receiver lifted.,,phone ring cut short,that reassurance disappears when
-P2-06b,0:15.4,2.09,OFF,CIN,"HIGH 3/4, slide L",Cutaway: An investigator's desk at the temporary morgue: a file folder and a numbered tag beside a phone receiver lifted.,,phone ring cut short,authorities identify his mother.
+P2-06b,0:15.4,2.09,OFF,MAC,MACRO on the tag,"The numbered tag beside the file folder, close; the lifted receiver soft behind.",,phone ring cut short,authorities identify his mother.
 P2-07,0:17.5,2.39,FUN,CIN,SLOW DOLLY across a memorial table,"A small memorial table: flowers, a candle and an empty standing picture frame (real photo slot handled in post).","person(photo=None, name=""NORMA HUTTON"", role=""MOTHER OF RUSTY CASH"")","candle flutter, soft piano",Her name is Norma Hutton.
 P2-08,0:19.9,1.61,SHD,CIN,PUSH-IN on a tag,"Inside the storage building: one covered shape, a hospital tag on a string catching a flashlight beam.",,low hit,Her body has
-P2-08b,0:21.5,2.14,SHD,CIN,"CUT CLOSER, side 3/4, drift R","Cutaway: Inside the storage building: one covered shape, a hospital tag on a string catching a flashlight beam.",,low hit,been found at Tri-State.
+P2-08b,0:21.5,2.14,SHD,CIN,SLOW PUSH from outside,"The storage building from the yard: the open doorway dark, pines behind.",,low hit,been found at Tri-State.
 P2-09,0:23.7,1.71,HOM,CIN,LOW 3/4 PUSH-IN at table height,"At his kitchen table (seen from low, side-on): the man lifts the lid off the urn with both hands.",,metal lid scrape,Cash opens the urn
 P2-10,0:25.4,2.82,HOM,MAC,MACRO RACK into the urn mouth,"Inside the urn's neck: dark, coarse material in a plastic bag, tie twisted shut.",,plastic crinkle,he received after her supposed cremation.
 P2-11,0:28.2,1.83,LAB,MAC,MACRO SLIDE over the material,Coarse charred wood chips and grey grit spread on a paper sheet under a lamp; the ONE accent: a single charred chip lit warm.,"phrase(text=""burned wood chips"")",dry crackle,The contents look to
-P2-11b,0:30.0,2.28,LAB,MAC,"MACRO, second detail, rack focus",Cutaway: Coarse charred wood chips and grey grit spread on a paper sheet under a lamp; the ONE accent: a single charred chip lit warm.,,dry crackle,him like burned wood chips.
+P2-11b,0:30.0,2.28,LAB,CIN,HIGH 3/4 over the bench,"The lab bench from above: the tray of charred chips under the lamp, the other trays beside it.",,dry crackle,him like burned wood chips.
 P2-12,0:32.3,1.71,HOM,CIN,SLOW PULL-BACK,"The open urn on the kitchen table; the man stands back from it, one hand on the chair back.",,fridge hum,He has been given
-P2-12b,0:34.0,1.71,HOM,CIN,"CUT CLOSER, side 3/4, drift R","Cutaway: The open urn on the kitchen table; the man stands back from it, one hand on the chair back.",,fridge hum,"something to take home,"
+P2-12b,0:34.0,1.71,HOM,MAC,MACRO RACK into the urn,"The open urn close on the kitchen table, lid set aside.",,fridge hum,"something to take home,"
 P2-13,0:35.8,2.09,TSP,CIN,SLOW PUSH through the trees,"Dusk, the crematory building seen through the pines, the chimney cold.",,wind,while his mother’s body
-P2-13b,0:37.8,2.09,TSP,CIN,"LOW ANGLE, crane up","Cutaway: Dusk, the crematory building seen through the pines, the chimney cold.",,wind,stayed at the crematory.
-P2-14,0:39.9,3.25,MRG,CIN,TRACK along a queue,"A line of relatives at a folding table outside the morgue tent, each holding a box or an urn, backs to camera.",,"murmur, wind on canvas",Other families arrive with their own containers.
+P2-13b,0:37.8,2.09,TSP,CIN,SLOW PUSH on the door,"The crematory's steel door, shut.",,wind,stayed at the crematory.
+P2-14,0:39.9,3.25,MRG,CIN,TRACK along a queue,"A line of relatives at a folding table outside the morgue tent, their containers set on the table, backs to camera.",,"murmur, wind on canvas",Other families arrive with their own containers.
 P2-15,0:43.2,2.39,LAB,CIN,ORBIT L around the bench,Two investigators in white coats at a lab bench pour an urn's contents onto a steel tray under a lamp.,,"pour, tray rattle",Investigators examine the material inside.
 P2-16,0:45.6,1.71,LAB,MAC,MACRO PUSH on the tray,"Grey powder in a steel tray, fine and uniform like cement dust, a scoop resting in it.","phrase(text=""concrete powder"")",dry hiss,Some contain concrete powder
 P2-17,0:47.3,1.54,LAB,MAC,MACRO SLIDE to the next tray,The next tray: wood chips mixed into grey grit.,,crackle,and wood chips.
 P2-18,0:48.8,1.71,EXP,EXP,TOP-DOWN PUSH,"Blue-grey slab: a small clay figure on one side, an urn on the other; the figure is lifted away and the urn glows #E3FF00 alone.",,soft whoosh,Something has been delivered
-P2-18b,0:50.5,2.14,EXP,EXP,"TOP-DOWN, slide to the next element","Cutaway: Blue-grey slab: a small clay figure on one side, an urn on the other; the figure is lifted away and the urn glows #E3FF00 alone.",,soft whoosh,"in place of a person,"
+P2-18b,0:50.5,2.14,EXP,MAC,LOW CLOSE on the urn,"The #E3FF00 urn alone on the slab, close and low.",,soft whoosh,"in place of a person,"
 P2-19,0:52.7,2.95,SHD,CIN,SLOW PULL-BACK down the aisle,The storage building: rows of covered shapes; the doorway light narrows as the door swings shut.,,"door groan, latch",and the delivery itself has helped
-P2-19b,0:55.6,2.95,SHD,CIN,"REVERSE ANGLE, slow push",Cutaway: The storage building: rows of covered shapes; the doorway light narrows as the door swings shut.,,"door groan, latch",conceal what happened to the body.
+P2-19b,0:55.6,2.95,SHD,MAC,MACRO on a tag,"A manila tag on a string on one covered shape, close.",,"door groan, latch",conceal what happened to the body.
 P2-20,0:58.6,1.71,EXP,EXP,TOP-DOWN CRANE IN,"Blue-grey slab: the whole chain laid out as small models - a house, a funeral home, a road, the crematory.",,low pulse,To understand how so
-P2-20b,1:00.3,2.14,EXP,EXP,"TOP-DOWN, slide to the next element","Cutaway: Blue-grey slab: the whole chain laid out as small models - a house, a funeral home, a road, the crematory.",,low pulse,"many families could be deceived,"
+P2-20b,1:00.3,2.14,EXP,EXP,CLOSE on the family house,"The family's house miniature at the start of the chain, close.",,low pulse,"many families could be deceived,"
 P2-21,1:02.4,2.05,EXP,EXP,TOP-DOWN TRACK along the road,A small hearse model travels the road from the funeral home to the crematory; its path draws in #E3FF00.,,"tick, engine-like hum",follow the journey they
-P2-21b,1:04.5,2.56,EXP,EXP,"TOP-DOWN, push closer on the key object",Cutaway: A small hearse model travels the road from the funeral home to the crematory; its path draws in #E3FF00.,,"tick, engine-like hum",thought their relatives were making.
+P2-21b,1:04.5,2.56,EXP,EXP,CLOSE on the crematory,"The crematory miniature at the end of the road, close.",,"tick, engine-like hum",thought their relatives were making.
 P2-22,1:07.0,2.39,FUN,CIN,SLOW ORBIT around the desk,Funeral home arrangement office: a couple sit across from the director; a brochure of urns between them.,,muffled voices,A family arranges a funeral.
 P2-23,1:09.4,1.71,FUN,MAC,MACRO PUSH on the form,"A cremation authorisation form on the desk, a pen resting on the signature line.","phrase(text=""cremation"")",pen tap,"If they choose cremation,"
 P2-24,1:11.1,3.12,FUN,CIN,TRACK at the loading bay,Funeral home garage at night: a covered stretcher rolled toward the rear door of a removal van.,,"wheels, van door",the funeral home may send the body
-P2-24b,1:14.3,3.12,FUN,CIN,"CUT CLOSER, side 3/4, drift R",Cutaway: Funeral home garage at night: a covered stretcher rolled toward the rear door of a removal van.,,"wheels, van door",to another business to carry it out.
+P2-24b,1:14.3,3.12,FUN,MAC,LOW DETAIL on the stretcher,"The covered stretcher's wheels and sheet edge, low and close.",,"wheels, van door",to another business to carry it out.
 P2-25,1:17.4,3.0,EXP,EXP,TOP-DOWN PULL-OUT,"The crematory model at the centre; many small funeral-home models around it, each linked by a #E3FF00 line.",,lines draw,Tri-State does this work for funeral homes
 P2-26,1:20.4,2.89,MAP,MAP,MAP PULL-OUT over three states,"3D relief map: lines from Noble out to towns in Georgia, Tennessee and Alabama, yellow pins at each.","map(pin=""NOBLE, GA"", show=[""GEORGIA"", ""TENNESSEE"", ""ALABAMA""], spokes=True)",pins tick,"across Georgia, Tennessee and Alabama."
 P2-27,1:23.3,3.25,EXP,EXP,"TOP-DOWN, split",Blue-grey slab split in two: on the near side the small family figures and the funeral home lit; the far side dark.,,tone,The family deals with the funeral home.
 P2-28,1:26.5,2.89,EXP,EXP,TOP-DOWN RACK to the far side,"Focus racks to the dark far side: the crematory model, now lit #E3FF00, hidden behind the funeral home.",,low hit,The crematory works behind it.
 P2-29,1:29.4,1.54,TSP,CIN,SLOW PUSH down the dirt track,"The long dirt track into the woods toward the crematory, no one on it.",,wind,That distance matters.
-P2-30,1:31.0,2.65,FUN,CIN,TRACK behind a driver,A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).,,"gravel, van door",The people expecting ashes are not
-P2-30b,1:33.6,2.65,FUN,CIN,"HIGH 3/4, slide L",Cutaway: A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).,,"gravel, van door",necessarily the people who deliver the
-P2-30c,1:36.3,2.65,FUN,CIN,"REVERSE ANGLE, slow push",Cutaway: A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).,,"gravel, van door",body or collect the container afterward.
+P2-30,1:31.0,2.65,FUN,CIN,TRACK behind a driver,"A removal driver walks from the crematory door to the van, a small boxed container in his hand (back to camera).",,"gravel, van door",The people expecting ashes are not
+P2-30b,1:33.6,2.65,FUN,CIN,WIDE on the van,"The removal van parked on the gravel, rear toward the building.",,"gravel, van door",necessarily the people who deliver the
+P2-30c,1:36.3,2.65,FUN,CIN,PUSH on the open door,"The crematory door standing open, dark inside.",,"gravel, van door",body or collect the container afterward.
 P2-31,1:38.9,2.57,EXP,EXP,TOP-DOWN TRACK along the chain,Hands-free relay on the slab: the container passes figure to figure along the chain.,,ticks,They depend on everyone in between
 P2-32,1:41.5,1.61,EXP,EXP,TOP-DOWN PUSH on one tag,One small tag on the chain lit #E3FF00; everything else dims.,,"single tone, silence",to keep track
-P2-32b,1:43.1,2.14,EXP,EXP,"TOP-DOWN, slide to the next element",Cutaway: One small tag on the chain lit #E3FF00; everything else dims.,,"single tone, silence",of the same person.
+P2-32b,1:43.1,2.14,EXP,EXP,PULL-OUT,All the tags on the chain; only one is lit.,,"single tone, silence",of the same person.
 P3-01,0:00.0,1.29,HOM,CIN,SLOW PUSH through a window,"A family house in Tennessee at dusk, autumn leaves on the lawn, one window lit.","date(day=""NOV"", year=""2001"")","wind, leaves","In November 2001,"
 P3-02,0:01.3,2.7,HOM,CIN,SLOW DOLLY along a hospital corridor,"An empty hospital corridor at night, a door half open with soft light beyond.","person(photo=None, name=""RONDAL DOUGLAS AKERS III"", role=""DIED NOV 2001, AGE 34"")",monitor beep fades,Rondal Douglas Akers the Third dies
 P3-02b,0:04.0,2.7,HOM,CIN,"HIGH 3/4, slide L","Cutaway: An empty hospital corridor at night, a door half open with soft light beyond.",,monitor beep fades,at thirty-four after a brief illness.

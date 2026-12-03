@@ -50,8 +50,11 @@ def mini(builder, loc, scale, rz=0.0, hot=False, name="mini"):
     before = set(bpy.data.objects)
     builder()
     objs = _new_since(before)
-    paint([o for o in objs if o.name in bpy.data.objects], hot)
-    objs = [o for o in objs if o.name in bpy.data.objects]
+    lights = [o for o in objs if o.type == 'LIGHT']
+    objs = [o for o in objs if o.type != 'LIGHT']
+    for l in lights:
+        bpy.data.objects.remove(l, do_unlink=True)
+    paint(objs, hot)
     return group(objs, V(loc), scale, rz, name)
 
 

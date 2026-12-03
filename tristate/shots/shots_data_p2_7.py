@@ -45,7 +45,7 @@ PARTS[2] = dict(title="The ashes", shots=[
       "Dusk, the crematory building seen through the pines, the chimney cold.",
       "", "wind"),
     S("their own containers.", "MRG", "CIN", "TRACK along a queue",
-      "A line of relatives at a folding table outside the morgue tent, each holding a box or an urn, backs to camera.",
+      "A line of relatives at a folding table outside the morgue tent, their containers set on the table, backs to camera.",
       "", "murmur, wind on canvas"),
     S("the material inside.", "LAB", "CIN", "ORBIT L around the bench",
       "Two investigators in white coats at a lab bench pour an urn's contents onto a steel tray under a lamp.",
@@ -93,7 +93,7 @@ PARTS[2] = dict(title="The ashes", shots=[
       "The long dirt track into the woods toward the crematory, no one on it.",
       "", "wind"),
     S("the container afterward.", "FUN", "CIN", "TRACK behind a driver",
-      "A removal driver carries a small boxed container out of the crematory door toward a van (back to camera).",
+      "A removal driver walks from the crematory door to the van, a small boxed container in his hand (back to camera).",
       "", "gravel, van door"),
     S("in between", "EXP", "EXP", "TOP-DOWN TRACK along the chain",
       "Hands-free relay on the slab: the container passes figure to figure along the chain.",
@@ -544,3 +544,21 @@ PARTS[7] = dict(title="Still unidentified", shots=[
     NV(6.0, "2D", "2D", "-", "Outro: official Seldom logo end card (brand/seldom_logo.png), over black.",
        "outro()", "brand sting (brand/seldom_sting_sfx.wav)"),
 ])
+
+
+BALT = {
+    "P2-02b": dict(kind="CIN", cam="WIDE from the tent entrance", act="The whole morgue tent: rows of covered gurneys under the work lights, receding."),
+    "P2-06b": dict(kind="MAC", cam="MACRO on the tag", act="The numbered tag beside the file folder, close; the lifted receiver soft behind."),
+    "P2-08b": dict(kind="CIN", cam="SLOW PUSH from outside", act="The storage building from the yard: the open doorway dark, pines behind."),
+    "P2-11b": dict(kind="CIN", cam="HIGH 3/4 over the bench", act="The lab bench from above: the tray of charred chips under the lamp, the other trays beside it."),
+    "P2-12b": dict(kind="MAC", cam="MACRO RACK into the urn", act="The open urn close on the kitchen table, lid set aside."),
+    "P2-13b": dict(kind="CIN", cam="SLOW PUSH on the door", act="The crematory's steel door, shut."),
+    "P2-18b": dict(kind="MAC", cam="LOW CLOSE on the urn", act="The #E3FF00 urn alone on the slab, close and low."),
+    "P2-19b": dict(kind="MAC", cam="MACRO on a tag", act="A manila tag on a string on one covered shape, close."),
+    "P2-20b": dict(kind="EXP", cam="CLOSE on the family house", act="The family's house miniature at the start of the chain, close."),
+    "P2-21b": dict(kind="EXP", cam="CLOSE on the crematory", act="The crematory miniature at the end of the road, close."),
+    "P2-24b": dict(kind="MAC", cam="LOW DETAIL on the stretcher", act="The covered stretcher's wheels and sheet edge, low and close."),
+    "P2-30b": dict(kind="CIN", cam="WIDE on the van", act="The removal van parked on the gravel, rear toward the building."),
+    "P2-30c": dict(kind="CIN", cam="PUSH on the open door", act="The crematory door standing open, dark inside."),
+    "P2-32b": dict(kind="EXP", cam="PULL-OUT", act="All the tags on the chain; only one is lit."),
+}
