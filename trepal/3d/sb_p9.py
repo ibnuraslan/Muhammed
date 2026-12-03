@@ -445,10 +445,11 @@ def p10_20(out):
 @shot("P10-21")
 def p10_21(out):
     carr, trep = alt_world()
-    T.sun_key(elev=20, azim=-50, energy=2.0)
     W = trep["world"]; dx, dy, _ = trep["door"]
+    day(tuple(W((0, 0, 0)))[:2], elev=40, azim=-50)
+    T.open_doorway("trepal_door")             # the front door stands open on an empty hall
     rk.camera(tuple(W((dx - 1.2, dy - 4.2, 1.5))), tuple(W((dx, dy, 1.2))), lens=36)
-    return finish(out, center=tuple(W((dx, dy, 0))), extent=6, luma=15)
+    return finish(out, center=tuple(W((dx, dy, 0))), extent=6, luma=28)
 
 
 @shot("P10-22")
