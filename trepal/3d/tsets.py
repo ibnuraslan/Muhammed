@@ -1178,9 +1178,9 @@ def home_office():
     out.append(box("printer_panel", (0.36, 1.338, 0.81), (0.1, 0.004, 0.03), mat("panel_dark", (0.12, 0.12, 0.12), 0.4)))
     for i in range(3):
         out.append(box("printer_led", (0.33 + i * 0.025, 1.335, 0.81), (0.006, 0.003, 0.006), rk.emission("led_g", (0.3, 1.0, 0.3), 2.0)))
-    out.append(box("fanfold", (0.5, 1.43, 0.97), (0.36, 0.006, 0.17), img_mat("booklet_page.png", 0.7, "fanfold"), rot=(math.radians(-12), 0, 0)))
-    for x in (0.33, 0.67):     # tractor-feed strips with sprocket holes
-        out.append(box("fanfold_strip", (x, 1.432, 0.97), (0.02, 0.006, 0.17), img_mat("sprocket.png", 0.7, "sprocket"), rot=(math.radians(-12), 0, 0)))
+    out.append(plane_uv("fanfold", (0.5, 1.44, 0.965), (0.32, 0.16), img_mat("booklet_page.png", 0.7, "fanfold"), rot=(math.radians(78), 0, 0)))
+    for x in (0.325, 0.675):     # tractor-feed strips with sprocket holes either side of the page
+        out.append(plane_uv("fanfold_strip", (x, 1.44, 0.965), (0.025, 0.16), img_mat("sprocket.png", 0.7, "sprocket"), rot=(math.radians(78), 0, 0)))
     out.append(box("fanfold_stack", (0.5, 1.8, 0.79), (0.38, 0.28, 0.06), mat("paper_stack", (0.85, 0.84, 0.8), 0.8)))
     out.append(box("fanstack", (0.5, 1.12, 0.36), (0.38, 0.27, 0.06), mat("paper_stack", (0.8, 0.78, 0.72), 0.8)))
     try_ph("wooden_bookshelf_worn", (1.9, 1.75, 0), height=1.9)

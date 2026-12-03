@@ -223,7 +223,7 @@ def p4_13(out):
 def p4_14(out):
     O = T.home_office()
     rk.spot("mk", (1.2, 0.6, 1.6), (0.5, 1.45, 0.9), 150, (1.0, 0.85, 0.6), 35, 0.5, 0.1)
-    rk.camera((0.82, 0.92, 1.12), (0.5, 1.47, 0.9), lens=45, fstop=5.6)
+    rk.camera((0.88, 0.8, 1.18), (0.5, 1.47, 0.9), lens=40, fstop=5.6)
     return finish(out, center=(0.5, 1.4, 0.9), extent=2, luma=22)
 
 
