@@ -438,9 +438,17 @@ def p7_14(out):
     carr, trep = trx_front()
     W = trep["world"]; dx, dy, _ = trep["door"]
     rng = random.Random(3)
-    for i in range(7):
-        T.try_ph("cardboard_box_01", tuple(W((dx + 0.9 + (i % 3) * 0.55, dy - 1.0 - (i // 3) * 0.5, (i // 6) * 0.45))), rz=rng.uniform(-10, 10), height=0.45)
-    T.try_ph("hand_truck", tuple(W((dx - 0.9, dy - 1.2, 0))), rz=20, height=1.2)
+    for i in range(7):   # boxes out on the path, clear of the foundation shrubs
+        T.try_ph("cardboard_box_01", tuple(W((dx + 0.9 + (i % 3) * 0.55, dy - 1.9 - (i // 3) * 0.5, (i // 6) * 0.45))), rz=rng.uniform(-10, 10), height=0.45)
+    ht = T.try_ph("hand_truck", tuple(W((dx - 0.9, dy - 1.6, 0))), rz=20, height=1.2)
+    if ht:                # neutral steel, not red (red is for evidence only)
+        T.clay_override([ht], rk.mat("truck_steel", (0.35, 0.36, 0.36), 0.4, 0.7))
+    T.try_ph("cardboard_box_01", tuple(W((dx - 0.83, dy - 1.75, 0.08))), rz=20, height=0.4)   # a box loaded on it
+    for o in list(bpy.data.objects):        # foundation shrubs that would push through the boxes
+        if o.type == 'MESH' and o.name.lower().startswith(("shrub", "plant", "fern", "weed")):
+            p_ = o.matrix_world.translation
+            if (p_ - Vector(W((dx + 1.45, dy - 2.3, 0)))).length < 1.8:
+                o.hide_render = True
     rk.camera(tuple(W((dx - 2.5, dy - 6.0, 1.6))), tuple(W((dx + 0.5, dy - 0.8, 0.7))), lens=34)
     return finish(out, center=tuple(W((dx, dy, 0))), extent=8, luma=30)
 
