@@ -651,3 +651,20 @@ BALT.update({
     "P6-30b": dict(kind="CIN", cam="LOW on the drive", act="The empty drive at dusk, the buildings small between the pines."),
     "P6-30c": dict(kind="CIN", cam="HIGH OVER THE CANOPY", act="Higher still: the canopy closing over the property until the roofs are gone."),
 })
+
+BALT.update({
+    "P7-05b": dict(kind="MAC", cam="MACRO on the signature line", act="The pen resting across the affidavit's signature line, close."),
+    "P7-10b": dict(kind="CIN", cam="WIDE from the yard", act="From the yard at dusk: the couple small on the porch, the lit window behind."),
+    "P7-11b": dict(kind="CIN", cam="SIDE ANGLE from the swing", act="The porch table and the container from the swing's side, the dark yard beyond."),
+    "P7-13b": dict(kind="CIN", cam="WIDE on the car", act="The waiting car beside the gate road, the fence behind it."),
+    "P7-16b": dict(kind="CIN", cam="WIDER on the desk", act="The monitor's glow on the keyboard and the empty chair."),
+    "P7-19b": dict(kind="MAC", cam="MACRO on the kit", act="The swab kit's sealed flap and the album's edge, close."),
+    "P7-20b": dict(kind="CIN", cam="WIDER on the bench", act="The rack of swab tubes on the bench, the lab beyond."),
+    "P7-21b": dict(kind="MAC", cam="CLOSE on the rack", act="One rack of tubes under the lamp, the rest of the bench dark."),
+    "P7-22b": dict(kind="CIN", cam="WIDE across the office", act="The monitor across the dark office, the only light in the room."),
+    "P7-23b": dict(kind="CIN", cam="DOWN THE AISLE", act="Down the aisle of archive shelves, plain boxes receding."),
+    "P7-24b": dict(kind="MAC", cam="CLOSE on the hands", act="The container between the two pairs of hands, close (no faces)."),
+    "P7-25b": dict(kind="CIN", cam="WIDE of the bench", act="The lab bench and the tray under the lamp, the room dark around it."),
+    "P7-26b": dict(kind="CIN", cam="CLOSE on the defence table", act="The empty defence table, its chairs pushed back."),
+    "P7-27b": dict(set="HOM", kind="CIN", cam="SLOW PULL-BACK outside", act="Outside the house at night: one lit window, the dark yard; hold."),
+})

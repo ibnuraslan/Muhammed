@@ -285,42 +285,42 @@ P7-02,0:03.3,1.71,GOV,CIN,SLOW ORBIT,"The state capitol chamber: a bill on a des
 P7-03,0:05.0,2.82,EXP,EXP,TOP-DOWN PUSH,"The regulatory zone model: its #E3FF00 outline expands to include every crematory, Tri-State-type ones too.",,tone,strengthening crematory licensing and inspection requirements.
 P7-04,0:07.9,1.71,FUN,CIN,SLOW PUSH,"Funeral director at the arrangement desk handing a container to a family (mid-shot, no faces).",,soft voices,Funeral directors are required
 P7-05,0:09.6,2.92,FUN,MAC,MACRO SLIDE,A signed affidavit form on top of a container box.,"phrase(text=""affidavit"")",pen,to provide an affidavit that returned
-P7-05b,0:12.5,3.4,FUN,MAC,"MACRO, second detail, rack focus",Cutaway: A signed affidavit form on top of a container box.,,pen,ashes belong to the family member cremated.
+P7-05b,0:12.5,3.4,FUN,MAC,MACRO on the signature line,"The pen resting across the affidavit's signature line, close.",,pen,ashes belong to the family member cremated.
 P7-06,0:15.9,2.39,CRT,CIN,TRACK along a hallway,A courthouse corridor: families and lawyers with files walking (backs).,,footsteps,Families also pursue civil cases.
 P7-07,0:18.3,2.14,CRT,CIN,CRANE DOWN,"A state supreme court building exterior, columns, flag.","date(day="""", year=""2012"")","flag, wind","In 2012, Tennessee’s Supreme Court"
 P7-08,0:20.4,2.57,CRT,MAC,MACRO PUSH,An opinion document bound with a clip on a dark table (no text).,"number(value=""$750,000"", unit=""EMOTIONAL DISTRESS AWARD"")",paper,upholds a seven-hundred-and-fifty-thousand-dollar emotional distress award
 P7-09,0:23.0,2.89,HOM,CIN,SLOW PUSH,"The Akers' porch at dusk, two chairs, the container on the table between them.",,crickets,to Rondal and Lucinda Akers.
 P7-10,0:25.9,2.7,HOM,CIN,SLOW ORBIT,"The couple sit side by side on the porch swing (from behind, 3/4).",,porch creak,They have won a judgment against
-P7-10b,0:28.6,2.7,HOM,CIN,"HIGH 3/4, slide L","Cutaway: The couple sit side by side on the porch swing (from behind, 3/4).",,porch creak,the man who handled their son.
+P7-10b,0:28.6,2.7,HOM,CIN,WIDE from the yard,"From the yard at dusk: the couple small on the porch, the lit window behind.",,porch creak,the man who handled their son.
 P7-11,0:31.3,2.48,HOM,MAC,MACRO PUSH on the container,"The container, close; its blank label.",,silence,They still do not have
-P7-11b,0:33.8,2.98,HOM,MAC,"MACRO, second detail, rack focus","Cutaway: The container, close; its blank label.",,silence,a conclusive identification of his remains.
+P7-11b,0:33.8,2.98,HOM,CIN,SIDE ANGLE from the swing,"The porch table and the container from the swing's side, the dark yard beyond.",,silence,a conclusive identification of his remains.
 P7-12,0:36.8,1.71,PRI,CIN,SLOW CRANE DOWN,"A prison exterior in summer haze: fences, a gate.","date(day=""29 JUN"", year=""2016"")","insects, gate buzz","On June twenty-ninth, 2016,"
 P7-13,0:38.5,2.52,PRI,CIN,TRACK behind him,"A man in plain clothes walks out through the gate toward a waiting car (back to camera, far).",,gate clang,Marsh is released from prison
-P7-13b,0:41.0,2.52,PRI,CIN,"LOW ANGLE, crane up","Cutaway: A man in plain clothes walks out through the gate toward a waiting car (back to camera, far).",,gate clang,after serving his twelve-year sentence.
+P7-13b,0:41.0,2.52,PRI,CIN,WIDE on the car,"The waiting car beside the gate road, the fence behind it.",,gate clang,after serving his twelve-year sentence.
 P7-14,0:43.5,3.32,MRG,CIN,SLOW PUSH,A storage room of archived case boxes on steel shelves.,,hum,The identification problem outlasts his imprisonment.
 P7-15,0:46.8,2.14,GBI,CIN,SLOW PUSH toward a monitor,An office at night: a monitor glowing on a desk (screen content added in post as a generic layout).,"tag(text=""GEORGIA BUREAU OF INVESTIGATION"")",computer hum,The Georgia Bureau of Investigation
 P7-16,0:49.0,1.83,GBI,MAC,MACRO SLIDE across the screen,Monitor close: a generic grid of case entries as blurred blocks (no real page copy).,,mouse click,still maintains a public
-P7-16b,0:50.8,2.28,GBI,MAC,"MACRO, slide along",Cutaway: Monitor close: a generic grid of case entries as blurred blocks (no real page copy).,,mouse click,page for unidentified Tri-State remains.
+P7-16b,0:50.8,2.28,GBI,CIN,WIDER on the desk,The monitor's glow on the keyboard and the empty chair.,,mouse click,page for unidentified Tri-State remains.
 P7-17,0:53.1,2.14,EXP,EXP,"TOP-DOWN, split",Blue-grey slab split: left group of tag models dim (no usable DNA result).,"label(text=""NO USABLE DNA RESULT"")",tone,It separates cases where DNA
 P7-17b,0:55.2,2.14,LAB,CIN,SLOW TRACK along the bench,"A DNA lab bench: a rack of sample tubes, most capped and set aside, a printout tray empty.",,tone,testing produced no usable result
 P7-18,0:57.4,3.38,EXP,EXP,"TOP-DOWN, split","Right group: tags with a #E3FF00 profile icon, waiting for a match.","label(text=""PROFILE, NO MATCH"")",tone,from cases where a profile exists but
 P7-18b,1:00.7,3.38,LAB,MAC,MACRO on the rack,One labelled sample tube in a rack beside an empty slot where a family's reference sample would go.,,tone,has not been matched to submitted samples.
 P7-19,1:04.1,2.26,HOM,CIN,SLOW PUSH,A kitchen table: a DNA swab kit box and a family photo album closed beside it.,,clock,That distinction determines what a
-P7-19b,1:06.4,2.71,HOM,CIN,"REVERSE ANGLE, slow push",Cutaway: A kitchen table: a DNA swab kit box and a family photo album closed beside it.,,clock,family can still hope to establish.
+P7-19b,1:06.4,2.71,HOM,MAC,MACRO on the kit,"The swab kit's sealed flap and the album's edge, close.",,clock,family can still hope to establish.
 P7-20,1:09.1,1.38,LAB,MAC,MACRO RACK,A swab tube placed into a rack beside others.,,tube click,"In some cases,"
-P7-20b,1:10.5,2.3,LAB,MAC,"MACRO, slide along",Cutaway: A swab tube placed into a rack beside others.,,tube click,another relative’s sample might help.
+P7-20b,1:10.5,2.3,LAB,CIN,WIDER on the bench,"The rack of swab tubes on the bench, the lab beyond.",,tube click,another relative’s sample might help.
 P7-21,1:12.8,2.48,LAB,CIN,SLOW PULL-BACK,"The lab at night, the sequencer idle, one rack under a lamp.",,hum fades,"In others, deterioration has destroyed"
-P7-21b,1:15.2,2.98,LAB,CIN,"LOW ANGLE, crane up","Cutaway: The lab at night, the sequencer idle, one rack under a lamp.",,hum fades,the possibility of a DNA identification.
+P7-21b,1:15.2,2.98,LAB,MAC,CLOSE on the rack,"One rack of tubes under the lamp, the rest of the bench dark.",,hum fades,the possibility of a DNA identification.
 P7-22,1:18.2,1.83,GBI,MAC,MACRO PUSH on the screen,The monitor: entries with mostly empty fields (blurred blocks).,,click,The page warns that
-P7-22b,1:20.0,2.28,GBI,MAC,"MACRO, slide along",Cutaway: The monitor: entries with mostly empty fields (blurred blocks).,,click,even its descriptions are incomplete.
+P7-22b,1:20.0,2.28,GBI,CIN,WIDE across the office,"The monitor across the dark office, the only light in the room.",,click,even its descriptions are incomplete.
 P7-23,1:22.3,2.05,MRG,CIN,SLOW TRACK,Archive shelves: unlabelled boxes.,,silence,Some remains lack enough
-P7-23b,1:24.4,2.56,MRG,CIN,"REVERSE ANGLE, slow push",Cutaway: Archive shelves: unlabelled boxes.,,silence,distinctive features to be listed.
+P7-23b,1:24.4,2.56,MRG,CIN,DOWN THE AISLE,"Down the aisle of archive shelves, plain boxes receding.",,silence,distinctive features to be listed.
 P7-24,1:26.9,3.12,HOM,CIN,SLOW PUSH,"Memory of the handover: the funeral director placing the container in the mother's hands (mid-shot, no faces).",,soft piano,"When the Akers family received their container,"
-P7-24b,1:30.0,3.56,HOM,CIN,"CUT CLOSER, side 3/4, drift R","Cutaway: Memory of the handover: the funeral director placing the container in the mother's hands (mid-shot, no faces).",,soft piano,they were supposed to be receiving their son.
+P7-24b,1:30.0,3.56,HOM,MAC,CLOSE on the hands,"The container between the two pairs of hands, close (no faces).",,soft piano,they were supposed to be receiving their son.
 P7-25,1:33.6,2.27,LAB,MAC,MACRO,The grey granules in the tray.,,tone,Years of investigation proved that
-P7-25b,1:35.9,2.27,LAB,MAC,"MACRO, second detail, rack focus",Cutaway: The grey granules in the tray.,,tone,the container held human remains.
+P7-25b,1:35.9,2.27,LAB,CIN,WIDE of the bench,"The lab bench and the tray under the lamp, the room dark around it.",,tone,the container held human remains.
 P7-26,1:38.1,2.05,CRT,CIN,SLOW PULL-BACK,The empty courtroom again.,,tone,A trial established that
-P7-26b,1:40.2,2.56,CRT,CIN,"HIGH 3/4, slide L",Cutaway: The empty courtroom again.,,tone,those remains had been mishandled.
+P7-26b,1:40.2,2.56,CRT,CIN,CLOSE on the defence table,"The empty defence table, its chairs pushed back.",,tone,those remains had been mishandled.
 P7-27,1:42.8,2.52,HOM,CIN,VERY SLOW PULL-BACK to wide,The container on the Akers' table by the window at dusk; we pull back out of the house into darkness. Hold.,,music resolves; silence,Neither could tell them whether
-P7-27b,1:45.3,2.52,HOM,CIN,"REVERSE ANGLE, slow push",Cutaway: The container on the Akers' table by the window at dusk; we pull back out of the house into darkness. Hold.,,music resolves; silence,they had brought him home.
+P7-27b,1:45.3,2.52,HOM,CIN,SLOW PULL-BACK outside,"Outside the house at night: one lit window, the dark yard; hold.",,music resolves; silence,they had brought him home.
 P7-28,1:47.8,6.0,2D,2D,-,"Outro: official Seldom logo end card (brand/seldom_logo.png), over black.",outro(),brand sting (brand/seldom_sting_sfx.wav),

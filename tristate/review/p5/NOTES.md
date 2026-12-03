@@ -12,3 +12,6 @@ Stills only, 960x540, 12 spp + OIDN; cinematic ~24-30 luma; 0 clipping on every 
   forceps under the magnifier, a scorched copper jeans rivet and a twisted surgical-wire loop on evidence cards.
 - The viewing room (closed casket, folded suit jacket), the medical file, and the container alone on the kitchen table.
 - Explainer: the container and the son's figure, with the #E3FF00 line stopping short.
+
+## Update
+- Forensic/recovery staff re-rendered in zipped work jackets over blue-grey coveralls (never skin-like).

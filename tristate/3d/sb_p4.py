@@ -240,6 +240,9 @@ def P4_22():
 
 def P4_23():
     mrg()
+    for o in list(bpy.data.objects):
+        if o.name.startswith("flood_lights") and "cable" in o.name:
+            bpy.data.objects.remove(o, do_unlink=True)
     stander("tech", (-2.2, -3.2), 90, name="w", act=lambda st: (st.hand("R", (-2.0, -2.55, 0.95), elbow=(0.7, 0.2, -0.8)), st.hand("L", (-2.4, -2.55, 0.95), elbow=(0.7, 0.2, -0.8))))
     T.look((-2.2, -2, 1), 4, fill=0.4, moon=0.3)
     return dict(cams=[((-0.2, -5.0, 1.5), (-2.2, -2.0, 0.9), 34), ((-3.9, -2.3, 1.0), (-3.2, -1.4, 0.75), 50, 2.4)])

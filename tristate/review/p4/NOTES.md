@@ -15,3 +15,6 @@ Stills only, 960x540, 12 spp + OIDN; cinematic ~29-31 luma, explainers ~42; 0 cl
 - P4-14b: a state licensing office, a wall of four-drawer filing cabinets, one drawer open. P4-15b: a family at a
   funeral-home counter, from behind. P4-16b: the empty dirt drive into Tri-State, low.
 - The explainer b-variants are cut.
+
+## Update
+- Forensic/recovery staff re-rendered in zipped work jackets over blue-grey coveralls (never skin-like).
