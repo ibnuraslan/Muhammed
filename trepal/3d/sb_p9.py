@@ -122,7 +122,7 @@ def s08(out):
     T.exp_slab()
     dark = rk.mat("exp_dim", (0.22, 0.23, 0.24), 0.7)
     for i in range(7):
-        p_ = T.pawn(f"fp{i}", (-1.5 + i * 0.5, 0, 0), hot_=(i != 0), s=1.6)
+        p_ = T.pawn(f"fp{i}", (-1.5 + i * 0.5, 0, 0), hot_=(i != 0), s=1.6, kind=("woman", "w_casual") if i == 0 else None)
         if i == 0:
             T.set_obj_mat(p_, dark)
     rk.camera((0, -3.6, 2.0), (0, 0, 0.2), lens=38)
