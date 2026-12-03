@@ -117,6 +117,26 @@ def xray(name="xray_chest.png", w=600, h=760, seed=2):
     im = im.filter(ImageFilter.GaussianBlur(6)).convert("RGB"); im.save(os.path.join(OUT, name))
 
 
+def answer_sheet(name="answer_sheet.png", w=1400, h=1800, seed=21):
+    """Generic multiple-choice answer sheet: blurred header lines, then numbered rows of five bubbles, some pencilled."""
+    rng = random.Random(seed)
+    base = (240, 238, 228)
+    im = Image.new("RGB", (w, h), base); d = ImageDraw.Draw(im)
+    lines(d, int(w * 0.1), int(h * 0.05), int(w * 0.8), 3, 50, rng, size=30)
+    ink = (120, 140, 150); fill = (45, 45, 50)
+    for col in range(2):
+        for r in range(25):
+            y = int(h * 0.2) + r * 58; x0 = int(w * 0.1) + col * int(w * 0.45)
+            d.rectangle([x0, y + 10, x0 + 40, y + 26], fill=(150, 160, 165))       # row number (unreadable block)
+            pick = rng.randrange(5)
+            for k in range(5):
+                cx = x0 + 90 + k * 95; cy = y + 18
+                d.ellipse([cx - 20, cy - 13, cx + 20, cy + 13], outline=ink, width=3,
+                          fill=fill if k == pick and rng.random() < 0.85 else None)
+    im = im.filter(ImageFilter.GaussianBlur(1.2))
+    im.save(os.path.join(OUT, name))
+
+
 if __name__ == "__main__":
     xray()
     kitchen_calendar()

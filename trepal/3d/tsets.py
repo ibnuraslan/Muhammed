@@ -1154,6 +1154,9 @@ def link_line(a, b, hot_=True, dashed=False, z=0.02, r=0.018):
 
 
 # ------------------------------------------------------------------------------------------------ TRH: Trepal house interiors
+SHELF_LEVELS = (0.37, 0.63, 0.89, 1.19)      # wooden_bookshelf_worn at height 1.9: board tops (bounds probe)
+
+
 def home_office():
     out = room("hof", (5, 4), floor="dirty_carpet", wall="beige_wall_002", wall_tint=(0.88, 0.86, 0.8))
     wood = tex("wood_floor", 1.2, (0.5, 0.38, 0.26)); beige = mat("pc_beige", (0.78, 0.75, 0.66), 0.45)
@@ -1169,7 +1172,9 @@ def home_office():
     out.append(box("fanfold", (0.5, 1.34, 0.93), (0.36, 0.12, 0.003), img_mat("booklet_page.png", 0.7, "fanfold"), rot=(math.radians(-60), 0, 0)))
     out.append(box("fanstack", (0.5, 1.12, 0.36), (0.38, 0.27, 0.06), mat("paper_stack", (0.8, 0.78, 0.72), 0.8)))
     try_ph("wooden_bookshelf_worn", (1.9, 1.75, 0), height=1.9)
-    try_ph("decorative_book_set_01", (1.9, 1.7, 1.2), width=0.6)
+    # manuals and reference books on the shelves (encyclopedia set model; the decorative set has no gltf)
+    for z in SHELF_LEVELS:
+        try_ph("book_encyclopedia_set_01", (1.9, 1.7, z), width=0.62)
     lamp_ = try_ph("desk_lamp_arm_01", (-0.65, 1.55, 0.76), height=0.45); clay_override([lamp_], mat("lamp_metal", (0.32, 0.33, 0.33), 0.35, 0.8)) if lamp_ else None
     rk.area("hof_ceiling", (0, 0.5, 2.5), (0, 0.5, 0), 2.0, 160, (1.0, 0.8, 0.55))
     return dict(chair=(-0.15, 0.75), desk=(0, 1.4, 0.76))

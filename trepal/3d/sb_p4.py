@@ -153,9 +153,18 @@ def p4_10(out):
     carr, trep = trx(lit=True)
     T.sun_key(elev=18, azim=-20, energy=1.0)
     W = trep["world"]
-    f = tk.Fig("trepal", "man", "polo").place(tuple(W((-trep["w"] * 0.38, -trep["d"] / 2 + 0.6, 0.16))), 180).stand(weight="L", look=(0, 0))
-    rk.camera((-5.5, -3.0, 1.6), (12, -1, 1.5), lens=85, fstop=4.0, focus=17)
-    return finish(out, center=(6, 0, 0), extent=16, luma=13)
+    # dusk: a figure stands out on his front lawn under the lit window, looking across toward the Carr yard
+    win = W((-trep["w"] * 0.38, -trep["d"] / 2 - 1.4, 0))
+    f = tk.Fig("trepal", "man", "polo").place(tuple(win), 300).stand(weight="L", look=(4, 0))
+    tgt = Vector(win) + Vector((0, 0.4, 1.2))
+    cam = Vector((3.2, -7.5, 1.6))
+    for o in list(bpy.data.objects):          # nothing between the lens and him
+        if o.type == 'MESH' and o.name not in ("ground",):
+            p_ = o.matrix_world.translation
+            if (p_ - cam).length < 4.0 and abs(p_.x - cam.x) < 3.0:
+                o.hide_render = True
+    rk.camera(tuple(cam), tuple(tgt), lens=60, fstop=4.0, focus=(tgt - cam).length)
+    return finish(out, center=tuple(tgt), extent=16, fig_target=tuple(tgt), luma=16)
 
 
 @shot("P4-11")
@@ -170,7 +179,7 @@ def p4_12(out):
     T.pawn("susp", (-0.8, 0, 0), hot_=False, s=1.8)
     T.tile("thal", (0.8, 0, 0), "Tl", size=(0.5, 0.5, 0.1), hot_=True, font_size=0.2)
     T.link_line((-0.6, 0), (0.5, 0), hot_=False, dashed=True, z=0.03)
-    rk.camera((0, -2.0, 1.4), (0, 0, 0.15), lens=40)
+    rk.camera((0, -2.7, 1.9), (0, 0, 0.15), lens=40)
     return exp_finish(out)
 
 
@@ -194,11 +203,28 @@ def p4_14(out):
 
 @shot("P4-15")
 def p4_15(out):
+    """Garage workbench: glassware, a ring stand, a Bunsen burner; reagent bottles on the shelf above."""
     G = T.garage()
-    sx, sy, sz = G["shelf"]
-    rk.spot("shelf_key", (-1.2, 0.0, 2.2), (sx, sy, sz), 250, (1.0, 0.82, 0.55), 35, 0.5, 0.1)
-    rk.camera((-0.4, -1.0, 1.6), (-2.5, 1.2, 1.2), lens=34)
-    return finish(out, center=(-1.5, 1, 0), extent=5, luma=15)
+    bx, by, bz = G["bench"]
+    for o in list(bpy.data.objects):          # clear the bench top for the lab kit
+        if o.name.startswith(("metal_toolbox", "bench_vice")):
+            o.hide_render = True
+    for o in bpy.data.objects:                # the shelf unit's boards read red-orange: neutral steel
+        if o.name.startswith("steel_frame_shelves"):
+            T.clay_override([o], rk.mat("shelf_grey", (0.4, 0.4, 0.39), 0.5, 0.4))
+    T.try_ph("chemistry_set", (bx - 0.35, by - 0.05, bz), width=0.8)
+    T.try_ph("bunsen_burner", (bx + 0.25, by - 0.02, bz), height=0.18)
+    steel = rk.mat("ring_steel", (0.5, 0.5, 0.5), 0.3, 0.9)
+    T.box("rs_base", (bx + 0.55, by + 0.02, bz + 0.006), (0.12, 0.2, 0.012), steel)
+    T.cyl("rs_rod", (bx + 0.55, by + 0.08, bz), (bx + 0.55, by + 0.08, bz + 0.5), 0.005, steel)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.045, minor_radius=0.004, location=(bx + 0.55, by - 0.0, bz + 0.3))
+    bpy.context.active_object.data.materials.append(steel)
+    for i in range(4):
+        T.brown_bottle((bx - 0.6 + i * 0.14, by + 0.22, bz + 0.45), accent=False)
+    T.box("wb_shelf", (bx - 0.4, by + 0.25, bz + 0.44), (0.8, 0.2, 0.025), rk.mat("shelf_wood", (0.42, 0.33, 0.22), 0.7))
+    rk.spot("bench_key", (bx - 0.6, by - 1.2, 2.3), (bx, by, bz), 260, (1.0, 0.85, 0.6), 40, 0.6, 0.1)
+    rk.camera((bx + 0.3, by - 1.6, 1.85), (bx, by + 0.05, bz + 0.15), lens=34)
+    return finish(out, center=(bx, by, 0), extent=4, luma=20)
 
 
 @shot("P4-16")
@@ -214,8 +240,8 @@ def p4_16(out):
 def p4_17(out):
     T.room("liv2", (5, 4), floor="dirty_carpet", wall="beige_wall_001", wall_tint=(0.9, 0.84, 0.72))
     T.try_ph("wooden_bookshelf_worn", (0, 1.7, 0), height=1.9)
-    T.try_ph("book_encyclopedia_set_01", (0, 1.65, 1.15), width=0.8)
-    T.try_ph("decorative_book_set_01", (0.1, 1.65, 0.62), width=0.6)
+    for z in T.SHELF_LEVELS:
+        T.try_ph("book_encyclopedia_set_01", (0, 1.65, z), width=0.62)
     T.try_ph("chess_set", (-1.0, 1.0, 0.55), width=0.4)
     T.box("side", (-1.0, 1.0, 0.27), (0.6, 0.6, 0.54), T.tex("wood_floor", 1.0, (0.5, 0.36, 0.24)))
     T.try_ph("fancy_picture_frame_02", (1.3, 1.95, 1.5), height=0.5, floor=False)
@@ -237,13 +263,7 @@ def p4_18(out):
 @shot("P4-19")
 def p4_19(out):
     desk_macro()
-    T.plane_uv("sheet", (0, 0, 0.752), (0.21, 0.28), T.img_mat("register.png", 0.75, "ans"), rot=(0, 0, 0.1))
-    dark = rk.mat("bubble", (0.05, 0.05, 0.06), 0.4)
-    rng = random.Random(2)
-    for r in range(8):
-        for c in range(4):
-            if rng.random() < 0.3:
-                T.cyl("bub", (-0.06 + c * 0.035, -0.08 + r * 0.025, 0.7525), (-0.06 + c * 0.035, -0.08 + r * 0.025, 0.7535), 0.007, dark, verts=12)
+    T.plane_uv("sheet", (0, 0, 0.752), (0.21, 0.28), T.img_mat("answer_sheet.png", 0.75, "ans"), rot=(0, 0, 0.1))
     T.cyl("pencil", (0.05, -0.12, 0.758), (0.17, 0.0, 0.765), 0.0045, rk.mat("pencil", (0.7, 0.6, 0.2), 0.5))
     rk.camera((-0.2, -0.3, 0.95), (0.0, -0.02, 0.752), lens=60, fstop=4.0)
     return finish(out, center=(0, 0, 0.75), extent=1.5, luma=22)
@@ -253,10 +273,13 @@ def p4_19(out):
 def p4_20(out):
     T.room("hall", (5, 4), floor="wood_floor", wall="beige_wall_001", wall_tint=(0.9, 0.86, 0.76))
     T.door("front", (-0.6, 1.95, 0), (0, -1, 0), w=0.95)
-    T.try_ph("medical_box", (1.0, 1.6, 0.47), width=0.38)
     tk.chair((1.0, 1.55), -90, aid="painted_wooden_chair_01", height=0.9)
-    w = tk.Fig("wife", "woman", "w_blouse_navy").place((-0.2, 1.0, 0), 200).stand(weight="R", look=(10, 30))
-    w.reach("R", (0.05, 0.95, 1.4), elbow=(0.6, 0.3, -0.8)); w.reach("L", (-0.45, 0.9, 1.4), elbow=(0.6, 0.3, -0.8))
+    # she heads out, the doctor's bag in her left hand, right hand on the knob
+    w = tk.Fig("wife", "woman", "w_blouse_navy").place((-0.35, 1.45, 0), 175).stand(weight="R", look=(5, -10))
+    w.reach("R", (-0.2, 1.88, 1.0))
+    bpy.context.view_layer.update()
+    hl = w.h.bone_tail("wrist.L")
+    T.box("doc_bag", (hl.x - 0.02, hl.y, hl.z - 0.14), (0.36, 0.16, 0.22), rk.mat("bag_leather", (0.18, 0.12, 0.08), 0.5), bevel=0.03)
     rk.camera((1.8, -2.0, 1.6), (0.0, 1.2, 1.1), lens=32)
     return finish(out, center=(0, 1, 0), extent=5, fig_target=(-0.2, 1.0, 1.2), luma=15)
 

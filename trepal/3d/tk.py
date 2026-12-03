@@ -40,7 +40,10 @@ PLAIN["work"] = (0.42, 0.36, 0.26)
 WARDROBE["teen"] = [("male_casualsuit01", 0.5, 0.1, 0.85), ("shoes06", 0.5, 0.4, 0.9)]
 WARDROBE["w_casual"] = WARDROBE["w_blouse"]
 PLAIN["w_casual"] = (0.3, 0.36, 0.42)          # Peggy at home: a plain cotton dress
-for _k in [k for k in PLAIN if k not in ("work", "w_casual")]:
+# the casualsuit06 polo has a print on the back that reads as a logo: "polo" is the plain button shirt, tinted
+WARDROBE["polo"] = [("male_casualsuit01", 0.5, 0.15, 1.25), ("shoes01", 0.5, 0.6, 0.7)]
+PLAIN["polo"] = (0.36, 0.38, 0.33)
+for _k in [k for k in PLAIN if k not in ("work", "w_casual", "polo")]:
     WARDROBE[_k] = WARDROBE[_k.rsplit("_", 1)[0]]
 HAIR = {"man": "short02", "beard": "short04", "woman": "bob02", "teen": "short01", "long": "long01", "pony": "ponytail01"}
 KIND = {   # MakeHuman body
