@@ -74,14 +74,25 @@ def p4_02(out):
 
 @shot("P4-03")
 def p4_03(out):
+    """Hospital corridor: pale walls with handrails, ceiling light panels, ward doors with lit windows, a far end."""
     T.room("corr", (3.2, 16), floor="linoleum_brown", wall="painted_plaster_wall", wall_tint=(0.86, 0.88, 0.86), walls=("left", "right"))
-    for k in range(5):
-        rk.area("corr_light", (0, -6 + k * 3, 2.6), (0, -6 + k * 3, 0), 0.8, 260, (0.95, 0.96, 1.0))
-    for k, y in enumerate((-1.0, 2.0)):
-        T.door(f"cd{k}", (-1.54, y, 0), (1, 0, 0), w=1.0, color=(0.55, 0.55, 0.5))
-        T.box(f"cdwin{k}", (-1.48, y, 1.55), (0.02, 0.3, 0.4), rk.M()["win"])
-    rk.camera((0.9, -6.5, 1.6), (-0.6, 1.5, 1.3), lens=34)
-    return finish(out, center=(0, 0, 0), extent=8, luma=24)
+    pale = rk.mat("corr_wall", (0.72, 0.78, 0.74), 0.6)
+    for x in (-1.6, 1.6):
+        T.box("corr_wallp", (x, 0, 1.4), (0.02, 16, 2.8), pale)
+        T.box("corr_rail", (x * 0.985, 0, 0.9), (0.04, 16, 0.05), rk.mat("rail", (0.55, 0.5, 0.42), 0.4))
+    T.box("corr_ceil", (0, 0, 2.8), (3.2, 16, 0.04), rk.mat("ceil", (0.82, 0.82, 0.8), 0.7))
+    T.box("corr_end", (0, 8.0, 1.4), (3.2, 0.04, 2.8), pale)
+    T.door("cd_end", (0, 7.98, 0), (0, -1, 0), w=1.4, color=(0.55, 0.55, 0.5))
+    for k in range(6):
+        y = -6 + k * 2.6
+        T.box("ceil_panel", (0, y, 2.77), (0.6, 1.2, 0.02), rk.emission("panel", (0.95, 0.97, 1.0), 4.0))
+        rk.area("corr_light", (0, y, 2.7), (0, y, 0), 0.8, 90, (0.95, 0.96, 1.0))
+    for k, y in enumerate((-1.0, 2.0, 5.0)):
+        T.door(f"cd{k}", (-1.58, y, 0), (1, 0, 0), w=1.0, color=(0.55, 0.55, 0.5))
+        T.box(f"cdwin{k}", (-1.52, y, 1.55), (0.02, 0.3, 0.4), rk.M()["win"])
+    T.door("cdR", (1.58, 3.5, 0), (-1, 0, 0), w=1.0, color=(0.55, 0.55, 0.5))
+    rk.camera((0.9, -6.5, 1.6), (-0.4, 4.0, 1.3), lens=32)
+    return finish(out, center=(0, 0, 0), extent=8, luma=26)
 
 
 @shot("P4-04")
