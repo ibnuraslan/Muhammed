@@ -175,19 +175,20 @@ def p6_12(out):
 def p6_13(out):
     B = T.banquet(tables=((0, 0),))
     booklet_open((0.1, -0.3, 0.765))
-    rk.camera((-0.45, -0.7, 0.9), (0.1, -0.3, 0.78), lens=60, fstop=2.8, focus=0.72)
+    T.candle("fg_candle", (-0.27, -0.6, 0.765), h=0.16)             # soft candle flame in the foreground, page behind
+    rk.point("candle_glow", (-0.27, -0.6, 0.95), 6, (1.0, 0.6, 0.25), 0.02)
+    rk.camera((-0.45, -0.75, 0.92), (0.1, -0.3, 0.8), lens=60, fstop=2.8, focus=0.72)
     return finish(out, center=(0, 0, 0.8), extent=3, luma=20)
 
 
 @shot("P6-14")
 def p6_14(out):
     T.exp_slab()
-    a, _ = T.ranch_house("mh1", (-1.0, 0, 0), 0, w=1.3, d=0.9, carport=False, porch=False)
-    b, _ = T.ranch_house("mh2", (1.0, 0, 0), 0, w=1.3, d=0.9, carport=False, porch=False)
-    T.clay_override([a]); T.hot([b])
-    T.pawn("pp", (0.0, -0.8, 0), hot_=False, s=1.2)
-    T.link_line((0.0, -0.6), (0.7, -0.2), z=0.04)
-    rk.camera((0, -3.0, 1.9), (0, 0, 0.3), lens=40)
+    T.model_house("mh1", (-1.25, 0.1, 0), hot_=False, carport=True)
+    T.model_house("mh2", (1.25, 0.1, 0), hot_=True, carport=False, w=12, d=8.5)
+    T.pawn("pp", (-0.75, -0.75, 0), hot_=False, s=1.2)          # the booklet's 'neighbour' figure
+    T.link_line((-0.6, -0.65), (0.9, -0.35), z=0.04)
+    rk.camera((0, -4.4, 2.6), (0, -0.1, 0.4), lens=40)
     return exp_finish(out)
 
 

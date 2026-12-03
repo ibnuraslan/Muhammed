@@ -1123,6 +1123,10 @@ def pawn(name, loc, hot_=False, s=1.0, kind=None, heading=None):
 
 
 TILE_TEXT = False      # hub: no words in 3D; tile labels go in as post overlays (graphics list)
+# hub: bare slabs don't read; a tile whose label is one of these carries a small clay icon instead of the word
+TILE_ICON = {"THREAT": "letter", "THREATS": "letter", "HOSTILITY": "letter", "ARGUMENTS": "letter", "LETTER": "letter",
+             "NEIGHBOUR": "house", "NEIGHBOURS": "house", "POISON": "flask", "THALLIUM": "flask", "CHEMISTRY": "flask",
+             "OPPORTUNITY": "key", "WITNESS": "eye", "BOOKLET": "book", "BOTTLES": "bottle", "NOTEBOOK": "notebook", "TL": "flask"}
 
 
 def tile(name, loc, text="", size=(0.6, 0.6, 0.08), hot_=False, dim=False, font_size=0.22):
@@ -1130,6 +1134,9 @@ def tile(name, loc, text="", size=(0.6, 0.6, 0.08), hot_=False, dim=False, font_
     m = mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6) if hot_ else \
         (mat("exp_dim", (0.22, 0.23, 0.24), 0.7) if dim else mat("exp_clay", (0.72, 0.72, 0.7), 0.6))
     t = box(name, (loc[0], loc[1], loc[2] + size[2] / 2), size, m, bevel=0.01)
+    ic = TILE_ICON.get(str(text).strip().upper())
+    if ic and not TILE_TEXT:
+        tile_icon(ic, (loc[0], loc[1], loc[2] + size[2]), s=min(1.4, min(size[0], size[1]) / 0.3), hot_tile=hot_)
     if text and TILE_TEXT:
         cu = bpy.data.curves.new(name + "_txt", 'FONT'); cu.body = text; cu.size = font_size; cu.extrude = 0.006
         cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
@@ -1548,3 +1555,14 @@ def tile_icon(kind, loc, s=1.0, hot_tile=True):
     elif kind == "bottle":
         parts.append(lathe("ic_bottle", [(p_[0] * 0.75 * s, p_[1] * 0.75 * s) for p_ in BOTTLE] + [(0, BOTTLE[-1][1] * 0.75 * s)], m, (x, y, z), seg=32))
     return parts
+
+
+def model_house(name, loc, hot_=False, carport=True, w=14.0, d=9.0):
+    """A real ranch house built at 1:1 and shrunk to a 1:100 clay model for the explainer slab."""
+    g, _ = ranch_house(name, (0, 0, 0), 0, w=w, d=d, carport=carport, porch=False)
+    g.scale = (0.1, 0.1, 0.1); g.location = loc
+    if hot_:
+        hot([g])
+    else:
+        clay_override([g])
+    return g

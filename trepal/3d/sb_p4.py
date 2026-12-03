@@ -454,7 +454,6 @@ def p5_09(out):
     T.exp_slab()
     for i, (lab, hot_, ic) in enumerate((("HOSTILITY", True, "letter"), ("CHEMISTRY", False, "flask"), ("OPPORTUNITY", False, "key"), ("WITNESS", False, "eye"))):
         T.tile(f"t{i}", (-1.5 + i * 1.0, 0, 0), lab, size=(0.9, 0.4, 0.08), hot_=hot_, dim=not hot_, font_size=0.09)
-        T.tile_icon(ic, (-1.5 + i * 1.0, 0, 0.08), s=1.2, hot_tile=hot_)
     rk.camera((0.0, -3.4, 2.8), (0, 0, 0), lens=36)
     return exp_finish(out)
 
@@ -478,7 +477,6 @@ def p5_11(out):
     T.exp_slab()
     for i, (lab, hot_, ic) in enumerate((("HOSTILITY", True, "letter"), ("CHEMISTRY", True, "flask"), ("OPPORTUNITY", True, "key"), ("WITNESS", False, "eye"))):
         T.tile(f"t{i}", (-1.5 + i * 1.0, 0, 0), lab, size=(0.9, 0.4, 0.08), hot_=hot_, dim=not hot_, font_size=0.09)
-        T.tile_icon(ic, (-1.5 + i * 1.0, 0, 0.08), s=1.2, hot_tile=hot_)
     rk.camera((0.6, -3.0, 2.2), (0.4, 0.05, 0), lens=36)
     return exp_finish(out)
 
