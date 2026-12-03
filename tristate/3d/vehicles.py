@@ -227,3 +227,40 @@ def bobtail_cab(name, paint, mm):
     P.append(T.box(name + "_fbump", (4.4, 0, 0.62), (0.18, 2.3, 0.24), mm["chrome"], bevel=0.04))
     P.append(T.cyl(name + "_exhaust", (1.45, 1.0, 2.2), 0.06, 2.6, mm["chrome"], verts=16))
     return P
+
+
+def civilian_sedan(loc, rz=0.0, color=(0.07, 0.075, 0.085), name="sedan"):
+    """A plain 2010s mid-size sedan (no markings, no light bar): low body with a high beltline, a dark-glass greenhouse
+    under a painted roof with B-pillars, swept headlamps, two-part grille, wrap-around tail lamps, door seams, handles,
+    mirrors, plates and alloy wheels."""
+    mm = M(); paint = T.mat(name + "_paint", color, 0.25, coat=1.0)
+    gl = T.mat(name + "_glass", (0.015, 0.018, 0.022), 0.03, coat=1.0)
+    low = shell(name + "_low", [(-2.42, 0.4), (-2.48, 0.62), (-2.47, 0.82), (-2.4, 0.96), (-2.1, 1.03), (-1.6, 1.05),
+                                (1.0, 1.02), (1.6, 0.97), (2.1, 0.9), (2.38, 0.82), (2.48, 0.68), (2.5, 0.5), (2.46, 0.4)],
+                1.84, paint, tumble=0.97, arches=(1.42, -1.42), arch_r=0.37, bevel=0.1)
+    arc = [(-1.8, 1.0), (-1.45, 1.21), (-1.05, 1.37), (-0.5, 1.445), (0.1, 1.445), (0.5, 1.34), (0.85, 1.16), (1.12, 0.99)]
+    green = shell(name + "_greenhouse", arc, 1.72, gl, tumble=0.8, bevel=0.05)
+    roof = shell(name + "_roof", [(-1.0, 1.39), (-0.5, 1.458), (0.1, 1.458), (0.45, 1.37), (0.4, 1.35), (0.05, 1.43),
+                                  (-0.5, 1.43), (-0.95, 1.37)], 1.42, paint, tumble=0.97, bevel=0.03)
+    P = [low, green, roof]
+    for s_ in (-1, 1):
+        P.append(T.box(f"{name}_belt{s_}", (-0.3, s_ * 0.9, 1.0), (2.6, 0.02, 0.025), mm["black"]))
+        for x in (-0.45, 0.55, -1.42):
+            P.append(seam(f"{name}_dseam{s_}", (x, s_ * 0.92, 0.7), (0.008, 0.008, 0.55), mm["black"]))
+        for x in (0.25, -0.75):
+            P.append(T.box(f"{name}_handle{s_}", (x, s_ * 0.925, 0.88), (0.16, 0.02, 0.03), mm["chrome"], bevel=0.008))
+        P.append(T.box(f"{name}_mir{s_}", (0.78, s_ * 0.98, 1.07), (0.1, 0.16, 0.1), paint, bevel=0.03))
+        P.append(T.box(f"{name}_hl{s_}", (2.36, s_ * 0.62, 0.79), (0.08, 0.42, 0.09), mm["lens"], bevel=0.02,
+                       rot=(0, 0, -s_ * math.radians(14))))
+        P.append(T.box(f"{name}_tail{s_}", (-2.43, s_ * 0.6, 0.87), (0.06, 0.45, 0.1), mm["red"], bevel=0.015,
+                       rot=(0, 0, s_ * math.radians(12))))
+        P.append(T.box(f"{name}_fog{s_}", (2.45, s_ * 0.66, 0.5), (0.03, 0.14, 0.05), mm["lens"], bevel=0.01))
+    P.append(T.box(name + "_grille_up", (2.44, 0, 0.75), (0.03, 0.55, 0.06), mm["black"], bevel=0.01))
+    P.append(T.box(name + "_grille_lo", (2.46, 0, 0.53), (0.03, 0.85, 0.16), mm["black"], bevel=0.01))
+    P.append(T.box(name + "_grille_chrome", (2.455, 0, 0.785), (0.02, 0.58, 0.012), mm["chrome"]))
+    P.append(T.box(name + "_plate_f", (2.48, 0, 0.42), (0.01, 0.3, 0.15), mm["plate"]))
+    P.append(T.box(name + "_plate_r", (-2.48, 0, 0.62), (0.01, 0.3, 0.15), mm["plate"]))
+    P.append(T.box(name + "_rbump", (-2.44, 0, 0.45), (0.08, 1.7, 0.12), mm["black"], bevel=0.03))
+    for (x, s_) in ((1.42, 1), (1.42, -1), (-1.42, 1), (-1.42, -1)):
+        P += TS._wheel(f"{name}_w", (x, s_ * 0.8, 0.33), r=0.33, w=0.22)
+    return finish(name, P, loc, rz)

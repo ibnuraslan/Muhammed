@@ -625,10 +625,8 @@ def build_PRI():
     T.box("gate_house", (0, 12, 1.6), (4, 3, 3.2), con)
     T.model("security_light", (-2, 10.4, 3.2), 0, height=0.5, ground=False)
     T.model("street_lamp_02", (6, 4, 0), 0, height=6)
-    TS.patrol_car((5.0, -2.0, 0), 180, lights_on=False, name="waiting_car")
-    for o in bpy.data.objects:
-        if o.name.startswith("waiting_car_bar") or o.name.startswith("waiting_car_lamp"):
-            bpy.data.objects.remove(o)
+    import vehicles as VH
+    VH.civilian_sedan((5.0, -2.0, 0), 180, name="waiting_car")       # a plain civilian car (a release, not a pickup)
 
 
 # ----------------------------------------------------------------------------------------------- LAK the lake

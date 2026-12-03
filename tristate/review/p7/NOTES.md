@@ -13,3 +13,4 @@ end card (post, official logo only).
 - Identification: archive shelves of plain case boxes; a monitor showing a generic grid of entries as soft blocks
   (no real page copy); manila case tags, dim vs. carrying a #E3FF00 profile disc; DNA tube racks with an empty slot
   for a family reference sample; the swab kit beside a closed family album; pale granules in the tray.
+- Hub fix: P7-13/13b waiting car is a plain civilian 2010s sedan (curved dark-glass greenhouse, swept lamps, no markings or light bar). Same car at the prison gate in P6-23b.
