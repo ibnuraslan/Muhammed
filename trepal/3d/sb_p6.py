@@ -495,8 +495,10 @@ def p7_17(out):
     bpy.context.view_layer.update()
     c = (g.h.bone_tail("wrist.L") + g.h.bone_tail("wrist.R")) / 2
     tgt = c + Vector(W((0, 0.35, 0.3))) - Vector(W((0, 0, 0)))
-    g.reach("L", tgt + Vector((0.2, 0, 0))); g.reach("R", tgt + Vector((-0.2, 0, 0)))
-    T.box("carry_box", tuple(tgt + Vector((0, 0.15, 0))), (0.45, 0.32, 0.3), rk.mat("cardbox", (0.6, 0.48, 0.32), 0.85))
+    T.open_doorway("trepal_door")
+    # facing +Y her left hand is on the -X side: hands on the box's two ends, box carried in front at waist height
+    g.reach("L", tgt + Vector((-0.21, 0.12, 0))); g.reach("R", tgt + Vector((0.21, 0.12, 0)))
+    T.box("carry_box", tuple(tgt + Vector((0, 0.14, 0))), (0.4, 0.3, 0.28), rk.mat("cardbox", (0.6, 0.48, 0.32), 0.85))
     rk.camera(tuple(W((dx - 1.6, dy - 6.5, 1.5))), tuple(W((dx, dy - 1, 1.2))), lens=36)
     return finish(out, center=tuple(W((dx, dy, 0))), extent=8, fig_target=tuple(W((dx, dy - 1.6, 1.1))), luma=30)
 
