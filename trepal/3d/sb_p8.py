@@ -22,6 +22,10 @@ def shot(sid):
 def drawer_open(G, pull=0.32, bottle=True):
     """The open workbench drawer with screws and rags, the brown bottle inside."""
     x, y, z = G["drawer"]
+    for o in bpy.data.objects:            # the closed drawer front and pull at this slot are replaced by the open drawer
+        if o.name.startswith(("wb_drawer", "wb_pull")) and abs(o.location.x - x) < 0.2:
+            o.hide_render = True
+    T.box("dr_cavity", (x, y + 0.05, z), (0.66, 0.02, 0.16), rk.mat("cavity", (0.03, 0.03, 0.03), 0.9))
     wood = rk.mat("drawer_paint", (0.3, 0.33, 0.3), 0.55)      # matches the painted bench (no red cast)
     yy = y - pull
     T.box("dr_front", (x, yy - 0.01, z), (0.68, 0.02, 0.18), wood)
@@ -125,7 +129,9 @@ def s08(out):
     G = T.garage()
     p, bb = drawer_open(G)
     x, y, z = G["drawer"]
-    T.box("marker", (x + 0.5, y - 0.35, 0.96), (0.08, 0.06, 0.05), rk.mat("marker_yellow", (0.75, 0.6, 0.1), 0.5), rot=(math.radians(30), 0, 0))
+    my = rk.mat("marker_yellow", (0.8, 0.65, 0.08), 0.5)       # folded A-frame evidence tent on the bench top (number in post)
+    for sgn in (-1, 1):
+        T.box("marker", (x + 0.5, y + 0.03 * sgn + 0.26, 0.975), (0.1, 0.002, 0.075), my, rot=(math.radians(-25 * sgn), 0, 0))
     rk.camera((x + 0.9, y - 1.6, 1.4), (x, y - 0.3, 0.8), lens=40, fstop=4.0)
     return finish(out, center=(x, y, 0.8), extent=3, luma=16)
 
