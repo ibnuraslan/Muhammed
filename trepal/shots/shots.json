@@ -3278,7 +3278,7 @@
     "set": "MMW",
     "kind": "CIN",
     "cam": "LONG-LENS PUSH on Trepal across the room",
-    "act": "Trepal at the side table, Goreck in the foreground out of focus.",
+    "act": "Trepal at the side table across the room, sorting the game booklets.",
     "ov": "",
     "sfx": "pulse"
    },
@@ -3388,7 +3388,7 @@
     "set": "MMW",
     "kind": "CIN",
     "cam": "SLOW-FAST PUSH on Goreck",
-    "act": "Goreck leans in across the table, notebook closed, from behind her shoulder.",
+    "act": "Side view across the table: Goreck leans in toward Trepal, notebook closed.",
     "ov": "",
     "sfx": "pulse"
    },
@@ -4065,7 +4065,7 @@
     "set": "TGA",
     "kind": "CIN",
     "cam": "TRACK along the shelves",
-    "act": "Shelves: glassware, a chemistry set, reagent bottles, a microscope; agents photograph them.",
+    "act": "Shelves: glassware, a chemistry set, reagent bottles; an agent with a camera catalogues them.",
     "ov": "",
     "sfx": "flash x2"
    },
