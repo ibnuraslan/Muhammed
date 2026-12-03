@@ -1230,7 +1230,7 @@ def dining_room(game=False, meal=False):
 # ------------------------------------------------------------------------------------------------ TGA: Trepal's detached garage
 def garage(search=False):
     out = room("gar", (6, 6.5), floor="concrete_floor_worn_001", wall="concrete_block_wall", wall_tint=(0.85, 0.84, 0.8), floor_scale=0.6)
-    wood = tex("wood_floor_worn", 1.2, (0.55, 0.45, 0.32))
+    wood = mat("bench_paint", (0.26, 0.3, 0.27), 0.55)          # painted grey-green garage bench (the wood texture read red)
     # workbench along the back wall with drawers
     out.append(box("wb_top", (0, 2.85, 0.9), (3.2, 0.7, 0.06), wood))
     out.append(box("wb_body", (0, 2.9, 0.45), (3.1, 0.6, 0.86), wood))
@@ -1238,9 +1238,28 @@ def garage(search=False):
         out.append(box("wb_drawer", (-1.15 + i * 0.75, 2.59, 0.75), (0.68, 0.02, 0.18), wood))
         out.append(box("wb_pull", (-1.15 + i * 0.75, 2.57, 0.75), (0.12, 0.02, 0.02), mat("pull", (0.4, 0.4, 0.38), 0.3, 0.9)))
     # pegboard + tools
-    out.append(box("pegboard", (0, 3.18, 1.7), (2.6, 0.03, 1.0), mat("pegboard", (0.55, 0.45, 0.32), 0.8)))
-    for i, aid in enumerate(("adjustable_wrench", "cross_pein_hammer", "screwdriver", "pliers", "rusted_hacksaw")):
-        try_ph(aid, (-1.0 + i * 0.5, 3.15, 1.85), height=0.25 if aid != "rusted_hacksaw" else 0.2, floor=False)
+    out.append(box("pegboard_back", (0, 3.19, 1.7), (2.6, 0.02, 1.0), mat("pegboard_edge", (0.45, 0.37, 0.27), 0.8)))
+    out.append(plane_uv("pegboard", (0, 3.175, 1.7), (2.6, 1.0), img_mat("pegboard.png", 0.8, "pegboard"), rot=(math.radians(90), 0, 0)))
+    tools = ("adjustable_wrench", "cross_pein_hammer", "screwdriver", "pliers", "rusted_hacksaw", "screwdriver", "adjustable_wrench",
+             "pliers", "cross_pein_hammer", "screwdriver")
+    for i, aid in enumerate(tools):     # two rows of hanging tools
+        x = -1.05 + (i % 5) * 0.5 + (0.12 if i >= 5 else 0); z = 1.95 if i < 5 else 1.5
+        o = try_ph(aid, (x, 3.15, z), height=(0.25 if aid != "rusted_hacksaw" else 0.2) * (0.85 if i >= 5 else 1.0), floor=False)
+        if o and aid in ("screwdriver", "pliers"):     # their red handles: neutral (red is for evidence only)
+            clay_override([o], mat("tool_grip", (0.15, 0.2, 0.28), 0.5))
+    # jars, cans and paint tins on the steel shelves (boards at about 0.12 / 0.57 / 1.46 m)
+    jar = mat("shelf_jar", (0.8, 0.82, 0.78), 0.05); lid = mat("jar_lid", (0.35, 0.36, 0.35), 0.3, 0.8)
+    can = mat("paint_can", (0.55, 0.56, 0.55), 0.3, 0.9)
+    rng_ = random.Random(11)
+    for z, kind in ((0.12, "can"), (0.57, "jar"), (1.46, "jar")):
+        for k in range(4):
+            y = 1.0 + k * 0.13; x = -2.6 + rng_.uniform(-0.08, 0.08)
+            if kind == "can":
+                out.append(lathe("pcan", [(0, 0), (0.06, 0), (0.06, 0.12), (0, 0.12)], can, (x, y, z), seg=24))
+            else:
+                h_ = rng_.uniform(0.1, 0.16)
+                out.append(lathe("sjar", [(0, 0), (0.035, 0), (0.035, h_), (0.025, h_ + 0.01), (0, h_ + 0.01)], jar, (x, y, z), seg=24))
+                out.append(lathe("sjar_lid", [(0, h_ + 0.01), (0.027, h_ + 0.01), (0.027, h_ + 0.025), (0, h_ + 0.025)], lid, (x, y, z), seg=24))
     try_ph("bench_vice_01", (1.35, 2.85, 0.93), height=0.2)
     # shelves with glassware / chemistry set and a bench capper
     out.append(box("shelf_unit", (-2.6, 1.2, 1.0), (0.45, 1.6, 2.0), mat("shelf_steel", (0.45, 0.45, 0.43), 0.4, 0.6)) if False else None)

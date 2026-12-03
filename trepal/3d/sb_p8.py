@@ -42,8 +42,8 @@ def drawer_open(G, pull=0.32, bottle=True):
 @shot("P8-01")
 def s01(out):
     G = T.garage()
-    rk.camera((0.6, -2.6, 1.8), (0, 2.2, 1.2), lens=26)
-    return finish(out, center=(0, 1, 0), extent=6, luma=15)
+    rk.camera((1.4, -2.4, 2.0), (-0.6, 2.0, 1.1), lens=24)
+    return finish(out, center=(0, 1, 0), extent=6, luma=20)
 
 
 @shot("P8-02")
