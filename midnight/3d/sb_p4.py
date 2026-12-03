@@ -111,11 +111,35 @@ def exp_apt(hot_fn, cam=((0.0, 0.25, 11.5), (0.0, 0.5, 0.0)), lens=34):
 
 
 def s07():
-    exp_apt(lambda S, g, wo, w: []); finish("P4-07", "explainer")
+    """Wide: Gittinger alone in the armchair with his notebook; the mirror on the far wall."""
+    S = MS.apartment()
+    g = gittinger(); g.hat.hide_render = True
+    B.seat_on(g, 1.55, -0.6, 20, lean=14, hands=None, ignore=("gittinger", "woman", "white"))
+    nb = mk.box("notebook", (0, 0, 0), (0.14, 0.2, 0.012), mk.mat("notebook", (0.15, 0.15, 0.2), 0.7), bevel=0.003)
+    kn = g.M @ g.h.bone_tail("upperleg02.L")
+    nb.location = kn + V((0, 0, 0.06)); nb.rotation_euler = (0, math.radians(-15), math.radians(20))
+    g.reach("L", kn + V((0.05, 0.0, 0.1))); g.grip("L", 0.4)
+    g.reach("R", kn + V((-0.03, -0.06, 0.12))); g.grip("R", 0.8)
+    g.look(25, 0)
+    B.light_apt(key_target=(1.5, -0.6, 1.0))
+    mk.camera((2.75, -2.3, 1.85), (1.25, -0.4, 0.85), lens=24)
+    finish("P4-07")
 
 
 def s08():
-    exp_apt(lambda S, g, wo, w: g.objects()); finish("P4-08", "explainer")
+    """225 Chestnut: Gittinger at the door with his briefcase while a woman walks up the sidewalk toward the steps."""
+    S = MS.street(); B.light_street()
+    g = gittinger(); g.place((1.9, 0.21, 0.36), 90); g.stand(weight="L")
+    import poses as PP
+    g.reach("R", V((2.15, 0.25, 1.05)), out=0.5, back=0.3); g.grip("R", 0.9)
+    palm = g.M @ PP.palm_point(g.h, "R")
+    mk.box("briefcase", palm + V((0.0, 0.0, -0.18)), (0.1, 0.42, 0.3), mk.tex_mat("brown_leather", 1.0, tint=(0.35, 0.22, 0.12)), bevel=0.02)
+    mk.box("briefcase_handle", palm + V((0, 0, -0.025)), (0.02, 0.12, 0.03), mk.mat("bakelite", (0.02, 0.02, 0.02), 0.3), bevel=0.008)
+    wo = B.woman(); zw = mk.surface_z(-0.6, -1.7, 3.0, ignore=("woman", "gittinger"))
+    wo.place((-0.6, -1.7, zw), 10); wo.walk(0.25)
+    mk.fig_lights((0.8, -0.8, 1.2), key_from=(-1.5, -3.0, 2.5), rim_from=(1.5, 2.0, 2.0), key=160, rim=240)
+    mk.camera((-2.6, -5.6, 1.5), (0.9, -0.4, 1.3), lens=28)
+    finish("P4-08")
 
 
 def s09():
@@ -144,9 +168,15 @@ def s11():
 
 
 def s12():
-    exp_apt(lambda S, g, wo, w: [S["mirror"]] + list(S["mirror"].children_recursive) + [S["mirror_glass"]],
-            cam=((3.0, -1.5, 5.5), (0.3, 1.5, 0.8)), lens=35)
-    finish("P4-12", "explainer")
+    """White in the closet, unaware of the interview going on beyond the glass."""
+    S = MS.apartment()
+    g = gittinger(); g.hat.hide_render = True
+    B.seat_on(g, 1.55, -0.6, 200, lean=12, ignore=("gittinger", "visitor", "white"))
+    v = B.visitor(); B.seat_on(v, -0.4, -1.5, 60, lean=6, ignore=("gittinger", "visitor", "white"))
+    w = B.white(); B.seat_on(w, MX - 0.05, Y0 + 0.82, -90, lean=10, ignore=("gittinger", "visitor", "white")); w.look(-10, 35)
+    B.light_apt(key_target=(0.6, -1.0, 1.0)); B.light_obs(140)
+    mk.camera((-1.1, Y0 + 1.25, 1.75), (MX + 0.1, MS.WALL_Y - 0.4, 1.0), lens=24)
+    finish("P4-12")
 
 
 def s13():
@@ -154,7 +184,10 @@ def s13():
     w = B.white(); B.seat_on(w, MX - 0.05, Y0 + 0.82, -90, lean=18); w.look(8, 0)
     v = B.visitor(); B.seat_on(v, -0.65, -1.5, 90, lean=4)
     B.light_apt(); B.light_obs(150)
-    mk.camera((MX + 0.55, Y0 + 1.32, 1.5), (MX - 0.3, -1.4, 0.9), lens=26, fstop=4.0, focus=3.6)
+    for o in bpy.data.objects:   # keep the big soft lights out of the mirror's reflection
+        if o.type == 'LIGHT':
+            o.visible_glossy = False
+    mk.camera((-2.0, -3.0, 2.15), (MX - 0.2, MS.WALL_Y - 0.6, 1.0), lens=24, fstop=5.6)
     finish("P4-13")
 
 
@@ -212,12 +245,12 @@ def inspector_scene(closing=False):
     e = C.official("earman", tint=(0.42, 0.44, 0.48), years=55)
     B.seat_on(e, 0.0, 1.62, -90, lean=22, hands=None, ignore=("earman",))
     if closing:
-        e.reach("R", V((0.1, 0.85, t + 0.08))); e.grip("R", 0.4)
-        e.reach("L", V((-0.15, 0.85, t + 0.04))); e.grip("L", 0.4)
+        e.reach("R", V((-0.12, 0.86, t + 0.08))); e.grip("R", 0.4)
+        e.reach("L", V((0.14, 0.86, t + 0.04))); e.grip("L", 0.4)
     else:
         PR.paper_sheet("insp_doc", (0.0, 0.82, t + 0.006), 0.216, 0.279, img=os.path.join(TEX, "memo_typed2.png"), rot=(0, 0, math.pi))
-        e.reach("R", V((0.12, 0.8, t + 0.04))); e.grip("R", 0.3)
-        e.reach("L", V((-0.14, 0.82, t + 0.04))); e.grip("L", 0.3)
+        e.reach("R", V((-0.12, 0.82, t + 0.04))); e.grip("R", 0.3)
+        e.reach("L", V((0.14, 0.8, t + 0.04))); e.grip("L", 0.3)
     e.look(35, 0)
     for o in [o for o in bpy.data.objects if o.name.startswith("fc0")]:
         bpy.data.objects.remove(o, do_unlink=True)
@@ -303,7 +336,7 @@ def s26():
 
 def s27():
     inspector_scene(closing=True)
-    mk.camera((1.0, 0.2, 1.4), (0.0, 1.1, 0.9), lens=34)
+    mk.camera((1.45, -0.55, 1.5), (0.0, 1.2, 0.92), lens=30)
     finish("P4-27")
 
 
@@ -334,11 +367,11 @@ def s30():
 
 
 def s31():
+    """White behind the glass, the recorder's REC lamp glowing beside him (full figure, side view)."""
     S = MS.apartment()
     w = B.white(); B.seat_on(w, MX - 0.05, Y0 + 0.82, -90, lean=14)
     B.light_apt(fig=False); B.light_obs(110)
-    r = S["recorder"].matrix_world.translation
-    mk.camera((MX + 0.75, Y0 + 1.2, 1.5), (MX + 0.2, Y0 + 0.4, 1.1), lens=28)
+    mk.camera((MX - 1.0, Y0 + 1.0, 1.4), (MX + 0.35, Y0 + 0.55, 1.0), lens=24)
     finish("P4-31")
 
 

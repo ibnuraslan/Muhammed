@@ -159,7 +159,7 @@ def s08():
 
 def s09():
     L = lab_scene(vol=True, researcher=True)
-    mk.camera((2.9, 0.1, 1.55), (1.55, 0.85, 1.05), lens=40, fstop=4.0)
+    mk.camera((1.15, -1.9, 1.6), (1.72, 0.95, 1.2), lens=35, fstop=4.0)
     finish("P2-09")
 
 
@@ -283,10 +283,10 @@ def s20():
     mk.area("int_amb", (0, -2.5, 4), (0, 0.3, 0), 4, 40, mk.AMBER)
     p = official("prisoner", tint=(0.55, 0.52, 0.48), years=38, weight=0.4)
     B.seat_on(p, 0.0, 1.08, -90, lean=14, hands="lap", ignore=("prisoner", "int_a", "int_b"))
-    a = official("int_a", tint=(0.3, 0.32, 0.35)); a.place((-0.75, -0.6, 0), 60); a.stand()
-    b = official("int_b", tint=(0.4, 0.38, 0.36)); b.place((0.85, -0.75, 0), 120); b.stand(weight="R")
+    a = official("int_a", tint=(0.3, 0.32, 0.35)); a.place((-1.0, 0.75, 0), 15); a.stand()
+    b = official("int_b", tint=(0.4, 0.38, 0.36)); b.place((1.0, 0.55, 0), 165); b.stand(weight="R")
     mk.fig_lights((0, 0.6, 1.1), key=60, rim=200)
-    mk.camera((-0.25, -2.4, 1.6), (0.0, 0.6, 0.95), lens=30)
+    mk.camera((1.7, -2.6, 1.75), (-0.05, 0.7, 0.9), lens=26)
     finish("P2-20")
 
 
@@ -317,9 +317,12 @@ def s23():
     t = S["bench_top"]
     slide = mk.box("slide", (0.6, 1.75, t + 0.002), (0.075, 0.025, 0.002), mk.glass("slide_g", (0.95, 0.97, 0.95), 0.01))
     PR.pipette("lsd_drop", (0.6, 1.75, t + 0.045))
-    mk.spot("slide_kiss", (0.2, 1.3, t + 0.6), (0.6, 1.75, t), 60, (1.0, 0.9, 0.78), 12)
-    mk.camera((0.75, 1.55, t + 0.07), (0.6, 1.75, t + 0.02), lens=70, fstop=4.0)
-    finish("P2-23", "macro")
+    mk.spot("slide_side", (0.2, 1.75, t + 0.08), (0.6, 1.75, t + 0.02), 140, (1.0, 0.92, 0.8), 14, blend=0.3)
+    mk.spot("slide_kiss", (0.9, 1.5, t + 0.5), (0.6, 1.75, t), 25, (0.85, 0.9, 1.0), 12)
+    mk.area("slide_bg", (0.6, 2.05, t + 0.15), (0.6, 1.75, t), 0.5, 60, (0.8, 0.85, 0.95))
+    mk.sphere("drop_puddle", (0.605, 1.75, t + 0.0032), 0.004, mk.liquid("puddle_lq", (0.95, 0.95, 0.9)), scale=(1, 1, 0.25))
+    mk.camera((0.71, 1.6, t + 0.075), (0.6, 1.75, t + 0.022), lens=60, fstop=8.0)
+    finish("P2-23", "doc")
 
 
 def s24():
@@ -413,9 +416,26 @@ def s29():
 
 
 def s30():
-    explainer_three("dose")
-    mk.camera((0.0, -2.6, 1.5), (0.0, 0.0, 0.55), lens=35)
-    finish("P2-30", "explainer")
+    """Cinematic macro: an ampoule held up to the lab lamp between finger and thumb (hand and ampoule only)."""
+    S = M2.lab(); lab_light()
+    r = official("researcher", tint=(0.75, 0.74, 0.7), years=45, weight=0.5)
+    r.place((0.2, 0.6, 0), 90); r.stand(weight="L"); r.look(-25, 0)
+    hp = V((0.26, 0.98, 1.62))
+    r.reach("R", hp, out=0.5, back=0.2); r.grip("R", 0.55)
+    gl = mk.glass("amp30_g", (0.95, 0.95, 0.92), 0.01)
+    prof = [(0.0, 0.0), (0.006, 0.0), (0.0065, 0.003), (0.0065, 0.04), (0.0025, 0.05), (0.002, 0.058), (0.003, 0.063), (0.0025, 0.075), (0.0, 0.077)]
+    r.commit()
+    pb = r.h.arm.pose.bones; mw = r.h.arm.matrix_world
+    tips = [mw @ pb[n].tail for n in ("finger1-3.R", "finger2-3.R") if n in pb]
+    print("FINGER BONES", [b.name for b in pb if "finger" in b.name][:6], tips)
+    ap = (tips[0] + tips[1]) / 2 - V((0, 0, 0.012)) if len(tips) == 2 else hp + V((0.0, 0.13, 0.015))
+    a = mk.lathe("amp30", prof, gl, ap)
+    l = mk.lathe("amp30_l", [(0.0, 0.003), (0.0058, 0.003), (0.0058, 0.026), (0.0, 0.026)], mk.liquid("amp30_lq", (0.95, 0.93, 0.85)), ap)
+    mk.sphere("lamp_bulb", hp + V((-1.3, 0.2, 0.35)), 0.07, mk.emission("bulb_em", (1.0, 0.85, 0.6), 25.0))
+    mk.point("lamp_glow", hp + V((-0.5, 0.15, 0.25)), 40, (1.0, 0.88, 0.7), radius=0.08)
+    mk.sphere("lamp_bulb2", ap + V((-1.4, 0.1, 0.5)), 0.07, mk.emission("bulb_em", (1.0, 0.85, 0.6), 25.0))
+    mk.camera(ap + V((0.42, -0.04, -0.07)), ap + V((0.0, 0.0, 0.03)), lens=85, fstop=5.6)
+    finish("P2-30", "macro")
 
 
 def s31():

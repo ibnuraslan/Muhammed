@@ -36,6 +36,15 @@ def meeting(n=6, empty=False, lean=12):
     return S
 
 
+def drop(S, *names):
+    """Remove seated officials from a single shot (keeps foreground heads out of frame)."""
+    for n in names:
+        p = S["people"].get(n)
+        if p:
+            for o in p.h.parts:
+                o.hide_render = True
+
+
 def s01():
     E.inspector_scene(closing=True)
     mk.camera((1.5, -0.3, 1.5), (0.0, 1.0, 0.85), lens=30)
@@ -65,22 +74,30 @@ def s04():
 
 
 def s05():
+    """Hands only: Gottlieb's hands (light grey sleeves) resting on a closed folder at the meeting table."""
     S = meeting()
-    (x, y), r = S["chairs"][1]
-    mk.camera((x + 2.0, y - 0.8, 1.45), (x, y, 1.05), lens=40, fstop=4.0)
+    t = S["top"]; g = S["people"]["gottlieb"]
+    M2.file_stack("g_folder", (-0.27, 0.4, t), n=1, rz=90)
+    g.reach("R", V((-0.33, 0.22, t + 0.035)), out=0.8); g.grip("R", 0.3)
+    g.reach("L", V((-0.33, 0.6, t + 0.035)), out=0.8); g.grip("L", 0.25)
+    mk.spot("g_kiss", (0.4, -0.3, t + 0.9), (-0.28, 0.4, t), 50, (1.0, 0.88, 0.7), 25)
+    mk.camera((0.3, -0.25, t + 0.2), (-0.3, 0.42, t + 0.05), lens=38, fstop=4.0)
     finish("P5-05")
 
 
 def s06():
+    """Helms at the head of the table, framed clean down the length of the table."""
     S = meeting()
-    (x, y), r = S["chairs"][6]
-    mk.camera((x + 1.2, y - 2.6, 1.6), (x, y, 1.1), lens=38, fstop=4.0)
+    drop(S, "off0", "gottlieb", "off2", "off3", "off4", "earman")
+    mk.camera((0.0, -0.75, 1.32), (0.0, 1.85, 1.1), lens=70, fstop=4.0)
     finish("P5-06")
 
 
 def s07():
+    """Two-shot: Gottlieb (side) and Helms (head) leaning in toward each other."""
     S = meeting(lean=22)
-    mk.camera((1.4, -1.6, 1.4), (-0.4, 1.2, 1.0), lens=30, fstop=4.0)
+    drop(S, "off0", "off2", "off3", "off4", "earman")
+    mk.camera((1.7, 0.1, 1.55), (-0.3, 1.1, 1.0), lens=30, fstop=4.0)
     finish("P5-07")
 
 
@@ -106,8 +123,10 @@ def explainer_lab_vs_apt(hot="apt"):
 
 
 def s10():
+    """Reverse angle: the officials on the far side of the table (near-side officials out of shot)."""
     S = meeting()
-    mk.camera((-2.2, 1.9, 1.6), (0.3, 0.4, 1.0), lens=30, fstop=4.0)
+    drop(S, "off3", "off4", "earman")
+    mk.camera((2.1, -0.2, 2.0), (-0.55, 0.8, 1.05), lens=32, fstop=4.0)
     finish("P5-10")
 
 
@@ -133,7 +152,8 @@ def s13():
     S = meeting()
     (x, y), r = S["chairs"][5]
     PR.paper_sheet("earman_file", (x - 0.28, y, S["top"] + 0.006), 0.216, 0.279, img=os.path.join(TEX, "memo_typed.png"), rot=(0, 0, math.pi / 2))
-    mk.camera((x - 1.9, y - 1.0, 1.5), (x, y, 1.0), lens=38, fstop=4.0)
+    drop(S, "off0", "gottlieb", "off2", "off4", "helms")
+    mk.camera((-1.0, 1.0, 2.2), (x, y, 1.0), lens=38, fstop=4.0)
     finish("P5-13")
 
 
@@ -240,15 +260,16 @@ def s24():
 
 
 def s25():
-    S, t = D.desk_base()
+    """Gottlieb at the lab bench over an empty pill tin (full figure, medium-wide)."""
+    L = C.lab_scene(vol=False, researcher=False, gott=True)
+    t = L["S"]["bench_top"]
     tin = mk.mat("tin", (0.6, 0.6, 0.62), 0.3, 0.8)
-    mk.box("pillbox", (0.0, -0.05, t + 0.012), (0.08, 0.05, 0.016), tin, bevel=0.004)
-    lid = mk.box("pillbox_lid", (0.0, 0.015, t + 0.04), (0.08, 0.004, 0.05), tin, rot=(math.radians(-15), 0, 0), bevel=0.002)
-    felt = mk.mat("pill_felt", (0.05, 0.04, 0.035), 0.9)
-    mk.box("pillbox_in", (0.0, -0.05, t + 0.0202), (0.07, 0.04, 0.0006), felt)
-    mk.spot("kiss", (-0.3, -0.5, t + 0.6), (0, -0.05, t), 60, (1.0, 0.88, 0.7), 14)
-    mk.camera((0.1, -0.24, t + 0.17), (0.0, -0.04, t + 0.018), lens=60, fstop=5.6)
-    finish("P5-25", "macro")
+    mk.box("pillbox", (-0.45, 1.88, t + 0.008), (0.08, 0.05, 0.016), tin, bevel=0.004)
+    mk.box("pillbox_in", (-0.45, 1.88, t + 0.0162), (0.07, 0.04, 0.0006), mk.mat("pill_felt", (0.05, 0.04, 0.035), 0.9))
+    mk.box("pillbox_lid", (-0.45, 1.915, t + 0.036), (0.08, 0.004, 0.05), tin, rot=(math.radians(-15), 0, 0), bevel=0.002)
+    mk.spot("tin_kiss", (0.3, 1.0, t + 1.0), (-0.45, 1.88, t), 60, (1.0, 0.88, 0.7), 20)
+    mk.camera((1.1, 0.0, 1.55), (-0.4, 1.6, 1.0), lens=30)
+    finish("P5-25")
 
 
 def s26():
@@ -291,7 +312,7 @@ def s29():
     w = B.white(); B.seat_on(w, MX - 0.05, Y0 + 0.82, -90, lean=18); w.look(8, 0)
     v = B.visitor(); v.place((MX - 0.3, -0.6, 0), 90); v.stand(weight="L"); v.look(-5, 0)
     B.light_apt(key_target=(MX - 0.3, -0.6, 1.2)); B.light_obs(150)
-    mk.camera((MX + 0.5, Y0 + 1.3, 1.5), (MX - 0.3, -0.6, 1.2), lens=30, fstop=4.0, focus=3.0)
+    mk.camera((MX + 0.45, Y0 + 1.3, 2.05), (MX - 0.3, -0.6, 1.15), lens=30, fstop=4.0, focus=3.0)
     finish("P5-29")
 
 
@@ -299,7 +320,7 @@ def s30():
     S = MS.apartment()
     w = B.white(); B.seat_on(w, MX - 0.05, Y0 + 0.82, -90, lean=14)
     B.light_apt(fig=False); B.light_obs(100)
-    mk.camera((MX + 0.2, Y0 + 1.33, 1.95), (MX - 0.05, MS.WALL_Y, 1.4), lens=22)
+    mk.camera((MX + 0.2, Y0 + 1.33, 2.3), (MX - 0.05, MS.WALL_Y, 1.6), lens=22)
     finish("P5-30")
 
 

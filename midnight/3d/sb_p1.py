@@ -58,6 +58,9 @@ def finish(name, kind="cine"):
     path = os.path.join(OUT, name + ".png")
     if kind == "explainer":
         mk.render_to_luma(path, target=42, lo=32, hi=55)
+    elif kind == "doc":   # readable paper / small-prop macros: brighter than the cine grade
+        mk.grade()
+        mk.render_to_luma(path, target=31, lo=27, hi=36)
     elif kind == "map":
         mk.render_to_luma(path, target=32, lo=24, hi=42)
     else:

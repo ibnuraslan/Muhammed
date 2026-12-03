@@ -144,10 +144,11 @@ def s11():
 
 
 def s12():
+    """The visitor on the sofa and, across the room, the ordinary-looking mirror (no foreground figure)."""
     S = MS.apartment(obs=False)
     v = B.visitor(); B.seat_on(v, -0.65, -1.5, 90, lean=4)
     B.light_apt(key_target=(-0.6, -1.4, 1.0))
-    mk.camera((-0.2, -2.9, 1.45), (MX, MS.WALL_Y, 1.6), lens=28, fstop=4.0, focus=3.8)
+    mk.camera((1.7, -2.4, 1.55), (-0.45, 0.1, 1.1), lens=24, fstop=5.6)
     finish("P3-12")
 
 
@@ -217,23 +218,34 @@ def s18():
 
 
 def s19():
-    S = MS.apartment(obs=False)
-    t = S["console_top"]
-    c = V((MX + 0.2, MS.WALL_Y - 0.42, t))
-    e = mk.box("pay_env", c + V((0, 0, 0.004)), (0.22, 0.11, 0.006), mk.mat("manila", (0.72, 0.56, 0.32), 0.75), rot=(0, 0, 0.2), bevel=0.002)
-    PR.banknote_bundle("pay_notes", c + V((0.03, 0.01, 0.007)), rz=25, n=1)
-    B.light_apt(fig=False)
-    mk.spot("kiss", c + V((-0.4, -0.6, 0.6)), c, 60, (1.0, 0.85, 0.6), 14)
-    mk.camera(c + V((0.18, -0.3, 0.16)), c + V((0, 0, 0.01)), lens=50, fstop=4.0)
-    finish("P3-19", "macro")
+    """Hand only: a woman's hand takes a small envelope of cash from the bar counter."""
+    S = M2.bar(); bar_light()
+    t = S["counter_top"]
+    w = B.woman(); w.place((-0.42, 0.62, 0), 90); w.stand(weight="L", lean=10)
+    env_c = V((-0.27, 1.02, t))
+    w.reach("R", env_c + V((0.0, -0.06, 0.035)), out=0.5, back=0.25); w.grip("R", 0.55)
+    mk.box("pay_env", env_c + V((0, 0, 0.004)), (0.2, 0.1, 0.007), mk.mat("manila", (0.72, 0.56, 0.32), 0.75), rot=(0, 0, 0.25), bevel=0.002)
+    PR.banknote_bundle("pay_notes", env_c + V((0.03, 0.04, 0.009)), rz=20, n=1)
+    PR.tumbler("bar_glass19", (-0.62, 1.08, t), fill=0.4)
+    mk.spot("env_kiss", env_c + V((0.5, -0.6, 0.7)), env_c, 40, (1.0, 0.85, 0.6), 16)
+    mk.camera((0.55, 0.72, t + 0.16), env_c + V((-0.05, 0.0, 0.03)), lens=45, fstop=4.0)
+    finish("P3-19")
 
 
 def s20():
-    S, t = desk_base()
-    memo(t, loc=(-0.12, -0.08), rz=0.1, img="memo_typed2.png")
-    PR.ledger("ledger", (0.2, -0.05, t + 0.004), rz=-8)
-    mk.camera((0.12, -0.52, t + 0.34), (0.05, -0.06, t), lens=40, fstop=4.0)
-    finish("P3-20", "macro")
+    """A CIA accountant at a ledger desk under the lamp."""
+    S = M2.office("cia"); C.off_light(150)
+    t = S["top"]
+    a = C.official("accountant", tint=(0.52, 0.5, 0.46), years=52, weight=0.55)
+    B.seat_on(a, 0.0, 1.62, -90, lean=20, hands=None, ignore=("accountant",))
+    PR.ledger("acct_ledger", (0.0, 0.93, t + 0.004), rz=180)
+    a.reach("R", V((-0.17, 0.98, t + 0.03))); a.grip("R", 0.8)
+    a.reach("L", V((0.2, 1.0, t + 0.025))); a.grip("L", 0.3)
+    mk.cyl("acct_pen", (-0.17, 0.95, t + 0.02), (-0.1, 0.86, t + 0.012), 0.0045, mk.mat("pen_black", (0.02, 0.02, 0.02), 0.2, coat=0.8))
+    memo(t, loc=(0.32, 0.86), rz=-0.2, img="memo_typed2.png")
+    mk.fig_lights((0.0, 1.3, 1.0), key=110, rim=180)
+    mk.camera((1.35, -0.35, 1.5), (0.0, 1.15, 0.92), lens=32)
+    finish("P3-20")
 
 
 def s21():
@@ -242,7 +254,7 @@ def s21():
     mk.cyl("red_pencil", (0.04, -0.12, t + 0.012), (0.17, -0.05, t + 0.012), 0.004, mk.mat("red_pencil", mk.RED, 0.5))
     mk.box("underline", (-0.01, -0.105, t + 0.0072), (0.1, 0.0018, 0.0002), mk.mat("red_line", mk.RED, 0.6), rot=(0, 0, 0.05))
     mk.camera((0.06, -0.24, t + 0.11), (0.0, -0.1, t), lens=55, fstop=3.0)
-    finish("P3-21", "macro")
+    finish("P3-21", "doc")
 
 
 def s22():
@@ -251,16 +263,26 @@ def s22():
         PR.paper_sheet(f"rcpt{k}", (0.02, -0.08, t + 0.006 + k * 0.001), 0.18, 0.104, img=os.path.join(TEX, "receipt_blank.png"), rot=(0, 0, 0.1))
     mk.box("rcpt_board", (0.02, -0.08, t + 0.003), (0.19, 0.11, 0.004), mk.mat("cardboard", (0.4, 0.33, 0.25), 0.8), rot=(0, 0, 0.1))
     mk.camera((0.18, -0.3, t + 0.16), (0.02, -0.08, t), lens=50, fstop=4.0)
-    finish("P3-22", "macro")
+    finish("P3-22", "doc")
 
 
 def s23():
-    S, t = desk_base()
-    PR.ledger("ledger", (0.0, -0.05, t + 0.004), rz=4)
-    mk.cyl("pen_rest", (-0.1, -0.12, t + 0.02), (0.08, 0.0, t + 0.02), 0.006, mk.mat("pen_black", (0.02, 0.02, 0.02), 0.2, coat=0.8))
-    mk.camera((0.15, -0.32, t + 0.2), (0.0, -0.05, t), lens=45, fstop=4.0)
-    finish("P3-23", "macro")
-
+    """White in the closet counting cash on the side table (recorder moved aside), the lit room beyond the glass."""
+    S = MS.apartment()
+    tt = S["obs_table_top"]
+    for o in [S["recorder"]] + list(S["recorder"].children_recursive) + [S["headphones"]] + list(S["headphones"].children_recursive) \
+            + [S["clipboard"]] + list(S["clipboard"].children_recursive):
+        o.hide_render = True
+    w = B.white(); B.seat_on(w, MX - 0.05, Y0 + 0.82, -90, lean=24); w.look(28, 30)
+    notes = V((MX + 0.5, Y0 + 0.6, tt))
+    for k in range(3):
+        PR.banknote_bundle(f"count_pile{k}", notes + V((0.0 + 0.07 * k, -0.12 + 0.12 * k, 0.0)), rz=10 - 12 * k, n=1)
+    w.reach("L", notes + V((-0.04, 0.0, 0.05)), out=0.6, back=0.2); w.grip("L", 0.6)
+    w.reach("R", V((MX + 0.1, Y0 + 0.45, tt + 0.1)), out=0.6, back=0.25); w.grip("R", 0.6)
+    B.light_apt(fig=False); B.light_obs(150)
+    mk.spot("cash_lamp", notes + V((0.2, 0.5, 0.9)), notes, 50, (1.0, 0.85, 0.6), 35, blend=0.4)
+    mk.camera((MX - 0.55, Y0 + 1.25, 1.65), (MX + 0.45, Y0 + 0.5, tt), lens=28)
+    finish("P3-23")
 
 def s24():
     plinths3(hot_i=None, envelope_at=0.8); finish("P3-24", "explainer")
@@ -298,13 +320,40 @@ def s27():
     finish("P3-27")
 
 
+def bank_window():
+    """A 1950s bank teller's window: panelled wall, marble counter, brass grille with a pass-through slot."""
+    panel = mk.tex_mat("wooden_panels", 1.4, tint=(0.6, 0.45, 0.32)); brass = mk.mat("brass", (0.8, 0.6, 0.3), 0.25, 1.0)
+    marble = mk.mat("bank_marble", (0.78, 0.76, 0.72), 0.15, coat=0.6)
+    mk.box("bank_floor", (0, 0, -0.03), (6, 6, 0.06), mk.tex_mat("floor_tiles_06", 1.6, tint=(0.6, 0.58, 0.55)))
+    mk.box("bank_front", (0, 0.5, 0.52), (3.0, 0.3, 1.04), panel)
+    mk.box("bank_counter", (0, 0.45, 1.06), (3.1, 0.45, 0.04), marble, bevel=0.01)
+    mk.box("bank_back", (0, 2.2, 1.6), (6.0, 0.2, 3.2), mk.tex_mat("painted_plaster_wall", 1.5, tint=(0.6, 0.55, 0.48)))
+    for k in range(-1, 2):
+        x0 = k * 0.95
+        mk.box(f"grille_fr{k}_t", (x0, 0.6, 1.95), (0.9, 0.03, 0.04), brass, bevel=0.005)
+        mk.box(f"grille_fr{k}_b", (x0, 0.6, 1.24), (0.9, 0.03, 0.03), brass, bevel=0.005)
+        for side in (-1, 1):
+            mk.box(f"grille_fr{k}_s{side}", (x0 + side * 0.45, 0.6, 1.5), (0.04, 0.04, 0.95), brass, bevel=0.005)
+        for i in range(13):
+            xb = x0 - 0.42 + i * 0.07
+            mk.cyl(f"grille_bar{k}_{i}", (xb, 0.6, 1.25), (xb, 0.6, 1.94), 0.0045, brass, verts=12)
+    mk.box("teller_slot_sill", (0, 0.55, 1.09), (0.4, 0.12, 0.01), brass, bevel=0.003)
+    t = C.official("teller", tint=(0.5, 0.48, 0.44), years=40); t.place((0.05, 1.1, 0), -90); t.stand()
+    mk.area("bank_ceiling", (0, 0.2, 3.0), (0, 0.5, 1.0), 2.5, 220, (1.0, 0.88, 0.7))
+    mk.area("bank_amb", (0, -2.5, 2.5), (0, 0.5, 1.0), 3, 80, mk.AMBER)
+    return 1.08
+
+
 def s28():
-    S, t = desk_base()
-    e = mk.box("env", (0.12, -0.08, t + 0.009), (0.24, 0.11, 0.006), mk.mat("manila", (0.72, 0.56, 0.32), 0.75), rot=(0, 0, 0.2), bevel=0.002)
-    PR.banknote_bundle("cash", (0.1, -0.07, t + 0.013), rz=12, n=1)
-    mk.spot("kiss", (-0.3, -0.5, t + 0.6), (0.1, -0.08, t), 60, (1.0, 0.88, 0.7), 14)
-    mk.camera((-0.12, -0.32, t + 0.16), (0.12, -0.07, t + 0.01), lens=45, fstop=4.0)
-    finish("P3-28", "macro")
+    """Bank teller's window: cash withdrawal slips and a stack of notes pushed under the grille."""
+    t = bank_window()
+    for k in range(3):
+        PR.paper_sheet(f"wd_slip{k}", (-0.22 + k * 0.07, 0.38 - k * 0.02, t + 0.001 + k * 0.001), 0.18, 0.09,
+                       img=os.path.join(TEX, "receipt_blank.png"), rot=(0, 0, -0.15 + 0.12 * k))
+    PR.banknote_bundle("wd_cash", (0.12, 0.47, t + 0.003), rz=8, n=2)
+    mk.spot("slip_kiss", (-0.4, -0.5, 1.9), (0, 0.42, t), 120, (1.0, 0.88, 0.7), 22)
+    mk.camera((0.35, -0.55, 1.42), (0.0, 0.5, 1.2), lens=32, fstop=4.0)
+    finish("P3-28")
 
 
 def s29():
@@ -313,7 +362,7 @@ def s29():
     mk.cyl("pen_up", (0.06, -0.06, t + 0.05), (0.16, 0.02, t + 0.16), 0.006, mk.mat("pen_black", (0.02, 0.02, 0.02), 0.2, coat=0.8))
     mk.spot("kiss", (-0.2, -0.4, t + 0.5), (0.0, -0.08, t), 60, (1.0, 0.88, 0.7), 12)
     mk.camera((0.2, -0.32, t + 0.17), (0.03, -0.07, t), lens=50, fstop=4.0)
-    finish("P3-29", "macro")
+    finish("P3-29", "doc")
 
 
 SHOTS = {f"P3-{i:02d}": f for i, f in enumerate([s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17,

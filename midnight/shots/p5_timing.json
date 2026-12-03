@@ -52,9 +52,9 @@
   "start": 16.0,
   "dur": 1.54,
   "vo": "Gottlieb is there.",
-  "kind": "cine",
+  "kind": "macro",
   "set": "MEET",
-  "camera": "Push-in on Gottlieb seated at the table's side (no face close-up)",
+  "camera": "Hands only: Gottlieb's hands on a closed folder at the table",
   "action": "Gottlieb",
   "overlay": "PHOTO SLOT: Sidney Gottlieb (real)",
   "sfx": "pen tap"
@@ -66,7 +66,7 @@
   "vo": "So is Richard Helms, who oversees the agency\u2019s clandestine operations.",
   "kind": "cine",
   "set": "MEET",
-  "camera": "Slow orbit to Helms at the head of the table",
+  "camera": "Helms at the head of the table, framed down the length of the table",
   "action": "Helms",
   "overlay": "PHOTO SLOT: Richard Helms (real); TAG: Deputy Director for Plans",
   "sfx": "chair creak"
@@ -78,7 +78,7 @@
   "vo": "Both argue for continuing unwitting testing.",
   "kind": "cine",
   "set": "MEET",
-  "camera": "Two-shot from behind the others: Gottlieb and Helms lean in, one taps the file",
+  "camera": "Two-shot: Gottlieb and Helms lean in across the corner of the table",
   "action": "Argument",
   "overlay": "",
   "sfx": "tap"
@@ -114,7 +114,7 @@
   "vo": "Other officials object to testing people without their knowledge.",
   "kind": "cine",
   "set": "MEET",
-  "camera": "Reverse angle: two officials across the table, one raises a hand",
+  "camera": "Reverse angle: the officials on the far side of the table",
   "action": "Objection",
   "overlay": "",
   "sfx": "murmur"
@@ -150,7 +150,7 @@
   "vo": "Earman points out the inconsistency.",
   "kind": "cine",
   "set": "MEET",
-  "camera": "The inspector at the far end, the file open in front of him",
+  "camera": "High angle: Earman at the end of the table, the file open in front of him",
   "action": "Earman",
   "overlay": "PHOTO SLOT: John Earman (real)",
   "sfx": "page"
@@ -292,9 +292,9 @@
   "start": 103.74,
   "dur": 1.5,
   "vo": "recruitment pill",
-  "kind": "macro",
-  "set": "DESK",
-  "camera": "Macro: an empty pill box",
+  "kind": "cine",
+  "set": "LAB",
+  "camera": "Gottlieb at the lab bench over an empty pill tin",
   "action": "No recruitment pill",
   "overlay": "LABEL: recruitment pill - no",
   "sfx": "tick"
@@ -342,7 +342,7 @@
   "vo": "does not give the person watching reliable control",
   "kind": "cine",
   "set": "OBS",
-  "camera": "Over White's shoulder: the visitor through the glass, out of reach",
+  "camera": "From the closet: the visitor through the glass, out of reach",
   "action": "No control",
   "overlay": "",
   "sfx": "heartbeat"
@@ -354,7 +354,7 @@
   "vo": "over what they will say or do.",
   "kind": "cine",
   "set": "OBS",
-  "camera": "Pull back from the glass into darkness; HARD STOP",
+  "camera": "High in the closet, pull back from the glass into darkness; HARD STOP",
   "action": "End of part",
   "overlay": "",
   "sfx": "silence"

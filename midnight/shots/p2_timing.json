@@ -102,7 +102,7 @@
   "vo": "and that its laboratory research cannot answer everything it wants to know.",
   "kind": "cine",
   "set": "LAB",
-  "camera": "Slow orbit: the researcher's clipboard, blank columns",
+  "camera": "Medium: the researcher with his clipboard beside the seated volunteer",
   "action": "Researcher writing",
   "overlay": "",
   "sfx": "pencil"
@@ -234,7 +234,7 @@
   "vo": "are developing methods to manipulate prisoners and extract information.",
   "kind": "cine",
   "set": "INTERRO",
-  "camera": "Interrogation room: a prisoner in shirt sleeves seated, two figures standing in shadow (no violence)",
+  "camera": "3/4 wide: the prisoner seated under the lamp, two interrogators standing to the sides",
   "action": "Seated prisoner",
   "overlay": "",
   "sfx": "clock tick"
@@ -270,7 +270,7 @@
   "vo": "LSD attracts their attention because a very small amount",
   "kind": "macro",
   "set": "LAB",
-  "camera": "Extreme macro: a single drop falls onto a glass slide",
+  "camera": "Extreme macro, side-lit: pipette tip, a falling drop, the glass slide",
   "action": "Tiny dose",
   "overlay": "LABEL: LSD",
   "sfx": "drip"
@@ -352,9 +352,9 @@
   "start": 104.51,
   "dur": 1.5,
   "vo": "the dose,",
-  "kind": "explainer",
-  "set": "EXP",
-  "camera": "Explainer: three ampoules of different fill, one highlighted",
+  "kind": "macro",
+  "set": "LAB",
+  "camera": "Cinematic macro: fingers hold an ampoule up to the lab lamp",
   "action": "Dose",
   "overlay": "LABEL: dose",
   "sfx": "tick"
