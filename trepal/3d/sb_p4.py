@@ -21,7 +21,7 @@ def shot(sid):
 
 def desk_macro():
     T.box("desk", (0, 0, 0.73), (1.4, 0.8, 0.04), T.tex("wood_floor", 1.2, (0.55, 0.42, 0.3)))
-    rk.spot("mkey", (0.4, -0.6, 1.5), (0, 0, 0.75), 70, (1.0, 0.82, 0.55), 35, 0.6, 0.15)
+    rk.spot("mkey", (0.4, -0.6, 1.5), (0, 0, 0.75), 180, (1.0, 0.85, 0.62), 40, 0.7, 0.15)
 
 
 def trx(lit=False):
@@ -34,10 +34,11 @@ def trx(lit=False):
 def p4_01(out):
     desk_macro()
     T.plane_uv("letter", (0, 0, 0.752), (0.216, 0.279), T.img_mat("letter.png", 0.75, "letter"), rot=(0, 0, -0.15))
-    T.box("sleeve", (0, 0, 0.758), (0.25, 0.31, 0.004), rk.mat("sleeve", (0.92, 0.92, 0.9), 0.08, alpha=0.3), rot=(0, 0, -0.15))
-    T.box("tag", (0.16, -0.16, 0.762), (0.08, 0.05, 0.002), rk.mat("evtag", (0.85, 0.8, 0.6), 0.7), rot=(0, 0, 0.4))
-    rk.camera((-0.3, -0.42, 0.98), (0.0, 0.0, 0.755), lens=55, fstop=4.5)
-    return finish(out, center=(0, 0, 0.75), extent=2, luma=22)
+    T.box("sleeve", (0, 0, 0.758), (0.25, 0.31, 0.004), rk.mat("sleeve", (0.92, 0.92, 0.9), 0.05, alpha=0.12), rot=(0, 0, -0.15))
+    T.box("tag", (0.06, 0.16, 0.762), (0.09, 0.05, 0.002), rk.mat("evtag", (0.85, 0.8, 0.6), 0.7), rot=(0, 0, 0.3))
+    T.cyl("tag_string", (0.02, 0.15, 0.762), (-0.04, 0.13, 0.761), 0.0008, rk.mat("string", (0.8, 0.78, 0.72), 0.8))
+    rk.camera((-0.28, -0.4, 1.02), (0.0, 0.02, 0.755), lens=50, fstop=5.6)
+    return finish(out, center=(0, 0, 0.75), extent=2, luma=26)
 
 
 @shot("P4-02")
