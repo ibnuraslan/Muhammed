@@ -322,8 +322,9 @@ def p7_04(out):
 def p7_05(out):
     carr, trep = trx_front()
     W = trep["world"]; dx, dy, _ = trep["door"]
-    t = tk.Fig("trepal", "man", "polo").place(tuple(W((dx + 0.1, dy + 0.4, 0.16))), 0).stand(weight="R", look=(5, 0))
-    t.reach("L", tuple(W((dx + 0.8, dy - 0.2, 1.1))), elbow=(0.5, 0.3, -1))
+    T.open_doorway("trepal_door")
+    t = tk.Fig("trepal", "man", "polo").place(tuple(W((dx - 0.15, dy - 0.08, 0.16))), 10).stand(weight="R", look=(5, 0))
+    t.reach("L", tuple(W((dx + 0.35, dy - 0.45, 1.05))))       # holding the door open, gesturing her in
     g = tk.Fig("goreck", "woman", "w_blouse_cream").place(tuple(W((dx - 0.2, dy - 1.4, 0))), 175).walk(0.4)
     rk.camera(tuple(W((dx - 3.5, dy - 7.0, 1.7))), tuple(W((dx, dy, 1.3))), lens=34)
     return finish(out, center=tuple(W((dx, dy, 0))), extent=8, fig_target=tuple(W((dx, dy - 0.6, 1.2))), luma=30)

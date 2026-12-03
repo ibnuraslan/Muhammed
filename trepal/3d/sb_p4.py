@@ -28,7 +28,7 @@ def day(center=(0, 0), elev=48, azim=-50):
     """Clear Florida daytime: high warm-white sun, bright blue-grey sky fill, a far sky backdrop."""
     T.sun_key(elev=elev, azim=azim, energy=8.0, color=(1.0, 0.88, 0.7), angle=1.5)
     rk.world_color((0.42, 0.5, 0.62), 1.2)
-    T.sky_backdrop(center=center, dist=60, warm=(0.95, 0.85, 0.7), cool=(0.45, 0.6, 0.85), strength=2.2)
+    T.sky_backdrop(center=center, dist=60, warm=(0.95, 0.85, 0.7), cool=(0.45, 0.6, 0.85), strength=1.3)
 
 
 def clear_view(cam, tgt, r=1.6, keep=3.0):
