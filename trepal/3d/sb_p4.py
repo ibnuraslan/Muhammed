@@ -526,22 +526,25 @@ def p5_15(out):
 
 @shot("P5-16")
 def p5_16(out):
+    """Two teens and an adult walk out of the hospital into daylight, seen from behind, the car park ahead."""
     H = T.hospital_ext()
     day((0, -8), elev=45, azim=-140)
-    # what lies ahead of them: the visitors' car park, a palm-lined median, a covered car, the road beyond
+    sky = T.sky_backdrop(center=(0, -8), dist=60, warm=(0.95, 0.85, 0.7), cool=(0.45, 0.6, 0.85), strength=2.2)
+    south = sky[0].copy(); south.data = sky[0].data; south.location.y = -8 - 60      # close the sky behind the car park
+    bpy.context.scene.collection.objects.link(south)
     T.ground("lot", (0, -40), (160, 70), T.tex("concrete_floor_02", 8.0, (0.45, 0.45, 0.45)), z=-0.005)
     for k in range(-3, 4):
-        T.royal_palm((k * 5.0, -14.0, 0), h=1.0, seed=k + 4)
-    T.hedge((-16, -16.5, 0), (16, -16.5, 0), height=0.9)
+        T.royal_palm((k * 5.0, -17.0, 0), h=1.0, seed=k + 4)
+    T.hedge((-16, -19.5, 0), (16, -19.5, 0), height=0.9)
     for x in (-6.5, 3.5):
         try:
-            tk.ph("covered_car", (x, -10.5, 0), rz=0, width=4.6)
+            tk.ph("covered_car", (x, -13.0, 0), rz=0, width=4.6)
         except Exception:
             pass
     for i, (x, k, o) in enumerate(((-0.75, "teen", "teen"), (0.1, "man", "work"), (0.95, "teen", "polo_green"))):
-        tk.Fig(f"w{i}", k, o).place((x, -4.2 - (i % 2) * 0.3, 0), 5 * (i - 1)).walk(0.2 + i * 0.3)
-    rk.camera((0.3, 0.4, 1.9), (0.1, -12, 1.6), lens=32)
-    return finish(out, center=(0, -5, 0), extent=10, fig_target=(0.1, -4.4, 1), luma=30)
+        tk.Fig(f"w{i}", k, o).place((x, -9.4 - (i % 2) * 0.35, 0), 5 * (i - 1)).walk(0.15 + i * 0.32, stride=30)
+    rk.camera((0.6, -6.4, 1.75), (0.0, -16, 2.0), lens=30)
+    return finish(out, center=(0, -10, 0), extent=12, fig_target=(0.1, -9.5, 1), luma=32)
 
 
 if __name__ == "__main__":
