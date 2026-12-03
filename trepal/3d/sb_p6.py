@@ -34,8 +34,9 @@ def booklet_open(loc, rz=0.0, accent_line=False):
 def p6_01(out):
     S = T.sheriff_office()
     T.plane_uv("homicide_card", (0, 3.39, 2.42), (0.36, 0.22), rk.mat("card_white", (0.85, 0.84, 0.8), 0.7), rot=(math.radians(90), 0, 0))
+    rk.spot("card_key", (0.4, 1.6, 3.2), (0, 3.4, 2.3), 220, (1.0, 0.92, 0.8), 30, 0.6, 0.1)
     rk.camera((0.6, 1.0, 1.9), (0, 3.4, 2.0), lens=40)
-    return finish(out, center=(0, 3, 1.5), extent=4, luma=16)
+    return finish(out, center=(0, 3, 1.5), extent=4, luma=22)
 
 
 @shot("P6-02")

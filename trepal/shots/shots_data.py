@@ -325,7 +325,7 @@ PARTS[5] = dict(title="Next door", shots=[
 # ================================================================================================ PART 6: SHERRY GUIN
 PARTS[6] = dict(title="Sherry Guin", shots=[
     S("a murder case.", "SHF", "CIN", "FAST PUSH on the evidence board",
-      "The board: a new card 'HOMICIDE' pinned above the others.", 'tag("POLK COUNTY SHERIFF")', "pin; drone"),
+      "The board: a new card 'HOMICIDE' pinned above the others.", 'tag("POLK COUNTY SHERIFF"); label("HOMICIDE")', "pin; drone"),
     S("Susan Goreck needs access", "SHF", "CIN", "ORBIT around a desk",
       "Goreck (detective, 40s) at a desk with the case file open, seen from behind and the side; a second detective leans on the desk.",
       'label("DET. SUSAN GORECK")', "office hum"),
@@ -360,7 +360,7 @@ PARTS[6] = dict(title="Sherry Guin", shots=[
     S("Move or else!”", "2D", "2D", "Over the frozen booklet plate",
       "Quote overlay in post over the blurred plate.", 'quote("I don\\u2019t like you. Move or else!")', "typewriter keys; sub hit"),
     S("is significant.", "EXP", "EXP", "TOP-DOWN split slab",
-      "Left: the booklet. Right: the Carr letter. Yellow links between 'threat', 'neighbour', 'poison' on both.", "", "three ticks"),
+      "Left: the booklet. Right: the Carr letter. Yellow links between 'threat', 'neighbour', 'poison' on both.", 'label("the booklet"); label("the letter"); label("threat \u00b7 neighbour \u00b7 poison")', "three ticks"),
     S("It is not an admission.", "EXP", "EXP", "SAME, links dim",
       "The links dim to dashed lines.", 'label("not an admission")', "soft tick"),
     S("committed a real one.", "MMW", "CIN", "PULL BACK from the game table",
@@ -368,7 +368,7 @@ PARTS[6] = dict(title="Sherry Guin", shots=[
     S("the same combination", "MMW", "CIN", "LONG-LENS PUSH on Trepal across the room",
       "Trepal at the side table, Goreck in the foreground out of focus.", "", "pulse"),
     S("threats, neighbors and poison.", "EXP", "EXP", "TOP-DOWN, three tiles",
-      "Three tiles light #E3FF00 in time: THREATS, NEIGHBOURS, POISON.", "", "tick tick tick; drop"),
+      "Three tiles light #E3FF00 in time: THREATS, NEIGHBOURS, POISON.", 'label("THREATS"); label("NEIGHBOURS"); label("POISON")', "tick tick tick; drop"),
 ])
 
 # ================================================================================================ PART 7: THE HOUSE
@@ -394,7 +394,7 @@ PARTS[7] = dict(title="The house", shots=[
     S("maintaining that friendship.", "MAC", "MAC", "MACRO on her coffee cup set down",
       "Her cup goes down on a saucer next to his; two cups, one table.", "", "porcelain clink"),
     S("the neighbor’s arguments", "EXP", "EXP", "TOP-DOWN link board",
-      "Tiles: ARGUMENTS, BOOKLET lit; a gap to THALLIUM.", "", "tick"),
+      "Tiles: ARGUMENTS, BOOKLET lit; a gap to THALLIUM.", 'label("ARGUMENTS"); label("BOOKLET"); label("THALLIUM")', "tick"),
     S("murder-game booklet", "MAC", "MAC", "MACRO on the booklet on a desk",
       "The booklet in an evidence sleeve.", "", "plastic"),
     S("killed Peggy?", "EXP", "EXP", "SNAP ZOOM on the empty link",

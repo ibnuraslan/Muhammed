@@ -2778,7 +2778,7 @@
     "kind": "CIN",
     "cam": "FAST PUSH on the evidence board",
     "act": "The board: a new card 'HOMICIDE' pinned above the others.",
-    "ov": "tag(\"POLK COUNTY SHERIFF\")",
+    "ov": "tag(\"POLK COUNTY SHERIFF\"); label(\"HOMICIDE\")",
     "sfx": "pin; drone"
    },
    {
@@ -3198,7 +3198,7 @@
     "kind": "EXP",
     "cam": "TOP-DOWN split slab",
     "act": "Left: the booklet. Right: the Carr letter. Yellow links between 'threat', 'neighbour', 'poison' on both.",
-    "ov": "",
+    "ov": "label(\"the booklet\"); label(\"the letter\"); label(\"threat · neighbour · poison\")",
     "sfx": "three ticks"
    },
    {
@@ -3300,7 +3300,7 @@
     "kind": "EXP",
     "cam": "TOP-DOWN, three tiles",
     "act": "Three tiles light #E3FF00 in time: THREATS, NEIGHBOURS, POISON.",
-    "ov": "",
+    "ov": "label(\"THREATS\"); label(\"NEIGHBOURS\"); label(\"POISON\")",
     "sfx": "tick tick tick; drop"
    }
   ],
@@ -3587,7 +3587,7 @@
     "kind": "EXP",
     "cam": "TOP-DOWN link board",
     "act": "Tiles: ARGUMENTS, BOOKLET lit; a gap to THALLIUM.",
-    "ov": "",
+    "ov": "label(\"ARGUMENTS\"); label(\"BOOKLET\"); label(\"THALLIUM\")",
     "sfx": "tick"
    },
    {
