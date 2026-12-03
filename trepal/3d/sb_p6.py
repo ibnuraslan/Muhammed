@@ -291,11 +291,11 @@ def for_sale(W, x, y):
 @shot("P7-02")
 def p7_02(out):
     carr, trep = alt_world()
-    T.sun_key(elev=35, azim=-60, energy=2.4)
+    day((0, 0), elev=45, azim=-60)
     W = trep["world"]
     for_sale(W, 3.0, -trep["d"] / 2 - 5.5)
-    rk.camera(tuple(W((-1.5, -15, 1.7))), tuple(W((1.5, -2, 1.6))), lens=32)
-    return finish(out, center=tuple(W((0, -3, 0))), extent=12, luma=17)
+    rk.camera(tuple(W((-3.5, -16, 1.8))), tuple(W((2.0, -4, 1.5))), lens=30)
+    return finish(out, center=tuple(W((0, -3, 0))), extent=12, luma=30)
 
 
 @shot("P7-03")
@@ -312,10 +312,10 @@ def p7_03(out):
 @shot("P7-04")
 def p7_04(out):
     carr, trep = alt_world()
-    T.sun_key(elev=30, azim=-70, energy=2.4)
+    day((0, 0), elev=40, azim=-70)
     g = tk.Fig("goreck", "woman", "w_blouse_cream").place((-14, -15.0, 0), 270).walk(0.3)
     rk.camera((-26, -18.5, 2.0), (-6, -12, 1.2), lens=34)
-    return finish(out, center=(-10, -12, 0), extent=16, fig_target=(-14, -15, 1), luma=17)
+    return finish(out, center=(-10, -12, 0), extent=16, fig_target=(-14, -15, 1), luma=30)
 
 
 @shot("P7-05")
@@ -326,12 +326,15 @@ def p7_05(out):
     t.reach("L", tuple(W((dx + 0.8, dy - 0.2, 1.1))), elbow=(0.5, 0.3, -1))
     g = tk.Fig("goreck", "woman", "w_blouse_cream").place(tuple(W((dx - 0.2, dy - 1.4, 0))), 175).walk(0.4)
     rk.camera(tuple(W((dx - 3.5, dy - 7.0, 1.7))), tuple(W((dx, dy, 1.3))), lens=34)
-    return finish(out, center=tuple(W((dx, dy, 0))), extent=8, fig_target=tuple(W((dx, dy - 0.6, 1.2))), luma=17)
+    return finish(out, center=tuple(W((dx, dy, 0))), extent=8, fig_target=tuple(W((dx, dy - 0.6, 1.2))), luma=30)
 
 
 def trx_front(elev=35, energy=2.3, color=(1.0, 0.62, 0.22)):
     carr, trep = alt_world()
-    T.sun_key(elev=elev, azim=-50, energy=energy, color=color)
+    if elev >= 20:      # daytime visits: proper Florida daylight
+        day((0, 0), elev=max(elev, 40), azim=-50)
+    else:
+        T.sun_key(elev=elev, azim=-50, energy=energy, color=color)
     return carr, trep
 
 
@@ -433,7 +436,7 @@ def p7_14(out):
         T.try_ph("cardboard_box_01", tuple(W((dx + 0.9 + (i % 3) * 0.55, dy - 1.0 - (i // 3) * 0.5, (i // 6) * 0.45))), rz=rng.uniform(-10, 10), height=0.45)
     T.try_ph("hand_truck", tuple(W((dx - 0.9, dy - 1.2, 0))), rz=20, height=1.2)
     rk.camera(tuple(W((dx - 2.5, dy - 6.0, 1.6))), tuple(W((dx + 0.5, dy - 0.8, 0.7))), lens=34)
-    return finish(out, center=tuple(W((dx, dy, 0))), extent=8, luma=17)
+    return finish(out, center=tuple(W((dx, dy, 0))), extent=8, luma=30)
 
 
 @shot("P7-15")
@@ -472,7 +475,7 @@ def p7_17(out):
     g.reach("L", tgt + Vector((0.2, 0, 0))); g.reach("R", tgt + Vector((-0.2, 0, 0)))
     T.box("carry_box", tuple(tgt + Vector((0, 0.15, 0))), (0.45, 0.32, 0.3), rk.mat("cardbox", (0.6, 0.48, 0.32), 0.85))
     rk.camera(tuple(W((dx - 1.6, dy - 6.5, 1.5))), tuple(W((dx, dy - 1, 1.2))), lens=36)
-    return finish(out, center=tuple(W((dx, dy, 0))), extent=8, fig_target=tuple(W((dx, dy - 1.6, 1.1))), luma=17)
+    return finish(out, center=tuple(W((dx, dy, 0))), extent=8, fig_target=tuple(W((dx, dy - 1.6, 1.1))), luma=30)
 
 
 @shot("P7-18")
@@ -481,7 +484,7 @@ def p7_18(out):
     W = trep["world"]; dx, dy, _ = trep["door"]
     tk.Fig("goreck", "woman", "w_blouse_cream").place(tuple(W((dx, dy - 0.5, 0.16))), 0).stand(weight="L")
     rk.camera((2, -24, 26), (3, 0, 0), lens=34)
-    return finish(out, center=(2, 0, 0), extent=24, luma=17)
+    return finish(out, center=(2, 0, 0), extent=24, luma=30)
 
 
 @shot("P7-19")
@@ -493,7 +496,7 @@ def p7_19(out):
     for i, (x, hd) in enumerate(((-1.2, 10), (0.2, -5), (1.3, 15))):
         tk.Fig(f"agent{i}", "man", ["shirt_blue", "suit_grey", "shirt"][i]).place((gx + x, gy - 1.8 - 0.3 * i, 0), hd).stand(weight="LR"[i % 2], look=(0, 0))
     rk.camera((gx - 4.5, gy - 8.5, 2.0), (gx, gy, 1.4), lens=34)
-    return finish(out, center=(gx, gy, 0), extent=8, fig_target=(gx, gy - 2.0, 1.1), luma=17)
+    return finish(out, center=(gx, gy, 0), extent=8, fig_target=(gx, gy - 2.0, 1.1), luma=30)
 
 
 if __name__ == "__main__":

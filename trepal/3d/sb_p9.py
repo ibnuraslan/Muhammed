@@ -7,7 +7,7 @@ import tk, rk, tsets as T
 from sb_p1 import finish, alt_world, banquet_people
 from sb_p2 import exp_finish, bench_scene
 from sb_p3 import evidence_bag
-from sb_p4 import desk_macro
+from sb_p4 import desk_macro, day
 from sb_p6 import booklet_open
 from sb_p8 import drawer_open
 
@@ -345,7 +345,7 @@ def p10_12(out):
 @shot("P10-13")
 def p10_13(out):
     T.prison_ext()
-    T.sun_key(elev=40, azim=-60, energy=2.0)
+    day((0, 0), elev=45, azim=-60)
     rk.camera((-30, -44, 30), (0, 4, 0), lens=30)
     return finish(out, center=(0, 2, 0), extent=30, luma=14)
 
