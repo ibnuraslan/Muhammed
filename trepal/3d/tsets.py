@@ -1136,7 +1136,7 @@ def tile(name, loc, text="", size=(0.6, 0.6, 0.08), hot_=False, dim=False, font_
     t = box(name, (loc[0], loc[1], loc[2] + size[2] / 2), size, m, bevel=0.01)
     ic = TILE_ICON.get(str(text).strip().upper())
     if ic and not TILE_TEXT:
-        tile_icon(ic, (loc[0], loc[1], loc[2] + size[2]), s=min(1.4, min(size[0], size[1]) / 0.3), hot_tile=hot_)
+        tile_icon(ic, (loc[0], loc[1], loc[2] + size[2]), s=min(1.2, min(size[0], size[1]) / 0.36), hot_tile=hot_)
     if text and TILE_TEXT:
         cu = bpy.data.curves.new(name + "_txt", 'FONT'); cu.body = text; cu.size = font_size; cu.extrude = 0.006
         cu.align_x = 'CENTER'; cu.align_y = 'CENTER'

@@ -375,16 +375,19 @@ def p7_08(out):
 
 @shot("P7-09")
 def p7_09(out):
+    """Night: from the Trepal side window, between dark blind slats, the unlit Carr house across the yard."""
     carr, trep = alt_world(lit_trepal=True)
-    T.sun_key(elev=10, azim=-30, energy=0.3, color=(0.7, 0.5, 0.3))
-    W = trep["world"]
-    x, y = -trep["w"] / 2, -trep["d"] * 0.2
-    bl = rk.mat("blinds_fg", (0.4, 0.38, 0.34), 0.6)
-    p = W((x + 0.15, y, 1.1))
-    for i in range(16):
-        T.box("slat", (p.x, p.y, p.z + i * 0.06), (0.02, 1.2, 0.012), bl, rot=(math.radians(-60), 0, 0))
-    rk.camera(tuple(W((x + 1.2, y + 0.2, 1.55))), (-9, -1, 1.3), lens=50, fstop=2.8, focus=21)
-    return finish(out, center=(0, 0, 0), extent=16, luma=12, night=True)
+    T.sun_key(elev=35, azim=-30, energy=1.1, color=(0.6, 0.7, 0.95))      # moonlight
+    rk.world_color((0.03, 0.04, 0.07), 1.0)
+    W = carr["world"]
+    cam = Vector((6.4, -1.0, 1.55)); tgt = Vector(W((carr["w"] * 0.2, -1.0, 1.3)))
+    clear_view(cam, tgt, r=1.2)
+    bl = rk.mat("blinds_fg", (0.02, 0.02, 0.02), 0.9)
+    for z in (1.395, 1.415, 1.435, 1.565, 1.585, 1.605):
+        o = T.box("slat", (5.9, -1.0, z), (0.012, 1.2, 0.018), bl)
+        o.visible_shadow = False
+    rk.camera(tuple(cam), tuple(tgt), lens=45, fstop=2.8, focus=(tgt - cam).length)
+    return finish(out, center=tuple(tgt), extent=16, luma=13, night=True)
 
 
 @shot("P7-10")
@@ -393,6 +396,8 @@ def p7_10(out):
     for i, x in enumerate((-0.08, 0.1)):
         T.lathe(f"saucer{i}", [(0, 0), (0.07, 0), (0.075, 0.01), (0, 0.01)], rk.mat("china", (0.82, 0.81, 0.78), 0.25), (x, 0.3, 0.765))
         T.lathe(f"cup{i}", [(0, 0), (0.03, 0), (0.04, 0.07), (0.041, 0.075)], rk.mat("china", (0.82, 0.81, 0.78), 0.25), (x, 0.3, 0.775))
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.02, minor_radius=0.005, location=(x + 0.045, 0.3, 0.815), rotation=(math.radians(90), 0, 0))
+        bpy.context.active_object.data.materials.append(rk.mat("china", (0.82, 0.81, 0.78), 0.25))
     rk.spot("mk", (0.4, -0.4, 1.4), (0, 0.3, 0.78), 60, (1.0, 0.82, 0.55), 30, 0.6, 0.15)
     rk.camera((0.0, -0.15, 0.92), (0.01, 0.3, 0.8), lens=60, fstop=3.5)
     return finish(out, center=(0, 0.3, 0.78), extent=2, luma=20)
@@ -405,7 +410,7 @@ def p7_11(out):
     T.tile("b", (-0.2, 0, 0), "BOOKLET", size=(0.9, 0.4, 0.08), hot_=True, font_size=0.09)
     T.tile("c", (1.3, 0, 0), "THALLIUM", size=(0.9, 0.4, 0.08), dim=True, font_size=0.09)
     T.link_line((0.3, 0), (0.8, 0), hot_=False, dashed=True, z=0.05)
-    rk.camera((0, -1.9, 1.5), (0, 0, 0), lens=38)
+    rk.camera((0, -3.4, 2.6), (0, 0, 0), lens=36)
     return exp_finish(out)
 
 
@@ -424,7 +429,7 @@ def p7_13(out):
     T.pawn("susp", (-0.8, 0, 0), s=1.8)
     T.tile("thal", (0.8, 0, 0), "Tl", size=(0.5, 0.5, 0.1), hot_=True, font_size=0.2)
     T.link_line((-0.6, 0), (0.5, 0), hot_=True, dashed=True, z=0.03)
-    rk.camera((-0.3, -1.6, 1.0), (0, 0, 0.15), lens=40)
+    rk.camera((-0.1, -2.8, 1.7), (0, 0, 0.15), lens=40)
     return exp_finish(out)
 
 
