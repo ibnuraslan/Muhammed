@@ -142,7 +142,7 @@ def evidence_ring(linked_ids=(), all_hot=False, ring=False):
     pos = {}
     for lab, i in items:
         a = 2 * math.pi * i / len(items) + math.pi / 2
-        r = 1.0 if ring else 1.4
+        r = 1.55 if ring else 1.4
         x, y = (math.cos(a) * r, math.sin(a) * r * 0.75) if ring else (-1.75 + (i % 3) * 1.75, 0.5 - (i // 3) * 1.0)
         pos[lab] = (x, y)
         hot_ = all_hot or lab in linked_ids
@@ -263,7 +263,7 @@ def s16(out):
 @shot("P8-17")
 def s17(out):
     evidence_ring(ring=True)
-    rk.camera((0, -2.8, 3.0), (0, 0, 0), lens=36)
+    rk.camera((0, -4.0, 4.0), (0, 0, 0), lens=36)
     return exp_finish(out)
 
 
@@ -289,7 +289,7 @@ def s19(out):
 @shot("P8-20")
 def s20(out):
     evidence_ring(linked_ids=("CAPS", "CAPPER", "BROWN BOTTLE"), ring=True)
-    rk.camera((0.3, -2.4, 2.6), (0, 0.1, 0), lens=36)
+    rk.camera((0.3, -3.8, 3.6), (0, 0.05, 0), lens=36)
     return exp_finish(out)
 
 
