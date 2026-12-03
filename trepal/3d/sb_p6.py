@@ -127,6 +127,7 @@ def p6_08(out):
     rk.point("street_lamp", (px + 4.0, py - 6.0, 4.5), 900, (1.0, 0.75, 0.45), 0.1)
     tape = rk.mat("police_tape", (0.75, 0.72, 0.5), 0.6)
     T.box("tape", (px + 0.2, py - 2.0, 0.95), (3.6, 0.01, 0.06), tape, rot=(0, math.radians(3), 0))
+    clear_view((px - 3.5, py - 8.5, 1.6), (px + 1.5, py, 1.2))
     rk.camera((px - 3.5, py - 8.5, 1.6), (px + 1.5, py, 1.2), lens=34)
     return finish(out, center=(px, py, 0), extent=10, luma=15, night=True)
 
