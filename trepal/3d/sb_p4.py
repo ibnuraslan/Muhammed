@@ -449,7 +449,7 @@ def p5_10(out):
             T.brown_bottle((sx + 0.02, sy - 0.5 + k * 0.28, z), accent=False)
     T.try_ph("chemistry_set", (sx, sy + 0.1, 0.78), rz=90, width=0.7)
     rk.spot("shelf_key", (-1.0, -0.8, 2.3), (sx, sy, 1.0), 320, (1.0, 0.85, 0.6), 40, 0.6, 0.1)
-    rk.camera((-0.9, -1.6, 1.5), (sx, sy, 0.95), lens=34)
+    rk.camera((-1.2, -0.9, 1.45), (sx, sy, 1.0), lens=38)
     return finish(out, center=(sx, sy, 0), extent=4, luma=20)
 
 
