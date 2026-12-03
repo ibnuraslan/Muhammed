@@ -529,3 +529,21 @@ def balance_scale(name, loc, s=1.0):
             o.append(cyl(name + f"_w{sx}{k}", (x - 0.03 + k * 0.03, 0, 0.235), (x - 0.03 + k * 0.03, 0, 0.27), 0.012, brass, 16))
     g = group(name, o, loc); g.scale = (s, s, s)
     return g
+
+
+def star_badge(name, loc, rz=0.0):
+    """Generic US marshal-style badge: a six-point star inside a ring, in an open wallet (no text)."""
+    brass = mat("badge_brass", (0.95, 0.72, 0.36), 0.16, 1.0); silver = mat("badge_silver", (0.85, 0.85, 0.83), 0.18, 1.0)
+    lea = mk.tex_mat("brown_leather", 1.2, tint=(0.3, 0.18, 0.1))
+    o = [box(name + "_leaf0", (-0.0505, 0, 0.003), (0.098, 0.075, 0.006), lea, bevel=0.0025),
+         box(name + "_leaf1", (0.0505, 0, 0.003), (0.098, 0.075, 0.006), lea, bevel=0.0025),
+         box(name + "_card", (0.0505, 0, 0.0066), (0.08, 0.052, 0.0008), mat("id_card2", (0.9, 0.86, 0.74), 0.55))]
+    ring = lathe(name + "_ring", [(0.022, 0.006), (0.027, 0.006), (0.027, 0.009), (0.022, 0.009), (0.022, 0.006)], silver, (-0.0505, 0, 0))
+    o.append(ring)
+    star = [((0.024 if k % 2 == 0 else 0.012) * math.cos(math.pi / 2 + k * math.pi / 6), (0.024 if k % 2 == 0 else 0.012) * math.sin(math.pi / 2 + k * math.pi / 6)) for k in range(12)]
+    o.append(_poly_obj(name + "_star", [(-0.0505 + x, y) for x, y in star], 0.006, 0.0095, silver))
+    for k in range(6):
+        a = math.pi / 2 + k * math.pi / 3
+        o.append(sphere(name + f"_ball{k}", (-0.0505 + 0.024 * math.cos(a), 0.024 * math.sin(a), 0.0095), 0.0022, silver))
+    o.append(lathe(name + "_seal", [(0.0, 0.0094), (0.008, 0.0094), (0.008, 0.0105), (0.0, 0.0108)], brass, (-0.0505, 0, 0)))
+    return group(name, o, loc, math.radians(rz))

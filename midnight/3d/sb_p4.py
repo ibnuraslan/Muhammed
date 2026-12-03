@@ -97,7 +97,7 @@ def s06():
     finish("P4-06", "macro")
 
 
-def exp_apt(hot_fn, cam=((0.0, 0.3, 9.5), (0.0, 0.6, 0.0)), lens=40):
+def exp_apt(hot_fn, cam=((0.0, 0.25, 11.5), (0.0, 0.5, 0.0)), lens=34):
     S = MS.apartment()
     g = gittinger(); g.hat.hide_render = True
     B.seat_on(g, 1.55, -0.6, 20, lean=10, ignore=("gittinger", "woman", "white"))
@@ -181,8 +181,10 @@ def s16():
     S = MS.apartment(obs=False)
     v = B.visitor(); B.seat_on(v, -0.65, -1.5, 90, lean=12, hands="lap")
     head = v.M @ v.h.bone_head("head")
-    v.reach("R", head + V((0.05, 0.1, 0.05)), out=0.8, back=0.1, hand_dir=(0, 0, 1)); v.grip("R", 0.35)
-    v.look(20, 0)
+    v.look(25, 0)
+    head = v.M @ v.h.bone_head("head")
+    fw = (v.M.to_3x3() @ V((0, -1, 0))).normalized()
+    v.reach("R", head + fw * 0.13 + V((0, 0, 0.02)), out=0.7, back=0.2); v.grip("R", 0.3)
     B.light_apt(key_target=(-0.65, -1.4, 1.1))
     mk.camera((0.9, -0.4, 1.35), (-0.62, -1.45, 1.05), lens=36)
     finish("P4-16")
@@ -245,10 +247,10 @@ def s21():
     mk.asset("vintage_microscope", (-1.4, 0.2, 0.2), height=0.45)
     for k in range(3):
         M2.flask(f"exf{k}", (-0.9 + k * 0.18, 0.2, 0.2), "erlenmeyer", fill=0.4, s=1.6)
-    r = C.official("researcher", tint=(0.75, 0.74, 0.7)); r.place((-1.1, -0.3, 0.2), 90); r.stand()
+    r = C.official("researcher", tint=(0.75, 0.74, 0.7)); r.place((-1.1, -0.3, 0.2), -90); r.stand()
     ch, _ = mk.asset("dining_chair_02", (0.9, 0.0, 0.2), rz=180, height=0.7)
     rec, _ = PR.recorder("ex_rec", (1.5, 0.1, 0.2), rz=200); rec.scale = (1.6, 1.6, 1.6)
-    w = B.white(); w.place((1.1, -0.35, 0.2), 90); w.stand()
+    w = B.white(); w.place((1.1, -0.35, 0.2), -90); w.stand()
     mk.commit()
     MS.explainerize(hot=w.objects() + [ch, rec] + list(ch.children_recursive) + list(rec.children_recursive))
     C.exp_stage((0.0, -4.2, 3.6), (0.0, 0.1, 0.6), lens=32)
@@ -263,24 +265,18 @@ def s22():
 
 
 def s23():
+    """Ill: the visitor slumped on the edge of the daybed, elbows on knees, head down."""
     S = MS.apartment(obs=False)
-    v = B.visitor()
-    import human as H
-    H.reset_pose(v.h)
-    v.place((2.35, 0.9, 0.5), 0)
-    v.h.arm.rotation_mode = 'XYZ'
-    v.commit = lambda: None
-    v.h.arm.matrix_world = mk.Matrix.Translation(V((2.42, 0.95, 0.62))) @ mk.Matrix.Rotation(math.radians(-90), 4, 'X') @ mk.Matrix.Rotation(math.radians(180), 4, 'Z')
-    P = __import__("poses")
-    P.arm_down(v.h, "L"); P.arm_down(v.h, "R")
-    B.light_apt(key_target=(2.4, 0.9, 0.8), fill=200)
-    mk.camera((0.6, -1.4, 1.8), (2.4, 0.9, 0.7), lens=30)
+    v = B.visitor(); B.seat_on(v, 2.3, 0.9, 180, lean=38, hands="lap", feet_fwd=0.45)
+    v.look(30, 0)
+    B.light_apt(key_target=(2.2, 0.9, 0.9), fill=220)
+    mk.camera((0.2, -0.9, 1.4), (2.2, 0.9, 0.75), lens=30)
     finish("P4-23")
 
 
 def s24():
     S = M2.hospital(patient=False); hosp_light()
-    C_ = mk.camera((2.2, -1.6, 1.5), (0.0, 1.0, 0.7), lens=26)
+    C_ = mk.camera((-1.8, -1.7, 1.6), (0.2, 1.0, 0.6), lens=26)
     finish("P4-24")
 
 
@@ -316,7 +312,7 @@ def s28():
 
 def s29():
     S = M2.hospital(patient=True); hosp_light()
-    d = C.official("doctor", tint=(1.25, 1.25, 1.22), years=50)
+    d = mk.Person("doctor", sex="m", outfit="suit", years=50, weight=0.55, colors=((0.82, 0.82, 0.8),))
     C.hold_clipboard(d, (0.95, 0.2), 150)
     mk.fig_lights((0.9, 0.3, 1.2), key=120, rim=160)
     mk.camera((1.8, -1.9, 1.6), (0.4, 0.8, 1.0), lens=30)

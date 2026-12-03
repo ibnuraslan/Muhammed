@@ -551,13 +551,17 @@ def senate(witness=True, audience=True):
 
 
 # ================================================================================================== HOSPITAL (1950s ward room)
+def M_fabric_blanket():
+    return mk.fabric("hosp_blanket", (0.72, 0.74, 0.7), rough=0.95, weave=300, bump=0.3)
+
+
 def hospital(patient=True):
     """A late-1950s hospital room: green tiled dado, white enamel iron bed with mattress, pillow and blanket, a folding
     privacy screen, an IV stand with a glass bottle, a bedside cabinet, cool window light."""
     S = {}
     tiles = mk.tex_mat("square_tiled_wall", 1.0, tint=(0.55, 0.7, 0.62)); plaster = mk.tex_mat("painted_plaster_wall", 1.5, tint=(0.85, 0.85, 0.8))
     lino = mk.tex_mat("old_linoleum_flooring_01", 1.5, tint=(0.62, 0.66, 0.6)); enamel = mat("enamel_white", (0.85, 0.85, 0.82), 0.3, coat=0.5)
-    linen = mat("linen", (0.86, 0.86, 0.82), 0.85); blanket = mk.tex_mat("quatrefoil_jacquard_fabric", 3.0, tint=(0.75, 0.75, 0.72))
+    linen = mat("linen", (0.86, 0.86, 0.82), 0.85); blanket = M_fabric_blanket()
     S["floor"] = box("hos_floor", (0, 0, -0.03), (6.0, 5.0, 0.06), lino)
     box("hos_wall_b_low", (0, 2.4, 0.6), (6.0, 0.15, 1.2), tiles); box("hos_wall_b_up", (0, 2.4, 2.0), (6.0, 0.15, 1.6), plaster)
     box("hos_wall_l_low", (-2.9, 0, 0.6), (0.15, 4.8, 1.2), tiles); box("hos_wall_l_up", (-2.9, 0, 2.0), (0.15, 4.8, 1.6), plaster)
@@ -694,3 +698,65 @@ def burn_drum(name, loc, fire=True):
             o.append(p)
         o.append(mk.point(name + "_firelight", (loc[0], loc[1], top + 0.3), 260, (1.0, 0.45, 0.12), radius=0.2))
     return root, o
+
+
+# ================================================================================================== COURT (federal courtroom, 2005 / 1957)
+def court(period="2005"):
+    """A US federal courtroom: raised judge's bench in light walnut, witness stand, two counsel tables, gallery
+    benches behind a bar rail, flags. period='1957' darkens the wood and warms the light."""
+    S = {}
+    tint = (0.75, 0.6, 0.45) if period == "2005" else (0.55, 0.4, 0.28)
+    panel = mk.tex_mat("wooden_panels", 1.4, tint=tint); wood = mk.tex_mat("wood_table_001", 1.5, tint=tint)
+    carpet = MS._street_grid(mat("court_carpet", (0.12, 0.14, 0.2) if period == "2005" else (0.18, 0.08, 0.07), 0.95), 0.85, block=0.45, line=0.01)
+    S["floor"] = box("court_floor", (0, 0, -0.03), (10.0, 10.0, 0.06), carpet)
+    box("court_wall_b", (0, 4.2, 2.3), (10.0, 0.2, 4.6), panel)
+    for k in range(7):
+        box(f"court_pil{k}", (-3.6 + k * 1.2, 4.07, 2.3), (0.2, 0.08, 4.6), wood, bevel=0.01)
+    box("court_bench_base", (0, 3.3, 0.25), (3.4, 1.2, 0.5), wood, bevel=0.01)
+    box("court_bench", (0, 3.0, 1.0), (3.0, 0.5, 1.0), wood, bevel=0.012)
+    box("court_bench_top", (0, 3.1, 1.52), (3.2, 0.8, 0.05), wood, bevel=0.01)
+    for k in range(6):
+        box(f"court_bench_pan{k}", (-1.25 + k * 0.5, 2.74, 1.0), (0.42, 0.02, 0.8), wood, bevel=0.015)
+    mk.asset("GreenChair_01", (0, 3.55, 0.5), rz=180, height=1.25, tint=(0.1, 0.08, 0.07))
+    S["gavel"] = [cyl("gavel_head", (-0.35, 3.0, 1.585), (-0.2, 3.0, 1.585), 0.025, wood), cyl("gavel_h", (-0.275, 3.0, 1.585), (-0.25, 2.8, 1.57), 0.008, wood)]
+    file_stack("court_papers", (0.4, 3.05, 1.545), n=2, rz=10)
+    box("court_witness", (2.2, 2.6, 0.5), (1.0, 0.9, 1.0), wood, bevel=0.01)
+    box("court_witness_top", (2.2, 2.25, 1.03), (1.05, 0.25, 0.05), wood, bevel=0.008)
+    mk.asset("dining_chair_02", (2.2, 2.75, 0.3), rz=180, height=0.95)
+    S["tables"] = []
+    for k, x in enumerate((-1.6, 1.6)):
+        conference_table(f"court_ct{k}", (x, 0.8, 0), L=1.8, W=0.8).rotation_euler.z = math.radians(90)
+        for c in (-0.45, 0.45):
+            mk.asset("dining_chair_02", (x + c, 0.25, 0), rz=180, height=0.95)
+        S["tables"].append((x, 0.8))
+    S["top"] = 0.76
+    for x in (-4.5, 4.5):
+        box(f"court_rail{x}", (x * 0.5, -0.35, 0.45), (4.4, 0.06, 0.9), wood, bevel=0.01)
+    for r in range(3):
+        for side in (-1, 1):
+            box(f"court_pew{r}{side}", (side * 2.2, -1.3 - r * 1.0, 0.45), (3.6, 0.5, 0.06), wood, bevel=0.01)
+            box(f"court_pewback{r}{side}", (side * 2.2, -1.1 - r * 1.0, 0.75), (3.6, 0.06, 0.6), wood, bevel=0.01)
+    S["flag"] = desk_flag("court_flag", (-2.2, 3.7, 0), h=2.6)
+    mats = set()
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith(("court_floor", "court_wall")):
+            for sl in o.material_slots:
+                mats.add(sl.material)
+    mk.fade_to_void([m for m in mats if m], center=(0, 1.5), r0=5.0, r1=8.0)
+    return S
+
+
+def home_kitchen():
+    """A plain 1999 kitchen corner: table with a checked cloth, coffee mug, folded newspaper, reading glasses,
+    window light."""
+    S = {}
+    S["floor"] = box("home_floor", (0, 0, -0.03), (5, 5, 0.06), mk.tex_mat("old_linoleum_flooring_01", 1.5, tint=(0.75, 0.72, 0.65)))
+    box("home_wall", (0, 1.6, 1.4), (5, 0.15, 2.8), mk.tex_mat("painted_plaster_wall", 1.5, tint=(0.85, 0.82, 0.72)))
+    S["table"], tm = mk.asset("dining_table", (0, 0.6, 0), height=0.76)
+    t = mk.dims(tm)[1].z; S["top"] = t
+    mk.lathe("mug", [(0.0, 0.0), (0.04, 0.0), (0.042, 0.1), (0.038, 0.1), (0.036, 0.01), (0.0, 0.01)], mat("mug", (0.75, 0.7, 0.6), 0.3, coat=0.6), (0.35, 0.45, t))
+    S["paper"] = PR.paper_sheet("newspaper", (0.0, 0.4, t + 0.004), 0.38, 0.5, img=os.path.join(mk.HERE, "data", "tex", "newspaper_blank.png"), rot=(0, 0, 0.15), curl=0.01)
+    S["glasses"], _ = mk.asset("round_spectacles", (0.05, 0.3, t + 0.005), rz=20, height=0.04)
+    mk.asset("dining_chair_02", (0, -0.2, 0), rz=0, height=0.95)
+    S["window_light"] = mk.area("home_win", (-2.0, 0.2, 2.0), (0, 0.5, 0.8), 1.5, 380, (1.0, 0.95, 0.85), shape='RECTANGLE', size_y=1.0)
+    return S

@@ -126,7 +126,7 @@ def s09():
     w.look(25, -40)
     B.light_apt(); B.light_obs(150)
     mk.spot("rec_kiss", rc + V((-0.6, -0.4, 0.9)), rc + V((0, 0, 0.17)), 40, (1.0, 0.8, 0.55), 25)
-    mk.camera((MX - 0.9, Y0 + 1.3, 1.9), rc + V((-0.15, 0, 0.3)), lens=26)
+    mk.camera((MX + 0.82, Y0 + 0.12, 1.5), rc + V((-0.35, 0.2, 0.2)), lens=22)
     finish("P3-09")
 
 
