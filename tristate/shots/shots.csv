@@ -144,55 +144,55 @@ P3-27,1:41.2,2.09,MRG,CIN,SLOW PUSH on a shelf,"A shelf of identical black plast
 P3-27b,1:43.3,2.09,MRG,CIN,WIDE of the shelf room,"The storage building: the row of black containers on the shelf, covered shapes on the floor.",,music drops; silence,and returning supposed ashes?
 P4-01,0:00.0,3.0,OFF,CIN,SLOW PUSH over a desk,"An investigator's desk at night: ledgers, invoices and funeral-home paperwork spread under a lamp; a figure turns a page (side-on).",,"paper, clock","As investigators work backward through the business,"
 P4-02,0:03.0,2.48,OFF,MAC,MACRO RACK along the files,"A row of manila folders; one older folder pulled half out, its tab blank.",,drawer slides,it becomes clear that February’s
-P4-02b,0:05.5,2.98,OFF,MAC,"MACRO, slide along","Cutaway: A row of manila folders; one older folder pulled half out, its tab blank.",,drawer slides,discovery was not the first warning.
+P4-02b,0:05.5,2.98,OFF,CIN,WIDE of the office,"The investigators' office at night: filing cabinets, one drawer open, the desk lamp the only light.",,drawer slides,discovery was not the first warning.
 P4-03,0:08.5,1.29,TSP,CIN,"SLOW CRANE DOWN, spring","The property in spring: green undergrowth, a fuel truck parked on the drive.","date(day=""APR"", year=""2001"")","birds, idle engine","In April 2001,"
 P4-04,0:09.8,1.84,TSP,CIN,OVER-SHOULDER PUSH,"A fuel driver stands frozen by the tree line, looking at dark tarp-covered shapes among the bushes (from behind).","phrase(text=""decomposing bodies"")","drone, flies far off",a fuel delivery driver
-P4-04b,0:11.6,1.84,TSP,CIN,"CUT CLOSER, side 3/4, drift R","Cutaway: A fuel driver stands frozen by the tree line, looking at dark tarp-covered shapes among the bushes (from behind).",,"drone, flies far off",reported seeing decomposing bodies.
+P4-04b,0:11.6,1.84,TSP,MAC,GROUND-LEVEL MACRO,"Ground level by the bushes: the edge of a dark tarp over a long shape, leaves on it.",,"drone, flies far off",reported seeing decomposing bodies.
 P4-05,0:13.4,1.84,OFF,CIN,TRACK past the counter,"A small company office: a manager on the phone at a counter (side-on), a fuel price board behind.",,"phone, hold music",His manager passed the
-P4-05b,0:15.3,1.84,OFF,CIN,"LOW ANGLE, crane up","Cutaway: A small company office: a manager on the phone at a counter (side-on), a fuel price board behind.",,"phone, hold music",information to the sheriff.
+P4-05b,0:15.3,1.84,OFF,MAC,MACRO on the desk,"The phone and message pad on the company counter, close.",,"phone, hold music",information to the sheriff.
 P4-06,0:17.1,1.71,OFF,MAC,MACRO SLIDE across a form,A complaint form being stamped and dropped into an out-tray marked only by its shape.,"phrase(text=""a regulatory issue"")",stamp thud,The matter was treated
-P4-06b,0:18.8,1.71,OFF,MAC,"MACRO, slide along",Cutaway: A complaint form being stamped and dropped into an out-tray marked only by its shape.,,stamp thud,as a regulatory issue
+P4-06b,0:18.8,1.71,OFF,CIN,SIDE ANGLE on the desk,"The desk from the side: the stamped form, the out-tray.",,stamp thud,as a regulatory issue
 P4-07,0:20.5,1.61,OFF,CIN,SLOW PULL-BACK,"The form in the tray, the office light switched off; darkness.",,"light switch, silence",rather than followed
-P4-07b,0:22.1,2.14,OFF,CIN,"REVERSE ANGLE, slow push","Cutaway: The form in the tray, the office light switched off; darkness.",,"light switch, silence",through with an investigation.
+P4-07b,0:22.1,2.14,OFF,CIN,"WIDE, lights out","The small office in darkness, only the window glow.",,"light switch, silence",through with an investigation.
 P4-08,0:24.3,1.29,TSP,CIN,FAST PUSH,"Autumn on the property: brown leaves, the same truck, the driver walking back toward the cab.","date(day=""NOV"", year=""2001"")",wind,"Seven months later,"
 P4-09,0:25.6,2.69,OFF,CIN,SLOW ORBIT,"A small federal field office front desk: a secretary takes a call, writing on a pad (side-on).","tag(text=""FBI FIELD OFFICE"")","phone, pen",the driver reported more bodies to
-P4-09b,0:28.3,3.13,OFF,CIN,"LOW ANGLE, crane up","Cutaway: A small federal field office front desk: a secretary takes a call, writing on a pad (side-on).",,"phone, pen",a secretary at a local FBI office.
+P4-09b,0:28.3,3.13,OFF,MAC,MACRO on the pad,"The secretary's message pad and pen on the desk, close.",,"phone, pen",a secretary at a local FBI office.
 P4-10,0:31.4,2.7,EXP,EXP,TOP-DOWN TRACK,"Blue-grey slab: a #E3FF00 line runs phone -> FBI desk -> EPA office -> sheriff's star, and loops back.",,"line draw, loop tick",The information went to the EPA
-P4-10b,0:34.1,2.7,EXP,EXP,"TOP-DOWN, slide to the next element","Cutaway: Blue-grey slab: a #E3FF00 line runs phone -> FBI desk -> EPA office -> sheriff's star, and loops back.",,"line draw, loop tick",and back to the sheriff’s department.
+P4-10b,0:34.1,2.7,EXP,EXP,CLOSE on the FBI office,"The FBI field office miniature, the #E3FF00 line passing it.",,"line draw, loop tick",and back to the sheriff’s department.
 P4-11,0:36.8,2.92,EXP,EXP,TOP-DOWN PUSH,"The loop closes and fades; only the crematory model remains lit, still working.",,tone,It did not produce the search
-P4-11b,0:39.7,3.4,EXP,EXP,"TOP-DOWN, push closer on the key object","Cutaway: The loop closes and fades; only the crematory model remains lit, still working.",,tone,that finally exposed the property in February.
+P4-11b,0:39.7,3.4,EXP,EXP,PULL-OUT,"The whole loop from above, every office dim except the crematory.",,tone,that finally exposed the property in February.
 P4-12,0:43.1,2.39,OFF,CIN,SLOW PUSH on a desk,A sheriff's office desk: a stack of message slips under a paperweight.,,clock,The warnings had reached authorities.
 P4-13,0:45.5,3.32,TSP,CIN,SLOW CRANE UP over the building,"The crematory at night, one window lit, a van backing up to the door.",,reverse beeper far off,They had not stopped the operation.
 P4-14,0:48.8,1.83,EXP,EXP,"TOP-DOWN, regulatory map",Blue-grey slab: licensed crematories as models inside a #E3FF00 outlined zone; Tri-State sits just outside the line.,,tone,Tri-State also occupied a
-P4-14b,0:50.6,2.28,EXP,EXP,"TOP-DOWN, slide to the next element",Cutaway: Blue-grey slab: licensed crematories as models inside a #E3FF00 outlined zone; Tri-State sits just outside the line.,,tone,gap in Georgia’s crematory rules.
+P4-14b,0:50.6,2.28,EXP,EXP,CLOSE outside the line,"Tri-State's miniature alone, just outside the #E3FF00 licensing line.",,tone,gap in Georgia’s crematory rules.
 P4-15,0:52.9,2.57,EXP,EXP,TOP-DOWN TRACK,"Small family figures connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",,ticks,Because it worked through funeral homes
-P4-15b,0:55.5,2.57,EXP,EXP,"TOP-DOWN, push closer on the key object","Cutaway: Small family figures connect to funeral homes only; Tri-State connects to funeral homes, never to a family.",,ticks,"rather than directly with the public,"
+P4-15b,0:55.5,2.57,EXP,EXP,CLOSE on the funeral homes,The small family figures beside the funeral-home miniatures.,,ticks,"rather than directly with the public,"
 P4-16,0:58.1,2.7,EXP,EXP,TOP-DOWN PUSH,Small inspector figures visit each crematory inside the zone; none walk to Tri-State.,,footstep ticks,it fell outside the licensing and
-P4-16b,1:00.8,2.7,EXP,EXP,"TOP-DOWN, slide to the next element",Cutaway: Small inspector figures visit each crematory inside the zone; none walk to Tri-State.,,footstep ticks,inspection requirements applied to other crematories.
+P4-16b,1:00.8,2.7,EXP,EXP,CLOSE on an inspector,A small inspector figure at a licensed crematory inside the zone.,,footstep ticks,inspection requirements applied to other crematories.
 P4-17,1:03.5,2.39,TSP,CIN,SLOW PUSH through trees,The crematory seen through dense pines from the road: almost hidden.,,wind,The business handling the bodies
-P4-17b,1:05.9,2.39,TSP,CIN,"LOW ANGLE, crane up",Cutaway: The crematory seen through dense pines from the road: almost hidden.,,wind,was precisely the part families
-P4-17c,1:08.2,2.39,TSP,CIN,"HIGH 3/4, slide L",Cutaway: The crematory seen through dense pines from the road: almost hidden.,,wind,were least likely to see.
+P4-17b,1:05.9,2.39,TSP,CIN,CLOSER through the trees,The crematory's roof and flue half hidden by pine trunks.,,wind,was precisely the part families
+P4-17c,1:08.2,2.39,TSP,CIN,HIGH OVER THE CANOPY,From above the pines: the buildings almost invisible in the woods.,,wind,were least likely to see.
 P4-18,1:10.6,2.52,TSP,CIN,LOW SLIDE over gravel,Ground level: survey stakes and string lines being set out across the yard.,,stake hammering,Now authorities have to examine
-P4-18b,1:13.2,2.52,TSP,CIN,"HIGH 3/4, slide L",Cutaway: Ground level: survey stakes and string lines being set out across the yard.,,stake hammering,it from the ground up.
+P4-18b,1:13.2,2.52,TSP,CIN,HIGH OVERHEAD,The yard from above: stakes and string lines set out across the gravel.,,stake hammering,it from the ground up.
 P4-19,1:15.7,1.84,TSP,CIN,TRACK behind a team,Recovery team in white coveralls walk a line across the woods with probes and rakes.,,"rakes in leaves, radio",Recovery teams search the
-P4-19b,1:17.5,1.84,TSP,CIN,"REVERSE ANGLE, slow push",Cutaway: Recovery team in white coveralls walk a line across the woods with probes and rakes.,,"rakes in leaves, radio",buildings and burial areas.
+P4-19b,1:17.5,1.84,TSP,MAC,MACRO in the leaves,"A probe and a rake working the leaf litter, close.",,"rakes in leaves, radio",buildings and burial areas.
 P4-20,1:19.4,2.57,MRG,CIN,CRANE DOWN over the tents,"The morgue camp grown: more tents, trailers, a mobile command vehicle, people moving between them.",,"generators, voices","The work brings in state investigators,"
 P4-21,1:21.9,2.39,MRG,CIN,SLOW TRACK along trailers,A row of white mobile units and refrigerated trailers under flood lights.,"tag(text=""DMORT"")",hum,medical examiners and federal assistance.
 P4-22,1:24.3,2.14,MRG,MAC,MACRO PUSH on an evidence bag,A sealed evidence bag with a chain-of-custody label on a steel table.,,seal rip,Each discovery has to become
-P4-22b,1:26.5,2.57,MRG,MAC,"MACRO, slide along",Cutaway: A sealed evidence bag with a chain-of-custody label on a steel table.,,seal rip,both evidence in a criminal case
+P4-22b,1:26.5,2.57,MRG,CIN,WIDE of the bench,The lab bench with the sealed evidence bag under the lamp.,,seal rip,both evidence in a criminal case
 P4-23,1:29.0,2.46,MRG,CIN,SLOW PUSH,"A covered gurney with a tag, a folded blanket placed over the bag by a worker.",,soft piano,"and a person who can,"
-P4-23b,1:31.5,3.44,MRG,CIN,"REVERSE ANGLE, slow push","Cutaway: A covered gurney with a tag, a folded blanket placed over the bag by a worker.",,soft piano,"if possible, be returned to a family."
+P4-23b,1:31.5,3.44,MRG,MAC,MACRO on the tag,"The manila tag on the gurney's covered bag, close.",,soft piano,"if possible, be returned to a family."
 P4-24,1:34.9,1.84,MRG,CIN,TRACK along a whiteboard,"A large whiteboard grid of numbered cases, most cells empty.",,marker squeak,Finding a body does
-P4-24b,1:36.8,1.84,MRG,CIN,"CUT CLOSER, side 3/4, drift R","Cutaway: A large whiteboard grid of numbered cases, most cells empty.",,marker squeak,not automatically identify it.
+P4-24b,1:36.8,1.84,MRG,MAC,MACRO on a filled cell,"One filled cell on the case board, close; the empty cells around it.",,marker squeak,not automatically identify it.
 P4-25,1:38.6,3.25,MRG,CIN,SLOW ORBIT around the tables,"Examination tent: three covered forms on tables of different sizes, workers moving between them.",,hum,The remains are in very different conditions.
 P4-26,1:41.9,2.82,MRG,MAC,MACRO RACK on a wristband,"A hospital ID wristband in a clear evidence bag; the text blank, the band lit warm.","phrase(text=""hospital identification tags"")",bag crinkle,Some still have hospital identification tags.
 P4-27,1:44.7,3.32,MRG,CIN,SLOW PULL-BACK,A closed body bag with only a number tag; we pull back into darkness.,,silence,Others have deteriorated far beyond recognition.
 P4-28,1:48.0,2.39,OFF,CIN,SLOW TRACK along a queue,"A family assistance centre: relatives at tables filling forms, a stack of folders.","tag(text=""FAMILY ASSISTANCE CENTRE"")","murmur, pens",Families supply descriptions and records.
 P4-29,1:50.4,2.39,LAB,MAC,MACRO SLIDE across x-rays,"Dental x-ray films clipped to a light box, glowing.",,light box hum,Dentists make dental records available.
 P4-30,1:52.8,2.14,LAB,CIN,SLOW PUSH,An examiner compares a family's folder with a case file side by side at a desk lamp.,,page turn,Investigators have to connect what
-P4-30b,1:54.9,2.57,LAB,CIN,"HIGH 3/4, slide L",Cutaway: An examiner compares a family's folder with a case file side by side at a desk lamp.,,page turn,a family knows about a person
+P4-30b,1:54.9,2.57,LAB,MAC,MACRO on the files,The family's folder and the case file side by side under the lamp.,,page turn,a family knows about a person
 P4-31,1:57.5,2.09,EXP,EXP,TOP-DOWN PUSH,"Blue-grey slab: a folder on one side, a numbered tag on the other; a #E3FF00 line tries to join them and stops halfway.",,"line draw, stop",with what remains of
-P4-31b,1:59.6,2.09,EXP,EXP,"TOP-DOWN, push closer on the key object","Cutaway: Blue-grey slab: a folder on one side, a numbered tag on the other; a #E3FF00 line tries to join them and stops halfway.",,"line draw, stop",that person at Tri-State.
+P4-31b,1:59.6,2.09,EXP,EXP,CLOSE on the gap,"Where the #E3FF00 line stops, short of the tag.",,"line draw, stop",that person at Tri-State.
 P5-01,0:00.0,3.32,LAK,CIN,SLOW CRANE DOWN over the water,"A small dark lake in the pines behind the property, mist on the surface.",,"water lap, birds",The search also reaches the lake.
 P5-02,0:03.3,1.29,LAK,CIN,TRACK with the boat,A small aluminium boat on the lake; a figure lowers a camera on a cable over the side.,,"cable reel, water",An underwater camera
 P5-03,0:04.6,2.27,LAK,MAC,MACRO: monitor in the boat,"A rugged field monitor in the boat showing a murky green blur (image only, nothing identifiable).",,camera hiss,has recorded something that appears

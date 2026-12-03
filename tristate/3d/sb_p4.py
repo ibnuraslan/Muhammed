@@ -19,11 +19,21 @@ def desk_papers(n=8, seed=1, area=((-0.3, 0.3), (0.5, 1.1)), z=0.772):
         T.box("paper", (x, y, z + i * 0.002), (0.21, 0.297, 0.0015), pm if i % 3 else mn, rot=(0, 0, rng.uniform(-0.5, 0.5)))
 
 
+def chair_back():
+    for o in list(bpy.data.objects):
+        if o.name.startswith("SchoolChair_01") and o.type == 'EMPTY' and o.parent is None:
+            o.location.y += 0.3
+    bpy.context.view_layer.update()
+
+
+SEAT = lambda: dict(seat=T.seat_at(0.4, 2.0), fwd=0.04, feet_fwd=0.32)
+
+
 def P4_01():
-    off(); desk_papers()
+    off(); chair_back(); desk_papers()
     T.model("book_encyclopedia_set_01", (-0.2, 1.15, 0.77), 0, height=0.2)
-    T.person("detective", None, -90, name="inv", seated=dict(seat=T.seat_at(0.4, 1.65)),
-             act=lambda st: (st.hand("L", (0.7, 0.8, 0.8), elbow=(0.8, 0.2, -0.6)), st.hand("R", (0.1, 0.8, 0.8), elbow=(0.8, 0.2, -0.6))))
+    T.person("detective", None, -90, name="inv", seated=SEAT(),
+             act=lambda st: (st.hand("L", (0.68, 1.12, 0.8), elbow=(0.8, 0.2, -0.6)), st.hand("R", (0.12, 1.12, 0.8), elbow=(0.8, 0.2, -0.6))))
     T.look((0.4, 1, 0.9), 4, **NIGHT)
     return dict(cams=[((2.4, -0.4, 1.4), (0.4, 1.0, 0.85), 32)])
 
@@ -35,7 +45,7 @@ def P4_02():
         T.box("folder_row", (-2.6 + i * 0.03, 1.55 + (0.18 if i == 6 else 0), 1.12), (0.012, 0.36, 0.26), mn)
     T.spot("drawer_light", (-2.2, 0.6, 1.8), (-2.45, 1.6, 1.12), 120, (1.0, 0.8, 0.5), 20)
     T.look((-2.5, 1.6, 1.1), 2, **NIGHT)
-    return dict(cams=[((-2.1, 0.9, 1.35), (-2.5, 1.65, 1.15), 45, 2.0)], luma=(10, 18))
+    return dict(cams=[((-2.1, 0.9, 1.35), (-2.5, 1.65, 1.15), 45, 2.0), ((1.8, -1.6, 1.6), (-2.4, 1.6, 1.0), 28)])
 
 
 def P4_03():
@@ -47,14 +57,18 @@ def P4_03():
 def P4_04():
     tsp(); stander("worker", (6.5, 8.0), 110, name="driver", look=(4.8, 11.0, 0.2))
     T.look((5, 9, 1), 8, sun_e=1.8, sun_dir=(30, 150))
-    return dict(cams=[((8.6, 5.2, 1.9), (4.6, 11.0, 0.3), 40, 4.0)])
+    return dict(cams=[((8.6, 5.2, 1.9), (4.6, 11.0, 0.3), 40, 4.0), ((3.4, 9.6, 0.4), (5.0, 10.4, 0.15), 40, 2.8)])
 
 
 def P4_05():
     off()
-    stander("official", (0.4, 1.45), 270, name="mgr", act=lambda st: st.hand("R", (0.2, 1.38, 1.65), elbow=(0.8, 0.1, -0.6)))
+    for o in list(bpy.data.objects):
+        if o.name.startswith("SchoolChair_01") and o.type == 'EMPTY' and o.parent is None and abs(o.location.y - 1.6) < 0.5:
+            for c in list(o.children_recursive) + [o]:
+                bpy.data.objects.remove(c, do_unlink=True)
+    stander("official", (0.4, 1.68), 270, name="mgr", act=lambda st: st.hand("R", (0.2, 1.6, 1.65), elbow=(0.8, 0.1, -0.6)))
     T.look((0.4, 1.3, 1.1), 4, fill=0.3, moon=0.3)
-    return dict(cams=[((-2.0, -0.6, 1.5), (0.4, 1.3, 1.2), 34)])
+    return dict(cams=[((-2.0, -0.6, 1.5), (0.4, 1.3, 1.2), 34), ((0.0, 0.1, 1.0), (-0.35, 0.55, 0.82), 50, 2.4)])
 
 
 def P4_06():
@@ -62,8 +76,9 @@ def P4_06():
     T.box("form", (0.35, 0.75, 0.774), (0.21, 0.297, 0.002), T.mat("paper", (0.78, 0.76, 0.7), 0.85))
     T.cyl("stamp", (0.4, 0.75, 0.83), 0.03, 0.1, T.mat("stamp_wood", (0.3, 0.2, 0.12), 0.6), verts=16)
     T.box("tray", (0.9, 0.95, 0.8), (0.3, 0.36, 0.06), T.mat("tray_black", (0.05, 0.05, 0.05), 0.5))
-    T.look((0.5, 0.8, 0.8), 2, fill=0.3, moon=0.3)
-    return dict(cams=[((0.05, 0.2, 1.0), (0.45, 0.8, 0.78), 45, 2.2)], luma=(11, 19))
+    T.spot("desk_pool", (0.1, 0.5, 1.6), (0.4, 0.8, 0.78), 120, (1.0, 0.72, 0.42), 30)
+    T.look((0.5, 0.8, 0.8), 2, fill=0.5, moon=0.4)
+    return dict(cams=[((0.05, 0.2, 1.0), (0.45, 0.8, 0.78), 45, 2.2), ((2.2, 0.0, 1.4), (0.5, 0.8, 0.8), 32)])
 
 
 def P4_07():
@@ -74,22 +89,22 @@ def P4_07():
         if o.type == 'LIGHT' and o.name.startswith("desk_lamp"):
             o.data.energy = 0.0
     T.look((0.9, 0.95, 0.8), 2, fill=0.08, moon=0.08)
-    return dict(cams=[((0.2, -0.2, 1.3), (0.9, 0.95, 0.8), 40)], luma=(5, 12))
+    return dict(cams=[((0.2, -0.2, 1.3), (0.9, 0.95, 0.8), 40), ((2.6, -1.8, 1.5), (0.0, 1.5, 1.0), 26)])
 
 
 def P4_08():
     tsp(); TS.propane_truck((-3.2, -11.0, 0), 80, lights=False, name="fuel_truck")
-    walker("worker", (-1.4, -8.6), 200, 0.4, name="driver")
+    walker("worker", (-0.5, -7.9), 200, 0.4, name="driver")
     T.look((-2, -9, 1), 10, sun_e=1.2, sun_dir=(10, 230))
     return dict(cams=[((2.6, -6.0, 1.6), (-2.2, -10.0, 1.3), 32)])
 
 
 def P4_09():
-    off()
-    T.person("civil", None, -90, name="secretary", seated=dict(seat=T.seat_at(0.4, 1.65)),
-             act=lambda st: (st.hand("R", (0.1, 0.9, 0.8), elbow=(0.8, 0.2, -0.6)), st.hand("L", (0.75, 0.7, 0.8), elbow=(0.8, 0.2, -0.6))))
+    off(); chair_back()
+    T.person("civil", None, -90, name="secretary", seated=SEAT(),
+             act=lambda st: (st.hand("R", (0.12, 1.12, 0.8), elbow=(0.8, 0.2, -0.6)), st.hand("L", (0.68, 1.1, 0.8), elbow=(0.8, 0.2, -0.6))))
     T.look((0.4, 1.2, 0.9), 4, fill=0.3, moon=0.3)
-    return dict(cams=[((2.6, 0.2, 1.3), (0.4, 1.2, 0.9), 32)])
+    return dict(cams=[((2.6, 0.2, 1.3), (0.4, 1.2, 0.9), 32), ((0.6, 0.3, 1.0), (0.1, 0.85, 0.8), 50, 2.4)])
 
 
 def warn_loop(hot_last=False):
@@ -98,7 +113,11 @@ def warn_loop(hot_last=False):
     bldg("fbi", (-1.0, 1.4, 0), 1.2, 0.9, 1.2, X.CLAY)
     bldg("epa", (1.6, 1.4, 0), 1.4, 0.9, 1.0, X.CLAY)
     star("sheriff", (3.4, -1.0, 0.0), 0.5, 0.12, X.CLAY)
-    X.crematory((0.0, -1.6, 0), 0.05, hot=hot_last)
+    X.crematory((0.0, -1.6, 0), 0.05, hot=False)
+    if hot_last:
+        for o in bpy.data.objects:
+            if o.name.startswith(("chimney", "chim_leg", "guy")) and o.type == 'MESH':
+                o.data.materials.clear(); o.data.materials.append(X.HOT)
     if not hot_last:
         for a, b in (((-3.0, -0.7), (-1.3, 1.0)), ((-0.4, 1.4), (0.9, 1.4)), ((2.3, 1.1), (3.2, -0.6)), ((3.0, -1.1), (0.8, -1.6))):
             X.line(a, b, z=0.03)
@@ -106,12 +125,12 @@ def warn_loop(hot_last=False):
 
 def P4_10():
     warn_loop(False)
-    return dict(cams=[((0, -4.8, 6.8), (0, 0.0, 0), 32)], luma=(20, 32), clip=False)
+    return dict(cams=[((0, -4.8, 6.8), (0, 0.0, 0), 32), ((-0.4, -0.6, 1.2), (-1.0, 1.4, 0.5), 40)], clip=False)
 
 
 def P4_11():
     warn_loop(True)
-    return dict(cams=[((0.2, -3.4, 3.4), (0.0, -1.4, 0.1), 40)], luma=(18, 30), clip=False)
+    return dict(cams=[((0.2, -3.4, 3.4), (0.0, -1.4, 0.1), 40), ((0, -4.8, 6.8), (0, 0, 0), 32)], clip=False)
 
 
 def P4_12():
@@ -119,7 +138,7 @@ def P4_12():
     T.model("office_notepads", (0.1, 0.65, 0.77), 10, height=0.04)
     T.model("stone_01", (0.1, 0.65, 0.81), 0, height=0.06)
     T.look((0.3, 0.8, 0.8), 2, **NIGHT)
-    return dict(cams=[((-0.5, 0.0, 1.1), (0.15, 0.7, 0.8), 45, 2.4)], luma=(10, 18))
+    return dict(cams=[((-0.5, 0.0, 1.1), (0.15, 0.7, 0.8), 45, 2.4)])
 
 
 def P4_13():
@@ -128,7 +147,7 @@ def P4_13():
     w = bpy.data.objects.get("win_glass")
     T.point("office_lit", (-9.2, -2.2, 1.6), 30, (1.0, 0.65, 0.3), soft=0.1)
     T.look((0, -5, 1), 14, fill=0.3, moon=0.4)
-    return dict(cams=[((-12, -20, 9), (0, -4, 1), 30)], luma=(9, 17))
+    return dict(cams=[((7.0, -19.0, 4.0), (-3.0, -5.0, 1.4), 30)])
 
 
 def zone_scene(inspectors=False, families=False):
@@ -156,22 +175,22 @@ def zone_scene(inspectors=False, families=False):
 
 def P4_14():
     zone_scene()
-    return dict(cams=[((0, -5.0, 7.0), (0, 0.2, 0), 34)], luma=(20, 32), clip=False)
+    return dict(cams=[((0, -5.0, 7.0), (0, 0.2, 0), 34), ((4.4, -2.6, 1.2), (3.6, -1.4, 0.2), 40)], clip=False)
 
 
 def P4_15():
     zone_scene(families=True)
-    return dict(cams=[((2.6, -3.0, 4.6), (2.8, 0.6, 0), 36)], luma=(20, 32), clip=False)
+    return dict(cams=[((3.0, -4.8, 4.6), (2.8, 0.1, 0), 32), ((2.0, -0.6, 0.9), (2.0, 1.2, 0.1), 40)], clip=False)
 
 
 def P4_16():
     zone_scene(inspectors=True)
-    return dict(cams=[((-1.6, -3.6, 4.8), (-1.2, 0.8, 0), 36)], luma=(20, 32), clip=False)
+    return dict(cams=[((-1.6, -3.6, 4.8), (-1.2, 0.8, 0), 36), ((-3.0, -0.4, 0.6), (-3.3, 0.8, 0.1), 45)], clip=False)
 
 
 def P4_17():
     tsp(); T.look((0, 0, 2), 14, **DUSK)
-    return dict(cams=[((-12.0, -26.0, 1.6), (0.0, 0.0, 2.5), 50, 4.0)])
+    return dict(cams=[((-12.0, -26.0, 1.6), (0.0, 0.0, 2.5), 50, 4.0), ((-6.0, -14.0, 1.6), (0.0, 0.0, 2.5), 40), ((-2.0, -30.0, 22.0), (0.0, -2.0, 0.0), 32)])
 
 
 def P4_18():
@@ -182,7 +201,7 @@ def P4_18():
         T.box("stake", (x, -5.0, 0.2), (0.04, 0.04, 0.4), wood)
     T.box("string", (1.0, -5.0, 0.36), (10, 0.004, 0.004), st)
     T.look((0, -5, 0.4), 6, **MORN)
-    return dict(cams=[((-5.0, -5.6, 0.25), (2.0, -4.9, 0.25), 32, 2.8)])
+    return dict(cams=[((-5.0, -5.6, 0.25), (2.0, -4.9, 0.25), 32, 2.8), ((7.0, -12.0, 3.4), (-1.0, -5.0, 0.4), 28)])
 
 
 def P4_19():
@@ -191,13 +210,13 @@ def P4_19():
         stander("tech", (x, y), 92, name=f"rec{i}", act=lambda st, x=x, y=y: st.hand("R", (x - 0.3, y + 0.55, 0.9), elbow=(0.7, 0.2, -0.8)))
         T.cyl(f"probe{i}", (x - 0.32, y + 0.7, 0.45), 0.01, 1.0, T.mat("probe_steel", (0.5, 0.5, 0.5), 0.3, 1.0), verts=6)
     T.look((-2, 16, 1), 10, **MORN)
-    return dict(cams=[((-9, 11, 1.8), (-1.5, 16.6, 1.0), 28)])
+    return dict(cams=[((-9, 11, 1.8), (-1.5, 16.6, 1.0), 28), ((3.0, 19.8, 1.5), (-3.0, 16.4, 0.7), 35)])
 
 
 def P4_20():
     mrg()
     TS.van((8.0, -6.0, 0), 160, color=(0.65, 0.65, 0.62), name="command")
-    for i, (x, y, hd) in enumerate(((4, -6, 120), (2.2, -7.5, 60), (-3.5, -6.8, 80), (6.0, -3.6, 200))):
+    for i, (x, y, hd) in enumerate(((4, -6, 120), (2.2, -7.5, 60), (-3.5, -6.8, 80), (1.2, -5.4, 200))):
         stander("tech" if i % 2 else "detective", (x, y), hd, name=f"m{i}")
     T.look((0, 0, 1), 16, fill=0.6, moon=0.5)
     return dict(cams=[((16, -18, 8), (0, 2, 0.5), 30)])
@@ -213,15 +232,17 @@ def P4_22():
     T.box("evbag", (0.3, 1.2, 0.925), (0.25, 0.35, 0.01), T.mat("evbag_clear", (0.8, 0.8, 0.8), 0.1, trans=0.7))
     T.box("evlabel", (0.3, 1.1, 0.932), (0.18, 0.08, 0.002), T.mat("label_white", (0.75, 0.73, 0.68), 0.8))
     T.box("evseal", (0.3, 1.36, 0.933), (0.22, 0.02, 0.002), T.mat("seal_red", (0.5, 0.03, 0.02), 0.5))
-    T.look((0.3, 1.2, 0.95), 2, fill=0.3, moon=0.3)
-    return dict(cams=[((0.6, 0.75, 1.15), (0.3, 1.2, 0.93), 50, 2.2)], luma=(11, 19))
+    TS.tag("ev_tag", (0.5, 1.15, 0.93), 20)
+    T.spot("ev_pool", (0.1, 0.8, 1.7), (0.3, 1.2, 0.93), 150, (1.0, 0.75, 0.45), 30)
+    T.look((0.3, 1.2, 0.95), 2, fill=0.4, moon=0.35)
+    return dict(cams=[((0.35, 0.45, 1.45), (0.33, 1.2, 0.93), 40, 2.8), ((2.0, -1.0, 1.6), (0.0, 1.3, 0.95), 30)])
 
 
 def P4_23():
     mrg()
     stander("tech", (-2.2, -3.2), 90, name="w", act=lambda st: (st.hand("R", (-2.0, -2.55, 0.95), elbow=(0.7, 0.2, -0.8)), st.hand("L", (-2.4, -2.55, 0.95), elbow=(0.7, 0.2, -0.8))))
     T.look((-2.2, -2, 1), 4, fill=0.4, moon=0.3)
-    return dict(cams=[((-0.2, -5.0, 1.5), (-2.2, -2.0, 0.9), 34)])
+    return dict(cams=[((-0.2, -5.0, 1.5), (-2.2, -2.0, 0.9), 34), ((-3.9, -2.3, 1.0), (-3.2, -1.4, 0.75), 50, 2.4)])
 
 
 def board(loc, cols=12, rows=6, filled=(), name="wb"):
@@ -241,7 +262,7 @@ def P4_24():
     mrg(); board((2.5, -6.5, 1.3), filled=[(0, 5), (1, 5), (3, 5), (0, 4), (6, 5)])
     T.box("wb_leg", (2.5, -6.5, 0.4), (3.0, 0.05, 0.05), T.mat("steel_pole", (0.5, 0.5, 0.48), 0.4, 1.0))
     T.look((2.5, -6.5, 1.3), 4, fill=0.5, moon=0.4)
-    return dict(cams=[((1.0, -9.2, 1.5), (2.6, -6.5, 1.3), 34)])
+    return dict(cams=[((1.0, -9.2, 1.5), (2.6, -6.5, 1.3), 34), ((4.8, -9.4, 0.9), (2.2, -6.5, 1.35), 30)])
 
 
 def P4_25():
@@ -249,29 +270,31 @@ def P4_25():
     for i, (x, hd) in enumerate(((-3.2, 0), (1.4, 180))):
         stander("tech", (x, 0.4), hd, name=f"ex{i}")
     T.look((-1, 0, 1), 6, fill=0.45, moon=0.35)
-    return dict(cams=[((3.6, -3.2, 2.4), (-1.0, 0.8, 0.8), 28)])
+    return dict(cams=[((0.0, -4.6, 2.6), (-1.0, 0.6, 0.7), 30)])
 
 
 def P4_26():
     lab()
-    T.box("evbag", (0.3, 1.2, 0.925), (0.22, 0.3, 0.01), T.mat("evbag_clear", (0.8, 0.8, 0.8), 0.1, trans=0.7))
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.04, minor_radius=0.006, location=(0.3, 1.2, 0.94))
-    wb = bpy.context.active_object; wb.name = "wristband"; wb.scale = (1.4, 1.0, 0.25)
-    wb.data.materials.append(T.mat("band_white", (0.75, 0.73, 0.68), 0.5))
-    T.spot("band_warm", (0.0, 0.9, 1.4), (0.3, 1.2, 0.94), 80, (1.0, 0.7, 0.4), 10)
-    T.look((0.3, 1.2, 0.95), 1.5, fill=0.25, moon=0.25)
-    return dict(cams=[((0.45, 0.95, 1.08), (0.3, 1.2, 0.94), 70, 2.0)], luma=(10, 18))
+    TS.body_bag("tagbag", (0.2, 1.3, 0), 0, L=1.9, z0=0.93)
+    band = T.mat("band_white", (0.72, 0.74, 0.76), 0.5)
+    T.box("wristband", (0.53, 0.55, 0.933), (0.24, 0.022, 0.002), band, rot=(0, 0, 0.35), bevel=0.0008)
+    T.box("wb_label", (0.5, 0.54, 0.935), (0.06, 0.03, 0.002), T.mat("label_white", (0.85, 0.83, 0.78), 0.8), rot=(0, 0, 0.35))
+    for k in range(5):
+        T.cyl("wb_hole", (0.6 + k * 0.015 * 0.94, 0.575 + k * 0.015 * 0.34, 0.934), 0.002, 0.003, T.mat("hole_dark", (0.05, 0.05, 0.05), 0.5), verts=8)
+    T.spot("band_warm", (0.5, 0.3, 1.5), (0.45, 0.55, 0.94), 220, (1.0, 0.7, 0.4), 30)
+    T.look((0.3, 1.0, 0.95), 2.5, fill=0.35, moon=0.3)
+    return dict(cams=[((0.78, 0.22, 1.18), (0.42, 0.55, 0.94), 45, 3.2)])
 
 
 def P4_27():
     mrg(); T.look((-2.2, 1.2, 1), 4, fill=0.3, moon=0.25)
-    return dict(cams=[((-2.3, -0.3, 1.25), (-2.2, 1.2, 0.85), 40, 2.4)], luma=(10, 18))
+    return dict(cams=[((-2.3, -0.3, 1.25), (-2.2, 1.2, 0.85), 40, 2.4)])
 
 
 def P4_28():
-    off()
-    T.person("civil", None, -90, name="relA", seated=dict(seat=T.seat_at(0.4, 1.65)),
-             act=lambda st: st.hand("R", (0.25, 0.8, 0.8), elbow=(0.8, 0.2, -0.6)))
+    off(); chair_back()
+    T.person("civil", None, -90, name="relA", seated=SEAT(),
+             act=lambda st: st.hand("R", (0.25, 1.12, 0.8), elbow=(0.8, 0.2, -0.6)))
     desk_papers(3, seed=5)
     T.look((0.4, 1.2, 0.9), 4, fill=0.3, moon=0.3)
     return dict(cams=[((-1.8, -0.6, 1.5), (0.4, 1.2, 0.9), 30)])
@@ -281,9 +304,15 @@ def P4_29():
     lab()
     T.box("lightbox", (0, 2.9, 1.6), (1.4, 0.06, 0.6), T.emission("lightbox_e", (0.9, 0.95, 1.0), 6.0))
     for i in range(4):
-        T.box("xray", (-0.5 + i * 0.33, 2.86, 1.6), (0.3, 0.01, 0.4), T.mat("xray_film", (0.05, 0.06, 0.07), 0.2, alpha=0.8))
+        x0 = -0.5 + i * 0.33
+        T.box("xray", (x0, 2.86, 1.6), (0.3, 0.01, 0.4), T.mat("xray_film", (0.05, 0.06, 0.07), 0.2, alpha=0.8))
+        tooth = T.mat("xray_tooth", (0.55, 0.57, 0.6), 0.4)
+        for row, zc in ((1, 1.68), (-1, 1.52)):
+            for k in range(8):
+                a = (k - 3.5) / 3.5
+                T.box("xray_t", (x0 + a * 0.11, 2.854, zc - row * 0.04 * a * a), (0.022, 0.004, 0.05), tooth, bevel=0.006)
     T.look((0, 2.8, 1.6), 3, fill=0.2, moon=0.2)
-    return dict(cams=[((-0.9, 1.9, 1.55), (0.0, 2.9, 1.6), 40, 2.4)], luma=(12, 20))
+    return dict(cams=[((-0.9, 1.9, 1.55), (0.0, 2.9, 1.6), 40, 2.4)])
 
 
 def P4_30():
@@ -292,12 +321,19 @@ def P4_30():
     stander("tech", (-0.1, 0.55), 90, name="examiner", look=(-0.1, 1.3, 0.92),
             act=lambda st: (st.hand("R", (0.15, 1.1, 0.95), elbow=(0.7, 0.2, -0.8)), st.hand("L", (-0.35, 1.1, 0.95), elbow=(0.7, 0.2, -0.8))))
     T.look((0, 1, 1), 4, fill=0.3, moon=0.3)
-    return dict(cams=[((1.8, -0.8, 1.6), (-0.1, 1.1, 1.0), 34)])
+    return dict(cams=[((1.8, -0.8, 1.6), (-0.1, 1.1, 1.0), 34), ((1.2, 0.2, 1.8), (-0.1, 1.25, 0.95), 32)])
 
 
 def P4_31():
     X.slab((6, 4))
-    T.box("exp_folder", (-1.4, 0, 0.02), (0.6, 0.8, 0.04), X.CLAY, bevel=0.01)
-    TS.tag("exp_tag", (1.4, 0, 0.1)); bpy.data.objects["exp_tag"].scale = (5, 5, 5)
-    X.line((-1.0, 0), (0.1, 0), z=0.03)
-    return dict(cams=[((0, -2.4, 3.0), (0, 0.1, 0.1), 40)], luma=(20, 32), clip=False)
+    T.box("exp_folder", (-1.6, 0.2, 0.02), (0.6, 0.8, 0.04), X.CLAY, bevel=0.01)
+    T.box("exp_folder2", (-1.5, 0.15, 0.06), (0.6, 0.8, 0.04), X.CLAY, bevel=0.01, rot=(0, 0, 0.15))
+    T.box("exp_film", (-1.6, -0.8, 0.02), (0.5, 0.35, 0.01), X.CLAY, bevel=0.005)
+    X.figure("civil", (-2.2, 0.9, 0), 0, scale=0.45, name="famfig")
+    TS.body_bag("exp_bag", (1.5, 0.0, 0), 90, L=1.9, z0=0.02)
+    for o in bpy.data.objects:
+        if o.name.startswith("exp_bag") and o.type == 'MESH':
+            o.data.materials.clear(); o.data.materials.append(X.CLAY)
+    TS.tag("exp_tag", (1.5, -0.85, 0.08), accent=True); bpy.data.objects["exp_tag"].scale = (2, 2, 2)
+    X.line((-1.2, 0.0), (0.9, 0.0), z=0.03)
+    return dict(cams=[((0, -3.6, 3.6), (0, 0.1, 0.1), 34), ((1.2, -2.8, 1.5), (-0.3, 0.3, 0.25), 32)], clip=False)

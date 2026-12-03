@@ -582,3 +582,26 @@ BALT.update({
     "P3-26b": dict(kind="EXP", cam="CLOSE on the hearses", act="The line of hearse miniatures on the road, close."),
     "P3-27b": dict(kind="CIN", cam="WIDE of the shelf room", act="The storage building: the row of black containers on the shelf, covered shapes on the floor."),
 })
+
+BALT.update({
+    "P4-02b": dict(kind="CIN", cam="WIDE of the office", act="The investigators' office at night: filing cabinets, one drawer open, the desk lamp the only light."),
+    "P4-04b": dict(kind="MAC", cam="GROUND-LEVEL MACRO", act="Ground level by the bushes: the edge of a dark tarp over a long shape, leaves on it."),
+    "P4-05b": dict(kind="MAC", cam="MACRO on the desk", act="The phone and message pad on the company counter, close."),
+    "P4-06b": dict(kind="CIN", cam="SIDE ANGLE on the desk", act="The desk from the side: the stamped form, the out-tray."),
+    "P4-07b": dict(kind="CIN", cam="WIDE, lights out", act="The small office in darkness, only the window glow."),
+    "P4-09b": dict(kind="MAC", cam="MACRO on the pad", act="The secretary's message pad and pen on the desk, close."),
+    "P4-10b": dict(kind="EXP", cam="CLOSE on the FBI office", act="The FBI field office miniature, the #E3FF00 line passing it."),
+    "P4-11b": dict(kind="EXP", cam="PULL-OUT", act="The whole loop from above, every office dim except the crematory."),
+    "P4-14b": dict(kind="EXP", cam="CLOSE outside the line", act="Tri-State's miniature alone, just outside the #E3FF00 licensing line."),
+    "P4-15b": dict(kind="EXP", cam="CLOSE on the funeral homes", act="The small family figures beside the funeral-home miniatures."),
+    "P4-16b": dict(kind="EXP", cam="CLOSE on an inspector", act="A small inspector figure at a licensed crematory inside the zone."),
+    "P4-17b": dict(kind="CIN", cam="CLOSER through the trees", act="The crematory's roof and flue half hidden by pine trunks."),
+    "P4-17c": dict(kind="CIN", cam="HIGH OVER THE CANOPY", act="From above the pines: the buildings almost invisible in the woods."),
+    "P4-18b": dict(kind="CIN", cam="HIGH OVERHEAD", act="The yard from above: stakes and string lines set out across the gravel."),
+    "P4-19b": dict(kind="MAC", cam="MACRO in the leaves", act="A probe and a rake working the leaf litter, close."),
+    "P4-22b": dict(kind="CIN", cam="WIDE of the bench", act="The lab bench with the sealed evidence bag under the lamp."),
+    "P4-23b": dict(kind="MAC", cam="MACRO on the tag", act="The manila tag on the gurney's covered bag, close."),
+    "P4-24b": dict(kind="MAC", cam="MACRO on a filled cell", act="One filled cell on the case board, close; the empty cells around it."),
+    "P4-30b": dict(kind="MAC", cam="MACRO on the files", act="The family's folder and the case file side by side under the lamp."),
+    "P4-31b": dict(kind="EXP", cam="CLOSE on the gap", act="Where the #E3FF00 line stops, short of the tag."),
+})
