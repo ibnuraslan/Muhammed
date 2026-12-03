@@ -11,7 +11,7 @@ SHOTS = [
  ("P7-04", "After drinking at an office Christmas party,", "cine", "PARTY",
   "The federal office decked for Christmas: garlands, a small tree, colleagues with drinks", "Party", "", "party chatter, carols on radio"),
  ("P7-05", "he experiences what he later describes as paranoia.", "cine", "PARTY",
-  "Ritchie alone at the window, dutch angle, the party blurred behind", "Paranoia", "", "sound warps"),
+  "Ritchie alone by the wall, one hand at his temple, dutch angle", "Paranoia", "", "sound warps"),
  ("P7-06", "That night, he retrieves two guns from work", "macro", "OFFICE",
   "Macro: an open desk drawer with two service pistols lying in it (no hands, no action)", "Guns in a drawer", "", "drawer"),
  ("P7-07", "and attempts to rob a bar.", "cine", "BAR",

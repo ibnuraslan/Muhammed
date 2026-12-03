@@ -89,8 +89,9 @@ def s05():
     mk.hide(["col2"])   # keep the colleague out of the foreground
     r = ritchie(); r.place((-1.75, 1.75, 0), 60); r.stand(weight="R"); r.look(-6, -25)
     fw, lf, base = V((0.5, 0.866, 0)), V((-0.866, 0.5, 0)), V((-1.75, 1.75, 0.8))
-    r.reach("L", base + lf * 0.25 + fw * 0.04, out=0.8, back=0.1); r.grip("L", 0.35)
-    r.reach("R", base - lf * 0.25 + fw * 0.04, out=0.8, back=0.1); r.grip("R", 0.35)
+    # one hand at his temple, the other hanging at his side in front of the thigh (never behind the body)
+    r.reach("R", V((-1.75, 1.75, 0)) - lf * 0.13 + fw * 0.06 + V((0, 0, 1.6)), out=0.9, back=-0.2); r.grip("R", 0.4)
+    r.reach("L", base + lf * 0.2 + fw * 0.1, out=0.8, back=-0.1); r.grip("L", 0.3)
     mk.fig_lights((-1.75, 1.75, 1.3), key=160, rim=260)
     mk.camera((-0.1, -0.2, 1.6), (-1.75, 1.75, 1.15), lens=28, fstop=2.8, roll=12)
     finish("P7-05")

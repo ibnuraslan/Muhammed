@@ -8,3 +8,6 @@
   cabinet, P7-06 pistols scaled up and chairs cleared, P7-10/11 reframed past the chair, P7-16/17/20 brighter
   document grade with a visible highlight on the diary line, P7-22 the balance now tips (lighter pan up).
 - Self-check: no foreground heads; never more than two macros or two similar shots in a row.
+
+- Hub fix: P7-05 Ritchie now has one hand at his temple, the other at his side (no hands behind the body).
+- P8 checked: no arms or hands behind any body.

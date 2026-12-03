@@ -76,6 +76,7 @@ def s04():
 def s05():
     """Hands only: Gottlieb's hands (light grey sleeves) resting on a closed folder at the meeting table."""
     S = meeting()
+    drop(S, "off0", "off2", "off3", "off4", "earman", "helms")   # no out-of-focus heads behind the hands
     t = S["top"]; g = S["people"]["gottlieb"]
     M2.file_stack("g_folder", (-0.27, 0.4, t), n=1, rz=90)
     g.reach("R", V((-0.33, 0.22, t + 0.035)), out=0.8); g.grip("R", 0.3)
@@ -215,6 +216,7 @@ def s20():
 
 def s21():
     S = meeting(lean=18)
+    drop(S, "off0", "off3", "gottlieb", "off4")   # nearest officials out of the low angle (no foreground heads)
     t = S["top"]
     for k in range(3):
         M2.file_stack(f"high{k}", (-0.15 + k * 0.15, 0.5, t + 0.004 + k * 0.0), n=8 + k * 2, rz=k * 6)

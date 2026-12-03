@@ -14,3 +14,5 @@
   of Helms down the table, P5-07 a clean two-shot. Foreground heads removed from P5-10 and P5-13.
 - Macro run P5-23..26 broken: P5-25 is now Gottlieb at the lab bench over an empty pill tin.
 - P5-29/30: camera raised so White's head no longer sits in the bottom of frame.
+
+- Hub follow-up: P5-05 and P5-21 cleared of out-of-focus heads.
