@@ -315,7 +315,7 @@ def p4_21(out):
 def p5_01(out):
     carr, trep = alt_world()
     day((0, 0), elev=50, azim=-80)
-    rk.camera((-30, -36, 34), (2, 0, 0), lens=32)
+    rk.camera((-22, -28, 40), (2, -1, 0), lens=34)
     return finish(out, center=(0, 0, 0), extent=30, luma=30)
 
 
