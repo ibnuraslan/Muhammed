@@ -162,23 +162,36 @@ def s11(out):
 def s12(out):
     D = T.doj_office()
     x, y, z = D["desk"]
-    rk.camera((x + 0.35, y - 0.5, 1.1), (x, y - 0.1, 0.78), lens=50, fstop=4.0)
+    for o in bpy.data.objects:            # the closed report becomes an open bound report with a page mid-turn
+        if o.name == "report":
+            o.hide_render = True
+    from sb_p6 import booklet_open
+    booklet_open((0.1, 0.9, 0.77))
+    pg = T.img_mat("booklet_page.png", 0.7, "rp_turn")
+    T.plane_uv("page_turn", (0.13, 0.9, 0.86), (0.19, 0.27), pg, rot=(0, math.radians(-55), 0))
+    rk.spot("rep_key", (0.5, 0.3, 1.5), (0.1, 0.9, 0.78), 160, (1.0, 0.92, 0.8), 35, 0.6, 0.1)
+    rk.camera((0.1, 0.38, 1.18), (0.1, 0.92, 0.78), lens=45, fstop=4.0)
     return finish(out, center=(x, y, 0.8), extent=2, luma=20)
 
 
 @shot("P9-14")
 def s14(out):
+    """An expert witness in a suit stands beside a chart easel in the well, pointing to it; seen from the gallery."""
     C = T.courtroom()
-    wx, wy, _ = C["witness"]
-    w = tk.Fig("expert", "man", "suit")
-    tk.chair((wx, wy + 0.2), -90, aid="painted_wooden_chair_02")
-    tk.seat(w, (wx, wy + 0.2, 0.45), -90, lean=4, look=(wx - 1.4, wy - 0.6, 1.3))
-    w_ = w
-    T.box("easel_chart", (wx - 1.5, wy - 0.4, 1.3), (0.7, 0.04, 0.9), rk.mat("chart_board", (0.8, 0.78, 0.72), 0.7), rot=(math.radians(-8), 0, math.radians(20)))
-    for i in range(3):
-        T.cyl("easel_leg", (wx - 1.5 + (i - 1) * 0.3, wy - 0.3 + (0.3 if i == 1 else 0), 0), (wx - 1.5, wy - 0.38, 1.7), 0.015, rk.mat("easel", (0.4, 0.3, 0.2), 0.6))
-    rk.camera((wx - 3.0, wy - 6.0, 1.9), (wx - 0.6, wy, 1.2), lens=40)
-    return finish(out, center=(wx, wy, 0), extent=6, fig_target=(wx, wy, 1.1), luma=15)
+    ex, ey = 1.0, 2.2
+    board = Vector((ex - 0.75, ey, 1.35))
+    T.box("easel_chart", tuple(board), (0.75, 0.03, 0.95), rk.mat("chart_board", (0.84, 0.83, 0.78), 0.7))
+    gm = rk.mat("chart_bar", (0.3, 0.32, 0.35), 0.6)
+    for k, h in enumerate((0.25, 0.4, 0.62)):       # a simple bar chart on the board (no words)
+        zc = 1.0 + h / 2
+        T.box("chart_bar", (board.x - 0.22 + k * 0.22, board.y - 0.02, zc), (0.12, 0.006, h), gm)
+    for dx, dy in ((-0.3, 0.1), (0.3, 0.1), (0.0, 0.4)):
+        T.cyl("easel_leg", (board.x + dx, board.y + dy, 0), (board.x, board.y + 0.05, 1.85), 0.015, rk.mat("easel", (0.4, 0.3, 0.2), 0.6))
+    w = tk.Fig("expert", "man", "suit").place((ex, ey - 0.2, 0), 160).stand(weight="R", look=(5, -20))
+    w.reach("R", (board.x + 0.3, board.y - 0.15, 1.5))
+    court_people(C, gallery=True, jury=False)
+    rk.camera((-0.4, -1.4, 2.6), (0.5, 2.2, 1.2), lens=36)
+    return finish(out, center=(0, 1, 0), extent=7, fig_target=(ex, ey, 1.2), luma=18)
 
 
 @shot("P9-15")
@@ -222,15 +235,18 @@ def s18(out):
     T.box("bar_court", (0.4, 0, 0.55), (0.4, 0.4, 1.1), T.mat("seldom_yellow_exp", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6))
     T.tile("l1", (-0.4, -0.45, 0), "REPORT", size=(0.6, 0.2, 0.04), dim=True, font_size=0.07)
     T.tile("l2", (0.4, -0.45, 0), "TESTIMONY", size=(0.6, 0.2, 0.04), hot_=True, font_size=0.06)
-    rk.camera((0.3, -2.4, 1.3), (0, 0, 0.5), lens=38)
+    rk.camera((0.3, -3.4, 1.6), (0, 0, 0.5), lens=38)
     return exp_finish(out)
 
 
 @shot("P9-19")
 def s19(out):
     T.prison_ext()
-    rk.camera((-12, -24, 4.0), (2, 4, 4.0), lens=30)
-    return finish(out, center=(0, 2, 0), extent=26, luma=12, night=True)
+    rk.world_color((0.03, 0.04, 0.07), 1.0)
+    T.sky_backdrop(center=(0, 0), dist=80, warm=(0.25, 0.22, 0.25), cool=(0.04, 0.05, 0.1), strength=1.0)
+    rk.spot("flood", (-6, -12, 12), (0, 8, 4), 9000, (0.9, 0.95, 1.0), 45, 0.6, 0.5)
+    rk.camera((-12, -24, 3.0), (2, 4, 5.0), lens=30)
+    return finish(out, center=(0, 2, 0), extent=26, luma=16, night=True)
 
 
 # ================================================================================================ PART 10
