@@ -125,8 +125,10 @@ def p6_08(out):
     rk.world_color((0.03, 0.04, 0.07), 1.0)
     W = carr["world"]; px, py, pz = carr["porch"]
     rk.point("street_lamp", (px + 4.0, py - 6.0, 4.5), 900, (1.0, 0.75, 0.45), 0.1)
-    tape = rk.mat("police_tape", (0.75, 0.72, 0.5), 0.6)
-    T.box("tape", (px + 0.2, py - 2.0, 0.95), (3.6, 0.01, 0.06), tape, rot=(0, math.radians(3), 0))
+    tape = rk.mat("police_tape", (0.85, 0.72, 0.08), 0.5)
+    T.box("tape", (px + 0.2, py - 2.0, 0.95), (3.6, 0.01, 0.07), tape, rot=(0, math.radians(3), 0))
+    for x in (px - 1.6, px + 2.0):        # stakes holding the tape across the porch front
+        T.box("tape_stake", (x, py - 2.0, 0.5), (0.04, 0.04, 1.0), rk.mat("stake", (0.4, 0.35, 0.28), 0.8))
     clear_view((px - 3.5, py - 8.5, 1.6), (px + 1.5, py, 1.2))
     rk.camera((px - 3.5, py - 8.5, 1.6), (px + 1.5, py, 1.2), lens=34)
     return finish(out, center=(px, py, 0), extent=10, luma=15, night=True)

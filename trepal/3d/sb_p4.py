@@ -40,7 +40,7 @@ def clear_view(cam, tgt, r=1.6, keep=3.0):
         bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
         c = sum(bb, Vector()) / 8
         t = max(0.0, min(L, (c - cam).dot(u)))
-        if o.name.startswith(("carr", "trepal", "tgarage", "road", "sand", "drive")):
+        if o.name.startswith(("carr", "trepal", "tgarage", "road", "sand", "drive", "tape", "keep_")):
             continue
         if (c - (cam + u * t)).length < r + 0.5 * max((p - c).length for p in bb) and (c - tgt).length > keep:
             o.hide_render = True
