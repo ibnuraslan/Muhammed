@@ -418,8 +418,8 @@ def s28(out):
     x, y, z = K["counter"]
     T.cola_bottle("bottle", (x + 0.3, y - 0.05, z), fill=0.9)
     T.glass_tumbler("tumbler", (x + 0.05, y - 0.15, z))
-    p = tk.Fig("fam", "woman", "w_casual").place((x + 0.55, y - 0.55, 0), 170).stand(lean=12, weight="R", look=(30, 10))
-    p.reach("R", (x + 0.32, y - 0.07, z + 0.12), elbow=(0.6, 0.3, -1))
+    p = tk.Fig("fam", "woman", "w_casual").place((x + 0.55, y - 0.55, 0), 170).stand(lean=3, weight="R", look=(14, 12))
+    p.reach("R", (x + 0.33, y - 0.05, z + 0.11), elbow=(0.6, 0.3, -1))
     import poses as PO
     PO.grip(p.h, "R", 0.85)
     bpy.context.view_layer.update()
