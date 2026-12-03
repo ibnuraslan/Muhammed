@@ -161,7 +161,7 @@ PARTS[2] = dict(title="The illness", shots=[
       "A white hospital pillow; a few strands of hair on it (no face, no head in frame).", "", "silence"),
     S("making a distinctive clue", "EXP", "EXP", "TOP-DOWN slab, timeline",
       "A day-by-day timeline strip: 'exposure' at day 0, symptoms at day 1–3, hair loss far right at week 2–3, lit #E3FF00.",
-      'label("exposure"); label("hair loss: weeks later")', "tick track"),
+      'label("exposure: day 0"); label("symptoms: days 1\u20133"); label("hair loss: weeks later")', "tick track"),
     S("already seriously ill.", "HOS", "CIN", "PULL BACK through the ward door",
       "Peggy's bed (wide); a nurse adjusts the IV, Pye in the chair.", "", "monitor"),
     S("the moment of exposure.", "EXP", "EXP", "TOP-DOWN slab, the timeline slides",
