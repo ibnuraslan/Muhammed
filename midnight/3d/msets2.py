@@ -1,0 +1,414 @@
+"""Midnight sets, part 2+: LAB (1950s research lab), OFFICE (CIA office / deputy director's office / meeting room),
+INTERRO (interrogation room), MAPUS / MAPW (3D US and world maps), and period props reused across the film
+(filing cabinets, typewriter, rotary telephone, cathedral radio, desk flag, glassware)."""
+import math, json, os, random
+import bpy, bmesh
+from mathutils import Vector
+import mk, props as PR, msets as MS
+from mk import V, box, cyl, mat, plane, lathe, sphere, group
+
+
+# ================================================================================================== period props
+def flask(name, loc, kind="erlenmeyer", fill=0.35, liq=(0.55, 0.75, 0.85), s=1.0):
+    g = mk.glass(name + "_g", (0.95, 0.96, 0.95), 0.01)
+    if kind == "erlenmeyer":
+        prof = [(0.0, 0.0), (0.06, 0.0), (0.062, 0.006), (0.022, 0.13), (0.02, 0.17), (0.023, 0.175), (0.0195, 0.175), (0.0175, 0.13), (0.056, 0.008), (0.0, 0.006)]
+    elif kind == "beaker":
+        prof = [(0.0, 0.0), (0.04, 0.0), (0.041, 0.005), (0.042, 0.11), (0.046, 0.115), (0.04, 0.113), (0.038, 0.006), (0.0, 0.004)]
+    else:  # reagent bottle
+        prof = [(0.0, 0.0), (0.035, 0.0), (0.036, 0.005), (0.036, 0.1), (0.016, 0.12), (0.014, 0.14), (0.0, 0.14)]
+        g = mk.glass(name + "_amber", (0.55, 0.28, 0.08), 0.03)
+    o = [lathe(name, [(r * s, z * s) for r, z in prof], g, loc)]
+    if fill and kind != "bottle":
+        top = 0.006 + fill * (0.1 if kind == "beaker" else 0.08)
+        rr = 0.036 if kind == "beaker" else 0.05 - 0.25 * top
+        o.append(lathe(name + "_l", [(0.0, 0.007 * s), (rr * s, 0.007 * s), (rr * s * 0.98, top * s), (0.0, top * s)], mk.liquid(name + "_lq", liq), loc))
+    if kind == "bottle":
+        o.append(lathe(name + "_stop", [(0.0, 0.138 * s), (0.016 * s, 0.138 * s), (0.017 * s, 0.155 * s), (0.0, 0.16 * s)], mat("stopper", (0.08, 0.06, 0.05), 0.4), loc))
+    return o
+
+
+def filing_cabinet(name, loc, rz=0.0, drawers=4, open_drawer=-1, col=(0.32, 0.34, 0.3)):
+    """1950s four-drawer steel filing cabinet: label holders, recessed pulls; one drawer can be pulled open with
+    hanging folders inside."""
+    steel = mat(name + "_steel", col, 0.38, 0.65, coat=0.2)
+    chrome = mat("chrome", (0.8, 0.8, 0.78), 0.12, 1.0)
+    W, D, H = 0.47, 0.66, 1.33
+    o = [box(name + "_body", (0, 0, H / 2), (W, D, H), steel, bevel=0.008)]
+    dh = (H - 0.06) / drawers
+    for i in range(drawers):
+        z = 0.03 + dh * (i + 0.5)
+        dy = -0.4 if i == open_drawer else 0.0
+        o.append(box(name + f"_front{i}", (0, -D / 2 - 0.008 + dy, z), (W - 0.03, 0.016, dh - 0.02), steel, bevel=0.006))
+        o.append(box(name + f"_pull{i}", (0, -D / 2 - 0.022 + dy, z - 0.03), (0.13, 0.02, 0.025), chrome, bevel=0.005))
+        o.append(box(name + f"_label{i}", (0, -D / 2 - 0.018 + dy, z + 0.07), (0.08, 0.006, 0.035), chrome, bevel=0.002))
+        o.append(box(name + f"_card{i}", (0, -D / 2 - 0.0205 + dy, z + 0.07), (0.07, 0.002, 0.026), mat("label_card", (0.85, 0.82, 0.72), 0.7)))
+        if i == open_drawer:
+            o.append(box(name + f"_tray{i}", (0, -D / 2 + 0.2 + dy, z - 0.02), (W - 0.06, 0.4, dh - 0.06), steel))
+            manila = mat("manila", (0.72, 0.56, 0.32), 0.75)
+            for k in range(14):
+                o.append(box(name + f"_fold{i}{k}", (0, -D / 2 + 0.03 + dy + k * 0.026, z + 0.02), (W - 0.09, 0.004, dh - 0.07), manila, rot=(0.08 * math.sin(k), 0, 0)))
+    return group(name, o, loc, math.radians(rz))
+
+
+def typewriter(name, loc, rz=0.0, paper=True, img=None):
+    """Portable 1950s typewriter: body with bevelled shell, four stepped rows of round keys, space bar, platen,
+    carriage return lever, paper with typed lines (generic)."""
+    body = mat("tw_body", (0.05, 0.055, 0.05), 0.35, 0.3, coat=0.6)
+    key = mat("tw_key", (0.02, 0.02, 0.02), 0.3, coat=0.5); rim = mat("chrome", (0.8, 0.8, 0.78), 0.12, 1.0)
+    keytop = mat("tw_keytop", (0.85, 0.83, 0.76), 0.4)
+    o = [box(name + "_base", (0, 0, 0.04), (0.32, 0.3, 0.08), body, bevel=0.02),
+         box(name + "_hood", (0, 0.06, 0.1), (0.3, 0.16, 0.06), body, bevel=0.025),
+         box(name + "_deck", (0, -0.06, 0.075), (0.3, 0.16, 0.03), body, rot=(-0.25, 0, 0), bevel=0.01)]
+    for r in range(4):
+        n = 11 - (r % 2)
+        for k in range(n):
+            x = -0.125 + k * 0.025 + (0.0125 if r % 2 else 0)
+            y = -0.115 + r * 0.03; z = 0.085 + r * 0.008
+            o.append(cyl(name + f"_k{r}{k}", (x, y, z), (x, y, z + 0.008), 0.0085, rim, 16))
+            o.append(cyl(name + f"_t{r}{k}", (x, y, z + 0.008), (x, y, z + 0.0095), 0.0075, keytop, 16))
+            o.append(cyl(name + f"_s{r}{k}", (x, y, z - 0.012), (x, y, z), 0.002, key, 8))
+    o.append(box(name + "_space", (0, -0.14, 0.08), (0.16, 0.012, 0.008), keytop, bevel=0.003))
+    o.append(cyl(name + "_platen", (-0.17, 0.1, 0.14), (0.17, 0.1, 0.14), 0.022, key, 32))
+    for x in (-0.18, 0.18):
+        o.append(cyl(name + f"_knob{x}", (x, 0.1, 0.14), (x + (0.02 if x > 0 else -0.02), 0.1, 0.14), 0.02, key, 24, bevel=0.003))
+    o.append(cyl(name + "_lever", (-0.17, 0.08, 0.17), (-0.24, 0.0, 0.19), 0.004, rim, 8))
+    if paper:
+        sheet = PR.paper_sheet(name + "_paper", (0, 0.14, 0.24), 0.216, 0.2, img=img, rot=(math.radians(80), 0, 0), curl=0.0)
+        o.append(sheet)
+    return group(name, o, loc, math.radians(rz))
+
+
+def telephone(name, loc, rz=0.0):
+    """Black bakelite rotary desk telephone (model-500 style shape, generic)."""
+    bak = mat("bakelite", (0.02, 0.02, 0.02), 0.25, coat=0.8)
+    dial = mat("dial_plate", (0.75, 0.75, 0.72), 0.3, 0.8)
+    o = [box(name + "_base", (0, 0, 0.045), (0.22, 0.24, 0.09), bak, bevel=0.035),
+         cyl(name + "_dial", (0, -0.06, 0.08), (0, -0.07, 0.095), 0.055, dial, 48)]
+    for k in range(10):
+        a = math.radians(60 + k * 27)
+        o.append(cyl(name + f"_h{k}", (math.cos(a) * 0.04, -0.065 + math.sin(a) * 0.04 * 0.2, 0.096), (math.cos(a) * 0.04, -0.065 + math.sin(a) * 0.04 * 0.2, 0.099), 0.008, bak, 12))
+    o.append(box(name + "_cradle", (0, 0.03, 0.1), (0.2, 0.05, 0.03), bak, bevel=0.012))
+    hs = [box(name + "_hs_bar", (0, 0.03, 0.14), (0.2, 0.035, 0.03), bak, bevel=0.014)]
+    for x in (-0.095, 0.095):
+        hs.append(sphere(name + f"_cup{x}", (x, 0.03, 0.125), 0.035, bak, scale=(1, 1, 0.7)))
+    o += hs
+    PR.cable(name + "_cord", [V(loc) + V((0.1, 0.1, 0.03)), V(loc) + V((0.2, 0.2, 0.0)), V(loc) + V((0.25, 0.1, 0.0))], r=0.003)
+    return group(name, o, loc, math.radians(rz))
+
+
+def cathedral_radio(name, loc, rz=0.0):
+    """1940s-50s cathedral-style table radio: arched walnut cabinet, cloth grille with fretwork, glowing dial."""
+    wood = mk.tex_mat("dark_wood", 1.0, tint=(0.6, 0.42, 0.28))
+    cloth = mk.tex_mat("quatrefoil_jacquard_fabric", 4.0, tint=(0.55, 0.42, 0.25))
+    prof = []
+    for i in range(25):
+        a = math.pi * i / 24
+        prof.append((0.17 * math.cos(a), 0.22 + 0.17 * math.sin(a)))
+    pts = [(0.17, 0.0)] + prof + [(-0.17, 0.0)]
+    o = [PR._poly_obj(name + "_cab", pts, -0.1, 0.1, wood, bevel=0.01)]
+    o[0].rotation_euler.x = math.radians(90)
+    inner = [(x * 0.78, 0.06 + (y) * 0.78) for x, y in pts]
+    g = PR._poly_obj(name + "_grille", inner, -0.104, -0.1, cloth, bevel=0.0)
+    g.rotation_euler.x = math.radians(90); o.append(g)
+    for k in range(5):
+        b = box(name + f"_fret{k}", (-0.08 + k * 0.04, -0.106, 0.22), (0.012, 0.006, 0.2), wood, bevel=0.003); o.append(b)
+    o.append(box(name + "_dial", (0, -0.104, 0.05), (0.12, 0.006, 0.035), mk.emission("radio_dial", (1.0, 0.65, 0.25), 4.0), bevel=0.004))
+    for x in (-0.1, 0.1):
+        o.append(cyl(name + f"_knob{x}", (x, -0.1, 0.05), (x, -0.125, 0.05), 0.018, wood, 24, bevel=0.003))
+    return group(name, o, loc, math.radians(rz))
+
+
+def desk_flag(name, loc, rz=0.0, h=1.9):
+    """A US flag on an indoor pole with gold finial (folded drape)."""
+    import numpy as np
+    path = os.path.join(mk.HERE, "data", "tex", "us_flag.png")
+    if not os.path.exists(path):
+        from PIL import Image, ImageDraw
+        W, Hh = 1900, 1000; im = Image.new("RGB", (W, Hh), (240, 236, 225)); d = ImageDraw.Draw(im)
+        for i in range(13):
+            if i % 2 == 0:
+                d.rectangle([0, i * Hh / 13, W, (i + 1) * Hh / 13], fill=(160, 28, 40))
+        d.rectangle([0, 0, W * 0.4, Hh * 7 / 13], fill=(30, 40, 90))
+        for r in range(9):
+            for c in range(11 if r % 2 == 0 else 10):
+                if (r % 2 == 0 and c % 2 == 0) or (r % 2 == 1 and c % 2 == 1):
+                    x = (c + 0.5) * W * 0.4 / 12 + 8; y = (r + 0.5) * Hh * 7 / 13 / 9
+                    d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(240, 236, 225))
+        im.save(path)
+    pole = mat("flag_pole", (0.25, 0.16, 0.08), 0.4); gold = mat("brass", (0.8, 0.6, 0.3), 0.25, 1.0)
+    o = [cyl(name + "_pole", (0, 0, 0), (0, 0, h), 0.016, pole), sphere(name + "_ball", (0, 0, h + 0.03), 0.035, gold),
+         lathe(name + "_base", [(0.0, 0.0), (0.18, 0.0), (0.15, 0.04), (0.03, 0.08), (0.0, 0.08)], gold)]
+    bm = bmesh.new(); nx, nz = 40, 20; fw, fh = 0.9, 1.15
+    vs = [[bm.verts.new((0.02 + fw * i / nx * (0.55 + 0.45 * (1 - j / nz) * 0.2), 0.06 * math.sin(i / nx * 9) * (i / nx), h - 0.05 - fh * j / nz)) for i in range(nx + 1)] for j in range(nz + 1)]
+    for j in range(nz):
+        for i in range(nx):
+            bm.faces.new((vs[j][i], vs[j][i + 1], vs[j + 1][i + 1], vs[j + 1][i]))
+    me = bpy.data.meshes.new(name + "_cloth"); bm.to_mesh(me); bm.free()
+    uv = me.uv_layers.new()
+    for l in me.loops:
+        v = me.vertices[l.vertex_index].co; uv.data[l.index].uv = (v.x / fw, (v.z - (h - 0.05 - fh)) / fh)
+    cl = bpy.data.objects.new(name + "_cloth", me); bpy.context.collection.objects.link(cl)
+    for p in me.polygons:
+        p.use_smooth = True
+    me.materials.append(mk.print_fabric(name + "_flagm", path, scale=1.0, rough=0.8, sheen=0.6)); mk.solidify(cl, 0.003)
+    o.append(cl)
+    return group(name, o, loc, math.radians(rz))
+
+
+def file_stack(name, loc, n=5, rz=0.0, red_bar=False):
+    manila = mat("manila", (0.72, 0.56, 0.32), 0.75); paper = mat("paper_white", (0.86, 0.84, 0.78), 0.8)
+    o = []
+    random.seed(len(name))
+    for i in range(n):
+        a = random.uniform(-0.08, 0.08)
+        o.append(box(name + f"_f{i}", (random.uniform(-0.01, 0.01), random.uniform(-0.01, 0.01), 0.004 + i * 0.011), (0.24, 0.31, 0.006), manila, rot=(0, 0, a), bevel=0.001))
+        o.append(box(name + f"_p{i}", (0.004, 0.0, 0.0085 + i * 0.011), (0.22, 0.29, 0.003), paper, rot=(0, 0, a + 0.02)))
+    if red_bar:
+        o.append(box(name + "_bar", (0, 0.1, 0.012 + (n - 1) * 0.011), (0.2, 0.03, 0.0015), mat("classif_red", mk.RED, 0.5)))
+    return group(name, o, loc, math.radians(rz))
+
+
+# ================================================================================================== LAB
+def lab(people_free=True):
+    """A 1950s pharmacology lab: white tiled walls, linoleum, two long benches with slate tops and wooden
+    cabinets, glassware, brass microscope, burner, reagent shelves, a volunteer's armchair by a side table."""
+    S = {}
+    tiles = mk.tex_mat("long_white_tiles", 1.2, tint=(0.82, 0.84, 0.8)); lino = mk.tex_mat("old_linoleum_flooring_01", 1.5, tint=(0.7, 0.72, 0.68))
+    slate = mat("slate_top", (0.04, 0.045, 0.045), 0.25, coat=0.5); cab = mk.tex_mat("wood_cabinet_worn_long", 1.0, tint=(0.75, 0.6, 0.45))
+    brass = mat("brass", (0.8, 0.6, 0.3), 0.25, 1.0)
+    S["floor"] = box("lab_floor", (0, 0, -0.03), (7.0, 6.0, 0.06), lino)
+    S["walls"] = [box("lab_wall_b", (0, 2.6, 1.5), (7.0, 0.15, 3.0), tiles), box("lab_wall_l", (-3.4, 0, 1.5), (0.15, 5.4, 3.0), tiles)]
+    for nm, x0, y0, ln, rz in (("bench_a", -0.6, 2.15, 4.2, 0), ("bench_b", -2.95, -0.3, 3.4, 90)):
+        g = [box(nm + "_top", (0, 0, 0.91), (ln, 0.75, 0.05), slate, bevel=0.01), box(nm + "_cab", (0, 0.02, 0.45), (ln - 0.05, 0.68, 0.86), cab, bevel=0.005)]
+        for k in range(int(ln / 0.6)):
+            x = -ln / 2 + 0.3 + k * 0.6
+            g.append(box(nm + f"_door{k}", (x, -0.33, 0.45), (0.56, 0.02, 0.78), cab, bevel=0.008))
+            g.append(cyl(nm + f"_knob{k}", (x + 0.2, -0.34, 0.7), (x + 0.2, -0.36, 0.7), 0.012, brass, 16))
+        mk.group(nm, g, (x0, y0, 0), math.radians(rz))
+    # reagent shelf above the back bench
+    wood = mk.tex_mat("wood_table_worn", 1.0)
+    for z in (1.55, 1.95):
+        box(f"shelf{z}", (-0.6, 2.42, z), (3.6, 0.28, 0.03), wood, bevel=0.004)
+        for k in range(14):
+            PR.lathe if False else None
+            flask(f"rb{z}{k}", (-2.2 + k * 0.24, 2.42, z + 0.015), "bottle")
+    top = 0.935
+    S["bench_top"] = top
+    S["microscope"], _ = mk.asset("vintage_microscope", (0.6, 2.05, top), rz=200, height=0.36)
+    S["chem"], _ = mk.asset("chemistry_set", (-1.2, 2.1, top), rz=0, width=0.9)
+    S["burner"], _ = mk.asset("bunsen_burner", (-0.2, 2.0, top), height=0.17)
+    for i, (k, x) in enumerate((("erlenmeyer", 0.15), ("beaker", 0.3), ("erlenmeyer", 1.1), ("beaker", 1.25))):
+        flask(f"fl{i}", (x, 1.95, top), k, fill=0.4)
+    PR.ampoules("lab_amp", (1.45, 2.05, top), n=6, rz=10)
+    S["clipboard"], _ = mk.asset("clipboard", (-0.55, 1.95, top), rz=10, height=0.03)
+    # volunteer's corner
+    S["vol_chair"], _ = mk.asset("GreenChair_01", (0.9, 0.2, 0), rz=200, height=1.05)
+    S["vol_table"], st = mk.asset("side_table_01", (1.55, 0.35, 0), height=0.6)
+    stt = mk.dims(st)[1].z; S["vol_table_top"] = stt
+    cup = lathe("paper_cup", [(0.0, 0.0), (0.026, 0.0), (0.036, 0.085), (0.034, 0.085), (0.024, 0.003), (0.0, 0.003)], mat("cup_paper", (0.88, 0.86, 0.8), 0.7), (1.5, 0.3, stt))
+    S["cup"] = cup
+    S["form"] = PR.paper_sheet("consent_form", (1.62, 0.42, stt + 0.002), 0.18, 0.23, rot=(0, 0, 0.3), col=(0.86, 0.84, 0.78))
+    S["lamp"] = mk.asset("hanging_industrial_lamp", (0.0, 1.2, 1.6), height=1.36)[0]
+    S["lamp_light"] = mk.spot("lab_lamp", (0.0, 1.2, 1.7), (0.3, 1.0, 0.0), 500, (1.0, 0.93, 0.8), size_deg=80, blend=0.6)
+    mats = set()
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith(("lab_", "bench", "shelf")):
+            for sl in o.material_slots:
+                mats.add(sl.material)
+    mk.fade_to_void([m for m in mats if m], center=(-0.5, 0.8), r0=3.4, r1=5.6)
+    return S
+
+
+# ================================================================================================== OFFICE
+def office(kind="cia", window=False):
+    """A 1950s government office (CIA, Washington): wood-panelled walls, parquet, steel desk with green banker's lamp,
+    rotary phone, typewriter on a return, filing cabinets, flag, window with blinds (cool night outside).
+    kind: 'cia' (working office), 'director' (larger desk, flag, bookcase), 'meeting' (long table, 8 chairs)."""
+    S = {}
+    panel = mk.tex_mat("wooden_panels", 1.4, tint=(0.62, 0.48, 0.36)); floor = mk.tex_mat("herringbone_concrete_tile", 1.0, tint=(0.5, 0.38, 0.28)) \
+        if False else mk.tex_mat("wood_floor", 1.6, tint=(0.7, 0.55, 0.4))
+    plaster = mk.tex_mat("painted_plaster_wall", 1.5, tint=(0.72, 0.68, 0.58))
+    S["floor"] = box("off_floor", (0, 0, -0.03), (6.4, 5.6, 0.06), floor)
+    S["rug"] = box("off_rug", (0, -0.3, 0.004), (3.2, 2.4, 0.008), mk.tex_mat("quatrefoil_jacquard_fabric", 2.5, tint=(0.35, 0.16, 0.12)), bevel=0.003)
+    box("off_wall_b_low", (0, 2.6, 0.6), (6.4, 0.15, 1.2), panel); box("off_wall_b_up", (0, 2.6, 2.0), (6.4, 0.15, 1.6), plaster)
+    box("off_dado_b", (0, 2.51, 1.21), (6.4, 0.04, 0.05), panel, bevel=0.01)
+    box("off_wall_l_low", (-3.2, 0, 0.6), (0.15, 5.4, 1.2), panel); box("off_wall_l_up", (-3.2, 0, 2.0), (0.15, 5.4, 1.6), plaster)
+    box("off_dado_l", (-3.11, 0, 1.21), (0.04, 5.4, 0.05), panel, bevel=0.01)
+    if window:
+        box("off_win_wall_a", (1.75, 2.6, 1.4), (0.1, 0.1, 0.1), plaster)
+        S["window"] = PR.window("off_window", (1.6, 2.6, 0), rz=180, w=1.2, h=1.5, sill=0.9, glow=(0.35, 0.45, 0.7), glow_str=0.6, curtains=False, show_neon=True)
+    S["portrait"], _ = mk.asset("hanging_picture_frame_02", (-1.2, 2.51, 1.7), rz=0, height=0.7)
+    if kind in ("cia", "director"):
+        S["desk"], dm = mk.asset("metal_office_desk", (0, 0.9, 0), rz=180, height=0.76) if kind == "cia" else mk.asset("WoodenTable_03", (0, 0.9, 0), rz=180, height=0.78)
+        top = mk.dims(dm)[1].z; S["top"] = top
+        S["chair"], _ = mk.asset("GreenChair_01", (0, 1.65, 0), rz=180, height=1.05)
+        for x in (-0.55, 0.55):
+            mk.asset("dining_chair_02", (x, -0.05, 0), rz=0 + (20 if x > 0 else -20), height=0.95)
+        S.update(MS.desk(lamp=True) if False else {})
+        S["lamp"] = bankers_lamp("off_lamp", (-0.55, 1.05, top))
+        S["phone"] = telephone("off_phone", (0.6, 1.1, top), rz=200)
+        S["files"] = file_stack("off_files", (0.1, 0.8, top), n=6, rz=8, red_bar=False)
+        S["ashtray"] = PR.ashtray("off_ash", (0.45, 0.75, top))
+        S["blotter"] = box("off_blotter", (-0.05, 0.72, top + 0.003), (0.62, 0.42, 0.006), mk.tex_mat("brown_leather", 1.0, tint=(0.25, 0.4, 0.3)), bevel=0.002)
+        for i, x in enumerate((-2.8, -2.3)):
+            filing_cabinet(f"fc{i}", (x, 2.15, 0), rz=0)
+        if kind == "director":
+            S["flag"] = desk_flag("flag", (1.0, 2.2, 0))
+            S["books"], _ = mk.asset("wooden_bookshelf_worn", (-1.9, 2.2, 0), height=2.0)
+        else:
+            S["radio"] = cathedral_radio("off_radio", (-2.55, 2.15, 1.33))
+            S["typewriter"] = typewriter("off_tw", (-1.45, 1.6, 0.76))
+            mk.asset("WoodenTable_03", (-1.45, 1.75, 0), height=0.76)
+    else:  # meeting
+        S["table"] = conference_table("mt_table", (0, 0.4, 0))
+        tm = [o for o in S["table"].children_recursive if o.type == 'MESH']
+        top = mk.dims(tm)[1].z; S["top"] = top
+        S["chairs"] = []
+        for i, (x, y, r) in enumerate([(-0.55, -0.4, 0), (-0.55, 0.4, 0), (-0.55, 1.2, 0), (0.55, -0.4, 180), (0.55, 0.4, 180), (0.55, 1.2, 180), (0, 1.85, 270)]):
+            S["chairs"].append(((x, y), r))
+            mk.asset("dining_chair_02", (x, y, 0), rz=r + 90, height=0.95)
+        for i, (x, y) in enumerate(((-0.25, -0.35), (-0.25, 0.45), (0.25, 0.4), (0.25, -0.3), (0.0, 1.5))):
+            file_stack(f"mt_files{i}", (x, y, top), n=2, rz=random.uniform(-10, 10))
+        PR.ashtray("mt_ash", (0.0, 0.6, top)); PR.ashtray("mt_ash2", (0.0, -0.2, top))
+        S["flag"] = desk_flag("flag", (1.4, 2.25, 0))
+        for i, x in enumerate((-2.8, -2.3)):
+            filing_cabinet(f"fc{i}", (x, 2.15, 0), rz=0)
+    S["ceiling_light"] = mk.area("off_ceiling", (0, 0.6, 2.9), (0, 0.6, 0), 1.2, 180, (1.0, 0.85, 0.65))
+    mats = set()
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith(("off_floor", "off_wall", "off_rug", "off_dado")):
+            for sl in o.material_slots:
+                mats.add(sl.material)
+    mk.fade_to_void([m for m in mats if m], center=(0, 0.6), r0=3.0, r1=5.0)
+    return S
+
+
+def conference_table(name, loc, L=2.6, W=1.05, H=0.76):
+    """Mid-century walnut conference table: thick bevelled top with a moulded edge, apron, four turned legs."""
+    wood = mk.tex_mat("wood_table_001", 1.5, tint=(0.7, 0.5, 0.34))
+    o = [box(name + "_top", (0, 0, H - 0.025), (W, L, 0.05), wood, bevel=0.012),
+         box(name + "_edge", (0, 0, H - 0.06), (W - 0.04, L - 0.04, 0.03), wood, bevel=0.006),
+         box(name + "_apron", (0, 0, H - 0.12), (W - 0.12, L - 0.12, 0.1), wood, bevel=0.004)]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            o.append(lathe(name + f"_leg{sx}{sy}", [(0.0, 0.0), (0.03, 0.0), (0.032, 0.04), (0.024, 0.1), (0.036, 0.35), (0.03, 0.55), (0.038, 0.62), (0.04, H - 0.07), (0.0, H - 0.07)],
+                           wood, (sx * (W / 2 - 0.1), sy * (L / 2 - 0.12), 0)))
+    return group(name, o, loc)
+
+
+def bankers_lamp(name, loc):
+    brass = mat("brass", (0.8, 0.6, 0.3), 0.25, 1.0)
+    shade = mat("bankers_green", (0.04, 0.32, 0.12), 0.1, coat=1.0)
+    p = shade.node_tree.nodes["Principled BSDF"]; p.inputs['Subsurface Weight'].default_value = 0.6; p.inputs['Subsurface Radius'].default_value = (0.1, 0.8, 0.2)
+    o = [lathe(name + "_base", [(0.0, 0.0), (0.085, 0.0), (0.082, 0.018), (0.02, 0.028), (0.0, 0.028)], brass),
+         cyl(name + "_pole", (0, 0, 0.028), (0, 0, 0.33), 0.009, brass),
+         cyl(name + "_arm", (0, 0, 0.33), (0, -0.06, 0.36), 0.007, brass)]
+    sh = lathe(name + "_shade", [(0.0, 0.07), (0.07, 0.03), (0.075, 0.0), (0.072, 0.0), (0.0, 0.065)], shade, (0, -0.06, 0.34))
+    sh.scale = (2.3, 1.0, 1.0); o.append(sh)
+    o.append(mk.area(name + "_light", (0, -0.06, 0.335), (0, -0.06, 0.0), 0.25, 30, (1.0, 0.75, 0.45), shape='RECTANGLE', size_y=0.08))
+    o.append(mk.point(name + "_glow", (0, -0.06, 0.36), 2.5, (0.4, 1.0, 0.5), radius=0.05))
+    return group(name, o, loc)
+
+
+# ================================================================================================== INTERROGATION
+def interro():
+    """A bare post-war interrogation room: concrete walls, scuffed floor, a steel table under a caged pendant lamp,
+    two wooden chairs, a glass of water, ashtray, a door with a wired-glass window."""
+    S = {}
+    conc = mk.tex_mat("concrete_wall_006", 1.2, tint=(0.62, 0.62, 0.58)); fl = mk.tex_mat("concrete_floor_worn_001", 1.5, tint=(0.55, 0.53, 0.5))
+    S["floor"] = box("int_floor", (0, 0, -0.03), (5.0, 5.0, 0.06), fl)
+    box("int_wall_b", (0, 2.0, 1.5), (5.0, 0.2, 3.0), conc); box("int_wall_l", (-2.4, 0, 1.5), (0.2, 4.6, 3.0), conc)
+    S["table"], tm = mk.asset("metal_office_desk", (0, 0.2, 0), rz=0, height=0.76)
+    top = mk.dims(tm)[1].z; S["top"] = top
+    S["chairs"] = [mk.asset("dining_chair_02", (0, -0.65, 0), rz=0, height=0.95)[0], mk.asset("dining_chair_02", (0, 1.05, 0), rz=180, height=0.95)[0]]
+    S["lamp"], _ = mk.asset("hanging_industrial_lamp", (0, 0.2, 1.75), height=1.3)
+    S["lamp_light"] = mk.spot("int_lamp", (0, 0.2, 1.85), (0, 0.2, 0), 700, (1.0, 0.9, 0.72), size_deg=70, blend=0.5, radius=0.06)
+    g = PR.tumbler("int_water", (0.2, -0.05, top), fill=0.6, liquid_col=(0.85, 0.9, 0.95))
+    PR.ashtray("int_ash", (-0.25, 0.0, top), butts=4)
+    dg, dh = PR.door("int_door", (-1.5, 1.9, 0), rz=0, open_deg=0, w=0.9, wood=mat("door_steel", (0.3, 0.32, 0.3), 0.45, 0.5))
+    mats = set()
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith("int_"):
+            for sl in o.material_slots:
+                mats.add(sl.material)
+    mk.fade_to_void([m for m in mats if m], center=(0, 0.3), r0=2.6, r1=4.4)
+    return S
+
+
+# ================================================================================================== MAPS
+def _slab(name, ring, h, m, proj):
+    pts = [proj(lon, lat) for lon, lat in ring[:-1]]
+    if len(pts) < 3:
+        return None
+    bm = bmesh.new()
+    try:
+        f = bm.faces.new([bm.verts.new((x, y, 0)) for x, y in pts])
+    except ValueError:
+        bm.free(); return None
+    r = bmesh.ops.extrude_face_region(bm, geom=[f])
+    for v in [e for e in r["geom"] if isinstance(e, bmesh.types.BMVert)]:
+        v.co.z = h
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); me.materials.append(m)
+    bv = o.modifiers.new("bev", "BEVEL"); bv.width = 0.01; bv.segments = 2; bv.limit_method = 'ANGLE'
+    return o
+
+
+def us_map(pins=(), hot_states=()):
+    """3D United States (lower 48), state slabs, Seldom-yellow pins. 1 unit = 100 km (approx. equal-area)."""
+    d = json.load(open(os.path.join(mk.HERE, "data", "us_rings.json")))
+    lat0, lon0 = 38.0, -96.0
+    proj = lambda lon, lat: ((lon - lon0) * 1.113 * math.cos(math.radians(lat)), (lat - lat0) * 1.1057)
+    land = MS._street_grid(mat("map_land", (0.2, 0.22, 0.26), 0.55), 0.95)
+    hot = mat("map_hot", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6)
+    S = {"slabs": []}
+    for nm, rings in d.items():
+        if nm in ("Alaska", "Hawaii", "Puerto Rico", "Guam", "American Samoa", "United States Virgin Islands", "Commonwealth of the Northern Mariana Islands"):
+            continue
+        for k, r in enumerate(rings):
+            o = _slab(f"st_{nm}_{k}", r, 0.18 if nm in hot_states else 0.1, hot if nm in hot_states else land, proj)
+            if o:
+                cx = sum(v.co.x for v in o.data.vertices) / len(o.data.vertices); cy = sum(v.co.y for v in o.data.vertices) / len(o.data.vertices)
+                for v in o.data.vertices:
+                    v.co.x = cx + (v.co.x - cx) * 0.99; v.co.y = cy + (v.co.y - cy) * 0.99
+                S["slabs"].append(o)
+    box("us_water", (0, 0, -0.03), (120, 80, 0.02), mat("map_water", (0.05, 0.07, 0.1), 0.25, coat=0.6))
+    pm = mat("pin_y", (0.78, 1.0, 0.0), 0.3, emit=(0.78, 1.0, 0.0), estr=2.5)
+    S["pins"] = []
+    for (lat, lon) in pins:
+        x, y = proj(lon, lat)
+        S["pins"].append(lathe("pin", [(0.0, 0.0), (0.03, 0.15), (0.07, 1.2), (0.16, 1.3), (0.17, 1.42), (0.12, 1.52), (0.0, 1.55)], pm, (x, y, 0.1)))
+        S["pins"][-1].scale = (0.6, 0.6, 0.6)
+    S["proj"] = proj
+    mk.world((0.035, 0.04, 0.05), 1.0)
+    return S
+
+
+def world_map(red=("Russia", "China", "North Korea", "Poland", "Czechia", "Hungary", "Romania", "Bulgaria", "Albania", "Mongolia",
+                   "East Germany", "Germany", "Belarus", "Ukraine", "Lithuania", "Latvia", "Estonia", "Moldova", "Georgia",
+                   "Armenia", "Azerbaijan", "Kazakhstan", "Uzbekistan", "Turkmenistan", "Kyrgyzstan", "Tajikistan"),
+              hot=("United States of America",)):
+    """Dark 3D world map (equirectangular, 1 unit = 1 degree / 10); the Cold-War Eastern bloc tinted red-grey,
+    the US in Seldom yellow. Germany is tinted whole (no 1950s border data): framed so it reads as a bloc."""
+    d = json.load(open(os.path.join(mk.HERE, "data", "world_rings.json")))
+    proj = lambda lon, lat: (lon / 10.0, lat / 10.0)
+    land = mat("wm_land", (0.2, 0.22, 0.26), 0.55); redm = mat("wm_red", (0.42, 0.1, 0.09), 0.5)
+    hotm = mat("map_hot", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=0.6)
+    S = {"slabs": []}
+    for nm, rings in d.items():
+        if nm == "Antarctica":
+            continue
+        m = hotm if nm in hot else (redm if nm in red and nm != "Germany" else land)
+        for k, r in enumerate(rings):
+            lons = [p[0] for p in r]
+            if max(lons) - min(lons) > 300:          # ring crosses the antimeridian: unwrap
+                r = [[lon + 360 if lon < 0 else lon, lat] for lon, lat in r]
+            o = _slab(f"wm_{nm}_{k}", r, 0.06 if m is land else 0.1, m, proj)
+            if o:
+                S["slabs"].append(o)
+    box("wm_water", (0, 0, -0.03), (60, 30, 0.02), mat("map_water", (0.05, 0.07, 0.1), 0.25, coat=0.6))
+    S["proj"] = proj
+    mk.world((0.035, 0.04, 0.05), 1.0)
+    return S
