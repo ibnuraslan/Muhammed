@@ -265,16 +265,33 @@ def p10_01(out):
     return finish(out, center=(0, 0, 1), extent=1.5, luma=20)
 
 
-def tiles_present_compound(present_hot=True, compound="dim", checks=1, crack=False, label2="WHICH COMPOUND?"):
+def tiles_present_compound(present_hot=True, compound="dim", checks=1, crack=False, label2="WHICH COMPOUND?", cam=None):
+    """Two tiles: the element (flask icon, lit: thallium present) and the compound above it (a clay question mark,
+    grey). Check marks are raised clay ticks on the element tile; the crack is a dark jagged split across the
+    compound tile. Words go in post."""
     T.exp_slab()
     T.tile("pres", (0, -0.3, 0), "Tl PRESENT", size=(1.2, 0.4, 0.08), hot_=present_hot, dim=not present_hot, font_size=0.1)
+    T.tile_icon("flask", (-0.25, -0.3, 0.08), s=1.3, hot_tile=present_hot)
     T.tile("comp", (0, 0.3, 0.0), label2, size=(1.2, 0.4, 0.08), hot_=(compound == "hot"), dim=(compound == "dim"), font_size=0.08)
-    for i in range(checks):
-        T.box(f"chk{i}", (0.75 + i * 0.15, -0.3, 0.1), (0.08, 0.08, 0.03), rk.mat("exp_clay", (0.72, 0.72, 0.7), 0.6), rot=(0, 0, math.radians(45)))
+    qm = rk.mat("icon_pale", (0.78, 0.78, 0.76), 0.55)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.06, minor_radius=0.014, location=(-0.25, 0.32, 0.17), rotation=(math.radians(70), 0, 0))
+    q = bpy.context.active_object; q.data.materials.append(qm)
+    T.cyl("qm_stem", (-0.25, 0.3, 0.1), (-0.25, 0.31, 0.13), 0.014, qm)
+    T.sphere("qm_dot", (-0.25, 0.29, 0.085), 0.016, qm)
+    tick = rk.mat("icon_dark", (0.12, 0.12, 0.13), 0.5)
+    for i in range(checks):            # a raised tick: short stroke + long stroke
+        cx = 0.25 + i * 0.22
+        T.box(f"chk_s{i}", (cx - 0.035, -0.31, 0.095), (0.06, 0.018, 0.02), tick, rot=(0, 0, math.radians(-45)))
+        T.box(f"chk_l{i}", (cx + 0.03, -0.29, 0.095), (0.12, 0.018, 0.02), tick, rot=(0, 0, math.radians(50)))
     if crack:
-        for i in range(6):
-            T.box("crack", (-0.5 + i * 0.2, 0.3 + (0.04 if i % 2 else -0.04), 0.085), (0.22, 0.015, 0.01), rk.mat("crack_dark", (0.02, 0.02, 0.02), 0.8), rot=(0, 0, math.radians(25 if i % 2 else -25)))
-    rk.camera((0.2, -1.8, 1.6), (0, 0, 0), lens=40)
+        pts = [(-0.6, 0.31), (-0.42, 0.36), (-0.25, 0.27), (-0.05, 0.35), (0.12, 0.26), (0.3, 0.34), (0.45, 0.28), (0.6, 0.33)]
+        dark = rk.mat("crack_dark", (0.01, 0.01, 0.01), 0.9)
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            T.cyl("crack", (x0, y0, 0.081), (x1, y1, 0.081), 0.012, dark, verts=6)
+    if cam:
+        rk.camera(*cam)
+    else:
+        rk.camera((0.0, -2.4, 2.1), (0, 0, 0.05), lens=40)
 
 
 @shot("P10-02")
@@ -285,8 +302,7 @@ def p10_02(out):
 
 @shot("P10-03")
 def p10_03(out):
-    tiles_present_compound(compound="dim")
-    rk.camera((-0.3, -1.4, 1.2), (0, 0.25, 0), lens=40)
+    tiles_present_compound(compound="dim", cam=((-0.5, -2.2, 1.6), (0, 0.1, 0.05), 40))
     return exp_finish(out)
 
 
@@ -307,22 +323,19 @@ def p10_05(out):
 
 @shot("P10-06")
 def p10_06(out):
-    tiles_present_compound(checks=2, label2="DISPUTED")
-    rk.camera((0.4, -1.2, 1.1), (0, 0.3, 0), lens=40)
+    tiles_present_compound(checks=2, label2="DISPUTED", cam=((0.5, -2.0, 1.7), (0, 0.15, 0.05), 40))
     return exp_finish(out)
 
 
 @shot("P10-07")
 def p10_07(out):
-    tiles_present_compound(checks=2, label2="DISPUTED", crack=True)
-    rk.camera((-0.2, -1.0, 1.1), (0, 0.3, 0), lens=45)
+    tiles_present_compound(checks=2, label2="DISPUTED", crack=True, cam=((-0.2, -1.6, 1.8), (0, 0.2, 0.05), 40))
     return exp_finish(out)
 
 
 @shot("P10-08")
 def p10_08(out):
-    tiles_present_compound(checks=2, label2="DISPUTED", crack=True)
-    rk.camera((0.0, -1.3, 0.8), (0, -0.3, 0.05), lens=45)
+    tiles_present_compound(checks=2, label2="DISPUTED", crack=True, cam=((0.2, -2.0, 1.1), (0, -0.05, 0.05), 40))
     return exp_finish(out)
 
 
