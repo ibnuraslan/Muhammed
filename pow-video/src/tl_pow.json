@@ -1,0 +1,1005 @@
+{
+"duration": 635.01,
+"shots": [
+{
+"shot": "camp_gate_1945",
+"text": "In nineteen forty-five, Major General Pavel Ponedelin survived the defeat of Nazi Germany.",
+"start": 0.0,
+"vs": 0.0,
+"ve": 5.835,
+"end": 5.885
+},
+{
+"shot": "ponedelin_barracks",
+"text": "He had spent almost four years as a German prisoner.",
+"start": 5.885,
+"vs": 6.135,
+"ve": 9.545,
+"end": 9.415
+},
+{
+"shot": "train_east_return",
+"text": "Now captivity was over, and he was returning to the Soviet Union, the country whose army he had commanded.",
+"start": 9.415,
+"vs": 9.665,
+"ve": 16.007,
+"end": 16.057
+},
+{
+"shot": "order_stamp",
+"text": "But Soviet authorities had already condemned him, while he was behind German lines.",
+"start": 16.057,
+"vs": 16.307,
+"ve": 21.211,
+"end": 21.261
+},
+{
+"shot": "arrest_night",
+"text": "By the end of the year, he was under arrest.",
+"start": 21.261,
+"vs": 21.511,
+"ve": 24.2,
+"end": 24.25
+},
+{
+"shot": "tribunal",
+"text": "In August nineteen fifty, five years after the war ended, he was sentenced to death for treason.",
+"start": 24.25,
+"vs": 24.5,
+"ve": 29.844,
+"end": 29.894
+},
+{
+"shot": "ponedelin_cell",
+"text": "For Ponedelin, surviving the enemy had brought him back within reach of his own executioners.",
+"start": 29.894,
+"vs": 30.144,
+"ve": 35.81,
+"end": 35.86
+},
+{
+"shot": "returnees_crowd",
+"text": "His case was extreme. Most returning Soviet prisoners were not executed, or sent to the Gulag.",
+"start": 35.86,
+"vs": 36.11,
+"ve": 42.363,
+"end": 42.233
+},
+{
+"shot": "interrogation_teaser",
+"text": "But they entered a system that required them to explain what they had done in captivity, and convince their own government to trust them again.",
+"start": 42.233,
+"vs": 42.483,
+"ve": 49.769,
+"end": 49.819
+},
+{
+"shot": "fade_1941",
+"text": "To understand that suspicion, we have to return to the catastrophe of nineteen forty-one.",
+"start": 49.819,
+"vs": 50.069,
+"ve": 55.321,
+"end": 55.371
+},
+{
+"shot": "map_invasion",
+"text": "On June twenty-second, Germany and its allies invaded the Soviet Union.",
+"start": 55.371,
+"vs": 55.621,
+"ve": 60.136,
+"end": 60.186
+},
+{
+"shot": "redarmy_retreat",
+"text": "The Red Army suffered a succession of enormous defeats.",
+"start": 60.186,
+"vs": 60.436,
+"ve": 64.026,
+"end": 63.896
+},
+{
+"shot": "map_pincers",
+"text": "German armoured formations broke through Soviet positions, encircling armies, and severing communications.",
+"start": 63.896,
+"vs": 64.146,
+"ve": 70.062,
+"end": 70.112
+},
+{
+"shot": "pocket_trench",
+"text": "Inside those pockets, soldiers ran short of ammunition, food, and medical supplies.",
+"start": 70.112,
+"vs": 70.362,
+"ve": 75.404,
+"end": 75.274
+},
+{
+"shot": "unit_last_stand",
+"text": "Some fought until their units disintegrated.",
+"start": 75.274,
+"vs": 75.524,
+"ve": 78.533,
+"end": 78.403
+},
+{
+"shot": "captured_wounded",
+"text": "Others were captured wounded, unconscious, or trying to escape.",
+"start": 78.403,
+"vs": 78.653,
+"ve": 82.696,
+"end": 82.746
+},
+{
+"shot": "hands_up_ambiguous",
+"text": "The distinction between surrender and capture could be impossible to reconstruct afterward.",
+"start": 82.746,
+"vs": 82.996,
+"ve": 88.138,
+"end": 88.188
+},
+{
+"shot": "german_officer",
+"text": "But the German authorities had little interest in those distinctions.",
+"start": 88.188,
+"vs": 88.438,
+"ve": 92.678,
+"end": 92.728
+},
+{
+"shot": "pow_column",
+"text": "They regarded Soviet prisoners through the racial and ideological assumptions of a war of annihilation.",
+"start": 92.728,
+"vs": 92.978,
+"ve": 98.743,
+"end": 98.793
+},
+{
+"shot": "open_camp",
+"text": "Huge numbers were confined without adequate shelter or food.",
+"start": 98.793,
+"vs": 99.043,
+"ve": 103.071,
+"end": 102.941
+},
+{
+"shot": "camp_sick",
+"text": "Disease spread among weakened men.",
+"start": 102.941,
+"vs": 103.191,
+"ve": 105.535,
+"end": 105.405
+},
+{
+"shot": "camp_labour",
+"text": "Prisoners were shot, deliberately starved, or worked under conditions that killed them.",
+"start": 105.405,
+"vs": 105.655,
+"ve": 110.589,
+"end": 110.639
+},
+{
+"shot": "stat_captured",
+"text": "The United States Holocaust Memorial Museum estimates that approximately five point seven million Soviet military personnel fell into German hands.",
+"start": 110.639,
+"vs": 110.889,
+"ve": 119.578,
+"end": 119.448
+},
+{
+"shot": "stat_died",
+"text": "Around three point three million died.",
+"start": 119.448,
+"vs": 119.698,
+"ve": 122.142,
+"end": 122.012
+},
+{
+"shot": "stat_half",
+"text": "More than half.",
+"start": 122.012,
+"vs": 122.262,
+"ve": 123.529,
+"end": 123.579
+},
+{
+"shot": "survivor_gaunt",
+"text": "Surviving that system was an extraordinary ordeal.",
+"start": 123.579,
+"vs": 123.829,
+"ve": 127.303,
+"end": 127.173
+},
+{
+"shot": "survivor_shadow",
+"text": "It did not guarantee that Soviet authorities would recognise the survivor as a victim.",
+"start": 127.173,
+"vs": 127.423,
+"ve": 132.691,
+"end": 132.741
+},
+{
+"shot": "stalin_office",
+"text": "As the German advance continued, Stalin's leadership demanded resistance regardless of the circumstances.",
+"start": 132.741,
+"vs": 132.991,
+"ve": 139.207,
+"end": 139.257
+},
+{
+"shot": "order_270",
+"text": "Order Number two seventy, issued in August nineteen forty-one, threatened commanders and political officers who surrendered with punishment as deserters.",
+"start": 139.257,
+"vs": 139.507,
+"ve": 147.891,
+"end": 147.761
+},
+{
+"shot": "family_knock",
+"text": "Its provisions also extended punishment to families.",
+"start": 147.761,
+"vs": 148.011,
+"ve": 151.838,
+"end": 151.888
+},
+{
+"shot": "order_poster",
+"text": "The message was intended to prevent military collapse, by making surrender intolerable.",
+"start": 151.888,
+"vs": 152.138,
+"ve": 157.456,
+"end": 157.506
+},
+{
+"shot": "surrounded_ammo",
+"text": "But soldiers already surrounded by the enemy could not turn that order into ammunition, restore a destroyed bridge, or reopen a road.",
+"start": 157.506,
+"vs": 157.756,
+"ve": 165.173,
+"end": 165.223
+},
+{
+"shot": "split_order_reality",
+"text": "The state's demand and the battlefield's reality could become irreconcilable.",
+"start": 165.223,
+"vs": 165.473,
+"ve": 170.344,
+"end": 170.394
+},
+{
+"shot": "destroyed_unit",
+"text": "A soldier might disappear because his formation had been destroyed.",
+"start": 170.394,
+"vs": 170.644,
+"ve": 174.809,
+"end": 174.679
+},
+{
+"shot": "mother_letter",
+"text": "Back home, the uncertainty surrounding his disappearance could become suspicion.",
+"start": 174.679,
+"vs": 174.929,
+"ve": 179.484,
+"end": 179.534
+},
+{
+"shot": "shadow_follow",
+"text": "If he eventually returned, the questions would follow him.",
+"start": 179.534,
+"vs": 179.784,
+"ve": 183.502,
+"end": 183.552
+},
+{
+"shot": "collab_recruit",
+"text": "There were genuine collaborators among the captured.",
+"start": 183.552,
+"vs": 183.802,
+"ve": 187.075,
+"end": 187.125
+},
+{
+"shot": "collab_uniform",
+"text": "German authorities recruited Soviet prisoners into auxiliary service, military formations, and other organisations supporting the occupation.",
+"start": 187.125,
+"vs": 187.375,
+"ve": 195.694,
+"end": 195.744
+},
+{
+"shot": "motives_three",
+"text": "Motives varied. Some men opposed Stalin. Some sought advantages over fellow prisoners.",
+"start": 195.744,
+"vs": 195.994,
+"ve": 201.426,
+"end": 201.296
+},
+{
+"shot": "hunger_bread",
+"text": "Others confronted hunger so severe that accepting German service appeared to offer their only chance of survival.",
+"start": 201.296,
+"vs": 201.546,
+"ve": 207.957,
+"end": 208.007
+},
+{
+"shot": "burning_village",
+"text": "Some collaborators participated in terrible crimes.",
+"start": 208.007,
+"vs": 208.257,
+"ve": 211.974,
+"end": 212.024
+},
+{
+"shot": "investigate_file",
+"text": "That reality created a legitimate need to investigate individual conduct.",
+"start": 212.024,
+"vs": 212.274,
+"ve": 217.359,
+"end": 217.229
+},
+{
+"shot": "captivity_blank",
+"text": "But captivity itself could not establish what a man had done.",
+"start": 217.229,
+"vs": 217.479,
+"ve": 221.353,
+"end": 221.403
+},
+{
+"shot": "forced_vs_volunteer",
+"text": "A soldier forced to work for his captors was not automatically equivalent to someone who had volunteered to persecute civilians.",
+"start": 221.403,
+"vs": 221.653,
+"ve": 228.585,
+"end": 228.635
+},
+{
+"shot": "crowd_millions",
+"text": "The difficulty was determining individual responsibility within an enormous population, whose experiences had unfolded beyond Soviet observation.",
+"start": 228.635,
+"vs": 228.885,
+"ve": 237.495,
+"end": 237.545
+},
+{
+"shot": "filtration_title",
+"text": "The government approached that problem through a system known as filtration.",
+"start": 237.545,
+"vs": 237.795,
+"ve": 242.189,
+"end": 242.239
+},
+{
+"shot": "liberation_gate",
+"text": "As German-held territory was liberated, Soviet authorities began screening recovered prisoners and other returnees.",
+"start": 242.239,
+"vs": 242.489,
+"ve": 249.173,
+"end": 249.223
+},
+{
+"shot": "map_front_1945",
+"text": "The process was already operating before Germany surrendered.",
+"start": 249.223,
+"vs": 249.473,
+"ve": 253.365,
+"end": 253.415
+},
+{
+"shot": "filtration_camp",
+"text": "Returning soldiers could pass through military screening arrangements, holding points, or camps.",
+"start": 253.415,
+"vs": 253.665,
+"ve": 259.045,
+"end": 258.915
+},
+{
+"shot": "id_check",
+"text": "Officials checked identities, and investigated what had happened during their absence.",
+"start": 258.915,
+"vs": 259.165,
+"ve": 264.256,
+"end": 264.306
+},
+{
+"shot": "road_home_blocked",
+"text": "For a survivor, reaching Soviet-controlled territory did not necessarily mean permission to travel home.",
+"start": 264.306,
+"vs": 264.556,
+"ve": 270.308,
+"end": 270.358
+},
+{
+"shot": "queue_wait",
+"text": "There might be further registration, questioning, and waiting.",
+"start": 270.358,
+"vs": 270.608,
+"ve": 274.328,
+"end": 274.378
+},
+{
+"shot": "interrogation_room",
+"text": "And the investigation extended beyond a simple account of capture.",
+"start": 274.378,
+"vs": 274.628,
+"ve": 279.113,
+"end": 278.983
+},
+{
+"shot": "suspect_cards",
+"text": "Authorities wanted to identify collaborators, enemy agents, and people whose stories concealed service for Germany.",
+"start": 278.983,
+"vs": 279.233,
+"ve": 285.718,
+"end": 285.768
+},
+{
+"shot": "elbe_meeting",
+"text": "In the increasingly suspicious political climate, contact with the Western Allies could also require explanation.",
+"start": 285.768,
+"vs": 286.018,
+"ve": 292.439,
+"end": 292.309
+},
+{
+"shot": "us_liberation",
+"text": "Liberation by American or British troops did not place a former prisoner beyond Soviet scrutiny.",
+"start": 292.309,
+"vs": 292.559,
+"ve": 298.065,
+"end": 298.115
+},
+{
+"shot": "unsettling",
+"text": "This created an unsettling situation.",
+"start": 298.115,
+"vs": 298.365,
+"ve": 301.252,
+"end": 301.302
+},
+{
+"shot": "german_records",
+"text": "The Germans had controlled where prisoners went, what work they performed, and what records existed about them.",
+"start": 301.302,
+"vs": 301.552,
+"ve": 307.699,
+"end": 307.569
+},
+{
+"shot": "interrogation_close",
+"text": "Now survivors had to account for those years, to investigators who had not been there.",
+"start": 307.569,
+"vs": 307.819,
+"ve": 312.58,
+"end": 312.63
+},
+{
+"shot": "papers_check",
+"text": "Identity papers could be checked against official records. Accounts could be compared with other evidence.",
+"start": 312.63,
+"vs": 312.88,
+"ve": 318.968,
+"end": 319.018
+},
+{
+"shot": "lost_documents",
+"text": "But the person being questioned had lived through a world in which normal documentation and normal choices had often disappeared.",
+"start": 319.018,
+"vs": 319.268,
+"ve": 326.405,
+"end": 326.455
+},
+{
+"shot": "investigator_notes",
+"text": "An investigator needed a coherent history.",
+"start": 326.455,
+"vs": 326.705,
+"ve": 329.995,
+"end": 329.865
+},
+{
+"shot": "memory_fragments",
+"text": "A survivor might be trying to reconstruct the destruction of his unit, transfers between camps, forced work, illness, and liberation.",
+"start": 329.865,
+"vs": 330.115,
+"ve": 337.68,
+"end": 337.73
+},
+{
+"shot": "stamp_decision",
+"text": "The outcome determined where he went next.",
+"start": 337.73,
+"vs": 337.98,
+"ve": 340.845,
+"end": 340.895
+},
+{
+"shot": "route_board",
+"text": "The journey home had become an administrative decision.",
+"start": 340.895,
+"vs": 341.145,
+"ve": 344.589,
+"end": 344.639
+},
+{
+"shot": "dp_camp_west",
+"text": "Meanwhile, millions of Soviet citizens were scattered across territory liberated by the Western Allies.",
+"start": 344.639,
+"vs": 344.889,
+"ve": 350.688,
+"end": 350.738
+},
+{
+"shot": "dp_mixed",
+"text": "They included former prisoners of war, and civilians deported for forced labour.",
+"start": 350.738,
+"vs": 350.988,
+"ve": 355.684,
+"end": 355.554
+},
+{
+"shot": "dp_hopeful",
+"text": "Many desperately wanted to return to their families.",
+"start": 355.554,
+"vs": 355.804,
+"ve": 359.028,
+"end": 358.898
+},
+{
+"shot": "dp_fear",
+"text": "Others feared what return would bring.",
+"start": 358.898,
+"vs": 359.148,
+"ve": 361.835,
+"end": 361.885
+},
+{
+"shot": "yalta_signing",
+"text": "In February nineteen forty-five, the United States and the Soviet Union signed an agreement arranging the care and repatriation of their liberated citizens.",
+"start": 361.885,
+"vs": 362.135,
+"ve": 370.785,
+"end": 370.835
+},
+{
+"shot": "handover_bridge",
+"text": "Soviet citizens freed by American forces were to be gathered, and handed over to Soviet authorities.",
+"start": 370.835,
+"vs": 371.085,
+"ve": 376.981,
+"end": 377.031
+},
+{
+"shot": "trains_mass",
+"text": "The agreement organised movement on a vast scale.",
+"start": 377.031,
+"vs": 377.281,
+"ve": 380.594,
+"end": 380.464
+},
+{
+"shot": "no_choice",
+"text": "It also meant that liberation in the West did not necessarily give an individual the final choice over where he would live.",
+"start": 380.464,
+"vs": 380.714,
+"ve": 387.906,
+"end": 387.956
+},
+{
+"shot": "policy_complicated",
+"text": "Applying that policy became complicated.",
+"start": 387.956,
+"vs": 388.206,
+"ve": 391.264,
+"end": 391.314
+},
+{
+"shot": "border_shift_map",
+"text": "What counted as Soviet citizenship when borders had changed?",
+"start": 391.314,
+"vs": 391.564,
+"ve": 395.558,
+"end": 395.428
+},
+{
+"shot": "german_uniform_pow",
+"text": "What happened to Soviet men captured wearing German uniforms?",
+"start": 395.428,
+"vs": 395.678,
+"ve": 399.564,
+"end": 399.434
+},
+{
+"shot": "refuse_return",
+"text": "What if someone objected to being returned?",
+"start": 399.434,
+"vs": 399.684,
+"ve": 402.468,
+"end": 402.518
+},
+{
+"shot": "us_desk_1945",
+"text": "American documents from March nineteen forty-five show officials wrestling with precisely these questions.",
+"start": 402.518,
+"vs": 402.768,
+"ve": 408.645,
+"end": 408.695
+},
+{
+"shot": "categories_sort",
+"text": "The policy distinguished between categories, and its implementation changed.",
+"start": 408.695,
+"vs": 408.945,
+"ve": 413.478,
+"end": 413.348
+},
+{
+"shot": "pow_camp_return",
+"text": "But former Soviet military personnel liberated from German prisoner-of-war camps were among those designated for return.",
+"start": 413.348,
+"vs": 413.598,
+"ve": 420.516,
+"end": 420.566
+},
+{
+"shot": "truck_handover",
+"text": "For men afraid of investigation, the approaching handover could feel less like the end of uncertainty, than its next stage.",
+"start": 420.566,
+"vs": 420.816,
+"ve": 427.709,
+"end": 427.759
+},
+{
+"shot": "outcomes_title",
+"text": "What happened after screening varied.",
+"start": 427.759,
+"vs": 428.009,
+"ve": 430.482,
+"end": 430.532
+},
+{
+"shot": "back_in_uniform",
+"text": "Some former prisoners resumed military service.",
+"start": 430.532,
+"vs": 430.782,
+"ve": 434.166,
+"end": 434.036
+},
+{
+"shot": "labour_battalion",
+"text": "Some were assigned to labour formations.",
+"start": 434.036,
+"vs": 434.286,
+"ve": 436.988,
+"end": 436.858
+},
+{
+"shot": "civilian_return",
+"text": "Others returned to civilian life.",
+"start": 436.858,
+"vs": 437.108,
+"ve": 439.73,
+"end": 439.78
+},
+{
+"shot": "arrest_minority",
+"text": "A minority faced arrest, prosecution, imprisonment, or execution.",
+"start": 439.78,
+"vs": 440.03,
+"ve": 444.787,
+"end": 444.837
+},
+{
+"shot": "outcome_chart",
+"text": "These outcomes must be kept separate. Screening was not itself a criminal conviction.",
+"start": 444.837,
+"vs": 445.087,
+"ve": 450.322,
+"end": 450.192
+},
+{
+"shot": "labour_vs_gulag",
+"text": "Assignment to a labour formation was not identical to a Gulag sentence.",
+"start": 450.192,
+"vs": 450.442,
+"ve": 455.267,
+"end": 455.317
+},
+{
+"shot": "myth_card",
+"text": "The claim that Stalin automatically sent every returning prisoner to a labour camp is false.",
+"start": 455.317,
+"vs": 455.567,
+"ve": 461.011,
+"end": 461.061
+},
+{
+"shot": "gulag_real",
+"text": "But that correction does not erase the persecution that did occur.",
+"start": 461.061,
+"vs": 461.311,
+"ve": 465.135,
+"end": 465.185
+},
+{
+"shot": "trial_survivor",
+"text": "Men who had survived Nazi captivity could face prolonged interrogation, and trial.",
+"start": 465.185,
+"vs": 465.435,
+"ve": 470.713,
+"end": 470.583
+},
+{
+"shot": "convicted_many",
+"text": "Thousands were convicted of collaboration or treason, sometimes without justification.",
+"start": 470.583,
+"vs": 470.833,
+"ve": 475.876,
+"end": 475.926
+},
+{
+"shot": "machinery",
+"text": "For those caught in that machinery, the fact that other prisoners were cleared offered little protection.",
+"start": 475.926,
+"vs": 476.176,
+"ve": 481.206,
+"end": 481.256
+},
+{
+"shot": "ponedelin_return",
+"text": "Pavel Ponedelin's case shows how far that machinery could reach.",
+"start": 481.256,
+"vs": 481.506,
+"ve": 485.841,
+"end": 485.891
+},
+{
+"shot": "ponedelin_1941",
+"text": "In nineteen forty-one, he had commanded the Soviet Twelfth Army.",
+"start": 485.891,
+"vs": 486.141,
+"ve": 490.212,
+"end": 490.082
+},
+{
+"shot": "uman_pocket",
+"text": "Captured following the encirclement near Uman, he was named a traitor in Order Number two seventy.",
+"start": 490.082,
+"vs": 490.332,
+"ve": 496.233,
+"end": 496.283
+},
+{
+"shot": "review_1956",
+"text": "When investigators later reconsidered his case, they examined the assumptions behind that accusation.",
+"start": 496.283,
+"vs": 496.533,
+"ve": 502.123,
+"end": 502.173
+},
+{
+"shot": "question_surrender",
+"text": "Had he deliberately surrendered?",
+"start": 502.173,
+"vs": 502.423,
+"ve": 504.644,
+"end": 504.514
+},
+{
+"shot": "question_decisions",
+"text": "Had his military decisions been treacherous?",
+"start": 504.514,
+"vs": 504.764,
+"ve": 507.728,
+"end": 507.598
+},
+{
+"shot": "question_info",
+"text": "Had he supplied the Germans with information?",
+"start": 507.598,
+"vs": 507.848,
+"ve": 510.688,
+"end": 510.738
+},
+{
+"shot": "diary",
+"text": "His conviction also included allegations concerning a diary he kept in captivity, containing criticism of Soviet policies and leadership.",
+"start": 510.738,
+"vs": 510.988,
+"ve": 519.291,
+"end": 519.341
+},
+{
+"shot": "rehab_recommend",
+"text": "In nineteen fifty-six, Soviet prosecutors and security officials reviewed the evidence, and recommended rehabilitation.",
+"start": 519.341,
+"vs": 519.591,
+"ve": 526.632,
+"end": 526.682
+},
+{
+"shot": "case_collapses",
+"text": "Their own examination undermined the case used against him.",
+"start": 526.682,
+"vs": 526.932,
+"ve": 530.821,
+"end": 530.871
+},
+{
+"shot": "empty_cell",
+"text": "But Ponedelin had already been executed.",
+"start": 530.871,
+"vs": 531.121,
+"ve": 534.134,
+"end": 534.004
+},
+{
+"shot": "empty_chair",
+"text": "The state could reconsider its accusation. It could not return the years he had spent imprisoned, or give him back his life.",
+"start": 534.004,
+"vs": 534.254,
+"ve": 540.872,
+"end": 540.922
+},
+{
+"shot": "stigma_village",
+"text": "Even for prisoners who avoided another sentence, returning could carry lasting consequences.",
+"start": 540.922,
+"vs": 541.172,
+"ve": 546.859,
+"end": 546.909
+},
+{
+"shot": "stigma_office",
+"text": "Former captivity might remain a source of official distrust and social stigma.",
+"start": 546.909,
+"vs": 547.159,
+"ve": 552.078,
+"end": 551.948
+},
+{
+"shot": "form_restricted",
+"text": "Survivors could encounter restrictions on education, or where they were permitted to settle.",
+"start": 551.948,
+"vs": 552.198,
+"ve": 557.339,
+"end": 557.389
+},
+{
+"shot": "home_outsider",
+"text": "A man could be physically home, while still finding that part of his history marked him as suspect.",
+"start": 557.389,
+"vs": 557.639,
+"ve": 562.657,
+"end": 562.707
+},
+{
+"shot": "silence_table",
+"text": "This also shaped what people felt able to say.",
+"start": 562.707,
+"vs": 562.957,
+"ve": 566.115,
+"end": 566.165
+},
+{
+"shot": "victory_parade",
+"text": "The experiences of Soviet prisoners did not fit comfortably into a public story centred on courage, endurance, and victory.",
+"start": 566.165,
+"vs": 566.415,
+"ve": 573.559,
+"end": 573.429
+},
+{
+"shot": "defeat_memory",
+"text": "Their suffering included military defeat, helplessness, and survival under enemy control.",
+"start": 573.429,
+"vs": 573.679,
+"ve": 579.132,
+"end": 579.182
+},
+{
+"shot": "veteran_silent",
+"text": "Those experiences belonged to the history of the war.",
+"start": 579.182,
+"vs": 579.432,
+"ve": 582.9,
+"end": 582.77
+},
+{
+"shot": "questions_reopen",
+"text": "Yet survivors could find that speaking about them reopened the very questions they wanted to leave behind.",
+"start": 582.77,
+"vs": 583.02,
+"ve": 588.889,
+"end": 588.939
+},
+{
+"shot": "homecoming_hard",
+"text": "That is what makes their homecoming so difficult to describe.",
+"start": 588.939,
+"vs": 589.189,
+"ve": 593.008,
+"end": 593.058
+},
+{
+"shot": "fates_family",
+"text": "Some returned to families.",
+"start": 593.058,
+"vs": 593.308,
+"ve": 595.518,
+"end": 595.388
+},
+{
+"shot": "fates_duty",
+"text": "Some returned to military duty.",
+"start": 595.388,
+"vs": 595.638,
+"ve": 598.229,
+"end": 598.099
+},
+{
+"shot": "fates_work",
+"text": "Some were compelled to work.",
+"start": 598.099,
+"vs": 598.349,
+"ve": 600.44,
+"end": 600.31
+},
+{
+"shot": "fates_camp",
+"text": "Some entered prisons and camps.",
+"start": 600.31,
+"vs": 600.56,
+"ve": 603.023,
+"end": 603.073
+},
+{
+"shot": "fates_split",
+"text": "They had all survived captivity, but they did not share a single fate.",
+"start": 603.073,
+"vs": 603.323,
+"ve": 607.717,
+"end": 607.767
+},
+{
+"shot": "injustice",
+"text": "The injustice lay in treating the fact of capture as grounds for suspicion, before an individual's actions had been established.",
+"start": 607.767,
+"vs": 608.017,
+"ve": 614.746,
+"end": 614.796
+},
+{
+"shot": "reichstag_end",
+"text": "Germany's defeat ended the power of their captors.",
+"start": 614.796,
+"vs": 615.046,
+"ve": 618.433,
+"end": 618.483
+},
+{
+"shot": "freedom_decide",
+"text": "For Soviet survivors, freedom still depended on what their own authorities decided to believe.",
+"start": 618.483,
+"vs": 618.733,
+"ve": 624.3,
+"end": 624.35
+},
+{
+"shot": "station_arrival",
+"text": "They had lived long enough to come home.",
+"start": 624.35,
+"vs": 624.6,
+"ve": 627.062,
+"end": 627.112
+},
+{
+"shot": "final_shot",
+"text": "Some would spend the rest of their lives trying to prove that they had deserved to survive.",
+"start": 627.112,
+"vs": 627.362,
+"ve": 632.21,
+"end": 635.01
+}
+]
+}

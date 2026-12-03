@@ -1,0 +1,210 @@
+camp_gate_1945|In nineteen forty-five, Major General Pavel Ponedelin survived the defeat of Nazi Germany.
+
+ponedelin_barracks|He had spent almost four years as a German prisoner.
+train_east_return|Now captivity was over, and he was returning to the Soviet Union, the country whose army he had commanded.
+
+order_stamp|But Soviet authorities had already condemned him, while he was behind German lines.
+
+arrest_night|By the end of the year, he was under arrest.
+
+tribunal|In August nineteen fifty, five years after the war ended, he was sentenced to death for treason.
+
+ponedelin_cell|For Ponedelin, surviving the enemy had brought him back within reach of his own executioners.
+
+returnees_crowd|His case was extreme. Most returning Soviet prisoners were not executed, or sent to the Gulag.
+interrogation_teaser|But they entered a system that required them to explain what they had done in captivity, and convince their own government to trust them again.
+
+fade_1941|To understand that suspicion, we have to return to the catastrophe of nineteen forty-one.
+
+map_invasion|On June twenty-second, Germany and its allies invaded the Soviet Union.
+
+redarmy_retreat|The Red Army suffered a succession of enormous defeats.
+map_pincers|German armoured formations broke through Soviet positions, encircling armies, and severing communications.
+
+pocket_trench|Inside those pockets, soldiers ran short of ammunition, food, and medical supplies.
+unit_last_stand|Some fought until their units disintegrated.
+captured_wounded|Others were captured wounded, unconscious, or trying to escape.
+
+hands_up_ambiguous|The distinction between surrender and capture could be impossible to reconstruct afterward.
+
+german_officer|But the German authorities had little interest in those distinctions.
+
+pow_column|They regarded Soviet prisoners through the racial and ideological assumptions of a war of annihilation.
+
+open_camp|Huge numbers were confined without adequate shelter or food.
+camp_sick|Disease spread among weakened men.
+camp_labour|Prisoners were shot, deliberately starved, or worked under conditions that killed them.
+
+stat_captured|The United States Holocaust Memorial Museum estimates that approximately five point seven million Soviet military personnel fell into German hands.
+stat_died|Around three point three million died.
+stat_half|More than half.
+
+survivor_gaunt|Surviving that system was an extraordinary ordeal.
+survivor_shadow|It did not guarantee that Soviet authorities would recognise the survivor as a victim.
+
+stalin_office|As the German advance continued, Stalin's leadership demanded resistance regardless of the circumstances.
+
+order_270|Order Number two seventy, issued in August nineteen forty-one, threatened commanders and political officers who surrendered with punishment as deserters.
+family_knock|Its provisions also extended punishment to families.
+
+order_poster|The message was intended to prevent military collapse, by making surrender intolerable.
+
+surrounded_ammo|But soldiers already surrounded by the enemy could not turn that order into ammunition, restore a destroyed bridge, or reopen a road.
+
+split_order_reality|The state's demand and the battlefield's reality could become irreconcilable.
+
+destroyed_unit|A soldier might disappear because his formation had been destroyed.
+mother_letter|Back home, the uncertainty surrounding his disappearance could become suspicion.
+
+shadow_follow|If he eventually returned, the questions would follow him.
+
+collab_recruit|There were genuine collaborators among the captured.
+
+collab_uniform|German authorities recruited Soviet prisoners into auxiliary service, military formations, and other organisations supporting the occupation.
+
+motives_three|Motives varied. Some men opposed Stalin. Some sought advantages over fellow prisoners.
+hunger_bread|Others confronted hunger so severe that accepting German service appeared to offer their only chance of survival.
+
+burning_village|Some collaborators participated in terrible crimes.
+
+investigate_file|That reality created a legitimate need to investigate individual conduct.
+captivity_blank|But captivity itself could not establish what a man had done.
+
+forced_vs_volunteer|A soldier forced to work for his captors was not automatically equivalent to someone who had volunteered to persecute civilians.
+
+crowd_millions|The difficulty was determining individual responsibility within an enormous population, whose experiences had unfolded beyond Soviet observation.
+
+filtration_title|The government approached that problem through a system known as filtration.
+
+liberation_gate|As German-held territory was liberated, Soviet authorities began screening recovered prisoners and other returnees.
+
+map_front_1945|The process was already operating before Germany surrendered.
+
+filtration_camp|Returning soldiers could pass through military screening arrangements, holding points, or camps.
+id_check|Officials checked identities, and investigated what had happened during their absence.
+
+road_home_blocked|For a survivor, reaching Soviet-controlled territory did not necessarily mean permission to travel home.
+
+queue_wait|There might be further registration, questioning, and waiting.
+
+interrogation_room|And the investigation extended beyond a simple account of capture.
+suspect_cards|Authorities wanted to identify collaborators, enemy agents, and people whose stories concealed service for Germany.
+
+elbe_meeting|In the increasingly suspicious political climate, contact with the Western Allies could also require explanation.
+us_liberation|Liberation by American or British troops did not place a former prisoner beyond Soviet scrutiny.
+
+unsettling|This created an unsettling situation.
+
+german_records|The Germans had controlled where prisoners went, what work they performed, and what records existed about them.
+interrogation_close|Now survivors had to account for those years, to investigators who had not been there.
+
+papers_check|Identity papers could be checked against official records. Accounts could be compared with other evidence.
+
+lost_documents|But the person being questioned had lived through a world in which normal documentation and normal choices had often disappeared.
+
+investigator_notes|An investigator needed a coherent history.
+memory_fragments|A survivor might be trying to reconstruct the destruction of his unit, transfers between camps, forced work, illness, and liberation.
+
+stamp_decision|The outcome determined where he went next.
+
+route_board|The journey home had become an administrative decision.
+
+dp_camp_west|Meanwhile, millions of Soviet citizens were scattered across territory liberated by the Western Allies.
+
+dp_mixed|They included former prisoners of war, and civilians deported for forced labour.
+dp_hopeful|Many desperately wanted to return to their families.
+dp_fear|Others feared what return would bring.
+
+yalta_signing|In February nineteen forty-five, the United States and the Soviet Union signed an agreement arranging the care and repatriation of their liberated citizens.
+
+handover_bridge|Soviet citizens freed by American forces were to be gathered, and handed over to Soviet authorities.
+
+trains_mass|The agreement organised movement on a vast scale.
+no_choice|It also meant that liberation in the West did not necessarily give an individual the final choice over where he would live.
+
+policy_complicated|Applying that policy became complicated.
+
+border_shift_map|What counted as Soviet citizenship when borders had changed?
+german_uniform_pow|What happened to Soviet men captured wearing German uniforms?
+refuse_return|What if someone objected to being returned?
+
+us_desk_1945|American documents from March nineteen forty-five show officials wrestling with precisely these questions.
+
+categories_sort|The policy distinguished between categories, and its implementation changed.
+pow_camp_return|But former Soviet military personnel liberated from German prisoner-of-war camps were among those designated for return.
+
+truck_handover|For men afraid of investigation, the approaching handover could feel less like the end of uncertainty, than its next stage.
+
+outcomes_title|What happened after screening varied.
+
+back_in_uniform|Some former prisoners resumed military service.
+labour_battalion|Some were assigned to labour formations.
+civilian_return|Others returned to civilian life.
+
+arrest_minority|A minority faced arrest, prosecution, imprisonment, or execution.
+
+outcome_chart|These outcomes must be kept separate. Screening was not itself a criminal conviction.
+labour_vs_gulag|Assignment to a labour formation was not identical to a Gulag sentence.
+
+myth_card|The claim that Stalin automatically sent every returning prisoner to a labour camp is false.
+
+gulag_real|But that correction does not erase the persecution that did occur.
+
+trial_survivor|Men who had survived Nazi captivity could face prolonged interrogation, and trial.
+convicted_many|Thousands were convicted of collaboration or treason, sometimes without justification.
+
+machinery|For those caught in that machinery, the fact that other prisoners were cleared offered little protection.
+
+ponedelin_return|Pavel Ponedelin's case shows how far that machinery could reach.
+
+ponedelin_1941|In nineteen forty-one, he had commanded the Soviet Twelfth Army.
+uman_pocket|Captured following the encirclement near Uman, he was named a traitor in Order Number two seventy.
+
+review_1956|When investigators later reconsidered his case, they examined the assumptions behind that accusation.
+
+question_surrender|Had he deliberately surrendered?
+question_decisions|Had his military decisions been treacherous?
+question_info|Had he supplied the Germans with information?
+
+diary|His conviction also included allegations concerning a diary he kept in captivity, containing criticism of Soviet policies and leadership.
+
+rehab_recommend|In nineteen fifty-six, Soviet prosecutors and security officials reviewed the evidence, and recommended rehabilitation.
+
+case_collapses|Their own examination undermined the case used against him.
+
+empty_cell|But Ponedelin had already been executed.
+empty_chair|The state could reconsider its accusation. It could not return the years he had spent imprisoned, or give him back his life.
+
+stigma_village|Even for prisoners who avoided another sentence, returning could carry lasting consequences.
+
+stigma_office|Former captivity might remain a source of official distrust and social stigma.
+form_restricted|Survivors could encounter restrictions on education, or where they were permitted to settle.
+
+home_outsider|A man could be physically home, while still finding that part of his history marked him as suspect.
+
+silence_table|This also shaped what people felt able to say.
+
+victory_parade|The experiences of Soviet prisoners did not fit comfortably into a public story centred on courage, endurance, and victory.
+defeat_memory|Their suffering included military defeat, helplessness, and survival under enemy control.
+
+veteran_silent|Those experiences belonged to the history of the war.
+questions_reopen|Yet survivors could find that speaking about them reopened the very questions they wanted to leave behind.
+
+homecoming_hard|That is what makes their homecoming so difficult to describe.
+
+fates_family|Some returned to families.
+fates_duty|Some returned to military duty.
+fates_work|Some were compelled to work.
+fates_camp|Some entered prisons and camps.
+
+fates_split|They had all survived captivity, but they did not share a single fate.
+
+injustice|The injustice lay in treating the fact of capture as grounds for suspicion, before an individual's actions had been established.
+
+reichstag_end|Germany's defeat ended the power of their captors.
+
+freedom_decide|For Soviet survivors, freedom still depended on what their own authorities decided to believe.
+
+station_arrival|They had lived long enough to come home.
+
+final_shot|Some would spend the rest of their lives trying to prove that they had deserved to survive.
