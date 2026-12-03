@@ -86,9 +86,13 @@ def s04():
 
 def s05():
     party()
-    r = ritchie(); r.place((-2.4, 2.05, 0), 60); r.stand(weight="R"); r.look(-6, -25)
-    mk.fig_lights((-2.4, 2.0, 1.3), key=160, rim=260)
-    mk.camera((-0.6, 0.3, 1.5), (-2.4, 2.0, 1.4), lens=34, fstop=2.8, roll=14)
+    mk.hide(["col2"])   # keep the colleague out of the foreground
+    r = ritchie(); r.place((-1.75, 1.75, 0), 60); r.stand(weight="R"); r.look(-6, -25)
+    fw, lf, base = V((0.5, 0.866, 0)), V((-0.866, 0.5, 0)), V((-1.75, 1.75, 0.8))
+    r.reach("L", base + lf * 0.25 + fw * 0.04, out=0.8, back=0.1); r.grip("L", 0.35)
+    r.reach("R", base - lf * 0.25 + fw * 0.04, out=0.8, back=0.1); r.grip("R", 0.35)
+    mk.fig_lights((-1.75, 1.75, 1.3), key=160, rim=260)
+    mk.camera((-0.1, -0.2, 1.6), (-1.75, 1.75, 1.15), lens=28, fstop=2.8, roll=12)
     finish("P7-05")
 
 
@@ -96,13 +100,16 @@ def s06():
     S = M2.office("cia"); C.off_light(140)
     t = S["top"]
     steel = mk.mat("drawer_steel", (0.32, 0.34, 0.3), 0.38, 0.65, coat=0.2)
+    for o in bpy.data.objects:   # clear chairs out of the low angle on the drawer
+        if "chair" in o.name.lower():
+            o.hide_render = True
     dx, dy, dz = 0.55, 0.3, t - 0.13
     mk.box("drawer_bottom", (dx, dy, dz), (0.42, 0.45, 0.01), steel)
     for sx in (-1, 1):
         mk.box(f"drawer_side{sx}", (dx + sx * 0.21, dy, dz + 0.05), (0.01, 0.45, 0.1), steel)
     mk.box("drawer_front", (dx, dy - 0.23, dz + 0.05), (0.44, 0.015, 0.12), steel, bevel=0.004)
     for k, (ox, rz) in enumerate(((-0.08, 10), (0.08, -25))):
-        r, _ = mk.asset("service_pistol", (dx + ox, dy + 0.02, dz + 0.006), rz=rz, height=0.03,
+        r, _ = mk.asset("service_pistol", (dx + ox, dy + 0.02, dz + 0.006), rz=rz, height=0.13,
                         keep=[f"service_pistol_pistol_{'ab'[k]}", f"service_pistol_slide_{'ab'[k]}", f"service_pistol_hammer_{'ab'[k]}", f"service_pistol_trigger_{'ab'[k]}"])
         r.rotation_euler.x = math.radians(90)
         r.location.z = dz + 0.02
@@ -144,7 +151,7 @@ def s09():
 def s10():
     S = M2.home_kitchen()
     mk.area("amb", (0, -2, 3), (0, 0.5, 0.7), 3, 80, (1.0, 0.9, 0.75))
-    mk.camera((1.3, -1.0, 1.4), (0.05, 0.45, 0.8), lens=32)
+    mk.camera((1.5, 1.25, 1.45), (0.0, 0.45, 0.8), lens=32)
     finish("P7-10")
 
 
@@ -152,8 +159,8 @@ def s11():
     S = M2.home_kitchen()
     t = S["top"]
     mk.area("amb", (0, -2, 3), (0, 0.5, 0.7), 3, 80, (1.0, 0.9, 0.75))
-    mk.camera((0.25, -0.15, t + 0.3), (0.02, 0.35, t), lens=40, fstop=4.0)
-    finish("P7-11", "macro")
+    mk.camera((0.22, 0.78, t + 0.3), (0.02, 0.36, t), lens=40, fstop=4.0)
+    finish("P7-11", "doc")
 
 
 def s12():
@@ -209,15 +216,16 @@ def s16():
     S, t = D.desk_base(); diary(t)
     mk.spot("kiss", (-0.3, -0.5, t + 0.6), (0.0, -0.05, t), 60, (1.0, 0.88, 0.7), 16)
     mk.camera((0.25, -0.42, t + 0.26), (0.0, -0.05, t), lens=40, fstop=4.0)
-    finish("P7-16", "macro")
+    finish("P7-16", "doc")
 
 
 def s17():
     S, t = D.desk_base(); diary(t)
-    mk.box("entry_glow", (0.1, -0.02, t + 0.0128), (0.15, 0.008, 0.0002), mk.mat("hl", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=1.5), rot=(0, 0, math.radians(4)))
+    top = mk.dims([o for o in bpy.data.objects if o.name.startswith("diary") and o.type == 'MESH'])[1].z
+    mk.box("entry_glow", (0.1, -0.02, top + 0.0004), (0.16, 0.012, 0.0003), mk.mat("hl", (0.78, 1.0, 0.0), 0.4, emit=(0.78, 1.0, 0.0), estr=4.0), rot=(0, 0, math.radians(4)))
     mk.spot("kiss", (-0.3, -0.5, t + 0.6), (0.1, -0.02, t), 60, (1.0, 0.88, 0.7), 14)
     mk.camera((0.18, -0.2, t + 0.12), (0.09, -0.02, t), lens=55, fstop=3.5)
-    finish("P7-17", "macro")
+    finish("P7-17", "doc")
 
 
 def s18():
@@ -242,7 +250,7 @@ def s20():
     M2.file_stack("brief", (1.6, 0.6, 0.76), n=1, rz=-8)
     mk.spot("kiss", (2.2, -0.2, 1.8), (1.6, 0.6, 0.76), 90, (1.0, 0.95, 0.9), 16)
     mk.camera((1.95, 0.25, 0.98), (1.6, 0.6, 0.77), lens=40, fstop=4.0)
-    finish("P7-20", "macro")
+    finish("P7-20", "doc")
 
 
 def s21():
@@ -254,9 +262,17 @@ def s21():
 def s22():
     mk.box("pl_scale", (0, 0, 0.1), (1.6, 1.2, 0.2), mk.mat("plinth", (0.3, 0.33, 0.37), 0.6), bevel=0.02)
     sc = PR.balance_scale("scale", (0, 0, 0.2), s=2.0)
-    for o in sc.children:
-        if o.name.startswith("scale_beam"):
+    dz = 0.27 * math.sin(math.radians(12))
+    for o in sc.children:   # 'not proven': the lighter (right) pan rises, the beam tilts with it
+        n = o.name
+        if n.startswith("scale_beam"):
             o.rotation_euler.y = math.radians(-12)
+        elif n.startswith(("scale_ch1", "scale_pan1", "scale_w1")):
+            o.location.z += dz
+            if n.startswith("scale_w1") and not n.startswith("scale_w11"):
+                o.hide_render = True
+        elif n.startswith(("scale_ch-1", "scale_pan-1", "scale_w-1")):
+            o.location.z -= dz
     MS.explainerize(hot=[sc] + list(sc.children_recursive))
     C.exp_stage((0.0, -3.0, 2.0), (0.0, 0.0, 0.85), lens=40)
     finish("P7-22", "explainer")
