@@ -2065,7 +2065,7 @@
     "set": "TRX",
     "kind": "CIN",
     "cam": "LONG-LENS PUSH from the Carr yard",
-    "act": "From the Carr yard, the Trepal house across the hedge; a figure at its window.",
+    "act": "From the Carr yard at dusk, the Trepal house across the way; a figure stands on its front lawn under the lit window, looking over.",
     "ov": "",
     "sfx": "crickets"
    },
@@ -2299,7 +2299,7 @@
     "set": "TRH",
     "kind": "CIN",
     "cam": "TRACK past the hall",
-    "act": "A doctor's bag and white coat on a hall chair by the front door; a woman (his wife) puts on her coat to go out, wide.",
+    "act": "The front hall: a woman (his wife) heads out the front door, a doctor's bag in her hand, wide.",
     "ov": "label(\"his wife: a physician\")",
     "sfx": "keys"
    },
@@ -2592,7 +2592,7 @@
     "set": "TGA",
     "kind": "CIN",
     "cam": "SLOW-FAST TRACK along the garage shelves",
-    "act": "Trepal's garage: glassware and a chemistry set on the shelves; through the open side door, the Carr house across the hedge.",
+    "act": "Trepal's garage: glassware, a chemistry set and brown reagent bottles on the steel shelves.",
     "ov": "label(\"chemical knowledge\"); label(\"opportunity\")",
     "sfx": "glass clink, crickets"
    },

@@ -1168,8 +1168,20 @@ def home_office():
     out.append(box("crt", (-0.15, 1.58, 1.08), (0.36, 0.36, 0.34), beige, bevel=0.03))
     out.append(box("crt_scr", (-0.15, 1.395, 1.09), (0.27, 0.01, 0.2), rk.emission("crt_glow", (0.5, 1.0, 0.55), 1.2)))
     out.append(box("kbd", (-0.15, 1.2, 0.775), (0.46, 0.17, 0.03), beige, rot=(math.radians(4), 0, 0)))
-    out.append(box("printer", (0.5, 1.5, 0.84), (0.42, 0.32, 0.16), beige, bevel=0.01))
-    out.append(box("fanfold", (0.5, 1.34, 0.93), (0.36, 0.12, 0.003), img_mat("booklet_page.png", 0.7, "fanfold"), rot=(math.radians(-60), 0, 0)))
+    # dot-matrix printer: body, dark platen slot, smoked dust cover, platen knob, front panel, tractor-feed paper
+    out.append(box("printer", (0.5, 1.5, 0.82), (0.44, 0.32, 0.12), beige, bevel=0.012))
+    out.append(box("printer_top", (0.5, 1.56, 0.885), (0.42, 0.2, 0.012), beige, bevel=0.004))
+    out.append(box("printer_slot", (0.5, 1.45, 0.882), (0.36, 0.035, 0.01), mat("slot", (0.06, 0.06, 0.06), 0.6)))
+    out.append(box("printer_cover", (0.5, 1.53, 0.9), (0.38, 0.12, 0.004), mat("smoke", (0.15, 0.13, 0.1), 0.1, alpha=0.6),
+                   rot=(math.radians(18), 0, 0)))
+    out.append(cyl("printer_knob", (0.725, 1.47, 0.86), (0.745, 1.47, 0.86), 0.02, mat("knob", (0.2, 0.2, 0.2), 0.4)))
+    out.append(box("printer_panel", (0.36, 1.338, 0.81), (0.1, 0.004, 0.03), mat("panel_dark", (0.12, 0.12, 0.12), 0.4)))
+    for i in range(3):
+        out.append(box("printer_led", (0.33 + i * 0.025, 1.335, 0.81), (0.006, 0.003, 0.006), rk.emission("led_g", (0.3, 1.0, 0.3), 2.0)))
+    out.append(box("fanfold", (0.5, 1.43, 0.97), (0.36, 0.006, 0.17), img_mat("booklet_page.png", 0.7, "fanfold"), rot=(math.radians(-12), 0, 0)))
+    for x in (0.33, 0.67):     # tractor-feed strips with sprocket holes
+        out.append(box("fanfold_strip", (x, 1.432, 0.97), (0.02, 0.006, 0.17), img_mat("sprocket.png", 0.7, "sprocket"), rot=(math.radians(-12), 0, 0)))
+    out.append(box("fanfold_stack", (0.5, 1.8, 0.79), (0.38, 0.28, 0.06), mat("paper_stack", (0.85, 0.84, 0.8), 0.8)))
     out.append(box("fanstack", (0.5, 1.12, 0.36), (0.38, 0.27, 0.06), mat("paper_stack", (0.8, 0.78, 0.72), 0.8)))
     try_ph("wooden_bookshelf_worn", (1.9, 1.75, 0), height=1.9)
     # manuals and reference books on the shelves (encyclopedia set model; the decorative set has no gltf)
