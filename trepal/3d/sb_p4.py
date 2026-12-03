@@ -516,9 +516,19 @@ def p5_15(out):
 def p5_16(out):
     H = T.hospital_ext()
     day((0, -8), elev=45, azim=-140)
+    # what lies ahead of them: the visitors' car park, a palm-lined median, a covered car, the road beyond
+    T.ground("lot", (0, -40), (160, 70), T.tex("concrete_floor_02", 8.0, (0.45, 0.45, 0.45)), z=-0.005)
+    for k in range(-3, 4):
+        T.royal_palm((k * 5.0, -14.0, 0), h=1.0, seed=k + 4)
+    T.hedge((-16, -16.5, 0), (16, -16.5, 0), height=0.9)
+    for x in (-6.5, 3.5):
+        try:
+            tk.ph("covered_car", (x, -10.5, 0), rz=0, width=4.6)
+        except Exception:
+            pass
     for i, (x, k, o) in enumerate(((-0.75, "teen", "teen"), (0.1, "man", "work"), (0.95, "teen", "polo_green"))):
         tk.Fig(f"w{i}", k, o).place((x, -4.2 - (i % 2) * 0.3, 0), 5 * (i - 1)).walk(0.2 + i * 0.3)
-    rk.camera((0.3, 0.4, 1.7), (0.1, -9, 1.0), lens=32)
+    rk.camera((0.3, 0.4, 1.9), (0.1, -12, 1.6), lens=32)
     return finish(out, center=(0, -5, 0), extent=10, fig_target=(0.1, -4.4, 1), luma=30)
 
 
