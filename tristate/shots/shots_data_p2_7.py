@@ -633,3 +633,21 @@ BALT.update({
     "P5-24b": dict(kind="CIN", cam="WIDER on the lamp", act="The microscope lamp's pool over the tray, the bench dark around it."),
     "P5-25b": dict(kind="CIN", cam="WIDE from the doorway", act="The kitchen dark except the lamp: the container small on the table, the empty chairs."),
 })
+
+BALT.update({
+    "P6-01b": dict(kind="CIN", cam="LOW ANGLE from the floor", act="From the cracked floor: the retort's open door above, the work light's beam inside."),
+    "P6-05b": dict(kind="MAC", cam="MACRO on the hearth edge", act="The broken edge of the hearth brick, grey grit packed into the seam."),
+    "P6-10b": dict(set="CRE", kind="CIN", cam="SIDE-ON at the mouth", act="Berryman tips the sieve's residue into an evidence bag held open at the chamber mouth."),
+    "P6-13b": dict(kind="CIN", cam="WIDE of the corner", act="The processor on its bench in the corner of the furnace room, dust on the floor around it."),
+    "P6-14b": dict(kind="CIN", cam="HIGH 3/4 over the table", act="The kitchen table from above: the container, the letter, an empty chair."),
+    "P6-14c": dict(kind="MAC", cam="LOW CLOSE on the container", act="The plain black container at table height, the lamp behind it."),
+    "P6-15b": dict(kind="CIN", cam="DOWN THE ROW", act="Along a row of gurneys at floor height: empty steel frames receding under the lights."),
+    "P6-19b": dict(set="CRT", kind="MAC", cam="MACRO on the clerk's desk", act="The clerk's desk: thick bound charging documents stacked, a date stamp beside them (no text)."),
+    "P6-21b": dict(kind="CIN", cam="LOW ANGLE from the aisle", act="From the aisle floor: the backs of the gallery benches, the lectern far beyond."),
+    "P6-23b": dict(set="PRI", kind="CIN", cam="SLOW PUSH on the gate", act="A state prison at dusk: the chain-link fence and the gatehouse light."),
+    "P6-24b": dict(kind="CIN", cam="WIDE of the cell", act="The cell: a steel bunk, the wall desk with the pad and envelopes, a barred high window."),
+    "P6-26b": dict(kind="CIN", cam="CLOSER on the flue", act="The flue and the roof edge against the dusk sky, the pines behind."),
+    "P6-28b": dict(set="LAB", kind="MAC", cam="MACRO on the dish", act="Old dental amalgam fillings in a small steel dish under a lamp (no teeth, no remains)."),
+    "P6-30b": dict(kind="CIN", cam="LOW on the drive", act="The empty drive at dusk, the buildings small between the pines."),
+    "P6-30c": dict(kind="CIN", cam="HIGH OVER THE CANOPY", act="Higher still: the canopy closing over the property until the roofs are gone."),
+})

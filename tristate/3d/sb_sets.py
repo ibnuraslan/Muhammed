@@ -592,7 +592,7 @@ def build_CRT():
     T.box("bar_rail", (0, 0.2, 0.5), (11, 0.08, 1.0), panel)
     for row in range(4):
         for s in (-1, 1):
-            T.model("painted_wooden_bench", (s * 3.0, -1.0 - row * 1.1, 0), 180, height=0.9)
+            T.model("painted_wooden_bench", (s * 3.0, -1.0 - row * 1.1, 0), 180, height=0.47)
     for x in (-5.6, 5.6):
         T.cyl("flag_pole", (x, 5.6, 1.2), 0.018, 2.4, T.mat("brass", (0.6, 0.45, 0.25), 0.3, 1.0), verts=8)
         fl = T.box("flag", (x + 0.05, 5.55, 1.7), (0.12, 0.08, 1.3), T.mat("flag_cloth", (0.06, 0.08, 0.2), 0.8), bevel=0.04)

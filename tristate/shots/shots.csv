@@ -235,51 +235,51 @@ P5-24b,1:31.1,2.28,LAB,CIN,WIDER on the lamp,"The microscope lamp's pool over th
 P5-25,1:33.4,2.48,HOM,CIN,SLOW PULL-BACK,The container alone on the Akers' kitchen table in lamp light. Silence.,,silence,It cannot establish that the
 P5-25b,1:35.8,2.98,HOM,CIN,WIDE from the doorway,"The kitchen dark except the lamp: the container small on the table, the empty chairs.",,silence,person in the container is Rondal.
 P6-01,0:00.0,2.14,CRE,CIN,SLOW PUSH toward the retort,"The crematory interior, cold: the open retort door, a work light on a stand aimed inside.",,"hum, drip",To investigate how foreign material
-P6-01b,0:02.1,2.14,CRE,CIN,"LOW ANGLE, crane up","Cutaway: The crematory interior, cold: the open retort door, a work light on a stand aimed inside.",,"hum, drip","could get into the ashes,"
+P6-01b,0:02.1,2.14,CRE,CIN,LOW ANGLE from the floor,"From the cracked floor: the retort's open door above, the work light's beam inside.",,"hum, drip","could get into the ashes,"
 P6-02,0:04.3,1.71,CRE,CIN,TRACK behind him,A forensic anthropologist in coveralls and gloves walks to the retort carrying a kit case (back to camera).,"person(photo=None, name=""DR HUGH BERRYMAN"", role=""FORENSIC ANTHROPOLOGIST"")","boots, case clasp",forensic anthropologist Hugh Berryman
 P6-03,0:06.0,2.46,CRE,CIN,LOW PUSH into the chamber mouth,"Looking into the retort: firebrick walls, the hearth floor lit by the work light.",,low resonance,examines the cremation chamber.
 P6-04,0:08.5,2.39,CRE,MAC,MACRO SLIDE across the hearth,"The chamber floor: cracked, pitted refractory brick, soot and grey residue in the cracks (no identifiable remains).","phrase(text=""badly deteriorated"")",grit,Its floor is badly deteriorated.
 P6-05,0:10.9,1.81,CRE,MAC,MACRO RACK into a crack,Deep in a crack: grey grit and a small dull metal fragment catching the light.,,tick,"In the uneven surface,"
-P6-05b,0:12.7,3.16,CRE,MAC,"MACRO, second detail, rack focus",Cutaway: Deep in a crack: grey grit and a small dull metal fragment catching the light.,,tick,he finds material left from earlier cremations:
+P6-05b,0:12.7,3.16,CRE,MAC,MACRO on the hearth edge,"The broken edge of the hearth brick, grey grit packed into the seam.",,tick,he finds material left from earlier cremations:
 P6-06,0:15.8,1.96,EXP,EXP,"TOP-DOWN, three trays","Blue-grey slab: three small labelled-by-shape trays (grey grit / small white fragments / metal bits), each lights #E3FF00 on its word.","label(text=""BONE / TEETH / METAL"")",three ticks,"bone, teeth and metal."
 P6-07,0:17.8,1.84,EXP,EXP,CUTAWAY PUSH,Cutaway model of the chamber floor in strata; layers lift away one by one.,,scrape per layer,He has to excavate
 P6-07b,0:19.6,1.84,CRE,CIN,LOW SIDE-ON at the hearth,"Berryman's trowel lifts a thin layer of grit from the chamber floor into a sieve, the work light low across it.",,scrape per layer,the floor in layers.
 P6-08,0:21.5,1.71,CRE,CIN,LOW 3/4 PUSH,"Berryman kneels at the chamber mouth with a trowel and a sieve, working the hearth (seen side-on).",,trowel scrape,Removing one person’s remains
 P6-09,0:23.2,1.29,CRE,MAC,MACRO on the sieve,Grey residue falling through a sieve into a tray.,,sieve hiss,"from that chamber,"
 P6-10,0:24.5,2.48,EXP,EXP,"TOP-DOWN, layered","Strata model: a top layer lifts and carries grains from the layers beneath it, marked #E3FF00.",,tone,"he explains, would risk collecting"
-P6-10b,0:26.9,2.98,EXP,EXP,"TOP-DOWN, slide to the next element","Cutaway: Strata model: a top layer lifts and carries grains from the layers beneath it, marked #E3FF00.",,tone,material from people cremated before them.
+P6-10b,0:26.9,2.98,CRE,CIN,SIDE-ON at the mouth,Berryman tips the sieve's residue into an evidence bag held open at the chamber mouth.,,tone,material from people cremated before them.
 P6-11,0:29.9,3.25,CRE,CIN,SLOW PULL-BACK from the retort,The retort and the empty room; door yawning.,,drone,The furnace has concealed a second problem.
 P6-12,0:33.2,2.39,SHD,CIN,SLOW TRACK,"The storage building: covered shapes again, tags on strings.",,silence,Some bodies were never cremated.
 P6-13,0:35.6,2.48,CRE,MAC,MACRO PUSH on the processor,"The cremains processor (a steel drum grinder) on a bench, its bowl dusty grey.",,motor whir,Other remains passed through equipment
-P6-13b,0:38.1,2.98,CRE,MAC,"MACRO, second detail, rack focus","Cutaway: The cremains processor (a steel drum grinder) on a bench, its bowl dusty grey.",,motor whir,where they could become mixed together.
+P6-13b,0:38.1,2.98,CRE,CIN,WIDE of the corner,"The processor on its bench in the corner of the furnace room, dust on the floor around it.",,motor whir,where they could become mixed together.
 P6-14,0:41.0,2.66,HOM,CIN,SLOW PUSH,"The Akers' kitchen: the container beside a folded letter, lamp on.",,clock,The Akers family cannot resolve their
-P6-14b,0:43.7,2.22,HOM,CIN,"HIGH 3/4, slide L","Cutaway: The Akers' kitchen: the container beside a folded letter, lamp on.",,clock,son’s disappearance simply by proving
-P6-14c,0:45.9,2.66,HOM,CIN,"REVERSE ANGLE, slow push","Cutaway: The Akers' kitchen: the container beside a folded letter, lamp on.",,clock,that their container holds human ashes.
+P6-14b,0:43.7,2.22,HOM,CIN,HIGH 3/4 over the table,"The kitchen table from above: the container, the letter, an empty chair.",,clock,son’s disappearance simply by proving
+P6-14c,0:45.9,2.66,HOM,MAC,LOW CLOSE on the container,"The plain black container at table height, the lamp behind it.",,clock,that their container holds human ashes.
 P6-15,0:48.6,2.05,MRG,CIN,SLOW CRANE UP over the tent rows,"The morgue rows from above again, now with many gurneys empty.",,wind on canvas,His body has never
-P6-15b,0:50.6,2.56,MRG,CIN,"REVERSE ANGLE, slow push","Cutaway: The morgue rows from above again, now with many gurneys empty.",,wind on canvas,been identified among those recovered.
+P6-15b,0:50.6,2.56,MRG,CIN,DOWN THE ROW,Along a row of gurneys at floor height: empty steel frames receding under the lights.,,wind on canvas,been identified among those recovered.
 P6-16,0:53.2,1.29,CRT,CIN,CRANE DOWN to the courthouse steps,"A county courthouse in winter light: brick, white columns, news cameras on tripods by the steps.","date(day=""NOV"", year=""2004"")","traffic, shutter clicks","In November 2004,"
 P6-17,0:54.5,1.29,CRT,CIN,SLOW PUSH down the aisle,"Courtroom: the defendant stands at the defence table beside his lawyer (both from behind), the judge's bench ahead.","phrase(text=""GUILTY"")",gavel-free room hush,Marsh pleads guilty
 P6-18,0:55.8,3.0,CRT,MAC,MACRO SLIDE over the plea papers,"The plea agreement stack on the table, thick, page edges.","number(value=""787"", unit=""COUNTS"")",paper,"to seven hundred and eighty-seven criminal counts,"
 P6-19,0:58.8,2.95,EXP,EXP,"TOP-DOWN, four blocks","Blue-grey slab: four stacks of paper blocks, each lit #E3FF00 on its charge.","list(items=[""THEFT"", ""ABUSE OF A CORPSE"", ""BURIAL SERVICE FRAUD"", ""FALSE STATEMENTS""])",four ticks,"including theft, abuse of a corpse,"
-P6-19b,1:01.7,2.95,EXP,EXP,"TOP-DOWN, push closer on the key object","Cutaway: Blue-grey slab: four stacks of paper blocks, each lit #E3FF00 on its charge.",,four ticks,burial service fraud and false statements.
+P6-19b,1:01.7,2.95,CRT,MAC,MACRO on the clerk's desk,"The clerk's desk: thick bound charging documents stacked, a date stamp beside them (no text).",,four ticks,burial service fraud and false statements.
 P6-20,1:04.6,3.25,CRT,CIN,TRACK along the gallery,"The public gallery full of families, rows of backs and shoulders, some holding programs.",,murmur,Families come to court seeking an explanation.
 P6-21,1:07.9,2.7,CRT,CIN,SLOW PUSH from the gallery,"From behind the families: the defendant standing at the lectern facing the bench, small in frame.",,room tone,Marsh tells them he cannot give
-P6-21b,1:10.6,2.7,CRT,CIN,"LOW ANGLE, crane up","Cutaway: From behind the families: the defendant standing at the lectern facing the bench, small in frame.",,room tone,them the answers they came for.
+P6-21b,1:10.6,2.7,CRT,CIN,LOW ANGLE from the aisle,"From the aisle floor: the backs of the gallery benches, the lectern far beyond.",,room tone,them the answers they came for.
 P6-22,1:13.3,2.82,CRT,CIN,LOW PUSH on the bench,"The judge's bench from below, the state seal shape on the wall (generic).","number(value=""12"", unit=""YEARS"")",low boom,He receives a twelve-year prison sentence.
 P6-23,1:16.1,1.71,EXP,EXP,TOP-DOWN TIMELINE,"A long timeline bar: 12 years lit, then 75 years in a longer #E3FF00 bar.","number(value=""75"", unit=""YEARS PROBATION"")",line draws,His sentence also includes
-P6-23b,1:17.8,1.71,EXP,EXP,"TOP-DOWN, push closer on the key object","Cutaway: A long timeline bar: 12 years lit, then 75 years in a longer #E3FF00 bar.",,line draws,seventy-five years of probation
+P6-23b,1:17.8,1.71,PRI,CIN,SLOW PUSH on the gate,A state prison at dusk: the chain-link fence and the gatehouse light.,,line draws,seventy-five years of probation
 P6-24,1:19.5,1.61,PRI,MAC,MACRO PUSH,"A cell desk: a ruled pad and a pen, a stack of envelopes (no text).",,pen scratch,and handwritten letters
-P6-24b,1:21.1,2.14,PRI,MAC,"MACRO, slide along","Cutaway: A cell desk: a ruled pad and a pen, a stack of envelopes (no text).",,pen scratch,of apology to victims.
+P6-24b,1:21.1,2.14,PRI,CIN,WIDE of the cell,"The cell: a steel bunk, the wall desk with the pad and envelopes, a barred high window.",,pen scratch,of apology to victims.
 P6-25,1:23.3,2.39,CRT,CIN,SLOW PULL-BACK,"The empty courtroom after the hearing, chairs askew.",,door closes,The plea establishes criminal responsibility.
 P6-26,1:25.7,2.52,TSP,CIN,SLOW PUSH,"The crematory at dusk, empty, tape gone, the chimney cold.",,wind,It does not establish a
-P6-26b,1:28.2,2.52,TSP,CIN,"HIGH 3/4, slide L","Cutaway: The crematory at dusk, empty, tape gone, the chimney cold.",,wind,complete explanation for the behavior.
+P6-26b,1:28.2,2.52,TSP,CIN,CLOSER on the flue,"The flue and the roof edge against the dusk sky, the pines behind.",,wind,complete explanation for the behavior.
 P6-27,1:30.7,0.86,OFF,CIN,SLOW ORBIT,A lawyer's office: a figure in a suit at a desk with case binders.,,clock,"Years later,"
 P6-28,1:31.6,2.57,EXP,EXP,TOP-DOWN PUSH,Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a small figure.,"phrase(text=""mercury exposure"")",hiss,his lawyer argues that mercury exposure
-P6-28b,1:34.1,2.57,EXP,EXP,"TOP-DOWN, slide to the next element",Cutaway: Blue-grey slab: a furnace model; a small #E3FF00 vapour trail rises from it toward a small figure.,,hiss,from cremating bodies with dental fillings
+P6-28b,1:34.1,2.57,LAB,MAC,MACRO on the dish,"Old dental amalgam fillings in a small steel dish under a lamp (no teeth, no remains).",,hiss,from cremating bodies with dental fillings
 P6-29,1:36.7,2.39,OFF,MAC,MACRO PUSH,A defence motion binder with a medical report tab.,,page,affected Marsh’s health and judgment.
 P6-30,1:39.1,2.38,TSP,CIN,HIGH CRANE UP,The property from above at dusk; the woods closing in on the buildings.,"phrase(text=""a defense explanation"")",music swells and thins,"That remains a defense explanation,"
-P6-30b,1:41.5,2.85,TSP,CIN,"HIGH 3/4, slide L",Cutaway: The property from above at dusk; the woods closing in on the buildings.,,music swells and thins,not an established finding that accounts
-P6-30c,1:44.3,2.38,TSP,CIN,"REVERSE ANGLE, slow push",Cutaway: The property from above at dusk; the woods closing in on the buildings.,,music swells and thins,for what happened at Tri-State.
+P6-30b,1:41.5,2.85,TSP,CIN,LOW on the drive,"The empty drive at dusk, the buildings small between the pines.",,music swells and thins,not an established finding that accounts
+P6-30c,1:44.3,2.38,TSP,CIN,HIGH OVER THE CANOPY,Higher still: the canopy closing over the property until the roofs are gone.,,music swells and thins,for what happened at Tri-State.
 P7-01,0:00.0,3.32,CRT,CIN,SLOW PUSH,"The courthouse at evening, the steps empty.",,wind,The consequences extend beyond Marsh’s sentence.
 P7-02,0:03.3,1.71,GOV,CIN,SLOW ORBIT,"The state capitol chamber: a bill on a desk, a pen beside it (generic, no likeness).","tag(text=""GEORGIA LAW"")",chamber murmur,"Georgia changes its law,"
 P7-03,0:05.0,2.82,EXP,EXP,TOP-DOWN PUSH,"The regulatory zone model: its #E3FF00 outline expands to include every crematory, Tri-State-type ones too.",,tone,strengthening crematory licensing and inspection requirements.

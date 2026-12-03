@@ -281,7 +281,7 @@ def _model_collection(piv):
 
 # ============================================================================ people (faceless clay mannequins)
 CLAY = (0.86, 0.84, 0.79)
-CLOTH = dict(light=(0.62, 0.6, 0.55), mid=(0.42, 0.42, 0.42), dark=(0.2, 0.2, 0.21), white=(0.6, 0.66, 0.74))
+CLOTH = dict(light=(0.62, 0.6, 0.55), mid=(0.42, 0.42, 0.42), dark=(0.2, 0.2, 0.21), white=(0.36, 0.45, 0.6))
 FACE_BONES = ("head", "jaw", "eye", "oculi", "oris", "levator", "risorius", "temporalis", "special", "orbicularis", "tongue")
 
 
@@ -301,13 +301,13 @@ ROLES = {  # wardrobe per role; colours are later remapped to clay tones (tone =
     "detective": dict(years=48, jacket="coat", tie=(0.2, 0.2, 0.2), build=(0.5, 0.6, 0.55)),
     "official":  dict(years=55, jacket="blazer", tie=(0.2, 0.2, 0.2), build=(0.45, 0.6, 0.55)),
     "civil":     dict(years=50, jacket="leather", build=(0.5, 0.55, 0.5)),
-    "tech":      dict(years=35, jacket=None, build=(0.5, 0.5, 0.55)),                # coverall worker (white)
+    "tech":      dict(years=35, jacket="bomber", build=(0.5, 0.5, 0.55)),            # coverall worker: zipped work jacket
     "lawyer":    dict(years=50, jacket="blazer", tie=(0.2, 0.2, 0.2), build=(0.45, 0.5, 0.6)),
 }
 TONES = {  # role -> (shirt, jacket, trousers, shoes) clay tone names
     "worker": ("mid", "light", "dark", "dark"), "deputy": ("light", "dark", "dark", "dark"),
     "detective": ("white", "mid", "dark", "dark"), "official": ("white", "dark", "dark", "dark"),
-    "civil": ("light", "mid", "dark", "dark"), "tech": ("white", "white", "white", "light"),
+    "civil": ("light", "mid", "dark", "dark"), "tech": ("white", "white", "white", "dark"),
     "lawyer": ("white", "dark", "dark", "dark"),
 }
 
