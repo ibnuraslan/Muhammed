@@ -15,3 +15,4 @@ Stills only, 960x540, 12 spp + OIDN; cinematic ~24-30 luma; 0 clipping on every 
 
 ## Update
 - Forensic/recovery staff re-rendered in zipped work jackets over blue-grey coveralls (never skin-like).
+- Hub fixes: P5-02 operator kneels inside the aluminium jon boat lowering the cable, boat lit side-on; P5-07 searchers sharp in mid-ground round the stump; P5-11 clean side mid-shot of both hands sliding the container across the desk.

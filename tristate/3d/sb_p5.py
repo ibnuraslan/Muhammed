@@ -84,11 +84,18 @@ def jonboat(loc, rz=0.0, name="jonboat"):
 
 def P5_02():
     lak(); jonboat((1.0, -1.0, -0.28), 30)
-    stander("tech", (0.9, -1.2, -0.265), 120, name="cam_op", act=lambda st: st.hand("R", (0.62, -0.42, 0.39), elbow=(0.7, 0.2, -0.8)))
-    T.cyl("cam_cable", (0.6, -0.36, 0.02), 0.006, 0.75, T.mat("cable", (0.02, 0.02, 0.02), 0.5), verts=6)
-    T.cyl("uw_camera", (0.6, -0.36, -0.42), 0.045, 0.16, T.mat("rugged_black", (0.04, 0.04, 0.04), 0.6), verts=20)
+    from acts import Kneel
+    m = T.Tri("cam_op", **T.ROLES["tech"]); st = Kneel(m, (0.95, -1.05, -0.268), 120, lean=25)
+    st.hand("R", (0.66, -0.4, 0.36), elbow=(0.7, 0.2, -0.8)); st.finish(density=0.0)
+    objs = T._restyle(m, "tech"); T.ST["figs"].append(dict(m=m, st=st, objs=objs, name=m.name))
+    bpy.context.view_layer.update(); w = st.wrist("R")
+    top = V((w.x + 0.04, w.y + 0.08, w.z - 0.05)); bot = V((top.x + 0.02, top.y + 0.04, -0.42)); d = top - bot
+    c = T.cyl("cam_cable", tuple((top + bot) / 2), 0.006, d.length, T.mat("cable", (0.02, 0.02, 0.02), 0.5), verts=6)
+    c.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+    T.cyl("uw_camera", (bot.x, bot.y, bot.z - 0.08), 0.045, 0.16, T.mat("rugged_black", (0.04, 0.04, 0.04), 0.6), verts=20)
     T.look((1, -1, 0.5), 8, sun_e=1.0, sun_dir=(8, 220))
-    return dict(cams=[((-3.8, -5.2, 0.7), (0.9, -1.0, 0.2), 32)])
+    T.spot("boat_key", (-2.5, 3.5, 3.0), (0.9, -0.9, 0.1), 900, (1.0, 0.85, 0.65), 35, 0.6)
+    return dict(cams=[((-3.4, 4.6, 1.7), (1.0, -1.0, 0.05), 30)])
 
 
 def P5_03():
@@ -128,7 +135,7 @@ def P5_07():
     for i, (x, y, hd) in enumerate(((1.0, -0.2, 40), (4.0, -0.4, 140), (2.6, 2.6, 270))):
         stander("tech", (x, y, gz(x, y)), hd, name=f"s{i}", look=(2.5, 1.0, -1.7))
     T.look((2.5, 1, -1.5), 6, sun_e=1.4, sun_dir=(20, 140))
-    return dict(cams=[((0.4, -4.2, -0.6), (2.5, 1.0, -1.5), 32), ((2.3, -0.8, -1.2), (2.5, 1.0, -1.75), 35, 4.0)])
+    return dict(cams=[((-1.6, -6.6, -0.3), (2.5, 1.0, -1.6), 38), ((2.3, -0.8, -1.2), (2.5, 1.0, -1.75), 35, 4.0)])
 
 
 def P5_08():
@@ -152,11 +159,12 @@ def P5_10():
 
 def P5_11():
     from sb_p4 import chair_back, SEAT
-    off(); chair_back(); container((0.6, 0.62, 0.77))
+    off(); chair_back(); container((0.6, 0.6, 0.77))
     T.person("detective", None, -90, name="inv", seated=SEAT())
-    stander("civil", (0.75, -0.05), 90, name="mother", act=lambda st: st.hand("R", (0.62, 0.5, 0.86), elbow=(0.7, 0.2, -0.8)))
-    T.look((0.6, 0.7, 0.9), 4, fill=0.3, moon=0.3)
-    return dict(cams=[((2.4, 0.4, 1.15), (0.6, 0.65, 0.9), 40, 2.8), ((-0.5, 0.2, 1.05), (0.6, 0.62, 0.85), 45, 2.8)])
+    stander("civil", (0.6, 0.12), 90, name="mother",
+            act=lambda st: (st.hand("R", (0.735, 0.6, 0.86), elbow=(0.7, 0.2, -0.8)), st.hand("L", (0.465, 0.6, 0.86), elbow=(0.7, -0.2, -0.8))))
+    T.look((0.6, 0.7, 0.9), 4, fill=0.35, moon=0.3)
+    return dict(cams=[((2.0, 0.15, 1.35), (0.6, 0.55, 0.86), 40, 5.6), ((-0.5, 0.2, 1.05), (0.6, 0.62, 0.85), 45, 2.8)])
 
 
 def P5_12():
