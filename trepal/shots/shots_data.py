@@ -410,7 +410,7 @@ PARTS[7] = dict(title="The house", shots=[
     S("the poisoning victims’ house.", "ALT", "CIN", "FAST CRANE UP between the houses",
       "From above: Goreck at the Trepal house door, the dark Carr house next door.", "", "wind"),
     S("officers search.", "TGA", "CIN", "FAST PUSH up to the garage door",
-      "Officers in FBI windbreakers (lettering blank) at the detached garage; the up-and-over door rises.",
+      "Agents in plain dark windbreakers (no lettering) at the detached garage; an officer raises the up-and-over door.",
       'tag("SEARCH")', "garage door rumble"),
 ])
 

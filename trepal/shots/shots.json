@@ -3802,7 +3802,7 @@
     "set": "TGA",
     "kind": "CIN",
     "cam": "FAST PUSH up to the garage door",
-    "act": "Officers in FBI windbreakers (lettering blank) at the detached garage; the up-and-over door rises.",
+    "act": "Agents in plain dark windbreakers (no lettering) at the detached garage; an officer raises the up-and-over door.",
     "ov": "tag(\"SEARCH\")",
     "sfx": "garage door rumble"
    }

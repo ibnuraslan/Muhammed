@@ -516,11 +516,24 @@ def p7_18(out):
 def p7_19(out):
     carr, trep = trx_front()
     gx, gy = 20.5, 12.5 - 3.0
-    T.box("gdoor", (gx, gy - 0.02, 2.0), (2.6, 0.06, 0.6), rk.mat("gdoor", (0.6, 0.58, 0.52), 0.5))
-    T.box("gdoor_dark", (gx, gy + 0.05, 0.85), (2.6, 0.05, 1.7), rk.mat("garage_dark", (0.02, 0.02, 0.02), 0.8))
-    for i, (x, hd) in enumerate(((-1.2, 10), (0.2, -5), (1.3, 15))):
-        tk.Fig(f"agent{i}", "man", ["shirt_blue", "suit_grey", "shirt"][i]).place((gx + x, gy - 1.8 - 0.3 * i, 0), hd).stand(weight="LR"[i % 2], look=(0, 0))
-    rk.camera((gx - 4.5, gy - 8.5, 2.0), (gx, gy, 1.4), lens=34)
+    for o in bpy.data.objects:            # the detached garage gets a real up-and-over door, not a house front
+        if o.name.startswith(("tgarage_wf", "tgarage_door")):
+            o.hide_render = True
+    trim = rk.mat("gd_trim", (0.72, 0.7, 0.66), 0.55)
+    T.box("gdoor_dark", (gx, gy + 0.02, 1.2), (2.7, 0.04, 2.1), rk.mat("garage_dark", (0.03, 0.03, 0.03), 0.8))
+    for x in (-1.39, 1.39):
+        T.box("gd_jamb", (gx + x, gy - 0.03, 1.2), (0.09, 0.08, 2.2), trim)
+    T.box("gd_head", (gx, gy - 0.03, 2.29), (2.87, 0.08, 0.09), trim)
+    pm = rk.mat("gdoor", (0.66, 0.64, 0.58), 0.5)
+    T.box("gdoor", (gx, gy - 0.1, 1.95), (2.66, 0.05, 0.62), pm)     # panel caught a third of the way up
+    for k in range(3):
+        T.box("gdoor_rib", (gx, gy - 0.13, 1.72 + k * 0.2), (2.6, 0.012, 0.02), pm)
+    # a uniformed officer raises the up-and-over door; two agents in plain dark windbreakers wait (no lettering)
+    for i, (x, y, hd, o) in enumerate(((-1.0, -1.6, 185, "suit"), (0.4, -2.1, 175, "suit"), (1.0, -0.5, 180, "shirt_blue"))):
+        f = tk.Fig(f"agent{i}", "man", o).place((gx + x, gy + y, 0), hd).stand(weight="LR"[i % 2], look=(-6, 0))
+        if i == 2:
+            f.reach("L", (gx + 0.75, gy - 0.16, 1.66)); f.reach("R", (gx + 1.2, gy - 0.16, 1.66))
+    rk.camera((gx + 3.6, gy - 7.5, 1.9), (gx, gy - 0.5, 1.3), lens=32)
     return finish(out, center=(gx, gy, 0), extent=8, fig_target=(gx, gy - 2.0, 1.1), luma=30)
 
 

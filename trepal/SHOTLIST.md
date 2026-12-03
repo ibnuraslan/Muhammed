@@ -242,7 +242,7 @@ George Trepal (P1-06, P10-15), Peggy Carr (P2-11), Roger Martz (P9-13), Susan Go
 | P7-16 | 0:57.9 | 4.1 | Goreck arranges to rent their former home in Alturas. | MAC / MAC | a: MACRO on house keys on a lease (2.0s) / b: B: rack focus to the second detail, micro push (2.0s) | A set of keys dropped on a rental agreement form (illustrative). | `date("NOVEMBER 1989")` | keys drop |
 | P7-17 | 1:02.0 | 2.6 | The woman they know as Sherry | TRX / CIN | SLOW PUSH on Goreck carrying a box in | Goreck carries a box up the path into the empty house. |  | footsteps |
 | P7-18 | 1:04.5 | 6.3 | now has possession of the property next door to the poisoning victims’ house. | ALT / CIN | a: FAST CRANE UP between the houses (2.1s) / b: B: reverse 3/4 insert on the action, push-in (2.1s) / c: C: high wide crane-down on the same moment (2.1s) | From above: Goreck at the Trepal house door, the dark Carr house next door. |  | wind |
-| P7-19 | 1:10.9 | 3.8 | While she is renting it, officers search. | TGA / CIN | a: FAST PUSH up to the garage door (1.9s) / b: B: reverse 3/4 insert on the action, push-in (1.9s) | Officers in FBI windbreakers (lettering blank) at the detached garage; the up-and-over door rises. | `tag("SEARCH")` | garage door rumble |
+| P7-19 | 1:10.9 | 3.8 | While she is renting it, officers search. | TGA / CIN | a: FAST PUSH up to the garage door (1.9s) / b: B: reverse 3/4 insert on the action, push-in (1.9s) | Agents in plain dark windbreakers (no lettering) at the detached garage; an officer raises the up-and-over door. | `tag("SEARCH")` | garage door rumble |
 
 ## Part 8: The drawer  (24 shots, 1:24.9)
 
