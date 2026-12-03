@@ -396,13 +396,13 @@ def p5_07(out):
     carr, trep = trx()
     W = carr["world"]; cx, cy, _ = carr["carport"]
     day((0, 0), elev=45, azim=-60)
-    tk.Fig("teen", "teen", "teen").place(tuple(W((cx, -1.8, 0.06))), 270).stand(weight="L", look=(0, 15))
+    tk.Fig("teen", "teen", "teen").place(tuple(W((cx - 0.3, -1.8, 0.06))), 110).stand(weight="L", look=(5, 15))
     T.try_ph("boombox", tuple(W((cx - 0.6, -2.3, 0.06))), height=0.25)
     cam = Vector((6.4, -2.2, 1.5)); tgt = Vector(W((cx, -1.8, 1.1)))
     clear_view(cam, tgt, r=1.2)
-    bl = rk.mat("blinds_fg", (0.32, 0.3, 0.27), 0.6)
-    for i in range(16):     # slats just in front of the lens, tilted open; we look between them
-        T.box("slat", (6.1, -2.2, 1.2 + i * 0.04), (0.02, 0.9, 0.012), bl, rot=(math.radians(25), 0, 0))
+    bl = rk.mat("blinds_fg", (0.12, 0.11, 0.1), 0.6)
+    for i in range(9):      # dark slats just in front of the lens, tilted open; we look between them
+        T.box("slat", (5.9, -2.2, 1.26 + i * 0.07), (0.015, 0.9, 0.008), bl, rot=(math.radians(20), 0, 0))
     rk.camera(tuple(cam), tuple(tgt), lens=55, fstop=2.8, focus=(tgt - cam).length)
     return finish(out, center=tuple(tgt), extent=12, fig_target=tuple(tgt), luma=22)
 
