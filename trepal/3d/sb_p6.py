@@ -124,14 +124,15 @@ def p6_08(out):
     T.sun_key(elev=35, azim=-30, energy=1.2, color=(0.6, 0.7, 0.95))       # moonlight
     rk.world_color((0.03, 0.04, 0.07), 1.0)
     W = carr["world"]; px, py, pz = carr["porch"]
-    rk.point("street_lamp", (px + 4.0, py - 6.0, 4.5), 900, (1.0, 0.75, 0.45), 0.1)
+    rk.point("street_lamp", (px + 4.0, py - 6.0, 4.5), 2200, (1.0, 0.75, 0.45), 0.1)
+    rk.spot("porch_wash", (px - 1.0, py - 6.0, 3.5), (px + 0.2, py - 2.0, 0.95), 900, (0.75, 0.8, 1.0), 40, 0.8, 0.5)
     tape = rk.mat("police_tape", (0.85, 0.72, 0.08), 0.5)
     T.box("tape", (px + 0.2, py - 2.0, 0.95), (3.6, 0.01, 0.07), tape, rot=(0, math.radians(3), 0))
     for x in (px - 1.6, px + 2.0):        # stakes holding the tape across the porch front
         T.box("tape_stake", (x, py - 2.0, 0.5), (0.04, 0.04, 1.0), rk.mat("stake", (0.4, 0.35, 0.28), 0.8))
     clear_view((px - 3.5, py - 8.5, 1.6), (px + 1.5, py, 1.2))
     rk.camera((px - 3.5, py - 8.5, 1.6), (px + 1.5, py, 1.2), lens=34)
-    return finish(out, center=(px, py, 0), extent=10, luma=15, night=True)
+    return finish(out, center=(px, py, 0), extent=10, luma=20, night=True)
 
 
 @shot("P6-09")
@@ -203,6 +204,16 @@ def p6_15(out):
     return finish(out, center=(0, 0, 0.75), extent=1.5, luma=20)
 
 
+@shot("P6-16")
+def p6_16(out):
+    """Plate for the post quote card: the booklet page frozen, softly out of focus, warm and readable as paper."""
+    desk_macro()
+    booklet_open((0, 0, 0.75))
+    rk.spot("plate_key", (0.3, -0.5, 1.4), (0, 0, 0.76), 160, (1.0, 0.88, 0.7), 40, 0.7, 0.2)
+    rk.camera((0.05, -0.3, 0.98), (0.02, 0.0, 0.755), lens=50, fstop=1.4, focus=0.2)
+    return finish(out, center=(0, 0, 0.75), extent=1.5, luma=26)
+
+
 @shot("P6-17")
 def p6_17(out):
     T.exp_slab()
@@ -257,7 +268,6 @@ def p6_20(out):
         T.paper(f"tstack{k}", (-6.5, 4.22, 0.78 + k * 0.006), (0.21, 0.28), T.img_mat("booklet_page.png", 0.7, "tst"), rz=math.radians(90 + k * 2), thick=0.006)
     t = tk.Fig("trepal", "man", "polo").place((-6.5, 4.62, 0), 0).stand(lean=22, weight="L", look=(18, 0))
     t.reach("R", (-6.64, 4.24, 0.83), elbow=(0.5, 0.5, -1)); t.reach("L", (-6.36, 4.22, 0.83), elbow=(0.5, 0.5, -1))
-    g = tk.Fig("goreck", "woman", "w_blouse_cream").place((-3.8, 0.9, 0), 225).stand(weight="R", look=(5, 0))
     rk.camera((-2.9, -0.4, 1.65), (-6.3, 4.3, 1.1), lens=60, fstop=2.8, focus=5.7)
     return finish(out, center=(-5, 3, 0), extent=8, fig_target=(-6.5, 4.6, 1.2), luma=15)
 
@@ -308,8 +318,8 @@ def p7_03(out):
     g = tk.Fig("goreck", "woman", "w_blouse_cream"); t = tk.Fig("trepal", "man", "polo")
     tk.seat(g, (-1.2, 0.0, 0.45), 0, hands=((-0.5, -0.05, 0.82), (-0.55, 0.15, 0.82)), lean=24, look=(1.2, 0, 1.2))
     tk.seat(t, (1.2, 0.0, 0.45), 180, hands=("thigh", "thigh"), lean=6, look=(-1.2, 0, 1.2))
-    rk.camera((-2.4, -0.7, 1.45), (0.3, 0.05, 1.0), lens=42, fstop=3.5, focus=2.2)
-    return finish(out, center=(0, 0, 0), extent=4, fig_target=(-0.6, 0, 1.0), luma=15)
+    rk.camera((0.2, -2.9, 1.35), (0.0, 0.0, 0.95), lens=38, fstop=4.0, focus=2.9)
+    return finish(out, center=(0, 0, 0), extent=4, fig_target=(0, 0, 1.0), luma=17)
 
 
 @shot("P7-04")

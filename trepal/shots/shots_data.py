@@ -366,7 +366,7 @@ PARTS[6] = dict(title="Sherry Guin", shots=[
     S("committed a real one.", "MMW", "CIN", "PULL BACK from the game table",
       "Guests laugh over a fictional 'body' on the stage chaise; theatre.", "", "laughter fades"),
     S("the same combination", "MMW", "CIN", "LONG-LENS PUSH on Trepal across the room",
-      "Trepal at the side table, Goreck in the foreground out of focus.", "", "pulse"),
+      "Trepal at the side table across the room, sorting the game booklets.", "", "pulse"),
     S("threats, neighbors and poison.", "EXP", "EXP", "TOP-DOWN, three tiles",
       "Three tiles light #E3FF00 in time: THREATS, NEIGHBOURS, POISON.", 'label("THREATS"); label("NEIGHBOURS"); label("POISON")', "tick tick tick; drop"),
 ])
@@ -378,7 +378,7 @@ PARTS[7] = dict(title="The house", shots=[
     S("may be for sale.", "TRX", "CIN", "CRANE DOWN on the Trepal house",
       "The Trepal house by day with a realtor's 'FOR SALE' sign post at the road (board blank in render).", "", "birds"),
     S("would like to look at it.", "MMW", "CIN", "SLOW-FAST PUSH on Goreck",
-      "Goreck leans in across the table, notebook closed, from behind her shoulder.", "", "pulse"),
+      "Side view across the table: Goreck leans in toward Trepal, notebook closed.", "", "pulse"),
     S("A few days later,", "ALT", "CIN", "TRACK with her car on the sandy road",
       "Goreck walks the sandy grove road toward the two houses, bag on her shoulder.", "", "footsteps on sand, birds"),
     S("a prospective buyer.", "TRX", "CIN", "SLOW PUSH up the path",
