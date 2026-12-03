@@ -267,7 +267,10 @@ def s22():
 def s23():
     """Ill: the visitor slumped on the edge of the daybed, elbows on knees, head down."""
     S = MS.apartment(obs=False)
-    v = B.visitor(); B.seat_on(v, 2.3, 0.9, 180, lean=38, hands="lap", feet_fwd=0.45)
+    v = B.visitor(); B.seat_on(v, 2.15, 0.9, 180, lean=30, hands=None, feet_fwd=0.45)
+    for sd in ("L", "R"):
+        kn = v.M @ v.h.bone_tail(f"upperleg02.{sd}")
+        v.reach(sd, kn + V((-0.08, 0.0, 0.06)), out=0.6, back=0.3); v.grip(sd, 0.5)
     v.look(30, 0)
     B.light_apt(key_target=(2.2, 0.9, 0.9), fill=220)
     mk.camera((0.2, -0.9, 1.4), (2.2, 0.9, 0.75), lens=30)
