@@ -1373,7 +1373,7 @@
     "set": "CRH",
     "kind": "CIN",
     "cam": "FAST PUSH up the drive",
-    "act": "Day. Two unmarked cars and a sheriff's car at the Carr house; investigators in short sleeves carry evidence boxes inside.",
+    "act": "Evening at the Carr house: three investigators carry evidence boxes along the lit front of the house; a covered car in the drive.",
     "ov": "tag(\"THE CARR HOUSE\")",
     "sfx": "car doors, radio chatter"
    },
@@ -1442,7 +1442,7 @@
     "set": "CRK",
     "kind": "CIN",
     "cam": "SLOW-FAST DOLLY to the pantry corner",
-    "act": "An investigator crouches by the corner by the fridge; a cardboard 8-bottle carrier on the floor.",
+    "act": "An investigator lifts a cardboard 8-bottle carrier from the corner by the fridge.",
     "ov": "",
     "sfx": "pulse"
    },
@@ -1595,7 +1595,7 @@
     "set": "LAB",
     "kind": "MAC",
     "cam": "MACRO on a full bottle",
-    "act": "A full bottle on the bench under a ring light; a technician's gloved hand turns it.",
+    "act": "A full bottle alone on the bench under a ring light.",
     "ov": "",
     "sfx": "glass on steel"
    },

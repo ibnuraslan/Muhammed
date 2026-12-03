@@ -188,7 +188,7 @@ PARTS[2] = dict(title="The illness", shots=[
 # ================================================================================================ PART 3: THE BOTTLES
 PARTS[3] = dict(title="The bottles", shots=[
     S("The search moves into their home.", "CRH", "CIN", "FAST PUSH up the drive",
-      "Day. Two unmarked cars and a sheriff's car at the Carr house; investigators in short sleeves carry evidence boxes inside.",
+      "Evening at the Carr house: three investigators carry evidence boxes along the lit front of the house; a covered car in the drive.",
       'tag("THE CARR HOUSE")', "car doors, radio chatter"),
     S("collect material for testing,", "CRK", "CIN", "TRACK along the counter",
       "Kitchen: gloved investigators bag jars, cans and a water jug into labelled evidence bags.",
@@ -196,7 +196,7 @@ PARTS[3] = dict(title="The bottles", shots=[
     S("encountered in common.", "EXP", "EXP", "TOP-DOWN slab, sorting",
       "Household items in a grid on the slab (water, milk, flour, cans, bottles); items not shared by all fade out.", "", "ticks"),
     S("The work eventually reaches", "CRK", "CIN", "SLOW-FAST DOLLY to the pantry corner",
-      "An investigator crouches by the corner by the fridge; a cardboard 8-bottle carrier on the floor.", "", "pulse"),
+      "An investigator lifts a cardboard 8-bottle carrier from the corner by the fridge.", "", "pulse"),
     S("glass Coca-Cola bottles", "CRK", "MAC", "MACRO CRANE DOWN on the carrier",
       "The 8-bottle carrier: generic glass cola bottles, no logo, caps catching the light.", "", "glass clink"),
     S("in the kitchen.", "CRK", "CIN", "PULL BACK to reveal the kitchen",
@@ -211,7 +211,7 @@ PARTS[3] = dict(title="The bottles", shots=[
       "FBI lab: an empty bottle in an evidence stand, a pipette rinses it into a tube.",
       'tag("LABORATORY")', "pipette"),
     S("the full bottles are tested.", "LAB", "MAC", "MACRO on a full bottle",
-      "A full bottle on the bench under a ring light; a technician's gloved hand turns it.", "", "glass on steel"),
+      "A full bottle alone on the bench under a ring light.", "", "glass on steel"),
     S("The poison is inside those too.", "LAB", "CIN", "SNAP ZOOM on the instrument trace",
       "Instrument readout: a spike on a paper trace; the bottle behind it now lit with the RED accent rim.", 'label("THALLIUM")', "sub hit"),
     S("contaminated bottles", "CRK", "CIN", "ORBIT around the kitchen table",

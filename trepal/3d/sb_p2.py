@@ -130,8 +130,8 @@ def s08(out):
 
 @shot("P2-09")
 def s09(out):
-    """Afternoon by the carport: Duane sits on the step, elbows on his knees, head down; Travis leans on the carport
-    post, one hand on his stomach."""
+    """Afternoon by the carport: Duane sits on the step, elbows on his knees, head down; Travis leans on the parked
+    car, one hand on the hood, one on his stomach."""
     carr, trep = alt_world(grove=False)
     T.sun_key(elev=32, azim=-50, energy=3.4)
     W = carr["world"]; cx, cy, _ = carr["carport"]; d = carr["d"]
@@ -139,14 +139,21 @@ def s09(out):
     T.box("cp_step", (step.x, step.y, 0.1), (0.5, 0.9, 0.2), T.tex("concrete_floor_02", 1.0))
     a = tk.Fig("duane", "teen", "teen")
     tk.seat(a, (step.x, step.y, 0.2), 0, feet_fwd=0.5, lean=34, hands=("thigh", "thigh"), look=(step.x + 2, step.y, 0.0))
-    post = W((cx + 1.8, -d / 2 + 0.3, 0))
-    b = tk.Fig("travis", "teen", "shirt_blue").place((post.x - 0.32, post.y - 0.2, 0), 250).stand(lean=14, weight="R", look=(18, 0))
-    b.reach("R", (post.x - 0.06, post.y - 0.02, 1.18), elbow=(0.6, -0.3, -1))
+    car, cms = tk.ph("covered_car", tuple(W((cx + 0.25, -d / 2 + 2.9, 0))), rz=0, width=4.6)
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ Vector(c) for o in cms for c in o.bound_box]
+    x0 = min(p.x for p in pts); y0 = min(p.y for p in pts); ztop = max(p.z for p in pts)
+    x1 = max(p.x for p in pts)
+    # Travis stands at the car's front-right corner, facing the yard, right hand resting on the hood beside his hip,
+    # left hand on his stomach
+    tv = Vector((x1 + 0.06, y0 + 0.45, 0))
+    b = tk.Fig("travis", "teen", "shirt_blue").place(tuple(tv), 0).stand(lean=6, weight="R", twist=6, look=(12, 10))
+    b.reach("R", (x1 - 0.16, tv.y + 0.04, ztop * 0.5))
     bpy.context.view_layer.update()
     sp = b.h.bone_head("spine04")
-    b.reach("L", sp + Vector((0.0, -0.16, 0.02)) if False else (sp.x - 0.15, sp.y - 0.05, sp.z), elbow=(0.6, 0.3, -1))
+    b.reach("L", (sp.x - 0.03, sp.y - 0.16, sp.z - 0.02))
     rk.spot("boys_key", tuple(W((cx - 2.5, -d / 2 - 4.5, 3.5))), tuple(W((cx, -d / 2 + 0.6, 0.8))), 2500, (1.0, 0.85, 0.65), 35, 0.5, 0.1)
-    rk.camera(tuple(W((cx - 2.6, -d / 2 - 5.2, 1.5))), tuple(W((cx + 0.2, -d / 2 + 0.5, 0.8))), lens=34)
+    rk.camera(tuple(W((cx - 0.6, -d / 2 - 4.6, 1.5))), tuple(W((cx + 0.0, -d / 2 + 1.0, 0.8))), lens=32)
     return finish(out, center=tuple(W((cx, -d / 2, 0))), extent=7, fig_target=tuple(W((cx, -d / 2 + 0.5, 0.9))), luma=22)
 
 
@@ -283,23 +290,28 @@ def beaker(loc, h=0.14, r=0.045, water=0.6):
 @shot("P2-19")
 def s19(out):
     """Side-lit glass beaker of clear water on a pale bench; a steel spatula tips white crystals that fall mid-air."""
-    T.box("sweep", (0, 0.5, 0.94), (3, 0.02, 1.6), rk.mat("sweep", (0.42, 0.44, 0.46), 0.9))
-    T.box("table", (0, 0, 0.92), (3, 1.2, 0.04), rk.mat("sweep_floor", (0.55, 0.56, 0.56), 0.6))
+    T.box("sweep", (0, 0.6, 1.3), (4, 0.02, 2.4), rk.mat("sweep", (0.4, 0.42, 0.45), 0.9))
+    T.box("table", (0, 0, 0.92), (4, 1.6, 0.04), rk.mat("sweep_floor", (0.6, 0.61, 0.62), 0.6))
     beaker((0, -0.1, 0.94))
-    steel = rk.mat("spatula_steel", (0.75, 0.75, 0.74), 0.2, 1.0)
-    sp0 = Vector((0.03, -0.1, 1.19)); sp1 = Vector((0.28, -0.08, 1.27))
-    T.cyl("spat_handle", sp0 + Vector((0.07, 0.005, 0.02)), sp1, 0.004, steel, verts=10)
-    T.box("spat_blade", tuple(sp0 + Vector((0.02, 0, 0.01))), (0.06, 0.018, 0.002), steel, rot=(0, math.radians(-25), 0))
-    crys = rk.mat("crystal", (0.95, 0.95, 0.93), 0.3)
+    steel = rk.mat("spatula_steel", (0.8, 0.8, 0.79), 0.35, 0.3)
+    bc = Vector((0.05, -0.1, 1.20)); ang = math.radians(25)
+    tip_hi = bc + Vector((0.035 * math.cos(ang), 0, 0.035 * math.sin(ang)))
+    T.box("spat_blade", tuple(bc), (0.08, 0.03, 0.002), steel, rot=(0, -ang, 0), bevel=0.0008)
+    T.cyl("spat_handle", tip_hi, Vector((0.3, -0.09, 1.29)), 0.0045, steel, verts=12)
+    crys = rk.mat("crystal", (0.97, 0.97, 0.95), 0.25, emit=(1, 1, 1), estr=1.6)
     rng = random.Random(3)
-    for i in range(14):
-        z = 1.17 - i * 0.012; x = 0.012 - i * 0.0012
-        T.box("crystal", (x + rng.uniform(-0.004, 0.004), -0.1 + rng.uniform(-0.004, 0.004), z), (0.004, 0.004, 0.004), crys, rot=(rng.random(), rng.random(), 0))
-    for i in range(6):
-        T.box("cryst_pile", (0.035 + rng.uniform(-0.01, 0.01), -0.1 + rng.uniform(-0.006, 0.006), 1.2), (0.004, 0.004, 0.003), crys)
-    for nm, loc, tgt, e in (("side", (-0.9, -0.1, 1.1), (0, -0.1, 1.02), 120), ("rim", (0.5, 0.4, 1.3), (0, -0.1, 1.05), 40), ("fill", (0.3, -0.9, 1.2), (0, -0.1, 1.02), 15)):
-        l = rk.area(nm, loc, tgt, 0.4, e, (1.0, 0.95, 0.88)); l.visible_camera = False
-    rk.camera((0.08, -1.05, 1.1), (0.08, -0.1, 1.08), lens=50, fstop=8.0)
+    for i in range(16):
+        z = 1.175 - i * 0.0105; x = 0.016 - i * 0.0011
+        T.box("crystal", (x + rng.uniform(-0.004, 0.004), -0.1 + rng.uniform(-0.004, 0.004), z), (0.0042, 0.0042, 0.0042), crys, rot=(rng.random(), rng.random(), 0))
+    for i in range(8):
+        T.box("cryst_pile", tuple(bc + Vector((rng.uniform(-0.02, 0.02), rng.uniform(-0.007, 0.007), 0.004))), (0.0035, 0.0035, 0.003), crys)
+    for nm, loc, tgt, e, sz in (("side", (-0.9, -0.1, 1.15), (0, -0.1, 1.05), 160, 0.5), ("rim", (0.5, 0.4, 1.3), (0, -0.1, 1.05), 50, 0.4),
+                                ("fill", (0.3, -0.9, 1.2), (0, -0.1, 1.05), 25, 0.5), ("backdrop", (0.0, -0.2, 1.45), (0, 0.6, 0.98), 200, 0.7)):
+        l = rk.area(nm, loc, tgt, sz, e, (1.0, 0.96, 0.9)); l.visible_camera = False
+    l = rk.area("spat", (0.05, -0.35, 1.45), tuple(bc), 0.15, 12, (1.0, 0.97, 0.92)); l.visible_camera = False
+    bpy.context.scene.cycles.max_bounces = 12          # glass + water need more than the default 4 bounces to read clear
+    bpy.context.scene.cycles.transmission_bounces = 12
+    rk.camera((0.1, -0.85, 1.24), (0.06, -0.1, 1.08), lens=50, fstop=8.0)
     return finish(out, center=(0, 0, 1), extent=2, luma=34)
 
 

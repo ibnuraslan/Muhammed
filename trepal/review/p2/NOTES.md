@@ -14,3 +14,9 @@
 ## Kit changes that also touch Part 1 (P1 frames re-rendered, no other changes)
 - Rotated props (chairs, sofa) are now placed on their targets: P1-03, 04, 06, 08, 09, 11 re-rendered so every
   seated guest has a real chair under them. P1-04 watchers now hold drinks in front of them.
+
+## v1.1 (hub fixes)
+- P2-03/10/23: a clean, translucent anatomical figure with yellow zones and nerve paths glowing inside.
+- P2-09: lit. Duane sits on the carport step with his elbows on his knees; Travis leans on the parked car with one hand on the hood.
+- P2-19: side-lit beaker of clear water, with white crystals falling from a steel spatula. Glass shots render with more light bounces (noted for the farm files).
+- P2-30: brighter. P2-32: stocked 1980s fridge with the 8-pack at the back. P2-33: clay miniatures arranged as a family tree.

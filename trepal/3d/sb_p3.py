@@ -65,7 +65,7 @@ def s02(out):
     a.reach("L", (x - 0.4, y - 0.14, z + 0.05)); a.reach("R", (x - 0.22, y - 0.14, z + 0.05))
     b = tk.Fig("inv2", "woman", "w_blouse_navy").place((x + 0.08, y - 0.5, 0), 175).stand(lean=12, weight="R", look=(35, 0))
     b.reach("L", (x - 0.1, y - 0.12, z + 0.05)); b.reach("R", (x + 0.06, y - 0.12, z + 0.05))
-    rk.camera((x - 2.1, y - 1.8, 1.75), (x - 0.15, y - 0.25, 0.95), lens=36)
+    rk.camera((x - 2.6, y - 2.9, 1.95), (x - 0.15, y - 0.2, 0.95), lens=32)
     return finish(out, center=(x, y, 0), extent=6, fig_target=(x, y - 0.7, 1.1), luma=17)
 
 
@@ -103,13 +103,13 @@ def s03(out):
 def s04(out):
     K = T.kitchen()
     fx, fy, _ = K["fridge"]
-    cx, cy = fx - 0.45, fy - 0.8          # carrier on the floor in front of the fridge, out in the open
-    g, b = T.carrier8((cx, cy, 0), rz=90)
-    a = tk.Fig("inv", "man", "shirt")
-    # crouch beside it, side-on to camera, one hand on the carrier handle, the other on the thigh
-    tk.seat(a, (cx - 0.62, cy, 0.34), 0, feet_fwd=0.32, lean=22, hands=("thigh", (cx - 0.05, cy, 0.3)), look=(cx, cy, 0.1))
-    rk.camera((cx - 0.9, cy - 2.4, 1.15), (cx - 0.3, cy, 0.4), lens=36)
-    return finish(out, center=(fx, fy, 0), extent=5, fig_target=(cx - 0.5, cy, 0.6), luma=17)
+    cx, cy = fx - 0.45, fy - 0.85         # the investigator lifts the carrier off the floor in front of the fridge
+    a = tk.Fig("inv", "man", "shirt").place((cx, cy - 0.32, 0), 180).stand(lean=8, weight="R", look=(30, 0))
+    hz = 0.86                              # carried at waist height, held by the end panels
+    a.reach("L", (cx - 0.15, cy, hz)); a.reach("R", (cx + 0.15, cy, hz))
+    g, b = T.carrier8((cx, cy, hz - 0.12), rz=0)
+    rk.camera((cx - 2.7, cy - 1.3, 1.5), (cx + 0.05, cy - 0.15, 0.85), lens=34)
+    return finish(out, center=(fx, fy, 0), extent=5, fig_target=(cx, cy - 0.3, 0.7), luma=17)
 
 
 @shot("P3-05")
