@@ -1225,7 +1225,9 @@ def garage(search=False):
     try_ph("bench_vice_01", (1.35, 2.85, 0.93), height=0.2)
     # shelves with glassware / chemistry set and a bench capper
     out.append(box("shelf_unit", (-2.6, 1.2, 1.0), (0.45, 1.6, 2.0), mat("shelf_steel", (0.45, 0.45, 0.43), 0.4, 0.6)) if False else None)
-    try_ph("steel_frame_shelves_02", (-2.6, 1.2, 0), rz=90, height=1.9)
+    sh_ = try_ph("steel_frame_shelves_02", (-2.6, 1.2, 0), rz=90, height=1.9)
+    if sh_:     # its boards read red-orange under the grade: neutral grey steel
+        clay_override([sh_], mat("shelf_grey", (0.4, 0.4, 0.39), 0.5, 0.4))
     try_ph("chemistry_set", (-2.6, 1.0, 1.05), rz=90, width=0.5)
     try_ph("bunsen_burner", (-2.55, 1.6, 1.05), height=0.18)
     try_ph("metal_toolbox", (0.9, 2.85, 0.93), width=0.45)

@@ -31,6 +31,21 @@ def day(center=(0, 0), elev=48, azim=-50):
     T.sky_backdrop(center=center, dist=60, warm=(0.95, 0.85, 0.7), cool=(0.45, 0.6, 0.85), strength=2.2)
 
 
+def clear_view(cam, tgt, r=1.6, keep=3.0):
+    """Hide set dressing (trees, shrubs) that sits on the line of sight between camera and subject."""
+    cam, tgt = Vector(cam), Vector(tgt); seg = tgt - cam; L = seg.length; u = seg / L
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.name.startswith(("ground", "sky")) or o.hide_render:
+            continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        c = sum(bb, Vector()) / 8
+        t = max(0.0, min(L, (c - cam).dot(u)))
+        if o.name.startswith(("carr", "trepal", "tgarage", "road", "sand", "drive")):
+            continue
+        if (c - (cam + u * t)).length < r + 0.5 * max((p - c).length for p in bb) and (c - tgt).length > keep:
+            o.hide_render = True
+
+
 def trx(lit=False):
     """TRX: the Trepal house front (from alt_world); returns (carr, trep) info."""
     return alt_world(lit_trepal=lit)
@@ -299,9 +314,9 @@ def p4_21(out):
 @shot("P5-01")
 def p5_01(out):
     carr, trep = alt_world()
-    T.sun_key(elev=50, azim=-80, energy=2.6)
-    rk.camera((-36, -42, 26), (2, 0, 0), lens=30)
-    return finish(out, center=(0, 0, 0), extent=30, luma=17)
+    day((0, 0), elev=50, azim=-80)
+    rk.camera((-30, -36, 34), (2, 0, 0), lens=32)
+    return finish(out, center=(0, 0, 0), extent=30, luma=30)
 
 
 @shot("P5-02")
@@ -314,19 +329,23 @@ def p5_02(out):
     tk.Fig("teen2", "teen", "polo_green").place(tuple(W((cx + 0.8, -1.5, 0.06))), 60).stand(weight="R")
     t = tk.Fig("neighbour", "man", "polo").place((3.6, -3.0, 0), 90).stand(weight="L", look=(0, 0))
     t.reach("L", (2.95, -3.0, 1.35), elbow=(0.5, 0.3, -1))
-    rk.camera((6.5, -12, 2.2), (0.5, -2.5, 1.2), lens=34)
-    return finish(out, center=(2, -2, 0), extent=12, fig_target=(2, -2.5, 1), luma=13)
+    clear_view((5.5, -9.5, 2.0), (1.0, -2.5, 1.1))
+    rk.camera((5.5, -9.5, 2.0), (1.0, -2.5, 1.1), lens=36)
+    return finish(out, center=(2, -2, 0), extent=12, fig_target=(2, -2.5, 1), luma=15)
 
 
 @shot("P5-03")
 def p5_03(out):
     carr, trep = alt_world()
     T.sun_key(elev=12, azim=-100, energy=1.6, color=(1.0, 0.5, 0.18))
-    tk.Fig("t1", "teen", "teen").place((-4.0, -15.0, 0), 80).walk(0.2)
-    tk.Fig("t2", "teen", "polo_green").place((3.5, -14.6, 0), 260).stand(weight="R", look=(-15, 0))
-    T.try_ph("american_football", (0.0, -14.8, 2.1), height=0.18, floor=False)
-    rk.camera((-1.5, -24, 1.4), (0, -13, 1.4), lens=40)
-    return finish(out, center=(0, -13, 0), extent=12, fig_target=(0, -14.8, 1), luma=17)
+    t1 = tk.Fig("t1", "teen", "teen").place((-2.3, -14.8, 0), 90).stand(lean=4, weight="R", look=(-12, 0))
+    t1.reach("R", (-2.15, -14.95, 1.75))                 # follow-through after the throw
+    t2 = tk.Fig("t2", "teen", "polo_green").place((2.4, -14.6, 0), 270).stand(lean=6, weight="L", look=(-15, 0))
+    t2.reach("L", (2.2, -14.45, 1.45)); t2.reach("R", (2.2, -14.8, 1.45))   # hands up to catch
+    T.try_ph("american_football", (0.2, -14.7, 2.2), height=0.18, floor=False)
+    clear_view((0.3, -20.5, 1.5), (0, -14.7, 1.3))
+    rk.camera((0.3, -20.5, 1.5), (0, -14.7, 1.35), lens=34)
+    return finish(out, center=(0, -13, 0), extent=12, fig_target=(0, -14.8, 1), luma=20)
 
 
 @shot("P5-04")
@@ -335,17 +354,18 @@ def p5_04(out):
     w = tk.Fig("witness", "woman", "w_blouse_cream")
     tk.chair((2.9, 4.2), -90, aid="painted_wooden_chair_02")
     tk.seat(w, (2.9, 4.2, 0.45), -90, lean=6, look=(0, -2, 1.2))
-    for i in range(6):
-        tk.Fig(f"gal{i}", ["man", "woman"][i % 2], ["suit_grey", "w_blouse_navy", "shirt", "w_blouse_rose", "suit", "shirt_blue"][i]).place((-3 + i * 1.2, -1.8, 0), 180).stand(weight="LR"[i % 2])
+    from sb_p9 import court_people
+    court_people(C, gallery=True, jury=False)
     rk.camera((-1.5, -6.5, 2.3), (1.5, 3.5, 1.2), lens=30)
     return finish(out, center=(0, 1, 0), extent=10, luma=17)
 
 
 def two_houses(chips_red=False):
     T.exp_slab()
-    a, _ = T.ranch_house("mh1", (-1.2, 0, 0), 0, w=1.3, d=0.9, carport=False, porch=False)
-    b, _ = T.ranch_house("mh2", (1.2, 0, 0), 0, w=1.3, d=0.9, carport=False, porch=False)
-    for g in (a, b):
+    a, _ = T.ranch_house("mh1", (0, 0, 0), 0, carport=True, porch=False)
+    b, _ = T.ranch_house("mh2", (0, 0, 0), 0, w=12, d=8.5, carport=False, porch=False)
+    for g, x in ((a, -1.25), (b, 1.25)):       # full houses built at 1:1, shrunk into 1:100 clay models
+        g.scale = (0.1, 0.1, 0.1); g.location = (x, 0.1, 0)
         T.clay_override([g])
     rng = random.Random(4)
     for i in range(6):
@@ -355,7 +375,7 @@ def two_houses(chips_red=False):
         T.box(f"chip{i}", (x, 0, z), (0.16 if not red else 0.3, 0.04, 0.1 if not red else 0.18), m, bevel=0.03)
     if chips_red:
         rk.accent((0.12, 0, 0.9), energy=60, size_deg=12, offset=(0.4, -0.8, 1.2))
-    rk.camera((0, -3.2, 1.6), (0, 0, 0.55), lens=40)
+    rk.camera((0, -4.4, 2.6), (0, 0, 0.45), lens=40)
 
 
 @shot("P5-05")
@@ -372,28 +392,32 @@ def p5_06(out):
 
 @shot("P5-07")
 def p5_07(out):
+    """Through the venetian blind of a dark side window on the Trepal side: the Carr carport by day, a teen there."""
     carr, trep = trx()
-    T.sun_key(elev=30, azim=-60, energy=2.2)
     W = carr["world"]; cx, cy, _ = carr["carport"]
-    tk.Fig("teen", "teen", "teen").place(tuple(W((cx, -1.5, 0.06))), 100).stand(weight="L")
-    # venetian blind slats in the foreground (inside the Trepal window), we look between them
-    bl = rk.mat("blinds_fg", (0.4, 0.38, 0.34), 0.6)
-    for i in range(14):
-        T.box("slat", (8.2, -1.8, 1.2 + i * 0.045), (0.5, 0.02, 0.012), bl, rot=(0, 0, math.radians(75)))
-    rk.camera((8.6, -1.4, 1.42), (-2, -2, 1.2), lens=60, fstop=2.8, focus=10.5)
-    return finish(out, center=(0, -1, 0), extent=12, luma=13)
+    day((0, 0), elev=45, azim=-60)
+    tk.Fig("teen", "teen", "teen").place(tuple(W((cx, -1.8, 0.06))), 270).stand(weight="L", look=(0, 15))
+    T.try_ph("boombox", tuple(W((cx - 0.6, -2.3, 0.06))), height=0.25)
+    cam = Vector((6.4, -2.2, 1.5)); tgt = Vector(W((cx, -1.8, 1.1)))
+    clear_view(cam, tgt, r=1.2)
+    bl = rk.mat("blinds_fg", (0.32, 0.3, 0.27), 0.6)
+    for i in range(16):     # slats just in front of the lens, tilted open; we look between them
+        T.box("slat", (6.1, -2.2, 1.2 + i * 0.04), (0.02, 0.9, 0.012), bl, rot=(math.radians(25), 0, 0))
+    rk.camera(tuple(cam), tuple(tgt), lens=55, fstop=2.8, focus=(tgt - cam).length)
+    return finish(out, center=tuple(tgt), extent=12, fig_target=tuple(tgt), luma=22)
 
 
 @shot("P5-08")
 def p5_08(out):
     carr, trep = alt_world(grove=False)
-    T.sun_key(elev=25, azim=60, energy=2.0)
     W = carr["world"]
+    day(tuple(W((0, 0, 0)))[:2], elev=40, azim=150)
     bx, by = 2.5, carr["d"] / 2
     T.door("back", tuple(W((bx, by, 0.16))), (0, 1, 0), color=(0.5, 0.48, 0.42))
     scr = T.box("screen_door", tuple(W((bx - 0.25, by + 0.45, 1.2))), (0.03, 0.9, 2.05), rk.mat("screen", (0.05, 0.05, 0.05), 0.8, alpha=0.4), rot=(0, 0, math.radians(30)))
+    T.open_doorway("back")
     rk.camera(tuple(W((bx + 2.4, by + 4.4, 1.5))), tuple(W((bx, by, 1.1))), lens=36)
-    return finish(out, center=tuple(W((bx, by, 0))), extent=6, luma=17)
+    return finish(out, center=tuple(W((bx, by, 0))), extent=6, luma=28)
 
 
 @shot("P5-09")
@@ -401,18 +425,22 @@ def p5_09(out):
     T.exp_slab()
     for i, (lab, hot_) in enumerate((("HOSTILITY", True), ("CHEMISTRY", False), ("OPPORTUNITY", False), ("WITNESS", False))):
         T.tile(f"t{i}", (-1.5 + i * 1.0, 0, 0), lab, size=(0.9, 0.4, 0.08), hot_=hot_, dim=not hot_, font_size=0.09)
-    rk.camera((-0.4, -2.2, 1.9), (0, 0, 0), lens=36)
+    rk.camera((0.0, -3.4, 2.8), (0, 0, 0), lens=36)
     return exp_finish(out)
 
 
 @shot("P5-10")
 def p5_10(out):
+    """Trepal's garage: glassware, a chemistry set and brown reagent bottles on the steel shelves."""
     G = T.garage()
-    T.box("side_door_open", (-3.0, -1.6, 1.0), (0.05, 0.9, 2.0), rk.mat("door_open", (0.5, 0.48, 0.42), 0.5), rot=(0, 0, math.radians(60)))
     sx, sy, sz = G["shelf"]
-    rk.spot("shelf_key", (-1.2, 0.0, 2.2), (sx, sy, sz), 250, (1.0, 0.82, 0.55), 35, 0.5, 0.1)
-    rk.camera((0.6, -2.4, 1.6), (-2.4, 0.6, 1.2), lens=30)
-    return finish(out, center=(-1.5, 0.5, 0), extent=5, luma=15)
+    for i, z in enumerate((0.42, 1.45)):
+        for k in range(4):
+            T.brown_bottle((sx + 0.02, sy - 0.5 + k * 0.28, z), accent=False)
+    T.try_ph("chemistry_set", (sx, sy + 0.1, 0.78), rz=90, width=0.7)
+    rk.spot("shelf_key", (-1.0, -0.8, 2.3), (sx, sy, 1.0), 320, (1.0, 0.85, 0.6), 40, 0.6, 0.1)
+    rk.camera((-0.9, -1.6, 1.5), (sx, sy, 0.95), lens=34)
+    return finish(out, center=(sx, sy, 0), extent=4, luma=20)
 
 
 @shot("P5-11")
@@ -420,7 +448,7 @@ def p5_11(out):
     T.exp_slab()
     for i, (lab, hot_) in enumerate((("HOSTILITY", True), ("CHEMISTRY", True), ("OPPORTUNITY", True), ("WITNESS", False))):
         T.tile(f"t{i}", (-1.5 + i * 1.0, 0, 0), lab, size=(0.9, 0.4, 0.08), hot_=hot_, dim=not hot_, font_size=0.09)
-    rk.camera((1.2, -1.6, 1.3), (1.2, 0.1, 0), lens=40)
+    rk.camera((0.6, -3.0, 2.2), (0.4, 0.05, 0), lens=36)
     return exp_finish(out)
 
 
@@ -455,28 +483,33 @@ def p5_14(out):
     wl = T.tex("painted_plaster_wall", 0.6, (0.85, 0.88, 0.86))
     T.box("wall", (0, 0.05, 1.5), (2.5, 0.1, 3.0), wl)
     T.plane_uv("calendar", (0, -0.005, 1.55), (0.36, 0.5), T.img_mat("calendar_1988.png", 0.7, "cal89"), rot=(math.radians(90), 0, 0))
-    T.box("circle_mark", (-0.11, -0.012, 1.42), (0.04, 0.002, 0.03), rk.mat("ink_mark", (0.05, 0.06, 0.12), 0.4))
-    rk.spot("k", (0.6, -1.0, 2.0), (0, 0, 1.5), 50, (0.95, 0.95, 1.0), 35, 0.6, 0.1)
-    rk.camera((0.3, -0.85, 1.55), (0, 0, 1.5), lens=55, fstop=3.5)
+    # pen ring around the 3rd (day 3 sits in the Friday column of the first row: March 1989 starts on a Wednesday)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.021, minor_radius=0.0018, location=(0.093, -0.008, 1.54), rotation=(math.radians(90), 0, 0))
+    bpy.context.active_object.scale = (1.15, 1.0, 0.85)
+    bpy.context.active_object.data.materials.append(rk.mat("ink_mark", (0.05, 0.06, 0.18), 0.4))
+    rk.spot("k", (0.6, -1.0, 2.0), (0, 0, 1.5), 120, (0.95, 0.95, 1.0), 35, 0.6, 0.1)
+    rk.camera((0.28, -0.75, 1.58), (0.05, 0, 1.52), lens=55, fstop=4.0)
     return finish(out, center=(0, 0, 1.5), extent=2, luma=20)
 
 
 @shot("P5-15")
 def p5_15(out):
-    rk.world_color((0, 0, 0))
     H = T.hospital_ext()
-    rk.camera((6, -9, 7.5), (2, 1, 7.0), lens=50)
-    return finish(out, center=(2, 1, 6), extent=12, luma=11, night=True)
+    rk.world_color((0.05, 0.06, 0.1), 1.0)
+    T.sky_backdrop(center=(0, 0), dist=60, warm=(0.35, 0.2, 0.15), cool=(0.05, 0.06, 0.12), strength=1.2)
+    rk.spot("facade_wash", (2, -14, 1.0), (2, 1, 7), 3000, (0.75, 0.8, 0.95), 40, 0.8, 0.5)
+    rk.camera((5.5, -12, 6.5), (2, 1, 6.5), lens=40)
+    return finish(out, center=(2, 1, 6), extent=14, luma=15, night=True)
 
 
 @shot("P5-16")
 def p5_16(out):
     H = T.hospital_ext()
-    T.sun_key(elev=35, azim=-40, energy=2.4)
-    for i, (x, k, o) in enumerate(((-0.6, "teen", "teen"), (0.2, "man", "work"), (0.9, "teen", "polo_green"))):
-        tk.Fig(f"w{i}", k, o).place((x, -4.5 - i * 0.2, 0), 180 + 5 * (i - 1)).walk(0.2 + i * 0.3)
-    rk.camera((0.4, 1.2, 1.7), (0.2, -9, 1.0), lens=36)
-    return finish(out, center=(0, -5, 0), extent=10, fig_target=(0.2, -4.6, 1), luma=17)
+    day((0, -8), elev=45, azim=-140)
+    for i, (x, k, o) in enumerate(((-0.75, "teen", "teen"), (0.1, "man", "work"), (0.95, "teen", "polo_green"))):
+        tk.Fig(f"w{i}", k, o).place((x, -4.2 - (i % 2) * 0.3, 0), 5 * (i - 1)).walk(0.2 + i * 0.3)
+    rk.camera((0.3, 0.4, 1.7), (0.1, -9, 1.0), lens=32)
+    return finish(out, center=(0, -5, 0), extent=10, fig_target=(0.1, -4.4, 1), luma=30)
 
 
 if __name__ == "__main__":

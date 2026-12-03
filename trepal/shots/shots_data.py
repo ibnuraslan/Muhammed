@@ -306,7 +306,7 @@ PARTS[5] = dict(title="Next door", shots=[
     S("hostility toward the family,", "EXP", "EXP", "TOP-DOWN link board, card 1",
       "Link board: 'HOSTILITY' tile lights #E3FF00.", "", "tick"),
         S("approach the property.", "TGA", "CIN", "SLOW-FAST TRACK along the garage shelves",
-      "Trepal's garage: glassware and a chemistry set on the shelves; through the open side door, the Carr house across the hedge.",
+      "Trepal's garage: glassware, a chemistry set and brown reagent bottles on the steel shelves.",
       'label("chemical knowledge"); label("opportunity")', "glass clink, crickets"),
     S("saw him poison the drinks.", "EXP", "EXP", "PULL BACK, the fourth tile",
       "The fourth tile 'WITNESS' stays dark, an empty outline.", 'label("no witness")', "silence"),
