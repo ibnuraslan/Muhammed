@@ -605,3 +605,31 @@ BALT.update({
     "P4-30b": dict(kind="MAC", cam="MACRO on the files", act="The family's folder and the case file side by side under the lamp."),
     "P4-31b": dict(kind="EXP", cam="CLOSE on the gap", act="Where the #E3FF00 line stops, short of the tag."),
 })
+
+BALT.update({     # hub v2: never more than two explainer shots in a row
+    "P6-07b": dict(set="CRE", kind="CIN", cam="LOW SIDE-ON at the hearth",
+                   act="Berryman's trowel lifts a thin layer of grit from the chamber floor into a sieve, the work light low across it."),
+    "P7-17b": dict(set="LAB", kind="CIN", cam="SLOW TRACK along the bench",
+                   act="A DNA lab bench: a rack of sample tubes, most capped and set aside, a printout tray empty."),
+    "P7-18b": dict(set="LAB", kind="MAC", cam="MACRO on the rack",
+                   act="One labelled sample tube in a rack beside an empty slot where a family's reference sample would go."),
+})
+
+BALT.update({
+    "P5-03b": dict(kind="CIN", cam="WIDER IN THE BOAT", act="The rugged monitor in the boat, the camera cable running over the side into the dark water."),
+    "P5-06b": dict(kind="CIN", cam="HIGH OVER THE LAKEBED", act="High over the drained lake: the line of searchers small on the wide mud."),
+    "P5-07b": dict(kind="MAC", cam="LOW CLOSE on the roots", act="The stump's blackened, splayed roots in the mud, close and low."),
+    "P5-09b": dict(kind="CIN", cam="LOW ANGLE, crane up", act="The case board from below: the tent roof and the work lights above it, the cells still mostly empty."),
+    "P5-10b": dict(kind="CIN", cam="HIGH 3/4 from the yard", act="The porch from the yard at dusk: the lit window, the swing, the two figures small."),
+    "P5-11b": dict(kind="MAC", cam="CLOSE on the desk", act="The container on the investigator's desk between the two of them, close."),
+    "P5-12b": dict(kind="CIN", cam="SIDE ANGLE on the bench", act="The tray under the lamp from the side, the other trays and a scoop beyond."),
+    "P5-14b": dict(kind="CIN", cam="WIDE from the doorway", act="The kitchen at night from the doorway: the opened envelope on the table, a chair pushed back."),
+    "P5-16b": dict(kind="CIN", cam="WIDE of the bench", act="The lab bench: steel trays, sieves and evidence bags under the lamp."),
+    "P5-17b": dict(kind="MAC", cam="CLOSE on the counter", act="The container on the kitchen counter, close; her shape soft against the window."),
+    "P5-18b": dict(kind="EXP", cam="CLOSE on the figure", act="The small figure, close: the #E3FF00 line stops short of it."),
+    "P5-19b": dict(kind="MAC", cam="MACRO on the forceps", act="The forceps over the tray under the magnifier lamp, close."),
+    "P5-22b": dict(kind="MAC", cam="CLOSE on the chair", act="The folded suit jacket on the chair, close; the casket soft behind it."),
+    "P5-23b": dict(kind="MAC", cam="MACRO on the card", act="The evidence card with the wire beside the medical file's tab, close."),
+    "P5-24b": dict(kind="CIN", cam="WIDER on the lamp", act="The microscope lamp's pool over the tray, the bench dark around it."),
+    "P5-25b": dict(kind="CIN", cam="WIDE from the doorway", act="The kitchen dark except the lamp: the container small on the table, the empty chairs."),
+})
