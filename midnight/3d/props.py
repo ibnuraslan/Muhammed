@@ -332,7 +332,7 @@ def banknote_bundle(name, c, rz=0.0, n=1, img=None):
         L.new(tc.outputs['Object'], wv.inputs['Vector'])
         ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = (0.45, 0.48, 0.42, 1); ramp.color_ramp.elements[1].color = (0.8, 0.82, 0.74, 1)
         L.new(wv.outputs['Fac'], ramp.inputs['Fac']); L.new(ramp.outputs['Color'], p.inputs['Base Color'])
-    band = mat("band", (0.82, 0.76, 0.6), 0.7)
+    band = mat("note_band", (0.82, 0.76, 0.6), 0.7)
     o = []
     for i in range(n):
         zc = 0.008 + i * 0.0165
@@ -340,7 +340,7 @@ def banknote_bundle(name, c, rz=0.0, n=1, img=None):
         o.append(st)
         o.append(paper_sheet(name + f"_top{i}", (0, 0, zc + 0.0079), 0.156, 0.066, img=None, rot=(0, 0, 0.02 * (i % 2))))
         o[-1].data.materials.clear(); o[-1].data.materials.append(face)
-        o.append(box(name + f"_band{i}", (0.0, 0, zc), (0.032, 0.0675, 0.0162), band, rot=(0, 0, 0.02 * (i % 2)), bevel=0.0005))
+        o.append(box(name + f"_band{i}", (0.0, 0, zc + 0.0003), (0.032, 0.0675, 0.0172), band, rot=(0, 0, 0.02 * (i % 2)), bevel=0.0005))
     return group(name, o, c, math.radians(rz))
 
 
@@ -486,4 +486,46 @@ def fed_badge(name, c, rz=0.0, s=1.0):
         e.rotation_euler.x = 0.0
     g = group(name, o, c, math.radians(rz))
     g.scale = (s, s, s)
+    return g
+
+
+def rubber_stamp(name, loc, rz=0.0, down=True):
+    """A wooden-handled rubber stamp and an ink pad (no legible text)."""
+    wood = mk.tex_mat("wood_table_worn", 1.0); rub = mat("stamp_rubber", (0.15, 0.05, 0.04), 0.7)
+    z0 = 0.0 if down else 0.06
+    o = [box(name + "_foot", (0, 0, z0 + 0.008), (0.06, 0.035, 0.016), rub, bevel=0.002),
+         box(name + "_mount", (0, 0, z0 + 0.024), (0.064, 0.039, 0.016), wood, bevel=0.003),
+         lathe(name + "_handle", [(0.0, 0.0), (0.012, 0.0), (0.009, 0.03), (0.014, 0.06), (0.02, 0.08), (0.0, 0.095)], wood, (0, 0, z0 + 0.032))]
+    pad = [box(name + "_pad", (0.12, 0.02, 0.008), (0.1, 0.065, 0.016), mat("tin", (0.3, 0.3, 0.32), 0.4, 0.7), bevel=0.003),
+           box(name + "_ink", (0.12, 0.02, 0.0165), (0.088, 0.054, 0.002), mat("ink_pad", (0.2, 0.05, 0.08), 0.6))]
+    return group(name, o + pad, loc, math.radians(rz))
+
+
+def ledger(name, loc, rz=0.0, img=None):
+    """An open accounts ledger: two ruled pages over a cloth-bound board, blank."""
+    import os
+    img = img or os.path.join(mk.HERE, "data", "tex", "ledger_blank.png")
+    cloth = mat("ledger_cloth", (0.15, 0.2, 0.3), 0.8)
+    o = [box(name + "_board", (0, 0, 0.004), (0.44, 0.3, 0.008), cloth, bevel=0.003)]
+    for sx in (-1, 1):
+        o.append(paper_sheet(name + f"_page{sx}", (sx * 0.105, 0, 0.012), 0.205, 0.28, img=img, curl=0.006))
+    return group(name, o, loc, math.radians(rz))
+
+
+def balance_scale(name, loc, s=1.0):
+    """Brass apothecary balance: turned base, pillar, beam with two hanging pans, equal weights (level)."""
+    brass = mat("brass", (0.8, 0.6, 0.3), 0.25, 1.0)
+    o = [lathe(name + "_base", [(0.0, 0.0), (0.16, 0.0), (0.15, 0.03), (0.06, 0.05), (0.04, 0.08), (0.0, 0.08)], brass),
+         cyl(name + "_pillar", (0, 0, 0.08), (0, 0, 0.55), 0.015, brass),
+         sphere(name + "_knob", (0, 0, 0.57), 0.025, brass),
+         cyl(name + "_beam", (-0.28, 0, 0.53), (0.28, 0, 0.53), 0.01, brass)]
+    for sx in (-1, 1):
+        x = sx * 0.27
+        for a in range(3):
+            ang = a * 2 * math.pi / 3
+            o.append(cyl(name + f"_ch{sx}{a}", (x, 0, 0.53), (x + math.cos(ang) * 0.09, math.sin(ang) * 0.09, 0.25), 0.002, brass, 8))
+        o.append(lathe(name + f"_pan{sx}", [(0.0, 0.22), (0.1, 0.25), (0.105, 0.255), (0.0, 0.23)], brass, (x, 0, 0)))
+        for k in range(3):
+            o.append(cyl(name + f"_w{sx}{k}", (x - 0.03 + k * 0.03, 0, 0.235), (x - 0.03 + k * 0.03, 0, 0.27), 0.012, brass, 16))
+    g = group(name, o, loc); g.scale = (s, s, s)
     return g

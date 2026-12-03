@@ -412,3 +412,285 @@ def world_map(red=("Russia", "China", "North Korea", "Poland", "Czechia", "Hunga
     S["proj"] = proj
     mk.world((0.035, 0.04, 0.05), 1.0)
     return S
+
+
+# ================================================================================================== BAR (North Beach)
+def bar(neon=True, party=False):
+    """A 1950s North Beach bar: brick walls, long walnut counter with brass foot rail, back-bar shelves of bottles in
+    front of a mirror strip, cash register, round stools, a chesterfield booth, caged pendant lights, a neon sign.
+    party=True: the same room decked for an office Christmas party (paper garlands, a small tree)."""
+    S = {}
+    brick = mk.tex_mat("red_brick", 1.4, tint=(0.62, 0.5, 0.42)); floor = mk.tex_mat("floor_tiles_06", 1.6, tint=(0.65, 0.62, 0.58))
+    wood = mk.tex_mat("dark_wood", 1.0, tint=(0.6, 0.42, 0.3)); brass = mat("brass", (0.8, 0.6, 0.3), 0.25, 1.0)
+    S["floor"] = box("bar_floor", (0, 0, -0.03), (8.0, 6.0, 0.06), floor)
+    box("bar_wall_b", (0, 2.7, 1.6), (8.0, 0.2, 3.2), brick); box("bar_wall_l", (-3.9, 0, 1.6), (0.2, 5.6, 3.2), brick)
+    # back bar: cabinet, mirror strip, two glass shelves of bottles
+    box("bar_backcab", (-0.5, 2.35, 0.5), (4.6, 0.5, 1.0), wood, bevel=0.01)
+    mr = box("bar_mirror", (-0.5, 2.58, 1.65), (4.4, 0.02, 1.0), mk.mirror_glass("bar_mirror_m", 0.75, 0.0))
+    for z in (1.3, 1.75):
+        box(f"bar_shelf{z}", (-0.5, 2.45, z), (4.4, 0.3, 0.02), mk.glass("shelf_glass", (0.9, 0.95, 0.92), 0.05))
+        random.seed(int(z * 10))
+        for k in range(22):
+            x = -2.6 + k * 0.2 + random.uniform(-0.03, 0.03)
+            kind = random.choice(["wine_bottles_01_bordeaux", "wine_bottles_01_burgundy", "wine_bottles_01_alsace", "wine_bottles_01_champagne"])
+            mk.asset("wine_bottles_01", (x, 2.45 + random.uniform(-0.05, 0.05), z + 0.01), keep=[kind], height=random.uniform(0.27, 0.33))
+    # counter
+    S["counter"] = [box("bar_top", (-0.5, 1.2, 1.08), (4.8, 0.62, 0.05), wood, bevel=0.015),
+                    box("bar_front", (-0.5, 0.95, 0.53), (4.7, 0.1, 1.06), wood, bevel=0.01)]
+    for k in range(12):
+        box(f"bar_panel{k}", (-2.65 + k * 0.39, 0.895, 0.55), (0.33, 0.02, 0.8), wood, bevel=0.012)
+    cyl("bar_rail", (-2.9, 0.78, 0.2), (1.9, 0.78, 0.2), 0.02, brass)
+    S["counter_top"] = 1.105
+    S["register"], _ = mk.asset("CashRegister_01", (1.3, 1.25, 1.105), rz=180, height=0.45)
+    S["stools"] = []
+    for k in range(6):
+        x = -2.4 + k * 0.75
+        mk.asset("bar_chair_round_01", (x, 0.45, 0), rz=random.uniform(0, 40), height=0.78)
+        S["stools"].append((x, 0.45))
+    for k in range(5):
+        PR.tumbler(f"bar_glass{k}", (-2.2 + k * 0.9, 1.08 + 0.02, 1.105), fill=random.uniform(0.2, 0.6))
+    PR.ashtray("bar_ash", (-1.0, 1.18, 1.105)); PR.ashtray("bar_ash2", (0.6, 1.15, 1.105))
+    # booth on the left wall
+    S["booth"], _ = mk.asset("sofa_02", (-3.4, -0.6, 0), rz=90 - 90, height=0.75)
+    S["booth_table"], bt = mk.asset("round_wooden_table_01", (-2.75, -0.6, 0), height=0.74)
+    for k, x in enumerate((-2.2, -0.6, 1.0)):
+        mk.asset("caged_hanging_light", (x, 1.25, 2.3), height=0.6)
+        mk.point(f"bar_pend{k}", (x, 1.25, 2.3), 45, (1.0, 0.68, 0.35), radius=0.05)
+    if neon:
+        S["neon"] = MS.neon_cocktail((1.6, 2.55, 2.4))
+        S["neon"].rotation_euler.z = 0
+    if party:
+        _party_dressing()
+    mats = set()
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith(("bar_floor", "bar_wall")):
+            for sl in o.material_slots:
+                mats.add(sl.material)
+    mk.fade_to_void([m for m in mats if m], center=(-0.5, 0.8), r0=3.6, r1=6.0)
+    return S
+
+
+def _party_dressing():
+    """Paper garlands across the back bar and a small decorated tree (1957 office Christmas party)."""
+    cols = [(0.7, 0.08, 0.06), (0.1, 0.4, 0.15), (0.85, 0.7, 0.25)]
+    for g in range(3):
+        pts = []
+        for i in range(21):
+            t = i / 20
+            pts.append(V((-2.8 + 4.6 * t, 2.5, 2.6 - 0.25 * math.sin(math.pi * (t * 3 % 1)) - 0.05 * g)))
+        PR.cable(f"garland{g}", pts, r=0.018, m=mat(f"garland_m{g}", cols[g], 0.6))
+    tr, _ = mk.asset("fir_sapling_medium", (2.6, 2.1, 0), height=1.8) if True else (None, None)
+    for k in range(14):
+        a = k * 2.4; r = 0.35 - k * 0.02; z = 0.5 + k * 0.08
+        mk.sphere(f"bauble{k}", (2.6 + math.cos(a) * r, 2.1 + math.sin(a) * r, z), 0.035, mat(f"bauble_m{k % 3}", cols[k % 3], 0.15, 0.8))
+    mk.point("tree_glow", (2.6, 1.9, 1.0), 25, (1.0, 0.75, 0.4), radius=0.3)
+
+
+def deposition():
+    """1970s deposition / hearing-prep room: the meeting room with two desk microphones and a reel recorder."""
+    S = office("meeting")
+    t = S["top"]
+    for k, (x, y) in enumerate(((-0.2, 1.3), (0.2, 1.3))):
+        m, _ = PR.microphone(f"dep_mic{k}", (x, y, t), rz=0)
+    S["rec"], _ = PR.recorder("dep_rec", (0.0, 0.3, t), rz=180, rec_lamp=True)
+    return S
+
+
+# ================================================================================================== SENATE hearing (1977)
+def senate(witness=True, audience=True):
+    """A Senate hearing room, 1977: panelled walls, raised two-tier dais with senators' chairs and microphones,
+    flags; the witness table below with goose-neck microphones, water pitcher and glasses, a reel recorder;
+    rows of public chairs behind the witness. Witness faces +Y (toward the dais)."""
+    S = {}
+    panel = mk.tex_mat("wooden_panels", 1.4, tint=(0.62, 0.46, 0.32)); wood = mk.tex_mat("wood_table_001", 1.5, tint=(0.62, 0.44, 0.3))
+    carpet = MS._street_grid(mat("sen_carpet", (0.09, 0.1, 0.16), 0.95), 0.8, block=0.5, line=0.01); chrome = mat("chrome", (0.8, 0.8, 0.78), 0.12, 1.0)
+    S["floor"] = box("sen_floor", (0, 0, -0.03), (12.0, 10.0, 0.06), carpet)
+    box("sen_wall_b", (0, 4.6, 2.2), (12.0, 0.2, 4.4), panel)
+    for k in range(9):
+        box(f"sen_pil{k}", (-5.0 + k * 1.25, 4.47, 2.2), (0.18, 0.08, 4.4), wood, bevel=0.01)
+    # dais: two tiers, curved front made of angled segments
+    for tier, (y, z, h) in enumerate(((3.2, 0.0, 0.95), (3.9, 0.35, 0.95))):
+        for k in range(7):
+            a = math.radians(-30 + k * 10)
+            x = math.sin(a) * 5.0; yy = y - 5.0 * (1 - math.cos(a))
+            box(f"sen_dais{tier}{k}", (x, yy, z + h / 2), (1.5, 0.5, h), wood, rot=(0, 0, a), bevel=0.01)
+            box(f"sen_daistop{tier}{k}", (x, yy + 0.05, z + h + 0.02), (1.55, 0.7, 0.04), wood, rot=(0, 0, a), bevel=0.008)
+            mk.asset("GreenChair_01", (x + math.sin(a) * 0.6, yy + 0.65, z + 0.0), rz=180 + math.degrees(a), height=1.1)
+            m, _ = PR.microphone(f"sen_mic{tier}{k}", (x, yy - 0.05, z + h + 0.04), rz=0)
+            m.scale = (1.3, 1.3, 1.3)
+            box(f"sen_plate{tier}{k}", (x, yy - 0.28, z + h + 0.07), (0.3, 0.02, 0.07), mat("nameplate", (0.85, 0.82, 0.74), 0.5), rot=(math.radians(-15), 0, a), bevel=0.003)
+    S["flag_l"] = desk_flag("sen_flag_l", (-5.4, 4.2, 0), h=2.6); S["flag_r"] = desk_flag("sen_flag_r", (5.4, 4.2, 0), h=2.6)
+    # witness table
+    S["wtable"] = conference_table("sen_wtable", (0, 0.6, 0), L=2.2, W=0.85)
+    S["wtable"].rotation_euler.z = math.radians(90)
+    t = 0.76; S["top"] = t
+    for k, x in enumerate((-0.45, 0.45)):
+        mk.cyl(f"sen_gmic{k}", (x, 0.75, t), (x, 0.85, t + 0.3), 0.004, chrome)
+        mk.sphere(f"sen_gmic_h{k}", (x, 0.86, t + 0.31), 0.022, mat("grille", (0.25, 0.25, 0.24), 0.4, 1.0), scale=(1, 1, 1.4))
+        mk.cyl(f"sen_gmic_b{k}", (x, 0.72, t), (x, 0.72, t + 0.02), 0.05, mat("bakelite", (0.02, 0.02, 0.02), 0.25, coat=0.8))
+    pitcher = lathe("sen_pitcher", [(0.0, 0.0), (0.06, 0.0), (0.07, 0.08), (0.06, 0.2), (0.05, 0.24), (0.06, 0.26), (0.0, 0.26)], mk.glass("pitcher_g", (0.9, 0.95, 0.95), 0.02), (0.8, 0.55, t))
+    for k, x in enumerate((-0.75, 0.6)):
+        PR.tumbler(f"sen_wglass{k}", (x, 0.45, t), fill=0.6, liquid_col=(0.85, 0.9, 0.95))
+    file_stack("sen_wfiles", (-0.1, 0.4, t), n=3, rz=4)
+    S["wchairs"] = [(-0.45, 0.05), (0.45, 0.05)]
+    for x, y in S["wchairs"]:
+        mk.asset("dining_chair_02", (x, y, 0), rz=180, height=0.95)
+    if audience:
+        for r in range(4):
+            for c in range(10):
+                if abs(-4.5 + c - 0) < 0.6:
+                    continue
+                mk.asset("dining_chair_02", (-4.5 + c * 1.0, -1.2 - r * 0.9, 0), rz=180, height=0.95)
+    mats = set()
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith(("sen_floor", "sen_wall")):
+            for sl in o.material_slots:
+                mats.add(sl.material)
+    mk.fade_to_void([m for m in mats if m], center=(0, 1.5), r0=5.5, r1=8.5)
+    return S
+
+
+# ================================================================================================== HOSPITAL (1950s ward room)
+def hospital(patient=True):
+    """A late-1950s hospital room: green tiled dado, white enamel iron bed with mattress, pillow and blanket, a folding
+    privacy screen, an IV stand with a glass bottle, a bedside cabinet, cool window light."""
+    S = {}
+    tiles = mk.tex_mat("square_tiled_wall", 1.0, tint=(0.55, 0.7, 0.62)); plaster = mk.tex_mat("painted_plaster_wall", 1.5, tint=(0.85, 0.85, 0.8))
+    lino = mk.tex_mat("old_linoleum_flooring_01", 1.5, tint=(0.62, 0.66, 0.6)); enamel = mat("enamel_white", (0.85, 0.85, 0.82), 0.3, coat=0.5)
+    linen = mat("linen", (0.86, 0.86, 0.82), 0.85); blanket = mk.tex_mat("quatrefoil_jacquard_fabric", 3.0, tint=(0.75, 0.75, 0.72))
+    S["floor"] = box("hos_floor", (0, 0, -0.03), (6.0, 5.0, 0.06), lino)
+    box("hos_wall_b_low", (0, 2.4, 0.6), (6.0, 0.15, 1.2), tiles); box("hos_wall_b_up", (0, 2.4, 2.0), (6.0, 0.15, 1.6), plaster)
+    box("hos_wall_l_low", (-2.9, 0, 0.6), (0.15, 4.8, 1.2), tiles); box("hos_wall_l_up", (-2.9, 0, 2.0), (0.15, 4.8, 1.6), plaster)
+    # iron bed: head/foot frames of tubes, mattress, pillow, blanket
+    bx, by = 0.0, 1.0
+    for yy, hh in ((by + 1.0, 1.1), (by - 1.0, 0.85)):
+        for x in (-0.47, 0.47):
+            cyl(f"hos_post{yy}{x}", (bx + x, yy, 0), (bx + x, yy, hh), 0.022, enamel, 16)
+        for z in (0.4, hh - 0.05):
+            cyl(f"hos_rail{yy}{z}", (bx - 0.47, yy, z), (bx + 0.47, yy, z), 0.016, enamel, 16)
+        for k in range(6):
+            cyl(f"hos_spindle{yy}{k}", (bx - 0.35 + k * 0.14, yy, 0.4), (bx - 0.35 + k * 0.14, yy, hh - 0.05), 0.008, enamel, 12)
+    for x in (-0.47, 0.47):
+        cyl(f"hos_side{x}", (bx + x, by - 1.0, 0.42), (bx + x, by + 1.0, 0.42), 0.018, enamel, 16)
+    S["mattress"] = box("hos_mattress", (bx, by, 0.52), (0.92, 1.95, 0.18), linen, bevel=0.06)
+    S["pillow"] = box("hos_pillow", (bx, by + 0.75, 0.66), (0.6, 0.35, 0.12), linen, bevel=0.05)
+    S["bed_top"] = 0.61
+    if patient:
+        sh = box("hos_blanket", (bx, by - 0.12, 0.7), (0.96, 1.5, 0.2), blanket, bevel=0.09)
+        sub = sh.modifiers.new("sub", "SUBSURF"); sub.levels = 2; sub.render_levels = 2
+        egg = mk.sphere("hos_head", (bx, by + 0.68, 0.79), 0.1, mk.clay_skin(), scale=(0.75, 1.15, 0.95))
+        S["blanket"] = sh
+    else:
+        box("hos_blanket_fold", (bx, by - 0.65, 0.63), (0.94, 0.5, 0.06), blanket, bevel=0.025)
+    # IV stand + bottle, cabinet, screen
+    chrome = mat("chrome", (0.8, 0.8, 0.78), 0.12, 1.0)
+    cyl("hos_iv_pole", (bx + 0.85, by + 0.7, 0.05), (bx + 0.85, by + 0.7, 1.9), 0.012, chrome)
+    for k in range(4):
+        a = k * math.pi / 2
+        cyl(f"hos_iv_foot{k}", (bx + 0.85, by + 0.7, 0.05), (bx + 0.85 + math.cos(a) * 0.3, by + 0.7 + math.sin(a) * 0.3, 0.02), 0.01, chrome)
+    lathe("hos_iv_bottle", [(0.0, 0.0), (0.012, 0.0), (0.045, 0.05), (0.045, 0.2), (0.0, 0.21)], mk.glass("iv_glass", (0.92, 0.95, 0.95), 0.02), (bx + 0.85, by + 0.7, 1.62)).rotation_euler.x = math.pi
+    PR.cable("hos_iv_line", [V((bx + 0.85, by + 0.7, 1.6)), V((bx + 0.7, by + 0.6, 1.0)), V((bx + 0.3, by + 0.5, 0.75))], r=0.003, m=mk.glass("tube", (0.9, 0.95, 0.95), 0.05))
+    S["cabinet"], cm = mk.asset("ClassicNightstand_01", (bx - 0.8, by + 0.8, 0), rz=0, height=0.7, tint=(0.82, 0.82, 0.78))
+    for k in range(3):
+        a = math.radians(-20 + k * 25)
+        x0 = 1.5 + k * 0.52 * math.cos(math.radians(-20 + k * 25))
+        fr = box(f"hos_screen{k}", (x0, -0.4 + k * 0.2, 0.95), (0.5, 0.03, 1.6), mat("screen_cloth", (0.75, 0.78, 0.72), 0.85), rot=(0, 0, a))
+        for xx in (-0.25, 0.25):
+            cyl(f"hos_screen_leg{k}{xx}", (x0 + xx * math.cos(a), -0.4 + k * 0.2 + xx * math.sin(a), 0), (x0 + xx * math.cos(a), -0.4 + k * 0.2 + xx * math.sin(a), 1.8), 0.012, chrome)
+    S["chart"], _ = mk.asset("clipboard", (bx + 0.25, by - 1.05, 0.68), rz=0, height=0.03)
+    S["chart"].rotation_euler.x = math.radians(80)
+    S["window_light"] = mk.area("hos_window", (-2.7, 0.3, 2.0), (0, 1.0, 0.6), 1.5, 260, (0.75, 0.85, 1.0), shape='RECTANGLE', size_y=1.2)
+    mats = set()
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith(("hos_floor", "hos_wall")):
+            for sl in o.material_slots:
+                mats.add(sl.material)
+    mk.fade_to_void([m for m in mats if m], center=(0, 0.8), r0=3.0, r1=5.0)
+    return S
+
+
+# ================================================================================================== ARCHIVE / destruction
+def archive(gaps=False, lights=4):
+    """A federal records centre: rows of grey steel shelving packed with archive boxes (Poly Haven cardboard box),
+    concrete floor, caged ceiling lamps down the aisle. gaps=True removes boxes in patches (records pulled)."""
+    S = {}
+    steel = mat("shelf_steel", (0.32, 0.34, 0.33), 0.45, 0.6); conc = mk.tex_mat("concrete_floor_worn_001", 1.5, tint=(0.55, 0.55, 0.52))
+    S["floor"] = box("arc_floor", (0, 0, -0.03), (8.0, 12.0, 0.06), conc)
+    box("arc_wall", (0, 5.5, 2.0), (8.0, 0.2, 4.0), mk.tex_mat("concrete_wall_006", 1.2, tint=(0.55, 0.55, 0.52)))
+    random.seed(3)
+    # load one cardboard box and instance copies
+    bx, bm = mk.asset("cardboard_box_01", (0, 0, -50), height=0.28)
+    proto = [o for o in bm]
+    lo, hi = mk.dims(proto); bw = hi.x - lo.x; bd = hi.y - lo.y
+    k = 0.38 / max(bw, bd); bx.scale = tuple(v * k for v in bx.scale)
+    S["boxes"] = []
+    for row, x in enumerate((-1.3, 1.3)):
+        for seg in range(5):
+            y0 = -4.0 + seg * 1.9
+            for z in (0.08, 0.6, 1.12, 1.64, 2.16):
+                box(f"arc_sh{row}{seg}{z}", (x, y0 + 0.85, z), (0.62, 1.8, 0.025), steel, bevel=0.004)
+            for xx in (x - 0.3, x + 0.3):
+                for yy in (y0 - 0.04, y0 + 1.74):
+                    box(f"arc_post{row}{seg}{xx}{yy}", (xx, yy, 1.2), (0.035, 0.035, 2.4), steel, bevel=0.003)
+            for z in (0.093, 0.613, 1.133, 1.653):
+                for b in range(4):
+                    if gaps and random.random() < 0.45:
+                        continue
+                    c = bx.copy(); bpy.context.collection.objects.link(c)
+                    for ch in bx.children:
+                        cc = ch.copy(); cc.parent = c; bpy.context.collection.objects.link(cc)
+                    c.location = (x + random.uniform(-0.02, 0.02), y0 + 0.22 + b * 0.43, z)
+                    c.rotation_euler.z = math.radians(90 + random.uniform(-3, 3))
+                    S["boxes"].append(c)
+    for i in range(lights):
+        y = -3.5 + i * 2.4
+        mk.asset("caged_hanging_light", (0, y, 2.9), height=0.5)
+        mk.point(f"arc_lamp{i}", (0, y, 2.85), 60, (1.0, 0.85, 0.6), radius=0.06)
+    mats = set()
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith(("arc_floor", "arc_wall")):
+            for sl in o.material_slots:
+                mats.add(sl.material)
+    mk.fade_to_void([m for m in mats if m], center=(0, 0), r0=4.0, r1=6.5)
+    return S
+
+
+def shredder(name, loc, rz=0.0):
+    """Early-1970s office shredder: steel cutting head on a wheeled bin, feed slot, strips piling inside."""
+    steel = mat("shred_steel", (0.55, 0.57, 0.55), 0.35, 0.7); dark = mat("shred_dark", (0.06, 0.06, 0.07), 0.4)
+    o = [box(name + "_bin", (0, 0, 0.33), (0.5, 0.36, 0.62), steel, bevel=0.015),
+         box(name + "_head", (0, 0, 0.71), (0.52, 0.38, 0.16), dark, bevel=0.02),
+         box(name + "_slot", (0, 0, 0.79), (0.38, 0.012, 0.01), mat("slot", (0.0, 0.0, 0.0), 0.9)),
+         box(name + "_switch", (0.2, -0.15, 0.79), (0.05, 0.03, 0.015), mat("switch_red", mk.RED, 0.4), bevel=0.004)]
+    paper = mat("paper_white", (0.86, 0.84, 0.78), 0.8)
+    random.seed(9)
+    for k in range(40):
+        x = random.uniform(-0.2, 0.2); y = random.uniform(-0.14, 0.14); z = random.uniform(0.3, 0.6)
+        o.append(box(name + f"_strip{k}", (x, y, z), (0.006, 0.002, random.uniform(0.08, 0.2)), paper, rot=(random.uniform(-0.6, 0.6), random.uniform(-0.6, 0.6), 0)))
+    for w in ((-0.2, -0.14), (0.2, -0.14), (-0.2, 0.14), (0.2, 0.14)):
+        o.append(cyl(name + f"_wheel{w}", (w[0] - 0.015, w[1], 0.025), (w[0] + 0.015, w[1], 0.025), 0.025, dark, 16))
+    return group(name, o, loc, math.radians(rz))
+
+
+def burn_drum(name, loc, fire=True):
+    """Incinerator drum (rusted steel barrel, Poly Haven) with burning papers and embers."""
+    root, ms = mk.asset("barrel_stove", loc, height=0.86)
+    top = mk.dims(ms)[1].z
+    o = []
+    if fire:
+        fl = mat("flame", (1.0, 0.45, 0.1), 0.5, emit=(1.0, 0.45, 0.08), estr=18.0)
+        random.seed(4)
+        for k in range(9):
+            a = random.uniform(0, 6.28); r = random.uniform(0.0, 0.18)
+            f = lathe(name + f"_flame{k}", [(0.0, 0.0), (0.05, 0.04), (0.035, 0.2), (0.0, 0.35 + random.uniform(0, 0.2))], fl,
+                      (loc[0] + math.cos(a) * r, loc[1] + math.sin(a) * r, top - 0.05))
+            f.rotation_euler = (random.uniform(-0.2, 0.2), random.uniform(-0.2, 0.2), 0); o.append(f)
+        for k in range(30):
+            o.append(sphere(name + f"_ember{k}", (loc[0] + random.uniform(-0.3, 0.3), loc[1] + random.uniform(-0.3, 0.3), top + random.uniform(0.2, 1.4)),
+                            0.004, mk.emission("ember", (1.0, 0.35, 0.05), 40.0)))
+        for k in range(5):
+            p = PR.paper_sheet(name + f"_burnpage{k}", (loc[0] + random.uniform(-0.12, 0.12), loc[1] + random.uniform(-0.12, 0.12), top + 0.02 + k * 0.03),
+                               0.2, 0.26, rot=(random.uniform(-0.6, 0.6), random.uniform(-0.6, 0.6), random.uniform(0, 3)), curl=0.03, col=(0.25, 0.18, 0.12))
+            o.append(p)
+        o.append(mk.point(name + "_firelight", (loc[0], loc[1], top + 0.3), 260, (1.0, 0.45, 0.12), radius=0.2))
+    return root, o
