@@ -314,10 +314,11 @@ def s22(out):
 def s23(out):
     desk_macro()
     T.plane_uv("letter", (0, 0, 0.752), (0.216, 0.279), T.img_mat("letter.png", 0.75, "letter"), rot=(0, 0, -0.15))
-    T.box("sleeve", (0, 0, 0.758), (0.25, 0.31, 0.004), rk.mat("sleeve", (0.92, 0.92, 0.9), 0.08, alpha=0.3), rot=(0, 0, -0.15))
-    rk.accent((-0.08, 0.0, 0.755), energy=25, size_deg=12, offset=(-0.2, -0.3, 0.5))
+    T.box("sleeve", (0, 0, 0.758), (0.25, 0.31, 0.004), rk.mat("sleeve", (0.92, 0.92, 0.9), 0.05, alpha=0.12), rot=(0, 0, -0.15))
+    rk.accent((-0.08, 0.0, 0.755), energy=90, size_deg=8, offset=(-0.2, -0.3, 0.5))    # the red margin line catches the light
+    rk.spot("letter_key", (0.4, -0.5, 1.4), (0, 0, 0.755), 160, (1.0, 0.88, 0.7), 40, 0.7, 0.2)
     rk.camera((-0.25, -0.3, 0.92), (-0.06, 0.0, 0.755), lens=60, fstop=4.0)
-    return finish(out, center=(0, 0, 0.75), extent=2, luma=20)
+    return finish(out, center=(0, 0, 0.75), extent=2, luma=26)
 
 
 @shot("P8-24")
