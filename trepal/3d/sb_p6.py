@@ -125,11 +125,15 @@ def p6_08(out):
     rk.world_color((0.03, 0.04, 0.07), 1.0)
     W = carr["world"]; px, py, pz = carr["porch"]
     rk.point("street_lamp", (px + 4.0, py - 6.0, 4.5), 2200, (1.0, 0.75, 0.45), 0.1)
-    rk.spot("porch_wash", (px - 1.0, py - 6.0, 3.5), (px + 0.2, py - 2.0, 0.95), 900, (0.75, 0.8, 1.0), 40, 0.8, 0.5)
-    tape = rk.mat("police_tape", (0.85, 0.72, 0.08), 0.5)
-    T.box("tape", (px + 0.2, py - 2.0, 0.95), (3.6, 0.01, 0.07), tape, rot=(0, math.radians(3), 0))
-    for x in (px - 1.6, px + 2.0):        # stakes holding the tape across the porch front
-        T.box("tape_stake", (x, py - 2.0, 0.5), (0.04, 0.04, 1.0), rk.mat("stake", (0.4, 0.35, 0.28), 0.8))
+    rk.spot("porch_wash", (px - 1.0, py - 6.0, 3.5), (px + 0.2, py - 3.4, 0.95), 900, (0.75, 0.8, 1.0), 40, 0.8, 0.5)
+    tape = rk.mat("police_tape", (0.9, 0.75, 0.08), 0.5, emit=(0.9, 0.75, 0.1), estr=0.35)
+    ty = py - 3.4                          # out on the lawn in front of the screened porch
+    for k, (x0, x1) in enumerate(((px - 2.2, px + 0.2), (px + 0.2, px + 2.6))):
+        a_ = Vector((x0, ty, 1.0 - 0.06 * k)); b_ = Vector((x1, ty - 0.15 * (1 - 2 * k), 0.98))
+        c_ = (a_ + b_) / 2; d_ = b_ - a_
+        T.box(f"tape{k}", tuple(c_), (d_.length, 0.008, 0.08), tape, rot=(0, 0, math.atan2(d_.y, d_.x)))
+    for x in (px - 2.2, px + 0.2, px + 2.6):  # stakes holding the tape
+        T.box("tape_stake", (x, ty, 0.52), (0.04, 0.04, 1.04), rk.mat("stake", (0.4, 0.35, 0.28), 0.8))
     clear_view((px - 3.5, py - 8.5, 1.6), (px + 1.5, py, 1.2))
     rk.camera((px - 3.5, py - 8.5, 1.6), (px + 1.5, py, 1.2), lens=34)
     return finish(out, center=(px, py, 0), extent=10, luma=20, night=True)
@@ -210,7 +214,7 @@ def p6_16(out):
     desk_macro()
     booklet_open((0, 0, 0.75))
     rk.spot("plate_key", (0.3, -0.5, 1.4), (0, 0, 0.76), 160, (1.0, 0.88, 0.7), 40, 0.7, 0.2)
-    rk.camera((0.05, -0.3, 0.98), (0.02, 0.0, 0.755), lens=50, fstop=1.4, focus=0.2)
+    rk.camera((0.05, -0.32, 1.02), (0.02, 0.0, 0.755), lens=40, fstop=4.0, focus=0.3)
     return finish(out, center=(0, 0, 0.75), extent=1.5, luma=26)
 
 
@@ -318,7 +322,7 @@ def p7_03(out):
     g = tk.Fig("goreck", "woman", "w_blouse_cream"); t = tk.Fig("trepal", "man", "polo")
     tk.seat(g, (-1.2, 0.0, 0.45), 0, hands=((-0.5, -0.05, 0.82), (-0.55, 0.15, 0.82)), lean=24, look=(1.2, 0, 1.2))
     tk.seat(t, (1.2, 0.0, 0.45), 180, hands=("thigh", "thigh"), lean=6, look=(-1.2, 0, 1.2))
-    rk.camera((0.2, -2.9, 1.35), (0.0, 0.0, 0.95), lens=38, fstop=4.0, focus=2.9)
+    rk.camera((0.1, -3.3, 1.4), (0.0, 0.0, 0.95), lens=30, fstop=4.0, focus=3.3)
     return finish(out, center=(0, 0, 0), extent=4, fig_target=(0, 0, 1.0), luma=17)
 
 

@@ -309,10 +309,10 @@ def s22(out):
     carr, trep = alt_world()
     T.sun_key(elev=10, azim=-110, energy=2.6, color=(1.0, 0.5, 0.2))       # dusk, low warm sun
     T.sky_backdrop(center=(0, 0), dist=60, warm=(1.0, 0.55, 0.25), cool=(0.3, 0.32, 0.45), strength=1.2)
-    cam = (6.3, -3.2, 1.6); tgt = (-6, -1, 1.4)
+    cam = (8.0, -9.0, 2.2); tgt = (-8, -1.5, 2.0)
     from sb_p4 import clear_view
     clear_view(cam, tgt)
-    rk.camera(cam, tgt, lens=55, fstop=4.0, focus=12.5)
+    rk.camera(cam, tgt, lens=30, fstop=5.6, focus=17)
     return finish(out, center=(0, 0, 0), extent=16, luma=20)
 
 
