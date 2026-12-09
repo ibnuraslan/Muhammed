@@ -1,0 +1,65 @@
+[
+ {
+  "id": "B1",
+  "text": "He cut a small opening into the branch of a plum tree",
+  "words": 12,
+  "t0": 0.3,
+  "t1": 5.3
+ },
+ {
+  "id": "B2",
+  "text": "and inserted a bud taken from a peach tree.",
+  "words": 9,
+  "t0": 5.3,
+  "t1": 9.05
+ },
+ {
+  "id": "B3",
+  "text": "Because the trees were closely related, the peach bud didn't die.",
+  "words": 11,
+  "t0": 9.05,
+  "t1": 13.633
+ },
+ {
+  "id": "B4",
+  "text": "Instead, it fused with the plum tree and began growing as one of its own branches.",
+  "words": 16,
+  "t0": 13.633,
+  "t1": 20.3
+ },
+ {
+  "id": "B5",
+  "text": "So he repeated the process.",
+  "words": 5,
+  "t0": 20.3,
+  "t1": 22.383
+ },
+ {
+  "id": "B6",
+  "text": "He added buds and branches from cherries, almonds, peaches, plums, and other related fruits.",
+  "words": 14,
+  "t0": 22.383,
+  "t1": 28.217
+ },
+ {
+  "id": "B7",
+  "text": "Every new branch continued using the same trunk and the same root system underneath the ground.",
+  "words": 16,
+  "t0": 28.217,
+  "t1": 34.883
+ },
+ {
+  "id": "B8",
+  "text": "Eventually, one tree was growing dozens of completely different varieties at the same time.",
+  "words": 14,
+  "t0": 34.883,
+  "t1": 40.717
+ },
+ {
+  "id": "B9",
+  "text": "And after years of grafting... a single tree was able to produce around 40 different fruits.",
+  "words": 16,
+  "t0": 40.717,
+  "t1": 47.383
+ }
+]
