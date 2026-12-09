@@ -92,18 +92,30 @@ m_shaft.use_nodes = True; nt_ = m_shaft.node_tree
 for n_ in list(nt_.nodes):
     if n_.type != 'OUTPUT_MATERIAL': nt_.nodes.remove(n_)
 em_ = nt_.nodes.new("ShaderNodeEmission"); em_.inputs["Color"].default_value = (0.55, 0.9, 1.0, 1); em_.inputs["Strength"].default_value = 0.9
-tr_ = nt_.nodes.new("ShaderNodeBsdfTransparent"); mx_ = nt_.nodes.new("ShaderNodeMixShader"); mx_.inputs[0].default_value = 0.22
-ad_ = nt_.nodes.new("ShaderNodeAddShader")
-nt_.links.new(tr_.outputs[0], mx_.inputs[1]); nt_.links.new(em_.outputs[0], mx_.inputs[2])
-nt_.links.new(mx_.outputs[0], nt_.nodes["Material Output"].inputs["Surface"])
+tr_ = nt_.nodes.new("ShaderNodeBsdfTransparent"); ad_ = nt_.nodes.new("ShaderNodeAddShader")
+em_.inputs["Strength"].default_value = 0.18
+gz_ = nt_.nodes.new("ShaderNodeTexCoord"); sz_ = nt_.nodes.new("ShaderNodeSeparateXYZ"); nt_.links.new(gz_.outputs["Generated"], sz_.inputs[0])
+mz_ = nt_.nodes.new("ShaderNodeMath"); mz_.operation = 'MULTIPLY'; mz_.inputs[1].default_value = 0.35; nt_.links.new(sz_.outputs[2], mz_.inputs[0]); nt_.links.new(mz_.outputs[0], em_.inputs["Strength"])
+nt_.links.new(tr_.outputs[0], ad_.inputs[0]); nt_.links.new(em_.outputs[0], ad_.inputs[1])
+nt_.links.new(ad_.outputs[0], nt_.nodes["Material Output"].inputs["Surface"])
+m_shaft.blend_method = 'BLEND' if hasattr(m_shaft, "blend_method") else None
 for k in range(0):
     rnd = _r.Random(900 + k)
     bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=rnd.uniform(0.25, 0.45), radius2=0.08, depth=2.8, end_fill_type='NOTHING')
     sh_ = bpy.context.active_object; sh_.name = "Shaft_%d" % k; sh_.data.materials.append(m_shaft)
-    sh_.visible_shadow = False
-    x = rnd.uniform(-1.5, 2.0); y = rnd.uniform(-6.0, 4.0)
+    sh_.visible_shadow = False; sh_.visible_diffuse = False; sh_.visible_glossy = False
+    x = rnd.uniform(-1.2, 1.6); y = rnd.uniform(-2.0, 3.0)
     sh_.matrix_world = FR["CASPIAN"] @ Matrix.Translation((x, y, -1.95)) @ Matrix.Rotation(math.radians(rnd.uniform(-12, 12)), 4, 'X') @ Matrix.Rotation(math.radians(rnd.uniform(-8, 18)), 4, 'Y')
     P(sh_) if False else None
     mw = sh_.matrix_world.copy(); sh_.parent = WORLD; sh_.matrix_parent_inverse = Matrix.Identity(4); sh_.matrix_basis = mw
     vis(sh_, 0, False); vis(sh_, S0 - 30, True); vis(sh_, S_END, False)
 log("polish done")
+
+# site grounds read as stickers from orbit: hidden while the camera is far (> 35 m up), with the WORLD swing hiding the switch
+far_objs = [o for o in bpy.data.objects if o.name.startswith(("Ground_", "Sea_Bering"))]
+prev_far = None
+for f in range(1, END + 1):
+    far = (F_rad(f) - R) > 35.0
+    if far != prev_far:
+        for o in far_objs: vis(o, f, not far)
+        prev_far = far

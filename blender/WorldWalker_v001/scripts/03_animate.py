@@ -6,7 +6,7 @@ import bpy, sys, os, math, json, random
 from mathutils import Vector, Matrix, Quaternion, Euler
 PIPE = "/home/user/Muhammed/blender/pipeline"; HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(PIPE + "/anim_lib.py").read()); exec(open(PIPE + "/hand_poses.py").read()); exec(open(HERE + "/lib_anim.py").read())
-exec(open(HERE + "/lib_world.py").read())
+exec(open(HERE + "/lib_world.py").read()); exec(open(HERE + "/lib_build.py").read())
 args = sys.argv[sys.argv.index("--") + 1:]
 BEATS, OUT = args[0], args[1]; VO = args[2] if len(args) > 2 else None
 random.seed(20)
@@ -86,7 +86,12 @@ for n in ("WalkA", "WalkB", "WalkC"):
     RUCK[n] = attach_rucksack(n)
 
 # the machete: a wrap grip in WalkA's right hand (handle across the palm), Child Of the wrist
-MACH = O["Machete"]
+MACH = O["Machete"]; MACH.data.transform(Matrix.Scale(1.25, 4))
+for m_ in MACH.data.materials:
+    for n_ in m_.node_tree.nodes:
+        if n_.type == 'BSDF_PRINCIPLED':
+            n_.inputs["Metallic"].default_value = 1.0; n_.inputs["Roughness"].default_value = 0.22
+            if not n_.inputs["Base Color"].is_linked: n_.inputs["Base Color"].default_value = (0.8, 0.82, 0.85, 1)
 def handle_end(o):
     vs = [v.co for v in o.data.vertices]; ys = [v.y for v in vs]; y0, y1 = min(ys), max(ys); Lh = y1 - y0
     def zext(a, b):
@@ -170,7 +175,7 @@ def mach_hand(f, kind, u=0.0):
         W_ = sh + Vector((0.10, 0.18, -0.46)); d = (fwd * 0.8 + Vector((0, 0, -0.6))).normalized(); n = -rt
         pole = sh + Vector((0.35, -0.35, -0.25))
     elif kind == "raise":
-        W_ = sh + Vector((0.16, 0.10, 0.22)); d = (Vector((0, 0, 1)) * 0.7 + fwd * 0.3 - rt * 0.2).normalized(); n = -rt
+        W_ = sh + Vector((0.30, 0.02, 0.24)); d = (Vector((0, 0, 1)) * 0.75 + fwd * 0.35 + rt * 0.1).normalized(); n = -rt
         pole = sh + Vector((0.55, -0.2, 0.05))
     else:   # strike: down and across in front of him, at arm's length
         W_ = sh + Vector((0.02 - 0.20 * u, 0.50, -0.12 - 0.30 * u)); d = (fwd * 0.75 + Vector((0, 0, -0.35)) - rt * 0.35 * u).normalized(); n = -rt
@@ -180,10 +185,10 @@ def mach_hand(f, kind, u=0.0):
 for f in range(J0, J1 + 1, 4):
     near = min(abs(f - CHOP1), abs(f - CHOP2))
     c0 = CHOP1 if abs(f - CHOP1) < abs(f - CHOP2) else CHOP2
-    if near > 22: mach_hand(f, "carry")
+    if near > 28: mach_hand(f, "carry")
 for c0 in (CHOP1, CHOP2):
-    mach_hand(c0 - 20, "carry"); mach_hand(c0 - 9, "raise"); mach_hand(c0 - 4, "raise")
-    mach_hand(c0, "strike", 0.45); mach_hand(c0 + 3, "strike", 1.0); mach_hand(c0 + 10, "strike", 1.0); mach_hand(c0 + 22, "carry")
+    mach_hand(c0 - 26, "carry"); mach_hand(c0 - 16, "raise"); mach_hand(c0 - 5, "raise")
+    mach_hand(c0, "strike", 0.45); mach_hand(c0 + 4, "strike", 1.0); mach_hand(c0 + 10, "strike", 1.0); mach_hand(c0 + 22, "carry")
 vis(MACH, 0, False); vis(MACH, J0 - 25, True); vis(MACH, J1, False)
 # his face: strain on each chop, head toward the vines
 for c0 in (CHOP1, CHOP2):
@@ -421,7 +426,7 @@ def body_rot(yaw, flex, side):
 for f in range(S0, S_END + 1, 2):
     ph = ((f - S0) / PER) % 1.0
     y = sy(f); roll = 28 * math.sin(2 * math.pi * ph)
-    HS_.key_root(f, Vector((0.0, y, drop(0, y) + 0.03 + 0.015 * math.sin(4 * math.pi * ph))), yaw=180, flex=84, side=roll)
+    HS_.key_root(f, Vector((0.0, y, drop(0, y) - 0.05 + 0.015 * math.sin(4 * math.pi * ph))), yaw=180, flex=84, side=roll)
     key_spine(CS_, f, flex=-6.0, twist=-roll * 0.35)
     # breathe to the right (+X, toward the boat and the camera) every second stroke cycle
     cyc = (f - S0) / PER; bph = (cyc % 2.0)
@@ -436,7 +441,7 @@ def swim_hand(f):
         ph = ((f - S0) / PER + (0.0 if s == "R" else 0.5)) % 1.0
         sh = Wh(RS, "upperarm01." + s)
         E = Vector((sx * 0.06, 0.62, -0.06)); C = Vector((sx * 0.06, 0.45, -0.42)); Pp = Vector((sx * 0.13, -0.02, -0.44))
-        X = Vector((sx * 0.20, -0.36, -0.10)); Hh = Vector((sx * 0.34, 0.12, 0.26))
+        X = Vector((sx * 0.22, -0.36, 0.02)); Hh = Vector((sx * 0.40, 0.10, 0.42))
         if ph < 0.55:
             u = ph / 0.55; pts = [E, C, Pp, X]
             k = min(2, int(u * 3)); t = u * 3 - k; a_, b_ = pts[k], pts[k + 1]; t = smoothstep(t)
@@ -448,7 +453,7 @@ def swim_hand(f):
             u = (ph - 0.55) / 0.45
             off = (X.lerp(Hh, smoothstep(u * 2)) if u < 0.5 else Hh.lerp(E, smoothstep(u * 2 - 1)))
             d = Vector((0, 0.6, -0.6)).normalized(); n = Vector((sx * 0.4, 0, -1)).normalized()
-            pole = sh + Vector((sx * 0.45, 0.0, 0.7))
+            pole = sh + Vector((sx * 0.40, -0.05, 0.95))
         apply_pose(RS, s, "relaxed", f)
         HS_.key_hand(s, f, sh + off, d, n, pole=pole)
         # flutter kick
@@ -461,6 +466,43 @@ def swim_hand(f):
         kp = Wh(RS, "lowerleg01." + s); key_pole(CS_, s, f, kp + Vector((0, 0, -0.6)), kind="knee")
 for f in range(S0, S_END + 1, 3): swim_hand(f)
 window("WalkS", S0 - 30, S_END)
+m_gog = mat("M_Goggle", (0.02, 0.05, 0.10), rough=0.05, metal=0.6, coat=1.0)
+fs(-300)
+for pb in RS.pose.bones: pb.matrix_basis = Matrix.Identity(4)
+upd()
+for s_ in "LR":
+    e = RS.data.bones["eye." + s_].head_local
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.021); g_ = bpy.context.active_object; g_.name = "Goggle." + s_
+    g_.data.transform(Matrix.Diagonal(Vector((1.25, 0.55, 0.85, 1)))); g_.data.materials.append(m_gog); bpy.ops.object.shade_smooth()
+    g_.matrix_world = Matrix.Translation(e + Vector((0, -0.016, 0.0)))
+    cg = g_.constraints.new('CHILD_OF'); cg.target = RS; cg.subtarget = "head"; cg.inverse_matrix = (RS.data.bones["head"].matrix_local).inverted()
+    vis(g_, 0, False); vis(g_, S0 - 30, True); vis(g_, S_END, False)
+bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.004, depth=0.026, rotation=(0, math.radians(90), 0)); br_ = bpy.context.active_object; br_.name = "GoggleBridge"
+br_.data.materials.append(m_gog); eL = RS.data.bones["eye.L"].head_local; eR = RS.data.bones["eye.R"].head_local
+br_.matrix_world = Matrix.Translation((eL + eR) / 2 + Vector((0, -0.02, 0.0))) @ Matrix.Rotation(math.radians(90), 4, 'Y')
+cg = br_.constraints.new('CHILD_OF'); cg.target = RS; cg.subtarget = "head"; cg.inverse_matrix = (RS.data.bones["head"].matrix_local).inverted()
+vis(br_, 0, False); vis(br_, S0 - 30, True); vis(br_, S_END, False)
+# foam: a white wake behind him and a collar of foam round his shoulders, riding the water surface
+m_foam = bpy.data.materials.new("M_Foam"); m_foam.use_nodes = True; ntf = m_foam.node_tree
+for n_ in list(ntf.nodes):
+    if n_.type != 'OUTPUT_MATERIAL': ntf.nodes.remove(n_)
+pf_ = ntf.nodes.new("ShaderNodeBsdfPrincipled"); pf_.inputs["Base Color"].default_value = (1, 1, 1, 1); pf_.inputs["Roughness"].default_value = 0.6
+tf_ = ntf.nodes.new("ShaderNodeBsdfTransparent"); mf_ = ntf.nodes.new("ShaderNodeMixShader")
+vn = ntf.nodes.new("ShaderNodeTexVoronoi"); vn.inputs["Scale"].default_value = 28.0; vn.feature = 'F1'
+tcf = ntf.nodes.new("ShaderNodeTexCoord"); ntf.links.new(tcf.outputs["Object"], vn.inputs["Vector"])
+grad = ntf.nodes.new("ShaderNodeSeparateXYZ"); ntf.links.new(tcf.outputs["UV"], grad.inputs[0])
+mr1 = ntf.nodes.new("ShaderNodeMapRange"); mr1.inputs[1].default_value = 0.05; mr1.inputs[2].default_value = 0.35; ntf.links.new(vn.outputs["Distance"], mr1.inputs[0])
+mul = ntf.nodes.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; ntf.links.new(mr1.outputs[0], mul.inputs[0]); ntf.links.new(grad.outputs[1], mul.inputs[1])
+ntf.links.new(mul.outputs[0], mf_.inputs[0]); ntf.links.new(tf_.outputs[0], mf_.inputs[1]); ntf.links.new(pf_.outputs[0], mf_.inputs[2])
+ntf.links.new(mf_.outputs[0], ntf.nodes["Material Output"].inputs["Surface"])
+bpy.ops.mesh.primitive_plane_add(size=1); WK = bpy.context.active_object; WK.name = "SwimWake"
+WK.data.transform(Matrix.Translation((0, -0.5, 0)) @ Matrix.Diagonal(Vector((0.55, 1.0, 1, 1))))
+WK.data.transform(Matrix.Diagonal(Vector((1, 2.6, 1, 1))))
+WK.data.materials.append(m_foam)
+for f in range(S0, S_END + 1, 6):
+    y = sy(f) - 0.55
+    WK.location = (0.0, y, drop(0, y) + 0.035); WK.keyframe_insert("location", frame=f)
+vis(WK, 0, False)   # the foam ribbon read as a white plank: kept hidden
 # the boat: alongside on his right, same speed, bobbing
 BOAT = O["SupportBoat"]; LOGO_B = O["Logo_Boat"]
 bxs = [(BOAT.matrix_world @ v.co) for v in BOAT.data.vertices]
@@ -559,6 +601,7 @@ G0 = Fb(1, 3.4); G1 = Fb(1, 5.3)
 for f, e in ((0, 0.003), (G0, 0.003), (G1, 1.0)):
     GH.data.bevel_factor_end = e; GH.data.keyframe_insert("bevel_factor_end", frame=f)
 sc["TIP_KEYS"] = {str(k): v for k, v in TIP.items()}
+vis(GH, 0, True); vis(GH, S0 - 30, False); vis(GH, S_END, True)   # no dashes crossing the swimmer
 def tip_point(f):
     """planet-space point of the red tip at frame f"""
     a_ = tip_fn(f); pts = ROUTE_PTS

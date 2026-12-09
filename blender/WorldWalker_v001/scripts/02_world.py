@@ -220,7 +220,7 @@ def ground_mat(name, c1, c2, scale=3.0, rough=0.9, bump=0.35, c3=None, site=None
     return m
 
 # ---- CHILE: windswept Patagonian gravel and tussock, the Andes on the west (-X)
-G_CHILE = site_disc("Ground_Chile", "CHILE", 10.0, ground_mat("M_Chile", (0.36, 0.30, 0.12), (0.50, 0.40, 0.18), c3=(0.26, 0.36, 0.10), site="CHILE", rad=10.0, fade=0.55))
+G_CHILE = site_disc("Ground_Chile", "CHILE", 10.0, ground_mat("M_Chile", (0.36, 0.30, 0.12), (0.50, 0.40, 0.18), c3=(0.26, 0.36, 0.10), site="CHILE", rad=10.0, fade=0.85))
 # ---- JUNGLE: leaf litter
 G_JUNG = site_disc("Ground_Jungle", "JUNGLE", 10.0, ground_mat("M_Jungle", (0.05, 0.16, 0.03), (0.22, 0.13, 0.04), c3=(0.10, 0.32, 0.04), site="JUNGLE", rad=10.0, fade=0.5))
 # ---- BERING: tundra shore with snow (y > -2.5); the sea (y < -2.5) is the frozen-sea water under the floes
@@ -291,28 +291,39 @@ bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=32, radius=HOLE_R + 0.6)
 for v in bm.verts:
     if v.co.z > 0: v.co.z = 0.0
     else: v.co.z *= 0.75
+lid = [f for f in bm.faces if all(abs(v.co.z) < 1e-5 for v in f.verts)]
+bmesh.ops.delete(bm, geom=lid, context='FACES')     # open bowl: no lid over the water
 me_ = bpy.data.meshes.new("Basin"); bm.to_mesh(me_); bm.free()
 BASIN = bpy.data.objects.new("Basin", me_); sc.collection.objects.link(BASIN); me_.materials.append(m_basin)
 for p in me_.polygons: p.use_smooth = True
-BASIN.matrix_world = frame_at("CASPIAN", 0, 0, 0.05); P(BASIN)
+BASIN.matrix_world = frame_at("CASPIAN", 0, 0, -0.12); P(BASIN)
 # water surface: a grid on the sphere with a moving noise displacement (the texture space is an empty keyed in stage B)
 m_water = bpy.data.materials.new("M_Water"); nt, out = nodes(m_water)
-pw = N(nt, "ShaderNodeBsdfPrincipled"); pw.inputs["Base Color"].default_value = (0.0, 0.42, 0.62, 1); pw.inputs["Roughness"].default_value = 0.04
-pw.inputs["Transmission Weight"].default_value = 0.92; pw.inputs["IOR"].default_value = 1.33
+pw = N(nt, "ShaderNodeBsdfPrincipled"); pw.inputs["Base Color"].default_value = (0.05, 0.62, 0.72, 1); pw.inputs["Roughness"].default_value = 0.02
+pw.inputs["Transmission Weight"].default_value = 0.96
+rip = N(nt, "ShaderNodeTexNoise"); rip.inputs["Scale"].default_value = 9.0; rip.inputs["Detail"].default_value = 6.0
+bpr = N(nt, "ShaderNodeBump"); bpr.inputs["Strength"].default_value = 0.25
+lk(nt, N(nt, "ShaderNodeTexCoord").outputs["Object"], rip.inputs["Vector"]); lk(nt, rip.outputs["Fac"], bpr.inputs["Height"]); lk(nt, bpr.outputs[0], pw.inputs["Normal"]); pw.inputs["IOR"].default_value = 1.33
 tcw = N(nt, "ShaderNodeTexCoord"); vw = N(nt, "ShaderNodeVectorMath"); vw.operation = 'DISTANCE'; lk(nt, tcw.outputs["Object"], vw.inputs[0])
 vw.inputs[1].default_value = L("CASPIAN", 0, 0)
 mrw = N(nt, "ShaderNodeMapRange"); mrw.inputs[1].default_value = 5.2; mrw.inputs[2].default_value = 6.6; lk(nt, vw.outputs["Value"], mrw.inputs[0])
-po2 = N(nt, "ShaderNodeBsdfPrincipled"); po2.inputs["Base Color"].default_value = (0.0, 0.20, 0.45, 1); po2.inputs["Roughness"].default_value = 0.06
+po2 = N(nt, "ShaderNodeBsdfPrincipled"); po2.inputs["Base Color"].default_value = (0.0, 0.45, 0.62, 1); po2.inputs["Roughness"].default_value = 0.06
 po2.inputs["Coat Weight"].default_value = 0.5
+# see-through stylised water: Fresnel mix of a sharp gloss over a turquoise-tinted transparency (the swimmer reads below)
+gl_ = N(nt, "ShaderNodeBsdfGlossy"); gl_.inputs["Roughness"].default_value = 0.03; lk(nt, bpr.outputs[0], gl_.inputs["Normal"])
+tt_ = N(nt, "ShaderNodeBsdfTransparent"); tt_.inputs["Color"].default_value = (0.45, 0.88, 0.92, 1)
+fr_ = N(nt, "ShaderNodeLayerWeight"); fr_.inputs["Blend"].default_value = 0.25; lk(nt, bpr.outputs[0], fr_.inputs["Normal"])
+mxw = N(nt, "ShaderNodeMixShader"); lk(nt, fr_.outputs["Fresnel"], mxw.inputs[0]); lk(nt, tt_.outputs[0], mxw.inputs[1]); lk(nt, gl_.outputs[0], mxw.inputs[2])
+pw = mxw
 mw1 = N(nt, "ShaderNodeMixShader"); lk(nt, mrw.outputs[0], mw1.inputs[0]); lk(nt, pw.outputs[0], mw1.inputs[1]); lk(nt, po2.outputs[0], mw1.inputs[2])
-vf = N(nt, "ShaderNodeMapRange"); vf.inputs[1].default_value = 11.0; vf.inputs[2].default_value = 8.0; lk(nt, vw.outputs["Value"], vf.inputs[0])
+vf = N(nt, "ShaderNodeMapRange"); vf.inputs[1].default_value = 7.4; vf.inputs[2].default_value = 6.6; lk(nt, vw.outputs["Value"], vf.inputs[0])
 trw = N(nt, "ShaderNodeBsdfTransparent"); mw2 = N(nt, "ShaderNodeMixShader")
 lk(nt, vf.outputs[0], mw2.inputs[0]); lk(nt, trw.outputs[0], mw2.inputs[1]); lk(nt, mw1.outputs[0], mw2.inputs[2]); lk(nt, mw2.outputs[0], out.inputs["Surface"])
 SEA_C = site_disc("Sea_Caspian", "CASPIAN", 11.0, m_water, res=0.12, h=0.0)
 WAVE_EMPTY = bpy.data.objects.new("WaveSpace", None); sc.collection.objects.link(WAVE_EMPTY); WAVE_EMPTY.matrix_world = FR["CASPIAN"]; P(WAVE_EMPTY)
-wt = bpy.data.textures.new("WaveNoise", 'CLOUDS'); wt.noise_scale = 0.55; wt.noise_depth = 2
+wt = bpy.data.textures.new("WaveNoise", 'CLOUDS'); wt.noise_scale = 0.35; wt.noise_depth = 2
 dw = SEA_C.modifiers.new("waves", 'DISPLACE'); dw.texture = wt; dw.texture_coords = 'OBJECT'; dw.texture_coords_object = WAVE_EMPTY
-dw.strength = 0.10; dw.mid_level = 0.5; dw.direction = 'NORMAL'
+dw.strength = 0.07; dw.mid_level = 0.5; dw.direction = 'NORMAL'
 sc["WATER_LEVEL"] = 0.0
 
 # ================================================================== props (imported assets)
@@ -493,7 +504,7 @@ me_ = bpy.data.meshes.new("Andes"); bm.to_mesh(me_); bm.free()
 ANDES = bpy.data.objects.new("Andes", me_); sc.collection.objects.link(ANDES); me_.materials.append(m_mtn)
 for p in me_.polygons: p.use_smooth = True
 sdA = ANDES.modifiers.new("sub", 'SUBSURF'); sdA.levels = 1; sdA.render_levels = 1
-P(ANDES)
+bpy.data.objects.remove(ANDES, do_unlink=True)   # the ridge read as a grey slab from orbit: removed
 # the dust burst ring of the first step (scaled / faded in stage B)
 m_dust = bpy.data.materials.new("M_Dust"); nt, out = nodes(m_dust)
 pd = N(nt, "ShaderNodeBsdfPrincipled"); pd.inputs["Base Color"].default_value = (0.80, 0.62, 0.40, 1); pd.inputs["Roughness"].default_value = 1.0

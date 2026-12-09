@@ -101,24 +101,31 @@ idx2name = {vg.index: vg.name for vg in b.vertex_groups if vg.name in bone_names
 head_z = r.data.bones["head"].head_local.z
 brow_z = (r.data.bones["eye.L"].head_local.z if "eye.L" in r.data.bones else head_z + 0.08)
 SK = ("head", "jaw", "eye", "orbic", "oris", "levator", "risor", "temporal", "tongue", "neck", "wrist", "finger", "metacarpal", "special", "nose", "cheek", "lip", "ear", "mouth")
-attr = b.data.attributes.new("suit", 'FLOAT', 'POINT'); cap = b.data.attributes.new("cap", 'FLOAT', 'POINT')
+attr = b.data.attributes.new("suit", 'FLOAT', 'POINT'); cap = b.data.attributes.new("cap", 'FLOAT', 'POINT'); pan = b.data.attributes.new("panel", 'FLOAT', 'POINT')
+eye_z = r.data.bones["eye.L"].head_local.z
 for v in b.data.vertices:
     bn = dom_bone(((g.group, g.weight) for g in v.groups), idx2name)
     skin = bn is not None and any(bn.startswith(k) for k in SK)
     # the neck below the jaw line is wetsuit collar
     if bn and bn.startswith("neck") and v.co.z < head_z - 0.06: skin = False
     attr.data[v.index].value = 0.0 if skin else 1.0
-    cap.data[v.index].value = 1.0 if (v.co.z > brow_z + 0.045 and bn is not None and any(bn.startswith(k) for k in ("head", "temporal", "special"))) and v.co.y > -0.06 else 0.0
+    pan.data[v.index].value = 1.0 if (bn is not None and bn.startswith(("upperarm", "lowerarm", "clavicle", "shoulder"))) else 0.0
+    strap = abs(v.co.z - eye_z) < 0.013 and v.co.y > -0.02 and bn is not None and bn.startswith(("head", "temporal", "special"))
+    if strap: attr.data[v.index].value = 1.0
+    cap.data[v.index].value = 0.0 if strap else 1.0 if (v.co.z > brow_z + 0.045 and bn is not None and any(bn.startswith(k) for k in ("head", "temporal", "special"))) and v.co.y > -0.06 else 0.0
 for m in b.data.materials:
     nt = m.node_tree; outn = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     src = outn.inputs["Surface"].links[0].from_socket
-    neo = nt.nodes.new("ShaderNodeBsdfPrincipled"); neo.inputs["Base Color"].default_value = (0.02, 0.10, 0.32, 1)
+    neo = nt.nodes.new("ShaderNodeBsdfPrincipled"); neo.inputs["Base Color"].default_value = (0.015, 0.015, 0.02, 1)
     neo.inputs["Roughness"].default_value = 0.42; neo.inputs["Coat Weight"].default_value = 0.4
     capb = nt.nodes.new("ShaderNodeBsdfPrincipled"); capb.inputs["Base Color"].default_value = (1.0, 0.28, 0.02, 1)
     capb.inputs["Roughness"].default_value = 0.3; capb.inputs["Coat Weight"].default_value = 0.6
     a1 = nt.nodes.new("ShaderNodeAttribute"); a1.attribute_name = "suit"; a2 = nt.nodes.new("ShaderNodeAttribute"); a2.attribute_name = "cap"
     m1 = nt.nodes.new("ShaderNodeMixShader"); m2 = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(a1.outputs["Fac"], m1.inputs[0]); nt.links.new(src, m1.inputs[1]); nt.links.new(neo.outputs[0], m1.inputs[2])
+    a3 = nt.nodes.new("ShaderNodeAttribute"); a3.attribute_name = "panel"
+    blu = nt.nodes.new("ShaderNodeBsdfPrincipled"); blu.inputs["Base Color"].default_value = (0.0, 0.32, 0.95, 1); blu.inputs["Roughness"].default_value = 0.38; blu.inputs["Coat Weight"].default_value = 0.4
+    m0 = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(a3.outputs["Fac"], m0.inputs[0]); nt.links.new(neo.outputs[0], m0.inputs[1]); nt.links.new(blu.outputs[0], m0.inputs[2])
+    nt.links.new(a1.outputs["Fac"], m1.inputs[0]); nt.links.new(src, m1.inputs[1]); nt.links.new(m0.outputs[0], m1.inputs[2])
     nt.links.new(a2.outputs["Fac"], m2.inputs[0]); nt.links.new(m1.outputs[0], m2.inputs[1]); nt.links.new(capb.outputs[0], m2.inputs[2])
     nt.links.new(m2.outputs[0], outn.inputs["Surface"])
 print("CHARS", list(RIGS))
