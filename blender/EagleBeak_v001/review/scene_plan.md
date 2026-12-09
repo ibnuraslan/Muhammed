@@ -62,3 +62,14 @@ Each beat is keyed in its own frame block (below), so it can be retimed per beat
 - One instance of each beak state at a time, and the shards spawn on the impact frame only. No pop-in elsewhere.
 - The camera only moves through empty space: the window opening is 1.2 m wide, and the screen push is into the display plane with the CAD scene behind it (a portal, not through a body).
 - Render target: ≤120 s/frame on 4 cores (adaptive 16–48 samples, OIDN, short light paths, local volume only).
+
+## Blocking board (`review/blocking_board.jpg`, 270×480 stills with frame numbers)
+Frames: 1, 70, 120, 200 (B1) · 280, 375, 400, 525 (B2) · 622, 680, 712, 819 (B3) · 930 (B4) · 1100, 1200 (B5) · 1300, 1420 (B6) · 1700 (B7) · 1900, 1985, 2035 (B8) · 2125, 2205, 2300, 2400 (B9).
+Blocking only: camera path, sets and eagle beats. Known gaps, all being built now:
+- the rescuer still faces the wrong way (her back to the lens)
+- no hand work yet (putty, mold, tweezers and pin, slide-on, glue)
+- the CAD screen is blank, and the printer logo panel is mis-scaled
+- the head feathers are pixelated (low-res scan texture), so a procedural feather shader is coming for the macros
+- the bullet needs to be bigger and brighter in frame 1
+
+DOF note: at a 0.3 m macro distance, a real f/2.8 has about 6 mm in focus, so the beak would blur (the LESSONS_LEARNED fault). Macros therefore use f/11 at 0.3 m: the background still melts, and the subject stays sharp.
