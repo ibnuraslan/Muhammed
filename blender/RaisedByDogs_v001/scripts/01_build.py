@@ -327,10 +327,10 @@ for grp, nm in ((body_parts, "Shed"), (door_parts, "ShedDoor")):
                 mt.node_tree.links.new(src, mul.inputs['A']); mt.node_tree.links.new(mul.outputs['Result'], n.inputs["Base Color"])
     to_col(j, C_SET)
 SHED_O = bpy.data.objects["Shed"]; DOOR = bpy.data.objects["ShedDoor"]
-# hinge at the door's +x edge; swing the door open (outward, -Y) by 105 degrees
+# hinge at the door +x edge; the door swings outward (-Y) and folds back against the front wall
 hinge = Vector((SHED.x + 1.085, SHED.y - 1.335, 0))
 DOOR.data.transform(Matrix.Translation(-hinge)); DOOR.location = hinge
-DOOR.rotation_euler = (0, 0, math.radians(-105))
+DOOR.rotation_euler = (0, 0, math.radians(165))   # folded flat against the outside front wall, clear of the door lane
 sc["DOOR_X"] = (SHED.x + 0.34, SHED.x + 1.06); sc["DOOR_Y"] = SHED.y - 1.335
 # straw floor inside the kennel + loose straw tufts
 bpy.ops.mesh.primitive_plane_add(size=1, location=(SHED.x, SHED.y, 0.012)); st_ = bpy.context.active_object; st_.name = "StrawFloor"

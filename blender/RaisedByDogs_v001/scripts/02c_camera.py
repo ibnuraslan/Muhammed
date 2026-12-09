@@ -143,7 +143,7 @@ for T in CUTS:
 
 # ---- a soft face key that rides with the camera on the night beats (keeps faces readable)
 FK.parent = CAM; FK.location = (0.35, 0.25, 0.1); FK.rotation_euler = (0, 0, 0)
-for f, e in ((1, 22.0), (T1, 18.0), (WF(28) + 40, 10.0), (WF(33), 0.0), (WF(70), 6.0), (WF(72), 22.0), (T2, 0.0)):
+for f, e in ((1, 7.0), (T1, 6.0), (WF(28) + 40, 4.0), (WF(33), 0.0), (WF(70), 3.0), (WF(72), 7.0), (T2, 0.0)):
     FK.data.energy = e; FK.data.keyframe_insert("energy", frame=f)
 
 # ---- falling snow follows the camera; on in the night / winter beats only
