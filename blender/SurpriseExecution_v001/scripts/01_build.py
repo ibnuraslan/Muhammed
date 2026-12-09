@@ -66,7 +66,8 @@ def pbr(name, tid, tint=None, scale=1.0, rough_mul=1.0, metal=None, bump=0.35, s
 
 stone = pbr("M_CellStone", "castle_brick_07", tint=(0.32, 0.85, 0.95), scale=0.9, sat=0.6, bump=0.6)
 concrete = pbr("M_CellFloor", "concrete_floor_02", tint=(0.55, 0.62, 0.75), scale=0.8, bump=0.4)
-walnut = pbr("M_Walnut", "wood_table_001", tint=(1.05, 0.62, 0.40), scale=1.4, sat=1.3, bump=0.25)
+walnut = pbr("M_Walnut", "wood_table_001", tint=(0.95, 0.62, 0.42), scale=4.0, sat=1.1, bump=0.15)
+navy_plaster = mat("M_NavyPlaster", (0.03, 0.09, 0.26), rough=0.75)
 planks = pbr("M_CourtFloor", "dark_wooden_planks", tint=(1.1, 0.7, 0.5), scale=0.6, bump=0.3)
 rusty = pbr("M_DoorIron", "rusty_metal_02", tint=(0.75, 0.30, 0.22), scale=1.2, bump=0.4)
 plate = pbr("M_CotMetal", "metal_plate", tint=(0.55, 0.62, 0.70), scale=2.0, bump=0.3)
@@ -291,16 +292,19 @@ cparts.append(box("CotBlanket", (0.9, 0.55, 0.03), (-1.0, 1.40, 0.505), blanket,
 cparts.append(box("CotPillow", (0.30, 0.48, 0.10), (-1.22, 1.40, 0.54), fabric("M_Pillow", (0.92, 0.90, 0.84), scale=300), bevel=0.04))
 COT = C(join(cparts, "CellCot"))
 SEAT_Z = 0.495
-# shelf with the logo mug (logo faces -Y / the room)
-C(box("CellShelf", (0.50, 0.24, 0.035), (1.05, 1.58, 1.20), walnut, bevel=0.005))
-for dx in (-0.18, 0.18): C(box("ShelfBracket", (0.025, 0.025, 0.16), (1.05 + dx, 1.68, 1.11), iron, bevel=0))
-mug = cyl("Mug", 0.05, 0.11, (1.0, 1.54, 1.2175 + 0.055), mat("M_MugEnamel", (0.92, 0.92, 0.88), rough=0.2, coat=0.6), verts=48, bevel=0.004)
-bpy.ops.mesh.primitive_torus_add(major_radius=0.032, minor_radius=0.008, location=(1.055, 1.54, 1.28), rotation=(math.radians(90), 0, 0))
+# shelf with the logo mug, back-left corner above the pillow; the logo turned toward the room (+30 deg)
+SHX = -1.22
+C(box("CellShelf", (0.42, 0.22, 0.035), (SHX, 1.59, 1.20), walnut, bevel=0.005))
+for dx in (-0.15, 0.15): C(box("ShelfBracket", (0.025, 0.025, 0.16), (SHX + dx, 1.68, 1.11), iron, bevel=0))
+mug = cyl("Mug", 0.05, 0.11, (0, 0, 0.055), mat("M_MugEnamel", (0.92, 0.92, 0.88), rough=0.2, coat=0.6), verts=48, bevel=0.004)
+bpy.ops.mesh.primitive_torus_add(major_radius=0.032, minor_radius=0.008, location=(0.055, 0, 0.062), rotation=(math.radians(90), 0, 0))
 hd = bpy.context.active_object; hd.data.materials.append(mug.data.materials[0])
-MUG = C(join([mug, hd], "Mug"))
-lg = logo_plane("MugLogo", 0.085, (1.0, 1.4895, 1.272), (math.radians(90), 0, 0), logo=LOGO_DARK, bg=(0.92, 0.92, 0.88), rough=0.2)
+MUG = join([mug, hd], "Mug")
+lg = logo_plane("MugLogo", 0.085, (0, -0.0505, 0.057), (math.radians(90), 0, 0), logo=LOGO_DARK, bg=(0.92, 0.92, 0.88), rough=0.2)
 sw = lg.modifiers.new("bend", 'SIMPLE_DEFORM'); sw.deform_method = 'BEND'; sw.deform_axis = 'Z'; sw.angle = math.radians(-100)
-C(lg)
+lg.parent = MUG
+MUG.location = (SHX - 0.04, 1.56, 1.2175); MUG.rotation_euler = (0, 0, math.radians(30))
+C(MUG); C(lg)
 # ceiling bulb in a cage
 C(cyl("BulbBase", 0.05, 0.05, (0.0, -0.2, 2.875), iron))
 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(0.0, -0.2, 2.82)); bulb = bpy.context.active_object; bulb.name = "Bulb"
@@ -308,7 +312,7 @@ bulb.data.materials.append(mat("M_Bulb", (1, 0.9, 0.7), emit=((1.0, 0.70, 0.35),
 for a in range(4):
     C(cyl("BulbCage", 0.004, 0.12, (0.05 * math.cos(a * math.pi / 2), -0.2 + 0.05 * math.sin(a * math.pi / 2), 2.81), iron))
 # the cell calendar on the left wall: board frame X along +Y, front facing +X
-M_CELLCAL = Matrix.Translation((-1.575, -0.15, 1.48)) @ Matrix.Rotation(math.radians(-90), 4, 'Z')
+M_CELLCAL = Matrix.Translation((-1.575, -0.15, 1.48)) @ Matrix.Rotation(math.radians(90), 4, 'Z')
 CCARDS, CBOARD = calendar("CCAL", M_CELLCAL, "SET_CELL")
 # scorch marks on the board (appear as each card burns: an emissive-less dark decal keyed via ["burn"])
 # the SURPRISE stamp for WED (front of the card, local coords; scaled in stage B)
@@ -339,7 +343,7 @@ C(STAMP)
 # ================================================================== COURT (X0 = -30)
 K = lambda o: tag(o, "SET_COURT")
 K(box("CT_Floor", (8.0, 8.0, 0.1), (X0, -0.5, -0.05), planks, bevel=0))
-K(box("CT_WallBack", (8.0, 0.2, 4.5), (X0, 2.7, 2.25), walnut, bevel=0))
+K(box("CT_WallBack", (8.0, 0.2, 4.5), (X0, 2.7, 2.25), navy_plaster, bevel=0))
 K(wall("CT_WallL", X0 - 4.1, X0 - 3.9, -4.5, 2.8, 0, 4.5, walnut, holes=[(-0.5, 0.7, 2.2, 3.8)]))
 K(box("CT_WallR", (0.2, 7.3, 4.5), (X0 + 4.0, -0.85, 2.25), walnut, bevel=0))
 K(box("CT_Ceil", (8.2, 7.4, 0.12), (X0, -0.85, 4.5), walnut, bevel=0))
@@ -373,8 +377,8 @@ for sx in (-0.055, 0.055):
 hdl = cyl("GavelHandle", 0.012, 0.26, (0, 0.14, 0), walnut, rot=(math.radians(90), 0, 0), verts=24, bevel=0.003)
 GAVEL = join([gh, hdl], "Gavel"); set_origin(GAVEL, (0, 0.20, 0)); K(GAVEL)
 GAVEL.location = (X0 - 0.42, 1.10 + 0.20, DESK_Z + 0.035 + 0.032)      # resting with the head on the block
-np_ = K(box("NamePlateBar", (0.42, 0.06, 0.09), (X0 + 0.30, 1.02, DESK_Z + 0.045), walnut, bevel=0.01))
-K(logo_plane("NamePlateLogo", 0.38, (X0 + 0.30, 0.9885, DESK_Z + 0.047), (math.radians(90), 0, 0), logo=LOGO_DARK, bg=(0.90, 0.66, 0.25), metal=0.8, rough=0.25))
+np_ = K(box("NamePlateBar", (0.42, 0.06, 0.09), (X0 - 0.06, 1.02, DESK_Z + 0.045), walnut, bevel=0.01))
+K(logo_plane("NamePlateLogo", 0.38, (X0 - 0.06, 0.9885, DESK_Z + 0.047), (math.radians(90), 0, 0), logo=LOGO_DARK, bg=(0.90, 0.66, 0.25), metal=0.8, rough=0.25))
 # banker's lamp
 K(cyl("LampBase", 0.07, 0.025, (X0 + 0.95, 1.35, DESK_Z + 0.0125), brass, bevel=0.005))
 K(cyl("LampStem", 0.01, 0.30, (X0 + 0.95, 1.38, DESK_Z + 0.16), brass))
@@ -418,7 +422,7 @@ GA, GAB = human("GuardA", 1.0, 0.5, {"asian": 0.02, "caucasian": 0.08, "african"
                 "young_african_male/young_african_male.mhmat", "eyebrow003/eyebrow003.mhclo", height=0.62, weight=0.58, muscle=0.7,
                 clothes=["male_casualsuit05/male_casualsuit05.mhclo", "shoes03/shoes03.mhclo"])
 GB_, GBB = human("GuardB", 1.0, 0.62, {"asian": 0.85, "caucasian": 0.12, "african": 0.03}, "short04/short04.mhclo",
-                 "middleage_asian_male/middleage_asian_male.mhmat", "eyebrow004/eyebrow004.mhclo", height=0.52, weight=0.6, muscle=0.65,
+                 "middleage_asian_male/middleage_asian_male.mhmat", "eyebrow004/eyebrow004.mhclo", height=0.6, weight=0.6, muscle=0.65,
                  clothes=["male_casualsuit05/male_casualsuit05.mhclo", "shoes03/shoes03.mhclo"])
 CAST = ((PRIS, PB), (JUDGE, JB), (GA, GAB), (GB_, GBB))
 for r, b in CAST:
