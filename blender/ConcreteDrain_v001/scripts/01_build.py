@@ -417,7 +417,7 @@ cfill("ConcTrunkR", (0.0, 0, TRUNK_Z), (1.6, 0, TRUNK_Z), TRUNK_R - 0.055, halve
 # the pour stream: a lumpy tube from the wheelbarrow lip into the drain mouth (shape animated in stage B)
 bpy.ops.curve.primitive_bezier_curve_add(location=(0, 0, 0)); st = bpy.context.active_object; st.name = "PourStream"
 st.data.bevel_depth = 0.06; st.data.bevel_resolution = 4; st.data.use_fill_caps = True; st.data.materials.append(M_CONC); to_col(st, C_FX)
-for m_ in bpy.data.materials: m_.use_fake_user = False
+for m_ in bpy.data.materials: m_.use_fake_user = True    # stage B uses some materials not yet assigned; package purges
 # boolean applies leave empty material slots: fill them with the object's first material
 for o in bpy.data.objects:
     if o.type == 'MESH' and o.data.materials and any(m is None for m in o.data.materials):
