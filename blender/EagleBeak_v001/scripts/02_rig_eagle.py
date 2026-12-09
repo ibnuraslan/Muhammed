@@ -201,6 +201,39 @@ for mname in ("Mainbody", "Winngs", "Wingsfeathers", "backfeathers"):
         b = nt.nodes.new("ShaderNodeBump"); b.inputs["Strength"].default_value = 0.25; b.inputs["Distance"].default_value = 0.0006
         nt.links.new(w.outputs["Fac"], b.inputs["Height"]); nt.links.new(b.outputs["Normal"], p.inputs["Normal"])
 
+# ---- the scanned head is a triangle soup (every face separate) -> blocky shading. Transfer smooth normals from a
+#      remeshed, rig-deformed proxy of the head/neck (geometry untouched).
+bo_ = bpy.data.objects["E_body"]
+# orient every soup triangle outward from the body centreline (spine/neck/head bones)
+segs = [(np.array(rig.data.bones[n].head_local), np.array(rig.data.bones[n].tail_local)) for n in ("spine", "neck", "head", "tail", "tail2")]
+bmf = bmesh.new(); bmf.from_mesh(bo_.data); nflip = 0
+for fc in bmf.faces:
+    c = np.array(fc.calc_center_median()[:])
+    best = None
+    for a_, b_ in segs:
+        ab = b_ - a_; t = np.clip(((c - a_) @ ab) / (ab @ ab), 0, 1); q = a_ + t * ab; d = np.linalg.norm(c - q)
+        if best is None or d < best[0]: best = (d, q)
+    if np.dot(np.array(fc.normal[:]), c - best[1]) < 0: fc.normal_flip(); nflip += 1
+bmf.to_mesh(bo_.data); bmf.free(); print("FLIPPED", nflip, "of", len(bo_.data.polygons))
+hs = bo_.vertex_groups.new(name="headsmooth")
+for v in bo_.data.vertices:
+    w = min(1.0, max(0.0, (-v.co.y - 0.15) / 0.06))
+    if w > 0: hs.add([v.index], w, 'REPLACE')
+# smooth shading normals: every vertex gets the area-weighted average normal of the faces within 6 mm
+import mathutils
+me_ = bo_.data; me_.update()
+fc_c = [p.center.copy() for p in me_.polygons]; fc_n = [p.normal.copy() * p.area for p in me_.polygons]
+kd = mathutils.kdtree.KDTree(len(fc_c))
+for i, c in enumerate(fc_c): kd.insert(c, i)
+kd.balance()
+vn = []
+for v in me_.vertices:
+    acc = mathutils.Vector()
+    for (co, i, d) in kd.find_range(v.co, 0.006): acc += fc_n[i] * (1.0 - d / 0.006)
+    vn.append(acc.normalized() if acc.length > 1e-12 else v.normal.copy())
+for p in me_.polygons: p.use_smooth = True
+me_.normals_split_custom_set_from_vertices([tuple(n) for n in vn])
+print("SMOOTHNORMALS", len(vn))
 # ---- procedural white head feathers (the scan texture is too low-res for macros)
 bo_ = bpy.data.objects["E_body"]
 att = bo_.data.attributes.new("restpos", 'FLOAT_VECTOR', 'POINT')

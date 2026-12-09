@@ -49,7 +49,7 @@ def mat(name, color, rough=0.5, metal=0.0, emit=None, ew=0.0, sss=0.0, coat=0.0,
     return m
 
 M_ROCK = ph_mat("aerial_rocks_02", tint=(1.05, 0.95, 0.85, 1))
-M_CLIFF = ph_mat("rock_face", tint=(0.95, 0.92, 0.88, 1), scale=0.12)
+M_CLIFF = ph_mat("aerial_rocks_02", tint=(0.9, 0.95, 0.9, 1), scale=0.08)
 M_WOOD = ph_mat("wood_table_001")
 M_WALL = ph_mat("plastered_wall_02", tint=(0.25, 0.75, 0.72, 1))
 M_FLOOR = ph_mat("brushed_concrete", tint=(0.75, 0.6, 0.5, 1))
@@ -214,18 +214,27 @@ for ch in R.children:
                 p_.inputs["Sheen Weight"].default_value = 0.3
 # nitrile gloves: hands of the body mesh get a blue latex material via the hand vertex groups (MPFB: "hand.*" / finger bones)
 body = bpy.data.objects["Rescuer.body"]
-glove = mat("Nitrile_glove", (0.10, 0.35, 0.85, 1), 0.32, sss=0.15, coat=0.15)
-body.data.materials.append(glove); gi = len(body.data.materials) - 1
+# nitrile gloves: a per-vertex hand weight attribute drives a shader mix, so the cuff edge is smooth (not per-face jagged)
 vg = {g.index: g.name for g in body.vertex_groups}
 hand_bones = ("hand", "finger", "wrist", "metacarpal")
-for poly in body.data.polygons:
-    ws = []
-    for vi in poly.vertices:
-        w = 0.0
-        for ge in body.data.vertices[vi].groups:
-            if any(h in vg[ge.group].lower() for h in hand_bones): w += ge.weight
-        ws.append(w)
-    if sum(ws) / len(ws) > 0.5: poly.material_index = gi
+gw = []
+for v in body.data.vertices:
+    w = sum(ge.weight for ge in v.groups if any(h in vg[ge.group].lower() for h in hand_bones))
+    gw.append(min(1.0, w))
+at = body.data.attributes.new("glove_w", 'FLOAT', 'POINT'); at.data.foreach_set("value", gw)
+for m in list(body.data.materials):
+    if not m or not m.use_nodes: continue
+    nt = m.node_tree; outn = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL' and n.is_active_output), None)
+    if not outn or not outn.inputs["Surface"].links: continue
+    src = outn.inputs["Surface"].links[0].from_socket
+    g = nt.nodes.new("ShaderNodeBsdfPrincipled"); g.inputs["Base Color"].default_value = (0.10, 0.35, 0.85, 1)
+    g.inputs["Roughness"].default_value = 0.32; g.inputs["Coat Weight"].default_value = 0.15
+    A_ = nt.nodes.new("ShaderNodeAttribute"); A_.attribute_name = "glove_w"
+    mr_ = nt.nodes.new("ShaderNodeMapRange"); mr_.interpolation_type = 'SMOOTHSTEP'
+    mr_.inputs["From Min"].default_value = 0.45; mr_.inputs["From Max"].default_value = 0.55
+    nt.links.new(A_.outputs["Fac"], mr_.inputs["Value"])
+    mx_ = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(mr_.outputs["Result"], mx_.inputs[0])
+    nt.links.new(src, mx_.inputs[1]); nt.links.new(g.outputs[0], mx_.inputs[2]); nt.links.new(mx_.outputs[0], outn.inputs["Surface"])
 
 # ------------------------------------------------------------------ crate with logo (B3) + printer logo panel (B5)
 LOGO_W = os.path.join(REPO, "blender/assets/brand/DaKrasFilms_logo_white.png")

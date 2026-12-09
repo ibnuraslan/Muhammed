@@ -67,7 +67,7 @@ K = [
  (870, rel(beak, (-0.12, -0.42, 0.10)), rel(beak, (0.04, 0.04, 0.06)), rel(beak, (0.04, 0.04, 0.06)), 45, 8),
  (930, rel(objp('Putty'), (0.10, -0.40, 0.06)), objp('Putty'), objp('Putty'), 45, 8),
  (990, rel(objp('Putty'), (0.16, -0.36, 0.05)), objp('Putty'), objp('Putty'), 50, 11),
- (1044, fixed(0.6, 6.85, 2.70), fixed(0.6, 10.62, 1.98), fixed(0.6, 10.62, 1.98), 35, 5.6),
+ (1044, fixed(1.1, 6.70, 2.45), fixed(0.6, 10.62, 1.98), fixed(0.6, 10.62, 1.98), 35, 5.6),
  # B5 CAD screen push, whip to the printer, print growing
  (1080, (lambda f: MON + Vector((0.02, -0.72, 0.05))), (lambda f: MON), (lambda f: MON), 40, 5.6),
  (1125, (lambda f: MON + Vector((0.0, -0.42, 0.01))), (lambda f: MON), (lambda f: MON), 45, 8),
@@ -83,16 +83,16 @@ K = [
  (1518, rel(beak, (-0.28, -0.32, 0.08)), rel(beak, (0, 0.02, 0.03)), beak, 45, 11),
  # B7 slide on + glue + UV, 90 deg orbit to the profile
  (1600, rel(beak, (-0.28, -0.12, 0.06)), beak, beak, 50, 11),
- (1700, rel(beak, (-0.26, -0.38, 0.12)), rel(beak, (0, 0.02, 0.04)), beak, 45, 11),
- (1780, rel(beak, (-0.06, -0.44, 0.10)), rel(beak, (0, 0.02, 0.04)), beak, 45, 11),
+ (1700, rel(beak, (0.04, -0.42, 0.08)), rel(beak, (0, 0.02, 0.02)), beak, 45, 11),
+ (1780, rel(beak, (0.08, -0.44, 0.06)), rel(beak, (0, 0.02, 0.02)), beak, 45, 11),
  (1843, rel(beak, (0.05, -0.36, 0.04)), rel(beak, (0.04, 0, 0)), eye, 50, 11),
  # B8 pull back: she stands, rescuer smiles, take-off, chase out through the window
  (1890, fixed(-0.80, 6.20, 2.25), rel(body, (0, 0, 0.1)), body, 35, 5.6),
  (1950, fixed(-1.0, 6.35, 2.40), fixed(0.0, 7.3, 2.25), body, 30, 5.6),
- (1995, fixed(-0.70, 6.80, 2.75), rel(body, (0, -0.4, 0.0)), body, 30, 5.6),
+ (1995, fixed(-0.90, 6.70, 2.80), rel(body, (0, -0.4, 0.0)), body, 30, 5.6),
  (2025, fixed(-0.05, 6.0, 2.68), rel(body, (0, -0.5, 0)), body, 30, 5.6),
  (2050, fixed(-0.05, 4.3, 2.62), rel(body, (0, -0.5, -0.1)), body, 30, 5.6),
- (2085, fixed(-1.9, 0.6, 2.0), rel(body, (0.3, 0, 0)), body, 32, 5.6),
+ (2085, fixed(-2.4, 0.2, 2.6), rel(body, (0.3, 0, 0)), body, 32, 5.6),
  # B9 landing, fish held (eats), mantle to the camera, low rush-in
  (2125, fixed(-0.4, -2.0, ZT + 0.45), rel(body, (0, 0, 0.15)), body, 35, 5.6),
  (2165, fixed(1.15, -0.95, ZT + 0.30), rel(beak, (0, 0, -0.03)), beak, 45, 8),
