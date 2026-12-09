@@ -64,7 +64,7 @@ SPEC = [  # name, gender, age, race, hair, skin, eyebrow, height, weight, clothe
     ("Director", 0.0, 0.66, {"asian": 0.85, "caucasian": 0.15, "african": 0.0}, "ponytail01/ponytail01.mhclo",
      "young_asian_female/young_asian_female.mhmat", "eyebrow011/eyebrow011.mhclo", 0.45, 0.48,
      ["female_casualsuit01/female_casualsuit01.mhclo", "shoes01/shoes01.mhclo"], (0.04, 0.03, 0.03), (1.35, 0.45, 1.05), "female_casualsuit01"),
-    ("Assistant", 1.0, 0.50, {"caucasian": 0.80, "african": 0.10, "asian": 0.10}, "short03/short03.mhclo",
+    ("Assistant", 1.0, 0.50, {"caucasian": 0.80, "african": 0.10, "asian": 0.10}, "short04/short04.mhclo",
      "young_caucasian_male2/young_caucasian_male2.mhmat", "eyebrow002/eyebrow002.mhclo", 0.55, 0.55,
      ["male_casualsuit01/male_casualsuit01.mhclo", "shoes02/shoes02.mhclo"], (0.30, 0.20, 0.10), (1.0, 1.0, 1.0), None),
 ]
@@ -249,6 +249,21 @@ sc["TRAY_TOP"] = BTOP + 0.004 + 0.0045
 # The actor sits at the table on the handler's right (-x), facing -y, his LEFT hand flat on the table at D.
 LAD = import_glb("SET_Ladder", "ladder.glb", 1.83, axis=2)
 to_col(LAD, C_SET)
+# the ladder's base-colour texture carries small printed safety labels: blur them out (no readable text on screen)
+import numpy as np
+for m in LAD.data.materials:
+    for n in (m.node_tree.nodes if m and m.node_tree else []):
+        if n.type == 'TEX_IMAGE' and n.image and n.outputs["Color"].links and any(l.to_socket.name == "Base Color" for l in n.outputs["Color"].links):
+            im = n.image; w_, h_ = im.size
+            px = np.array(im.pixels[:], dtype=np.float32).reshape(h_, w_, 4)
+            for _ in range(3):
+                for ax in (0, 1):
+                    acc = np.zeros_like(px)
+                    for k in range(-6, 7): acc += np.roll(px, k, axis=ax)
+                    px = acc / 13.0
+            im2 = bpy.data.images.new("ladder_basecolor_clean", w_, h_, alpha=True)
+            im2.pixels[:] = px.ravel(); im2.pack(); n.image = im2
+            print("LADDER labels blurred", im.name)
 LAD_X, LAD_Y = 0.0, -0.55
 LAD.location = (LAD_X, LAD_Y, 0); LAD.rotation_euler = (0, 0, math.radians(90))
 TAB = import_ph("SET_Table", "small_wooden_table_01")
@@ -313,11 +328,17 @@ bpy.ops.object.select_all(action='DESELECT'); CART.select_set(True); bpy.context
 bpy.ops.object.transform_apply(scale=True); CART.location = (VX, -2.55, 0); CART.rotation_euler = (0, 0, 0); to_col(CART, C_VV)
 CTOP = max((CART.matrix_world @ v.co).z for v in CART.data.vertices)
 MON = import_glb("VV_Monitor", "monitor.glb", 0.62, axis=0)
-MON.location = (VX, -2.55, CTOP); MON.rotation_euler = (0, 0, math.radians(180)); to_col(MON, C_VV)
+MON.location = (VX, -2.55, CTOP); MON.rotation_euler = (0, 0, 0); to_col(MON, C_VV)
+bpy.context.view_layer.update()
 mb = [MON.matrix_world @ Vector(c) for c in MON.bound_box]
-mny = min(p.y for p in mb); mzx = max(p.z for p in mb); mzn = min(p.z for p in mb)
-SCR_W, SCR_H = 0.56, 0.315
-SCR_C = Vector((VX, mny - 0.004, mzn + (mzx - mzn) * 0.60))
+mzx = max(p.z for p in mb); mzn = min(p.z for p in mb)
+from mathutils.bvhtree import BVHTree
+_mb = BVHTree.FromPolygons([MON.matrix_world @ v.co for v in MON.data.vertices], [p.vertices[:] for p in MON.data.polygons])
+zc = mzn + (mzx - mzn) * 0.62
+hit_ = _mb.ray_cast(Vector((VX, -5.0, zc)), Vector((0, 1, 0)), 10.0)
+SCR_W, SCR_H = 0.57, 0.31
+SCR_C = Vector((VX, (hit_[0].y if hit_[0] is not None else -2.62) - 0.003, zc))
+print("SCREEN front", SCR_C)
 bpy.ops.mesh.primitive_plane_add(size=1, location=SCR_C, rotation=(math.radians(90), 0, 0))
 scr = bpy.context.active_object; scr.name = "VV_Screen"; scr.scale = (SCR_W, SCR_H, 1); to_col(scr, C_VV)
 bpy.ops.object.transform_apply(scale=True)
@@ -342,7 +363,7 @@ def dir_chair(name, x, y):
         o = box(name + "_Stretch%d" % k_, (W_, 0.025, 0.025), (x, yy, 0.03), M_CHWOOD, bevel=0.005); parts.append(o)
     seat = box(name + "_Seat", (W_ - 0.02, Dp - 0.02, 0.012), (x, y, SZ - 0.004), M_CANVAS, bevel=0.003); parts.append(seat)
     back = box(name + "_Canvas", (W_ + 0.02, 0.012, 0.22), (x, y - Dp / 2 + 0.01, SZ + 0.43), M_CANVAS, bevel=0.003); parts.append(back)
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y - Dp / 2 + 0.01 - 0.0075, SZ + 0.43), rotation=(math.radians(90), 0, math.radians(180)))
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y - Dp / 2 + 0.01 - 0.0075, SZ + 0.43), rotation=(math.radians(90), 0, 0))
     lg_ = bpy.context.active_object; lg_.name = name + "_Logo"; lg_.scale = (0.46, 0.46 * 414 / 967, 1); lg_.data.materials.append(M_CANLOGO)
     for o in parts + [lg_]: to_col(o, C_VV)
     return SZ, lg_

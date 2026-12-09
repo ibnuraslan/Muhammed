@@ -93,7 +93,7 @@ def wr_bench(f, flex, side=0.0, twist=0.0):
 # body: leaning over the bench, breathing
 for f in list(range(1, 919, 12)) + [918]:
     br = 1.2 * math.sin(2 * math.pi * f / 200.0)
-    lean = pchip([(1, 14.0), (200, 18.0), (260, 30.0), (560, 32.0), (620, 26.0), (700, 32.0), (800, 30.0), (880, 14.0), (918, 10.0)])(f)
+    lean = pchip([(1, 12.0), (200, 15.0), (260, 24.0), (560, 25.0), (620, 20.0), (700, 25.0), (800, 23.0), (880, 12.0), (918, 9.0)])(f)
     wr_bench(f, lean + br, twist=pchip([(1, 0.0), (300, -4.0), (560, -4.0), (918, 0.0)])(f))
 # left hand flat on the cutting mat beside the tray (his left = -x when facing +y)
 LH_P = Vector((WP.x - 0.24, -0.62, BTOP + 0.0045))
@@ -169,11 +169,12 @@ sp_key(770, on_brush(0.024), yaw=0.0, pitch=-slope)
 sp_key(790, on_brush(0.040), yaw=0.0, pitch=-slope)
 owner_switch(SPIDER, 800, BRUSH, None, log=log)
 # lift the brush (the spider on the ferrule) up in front of his face
-bk(860, brush_at(Vector((WP.x + 0.06, -0.80, 1.42)), Vector((0.1, 0.9, 0.0))))
-bk(918, brush_at(Vector((WP.x + 0.05, -0.80, 1.48)), Vector((0.1, 0.9, 0.05))))
+fs(860); _e = (Wh(WR, "eye.L") + Wh(WR, "eye.R")) / 2
+bk(860, brush_at(_e + Vector((0.10, 0.40, -0.36)), Vector((0.15, 0.85, 0.2))))
+bk(918, brush_at(_e + Vector((0.10, 0.40, -0.33)), Vector((0.15, 0.85, 0.25))))
 # head: watches the spider drop, the strokes, the walk; looks at it on the brush
 for f in (1, 120, 200, 260, 330, 400, 470, 540, 610, 700, 760, 800, 860, 918):
-    fs(f); look_at(WRc, f, SPIDER.matrix_world.translation, limit=(60, 50))
+    fs(f); look_at(WRc, f, SPIDER.matrix_world.translation, limit=(60, 34))
 key_face(WR, 1, brow=0.2); key_face(WR, 260, squint=0.5, brow=-0.3); key_face(WR, 560, squint=0.4, brow=-0.2)
 key_face(WR, 700, brow=0.3); key_face(WR, 880, smile=0.25, brow=0.3)
 blinks(WR, [90, 230, 610, 830])
@@ -281,7 +282,8 @@ for f in list(range(1, 2750, 10)) + [1620, 1625, 1628, 1635, 2749]:
 # left hand flat on the table at D (the back of the hand is where the spider lands), right hand on his right thigh
 HAND_P = Vector((D.x, D.y - 0.015, TTOP))
 for f in (1, 1600, 1625, 1640, 2749):
-    surface_hand(ACc, "L", f, HAND_P, (0.08, -1, 0), pose="flat_palm", skin=0.012)
+    surface_hand(ACc, "L", f, HAND_P, (0.08, -1, 0), pose="relaxed", skin=0.016)
+    apply_pose(AC, "L", "relaxed", f, spread=7)
 for f in list(range(1, 2750, 200)) + [2749]:
     fs(f); th = Wh(AC, "upperleg02.R").lerp(Wh(AC, "lowerleg01.R"), 0.55)
     surface_hand(ACc, "R", f, th + Vector((0, 0, 0.065)), (0.1, -1, -0.15), pose="relaxed", skin=0.012)
@@ -308,15 +310,16 @@ fs(1405); tipw = BRUSH.matrix_world @ Vector(sc["BRUSH_TIP"])
 sp_key(1405, tipw + Vector((0, 0, -0.012)), yaw=0.0, pitch=90.0)
 # where his hand's back is (ray down onto his evaluated body at the landing frame)
 fs(1480); AB = bvh_eval(O["Actor.body"])
-hit = AB.ray_cast(Vector((D.x, D.y, TTOP + 0.3)), Vector((0, 0, -1)), 0.5)
-HTOP = hit[0] if hit[0] is not None else Vector((D.x, D.y, TTOP + 0.03))
+LAND_XY = Vector((D.x, D.y - 0.030, 0))
+hit = AB.ray_cast(Vector((LAND_XY.x, LAND_XY.y, TTOP + 0.3)), Vector((0, 0, -1)), 0.5)
+HTOP = hit[0] if hit[0] is not None else Vector((LAND_XY.x, LAND_XY.y, TTOP + 0.03))
 log("hand top", tuple(round(v, 4) for v in HTOP))
 dd = pchip([(1405, 0.0), (1420, 0.05), (1450, 0.45), (1470, 0.95), (1478, 1.0)])
 L_ = tipw.z - 0.012 - HTOP.z
 for f in range(1406, 1479, 2):
     u = dd(f); p = Vector((tipw.x, tipw.y, tipw.z - 0.012 - L_ * u))
     sp_key(f, p, yaw=15 * math.sin(f / 9.0), pitch=90.0 * (1 - smoothstep((f - 1462) / 16.0)))
-sp_key(1484, HTOP, yaw=160.0, pitch=0.0)
+sp_key(1484, HTOP, yaw=-15.0, pitch=0.0)
 owner_switch(SPIDER, 1486, AC, "wrist.L", log=log)
 fs(1486); M_land = SPIDER.matrix_world.copy()
 # crawl toward his wrist (+y along the hand), then stop and rear up (B6), the bite in the CGI beat (B7)
@@ -329,7 +332,7 @@ clip("attack", 1925, 1985, scale=2.0)
 key_world_while_owned(SPIDER, 1486, M_land)
 key_world_while_owned(SPIDER, 1490, M_land)
 fs(1560); W0 = AC.matrix_world @ AC.pose.bones["wrist.L"].matrix
-M_c = Matrix.Translation(Vector((0, 0.028, 0.002))) @ M_land
+M_c = Matrix.Translation(Vector((-0.003, -0.022, 0.001))) @ M_land
 key_world_while_owned(SPIDER, 1560, M_c)
 key_world_while_owned(SPIDER, 2749, M_c)
 
@@ -342,7 +345,7 @@ def seated(H, ctrl, rig, cl, x, f0=1, f1=2749):
 DP, DY, DF = seated(HD, DIc, DI, CL["Director"], sc["CHAIR_X"][0])
 SP_, SY, SF = seated(HS, ASc, AS, CL["Assistant"], sc["CHAIR_X"][1])
 SCR = Vector(sc["SCR_C"])
-CLAP = list(range(2140, 2440, 20))
+CLAP = list(range(2140, 2580, 20))
 for H, ctrl, rig, P_, Y_, F_, ph in ((HD, DIc, DI, DP, DY, DF, 0.0), (HS, ASc, AS, SP_, SY, SF, 1.3)):
     for f in list(range(1, 2750, 12)) + [2749]:
         br = 1.0 * math.sin(2 * math.pi * f / 200.0 + ph)
@@ -365,11 +368,11 @@ for H, ctrl, rig, P_, Y_, F_, ph in ((HD, DIc, DI, DP, DY, DF, 0.0), (HS, ASc, A
             pc = chest + out * gap
             apply_pose(rig, s_, "flat_palm", f)
             HUM[rig.name].key_hand(s_, f, pc - dd_ * 0.075, dd_, -out, pole=sh + Vector((0, 0.1, -0.35)) + out * 0.35)
-    for f in (2470, 2749):
+    for f in (2610, 2749):
         for s_ in "LR":
             fs(f); th = Wh(rig, "upperleg02." + s_).lerp(Wh(rig, "lowerleg01." + s_), 0.6)
             surface_hand(ctrl, s_, f, th + Vector((0, 0, 0.07)), (0, 1, -0.1), pose="relaxed", skin=0.012)
-    for f, tgt in ((1, SCR), (1500, Vector((-0.6, -0.4, 1.4))), (1720, SCR), (2200, SCR), (2480, None), (2749, SCR)):
+    for f, tgt in ((1, SCR), (1500, Vector((-0.6, -0.4, 1.4))), (1720, SCR), (2200, SCR), (2440, SCR), (2500, None), (2580, None), (2660, SCR), (2749, SCR)):
         if tgt is None:
             fs(f); other = (DI if rig is AS else AS); tgt = (Wh(other, "eye.L") + Wh(other, "eye.R")) / 2
         look_at(ctrl, f, tgt, limit=(60, 40))
@@ -382,6 +385,7 @@ for r in (WR, AC, DI, AS):
 log("quat flips fixed")
 bpy.context.scene["LOG_ANIM"] = "\n".join(LOG[-200:])
 if not NOCAM:
+    exec(open(HERE + "/02b_cg.py").read())
     exec(open(HERE + "/02c_camera.py").read())
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("ANIM_DONE", OUT)

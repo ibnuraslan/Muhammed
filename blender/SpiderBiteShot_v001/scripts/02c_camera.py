@@ -11,71 +11,78 @@ TIPW = lambda f: ow(BRUSH, f, sc["BRUSH_TIP"])
 BULB = Vector(sc["BULB"]); OVH = Vector(sc["OVH"]); SCR = Vector(sc["SCR_C"])
 X0, Y0 = SP0.x, SP0.y
 FW = lambda f: hd(WR, f); FA = lambda f: hd(AC, f)
-C_CG0 = (D + P(0.09, -0.17, 0.085), D + P(0.0, 0.012, 0.012))      # the CGI view (also the monitor's "live" picture)
-C_CG1 = (D + P(-0.07, -0.16, 0.07), D + P(0.0, 0.016, 0.012))
+CX0 = sc["CHAIR_X"][0]; VXC = (sc["CHAIR_X"][0] + sc["CHAIR_X"][1]) / 2
+FACES = lambda f: hd(DI, f).lerp(hd(AS, f), 0.5)
+C_CG0 = (D + P(0.09, -0.19, 0.095), D + P(0.0, -0.035, 0.012))     # the CGI view (also the monitor's "live" picture)
+C_CG1 = (D + P(-0.07, -0.19, 0.085), D + P(0.0, -0.035, 0.012))
+sc["C_CG0"] = [tuple(C_CG0[0]), tuple(C_CG0[1])]; sc["C_CG1"] = [tuple(C_CG1[0]), tuple(C_CG1[1])]
 SEGS = [
   [  # A: B1-B3 the prep bench: under the descending spider -> the painting -> onto the brush -> up into the lamp
-    (1,   lambda: P(X0 - 0.025, Y0 - 0.070, TRAY_TOP + 0.030), lambda: SPC(1), 30),
-    (60,  lambda: P(X0 - 0.030, Y0 - 0.085, TRAY_TOP + 0.028), lambda: SPC(60), 30),
-    (130, lambda: P(X0 - 0.040, Y0 - 0.105, TRAY_TOP + 0.026), lambda: SPC(130), 30),
-    (175, lambda: P(X0 - 0.060, Y0 - 0.130, TRAY_TOP + 0.030), lambda: SPC(175), 30),
-    (215, lambda: P(X0 + 0.10, Y0 + 0.16, TRAY_TOP + 0.13), lambda: SPC(215).lerp(FW(215), 0.25), 30),
-    (270, lambda: P(X0 + 0.24, Y0 + 0.42, 1.30), lambda: SPC(270).lerp(FW(270), 0.55), 26),
-    (320, lambda: P(X0 + 0.10, Y0 + 0.13, TRAY_TOP + 0.07), lambda: ABD(320), 40),
-    (400, lambda: P(X0 + 0.065, Y0 + 0.11, TRAY_TOP + 0.06), lambda: ABD(400), 46),
-    (470, lambda: P(X0 - 0.04, Y0 + 0.12, TRAY_TOP + 0.065), lambda: ABD(470), 44),
-    (540, lambda: P(X0 - 0.18, Y0 + 0.34, 1.25), lambda: SPC(540).lerp(FW(540), 0.6), 28),
-    (600, lambda: P(X0 - 0.22, Y0 + 0.30, 1.18), lambda: SPC(600).lerp(FW(600), 0.4), 28),
+    (1,   lambda: P(X0 - 0.012, Y0 - 0.050, TRAY_TOP + 0.022), lambda: SPC(1), 40),
+    (60,  lambda: P(X0 - 0.016, Y0 - 0.060, TRAY_TOP + 0.022), lambda: SPC(60), 38),
+    (130, lambda: P(X0 - 0.030, Y0 - 0.085, TRAY_TOP + 0.024), lambda: SPC(130), 34),
+    (175, lambda: P(X0 - 0.050, Y0 - 0.110, TRAY_TOP + 0.034), lambda: SPC(175), 32),
+    (215, lambda: P(X0 + 0.02, Y0 + 0.22, TRAY_TOP + 0.10), lambda: SPC(215), 34),
+    (265, lambda: P(X0 + 0.10, Y0 + 0.85, 1.12), lambda: SPC(265).lerp(FW(265), 0.62), 28),
+    (320, lambda: SPW(320) + P(0.10, 0.03, 0.055), lambda: ABD(320), 44),
+    (400, lambda: SPW(400) + P(0.085, 0.07, 0.05), lambda: ABD(400), 48),
+    (450, lambda: SPW(450) + P(0.03, 0.12, 0.07), lambda: ABD(450), 44),
+    (520, lambda: P(X0 - 0.15, Y0 + 0.85, 1.10), lambda: SPC(520).lerp(FW(520), 0.62), 28),
+    (590, lambda: P(X0 - 0.26, Y0 + 0.80, 1.12), lambda: SPC(590).lerp(FW(590), 0.62), 28),
     (650, lambda: P(X0 + 0.15, Y0 - 0.02, TRAY_TOP + 0.05), lambda: SPC(650) + P(0, -0.02, 0), 34),
     (720, lambda: P(X0 + 0.13, Y0 - 0.05, TRAY_TOP + 0.04), lambda: SPC(720), 36),
     (790, lambda: P(X0 + 0.11, Y0 - 0.07, TRAY_TOP + 0.05), lambda: SPC(790), 38),
-    (840, lambda: P(X0 + 0.22, Y0 - 0.12, 1.20), lambda: SPC(840).lerp(FW(840), 0.4), 30),
-    (880, lambda: P(X0 + 0.20, Y0 - 0.16, 1.45), lambda: SPC(880).lerp(FW(880), 0.5), 28),
-    (905, lambda: BULB + P(0.10, -0.12, -0.28), lambda: BULB, 28),
-    (918, lambda: BULB + P(0.0, -0.01, -0.07), lambda: BULB, 28),
+    (840, lambda: FW(840) + P(0.18, 0.62, -0.08), lambda: SPC(840).lerp(FW(840), 0.4), 30),
+    (880, lambda: FW(880) + P(0.14, 0.55, -0.02), lambda: SPC(880).lerp(FW(880), 0.4), 30),
+    (900, lambda: BULB + P(0.02, 0.03, -0.16), lambda: BULB, 28),
+    (912, lambda: BULB + P(0.0, 0.0, -0.075), lambda: BULB, 28),
+    (918, lambda: BULB + P(0.0, 0.0, -0.065), lambda: BULB, 28),
   ],
   [  # B: B4-B6 the film set: out of the overhead softbox -> the ladder climb (wide, the logo case) -> the reach ->
      #    the spider on the brush -> the taps -> ride down the silk -> the landing and the crawl -> the fake bite
     (919,  lambda: OVH + P(0.0, 0.0, -0.06), lambda: OVH + P(0.0, -0.05, -1.0), 26),
     (950,  lambda: P(0.10, -1.30, 3.05), lambda: P(-0.10, -0.40, 1.70), 22),
-    (1000, lambda: P(0.75, -2.05, 2.55), lambda: P(-0.15, -0.35, 1.45), 22),
-    (1080, lambda: P(0.65, -1.85, 2.35), lambda: P(-0.20, -0.40, 1.60), 24),
+    (1000, lambda: P(0.85, -2.25, 2.45), lambda: P(0.05, -0.40, 1.20), 22),
+    (1080, lambda: P(0.70, -2.05, 2.30), lambda: P(0.0, -0.40, 1.30), 22),
     (1150, lambda: P(-0.05, -1.45, 2.35), lambda: FW(1150).lerp(TIPW(1150), 0.5), 26),
     (1210, lambda: TIPW(1210) + P(0.10, -0.24, 0.03), lambda: TIPW(1210).lerp(FW(1210), 0.25), 30),
     (1290, lambda: TIPW(1290) + P(0.07, -0.17, 0.00), lambda: TIPW(1290) + P(0, 0, 0.02), 34),
     (1360, lambda: TIPW(1360) + P(0.05, -0.15, -0.02), lambda: TIPW(1360) + P(0, 0, 0.01), 36),
     (1405, lambda: TIPW(1405) + P(0.05, -0.15, -0.04), lambda: SPC(1405), 36),
-    (1430, lambda: SPC(1430) + P(0.06, -0.15, 0.03), lambda: SPC(1430), 34),
-    (1455, lambda: SPC(1455) + P(0.06, -0.15, 0.04), lambda: SPC(1455), 32),
-    (1478, lambda: D + P(0.09, -0.19, 0.12), lambda: D + P(0, 0, 0.02), 30),
-    (1530, lambda: D + P(0.12, -0.22, 0.12), lambda: D.lerp(FA(1530), 0.18), 30),
-    (1568, lambda: D + P(0.14, -0.18, 0.10), lambda: D.lerp(FA(1568), 0.15), 32),
-    (1610, lambda: D + P(0.05, -0.19, 0.07), lambda: D + P(0, 0.02, 0.02), 36),
-    (1660, lambda: D + P(-0.07, -0.20, 0.09), lambda: D.lerp(FA(1660), 0.12), 32),
-    (1718, lambda: D + P(-0.12, -0.24, 0.16), lambda: D.lerp(FA(1718), 0.2), 30),
+    (1430, lambda: SPC(1430) + P(0.16, -0.10, 0.02), lambda: SPC(1430), 34),
+    (1455, lambda: SPC(1455) + P(0.17, -0.11, 0.03), lambda: SPC(1455), 32),
+    (1478, lambda: D + P(0.09, -0.21, 0.12), lambda: SPC(1478), 30),
+    (1530, lambda: D + P(0.12, -0.25, 0.12), lambda: SPC(1530).lerp(FA(1530), 0.18), 30),
+    (1568, lambda: D + P(0.14, -0.22, 0.10), lambda: SPC(1568).lerp(FA(1568), 0.15), 32),
+    (1605, lambda: D + P(0.05, -0.28, 0.12), lambda: SPC(1605).lerp(FA(1605), 0.35), 30),
+    (1640, lambda: D + P(0.02, -0.32, 0.14), lambda: SPC(1640).lerp(FA(1640), 0.45), 28),
+    (1680, lambda: D + P(-0.07, -0.28, 0.12), lambda: SPC(1680).lerp(FA(1680), 0.35), 30),
+    (1718, lambda: D + P(-0.12, -0.27, 0.16), lambda: SPC(1718).lerp(FA(1718), 0.2), 30),
     (1760, lambda: P(-0.50, -1.25, 1.30), lambda: SCR, 30),
-    (1795, lambda: SCR + P(0.0, -0.40, 0.0), lambda: SCR, 32),
-    (1808, lambda: SCR + P(0.0, -0.13, 0.0), lambda: SCR, 34),
+    (1795, lambda: SCR + P(0.0, -0.55, 0.0), lambda: SCR, 34),
+    (1808, lambda: SCR + P(0.0, -0.26, 0.0), lambda: SCR, 34),
   ],
   [  # C: B7 the CGI view (inside the shot): wireframe hand and spider, the bite is animated, the CG layer peels off
-    (1809, lambda: C_CG0[0], lambda: C_CG0[1], 34),
-    (1900, lambda: D + P(0.07, -0.15, 0.075), lambda: D + P(0.0, 0.014, 0.012), 38),
-    (1990, lambda: D + P(0.00, -0.15, 0.075), lambda: D + P(0.0, 0.016, 0.012), 38),
-    (2089, lambda: C_CG1[0], lambda: C_CG1[1], 34),
+    (1809, lambda: C_CG0[0], lambda: C_CG0[1], 60),
+    (1900, lambda: D + P(0.06, -0.20, 0.10), lambda: D + P(0.0, -0.035, 0.012), 44),
+    (1990, lambda: D + P(0.00, -0.21, 0.10), lambda: D + P(0.0, -0.035, 0.012), 42),
+    (2089, lambda: C_CG1[0], lambda: C_CG1[1], 60),
   ],
-  [  # D: B8 video village: out of the monitor -> behind the chairs (logos) -> over their heads -> round to their faces
-    (2090, lambda: SCR + P(0.0, -0.13, 0.0), lambda: SCR, 34),
-    (2140, lambda: SCR + P(0.0, -0.55, 0.05), lambda: SCR, 28),
-    (2200, lambda: P(sc["CHAIR_X"][0] * 0.5 + sc["CHAIR_X"][1] * 0.5, -4.55, 1.35), lambda: P(-0.40, -2.6, 1.0), 26),
-    (2290, lambda: P(-0.30, -4.50, 1.45), lambda: P(-0.40, -2.6, 1.05), 26),
-    (2380, lambda: P(0.55, -4.15, 1.75), lambda: FW(2380).lerp(P(-0.4, -3.4, 1.1), 0.6), 24),
-    (2470, lambda: P(1.05, -2.95, 1.35), lambda: hd(AS, 2470).lerp(hd(DI, 2470), 0.5), 26),
-    (2560, lambda: P(0.85, -2.62, 1.25), lambda: hd(AS, 2560).lerp(hd(DI, 2560), 0.5), 26),
-    (2650, lambda: P(0.45, -2.70, 1.40), lambda: hd(DI, 2650).lerp(SCR, 0.35), 26),
-    (2749, lambda: P(0.30, -2.85, 1.45), lambda: hd(DI, 2749).lerp(SCR, 0.5), 28),
+  [  # D: B8 video village: out of the monitor -> behind the director's chair (logo) -> round to their faces clapping ->
+     #    back behind them, pushing toward the finished shot on the monitor between their heads
+    (2090, lambda: SCR + P(0.0, -0.26, 0.0), lambda: SCR, 34),
+    (2140, lambda: SCR + P(0.0, -0.60, 0.05), lambda: SCR, 30),
+    (2210, lambda: P(CX0 + 0.05, -4.40, 1.20), lambda: P(CX0 + 0.10, -3.0, 0.98), 28),
+    (2290, lambda: P(CX0 + 0.10, -4.30, 1.22), lambda: P(CX0 + 0.12, -3.0, 0.98), 29),
+    (2370, lambda: P(0.70, -4.05, 1.55), lambda: FACES(2370), 26),
+    (2450, lambda: P(0.85, -2.92, 1.20), lambda: FACES(2450) + P(0, 0, -0.12), 24),
+    (2540, lambda: P(0.78, -2.82, 1.16), lambda: FACES(2540) + P(0, 0, -0.10), 24),
+    (2630, lambda: P(0.62, -4.05, 1.40), lambda: SCR.lerp(FACES(2630), 0.3), 26),
+    (2700, lambda: P(VXC, -4.12, 1.26), lambda: SCR, 30),
+    (2749, lambda: P(VXC, -3.90, 1.22), lambda: SCR, 34),
   ],
 ]
-FLASH = [(918, (1.0, 0.85, 0.6)), (1808, (0.55, 0.85, 1.0)), (2090, (0.55, 0.85, 1.0))]
+FLASH = [(916, (1.0, 0.85, 0.6)), (1808, (0.55, 0.85, 1.0)), (2090, (0.55, 0.85, 1.0))]
 
 cam_d = bpy.data.cameras.new("CAM_Film"); CAM = bpy.data.objects.new("CAM_Film", cam_d); sc.collection.objects.link(CAM); sc.camera = CAM
 cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.004; cam_d.clip_end = 200.0
