@@ -54,8 +54,25 @@ SUN = link(bpy.data.objects.new("Sun", sun_d), COLL["Env"]); SUN.rotation_euler 
 
 # ------------------------------------------------------------------ materials
 M = {}
-M["bark"] = pbr_box("Bark", TX("bark_brown_02"), None, scale=9.0, tint=(0.85, 0.62, 0.55), bump=0.45, sat=1.1)
-M["twig"] = pbr_box("BarkYoung", TX("bark_brown_02"), None, scale=22.0, tint=(0.75, 0.45, 0.38), bump=0.25, sat=1.0, rough_min=0.4)
+M["bark"] = pbr_box("Bark", TX("bark_brown_02"), None, scale=14.0, tint=(0.85, 0.62, 0.55), bump=0.45, sat=1.1)
+def young_bark(name, base=(0.085, 0.028, 0.018), coord_obj=None):
+    m, nt, b = mat_new(name); N, L = nt.nodes, nt.links
+    tc_ = N.new("ShaderNodeTexCoord")
+    if coord_obj is not None: tc_.object = coord_obj
+    mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.0, 1.0, 1.0); L.new(tc_.outputs["Object"], mp.inputs["Vector"])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 90.0; nz.inputs["Detail"].default_value = 6.0; L.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = (base[0] * 0.7, base[1] * 0.7, base[2] * 0.7, 1); ramp.color_ramp.elements[1].color = (base[0] * 1.35, base[1] * 1.25, base[2] * 1.2, 1)
+    L.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    # lenticels: small pale dashes (voronoi cells stretched across the branch)
+    vo = N.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 260.0; L.new(mp.outputs["Vector"], vo.inputs["Vector"])
+    lt = N.new("ShaderNodeMapRange"); lt.inputs["From Min"].default_value = 0.0; lt.inputs["From Max"].default_value = 0.12; lt.inputs["To Min"].default_value = 1.0; lt.inputs["To Max"].default_value = 0.0
+    L.new(vo.outputs["Distance"], lt.inputs["Value"])
+    mx = N.new("ShaderNodeMix"); mx.data_type = 'RGBA'; L.new(lt.outputs["Result"], mx.inputs["Factor"]); L.new(ramp.outputs["Color"], mx.inputs[6]); mx.inputs[7].default_value = (0.36, 0.26, 0.18, 1)
+    L.new(mx.outputs[2], b.inputs["Base Color"]); setin(b, "Roughness", 0.5)
+    bm_ = N.new("ShaderNodeBump"); bm_.inputs["Strength"].default_value = 0.25; bm_.inputs["Distance"].default_value = 0.0004
+    L.new(nz.outputs["Fac"], bm_.inputs["Height"]); L.new(bm_.outputs["Normal"], b.inputs["Normal"])
+    return m
+M["twig"] = young_bark("BarkYoung")
 M["soil"] = pbr_box("Soil", TX("brown_mud_leaves_01"), None, scale=0.9, bump=0.5, sat=1.15)
 M["mulch"] = pbr_box("Mulch", TX("brown_mud_leaves_01"), None, scale=1.6, bump=0.4, sat=1.2)
 M["grassground"] = pbr_box("GrassGround", TX("leafy_grass"), None, scale=0.6, bump=0.3, sat=1.6, tint=(0.45, 0.85, 0.25))
@@ -260,7 +277,7 @@ def foliage(name, paths, species, origin, parent, leaf_birth=(0.0, 0.0), leaf_st
                     q = Vector((0, 0, 1)).rotation_difference(zdir); Mr = q.to_matrix().to_4x4() @ Matrix.Rotation(rng.uniform(0, 6.28), 4, 'Z')
                     c = rng.choice(cols); pp = p + outw * 0.012
                     birth = blossom["birth"][0] + (blossom["birth"][1] - blossom["birth"][0]) * t + rng.uniform(0, 0.05)
-                    bb.add((BLOSSOM_T[0], BLOSSOM_T[1]), Matrix.Translation(pp - origin) @ Mr @ Matrix.Scale(rng.uniform(0.85, 1.15), 4), tuple(pp - origin), birth, blossom["life"], c, 0)
+                    bb.add((BLOSSOM_T[0], BLOSSOM_T[1]), Matrix.Translation(pp - origin) @ Mr @ Matrix.Scale(rng.uniform(0.85, 1.15) * blossom.get("scale", 1.0), 4), tuple(pp - origin), birth, blossom["life"], c, 0)
             if fruit and (k % fruit["every"] == fruit.get("phase", 0)) and t > 0.15:
                 kinds = fruit["kinds"]; kind, col = kinds[k % len(kinds)]
                 ang = rng.uniform(0, 6.28); outw = (side * math.cos(ang) + up * math.sin(ang)).normalized()
@@ -277,6 +294,7 @@ def foliage(name, paths, species, origin, parent, leaf_birth=(0.0, 0.0), leaf_st
     lo = lb.build([M["leaf_" + species]], c); out["leaves"] = lo
     if bb.V: out["blossom"] = bb.build([M["petal"]], c)
     if fb.V: out["fruit"] = fb.build([M["fruit_fuzzy"], M["fruit_gloss"], M["fruit_bloom"]], c)
+    bpy.context.view_layer.update()
     for kk, ob in out.items():
         ob.location = origin; ob.parent = parent
         if parent is not None: ob.matrix_parent_inverse = parent.matrix_world.inverted()

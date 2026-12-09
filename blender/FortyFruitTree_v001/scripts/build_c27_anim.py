@@ -92,50 +92,41 @@ for i, ob in enumerate(SAP):
 
 # bud chip: enters (left hand, pinching the stalk), seats into the notch
 BC_HOME = BUDCHIP_HOME.copy()
-BC_IN = [(fb("B2", 0.0), Matrix.Translation(GN * 0.09 - GT * 0.07 + Vector((0, 0, 0.03))) @ BC_HOME @ Matrix.Rotation(0.5, 4, 'Z')),
-         (fb("B2", 0.45), Matrix.Translation(GN * 0.03 - GT * 0.015) @ BC_HOME @ Matrix.Rotation(0.12, 4, 'Z')),
-         (fb("B2", 0.7), Matrix.Translation(GN * 0.006) @ BC_HOME), (fb("B2", 0.85), BC_HOME)]
-key_obj_matrix(BUDCHIP, 1, BC_IN[0][1] @ Matrix.Translation(Vector((0, 0, 0))))
-for f, Mw in BC_IN: key_obj_matrix(BUDCHIP, f, Mw)
-# left hand pinches the stalk at the seated pose (solve once), follows the chip, then lets go
-sc.frame_set(BC_IN[-1][0])
+BC_SEAT = [(fb("B2", 0.45), Matrix.Translation(GN * 0.03 - GT * 0.015) @ BC_HOME @ Matrix.Rotation(0.12, 4, 'Z')),
+           (fb("B2", 0.7), Matrix.Translation(GN * 0.006) @ BC_HOME), (fb("B2", 0.85), BC_HOME)]
+# left hand pinches the stalk (solved once at the seated pose); the chip is in his fingers from frame 1
+sc.frame_set(BC_SEAT[-1][0]); KEY_SEATED = BC_SEAT[-1][0]
+key_obj_matrix(BUDCHIP, KEY_SEATED, BC_HOME)
 stub_mid = (STUB.matrix_world @ (sum((v.co for v in STUB.data.vertices), Vector()) / 8))
-GRIP_L = grip_object(RIG, "L", BC_IN[-1][0], STUB, stub_mid + sd * 0.003, -(GN * 0.6 + GS * -0.3 - GT * 0.4).normalized())
+GRIP_L = grip_object(RIG, "L", KEY_SEATED, STUB, stub_mid + sd * 0.003, -(GN * 0.6 + GS * -0.3 - GT * 0.4).normalized())
 print("GRIP_L", GRIP_L)
-sc.frame_set(BC_IN[-1][0]); HL0 = RIG.pose.bones["IK_hand.L"].matrix.copy(); OFF_L = BC_HOME.inverted() @ HL0
-for f in range(fb("B2", 0.0), fb("B2", 0.85) + 1, 3):
+sc.frame_set(KEY_SEATED); HL0 = RIG.pose.bones["IK_hand.L"].matrix.copy(); OFF_L = BC_HOME.inverted() @ HL0
+LHIP = Vector((MAN_POS.x - 0.24, MAN_POS.y + 0.12, 0.95))
+H_HIP = Matrix.Translation(LHIP - HL0.translation) @ HL0
+H_RISE = Matrix.Translation(GN * 0.16 - GT * 0.10 - Vector((0, 0, 0.10))) @ HL0
+BC_PATH = [(1, H_HIP @ OFF_L.inverted()), (fb("B1", 0.75), H_HIP @ OFF_L.inverted()), (fb("B2", 0.05), H_RISE @ OFF_L.inverted())] + BC_SEAT
+for f, Mw in BC_PATH: key_obj_matrix(BUDCHIP, f, Mw)
+for f in list(range(1, KEY_SEATED + 1, 3)) + [KEY_SEATED]:
     sc.frame_set(f); R.key_world("IK_hand.L", f, BUDCHIP.matrix_world @ OFF_L)
 R.key_world("IK_hand.L", fb("B3", 0.12), BC_HOME @ OFF_L)
-# release: open slightly, pull back and down out of frame
 fr = fb("B3", 0.16); apply_pose(RIG, "L", "relaxed", fr)
 R.key_world("IK_hand.L", fb("B3", 0.3), Matrix.Translation(GN * 0.12 - Vector((0, 0, 0.12))) @ BC_HOME @ OFF_L)
-LHIP = Vector((MAN_POS.x - 0.25, MAN_POS.y + 0.1, 0.9))
-R.key_world("IK_hand.L", fb("B3", 0.5), Matrix.Translation(LHIP - HL0.translation) @ HL0)
-# before B2 the left hand rests near his hip, relaxed
-apply_pose(RIG, "L", "relaxed", 1); R.key_world("IK_hand.L", 1, Matrix.Translation(LHIP - HL0.translation) @ HL0)
-R.key_world("IK_hand.L", fb("B1", 0.8), Matrix.Translation(LHIP - HL0.translation + Vector((0, 0.05, 0.1))) @ HL0)
-apply_pose(RIG, "L", "relaxed", fb("B1", 0.8))
-grip_object(RIG, "L", BC_IN[0][0] + 1, STUB, stub_mid + sd * 0.003, -(GN * 0.6 + GS * -0.3 - GT * 0.4).normalized())   # re-key pinch fingers
-# grip_object keyed IK too; overwrite with the follow keys again
-for f in range(fb("B2", 0.0), fb("B2", 0.85) + 1, 3):
-    sc.frame_set(f); R.key_world("IK_hand.L", f, BUDCHIP.matrix_world @ OFF_L)
-R.key_world("IK_hand.L", fb("B1", 0.8), Matrix.Translation(LHIP - HL0.translation + Vector((0, 0.05, 0.1))) @ HL0)
+R.key_world("IK_hand.L", fb("B3", 0.5), H_HIP)
 
 # ================================================================== B3 longitudinal section (cutaway) on the graft
 SEC = bpy.data.objects.new("SectionCut", None); link(SEC, COLL["Section"])
 SEC.matrix_world = Matrix.Translation(GP) @ FRAME_G.to_4x4()
 CUTTERS = []
-for nm, off, mt, targets in (("Bark", 0.0, "barkcap", [S1, BUDCHIP]), ("Phl", 0.00025, "phloem", [LAYERS[0]]),
+for nm, off, mt, targets in (("Bark", 0.0, "barkcap", [S1]), ("Phl", 0.00025, "phloem", [LAYERS[0]]),
                              ("Cam", 0.0005, "cambium", [LAYERS[1]]), ("Wd", 0.00075, "wood", [LAYERS[2]])):
     V = [Vector((u, s_, n_)) for u in (-0.03, 0.03) for s_ in (off, 0.1) for n_ in (-0.05, 0.05)]
     Fc = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
     ob = new_mesh_obj("SecCut_" + nm, V, Fc, COLL["Section"], smooth=False); ob.data.materials.append(M[mt]); fix_normals(ob)
     ob.parent = SEC; ob.hide_render = True; ob.display_type = 'WIRE'
+    for vis in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter", "visible_shadow"): setattr(ob, vis, False)
     for t in targets:
         md = t.modifiers.new("Sec_" + nm, 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = ob; md.solver = 'EXACT'
     CUTTERS.append(ob)
-for ob in [BUD]:
-    md = ob.modifiers.new("Sec", 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = CUTTERS[0]; md.solver = 'EXACT'
 SEC_FAR = Matrix.Translation(GP + GS * 0.05) @ FRAME_G.to_4x4(); SEC_IN = Matrix.Translation(GP) @ FRAME_G.to_4x4()
 for f, Mw in ((1, SEC_FAR), (fb("B3", 0.2), SEC_FAR), (fb("B3", 0.42), SEC_IN), (fb("B3", 0.95), SEC_IN), (fb("B4", 0.12), SEC_FAR)):
     key_obj_matrix(SEC, f, Mw)
@@ -143,14 +134,14 @@ for f, Mw in ((1, SEC_FAR), (fb("B3", 0.2), SEC_FAR), (fb("B3", 0.42), SEC_IN), 
 gb = Batch("FuseThreads")
 for k in range(9):
     u = -L_CH / 2 + 0.004 + k * (L_CH - 0.008) / 8
-    p0 = gmat(u, 0.0012, GR - notch_depth(u) + 0.0008); p1 = gmat(u + 0.002 * math.sin(k), 0.0012, GR * 0.88)
+    p0 = gmat(u, 0.0012, GR - notch_depth(u) + 0.0008); p1 = gmat(u + 0.002 * math.sin(k), 0.0012, GR * 0.83)
     mid = p0.lerp(p1, 0.5) + GT * 0.002 * math.cos(k * 1.7)
     pts = bez(p0, p0.lerp(mid, 0.6), mid.lerp(p1, 0.4), p1, 8)
     V, Fc = tube(pts, [0.00035] * 8, sides=6)
     gb.add((V, Fc), Matrix.Identity(4), tuple(p0), 0.05 * k, 99.0)
 # a long thread along the cambium line itself (the two cambiums "lock")
 for sgn in (-1, 1):
-    pts = [gmat(-0.026 + 0.052 * i / 11, 0.0012, GR * 0.88 + 0.0002) for i in range(12)]
+    pts = [gmat(-0.026 + 0.052 * i / 11, 0.0012, GR * 0.83 + 0.0002) for i in range(12)]
     if sgn > 0: pts.reverse()
     V, Fc = tube(pts, [0.0004] * 12, sides=6); gb.add((V, Fc), Matrix.Identity(4), tuple(pts[0]), 0.5, 99.0)
 THREADS = gb.build([M["glow"]], COLL["Section"])
@@ -184,8 +175,8 @@ def make_graft(name, host, base, out_dir, kind, length, f0, f1, fruit_f0, fruit_
     ob.parent = host; ob.matrix_parent_inverse = host.matrix_world.inverted()
     cols = FRUIT_COLS[kind]
     fol = foliage(name, paths, LEAF_OF[kind], base, ob, leaf_birth=(0.15, 0.85), per_node=2, leaf_step=0.03,
-                  blossom={"every": 2, "cols": BLOSSOM_COL[kind], "birth": (0.25, 0.75), "life": 0.35, "n": 2},
-                  fruit={"every": 3, "kinds": [(kind, c) for c in cols], "birth": (0.0, 0.6)}, coll=COLL["Grafts"])
+                  blossom={"every": 1, "cols": BLOSSOM_COL[kind], "birth": (0.25, 0.75), "life": 0.45, "n": 3, "scale": 1.9},
+                  fruit={"every": 2, "kinds": [(kind, c) for c in cols], "birth": (0.0, 0.6), "scale": 1.15}, coll=COLL["Grafts"])
     # growth: the shoot scales out of the bud, leaves and blossoms follow along its length, blossoms fall, fruit later
     ob.scale = (0.02, 0.02, 0.02); ob.keyframe_insert("scale", frame=1); ob.keyframe_insert("scale", frame=f0)
     for f, s_ in ((f0 + int((f1 - f0) * 0.5), 0.75), (f1, 1.0)):
@@ -246,7 +237,7 @@ key_sky(fb("B8", 0.6), 1080); key_sky(fb("B9", 0.25), 1080, sunset=1.0, strength
 
 # ================================================================== roots + soil cutaway (B7)
 M["soilside"] = pbr_box("SoilSection", TX("brown_mud_leaves_01"), None, scale=1.2, bump=0.6, sat=1.2, tint=(0.8, 0.6, 0.45))
-M["root"] = simple_mat("Root", (0.55, 0.38, 0.22), rough=0.55)
+M["root"] = simple_mat("Root", (0.26, 0.15, 0.08), rough=0.55)
 def box_mesh(name, x0, x1, y0, y1, z0, z1, mat, coll):
     V = [Vector((x, y, z)) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
     Fc = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
@@ -256,6 +247,7 @@ SOIL = box_mesh("SoilBlock", -1.6, 1.6, -1.6, 1.6, -1.1, -0.0005, M["soilside"],
 bpy.data.objects.remove(LAWN, do_unlink=True)
 LAWN = box_mesh("Lawn", -40, 40, -40, 40, -0.02, 0.0, M["grassground"], COLL["Env"])
 SOILCUT = box_mesh("SoilCutter", -1.15, 1.15, -1.25, -0.09, -0.95, 0.4, M["soilside"], COLL["Roots"]); SOILCUT.hide_render = True; SOILCUT.display_type = 'WIRE'
+for vis in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter", "visible_shadow"): setattr(SOILCUT, vis, False)
 for ob in (SOIL, LAWN, MULCH):
     if ob is MULCH:
         sm = ob.modifiers.new("Solid", 'SOLIDIFY'); sm.thickness = 0.01
@@ -289,7 +281,7 @@ def add_root(p0, d, length, r0, depth=0):
             i = 3 + 3 * k; dd = (pts[i + 1] - pts[i]).normalized() + Vector((rng.uniform(-0.6, 0.6), 0, -0.4))
             add_root(pts[i], dd, length * 0.5, rr[i] * 0.7, depth + 1)
 for ang in (-160, -130, -100, -80, -50, -20):
-    a = math.radians(ang); add_root(Vector((0.03 * math.cos(a), -0.06, -0.04)), Vector((math.cos(a), 0, math.sin(a) * 0.9 - 0.2)), 0.75, 0.035)
+    a = math.radians(ang); add_root(Vector((0.03 * math.cos(a), -0.06, -0.04)), Vector((math.cos(a), 0, math.sin(a) * 0.9 - 0.2)), 0.75, 0.022)
 ROOTS = new_mesh_obj("Roots", rb_V, rb_F, COLL["Roots"]); ROOTS.data.materials.append(M["root"]); ROOTS["glowcol"] = (1.0, 0.8, 0.25)
 # trunk continues down to the root crown
 Vt, Ft = tube([Vector((0, 0, 0)), Vector((0, -0.01, -0.12)), Vector((0, -0.02, -0.22))], [0.11, 0.09, 0.05], sides=16)
@@ -298,7 +290,7 @@ for ob in (ROOTS, CROWN): key_vis(ob, 1, False); key_vis(ob, fb("B7", 0.17), Tru
 
 # glow pulses: bark/root materials get an emissive band travelling outward from the roots (scene prop 'pulse')
 sc["pulse"] = -1.0; sc["glow"] = 0.0
-def add_pulse(mat, sign=1.0):
+def add_pulse(mat, sign=1.0, col=(1.0, 0.8, 0.25)):
     nt = mat.node_tree; N2, L2 = nt.nodes, nt.links; b = next(n for n in N2 if n.type == 'BSDF_PRINCIPLED')
     tc_ = N2.new("ShaderNodeTexCoord"); ln = N2.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; L2.new(tc_.outputs["Object"], ln.inputs[0])
     pd = N2.new("ShaderNodeAttribute"); pd.attribute_type = 'OBJECT'; pd.attribute_name = "pdist"
@@ -315,10 +307,13 @@ def add_pulse(mat, sign=1.0):
     ahead = N2.new("ShaderNodeMath"); ahead.operation = 'GREATER_THAN'; ahead.inputs[1].default_value = 0.0; L2.new(s1.outputs[0], ahead.inputs[0])
     e1_ = N2.new("ShaderNodeMath"); e1_.operation = 'MULTIPLY'; L2.new(bnd.outputs["Result"], e1_.inputs[0]); L2.new(ahead.outputs[0], e1_.inputs[1])
     e2_ = N2.new("ShaderNodeMath"); e2_.operation = 'MULTIPLY'; L2.new(e1_.outputs[0], e2_.inputs[0]); L2.new(gl.outputs["Fac"], e2_.inputs[1])
-    e3_ = N2.new("ShaderNodeMath"); e3_.operation = 'MULTIPLY'; e3_.inputs[1].default_value = 6.0; L2.new(e2_.outputs[0], e3_.inputs[0])
-    L2.new(gc.outputs["Color"], b.inputs["Emission Color"]); L2.new(e3_.outputs[0], b.inputs["Emission Strength"])
-for mn in ("bark", "twig", "bark_s1"): add_pulse(M[mn], 1.0)
-add_pulse(M["root"], -1.0)
+    e3_ = N2.new("ShaderNodeMath"); e3_.operation = 'MULTIPLY'; e3_.inputs[1].default_value = 3.0; L2.new(e2_.outputs[0], e3_.inputs[0])
+    b.inputs["Emission Color"].default_value = (*col, 1); L2.new(e3_.outputs[0], b.inputs["Emission Strength"])
+for mn in ("bark", "twig", "bark_s1"): add_pulse(M[mn], 1.0, (1.0, 0.75, 0.2))
+add_pulse(M["root"], -1.0, (1.0, 0.75, 0.2))
+for ob, fol, kind in GRAFTS:
+    mc = M["twig"].copy(); mc.name = "Twig_" + kind + "_" + ob.name; ob.data.materials[0] = mc
+    add_pulse(mc, 1.0, tuple(min(1.0, c * 1.4 + 0.1) for c in GLOW_COL[kind]))
 TRUNK["pdist"] = 0.0; TRUNK["glowcol"] = (1.0, 0.85, 0.3); CROWN["pdist"] = 0.0; CROWN["glowcol"] = (1.0, 0.85, 0.3)
 ROOTS["pdist"] = 0.0
 for nm, *rest in SCAF:

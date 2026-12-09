@@ -64,9 +64,12 @@ for f, Mk in K5:
 HIDE2 = fb("B6", 0.32); man_vis(HIDE2, False)
 
 # ---- B8/B9: under the finished tree, looking up
-POS8 = Vector((0.52, -0.78, 0)); YAW8 = math.degrees(math.atan2(-POS8.x, POS8.y)) + 180
+POS8 = Vector((0.55, -0.72, 0)); CAMEND = Vector((1.75, -2.35, 0.5))
+want = ((CAMEND - POS8).to_2d().normalized() * 0.65 + (-POS8).to_2d().normalized() * 0.35).normalized()
+YAW8 = 0.0
+for yy in range(0, 360, 2):
+    if yaw_vec(yy)[0].to_2d().dot(want) > yaw_vec(YAW8)[0].to_2d().dot(want): YAW8 = float(yy)
 fw8, lf8 = yaw_vec(YAW8)
-if fw8.dot(-POS8.normalized()) < 0: YAW8 += 180; fw8, lf8 = yaw_vec(YAW8)
 SHOW2 = fb("B8", 0.35)
 man_vis(SHOW2, True)
 KN_AWAY = Matrix.Translation(Vector((0, 0, -5))) @ Mhip5
@@ -86,7 +89,8 @@ for s_ in "LR":
 # crate appears while the camera is down in the soil cutaway
 for o in [CRATE] + list(CRATE.children) + [LOGO, CF]:
     if o.type == 'MESH': key_vis(o, 1, False); key_vis(o, fb("B7", 0.5), True)
-CRATE.location = Vector((1.42, -0.5, 0.0))
+CRATE.location = Vector((1.3, -1.45, 0.0))
+_d = (CAMEND - CRATE.location).to_2d().normalized(); CRATE.rotation_euler = (0, 0, math.atan2(_d.x, -_d.y))
 
 # ================================================================== camera path (location + target + lens + fstop, PCHIP-smooth, keyed per frame)
 def G_(u, s_, n_): return gmat(u, s_, n_)
@@ -109,19 +113,20 @@ FACE8 = Vector((POS8.x, POS8.y, 1.62)) + fw8 * 0.08
 TREE_C = Vector((0.0, 0.0, 1.6))
 CAMK = []   # (frame, loc, target, lens, fstop)
 def ck(f, loc, tgt, lens=35, fs=8.0): CAMK.append((int(f), Vector(loc), Vector(tgt), lens, fs))
-# B1: blade mid-stroke, push + orbit onto the notch, chip pops, sap glistens
-ck(1, GP + GN * 0.13 + GT * 0.05 - GS * 0.07, G_(0.004, -0.012, GR), 38, 11)
-ck(F(1.3), GP + GN * 0.085 + GT * 0.0 - GS * 0.035, NOTCHC, 40, 11)
-ck(F(2.6), GP + GN * 0.07 - GT * 0.045 - GS * 0.01, NOTCHC, 42, 12)
-ck(F(4.2), GP + GN * 0.062 - GT * 0.03 + GS * 0.025, NOTCHC, 44, 12)
-# B2: pull back to the trunk side; bud chip, fingers and his face
-ck(fb("B2", 0.0), GP + GN * 0.09 - GT * 0.05 + GS * 0.01, NOTCHC + GN * 0.01, 40, 11)
-ck(fb("B2", 0.5), GP + GN * 0.16 - GT * 0.17 - GS * 0.02, NOTCHC.lerp(Vector((-0.40, -0.40, 1.55)), 0.25), 32, 8)
-ck(fb("B2", 0.95), GP + GN * 0.17 - GT * 0.22 - GS * 0.04, NOTCHC.lerp(Vector((-0.40, -0.40, 1.55)), 0.4), 30, 8)
+# B1: blade mid-stroke (fist on the handle in frame), push + orbit onto the notch, chip pops, sap glistens
+FACE1 = Vector((MAN_POS.x, MAN_POS.y + 0.1, 1.6))
+ck(1, GP + GN * 0.10 + GT * 0.10 + GS * 0.03, GP - GS * 0.03 + GN * 0.01, 32, 11)
+ck(F(1.3), GP + GN * 0.085 + GT * 0.06 + GS * 0.02, NOTCHC - GS * 0.012, 38, 11)
+ck(F(2.6), GP + GN * 0.075 + GT * 0.03 + GS * 0.02, NOTCHC, 42, 12)
+ck(F(4.2), GP + GN * 0.066 + GT * 0.01 + GS * 0.035, NOTCHC, 44, 12)
+# B2: rise to his right side: the fingers seat the bud chip, his face above, looking down at it
+ck(fb("B2", 0.0), GP + GN * 0.09 - GT * 0.08 + GS * 0.04, NOTCHC, 40, 11)
+ck(fb("B2", 0.5), Vector((0.22, -0.42, 1.34)), NOTCHC.lerp(FACE1, 0.3), 26, 8)
+ck(fb("B2", 0.95), Vector((0.30, -0.47, 1.40)), NOTCHC.lerp(FACE1, 0.42), 24, 8)
 # B3: dive at the bud -> section face (camera on the cut side), slow orbit
 ck(fb("B3", 0.25), GP + GN * 0.11 - GT * 0.08 + GS * 0.07, NOTCHC, 38, 11)
-ck(fb("B3", 0.5), GP + GS * 0.085 + GN * 0.02 - GT * 0.02, G_(0.0, 0.0, GR * 0.8), 40, 14)
-ck(fb("B3", 0.95), GP + GS * 0.08 + GN * 0.01 + GT * 0.035, G_(0.0, 0.0, GR * 0.8), 40, 14)
+ck(fb("B3", 0.5), GP + GS * 0.12 + GN * 0.03 - GT * 0.03, G_(0.0, 0.0, GR * 0.6), 38, 14)
+ck(fb("B3", 0.95), GP + GS * 0.11 + GN * 0.02 + GT * 0.045, G_(0.0, 0.0, GR * 0.6), 38, 14)
 # B4: ride the shoot upward, then pull back to the whole tree
 TOPG0 = wpos(G0) + Vector((0, 0, 0.6))
 ck(fb("B4", 0.15), bud_base + GS * 0.12 + GN * 0.05 + Vector((0, 0, 0.03)), bud_base + Vector((0, 0, 0.02)), 35, 11)
@@ -131,12 +136,14 @@ ck(fb("B4", 1.0), Vector((-1.0, -2.9, 1.55)), Vector((-0.1, 0.0, 1.35)), 30, 8)
 # B5: arc to the man at S3 (3/4 front mid-shot) and over his shoulder
 FACE5 = Vector((POS5.x, POS5.y, 1.6)) + fw5 * 0.08
 mid5 = FACE5.lerp(P3, 0.5)
-ck(fb("B5", 0.45), mid5 + fw5 * 0.75 + lf5 * 0.55 + Vector((0, 0, -0.05)), mid5 + Vector((0, 0, -0.05)), 35, 8)
+ck(fb("B5", 0.45), FACE5 + fw5 * 0.85 + lf5 * 0.45 + Vector((0, 0, -0.2)), FACE5.lerp(P3, 0.38), 30, 8)
 ck(fb("B5", 0.95), FACE5 - fw5 * 0.5 - lf5 * 0.5 + Vector((0, 0, 0.35)), P3 + Vector((0, 0, 0.35)), 30, 8)
-# B6: canopy orbit (radius 2.2 m), speed-ramps on each burst
-for i, ang in enumerate((150, 185, 215, 250, 290, 330)):
-    a = math.radians(ang); f = fb("B6", 0.12 + 0.17 * i)
-    ck(f, Vector((math.cos(a) * 2.2, math.sin(a) * 2.2, 1.95 + 0.15 * math.sin(i))), Vector((0, 0, 1.75)), 30, 8)
+# B6: orbit close past each graft as it bursts (one per fruit word), speed-ramped between them
+b6 = [GRAFTS[i] for i in range(1, 7)]
+for i, (ob, fol, kind) in enumerate(b6):
+    base = ob.matrix_world.translation.copy(); c = base + Vector((0, 0, 0.28)); out = Vector((c.x, c.y, 0)).normalized()
+    f = fb("B6", 0.14 + 0.15 * i)
+    ck(f, c + out * 1.1 + Vector((0, 0, 0.15)), c, 32, 8)
 # B7: dive down the trunk, into the soil cutaway, follow the pulses back up
 ck(fb("B7", 0.15), Vector((0.25, -1.3, 1.2)), Vector((0.0, 0.0, 0.8)), 32, 8)
 ck(fb("B7", 0.38), Vector((0.1, -1.1, 0.15)), Vector((0.0, -0.09, -0.15)), 26, 8)
@@ -148,13 +155,13 @@ order = [k for k in ("cherry", "peach", "apricot", "yplum", "nectarine", "almond
 for i, k in enumerate(order):
     c = CL[k]; out = Vector((c.x, c.y, 0)).normalized()
     ck(fb("B8", 0.1 + 0.15 * i), c + out * 0.45 + Vector((0, 0, -0.05)), c, 45, 11)
-ck(fb("B8", 0.85), FACE8 + fw8 * 0.55 + lf8 * 0.25 + Vector((0, 0, -0.2)), FACE8 + Vector((0, 0, 0.02)), 40, 6)
+ck(fb("B8", 0.85), FACE8 + fw8 * 0.6 + lf8 * 0.2 + Vector((0, 0, -0.32)), FACE8 + Vector((0, 0, 0.05)), 32, 6)
 # B9: pull back + 360 orbit of the tree at sunset, end low near the crate
 ck(fb("B9", 0.05), FACE8 + fw8 * 0.9 + lf8 * 0.4 + Vector((0, 0, -0.1)), FACE8.lerp(TREE_C, 0.4), 32, 8)
 for i, ang in enumerate((-60, 30, 120, 210, 300)):
     a = math.radians(ang); ck(fb("B9", 0.2 + 0.13 * i), Vector((math.cos(a) * 3.6, math.sin(a) * 3.6, 2.3 - 0.2 * i)), TREE_C, 28, 8)
-ck(fb("B9", 0.92), Vector((1.75, -2.4, 0.55)), Vector((0.75, -0.2, 1.05)), 26, 8)
-ck(END, Vector((1.7, -2.25, 0.5)), Vector((0.75, -0.2, 1.1)), 26, 8)
+ck(fb("B9", 0.92), CAMEND + Vector((0.08, -0.1, 0.05)), Vector((0.95, -0.95, 0.8)), 22, 8)
+ck(END, CAMEND, Vector((0.93, -0.93, 0.82)), 22, 8)
 CAMK.sort(key=lambda k: k[0])
 xs = [k[0] for k in CAMK]
 def vpchip(keys):

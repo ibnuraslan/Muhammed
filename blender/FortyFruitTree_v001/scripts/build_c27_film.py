@@ -6,7 +6,7 @@ bpy.context.view_layer.update()
 S1 = SCAF_OBJ["S1"]; s1pts, s1rad, _ = SCAF_PTS["S1"]
 GI = 6                                                   # index along S1 polyline (~0.36 m from the trunk)
 GP = s1pts[GI].lerp(s1pts[GI + 1], 0.5); GT = (s1pts[GI + 1] - s1pts[GI]).normalized(); GR = (s1rad[GI] + s1rad[GI + 1]) / 2
-_n = Vector((0, -0.75, 0.66)); GN = (_n - GT * _n.dot(GT)).normalized()          # bud faces the man, tilted up
+_n = Vector((0.0, -0.95, -0.12)); GN = (_n - GT * _n.dot(GT)).normalized()          # bud faces the man, tilted up
 GS = GT.cross(GN).normalized()
 if GS.z < 0: GS = -GS                                                                # section side (camera side in B3)
 print("GRAFT", GP, GT, GN, GS, GR)
@@ -16,19 +16,19 @@ def gmat(u, s, nn):  # local graft coords -> world
     return GP + GT * u + GS * s + GN * nn
 
 # S1 bark gets its own material whose coordinates follow S1 (chip pieces copy it seamlessly)
-M["bark_s1"] = pbr_box("BarkS1", TX("bark_brown_02"), None, scale=22.0, tint=(0.75, 0.45, 0.38), bump=0.25, rough_min=0.4, coord_obj=S1)
+M["bark_s1"] = young_bark("BarkS1", coord_obj=S1)
 S1.data.materials[0] = M["bark_s1"]
 M["freshcut"] = simple_mat("FreshCut", (0.62, 0.78, 0.38), rough=0.08, sss=0.3, sss_r=(0.3, 0.5, 0.1), coat=1.0)   # wet, glistening
 M["phloem"] = simple_mat("Phloem", (0.35, 0.62, 0.12), rough=0.3, coat=0.5)
-M["cambium"] = simple_mat("Cambium", (0.35, 1.0, 0.25), rough=0.3, emit=(0.4, 1.0, 0.2), emit_s=2.5)
-M["wood"] = simple_mat("Sapwood", (0.92, 0.84, 0.62), rough=0.35, coat=0.3)
+M["cambium"] = simple_mat("Cambium", (0.3, 0.9, 0.15), rough=0.3, emit=(0.4, 1.0, 0.2), emit_s=1.2)
+M["wood"] = simple_mat("Sapwood", (0.62, 0.48, 0.22), rough=0.45)
 M["barkcap"] = simple_mat("BarkCap", (0.35, 0.16, 0.08), rough=0.5)
 M["glow"] = simple_mat("GlowThread", (0.5, 1.0, 0.3), rough=0.3, emit=(0.45, 1.0, 0.25), emit_s=12.0)
 
 # --- inner layers (closed tubes) along S1 around the graft, for the notch and the B3 longitudinal section
 seg = list(range(GI - 2, GI + 4))
 LAYERS = []
-for nm, frac, mt in (("Phloem", 0.93, "phloem"), ("Cambium", 0.88, "cambium"), ("Wood", 0.85, "wood")):
+for nm, frac, mt in (("Phloem", 0.92, "phloem"), ("Cambium", 0.86, "cambium"), ("Wood", 0.78, "wood")):
     V, Fc = tube([s1pts[i] for i in seg], [s1rad[i] * frac for i in seg], sides=14)
     ob = new_mesh_obj("S1_" + nm, V, Fc, COLL["Section"]); ob.data.materials.append(M[mt]); LAYERS.append(ob)
 
@@ -54,7 +54,7 @@ def boolean_copy(src, cutter, op, name):
     bpy.context.view_layer.objects.active = ob
     dg = bpy.context.evaluated_depsgraph_get(); ev_ = ob.evaluated_get(dg); m2 = bpy.data.meshes.new_from_object(ev_)
     ob.modifiers.clear(); ob.data = m2; return ob
-CHIP = boolean_copy(S1, NOTCH, 'INTERSECT', "ChipCut")
+CHIP = boolean_copy(S1, NOTCH, 'INTERSECT', "ChipCut"); fix_normals(CHIP)
 for ob in [S1] + LAYERS:
     md = ob.modifiers.new("Notch", 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = NOTCH; md.solver = 'EXACT'
 # the cut chip: origin at its centre for tumbling
@@ -63,7 +63,7 @@ CHIP.data.transform(Matrix.Translation(CHIP.matrix_world.inverted() @ cc) .inver
 CHIP.parent = None
 
 # --- bud chip (peach): same chip shape + bud + flat leaf-stalk stub
-BUDCHIP = boolean_copy(S1, NOTCH, 'INTERSECT', "BudChip")
+BUDCHIP = boolean_copy(S1, NOTCH, 'INTERSECT', "BudChip"); fix_normals(BUDCHIP)
 bc = sum((BUDCHIP.matrix_world @ v.co for v in BUDCHIP.data.vertices), Vector()) / max(1, len(BUDCHIP.data.vertices))
 BUDCHIP.data.transform(Matrix.Translation(-(BUDCHIP.matrix_world.inverted() @ bc))); BUDCHIP.matrix_world = Matrix.Translation(bc)
 M["bark_peach"] = simple_mat("BarkPeach", (0.42, 0.16, 0.10), rough=0.35, coat=0.3)
@@ -84,7 +84,7 @@ for i in range(5):
 Fc.append(tuple(range(n_ - 1, -1, -1)))
 budaxis = (GN * 0.75 - GT * 0.66).normalized()
 Mb = Matrix.Translation(bud_base) @ Vector((0, 0, 1)).rotation_difference(budaxis).to_matrix().to_4x4()
-BUD = new_mesh_obj("Bud", [Mb @ v for v in V], Fc, COLL["Section"]); BUD.data.materials.append(M["bud"])
+BUD = new_mesh_obj("Bud", [Mb @ v for v in V], Fc, COLL["Section"]); BUD.data.materials.append(M["bud"]); fix_normals(BUD)
 # petiole stub (flat strip, 12 mm) below the bud, pointing out (the gardener's handle)
 st0 = gmat(0.004, 0, GR); sd = (GN * 0.9 + GT * 0.42).normalized(); sw = GS * 0.0016; sth = (sd.cross(GS)).normalized() * 0.0006
 V = [st0 - sw - sth, st0 + sw - sth, st0 + sw + sth, st0 - sw + sth]
@@ -112,14 +112,15 @@ def knife():
     V, Fc = [], []
     n = 9
     for i in range(n):
-        t = i / (n - 1); y = 0.065 * t
-        w = 0.016 * (1 - t ** 2.2) + 0.001; xe = 0.008 - 0.012 * t ** 2   # edge curves back toward the tip
-        V += [Vector((xe, y, 0.0)), Vector((xe - w, y, 0.0012)), Vector((xe - w, y, -0.0012))]
+        t = i / (n - 1); y = 0.055 * t
+        w = 0.015 * (1 - t ** 2.2) + 0.001; xe = 0.008 - 0.010 * t ** 2   # edge curves back toward the tip
+        V += [Vector((xe, y, 0.0)), Vector((xe - w, y, 0.0019)), Vector((xe - w, y, -0.0019))]
     for i in range(n - 1):
         a = 3 * i; b = 3 * (i + 1)
         Fc += [(a, b, b + 1, a + 1), (a, a + 2, b + 2, b), (a + 1, b + 1, b + 2, a + 2)]
     Fc += [(0, 1, 2)]
-    blade = new_mesh_obj("KnifeBlade", V, Fc, COLL["Props"], smooth=False); blade.data.materials.append(M["steel"])
+    blade = new_mesh_obj("KnifeBlade", V, Fc, COLL["Props"], smooth=True); blade.data.materials.append(M["steel"]); fix_normals(blade)
+    bv = blade.modifiers.new("bev", 'BEVEL'); bv.width = 0.0004; bv.segments = 2
     Vh, Fh = tube([Vector((-0.006, -0.002 - 0.095 * t / 7, 0)) for t in range(8)], [0.0085 + 0.0015 * math.sin(math.pi * t / 7) for t in range(8)], sides=12)
     hd = new_mesh_obj("KnifeHandle", [Vector((v.x, v.y, v.z * 0.72)) for v in Vh], Fh, COLL["Props"]); hd.data.materials.append(M["handle"])
     root = bpy.data.objects.new("Knife", None); link(root, COLL["Props"]); root.empty_display_size = 0.02
