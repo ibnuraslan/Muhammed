@@ -1,0 +1,62 @@
+[
+ {
+  "beat": "1",
+  "frame": 1,
+  "first_words": "He found a penguin",
+  "words": 9
+ },
+ {
+  "beat": "2",
+  "frame": 244,
+  "first_words": "so he took it",
+  "words": 8
+ },
+ {
+  "beat": "3",
+  "frame": 444,
+  "first_words": "and fed it until",
+  "words": 13
+ },
+ {
+  "beat": "4",
+  "frame": 769,
+  "first_words": "But when he finally",
+  "words": 12
+ },
+ {
+  "beat": "5",
+  "frame": 1069,
+  "first_words": "Eventually it disappeared into",
+  "words": 6
+ },
+ {
+  "beat": "6",
+  "frame": 1219,
+  "first_words": "and he assumed that",
+  "words": 9
+ },
+ {
+  "beat": "7",
+  "frame": 1444,
+  "first_words": "Then a few months",
+  "words": 9
+ },
+ {
+  "beat": "8",
+  "frame": 1669,
+  "first_words": "And it kept coming",
+  "words": 8
+ },
+ {
+  "beat": "9",
+  "frame": 1869,
+  "first_words": "For the next eight",
+  "words": 14
+ },
+ {
+  "beat": "10",
+  "frame": 2219,
+  "first_words": "just to return to",
+  "words": 11
+ }
+]
