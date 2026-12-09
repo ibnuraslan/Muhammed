@@ -496,7 +496,7 @@ light('S2_Fill', 'AREA', (X2 + 1.0, -0.5, 1.2), (X2, 0.8, 0.95), 20, (0.6, 1.0, 
 # ---------- S3 school corridor (x=20)
 X3 = 20.0
 LK = None
-for i in range(7):
+for i in range(4):
     col = [(0.75, 0.06, 0.04), (0.03, 0.18, 0.7), (0.85, 0.5, 0.01)][i % 3]
     r_, ms_ = glb('S3_Lockers%d' % i, 'lockers2.glb', (X3 - 3.0 + i * (LK or 1.0), 0.80, 0.0), 1.95, 'z', tintc=col, solid=True)
     if LK is None:
@@ -777,7 +777,7 @@ lids(gB, 1, 1.0); brow(gB, 1, 0)
 breathe(gB, b3, b5 + 20, amp=1.0, period=180)
 lamp_bulbm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0.5
 es = lamp_bulbm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
-for f, v in ((1, 4), (b3 - 1, 4), (b3 + 8, 0.4), (b3 + 22, 0.4), (b3 + 26, 25), (b3 + 40, 12)):
+for f, v in ((1, 3), (b3 + 14, 3), (b3 + 20, 0.6), (b3 + 24, 0.6), (b3 + 28, 25), (b3 + 44, 12)):
     es.default_value = v; es.keyframe_insert('default_value', frame=f)
 for f, v in ((1, 0), (b3 + 22, 0), (b3 + 28, 600), (b3 + 60, 450)):
     or_spot.data.energy = v; or_spot.data.keyframe_insert('energy', frame=f)
@@ -851,7 +851,7 @@ head_turn(g19, b9, 0, 10, 0); head_turn(g19, b9 + 120, 0, 6, 0); head_turn(g19, 
 brow_blink(g19, b9 + 140, up=6, hold=10, ramp=12)
 brow_blink(g19, b9 + 300, up=6, hold=10, ramp=12)
 lids(g19, b9 + 330, 0.2)
-mouth(g19, b9 + 160, 0.2, 0); mouth(g19, b9 + 230, 1.2, 1.2); mouth(g19, END, 1.2, 1.2)
+mouth(g19, b9 + 160, 0.2, 0); mouth(g19, b9 + 230, 1.6, 2.0); mouth(g19, END, 1.6, 2.0)
 heartm = mat('HeartPink', (1.0, 0.15, 0.4), 0.3, emit=(1.0, 0.15, 0.4), estr=3, coat=0.6)
 bubm = mat('Bubble', (0.95, 0.97, 1.0), 0.3, emit=(0.8, 0.9, 1.0), estr=1.2)
 linem = mat('BubbleLine', (0.35, 0.45, 0.65), 0.5)
@@ -890,9 +890,9 @@ for i in range(26):
         o = bubble_mesh('S4_Bubble%02d' % i); sz = random.uniform(0.045, 0.06)
     f0 = b9 + 150 + i * 9
     dur = 170
-    ang = random.uniform(-1, 1)
-    end = spawn + Vector((ang * 0.45, random.uniform(-0.1, 0.25), random.uniform(0.55, 0.9)))
-    start = spawn + Vector((ang * 0.06, 0, 0))
+    ang = random.choice((-1, 1)) * random.uniform(0.45, 1.0)
+    end = spawn + Vector((ang * 0.55, random.uniform(-0.2, 0.0), random.uniform(0.45, 0.85)))
+    start = spawn + Vector((ang * 0.12, 0, 0))
     o.rotation_euler = (0, 0, 0)
     for f, s, p in ((f0 - 1, 0.0001, start), (f0, 0.0001, start), (f0 + 20, sz * 1.15, start.lerp(end, 0.15)), (f0 + 30, sz, start.lerp(end, 0.22)), (f0 + dur, sz, end)):
         o.scale = (s, s, s); o.keyframe_insert('scale', frame=f); o.location = p; o.keyframe_insert('location', frame=f)
