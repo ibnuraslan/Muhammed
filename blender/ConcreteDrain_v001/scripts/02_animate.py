@@ -253,7 +253,9 @@ F6 = B[6][0]
 for f, z in ((1, -0.30), (F6 - 10, -0.30), (F6 + 20, -0.16), (F6 + 150, 0.06), (F6 + 260, 0.16), (FEND, 0.17)): kl(FL, f, (0, 0, z))
 vis(FL, 1, False); vis(FL, F6 - 10, True)
 # rain ripples: 4D noise W keyed
-fm = bpy.data.materials["water_flood"]; fnz = [n for n in fm.node_tree.nodes if n.type == 'TEX_NOISE'][0]; fnz.noise_dimensions = '4D'
+fm = bpy.data.materials["water_flood"]; fpb = fm.node_tree.nodes["Principled BSDF"]
+fpb.inputs["Base Color"].default_value = (0.16, 0.18, 0.13, 1); fpb.inputs["Transmission Weight"].default_value = 0.0; fpb.inputs["Alpha"].default_value = 1.0
+fpb.inputs["Roughness"].default_value = 0.06; fnz = [n for n in fm.node_tree.nodes if n.type == 'TEX_NOISE'][0]; fnz.noise_dimensions = '4D'
 for f, w in ((1, 0.0), (FEND, 60.0)): kv(fnz.inputs["W"], f, w)
 for fc in iter_fcurves(fm.node_tree.animation_data.action): [setattr(k, "interpolation", 'LINEAR') for k in fc.keyframe_points]
 # geysers out of the kerb inlets: short white-water columns pulsing up
@@ -528,8 +530,8 @@ ck(1844, (-4.9, -2.2, 0.3), (-5.0, 0.5, 0.0), 28, 5.6)
 ck(1905, (-4.4, -1.1, 1.25), (-5.0, 3.0, 0.0), 24, 6.0)
 ck(1995, (-5.6, 0.9, 1.05), (-9.5, 4.5, 0.9), 32, 5.6, (-10.2, 4.6, 1.1))
 ck(2085, (-6.6, 2.1, 0.75), (-8.6, 4.3, 0.95), 35, 4.0, (-8.9, 4.4, 1.2))
-ck(FM0 - 30, (-6.3, 2.55, 0.32), (-6.0, 3.05, 0.03), 45, 2.4, (-6.0, 3.05, 0.03))
-ck(FM0 + 50, (-6.18, 2.72, 0.22), (-6.0, 3.05, 0.02), 55, 2.4, (-6.0, 3.05, 0.03))
+ck(FM0 - 30, (-6.32, 2.62, 0.42), (-6.0, 3.05, 0.17), 45, 2.8, (-6.0, 3.05, 0.17))
+ck(FM0 + 50, (-6.2, 2.78, 0.34), (-6.0, 3.05, 0.17), 55, 2.8, (-6.0, 3.05, 0.17))
 ck(FM0 + 110, (-6.4, 2.2, 0.75), (-7.4, 4.0, 1.3), 28, 4.0, (-7.6, 4.2, 1.4))
 ck(b6[1], (-5.0, 5.8, 2.4), (-2.0, 13.0, 1.4), 28, 5.6)
 # beat 7: the notice hand-over, the notice macro, her face, then the LED fine sign ticking up

@@ -321,7 +321,7 @@ print("WB dims", tuple(wb.dimensions))
 # ------------------------------------------------------------------ characters (MPFB, real MakeHuman garments)
 EB = "eyebrow001/eyebrow001.mhclo"
 for m_ in bpy.data.materials: m_.use_fake_user = True      # MPFB purges orphan data when it builds a human
-SHE, SHE_B = human("Ruth", 0.0, 0.78, {"caucasian": 0.9, "asian": 0.05, "african": 0.05}, "bob01/bob01.mhclo",
+SHE, SHE_B = human("Ruth", 0.0, 0.78, {"caucasian": 0.9, "asian": 0.05, "african": 0.05}, "ponytail01/ponytail01.mhclo",
                    "old_caucasian_female/old_caucasian_female.mhmat", "eyebrow010/eyebrow010.mhclo", height=0.45, weight=0.55,
                    muscle=0.45, clothes=["female_casualsuit01/female_casualsuit01.mhclo", "shoes01/shoes01.mhclo"])
 NB, NB_B = human("Neighbour", 1.0, 0.5, {"african": 0.75, "caucasian": 0.2, "asian": 0.05}, "short01/short01.mhclo",
@@ -349,7 +349,15 @@ def tint_kw(rig, kw, mult):
     for c in rig.children:
         if c.type == 'MESH' and any(k in c.name.lower() for k in kw):
             for m in c.data.materials: tint(m, mult)
-tint_kw(SHE, ("bob", "eyebrow"), (1.9, 1.85, 1.8))          # silver hair
+# silver hair: desaturate + lift the hair and brow textures (keeps the strand shading)
+for c in SHE.children:
+    if c.type == 'MESH' and any(k in c.name.lower() for k in ("ponytail", "eyebrow")):
+        for m in c.data.materials:
+            nt_ = m.node_tree
+            for nd in [n for n in nt_.nodes if n.type == 'TEX_IMAGE' and n.image and "diffuse" in n.image.name.lower()]:
+                for lk in list(nd.outputs['Color'].links):
+                    hs_ = nt_.nodes.new("ShaderNodeHueSaturation"); hs_.inputs["Saturation"].default_value = 0.08; hs_.inputs["Value"].default_value = 2.6
+                    nt_.links.new(nd.outputs['Color'], hs_.inputs['Color']); nt_.links.new(hs_.outputs['Color'], lk.to_socket)
 tint_kw(SHE, ("casualsuit",), (0.55, 0.85, 1.35))            # dusty blue
 tint_kw(NB, ("casualsuit",), (1.35, 0.55, 0.5))              # red
 tint_kw(OF, ("worksuit",), (1.6, 0.85, 0.2))                 # hi-vis orange city coverall
@@ -374,7 +382,6 @@ ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(NOTICE_
 p.inputs["Roughness"].default_value = 0.55; p.inputs["Subsurface Weight"].default_value = 0.0
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); NOTICE = bpy.context.active_object; NOTICE.name = "Notice"
 NOTICE.scale = (0.216, 0.302, 1); bpy.ops.object.transform_apply(scale=True)
-so = NOTICE.modifiers.new("th", 'SOLIDIFY'); so.thickness = 0.0006
 NOTICE.data.materials.append(nm_); to_col(NOTICE, C_PROP)
 # LED fine sign on a trailer at the kerb by her lawn (faces her porch / the street diagonal)
 sign_m = mat("sign_body", (0.95, 0.55, 0.05), rough=0.45); panel_m = mat("sign_panel", (0.01, 0.01, 0.012), rough=0.35)
