@@ -75,7 +75,7 @@ def lock2(f):
     """the driver through the open window, tracking with Car2 (locked to the car root: the body's nose dive shows), then up
     over the hood to the design eye"""
     M = car_matrix(CAR2, CAR2B, f, with_pitch=False)
-    head = Vector((-0.34, -0.30, 1.12))
+    head = Vector(sc["EYE2_L"]) + Vector((0, 0.0, -0.03))
     k = [(FT("B5b_think", -0.4), Vector((-1.40, 0.70, 1.20)), head, 40.0),
          (FT("B5c_slow", 0.0), Vector((-1.30, 0.40, 1.22)), head, 40.0),
          (FT("B5c_slow", 1.2), Vector((-1.25, 1.10, 1.30)), Vector((-0.30, 0.0, 1.05)), 32.0),

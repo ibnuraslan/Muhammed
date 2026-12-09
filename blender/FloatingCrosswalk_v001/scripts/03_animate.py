@@ -17,8 +17,8 @@ O = bpy.data.objects
 sc = bpy.context.scene
 sc.frame_start, sc.frame_end = 1, FRAME_END
 # speed: meshes are not evaluated while keying (only armatures/empties matter); restored before saving
-_HIDDEN = [(o, o.hide_viewport) for o in O if o.type in ('MESH', 'CURVE')]
-for o, _ in _HIDDEN: o.hide_viewport = True
+_HIDDEN = [(o.name, o.hide_viewport) for o in O if o.type in ('MESH', 'CURVE')]
+for n_, _ in _HIDDEN: O[n_].hide_viewport = True
 import time as _time; _T0 = _time.time()
 for o in O:
     for m in getattr(o, "modifiers", []):
@@ -264,7 +264,7 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
         key_basis(roller, f, M)
         axis = (M.to_3x3() @ Vector((0, 1, 0))).normalized()
         down = (M.to_3x3() @ Vector((0, 0, -1))).normalized()
-        cR = M @ Vector((0, 0.12, 0)); cL = M @ Vector((0, 0.56, 0))
+        cR = M @ Vector((0, 0.12, 0)); cL = M @ Vector((0, 0.46, 0))
         hip = foot + Vector((0, 0, 0.95))
         poR = cR - lf * 0.30 + Vector((0, 0, -0.35)) - fw * 0.25; poL = cL + lf * 0.40 + Vector((0, 0, -0.30))
         if f == f0:
@@ -364,7 +364,7 @@ def seat_driver(rig, car_root, car_body, prefix):
     log(rig.name, "steering wheel centre (car-local)", cen_l, "normal", nrm, "rim r", round(rad, 3))
     UPW = (Vector((0, 0, 1)) - nrm * nrm.z).normalized(); RTW = UPW.cross(nrm).normalized()
     if RTW.x < 0: RTW = -RTW
-    SEAT_L = Vector((-0.34, -0.32, 0.56))
+    SEAT_L = Vector((-0.34, -0.08, 0.33))
     def pose(f, lean=0.0, head=(0.0, 0.0), clench=1.0):
         HD.key_root(f, Vector((SEAT_L.x, SEAT_L.y, SEAT_L.z + 0.10)), yaw=180.0, flex=-14.0 + lean)
         key_spine(CD, f, flex=6.0 + lean * 0.5)
@@ -400,6 +400,7 @@ key_face(DRV, FT("B5b_think", 2.8), brow=0.8, jaw=0.25)
 key_face(DRV, F2_STOP + 30, brow=0.3, jaw=0.05)
 key_face(DRV, F2_STOP + 120, smile=0.25, brow=0.2)
 blinks(DRV, [F_DRV0 + 30, FT("B5b_think", 3.0), F2_STOP + 60, F2_STOP + 230, F2_STOP + 420])
+fs(FT("B5b_think", 1.0)); sc["EYE2_L"] = list((Wh(DRV, "eye.L") + Wh(DRV, "eye.R")) / 2); log("Driver eye car-local", sc["EYE2_L"])
 DRV.parent = CAR2B; DRV.matrix_parent_inverse = Matrix.Translation(-PIV)
 
 # ---- the blue car's driver: only his arms and hands are seen (the opening POV is his eyes); his head is masked out
@@ -449,8 +450,8 @@ for i, p in enumerate(puffs):
         for kp in fc.keyframe_points:
             if kp.co.x < fb - 0.5: kp.interpolation = 'CONSTANT'
 
-for o, hv in _HIDDEN:
-    if o.name in O: o.hide_viewport = hv
+for n_, hv in _HIDDEN:
+    if n_ in O: O[n_].hide_viewport = hv
 log("anim seconds", round(_time.time() - _T0))
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 json.dump(dict(car1_stop=F1_STOP, car2_in=F2_IN, car2_stop=F2_STOP, car2_go=F2_GO, ys1={k: ys1[k] for k in (1, F1_STOP)},
