@@ -169,7 +169,7 @@ for f in range(BITE_F0, BITE_F1 + 1, 3):
     for leg in ("HL", "HR"): P[Dog.LEGS[leg][0]] = 22; P[Dog.LEGS[leg][1]] = -45; P[Dog.LEGS[leg][2]] = 40   # reared up on the hind legs
     for leg in ("FL", "FR"): P[Dog.LEGS[leg][1]] = 45; P[Dog.LEGS[leg][2]] = -60
     DOG_BITE_KEYS.append(f)
-    dk(f, BITE_AT, 125, P, pitch=24)        # root solved later so the mouth is on the sleeve
+    dk(f, BITE_AT, 125, P, pitch=34)        # root solved later so the mouth is on the sleeve
 # B6 (994-1193): release, back off one step, crouch and snarl at the two of them
 GUARD6 = nest(0.35, -0.25)
 for f in range(994, 1194, 6):
@@ -211,17 +211,19 @@ for f in range(1322, GRAB_F - 7):
     neck_pose(P, 12, 10, -18); ears(P, 1.0); jaw(P, 0.45); tail(P, up=-5)
     dk(f, V((pos.x, pos.y, 0.03 + bob)), math.degrees(math.atan2(d_.x, -d_.y)), P, pitch=pit)
 for f in range(GRAB_F - 6, GRAB_F + 51, 3):        # the leap + grab: the root is solved to the runner's sleeve
-    P = stand_pose(); neck_pose(P, 15, 10, -8, yaw=8 * math.sin(f * 0.6)); ears(P, 1.0); jaw(P, 0.38); tail(P, up=-10)
+    P = stand_pose(); neck_pose(P, 38, 28, 12, yaw=8 * math.sin(f * 0.6)); ears(P, 1.0); jaw(P, 0.38); tail(P, up=-10)
     for leg in ("HL", "HR"): P[Dog.LEGS[leg][0]] = -15; P[Dog.LEGS[leg][1]] = -20; P[Dog.LEGS[leg][2]] = 25
-    DOG_BITE_KEYS.append(f); dk(f, CATCH_AT, DRAG_HEAD, P, pitch=-4)
+    for leg in ("FL", "FR"): P[Dog.LEGS[leg][1]] = 30; P[Dog.LEGS[leg][2]] = -45; P[Dog.LEGS[leg][3]] = 30
+    DOG_BITE_KEYS.append(f); dk(f, CATCH_AT, DRAG_HEAD, P, pitch=-12)
 # B9 (1519-1693): drag him back toward the nest, walking backwards
 DRAG_DIR = (NC - RUN_END_V); DRAG_DIR.z = 0; DRAG_DIR.normalize()
 DRAG_HEAD = math.degrees(math.atan2(-DRAG_DIR.x, DRAG_DIR.y))     # facing away from the nest (toward the runner)
 for f in range(1522, 1692, 3):
     P, bob = walk_pose(-(f - 1522) / 34.0, 0.75)
-    neck_pose(P, 22, 14, -6, yaw=5 * math.sin(f * 0.4)); ears(P, 0.9); jaw(P, 0.38); tail(P, up=-8)
+    neck_pose(P, 40, 30, 14, yaw=5 * math.sin(f * 0.4)); ears(P, 0.9); jaw(P, 0.38); tail(P, up=-8)
+    for leg in ("FL", "FR"): P[Dog.LEGS[leg][1]] = P.get(Dog.LEGS[leg][1], 0) + 25; P[Dog.LEGS[leg][2]] = P.get(Dog.LEGS[leg][2], 0) - 35
     for leg in ("HL", "HR"): P[Dog.LEGS[leg][0]] = P.get(Dog.LEGS[leg][0], 0) - 10
-    DOG_BITE_KEYS.append(f); dk(f, CATCH_AT, DRAG_HEAD, P, pitch=-6)
+    DOG_BITE_KEYS.append(f); dk(f, CATCH_AT, DRAG_HEAD, P, pitch=-12)
 # B10 (1694-1843): he lets go, limps two steps (favouring the right foreleg), winces, lifts his head
 LIMP0 = None   # set after the drag is solved
 # B11 (1844-2143): standing guard, barking; the eye push at the end
@@ -417,7 +419,7 @@ def hand_spec(nm, f, s_, kind, kw):
     elif kind == "guard":
         palm_key(nm, f, s_, ch + F_ * 0.36 + UP * 0.16 + OUTW * 0.12, F_, (UP + OUTW * 0.2).normalized(), sh + OUTW * 0.4 - UP * 0.4, "open_alarm")
     elif kind == "fend":
-        palm_key(nm, f, s_, sh + F_ * 0.46 - UP * 0.06 + OUTW * 0.22, -OUTW, F_, sh + OUTW * 0.45 - UP * 0.35, "relaxed")
+        palm_key(nm, f, s_, sh + F_ * 0.46 - UP * 0.20 + OUTW * 0.22, -OUTW, F_, sh + OUTW * 0.45 - UP * 0.35, "relaxed")
     elif kind == "hang":
         palm_key(nm, f, s_, hip + OUTW * 0.13 - UP * 0.16 + F_ * 0.04, -OUTW, (-UP + F_ * 0.15).normalized(), sh + OUTW * 0.3 - F_ * 0.3, "relaxed")
     elif kind == "up":
@@ -598,7 +600,8 @@ errs = []
 for f in sorted(DOG_BITE_KEYS):
     nm = "Gunner" if f < 1300 else "Runner"
     errs.append(solve_dog_root(f, forearm_point(nm, "R", 0.62)))
-log("BITE solve max err mm", round(max(errs) * 1000, 1), "mean", round(sum(errs) / len(errs) * 1000, 1))
+eg = [e_ for f_, e_ in zip(sorted(DOG_BITE_KEYS), errs) if f_ < 1300]; er = [e_ for f_, e_ in zip(sorted(DOG_BITE_KEYS), errs) if f_ >= 1300]
+log("BITE gunner max/mean mm", round(max(eg) * 1000), round(sum(eg) / len(eg) * 1000), "runner max/mean mm", round(max(er) * 1000), round(sum(er) / len(er) * 1000))
 
 # ================================================================== paw IK: planted feet during the gallop (director note 3)
 FEET = {"FL": "front_foot.L_20", "FR": "front_foot.R_25", "HL": "foot.L_38", "HR": "foot.R_42"}
@@ -609,7 +612,7 @@ for f in run_frames:
     sc.frame_set(f)
     for k, b in FEET.items(): FK[k][f] = DRIG.matrix_world @ DRIG.pose.bones[b].tail
 sc.frame_set(1)
-HFOOT = {k: min(FK[k][f].z for f in run_frames) for k in FEET}
+HFOOT = {k: max(0.03, min(FK[k][f].z for f in run_frames)) for k in FEET}
 IKT = {}
 for k, b in FEET.items():
     e = bpy.data.objects.new("IK_paw_" + k, None); bpy.data.collections["CHARACTERS"].objects.link(e); e.empty_display_size = 0.05
@@ -878,10 +881,11 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (500,  "W", (0.40, -55.0, 0.95), "W", (0.10, -63.0, 0.70), 24),
     (528,  "W", (0.40, -58.9, 0.80), "W", (-0.5, -61.3, 1.05), 22),
     (552,  "W", (0.75, -60.3, 1.75), "W", (0.2, -62.8, 0.7), 22),
-    (585,  "W", (1.75, -63.05, 0.55), "W", (0.30, -60.2, 1.10), 22),
-    (680,  "W", (1.85, -63.25, 0.45), "W", (1.10, -59.4, 1.35), 22),
-    (720,  "W", (1.95, -63.35, 0.42), "HEAD", (0.0, 0.0, 0.0), 22),
-    (768,  "W", (1.90, -63.15, 0.60), "HEAD", (0.0, 0.3, 0.1), 22),
+    (590,  "W", (2.40, -60.6, 1.90), "W", (0.6, -62.0, 0.9), 22),
+    (640,  "W", (4.10, -61.0, 1.05), "W", (1.0, -59.4, 1.10), 24),
+    (700,  "W", (4.20, -61.3, 1.00), "HEAD", (0.0, 0.0, 0.0), 24),
+    (735,  "W", (4.00, -61.6, 1.15), "HEAD", (0.0, 0.0, 0.0), 24),
+    (768,  "W", (2.70, -61.8, 1.65), "HEAD", (0.0, 0.0, 0.0), 24),
     (810,  "MIDP", (0.0, -0.35, 0.05), "MID", (0.0, 0.0, -0.05), 26),
     (900,  "MIDP", (0.0, 0.05, 0.10), "MID", (0.0, 0.0, -0.05), 28),
     (975,  "MIDP", (0.0, 0.35, 0.15), "MID", (0.0, 0.0, 0.0), 28),
@@ -900,9 +904,9 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (1880, "DOGL", (-1.0, 1.0, 0.25), "HEAD", (0.0, 0.0, -0.15), 24),
     (1980, "DOGL", (0.6, 1.5, 0.20), "HEAD", (0.0, 0.0, -0.10), 24),
     (2060, "DOGL", (1.3, 0.5, 0.45), "HEAD", (0.0, 0.0, -0.05), 26),
-    (2115, "EYEL", (0.30, 0.18, 0.04), "EYE", (0.0, 0.0, 0.0), 40),
-    (2143, "EYEL", (0.11, 0.06, 0.01), "EYE", (0.0, 0.0, 0.0), 50),
-    (2144, "EYEL", (0.11, 0.06, 0.01), "EYE", (0.0, 0.0, 0.0), 50),
+    (2115, "EYEL", (0.34, 0.20, 0.04), "EYE", (0.0, 0.0, 0.0), 40),
+    (2143, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
+    (2144, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
     (2175, "EYEL", (0.55, 0.45, 0.10), "EYE", (-0.1, 0.0, -0.05), 40),
     (2215, "W", tuple(CER + V((0.95, -2.7, 0.95))), "W", tuple(CER + V((0.0, 0.9, 1.0))), 28),
     (2252, "CHEST", (0.30, -0.70, 0.18), "CHEST", (0.0, 0.0, 0.0), 35),
@@ -928,8 +932,8 @@ CAM.data.dof.use_dof = True; CAM.data.dof.focus_object = TGT; CAM.data.dof.apert
 CAM.data.clip_start = 0.02; CAM.data.clip_end = 900
 lens_f = pchip([(k[0], float(k[5])) for k in SH])
 # QUALITY BAR / director note 1: shallow depth of field on the close-ups (B5, B10, B11, the medal); f/8 on the wides
-fstop_f = pchip([(1, 8.0), (760, 8.0), (790, 2.8), (985, 2.8), (1010, 8.0), (1690, 8.0), (1720, 2.4), (2090, 2.4), (2110, 5.6),
-                 (2190, 5.6), (2215, 8.0), (2232, 2.8), (2275, 2.8), (2295, 8.0), (2400, 8.0), (2440, 2.8), (2455, 2.8)])
+fstop_f = pchip([(1, 8.0), (760, 8.0), (790, 2.8), (985, 2.8), (1010, 8.0), (1690, 8.0), (1720, 2.4), (2090, 2.4), (2110, 11.0),
+                 (2190, 11.0), (2215, 8.0), (2232, 2.8), (2275, 2.8), (2295, 8.0), (2400, 8.0), (2440, 2.8), (2455, 2.8)])
 segs = [[]]
 for k in SH:                          # the teleport splits the camera path into two catmull segments
     if k[0] == TP: segs.append([])
