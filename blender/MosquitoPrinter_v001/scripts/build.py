@@ -352,13 +352,13 @@ setmat(bedtex, pbr('BedMetal', 'metal_plate', scale=0.02, tint=(0.85, 0.9, 1.0),
 
 # ---------------------------------------------------------------- the mosquito tube (hollow, ringed chitin)
 L_TUBE = 2.25; RB, RT = 0.050, 0.026
-def tube_profile(n=90, ring=True, coat=0.0):
+def tube_profile(n=360):
     outer, inner = [], []
     for i in range(n + 1):
-        t = i / n; rr = lerp(RB, RT, t ** 0.8) + coat
-        if ring and coat == 0: rr *= 1 + 0.07 * max(0, math.sin(t * 46 * math.pi)) ** 6
+        t = i / n; r0 = lerp(RB, RT, t ** 0.8)
+        ring = max(0, math.sin(t * 46 * math.pi)) ** 6
         z = -L_TUBE * t
-        outer.append((rr, z)); inner.append((rr * (0.56 if coat == 0 else 0.0) + (0.0 if coat == 0 else lerp(RB, RT, t ** 0.8) * 1.0), z))
+        outer.append((r0 * (1 + 0.07 * ring), z)); inner.append((r0 * 0.56 * (1 - 0.16 * ring), z))
     return outer, inner
 out_p, in_p = tube_profile()
 prof = out_p + list(reversed(in_p))
@@ -368,6 +368,12 @@ b.inputs['Base Color'].default_value = (0.42, 0.16, 0.05, 1); b.inputs['Roughnes
 b.inputs['Subsurface Weight'].default_value = 0.6; b.inputs['Subsurface Radius'].default_value = (1.0, 0.45, 0.15)
 b.inputs['Subsurface Scale'].default_value = 0.03; b.inputs['Coat Weight'].default_value = 0.5
 b.inputs['Sheen Weight'].default_value = 0.4; b.inputs['Sheen Tint'].default_value = (1.0, 0.7, 0.4, 1)
+tcz = nt.nodes.new('ShaderNodeTexCoord'); sxz = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tcz.outputs['Object'], sxz.inputs[0])
+rb = nt.nodes.new('ShaderNodeMath'); rb.operation = 'MULTIPLY'; rb.inputs[1].default_value = 46 * math.pi / L_TUBE * 0.5
+nt.links.new(sxz.outputs['Z'], rb.inputs[0]); sn = nt.nodes.new('ShaderNodeMath'); sn.operation = 'SINE'; nt.links.new(rb.outputs[0], sn.inputs[0])
+ab_ = nt.nodes.new('ShaderNodeMath'); ab_.operation = 'ABSOLUTE'; nt.links.new(sn.outputs[0], ab_.inputs[0])
+cr_ = nt.nodes.new('ShaderNodeMix'); cr_.data_type = 'RGBA'; cr_.inputs[6].default_value = (0.16, 0.05, 0.015, 1); cr_.inputs[7].default_value = (0.55, 0.24, 0.07, 1)
+nt.links.new(ab_.outputs[0], cr_.inputs['Factor']); nt.links.new(cr_.outputs[2], b.inputs['Base Color'])
 nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 60; bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.25
 bp.inputs['Distance'].default_value = 0.002
 nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
@@ -605,51 +611,21 @@ bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, ra
 for p in BEAD.data.polygons: p.use_smooth = True
 setmat(BEAD, inkm); BEAD.parent = TUBE; BEAD.location = (0, 0, -L_TUBE - 0.008)
 
-# ---------------------------------------------------------------- mosquitoes (Anastacio Games, CC BY; rig from MosquitoDoctor)
-MSCALE = 500.0
-def load_mosquito(tag):
-    with bpy.data.libraries.load(os.path.join(ASSETS, 'mosq_src.blend')) as (a, b): b.objects = list(a.objects)
-    objs = [o for o in b.objects if o]
+# ---------------------------------------------------------------- mosquitoes: our procedural stylized Aedes (mosquito.py)
+sys.path.insert(0, HERE)
+import mosquito as MQ
+def make_mosquito(tag):
     col = bpy.data.collections.new('Mosquito' + tag); sc.collection.children.link(col)
-    for o in objs: col.objects.link(o)
-    root = next(o for o in objs if o.name.startswith('Mosquito') and o.type == 'EMPTY' and o.parent is None)
-    rig = next(o for o in objs if o.type == 'ARMATURE')
-    root.animation_data_clear(); rig.animation_data_clear()
-    for pb in rig.pose.bones:
-        pb.rotation_mode = 'XYZ'; pb.rotation_euler = (0, 0, 0); pb.location = (0, 0, 0)
-    for o in objs:
-        if o.type == 'MESH' and (o.name.startswith('MQ_Gut')): o.hide_render = o.hide_viewport = True
-        if o.type == 'EMPTY' and o.hide_render and o is not root: pass
-    root.name = 'Mosquito' + tag; rig.name = 'MosqRig' + tag; root.rotation_mode = 'XYZ'
-    root.scale = (MSCALE,) * 3
-    meshes = {o.name.split('.')[0]: o for o in objs if o.type == 'MESH'}
-    return root, rig, col, meshes
-M_LIVE, RIG_LIVE, COL_LIVE, MS_LIVE = load_mosquito('Live')
-M_SPEC, RIG_SPEC, COL_SPEC, MS_SPEC = load_mosquito('Spec')
-# materials: deep black chitin with silver-white Aedes bands, iridescent wings (rebuilt for macro)
-for m in bpy.data.materials:
-    if not m.use_nodes: continue
-    b = m.node_tree.nodes.get('Principled BSDF')
-    if not b: continue
-    if m.name.startswith('MQ_WingMat'):
-        b.inputs['Base Color'].default_value = (0.75, 0.85, 0.95, 1); b.inputs['Roughness'].default_value = 0.08
-        b.inputs['Transmission Weight'].default_value = 0.85; b.inputs['Alpha'].default_value = 0.55
-        b.inputs['Thin Film Thickness'].default_value = 420; b.inputs['Thin Film IOR'].default_value = 1.45
-    elif m.name.startswith('MQ_BodyMat'):
-        b.inputs['Roughness'].default_value = 0.32; b.inputs['Coat Weight'].default_value = 0.5
-        b.inputs['Sheen Weight'].default_value = 0.6; b.inputs['Sheen Tint'].default_value = (0.75, 0.85, 1.0, 1)
-    elif m.name.startswith('MQ_ProbMat') or m.name.startswith('MQ_HeadMat'):
-        b.inputs['Base Color'].default_value = (0.05, 0.035, 0.03, 1); b.inputs['Roughness'].default_value = 0.3
-        b.inputs['Coat Weight'].default_value = 0.5
-    elif m.name.startswith('MQ_BristleMat'):
-        b.inputs['Base Color'].default_value = (0.08, 0.06, 0.05, 1); b.inputs['Roughness'].default_value = 0.4
-# local proboscis geometry (rig space at scale 1000 → ×0.5): base (0,1.254,-0.208), tip (0,2.442,-2.124) from the root
-PROB_BASE_L = V(0, 2.5083, -0.4162) * (MSCALE / 1000); PROB_TIP_L = V(0, 4.8843, -4.2482) * (MSCALE / 1000)
-FEET_Z = 4.7187 * (MSCALE / 1000)
+    root, parts = MQ.build(tag, col)
+    return root, parts, col
+M_LIVE, P_LIVE, COL_LIVE = make_mosquito('Live')
+M_SPEC, P_SPEC, COL_SPEC = make_mosquito('Spec')
+PROB_BASE_L = MQ.PROB_BASE; PROB_TIP_L = MQ.PROB_TIP
+FEET_Z = MQ.FEET_Z
 # specimen: standing on the slide, facing +x
 SPEC_POS = V(-22.0, 48.0, ZS + FEET_Z)
 M_SPEC.location = SPEC_POS; M_SPEC.rotation_euler = (0, 0, math.radians(-90))
-MS_SPEC['MQ_Proboscis'].hide_render = MS_SPEC['MQ_Proboscis'].hide_viewport = True   # replaced by the real hollow tube
+P_SPEC['proboscis'].hide_render = P_SPEC['proboscis'].hide_viewport = True   # replaced by the real hollow tube
 bpy.context.view_layer.update()
 Rspec = M_SPEC.matrix_world.to_3x3().normalized()
 PB_W = SPEC_POS + Rspec @ PROB_BASE_L; PT_W = SPEC_POS + Rspec @ PROB_TIP_L
@@ -686,13 +662,15 @@ vo2 = nt.nodes.new('ShaderNodeTexVoronoi'); vo2.inputs['Scale'].default_value = 
 cr = nt.nodes.new('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = 0.0; cr.inputs['From Max'].default_value = 0.18
 cr2 = nt.nodes.new('ShaderNodeMapRange'); cr2.inputs['From Min'].default_value = 0.0; cr2.inputs['From Max'].default_value = 0.05
 mx = nt.nodes.new('ShaderNodeMath'); mx.operation = 'MINIMUM'
-bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.7; bp.inputs['Distance'].default_value = 0.08
+bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.0; bp.inputs['Distance'].default_value = 0.15
+tck = nt.nodes.new('ShaderNodeTexCoord'); vo.inputs['Scale'].default_value = 3.0; vo2.inputs['Scale'].default_value = 0.9
+for n_ in (vo, vo2): nt.links.new(tck.outputs['Object'], n_.inputs['Vector'])
 nt.links.new(vo.outputs['Distance'], cr.inputs['Value']); nt.links.new(vo2.outputs['Distance'], cr2.inputs['Value'])
 nt.links.new(cr.outputs[0], mx.inputs[0]); nt.links.new(cr2.outputs[0], mx.inputs[1]); nt.links.new(mx.outputs[0], bp.inputs['Height'])
 nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
 rn = nt.nodes.new('ShaderNodeTexNoise'); rn.inputs['Scale'].default_value = 0.4; rmr = nt.nodes.new('ShaderNodeMapRange')
 rmr.inputs['To Min'].default_value = 0.3; rmr.inputs['To Max'].default_value = 0.55
-nt.links.new(rn.outputs['Fac'], rmr.inputs['Value']); nt.links.new(rmr.outputs[0], b.inputs['Roughness'])
+nt.links.new(rn.outputs['Fac'], rmr.inputs['Value']); nt.links.new(tck.outputs['Object'], rn.inputs['Vector']); nt.links.new(rmr.outputs[0], b.inputs['Roughness'])
 setmat(SKIN_O, skm)
 # dimple where the proboscis enters (GN, keyed depth)
 def dimple_gn():
@@ -954,40 +932,39 @@ for fc in all_fcurves(TUBE):
 print('tube at grip', spec_m.translation, (eval_obj(TW, T_GRIP) @ REL_TW).translation)
 
 # ---------------------------------------------------------------- live mosquito: the bite (B01), hidden, then lands beside the nozzle (B11)
-def pose(rig, f, bone, rot):
-    pb = rig.pose.bones[bone]; pb.rotation_mode = 'XYZ'; pb.rotation_euler = rot; pb.keyframe_insert('rotation_euler', frame=f)
-WINGS = ('asa_e_Armature_PERNILONGO', 'asa_d_Armature_PERNILONGO')
-ABD = 'bunda_Armature_PERNILONGO'
-def wings_flap(rig, f0, f1, amp=1.1):
-    for f in range(f0, f1 + 1, 2):
-        s = 1 if ((f - f0) // 2) % 2 == 0 else -1
-        pose(rig, f, WINGS[0], (0, 0, s * amp * 0.5)); pose(rig, f, WINGS[1], (0, 0, -s * amp * 0.5))
-def wings_rest(rig, f):
-    pose(rig, f, WINGS[0], (0, 0, 0)); pose(rig, f, WINGS[1], (0, 0, 0))
+def wings_flap(parts, f0, f1): MQ.wings_flap(parts, f0, f1)
+def wings_rest(parts, f): MQ.wings_rest(parts, f)
+def antennae(parts, f0, f1, amp=0.08, step=18):
+    for f in range(f0, f1, step):
+        for side, sg in (('antL', 1), ('antR', -1)):
+            o = parts[side]; o.rotation_euler = (amp * math.sin(f * 0.3), 0, sg * amp * math.cos(f * 0.2)); o.keyframe_insert('rotation_euler', frame=f)
 # bite: pitched nose-down around the feet so the proboscis sinks 0.4 mm into the skin, abdomen pulses
 M_LIVE.rotation_mode = 'XYZ'
 face_x = math.radians(-90)
-key(M_LIVE, 1, loc=LIVE_ON_SKIN + V(0, 0, -0.12), rot=(math.radians(-5), 0, face_x))
-key(M_LIVE, 40, loc=LIVE_ON_SKIN + V(0.03, 0, -0.2), rot=(math.radians(-7), 0, face_x))
-key(M_LIVE, 85, loc=LIVE_ON_SKIN + V(0.05, 0, -0.22), rot=(math.radians(-7.5), 0, face_x))
+key(M_LIVE, 1, loc=LIVE_ON_SKIN + V(0, 0, -0.1), rot=(0, 0, face_x))
+key(M_LIVE, 40, loc=LIVE_ON_SKIN + V(0.03, 0, -0.14), rot=(0, 0, face_x))
+key(M_LIVE, 85, loc=LIVE_ON_SKIN + V(0.05, 0, -0.15), rot=(0, 0, face_x))
+HP = P_LIVE['head']; HP.rotation_mode = 'XYZ'
+for f, a in ((1, -10), (40, -12.5), (85, -13), (97, 0), (140, 0)):
+    HP.rotation_euler = (math.radians(a), 0, 0); HP.keyframe_insert('rotation_euler', frame=f)
 key(M_LIVE, 100, loc=LIVE_ON_SKIN + V(-0.05, 0, 0.15), rot=(0, 0, face_x))       # yanks the proboscis out
 key(M_LIVE, 118, loc=LIVE_ON_SKIN + V(-1.0, 0, 3.0), rot=(math.radians(8), 0, face_x))
 key(M_LIVE, 128, loc=LIVE_ON_SKIN + V(-5.5, -2.2, 10.5), rot=(math.radians(14), 0, face_x - 0.4))
 key(M_LIVE, 140, loc=LIVE_ON_SKIN + V(-12.0, -5.0, 22.0), rot=(math.radians(16), 0, face_x - 0.5))
 dimple(1, 0.1); dimple(40, 0.16); dimple(85, 0.18); dimple(98, 0.0); dimple(104, -0.06); dimple(112, 0.0)
+ab = P_LIVE['abdomen']
 for f in range(1, 100, 14):
-    pb = RIG_LIVE.pose.bones[ABD]; pb.scale = (1, 1, 1); pb.keyframe_insert('scale', frame=f)
-    pb.scale = (1.06, 1.06, 1.06); pb.keyframe_insert('scale', frame=f + 7)
-wings_rest(RIG_LIVE, 1); wings_rest(RIG_LIVE, 92); wings_flap(RIG_LIVE, 94, 142)
-for a, b2 in (('antena_d_Armature_PERNILONGO', 0.08), ('antena_e_Armature_PERNILONGO', -0.08)):
-    for f in range(1, 140, 18): pose(RIG_LIVE, f, a, (b2 * math.sin(f * 0.3), 0, b2 * math.cos(f * 0.2)))
+    ab.scale = (1, 1, 1); ab.keyframe_insert('scale', frame=f)
+    ab.scale = (1.08, 1.0, 1.1); ab.keyframe_insert('scale', frame=f + 7)
+wings_rest(P_LIVE, 1); wings_rest(P_LIVE, 92); wings_flap(P_LIVE, 94, 142)
+antennae(P_LIVE, 1, 140)
 for o in [M_LIVE] + list(M_LIVE.children_recursive):
-    if o.type in ('MESH',) and not o.name.startswith('MQ_Gut'):
+    if o.type in ('MESH',):
         vis(o, 1, True); vis(o, 141, False); vis(o, b11s, True)
 for o in list(SKIN.objects):
     vis(o, 1, True); vis(o, 160, False)
 # B11: flies in and lands on the slide beside the nozzle, facing the needle
-LAND = V(-3.6, 47.4, ZS + FEET_Z)
+LAND = V(-6.0, 49.0, ZS + FEET_Z)
 key(M_LIVE, b11s, loc=LAND + V(-10, 6, 11.5), rot=(math.radians(12), 0, face_x + 0.6))
 key(M_LIVE, b11s + 35, loc=LAND + V(-5.5, 3.5, 6.5), rot=(math.radians(10), 0, face_x + 0.35))
 key(M_LIVE, b11s + 70, loc=LAND + V(-2.0, 0.6, 2.2), rot=(math.radians(6), 0, face_x + 0.15))
@@ -996,16 +973,15 @@ key(M_LIVE, b11s + 105, loc=LAND, rot=(0, 0, face_x))
 key(M_LIVE, b12s + 105, loc=LAND, rot=(0, 0, face_x))
 key(M_LIVE, b12s + 125, loc=LAND + V(-1.0, -0.5, 3.0), rot=(math.radians(10), 0, face_x - 0.2))
 key(M_LIVE, b12s + 175, loc=LAND + V(-25, -40, 60), rot=(math.radians(16), 0, face_x - 0.8))
-wings_flap(RIG_LIVE, b11s, b11s + 96); wings_rest(RIG_LIVE, b11s + 100); wings_rest(RIG_LIVE, b12s + 100)
-wings_flap(RIG_LIVE, b12s + 104, b12s + 178)
-for a, b2 in (('antena_d_Armature_PERNILONGO', 0.1), ('antena_e_Armature_PERNILONGO', -0.1)):
-    for f in range(b11s, b12s + 180, 15): pose(RIG_LIVE, f, a, (b2 * math.sin(f * 0.3), 0, b2 * math.cos(f * 0.25)))
+wings_flap(P_LIVE, b11s, b11s + 96); wings_rest(P_LIVE, b11s + 100); wings_rest(P_LIVE, b12s + 100)
+wings_flap(P_LIVE, b12s + 104, b12s + 178)
+antennae(P_LIVE, b11s, b12s + 180, 0.1, 15)
 for o in [M_LIVE] + list(M_LIVE.children_recursive):
-    if o.type == 'MESH' and not o.name.startswith('MQ_Gut'): vis(o, b12s + 176, False)
+    if o.type == 'MESH': vis(o, b12s + 176, False)
 set_interp(M_LIVE, 'BEZIER')
 # specimen stays on the slide, hidden once the printer assembles (camera is close on the needle then)
 for o in [M_SPEC] + list(M_SPEC.children_recursive):
-    if o.type == 'MESH' and not o.name.startswith('MQ_Gut') and not o.name.startswith('MQ_Proboscis'):
+    if o.type == 'MESH' and o is not P_SPEC['proboscis']:
         vis(o, 1, True)
 # microscope turret over the slide only during B01–B05
 for o in ms_objs:
@@ -1036,9 +1012,9 @@ def tube_pts(f):
 LP_TIP = LIVE_ON_SKIN + V(PROB_TIP_L.y, 0, PROB_TIP_L.z)          # proboscis tip (facing +x)
 LP_BASE = LIVE_ON_SKIN + V(PROB_BASE_L.y, 0, PROB_BASE_L.z)
 HEADL = LIVE_ON_SKIN + V(1.0, 0, -0.1)
-ck(1, LP_TIP + V(1.3, -2.9, 1.5), LP_TIP + V(-0.55, 0, 0.85), 45, 3.2)
-ck(45, LP_TIP + V(0.8, -1.9, 1.2), LP_TIP + V(-0.2, 0, 0.35), 50, 3.2)
-ck(88, LP_TIP + V(0.9, -1.6, 0.6), LP_TIP + V(-0.15, 0, 0.15), 55, 3.2)
+ck(1, LIVE_ON_SKIN + V(4.5, -2.3, 1.5), LIVE_ON_SKIN + V(2.1, 0, -0.8), 35, 3.2)
+ck(45, LIVE_ON_SKIN + V(4.4, -2.0, 1.0), LIVE_ON_SKIN + V(2.4, 0, -1.05), 40, 3.2)
+ck(88, LIVE_ON_SKIN + V(4.2, -1.75, 0.5), LIVE_ON_SKIN + V(2.7, 0, -1.3), 45, 3.2)
 ck(104, LP_TIP + V(0.6, -3.2, 0.9), LIVE_ON_SKIN + V(0.3, 0, 1.2), 50, 4)
 ck(116, LIVE_ON_SKIN + V(1.5, -8.0, 2.5), LIVE_ON_SKIN + V(-0.8, 0, 2.6), 40, 5.6)
 ck(128, LIVE_ON_SKIN + V(-0.5, -11.0, 6.0), LIVE_ON_SKIN + V(-5.5, -2.2, 10.5), 40, 5.6)
@@ -1101,10 +1077,10 @@ for k in range(steps + 1):
     tipw = head_off(f) + V(0, 46.0, TIP_PRINT_Z)
     aimp = V(0, 10, 300).lerp(tipw + V(0, 0, 1.0), smooth(t) ** 0.7)
     dirv = V(-0.45, -1.0, 0.18).normalized()
-    ck(f, aimp + dirv * s, aimp, lerp(40, 50, t), lerp(11, 4, t))
+    ck(f, aimp + dirv * s, aimp, lerp(40, 50, t), lerp(16, 8, t))
 base, tip, ax = tube_pts(b8e)
-ck(b8s + 175, base + V(-0.9, -1.6, -0.5), (base + tip) / 2, 50, 4)
-ck(b8e, tip + V(-0.9, -1.8, 0.4), tip + V(0, 0, 0.3), 55, 4)
+ck(b8s + 175, base + V(-0.9, -2.2, -0.5), (base + tip) / 2, 45, 8)
+ck(b8e, tip + V(-0.9, -2.2, 0.5), tip + V(0, 0, 0.3), 45, 8)
 # --- B09: low tracking dolly beside the tip, the sand grain looming
 for f in range(b9s + 10, b9e - 4, 15):
     base, tip, ax = tube_pts(f)
