@@ -62,8 +62,8 @@ for fc in iter_fcurves(GIRL.animation_data.action):
         for kp in fc.keyframe_points:
             kp.interpolation = 'CONSTANT' if kp.co.x in (T1 - 1,) else 'BEZIER'
 GB = O["Girl.body"]
-OUT_FERAL = [O["Girl.male_casualsuit05"], O["Girl.long01"]]
-OUT_ROOM = [O["Girl.female_elegantsuit01"], O["Girl.ponytail01"]]
+OUT_FERAL = [O["Girl.male_casualsuit05"]]
+OUT_ROOM = [O["Girl.female_elegantsuit01"]]
 for o in OUT_FERAL: vis(o, 1, True); vis(o, T2, False)
 for o in OUT_ROOM: vis(o, 1, False); vis(o, T2, True)
 for mn, on_feral in (("Delete.male_casualsuit05", True), ("Delete.female_elegantsuit01", False)):
@@ -206,9 +206,9 @@ blinks(GIRL, [130, 236, 300])
 # the two dogs inside flank her and follow her out; the other two wait in the run
 DB, DBr, DF, DW = DOGS["DogBlack"], DOGS["DogBrindle"], DOGS["DogFawn"], DOGS["DogWhite"]
 dog_clip(DB, "Bark", 1, 120); dog_clip(DBr, "Bark", 1, 140, start_at=0.4)
-dog_path(DB, [(1, (0.08, 2.60)), (110, (0.15, 2.30)), (150, (0.62, 1.05)), (190, (0.66, -0.20)), (250, (1.55, -1.25)), (320, (0.75, -2.55)), (T1 - 1, (0.1, -2.75))])
+dog_path(DB, [(1, (0.22, 2.50)), (110, (0.25, 2.25)), (150, (0.62, 1.05)), (190, (0.66, -0.20)), (250, (1.55, -1.25)), (320, (0.75, -2.55)), (T1 - 1, (0.1, -2.75))])
 dog_clip(DB, "Walkl", 120, 300, speed=1.3); dog_clip(DB, "Bark", 296, T1 + 2)
-dog_path(DBr, [(1, (1.30, 2.62)), (150, (1.25, 2.20)), (200, (0.78, 0.95)), (240, (0.80, -0.30)), (300, (-0.35, -0.75)), (T1 - 1, (-1.35, -1.25))])
+dog_path(DBr, [(1, (1.18, 2.52)), (150, (1.15, 2.20)), (200, (0.78, 0.95)), (240, (0.80, -0.30)), (300, (-0.35, -0.75)), (T1 - 1, (-1.35, -1.25))])
 dog_clip(DBr, "Walkl", 140, 310, speed=1.3); dog_clip(DBr, "Bark", 306, T1 + 2)
 dog_path(DF, [(1, (-2.6, -2.4)), (200, (-2.4, -2.3)), (T1 - 1, (-1.9, -2.6))], yaw_override=lambda f: 60.0)
 dog_clip(DF, "IDdle", 1, 200); dog_clip(DF, "Bark", 196, T1 + 2, start_at=0.2)
@@ -298,7 +298,7 @@ def curl(f, P, yaw, breathe=0.0, head_lift=0.0):
     """curled up like a dog against the black dog: knees under her, chest folded over the thighs, forearms on the straw,
     her cheek resting on her forearms (face turned to the camera side)"""
     hands = {"L": P + fwd_of(yaw) * 0.42 + left_of(yaw) * 0.12, "R": P + fwd_of(yaw) * 0.40 - left_of(yaw) * 0.10}
-    quad_pose(f, P, yaw, hip_h=0.24 + breathe, pitch=96 - head_lift * 0.5, arch=-6, head_pitch=-20 - head_lift, head_yaw=-38, head_roll=-12,
+    quad_pose(f, P, yaw, hip_h=0.26 + breathe, pitch=86 - head_lift * 0.5, arch=-6, head_pitch=-56 - head_lift, head_yaw=-18, head_roll=-6,
               hands=hands, knees={"L": P + left_of(yaw) * 0.10 + fwd_of(yaw) * 0.10, "R": P - left_of(yaw) * 0.10 + fwd_of(yaw) * 0.10})
 quad_pose(F_IN1 + 10, Vector((0.55, 1.62, 0)), 40.0, hip_h=0.33, pitch=72, head_pitch=-35)
 curl(F_LIE, LIE_P, LIE_YAW)
@@ -356,8 +356,8 @@ seasons = [(0.0, "winter"), (0.12, "spring"), (0.25, "summer"), (0.38, "autumn")
 SEAS = {"winter": (1.0, 0.0, (0.9, 1.25, 0.5)), "spring": (0.25, 0.7, (0.9, 1.3, 0.45)), "summer": (0.0, 1.0, (0.75, 1.25, 0.35)),
         "autumn": (0.0, 0.85, (1.6, 0.7, 0.15))}
 GRASS = GM.nodes["GRASS"]
-GRASSC = {"winter": ((0.10, 0.42, 0.06), (0.20, 0.55, 0.08)), "spring": ((0.20, 0.60, 0.08), (0.45, 0.75, 0.10)),
-          "summer": ((0.10, 0.48, 0.05), (0.22, 0.62, 0.08)), "autumn": ((0.75, 0.30, 0.04), (0.95, 0.55, 0.08))}
+GRASSC = {"winter": ((0.10, 0.42, 0.06), (0.20, 0.55, 0.08)), "spring": ((0.08, 0.40, 0.05), (0.22, 0.55, 0.08)),
+          "summer": ((0.04, 0.30, 0.03), (0.10, 0.45, 0.05)), "autumn": ((0.75, 0.30, 0.04), (0.95, 0.55, 0.08))}
 def grass(f, sname):
     a_, b_ = GRASSC[sname]
     GRASS.inputs["A"].default_value = (*a_, 1); GRASS.inputs["A"].keyframe_insert("default_value", frame=f)
@@ -381,7 +381,7 @@ D4 = Vector((-2.0, -2.15, 0))
 dog_path(DF, [(WF(41) - 6, (D4.x + 0.3, D4.y - 0.3)), (F4 + 30, (D4.x, D4.y)), (WF(56), (D4.x, D4.y))], yaw_override=lambda f: -10.0)
 dog_clip(DF, "IDdle", WF(41) - 6, WF(43)); dog_clip(DF, "Bark", WF(43), WF(46) + 10); dog_clip(DF, "Eat", WF(48), WF(52))
 dog_clip(DF, "IDdle", WF(52), WF(56))
-for d, p, yw in ((DB, (-0.1, -3.4), -60), (DBr, (-2.8, -3.3), 30), (DW, (0.6, -1.2), -120)):
+for d, p, yw in ((DB, (0.9, -1.3), -110), (DBr, (-2.9, -1.2), 40), (DW, (1.6, -2.2), -100)):
     dog_path(d, [(WF(41) - 6, p), (WF(56), (p[0] + 0.2, p[1]))], yaw_override=lambda f, yw=yw: yw)
     dog_clip(d, "IDdle", WF(41) - 6, WF(56), start_at=random.random() * 0.5)
 def girl_hold(f0, f1, P, yaw, step=20, **kw):
@@ -446,13 +446,15 @@ for i, f in enumerate(range(F_P0, WF(62) + 10, 4)):
 # licks the back of her right wrist like a dog grooming (sitting back on her heels, the hand raised to her mouth)
 F_L0, F_L1 = WF(62) + 8, WF(64) + 10
 def lick_pose(f, amt):
-    quad_pose(f, G5, Y5, hip_h=0.36, pitch=76 - 26 * amt, head_pitch=-48 + 30 * amt, head_yaw=-6 * amt)
+    quad_pose(f, G5, Y5, hip_h=0.36 - 0.04 * amt, pitch=76 - 24 * amt, head_pitch=-48 - 6 * amt, head_yaw=-8 * amt)
     if amt > 0.01:
         fs(f)
-        mouth = Wh(GIRL, "tongue00").lerp(Wh(GIRL, "jaw"), 0.0) + fwd_of(Y5) * 0.055 * SC()
+        eye = (Wh(GIRL, "eye.L") + Wh(GIRL, "eye.R")) / 2; hd = Wh(GIRL, "head")
+        ff = (eye - hd); ff.normalize()
+        mouth = Wh(GIRL, "tongue00") + ff * 0.045 * SC()
         sh = Wh(GIRL, "upperarm01.R"); Hrest = Vector((sh.x, sh.y, 0)) + fwd_of(Y5) * 0.03
-        # palm down, fingers to her left, the back of the wrist just under and in front of the lips
-        P = mouth + fwd_of(Y5) * 0.035 + Vector((0, 0, -0.06)) + left_of(Y5) * 0.06
+        # palm down, fingers to her left: the back of the wrist sits 2-3 cm in front of and below the lips
+        P = mouth + ff * 0.03 + Vector((0, 0, -0.045)) + left_of(Y5) * 0.07
         P = Hrest.lerp(P, amt)
         apply_pose(GIRL, "R", "relaxed", f)
         place_hand(GIRL, "R", f, P, Vector((0, 0, -1)), left_of(Y5), skin=0.012)
@@ -618,7 +620,7 @@ for i, (n, d) in enumerate(DOGS.items()):
 quad_pose(F_LAND, G5, Y5, head_pitch=-55, head_yaw=60)
 quad_pose(F_LAND + 40, G5, Y5, head_pitch=-55, head_yaw=40)
 F_KN = WF(93) - 10
-R1K = G5 + (r1b - G5).normalized() * 1.30
+R1K = G5 + (r1b - G5).normalized() * 1.55
 kyaw = yaw_to(R1K, G5)
 def kneel(H, ctrl, f, pos, yaw, amt):
     """one knee down (right), left foot planted forward"""
@@ -639,12 +641,12 @@ for f, amt in ((F_KN + 20, 0.0), (F_KN + 50, 0.8), (WF(97), 1.0), (T2, 1.0)):
     apply_pose(R1, "L", "relaxed" if amt < 0.5 else "open_alarm", f)
     place_hand(R1, "L", f, P, Vector((0, 0, -1)).lerp(-d, amt).normalized(), (d + Vector((0, 0, -0.6))).lerp(d + Vector((0, 0, 0.15)), amt).normalized(), skin=0.0)
     key_pole(C1, "L", f, sh + Vector((0, 0, -0.35)) + Vector((-d.y, d.x, 0)) * 0.3, kind="elbow")
-G7 = G5 + (R1K - G5).normalized() * 0.12
+G7 = G5 + (R1K - G5).normalized() * 0.18
 y7 = yaw_to(G5, R1K)
 quad_pose(WF(94), G5, Y5 + (y7 - Y5) * 0.6, head_pitch=-55, head_yaw=0)
-quad_pose(WF(96), G7, y7, head_pitch=-48, head_yaw=0, hip_h=0.33)
+quad_pose(WF(96), G7, y7, head_pitch=-62, head_yaw=0, hip_h=0.34)
 for i, f in enumerate(range(WF(97), T2, 6)):
-    quad_pose(f, G7, y7, head_pitch=-46 + (4 if i % 2 else 0), hip_h=0.33)
+    quad_pose(f, G7, y7, head_pitch=-60 + (4 if i % 2 else 0), hip_h=0.34)
     face(f, brow=0.5, squint=0.3 if i % 2 else 0.1, jaw=0.05)
 blinks(GIRL, [WF(86), WF(92)])
 # Rescuer 2 straightens after the throw and watches
@@ -677,7 +679,7 @@ def sit(f, lean=0.0, head_pitch=4.0, head_yaw=0.0, head_roll=0.0, sniff=0.0):
         GC.key_world("IK_foot." + s, f, M)
         key_pole(GC, s, f, LOC(Vector((kn.x, kn.y - 0.6, 0.5))), kind="knee")
         sh = Wh(GIRL, "upperarm01." + s)
-        Hp = Vector((SEAT.x + sg * (0.17 - lean * 0.002), 0.31 - lean * 0.004, TT))
+        Hp = Vector((SEAT.x + sg * (0.25 - lean * 0.002), 0.30 - lean * 0.003, TT))
         surface_hand(GC, s, f, Hp, Vector((-sg * 0.35, -1, 0)).normalized(), pose="relaxed", skin=0.012, normal=(0, 0, -1))
         key_pole(GC, s, f, LOC(sh + Vector((sg * 0.35, 0.2, -0.3))), kind="elbow")
 F8 = T2

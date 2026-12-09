@@ -56,7 +56,7 @@ def flatten_chest(rig, body, keep=0.0):
             u = min(1.0, w * 2.5); v.co.y = v.co.y + (lim + (v.co.y - lim) * keep - v.co.y) * u
     me.update()
 
-GIRL, GB = human("Girl", 0.0, 0.19, {"caucasian": 0.9, "asian": 0.05, "african": 0.05}, "long01/long01.mhclo",
+GIRL, GB = human("Girl", 0.0, 0.19, {"caucasian": 0.9, "asian": 0.05, "african": 0.05}, "ponytail01/ponytail01.mhclo",
                  "young_caucasian_female/young_caucasian_female.mhmat", "eyebrow010/eyebrow010.mhclo", height=0.45, weight=0.45,
                  muscle=0.45, prop=0.55, clothes=["male_casualsuit05/male_casualsuit05.mhclo", "female_elegantsuit01/female_elegantsuit01.mhclo",
                                                    "shoes01/shoes01.mhclo"])
@@ -68,7 +68,7 @@ R2, R2B = human("Resc2", 0.0, 0.42, {"asian": 0.7, "caucasian": 0.3, "african": 
                 clothes=["male_casualsuit05/male_casualsuit05.mhclo", "shoes02/shoes02.mhclo"])
 # second hair for the clean room (ponytail), fitted by MPFB to the same body
 from bl_ext.user_default.mpfb.services.assetservice import AssetService
-HumanService.add_mhclo_asset(AssetService.find_asset_absolute_path("ponytail01/ponytail01.mhclo", asset_subdir="hair"), GB, asset_type="hair", subdiv_levels=1)
+# (one hairstyle for the whole film: the ponytail keeps her face clear in every head-down pose)
 for r, b in ((GIRL, GB), (R1, R1B), (R2, R2B)):
     bake_keys(b); eye_fix(r)
 flatten_chest(R1, R1B)
@@ -134,11 +134,11 @@ for rig, jacket, lower in ((GIRL, (0.55, 1.05, 0.75), (0.85, 0.95, 1.2)), (R1, (
 for c in parts(GIRL, "elegantsuit"):
     for m in c.data.materials: tint(m, (0.55, 0.75, 1.25))
 # hair colours, skin warmth, teeth
-for rig, hc in ((GIRL, (0.62, 0.36, 0.18)), (R1, (0.05, 0.035, 0.03)), (R2, (0.04, 0.03, 0.03))):
+for rig, hc in ((GIRL, (0.80, 0.52, 0.32)), (R1, (0.05, 0.035, 0.03)), (R2, (0.04, 0.03, 0.03))):
     for c in rig.children:
         if c.type != 'MESH': continue
         nl = c.name.lower()
-        if any(k in nl for k in ("long01", "ponytail", "bob02", "short01", "eyebrow")):
+        if any(k in nl for k in ("braid01", "ponytail", "bob02", "short01", "eyebrow")):
             for m in c.data.materials: tint(m, hc)
         if "teeth" in nl:
             for m in c.data.materials: tint(m, (1.5, 1.45, 1.4))
@@ -217,6 +217,7 @@ def coat_material(base_m, coat, name):
     return m
 DOGS = {}
 dog_meshes = [o for o in C_DOG.objects if o.type == 'MESH']
+BASE_DOG_M = bpy.data.objects["DogBody"].data.materials[0]
 for i, (nm, coat) in enumerate(DOG_COATS.items()):
     if i == 0:
         arm = D_ARM; ms = dog_meshes
@@ -225,6 +226,8 @@ for i, (nm, coat) in enumerate(DOG_COATS.items()):
         ms = []
         for o in dog_meshes:
             c = o.copy(); c.data = o.data; C_DOG.objects.link(c); c.parent = arm
+            bpy.context.view_layer.update()
+            c.matrix_world = arm.matrix_world @ (D_ARM.matrix_world.inverted() @ o.matrix_world)
             for md in c.modifiers:
                 if md.type == 'ARMATURE': md.object = arm
             ms.append(c)
@@ -233,8 +236,8 @@ for i, (nm, coat) in enumerate(DOG_COATS.items()):
     for o in ms:
         base = o.name.split(".")[0]
         o.name = nm + "_" + base.replace("Dog", "")
-        if base == "DogBody":
-            o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = coat_material(dog_meshes[0].data.materials[0] if i else o.data.materials[0], coat, "M_" + nm)
+        if base.endswith("Body"):
+            o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = coat_material(BASE_DOG_M, coat, "M_" + nm)
     arm.location = (8 + 2 * i, -30, arm.location.z)
     DOGS[nm] = arm
 print("DOGS", list(DOGS))
