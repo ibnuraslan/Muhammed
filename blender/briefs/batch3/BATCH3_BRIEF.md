@@ -110,3 +110,7 @@ The competitor reference films (`C*_reference_1fps.jpg`, e.g. C05, C10, C23, C25
 - **Motion**: every shot moves, with no static frames, motion blur ON, and speed-ramps on impacts.
 - Self-QC compares your frames side by side with the reference sheet at the same beat. If ours looks cheaper, fix it before reporting.
 Deadline target: a scene plan within ~45 min of start, a first full preview as fast as possible after that. Speed matters, but never at the cost of the hands, contact and clothing rules.
+
+## SFX (client, added 2026-12-10)
+Every preview gets a matching SFX bed under the VO: specific, story-matched sounds (barking for dogs, the gavel slam, an engine roar, splashes, a door bang, wind). Subtle: always under the VO (SFX peaks about -12 dB below the voice, ducked under speech), no music, no constant noise, nothing cartoonish or overdone that kills the mood. Use CC0 sounds only (freesound CC0, Sonniss GDC packs, or synthesised), and list their sources in the README. Deliver `review/sfx_mix.wav` (SFX only, full length, aligned to frame 1) plus the preview with VO and SFX. The director uses sfx_mix.wav in the final film.
+Client VO files are in `blender/briefs/batch3/vo/CNN_VO.mp3`.
