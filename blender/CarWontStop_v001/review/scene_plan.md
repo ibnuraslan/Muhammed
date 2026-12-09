@@ -39,3 +39,14 @@ f250–340 (1.5 s) from the chase camera. No logo near the crash moment.
 - The camera moves only through empty space: windshield and window glass are thin and see-through, and the path stays
   ≥ 20 cm from heads and seat frames. Level horizon. No hold over 2 s.
 - No particles or Scene Time: sparks are keyed looping streaks; everything is generated from the beat table (retime-safe).
+
+## Blocking board (`review/blocking_board.jpg`, 270×480, 6 spp)
+Frames, left to right and top to bottom: 1, 12, 30, 150, 300, 420, 540, 600 / 700, 780, 870, 1100, 1250, 1460, 1600, 1720 / 1830, 1950, 2050, 2250, 2480, 2600, 2700, 2790.
+
+**Known blocking gaps (all fixed in the build pass):**
+- The needle isn't keyed yet: it reads 80 and must sit pinned at 120.
+- The footwell (f870) is too dark: it needs a footwell light and a pedal macro with DOF.
+- B4 (f1100/1250): the wife's seat back fills the lower half. The camera goes higher and closer to the brother-in-law; his face also needs a rim light.
+- B7 dive (f1830–2050): the car reads too small and dark, so the camera meets it sooner. The headlights, sparks and countdown paint need to be brighter.
+- B9 (f2600): the hand grab isn't staged yet, and the daughter's face needs to show.
+- Faces need the rim light, SSS and catchlights (quality bar), plus a haze in the headlight beams.
