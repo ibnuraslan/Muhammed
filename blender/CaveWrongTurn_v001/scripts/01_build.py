@@ -230,15 +230,15 @@ print("ROCK", len(BACK.data.polygons), len(FRONT.data.polygons))
 M_SOIL = bpy.data.materials.new("M_Soil"); M_SOIL.use_nodes = True
 _nt = M_SOIL.node_tree; _p = _nt.nodes["Principled BSDF"]
 _d = tex_node(_nt, img(phfile("rock_face", "diff")), "Object", 0.5)
-_hs = _nt.nodes.new("ShaderNodeHueSaturation"); _hs.inputs["Saturation"].default_value = 1.5; _hs.inputs["Value"].default_value = 1.1
-_mx = _nt.nodes.new("ShaderNodeMix"); _mx.data_type = 'RGBA'; _mx.blend_type = 'MULTIPLY'; _mx.inputs["Factor"].default_value = 0.7; _mx.inputs["B"].default_value = (0.95, 0.6, 0.38, 1)
+_hs = _nt.nodes.new("ShaderNodeHueSaturation"); _hs.inputs["Saturation"].default_value = 1.4; _hs.inputs["Value"].default_value = 1.7
+_mx = _nt.nodes.new("ShaderNodeMix"); _mx.data_type = 'RGBA'; _mx.blend_type = 'MULTIPLY'; _mx.inputs["Factor"].default_value = 0.5; _mx.inputs["B"].default_value = (1.0, 0.72, 0.5, 1)
 _nt.links.new(_d.outputs["Color"], _hs.inputs["Color"]); _nt.links.new(_hs.outputs["Color"], _mx.inputs["A"]); _nt.links.new(_mx.outputs["Result"], _p.inputs["Base Color"])
 _p.inputs["Roughness"].default_value = 0.85
 
 # ================================================================== entrance: concrete plug (grows in 02), chute, plaque on a boulder
-M_CONC = mat("M_Concrete", (0.17, 0.165, 0.16), rough=0.85)
+M_CONC = mat("M_Concrete", (0.24, 0.23, 0.22), rough=0.6)
 _nt = M_CONC.node_tree; _p = _nt.nodes["Principled BSDF"]
-_nz = _nt.nodes.new("ShaderNodeTexNoise"); _nz.inputs["Scale"].default_value = 40.0
+_nz = _nt.nodes.new("ShaderNodeTexNoise"); _nz.inputs["Scale"].default_value = 18.0; _nz.inputs["Detail"].default_value = 6.0
 _bp = _nt.nodes.new("ShaderNodeBump"); _bp.inputs["Strength"].default_value = 0.25
 _nt.links.new(_nz.outputs["Fac"], _bp.inputs["Height"]); _nt.links.new(_bp.outputs["Normal"], _p.inputs["Normal"])
 # plug: the shaft cutter re-used as a positive solid, trimmed to y>=0 (the open cross-section) and z in [-1.7, 0]
@@ -625,7 +625,7 @@ BD = bpy.context.active_object; BD.name = "BACKDROP_Void"
 _mv = bpy.data.materials.new("M_Void"); _mv.use_nodes = True; _nt = _mv.node_tree
 for _n in list(_nt.nodes):
     if _n.type == 'BSDF_PRINCIPLED': _nt.nodes.remove(_n)
-_em = _nt.nodes.new("ShaderNodeEmission"); _em.inputs["Color"].default_value = (0.006, 0.009, 0.025, 1); _em.inputs["Strength"].default_value = 1.0
+_em = _nt.nodes.new("ShaderNodeEmission"); _em.inputs["Color"].default_value = (0.0012, 0.0015, 0.003, 1); _em.inputs["Strength"].default_value = 1.0
 _nt.links.new(_em.outputs[0], _nt.nodes["Material Output"].inputs["Surface"])
 BD.data.materials.append(_mv); to_col(BD, C_SET)
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -101.5, 6.0))
