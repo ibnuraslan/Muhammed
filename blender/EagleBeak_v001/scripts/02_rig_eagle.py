@@ -67,23 +67,38 @@ for o in [o for o in bpy.data.objects if o.type == 'MESH']:
 
 # ---------------------------------------------------------------- beak split
 up = bpy.data.objects["E_beak_upper"]
-CUT_CO, CUT_NO = Vector((0, -0.474, 0.07)), Vector((0, 1, 0.35)).normalized()   # normal points back toward the head
+CUT_CO, CUT_NO = Vector((0, -0.488, 0.07)), Vector((0, 1, 0.35)).normalized()   # normal points back toward the head
 def split(src, name, keep_front):
     me = src.data.copy(); me.name = name
     bm = bmesh.new(); bm.from_mesh(me)
     geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
-    r = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=CUT_CO, plane_no=CUT_NO, clear_inner=keep_front, clear_outer=not keep_front)
+    r = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=CUT_CO, plane_no=CUT_NO, clear_inner=not keep_front, clear_outer=keep_front)
     edges = [e for e in r["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
-    f = bmesh.ops.holes_fill(bm, edges=edges, sides=0)
-    cap = f["faces"]
-    # roughen the fracture cap: subdivide + jitter along the cut normal
-    if cap:
-        sub = bmesh.ops.subdivide_edges(bm, edges=list({e for fc in cap for e in fc.edges}), cuts=3, use_grid_fill=True)
-        rng = np.random.default_rng(3 if keep_front else 4)
-        capv = {v for fc in bm.faces if fc.calc_area() > 0 for v in fc.verts if abs((v.co - CUT_CO).dot(CUT_NO)) < 0.0015}
-        for v in capv: v.co += CUT_NO * float(rng.uniform(-0.0025, 0.0025)) * (1 if keep_front else -1)
+    # cap: fan from the centroid over the angle-sorted cut vertices, with a jittered middle ring (rough fracture)
+    cv = list({v for e in edges for v in e.verts})
+    cen = sum((v.co for v in cv), Vector()) / len(cv)
+    u = CUT_NO.orthogonal().normalized(); w = CUT_NO.cross(u)
+    cv.sort(key=lambda v: math.atan2((v.co - cen).dot(w), (v.co - cen).dot(u)))
+    rng = np.random.default_rng(3 if keep_front else 4)
+    sgn = 1 if keep_front else -1   # fracture bulges slightly outward from each piece
+    mid = []
+    for v in cv:
+        p_ = cen.lerp(v.co, 0.55) + CUT_NO * float(rng.uniform(-0.0018, 0.0018)) * -sgn
+        mid.append(bm.verts.new(p_))
+    c0 = bm.verts.new(cen + CUT_NO * 0.0015 * -sgn)
+    n = len(cv); cap = []
+    for i in range(n):
+        j = (i + 1) % n
+        for quad in ((cv[i], cv[j], mid[j], mid[i]), (mid[i], mid[j], c0)):
+            try: cap.append(bm.faces.new(quad))
+            except ValueError: pass
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    print("CAP", name, len(edges), len(cap))
+    for fc in cap: fc.material_index = 1
     bm.to_mesh(me); bm.free()
     o = src.copy(); o.data = me; o.name = name; sc.collection.objects.link(o)
+    g = o.vertex_groups.get("head") or o.vertex_groups.new(name="head")
+    g.add(list(range(len(me.vertices))), 1.0, 'REPLACE')   # the new cap verts must follow the head too
     return o
 stump = split(up, "Beak_stump", keep_front=False)
 tip = split(up, "Beak_tip", keep_front=True)
@@ -128,6 +143,8 @@ for o in (up, stump, bpy.data.objects["E_beak_lower"]):
 tip.data.materials.clear(); tip.data.materials.append(up.data.materials[0])
 # fracture cap colour: pale keratin inside
 fr = keratin("Keratin_fracture", (0.95, 0.85, 0.62, 1), 0.4)
+for o in (stump,): o.data.materials.append(fr)
+tip.data.materials.append(fr)
 
 # ---------------------------------------------------------------- new eyes
 old = bpy.data.objects["E_eyes"]
@@ -183,6 +200,36 @@ for mname in ("Mainbody", "Winngs", "Wingsfeathers", "backfeathers"):
         w = nt.nodes.new("ShaderNodeTexWave"); w.wave_type = 'BANDS'; w.inputs["Scale"].default_value = 260; w.inputs["Distortion"].default_value = 6
         b = nt.nodes.new("ShaderNodeBump"); b.inputs["Strength"].default_value = 0.25; b.inputs["Distance"].default_value = 0.0006
         nt.links.new(w.outputs["Fac"], b.inputs["Height"]); nt.links.new(b.outputs["Normal"], p.inputs["Normal"])
+
+# ---- procedural white head feathers (the scan texture is too low-res for macros)
+bo_ = bpy.data.objects["E_body"]
+att = bo_.data.attributes.new("restpos", 'FLOAT_VECTOR', 'POINT')
+att.data.foreach_set("vector", [c for v in bo_.data.vertices for c in v.co])
+mm = bo_.data.materials[0]; nt = mm.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+A = nt.nodes.new("ShaderNodeAttribute"); A.attribute_name = "restpos"
+sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(A.outputs["Vector"], sep.inputs[0])
+mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -0.215; mr.inputs["From Max"].default_value = -0.27
+mr.interpolation_type = 'SMOOTHSTEP'; nt.links.new(sep.outputs[1], mr.inputs["Value"])
+mp_ = nt.nodes.new("ShaderNodeMapping"); mp_.inputs["Scale"].default_value = (140, 70, 140); nt.links.new(A.outputs["Vector"], mp_.inputs["Vector"])
+vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.feature = 'F1'; vo.inputs["Randomness"].default_value = 0.9
+nt.links.new(mp_.outputs["Vector"], vo.inputs["Vector"])
+nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 25; nt.links.new(A.outputs["Vector"], nz.inputs["Vector"])
+rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.elements[0].color = (0.97, 0.97, 0.95, 1); rp.color_ramp.elements[1].color = (0.72, 0.72, 0.70, 1)
+rp.color_ramp.elements[0].position = 0.35; rp.color_ramp.elements[1].position = 1.0
+nt.links.new(vo.outputs["Distance"], rp.inputs["Fac"])
+mixn = nt.nodes.new("ShaderNodeMix"); mixn.data_type = 'RGBA'; mixn.blend_type = 'MULTIPLY'; mixn.inputs["Factor"].default_value = 0.12
+nt.links.new(rp.outputs["Color"], mixn.inputs["A"]); nt.links.new(nz.outputs["Color"], mixn.inputs["B"])
+tex_link = p.inputs["Base Color"].links[0].from_socket if p.inputs["Base Color"].links else None
+mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'
+nt.links.new(mr.outputs["Result"], mx.inputs["Factor"])
+if tex_link: nt.links.new(tex_link, mx.inputs["A"])
+nt.links.new(mixn.outputs["Result"], mx.inputs["B"]); nt.links.new(mx.outputs["Result"], p.inputs["Base Color"])
+bmp = nt.nodes.new("ShaderNodeBump"); bmp.inputs["Strength"].default_value = 0.35; bmp.inputs["Distance"].default_value = 0.0015
+nt.links.new(vo.outputs["Distance"], bmp.inputs["Height"])
+old_n = p.inputs["Normal"].links[0].from_socket if p.inputs["Normal"].links else None
+pass  # drop the blocky scan normal map
+nt.links.new(bmp.outputs["Normal"], p.inputs["Normal"])
+p.inputs["Sheen Weight"].default_value = 0.5
 
 for o in bpy.data.objects:
     if o.type == 'MESH' and o.name.startswith(("E_", "Beak_", "Eye.")):

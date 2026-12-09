@@ -192,7 +192,7 @@ HB_rest = rig.data.bones["head"].matrix_local
 # tip mesh is in rig-rest space; world = rig.matrix_world @ (pose head) @ rest_inv @ v
 TIPM = rig.matrix_world @ rig.pose.bones["head"].matrix @ HB_rest.inverted()
 rng = np.random.default_rng(11)
-bullet_dir = Vector((0, -1, 0))
+bullet_dir = Vector((0, 1, 0))
 for o in shards:
     c0 = TIPM @ Vector(o["c"])
     v = (Vector(rng.normal(size=3)) * 0.5 + bullet_dir * 1.0 + Vector((0.4, 0, 0.3))).normalized() * float(rng.uniform(0.0035, 0.007))  # m / frame (slow-mo)
@@ -243,18 +243,18 @@ for p in bme.polygons: p.use_smooth = True
 mcop = bpy.data.materials.new("Copper"); mcop.use_nodes = True; pc = mcop.node_tree.nodes["Principled BSDF"]
 pc.inputs["Base Color"].default_value = (0.95, 0.45, 0.25, 1); pc.inputs["Metallic"].default_value = 1; pc.inputs["Roughness"].default_value = 0.18
 bme.materials.append(mcop)
-bul.scale = (2.2, 2.2, 2.2)   # read better at macro
+bul.scale = (3.0, 3.0, 3.0)   # read better at macro
 tipW = TIPM @ Vector(np.mean([v.co[:] for v in tip.data.vertices], 0))
-bul.rotation_euler = (math.radians(90), 0, 0)   # +Z -> -Y
-speed = 0.0045
+bul.rotation_euler = (math.radians(-90), 0, 0)   # +Z -> +Y (comes from the camera side)
+speed = 0.0022
 for f in (1, F_HIT, 150):
     bul.location = tipW + Vector((0, 1, 0)) * speed * (F_HIT - f) * -1 * -1 + Vector((0, speed * (F_HIT - f), 0)) * 0
-    bul.location = tipW + Vector((0, speed * (F_HIT - f), 0)); bul.keyframe_insert("location", frame=f)
+    bul.location = tipW - Vector((0, speed * (F_HIT - f), 0)); bul.keyframe_insert("location", frame=f)
 for fc in _fcurves(bul.animation_data.action):
     for k in fc.keyframe_points: k.interpolation = 'LINEAR'
 key_vis(bul, 1, True); key_vis(bul, 150, False)
 # heat shimmer ring behind the bullet (thin emissive torus)
-bpy.ops.mesh.primitive_torus_add(major_radius=0.016, minor_radius=0.0012, location=(0, 0, 0)); ring = bpy.context.object; ring.name = "Shock_ring"
+bpy.ops.mesh.primitive_torus_add(major_radius=0.007, minor_radius=0.0006, location=(0, 0, 0)); ring = bpy.context.object; ring.name = "Shock_ring"
 mr = bpy.data.materials.new("Shock"); mr.use_nodes = True; nr = mr.node_tree; nr.nodes.remove(nr.nodes["Principled BSDF"])
 gl = nr.nodes.new("ShaderNodeBsdfGlass"); gl.inputs["IOR"].default_value = 1.08; gl.inputs["Roughness"].default_value = 0.05
 nr.links.new(gl.outputs[0], nr.nodes["Material Output"].inputs[0]); ring.data.materials.append(mr)

@@ -26,7 +26,9 @@ def fixed(*p):
     return lambda f: Vector(p)
 ZT = 1.0275
 WIN = Vector((0, 5.0, 2.62))
-MON = Vector((0.6, 10.62, 1.98)); PRN = Vector((2.25, 10.6, 1.90))
+MON = (D['CAD_bg'].matrix_world.translation.copy() if 'CAD_bg' in D else Vector((0.6, 10.5, 1.98))); PRN = (D['Print_part'].matrix_world.translation.copy() if 'Print_part' in D else Vector((2.25, 10.6, 1.96)))
+sc.frame_set(1); bpy.context.view_layer.update(); MON = D['CAD_bg'].matrix_world.translation.copy(); PRN = D['Print_part'].matrix_world.translation.copy() + Vector((0, 0, 0.025))
+print('MON', MON, 'PRN', PRN)
 # (frame, position, aim, focus, lens, fstop)
 K = [
  # B1 bullet-time orbit around the beak tip, then the pull-back as she dives
@@ -60,17 +62,17 @@ K = [
  (790, rel(beak, (-0.30, -0.30, 0.05)), beak, beak, 50, 11),
  (819, rel(beak, (-0.20, -0.24, 0.04)), beak, beak, 50, 11),
  # B4 mold reveal + laser (orbit), then rise toward the desk
- (870, rel(beak, (-0.05, -0.30, 0.10)), rel(beak, (0.05, 0.05, 0.03)), beak, 50, 11),
- (930, rel(beak, (0.10, -0.32, 0.12)), rel(beak, (0.10, 0.10, 0.06)), rel(beak, (0.10, 0.10, 0.06)), 50, 11),
- (990, rel(beak, (0.18, -0.30, 0.10)), rel(beak, (0.12, 0.10, 0.06)), rel(beak, (0.12, 0.10, 0.06)), 50, 11),
+ (870, rel(beak, (-0.12, -0.42, 0.10)), rel(beak, (0.04, 0.04, 0.06)), rel(beak, (0.04, 0.04, 0.06)), 45, 8),
+ (930, rel(objp('Putty'), (0.10, -0.40, 0.06)), objp('Putty'), objp('Putty'), 45, 8),
+ (990, rel(objp('Putty'), (0.16, -0.36, 0.05)), objp('Putty'), objp('Putty'), 50, 11),
  (1044, fixed(0.9, 7.6, 2.45), fixed(0.6, 10.62, 1.98), fixed(0.6, 10.62, 1.98), 35, 5.6),
  # B5 CAD screen push, whip to the printer, print growing
- (1080, fixed(0.62, 9.55, 2.02), (lambda f: MON), (lambda f: MON), 40, 5.6),
- (1125, fixed(0.60, 10.12, 1.99), (lambda f: MON), (lambda f: MON), 45, 8),
- (1148, fixed(1.55, 9.95, 2.02), (lambda f: PRN), (lambda f: PRN), 45, 8),
- (1190, fixed(2.0, 10.05, 1.98), (lambda f: PRN), (lambda f: PRN), 50, 11),
- (1235, fixed(2.12, 10.22, 1.95), (lambda f: PRN), (lambda f: PRN), 50, 11),
- (1269, fixed(2.30, 10.25, 1.97), (lambda f: PRN), (lambda f: PRN), 50, 11),
+ (1080, (lambda f: MON + Vector((0.02, -0.9, 0.03))), (lambda f: MON), (lambda f: MON), 40, 5.6),
+ (1125, (lambda f: MON + Vector((0.0, -0.42, 0.01))), (lambda f: MON), (lambda f: MON), 45, 8),
+ (1148, (lambda f: PRN + Vector((-0.30, -0.40, 0.08))), (lambda f: PRN), (lambda f: PRN), 45, 8),
+ (1190, (lambda f: PRN + Vector((-0.12, -0.24, 0.05))), (lambda f: PRN), (lambda f: PRN), 50, 11),
+ (1235, (lambda f: PRN + Vector((-0.03, -0.20, 0.04))), (lambda f: PRN), (lambda f: PRN), 50, 11),
+ (1269, (lambda f: PRN + Vector((0.06, -0.20, 0.05))), (lambda f: PRN), (lambda f: PRN), 50, 11),
  # transit back to the table around the rescuer (in front of the table, +X side)
  (1300, fixed(1.25, 6.35, 2.30), rel(beak, (0, 0, 0)), beak, 40, 5.6),
  # B6 pin macro (orbit slowly)

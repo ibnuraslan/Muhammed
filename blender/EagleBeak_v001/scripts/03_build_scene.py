@@ -181,7 +181,7 @@ with bpy.data.libraries.load(TOUCAN, link=False) as (src, dst): dst.objects = [n
 for o in dst.objects:
     if o: link(o, "Clinic")
 def place(n, loc, rz=0, s=None):
-    o = bpy.data.objects[n]; o.location = loc; o.rotation_euler = (0, 0, math.radians(rz))
+    o = bpy.data.objects[n]; o.location = loc; o.rotation_mode = 'XYZ'; o.rotation_euler = (0, 0, math.radians(rz))
     if s: o.scale = (s, s, s)
     return o
 # Toucan desk faced -X (monitor at +x side). Rotate 90 so it faces -Y against the back wall.
@@ -196,12 +196,21 @@ place("Clinic_plant", (-2.6, 5.7, FZ), 0)
 place("Shelf_0", (2.9, 8.4, FZ + 1.5), 90)
 place("Exam_lamp", (0.75, 7.25, TZ), 200)
 place("Printer_root", (2.25, 10.6, FZ + 0.825), 90)
-gl = bpy.data.objects["Glue_syringe"]; gl.location = (0.55, 6.82, TZ + 0.008); gl.rotation_euler = (math.radians(90), 0, math.radians(20))
+gl = bpy.data.objects["Glue_syringe"]; gl.rotation_mode = 'XYZ'; gl.location = (-0.66, 7.30, TZ + 0.008); gl.rotation_euler = (math.radians(90), 0, math.radians(20))
 
 # ------------------------------------------------------------------ rescuer
 with bpy.data.libraries.load(RESC, link=False) as (src, dst): dst.objects = list(src.objects)
 for o in dst.objects: link(o, "Rescuer")
-R = bpy.data.objects["Rescuer"]; R.location = (-0.15, 7.62, FZ); R.rotation_euler.z = math.radians(180)
+R = bpy.data.objects["Rescuer"]; R.location = (-0.15, 7.62, FZ)
+# plain teal scrubs: drop the printed graphic of the casual-suit texture (no logos/text), keep its normal map
+for ch in R.children:
+    if "casualsuit" in ch.name:
+        for m in ch.data.materials:
+            p_ = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+            if p_:
+                for l in list(p_.inputs["Base Color"].links): m.node_tree.links.remove(l)
+                p_.inputs["Base Color"].default_value = (0.03, 0.36, 0.34, 1); p_.inputs["Roughness"].default_value = 0.75
+                p_.inputs["Sheen Weight"].default_value = 0.3
 # nitrile gloves: hands of the body mesh get a blue latex material via the hand vertex groups (MPFB: "hand.*" / finger bones)
 body = bpy.data.objects["Rescuer.body"]
 glove = mat("Nitrile_glove", (0.10, 0.35, 0.85, 1), 0.32, sss=0.15, coat=0.15)
@@ -232,8 +241,8 @@ def logo_plane(name, path, w, loc, rot, c):
 cr = box("Crate", (0.7, 0.5, 0.45), (1.9, 5.6, FZ + 0.225), M_WOOD, "Clinic", 0.01); uvcube(cr)
 logo_plane("Logo_crate", LOGO_D, 0.5, (1.9, 5.6 + 0.252, FZ + 0.24), (math.radians(90), 0, math.radians(180)), "Clinic")
 # printer front panel (dark) with the white logo: printer faces -Y after the 90 deg turn
-pp = box("Printer_panel", (0.40, 0.01, 0.10), (2.25, 10.6 - 0.235, FZ + 0.825 + 0.05), mat("Panel_dark", (0.02, 0.02, 0.025, 1), 0.35), "Clinic", 0.002)
-logo_plane("Logo_printer", LOGO_W, 0.30, (2.25, 10.6 - 0.241, FZ + 0.825 + 0.05), (math.radians(90), 0, 0), "Clinic")
+pp = box("Printer_panel", (0.22, 0.01, 0.075), (2.25, 10.6 - 0.235, FZ + 0.825 + 0.05), mat("Panel_dark", (0.02, 0.02, 0.025, 1), 0.35), "Clinic", 0.002)
+logo_plane("Logo_printer", LOGO_W, 0.17, (2.25, 10.6 - 0.241, FZ + 0.825 + 0.05), (math.radians(90), 0, 0), "Clinic")
 
 # ------------------------------------------------------------------ world, look, render
 w = bpy.data.worlds.new("Sky"); sc.world = w; w.use_nodes = True; nt = w.node_tree
