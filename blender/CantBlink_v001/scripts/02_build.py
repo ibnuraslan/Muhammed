@@ -1,0 +1,872 @@
+"""C25 CantBlink: build the whole film (sets, characters, anatomy cutaway, sling, camera).
+
+blender -b --python 02_build.py -- out.blend
+"""
+import bpy, sys, os, math, random
+from mathutils import Vector, Matrix, Euler
+sys.path.insert(0, os.path.dirname(__file__))
+import charlib as C
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+exec(open(os.path.join(REPO, 'blender/pipeline/anim_lib.py')).read())
+exec(open(os.path.join(REPO, 'blender/pipeline/hand_poses.py')).read())
+out = sys.argv[sys.argv.index('--') + 1]
+R_ = math.radians
+random.seed(25)
+
+for ob in list(bpy.data.objects): bpy.data.objects.remove(ob, do_unlink=True)
+sc = bpy.context.scene
+FPS = 60
+sc.render.fps = FPS
+# ---------------------------------------------------------------- beat table (blocking at 2.4 w/s from 0.3 s)
+WORDS = [15, 6, 11, 17, 12, 10, 15, 16, 15]
+B = []; t = 0.3
+for w in WORDS:
+    B.append(1 + round(t * FPS)); t += w / 2.4
+B.append(1 + round(t * FPS))
+END = B[-1] + 40
+sc.frame_start, sc.frame_end = 1, END
+print('BEATS', B, 'END', END)
+
+# ---------------------------------------------------------------- material helpers
+def mat(name, col, rough=0.5, metal=0.0, emit=None, estr=0.0, noise=None, alpha=1.0, coat=0.0, sss=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; p = nt.nodes['Principled BSDF']
+    p.inputs['Base Color'].default_value = (*col, 1)
+    p.inputs['Roughness'].default_value = rough
+    p.inputs['Metallic'].default_value = metal
+    p.inputs['Coat Weight'].default_value = coat
+    if sss:
+        p.inputs['Subsurface Weight'].default_value = sss
+    if emit:
+        p.inputs['Emission Color'].default_value = (*emit, 1); p.inputs['Emission Strength'].default_value = estr
+    if noise:  # subtle texture so nothing is a flat colour: (scale, contrast, bump)
+        tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise')
+        nz.inputs['Scale'].default_value = noise[0]; nz.inputs['Detail'].default_value = 6
+        nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+        ramp = nt.nodes.new('ShaderNodeValToRGB')
+        c0 = Vector(col) * (1 - noise[1]); c1 = Vector(col) * (1 + noise[1] * 0.5)
+        ramp.color_ramp.elements[0].color = (*c0, 1); ramp.color_ramp.elements[1].color = (*[min(1, x) for x in c1], 1)
+        nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
+        if noise[2]:
+            bm = nt.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = noise[2]
+            bm.inputs['Distance'].default_value = 0.01
+            nt.links.new(nz.outputs['Fac'], bm.inputs['Height']); nt.links.new(bm.outputs['Normal'], p.inputs['Normal'])
+    if alpha < 1:
+        p.inputs['Alpha'].default_value = alpha
+    return m
+
+def obj(name, mesh_fn, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1), m=None, **kw):
+    mesh_fn(location=loc, rotation=rot, **kw)
+    o = bpy.context.active_object; o.name = name; o.scale = scale
+    if m: o.data.materials.append(m)
+    return o
+
+def box(name, loc, dims, m, bevel=0.01):
+    o = obj(name, bpy.ops.mesh.primitive_cube_add, loc=loc, size=1, m=m)
+    o.scale = dims
+    bpy.ops.object.transform_apply(scale=True)
+    if bevel:
+        bv = o.modifiers.new('bev', 'BEVEL'); bv.width = bevel; bv.segments = 3
+    return o
+
+def light(name, kind, loc, target, energy, col=(1, 1, 1), size=0.5, spot=None):
+    L = bpy.data.objects.new(name, bpy.data.lights.new(name, kind)); sc.collection.objects.link(L)
+    L.location = loc; L.data.energy = energy; L.data.color = col
+    if kind == 'AREA': L.data.size = size
+    if kind in ('POINT', 'SPOT'): L.data.shadow_soft_size = size
+    if spot: L.data.spot_size = R_(spot)
+    d = Vector(target) - Vector(loc); L.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    return L
+
+def logo_plane(name, loc, rot, width, white=True, parent=None):
+    fn = 'DaKrasFilms_logo_white.png' if white else 'DaKrasFilms_logo_dark.png'
+    img = bpy.data.images.load(os.path.join(REPO, 'blender/assets/brand', fn))
+    m = bpy.data.materials.new(name + 'M'); m.use_nodes = True; nt = m.node_tree; p = nt.nodes['Principled BSDF']
+    tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = img
+    nt.links.new(tx.outputs['Color'], p.inputs['Base Color']); nt.links.new(tx.outputs['Alpha'], p.inputs['Alpha'])
+    p.inputs['Roughness'].default_value = 0.4
+    o = obj(name, bpy.ops.mesh.primitive_plane_add, loc=loc, rot=rot, size=1, m=m)
+    o.scale = (width, width * 414 / 967, 1)
+    if parent:
+        mw = o.matrix_world.copy(); o.parent = parent; o.matrix_world = mw
+    return o
+
+# ---------------------------------------------------------------- character helpers
+def tint(objs, part, col, rough=None, mult=True, fabric=False):
+    for o in objs:
+        if part not in o.name or o.type != 'MESH': continue
+        for sl in o.material_slots:
+            m = sl.material
+            if not m: continue
+            m = m.copy(); sl.material = m
+            nt = m.node_tree
+            for n in list(nt.nodes):
+                if n.type == 'BSDF_PRINCIPLED':
+                    bc = n.inputs['Base Color']
+                    if bc.is_linked and mult:
+                        src = bc.links[0].from_socket
+                        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
+                        mx.inputs['Factor'].default_value = 1.0; mx.inputs[7].default_value = (*col, 1)
+                        nt.links.new(src, mx.inputs[6]); nt.links.new(mx.outputs[2], bc)
+                    else:
+                        if bc.is_linked: nt.links.remove(bc.links[0])
+                        bc.default_value = (*col, 1)
+                        if fabric:  # woven fabric texture in a solid colour (no print, no logo)
+                            tc = nt.nodes.new('ShaderNodeTexCoord'); wv = nt.nodes.new('ShaderNodeTexWave')
+                            wv.wave_type = 'BANDS'; wv.inputs['Scale'].default_value = 260; wv.inputs['Distortion'].default_value = 1.5
+                            nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 40
+                            nt.links.new(tc.outputs['Object'], wv.inputs['Vector']); nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+                            mm = nt.nodes.new('ShaderNodeMath'); mm.operation = 'MULTIPLY_ADD'; mm.inputs[1].default_value = 0.5; mm.inputs[2].default_value = 0.0
+                            nt.links.new(wv.outputs['Fac'], mm.inputs[0])
+                            ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'
+                            nt.links.new(mm.outputs[0], ad.inputs[0]); nt.links.new(nz.outputs['Fac'], ad.inputs[1])
+                            ramp = nt.nodes.new('ShaderNodeValToRGB')
+                            ramp.color_ramp.elements[0].position = 0.3; ramp.color_ramp.elements[1].position = 1.0
+                            ramp.color_ramp.elements[0].color = (*[c * 0.7 for c in col], 1); ramp.color_ramp.elements[1].color = (*[min(1, c * 1.15) for c in col], 1)
+                            nt.links.new(ad.outputs[0], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], bc)
+                    if rough is not None and not n.inputs['Roughness'].is_linked:
+                        n.inputs['Roughness'].default_value = rough
+                elif n.type == 'GROUP' and n.node_tree:
+                    # MPFB hair/skin groups expose colour inputs in some versions
+                    for inp in n.inputs:
+                        if inp.type == 'RGBA' and 'olor' in inp.name and not inp.is_linked:
+                            inp.default_value = (*col, 1)
+
+def P(rig, n): return rig.matrix_world @ rig.data.bones[n].head_local
+def PT(rig, n): return rig.matrix_world @ rig.data.bones[n].tail_local
+
+def relax_arms(rig, f, down=None, fwd=6, bend=14, side=('L', 'R')):
+    """Arms from the MPFB A-pose to hanging relaxed with a slight elbow bend (armature space)."""
+    R = Rig(rig)
+    for s in side:
+        hd = rig.data.bones['upperarm01.' + s].head_local; tl = rig.data.bones['lowerarm01.' + s].head_local
+        v = (tl - hd).normalized(); cur = math.degrees(math.atan2(-v.z, abs(v.x)))  # below horizontal
+        d = (down if down is not None else (82 - cur))
+        sg = 1 if s == 'L' else -1
+        R.key_rot('upperarm01.' + s, f, [('Y', sg * d), ('X', -fwd)])
+        R.key_rot('lowerarm01.' + s, f, [('X', -bend)])
+        apply_pose(rig, s, 'relaxed', f)
+
+def aim(rig, bone, f, d):
+    """Key `bone` so its axis points along armature-space direction d, given the parents already evaluated at f."""
+    sc.frame_set(int(f)); bpy.context.view_layer.update()
+    pb = rig.pose.bones[bone]; M = pb.matrix.copy()
+    q = M.to_3x3().col[1].normalized().rotation_difference(Vector(d).normalized())
+    R3 = q.to_matrix() @ M.to_3x3()
+    pb.matrix = Matrix.Translation(M.translation) @ R3.to_4x4()
+    bpy.context.view_layer.update()
+    pb.keyframe_insert('rotation_quaternion', frame=f, group=bone)
+
+def breathe(rig, f0, f1, amp=1.2, period=200, phase=0.0):
+    R = Rig(rig)
+    for f in range(f0, f1 + 1, 25):
+        a = math.sin((f / period + phase) * 2 * math.pi)
+        R.key_rot('spine03', f, [('X', amp * a)])
+        R.key_rot('neck01', f, [('X', -amp * 0.5 * a), ('Z', amp * 0.6 * math.sin((f / (period * 1.7) + phase) * 2 * math.pi))])
+
+def head_turn(rig, f, yaw=0, pitch=0, roll=0, bone='head'):
+    Rig(rig).key_rot(bone, f, [('Z', yaw), ('X', pitch), ('Y', roll)])
+
+def lids(rig, f, v, side=('L', 'R')): C.lids(rig, f, v, side)
+
+def brow(rig, f, mm, side=('L', 'R')):
+    for s in side:
+        for b in ('oculi01.', 'oculi02.'):
+            bn = rig.data.bones[b + s]
+            loc = bn.matrix_local.to_3x3().inverted() @ Vector((0, 0, mm / 1000.0))
+            C.key_bone(rig, b + s, f, loc=tuple(loc))
+
+def mouth(rig, f, smile=0.0, open_=0.0):
+    """smile: mouth corners up/out (mm-ish); open_: jaw degrees"""
+    R = Rig(rig)
+    R.key_rot('jaw', f, [('X', open_)])
+    for s, sg in (('L', 1), ('R', -1)):
+        for b in ('risorius03.', 'oris03.' ):
+            if b + s in rig.data.bones:
+                bn = rig.data.bones[b + s]
+                loc = bn.matrix_local.to_3x3().inverted() @ Vector((sg * smile * 0.0012, -smile * 0.0004, smile * 0.0018))
+                C.key_bone(rig, b + s, f, loc=tuple(loc))
+
+def make_girl(name, age, top, hair_col=(1.0, 0.78, 0.45), clothes=('female_casualsuit01',), loc=(0, 0, 0), rotz=0):
+    rig, objs = C.build(name, age=age, hair='ponytail01', clothes=clothes, skin='young_caucasian_female', brows='eyebrow010')
+    C.eye_fix(objs)
+    tint(objs, 'ponytail', hair_col)
+    for c in clothes: tint(objs, c, top, rough=0.7, mult=False, fabric=True)
+    rig.location = loc; rig.rotation_euler = (0, 0, R_(rotz))
+    for o in objs:
+        if o.type == 'MESH': o.data.materials and None
+    return rig, objs
+
+def make_kid(name, age, gender, top, hair, hair_col, skin, race, loc, rotz, clothes):
+    rig, objs = C.build(name, age=age, gender=gender, hair=hair, clothes=clothes, skin=skin, race=race,
+                        brows='eyebrow001' if gender > 0.5 else 'eyebrow010')
+    C.eye_fix(objs)
+    tint(objs, hair, hair_col)
+    tint(objs, clothes[0], top, rough=0.7, mult=False, fabric=True)
+    rig.location = loc; rig.rotation_euler = (0, 0, R_(rotz))
+    return rig, objs
+
+# ---------------------------------------------------------------- cutaway: skin window + muscle shell + sling
+def add_cutaway(rig, objs, side='L'):
+    """Clean cross-section: inside a growing circle around the eye the skin shader becomes colour-coded muscle
+    (orbicularis rings round the eye, frontalis vertical fibres above the brow) with a peach/yellow cut rim.
+    Same surface, so it follows the lids exactly and nothing can poke through."""
+    body = [o for o in objs if o.name.endswith('.body')][0]
+    brows_o = [o for o in objs if 'eyebrow' in o.name]
+    eye_c = P(rig, 'eye.' + side)
+    E = bpy.data.objects.new(rig.name + '_CutMask', None); sc.collection.objects.link(E)
+    E.empty_display_type = 'SPHERE'
+    E.parent = rig; E.parent_type = 'BONE'; E.parent_bone = 'head'
+    sc.frame_set(1); bpy.context.view_layer.update()
+    E.matrix_world = Matrix.Translation(eye_c + Vector((0, -0.006, 0.010))) @ Matrix.Diagonal((1e-4, 1e-4, 1e-4, 1))
+    TR = bpy.data.objects.new(rig.name + '_TexRef', None); sc.collection.objects.link(TR)
+    TR.parent = rig; TR.parent_type = 'BONE'; TR.parent_bone = 'head'
+    bpy.context.view_layer.update(); TR.matrix_world = Matrix.Translation(eye_c) @ rig.matrix_world.to_3x3().normalized().to_4x4()
+    glow = None
+    for o in [body] + brows_o:
+        for sl in o.material_slots:
+            m = sl.material
+            if m is None: continue
+            m = m.copy(); sl.material = m
+            nt = m.node_tree
+            outn = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'][0]
+            if not outn.inputs['Surface'].is_linked: continue
+            src = outn.inputs['Surface'].links[0].from_socket
+            tc = nt.nodes.new('ShaderNodeTexCoord'); tc.object = E
+            ln = nt.nodes.new('ShaderNodeVectorMath'); ln.operation = 'LENGTH'
+            nt.links.new(tc.outputs['Object'], ln.inputs[0])
+            lt = nt.nodes.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 1.0
+            nt.links.new(ln.outputs['Value'], lt.inputs[0])
+            mx = nt.nodes.new('ShaderNodeMixShader')
+            nt.links.new(lt.outputs[0], mx.inputs[0]); nt.links.new(src, mx.inputs[1])
+            nt.links.new(mx.outputs[0], outn.inputs['Surface'])
+            if o is not body:
+                tr = nt.nodes.new('ShaderNodeBsdfTransparent'); nt.links.new(tr.outputs[0], mx.inputs[2]); continue
+            # muscle shader
+            p = nt.nodes.new('ShaderNodeBsdfPrincipled')
+            t2 = nt.nodes.new('ShaderNodeTexCoord'); t2.object = TR
+            w1 = nt.nodes.new('ShaderNodeTexWave'); w1.wave_type = 'RINGS'; w1.rings_direction = 'Y'
+            w1.inputs['Scale'].default_value = 70; w1.inputs['Distortion'].default_value = 1.5; w1.inputs['Detail'].default_value = 3
+            w2 = nt.nodes.new('ShaderNodeTexWave'); w2.wave_type = 'BANDS'; w2.bands_direction = 'X'
+            w2.inputs['Scale'].default_value = 130; w2.inputs['Distortion'].default_value = 1.5; w2.inputs['Detail'].default_value = 3
+            for w in (w1, w2): nt.links.new(t2.outputs['Object'], w.inputs['Vector'])
+            sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(t2.outputs['Object'], sep.inputs[0])
+            zr = nt.nodes.new('ShaderNodeMapRange'); zr.inputs['From Min'].default_value = 0.012; zr.inputs['From Max'].default_value = 0.017
+            nt.links.new(sep.outputs['Z'], zr.inputs['Value'])
+            mixf = nt.nodes.new('ShaderNodeMix'); mixf.data_type = 'FLOAT'
+            nt.links.new(zr.outputs[0], mixf.inputs[0]); nt.links.new(w1.outputs['Fac'], mixf.inputs[2]); nt.links.new(w2.outputs['Fac'], mixf.inputs[3])
+            ramp = nt.nodes.new('ShaderNodeValToRGB')
+            ramp.color_ramp.elements[0].color = (0.62, 0.06, 0.09, 1); ramp.color_ramp.elements[1].color = (0.98, 0.36, 0.38, 1)
+            nt.links.new(mixf.outputs[0], ramp.inputs['Fac'])
+            # cut rim: yellow-orange fat ring then peach skin edge
+            rim = nt.nodes.new('ShaderNodeMapRange'); rim.inputs['From Min'].default_value = 0.86; rim.inputs['From Max'].default_value = 0.93
+            nt.links.new(ln.outputs['Value'], rim.inputs['Value'])
+            cm = nt.nodes.new('ShaderNodeMix'); cm.data_type = 'RGBA'
+            cm.inputs[7].default_value = (1.0, 0.72, 0.25, 1)
+            nt.links.new(rim.outputs[0], cm.inputs[0]); nt.links.new(ramp.outputs['Color'], cm.inputs[6])
+            nt.links.new(cm.outputs[2], p.inputs['Base Color'])
+            bm_ = nt.nodes.new('ShaderNodeBump'); bm_.inputs['Strength'].default_value = 0.4; bm_.inputs['Distance'].default_value = 0.0004
+            nt.links.new(mixf.outputs[0], bm_.inputs['Height']); nt.links.new(bm_.outputs['Normal'], p.inputs['Normal'])
+            p.inputs['Roughness'].default_value = 0.32; p.inputs['Coat Weight'].default_value = 0.6
+            p.inputs['Subsurface Weight'].default_value = 0.15
+            gl = nt.nodes.new('ShaderNodeValue'); gl.name = 'FrontGlow'; gl.outputs[0].default_value = 0.0
+            gm = nt.nodes.new('ShaderNodeMath'); gm.operation = 'MULTIPLY'
+            nt.links.new(zr.outputs[0], gm.inputs[0]); nt.links.new(gl.outputs[0], gm.inputs[1])
+            p.inputs['Emission Color'].default_value = (1.0, 0.4, 0.3, 1)
+            nt.links.new(gm.outputs[0], p.inputs['Emission Strength'])
+            nt.links.new(p.outputs[0], mx.inputs[2])
+            glow = m
+    m = glow
+    # empty levator slot: a dark recess with a pulsing red dashed outline, just above the lid crease
+    bpy.ops.mesh.primitive_circle_add(vertices=48, radius=1, fill_type='NGON')
+    slot = bpy.context.active_object; slot.name = rig.name + '_LevatorSlot'
+    el = rig.data.bones['eye.' + side].head_local
+    sp_ = surface_point(body, el.x, el.z + 0.0085, el.y, -0.0004, rig)
+    RM = rig.matrix_world.to_3x3()
+    slot.matrix_world = Matrix.Translation(sp_ if sp_ else eye_c) @ (RM @ Euler((R_(80), 0, 0)).to_matrix()).to_4x4()
+    sm = bpy.data.materials.new(rig.name + '_SlotM'); sm.use_nodes = True; snt = sm.node_tree; sp = snt.nodes['Principled BSDF']
+    sp.inputs['Base Color'].default_value = (0.08, 0.01, 0.02, 1); sp.inputs['Roughness'].default_value = 0.6
+    slot.data.materials.append(sm)
+    bpy.ops.curve.primitive_bezier_circle_add(radius=1)
+    ol = bpy.context.active_object; ol.name = rig.name + '_SlotOutline'
+    for bp in ol.data.splines[0].bezier_points:
+        for at in ('co', 'handle_left', 'handle_right'):
+            v = getattr(bp, at); setattr(bp, at, Vector((v.x * 0.0075, v.y * 0.0026, 0)))
+    ol.data.bevel_depth = 0.0003; ol.data.resolution_u = 24
+    bpy.context.view_layer.update()
+    slot.scale = (1, 1, 1)
+    for v in slot.data.vertices: v.co = Vector((v.co.x * 0.0062, v.co.y * 0.0021, 0))
+    ol.matrix_world = slot.matrix_world.copy()
+    om = bpy.data.materials.new(rig.name + '_SlotOutM'); om.use_nodes = True; ont = om.node_tree; op = ont.nodes['Principled BSDF']
+    op.inputs['Base Color'].default_value = (1, 0.1, 0.1, 1)
+    op.inputs['Emission Color'].default_value = (1, 0.08, 0.08, 1); op.inputs['Emission Strength'].default_value = 6
+    # dashes
+    tco = ont.nodes.new('ShaderNodeTexCoord'); gr = ont.nodes.new('ShaderNodeTexGradient'); gr.gradient_type = 'RADIAL'
+    ont.links.new(tco.outputs['Object'], gr.inputs['Vector'])
+    mu = ont.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 18
+    fr = ont.nodes.new('ShaderNodeMath'); fr.operation = 'FRACT'
+    lt = ont.nodes.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 0.6
+    ont.links.new(gr.outputs['Fac'], mu.inputs[0]); ont.links.new(mu.outputs[0], fr.inputs[0]); ont.links.new(fr.outputs[0], lt.inputs[0])
+    tr2 = ont.nodes.new('ShaderNodeBsdfTransparent'); mx3 = ont.nodes.new('ShaderNodeMixShader')
+    outn = ont.nodes['Material Output']
+    ont.links.new(lt.outputs[0], mx3.inputs[0]); ont.links.new(tr2.outputs[0], mx3.inputs[1]); ont.links.new(op.outputs[0], mx3.inputs[2])
+    ont.links.new(mx3.outputs[0], outn.inputs['Surface'])
+    ol.data.materials.append(om)
+    for o in (slot, ol):
+        mw = o.matrix_world.copy(); o.parent = rig; o.parent_type = 'BONE'; o.parent_bone = 'head'
+        bpy.context.view_layer.update(); o.matrix_world = mw
+    return dict(mask=E, slot=slot, outline=ol, shellmat=m, body=body, eye=eye_c)
+
+def surface_point(body, x, z, y0, depth, rig=None):
+    """x, y0, z in the rig's own space (front = -y); ray cast toward +y onto the skin."""
+    dg = bpy.context.evaluated_depsgraph_get(); be = body.evaluated_get(dg)
+    inv = body.matrix_world.inverted(); RW = rig.matrix_world if rig else Matrix.Identity(4)
+    o = inv @ (RW @ Vector((x, y0 - 0.2, z))); d = (inv.to_3x3() @ (RW.to_3x3() @ Vector((0, 1, 0)))).normalized()
+    hit, loc, nrm, idx = be.ray_cast(o, d)
+    if not hit: return None
+    w = body.matrix_world @ loc; n = (body.matrix_world.to_3x3() @ nrm).normalized()
+    return w - n * depth
+
+def add_sling(rig, cut, side='L', depth=-0.0004):
+    """Glowing frontalis sling: lid margin <-> brow muscle, hooked to the lid and brow bones so it tightens for real."""
+    body = cut['body']; ec = cut['eye']
+    sc.frame_set(1); bpy.context.view_layer.update()
+    pts = []
+    spec = [(-0.008, 0.021, 'oculi02.' + side), (-0.006, 0.0065, 'orbicularis03.' + side),
+            (0.0, 0.0072, 'orbicularis03.' + side), (0.006, 0.0065, 'orbicularis03.' + side),
+            (0.008, 0.021, 'oculi01.' + side), (0.0, 0.024, None)]
+    # make sure oculi01/02 order matches x direction
+    el = rig.data.bones['eye.' + side].head_local
+    for dx, dz, bone in spec:
+        p = surface_point(body, el.x + dx, el.z + dz, el.y, depth, rig)
+        if p is None: p = rig.matrix_world @ (el + Vector((dx, -0.012, dz)))
+        pts.append((p, bone))
+    cu = bpy.data.curves.new(rig.name + '_SlingC', 'CURVE'); cu.dimensions = '3D'
+    sp = cu.splines.new('NURBS'); sp.points.add(len(pts) - 1); sp.order_u = 3; sp.use_cyclic_u = True
+    for i, (p, b) in enumerate(pts): sp.points[i].co = (*p, 1)
+    cu.bevel_depth = 0.00045; cu.bevel_resolution = 2; cu.resolution_u = 16
+    so = bpy.data.objects.new(rig.name + '_Sling', cu); sc.collection.objects.link(so)
+    m = bpy.data.materials.new(rig.name + '_SlingM'); m.use_nodes = True; p_ = m.node_tree.nodes['Principled BSDF']
+    p_.inputs['Base Color'].default_value = (0.4, 1.0, 0.35, 1)
+    p_.inputs['Emission Color'].default_value = (0.35, 1.0, 0.3, 1); p_.inputs['Emission Strength'].default_value = 8
+    cu.materials.append(m)
+    for i, (p, b) in enumerate(pts):
+        bn = b or 'oculi01.' + side
+        e = bpy.data.objects.new(rig.name + '_SlingH%d' % i, None); sc.collection.objects.link(e)
+        e.empty_display_size = 0.002
+        e.parent = rig; e.parent_type = 'BONE'; e.parent_bone = bn if b else 'head'
+        bpy.context.view_layer.update(); e.matrix_world = Matrix.Translation(p)
+        bpy.context.view_layer.update()
+        h = so.modifiers.new('hook%d' % i, 'HOOK'); h.object = e
+        h.vertex_indices_set([i]); h.matrix_inverse = e.matrix_world.inverted()
+    return so
+
+# ================================================================= BUILD SETS
+# ---------- S1 clinic room (x=0)
+teal = mat('TealWall', (0.05, 0.42, 0.45), 0.6, noise=(60, 0.12, 0.1))
+floorm = mat('ClinicFloor', (0.75, 0.72, 0.68), 0.3, noise=(8, 0.15, 0.05), coat=0.3)
+white = mat('WhitePaint', (0.9, 0.92, 0.95), 0.4, noise=(40, 0.05, 0.05))
+box('S1_Back', (0, 1.4, 1.5), (6, 0.1, 3), teal, 0)
+box('S1_Left', (-1.6, -0.5, 1.5), (0.1, 5, 3), teal, 0)
+box('S1_Right', (1.6, -0.5, 1.5), (0.1, 5, 3), teal, 0)
+box('S1_Floor', (0, -0.5, -0.02), (6, 6, 0.04), floorm, 0)
+box('S1_Ceil', (0, -0.5, 2.62), (6, 6, 0.04), white, 0)
+lampm = mat('PanelLight', (1, 1, 1), 0.2, emit=(1, 0.97, 0.9), estr=25)
+obj('S1_CeilLight', bpy.ops.mesh.primitive_cylinder_add, loc=(0, -0.55, 2.58), radius=0.35, depth=0.04, m=lampm)
+# window with bright sky on the left wall
+skym = mat('WindowSky', (0.5, 0.8, 1.0), 0.5, emit=(0.55, 0.82, 1.0), estr=3)
+box('S1_Window', (-1.54, -0.2, 1.55), (0.02, 1.1, 1.0), skym, 0)
+box('S1_WinFrame', (-1.53, -0.2, 1.55), (0.04, 1.2, 0.06), white, 0.005)
+# eye-diagram poster (picture only)
+posm = mat('Poster', (0.95, 0.93, 0.85), 0.5)
+box('S1_Poster', (0.75, 1.33, 1.55), (0.55, 0.02, 0.75), posm, 0.004)
+irm = mat('PosterIris', (0.15, 0.45, 0.7), 0.4)
+obj('S1_PosterEye', bpy.ops.mesh.primitive_uv_sphere_add, loc=(0.75, 1.30, 1.62), radius=0.13, m=white).scale = (1, 0.1, 0.6)
+obj('S1_PosterIris', bpy.ops.mesh.primitive_cylinder_add, loc=(0.75, 1.284, 1.62), rot=(R_(90), 0, 0), radius=0.065, depth=0.005, m=irm)
+# exam bed behind her (reads as a clinic)
+bedm = mat('BedPad', (0.15, 0.35, 0.75), 0.45, noise=(30, 0.1, 0.1))
+box('S1_Bed', (-0.9, 0.7, 0.55), (0.8, 1.6, 0.18), bedm, 0.05)
+box('S1_BedBase', (-0.9, 0.7, 0.25), (0.6, 1.3, 0.45), white, 0.02)
+light('S1_Key', 'AREA', (-0.9, -1.4, 1.9), (0, 0, 1.15), 120, (1, 0.93, 0.85), 1.2)
+light('S1_Rim', 'AREA', (0.7, 0.9, 1.7), (0, 0, 1.15), 90, (0.6, 0.85, 1.0), 0.6)
+light('S1_Fill', 'AREA', (1.2, -1.1, 1.0), (0, 0, 1.1), 30, (1.0, 0.55, 0.75), 1.0)
+
+# ---------- S2 operating room (x=10)
+X2 = 10.0
+orwall = mat('ORWall', (0.12, 0.55, 0.5), 0.5, noise=(50, 0.1, 0.1))
+box('S2_Back', (X2, 2.2, 1.5), (6, 0.1, 3), orwall, 0)
+box('S2_Left', (X2 - 2.2, 0, 1.5), (0.1, 6, 3), orwall, 0)
+box('S2_Right', (X2 + 2.2, 0, 1.5), (0.1, 6, 3), orwall, 0)
+box('S2_Floor', (X2, 0, -0.02), (6, 6, 0.04), mat('ORFloor', (0.35, 0.45, 0.48), 0.25, noise=(10, 0.1, 0.05), coat=0.4), 0)
+box('S2_Ceil', (X2, 0, 2.9), (6, 6, 0.04), white, 0)
+steel = mat('Steel', (0.75, 0.77, 0.8), 0.25, metal=1.0, noise=(200, 0.05, 0.05))
+box('S2_Table', (X2, 0.2, 0.85), (0.62, 2.0, 0.1), mat('TablePad', (0.1, 0.12, 0.16), 0.5), 0.03)
+box('S2_TableBase', (X2, 0.2, 0.42), (0.25, 0.6, 0.8), steel, 0.02)
+obj('S2_Pillow', bpy.ops.mesh.primitive_uv_sphere_add, loc=(X2, 0.95, 0.94), radius=0.2, m=mat('Pillow', (0.85, 0.95, 1.0), 0.6, noise=(30, 0.05, 0.1))).scale = (1.1, 0.7, 0.28)
+# OR lamp: big disc with emission that bursts on
+lamp_arm = box('S2_LampArm', (X2 + 0.4, 0.75, 2.6), (0.06, 0.06, 0.6), steel, 0.01)
+lamp_body = obj('S2_LampBody', bpy.ops.mesh.primitive_cylinder_add, loc=(X2, 0.75, 2.25), radius=0.42, depth=0.12, m=steel)
+lamp_bulbm = mat('ORLampGlow', (1, 1, 1), 0.1, emit=(1, 0.98, 0.92), estr=0.5)
+lamp_bulb = obj('S2_LampGlow', bpy.ops.mesh.primitive_cylinder_add, loc=(X2, 0.75, 2.185), radius=0.38, depth=0.01, m=lamp_bulbm)
+for i in range(7):  # lens cells
+    a = i / 7 * 2 * math.pi
+    obj('S2_LampCell%d' % i, bpy.ops.mesh.primitive_uv_sphere_add, loc=(X2 + 0.24 * math.cos(a), 0.75 + 0.24 * math.sin(a), 2.18), radius=0.07, m=lamp_bulbm).scale = (1, 1, 0.3)
+or_spot = light('S2_LampSpot', 'SPOT', (X2, 0.75, 2.15), (X2, 0.8, 0.95), 0, (1, 0.97, 0.9), 0.3, spot=50)
+# ECG monitor
+mon = box('S2_Monitor', (X2 + 0.9, 1.25, 1.5), (0.55, 0.08, 0.4), mat('MonBody', (0.15, 0.17, 0.2), 0.4), 0.02)
+mon.rotation_euler = (0, 0, R_(-25))
+scrm = mat('MonScreen', (0.0, 0.05, 0.05), 0.3, emit=(0.02, 0.12, 0.1), estr=1.5)
+scr = obj('S2_MonScreen', bpy.ops.mesh.primitive_plane_add, loc=(X2 + 0.9, 1.205, 1.5), rot=(R_(90), 0, R_(-25)), size=1, m=scrm)
+scr.scale = (0.48, 0.33, 1)
+# ECG trace: a curve that scrolls (keyed object x offset inside a masked screen)
+ecg = bpy.data.curves.new('ECG', 'CURVE'); ecg.dimensions = '3D'; spl = ecg.splines.new('POLY')
+pts = []
+for k in range(8):
+    base = k * 0.12
+    pts += [(base, 0), (base + 0.04, 0), (base + 0.05, 0.03), (base + 0.06, -0.08), (base + 0.07, 0.1), (base + 0.08, -0.02), (base + 0.09, 0)]
+spl.points.add(len(pts) - 1)
+for i, (x, y) in enumerate(pts): spl.points[i].co = (x - 0.45, y * 0.9, 0, 1)
+ecg.bevel_depth = 0.004
+ecgo = bpy.data.objects.new('S2_ECG', ecg); sc.collection.objects.link(ecgo)
+ecgm = mat('ECGLine', (0.2, 1, 0.4), 0.3, emit=(0.2, 1, 0.4), estr=6); ecg.materials.append(ecgm)
+ecgo.parent = scr; ecgo.location = (0, 0, 0.005); ecgo.scale = (1 / 0.48 * 0.48, 1 / 0.33 * 0.5, 1)
+light('S2_Key', 'AREA', (X2 - 1.0, -0.6, 2.0), (X2, 0.8, 0.95), 80, (1, 0.95, 0.9), 1.0)
+light('S2_Rim', 'AREA', (X2 + 0.8, 1.8, 1.6), (X2, 0.8, 0.95), 60, (0.5, 0.9, 1.0), 0.6)
+light('S2_Fill', 'AREA', (X2 + 1.0, -0.5, 1.2), (X2, 0.8, 0.95), 20, (0.6, 1.0, 0.8), 1.0)
+
+# ---------- S3 school corridor (x=20)
+X3 = 20.0
+lockm = [mat('Locker%d' % i, c, 0.35, metal=0.3, noise=(80, 0.08, 0.1), coat=0.4) for i, c in enumerate([(0.9, 0.35, 0.05), (0.1, 0.35, 0.85), (0.95, 0.75, 0.05)])]
+for i in range(16):
+    x = X3 - 4 + i * 0.5
+    box('S3_Locker%02d' % i, (x, 0.75, 0.95), (0.48, 0.45, 1.9), lockm[(i // 2) % 3], 0.01)
+    box('S3_LockVent%02d' % i, (x, 0.52, 1.6), (0.3, 0.01, 0.12), mat('Vent', (0.1, 0.1, 0.12), 0.5) if i == 0 else bpy.data.materials['Vent'], 0)
+box('S3_WallTop', (X3, 0.8, 2.4), (10, 0.3, 1.0), mat('CorrWall', (0.95, 0.85, 0.6), 0.6, noise=(40, 0.08, 0.1)), 0)
+box('S3_Floor', (X3, -1.5, -0.02), (10, 5, 0.04), mat('CorrFloor', (0.7, 0.2, 0.25), 0.15, noise=(12, 0.12, 0.05), coat=0.6), 0)
+box('S3_Ceil', (X3, -1.5, 2.9), (10, 5, 0.04), white, 0)
+box('S3_FrontWall', (X3, -3.8, 1.5), (10, 0.1, 3), bpy.data.materials['CorrWall'], 0)
+for i in range(5):
+    obj('S3_CeilLamp%d' % i, bpy.ops.mesh.primitive_cube_add, loc=(X3 - 4 + i * 2, -1.0, 2.86), size=1, m=lampm).scale = (1.2, 0.3, 0.03)
+light('S3_Key', 'AREA', (X3 - 1.2, -2.0, 2.2), (X3, 0.2, 1.3), 160, (1, 0.9, 0.8), 1.5)
+light('S3_Rim', 'AREA', (X3 + 1.0, 0.3, 2.2), (X3, 0.2, 1.3), 90, (0.6, 0.8, 1.0), 0.8)
+light('S3_Fill', 'AREA', (X3 + 1.5, -2.0, 1.0), (X3, 0.2, 1.2), 30, (1.0, 0.6, 0.8), 1.5)
+light('S3_Ambient', 'AREA', (X3 + 1.5, -1.0, 2.7), (X3 + 1.5, -1.0, 0), 250, (1, 0.97, 0.9), 4)
+
+# ---------- S4 bedroom at night (x=30)
+X4 = 30.0
+purple = mat('PurpleWall', (0.28, 0.1, 0.45), 0.6, noise=(50, 0.1, 0.1))
+box('S4_Back', (X4, 1.2, 1.5), (6, 0.1, 3), purple, 0)
+box('S4_Left', (X4 - 1.8, -0.5, 1.5), (0.1, 5, 3), purple, 0)
+box('S4_Right', (X4 + 1.8, -0.5, 1.5), (0.1, 5, 3), purple, 0)
+box('S4_Floor', (X4, -0.5, -0.02), (6, 6, 0.04), mat('Wood', (0.45, 0.25, 0.12), 0.4, noise=(4, 0.25, 0.1)), 0)
+woodm = mat('DeskWood', (0.6, 0.38, 0.2), 0.35, noise=(3, 0.25, 0.15), coat=0.3)
+DESK_Z = 0.72
+box('S4_Desk', (X4, -0.55, DESK_Z - 0.02), (1.3, 0.65, 0.04), woodm, 0.006)
+for dx in (-0.6, 0.6):
+    for dy in (-0.82, -0.28):
+        box('S4_DeskLeg', (X4 + dx, dy, (DESK_Z - 0.04) / 2), (0.04, 0.04, DESK_Z - 0.04), woodm, 0.004)
+# laptop facing the girl (who sits on the +y side, facing -y)
+lapm = mat('LaptopShell', (0.55, 0.58, 0.62), 0.25, metal=0.8, noise=(300, 0.03, 0.02))
+lap_base = box('S4_LaptopBase', (X4, -0.55, DESK_Z + 0.01), (0.34, 0.24, 0.016), lapm, 0.004)
+lid = box('S4_LaptopLid', (0, 0, 0), (0.34, 0.012, 0.23), lapm, 0.004)
+scr4m = mat('LapScreen', (0.1, 0.15, 0.25), 0.2, emit=(0.75, 0.85, 1.0), estr=4)
+scr4 = obj('S4_LapScreen', bpy.ops.mesh.primitive_plane_add, loc=(0, 0.0068, 0), rot=(R_(-90), 0, 0), size=1, m=scr4m)
+scr4.scale = (0.31, 0.2, 1); scr4.parent = lid
+lg = logo_plane('S4_LidLogo', (0, -0.0068, 0.01), (R_(90), 0, 0), 0.22, white=True); lg.parent = lid
+hinge = Vector((X4, -0.67, DESK_Z + 0.018))
+lid.rotation_euler = (R_(12), 0, 0)
+lid.location = hinge + Matrix.Rotation(R_(12), 3, 'X') @ Vector((0, 0, 0.115))
+# mug with logo
+mugm = mat('Mug', (0.9, 0.15, 0.3), 0.3, coat=0.5)
+mug = obj('S4_Mug', bpy.ops.mesh.primitive_cylinder_add, loc=(X4 + 0.42, -0.62, DESK_Z + 0.055), radius=0.045, depth=0.11, m=mugm)
+logo_plane('S4_MugLogo', (X4 + 0.42, -0.62 - 0.0465, DESK_Z + 0.055), (R_(90), 0, 0), 0.07, white=True)
+# fairy lights + bed + chair
+for i in range(14):
+    obj('S4_Fairy%02d' % i, bpy.ops.mesh.primitive_uv_sphere_add, loc=(X4 - 1.4 + i * 0.2, 1.14, 2.1 - 0.12 * math.sin(i / 13 * math.pi)), radius=0.025,
+        m=mat('Fairy%d' % (i % 3), [(1, 0.7, 0.3), (1, 0.4, 0.7), (0.4, 0.8, 1)][i % 3], 0.3, emit=[(1, 0.7, 0.3), (1, 0.4, 0.7), (0.4, 0.8, 1)][i % 3], estr=12) if i < 3 else bpy.data.materials['Fairy%d' % (i % 3)])
+chair = box('S4_ChairSeat', (X4, 0.05, 0.45), (0.45, 0.42, 0.05), mat('ChairM', (0.1, 0.5, 0.55), 0.5, noise=(30, 0.1, 0.1)), 0.01)
+box('S4_ChairBack', (X4, 0.3, 0.8), (0.45, 0.05, 0.6), bpy.data.materials['ChairM'], 0.01)
+light('S4_ScreenLight', 'AREA', (X4, -0.66, DESK_Z + 0.14), (X4, 0.05, 1.2), 9, (0.7, 0.82, 1.0), 0.3)
+light('S4_Key', 'AREA', (X4 - 1.0, -1.2, 1.8), (X4, 0.05, 1.1), 50, (1.0, 0.75, 0.55), 0.8)
+light('S4_Rim', 'AREA', (X4 + 0.8, 0.9, 1.7), (X4, 0.05, 1.1), 70, (0.8, 0.5, 1.0), 0.6)
+light('S4_Fill', 'AREA', (X4 + 1.0, -1.0, 0.9), (X4, 0.05, 1.0), 12, (0.3, 0.6, 1.0), 1.0)
+
+# ================================================================= CHARACTERS
+TOP_A = (0.85, 0.12, 0.55)
+gA, oA = make_girl('MiaA', 0.15, TOP_A, loc=(0, 0, 0))
+gB, oB = make_girl('MiaB', 0.15, TOP_A, loc=(X2, 0, 0))
+g13, o13 = make_girl('Mia13', 0.26, (0.05, 0.55, 0.6), clothes=('female_casualsuit02',), loc=(X3, 0.15, 0))
+g19, o19 = make_girl('Mia19', 0.38, (0.95, 0.7, 0.1), clothes=('female_casualsuit02',), loc=(X4, -0.06, 0))
+k1, ok1 = make_kid('KidA', 0.27, 1.0, (0.1, 0.6, 0.15), 'short02', (0.12, 0.07, 0.04), 'young_african_male', {'african': 0.9, 'caucasian': 0.1, 'asian': 0.0}, (X3 + 1.0, 0.3, 0), -62, ('male_casualsuit02',))
+k2, ok2 = make_kid('KidB', 0.26, 0.0, (0.9, 0.45, 0.05), 'bob01', (0.1, 0.06, 0.03), 'young_asian_female', {'asian': 0.9, 'caucasian': 0.1, 'african': 0.0}, (X3 + 1.35, 0.4, 0), -40, ('female_casualsuit01',))
+k3, ok3 = make_kid('KidC', 0.28, 1.0, (0.25, 0.25, 0.8), 'short04', (0.5, 0.3, 0.12), 'young_caucasian_male', None, (X3 + 1.7, 0.25, 0), -50, ('male_casualsuit04',))
+
+# OR girl lies on her back on the table: head toward +y, face up
+gB.rotation_euler = (R_(-90), 0, 0)
+gB.location = (X2, 1.15 - 1.27 * 0.0, 0.92 + 0.0)
+bpy.context.view_layer.update()
+hb = P(gB, 'head'); ft = P(gB, 'foot.L')
+# place so the back of the head rests on the pillow, body on the pad
+gB.location.y += 0.95 - hb.y - 0.05
+bpy.context.view_layer.update()
+back_z = min((gB.matrix_world @ v.co).z for v in [o for o in oB if o.name.endswith('.body')][0].data.vertices)
+gB.location.z += 0.905 - back_z
+bpy.context.view_layer.update()
+
+# ---------------------------------------------------------------- base poses
+for rig in (gA, gB, g13, k1, k2, k3):
+    relax_arms(rig, 1)
+# seated Mia19 at the desk: thighs forward, shins down, forearms on the desk toward the laptop
+R19 = Rig(g19)
+for s in ('L', 'R'):
+    R19.key_rot('upperleg01.' + s, 1, [('X', 88)])
+    R19.key_rot('lowerleg01.' + s, 1, [('X', -88)])
+bpy.context.view_layer.update()
+sc.frame_set(1)
+hip = P(g19, 'upperleg01.L')
+g19.location.z += 0.50 - hip.z + 0.0
+g19.location.y += 0.0
+bpy.context.view_layer.update()
+for s, sg in (('L', 1), ('R', -1)):
+    hd = g19.data.bones['upperarm01.' + s].head_local; tl = g19.data.bones['lowerarm01.' + s].head_local
+    v = (tl - hd).normalized(); cur = math.degrees(math.atan2(-v.z, abs(v.x)))
+    aim(g19, 'upperarm01.' + s, 1, (sg * 0.12, -0.42, -0.9))
+    aim(g19, 'lowerarm01.' + s, 1, (-sg * 0.38, -0.92, -0.06))
+    apply_pose(g19, s, 'relaxed', 1)
+R19.key_rot('spine03', 1, [('X', 6)])
+
+# drape over the OR girl up to the chin (no arms to fake): ray-cast a sheet onto body + table
+def build_drape():
+    sc.frame_set(1); bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    hitobs = [(o, o.evaluated_get(dg), o.matrix_world.inverted()) for o in oB if o.type == 'MESH' and 'shoes' not in o.name]
+    chin = P(gB, 'neck02')
+    nx, ny = 46, 90
+    x0, x1 = X2 - 0.42, X2 + 0.42; y0, y1 = 0.2 - 1.0, chin.y - 0.035
+    import bmesh
+    bm = bmesh.new(); grid = {}
+    top = 0.90
+    for j in range(ny + 1):
+        for i in range(nx + 1):
+            x = x0 + (x1 - x0) * i / nx; y = y0 + (y1 - y0) * j / ny
+            z = top + 0.012
+            for ob_, be, inv in hitobs:
+                o = inv @ Vector((x, y, 2.0)); d = (inv.to_3x3() @ Vector((0, 0, -1))).normalized()
+                hit, loc, nrm, idx = be.ray_cast(o, d)
+                if hit: z = max(z, (ob_.matrix_world @ loc).z + 0.025)
+            over = abs(x - X2) - 0.31
+            if over > 0: z = top + 0.012 - over * 2.6
+            grid[i, j] = bm.verts.new((x, y, z))
+    for j in range(ny):
+        for i in range(nx):
+            bm.faces.new((grid[i, j], grid[i + 1, j], grid[i + 1, j + 1], grid[i, j + 1]))
+    for it in range(6):  # relax bumps so it reads as cloth
+        new = {}
+        for v in bm.verts:
+            nb = [e.other_vert(v) for e in v.link_edges]
+            new[v] = sum((n.co.z for n in nb), 0.0) / len(nb)
+        for v, z in new.items(): v.co.z = max(v.co.z * 0.4 + z * 0.6, v.co.z - 0.004)
+    me = bpy.data.meshes.new('S2_Drape'); bm.to_mesh(me); bm.free()
+    for pg in me.polygons: pg.use_smooth = True
+    dr = bpy.data.objects.new('S2_Drape', me); sc.collection.objects.link(dr)
+    me.materials.append(mat('DrapeGreen', (0.1, 0.55, 0.45), 0.7, noise=(220, 0.12, 0.25)))
+    ss = dr.modifiers.new('ss', 'SUBSURF'); ss.levels = 0; ss.render_levels = 1
+    return dr
+drape = build_drape()
+# drape rises and falls with her breathing
+for f in range(B[2], B[4] + 40, 45):
+    drape.scale = (1, 1, 1.0 + 0.004 * (1 if (f // 45) % 2 else -1)); drape.keyframe_insert('scale', frame=f)
+
+# ================================================================= CUTAWAYS + SLING
+cutA = add_cutaway(gA, oA)
+cutB = add_cutaway(gB, oB)
+slingA = add_sling(gA, cutA)
+slingB = add_sling(gB, cutB)
+
+# ================================================================= ANIMATION (per beat blocks)
+def keyv(o, path, f, v, idx=None):
+    if idx is None:
+        setattr(o, path, v); o.keyframe_insert(path, frame=f)
+    else:
+        getattr(o, path)[idx] = v; o.keyframe_insert(path, index=idx, frame=f)
+
+def cut_open(cut, f, r):
+    E = cut['mask']; s = max(r, 1e-4)
+    E.scale = (s, s, s); E.keyframe_insert('scale', frame=f)
+
+def node_key(m, node, f, v):
+    n = m.node_tree.nodes[node]; n.outputs[0].default_value = v; n.outputs[0].keyframe_insert('default_value', frame=f)
+
+DROOP = 0.55
+# --- Mia A: beats 1-2 (ptosis), 5-7 (sling demo)
+b1, b2, b3, b4, b5, b6, b7, b8, b9, b10 = B
+breathe(gA, 1, b3 + 60); breathe(gA, b5 - 60, b8 + 30, phase=0.3)
+lids(gA, 1, DROOP); brow(gA, 1, 0)
+# beat 1: straining the brow, lid trembles but can't lift
+for i, f in enumerate(range(20, b2 - 20, 44)):
+    brow(gA, f, 0.0); lids(gA, f, DROOP)
+    brow(gA, f + 14, 2.2); lids(gA, f + 14, DROOP - 0.06)
+    lids(gA, f + 22, DROOP + 0.02)
+cut_open(cutA, 1, 1e-4); cut_open(cutA, b1 + 100, 1e-4); cut_open(cutA, b1 + 170, 0.022); cut_open(cutA, b2 - 10, 0.022); cut_open(cutA, b2 + 30, 1e-4)
+def vis(o, frames):
+    for f, on in frames:
+        o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
+vis(slingA, ((1, False), (b5 - 1, True), (b7 + 101, False)))
+vis(slingB, ((1, False), (b4 + 19, True), (b5 + 11, False)))
+for f, on in ((1, False), (b1 + 110, True), (b2 + 30, False)):
+    for o in (cutA['slot'], cutA['outline']):
+        o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
+ol_m = cutA['outline'].data.materials[0]
+pb = ol_m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+for f in range(b1, b2 + 40, 30):
+    pb.default_value = 8 if (f // 30) % 2 == 0 else 2; pb.keyframe_insert('default_value', frame=f)
+# beat 2: she tries to blink: squint, frown, head shake; lids barely move
+head_turn(gA, b2, 0, 0, 0); head_turn(gA, b2 + 40, -6, 3, 2); head_turn(gA, b2 + 80, 5, -2, -2); head_turn(gA, b3, 0, -8, 0)
+for f in (b2 + 30, b2 + 70, b2 + 110):
+    lids(gA, f, DROOP); lids(gA, f + 8, DROOP + 0.12); lids(gA, f + 16, DROOP)
+    brow(gA, f, 0); brow(gA, f + 8, -1.5); brow(gA, f + 16, 0)
+# beats 5-7: sling demo
+lids(gA, b5 - 1, DROOP); brow(gA, b5 - 1, 0)
+cut_open(cutA, b5 - 1, 0.024); cut_open(cutA, b7 + 60, 0.024); cut_open(cutA, b7 + 100, 1e-4)
+head_turn(gA, b5 - 1, 0, 0, 0)
+def brow_blink(rig, f, up=7.0, hold=20, ramp=14, mat_=None):
+    brow(rig, f, 0); lids(rig, f, DROOP)
+    brow(rig, f + ramp, up); lids(rig, f + ramp, -0.15)
+    brow(rig, f + ramp + hold, up); lids(rig, f + ramp + hold, -0.15)
+    brow(rig, f + 2 * ramp + hold, 0); lids(rig, f + 2 * ramp + hold, 1.0)
+    if mat_:
+        node_key(mat_, 'FrontGlow', f, 0.0); node_key(mat_, 'FrontGlow', f + ramp, 2.5)
+        node_key(mat_, 'FrontGlow', f + ramp + hold, 2.5); node_key(mat_, 'FrontGlow', f + 2 * ramp + hold, 0.0)
+# beat 5: one big slow raise -> lid opens wide
+brow(gA, b5 + 40, 0); lids(gA, b5 + 40, DROOP)
+brow(gA, b5 + 110, 8); lids(gA, b5 + 110, -0.18)
+node_key(cutA['shellmat'], 'FrontGlow', b5 + 40, 0); node_key(cutA['shellmat'], 'FrontGlow', b5 + 110, 3.0)
+brow(gA, b6 - 10, 8); lids(gA, b6 - 10, -0.18); node_key(cutA['shellmat'], 'FrontGlow', b6 - 10, 3.0)
+# beat 6: relax -> lid closes; repeat once faster
+brow(gA, b6 + 70, 0); lids(gA, b6 + 70, 1.0); node_key(cutA['shellmat'], 'FrontGlow', b6 + 70, 0)
+brow(gA, b6 + 110, 0); lids(gA, b6 + 110, 0.9)
+brow_blink(gA, b6 + 130, hold=18, ramp=16, mat_=cutA['shellmat'])
+lids(gA, b7 + 10, DROOP); brow(gA, b7 + 10, 0)
+# beat 7: brow-blinks then a smile
+for f in (b7 + 40, b7 + 120, b7 + 190):
+    brow_blink(gA, f, up=6, hold=10, ramp=12)
+lids(gA, b7 + 240, 0.25); brow(gA, b7 + 240, 4)
+mouth(gA, 1, 0, 0); mouth(gA, b7 + 200, 0, 0); mouth(gA, b7 + 260, 1.0, 0)
+head_turn(gA, b7 + 200, 0, 0, 0); head_turn(gA, b7 + 280, 4, 3, 3)
+
+# --- Mia B (OR, asleep): breathing, ECG, lamp burst, sling threading
+lids(gB, 1, 1.0); brow(gB, 1, 0)
+breathe(gB, b3, b5 + 20, amp=1.0, period=180)
+lamp_bulbm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0.5
+es = lamp_bulbm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+for f, v in ((1, 30), (b3 - 1, 30), (b3 + 10, 0.4), (b3 + 22, 0.4), (b3 + 26, 60), (b3 + 40, 30)):
+    es.default_value = v; es.keyframe_insert('default_value', frame=f)
+for f, v in ((1, 0), (b3 + 22, 0), (b3 + 28, 600), (b3 + 60, 450)):
+    or_spot.data.energy = v; or_spot.data.keyframe_insert('energy', frame=f)
+for f in (b3, b5):
+    ecgo.location.x = -0.25 + (f - b3) / 600.0 * -0.6 * 0; ecgo.keyframe_insert('location', index=0, frame=f)
+ecgo.location.x = 0.15; ecgo.keyframe_insert('location', index=0, frame=b3)
+ecgo.location.x = -0.35; ecgo.keyframe_insert('location', index=0, frame=b5)
+cut_open(cutB, 1, 1e-4); cut_open(cutB, b4 + 20, 1e-4); cut_open(cutB, b4 + 90, 0.024); cut_open(cutB, b5 + 10, 0.024)
+slingB.data.bevel_factor_mapping_end = 'SPLINE'
+slingB.data.bevel_factor_end = 0.0; slingB.data.keyframe_insert('bevel_factor_end', frame=b4 + 110)
+slingB.data.bevel_factor_end = 1.0; slingB.data.keyframe_insert('bevel_factor_end', frame=b5 - 60)
+# needle leading the thread
+needlem = mat('NeedleGlow', (0.8, 1, 0.8), 0.2, metal=0.6, emit=(0.5, 1, 0.5), estr=3)
+needle = obj('S2_Needle', bpy.ops.mesh.primitive_cone_add, loc=(0, 0, 0), radius1=0.0007, depth=0.006, m=needlem)
+fp = needle.constraints.new('FOLLOW_PATH'); fp.target = slingB; fp.use_curve_follow = True; fp.use_fixed_location = True
+fp.forward_axis = 'FORWARD_Z'
+fp.offset_factor = 0.0; fp.keyframe_insert('offset_factor', frame=b4 + 110)
+fp.offset_factor = 0.999; fp.keyframe_insert('offset_factor', frame=b5 - 60)
+for f, h in ((1, True), (b4 + 105, False), (b5 - 55, True)):
+    needle.hide_render = h; needle.keyframe_insert('hide_render', frame=f); needle.hide_viewport = h; needle.keyframe_insert('hide_viewport', frame=f)
+for o in (cutB['slot'], cutB['outline']):
+    for f, on in ((1, False), (b4 + 60, True), (b5 - 60, False)):
+        o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
+node_key(cutB['shellmat'], 'FrontGlow', b5 - 70, 0); node_key(cutB['shellmat'], 'FrontGlow', b5 - 50, 4); node_key(cutB['shellmat'], 'FrontGlow', b5 - 20, 1.5)
+
+# --- corridor: Mia13 at her locker, classmates point and whisper
+lids(g13, 1, 0.42); brow(g13, 1, 0)
+breathe(g13, b8 - 20, b9 + 20, amp=1.4, period=150)
+head_turn(g13, b8, 0, 0, 0); head_turn(g13, b8 + 90, -20, 4, 0); head_turn(g13, b8 + 150, -26, 6, 0)
+head_turn(g13, b8 + 230, -5, 18, 0); head_turn(g13, b9, 0, 20, 0)
+for f in (b8 + 160, b8 + 300):
+    brow(g13, f, 0); lids(g13, f, 0.42); brow(g13, f + 12, 5); lids(g13, f + 12, 0.0); brow(g13, f + 30, 0); lids(g13, f + 30, 0.9); lids(g13, f + 40, 0.42)
+mouth(g13, b8 + 150, 0, 0); mouth(g13, b8 + 200, -0.6, 0)
+Rk1 = Rig(k1)
+# KidA points at her (right arm up and forward, index point)
+hd = k1.data.bones['upperarm01.R'].head_local; tl = k1.data.bones['lowerarm01.R'].head_local
+v = (tl - hd).normalized(); cur = math.degrees(math.atan2(-v.z, abs(v.x)))
+aim(k1, 'upperarm01.R', b8 + 40, (-0.2, -0.1, -1)); aim(k1, 'lowerarm01.R', b8 + 40, (-0.1, -0.35, -0.93))
+apply_pose(k1, 'R', 'relaxed', b8 + 40)
+for f in (b8 + 75, b8 + 260):
+    aim(k1, 'upperarm01.R', f, (-0.4, -0.85, -0.25)); aim(k1, 'lowerarm01.R', f, (-0.34, -0.94, 0.04))
+    apply_pose(k1, 'R', 'point', f)
+for k, rr in ((k1, 0), (k2, 0.4), (k3, 0.8)):
+    R = Rig(k)
+    breathe(k, b8 - 20, b9 + 20, amp=1.5, period=90, phase=rr)
+    for f in range(b8, b9 + 20, 40):  # laughing bob
+        a = math.sin((f - b8) / 40 * math.pi + rr * 3)
+        R.key_rot('spine02', f, [('X', 3 + 3 * a)])
+        mouth(k, f, smile=1.0, open_=4 + 4 * abs(a))
+k2r = Rig(k2); k2r.key_rot('neck01', b8, [('Z', 0)]); k2r.key_rot('neck01', b8 + 60, [('Z', -18), ('Y', -12)])
+k3r = Rig(k3); k3r.key_rot('neck01', b8, [('Z', 0)]); k3r.key_rot('neck01', b8 + 70, [('Z', 15), ('Y', 10)])
+
+# --- bedroom: Mia19 reads, hearts and comment bubbles stream up from the screen, she smiles
+lids(g19, 1, 0.35); brow(g19, 1, 0); mouth(g19, 1, 0, 0)
+breathe(g19, b9 - 20, END, amp=1.0, period=170)
+head_turn(g19, b9, 0, 10, 0); head_turn(g19, b9 + 120, 0, 6, 0); head_turn(g19, b9 + 260, 4, -2, 3)
+brow_blink(g19, b9 + 140, up=6, hold=10, ramp=12)
+brow_blink(g19, b9 + 300, up=6, hold=10, ramp=12)
+lids(g19, b9 + 330, 0.2)
+mouth(g19, b9 + 160, 0, 0); mouth(g19, b9 + 230, 1.0, 0.3); mouth(g19, END, 1.0, 0.3)
+heartm = mat('HeartPink', (1.0, 0.15, 0.4), 0.3, emit=(1.0, 0.15, 0.4), estr=3, coat=0.6)
+bubm = mat('Bubble', (0.95, 0.97, 1.0), 0.3, emit=(0.8, 0.9, 1.0), estr=1.2)
+linem = mat('BubbleLine', (0.35, 0.45, 0.65), 0.5)
+def heart_mesh(name):
+    # a heart from two spheres + a cone, joined
+    parts = []
+    for dx in (-0.5, 0.5):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.55, location=(dx * 0.75, 0, 0.25), segments=24, ring_count=12); parts.append(bpy.context.active_object)
+    bpy.ops.mesh.primitive_cone_add(radius1=1.0, depth=1.25, location=(0, 0, -0.55), rotation=(R_(180), 0, 0), vertices=32); parts.append(bpy.context.active_object)
+    parts[-1].scale = (1.0, 0.5, 1)
+    for p in parts[:2]: p.scale = (1, 0.5, 1)
+    bpy.ops.object.select_all(action='DESELECT')
+    for p in parts: p.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join()
+    h = bpy.context.active_object; h.name = name
+    h.data.materials.clear(); h.data.materials.append(heartm)
+    sm = h.modifiers.new('ss', 'SUBSURF'); sm.levels = 1; sm.render_levels = 2
+    return h
+heart_proto = heart_mesh('S4_HeartProto')
+def bubble_mesh(name):
+    bpy.ops.mesh.primitive_cube_add(size=1); b = bpy.context.active_object; b.name = name
+    b.scale = (1.0, 0.12, 0.55); bpy.ops.object.transform_apply(scale=True)
+    bv = b.modifiers.new('bev', 'BEVEL'); bv.width = 0.2; bv.segments = 5
+    b.data.materials.append(bubm)
+    for i, w in enumerate((0.7, 0.5)):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(-0.4 + w / 2 - 0.0, -0.07, 0.12 - i * 0.22)); ln = bpy.context.active_object
+        ln.scale = (w, 0.02, 0.07); ln.data.materials.append(linem); ln.parent = b; ln.name = name + 'L%d' % i
+    return b
+spawn = Vector((X4, -0.66, DESK_Z + 0.26))
+fx = []
+for i in range(26):
+    isheart = i % 3 != 2
+    if isheart:
+        o = heart_proto.copy(); o.data = heart_proto.data; sc.collection.objects.link(o); o.name = 'S4_Heart%02d' % i; sz = random.uniform(0.022, 0.04)
+    else:
+        o = bubble_mesh('S4_Bubble%02d' % i); sz = random.uniform(0.045, 0.06)
+    f0 = b9 + 40 + i * 12
+    dur = 170
+    ang = random.uniform(-1, 1)
+    end = spawn + Vector((ang * 0.45, random.uniform(-0.1, 0.25), random.uniform(0.55, 0.9)))
+    start = spawn + Vector((ang * 0.06, 0, 0))
+    o.rotation_euler = (0, 0, 0)
+    for f, s, p in ((f0 - 1, 0.0001, start), (f0, 0.0001, start), (f0 + 20, sz * 1.15, start.lerp(end, 0.15)), (f0 + 30, sz, start.lerp(end, 0.22)), (f0 + dur, sz, end)):
+        o.scale = (s, s, s); o.keyframe_insert('scale', frame=f); o.location = p; o.keyframe_insert('location', frame=f)
+    o.rotation_euler = (0, R_(random.uniform(-15, 15)), 0); o.keyframe_insert('rotation_euler', frame=f0)
+    o.rotation_euler = (0, R_(random.uniform(-25, 25)), 0); o.keyframe_insert('rotation_euler', frame=f0 + dur)
+    fx.append(o)
+heart_proto.hide_render = True; heart_proto.hide_viewport = True; heart_proto.location = (X4, 5, -5)
+
+# ================================================================= CAMERA (one camera; jumps only inside full-frame wipes)
+camd = bpy.data.cameras.new('Cam'); cam = bpy.data.objects.new('Cam', camd); sc.collection.objects.link(cam); sc.camera = cam
+camd.sensor_width = 36; camd.dof.use_dof = True; camd.clip_start = 0.005
+sc.frame_set(1); bpy.context.view_layer.update()
+def eyeP(rig, s='L'): return P(rig, 'eye.' + s)
+def faceP(rig): return (P(rig, 'eye.L') + P(rig, 'eye.R')) / 2
+eA = eyeP(gA); fA = faceP(gA); eB = eyeP(gB); fB = faceP(gB); e13 = faceP(g13); e19 = faceP(g19)
+eA_L13 = eyeP(g13, 'L'); eA_L19 = eyeP(g19, 'L')
+V = Vector
+# segments: list of keys (frame, cam_pos, target, lens)
+SEG = []
+# S1 beat 1-2: macro eye push in, cutaway, pull back, whip up to ceiling light
+SEG.append([
+    (1, eA + V((0.03, -0.16, 0.012)), eA + V((0, 0, 0.004)), 60),
+    (b1 + 120, eA + V((0.012, -0.085, 0.01)), eA + V((0, 0, 0.007)), 60),
+    (b2 - 40, eA + V((-0.01, -0.075, 0.012)), eA + V((0, 0, 0.008)), 60),
+    (b2 + 50, fA + V((0.10, -0.30, 0.0)), fA + V((0, 0, -0.01)), 55),
+    (b3 - 30, fA + V((0.05, -0.36, -0.02)), fA + V((0, 0, 0.0)), 50),
+    (b3 - 1, fA + V((0.03, -0.38, 0.05)), V((0, -0.55, 2.58)), 50),
+])
+# S2 beat 3-4: from the lamp disc, crane down to her face, macro to the eye, ride the sling
+lampc = V((X2, 0.75, 2.185))
+SEG.append([
+    (b3, lampc + V((0, -0.02, -0.25)), lampc, 40),
+    (b3 + 60, lampc + V((0.2, -0.5, -0.45)), fB + V((0, 0, 0)), 40),
+    (b4 - 40, fB + V((0.25, -0.45, 0.35)), fB, 50),
+    (b4 + 60, eB + V((0.03, -0.09, 0.16)), eB + V((0, 0, 0.004)), 60),
+    (b4 + 230, eB + V((0.0, -0.06, 0.12)), eB + V((0, 0.006, 0.012)), 60),
+    (b5 - 30, eB + V((0.0, -0.025, 0.07)), eB + V((0, 0.006, 0.02)), 60),
+    (b5 - 1, eB + V((0.0, -0.02, 0.05)), eB + V((0, 0.010, 0.02)), 60),
+])
+# S1 beats 5-7: same anatomy view on awake Mia, pull back, orbit, push into iris
+SEG.append([
+    (b5, eA + V((0.0, -0.05, 0.02)), eA + V((0, 0, 0.012)), 60),
+    (b5 + 120, eA + V((0.02, -0.09, 0.012)), eA + V((0, 0, 0.008)), 60),
+    (b6, eA + V((0.035, -0.1, 0.0)), eA + V((0, 0, 0.008)), 60),
+    (b6 + 150, eA + V((-0.03, -0.1, 0.004)), eA + V((0, 0, 0.006)), 60),
+    (b7, eA + V((-0.05, -0.12, 0.01)), eA + V((0, 0, 0.006)), 55),
+    (b7 + 120, fA + V((-0.08, -0.32, 0.01)), fA, 50),
+    (b7 + 260, fA + V((0.04, -0.30, 0.0)), fA, 50),
+    (b8 - 1, eA + V((0.0, -0.03, 0.0)), eA, 60),
+])
+# S3 beat 8: out of Mia13's iris, pull back + low arc showing the kids, back into her iris
+SEG.append([
+    (b8, eA_L13 + V((0.0, -0.03, 0.0)), eA_L13, 60),
+    (b8 + 60, e13 + V((0.1, -0.6, -0.02)), e13 + V((0.05, 0, -0.05)), 40),
+    (b8 + 170, e13 + V((-0.3, -2.3, -0.55)), e13 + V((0.6, 0.15, -0.3)), 30),
+    (b8 + 300, e13 + V((-0.25, -0.75, -0.1)), e13 + V((0.05, 0, -0.03)), 45),
+    (b9 - 1, eA_L13 + V((0.0, -0.03, -0.005)), eA_L13, 60),
+])
+# S4 beat 9: out of Mia19's iris, pull back over the laptop, rising orbit through hearts
+SEG.append([
+    (b9, eA_L19 + V((0.0, -0.03, 0.0)), eA_L19, 60),
+    (b9 + 50, e19 + V((0.0, -0.3, 0.02)), e19 + V((0, 0, -0.02)), 50),
+    (b9 + 150, e19 + V((0.05, -1.15, 0.0)), e19 + V((0, 0, -0.18)), 35),
+    (b9 + 280, e19 + V((0.55, -1.0, 0.12)), e19 + V((0, -0.2, -0.12)), 35),
+    (END, e19 + V((-0.45, -0.95, 0.2)), e19 + V((0, -0.15, -0.05)), 40),
+])
+foc = []
+for seg in SEG:
+    xs = [k[0] for k in seg]
+    fp_ = [pchip([(k[0], k[1][i]) for k in seg]) for i in range(3)]
+    ft_ = [pchip([(k[0], k[2][i]) for k in seg]) for i in range(3)]
+    fl_ = pchip([(k[0], k[3]) for k in seg])
+    for f in range(xs[0], xs[-1] + 1):
+        p = V([g(f) for g in fp_]); tg = V([g(f) for g in ft_])
+        cam.location = p; cam.rotation_euler = (tg - p).to_track_quat('-Z', 'Y').to_euler()
+        cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
+        camd.lens = fl_(f); camd.keyframe_insert('lens', frame=f)
+        u = (tg - p).length
+        camd.dof.focus_distance = u; camd.dof.keyframe_insert('focus_distance', frame=f)
+        # f-number so ~max(2.5 cm, 20% of distance) stays sharp (never a blurry eye)
+        flen = camd.lens / 1000.0; c = 0.00003
+        N = max(2.8, min(32.0, max(0.025, 0.2 * u) * flen * flen / (2 * c * u * u)))
+        camd.dof.aperture_fstop = N; camd.dof.keyframe_insert('aperture_fstop', frame=f)
+for fc in (cam.animation_data.action.fcurves if hasattr(cam.animation_data.action, 'fcurves') else []):
+    for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+# camera-only catchlight
+cl = bpy.data.objects.new('CatchLight', bpy.data.lights.new('CatchLight', 'POINT')); sc.collection.objects.link(cl)
+cl.data.energy = 0.6; cl.data.shadow_soft_size = 0.01; cl.parent = cam; cl.location = (0.02, 0.03, 0.0)
+cl.visible_diffuse = False if hasattr(cl, 'visible_diffuse') else None
+
+# ================================================================= RENDER SETTINGS
+w = bpy.data.worlds.new('World'); sc.world = w; w.use_nodes = True
+bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = (0.35, 0.6, 0.85, 1); bg.inputs[1].default_value = 0.25
+r = sc.render
+r.engine = 'CYCLES'; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
+sc.cycles.samples = 64; sc.cycles.adaptive_threshold = 0.04; sc.cycles.use_adaptive_sampling = True
+sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3
+sc.cycles.transmission_bounces = 6; sc.cycles.transparent_max_bounces = 16; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
+r.use_persistent_data = True
+r.use_motion_blur = True; r.motion_blur_shutter = 0.35
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
+r.use_simplify = True; r.simplify_subdivision_render = 2
+r.image_settings.file_format = 'PNG'; r.filepath = '//render/CantBlink_'
+import json
+json.dump({'beats': B, 'end': END}, open(os.path.join(HERE, 'beats_blocking.json'), 'w'))
+bpy.ops.wm.save_as_mainfile(filepath=out)
+print('BUILD_OK', out)
