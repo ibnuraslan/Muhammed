@@ -389,9 +389,9 @@ def text_obj(name, s, size, loc, m, parent):
     o = bpy.data.objects.new(name, cu); C_PROP.objects.link(o); o.data.materials.append(m)
     o.parent = parent; o.location = loc; o.rotation_euler = (R_(90), 0, 0); return o
 LEDM = led("led_amber", (1.0, 0.45, 0.02)); LEDR = led("led_red", (1.0, 0.05, 0.02))
-SIGN_TXT = [text_obj("SignLine1", "FINE $300/DAY", 0.19, (0, -0.08, 2.72), LEDM, SIGN)]
+SIGN_TXT = [text_obj("SignLine1", "FINE $300/DAY", 0.22, (0, -0.08, 2.72), LEDM, SIGN)]
 for k, v in enumerate(["$300", "$600", "$900", "$1,200", "$1,500", "$1,800"]):
-    SIGN_TXT.append(text_obj("SignTotal%d" % k, "TOTAL " + v, 0.25, (0, -0.08, 2.3), LEDR, SIGN))
+    SIGN_TXT.append(text_obj("SignTotal%d" % k, "TOTAL " + v, 0.30, (0, -0.08, 2.3), LEDR, SIGN))
 for pt in parts: pt.parent = SIGN; to_col(pt, C_PROP)
 
 # ------------------------------------------------------------------ concrete pieces (animated in stage B)

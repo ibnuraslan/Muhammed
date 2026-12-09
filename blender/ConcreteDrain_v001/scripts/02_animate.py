@@ -163,7 +163,10 @@ bb = [BAG.matrix_world @ Vector(c) for c in BAG.bound_box]
 front_y = min(v.y for v in bb); cz = (min(v.z for v in bb) + max(v.z for v in bb)) / 2; cx = (min(v.x for v in bb) + max(v.x for v in bb)) / 2
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); LG = bpy.context.active_object; LG.name = "LogoBag"
 LG.scale = (0.40, 0.40 * 414 / 967, 1); bpy.ops.object.transform_apply(scale=True)
-LG.data.materials.append(bpy.data.materials["logo_bag"]); bpy.data.materials["logo_bag"].surface_render_method = 'BLENDED' if hasattr(bpy.data.materials["logo_bag"], "surface_render_method") else None
+lm = bpy.data.materials.new("logo_bag"); lm.use_nodes = True; lnt = lm.node_tree; lpp = lnt.nodes["Principled BSDF"]
+lti = lnt.nodes.new("ShaderNodeTexImage"); lti.image = bpy.data.images.load("/home/user/Muhammed/blender/assets/brand/DaKrasFilms_logo_dark.png", check_existing=True); lti.extension = 'CLIP'
+lnt.links.new(lti.outputs["Color"], lpp.inputs["Base Color"]); lnt.links.new(lti.outputs["Alpha"], lpp.inputs["Alpha"]); lpp.inputs["Roughness"].default_value = 0.7
+LG.data.materials.append(lm)
 # a plane facing -y, leaning back like the bag (12 deg), 3 mm in front of the bag face
 LG.rotation_euler = (R_(78), 0, R_(8)); LG.location = (cx, front_y + 0.045, cz + 0.06)
 LG.parent = bag_root; LG.matrix_parent_inverse = bag_root.matrix_world.inverted()
@@ -179,7 +182,7 @@ CM = bpy.data.materials["concrete_wet"]; cp = CM.node_tree.nodes["Principled BSD
 H0, H1 = B[5][0], B[5][0] + 110           # "once the concrete hardened": wet gloss -> matte
 for f, v in ((1, 1.0), (H0, 1.0), (H1, 0.0)): kv(wet.inputs["Factor"], f, v)
 G0 = B[5][0] + 70                            # red glow of the plug while the water slams into it
-for f, v in ((1, 0.0), (G0, 0.0), (G0 + 40, 2.2), (B[5][1] - 20, 2.2), (B[6][0] + 40, 0.0)): kv(cp.inputs["Emission Strength"], f, v)
+for f, v in ((1, 0.0), (G0, 0.0), (G0 + 40, 0.6), (B[5][1] - 20, 0.6), (B[6][0] + 40, 0.0)): kv(cp.inputs["Emission Strength"], f, v)
 
 # ================================================================== water network (beats 3-5)
 WM = bpy.data.materials["water_pipe"]; flow = WM.node_tree.nodes["FLOW"]
@@ -312,7 +315,7 @@ for f in range(FM0 - 40, FM0 - 8, 2):
 # the swarm: particles off the water surface, brownian, rising toward the neighbour
 SE = emitter("SwarmEmitter", (3.0, 2.0, 1), (-7.2, 3.6, 0.2))
 ps2 = SE.modifiers.new("swarm", 'PARTICLE_SYSTEM').particle_system; s2 = ps2.settings
-s2.count = 700; s2.frame_start = FM0 + 30; s2.frame_end = FM0 + 90; s2.lifetime = 400
+s2.count = 300; s2.frame_start = FM0 + 30; s2.frame_end = FM0 + 90; s2.lifetime = 400
 s2.normal_factor = 0.35; s2.effector_weights.gravity = 0.0; s2.brownian_factor = 0.9; s2.damping = 0.08
 s2.render_type = 'OBJECT'; s2.instance_object = SW; s2.particle_size = 1.0; s2.size_random = 0.4
 s2.use_rotations = True; s2.rotation_mode = 'VEL'; ps2.seed = 3
