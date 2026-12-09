@@ -16,6 +16,10 @@ def log(*a):
 O = bpy.data.objects
 sc = bpy.context.scene
 sc.frame_start, sc.frame_end = 1, FRAME_END
+# speed: meshes are not evaluated while keying (only armatures/empties matter); restored before saving
+_HIDDEN = [(o, o.hide_viewport) for o in O if o.type in ('MESH', 'CURVE')]
+for o, _ in _HIDDEN: o.hide_viewport = True
+import time as _time; _T0 = _time.time()
 for o in O:
     for m in getattr(o, "modifiers", []):
         if m.type == 'SUBSURF': m.show_viewport = False
@@ -145,14 +149,14 @@ def wrap_axis_rel(rig, s, grip_local, axis_local=Vector((1, 0, 0)), fwd_local=No
     R = Lw @ Lp.inverted(); M = R.to_4x4(); M.translation = pc - R @ Vector(grip_local)
     return Ww.inverted() @ M
 RG = {}
-def grip_axis(rig, s, f, C, axis, n, pole=None, pose="wrap_grip", tol=35):
+def grip_axis(rig, s, f, C, axis, n, pole=None, pose="wrap_grip", tol=35, search=True):
     key = (rig.name, s)
     if key not in RG:
         RG[key] = wrap_axis_rel(rig, s, Vector((0, 0, 0)), axis_local=Vector((0, 0, 1)), fwd_local=Vector((1, 0, 0)))
         clear_keys_at(rig, CAL)
     X = Vector(n); X = (X - Vector(axis) * X.dot(Vector(axis))).normalized()
     Kw = KM(Vector(C), X, Vector(axis))
-    return key_prop_hand(CTRL[rig.name], s, f, Kw, RG[key], pose=pose, pole=pole, search=pole is not None, tol_deg=tol)
+    return key_prop_hand(CTRL[rig.name], s, f, Kw, RG[key], pose=pose, pole=pole, search=(pole is not None) and search, tol_deg=tol)
 for r in (W1, W2, DRV, O["Driver1"]):
     for s in "LR": grip_axis(r, s, CAL, Vector((0, -0.4, 1.0)), Vector((1, 0, 0)), Vector((0, -1, 0)))
     clear_keys_at(r, CAL)
@@ -244,8 +248,8 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
         down = (M.to_3x3() @ Vector((0, 0, -1))).normalized()
         cR = M @ Vector((0, 0.12, 0)); cL = M @ Vector((0, 0.56, 0))
         hip = foot + Vector((0, 0, 0.95))
-        grip_axis(rig, "R", f, cR, axis, down, pole=cR - lf * 0.30 + Vector((0, 0, -0.35)) - fw * 0.25)
-        grip_axis(rig, "L", f, cL, axis, down, pole=cL + lf * 0.40 + Vector((0, 0, -0.30)))
+        grip_axis(rig, "R", f, cR, axis, down, pole=cR - lf * 0.30 + Vector((0, 0, -0.35)) - fw * 0.25, search=(f - f0) % 8 == 0)
+        grip_axis(rig, "L", f, cL, axis, down, pole=cL + lf * 0.40 + Vector((0, 0, -0.30)), search=(f - f0) % 8 == 0)
         near = sleeve - fw * 0.035
         u = (near - pa).dot(ax) / L
         if u > prog:
@@ -288,7 +292,8 @@ def straighten_and_walk(rig, roller, M_last, f_rel, foot, yaw, walk_pts, f_w0, f
     walk_arms(ctrl, lambda f: p3(f), f_w0, f_w1, stride=0.62, sides="L")
     end = p3(f_w1)
     idle_stand(H, ctrl, f_w1 + 2, FRAME_END, end, end_yaw, flex=2.0, seed=1 if rig is W1 else 2)
-    for f in range(f_rel + 26, FRAME_END + 1, 2):
+    frames_ = list(range(f_rel + 26, f_w0, 8)) + list(range(f_w0, f_w1 + 1, 2)) + list(range(f_w1 + 2, FRAME_END + 1, 10)) + [FRAME_END]
+    for f in frames_:
         fo = foot if f < f_w0 else (p3(f) if f <= f_w1 else end)
         g, fw_, lf_ = grip_side(fo, yaw_at(f))
         M = vertical_matrix(g, fw_)
@@ -422,6 +427,9 @@ for i, p in enumerate(puffs):
         for kp in fc.keyframe_points:
             if kp.co.x < fb - 0.5: kp.interpolation = 'CONSTANT'
 
+for o, hv in _HIDDEN:
+    if o.name in O: o.hide_viewport = hv
+log("anim seconds", round(_time.time() - _T0))
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 json.dump(dict(car1_stop=F1_STOP, car2_in=F2_IN, car2_stop=F2_STOP, car2_go=F2_GO, ys1={k: ys1[k] for k in (1, F1_STOP)},
                w1=[fW1a, fW1b], w2=[fW2a, fW2b], rel=FREL, walk=[fWalk0, fWalk1], log=LOG), open(OUT + ".anim.json", "w"), indent=1)
