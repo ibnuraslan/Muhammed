@@ -70,10 +70,10 @@ RIM = light("SunRim", 'SUN', (0, 0, 30), 1.4, (0.55, 0.75, 1.0), rot=(R_(70), 0,
 for f, a_, b_ in ((1, 3.2, 1.4), (STORM0, 3.2, 1.4), (STORM1, 0.35, 0.9), (CLEAR0, 0.35, 0.9), (CLEAR1, 1.6, 1.2)):
     SUN.data.energy = a_; SUN.data.keyframe_insert("energy", frame=f); RIM.data.energy = b_; RIM.data.keyframe_insert("energy", frame=f)
 # cross-section fill: a long soft warm area light in front of the cut face + a cool one from below-left
-CUTF = light("CutFill", 'AREA', (8, -9, -0.5), 2600, (1.0, 0.9, 0.8), size=14, target=(8, 0, -1.8))
-CUTF2 = light("CutFill2", 'AREA', (-14, -6, -3.8), 900, (0.6, 0.75, 1.0), size=8, target=(-6, 0, -1.5))
+CUTF = light("CutFill", 'AREA', (8, -9, -0.5), 260, (1.0, 0.9, 0.8), size=14, target=(8, 0, -1.8))
+CUTF2 = light("CutFill2", 'AREA', (-14, -6, -3.8), 110, (0.6, 0.75, 1.0), size=8, target=(-6, 0, -1.5))
 # her shaft: warm light from the mouth + a small one riding with the camera in the pipe (motivated by daylight from the mouth)
-SHAFT = light("ShaftLight", 'POINT', (0.0, 8.6, -0.2), 18, (1.0, 0.75, 0.45)); SHAFT.data.shadow_soft_size = 0.15
+SHAFT = light("ShaftLight", 'POINT', (0.0, 8.6, -0.2), 7, (1.0, 0.75, 0.45)); SHAFT.data.shadow_soft_size = 0.15
 PIPEL = light("PipeLight", 'POINT', (0, 8.4, LZ), 6, (1.0, 0.8, 0.55)); PIPEL.data.shadow_soft_size = 0.05
 # porch warm practical for the storm and beat 7
 PORCH = light("PorchLight", 'POINT', (0.0, 20.9, 3.0), 120, (1.0, 0.7, 0.4)); PORCH.data.shadow_soft_size = 0.3
@@ -88,6 +88,9 @@ FOC = bpy.data.objects.new("CamFocus", None); sc.collection.objects.link(FOC)
 tt = CAM.constraints.new('TRACK_TO'); tt.target = TGT; tt.track_axis = 'TRACK_NEGATIVE_Z'; tt.up_axis = 'UP_Y'
 CAM.data.dof.use_dof = True; CAM.data.dof.focus_object = FOC; CAM.data.dof.aperture_blades = 7
 CAMKEYS = []      # (frame, pos, target, lens, fstop, focus point)   filled below, baked by bake_camera()
+PIPEL.parent = CAM; PIPEL.location = (0.0, 0.06, -0.15)
+for f, e in ((1, 0.0), (140, 0.0), (165, 2.5), (360, 2.5), (380, 0.0)): PIPEL.data.energy = e; PIPEL.data.keyframe_insert("energy", frame=f)
+if O.get("HedgeSrc"): bpy.data.objects.remove(O["HedgeSrc"], do_unlink=True)
 def ck(f, pos, tgt, lens=28, fstop=5.6, focus=None):
     CAMKEYS.append((f, Vector(pos), Vector(tgt), lens, fstop, Vector(focus) if focus is not None else Vector(tgt)))
 def bake_camera():
@@ -143,19 +146,28 @@ def handle_world(s, f):
 def lip_world(f):
     sc.frame_set(f); return PIV.matrix_world @ Matrix.Translation(-AX) @ LIP
 # the pour stream: bezier from the lip down into the drain (keyed point positions), thick while pouring, thinning out
-ST = O["PourStream"]; spl = ST.data.splines[0]; spl.bezier_points.add(1); bp = spl.bezier_points
+ST = O["PourStream"]; spl = ST.data.splines[0]; spl.bezier_points.add(4); bp = spl.bezier_points
+ST.data.bevel_depth = 0.034
+RADS = [1.25, 0.8, 1.15, 0.75, 1.1, 0.9]
 for f in range(1, 262, 4):
     lp = lip_world(f) + Vector((0, -0.04, 0.0))
-    mid = Vector((0.0, HER.y + 0.12, max(-0.2, lp.z - 0.55))); end = Vector((0.0, HER.y + 0.1, LZ - 0.25))
-    for i_, (p_, h_) in enumerate(((lp, Vector((0, -0.12, -0.05))), (mid, Vector((0, 0.0, 0.25))), (end, Vector((0, 0, 0.3))))):
+    end = Vector((0.0, HER.y + 0.1, LZ - 0.25))
+    for i_ in range(6):
+        u = i_ / 5.0
+        p_ = Vector((0.012 * math.sin(f * 0.21 + i_ * 1.7), lp.y + (HER.y + 0.08 - lp.y) * min(1.0, u * 1.6), lp.z + (end.z - lp.z) * (u ** 1.6)))
+        h_ = Vector((0, 0, 0.06))
         bp[i_].co = p_; bp[i_].handle_left = p_ + h_; bp[i_].handle_right = p_ - h_
-        for k_ in ("co", "handle_left", "handle_right"): bp[i_].keyframe_insert(k_, frame=f)
-for f, r_ in ((1, 0.065), (200, 0.07), (235, 0.04), (258, 0.008)):
+        bp[i_].radius = RADS[(i_ + f // 8) % 6]
+        for k_ in ("co", "handle_left", "handle_right", "radius"): bp[i_].keyframe_insert(k_, frame=f)
+for f, r_ in ((1, 0.034), (200, 0.036), (235, 0.02), (258, 0.004)):
     ST.data.bevel_depth = r_; ST.data.keyframe_insert("bevel_depth", frame=f)
 vis(ST, 1, True); vis(ST, 262, False)
 
 # cement bag stood up against nothing: upright, its printed face to the street, the logo decal on that face
 BAG = O["CementBag"]; bag_root = BAG
+kraft = bpy.data.materials.new("bag_kraft"); kraft.use_nodes = True; kp = kraft.node_tree.nodes["Principled BSDF"]
+kp.inputs["Base Color"].default_value = (0.62, 0.45, 0.26, 1); kp.inputs["Roughness"].default_value = 0.75
+for i_ in range(len(BAG.data.materials)): BAG.data.materials[i_] = kraft
 while bag_root.parent: bag_root = bag_root.parent
 bag_root.rotation_euler = (R_(78), 0, R_(8)); bag_root.location = (1.15, 10.35, 0.0); bpy.context.view_layer.update()
 bz = min((BAG.matrix_world @ Vector(c)).z for c in BAG.bound_box); bag_root.location.z -= bz - 0.005; bpy.context.view_layer.update()
@@ -475,9 +487,11 @@ for o in [O["Neighbour"]] + list(O["Neighbour"].children): vis(o, 1, False); vis
 # ================================================================== the one camera (framings per beat, PCHIP between them)
 b1, b2, b3, b4, b5, b6, b7 = (B[i] for i in range(1, 8))
 FACE_R = lambda f: O["Ruth"].matrix_world @ O["Ruth"].pose.bones["head"].head
+def head_at(nm, f):
+    sc.frame_set(f); rg = O[nm]; return rg.matrix_world @ rg.pose.bones["head"].tail.lerp(rg.pose.bones["head"].head, 0.55)
 # beat 1: pour macro -> dive into the drain -> chased down the lateral -> out into the cross-section
-ck(1, (-0.50, 8.08, 0.30), (0.0, 8.86, 0.26), 30, 2.4, (0.0, 8.84, 0.24))
-ck(70, (-0.40, 8.15, 0.62), (0.0, 8.80, 0.05), 30, 2.8, (0.0, 8.80, 0.05))
+ck(1, (-0.95, 7.45, 0.62), (0.05, 8.95, 0.12), 26, 4.0, (0.0, 8.85, 0.2))
+ck(70, (-0.55, 7.95, 0.75), (0.0, 8.80, 0.0), 28, 4.0, (0.0, 8.80, 0.05))
 ck(150, (-0.02, 8.42, 0.50), (0.0, 8.95, -1.0), 22, 5.6)
 ck(200, (0.0, 8.42, -0.55), (0.0, 8.98, -2.0), 20, 5.6)
 ck(236, (0.0, 8.36, -1.40), (0.0, 9.40, -1.05), 18, 5.6)
@@ -490,10 +504,10 @@ ck(520, (-1.2, -2.6, 0.65), (0.0, 4.0, 0.2), 26, 5.6)
 ck(585, (0.3, 2.5, 0.55), (1.7, 11.9, 0.0), 30, 5.6)
 ck(660, (1.45, 10.55, 0.80), (1.75, 11.9, -0.15), 32, 2.4, (1.75, 11.85, -0.05))
 ck(735, (2.25, 10.95, 0.55), (1.75, 11.95, -0.2), 32, 2.4, (1.75, 11.95, -0.1))
-ck(810, (1.2, 9.85, 1.35), (0.0, 10.86, 1.42), 50, 2.8, (0.0, 10.75, 1.47))
-ck(944, (0.42, 9.85, 1.48), (0.0, 10.86, 1.47), 70, 2.4, (0.0, 10.72, 1.49))
+hp = head_at('Ruth', 810); ck(810, hp + Vector((1.2, -1.0, -0.08)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
+hp = head_at('Ruth', 944); ck(944, hp + Vector((0.42, -0.95, 0.0)), hp, 70, 2.8, hp + Vector((0, -0.08, 0.02)))
 # beat 3: pull up and drop in front of the cut
-ck(1010, (0.8, 6.0, 3.2), (0.0, 3.0, -0.5), 28, 6.0)
+ck(1010, (0.9, 6.2, 3.0), (0.0, 9.6, 0.6), 28, 6.0)
 ck(1085, (0.0, -2.5, 0.8), (0.0, 2.0, -1.6), 26, 6.0)
 ck(1150, (0.0, -4.6, -1.4), (0.0, 0.0, -1.8), 24, 6.0)
 ck(1219, (2.0, -7.0, -1.2), (4.0, 0.0, -1.8), 24, 6.0)
@@ -518,7 +532,7 @@ ck(b6[1], (-5.0, 5.8, 2.4), (-2.0, 13.0, 1.4), 28, 5.6)
 ck(b7[0] + 70, (-0.3, 11.2, 1.55), (-2.0, 12.3, 1.3), 32, 4.0, (-2.02, 12.28, 1.15))
 ck(b7[0] + 140, (-1.5, 13.25, 1.62), (-2.0, 12.45, 1.2), 30, 2.8, (-2.0, 12.47, 1.2))
 ck(b7[0] + 215, (-1.65, 13.18, 1.58), (-2.0, 12.45, 1.18), 34, 2.8, (-2.0, 12.47, 1.2))
-ck(b7[0] + 300, (-1.45, 11.9, 1.6), (-2.0, 12.85, 1.55), 50, 2.8, (-2.0, 12.75, 1.55))
+hp = head_at('Ruth', b7[0] + 300); ck(b7[0] + 300, hp + Vector((0.55, -0.95, 0.05)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
 ck(b7[0] + 380, (-0.6, 13.9, 2.2), (2.2, 10.0, 2.3), 40, 5.6, (2.2, 10.0, 2.4))
 ck(FEND, (0.3, 12.7, 2.25), (2.2, 10.0, 2.4), 46, 5.6, (2.2, 10.0, 2.45))
 SIGN.location = (2.2, 9.95, 0.0); SIGN.rotation_euler = (0, 0, R_(180 - 25))
