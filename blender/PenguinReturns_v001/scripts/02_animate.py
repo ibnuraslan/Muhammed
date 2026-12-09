@@ -176,6 +176,13 @@ def m_hang(f, s="LR", swing=0.0, bend=0.1, out=0.0):
 def m_vis(f, show):
     for o in [MAN] + list(MAN.children): vis(o, f, show)
 
+def man_pole(f, s_):
+    """elbow pole: below and outside the shoulder, a little behind (elbows down and out, never over the head)"""
+    fs(f); sh = Wh(MAN, "upperarm01." + s_); hd = Wh(MAN, "head")
+    fwd = (Wh(MAN, "eye.L") + Wh(MAN, "eye.R")) / 2 - hd; fwd.z = 0; fwd.normalize()
+    lat = Vector((-fwd.y, fwd.x, 0)) * (1 if s_ == "L" else -1)
+    key_pole(MC, s_, f, sh + Vector((0, 0, -0.55)) + lat * 0.45 - fwd * 0.25)
+
 def peng_flank_points(f, side_off=0.150, z=0.30, back=0.0):
     """world points on the penguin's flanks (left/right of its facing), its facing and up vectors"""
     fs(f); M = PENG.matrix_world @ PENG.pose.bones["body"].matrix
@@ -205,6 +212,7 @@ def hands_on_penguin(f, man_side_map, z=0.30, back=0.0, finger="fwd", pose="cup_
         fd = (fd - toward.normalized() * fd.dot(toward.normalized())).normalized()
         apply_pose(MAN, man_s, pose, f)
         place_hand(MAN, man_s, f, hit, toward.normalized(), fd, skin=skin)
+        man_pole(f, man_s)
 
 # ================================================================ BEAT 1  (1-244) the oiled penguin on the rocks, scooped up
 P_PERCH = Vector((-6.2, -0.7, PERCH_Z))
@@ -248,11 +256,12 @@ def hold_world(f, back_pt_off=0.30):
         fd = Vector((-0.75, 0, -0.65)).normalized()
         apply_pose(MAN, man_s, "cup_hold", f)
         place_hand(MAN, man_s, f, hit, toward, fd, skin=0.006)
+        man_pole(f, man_s)
 for f in (158, 164, 170, 176):
     m_crouch(f, M1, -90, depth=0.40, flex=26, stance=0.15)
     hold_world(f)
 # lift: the penguin rises in his hands to chest height as he stands (176 -> 236), then turns with him
-lift = [(176, P_PERCH), (196, P_PERCH + Vector((0.05, 0.0, 0.22))), (222, P_PERCH + Vector((0.30, 0.02, 0.78))), (240, P_PERCH + Vector((0.38, 0.03, 0.86)))]
+lift = [(176, P_PERCH), (196, P_PERCH + Vector((0.05, 0.0, 0.18))), (222, P_PERCH + Vector((0.32, 0.02, 0.48))), (240, P_PERCH + Vector((0.40, 0.03, 0.54)))]
 lp = lambda f: interp_mats([(k, Matrix.Translation(v)) for k, v in lift], f).translation
 for f in range(176, 245, 4):
     u = smooth((f - 176) / 60.0)
@@ -317,10 +326,11 @@ for f in range(F3, bf(4) - 33, 4):
 # left hand: into the cooler (F3+10..40), up with the fish (40..95), dangling over the beak (95..140), penguin snaps 140
 m_hang(F3, s="R", bend=0.2)
 hand_path = [(F3, None), (F3 + 30, cool_c + Vector((0, 0.02, 0.10))), (F3 + 46, cool_c + Vector((0, 0.02, 0.10))),
-             (F3 + 80, cool_c + Vector((-0.25, -0.05, 0.55))), (F3 + 110, P2 + Vector((0.05, -0.02, 0.86))), (F3 + 142, P2 + Vector((0.05, -0.02, 0.84)))]
+             (F3 + 80, cool_c + Vector((-0.25, -0.05, 0.55))), (F3 + 110, P2 + Vector((0.18, 0.16, 0.86))), (F3 + 142, P2 + Vector((0.18, 0.16, 0.84)))]
 for f, P in hand_path[1:]:
     apply_pose(MAN, "L", "pinch", f)
     place_hand(MAN, "L", f, P, Vector((0, 0.2, -1)).normalized(), Vector((0, -1, -0.2)).normalized(), skin=0.01)
+    man_pole(f, "L")
 key_pole(MC, "L", F3 + 30, Vector((B_X + 0.9, B_Y + 0.9, T_TOP + 0.6)))
 # the sardine rides the left hand (Child Of the wrist) from F3+46 to the snap
 fs(F3 + 46)
@@ -341,19 +351,31 @@ for f in range(F3, bf(4) - 33, 4):
     k = (f - F3) / 60.0
     if f < F3 + 120:
         hd = (-10 - 25 * smooth((f - F3 - 60) / 50.0), 0, 10 * math.sin(k * 3))
-        p_stand(f, P2, 0, head=hd, neck=(hd[0] * 0.4, 0, 0), flip=(10, 10), z=P2.z)
+        p_stand(f, P2, 140 * smooth((f - F3 - 20) / 50.0), head=hd, neck=(hd[0] * 0.4, 0, 0), flip=(10, 10), z=P2.z)
     elif f < F3 + 150:
         u = (f - F3 - 120) / 30.0
-        p_stand(f, P2, 0, head=(-40 + 30 * math.sin(math.pi * u), 0, 0), neck=(-20 + 25 * math.sin(math.pi * u), 0, 0), flip=(16, 16), z=P2.z)
+        p_stand(f, P2, 140, head=(-40 + 30 * math.sin(math.pi * u), 0, 0), neck=(-20 + 25 * math.sin(math.pi * u), 0, 0), flip=(16, 16), z=P2.z)
     elif f < F3 + 190:
         u = (f - F3 - 150) / 40.0
-        p_stand(f, P2, 0, head=(-55 * math.sin(math.pi * u), 0, 6 * math.sin(f / 3.0)), neck=(-25 * math.sin(math.pi * u), 0, 0), flip=(20, 20), z=P2.z)
+        p_stand(f, P2, 140 * (1 - smooth(u)), head=(-55 * math.sin(math.pi * u), 0, 6 * math.sin(f / 3.0)), neck=(-25 * math.sin(math.pi * u), 0, 0), flip=(20, 20), z=P2.z)
     else:
         u = (f - F3 - 190) / 140.0
         fl = 45 + 35 * math.sin(k * 22.0)
         hop = 0.06 * max(0.0, math.sin(k * 11.0)) if f < F3 + 250 else 0.0
         p_root(f, P2 + Vector((0, 0, hop)), yaw=6 * math.sin(k * 2))
         p_pose(f, body=(-4, 5 * math.sin(k * 11.0), 0), head=(-12, 0, 20 * math.sin(k * 3)), flip=(fl, fl), flap=(10 * math.sin(k * 22.0), 10 * math.sin(k * 22.0)))
+# the hand brings the fish's head to the beak tip at the snap (pinch point driven onto the target, 3 corrections)
+def pinch_to(f, target):
+    pb = MAN.pose.bones["IK_hand.L"]
+    for _ in range(4):
+        fs(f); cur = SARD.matrix_world @ head_local
+        d = target - cur
+        if d.length < 0.004: break
+        M = W(MAN, "IK_hand.L").copy(); M.translation += d; MC.key_world("IK_hand.L", f, M)
+    fs(f); log("fish head to beak", f, round((SARD.matrix_world @ head_local - target).length * 1000, 1), "mm")
+for f in (F3 + 128, F3 + 140):
+    fs(f); tip = Wt(PENG, "beak")
+    pinch_to(f, tip + Vector((0, 0, 0.012)))
 # fish into the beak at the snap: owner -> penguin head, then slide in and hide
 fs(F3 + 141)
 owner_switch(SARD, F3 + 141, PENG, "head")
@@ -397,6 +419,8 @@ for f, yw in ((F4 + 262, yaw_from_path(path4, F4 + 150, F4 + 262)(F4 + 262)), (F
     m_stand(f, MEND, yw, flex=8)
 for f in (F4 + 290, F4 + 298):
     m_stand(f, MEND, -25.0, flex=24)
+for f in (F4 + 262, F4 + 272, F4 + 282, F4 + 290, F4 + 298):
+    m_hang(f, bend=0.3 if f >= F4 + 290 else 0.12)
 look_at(MC, F4 + 282, Vector((M4.x + 0.9, M4.y + 1.6, 0.6))); look_at(MC, F4 + 298, Vector((M4.x + 1.0, M4.y + 1.9, 0.5)))
 m_face(F4 + 262, smile=0.4, brow=0.6); m_face(F4 + 282, smile=1.0, brow=0.8, jaw=0.35); m_face(F4 + 296, smile=1.0, jaw=0.5, squint=0.4)
 blinks(MAN, [F4 + 60, F4 + 200])
@@ -476,7 +500,8 @@ apply_pose(MAN, "L", "open_alarm", F7 + 150); apply_pose(MAN, "R", "open_alarm",
 for f in (F7 + 160, F7 + 195, F7 + 224):
     fs(f); sh = {s_: Wh(MAN, "upperarm01." + s_) for s_ in "LR"}
     for s_, sg in (("L", 1), ("R", -1)):
-        HM.key_hand(s_, f, sh[s_] + Vector((sg * -0.32, -0.30, -0.28)), Vector((sg * -0.4, -1, -0.2)), Vector((sg * -1, 0, 0.2)))
+        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.30, -0.32, -0.30)), Vector((sg * 0.35, -1, -0.15)), Vector((0, -0.25, 1)))
+        man_pole(f, s_)
 blinks(MAN, [F7 + 100, F7 + 200])
 for f in range(F7 + 196, F7 + 226, 6):
     p_stand(f, (M7.x - 0.05, M7.y - 0.68), 180, head=(-18, 0, 10 * math.sin(f / 8.0)), flip=(25 + 15 * math.sin(f / 4.0), 25 + 15 * math.sin(f / 4.0)))
@@ -579,13 +604,15 @@ apply_pose(MAN, "L", "relaxed", F10 - 30); apply_pose(MAN, "R", "relaxed", F10 -
 for f in range(F10 - 30, F10 + 140, 20):
     fs(f); sh = {s_: Wh(MAN, "upperarm01." + s_) for s_ in "LR"}
     for s_, sg in (("L", 1), ("R", -1)):
-        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.05, -0.12, -0.42)), Vector((0, -0.3, -1)), Vector((sg * -1, 0, 0)))
+        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.04, -0.20, -0.40)), Vector((0, -0.4, -1)), Vector((0, 0, -1)))
+        man_pole(f, s_)
 apply_pose(MAN, "L", "open_alarm", F10 + 150); apply_pose(MAN, "R", "open_alarm", F10 + 150)
 for f in (F10 + 150, F10 + 190):
     m_crouch(f, M10, 0.0, depth=0.46, flex=18, stance=0.17)
     fs(f); sh = {s_: Wh(MAN, "upperarm01." + s_) for s_ in "LR"}
     for s_, sg in (("L", 1), ("R", -1)):
-        HM.key_hand(s_, f, sh[s_] + Vector((sg * -0.30, -0.30, -0.25)), Vector((sg * -0.4, -1, -0.2)), Vector((sg * -1, 0, 0.2)))
+        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.30, -0.32, -0.28)), Vector((sg * 0.35, -1, -0.15)), Vector((0, -0.25, 1)))
+        man_pole(f, s_)
 for f in range(F10 + 210, END + 1, 8):
     m_crouch(f, M10, 0.0, depth=0.46, flex=26, stance=0.17)
     # right hand on its back (palm down on the nape/back), left hand rests on his knee

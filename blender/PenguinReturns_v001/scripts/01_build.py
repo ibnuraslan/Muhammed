@@ -73,7 +73,7 @@ gi = UW.nodes.new("NodeGroupInput"); go = UW.nodes.new("NodeGroupOutput")
 ucol = UW.nodes.new("ShaderNodeRGB"); ucol.name = "UWCOL"; ucol.outputs[0].default_value = (0.03, 0.42, 0.55, 1)
 cd = UW.nodes.new("ShaderNodeCameraData"); geo = UW.nodes.new("ShaderNodeNewGeometry")
 sep = UW.nodes.new("ShaderNodeSeparateXYZ"); UW.links.new(geo.outputs["Position"], sep.inputs[0])
-d1 = UW.nodes.new("ShaderNodeMath"); d1.operation = 'MULTIPLY'; d1.inputs[1].default_value = -1 / 11.0
+d1 = UW.nodes.new("ShaderNodeMath"); d1.operation = 'MULTIPLY'; d1.inputs[1].default_value = -1 / 7.5
 UW.links.new(cd.outputs["View Distance"], d1.inputs[0])
 ex = UW.nodes.new("ShaderNodeMath"); ex.operation = 'EXPONENT'; UW.links.new(d1.outputs[0], ex.inputs[0])
 inv = UW.nodes.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; UW.links.new(ex.outputs[0], inv.inputs[1])
@@ -81,7 +81,7 @@ under = UW.nodes.new("ShaderNodeMapRange"); under.inputs["From Min"].default_val
 UW.links.new(sep.outputs["Z"], under.inputs["Value"])
 fac = UW.nodes.new("ShaderNodeMath"); fac.operation = 'MULTIPLY'; UW.links.new(inv.outputs[0], fac.inputs[0]); UW.links.new(under.outputs[0], fac.inputs[1])
 fac2 = UW.nodes.new("ShaderNodeMapRange"); fac2.inputs["To Min"].default_value = 0.0; fac2.inputs["To Max"].default_value = 0.94; UW.links.new(fac.outputs[0], fac2.inputs["Value"])
-flo = UW.nodes.new("ShaderNodeMath"); flo.operation = 'MULTIPLY_ADD'; flo.inputs[1].default_value = 0.22; flo.inputs[2].default_value = 0.0; UW.links.new(under.outputs[0], flo.inputs[0])
+flo = UW.nodes.new("ShaderNodeMath"); flo.operation = 'MULTIPLY_ADD'; flo.inputs[1].default_value = 0.32; flo.inputs[2].default_value = 0.0; UW.links.new(under.outputs[0], flo.inputs[0])
 fmx = UW.nodes.new("ShaderNodeMath"); fmx.operation = 'MAXIMUM'; UW.links.new(fac2.outputs[0], fmx.inputs[0]); UW.links.new(flo.outputs[0], fmx.inputs[1])
 em = UW.nodes.new("ShaderNodeEmission"); UW.links.new(ucol.outputs[0], em.inputs["Color"]); em.inputs["Strength"].default_value = 1.0
 mx_ = UW.nodes.new("ShaderNodeMixShader"); UW.links.new(fmx.outputs[0], mx_.inputs[0]); UW.links.new(gi.outputs[0], mx_.inputs[1]); UW.links.new(em.outputs[0], mx_.inputs[2])
@@ -123,13 +123,24 @@ mu = [n for n in nt.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY' and 
 nt.links.new(mu.outputs["Result"], dk.inputs["A"]); nt.links.new(wet.outputs[0], dk.inputs["Factor"]); nt.links.new(dk.outputs["Result"], p.inputs["Base Color"])
 rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = 0.75; rr.inputs["To Max"].default_value = 0.35
 nt.links.new(wet.outputs[0], rr.inputs["Value"]); nt.links.new(rr.outputs[0], p.inputs["Roughness"])
+cv = nt.nodes.new("ShaderNodeTexVoronoi"); cv.voronoi_dimensions = '4D'; cv.feature = 'DISTANCE_TO_EDGE'; cv.inputs["Scale"].default_value = 0.9
+cv.name = "CAUSTIC"; tcs = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tcs.outputs["Object"], cv.inputs["Vector"])
+cv.inputs["W"].default_value = 0.0; cv.inputs["W"].keyframe_insert("default_value", frame=1); cv.inputs["W"].default_value = END / 60.0 * 0.4; cv.inputs["W"].keyframe_insert("default_value", frame=END)
+cr_ = nt.nodes.new("ShaderNodeMapRange"); cr_.inputs["From Min"].default_value = 0.06; cr_.inputs["From Max"].default_value = 0.0
+cr_.inputs["To Min"].default_value = 1.0; cr_.inputs["To Max"].default_value = 1.45; nt.links.new(cv.outputs["Distance"], cr_.inputs["Value"])
+und = nt.nodes.new("ShaderNodeMapRange"); und.inputs["From Min"].default_value = -0.1; und.inputs["From Max"].default_value = -0.5
+nt.links.new(sp.outputs["Z"], und.inputs["Value"])
+cmix = nt.nodes.new("ShaderNodeMix"); cmix.data_type = 'FLOAT'; cmix.inputs[2].default_value = 1.0
+nt.links.new(und.outputs[0], cmix.inputs[0]); nt.links.new(cr_.outputs[0], cmix.inputs[3])
+cmul = nt.nodes.new("ShaderNodeMix"); cmul.data_type = 'RGBA'; cmul.blend_type = 'MULTIPLY'; cmul.inputs["Factor"].default_value = 1.0
+nt.links.new(dk.outputs["Result"], cmul.inputs["A"]); nt.links.new(cmix.outputs[0], cmul.inputs["B"]); nt.links.new(cmul.outputs["Result"], p.inputs["Base Color"])
 fog(M_SAND); G.data.materials.append(M_SAND)
 
 # ================================================================== sea (ocean modifier, opaque top, bright underside)
 bpy.ops.mesh.primitive_grid_add(x_subdivisions=330, y_subdivisions=300, size=1, location=(0, -112, 0))
-SEA = bpy.context.active_object; SEA.name = "Sea"; SEA.scale = (330, 240, 1); bpy.ops.object.transform_apply(scale=True)
+SEA = bpy.context.active_object; SEA.name = "Sea"; SEA.scale = (330, 240, 1); bpy.ops.object.transform_apply(scale=True); SEA.location.z = -0.08
 oc = SEA.modifiers.new("Ocean", 'OCEAN'); oc.geometry_mode = 'DISPLACE'; oc.resolution = 9; oc.viewport_resolution = 4
-oc.spatial_size = 40; oc.wave_scale = 0.5; oc.choppiness = 0.9; oc.wind_velocity = 9
+oc.spatial_size = 40; oc.wave_scale = 0.3; oc.choppiness = 0.9; oc.wind_velocity = 9
 oc.wave_scale_min = 0.02; oc.depth = 60; oc.random_seed = 6; oc.use_normals = True
 oc.time = 0.0; oc.keyframe_insert("time", frame=1); oc.time = END / 60.0 * 0.9; oc.keyframe_insert("time", frame=END)
 for fc in SEA.animation_data.action.layers[0].strips[0].channelbags[0].fcurves if hasattr(SEA.animation_data.action, "layers") else SEA.animation_data.action.fcurves:
@@ -379,7 +390,7 @@ def school(name, n, rad, stretch=(1.0, 2.5, 0.6), seed=1):
         ng.links.new(ii.outputs[0], go.inputs[0])
     gm.node_group = ng
     return o
-SCHOOLS = [school("School.%d" % i, 260 if i < 2 else 160, 1.6 if i < 2 else 1.1, seed=i + 3) for i in range(4)]
+SCHOOLS = [school("School.%d" % i, 420 if i < 2 else 260, 1.6 if i < 2 else 1.1, seed=i + 3) for i in range(4)]
 for i, o in enumerate(SCHOOLS): o.location = (0, -60 - 10 * i, -3.0)
 
 def ballistic_group():
@@ -452,14 +463,14 @@ def emitter(name, n, center, spread, vmin, vmax, delay=0.25, rmin=0.6, rmax=1.4,
     o["T_ID"] = ids["T"]
     return o
 # splashes (keyed T in stage B)
-SPL_ROCK = emitter("Spl_Rock", 220, (-7.4, -2.2, 0.3), 0.9, (-0.6, -0.4, 2.5), (0.6, 1.6, 5.5), delay=0.3, size=0.03, seed=2)
-SPL_ROCK2 = emitter("Spl_Rock2", 220, (-6.9, -1.9, 0.2), 0.7, (-0.8, -0.2, 2.0), (0.8, 1.8, 4.8), delay=0.3, size=0.028, seed=7)
-SPL_DIVE = emitter("Spl_Dive", 200, (0.0, 0.0, 0.0), 0.25, (-0.8, -0.8, 1.5), (0.8, 0.8, 3.8), delay=0.12, size=0.022, seed=3)
-SPL_DIVE2 = emitter("Spl_Dive2", 200, (0.0, 0.0, 0.0), 0.25, (-0.8, -0.8, 1.5), (0.8, 0.8, 3.8), delay=0.12, size=0.022, seed=31)
-SPL_BURST = emitter("Spl_Burst", 260, (0.0, 0.0, 0.0), 0.3, (-1.2, -0.8, 2.0), (1.2, 1.4, 4.5), delay=0.1, size=0.025, seed=4)
-SPL_BREACH = emitter("Spl_Breach", 260, (0.0, 0.0, 0.0), 0.3, (-1.2, -0.8, 2.0), (1.2, 1.4, 4.5), delay=0.1, size=0.025, seed=5)
-SPL_TUB = emitter("Spl_Tub", 160, (0.0, 0.0, 0.0), 0.18, (-0.5, -0.5, 0.8), (0.5, 0.5, 1.8), delay=1.2, size=0.010, life=0.7, seed=6, material=M_FOAM)
-BUB_DIVE = emitter("Bub_Dive", 220, (0.0, 0.0, 0.0), 0.25, (-0.3, -0.3, 0.2), (0.3, 0.3, 0.9), delay=0.8, size=0.012, gravity=2.0, life=1.4, seed=8, material=M_BUBBLE, disc=False)
+SPL_ROCK = emitter("Spl_Rock", 520, (-6.9, -1.7, 0.2), 0.9, (-0.6, -0.4, 2.5), (0.6, 1.6, 5.5), delay=0.3, size=0.011, seed=2)
+SPL_ROCK2 = emitter("Spl_Rock2", 520, (-5.6, -1.9, 0.15), 0.7, (-0.8, -0.2, 2.0), (0.8, 1.8, 4.8), delay=0.3, size=0.010, seed=7)
+SPL_DIVE = emitter("Spl_Dive", 420, (0.0, 0.0, 0.0), 0.25, (-0.8, -0.8, 1.5), (0.8, 0.8, 3.8), delay=0.12, size=0.009, seed=3)
+SPL_DIVE2 = emitter("Spl_Dive2", 420, (0.0, 0.0, 0.0), 0.25, (-0.8, -0.8, 1.5), (0.8, 0.8, 3.8), delay=0.12, size=0.009, seed=31)
+SPL_BURST = emitter("Spl_Burst", 520, (0.0, 0.0, 0.0), 0.3, (-1.2, -0.8, 2.0), (1.2, 1.4, 4.5), delay=0.1, size=0.010, seed=4)
+SPL_BREACH = emitter("Spl_Breach", 520, (0.0, 0.0, 0.0), 0.3, (-1.2, -0.8, 2.0), (1.2, 1.4, 4.5), delay=0.1, size=0.010, seed=5)
+SPL_TUB = emitter("Spl_Tub", 160, (0.0, 0.0, 0.0), 0.18, (-0.5, -0.5, 0.8), (0.5, 0.5, 1.8), delay=1.2, size=0.006, life=0.7, seed=6, material=M_FOAM)
+BUB_DIVE = emitter("Bub_Dive", 220, (0.0, 0.0, 0.0), 0.25, (-0.3, -0.3, 0.2), (0.3, 0.3, 0.9), delay=0.8, size=0.007, gravity=2.0, life=1.4, seed=8, material=M_BUBBLE, disc=False)
 for o in (SPL_ROCK, SPL_ROCK2, SPL_DIVE, SPL_DIVE2, SPL_BURST, SPL_BREACH, SPL_TUB, BUB_DIVE):
     for attr in ("visible_shadow",): setattr(o, attr, False)
 
@@ -495,16 +506,16 @@ for m in [m for c in MAN.children if c.type == 'MESH' and "high-poly" in c.name 
             n.inputs["IrisMajorColor"].default_value = (0.13, 0.07, 0.03, 1); n.inputs["IrisMinorColor"].default_value = (0.05, 0.03, 0.01, 1)
 for c in MAN.children:
     if c.type == 'MESH' and any(k in c.name.lower() for k in ("short", "eyebrow")):
-        for m in c.data.materials: tint(m, (0.10, 0.07, 0.05))
+        for m in c.data.materials: tint(m, (0.26, 0.17, 0.10))
 # hair + brows grey at the end: AGE_MIX (keyed in stage B)
 GREY = []
 for c in MAN.children:
     if c.type == 'MESH' and any(k in c.name.lower() for k in ("short", "eyebrow")):
         for m in c.data.materials:
-            for nd in list(m.node_tree.nodes):
+            for nd in [n_ for n_ in m.node_tree.nodes if n_.type == 'MIX' and n_.data_type == 'RGBA' and n_.blend_type == 'MULTIPLY'][:1]:
                 if nd.type == 'MIX' and nd.data_type == 'RGBA' and nd.blend_type == 'MULTIPLY':
-                    mx = m.node_tree.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'
-                    mx.inputs['B'].default_value = (0.70, 0.69, 0.67, 1); mx.inputs['Factor'].default_value = 0.0
+                    mx = m.node_tree.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'SCREEN'
+                    mx.inputs['B'].default_value = (0.40, 0.39, 0.38, 1); mx.inputs['Factor'].default_value = 0.0
                     o_ = list(nd.outputs['Result'].links)
                     m.node_tree.links.new(nd.outputs['Result'], mx.inputs['A'])
                     for lk in o_: m.node_tree.links.new(mx.outputs['Result'], lk.to_socket)
@@ -523,9 +534,12 @@ src = p.inputs["Base Color"].links[0].from_socket if p.inputs["Base Color"].is_l
 hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Value"].default_value = 1.12; hs.inputs["Saturation"].default_value = 1.1
 if src: nt.links.new(src, hs.inputs["Color"])
 oil = nt.nodes.new("ShaderNodeValue"); oil.name = "OIL"; oil.outputs[0].default_value = 0.0
-tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 4
-nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
-sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sp.inputs[0])
+ra = PENG_B.data.attributes.new("restp", 'FLOAT_VECTOR', 'POINT')
+for i_, v_ in enumerate(PENG_B.data.vertices): ra.data[i_].vector = v_.co
+tc = nt.nodes.new("ShaderNodeAttribute"); tc.attribute_name = "restp"; tc.outputs.foreach_get if False else None
+nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 4
+nt.links.new(tc.outputs["Vector"], nz.inputs["Vector"])
+sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Vector"], sp.inputs[0])
 # wipe from the head down as OIL drops (cleaning reveals white top to bottom), noise-broken edge
 zz = nt.nodes.new("ShaderNodeMath"); zz.operation = 'MULTIPLY_ADD'; zz.inputs[1].default_value = 0.55; zz.inputs[2].default_value = 0.0
 nt.links.new(nz.outputs["Fac"], zz.inputs[0])
