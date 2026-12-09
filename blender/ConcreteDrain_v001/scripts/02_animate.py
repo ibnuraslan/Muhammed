@@ -197,7 +197,7 @@ except Exception: cm_.cycles.displacement_method = 'BOTH'
 cnz = cnt.nodes.new("ShaderNodeTexNoise"); cnz.inputs["Scale"].default_value = 14.0; cnz.inputs["Detail"].default_value = 3
 cdp = cnt.nodes.new("ShaderNodeDisplacement"); cdp.inputs["Scale"].default_value = 0.018; cdp.inputs["Midlevel"].default_value = 0.5
 cnt.links.new(cnz.outputs["Fac"], cdp.inputs["Height"]); cnt.links.new(cdp.outputs["Displacement"], cnt.nodes["Material Output"].inputs["Displacement"])
-cnt.nodes["WET"].inputs["B"].default_value = 0.28
+cnt.nodes["WET"].inputs["B"].default_value = 0.42
 ST.data.resolution_u = 24; ST.data.bevel_resolution = 6
 for nm_ in ("ConcShaft", "ConcLat", "ConcTrunkL", "ConcTrunkR"):
     o_ = O[nm_]; bm_ = bmesh.new(); bm_.from_mesh(o_.data)
@@ -209,7 +209,7 @@ bpy.ops.mesh.primitive_uv_sphere_add(radius=0.26, segments=32, ring_count=16, lo
 BLOB = bpy.context.active_object; BLOB.name = "ConcSpill"; BLOB.data.materials.append(cm_); bpy.ops.object.shade_smooth()
 db_ = BLOB.modifiers.new("lumps", 'DISPLACE'); db_.texture = O["ConcLat"].modifiers["lumps"].texture; db_.strength = 0.04
 for f, sc_ in ((1, (0.01, 0.01, 0.01)), (345, (0.01, 0.01, 0.01)), (365, (1.0, 0.7, 1.0)), (395, (1.5, 0.9, 1.3)), (440, (1.6, 0.95, 1.35))): ks(BLOB, f, sc_)
-vis(BLOB, 1, False); vis(BLOB, 345, True)
+vis(BLOB, 1, False)   # the spill ball read as a stone: kept hidden, the fills carry the beat
 grow(O["ConcShaft"], 262, 440); grow(O["ConcLat"], 250, 362, ease=False); grow(O["ConcTrunkL"], 352, 440); grow(O["ConcTrunkR"], 352, 440)
 CM = bpy.data.materials["concrete_wet"]; cp = CM.node_tree.nodes["Principled BSDF"]; wet = CM.node_tree.nodes["WET"]
 H0, H1 = B[5][0], B[5][0] + 110           # "once the concrete hardened": wet gloss -> matte
@@ -377,7 +377,7 @@ for f in (FM0 + 30,):
 SH = Vector((1.75, 11.95, 0.0))
 bpy.ops.mesh.primitive_cone_add(radius1=0.15, radius2=1.0, depth=1.2, vertices=40, location=(SH.x, SH.y, -0.55))
 SC_ = bpy.context.active_object; SC_.name = "SinkCutter"
-d4 = SC_.modifiers.new("ragged", 'DISPLACE'); t4 = bpy.data.textures.new("ragged", 'CLOUDS'); t4.noise_scale = 0.12; d4.texture = t4; d4.strength = 0.12
+d4 = SC_.modifiers.new("ragged", 'DISPLACE'); t4 = bpy.data.textures.new("ragged", 'CLOUDS'); t4.noise_scale = 0.1; d4.texture = t4; d4.strength = 0.26
 SC_.hide_render = True; SC_.display_type = 'WIRE'; SC_.data.materials.append(bpy.data.materials["mud"])
 for tgt_ in ("Lawns", "Soil"):
     md = O[tgt_].modifiers.new("sinkhole", 'BOOLEAN'); md.object = SC_; md.solver = 'EXACT'; md.material_mode = 'TRANSFER'
@@ -577,13 +577,13 @@ ck(FM0 + 50, (-6.7, 3.15, 0.38), (-7.15, 3.6, 0.22), 45, 2.8, (-7.15, 3.6, 0.2))
 ck(FM0 + 110, (-5.9, 2.4, 1.1), (-7.7, 4.1, 1.35), 30, 4.0, (-7.8, 4.2, 1.45))
 ck(b6[1], (-5.0, 5.8, 2.4), (-2.0, 13.0, 1.4), 28, 5.6)
 # beat 7: the notice hand-over, the notice macro, her face, then the LED fine sign ticking up
-ck(b7[0] + 70, (-0.35, 12.3, 1.55), (-2.0, 12.3, 1.35), 32, 4.0, (-2.02, 12.28, 1.2))
+ck(b7[0] + 70, (0.35, 12.25, 1.6), (-2.0, 12.25, 1.35), 28, 4.0, (-2.02, 12.28, 1.2))
 ck(b7[0] + 140, (-1.55, 13.3, 1.85), (-2.0, 12.47, 1.3), 30, 2.8, (-2.0, 12.47, 1.3))
 ck(b7[0] + 215, (-1.65, 13.2, 1.82), (-2.0, 12.47, 1.28), 34, 2.8, (-2.0, 12.47, 1.3))
 ck(b7[0] + 258, (-0.9, 12.95, 1.62), (-2.0, 12.75, 1.45), 40, 2.8, (-2.0, 12.75, 1.5))
 hp = head_at('Ruth', b7[0] + 300); ck(b7[0] + 300, hp + Vector((0.55, -0.95, 0.05)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
-ck(b7[0] + 380, (-1.0, 12.2, 2.0), (-0.4, 16.2, 2.45), 35, 5.6, (-0.4, 16.2, 2.45))
-ck(FEND, (-0.75, 13.4, 2.3), (-0.4, 16.2, 2.45), 40, 5.6, (-0.4, 16.2, 2.45))
+ck(b7[0] + 380, (-1.35, 11.1, 2.1), (-0.5, 16.2, 2.35), 24, 5.6, (-0.4, 16.2, 2.45))
+ck(FEND, (-1.05, 11.7, 2.2), (-0.5, 16.2, 2.4), 26, 5.6, (-0.4, 16.2, 2.45))
 SIGN.location = (-0.4, 16.2, 0.0); SIGN.rotation_euler = (0, 0, 0)
 bake_camera()
 

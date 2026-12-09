@@ -441,8 +441,8 @@ def cfill(name, p0, p1, r, halve=False, verts=40):
     o.data.materials.append(M_CONC); bpy.ops.object.shade_smooth(); to_col(o, C_UG); return o
 cfill("ConcShaft", (0, 8.7, LAT_Z - 0.32), (0, 8.7, -0.9), 0.375)
 cfill("ConcLat", (0, 8.6, LAT_Z), (0, 0.3, LAT_Z), 0.235)
-cfill("ConcTrunkL", (0.0, 0, TRUNK_Z), (-1.6, 0, TRUNK_Z), TRUNK_R - 0.055, halve=True)
-cfill("ConcTrunkR", (0.0, 0, TRUNK_Z), (1.6, 0, TRUNK_Z), TRUNK_R - 0.055, halve=True)
+cfill("ConcTrunkL", (0.12, 0, TRUNK_Z), (-1.6, 0, TRUNK_Z), TRUNK_R - 0.055, halve=True)
+cfill("ConcTrunkR", (-0.12, 0, TRUNK_Z), (1.6, 0, TRUNK_Z), TRUNK_R - 0.055, halve=True)
 # the pour stream: a lumpy tube from the wheelbarrow lip into the drain mouth (shape animated in stage B)
 bpy.ops.curve.primitive_bezier_curve_add(location=(0, 0, 0)); st = bpy.context.active_object; st.name = "PourStream"
 st.data.bevel_depth = 0.06; st.data.bevel_resolution = 4; st.data.use_fill_caps = True; st.data.materials.append(M_CONC); to_col(st, C_FX)
