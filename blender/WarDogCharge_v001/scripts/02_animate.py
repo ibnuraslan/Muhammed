@@ -84,10 +84,10 @@ def dk(f, pos, heading, pose, pitch=0.0, roll=0.0):
 STRAIN = V((0.05, -1.45, 0.0))
 for f in range(1, 72, 2):
     p = (f / 16.0) % 1.0
-    P, bob, pit = gallop_pose(p, 0.42)
-    neck_pose(P, n1=10, n2=8, head=-14); ears(P, 0.3); jaw(P, 0.35 + 0.35 * max(0, math.sin(f * 0.55))); tail(P, up=10, wag=0)
-    lean = 0.03 * math.sin(f * 0.4)
-    dk(f, STRAIN + V((0.0, -0.02 + lean, 0.02 + bob * 0.5)), 0.0, P, pitch=-6 + pit)
+    P, bob, pit = gallop_pose(p, 0.7)
+    surge = math.sin(f * 0.33)
+    neck_pose(P, n1=22, n2=14, head=-22 + 8 * surge); ears(P, 0.6); jaw(P, 0.3 + 0.6 * max(0, math.sin(f * 0.55))); tail(P, up=12, wag=0)
+    dk(f, STRAIN + V((0.0, -0.06 - 0.07 * surge, 0.03 + bob * 0.6)), 6 * math.sin(f * 0.21), P, pitch=-14 + pit + 6 * surge)
 # B1-B3 (69-690): the charge. Arc length profile with an acceleration ramp; weave in x; leap the wire coil
 TAKEOFF_F, LAND_F = 690, 748
 TAKEOFF = nest(1.30, 3.45); LAND = nest(1.05, -0.45)
@@ -110,7 +110,7 @@ VMAX = LEN / wsum
 log("dog run length", round(LEN, 2), "vmax m/s", round(VMAX * 60, 2))
 s = 0.0; phase = 0.0; S_AT = {}
 PHASE_F = {}; AIR = set()
-WIRE_Y = WIRES[2][1]
+WIRE_Y = 9999.0                 # no coil on the dog's line (the camera would pass through it)
 for f in range(F0R, F1R + 1):
     S_AT[f] = s
     s += VMAX * ss((f - F0R) / ramp)
@@ -151,7 +151,9 @@ BITE_AT = nest(0.05, 0.10)
 P = stand_pose(); neck_pose(P, 15, 5, -15); ears(P, 0.9); jaw(P, 0.5)
 for leg in ("HL", "HR"): P[Dog.LEGS[leg][0]] = 25; P[Dog.LEGS[leg][1]] = -45; P[Dog.LEGS[leg][2]] = 40
 dk(LAND_F + 4, LAND + V((0, -0.08, -0.06)), DK[-1][2], P, pitch=-6)
-for f, hdg, pp in ((LAND_F + 14, 200, 0.0), (LAND_F + 26, 150, 0.5)):
+BITE_HEAD = yaw_to(BITE_AT, GUNNER1) if False else math.degrees(math.atan2((nest(-0.62, 1.12) - BITE_AT).x, -(nest(-0.62, 1.12) - BITE_AT).y))
+H_LAND = DK[-1][2]
+for f, hdg, pp in ((LAND_F + 14, lerp(H_LAND, BITE_HEAD + 360 if BITE_HEAD < H_LAND - 180 else BITE_HEAD, 0.45), 0.0), (LAND_F + 26, BITE_HEAD, 0.5)):
     P, bob = walk_pose(pp, 0.6); neck_pose(P, 18, 8, -10, yaw=20); ears(P, 1.0); jaw(P, 0.6); tail(P, up=-10)
     dk(f, LAND.lerp(BITE_AT, (f - LAND_F) / 70.0), hdg, P)
 # B5 (769-993): lunge and bite the gunner's sleeve; head shakes; release at 994 (keyed below with the gunner arm)
@@ -160,7 +162,7 @@ DOG_BITE_KEYS = []     # frames where the root is solved to put the mouth on the
 for f in range(LAND_F + 34, BITE_F0, 4):
     u = (f - LAND_F - 34) / (BITE_F0 - LAND_F - 34)
     P, bob = walk_pose(0.5 + u * 1.2, 0.7); neck_pose(P, 22, 10, -12); ears(P, 1.0); jaw(P, lerp(0.6, 1.0, u)); tail(P, up=-10)
-    dk(f, LAND.lerp(BITE_AT, 0.35 + 0.65 * ss(u)), lerp(150, 120, u), P)
+    dk(f, LAND.lerp(BITE_AT, 0.35 + 0.65 * ss(u)), BITE_HEAD, P)
 for f in range(BITE_F0, BITE_F1 + 1, 3):
     P = stand_pose(); shake = math.sin((f - BITE_F0) * 0.75) * (14 if f < 950 else 6)
     neck_pose(P, 20, 12, -6, yaw=shake, roll=shake * 0.4); ears(P, 1.0); jaw(P, 0.38); tail(P, up=-12, wag=8 * math.sin(f * 0.3))
@@ -169,7 +171,7 @@ for f in range(BITE_F0, BITE_F1 + 1, 3):
     for leg in ("HL", "HR"): P[Dog.LEGS[leg][0]] = 22; P[Dog.LEGS[leg][1]] = -45; P[Dog.LEGS[leg][2]] = 40   # reared up on the hind legs
     for leg in ("FL", "FR"): P[Dog.LEGS[leg][1]] = 45; P[Dog.LEGS[leg][2]] = -60
     DOG_BITE_KEYS.append(f)
-    dk(f, BITE_AT, 125, P, pitch=34)        # root solved later so the mouth is on the sleeve
+    dk(f, BITE_AT, BITE_HEAD, P, pitch=34)        # root solved later so the mouth is on the sleeve
 # B6 (994-1193): release, back off one step, crouch and snarl at the two of them
 GUARD6 = nest(0.35, -0.25)
 for f in range(994, 1194, 6):
@@ -179,7 +181,8 @@ for f in range(994, 1194, 6):
     for leg in ("HL", "HR"): P[Dog.LEGS[leg][0]] = 20 * u; P[Dog.LEGS[leg][1]] = -35 * u; P[Dog.LEGS[leg][2]] = 30 * u
     snarl = 0.5 + 0.5 * math.sin(f * 0.35)
     neck_pose(P, 25, 10, -10 + 3 * math.sin(f * 0.2), yaw=6 * math.sin(f * 0.05)); ears(P, 0.9); jaw(P, 0.25 + 0.5 * snarl); tail(P, up=-15)
-    dk(f, BITE_AT.lerp(GUARD6, u) + V((0, 0, -0.06 * u)), lerp(125, 150, u), P, pitch=-5 * u)
+    H6 = math.degrees(math.atan2((nest(-1.07, 1.15) - GUARD6).x, -(nest(-1.07, 1.15) - GUARD6).y))
+    dk(f, BITE_AT.lerp(GUARD6, u) + V((0, 0, -0.06 * u)), lerp(BITE_HEAD, H6, u), P, pitch=-5 * u)
 # B7 (1194-1318): the runner bolts; the dog snaps his head round (f1215), turns (1260-1318)
 RUN_END_V = V((RUN_END[0], RUN_END[1], 0))
 OPEN_PT = nest(0.15, -2.75)
@@ -187,7 +190,8 @@ for f in range(1194, 1320, 4):
     u = ss((f - 1230) / 70.0)
     P, bob = walk_pose(u * 1.5, 0.6 * min(1, u * 3)); neck_pose(P, 15, 5, -12, yaw=lerp(0, 35, ss((f - 1200) / 20.0)) * (1 - u)); ears(P, 0.6)
     jaw(P, 0.3); tail(P, up=-5)
-    dk(f, GUARD6.lerp(nest(0.25, -0.6), u), lerp(150, 0, u), P)
+    H6 = math.degrees(math.atan2((nest(-1.07, 1.15) - GUARD6).x, -(nest(-1.07, 1.15) - GUARD6).y))
+    dk(f, GUARD6.lerp(nest(0.25, -0.6), u), lerp(H6, 0, u), P)
 # B8 (1319-1469): the chase out of the rear opening; he gains and catches the right sleeve at "grabbed" (1469)
 GRAB_F = 1469
 CATCH_AT = RUN_END_V + V((-0.55, 0.65, 0))
@@ -307,10 +311,10 @@ for nm, p_ in (("Ally1", A1_POS), ("Ally2", A2_POS)):
 body("Gunner", 1, GUNNER0, 180, z=0.60, flex=20, head=(-4, 0), feet="kneel")
 body("Gunner", 700, GUNNER0, 180, z=0.60, flex=20, head=(-4, 0), feet="kneel")
 body("Gunner", 745, GUNNER0, 180, z=0.62, flex=10, head=(4, 20), feet="kneel")      # the dog lands behind him
-body("Gunner", 775, GUNNER1, yaw_to(GUNNER1, BITE_AT) , z=0.74, flex=14, head=(14, 0), feet="crouch")
-body("Gunner", 990, GUNNER1, yaw_to(GUNNER1, BITE_AT), z=0.76, flex=10, head=(16, -6), feet="crouch")
+body("Gunner", 775, GUNNER1, yaw_to(GUNNER1, BITE_AT) , z=0.74, flex=10, head=(-10, 0), feet="crouch")
+body("Gunner", 990, GUNNER1, yaw_to(GUNNER1, BITE_AT), z=0.76, flex=8, head=(-8, -6), feet="crouch")
 G_STAND = nest(-0.72, 1.32)
-body("Gunner", 1030, G_STAND, yaw_to(G_STAND, GUARD6), z=None, flex=-6, head=(6, 0), feet="stand")
+body("Gunner", 1030, G_STAND, yaw_to(G_STAND, GUARD6), z=None, flex=-6, head=(-6, 0), feet="stand")
 body("Gunner", 2143, G_STAND, yaw_to(G_STAND, GUARD6), z=None, flex=-4, head=(4, 0), feet="stand")
 gun_rear = V((NC.x + GUN_XY[0], NC.y + GUN_XY[1] - 0.48, 0.47))
 hand("Gunner", 1, "R", "on_gun", pt=gun_rear + V((0.05, 0, 0)))
@@ -329,8 +333,8 @@ face("Gunner", 1100, jaw=0.5, brow=1.0)
 body("Loader", 1, LOADER0, 180, z=0.60, flex=24, head=(-10, -15), feet="kneel")
 body("Loader", 745, LOADER0, 180, z=0.60, flex=10, head=(6, 30), feet="kneel")
 L_STAND = nest(-1.42, 0.98)
-body("Loader", 790, LOADER0.lerp(L_STAND, 0.6), yaw_to(L_STAND, BITE_AT), z=0.76, flex=12, head=(10, 0), feet="crouch")
-body("Loader", 1040, L_STAND, yaw_to(L_STAND, GUARD6), z=None, flex=-6, head=(6, 0), feet="stand")
+body("Loader", 790, LOADER0.lerp(L_STAND, 0.6), yaw_to(L_STAND, BITE_AT), z=0.76, flex=10, head=(-8, 0), feet="crouch")
+body("Loader", 1040, L_STAND, yaw_to(L_STAND, GUARD6), z=None, flex=-6, head=(-6, 0), feet="stand")
 body("Loader", 2143, L_STAND, yaw_to(L_STAND, GUARD6), z=None, flex=-4, head=(4, 0), feet="stand")
 for s_ in "LR":
     hand("Loader", 1, s_, "on_knee"); hand("Loader", 745, s_, "on_knee")
@@ -428,6 +432,8 @@ def hand_spec(nm, f, s_, kind, kw):
         hd = Wb(rig, "head"); palm_key(nm, f, s_, hd + UP * 0.10 + F_ * 0.13 + OUTW * 0.07, (-UP - F_ * 0.6).normalized(), (-OUTW + UP * 0.25).normalized(), sh + OUTW * 0.5 + F_ * 0.1, "hold_flat_object")
     elif kind == "pt":
         palm_key(nm, f, s_, pt, kw["n"], kw["d"], kw.get("pole", pole_dn), kw.get("pose", "relaxed"))
+    elif kind == "trail":          # the grabbed arm pulled back and out at his side
+        palm_key(nm, f, s_, hip + OUTW * 0.42 - F_ * 0.22 + UP * 0.05, -OUTW, (-F_ * 0.7 - UP * 0.3).normalized(), sh + OUTW * 0.4 + UP * 0.1, "relaxed")
     elif kind == "overhead":       # lying runner: the grabbed arm stretched above his head toward the dog
         hd = Wb(rig, "head"); sp = (hd - hip); sp.z = 0; sp.normalize()
         palm_key(nm, f, s_, hd + sp * 0.36 + OUTW * 0.08 + UP * 0.36, -UP, (sp + UP * 0.6).normalized(), sh - UP * 0.3 + OUTW * 0.3, "relaxed")
@@ -464,7 +470,7 @@ for f in list(range(DRAG_F0, DRAG_F1 + 1, 12)) + [DRAG_F1]:
                                feet={"L": (-0.16, 0.95, 0.02, 60.0), "R": (0.16, 0.90, 0.02, 60.0)}, fspec=None))
 key_body("Runner", 2143, dict(pos=lie_pos(DRAG_F1), yaw=LIE_YAW, z=0.14, flex=-80, twist=0, side=0, head=(-15, 0),
                               feet={"L": (-0.16, 0.95, 0.02, 60.0), "R": (0.16, 0.90, 0.02, 60.0)}, fspec=None))
-HANDS["Runner"] += [(GRAB_F + 2, "R", "overhead", {}), (DRAG_F1, "R", "overhead", {}), (DRAG_F1 + 30, "R", "lie_up", {}),
+HANDS["Runner"] += [(GRAB_F - 10, "R", "trail", {}), (GRAB_F + 22, "R", "trail", {}), (GRAB_F + 40, "R", "overhead", {}), (DRAG_F1, "R", "overhead", {}), (DRAG_F1 + 30, "R", "lie_up", {}),
                     (GRAB_F + 2, "L", "pt_run", {"sw": -0.6}), (GRAB_F + 40, "L", "lie_up", {}), (2143, "L", "lie_up", {}), (2143, "R", "lie_up", {})]
 face("Runner", 1214, jaw=0.6, brow=1.0); face("Runner", GRAB_F, jaw=1.0, brow=1.0, squint=0.5); face("Runner", 1700, jaw=0.4, brow=0.8)
 
@@ -543,7 +549,7 @@ HANDS["Handler"] += [(1699, "R", "hang", {}), (1699, "L", "hang", {}), (2062, "R
 HANDS["Handler"] += [(2085, "L", "on_dog", {}), (2143, "L", "on_dog", {}), (2143, "R", "hang", {})]
 # ---- ceremony (TP..2455)
 H_CER = CER + V((-0.50, 0.40, 0)); YH = 90.0             # kneels at the dog's left side, facing +X
-A1_CER, A2_CER = CER + V((1.55, 1.75, 0)), CER + V((2.35, 1.9, 0))
+A1_CER, A2_CER = CER + V((0.95, 1.65, 0)), CER + V((1.75, 1.75, 0))
 body("Handler", TP, H_CER, YH, z=0.62, flex=18, head=(-6, 0), feet="kneel")
 body("Handler", 2200, H_CER, YH, z=0.62, flex=22, head=(-10, 0), feet="kneel")
 body("Handler", 2262, H_CER, YH, z=0.64, flex=26, head=(-12, 0), feet="kneel")
@@ -822,16 +828,17 @@ def dog_root_at(f):
     fcs = {fc.array_index: fc for fc in iter_fcurves(DROOT.animation_data.action) if fc.data_path == "location"}
     return V([fcs[i].evaluate(f) for i in range(3)])
 for f0 in range(200, 680, 26):
-    dp = dog_root_at(f0 + 8); side_ = random.choice((-1, 1))
-    burst(f0, V((dp.x + side_ * random.uniform(0.9, 2.0), dp.y - random.uniform(0.5, 2.5), 0)))
+    dp = dog_root_at(f0 + 8)
+    if 420 < f0 < 560: continue                     # the camera rushes ahead along the ground here
+    burst(f0, V((dp.x - random.uniform(1.0, 2.2), dp.y - random.uniform(1.5, 3.0), 0)))
 burst(TAKEOFF_F + 2, V((TAKEOFF.x, TAKEOFF.y + 0.2, 0)), n=6, h=1.0, puff=0.4)         # take-off kick
 burst(LAND_F, V((LAND.x, LAND.y, 0)), n=8, h=0.9, puff=0.55)                         # landing in the nest
 RIM_PT = TAKEOFF.lerp(LAND, 0.36); RIM_PT.z = 1.22
 burst(TAKEOFF_F + 18, RIM_PT, n=14, h=0.7, puff=0.5)                                  # B4: sand sprays off the bag rim as he clears it
 for f0 in range(GRAB_F + 4, GRAB_F + 40, 12):                                        # the runner hits the ground
-    burst(f0, LIE0 + V((random.uniform(-0.3, 0.3), random.uniform(-0.3, 0.3), 0)), n=6, h=0.8, puff=0.6)
+    burst(f0, LIE0 - right_of(RY) * 0.5, n=6, h=0.6, puff=0.35)
 for f0 in range(DRAG_F0, DRAG_F1, 14):                                               # the drag dust trail
-    burst(f0, lie_pos(f0) - DRAG_DIR * 0.3, n=4, h=0.5, puff=0.45)
+    burst(f0, lie_pos(f0) - DRAG_DIR * 0.5 - right_of(RY) * 0.4, n=4, h=0.4, puff=0.25)
 log("FX tracers", NTR, "bursts", NB)
 # the far smoke columns drift and swell slowly
 for o in [o for o in O if o.name.startswith("SmokeCol_")]:
@@ -869,38 +876,41 @@ def local(f, v):
     """dog-local offset: x = dog's left, y = forward, z = up"""
     F_ = CACHE[f]["FWD"]; L_ = V((-F_.y, F_.x, 0))           # the dog's left
     return L_ * v[0] + F_ * v[1] + UP * v[2]
+CS = right_of(RY)                     # the runner's right: the dog grabs that sleeve, the camera sees it from there
+def W_(v): return tuple(v)
 SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offsets world unless anchor ends with "L")
-    (1,    "W", (0.65, -3.75, 0.42), "W", (0.05, -1.05, 0.78), 24),
-    (55,   "W", (0.80, -3.95, 0.40), "W", (0.05, -1.10, 0.80), 24),
+    (1,    "W", (1.75, -3.35, 0.55), "W", (0.10, -0.95, 0.80), 26),        # 3/4: dog lunging, the leash, the handler's face
+    (55,   "W", (1.55, -3.05, 0.50), "W", (0.10, -0.85, 0.82), 28),
     (100,  "DOG", (1.7, -1.8, 0.42), "DOG", (0.0, -0.3, 0.45), 26),
     (150,  "DOGL", (1.6, 0.2, 0.32), "DOGL", (0.0, 0.4, 0.45), 26),
     (250,  "DOGL", (1.45, -0.3, 0.30), "DOGL", (0.0, 0.5, 0.45), 26),
     (340,  "DOGL", (1.25, 1.4, 0.34), "DOGL", (0.0, 0.2, 0.50), 26),
-    (410,  "DOGL", (0.55, 2.1, 0.45), "DOGL", (0.0, 0.0, 0.55), 26),
-    (452,  "DOGL", (0.25, 0.6, 1.55), "DOGL", (0.0, 6.0, 0.60), 24),
+    (410,  "DOGL", (0.85, 2.1, 0.45), "DOGL", (0.0, 0.0, 0.55), 26),
+    (452,  "DOGL", (1.10, 0.9, 1.60), "DOGL", (0.0, 6.0, 0.60), 24),
     (500,  "W", (0.40, -55.0, 0.95), "W", (0.10, -63.0, 0.70), 24),
-    (528,  "W", (0.40, -58.9, 0.80), "W", (-0.5, -61.3, 1.05), 22),
-    (552,  "W", (0.75, -60.3, 1.75), "W", (0.2, -62.8, 0.7), 22),
-    (590,  "W", (2.40, -60.6, 1.90), "W", (0.6, -62.0, 0.9), 22),
-    (640,  "W", (4.10, -61.0, 1.05), "W", (1.0, -59.4, 1.10), 24),
+    (528,  "W", (0.40, -58.9, 0.80), "W", (-0.5, -61.3, 1.05), 22),       # the crew's faces through the slot
+    (541,  "W", (0.38, -60.45, 0.80), "W", (-0.4, -62.0, 0.95), 22),      # through: still at slot height, past the wall
+    (566,  "W", (1.15, -61.6, 2.05), "W", (0.2, -55.0, 0.6), 22),         # up and turn: look back out at the charging dog
+    (610,  "W", (1.45, -62.3, 1.85), "DOG", (0.0, 0.0, 0.5), 22),
+    (650,  "W", (3.30, -61.4, 1.45), "DOG", (0.0, 0.0, 0.5), 24),         # out over the east wall for the leap profile
     (700,  "W", (4.20, -61.3, 1.00), "HEAD", (0.0, 0.0, 0.0), 24),
     (735,  "W", (4.00, -61.6, 1.15), "HEAD", (0.0, 0.0, 0.0), 24),
     (768,  "W", (2.70, -61.8, 1.65), "HEAD", (0.0, 0.0, 0.0), 24),
-    (810,  "MIDP", (0.0, -0.35, 0.05), "MID", (0.0, 0.0, -0.05), 26),
-    (900,  "MIDP", (0.0, 0.05, 0.10), "MID", (0.0, 0.0, -0.05), 28),
-    (975,  "MIDP", (0.0, 0.35, 0.15), "MID", (0.0, 0.0, 0.0), 28),
+    (812,  "W", W_(nest(1.40, 0.55, 0.75)), "MID", (0.0, 0.0, -0.05), 26), # low beside them: dog profile + gunner's face
+    (900,  "W", W_(nest(1.32, 1.00, 0.66)), "MID", (0.0, 0.0, -0.05), 28),
+    (975,  "W", W_(nest(1.12, 1.38, 0.72)), "MID", (0.0, 0.0, 0.0), 28),
     (1040, "W", (1.45, -62.75, 0.70), "W", (-0.45, -61.05, 0.95), 22),
     (1150, "W", (1.60, -62.20, 0.85), "W", (-0.65, -60.95, 1.10), 22),
     (1230, "W", (1.25, -62.40, 1.30), "RUN", (0.0, 0.0, -0.2), 22),
-    (1300, "W", (1.70, -65.00, 1.45), "RUN", (0.0, 0.0, -0.3), 22),
-    (1360, "DOG", (1.5, 0.3, 0.45), "DOG", (0.0, -1.0, 0.45), 24),
-    (1430, "DOG", (1.4, 0.9, 0.50), "DOG", (0.0, -1.2, 0.50), 24),
-    (1475, "RUNP", (1.6, 1.1, 0.55), "RUNP", (-0.2, 0.3, 0.25), 24),
-    (1520, "RUNP", (1.7, 1.4, 0.55), "RUNP", (-0.3, 0.6, 0.25), 24),
-    (1600, "RUNP", (1.8, 1.6, 0.50), "RUNP", (-0.4, 1.0, 0.25), 24),
-    (1690, "RUNP", (1.7, 2.0, 0.55), "RUNP", (-0.3, 1.4, 0.30), 24),
-    (1740, "DOGL", (-1.3, 0.9, 0.45), "LEG", (0.0, 0.0, 0.05), 30),
-    (1800, "DOGL", (-0.75, 0.85, 0.55), "HEAD", (0.0, 0.0, -0.05), 32),
+    (1290, "RUN", (1.4, -2.6, 0.15), "RUN", (0.0, 0.0, -0.15), 24),       # ahead of the runner: his face, the dog behind
+    (1360, "RUN", (1.5, -2.5, 0.05), "RUN", (0.0, 1.5, -0.35), 24),
+    (1430, "RUN", (1.6, -2.2, 0.00), "RUN", (0.0, 1.2, -0.45), 24),
+    (1475, "W", W_(RUN_END_V + CS * 2.4 + fwd(RY) * 0.6 + UP * 0.75), "W", W_(RUN_END_V + UP * 0.6), 24),
+    (1520, "W", W_(LIE0 + CS * 2.6 + DRAG_DIR * 0.6 + UP * 0.60), "RUNP", W_(DRAG_DIR * 0.8 + UP * 0.25), 24),
+    (1600, "W", W_(lie_pos(1600) + CS * 2.5 + DRAG_DIR * 0.9 + UP * 0.55), "RUNP", W_(DRAG_DIR * 0.8 + UP * 0.25), 24),
+    (1690, "W", W_(lie_pos(1690) + CS * 2.4 + DRAG_DIR * 1.1 + UP * 0.55), "RUNP", W_(DRAG_DIR * 1.0 + UP * 0.30), 24),
+    (1745, "DOGL", (-1.6, 1.3, 0.50), "LEG", (0.0, 0.0, 0.05), 30),
+    (1800, "DOGL", (-1.05, 1.05, 0.60), "HEAD", (0.0, 0.0, -0.05), 32),
     (1880, "DOGL", (-1.0, 1.0, 0.25), "HEAD", (0.0, 0.0, -0.15), 24),
     (1980, "DOGL", (0.6, 1.5, 0.20), "HEAD", (0.0, 0.0, -0.10), 24),
     (2060, "DOGL", (1.3, 0.5, 0.45), "HEAD", (0.0, 0.0, -0.05), 26),
@@ -908,10 +918,10 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (2143, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
     (2144, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
     (2168, "EYEL", (0.80, 0.85, 0.25), "EYE", (-0.1, 0.0, -0.05), 36),
-    (2215, "W", tuple(CER + V((0.95, -2.7, 0.95))), "W", tuple(CER + V((0.0, 0.9, 1.0))), 28),
+    (2215, "W", tuple(CER + V((0.75, -2.9, 1.05))), "W", tuple(CER + V((0.3, 0.9, 1.15))), 26),
     (2252, "CHEST", (0.30, -0.70, 0.18), "CHEST", (0.0, 0.0, 0.0), 35),
-    (2300, "W", tuple(CER + V((0.55, -2.1, 0.95))), "W", tuple(CER + V((0.1, 0.6, 1.05))), 28),
-    (2380, "W", tuple(CER + V((0.30, -1.55, 0.92))), "HEAD", (0.0, 0.0, 0.05), 30),
+    (2300, "W", tuple(CER + V((0.60, -2.6, 1.00))), "W", tuple(CER + V((0.4, 0.6, 1.15))), 26),
+    (2380, "W", tuple(CER + V((0.35, -1.75, 0.95))), "HEAD", (0.0, 0.0, 0.05), 30),
     (2455, "HEADL", (0.12, 0.62, 0.02), "HEAD", (0.0, 0.0, 0.05), 32),
 ]
 def eval_key(k, f):
@@ -930,6 +940,12 @@ TGT = bpy.data.objects.new("CAM_Target", None); sc.collection.objects.link(TGT)
 c_ = CAM.constraints.new('TRACK_TO'); c_.target = TGT; c_.track_axis = 'TRACK_NEGATIVE_Z'; c_.up_axis = 'UP_Y'
 CAM.data.dof.use_dof = True; CAM.data.dof.focus_object = TGT; CAM.data.dof.aperture_fstop = 8.0
 CAM.data.clip_start = 0.02; CAM.data.clip_end = 900
+FILL = bpy.data.objects.new("CAM_Fill", bpy.data.lights.new("CAM_Fill", 'AREA')); sc.collection.objects.link(FILL)
+FILL.data.size = 1.2; FILL.data.energy = 35.0; FILL.data.color = (1.0, 0.86, 0.72)
+FILL.data.visible_glossy = True; FILL.parent = CAM; FILL.location = (0.35, 0.30, 0.15)          # camera space: right, up, slightly behind
+FILL.data.use_shadow = True
+try: FILL.visible_camera = False
+except Exception: pass
 lens_f = pchip([(k[0], float(k[5])) for k in SH])
 # QUALITY BAR / director note 1: shallow depth of field on the close-ups (B5, B10, B11, the medal); f/8 on the wides
 fstop_f = pchip([(1, 8.0), (760, 8.0), (790, 2.8), (985, 2.8), (1010, 8.0), (1690, 8.0), (1720, 2.4), (2090, 2.4), (2110, 11.0),

@@ -61,7 +61,7 @@ tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc
 ramp = N.new("ShaderNodeValToRGB"); L.new(sep.outputs["Z"], ramp.inputs[0])
 ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (0.40, 0.70, 1.0, 1)
 ramp.color_ramp.elements[1].position = 0.55; ramp.color_ramp.elements[1].color = (0.04, 0.26, 0.90, 1)
-lp = N.new("ShaderNodeLightPath"); bg2 = N.new("ShaderNodeBackground"); bg2.inputs[0].default_value = (0.55, 0.70, 1.0, 1); bg2.inputs[1].default_value = 0.9
+lp = N.new("ShaderNodeLightPath"); bg2 = N.new("ShaderNodeBackground"); bg2.inputs[0].default_value = (0.60, 0.74, 1.0, 1); bg2.inputs[1].default_value = 1.25
 bgc = N.new("ShaderNodeBackground"); L.new(ramp.outputs[0], bgc.inputs[0]); bgc.inputs[1].default_value = 1.0
 mx = N.new("ShaderNodeMixShader"); L.new(lp.outputs["Is Camera Ray"], mx.inputs[0]); L.new(bg2.outputs[0], mx.inputs[1]); L.new(bgc.outputs[0], mx.inputs[2])
 L.new(mx.outputs[0], out.inputs[0])
@@ -309,8 +309,8 @@ bpy.data.objects.remove(TE, do_unlink=True)
 M_POLE = mat("M_Pole", (0.35, 0.20, 0.08), rough=0.6)
 BW_, BH_ = 3.4, 1.15
 for sx in (-1, 1):
-    p_ = cyl("BannerPole_%d" % (sx > 0), 0.045, 2.9, (CX + sx * (BW_ / 2 + 0.06), CY + BANNER_DY, 1.45), M_POLE); to_col(p_, C_SET)
-bpy.ops.mesh.primitive_plane_add(size=1, location=(CX, CY + BANNER_DY, 2.05), rotation=(math.pi / 2, 0, 0))
+    p_ = cyl("BannerPole_%d" % (sx > 0), 0.045, 3.3, (CX + sx * (BW_ / 2 + 0.06), CY + BANNER_DY, 1.65), M_POLE); to_col(p_, C_SET)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(CX, CY + BANNER_DY, 2.55), rotation=(math.pi / 2, 0, 0))
 bn = bpy.context.active_object; bn.name = "Banner"; bn.scale = (BW_, BH_, 1)
 bpy.ops.object.transform_apply(scale=True)
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.subdivide(number_cuts=12); bpy.ops.object.mode_set(mode='OBJECT')
@@ -333,7 +333,7 @@ for k, (dx, dy) in enumerate(((-0.55, -0.25), (0.55, -0.25), (-0.55, 0.25), (0.5
 M_SMOKE = bpy.data.materials.new("M_Smoke"); M_SMOKE.use_nodes = True
 nt = M_SMOKE.node_tree; p = nt.nodes["Principled BSDF"]; p.inputs["Base Color"].default_value = (0.86, 0.86, 0.84, 1)
 p.inputs["Roughness"].default_value = 1.0
-lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.55
+lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.75
 iv = nt.nodes.new("ShaderNodeMath"); iv.operation = 'SUBTRACT'; iv.inputs[0].default_value = 1.0; nt.links.new(lw.outputs["Facing"], iv.inputs[1])
 pw = nt.nodes.new("ShaderNodeMath"); pw.operation = 'POWER'; pw.inputs[1].default_value = 1.6; nt.links.new(iv.outputs[0], pw.inputs[0])
 am = nt.nodes.new("ShaderNodeMath"); am.operation = 'MULTIPLY'; am.inputs[1].default_value = 0.85; nt.links.new(pw.outputs[0], am.inputs[0])
@@ -354,10 +354,12 @@ for pm in PUFFS: pm.use_fake_user = True
 for pm in PUFFS: pm.materials.append(M_SMOKE)
 # distant smoke columns (static silhouettes that drift in the animation stage)
 for ci, (x, y, h) in enumerate(SMOKE_COLUMNS):
-    for k in range(7):
+    for k in range(12):
         o = bpy.data.objects.new("SmokeCol_%d_%d" % (ci, k), PUFFS[(ci + k) % 4]); C_FX.objects.link(o)
-        r = 1.6 + k * 0.55; o.location = (x + random.uniform(-0.8, 0.8) + k * 0.5, y + random.uniform(-0.8, 0.8), 1.0 + k * h / 7)
-        o.scale = (r, r, r * 0.8); o.active_material = M_SMOKE_D if k < 2 and ci % 2 == 0 else M_SMOKE
+        u = k / 11.0; r = (1.2 + 3.2 * u ** 1.3) * random.uniform(0.7, 1.25)
+        o.location = (x + random.uniform(-1.6, 1.6) * (0.4 + u) + u * h * 0.35, y + random.uniform(-1.6, 1.6) * (0.4 + u), 0.6 + u * h + random.uniform(-0.8, 0.8))
+        o.scale = (r * random.uniform(0.8, 1.3), r * random.uniform(0.8, 1.3), r * random.uniform(0.55, 0.85))
+        o.rotation_euler = (random.uniform(0, 6.3), random.uniform(0, 6.3), random.uniform(0, 6.3))
         o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = M_SMOKE_D if (k < 3 and ci % 2 == 0) else M_SMOKE
 # tracer + muzzle + chunk meshes (instanced by the animation stage)
 M_TRACER = mat("M_Tracer", (1.0, 0.6, 0.1), emit=((1.0, 0.55, 0.08), 28.0))
@@ -384,7 +386,7 @@ bpy.context.view_layer.update()
 for nm in ("Dog_body", "Dog_head", "Dog_fur"):
     o = bpy.data.objects[nm]
     for m in o.data.materials:
-        tint(m, (1.12, 1.0, 0.85))
+        tint(m, (1.45, 1.30, 1.10))
         for n in m.node_tree.nodes:
             if n.type == 'BSDF_PRINCIPLED' and not n.inputs["Roughness"].is_linked: n.inputs["Roughness"].default_value = 0.7
     sd = o.modifiers.new("subd", 'SUBSURF'); sd.levels = 0; sd.render_levels = 1
@@ -480,7 +482,7 @@ SOLDIERS = [  # name, side, age, race, skin, hair, eyebrow, height, weight, unif
      "short03/short03.mhclo", "eyebrow003/eyebrow003.mhclo", 0.6, 0.45),
 ]
 UNI = {"ally": ("male_casualsuit01/male_casualsuit01.mhclo", (0.30, 0.36, 0.13)),
-       "enemy": ("male_casualsuit05/male_casualsuit05.mhclo", (0.30, 0.36, 0.44))}
+       "enemy": ("male_casualsuit05/male_casualsuit05.mhclo", (0.22, 0.30, 0.46))}
 HELM_SRC = {"ally": glb("HelmAllySrc", AS + "/helmet_m1.glb", None, None, keep=lambda o: True),
             "enemy": glb("HelmEnemySrc", AS + "/helmet_en.glb", None, None, keep=lambda o: True)}
 M_HELM = {"ally": mat("M_HelmAlly", (0.20, 0.27, 0.09), rough=0.55), "enemy": mat("M_HelmEnemy", (0.26, 0.30, 0.33), rough=0.45)}
@@ -508,7 +510,7 @@ for nm, side, age, race, skin, hair, eb, ht, wt in SOLDIERS:
         nl = c.name.lower()
         if "casualsuit" in nl:
             c.name = nm + ".uniform"
-            for m in c.data.materials: recolor(m, ucol, 0.9)
+            for m in c.data.materials: recolor(m, ucol, 1.7)          # keep the fabric detail (no flat clay look)
             so = c.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.003; so.offset = 1.0; so.use_rim = True
             i = c.modifiers.find("solid")
             while i > c.modifiers.find("Armature") + 1: c.modifiers.move(i, i - 1); i -= 1
@@ -530,7 +532,7 @@ for nm, side, age, race, skin, hair, eb, ht, wt in SOLDIERS:
     hel.data.transform(Matrix.Scale(sw, 4))
     vs = [v.co for v in hel.data.vertices]; zt_ = max(v.z for v in vs)
     shell_t = 0.006 if side == "ally" else 0.008
-    hel.location = (hc.x, hc.y + 0.005, hc.z + 0.012 + shell_t - zt_)   # inner crown about 1 cm above the scalp/hair top
+    hel.location = (hc.x, hc.y + 0.005, hc.z + 0.012 + shell_t - zt_ + (0.018 if side == "enemy" else 0.0))   # inner crown about 1 cm above the scalp/hair top
     hel.data.transform(Matrix.Translation(Vector((0, 0, 0))))
     bpy.context.view_layer.update()
     c_ = hel.constraints.new('CHILD_OF'); c_.target = rig; c_.subtarget = "head"
