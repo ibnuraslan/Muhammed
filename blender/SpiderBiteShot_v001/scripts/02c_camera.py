@@ -45,9 +45,9 @@ SEGS = [
     (1000, lambda: P(0.85, -2.25, 2.45), lambda: P(0.05, -0.40, 1.20), 22),
     (1080, lambda: P(0.70, -2.05, 2.30), lambda: P(0.0, -0.40, 1.30), 22),
     (1150, lambda: P(-0.05, -1.45, 2.35), lambda: FW(1150).lerp(TIPW(1150), 0.5), 26),
-    (1210, lambda: TIPW(1210) + P(0.10, -0.24, 0.03), lambda: TIPW(1210).lerp(FW(1210), 0.25), 30),
-    (1290, lambda: TIPW(1290) + P(0.07, -0.17, 0.00), lambda: TIPW(1290) + P(0, 0, 0.02), 34),
-    (1360, lambda: TIPW(1360) + P(0.05, -0.15, -0.02), lambda: TIPW(1360) + P(0, 0, 0.01), 36),
+    (1210, lambda: SPC(1210) + P(0.10, -0.24, 0.03), lambda: SPC(1210).lerp(FW(1210), 0.25), 30),
+    (1290, lambda: SPC(1290) + P(0.07, -0.17, 0.00), lambda: SPC(1290), 34),
+    (1360, lambda: SPC(1360) + P(0.05, -0.15, -0.02), lambda: SPC(1360), 36),
     (1405, lambda: TIPW(1405) + P(0.05, -0.15, -0.04), lambda: SPC(1405), 36),
     (1430, lambda: SPC(1430) + P(0.16, -0.10, 0.02), lambda: SPC(1430), 34),
     (1455, lambda: SPC(1455) + P(0.17, -0.11, 0.03), lambda: SPC(1455), 32),
@@ -108,11 +108,24 @@ for ks in seg_data:
         CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); cam_d.keyframe_insert("lens", frame=f)
 set_interp(CAM, 'CONSTANT'); set_interp(cam_d, 'CONSTANT')
 # depth of field: on, f/11 (macros stay sharp), focus on a moving empty keyed to the subject
-cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 11.0
+cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 5.6
 FOC = bpy.data.objects.new("CAM_Focus", None); sc.collection.objects.link(FOC); cam_d.dof.focus_object = FOC
 for ks in seg_data:
     for f, p, t, lens in ks:
         FOC.location = t; FOC.keyframe_insert("location", frame=f)
+        # quality bar: shallow depth of field; macros (subject within 0.45 m) f/5.6 so the subject itself stays sharp,
+        # medium shots f/4 (background soft)
+        dd_ = (t - p).length; cam_d.dof.aperture_fstop = 8.0 if dd_ < 0.2 else (5.6 if dd_ < 0.45 else 8.0)
+        cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+# quality bar: strong coloured rim lights per area (backlights behind the subjects)
+for nm, loc, tgt, colr, en, size in (("RIM_Bench", (sc["TRAY_C"][0] + 0.25, 0.65, 1.55), (sc["TRAY_C"][0], -0.6, 1.1), (0.35, 0.75, 1.0), 55, 0.6),
+                                      ("RIM_BenchSpider", (sc["TRAY_C"][0] - 0.10, -0.05, 1.25), (sc["TRAY_C"][0], -0.43, 1.0), (1.0, 0.45, 0.8), 8, 0.25),
+                                      ("RIM_Set", (-0.3, 0.75, 3.0), (-0.3, -0.4, 1.5), (0.4, 0.8, 1.0), 160, 1.0),
+                                      ("RIM_Village", (-0.4, -5.2, 2.4), (-0.4, -3.4, 1.1), (1.0, 0.5, 0.85), 110, 1.0)):
+    l_ = bpy.data.lights.new(nm, 'AREA'); l_.size = size; l_.energy = en; l_.color = colr
+    lo = bpy.data.objects.new(nm, l_); sc.collection.objects.link(lo); lo.location = loc
+    lo.rotation_mode = 'QUATERNION'; lo.rotation_quaternion = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y')
 # flash card: a plane 8 mm in front of the lens, transparent except around each scene change
 bpy.ops.mesh.primitive_plane_add(size=0.05, location=(0, 0, 0))
 FC = bpy.context.active_object; FC.name = "CAM_FlashCard"; FC.parent = CAM; FC.location = (0, 0, -0.008); FC.visible_shadow = False

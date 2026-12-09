@@ -51,6 +51,20 @@ def bvh_eval(obj):
 # ---- the brush grip: a pinch between thumb and index, brush +X along the fingers (pen hold)
 R_PINCH = pinch_rel(WR, "R")
 clear_keys_at(WR, CAL)
+def wrap_axis_rel(rig, s, grip_local, axis_local=Vector((1, 0, 0)), fwd_local=None):
+    """(from the approved EscapeArtist v011) prop frame in the wrist frame for a wrap grip: the handle axis across the palm"""
+    Ww = calib(rig, s, "wrap_grip")
+    wr, d, n, a = hand_frame_world(rig, s)
+    pc = wr.lerp(Wh(rig, "finger3-1." + s), 0.85) + n * 0.022
+    A = a.normalized(); D_ = (d - A * d.dot(A)).normalized()
+    al = Vector(axis_local).normalized()
+    fl = Vector(fwd_local).normalized() if fwd_local is not None else (Vector((0, 1, 0)) if abs(al.y) < 0.9 else Vector((1, 0, 0)))
+    fl = (fl - al * fl.dot(al)).normalized()
+    Lp = Matrix((al, fl, al.cross(fl))).transposed(); Lw = Matrix((A, D_, A.cross(D_))).transposed()
+    R = Lw @ Lp.inverted(); M = R.to_4x4(); M.translation = pc - R @ Vector(grip_local)
+    return Ww.inverted() @ M
+R_WRAP = wrap_axis_rel(WR, "R", Vector((-0.075, 0, 0)), axis_local=Vector((1, 0, 0)))
+clear_keys_at(WR, CAL)
 fs(1)
 def brush_at(tip, xdir):
     return (Vector(tip), Vector(xdir).normalized())
@@ -119,6 +133,8 @@ strokes = [(285, 0.0), (320, -0.10), (355, 0.10), (390, 0.0), (425, -0.12), (460
 PAINT = []
 # brush keys: waiting (B1), approach, strokes, lift (B2), lay down (B3)
 def bk(f, spec, tol=12):
+    Rk = R_WRAP if f >= 919 else R_PINCH
+    pose = "wrap_grip" if f >= 919 else "pinch"
     """key his right hand so the brush (always in his pinch, Child Of the wrist) puts its tip at spec[0] pointing along
     spec[1]; the brush is round, so its roll is free: the roll that keeps the wrist most comfortable is chosen"""
     tip, X = spec; grip = tip - X * 0.088
@@ -127,15 +143,16 @@ def bk(f, spec, tol=12):
     for r in range(0, 360, 30):
         Z = Matrix.Rotation(math.radians(r), 3, X) @ perp
         Kw = KM(grip, X, Z)
-        e, a = key_prop_hand(WRc, "R", f, Kw, R_PINCH, pose="pinch", tol_deg=999)
+        e, a = key_prop_hand(WRc, "R", f, Kw, Rk, pose=pose, tol_deg=999)
         c = a + e * 1000
         if best is None or c < best[0]: best = (c, Kw)
-    LOG_GRIP.append((f,) + key_prop_hand(WRc, "R", f, best[1], R_PINCH, pose="pinch", tol_deg=tol))
+    LOG_GRIP.append((f,) + key_prop_hand(WRc, "R", f, best[1], Rk, pose=pose, tol_deg=tol))
 LOG_GRIP = []
 # the brush rides in his right-hand pinch for the whole film (Child Of the wrist, calibrated pinch frame)
 c_ = BRUSH.constraints.new('CHILD_OF'); c_.name = "own_hand"; c_.target = WR; c_.subtarget = "wrist.R"
 c_.inverse_matrix = Matrix.Identity(4)
-key_basis(BRUSH, 1, R_PINCH)
+key_basis(BRUSH, 1, R_PINCH); key_basis(BRUSH, 918, R_PINCH); key_basis(BRUSH, 919, R_WRAP)
+set_interp(BRUSH, 'CONSTANT')
 HOLD0 = brush_at(Vector((WP.x + 0.20, -0.66, 1.08)), Vector((0.2, 0.6, 0.75)))
 for f in (1, 120, 200):
     bk(f, HOLD0)
@@ -359,7 +376,8 @@ for H, ctrl, rig, P_, Y_, F_, ph in ((HD, DIc, DI, DP, DY, DF, 0.0), (HS, ASc, A
             sh = Wh(rig, "upperarm01." + s_); sg = 1 if sh.x > P_.x else -1
             arm = Vector((P_.x + sg * 0.28, sc["CHAIR_Y"] + 0.10, sc["CHAIR_SEAT"] + 0.255))
             surface_hand(ctrl, s_, f, arm, (0, 1, -0.1), pose="relaxed", skin=0.012)
-    for i, f in enumerate(CLAP):
+    for i, f0_ in enumerate(CLAP):
+        f = f0_ + (0 if rig is DI else 9)
         fs(f); chest = (Wh(rig, "upperarm01.L") + Wh(rig, "upperarm01.R")) / 2 + Vector((0, 0.32, -0.20))
         dd_ = Vector((0, 0.55, 0.85)).normalized()
         for s_ in "LR":
