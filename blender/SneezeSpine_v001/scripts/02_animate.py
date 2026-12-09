@@ -93,8 +93,8 @@ def stand_root(f, pos, yaw=0.0, flex=0.0, side=0.0, dz=0.0):
 def back_hand(f, M, press=0.0):
     # the classic back-pain hold: palm on the right side of the lower back at the waist, fingers toward the spine
     R3 = M.to_3x3()
-    place_hand(NORA, "R", f, M @ Vector((-0.095, 0.118 + press, 1.00)), (R3 @ Vector((0.15, -1.0, 0.0))).normalized(),
-               (R3 @ Vector((0.80, 0.0, -0.60))).normalized(), skin=0.014)
+    place_hand(NORA, "R", f, M @ Vector((-0.095, 0.118 + press, 1.00)), (R3 @ Vector((-0.15, 1.0, 0.0))).normalized(),
+               (R3 @ Vector((0.80, 0.0, -0.60))).normalized(), skin=0.024)
     key_pole(NC, "R", f, M @ Vector((-0.50, 0.35, 1.02)))
     apply_pose(NORA, "R", "relaxed", f)
 def hang_local(s, f, M, swing=0.0, out=0.0, pose="relaxed"):
@@ -157,17 +157,17 @@ for f in range(BK, BK + 50, 6):
     Mf = rigid(HN, (P0.x, P0.y, HN.root_head.z - 0.05), flex=3, side=-2); back_hand(f, Mf)
 hang_local("L", BK, MJ, out=0.05, pose="open_alarm"); hang_local("L", BK + 30, MJ, out=0.12, swing=-0.06, pose="open_alarm")
 # the drop onto the seat (a soft bounce)
-for f, z, flex in ((SIT - 8, SEAT_P.z + 0.16, 18), (SIT, SEAT_P.z + 0.085, 22), (SIT + 6, SEAT_P.z + 0.095, 20), (SIT + 14, SEAT_P.z + 0.09, 21)):
+for f, z, flex in ((SIT - 8, SEAT_P.z + 0.20, 18), (SIT, SEAT_P.z + 0.125, 22), (SIT + 6, SEAT_P.z + 0.135, 20), (SIT + 14, SEAT_P.z + 0.13, 21)):
     HN.key_root(f, Vector((SEAT_P.x, SEAT_P.y, z)), flex=flex * 0.5, side=-1)
     key_spine(NC, f, flex=flex, side=-1); key_head(NC, f, 0, 4)
     plant_feet(NC, f, FEET_SEAT, 0.0)
 def seated_M(f, flex=21.0, z=None):
-    return rigid(HN, (SEAT_P.x, SEAT_P.y, z if z is not None else SEAT_P.z + 0.09), flex=flex * 0.5, side=-1)
+    return rigid(HN, (SEAT_P.x, SEAT_P.y, z if z is not None else SEAT_P.z + 0.13), flex=flex * 0.5, side=-1)
 def knee_hand(f, M):
     # L hand rests on the top of the L knee (palm down, fingers forward), from the seated body frame
     fs(f); kn = Wh(NORA, "lowerleg01.L"); hp_ = Wh(NORA, "upperleg01.L")
     top = hp_.lerp(kn, 0.72) + Vector((0, 0, 0.075))
-    surface_hand(NC, "L", f, top, (kn - hp_).normalized(), pose="relaxed", normal=(0, 0, -1), skin=0.012)
+    surface_hand(NC, "L", f, top, (kn - hp_).normalized(), pose="relaxed", normal=(0, 0, -1), skin=0.026)
     key_pole(NC, "L", f, Wh(NORA, "upperarm01.L") + Vector((0.45, 0.25, -0.30)))
 for f in range(SIT - 8, SIT + 20, 4):
     back_hand(f, seated_M(f, flex=20))
@@ -176,7 +176,7 @@ fs(SIT + 8); knee_hand(SIT + 8, None)
 for i, f in enumerate(range(SIT + 20, X3 + 2, 16)):
     ph = math.sin(i * 0.9)
     fl = 22 + 5 * ph
-    HN.key_root(f, Vector((SEAT_P.x, SEAT_P.y, SEAT_P.z + 0.09)), flex=fl * 0.5, side=-1)
+    HN.key_root(f, Vector((SEAT_P.x, SEAT_P.y, SEAT_P.z + 0.13)), flex=fl * 0.5, side=-1)
     key_spine(NC, f, flex=fl, side=-1.0, twist=1.5 * ph); key_head(NC, f, 2 * ph, 2 - 6 * ph)
     plant_feet(NC, f, FEET_SEAT, 0.0)
     back_hand(f, seated_M(f, flex=fl)); knee_hand(f, None)
@@ -185,6 +185,11 @@ key_face(NORA, SIT + 30, smile=-0.8, jaw=0.15, brow=-1.0, squint=1.0)
 key_face(NORA, WD["extreme_pain"], smile=-0.9, jaw=0.55, brow=-1.0, squint=1.0)
 key_face(NORA, WD["extreme_pain"] + 40, smile=-0.8, jaw=0.20, brow=-1.0, squint=0.8)
 blinks(NORA, [SIT + 70, WD["extreme_pain"] + 60])
+
+def M_now(f):
+    fs(f); return (NORA.matrix_world @ NORA.pose.bones["root"].matrix) @ NORA.data.bones["root"].matrix_local.inverted()
+for f in range(JOLT + 24, X3 - 1, 6):
+    back_hand(f, M_now(f))
 
 # ================================================================== NORA: OR (X3..X4) lying under the drape
 OR_TOP = sc["OR_TOP"]
@@ -215,16 +220,16 @@ hitb = ray_obj(BED, (BX - 1.35, 0.75, 2.0)); BED_Z = hitb[0].z if hitb[0] is not
 PIL_Z = BED_Z + 0.10
 log("bed top", round(BED_Z, 3), "pillow", round(PIL_Z, 3))
 LIE_BED = Vector((BX - 2.22 + 0.64, 0.75, BED_Z + 0.115))
-TOSS = [WD["two_years"] - 70, WD["two_years"] - 10, WD["two_years"] + 50]
+TOSS = [X4 + 35, X4 + 80, WD["two_years"] - 20, WD["two_years"] + 35, WD["two_years"] + 90, WD["in_bed"] - 60]
 def belly_hands(f, M, lift_r=0.0):
     for s, sg in (("L", 1), ("R", -1)):
         if s == "R" and lift_r > 0: continue
-        key_hand_local(HN, s, f, M, (sg * 0.07, -0.205, 0.94 + (0.02 if s == "L" else -0.03)), (-sg * 0.9, -0.05, -0.25), (0, 1, 0),
+        key_hand_local(HN, s, f, M, (sg * 0.075, -0.205, 1.02 + (0.02 if s == "L" else -0.03)), (-sg * 0.9, -0.05, -0.25), (0, 1, 0),
                        pole_l=(sg * 0.45, 0.25, 1.0))
         apply_pose(NORA, s, "relaxed", f)
-keys_bed = [(X4 - 1, 0, (0, -4)), (TOSS[0], 6, (18, -2)), (TOSS[1], -6, (-20, -4)), (TOSS[2], 4, (10, -6)), (WD["in_bed"], 0, (-6, -8))]
+keys_bed = [(X4 - 1, 0, (0, -4)), (TOSS[0], 12, (28, -2)), (TOSS[1], -12, (-30, -4)), (TOSS[2], 10, (24, -6)), (TOSS[3], -12, (-28, -2)), (TOSS[4], 12, (26, -4)), (TOSS[5], -8, (-20, -4)), (WD["in_bed"], 0, (-6, -8))]
 for f, tw, hd_ in keys_bed:
-    M = lying(f, LIE_BED, twist=tw, head=hd_, dk=0.05); belly_hands(f, M)
+    M = lying(f, LIE_BED, twist=tw, head=hd_, dk=0.05, roll=tw * 0.5); belly_hands(f, M)
 key_face(NORA, X4, smile=-0.3, jaw=0.05, brow=-0.6, squint=0.3)
 for f in TOSS: key_face(NORA, f, smile=-0.5, jaw=0.12, brow=-0.9, squint=0.7); key_face(NORA, f + 25, smile=-0.3, jaw=0.05, brow=-0.6, squint=0.4)
 blinks(NORA, [X4 + 40, TOSS[1] + 30, WD["in_bed"] + 20])
@@ -280,7 +285,13 @@ def ease_walk(f):
     return s_
 def wpath(f): return PATH0.lerp(PATH1, ease_walk(f))
 HN.walk(wpath, lambda f: 0.0, WALK0, STOP, stride=0.72, lift=0.07, bob=0.02, lean=4.0)
-walk_arms(NC, wpath, WALK0, STOP - 4, stride=0.72)
+_d = 0.0; _prev = wpath(WALK0)
+for f in range(WALK0, STOP - 3):
+    _p = wpath(f); _d += (_p - _prev).length; _prev = _p
+    if (f - WALK0) % 4: continue
+    ph = 2 * math.pi * _d / (2 * 0.72)
+    for s_, sg in (("L", 1), ("R", -1)):
+        hang_hand(NC, s_, f, swing=-0.10 * math.sin(ph) * sg, bend=0.12, out=0.065)
 for f in range(WALK0, STOP, 12):
     key_spine(NC, f, flex=2.0, twist=3 * math.sin(f * 0.17)); key_head(NC, f, 3 * math.sin(f * 0.05), -2)
 key_face(NORA, X6, smile=0.8, jaw=0.08, brow=0.3, squint=0.2)
@@ -364,9 +375,17 @@ for f, hold in ((STOP + 2, False), (FING_UP, True), (END + 1, True)):
         hang_hand(NC, "R", f, swing=0.02, out=0.03, pose="power_fist"); hang_hand(NC, "L", f, swing=0.02, out=0.03, pose="power_fist")
     else:
         hang_hand(NC, "R", f, swing=0.05); hang_hand(NC, "L", f, swing=0.03)
+def key_fear(rig, f, amt):
+    up = Vector((0, 0, 1))
+    for s_ in "LR":
+        for bn, deg, d_ in (("oculi01." + s_, 22, up), ("oculi02." + s_, 22, up), ("orbicularis03." + s_, 7, up), ("levator05." + s_, 9, up)):
+            if bn in rig.pose.bones:
+                pb = rig.pose.bones[bn]; pb.rotation_quaternion = Quaternion().slerp(nudge_q(rig, bn, d_, deg), amt); pb.keyframe_insert("rotation_quaternion", frame=f)
+for f, amt in ((STOP - 2, 0.0), (STOP + 8, 1.0), (END - 30, 1.0), (END - 8, 0.5)):
+    key_fear(NORA, f, amt)
 # comic hold: tiny trembles, eyes darting, a held breath; a tiny relieved exhale at the end
-for i, f in enumerate(range(FING_UP + 6, END - 20, 10)):
-    key_head(NC, f, 1.2 * math.sin(i * 1.7), -8 + 0.8 * math.sin(i * 2.3))
+for i, f in enumerate(range(FING_UP + 6, END - 20, 8)):
+    key_head(NC, f, 2.0 * math.sin(i * 1.7), -8 + 1.4 * math.sin(i * 2.3))
 saccades(NC, FING_UP, END - 30, every=26, amp=(4, 9), seed=3)
 key_face(NORA, FING_UP, smile=-0.5, jaw=0.12, brow=1.0, squint=0.0)
 key_face(NORA, END - 40, smile=-0.3, jaw=0.0, brow=1.0, squint=0.0)

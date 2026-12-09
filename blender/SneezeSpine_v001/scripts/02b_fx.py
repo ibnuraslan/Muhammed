@@ -47,7 +47,7 @@ def set_hard_switch(objs, frames):
 # ================================================================== 1. the sneeze spray (slow motion, from the mouth)
 fs(1)
 eye1 = EYE(NORA, 1); hd1 = Wh(NORA, "head"); fwd1 = eye1 - hd1; fwd1.z = 0; fwd1.normalize()
-MOUTH = eye1 - Vector((0, 0, 0.062)) + fwd1 * 0.045
+MOUTH = eye1 - Vector((0, 0, 0.062)) + fwd1 * 0.085      # just in front of the lips (never inside the head)
 M_DROP = bpy.data.materials.new("M_Droplet"); M_DROP.use_nodes = True
 pd = M_DROP.node_tree.nodes["Principled BSDF"]; pd.inputs["Base Color"].default_value = (0.80, 0.93, 1.0, 1)
 pd.inputs["Roughness"].default_value = 0.04; pd.inputs["Coat Weight"].default_value = 1.0; pd.inputs["Transmission Weight"].default_value = 0.55
@@ -164,16 +164,16 @@ es = MH.inputs["Emission Strength"]; ec = MH.inputs["Emission Color"]; bc = MH.i
 key_val(es, 1, 0.0); key_val(es, WD["trapped"] - 6, 0.0)
 f = WD["trapped"]; k = 0
 while f < X2:
-    key_val(es, f, 9.0 if k % 2 == 0 else 2.0); f += 14; k += 1
+    key_val(es, f, 14.0 if k % 2 == 0 else 2.5); f += 14; k += 1
 key_val(es, X2 - 14, 6.0); key_val(es, X2, 22.0); key_val(es, X2 + 1, 4.0); key_val(es, X5, 4.0)
 f = X5 + 4; k = 0
 while f < WD["relieve"]:
-    key_val(es, f, 9.0 if k % 2 == 0 else 2.5); f += 16; k += 1
-key_val(es, WD["relieve"] + 50, 3.0); key_val(es, X6 - 16, 4.0); key_val(es, X6, 22.0)
+    key_val(es, f, 14.0 if k % 2 == 0 else 2.5); f += 16; k += 1
+key_val(es, WD["relieve"] + 50, 6.0); key_val(es, X6 - 16, 7.0); key_val(es, X6, 22.0)
 for f, c_ in ((1, (1.0, 0.05, 0.02)), (WD["relieve"], (1.0, 0.05, 0.02)), (WD["relieve"] + 50, (0.05, 0.45, 1.0))):
     ec.default_value = (*c_, 1); ec.keyframe_insert("default_value", frame=f)
-for f, c_ in ((1, (1.0, 0.82, 0.12)), (WD["trapped"], (1.0, 0.82, 0.12)), (WD["trapped"] + 20, (1.0, 0.30, 0.12)), (WD["relieve"], (1.0, 0.30, 0.12)),
-              (WD["relieve"] + 50, (0.70, 0.85, 1.0))):
+for f, c_ in ((1, (1.0, 0.82, 0.12)), (WD["trapped"], (1.0, 0.82, 0.12)), (WD["trapped"] + 14, (0.95, 0.06, 0.03)), (WD["relieve"], (0.95, 0.06, 0.03)),
+              (WD["relieve"] + 50, (0.05, 0.40, 1.0))):
     bc.default_value = (*c_, 1); bc.keyframe_insert("default_value", frame=f)
 # the cage slides in from the patient's right side into the L4-L5 space as the damaged disc gives way
 CAGE = O["SP_Cage"]; D45 = O["SP_Disc_L04_L05"]
@@ -182,7 +182,7 @@ Rc = Matrix((LA45, PO45, N45)).transposed().to_4x4()
 CAGE.matrix_world = Matrix.Identity(4); CAGE.rotation_mode = 'QUATERNION'; CAGE.rotation_quaternion = Rc.to_quaternion()
 CG = WD["cage"]
 for f, u in ((X5, 1.0), (CG - 30, 1.0), (CG + 40, 0.0), (CG + 60, 0.0)):
-    CAGE.location = C45 + PO45 * SP["ep"] * 0.05 + LA45 * (SP["el"] * 2.6 * u + 0.0); CAGE.keyframe_insert("location", frame=f)
+    CAGE.location = C45 + PO45 * SP["ep"] * 0.05 + (LA45 * 2.4 - PO45 * 1.2) * SP["el"] * u; CAGE.keyframe_insert("location", frame=f)
 vis(CAGE, 1, False); vis(CAGE, X5, True); vis(CAGE, X6, False)
 # the damaged disc shrinks away ahead of the cage (from the cage side)
 dc_ = sum((v.co for v in D45.data.vertices), Vector()) / len(D45.data.vertices)
@@ -323,7 +323,7 @@ def or_top(x, y):
     if abs(y) <= 0.28: return OR_TOP
     return OR_TOP - min(0.40, (abs(y) - 0.28) * 3.0)
 M_DRAPE = fabric("M_Drape", (0.0, 0.38, 0.52), scale=700, bump=0.15)
-DR = drape("OR_Drape", X3 + 40, [NB, SUIT], neck_or.x - 0.01, feet_or.x + 0.30, -0.42, 0.42, or_top, 0.035, M_DRAPE)
+DR = drape("OR_Drape", X3 + 40, [NB, SUIT, O["Nora.shoes01"]], neck_or.x - 0.01, feet_or.x + 0.30, -0.42, 0.42, or_top, 0.035, M_DRAPE)
 to_col(DR, bpy.data.collections["OR"])
 vis(DR, 1, True)
 # bed duvet: from the chest down, over the mattress, hanging over the sides; the arms are left out (they lie on it)
@@ -331,7 +331,7 @@ fs(X4 + 20)
 def bed_top(x, y):
     d = max(abs(y - 0.75) - 0.82, x - (BX - 0.45), 0.0)
     return BED_Z - min(0.38, d * 3.0)
-ch_ = Wh(NORA, "spine01")
+ch_ = Wh(NORA, "spine04")          # the duvet starts at the waist; her arms rest on top of her, uncovered
 NBC = NB.copy(); NBC.data = NB.data.copy(); NBC.name = "TMP_NoArms"; sc.collection.objects.link(NBC)
 db = dom_bones(NB, NORA)
 bm = bmesh.new(); bm.from_mesh(NBC.data)
@@ -340,14 +340,14 @@ bmesh.ops.delete(bm, geom=kill, context='VERTS'); bm.to_mesh(NBC.data); bm.free(
 for m in list(NBC.modifiers):
     if m.type != 'ARMATURE': NBC.modifiers.remove(m)
 M_DUVET = fabric("M_Duvet", (0.98, 0.70, 0.10), scale=500, bump=0.2)
-DU = drape("BED_Duvet", X4 + 20, [NBC], ch_.x + 0.02, BX - 0.33, 0.75 - 1.05, 0.75 + 1.05, bed_top, 0.045, M_DUVET, res=0.02)
+DU = drape("BED_Duvet", X4 + 20, [NBC, O["Nora.shoes01"]], ch_.x + 0.02, BX - 0.33, 0.75 - 1.05, 0.75 + 1.05, bed_top, 0.045, M_DUVET, res=0.02)
 bpy.data.objects.remove(NBC, do_unlink=True)
 to_col(DU, bpy.data.collections["BED"])
 # re-seat the belly hands ON the duvet (raycast its top surface), keeping their body-frame orientation
-bvd = world_bvh(DU)
+bvd = None
 for f, tw, hd_ in keys_bed:
     for s in ("L", "R"):
-        fs(f); wr = Wh(NORA, "wrist." + s); hh = bvd.ray_cast(wr + Vector((0, 0, 0.5)), Vector((0, 0, -1)), 1.5)
+        fs(f); wr = Wh(NORA, "wrist." + s); hh = eval_tris([NB, SUIT]).ray_cast(wr.lerp(Wh(NORA, "finger3-1." + s), 0.6) + Vector((0, 0, 0.5)), Vector((0, 0, -1)), 1.5)
         if hh[0] is None: continue
         pc_ = Wh(NORA, "wrist." + s).lerp(Wh(NORA, "finger3-1." + s), 0.6)
         M_ = W_ = None
@@ -358,7 +358,7 @@ for f, tw, hd_ in keys_bed:
 
 # ================================================================== 5. bedroom time-lapse (two years) + hallucination
 WL = O["BED_WindowLight"].data; SKYE = bpy.data.materials["M_BedSky"].node_tree.nodes["Emission"]
-DAY, NIGHT = ((1.0, 0.92, 0.78), 900, (0.35, 0.70, 1.0), 2.0), ((0.35, 0.45, 1.0), 120, (0.02, 0.04, 0.20), 0.6)
+DAY, NIGHT = ((1.0, 0.92, 0.78), 1500, (0.35, 0.70, 1.0), 2.5), ((0.30, 0.40, 1.0), 40, (0.01, 0.02, 0.12), 0.4)
 cyc = [X4, (X4 + WD["in_bed"]) // 2]
 span = WD["in_bed"] - X4
 for i in range(7):
@@ -366,6 +366,7 @@ for i in range(7):
     WL.color = st[0]; WL.energy = st[1]; WL.keyframe_insert("color", frame=f); WL.keyframe_insert("energy", frame=f)
     SKYE.inputs["Color"].default_value = (*st[2], 1); SKYE.inputs["Color"].keyframe_insert("default_value", frame=f)
     SKYE.inputs["Strength"].default_value = st[3]; SKYE.inputs["Strength"].keyframe_insert("default_value", frame=f)
+    bfl = O["BED_Fill"].data; bfl.energy = 300 if i % 2 == 0 else 110; bfl.keyframe_insert("energy", frame=f)
 LEAF = bpy.data.materials.get("M_MapleLeaf")
 if LEAF and "SEASON" in LEAF.node_tree.nodes:
     hs = LEAF.node_tree.nodes["SEASON"]
@@ -391,7 +392,7 @@ for mn in ("M_Headboard",):
 lm_ = O["BED_PrintLogo"].data.materials[0]; ntl = lm_.node_tree; prl = ntl.nodes["Principled BSDF"]
 al_src = prl.inputs["Alpha"].links[0].from_socket
 mfade = ntl.nodes.new("ShaderNodeMath"); mfade.operation = 'MULTIPLY'; ntl.links.new(al_src, mfade.inputs[0]); ntl.links.new(mfade.outputs[0], prl.inputs["Alpha"])
-for f, v in ((1, 1.0), (HL0 - 30, 1.0), (HL0 + 5, 0.0)): key_val(mfade.inputs[1], f, v)
+for f, v in ((1, 1.0), (WD["in_bed"] - 110, 1.0), (WD["in_bed"] - 80, 0.0)): key_val(mfade.inputs[1], f, v)
 hbm = O["BED_Headboard"].modifiers.new("sub", 'SUBSURF'); hbm.subdivision_type = 'SIMPLE'; hbm.levels = 0; hbm.render_levels = 4
 BW = bpy.data.materials["M_BedWall"].node_tree.nodes
 for f, mixv, hue in ((1, 0.0, 0.5), (HL0, 0.0, 0.5), (HL0 + 30, 0.75, 0.62), (HL0 + 60, 0.9, 0.85), (X5, 0.95, 1.0)):
@@ -422,7 +423,7 @@ fs(TW); face_tw = EYE(NORA, TW) - Vector((0, 0, 0.05)) + Vector((0, -0.10, 0))
 src = Vector((-1.15, face_tw.y - 1.6, 0.28))
 rr = random.Random(9)
 for i, o in enumerate(O[n] for n in sorted(x.name for x in O if x.name.startswith("PARK_Seed"))):
-    off = Vector((rr.uniform(-0.12, 0.12), rr.uniform(-0.25, 0.25), rr.uniform(-0.10, 0.10)))
+    off = Vector((rr.uniform(-0.30, 0.30), rr.uniform(-0.45, 0.45), rr.uniform(-0.22, 0.22)))
     t0 = TW - 90 + rr.randint(-10, 10)
     pts = [(t0, src + off * 0.2), (TW - 30, src.lerp(face_tw, 0.55) + off + Vector((0, 0, 0.35))), (TW, face_tw + off * 0.6 + Vector((0.06, 0, 0))),
            (TW + 60, face_tw + Vector((0.9, -0.6, 0.35)) + off * 1.6), (END, face_tw + Vector((2.6, -1.8, 1.2)) + off * 2.5)]
