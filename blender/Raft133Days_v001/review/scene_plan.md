@@ -52,3 +52,11 @@ block so it can be retimed per beat when the client VO arrives (`beats.json`).
 - No camera through bodies, the canvas or the mast; through-moves go only through the water surface (camera never sits in the
   surface for more than 2 frames, no murky frames).
 - No on-screen text: the day count is shown by scratched tally marks only.
+
+## Blocking board (`review/blocking_board.jpg`, 270×480, frames 60 · 300 · 534 · 822 · 925 · 1406 · 1669 · 1944 · 2144 · 2480 · 2800 · 3215)
+First blocking pass of the whole film: the camera path, every beat's action and all assets are in.
+Known blocking faults (fixing now, before the preview):
+- 60/300 opening macro: the forearms cross in front of the lens and the torch is hidden. The hands and torch are being re-staged lower and to the side.
+- 822 the tuna strike is too close and blurred (the camera is pulled back). 925 the tuna lies belly-to-camera and reads pale (turn it so the blue back shows).
+- 1406 the hands don't wrap the gull yet. 2144 the water tin isn't in his hand yet (the grip bake is being fixed).
+- 2480 the explosion is blown out white (lower the fire emission, darker night sea).
