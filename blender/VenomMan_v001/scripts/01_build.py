@@ -168,9 +168,11 @@ def emis(name, c, s):
     return m
 
 def glass(name, tint=(0.9, 0.97, 1.0), rough=0.03, alpha=0.04):
+    """bright, clear stylised glass: thin and see-through (no dark refraction inside jars and barrels), glossy highlights"""
     m = bpy.data.materials.new(name); m.use_nodes = True; p = m.node_tree.nodes["Principled BSDF"]
     p.inputs["Base Color"].default_value = (*tint, 1); p.inputs["Roughness"].default_value = rough
-    p.inputs["Transmission Weight"].default_value = 1.0; p.inputs["IOR"].default_value = 1.45
+    p.inputs["Transmission Weight"].default_value = 1.0; p.inputs["IOR"].default_value = 1.05
+    p.inputs["Coat Weight"].default_value = 0.6; p.inputs["Coat IOR"].default_value = 1.5
     return m
 def glass_old(name, tint=(0.9, 0.97, 1.0), rough=0.05, alpha=0.04):
     """clear glass that reads as glass without caustic darkness: thin glossy coat over transparency"""
@@ -198,7 +200,7 @@ M_WHITE = mat("M_White", (0.85, 0.86, 0.88), rough=0.35, coat=0.2)
 M_RED = mat("M_Red", (0.70, 0.03, 0.02), rough=0.35, coat=0.3)
 M_GLASS = glass("M_Glass")
 M_MEMBRANE = mat("M_Membrane", (0.92, 0.88, 0.70), rough=0.45, sss=0.2)
-M_VENOM = mat("M_Venom", (0.95, 0.75, 0.05), rough=0.08, emit=((1.0, 0.75, 0.05), 0.6))
+M_VENOM = mat("M_Venom", (0.95, 0.75, 0.05), rough=0.08, emit=((1.0, 0.75, 0.05), 1.5))
 M_VENOMGLOW = emis("M_VenomGlow", (0.85, 1.0, 0.15), 4.0)
 M_RUBBER = mat("M_Rubber", (0.80, 0.08, 0.04), rough=0.6)
 M_SOIL = noisy("M_Soil", (0.12, 0.06, 0.02), (0.22, 0.12, 0.05), scale=30, rough=0.95, bump=0.4)
@@ -268,7 +270,7 @@ tp.append(box("t", (1.6, 0.03, 0.08), (0, -0.40, TT - 0.09), M_TABLE, bevel=0.00
 tp.append(box("t", (1.6, 0.03, 0.08), (0, 0.40, TT - 0.09), M_TABLE, bevel=0.003))
 TABLE = join(tp, "ROOM_Table"); to_col(TABLE, C_ROOM)
 # a green cutting mat (where the jar and the tray stand)
-mt = box("ROOM_Mat", (1.1, 0.55, 0.004), (-0.1, -0.08, TT + 0.002), mat("M_Mat", (0.03, 0.06, 0.12), rough=0.6), bevel=0.002); to_col(mt, C_ROOM)
+mt = box("ROOM_Mat", (1.1, 0.55, 0.004), (-0.1, -0.08, TT + 0.002), mat("M_Mat", (0.10, 0.38, 0.80), rough=0.6), bevel=0.002); to_col(mt, C_ROOM)
 # back counter with three terrariums (lit, plants inside)
 ct = box("ROOM_Counter", (5.2, 0.6, 0.95), (0, 1.95, 0.475), M_COUNTER, bevel=0.01); to_col(ct, C_ROOM)
 M_TERRA_LIGHT = emis("M_TerraLight", (1.0, 0.92, 0.7), 6.0)
@@ -349,7 +351,7 @@ jar = lathe("ROOM_Jar", [(0.0, 0.0), (0.050, 0.0), (0.053, 0.004), (0.053, 0.095
                          (0.049, 0.118), (0.049, 0.110), (0.046, 0.102), (0.048, 0.006), (0.0, 0.006)], M_GLASS, c=C_PROP)
 jar.location = JAR
 mem = lathe("ROOM_JarMembrane", [(0.0, 0.1215), (0.040, 0.121), (0.055, 0.1195), (0.057, 0.114), (0.056, 0.108)], M_MEMBRANE, c=C_PROP)
-mem.location = JAR
+mem.location = JAR; mem.visible_shadow = False
 rim = lathe("ROOM_JarRim", [(0.056, 0.106), (0.059, 0.107), (0.059, 0.118), (0.056, 0.119)], M_RED, c=C_PROP); rim.location = JAR
 pool = lathe("ROOM_VenomPool", [(0.0, 0.0065), (0.0455, 0.0065), (0.0455, 0.016), (0.0, 0.0175)], M_VENOM, c=C_PROP)
 pool.location = JAR

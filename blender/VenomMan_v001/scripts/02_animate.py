@@ -40,6 +40,32 @@ MR, RR = CTRL["Man"], CTRL["Res"]
 HM, HR = Human(MR), Human(RR)
 HUM = {"Man": HM, "Res": HR}
 exec(open(HERE + "/lib_story.py").read())
+# sculpted smile shape keys (mouth corners up and back, cheeks lifted): the face-bone smile alone barely reads
+SMILE = {}
+def add_smile(body, corner):
+    if not body.data.shape_keys: body.shape_key_add(name="Basis")
+    sk = body.shape_key_add(name="smile")
+    for sx in (1, -1):
+        c = Vector((corner[0] * sx, corner[1], corner[2])); ch = c + Vector((0.014 * sx, 0.004, 0.020))
+        for v in body.data.vertices:
+            co = v.co
+            if co.y > c.y + 0.03: continue
+            d = (co - c).length
+            if d < 0.026:
+                w = (1 - d / 0.026) ** 2
+                sk.data[v.index].co = sk.data[v.index].co + Vector((0.0022 * sx, 0.0035, 0.0050)) * w
+            d2 = (co - ch).length
+            if d2 < 0.028:
+                w = (1 - d2 / 0.028) ** 2
+                sk.data[v.index].co = sk.data[v.index].co + Vector((0.0, -0.0010, 0.0030)) * w
+    SMILE[body.name] = sk
+add_smile(O["Man.body"], (0.025, -0.148, 1.572)); add_smile(O["Res.body"], (0.023, -0.130, 1.423))
+_key_face0 = key_face
+def key_face(rig, f, smile=0.0, jaw=0.0, brow=0.0, squint=0.0, pucker=0.0):
+    _key_face0(rig, f, smile=smile, jaw=jaw, brow=brow, squint=squint, pucker=pucker)
+    sk = SMILE.get(rig.name + ".body")
+    if sk is not None:
+        sk.value = max(0.0, smile); sk.keyframe_insert("value", frame=f)
 
 def to_col(o, c):
     for cc in list(o.users_collection): cc.objects.unlink(o)
@@ -519,7 +545,7 @@ for nm, fb in BITES:
     key_face(MAN, fb + 48, smile=0.45, brow=0.25, squint=0.0)
 key_face(MAN, SHRUG + 18, smile=1.0, brow=1.0); key_face(MAN, SHRUG + 60, smile=0.9, brow=0.6); key_face(MAN, B[10] + 30, smile=0.7, brow=0.3)
 blinks(MAN, [D0 + 20, B[8] + 100, B[9] + 20, SHRUG + 60, B[10] - 20])
-for f_, tgt in ((D0, ARM_W + P(0.3, -0.5, -0.4)), (B[8] + 30, ARM_W), (B[8] + 130, ARM_W + P(0, -0.2, 0)), (B[9] + 50, ARM_W + P(-0.2, -0.1, -0.1)),
+for f_, tgt in ((D0, ARM_W + P(0.3, -0.8, 0.0)), (B[8] + 30, ARM_W + P(0.2, -0.6, 0.05)), (B[8] + 130, ARM_W + P(0, -0.7, 0.05)), (B[9] + 50, ARM_W + P(-0.3, -0.6, 0.0)),
                 (SHRUG, P(CRATE.x - 0.5, CRATE.y - 2.5, 1.0)), (B[10] + 30, P(CRATE.x - 0.3, CRATE.y - 2.5, 1.0))):
     look_at(MR, f_, tgt, limit=(60, 45))
 # snakes in the yard
@@ -709,6 +735,13 @@ for r in (MAN, RES):
     n = quat_continuity(r); log("quat continuity", r.name, n)
 
 exec(open(HERE + "/02c_camera.py").read())
+# event frames for the SFX bed (sfx.py)
+EV = {"end": END, "strike": [1], "membrane": [10], "drops": [16 + 13 * k + 12 for k in range(4)], "flash": [TA, TB, TC, TD, TE],
+      "vessel": [[TA, TB], [TD, TE]], "catch": sorted(CATCH.values()), "inject": [B[2] + 70] + [c0 + cf(130) for c0 in CYC],
+      "pages": [B[6] + 10 + k * 22 for k in range(11)], "counter": [N0, N1], "draw": [c0 + cf(25) for c0 in CYC],
+      "bites": [fb for nm, fb in BITES], "rattle": [D0, B[10]], "shrug": SHRUG, "yard": [TC, TD], "lab": [TE, END],
+      "shield": [G0, G1], "room": [1, TA, TB, TC], "cobra_hiss": [100, 220, B[2] + 30]}
+json.dump(EV, open(os.path.splitext(OUT)[0] + "_events.json", "w"))
 sc.frame_set(1)
 json.dump(LOG, open(os.path.splitext(OUT)[0] + "_log.json", "w"), indent=0)
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
