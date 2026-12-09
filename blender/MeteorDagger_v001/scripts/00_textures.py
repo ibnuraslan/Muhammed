@@ -26,7 +26,7 @@ job("male_casualsuit01", [(lambda u, v: (u > 0.40) & (u < 0.73) & (v < 0.95), (0
                           (lambda u, v: ~((u > 0.40) & (u < 0.73)) & ~((u < 0.32) & (v < 0.30)) & ~((u > 0.70) & (v < 0.18)), (0.93, 0.89, 0.80), 3)],
     "arch_suit_diffuse.png")
 # smith: linen tunic and linen trousers (MakeHuman print removed by the blurred luminance)
-job("male_casualsuit06", [(lambda u, v: v < 0.44, (0.95, 0.90, 0.78), 40), (lambda u, v: v >= 0.44, (0.86, 0.78, 0.62), None)],
+job("male_casualsuit06", [(lambda u, v: v < 0.44, (0.95, 0.90, 0.78), 40), (lambda u, v: v >= 0.44, (0.16, 0.22, 0.42), None)],
     "smith_suit_diffuse.png")
 # scientist: white top (print removed), navy trousers
 job("female_casualsuit01", [(lambda u, v: (v < 0.47) | ((u > 0.68) & (v > 0.55)), (0.95, 0.96, 0.98), 40),

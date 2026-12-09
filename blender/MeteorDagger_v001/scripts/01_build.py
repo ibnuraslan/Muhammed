@@ -154,7 +154,7 @@ def screen_mat():
     sl = M_('LESS_THAN', M_('ABSOLUTE', M_('SUBTRACT', sep.outputs[0], rv.outputs[0]).outputs[0]).outputs[0], None, vb=0.012)
     c3 = N.new("ShaderNodeMix"); c3.data_type = 'RGBA'; L.new(sl.outputs[0], c3.inputs["Factor"]); L.new(c2.outputs["Result"], c3.inputs["A"]); c3.inputs["B"].default_value = (0.3, 1.0, 0.5, 1)
     L.new(c3.outputs["Result"], p.inputs["Base Color"]); L.new(c3.outputs["Result"], p.inputs["Emission Color"])
-    p.inputs["Emission Strength"].default_value = 2.2
+    p.inputs["Emission Strength"].default_value = 1.1
     return m
 M_SCREEN = screen_mat()
 
@@ -288,6 +288,7 @@ light("T_Rim", 'AREA', (0.5, 1.8, 2.6), 60, (0.65, 0.75, 1.0), T, size=1.5, rot=
 V = "Valley"
 def dunes(x, y):
     d = math.hypot(x, y); k = min(1.0, max(0.0, (d - 12) / 25))
+    dw = math.hypot(x - 26.0, y + 24.0); k *= min(1.0, max(0.0, (dw - 7) / 12))
     h = 1.6 * math.sin(x * 0.045 + 1.3) * math.cos(y * 0.037) + 0.8 * math.sin(x * 0.11 + y * 0.07) + 0.3 * math.sin(x * 0.31 - y * 0.23)
     return GZ + k * h - (0.0 if d > 3.8 else 0.0)
 grid("V_Ground", 160, 160, 700, 700, dunes, M_SAND, V)
@@ -388,7 +389,7 @@ for i in range(3):
 C("W_GoldBowl", 0.09, 0.05, (WX - 1.25, WY + 1.8, TZ + 0.025), M_GOLD, W, bevel=0.02)
 B("W_Cloth", (0.5, 0.26, 0.006), (WX - 1.75, WY + 1.45, TZ + 0.003), M_LINEN, W, bevel=0.002)
 DAG_W = instance(DAG, "Dagger_Workshop", (WX - 1.75, WY + 1.45, TZ + 0.022), (0, 0, R_(8)), c=W)
-light("W_Fill", 'AREA', (WX - 1, WY - 3, GZ + 2.4), 900, (1.0, 0.85, 0.65), W, size=3.0, rot=(R_(60), 0, 0))
+light("W_Fill", 'AREA', (WX - 1, WY - 3, GZ + 2.4), 300, (1.0, 0.85, 0.65), W, size=3.0, rot=(R_(60), 0, 0))
 
 # ================================================================== MUSEUM (x = 300)
 MU = "Museum"; MX = 300.0
@@ -462,7 +463,7 @@ METEOR.location = (SX, 0, 0)
 # cut one face flat and give it the polished, etched Widmanstaetten face
 bm = bmesh.new(); bm.from_mesh(METEOR.data)
 bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4)
-res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, -0.22, 0)), plane_no=Vector((0, -1, 0)), clear_outer=True)
+res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, -0.30, 0)), plane_no=Vector((0, -1, 0)), clear_outer=True)
 bnd = [e for e in bm.edges if e.is_boundary]
 ff = bmesh.ops.holes_fill(bm, edges=bnd, sides=0)
 print("METEOR cut faces", len(ff.get("faces", [])), "boundary edges", len(bnd))

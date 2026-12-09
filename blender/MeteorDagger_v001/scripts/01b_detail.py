@@ -84,6 +84,8 @@ def wall_mat(name, ax):
 M_WALLX = wall_mat("TombPaintedX", 0); M_WALLY = wall_mat("TombPaintedY", 1)
 M_WALLP = M_WALLX
 M_CEIL = img_mat("TombStars", os.path.join(TEX, "tomb_ceiling.png"), rough=0.7, uvscale=(3, 2))
+_N = M_CEIL.node_tree.nodes; _tc = [n for n in _N if n.type == 'TEX_COORD'][0]; _mp = [n for n in _N if n.type == 'MAPPING'][0]
+M_CEIL.node_tree.links.new(_tc.outputs["Generated"], _mp.inputs["Vector"])
 M_REL = img_mat("SarcoRelief", os.path.join(TEX, "sarco_relief.png"), rough=0.45, hpath=os.path.join(TEX, "sarco_relief_h.png"), bump=0.5)
 for n in ("T_WallN", "T_WallS"): setmat(O[n], M_WALLX)
 for n in ("T_WallE", "T_WallW"): setmat(O[n], M_WALLY)
@@ -164,7 +166,7 @@ for i, dy in enumerate((-0.006, 0.006)):
 C("W_TongPin", 0.012, 0.03, (0.09, 0, 0.01), M_IRONT, "Workshop").parent = tong
 O["W_TongPin"].location = (0.09, 0, 0.01)
 # placed in stage B (it depends on the work blade and the smith's reach)
-kl = light("W_Key", 'AREA', (WX - 1.2, WY - 0.6, GZ + 2.4), 1200, (1.0, 0.88, 0.7), "Workshop", size=1.5); aim(kl, (WX - 1.9, WY + 1.6, GZ + 0.8))
+kl = light("W_Key", 'AREA', (WX - 1.2, WY - 0.6, GZ + 2.4), 350, (1.0, 0.88, 0.7), "Workshop", size=1.5); aim(kl, (WX - 1.9, WY + 1.6, GZ + 0.8))
 # forge smoke: a small low-density volume above the coals (natural volumetric)
 bpy.ops.mesh.primitive_cylinder_add(radius=0.45, depth=2.0, location=(WX + 1.6, WY + 1.8, GZ + 1.7)); sm = bpy.context.active_object; sm.name = "W_Smoke"
 ms = bpy.data.materials.new("ForgeSmoke"); ms.use_nodes = True; N = ms.node_tree.nodes; L = ms.node_tree.links; N.remove(N["Principled BSDF"])
@@ -180,12 +182,23 @@ for i in range(4):
     v = O["LotusVase"].copy(); v.name = "W_Jar%d" % i; col("Workshop").objects.link(v)
     v.location = (WX + 2.2 + 0.32 * (i % 2), WY + 2.4 - 0.4 * (i // 2), GZ + 0.16); v.scale = (1.2,) * 3
 
+TZ = GZ + 0.75
+for i, (dx, dy, rz, src, sc_) in enumerate(((-0.55, 0.15, 30, "Scarab", 1.4), (-0.25, 0.22, -20, "Scarab", 1.1), (0.25, 0.2, 75, "Khopesh", 0.8),
+                                             (0.5, -0.12, 10, "LotusVase", 0.8), (-0.6, -0.15, 0, "LotusVase", 0.6))):
+    o = O[src].copy(); o.name = "W_Extra%d" % i; col("Workshop").objects.link(o); o.scale = (sc_,) * 3
+    o.location = (WX - 1.9 + dx, WY + 1.6 + dy, TZ + o.dimensions.z * sc_ / 2 * (0 if src == "Scarab" else 1) + 0.012); o.rotation_euler = ((R_(90) if src == "Scarab" else 0), 0, R_(rz))
+for i in range(4):
+    C("W_GoldCup%d" % i, 0.05, 0.12, (WX - 2.45 + 0.28 * i, WY + 1.88, TZ + 0.06), mat("GoldCup", (1.0, 0.68, 0.18), rough=0.2, metal=1.0), "Workshop", bevel=0.01)
 # ================================================================== MUSEUM: gallery room, glass case, framed paintings, spots
 MX = 300.0
 setmat(O["M_Floor"], pbr("GalleryFloor", "brown_planks_05", scale=0.9, tint=(0.9, 0.62, 0.42), sat=1.2, bump=0.15))
 gl = bpy.data.materials.new("CaseGlass"); gl.use_nodes = True; pg = gl.node_tree.nodes["Principled BSDF"]
 pg.inputs["Transmission Weight"].default_value = 1.0; pg.inputs["Roughness"].default_value = 0.02; pg.inputs["IOR"].default_value = 1.45
 pg.inputs["Base Color"].default_value = (0.95, 1.0, 1.0, 1)
+gN = gl.node_tree.nodes; gL = gl.node_tree.links; gN.remove(pg)
+gt_ = gN.new("ShaderNodeBsdfTransparent"); gg_ = gN.new("ShaderNodeBsdfGlossy"); gg_.inputs["Roughness"].default_value = 0.05
+gf_ = gN.new("ShaderNodeLayerWeight"); gf_.inputs["Blend"].default_value = 0.12; gm_ = gN.new("ShaderNodeMixShader")
+gL.new(gf_.outputs["Fresnel"], gm_.inputs["Fac"]); gL.new(gt_.outputs[0], gm_.inputs[1]); gL.new(gg_.outputs[0], gm_.inputs[2]); gL.new(gm_.outputs[0], gN["Material Output"].inputs["Surface"])
 # glass case on the plinth (open-top frame with glass walls), brass frame
 M_BRASS = mat("Brass", (0.95, 0.70, 0.30), rough=0.25, metal=1.0)
 cz = 1.05 + 0.20
@@ -261,7 +274,7 @@ for f_ in atm.data.polygons: f_.use_smooth = True
 atm.location = E.location
 ma = bpy.data.materials.new("AtmoMat"); ma.use_nodes = True; N = ma.node_tree.nodes; L = ma.node_tree.links; N.clear()
 lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.55
-em_ = N.new("ShaderNodeEmission"); em_.inputs["Color"].default_value = (0.25, 0.55, 1.0, 1); em_.inputs["Strength"].default_value = 2.0
+em_ = N.new("ShaderNodeEmission"); em_.inputs["Color"].default_value = (0.25, 0.55, 1.0, 1); em_.inputs["Strength"].default_value = 0.8
 tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader"); pw = N.new("ShaderNodeMath"); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.5
 L.new(lw.outputs["Facing"], pw.inputs[0]); L.new(pw.outputs[0], mx.inputs["Fac"]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em_.outputs[0], mx.inputs[2])
 out_ = N.new("ShaderNodeOutputMaterial"); L.new(mx.outputs[0], out_.inputs["Surface"]); setmat(atm, ma); atm.visible_shadow = False
@@ -285,7 +298,7 @@ for i in range(6):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0, location=(0, 0, -100)); pl = bpy.context.active_object; pl.name = "V_Plume%d" % i
     setmat(pl, DUSTM); d2 = pl.modifiers.new("lumpy", 'DISPLACE'); d2.texture = bpy.data.textures["dusttex"]; d2.strength = 0.5
     bpy.ops.object.shade_smooth(); to_col(pl, "Valley")
-cb = O["V_CraterRim"]; cb.scale = (1, 1, 0.5)
+cb = O["V_CraterRim"]; cb.scale = (1, 1, 0.3); setmat(cb, M_CLIFFP)
 glow = bpy.data.objects.new("V_CraterGlow", bpy.data.meshes.new("CraterGlow")); col("Valley").objects.link(glow)
 bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=32, radius=3.5); bm.to_mesh(glow.data); bm.free()
 setmat(glow, emis("CraterHot", (1.0, 0.35, 0.05), 6.0)); glow.location = (0, 0, -100)
@@ -315,10 +328,10 @@ def bands(rot, scale, dist):
     mp = N.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = rot; L.new(tc.outputs["Object"], mp.inputs["Vector"])
     w = N.new("ShaderNodeTexWave"); w.wave_type = 'BANDS'; w.bands_direction = 'Z'; w.wave_profile = 'SAW'; w.inputs["Scale"].default_value = scale
     w.inputs["Distortion"].default_value = dist; w.inputs["Detail"].default_value = 2; L.new(mp.outputs["Vector"], w.inputs["Vector"]); return w
-w1 = bands((R_(8), R_(6), 0), 16, 0.8); w2 = bands((R_(-35), R_(20), 0), 9, 0.6)
-mxw = N.new("ShaderNodeMath"); mxw.operation = 'MINIMUM'; L.new(w1.outputs["Fac"], mxw.inputs[0]); L.new(w2.outputs["Fac"], mxw.inputs[1])
+w1 = bands((R_(4), R_(3), 0), 22, 0.4); w2 = bands((R_(-35), R_(20), 0), 9, 0.6)
+mxw = N.new("ShaderNodeMath"); mxw.operation = 'MINIMUM'; L.new(w1.outputs["Fac"], mxw.inputs[0]); mxw.inputs[1].default_value = 1.0
 dirt = N.new("ShaderNodeTexNoise"); dirt.inputs["Scale"].default_value = 9; dirt.inputs["Detail"].default_value = 6; L.new(tc.outputs["Object"], dirt.inputs["Vector"])
-cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.30, 0.18, 0.08, 1); cr.color_ramp.elements[1].color = (0.74, 0.58, 0.36, 1); cr.color_ramp.elements[0].position = 0.05; cr.color_ramp.elements[1].position = 0.35
+cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.30, 0.19, 0.09, 1); cr.color_ramp.elements[1].color = (0.62, 0.47, 0.28, 1); cr.color_ramp.elements[0].position = 0.02; cr.color_ramp.elements[1].position = 0.12
 L.new(mxw.outputs[0], cr.inputs["Fac"])
 dm = N.new("ShaderNodeMix"); dm.data_type = 'RGBA'; dm.blend_type = 'MULTIPLY'; L.new(cr.outputs["Color"], dm.inputs["A"])
 dr = N.new("ShaderNodeValToRGB"); dr.color_ramp.elements[0].color = (0.62, 0.50, 0.38, 1); dr.color_ramp.elements[1].color = (1, 1, 1, 1); L.new(dirt.outputs["Fac"], dr.inputs["Fac"])
@@ -355,7 +368,7 @@ def core_mat():
     for n in m.node_tree.nodes:
         if n.type == 'VALTORGB':
             n.color_ramp.elements[0].color = (1.0, 1.0, 0.85, 1); n.color_ramp.elements[1].color = (1.0, 0.35, 0.02, 1); n.color_ramp.elements[2].color = (1.0, 0.8, 0.3, 1)
-        if n.type == 'EMISSION': n.inputs["Strength"].default_value = 5.0
+        if n.type == 'EMISSION': n.inputs["Strength"].default_value = 7.0
     return m
 CORE = core_mat()
 def smoke_mat():
@@ -377,24 +390,25 @@ for base in ("S_Trail", "V_FallTrail"):
     dm = t.modifiers.new("lick", 'DISPLACE'); tx = bpy.data.textures.new(base + "_lick", 'CLOUDS'); tx.noise_scale = 0.35; dm.texture = tx; dm.strength = 0.35
     core = t.copy(); core.data = t.data; core.name = base + "_Core"; col(t.users_collection[0].name).objects.link(core); core.data = t.data.copy(); setmat(core, CORE)
     core.modifiers.clear(); core.scale = (0.45, 0.45, 0.6)
-    smk = t.copy(); smk.name = base + "_Smoke"; col(t.users_collection[0].name).objects.link(smk); smk.data = t.data.copy(); setmat(smk, SMK)
-    for v in smk.data.vertices: v.co.z = v.co.z * 2.2 + 6.0
-    smk.scale = (1.6, 1.6, 1.0); smk.visible_shadow = False; core.visible_shadow = False
+    core.visible_shadow = False
 # ---- dark dust plume: a local noise-displaced volume
 bpy.ops.mesh.primitive_cube_add(size=2, location=(0, 0, -100)); vp = bpy.context.active_object; vp.name = "V_DustVolume"; to_col(vp, "Valley")
 mv = bpy.data.materials.new("DustPlumeVol"); mv.use_nodes = True; N = mv.node_tree.nodes; L = mv.node_tree.links; N.remove(N["Principled BSDF"])
-vol = N.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (0.32, 0.20, 0.12, 1)
+vol = N.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (0.80, 0.55, 0.34, 1)
 tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.name = "Flicker"; L.new(tc.outputs["Object"], mp.inputs["Vector"])
 nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.2; nz.inputs["Detail"].default_value = 6; L.new(mp.outputs["Vector"], nz.inputs["Vector"])
 ln = N.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; L.new(tc.outputs["Object"], ln.inputs[0])
 fo = N.new("ShaderNodeMapRange"); fo.inputs["From Min"].default_value = 0.55; fo.inputs["From Max"].default_value = 1.0; fo.inputs["To Min"].default_value = 1.0; fo.inputs["To Max"].default_value = 0.0
 L.new(ln.outputs["Value"], fo.inputs["Value"])
-dn = N.new("ShaderNodeMapRange"); dn.inputs["From Min"].default_value = 0.42; dn.inputs["From Max"].default_value = 0.65; dn.inputs["To Max"].default_value = 4.0; L.new(nz.outputs["Fac"], dn.inputs["Value"])
+dn = N.new("ShaderNodeMapRange"); dn.inputs["From Min"].default_value = 0.42; dn.inputs["From Max"].default_value = 0.65; dn.inputs["To Max"].default_value = 0.9; L.new(nz.outputs["Fac"], dn.inputs["Value"])
 mu = N.new("ShaderNodeMath"); mu.operation = 'MULTIPLY'; L.new(dn.outputs[0], mu.inputs[0]); L.new(fo.outputs[0], mu.inputs[1]); L.new(mu.outputs[0], vol.inputs["Density"])
-vol.inputs["Emission Color"].default_value = (1.0, 0.35, 0.05, 1); vol.inputs["Emission Strength"].default_value = 0.0
+NODE_MU = mu
+vol.inputs["Color"].default_value = (1.0, 0.86, 0.66, 1); vol.inputs["Emission Color"].default_value = (0.9, 0.62, 0.36, 1)
+em_k = N.new("ShaderNodeMath"); em_k.operation = 'MULTIPLY'; em_k.inputs[1].default_value = 0.25
+L.new(NODE_MU.outputs[0], em_k.inputs[0]); L.new(em_k.outputs[0], vol.inputs["Emission Strength"])
 L.new(vol.outputs[0], N["Material Output"].inputs["Volume"]); setmat(vp, mv); vp.visible_shadow = True
 # hero light for the iron dagger on the bronze table, gleam light for the gold mask (aimed in stage B)
-hl = light("W_DaggerHero", 'SPOT', (WX - 1.75, WY + 0.9, GZ + 1.9), 120, (0.85, 0.92, 1.0), "Workshop", size=0.05); hl.data.spot_size = R_(18)
+hl = light("W_DaggerHero", 'SPOT', (WX - 1.75, WY + 0.9, GZ + 1.9), 250, (0.85, 0.92, 1.0), "Workshop", size=0.05); hl.data.spot_size = R_(18)
 aim(hl, (WX - 1.75, WY + 1.45, GZ + 0.78))
 light("T_MaskGleam", 'POINT', (-1.0, 0.45, 1.45), 25, (1.0, 0.75, 0.4), "Tomb", size=0.05)
 # night: brighter stars and shooting star
@@ -402,3 +416,4 @@ for n in bpy.data.materials["ShootTail"].node_tree.nodes:
     if n.type == 'EMISSION': n.inputs["Strength"].default_value = 25.0
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("DETAIL_DONE", OUT)
+
