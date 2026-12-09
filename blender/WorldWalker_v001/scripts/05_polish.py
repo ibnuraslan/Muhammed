@@ -96,7 +96,7 @@ tr_ = nt_.nodes.new("ShaderNodeBsdfTransparent"); mx_ = nt_.nodes.new("ShaderNod
 ad_ = nt_.nodes.new("ShaderNodeAddShader")
 nt_.links.new(tr_.outputs[0], mx_.inputs[1]); nt_.links.new(em_.outputs[0], mx_.inputs[2])
 nt_.links.new(mx_.outputs[0], nt_.nodes["Material Output"].inputs["Surface"])
-for k in range(9):
+for k in range(0):
     rnd = _r.Random(900 + k)
     bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=rnd.uniform(0.25, 0.45), radius2=0.08, depth=2.8, end_fill_type='NOTHING')
     sh_ = bpy.context.active_object; sh_.name = "Shaft_%d" % k; sh_.data.materials.append(m_shaft)

@@ -284,7 +284,7 @@ lk(nt, tcb.outputs["Object"], vb.inputs[0]); vb.inputs[1].default_value = Vector
 mrb = N(nt, "ShaderNodeMapRange"); mrb.inputs[1].default_value = R - 4.0; mrb.inputs[2].default_value = R - 0.3; lk(nt, vb.outputs["Value"], mrb.inputs[0])
 cb = mixc(nt, mrb.outputs[0], (0.0, 0.05, 0.16), (0.0, 0.42, 0.55))
 pbn = N(nt, "ShaderNodeBsdfPrincipled"); pbn.inputs["Roughness"].default_value = 0.9
-emb = N(nt, "ShaderNodeEmission"); emb.inputs["Strength"].default_value = 0.8; lk(nt, cb, emb.inputs["Color"]); lk(nt, cb, pbn.inputs["Base Color"])
+emb = N(nt, "ShaderNodeEmission"); emb.inputs["Strength"].default_value = 1.6; lk(nt, cb, emb.inputs["Color"]); lk(nt, cb, pbn.inputs["Base Color"])
 msb = N(nt, "ShaderNodeAddShader"); lk(nt, pbn.outputs[0], msb.inputs[0]); lk(nt, emb.outputs[0], msb.inputs[1]); lk(nt, msb.outputs[0], out.inputs["Surface"])
 bm = bmesh.new()
 bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=32, radius=HOLE_R + 0.6)
@@ -473,7 +473,7 @@ for k in range(26):
     place(o, "CHILE", x, y, -0.03, rnd.uniform(0, 360))
 m_mtn = bpy.data.materials.new("M_Andes"); nt, out = nodes(m_mtn)
 at_ = N(nt, "ShaderNodeAttribute"); at_.attribute_name = "hgt"
-mrh = N(nt, "ShaderNodeMapRange"); mrh.inputs[1].default_value = 1.75; mrh.inputs[2].default_value = 2.0; lk(nt, at_.outputs["Fac"], mrh.inputs[0])
+mrh = N(nt, "ShaderNodeMapRange"); mrh.inputs[1].default_value = 2.45; mrh.inputs[2].default_value = 2.65; lk(nt, at_.outputs["Fac"], mrh.inputs[0])
 tcm = N(nt, "ShaderNodeTexCoord"); nzm = N(nt, "ShaderNodeTexNoise"); nzm.inputs["Scale"].default_value = 3.0; lk(nt, tcm.outputs["Object"], nzm.inputs["Vector"])
 rockc = mixc(nt, nzm.outputs["Fac"], (0.28, 0.30, 0.14), (0.46, 0.34, 0.24))
 cm_ = mixc(nt, mrh.outputs[0], rockc, (0.93, 0.96, 1.0))

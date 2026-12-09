@@ -474,10 +474,10 @@ for f in range(S0, S_END + 1, 6):
     BOAT.keyframe_insert("location", frame=f); BOAT.keyframe_insert("rotation_euler", frame=f)
 vis(BOAT, 0, False); vis(BOAT, S0 - 30, True); vis(BOAT, S_END, False)
 vis(LOGO_B, 0, False); vis(LOGO_B, S0 - 30, True); vis(LOGO_B, S_END, False)
-uwl = bpy.data.lights.new("UnderwaterFill", 'POINT'); uwl.energy = 60.0; uwl.color = (0.6, 0.9, 1.0); uwl.shadow_soft_size = 1.0
+uwl = bpy.data.lights.new("UnderwaterFill", 'POINT'); uwl.energy = 220.0; uwl.color = (0.6, 0.9, 1.0); uwl.shadow_soft_size = 1.0
 UWL = bpy.data.objects.new("UnderwaterFill", uwl); sc.collection.objects.link(UWL)
 for f in range(S0, S_END + 1, 10):
-    UWL.location = (0.6, sy(f) - 0.4, drop(0, sy(f)) - 1.2); UWL.keyframe_insert("location", frame=f)
+    UWL.location = (0.2, sy(f) + 1.6, drop(0, sy(f)) - 0.9); UWL.keyframe_insert("location", frame=f)
 vis(UWL, 0, False); vis(UWL, S0 + 100, True); vis(UWL, S0 + 300, False)
 WS = O["WaveSpace"]; wb = WS.matrix_basis.copy()
 for f in (0, END):
