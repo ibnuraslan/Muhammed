@@ -15,65 +15,72 @@ axe_dir = (G1 - G2); axe_dir.z = 0; axe_dir.normalize()
 a_axe = math.degrees(math.atan2(axe_dir.y, axe_dir.x))
 def ang_of(v): return math.degrees(math.atan2(v.y, v.x))
 def tl_pos(a, r=10.5, z=3.6): t = math.radians(a); return P(r * math.cos(t), r * math.sin(t), z)
+SIDEX = Vector((-HD2.y, HD2.x, 0))
+def chase(f, back=0.15, lat=0.085, up=0.03):
+    b = bp(f); d = (bp(f + 1) - bp(f - 1)); d = d.normalized() if d.length > 1e-6 else LINE
+    return b - d * back + PERP * lat + UP * up
+def chase2(f, back=0.16, lat=0.08, up=0.03):
+    b = bp(f); d = (HEAD2 - b).normalized(); side = Vector((-d.y, d.x, 0)).normalized()
+    return b - d * back - side * lat + UP * up
 SEG = [
     # b1: bullet time, orbit round his head from front-right to his right side, the bullet beside the temple
-    (1, lambda: orbit(25), lambda: bp(1).lerp(hd(1), 0.30), 30),
-    (60, lambda: orbit(45), lambda: bp(60).lerp(hd(60), 0.25), 30),
-    (E["GRAZE"], lambda: orbit(72, r=0.40), lambda: bp(E["GRAZE"]).lerp(hd(E["GRAZE"]), 0.15), 30),
-    (160, lambda: orbit(88, r=0.40), lambda: bp(160), 30),
-    (194, lambda: orbit(96, r=0.42), lambda: bp(194) + LINE * 0.4, 30),
+    (1, lambda: orbit(28, r=0.30), lambda: bp(1).lerp(hd(1), 0.40), 32),
+    (60, lambda: orbit(46, r=0.29), lambda: bp(60).lerp(hd(60), 0.35), 32),
+    (E["GRAZE"], lambda: orbit(70, r=0.28), lambda: bp(E["GRAZE"]).lerp(hd(E["GRAZE"]), 0.25), 32),
+    (160, lambda: orbit(86, r=0.28), lambda: bp(160), 34),
+    (194, lambda: chase(194, back=0.18, lat=0.12), lambda: bp(194) + LINE * 0.25, 30),
     # b2: trailing the bullet to the bark, impact, push into the hole, the cross-section swings into view
-    (240, lambda: bp(240) - LINE * 0.30 + PERP * 0.22 + UP * 0.05, lambda: bp(240) + LINE * 1.2, 30),
-    (300, lambda: bp(300) - LINE * 0.34 + PERP * 0.12 + UP * 0.05, lambda: bp(300) + LINE * 1.2, 30),
-    (350, lambda: BARK + BN_ * 0.60 + PERP * 0.08 + UP * 0.05, lambda: BARK, 30),
-    (E["IMPACT"], lambda: BARK + BN_ * 0.34 + PERP * 0.05 + UP * 0.03, lambda: BARK, 30),
-    (415, lambda: BARK + BN_ * 0.09 + PERP * 0.01, lambda: BARK, 30),
-    (E["CUT_ON"], lambda: BARK + BN_ * 0.05, lambda: LODGE, 30),
-    (470, lambda: LODGE - PERP * 0.30 + BN_ * 0.12 + UP * 0.03, lambda: LODGE, 30),
-    (519, lambda: LODGE - PERP * 0.38 + BN_ * 0.18 + UP * 0.05, lambda: LODGE - LINE * 0.03, 30),
+    (240, lambda: chase(240), lambda: bp(240) + LINE * 0.25, 28),
+    (300, lambda: chase(300), lambda: bp(300) + LINE * 0.25, 28),
+    (350, lambda: BARK + BN_ * 0.55 + PERP * 0.12 + UP * 0.04, lambda: bp(350).lerp(BARK, 0.5), 30),
+    (E["IMPACT"], lambda: BARK + BN_ * 0.30 + PERP * 0.07 + UP * 0.03, lambda: BARK, 34),
+    (415, lambda: BARK + BN_ * 0.20 + PERP * 0.02, lambda: BARK, 34),
+    (E["CUT_ON"], lambda: BARK + BN_ * 0.14 - PERP * 0.02, lambda: LODGE, 34),
+    (470, lambda: LODGE - PERP * 0.26 + BN_ * 0.10 + UP * 0.03, lambda: LODGE - LINE * 0.03, 32),
+    (519, lambda: LODGE - PERP * 0.34 + BN_ * 0.14 + UP * 0.05, lambda: LODGE - LINE * 0.05, 32),
     # b3: pull back and whip to him (the cut band leaves frame before it closes), he looks back, walks away
     (538, lambda: LODGE - PERP * 0.9 + BN_ * 0.8 + UP * 0.15, lambda: LODGE.lerp(hd(538), 0.5), 28),
     (E["CUT_OFF"], lambda: LODGE - PERP * 1.3 - LINE * 1.2 + UP * 0.25, lambda: hd(E["CUT_OFF"]), 30),
-    (590, lambda: hd(590) + (Vector(sc["HIT"]) - hd(590)).normalized() * 1.3 - PERP * 0.25 - UP * 0.05, lambda: hd(590), 32),
-    (650, lambda: root_w(650) - W_DIR * 1.4 - PERP * 1.6 + UP * 0.8, lambda: hd(650), 30),
-    (719, lambda: root_w(719) - W_DIR * 3.0 - PERP * 1.2 + UP * 2.2, lambda: hd(719), 26),
+    (590, lambda: hd(590) + (Vector(sc["HIT"]) - hd(590)).normalized() * 1.2 - PERP * 0.35 - UP * 0.05, lambda: hd(590), 32),
+    (650, lambda: root_w(650) - W_DIR * 1.2 - PERP * 1.7 + UP * 0.8, lambda: hd(650), 30),
+    (719, lambda: root_w(719) - W_DIR * 3.0 - PERP * 1.4 + UP * 2.2, lambda: hd(719), 26),
     # b4: crane up into the time-lapse orbit round the oak; down to him as he comes back
     (790, lambda: tl_pos(ang_of(root_w(719) - W_DIR * 3.0) + 10, r=9.0, z=3.0), lambda: P(0, 0, 3.0), 24),
     (850, lambda: tl_pos(a_axe + 180, r=10.5), lambda: P(0, 0, 3.4), 24),
     (930, lambda: tl_pos(a_axe + 180 + 110, r=10.0), lambda: P(0, 0, 3.0), 24),
     (1000, lambda: SCAR_STAND - LINE * 3.2 + PERP * 2.4 + UP * 1.6, lambda: hd(1000).lerp(BARK, 0.4), 26),
-    (1044, lambda: SCAR_STAND - LINE * 1.5 + PERP * 1.1 + UP * 1.65, lambda: hd(1044).lerp(BARK, 0.5), 30),
-    # b5: the palm on the scar, the stuck axe from low beside him, then he looks up the trunk
-    (1092, lambda: SCAR_STAND - LINE * 1.2 + PERP * 0.95 + UP * 1.6, lambda: hd(1092).lerp(BARK, 0.5), 32),
-    (1126, lambda: AX_STAND - HD2 * 0.15 + Vector((-HD2.y, HD2.x, 0)) * 1.05 + UP * 0.55, lambda: hd(1126).lerp(G1, 0.5), 26),
-    (1190, lambda: AX_STAND - HD2 * 0.25 + Vector((-HD2.y, HD2.x, 0)) * 0.95 + UP * 0.45, lambda: hd(1190).lerp(G1, 0.45), 26),
-    (1240, lambda: AX_BACK - HD2 * 1.0 + Vector((-HD2.y, HD2.x, 0)) * 0.6 + UP * 0.55, lambda: hd(1240), 24),
+    (1044, lambda: SCAR_STAND + PERP * 1.35 - LINE * 0.25 + UP * 1.6, lambda: hd(1044).lerp(BARK, 0.5), 30),
+    # b5: the palm on the scar (side), the stuck axe from low beside him, then he looks up the trunk
+    (1092, lambda: SCAR_STAND + PERP * 1.15 - LINE * 0.10 + UP * 1.55, lambda: hd(1092).lerp(BARK, 0.5), 32),
+    (1126, lambda: AX_STAND - HD2 * 0.45 + SIDEX * 1.25 + UP * 1.05, lambda: hd(1126).lerp(G1, 0.45), 26),
+    (1190, lambda: AX_STAND - HD2 * 0.55 + SIDEX * 1.15 + UP * 0.95, lambda: hd(1190).lerp(G1, 0.45), 26),
+    (1240, lambda: AX_BACK - HD2 * 1.1 + SIDEX * 0.9 + UP * 1.15, lambda: hd(1240), 24),
     # b6: low past the crates (the logo), up to the bundle, the match, the fuse
     (1285, lambda: LOGO + LOGO_N * 1.55 + UP * 0.10 - LINE * 0.15, lambda: LOGO + UP * 0.02, 30),
     (1370, lambda: LOGO + LOGO_N * 1.35 + UP * 0.16 + LINE * 0.15, lambda: LOGO + UP * 0.03, 30),
-    (1400, lambda: DP + DN * 1.1 + SIDE * 0.95 + UP * 0.25, lambda: DP.lerp(hd(1400), 0.45), 30),
-    (1428, lambda: DP + DN * 1.2 + SIDE * 1.1 + UP * 0.30, lambda: DP.lerp(hd(1428), 0.5), 30),
-    (1456, lambda: CT + PERP * 0.95 - cdir * 0.55 + UP * 0.45, lambda: CT.lerp(hd(1456), 0.55), 30),
-    (1494, lambda: FEND + DN * 0.70 + SIDE * 0.65 + UP * 0.25, lambda: FEND.lerp(hd(1494), 0.35), 30),
-    (1524, lambda: FEND + DN * 0.85 - SIDE * 0.55 + UP * 0.05, lambda: FEND + DN * 0.2, 28),
+    (1400, lambda: DP + DN * 0.55 + SIDE * 1.10 + UP * 0.35, lambda: DP.lerp(hd(1400), 0.40), 30),
+    (1428, lambda: DP + DN * 0.65 + SIDE * 1.15 + UP * 0.35, lambda: DP.lerp(hd(1428), 0.45), 30),
+    (1458, lambda: MBOX + cside * 0.75 + cdir * 0.35 + UP * 0.35, lambda: MBOX.lerp(hd(1458), 0.45), 32),
+    (1494, lambda: FEND + DN * 0.55 + SIDE * 0.95 + UP * 0.45, lambda: FEND.lerp(hd(1494), 0.45), 30),
+    (1524, lambda: FEND + DN * 0.80 - SIDE * 0.50 + UP * 0.02, lambda: FEND + DN * 0.25, 28),
     # b7: alongside the run; over his shoulder for the blast; into the fire to the bullet; round behind it
     (1565, lambda: root_w(1565) + PERP * 2.1 + LINE * 0.4 + UP * 0.35, lambda: root_w(1565) + UP * 0.5, 28),
     (1612, lambda: root_w(1612) + PERP * 2.0 + LINE * 0.9 + UP * 0.45, lambda: root_w(1612) + UP * 0.55, 28),
     (1640, lambda: RUN_B - LINE * 1.5 + PERP * 1.0 + UP * 1.55, lambda: P(0, 0, 1.9), 26),
-    (1700, lambda: RUN_B + LINE * 1.8 + PERP * 1.1 + UP * 1.4, lambda: EXIT, 26),
-    (1770, lambda: EXIT - LINE * 0.80 + PERP * 0.25 + UP * 0.10, lambda: bp(1770), 28),
-    (E["OUT"], lambda: EXIT - LINE * 0.60 + PERP * 0.20 + UP * 0.06, lambda: bp(E["OUT"]), 28),
-    (1815, lambda: bp(1815) + PERP * 0.32 + UP * 0.05, lambda: bp(1815), 28),
-    (1840, lambda: bp(1840) + (bp(1840) - HEAD2).normalized() * 0.28 + PERP * 0.07 + UP * 0.05, lambda: HEAD2, 28),
+    (1700, lambda: RUN_B + LINE * 2.2 + PERP * 1.2 + UP * 1.3, lambda: EXIT, 26),
+    (1765, lambda: bp(1765) - LINE * 0.24 + PERP * 0.14 + UP * 0.05, lambda: bp(1765), 30),
+    (E["OUT"], lambda: bp(E["OUT"]) - LINE * 0.16 + PERP * 0.11 + UP * 0.03, lambda: bp(E["OUT"]), 30),
+    (1815, lambda: bp(1815) + PERP * 0.20 + UP * 0.03, lambda: bp(1815), 30),
+    (1840, lambda: chase2(1840), lambda: bp(1840).lerp(HEAD2, 0.12), 28),
     # b8: chasing it at his face (nothing passes through him); the brief's smash to black before contact
-    (1950, lambda: bp(1950) + (bp(1950) - HEAD2).normalized() * 0.26 + PERP * 0.06 + UP * 0.045, lambda: HEAD2, 28),
-    (2080, lambda: bp(2080) + (bp(2080) - HEAD2).normalized() * 0.24 + PERP * 0.05 + UP * 0.04, lambda: HEAD2, 28),
-    (E["BLACK"], lambda: bp(E["BLACK"]) + (bp(E["BLACK"]) - HEAD2).normalized() * 0.22 + PERP * 0.05 + UP * 0.04, lambda: HEAD2, 28),
+    (1950, lambda: chase2(1950), lambda: bp(1950).lerp(HEAD2, 0.15), 28),
+    (2080, lambda: chase2(2080), lambda: bp(2080).lerp(HEAD2, 0.3), 28),
+    (E["BLACK"], lambda: chase2(E["BLACK"], back=0.20, lat=0.10, up=0.05), lambda: HEAD2, 30),
     # b9: the hat in the grass, crane up over him and the fallen crown, up into the smoke
     (E["BLACK_END"], lambda: HP0 - LINE * 1.0 + PERP * 0.25 + UP * 0.28, lambda: HP0.lerp(LIE, 0.35) + UP * 0.08, 28),
     (2270, lambda: HP0 - LINE * 1.6 + PERP * 0.6 + UP * 1.6, lambda: LIE + LINE * 1.0, 26),
-    (2330, lambda: LIE - LINE * 1.2 + UP * 3.0, lambda: LIE + LINE * 2.0 + UP * 2.5, 26),
-    (E["WHITE"] + 11, lambda: LIE + UP * 4.0, lambda: LIE + UP * 6.0 + LINE * 0.6, 26),
+    (2330, lambda: LIE - LINE * 1.6 + UP * 3.4, lambda: LIE + LINE * 1.5, 26),
+    (E["NEWS"] - 1, lambda: LIE - LINE * 1.4 + UP * 3.9, lambda: LIE + LINE * 1.8 + UP * 0.6, 26),
     # b10-b11: the 1905 page from above, then back and up to the clippings and the red-string "?"
     (E["NEWS"], lambda: NP + UP * 0.80 - P(0, 0.10, 0), lambda: NP, 30),
     (2470, lambda: NP + UP * 0.52 - P(0, 0.12, 0), lambda: NP + P(0, 0.02, 0), 30),
@@ -101,6 +108,20 @@ for ks in parts:
         CAM.location = p; CAM.rotation_quaternion = q; cam_d.lens = fl(f)
         CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); cam_d.keyframe_insert("lens", frame=f)
 quat_continuity(CAM)
+cam_d.dof.use_dof = True
+tg = []
+for ks in parts:
+    ft_ = [pchip([(k[0], k[2][i]) for k in ks]) for i in range(3)]
+    tg.append((ks[0][0], ks[-1][0], ft_))
+for f in range(1, END + 1):
+    fs(f); cp = CAM.matrix_world.translation
+    if f < 194: foc = BUL.matrix_world.translation.lerp(eyes(f), 0.45)
+    elif f <= E["IMPACT"] or E["OUT"] - 40 <= f < E["BLACK"]: foc = BUL.matrix_world.translation
+    else:
+        a0, a1, ft_ = [t for t in tg if t[0] <= f <= t[1]][0]; foc = Vector([ft_[i](f) for i in range(3)])
+    d = max(0.05, (foc - cp).length)
+    cam_d.dof.focus_distance = d; cam_d.dof.aperture_fstop = 5.6 if d < 0.5 else (8.0 if d < 1.5 else 11.0)
+    cam_d.dof.keyframe_insert("focus_distance", frame=f); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
 set_interp(CAM, 'LINEAR'); set_interp(cam_d, 'LINEAR')
 # flash card: a plane 8 mm in front of the lens, transparent except the 12 black frames and the short white of the smoke
 bpy.ops.mesh.primitive_plane_add(size=0.05)
@@ -116,7 +137,7 @@ def flash(f, fac, strength):
     em_.inputs["Strength"].default_value = strength; em_.inputs["Strength"].keyframe_insert("default_value", frame=f)
 em_.inputs["Color"].default_value = (1, 1, 1, 1)
 flash(1, 0.0, 0.0); flash(E["BLACK"] - 1, 0.0, 0.0); flash(E["BLACK"], 1.0, 0.0); flash(E["BLACK_END"] - 1, 1.0, 0.0); flash(E["BLACK_END"], 0.0, 0.0)
-flash(E["WHITE"] - 6, 0.0, 0.0); flash(E["WHITE"], 1.0, 1.4); flash(E["NEWS"] - 1, 1.0, 1.4); flash(E["NEWS"] + 4, 0.0, 1.4)
+flash(E["WHITE"] - 3, 0.0, 1.4); flash(E["WHITE"], 1.0, 1.4); flash(E["NEWS"] - 1, 1.0, 1.4); flash(E["NEWS"] + 3, 0.0, 1.4)
 for fc_ in iter_fcurves(mf.node_tree.animation_data.action):
     for kp in fc_.keyframe_points: kp.interpolation = 'CONSTANT' if kp.co.x in (E["BLACK"] - 1, E["BLACK"], E["BLACK_END"] - 1) else 'LINEAR'
 # catchlight: a tiny specular-only light just above the lens (eyes read alive, no fill on the set)
@@ -130,4 +151,29 @@ if VO and os.path.exists(VO):
     except AttributeError: sc.sequence_editor.sequences.new_sound("VO", VO, 1, 1)
 sc.render.image_settings.file_format = 'PNG'
 sc.render.filepath = "//render/BulletHitTwice_v001_####.png"
+from bpy_extras.object_utils import world_to_camera_view
+def in_view(objs, f):
+    """any bbox corner (or centre) inside the frame and not hidden behind something (ray from the lens)"""
+    fs(f); dg_ = bpy.context.evaluated_depsgraph_get(); cp = CAM.matrix_world.translation
+    for o in objs:
+        pts = [o.matrix_world @ Vector(c) for c in o.bound_box]; pts.append(sum(pts, Vector()) / 8)
+        for q in pts:
+            v = world_to_camera_view(sc, CAM, q)
+            if v.z > 0 and -0.05 <= v.x <= 1.05 and -0.05 <= v.y <= 1.05:
+                d = q - cp; hit, loc, *_ = sc.ray_cast(dg_, cp, d.normalized(), distance=d.length - 0.03)
+                if not hit: return True
+    return False
+def appear_unseen(objs, f0, f1, label):
+    for o in objs: o.hide_viewport = False; o.hide_render = False
+    for f in range(f0, f1):
+        if not in_view(objs, f):
+            for o in objs: vis(o, 1, False); vis(o, f, True)
+            log("appear", label, f); return f
+    for o in objs: vis(o, 1, False); vis(o, f1, True)
+    log("APPEAR_SEEN", label, f1); return f1
+appear_unseen([AXH, O["AxeHead"]] + [o for o in O if o.name.startswith("AxeChip")], 800, 990, "axe")
+appear_unseen([O["Crate"], O["Crate2"], O["CrateLid"], O["Matchbox"], O["Logo_Crate"]] + [o for o in O if o.name.startswith("SpareDyn")], 1046, 1280, "crates")
+appear_unseen([DYN, STRAP, FUSE], 1230, 1380, "bundle")
+for o in [O["Matchbox"]] + [o for o in O if o.name.startswith("SpareDyn")]: vis(o, E["BLAST"], False)
+for o in (DYN, STRAP, FUSE): vis(o, E["BLAST"], False)
 log("camera done")

@@ -76,6 +76,7 @@ for c in MR.children:
         for m in c.data.materials: tint(m, (1.25, 0.55, 0.45))       # navy work shirt -> deep plum/burgundy, reads on green
     if "fedora" in nl:
         c.name = "Man.hat"
+        dh = c.modifiers.new("over_hair", 'DISPLACE'); dh.strength = 0.009; dh.mid_level = 0.0
         for m in c.data.materials: tint(m, (0.75, 0.55, 0.35))       # warm brown felt
     if "suit" in nl or "shoes" in nl or "fedora" in nl or "clothes" in c.name or "hat" in c.name:
         so = c.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.003; so.offset = 1.0; so.use_rim = True
@@ -193,6 +194,8 @@ mixw = nt.nodes.new("ShaderNodeMixShader")
 nt.links.new(lp.outputs["Is Camera Ray"], mixw.inputs["Fac"]); nt.links.new(bg.outputs[0], mixw.inputs[1]); nt.links.new(bg_cam.outputs[0], mixw.inputs[2])
 nt.links.new(mixw.outputs[0], out.inputs["Surface"])
 WORLD_SKY = grad
+rim = bpy.data.lights.new("RimSun", 'SUN'); rim.energy = 2.6; rim.color = (0.70, 0.85, 1.0); rim.angle = R_(4)
+RIM = bpy.data.objects.new("RimSun", rim); C_FIELD.objects.link(RIM); RIM.rotation_euler = (R_(62), R_(-6), R_(40))
 sun = bpy.data.lights.new("Sun", 'SUN'); sun.energy = 4.2; sun.color = (1.0, 0.93, 0.80); sun.angle = R_(3)
 SUN = bpy.data.objects.new("Sun", sun); C_FIELD.objects.link(SUN); SUN.rotation_euler = (R_(48), R_(8), R_(-140))
 # soft cumulus clouds: displaced, flattened blobs far away, bright white
@@ -294,13 +297,25 @@ sc["LINE"] = tuple(LINE); sc["MAN1"] = tuple(MAN1)
 CUT = BAND.copy(); CUT.data = BAND.data.copy(); CUT.name = "Oak_Cutaway"; C_TREE.objects.link(CUT)
 bm = bmesh.new(); bm.from_mesh(CUT.data)
 res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=tuple(-PERP), clear_outer=True)
-ce = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
-try: bmesh.ops.holes_fill(bm, edges=ce, sides=0)
-except Exception as e_: print("cut fill fail", e_)
 bm.to_mesh(CUT.data); bm.free()
-mi = list(CUT.data.materials).index(M_RINGS) if M_RINGS.name in [m.name for m in CUT.data.materials] else None
-for pl in CUT.data.polygons:
-    if abs(pl.normal.dot(PERP)) > 0.97: pl.material_index = mi
+for pl in CUT.data.polygons: pl.material_index = 0
+# the face: rows every 2.5 cm from Z1 to Z2, each spanning the bark-to-bark width along LINE (rays from outside, on the plane)
+binv = BAND.matrix_world.inverted()
+def edge_x(z, sgn):
+    org = LINE * (3.0 * sgn) + Vector((0, 0, z)) - PERP * 0.0005
+    ok, loc, nrm, idx = BAND.ray_cast(binv @ org, binv.to_3x3() @ (-LINE * sgn))
+    return (BAND.matrix_world @ loc).dot(LINE) if ok else sgn * r16
+bm = bmesh.new(); rows = []
+zs = [Z1 + (Z2 - Z1) * i / 44 for i in range(45)]
+for z in zs:
+    xa, xb = edge_x(z, -1) + 0.004, edge_x(z, 1) - 0.004
+    rows.append([bm.verts.new(LINE * (xa + (xb - xa) * k / 24) + Vector((0, 0, z)) + PERP * 0.0005) for k in range(25)])
+for ra, rb in zip(rows, rows[1:]):
+    for k in range(24): bm.faces.new((ra[k], ra[k + 1], rb[k + 1], rb[k]))
+me = bpy.data.meshes.new("CutFace"); bm.to_mesh(me); bm.free()
+CUTF = bpy.data.objects.new("Oak_CutFace", me); C_TREE.objects.link(CUTF); me.materials.append(M_RINGS)
+CUTF.parent = CUT; CUTF.matrix_parent_inverse = CUT.matrix_world.inverted()
+CUTF.hide_render = True; CUTF.hide_viewport = True
 CUT.hide_render = True; CUT.hide_viewport = True
 # ---- the bullet hole + its scar (bark callus that heals over during the time-lapse)
 def trunk_hit(z, dirv):
@@ -339,19 +354,46 @@ bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
 me = bpy.data.meshes.new("Bullet"); bm.to_mesh(me); bm.free()
 BULLET = bpy.data.objects.new("Bullet", me); C_PROP.objects.link(BULLET); me.materials.append(M_COPPER)
 for pl in me.polygons: pl.use_smooth = True
-me.transform(Matrix.Translation((0, 0, -0.009))); me.transform(Matrix.Scale(1.6, 4))      # origin at its middle, nose +Z
+me.transform(Matrix.Translation((0, 0, -0.009))); me.transform(Matrix.Scale(2.2, 4))      # origin at its middle, nose +Z
 # cannelure band (two dark grooves) so it reads as a bullet, not a pill
-for zz in (-0.004, 0.0):
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.0058 * 1.6, minor_radius=0.0006, major_segments=32, minor_segments=6, location=(0, 0, zz))
+for zz in (-0.0055, 0.0):
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.0058 * 2.2, minor_radius=0.0006, major_segments=32, minor_segments=6, location=(0, 0, zz))
     t_ = bpy.context.active_object; t_.data.materials.append(mat("M_BulletGroove", (0.25, 0.12, 0.06), rough=0.4, metal=1.0))
     t_.parent = BULLET; to_col(t_, C_PROP); t_.name = "BulletGroove"
 # shock rings + trail (stylised air disturbance in bullet time)
-M_RING = mat("M_ShockRing", (0.9, 0.95, 1.0), rough=0.2, emit=((0.85, 0.92, 1.0), 1.5)); M_RING.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.35
+M_RING = mat("M_ShockRing", (0.9, 0.95, 1.0), rough=0.2, emit=((0.85, 0.92, 1.0), 0.6)); M_RING.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.12
 RINGS = []
-for i in range(3):
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.016 + 0.01 * i, minor_radius=0.0012, major_segments=40, minor_segments=8, location=(0, 0, -0.02 - 0.03 * i))
+for i in range(2):
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.012 + 0.006 * i, minor_radius=0.0005, major_segments=40, minor_segments=6, location=(0, 0, -0.022 - 0.022 * i))
     t_ = bpy.context.active_object; t_.name = "ShockRing%d" % i; t_.data.materials.append(M_RING); t_.parent = BULLET; to_col(t_, C_FX)
     t_.visible_shadow = False; RINGS.append(t_)
+bm = bmesh.new(); segs = 24; rings = []
+for z_, r_ in ((-0.006, 0.0055), (-0.04, 0.008), (-0.08, 0.011), (-0.12, 0.013)):
+    rings.append([bm.verts.new((r_ * math.cos(2 * math.pi * i / segs), r_ * math.sin(2 * math.pi * i / segs), z_)) for i in range(segs)])
+for a_, b_ in zip(rings, rings[1:]):
+    for i in range(segs): bm.faces.new((a_[i], a_[(i + 1) % segs], b_[(i + 1) % segs], b_[i]))
+me = bpy.data.meshes.new("HazeTrail"); bm.to_mesh(me); bm.free()
+HAZE = bpy.data.objects.new("HazeTrail", me); C_FX.objects.link(HAZE); HAZE.parent = BULLET; HAZE.visible_shadow = False
+mh_, nth = node_mat("M_Haze")
+for n in list(nth.nodes):
+    if n.type != 'OUTPUT_MATERIAL': nth.nodes.remove(n)
+gl = nth.nodes.new("ShaderNodeBsdfRefraction"); gl.inputs["IOR"].default_value = 1.035; gl.inputs["Roughness"].default_value = 0.0
+nzh = nth.nodes.new("ShaderNodeTexNoise"); nzh.inputs["Scale"].default_value = 180.0; bph = nth.nodes.new("ShaderNodeBump"); bph.inputs["Strength"].default_value = 0.6
+nth.links.new(nzh.outputs["Fac"], bph.inputs["Height"]); nth.links.new(bph.outputs["Normal"], gl.inputs["Normal"])
+nth.links.new(gl.outputs[0], nth.nodes["Material Output"].inputs["Surface"]); me.materials.append(mh_)
+for pl in me.polygons: pl.use_smooth = True
+bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.03, major_segments=64, minor_segments=8)
+SHOCK = bpy.context.active_object; SHOCK.name = "Shockwave"; SHOCK.data.materials.append(emis("M_Shock", (1.0, 0.75, 0.45), 2.0)); SHOCK.scale = (1, 1, 0.25)
+SHOCK.visible_shadow = False; to_col(SHOCK, C_FX); SHOCK.location = (0, 0, -30)
+M_LEAFG = mat("M_BlastLeaf", (0.20, 0.55, 0.05), rough=0.6)
+for i in range(50):
+    bpy.ops.mesh.primitive_plane_add(size=0.07)
+    o = bpy.context.active_object; o.name = "BlastLeaf%02d" % i; o.scale = (1, 0.55, 1); o.data.materials.append(M_LEAFG); to_col(o, C_FX); o.location = (0, 0, -40)
+cdh = bpy.data.curves.new("HairStrand", 'CURVE'); cdh.dimensions = '3D'; cdh.bevel_depth = 0.0009
+sp_ = cdh.splines.new('BEZIER'); sp_.bezier_points.add(2)
+for i, q in enumerate(((0, 0, 0), (0.015, 0.0, 0.012), (0.035, 0.0, 0.016))):
+    sp_.bezier_points[i].co = q; sp_.bezier_points[i].handle_left_type = sp_.bezier_points[i].handle_right_type = 'AUTO'
+STRAND = bpy.data.objects.new("HairStrand", cdh); C_CHAR.objects.link(STRAND); cdh.materials.append(mat("M_Strand", (0.10, 0.05, 0.02), rough=0.5))
 # ---- the axe (stuck in the trunk at hip height, on the side the man works from)
 bm = bmesh.new()
 L_ = 0.82; segs = 12
@@ -425,6 +467,10 @@ for o in crate_objs: C_PROP.objects.link(o)
 CRATE = [o for o in crate_objs if o.name.endswith("crate")][0]; LID = [o for o in crate_objs if o.name.endswith("lid")][0]
 CRATE.name = "Crate"; LID.name = "CrateLid"
 soften(CRATE, rough_min=0.5)
+_clean = bpy.data.images.load(os.path.join(PKG, "assets/tex/crate_diff_clean.jpg")); _clean.name = "crate_diff_clean"
+for m in CRATE.data.materials:
+    for n in m.node_tree.nodes:
+        if n.type == 'TEX_IMAGE' and n.image and "diff" in n.image.name: n.image = _clean
 CRATE_POS = -LINE * 1.75 + PERP * 1.55
 yaw_c = math.atan2(LINE.y, LINE.x) + math.pi / 2       # long side (local Y) along... set below
 CRATE.matrix_world = Matrix.Translation(CRATE_POS) @ Matrix.Rotation(math.atan2(LINE.y, LINE.x) - math.pi / 2, 4, 'Z')
@@ -455,7 +501,7 @@ for i in range(2):
 # ---- the fuse: from the bundle down the bark, across the grass to the crate lid (evenly spaced points)
 def fuse_points():
     top = Vector(sc["DYN_PT"]) + Vector((0, 0, -0.10)) - X_ * 0.02
-    pts = [top, top + X_ * 0.03 + Vector((0, 0, -0.10)), top + X_ * 0.05 + PERP * 0.03 + Vector((0, 0, -0.30)), top + X_ * 0.06 + PERP * 0.05 + Vector((0, 0, -0.50))]
+    pts = [top, top + X_ * 0.03 + Vector((0, 0, -0.08)), top + X_ * 0.05 + PERP * 0.02 + Vector((0, 0, -0.18)), top + X_ * 0.07 + PERP * 0.03 + Vector((0, 0, -0.27))]
     dense = []
     for a_, b_ in zip(pts, pts[1:]):
         n = max(1, int((b_ - a_).length / 0.01))
@@ -491,16 +537,18 @@ for i in range(24):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.0012, depth=0.03, vertices=6)
     o = bpy.context.active_object; o.name = "SparkBit%02d" % i; o.data.materials.append(M_SPK); o.visible_shadow = False; to_col(o, C_FX); o.location = (0, 0, -20)
 # ---- explosion: fireball shells, smoke puffs, splinters, stump spikes (keyed in stage B)
-def blob(name, r, matl, sub=4, noise=0.35, scale=0.5):
+def blob(name, r, matl, sub=5, noise=0.35, scale=0.5):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=r)
     o = bpy.context.active_object; o.name = name; o.data.materials.append(matl)
     t = bpy.data.textures.new(name + "_t", 'CLOUDS'); t.noise_scale = scale
     d_ = o.modifiers.new("d", 'DISPLACE'); d_.texture = t; d_.strength = r * noise; d_.texture_coords = 'LOCAL'
+    t2 = bpy.data.textures.new(name + "_t2", 'CLOUDS'); t2.noise_scale = scale * 0.25; t2.noise_depth = 2
+    d2 = o.modifiers.new("d2", 'DISPLACE'); d2.texture = t2; d2.strength = r * noise * 0.35; d2.texture_coords = 'LOCAL'
     bpy.ops.object.shade_smooth(); o.visible_shadow = False; to_col(o, C_FX); o.location = (0, 0, -30); return o
-M_FIRE_CORE = emis("M_FireCore", (1.0, 0.92, 0.55), 18.0)
-M_FIRE = emis("M_Fire", (1.0, 0.45, 0.06), 9.0)
-M_SMOKE = mat("M_Smoke", (0.62, 0.58, 0.55), rough=1.0)
-M_SMOKE_W = mat("M_SmokeWhite", (0.95, 0.95, 0.95), rough=1.0, emit=((1, 1, 1), 0.8))
+M_FIRE_CORE = emis("M_FireCore", (1.0, 0.40, 0.02), 6.0)
+M_FIRE = emis("M_Fire", (1.0, 0.10, 0.0), 3.5)
+M_SMOKE = mat("M_Smoke", (0.16, 0.08, 0.04), rough=1.0, emit=((1.0, 0.32, 0.05), 0.22))
+M_SMOKE_W = mat("M_SmokeWhite", (0.85, 0.83, 0.80), rough=1.0); M_SMOKE_W.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.55
 for i in range(5): blob("FireCore%d" % i, 0.45, M_FIRE_CORE, noise=0.4, scale=0.4)
 for i in range(9): blob("Fire%d" % i, 0.55, M_FIRE, noise=0.45, scale=0.45)
 for i in range(16): blob("Smoke%02d" % i, 0.8, M_SMOKE, noise=0.4, scale=0.6)
@@ -632,8 +680,8 @@ def area(name, loc, power, size, col_, target, c=C):
     ld = bpy.data.lights.new(name, 'AREA'); ld.energy = power; ld.size = size; ld.color = col_
     o = bpy.data.objects.new(name, ld); c.objects.link(o); o.location = loc
     d = Vector(target) - o.location; o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); return o
-area("NEWS_Window", at((-2.4, -0.8, 2.2)), 700, 1.6, (1.0, 0.92, 0.80), at((0, 0.2, 1.0)))
-area("NEWS_Fill", at((1.5, -2.5, 2.0)), 250, 2.0, (0.75, 0.85, 1.0), at((0, 0.5, 1.2)))
+area("NEWS_Window", at((-2.4, -0.8, 2.2)), 1100, 1.6, (1.0, 0.92, 0.80), at((0, 0.2, 1.0)))
+area("NEWS_Fill", at((1.5, -2.5, 2.0)), 420, 2.0, (0.75, 0.85, 1.0), at((0, 0.5, 1.2)))
 # ================================================================== render settings (fast + rich)
 try:
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
@@ -646,7 +694,7 @@ try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 12
 cy.volume_bounces = 0; cy.caustics_reflective = False; cy.caustics_refractive = False
-sc.render.use_persistent_data = True; sc.render.use_motion_blur = False
+sc.render.use_persistent_data = True; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 1; cy.texture_limit_render = '2048'
 # saturation push on plain M_ materials
 import colorsys
