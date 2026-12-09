@@ -151,7 +151,7 @@ stand(1, lean=10, head=(16, -8))
 
 # ---------------- left hand: flat on the towelled back, palm down, fingers toward the camera side (-Y)
 def left_on_towel(f, dx=0.0):
-    x, y = 0.30 + dx, 7.10
+    x, y = 0.22 + dx, 7.16
     hand("L", f, (x, y, towel_top(x, y) + 0.004), (0, 0, -1), (0, -1, 0.0), "flat_palm")
 sc.frame_set(F_TP)
 for f in (1, F_TP, 760, 900, 1044, 1269, 1600, 1843):
@@ -187,7 +187,7 @@ wristkey(960, (-0.11, -0.11, 0.04), (0, -30, 45))
 wristkey(1010, (-0.11, -0.10, 0.03), (0, -28, 42))
 apply_pose(RR, "R", "pinch", F_PEEL - 6); apply_pose(RR, "R", "pinch", 1044)
 sc.frame_set(1010); pz = pu.matrix_world.translation.z
-wristkey(1044, (-0.11, -0.10, 0.03 + (TZ + 0.026) - pz), (0, -28, 42))
+wristkey(1044, (-0.20, 0.10, 0.03 + (TZ + 0.026) - pz), (0, -28, 42))
 follow(pu, wr, F_PEEL - 4, 1044, OFF, step=2)
 sc.frame_set(1044); Mdown = pu.matrix_world.copy(); keyM(pu, 2400, Mdown)
 apply_pose(RR, "R", "relaxed", 1056)
@@ -216,7 +216,7 @@ def wrist_for_tip(f, target, extra_rot=(0, 0, 0)):
     Rg.key_world("IK_hand.R", f, RR.matrix_world.inverted() @ M)
 OFFT = wr(1150).inverted() @ TW_TABLE
 ROT_T = (0, 0, 40)
-wrist_for_tip(1200, tip_target(1200, 0.06) + Vector((0, 0.06, 0.08)), ROT_T)
+wrist_for_tip(1200, tip_target(1200, 0.06) + Vector((0, 0.10, 0.03)), ROT_T)
 wrist_for_tip(1280, tip_target(1280, 0.030), ROT_T)
 wrist_for_tip(1330, tip_target(1330, 0.018), ROT_T)
 wrist_for_tip(1385, tip_target(1385, 0.003), ROT_T)
@@ -235,7 +235,8 @@ for f in list(range(1269, 1391, 2)):
     Hm = headM(f); axw = (Hm.to_3x3() @ AX).normalized()
     M = Matrix.Translation(tw_tip + axw * 0.009) @ axw.to_track_quat('Y', 'Z').to_matrix().to_4x4()
     keyM(pin, f, M)
-follow(pin, headM, 1392, 2400, pin_rest(PIN_SEAT), step=6)
+follow(pin, headM, 1392, 1612, pin_rest(PIN_SEAT), step=6)
+key_vis(pin, 1613, False)   # covered by the seated tip from here
 # lay the tweezers back on the table 1470-1500
 wrist_for_tip(1480, Vector((-0.55, 7.15, TZ + 0.04)), ROT_T)
 sc.frame_set(1490)
@@ -274,7 +275,7 @@ for f in range(1560, 1621, 2):
 follow(tip, headM, 1622, 2400, Matrix.Identity(4), step=4)
 rest_R(1640, y=7.25)
 # syringe: lies on the table; wrap grip at 1660, glue along the seam 1690-1770, put back 1790
-SY0 = syr.matrix_world.copy()
+sc.frame_set(1650); bpy.context.view_layer.update(); SY0 = syr.matrix_world.copy(); print('SY0', SY0.translation)
 grip_object(RR, "R", 1660, syr, SY0.translation + SY0.to_3x3() @ Vector((0, 0, 0.0)), (0, 0, -1))
 apply_pose(RR, "R", "wrap_grip", 1660)
 OFFS = wr(1660).inverted() @ SY0

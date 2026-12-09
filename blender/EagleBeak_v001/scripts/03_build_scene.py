@@ -49,7 +49,7 @@ def mat(name, color, rough=0.5, metal=0.0, emit=None, ew=0.0, sss=0.0, coat=0.0,
     return m
 
 M_ROCK = ph_mat("aerial_rocks_02", tint=(1.05, 0.95, 0.85, 1))
-M_CLIFF = ph_mat("rock_face", tint=(1.1, 0.9, 0.75, 1))
+M_CLIFF = ph_mat("rock_face", tint=(0.95, 0.92, 0.88, 1), scale=0.12)
 M_WOOD = ph_mat("wood_table_001")
 M_WALL = ph_mat("plastered_wall_02", tint=(0.25, 0.75, 0.72, 1))
 M_FLOOR = ph_mat("brushed_concrete", tint=(0.75, 0.6, 0.5, 1))
@@ -111,15 +111,16 @@ bank.data.update()
 tx2 = bpy.data.textures.new("bankdisp", 'CLOUDS'); tx2.noise_scale = 1.5
 d = bank.modifiers.new("Disp", 'DISPLACE'); d.texture = tx2; d.strength = 0.12; d.texture_coords = 'GLOBAL'
 bpy.ops.object.shade_smooth(); uvcube(bank)
-M_GRASS = mat("Grass_bank", (0.10, 0.32, 0.05, 1), 0.85)
-g = M_GRASS.node_tree; gp = g.nodes["Principled BSDF"]; gn = g.nodes.new("ShaderNodeTexNoise"); gn.inputs["Scale"].default_value = 3
+M_GRASS = ph_mat("aerial_grass_rock", tint=(0.9, 1.15, 0.7, 1), scale=0.18)
+M_GRASS_OLD = mat("Grass_bank", (0.10, 0.32, 0.05, 1), 0.85)
+g = M_GRASS_OLD.node_tree; gp = g.nodes["Principled BSDF"]; gn = g.nodes.new("ShaderNodeTexNoise"); gn.inputs["Scale"].default_value = 3
 gr = g.nodes.new("ShaderNodeValToRGB"); gr.color_ramp.elements[0].color = (0.06, 0.22, 0.03, 1); gr.color_ramp.elements[1].color = (0.25, 0.45, 0.08, 1)
 g.links.new(gn.outputs["Fac"], gr.inputs["Fac"]); g.links.new(gr.outputs["Color"], gp.inputs["Base Color"])
 bank.data.materials.append(M_GRASS); link(bank, "River")
 # near bank (camera side, y<-6) so the river reads as a river
 nb = bank.copy(); nb.data = bank.data.copy(); nb.name = "Bank_near"; nb.scale.y = -1; nb.location.y = -4.0; link(nb, "River")
 # gorge cliffs far behind both banks
-for nm, y, h in (("Cliff_far", 48, 26), ("Cliff_near", -55, 22)):
+for nm, y, h in (("Cliff_far", 48, 26), ("Cliff_near", -75, 12)):
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=160, y_subdivisions=40, size=1); c = bpy.context.object; c.name = nm
     c.scale = (220, h, 1); bpy.ops.object.transform_apply(scale=True)
     c.rotation_euler.x = math.radians(80 if y > 0 else -80); c.location = (0, y, h * 0.45)
@@ -132,7 +133,7 @@ FZ = 1.0
 X0, X1, Y0, Y1, H = -3.2, 3.2, 5.0, 11.0, 3.0
 T = 0.15
 M_FRAME = mat("Window_frame", (0.92, 0.92, 0.88, 1), 0.4)
-M_ROOF = mat("Roof_metal", (0.45, 0.12, 0.08, 1), 0.5, 0.6)
+M_ROOF = mat("Roof_metal", (0.18, 0.22, 0.26, 1), 0.45, 0.6)
 box("Floor", (X1 - X0, Y1 - Y0, 0.1), (0, (Y0 + Y1) / 2, FZ - 0.05), M_FLOOR, "Clinic")
 box("Ceiling", (X1 - X0 + 0.6, Y1 - Y0 + 0.6, 0.15), (0, (Y0 + Y1) / 2, FZ + H + 0.07), M_ROOF, "Clinic")
 WX0, WX1, WZ0, WZ1 = -0.8, 0.8, FZ + 1.0, FZ + 2.25
@@ -189,7 +190,7 @@ place("desk", (0.6, 10.55, FZ), 90)
 place("Monitor", (0.6, 10.70, FZ + 0.779), 90)
 place("Mouse", (0.95, 10.35, FZ + 0.796), 90)
 place("Desk_plant", (-0.05, 10.62, FZ + 0.779), 90)
-place("chair", (0.5, 9.7, FZ), 200)
+place("chair", (1.55, 9.95, FZ), 240)
 place("cabinet", (-2.55, 10.65, FZ), 90)
 place("cabinet2", (-2.85, 8.6, FZ), 0)
 place("Clinic_plant", (-2.6, 5.7, FZ), 0)

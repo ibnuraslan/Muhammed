@@ -208,7 +208,7 @@ att.data.foreach_set("vector", [c for v in bo_.data.vertices for c in v.co])
 mm = bo_.data.materials[0]; nt = mm.node_tree; p = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
 A = nt.nodes.new("ShaderNodeAttribute"); A.attribute_name = "restpos"
 sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(A.outputs["Vector"], sep.inputs[0])
-mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -0.215; mr.inputs["From Max"].default_value = -0.27
+mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -0.13; mr.inputs["From Max"].default_value = -0.20
 mr.interpolation_type = 'SMOOTHSTEP'; nt.links.new(sep.outputs[1], mr.inputs["Value"])
 mp_ = nt.nodes.new("ShaderNodeMapping"); mp_.inputs["Scale"].default_value = (140, 70, 140); nt.links.new(A.outputs["Vector"], mp_.inputs["Vector"])
 vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.feature = 'F1'; vo.inputs["Randomness"].default_value = 0.9

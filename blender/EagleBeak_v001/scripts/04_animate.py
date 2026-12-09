@@ -192,7 +192,7 @@ HB_rest = rig.data.bones["head"].matrix_local
 # tip mesh is in rig-rest space; world = rig.matrix_world @ (pose head) @ rest_inv @ v
 TIPM = rig.matrix_world @ rig.pose.bones["head"].matrix @ HB_rest.inverted()
 rng = np.random.default_rng(11)
-bullet_dir = Vector((0, 1, 0))
+bullet_dir = Vector((-0.6, 1, 0)).normalized()
 for o in shards:
     c0 = TIPM @ Vector(o["c"])
     v = (Vector(rng.normal(size=3)) * 0.5 + bullet_dir * 1.0 + Vector((0.4, 0, 0.3))).normalized() * float(rng.uniform(0.0035, 0.007))  # m / frame (slow-mo)
@@ -243,13 +243,13 @@ for p in bme.polygons: p.use_smooth = True
 mcop = bpy.data.materials.new("Copper"); mcop.use_nodes = True; pc = mcop.node_tree.nodes["Principled BSDF"]
 pc.inputs["Base Color"].default_value = (0.95, 0.45, 0.25, 1); pc.inputs["Metallic"].default_value = 1; pc.inputs["Roughness"].default_value = 0.18
 bme.materials.append(mcop)
-bul.scale = (3.0, 3.0, 3.0)   # read better at macro
+bul.scale = (1.5, 1.5, 1.5)   # read better at macro
 tipW = TIPM @ Vector(np.mean([v.co[:] for v in tip.data.vertices], 0))
-bul.rotation_euler = (math.radians(-90), 0, 0)   # +Z -> +Y (comes from the camera side)
+bul.rotation_euler = bullet_dir.to_track_quat('Z', 'Y').to_euler()
 speed = 0.0022
 for f in (1, F_HIT, 150):
     bul.location = tipW + Vector((0, 1, 0)) * speed * (F_HIT - f) * -1 * -1 + Vector((0, speed * (F_HIT - f), 0)) * 0
-    bul.location = tipW - Vector((0, speed * (F_HIT - f), 0)); bul.keyframe_insert("location", frame=f)
+    bul.location = tipW - bullet_dir * speed * (F_HIT - f); bul.keyframe_insert("location", frame=f)
 for fc in _fcurves(bul.animation_data.action):
     for k in fc.keyframe_points: k.interpolation = 'LINEAR'
 key_vis(bul, 1, True); key_vis(bul, 150, False)
@@ -258,7 +258,7 @@ bpy.ops.mesh.primitive_torus_add(major_radius=0.007, minor_radius=0.0006, locati
 mr = bpy.data.materials.new("Shock"); mr.use_nodes = True; nr = mr.node_tree; nr.nodes.remove(nr.nodes["Principled BSDF"])
 gl = nr.nodes.new("ShaderNodeBsdfGlass"); gl.inputs["IOR"].default_value = 1.08; gl.inputs["Roughness"].default_value = 0.05
 nr.links.new(gl.outputs[0], nr.nodes["Material Output"].inputs[0]); ring.data.materials.append(mr)
-ring.parent = bul; ring.location = (0, 0, -0.006); link(ring, "FX")
+ring.parent = bul; ring.location = (0, 0, -0.006); link(ring, "FX"); ring.hide_render = True; ring.hide_viewport = True
 
 # ------------------------------------------------------------------ fish (trout): on the rock in front of the eagle; held / slips in B2; held in B9
 if "Fish" not in D:
@@ -289,8 +289,8 @@ if fish:
     def head_world(f):
         sc.frame_set(f); return rig.matrix_world @ rig.pose.bones["head"].matrix
     FISH_REST = Vector((0.55, -0.05, 0))
-    fz = rock_z(FISH_REST.x, FISH_REST.y) + 0.025
-    rest_m = Matrix.Translation(Vector((FISH_REST.x, FISH_REST.y, fz))) @ Euler((0, 0, math.radians(75))).to_matrix().to_4x4()
+    fz = max(rock_z(FISH_REST.x + dx, FISH_REST.y + dy) for dx in (-0.15, 0, 0.15) for dy in (-0.02, 0.02)) + 0.022
+    rest_m = Matrix.Translation(Vector((FISH_REST.x, FISH_REST.y, fz))) @ Euler((math.radians(90), 0, math.radians(75))).to_matrix().to_4x4()
     sc.frame_set(360); off = None
     def held(f0, f1, slip_f=None):
         H0 = head_world(f0)
@@ -334,7 +334,7 @@ if fish:
 bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1); tw = bpy.context.object; tw.name = "Towel"
 for v in tw.data.vertices:
     if v.co.z < 0: v.co.z = 0.0
-tw.scale = (0.30, 0.15, 0.13); bpy.ops.object.transform_apply(scale=True)
+tw.scale = (0.42, 0.21, 0.16); bpy.ops.object.transform_apply(scale=True)
 sol = tw.modifiers.new("Solid", 'SOLIDIFY'); sol.thickness = 0.012
 txw = bpy.data.textures.new("towelfold", 'CLOUDS'); txw.noise_scale = 0.05
 dsp = tw.modifiers.new("Folds", 'DISPLACE'); dsp.texture = txw; dsp.strength = 0.015
@@ -342,7 +342,7 @@ bpy.ops.object.shade_smooth(); tw.data.materials.append(bpy.data.materials["PH_t
 import bpy as _b
 _b.context.view_layer.objects.active = tw
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.sphere_project(); bpy.ops.object.mode_set(mode='OBJECT')
-TW0 = Vector((0.30, 7.0, TZ + 0.012))
+TW0 = Vector((0.38, 7.0, TZ + 0.012))
 key_vis(tw, 1, False); key_vis(tw, F_TP, True)
 key_loc_rot(tw, F_TP, TW0, R(0, 0, 0)); key_loc_rot(tw, 1880, TW0, R(0, 0, 0))
 key_loc_rot(tw, 1912, TW0 + Vector((0.22, 0.12, -0.07)), R(0, 18, 25)); key_loc_rot(tw, 2400, TW0 + Vector((0.22, 0.12, -0.07)), R(0, 18, 25))
