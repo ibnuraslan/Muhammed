@@ -1,0 +1,93 @@
+[
+ {
+  "beat": 1,
+  "t": 0.3,
+  "frame": 19,
+  "first_words": "The judge told him",
+  "n": 17
+ },
+ {
+  "beat": 2,
+  "t": 7.383,
+  "frame": 444,
+  "first_words": "The day had to",
+  "n": 8
+ },
+ {
+  "beat": 3,
+  "t": 10.717,
+  "frame": 644,
+  "first_words": "So the prisoner started",
+  "n": 5
+ },
+ {
+  "beat": 4,
+  "t": 12.8,
+  "frame": 769,
+  "first_words": "If he survived until",
+  "n": 23
+ },
+ {
+  "beat": 5,
+  "t": 22.383,
+  "frame": 1344,
+  "first_words": "So Friday couldn't be",
+  "n": 6
+ },
+ {
+  "beat": 6,
+  "t": 24.883,
+  "frame": 1494,
+  "first_words": "But once Friday was",
+  "n": 16
+ },
+ {
+  "beat": 7,
+  "t": 31.55,
+  "frame": 1894,
+  "first_words": "That meant Thursday was",
+  "n": 6
+ },
+ {
+  "beat": 8,
+  "t": 34.05,
+  "frame": 2044,
+  "first_words": "Using the same logic,",
+  "n": 18
+ },
+ {
+  "beat": 9,
+  "t": 41.55,
+  "frame": 2494,
+  "first_words": "He became completely convinced",
+  "n": 9
+ },
+ {
+  "beat": 10,
+  "t": 45.3,
+  "frame": 2719,
+  "first_words": "Then on Wednesday morning,",
+  "n": 13
+ },
+ {
+  "beat": 11,
+  "t": 50.717,
+  "frame": 3044,
+  "first_words": "He was genuinely shocked.",
+  "n": 4
+ },
+ {
+  "beat": 12,
+  "t": 52.383,
+  "frame": 3144,
+  "first_words": "And that was exactly",
+  "n": 10
+ },
+ {
+  "beat": 13,
+  "t": 56.55,
+  "frame": 3394,
+  "first_words": "By proving to himself",
+  "n": 15
+ }
+]
