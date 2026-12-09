@@ -79,7 +79,7 @@ L.new(night.outputs[2], bg.inputs[0]); bg.inputs[1].default_value = 1.0
 
 # ---------------------------------------------------------------- sea
 bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, 0)); sea = bpy.context.object; sea.name = "Sea"
-oc = sea.modifiers.new("Ocean", 'OCEAN'); oc.geometry_mode = 'GENERATE'; oc.resolution = 14; oc.spatial_size = 40
+oc = sea.modifiers.new("Ocean", 'OCEAN'); oc.geometry_mode = 'GENERATE'; oc.resolution = 10; oc.spatial_size = 40
 oc.repeat_x = oc.repeat_y = 6; oc.wave_scale = 0.55; oc.choppiness = 0.9; oc.wind_velocity = 9; oc.wave_alignment = 0.3
 oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.1; oc.random_seed = 3
 oc.time = 0.0; oc.keyframe_insert("time", frame=1); oc.time = 3400/60*0.9; oc.keyframe_insert("time", frame=3401)
