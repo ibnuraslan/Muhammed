@@ -159,7 +159,7 @@ json.dump(dict(HER=list(HER), TRUNK_Z=TRUNK_Z, TRUNK_R=TRUNK_R, LAT_Z=LAT_Z, RIS
           open(os.path.join(HERE, "layout.json"), "w"))
 
 # ------------------------------------------------------------------ ground: soil block (cut face at y=0) + surfaces
-soil = slab("Soil", X0, X1, 0.0, 34.0, -4.6, -0.15, M_SOIL, M_SOIL, C_SET)
+soil = slab("Soil", X0, X1, 0.0, 34.0, -9.5, -0.15, M_SOIL, M_SOIL, C_SET)
 # cutters: trunk, lateral, her shaft, risers, pond bowl
 cut = []
 def ccyl(name, p0, p1, r):
@@ -229,6 +229,11 @@ for i, x in enumerate(RISERS):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.30, depth=0.8, vertices=48, location=(x, 0.0, TRUNK_Z + 0.3))
     rh = bpy.context.active_object; boolean(trunk, rh); apply_mods(trunk); bpy.data.objects.remove(rh, do_unlink=True)
     riser_objs.append(r)
+CONN = [-22.0, -9.0, 8.0, 21.0]
+for i, x in enumerate(CONN):
+    tube("Conn%d" % i, (x - 1.2, 0, -0.35), (x, 0, TRUNK_Z + TRUNK_R - 0.04), 0.17, 0.13, M_PIPE, M_PIPE_IN)
+json.dump(dict(HER=list(HER), TRUNK_Z=TRUNK_Z, TRUNK_R=TRUNK_R, LAT_Z=LAT_Z, RISERS=RISERS, CONN=CONN, POND=[POND_X0, POND_X1, POND_W]),
+          open(os.path.join(HERE, "layout.json"), "w"))
 # trunk end caps upstream (left) - closed so the left end of the network reads as continuing off frame
 # outfall: a concrete headwall at the pond bank
 hw = box("Headwall", (0.5, 1.6, 1.4), (POND_X0 + 0.6, 0.8, TRUNK_Z + 0.1), M_BASIN, bevel=0.02); to_col(hw, C_UG)
@@ -275,10 +280,10 @@ print("HOUSE dims", [(h.name, tuple(round(v, 2) for v in h.dimensions)) for h in
 car = place(imp(MD + "/car.glb", "Car", 5.2, axis=None), (-20.0, 6.6, -0.15), 90)
 soften(car, rough_min=0.15)
 hedge_src = imp(MD + "/hedge.glb", "HedgeSrc", 1.4, axis=2)
-for i, (x, y) in enumerate([(-7.5, 12.0), (-9.0, 12.0), (7.0, 11.8), (8.6, 11.8), (-22.5, 12.0), (22.0, 12.0), (-24.0, 12.0)]):
+for i, (x, y) in enumerate([]):
     h = hedge_src.copy(); h.data = hedge_src.data; h.name = "Hedge%d" % i; place(h, (x, y, 0.0), random.uniform(0, 360))
     h.scale = (1.0, 1.0, random.uniform(0.85, 1.1))
-bpy.data.objects.remove(hedge_src, do_unlink=True) if hedge_src.users_collection == () else None
+bpy.data.objects.remove(hedge_src, do_unlink=True)
 def ph_blend(asset, name):
     d = os.path.join(PH, asset); bf = [f for f in os.listdir(d) if f.endswith(".blend")][0]
     with bpy.data.libraries.load(os.path.join(d, bf), link=False) as (src, dst): dst.objects = src.objects
@@ -398,7 +403,7 @@ def text_obj(name, s, size, loc, m, parent):
 LEDM = led("led_amber", (1.0, 0.45, 0.02)); LEDR = led("led_red", (1.0, 0.05, 0.02))
 SIGN_TXT = [text_obj("SignLine1", "FINE $300/DAY", 0.22, (0, -0.08, 2.72), LEDM, SIGN)]
 for k, v in enumerate(["$300", "$600", "$900", "$1,200", "$1,500", "$1,800"]):
-    SIGN_TXT.append(text_obj("SignTotal%d" % k, "TOTAL " + v, 0.30, (0, -0.08, 2.3), LEDR, SIGN))
+    SIGN_TXT.append(text_obj("SignTotal%d" % k, "TOTAL " + v, 0.25, (0, -0.08, 2.3), LEDR, SIGN))
 for pt in parts: pt.parent = SIGN; to_col(pt, C_PROP)
 
 # ------------------------------------------------------------------ concrete pieces (animated in stage B)
