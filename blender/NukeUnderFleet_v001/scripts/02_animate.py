@@ -119,7 +119,7 @@ def walk_path(name):
     y, x0, df = LANES[name]
     def p(f):
         u = max(0.0, min(1.0, (f - WALK0 - df) / float(WALK1 - WALK0)))
-        return Vector((x0 + 10.5 * u, y, 0.0))
+        return Vector((x0 + 8.6 * u, y, 0.0))
     return p
 for r in SAILORS:
     r.location = (0, 0, WELL_Z); r.keyframe_insert("location", frame=1)
@@ -270,7 +270,7 @@ for mn in ("M_Spray", "M_CapCloud", "M_Surge"):
 LSM = O["LSM60"]
 def dome_h(f):
     ks = [(k[0], k[1][1]) for k in DOME_K]; return pchip(ks)(f)
-LSMK = [(1, 0.0, 0, 0), (DET + 6, 0.0, 0, 0)] + [(f, max(0.0, dome_h(f) - 4.5), 10 * (f - DET) / (LSMW - DET), -16 * (f - DET) / (LSMW - DET)) for f in range(DET + 12, LSMW + 1, 6)]
+LSMK = [(1, 0.0, 0, 0), (DET + 6, 0.0, 0, 0)] + [(f, max(0.0, dome_h(f) + 1.5), 10 * (f - DET) / (LSMW - DET), -16 * (f - DET) / (LSMW - DET)) for f in range(DET + 12, LSMW + 1, 6)]
 for f, z_, rx, ry in LSMK:
     LSM.location = (0, 0, z_); LSM.rotation_euler = (R_(rx), R_(ry), 0)
     LSM.keyframe_insert("location", frame=f); LSM.keyframe_insert("rotation_euler", frame=f)

@@ -20,7 +20,7 @@ CAMK = [
     (B[2],     lambda: P(12.6, -1.6, 5.0),    lambda: P(0.0, 0.8, 1.8),      26),
     # B3: the crate (logo) and the sailors walking toward the camera; Sailor2 looks up; crane up to the boat; the fleet
     (B[2] + 70, lambda: P(11.0, -0.4, 3.9),   lambda: P(1.8, 1.6, 1.9),      30),
-    (B[2] + 140, lambda: P(9.8, 0.2, 3.5),    lambda: head_of(S2R, B[2] + 140), 32),
+    (B[2] + 140, lambda: P(10.6, 0.2, 3.9),   lambda: head_of(S2R, B[2] + 140), 34),
     (B[2] + 185, lambda: P(10.4, -0.4, 6.0),  lambda: P(120.0, 70.0, 25.0),  30),
     (B[2] + 240, lambda: P(14.0, -2.0, 16.0), lambda: P(52.0, 0.0, 0.0),     28),
     (B[3],     lambda: P(-40.0, -120.0, 70.0), lambda: P(60.0, 30.0, 0.0),   26),

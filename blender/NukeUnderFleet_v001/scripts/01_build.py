@@ -211,7 +211,7 @@ def water_mat():
     m = bpy.data.materials.new("M_Water"); m.use_nodes = True
     nt, out = nodes_clear(m); N, L = nt.nodes, nt.links
     p = N.new("ShaderNodeBsdfPrincipled")
-    p.inputs["Roughness"].default_value = 0.06; p.inputs["IOR"].default_value = 1.33
+    p.inputs["Roughness"].default_value = 0.13; p.inputs["IOR"].default_value = 1.33
     p.inputs["Coat Weight"].default_value = 0.0
     tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
     vl = N.new("ShaderNodeVectorMath"); vl.operation = 'LENGTH'
@@ -387,7 +387,19 @@ def navy_paint(name, base=(0.30, 0.34, 0.39), deck=(0.17, 0.19, 0.22), draft=6.0
     gm_ = N.new("ShaderNodeMath"); gm_.operation = 'MULTIPLY'; L.new(nz.outputs["Fac"], gm_.inputs[0])
     gv = N.new("ShaderNodeValue"); gv.name = "GREEN"; gv.outputs[0].default_value = 0.0; L.new(gv.outputs[0], gm_.inputs[1])
     L.new(gm_.outputs[0], gt.inputs["Factor"])
-    L.new(gt.outputs["Result"], p.inputs["Base Color"])
+    br = N.new("ShaderNodeTexBrick"); br.inputs["Scale"].default_value = 0.35; br.offset = 0.5
+    br.inputs["Mortar Size"].default_value = 0.012; br.inputs["Brick Width"].default_value = 0.6; br.inputs["Row Height"].default_value = 0.22
+    br.inputs["Color1"].default_value = (1, 1, 1, 1); br.inputs["Color2"].default_value = (0.93, 0.93, 0.93, 1); br.inputs["Mortar"].default_value = (0.62, 0.62, 0.62, 1)
+    L.new(tc.outputs["Object"], br.inputs["Vector"])
+    mn_ = N.new("ShaderNodeTexNoise"); mn_.inputs["Scale"].default_value = 0.15; mn_.inputs["Detail"].default_value = 5; L.new(tc.outputs["Object"], mn_.inputs["Vector"])
+    mr2 = N.new("ShaderNodeMapRange"); mr2.inputs["To Min"].default_value = 0.88; mr2.inputs["To Max"].default_value = 1.08; L.new(mn_.outputs["Fac"], mr2.inputs["Value"])
+    pm = N.new("ShaderNodeMix"); pm.data_type = 'RGBA'; pm.blend_type = 'MULTIPLY'; pm.inputs["Factor"].default_value = 1.0
+    L.new(gt.outputs["Result"], pm.inputs["A"]); L.new(br.outputs["Color"], pm.inputs["B"])
+    pm2 = N.new("ShaderNodeMix"); pm2.data_type = 'RGBA'; pm2.blend_type = 'MULTIPLY'; pm2.inputs["Factor"].default_value = 1.0
+    L.new(pm.outputs["Result"], pm2.inputs["A"]); L.new(mr2.outputs[0], pm2.inputs["B"])
+    L.new(pm2.outputs["Result"], p.inputs["Base Color"])
+    bpn = N.new("ShaderNodeBump"); bpn.inputs["Strength"].default_value = 0.3; bpn.inputs["Distance"].default_value = 0.02
+    L.new(br.outputs["Fac"], bpn.inputs["Height"]); L.new(bpn.outputs[0], p.inputs["Normal"])
     p.inputs["Emission Color"].default_value = (0.45, 0.85, 0.30, 1)
     ge = N.new("ShaderNodeMath"); ge.operation = 'MULTIPLY'; ge.inputs[1].default_value = 0.18; L.new(gm_.outputs[0], ge.inputs[0])
     gq = N.new("ShaderNodeMath"); gq.operation = 'MULTIPLY'; L.new(ge.outputs[0], gq.inputs[0]); L.new(gm_.outputs[0], gq.inputs[1])
@@ -631,7 +643,7 @@ add_fog(WB.data.materials[0]) if WB.data.materials else None
 # ================================================================== FX meshes (keyed in stage B)
 M_SPRAY = bpy.data.materials.new("M_Spray"); M_SPRAY.use_nodes = True
 def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, name_green="SPRAY_GREEN", low=(0.62, 0.70, 0.76),
-              under=(0.50, 0.50, 0.55), under_amt=0.5):
+              under=(0.50, 0.50, 0.55), under_amt=0.5, soft=True):
     nt, out = nodes_clear(m); N, L = nt.nodes, nt.links
     df = N.new("ShaderNodeBsdfDiffuse"); df.inputs["Color"].default_value = (*col, 1)
     tl = N.new("ShaderNodeBsdfTranslucent"); tl.inputs["Color"].default_value = (*col, 1)
@@ -654,7 +666,7 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     a1 = N.new("ShaderNodeMixShader"); a1.inputs[0].default_value = 0.25; L.new(df.outputs[0], a1.inputs[1]); L.new(tl.outputs[0], a1.inputs[2])
     a2 = N.new("ShaderNodeAddShader"); L.new(a1.outputs[0], a2.inputs[0]); L.new(em.outputs[0], a2.inputs[1])
     lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
-    sr = N.new("ShaderNodeMapRange"); sr.inputs["From Min"].default_value = 0.55; sr.inputs["From Max"].default_value = 0.92
+    sr = N.new("ShaderNodeMapRange"); sr.inputs["From Min"].default_value = 0.55 if soft else 5.0; sr.inputs["From Max"].default_value = 0.92 if soft else 6.0
     sr.inputs["To Min"].default_value = 0.0; sr.inputs["To Max"].default_value = 1.0; L.new(lw.outputs["Facing"], sr.inputs["Value"])
     trn = N.new("ShaderNodeBsdfTransparent"); a3 = N.new("ShaderNodeMixShader")
     L.new(sr.outputs[0], a3.inputs[0]); L.new(a2.outputs[0], a3.inputs[1]); L.new(trn.outputs[0], a3.inputs[2])
@@ -664,14 +676,14 @@ cloud_mat(M_SPRAY)
 M_CAPMAT = cloud_mat(bpy.data.materials.new("M_CapCloud"), col=(0.97, 0.95, 0.93), shadow=(0.55, 0.5, 0.55), emit=0.3, low=(0.90, 0.88, 0.86),
                      under=(0.42, 0.36, 0.33), under_amt=0.85)
 M_SURGE = cloud_mat(bpy.data.materials.new("M_Surge"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3)
-M_DOME = cloud_mat(bpy.data.materials.new("M_Dome"), col=(0.92, 0.96, 0.98), shadow=(0.45, 0.62, 0.70), emit=0.25, name_green="DOME_GREEN")
+M_DOME = cloud_mat(bpy.data.materials.new("M_Dome"), col=(0.92, 0.96, 0.98), shadow=(0.45, 0.62, 0.70), emit=0.25, name_green="DOME_GREEN", soft=False)
 M_GLOW = mat("M_FlashCore", (1, 1, 1), emit=((0.85, 0.97, 1.0), 40.0)); add_fog(M_GLOW)
 
 # dome: a displaced hemisphere seated on the water, scaled by FX_Dome
 bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=1.0)
 DOME = bpy.context.active_object; DOME.name = "FX_DomeMesh"; to_col(DOME, C_FX)
 bm = bmesh.new(); bm.from_mesh(DOME.data)
-bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.05], context='VERTS'); bm.to_mesh(DOME.data); bm.free()
+bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.35], context='VERTS'); bm.to_mesh(DOME.data); bm.free()   # foot goes under the water (no gap)
 for p in DOME.data.polygons: p.use_smooth = True
 tex = bpy.data.textures.new("T_DomeNoise", 'CLOUDS'); tex.noise_scale = 0.09; tex.noise_depth = 4
 dm = DOME.modifiers.new("lumps", 'DISPLACE'); dm.texture = tex; dm.strength = 0.07; dm.texture_coords = 'LOCAL'
