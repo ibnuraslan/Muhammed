@@ -37,19 +37,9 @@ def to_col(o, c):
 SOL, SOLB = human("Soldier", 1.0, 0.5, {"asian": 0.92, "caucasian": 0.08, "african": 0.0}, "short02/short02.mhclo",
                   "young_asian_male/young_asian_male.mhmat", "eyebrow001/eyebrow001.mhclo", height=0.45, weight=0.42,
                   muscle=0.55, clothes=["male_casualsuit01/male_casualsuit01.mhclo", "shoes03/shoes03.mhclo"])
-COM, COMB = human("Commander", 1.0, 0.88, {"asian": 0.92, "caucasian": 0.08, "african": 0.0}, "short03/short03.mhclo",
+COM, COMB = human("Commander", 1.0, 0.88, {"asian": 0.92, "caucasian": 0.08, "african": 0.0}, "short01/short01.mhclo",
                   "old_asian_male/old_asian_male.mhmat", "eyebrow002/eyebrow002.mhclo", height=0.45, weight=0.5,
                   muscle=0.45, clothes=["male_casualsuit05/male_casualsuit05.mhclo", "shoes03/shoes03.mhclo"])
-# the soldier's long hair for the decades: the same body built once more with long01, the hair moved onto the soldier
-TMP, TMPB = human("SolTmp", 1.0, 0.5, {"asian": 0.92, "caucasian": 0.08, "african": 0.0}, "long01/long01.mhclo",
-                  "young_asian_male/young_asian_male.mhmat", "eyebrow001/eyebrow001.mhclo", height=0.45, weight=0.42, muscle=0.55)
-LONG = [c for c in TMP.children if c.type == 'MESH' and "long01" in c.name.lower()][0]
-mw = LONG.matrix_world.copy(); LONG.parent = SOL; LONG.matrix_world = mw; LONG.name = "Soldier.long01"
-for m_ in LONG.modifiers:
-    if m_.type == 'ARMATURE': m_.object = SOL
-for c in list(TMP.children): bpy.data.objects.remove(c, do_unlink=True)
-bpy.data.objects.remove(TMP, do_unlink=True)
-
 for r, b in ((SOL, SOLB), (COM, COMB)):
     bake_keys(b); eye_fix(r)
 eye_group_fix()
@@ -101,8 +91,9 @@ def age_mix(m, b_color=None, b_image=None):
         uv = [n for n in nt.nodes if n.type == 'TEX_IMAGE' and n is not tn and n.inputs['Vector'].is_linked]
         if uv: nt.links.new(uv[0].inputs['Vector'].links[0].from_socket, tn.inputs['Vector'])
         nt.links.new(tn.outputs['Color'], mx.inputs['B'])
-    else:
+    elif True:
         mx.inputs['B'].default_value = (*b_color, 1)
+    else:
         ml = nt.nodes.new('ShaderNodeMix'); ml.data_type = 'RGBA'; ml.blend_type = 'MULTIPLY'; ml.inputs['Factor'].default_value = 1.0
         # keep the strand shading: grey * luminance of the original
         bw = nt.nodes.new('ShaderNodeRGBToBW'); nt.links.new(src, bw.inputs[0])
@@ -116,15 +107,13 @@ def age_mix(m, b_color=None, b_image=None):
 for m in S_CL.data.materials: age_mix(m, b_image=old_im)
 for c in SOL.children:
     nl = c.name.lower()
-    if c.type == 'MESH' and any(k in nl for k in ("short02", "long01", "eyebrow")):
+    if c.type == 'MESH' and any(k in nl for k in ("short02", "eyebrow")):
         for m in c.data.materials:
-            tint(m, (0.05, 0.04, 0.035))
-            age_mix(m, b_color=(0.80, 0.78, 0.74))
-    if c.type == 'MESH' and "long01" in nl:
-        to_col(c, C_CHAR)
+            tint(m, (0.20, 0.14, 0.09))
+            age_mix(m, b_color=(0.36, 0.355, 0.34))
 for c in COM.children:
-    if c.type == 'MESH' and any(k in c.name.lower() for k in ("short03", "eyebrow")):
-        for m in c.data.materials: tint(m, (0.62, 0.61, 0.60))
+    if c.type == 'MESH' and any(k in c.name.lower() for k in ("short01", "eyebrow")):
+        for m in c.data.materials: tint(m, (0.42, 0.41, 0.40))
 # the soldier's face ages: the MPFB old-skin texture blends into his skin (AGE_MIX)
 old_skin = "/root/.config/blender/5.2/extensions/.user/user_default/mpfb/data/skins/old_asian_male"
 osk = [f for f in os.listdir(old_skin) if f.endswith(".png") and "diffuse" in f.lower()] if os.path.isdir(old_skin) else []
@@ -143,6 +132,40 @@ if osk:
             nt.links.new(t0.outputs['Color'], mx.inputs['A']); nt.links.new(tn.outputs['Color'], mx.inputs['B'])
             for lk in outs: nt.links.new(mx.outputs['Result'], lk.to_socket)
             AGE_MATS.append(m.name)
+# a grey beard grows over the decades: a thin shell over his jaw, chin and cheeks (a copy of the body surface,
+# same skin weights, 2.5 mm out); its alpha is a stubble mask x the AGE factor (keyed in stage B)
+def beard_region(co):
+    x, y, z = abs(co.x), co.y, co.z
+    if y > -0.035 or z < 1.372 or z > 1.468: return False
+    if x < 0.030 and 1.429 < z < 1.468: return False          # lips and the mouth corners stay clear (moustache below)
+    if x < 0.045 and z > 1.458: return False
+    if z > 1.448 and x < 0.06: return False                    # under the nose / the cheek bones stay skin
+    if z < 1.388 and y > -0.07: return False                   # throat
+    return True
+BRD = SOLB.copy(); BRD.data = SOLB.data.copy(); BRD.name = "Soldier.beard"; BRD.data.name = "Soldier.beard"
+C_CHAR.objects.link(BRD); BRD.parent = SOL; BRD.matrix_world = SOLB.matrix_world.copy()
+hg_ = BRD.vertex_groups["HelperGeometry"].index; jc_ = BRD.vertex_groups["JointCubes"].index
+bm = bmesh.new(); bm.from_mesh(BRD.data); dl = bm.verts.layers.deform.active
+kill = [v for v in bm.verts if v[dl].get(hg_, 0) > 0.5 or v[dl].get(jc_, 0) > 0.5 or not beard_region(v.co)]
+bmesh.ops.delete(bm, geom=kill, context='VERTS'); bm.to_mesh(BRD.data); bm.free()
+for m_ in list(BRD.modifiers):
+    if m_.type not in ('ARMATURE',): BRD.modifiers.remove(m_)
+BRD.data.materials.clear()
+M_BEARD = bpy.data.materials.new("M_Beard"); M_BEARD.use_nodes = True; nt = M_BEARD.node_tree
+pb_ = nt.nodes["Principled BSDF"]; pb_.inputs["Base Color"].default_value = (0.34, 0.33, 0.31, 1); pb_.inputs["Roughness"].default_value = 0.7
+tc_ = nt.nodes.new("ShaderNodeTexCoord"); nz_ = nt.nodes.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 1400; nz_.inputs["Detail"].default_value = 2
+nt.links.new(tc_.outputs["Object"], nz_.inputs["Vector"])
+cr_ = nt.nodes.new("ShaderNodeValToRGB"); cr_.color_ramp.elements[0].position = 0.47; cr_.color_ramp.elements[1].position = 0.56
+nt.links.new(nz_.outputs["Fac"], cr_.inputs["Fac"])
+ag_ = nt.nodes.new("ShaderNodeMix"); ag_.data_type = 'FLOAT'; ag_.name = "AGE_MIX_beard"; ag_.inputs[2].default_value = 0.0; ag_.inputs[3].default_value = 1.0
+ag_.inputs['Factor'].default_value = 0.0
+mu_ = nt.nodes.new("ShaderNodeMath"); mu_.operation = 'MULTIPLY'
+nt.links.new(cr_.outputs["Color"], mu_.inputs[0]); nt.links.new(ag_.outputs[0], mu_.inputs[1])
+nt.links.new(mu_.outputs[0], pb_.inputs["Alpha"])
+BRD.data.materials.append(M_BEARD)
+d_ = BRD.modifiers.new("out", 'DISPLACE'); d_.strength = 0.0025; d_.mid_level = 0.0; d_.direction = 'NORMAL'
+for pp in BRD.data.polygons: pp.use_smooth = True
+print("BEARD verts", len(BRD.data.vertices))
 print("AGE mats", AGE_MATS)
 sc["AGE_MATS"] = AGE_MATS
 
@@ -165,13 +188,13 @@ def noise_mat(name, c1, c2, scale=4.0, rough=0.7, bump=0.25, detail=6.0, c3=None
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = bump
     nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
     return m
-M_SOIL = noise_mat("M_Soil", (0.30, 0.13, 0.05), (0.42, 0.20, 0.07), scale=3.0, rough=0.85, bump=0.3, c3=(0.12, 0.30, 0.05), s3=0.6)
+M_SOIL = noise_mat("M_Soil", (0.30, 0.13, 0.05), (0.42, 0.20, 0.07), scale=3.0, rough=0.85, bump=0.3, c3=(0.22, 0.20, 0.06), s3=0.6)
 M_ISLAND = noise_mat("M_Island", (0.03, 0.20, 0.03), (0.10, 0.38, 0.06), scale=0.05, rough=0.8, bump=0.4, c3=(0.45, 0.32, 0.14), s3=0.02)
 M_SAND = noise_mat("M_Sand", (0.85, 0.70, 0.45), (0.95, 0.82, 0.55), scale=0.2, rough=0.8, bump=0.1)
 M_SEA = mat("M_Sea", (0.0, 0.42, 0.55), rough=0.08); M_SEA.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.25
 M_BAMBOO = noise_mat("M_Bamboo", (0.55, 0.42, 0.16), (0.68, 0.55, 0.22), scale=30, rough=0.5, bump=0.15)
 M_THATCH = mat("M_Thatch", (0.55, 0.42, 0.18), rough=0.8)
-M_CLOUD = mat("M_Cloud", (1.0, 1.0, 1.0), rough=1.0, emit=((1.0, 1.0, 1.0), 0.35))
+M_CLOUD = mat("M_Cloud", (1.0, 1.0, 1.0), rough=1.0, emit=((1.0, 1.0, 1.0), 0.9))
 M_METAL = mat("M_RifleMetal", (0.08, 0.08, 0.09), rough=0.35, metal=0.8)
 
 # ================================================================== terrain: the clearing ground + the island + the sea
@@ -185,7 +208,7 @@ def grid(name, size, n, hfunc, material, loc=(0, 0, 0)):
     return o
 def ground_h(x, y):
     r = math.hypot(x, y)
-    hill = 0.0 if r < 10 else 0.35 * (r - 10) ** 1.1 * 0.12
+    hill = 0.0
     return pnoise(Vector((x * 0.08, y * 0.08, 0.3))) * 0.18 * min(1.0, max(0.0, (r - 10.0) / 5.0)) + min(hill, 6.0)
 GROUND = grid("Ground", 120, 240, ground_h, M_SOIL); to_col(GROUND, C_SET)
 def island_h(x, y):
@@ -194,7 +217,8 @@ def island_h(x, y):
     coast = 700 + 60 * pnoise(Vector((x * 0.004, y * 0.004, 1.0)))
     fall = max(0.0, min(1.0, (coast - r) / 120))
     h = (base + 14 + 10 * pnoise(Vector((x * 0.01, y * 0.01, 2.0)))) * fall - 6 * (1 - fall)
-    if r < 70: h = min(h, -0.4 + (r / 70) * 0.0)      # under the local ground
+    ramp = max(0.0, min(1.0, (r - 62.0) / 160.0)); ramp = ramp * ramp * (3 - 2 * ramp)
+    h = h * ramp - 0.4 * (1 - ramp)
     return h
 ISL = grid("Island", 1800, 300, island_h, M_ISLAND); to_col(ISL, C_SET)
 bpy.ops.mesh.primitive_plane_add(size=6000, location=(0, 0, -1.2)); SEA = bpy.context.active_object; SEA.name = "Sea"
@@ -214,7 +238,27 @@ L_MON = lib_asset("monstera.glb", "LIB_Monstera", 1.4)
 L_TP2 = lib_asset("tplant2.glb", "LIB_TPlant", 1.6)
 L_FERN = lib_asset("fern.glb", "LIB_Fern", 0.9)
 L_TREE = lib_asset("jtree.glb", "LIB_JTree", 20.0)
+def _big_rock(o):
+    return o.name.endswith("defaultMaterial.001") or o.name == "defaultMaterial.001"
 L_ROCK = lib_asset("rock.glb", "LIB_Rock", 2.0, axis=0)
+# split the pack: keep the biggest connected piece
+bm_ = bmesh.new(); bm_.from_mesh(L_ROCK.data); bm_.verts.ensure_lookup_table()
+seen_ = set(); comps_ = []
+for v in bm_.verts:
+    if v in seen_: continue
+    st_ = [v]; comp_ = []; seen_.add(v)
+    while st_:
+        x_ = st_.pop(); comp_.append(x_)
+        for e_ in x_.link_edges:
+            y_ = e_.other_vert(x_)
+            if y_ not in seen_: seen_.add(y_); st_.append(y_)
+    comps_.append(comp_)
+comps_.sort(key=len, reverse=True)
+for c_ in comps_[1:]: bmesh.ops.delete(bm_, geom=c_, context='VERTS')
+bm_.to_mesh(L_ROCK.data); bm_.free()
+vv = [v.co for v in L_ROCK.data.vertices]; mn_ = Vector([min(v[i] for v in vv) for i in range(3)]); mx2 = Vector([max(v[i] for v in vv) for i in range(3)])
+L_ROCK.data.transform(Matrix.Scale(1.0 / max(mx2 - mn_), 4) @ Matrix.Translation(-Vector(((mn_.x + mx2.x) / 2, (mn_.y + mx2.y) / 2, mn_.z))))
+print("ROCK piece dims", [round(x, 3) for x in (mx2 - mn_) / max(mx2 - mn_)])
 for o in (L_PALM, L_PALM2, L_BAN, L_MON, L_TP2, L_FERN, L_TREE, L_ROCK):
     for m in o.data.materials:
         if not m or not m.use_nodes: continue
@@ -231,12 +275,16 @@ for i, m in enumerate(L_PALM2.data.materials):
         t2 = nt_.nodes.new("ShaderNodeTexImage"); t2.image = tx[0].image
         nt_.links.new(t2.outputs["Color"], pr.inputs["Base Color"]); nt_.links.new(t2.outputs["Alpha"], pr.inputs["Alpha"])
     L_PALM2.data.materials[i] = nm_
+moss_idx = [i for i, m in enumerate(L_TREE.data.materials) if m and "mousse" in m.name.lower()]
+bm_t = bmesh.new(); bm_t.from_mesh(L_TREE.data)
+bmesh.ops.delete(bm_t, geom=[f_ for f_ in bm_t.faces if f_.material_index in moss_idx], context='FACES')
+bm_t.to_mesh(L_TREE.data); bm_t.free(); print("MOSS removed slots", moss_idx)
 for m in L_TREE.data.materials:
     if m and "mousse" in m.name.lower(): tint(m, (0.55, 1.1, 0.45))
     if m and m.use_nodes:
         for n in m.node_tree.nodes:
             if n.type == 'TEX_IMAGE' and "mousse" in m.name.lower(): pass
-M_BURLAP = noise_mat("M_Burlap", (0.62, 0.48, 0.28), (0.74, 0.60, 0.36), scale=60, rough=0.85, bump=0.2)
+M_BURLAP = noise_mat("M_Burlap", (0.42, 0.28, 0.12), (0.55, 0.38, 0.17), scale=60, rough=0.85, bump=0.25)
 for o in (L_PALM,):
     for m in o.data.materials:
         for n in m.node_tree.nodes:
@@ -272,18 +320,19 @@ for i, (x, y, r) in enumerate(cands[:1100]):
     elif u < 0.45: place(L_BAN, "Ban_%d" % i, (x, y), s=random.uniform(0.8, 1.4))
     elif u < 0.62: place(L_MON, "Mon_%d" % i, (x, y), s=random.uniform(0.9, 1.8))
     elif u < 0.80: place(L_TP2, "TP_%d" % i, (x, y), s=random.uniform(0.9, 1.7))
-    elif u < 0.96: place(L_FERN, "Fern_%d" % i, (x, y), s=random.uniform(1.0, 1.9))
+    elif u < 0.96 and r > 16: place(L_FERN, "Fern_%d" % i, (x, y), s=random.uniform(1.0, 1.9))
     elif r > 14: place(L_TREE, "JTree_%d" % i, (x, y), s=random.uniform(0.6, 0.9), sink=2.5)
 # the floor of the clearing: low ferns and plants (kept off his paths)
 for i in range(90):
     x, y = random.uniform(-7, 7), random.uniform(-2, 7)
     if math.hypot(x - (-1.3), y - 1.2) < 1.6 or math.hypot(x + 3.6, y - 4.6) < 2.2 or (abs(x) < 1.8 and y < 6.5) or (x > 0.5 and y < 2.5):
         continue
-    place(L_FERN if i % 2 else L_TP2, "Floor_%d" % i, (x, y), s=random.uniform(0.7, 1.2))
+    if math.hypot(x + 1.2, y - 2.0) < 1.8 or math.hypot(x - 0.5, y - 0.5) < 1.6 or math.hypot(x + 2.2, y - 1.5) < 1.6: continue
+    place(L_MON if i % 2 else L_TP2, "Floor_%d" % i, (x, y), s=random.uniform(0.6, 1.0))
 # rocks
-ROCK = place(L_ROCK, "CoconutRock", (-1.3, 1.2), s=0.45, rz=0.3, c=C_SET, sink=0.08)
+ROCK = place(L_ROCK, "CoconutRock", (-1.3, 1.25), s=0.95, rz=0.3, c=C_SET, sink=0.04); ROCK.scale.z = 0.95 * 1.7
 for i in range(14):
-    th = random.uniform(0, 6.283); r = random.uniform(8, 20); place(L_ROCK, "Rock_%d" % i, (r * math.cos(th), r * math.sin(th)), s=random.uniform(0.5, 1.4), sink=0.2)
+    th = random.uniform(0, 6.283); r = random.uniform(8, 20); place(L_ROCK, "Rock_%d" % i, (r * math.cos(th), r * math.sin(th)), s=random.uniform(0.8, 2.2), sink=0.2)
 # island cover: palms instanced by a particle system (far from the clearing)
 vg = ISL.vertex_groups.new(name="veg")
 for v in ISL.data.vertices:
@@ -333,18 +382,22 @@ M_CRATE = mat("M_Crate", (0.25, 0.32, 0.15), rough=0.6)
 M_LOGO = mat("M_CrateLogo", (1, 1, 1), rough=0.55); nt = M_LOGO.node_tree; tn = nt.nodes.new("ShaderNodeTexImage"); tn.image = crate_im
 nt.links.new(tn.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
 CRATE = box("Crate", (0.95, 0.6, 0.6), (-3.25, 3.40, 0.30), M_CRATE, bevel=0.015)
-CRATE.rotation_euler = (0, 0, R_(-8)); to_col(CRATE, C_SET)
+to_col(CRATE, C_SET)
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); LP = bpy.context.active_object; LP.name = "Crate_LogoFace"
 LP.scale = (0.9, 0.5625, 1); bpy.ops.object.transform_apply(scale=True)
 LP.rotation_euler = (R_(90), 0, 0); LP.data.materials.append(M_LOGO)
-LP.parent = CRATE; LP.location = (0, -0.302, 0.0); to_col(LP, C_SET)
+to_col(LP, C_SET)
 L_RB = lib_asset("ricebag.glb", "RiceBags", 0.62)
 RB = bpy.data.objects.new("RicePile", L_RB.data); C_SET.objects.link(RB); RB.location = (HX - 0.4, HY + 0.2, 0); RB.scale = (1.5, 1.5, 1.5)
 L_SACK = lib_asset("sack.glb", "LIB_Sack", 0.55)
 for i in range(len(L_SACK.data.materials)): L_SACK.data.materials[i] = M_BURLAP
 SACK = bpy.data.objects.new("RiceSack", L_SACK.data); C_PROP.objects.link(SACK); SACK.location = (-2.0, 0.9, 0)
 # ================================================================== props
-RIFLE = imp(os.path.join(GLB, "rifle.glb"), "Rifle", target_dim=1.11, axis=0); soften(RIFLE, rough_min=0.4); to_col(RIFLE, C_PROP)
+def _rifle_part(o):
+    if o.name.startswith("Cube"): return False
+    ps = [o.matrix_world @ v.co for v in o.data.vertices]; cz = sum(p.z for p in ps) / len(ps)
+    return cz < 0.12
+RIFLE = imp(os.path.join(GLB, "rifle.glb"), "Rifle", target_dim=1.11, axis=0, keep=_rifle_part); soften(RIFLE, rough_min=0.4); to_col(RIFLE, C_PROP)
 # origin to the balance point (grip area) for the hand-over: x = 0 (middle of the rifle), z = middle
 mn = Vector([min(v.co[i] for v in RIFLE.data.vertices) for i in range(3)]); mx_ = Vector([max(v.co[i] for v in RIFLE.data.vertices) for i in range(3)])
 RIFLE.data.transform(Matrix.Translation(Vector((0, 0, -(mn.z + mx_.z) / 2))))
@@ -451,7 +504,7 @@ def leaflet_rain():
     def rnd(lo, hi, seed):
         n = node("FunctionNodeRandomValue", data_type='FLOAT'); n.inputs["Min"].default_value = lo; n.inputs["Max"].default_value = hi
         n.inputs["Seed"].default_value = seed; return n.outputs[0]
-    pts = node("GeometryNodePoints"); pts.inputs["Count"].default_value = 7000
+    pts = node("GeometryNodePoints"); pts.inputs["Count"].default_value = 7900
     clk = bpy.data.objects.new("RainClock", None); C_SKY.objects.link(clk)
     ck = node("GeometryNodeObjectInfo"); ck.inputs["Object"].default_value = clk; ck.transform_space = 'ORIGINAL'
     sx = node("ShaderNodeSeparateXYZ"); Lk(ck.outputs["Location"], sx.inputs[0]); T = sx.outputs[0]
@@ -465,7 +518,10 @@ def leaflet_rain():
     # plane door path: x = -10 + 38*t, y = 3, z = 40 (matches the DropPlane keys in stage B)
     doorx = math_('ADD', -10.0, math_('MULTIPLY', t0, 38.0))
     x0p = math_('ADD', doorx, rnd(-3, 3, 5)); y0p = rnd(-2.0, 8.0, 6); z0p = rnd(37.0, 40.0, 7)
-    x0r = rnd(-30, 30, 8); y0r = rnd(-14, 26, 9); z0r = rnd(30.0, 40.0, 10)
+    is_near = math_('GREATER_THAN', idx, 6999.5)
+    x0r = math_('ADD', math_('MULTIPLY', rnd(-30, 30, 8), math_('SUBTRACT', 1.0, is_near)), math_('MULTIPLY', rnd(-2.5, 3.5, 30), is_near))
+    y0r = math_('ADD', math_('MULTIPLY', rnd(-14, 26, 9), math_('SUBTRACT', 1.0, is_near)), math_('MULTIPLY', rnd(-2.0, 4.5, 31), is_near))
+    z0r = math_('ADD', math_('MULTIPLY', rnd(30.0, 40.0, 10), math_('SUBTRACT', 1.0, is_near)), math_('MULTIPLY', rnd(9.0, 16.0, 32), is_near))
     def sel(a_, b_):
         m = node("ShaderNodeMix", data_type='FLOAT'); Lk(is_plane, m.inputs[0]); Lk(b_, m.inputs[2]); Lk(a_, m.inputs[3]); return m.outputs[0]
     x0 = sel(x0p, x0r); y0 = sel(y0p, y0r); z0 = sel(z0p, z0r)
@@ -553,6 +609,15 @@ for m_ in bpy.data.materials:
             r_, g_, b_, a_ = n_.inputs["Base Color"].default_value
             h_, l_, s__ = colorsys.rgb_to_hls(r_, g_, b_)
             if s__ > 0.05: n_.inputs["Base Color"].default_value = (*colorsys.hls_to_rgb(h_, l_, min(1.0, s__ * 1.2)), a_)
+# the logo face on the crate front (world box of the crate mesh)
+bpy.context.view_layer.update()
+cv = [CRATE.matrix_world @ v.co for v in CRATE.data.vertices]
+cx = (min(v.x for v in cv) + max(v.x for v in cv)) / 2; cz = (min(v.z for v in cv) + max(v.z for v in cv)) / 2
+LP.parent = None; LP.location = (cx, min(v.y for v in cv) - 0.004, cz); LP.rotation_euler = (R_(90), 0, 0)
+print("CRATE box", round(cx, 3), round(min(v.y for v in cv), 3), round(cz, 3))
+# a soft sky fill over the clearing (the canopy shades the floor)
+sf = bpy.data.lights.new("SkyFill", 'AREA'); sf.energy = 6000; sf.size = 18; sf.color = (0.80, 0.90, 1.0)
+SF = bpy.data.objects.new("SkyFill", sf); C_SET.objects.link(SF); SF.location = (0, 2, 14)
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print("BUILD_OK", OUT)
 for r in (SOL, COM):

@@ -146,7 +146,7 @@ def path_walk(H, ctrl, pts, f0, f1, end_yaw=None, stride=0.62, lift=0.07, crouch
     H.walk(p, yf, f0, f1, stride=stride, lift=lift, crouch=crouch_, lean=lean)
     if arms: walk_arms(ctrl, p, f0, f1, stride=stride)
     return p, yf
-def head_to(ctrl, f, target, blend=1.0): look_at(ctrl, f, Vector(target), blend=blend)
+def head_to(ctrl, f, target, blend=1.0): look_at(ctrl, f, Vector(target), limit=(70, 30), blend=blend)
 def face(rig, f, **kw): key_face(rig, f, **kw)
 
 # ================================================================== B1-B2: the leaflet storm; he snatches one, crumples it
@@ -162,10 +162,11 @@ FG = 300
 crouch(FG, S1, Y1 + 6, depth=0.30, flex=12); fs(FG)
 fw1 = yaw_dir(Y1 + 6); lf1 = lat_of(Y1 + 6)
 sh = Wh(SOL, "upperarm01.R")
-grab = sh + fw1 * 0.42 + Vector((0, 0, -0.02)) - lf1 * 0.10
+shm0 = (Wh(SOL, "upperarm01.R") + Wh(SOL, "upperarm01.L")) / 2
+grab = shm0 + fw1 * 0.40 + Vector((0, 0, 0.02)) - lf1 * 0.02
 HS_.key_hand("R", FG, grab - fw1 * 0.06, fw1 + Vector((0, 0, 0.25)), Vector((0, 0, -1)) - lf1 * 0.3, pole=sh - lf1 * 0.35 + Vector((0, 0, -0.35)))
 apply_pose(SOL, "R", "pinch", FG)
-HS_.key_hand("R", FG - 22, grab - fw1 * 0.20 + Vector((0, 0, -0.18)), fw1 + Vector((0, 0, 0.4)), Vector((0, 0, -1)) - lf1 * 0.3, pole=sh - lf1 * 0.35 + Vector((0, 0, -0.35)))
+HS_.key_hand("R", FG - 22, grab - fw1 * 0.12 + Vector((0, 0, -0.22)) - lf1 * 0.06, fw1 + Vector((0, 0, 0.4)), Vector((0, 0, -1)) - lf1 * 0.3, pole=sh - lf1 * 0.35 + Vector((0, 0, -0.35)))
 apply_pose(SOL, "R", "open_alarm", FG - 22)
 knees_hands(FG - 40, Y1); apply_pose(SOL, "L", "relaxed", FG)
 fs(FG); Mg = W(SOL, "wrist.R") @ REL["S_R_pinch"] @ Matrix.Rotation(math.radians(-90), 4, 'Z') @ Matrix.Translation((0, 0.093, 0))
@@ -182,9 +183,10 @@ owner_switch(LEAF, FG, SOL, "wrist.R", log=log)
 # he brings it up to his face and reads it (f300-368), then glares (B2)
 crouch(330, S1, Y1, depth=0.26, flex=8)
 fs(330); sh = Wh(SOL, "upperarm01.R"); eye = (Wh(SOL, "eye.L") + Wh(SOL, "eye.R")) / 2; fw1 = yaw_dir(Y1); lf1 = lat_of(Y1)
-read_pt = eye + fw1 * 0.36 + Vector((0, 0, -0.26)) - lf1 * 0.03
+shm = (Wh(SOL, "upperarm01.R") + Wh(SOL, "upperarm01.L")) / 2
+read_pt = shm + fw1 * 0.40 + Vector((0, 0, -0.24)) - lf1 * 0.03
 for f in (330, 368, 400):
-    HS_.key_hand("R", f, read_pt - fw1 * 0.05 + Vector((0, 0, -0.02 + 0.004 * math.sin(f / 9))), fw1 * 0.3 + Vector((0, 0, 1)), -fw1, pole=sh - lf1 * 0.4 + Vector((0, 0, -0.45)))
+    HS_.key_hand("R", f, read_pt - fw1 * 0.05 + Vector((0, 0, -0.02 + 0.004 * math.sin(f / 9))), fw1 * 1.0 + Vector((0, 0, 0.45)), -fw1 * 0.4 + Vector((0, 0, 1)) * -0.9, pole=sh - lf1 * 0.4 + Vector((0, 0, -0.45)))
 for f in (330, 368):
     head_to(SC_, f, read_pt + Vector((0, 0, 0.08)))
 face(SOL, 330, brow=0.2, squint=0.2); face(SOL, 368, brow=-0.3, squint=0.5)
@@ -200,7 +202,7 @@ vis(BALL, 1, False); vis(BALL, 425, False); vis(BALL, 426, True); vis(LEAF, 426,
 # the ball rides the fist (calibrated inside the curled fingers)
 fs(432); wr, d, n, a = hand_frame_world(SOL, "R"); ball_c = Wh(SOL, "wrist.R").lerp(Wh(SOL, "finger3-1.R"), 1.05) + n * 0.035
 M = Matrix.Translation(ball_c); key_basis(BALL, 425, M); owner_switch(BALL, 426, SOL, "wrist.R", log=log)
-HS_.key_hand("R", 440, read_pt + fw1 * 0.05 + Vector((0, 0, 0.10)) - lf1 * 0.05, fw1 * 0.2 + Vector((0, 0, 1)), -fw1, pole=sh - lf1 * 0.4 + Vector((0, 0, -0.45)))
+HS_.key_hand("R", 440, read_pt + fw1 * 0.08 + Vector((0, 0, -0.10)) - lf1 * 0.08, fw1 * 0.2 + Vector((0, 0, 1)), -fw1, pole=sh - lf1 * 0.4 + Vector((0, 0, -0.45)))
 # fling down to his right (f455-470)
 fs(440); sh = Wh(SOL, "upperarm01.R")
 HS_.key_hand("R", 462, sh + fw1 * 0.38 - lf1 * 0.30 + Vector((0, 0, -0.42)), fw1 * 0.5 + Vector((0, 0, -1)) - lf1 * 0.4, -lf1, pole=sh - lf1 * 0.5 + Vector((0, 0, -0.3)))
@@ -230,7 +232,7 @@ for f in (575, 640): hang_hand(SC_, "L", f, bend=0.25); hang_hand(SC_, "R", f, b
 stand(HS_, SC_, 640, S1 + Vector((0.0, 0.05, 0)), Y1 + 40, flex=6)
 # the walk (a crouched, careful pace) to the hideout entrance, through the leaflets
 WALK1 = [(650, (S1.x, S1.y)), (720, (-0.3, 2.6)), (800, (-1.4, 3.0)), (880, (-2.3, 3.05))]
-p1, yf1 = path_walk(HS_, SC_, WALK1, 650, 880, end_yaw=-60.0, stride=0.55, crouch_=0.10, lean=12)
+p1, yf1 = path_walk(HS_, SC_, WALK1, 650, 880, end_yaw=-60.0, stride=0.58, crouch_=0.04, lean=7)
 for f in range(660, 880, 40):
     head_to(SC_, f, path_fn(WALK1)(min(880, f + 60)) + Vector((-0.4, -2.5, 6.0)) * (1 if (f // 40) % 2 else 0.3), blend=0.7)
 face(SOL, 700, brow=-0.6, squint=0.5); face(SOL, 860, brow=-0.4, squint=0.4)
@@ -249,16 +251,20 @@ face(SOL, 930, brow=-0.5, squint=0.5); face(SOL, 1100, brow=-0.7, squint=0.7); f
 
 # ================================================================== B5: the coconut on the rock; the stolen rice; aircraft overhead
 ROCK = O["CoconutRock"]
-rb = BVHTree.FromObject(ROCK, bpy.context.evaluated_depsgraph_get())
-def rock_top(x, y):
-    Mi = ROCK.matrix_world.inverted(); hit = rb.ray_cast(Mi @ Vector((x, y, 3)), (Mi.to_3x3() @ Vector((0, 0, -1))).normalized(), 10)
-    return (ROCK.matrix_world @ hit[0]).z if hit[0] is not None else 0.3
-S5 = Vector((-1.3, 0.55, 0)); Y5 = 180.0           # faces +Y, toward the rock (the camera beyond the rock sees his face)
+bpy.context.view_layer.update(); rb = BVHTree.FromObject(ROCK, bpy.context.evaluated_depsgraph_get())
+RV = [ROCK.matrix_world @ v.co for v in ROCK.data.vertices]
+RBV = BVHTree.FromPolygons(RV, [p.vertices[:] for p in ROCK.data.polygons])
+def rock_top(x, y, r=None):
+    hit = RBV.ray_cast(Vector((x, y, 5.0)), Vector((0, 0, -1)), 10.0)
+    return hit[0].z if hit[0] is not None else 0.0
+log("rock world box", tuple(round(min(v[i] for v in RV), 2) for i in range(3)), tuple(round(max(v[i] for v in RV), 2) for i in range(3)))
+S5 = Vector((-1.35, 0.36, 0)); Y5 = 180.0           # faces +Y, toward the rock (the camera beyond the rock sees his face)
 # relocation while the camera is up above the canopy (B4 crane, f1150-1250): hold, then jump
 crouch(1243, H4, Y4, depth=0.36, flex=20); knees_hands(1243, Y4)
 cut(SOL, 1243)
 crouch(1244, S5, Y5, depth=0.34, flex=24); knees_hands(1244, Y5)
-top = rock_top(-1.3, 1.15); STRIKE = Vector((-1.3, 1.05, top + 0.07))
+vtop = max(RV, key=lambda v: v.z - 0.6 * max(0.0, ((v.x + 1.3) ** 2 + (v.y - 1.0) ** 2) ** 0.5 - 0.25))
+top = vtop.z; STRIKE = Vector((vtop.x, vtop.y, top + 0.075)); log('strike point', tuple(round(x, 3) for x in STRIKE))
 log("rock top", round(top, 3))
 # the coconut sits on the ground by his right knee; he picks it up (f1262), raises it (f1290), smashes it down (f1318)
 fs(1244); fw5 = yaw_dir(Y5); lf5 = lat_of(Y5)
@@ -267,20 +273,23 @@ knees_hands(1244, Y5)
 crouch(1262, S5, Y5 - 8, depth=0.36, flex=30, side=-4)
 fs(1262); sh = Wh(SOL, "upperarm01.L"); surface_hand(SC_, "L", 1262, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.065)), fw5 * 0.6 + Vector((0, 0, -0.8)))
 fs(1262); sh = Wh(SOL, "upperarm01.R")
-cgx, cgy = S5.x - 0.12, S5.y + 0.50
-coco_ground = Vector((cgx, cgy, rock_top(cgx, cgy) + 0.075)); log('coconut rests on the rock at', tuple(round(x, 3) for x in coco_ground))
-apply_pose(SOL, "R", "open_alarm", 1248)
-Mpick = ball_hand(HS_, SOL, "R", 1262, coco_ground, fw5, Vector((0, 0, -1)), REL["S_R_ball"], pole=sh - lf5 * 0.5 + Vector((0, 0, -0.2)), search=True)
-key_basis(COCO, 1, Matrix.Translation(coco_ground) @ Mpick.to_3x3().to_4x4()); log('coconut pick gap mm', round((Mpick.translation - coco_ground).length * 1000, 1), tuple(round(x, 3) for x in (Mpick.translation - coco_ground)))
-owner_switch(COCO, 1262, SOL, "wrist.R", log=log)
+# he arrives with the coconut already in his hand (relocated while the camera is in the sky; it is not seen before f1244)
+fs(1262); hold = Wh(SOL, "upperarm01.R") + fw5 * 0.34 + Vector((0, 0, -0.30)) - lf5 * 0.02
+Mhold = ball_hand(HS_, SOL, "R", 1262, hold, fw5 + Vector((0, 0, 0.5)), (fw5 + Vector((0, 0, 0.6))).normalized(), REL["S_R_ball"], pole=sh - lf5 * 0.5 + Vector((0, 0, -0.2)))
+fs(1244); hold0 = Wh(SOL, "upperarm01.R") + fw5 * 0.30 + Vector((0, 0, -0.34))
+Mh0 = ball_hand(HS_, SOL, "R", 1244, hold0, fw5 + Vector((0, 0, 0.5)), (fw5 + Vector((0, 0, 0.6))).normalized(), REL["S_R_ball"], pole=sh - lf5 * 0.5 + Vector((0, 0, -0.2)))
+fs(1244); key_basis(COCO, 1, W(SOL, "wrist.R") @ REL["S_R_ball"]); key_basis(COCO, 1243, W(SOL, "wrist.R") @ REL["S_R_ball"])
+vis(COCO, 1, False); vis(COCO, 1243, False); vis(COCO, 1244, True)
+BAKE = [(COCO, SOL, "wrist.R", REL["S_R_ball"], 1244, 1318)]
+coco_ground = hold
 crouch(1290, S5, Y5, depth=0.26, flex=6)
 fs(1290); sh = Wh(SOL, "upperarm01.R")
-up_pt = sh + fw5 * 0.30 + Vector((0, 0, 0.22)) - lf5 * 0.06
+up_pt = sh + fw5 * 0.34 + Vector((0, 0, 0.0)) - lf5 * 0.12
 ball_hand(HS_, SOL, "R", 1290, up_pt, Vector((0, 0, 1)) + fw5 * 0.3, fw5 + Vector((0, 0, 0.4)), REL["S_R_ball"], pole=sh - lf5 * 0.6)
 crouch(1306, S5, Y5, depth=0.30, flex=20)
 fs(1306); mid_pt = up_pt.lerp(STRIKE, 0.5) + Vector((0, 0, 0.05))
 ball_hand(HS_, SOL, "R", 1306, mid_pt, fw5 + Vector((0, 0, 0.3)), (fw5 + Vector((0, 0, -1))).normalized(), REL["S_R_ball"], pole=Wh(SOL, "upperarm01.R") - lf5 * 0.6)
-crouch(1318, S5, Y5, depth=0.34, flex=34)
+crouch(1318, S5, Y5, depth=0.36, flex=20)
 fs(1318)
 ball_hand(HS_, SOL, "R", 1318, STRIKE, fw5, Vector((0, 0, -1)), REL["S_R_ball"], pole=Wh(SOL, "upperarm01.R") - lf5 * 0.6)
 fs(1290); surface_hand(SC_, "L", 1290, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.065)), fw5 * 0.6 + Vector((0, 0, -0.8)))
@@ -312,38 +321,18 @@ for i in range(26):
     for f in range(1319, 1346, 3):
         t = (f - 1319) / 60.0; p = Mstrike.translation + v0 * t + Vector((0, 0, -4.9 * t * t)); p.z = max(p.z, top)
         dr.location = p; dr.keyframe_insert("location", frame=f)
-owner_switch(COCO, 1319, None, log=log)
+
 HS_.key_hand("R", 1330, STRIKE + Vector((0, 0, 0.16)) - fw5 * 0.1, fw5 * 0.6 + Vector((0, 0, -0.6)), Vector((0, 0, -1)), pole=Wh(SOL, "upperarm01.R") - lf5 * 0.6)
 apply_pose(SOL, "R", "open_alarm", 1322)
 face(SOL, 1290, brow=0.0, squint=0.6, jaw=0.2); face(SOL, 1318, brow=-0.6, squint=0.9, jaw=0.45); face(SOL, 1340, brow=0.4, squint=0.2, jaw=0.15, smile=0.35)
 for f, t in ((1262, coco_ground), (1290, up_pt), (1318, STRIKE), (1345, STRIKE)): head_to(SC_, f, t)
 fs(1345); surface_hand(SC_, "L", 1345, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.065)), fw5 * 0.6 + Vector((0, 0, -0.8)))
-# the stolen rice: he turns to the sack at his left and drags it in by its neck (f1380-1460)
-SACK.rotation_mode = 'QUATERNION'; SACK.data = SACK.data.copy(); SACK.data.transform(Matrix.Scale(1.5, 4))
-neck_h = max(v.co.z for v in SACK.data.vertices) * SACK.scale.z
-G_NECK = Vector((0, 0, (neck_h - 0.07) / SACK.scale.z))
-REL["S_L_sack"] = wrap_axis_rel(SOL, "L", G_NECK, axis_local=Vector((0, 0, 1)), fwd_local=Vector((1, 0, 0))); clear_keys_at(SOL, CAL)
-YS = Y5 + 55
-crouch(1380, S5, YS, depth=0.30, flex=24)
-fs(1380); sh = Wh(SOL, "upperarm01.L"); lfx = lat_of(YS); fwx = yaw_dir(YS)
-P_neck = sh + fwx * 0.36 + lfx * 0.04; P_neck.z = neck_h - 0.07
-apply_pose(SOL, "L", "open_alarm", 1366)
-Ms = rod_hand(HS_, SOL, "L", 1380, P_neck, -lfx, REL["S_L_sack"], G_NECK, pole=sh + lfx * 0.5 + Vector((0, 0, -0.3)))
-key_basis(SACK, 1, Ms); log('sack rest z', round(Ms.translation.z, 3), 'neck_h', round(neck_h, 3))
-owner_switch(SACK, 1380, SOL, "wrist.L", log=log)
-crouch(1440, S5 + fw5 * -0.05, YS - 15, depth=0.26, flex=10)
-fs(1440); sh = Wh(SOL, "upperarm01.L"); lfx = lat_of(YS - 15); fwx = yaw_dir(YS - 15)
-P2 = sh + fwx * 0.30 + lfx * 0.04; P2.z = neck_h - 0.07
-rod_hand(HS_, SOL, "L", 1440, P2, -lfx, REL["S_L_sack"], G_NECK, pole=sh + lfx * 0.5 + Vector((0, 0, -0.3)))
-fs(1450); Sfin = SACK.matrix_world.copy()
-owner_switch(SACK, 1451, None, log=log)
-loc_, q_, sc_ = Sfin.decompose(); yaw_ = q_.to_euler().z
-Mup = Matrix.Translation(Vector((loc_.x, loc_.y, 0.0))) @ Matrix.Rotation(yaw_, 4, 'Z') @ Matrix.Scale(sc_.x, 4)
-key_basis(SACK, 1458, Mup)
-apply_pose(SOL, "L", "open_alarm", 1456)
-sack0 = Ms.translation; dst = P2
-hang_hand(SC_, "R", 1380, bend=0.3, lift=0.15)
-for f, t in ((1380, sack0), (1440, dst + Vector((0, 0, 0.3)))): head_to(SC_, f, t)
+# the stolen rice: the camera whips to the rice pile at his hideout (f1360-1420); he stays crouched at the rock
+vis(SACK, 1, False)
+crouch(1380, S5, Y5 + 10, depth=0.34, flex=20); knees_hands(1380, Y5 + 10)
+crouch(1440, S5, Y5, depth=0.32, flex=14); knees_hands(1440, Y5)
+sack0 = dst = S5
+for f, t in ((1380, (-3.5, 4.0, 0.5)), (1440, (-1.4, 1.2, 0.5))): head_to(SC_, f, t)
 face(SOL, 1380, brow=-0.3, squint=0.5); face(SOL, 1440, brow=-0.2, squint=0.3, smile=0.2)
 # engine roar: he freezes and looks up (f1470-1543)
 crouch(1470, S5, Y5 + 5, depth=0.32, flex=14); knees_hands(1475, Y5 + 5)
@@ -371,7 +360,7 @@ for f in range(1740, 1969, 38):
     stand(HS_, SC_, f, S6 + Vector((0.01 * math.sin(f / 23), 0, 0)), Y6 + 6 * math.sin(f / 41), flex=-6 + 1.5 * math.sin(f / 17))
 for f in (1705, 1720, 1800, 1880, 1968):
     for s in "LR": hang_hand(SC_, s, f, bend=0.15, out=0.06, swing=-0.08, pose="flat_palm" if f > 1705 else "relaxed")
-for f, t in ((1600, (8, 12, 26)), (1650, (14, 2, 26)), (1720, (2, -6, 14)), (1760, (-8, -4, 22)), (1810, (6, -6, 24)), (1860, (-4, -8, 30)), (1920, (2, -8, 40)), (1968, (0, -6, 40))):
+for f, t in ((1600, (8, 12, 26)), (1650, (14, 2, 26)), (1720, (2, -6, 14)), (1745, (-10, -4, 16)), (1770, (8, -6, 18)), (1795, (-6, -8, 12)), (1820, (10, -5, 20)), (1850, (-8, -6, 18)), (1880, (4, -8, 24)), (1920, (2, -8, 30)), (1968, (0, -6, 30))):
     head_to(SC_, f, t)
 face(SOL, 1600, brow=0.9, jaw=0.4); face(SOL, 1720, brow=-0.3, squint=0.7, jaw=0.1); face(SOL, 1860, brow=-0.8, squint=0.8); face(SOL, 1968, brow=-0.6, squint=0.6)
 
@@ -383,29 +372,30 @@ def sit(f, pos, yaw, lean=-14.0, knee=0.42, side=0.0):
     pts = {}
     for s, sg in (("L", 1), ("R", -1)):
         a = SC_.BN["foot." + s].head_local
-        pts[s] = pos + fw * knee + lf * sg * 0.17 + Vector((0, 0, a.z))
+        pts[s] = pos + fw * knee + lf * sg * 0.09 + Vector((0, 0, a.z))
     plant_feet(SC_, f, pts, yaw, pole_fwd=0.3)
     for s in "LR":
         pb = SC_.PB["Pole_knee." + s]
-        key_pole(SC_, s, f, pos + fw * 0.6 + lf * (0.25 if s == "L" else -0.25) + Vector((0, 0, 1.2)), kind="knee")
+        key_pole(SC_, s, f, pos + fw * 0.7 + lf * (0.06 if s == "L" else -0.06) + Vector((0, 0, 1.2)), kind="knee")
 stand(HS_, SC_, 1969, S6, Y6, flex=-6)
 cut(SOL, 1969)     # the camera is up in the sky (B7): he is seated against the trunk from here on
+def sit_hands(f, pos, yaw):
+    fw = yaw_dir(yaw); lf = lat_of(yaw)
+    for s_, sg in (("L", 1), ("R", -1)):
+        surface_hand(SC_, s_, f, Vector(pos) + lf * sg * 0.30 + fw * 0.06 + Vector((0, 0, 0.0)), fw * 0.3 + lf * sg * 0.2, pose="relaxed", normal=(0, 0, -1), skin=0.012)
 for f in range(1970, 2320, 30):
     sit(f, S8, Y8 + 5 * math.sin(f / 60), lean=-14 + 2 * math.sin(f / 33))
-    knees_hands(f, Y8)
+    sit_hands(f, S8, Y8)
 for f, t in ((1970, (0, -5, 1)), (2200, (12, -8, 30)), (2240, (-8, -6, 30)), (2290, (0, -6, 2)), (2318, (4, -5, 1.6))): head_to(SC_, f, t)
 face(SOL, 2200, brow=0.5, squint=0.3, jaw=0.15); face(SOL, 2290, brow=-0.2, squint=0.4)
 # ageing: short hair -> long grey hair (the swap happens at f1969 while the camera is in the sky), uniform fades, old skin
-HAIR_S = [c for c in SOL.children if "short02" in c.name][0]; HAIR_L = O["Soldier.long01"]
-vis(HAIR_L, 1, False); vis(HAIR_L, 1969, False); vis(HAIR_L, 1970, True)
-vis(HAIR_S, 1, True); vis(HAIR_S, 1969, True); vis(HAIR_S, 1970, False)
 AGE = []
 for nt in [m.node_tree for m in bpy.data.materials if m.use_nodes] + list(bpy.data.node_groups):
     for n in nt.nodes:
         if n.name.startswith("AGE_MIX"): AGE.append((nt, n))
 log("AGE nodes", len(AGE))
 for nt, n in AGE:
-    for f, v in ((1, 0.0), (1969, 0.0), (1970, 0.45), (2318, 1.0)):
+    for f, v in ((1, 0.0), (1969, 0.0), (1970, 0.55), (2318, 1.0)):
         n.inputs['Factor'].default_value = v; n.inputs['Factor'].keyframe_insert("default_value", frame=f)
 # the sun races across the sky (time-lapse) and settles back to the day light
 SUN = O["Sun"]; SUN.rotation_mode = 'XYZ'
@@ -417,7 +407,7 @@ for f, en in ((2169, 5.0), (2200, 3.0), (2230, 5.0), (2260, 3.0), (2290, 5.0)):
 
 # ================================================================== B9: the commander walks in; the soldier rises and takes his rifle from the trunk
 RIFLE.rotation_mode = 'QUATERNION'
-COM_START = Vector((9.5, -2.6, 0)); C9 = Vector((2.45, 1.0, 0))
+COM_START = Vector((9.5, -2.6, 0)); C9 = Vector((2.20, 1.0, 0))
 WALKC = [(2330, (COM_START.x, COM_START.y)), (2420, (6.0, -1.4)), (2520, (C9.x, C9.y))]
 HC_.key_root(1, Vector((COM_START.x, COM_START.y, HC_.root_head.z - 0.015)), yaw=60)
 stand(HC_, CC_, 2320, COM_START, 60.0)
@@ -428,7 +418,7 @@ face(COM, 2480, brow=0.3); face(COM, 2540, brow=0.6, jaw=0.5); face(COM, 2575, b
 for s in "LR": hang_hand(CC_, s, 2540, bend=0.2)
 # soldier: startled, gets up, takes the rifle (it stood against the trunk all along) with his left hand
 sit(2330, S8, Y8, lean=-14)
-knees_hands(2330, Y8)
+sit_hands(2330, S8, Y8)
 for f, t in ((2330, (6, -2, 1.6)), (2380, (4, -0.5, 1.6))): head_to(SC_, f, t)
 face(SOL, 2340, brow=0.9, jaw=0.35)
 crouch(2385, S6 + Vector((0.3, -0.25, 0)), 120.0, depth=0.40, flex=30)
@@ -466,15 +456,15 @@ for f in range(2600, 2919, 30):
     carry(f, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, Y10)
     hang_hand(SC_, "R", f, bend=0.08, out=-0.01)
 for f in range(2560, 2919, 30):
-    stand(HC_, CC_, f, C9, Y10C, flex=2 + 0.6 * math.sin(f / 25))
+    stand(HC_, CC_, f, C9, Y10C + 6 * math.sin(f / 37), flex=2 + (6 if 2640 <= f <= 2860 else 0) + 1.5 * math.sin(f / 25))
 for f in range(2560, 2919, 40): head_to(SC_, f, (C9.x, C9.y, 1.52)); head_to(CC_, f, (S10.x, S10.y, 1.56))
 fs(2640); shc = Wh(COM, "upperarm01.R"); fwc = yaw_dir(Y10C); lfc = lat_of(Y10C)
 apply_pose(COM, "R", "relaxed", 2625); hang_hand(CC_, "R", 2625, bend=0.2)
 for f in (2650, 2700, 2730):
-    HC_.key_hand("R", f, shc + fwc * 0.48 + Vector((0, 0, -0.08 + 0.02 * math.sin(f / 8))) - lfc * 0.08, fwc + Vector((0, 0, 0.05)), Vector((0, 0, -1)), pole=shc - lfc * 0.4 + Vector((0, 0, -0.4)))
+    HC_.key_hand("R", f, shc + fwc * 0.40 + Vector((0, 0, -0.14 + 0.03 * math.sin(f / 8))) - lfc * 0.06, fwc + Vector((0, 0, 0.05)), Vector((0, 0, -1)), pole=shc - lfc * 0.4 + Vector((0, 0, -0.4)))
     apply_pose(COM, "R", "point", f)
-for f, dx in ((2770, 0.12), (2800, -0.08), (2830, 0.10), (2850, -0.05)):
-    HC_.key_hand("R", f, shc + fwc * 0.45 + Vector((0, 0, -0.18)) - lfc * dx, fwc + Vector((0, 0, -0.05)), Vector((0, 0, -1)), pole=shc - lfc * 0.4 + Vector((0, 0, -0.4)))
+for f, dx in ((2770, 0.14), (2795, -0.10), (2820, 0.12), (2845, -0.06)):
+    HC_.key_hand("R", f, shc + fwc * 0.38 + Vector((0, 0, -0.22 + (0.05 if f in (2770, 2820) else -0.03))) - lfc * dx, fwc + Vector((0, 0, -0.05)), Vector((0, 0, -1)), pole=shc - lfc * 0.4 + Vector((0, 0, -0.4)))
     apply_pose(COM, "R", "flat_palm", f)
 hang_hand(CC_, "R", 2890, bend=0.2); apply_pose(COM, "R", "relaxed", 2890)
 for f in (2600, 2918): hang_hand(CC_, "L", f, bend=0.15)
@@ -486,10 +476,15 @@ face(SOL, 2640, brow=0.9, jaw=0.1); face(SOL, 2720, brow=0.7, squint=0.2); face(
 fs(2925); shr = Wh(SOL, "upperarm01.R"); fwS = yaw_dir(Y10); lfS = lat_of(Y10)
 stand(HS_, SC_, 2930, S10, Y10, flex=-2, stance=0.07)
 carry(2930, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, Y10)
-fs(2945); brow_pt = (Wh(SOL, "eye.R") + Vector((0, 0, 0.05)) + fwS * 0.07 - lfS * 0.05)
-for f in (2945, 2978):
-    surface_hand(SC_, "R", f, brow_pt, (lfS * 0.9 + Vector((0, 0, 0.35))), pose="flat_palm", pole=shr - lfS * 0.55 + Vector((0, 0, -0.05)), skin=0.01, normal=(-fwS * 0.7 + Vector((0, 0, -0.5))))
+fs(2945); shr = Wh(SOL, "upperarm01.R")
+up_ = Vector((0, 0, 1)); rgt = -lfS
+tip = Wh(SOL, "eye.R") + rgt * 0.035 + up_ * 0.035 + fwS * 0.02
+dsal = (lfS * 0.55 + up_ * 0.30 + fwS * 0.15).normalized()
+palm_c = tip - dsal * 0.095 + rgt * 0.015
+for f in (2948, 2978):
+    surface_hand(SC_, "R", f, palm_c, dsal, pose="flat_palm", pole=shr + rgt * 0.6 + up_ * 0.05, skin=0.0, normal=(-up_ * 0.75 + fwS * 0.35 - rgt * 0.2))
     carry(f, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, Y10)
+log("salute tip", tuple(round(x, 3) for x in tip))
 hang_hand(SC_, "R", 2995, bend=0.1)
 face(SOL, 2945, brow=0.2, squint=0.3, jaw=0.0); face(SOL, 2985, brow=0.4, squint=0.5)
 MID = (S10 + C9) / 2
@@ -532,27 +527,32 @@ face(COM, 3160, brow=0.4, smile=0.45)
 for f in (3130, 3200): hang_hand(SC_, "L", f, bend=0.15); hang_hand(SC_, "R", f, bend=0.15)
 head_to(SC_, 3140, P_off + Vector((0, 0, 0.1))); head_to(SC_, 3210, (C9.x, C9.y, 1.5))
 head_to(CC_, 3180, (S10.x, S10.y, 1.55))
-EXIT_S = [(3245, (S10.x, S10.y)), (3300, (3.0, -0.6)), (3392, (6.2, -2.4))]
-EXIT_C = [(3236, (C9.x, C9.y)), (3300, (4.0, 0.3)), (3392, (7.3, -1.2))]
+EXIT_S = [(3245, (S10.x, S10.y)), (3300, (1.5, -0.2)), (3392, (2.4, -2.6))]
+EXIT_C = [(3240, (C9.x, C9.y)), (3300, (2.45, 0.0)), (3392, (3.2, -2.3))]
 path_walk(HS_, SC_, EXIT_S, 3245, 3392, stride=0.62, lean=4)
-pcx, ycx = path_walk(HC_, CC_, EXIT_C, 3236, 3392, stride=0.62, lean=3, arms=False)
-for f in range(3236, 3393, 12):
+pcx, ycx = path_walk(HC_, CC_, EXIT_C, 3240, 3392, stride=0.62, lean=3, arms=False)
+for f in range(3240, 3393, 12):
     carry(f, COM, CC_, HC_, "R", REL["C_R_up"], G_C1, ycx(f), fwd=0.26, drop=0.30)
     hang_hand(CC_, "L", f, swing=0.06 * math.sin(f / 10), bend=0.2)
-head_to(SC_, 3300, (8, -3, 1.6)); head_to(SC_, 3360, (12, -4, 2.0)); head_to(CC_, 3300, (8, -2.5, 1.6))
+head_to(SC_, 3290, (2.8, 0.0, 1.6)); head_to(SC_, 3340, (2.0, -6, 1.8)); head_to(SC_, 3392, (2.5, -8, 2.0)); head_to(CC_, 3300, (1.5, -0.2, 1.6)); head_to(CC_, 3360, (3.0, -8, 1.7))
 
 # ================================================================== blinks
 blinks(SOL, [80, 260, 520, 690, 980, 1160, 1420, 1700, 1890, 2250, 2470, 2660, 2860, 3050, 3280])
 blinks(COM, [2360, 2470, 2600, 2760, 2950, 3120, 3330])
 
 # ================================================================== aircraft
+def nose_sign(obj, axis=1):
+    vs = [v.co for v in obj.data.vertices]; zt = sorted(v.z for v in vs)[int(len(vs) * 0.985)]
+    top = [v[axis] for v in vs if v.z >= zt]; c = (min(v[axis] for v in vs) + max(v[axis] for v in vs)) / 2
+    return -1.0 if sum(top) / len(top) > c else 1.0          # the fin (highest point) is at the tail
 def fly(obj, keys, bank=None):
     obj.rotation_mode = 'XYZ'
+    trk = 'Y' if nose_sign(obj) > 0 else '-Y'; log("nose", obj.name, trk)
     for i, (f, p) in enumerate(keys):
         p = Vector(p); obj.location = p
         q = keys[min(i + 1, len(keys) - 1)][1]; r_ = keys[max(i - 1, 0)][1]
         d = (Vector(q) - Vector(r_)).normalized()
-        obj.rotation_euler = d.to_track_quat('Y', 'Z').to_euler()
+        obj.rotation_euler = d.to_track_quat(trk, 'Z').to_euler()
         if bank: obj.rotation_euler.rotate_axis('Y', bank[i])
         obj.keyframe_insert("location", frame=f); obj.keyframe_insert("rotation_euler", frame=f)
     for fc in iter_fcurves(obj.animation_data.action):
@@ -562,11 +562,11 @@ DROP, FTR, JET = O["DropPlane"], O["Fighter"], O["Jet"]
 fly(DROP, [(1, (-10.0 - 0.0, 3.0, 42.0)), (600, (-10.0 + 38 * 10, 3.0, 42.0))])
 DROP.rotation_mode = 'XYZ'
 for f in (1, 600):
-    fs(f); DROP.rotation_euler = (0, 0, 0); DROP.keyframe_insert("rotation_euler", frame=f)
+    fs(f); DROP.rotation_euler = (0, 0, 0 if nose_sign(DROP, 0) > 0 else math.pi); DROP.keyframe_insert("rotation_euler", frame=f)
 vis(DROP, 1, True); vis(DROP, 620, False)
 # check which way the fighter/jet models point (nose = +Y after fly's track) is solved in stage C if needed
-fly(FTR, [(1490, (-120, 40, 30)), (1560, (-20, 14, 24)), (1600, (25, 2, 22)), (1660, (90, -20, 30)), (1760, (130, -10, 70)),
-          (1880, (60, 60, 140)), (1969, (10, 160, 165)), (2050, (-30, 260, 172))], bank=[0.2, 0.3, 0.4, 0.6, 0.9, 0.8, 0.3, 0.1])
+fly(FTR, [(1490, (-150, 30, 22)), (1555, (-40, 10, 17)), (1585, (0, 4, 15)), (1615, (40, -4, 17)), (1660, (100, -20, 30)), (1760, (130, -10, 70)),
+          (1880, (60, 60, 140)), (1969, (10, 160, 165)), (2050, (-30, 260, 172))], bank=[0.2, 0.3, 0.1, 0.4, 0.6, 0.9, 0.8, 0.3, 0.1])
 vis(FTR, 1, False); vis(FTR, 1489, False); vis(FTR, 1490, True); vis(FTR, 2046, True); vis(FTR, 2047, False)
 fly(JET, [(2047, (-34, 268, 173)), (2100, (-60, 330, 160)), (2168, (-40, 300, 110)), (2210, (10, 120, 50)), (2240, (20, 20, 30)), (2290, (60, -120, 45))],
     bank=[0.0, 0.5, 1.2, 0.6, 0.2, 0.0])
@@ -574,10 +574,10 @@ vis(JET, 1, False); vis(JET, 2046, False); vis(JET, 2047, True); vis(JET, 2300, 
 # a cloud bank the fighter dives into (the jet comes out): placed on the path at f2046
 fs(2046); cb = FTR.matrix_world.translation.copy()
 for i in range(7):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=1, location=cb + Vector((random.uniform(-8, 8), random.uniform(-6, 6), random.uniform(-4, 4))))
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=1, location=cb + Vector((random.uniform(-3, 3), random.uniform(-3, 3), random.uniform(-2, 2))))
     c = bpy.context.active_object; c.name = "CloudBank_%d" % i
     for v in c.data.vertices: v.co *= 1 + 0.35 * math.sin(v.co.x * 3 + i) * math.cos(v.co.y * 2)
-    c.scale = (13, 10, 7); c.data.materials.append(bpy.data.materials["M_Cloud"]); bpy.ops.object.shade_smooth()
+    c.scale = (7, 6, 4.5); c.data.materials.append(bpy.data.materials["M_Cloud"]); bpy.ops.object.shade_smooth()
     for cc in list(c.users_collection): cc.objects.unlink(c)
     bpy.data.collections["SKY"].objects.link(c)
 # the leaflet clock (seconds since frame 1)
@@ -590,8 +590,24 @@ for fc in iter_fcurves(CLK.animation_data.action):
 vis(O["LeafletRain"], 1, True); vis(O["LeafletRain"], 2168, True); vis(O["LeafletRain"], 2169, False)
 vis(BALL, 2169, False)
 
+# island vegetation only while the camera is high (it costs a full instance sync per frame)
+vm = O["Island"].modifiers["veg"]
+for f, on in ((1, False), (1060, False), (1061, True), (1300, True), (1301, False), (1870, False), (1871, True), (2280, True), (2281, False)):
+    vm.show_render = on; vm.show_viewport = on
+    vm.keyframe_insert("show_render", frame=f); vm.keyframe_insert("show_viewport", frame=f)
+for fc in iter_fcurves(O["Island"].animation_data.action):
+    for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 for r in (SOL, COM):
-    n = quat_continuity(r); log("quat flips fixed", r.name, n)
+    n = quat_continuity(r)
+for obj, rig, bone, rel, f0, f1 in BAKE:
+    obj.constraints.clear() if False else None
+    for f in range(f0, f1 + 1):
+        fs(f); key_basis(obj, f, W(rig, bone) @ rel)
+    log("baked", obj.name, f0, f1)
+for _ in [0]:
+    pass
+if False:
+    n = 0; log("quat flips fixed", r.name, n)
 for o in (LEAF, BALL, COCO, RIFLE, SACK): quat_continuity(o)
 sc.frame_start, sc.frame_end = 1, END
 sc["LOG"] = "\n".join(LOG[-200:])
