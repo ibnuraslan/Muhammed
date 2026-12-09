@@ -109,7 +109,7 @@ vis(GRZ, 1, False); vis(GRZ, E["GRAZE"] - 8, True)
 
 # ================================================================== the bullet: graze -> tree (b1, b2)
 BUL = O["Bullet"]; BUL.rotation_mode = 'QUATERNION'
-fs(E["GRAZE"]); TPATH0 = Vector((TEMPLE.x, TEMPLE.y, TEMPLE.z)) + PERP * 0.012
+fs(E["GRAZE"]); TPATH0 = Vector((TEMPLE.x, TEMPLE.y, TEMPLE.z)) + PERP * 0.045
 # where the line meets the bark (ray onto the band)
 band = O["Oak_Band"]; inv = band.matrix_world.inverted()
 ok, loc, nrm, _ = band.ray_cast(inv @ TPATH0, inv.to_3x3() @ LINE)
@@ -132,14 +132,14 @@ for f in range(1, E["IMPACT"] + 1, 1):
     BUL.keyframe_insert("location", frame=f); BUL.keyframe_insert("rotation_quaternion", frame=f)
 for r_ in [o for o in O if o.name.startswith("ShockRing")]:
     vis(r_, 1, False)
-HZ = O["HazeTrail"]; vis(HZ, 1, True); vis(HZ, 190, False)
+HZ = O["HazeTrail"]; vis(HZ, 1, False)
 ST = O["HairStrand"]; fs(E["GRAZE"])
 ST.matrix_world = Matrix.Translation(TEMPLE + UP * 0.035 + PERP * 0.004 - LINE * 0.01) @ Matrix((LINE, PERP, UP)).transposed().to_4x4()
 cs_ = ST.constraints.new('CHILD_OF'); cs_.target = MAN; cs_.subtarget = "head"; cs_.inverse_matrix = (MAN.matrix_world @ MAN.pose.bones["head"].matrix).inverted()
 ST.rotation_mode = 'XYZ'; r0 = ST.rotation_euler.copy()
 for f, lift in ((1, 0), (E["GRAZE"] - 10, 0), (E["GRAZE"] + 20, 1), (E["GRAZE"] + 70, 0.6), (300, 0.2)):
     ST.rotation_euler = (r0.x + math.radians(-40 * lift), r0.y, r0.z); ST.keyframe_insert("rotation_euler", frame=f)
-vis(ST, 1, True); vis(ST, 728, False)
+vis(ST, 1, False)
 # impact: bark chips + a dust puff + the hole; the bullet rests lodged (the cutaway shows it on the cut face)
 HOLE = O["BulletHole"]; HOLE.matrix_world = Matrix.Translation(BARK - BN_ * 0.012) @ BN_.to_track_quat('Z', 'Y').to_matrix().to_4x4()
 vis(HOLE, 1, False); vis(HOLE, E["IMPACT"], True); vis(HOLE, E["CUT_ON"], False); vis(HOLE, E["CUT_OFF"], True)
@@ -165,9 +165,9 @@ for i, o in enumerate(CHIPS):
     ballistic(o, E["IMPACT"], E["IMPACT"] + 80, BARK + BN_ * 0.01, dv, Vector((random.random(), random.random(), random.random())).normalized(), 9.0, g=2.0)
 SMK = sorted([o for o in O if o.name.startswith("Smoke") and not o.name.startswith("SmokeW")], key=lambda o: o.name)
 for i in range(2):
-    o = SMK[13 + i]
+    o = [x for x in O if x.name.startswith("SmokeW")][3 + i]
     vis(o, 1, False); vis(o, E["IMPACT"], True); vis(o, E["IMPACT"] + 70, False)
-    for f, k, d in ((E["IMPACT"], 0.01, 0.0), (E["IMPACT"] + 20, 0.05, 0.10), (E["IMPACT"] + 69, 0.005, 0.22)):
+    for f, k, d in ((E["IMPACT"], 0.005, 0.0), (E["IMPACT"] + 20, 0.03, 0.10), (E["IMPACT"] + 69, 0.004, 0.22)):
         o.location = BARK + BN_ * (0.05 + d) + PERP * (0.05 * (i - 1)) + UP * (0.03 * i); o.scale = (k,) * 3
         o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
 # the cutaway (a clean cross-section of the band) while the camera is inside the move
@@ -265,6 +265,10 @@ for s_ in "LR":
     for f in (1126, 1196):
         fs(1126); pb.keyframe_insert("location", frame=f); pb.keyframe_insert("rotation_quaternion", frame=f)
 bpy.data.objects.remove(proxy, do_unlink=True)
+fs(1126)
+_fq = {pb.name: pb.rotation_quaternion.copy() for pb in MAN.pose.bones if pb.name.startswith("finger")}
+for n_, q_ in _fq.items():
+    pb = MAN.pose.bones[n_]; pb.rotation_quaternion = q_; pb.keyframe_insert("rotation_quaternion", frame=1198, group=n_)
 # axe wobbles on each yank (it stays stuck)
 AXH.rotation_mode = 'QUATERNION'; M0 = AXH.matrix_basis.copy()
 for f, a_ in ((1126, 0.0), (1140, 1.5), (1152, 0.0), (1168, 2.0), (1184, 0.0)):
@@ -283,7 +287,7 @@ key_face(MAN, 1262, smile=-0.3, jaw=0.05, brow=-0.6, squint=0.3)
 # ================================================================== b6: the bundle, the match, the fuse
 DYN = O["Dynamite"]; STRAP = O["Strap"]; FUSE = O["Fuse"]
 DP = Vector(sc["DYN_PT"]); DN = Vector(sc["DYN_N"])
-DYN_STAND = Vector((DP.x, DP.y, 0)) + DN * 0.50
+DYN_STAND = Vector((DP.x, DP.y, 0)) + DN * 0.62
 H.walk(path_fn([(1272, (AX_BACK.x, AX_BACK.y)), (1300, (DYN_STAND.x, DYN_STAND.y))]), lambda f: yaw_of(-HD2) + (yaw_of(-DN) - yaw_of(-HD2)) * smoothstep((f - 1272) / 28.0), 1272, 1300, stride=0.6)
 walk_arms(ctrl, path_fn([(1272, (AX_BACK.x, AX_BACK.y)), (1300, (DYN_STAND.x, DYN_STAND.y))]), 1272, 1300, amp=0.06)
 SIDE = Vector((-DN.y, DN.x, 0))
@@ -399,7 +403,7 @@ BL = E["BLAST"]
 SPK_S, SPK_T = O["StumpSpikes"], O["CrownSpikes"]
 vis(BAND, BL, False)
 for o in (SPK_S, SPK_T): vis(o, 1, False); vis(o, BL, True)
-for o in (DYN, STRAP, FUSE, HOLE, CALL): vis(o, BL, False)
+for o in (DYN, STRAP, FUSE, HOLE, CALL, O["StrapBand"]): vis(o, BL, False)
 # slow motion: time runs at 1x until BL+6, then the blast is shown at ~1/6 speed until the bullet is out, ~1/12 after
 def tblast(f):
     return pchip([(BL, 0.0), (BL + 6, 6.0), (BL + 60, 16.0), (E["OUT"], 30.0), (E["BLACK"], 45.0), (E["BLACK"] + 1, 45.2)])(f)
@@ -504,7 +508,10 @@ for f in range(BL, E["BLACK"] + 1, 2):
 quat_continuity(BUL)
 # his face as it comes (slow motion: the fear grows)
 for f, (yw, pt) in ((1650, (0, -2)), (1700, (-4, 2)), (1800, (-6, 4)), (1950, (-8, 6)), (2100, (-10, 8)), (E["BLACK"], (-12, 10))):
-    stand(H, ctrl, f, RUN_B + LINE * -0.02 * (f - 1650) / 550.0, YAW2 + yw * 0.3, flex=4.0 - 3.0 * (f - 1650) / 550.0, side=-1.0); hands_hang(f, bend=0.1 + 0.15 * (f - 1650) / 550.0)
+    u = (f - 1650) / 550.0
+    stand(H, ctrl, f, RUN_B - LINE * 0.06 * u, YAW2 + yw * 0.6, flex=4.0 - 10.0 * u, side=-2.0 * u)
+    hang_hand(ctrl, "L", f, bend=0.1 + 0.2 * u, out=0.04 * u)
+    hang_hand(ctrl, "R", f, swing=0.10 * u, lift=0.22 * u, bend=0.15 + 0.35 * u, out=0.03)
     look_at(ctrl, f, bullet_pos(f) if f >= E["OUT"] else Vector((0, 0, 1.7)), limit=(40, 25))
 key_face(MAN, 1650, smile=0.0, jaw=0.05, brow=0.2, squint=0.0)
 key_face(MAN, 1720, smile=-0.2, jaw=0.25, brow=0.9, squint=0.0)

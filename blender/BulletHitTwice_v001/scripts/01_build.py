@@ -352,7 +352,7 @@ for a_, b_ in zip(rings, rings[1:]):
         bm.faces.new((a_[i], a_[(i + 1) % segs], b_[(i + 1) % segs], b_[i]))
 bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
 me = bpy.data.meshes.new("Bullet"); bm.to_mesh(me); bm.free()
-BULLET = bpy.data.objects.new("Bullet", me); C_PROP.objects.link(BULLET); me.materials.append(M_COPPER)
+BULLET = bpy.data.objects.new("Bullet", me); C_PROP.objects.link(BULLET); me.materials.append(M_COPPER); BULLET.visible_shadow = False
 for pl in me.polygons: pl.use_smooth = True
 me.transform(Matrix.Translation((0, 0, -0.009))); me.transform(Matrix.Scale(2.2, 4))      # origin at its middle, nose +Z
 # cannelure band (two dark grooves) so it reads as a bullet, not a pill
@@ -451,10 +451,8 @@ bpy.ops.mesh.primitive_cylinder_add(radius=r16 + 0.25, depth=0.045, vertices=96,
 STRAP = bpy.context.active_object; STRAP.name = "Strap"
 sw = STRAP.modifiers.new("sw", 'SHRINKWRAP'); sw.target = BAND; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.offset = 0.006
 bpy.ops.object.modifier_apply(modifier="sw")
-for v in STRAP.data.vertices:          # bulge over the bundle
-    pw = STRAP.matrix_world @ v.co; d_ = (pw.to_2d().normalized() - X_.to_2d()).length
-    if d_ < 0.35:
-        k = max(0.0, 1 - d_ / 0.35); v.co += (STRAP.matrix_world.inverted().to_3x3() @ (Vector((pw.x, pw.y, 0)).normalized())) * dd.y * k * 1.05
+SBAND = box("StrapBand", (0.16, 0.012, 0.045), (0, 0, 0), mat("M_StrapB", (0.35, 0.16, 0.05), rough=0.55, coat=0.2), bevel=0.003)
+SBAND.matrix_world = Matrix.Translation(p_dyn + X_ * (dd.y + 0.008) + Vector((0, 0, 0.0))) @ Mdyn; to_col(SBAND, C_PROP)
 so = STRAP.modifiers.new("s", 'SOLIDIFY'); so.thickness = 0.005
 STRAP.data.materials.append(mat("M_Strap", (0.35, 0.16, 0.05), rough=0.55, coat=0.2)); bpy.ops.object.shade_smooth(); to_col(STRAP, C_PROP)
 # ---- the crate (Poly Haven CC0) with the DA KRAS FILMS stencil, out on the man's line at the fuse end
@@ -545,10 +543,37 @@ def blob(name, r, matl, sub=5, noise=0.35, scale=0.5):
     t2 = bpy.data.textures.new(name + "_t2", 'CLOUDS'); t2.noise_scale = scale * 0.25; t2.noise_depth = 2
     d2 = o.modifiers.new("d2", 'DISPLACE'); d2.texture = t2; d2.strength = r * noise * 0.35; d2.texture_coords = 'LOCAL'
     bpy.ops.object.shade_smooth(); o.visible_shadow = False; to_col(o, C_FX); o.location = (0, 0, -30); return o
-M_FIRE_CORE = emis("M_FireCore", (1.0, 0.40, 0.02), 6.0)
-M_FIRE = emis("M_Fire", (1.0, 0.10, 0.0), 3.5)
-M_SMOKE = mat("M_Smoke", (0.16, 0.08, 0.04), rough=1.0, emit=((1.0, 0.32, 0.05), 0.22))
-M_SMOKE_W = mat("M_SmokeWhite", (0.85, 0.83, 0.80), rough=1.0); M_SMOKE_W.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.55
+def fire_mat(name, cols, s0, s1, scale=2.5):
+    m, nt = node_mat(name)
+    for n in list(nt.nodes):
+        if n.type != 'OUTPUT_MATERIAL': nt.nodes.remove(n)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = scale
+    nz.inputs["Detail"].default_value = 8.0; nz.inputs["Roughness"].default_value = 0.65; nz.inputs["Distortion"].default_value = 0.6
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    cr = nt.nodes.new("ShaderNodeValToRGB"); el = cr.color_ramp.elements
+    el[0].position = 0.30; el[0].color = (*cols[0], 1); el[1].position = 0.70; el[1].color = (*cols[2], 1)
+    e = el.new(0.5); e.color = (*cols[1], 1)
+    nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"])
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.3; mr.inputs["From Max"].default_value = 0.75
+    mr.inputs["To Min"].default_value = s0; mr.inputs["To Max"].default_value = s1; nt.links.new(nz.outputs["Fac"], mr.inputs["Value"])
+    em = nt.nodes.new("ShaderNodeEmission"); nt.links.new(cr.outputs["Color"], em.inputs["Color"]); nt.links.new(mr.outputs["Result"], em.inputs["Strength"])
+    nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"]); return m
+def smoke_mat(name, c_dark, c_lit, glow, scale=3.0):
+    m, nt = node_mat(name); p = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = scale; nz.inputs["Detail"].default_value = 6.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (*c_dark, 1); cr.color_ramp.elements[1].color = (*c_lit, 1)
+    cr.color_ramp.elements[0].position = 0.35; cr.color_ramp.elements[1].position = 0.7
+    nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = 1.0; p.inputs["Emission Color"].default_value = (1.0, 0.35, 0.06, 1)
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 0.0; mr.inputs["To Max"].default_value = glow
+    nt.links.new(nz.outputs["Fac"], mr.inputs["Value"]); nt.links.new(mr.outputs["Result"], p.inputs["Emission Strength"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5; nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
+    return m
+M_FIRE_CORE = fire_mat("M_FireCore", ((1.0, 0.25, 0.0), (1.0, 0.55, 0.05), (1.0, 0.85, 0.35)), 3.0, 12.0)
+M_FIRE = fire_mat("M_Fire", ((0.45, 0.03, 0.0), (1.0, 0.18, 0.0), (1.0, 0.50, 0.03)), 0.6, 7.0, scale=2.0)
+M_SMOKE = smoke_mat("M_Smoke", (0.05, 0.03, 0.025), (0.30, 0.16, 0.08), 0.9)
+M_SMOKE_W = smoke_mat("M_SmokeWhite", (0.45, 0.42, 0.40), (0.85, 0.83, 0.80), 0.0); M_SMOKE_W.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.6
 for i in range(5): blob("FireCore%d" % i, 0.45, M_FIRE_CORE, noise=0.4, scale=0.4)
 for i in range(9): blob("Fire%d" % i, 0.55, M_FIRE, noise=0.45, scale=0.45)
 for i in range(16): blob("Smoke%02d" % i, 0.8, M_SMOKE, noise=0.4, scale=0.6)
@@ -680,8 +705,8 @@ def area(name, loc, power, size, col_, target, c=C):
     ld = bpy.data.lights.new(name, 'AREA'); ld.energy = power; ld.size = size; ld.color = col_
     o = bpy.data.objects.new(name, ld); c.objects.link(o); o.location = loc
     d = Vector(target) - o.location; o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); return o
-area("NEWS_Window", at((-2.4, -0.8, 2.2)), 1100, 1.6, (1.0, 0.92, 0.80), at((0, 0.2, 1.0)))
-area("NEWS_Fill", at((1.5, -2.5, 2.0)), 420, 2.0, (0.75, 0.85, 1.0), at((0, 0.5, 1.2)))
+area("NEWS_Window", at((-2.4, -0.8, 2.2)), 650, 1.6, (1.0, 0.92, 0.80), at((0, 0.2, 1.0)))
+area("NEWS_Fill", at((1.5, -2.5, 2.0)), 220, 2.0, (0.75, 0.85, 1.0), at((0, 0.5, 1.2)))
 # ================================================================== render settings (fast + rich)
 try:
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
