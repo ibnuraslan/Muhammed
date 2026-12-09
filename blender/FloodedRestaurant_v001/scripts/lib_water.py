@@ -105,7 +105,7 @@ def wkey(o, f, **vals):
         wset(o, **{k: v})
         o.keyframe_insert('modifiers["Water"].properties.inputs.%s.value' % ws[k], frame=f)
 
-def water_mat(name, col, clear=False, rough=0.04, foam_col=None):
+def water_mat(name, col, clear=False, rough=0.04, foam_col=None, spec=0.12):
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links.new
     p = N["Principled BSDF"]; out = N["Material Output"]
@@ -114,7 +114,7 @@ def water_mat(name, col, clear=False, rough=0.04, foam_col=None):
         p.inputs["Transmission Weight"].default_value = 1.0; p.inputs["IOR"].default_value = 1.33
         p.inputs["Specular IOR Level"].default_value = 0.35
     else:
-        p.inputs["Specular IOR Level"].default_value = 0.12
+        p.inputs["Specular IOR Level"].default_value = spec
         p.inputs["Subsurface Weight"].default_value = 0.0
     if foam_col:
         at = N.new("ShaderNodeAttribute"); at.attribute_name = "foam"

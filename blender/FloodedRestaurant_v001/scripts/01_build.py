@@ -42,7 +42,7 @@ def to_col(o, c):
 # ================================================================== owner (ONE model)
 OW, OB_ = human("Owner", 1.0, 0.55, {"asian": 0.05, "caucasian": 0.80, "african": 0.15}, "short02/short02.mhclo",
                 "middleage_caucasian_male/middleage_caucasian_male.mhmat", "eyebrow002/eyebrow002.mhclo", height=0.55, weight=0.55,
-                muscle=0.55, clothes=["male_casualsuit01/male_casualsuit01.mhclo", "shoes03/shoes03.mhclo"])
+                muscle=0.45, clothes=["%s/%s.mhclo" % ((os.environ.get("SUIT", "male_casualsuit01"),) * 2), "shoes03/shoes03.mhclo"])
 bake_keys(OB_); eye_fix(OW)
 def flatten_chest(rig, body, keep=0.0):
     me = body.data
@@ -73,7 +73,7 @@ for c in OW.children:
         for m in c.data.materials: tint(m, (1.5, 1.45, 1.4))
     if c.name.endswith(".body"):
         for m in c.data.materials: tint(m, (1.0, 0.86, 0.74))
-    if "casualsuit" in nl:
+    if "suit" in nl:
         c.name = "Owner.clothes"
         for m in c.data.materials: tint(m, (1.25, 0.55, 0.45))       # warm brick-red shirt over dark trousers
     if "suit" in nl or "shoes" in nl or "clothes" in nl:
@@ -81,6 +81,11 @@ for c in OW.children:
         i = c.modifiers.find("solid")
         while i > c.modifiers.find("Armature") + 1:
             c.modifiers.move(i, i - 1); i -= 1
+        if "shoes" not in nl and os.environ.get("CSMOOTH", "1") == "1":   # evens out the A-pose sleeve/shoulder bulge when the arms hang
+            cs = c.modifiers.new("posefix", 'CORRECTIVE_SMOOTH'); cs.factor = 1.0; cs.iterations = 20; cs.rest_source = 'ORCO'; cs.smooth_type = 'LENGTH_WEIGHTED'
+            i = c.modifiers.find("posefix")
+            while i > c.modifiers.find("Armature") + 1:
+                c.modifiers.move(i, i - 1); i -= 1
     if "high-poly" in nl:
         for m in c.data.materials:
             for n in m.node_tree.nodes:
@@ -138,6 +143,19 @@ M_TRIM = mat("M_Trim", (0.92, 0.90, 0.85), rough=0.4)
 M_FRAME = mat("M_Frame", (0.02, 0.025, 0.03), rough=0.35, metal=0.3)
 M_GLASS = glassm("M_Glass")
 M_FLOOR = checker("M_Floor", (0.86, 0.76, 0.55), (0.03, 0.30, 0.32), scale=1.0, rough=0.35)
+def add_caustics(m):
+    nt = m.node_tree; p = nt.nodes["Principled BSDF"]; src = p.inputs["Base Color"].links[0].from_socket
+    tc = nt.nodes.new("ShaderNodeTexCoord"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.voronoi_dimensions = '4D'; vo.feature = 'DISTANCE_TO_EDGE'
+    vo.name = "CAUSTIC_VOR"; vo.inputs["Scale"].default_value = 4.5
+    nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.0; mr.inputs["From Max"].default_value = 0.035
+    mr.inputs["To Min"].default_value = 1.0; mr.inputs["To Max"].default_value = 0.0; nt.links.new(vo.outputs["Distance"], mr.inputs["Value"])
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'ADD'; mx.name = "CAUSTIC_MIX"
+    mm = nt.nodes.new("ShaderNodeMath"); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = 0.0; mm.name = "CAUSTIC_AMT"
+    nt.links.new(mr.outputs["Result"], mm.inputs[0]); nt.links.new(mm.outputs[0], mx.inputs["Factor"])
+    mx.inputs["B"].default_value = (0.55, 0.85, 0.9, 1)
+    nt.links.new(src, mx.inputs["A"]); nt.links.new(mx.outputs["Result"], p.inputs["Base Color"])
+add_caustics(M_FLOOR)
 M_CEIL = mat("M_Ceiling", (0.90, 0.84, 0.72), rough=0.8)
 M_BEAM = woodm("M_Beam", (0.25, 0.11, 0.04), (0.36, 0.17, 0.06), scale=2.0)
 M_COUNTER = woodm("M_Counter", (0.30, 0.10, 0.03), (0.45, 0.17, 0.05), scale=2.5, rough=0.35)
@@ -145,24 +163,46 @@ M_TOP = mat("M_CounterTop", (0.06, 0.06, 0.07), rough=0.25)
 M_AWN = stripes("M_Awning", (0.02, 0.38, 0.12), (0.92, 0.92, 0.86), scale=14.0)
 M_SIGN = mat("M_SignBoard", (0.015, 0.03, 0.20), rough=0.4)
 M_STREET = mat("M_Street", (0.10, 0.11, 0.13), rough=0.6)
+def puddles(m):
+    nt = m.node_tree; p = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.35; nz.inputs["Detail"].default_value = 3.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].position = 0.52; cr.color_ramp.elements[1].position = 0.56
+    nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"])
+    r_ = nt.nodes.new("ShaderNodeMapRange"); r_.inputs["To Min"].default_value = 0.03; r_.inputs["To Max"].default_value = 0.55
+    nt.links.new(cr.outputs["Color"], r_.inputs["Value"]); nt.links.new(r_.outputs["Result"], p.inputs["Roughness"])
+    c_ = nt.nodes.new("ShaderNodeMix"); c_.data_type = 'RGBA'; c_.inputs["A"].default_value = (0.04, 0.05, 0.07, 1); c_.inputs["B"].default_value = (0.13, 0.14, 0.17, 1)
+    nt.links.new(cr.outputs["Color"], c_.inputs["Factor"]); nt.links.new(c_.outputs["Result"], p.inputs["Base Color"])
+puddles(M_STREET)
 M_PAVE = checker("M_Pave", (0.55, 0.50, 0.44), (0.48, 0.44, 0.38), scale=2.0, rough=0.7)
 M_GRASS = mat("M_Grass", (0.10, 0.42, 0.06), rough=0.8)
 M_SOIL = mat("M_Soil", (0.34, 0.17, 0.07), rough=0.9)
+M_STRATA = mat("M_Strata", (0.34, 0.17, 0.07), rough=0.85)
+_nt = M_STRATA.node_tree; _p = _nt.nodes["Principled BSDF"]; _tc = _nt.nodes.new("ShaderNodeTexCoord"); _sp = _nt.nodes.new("ShaderNodeSeparateXYZ")
+_nt.links.new(_tc.outputs["Object"], _sp.inputs[0]); _nz = _nt.nodes.new("ShaderNodeTexNoise"); _nz.inputs["Scale"].default_value = 1.5
+_nt.links.new(_tc.outputs["Object"], _nz.inputs["Vector"]); _ad = _nt.nodes.new("ShaderNodeMath"); _ad.operation = 'MULTIPLY_ADD'
+_nt.links.new(_nz.outputs["Fac"], _ad.inputs[0]); _ad.inputs[1].default_value = 0.35; _nt.links.new(_sp.outputs["Z"], _ad.inputs[2])
+_cr = _nt.nodes.new("ShaderNodeValToRGB"); _cr.color_ramp.interpolation = 'CONSTANT'; _el = _cr.color_ramp.elements
+_el[0].position = 0.0; _el[0].color = (0.30, 0.30, 0.32, 1); _el[1].position = 0.3; _el[1].color = (0.55, 0.38, 0.18, 1)
+for pos_, c_ in ((0.55, (0.62, 0.28, 0.08, 1)), (0.75, (0.36, 0.18, 0.06, 1)), (0.9, (0.16, 0.09, 0.04, 1)), (0.97, (0.12, 0.38, 0.06, 1))):
+    e_ = _el.new(pos_); e_.color = c_
+_mr = _nt.nodes.new("ShaderNodeMapRange"); _mr.inputs["From Min"].default_value = -8.2; _mr.inputs["From Max"].default_value = 0.0
+_nt.links.new(_ad.outputs[0], _mr.inputs["Value"]); _nt.links.new(_mr.outputs["Result"], _cr.inputs["Fac"]); _nt.links.new(_cr.outputs["Color"], _p.inputs["Base Color"])
 M_CAP = mat("M_SectionCap", (0.95, 0.88, 0.70), rough=0.6)
 M_BULB = emis("M_Bulb", (1.0, 0.75, 0.40), 0.0)                      # keyed: on / off / back on
-M_WATER_A = water_mat("M_WaterClear", (0.70, 0.93, 1.0), clear=True, rough=0.03)
+M_WATER_A = water_mat("M_WaterClear", (0.40, 0.84, 0.95), clear=True, rough=0.04)
 M_MUD = water_mat("M_FloodBrown", (0.36, 0.17, 0.06), rough=0.18, foam_col=(0.80, 0.66, 0.48))
-M_MUD_B = water_mat("M_SurgeBrown", (0.33, 0.16, 0.05), rough=0.15, foam_col=(0.70, 0.55, 0.38))
+M_MUD_B = water_mat("M_SurgeBrown", (0.20, 0.085, 0.025), rough=0.06, foam_col=(0.86, 0.78, 0.64), spec=0.5)
 M_SECW = mat("M_SectionWaterBlue", (0.05, 0.45, 0.95), rough=0.1)   # section faces of the clean water (diagram)
 M_SECW.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.0
 M_SECM = mat("M_SectionWaterBrown", (0.36, 0.17, 0.06), rough=0.2)
-M_ARR_B = emis("M_ArrowBlue", (0.10, 0.55, 1.0), 6.0)
-M_ARR_O = emis("M_ArrowOrange", (1.0, 0.35, 0.05), 6.0)
+M_ARR_B = emis("M_ArrowBlue", (0.05, 0.45, 1.0), 2.2)
+M_ARR_O = emis("M_ArrowOrange", (1.0, 0.30, 0.03), 2.2)
 M_HOSE = mat("M_Hose", (0.95, 0.75, 0.02), rough=0.35)                # bright yellow hose
 M_NOZ = mat("M_Nozzle", (0.85, 0.05, 0.03), rough=0.3)                # red pistol nozzle
 M_STEEL = mat("M_Steel", (0.7, 0.72, 0.75), rough=0.25, metal=1.0)
 M_SPRAY = mat("M_Spray", (0.85, 0.96, 1.0), rough=0.05)
-M_SPRAY.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.6
+M_SPRAY.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.85
 M_BARK = mat("M_Branch", (0.22, 0.12, 0.05), rough=0.8)
 M_LEAF = mat("M_Leaf", (0.15, 0.45, 0.05), rough=0.6)
 M_SHADE = mat("M_LampShade", (0.02, 0.30, 0.16), rough=0.3, metal=0.2)
@@ -309,13 +349,6 @@ def restaurant(ox, tag, coll, dry):
     wins += window(tag + "_WinE2", 5.6, 6.7, 1.3, 2.9, 'y', ox + 5.15, coll)
     # the open east window: frame only, two casements swung OUT (hinged at the jambs), no glass in the opening
     wins += window(tag + "_WinEOpen", 3.0, 5.2, 1.3, 2.9, 'y', ox + 5.15, coll, glass=False, mull=0)
-    for k, (yh, sgn) in enumerate(((3.05, 1), (5.15, -1))):
-        cs = box(tag + "_Casement%d" % k, (0.04, 1.05, 1.5), (0, 0, 0), M_FRAME, bevel=0.005)
-        gl = box(tag + "_CasementGlass%d" % k, (0.01, 0.95, 1.4), (0, 0, 0), M_GLASS, bevel=0)
-        for ob in (cs, gl):
-            ob.data.transform(Matrix.Translation(Vector((0, sgn * 0.525, 0))))
-            ob.location = (ox + 5.32, yh, 2.1); ob.rotation_euler = (0, 0, math.radians(-sgn * 80)); to_col(ob, coll)
-        wins += [cs, gl]
     R["wins"] = wins
     # front double door (two leaves, glass + frame), hinged at the jambs; 02_animate opens them
     doors = []
@@ -428,7 +461,8 @@ STREET_N = ground("OUT_StreetBack", -5.3, 6.6, 7.3, 40, -0.2, M_PAVE, C_OUT)
 PATIO = ground("OUT_Patio", 5.3, 6.6, -0.3, 7.3, -0.2, M_PAVE, C_OUT)
 BED = ground("OUT_RiverBed", 6.6, 60, -60, 60, -2.0, M_SOIL, C_OUT)
 # patio wall along the river bank
-pw = to_col(box("OUT_BankWall", (0.3, 80.0, 0.7), (6.75, 0, 0.15), M_TRIM, bevel=0.02), C_OUT)
+pw = to_col(box("OUT_BankWall", (0.3, 40.3, 0.45), (6.75, 19.85, 0.025), M_TRIM, bevel=0.02), C_OUT)
+pwf = to_col(box("OUT_BankWallFront", (0.3, 39.7, 0.45), (6.75, -20.15, 0.025), M_TRIM, bevel=0.02), C_OUT)
 # far bank: a green slope with trees as cones-of-foliage replaced by trunk copies + leaf clusters (kept far)
 bpy.ops.mesh.primitive_grid_add(x_subdivisions=90, y_subdivisions=120, size=1, location=(50, 0, 0))
 fb = bpy.context.active_object; fb.name = "OUT_FarBank"; fb.scale = (60, 160, 1); bpy.ops.object.transform_apply(scale=True)
@@ -471,12 +505,20 @@ if FIR:
 
 # ================================================================== water
 # A inside (clean, rising) : grid exactly the room
-W_IN = water_obj("A_WaterIn", (0.0, 3.5, 0.0), (10.0, 7.0), 0.08, M_WATER_A, C_A, Level=0.30, Amp=0.035, Scale=0.9, Flow=(0.3, 0.0, 0.0))
+W_IN = water_obj("A_WaterIn", (0.0, 3.5, 0.0), (10.0, 7.0), 0.06, M_WATER_A, C_A, Level=0.50, Amp=0.07, Scale=1.3, Flow=(0.4, 0.2, 0.0))
+M_VOL = bpy.data.materials.new("M_WaterVolume"); M_VOL.use_nodes = True; nt_ = M_VOL.node_tree
+for n_ in list(nt_.nodes):
+    if n_.type != 'OUTPUT_MATERIAL': nt_.nodes.remove(n_)
+tr_ = nt_.nodes.new("ShaderNodeBsdfTransparent"); va_ = nt_.nodes.new("ShaderNodeVolumeAbsorption")
+va_.inputs["Color"].default_value = (0.25, 0.78, 0.85, 1); va_.inputs["Density"].default_value = 0.9
+nt_.links.new(tr_.outputs[0], nt_.nodes["Material Output"].inputs["Surface"]); nt_.links.new(va_.outputs[0], nt_.nodes["Material Output"].inputs["Volume"])
+VOL = to_col(box("A_WaterVolume", (9.96, 6.96, 1.0), (0, 3.5, 0.5), M_VOL, bevel=0), C_A)
+VOL.data.transform(Matrix.Translation(Vector((0, 0, 0.5)))); VOL.location.z = 0.0
 # A outside flood + river (brown): big grid around the building, hole = footprint
 W_OUT = water_obj("OUT_Flood", (-3.0, 0.0, -0.2), (52.0, 120.0), 0.2, M_MUD, C_OUT, Level=1.2, Amp=0.10, Scale=0.3,
                   Flow=(0.0, -4.0, 0.0), AmpRiver=0.9, RiverX=10.5, HoleMin=(-2.31, -0.31, -9), HoleMax=(8.31, 7.31, 9))
 # B surge: from the street into the room
-W_B = water_obj("B_Surge", (BX, 0.0, 0.0), (10.0, 30.0), 0.1, M_MUD_B, C_B, Level=0.0, Front=-12.0, FrontWidth=1.6, Amp=0.12, Scale=0.8,
+W_B = water_obj("B_Surge", (BX, 0.0, 0.0), (10.0, 30.0), 0.08, M_MUD_B, C_B, Level=0.0, Front=-12.0, FrontWidth=1.4, Amp=0.30, Scale=0.9,
                 Flow=(0.0, 2.5, 0.0), Lip=0.0)
 W_B.location.y = -8.0          # grid spans y -23..7 (world)
 # B street in front
@@ -491,8 +533,9 @@ def quad(name, x0, x1, y, z0, z1, m, coll):
 SEC_IN = quad("SEC_WaterInFace", -5.0, 5.0, 0.0, 0.0, 1.0, M_SECW, C_SEC)
 SEC_E = quad("SEC_FloodFaceEast", 5.3, 23.0, -0.3, -0.2, 1.0, M_SECM, C_SEC)
 SEC_W = quad("SEC_FloodFaceWest", -29.0, -5.3, -0.3, -0.2, 1.0, M_SECM, C_SEC)
-SOIL = to_col(box("SEC_Soil", (80.0, 1.0, 2.0), (0, -0.8, -1.2), M_SOIL, bevel=0), C_SEC)
-RIVERCUT = to_col(box("SEC_RiverBedCut", (53.4, 0.3, 1.8), (33.3, -0.45, -1.1), M_SOIL, bevel=0), C_SEC)
+for q_ in (SEC_E, SEC_W): q_.location.z = -0.2
+SOIL = to_col(box("SEC_Soil", (80.0, 1.0, 8.0), (0, -0.8, -4.2), M_STRATA, bevel=0), C_SEC)
+RIVERCUT = to_col(box("SEC_RiverBedCut", (53.4, 0.3, 1.8), (33.3, -0.45, -1.1), M_STRATA, bevel=0), C_SEC)
 # pressure arrows (diagram): blue inside pushing OUT at both side walls, orange outside pushing IN
 def arrow(name, L_, r, m):
     bm = bmesh.new()
@@ -506,11 +549,11 @@ def arrow(name, L_, r, m):
     return o
 ARROWS = []
 for side in (1, -1):
-    for k, z in enumerate((0.25, 0.6)):
-        a_in = arrow("SEC_ArrIn_%s%d" % ("E" if side > 0 else "W", k), 1.2, 0.05, M_ARR_B)
-        a_in.location = (side * 3.6, 0.35, z); a_in.rotation_euler = (0, math.radians(90 * side), 0); ARROWS.append(("in", side, a_in))
-        a_out = arrow("SEC_ArrOut_%s%d" % ("E" if side > 0 else "W", k), 1.2, 0.05, M_ARR_O)
-        a_out.location = (side * 6.7, 0.35, z); a_out.rotation_euler = (0, math.radians(-90 * side), 0); ARROWS.append(("out", side, a_out))
+    for k, z in enumerate((0.22, 0.62)):
+        a_in = arrow("SEC_ArrIn_%s%d" % ("E" if side > 0 else "W", k), 1.8, 0.085, M_ARR_B)
+        a_in.location = (side * 3.25, -0.45, z); a_in.rotation_euler = (0, math.radians(90 * side), 0); ARROWS.append(("in", side, a_in))
+        a_out = arrow("SEC_ArrOut_%s%d" % ("E" if side > 0 else "W", k), 1.8, 0.085, M_ARR_O)
+        a_out.location = (side * 7.25, -0.55, z); a_out.rotation_euler = (0, math.radians(-90 * side), 0); ARROWS.append(("out", side, a_out))
 
 # ================================================================== props: pistol nozzle + hose, pump, logs, debris
 def lathe(name, prof, m, seg=24, axis='Z'):
@@ -561,18 +604,29 @@ def branch(name, loc, coll, s=1.0):
     for k in range(3):
         b = cyl(name + "_t", 0.015 * s, 0.5 * s, (0, 0, 0), M_BARK, rot=(0, math.radians(90), math.radians(35 * (1 if k % 2 else -1))), verts=6)
         b.location = (-0.4 * s + k * 0.35 * s, 0.12 * s * (1 if k % 2 else -1), 0); parts.append(b)
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.12 * s, location=(-0.2 * s + k * 0.35 * s, 0.24 * s * (1 if k % 2 else -1), 0.02))
-        lf = bpy.context.active_object; lf.scale = (1.4, 0.8, 0.35); lf.data.materials.append(M_LEAF); parts.append(lf)
     o = join(parts, name); o.location = loc; return to_col(o, coll)
 DEBRIS_B = [branch("B_Branch%d" % i, (BX - 3 + i * 1.7, -10 - i, 0.3), C_B, s=0.8 + 0.2 * (i % 2)) for i in range(4)]
 DEBRIS_A = [branch("OUT_Branch%d" % i, (12 + i * 2.5, 20 - i * 9, 1.0), C_OUT, s=1.2) for i in range(5)]
 # spray: a jet tube (curve, keyed in 02) and splash crown droplets (particles off: hand-keyed droplet objects)
-jcu = bpy.data.curves.new("FX_Jet", 'CURVE'); jcu.dimensions = '3D'; jcu.bevel_depth = 0.02; jcu.bevel_resolution = 3
-jsp = jcu.splines.new('BEZIER'); jsp.bezier_points.add(2)
-JET = bpy.data.objects.new("FX_Jet", jcu); C_PROP.objects.link(JET); jcu.materials.append(M_SPRAY)
+M_JET = mat("M_Jet", (0.88, 0.97, 1.0), rough=0.15, emit=((0.75, 0.92, 1.0), 0.6))
+M_JET.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.35
+for k in range(3):
+    jcu = bpy.data.curves.new("FX_Jet%d" % k, 'CURVE'); jcu.dimensions = '3D'; jcu.bevel_depth = 0.011 - 0.003 * k; jcu.bevel_resolution = 3
+    jsp = jcu.splines.new('BEZIER'); jsp.bezier_points.add(2)
+    JET = bpy.data.objects.new("FX_Jet%d" % k, jcu); C_PROP.objects.link(JET); jcu.materials.append(M_JET)
+M_FOAM = mat("M_Foam", (0.95, 0.98, 1.0), rough=0.3, emit=((0.8, 0.9, 1.0), 0.15))
+M_FOAM.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.45
+bpy.ops.mesh.primitive_circle_add(vertices=48, radius=0.28, fill_type='TRIFAN', location=(0, 0, -5))
+FOAM = bpy.context.active_object; FOAM.name = "FX_Foam"; FOAM.data.materials.append(M_FOAM)
+bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.subdivide(number_cuts=6); bpy.ops.object.mode_set(mode='OBJECT')
+for v in FOAM.data.vertices:
+    r_ = v.co.length; v.co.z = 0.06 * max(0, 1 - r_ / 0.28) * (0.6 + 0.4 * math.sin(v.co.x * 60) * math.cos(v.co.y * 57))
+tx_ = bpy.data.textures.new("FoamEdge", 'CLOUDS'); tx_.noise_scale = 0.08
+dm_ = FOAM.modifiers.new("ragged", 'DISPLACE'); dm_.texture = tx_; dm_.strength = 0.06; dm_.direction = 'Z'
+bpy.ops.object.shade_smooth(); to_col(FOAM, C_PROP)
 DROPS = []
 for i in range(40):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=random.uniform(0.012, 0.03), location=(0, 0, -5))
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=random.uniform(0.006, 0.014), location=(0, 0, -5))
     d = bpy.context.active_object; d.name = "FX_Drop%d" % i; d.data.materials.append(M_SPRAY); bpy.ops.object.shade_smooth()
     to_col(d, C_PROP); DROPS.append(d)
 
@@ -618,8 +672,11 @@ def area(name, loc, power, size, col_, target, coll, shape='RECTANGLE', sy=None)
     d = Vector(target) - o.location; o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     return o
 for ox, coll in ((0.0, C_A), (BX, C_B)):
-    area("%s_Fill" % ("A" if ox == 0 else "B"), (ox, 3.5, 3.05), 900, 8.0, (1.0, 0.92, 0.82), (ox, 3.5, 0.0), coll, sy=5.0)
-    area("%s_FrontFill" % ("A" if ox == 0 else "B"), (ox, -1.5, 2.2), 400, 4.0, (0.85, 0.92, 1.0), (ox, 3.0, 1.2), coll)
+    area("%s_Fill" % ("A" if ox == 0 else "B"), (ox, 3.5, 3.05), 750, 8.0, (1.0, 0.90, 0.78), (ox, 3.5, 0.0), coll, sy=5.0)
+    area("%s_FrontFill" % ("A" if ox == 0 else "B"), (ox - 2.0, -1.5, 2.2), 380, 4.0, (0.55, 0.80, 1.0), (ox, 3.0, 1.2), coll)
+area("A_Rim", (0.3, 4.9, 2.7), 320, 1.2, (0.75, 0.88, 1.0), (0.3, 2.9, 1.55), C_A)
+area("A_Key", (-1.6, 0.9, 2.6), 160, 1.0, (1.0, 0.85, 0.65), (0.3, 2.9, 1.5), C_A)
+area("OUT_PatioFill", (7.6, 3.0, 2.6), 350, 2.0, (1.0, 0.95, 0.85), (6.0, 4.1, 0.0), C_OUT)
 for R_, coll in ((RA, C_A), (RB, C_B)):
     for b in R_["bulbs"]:
         pl = bpy.data.lights.new(b.name + "L", 'POINT'); pl.energy = 0.0; pl.color = (1.0, 0.78, 0.5); pl.shadow_soft_size = 0.1
