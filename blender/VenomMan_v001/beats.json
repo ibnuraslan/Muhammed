@@ -1,0 +1,78 @@
+{
+ "timing": "placeholder 2.4 words/s from 0.3 s until the client VO arrives",
+ "beats": [
+  {
+   "beat": 1,
+   "frame": 19,
+   "t": 0.3,
+   "first_words": "He collected venom from"
+  },
+  {
+   "beat": 2,
+   "frame": 169,
+   "t": 2.8,
+   "first_words": "and injected a tiny"
+  },
+  {
+   "beat": 3,
+   "frame": 394,
+   "t": 6.55,
+   "first_words": "The dose was small"
+  },
+  {
+   "beat": 4,
+   "frame": 619,
+   "t": 10.3,
+   "first_words": "but it forced his"
+  },
+  {
+   "beat": 5,
+   "frame": 944,
+   "t": 15.72,
+   "first_words": "So he kept doing"
+  },
+  {
+   "beat": 6,
+   "frame": 1069,
+   "t": 17.8,
+   "first_words": "Over the next 20"
+  },
+  {
+   "beat": 7,
+   "frame": 1344,
+   "t": 22.38,
+   "first_words": "gradually increasing the amount"
+  },
+  {
+   "beat": 8,
+   "frame": 1594,
+   "t": 26.55,
+   "first_words": "Eventually, he survived more"
+  },
+  {
+   "beat": 9,
+   "frame": 1769,
+   "t": 29.47,
+   "first_words": "from some of the"
+  },
+  {
+   "beat": 10,
+   "frame": 1969,
+   "t": 32.8,
+   "first_words": "And the antibodies in"
+  },
+  {
+   "beat": 11,
+   "frame": 2194,
+   "t": 36.55,
+   "first_words": "that researchers began studying"
+  },
+  {
+   "beat": 12,
+   "frame": 2519,
+   "t": 41.97,
+   "first_words": "capable of protecting people"
+  }
+ ],
+ "end": 2774
+}

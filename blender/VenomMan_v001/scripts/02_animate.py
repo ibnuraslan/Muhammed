@@ -1,0 +1,676 @@
+"""VenomMan v001 stage B: staging, acting, snakes, props, the blood stream, the lab (keyed in time order), then
+02c_camera.py (the ONE camera, light flashes at the scene changes, VO).
+blender -b a.blend --python 02_animate.py -- <beats.json> <vo.mp3|none> <out.blend>
+Every action is keyed relative to the beat frames in beats.json (frame = 1 + round(t*60) of the beat's first word),
+so the film is rebuilt to the client's VO, never time-stretched."""
+import bpy, bmesh, sys, math, random, json, os
+from mathutils import Vector, Matrix, Quaternion, Euler
+PIPE = "/home/user/Muhammed/blender/pipeline"
+HERE = os.path.dirname(os.path.abspath(__file__))
+exec(open(PIPE + "/anim_lib.py").read())
+exec(open(PIPE + "/hand_poses.py").read())
+exec(open(HERE + "/lib_anim.py").read())
+exec(open(HERE + "/lib_snake.py").read())
+args = sys.argv[sys.argv.index("--") + 1:]
+BEATS_F, VO, OUT = args[0], args[1], args[2]
+random.seed(13)
+BJ = json.load(open(BEATS_F))
+B = {b["beat"]: b["frame"] for b in BJ["beats"]}
+END = BJ["end"]
+LOG = []
+def log(*a):
+    s = " ".join(str(x) for x in a); LOG.append(s); print("LOG", s)
+O = bpy.data.objects
+MAN, RES = O["Man"], O["Res"]
+for o in O:
+    for m in getattr(o, "modifiers", []):
+        if m.type == 'SUBSURF': m.show_viewport = False
+TT, VX, LY, OX = sc["TT"], sc["VX"], sc["LY"], sc["OX"]
+def P(*v): return Vector(v)
+
+# ================================================================== rigs
+CTRL = {}
+for r in (MAN, RES):
+    CTRL[r.name] = make_human_ctrl(r)
+    add_hand_limits(r)
+    for pb in r.pose.bones: pb.rotation_mode = 'QUATERNION'
+    for s in "LR":
+        lo = r.pose.bones["lowerarm01." + s]; lo.use_ik_limit_x = True; lo.ik_min_x = math.radians(-40); lo.ik_max_x = math.radians(145)
+MR, RR = CTRL["Man"], CTRL["Res"]
+HM, HR = Human(MR), Human(RR)
+HUM = {"Man": HM, "Res": HR}
+exec(open(HERE + "/lib_story.py").read())
+
+def to_col(o, c):
+    for cc in list(o.users_collection): cc.objects.unlink(o)
+    c.objects.link(o); return o
+def rig_vis(rig, f, show):
+    for o in [rig] + [c for c in rig.children]:
+        vis(o, f, show)
+
+# ---- snakes as dicts for lib_snake.key_snake
+def snake(nm):
+    rig = O[nm]
+    sp = SnakeSpec(nm, rig["L"], 0.03, rig["kind"]); sp.hl = rig["hl"]
+    return {"rig": rig, "mesh": O[nm + "_mesh"], "fangs": [O[nm + "_fangL"], O[nm + "_fangR"]], "tongue": O[nm + "_tongue"],
+            "rattle": O.get(nm + "_rattle"), "spec": sp, "joints": bone_joints(sp)}
+COB, MAM, RAT = snake("Cobra"), snake("Mamba"), snake("Rattle")
+MCOB, MMAM, MRAT = snake("MapCobra"), snake("MapMamba"), snake("MapRattle")
+
+def lerp_pts(A, Bp, u):
+    n = max(len(A), len(Bp))
+    A2 = resample(A, [i / (n - 1) * plen(A) for i in range(n)]); B2 = resample(Bp, [i / (n - 1) * plen(Bp) for i in range(n)])
+    return [a.lerp(b, u) for a, b in zip(A2, B2)]
+def plen(pts): return sum((b - a).length for a, b in zip(pts, pts[1:]))
+def ease(u): return smoothstep(u)
+def wiggle(pts, amp, f, per=50.0, phase=0.0, keep_head=6, waves=3.0):
+    """lateral body waves (travelling from head to tail); the first `keep_head` samples move less"""
+    out = []; n = len(pts)
+    for i, p in enumerate(pts):
+        if i == 0 or i == n - 1: t = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)])
+        else: t = pts[i + 1] - pts[i - 1]
+        t = t.normalized() if t.length > 1e-9 else Vector((1, 0, 0))
+        side = t.cross(Vector((0, 0, 1)))
+        side = side.normalized() if side.length > 1e-6 else Vector((1, 0, 0))
+        u = i / max(1, n - 1)
+        w = amp * math.sin(2 * math.pi * (f / per - u * waves) + phase) * min(1.0, i / max(1, keep_head))
+        q = p + side * w
+        out.append(q)
+    return out
+
+def coil_tail(center, z, r0=0.10, r1=0.24, turns=1.6, a0=-math.pi / 2, cw=1, n=80):
+    return spiral(center, r0, r1, turns, z, a0=a0, n=n, cw=cw)
+
+def tongue_flick(f, f0, every=70, dur=14):
+    k = (f - f0) % every
+    return math.sin(math.pi * k / dur) if k < dur else 0.0
+
+# ================================================================== props
+SYR, SYRF, SYRP = O["Syringe"], O["SyringeFill"], O["SyringePlunger"]
+SYR_L = sc["SYR_L"]
+NEEDLE_TIP = Vector((SYR_L / 2 + 0.048, 0, 0))      # syringe local
+def fill(f, v):
+    """venom in the barrel: v = 0..1 of the barrel; the plunger head rides on top of it"""
+    v = max(0.02, v)
+    SYRF.scale = (v * (SYR_L - 0.004), 1, 1); SYRF.keyframe_insert("scale", frame=f)
+    SYRP.location = (SYR_L / 2 - 0.004 - v * (SYR_L - 0.004) - 0.002, 0, 0); SYRP.keyframe_insert("location", frame=f)
+R_PINCH = pinch_rel(MAN, "R")
+clear_keys_at(MAN, CAL)
+fs(1)
+
+# ================================================================== SEG A: the snake room (1 .. B3)
+MPOS = P(0.0, 0.66, 0.0)
+JAR = Vector(sc["JAR"]); MEM_TOP = JAR + P(0, 0, 0.1215)
+LF_W = P(0.10, 0.16, TT + 0.028)               # left wrist on the table (forearm palm down, fingers toward front-left)
+LF_D = P(-0.55, -0.62, -0.02).normalized()
+LF_POLE = P(0.75, 0.70, TT - 0.05)
+def stand_man(f, pos=MPOS, yaw=0.0, flex=4.0):
+    stand(HM, MR, f, pos, yaw, flex=flex)
+def man_idle(f0, f1, flex=4.0, step=12):
+    for f in list(range(f0, f1, step)) + [f1]:
+        br = math.sin(2 * math.pi * f / 210.0)
+        stand_man(f, MPOS + P(0.004 * math.sin(f / 41.0), 0, 0), flex=flex + 0.8 * br)
+
+# left hand: resting on the table, then the forearm lies forward for the injection
+def left_rest(f):
+    surface_hand(MR, "L", f, P(0.30, 0.30, TT), P(-0.3, -1, 0), pose="relaxed", pole=P(0.75, 0.85, 1.0))
+LA_W = P(0.13, 0.32, 1.07)                     # left forearm held out in front, horizontal, palm down
+LA_D = P(-0.30, -1.0, 0.0).normalized()
+def left_inject(f, dz=0.0):
+    HM.key_hand("L", f, LA_W + P(0, 0, dz), LA_D, P(0, 0, -1), pole=P(0.75, 0.95, 0.85))
+    apply_pose(MAN, "L", "power_fist", f)          # a clenched fist raises the vein
+# syringe targets (world matrices: X = needle direction)
+def syr_pose(center, xdir, up=(0, 0, 1)): return KM(center, xdir, up)
+def rolled(Kw, deg):
+    X = Kw.to_3x3().col[0].normalized(); R = Matrix.Rotation(math.radians(deg), 3, X)
+    M = (R @ Kw.to_3x3()).to_4x4(); M.translation = Kw.translation; return M
+ROLLS = {}
+def syr_key(f, Kw, tag, pole, pose="pinch"):
+    """key the right hand so the syringe (pinched) sits at Kw, choosing the roll about the needle axis that the wrist
+    reaches best (cached per tag so a held pose keeps its roll)"""
+    if tag not in ROLLS:
+        best = None
+        for deg in range(0, 360, 30):
+            e, a_ = key_prop_hand(MR, "R", f, rolled(Kw, deg), R_PINCH, pose=pose, pole=pole, search=False, tol_deg=999)
+            c = a_ + e * 300
+            if best is None or c < best[0]: best = (c, deg)
+        ROLLS[tag] = best[1]; log("roll", tag, best)
+    return key_prop_hand(MR, "R", f, rolled(Kw, ROLLS[tag]), R_PINCH, pose=pose, pole=pole, search=True)
+SYR_REST = syr_pose(P(-0.24, 0.30, TT + 0.07), P(-0.3, -0.8, 0.55))
+def hand_rest(f):
+    """right hand relaxed in front of the hip, the syringe pinched, needle pointing forward and down"""
+    HM.key_hand("R", f, P(-0.20, 0.44, 1.02), P(0.15, -1.0, -0.35), P(0.55, 0.0, -0.8), pole=P(-0.65, 0.9, 0.95))
+    apply_pose(MAN, "R", "pinch", f)
+man_idle(1, B[3] + 20, flex=6.0)
+left_rest(1); left_rest(B[2] + 10)
+# hand holds the syringe from frame 1 (pinch): the prop is keyed to the hand pose, then owned by the wrist (Child Of)
+hand_rest(1)
+fs(1); SYR.matrix_world = W(MAN, "wrist.R") @ R_PINCH
+owner_switch(SYR, 2, MAN, "wrist.R", log=log)
+fill(1, 0.0); fill(B[1], 0.0)
+hand_rest(B[2] - 10)
+# the injection: needle to the top of the left forearm (dorsal vein), 20 deg to the skin, toward the elbow
+left_inject(B[2] + 50); left_inject(B[3] + 20)
+fs(B[2] + 50)
+DOMB = dom_bones(O["Man.body"], MAN)
+def forearm_top(rig, f, side="L", u=0.30):
+    """the top of the forearm skin, from the forearm's own vertices only (never the other hand)"""
+    fs(f); w_ = Wh(rig, "wrist." + side); e_ = Wh(rig, "lowerarm01." + side)
+    p = w_.lerp(e_, u); ax = (e_ - w_).normalized()
+    pts = eval_points(O["Man.body"], lambda i: (DOMB.get(i) or "").startswith("lowerarm") and (DOMB.get(i) or "").endswith("." + side))
+    near = [q for _, q, n in pts if abs((q - p).dot(ax)) < 0.012]
+    top = max(near, key=lambda q: q.z)
+    return top, ax
+INJ, TOWARD_ELBOW = forearm_top(MAN, B[2] + 50)
+log("injection point", tuple(round(x, 3) for x in INJ))
+NDIR = (TOWARD_ELBOW * math.cos(math.radians(22)) + P(0, 0, -1) * math.sin(math.radians(22))).normalized()
+def syr_at(depth):
+    tip = INJ + NDIR * depth
+    return KM(tip - NDIR * NEEDLE_TIP.x, NDIR)
+syr_key(B[2] + 35, KM(INJ - NDIR * 0.16 + P(0, 0, 0.06), NDIR), "inj", P(-0.75, 0.7, 1.0))
+syr_key(B[2] + 70, syr_at(-0.004), "inj", P(-0.75, 0.7, 1.0))
+syr_key(B[2] + 95, syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+syr_key(B[3] + 20, syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+fill(B[2] + 95, 0.30); fill(B[2] + 175, 0.04)
+fill(1, 0.30)                   # (the syringe is loaded from the start)
+# face: watching the strike, then the arm
+blinks(MAN, [60, 150, B[2] + 20, B[2] + 120, B[3] - 40])
+for f, tgt in ((1, MEM_TOP + P(0.1, 0, 0.1)), (70, MEM_TOP), (120, P(0.5, -0.2, TT + 0.3)), (B[2], INJ), (B[3] + 20, INJ)):
+    look_at(MR, f, tgt, limit=(60, 40))
+for f, sm, br in ((1, 0.2, 0.6), (60, 0.5, 0.3), (B[2], 0.1, 0.0), (B[2] + 95, -0.2, -0.4), (B[2] + 150, 0.4, 0.2)):
+    key_face(MAN, f, smile=sm, brow=br)
+
+# ---- the cobra: lunging at frame 1, fangs through the membrane, venom drips, it pulls back and sways (hood open)
+CC = P(0.48, -0.10, TT + 0.028)                 # its coil on the table, right front
+def cob_tail(): return coil_tail(CC, TT + 0.028, 0.09, 0.22, 1.7, a0=math.pi, cw=-1)
+def cob_body(head_pts): return catmull_pts(head_pts, 8) + cob_tail()
+COCK = [P(0.10, -0.16, TT + 0.36), P(0.18, -0.16, TT + 0.38), P(0.27, -0.14, TT + 0.32), P(0.30, -0.12, TT + 0.20), P(0.31, -0.11, TT + 0.09), P(0.37, -0.10, TT + 0.035)]
+REAR = [P(0.18, -0.20, TT + 0.42), P(0.26, -0.18, TT + 0.43), P(0.33, -0.15, TT + 0.37), P(0.35, -0.12, TT + 0.24), P(0.35, -0.11, TT + 0.11), P(0.39, -0.10, TT + 0.035)]
+tip_bite = MEM_TOP + P(0.035, 0.0, 0.040)
+BITE = [tip_bite, tip_bite + P(0.075, 0.0, 0.050), P(-0.10, -0.15, TT + 0.27), P(0.05, -0.15, TT + 0.27), P(0.20, -0.13, TT + 0.17), P(0.30, -0.11, TT + 0.06), P(0.37, -0.10, TT + 0.035)]
+REST = [P(0.30, -0.30, TT + 0.035), P(0.38, -0.30, TT + 0.035), P(0.46, -0.28, TT + 0.035), P(0.55, -0.24, TT + 0.035)]
+def cobra_A(f):
+    if f <= 10:
+        u = ease((f + 4) / 14.0); pts = lerp_pts(cob_body(COCK), cob_body(BITE), u); jaw = 0.75 * u; hood = 1.0
+    elif f <= 70:
+        pts = cob_body(BITE); jaw = 0.75; hood = 1.0
+        pts = [p + P(0, 0, 0.003 * math.sin(f * 0.9)) * (1 if i < 10 else 0) for i, p in enumerate(pts)]
+    elif f <= 100:
+        u = ease((f - 70) / 30.0); pts = lerp_pts(cob_body(BITE), cob_body(REAR), u); jaw = 0.75 * (1 - u); hood = 1.0
+    elif f <= B[2] + 40:
+        pts = wiggle(cob_body(REAR), 0.012, f, per=90.0); jaw = 0.0; hood = 1.0
+    elif f <= B[2] + 120:
+        u = ease((f - B[2] - 40) / 80.0)
+        pts = lerp_pts(cob_body(REAR), catmull_pts(REST, 8) + coil_tail(CC + P(0.05, 0, 0), TT + 0.028, 0.09, 0.22, 1.7, a0=math.pi, cw=-1), u)
+        jaw = 0.0; hood = 1.0 - u
+    else:
+        pts = wiggle(catmull_pts(REST, 8) + coil_tail(CC + P(0.05, 0, 0), TT + 0.028, 0.09, 0.22, 1.7, a0=math.pi, cw=-1), 0.006, f, per=120.0)
+        jaw = 0.0; hood = 0.0
+    key_snake(COB, f, pts, jaw=jaw, hood=hood, tongue=tongue_flick(f, 100) if f > 100 else 0.0)
+for f in list(range(1, 110)) + list(range(110, B[8] - 4, 3)) + [B[8] - 4]:
+    cobra_A(f)
+# venom: drops fall from the fangs into the jar, the pool rises
+POOL = O["ROOM_VenomPool"]
+for f, v in ((1, 0.05), (14, 0.05), (70, 0.75), (B[3] + 30, 0.75)):
+    POOL.scale = (1, 1, v); POOL.keyframe_insert("scale", frame=f)
+for k in range(4):
+    d = O["ROOM_Drop%d" % k]; f0 = 16 + 13 * k
+    st = MEM_TOP + P(0.004 * (k - 1.5), 0.003 * (k % 2), -0.006)
+    for f in range(f0 - 1, f0 + 14):
+        u = (f - f0) / 13.0
+        z = st.z - 0.5 * 9.81 * (max(0, u) * 13 / 60) ** 2
+        z = max(z, JAR.z + 0.012)
+        d.location = (st.x, st.y, z if u >= 0 else st.z); d.keyframe_insert("location", frame=f)
+    vis(d, 1, False); vis(d, f0, True); vis(d, f0 + 13, False)
+
+# ================================================================== SEG B: the blood stream (B3 .. B5): venom, then antibodies
+def vpath(t):
+    return Vector((VX + t, 0.9 * math.sin(t / 4.0) + 0.25 * math.sin(t / 1.7), 0.5 * math.sin(t / 3.1)))
+def vframe(t):
+    c = vpath(t); d = (vpath(t + 0.05) - vpath(t - 0.05)).normalized()
+    x = d.cross(P(0, 0, 1)).normalized(); z = x.cross(d).normalized(); return c, d, x, z
+def vpt(t, a, r):
+    c, d, x, z = vframe(t); return c + (x * math.cos(a) + z * math.sin(a)) * r
+RBC0 = O["VES_RBC"]; VEN0 = O["VES_Venom"]; AB0 = O["VES_Antibody"]; AB20 = O["VES_AntibodyGold"]; BC = O["VES_BCell"]
+VC = bpy.data.collections["VESSEL"]
+def inst(src, name):
+    o = src.copy(); o.data = src.data; o.name = name; VC.objects.link(o); o.animation_data_clear(); return o
+FLOW = 0.55                                   # m/s of the blood (vessel units)
+S_B0, S_B1 = B[3] - 10, B[5] + 20
+S_E0, S_E1 = B[10] - 10, B[11] + 20
+rr = random.Random(21)
+NRBC = 70
+for i in range(NRBC):
+    o = inst(RBC0, "VES_RBC%02d" % i)
+    t0 = rr.uniform(-1.0, 26.0); a = rr.uniform(0, 2 * math.pi); r = rr.uniform(0.0, 0.50); sp = FLOW * rr.uniform(0.8, 1.3)
+    ax = Vector((rr.gauss(0, 1), rr.gauss(0, 1), rr.gauss(0, 1))).normalized(); w = rr.uniform(0.6, 1.6)
+    for (fa, fb) in ((S_B0, S_B1), (S_E0, S_E1)):
+        for f in list(range(fa, fb, 10)) + [fb]:
+            t = t0 + sp * (f - fa) / 60.0 + (12.0 if fa == S_E0 else 0.0)
+            o.location = vpt(t, a + 0.15 * math.sin(f / 50.0 + i), r)
+            o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Quaternion(ax, w * f / 60.0)
+            o.keyframe_insert("location", frame=fb if f > fb else f); o.keyframe_insert("rotation_quaternion", frame=f)
+    set_interp(o, 'LINEAR')
+RBC0.hide_render = True; RBC0.hide_viewport = True
+# venom: a cloud bursts in at the injection (glowing) and spreads with the flow; antibodies catch each molecule
+NV_ = 10
+VENOMS = []
+T_IN = 1.6                                     # where the venom arrives in the tube
+for i in range(NV_):
+    o = inst(VEN0, "VES_Venom%02d" % i); VENOMS.append(o)
+    a = rr.uniform(0, 2 * math.pi); r = rr.uniform(0.05, 0.40); dt = rr.uniform(0.3, 2.6); sp = FLOW * rr.uniform(0.85, 1.1)
+    o["a"] = a; o["r"] = r; o["dt"] = dt; o["sp"] = sp
+VEN0.hide_render = True; VEN0.hide_viewport = True
+def ven_pos(o, f):
+    fa = S_B0 + 6
+    u = min(1.0, max(0.0, (f - fa) / 40.0))
+    t = T_IN + o["dt"] * ease(u) + o["sp"] * max(0, f - fa) / 60.0 * 0.6
+    return vpt(t, o["a"] + 0.2 * math.sin(f / 37.0), o["r"] * ease(u))
+CATCH = {}
+for i, o in enumerate(VENOMS):
+    CATCH[o.name] = B[4] + 70 + 22 * i
+for o in VENOMS:
+    for f in list(range(S_B0, S_B1, 4)) + [S_B1]:
+        o.location = ven_pos(o, f); o.keyframe_insert("location", frame=f)
+        o.rotation_euler = (f * 0.03, f * 0.02, f * 0.025); o.keyframe_insert("rotation_euler", frame=f)
+        sc_ = ease((f - S_B0 - 4) / 14.0) if f < S_B0 + 20 else 1.0
+        o.scale = (sc_, sc_, sc_); o.keyframe_insert("scale", frame=f)
+    set_interp(o, 'LINEAR')
+# the antibody-making cell on the wall, ahead; it sheds antibodies that home in on each venom molecule
+fs(B[4])
+BC_T = 5.2
+BC.location = vpt(BC_T, math.radians(200), 0.42); BC.keyframe_insert("location", frame=S_B0)
+for f in range(S_B0, S_B1 + 1, 30):
+    s_ = 1.0 + 0.04 * math.sin(f / 9.0); BC.scale = (s_, s_ * 0.97, s_); BC.keyframe_insert("scale", frame=f)
+ABS = []
+for i in range(36):
+    o = inst(AB0, "VES_AB%02d" % i); ABS.append(o)
+AB0.hide_render = True; AB0.hide_viewport = True
+for i, o in enumerate(ABS):
+    tgt = VENOMS[i % NV_]; f_rel = B[4] + 10 + 6 * i
+    f_hit = CATCH[tgt.name] + (i // NV_) * 6
+    start = BC.location.copy()
+    ang = 2 * math.pi * i / 7.0
+    o.rotation_mode = 'QUATERNION'
+    vis(o, 1, False); vis(o, f_rel, True); vis(o, S_B1, False)
+    for f in list(range(f_rel, S_B1, 3)) + [S_B1]:
+        if f < f_hit:
+            u = ease((f - f_rel) / max(1, f_hit - f_rel))
+            vp = ven_pos(tgt, f)
+            mid = start.lerp(vp, 0.5) + P(0.25 * math.cos(ang), 0.25 * math.sin(ang), 0.2 * math.sin(ang * 2))
+            p = (start * (1 - u) ** 2 + mid * 2 * u * (1 - u) + vp * u * u)
+            sc_ = min(1.0, (f - f_rel) / 10.0)
+        else:
+            vp = ven_pos(tgt, f)
+            k = i // NV_
+            off = Vector((math.cos(k * 2.1 + i), math.sin(k * 2.1 + i), math.cos(k * 1.3))).normalized() * 0.085
+            p = vp + off; sc_ = 1.0
+        o.location = p; o.keyframe_insert("location", frame=f)
+        dirv = (ven_pos(tgt, f) - p)
+        q = dirv.to_track_quat('-Z', 'Y') if dirv.length > 1e-5 else Quaternion()
+        o.rotation_quaternion = q; o.keyframe_insert("rotation_quaternion", frame=f)
+        o.scale = (sc_, sc_, sc_); o.keyframe_insert("scale", frame=f)
+    set_interp(o, 'LINEAR')
+# a caught molecule loses its glow (neutralised)
+for o in VENOMS:
+    m = o.data.materials[0]
+mv = VEN0.data.materials[0]
+VEN0.data.materials.clear()
+for i, o in enumerate(VENOMS):
+    mi = mv.copy(); mi.name = "M_VenomMol%02d" % i
+    o.data = o.data.copy(); o.data.materials.clear(); o.data.materials.append(mi)
+    p_ = mi.node_tree.nodes["Principled BSDF"]
+    fh = CATCH[o.name]
+    for f, e, c in ((1, 2.5, (0.70, 0.95, 0.05)), (fh, 2.5, (0.70, 0.95, 0.05)), (fh + 40, 0.0, (0.25, 0.28, 0.25))):
+        p_.inputs["Emission Strength"].default_value = e; p_.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+        p_.inputs["Base Color"].default_value = (*c, 1); p_.inputs["Base Color"].keyframe_insert("default_value", frame=f)
+
+# ================================================================== SEG C: the 20 years (B5 .. B8) in the snake room
+M0 = B[5] + 10
+VB = P(-0.30, 0.20, TT)                          # the venom bottle he draws from
+bpy.ops.mesh.primitive_cylinder_add(radius=0.028, depth=0.07, location=VB + P(0, 0, 0.035), vertices=32)
+vb = bpy.context.active_object; vb.name = "ROOM_VenomBottle"; vb.data.materials.append(bpy.data.materials["M_Glass"]); bpy.ops.object.shade_smooth()
+bpy.ops.mesh.primitive_cylinder_add(radius=0.025, depth=0.05, location=VB + P(0, 0, 0.027), vertices=32)
+vl = bpy.context.active_object; vl.name = "ROOM_VenomBottleLiquid"; vl.data.materials.append(bpy.data.materials["M_Venom"]); bpy.ops.object.shade_smooth()
+bpy.ops.mesh.primitive_cylinder_add(radius=0.016, depth=0.012, location=VB + P(0, 0, 0.076), vertices=24)
+vc = bpy.context.active_object; vc.name = "ROOM_VenomBottleCap"; vc.data.materials.append(bpy.data.materials["M_Red"]); bpy.ops.object.shade_smooth()
+for o in (vb, vl, vc): to_col(o, bpy.data.collections["PROPS"])
+VB_TOP = VB + P(0, 0, 0.082)
+DRAW = KM(VB_TOP + P(0, 0, 0.012) + P(0, 0, NEEDLE_TIP.x), P(0, 0, -1), P(0, 1, 0))     # needle straight down into the cap
+LIFT = KM(VB_TOP + P(0.02, 0.06, 0.20), P(0.2, -0.5, -0.8), P(0, 1, 0))
+# montage starts with the needle in the arm (matching the exit from the blood stream)
+CYC = []
+cy0 = M0
+syr_key(M0, syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+fill(M0, 0.25); fill(M0 + 40, 0.04)
+syr_key(M0 + 45, syr_at(-0.03), "inj", P(-0.75, 0.7, 1.0))
+f = M0 + 70
+doses = [0.45, 0.70, 0.95]
+for k, dose in enumerate(doses):
+    syr_key(f, LIFT, "lift", P(-0.8, 0.6, 1.0))
+    syr_key(f + 25, DRAW, "draw", P(-0.8, 0.6, 1.0))
+    fill(f + 25, 0.04); fill(f + 65, dose)
+    syr_key(f + 70, DRAW, "draw", P(-0.8, 0.6, 1.0))
+    syr_key(f + 95, LIFT, "lift", P(-0.8, 0.6, 1.0))
+    syr_key(f + 115, KM(INJ - NDIR * 0.16 + P(0, 0, 0.06), NDIR), "inj", P(-0.75, 0.7, 1.0))
+    syr_key(f + 130, syr_at(-0.004), "inj", P(-0.75, 0.7, 1.0))
+    syr_key(f + 145, syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+    fill(f + 145, dose); fill(f + 195, 0.04)
+    syr_key(f + 200, syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+    syr_key(f + 220, syr_at(-0.03), "inj", P(-0.75, 0.7, 1.0))
+    CYC.append(f); f += 235
+C_END = f
+hand_rest(C_END)
+hand_rest(B[8] - 5)
+left_inject(M0); left_inject(B[8] - 5)
+man_idle(M0, B[8] - 5, flex=7.0)
+for f_, tgt in ((M0, INJ), (M0 + 60, P(-0.4, -2.0, 1.5))):
+    look_at(MR, f_, tgt, limit=(60, 40))
+for k, c0 in enumerate(CYC):
+    look_at(MR, c0 + 10, VB_TOP, limit=(60, 45)); look_at(MR, c0 + 120, INJ, limit=(60, 45)); look_at(MR, c0 + 205, P(-0.3, -2.0, 1.55), limit=(60, 40))
+    key_face(MAN, c0 + 140, smile=0.0, brow=-0.3, squint=0.3); key_face(MAN, c0 + 210, smile=0.6, brow=0.3)
+look_at(MR, B[8] - 5, P(-0.3, -2.0, 1.55), limit=(60, 40))
+blinks(MAN, [M0 + 30, M0 + 150, M0 + 290, M0 + 420, M0 + 560, M0 + 700])
+# the counter rolls from 1 to 700 (hundreds, tens, units drums), the calendar sheds its pages, the window cycles day/night
+N0, N1 = B[6] + 5, B[7] - 10
+def count(f):
+    if f <= N0: return 1.0
+    if f >= N1: return 700.0
+    u = (f - N0) / (N1 - N0); return 1.0 + 699.0 * (u ** 1.3)
+DR = [O["ROOM_Drum%d" % k] for k in range(3)]
+for f in list(range(1, N0, 40)) + list(range(N0, N1 + 1)) + [B[8], END]:
+    n = count(f)
+    for k, dr in enumerate(DR):
+        div = (100, 10, 1)[k]
+        v = n / div
+        if k < 2:     # carry: the upper drum turns only as the lower rolls over 9 -> 0
+            base = math.floor(v); frac = (n % div) / div
+            roll = max(0.0, (frac - 0.9) / 0.1)
+            v = base + roll
+        dr.rotation_euler = (-2 * math.pi * (v % 10) / 10.0, 0, 0); dr.keyframe_insert("rotation_euler", frame=f)
+for dr in DR:
+    set_interp(dr, 'LINEAR')
+PG = [O[n] for n in sc["PAGES"]]
+for k, pg in enumerate(reversed(PG[1:])):
+    f0 = B[6] + 10 + k * 22
+    for f_, rx, dy, dz in ((f0, 90, 0, 0), (f0 + 8, 150, -0.05, 0.02), (f0 + 20, 260, -0.30, 0.35)):
+        pg.rotation_euler = (math.radians(rx), 0, math.radians(15 * (f_ - f0) / 20.0)); pg.keyframe_insert("rotation_euler", frame=f_)
+        pg.location.y += 0; base = Vector(pg.location)
+    vis(pg, 1, True); vis(pg, f0 + 21, False)
+    loc0 = pg.location.copy()
+    for f_, dy, dz in ((f0, 0, 0), (f0 + 8, -0.04, 0.01), (f0 + 20, -0.40, 0.30)):
+        pg.location = loc0 + P(0.02 * (f_ - f0) / 20.0, dy, dz); pg.keyframe_insert("location", frame=f_)
+SKY = bpy.data.materials["M_Sky"].node_tree.nodes["Emission"]
+WIN = O["ROOM_Window"].data
+for f_ in list(range(1, B[6], 60)) + list(range(B[6], B[7] + 60, 6)) + [B[8], END]:
+    if B[6] <= f_ <= B[7] + 50:
+        u = (f_ - B[6]) / 70.0
+        day = 0.5 + 0.5 * math.cos(2 * math.pi * u)
+    else:
+        day = 1.0
+    SKY.inputs["Strength"].default_value = 0.15 + 2.4 * day; SKY.inputs["Strength"].keyframe_insert("default_value", frame=f_)
+    SKY.inputs["Color"].default_value = (0.45 * day + 0.05, 0.75 * day + 0.08, 1.0 * day + 0.35 * (1 - day), 1); SKY.inputs["Color"].keyframe_insert("default_value", frame=f_)
+    WIN.energy = 40 + 340 * day; WIN.keyframe_insert("energy", frame=f_)
+# the hair greys and the face ages over the 20 years
+AG0, AG1 = B[6], B[7] + 60
+for m_ in bpy.data.materials:
+    nd = m_.node_tree.nodes.get("AGE_MIX") if m_.use_nodes else None
+    if nd:
+        tex = [n_ for n_ in m_.node_tree.nodes if n_.type == 'TEX_IMAGE']
+        src = tex[0].outputs["Color"] if tex else None
+        if src is not None:
+            hs = m_.node_tree.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.0; hs.inputs["Value"].default_value = 2.3
+            m_.node_tree.links.new(src, hs.inputs["Color"]); m_.node_tree.links.new(hs.outputs["Color"], nd.inputs['B'])
+        for f_, v in ((1, 0.0), (AG0, 0.0), (AG1, 0.85), (END, 0.85)):
+            nd.inputs["Factor"].default_value = v; nd.inputs["Factor"].keyframe_insert("default_value", frame=f_)
+MB = O["Man.body"]
+OLD = bpy.data.images.load("/root/.config/blender/5.2/extensions/.user/user_default/mpfb/data/skins/old_caucasian_male/old_lightskinned_male_diffuse.png")
+OLD.name = "old_lightskinned_male_diffuse"
+gnode = [n for n in MB.data.materials[0].node_tree.nodes if n.type == 'GROUP'][0]; gt = gnode.node_tree
+dt = gt.nodes["DiffuseTexture"]
+ot = gt.nodes.new("ShaderNodeTexImage"); ot.image = OLD; ot.name = "OldTexture"
+if dt.inputs["Vector"].is_linked: gt.links.new(dt.inputs["Vector"].links[0].from_socket, ot.inputs["Vector"])
+mx = gt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.name = "AGE_SKIN"
+outs = list(dt.outputs["Color"].links)
+gt.links.new(dt.outputs["Color"], mx.inputs["A"]); gt.links.new(ot.outputs["Color"], mx.inputs["B"])
+for lk in outs: gt.links.new(mx.outputs["Result"], lk.to_socket)
+for f_, v in ((1, 0.0), (AG0, 0.0), (AG1, 0.9), (END, 0.9)):
+    mx.inputs["Factor"].default_value = v; mx.inputs["Factor"].keyframe_insert("default_value", frame=f_)
+me = MB.data
+if not me.shape_keys: MB.shape_key_add(name="Basis")
+sag = MB.shape_key_add(name="age_sag")
+eyeL = MR.BN["eye.L"].head_local; ez = eyeL.z; fy = eyeL.y
+for i, v in enumerate(me.vertices):
+    co = v.co; dx = abs(co.x)
+    if co.y > fy + 0.06 or co.y < fy - 0.05: continue
+    if ez - 0.135 < co.z < ez - 0.045 and 0.025 < dx < 0.075:
+        w = min(1.0, (dx - 0.025) / 0.03) * math.sin(math.pi * (co.z - (ez - 0.135)) / 0.09)
+        sag.data[i].co = co + Vector((0, 0.002 * w, -0.008 * w))
+    elif ez - 0.032 < co.z < ez - 0.012 and 0.012 < dx < 0.048:
+        w = math.sin(math.pi * (co.z - (ez - 0.032)) / 0.02) * math.sin(math.pi * (dx - 0.012) / 0.036)
+        sag.data[i].co = co + Vector((0, -0.0026 * w, -0.0014 * w))
+for f_, v in ((1, 0.0), (AG0, 0.0), (AG1, 1.0), (END, 1.0)):
+    sag.value = v; sag.keyframe_insert("value", frame=f_)
+for c_ in MAN.children:
+    if c_.type == 'MESH' and "eyebrow" in c_.name.lower():
+        for m_ in c_.data.materials:
+            p_ = m_.node_tree.nodes.get("Principled BSDF")
+            src_ = p_.inputs["Base Color"].links[0].from_socket if p_ and p_.inputs["Base Color"].is_linked else None
+            if src_ is None: continue
+            hs = m_.node_tree.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.0; hs.inputs["Value"].default_value = 3.0
+            mxb = m_.node_tree.nodes.new("ShaderNodeMix"); mxb.data_type = 'RGBA'
+            m_.node_tree.links.new(src_, hs.inputs["Color"]); m_.node_tree.links.new(src_, mxb.inputs["A"]); m_.node_tree.links.new(hs.outputs["Color"], mxb.inputs["B"])
+            m_.node_tree.links.new(mxb.outputs["Result"], p_.inputs["Base Color"])
+            for f_, v in ((1, 0.0), (AG0, 0.0), (AG1, 0.8), (END, 0.8)):
+                mxb.inputs["Factor"].default_value = v; mxb.inputs["Factor"].keyframe_insert("default_value", frame=f_)
+# the syringe leaves with him (hidden while the camera is outside / in the lab)
+vis(SYR, 1, True); vis(SYRF, 1, True); vis(SYRP, 1, True)
+for o in (SYR, SYRF, SYRP):
+    vis(o, B[8] - 2, False)
+
+# ================================================================== SEG D: 200 bites, outdoors (B8 .. B10)
+CRATE = Vector(sc["CRATE"]); SEAT_TOP = 0.44 + 0.03
+D0 = B[8] - 2
+SPOS = P(CRATE.x, CRATE.y + 0.02, 0.0)
+FEET = {"L": P(CRATE.x + 0.16, CRATE.y - 0.40, 0.0), "R": P(CRATE.x - 0.16, CRATE.y - 0.40, 0.0)}
+def sit_man(f, flex=12.0):
+    seat_root(HM, MR, f, (SPOS.x, SPOS.y, SEAT_TOP + 0.035 + (HM.root_head.z - 0.937) * 0), 0.0, flex=flex)
+    pts = {s: FEET[s] + P(0, 0, MR.BN["foot." + s].head_local.z) for s in "LR"}
+    plant_feet(MR, f, pts, 0.0, pole_fwd=0.8)
+# seat snap on the jeans
+SEATZ = seat_snap(HM, MR, D0, (SPOS.x, SPOS.y, 0.50), 0.0, O["Man.clothes"], SEAT_TOP, (SPOS.x, SPOS.y), r=0.14, flex=10.0)
+def sit(f, flex=10.0):
+    seat_root(HM, MR, f, (SPOS.x, SPOS.y, SEATZ), 0.0, flex=flex)
+    pts = {s: FEET[s] + P(0, 0, MR.BN["foot." + s].head_local.z) for s in "LR"}
+    plant_feet(MR, f, pts, 0.0, pole_fwd=0.8)
+for f_ in range(D0, B[10] + 30, 15):
+    sit(f_, flex=10.0 + 1.0 * math.sin(f_ / 30.0))
+# left forearm held out forward (palm down), right hand on the right thigh
+ARM_W = P(CRATE.x + 0.20, CRATE.y - 0.42, 0.66)
+ARM_D = P(-0.15, -1, 0.02).normalized()
+def arm_out(f, dz=0.0, dx=0.0):
+    HM.key_hand("L", f, ARM_W + P(dx, 0, dz), ARM_D, P(0, 0, -1), pole=ARM_W + P(0.45, 0.45, -0.25))
+    apply_pose(MAN, "L", "relaxed", f)
+def thigh_rest(f):
+    surface_hand(MR, "R", f, P(CRATE.x - 0.12, CRATE.y - 0.25, SEATZ - 0.32), P(0, -1, -0.15), pose="relaxed", pole=P(CRATE.x - 0.7, CRATE.y + 0.3, 0.9))
+for f_ in (D0, B[9] + 140):
+    thigh_rest(f_)
+arm_out(D0)
+# bites: the mamba (from his left), the cobra (front), the rattlesnake (front right); a small jolt at each bite
+BITES = [("mamba", B[8] + 40), ("cobra", B[8] + 150), ("rattle", B[9] + 60)]
+for nm, fb in BITES:
+    arm_out(fb - 2); arm_out(fb + 4, dz=-0.025, dx=0.01); arm_out(fb + 30)
+SHRUG = B[9] + 120
+arm_out(SHRUG); arm_out(SHRUG + 30, dz=-0.10)
+HM.key_hand("L", SHRUG + 70, P(CRATE.x + 0.16, CRATE.y - 0.25, SEATZ - 0.29), P(0, -1, -0.3), P(0, 0, -1), pole=P(CRATE.x + 0.6, CRATE.y + 0.3, 0.9))
+HM.key_hand("L", B[10] + 30, P(CRATE.x + 0.16, CRATE.y - 0.25, SEATZ - 0.29), P(0, -1, -0.3), P(0, 0, -1), pole=P(CRATE.x + 0.6, CRATE.y + 0.3, 0.9))
+# shrug: clavicles up, head tilt, eyebrows up and a grin
+for f_, u in ((SHRUG, 0.0), (SHRUG + 18, 1.0), (SHRUG + 50, 1.0), (SHRUG + 70, 0.0)):
+    for s in "LR":
+        MR.key_rot("clavicle." + s, f_, [("Z", (12 if s == "L" else -12) * u)]) if "clavicle." + s in MR.PB else None
+for f_, sm, br in ((D0, 0.3, 0.2), (B[8] + 40, -0.2, 0.5), (B[8] + 70, 0.4, 0.3), (B[8] + 150, -0.1, 0.4), (B[9] + 60, 0.0, 0.5), (SHRUG + 18, 0.8, 0.9), (SHRUG + 60, 0.7, 0.4), (B[10] + 30, 0.6, 0.2)):
+    key_face(MAN, f_, smile=sm, brow=br)
+blinks(MAN, [D0 + 20, B[8] + 100, B[9] + 20, SHRUG + 60, B[10] - 20])
+for f_, tgt in ((D0, ARM_W + P(0.3, -0.5, -0.4)), (B[8] + 30, ARM_W), (B[8] + 130, ARM_W + P(0, -0.2, 0)), (B[9] + 50, ARM_W + P(-0.2, -0.1, -0.1)),
+                (SHRUG, P(CRATE.x - 0.5, CRATE.y - 2.5, 1.0)), (B[10] + 30, P(CRATE.x - 0.3, CRATE.y - 2.5, 1.0))):
+    look_at(MR, f_, tgt, limit=(60, 45))
+# snakes in the yard
+fs(B[8] + 40)
+def bite_point(f, u, side=0.0):
+    fs(f); w_ = Wh(MAN, "wrist.L"); e_ = Wh(MAN, "lowerarm01.L")
+    return w_.lerp(e_, u) + P(side, 0, 0.035)
+def snake_strike(S, base_pts_fn, strike_pts_fn, fb, f0, f1, jaw_open=0.7, hood=None, rattle_tail=False):
+    for f_ in range(f0, f1 + 1):
+        if f_ < fb - 10:
+            pts = wiggle(base_pts_fn(f_), 0.01, f_, per=60.0); jaw = 0.0; tg = tongue_flick(f_, f0, every=55)
+        elif f_ < fb:
+            u = ease((f_ - fb + 10) / 10.0); pts = lerp_pts(base_pts_fn(f_), strike_pts_fn(f_), u); jaw = jaw_open * u; tg = 0.0
+        elif f_ < fb + 26:
+            pts = strike_pts_fn(f_); jaw = jaw_open; tg = 0.0
+        elif f_ < fb + 46:
+            u = ease((f_ - fb - 26) / 20.0); pts = lerp_pts(strike_pts_fn(f_), base_pts_fn(f_), u); jaw = jaw_open * (1 - u); tg = 0.0
+        else:
+            pts = wiggle(base_pts_fn(f_), 0.01, f_, per=60.0); jaw = 0.0; tg = tongue_flick(f_, f0, every=55)
+        if rattle_tail:
+            pts = list(pts); n = len(pts)
+            for i in range(n - 8, n):
+                pts[i] = pts[i] + P(0.008 * math.sin(f_ * 2.6), 0.0, 0.0)
+        key_snake(S, f_, pts, jaw=jaw, hood=hood, tongue=tg)
+BP = {}
+BP["mamba"] = bite_point(B[8] + 40, 0.45, 0.02)
+BP["cobra"] = bite_point(B[8] + 150, 0.30, 0.0)
+BP["rattle"] = bite_point(B[9] + 60, 0.60, -0.02)
+def head_to(tip, back_dir, neck):
+    bd = Vector(back_dir).normalized()
+    return [tip, tip + bd * 0.09] + [Vector(p) for p in neck]
+CX, CY = CRATE.x, CRATE.y
+MAM_BASE = lambda f: catmull_pts([P(CX + 0.62, CY - 0.62, 0.42), P(CX + 0.66, CY - 0.62, 0.40), P(CX + 0.70, CY - 0.60, 0.30), P(CX + 0.75, CY - 0.55, 0.15), P(CX + 0.80, CY - 0.50, 0.03), P(CX + 0.95, CY - 0.30, 0.025)], 8) + coil_tail(P(CX + 1.05, CY - 0.05, 0), 0.025, 0.12, 0.35, 1.8, a0=-math.pi / 2, cw=1)
+MAM_STR = lambda f: catmull_pts(head_to(BP["mamba"] + P(0.0, 0, 0.012), P(0.8, -0.2, -0.2), [P(CX + 0.48, CY - 0.50, 0.55), P(CX + 0.66, CY - 0.58, 0.38), P(CX + 0.76, CY - 0.55, 0.16), P(CX + 0.82, CY - 0.48, 0.03), P(CX + 0.95, CY - 0.30, 0.025)]), 8) + coil_tail(P(CX + 1.05, CY - 0.05, 0), 0.025, 0.12, 0.35, 1.8, a0=-math.pi / 2, cw=1)
+COB_BASE = lambda f: catmull_pts([P(CX + 0.12, CY - 0.88, 0.48), P(CX + 0.13, CY - 0.95, 0.49), P(CX + 0.14, CY - 1.00, 0.40), P(CX + 0.15, CY - 1.02, 0.22), P(CX + 0.16, CY - 1.02, 0.04)], 8) + coil_tail(P(CX + 0.18, CY - 1.15, 0), 0.028, 0.10, 0.26, 1.8, a0=math.pi / 2, cw=-1)
+COB_STR = lambda f: catmull_pts(head_to(BP["cobra"] + P(0, 0, 0.012), P(0.0, -0.9, 0.3), [P(CX + 0.15, CY - 0.75, 0.58), P(CX + 0.15, CY - 0.92, 0.48), P(CX + 0.16, CY - 1.00, 0.26), P(CX + 0.16, CY - 1.02, 0.04)]), 8) + coil_tail(P(CX + 0.18, CY - 1.15, 0), 0.028, 0.10, 0.26, 1.8, a0=math.pi / 2, cw=-1)
+RAT_BASE = lambda f: catmull_pts([P(CX - 0.30, CY - 0.70, 0.22), P(CX - 0.29, CY - 0.76, 0.22), P(CX - 0.26, CY - 0.82, 0.14), P(CX - 0.25, CY - 0.84, 0.04)], 8) + coil_tail(P(CX - 0.30, CY - 0.92, 0), 0.034, 0.10, 0.24, 2.0, a0=math.pi / 2, cw=1)
+RAT_STR = lambda f: catmull_pts(head_to(BP["rattle"] + P(0, 0, 0.014), P(-0.4, -0.8, -0.4), [P(CX - 0.10, CY - 0.62, 0.46), P(CX - 0.22, CY - 0.76, 0.28), P(CX - 0.25, CY - 0.84, 0.05)]), 8) + coil_tail(P(CX - 0.30, CY - 0.92, 0), 0.034, 0.10, 0.24, 2.0, a0=math.pi / 2, cw=1)
+snake_strike(MAM, MAM_BASE, MAM_STR, BITES[0][1], D0, B[10] + 30, jaw_open=0.65)
+snake_strike(COB, COB_BASE, COB_STR, BITES[1][1], D0, B[10] + 30, jaw_open=0.65, hood=1.0)
+snake_strike(RAT, RAT_BASE, RAT_STR, BITES[2][1], D0, B[10] + 30, jaw_open=0.8, rattle_tail=True)
+# the rattlesnake and the mamba wait off the yard until then (their first keys are already in the yard: they are only
+# ever seen there); the mamba is not in the room
+log("bites", {k: tuple(round(x, 3) for x in v) for k, v in BP.items()})
+
+# ================================================================== SEG E: his unusual blood (B10 .. B11): golden antibodies
+GOLD = []
+for i in range(60):
+    o = inst(AB20, "VES_ABG%02d" % i); GOLD.append(o)
+AB20.hide_render = True; AB20.hide_viewport = True
+for i, o in enumerate(GOLD):
+    t0 = 14.0 + rr.uniform(-1.0, 9.0); a = rr.uniform(0, 2 * math.pi); r = rr.uniform(0.05, 0.55); sp = FLOW * rr.uniform(0.7, 1.2)
+    ax = Vector((rr.gauss(0, 1), rr.gauss(0, 1), rr.gauss(0, 1))).normalized()
+    o.rotation_mode = 'QUATERNION'
+    vis(o, 1, False); vis(o, S_E0, True); vis(o, S_E1, False)
+    for f_ in list(range(S_E0, S_E1, 6)) + [S_E1]:
+        t = t0 + sp * (f_ - S_E0) / 60.0
+        o.location = vpt(t, a + 0.4 * math.sin(f_ / 40.0 + i), r); o.keyframe_insert("location", frame=f_)
+        o.rotation_quaternion = Quaternion(ax, 1.5 * f_ / 60.0 + i); o.keyframe_insert("rotation_quaternion", frame=f_)
+    set_interp(o, 'LINEAR')
+
+# ================================================================== SEG F: the lab (B11 .. END)
+BENCH_Y, BT = sc["BENCH_Y"], sc["BT"]
+MIC = Vector(sc["MIC"])
+F0 = B[11] - 5
+RPOS_M = P(MIC.x + 0.02, BENCH_Y + 0.55, 0.0)               # behind the bench, facing the camera (-Y), at the microscope
+idle_stand(HR, RR, F0, B[12] - 60, RPOS_M, 0.0, flex=3.0, step=12, sway=0.004, seed=1)
+# she leans to the eyepieces, both hands resting on the bench either side of the microscope; then straightens and smiles
+for f_, fl in ((F0, 3.0), (F0 + 40, 26.0), (F0 + 150, 26.0), (F0 + 190, 6.0), (B[12] - 60, 4.0)):
+    stand(HR, RR, f_, RPOS_M, 0.0, flex=fl)
+for f_ in (F0, F0 + 40, F0 + 150, F0 + 190, B[12] - 60):
+    surface_hand(RR, "L", f_, P(MIC.x + 0.24, BENCH_Y + 0.12, BT), P(0.1, -1, 0), pose="relaxed", pole=P(MIC.x + 0.7, BENCH_Y + 0.9, 1.0))
+    surface_hand(RR, "R", f_, P(MIC.x - 0.24, BENCH_Y + 0.12, BT), P(-0.1, -1, 0), pose="relaxed", pole=P(MIC.x - 0.7, BENCH_Y + 0.9, 1.0))
+for f_, tgt in ((F0, P(0.3, BENCH_Y - 0.18, BT + 0.06)), (F0 + 40, MIC + P(0, 0.08, 0.38)), (F0 + 150, MIC + P(0, 0.08, 0.38)), (F0 + 200, P(0.3, BENCH_Y - 1.5, 1.4)), (B[12] - 60, P(0.3, BENCH_Y - 1.5, 1.4))):
+    look_at(RR, f_, tgt, limit=(60, 45))
+for f_, sm, br in ((F0, 0.1, 0.2), (F0 + 150, 0.0, 0.4), (F0 + 200, 0.7, 0.6), (B[12] - 60, 0.6, 0.3)):
+    key_face(RES, f_, smile=sm, brow=br)
+blinks(RES, [F0 + 20, F0 + 170, F0 + 260])
+# hidden relocation (the camera is in the map macro): both at the map's far side, facing the camera, looking down at it
+MAPC = Vector(sc["MAPC"]); MH = sc["MH"]; MT = sc["MT"]
+GAP = MAPC.y + MH / 2 + 0.30
+R2 = P(0.45, GAP, 0.0); M2 = P(-0.45, GAP, 0.0)
+RELO = B[12] - 40
+cut(RES, RELO - 1) if False else None
+stand(HR, RR, RELO, R2, -8.0, flex=8.0); stand(HR, RR, END, R2, -8.0, flex=8.0)
+for s, dx in (("L", 0.12), ("R", -0.12)):
+    pass
+hang_hand(RR, "L", RELO, bend=0.15); hang_hand(RR, "R", RELO, bend=0.15); hang_hand(RR, "L", END, bend=0.15); hang_hand(RR, "R", END, bend=0.15)
+look_at(RR, RELO, MAPC + P(0.2, 0, MT), limit=(60, 50)); look_at(RR, END - 80, MAPC + P(-0.5, 0.0, MT + 0.2), limit=(60, 50)); look_at(RR, END, P(-0.45, GAP, 1.55), limit=(70, 40))
+key_face(RES, RELO, smile=0.5, brow=0.4); key_face(RES, END, smile=0.7, brow=0.3)
+# the man: old, at the map (he arrives while unseen)
+stand(HM, MR, RELO, M2, 8.0, flex=8.0); stand(HM, MR, END, M2, 8.0, flex=8.0)
+for f_ in (RELO, END):
+    hang_hand(MR, "L", f_, bend=0.15); hang_hand(MR, "R", f_, bend=0.15)
+    apply_pose(MAN, "L", "relaxed", f_); apply_pose(MAN, "R", "relaxed", f_)
+look_at(MR, RELO, MAPC + P(-0.4, 0, MT), limit=(60, 50)); look_at(MR, END - 60, MAPC + P(-0.6, 0.1, MT + 0.3), limit=(60, 50)); look_at(MR, END, P(0.45, GAP, 1.6), limit=(70, 40))
+key_face(MAN, RELO, smile=0.6, brow=0.5); key_face(MAN, END - 60, smile=0.9, brow=0.6); key_face(MAN, END, smile=0.8, brow=0.3)
+blinks(MAN, [RELO + 30, END - 100]); blinks(RES, [RELO + 50, END - 70])
+# relocation cuts (constant hold across each hidden jump): every channel is keyed at f with its value and held
+def hold_cut(obj, f):
+    ad = obj.animation_data
+    if not ad or not ad.action: return
+    for fc in iter_fcurves(ad.action):
+        v = fc.evaluate(f)
+        kp = fc.keyframe_points.insert(f, v, options={'FAST'})
+        kp.interpolation = 'CONSTANT'
+        for k in fc.keyframe_points:
+            if abs(k.co.x - f) < 0.5: k.interpolation = 'CONSTANT'
+        fc.update()
+hold_cut(MAN, D0 - 3); hold_cut(MAN, B[10] + 30); hold_cut(RES, B[12] - 60)
+for S in (COB,):
+    hold_cut(S["rig"], B[8] - 4)
+    for o in [S["mesh"].data.shape_keys] + S["fangs"] + [S["tongue"]]:
+        if o is not None: hold_cut(o, B[8] - 4)
+# the glowing vial (his blood), then the shield over the world
+BG = bpy.data.materials["M_BloodGlow"].node_tree.nodes["Principled BSDF"]
+for f_, e in ((1, 0.0), (B[11] - 30, 0.0), (B[11] - 6, 8.0), (B[11] + 60, 2.5), (END, 2.5)):
+    BG.inputs["Emission Strength"].default_value = e; BG.inputs["Emission Strength"].keyframe_insert("default_value", frame=f_)
+SH = O["LAB_Shield"]
+G0 = B[12] + 10; G1 = END - 40
+for f_ in range(G0 - 1, END + 1, 4):
+    u = ease((f_ - G0) / max(1, (G1 - G0))) if f_ >= G0 else 0.0
+    s_ = 0.01 + 1.45 * u
+    SH.scale = (s_, s_ * 0.6, s_ * 0.35); SH.keyframe_insert("scale", frame=f_)
+    SH.location = Vector(sc["SHIELD0"]).lerp(P(MAPC.x + 0.05, MAPC.y, MT + 0.01), u); SH.keyframe_insert("location", frame=f_)
+vis(SH, 1, False); vis(SH, G0, True)
+# the small snakes on the map: cobra in India, mamba in Africa, rattlesnake in North America; each recoils as the shield reaches it
+MW = sc["MW"]
+def ll(lon, lat): return P(MAPC.x + lon / 180.0 * MW / 2, MAPC.y + lat / 90.0 * MH / 2, MT + 0.03)
+for S, lon, lat, kind, fr in ((MCOB, 79, 22, "cobra", 0.55), (MMAM, 30, -12, "mamba", 0.65), (MRAT, -105, 36, "rattle", 0.25)):
+    c = ll(lon, lat); L = S["rig"]["L"]
+    rise = [c + P(0.0, -0.04, 0.10), c + P(0.0, -0.02, 0.105), c + P(0, 0.0, 0.07), c + P(0, 0.005, 0.02), c + P(0.01, 0.01, 0.004)]
+    low = [c + P(0.0, -0.05, 0.02), c + P(0.0, -0.03, 0.03), c + P(0, -0.0, 0.02), c + P(0, 0.005, 0.006), c + P(0.01, 0.01, 0.004)]
+    tail = lambda: coil_tail(c + P(0.02, 0.02, 0), MT + 0.024 + S["rig"]["L"] * 0.0, 0.02, 0.05, 1.6, a0=-math.pi / 2, cw=1)
+    fhit = G0 + int(fr * (G1 - G0))
+    for f_ in range(G0 - 30, END + 1, 2):
+        if f_ < fhit:
+            pts = wiggle(catmull_pts(rise, 6) + tail(), 0.003, f_, per=50.0); jaw = 0.3; hood = 1.0
+        else:
+            u = ease((f_ - fhit) / 25.0); pts = lerp_pts(catmull_pts(rise, 6) + tail(), catmull_pts(low, 6) + tail(), u); jaw = 0.3 * (1 - u); hood = 1 - u
+        key_snake(S, f_, pts, jaw=jaw, hood=hood if kind == "cobra" else None, tongue=tongue_flick(f_, G0, every=40))
+# antibody sparkles rain over the continents
+for i in range(40):
+    o = inst(AB0, "LAB_ABRain%02d" % i); to_col(o, bpy.data.collections["LAB"])
+    lon = rr.uniform(-150, 150); lat = rr.uniform(-45, 65); p0 = ll(lon, lat)
+    fd = G0 + int(((lon + 81) % 360) / 360.0 * (G1 - G0) * 0.9) + rr.randint(0, 20)
+    o.scale = (0.25, 0.25, 0.25); o.rotation_mode = 'QUATERNION'
+    vis(o, 1, False); vis(o, fd - 20, True)
+    for f_, z in ((fd - 20, 0.35), (fd, 0.012)):
+        o.location = p0 + P(0, 0, z); o.keyframe_insert("location", frame=f_)
+        o.rotation_quaternion = Quaternion((0, 0, 1), f_ * 0.05); o.keyframe_insert("rotation_quaternion", frame=f_)
+    set_interp(o, 'LINEAR')
+
+# ================================================================== hand-limit continuity, interpolation
+for r in (MAN, RES):
+    n = quat_continuity(r); log("quat continuity", r.name, n)
+
+exec(open(HERE + "/02c_camera.py").read())
+sc.frame_set(1)
+json.dump(LOG, open(os.path.splitext(OUT)[0] + "_log.json", "w"), indent=0)
+bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+print("ANIM_OK", OUT)
