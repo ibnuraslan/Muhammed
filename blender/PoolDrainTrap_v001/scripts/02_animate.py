@@ -178,17 +178,16 @@ _rx = pchip([(f, p[0]) for f, p in RING_PTS]); _ry = pchip([(f, p[1]) for f, p i
 def RING_PATH(f): return Vector((_rx(f), _ry(f), WZ + 0.015 + 0.012 * math.sin(f / 23.0)))
 def ring_pose(f, lean=6.0, look=0.0, kick=0.0, hands="ring", laugh=0.0, head_yaw=0.0, dz=0.0):
     c = ring_center(f)
-    pos = Vector((c.x - 0.02, c.y, WZ - 0.33 + dz + 0.012 * math.sin(f / 23.0)))
+    pos = Vector((c.x - 0.02, c.y, WZ - 0.40 + dz + 0.015 * math.sin(f / 23.0)))
     key_body(HB, f, pos, yaw=90, flex=lean * 0.4, spine=(lean * 0.6, 0, 0), head=(look, head_yaw))
     Rw = RW(90, lean * 0.4)
     for s, sg in (("L", 1), ("R", -1)):
         k = math.sin(f / 9.0 + (0 if s == "L" else math.pi)) * kick
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.02, -0.10 + 0.08 * k, 0.10 + 0.06 * k), pitch=-35, knee=(0, -0.6, 0.2))
-    if hands == "ring":
+    if hands:     # treading water: both hands scull in front of the chest, under the surface (no contacts)
         for s, sg in (("L", 1), ("R", -1)):
-            fwd = Vector((1, 0, 0)); lat = Vector((0, sg, 0))
-            P = Vector((c.x, c.y, WZ + 0.015 + 0.093)) + fwd * 0.30 + lat * 0.20
-            palm_on(HB, s, f, P, (fwd + lat * 0.3).normalized(), pose="relaxed", pole=P + Vector((-0.35, sg * 0.45, -0.1)))
+            w = math.sin(f / 7.0 + (0 if s == "L" else 1.3))
+            hand_body(HB, s, f, Rw, (sg * (0.20 + 0.08 * w), -0.24, -0.20), (sg * 0.3, -1, -0.15), (0, 0, -1), pose="relaxed", pole_loc=(0.1, 0.4, -0.3))
     return pos, Rw
 
 # ================================================================== the goggles: worn on the forehead, then free
@@ -293,10 +292,10 @@ for f in range(TP, 226, 8):
     ring_pose(f, lean=5 + 3 * math.sin(f / 17.0), look=-6 + 4 * math.sin(f / 13.0), kick=1.0, head_yaw=8 * math.sin(f / 21.0))
     key_face(BOY, f, smile=0.85, jaw=0.20 + 0.12 * math.sin(f / 7.0), brow=0.35)
 for f in range(TP, 600, 8):
-    c = ring_center(f); key_ring(f, c, tilt=(2.0 * math.sin(f / 19.0), 2.5 * math.sin(f / 15.0)))
+    c = ring_center(f) + Vector((0.5, 0.95, 0.0)); key_ring(f, c, tilt=(2.0 * math.sin(f / 19.0), 2.5 * math.sin(f / 15.0)))
 # the dunk: lean far forward over the ring, the face into the water (f226-262), back up (f262-300)
 for f, lean, look, dz in ((232, 30, 10, -0.02), (242, 58, 22, -0.05), (252, 62, 26, -0.06), (262, 55, 18, -0.05), (276, 20, 0, -0.02), (290, 8, -8, 0.0)):
-    ring_pose(f, lean=lean, look=look, kick=0.6, hands="ring", dz=dz)
+    ring_pose(f, lean=lean * 0.6, look=look, kick=0.6, dz=dz * 6.0)
     key_face(BOY, f, smile=0.3 if f < 262 else 0.0, jaw=0.1, brow=0.6 if f >= 262 else 0.2, squint=0.8 if 238 <= f <= 262 else 0.0)
 # surprised, looking down at the water for the goggles
 for f in range(300, 470, 10):
@@ -317,8 +316,8 @@ owner_switch(GOG, GOG_FREE, None)
 fs(GOG_FREE); G0 = GOG.matrix_world.copy()
 p0 = G0.translation.copy()
 land = Vector((-0.02, 0.06, FZ + 0.03))
-drop = [(GOG_FREE, p0), (270, p0 + Vector((0.20, 0.0, -0.10))), (284, Vector((p0.x + 0.30, p0.y, WZ - 0.05))),
-        (330, Vector((p0.x + 0.45, 0.10, WZ - 0.42))), (370, Vector((-0.25, 0.08, WZ - 0.85))), (410, land + Vector((0, 0, 0.06))),
+drop = [(GOG_FREE, p0), (270, p0 + Vector((0.12, 0.0, -0.06))), (284, p0 + Vector((0.25, 0.0, -0.14))),
+        (330, Vector((p0.x + 0.45, 0.10, min(p0.z - 0.40, WZ - 0.55)))), (370, Vector((-0.25, 0.08, WZ - 0.85))), (410, land + Vector((0, 0, 0.06))),
         (420, land), (436, Vector((0.0, 0.06, FZ - 0.08))), (450, Vector((0.01, 0.05, FZ - 0.24)))]
 fxp = pchip([(f, p.x) for f, p in drop]); fyp = pchip([(f, p.y) for f, p in drop]); fzp = pchip([(f, p.z) for f, p in drop])
 q0 = G0.to_quaternion()
@@ -340,15 +339,14 @@ for f in range(402, 418, 2):
     M = qa.slerp(qb, u).to_matrix().to_4x4(); M.translation = Vector((fxp(f), fyp(f), fzp(f))); key_basis(GOG, f, M)
 quat_continuity(GOG)
 burst(242, (ring_center(242).x + 0.55, 0.22, WZ + 0.02), count=40, spread=0.12, rise=2.2, gravity=9.0, life=0.55, size=0.010, delay=0.15, spray=True)
-burst(284, Vector((p0.x + 0.30, p0.y, WZ + 0.01)), count=30, spread=0.05, rise=1.8, gravity=9.0, life=0.45, size=0.008, delay=0.1, spray=True)
-burst(286, Vector((p0.x + 0.30, p0.y, WZ - 0.06)), count=25, spread=0.04, rise=0.5, life=1.0, size=0.007, delay=0.3)
+burst(262, mouth(BOY, 262), count=25, spread=0.04, rise=0.5, life=1.0, size=0.007, delay=0.3)
 for f0_ in (160, 196):   # paddle splashes
     c = ring_center(f0_)
     burst(f0_, (c.x + 0.35, c.y + 0.32, WZ + 0.02), count=14, spread=0.05, rise=1.6, gravity=9.0, life=0.4, size=0.007, delay=0.1, spray=True)
 
 # ---------------------------------------------------------------- B3: the face in the water, looking down at the grate (f470-590)
 for f in range(470, 591, 10):
-    ring_pose(f, lean=55, look=28, kick=0.5, dz=-0.06)
+    ring_pose(f, lean=95, look=25, kick=0.5, dz=0.12)
     key_face(BOY, f, jaw=0.05, brow=0.7)
 burst(500, mouth(BOY, 500), count=8, spread=0.02, rise=0.5, life=0.8, size=0.006, delay=0.5)
 
@@ -366,26 +364,28 @@ for f, pos, flex, look, _ in DIVE:
         hand_body(HB, s, f, Rw, (sg * 0.05, -0.15, 0.40), (0, -0.2, 1), (0, -1, 0), pose="relaxed", pole_loc=(0.2, 0.3, 0.0))
     key_face(BOY, f, jaw=0.0, brow=0.4, squint=0.2)
 burst(600, (-0.6, 0.1, WZ - 0.05), count=50, spread=0.15, rise=0.6, life=1.2, size=0.012, delay=0.4)
-key_ring(600, ring_center(600)); key_ring(640, ring_center(600) + Vector((0.25, 0.15, 0.0)), tilt=(6, -4))
-key_ring(700, ring_center(600) + Vector((0.55, 0.45, 0.0)), tilt=(-3, 2)); key_ring(865, ring_center(600) + Vector((1.6, 0.9, 0.0)))
-key_ring(1190, ring_center(600) + Vector((3.2, 1.0, 0.0)))
+key_ring(865, ring_center(600) + Vector((1.6, 1.1, 0.0))); key_ring(1190, ring_center(600) + Vector((3.2, 1.2, 0.0)))
 # the grate lift: hinge rotation (0 -> 180), the right hand rides the west bar until 100 deg, then lets go
 key_grate(1, 180); key_grate(130, 180); key_grate(131, 0); key_grate(684, 0)
 LIFT = [(684, 0), (698, 22), (712, 55), (726, 92), (734, 106)]
 for f, a in LIFT: key_grate(f, a)
 key_grate(748, 165); key_grate(754, 180); key_grate(758, 176); key_grate(762, 180)
 set_interp(GRATE, 'LINEAR')
-for f in (676, 684, 698, 712, 726, 734):
-    pos = Vector((-0.92 + 0.12 * smoothstep((f - 676) / 58.0), 0.04, -1.20 + 0.10 * smoothstep((f - 676) / 58.0)))
-    flex = 105 - 25 * smoothstep((f - 676) / 58.0)
-    key_body(HB, f, pos, yaw=90, flex=flex, spine=(10, 0, 0), head=(-10, 0))
+SH_REL = CB.BN["upperarm01.R"].head_local - HB.root_head
+for f in (676, 684, 691, 698, 705, 712, 719, 726, 734):
+    G = grate_grab(f); u = smoothstep((f - 676) / 58.0)
+    flex = 105 - 45 * u
     Rw = RW(90, flex)
+    sh_t = G + Vector((-0.30 + 0.08 * u, -0.10, -0.12 + 0.10 * u))        # the right shoulder stays within reach of the grab spot
+    pos = sh_t - Rw @ SH_REL
+    key_body(HB, f, pos, yaw=90, flex=flex, spine=(10, 0, 0), head=(-10 - 10 * u, 0))
     for s, sg in (("L", 1), ("R", -1)):
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.03, 0.05 * math.sin(f / 7.0 + sg), 0.05), pitch=-45, knee=(0, 0.6, 0))
     G = grate_grab(f)
-    hand_world(HB, "R", f, G + Vector((0, 0, 0.012)), Vector((1, -0.2, -0.3)), Vector((0, 0, -1)) if f <= 690 else (G - Vector((0.3, 0.06, FZ))).normalized() * -1,
-               pose="wrap_grip", pole=G + Vector((-0.3, -0.5, 0.3)))
-    palm_on(HB, "L", f, (-0.50, 0.28, FZ), (1, 0.3, 0), pose="relaxed", pole=(-0.7, 0.6, FZ + 0.3))
+    Rg = GRATE.matrix_world.to_3x3().normalized()
+    palm_on(HB, "R", f, G, Rg @ Vector((1, 0, 0)), normal=tuple(Rg @ Vector((0, 0, -1))), pose="wrap_grip",
+            pole=G + Vector((-0.35, -0.45, 0.25)), skin=0.022)
+    hand_body(HB, "L", f, Rw, (0.22, -0.20, -0.05), (0.2, -1, 0), (0, 0, -1), pose="relaxed", pole_loc=(0.1, 0.4, -0.3))
     key_face(BOY, f, jaw=0.05, brow=-0.3, squint=0.4)
 burst(752, (0.62, 0.0, FZ + 0.02), count=60, spread=0.20, rise=0.15, life=1.4, size=0.010, delay=0.15, push=0.6, wobble=0.03)
 # kick down beside the hole, prone, head over the opening, peering in (f750-865)

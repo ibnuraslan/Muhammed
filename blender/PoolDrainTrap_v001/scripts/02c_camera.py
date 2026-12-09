@@ -17,33 +17,32 @@ SEGS = [
     (30,   lambda: P(0.82, -0.48, -1.05), lambda: HOLE.lerp(face(BOY, 30), 0.70), 22),
     (60,   lambda: P(0.70, -0.34, -0.90), lambda: face(BOY, 60), 28),
     (94,   lambda: P(0.66, -0.26, -0.80), lambda: face(BOY, 94), 30),
-    (112,  lambda: P(0.58, -0.30, -0.55), lambda: face(BOY, 112), 26),
-    (124,  lambda: P(0.45, -0.36, -0.24), lambda: P(-0.4, 0.1, 0.9), 22),
+    (112,  lambda: P(0.95, -0.45, -0.60), lambda: face(BOY, 112), 24),
+    (124,  lambda: P(0.85, -0.50, -0.22), lambda: P(-0.4, 0.1, 0.9), 22),
     (134,  lambda: P(0.20, -0.45, 0.10), lambda: P(-2.2, 0.2, 0.4), 22),
     (150,  lambda: P(-0.45, 0.70, 0.34), lambda: face(BOY, 150), 24),
     (190,  lambda: P(ring_center(190).x + 1.40, 1.05, 0.24), lambda: face(BOY, 190).lerp(LOGO, 0.10), 24),
     (225,  lambda: P(ring_center(225).x + 1.25, 0.98, 0.20), lambda: face(BOY, 225).lerp(LOGO, 0.08), 26),
-    (252,  lambda: P(ring_center(252).x + 1.15, 0.90, 0.28), lambda: face(BOY, 252).lerp(gogp(252), 0.4), 28),
-    (270,  lambda: P(gogp(270).x + 0.90, gogp(270).y + 0.60, 0.14), lambda: gogp(270), 28),
-    (284,  lambda: P(gogp(284).x + 0.80, gogp(284).y + 0.55, -0.02), lambda: gogp(284), 28),
-    (300,  lambda: P(gogp(300).x + 0.65, gogp(300).y + 0.50, -0.32), lambda: gogp(300), 30),
-    (340,  lambda: P(gogp(340).x + 0.50, gogp(340).y + 0.45, -0.75), lambda: gogp(340), 30),
-    (380,  lambda: P(gogp(380).x + 0.45, gogp(380).y + 0.10, -1.05), lambda: gogp(380), 32),
+    (252,  lambda: P(ring_center(252).x + 1.15, 0.90, 0.28), lambda: face(BOY, 252).lerp(LOGO, 0.06), 26),
+    (270,  lambda: gogp(270) + P(0.50, 0.42, 0.06), lambda: gogp(270), 30),
+    (300,  lambda: gogp(300) + P(0.45, 0.38, 0.06), lambda: gogp(300), 32),
+    (340,  lambda: gogp(340) + P(0.42, 0.36, 0.05), lambda: gogp(340), 32),
+    (380,  lambda: gogp(380) + P(0.40, 0.20, 0.05), lambda: gogp(380), 32),
     (410,  lambda: P(0.22, -0.30, -1.16), lambda: gogp(410), 32),
     (428,  lambda: P(0.10, -0.17, -1.20), lambda: P(0.0, 0.05, FZ), 32),
     (452,  lambda: P(0.08, -0.12, -1.22), lambda: P(0.0, 0.05, FZ - 0.18), 32),
-    (482,  lambda: P(0.36, -0.55, -1.30), lambda: P(0.0, 0.0, FZ), 26),
+    (482,  lambda: P(0.40, -0.60, -1.28), lambda: P(0.0, 0.0, FZ).lerp(face(BOY, 482), 0.4), 24),
     (530,  lambda: P(0.62, -0.90, -1.24), lambda: P(0.0, 0.0, FZ).lerp(face(BOY, 530), 0.5), 22),
     (578,  lambda: P(0.58, -0.95, -1.10), lambda: face(BOY, 578), 24),
     (606,  lambda: P(0.62, -0.95, -1.06), lambda: face(BOY, 606), 22),
     (645,  lambda: P(0.55, -0.92, -1.12), lambda: face(BOY, 645).lerp(grate_grab(645), 0.5), 22),
     (690,  lambda: P(0.18, -0.98, -1.18), lambda: grate_grab(690).lerp(face(BOY, 690), 0.4), 22),
     (735,  lambda: P(0.02, -0.98, -1.12), lambda: grate_grab(735).lerp(face(BOY, 735), 0.5), 22),
-    (762,  lambda: P(0.10, -1.10, -1.00), lambda: P(0.45, 0.0, FZ).lerp(face(BOY, 762), 0.6), 20),
-    (812,  lambda: P(0.38, -0.66, -1.06), lambda: face(BOY, 812).lerp(HOLE, 0.4), 24),
-    (862,  lambda: P(0.46, -0.48, -1.10), lambda: face(BOY, 862).lerp(HOLE, 0.5), 24),
-    (905,  lambda: P(0.46, -0.42, -1.14), lambda: face(BOY, 905).lerp(HOLE, 0.5), 24),
-    (955,  lambda: P(0.55, -0.50, -1.10), lambda: face(BOY, 955), 24),
+    (762,  lambda: P(0.35, -0.95, -1.05), lambda: face(BOY, 762).lerp(P(0.45, 0.0, FZ), 0.3), 21),
+    (812,  lambda: P(0.50, -0.42, -1.16), lambda: face(BOY, 812).lerp(HOLE, 0.3), 24),
+    (862,  lambda: P(0.48, -0.30, -1.20), lambda: face(BOY, 862).lerp(HOLE, 0.3), 26),
+    (905,  lambda: P(0.46, -0.22, -1.22), lambda: face(BOY, 905).lerp(HOLE, 0.3), 26),
+    (955,  lambda: P(0.62, -0.40, -1.12), lambda: face(BOY, 955), 24),
     (995,  lambda: P(0.78, -0.56, -1.05), lambda: face(BOY, 995), 24),
     (1014, lambda: P(0.95, -0.55, -1.15), lambda: HOLE.lerp(face(BOY, 1014), 0.55), 20),
     (1030, lambda: P(0.85, -0.50, -1.12), lambda: HOLE.lerp(face(BOY, 1030), 0.60), 21),
@@ -111,9 +110,10 @@ for ks in seg_data:
         CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); cam_d.keyframe_insert("lens", frame=f)
         CAMZ[f] = p.z
         cam_d.dof.focus_distance = max(0.15, (t - p).length); cam_d.dof.keyframe_insert("focus_distance", frame=f)
-set_interp(CAM, 'CONSTANT'); set_interp(cam_d, 'CONSTANT')
-cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 4.0
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.35
+# LINEAR (not CONSTANT) so motion blur sees a continuous move (constant keys double-exposed the frame)
+set_interp(CAM, 'LINEAR'); set_interp(cam_d, 'LINEAR')
+cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 5.6
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.25
 # the underwater grade: on while the lens is below the water surface (pool frames only)
 prev = None
 for f in range(1, END + 1):

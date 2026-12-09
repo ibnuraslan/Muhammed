@@ -146,13 +146,13 @@ for i in range(48):
 bm.to_mesh(ring_in.data); bm.free(); ring_in.name = "DrainCollar"; ring_in.location.z = FZ + 0.001
 ring_in.data.materials.append(M_PIPE); to_col(ring_in, C_POOL)
 # the drain pipe (open cylinder, inside faces) + a cross bar 0.25 m down where the goggles lodge + a dark bottom
-bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.175, depth=1.0, location=(0, 0, FZ - 0.5), end_fill_type='NOTHING')
+bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.175, depth=1.0, location=(0, 0, FZ - 0.505), end_fill_type='NOTHING')
 PIPE = bpy.context.active_object; PIPE.name = "DrainPipe"; PIPE.data.materials.append(M_PIPE)
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.flip_normals(); bpy.ops.object.mode_set(mode='OBJECT')
 so = PIPE.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.02; so.offset = 1.0
 to_col(PIPE, C_POOL)
-bar = cyl("DrainBar", 0.012, 0.36, (0, 0, FZ - 0.26), M_GRATE, rot=(0, math.radians(90), 0), verts=16); to_col(bar, C_POOL)
-bar2 = cyl("DrainBar2", 0.012, 0.36, (0, 0, FZ - 0.26), M_GRATE, rot=(math.radians(90), 0, 0), verts=16); to_col(bar2, C_POOL)
+bar = cyl("DrainBar", 0.012, 0.33, (0, 0, FZ - 0.26), M_GRATE, rot=(0, math.radians(90), 0), verts=16); to_col(bar, C_POOL)
+bar2 = cyl("DrainBar2", 0.012, 0.33, (0, 0, FZ - 0.26), M_GRATE, rot=(math.radians(90), 0, 0), verts=16); to_col(bar2, C_POOL)
 bpy.ops.mesh.primitive_circle_add(vertices=48, radius=0.18, fill_type='NGON', location=(0, 0, FZ - 0.95))
 db = bpy.context.active_object; db.name = "DrainBottom"; db.data.materials.append(M_DARK); to_col(db, C_POOL)
 # the grate: a 0.6 m square frame with 6 slats (5 cm slots), origin on the hinge line (x=+0.30) so it swings open about Y
@@ -218,7 +218,7 @@ trs = nts.nodes.new("ShaderNodeBsdfTransparent"); ads = nts.nodes.new("ShaderNod
 nts.links.new(fa.outputs[0], mxs.inputs[0]); nts.links.new(trs.outputs[0], mxs.inputs[1]); nts.links.new(ems.outputs[0], mxs.inputs[2])
 nts.links.new(mxs.outputs[0], nts.nodes["Material Output"].inputs["Surface"])
 random.seed(77)
-for i in range(14):
+for i in range(0):   # light-shaft cards removed after review (read as flat panels)
     x = random.uniform(-3.0, 2.5); y = random.uniform(-1.5, 1.5)
     if abs(x) < 1.3 and abs(y) < 1.2: x += 1.6 * (1 if x >= 0 else -1)
     bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, (WZ + FZ) / 2))
@@ -605,7 +605,7 @@ for p_ in GOG.data.polygons: p_.use_smooth = True
 to_col(GOG, C_PROP)
 # strap: a flat elastic band (torus squashed), basis = a small loop behind the cups (free); the worn loop is set in stage B
 bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.04, major_segments=48, minor_segments=8, location=(0, 0, 0))
-STRAP = bpy.context.active_object; STRAP.name = "GoggleStrap"; STRAP.scale = (0.06, 0.035, 0.12)
+STRAP = bpy.context.active_object; STRAP.name = "GoggleStrap"; STRAP.scale = (0.06, 0.012, 0.12)
 bpy.ops.object.transform_apply(scale=True); STRAP.location = (0, 0.035, 0); STRAP.data.materials.append(M_STRAP)
 for p_ in STRAP.data.polygons: p_.use_smooth = True
 STRAP.parent = GOG; to_col(STRAP, C_PROP)
