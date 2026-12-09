@@ -320,8 +320,11 @@ for which in "AB":
     ctrl = AC if which == "A" else BC; rig = GA if which == "A" else GB
     g_side = "R" if which == "A" else "L"; o_side = "L" if which == "A" else "R"
     fs(GRIP0 - 10); hang_hand(ctrl, g_side, GRIP0 - 10, bend=0.2)
-    for f in range(GRIP0, 3398, 4):
+    for f in range(GRIP0, (3398 if which == "B" else LEAD0 + 4), 4):
         guard_grip(f, which)
+    if which == "A":
+        for f in range(LEAD0 + 16, 3420, 16):
+            fs(f); hang_hand(ctrl, g_side, f, swing=0.05 * math.sin(f / 7.0), bend=0.15)
     for f in range(ARR, 3420, 20):
         fs(f); hang_hand(ctrl, o_side, f, bend=0.15)
 # guards' bodies during the rise: a small pull back + lean; stand planted
@@ -347,7 +350,7 @@ HP.walk(lead_path, lead_yaw, LEAD0, LEAD1, stride=0.62, lean=4.0)
 for f in range(LEAD0, LEAD1, 30):
     look_at(PC, f, card_c("WED"), limit=(80, 30), blend=0.85)
     for s in "LR": hang_hand(PC, s, f, swing=0.02, out=0.06, bend=0.25)
-for H, C_, off, yw0 in ((HA, AC, Vector((0.44, 0.02, 0)), A_STOP_YAW), (HB, BC, Vector((-0.44, 0.0, 0)), B_STOP_YAW)):
+for H, C_, off, yw0 in ((HA, AC, Vector((0.10, -0.62, 0)), A_STOP_YAW), (HB, BC, Vector((-0.44, 0.0, 0)), B_STOP_YAW))   # A leads ahead (clear of the cot), B holds his right arm:
     def gp(f, off=off):
         p = lead_path(f); yw = lead_yaw(f); R = Matrix.Rotation(math.radians(yw), 3, 'Z'); return p + R @ off
     def gy(f, yw0=yw0):
@@ -411,8 +414,8 @@ glow_set(wf("Thursday", 2) + 6, {"THU": 3.0})
 glow_set(wf("Thursday", 3) + 30, {"WED": 1.2, "TUE": 0.8, "MON": 0.6})
 glow_set(2470, {"WED": 0.0, "TUE": 0.0, "MON": 0.0})
 glow_set(3394, {"WED": 0.0})
-glow_set(3600, {"WED": 1.5})
-glow_set(END, {"WED": 1.2})
+glow_set(3600, {"WED": 0.8})
+glow_set(END, {"WED": 0.4})
 BURN = {"FRI": (wf("Friday", 2) + 2, 70), "THU": (wf("Thursday", 3) + 4, 60), "WED": (wf("worked") , 55), "TUE": (wf("through"), 50),
         "MON": (wf("until", 3) - 10, 55)}
 for d, (b0, dur) in BURN.items():
@@ -426,7 +429,7 @@ cw = CC["WED"]; kprop(cw, "burn", RE0, 1.0); kprop(cw, "burn", RE1, 0.0); kprop(
 vis(cw, RE0 - 1, True)
 STAMP = O["StampSurprise"]; ST = wf("surprising") + 2
 vis(STAMP, 1, False); vis(STAMP, ST, True)
-for f, s_ in ((ST, 2.1), (ST + 4, 0.74), (ST + 7, 0.83), (ST + 10, 0.8), (END, 0.8)):
+for f, s_ in ((ST, 2.4), (ST + 4, 0.88), (ST + 7, 0.99), (ST + 10, 0.95), (END, 0.95)):
     STAMP.scale = (s_, s_, s_); STAMP.keyframe_insert("scale", frame=f)
 # card light (one point light riding the active card) + the burn flashes
 CL = bpy.data.lights.new("CardFX", 'POINT'); CL.shadow_soft_size = 0.08; CLO = bpy.data.objects.new("CardFX", CL); sc.collection.objects.link(CLO)
@@ -442,7 +445,7 @@ for d, (b0, dur) in BURN.items():
     cardfx(b0 + dur + 8, d, 6.0, (1.0, 0.4, 0.1))
 cardfx(2500, "MON", 3.0, (1.0, 0.4, 0.1)); cardfx(2700, "MON", 0.0, (1.0, 0.4, 0.1))
 cardfx(RE0, "WED", 0.0, (1.0, 0.5, 0.2)); cardfx(RE0 + 60, "WED", 25.0, (1.0, 0.5, 0.2)); cardfx(RE1, "WED", 10.0, (1.0, 0.75, 0.5))
-cardfx(ST, "WED", 10.0, (1.0, 0.75, 0.5)); cardfx(ST + 2, "WED", 45.0, (1.0, 0.3, 0.25)); cardfx(ST + 20, "WED", 14.0, (1.0, 0.6, 0.45))
+cardfx(ST, "WED", 8.0, (1.0, 0.75, 0.5)); cardfx(ST + 2, "WED", 18.0, (1.0, 0.5, 0.35)); cardfx(ST + 20, "WED", 6.0, (1.0, 0.75, 0.55))
 set_interp(CLO, 'LINEAR');
 if CL.animation_data and CL.animation_data.action:
     for fc in iter_fcurves(CL.animation_data.action):

@@ -109,23 +109,23 @@ log("THU shards", len(SHARDS))
 
 # ---- flame tongues riding each card's burn front (keyed, flickering), and the scorch left on the board
 flame_m = bpy.data.materials.new("M_FlameTongue"); flame_m.use_nodes = True; nt = flame_m.node_tree; N = nt.nodes
-pr = N["Principled BSDF"]; pr.inputs["Base Color"].default_value = (0, 0, 0, 1); pr.inputs["Emission Strength"].default_value = 5.0
+pr = N["Principled BSDF"]; pr.inputs["Base Color"].default_value = (0, 0, 0, 1); pr.inputs["Emission Strength"].default_value = 2.2
 tcn = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); nt.links.new(tcn.outputs["Generated"], sep.inputs[0])
 rp = N.new("ShaderNodeValToRGB"); nt.links.new(sep.outputs["Z"], rp.inputs["Fac"])
-rp.color_ramp.elements[0].color = (1.0, 0.55, 0.08, 1); rp.color_ramp.elements[1].color = (0.9, 0.08, 0.0, 1)
+rp.color_ramp.elements[0].color = (1.0, 0.42, 0.03, 1); rp.color_ramp.elements[1].color = (0.8, 0.04, 0.0, 1)
 nt.links.new(rp.outputs["Color"], pr.inputs["Emission Color"])
 tr = N.new("ShaderNodeBsdfTransparent"); ms = N.new("ShaderNodeMixShader"); mr = N.new("ShaderNodeMapRange")
 mr.inputs["From Min"].default_value = 0.45; mr.inputs["From Max"].default_value = 1.0; nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
 nt.links.new(mr.outputs[0], ms.inputs["Fac"]); nt.links.new(pr.outputs[0], ms.inputs[1]); nt.links.new(tr.outputs[0], ms.inputs[2])
 nt.links.new(ms.outputs[0], N["Material Output"].inputs["Surface"])
 scorch_m = bpy.data.materials.new("M_Scorch"); scorch_m.use_nodes = True; nt = scorch_m.node_tree; N = nt.nodes
-pr = N["Principled BSDF"]; pr.inputs["Base Color"].default_value = (0.025, 0.016, 0.012, 1); pr.inputs["Roughness"].default_value = 0.95
+pr = N["Principled BSDF"]; pr.inputs["Base Color"].default_value = (0.07, 0.035, 0.018, 1); pr.inputs["Roughness"].default_value = 0.95
 tcn = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 6.0; nz.inputs["Detail"].default_value = 8.0
 nt.links.new(tcn.outputs["Object"], nz.inputs["Vector"])
 gr = N.new("ShaderNodeTexGradient"); gr.gradient_type = 'SPHERICAL'; mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (4.2, 4.2, 3.4)
 nt.links.new(tcn.outputs["Object"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], gr.inputs["Vector"])
 ad = N.new("ShaderNodeMath"); ad.operation = 'ADD'; nt.links.new(gr.outputs["Fac"], ad.inputs[0]); nt.links.new(nz.outputs["Fac"], ad.inputs[1])
-gt = N.new("ShaderNodeMath"); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.62; nt.links.new(ad.outputs[0], gt.inputs[0])
+gt = N.new("ShaderNodeMath"); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.85; nt.links.new(ad.outputs[0], gt.inputs[0])
 tr = N.new("ShaderNodeBsdfTransparent"); ms = N.new("ShaderNodeMixShader")
 nt.links.new(gt.outputs[0], ms.inputs["Fac"]); nt.links.new(tr.outputs[0], ms.inputs[1]); nt.links.new(pr.outputs[0], ms.inputs[2])
 nt.links.new(ms.outputs[0], N["Material Output"].inputs["Surface"])

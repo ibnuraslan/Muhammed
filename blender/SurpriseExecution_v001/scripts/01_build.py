@@ -183,7 +183,7 @@ def burn_material():
     L.new(mxi.outputs['Result'], mch.inputs['A']); mch.inputs['B'].default_value = (0.02, 0.012, 0.008, 1)
     L.new(mch.outputs['Result'], p.inputs["Base Color"])
     # emission: header glow (warm or cold) + the burning front
-    gw = M('MULTIPLY', A("glow"), M('MULTIPLY_ADD', hdr, 0.6, 0.4)); gc = M('MULTIPLY', A("cold"), 1.0)
+    gw = M('MULTIPLY', A("glow"), hdr); gc = M('MULTIPLY', A("cold"), 1.0)
     ewarm = N.new("ShaderNodeMix"); ewarm.data_type = 'RGBA'; ewarm.inputs['Factor'].default_value = 1.0
     cw = N.new("ShaderNodeCombineColor"); L.new(M('MULTIPLY', gw, 1.0), cw.inputs[0]); L.new(M('MULTIPLY', gw, 0.22), cw.inputs[1]); L.new(M('MULTIPLY', gw, 0.01), cw.inputs[2])
     cc = N.new("ShaderNodeCombineColor"); L.new(M('MULTIPLY', gc, 0.15), cc.inputs[0]); L.new(M('MULTIPLY', gc, 0.40), cc.inputs[1]); L.new(M('MULTIPLY', gc, 1.0), cc.inputs[2])
@@ -334,10 +334,10 @@ for k in range(4):
 me = bpy.data.meshes.new("StampRing"); bm.to_mesh(me); bm.free(); ring = bpy.data.objects.new("StampRing", me); sc.collection.objects.link(ring)
 st_parts.append(ring)
 STAMP = join(st_parts, "StampSurprise")
-ink_m = mat("M_StampInk", (0.80, 0.01, 0.02), rough=0.6, emit=((1.0, 0.02, 0.02), 0.6))
+ink_m = mat("M_StampInk", (0.55, 0.0, 0.01), rough=0.7)
 STAMP.data.materials.clear(); STAMP.data.materials.append(ink_m)
 STAMP.parent = CCARDS["WED"]; STAMP.matrix_parent_inverse = Matrix.Identity(4)
-STAMP.location = (0.0, -0.0035, -0.03); STAMP.rotation_euler = (0, math.radians(-14), 0); STAMP.scale = (0.8, 0.8, 0.8)
+STAMP.location = (0.0, -0.0035, -0.03); STAMP.rotation_euler = (0, math.radians(-12), 0); STAMP.scale = (0.95, 0.95, 0.95)
 C(STAMP)
 
 # ================================================================== COURT (X0 = -30)
