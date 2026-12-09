@@ -184,9 +184,9 @@ for f, sm, br in ((1, 0.2, 0.6), (60, 0.5, 0.3), (B[2], 0.1, 0.0), (B[2] + 95, -
 CC = P(0.48, -0.10, TT + 0.028)                 # its coil on the table, right front
 def cob_tail(): return coil_tail(CC, TT + 0.028, 0.09, 0.22, 1.7, a0=math.pi, cw=-1)
 def cob_body(head_pts): return catmull_pts(head_pts, 8) + cob_tail()
-COCK = [P(0.10, -0.16, TT + 0.36), P(0.18, -0.16, TT + 0.38), P(0.27, -0.14, TT + 0.32), P(0.30, -0.12, TT + 0.20), P(0.31, -0.11, TT + 0.09), P(0.37, -0.10, TT + 0.035)]
+COCK = [P(0.08, -0.16, TT + 0.33), P(0.16, -0.16, TT + 0.36), P(0.25, -0.14, TT + 0.32), P(0.30, -0.12, TT + 0.20), P(0.31, -0.11, TT + 0.09), P(0.37, -0.10, TT + 0.035)]
 REAR = [P(0.18, -0.20, TT + 0.42), P(0.26, -0.18, TT + 0.43), P(0.33, -0.15, TT + 0.37), P(0.35, -0.12, TT + 0.24), P(0.35, -0.11, TT + 0.11), P(0.39, -0.10, TT + 0.035)]
-tip_bite = MEM_TOP + P(0.035, 0.0, 0.040)
+tip_bite = MEM_TOP + P(-0.050, 0.0, 0.016)
 BITE = [tip_bite, tip_bite + P(0.075, 0.0, 0.050), P(-0.10, -0.15, TT + 0.27), P(0.05, -0.15, TT + 0.27), P(0.20, -0.13, TT + 0.17), P(0.30, -0.11, TT + 0.06), P(0.37, -0.10, TT + 0.035)]
 REST = [P(0.30, -0.30, TT + 0.035), P(0.38, -0.30, TT + 0.035), P(0.46, -0.28, TT + 0.035), P(0.55, -0.24, TT + 0.035)]
 def cobra_A(f):
@@ -211,7 +211,7 @@ for f in list(range(1, 110)) + list(range(110, B[8] - 4, 3)) + [B[8] - 4]:
     cobra_A(f)
 # venom: drops fall from the fangs into the jar, the pool rises
 POOL = O["ROOM_VenomPool"]
-for f, v in ((1, 0.05), (14, 0.05), (70, 0.75), (B[3] + 30, 0.75)):
+for f, v in ((1, 0.15), (14, 0.15), (70, 2.6), (B[3] + 30, 2.6)):
     POOL.scale = (1, 1, v); POOL.keyframe_insert("scale", frame=f)
 for k in range(4):
     d = O["ROOM_Drop%d" % k]; f0 = 16 + 13 * k
@@ -242,7 +242,7 @@ rr = random.Random(21)
 NRBC = 70
 for i in range(NRBC):
     o = inst(RBC0, "VES_RBC%02d" % i)
-    t0 = rr.uniform(-1.0, 26.0); a = rr.uniform(0, 2 * math.pi); r = rr.uniform(0.0, 0.50); sp = FLOW * rr.uniform(0.8, 1.3)
+    t0 = rr.uniform(-1.0, 26.0); a = rr.uniform(0, 2 * math.pi); r = rr.uniform(0.38, 0.56); sp = FLOW * rr.uniform(0.8, 1.3)
     ax = Vector((rr.gauss(0, 1), rr.gauss(0, 1), rr.gauss(0, 1))).normalized(); w = rr.uniform(0.6, 1.6)
     for (fa, fb) in ((S_B0, S_B1), (S_E0, S_E1)):
         for f in list(range(fa, fb, 10)) + [fb]:
@@ -346,19 +346,21 @@ fill(M0, 0.25); fill(M0 + 40, 0.04)
 syr_key(M0 + 45, syr_at(-0.03), "inj", P(-0.75, 0.7, 1.0))
 f = M0 + 70
 doses = [0.45, 0.70, 0.95]
+CL = min(235, (B[8] - 60 - f) // 3)           # one draw + inject cycle, fitted to the beat window
+def cf(u): return int(round(u * CL / 235.0))
 for k, dose in enumerate(doses):
     syr_key(f, LIFT, "lift", P(-0.8, 0.6, 1.0))
-    syr_key(f + 25, DRAW, "draw", P(-0.8, 0.6, 1.0))
-    fill(f + 25, 0.04); fill(f + 65, dose)
-    syr_key(f + 70, DRAW, "draw", P(-0.8, 0.6, 1.0))
-    syr_key(f + 95, LIFT, "lift", P(-0.8, 0.6, 1.0))
-    syr_key(f + 115, KM(INJ - NDIR * 0.16 + P(0, 0, 0.06), NDIR), "inj", P(-0.75, 0.7, 1.0))
-    syr_key(f + 130, syr_at(-0.004), "inj", P(-0.75, 0.7, 1.0))
-    syr_key(f + 145, syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
-    fill(f + 145, dose); fill(f + 195, 0.04)
-    syr_key(f + 200, syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
-    syr_key(f + 220, syr_at(-0.03), "inj", P(-0.75, 0.7, 1.0))
-    CYC.append(f); f += 235
+    syr_key(f + cf(25), DRAW, "draw", P(-0.8, 0.6, 1.0))
+    fill(f + cf(25), 0.04); fill(f + cf(65), dose)
+    syr_key(f + cf(70), DRAW, "draw", P(-0.8, 0.6, 1.0))
+    syr_key(f + cf(95), LIFT, "lift", P(-0.8, 0.6, 1.0))
+    syr_key(f + cf(115), KM(INJ - NDIR * 0.16 + P(0, 0, 0.06), NDIR), "inj", P(-0.75, 0.7, 1.0))
+    syr_key(f + cf(130), syr_at(-0.004), "inj", P(-0.75, 0.7, 1.0))
+    syr_key(f + cf(145), syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+    fill(f + cf(145), dose); fill(f + cf(195), 0.04)
+    syr_key(f + cf(200), syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+    syr_key(f + cf(220), syr_at(-0.03), "inj", P(-0.75, 0.7, 1.0))
+    CYC.append(f); f += CL
 C_END = f
 hand_rest(C_END)
 hand_rest(B[8] - 5)
@@ -367,8 +369,8 @@ man_idle(M0, B[8] - 5, flex=7.0)
 for f_, tgt in ((M0, INJ), (M0 + 60, P(-0.4, -2.0, 1.5))):
     look_at(MR, f_, tgt, limit=(60, 40))
 for k, c0 in enumerate(CYC):
-    look_at(MR, c0 + 10, VB_TOP, limit=(60, 45)); look_at(MR, c0 + 120, INJ, limit=(60, 45)); look_at(MR, c0 + 205, P(-0.3, -2.0, 1.55), limit=(60, 40))
-    key_face(MAN, c0 + 140, smile=0.0, brow=-0.3, squint=0.3); key_face(MAN, c0 + 210, smile=0.6, brow=0.3)
+    look_at(MR, c0 + cf(10), VB_TOP, limit=(60, 45)); look_at(MR, c0 + cf(120), INJ, limit=(60, 45)); look_at(MR, c0 + cf(205), P(-0.3, -2.0, 1.55), limit=(60, 40))
+    key_face(MAN, c0 + cf(140), smile=0.0, brow=-0.3, squint=0.3); key_face(MAN, c0 + cf(210), smile=0.6, brow=0.3)
 look_at(MR, B[8] - 5, P(-0.3, -2.0, 1.55), limit=(60, 40))
 blinks(MAN, [M0 + 30, M0 + 150, M0 + 290, M0 + 420, M0 + 560, M0 + 700])
 # the counter rolls from 1 to 700 (hundreds, tens, units drums), the calendar sheds its pages, the window cycles day/night
@@ -387,7 +389,7 @@ for f in list(range(1, N0, 40)) + list(range(N0, N1 + 1)) + [B[8], END]:
             base = math.floor(v); frac = (n % div) / div
             roll = max(0.0, (frac - 0.9) / 0.1)
             v = base + roll
-        dr.rotation_euler = (-2 * math.pi * (v % 10) / 10.0, 0, 0); dr.keyframe_insert("rotation_euler", frame=f)
+        dr.rotation_euler = (2 * math.pi * (v % 10) / 10.0, 0, 0); dr.keyframe_insert("rotation_euler", frame=f)
 for dr in DR:
     set_interp(dr, 'LINEAR')
 PG = [O[n] for n in sc["PAGES"]]
@@ -486,13 +488,13 @@ def sit(f, flex=10.0):
 for f_ in range(D0, B[10] + 30, 15):
     sit(f_, flex=10.0 + 1.0 * math.sin(f_ / 30.0))
 # left forearm held out forward (palm down), right hand on the right thigh
-ARM_W = P(CRATE.x + 0.20, CRATE.y - 0.42, 0.66)
+ARM_W = P(CRATE.x + 0.17, CRATE.y - 0.52, 0.80)
 ARM_D = P(-0.15, -1, 0.02).normalized()
 def arm_out(f, dz=0.0, dx=0.0):
     HM.key_hand("L", f, ARM_W + P(dx, 0, dz), ARM_D, P(0, 0, -1), pole=ARM_W + P(0.45, 0.45, -0.25))
     apply_pose(MAN, "L", "relaxed", f)
 def thigh_rest(f):
-    surface_hand(MR, "R", f, P(CRATE.x - 0.12, CRATE.y - 0.25, SEATZ - 0.32), P(0, -1, -0.15), pose="relaxed", pole=P(CRATE.x - 0.7, CRATE.y + 0.3, 0.9))
+    surface_hand(MR, "R", f, P(CRATE.x - 0.13, CRATE.y - 0.22, SEATZ + 0.045), P(0.1, -1, -0.15), pose="relaxed", pole=P(CRATE.x - 0.7, CRATE.y + 0.4, 0.9))
 for f_ in (D0, B[9] + 140):
     thigh_rest(f_)
 arm_out(D0)
@@ -502,8 +504,8 @@ for nm, fb in BITES:
     arm_out(fb - 2); arm_out(fb + 4, dz=-0.025, dx=0.01); arm_out(fb + 30)
 SHRUG = B[9] + 120
 arm_out(SHRUG); arm_out(SHRUG + 30, dz=-0.10)
-HM.key_hand("L", SHRUG + 70, P(CRATE.x + 0.16, CRATE.y - 0.25, SEATZ - 0.29), P(0, -1, -0.3), P(0, 0, -1), pole=P(CRATE.x + 0.6, CRATE.y + 0.3, 0.9))
-HM.key_hand("L", B[10] + 30, P(CRATE.x + 0.16, CRATE.y - 0.25, SEATZ - 0.29), P(0, -1, -0.3), P(0, 0, -1), pole=P(CRATE.x + 0.6, CRATE.y + 0.3, 0.9))
+surface_hand(MR, "L", SHRUG + 70, P(CRATE.x + 0.13, CRATE.y - 0.22, SEATZ + 0.045), P(-0.1, -1, -0.15), pose="relaxed", pole=P(CRATE.x + 0.7, CRATE.y + 0.4, 0.9))
+surface_hand(MR, "L", B[10] + 30, P(CRATE.x + 0.13, CRATE.y - 0.22, SEATZ + 0.045), P(-0.1, -1, -0.15), pose="relaxed", pole=P(CRATE.x + 0.7, CRATE.y + 0.4, 0.9))
 # shrug: clavicles up, head tilt, eyebrows up and a grin
 for f_, u in ((SHRUG, 0.0), (SHRUG + 18, 1.0), (SHRUG + 50, 1.0), (SHRUG + 70, 0.0)):
     for s in "LR":
@@ -555,6 +557,7 @@ snake_strike(COB, COB_BASE, COB_STR, BITES[1][1], D0, B[10] + 30, jaw_open=0.65,
 snake_strike(RAT, RAT_BASE, RAT_STR, BITES[2][1], D0, B[10] + 30, jaw_open=0.8, rattle_tail=True)
 # the rattlesnake and the mamba wait off the yard until then (their first keys are already in the yard: they are only
 # ever seen there); the mamba is not in the room
+log("cycle len", CL, "C_END", C_END)
 log("bites", {k: tuple(round(x, 3) for x in v) for k, v in BP.items()})
 
 # ================================================================== SEG E: his unusual blood (B10 .. B11): golden antibodies
@@ -563,7 +566,7 @@ for i in range(60):
     o = inst(AB20, "VES_ABG%02d" % i); GOLD.append(o)
 AB20.hide_render = True; AB20.hide_viewport = True
 for i, o in enumerate(GOLD):
-    t0 = 14.0 + rr.uniform(-1.0, 9.0); a = rr.uniform(0, 2 * math.pi); r = rr.uniform(0.05, 0.55); sp = FLOW * rr.uniform(0.7, 1.2)
+    t0 = 14.0 + rr.uniform(-1.0, 9.0); a = rr.uniform(0, 2 * math.pi); r = rr.uniform(0.22, 0.55); sp = FLOW * rr.uniform(0.7, 1.2)
     ax = Vector((rr.gauss(0, 1), rr.gauss(0, 1), rr.gauss(0, 1))).normalized()
     o.rotation_mode = 'QUATERNION'
     vis(o, 1, False); vis(o, S_E0, True); vis(o, S_E1, False)
@@ -634,8 +637,8 @@ SH = O["LAB_Shield"]
 G0 = B[12] + 10; G1 = END - 40
 for f_ in range(G0 - 1, END + 1, 4):
     u = ease((f_ - G0) / max(1, (G1 - G0))) if f_ >= G0 else 0.0
-    s_ = 0.01 + 1.45 * u
-    SH.scale = (s_, s_ * 0.6, s_ * 0.35); SH.keyframe_insert("scale", frame=f_)
+    s_ = 0.01 + 1.22 * u
+    SH.scale = (s_, s_ * 0.52, s_ * 0.28); SH.keyframe_insert("scale", frame=f_)
     SH.location = Vector(sc["SHIELD0"]).lerp(P(MAPC.x + 0.05, MAPC.y, MT + 0.01), u); SH.keyframe_insert("location", frame=f_)
 vis(SH, 1, False); vis(SH, G0, True)
 # the small snakes on the map: cobra in India, mamba in Africa, rattlesnake in North America; each recoils as the shield reaches it

@@ -204,11 +204,11 @@ def build_snake(sp, mats, coll):
         hk = ob.shape_key_add(name="hood")
         for v in me.vertices:
             y = v.co.y
-            u = (y - hl * 1.15) / (0.17 * L)
+            u = (y - hl * 1.05) / (0.085 * L)
             if 0 < u < 1:
-                g = math.sin(math.pi * u ** 0.75) ** 1.2
-                hk.data[v.index].co.x = v.co.x * (1 + 1.9 * g)
-                hk.data[v.index].co.z = v.co.z * (1 - 0.45 * g)
+                g = math.sin(math.pi * u ** 0.6) ** 1.1
+                hk.data[v.index].co.x = v.co.x * (1 + 1.55 * g)
+                hk.data[v.index].co.z = v.co.z * (1 - 0.35 * g)
     # ---- eyes, fangs, tongue
     w_e, h_e = _width(sp, hl * 0.42)
     er = 0.17 * sp.hw * sp.R if sp.kind != "rattle" else 0.13 * sp.hw * sp.R

@@ -21,10 +21,10 @@ def VK(f, t, a, r, look, la, lr, lens):
 SEGS = [
   [  # A: the snake room. Frame 1: the cobra lunging at the lens over the jar -> fangs through the membrane, venom drips
      #    -> up to him (face) with the cobra reared -> his forearm, the needle goes in -> push to the needle tip (glow)
-    (1,  lambda: P(-0.80, -0.18, TT + 0.19), lambda: P(-0.20, -0.15, TT + 0.24), 30),
-    (14, lambda: P(-0.64, -0.24, TT + 0.19), lambda: MEM_TOP + P(0.02, 0, 0.05), 38),
-    (40, lambda: P(-0.47, -0.33, TT + 0.15), lambda: JAR + P(0, 0, 0.07), 48),
-    (75, lambda: P(-0.46, -0.48, TT + 0.26), lambda: MEM_TOP.lerp(COBH(75), 0.5), 40),
+    (1,  lambda: P(-0.50, -0.36, TT + 0.20), lambda: P(0.02, -0.15, TT + 0.26), 32),
+    (12, lambda: P(-0.46, -0.34, TT + 0.21), lambda: MEM_TOP + P(0.04, 0, 0.06), 34),
+    (40, lambda: P(-0.43, -0.30, TT + 0.20), lambda: MEM_TOP + P(0.01, 0, -0.03), 40),
+    (75, lambda: P(-0.45, -0.46, TT + 0.27), lambda: MEM_TOP.lerp(COBH(75), 0.5), 36),
     (115, lambda: P(-0.40, -0.98, 1.36), lambda: FACE(115).lerp(COBH(115), 0.45), 30),
     (B[2], lambda: P(-0.18, -1.00, 1.50), lambda: FACE(B[2]).lerp(COBH(B[2]), 0.25), 32),
     (B[2] + 45, lambda: P(-0.48, -0.62, 1.34), lambda: FACE(B[2] + 45).lerp(INJ, 0.55), 32),
@@ -35,12 +35,12 @@ SEGS = [
   ],
   [  # B: the blood stream: the venom cloud bursts in; red cells tumble; the plasma cell sheds antibodies that catch it
     VK(TA, 0.2, math.radians(90), 0.12, 1.4, math.radians(200), 0.1, 26),
-    VK(TA + 60, 0.5, math.radians(110), 0.20, 1.4, math.radians(240), 0.15, 26),
-    VK(B[4] - 60, 1.4, math.radians(80), 0.30, 1.6, math.radians(200), 0.10, 28),
-    VK(B[4] + 20, 2.6, math.radians(40), 0.30, 1.8, math.radians(200), 0.30, 26),
-    VK(B[4] + 120, 3.4, math.radians(-20), 0.28, 1.4, math.radians(160), 0.20, 28),
-    VK(B[4] + 220, 4.4, math.radians(-60), 0.25, 1.2, math.radians(120), 0.15, 30),
-    VK(B[5] - 50, 5.8, math.radians(-90), 0.20, 1.6, 0.0, 0.0, 28),
+    VK(TA + 60, 0.5, math.radians(110), 0.12, 1.4, math.radians(240), 0.15, 26),
+    VK(B[4] - 60, 1.4, math.radians(80), 0.12, 1.6, math.radians(200), 0.10, 28),
+    VK(B[4] + 20, 2.6, math.radians(40), 0.12, 1.8, math.radians(200), 0.30, 26),
+    VK(B[4] + 120, 3.4, math.radians(-20), 0.12, 1.4, math.radians(160), 0.20, 28),
+    VK(B[4] + 220, 4.4, math.radians(-60), 0.12, 1.2, math.radians(120), 0.15, 30),
+    VK(B[5] - 50, 5.8, math.radians(-90), 0.12, 1.6, 0.0, 0.0, 28),
     VK(TB - 1, 7.6, math.radians(-90), 0.05, 1.2, 0.0, 0.0, 30),
   ],
   [  # C: the 20 years: out of the needle in his arm -> an arc in front of him (counter, calendar, window behind)
@@ -72,9 +72,9 @@ SEGS = [
   ],
   [  # E: his blood: a swarm of golden antibodies
     VK(TD, 13.2, math.radians(70), 0.1, 1.4, math.radians(200), 0.1, 26),
-    VK(TD + 80, 14.4, math.radians(20), 0.25, 1.5, math.radians(180), 0.2, 26),
-    VK(TD + 160, 15.8, math.radians(-40), 0.3, 1.4, math.radians(140), 0.2, 28),
-    VK(TE - 1, 17.0, math.radians(-90), 0.15, 1.0, 0.0, 0.0, 30),
+    VK(TD + 80, 14.4, math.radians(20), 0.12, 1.5, math.radians(180), 0.2, 26),
+    VK(TD + 160, 15.8, math.radians(-40), 0.12, 1.4, math.radians(140), 0.2, 28),
+    VK(TE - 1, 17.0, math.radians(-90), 0.12, 1.0, 0.0, 0.0, 30),
   ],
   [  # F: the lab: out of his glowing vial -> the researcher at the microscope (the cooler with the logo) -> down into
      #    the world map -> the shield spreads; up to the two of them at the map

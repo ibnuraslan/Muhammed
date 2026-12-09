@@ -167,7 +167,12 @@ def emis(name, c, s):
     nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     return m
 
-def glass(name, tint=(0.9, 0.97, 1.0), rough=0.05, alpha=0.04):
+def glass(name, tint=(0.9, 0.97, 1.0), rough=0.03, alpha=0.04):
+    m = bpy.data.materials.new(name); m.use_nodes = True; p = m.node_tree.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = (*tint, 1); p.inputs["Roughness"].default_value = rough
+    p.inputs["Transmission Weight"].default_value = 1.0; p.inputs["IOR"].default_value = 1.45
+    return m
+def glass_old(name, tint=(0.9, 0.97, 1.0), rough=0.05, alpha=0.04):
     """clear glass that reads as glass without caustic darkness: thin glossy coat over transparency"""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes
     for n in list(N):
@@ -303,8 +308,10 @@ def digit_drum(name, loc, r, w, mtxt):
         t.rotation_euler = (math.radians(90) + ang, 0, 0)
         t.location = Vector(loc) + Vector((0, -math.cos(ang) * (r + 0.0012), math.sin(ang) * (r + 0.0012)))
         t.data.materials.clear(); t.data.materials.append(mtxt); parts.append(t)
-    o = join(parts, name); set_origin_ = o.matrix_world.inverted() @ Vector(loc)
-    o.data.transform(Matrix.Translation(-set_origin_)); o.location = Vector(loc)
+    o = join(parts, name)
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    o.data.transform(Matrix.Translation(-Vector(loc))); o.location = Vector(loc)
     to_col(o, C_ROOM); return o
 CNT = Vector((0.95, 2.29, 1.72))
 cb = box("ROOM_CounterBox", (0.56, 0.10, 0.26), (CNT.x, CNT.y + 0.02, CNT.z), mat("M_CounterBody", (0.75, 0.42, 0.02), rough=0.3, metal=0.6), bevel=0.012)
@@ -589,9 +596,9 @@ lw_ = N.new("ShaderNodeLayerWeight"); lw_.inputs["Blend"].default_value = 0.35
 em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.15, 0.80, 1.0, 1); em.inputs["Strength"].default_value = 3.0
 tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
 hx = N.new("ShaderNodeTexVoronoi"); hx.inputs["Scale"].default_value = 18.0; hx.feature = 'DISTANCE_TO_EDGE'
-gt2 = N.new("ShaderNodeMath"); gt2.operation = 'LESS_THAN'; gt2.inputs[1].default_value = 0.05
+gt2 = N.new("ShaderNodeMath"); gt2.operation = 'LESS_THAN'; gt2.inputs[1].default_value = 0.025
 mxm = N.new("ShaderNodeMath"); mxm.operation = 'MAXIMUM'
-mul = N.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 0.8
+mul = N.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 0.55
 nt.links.new(hx.outputs["Distance"], gt2.inputs[0]); nt.links.new(gt2.outputs[0], mxm.inputs[0]); nt.links.new(lw_.outputs["Facing"], mxm.inputs[1])
 nt.links.new(mxm.outputs[0], mul.inputs[0]); nt.links.new(mul.outputs[0], mx.inputs["Fac"])
 nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], N["Material Output"].inputs["Surface"])
