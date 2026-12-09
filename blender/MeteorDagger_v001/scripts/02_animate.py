@@ -46,6 +46,8 @@ for s, sx in (("L", 1), ("R", -1)):
     aim_fk(MUM, "upperarm01." + s, (0.12 * sx, -0.18, -1.0)); aim_fk(MUM, "upperarm02." + s, (0.12 * sx, -0.18, -1.0))
     aim_fk(MUM, "lowerarm01." + s, (-0.75 * sx, -0.45, 0.22)); aim_fk(MUM, "lowerarm02." + s, (-0.75 * sx, -0.45, 0.22))
     aim_fk(MUM, "wrist." + s, (-0.8 * sx, -0.3, 0.1))
+    for b_ in ("upperleg01.", "upperleg02.", "lowerleg01.", "lowerleg02."):
+        aim_fk(MUM, b_ + s, (-0.035 * sx, 0.0, -1.0))
 for pb in MUM.pose.bones:
     pb.keyframe_insert("rotation_quaternion", frame=1); pb.keyframe_insert("location", frame=1)
 MUM.rotation_euler = (R_(-90), 0, R_(90)); MUM.location = (0.80, 0.0, 0.0); upd()
@@ -115,7 +117,9 @@ me = bpy.data.meshes.new("Shroud"); me.from_pydata(shroud_state(X0 - 0.001, 0.0)
 SHR = bpy.data.objects.new("Shroud", me); bpy.data.collections["Tomb"].objects.link(SHR)
 SHR.data.materials.append(bpy.data.materials["Linen"])
 for p_ in me.polygons: p_.use_smooth = True
-so = SHR.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.006; so.offset = 0
+so = SHR.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.005; so.offset = 0
+wr_ = SHR.modifiers.new("wrinkle", 'DISPLACE'); wt_ = bpy.data.textures.new("shroudtex", 'CLOUDS'); wt_.noise_scale = 0.05; wr_.texture = wt_; wr_.strength = 0.012; wr_.texture_coords = 'LOCAL'
+SHR.modifiers.move(1, 0)
 sd = SHR.modifiers.new("subd", 'SUBSURF'); sd.levels = 1; sd.render_levels = 2
 SHR.shape_key_add(name="Basis")
 STAGES = 16; PEEL0, PEEL1 = 1, 236
@@ -158,6 +162,13 @@ def ctrl(name):
 ARCH, ARCH_R, ARCH_H = ctrl("Arch")
 SMITH, SMITH_R, SMITH_H = ctrl("Smith")
 SCI, SCI_R, SCI_H = ctrl("Sci")
+def key_pole(rig, s, f, wpos):
+    n = "Pole_elbow." + s; pb = rig.pose.bones[n]; bn = rig.data.bones[n]
+    pb.location = bn.matrix_local.to_3x3().inverted() @ (Vector(wpos) - bn.head_local); pb.keyframe_insert("location", frame=f, group=n)
+def key_ik_world(rig, s, f, M):
+    pb = rig.pose.bones["IK_hand." + s]; pb.rotation_mode = 'QUATERNION'
+    pb.matrix = rig.matrix_world.inverted() @ M; upd()
+    pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
 
 def stand(Hm, f, pos, yaw, flex=0.0, twist=0.0, head=(0, 0), side=0.0, crouch=0.0):
     Hm.key_root(f, Vector((pos[0], pos[1], Hm.root_head.z - crouch + pos[2])), yaw=yaw)
@@ -175,6 +186,7 @@ def ground_z(x, y):  # noqa: F811 (anim_lib terrain replaced: flat floors per se
 AP = (0.10, -0.80, 0.0); AY = 180.0    # yaw 180: faces +Y
 for f in (1, 492):
     feet(ARCH_H, f, AP, AY)
+    key_pole(ARCH, "R", f, Vector((AP[0] + 0.55, AP[1] - 0.45, 1.0))); key_pole(ARCH, "L", f, Vector((AP[0] - 0.6, AP[1] - 0.45, 1.0)))
 def arch_body(f, flex, twist, head, crouch=0.10):
     stand(ARCH_H, f, AP, AY, flex=flex, twist=twist, head=head, crouch=crouch + 0.06)
 arch_body(1, 40, -14, (16, 8), 0.12); arch_body(90, 42, -4, (18, 0), 0.12); arch_body(180, 40, 8, (16, -6), 0.12); arch_body(236, 36, 12, (10, -10), 0.11)
@@ -201,56 +213,67 @@ WX, WY = 26.0, -24.0
 SEAT = Vector((WX, WY - 0.2, GZ + 0.38))
 HAM = O["Hammer"]
 WB = O["W_WorkBlade"]
-def smith_pose(f, lean, head=(18, 0), twist=0.0):
-    SMITH_H.key_root(f, Vector((SEAT.x, SEAT.y + 0.02, SEAT.z + 0.10)), yaw=180.0, flex=0)
-    SMITH_H.key_spine(f, flex=lean, twist=twist, head=head)
 for f in (1, F_END):
     for s, dx in (("L", 0.17), ("R", -0.17)):
         SMITH_H.key_foot(s, f, Vector((SEAT.x + dx, SEAT.y + 0.42)), 180.0)
-# hammer: handle along its long axis; find its head (heavier end = max |x| spread) once, pose by matrices
+# hammer asset: handle along local +Y (head at +Y), head block along local X, striking face at local +X end of the head
 hv = [v.co for v in HAM.data.vertices]
-yax = max(range(3), key=lambda i: max(v[i] for v in hv) - min(v[i] for v in hv))
-log("hammer long axis", yax, "dims", tuple(round(x, 3) for x in HAM.dimensions))
-lo = min(v[yax] for v in hv); hi = max(v[yax] for v in hv)
-def width_at(t):
-    sl = [v for v in hv if abs(v[yax] - t) < 0.02]; return max((abs(v[(yax + 1) % 3]) for v in sl), default=0)
-head_end = hi if width_at(hi - 0.03) > width_at(lo + 0.03) else lo
-log("hammer head end", round(head_end, 3))
+log("hammer dims", tuple(round(x, 3) for x in HAM.dimensions))
+hy1 = max(v.y for v in hv); head_vs = [v for v in hv if v.y > hy1 - 0.06]
+FACE_L = Vector((max(v.x for v in head_vs), sum(v.y for v in head_vs) / len(head_vs), 0.0))
+GRIP_L = Vector((0.0, min(v.y for v in hv) + 0.09, 0.0))
+log("hammer face local", tuple(round(x, 3) for x in FACE_L), "grip local", tuple(round(x, 3) for x in GRIP_L))
 STRIKE = Vector((WB.location.x + 0.03, WB.location.y, WB.location.z + 0.012))
-def hammer_matrix(swing):
-    """hammer world matrix: head face on the strike point at swing=0, raised by `swing` degrees about the wrist pivot"""
-    ax = Vector([1.0 if i == yax else 0.0 for i in range(3)]) * (1 if head_end > 0 else -1)
-    # local: handle axis -> world direction pointing from head toward the smith's hand (-Y, up a little)
-    handle_dir = Vector((0.15, -1.0, 0.35)).normalized()
-    R = (-ax).rotation_difference(handle_dir).to_matrix().to_4x4()
-    # head face normal: hammer head striking down: pick local axis perpendicular to handle with min dims -> rotate about handle
-    M = Matrix.Translation(STRIKE + Vector((0, 0, 0.045))) @ R @ Matrix.Translation(-ax * (abs(head_end) - 0.03))
-    piv = STRIKE + handle_dir * 0.30
-    Rs = Matrix.Translation(piv) @ Matrix.Rotation(R_(swing), 4, Vector((1, 0.15, 0)).normalized()) @ Matrix.Translation(-piv)
-    return Rs @ M
+def hammer_strike_matrix():
+    yw = Vector((0.0, 1.0, -0.22)).normalized()          # handle -> head points away from the smith, a little down
+    xw = Vector((0, 0, -1)); xw = (xw - yw * xw.dot(yw)).normalized()   # face normal down onto the blade
+    zw = xw.cross(yw)
+    R = Matrix((xw, yw, zw)).transposed().to_4x4()
+    return Matrix.Translation(STRIKE - R.to_3x3() @ FACE_L) @ R
+HAM.rotation_mode = 'QUATERNION'
+def smith_pose(f, lean, head=(18, 0), twist=0.0):
+    SMITH_H.key_root(f, Vector((SEAT.x, SEAT.y + 0.02, SEAT.z + 0.10)), yaw=180.0, flex=0)
+    SMITH_H.key_spine(f, flex=lean, twist=twist, head=head)
+F_REF = 700
+smith_pose(F_REF, 22, (26, 0))
+for f in (1, F_END):
+    key_pole(SMITH, "R", f, Vector((WX + 0.6, WY - 0.45, GZ + 0.6))); key_pole(SMITH, "L", f, Vector((WX - 0.6, WY - 0.45, GZ + 0.6)))
+HAM.matrix_world = hammer_strike_matrix(); upd(); key_basis(HAM, 1, HAM.matrix_world.copy())
+sc.frame_set(F_REF)
+gp = HAM.matrix_world @ GRIP_L
+rep = grip_object(SMITH, "R", F_REF, HAM, gp, Vector((-1, 0, 0)), finger_dir=Vector((0, 0, -1)))
+log("smith grip", rep)
+for j in (1, 2, 3):   # the index touched the handle first and stayed open: curl it like the middle finger
+    q = SMITH.pose.bones["finger3-%d.R" % j].rotation_quaternion.copy(); pb = SMITH.pose.bones["finger2-%d.R" % j]
+    pb.rotation_quaternion = q; pb.keyframe_insert("rotation_quaternion", frame=F_REF, group=pb.name)
+sc.frame_set(F_REF); upd()
+M_IK = SMITH.matrix_world @ SMITH.pose.bones["IK_hand.R"].matrix
+wr = SMITH.matrix_world @ SMITH.pose.bones["wrist.R"].head
+log("smith wrist vs IK at strike (mm)", round((wr - M_IK.translation).length * 1000, 1))
+# hammer rides the right hand (Child Of the wrist bone) from frame 1
+c = HAM.constraints.new('CHILD_OF'); c.target = SMITH; c.subtarget = "wrist.R"; upd()
+c.inverse_matrix = (SMITH.matrix_world @ SMITH.pose.bones["wrist.R"].matrix).inverted() @ HAM.matrix_world @ HAM.matrix_basis.inverted() if False else (SMITH.matrix_world @ SMITH.pose.bones["wrist.R"].matrix).inverted()
+upd()
+PIV = M_IK.translation + Vector((0.0, -0.26, 0.10))     # roughly the elbow: the forearm swings the hammer up and down
+def swing_M(deg):
+    return Matrix.Translation(PIV) @ Matrix.Rotation(R_(deg), 4, 'X') @ Matrix.Translation(-PIV) @ M_IK
 def strikes(f0, f1, period=26):
     f = f0; n = 0
     while f + period <= f1:
-        for df, sw in ((0, 0), (5, 18), (13, 62), (21, 8), (period, 0)):
-            HAM.matrix_world = hammer_matrix(sw); upd()
-            key_basis(HAM, f + df, HAM.matrix_world.copy())
+        for df, sw in ((0, 0), (4, 10), (12, 48), (19, 30), (period, 0)):
+            key_ik_world(SMITH, "R", f + df, swing_M(sw))
         n += 1; f += period
+    key_ik_world(SMITH, "R", f, swing_M(0))
     return n
-HAM.rotation_mode = 'QUATERNION'
-hits = strikes(700, 1012) + strikes(2038, 2205)
+key_ik_world(SMITH, "R", 1, swing_M(0))
+hits = strikes(F_REF, 1012) + strikes(2038, 2205)
 log("smith strikes", hits)
-set_interp(HAM, 'BEZIER')
-# right hand rides the hammer handle: grip at each key frame, left hand rests on the left knee
-def grip_handle(f):
-    sc.frame_set(f); upd()
-    M = HAM.matrix_world; ax = Vector([1.0 if i == yax else 0.0 for i in range(3)]) * (1 if head_end > 0 else -1)
-    gp = M @ (-ax * (abs(head_end) - 0.06)) if False else M @ (ax * (head_end - math.copysign(0.27, head_end)) * 1.0)
-    return grip_object(SMITH, "R", f, HAM, gp, Vector((0, 0, -1)).lerp(Vector((0.6, 0, -0.4)), 0.5).normalized())
-for f in sorted({k for k in range(700, 1013, 13)} | {k for k in range(2038, 2206, 13)}):
-    grip_handle(f)
-for f in (1, 700, 1012, 2038, 2205):
+# contact audit: hammer face to the blade on every strike frame
+sc.frame_set(F_REF); upd(); log("strike face gap mm", round(((HAM.matrix_world @ FACE_L) - STRIKE).length * 1000, 1))
+for f in (1, F_REF, 1012, 2038, 2205):
     sc.frame_set(f); kn = SMITH.matrix_world @ SMITH.pose.bones["lowerleg01.L"].head
-    place_hand(SMITH, "L", f, kn + Vector((0, 0.08, 0.06)), Vector((0, 0, -1)), Vector((0, 1, -0.3)), skin=0.03)
+    th = SMITH.matrix_world @ SMITH.pose.bones["upperleg01.L"].head
+    place_hand(SMITH, "L", f, th.lerp(kn, 0.75) + Vector((0, 0, 0.075)), Vector((0, 0, -1)), (kn - th).normalized(), skin=0.012)
     apply_pose(SMITH, "L", "relaxed", f)
 for f, ln, hd in ((700, 20, (26, 0)), (800, 24, (30, 6)), (900, 20, (24, -4)), (1012, 22, (26, 0)), (2038, 22, (28, 0)), (2120, 26, (30, 4)), (2205, 22, (26, 0))):
     smith_pose(f, ln, hd)
@@ -293,7 +316,9 @@ for f0, f1, tag in ((700, 1012, "b"), (2038, 2205, "i")):
 # ---------------- SCIENTIST (lab, f1238-1537): behind the bench, hands braced on it, watches the scan, leans to the monitor
 LX = 400.0
 SP = (LX - 0.35, 0.78, 0.0)
-for f in (1, F_END): feet(SCI_H, f, SP, 0.0)
+for f in (1, F_END):
+    feet(SCI_H, f, SP, 0.0)
+    key_pole(SCI, "R", f, Vector((SP[0] - 0.55, SP[1] + 0.5, 1.0))); key_pole(SCI, "L", f, Vector((SP[0] + 0.55, SP[1] + 0.5, 1.0)))
 for f, flex, tw, hd in ((1238, 16, 0, (24, 0)), (1300, 18, -4, (26, 6)), (1380, 20, -8, (22, -10)), (1420, 24, -14, (16, -24)), (1480, 26, -16, (14, -28)), (1537, 26, -16, (14, -28))):
     stand(SCI_H, f, SP, 0.0, flex=flex, twist=tw, head=hd, crouch=0.02)
 for f in (1238, 1537):
@@ -430,11 +455,14 @@ def macro(dag, back=0.20, up=0.10, side=0.0):
 DW, DM, DL = O["Dagger_Workshop"], O["Dagger_Museum"], O["Dagger_Lab"]
 SEG = []   # list of segments: each a list of (frame, cam_pos, target, lens)
 sc.frame_set(300); AH = arch_head(300)
+SMH = bone_w(SMITH, "head") if False else None
+def headw(rig, f): sc.frame_set(f); return bone_w(rig, "head") + Vector((0, 0, 0.07))
+SMH = headw(SMITH, 830); SCH = headw(SCI, 1380); log("heads", AH, SMH, SCH)
 SEG.append([
-    (1, P(-1.30, 0.42, 1.32), P(-0.55, -0.05, 0.86), 24),        # over the gold mask, linen tearing back
-    (110, P(-0.55, 0.62, 1.30), P(-0.02, -0.14, 0.88), 24),      # gliding down the body with the hand pulling the hem
-    (220, P(0.18, 0.40, 1.06), DG + P(0.02, 0, 0), 26),          # low on the revealed dagger
-    (300, P(0.55, 0.95, 1.42), AH + P(0, 0.05, -0.08), 26),      # rise to his awed face across the mummy
+    (1, P(-1.50, 0.30, 1.36), P(-0.25, -0.22, 0.95), 24),        # over the gold mask, linen tearing back
+    (110, P(-0.60, 0.60, 1.38), P(0.0, -0.25, 1.0), 24),      # gliding down the body with the hand pulling the hem
+    (220, P(0.06, 0.36, 1.13), DG + P(0.02, -0.05, 0.03), 26),          # low on the revealed dagger
+    (300, AH + P(0.25, 1.05, -0.02), AH + P(0, 0, -0.12), 30),      # rise to his awed face across the mummy
     (369, P(0.85, 0.65, 1.28), DG.lerp(AH, 0.35), 28),           # orbit
     (432, DG + P(0.10, 0.17, 0.11), DG + P(0.04, 0, 0), 30),     # push into the blade (macro, everything sharp)
     (470, P(1.35, 1.55, 1.85), FL1, 40),                         # rise to the torch flame
@@ -448,7 +476,7 @@ SEG.append([
     (575, CV + P(1.0, 2.0, 0.0), P(0, 8, GZ + 3), 26),           # the cliff and the tomb door, days racing by
     (687, P(2.0, -12.0, GZ + 3.0), P(0, 7.5, GZ + 0.8), 26),     # sand drifts over the door
     (760, P(WX - 4.0, WY + 4.5, GZ + 3.5), P(WX, WY + 0.4, GZ + 0.7), 26),   # swoop to the workshop
-    (830, P(WX + 0.9, WY + 1.9, GZ + 1.25), P(WX, WY + 0.0, GZ + 0.85), 28), # the smith hammering bronze, face
+    (830, SMH + P(0.55, 1.25, -0.05), SMH + P(0.05, 0.2, -0.25), 30),    # the smith hammering bronze, face
     (900, P(WX - 0.8, WY + 1.8, GZ + 1.1), P(WX - 0.1, WY + 0.4, GZ + 0.7), 28),
     (960, P(WX - 1.6, WY + 0.75, GZ + 1.25), P(WX - 1.9, WY + 1.6, GZ + 0.78), 28),   # bronze, copper and gold
     (1012, macro(DW)[0], macro(DW)[1], 30)])
@@ -464,8 +492,8 @@ SCC, SCN = scr_c()
 SEG.append([
     (1238, macro(DL)[0], macro(DL)[1], 30),
     (1300, DL.location + P(0.15, -0.75, 0.35), DL.location + P(0, 0.3, 0.25), 26),
-    (1380, P(LX - 0.1, -1.25, 1.45), SC_HEAD + P(0, 0, -0.15), 28),      # her face over the scanner
-    (1450, P(LX + 0.35, -1.05, 1.35), SCC.lerp(SC_HEAD, 0.5), 28),
+    (1380, SCH + P(0.25, -1.15, -0.12), SCH + P(0, 0, -0.18), 32),      # her face over the scanner
+    (1450, P(LX + 0.30, -1.0, 1.40), SCC.lerp(SCH, 0.5), 28),
     (1537, SCC + SCN * 0.28, SCC, 30)])
 MC = Vector((SX, -0.22 * 1.0, 0))
 SEG.append([
@@ -483,7 +511,7 @@ SEG.append([
 CO = Vector((WX + 1.6, WY + 1.8, GZ + 0.64))
 SEG.append([
     (2038, CO + P(-0.1, -0.25, 0.12), CO, 40),                      # out of the forge fire
-    (2080, P(WX + 0.9, WY + 1.7, GZ + 1.2), P(WX, WY + 0.2, GZ + 0.8), 28),
+    (2080, SMH + P(-0.5, 1.2, -0.05), SMH + P(0.0, 0.2, -0.25), 30),
     (2150, P(WX - 0.5, WY + 1.2, GZ + 0.95), STRIKE, 30),
     (2200, STRIKE + P(0.02, 0.18, 0.08), STRIKE, 34)])
 SEG.append([

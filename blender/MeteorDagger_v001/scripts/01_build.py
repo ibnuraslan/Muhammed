@@ -44,7 +44,7 @@ M_BRONZE = noisy("Bronze", (0.80, 0.45, 0.16), (0.62, 0.33, 0.12), scale=25, rou
 M_COPPER = noisy("Copper", (0.85, 0.36, 0.18), (0.62, 0.26, 0.14), scale=25, rough=0.35, bump=0.15, metal=1.0)
 M_IRON = mat("PolishedIron", (0.78, 0.80, 0.85), rough=0.2, metal=1.0)
 M_QUARTZ = noisy("Quartzite", (0.62, 0.30, 0.20), (0.78, 0.45, 0.32), scale=5, rough=0.5, bump=0.2)
-M_LINEN = fabric("Linen", (0.90, 0.80, 0.60), scale=600, bump=0.2)
+M_LINEN = fabric("Linen", (0.80, 0.66, 0.44), scale=600, bump=0.2)
 M_WOOD = noisy("Wood", (0.42, 0.22, 0.10), (0.58, 0.33, 0.15), scale=12, rough=0.55, bump=0.2)
 M_EBONY = mat("Ebony", (0.06, 0.04, 0.03), rough=0.35)
 M_SAND = noisy("Sand", (0.95, 0.62, 0.26), (0.88, 0.50, 0.18), scale=1.5, rough=0.85, bump=0.25)
@@ -161,9 +161,9 @@ M_SCREEN = screen_mat()
 def bandage():
     m = mat("Bandage", (0.80, 0.66, 0.44), rough=0.85, sheen=0.2); N, L = nodes(m); p = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord")
-    wv = N.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 28; wv.inputs["Distortion"].default_value = 3; wv.bands_direction = 'Z'
+    wv = N.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 45; wv.inputs["Distortion"].default_value = 9; wv.inputs["Detail"].default_value = 4; wv.bands_direction = 'Z'
     mp = N.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (R_(20), R_(15), 0); L.new(tc.outputs["Object"], mp.inputs["Vector"]); L.new(mp.outputs["Vector"], wv.inputs["Vector"])
-    cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.62, 0.48, 0.30, 1); cr.color_ramp.elements[1].color = (0.88, 0.76, 0.54, 1)
+    cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.50, 0.35, 0.19, 1); cr.color_ramp.elements[1].color = (0.70, 0.54, 0.32, 1)
     L.new(wv.outputs["Fac"], cr.inputs["Fac"]); L.new(cr.outputs["Color"], p.inputs["Base Color"])
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; L.new(wv.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], p.inputs["Normal"])
     return m
@@ -297,6 +297,14 @@ def cliff_z(x, y):
     u = min(1.0, (y - 8) / 22.0)
     return GZ + 26 * (u ** 0.7) + 3.0 * math.sin(x * 0.21) * u + 1.5 * math.sin(x * 0.6 + y * 0.4) * u
 cl = grid("V_Cliff", 120, 50, 160, 60, cliff_z, M_ROCK, V, origin=(0, 30, 0))
+for i in range(26):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0, location=(rnd.uniform(-40, 40), rnd.uniform(9, 16), GZ - 0.3))
+    o = bpy.context.active_object; o.name = "V_Boulder%d" % i; sz = rnd.uniform(0.4, 2.2); o.scale = (sz * rnd.uniform(0.8, 1.4), sz, sz * rnd.uniform(0.5, 0.9))
+    if abs(o.location.x) < 4: o.location.x += 8 * (1 if o.location.x >= 0 else -1)
+    dd_ = o.modifiers.new("rock", 'DISPLACE'); tr_ = bpy.data.textures.get("rocktex") or bpy.data.textures.new("rocktex", 'CLOUDS'); tr_.noise_scale = 0.5; dd_.texture = tr_; dd_.strength = 0.35
+    o.data.materials.append(M_ROCK); bpy.ops.object.shade_smooth(); to_col(o, V)
+cl.modifiers.new("sub", 'SUBSURF').levels = 1
+dd_ = cl.modifiers.new("relief", 'DISPLACE'); tc_ = bpy.data.textures.new("clifftex", 'STUCCI'); tc_.noise_scale = 2.0; dd_.texture = tc_; dd_.strength = 1.2
 B("V_DoorFrame", (3.2, 1.4, 3.4), (0, 8.6, GZ + 1.2), M_STONE, V, bevel=0.03)
 B("V_DoorDark", (2.0, 0.2, 2.6), (0, 7.85, GZ + 0.8), mat("DoorDark", (0.03, 0.02, 0.02), rough=1.0), V, bevel=0)
 B("V_Lintel", (3.6, 1.6, 0.4), (0, 8.5, GZ + 3.0), M_STONE, V, bevel=0.03)
@@ -346,16 +354,22 @@ B("W_Floor", (7, 6, 0.1), (WX, WY, GZ + 0.0), noisy("PackedEarth", (0.70, 0.42, 
 B("W_BackWall", (7, 0.5, 2.6), (WX, WY + 3.0, GZ + 1.3), M_BRICK, W, bevel=0.05)
 B("W_SideWall", (0.5, 4.0, 2.0), (WX - 3.3, WY + 1.2, GZ + 1.0), M_BRICK, W, bevel=0.05)
 for i, (dx, dy) in enumerate(((-2.8, -2.6), (2.8, -2.6), (-2.8, 2.6), (2.8, 2.6))):
-    C("W_Post%d" % i, 0.07, 2.7, (WX + dx, WY + dy, GZ + 1.35), M_WOOD, W)
-B("W_Awning", (6.4, 6.0, 0.06), (WX, WY, GZ + 2.75), M_REED, W, bevel=0.01, rot=(R_(4), 0, 0))
+    C("W_Post%d" % i, 0.07, 3.2, (WX + dx, WY + dy, GZ + 1.6), M_WOOD, W)
+B("W_Awning", (6.4, 6.0, 0.06), (WX, WY, GZ + 3.2), M_REED, W, bevel=0.01, rot=(R_(4), 0, 0))
 # forge hearth: clay dome with glowing coals
 FORGE = C("W_Forge", 0.55, 0.6, (WX + 1.6, WY + 1.8, GZ + 0.3), M_CLAY, W, bevel=0.05)
 C("W_Coals", 0.42, 0.08, (WX + 1.6, WY + 1.8, GZ + 0.62), M_COAL, W)
 FORGEL = light("W_ForgeLight", 'POINT', (WX + 1.6, WY + 1.6, GZ + 1.0), 300, (1.0, 0.45, 0.12), W, size=0.3)
 # stone anvil + stool (smith sits facing +Y toward the anvil)
 ANVIL_TOP = GZ + 0.42
-B("W_Anvil", (0.42, 0.32, 0.42), (WX, WY + 0.55, GZ + 0.21), noisy("AnvilStone", (0.35, 0.33, 0.32), (0.25, 0.24, 0.24), scale=8, rough=0.55, bump=0.3), W, bevel=0.03)
-B("W_Stool", (0.42, 0.38, 0.38), (WX, WY - 0.2, GZ + 0.19), M_WOOD, W, bevel=0.03)
+anv = B("W_Anvil", (0.46, 0.34, 0.42), (WX, WY + 0.55, GZ + 0.21), noisy("AnvilStone", (0.30, 0.29, 0.30), (0.18, 0.17, 0.19), scale=8, rough=0.5, bump=0.4), W, bevel=0.0)
+anv.modifiers.new("sub", 'SUBSURF').levels = 3; anv.modifiers["sub"].render_levels = 3; anv.modifiers["sub"].subdivision_type = 'SIMPLE'
+dz_ = anv.modifiers.new("chip", 'DISPLACE'); tz_ = bpy.data.textures.new("anvtex", 'CLOUDS'); tz_.noise_scale = 0.12; dz_.texture = tz_; dz_.strength = 0.025
+bv_ = anv.modifiers.new("bev", 'BEVEL'); anv.modifiers.move(2, 0); bv_.width = 0.03; bv_.segments = 3
+B("W_StoolSeat", (0.44, 0.36, 0.05), (WX, WY - 0.2, GZ + 0.355), M_WOOD, W, bevel=0.015)
+for i, (dx, dy) in enumerate(((-0.17, -0.13), (0.17, -0.13), (-0.17, 0.13), (0.17, 0.13))):
+    C("W_StoolLeg%d" % i, 0.025, 0.33, (WX + dx, WY - 0.2 + dy, GZ + 0.165), M_WOOD, W)
+B("W_StoolRung", (0.36, 0.03, 0.03), (WX, WY - 0.2, GZ + 0.12), M_WOOD, W, bevel=0.008)
 WORK_BLADE = mesh_obj("W_WorkBlade", [(-0.15, -0.025, 0), (0.12, -0.02, 0), (0.17, 0, 0), (0.12, 0.02, 0), (-0.15, 0.025, 0),
                                       (-0.15, -0.025, 0.012), (0.12, -0.02, 0.012), (0.17, 0, 0.012), (0.12, 0.02, 0.012), (-0.15, 0.025, 0.012)],
                       [(0, 1, 2, 3, 4), (9, 8, 7, 6, 5), (0, 5, 6, 1), (1, 6, 7, 2), (2, 7, 8, 3), (3, 8, 9, 4), (4, 9, 5, 0)], M_HOT, W)
@@ -374,7 +388,7 @@ for i in range(3):
 C("W_GoldBowl", 0.09, 0.05, (WX - 1.25, WY + 1.8, TZ + 0.025), M_GOLD, W, bevel=0.02)
 B("W_Cloth", (0.5, 0.26, 0.006), (WX - 1.75, WY + 1.45, TZ + 0.003), M_LINEN, W, bevel=0.002)
 DAG_W = instance(DAG, "Dagger_Workshop", (WX - 1.75, WY + 1.45, TZ + 0.022), (0, 0, R_(8)), c=W)
-light("W_Fill", 'AREA', (WX - 1, WY - 3, GZ + 2.4), 400, (1.0, 0.85, 0.65), W, size=3.0, rot=(R_(60), 0, 0))
+light("W_Fill", 'AREA', (WX - 1, WY - 3, GZ + 2.4), 900, (1.0, 0.85, 0.65), W, size=3.0, rot=(R_(60), 0, 0))
 
 # ================================================================== MUSEUM (x = 300)
 MU = "Museum"; MX = 300.0
@@ -433,7 +447,7 @@ lg2.location = (LX + 1.6, -0.6 - 0.201, 0.25); lg2.scale = (0.6, 0.6 * asp, 1)
 # monitor on an arm, facing the scientist's side and the camera
 MON = B("L_Monitor", (0.62, 0.04, 0.40), (LX + 0.75, 0.05, BENCH_Z + 0.48), M_CASE, LB, bevel=0.01, rot=(0, 0, R_(-25)))
 SCR = bpy.data.objects.new("L_Screen", bpy.data.meshes.new("Screen")); col(LB).objects.link(SCR)
-bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5, calc_uvs=True); bm.to_mesh(SCR.data); bm.free()
+bm = bmesh.new(); bm.loops.layers.uv.new("UVMap"); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5, calc_uvs=True); bm.to_mesh(SCR.data); bm.free()
 SCR.data.materials.append(M_SCREEN); SCR.parent = MON; SCR.location = (0, -0.0205, 0); SCR.rotation_euler = (R_(90), 0, 0); SCR.scale = (1.14, 0.72, 1)
 C("L_MonStand", 0.03, 0.45, (LX + 0.75, 0.05, BENCH_Z + 0.22), M_DARKMETAL, LB)
 for i in range(3):
@@ -447,9 +461,11 @@ S = "Space"; SX = 2000.0
 METEOR.location = (SX, 0, 0)
 # cut one face flat and give it the polished, etched Widmanstaetten face
 bm = bmesh.new(); bm.from_mesh(METEOR.data)
+bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4)
 res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, -0.22, 0)), plane_no=Vector((0, -1, 0)), clear_outer=True)
-edges = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
-ff = bmesh.ops.contextual_create(bm, geom=edges) if edges else {"faces": []}
+bnd = [e for e in bm.edges if e.is_boundary]
+ff = bmesh.ops.holes_fill(bm, edges=bnd, sides=0)
+print("METEOR cut faces", len(ff.get("faces", [])), "boundary edges", len(bnd))
 METEOR.data.materials.append(M_WIDMAN)
 for f_ in ff.get("faces", []): f_.material_index = len(METEOR.data.materials) - 1; f_.smooth = False
 bm.to_mesh(METEOR.data); bm.free()
