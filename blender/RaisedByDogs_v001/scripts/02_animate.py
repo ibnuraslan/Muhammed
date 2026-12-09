@@ -81,6 +81,24 @@ if mixn:
         up.default_value = (*c, 1); up.keyframe_insert("default_value", frame=f)
     set_interp(JM.node_tree, 'CONSTANT') if False else None
 
+nt_ = JM.node_tree; P_ = [n for n in nt_.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+if P_.inputs["Base Color"].is_linked:
+    src_ = P_.inputs["Base Color"].links[0].from_socket
+    tc_ = nt_.nodes.new("ShaderNodeTexCoord"); nz_ = nt_.nodes.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 9.0; nz_.inputs["Detail"].default_value = 6
+    nt_.links.new(tc_.outputs["Object"], nz_.inputs["Vector"])
+    cr_ = nt_.nodes.new("ShaderNodeValToRGB"); cr_.color_ramp.elements[0].position = 0.45; cr_.color_ramp.elements[1].position = 0.62
+    nt_.links.new(nz_.outputs["Fac"], cr_.inputs["Fac"])
+    rag = nt_.nodes.new("ShaderNodeMath"); rag.operation = 'MULTIPLY'; rag.name = "RAG"; rag.inputs[1].default_value = 0.0
+    nt_.links.new(cr_.outputs["Color"], rag.inputs[0])
+    mx_ = nt_.nodes.new("ShaderNodeMix"); mx_.data_type = 'RGBA'; mx_.inputs['B'].default_value = (0.42, 0.36, 0.26, 1)
+    nt_.links.new(rag.outputs[0], mx_.inputs['Factor']); nt_.links.new(src_, mx_.inputs['A']); nt_.links.new(mx_.outputs['Result'], P_.inputs["Base Color"])
+    for f, v in ((1, 0.75), (T1 - 1, 0.75), (T1, 0.0), (GROW0, 0.0), (GROW1, 0.75)):
+        rag.inputs[1].default_value = v; rag.inputs[1].keyframe_insert("default_value", frame=f)
+    for fc in iter_fcurves(nt_.animation_data.action):
+        for kp in fc.keyframe_points:
+            if int(kp.co.x) == T1 - 1: kp.interpolation = 'CONSTANT'
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.3
+
 def face(f, rig=GIRL, smile=0.0, jaw=0.0, brow=0.0, squint=0.0):
     key_face(rig, f, smile=smile, jaw=jaw, brow=brow, squint=squint)
 def bark_face(f0, f1, n=3, rig=GIRL, open_=0.95):
@@ -167,8 +185,8 @@ DM = O["SkyDome"].data.materials[0].node_tree; DR = DM.nodes["DOMERAMP"]; DEM = 
 SUN, MOON, KF, FK = O["Sun"], O["Moon"], O["KennelFill"], O["FaceKey"]
 GM = O["Ground"].data.materials[0].node_tree; SNOW = GM.nodes["SNOW"]
 ERA = {   # dome low, dome high, amb colour, amb strength, sun, moon, kennel fill
-    "night":  ((0.10, 0.20, 0.55), (0.02, 0.05, 0.22), (0.35, 0.48, 1.0), 0.35, 0.0, 1.6, 30.0),
-    "blizz":  ((0.18, 0.30, 0.62), (0.05, 0.10, 0.32), (0.45, 0.58, 1.0), 0.45, 0.0, 1.4, 18.0),
+    "night":  ((0.10, 0.20, 0.55), (0.02, 0.05, 0.22), (0.35, 0.48, 1.0), 0.40, 0.0, 2.6, 30.0),
+    "blizz":  ((0.18, 0.30, 0.62), (0.05, 0.10, 0.32), (0.45, 0.58, 1.0), 0.50, 0.0, 2.3, 22.0),
     "morning": ((0.95, 0.75, 0.55), (0.25, 0.55, 0.95), (0.8, 0.85, 1.0), 0.7, 2.2, 0.0, 10.0),
     "day":    ((0.80, 0.93, 1.0), (0.08, 0.45, 0.98), (0.75, 0.85, 1.0), 0.85, 3.6, 0.0, 6.0),
     "dusk":   ((1.0, 0.55, 0.30), (0.20, 0.18, 0.55), (0.85, 0.6, 0.6), 0.55, 1.2, 0.3, 14.0),
@@ -304,18 +322,18 @@ quad_pose(F_IN1 + 10, Vector((0.55, 1.62, 0)), 40.0, hip_h=0.33, pitch=72, head_
 curl(F_LIE, LIE_P, LIE_YAW)
 for i, f in enumerate(range(F_LIE + 24, WF(29) + 1, 24)): curl(f, LIE_P, LIE_YAW, breathe=0.008 * (i % 2))
 face(F_IN1, smile=-0.2, jaw=0.08, brow=0.8, squint=0.2); face(F_LIE + 30, smile=0.1, jaw=0.02, brow=0.3)
-eyes_closed(GIRL, F_LIE + 50, WF(29) + 30, ramp=14)
+eyes_closed(GIRL, F_LIE + 30, WF(28) + 14, ramp=12)
 
 # ================================================================== B3: she stays (morning), the time-lapse of five years
-F_WAKE = WF(29) + 30
+F_WAKE = WF(28) + 4
 era(WF(28) - 20, "blizz"); era(WF(28) + 40, "morning"); sun_dir(WF(28), 8, 100)
-curl(F_WAKE + 30, LIE_P, LIE_YAW, head_lift=14)
-face(F_WAKE + 30, smile=0.0, jaw=0.0, brow=0.2)
-F_OUT0 = WF(31) - 10; F_OUT1 = WF(33) + 10
+curl(F_WAKE + 16, LIE_P, LIE_YAW, head_lift=14)
+face(F_WAKE + 16, smile=0.0, jaw=0.0, brow=0.2)
+F_OUT0 = WF(31) + 6; F_OUT1 = WF(33) + 24
 quad_pose(F_OUT0, Vector((0.62, 1.60, 0)), 0.0, hip_h=0.34, pitch=76, head_pitch=-45)
 dog_hold(DB, "Sit", ACT["Sit"].frame_range[1], WF(28) + 40, F_OUT0 + 20)
-for d in (DF, DW, DBr): dog_vis(d, WF(32), True)
-p_b3 = [(F_OUT0 + 2, (0.66, 1.55)), (F_OUT1, (0.72, -0.60)), (WF(36), (2.6, -2.2)), (WF(38), (1.0, -4.2)), (WF(40) + 10, (-1.4, -3.7)),
+for d in (DF, DW, DBr): dog_vis(d, F_OUT1, True)
+p_b3 = [(F_OUT0 + 2, (0.66, 1.55)), (F_OUT1, (0.72, -0.60)), (WF(38), (1.9, -2.0)), (WF(40), (1.0, -4.0)), (WF(40) + 36, (-1.4, -3.7)),
         (WF(41) - 6, (-1.2, -2.4))]
 g3x = pchip([(f, p[0]) for f, p in p_b3]); g3y = pchip([(f, p[1]) for f, p in p_b3])
 path_b3 = lambda f: Vector((g3x(f), g3y(f), 0))
@@ -331,9 +349,9 @@ def follow(dog, off_back, off_side, f0, f1, clip="Run", speed=1.0):
         pts.append((f, (p.x, p.y)))
     dog_path(dog, pts); dog_clip(dog, clip, f0, f1, speed=speed)
 follow(DB, 0.9, 0.5, F_OUT0 + 40, WF(41) - 6, clip="Walkl", speed=1.6)
-follow(DF, 0.6, -0.7, WF(32), WF(41) - 6, clip="Walkl", speed=1.6)
-follow(DBr, 1.6, -0.1, WF(32), WF(41) - 6, clip="Walkl", speed=1.6)
-follow(DW, 2.2, 0.6, WF(32), WF(41) - 6, clip="Walkl", speed=1.6)
+follow(DF, 0.6, -0.7, F_OUT1, WF(41) - 6, clip="Walkl", speed=1.6)
+follow(DBr, 1.6, -0.1, F_OUT1, WF(41) - 6, clip="Walkl", speed=1.6)
+follow(DW, 2.2, 0.6, F_OUT1, WF(41) - 6, clip="Walkl", speed=1.6)
 # seasons: snow melts -> green summer -> orange autumn -> bare -> snow, twice; the sun swings round fast
 LEAVES = [o for o in O if o.name.startswith("SeasonLeaves")]
 LEAF_T = []
@@ -378,9 +396,9 @@ era(WF(41), "day")
 G4 = Vector((-1.2, -2.4, 0)); Y4 = -25.0
 F4 = WF(41)
 D4 = Vector((-2.0, -2.15, 0))
-dog_path(DF, [(WF(41) - 6, (D4.x + 0.3, D4.y - 0.3)), (F4 + 30, (D4.x, D4.y)), (WF(56), (D4.x, D4.y))], yaw_override=lambda f: -10.0)
+dog_path(DF, [(WF(41) - 6, (D4.x + 0.3, D4.y - 0.3)), (F4 + 30, (D4.x, D4.y)), (WF(55), (D4.x, D4.y))], yaw_override=lambda f: -10.0)
 dog_clip(DF, "IDdle", WF(41) - 6, WF(43)); dog_clip(DF, "Bark", WF(43), WF(46) + 10); dog_clip(DF, "Eat", WF(48), WF(52))
-dog_clip(DF, "IDdle", WF(52), WF(56))
+dog_clip(DF, "IDdle", WF(52), WF(55))
 for d, p, yw in ((DB, (0.9, -1.3), -110), (DBr, (-2.9, -1.2), 40), (DW, (1.6, -2.2), -100)):
     dog_path(d, [(WF(41) - 6, p), (WF(56), (p[0] + 0.2, p[1]))], yaw_override=lambda f, yw=yw: yw)
     dog_clip(d, "IDdle", WF(41) - 6, WF(56), start_at=random.random() * 0.5)
@@ -403,8 +421,8 @@ F_SH = WF(53)
 for i, f in enumerate(range(F_SH, F_SH + 42, 5)):
     quad_pose(f, G4, Y4, head_pitch=-58, head_yaw=(28 if i % 2 else -28) * (1 - i / 10), head_roll=(18 if i % 2 else -18) * (1 - i / 10))
 quad_pose(F_SH + 48, G4, Y4, head_pitch=-60, head_yaw=0)
-growl_face(F_SH + 50, WF(56) + 20)
-girl_hold(F_SH + 60, WF(56) + 20, G4, Y4, step=20, head_pitch=-62)
+growl_face(F_SH + 46, WF(55) + 2)
+girl_hold(F_SH + 54, WF(55), G4, Y4, step=12, head_pitch=-62)
 blinks(GIRL, [F4 + 20, WF(48), WF(55)])
 
 # ================================================================== B5: eating like them, panting, licking, no words
@@ -413,13 +431,13 @@ B2P = Vector((-0.55, -2.95, 0)); O["Bowl2"].location = B2P
 B1P = Vector((-1.15, -3.05, 0)); O["Bowl1"].location = B1P
 for k in [o for o in O if o.name.startswith("Kib_Bowl")]:
     pass
-F5 = WF(56)
+F5 = WF(55) + 2
 G5 = Vector((B2P.x, B2P.y + 0.56, 0)); Y5 = 0.0
 p_b5 = [(F5, (G4.x, G4.y)), (WF(58) - 10, (G5.x, G5.y))]
 g5x = pchip([(f, p[0]) for f, p in p_b5]); g5y = pchip([(f, p[1]) for f, p in p_b5])
 crawl(lambda f: Vector((g5x(f), g5y(f), 0)), lambda f: Y4 + (Y5 - Y4) * smooth((f - F5) / (WF(58) - 10 - F5)), F5 + 2, WF(58) - 10, stride=0.38, hip_h=0.35, pitch=76, head_pitch=-50)
-dog_path(DF, [(WF(56), (D4.x, D4.y)), (WF(58) - 10, (B1P.x, B1P.y + 0.55)), (WF(64), (B1P.x, B1P.y + 0.55))])
-dog_clip(DF, "Walkl", WF(56), WF(58) - 10); dog_clip(DF, "Eat", WF(58) - 10, WF(61)); dog_clip(DF, "IDdle", WF(61), WF(66))
+dog_path(DF, [(WF(55), (D4.x, D4.y)), (WF(58) - 10, (B1P.x, B1P.y + 0.55)), (WF(64), (B1P.x, B1P.y + 0.55))])
+dog_clip(DF, "Walkl", WF(55), WF(58) - 10); dog_clip(DF, "Eat", WF(58) - 10, WF(61)); dog_clip(DF, "IDdle", WF(61), WF(66))
 # face in the bowl (no hands): hands flat either side of the bowl, head down, eating bobs
 F_EAT0, F_EAT1 = WF(58), WF(61) - 8
 HW = {"L": Vector((B2P.x + 0.20, B2P.y + 0.12, 0)), "R": Vector((B2P.x - 0.20, B2P.y + 0.12, 0))}
@@ -485,8 +503,8 @@ quad_pose(WF(72) - 4, G5, Y5, head_pitch=-60, head_yaw=-8)
 quad_pose(WF(72) + 8, G5, Y5, head_pitch=-62, head_yaw=-45)
 face(WF(72) + 8, brow=0.9, jaw=0.2, squint=0.0)
 # rescuers: out by the van's side, through the gate, toward her
-for r in (R1, R2): rig_vis(r, 1, False); rig_vis(r, WF(72) - 30, True); rig_vis(r, T2, False)
-FR0 = WF(73); FR1 = WF(77)
+for r in (R1, R2): rig_vis(r, 1, False); rig_vis(r, WF(72) + 6, True); rig_vis(r, T2, False)
+FR0 = WF(72) + 14; FR1 = WF(80) - 8
 r1a, r1b = Vector((3.9, -6.7, 0)), Vector((-0.05, -4.1, 0))
 r2a, r2b = Vector((4.6, -6.95, 0)), Vector((1.0, -4.55, 0))
 def walk_line(H, ctrl, a, b, f0, f1, end_yaw=None):
@@ -525,7 +543,7 @@ owner_switch(FL1, FR0 - 21, R1, "wrist.R")
 FLB.data.energy = 0; FLB.data.keyframe_insert("energy", frame=FR0 - 22); FLB.data.energy = 700; FLB.data.keyframe_insert("energy", frame=FR0 - 20)
 FLB.data.keyframe_insert("energy", frame=T2 - 1); FLB.data.energy = 0; FLB.data.keyframe_insert("energy", frame=T2)
 # Rescuer 1 reaches out an open left hand ("take her away")
-F_RE0 = WF(77) - 10
+F_RE0 = FR1 - 6
 def reach(f, amt):
     fs(f); sh = Wh(R1, "upperarm01.L"); tgt = Wh(GIRL, "head")
     d = (tgt - sh); d.z = 0; d.normalize()
@@ -533,7 +551,7 @@ def reach(f, amt):
     apply_pose(R1, "L", "relaxed" if amt < 0.5 else "open_alarm", f)
     place_hand(R1, "L", f, P + d * 0.05, Vector((0, 0, -1)).lerp(-d + Vector((0, 0, -0.5)), amt).normalized(), (d + Vector((0, 0, -0.6))).lerp(d, amt).normalized(), skin=0.0)
     key_pole(C1, "L", f, sh + Vector((0, 0, -0.35)) + Vector((-d.y, d.x, 0)) * 0.3 - d * 0.3, kind="elbow")
-for f, amt in ((F_RE0, 0.0), (F_RE0 + 20, 0.7), (F_RE0 + 36, 1.0), (WF(83), 1.0)):
+for f, amt in ((F_RE0, 0.0), (F_RE0 + 16, 0.7), (F_RE0 + 28, 1.0), (WF(83) - 8, 1.0)):
     reach(f, amt)
 # the ring of dogs: they rush in and face out, barking, teeth bared; the black dog lunges at Rescuer 1
 F_D0 = WF(80); F_D1 = WF(82)
@@ -712,6 +730,40 @@ GIRL["staged"] = True
 quat_continuity(GIRL); quat_continuity(R1); quat_continuity(R2)
 for d in DOGS.values(): quat_continuity(d)
 sc["LOG"] = "\n".join(LOG[-400:])
+# ================================================================== SFX events (synthesised bed, scripts/sfx.py), seconds from frame 1
+SFX = []
+def sfx(f, k, g=0.5, **kw): SFX.append(dict(t=round((f - 1) / 60.0, 3), k=k, g=g, **kw))
+sfx(1, "wind", 0.25, d=(T1 - 1) / 60); sfx(T1, "wind", 0.45, d=(WF(28) - T1) / 60, p=1.3)
+for f in (2, 24, 47): sfx(f, "bark", 0.8, p=1.35)                       # the girl's barks (higher, smaller voice)
+for f in (8, 30, 58, 90, 112): sfx(f, "bark", 0.55, p=0.95, pan=-0.4)   # the black dog
+for f in (16, 44, 76, 104, 134): sfx(f, "bark", 0.5, p=0.85, pan=0.4)   # the brindle
+sfx(72, "growl", 0.6, d=1.4, p=1.3); sfx(WF(6) - 4, "bark", 0.8, p=1.35); sfx(WF(6) + 10, "bark", 0.7, p=1.35)
+sfx(WF(7) + 16, "growl", 0.6, d=(T1 - WF(7) - 20) / 60, p=1.3)
+sfx(110, "paws", 0.35, d=2.5); sfx(300, "bark", 0.4, p=0.9, pan=-0.6); sfx(330, "bark", 0.4, p=1.05, pan=0.6)
+sfx(T1 - 8, "whoosh", 0.6, d=0.45); sfx(T2 - 8, "whoosh", 0.6, d=0.45)
+for f in range(T1 + 10, F_WALK1, 26): sfx(f, "step_snow", 0.45, p=0.9)
+sfx(F_IN0, "paws", 0.3, d=(F_IN1 - F_IN0) / 60, p=0.8); sfx(F_LIE + 10, "whimper", 0.35, p=1.4); sfx(F_LIE + 40, "breath", 0.25, d=1.2)
+sfx(F_OUT0, "paws", 0.3, d=(F_OUT1 - F_OUT0) / 60, p=0.8); sfx(F_OUT1, "paws", 0.4, d=(WF(41) - F_OUT1) / 60, p=1.1)
+sfx(TL0, "wind", 0.2, d=(TL1 - TL0) / 60, p=0.8)
+for f in (WF(43) + 2, WF(43) + 22, WF(44) + 10): sfx(f, "bark", 0.65, p=0.9, pan=-0.3)
+for f in (WF(45) + 6, WF(46) + 4, WF(47) + 2): sfx(f, "bark", 0.7, p=1.35)
+sfx(WF(49), "sniff", 0.5, d=0.8, p=1.1); sfx(F_SH, "paws", 0.2, d=0.6, p=1.5); sfx(F_SH + 46, "growl", 0.6, d=(WF(55) - F_SH - 44) / 60, p=1.3)
+sfx(F5, "paws", 0.3, d=(WF(58) - F5) / 60, p=0.9); sfx(F_EAT0, "crunch_bowl", 0.5, d=(F_EAT1 - F_EAT0) / 60)
+sfx(WF(58), "crunch_bowl", 0.3, d=1.0, pan=-0.4); sfx(F_P0, "pant", 0.55, d=(F_L0 - F_P0) / 60, p=1.25); sfx(F_P0 + 10, "pant", 0.35, d=1.2, p=0.85, pan=-0.4)
+sfx(F_L0 + 26, "breath", 0.3, d=0.9, p=1.4)
+for f in (F_S0 + 10, F_S0 + 40, F_S0 + 70): sfx(f, "whimper", 0.3, d=0.4, p=1.2)
+sfx(WF(70) + 10, "growl", 0.5, d=(WF(72) - WF(70) - 14) / 60, p=1.3)
+sfx(WF(66), "engine", 0.45, d=(WF(72) + 50 - WF(66)) / 60); sfx(WF(72) + 46, "thud", 0.5, p=1.3); sfx(WF(72) + 56, "thud", 0.45, p=1.2)
+sfx(WF(72), "wind", 0.25, d=(T2 - WF(72)) / 60)
+for f in range(FR0, FR1, 24): sfx(f, "step_snow", 0.4); sfx(f + 12, "step_snow", 0.35, p=1.1)
+sfx(F_D0, "paws", 0.5, d=0.7, p=1.2)
+for i, f in enumerate(range(F_D0 + 30, WF(85), 13)): sfx(f, "bark", 0.6, p=(0.85, 1.0, 0.9, 1.08)[i % 4], pan=(-0.5, 0.5, -0.2, 0.3)[i % 4])
+sfx(F_LG + 18, "bark", 0.9, d=0.4, p=0.7); sfx(F_LG + 10, "growl", 0.5, d=1.2, p=0.8); sfx(WF(80), "growl", 0.4, d=1.5, p=1.3)
+sfx(F_REL - 2, "whoosh", 0.5, d=0.35); sfx(F_LAND, "thud", 0.6); sfx(F_LAND - 4, "paws", 0.5, d=1.2, p=1.1)
+sfx(F_LAND + 50, "crunch_bowl", 0.25, d=1.5, pan=-0.6)
+sfx(WF(97), "sniff", 0.5, d=0.8, p=1.2)
+sfx(WF(106), "sniff", 0.45, d=0.7, p=1.2); sfx(WF(109) + 20, "sniff", 0.5, d=0.9, p=1.2)
+json.dump(sorted(SFX, key=lambda e: e["t"]), open(os.path.join(os.path.dirname(HERE), "review", "sfx_events.json"), "w"), indent=0)
 exec(open(HERE + "/02c_camera.py").read())
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("ANIM_OK", OUT)

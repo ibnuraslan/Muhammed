@@ -125,7 +125,7 @@ if __name__ == "__main__":
     L = np.zeros(N); R = np.zeros(N)
     for e in EV:
         g = GEN[e["k"]]; kw = {}
-        if "d" in e: kw["d"] = e["d"]
+        if "d" in e: kw["d"] = max(0.15, e["d"])
         if "p" in e: kw["p"] = e["p"]
         s = g(**kw) * e.get("g", 0.5); i = int(e["t"] * SR)
         if i >= N: continue

@@ -49,20 +49,20 @@ KEYS = [  # frame, camera position, aim (callable), lens
     # B3: morning, she gets up; out through the door ahead of her, crane up into the time-lapse, land in the last winter
     (F_WAKE, (0.95, 1.42, 0.24), HEAD(0.0), 32),
     (F_OUT0, (0.80, 0.98, 0.44), HEAD(0.0), 24),
-    (F_OUT1 - 20, (0.73, -0.30, 0.50), HEAD(0.0), 22),
-    (WF(34), (1.6, -2.6, 1.6), MIX(HEAD(0.0), PT((0.4, -2.2, 0.3)), 0.5), 22),
-    (WF(36), (3.6, -5.8, 2.6), MIX(HEAD(0.0), PT((1.2, -2.6, 0.2)), 0.6), 24),
-    (WF(38), (-1.6, -5.2, 2.4), MIX(HEAD(0.0), PT((0.0, -3.0, 0.2)), 0.6), 24),
-    (WF(40), (-4.2, -5.0, 2.0), MIX(HEAD(0.0), PT((-0.8, -2.8, 0.3)), 0.5), 24),
+    (F_OUT1 - 28, (0.73, -0.30, 0.50), HEAD(0.0), 22),
+    (F_OUT1 + 14, (1.6, -2.6, 1.6), MIX(HEAD(0.0), PT((0.4, -2.2, 0.3)), 0.5), 22),
+    (WF(38) + 6, (3.6, -5.2, 2.6), MIX(HEAD(0.0), PT((1.2, -2.6, 0.2)), 0.6), 24),
+    (WF(40) + 4, (-1.6, -5.2, 2.4), MIX(HEAD(0.0), PT((0.0, -3.0, 0.2)), 0.6), 24),
+    (WF(40) + 36, (-3.4, -4.8, 1.6), MIX(HEAD(0.0), PT((-0.8, -2.8, 0.3)), 0.5), 24),
     (WF(41) - 6, (-2.75, -4.05, 0.72), HEAD(0.0), 28),
     # B4: orbit girl + fawn dog, push in on "normal child"
     (WF(43), (-2.35, -4.45, 0.62), MIX(HEAD(0.0), DOGHEAD(DOGS["DogFawn"]), 0.5), 28),
     (WF(46), (-1.30, -4.55, 0.55), MIX(HEAD(0.0), DOGHEAD(DOGS["DogFawn"]), 0.5), 28),
     (WF(50), (-0.35, -4.10, 0.50), MIX(HEAD(0.0), DOGHEAD(DOGS["DogFawn"]), 0.5), 28),
     (WF(53), (-1.50, -3.55, 0.46), HEAD(0.0), 35),
-    (WF(56), (-1.62, -3.38, 0.42), HEAD(0.0), 45),
+    (WF(55), (-1.62, -3.38, 0.42), HEAD(0.0), 45),
     # B5: low on the bowls, up to her face, the lick, the failed words; light goes to dusk
-    (WF(57), (-0.25, -3.95, 0.30), PT((-0.6, -2.95, 0.06)), 40),
+    (WF(57) + 8, (-0.25, -3.95, 0.30), PT((-0.6, -2.95, 0.06)), 40),
     (WF(59), (0.15, -3.05, 0.16), MIX(PT((-0.55, -2.95, 0.05)), HEAD(0.0), 0.5), 40),
     (WF(61), (-0.20, -3.40, 0.38), HEAD(0.0), 40),
     (WF(63), (0.08, -3.25, 0.42), HEAD(-0.02), 40),
@@ -70,12 +70,12 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (WF(71), (-0.42, -3.25, 0.44), HEAD(0.0), 50),
     # B6: headlights; whip to the van, track the logo door; the rescuers; low between the dogs; slow lunge
     (WF(72) + 6, (-0.25, -3.30, 0.46), HEAD(0.0), 45),
-    (WF(73) + 2, (0.9, -4.2, 0.9), PT((LOGO.x - 1.0, LOGO.y, LOGO.z)), 32),
-    (WF(74), (5.6, -5.15, 1.30), PT((LOGO.x, LOGO.y, LOGO.z)), 35),
-    (WF(77) - 4, (7.2, -5.05, 1.30), PT((LOGO.x, LOGO.y, LOGO.z)), 35),
-    (WF(79), (3.0, -5.3, 1.85), MIX(HEAD(0.1, rig=R1), HEAD(0.0), 0.4), 26),
-    (WF(80) + 10, (0.2, -5.4, 2.0), PT((-0.5, -2.6, 0.3)), 24),
-    (WF(81) + 6, (-1.9, -4.6, 0.95), PT((-0.5, -2.6, 0.30)), 24),
+    (WF(72) + 18, (0.9, -4.2, 0.9), PT((LOGO.x - 1.0, LOGO.y, LOGO.z)), 32),
+    (WF(72) + 34, (5.6, -5.15, 1.30), PT((LOGO.x, LOGO.y, LOGO.z)), 35),
+    (WF(72) + 134, (7.2, -5.05, 1.30), PT((LOGO.x, LOGO.y, LOGO.z)), 35),
+    (WF(80) - 14, (3.0, -5.3, 1.85), MIX(HEAD(0.1, rig=R1), HEAD(0.0), 0.4), 26),
+    (WF(81) + 4, (0.2, -5.4, 2.0), PT((-0.5, -2.6, 0.3)), 24),
+    (WF(82) + 6, (-1.9, -4.6, 0.95), PT((-0.5, -2.6, 0.30)), 24),
     (WF(83), (-1.65, -4.05, 0.45), MIX(PT((-0.5, -2.7, 0.3)), DOGHEAD(DOGS["DogBlack"]), 0.5), 24),
     (WF(85), (-1.55, -3.75, 0.55), MIX(HEAD(0.0), DOGHEAD(DOGS["DogBlack"]), 0.4), 24),
     # B7: the throw, the arc, the pack runs; back to the girl and the offered hand
@@ -109,6 +109,7 @@ for seg in SEGS:
     for f in range(f0, f1 + 1):
         CAM.location = (px(f), py(f), pz(f)); CAM.keyframe_insert("location", frame=f)
         CAMD.lens = pl(f); CAMD.keyframe_insert("lens", frame=f)
+        CAMD.dof.aperture_fstop = 4.0 if pl(f) >= 38 else 8.0; CAMD.dof.keyframe_insert("aperture_fstop", frame=f)
     # aim: blend between consecutive key targets, each evaluated at the current frame
     for f in list(range(f0, f1 + 1, 2)) + [f1]:
         i = max(j for j in range(len(seg)) if seg[j][0] <= f)
