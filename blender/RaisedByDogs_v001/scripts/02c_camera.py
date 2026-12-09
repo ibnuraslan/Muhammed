@@ -1,0 +1,154 @@
+# RaisedByDogs v001: the ONE camera (exec'd at the end of 02_animate.py; uses its names).
+# Position: PCHIP through keyed framings (monotone, no overshoot). Aim: a Track To empty with world up (level horizon);
+# the aim point blends between per-key targets that may follow a moving subject (evaluated per frame).
+# Scene changes (T1, T2) happen at the peak of a white flash from a light that fills the frame; the jump is hidden there.
+CAMD = bpy.data.cameras.new("Cam"); CAM = bpy.data.objects.new("Cam", CAMD); sc.collection.objects.link(CAM); sc.camera = CAM
+CAMD.sensor_fit = 'AUTO'; CAMD.clip_start = 0.03; CAMD.clip_end = 400
+TGT = bpy.data.objects.new("CamTarget", None); sc.collection.objects.link(TGT)
+tc = CAM.constraints.new('TRACK_TO'); tc.target = TGT; tc.track_axis = 'TRACK_NEGATIVE_Z'; tc.up_axis = 'UP_Y'
+CAMD.dof.use_dof = True; CAMD.dof.focus_object = TGT; CAMD.dof.aperture_fstop = 8.0
+
+def HEAD(dz=0.0, dx=0.0, dy=0.0, rig=None):
+    rg = rig or GIRL
+    def t(f):
+        return (Wh(rg, "head") + Wh(rg, "neck01")) * 0.5 + Vector((dx, dy, dz))
+    return t
+def DOGHEAD(dog, dz=0.0):
+    def t(f):
+        return dog.matrix_world @ dog.pose.bones["Head_M_026"].head + Vector((0, 0, dz))
+    return t
+def MIX(a, b, u):
+    def t(f): return a(f).lerp(b(f), u)
+    return t
+def PT(p):
+    p = Vector(p); return lambda f: p
+def OBJ(o, dz=0.0):
+    return lambda f: o.matrix_world.translation + Vector((0, 0, dz))
+
+LOGO = Vector(sc["LOGO_VAN"])
+KEYS = [  # frame, camera position, aim (callable), lens
+    # B1: inside the kennel door, she lunges at us; we back out through the door hole, drop low, orbit her
+    (1, (0.70, 1.05, 0.50), HEAD(0.02), 22),
+    (40, (0.70, 0.82, 0.47), HEAD(0.0), 22),
+    (95, (0.72, 0.15, 0.44), HEAD(0.0), 22),
+    (150, (0.95, -1.15, 0.40), HEAD(0.0), 21),
+    (210, (1.95, -2.15, 0.36), HEAD(0.0), 24),
+    (270, (1.25, -3.15, 0.32), HEAD(0.0), 26),
+    (T1 - 10, (-0.35, -3.30, 0.34), HEAD(0.02), 26),
+    (T1 - 1, (-0.60, -3.25, 0.36), HEAD(0.02), 26),
+    # B2: the blizzard, years earlier; tracking beside her, then in through the door hole behind her
+    (T1, (1.75, -2.10, 0.78), HEAD(0.0), 35),
+    (F_WALK1 - 30, (1.45, -1.95, 0.70), HEAD(0.0), 30),
+    (F_IN0, (1.55, -1.45, 0.52), HEAD(0.0), 28),
+    (WF(21), (0.82, -0.98, 0.46), HEAD(0.0), 26),
+    (WF(23) - 10, (0.71, 0.05, 0.46), HEAD(0.0), 24),
+    (WF(25) - 10, (0.80, 0.95, 0.46), HEAD(0.0), 24),
+    (F_LIE, (1.05, 1.15, 0.40), HEAD(0.0), 30),
+    (WF(28), (1.00, 1.22, 0.34), HEAD(0.0), 34),
+    # B3: morning, she gets up; out through the door ahead of her, crane up into the time-lapse, land in the last winter
+    (F_WAKE, (0.98, 1.20, 0.36), HEAD(0.0), 34),
+    (F_OUT0, (0.80, 0.98, 0.44), HEAD(0.0), 24),
+    (F_OUT1 - 20, (0.73, -0.30, 0.50), HEAD(0.0), 22),
+    (WF(34), (1.6, -2.6, 1.6), MIX(HEAD(0.0), PT((0.4, -2.2, 0.3)), 0.5), 22),
+    (WF(36), (3.8, -7.0, 4.6), PT((0.2, -2.2, 0.2)), 22),
+    (WF(38), (-2.4, -8.0, 4.2), PT((0.0, -2.4, 0.2)), 22),
+    (WF(40), (-4.2, -5.0, 2.0), MIX(HEAD(0.0), PT((-0.8, -2.8, 0.3)), 0.5), 24),
+    (WF(41) - 6, (-2.75, -4.05, 0.72), HEAD(0.0), 28),
+    # B4: orbit girl + fawn dog, push in on "normal child"
+    (WF(43), (-2.70, -3.95, 0.62), MIX(HEAD(0.0), DOGHEAD(DOGS["DogFawn"]), 0.5), 30),
+    (WF(46), (-1.20, -4.25, 0.55), MIX(HEAD(0.0), DOGHEAD(DOGS["DogFawn"]), 0.45), 30),
+    (WF(50), (0.15, -3.55, 0.55), MIX(HEAD(0.0), DOGHEAD(DOGS["DogFawn"]), 0.4), 30),
+    (WF(53), (-1.50, -3.55, 0.46), HEAD(0.0), 35),
+    (WF(56), (-1.62, -3.38, 0.42), HEAD(0.0), 45),
+    # B5: low on the bowls, up to her face, the lick, the failed words; light goes to dusk
+    (WF(57), (-0.25, -3.95, 0.30), PT((-0.6, -2.95, 0.06)), 40),
+    (WF(59), (0.15, -3.05, 0.16), MIX(PT((-0.55, -2.95, 0.05)), HEAD(0.0), 0.5), 40),
+    (WF(61), (-0.20, -3.40, 0.38), HEAD(0.0), 40),
+    (WF(63), (0.08, -3.25, 0.42), HEAD(-0.02), 40),
+    (WF(66), (-0.55, -3.30, 0.42), HEAD(0.0), 48),
+    (WF(71), (-0.42, -3.25, 0.44), HEAD(0.0), 50),
+    # B6: headlights; whip to the van, track the logo door; the rescuers; low between the dogs; slow lunge
+    (WF(72) + 6, (-0.25, -3.30, 0.46), HEAD(0.0), 45),
+    (WF(73) + 2, (0.9, -4.2, 0.9), PT((LOGO.x - 1.0, LOGO.y, LOGO.z)), 32),
+    (WF(74), (5.6, -5.15, 1.30), PT((LOGO.x, LOGO.y, LOGO.z)), 35),
+    (WF(77) - 4, (7.2, -5.05, 1.30), PT((LOGO.x, LOGO.y, LOGO.z)), 35),
+    (WF(79), (3.4, -6.2, 1.55), MIX(HEAD(0.1, rig=R1), HEAD(0.0), 0.4), 26),
+    (WF(81), (1.25, -4.35, 0.36), MIX(HEAD(0.0), DOGHEAD(DOGS["DogBlack"]), 0.4), 24),
+    (WF(83), (0.65, -3.95, 0.32), MIX(HEAD(0.0), DOGHEAD(DOGS["DogBlack"]), 0.6), 24),
+    (WF(85), (0.80, -3.55, 0.42), MIX(HEAD(0.0), DOGHEAD(DOGS["DogBlack"]), 0.4), 26),
+    # B7: the throw, the arc, the pack runs; back to the girl and the offered hand
+    (WF(87), (2.2, -4.6, 1.30), HEAD(-0.15, rig=R2), 28),
+    (F_REL, (1.6, -3.8, 1.20), OBJ(MEAT), 26),
+    (F_LAND, (-1.4, -2.9, 0.95), PT(LAND), 26),
+    (F_LAND + 50, (-2.1, -2.2, 0.75), PT((LAND.x + 0.3, LAND.y - 0.1, 0.3)), 26),
+    (WF(95), (1.25, -3.25, 0.60), MIX(HEAD(0.0), HEAD(-0.25, rig=R1), 0.5), 28),
+    (WF(97), (0.95, -3.05, 0.48), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.4), 30),
+    (T2 - 1, (0.85, -2.98, 0.45), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.35), 33),
+    # B8: the room: pull back to reveal, then a slow push-in on her face
+    (T2, (RX + 0.05, -0.30, 1.10), HEAD(0.0), 32),
+    (WF(103), (RX + 0.25, -1.95, 1.32), HEAD(-0.1), 30),
+    (WF(106), (RX - 0.10, -1.65, 1.20), HEAD(0.0), 34),
+    (END, (RX + 0.02, -0.80, 1.06), HEAD(0.0), 48),
+]
+KEYS.sort(key=lambda k: k[0])
+CUTS = [T1, T2]          # hidden jumps (inside the flashes)
+def segments():
+    segs = []; cur = []
+    for k in KEYS:
+        if k[0] in CUTS and cur: segs.append(cur); cur = []
+        cur.append(k)
+    segs.append(cur); return segs
+SEGS = segments()
+print("CAMERA segments", [(s[0][0], s[-1][0]) for s in SEGS])
+for seg in SEGS:
+    f0, f1 = seg[0][0], seg[-1][0]
+    px = pchip([(k[0], k[1][0]) for k in seg]); py = pchip([(k[0], k[1][1]) for k in seg]); pz = pchip([(k[0], k[1][2]) for k in seg])
+    pl = pchip([(k[0], k[3]) for k in seg])
+    for f in range(f0, f1 + 1):
+        CAM.location = (px(f), py(f), pz(f)); CAM.keyframe_insert("location", frame=f)
+        CAMD.lens = pl(f); CAMD.keyframe_insert("lens", frame=f)
+    # aim: blend between consecutive key targets, each evaluated at the current frame
+    for f in list(range(f0, f1 + 1, 2)) + [f1]:
+        i = max(j for j in range(len(seg)) if seg[j][0] <= f)
+        if i == len(seg) - 1: t = seg[i][2]
+        else:
+            a, b = seg[i], seg[i + 1]; u = smooth((f - a[0]) / max(1, b[0] - a[0]))
+            fs(f); t = MIX(a[2], b[2], u)
+        fs(f); TGT.location = t(f); TGT.keyframe_insert("location", frame=f)
+set_interp(CAM, 'LINEAR', "location"); set_interp(CAMD, 'LINEAR')
+for fc in iter_fcurves(TGT.animation_data.action):
+    for kp in fc.keyframe_points:
+        if int(kp.co.x) + 1 in CUTS or int(kp.co.x) in CUTS: kp.interpolation = 'CONSTANT'
+        else: kp.interpolation = 'LINEAR'
+for fc in iter_fcurves(CAM.animation_data.action):
+    for kp in fc.keyframe_points:
+        if int(kp.co.x) + 1 in CUTS: kp.interpolation = 'CONSTANT'
+
+# ---- the white flashes: an emissive card just in front of the lens (camera rays only)
+bpy.ops.mesh.primitive_plane_add(size=1); FLASH = bpy.context.active_object; FLASH.name = "FlashCard"
+FLASH.parent = CAM; FLASH.location = (0, 0, -0.05); FLASH.scale = (0.2, 0.2, 1)
+fm = bpy.data.materials.new("M_Flash"); fm.use_nodes = True; nt = fm.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
+em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.97, 0.9, 1); em.inputs["Strength"].default_value = 6.0
+tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader"); mx.name = "FLASHMIX"
+nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+FLASH.data.materials.append(fm)
+FLASH.visible_diffuse = FLASH.visible_glossy = FLASH.visible_shadow = FLASH.visible_transmission = False
+fi = mx.inputs["Fac"]
+fi.default_value = 0.0; fi.keyframe_insert("default_value", frame=1)
+for T in CUTS:
+    for f, v in ((T - 9, 0.0), (T - 3, 1.0), (T + 2, 1.0), (T + 10, 0.0)):
+        fi.default_value = v; fi.keyframe_insert("default_value", frame=f)
+
+# ---- a soft face key that rides with the camera on the night beats (keeps faces readable)
+FK.parent = CAM; FK.location = (0.35, 0.25, 0.1); FK.rotation_euler = (0, 0, 0)
+for f, e in ((1, 22.0), (T1, 18.0), (WF(28) + 40, 10.0), (WF(33), 0.0), (WF(70), 6.0), (WF(72), 22.0), (T2, 0.0)):
+    FK.data.energy = e; FK.data.keyframe_insert("energy", frame=f)
+
+# ---- falling snow follows the camera; on in the night / winter beats only
+SE = O["SnowEmitter"]
+for f in range(1, END + 1, 30):
+    fs(f); c = CAM.matrix_world.translation
+    SE.location = (c.x, c.y + 2.0, 6.0); SE.keyframe_insert("location", frame=f)
+for f, on in ((1, True), (WF(33), False), (WF(72) - 30, True), (T2, False)):
+    vis(SE, f, on)
+print("CAMERA_OK")
