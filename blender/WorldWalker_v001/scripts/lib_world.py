@@ -5,7 +5,7 @@
 # (as the approved rig helpers assume). Between sites WORLD turns about the planet centre while the rig is hidden.
 import math
 from mathutils import Vector, Matrix, Quaternion
-R = 40.0
+R = 60.0
 
 def nvec(lat, lon):
     la, lo = math.radians(lat), math.radians(lon)
@@ -93,10 +93,12 @@ def route_points(lift=0.03, step=0.35):
     for a, b in zip(pts, pts[1:]): arc.append(arc[-1] + (b - a).length)
     return pts, arc, site_start
 
+HOME_XY = (0.5, 11.0)      # the house, Europe-site local: on the horizon ahead of him
 def home_points(lift=0.03, step=0.35):
-    pts = [L("EUROPE", 0.0, 0.0, lift)]
-    ctrl = [pts[0]] + [nvec(*w) * R for w in HOME_LEG] + [nvec(*HOME_PT) * R]
-    for a, b in zip(ctrl, ctrl[1:]):
-        a_ = Vector(a).normalized(); b_ = Vector(b).normalized(); ang = a_.angle(b_); n = max(1, int(ang * R / step))
-        for i in range(1, n + 1): pts.append(slerp_v(a_, b_, i / n) * (R + lift))
+    """the last stretch: from his feet at the Europe tip to the house door, gently curving"""
+    pts = []
+    n = int(11.5 / step)
+    for i in range(n + 1):
+        u = i / n; y = u * (HOME_XY[1] - 1.2); x = HOME_XY[0] * u * u + 0.35 * math.sin(math.pi * u)
+        pts.append(L("EUROPE", x, y, lift))
     return pts

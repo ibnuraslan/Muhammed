@@ -151,7 +151,7 @@ def curve_obj(name, pts, radius, m):
 m_line = bpy.data.materials.new("M_RouteLine"); nt, out = nodes(m_line)
 em = N(nt, "ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.03, 0.02, 1); em.inputs["Strength"].default_value = 9.0
 pb_ = N(nt, "ShaderNodeBsdfPrincipled"); pb_.inputs["Base Color"].default_value = (1.0, 0.05, 0.02, 1)
-pb_.inputs["Emission Color"].default_value = (1.0, 0.06, 0.02, 1); pb_.inputs["Emission Strength"].default_value = 6.0
+pb_.inputs["Emission Color"].default_value = (1.0, 0.012, 0.004, 1); pb_.inputs["Emission Strength"].default_value = 2.6; pb_.name = "LineBSDF"
 lk(nt, pb_.outputs[0], out.inputs["Surface"])
 RPTS, RARC, RSTART = route_points(lift=0.035)
 LINE = curve_obj("RouteLine", RPTS, 0.045, m_line)
@@ -177,13 +177,6 @@ for n in m_ghost.node_tree.nodes:
     if n.type == 'MATH' and n.operation == 'MULTIPLY' and n.inputs[1].default_value == 1.0: n.inputs[1].default_value = GARC[-1] / 0.6
 GHOST.data.bevel_factor_mapping_end = 'SPLINE'
 sc["GHOST_LEN"] = GARC[-1]
-# the last stretch home (remaining after Europe), dashed, always on from B8
-HPTS = home_points(lift=0.035)
-HOMEL = curve_obj("HomeLine", HPTS, 0.03, m_ghost.copy())
-HLEN = sum((b_ - a_).length for a_, b_ in zip(HPTS, HPTS[1:]))
-for n in HOMEL.data.materials[0].node_tree.nodes:
-    if n.type == 'MATH' and n.operation == 'MULTIPLY' and abs(n.inputs[1].default_value - GARC[-1] / 0.6) < 1e-3: n.inputs[1].default_value = HLEN / 0.5
-
 # ================================================================== site grounds (discs on the sphere, rim fades into the globe)
 def site_disc(name, site, rad, mat_, res=0.25, h=0.004, fade=0.3):
     bm = bmesh.new(); n = int(2 * rad / res)
@@ -276,13 +269,13 @@ def floe(name, site, cx, cy, rx, ry, seed, top=FLOE_TOP):
     bv = o.modifiers.new("bev", 'BEVEL'); bv.width = 0.05; bv.segments = 2
     o.modifiers.move(1, 0)
     return P(o)
-FLOES = [floe("Floe_A", "BERING", 0.1, -9.6, 2.2, 3.4, 1), floe("Floe_B", "BERING", 0.0, -3.9, 2.6, 1.55, 2),
+FLOES = [floe("Floe_A", "BERING", 0.1, -7.3, 2.3, 3.45, 1), floe("Floe_B", "BERING", 4.4, -3.9, 1.6, 1.05, 2),
          floe("Floe_C", "BERING", 3.6, -8.0, 1.4, 1.8, 3), floe("Floe_D", "BERING", -3.6, -7.4, 1.5, 2.2, 4),
          floe("Floe_E", "BERING", 3.4, -4.2, 1.1, 1.0, 5), floe("Floe_F", "BERING", -3.9, -3.6, 1.3, 1.1, 6),
          floe("Floe_G", "BERING", 1.5, -13.4, 2.5, 1.6, 7), floe("Floe_H", "BERING", -2.8, -12.0, 1.5, 1.4, 8),
          floe("Floe_I", "BERING", 5.5, -11.5, 1.6, 2.0, 9), floe("Floe_J", "BERING", -5.6, -10.5, 1.4, 1.8, 10)]
 sc["FLOE_TOP"] = FLOE_TOP
-sc["JUMP_GAP"] = (-6.25, -5.45)      # local y of the water gap between Floe_A (ends ~-6.2) and Floe_B (starts ~-5.45)
+sc["JUMP_GAP"] = (-3.9, -2.75)      # local y of the water between Floe_A (ends ~-3.9 at x=0) and the shore (from ~-2.75)
 
 # ---- CASPIAN: the open sea with waves; a deep basin under it (the camera dives through the surface)
 m_basin = bpy.data.materials.new("M_Basin"); nt, out = nodes(m_basin)
@@ -372,9 +365,9 @@ place(BR2, "JUNGLE", 0.1, 1.7, 3.05, 4)
 m_red = mat("M_BarrierRed", (0.85, 0.04, 0.03), rough=0.35, coat=0.4); m_white = mat("M_BarrierWhite", (0.95, 0.95, 0.93), rough=0.35, coat=0.4)
 m_post = mat("M_Post", (0.18, 0.20, 0.22), rough=0.5, metal=0.6)
 POST = box("BarrierPost", (0.22, 0.22, 1.05), (0, 0, 0.525), m_post, bevel=0.02)
-place(POST, "BERING", 1.9, 0.6, -0.02, 0)
+place(POST, "BERING", 1.9, -0.9, -0.02, 0)
 BOOM_PIV = bpy.data.objects.new("BoomPivot", None); sc.collection.objects.link(BOOM_PIV)
-BOOM_PIV.matrix_world = frame_at("BERING", 1.9, 0.6, 1.0, 0); P(BOOM_PIV)
+BOOM_PIV.matrix_world = frame_at("BERING", 1.9, -0.9, 1.0, 0); P(BOOM_PIV)
 segs = []
 for k in range(6):
     sb = box("Boom_%d" % k, (0.5, 0.09, 0.11), (-0.12 - 0.5 * k - 0.25, 0, 0), m_red if k % 2 == 0 else m_white, bevel=0.012)
@@ -418,16 +411,16 @@ def footprint_mesh(name, m_):
     sol = o.modifiers.new("s", 'SOLIDIFY'); sol.thickness = 0.006
     return o
 FOOT = footprint_mesh("StopFootprint", m_fp)
-sc["STOP_FOOT"] = (0.11, 1.25)
-place(FOOT, "BERING", 0.11, 1.25, 0.003, 0)
+sc["STOP_FOOT"] = (0.11, 0.45)
+place(FOOT, "BERING", 0.11, 0.45, 0.003, 0)
 HG = imp(os.path.join(GLB, "hourglass.glb"), "Hourglass", target_dim=1.3, axis=2)
 soften(HG, rough_min=0.15)
-place(HG, "BERING", -0.75, 1.55, -0.01, 20)
+place(HG, "BERING", -0.75, 0.75, -0.01, 20)
 # snow cover on the stop spot (grows then melts in the B5 time-lapse; shape driven by a keyed scale in stage B)
 bpy.ops.mesh.primitive_circle_add(vertices=48, radius=1.0, fill_type='NGON'); SC_ = bpy.context.active_object; SC_.name = "StopSnow"
 SC_.data.materials.append(m_snow); bpy.ops.object.modifier_add(type='SUBSURF'); SC_.modifiers[-1].levels = 2; SC_.modifiers[-1].render_levels = 2
 so_ = SC_.modifiers.new("sol", 'SOLIDIFY'); so_.thickness = 0.05
-place(SC_, "BERING", 0.1, 1.3, 0.0, 0, 1.0)
+place(SC_, "BERING", 0.1, 0.5, 0.0, 0, 1.0)
 
 # CASPIAN: the support boat (logo on its side)
 BOAT = imp(os.path.join(GLB, "boat.glb"), "SupportBoat", target_dim=4.2, axis=1)
@@ -436,8 +429,8 @@ soften(BOAT, rough_min=0.3); to_col(BOAT, C_PROP)
 HOUSE = imp(os.path.join(GLB, "house.glb"), "Home", target_dim=3.6, axis=2,
             keep=lambda o: o.name.startswith(("House", "Garage", "Window", "Door", "Chimney", "Roof", "Porch", "Stair", "Fence")) or "House" in o.name)
 soften(HOUSE, rough_min=0.4)
-sc["HOME_Y"] = 9.0
-place(HOUSE, "EUROPE", 0.6, 9.0, -0.05, 180)
+sc["HOME_XY"] = HOME_XY
+place(HOUSE, "EUROPE", HOME_XY[0], HOME_XY[1] + 1.6, -0.05, 180)
 TREE = PALM  # placeholder source for broadleaf trees is built below
 m_trunk = mat("M_Trunk", (0.30, 0.18, 0.08), rough=0.8); m_crown = mat("M_Crown", (0.10, 0.45, 0.05), rough=0.6)
 def broadleaf(name, h):
@@ -455,7 +448,7 @@ def broadleaf(name, h):
     for p in me2.polygons: p.use_smooth = True
     return t, c_
 for k, (x, y, h) in enumerate([(-3.5, 2.0, 3.2), (-5.0, 6.0, 3.8), (4.0, 5.0, 3.0), (5.5, 1.0, 3.6), (-4.5, -3.0, 3.4), (3.8, -4.0, 2.9),
-                               (-2.0, 11.0, 3.0), (3.6, 11.5, 3.3), (-6.5, 9.0, 3.6), (7.0, 8.0, 3.2)]):
+                               (-3.0, 12.0, 3.0), (4.6, 12.5, 3.3), (-6.5, 9.0, 3.6), (7.0, 8.0, 3.2)]):
     for o in broadleaf("Tree_%d" % k, h): place(o, "EUROPE", x, y, -0.05, random.uniform(0, 360))
 # CHILE: tussock clumps and rocks; the Andes as a ridge of peaks on the west (-X)
 m_rock = mat("M_Rock", (0.32, 0.28, 0.26), rough=0.8)
@@ -478,18 +471,29 @@ for k in range(26):
         o = bpy.data.objects.new("ChTussock_%d" % k, me_); sc.collection.objects.link(o); me_.materials.append(m_tus)
     bpy.context.view_layer.objects.active = o
     place(o, "CHILE", x, y, -0.03, rnd.uniform(0, 360))
-m_mtn = mat("M_Mountain", (0.40, 0.32, 0.28), rough=0.8); m_mtn_snow = m_snow
-for k in range(9):
-    y = -6 + k * 3.2 + rnd.uniform(-0.8, 0.8); x = -9.5 - rnd.uniform(0, 2.5); hgt = rnd.uniform(2.5, 4.5)
-    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=hgt * 0.9, radius2=0.0, depth=hgt, matrix=Matrix.Translation((0, 0, hgt / 2)))
-    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
-    me_ = bpy.data.meshes.new("mtn%d" % k); bm.to_mesh(me_); bm.free()
-    o = bpy.data.objects.new("Andes_%d" % k, me_); sc.collection.objects.link(o)
-    me_.materials.append(m_mtn); me_.materials.append(m_snow)
-    for p in me_.polygons:
-        p.use_smooth = True; p.material_index = 1 if p.center.z > hgt * 0.62 else 0
-    dd = o.modifiers.new("d", 'DISPLACE'); tx = bpy.data.textures.new("mtn%d" % k, 'CLOUDS'); tx.noise_scale = 0.8; dd.texture = tx; dd.strength = 0.5
-    place(o, "CHILE", x, y, -0.3, rnd.uniform(0, 360))
+m_mtn = bpy.data.materials.new("M_Andes"); nt, out = nodes(m_mtn)
+at_ = N(nt, "ShaderNodeAttribute"); at_.attribute_name = "hgt"
+mrh = N(nt, "ShaderNodeMapRange"); mrh.inputs[1].default_value = 2.0; mrh.inputs[2].default_value = 2.4; lk(nt, at_.outputs["Fac"], mrh.inputs[0])
+tcm = N(nt, "ShaderNodeTexCoord"); nzm = N(nt, "ShaderNodeTexNoise"); nzm.inputs["Scale"].default_value = 3.0; lk(nt, tcm.outputs["Object"], nzm.inputs["Vector"])
+rockc = mixc(nt, nzm.outputs["Fac"], (0.30, 0.22, 0.18), (0.48, 0.36, 0.28))
+cm_ = mixc(nt, mrh.outputs[0], rockc, (0.93, 0.96, 1.0))
+pmn = N(nt, "ShaderNodeBsdfPrincipled"); pmn.inputs["Roughness"].default_value = 0.8; lk(nt, cm_, pmn.inputs["Base Color"]); lk(nt, pmn.outputs[0], out.inputs["Surface"])
+bm = bmesh.new(); gx, gy = 34, 60; vid = {}; hl = bm.verts.layers.float.new("hgt")
+for i in range(gx + 1):
+    for j in range(gy + 1):
+        x = -17.0 + 9.0 * i / gx; y = -10.0 + 26.0 * j / gy
+        ridge = max(0.0, 1.0 - abs(x + 12.5) / 4.5)
+        hgt = ridge ** 1.4 * (2.6 + 1.6 * noise.noise(Vector((0.0, y * 0.18, 0.3)))) + 0.5 * ridge * noise.noise(Vector((x * 0.7, y * 0.7, 1.1)))
+        hgt = max(-0.3, hgt - 0.25)
+        v = bm.verts.new(L("CHILE", x, y, hgt)); vid[(i, j)] = v; v[hl] = hgt
+for i in range(gx):
+    for j in range(gy):
+        bm.faces.new([vid[(i, j)], vid[(i + 1, j)], vid[(i + 1, j + 1)], vid[(i, j + 1)]])
+me_ = bpy.data.meshes.new("Andes"); bm.to_mesh(me_); bm.free()
+ANDES = bpy.data.objects.new("Andes", me_); sc.collection.objects.link(ANDES); me_.materials.append(m_mtn)
+for p in me_.polygons: p.use_smooth = True
+sdA = ANDES.modifiers.new("sub", 'SUBSURF'); sdA.levels = 1; sdA.render_levels = 1
+P(ANDES)
 # the dust burst ring of the first step (scaled / faded in stage B)
 m_dust = bpy.data.materials.new("M_Dust"); nt, out = nodes(m_dust)
 pd = N(nt, "ShaderNodeBsdfPrincipled"); pd.inputs["Base Color"].default_value = (0.80, 0.62, 0.40, 1); pd.inputs["Roughness"].default_value = 1.0
@@ -531,6 +535,62 @@ gn.links.new(iop.outputs[0], sm.inputs[0]); gn.links.new(sm.outputs[0], go.input
 mo = SNOW.modifiers.new("GN", 'NODES'); mo.node_group = gn
 SNOW.matrix_world = frame_at("BERING", 0, -6, 0.0, 0); P(SNOW)
 SNOWCTL.parent = None
+
+# ---- miniature trees over all land (not on snow, not inside the sites)
+m_pine = mat("M_MiniPine", (0.04, 0.26, 0.08), rough=0.7); m_bl = mat("M_MiniLeaf", (0.16, 0.42, 0.06), rough=0.7)
+tc_ = col("MINITREES"); tc_.hide_render = False
+def mini(name, kind):
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.03, radius2=0.02, depth=0.25, matrix=Matrix.Translation((0, 0, 0.125)))
+    if kind == "pine":
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=7, radius1=0.22, radius2=0.0, depth=0.75, matrix=Matrix.Translation((0, 0, 0.55)))
+    else:
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.26, matrix=Matrix.Translation((0, 0, 0.45)))
+    me_ = bpy.data.meshes.new(name); bm.to_mesh(me_); bm.free()
+    o = bpy.data.objects.new(name, me_); tc_.objects.link(o); me_.materials.append(m_pine if kind == "pine" else m_bl)
+    for p in me_.polygons: p.use_smooth = kind != "pine"
+    return o
+mini("MiniPine", "pine"); mini("MiniBroad", "broad")
+sc.collection.children.unlink(tc_); bpy.data.collections["PROPS"].children.link(tc_) if tc_.name not in bpy.data.collections["PROPS"].children else None
+gt = bpy.data.node_groups.new("GlobeTrees", 'GeometryNodeTree')
+gt.interface.new_socket("Geometry", in_out='INPUT', socket_type='NodeSocketGeometry'); gt.interface.new_socket("Geometry", in_out='OUTPUT', socket_type='NodeSocketGeometry')
+G = gt.nodes; Lk = gt.links.new
+gi_ = G.new("NodeGroupInput"); go_ = G.new("NodeGroupOutput")
+dp = G.new("GeometryNodeDistributePointsOnFaces"); dp.inputs["Density"].default_value = 0.55; dp.inputs["Seed"].default_value = 3
+Lk(gi_.outputs[0], dp.inputs["Mesh"])
+pos_ = G.new("GeometryNodeInputPosition")
+sxyz = G.new("ShaderNodeSeparateXYZ"); Lk(pos_.outputs[0], sxyz.inputs[0])
+ln = G.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; Lk(pos_.outputs[0], ln.inputs[0])
+def gm(op, a, b=None):
+    n = G.new("ShaderNodeMath"); n.operation = op
+    for k, v in enumerate((a, b)):
+        if v is None: continue
+        if isinstance(v, (int, float)): n.inputs[k].default_value = v
+        else: Lk(v, n.inputs[k])
+    return n.outputs[0]
+lat_ = gm('ARCSINE', gm('DIVIDE', sxyz.outputs[2], ln.outputs["Value"]))
+lon_ = gm('ARCTAN2', sxyz.outputs[1], sxyz.outputs[0])
+u_ = gm('DIVIDE', gm('ADD', lon_, math.pi), 2 * math.pi); v_ = gm('DIVIDE', gm('SUBTRACT', math.pi / 2, lat_), math.pi)
+cv = G.new("ShaderNodeCombineXYZ"); Lk(u_, cv.inputs[0]); Lk(v_, cv.inputs[1])
+it = G.new("GeometryNodeImageTexture"); it.inputs["Image"].default_value = img_earth; Lk(cv.outputs[0], it.inputs["Vector"])
+sc_ = G.new("FunctionNodeSeparateColor"); Lk(it.outputs["Color"], sc_.inputs[0])
+land_ = gm('SUBTRACT', gm('MAXIMUM', sc_.outputs[0], sc_.outputs[1]), gm('MULTIPLY', sc_.outputs[2], 0.75))
+bright = gm('ADD', gm('ADD', sc_.outputs[0], sc_.outputs[1]), sc_.outputs[2])
+bad = gm('MAXIMUM', gm('LESS_THAN', land_, 0.03), gm('GREATER_THAN', bright, 1.35))
+for s_, (la_, lo_, _, _) in SITES.items():
+    vd = G.new("ShaderNodeVectorMath"); vd.operation = 'DISTANCE'; Lk(pos_.outputs[0], vd.inputs[0]); vd.inputs[1].default_value = L(s_, 0, 0)
+    bad = gm('MAXIMUM', bad, gm('LESS_THAN', vd.outputs["Value"], 15.0))
+dg = G.new("GeometryNodeDeleteGeometry"); dg.domain = 'POINT'; Lk(dp.outputs["Points"], dg.inputs["Geometry"]); Lk(bad, dg.inputs["Selection"])
+ci = G.new("GeometryNodeCollectionInfo"); ci.inputs["Collection"].default_value = tc_; ci.inputs["Separate Children"].default_value = True; ci.inputs["Reset Children"].default_value = True
+iop = G.new("GeometryNodeInstanceOnPoints"); Lk(dg.outputs[0], iop.inputs["Points"]); Lk(ci.outputs[0], iop.inputs["Instance"])
+iop.inputs["Pick Instance"].default_value = True
+rv = G.new("FunctionNodeRandomValue"); rv.data_type = 'INT'; rv.inputs["Max"].default_value = 1; Lk(rv.outputs[0], iop.inputs["Instance Index"])
+rs_ = G.new("FunctionNodeRandomValue"); rs_.data_type = 'FLOAT'; rs_.inputs["Min"].default_value = 0.7; rs_.inputs["Max"].default_value = 1.6; Lk(rs_.outputs[0], iop.inputs["Scale"])
+al = G.new("FunctionNodeAlignEulerToVector"); al.axis = 'Z'; Lk(dp.outputs["Normal"], al.inputs["Vector"]) if False else None
+nrm = G.new("ShaderNodeVectorMath"); nrm.operation = 'NORMALIZE'; Lk(pos_.outputs[0], nrm.inputs[0]); Lk(nrm.outputs[0], al.inputs["Vector"])
+Lk(al.outputs[0], iop.inputs["Rotation"])
+jg = G.new("GeometryNodeJoinGeometry"); Lk(gi_.outputs[0], jg.inputs[0]); Lk(iop.outputs[0], jg.inputs[0]); Lk(jg.outputs[0], go_.inputs[0])
+mg_ = GLOBE.modifiers.new("Trees", 'NODES'); mg_.node_group = gt
 
 # ================================================================== logo decals (white logo on the red rucksack + on the boat)
 def logo_plane(name, path, w):
