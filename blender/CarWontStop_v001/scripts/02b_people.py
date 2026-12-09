@@ -177,8 +177,9 @@ for f in sorted(set(list(range(1, A9, 40)) + [A9])):
     else:
         surface_hand(CTRL["Wife"], "R", f, DASH_R, Vector((0, 1, -0.2)), pose="flat_palm", normal=(0, 0.4, -1),
                      pole=Wh(WIFE, "upperarm01.R") + Vector((0.35, 0.0, -0.35)))
-    surface_hand(CTRL["Wife"], "L", f, thigh_point(WIFE, "L", f), Vector((0, 1, 0)), pose="relaxed", normal=(0, 0, -1),
-                 pole=Wh(WIFE, "upperarm01.L") + Vector((-0.2, -0.2, -0.3)))
+    if f < A9:
+        surface_hand(CTRL["Wife"], "L", f, thigh_point(WIFE, "L", f), Vector((0, 1, 0)), pose="relaxed", normal=(0, 0, -1),
+                     pole=Wh(WIFE, "upperarm01.L") + Vector((-0.2, -0.2, -0.3)))
 for f, yw, pt in ((1, -25, 4), (A2 + 120, -30, 2), (A2 + 220, -10, 10), (A3, -20, 20), (A4, -40, 0), (A4 + 140, -60, -4),
                   (A4 + 220, -30, 0), (A6, 0, 0), (A8, -20, 0), (A9, 40, 6), (END, 30, 4)):
     key_head(CTRL["Wife"], f, yw, pt)
@@ -191,6 +192,7 @@ body_track("Daughter", 1, END, pchip([(1, 2.0), (A4, 4.0), (A8, 6.0), (A9, 8.0),
 for f in sorted(set(list(range(1, END, 40)) + [END])):
     fs(f)
     for s in "LR":
+        if s == "R" and f > A9: continue
         surface_hand(CTRL["Daughter"], s, f, thigh_point(DAUG, s, f, 0.7), Vector((0, 1, -0.2)), pose="relaxed", normal=(0, 0, -1),
                      pole=Wh(DAUG, "upperarm01." + s) + Vector((0.25 * (1 if s == "L" else -1) * -1, -0.2, -0.3)))
 for f, yw, pt in ((1, 10, 0), (A3, 0, 10), (A4, 35, 0), (A6, 0, -2), (A8, 30, 0), (A9, 0, 4), (END, 0, 6)):
@@ -224,6 +226,30 @@ for f, kw in ((1, dict(brow=0.4, jaw=0.2)), (A4, dict(brow=-0.6, jaw=0.75)), (A4
               (A8 + 260, dict(brow=-0.8, jaw=0.5)), (A9, dict(brow=0.6, jaw=0.95)), (A9 + 120, dict(brow=0.8, jaw=0.9)), (END, dict(brow=0.9, jaw=0.6))):
     key_face(BRO, f, **kw)
 blinks(BRO, [200, 520, 900, 1250, 1700, 2100, 2450])
+# --- B9 'hold on': the wife reaches back between the front seats, palm up; the daughter's hand closes over it
+GRAB = Vector((0.08, -0.30, 0.84))
+GA = A9 + 18                     # the hands meet here
+for f, u in ((A9, 0.0), (A9 + 10, 0.55), (GA, 1.0)):
+    fs(f)
+    sh = Wh(WIFE, "upperarm01.L"); start = thigh_point(WIFE, "L", f)
+    P_ = start.lerp(GRAB + Vector((0, 0, 0.05 * (1 - u))), u)
+    if u < 1.0:
+        surface_hand(CTRL["Wife"], "L", f, P_, Vector((0, -1, -0.3)), pose="relaxed", normal=(0, 0, 1), pole=sh + Vector((-0.25, 0.05, -0.30)))
+for f in sorted(set(list(range(GA, END, 24)) + [END])):
+    fs(f)
+    jit = Vector((0.004 * math.sin(f * 0.7), 0.003 * math.sin(f * 1.1), 0.004 * math.sin(f * 0.9)))
+    G = GRAB + jit
+    # wife: palm up, fingers pointing back toward the daughter
+    surface_hand(CTRL["Wife"], "L", f, G, Vector((0.15, -1, 0)), pose="cup_hold", normal=(0, 0, 1),
+                 pole=Wh(WIFE, "upperarm01.L") + Vector((-0.25, 0.05, -0.30)), skin=0.012)
+    # daughter: palm down onto the wife's palm, fingers forward, curled round the edge of her mother's hand
+    surface_hand(CTRL["Daughter"], "R", f, G + Vector((0, 0, 0.026)), Vector((-0.1, 1, -0.15)), pose="wrap_grip", normal=(0, 0, -1),
+                 pole=Wh(DAUG, "upperarm01.R") + Vector((0.30, -0.10, -0.30)), skin=0.012)
+for f, u in ((A9, 0.0), (A9 + 10, 0.6)):
+    fs(f)
+    st = thigh_point(DAUG, "R", f, 0.7); P_ = st.lerp(GRAB + Vector((0, 0, 0.06)), u)
+    surface_hand(CTRL["Daughter"], "R", f, P_, Vector((0, 1, -0.2)), pose="relaxed", normal=(0, 0, -1),
+                 pole=Wh(DAUG, "upperarm01.R") + Vector((0.30, -0.10, -0.30)))
 for r in RIGS:
     quat_continuity(r)
 log("people done")

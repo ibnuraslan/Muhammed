@@ -268,6 +268,19 @@ L.parent = CAR; L.name = "L_CabinFillRear"; to_col(L, C_CAR)
 bpy.ops.object.light_add(type='POINT', location=(0.0, -3.2, 0.6)); L = bpy.context.active_object
 L.data.energy = 60; L.data.color = (1.0, 0.05, 0.02); L.data.shadow_soft_size = 0.4; L.parent = CAR; L.name = "L_BrakeGlow"; to_col(L, C_CAR)
 
+# rim lights (cool, from the window side and behind) + warm key catchlights on every face; a footwell light
+for nm, loc, tgt, e_, c_ in (("RimMark", (-0.78, -0.30, 1.40), (-0.37, 0.05, 1.18), 10, (0.45, 0.7, 1.0)),
+                             ("RimWife", (0.78, -0.30, 1.40), (0.37, 0.05, 1.18), 10, (0.45, 0.7, 1.0)),
+                             ("RimDaug", (-0.55, -1.25, 1.38), (-0.04, -0.62, 1.12), 8, (0.45, 0.7, 1.0)),
+                             ("RimBro", (0.78, -1.20, 1.38), (0.42, -0.62, 1.18), 8, (0.45, 0.7, 1.0)),
+                             ("KeyFront", (0.0, 0.62, 1.05), (0.0, 0.0, 1.18), 6, (1.0, 0.78, 0.6)),
+                             ("KeyRear", (0.15, -0.10, 1.40), (0.2, -0.62, 1.12), 4, (1.0, 0.8, 0.65)),
+                             ("FootwellLight", (-0.12, 0.62, 0.70), (-0.33, 0.83, 0.45), 4, (1.0, 0.85, 0.7))):
+    bpy.ops.object.light_add(type='AREA', location=loc); L = bpy.context.active_object; L.name = "L_" + nm
+    L.data.energy = e_; L.data.size = 0.12; L.data.color = c_
+    L.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    L.visible_camera = False; L.parent = CAR; to_col(L, C_CAR)
+
 # ================================================================== the world (scrolls past the car)
 SCROLL = empty("SCROLL", c=C_WORLD)
 L_ROAD = S(FRAME_END) + 700.0
@@ -355,7 +368,7 @@ while y < L_ROAD - 50:
     o = bpy.data.objects.new("Lamp", LP); C_WORLD.objects.link(o); o.parent = SCROLL; o.location = (MED_X, y, 0)
     h = bpy.data.objects.new("LampHead", LH); C_WORLD.objects.link(h); h.parent = SCROLL; h.location = (MED_X, y, 0)
     ld = bpy.data.lights.get("L_Sodium") or bpy.data.lights.new("L_Sodium", 'SPOT')
-    ld.energy = 2600; ld.color = (1.0, 0.58, 0.25); ld.spot_size = math.radians(120); ld.spot_blend = 0.8; ld.shadow_soft_size = 0.4
+    ld.energy = 4200; ld.color = (1.0, 0.58, 0.25); ld.spot_size = math.radians(120); ld.spot_blend = 0.8; ld.shadow_soft_size = 0.4
     L = bpy.data.objects.new("Sodium", ld); C_WORLD.objects.link(L); L.parent = SCROLL; L.location = (MED_X + 3.6, y, 9.6)
     n_l += 1; y += LAMP_DY
 print("LAMPS", n_l)
@@ -439,7 +452,7 @@ cg = box("CanopyLight", (13, 9, 0.05), (0, 0, 0), M_CANOPY, bevel=0); cg.parent 
 # road paint countdown before the intersection (positions along y set in stage B)
 for v in ("05", "04", "03", "02", "01"):
     bpy.ops.mesh.primitive_plane_add(size=1); pv = bpy.context.active_object; pv.name = "Pave_" + v
-    pv.scale = (2.4, 6.0, 1); bpy.ops.object.transform_apply(scale=True)
+    pv.scale = (3.2, 8.0, 1); bpy.ops.object.transform_apply(scale=True)
     pv.data.materials.append(tex_mat("M_Pave_" + v, os.path.join(AS, "pave_%s.png" % v), rough=0.45, alpha=True))
     pv.parent = SCROLL; pv.location = (0, 0, 0.008); to_col(pv, C_WORLD); pv.visible_shadow = False
 

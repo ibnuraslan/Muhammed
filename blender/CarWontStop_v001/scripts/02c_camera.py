@@ -15,7 +15,7 @@ def dash_y(f):
     return 6.0 + (YH - S(f) - 6.0) * u
 def dive_y(f):
     """B7: from the hover back down the road to meet the car"""
-    a, e = B["B7"]; f0 = a + 30; f1 = a + 120
+    a, e = B["B7"]; f0 = a + 25; f1 = a + 95
     u = min(1.0, max(0.0, (f - f0) / (f1 - f0))); u = u * u * (3 - 2 * u)
     return (YH - S(f)) * (1 - u) + 7.0 * u
 A1, E1 = B["B1"]; A2, E2 = B["B2"]; A3, E3 = B["B3"]; A4, E4 = B["B4"]; A5, E5 = B["B5"]
@@ -57,11 +57,11 @@ WP = [
     (E3 - 25, lambda f: P(-0.07, 0.48, 0.98), lambda f: SPD, 30),
     (E3,      lambda f: P(-0.06, 0.46, 1.06), lambda f: SPD, 32),
     # ---- B4: up over the front seats: the brother-in-law on the phone, the daughter
-    (A4 + 45, lambda f: P(0.0, 0.10, 1.34), lambda f: face(BRO, f), 24),
-    (A4 + 120, lambda f: P(0.04, -0.02, 1.36), lambda f: face(BRO, f), 26),
-    (A4 + 200, lambda f: P(0.0, -0.02, 1.36), lambda f: face(DAUG, f), 26),
-    (A4 + 255, lambda f: P(0.06, -0.04, 1.36), lambda f: face(BRO, f), 26),
-    (E4,       lambda f: P(0.08, -0.06, 1.35), lambda f: face(BRO, f), 28),
+    (A4 + 45, lambda f: P(0.08, -0.20, 1.38), lambda f: face(BRO, f), 24),
+    (A4 + 120, lambda f: P(0.12, -0.29, 1.37), lambda f: face(BRO, f), 26),
+    (A4 + 200, lambda f: P(0.10, -0.29, 1.37), lambda f: face(DAUG, f), 26),
+    (A4 + 255, lambda f: P(0.14, -0.31, 1.37), lambda f: face(BRO, f), 26),
+    (E4,       lambda f: P(0.16, -0.32, 1.36), lambda f: face(BRO, f), 28),
     # ---- B5: across the empty rear-left seat and OUT through its window; Mark seen through his window, slower cars torn past
     (A5 + 30, lambda f: P(-0.42, -0.38, 1.24), lambda f: P(-1.6, -0.5, 1.15), 24),
     (A5 + 58, lambda f: P(-0.98, -0.46, 1.18), lambda f: P(-2.2, -0.2, 1.2), 24),
@@ -76,8 +76,8 @@ WP = [
     (E6,       lambda f: wpt(5.5, YH + 4.0, 7.8, f), lambda f: wpt(-1.5, Y_INT - 8.0, 1.2, f), 32),
     # ---- B7: whip round, dive back up the road to the car, swoop over it and ride the hood: the countdown rushes under
     (A7 + 30, lambda f: wpt(4.5, YH + 4.0, 8.0, f), lambda f: wpt(0.0, YH - 120.0, 2.0, f), 30),
-    (A7 + 80, lambda f: P(2.0, dive_y(f), 5.0), lambda f: P(0.0, 0.0, 1.0), 26),
-    (A7 + 120, lambda f: P(0.6, 7.0, 3.2), lambda f: P(0.0, 0.5, 0.9), 24),
+    (A7 + 70, lambda f: P(1.6, dive_y(f), 3.0), lambda f: P(0.0, 0.0, 1.0), 26),
+    (A7 + 105, lambda f: P(0.6, 7.0, 2.6), lambda f: P(0.0, 0.5, 0.9), 24),
     (A7 + 150, lambda f: P(0.2, 3.2, 2.6), lambda f: P(0.0, 6.0, 0.4), 24),
     (A7 + 180, lambda f: P(0.0, 1.9, 1.95), lambda f: P(0.0, 40.0, 0.6), 24),
     (E7,       lambda f: P(0.0, 1.8, 1.90), lambda f: P(0.0, 60.0, 0.7), 24),
@@ -85,13 +85,13 @@ WP = [
     (A8 + 12, lambda f: P(0.0, 1.55, 1.50), lambda f: P(4.0, 1.2, 1.1), 24),
     (A8 + 25, lambda f: P(0.0, 1.10, 1.32), lambda f: P(0.0, -0.4, 1.12), 22),
     (A8 + 45, lambda f: P(0.0, 0.40, 1.30), lambda f: face(BRO, f), 24),
-    (A8 + 80, lambda f: P(0.03, -0.02, 1.36), lambda f: face(BRO, f), 26),
-    (A8 + 230, lambda f: P(0.08, -0.08, 1.35), lambda f: face(BRO, f), 28),
+    (A8 + 80, lambda f: P(0.12, -0.28, 1.37), lambda f: face(BRO, f), 26),
+    (A8 + 230, lambda f: P(0.15, -0.31, 1.36), lambda f: face(BRO, f), 28),
     (A8 + 300, lambda f: P(0.0, -0.12, 1.37), lambda f: P(0.0, 30.0, 1.0), 24),
     (E8,       lambda f: P(0.0, -0.08, 1.37), lambda f: P(0.0, 40.0, 1.0), 24),
     # ---- B9: the daughter grabs her mother's hand; whip forward and rush at the red lights -> cut to black on 'hold on'
-    (A9 + 40, lambda f: P(0.02, -0.04, 1.37), lambda f: face(DAUG, f).lerp(P(0.08, -0.25, 0.86), 0.35), 24),
-    (A9 + 110, lambda f: P(0.04, -0.06, 1.37), lambda f: face(DAUG, f).lerp(P(0.08, -0.25, 0.86), 0.35), 24),
+    (A9 + 40, lambda f: P(0.10, -0.14, 1.38), lambda f: face(DAUG, f).lerp(P(0.08, -0.32, 0.84), 0.45), 24),
+    (A9 + 110, lambda f: P(0.12, -0.16, 1.38), lambda f: face(DAUG, f).lerp(P(0.08, -0.32, 0.84), 0.45), 24),
     (A9 + 140, lambda f: P(0.0, 0.0, 1.36), lambda f: P(3.0, 0.4, 1.1), 24),
     (A9 + 165, lambda f: P(0.0, 0.10, 1.32), lambda f: P(0.0, 30.0, 1.0), 24),
     (A9 + 205, lambda f: P(0.0, 0.42, 1.28), lambda f: P(0.0, 30.0, 1.0), 24),
@@ -159,6 +159,21 @@ for f in range(2, FRAME_END + 1):
     if math.degrees(a.angle(b)) > 40: log('FAST TURN', f, round(math.degrees(a.angle(b)), 1))
     mx_turn = max(mx_turn, math.degrees(a.angle(b))); mx_step = max(mx_step, (POS[f] - POS[f - 1]).length)
 log("camera max turn deg/frame", round(mx_turn, 1), "max step m/frame", round(mx_step, 2))
+# glass the lens passes through is hidden for the crossing frames (no glass-in-lens frames)
+WS = O["Windshield_UCB_GLASS_CLEAN_0"]; RL = O["Glass_door_RL_UCB_GLASS_CLEAN_0"]
+def ws_side(p): return (p.z - 1.0) * (0.26 - 1.04) - (p.y - 1.04) * (1.44 - 1.0)
+hide_ws = set(); hide_rl = set()
+for f in range(2, FRAME_END + 1):
+    a_, b_ = POS[f - 1], POS[f]
+    if abs(b_.x) < 0.75 and (ws_side(a_) > 0) != (ws_side(b_) > 0): hide_ws.update(range(f - 4, f + 4))
+    if -0.85 < b_.y < -0.05 and ((a_.x + 0.79) > 0) != ((b_.x + 0.79) > 0): hide_rl.update(range(f - 4, f + 4))
+def key_hidden(o, frames):
+    vis(o, 1, True)
+    for f in sorted(frames):
+        if f - 1 not in frames: vis(o, f, False)
+        if f + 1 not in frames: vis(o, f + 1, True)
+key_hidden(WS, hide_ws); key_hidden(RL, hide_rl)
+log("glass hidden ws", sorted(hide_ws)[:3], len(hide_ws), "rl", len(hide_rl))
 # the hard cut to black right after 'hold on' (exposure keyed constant)
 vs = sc.view_settings
 vs.exposure = 0.0; vs.keyframe_insert("exposure", frame=1); vs.keyframe_insert("exposure", frame=END_BLACK - 1)

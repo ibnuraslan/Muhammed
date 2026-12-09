@@ -22,6 +22,13 @@ for f in range(1, FRAME_END + 1, 12):
     base = 6.0 if f < B["B3"][0] else 14.0
     MG.default_value = base * (0.8 + 0.2 * math.sin(f * 0.9)); MG.keyframe_insert("default_value", frame=f)
 
+# ---- the speedometer needle pinned at 120 (quivering)
+PIV = O["SpeedoPivot"]; PIV.rotation_mode = 'XYZ'
+base_rot = PIV.rotation_euler.copy()
+NDL = O["SpeedoNeedle"]; NDL.rotation_mode = 'XYZ'
+for f in range(1, FRAME_END + 1, 4):
+    v = 120.0 + 1.6 * math.sin(f * 0.83) + 0.8 * math.sin(f * 2.1)
+    NDL.rotation_euler = (0, 0, math.radians(135.0 - 1.6875 * v)); NDL.keyframe_insert("rotation_euler", index=2, frame=f)
 # ---- sparks: short glowing streaks thrown backward off the four brakes/wheels, looping (no particle sim, retime-safe)
 M_SPARK = bpy.data.materials.new("M_Spark"); M_SPARK.use_nodes = True
 t_ = M_SPARK.node_tree
