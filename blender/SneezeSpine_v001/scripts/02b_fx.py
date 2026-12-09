@@ -81,23 +81,23 @@ def spray(src, n, tb_rng, sp_rng, cone_max, radii, life, prefix):
             if t < 0:
                 o.location = MOUTH; o.scale = (0.00001,) * 3
             else:
-                p = MOUTH + dirv * sp * t * (1 - 0.35 * min(1.0, t / 0.4)) + Vector((0, 0, -1.0 * t * t))
+                p = MOUTH + dirv * (0.05 + sp * t * (1 - 0.35 * min(1.0, t / 0.4))) + Vector((0, 0, -1.0 * t * t))
                 o.location = p; travel = (p - MOUTH).length
-                grow = (1.0 + 2.5 * min(1.0, travel / 0.6)) if prefix == "FX_Mist" else 1.0
+                grow = (1.0 + 2.0 * min(1.0, travel / 0.6)) if prefix == "FX_Mist" else 1.0
                 s_ = rad * grow * (1.0 if travel < life else max(0.00001, 1 - (travel - life) / 0.35))
                 if prefix == "FX_Mist": s_ *= max(0.00001, min(1.0, (75 - f) / 30.0))
                 o.scale = (s_, s_, s_ * (1.0 if prefix == "FX_Mist" else 1.3))
             o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
         set_interp(o, 'LINEAR')
         vis(o, 1, True); vis(o, X1 - 10, False)
-spray(dsrc, 520, (-0.10, 0.05), (0.7, 2.4), 28, (0.0004, 0.0006, 0.0008, 0.0011, 0.0015, 0.002), 0.50, "FX_Drop")
+spray(dsrc, 520, (-0.10, 0.05), (1.2, 2.8), 28, (0.0004, 0.0006, 0.0008, 0.0011, 0.0015, 0.002), 0.50, "FX_Drop")
 M_VMIST = bpy.data.materials.new("M_MistVolume"); M_VMIST.use_nodes = True; ntv = M_VMIST.node_tree
 for n_ in list(ntv.nodes):
     if n_.type != 'OUTPUT_MATERIAL': ntv.nodes.remove(n_)
-vs_ = ntv.nodes.new("ShaderNodeVolumePrincipled"); vs_.inputs["Color"].default_value = (0.92, 0.97, 1.0, 1); vs_.inputs["Density"].default_value = 14.0
+vs_ = ntv.nodes.new("ShaderNodeVolumePrincipled"); vs_.inputs["Color"].default_value = (0.92, 0.97, 1.0, 1); vs_.inputs["Density"].default_value = 6.0
 ntv.links.new(vs_.outputs[0], ntv.nodes["Material Output"].inputs["Volume"])
 msrc.data.materials.clear(); msrc.data.materials.append(M_VMIST)
-spray(msrc, 14, (-0.08, 0.02), (0.5, 1.3), 16, (0.010, 0.014, 0.018), 0.45, "FX_Mist")
+spray(msrc, 10, (-0.08, 0.0), (1.2, 2.0), 14, (0.008, 0.011, 0.014), 0.45, "FX_Mist")
 bpy.data.objects.remove(dsrc, do_unlink=True); bpy.data.objects.remove(msrc, do_unlink=True)
 
 # ================================================================== 2. the pain glow on her lower back (through the tee)

@@ -16,6 +16,7 @@ def hot_pt(u=0.35):
 HP = hot_pt(0.62)
 LAMP0 = O["OR_LampLens0"].matrix_world.translation.copy(); LAMP1 = O["OR_LampLens1"].matrix_world.translation.copy()
 fs(X4 + 30); FACE_BED = face(X4 + 30)
+LOGOB = Vector(sc["LOGO_BED"])
 BLAMPP = O["BED_Lamp"].matrix_world.translation + Vector((0, 0, 0.31))
 PILLP = lambda f: (fs(f), O["BED_PillHero"].matrix_world.translation.copy())[1]
 C0 = Vector((P0.x, P0.y, 1.35))
@@ -60,9 +61,10 @@ SEGS = [
   ],
   [  # E: the bedroom: out of the bedside lamp, the time-lapse arc, the pill on her palm, the melting room (orbit) -> the pill glow
     (X4 + 1,     lambda: BLAMPP + P(0.10, -0.10, 0.02), lambda: BLAMPP, 28),
-    (X4 + 34,    lambda: P(BX - 0.55, -1.55, 1.40), lambda: P(BX - 2.25, 0.62, 1.12), 22),
-    (WD["two_years"], lambda: P(BX - 0.75, -0.95, 1.60), lambda: P(BX - 2.25, 0.70, 1.10), 22),
-    (WD["in_bed"] - 30, lambda: P(BX - 1.00, -0.55, 1.62), lambda: P(BX - 2.20, 0.75, 1.02), 23),
+    (X4 + 34,    lambda: FACE_BED + P(0.95, -0.95, 0.55), lambda: FACE_BED.lerp(LOGOB, 0.45), 24),
+    (WD["two_years"], lambda: FACE_BED + P(1.10, -0.55, 0.70), lambda: FACE_BED.lerp(LOGOB, 0.45), 24),
+    (WD["in_bed"] - 90, lambda: FACE_BED + P(0.95, -0.25, 0.65), lambda: FACE_BED.lerp(LOGOB, 0.40), 24),
+    (WD["in_bed"] - 30, lambda: face(WD["in_bed"] - 30) + P(0.75, -0.45, 0.45), lambda: face(WD["in_bed"] - 30), 26),
     (WD["in_bed"] + 20, lambda: face(WD["in_bed"] + 20) + P(0.55, -0.55, 0.45), lambda: face(WD["in_bed"] + 20), 28),
     (PK,         lambda: P(BX - 1.40, 0.05, 1.70), lambda: face(PK).lerp(PILLP(PK), 0.45), 30),
     (WD["halluc"] - 40, lambda: face(WD["halluc"] - 40) + P(0.75, -0.60, 0.30), lambda: face(WD["halluc"] - 40).lerp(PILLP(WD["halluc"] - 40), 0.35), 30),

@@ -157,17 +157,17 @@ for f in range(BK, BK + 50, 6):
     Mf = rigid(HN, (P0.x, P0.y, HN.root_head.z - 0.05), flex=3, side=-2); back_hand(f, Mf)
 hang_local("L", BK, MJ, out=0.05, pose="open_alarm"); hang_local("L", BK + 30, MJ, out=0.12, swing=-0.06, pose="open_alarm")
 # the drop onto the seat (a soft bounce)
-for f, z, flex in ((SIT - 8, SEAT_P.z + 0.20, 18), (SIT, SEAT_P.z + 0.125, 22), (SIT + 6, SEAT_P.z + 0.135, 20), (SIT + 14, SEAT_P.z + 0.13, 21)):
+for f, z, flex in ((SIT - 8, SEAT_P.z + 0.22, 18), (SIT, SEAT_P.z + 0.155, 22), (SIT + 6, SEAT_P.z + 0.165, 20), (SIT + 14, SEAT_P.z + 0.16, 21)):
     HN.key_root(f, Vector((SEAT_P.x, SEAT_P.y, z)), flex=flex * 0.5, side=-1)
     key_spine(NC, f, flex=flex, side=-1); key_head(NC, f, 0, 4)
     plant_feet(NC, f, FEET_SEAT, 0.0)
 def seated_M(f, flex=21.0, z=None):
-    return rigid(HN, (SEAT_P.x, SEAT_P.y, z if z is not None else SEAT_P.z + 0.13), flex=flex * 0.5, side=-1)
+    return rigid(HN, (SEAT_P.x, SEAT_P.y, z if z is not None else SEAT_P.z + 0.16), flex=flex * 0.5, side=-1)
 def knee_hand(f, M):
     # L hand rests on the top of the L knee (palm down, fingers forward), from the seated body frame
     fs(f); kn = Wh(NORA, "lowerleg01.L"); hp_ = Wh(NORA, "upperleg01.L")
-    top = hp_.lerp(kn, 0.72) + Vector((0, 0, 0.075))
-    surface_hand(NC, "L", f, top, (kn - hp_).normalized(), pose="relaxed", normal=(0, 0, -1), skin=0.026)
+    top = hp_.lerp(kn, 0.92) + Vector((0.035, 0, 0.085))       # on the top of the left knee, outer side (never between the thighs)
+    surface_hand(NC, "L", f, top, ((kn - hp_).normalized() + Vector((0.25, 0, 0))).normalized(), pose="relaxed", normal=(0, 0, -1), skin=0.03)
     key_pole(NC, "L", f, Wh(NORA, "upperarm01.L") + Vector((0.45, 0.25, -0.30)))
 for f in range(SIT - 8, SIT + 20, 4):
     back_hand(f, seated_M(f, flex=20))
@@ -176,7 +176,7 @@ fs(SIT + 8); knee_hand(SIT + 8, None)
 for i, f in enumerate(range(SIT + 20, X3 + 2, 16)):
     ph = math.sin(i * 0.9)
     fl = 22 + 5 * ph
-    HN.key_root(f, Vector((SEAT_P.x, SEAT_P.y, SEAT_P.z + 0.13)), flex=fl * 0.5, side=-1)
+    HN.key_root(f, Vector((SEAT_P.x, SEAT_P.y, SEAT_P.z + 0.16)), flex=fl * 0.5, side=-1)
     key_spine(NC, f, flex=fl, side=-1.0, twist=1.5 * ph); key_head(NC, f, 2 * ph, 2 - 6 * ph)
     plant_feet(NC, f, FEET_SEAT, 0.0)
     back_hand(f, seated_M(f, flex=fl)); knee_hand(f, None)
@@ -224,12 +224,12 @@ TOSS = [X4 + 35, X4 + 80, WD["two_years"] - 20, WD["two_years"] + 35, WD["two_ye
 def belly_hands(f, M, lift_r=0.0):
     for s, sg in (("L", 1), ("R", -1)):
         if s == "R" and lift_r > 0: continue
-        key_hand_local(HN, s, f, M, (sg * 0.075, -0.205, 1.02 + (0.02 if s == "L" else -0.03)), (-sg * 0.9, -0.05, -0.25), (0, 1, 0),
+        key_hand_local(HN, s, f, M, (sg * 0.105, -0.205, 1.00 + (0.05 if s == "L" else -0.04)), (-sg * 0.35, -0.05, 0.9), (0, 1, 0),
                        pole_l=(sg * 0.45, 0.25, 1.0))
         apply_pose(NORA, s, "relaxed", f)
 keys_bed = [(X4 - 1, 0, (0, -4)), (TOSS[0], 12, (28, -2)), (TOSS[1], -12, (-30, -4)), (TOSS[2], 10, (24, -6)), (TOSS[3], -12, (-28, -2)), (TOSS[4], 12, (26, -4)), (TOSS[5], -8, (-20, -4)), (WD["in_bed"], 0, (-6, -8))]
 for f, tw, hd_ in keys_bed:
-    M = lying(f, LIE_BED, twist=tw, head=hd_, dk=0.05, roll=tw * 0.5); belly_hands(f, M)
+    M = lying(f, LIE_BED, twist=tw, head=hd_, dk=0.05); belly_hands(f, M)
 key_face(NORA, X4, smile=-0.3, jaw=0.05, brow=-0.6, squint=0.3)
 for f in TOSS: key_face(NORA, f, smile=-0.5, jaw=0.12, brow=-0.9, squint=0.7); key_face(NORA, f + 25, smile=-0.3, jaw=0.05, brow=-0.6, squint=0.4)
 blinks(NORA, [X4 + 40, TOSS[1] + 30, WD["in_bed"] + 20])
