@@ -166,7 +166,7 @@ def ccyl(name, p0, p1, r):
     p0, p1 = Vector(p0), Vector(p1); d = p1 - p0
     bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d.length, vertices=48, location=(p0 + p1) / 2)
     o = bpy.context.active_object; o.name = name; o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); cut.append(o); return o
-ccyl("cut_trunk", (X0 - 1, 0, TRUNK_Z), (POND_X0 + 0.5, 0, TRUNK_Z), TRUNK_R + 0.002)
+ccyl("cut_trunk", (X0 - 1, 0, TRUNK_Z), (POND_X0 + 1.7, 0, TRUNK_Z), TRUNK_R + 0.002)
 ccyl("cut_lat", (0, 8.75, LAT_Z), (0, -0.1, LAT_Z), 0.30)
 ccyl("cut_shaft", (0, 8.7, LAT_Z - 0.3), (0, 8.7, 0.5), 0.46)
 for i, x in enumerate(RISERS): ccyl("cut_riser%d" % i, (x, 0.0, TRUNK_Z), (x, 0.0, 0.5), 0.34)
@@ -207,7 +207,7 @@ for nm in ("Street", "KerbNear", "KerbFar", "Sidewalk"):
     boolean(o, kc); apply_mods(o); bpy.data.objects.remove(kc, do_unlink=True)
 
 # ------------------------------------------------------------------ pipes (orange, halved by the cut plane)
-trunk = tube("Trunk", (X0 - 0.5, 0, TRUNK_Z), (POND_X0 + 0.8, 0, TRUNK_Z), TRUNK_R, TRUNK_R - 0.05, M_PIPE, M_PIPE_IN)
+trunk = tube("Trunk", (X0 - 0.5, 0, TRUNK_Z), (POND_X0 + 1.6, 0, TRUNK_Z), TRUNK_R, TRUNK_R - 0.05, M_PIPE, M_PIPE_IN)
 # her lateral: full tube from the basin to the back wall of the trunk
 lat = tube("Lateral", (0, 8.45, LAT_Z), (0, 0.25, LAT_Z), 0.28, 0.24, M_PIPE, M_PIPE_IN, halve=False)
 # her catch basin: a round concrete shaft from the lateral up to the surface, with a rim
@@ -236,10 +236,6 @@ json.dump(dict(HER=list(HER), TRUNK_Z=TRUNK_Z, TRUNK_R=TRUNK_R, LAT_Z=LAT_Z, RIS
           open(os.path.join(HERE, "layout.json"), "w"))
 # trunk end caps upstream (left) - closed so the left end of the network reads as continuing off frame
 # outfall: a concrete headwall at the pond bank
-hw = box("Headwall", (0.5, 1.6, 1.4), (POND_X0 + 0.6, 0.8, TRUNK_Z + 0.1), M_BASIN, bevel=0.02); to_col(hw, C_UG)
-bpy.ops.mesh.primitive_cylinder_add(radius=TRUNK_R + 0.01, depth=1.0, vertices=48, location=(POND_X0 + 0.6, 0, TRUNK_Z), rotation=(0, R_(90), 0))
-hc = bpy.context.active_object; boolean(hw, hc); apply_mods(hw); bpy.data.objects.remove(hc, do_unlink=True)
-
 # ------------------------------------------------------------------ pond: water body (cut open at y=0) + reeds
 bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=64, ring_count=32, location=((POND_X0 + POND_X1) / 2, 6.0, 0.1))
 pw = bpy.context.active_object; pw.name = "PondWater"; pw.scale = ((POND_X1 - POND_X0) / 2 - 0.05, 8.95, 3.85)
@@ -364,8 +360,29 @@ for c in SHE.children:
                     hs_ = nt_.nodes.new("ShaderNodeHueSaturation"); hs_.inputs["Saturation"].default_value = 0.08; hs_.inputs["Value"].default_value = 2.6
                     nt_.links.new(nd.outputs['Color'], hs_.inputs['Color']); nt_.links.new(hs_.outputs['Color'], lk.to_socket)
 tint_kw(SHE, ("casualsuit",), (0.55, 0.85, 1.35))            # dusty blue
-tint_kw(NB, ("casualsuit",), (1.35, 0.55, 0.5))              # red
-tint_kw(OF, ("worksuit",), (1.6, 0.85, 0.2))                 # hi-vis orange city coverall
+
+def recolour(rig, kw, hue, sat, val):
+    for c in rig.children:
+        if c.type == 'MESH' and any(k in c.name.lower() for k in kw):
+            for m in c.data.materials:
+                nt_ = m.node_tree
+                for nd in [n for n in nt_.nodes if n.type == 'TEX_IMAGE' and n.image and "diffuse" in n.image.name.lower()]:
+                    for lk in list(nd.outputs['Color'].links):
+                        hs_ = nt_.nodes.new("ShaderNodeHueSaturation"); hs_.inputs["Hue"].default_value = hue
+                        hs_.inputs["Saturation"].default_value = sat; hs_.inputs["Value"].default_value = val
+                        nt_.links.new(nd.outputs['Color'], hs_.inputs['Color']); nt_.links.new(hs_.outputs['Color'], lk.to_socket)
+recolour(NB, ("casualsuit",), 0.9, 1.3, 1.0)     # blue tee -> red, so he never reads as her costume
+# official: the whole work suit desaturated, then multiplied to hi-vis orange (reads as a city crew coverall)
+for c in OF.children:
+    if c.type == 'MESH' and "worksuit" in c.name.lower():
+        for m in c.data.materials:
+            nt_ = m.node_tree
+            for nd in [n for n in nt_.nodes if n.type == 'TEX_IMAGE' and n.image and "diffuse" in n.image.name.lower()]:
+                for lk in list(nd.outputs['Color'].links):
+                    hs_ = nt_.nodes.new("ShaderNodeHueSaturation"); hs_.inputs["Saturation"].default_value = 0.0; hs_.inputs["Value"].default_value = 1.5
+                    mx_ = nt_.nodes.new("ShaderNodeMix"); mx_.data_type = 'RGBA'; mx_.blend_type = 'MULTIPLY'; mx_.inputs["Factor"].default_value = 1.0
+                    mx_.inputs["B"].default_value = (1.0, 0.33, 0.02, 1)
+                    nt_.links.new(nd.outputs['Color'], hs_.inputs['Color']); nt_.links.new(hs_.outputs['Color'], mx_.inputs['A']); nt_.links.new(mx_.outputs['Result'], lk.to_socket)
 for b, t in ((SHE_B, (1.0, 0.86, 0.76)), (NB_B, (1.0, 0.9, 0.82)), (OF_B, (1.0, 0.86, 0.76))):
     for m in b.data.materials: tint(m, t)
 # her yellow rubber gloves: the hand faces of her body get the latex material (a real MPFB hand, no sausage glove)
