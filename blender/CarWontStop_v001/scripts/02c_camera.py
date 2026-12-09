@@ -46,8 +46,10 @@ WP = [
     (T("B2", 72), lambda f: P(0.0, 0.50, 1.22), lambda f: P(0.0, -0.4, 1.13), 22),
     (T("B2", 110), lambda f: P(0.12, 0.50, 1.20), lambda f: face(MARK, f), 24),
     (T("B2", 160), lambda f: P(0.10, 0.56, 1.24), lambda f: rim_pt(150).lerp(rim_pt(30), 0.35).lerp(face(MARK, f), 0.35), 24),
+    (T("B2", 185), lambda f: P(0.07, 0.52, 1.22), lambda f: P(0.1, 6.0, 1.2), 24),
     (T("B2", 205), lambda f: P(0.03, 0.48, 1.19), lambda f: face(WIFE, f), 24),
     (T("B2", 250), lambda f: P(0.02, 0.40, 1.32), lambda f: face(DAUG, f).lerp(face(BRO, f), 0.5), 22),
+    (TE("B2", 48), lambda f: P(0.03, 0.44, 1.20), lambda f: P(0.05, 6.0, 1.0), 26),
     (TE("B2", 30), lambda f: P(0.04, 0.44, 1.12), lambda f: SPD, 30),
     (E2,      lambda f: P(0.04, 0.47, 1.08), lambda f: SPD, 34),
     # ---- B3: down into the footwell: the brake pedal stamped to the floor, no effect; back up to the needle
@@ -56,7 +58,8 @@ WP = [
     (TE("B3", 60), lambda f: P(-0.10, 0.66, 0.58), lambda f: PADc(f), 22),
     (TE("B3", 25), lambda f: P(0.03, 0.48, 0.98), lambda f: SPD, 30),
     (E3,      lambda f: P(0.03, 0.46, 1.06), lambda f: SPD, 32),
-    (T("B4", 18), lambda f: P(0.04, 0.25, 1.41), lambda f: face(BRO, f), 24),
+    (T("B4", 14), lambda f: P(0.04, 0.30, 1.38), lambda f: P(0.05, 6.0, 1.3), 24),
+    (T("B4", 24), lambda f: P(0.05, 0.05, 1.41), lambda f: face(BRO, f), 24),
     # ---- B4: up over the front seats: the brother-in-law on the phone, the daughter
     (T("B4", 45), lambda f: P(0.07, -0.20, 1.40), lambda f: face(BRO, f), 24),
     (T("B4", 120), lambda f: P(0.08, -0.29, 1.38), lambda f: face(BRO, f), 26),
@@ -64,7 +67,8 @@ WP = [
     (T("B4", 255), lambda f: P(0.07, -0.30, 1.38), lambda f: face(BRO, f), 26),
     (E4,       lambda f: P(0.06, -0.30, 1.37), lambda f: face(BRO, f), 28),
     # ---- B5: across the empty rear-left seat and OUT through its window; Mark seen through his window, slower cars torn past
-    (T("B5", 30), lambda f: P(-0.40, -0.30, 1.28), lambda f: P(-1.6, -0.4, 1.2), 24),
+    (T("B5", 30), lambda f: P(-0.40, -0.30, 1.28), lambda f: face(DAUG, f), 24),
+    (T("B5", 44), lambda f: P(-0.62, -0.38, 1.24), lambda f: P(-2.0, 0.3, 1.2).lerp(face(MARK, f), 0.5), 24),
     (T("B5", 58), lambda f: P(-0.98, -0.42, 1.20), lambda f: P(-1.6, 0.6, 1.2).lerp(face(MARK, f), 0.6), 24),
     (T("B5", 95), lambda f: P(-1.70, 0.05, 1.24), lambda f: face(MARK, f), 26),
     (E5,      lambda f: P(-1.60, 0.40, 1.30), lambda f: face(MARK, f), 28),
@@ -80,7 +84,8 @@ WP = [
     (T("B7", 18), lambda f: wpt(4.5, YH + 4.0, 8.0, f), lambda f: wpt(0.0, YH - 120.0, 2.0, f), 30),
     (T("B7", 55), lambda f: P(1.6, dive_y(f), 3.0), lambda f: P(0.0, 0.0, 1.0), 26),
     (T("B7", 105), lambda f: P(0.6, 7.0, 2.6), lambda f: P(0.0, 0.5, 1.1), 24),
-    (T("B7", 150), lambda f: P(0.1, 3.0, 2.4), lambda f: P(-3.0, 3.0, 1.0), 24),
+    (T("B7", 140), lambda f: P(0.2, 3.4, 2.5), lambda f: P(0.0, 0.4, 1.2), 24),
+    (T("B7", 160), lambda f: P(0.1, 2.6, 2.3), lambda f: P(-4.0, 2.8, 1.2), 24),
     (T("B7", 180), lambda f: P(0.0, 1.9, 1.95), lambda f: P(0.0, 40.0, 0.6), 24),
     (E7,       lambda f: P(0.0, 1.8, 1.90), lambda f: P(0.0, 60.0, 0.7), 24),
     # ---- B8: down through the windshield again: the brother-in-law shouting into the phone, then the red lights ahead
@@ -96,7 +101,7 @@ WP = [
     # ---- B9: the daughter grabs her mother's hand; whip forward and rush at the red lights -> cut to black on 'hold on'
     (T("B9", 40), lambda f: P(-0.13, 0.04, 1.34), lambda f: face(DAUG, f).lerp(P(0.03, -0.30, 1.19), 0.40), 24),
     (T("B9", 110), lambda f: P(-0.12, 0.02, 1.33), lambda f: face(DAUG, f).lerp(P(0.03, -0.30, 1.19), 0.40), 24),
-    (T("B9", 125), lambda f: P(0.05, 0.10, 1.41), lambda f: face(MARK, f), 24),
+    (T("B9", 125), lambda f: P(0.05, 0.22, 1.36), lambda f: P(-0.37, 0.45, 1.2), 24),
     (T("B9", 140), lambda f: P(0.02, 0.30, 1.25), lambda f: face(MARK, f), 24),
     (T("B9", 165), lambda f: P(0.0, 0.32, 1.21), lambda f: P(0.0, 30.0, 1.0), 24),
     (T("B9", 205), lambda f: P(0.0, 0.42, 1.20), lambda f: P(0.0, 30.0, 1.0), 24),

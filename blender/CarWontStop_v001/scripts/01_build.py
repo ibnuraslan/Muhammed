@@ -197,9 +197,10 @@ bb = [sw.matrix_world @ Vector(c) for c in sw.bound_box]; swc = sum(bb, Vector()
 sc["WHEEL_C"] = tuple(swc); print("STEERING", swc, sw.dimensions)
 # re-pivot the steering wheel at its own centre so it can be turned (keyed in stage B)
 sw.data.transform(Matrix.Translation(-swc)); sw.location = swc; sw.name = "SteeringWheel"
-bm_ = bmesh.new(); bm_.from_mesh(interior.data)
-kill = [v for v in bm_.verts if abs(v.co.x) < 0.22 and 0.20 < v.co.y < 0.60 and 1.18 < v.co.z < 1.43]
-bmesh.ops.delete(bm_, geom=kill, context='VERTS'); bm_.to_mesh(interior.data); bm_.free(); print("MIRROR verts removed", len(kill))
+for o_ in [o for o in parts if o.name.startswith(("Interior_GEN4DR", "bottom_UCB_BOTTOM"))]:
+    bm_ = bmesh.new(); bm_.from_mesh(o_.data)
+    kill = [v for v in bm_.verts if abs(v.co.x) < 0.22 and 0.12 < v.co.y < 0.66 and 1.10 < v.co.z < 1.43]
+    bmesh.ops.delete(bm_, geom=kill, context='VERTS'); bm_.to_mesh(o_.data); bm_.free(); print("MIRROR verts removed", o_.name, len(kill))
 dash = [o for o in parts if "Dashboard" in o.name][0]; dash.name = "Dashboard"
 
 # ---- speedometer (generic dial texture) in the cluster behind the wheel, a needle keyed in stage B
