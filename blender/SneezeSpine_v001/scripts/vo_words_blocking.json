@@ -1,0 +1,522 @@
+[
+{
+"word": "She",
+"start": 0.3,
+"frame": 19
+},
+{
+"word": "sneezed",
+"start": 0.717,
+"frame": 44
+},
+{
+"word": "so",
+"start": 1.133,
+"frame": 69
+},
+{
+"word": "hard",
+"start": 1.55,
+"frame": 94
+},
+{
+"word": "that",
+"start": 1.967,
+"frame": 119
+},
+{
+"word": "a",
+"start": 2.383,
+"frame": 144
+},
+{
+"word": "disc",
+"start": 2.8,
+"frame": 169
+},
+{
+"word": "in",
+"start": 3.217,
+"frame": 194
+},
+{
+"word": "her",
+"start": 3.633,
+"frame": 219
+},
+{
+"word": "spine",
+"start": 4.05,
+"frame": 244
+},
+{
+"word": "ruptured",
+"start": 4.467,
+"frame": 269
+},
+{
+"word": "and",
+"start": 4.883,
+"frame": 294
+},
+{
+"word": "trapped",
+"start": 5.3,
+"frame": 319
+},
+{
+"word": "a",
+"start": 5.717,
+"frame": 344
+},
+{
+"word": "nerve",
+"start": 6.133,
+"frame": 369
+},
+{
+"word": "between",
+"start": 6.55,
+"frame": 394
+},
+{
+"word": "two",
+"start": 6.967,
+"frame": 419
+},
+{
+"word": "vertebrae.",
+"start": 7.383,
+"frame": 444
+},
+{
+"word": "Almost",
+"start": 7.8,
+"frame": 469
+},
+{
+"word": "immediately,",
+"start": 8.217,
+"frame": 494
+},
+{
+"word": "she",
+"start": 8.633,
+"frame": 519
+},
+{
+"word": "lost",
+"start": 9.05,
+"frame": 544
+},
+{
+"word": "the",
+"start": 9.467,
+"frame": 569
+},
+{
+"word": "ability",
+"start": 9.883,
+"frame": 594
+},
+{
+"word": "to",
+"start": 10.3,
+"frame": 619
+},
+{
+"word": "move",
+"start": 10.717,
+"frame": 644
+},
+{
+"word": "normally",
+"start": 11.133,
+"frame": 669
+},
+{
+"word": "and",
+"start": 11.55,
+"frame": 694
+},
+{
+"word": "was",
+"start": 11.967,
+"frame": 719
+},
+{
+"word": "left",
+"start": 12.383,
+"frame": 744
+},
+{
+"word": "in",
+"start": 12.8,
+"frame": 769
+},
+{
+"word": "extreme",
+"start": 13.217,
+"frame": 794
+},
+{
+"word": "pain.",
+"start": 13.633,
+"frame": 819
+},
+{
+"word": "Doctors",
+"start": 14.05,
+"frame": 844
+},
+{
+"word": "operated",
+"start": 14.467,
+"frame": 869
+},
+{
+"word": "three",
+"start": 14.883,
+"frame": 894
+},
+{
+"word": "separate",
+"start": 15.3,
+"frame": 919
+},
+{
+"word": "times,",
+"start": 15.717,
+"frame": 944
+},
+{
+"word": "but",
+"start": 16.133,
+"frame": 969
+},
+{
+"word": "nothing",
+"start": 16.55,
+"frame": 994
+},
+{
+"word": "fixed",
+"start": 16.967,
+"frame": 1019
+},
+{
+"word": "it,",
+"start": 17.383,
+"frame": 1044
+},
+{
+"word": "and",
+"start": 17.8,
+"frame": 1069
+},
+{
+"word": "for",
+"start": 18.217,
+"frame": 1094
+},
+{
+"word": "the",
+"start": 18.633,
+"frame": 1119
+},
+{
+"word": "next",
+"start": 19.05,
+"frame": 1144
+},
+{
+"word": "two",
+"start": 19.467,
+"frame": 1169
+},
+{
+"word": "years",
+"start": 19.883,
+"frame": 1194
+},
+{
+"word": "she",
+"start": 20.3,
+"frame": 1219
+},
+{
+"word": "spent",
+"start": 20.717,
+"frame": 1244
+},
+{
+"word": "most",
+"start": 21.133,
+"frame": 1269
+},
+{
+"word": "of",
+"start": 21.55,
+"frame": 1294
+},
+{
+"word": "her",
+"start": 21.967,
+"frame": 1319
+},
+{
+"word": "life",
+"start": 22.383,
+"frame": 1344
+},
+{
+"word": "in",
+"start": 22.8,
+"frame": 1369
+},
+{
+"word": "bed",
+"start": 23.217,
+"frame": 1394
+},
+{
+"word": "taking",
+"start": 23.633,
+"frame": 1419
+},
+{
+"word": "painkillers",
+"start": 24.05,
+"frame": 1444
+},
+{
+"word": "so",
+"start": 24.467,
+"frame": 1469
+},
+{
+"word": "powerful",
+"start": 24.883,
+"frame": 1494
+},
+{
+"word": "they",
+"start": 25.3,
+"frame": 1519
+},
+{
+"word": "caused",
+"start": 25.717,
+"frame": 1544
+},
+{
+"word": "hallucinations.",
+"start": 26.133,
+"frame": 1569
+},
+{
+"word": "Eventually,",
+"start": 26.55,
+"frame": 1594
+},
+{
+"word": "doctors",
+"start": 26.967,
+"frame": 1619
+},
+{
+"word": "placed",
+"start": 27.383,
+"frame": 1644
+},
+{
+"word": "a",
+"start": 27.8,
+"frame": 1669
+},
+{
+"word": "plastic",
+"start": 28.217,
+"frame": 1694
+},
+{
+"word": "cage",
+"start": 28.633,
+"frame": 1719
+},
+{
+"word": "around",
+"start": 29.05,
+"frame": 1744
+},
+{
+"word": "the",
+"start": 29.467,
+"frame": 1769
+},
+{
+"word": "damaged",
+"start": 29.883,
+"frame": 1794
+},
+{
+"word": "section",
+"start": 30.3,
+"frame": 1819
+},
+{
+"word": "of",
+"start": 30.717,
+"frame": 1844
+},
+{
+"word": "her",
+"start": 31.133,
+"frame": 1869
+},
+{
+"word": "spine",
+"start": 31.55,
+"frame": 1894
+},
+{
+"word": "to",
+"start": 31.967,
+"frame": 1919
+},
+{
+"word": "relieve",
+"start": 32.383,
+"frame": 1944
+},
+{
+"word": "the",
+"start": 32.8,
+"frame": 1969
+},
+{
+"word": "pressure",
+"start": 33.217,
+"frame": 1994
+},
+{
+"word": "on",
+"start": 33.633,
+"frame": 2019
+},
+{
+"word": "the",
+"start": 34.05,
+"frame": 2044
+},
+{
+"word": "nerve.",
+"start": 34.467,
+"frame": 2069
+},
+{
+"word": "Within",
+"start": 34.883,
+"frame": 2094
+},
+{
+"word": "a",
+"start": 35.3,
+"frame": 2119
+},
+{
+"word": "week,",
+"start": 35.717,
+"frame": 2144
+},
+{
+"word": "she",
+"start": 36.133,
+"frame": 2169
+},
+{
+"word": "was",
+"start": 36.55,
+"frame": 2194
+},
+{
+"word": "walking",
+"start": 36.967,
+"frame": 2219
+},
+{
+"word": "again.",
+"start": 37.383,
+"frame": 2244
+},
+{
+"word": "But",
+"start": 37.8,
+"frame": 2269
+},
+{
+"word": "after",
+"start": 38.217,
+"frame": 2294
+},
+{
+"word": "everything",
+"start": 38.633,
+"frame": 2319
+},
+{
+"word": "that",
+"start": 39.05,
+"frame": 2344
+},
+{
+"word": "one",
+"start": 39.467,
+"frame": 2369
+},
+{
+"word": "sneeze",
+"start": 39.883,
+"frame": 2394
+},
+{
+"word": "caused,",
+"start": 40.3,
+"frame": 2419
+},
+{
+"word": "she",
+"start": 40.717,
+"frame": 2444
+},
+{
+"word": "became",
+"start": 41.133,
+"frame": 2469
+},
+{
+"word": "terrified",
+"start": 41.55,
+"frame": 2494
+},
+{
+"word": "of",
+"start": 41.967,
+"frame": 2519
+},
+{
+"word": "sneezing",
+"start": 42.383,
+"frame": 2544
+},
+{
+"word": "normally",
+"start": 42.8,
+"frame": 2569
+},
+{
+"word": "again.",
+"start": 43.217,
+"frame": 2594
+}
+]
