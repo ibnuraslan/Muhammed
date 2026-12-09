@@ -185,7 +185,7 @@ bench = mesh_obj('Bench', [(-900, -500, 0), (900, -500, 0), (900, 420, 0), (-900
                  [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], False, LAB)
 bm_bench = pbr('BenchWood', 'laminate_floor_02', scale=0.004, tint=(1.0, 0.85, 0.7), rough_mul=0.8, bump=0.25)
 setmat(bench, bm_bench)
-wallm = pbr('WallBlue', 'blue_painted_planks', scale=0.0015, tint=(0.7, 1.0, 1.5), rough_mul=1.0, bump=0.15)
+wallm = pbr('WallBlue', 'brushed_concrete', scale=0.0008, tint=(0.05, 0.32, 1.1), rough_mul=1.0, bump=0.08)
 wall = mesh_obj('WallBack', [(-3000, 900, -900), (3000, 900, -900), (3000, 900, 2500), (-3000, 900, 2500)], [(0, 1, 2, 3)], False, LAB)
 setmat(wall, wallm)
 wall2 = mesh_obj('WallLeft', [(-1400, -3000, -900), (-1400, 900, -900), (-1400, 900, 2500), (-1400, -3000, 2500)], [(0, 1, 2, 3)], False, LAB)
@@ -376,14 +376,16 @@ setmat(TUBE, tm)
 INK_T = lathe('InkInTube', [(0.0005, 0), (RB * 0.5, 0), (RT * 0.5, -L_TUBE), (0.0005, -L_TUBE)], 16, False)
 inkm = mat('InkGreen', (0.1, 1.0, 0.25), 0.2); ib = inkm.node_tree.nodes['Principled BSDF']
 ib.inputs['Emission Color'].default_value = (0.15, 1.0, 0.3, 1); ib.inputs['Emission Strength'].default_value = 4.0
-setmat(INK_T, inkm); INK_T.parent = TUBE
+inkm2 = mat('InkInside', (0.1, 1.0, 0.25), 0.2); ib2 = inkm2.node_tree.nodes['Principled BSDF']
+ib2.inputs['Emission Color'].default_value = (0.15, 1.0, 0.3, 1); ib2.inputs['Emission Strength'].default_value = 0.8
+setmat(INK_T, inkm2); INK_T.parent = TUBE
 # resin coat: glossy clear shell that grows up from the tip (origin at the tip)
 cprof = []
 for i in range(61):
     t = i / 60; cprof.append((lerp(RB, RT, t ** 0.8) * 1.08 + 0.018, -L_TUBE * t))
 cprof = [(0.0005, -L_TUBE - 0.02)] + list(reversed(cprof)) + [(0.0005, 0.0)]
 COAT = lathe('ResinCoat', [(rr, z + L_TUBE) for rr, z in cprof], 40, False)
-coatm = mat('Resin', (1.0, 0.92, 0.7), 0.03, 0.0, **{'Transmission Weight': 1.0, 'IOR': 1.52, 'Coat Weight': 1.0})
+coatm = mat('Resin', (1.0, 0.78, 0.35), 0.02, 0.0, **{'Transmission Weight': 0.92, 'IOR': 1.52, 'Coat Weight': 1.0})
 cb_ = coatm.node_tree.nodes['Principled BSDF']; cb_.inputs['Emission Color'].default_value = (0.55, 0.25, 1.0, 1)
 setmat(COAT, coatm)
 COAT.parent = TUBE; COAT.location = (0, 0, -L_TUBE)
@@ -520,9 +522,9 @@ for v in bm.verts:
     n = v.co.normalized(); v.co = n * 0.27 * (1 + 0.18 * math.sin(n.x * 7 + 1) * math.cos(n.y * 5) + 0.1 * math.sin(n.z * 11))
     v.co.z *= 0.8
 bm.to_mesh(sg.data); bm.free(); sg.location = SAND
-setmat(sg, mat('Quartz', (0.95, 0.82, 0.62), 0.35, 0.0, **{'Subsurface Weight': 0.8, 'Subsurface Radius': (1, 0.8, 0.6), 'Subsurface Scale': 0.08, 'Transmission Weight': 0.25}))
+setmat(sg, mat('Quartz', (0.78, 0.52, 0.25), 0.45, 0.0, **{'Subsurface Weight': 0.35, 'Subsurface Radius': (1, 0.7, 0.4), 'Subsurface Scale': 0.05}))
 sgn = sg.data.materials[0].node_tree; vor = sgn.nodes.new('ShaderNodeTexVoronoi'); vor.inputs['Scale'].default_value = 30
-bp = sgn.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.5; bp.inputs['Distance'].default_value = 0.01
+bp = sgn.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.9; bp.inputs['Distance'].default_value = 0.02
 sgn.links.new(vor.outputs['Distance'], bp.inputs['Height']); sgn.links.new(bp.outputs['Normal'], sgn.nodes['Principled BSDF'].inputs['Normal'])
 for p in sg.data.polygons: p.use_smooth = True
 # printed lines (B09) as bevelled curves revealed with bevel_factor_end (keyed, follows retimes)
@@ -556,8 +558,8 @@ def lattice_tower(name, c, h=0.5, w=0.16, layers=10, rad=0.0085):
     o = link(bpy.data.objects.new(name, me)); o.location = (0, 0, ZS); o.data.materials.append(inkm)
     for p in me.polygons: p.use_smooth = True
     return o
-TWR = [V(2.7, 45.45, 0), V(3.15, 45.85, 0), V(3.3, 45.2, 0)]
-towers = [lattice_tower(f'LatticeTower{i}', c, h) for i, (c, h) in enumerate(zip(TWR, (0.5, 0.42, 0.36)))]
+TWR = [V(2.7, 45.45, 0), V(3.15, 45.95, 0)]
+towers = [lattice_tower(f'LatticeTower{i}', c, h) for i, (c, h) in enumerate(zip(TWR, (0.5, 0.42)))]
 # GN reveal: delete geometry above a keyed height (Reveal input)
 def reveal_gn():
     ng = bpy.data.node_groups.new('RevealZ', 'GeometryNodeTree')
@@ -580,14 +582,22 @@ def tower_reveal(t, f, v):
 # "normal printer" part: orange PLA wall with 0.4 mm layer lines (each line taller than our whole tower)
 NP_X0 = 4.0
 bm = bmesh.new()
-for k in range(9):
-    z = 0.2 + 0.4 * k
-    m = Matrix.Translation((NP_X0 + 4.0, 45.6, z)) @ Matrix.Rotation(math.radians(90), 4, 'Y')
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=20, radius1=0.21, radius2=0.21, depth=8.0, matrix=m)
+for k in range(0):
+    z = 0.16 + 0.3 * k
+    m = Matrix.Translation((NP_X0 + 4.0, 45.6, z)) @ Matrix.Rotation(math.radians(90), 4, 'Y') @ Matrix.Diagonal((0.55, 1.0, 1.0, 1.0))
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=0.24, radius2=0.24, depth=8.0, matrix=m)
+    m2 = Matrix.Translation((NP_X0 + 4.0, 47.2, z)) @ Matrix.Rotation(math.radians(90), 4, 'Y') @ Matrix.Diagonal((0.55, 1.0, 1.0, 1.0))
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=0.24, radius2=0.24, depth=8.0, matrix=m2)
+    bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((NP_X0 + 4.0, 46.4, z)) @ Matrix.Diagonal((8.0, 1.5, 0.3, 1.0)))
+for k in range(12):
+    z = 0.16 + 0.3 * k
+    for yy in (45.6, 46.08, 46.56, 47.04):
+        bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((NP_X0 + 4.0, yy, z)) @ Matrix.Diagonal((8.0, 0.5, 0.31, 1.0)))
 me = bpy.data.meshes.new('NormalPrint'); bm.to_mesh(me); bm.free()
-NPRINT = link(bpy.data.objects.new('NormalPrint', me)); NPRINT.location = (0, 0, ZS)
+NPRINT = link(bpy.data.objects.new('NormalPrint', me)); NPRINT.location = (0, 0, ZS); recalc(NPRINT)
 for p in me.polygons: p.use_smooth = True
 NPRINT.scale = (1, 1, 1)
+bv = NPRINT.modifiers.new('bev', 'BEVEL'); bv.width = 0.13; bv.segments = 4; bv.limit_method = 'NONE'
 setmat(NPRINT, mat('PLAOrange', (1.0, 0.32, 0.02), 0.35, 0.0, **{'Subsurface Weight': 0.3, 'Subsurface Scale': 0.2, 'Subsurface Radius': (1, 0.4, 0.1)}))
 # ink bead at the tube tip (B09) – parented to the tube, scaled up when ink arrives
 BEAD = bpy.data.objects.new('InkBead', bpy.data.meshes.new('InkBead')); link(BEAD)
@@ -667,7 +677,7 @@ SKIN_O = link(bpy.data.objects.new('Skin', me), SKIN)
 for p in me.polygons: p.use_smooth = True
 sub = SKIN_O.modifiers.new('sub', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
 skm = bpy.data.materials.new('SkinSSS'); skm.use_nodes = True; nt = skm.node_tree; b = nt.nodes['Principled BSDF']
-b.inputs['Base Color'].default_value = (0.86, 0.52, 0.40, 1); b.inputs['Subsurface Weight'].default_value = 1.0
+b.inputs['Base Color'].default_value = (0.8, 0.44, 0.32, 1); b.inputs['Subsurface Weight'].default_value = 1.0
 b.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.18); b.inputs['Subsurface Scale'].default_value = 0.6
 b.inputs['Roughness'].default_value = 0.42; b.inputs['Specular IOR Level'].default_value = 0.55; b.inputs['Coat Weight'].default_value = 0.15
 b.inputs['Coat Roughness'].default_value = 0.25
@@ -676,7 +686,7 @@ vo2 = nt.nodes.new('ShaderNodeTexVoronoi'); vo2.inputs['Scale'].default_value = 
 cr = nt.nodes.new('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = 0.0; cr.inputs['From Max'].default_value = 0.18
 cr2 = nt.nodes.new('ShaderNodeMapRange'); cr2.inputs['From Min'].default_value = 0.0; cr2.inputs['From Max'].default_value = 0.05
 mx = nt.nodes.new('ShaderNodeMath'); mx.operation = 'MINIMUM'
-bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.45; bp.inputs['Distance'].default_value = 0.05
+bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.7; bp.inputs['Distance'].default_value = 0.08
 nt.links.new(vo.outputs['Distance'], cr.inputs['Value']); nt.links.new(vo2.outputs['Distance'], cr2.inputs['Value'])
 nt.links.new(cr.outputs[0], mx.inputs[0]); nt.links.new(cr2.outputs[0], mx.inputs[1]); nt.links.new(mx.outputs[0], bp.inputs['Height'])
 nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
@@ -747,7 +757,7 @@ MS = bpy.data.collections.new('Microscope'); sc.collection.children.link(MS)
 MSC = 0.78
 ms_root, ms_objs = import_glb(os.path.join(ASSETS, 'microscope.glb'), MS, MSC)
 # objective lens_5 centre in model space (0,-14.6,122.4); place it 16 mm above the specimen
-ms_root.location = V(SPEC_POS.x + 1.6, SPEC_POS.y + 14.6 * MSC, ZS + 18.0 - 122.4 * MSC)
+ms_root.location = V(SPEC_POS.x + 1.6, SPEC_POS.y + 14.6 * MSC, ZS + 24.0 - 122.4 * MSC)
 LOWER = [o for o in ms_objs if o.type == 'MESH']
 bpy.context.view_layer.update()
 ms_low = []
@@ -885,10 +895,21 @@ for k in range(n_z + 1):
     f = b10s + 30 + k * 9; t = k / n_z
     dx = 0.06 * math.cos(k * math.pi / 2); dy = 0.06 * math.sin(k * math.pi / 2)
     headkey(f, T0.x + dx, T0.y - 46.0 + dy, TH * t + 0.02)
-headkey(b10e, T0.x + 0.2, T0.y - 46.0, TH + 0.35)
+T1 = TWR[1]; TH1 = 0.42
+headkey(b10s + 178, T0.x, T0.y - 46.0, TH + 0.12)
+headkey(b10s + 188, T1.x, T1.y - 46.0, TH1 * 0 + 0.12)
+headkey(b10s + 194, T1.x, T1.y - 46.0, 0.02)
+for k in range(n_z + 1):
+    f = b10s + 196 + k * 5; t = k / n_z
+    dx = 0.06 * math.cos(k * math.pi / 2); dy = 0.06 * math.sin(k * math.pi / 2)
+    headkey(f, T1.x + dx, T1.y - 46.0 + dy, TH1 * t + 0.02)
+headkey(b10e, T1.x + 0.3, T1.y - 46.0, TH1 + 0.4)
 headkey(b11s + 120, -1.0, 0.0, 0.25); headkey(b12s + 100, 1.5, 0.0, 0.25); headkey(b12e, -1.0, 0.0, 0.25)
-for f, v in ((1, 0.0), (b10s + 30, 0.0), (b10s + 30 + n_z * 9, TH)): tower_reveal(towers[0], f, v)
-for t_ in towers[1:]: tower_reveal(t_, 1, 1.0)
+for f, v in ((1, -1.0), (b10s + 29, -1.0), (b10s + 30, 0.0), (b10s + 30 + n_z * 9, TH)): tower_reveal(towers[0], f, v)
+for f, v in ((1, -1.0), (b10s + 195, -1.0), (b10s + 196, 0.0), (b10s + 196 + n_z * 5, TH1)): tower_reveal(towers[1], f, v)
+for t_ in towers:
+    for fc in all_fcurves(t_):
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 # printed lines
 LN1.data.bevel_factor_end = 0; LN1.data.keyframe_insert('bevel_factor_end', frame=1); LN1.data.keyframe_insert('bevel_factor_end', frame=b9s + 30)
 LN1.data.bevel_factor_end = 1; LN1.data.keyframe_insert('bevel_factor_end', frame=b9s + 140)
@@ -951,7 +972,8 @@ key(M_LIVE, 40, loc=LIVE_ON_SKIN + V(0.03, 0, -0.2), rot=(math.radians(-7), 0, f
 key(M_LIVE, 85, loc=LIVE_ON_SKIN + V(0.05, 0, -0.22), rot=(math.radians(-7.5), 0, face_x))
 key(M_LIVE, 100, loc=LIVE_ON_SKIN + V(-0.05, 0, 0.15), rot=(0, 0, face_x))       # yanks the proboscis out
 key(M_LIVE, 118, loc=LIVE_ON_SKIN + V(-1.0, 0, 3.0), rot=(math.radians(8), 0, face_x))
-key(M_LIVE, 140, loc=LIVE_ON_SKIN + V(-9.0, -4.0, 16.0), rot=(math.radians(14), 0, face_x - 0.4))
+key(M_LIVE, 128, loc=LIVE_ON_SKIN + V(-5.5, -2.2, 10.5), rot=(math.radians(14), 0, face_x - 0.4))
+key(M_LIVE, 140, loc=LIVE_ON_SKIN + V(-12.0, -5.0, 22.0), rot=(math.radians(16), 0, face_x - 0.5))
 dimple(1, 0.1); dimple(40, 0.16); dimple(85, 0.18); dimple(98, 0.0); dimple(104, -0.06); dimple(112, 0.0)
 for f in range(1, 100, 14):
     pb = RIG_LIVE.pose.bones[ABD]; pb.scale = (1, 1, 1); pb.keyframe_insert('scale', frame=f)
@@ -966,7 +988,8 @@ for o in list(SKIN.objects):
     vis(o, 1, True); vis(o, 160, False)
 # B11: flies in and lands on the slide beside the nozzle, facing the needle
 LAND = V(-3.6, 47.4, ZS + FEET_Z)
-key(M_LIVE, b11s, loc=LAND + V(-14, 10, 14), rot=(math.radians(12), 0, face_x + 0.6))
+key(M_LIVE, b11s, loc=LAND + V(-10, 6, 11.5), rot=(math.radians(12), 0, face_x + 0.6))
+key(M_LIVE, b11s + 35, loc=LAND + V(-5.5, 3.5, 6.5), rot=(math.radians(10), 0, face_x + 0.35))
 key(M_LIVE, b11s + 70, loc=LAND + V(-2.0, 0.6, 2.2), rot=(math.radians(6), 0, face_x + 0.15))
 key(M_LIVE, b11s + 95, loc=LAND + V(0, 0, 0.05), rot=(0, 0, face_x))
 key(M_LIVE, b11s + 105, loc=LAND, rot=(0, 0, face_x))
@@ -986,7 +1009,7 @@ for o in [M_SPEC] + list(M_SPEC.children_recursive):
         vis(o, 1, True)
 # microscope turret over the slide only during B01–B05
 for o in ms_objs:
-    if o.type == 'MESH' and o not in ms_low: vis(o, 1, True); vis(o, b6s, False)
+    if o.type == 'MESH' and o not in ms_low: vis(o, 1, True); vis(o, B['B03'][0] + 90, False)
 # dust and the objective light
 def dust(f, d): DUST.inputs['Density'].default_value = d; DUST.inputs['Density'].keyframe_insert('default_value', frame=f)
 dust(1, 0.0); dust(b1s + 140, 0.0); dust(b2s, 0.004); dust(b5e, 0.004); dust(b5e + 1, 0.0)
@@ -1013,15 +1036,15 @@ def tube_pts(f):
 LP_TIP = LIVE_ON_SKIN + V(PROB_TIP_L.y, 0, PROB_TIP_L.z)          # proboscis tip (facing +x)
 LP_BASE = LIVE_ON_SKIN + V(PROB_BASE_L.y, 0, PROB_BASE_L.z)
 HEADL = LIVE_ON_SKIN + V(1.0, 0, -0.1)
-ck(1, LP_BASE + V(3.2, -5.2, 0.6), (LP_BASE + LP_TIP) / 2 + V(0, 0, 0.25), 60, 3.2)
-ck(45, LP_BASE + V(2.6, -3.4, -0.3), (LP_BASE * 0.35 + LP_TIP * 0.65), 60, 3.2)
-ck(88, LP_TIP + V(1.2, -2.0, 0.15), LP_TIP + V(-0.2, 0, 0.1), 60, 3.2)
+ck(1, LP_TIP + V(1.3, -2.9, 1.5), LP_TIP + V(-0.55, 0, 0.85), 45, 3.2)
+ck(45, LP_TIP + V(0.8, -1.9, 1.2), LP_TIP + V(-0.2, 0, 0.35), 50, 3.2)
+ck(88, LP_TIP + V(0.9, -1.6, 0.6), LP_TIP + V(-0.15, 0, 0.15), 55, 3.2)
 ck(104, LP_TIP + V(0.6, -3.2, 0.9), LIVE_ON_SKIN + V(0.3, 0, 1.2), 50, 4)
-ck(126, LIVE_ON_SKIN + V(2.0, -9.0, 4.0), LIVE_ON_SKIN + V(-3.0, -1.5, 9.0), 40, 5.6)
-# whip (≈14 frames) across the lab to the specimen on the slide
+ck(116, LIVE_ON_SKIN + V(1.5, -8.0, 2.5), LIVE_ON_SKIN + V(-0.8, 0, 2.6), 40, 5.6)
+ck(128, LIVE_ON_SKIN + V(-0.5, -11.0, 6.0), LIVE_ON_SKIN + V(-5.5, -2.2, 10.5), 40, 5.6)
+# whip (12 frames) across the lab to the specimen on the slide
 SPH = SPEC_POS + V(0.8, 0, 0.6)
-ck(140, SPEC_POS + V(-30, -30, 22), SPEC_POS + V(-60, 0, 30), 35, 8)
-ck(152, SPEC_POS + V(6.0, -9.0, 3.0), SPH + V(-0.5, 0, 0), 45, 4)
+ck(140, SPEC_POS + V(6.0, -9.0, 3.0), SPH + V(-0.5, 0, 0), 45, 4)
 ck(175, PB_W + V(2.4, -4.6, 1.4), (PB_W + PT_W) / 2, 60, 3.2)
 ck(210, PB_W + AX * 1.4 + V(2.2, -3.8, 0.9), PB_W + AX * 2.2, 60, 3.2)
 # --- B02: orbit the lifted tube in the light shaft
@@ -1083,18 +1106,21 @@ base, tip, ax = tube_pts(b8e)
 ck(b8s + 175, base + V(-0.9, -1.6, -0.5), (base + tip) / 2, 50, 4)
 ck(b8e, tip + V(-0.9, -1.8, 0.4), tip + V(0, 0, 0.3), 55, 4)
 # --- B09: low tracking dolly beside the tip, the sand grain looming
-for f in range(b9s + 10, b9e + 1, 45):
+for f in range(b9s + 10, b9e - 4, 15):
     base, tip, ax = tube_pts(f)
-    ck(f, V(tip.x - 0.6, SAND.y + 1.6, ZS + 0.55), V(tip.x + 0.2, 46.3, ZS + 0.12), 50, 4)
-ck(b9e, V(LX0 + 0.2, SAND.y + 1.7, ZS + 0.7), V(0.2, 46.4, ZS + 0.1), 45, 4)
+    ck(f, V(tip.x - 0.35, tip.y - 1.25, ZS + 0.5), V(tip.x + 0.1, tip.y + 0.25, ZS + 0.28), 40, 4)
+base, tip, ax = tube_pts(b9e)
+ck(b9e, V(tip.x - 0.4, tip.y - 1.35, ZS + 0.55), V(tip.x + 0.1, tip.y + 0.25, ZS + 0.3), 40, 4)
 # --- B10: orbit up the tower, then slide sideways to reveal the orange layer wall
 for k, f in enumerate(range(b10s + 20, b10s + 200, 30)):
     t = (f - b10s - 20) / 180; a = math.radians(lerp(-60, 40, t))
-    ck(f, T0 + V(1.4 * math.cos(a) - 0.2, 1.4 * math.sin(a) - 1.6 + 0.0, ZS + lerp(0.25, 0.7, t)), T0 + V(0, 0, ZS + lerp(0.15, 0.4, t)), 60, 4)
-ck(b10s + 270, T0 + V(-1.2, -2.6, ZS + 1.2), T0 + V(1.2, 0.0, ZS + 0.6), 45, 5.6)
-ck(b10e, T0 + V(-1.9, -3.6, ZS + 1.8), T0 + V(1.9, 0.0, ZS + 0.9), 40, 5.6)
+    ck(f, T0 + V(1.1 * math.cos(a) - 0.2, 1.1 * math.sin(a) - 0.9, ZS + lerp(0.35, 0.75, t)), T0 + V(0.1, 0.1, ZS + lerp(0.2, 0.45, t)), 40, 4)
+ck(b10s + 270, T0 + V(-0.7, -2.3, ZS + 0.9), T0 + V(0.9, 0.3, ZS + 0.4), 35, 5.6)
+ck(b10e, T0 + V(-1.1, -3.1, ZS + 1.3), T0 + V(1.2, 0.3, ZS + 0.55), 35, 5.6)
 # --- B11: arc around the landing mosquito and the nozzle
-ck(b11s + 40, V(-4.0, 40.0, ZS + 4.0), V(-1.0, 46.6, ZS + 1.8), 40, 5.6)
+ck(b11s, LAND + V(-8.0, -6.0, 11.0), LAND + V(-10.0, 6.0, 11.5), 40, 5.6)
+ck(b11s + 35, LAND + V(-4.0, -8.0, 7.0), LAND + V(-5.5, 3.5, 6.5), 40, 5.6)
+ck(b11s + 70, LAND + V(1.0, -8.0, 3.0), LAND + V(-1.5, 0.6, 2.0), 40, 5.6)
 ck(b11s + 110, V(-3.0, 40.5, ZS + 2.2), V(-2.2, 47.2, ZS + 1.2), 45, 5.6)
 ck(b11e, V(1.6, 40.4, ZS + 2.0), V(-1.8, 47.0, ZS + 1.1), 45, 5.6)
 # --- B12: pull up and back to the lab wide; logo readable at the end
@@ -1115,7 +1141,7 @@ set_interp(CAM, 'BEZIER'); set_interp(AIM, 'BEZIER'); set_interp(camd, 'BEZIER')
 for o in (CAM, AIM):
     for fc in all_fcurves(o):
         for kp in fc.keyframe_points:
-            if 126 <= kp.co[0] <= 152: kp.interpolation = 'BEZIER'
+            if 128 <= kp.co[0] < 140: kp.interpolation = 'LINEAR'
 for o in (HEAD, M_LIVE, TW, DRIP, COAT, glue, PLUNG, INK_T, BEAD, drop):
     set_interp(o, 'BEZIER')
 for o in bpy.data.objects:
