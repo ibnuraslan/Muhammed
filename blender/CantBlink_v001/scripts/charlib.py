@@ -60,8 +60,14 @@ def key_bone(rig, bone, frame, rot=None, loc=None):
 
 # face controls --------------------------------------------------------------
 # lid: 0 = normally open, 1 = fully closed.  droop baseline for ptosis ~0.55
-LID_CLOSE_DEG = 28.0
+LID_CLOSE_DEG = 40.0   # 40 deg closes the child lid fully (28 left a slit with lashes over the eyeball)
+PTOSIS = set()   # rigs whose LEFT lid droops; the right eye opens normally unless the lids close
 def lids(rig, frame, upper, side=('L', 'R')):
+    for s in side:
+        v = upper
+        if rig.name in PTOSIS and s == 'R' and 0.0 < v < 0.9: v = 0.04
+        key_bone(rig, 'orbicularis03.' + s, frame, rot=(math.radians(-LID_CLOSE_DEG * v), 0, 0))
+    return
     for s in side:
         key_bone(rig, 'orbicularis03.' + s, frame, rot=(math.radians(-LID_CLOSE_DEG * upper), 0, 0))
 
