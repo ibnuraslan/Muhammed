@@ -348,7 +348,7 @@ def puff_mesh(name, seed):
     tx = bpy.data.textures.new(name + "_t", 'CLOUDS'); tx.noise_scale = 0.6; tx.noise_basis = 'BLENDER_ORIGINAL'
     dm = o.modifiers.new("d", 'DISPLACE'); dm.texture = tx; dm.strength = 0.35; dm.texture_coords = 'LOCAL'
     bpy.ops.object.modifier_apply(modifier="d"); bpy.ops.object.shade_smooth()
-    me = o.data; bpy.data.objects.remove(o, do_unlink=True); return me
+    o.data.name = name; me = o.data; bpy.data.objects.remove(o, do_unlink=True); return me
 PUFFS = [puff_mesh("PuffMesh_%d" % i, i) for i in range(4)]
 for pm in PUFFS: pm.use_fake_user = True
 for pm in PUFFS: pm.materials.append(M_SMOKE)

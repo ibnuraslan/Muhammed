@@ -713,7 +713,7 @@ for f0 in range(-60, FIRE1 - 6, 4):
     if 150 < f0 < 690 and k_ % 3 == 0:                  # some rounds snap past the running dog
         pass
     tracer(f0, MUZ + V((0, 0.2, 0)), tgt)
-CHUNK = bpy.data.meshes["ChunkMesh"]; PUFF = [m for m in bpy.data.meshes if m.name.startswith("PuffMesh")]
+CHUNK = bpy.data.meshes["ChunkMesh"]; PUFF = sorted({o.data for o in O if o.name.startswith("SmokeCol_")}, key=lambda m: m.name)
 M_DUST = bpy.data.materials.get("M_Dust")
 if M_DUST is None:
     M_DUST = bpy.data.materials["M_Smoke"].copy(); M_DUST.name = "M_Dust"
