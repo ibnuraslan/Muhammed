@@ -177,8 +177,8 @@ fill(1, 0.30)                   # (the syringe is loaded from the start)
 blinks(MAN, [60, 150, B[2] + 20, B[2] + 120, B[3] - 40])
 for f, tgt in ((1, MEM_TOP + P(0.1, 0, 0.1)), (70, MEM_TOP), (120, P(0.5, -0.2, TT + 0.3)), (B[2], INJ), (B[3] + 20, INJ)):
     look_at(MR, f, tgt, limit=(60, 40))
-for f, sm, br in ((1, 0.2, 0.6), (60, 0.5, 0.3), (B[2], 0.1, 0.0), (B[2] + 95, -0.2, -0.4), (B[2] + 150, 0.4, 0.2)):
-    key_face(MAN, f, smile=sm, brow=br)
+for f, sm, br, sq in ((1, 0.4, 0.6, 0.0), (60, 0.8, 0.5, 0.0), (B[2], 0.3, 0.1, 0.0), (B[2] + 90, -0.5, -0.9, 0.8), (B[2] + 120, -0.2, -0.5, 0.4), (B[2] + 170, 0.7, 0.3, 0.0)):
+    key_face(MAN, f, smile=sm, brow=br, squint=sq)
 
 # ---- the cobra: lunging at frame 1, fangs through the membrane, venom drips, it pulls back and sways (hood open)
 CC = P(0.48, -0.10, TT + 0.028)                 # its coil on the table, right front
@@ -370,7 +370,7 @@ for f_, tgt in ((M0, INJ), (M0 + 60, P(-0.4, -2.0, 1.5))):
     look_at(MR, f_, tgt, limit=(60, 40))
 for k, c0 in enumerate(CYC):
     look_at(MR, c0 + cf(10), VB_TOP, limit=(60, 45)); look_at(MR, c0 + cf(120), INJ, limit=(60, 45)); look_at(MR, c0 + cf(205), P(-0.3, -2.0, 1.55), limit=(60, 40))
-    key_face(MAN, c0 + cf(140), smile=0.0, brow=-0.3, squint=0.3); key_face(MAN, c0 + cf(210), smile=0.6, brow=0.3)
+    key_face(MAN, c0 + cf(140), smile=-0.3 + 0.25 * k, brow=-0.7 + 0.3 * k, squint=0.7 - 0.25 * k); key_face(MAN, c0 + cf(210), smile=0.7 + 0.1 * k, brow=0.4)
 look_at(MR, B[8] - 5, P(-0.3, -2.0, 1.55), limit=(60, 40))
 blinks(MAN, [M0 + 30, M0 + 150, M0 + 290, M0 + 420, M0 + 560, M0 + 700])
 # the counter rolls from 1 to 700 (hundreds, tens, units drums), the calendar sheds its pages, the window cycles day/night
@@ -488,7 +488,7 @@ def sit(f, flex=10.0):
 for f_ in range(D0, B[10] + 30, 15):
     sit(f_, flex=10.0 + 1.0 * math.sin(f_ / 30.0))
 # left forearm held out forward (palm down), right hand on the right thigh
-ARM_W = P(CRATE.x + 0.17, CRATE.y - 0.52, 0.80)
+ARM_W = P(CRATE.x + 0.17, CRATE.y - 0.60, 0.72)
 ARM_D = P(-0.15, -1, 0.02).normalized()
 def arm_out(f, dz=0.0, dx=0.0):
     HM.key_hand("L", f, ARM_W + P(dx, 0, dz), ARM_D, P(0, 0, -1), pole=ARM_W + P(0.45, 0.45, -0.25))
@@ -510,8 +510,14 @@ surface_hand(MR, "L", B[10] + 30, P(CRATE.x + 0.13, CRATE.y - 0.22, SEATZ + 0.04
 for f_, u in ((SHRUG, 0.0), (SHRUG + 18, 1.0), (SHRUG + 50, 1.0), (SHRUG + 70, 0.0)):
     for s in "LR":
         MR.key_rot("clavicle." + s, f_, [("Z", (12 if s == "L" else -12) * u)]) if "clavicle." + s in MR.PB else None
-for f_, sm, br in ((D0, 0.3, 0.2), (B[8] + 40, -0.2, 0.5), (B[8] + 70, 0.4, 0.3), (B[8] + 150, -0.1, 0.4), (B[9] + 60, 0.0, 0.5), (SHRUG + 18, 0.8, 0.9), (SHRUG + 60, 0.7, 0.4), (B[10] + 30, 0.6, 0.2)):
-    key_face(MAN, f_, smile=sm, brow=br)
+# face: calm confidence, a sharp wince at each bite, then calm again; a big grin with the shrug
+key_face(MAN, D0, smile=0.4, brow=0.2)
+for nm, fb in BITES:
+    key_face(MAN, fb - 6, smile=0.35, brow=0.1)
+    key_face(MAN, fb + 3, smile=-0.5, brow=-0.9, squint=0.9, jaw=0.15)
+    key_face(MAN, fb + 22, smile=-0.3, brow=-0.6, squint=0.6, jaw=0.05)
+    key_face(MAN, fb + 48, smile=0.45, brow=0.25, squint=0.0)
+key_face(MAN, SHRUG + 18, smile=1.0, brow=1.0); key_face(MAN, SHRUG + 60, smile=0.9, brow=0.6); key_face(MAN, B[10] + 30, smile=0.7, brow=0.3)
 blinks(MAN, [D0 + 20, B[8] + 100, B[9] + 20, SHRUG + 60, B[10] - 20])
 for f_, tgt in ((D0, ARM_W + P(0.3, -0.5, -0.4)), (B[8] + 30, ARM_W), (B[8] + 130, ARM_W + P(0, -0.2, 0)), (B[9] + 50, ARM_W + P(-0.2, -0.1, -0.1)),
                 (SHRUG, P(CRATE.x - 0.5, CRATE.y - 2.5, 1.0)), (B[10] + 30, P(CRATE.x - 0.3, CRATE.y - 2.5, 1.0))):
@@ -539,19 +545,31 @@ def snake_strike(S, base_pts_fn, strike_pts_fn, fb, f0, f1, jaw_open=0.7, hood=N
                 pts[i] = pts[i] + P(0.008 * math.sin(f_ * 2.6), 0.0, 0.0)
         key_snake(S, f_, pts, jaw=jaw, hood=hood, tongue=tg)
 BP = {}
-BP["mamba"] = bite_point(B[8] + 40, 0.45, 0.02)
-BP["cobra"] = bite_point(B[8] + 150, 0.30, 0.0)
-BP["rattle"] = bite_point(B[9] + 60, 0.60, -0.02)
-def head_to(tip, back_dir, neck):
-    bd = Vector(back_dir).normalized()
-    return [tip, tip + bd * 0.09] + [Vector(p) for p in neck]
+BP["mamba"] = bite_point(B[8] + 40, 0.45, 0.012)
+BP["cobra"] = bite_point(B[8] + 150, 0.25, 0.0)
+BP["rattle"] = bite_point(B[9] + 60, 0.62, -0.012)
 CX, CY = CRATE.x, CRATE.y
-MAM_BASE = lambda f: catmull_pts([P(CX + 0.62, CY - 0.62, 0.42), P(CX + 0.66, CY - 0.62, 0.40), P(CX + 0.70, CY - 0.60, 0.30), P(CX + 0.75, CY - 0.55, 0.15), P(CX + 0.80, CY - 0.50, 0.03), P(CX + 0.95, CY - 0.30, 0.025)], 8) + coil_tail(P(CX + 1.05, CY - 0.05, 0), 0.025, 0.12, 0.35, 1.8, a0=-math.pi / 2, cw=1)
-MAM_STR = lambda f: catmull_pts(head_to(BP["mamba"] + P(0.0, 0, 0.012), P(0.8, -0.2, -0.2), [P(CX + 0.48, CY - 0.50, 0.55), P(CX + 0.66, CY - 0.58, 0.38), P(CX + 0.76, CY - 0.55, 0.16), P(CX + 0.82, CY - 0.48, 0.03), P(CX + 0.95, CY - 0.30, 0.025)]), 8) + coil_tail(P(CX + 1.05, CY - 0.05, 0), 0.025, 0.12, 0.35, 1.8, a0=-math.pi / 2, cw=1)
-COB_BASE = lambda f: catmull_pts([P(CX + 0.12, CY - 0.88, 0.48), P(CX + 0.13, CY - 0.95, 0.49), P(CX + 0.14, CY - 1.00, 0.40), P(CX + 0.15, CY - 1.02, 0.22), P(CX + 0.16, CY - 1.02, 0.04)], 8) + coil_tail(P(CX + 0.18, CY - 1.15, 0), 0.028, 0.10, 0.26, 1.8, a0=math.pi / 2, cw=-1)
-COB_STR = lambda f: catmull_pts(head_to(BP["cobra"] + P(0, 0, 0.012), P(0.0, -0.9, 0.3), [P(CX + 0.15, CY - 0.75, 0.58), P(CX + 0.15, CY - 0.92, 0.48), P(CX + 0.16, CY - 1.00, 0.26), P(CX + 0.16, CY - 1.02, 0.04)]), 8) + coil_tail(P(CX + 0.18, CY - 1.15, 0), 0.028, 0.10, 0.26, 1.8, a0=math.pi / 2, cw=-1)
-RAT_BASE = lambda f: catmull_pts([P(CX - 0.30, CY - 0.70, 0.22), P(CX - 0.29, CY - 0.76, 0.22), P(CX - 0.26, CY - 0.82, 0.14), P(CX - 0.25, CY - 0.84, 0.04)], 8) + coil_tail(P(CX - 0.30, CY - 0.92, 0), 0.034, 0.10, 0.24, 2.0, a0=math.pi / 2, cw=1)
-RAT_STR = lambda f: catmull_pts(head_to(BP["rattle"] + P(0, 0, 0.014), P(-0.4, -0.8, -0.4), [P(CX - 0.10, CY - 0.62, 0.46), P(CX - 0.22, CY - 0.76, 0.28), P(CX - 0.25, CY - 0.84, 0.05)]), 8) + coil_tail(P(CX - 0.30, CY - 0.92, 0), 0.034, 0.10, 0.24, 2.0, a0=math.pi / 2, cw=1)
+UP = P(0, 0, 1)
+def yard_shapes(bite, G, rise, R, coil_r=(0.07, 0.17), turns=1.6, cw=1):
+    """a ground S-curve body with the neck raised in an S (cocked), and the strike: the neck shoots up to the forearm,
+    the head points down onto it, the fangs at the skin"""
+    G = Vector((G[0], G[1], R)); d = (bite - G); d.z = 0; d.normalize(); sd = Vector((-d.y, d.x, 0))
+    ground = [G - d * 0.10 + sd * 0.06, G - d * 0.24 - sd * 0.07, G - d * 0.38 + sd * 0.06, G - d * 0.50 - sd * 0.02]
+    for p_ in ground: p_.z = R
+    tail = coil_tail(G - d * 0.62, R, coil_r[0], coil_r[1], turns, a0=math.atan2(d.y, d.x), cw=cw)
+    cock = [G + d * 0.07 + UP * rise, G - d * 0.03 + UP * (rise + 0.01), G + sd * 0.035 + UP * rise * 0.62,
+            G - d * 0.035 + UP * rise * 0.28, G + UP * 0.0]
+    tip = bite + UP * 0.010
+    back = (-d + UP * 0.9).normalized()
+    strike = [tip, tip + back * 0.10, tip.lerp(G + UP * 0.10, 0.55) - d * 0.02, G - d * 0.02 + UP * 0.06, G + UP * 0.0]
+    for q in (cock, strike):
+        q[-1].z = R
+    base = catmull_pts(cock + ground, 8) + tail
+    stk = catmull_pts(strike + ground, 8) + tail
+    return (lambda f: base), (lambda f: stk)
+MAM_BASE, MAM_STR = yard_shapes(BP["mamba"], (BP["mamba"].x + 0.36, BP["mamba"].y - 0.06), 0.46, 0.024, coil_r=(0.08, 0.20), turns=2.0)
+COB_BASE, COB_STR = yard_shapes(BP["cobra"], (BP["cobra"].x + 0.02, BP["cobra"].y - 0.40), 0.42, 0.030, coil_r=(0.08, 0.18), cw=-1)
+RAT_BASE, RAT_STR = yard_shapes(BP["rattle"], (BP["rattle"].x - 0.26, BP["rattle"].y - 0.28), 0.22, 0.036, coil_r=(0.07, 0.16), turns=2.0)
 snake_strike(MAM, MAM_BASE, MAM_STR, BITES[0][1], D0, B[10] + 30, jaw_open=0.65)
 snake_strike(COB, COB_BASE, COB_STR, BITES[1][1], D0, B[10] + 30, jaw_open=0.65, hood=1.0)
 snake_strike(RAT, RAT_BASE, RAT_STR, BITES[2][1], D0, B[10] + 30, jaw_open=0.8, rattle_tail=True)
@@ -580,19 +598,20 @@ for i, o in enumerate(GOLD):
 BENCH_Y, BT = sc["BENCH_Y"], sc["BT"]
 MIC = Vector(sc["MIC"])
 F0 = B[11] - 5
-RPOS_M = P(MIC.x + 0.02, BENCH_Y + 0.55, 0.0)               # behind the bench, facing the camera (-Y), at the microscope
-idle_stand(HR, RR, F0, B[12] - 60, RPOS_M, 0.0, flex=3.0, step=12, sway=0.004, seed=1)
-# she leans to the eyepieces, both hands resting on the bench either side of the microscope; then straightens and smiles
-for f_, fl in ((F0, 3.0), (F0 + 40, 26.0), (F0 + 150, 26.0), (F0 + 190, 6.0), (B[12] - 60, 4.0)):
-    stand(HR, RR, f_, RPOS_M, 0.0, flex=fl)
-for f_ in (F0, F0 + 40, F0 + 150, F0 + 190, B[12] - 60):
-    surface_hand(RR, "L", f_, P(MIC.x + 0.24, BENCH_Y + 0.12, BT), P(0.1, -1, 0), pose="relaxed", pole=P(MIC.x + 0.7, BENCH_Y + 0.9, 1.0))
-    surface_hand(RR, "R", f_, P(MIC.x - 0.24, BENCH_Y + 0.12, BT), P(-0.1, -1, 0), pose="relaxed", pole=P(MIC.x - 0.7, BENCH_Y + 0.9, 1.0))
-for f_, tgt in ((F0, P(0.3, BENCH_Y - 0.18, BT + 0.06)), (F0 + 40, MIC + P(0, 0.08, 0.38)), (F0 + 150, MIC + P(0, 0.08, 0.38)), (F0 + 200, P(0.3, BENCH_Y - 1.5, 1.4)), (B[12] - 60, P(0.3, BENCH_Y - 1.5, 1.4))):
-    look_at(RR, f_, tgt, limit=(60, 45))
-for f_, sm, br in ((F0, 0.1, 0.2), (F0 + 150, 0.0, 0.4), (F0 + 200, 0.7, 0.6), (B[12] - 60, 0.6, 0.3)):
-    key_face(RES, f_, smile=sm, brow=br)
-blinks(RES, [F0 + 20, F0 + 170, F0 + 260])
+HV0 = Vector(sc["HISVIAL"]) + P(0, 0, 0.05)
+RPOS_M = P(HV0.x + 0.05, BENCH_Y + 0.55, 0.0)               # behind the bench at the vial rack, turned 3/4 to the camera
+RYAW = -18.0
+idle_stand(HR, RR, F0, B[12] - 60, RPOS_M, RYAW, flex=4.0, step=12, sway=0.004, seed=1)
+for f_, fl in ((F0, 4.0), (F0 + 50, 12.0), (F0 + 160, 12.0), (F0 + 200, 5.0), (B[12] - 60, 4.0)):
+    stand(HR, RR, f_, RPOS_M, RYAW, flex=fl)
+for f_ in (F0, F0 + 50, F0 + 160, F0 + 200, B[12] - 60):
+    surface_hand(RR, "L", f_, P(HV0.x + 0.28, BENCH_Y + 0.12, BT), P(0.1, -1, 0), pose="relaxed", pole=P(HV0.x + 0.8, BENCH_Y + 0.9, 1.0))
+    surface_hand(RR, "R", f_, P(HV0.x - 0.22, BENCH_Y + 0.12, BT), P(-0.1, -1, 0), pose="relaxed", pole=P(HV0.x - 0.7, BENCH_Y + 0.9, 1.0))
+for f_, tgt in ((F0, HV0), (F0 + 50, HV0), (F0 + 160, HV0 + P(0, 0, 0.02)), (F0 + 200, P(-0.3, BENCH_Y - 1.4, 1.35)), (B[12] - 60, P(-0.3, BENCH_Y - 1.4, 1.35))):
+    look_at(RR, f_, tgt, limit=(60, 50))
+for f_, sm, br, sq in ((F0, 0.2, 0.5, 0.0), (F0 + 60, 0.0, 0.8, 0.3), (F0 + 150, 0.3, 1.0, 0.0), (F0 + 200, 0.9, 0.7, 0.0), (B[12] - 60, 0.8, 0.4, 0.0)):
+    key_face(RES, f_, smile=sm, brow=br, squint=sq)
+blinks(RES, [F0 + 20, F0 + 120, F0 + 240])
 # hidden relocation (the camera is in the map macro): both at the map's far side, facing the camera, looking down at it
 MAPC = Vector(sc["MAPC"]); MH = sc["MH"]; MT = sc["MT"]
 GAP = MAPC.y + MH / 2 + 0.30
@@ -610,8 +629,8 @@ stand(HM, MR, RELO, M2, 8.0, flex=8.0); stand(HM, MR, END, M2, 8.0, flex=8.0)
 for f_ in (RELO, END):
     hang_hand(MR, "L", f_, bend=0.15); hang_hand(MR, "R", f_, bend=0.15)
     apply_pose(MAN, "L", "relaxed", f_); apply_pose(MAN, "R", "relaxed", f_)
-look_at(MR, RELO, MAPC + P(-0.4, 0, MT), limit=(60, 50)); look_at(MR, END - 60, MAPC + P(-0.6, 0.1, MT + 0.3), limit=(60, 50)); look_at(MR, END, P(0.45, GAP, 1.6), limit=(70, 40))
-key_face(MAN, RELO, smile=0.6, brow=0.5); key_face(MAN, END - 60, smile=0.9, brow=0.6); key_face(MAN, END, smile=0.8, brow=0.3)
+look_at(MR, RELO, MAPC + P(-0.4, 0, MT), limit=(60, 50)); look_at(MR, END - 110, MAPC + P(-0.6, 0.1, MT + 0.3), limit=(60, 50)); look_at(MR, END - 70, P(0.45, GAP, 1.6), limit=(70, 40)); look_at(MR, END - 25, P(-0.75, MAPC.y - 0.2, 1.62), limit=(70, 40)); look_at(MR, END, P(-0.75, MAPC.y - 0.2, 1.62), limit=(70, 40))
+key_face(MAN, RELO, smile=0.6, brow=0.5); key_face(MAN, END - 110, smile=0.9, brow=0.7); key_face(MAN, END - 40, smile=1.0, brow=0.5); key_face(MAN, END, smile=1.0, brow=0.4)
 blinks(MAN, [RELO + 30, END - 100]); blinks(RES, [RELO + 50, END - 70])
 # relocation cuts (constant hold across each hidden jump): every channel is keyed at f with its value and held
 def hold_cut(obj, f):
@@ -656,6 +675,23 @@ for S, lon, lat, kind, fr in ((MCOB, 79, 22, "cobra", 0.55), (MMAM, 30, -12, "ma
         else:
             u = ease((f_ - fhit) / 25.0); pts = lerp_pts(catmull_pts(rise, 6) + tail(), catmull_pts(low, 6) + tail(), u); jaw = 0.3 * (1 - u); hood = 1 - u
         key_snake(S, f_, pts, jaw=jaw, hood=hood if kind == "cobra" else None, tongue=tongue_flick(f_, G0, every=40))
+# glowing points (people protected) light up on the land as the shield spreads
+M_PT = bpy.data.materials.new("M_MapPoint"); M_PT.use_nodes = True
+for n_ in list(M_PT.node_tree.nodes):
+    if n_.type != 'OUTPUT_MATERIAL': M_PT.node_tree.nodes.remove(n_)
+ptE = M_PT.node_tree.nodes.new("ShaderNodeEmission"); ptE.inputs["Color"].default_value = (0.3, 0.95, 1.0, 1); ptE.inputs["Strength"].default_value = 8.0
+M_PT.node_tree.links.new(ptE.outputs[0], M_PT.node_tree.nodes["Material Output"].inputs["Surface"])
+CITIES = [(-74, 40.7), (-118, 34), (-99, 19.4), (-46.6, -23.5), (-58.4, -34.6), (-77, -12), (-0.1, 51.5), (2.3, 48.9), (13.4, 52.5), (37.6, 55.7),
+          (31.2, 30), (3.4, 6.5), (36.8, -1.3), (28, -26.2), (18.4, -33.9), (55.3, 25.2), (51.4, 35.7), (72.9, 19.1), (77.2, 28.6), (88.4, 22.6),
+          (90.4, 23.8), (100.5, 13.7), (106.8, -6.2), (116.4, 39.9), (121.5, 31.2), (139.7, 35.7), (126.9, 37.5), (151.2, -33.9), (144.9, -37.8), (-80.2, 25.8),
+          (-87.6, 41.9), (-123.1, 49.3), (-43.2, -22.9), (39.2, 21.5), (67, 24.9), (103.8, 1.35), (120.9, 14.6), (-70.6, -33.4), (-3.7, 40.4), (12.5, 41.9)]
+for i, (lo, la) in enumerate(CITIES):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.011, segments=12, ring_count=8, location=ll(lo, la) + P(0, 0, -0.005))
+    pt = bpy.context.active_object; pt.name = "LAB_MapPoint%02d" % i; pt.data.materials.append(M_PT); to_col(pt, bpy.data.collections["LAB"])
+    dist = (P(lo, la, 0) - P(-81, 27, 0)).length / 260.0
+    fon = G0 + int(min(1.0, dist) * (G1 - G0) * 0.95)
+    for f_, s_ in ((1, 0.01), (fon, 0.01), (fon + 8, 1.6), (fon + 20, 1.0)):
+        pt.scale = (s_, s_, s_); pt.keyframe_insert("scale", frame=f_)
 # antibody sparkles rain over the continents
 for i in range(40):
     o = inst(AB0, "LAB_ABRain%02d" % i); to_col(o, bpy.data.collections["LAB"])

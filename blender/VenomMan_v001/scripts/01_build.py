@@ -268,7 +268,7 @@ tp.append(box("t", (1.6, 0.03, 0.08), (0, -0.40, TT - 0.09), M_TABLE, bevel=0.00
 tp.append(box("t", (1.6, 0.03, 0.08), (0, 0.40, TT - 0.09), M_TABLE, bevel=0.003))
 TABLE = join(tp, "ROOM_Table"); to_col(TABLE, C_ROOM)
 # a green cutting mat (where the jar and the tray stand)
-mt = box("ROOM_Mat", (1.1, 0.55, 0.004), (-0.1, -0.08, TT + 0.002), mat("M_Mat", (0.02, 0.30, 0.10), rough=0.6), bevel=0.002); to_col(mt, C_ROOM)
+mt = box("ROOM_Mat", (1.1, 0.55, 0.004), (-0.1, -0.08, TT + 0.002), mat("M_Mat", (0.03, 0.06, 0.12), rough=0.6), bevel=0.002); to_col(mt, C_ROOM)
 # back counter with three terrariums (lit, plants inside)
 ct = box("ROOM_Counter", (5.2, 0.6, 0.95), (0, 1.95, 0.475), M_COUNTER, bevel=0.01); to_col(ct, C_ROOM)
 M_TERRA_LIGHT = emis("M_TerraLight", (1.0, 0.92, 0.7), 6.0)
@@ -358,8 +358,8 @@ pool.location = JAR + Vector((0, 0, 0.0065)); pool.scale = (1, 1, 0.05)
 sc["JAR"] = tuple(JAR)
 # venom drops (fall from the fangs into the jar; keyed in stage B)
 for k in range(4):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0035, segments=12, ring_count=8, location=JAR + Vector((0, 0, 0.12)))
-    d = bpy.context.active_object; d.name = "ROOM_Drop%d" % k; d.scale = (1, 1, 1.6); d.data.materials.append(M_VENOM); to_col(d, C_PROP)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0065, segments=16, ring_count=10, location=JAR + Vector((0, 0, 0.12)))
+    d = bpy.context.active_object; d.name = "ROOM_Drop%d" % k; d.scale = (1, 1, 1.5); d.data.materials.append(mat("M_DropGlow", (0.95, 0.85, 0.1), rough=0.05, emit=((1.0, 0.85, 0.1), 3.0))); to_col(d, C_PROP)
     bpy.ops.object.shade_smooth()
 # the syringe (origin at the barrel centre; local +X toward the needle). Barrel 1 ml-ish, scaled up for readability.
 SYR_L = 0.085; SYR_R = 0.0075
