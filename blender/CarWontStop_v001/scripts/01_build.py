@@ -199,7 +199,7 @@ sc["WHEEL_C"] = tuple(swc); print("STEERING", swc, sw.dimensions)
 sw.data.transform(Matrix.Translation(-swc)); sw.location = swc; sw.name = "SteeringWheel"
 for o_ in [o for o in parts if o.name.startswith(("Interior_GEN4DR", "bottom_UCB_BOTTOM"))]:
     bm_ = bmesh.new(); bm_.from_mesh(o_.data)
-    kill = [v for v in bm_.verts if abs(v.co.x) < 0.22 and 0.12 < v.co.y < 0.66 and 1.10 < v.co.z < 1.43]
+    kill = [v for v in bm_.verts if abs(v.co.x) < 0.22 and 0.12 < v.co.y < 0.66 and 1.10 < v.co.z < 1.47]
     bmesh.ops.delete(bm_, geom=kill, context='VERTS'); bm_.to_mesh(o_.data); bm_.free(); print("MIRROR verts removed", o_.name, len(kill))
 dash = [o for o in parts if "Dashboard" in o.name][0]; dash.name = "Dashboard"
 
@@ -595,5 +595,7 @@ for o in bpy.data.objects:
 for o in bpy.data.objects:          # no subdivision in the viewport (speed); render level from the modifiers
     for m in getattr(o, "modifiers", []):
         if m.type == 'SUBSURF': m.show_viewport = False
+for o in bpy.data.objects:            # car lights light the scene but are never seen as glowing panels by the camera
+    if o.type == 'LIGHT' and o.parent is not None and o.parent.name in ("HERO", "Phone"): o.visible_camera = False
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("SAVED", OUT)
