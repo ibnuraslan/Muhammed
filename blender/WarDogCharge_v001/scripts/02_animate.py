@@ -109,6 +109,7 @@ wsum = sum(ss((f - F0R) / ramp) for f in range(F0R, F1R))
 VMAX = LEN / wsum
 log("dog run length", round(LEN, 2), "vmax m/s", round(VMAX * 60, 2))
 s = 0.0; phase = 0.0; S_AT = {}
+PHASE_F = {}; AIR = set()
 WIRE_Y = WIRES[2][1]
 for f in range(F0R, F1R + 1):
     S_AT[f] = s
@@ -116,6 +117,8 @@ for f in range(F0R, F1R + 1):
 for f in range(F0R + 1, F1R + 1, 1):
     pos, dirv = at_s(S_AT[f]); spd = (S_AT[f] - S_AT[f - 1]) * 60.0
     phase += (S_AT[f] - S_AT[f - 1]) / 1.75
+    PHASE_F[f] = phase
+    if abs(at_s(S_AT[f])[0].y - WIRE_Y) < 1.6: AIR.add(f)
     if f % 2 and f != F1R: continue
     amp = min(1.0, 0.45 + spd / 8.0)
     P, bob, pit = gallop_pose(phase % 1.0, amp)
@@ -163,8 +166,10 @@ for f in range(BITE_F0, BITE_F1 + 1, 3):
     neck_pose(P, 20, 12, -6, yaw=shake, roll=shake * 0.4); ears(P, 1.0); jaw(P, 0.38); tail(P, up=-12, wag=8 * math.sin(f * 0.3))
     for leg in ("HL", "HR"): P[Dog.LEGS[leg][0]] = -12; P[Dog.LEGS[leg][1]] = -20; P[Dog.LEGS[leg][2]] = 25   # braced, pulling
     for leg in ("FL", "FR"): P[Dog.LEGS[leg][1]] = 18
+    for leg in ("HL", "HR"): P[Dog.LEGS[leg][0]] = 22; P[Dog.LEGS[leg][1]] = -45; P[Dog.LEGS[leg][2]] = 40   # reared up on the hind legs
+    for leg in ("FL", "FR"): P[Dog.LEGS[leg][1]] = 45; P[Dog.LEGS[leg][2]] = -60
     DOG_BITE_KEYS.append(f)
-    dk(f, BITE_AT, 125, P, pitch=-4)        # root solved later so the mouth is on the sleeve
+    dk(f, BITE_AT, 125, P, pitch=24)        # root solved later so the mouth is on the sleeve
 # B6 (994-1193): release, back off one step, crouch and snarl at the two of them
 GUARD6 = nest(0.35, -0.25)
 for f in range(994, 1194, 6):
@@ -199,6 +204,7 @@ wsum = sum(ss((f - 1322) / 25.0) for f in range(1322, GRAB_F - 8))
 vm = cl[-1] / wsum; s = 0.0; phase = 0.0
 for f in range(1322, GRAB_F - 7):
     s_prev = s; s += vm * ss((f - 1322) / 25.0); phase += (s - s_prev) / 1.75
+    PHASE_F[f] = phase + 1000.0
     if f % 2: continue
     pos, d_ = chase_at(s)
     P, bob, pit = gallop_pose(phase % 1, min(1.0, 0.5 + (s - s_prev) * 60 / 9))
@@ -374,9 +380,9 @@ LOG_BITE = []
 def solve_dog_root(f, target):
     """move the dog root (keeping heading/pitch) so the mouth sits on `target` at frame f"""
     sc.frame_set(f)
-    for _ in range(3):
+    for _ in range(4):
         m = dog_mouth_world(); d = target - m
-        DROOT.location += d; upd()
+        DROOT.location += d; DROOT.location.z = max(-0.02, min(0.06, DROOT.location.z)); upd()
     DROOT.keyframe_insert("location", frame=f)
     return (dog_mouth_world() - target).length
 
@@ -411,7 +417,7 @@ def hand_spec(nm, f, s_, kind, kw):
     elif kind == "guard":
         palm_key(nm, f, s_, ch + F_ * 0.36 + UP * 0.16 + OUTW * 0.12, F_, (UP + OUTW * 0.2).normalized(), sh + OUTW * 0.4 - UP * 0.4, "open_alarm")
     elif kind == "fend":
-        palm_key(nm, f, s_, sh + F_ * 0.48 - UP * 0.30 + OUTW * 0.05, -OUTW, F_, sh + OUTW * 0.45 - UP * 0.35, "relaxed")
+        palm_key(nm, f, s_, sh + F_ * 0.46 - UP * 0.06 + OUTW * 0.22, -OUTW, F_, sh + OUTW * 0.45 - UP * 0.35, "relaxed")
     elif kind == "hang":
         palm_key(nm, f, s_, hip + OUTW * 0.13 - UP * 0.16 + F_ * 0.04, -OUTW, (-UP + F_ * 0.15).normalized(), sh + OUTW * 0.3 - F_ * 0.3, "relaxed")
     elif kind == "up":
@@ -491,6 +497,7 @@ for f in range(1844, TP, 3):
     P[Dog.LEGS["FR"][1]] = 6; P[Dog.LEGS["FR"][3]] = 8                 # the hurt leg held lightly
     dk(f, LIMP1.lerp(GUARD11, ss((f - 1844) / 60.0)), DRAG_HEAD + 40 + lerp(0, 15, ss((f - 1844) / 60.0)), P, pitch=-2 * bark)
 GUARD_HEAD = DRAG_HEAD + 55
+_l = DK[-1]; dk(TP - 1, _l[1], _l[2], dict(_l[5]), pitch=_l[3], roll=_l[4])
 # B12: the ceremony. Same standing pose at TP-1 and TP (the eye macro hides the move), then he sits
 DOG_CER = CER + V((0, 0.55, 0))
 CER_HEAD = 0.0
@@ -591,7 +598,67 @@ errs = []
 for f in sorted(DOG_BITE_KEYS):
     nm = "Gunner" if f < 1300 else "Runner"
     errs.append(solve_dog_root(f, forearm_point(nm, "R", 0.62)))
-log("BITE solve max err mm", round(max(errs) * 1000, 1))
+log("BITE solve max err mm", round(max(errs) * 1000, 1), "mean", round(sum(errs) / len(errs) * 1000, 1))
+
+# ================================================================== paw IK: planted feet during the gallop (director note 3)
+FEET = {"FL": "front_foot.L_20", "FR": "front_foot.R_25", "HL": "foot.L_38", "HR": "foot.R_42"}
+OFFS = {"FL": 0.0, "FR": 0.08, "HL": 0.52, "HR": 0.60}
+run_frames = sorted(PHASE_F)
+FK = {k: {} for k in FEET}
+for f in run_frames:
+    sc.frame_set(f)
+    for k, b in FEET.items(): FK[k][f] = DRIG.matrix_world @ DRIG.pose.bones[b].tail
+sc.frame_set(1)
+HFOOT = {k: min(FK[k][f].z for f in run_frames) for k in FEET}
+IKT = {}
+for k, b in FEET.items():
+    e = bpy.data.objects.new("IK_paw_" + k, None); bpy.data.collections["CHARACTERS"].objects.link(e); e.empty_display_size = 0.05
+    c = DRIG.pose.bones[b].constraints.new('IK'); c.target = e; c.chain_count = 3; c.use_tail = True; c.iterations = 200
+    c.influence = 0.0; c.keyframe_insert("influence", frame=1)
+    IKT[k] = (e, c)
+# stance windows: sin(2*pi*(phase + offset)) > 0 (the leg is moving back = on the ground), never while airborne
+def stance(k, f):
+    if f in AIR: return False
+    return math.sin(2 * math.pi * (PHASE_F[f] + OFFS[k])) > 0.0
+segs_ = []
+for seg in ([f for f in run_frames if f < 1000], [f for f in run_frames if f > 1000]):
+    if seg: segs_.append(seg)
+for k in FEET:
+    e, c = IKT[k]
+    for seg in segs_:
+        # contiguous stance runs -> one plant point each (the FK foot at the run's middle, on the ground)
+        runs = []; cur = []
+        for f in seg:
+            if stance(k, f): cur.append(f)
+            elif cur: runs.append(cur); cur = []
+        if cur: runs.append(cur)
+        plant = {}
+        for r_ in runs:
+            m = r_[len(r_) // 2]; p = FK[k][m].copy(); p.z = HFOOT[k]
+            for f in r_: plant[f] = p
+        # error offsets at stance boundaries; swing = FK + blended correction
+        err_at = {}
+        for r_ in runs:
+            err_at[r_[0]] = plant[r_[0]] - FK[k][r_[0]]; err_at[r_[-1]] = plant[r_[-1]] - FK[k][r_[-1]]
+        bounds = sorted(err_at)
+        for f in seg:
+            if f in plant: tgt = plant[f]
+            else:
+                prev = [b for b in bounds if b < f]; nxt = [b for b in bounds if b > f]
+                if prev and nxt:
+                    a_, b_ = prev[-1], nxt[0]; u = (f - a_) / (b_ - a_)
+                    tgt = FK[k][f] + err_at[a_].lerp(err_at[b_], ss(u))
+                elif prev: tgt = FK[k][f] + err_at[prev[-1]] * max(0, 1 - (f - prev[-1]) / 12)
+                elif nxt: tgt = FK[k][f] + err_at[nxt[0]] * max(0, 1 - (nxt[0] - f) / 12)
+                else: tgt = FK[k][f]
+                tgt.z = max(tgt.z, HFOOT[k])
+            e.location = tgt; e.keyframe_insert("location", frame=f)
+        c.influence = 0.0; c.keyframe_insert("influence", frame=seg[0] - 1)
+        c.influence = 1.0; c.keyframe_insert("influence", frame=seg[0] + 4)
+        c.keyframe_insert("influence", frame=seg[-1] - 4)
+        c.influence = 0.0; c.keyframe_insert("influence", frame=seg[-1] + 1)
+    set_interp(c.id_data, 'LINEAR', 'constraints')
+log("PAW IK frames", len(run_frames), "foot heights", {k: round(v, 3) for k, v in HFOOT.items()})
 
 # ---- teleport keys at TP-1 / TP: flat handles so nothing overshoots around the jump
 def flat_around(obj, frames):
@@ -634,11 +701,17 @@ grip_pt = th.lerp(ix, 0.5)
 MB.rotation_mode = 'QUATERNION'
 def wristM(f): sc.frame_set(f); return HR_.matrix_world @ HR_.pose.bones["wrist.R"].matrix
 def boneM(f): sc.frame_set(f); return DRIG.matrix_world @ DRIG.pose.bones["spine.008_31"].matrix
-M0 = Matrix.Translation(grip_pt + V((0, 0, -0.01))) @ Matrix.Rotation(math.radians(CER_HEAD), 4, 'Z')
-OFF_H = wristM(TP).inverted() @ M0                       # held in the pinch, fixed to the wrist
+RMED = Matrix.Rotation(math.radians(CER_HEAD), 4, 'Z')          # bar level, the medal faces toward -Y (the camera side)
+M0 = Matrix.Translation(grip_pt + V((0, 0, -0.01))) @ RMED
+OFF_P = wristM(TP).inverted() @ (grip_pt + V((0, 0, -0.01)))     # the pinch point, fixed to the wrist
+def harness_pt(f):
+    sc.frame_set(f); return O["Harness_medalpoint"].matrix_world.translation + V((0, -0.012, -0.005))
 for f in range(TP, CLIP_F):
-    key_basis(MB, f, wristM(f) @ OFF_H)
-Mc = wristM(CLIP_F - 1) @ OFF_H
+    p_ = wristM(f) @ OFF_P
+    u = ss((f - (CLIP_F - 18)) / 18.0)                          # the last 0.3 s: he seats it on the strap
+    if u > 0: p_ = p_.lerp(harness_pt(f), u)
+    key_basis(MB, f, Matrix.Translation(p_) @ RMED)
+Mc = Matrix.Translation(harness_pt(CLIP_F - 1)) @ RMED
 OFF_D = boneM(CLIP_F - 1).inverted() @ Mc               # clipped to the harness: fixed to the withers bone
 for f in range(CLIP_F, END + 1):
     key_basis(MB, f, boneM(f) @ OFF_D)
@@ -805,10 +878,10 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (500,  "W", (0.40, -55.0, 0.95), "W", (0.10, -63.0, 0.70), 24),
     (528,  "W", (0.40, -58.9, 0.80), "W", (-0.5, -61.3, 1.05), 22),
     (552,  "W", (0.75, -60.3, 1.75), "W", (0.2, -62.8, 0.7), 22),
-    (585,  "W", (-1.45, -62.75, 0.62), "W", (0.55, -60.0, 1.15), 22),
-    (680,  "W", (-1.35, -62.85, 0.55), "W", (0.75, -59.9, 1.25), 22),
-    (720,  "W", (-1.25, -62.90, 0.55), "HEAD", (0.0, 0.0, 0.0), 22),
-    (768,  "W", (-0.85, -63.05, 0.70), "HEAD", (0.0, 0.3, 0.1), 22),
+    (585,  "W", (1.75, -63.05, 0.55), "W", (0.30, -60.2, 1.10), 22),
+    (680,  "W", (1.85, -63.25, 0.45), "W", (1.10, -59.4, 1.35), 22),
+    (720,  "W", (1.95, -63.35, 0.42), "HEAD", (0.0, 0.0, 0.0), 22),
+    (768,  "W", (1.90, -63.15, 0.60), "HEAD", (0.0, 0.3, 0.1), 22),
     (810,  "MIDP", (0.0, -0.35, 0.05), "MID", (0.0, 0.0, -0.05), 26),
     (900,  "MIDP", (0.0, 0.05, 0.10), "MID", (0.0, 0.0, -0.05), 28),
     (975,  "MIDP", (0.0, 0.35, 0.15), "MID", (0.0, 0.0, 0.0), 28),
