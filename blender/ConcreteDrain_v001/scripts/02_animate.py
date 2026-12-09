@@ -143,7 +143,7 @@ def handle_world(s, f):
 def lip_world(f):
     sc.frame_set(f); return PIV.matrix_world @ Matrix.Translation(-AX) @ LIP
 # the pour stream: bezier from the lip down into the drain (keyed point positions), thick while pouring, thinning out
-ST = O["PourStream"]; spl = ST.data.splines[0]; bp = spl.bezier_points
+ST = O["PourStream"]; spl = ST.data.splines[0]; spl.bezier_points.add(1); bp = spl.bezier_points
 for f in range(1, 262, 4):
     lp = lip_world(f) + Vector((0, -0.04, 0.0))
     mid = Vector((0.0, HER.y + 0.12, max(-0.2, lp.z - 0.55))); end = Vector((0.0, HER.y + 0.1, LZ - 0.25))
