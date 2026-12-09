@@ -67,17 +67,20 @@ for sx in (-1, 1):
 
 # ---------------------------------------------------------------- the two anamorphic crosswalks
 xwA = build_crosswalk("XwalkA", E_A, XW_A)
-xwB = build_crosswalk("XwalkB", E_B, XW_B, reveal_dir=Vector((0, -1, 0)))   # painted from the far end toward the near end
+xwB = build_crosswalk("XwalkB", E_B, XW_B, reveal_dir={"top": (0, 1, 0), "front": (0, -1, 0), "side": (0, -1, 0), "shadow": (0, -1, 0)})
 bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection.children["Set"]
 
 # ---------------------------------------------------------------- buildings
 cB = coll("Buildings"); bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection.children["Buildings"]
 BLD = [("apt7", dict(height=23.0, front="-y")), ("apt_soviet", dict(height=19.0, front="-x")),
-       ("bld_brick", dict(height=14.0, front="-y")), ("apt1", dict(height=26.0, front="-y")), ("apt0", dict(height=16.0, front="-y"))]
+("apt1", dict(height=26.0, front="-y")), ("apt0", dict(height=16.0, front="-y"))]
 protos = {}
 for nm, kw in BLD:
     root, ms = asset(GLB + nm + ".glb", "BLD_" + nm, **kw)
-    for o in ms: soften(o, rough_min=0.45)
+    for o in ms:
+        soften(o, rough_min=0.45)
+        for m in o.data.materials:
+            if m: tint(m, (1.15, 1.0, 0.85)) if nm in ("apt_soviet", "apt0") else tint(m, (1.0, 1.05, 1.2))
     protos[nm] = (root, ms)
 # measured footprints decide the spacing; buildings face the street
 def place_row(sx, y_start, y_end, seq):
@@ -99,8 +102,8 @@ def place_row(sx, y_start, y_end, seq):
         inst.rotation_euler = (0, 0, math.radians(rot))
         inst.location = (sx * (12.5 + fw / 2), y + dp / 2, 0.0)
         y += dp + 1.5; i += 1
-place_row(-1, -100.0, 45.0, ["apt7", "bld_brick", "apt1", "apt_soviet", "apt0"])
-place_row(1, -98.0, 45.0, ["apt_soviet", "apt0", "apt7", "apt1", "bld_brick"])
+place_row(-1, -100.0, 45.0, ["apt7", "apt1", "apt_soviet", "apt0"])
+place_row(1, -98.0, 45.0, ["apt_soviet", "apt0", "apt7", "apt1"])
 
 # ---------------------------------------------------------------- street furniture
 cF = coll("Furniture"); bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection.children["Furniture"]
@@ -178,7 +181,7 @@ def car(name, glb, length, colour, open_driver_window=False):
 car1, car1_body, car1_w = car("Car1", "kiri", 4.45, (0.04, 0.16, 0.62))
 car2, car2_body, car2_w = car("Car2", "kiri", 4.45, (0.75, 0.05, 0.03), open_driver_window=True)
 park = []
-for i, (yy, col) in enumerate([(-30.0, (0.9, 0.75, 0.1)), (-82.0, (0.1, 0.5, 0.3)), (22.0, (0.85, 0.85, 0.88)), (-112.0, (0.5, 0.1, 0.5))]):
+for i, (yy, col) in enumerate([(-30.0, (0.9, 0.75, 0.1)), (-58.0, (0.1, 0.5, 0.3)), (22.0, (0.85, 0.85, 0.88)), (-112.0, (0.5, 0.1, 0.5))]):
     rr, bb, ww = car("Parked%d" % i, "riverside", 4.6, col)
     rr.location = (-3.75, yy, 0.0); rr.rotation_euler = (0, 0, math.radians(180)); park.append(rr)
 van, van_ms = asset(GLB + "van.glb", "Van", length=5.0, front="-x")

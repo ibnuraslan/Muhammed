@@ -35,7 +35,7 @@ EYE_BACK = 7.5            # design eye is this far before the near stripe edge
 SUN_DIR = Vector((0.55, 0.35, -1.0)).normalized()   # the painted shadow direction (falls right and away)
 
 XW_B = 0.0                # crosswalk B (built by the workers) centred at y = 0
-XW_A = -55.0              # crosswalk A (the opening shot), further back down the street
+XW_A = -80.0              # crosswalk A (the opening shot), further back down the street
 def eye_for(yc): return Vector((DRIVER_X, yc - STRIPE_L / 2 - EYE_BACK, EYE_Z))
 E_B = eye_for(XW_B)
 E_A = eye_for(XW_A)

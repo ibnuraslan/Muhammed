@@ -61,7 +61,7 @@ def shapes(E, yc):
         S.append(("top", i, [Vector((x0, y0, 0)), Vector((x1, y0, 0)), Vector((x1, y1, 0)), Vector((x0, y1, 0))]))
     return S
 
-PAINT = {"top": (0.86, 0.86, 0.84), "front": (0.42, 0.43, 0.45), "side": (0.10, 0.10, 0.11), "shadow": (0.012, 0.012, 0.014)}
+PAINT = {"top": (0.86, 0.86, 0.84), "front": (0.20, 0.205, 0.215), "side": (0.045, 0.046, 0.05), "shadow": (0.006, 0.006, 0.007)}
 
 def paint_mat(kind, reveal=False):
     nm = "Paint_" + kind + ("_rev" if reveal else "")
@@ -104,7 +104,7 @@ def build_crosswalk(name, E, yc, reveal_dir=None):
         o = bpy.data.objects.new(me.name, me); c.objects.link(o)
         me.materials.append(paint_mat(kind, reveal=reveal_dir is not None))
         if reveal_dir is not None:
-            d = Vector(reveal_dir).normalized()
+            d = Vector(reveal_dir[kind] if isinstance(reveal_dir, dict) else reveal_dir).normalized()
             ds = [v.co.to_2d().dot(d.to_2d()) for v in me.vertices]; lo, hi = min(ds), max(ds)
             at = me.attributes.new("u", 'FLOAT', 'POINT')
             for j, dv in enumerate(ds): at.data[j].value = (dv - lo) / max(1e-6, hi - lo)

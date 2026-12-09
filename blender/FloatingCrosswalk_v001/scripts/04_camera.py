@@ -1,0 +1,186 @@
+"""FloatingCrosswalk v001 stage C: the ONE camera (keyed every frame, level horizon, no cuts).
+blender -b anim.blend --python 04_camera.py -- out.blend
+Free stretches are monotone (PCHIP) splines through keyed framings; the in-car POV and the driver-window shot are locked to
+the cars and blended in/out with smoothstep weights, so the move never snaps."""
+import bpy, sys, os, math, json
+from mathutils import Vector, Matrix, Quaternion
+PIPE = "/home/user/Muhammed/blender/pipeline"
+HERE = os.path.dirname(os.path.abspath(__file__))
+exec(open(PIPE + "/anim_lib.py").read())
+exec(open(HERE + "/design.py").read())
+OUT = sys.argv[sys.argv.index("--") + 1]
+sc = bpy.context.scene; O = bpy.data.objects
+T = {b[0]: b[1] for b in BEATS}
+def FT(name, d=0.0): return F(T[name] + d)
+def smooth(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+
+def fcv(obj, path, idx):
+    ad = obj.animation_data
+    acts = ad.action
+    try: fcs = acts.fcurves
+    except AttributeError:
+        fcs = [fc for l in acts.layers for s in l.strips for cb in s.channelbags for fc in cb.fcurves]
+    for fc in fcs:
+        if fc.data_path == path and fc.array_index == idx: return fc
+    return None
+def car_matrix(root, body, f, with_pitch=True):
+    loc = Vector([fcv(root, "location", i).evaluate(f) for i in range(3)])
+    M = Matrix.Translation(loc) @ root.rotation_euler.to_matrix().to_4x4()
+    if with_pitch and body.animation_data:
+        p = fcv(body, "rotation_euler", 0).evaluate(f)
+        M = M @ Matrix.Translation(body.location) @ Matrix.Rotation(p, 4, 'X') @ Matrix.Translation(-body.location)
+    return M
+CAR1, CAR1B, CAR2, CAR2B = O["Car1"], O["Car1_body"], O["Car2"], O["Car2_body"]
+EYE_L = Vector((-0.34, -0.25, 1.18))
+
+# ---------------------------------------------------------------- camera object
+cam = O.get("FilmCam")
+if cam is None:
+    cam = bpy.data.objects.new("FilmCam", bpy.data.cameras.new("FilmCam")); sc.collection.objects.link(cam)
+sc.camera = cam
+cd = cam.data; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36.0; cd.clip_start = 0.04; cd.clip_end = 900
+cd.dof.use_dof = False
+cam.rotation_mode = 'QUATERNION'
+
+def look_quat(pos, tgt, roll=0.0):
+    fwd = (Vector(tgt) - Vector(pos)).normalized()
+    z = Vector((0, 0, 1))
+    hz = Vector((fwd.x, fwd.y, 0))
+    yawdir = hz.normalized() if hz.length > 1e-4 else Vector((0, 1, 0))
+    w = smooth((abs(fwd.z) - 0.86) / 0.12)
+    up_hint = (z * (1 - w) + yawdir * w * (1 if fwd.z < 0 else -1)).normalized()
+    if abs(fwd.z) > 0.999: up_hint = Vector((0, 1, 0))
+    right = fwd.cross(up_hint).normalized(); up = right.cross(fwd).normalized()
+    R = Matrix((right, up, -fwd)).transposed()
+    q = R.to_quaternion()
+    if roll: q = q @ Quaternion((0, 0, 1), math.radians(roll))
+    return q
+
+# ---------------------------------------------------------------- locked stretches
+def lock1(f):
+    """the opening: the driver's POV in Car1, then out through the (removed) windshield and over the hood"""
+    M = car_matrix(CAR1, CAR1B, f)
+    fA, fB = F(0.70), F(1.75)
+    pts = [(fA, Vector((-0.34, -0.25, 1.18))), (F(1.05), Vector((-0.31, 0.45, 1.10))), (F(1.30), Vector((-0.27, 0.95, 1.10))),
+           (F(1.55), Vector((-0.18, 1.85, 1.14))), (fB, Vector((-0.05, 3.10, 1.26)))]
+    if f <= fA: p_l = pts[0][1]
+    else:
+        fx = pchip([(a, b.x) for a, b in pts]); fy = pchip([(a, b.y) for a, b in pts]); fz = pchip([(a, b.z) for a, b in pts])
+        p_l = Vector((fx(f), fy(f), fz(f)))
+    tgt_l = Vector((p_l.x * 0.6, p_l.y + 12.0, 0.55))
+    return M @ p_l, M @ tgt_l
+
+def lock2(f):
+    """the driver through the open window, tracking with Car2 (locked to the car root: the body's nose dive shows), then up
+    over the hood to the design eye"""
+    M = car_matrix(CAR2, CAR2B, f, with_pitch=False)
+    head = Vector((-0.34, -0.30, 1.12))
+    k = [(FT("B5b_think", -0.4), Vector((-1.40, 0.70, 1.20)), head, 40.0),
+         (FT("B5c_slow", 0.0), Vector((-1.30, 0.40, 1.22)), head, 40.0),
+         (FT("B5c_slow", 1.2), Vector((-1.25, 1.10, 1.30)), Vector((-0.30, 0.0, 1.05)), 32.0),
+         (FT("B6_barrier", 0.0), Vector((-1.05, 2.20, 1.42)), Vector((0.0, 6.0, 0.6)), 24.0),
+         (FT("B6_barrier", 1.1), Vector((-0.37, EYE_LOCK_Y, 1.20)), Vector((-0.37 + (0.5 - DRIVER_X), EYE_LOCK_Y + 9.0, 0.05)), 18.0)]
+    if f <= k[0][0]: p, t, L = k[0][1], k[0][2], k[0][3]
+    elif f >= k[-1][0]: p, t, L = k[-1][1], k[-1][2], k[-1][3]
+    else:
+        px = pchip([(a[0], a[1].x) for a in k]); py = pchip([(a[0], a[1].y) for a in k]); pz = pchip([(a[0], a[1].z) for a in k])
+        tx = pchip([(a[0], a[2].x) for a in k]); ty = pchip([(a[0], a[2].y) for a in k]); tz = pchip([(a[0], a[2].z) for a in k])
+        lz = pchip([(a[0], a[3]) for a in k])
+        p = Vector((px(f), py(f), pz(f))); t = Vector((tx(f), ty(f), tz(f))); L = lz(f)
+    return M @ p, M @ t, L
+
+# the car stops with its eye 1.6 m behind E_B: E_B in car-local coordinates
+fstop = max(int(kp.co.x) for kp in fcv(CAR2, "location", 1).keyframe_points)
+y_root_stop = fcv(CAR2, "location", 1).evaluate(FT("B6_barrier", 0.5))
+EYE_LOCK_Y = E_B.y - y_root_stop
+print("CAM E_B local y", EYE_LOCK_Y)
+
+# ---------------------------------------------------------------- free framings (frame, position, target, lens)
+fs_ = lambda n, d=0.0: FT(n, d)
+p0, t0 = lock1(F(1.75))
+FREE = [
+    (F(1.75), p0, t0, 20.0),
+    (F(2.15), Vector((1.10, XW_A + 1.8, 1.55)), Vector((0.8, XW_A + 16, 0.5)), 21.0),
+    (F(2.75), Vector((0.70, -52.0, 3.0)), Vector((0.8, -30.0, 0.8)), 22.0),
+    (F(3.35), Vector((0.60, -24.0, 3.2)), Vector((2.0, -4.0, 0.8)), 23.0),
+    (F(4.00), Vector((1.50, -4.6, 2.20)), Vector((3.6, 2.6, 0.85)), 26.0),
+    (F(5.00), Vector((1.25, -1.6, 1.70)), Vector((3.7, 2.7, 0.95)), 28.0),
+    (F(5.90), Vector((0.70, -0.4, 1.55)), Vector((3.4, 2.6, 0.80)), 28.0),
+    (F(6.70), Vector((-0.55, -2.95, 1.35)), Vector((-0.25, -6.6, 0.85)), 27.0),
+    (F(7.60), Vector((-0.40, -4.05, 0.85)), Vector((-0.30, -5.6, 0.10)), 26.0),
+    (F(8.22), Vector((-0.45, -4.10, 1.25)), Vector((-0.30, -5.4, 0.30)), 25.0),
+    (F(9.30), Vector((-0.20, -3.00, 6.50)), Vector((0.0, -2.2, 0.0)), 24.0),
+    (F(10.50), Vector((0.00, -1.70, 13.5)), Vector((0.0, -1.60, 0.0)), 24.0),
+    (F(12.30), Vector((0.10, -1.85, 12.8)), Vector((0.1, -1.75, 0.0)), 24.0),
+    (F(14.00), Vector((0.70, -9.0, 7.6)), Vector((0.4, -1.2, 0.0)), 22.0),
+    (F(15.60), Vector((1.25, -14.2, 3.0)), Vector((0.5, -1.0, 0.0)), 20.0),
+    (F(17.20), Vector((1.38, -12.0, 1.45)), Vector((0.5, -0.5, 0.05)), 18.5),
+    (F(18.60), Vector(E_B), Vector((0.5, 0.0, 0.05)), 18.0),
+    (F(21.00), E_B + Vector((0, 0.25, 0)), Vector((0.5, 0.0, 0.08)), 18.5),
+    (F(23.80), E_B + Vector((0, 0.55, 0.0)), Vector((0.5, 0.0, 0.10)), 19.5),
+    (F(24.60), Vector((0.55, -9.2, 1.30)), Vector((-1.5, -8.0, 0.9)), 21.0),
+    (F(25.30), Vector((0.10, -12.6, 1.35)), Vector((1.2, -40.0, 0.9)), 22.0),
+    (F(27.20), Vector((0.10, -16.5, 1.30)), Vector((1.4, -30.0, 1.0)), 24.0),
+]
+# after the hood view the camera slides right, off the design axis; then a low side view while the car drives over
+FREE2 = [
+    (FT("B6_barrier", 1.1), None, None, 18.0),
+    (FT("B6b_disappears", 0.2), E_B + Vector((0.4, 0.15, 0.05)), Vector((0.5, 0.0, 0.05)), 18.5),
+    (FT("B6b_disappears", 2.4), Vector((4.0, -8.0, 1.45)), Vector((0.6, -0.8, 0.0)), 20.0),
+    (FT("B6c_seat", 0.0), Vector((5.6, -6.6, 1.50)), Vector((0.8, -0.6, 0.1)), 20.5),
+    (FRAME_END, Vector((5.3, -4.4, 1.05)), Vector((1.0, 0.6, 0.5)), 22.0),
+]
+def spline(keys):
+    fx = [pchip([(k[0], k[i][j]) for k in keys]) for i, j in ((1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2))]
+    fl = pchip([(k[0], k[3]) for k in keys])
+    return lambda f: (Vector((fx[0](f), fx[1](f), fx[2](f))), Vector((fx[3](f), fx[4](f), fx[5](f))), fl(f))
+free1 = spline(FREE)
+
+f_l2_in0, f_l2_in1 = F(27.25), FT("B5b_think", -0.4)
+f_l2_out = FT("B6_barrier", 1.1)
+pE, tE, lE = lock2(f_l2_out)
+FREE2[0] = (f_l2_out, pE, tE, lE)
+free2 = spline(FREE2)
+
+def camera(f):
+    if f <= F(1.75):
+        p, t = lock1(f); return p, t, 20.0
+    if f < f_l2_in0:
+        return free1(f)
+    if f < f_l2_in1:
+        w = smooth((f - f_l2_in0) / (f_l2_in1 - f_l2_in0))
+        a = free1(min(f, FREE[-1][0])); b = lock2(f)
+        return a[0].lerp(b[0], w), a[1].lerp(b[1], w), a[2] + (b[2] - a[2]) * w
+    if f <= f_l2_out:
+        return lock2(f)
+    return free2(f)
+
+prev = None
+for f in range(1, FRAME_END + 1):
+    p, t, L = camera(f)
+    q = look_quat(p, t)
+    if prev is not None and prev.dot(q) < 0: q = -q
+    prev = q
+    cam.location = p; cam.rotation_quaternion = q; cd.lens = L
+    cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_quaternion", frame=f); cd.keyframe_insert("lens", frame=f)
+for ad_owner in (cam, cd):
+    try: fcs = ad_owner.animation_data.action.fcurves
+    except AttributeError:
+        fcs = [fc for l in ad_owner.animation_data.action.layers for s in l.strips for cb in s.channelbags for fc in cb.fcurves]
+    for fc in fcs:
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+
+# camera speed report (m per frame) and angular speed (deg per frame)
+mx = (0, 0); mxa = (0, 0); pp = None; pq = None
+for f in range(1, FRAME_END + 1):
+    p, t, L = camera(f); q = look_quat(p, t)
+    if pp is not None:
+        d = (p - pp).length
+        a = math.degrees(pq.rotation_difference(q).angle)
+        if a > 180: a = 360 - a
+        if d > mx[0]: mx = (d, f)
+        if a > mxa[0]: mxa = (a, f)
+    pp, pq = p, q
+print("CAM max speed m/frame", round(mx[0], 3), "at", mx[1], "max turn deg/frame", round(mxa[0], 2), "at", mxa[1])
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
+print("CAM_SAVED", OUT)
