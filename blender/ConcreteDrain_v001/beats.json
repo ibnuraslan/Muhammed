@@ -1,0 +1,70 @@
+{
+ "fps": 60,
+ "source": "blocking at 2.4 wps (no VO yet)",
+ "frame_end": 2879,
+ "beats": [
+  {
+   "beat": 1,
+   "text": "She poured wet concrete directly into a storm drain beside her yard and completely sealed the pipe.",
+   "words": 17,
+   "t0": 0.3,
+   "t1": 7.38,
+   "f0": 19,
+   "f1": 444
+  },
+  {
+   "beat": 2,
+   "text": "She believed the drain was washing away her property and causing sinkholes, so blocking it seemed like the easiest solution.",
+   "words": 20,
+   "t0": 7.38,
+   "t1": 15.72,
+   "f0": 444,
+   "f1": 944
+  },
+  {
+   "beat": 3,
+   "text": "But the pipe wasn't only carrying water away from her house.",
+   "words": 11,
+   "t0": 15.72,
+   "t1": 20.3,
+   "f0": 944,
+   "f1": 1219
+  },
+  {
+   "beat": 4,
+   "text": "It was part of the neighborhood drainage system, sending rainwater underground toward a nearby pond.",
+   "words": 15,
+   "t0": 20.3,
+   "t1": 26.55,
+   "f0": 1219,
+   "f1": 1594
+  },
+  {
+   "beat": 5,
+   "text": "Once the concrete hardened, that water had nowhere to go.",
+   "words": 10,
+   "t0": 26.55,
+   "t1": 30.72,
+   "f0": 1594,
+   "f1": 1844
+  },
+  {
+   "beat": 6,
+   "text": "It began collecting in the street, flooding nearby yards and sidewalks, while the standing water attracted huge swarms of mosquitoes.",
+   "words": 20,
+   "t0": 30.72,
+   "t1": 39.05,
+   "f0": 1844,
+   "f1": 2344
+  },
+  {
+   "beat": 7,
+   "text": "Officials eventually ordered her to reopen the drain... or pay a $300 fine for every day it remained blocked.",
+   "words": 19,
+   "t0": 39.05,
+   "t1": 46.97,
+   "f0": 2344,
+   "f1": 2819
+  }
+ ]
+}
