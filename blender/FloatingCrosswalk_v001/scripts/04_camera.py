@@ -32,6 +32,7 @@ def car_matrix(root, body, f, with_pitch=True):
     return M
 CAR1, CAR1B, CAR2, CAR2B = O["Car1"], O["Car1_body"], O["Car2"], O["Car2_body"]
 EYE_L = Vector((-0.34, -0.25, 1.18))
+EYE1 = Vector(sc["EYE1_L"]) + Vector((0, 0.04, 0.0))    # the blue car's driver's eyes (his head is masked out)
 
 # ---------------------------------------------------------------- camera object
 cam = O.get("FilmCam")
@@ -61,7 +62,7 @@ def lock1(f):
     """the opening: the driver's POV in Car1, then out through the (removed) windshield and over the hood"""
     M = car_matrix(CAR1, CAR1B, f)
     fA, fB = F(0.70), F(1.75)
-    pts = [(fA, Vector((-0.34, -0.25, 1.18))), (F(1.05), Vector((-0.31, 0.45, 1.10))), (F(1.30), Vector((-0.27, 0.95, 1.10))),
+    pts = [(fA, EYE1), (F(1.05), Vector((-0.31, 0.45, 1.10))), (F(1.30), Vector((-0.27, 0.95, 1.10))),
            (F(1.55), Vector((-0.18, 1.85, 1.14))), (fB, Vector((-0.05, 3.10, 1.26)))]
     if f <= fA: p_l = pts[0][1]
     else:
@@ -128,7 +129,8 @@ FREE2 = [
     (FT("B6b_disappears", 0.2), E_B + Vector((0.4, 0.15, 0.05)), Vector((0.5, 0.0, 0.05)), 18.5),
     (FT("B6b_disappears", 2.4), Vector((4.0, -8.0, 1.45)), Vector((0.6, -0.8, 0.0)), 20.0),
     (FT("B6c_seat", 0.0), Vector((5.6, -6.6, 1.50)), Vector((0.8, -0.6, 0.1)), 20.5),
-    (FRAME_END, Vector((5.3, -4.4, 1.05)), Vector((1.0, 0.6, 0.5)), 22.0),
+    (FT("B6c_seat", 1.4), Vector((4.3, -4.6, 0.75)), Vector((2.4, -2.2, 0.30)), 24.0),
+    (FRAME_END, Vector((3.55, -2.9, 0.36)), Vector((2.5, -1.0, 0.22)), 26.0),
 ]
 def spline(keys):
     fx = [pchip([(k[0], k[i][j]) for k in keys]) for i, j in ((1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2))]
@@ -169,6 +171,27 @@ for ad_owner in (cam, cd):
         fcs = [fc for l in ad_owner.animation_data.action.layers for s in l.strips for cb in s.channelbags for fc in cb.fcurves]
     for fc in fcs:
         for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+
+# ---------------------------------------------------------------- depth of field (quality bar): shallow on the close-ups only;
+# the illusion, overhead and POV shots stay deep so the trick and geography read
+cd.dof.use_dof = True
+CLOSE = [(F(4.3), F(5.9), 2.8), (F(6.9), F(8.1), 2.4), (f_l2_in1, FT("B5c_slow", 1.0), 2.8), (FT("B6c_seat", 1.0), FRAME_END + 1, 3.2)]
+for f in range(1, FRAME_END + 1):
+    p, t, L = camera(f)
+    fst = 16.0
+    for a, b, v in CLOSE:
+        w = min(smooth((f - a + 30) / 30.0), smooth((b + 30 - f) / 30.0))
+        fst = math.exp(math.log(16.0) * (1 - w) + math.log(v) * w) if w > 0 else fst
+    cd.dof.focus_distance = (t - p).length if f >= f_l2_in1 and f <= FT("B5c_slow", 1.0) else max(0.3, (t - p).length)
+    cd.dof.aperture_fstop = fst
+    cd.dof.keyframe_insert("focus_distance", frame=f); cd.dof.keyframe_insert("aperture_fstop", frame=f)
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.35
+# rim light: a low warm sun against the camera's main direction + the existing key; cool sky fill stays from the world
+rim = O.get("RimSun") or bpy.data.objects.new("RimSun", bpy.data.lights.new("RimSun", 'SUN'))
+if rim.name not in sc.collection.objects: sc.collection.objects.link(rim)
+rim.data.energy = 1.6; rim.data.color = (1.0, 0.72, 0.45); rim.data.angle = math.radians(3)
+rim.rotation_euler = Vector((-0.45, -0.85, -0.35)).to_track_quat('-Z', 'Y').to_euler()
+rim.data.visible_glossy = True
 
 # camera speed report (m per frame) and angular speed (deg per frame)
 mx = (0, 0); mxa = (0, 0); pp = None; pq = None

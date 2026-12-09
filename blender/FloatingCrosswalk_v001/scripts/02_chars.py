@@ -45,6 +45,8 @@ PEOPLE = [  # name, gender, age, race, hair, skin, eyebrow, height, weight, clot
      "eyebrow003/eyebrow003.mhclo", 0.60, 0.5, ["male_worksuit01/male_worksuit01.mhclo", "shoes03/shoes03.mhclo"], (0.04, 0.03, 0.02), (1.0, 0.92, 0.84)),
     ("Driver", 1.0, 0.42, {"caucasian": 0.85, "asian": 0.05, "african": 0.10}, "short04/short04.mhclo", "young_caucasian_male/young_caucasian_male.mhmat",
      "eyebrow001/eyebrow001.mhclo", 0.52, 0.5, ["male_casualsuit01/male_casualsuit01.mhclo", "shoes02/shoes02.mhclo"], (0.30, 0.17, 0.08), (1.0, 0.86, 0.74)),
+    ("Driver1", 1.0, 0.50, {"african": 0.55, "caucasian": 0.35, "asian": 0.10}, "short01/short01.mhclo", "middleage_african_male/middleage_african_male.mhmat",
+     "eyebrow002/eyebrow002.mhclo", 0.55, 0.5, ["male_casualsuit05/male_casualsuit05.mhclo", "shoes02/shoes02.mhclo"], (0.04, 0.03, 0.02), (1.0, 0.9, 0.82)),
 ]
 for nm, g, ag, rc, hr, sk, eb, ht, wt, cl, hcol, stint in PEOPLE:
     rig, body = human(nm, g, ag, rc, hr, sk, eb, height=ht, weight=wt, muscle=0.55, clothes=cl)

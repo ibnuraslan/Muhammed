@@ -124,7 +124,7 @@ def car_world(root, body, f):
 # ================================================================== people
 CTRL = {}; HUM = {}
 W1, W2, DRV = O["W1"], O["W2"], O["Driver"]
-for r in (W1, W2, DRV):
+for r in (W1, W2, DRV, O["Driver1"]):
     CTRL[r.name] = make_human_ctrl(r); add_hand_limits(r)
     for pb in r.pose.bones: pb.rotation_mode = 'QUATERNION'
     for s in "LR":
@@ -153,7 +153,7 @@ def grip_axis(rig, s, f, C, axis, n, pole=None, pose="wrap_grip", tol=35):
     X = Vector(n); X = (X - Vector(axis) * X.dot(Vector(axis))).normalized()
     Kw = KM(Vector(C), X, Vector(axis))
     return key_prop_hand(CTRL[rig.name], s, f, Kw, RG[key], pose=pose, pole=pole, search=pole is not None, tol_deg=tol)
-for r in (W1, W2, DRV):
+for r in (W1, W2, DRV, O["Driver1"]):
     for s in "LR": grip_axis(r, s, CAL, Vector((0, -0.4, 1.0)), Vector((1, 0, 0)), Vector((0, -1, 0)))
     clear_keys_at(r, CAL)
 
@@ -321,45 +321,51 @@ for tray, rig, off in ((O["Tray1"], W1, Vector((0.55, 0.45, 0))), (O["Tray2"], W
 
 # ---------------------------------------------------------------- the driver (posed in car-local space at the world origin,
 # then parented to the car body: the rig rides along with the car)
-HD = HUM["Driver"]; CD = CTRL["Driver"]
-SW = [x for x in O if x.name.startswith("Car2_") and "Steering_wheel" in x.name][0]
-fs(1)
-Mb = CAR2B.matrix_world.copy()
-pts_l = [Matrix.Translation(PIV) @ Mb.inverted() @ (SW.matrix_world @ v.co) for v in SW.data.vertices]   # car-local
-cen_l = sum(pts_l, Vector()) / len(pts_l)
-import numpy as _np
-_, _, vt = _np.linalg.svd(_np.array([[p.x - cen_l.x, p.y - cen_l.y, p.z - cen_l.z] for p in pts_l]), full_matrices=False)
-nrm = Vector(vt[2].tolist()).normalized()
-if nrm.y > 0: nrm = -nrm                                          # from the wheel toward the driver
-rad = max((p - cen_l - nrm * (p - cen_l).dot(nrm)).length for p in pts_l) * 0.93
-log("steering wheel centre (car-local)", cen_l, "normal", nrm, "rim r", round(rad, 3))
-UPW = (Vector((0, 0, 1)) - nrm * nrm.z).normalized(); RTW = UPW.cross(nrm).normalized()
-if RTW.x < 0: RTW = -RTW
-SEAT_L = Vector((-0.34, -0.32, 0.56))
-def drv_pose(f, lean=0.0, head=(0.0, 0.0)):
-    HD.key_root(f, Vector((SEAT_L.x, SEAT_L.y, SEAT_L.z + 0.10)), yaw=180.0, flex=-14.0 + lean)
-    key_spine(CD, f, flex=6.0 + lean * 0.5)
-    for s, dx in (("L", -0.11), ("R", 0.13)):
-        foot = Vector((SEAT_L.x + dx, 0.64, 0.22))
-        a = CD.BN["foot." + s].head_local
-        M = Matrix.Translation(foot) @ Matrix.Rotation(math.radians(180), 4, 'Z') @ Matrix.Rotation(math.radians(-25), 4, 'X') @ Matrix.Translation(-a) @ CD.rest("IK_foot." + s)
-        CD.key_world("IK_foot." + s, f, M)
-        key_pole(CD, s, f, foot + Vector((0, -0.15, 0.6)), kind="knee")
-    for s, sg in (("L", -1), ("R", 1)):          # ten to two on the rim
-        rdir = (RTW * sg * math.cos(math.radians(30)) + UPW * math.sin(math.radians(30))).normalized()
-        P = cen_l + rdir * rad
-        tang = nrm.cross(rdir).normalized()
-        grip_axis(DRV, s, f, P, tang, -rdir, pole=P + Vector((0.28 * sg, -0.25, -0.35)), tol=45)
-    key_head(CD, f, head[0], head[1])
+def seat_driver(rig, car_root, car_body, prefix):
+    """returns a pose function posing `rig` in car-local space (rig at the world origin), hands ten-to-two on the rim"""
+    HD = HUM[rig.name]; CD = CTRL[rig.name]
+    SW = [x for x in O if x.name.startswith(prefix + "_") and "Steering_wheel" in x.name][0]
+    fs(1)
+    Mb = car_body.matrix_world.copy()
+    pts_l = [Matrix.Translation(PIV) @ Mb.inverted() @ (SW.matrix_world @ v.co) for v in SW.data.vertices]
+    cen_l = sum(pts_l, Vector()) / len(pts_l)
+    import numpy as _np
+    _, _, vt = _np.linalg.svd(_np.array([[p.x - cen_l.x, p.y - cen_l.y, p.z - cen_l.z] for p in pts_l]), full_matrices=False)
+    nrm = Vector(vt[2].tolist()).normalized()
+    if nrm.y > 0: nrm = -nrm
+    rad = max((p - cen_l - nrm * (p - cen_l).dot(nrm)).length for p in pts_l) * 0.93
+    log(rig.name, "steering wheel centre (car-local)", cen_l, "normal", nrm, "rim r", round(rad, 3))
+    UPW = (Vector((0, 0, 1)) - nrm * nrm.z).normalized(); RTW = UPW.cross(nrm).normalized()
+    if RTW.x < 0: RTW = -RTW
+    SEAT_L = Vector((-0.34, -0.32, 0.56))
+    def pose(f, lean=0.0, head=(0.0, 0.0), clench=1.0):
+        HD.key_root(f, Vector((SEAT_L.x, SEAT_L.y, SEAT_L.z + 0.10)), yaw=180.0, flex=-14.0 + lean)
+        key_spine(CD, f, flex=6.0 + lean * 0.5)
+        for s, dx in (("L", -0.11), ("R", 0.13)):
+            foot = Vector((SEAT_L.x + dx, 0.64, 0.22))
+            a = CD.BN["foot." + s].head_local
+            M = Matrix.Translation(foot) @ Matrix.Rotation(math.radians(180), 4, 'Z') @ Matrix.Rotation(math.radians(-25), 4, 'X') @ Matrix.Translation(-a) @ CD.rest("IK_foot." + s)
+            CD.key_world("IK_foot." + s, f, M)
+            key_pole(CD, s, f, foot + Vector((0, -0.15, 0.6)), kind="knee")
+        for s, sg in (("L", -1), ("R", 1)):
+            rdir = (RTW * sg * math.cos(math.radians(30)) + UPW * math.sin(math.radians(30))).normalized()
+            P = cen_l + rdir * rad
+            tang = nrm.cross(rdir).normalized()
+            grip_axis(rig, s, f, P, tang, -rdir, pole=P + Vector((0.28 * sg, -0.25, -0.35)), tol=45)
+        key_head(CD, f, head[0], head[1])
+    return pose
+
+# ---- the red car's driver (acting face at the open window)
+pose2 = seat_driver(DRV, CAR2, CAR2B, "Car2")
 F_DRV0 = F2_IN
-for f in range(F_DRV0, FRAME_END + 1, 6):
+for f in list(range(F_DRV0, FRAME_END + 1, 6)) + [FRAME_END]:
     t = (f - FT("B5b_think")) / FPS
     lean = 0.0; head = (0.0, -4.0)
-    if 0 <= t < 0.5: lean = -6.0 * smooth(t / 0.25); head = (0.0, -10.0)              # jerks back
-    elif 0.5 <= t < 3.6: lean = 6.0; head = (math.sin(t * 2.5) * 4, -2.0)            # leans in, peering ahead
-    elif t >= 3.6 and f < F2_STOP: lean = 9.0 * smooth((t - 3.6) / 0.4); head = (0.0, -2.0)   # braking: thrown forward
+    if 0 <= t < 0.5: lean = -6.0 * smooth(t / 0.25); head = (0.0, -10.0)
+    elif 0.5 <= t < 3.6: lean = 6.0; head = (math.sin(t * 2.5) * 4, -2.0)
+    elif t >= 3.6 and f < F2_STOP: lean = 9.0 * smooth((t - 3.6) / 0.4); head = (0.0, -2.0)
     elif f >= F2_STOP: lean = 2.0; head = (8.0 * math.sin((f - F2_STOP) / 50.0), -6.0)
-    drv_pose(f, lean, head)
+    pose2(f, lean, head)
 key_face(DRV, F_DRV0, brow=0.0)
 key_face(DRV, FT("B5b_think", -0.05), brow=0.0)
 key_face(DRV, FT("B5b_think", 0.25), brow=1.0, jaw=0.45)
@@ -367,9 +373,33 @@ key_face(DRV, FT("B5b_think", 2.8), brow=0.8, jaw=0.25)
 key_face(DRV, F2_STOP + 30, brow=0.3, jaw=0.05)
 key_face(DRV, F2_STOP + 120, smile=0.25, brow=0.2)
 blinks(DRV, [F_DRV0 + 30, FT("B5b_think", 3.0), F2_STOP + 60, F2_STOP + 230, F2_STOP + 420])
-# parent the driver rig to the car body (rides with it)
 DRV.parent = CAR2B; DRV.matrix_parent_inverse = Matrix.Translation(-PIV)
-quat_continuity(DRV); quat_continuity(W1); quat_continuity(W2)
+
+# ---- the blue car's driver: only his arms and hands are seen (the opening POV is his eyes); his head is masked out
+D1 = O["Driver1"]
+pose1 = seat_driver(D1, CAR1, CAR1B, "Car1")
+for f in range(1, F(4.0) + 1, 4):
+    t = (f - 1) / FPS
+    lean = 7.0 * smooth(t / 0.2) if t < TSTOP1 else 7.0 * math.exp(-(t - TSTOP1) * 3.0)
+    pose1(f, lean, (0.0, -3.0))
+fs(1)
+EYE1 = (Wh(D1, "eye.L") + Wh(D1, "eye.R")) / 2           # car-local (rig still at the origin)
+sc["EYE1_L"] = list(EYE1); log("Driver1 eye car-local", EYE1)
+D1.parent = CAR1B; D1.matrix_parent_inverse = Matrix.Translation(-PIV)
+body1 = [c for c in D1.children if c.type == 'MESH' and c.name.endswith(".body")][0]
+names = {b.name for b in D1.data.bones}; i2n = {g.index: g.name for g in body1.vertex_groups if g.name in names}
+hv = []
+for v in body1.data.vertices:
+    best = max(((g.weight, i2n.get(g.group)) for g in v.groups if g.group in i2n), default=(0, None))
+    if best[1] and best[1].startswith(("head", "neck", "jaw", "eye", "orbic", "oris", "levator", "risor", "temporal", "tongue", "special", "oculi", "nose", "cheek")):
+        hv.append(v.index)
+vg = body1.vertex_groups.new(name="POV_head"); vg.add(hv, 1.0, 'REPLACE')
+mk = body1.modifiers.new("POV_head", 'MASK'); mk.vertex_group = "POV_head"; mk.invert_vertex_group = True
+for c in D1.children:
+    if c.type == 'MESH' and not c.name.endswith(".body") and not c.name.endswith(".clothes") and "shoes" not in c.name.lower():
+        c.hide_render = True; c.hide_viewport = True
+log("Driver1 head verts masked", len(hv))
+quat_continuity(DRV); quat_continuity(D1); quat_continuity(W1); quat_continuity(W2)
 
 # ================================================================== tyre smoke (car1 skid): puffs from the front tyres
 puffs = sorted([o for o in O if o.name.startswith("Puff")], key=lambda o: o.name)
