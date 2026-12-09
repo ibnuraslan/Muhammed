@@ -620,6 +620,11 @@ for o in (DROOT, DRIG): quat_continuity(o)
 
 # ---- the medal bar: hidden until the ceremony, in the handler's right hand, clipped to the harness at 2262
 CLIP_F = 2262
+for f in (TP - 1, TP, 2200, 2250, 2261):
+    sc.frame_set(f); r_ = PPL["Handler"][0]
+    log("HDBG", f, "wrist", tuple(round(x, 2) for x in (r_.matrix_world @ r_.pose.bones["wrist.R"].head)),
+        "ik", tuple(round(x, 2) for x in (r_.matrix_world @ r_.pose.bones["IK_hand.R"].head)),
+        "root", tuple(round(x, 2) for x in (r_.matrix_world @ r_.pose.bones["root"].head)), "rigmw", tuple(round(x, 2) for x in r_.matrix_world.translation))
 HR_ = PPL["Handler"][0]
 sc.frame_set(TP)
 wr = HR_.matrix_world @ HR_.pose.bones["wrist.R"].matrix

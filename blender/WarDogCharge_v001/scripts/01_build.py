@@ -67,7 +67,11 @@ mx = N.new("ShaderNodeMixShader"); L.new(lp.outputs["Is Camera Ray"], mx.inputs[
 L.new(mx.outputs[0], out.inputs[0])
 bpy.ops.object.light_add(type='SUN', rotation=(math.radians(48), math.radians(8), math.radians(152)))
 SUN = bpy.context.active_object; SUN.name = "Sun"; SUN.data.energy = 4.2; SUN.data.angle = math.radians(3)
-SUN.data.color = (1.0, 0.93, 0.82); to_col(SUN, C_SET)
+SUN.data.color = (1.0, 0.90, 0.74); to_col(SUN, C_SET)
+# QUALITY BAR: a strong cool rim/back light opposite the warm key (+ the blue sky fill)
+bpy.ops.object.light_add(type='SUN', rotation=(math.radians(72), math.radians(-6), math.radians(152 + 180)))
+RIM = bpy.context.active_object; RIM.name = "Sun_Rim"; RIM.data.energy = 2.6; RIM.data.angle = math.radians(4)
+RIM.data.color = (0.80, 0.90, 1.0); to_col(RIM, C_SET)
 
 # ================================================================== ground (flat walkable field, z = 0) + far hills
 bpy.ops.mesh.primitive_plane_add(size=600, location=(0, -20, 0)); G = bpy.context.active_object; G.name = "Ground"
@@ -346,6 +350,7 @@ def puff_mesh(name, seed):
     bpy.ops.object.modifier_apply(modifier="d"); bpy.ops.object.shade_smooth()
     me = o.data; bpy.data.objects.remove(o, do_unlink=True); return me
 PUFFS = [puff_mesh("PuffMesh_%d" % i, i) for i in range(4)]
+for pm in PUFFS: pm.use_fake_user = True
 for pm in PUFFS: pm.materials.append(M_SMOKE)
 # distant smoke columns (static silhouettes that drift in the animation stage)
 for ci, (x, y, h) in enumerate(SMOKE_COLUMNS):
@@ -358,14 +363,14 @@ for ci, (x, y, h) in enumerate(SMOKE_COLUMNS):
 M_TRACER = mat("M_Tracer", (1.0, 0.6, 0.1), emit=((1.0, 0.55, 0.08), 28.0))
 bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.012, depth=1.4); tr = bpy.context.active_object
 tr.data.transform(Matrix.Rotation(math.pi / 2, 4, 'X')); tr.data.name = "TracerMesh"; tr.data.materials.append(M_TRACER)
-TRACER_MESH = tr.data; bpy.data.objects.remove(tr, do_unlink=True)
+TRACER_MESH = tr.data; TRACER_MESH.use_fake_user = True; bpy.data.objects.remove(tr, do_unlink=True)
 M_FLASH = mat("M_Flash", (1.0, 0.8, 0.3), emit=((1.0, 0.7, 0.2), 40.0))
 bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.09, radius2=0.0, depth=0.32); fl = bpy.context.active_object
-fl.data.transform(Matrix.Rotation(-math.pi / 2, 4, 'X')); fl.data.name = "FlashMesh"; fl.data.materials.append(M_FLASH)
+fl.data.transform(Matrix.Rotation(-math.pi / 2, 4, 'X')); fl.data.name = "FlashMesh"; fl.data.materials.append(M_FLASH); fl.data.use_fake_user = True
 bpy.data.objects.remove(fl, do_unlink=True)
 M_CHUNK = mat("M_Chunk", (0.38, 0.22, 0.10), rough=0.95)
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.035); ch = bpy.context.active_object
-ch.data.name = "ChunkMesh"; ch.data.materials.append(M_CHUNK); bpy.data.objects.remove(ch, do_unlink=True)
+ch.data.name = "ChunkMesh"; ch.data.materials.append(M_CHUNK); ch.data.use_fake_user = True; bpy.data.objects.remove(ch, do_unlink=True)
 
 # ================================================================== the dog (one, CC-BY rig) + harness
 with bpy.data.libraries.load(AS + "/dog_prep.blend", link=False) as (src, dst):
@@ -537,6 +542,7 @@ cy.samples = 28; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04; 
 cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 12
 cy.caustics_reflective = cy.caustics_refractive = False
 sc.render.use_persistent_data = True
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.35      # QUALITY BAR: motion blur on
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 2
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
 sc.render.image_settings.file_format = 'PNG'
