@@ -170,28 +170,50 @@ def head_turn(rig, f, yaw=0, pitch=0, roll=0, bone='head'):
 
 def lids(rig, f, v, side=('L', 'R')): C.lids(rig, f, v, side)
 
+SAD = {}   # rig name -> [(frame, sadness 0..1)]: inner brows up (sad), composed with every brow key
+def sad_at(rig, f):
+    ks = SAD.get(rig.name)
+    if not ks: return 0.0
+    if f <= ks[0][0]: return ks[0][1]
+    for (f0, v0), (f1, v1) in zip(ks, ks[1:]):
+        if f0 <= f <= f1: return v0 + (v1 - v0) * (f - f0) / max(1, f1 - f0)
+    return ks[-1][1]
+
 def brow(rig, f, mm, side=('L', 'R')):
+    sd = sad_at(rig, f)
     for s in side:
-        for b in ('oculi01.', 'oculi02.'):
+        sg = 1 if s == 'L' else -1
+        for b, v in (('oculi01.', Vector((-sg * sd * 0.001, 0, mm / 1000.0 + sd * 0.005))), ('oculi02.', Vector((0, 0, mm / 1000.0 - sd * 0.001)))):
             bn = rig.data.bones[b + s]
-            loc = bn.matrix_local.to_3x3().inverted() @ Vector((0, 0, mm / 1000.0))
+            loc = bn.matrix_local.to_3x3().inverted() @ v
             C.key_bone(rig, b + s, f, loc=tuple(loc))
 
 def mouth(rig, f, smile=0.0, open_=0.0):
-    """smile: mouth corners up/out (mm-ish); open_: jaw degrees"""
+    """smile: +1 gentle smile (corners up/out, cheeks and lower lids lift), negative = sad corners down; open_: jaw degrees"""
     R = Rig(rig)
     R.key_rot('jaw', f, [('X', open_)])
     for s, sg in (('L', 1), ('R', -1)):
-        for b in ('risorius03.', 'oris03.' ):
-            if b + s in rig.data.bones:
-                bn = rig.data.bones[b + s]
-                loc = bn.matrix_local.to_3x3().inverted() @ Vector((sg * smile * 0.0012, -smile * 0.0004, smile * 0.0018))
-                C.key_bone(rig, b + s, f, loc=tuple(loc))
+        for b, v in (('levator05.', (sg * 0.0045, 0.002, 0.005)), ('levator04.', (sg * 0.002, 0.001, 0.0025)),
+                     ('levator03.', (0, -0.001, 0.0015)), ('oris07.', (sg * 0.002, 0, 0.0015)), ('oris03.', (sg * 0.002, 0, 0.002))):
+            bn = rig.data.bones[b + s]
+            loc = bn.matrix_local.to_3x3().inverted() @ (Vector(v) * smile)
+            C.key_bone(rig, b + s, f, loc=tuple(loc))
+        R.key_rot('orbicularis04.' + s, f, [('X', max(0.0, smile) * 7)])
 
-def make_girl(name, age, top, hair_col=(1.0, 0.78, 0.45), clothes=('female_casualsuit01',), loc=(0, 0, 0), rotz=0):
-    rig, objs = C.build(name, age=age, hair='ponytail01', clothes=clothes, skin='young_caucasian_female', brows='eyebrow010')
-    C.eye_fix(objs)
-    tint(objs, 'ponytail', hair_col)
+def warm_skin(objs, col=(0.95, 0.6, 0.45), k=0.22):
+    for o in objs:
+        if not o.name.endswith('.body'): continue
+        for sl in o.material_slots:
+            m = sl.material
+            if not m: continue
+            for n in m.node_tree.nodes:
+                if n.type == 'GROUP' and 'colorMixIn' in n.inputs:
+                    n.inputs['colorMixIn'].default_value = (*col, 1); n.inputs['colorMixInStrength'].default_value = k
+
+def make_girl(name, age, top, hair_col=(1.0, 0.86, 0.66), clothes=('female_casualsuit01',), loc=(0, 0, 0), rotz=0):
+    rig, objs = C.build(name, age=age, hair='long01', clothes=clothes, skin='young_caucasian_female', brows='eyebrow010')
+    C.eye_fix(objs); warm_skin(objs)
+    tint(objs, 'long01', hair_col)
     for c in clothes: tint(objs, c, top, rough=0.7, mult=False, fabric=True)
     rig.location = loc; rig.rotation_euler = (0, 0, R_(rotz))
     for o in objs:
@@ -201,7 +223,7 @@ def make_girl(name, age, top, hair_col=(1.0, 0.78, 0.45), clothes=('female_casua
 def make_kid(name, age, gender, top, hair, hair_col, skin, race, loc, rotz, clothes):
     rig, objs = C.build(name, age=age, gender=gender, hair=hair, clothes=clothes, skin=skin, race=race,
                         brows='eyebrow001' if gender > 0.5 else 'eyebrow010')
-    C.eye_fix(objs)
+    C.eye_fix(objs); warm_skin(objs, k=0.12)
     tint(objs, hair, hair_col)
     tint(objs, clothes[0], top, rough=0.7, mult=False, fabric=True)
     rig.location = loc; rig.rotation_euler = (0, 0, R_(rotz))
@@ -362,6 +384,47 @@ def add_sling(rig, cut, side='L', depth=-0.0004):
         h.vertex_indices_set([i]); h.matrix_inverse = e.matrix_world.inverted()
     return so
 
+ASSETS = os.path.join(HERE, '..', 'assets')
+def glb(name, fname, loc, size, axis='z', rot=(0, 0, 0), tintc=None, sat=1.0, solid=False):
+    """Import a CC-BY GLB, parent it to an empty, scale so its `axis` extent = size, bottom-centre at loc."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(ASSETS, fname))
+    new = [o for o in bpy.data.objects if o not in before]
+    root = bpy.data.objects.new(name, None); sc.collection.objects.link(root)
+    for o in new:
+        if o.parent is None or o.parent not in new:
+            mw = o.matrix_world.copy(); o.parent = root; o.matrix_world = mw
+    root.rotation_euler = Euler(rot); bpy.context.view_layer.update()
+    ms = [o for o in new if o.type == 'MESH']
+    pts = [o.matrix_world @ Vector(c) for o in ms for c in o.bound_box]
+    mn = Vector([min(p[i] for p in pts) for i in range(3)]); mx = Vector([max(p[i] for p in pts) for i in range(3)])
+    ext = (mx - mn)['xyz'.index(axis)]; k = size / ext
+    root.scale = (k, k, k); bpy.context.view_layer.update()
+    pts = [o.matrix_world @ Vector(c) for o in ms for c in o.bound_box]
+    mn = Vector([min(p[i] for p in pts) for i in range(3)]); mx = Vector([max(p[i] for p in pts) for i in range(3)])
+    root.location += Vector(loc) - Vector(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, mn.z))
+    for o in ms:
+        o.name = name + '_' + o.name
+        for sl in o.material_slots:
+            m = sl.material
+            if not m or not m.use_nodes: continue
+            for n in m.node_tree.nodes:
+                if n.type == 'BSDF_PRINCIPLED':
+                    if not n.inputs['Roughness'].is_linked: n.inputs['Roughness'].default_value = max(0.3, n.inputs['Roughness'].default_value)
+                    if tintc is not None:
+                        bc = n.inputs['Base Color']
+                        if bc.is_linked and solid:
+                            m.node_tree.links.remove(bc.links[0])
+                        if bc.is_linked:
+                            src = bc.links[0].from_socket
+                            mx_ = m.node_tree.nodes.new('ShaderNodeMix'); mx_.data_type = 'RGBA'; mx_.blend_type = 'MULTIPLY'
+                            mx_.inputs['Factor'].default_value = 1.0; mx_.inputs[7].default_value = (*tintc, 1)
+                            m.node_tree.links.new(src, mx_.inputs[6]); m.node_tree.links.new(mx_.outputs[2], bc)
+                        else:
+                            bc.default_value = (*tintc, 1)
+    bpy.context.view_layer.update()
+    return root, ms
+
 # ================================================================= BUILD SETS
 # ---------- S1 clinic room (x=0)
 teal = mat('TealWall', (0.05, 0.42, 0.45), 0.6, noise=(60, 0.12, 0.1))
@@ -380,14 +443,16 @@ box('S1_Window', (-1.54, -0.2, 1.55), (0.02, 1.1, 1.0), skym, 0)
 box('S1_WinFrame', (-1.53, -0.2, 1.55), (0.04, 1.2, 0.06), white, 0.005)
 # eye-diagram poster (picture only)
 posm = mat('Poster', (0.95, 0.93, 0.85), 0.5)
-box('S1_Poster', (0.75, 1.33, 1.55), (0.55, 0.02, 0.75), posm, 0.004)
+box('S1_Poster', (0.12, 1.33, 1.42), (0.55, 0.02, 0.75), posm, 0.004)
 irm = mat('PosterIris', (0.15, 0.45, 0.7), 0.4)
-obj('S1_PosterEye', bpy.ops.mesh.primitive_uv_sphere_add, loc=(0.75, 1.30, 1.62), radius=0.13, m=white).scale = (1, 0.1, 0.6)
-obj('S1_PosterIris', bpy.ops.mesh.primitive_cylinder_add, loc=(0.75, 1.284, 1.62), rot=(R_(90), 0, 0), radius=0.065, depth=0.005, m=irm)
+obj('S1_PosterEye', bpy.ops.mesh.primitive_uv_sphere_add, loc=(0.12, 1.30, 1.49), radius=0.13, m=white).scale = (1, 0.1, 0.6)
+obj('S1_PosterIris', bpy.ops.mesh.primitive_cylinder_add, loc=(0.12, 1.284, 1.49), rot=(R_(90), 0, 0), radius=0.065, depth=0.005, m=irm)
 # exam bed behind her (reads as a clinic)
 bedm = mat('BedPad', (0.15, 0.35, 0.75), 0.45, noise=(30, 0.1, 0.1))
 box('S1_Bed', (-0.9, 0.7, 0.55), (0.8, 1.6, 0.18), bedm, 0.05)
 box('S1_BedBase', (-0.9, 0.7, 0.25), (0.6, 1.3, 0.45), white, 0.02)
+glb('S1_Cabinet', 'cabinet.glb', (-1.25, 1.12, 0.0), 1.9, 'z', rot=(0, 0, 0))
+glb('S1_Plant', 'plant.glb', (1.15, 1.0, 0.0), 1.1, 'z')
 light('S1_Key', 'AREA', (-0.9, -1.4, 1.9), (0, 0, 1.15), 120, (1, 0.93, 0.85), 1.2)
 light('S1_Rim', 'AREA', (0.7, 0.9, 1.7), (0, 0, 1.15), 90, (0.6, 0.85, 1.0), 0.6)
 light('S1_Fill', 'AREA', (1.2, -1.1, 1.0), (0, 0, 1.1), 30, (1.0, 0.55, 0.75), 1.0)
@@ -401,53 +466,51 @@ box('S2_Right', (X2 + 2.2, 0, 1.5), (0.1, 6, 3), orwall, 0)
 box('S2_Floor', (X2, 0, -0.02), (6, 6, 0.04), mat('ORFloor', (0.35, 0.45, 0.48), 0.25, noise=(10, 0.1, 0.05), coat=0.4), 0)
 box('S2_Ceil', (X2, 0, 2.9), (6, 6, 0.04), white, 0)
 steel = mat('Steel', (0.75, 0.77, 0.8), 0.25, metal=1.0, noise=(200, 0.05, 0.05))
-box('S2_Table', (X2, 0.2, 0.85), (0.62, 2.0, 0.1), mat('TablePad', (0.1, 0.12, 0.16), 0.5), 0.03)
-box('S2_TableBase', (X2, 0.2, 0.42), (0.25, 0.6, 0.8), steel, 0.02)
+optable, _ = glb('S2_OpTable', 'optable.glb', (X2, 0.2, 0.0), 0.9, 'z', rot=(0, 0, R_(90)), tintc=(0.55, 0.85, 0.95))
 obj('S2_Pillow', bpy.ops.mesh.primitive_uv_sphere_add, loc=(X2, 0.95, 0.94), radius=0.2, m=mat('Pillow', (0.85, 0.95, 1.0), 0.6, noise=(30, 0.05, 0.1))).scale = (1.1, 0.7, 0.28)
-# OR lamp: big disc with emission that bursts on
-lamp_arm = box('S2_LampArm', (X2 + 0.4, 0.75, 2.6), (0.06, 0.06, 0.6), steel, 0.01)
-lamp_body = obj('S2_LampBody', bpy.ops.mesh.primitive_cylinder_add, loc=(X2, 0.75, 2.25), radius=0.42, depth=0.12, m=steel)
+# OR lamps (CC-BY model) hanging from the ceiling; their dome faces get a glow disc that bursts on
+orlamp, olm = glb('S2_ORLamp', 'orlamp.glb', (X2, 0.75, 1.95), 1.7, 'x')
+bpy.context.view_layer.update()
 lamp_bulbm = mat('ORLampGlow', (1, 1, 1), 0.1, emit=(1, 0.98, 0.92), estr=0.5)
-lamp_bulb = obj('S2_LampGlow', bpy.ops.mesh.primitive_cylinder_add, loc=(X2, 0.75, 2.185), radius=0.38, depth=0.01, m=lamp_bulbm)
-for i in range(7):  # lens cells
-    a = i / 7 * 2 * math.pi
-    obj('S2_LampCell%d' % i, bpy.ops.mesh.primitive_uv_sphere_add, loc=(X2 + 0.24 * math.cos(a), 0.75 + 0.24 * math.sin(a), 2.18), radius=0.07, m=lamp_bulbm).scale = (1, 1, 0.3)
-or_spot = light('S2_LampSpot', 'SPOT', (X2, 0.75, 2.15), (X2, 0.8, 0.95), 0, (1, 0.97, 0.9), 0.3, spot=50)
-# ECG monitor
-mon = box('S2_Monitor', (X2 + 0.9, 1.25, 1.5), (0.55, 0.08, 0.4), mat('MonBody', (0.15, 0.17, 0.2), 0.4), 0.02)
-mon.rotation_euler = (0, 0, R_(-25))
-scrm = mat('MonScreen', (0.0, 0.05, 0.05), 0.3, emit=(0.02, 0.12, 0.1), estr=1.5)
-scr = obj('S2_MonScreen', bpy.ops.mesh.primitive_plane_add, loc=(X2 + 0.9, 1.205, 1.5), rot=(R_(90), 0, R_(-25)), size=1, m=scrm)
-scr.scale = (0.48, 0.33, 1)
-# ECG trace: a curve that scrolls (keyed object x offset inside a masked screen)
-ecg = bpy.data.curves.new('ECG', 'CURVE'); ecg.dimensions = '3D'; spl = ecg.splines.new('POLY')
-pts = []
-for k in range(8):
-    base = k * 0.12
-    pts += [(base, 0), (base + 0.04, 0), (base + 0.05, 0.03), (base + 0.06, -0.08), (base + 0.07, 0.1), (base + 0.08, -0.02), (base + 0.09, 0)]
-spl.points.add(len(pts) - 1)
-for i, (x, y) in enumerate(pts): spl.points[i].co = (x - 0.45, y * 0.9, 0, 1)
-ecg.bevel_depth = 0.004
-ecgo = bpy.data.objects.new('S2_ECG', ecg); sc.collection.objects.link(ecgo)
-ecgm = mat('ECGLine', (0.2, 1, 0.4), 0.3, emit=(0.2, 1, 0.4), estr=6); ecg.materials.append(ecgm)
-ecgo.parent = scr; ecgo.location = (0, 0, 0.005); ecgo.scale = (1 / 0.48 * 0.48, 1 / 0.33 * 0.5, 1)
+dg_ = bpy.context.evaluated_depsgraph_get()
+vs = [o.matrix_world @ v.co for o in olm for v in o.evaluated_get(dg_).to_mesh().vertices]
+zmin = min(v.z for v in vs)
+low = [v for v in vs if v.z < zmin + 0.01]
+xs_ = sorted(v.x for v in low); mid = (xs_[0] + xs_[-1]) / 2
+DOMES = []
+for grp in ([v for v in low if v.x < mid], [v for v in low if v.x >= mid]):
+    c = sum(grp, Vector()) / len(grp)
+    allg = [v for v in vs if abs(v.x - c.x) < 0.2 and abs(v.y - c.y) < 0.2 and v.z < zmin + 0.06]
+    rad = max(((v - c).to_2d().length for v in allg), default=0.1) * 0.85
+    d = obj('S2_LampGlow%d' % len(DOMES), bpy.ops.mesh.primitive_cylinder_add, loc=(c.x, c.y, zmin - 0.004), radius=max(rad, 0.08), depth=0.006, m=lamp_bulbm)
+    DOMES.append(Vector((c.x, c.y, zmin - 0.008)))
+lampc0 = DOMES[0]
+or_spot = light('S2_LampSpot', 'SPOT', (lampc0.x, lampc0.y, lampc0.z - 0.02), (X2, 0.85, 0.95), 0, (1, 0.97, 0.9), 0.3, spot=55)
+monitor, _ = glb('S2_Monitor', 'monitor.glb', (X2 + 0.75, 1.3, 0.0), 1.7, 'z', rot=(0, 0, R_(-150)))
+glb('S2_Cabinet', 'cabinet.glb', (X2 - 1.3, 1.95, 0.0), 1.9, 'z', rot=(0, 0, 0))
+glb('S2_Cabinet2', 'cabinet.glb', (X2 - 0.6, 1.95, 0.0), 1.9, 'z', rot=(0, 0, 0))
 light('S2_Key', 'AREA', (X2 - 1.0, -0.6, 2.0), (X2, 0.8, 0.95), 80, (1, 0.95, 0.9), 1.0)
 light('S2_Rim', 'AREA', (X2 + 0.8, 1.8, 1.6), (X2, 0.8, 0.95), 60, (0.5, 0.9, 1.0), 0.6)
 light('S2_Fill', 'AREA', (X2 + 1.0, -0.5, 1.2), (X2, 0.8, 0.95), 20, (0.6, 1.0, 0.8), 1.0)
 
 # ---------- S3 school corridor (x=20)
 X3 = 20.0
-lockm = [mat('Locker%d' % i, c, 0.35, metal=0.3, noise=(80, 0.08, 0.1), coat=0.4) for i, c in enumerate([(0.9, 0.35, 0.05), (0.1, 0.35, 0.85), (0.95, 0.75, 0.05)])]
-for i in range(16):
-    x = X3 - 4 + i * 0.5
-    box('S3_Locker%02d' % i, (x, 0.75, 0.95), (0.48, 0.45, 1.9), lockm[(i // 2) % 3], 0.01)
-    box('S3_LockVent%02d' % i, (x, 0.52, 1.6), (0.3, 0.01, 0.12), mat('Vent', (0.1, 0.1, 0.12), 0.5) if i == 0 else bpy.data.materials['Vent'], 0)
+LK = None
+for i in range(7):
+    col = [(0.85, 0.12, 0.08), (0.08, 0.3, 0.85), (0.95, 0.7, 0.05)][i % 3]
+    r_, ms_ = glb('S3_Lockers%d' % i, 'lockers2.glb', (X3 - 3.0 + i * (LK or 1.0), 0.80, 0.0), 1.95, 'z', tintc=col, solid=True)
+    if LK is None:
+        pts = [o.matrix_world @ Vector(c) for o in ms_ for c in o.bound_box]
+        LK = max(p.x for p in pts) - min(p.x for p in pts)
+        print('LOCKER width', LK, 'depth', max(p.y for p in pts) - min(p.y for p in pts))
 box('S3_WallTop', (X3, 0.8, 2.4), (10, 0.3, 1.0), mat('CorrWall', (0.95, 0.85, 0.6), 0.6, noise=(40, 0.08, 0.1)), 0)
 box('S3_Floor', (X3, -1.5, -0.02), (10, 5, 0.04), mat('CorrFloor', (0.7, 0.2, 0.25), 0.15, noise=(12, 0.12, 0.05), coat=0.6), 0)
 box('S3_Ceil', (X3, -1.5, 2.9), (10, 5, 0.04), white, 0)
 box('S3_FrontWall', (X3, -3.8, 1.5), (10, 0.1, 3), bpy.data.materials['CorrWall'], 0)
 for i in range(5):
     obj('S3_CeilLamp%d' % i, bpy.ops.mesh.primitive_cube_add, loc=(X3 - 4 + i * 2, -1.0, 2.86), size=1, m=lampm).scale = (1.2, 0.3, 0.03)
+glb('S3_Plant', 'plant.glb', (X3 + 2.7, 0.35, 0.0), 1.1, 'z')
+glb('S3_Board', 'board.glb', (X3 - 1.6, -0.1, 0.0), 1.9, 'z', rot=(0, 0, R_(15)))
 light('S3_Key', 'AREA', (X3 - 1.2, -2.0, 2.2), (X3, 0.2, 1.3), 160, (1, 0.9, 0.8), 1.5)
 light('S3_Rim', 'AREA', (X3 + 1.0, 0.3, 2.2), (X3, 0.2, 1.3), 90, (0.6, 0.8, 1.0), 0.8)
 light('S3_Fill', 'AREA', (X3 + 1.5, -2.0, 1.0), (X3, 0.2, 1.2), 30, (1.0, 0.6, 0.8), 1.5)
@@ -467,27 +530,41 @@ for dx in (-0.6, 0.6):
     for dy in (-0.82, -0.28):
         box('S4_DeskLeg', (X4 + dx, dy, (DESK_Z - 0.04) / 2), (0.04, 0.04, DESK_Z - 0.04), woodm, 0.004)
 # laptop facing the girl (who sits on the +y side, facing -y)
-lapm = mat('LaptopShell', (0.55, 0.58, 0.62), 0.25, metal=0.8, noise=(300, 0.03, 0.02))
-lap_base = box('S4_LaptopBase', (X4, -0.55, DESK_Z + 0.01), (0.34, 0.24, 0.016), lapm, 0.004)
-lid = box('S4_LaptopLid', (0, 0, 0), (0.34, 0.012, 0.23), lapm, 0.004)
-scr4m = mat('LapScreen', (0.1, 0.15, 0.25), 0.2, emit=(0.75, 0.85, 1.0), estr=4)
-scr4 = obj('S4_LapScreen', bpy.ops.mesh.primitive_plane_add, loc=(0, 0.0068, 0), rot=(R_(-90), 0, 0), size=1, m=scr4m)
-scr4.scale = (0.31, 0.2, 1); scr4.parent = lid
-lg = logo_plane('S4_LidLogo', (0, -0.0068, 0.01), (R_(90), 0, 0), 0.22, white=True); lg.parent = lid
-hinge = Vector((X4, -0.67, DESK_Z + 0.018))
-lid.rotation_euler = (R_(12), 0, 0)
-lid.location = hinge + Matrix.Rotation(R_(12), 3, 'X') @ Vector((0, 0, 0.115))
+laptop, lapms = glb('S4_Laptop', 'laptop.glb', (X4, -0.55, DESK_Z), 0.34, 'x', rot=(0, 0, R_(180)))
+bpy.context.view_layer.update()
+# lid back = the laptop part with the largest height; the logo plane sits on its outer (-y) face
+lidob = max(lapms, key=lambda o: o.dimensions.z * max(o.matrix_world.to_scale()))
+dg_ = bpy.context.evaluated_depsgraph_get()
+lv = [lidob.matrix_world @ v.co for v in lidob.evaluated_get(dg_).to_mesh().vertices]
+top_ = max(lv, key=lambda v: v.z); lowz = min(v.z for v in lv)
+H_ = top_.z - lowz
+zs_ = sorted(lv, key=lambda v: v.z); n_ = len(zs_)
+pts_lo = zs_[:max(3, n_ // 5)]; pts_hi = zs_[-max(3, n_ // 5):]
+y_hi = min(v.y for v in pts_hi); y_lo = min(v.y for v in pts_lo)
+z_hi = sum(v.z for v in pts_hi) / len(pts_hi); z_lo = sum(v.z for v in pts_lo) / len(pts_lo)
+tilt = math.atan2(y_lo - y_hi, z_hi - z_lo)
+cz = lowz + 0.58 * H_
+cy = y_lo + (y_hi - y_lo) * (cz - z_lo) / (z_hi - z_lo) - 0.0015
+print('LID', round(H_, 3), 'tilt', round(math.degrees(tilt), 1), 'cy', round(cy, 3), 'cz', round(cz, 3))
+lg = logo_plane('S4_LidLogo', (X4, cy, cz), (R_(90) - tilt, 0, 0), 0.2, white=True)
+LID_TOP = top_.z
 # mug with logo
-mugm = mat('Mug', (0.9, 0.15, 0.3), 0.3, coat=0.5)
-mug = obj('S4_Mug', bpy.ops.mesh.primitive_cylinder_add, loc=(X4 + 0.42, -0.62, DESK_Z + 0.055), radius=0.045, depth=0.11, m=mugm)
-logo_plane('S4_MugLogo', (X4 + 0.42, -0.62 - 0.0465, DESK_Z + 0.055), (R_(90), 0, 0), 0.07, white=True)
+mug, mugms = glb('S4_Mug', 'mug.glb', (X4 + 0.42, -0.6, DESK_Z), 0.11, 'z', rot=(0, 0, R_(200)))
+# logo decal wrapped onto the mug surface (shrinkwrap)
+bpy.ops.mesh.primitive_grid_add(x_subdivisions=16, y_subdivisions=8, size=1, location=(X4 + 0.42, -0.6 - 0.06, DESK_Z + 0.055), rotation=(R_(90), 0, 0))
+mdec = bpy.context.active_object; mdec.name = 'S4_MugLogo'; mdec.scale = (0.06, 0.06 * 414 / 967, 1)
+mdec.data.materials.append(bpy.data.materials['S4_LidLogoM'].copy())
+mdec.data.materials[0].node_tree.nodes['Image Texture'].image = bpy.data.images.load(os.path.join(REPO, 'blender/assets/brand/DaKrasFilms_logo_dark.png'))
+swm = mdec.modifiers.new('wrap', 'SHRINKWRAP'); swm.target = max(mugms, key=lambda o: len(o.data.vertices)); swm.wrap_method = 'NEAREST_SURFACEPOINT'; swm.offset = 0.0008
 # fairy lights + bed + chair
 for i in range(14):
     obj('S4_Fairy%02d' % i, bpy.ops.mesh.primitive_uv_sphere_add, loc=(X4 - 1.4 + i * 0.2, 1.14, 2.1 - 0.12 * math.sin(i / 13 * math.pi)), radius=0.025,
         m=mat('Fairy%d' % (i % 3), [(1, 0.7, 0.3), (1, 0.4, 0.7), (0.4, 0.8, 1)][i % 3], 0.3, emit=[(1, 0.7, 0.3), (1, 0.4, 0.7), (0.4, 0.8, 1)][i % 3], estr=12) if i < 3 else bpy.data.materials['Fairy%d' % (i % 3)])
-chair = box('S4_ChairSeat', (X4, 0.05, 0.45), (0.45, 0.42, 0.05), mat('ChairM', (0.1, 0.5, 0.55), 0.5, noise=(30, 0.1, 0.1)), 0.01)
-box('S4_ChairBack', (X4, 0.3, 0.8), (0.45, 0.05, 0.6), bpy.data.materials['ChairM'], 0.01)
-light('S4_ScreenLight', 'AREA', (X4, -0.66, DESK_Z + 0.14), (X4, 0.05, 1.2), 9, (0.7, 0.82, 1.0), 0.3)
+glb('S4_Chair', 'chair.glb', (X4, 0.12, 0.0), 0.95, 'z', rot=(0, 0, R_(180)))
+glb('S4_Shelf', 'bookshelf.glb', (X4 - 1.05, 1.0, 0.0), 1.75, 'z')
+glb('S4_Plant', 'plant.glb', (X4 + 1.2, 0.9, 0.0), 1.0, 'z')
+glb('S4_DeskLamp', 'desklamp.glb', (X4 - 0.5, -0.62, DESK_Z), 0.45, 'z', rot=(0, 0, R_(-30)))
+light('S4_ScreenLight', 'AREA', (X4, -0.6, DESK_Z + 0.16), (X4, 0.05, 1.2), 9, (0.7, 0.82, 1.0), 0.3)
 light('S4_Key', 'AREA', (X4 - 1.0, -1.2, 1.8), (X4, 0.05, 1.1), 50, (1.0, 0.75, 0.55), 0.8)
 light('S4_Rim', 'AREA', (X4 + 0.8, 0.9, 1.7), (X4, 0.05, 1.1), 70, (0.8, 0.5, 1.0), 0.6)
 light('S4_Fill', 'AREA', (X4 + 1.0, -1.0, 0.9), (X4, 0.05, 1.0), 12, (0.3, 0.6, 1.0), 1.0)
@@ -517,6 +594,8 @@ bpy.context.view_layer.update()
 # ---------------------------------------------------------------- base poses
 for rig in (gA, gB, g13, k1, k2, k3):
     relax_arms(rig, 1)
+for s_, sg_ in (('L', 1), ('R', -1)):
+    aim(gB, 'upperarm01.' + s_, 1, (sg_ * 0.18, 0.06, -1.0)); aim(gB, 'lowerarm01.' + s_, 1, (sg_ * 0.08, -0.12, -1.0))
 # seated Mia19 at the desk: thighs forward, shins down, forearms on the desk toward the laptop
 R19 = Rig(g19)
 for s in ('L', 'R'):
@@ -561,12 +640,13 @@ def build_drape():
     for j in range(ny):
         for i in range(nx):
             bm.faces.new((grid[i, j], grid[i + 1, j], grid[i + 1, j + 1], grid[i, j + 1]))
-    for it in range(6):  # relax bumps so it reads as cloth
+    bm.verts.ensure_lookup_table(); base_z = [v.co.z for v in bm.verts]
+    for it in range(6):  # relax bumps so it reads as cloth (never below the bodies it covers)
         new = {}
         for v in bm.verts:
             nb = [e.other_vert(v) for e in v.link_edges]
             new[v] = sum((n.co.z for n in nb), 0.0) / len(nb)
-        for v, z in new.items(): v.co.z = max(v.co.z * 0.4 + z * 0.6, v.co.z - 0.004)
+        for v, z in new.items(): v.co.z = max(v.co.z * 0.4 + z * 0.6, base_z[v.index])
     me = bpy.data.meshes.new('S2_Drape'); bm.to_mesh(me); bm.free()
     for pg in me.polygons: pg.use_smooth = True
     dr = bpy.data.objects.new('S2_Drape', me); sc.collection.objects.link(dr)
@@ -598,15 +678,19 @@ def cut_open(cut, f, r):
 def node_key(m, node, f, v):
     n = m.node_tree.nodes[node]; n.outputs[0].default_value = v; n.outputs[0].keyframe_insert('default_value', frame=f)
 
-DROOP = 0.55
 # --- Mia A: beats 1-2 (ptosis), 5-7 (sling demo)
 b1, b2, b3, b4, b5, b6, b7, b8, b9, b10 = B
+DROOP = 0.62
+SAD['MiaA'] = [(1, 0.8), (b3, 0.8), (b5 - 1, 0.25), (b7 + 150, 0.25), (b7 + 230, 0.0)]
+SAD['Mia13'] = [(1, 0.3), (b8 + 110, 0.3), (b8 + 170, 1.0)]
+brow(gA, b3, 0)
+for f_ in (b8 + 110, b8 + 170): brow(g13, f_, 0)
 breathe(gA, 1, b3 + 60); breathe(gA, b5 - 60, b8 + 30, phase=0.3)
 lids(gA, 1, DROOP); brow(gA, 1, 0)
 # beat 1: straining the brow, lid trembles but can't lift
 for i, f in enumerate(range(20, b2 - 20, 44)):
     brow(gA, f, 0.0); lids(gA, f, DROOP)
-    brow(gA, f + 14, 2.2); lids(gA, f + 14, DROOP - 0.06)
+    brow(gA, f + 14, 4.0); lids(gA, f + 14, DROOP - 0.07)
     lids(gA, f + 22, DROOP + 0.02)
 cut_open(cutA, 1, 1e-4); cut_open(cutA, b1 + 100, 1e-4); cut_open(cutA, b1 + 170, 0.022); cut_open(cutA, b2 - 10, 0.022); cut_open(cutA, b2 + 30, 1e-4)
 def vis(o, frames):
@@ -614,7 +698,7 @@ def vis(o, frames):
         o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
 vis(slingA, ((1, False), (b5 - 1, True), (b7 + 101, False)))
 vis(slingB, ((1, False), (b4 + 19, True), (b5 + 11, False)))
-for f, on in ((1, False), (b1 + 110, True), (b2 + 30, False)):
+for f, on in ((1, False), (b1 + 165, True), (b2 + 2, False)):
     for o in (cutA['slot'], cutA['outline']):
         o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
 ol_m = cutA['outline'].data.materials[0]
@@ -652,22 +736,40 @@ lids(gA, b7 + 10, DROOP); brow(gA, b7 + 10, 0)
 for f in (b7 + 40, b7 + 120, b7 + 190):
     brow_blink(gA, f, up=6, hold=10, ramp=12)
 lids(gA, b7 + 240, 0.25); brow(gA, b7 + 240, 4)
-mouth(gA, 1, 0, 0); mouth(gA, b7 + 200, 0, 0); mouth(gA, b7 + 260, 1.0, 0)
+mouth(gA, 1, -0.7, 0); mouth(gA, b3, -0.7, 0); mouth(gA, b5 - 1, -0.2, 0); mouth(gA, b7 + 190, -0.1, 0); mouth(gA, b7 + 250, 1.1, 0.8)
 head_turn(gA, b7 + 200, 0, 0, 0); head_turn(gA, b7 + 280, 4, 3, 3)
+
+# opening shock image: a tear wells on the lower lid and rolls down her cheek
+tearm = mat('Tear', (0.9, 0.96, 1.0), 0.03, coat=1.0, emit=(0.8, 0.9, 1.0), estr=0.3)
+tearm.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = 0.35
+tearm.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value = 1.33
+tear = obj('S1_Tear', bpy.ops.mesh.primitive_uv_sphere_add, loc=(0, 0, 0), radius=1, m=tearm, segments=24, ring_count=12)
+tear.data.polygons.foreach_set('use_smooth', [True] * len(tear.data.polygons))
+sc.frame_set(1); bpy.context.view_layer.update()
+elA = gA.data.bones['eye.L'].head_local; bodyA = [o for o in oA if o.name.endswith('.body')][0]
+path_ = []
+for i, (dx, dz) in enumerate([(-0.004, -0.0085), (-0.0045, -0.011), (-0.005, -0.015), (-0.0058, -0.021), (-0.0068, -0.028), (-0.008, -0.036)]):
+    p_ = surface_point(bodyA, elA.x + dx, elA.z + dz, elA.y, -0.0013, gA)
+    path_.append(p_ or (gA.matrix_world @ (elA + Vector((dx, -0.012, dz)))))
+hb = gA.pose.bones['head']
+tear.parent = gA; tear.parent_type = 'BONE'; tear.parent_bone = 'head'
+fr_ = [1, 40, 110, 170, 230, 300]
+sz_ = [0.0016, 0.0022, 0.0022, 0.0021, 0.002, 0.0019]
+for f_, p_, z_ in zip(fr_, path_, sz_):
+    sc.frame_set(f_); bpy.context.view_layer.update()
+    tear.matrix_world = Matrix.Translation(p_) @ Matrix.Diagonal((z_, z_ * 0.8, z_ * 1.25, 1))
+    tear.keyframe_insert('location', frame=f_); tear.keyframe_insert('scale', frame=f_)
+vis(tear, ((1, True), (b2 - 20, False)))
 
 # --- Mia B (OR, asleep): breathing, ECG, lamp burst, sling threading
 lids(gB, 1, 1.0); brow(gB, 1, 0)
 breathe(gB, b3, b5 + 20, amp=1.0, period=180)
 lamp_bulbm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0.5
 es = lamp_bulbm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
-for f, v in ((1, 30), (b3 - 1, 30), (b3 + 10, 0.4), (b3 + 22, 0.4), (b3 + 26, 60), (b3 + 40, 30)):
+for f, v in ((1, 4), (b3 - 1, 4), (b3 + 8, 0.4), (b3 + 22, 0.4), (b3 + 26, 25), (b3 + 40, 12)):
     es.default_value = v; es.keyframe_insert('default_value', frame=f)
 for f, v in ((1, 0), (b3 + 22, 0), (b3 + 28, 600), (b3 + 60, 450)):
     or_spot.data.energy = v; or_spot.data.keyframe_insert('energy', frame=f)
-for f in (b3, b5):
-    ecgo.location.x = -0.25 + (f - b3) / 600.0 * -0.6 * 0; ecgo.keyframe_insert('location', index=0, frame=f)
-ecgo.location.x = 0.15; ecgo.keyframe_insert('location', index=0, frame=b3)
-ecgo.location.x = -0.35; ecgo.keyframe_insert('location', index=0, frame=b5)
 cut_open(cutB, 1, 1e-4); cut_open(cutB, b4 + 20, 1e-4); cut_open(cutB, b4 + 90, 0.024); cut_open(cutB, b5 + 10, 0.024)
 slingB.data.bevel_factor_mapping_end = 'SPLINE'
 slingB.data.bevel_factor_end = 0.0; slingB.data.keyframe_insert('bevel_factor_end', frame=b4 + 110)
@@ -682,7 +784,7 @@ fp.offset_factor = 0.999; fp.keyframe_insert('offset_factor', frame=b5 - 60)
 for f, h in ((1, True), (b4 + 105, False), (b5 - 55, True)):
     needle.hide_render = h; needle.keyframe_insert('hide_render', frame=f); needle.hide_viewport = h; needle.keyframe_insert('hide_viewport', frame=f)
 for o in (cutB['slot'], cutB['outline']):
-    for f, on in ((1, False), (b4 + 60, True), (b5 - 60, False)):
+    for f, on in ((1, False), (b4 + 82, True), (b5 - 60, False)):
         o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
 node_key(cutB['shellmat'], 'FrontGlow', b5 - 70, 0); node_key(cutB['shellmat'], 'FrontGlow', b5 - 50, 4); node_key(cutB['shellmat'], 'FrontGlow', b5 - 20, 1.5)
 
@@ -693,14 +795,15 @@ head_turn(g13, b8, 0, 0, 0); head_turn(g13, b8 + 90, -20, 4, 0); head_turn(g13, 
 head_turn(g13, b8 + 230, -5, 18, 0); head_turn(g13, b9, 0, 20, 0)
 for f in (b8 + 160, b8 + 300):
     brow(g13, f, 0); lids(g13, f, 0.42); brow(g13, f + 12, 5); lids(g13, f + 12, 0.0); brow(g13, f + 30, 0); lids(g13, f + 30, 0.9); lids(g13, f + 40, 0.42)
-mouth(g13, b8 + 150, 0, 0); mouth(g13, b8 + 200, -0.6, 0)
+mouth(g13, b8, 0, 0); mouth(g13, b8 + 130, 0, 0); mouth(g13, b8 + 190, -0.8, 0)
 Rk1 = Rig(k1)
 # KidA points at her (right arm up and forward, index point)
 hd = k1.data.bones['upperarm01.R'].head_local; tl = k1.data.bones['lowerarm01.R'].head_local
 v = (tl - hd).normalized(); cur = math.degrees(math.atan2(-v.z, abs(v.x)))
-aim(k1, 'upperarm01.R', b8 + 40, (-0.2, -0.1, -1)); aim(k1, 'lowerarm01.R', b8 + 40, (-0.1, -0.35, -0.93))
-apply_pose(k1, 'R', 'relaxed', b8 + 40)
-for f in (b8 + 75, b8 + 260):
+for f in (b8 + 140, b8 + 290):
+    aim(k1, 'upperarm01.R', f, (-0.2, -0.1, -1)); aim(k1, 'lowerarm01.R', f, (-0.1, -0.35, -0.93))
+    apply_pose(k1, 'R', 'relaxed', f)
+for f in (b8 + 172, b8 + 262):
     aim(k1, 'upperarm01.R', f, (-0.4, -0.85, -0.25)); aim(k1, 'lowerarm01.R', f, (-0.34, -0.94, 0.04))
     apply_pose(k1, 'R', 'point', f)
 for k, rr in ((k1, 0), (k2, 0.4), (k3, 0.8)):
@@ -709,18 +812,18 @@ for k, rr in ((k1, 0), (k2, 0.4), (k3, 0.8)):
     for f in range(b8, b9 + 20, 40):  # laughing bob
         a = math.sin((f - b8) / 40 * math.pi + rr * 3)
         R.key_rot('spine02', f, [('X', 3 + 3 * a)])
-        mouth(k, f, smile=1.0, open_=4 + 4 * abs(a))
+        mouth(k, f, smile=1.0, open_=2.5 + 2.5 * abs(a))
 k2r = Rig(k2); k2r.key_rot('neck01', b8, [('Z', 0)]); k2r.key_rot('neck01', b8 + 60, [('Z', -18), ('Y', -12)])
 k3r = Rig(k3); k3r.key_rot('neck01', b8, [('Z', 0)]); k3r.key_rot('neck01', b8 + 70, [('Z', 15), ('Y', 10)])
 
 # --- bedroom: Mia19 reads, hearts and comment bubbles stream up from the screen, she smiles
-lids(g19, 1, 0.35); brow(g19, 1, 0); mouth(g19, 1, 0, 0)
+lids(g19, 1, 0.35); brow(g19, 1, 0); mouth(g19, 1, 0.15, 0)
 breathe(g19, b9 - 20, END, amp=1.0, period=170)
 head_turn(g19, b9, 0, 10, 0); head_turn(g19, b9 + 120, 0, 6, 0); head_turn(g19, b9 + 260, 4, -2, 3)
 brow_blink(g19, b9 + 140, up=6, hold=10, ramp=12)
 brow_blink(g19, b9 + 300, up=6, hold=10, ramp=12)
 lids(g19, b9 + 330, 0.2)
-mouth(g19, b9 + 160, 0, 0); mouth(g19, b9 + 230, 1.0, 0.3); mouth(g19, END, 1.0, 0.3)
+mouth(g19, b9 + 160, 0.2, 0); mouth(g19, b9 + 230, 1.2, 1.2); mouth(g19, END, 1.2, 1.2)
 heartm = mat('HeartPink', (1.0, 0.15, 0.4), 0.3, emit=(1.0, 0.15, 0.4), estr=3, coat=0.6)
 bubm = mat('Bubble', (0.95, 0.97, 1.0), 0.3, emit=(0.8, 0.9, 1.0), estr=1.2)
 linem = mat('BubbleLine', (0.35, 0.45, 0.65), 0.5)
@@ -749,7 +852,7 @@ def bubble_mesh(name):
         bpy.ops.mesh.primitive_cube_add(size=1, location=(-0.4 + w / 2 - 0.0, -0.07, 0.12 - i * 0.22)); ln = bpy.context.active_object
         ln.scale = (w, 0.02, 0.07); ln.data.materials.append(linem); ln.parent = b; ln.name = name + 'L%d' % i
     return b
-spawn = Vector((X4, -0.66, DESK_Z + 0.26))
+spawn = Vector((X4, -0.6, LID_TOP - 0.02))
 fx = []
 for i in range(26):
     isheart = i % 3 != 2
@@ -757,7 +860,7 @@ for i in range(26):
         o = heart_proto.copy(); o.data = heart_proto.data; sc.collection.objects.link(o); o.name = 'S4_Heart%02d' % i; sz = random.uniform(0.022, 0.04)
     else:
         o = bubble_mesh('S4_Bubble%02d' % i); sz = random.uniform(0.045, 0.06)
-    f0 = b9 + 40 + i * 12
+    f0 = b9 + 150 + i * 9
     dur = 170
     ang = random.uniform(-1, 1)
     end = spawn + Vector((ang * 0.45, random.uniform(-0.1, 0.25), random.uniform(0.55, 0.9)))
@@ -783,18 +886,21 @@ V = Vector
 SEG = []
 # S1 beat 1-2: macro eye push in, cutaway, pull back, whip up to ceiling light
 SEG.append([
-    (1, eA + V((0.03, -0.16, 0.012)), eA + V((0, 0, 0.004)), 60),
-    (b1 + 120, eA + V((0.012, -0.085, 0.01)), eA + V((0, 0, 0.007)), 60),
-    (b2 - 40, eA + V((-0.01, -0.075, 0.012)), eA + V((0, 0, 0.008)), 60),
-    (b2 + 50, fA + V((0.10, -0.30, 0.0)), fA + V((0, 0, -0.01)), 55),
-    (b3 - 30, fA + V((0.05, -0.36, -0.02)), fA + V((0, 0, 0.0)), 50),
-    (b3 - 1, fA + V((0.03, -0.38, 0.05)), V((0, -0.55, 2.58)), 50),
+    (1, eA + V((0.03, -0.16, -0.004)), eA + V((0, 0, -0.008)), 60),
+    (b1 + 110, eA + V((0.012, -0.10, 0.006)), eA + V((0, 0, 0.002)), 60),
+    (b1 + 190, eA + V((-0.03, -0.12, 0.014)), eA + V((0, 0, 0.007)), 55),
+    (b1 + 300, fA + V((0.13, -0.30, 0.03)), fA + V((0.02, 0, 0.0)), 50),
+    (b2 + 50, fA + V((0.06, -0.34, -0.01)), fA + V((0, 0, -0.01)), 50),
+    (b3 - 18, fA + V((-0.04, -0.37, -0.02)), fA + V((0, 0, 0.0)), 50),
+    (b3 - 6, fA + V((-0.02, -0.40, 0.12)), V((0, -0.55, 1.9)), 50),
+    (b3 - 1, fA + V((0.0, -0.42, 0.22)), V((0, -0.55, 2.58)), 50),
 ])
 # S2 beat 3-4: from the lamp disc, crane down to her face, macro to the eye, ride the sling
-lampc = V((X2, 0.75, 2.185))
+lampc = lampc0
 SEG.append([
-    (b3, lampc + V((0, -0.02, -0.25)), lampc, 40),
-    (b3 + 60, lampc + V((0.2, -0.5, -0.45)), fB + V((0, 0, 0)), 40),
+    (b3, lampc + V((0, -0.02, -0.42)), lampc + V((0, 0.02, 0)), 40),
+    (b3 + 45, V((X2 + 0.62, fB.y - 0.25, 1.6)), fB * 0.72 + lampc * 0.28, 24),
+    (b3 + 150, V((X2 + 0.45, fB.y - 0.3, 1.45)), fB * 0.85 + lampc * 0.15, 30),
     (b4 - 40, fB + V((0.25, -0.45, 0.35)), fB, 50),
     (b4 + 60, eB + V((0.03, -0.09, 0.16)), eB + V((0, 0, 0.004)), 60),
     (b4 + 230, eB + V((0.0, -0.06, 0.12)), eB + V((0, 0.006, 0.012)), 60),
@@ -848,9 +954,10 @@ for seg in SEG:
 for fc in (cam.animation_data.action.fcurves if hasattr(cam.animation_data.action, 'fcurves') else []):
     for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 # camera-only catchlight
-cl = bpy.data.objects.new('CatchLight', bpy.data.lights.new('CatchLight', 'POINT')); sc.collection.objects.link(cl)
-cl.data.energy = 0.6; cl.data.shadow_soft_size = 0.01; cl.parent = cam; cl.location = (0.02, 0.03, 0.0)
-cl.visible_diffuse = False if hasattr(cl, 'visible_diffuse') else None
+catm = mat('CatchCard', (1, 1, 1), 0.5, emit=(1, 0.98, 0.95), estr=40)
+cl = obj('CatchLight', bpy.ops.mesh.primitive_plane_add, loc=(0, 0, 0), size=1, m=catm)
+cl.parent = cam; cl.location = (0.10, 0.12, 0.05); cl.scale = (0.05, 0.05, 1); cl.rotation_euler = (0, 0, 0)
+cl.visible_camera = False; cl.visible_diffuse = False; cl.visible_shadow = False; cl.visible_transmission = False; cl.visible_volume_scatter = False
 
 # ================================================================= RENDER SETTINGS
 w = bpy.data.worlds.new('World'); sc.world = w; w.use_nodes = True

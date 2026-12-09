@@ -1,0 +1,65 @@
+{
+ "laptop": {
+  "uid": "7d870e900889481395b4a575b9fa8c3e",
+  "title": "Laptop",
+  "author": "Aullwen",
+  "author_profile": "https://sketchfab.com/Aullwen",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/7d870e900889481395b4a575b9fa8c3e",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "lockers": {
+  "uid": "fd38da81ce0e41f29869c0dc7d051d2c",
+  "title": "Lockers - By Velivian Fesothe",
+  "author": "Velivian Fesothe",
+  "author_profile": "https://sketchfab.com/fesothe",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/fd38da81ce0e41f29869c0dc7d051d2c",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "mug": {
+  "uid": "5f5ccee1514c440887c072fae8e0d699",
+  "title": "Coffee Mug (School Project)",
+  "author": "Ole Gunnar Isager",
+  "author_profile": "https://sketchfab.com/FrenchBaguette",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/5f5ccee1514c440887c072fae8e0d699",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "chair": {
+  "uid": "fd1b5e00ede34a0886ead5299f647a0a",
+  "title": "Child's Desk Chair",
+  "author": "David Zerba",
+  "author_profile": "https://sketchfab.com/DavidZerba",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/fd1b5e00ede34a0886ead5299f647a0a",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "orlamp": {
+  "uid": "04a8ddf6e47141289ce0372e9e842167",
+  "title": "Operating room lamps",
+  "author": "House Doctor",
+  "author_profile": "https://sketchfab.com/chin4grci4",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/04a8ddf6e47141289ce0372e9e842167",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "optable": {
+  "uid": "02ab679ff3f24018a8bcaf30b3b2cd47",
+  "title": "Hospital Bed",
+  "author": "CobbleGames",
+  "author_profile": "https://sketchfab.com/cobblegames",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/02ab679ff3f24018a8bcaf30b3b2cd47",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "monitor": {
+  "uid": "84aa2c97829b4557bc077e8006d97e58",
+  "title": "medical monitor",
+  "author": "brodys_arts",
+  "author_profile": "https://sketchfab.com/golem.troll228",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/84aa2c97829b4557bc077e8006d97e58",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ }
+}
