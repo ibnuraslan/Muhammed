@@ -1,0 +1,33 @@
+s01|A hotel got so many complaints about its elevator,
+s02|the owner was ready to rip it out.
+s03|Guests tapped their feet.
+s04|They checked their watches.
+s05|One man took the stairs, all eleven floors,
+s06|just to prove a point.
+
+s07|The engineers quoted a faster motor.
+s08|Half a million dollars.
+s09|Eight months of drilling.
+
+s10|Then the janitor walked in with a mirror.
+s11|He screwed it to the elevator wall,
+s12|and went back to mopping.
+
+s13|The next week, complaints dropped by half.
+s14|The week after, almost zero.
+s15|But the elevator wasn't one second faster.
+
+s16|You see, waiting doesn't hurt because it's long.
+s17|It hurts because you have nothing to do.
+s18|Your brain locks onto the clock,
+s19|and every second drags.
+s20|Give it something to look at,
+s21|and the clock disappears.
+s22|And the one thing nobody can resist looking at,
+s23|is their own face.
+
+s24|The owner kept his half a million.
+s25|The janitor got a raise.
+s26|And the man who took the stairs?
+s27|He rides the elevator every day now,
+s28|just to fix his hair.

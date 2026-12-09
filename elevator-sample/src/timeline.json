@@ -1,0 +1,229 @@
+{
+"duration": 61.472,
+"shots": [
+{
+"shot": "s01",
+"text": "A hotel got so many complaints about its elevator,",
+"vs": 0.15,
+"ve": 3.408,
+"start": 0.0,
+"end": 3.348
+},
+{
+"shot": "s02",
+"text": "the owner was ready to rip it out.",
+"vs": 3.468,
+"ve": 5.529,
+"start": 3.348,
+"end": 5.549
+},
+{
+"shot": "s03",
+"text": "Guests tapped their feet.",
+"vs": 5.669,
+"ve": 7.303,
+"start": 5.549,
+"end": 7.323
+},
+{
+"shot": "s04",
+"text": "They checked their watches.",
+"vs": 7.443,
+"ve": 9.026,
+"start": 7.323,
+"end": 9.046
+},
+{
+"shot": "s05",
+"text": "One man took the stairs, all eleven floors,",
+"vs": 9.166,
+"ve": 11.914,
+"start": 9.046,
+"end": 11.854
+},
+{
+"shot": "s06",
+"text": "just to prove a point.",
+"vs": 11.974,
+"ve": 13.521,
+"start": 11.854,
+"end": 13.661
+},
+{
+"shot": "s07",
+"text": "The engineers quoted a faster motor.",
+"vs": 13.781,
+"ve": 16.166,
+"start": 13.661,
+"end": 16.186
+},
+{
+"shot": "s08",
+"text": "Half a million dollars.",
+"vs": 16.306,
+"ve": 17.934,
+"start": 16.186,
+"end": 17.954
+},
+{
+"shot": "s09",
+"text": "Eight months of drilling.",
+"vs": 18.074,
+"ve": 19.745,
+"start": 17.954,
+"end": 19.885
+},
+{
+"shot": "s10",
+"text": "Then the janitor walked in with a mirror.",
+"vs": 20.005,
+"ve": 22.216,
+"start": 19.885,
+"end": 22.236
+},
+{
+"shot": "s11",
+"text": "He screwed it to the elevator wall,",
+"vs": 22.356,
+"ve": 24.414,
+"start": 22.236,
+"end": 24.354
+},
+{
+"shot": "s12",
+"text": "and went back to mopping.",
+"vs": 24.474,
+"ve": 26.002,
+"start": 24.354,
+"end": 26.142
+},
+{
+"shot": "s13",
+"text": "The next week, complaints dropped by half.",
+"vs": 26.262,
+"ve": 28.726,
+"start": 26.142,
+"end": 28.746
+},
+{
+"shot": "s14",
+"text": "The week after, almost zero.",
+"vs": 28.866,
+"ve": 30.945,
+"start": 28.746,
+"end": 30.965
+},
+{
+"shot": "s15",
+"text": "But the elevator wasn't one second faster.",
+"vs": 31.085,
+"ve": 33.805,
+"start": 30.965,
+"end": 33.945
+},
+{
+"shot": "s16",
+"text": "You see, waiting doesn't hurt because it's long.",
+"vs": 34.065,
+"ve": 36.678,
+"start": 33.945,
+"end": 36.698
+},
+{
+"shot": "s17",
+"text": "It hurts because you have nothing to do.",
+"vs": 36.818,
+"ve": 39.051,
+"start": 36.698,
+"end": 39.071
+},
+{
+"shot": "s18",
+"text": "Your brain locks onto the clock,",
+"vs": 39.191,
+"ve": 41.028,
+"start": 39.071,
+"end": 40.968
+},
+{
+"shot": "s19",
+"text": "and every second drags.",
+"vs": 41.088,
+"ve": 42.656,
+"start": 40.968,
+"end": 42.676
+},
+{
+"shot": "s20",
+"text": "Give it something to look at,",
+"vs": 42.796,
+"ve": 44.172,
+"start": 42.676,
+"end": 44.112
+},
+{
+"shot": "s21",
+"text": "and the clock disappears.",
+"vs": 44.232,
+"ve": 45.899,
+"start": 44.112,
+"end": 45.919
+},
+{
+"shot": "s22",
+"text": "And the one thing nobody can resist looking at,",
+"vs": 46.039,
+"ve": 48.621,
+"start": 45.919,
+"end": 48.561
+},
+{
+"shot": "s23",
+"text": "is their own face.",
+"vs": 48.681,
+"ve": 50.061,
+"start": 48.561,
+"end": 50.201
+},
+{
+"shot": "s24",
+"text": "The owner kept his half a million.",
+"vs": 50.321,
+"ve": 52.413,
+"start": 50.201,
+"end": 52.433
+},
+{
+"shot": "s25",
+"text": "The janitor got a raise.",
+"vs": 52.553,
+"ve": 54.176,
+"start": 52.433,
+"end": 54.196
+},
+{
+"shot": "s26",
+"text": "And the man who took the stairs?",
+"vs": 54.316,
+"ve": 56.209,
+"start": 54.196,
+"end": 56.229
+},
+{
+"shot": "s27",
+"text": "He rides the elevator every day now,",
+"vs": 56.349,
+"ve": 58.693,
+"start": 56.229,
+"end": 58.633
+},
+{
+"shot": "s28",
+"text": "just to fix his hair.",
+"vs": 58.753,
+"ve": 60.212,
+"start": 58.633,
+"end": 61.472
+}
+]
+}
