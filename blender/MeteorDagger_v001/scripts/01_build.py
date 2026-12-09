@@ -544,7 +544,7 @@ SMITH, SMITH_B = human("Smith", 1.0, 0.42, {"caucasian": 0.45, "african": 0.5, "
                        "young_african_male/young_african_male.mhmat", "eyebrow003/eyebrow003.mhclo", height=0.55, weight=0.5,
                        muscle=0.65, clothes=["male_casualsuit06/male_casualsuit06.mhclo", "shoes03/shoes03.mhclo"])
 setup(SMITH, SMITH_B); dress_tex(SMITH, "casualsuit06", "smith_suit_diffuse.png")
-SCI, SCI_B = human("Sci", 0.0, 0.40, {"asian": 0.8, "caucasian": 0.2, "african": 0.0}, "ponytail01/ponytail01.mhclo",
+SCI, SCI_B = human("Sci", 0.0, 0.62, {"asian": 0.8, "caucasian": 0.2, "african": 0.0}, "ponytail01/ponytail01.mhclo",
                    "young_asian_female/young_asian_female.mhmat", "eyebrow010/eyebrow010.mhclo", height=0.45, weight=0.45,
                    muscle=0.45, clothes=["female_casualsuit01/female_casualsuit01.mhclo", "shoes01/shoes01.mhclo"])
 setup(SCI, SCI_B); dress_tex(SCI, "casualsuit01", "sci_suit_diffuse.png")

@@ -350,7 +350,7 @@ for i in range(4):
 # ================================================================== VALLEY: time-lapse (sun arcs, sky cycles, sand drift), meteor fall + impact, night ending
 SUN, SUND, MOON, STARS = O["Sun"], O["SunDisc"], O["MoonLight"], O["V_StarDome"]
 ramp = sc.world.node_tree.nodes["SkyRamp"].color_ramp; bgw = sc.world.node_tree.nodes["Background"]
-DAY = ((0.70, 0.88, 1.0), (0.05, 0.38, 0.95)); DUSK = ((1.0, 0.55, 0.25), (0.35, 0.22, 0.55)); NIGHT = ((0.10, 0.08, 0.30), (0.02, 0.03, 0.15))
+DAY = ((0.70, 0.88, 1.0), (0.05, 0.38, 0.95)); DUSK = ((1.0, 0.55, 0.25), (0.35, 0.22, 0.55)); NIGHT = ((0.22, 0.16, 0.50), (0.04, 0.07, 0.30))
 def key_sky(f, pal, strength=0.8, sun_e=5.0, moon_e=0.0):
     ramp.elements[0].color = (*pal[0], 1); ramp.elements[1].color = (*pal[1], 1)
     ramp.elements[0].keyframe_insert("color", frame=f); ramp.elements[1].keyframe_insert("color", frame=f)
@@ -375,7 +375,7 @@ key_sun(TL0 + 194, -60, 30); key_sky(TL0 + 194, DAY, 0.9, 5.5)
 key_sun(1012, -50, 35); key_sky(1012, DAY)
 # meteor fall in the desert: dusk-gold afternoon
 key_sky(1700, DAY); key_sun(1700, 150, 25); key_sky(2037, DAY); key_sun(2037, 150, 25)
-key_sky(2280, NIGHT, 0.35, 0.0, 0.10); key_sun(2280, 150, -20)
+key_sky(2280, NIGHT, 0.6, 0.0, 0.45); key_sun(2280, 150, -20)
 vis_range(STARS, 2280, F_END + 1)
 set_interp(SUN, 'LINEAR'); set_interp(SUND, 'LINEAR')
 DRIFT = O["V_SandDrift"]
@@ -386,6 +386,8 @@ FALL, FTR, FB, DUST, CR = O["V_FallingMeteor"], O["V_FallTrail"], O["V_Fireball"
 IMP = Vector((-30.0, -150.0, GZ)); F_IMP = 1935; F_FALL0 = 1770
 START = IMP + Vector((180.0, 260.0, 330.0))
 dirv = (IMP - START).normalized()
+def fall_at(f):
+    u = max(0.0, min(1.0, (f - F_FALL0) / (F_IMP - F_FALL0))); return START.lerp(IMP + Vector((0, 0, 0.8)), u ** 1.15)
 for f in range(F_FALL0, F_IMP + 1, 3):
     u = (f - F_FALL0) / (F_IMP - F_FALL0); FALL.location = START.lerp(IMP + Vector((0, 0, 0.8)), u ** 1.15); FALL.keyframe_insert("location", frame=f)
     FALL.rotation_euler = (f * 0.05, f * 0.03, 0); FALL.keyframe_insert("rotation_euler", frame=f)
@@ -394,6 +396,29 @@ FTR.scale = (3.0, 3.0, 6.0); c = FTR.constraints.new('COPY_LOCATION'); c.target 
 FTR.data = FTR.data.copy()
 for v in FTR.data.vertices: v.co.z += 5.2      # trail extends behind the meteor
 vis_range(FALL, F_FALL0, F_IMP + 2); vis_range(FTR, F_FALL0, F_IMP + 1)
+for nm in ("V_FallTrail_Core", "V_FallTrail_Smoke"):
+    o_ = O[nm]; o_.rotation_mode = 'QUATERNION'; o_.rotation_quaternion = FTR.rotation_quaternion
+    o_.constraints.new('COPY_LOCATION').target = FALL; vis_range(o_, F_FALL0, F_IMP + 1)
+O["V_FallTrail_Core"].scale = (0.9, 0.9, 4.0); O["V_FallTrail_Smoke"].scale = (3.0, 3.0, 9.0)
+# sparks shedding off the meteor (keyed, drift back along the trail and fade)
+for i in range(40):
+    f0 = F_FALL0 + rnd.randint(0, F_IMP - F_FALL0 - 12)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.12, location=(0, 0, -300)); sp = bpy.context.active_object; sp.name = "V_MetSpark%d" % i
+    sp.data.materials.append(SPARK_M); sp.visible_shadow = False
+    for c_ in list(sp.users_collection): c_.objects.unlink(sp)
+    bpy.data.collections["Valley"].objects.link(sp)
+    off = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * 1.5
+    for k in range(0, 13, 3):
+        sp.location = fall_at(f0 + k) - dirv * (4 + k * 1.4) + off * (1 + k * 0.15); sp.keyframe_insert("location", frame=f0 + k)
+    vis_range(sp, f0, f0 + 13)
+VOLP = O["V_DustVolume"]; VOLP.location = IMP + Vector((0, 0, 2))
+for f, r, h in ((F_IMP, 1.0, 1.0), (F_IMP + 15, 14, 10), (F_IMP + 50, 26, 22), (2040, 32, 30)):
+    VOLP.scale = (r, r, h); VOLP.location = IMP + Vector((0, 0, h * 0.75)); VOLP.keyframe_insert("scale", frame=f); VOLP.keyframe_insert("location", frame=f)
+vis_range(VOLP, F_IMP, 2038)
+for i in range(6): vis_range(O["V_Plume%d" % i], 1, 2)   # replaced by the volume plume
+DUST.scale = (0.5, 0.5, 0.2)
+for f, s_ in ((F_IMP, 0.5), (F_IMP + 30, 22.0), (2040, 30.0)):
+    DUST.scale = (s_, s_, s_ * 0.12); DUST.keyframe_insert("scale", frame=f)
 FB.location = IMP + Vector((0, 0, 1.0)); CR.location = IMP + Vector((0, 0, -0.2)); DUST.location = IMP
 for f, s in ((F_IMP, 0.5), (F_IMP + 8, 9.0), (F_IMP + 30, 16.0), (F_IMP + 70, 20.0), (2040, 21.0)):
     FB.scale = (s, s, s * 0.8); FB.keyframe_insert("scale", frame=f)
@@ -404,7 +429,7 @@ RING = O["V_Shockwave"]; RING.location = IMP + Vector((0, 0, 0.6))
 for f, sc_ in ((F_IMP, 1.0), (F_IMP + 12, 35.0), (F_IMP + 40, 90.0)):
     RING.scale = (sc_, sc_, 0.4 + sc_ * 0.02); RING.keyframe_insert("scale", frame=f)
 vis_range(RING, F_IMP, F_IMP + 41)
-for i in range(6):
+for i in range(0):
     pl = O["V_Plume%d" % i]; ang = i * 1.047; off = Vector((math.cos(ang) * 3, math.sin(ang) * 3, 0))
     for f, u in ((F_IMP + 2, 0.0), (F_IMP + 25, 0.5), (2040, 1.0)):
         pl.location = IMP + off * (1 + 2 * u) + Vector((0, 0, 2 + 26 * u * (0.7 + 0.1 * i))); pl.keyframe_insert("location", frame=f)
@@ -462,6 +487,13 @@ for k in range(0, 7):
     WG.inputs[0].default_value = (0.85, 0.93, 1.0, 1) if k % 2 == 0 else (0.15, 0.2, 0.55, 1); WG.inputs[0].keyframe_insert("default_value", frame=f)
     MS.location = (300 - 5.5, -1.5 + 3.0 * (k % 2 == 0) * (k / 6), 4.2); MS.keyframe_insert("location", frame=f)
 
+for m in bpy.data.materials:
+    if m.node_tree and "Flicker" in m.node_tree.nodes:
+        fl_ = m.node_tree.nodes["Flicker"].inputs["Location"]
+        for f in (1, F_END):
+            fl_.default_value = (0, 0, -0.08 * f) if "Dust" not in m.name else (0, 0, -0.01 * f); fl_.keyframe_insert("default_value", frame=f)
+        for fc in iter_fcurves(m.node_tree.animation_data.action):
+            for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 # ================================================================== the ONE camera
 cam_d = bpy.data.cameras.new("CAM_Film"); cam_d.lens = 28; cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36; cam_d.clip_start = 0.02; cam_d.clip_end = 3000
 cam_d.dof.use_dof = False
@@ -484,8 +516,9 @@ SMH = bone_w(SMITH, "head") if False else None
 def headw(rig, f): sc.frame_set(f); return bone_w(rig, "head") + Vector((0, 0, 0.07))
 SMH = headw(SMITH, 830); SCH = headw(SCI, 1380); log("heads", AH, SMH, SCH)
 SEG.append([
-    (1, P(-1.50, 0.30, 1.36), P(-0.25, -0.22, 0.95), 24),        # over the gold mask, linen tearing back
-    (110, P(-0.60, 0.60, 1.38), P(0.0, -0.25, 1.0), 24),      # gliding down the body with the hand pulling the hem
+    (1, P(-1.22, 0.42, 1.22), P(-0.88, 0.0, 0.98), 35, 4.0),      # the gold mask gleaming in torchlight, the linen tearing back beyond
+    (70, P(-1.05, 0.62, 1.32), P(-0.55, -0.1, 0.98), 30),         # pull along: mask in the foreground, the archaeologist pulling
+    (150, P(-0.45, 0.62, 1.40), P(0.05, -0.25, 1.0), 26),       # gliding down the body with the hand pulling the hem
     (220, P(0.06, 0.36, 1.13), DG + P(0.02, -0.05, 0.03), 30, 2.8),          # low on the revealed dagger
     (300, AH + P(0.22, 0.85, -0.04), AH + P(0, 0, -0.10), 40, 2.8),      # rise to his awed face across the mummy
     (369, P(0.85, 0.65, 1.28), DG.lerp(AH, 0.35), 28),           # orbit

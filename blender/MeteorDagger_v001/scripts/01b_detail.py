@@ -343,5 +343,62 @@ for n in bpy.data.materials["NightSky"].node_tree.nodes:
     if n.type == 'MAP_RANGE' and n.inputs["To Min"].default_value > 5: n.inputs["To Min"].default_value = 40.0
 for n in bpy.data.materials["SpaceSky"].node_tree.nodes:
     if n.type == 'MAP_RANGE' and n.inputs["To Min"].default_value > 5: n.inputs["To Min"].default_value = 40.0
+# ---- fiery streak: flickering plasma (keyed "Flicker" mapping), white-hot core, dark smoke trail
+def add_flicker(m):
+    N = m.node_tree.nodes; L = m.node_tree.links
+    nz = [n for n in N if n.type == 'TEX_NOISE'][0]; tc = [n for n in N if n.type == 'TEX_COORD'][0]
+    mp = N.new("ShaderNodeMapping"); mp.name = "Flicker"; L.new(tc.outputs["Object"], mp.inputs["Vector"]); L.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 8
+add_flicker(PL)
+def core_mat():
+    m = plasma("PlasmaCore"); add_flicker(m)
+    for n in m.node_tree.nodes:
+        if n.type == 'VALTORGB':
+            n.color_ramp.elements[0].color = (1.0, 1.0, 0.85, 1); n.color_ramp.elements[1].color = (1.0, 0.35, 0.02, 1); n.color_ramp.elements[2].color = (1.0, 0.8, 0.3, 1)
+        if n.type == 'EMISSION': n.inputs["Strength"].default_value = 5.0
+    return m
+CORE = core_mat()
+def smoke_mat():
+    m = bpy.data.materials.new("SmokeTrail"); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; p = N["Principled BSDF"]
+    p.inputs["Base Color"].default_value = (0.10, 0.08, 0.07, 1); p.inputs["Roughness"].default_value = 1.0
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.name = "Flicker"; L.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.5; nz.inputs["Detail"].default_value = 6; L.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Generated"], sp.inputs[0])
+    lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
+    a1 = N.new("ShaderNodeMath"); a1.operation = 'MULTIPLY'; L.new(lw.outputs["Facing"], a1.inputs[0]); L.new(nz.outputs["Fac"], a1.inputs[1])
+    inv = N.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; L.new(sp.outputs[2], inv.inputs[1])
+    a2 = N.new("ShaderNodeMath"); a2.operation = 'MULTIPLY'; L.new(a1.outputs[0], a2.inputs[0]); L.new(inv.outputs[0], a2.inputs[1])
+    a3 = N.new("ShaderNodeMath"); a3.operation = 'MULTIPLY'; a3.inputs[1].default_value = 2.5; a3.use_clamp = True; L.new(a2.outputs[0], a3.inputs[0])
+    L.new(a3.outputs[0], p.inputs["Alpha"]); return m
+SMK = smoke_mat()
+for base in ("S_Trail", "V_FallTrail"):
+    t = O[base]
+    t.modifiers.new("sub", 'SUBSURF').levels = 2
+    dm = t.modifiers.new("lick", 'DISPLACE'); tx = bpy.data.textures.new(base + "_lick", 'CLOUDS'); tx.noise_scale = 0.35; dm.texture = tx; dm.strength = 0.35
+    core = t.copy(); core.data = t.data; core.name = base + "_Core"; col(t.users_collection[0].name).objects.link(core); core.data = t.data.copy(); setmat(core, CORE)
+    core.modifiers.clear(); core.scale = (0.45, 0.45, 0.6)
+    smk = t.copy(); smk.name = base + "_Smoke"; col(t.users_collection[0].name).objects.link(smk); smk.data = t.data.copy(); setmat(smk, SMK)
+    for v in smk.data.vertices: v.co.z = v.co.z * 2.2 + 6.0
+    smk.scale = (1.6, 1.6, 1.0); smk.visible_shadow = False; core.visible_shadow = False
+# ---- dark dust plume: a local noise-displaced volume
+bpy.ops.mesh.primitive_cube_add(size=2, location=(0, 0, -100)); vp = bpy.context.active_object; vp.name = "V_DustVolume"; to_col(vp, "Valley")
+mv = bpy.data.materials.new("DustPlumeVol"); mv.use_nodes = True; N = mv.node_tree.nodes; L = mv.node_tree.links; N.remove(N["Principled BSDF"])
+vol = N.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (0.32, 0.20, 0.12, 1)
+tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.name = "Flicker"; L.new(tc.outputs["Object"], mp.inputs["Vector"])
+nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.2; nz.inputs["Detail"].default_value = 6; L.new(mp.outputs["Vector"], nz.inputs["Vector"])
+ln = N.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; L.new(tc.outputs["Object"], ln.inputs[0])
+fo = N.new("ShaderNodeMapRange"); fo.inputs["From Min"].default_value = 0.55; fo.inputs["From Max"].default_value = 1.0; fo.inputs["To Min"].default_value = 1.0; fo.inputs["To Max"].default_value = 0.0
+L.new(ln.outputs["Value"], fo.inputs["Value"])
+dn = N.new("ShaderNodeMapRange"); dn.inputs["From Min"].default_value = 0.42; dn.inputs["From Max"].default_value = 0.65; dn.inputs["To Max"].default_value = 4.0; L.new(nz.outputs["Fac"], dn.inputs["Value"])
+mu = N.new("ShaderNodeMath"); mu.operation = 'MULTIPLY'; L.new(dn.outputs[0], mu.inputs[0]); L.new(fo.outputs[0], mu.inputs[1]); L.new(mu.outputs[0], vol.inputs["Density"])
+vol.inputs["Emission Color"].default_value = (1.0, 0.35, 0.05, 1); vol.inputs["Emission Strength"].default_value = 0.0
+L.new(vol.outputs[0], N["Material Output"].inputs["Volume"]); setmat(vp, mv); vp.visible_shadow = True
+# hero light for the iron dagger on the bronze table, gleam light for the gold mask (aimed in stage B)
+hl = light("W_DaggerHero", 'SPOT', (WX - 1.75, WY + 0.9, GZ + 1.9), 120, (0.85, 0.92, 1.0), "Workshop", size=0.05); hl.data.spot_size = R_(18)
+aim(hl, (WX - 1.75, WY + 1.45, GZ + 0.78))
+light("T_MaskGleam", 'POINT', (-1.0, 0.45, 1.45), 25, (1.0, 0.75, 0.4), "Tomb", size=0.05)
+# night: brighter stars and shooting star
+for n in bpy.data.materials["ShootTail"].node_tree.nodes:
+    if n.type == 'EMISSION': n.inputs["Strength"].default_value = 25.0
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("DETAIL_DONE", OUT)
