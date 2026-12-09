@@ -92,7 +92,7 @@ for r_ in (NR_, SR_):
             while i > c.modifiers.find("Armature") + 1:
                 c.modifiers.move(i, i - 1); i -= 1
         if "ponytail" in nl or ("eyebrow" in nl and r_ is NR_):
-            for m in c.data.materials: tint(m, (0.55, 0.30, 0.16))     # auburn
+            for m in c.data.materials: tint(m, (0.80, 0.46, 0.26))     # auburn
         if "teeth" in nl:
             for m in c.data.materials: tint(m, (1.5, 1.45, 1.4))
         to_col(c, C_CHAR)
@@ -217,8 +217,9 @@ bpy.context.view_layer.update()
 # the logo cushion (a soft square cushion standing against the left arm, its face toward the room)
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0)); CUSH = bpy.context.active_object; CUSH.name = "LIV_LogoCushion"
 CUSH.scale = (0.46, 0.14, 0.46); bpy.ops.object.transform_apply(scale=True)
-sd_ = CUSH.modifiers.new("sub", 'SUBSURF'); sd_.levels = 3; sd_.render_levels = 3
-cs_ = CUSH.modifiers.new("cast", 'CAST'); cs_.factor = 0.35
+bm = bmesh.new(); bm.from_mesh(CUSH.data); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=10, use_grid_fill=True); bm.to_mesh(CUSH.data); bm.free()
+cs_ = CUSH.modifiers.new("cast", 'CAST'); cs_.factor = 0.28
+sd_ = CUSH.modifiers.new("sub", 'SUBSURF'); sd_.levels = 1; sd_.render_levels = 2
 CUSH.data.materials.append(fabric("M_Cushion", (0.95, 0.93, 0.88), scale=900, bump=0.15))
 for p in CUSH.data.polygons: p.use_smooth = True
 to_col(CUSH, C_LIV)
@@ -421,17 +422,17 @@ canal = []
 for (up, lo), D in sorted(DISC.items(), key=lambda kv: -kv[1]["c"].z):
     canal.append((D["c"] + D["post"] * (D["ep"] + 0.011 * S3), D))
 canal_pts = [canal[0][0] + canal[0][1]["n"] * 0.035 * S3] + [p for p, _ in canal] + [canal[-1][0] - canal[-1][1]["n"] * 0.03 * S3]
-tube("SP_CaudaEquina", canal_pts, [0.0075 * S3] * len(canal_pts), M_SAC)
+pass  # (cauda equina not drawn: the roots start inside the canal)
 ROOTS = {}
 for (up, lo), D in DISC.items():
     for side, sg in (("R", 1), ("L", -1)):
         base = D["c"] + D["post"] * (D["ep"] + 0.010 * S3) + D["n"] * 0.004 * S3
         p1 = D["c"] + D["post"] * (D["ep"] + 0.002 * S3) + D["lat"] * sg * (D["el"] * 0.62) + D["n"] * 0.010 * S3
         p2 = D["c"] + D["post"] * (D["ep"] * 0.55) + D["lat"] * sg * (D["el"] * 1.25) - D["n"] * 0.004 * S3
-        p3 = D["c"] + D["post"] * (D["ep"] * 0.10) + D["lat"] * sg * (D["el"] * 1.85) - D["n"] * 0.030 * S3
-        p4 = D["c"] - D["post"] * (D["ep"] * 0.30) + D["lat"] * sg * (D["el"] * 2.4) - D["n"] * 0.065 * S3
+        p3 = D["c"] + D["post"] * (D["ep"] * 0.05) + D["lat"] * sg * (D["el"] * 1.60) - D["n"] * 0.016 * S3
+        p4 = D["c"] - D["post"] * (D["ep"] * 0.25) + D["lat"] * sg * (D["el"] * 1.85) - D["n"] * 0.032 * S3
         hot = (up, lo) == ("L04", "L05") and side == "R"
-        o = tube("SP_Root_%s_%s" % (up, side), [base, p1, p2, p3, p4], [x_ * S3 for x_ in (0.0032, 0.0034, 0.0036, 0.0030, 0.0022)], M_NERVE_HOT if hot else M_NERVE)
+        o = tube("SP_Root_%s_%s" % (up, side), [base, p1, p2, p3, p4], [x_ * S3 for x_ in (0.0028, 0.0030, 0.0030, 0.0024, 0.0014)], M_NERVE_HOT if hot else M_NERVE)
         ROOTS[(up, side)] = o
 # soft red muscle flanks either side (psoas-like, fibrous), out of the camera's main side
 M_MUSC = mat("M_Muscle", (0.80, 0.16, 0.18), rough=0.35, coat=0.3, sss=0.1)
@@ -460,7 +461,7 @@ area("SP_Key", (SX + 0.6, -0.9, 1.9), 60, 0.8, (1.0, 0.95, 0.88), (SX, 0, 1.0), 
 area("SP_Fill", (SX - 0.9, -0.5, 1.2), 25, 1.2, (0.7, 0.85, 1.0), (SX, 0, 1.0), c=C_SP)
 area("SP_Rim", (SX + 0.2, 1.0, 1.6), 40, 0.8, (1.0, 0.9, 0.8), (SX, 0, 1.0), c=C_SP)
 # the PEEK cage (keyed in stage B): a hollow rectangular implant with saw-tooth ridges, turquoise plastic
-M_PEEK = mat("M_PEEK", (0.0, 0.75, 0.70), rough=0.2, coat=0.8)
+M_PEEK = mat("M_PEEK", (0.0, 0.62, 0.58), rough=0.32, coat=0.3)
 bpy.ops.mesh.primitive_cube_add(size=1)
 CAGE = bpy.context.active_object; CAGE.name = "SP_Cage"
 CAGE.scale = (H45["el"] * 1.25, H45["ep"] * 0.55, H45["en"] * 1.7); bpy.ops.object.transform_apply(scale=True)
@@ -471,7 +472,9 @@ bpy.context.view_layer.objects.active = CAGE; bpy.ops.object.modifier_apply(modi
 bpy.data.objects.remove(hole, do_unlink=True)
 bv = CAGE.modifiers.new("bev", 'BEVEL'); bv.width = 0.0008 * S3; bv.segments = 2
 wvc = bpy.data.textures.new("CageRidges", 'WOOD'); wvc.wood_type = 'BANDS'; wvc.noise_basis_2 = 'SAW'; wvc.noise_scale = 0.12
-CAGE.data.materials.append(M_PEEK); to_col(CAGE, C_SP)
+CAGE.data.materials.clear(); CAGE.data.materials.append(M_PEEK)
+for p_ in CAGE.data.polygons: p_.material_index = 0
+to_col(CAGE, C_SP)
 CAGE.matrix_world = Matrix.Translation(H45["c"] + H45["lat"] * 0.12) @ Matrix((H45["lat"], H45["post"], H45["n"])).transposed().to_4x4()
 # screws + rod (titanium), keyed in stage B
 M_TI = mat("M_Titanium", (0.62, 0.66, 0.75), rough=0.22, metal=1.0)
@@ -523,8 +526,8 @@ for i, ang in enumerate((90, 210, 330)):
     so_l = bpy.data.objects.new("OR_LampSpot%d" % i, sp); C_OR.objects.link(so_l); so_l.location = (hx, hy, 2.05)
     so_l.rotation_euler = (Vector((OX, 0, 0.95)) - so_l.location).to_track_quat('-Z', 'Y').to_euler()
     LAMPS.append((hd_, ln_, so_l))
-area("OR_Fill", (OX - 1.5, -2.5, 2.6), 350, 2.5, (0.85, 0.95, 1.0), (OX, 0, 1.0), c=C_OR)
-area("OR_Fill2", (OX + 2.0, 2.4, 2.4), 200, 2.0, (0.9, 1.0, 0.95), (OX, 0, 1.0), c=C_OR)
+area("OR_Fill", (OX - 1.5, -2.5, 2.6), 220, 2.5, (0.85, 0.95, 1.0), (OX, 0, 1.0), c=C_OR)
+area("OR_Fill2", (OX + 2.0, 2.4, 2.4), 130, 2.0, (0.9, 1.0, 0.95), (OX, 0, 1.0), c=C_OR)
 # instrument trolley + monitor (screen shows a green line, no text)
 tr = [box("OR_TrolleyTop", (0.7, 0.45, 0.03), (0, 0, 0.92), M_STEEL, bevel=0.005), box("OR_TrolleyShelf", (0.7, 0.45, 0.02), (0, 0, 0.35), M_STEEL, bevel=0.005)]
 for dx in (-0.32, 0.32):
@@ -532,7 +535,7 @@ for dx in (-0.32, 0.32):
 TROL = join(tr, "OR_Trolley"); TROL.location = (OX + 1.6, -1.1, 0); to_col(TROL, C_OR)
 mon = [box("OR_MonBody", (0.55, 0.06, 0.38), (0, 0, 1.75), mat("M_MonBody", (0.15, 0.17, 0.2), rough=0.4), bevel=0.01),
        cyl("OR_MonPole", 0.025, 1.55, (0, 0.05, 0.78), M_STEEL)]
-MON = join(mon, "OR_Monitor"); MON.location = (OX - 1.9, 1.3, 0); MON.rotation_euler = (0, 0, math.radians(-30)); to_col(MON, C_OR)
+MON = join(mon, "OR_Monitor"); MON.location = (OX + 1.3, 1.6, 0); MON.rotation_euler = (0, 0, math.radians(25)); to_col(MON, C_OR)
 scr = plane("OR_MonScreen", (0.5, 0.33), (0, -0.031, 1.75), (math.radians(90), 0, 0), emis("M_MonScreen", (0.05, 0.9, 0.45), 1.5))
 scr.parent = MON; to_col(scr, C_OR)
 
@@ -563,8 +566,30 @@ for o in BWALLS:      # subdivided so the melt displace bends them
     if "Floor" in o.name: continue
     bpy.context.view_layer.objects.active = o
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=24, use_grid_fill=True); bm.to_mesh(o.data); bm.free()
-BED = imp(os.path.join(GLB, "bed.glb"), "BED_Bed", 2.15, axis=0, keep=lambda o: o.name != "Plane" and "plane" not in o.name.lower())
-BED.location = (BX - 1.50, 0.75, 0.0); to_col(BED, C_BED)
+# the bed (modelled): walnut platform, a thick white mattress, a tufted teal headboard against the west wall, two pillows
+M_WALNUT = mat("M_Walnut", (0.30, 0.14, 0.06), rough=0.35, coat=0.4)
+M_MATT = fabric("M_Mattress", (0.95, 0.95, 0.92), scale=700, bump=0.12)
+M_HEADB = fabric("M_Headboard", (0.02, 0.42, 0.45), scale=500, bump=0.25)
+nt_h = M_HEADB.node_tree; vh = nt_h.nodes.new("ShaderNodeTexVoronoi"); vh.inputs["Scale"].default_value = 9.0
+bh = nt_h.nodes.new("ShaderNodeBump"); bh.inputs["Strength"].default_value = 0.6; tch_ = nt_h.nodes.new("ShaderNodeTexCoord")
+nt_h.links.new(tch_.outputs["Object"], vh.inputs["Vector"]); nt_h.links.new(vh.outputs["Distance"], bh.inputs["Height"])
+nt_h.links.new(bh.outputs["Normal"], nt_h.nodes["Principled BSDF"].inputs["Normal"])
+BXC, BYC, BL, BW_ = BX - 1.56, 0.75, 2.05, 1.62
+bp = [box("BED_Base", (BL, BW_, 0.24), (BXC, BYC, 0.18), M_WALNUT, bevel=0.02)]
+for dx in (-BL / 2 + 0.08, BL / 2 - 0.08):
+    for dy in (-BW_ / 2 + 0.08, BW_ / 2 - 0.08): bp.append(box("BED_Leg", (0.07, 0.07, 0.08), (BXC + dx, BYC + dy, 0.04), M_WALNUT, bevel=0.01))
+BEDB = join(bp, "BED_Frame"); to_col(BEDB, C_BED)
+BED = box("BED_Bed", (BL - 0.04, BW_ - 0.06, 0.25), (BXC + 0.01, BYC, 0.30 + 0.125), M_MATT, bevel=0.06, segs=4); to_col(BED, C_BED)
+HB = box("BED_Headboard", (0.10, BW_ + 0.08, 1.10), (BX - 2.545, BYC, 0.55), M_HEADB, bevel=0.04, segs=4); to_col(HB, C_BED)
+M_PILLOW = fabric("M_Pillow", (0.96, 0.96, 0.98), scale=900, bump=0.1)
+for i, (dx, dy, rz) in enumerate(((0.30, 0.42, 4), (0.30, 1.08, -3))):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(BX - 2.50 + dx, dy, 0.55 + 0.07)); pw_ = bpy.context.active_object
+    pw_.name = "BED_Pillow%d" % i; pw_.scale = (0.40, 0.62, 0.14); bpy.ops.object.transform_apply(scale=True)
+    m1 = pw_.modifiers.new("sub", 'SUBSURF'); m1.levels = 2; m1.render_levels = 3
+    m2 = pw_.modifiers.new("cast", 'CAST'); m2.factor = 0.45
+    pw_.rotation_euler = (0, 0, math.radians(rz)); pw_.data.materials.append(M_PILLOW)
+    for p_ in pw_.data.polygons: p_.use_smooth = True
+    to_col(pw_, C_BED)
 bpy.context.view_layer.update()
 NS = imp(os.path.join(GLB, "nightstand.glb"), "BED_Nightstand", 0.55, axis=2)
 NS.location = (BX - 2.22, -0.42, 0.0); NS.rotation_euler = (0, 0, math.radians(-90)); to_col(NS, C_BED)
@@ -595,7 +620,7 @@ fr.rotation_euler = (0, 0, math.radians(90)); to_col(fr, C_BED)
 pr = plane("BED_Print", (1.0, 0.52), (BX - 2.535, 0.75, 1.65), (math.radians(90), 0, math.radians(-90)), mat("M_PrintPaper", (0.97, 0.93, 0.85), rough=0.7))
 to_col(pr, C_BED)
 bpy.context.view_layer.update()
-LOGO_BED = logo_decal("BED_PrintLogo", LOGO_D, 0.90, None, (BX - 2.530, 0.75, 1.65), rot=(math.radians(90), 0, math.radians(-90)), c=C_BED)
+LOGO_BED = logo_decal("BED_PrintLogo", LOGO_D, 0.90, None, (BX - 2.530, 0.75, 1.65), rot=(math.radians(90), 0, math.radians(90)), c=C_BED)
 sc["LOGO_BED"] = (BX - 2.530, 0.75, 1.65)
 # bedside lamp
 bl_ = [cyl("BED_LampBase", 0.06, 0.25, (0, 0, 0.125), M_STEEL), cyl("BED_LampShade", 0.11, 0.16, (0, 0, 0.31), M_SHADE)]
@@ -621,6 +646,8 @@ for m in TREE_SRC.data.materials:
                 if lk:
                     src = lk[0].from_socket; nt.links.new(src, hs.inputs["Color"]); nt.links.new(hs.outputs["Color"], nd.inputs["Base Color"])
                 hs.inputs["Saturation"].default_value = 1.3
+                if lk and hasattr(src.node, "outputs") and "Alpha" in src.node.outputs:
+                    nt.links.new(src.node.outputs["Alpha"], nd.inputs["Alpha"]); print("LEAF alpha linked")
 TREE_SRC.location = (BX - 0.6, 5.2, -0.8); to_col(TREE_SRC, C_BED)
 sun = bpy.data.lights.new("BED_WindowLight", 'AREA'); sun.energy = 900; sun.size = 1.6; sun.color = (1.0, 0.92, 0.78)
 so = bpy.data.objects.new("BED_WindowLight", sun); C_BED.objects.link(so); so.location = (BX - 0.4, 3.4, 2.4)
@@ -680,6 +707,7 @@ for i in range(60):
 # sun + sky fill for the park
 sun = bpy.data.lights.new("PARK_Sun", 'SUN'); sun.energy = 4.2; sun.angle = math.radians(3); sun.color = (1.0, 0.94, 0.82)
 so = bpy.data.objects.new("PARK_Sun", sun); C_PARK.objects.link(so); so.rotation_euler = (math.radians(50), 0, math.radians(200))
+area("PARK_Fill", (1.5, PY - 9.0, 3.5), 2600, 7.0, (1.0, 0.95, 0.90), (0.0, PY + 1.0, 1.2), c=C_PARK)
 sc["PARK_SUN_DIR"] = tuple((so.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized())
 
 # ================================================================== world: sky gradient (seen only in the park)

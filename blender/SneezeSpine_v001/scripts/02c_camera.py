@@ -13,7 +13,7 @@ def hot_pt(u=0.35):
     sp = HOT.data.splines[0]; pts = [Vector(p.co[:3]) for p in sp.points]
     i = min(len(pts) - 2, int(u * (len(pts) - 1))); t = u * (len(pts) - 1) - i
     return pts[i].lerp(pts[i + 1], t)
-HP = hot_pt(0.35)
+HP = hot_pt(0.62)
 LAMP0 = O["OR_LampLens0"].matrix_world.translation.copy()
 fs(X4 + 30); FACE_BED = face(X4 + 30)
 BLAMPP = O["BED_Lamp"].matrix_world.translation + Vector((0, 0, 0.31))
@@ -27,16 +27,16 @@ SEGS = [
     (JOLT,       lambda: face(JOLT) + fdir(1) * 0.80 + P(-0.42, 0, -0.10), lambda: face(JOLT).lerp(GLOWP(JOLT), 0.15), 28),
     (JOLT + 22,  lambda: orbit(C0, 1.05, 270, 1.30), lambda: face(JOLT + 22).lerp(GLOWP(JOLT + 22), 0.45), 26),
     (JOLT + 44,  lambda: orbit(C0, 1.00, 215, 1.20), lambda: GLOWP(JOLT + 44).lerp(face(JOLT + 44), 0.30), 26),
-    (X1 - 30,    lambda: GLOWP(X1 - 30) + P(-0.10, 0.62, 0.10), lambda: GLOWP(X1 - 30), 28),
-    (X1,         lambda: GLOWP(X1) + P(-0.02, 0.10, 0.01), lambda: GLOWP(X1), 30),
+    (X1 - 30,    lambda: GLOWP(X1 - 30) + P(0.02, 0.62, 0.16), lambda: GLOWP(X1 - 30) + P(0, 0, 0.05), 28),
+    (X1,         lambda: GLOWP(X1) + P(0.0, 0.13, 0.01), lambda: GLOWP(X1), 30),
   ],
   [  # B: the spine island: down the column from behind-left, the rupture (lateral), the trapped nerve (push in) -> red
     (X1 + 1,     lambda: C45 + N45 * 0.40 + PO45 * 0.40 + LA45 * 0.30, lambda: C45 + N45 * 0.12 + PO45 * 0.08, 30),
     (RUP - 30,   lambda: C45 + N45 * 0.10 + PO45 * 0.12 + LA45 * 0.48, lambda: C45 + PO45 * 0.05, 32),
     (RUP + 6,    lambda: C45 + N45 * 0.05 + PO45 * 0.16 + LA45 * 0.36, lambda: C45 + PO45 * 0.08, 34),
     (WD["trapped"], lambda: C45 + N45 * 0.07 + PO45 * 0.30 + LA45 * 0.30, lambda: HP.lerp(C45, 0.35), 34),
-    (X2 - 40,    lambda: HP + LA45 * 0.20 + PO45 * 0.14 + N45 * 0.05, lambda: HP, 36),
-    (X2,         lambda: HP + LA45 * 0.05 + PO45 * 0.035 + N45 * 0.01, lambda: HP, 36),
+    (X2 - 40,    lambda: HP + LA45 * 0.24 + PO45 * 0.06 + N45 * 0.05, lambda: HP, 36),
+    (X2,         lambda: HP + LA45 * 0.07 + PO45 * 0.01 + N45 * 0.01, lambda: HP, 36),
   ],
   [  # C: back in the living room, low in front: the knees buckle, the drop onto the sofa (logo cushion), the pain close-up
     (X2 + 1,     lambda: P(P0.x + 0.15, P0.y - 1.25, 0.62), lambda: face(X2 + 1) + P(0, 0, -0.25), 26),
@@ -50,9 +50,9 @@ SEGS = [
   ],
   [  # D: the OR: down out of the lamp, the three flashes (stepping round the table), her wince
     (X3 + 1,     lambda: LAMP0 + P(0.10, -0.12, -0.10), lambda: face(X3 + 1), 24),
-    (WD["three"], lambda: P(OX - 0.30, -1.10, 1.95), lambda: P(OX - 0.30, 0.15, 1.05), 22),
-    (WD["separate"], lambda: P(OX + 0.55, -1.15, 1.80), lambda: P(OX - 0.35, 0.15, 1.05), 22),
-    (WD["times"], lambda: P(OX + 1.10, -0.55, 1.70), lambda: P(OX - 0.40, 0.10, 1.05), 22),
+    (WD["three"], lambda: P(OX - 0.35, -1.45, 1.80), lambda: P(OX - 0.30, 0.30, 1.22), 20),
+    (WD["separate"], lambda: P(OX + 0.45, -1.50, 1.75), lambda: P(OX - 0.30, 0.30, 1.20), 20),
+    (WD["times"], lambda: P(OX + 1.05, -1.20, 1.70), lambda: P(OX - 0.40, 0.25, 1.15), 21),
     (WD["nothing"], lambda: face(WD["nothing"]) + P(0.45, -0.45, 0.32), lambda: face(WD["nothing"]), 30),
     (X4 - 22,    lambda: face(X4 - 22) + P(0.32, -0.34, 0.26), lambda: face(X4 - 22), 34),
     (X4,         lambda: LAMP0 + P(0.03, -0.05, -0.12), lambda: LAMP0, 30),
@@ -63,29 +63,30 @@ SEGS = [
     (WD["two_years"], lambda: P(BX - 1.05, -0.40, 2.05), lambda: FACE_BED.lerp(P(BX - 1.2, 0.75, 0.7), 0.25), 24),
     (WD["in_bed"], lambda: P(BX - 1.30, -0.55, 1.55), lambda: face(WD["in_bed"]), 26),
     (PK,         lambda: P(BX - 1.45, -0.05, 1.30), lambda: face(PK).lerp(PILLP(PK), 0.45), 30),
-    (WD["halluc"] - 40, lambda: face(WD["halluc"] - 40) + P(0.55, -0.55, 0.42), lambda: face(WD["halluc"] - 40).lerp(PILLP(WD["halluc"] - 40), 0.35), 30),
-    (WD["halluc"], lambda: face(WD["halluc"]) + P(0.70, 0.10, 0.48), lambda: face(WD["halluc"]), 28),
-    (X5 - 30,    lambda: face(X5 - 30) + P(0.30, 0.65, 0.45), lambda: face(X5 - 30), 26),
-    (X5 - 10,    lambda: PILLP(X5 - 10) + P(0.12, 0.10, 0.10), lambda: PILLP(X5 - 10), 30),
-    (X5,         lambda: PILLP(X5) + P(0.03, 0.02, 0.025), lambda: PILLP(X5), 30),
+    (WD["halluc"] - 40, lambda: face(WD["halluc"] - 40) + P(0.75, -0.60, 0.30), lambda: face(WD["halluc"] - 40).lerp(PILLP(WD["halluc"] - 40), 0.35), 30),
+    (WD["halluc"], lambda: face(WD["halluc"]) + P(1.05, 0.10, 0.25), lambda: face(WD["halluc"]).lerp(P(BX - 2.6, 1.6, 1.6), 0.25), 24),
+    (X5 - 30,    lambda: face(X5 - 30) + P(0.55, 0.55, 0.55), lambda: face(X5 - 30).lerp(PILLP(X5 - 30), 0.3), 26),
+    (X5 - 10,    lambda: PILLP(X5 - 10) + P(0.30, 0.18, 0.22), lambda: PILLP(X5 - 10).lerp(face(X5 - 10), 0.25), 30),
+    (X5,         lambda: PILLP(X5) + P(0.22, 0.12, 0.16), lambda: PILLP(X5), 30),
   ],
   [  # F: the spine island again: the cage slides in, the screws and rod, the nerve turns blue -> the blue glow
-    (X5 + 1,     lambda: HP + LA45 * 0.10 + PO45 * 0.07 + N45 * 0.02, lambda: HP, 34),
+    (X5 + 1,     lambda: HP + LA45 * 0.08 + PO45 * 0.01 + N45 * 0.015, lambda: HP, 34),
     (CG - 30,    lambda: C45 + LA45 * 0.55 - PO45 * 0.28 + N45 * 0.16, lambda: C45 + LA45 * 0.12, 32),
     (CG + 40,    lambda: C45 + LA45 * 0.42 - PO45 * 0.12 + N45 * 0.08, lambda: C45 + LA45 * 0.05, 34),
     (WD["damaged"] + 30, lambda: C45 + LA45 * 0.42 + PO45 * 0.45 + N45 * 0.14, lambda: C45 + PO45 * 0.18, 32),
     (WD["relieve"] - 20, lambda: C45 + LA45 * 0.62 + PO45 * 0.40 + N45 * 0.22, lambda: C45 + PO45 * 0.10 + N45 * 0.02, 28),
-    (WD["relieve"] + 40, lambda: HP + LA45 * 0.22 + PO45 * 0.12 + N45 * 0.05, lambda: HP, 34),
-    (X6,         lambda: HP + LA45 * 0.05 + PO45 * 0.03 + N45 * 0.01, lambda: HP, 36),
+    (WD["relieve"] + 40, lambda: HP + LA45 * 0.24 + PO45 * 0.05 + N45 * 0.05, lambda: HP, 34),
+    (X6 - 14,    lambda: HP + LA45 * 0.16 + PO45 * 0.03 + N45 * 0.03, lambda: HP, 36),
+    (X6,         lambda: HP + LA45 * 0.07 + PO45 * 0.01 + N45 * 0.01, lambda: HP, 36),
   ],
   [  # G: the park: low dolly in front of her walk, rising; side track; the freeze; push in to the panicked face
     (X6 + 1,     lambda: wpath(X6 + 1) + P(0.15, -2.3, 0.45), lambda: face(X6 + 1) + P(0, 0, -0.30), 26),
     (X6 + 90,    lambda: wpath(X6 + 90) + P(0.30, -2.0, 1.10), lambda: face(X6 + 90) + P(0, 0, -0.10), 27),
     (WD["sneeze_caused"], lambda: wpath(WD["sneeze_caused"]) + P(1.15, -1.05, 1.45), lambda: face(WD["sneeze_caused"]), 30),
     (TW,         lambda: face(TW) + P(0.80, -0.70, 0.02), lambda: face(TW), 32),
-    (STOP,       lambda: face(STOP) + P(0.45, -0.75, 0.02), lambda: face(STOP) + P(0, 0, -0.02), 34),
-    (FING_UP + 20, lambda: face(FING_UP + 20) + P(0.20, -0.70, 0.0), lambda: face(FING_UP + 20) + P(0, 0, -0.02), 36),
-    (END,        lambda: face(END) + P(0.10, -0.50, 0.0), lambda: face(END) + P(0, 0, -0.02), 40),
+    (STOP,       lambda: face(STOP) + P(0.55, -0.72, 0.03), lambda: face(STOP) + P(0, 0, -0.02), 34),
+    (FING_UP + 20, lambda: face(FING_UP + 20) + P(0.50, -0.60, 0.04), lambda: face(FING_UP + 20) + P(0, 0, -0.02), 36),
+    (END,        lambda: face(END) + P(0.40, -0.46, 0.03), lambda: face(END) + P(0, 0, -0.02), 40),
   ],
 ]
 FLASH = [(X1, (1.0, 0.25, 0.12)), (X2, (1.0, 0.20, 0.10)), (X3, (1.0, 0.92, 0.75)), (X4, (1.0, 0.97, 0.92)), (X5, (1.0, 0.75, 0.95)),

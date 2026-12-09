@@ -1,22 +1,4 @@
 {
- "spineL": {
-  "uid": "c008663cc5584b168fac632e6288a97d",
-  "title": "L1-5 Opaque",
-  "author": "Justin Cramer",
-  "author_profile": "https://sketchfab.com/jcramer",
-  "license": "CC Attribution",
-  "source": "https://sketchfab.com/3d-models/c008663cc5584b168fac632e6288a97d",
-  "via": "Objaverse (allenai/objaverse on Hugging Face)"
- },
- "spineFull": {
-  "uid": "306f37556b3e40ed9fb4bbfa819f35e2",
-  "title": "Human Spine",
-  "author": "EdwinCaBe",
-  "author_profile": "https://sketchfab.com/Edwin.Ca.be",
-  "license": "CC Attribution",
-  "source": "https://sketchfab.com/3d-models/306f37556b3e40ed9fb4bbfa819f35e2",
-  "via": "Objaverse (allenai/objaverse on Hugging Face)"
- },
  "spineCol": {
   "uid": "bcd9eee09ce044ef98a69c315aa792e2",
   "title": "The human spinal column",
@@ -35,13 +17,13 @@
   "source": "https://sketchfab.com/3d-models/03550a3529c24611a12aa158747374e0",
   "via": "Objaverse (allenai/objaverse on Hugging Face)"
  },
- "bed": {
-  "uid": "30a491ca2dab4b61adc04bd51d3f45c1",
-  "title": "Bed 06",
-  "author": "Doaa Sheha",
-  "author_profile": "https://sketchfab.com/DoaaSheha",
+ "nightstand": {
+  "uid": "65bf302726be4dbdb31fc9394cd83746",
+  "title": "Modern Nightstand",
+  "author": "Bla\u017e Mraz",
+  "author_profile": "https://sketchfab.com/Mraz3D",
   "license": "CC Attribution",
-  "source": "https://sketchfab.com/3d-models/30a491ca2dab4b61adc04bd51d3f45c1",
+  "source": "https://sketchfab.com/3d-models/65bf302726be4dbdb31fc9394cd83746",
   "via": "Objaverse (allenai/objaverse on Hugging Face)"
  },
  "bench": {
@@ -60,15 +42,6 @@
   "author_profile": "https://sketchfab.com/atrodler",
   "license": "CC Attribution",
   "source": "https://sketchfab.com/3d-models/4b27adcf92f644bdabf8ecc6c5bef399",
-  "via": "Objaverse (allenai/objaverse on Hugging Face)"
- },
- "nightstand": {
-  "uid": "65bf302726be4dbdb31fc9394cd83746",
-  "title": "Modern Nightstand",
-  "author": "Bla\u017e Mraz",
-  "author_profile": "https://sketchfab.com/Mraz3D",
-  "license": "CC Attribution",
-  "source": "https://sketchfab.com/3d-models/65bf302726be4dbdb31fc9394cd83746",
   "via": "Objaverse (allenai/objaverse on Hugging Face)"
  }
 }

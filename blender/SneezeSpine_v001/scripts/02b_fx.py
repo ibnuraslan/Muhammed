@@ -48,58 +48,77 @@ fs(1)
 eye1 = EYE(NORA, 1); hd1 = Wh(NORA, "head"); fwd1 = eye1 - hd1; fwd1.z = 0; fwd1.normalize()
 MOUTH = eye1 - Vector((0, 0, 0.062)) + fwd1 * 0.045
 M_DROP = bpy.data.materials.new("M_Droplet"); M_DROP.use_nodes = True
-pd = M_DROP.node_tree.nodes["Principled BSDF"]; pd.inputs["Base Color"].default_value = (0.85, 0.95, 1.0, 1)
-pd.inputs["Roughness"].default_value = 0.05; pd.inputs["Coat Weight"].default_value = 1.0
-pd.inputs["Emission Color"].default_value = (0.75, 0.9, 1.0, 1); pd.inputs["Emission Strength"].default_value = 0.6
+pd = M_DROP.node_tree.nodes["Principled BSDF"]; pd.inputs["Base Color"].default_value = (0.80, 0.93, 1.0, 1)
+pd.inputs["Roughness"].default_value = 0.04; pd.inputs["Coat Weight"].default_value = 1.0; pd.inputs["Transmission Weight"].default_value = 0.55
+pd.inputs["Emission Color"].default_value = (0.80, 0.93, 1.0, 1); pd.inputs["Emission Strength"].default_value = 0.9
+M_MIST, e_mist = emission_mat("M_SneezeMist", (0.90, 0.96, 1.0), 1.2, alpha_grad=True)
 def sim_t(f):
-    """slow-motion clock (s): 0.22x speed until the snap is over, ramping to 1x by W['sneeze_end']"""
+    """slow-motion clock (s): 0.2x until the snap is over, then a speed ramp to 1x by WD['sneeze_end']"""
     a, b = SN + 10, WD["sneeze_end"]
-    if f <= a: return (f - 1) / 60 * 0.22
-    if f >= b: return (a - 1) / 60 * 0.22 + (b - a) / 60 * 0.61 + (f - b) / 60
-    u = (f - a) / (b - a); return (a - 1) / 60 * 0.22 + (f - a) / 60 * (0.22 + 0.78 * u * 0.5 * 2 * 0.5 + 0.0) * 1.0
-DROPS = []
+    if f <= a: return (f - 1) / 60 * 0.2
+    t_a = (a - 1) / 60 * 0.2
+    if f >= b: return t_a + (b - a) / 60 * 0.6 + (f - b) / 60
+    u = (f - a) / (b - a); return t_a + (f - a) / 60 * (0.2 + 0.8 * u * 0.5)
+C_FX = bpy.data.collections.get("FX") or bpy.data.collections.new("FX")
+if C_FX.name not in sc.collection.children: sc.collection.children.link(C_FX)
 rr = random.Random(77)
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1.0); dsrc = bpy.context.active_object; dsrc.data.materials.append(M_DROP)
 for p in dsrc.data.polygons: p.use_smooth = True
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0); msrc = bpy.context.active_object; msrc.data.materials.append(M_MIST)
+for p in msrc.data.polygons: p.use_smooth = True
 lf1 = Vector((-fwd1.y, fwd1.x, 0))
-for i in range(170):
-    o = dsrc.copy(); o.data = dsrc.data; o.name = "FX_Drop%03d" % i; C_FX = bpy.data.collections.get("FX") or bpy.data.collections.new("FX")
-    if C_FX.name not in sc.collection.children: sc.collection.children.link(C_FX)
-    C_FX.objects.link(o); DROPS.append(o)
-    tb = rr.uniform(-0.09, 0.05)                      # birth (sim s): most already in flight at frame 1
-    sp = rr.uniform(1.6, 4.2)
-    ang = rr.uniform(0, 2 * math.pi); cone = math.radians(rr.uniform(0, 24))
-    dirv = (fwd1 * math.cos(cone) + (lf1 * math.cos(ang) + Vector((0, 0, 1)) * math.sin(ang) * 0.7) * math.sin(cone) + Vector((0, 0, -0.12))).normalized()
-    rad = rr.choice((0.0018, 0.0025, 0.0035, 0.005, 0.0065))
-    for f in range(1, X1 - 10, 2):
-        t = sim_t(f) - tb
-        if t < 0:
-            o.location = MOUTH; o.scale = (0.0001,) * 3
-        else:
-            p = MOUTH + dirv * sp * t * (1 - 0.35 * min(1.0, t / 0.4)) + Vector((0, 0, -1.2 * t * t))
-            o.location = p; travel = (p - MOUTH).length
-            s_ = rad * (1.0 if travel < 0.9 else max(0.0001, 1 - (travel - 0.9) / 0.5))
-            o.scale = (s_, s_, s_ * 1.25)
-        o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
-    set_interp(o, 'LINEAR')
-    vis(o, 1, True); vis(o, X1 - 10, False)
-bpy.data.objects.remove(dsrc, do_unlink=True)
+def spray(src, n, tb_rng, sp_rng, cone_max, radii, life, prefix):
+    for i in range(n):
+        o = src.copy(); o.data = src.data; o.name = prefix + "%03d" % i; C_FX.objects.link(o)
+        o.visible_shadow = False
+        tb = rr.uniform(*tb_rng); sp = rr.uniform(*sp_rng)
+        ang = rr.uniform(0, 2 * math.pi); cone = math.radians(rr.uniform(0, cone_max) ** 1.0)
+        dirv = (fwd1 * math.cos(cone) + (lf1 * math.cos(ang) + Vector((0, 0, 1)) * math.sin(ang) * 0.75) * math.sin(cone) + Vector((0, 0, -0.10))).normalized()
+        rad = rr.choice(radii)
+        for f in range(1, X1 - 10, 2):
+            t = sim_t(f) - tb
+            if t < 0:
+                o.location = MOUTH; o.scale = (0.00001,) * 3
+            else:
+                p = MOUTH + dirv * sp * t * (1 - 0.35 * min(1.0, t / 0.4)) + Vector((0, 0, -1.0 * t * t))
+                o.location = p; travel = (p - MOUTH).length
+                grow = (1.0 + 2.5 * min(1.0, travel / 0.6)) if prefix == "FX_Mist" else 1.0
+                s_ = rad * grow * (1.0 if travel < life else max(0.00001, 1 - (travel - life) / 0.35))
+                o.scale = (s_, s_, s_ * (1.0 if prefix == "FX_Mist" else 1.3))
+            o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
+        set_interp(o, 'LINEAR')
+        vis(o, 1, True); vis(o, X1 - 10, False)
+spray(dsrc, 480, (-0.10, 0.05), (0.7, 2.4), 28, (0.0006, 0.0009, 0.0012, 0.0016, 0.0022, 0.003), 0.50, "FX_Drop")
+bpy.data.objects.remove(dsrc, do_unlink=True); bpy.data.objects.remove(msrc, do_unlink=True)
 
 # ================================================================== 2. the pain glow on her lower back (through the tee)
 SUIT = O["Nora.female_casualsuit01"]
 fs(JOLT + 30)
 sp4 = Wh(NORA, "spine04"); fwdb = EYE(NORA, JOLT + 30) - Wh(NORA, "head"); fwdb.z = 0; fwdb.normalize()
 bv_s = world_bvh(SUIT)
-h_ = bv_s.ray_cast(sp4 - fwdb * 0.6 + Vector((0, 0, 0.02)), fwdb, 1.0)
+h_ = bv_s.ray_cast(sp4 - fwdb * 0.6 + Vector((0, 0, 0.065)), fwdb, 1.0)
 BACKP = h_[0] if h_[0] is not None else sp4 - fwdb * 0.15
-m_glow, e_glow = emission_mat("M_PainGlow", (1.0, 0.08, 0.03), 0.0, alpha_grad=True)
-bpy.ops.mesh.primitive_plane_add(size=0.22, location=BACKP - fwdb * 0.012)
-GLOW = bpy.context.active_object; GLOW.name = "FX_BackGlow"; GLOW.data.materials.append(m_glow); GLOW.visible_shadow = False
-GLOW.rotation_euler = (-fwdb).to_track_quat('Z', 'Y').to_euler()
-child_of_bone(GLOW, NORA, "spine04", JOLT + 30)
+bpy.ops.object.empty_add(location=BACKP + fwdb * 0.03); GLOW = bpy.context.active_object; GLOW.name = "FX_BackGlowCentre"
+fs(JOLT + 30); bwm = NORA.matrix_world @ NORA.pose.bones["spine04"].matrix
+cg = GLOW.constraints.new('CHILD_OF'); cg.target = NORA; cg.subtarget = "spine04"
+cg.inverse_matrix = bwm.inverted() @ GLOW.matrix_world.copy(); GLOW.matrix_world = Matrix.Identity(4)
+GSTR = None
+for m in SUIT.data.materials:
+    nt = m.node_tree; pr = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); tc.object = GLOW
+    ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.0; mr.inputs["From Max"].default_value = 0.13
+    mr.inputs["To Min"].default_value = 1.0; mr.inputs["To Max"].default_value = 0.0; mr.clamp = True
+    pw = nt.nodes.new("ShaderNodeMath"); pw.operation = 'POWER'; pw.inputs[1].default_value = 1.8
+    vv = nt.nodes.new("ShaderNodeValue"); vv.name = "GLOW_STR"; vv.outputs[0].default_value = 0.0
+    mu = nt.nodes.new("ShaderNodeMath"); mu.operation = 'MULTIPLY'
+    nt.links.new(tc.outputs["Object"], ln.inputs[0]); nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], pw.inputs[0]); nt.links.new(pw.outputs[0], mu.inputs[0]); nt.links.new(vv.outputs[0], mu.inputs[1])
+    nt.links.new(mu.outputs[0], pr.inputs["Emission Strength"]); pr.inputs["Emission Color"].default_value = (1.0, 0.07, 0.02, 1)
+    GSTR = vv.outputs[0]
 for f, v in ((1, 0.0), (JOLT - 2, 0.0), (JOLT + 6, 9.0), (JOLT + 20, 4.0), (JOLT + 34, 10.0), (JOLT + 48, 5.0), (X1 - 20, 7.0), (X1 - 4, 30.0),
              (X1 + 6, 0.0), (X2 - 6, 30.0), (X2 + 6, 8.0), (X2 + 24, 3.0), (X2 + 40, 7.0), (SIT - 4, 3.0), (SIT + 4, 0.0)):
-    key_val(e_glow.inputs["Strength"], f, v)
+    key_val(GSTR, f, v)
 
 # ================================================================== 3. spine island: the rupture, the pinched nerve, the cage
 SP = sc["SP45"]; C45 = Vector(SP["c"]); N45 = Vector(SP["n"]); PO45 = Vector(SP["post"]); LA45 = Vector(SP["lat"])
@@ -137,11 +156,11 @@ key_val(es, 1, 0.0); key_val(es, WD["trapped"] - 6, 0.0)
 f = WD["trapped"]; k = 0
 while f < X2:
     key_val(es, f, 9.0 if k % 2 == 0 else 2.0); f += 14; k += 1
-key_val(es, X2, 4.0); key_val(es, X5, 4.0)
+key_val(es, X2 - 14, 6.0); key_val(es, X2, 22.0); key_val(es, X2 + 1, 4.0); key_val(es, X5, 4.0)
 f = X5 + 4; k = 0
 while f < WD["relieve"]:
     key_val(es, f, 9.0 if k % 2 == 0 else 2.5); f += 16; k += 1
-key_val(es, WD["relieve"] + 50, 3.0); key_val(es, X6, 3.0)
+key_val(es, WD["relieve"] + 50, 3.0); key_val(es, X6 - 16, 4.0); key_val(es, X6, 22.0)
 for f, c_ in ((1, (1.0, 0.05, 0.02)), (WD["relieve"], (1.0, 0.05, 0.02)), (WD["relieve"] + 50, (0.05, 0.45, 1.0))):
     ec.default_value = (*c_, 1); ec.keyframe_insert("default_value", frame=f)
 for f, c_ in ((1, (1.0, 0.82, 0.12)), (WD["trapped"], (1.0, 0.82, 0.12)), (WD["trapped"] + 20, (1.0, 0.30, 0.12)), (WD["relieve"], (1.0, 0.30, 0.12)),
@@ -223,24 +242,48 @@ def drape(name, f, objs, x0, x1, y0, y1, top_fn, off, material, res=0.015, hang=
     footprint it hangs down; then smoothed, solidified (no open edges seen from outside)"""
     fs(f); bv = eval_tris(objs)
     nx = int((x1 - x0) / res) + 1; ny = int((y1 - y0) / res) + 1
-    bm = bmesh.new(); grid = []
+    Z = [[0.0] * ny for _ in range(nx)]; ZB = [[None] * ny for _ in range(nx)]
     for i in range(nx):
-        row = []
         for j in range(ny):
             x = x0 + i * res; y = y0 + j * res
             sup = top_fn(x, y)
             h = bv.ray_cast(Vector((x, y, sup + 1.5)), Vector((0, 0, -1)), 3.0)
             z = sup + 0.012
-            if h[0] is not None and h[0].z + off > z: z = h[0].z + off
-            row.append(bm.verts.new((x, y, z)))
-        grid.append(row)
+            if h[0] is not None and h[0].z + off > z: z = h[0].z + off; ZB[i][j] = h[0].z
+            Z[i][j] = z
+    # dilate the body footprint by the offset (a sheet rests on the highest point under it, not on the point below it)
+    rad = max(1, int(off / res))
+    ZD = [[Z[i][j] for j in range(ny)] for i in range(nx)]
+    for i in range(nx):
+        for j in range(ny):
+            m_ = Z[i][j]
+            for di in range(-rad, rad + 1):
+                for dj in range(-rad, rad + 1):
+                    ii, jj = i + di, j + dj
+                    if 0 <= ii < nx and 0 <= jj < ny and ZB[ii][jj] is not None:
+                        m_ = max(m_, ZB[ii][jj] + off * 0.85)
+            ZD[i][j] = m_
+    for _ in range(smooth):
+        ZN = [[0.0] * ny for _ in range(nx)]
+        for i in range(nx):
+            for j in range(ny):
+                acc = 0.0; n_ = 0
+                for di in (-1, 0, 1):
+                    for dj in (-1, 0, 1):
+                        ii, jj = min(nx - 1, max(0, i + di)), min(ny - 1, max(0, j + dj)); acc += ZD[ii][jj]; n_ += 1
+                v = acc / n_
+                if ZB[i][j] is not None: v = max(v, ZB[i][j] + off * 0.75)
+                ZN[i][j] = max(v, top_fn(x0 + i * res, y0 + j * res) + 0.010)
+        ZD = ZN
+    bm = bmesh.new(); grid = []
+    for i in range(nx):
+        grid.append([bm.verts.new((x0 + i * res, y0 + j * res, ZD[i][j])) for j in range(ny)])
     for i in range(nx - 1):
         for j in range(ny - 1):
             bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(name, me); sc.collection.objects.link(o)
     for p in o.data.polygons: p.use_smooth = True
-    sm = o.modifiers.new("smooth", 'SMOOTH'); sm.factor = 0.8; sm.iterations = smooth
     tex = bpy.data.textures.new(name + "_folds", 'CLOUDS'); tex.noise_scale = 0.12
     dd = o.modifiers.new("folds", 'DISPLACE'); dd.texture = tex; dd.strength = 0.008; dd.texture_coords = 'GLOBAL'
     so = o.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.006; so.offset = 1.0
@@ -253,7 +296,7 @@ neck_or = Wh(NORA, "neck01"); feet_or = Wh(NORA, "foot.L")
 def or_top(x, y):
     if abs(y) <= 0.28: return OR_TOP
     return OR_TOP - min(0.40, (abs(y) - 0.28) * 3.0)
-M_DRAPE = fabric("M_Drape", (0.05, 0.55, 0.62), scale=700, bump=0.15)
+M_DRAPE = fabric("M_Drape", (0.0, 0.38, 0.52), scale=700, bump=0.15)
 DR = drape("OR_Drape", X3 + 40, [NB, SUIT], neck_or.x + 0.05, feet_or.x + 0.30, -0.42, 0.42, or_top, 0.035, M_DRAPE)
 to_col(DR, bpy.data.collections["OR"])
 vis(DR, 1, True)
@@ -302,6 +345,24 @@ if LEAF and "SEASON" in LEAF.node_tree.nodes:
     hs = LEAF.node_tree.nodes["SEASON"]
     for f, hue in ((1, 0.5), (X4, 0.5), (X4 + span // 3, 0.40), (X4 + 2 * span // 3, 0.36), (WD["in_bed"], 0.5), (X6, 0.5)):
         key_val(hs.inputs["Hue"], f, hue)
+def inject_hallu(m):
+    nt = m.node_tree; pr = nt.nodes["Principled BSDF"]
+    src = pr.inputs["Base Color"].links[0].from_socket if pr.inputs["Base Color"].is_linked else None
+    base = pr.inputs["Base Color"].default_value[:]
+    wv = nt.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 2.0; wv.inputs["Distortion"].default_value = 8.0
+    cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (1.0, 0.1, 0.7, 1); cr.color_ramp.elements[1].color = (0.0, 0.85, 1.0, 1)
+    cr.color_ramp.elements.new(0.5).color = (1.0, 0.85, 0.0, 1)
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs["Factor"].default_value = 0.0
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); nt.links.new(wv.outputs["Fac"], cr.inputs["Fac"])
+    if src: nt.links.new(src, mx.inputs["A"])
+    else: mx.inputs["A"].default_value = base
+    nt.links.new(cr.outputs["Color"], mx.inputs["B"]); nt.links.new(mx.outputs["Result"], pr.inputs["Base Color"])
+    return mx, wv
+for mn in ("M_Headboard",):
+    mx_, wv_ = inject_hallu(bpy.data.materials[mn])
+    for f, v in ((1, 0.0), (WD["halluc"] - 40, 0.0), (WD["halluc"] + 20, 0.8), (X5, 0.95)): key_val(mx_.inputs["Factor"], f, v)
+    for f, v in ((1, 0.0), (WD["halluc"] - 40, 0.0), (X5, 9.0)): key_val(wv_.inputs["Phase Offset"], f, v)
+hbm = O["BED_Headboard"].modifiers.new("sub", 'SUBSURF'); hbm.subdivision_type = 'SIMPLE'; hbm.levels = 0; hbm.render_levels = 4
 BW = bpy.data.materials["M_BedWall"].node_tree.nodes
 HL0 = WD["halluc"] - 40
 for f, mixv, hue in ((1, 0.0, 0.5), (HL0, 0.0, 0.5), (HL0 + 40, 0.75, 0.62), (HL0 + 80, 0.9, 0.85), (X5, 0.95, 1.0)):
@@ -314,7 +375,7 @@ for f, z in ((1, 3.0), (HL0, 3.0), (X5, 1.2)):
     FLOW.location.z = z; FLOW.keyframe_insert("location", frame=f)
 tex = bpy.data.textures.new("MeltClouds", 'CLOUDS'); tex.noise_scale = 0.55; tex.noise_depth = 2
 for o in O:
-    if o.name.startswith(("BED_Wall", "BED_Ceil", "BED_WinL", "BED_WinR", "BED_WinB", "BED_WinT")) and o.type == 'MESH':
+    if o.name.startswith(("BED_Wall", "BED_Ceil", "BED_WinL", "BED_WinR", "BED_WinB", "BED_WinT", "BED_Headboard", "BED_PrintFrame", "BED_Print")) and o.type == 'MESH':
         dm = o.modifiers.new("melt", 'DISPLACE'); dm.texture = tex; dm.texture_coords = 'OBJECT'; dm.texture_coords_object = FLOW
         dm.direction = 'NORMAL'; dm.mid_level = 0.5
         for f, v in ((1, 0.0), (HL0, 0.0), (HL0 + 60, 0.18), (X5, 0.32)):
@@ -368,3 +429,10 @@ sc["LOGO_CUSH"] = tuple(CUSH.location)
 # ================================================================== hard switches where Nora relocates (inside a flash)
 set_hard_switch([NORA], [X3, X4, X6 - 40])
 log("fx done")
+
+# ================================================================== the pill glow floods the frame before the jump to the spine
+pl_ = bpy.data.lights.new("FX_PillLight", 'POINT'); pl_.energy = 0.0; pl_.color = (1.0, 0.55, 0.9); pl_.shadow_soft_size = 0.02
+PLO = bpy.data.objects.new("FX_PillLight", pl_); sc.collection.objects.link(PLO)
+PLO.parent = PILL; PLO.location = (0, 0, 0.02)
+for f, e_ in ((1, 0.0), (WD["halluc"] - 20, 0.0), (WD["halluc"] + 10, 3.0), (X5 - 12, 8.0), (X5 - 2, 60.0), (X5 + 1, 0.0)):
+    pl_.energy = e_; pl_.keyframe_insert("energy", frame=f)

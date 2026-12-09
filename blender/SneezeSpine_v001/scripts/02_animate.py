@@ -91,7 +91,11 @@ def stand_root(f, pos, yaw=0.0, flex=0.0, side=0.0, dz=0.0):
 
 # lower-back pain hand (R): palm on the back beside the spine, fingers pointing down and in
 def back_hand(f, M, press=0.0):
-    key_hand_local(HN, "R", f, M, (-0.075, 0.165 + press, 0.93), (0.25, 0.10, -1.0), (0.0, -1.0, 0.0), pole_l=(-0.45, 0.35, 1.05))
+    # the classic back-pain hold: palm on the right side of the lower back at the waist, fingers toward the spine
+    R3 = M.to_3x3()
+    place_hand(NORA, "R", f, M @ Vector((-0.095, 0.118 + press, 1.00)), (R3 @ Vector((0.15, -1.0, 0.0))).normalized(),
+               (R3 @ Vector((0.80, 0.0, -0.60))).normalized(), skin=0.014)
+    key_pole(NC, "R", f, M @ Vector((-0.50, 0.35, 1.02)))
     apply_pose(NORA, "R", "relaxed", f)
 def hang_local(s, f, M, swing=0.0, out=0.0, pose="relaxed"):
     sg = 1 if s == "L" else -1
@@ -103,7 +107,7 @@ def hang_local(s, f, M, swing=0.0, out=0.0, pose="relaxed"):
 f0 = 1
 SN = WD["sneeze_snap"]            # head fully snapped forward
 JOLT = WD["jolt"]                 # the disc goes: pain jolt
-for f, flex, side, dz, hp, swing in ((f0, -2, 0, 0.000, -6, 0.02), (SN, 20, 2, -0.035, 26, 0.10), (SN + 22, 14, 1, -0.025, 16, 0.06),
+for f, flex, side, dz, hp, swing in ((f0, 7, 1, -0.012, 9, 0.05), (SN, 20, 2, -0.035, 26, 0.10), (SN + 22, 14, 1, -0.025, 16, 0.06),
                                      (JOLT - 14, 6, 0, -0.010, 4, 0.03), (JOLT, -5, -3, 0.005, -6, 0.0), (JOLT + 10, -3, -2, 0.0, -4, 0.0)):
     stand_root(f, P0 + Vector((0, -0.02 if f >= SN else 0.0, 0)), flex=flex * 0.35, side=side, dz=dz)
     key_spine(NC, f, flex=flex, twist=0.0, side=side * 0.5)
@@ -161,8 +165,10 @@ def seated_M(f, flex=21.0, z=None):
     return rigid(HN, (SEAT_P.x, SEAT_P.y, z if z is not None else SEAT_P.z + 0.09), flex=flex * 0.5, side=-1)
 def knee_hand(f, M):
     # L hand rests on the top of the L knee (palm down, fingers forward), from the seated body frame
-    fs(f); kn = Wh(NORA, "lowerleg01.L")
-    surface_hand(NC, "L", f, kn + Vector((0.005, -0.03, 0.075)), Vector((0, -1, -0.15)), pose="relaxed", normal=(0, 0.15, -1), skin=0.012)
+    fs(f); kn = Wh(NORA, "lowerleg01.L"); hp_ = Wh(NORA, "upperleg01.L")
+    top = hp_.lerp(kn, 0.72) + Vector((0, 0, 0.075))
+    surface_hand(NC, "L", f, top, (kn - hp_).normalized(), pose="relaxed", normal=(0, 0, -1), skin=0.012)
+    key_pole(NC, "L", f, Wh(NORA, "upperarm01.L") + Vector((0.45, 0.25, -0.30)))
 for f in range(SIT - 8, SIT + 20, 4):
     back_hand(f, seated_M(f, flex=20))
 fs(SIT + 8); knee_hand(SIT + 8, None)
@@ -186,7 +192,8 @@ LIE_OR = Vector((OX - 0.78 + 0.64, 0.0, OR_TOP + 0.105))
 def lying(f, pos, twist=0.0, head=(0.0, 0.0), dk=0.04, roll=0.0):
     M = rigid(HN, pos, yaw=90.0, flex=-90.0, side=roll)
     HN.key_root(f, Vector(pos), yaw=90.0, flex=-90.0, side=roll)
-    key_spine(NC, f, flex=0.0, twist=twist); key_head(NC, f, head[0], head[1])
+    pil = 14.0 if "LIE_BED" in globals() and (Vector(pos) - LIE_BED).length < 0.01 else (10.0 if (Vector(pos) - LIE_OR).length < 0.01 else 0.0)   # head up on the pillow
+    key_spine(NC, f, flex=pil * 0.3, twist=twist); key_head(NC, f, head[0], head[1] + pil)
     ik_feet_rigid(NC, f, M, dk=dk)
     return M
 def arms_lying_sides(f, M):
@@ -200,14 +207,14 @@ key_face(NORA, X3, smile=0.0, jaw=0.0, brow=0.0, squint=0.0)
 eyes_closed(NORA, X3 - 2, X4 + 2, ramp=2)
 key_face(NORA, WD["nothing"], smile=0.0, jaw=0.0, brow=0.0, squint=0.0)
 key_face(NORA, WD["nothing"] + 20, smile=-0.5, jaw=0.08, brow=-1.0, squint=0.6)       # winces in her sleep
-key_head(NC, WD["nothing"] + 10, 0, -6); key_head(NC, WD["nothing"] + 30, 10, -4)
+key_head(NC, WD["nothing"] + 10, 0, 4); key_head(NC, WD["nothing"] + 30, 10, 6)
 
 # ================================================================== NORA: BED (X4..X5)
 BED = O["BED_Bed"]
 hitb = ray_obj(BED, (BX - 1.35, 0.75, 2.0)); BED_Z = hitb[0].z if hitb[0] is not None else 0.55
-hitp = ray_obj(BED, (BX - 2.15, 0.75, 2.0)); PIL_Z = hitp[0].z if hitp[0] is not None else BED_Z + 0.12
+PIL_Z = BED_Z + 0.10
 log("bed top", round(BED_Z, 3), "pillow", round(PIL_Z, 3))
-LIE_BED = Vector((BX - 2.12 + 0.64, 0.75, BED_Z + 0.10))
+LIE_BED = Vector((BX - 2.22 + 0.64, 0.75, BED_Z + 0.115))
 TOSS = [WD["two_years"] - 70, WD["two_years"] - 10, WD["two_years"] + 50]
 def belly_hands(f, M, lift_r=0.0):
     for s, sg in (("L", 1), ("R", -1)):
@@ -224,28 +231,30 @@ blinks(NORA, [X4 + 40, TOSS[1] + 30, WD["in_bed"] + 20])
 # the pill: the R hand rises above the chest, palm up, a white pill resting on it; she looks at it; it glows
 PK = WD["painkillers"]
 M_B = rigid(HN, LIE_BED, yaw=90.0, flex=-90.0)
-HAND_UP = (-0.10, -0.42, 1.18)       # rest-frame point above the chest (the body frame is lying: -Y = up)
-for f, w_, pose in ((PK - 50, None, "relaxed"), (PK - 20, HAND_UP, "hold_flat_object"), (PK + 70, HAND_UP, "hold_flat_object"),
-                    (WD["halluc"] + 10, (-0.10, -0.40, 1.14), "hold_flat_object")):
+HAND_UP = (-0.05, -0.24, 1.26)       # rest-frame point above her right chest (the body frame is lying: -Y = up, +Z = head)
+def pill_hand(f, M, pt):
+    R3 = M.to_3x3()
+    place_hand(NORA, "R", f, M @ Vector(pt), (R3 @ Vector((0, -1.0, 0.45))).normalized(), (R3 @ Vector((0.45, -0.1, 0.9))).normalized(), skin=0.012)
+    key_pole(NC, "R", f, M @ Vector((-0.45, 0.15, 1.05)))
+    apply_pose(NORA, "R", "hold_flat_object", f)
+for f, w_ in ((PK - 50, None), (PK - 20, HAND_UP), (PK + 70, HAND_UP), (WD["halluc"] + 10, (-0.05, -0.23, 1.24))):
     M = lying(f, LIE_BED, twist=-3 if w_ else 0, head=(-12, -14) if w_ else (-6, -8), dk=0.05)
     if w_ is None:
         belly_hands(f, M)
     else:
-        belly_hands(f, M, lift_r=1)
-        key_hand_local(HN, "R", f, M, w_, (0.55, -0.15, 0.8), (0, 1.0, 0.0), pole_l=(-0.5, 0.1, 1.0))
-        apply_pose(NORA, "R", pose, f)
+        belly_hands(f, M, lift_r=1); pill_hand(f, M, w_)
 PILL = O["BED_PillHero"]
 def palm_center(rig, s, f):
     fs(f); wr = Wh(rig, "wrist." + s); m3 = Wh(rig, "finger3-1." + s); return wr.lerp(m3, 0.62)
 fs(PK - 18)
 wr_, d_, n_, a_ = hand_frame_world(NORA, "R")
 pc = palm_center(NORA, "R", PK - 18)
-up_ = -n_ if (-n_).z > n_.z else n_
-PILL.matrix_world = Matrix.Translation(pc + up_ * 0.016) @ Matrix((a_.normalized(), d_.normalized(), up_.normalized())).transposed().to_4x4()
-pm = PILL.matrix_world.copy()
+up_ = (-n_ if (-n_).z > n_.z else n_).normalized()
+dd_ = (d_ - up_ * d_.dot(up_)).normalized()
+Mp = Matrix.Translation(pc + up_ * 0.017) @ Matrix((up_.cross(dd_), dd_, up_)).transposed().to_4x4()
 c_ = PILL.constraints.new('CHILD_OF'); c_.target = NORA; c_.subtarget = "wrist.R"; fs(PK - 18)
-c_.inverse_matrix = (NORA.matrix_world @ NORA.pose.bones["wrist.R"].matrix).inverted()
-PILL.matrix_world = pm
+c_.inverse_matrix = (NORA.matrix_world @ NORA.pose.bones["wrist.R"].matrix).inverted() @ Mp
+PILL.matrix_basis = Matrix.Identity(4)
 vis(PILL, 1, False); vis(PILL, PK - 19, False); vis(PILL, PK - 18, True); vis(PILL, X5, False)
 MP = PILL.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 for f, v in ((1, 0.0), (WD["halluc"] - 40, 0.0), (WD["halluc"] - 10, 8.0), (X5, 14.0)):
@@ -256,9 +265,7 @@ key_face(NORA, PK + 40, smile=-0.1, jaw=0.05, brow=0.2, squint=0.0)
 HL = WD["halluc"]
 for f, hy, hp, br in ((HL - 40, -12, -14, 0.3), (HL, 14, -10, 1.0), (HL + 40, -16, -12, 1.0), (X5 + 2, 10, -8, 1.0)):
     M = lying(f, LIE_BED, twist=4 if hy > 0 else -4, head=(hy, hp), dk=0.05)
-    belly_hands(f, M, lift_r=1)
-    key_hand_local(HN, "R", f, M, (-0.10, -0.40, 1.14), (0.55, -0.15, 0.8), (0, 1.0, 0.0), pole_l=(-0.5, 0.1, 1.0))
-    apply_pose(NORA, "R", "hold_flat_object", f)
+    belly_hands(f, M, lift_r=1); pill_hand(f, M, (-0.05, -0.23, 1.24))
     key_face(NORA, f, smile=0.1, jaw=0.35, brow=br, squint=0.0)
 
 # ================================================================== NORA: PARK (X6..END)
@@ -292,30 +299,67 @@ key_spine(NC, STOP + 2, flex=-4); key_head(NC, STOP + 2, 0, -8)
 # R index finger pressed flat under the nose (palm down, finger across to her left); solved on the evaluated face
 FING_UP = STOP + 26
 fs(STOP + 2)
+_DBN = dom_bones(NB, NORA)
+HEAD_VIDX = {i for i, bn in _DBN.items() if bn and bn.startswith(("head", "jaw", "levator", "risorius", "oris", "orbicularis", "nasal", "temporal", "oculi", "cheek", "special"))}
 def nose_pt(f):
     eye = EYE(NORA, f); hd = Wh(NORA, "head"); fwd = (eye - hd); fwd.z = 0; fwd.normalize()
     dg = bpy.context.evaluated_depsgraph_get(); e = NB.evaluated_get(dg); me = e.to_mesh()
     best = None
     for v in me.vertices:
+        if v.index not in HEAD_VIDX: continue
         p = NB.matrix_world @ v.co
-        if not (eye.z - 0.065 < p.z < eye.z - 0.025): continue
+        if not (eye.z - 0.055 < p.z < eye.z - 0.015): continue
         if abs((p - eye).dot(Vector((-fwd.y, fwd.x, 0)))) > 0.02: continue
         d = (p - eye).dot(fwd)
         if best is None or d > best[0]: best = (d, p)
     e.to_mesh_clear()
     tip = best[1]
     return tip, fwd
+def tip_w(s_, k): return Wt(NORA, "finger%d-3.%s" % (k, s_))
+_SKIN = {}
+def skin_dist(p):
+    f = sc.frame_current
+    if f not in _SKIN: _SKIN.clear(); _SKIN[f] = world_bvh(NB)
+    loc, nrm, idx, d = _SKIN[f].find_nearest(p)
+    return d if loc is None or (p - loc).dot(nrm) >= 0 else -d
+PINCH_LOG = []
+def nose_pinch(f):
+    """R thumb and index close on the two sides of the nose (the hand below and in front, palm toward the face, fingers up)"""
+    tip, fwd = nose_pt(f); lf = Vector((-fwd.y, fwd.x, 0)); up = Vector((0, 0, 1))
+    fdir_ = (up * 0.80 - fwd * 0.30 + lf * 0.25).normalized()
+    best = None
+    for depth, lat in [(d_, l_) for d_ in (0.004, 0.008, 0.012) for l_ in (-0.004, -0.002, 0.0, 0.002, 0.004)]:
+        tgt = tip - fwd * depth - up * 0.004 + lf * lat
+        for amt in (0.0, 0.08, 0.16, 0.24):
+            place_hand(NORA, "R", f, tgt + fwd * 0.055 - up * 0.075 - lf * 0.01, -fwd, fdir_, skin=0.0)
+            key_pole(NC, "R", f, Wh(NORA, "upperarm01.R") + up * -0.40 - lf * 0.20 + fwd * 0.25)
+            apply_pose(NORA, "R", "relaxed", f); apply_pose(NORA, "R", "pinch", f, amount=amt)
+            for _ in range(4):
+                fs(f); mid = (tip_w("R", 1) + tip_w("R", 2)) / 2; dlt = tgt - mid
+                if dlt.length < 0.0015: break
+                Mh = W(NORA, "IK_hand.R").copy(); Mh.translation += dlt; NC.key_world("IK_hand.R", f, Mh)
+            fs(f); t1, t2 = tip_w("R", 1), tip_w("R", 2)
+            gap = (t1 - t2).length; d1, d2 = skin_dist(t1), skin_dist(t2)
+            mid_err = ((t1 + t2) / 2 - tgt).length
+            score = abs(d1 - 0.0065) + abs(d2 - 0.0065) + mid_err
+            if best is None or score < best[0]: best = (score, amt, gap, d1, d2, mid_err, depth, lat)
+    tgt = tip - fwd * best[6] - up * 0.004 + lf * best[7]
+    amt = best[1]
+    place_hand(NORA, "R", f, tgt + fwd * 0.055 - up * 0.075 - lf * 0.01, -fwd, fdir_, skin=0.0)
+    key_pole(NC, "R", f, Wh(NORA, "upperarm01.R") + up * -0.40 - lf * 0.20 + fwd * 0.25)
+    apply_pose(NORA, "R", "relaxed", f); apply_pose(NORA, "R", "pinch", f, amount=amt)
+    for _ in range(4):
+        fs(f); mid = (tip_w("R", 1) + tip_w("R", 2)) / 2; dlt = tgt - mid
+        if dlt.length < 0.0015: break
+        Mh = W(NORA, "IK_hand.R").copy(); Mh.translation += dlt; NC.key_world("IK_hand.R", f, Mh)
+    fs(f); t1, t2 = tip_w("R", 1), tip_w("R", 2)
+    log("PINCH", f, "depth_mm", best[6] * 1000, "amt", amt, "gap_mm", round((t1 - t2).length * 1000, 1), "thumb_skin_mm", round(skin_dist(t1) * 1000, 1),
+        "index_skin_mm", round(skin_dist(t2) * 1000, 1), "mid_err_mm", round(((t1 + t2) / 2 - tgt).length * 1000, 1))
 for f, hold in ((STOP + 2, False), (FING_UP, True), (END + 1, True)):
     stand_root(f, PSTOP, flex=1.5, dz=-0.012); key_spine(NC, f, flex=-4); key_head(NC, f, 0, -8)
     HN.key_foot("L", f, HN.foot_xy("L", PSTOP, 0.0) + Vector((0, -0.12)), 0.0); HN.key_foot("R", f, HN.foot_xy("R", PSTOP, 0.0) + Vector((0, 0.10)), 0.0)
     if hold:
-        tip, fwd = nose_pt(f)
-        lf = Vector((-fwd.y, fwd.x, 0))
-        sub = tip - Vector((0, 0, 0.016)) - fwd * 0.004
-        # palm centre below and in front-right of the subnasal point so the index runs under the nose
-        place_hand(NORA, "R", f, sub - lf * 0.055 - Vector((0, 0, 0.010)) + fwd * 0.012, Vector((0, 0, 1)) * -1, lf, skin=0.0)
-        apply_pose(NORA, "R", "point", f)
-        key_pole(NC, "R", f, Wh(NORA, "upperarm01.R") + Vector((0, 0, -0.35)) - lf * 0.45 + fwd * 0.1)
+        nose_pinch(f)
         hang_hand(NC, "L", f, swing=0.03, out=0.02)
     else:
         hang_hand(NC, "R", f, swing=0.05); hang_hand(NC, "L", f, swing=0.03)
@@ -331,7 +375,7 @@ key_face(NORA, END - 10, smile=0.3, jaw=0.08, brow=0.5, squint=0.2)
 SP0 = Vector((OX + 0.05, 0.78, 0.0))
 def sterile_hands(f, M, lean=0.0):
     for s, sg in (("L", 1), ("R", -1)):
-        key_hand_local(HS, s, f, M, (sg * 0.085, -0.30, 1.28), (sg * 0.05, -0.05, 1.0), (0, 1.0, 0), pole_l=(sg * 0.40, 0.3, 1.0))
+        key_hand_local(HS, s, f, M, (sg * 0.17, -0.27, 1.22), (sg * 0.18, -0.10, 1.0), (0, 1.0, 0), pole_l=(sg * 0.45, 0.3, 0.95))
         apply_pose(SURG, s, "relaxed", f)
 for f, fl, hp in ((X3 - 1, 4, 18), (WD["three"], 16, 30), (WD["separate"], 10, 26), (WD["times"], 18, 32), (WD["nothing"], 8, 20), (X4 + 1, 8, 22)):
     HS.key_root(f, Vector((SP0.x, SP0.y, HS.root_head.z - 0.02)), yaw=0.0, flex=fl * 0.4)
