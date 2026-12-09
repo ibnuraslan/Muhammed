@@ -195,7 +195,7 @@ setmat(wall3, wallm)
 floor = mesh_obj('Floor', [(-3000, -3000, -900), (3000, -3000, -900), (3000, 900, -900), (-3000, 900, -900)], [(0, 1, 2, 3)], False, LAB)
 setmat(floor, pbr('FloorConcrete', 'brushed_concrete', scale=0.001, tint=(0.55, 0.6, 0.8), bump=0.2))
 ceil = mesh_obj('Ceiling', [(-3000, -3000, 2500), (-3000, 900, 2500), (3000, 900, 2500), (3000, -3000, 2500)], [(0, 1, 2, 3)], False, LAB)
-setmat(ceil, mat('CeilWhite', (0.85, 0.9, 1.0), 0.8))
+setmat(ceil, wallm)
 # background lab life: glowing panel lights on the back wall (bokeh in the macros), shelves with coloured bottles
 glow = mat('PanelGlow', (1, 1, 1), 0.5); gb = glow.node_tree.nodes['Principled BSDF']
 gb.inputs['Emission Color'].default_value = (1.0, 0.95, 0.85, 1); gb.inputs['Emission Strength'].default_value = 6
@@ -414,7 +414,7 @@ def blade(name, side):
     n = 30; Vs, Fs = [], []
     for i in range(n + 1):
         t = i / n; x = 34 * t ** 1.5
-        w = lerp(0.09, 2.4, t ** 0.9); th = lerp(0.05, 0.7, t ** 0.8)
+        w = lerp(0.09, 1.1, t ** 0.9); th = lerp(0.05, 0.6, t ** 0.8)
         y0, y1 = 0.0, w * side
         Vs += [(x, y0, -th / 2), (x, y1, -th / 2), (x, y1, th / 2), (x, y0, th / 2)]
     for i in range(n):
@@ -569,7 +569,7 @@ def lattice_tower(name, c, h=0.5, w=0.16, layers=10, rad=0.0085):
     o = link(bpy.data.objects.new(name, me)); o.location = (0, 0, ZS); o.data.materials.append(inkm)
     for p in me.polygons: p.use_smooth = True
     return o
-TWR = [V(2.7, 45.45, 0), V(3.15, 45.95, 0)]
+TWR = [V(2.9, 45.2, 0), V(3.35, 45.6, 0)]
 towers = [lattice_tower(f'LatticeTower{i}', c, h) for i, (c, h) in enumerate(zip(TWR, (0.5, 0.42)))]
 # GN reveal: delete geometry above a keyed height (Reveal input)
 def reveal_gn():
@@ -801,7 +801,7 @@ tw(b2s + 100, H_BASE + V(0, 0, 1.0), ex, V(0.3, 0.6, 0.74))
 tw(b2e, H_BASE, ex, V(0.3, 0.6, 0.74))
 # B03: hold still for the fly-through, then lower beside the hair
 b3s, b3e = B['B03']
-tw(b3s + 150, H_BASE, ex, V(0.3, 0.6, 0.74))
+tw(b3s + 168, H_BASE, ex, V(0.3, 0.6, 0.74))
 TUBE_NEAR_HAIR = V(HAIR_X - L_TUBE - 0.25, 46.0 - 0.25, ZS + 0.16)
 tw(b3s + 190, TUBE_NEAR_HAIR + V(0, 0, 0.25), ex, V(0.3, 0.6, 0.74))
 tw(b3e, TUBE_NEAR_HAIR, ex, V(0.3, 0.6, 0.74))
@@ -824,7 +824,6 @@ def bend(f, ang):
         o.modifiers['Buckle'].angle = math.radians(ang); o.keyframe_insert('modifiers["Buckle"].angle', frame=f)
 bend(1, 0); bend(b4s + 105, 0); bend(b4s + 135, 58); bend(b4s + 150, 40); bend(b4s + 160, -22); bend(b4s + 172, 14)
 bend(b4s + 184, -8); bend(b4s + 196, 4); bend(b4s + 208, 0); bend(b4s + 240, 0); bend(b4s + 290, 95); bend(b4s + 320, 60); bend(b4e - 10, 10); bend(b4e, 0)
-bend(b4e, 70)
 # B05: over the resin drop, dip, the coat climbs, withdraw, drip, UV cure straightens it
 b5s, b5e = B['B05']
 DTOP = DROP + V(0, 0, 1.05)
@@ -837,6 +836,7 @@ bend(b5s + 20, 0)
 key(COAT, 1, sca=(1, 1, 0.0001)); key(COAT, b5s + 72, sca=(1, 1, 0.0001)); key(COAT, b5s + 125, sca=(1, 1, 1.0))
 key(DRIP, 1, loc=DTOP + V(0, 0, 0.3), sca=(0.0001,) * 3)
 DRIP_T0 = b5s + 165
+vis(DRIP, 1, False)
 key(DRIP, DRIP_T0, loc=DTOP + V(0, 0, 0.9 - 0.04), sca=(0.0001,) * 3)
 key(DRIP, DRIP_T0 + 12, loc=DTOP + V(0, 0, 0.75), sca=(1, 1, 1.5))
 key(DRIP, DRIP_T0 + 24, loc=DTOP + V(0, 0, -0.02), sca=(1.2, 1.2, 0.6))
@@ -846,7 +846,20 @@ key(drop, 1, sca=(1, 1, 1)); key(drop, b5s + 70, sca=(1, 1, 1)); key(drop, b5s +
 def uv(f, e, em):
     UVL.energy = e; UVL.keyframe_insert('energy', frame=f)
     cb_.inputs['Emission Strength'].default_value = em; cb_.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
-uv(1, 0, 0); uv(b5s + 175, 0, 0); uv(b5s + 182, 5e4, 3.0); uv(b5s + 200, 3e4, 1.5); uv(b5s + 215, 0, 0)
+uv(1, 0, 0); uv(b5s + 170, 0, 0); uv(b5s + 178, 1.6e4, 0.5); uv(b5s + 200, 1.0e4, 0.35); uv(b5s + 218, 0, 0)
+LAMP_P = DTOP + V(-1.9, 1.2, 3.6)
+uvlamp = lathe('UVLamp', [(0.001, 0), (0.55, 0), (0.6, 0.1), (0.6, 1.6), (0.25, 1.9), (0.25, 4.0), (0.001, 4.0)], 32, False)
+uvlamp.location = LAMP_P
+uvlamp.rotation_euler = (DTOP + V(0, 0, 2.6) - LAMP_P).to_track_quat('-Z', 'Y').to_euler()
+setmat(uvlamp, mat('LampBody', (0.05, 0.05, 0.06), 0.35, 0.6))
+lens = lathe('UVLampLens', [(0.001, -0.02), (0.5, -0.02), (0.5, 0.03), (0.001, 0.03)], 32, False)
+lensm = mat('UVLens', (0.5, 0.3, 1.0), 0.1); lb = lensm.node_tree.nodes['Principled BSDF']
+lb.inputs['Emission Color'].default_value = (0.55, 0.15, 1.0, 1)
+for f_, e_ in ((1, 0.3), (b5s + 170, 0.3), (b5s + 178, 30.0), (b5s + 200, 20.0), (b5s + 218, 0.3)):
+    lb.inputs['Emission Strength'].default_value = e_; lb.inputs['Emission Strength'].keyframe_insert('default_value', frame=f_)
+setmat(lens, lensm); lens.parent = uvlamp
+uv_o.location = LAMP_P + (DTOP + V(0, 0, 2.6) - LAMP_P).normalized() * 0.3
+for o_ in (uvlamp, lens): vis(o_, 1, False); vis(o_, b5s + 60, True); vis(o_, b5e + 4, False)
 # B06: feed the tube base into the needle bore, glue bead, release, retract
 b6s, b6e = B['B06']
 HEAD_UP = 5.0                                     # head raised during the attach
@@ -859,7 +872,7 @@ tw(b6s + 128, NT_ATTACH + V(0, 0, INS), down, BACKV)
 tw_open(b6s + 128, 0.065); tw_open(b6s + 140, 0.8)
 tw(b6s + 150, NT_ATTACH + V(0, 0, INS) + BACKV * 0.4, down, BACKV)
 tw(b6e, NT_ATTACH + V(0, 0, INS) + BACKV * 12 + V(0, 0, 8), down, BACKV)
-key(glue, 1, sca=(0.0001,) * 3); key(glue, b6s + 112, sca=(0.0001,) * 3); key(glue, b6s + 135, sca=(1, 1, 1))
+key(glue, 1, sca=(0.0001,) * 3); key(glue, b6s + 100, sca=(0.0001,) * 3); key(glue, b6s + 112, sca=(0.35, 0.35, 0.35)); key(glue, b6s + 135, sca=(1, 1, 1))
 for o in TW_PARTS: vis(o, 1, True)
 for o in TW_PARTS: vis(o, b6e + 1, False)
 # print head: raised for the attach, lowered for printing, then the print paths
@@ -910,6 +923,9 @@ vis(NPRINT, 1, False); vis(NPRINT, b10s + 60, True)
 key(BEAD, 1, sca=(0.0001,) * 3); key(BEAD, b8e - 12, sca=(0.0001,) * 3); key(BEAD, b9s + 25, sca=(1, 1, 1))
 # ---------------------------------------------------------------- tube transform: baked from the tweezers, then the needle
 set_interp(TW, 'BEZIER'); set_interp(HEAD, 'BEZIER')
+for fc in all_fcurves(HEAD):
+    for kp in fc.keyframe_points:
+        if b9s + 30 <= kp.co[0] < b9e - 5: kp.interpolation = 'LINEAR'
 def eval_obj(o, f):
     loc = Vector(o.location); quat = Quaternion(o.rotation_quaternion) if o.rotation_mode == 'QUATERNION' else o.rotation_euler.to_quaternion()
     for fc in all_fcurves(o):
@@ -974,16 +990,19 @@ for o in list(SKIN.objects):
 # B11: flies in and lands on the slide beside the nozzle, facing the needle
 LAND = V(-6.0, 49.0, ZS + FEET_Z + 0.02)
 key(M_LIVE, b11s, loc=LAND + V(-10, 6, 11.5), rot=(math.radians(12), 0, face_x + 0.6))
+key(M_LIVE, b11s + 15, loc=LAND + V(-8.0, 5.0, 10.0), rot=(math.radians(12), 0, face_x + 0.5))
 key(M_LIVE, b11s + 35, loc=LAND + V(-5.5, 3.5, 6.5), rot=(math.radians(10), 0, face_x + 0.35))
 key(M_LIVE, b11s + 70, loc=LAND + V(-2.0, 0.6, 2.2), rot=(math.radians(6), 0, face_x + 0.15))
 key(M_LIVE, b11s + 95, loc=LAND + V(0, 0, 0.05), rot=(0, 0, face_x))
 key(M_LIVE, b11s + 105, loc=LAND, rot=(0, 0, face_x))
 key(M_LIVE, b12s + 105, loc=LAND, rot=(0, 0, face_x))
-key(M_LIVE, b12s + 125, loc=LAND + V(-1.0, -0.5, 3.0), rot=(math.radians(10), 0, face_x - 0.2))
+key(M_LIVE, b12s + 122, loc=LAND + V(-0.5, -1.0, 5.0), rot=(math.radians(12), 0, face_x - 0.2))
 key(M_LIVE, b12s + 175, loc=LAND + V(-25, -40, 60), rot=(math.radians(16), 0, face_x - 0.8))
 wings_flap(P_LIVE, b11s, b11s + 96); wings_rest(P_LIVE, b11s + 100); wings_rest(P_LIVE, b12s + 100)
 wings_flap(P_LIVE, b12s + 104, b12s + 178)
 antennae(P_LIVE, b11s, b12s + 180, 0.1, 15)
+for f_ in range(b11s + 100, b12s + 100, 16):
+    ab.scale = (1, 1, 1); ab.keyframe_insert('scale', frame=f_); ab.scale = (1.06, 1.0, 1.08); ab.keyframe_insert('scale', frame=f_ + 8)
 for o in [M_LIVE] + list(M_LIVE.children_recursive):
     if o.type == 'MESH': vis(o, b12s + 176, False)
 set_interp(M_LIVE, 'BEZIER')
@@ -996,7 +1015,7 @@ for o in ms_objs:
     if o.type == 'MESH' and o not in ms_low: vis(o, 1, True); vis(o, B['B03'][0] + 90, False)
 # dust and the objective light
 def dust(f, d): DUST.inputs['Density'].default_value = d; DUST.inputs['Density'].keyframe_insert('default_value', frame=f)
-dust(1, 0.0); dust(b1s + 140, 0.0); dust(b2s, 0.004); dust(b5e, 0.004); dust(b5e + 1, 0.0)
+dust(1, 0.0); dust(b1s + 140, 0.0); dust(b2s, 0.004); dust(b4e, 0.004); dust(b5s + 60, 0.0)
 vis(volb, 1, False); vis(volb, b1s + 140, True); vis(volb, b5e + 2, False)
 SPOT.energy = 0; SPOT.keyframe_insert('energy', frame=1); SPOT.keyframe_insert('energy', frame=b1s + 140)
 SPOT.energy = 2.0e4; SPOT.keyframe_insert('energy', frame=b2s); SPOT.keyframe_insert('energy', frame=b5e)
@@ -1044,10 +1063,13 @@ ck(b3s + 70, base - ax * 0.9, base + ax * 0.5, 30, 8)
 ck(b3s + 84, base - ax * 0.05, base + ax * 1.0, 22, 64)
 ck(b3s + 120, base + ax * 1.2, base + ax * 2.6, 22, 64)
 ck(b3s + 138, tip - ax * 0.05, tip + ax * 2.0, 22, 64)
-ck(b3s + 156, tip + ax * 0.9 + V(0, -0.3, 0.12), tip + ax * 0.2, 35, 5.6)
+ck(b3s + 146, tip + ax * 0.6 + V(0, -0.5, 0.1), tip + V(0, 1.0, 0.0), 28, 8)
+ck(b3s + 154, tip + ax * 0.4 + V(0, -1.0, 0.3), tip - ax * 0.1 + V(0, 0.2, 0), 30, 5.6)
+ck(b3s + 166, tip + ax * 0.5 + V(0, -2.0, 0.7), tip - ax * 0.6, 35, 5.6)
 bt, tt_, ax2 = tube_pts(b3e)
-ck(b3s + 196, tt_ + V(1.4, -2.4, 0.8), (tt_ + V(HAIR_X + 0.0, 46.0 - 0.2, ZS)) / 2, 50, 5.6)
-ck(b3e, tt_ + V(1.0, -1.9, 0.55), (tt_ + V(HAIR_X, 46.0 - 0.1, ZS)) / 2, 50, 5.6)
+gq = bt + ax2 * GRIP_S
+ck(b3s + 196, (gq + tt_) / 2 + V(0.6, -3.6, 1.2), (gq + tt_) / 2 + V(0.2, 0, -0.1), 35, 5.6)
+ck(b3e, (gq + tt_) / 2 + V(0.9, -3.2, 0.9), (gq + tt_) / 2 + V(0.3, 0, -0.1), 35, 5.6)
 # --- B04: low on the glass at the contact point, orbit to profile, push to the kink
 for df in (8, 22):
     bq, tq, aq = tube_pts(b4s + df); mq = (bq + tq) / 2
@@ -1066,6 +1088,7 @@ ck(b5s + 175, DTOP + V(-0.6, -3.4, 1.8), DTOP + V(0, 0, 1.5), 55, 4)
 ck(b5e, DTOP + V(-2.6, -3.0, 3.0), DTOP + V(-1.0, 0, 3.0), 50, 4)
 # --- B06: low looking up at the needle tip joint, slow orbit
 NT = NT_ATTACH
+ck(b6s + 8, NT + V(-3.8, -4.4, -3.6), NT + V(0, 0, -1.2), 40, 4)
 ck(b6s + 30, NT + V(-3.2, -3.6, -3.0), NT + V(0, 0, -1.5), 45, 4)
 ck(b6s + 100, NT + V(-1.8, -3.0, -2.0), NT + V(0, 0, -0.9), 50, 4)
 ck(b6s + 150, NT + V(0.4, -2.6, -1.0), NT + V(0, 0, -0.4), 60, 4)
@@ -1109,13 +1132,13 @@ for k, f in enumerate(range(b10s + 30, b10s + 200, 30)):
     t = (f - b10s - 20) / 180; a = math.radians(lerp(-60, 40, t))
     ck(f, T0 + V(1.1 * math.cos(a) - 0.2, 1.1 * math.sin(a) - 0.9, ZS + lerp(0.35, 0.75, t)), T0 + V(0.1, 0.1, ZS + lerp(0.2, 0.45, t)), 40, 4)
 ck(b10s + 270, T0 + V(-0.7, -2.3, ZS + 0.9), T0 + V(0.9, 0.3, ZS + 0.4), 35, 5.6)
-ck(b10e, T0 + V(-1.1, -3.1, ZS + 1.3), T0 + V(1.2, 0.3, ZS + 0.55), 35, 5.6)
+ck(b10e - 20, T0 + V(-1.4, -3.4, ZS + 1.5), T0 + V(1.1, 0.3, ZS + 0.65), 35, 5.6)
 # --- B11: arc around the landing mosquito and the nozzle
-ck(b11s, LAND + V(-8.0, -6.0, 11.0), LAND + V(-10.0, 6.0, 11.5), 40, 5.6)
+ck(b11s + 15, LAND + V(-7.0, -7.5, 10.0), LAND + V(-8.0, 5.0, 10.0), 40, 5.6)
 ck(b11s + 35, LAND + V(-4.0, -8.0, 7.0), LAND + V(-5.5, 3.5, 6.5), 40, 5.6)
 ck(b11s + 70, LAND + V(1.0, -8.0, 3.0), LAND + V(-1.5, 0.6, 2.0), 40, 5.6)
 ck(b11s + 110, V(-4.2, 38.0, ZS + 3.0), V(-3.4, 47.6, ZS + 1.1), 28, 5.6)
-ck(b11e, V(-1.0, 37.8, ZS + 2.6), V(-3.0, 47.4, ZS + 1.0), 28, 5.6)
+ck(b11e, V(0.8, 38.6, ZS + 1.9), V(-3.0, 47.4, ZS + 1.0), 28, 5.6)
 # --- B12: pull up and back to the lab wide; logo readable at the end
 steps = 10
 for k in range(steps + 1):
