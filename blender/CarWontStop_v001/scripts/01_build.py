@@ -249,9 +249,9 @@ bv = ph.modifiers.new("bev", 'BEVEL'); bv.width = 0.008; bv.segments = 4
 ph.data.materials.append(mat("M_PhoneBody", (0.03, 0.035, 0.05), rough=0.3, metal=0.4))
 bpy.ops.mesh.primitive_plane_add(size=1); scr = bpy.context.active_object; scr.name = "PhoneScreen"
 scr.scale = (0.062, 0.135, 1); bpy.ops.object.transform_apply(scale=True); scr.location = (0, 0, 0.0047)
-scr.data.materials.append(emis("M_PhoneScreen", (0.55, 0.8, 1.0), 6.0)); scr.parent = ph
+scr.data.materials.append(emis("M_PhoneScreen", (0.55, 0.8, 1.0), 2.5)); scr.parent = ph
 bpy.ops.object.light_add(type='AREA', location=(0, 0, 0.03)); pl = bpy.context.active_object; pl.name = "L_PhoneGlow"
-pl.data.energy = 1.2; pl.data.color = (0.55, 0.78, 1.0); pl.data.size = 0.08; pl.parent = ph; pl.rotation_euler = (math.pi, 0, 0)
+pl.data.energy = 0.3; pl.data.color = (0.55, 0.78, 1.0); pl.data.size = 0.08; pl.parent = ph; pl.rotation_euler = (math.pi, 0, 0)
 for o_ in (ph, scr, pl): to_col(o_, C_CAR)
 
 # headlight beams + interior fill (soft, cool, keeps the faces readable at night)

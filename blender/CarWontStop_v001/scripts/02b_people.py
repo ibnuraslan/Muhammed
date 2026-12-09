@@ -79,14 +79,29 @@ def pad_frame(f):
     pts = [M @ v.co for v in me.vertices]; c = sum(pts, Vector()) / len(pts)
     nrm = (M.to_3x3() @ Matrix.Rotation(math.radians(-62), 3, 'X') @ Vector((0, -1, 0))).normalized()
     return c, nrm
-def mark_right_foot(f):
+def mark_right_foot(f, extra=0.0):
     c, nrm = pad_frame(f)
     # sole on the pad: the ankle sits behind and above the ball of the foot; pitch follows the pad
     ang = math.degrees(math.atan2(nrm.z, -nrm.y))            # pad face tilt from vertical
-    ankle = c + nrm * 0.045 + Vector((0.0, -0.10, 0.075))
+    ankle = c + nrm * (0.045 - extra) + Vector((0.0, -0.10, 0.075))
     key_foot_m(CTRL["Mark"], "R", f, ankle, pitch=-(ang - 10.0))
-for f in list(range(1, FRAME_END + 1, 3)) + [FRAME_END]:
-    mark_right_foot(f)
+SHOE = [c for c in MARK.children if c.type == 'MESH' and "shoes" in c.name.lower()][0]
+FOOT_FIX = {}
+def snap_foot(f):
+    c, nrm = pad_frame(f)
+    off = FOOT_FIX.get("off", 0.0)
+    for it in range(2):
+        mark_right_foot(f, extra=off); fs(f)
+        pts = eval_points(SHOE)
+        near = [p for _, p, _ in pts if (p - c).length < 0.10]
+        if not near: break
+        d = min((p - c).dot(nrm) for p in near)
+        off += d - 0.004
+    FOOT_FIX["off"] = off
+    return off
+for f in list(range(1, FRAME_END + 1, 6)) + [FRAME_END]:
+    snap_foot(f)
+log("brake foot offset", round(FOOT_FIX.get("off", 0), 4))
 
 SW = O["SteeringWheel"]
 WC = Vector(sc["WHEEL_C"])
@@ -188,14 +203,14 @@ for f, kw in ((1, dict(brow=0.7, jaw=0.15)), (A3, dict(brow=1.0, jaw=0.3)), (A6,
 blinks(WIFE, [150, 420, 700, 1100, 1500, 1900, 2250])
 
 # --- Daughter: rear centre, hands on her knees, scared; leans forward and grabs her mother's hand at 'hold on' (B9)
-body_track("Daughter", 1, END, pchip([(1, 2.0), (A4, 4.0), (A8, 6.0), (A9, 8.0), (A9 + 50, 18.0), (END, 18.0)]), twistf=pchip([(1, 0.0), (A9, 0.0), (A9 + 50, -6.0), (END, -6.0)]), step=8, ph=2.0)
+body_track("Daughter", 1, END, pchip([(1, 2.0), (A4, 4.0), (A8, 6.0), (A9, 8.0), (A9 + 50, 10.0), (END, 10.0)]), twistf=pchip([(1, 0.0), (A9, 0.0), (A9 + 50, -6.0), (END, -6.0)]), step=8, ph=2.0)
 for f in sorted(set(list(range(1, END, 40)) + [END])):
     fs(f)
     for s in "LR":
         if s == "R" and f > A9: continue
         surface_hand(CTRL["Daughter"], s, f, thigh_point(DAUG, s, f, 0.7), Vector((0, 1, -0.2)), pose="relaxed", normal=(0, 0, -1),
                      pole=Wh(DAUG, "upperarm01." + s) + Vector((0.25 * (1 if s == "L" else -1) * -1, -0.2, -0.3)))
-for f, yw, pt in ((1, 10, 0), (A3, 0, 10), (A4, 35, 0), (A6, 0, -2), (A8, 30, 0), (A9, 0, 4), (END, 0, 6)):
+for f, yw, pt in ((1, 10, 0), (A3, 0, 10), (A4, 35, 0), (A6, 0, -2), (A8, 30, 0), (A9, 0, -6), (A9 + 20, 0, -14), (END, 0, -12)):
     key_head(CTRL["Daughter"], f, yw, pt)
 for f, kw in ((1, dict(brow=0.8, jaw=0.1)), (A4, dict(brow=1.0, jaw=0.25)), (A9, dict(brow=1.0, jaw=0.35)), (END, dict(brow=1.0, jaw=0.3))):
     key_face(DAUG, f, **kw)
@@ -227,27 +242,27 @@ for f, kw in ((1, dict(brow=0.4, jaw=0.2)), (A4, dict(brow=-0.6, jaw=0.75)), (A4
     key_face(BRO, f, **kw)
 blinks(BRO, [200, 520, 900, 1250, 1700, 2100, 2450])
 # --- B9 'hold on': the wife reaches back between the front seats, palm up; the daughter's hand closes over it
-GRAB = Vector((0.08, -0.30, 0.84))
+GRAB = Vector((0.03, -0.30, 1.19))
 GA = A9 + 18                     # the hands meet here
 for f, u in ((A9, 0.0), (A9 + 10, 0.55), (GA, 1.0)):
     fs(f)
     sh = Wh(WIFE, "upperarm01.L"); start = thigh_point(WIFE, "L", f)
     P_ = start.lerp(GRAB + Vector((0, 0, 0.05 * (1 - u))), u)
     if u < 1.0:
-        surface_hand(CTRL["Wife"], "L", f, P_, Vector((0, -1, -0.3)), pose="relaxed", normal=(0, 0, 1), pole=sh + Vector((-0.25, 0.05, -0.30)))
+        surface_hand(CTRL["Wife"], "L", f, P_ + Vector((0, 0, 0.25 * math.sin(math.pi * u))), Vector((0, -1, -0.3)), pose="relaxed", normal=(0, 0, -1), pole=sh + Vector((-0.10, -0.05, 0.35)))
 for f in sorted(set(list(range(GA, END, 24)) + [END])):
     fs(f)
     jit = Vector((0.004 * math.sin(f * 0.7), 0.003 * math.sin(f * 1.1), 0.004 * math.sin(f * 0.9)))
     G = GRAB + jit
     # wife: palm up, fingers pointing back toward the daughter
-    surface_hand(CTRL["Wife"], "L", f, G, Vector((0.15, -1, 0)), pose="cup_hold", normal=(0, 0, 1),
-                 pole=Wh(WIFE, "upperarm01.L") + Vector((-0.25, 0.05, -0.30)), skin=0.012)
+    surface_hand(CTRL["Wife"], "L", f, G, Vector((0.1, -1, -0.25)), pose="cup_hold", normal=(0, 0, -1),
+                 pole=Wh(WIFE, "upperarm01.L") + Vector((-0.10, -0.05, 0.35)), skin=0.012)
     # daughter: palm down onto the wife's palm, fingers forward, curled round the edge of her mother's hand
-    surface_hand(CTRL["Daughter"], "R", f, G + Vector((0, 0, 0.026)), Vector((-0.1, 1, -0.15)), pose="wrap_grip", normal=(0, 0, -1),
-                 pole=Wh(DAUG, "upperarm01.R") + Vector((0.30, -0.10, -0.30)), skin=0.012)
+    surface_hand(CTRL["Daughter"], "R", f, G - Vector((0, 0, 0.026)), Vector((-0.1, 1, 0.3)), pose="wrap_grip", normal=(0, 0, 1),
+                 pole=Wh(DAUG, "upperarm01.R") + Vector((0.30, -0.10, -0.35)), skin=0.012)
 for f, u in ((A9, 0.0), (A9 + 10, 0.6)):
     fs(f)
-    st = thigh_point(DAUG, "R", f, 0.7); P_ = st.lerp(GRAB + Vector((0, 0, 0.06)), u)
+    st = thigh_point(DAUG, "R", f, 0.7); P_ = st.lerp(GRAB - Vector((0, 0, 0.06)), u)
     surface_hand(CTRL["Daughter"], "R", f, P_, Vector((0, 1, -0.2)), pose="relaxed", normal=(0, 0, -1),
                  pole=Wh(DAUG, "upperarm01.R") + Vector((0.30, -0.10, -0.30)))
 for r in RIGS:
