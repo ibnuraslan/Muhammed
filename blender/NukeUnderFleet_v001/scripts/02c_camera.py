@@ -1,0 +1,74 @@
+# NukeUnderFleet v001 stage B part 2 (exec'd by 02_animate.py): the ONE camera.
+# Keys are (frame, position, target, lens); position, target and lens are PCHIP-interpolated per component (monotone,
+# no overshoot), then the camera is baked every frame with a level horizon (world-up look-at, no roll).
+def P(*v): return Vector(v)
+def bomb_at(f): return P(CT.x, CT.y, bomb_z(f) + 0.2)
+def head_of(rig, f):
+    sc.frame_set(f); return (rig.matrix_world @ rig.pose.bones["head"].head + rig.matrix_world @ rig.pose.bones["head"].tail) / 2
+S2R = O["Sailor2"]
+CAMK = [
+    # B1 under water: the caisson drops past the lens into the blue, then the camera looks up the cable at the hull
+    (1,        lambda: P(4.0, -10.4, -8.6),   lambda: bomb_at(1) + P(0, 0, 0.4),  24),
+    (60,       lambda: P(4.5, -11.1, -11.2),  lambda: bomb_at(60),               24),
+    (150,      lambda: P(5.0, -11.8, -14.8),  lambda: bomb_at(150),              27),
+    (B[1] - 15, lambda: P(5.2, -12.2, -16.6), lambda: bomb_at(B[1] - 15) + P(0, 0, 1.5), 27),
+    # B2: up the cable, through the surface beside LSM-60's hull number, over the rail, looking aft along the well
+    (B[1] + 25, lambda: P(5.0, -12.0, -15.0), lambda: P(1.4, -5.2, -1.0),    20),
+    (B[1] + 72, lambda: P(5.6, -12.6, -2.2),  lambda: P(10.0, -5.2, 1.2),    21),
+    (B[1] + 86, lambda: P(6.2, -13.0, 1.7),   lambda: P(17.0, -5.2, 1.9),    23),
+    (B[1] + 130, lambda: P(10.0, -9.2, 5.8),  lambda: P(8.0, 0.0, 2.4),      24),
+    (B[2],     lambda: P(12.6, -1.6, 5.0),    lambda: P(0.0, 0.8, 1.8),      26),
+    # B3: the crate (logo) and the sailors walking toward the camera; Sailor2 looks up; crane up to the boat; the fleet
+    (B[2] + 70, lambda: P(11.0, -0.4, 3.9),   lambda: P(1.8, 1.6, 1.9),      30),
+    (B[2] + 140, lambda: P(9.8, 0.2, 3.5),    lambda: head_of(S2R, B[2] + 140), 32),
+    (B[2] + 205, lambda: P(10.2, -0.6, 7.2),  lambda: P(30.0, 10.0, 0.0),    28),
+    (B[2] + 260, lambda: P(8.0, -6.0, 20.0),  lambda: P(42.0, 26.0, 0.0),    26),
+    (B[3],     lambda: P(-60.0, -170.0, 160.0), lambda: P(10.0, 20.0, 0.0),  24),
+    # B4: the dive to the water line, 300 m out on a long lens; "detonated it": the flash
+    (B[3] + 76, lambda: P(-260.0, -90.0, 60.0), lambda: P(0.0, 0.0, 10.0),   35),
+    (B[3] + 136, lambda: P(-300.0, -40.0, 8.0), lambda: P(0.0, 0.0, 8.0),    85),
+    # B5: the dome lifts LSM-60 (slow orbit), the column bursts, LSM-60 is torn apart; pull far back and up
+    (B[4],     lambda: P(-305.0, -20.0, 9.0),  lambda: P(0.0, 0.0, 14.0),     80),
+    (B[4] + 116, lambda: P(-315.0, 20.0, 12.0), lambda: P(0.0, 0.0, 48.0),   58),
+    (LSMW,     lambda: P(-470.0, 80.0, 24.0),  lambda: P(0.0, 0.0, 110.0),    28),
+    (PULV - 54, lambda: P(-820.0, 300.0, 70.0), lambda: P(0.0, 0.0, 260.0),   24),
+    (B[5],     lambda: P(-1300.0, 650.0, 200.0), lambda: P(0.0, 0.0, 520.0),  24),
+    # B6: down toward the destroyer going under, the column and the rolling surge behind it (camera stays outside)
+    (B[5] + 81, lambda: P(-900.0, 520.0, 90.0), lambda: P(-170.0, 195.0, 20.0), 40),
+    (B[6],     lambda: P(-720.0, 450.0, 60.0), lambda: P(-170.0, 195.0, 10.0), 50),
+    # B7: the green base surge rolls over the carrier (camera above and outside it); rise over the glowing survivors
+    (B[6] + 91, lambda: P(-880.0, 600.0, 170.0), lambda: P(-560.0, 330.0, 10.0), 35),
+    (B[6] + 181, lambda: P(-800.0, 500.0, 150.0), lambda: P(-600.0, 330.0, 10.0), 32),
+    (B[6] + 291, lambda: P(-900.0, 560.0, 160.0), lambda: P(-560.0, 330.0, 5.0), 30),
+    (B[7],     lambda: P(-1150.0, 700.0, 230.0), lambda: P(-300.0, 0.0, 20.0), 26),
+    # B8: the clouds have thinned; down along the battered, listing carrier
+    (B[7] + 96, lambda: P(-880.0, 380.0, 90.0), lambda: P(-560.0, 330.0, 5.0),  32),
+    (B[7] + 176, lambda: P(-760.0, 190.0, 30.0), lambda: P(-560.0, 330.0, 5.0), 35),
+    (B[8],     lambda: P(-640.0, 120.0, 40.0), lambda: P(-300.0, 0.0, 10.0),   34),
+    # B9: the push toward the empty water where LSM-60 was
+    (B[8] + 131, lambda: P(-300.0, 60.0, 90.0), lambda: P(20.0, -10.0, 0.0),  38),
+    (END,      lambda: P(-120.0, 25.0, 55.0),  lambda: P(30.0, -18.0, 0.0),   40),
+]
+KF = [(k[0], k[1](), k[2](), k[3]) for k in CAMK]
+CAMK_F = [k[0] for k in KF]
+assert CAMK_F == sorted(CAMK_F), CAMK_F
+def vp(keys):
+    fx = pchip([(k[0], k[1].x) for k in keys]); fy = pchip([(k[0], k[1].y) for k in keys]); fz = pchip([(k[0], k[1].z) for k in keys])
+    return lambda f: Vector((fx(f), fy(f), fz(f)))
+CPOS = vp([(k[0], k[1]) for k in KF]); CTGT = vp([(k[0], k[2]) for k in KF]); CLENS = pchip([(k[0], float(k[3])) for k in KF])
+cam_data = bpy.data.cameras.new("CAM_Film"); cam = bpy.data.objects.new("CAM_Film", cam_data)
+bpy.data.collections["ENV"].objects.link(cam); sc.camera = cam
+cam_data.sensor_fit = 'AUTO'; cam_data.sensor_width = 36.0; cam_data.clip_start = 0.05; cam_data.clip_end = 20000.0
+cam_data.dof.use_dof = False
+cam.rotation_mode = 'QUATERNION'
+prev_q = None
+for f in range(1, END + 1):
+    p = CPOS(f); t_ = CTGT(f)
+    d = (t_ - p).normalized()
+    q = d.to_track_quat('-Z', 'Y')
+    if prev_q is not None and prev_q.dot(q) < 0: q = -q
+    prev_q = q
+    cam.location = p; cam.rotation_quaternion = q; cam_data.lens = CLENS(f)
+    cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_quaternion", frame=f); cam_data.keyframe_insert("lens", frame=f)
+sc["CAMK"] = CAMK_F
+log("CAMERA baked", len(KF), "keys")
