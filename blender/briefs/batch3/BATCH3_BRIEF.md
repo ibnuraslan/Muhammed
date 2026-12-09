@@ -100,3 +100,13 @@ Scene plan direction:
 - END: the girl in a clean room in normal clothes, sitting at a table... then she tilts her head and sniffs like a dog. Hold, then a slow push-in.
 - Dogs: use proper rigged dog models (CC0/CC-BY, credited), never stretched cubes.
 - Logo: on the rescue van door.
+
+## QUALITY BAR (client, added after start; this overrides "good enough")
+The competitor reference films (`C*_reference_1fps.jpg`, e.g. C05, C10, C23, C25, C33) are the bar, and the client says their quality is "insane". Match or beat them:
+- **Macro close-ups dominate**: eyes, hands, objects filling the frame with shallow depth of field (f/1.4–2.8 DOF), and only short wide shots for geography.
+- **Skin**: subsurface scattering, pores and roughness variation; wet eyes with a specular highlight. No plastic or waxy skin.
+- **Materials**: real PBR (Poly Haven / ambientCG CC0) for wood, metal, water, fabric. No flat colours.
+- **Lighting**: a motivated key, a strong rim light and a coloured fill; volumetrics where natural (dust, underwater shafts, smoke).
+- **Motion**: every shot moves, with no static frames, motion blur ON, and speed-ramps on impacts.
+- Self-QC compares your frames side by side with the reference sheet at the same beat. If ours looks cheaper, fix it before reporting.
+Deadline target: a scene plan within ~45 min of start, a first full preview as fast as possible after that. Speed matters, but never at the cost of the hands, contact and clothing rules.
