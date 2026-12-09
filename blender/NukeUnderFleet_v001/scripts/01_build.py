@@ -189,8 +189,8 @@ def gn_water():
     ring = M('MULTIPLY', M('MULTIPLY', env_, cs), rL.outputs["Y"])
     # ending: settling concentric ripples (radius sL.x, amp sL.y), a train of 4 rings behind the front
     d2 = M('SUBTRACT', r, sL.outputs["X"])
-    env2 = M('MULTIPLY', M('LESS_THAN', d2, 0.0), M('EXPONENT', M('MULTIPLY', M('MINIMUM', d2, 0.0), 0.045)))
-    rip = M('MULTIPLY', M('MULTIPLY', env2, M('SINE', M('MULTIPLY', d2, 0.55))), sL.outputs["Y"])
+    env2 = M('MULTIPLY', M('LESS_THAN', d2, 0.0), M('EXPONENT', M('MULTIPLY', M('MINIMUM', d2, 0.0), 0.009)))
+    rip = M('MULTIPLY', M('MULTIPLY', env2, M('SINE', M('MULTIPLY', d2, 0.3))), sL.outputs["Y"])
     # under the dome base the water rises with the dome (keeps the dome seated, no gap)
     dr = M('MAXIMUM', dS.outputs["X"], 0.001)
     under = M('MULTIPLY', M('MAXIMUM', M('SUBTRACT', 1.0, M('DIVIDE', r, M('MULTIPLY', dr, 1.25))), 0.0), M('MULTIPLY', dS.outputs["Z"], 0.25))
@@ -624,13 +624,26 @@ add_fog(WB.data.materials[0]) if WB.data.materials else None
 
 # ================================================================== FX meshes (keyed in stage B)
 M_SPRAY = bpy.data.materials.new("M_Spray"); M_SPRAY.use_nodes = True
-def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, name_green="SPRAY_GREEN"):
+def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, name_green="SPRAY_GREEN", low=(0.62, 0.70, 0.76),
+              under=(0.50, 0.50, 0.55), under_amt=0.5):
     nt, out = nodes_clear(m); N, L = nt.nodes, nt.links
     df = N.new("ShaderNodeBsdfDiffuse"); df.inputs["Color"].default_value = (*col, 1)
     tl = N.new("ShaderNodeBsdfTranslucent"); tl.inputs["Color"].default_value = (*col, 1)
     em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*shadow, 1); em.inputs["Strength"].default_value = emit
     gr = N.new("ShaderNodeMix"); gr.data_type = 'RGBA'; gr.name = name_green; gr.inputs["Factor"].default_value = 0.0
-    gr.inputs["A"].default_value = (*col, 1); gr.inputs["B"].default_value = (0.55, 0.90, 0.35, 1)
+    gr.inputs["B"].default_value = (0.55, 0.90, 0.35, 1)
+    geo_ = N.new("ShaderNodeNewGeometry"); sz_ = N.new("ShaderNodeSeparateXYZ"); L.new(geo_.outputs["Position"], sz_.inputs[0])
+    nz_ = N.new("ShaderNodeSeparateXYZ"); L.new(geo_.outputs["Normal"], nz_.inputs[0])
+    hz = N.new("ShaderNodeMapRange"); hz.inputs["From Min"].default_value = 0.0; hz.inputs["From Max"].default_value = 260.0
+    L.new(sz_.outputs["Z"], hz.inputs["Value"])
+    hr = N.new("ShaderNodeValToRGB"); hr.color_ramp.elements[0].color = (*low, 1); hr.color_ramp.elements[1].color = (*col, 1)
+    L.new(hz.outputs[0], hr.inputs[0])
+    dn = N.new("ShaderNodeMapRange"); dn.inputs["From Min"].default_value = -0.7; dn.inputs["From Max"].default_value = 0.2
+    dn.inputs["To Min"].default_value = 1.0; dn.inputs["To Max"].default_value = 0.0; L.new(nz_.outputs["Z"], dn.inputs["Value"])
+    dm_ = N.new("ShaderNodeMath"); dm_.operation = 'MULTIPLY'; dm_.inputs[1].default_value = under_amt; L.new(dn.outputs[0], dm_.inputs[0])
+    um = N.new("ShaderNodeMix"); um.data_type = 'RGBA'; L.new(dm_.outputs[0], um.inputs["Factor"]); L.new(hr.outputs["Color"], um.inputs["A"])
+    um.inputs["B"].default_value = (*under, 1)
+    L.new(um.outputs["Result"], gr.inputs["A"])
     L.new(gr.outputs["Result"], df.inputs["Color"]); L.new(gr.outputs["Result"], tl.inputs["Color"])
     a1 = N.new("ShaderNodeMixShader"); a1.inputs[0].default_value = 0.25; L.new(df.outputs[0], a1.inputs[1]); L.new(tl.outputs[0], a1.inputs[2])
     a2 = N.new("ShaderNodeAddShader"); L.new(a1.outputs[0], a2.inputs[0]); L.new(em.outputs[0], a2.inputs[1])
@@ -642,7 +655,8 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     L.new(a3.outputs[0], out.inputs["Surface"])
     return m
 cloud_mat(M_SPRAY)
-M_CAPMAT = cloud_mat(bpy.data.materials.new("M_CapCloud"), col=(0.95, 0.93, 0.92), shadow=(0.55, 0.5, 0.55), emit=0.3)
+M_CAPMAT = cloud_mat(bpy.data.materials.new("M_CapCloud"), col=(0.97, 0.95, 0.93), shadow=(0.55, 0.5, 0.55), emit=0.3, low=(0.90, 0.88, 0.86),
+                     under=(0.42, 0.36, 0.33), under_amt=0.85)
 M_SURGE = cloud_mat(bpy.data.materials.new("M_Surge"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3)
 M_DOME = cloud_mat(bpy.data.materials.new("M_Dome"), col=(0.92, 0.96, 0.98), shadow=(0.45, 0.62, 0.70), emit=0.25, name_green="DOME_GREEN")
 M_GLOW = mat("M_FlashCore", (1, 1, 1), emit=((0.85, 0.97, 1.0), 40.0)); add_fog(M_GLOW)
@@ -715,7 +729,7 @@ def gn_cloud(name, kind, m, count, seed):
         hz = M('MULTIPLY', h, M('SUBTRACT', 1.0, M('MULTIPLY', fall, M('ADD', 0.55, M('MULTIPLY', u4, 0.4)))))
         rr = M('MULTIPLY', rr, M('ADD', 1.0, M('MULTIPLY', fall, 0.9)))
         x = M('MULTIPLY', M('COSINE', ang), rr); y = M('MULTIPLY', M('SINE', ang), rr); z = hz
-        size = M('MULTIPLY', R0, M('ADD', 0.16, M('MULTIPLY', u4, 0.26)))
+        size = M('MULTIPLY', R0, M('ADD', 0.10, M('MULTIPLY', M('POWER', u4, 2.0), 0.22)))
     elif kind == 'cap':
         cl, cs = oinfo(FX_CAP); CZ, CR = cl.outputs["Z"], cs.outputs["X"]
         el = M('MULTIPLY', M('POWER', u2, 0.6), 1.45)                    # elevation 0..83 deg
@@ -723,13 +737,13 @@ def gn_cloud(name, kind, m, count, seed):
         x = M('MULTIPLY', M('MULTIPLY', M('COSINE', ang), M('COSINE', el)), rr)
         y = M('MULTIPLY', M('MULTIPLY', M('SINE', ang), M('COSINE', el)), rr)
         z = M('ADD', M('MULTIPLY', M('MULTIPLY', M('SINE', el), rr), 0.62), M('MULTIPLY', CZ, M('SUBTRACT', 1.0, M('MULTIPLY', fall, 0.45))))
-        size = M('MULTIPLY', CR, M('ADD', 0.13, M('MULTIPLY', u4, 0.2)))
+        size = M('MULTIPLY', CR, M('ADD', 0.08, M('MULTIPLY', M('POWER', u4, 2.0), 0.17)))
     elif kind == 'surge':
         sl, ss = oinfo(FX_SURGE); SR, SH = ss.outputs["X"], ss.outputs["Z"]
-        rr = M('MULTIPLY', SR, M('ADD', 0.55, M('MULTIPLY', M('POWER', u3, 0.5), 0.5)))
+        rr = M('MULTIPLY', SR, M('ADD', 0.78, M('MULTIPLY', M('POWER', u3, 0.6), 0.27)))
         x = M('MULTIPLY', M('COSINE', ang), rr); y = M('MULTIPLY', M('SINE', ang), rr)
         z = M('MULTIPLY', SH, M('MULTIPLY', u2, 0.55))
-        size = M('MULTIPLY', SH, M('ADD', 0.30, M('MULTIPLY', u4, 0.45)))
+        size = M('MULTIPLY', SH, M('ADD', 0.22, M('MULTIPLY', M('POWER', u4, 2.0), 0.42)))
     else:  # spray jets
         sl, ss = oinfo(FX_SPRAY); SL = ss.outputs["X"]
         _, cs = oinfo(FX_COL); R0 = cs.outputs["X"]
@@ -740,7 +754,7 @@ def gn_cloud(name, kind, m, count, seed):
         zz = M('MULTIPLY', M('MULTIPLY', SL, t_), M('SINE', el))
         z = M('SUBTRACT', zz, M('MULTIPLY', M('MULTIPLY', t_, t_), M('MULTIPLY', SL, 0.45)))
         z = M('MAXIMUM', z, 0.0)
-        size = M('MULTIPLY', M('ADD', 4.0, M('MULTIPLY', SL, 0.025)), M('ADD', 0.5, M('MULTIPLY', u4, 0.8)))
+        size = M('MULTIPLY', M('ADD', 2.0, M('MULTIPLY', SL, 0.012)), M('ADD', 0.4, M('MULTIPLY', u4, 0.6)))
     fl2, _ = oinfo(FX_FALL); dis = fl2.outputs["Y"]
     u5 = rnd(seed + 5)
     keep = M('MAXIMUM', M('MINIMUM', M('MULTIPLY', M('SUBTRACT', M('ADD', u5, 0.25), M('MULTIPLY', dis, 1.25)), 4.0), 1.0), 0.0)
@@ -749,19 +763,53 @@ def gn_cloud(name, kind, m, count, seed):
     sp_ = N.new("GeometryNodeSetPosition"); L.new(mp.outputs[0], sp_.inputs["Geometry"]); L.new(cxyz.outputs[0], sp_.inputs["Position"])
     oi = N.new("GeometryNodeObjectInfo"); oi.inputs["Object"].default_value = PUFF
     inst = N.new("GeometryNodeInstanceOnPoints"); L.new(sp_.outputs[0], inst.inputs["Points"]); L.new(oi.outputs["Geometry"], inst.inputs["Instance"])
-    L.new(size, inst.inputs["Scale"])
-    rv = N.new("FunctionNodeRandomValue"); rv.data_type = 'FLOAT_VECTOR'; rv.inputs["Max"].default_value = (6.3, 6.3, 6.3)
-    rv.inputs["Seed"].default_value = seed + 9; L.new(rv.outputs[0], inst.inputs["Rotation"])
+    if kind == 'spray':
+        dvx = N.new("ShaderNodeCombineXYZ"); L.new(M('MULTIPLY', M('COSINE', ang), M('COSINE', el)), dvx.inputs["X"])
+        L.new(M('MULTIPLY', M('SINE', ang), M('COSINE', el)), dvx.inputs["Y"]); L.new(M('SINE', el), dvx.inputs["Z"])
+        al = N.new("FunctionNodeAlignEulerToVector"); al.axis = 'Z'; L.new(dvx.outputs[0], al.inputs["Vector"])
+        L.new(al.outputs[0], inst.inputs["Rotation"])
+        scv = N.new("ShaderNodeCombineXYZ"); L.new(size, scv.inputs["X"]); L.new(size, scv.inputs["Y"]); L.new(M('MULTIPLY', size, 1.9), scv.inputs["Z"])
+        L.new(scv.outputs[0], inst.inputs["Scale"])
+    else:
+        L.new(size, inst.inputs["Scale"])
+        rv = N.new("FunctionNodeRandomValue"); rv.data_type = 'FLOAT_VECTOR'; rv.inputs["Max"].default_value = (6.3, 6.3, 6.3)
+        rv.inputs["Seed"].default_value = seed + 9; L.new(rv.outputs[0], inst.inputs["Rotation"])
     # hide everything while the driver scale is ~0 (nothing pops: the keyed scales grow from 0)
     sm = N.new("GeometryNodeSetMaterial"); sm.inputs["Material"].default_value = m; L.new(inst.outputs[0], sm.inputs["Geometry"])
     L.new(sm.outputs[0], go.inputs[0])
     o = bpy.data.objects.new(name, bpy.data.meshes.new(name)); C_FX.objects.link(o)
     md = o.modifiers.new("GN", 'NODES'); md.node_group = g
     return o
-COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 5200, 11)
-CAP = gn_cloud("FX_CapCloud", 'cap', M_CAPMAT, 2600, 21)
-SURGE = gn_cloud("FX_SurgeCloud", 'surge', M_SURGE, 3400, 31)
-SPRAY = gn_cloud("FX_SprayJets", 'spray', M_SPRAY, 1600, 41)
+COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 11000, 11)
+CAP = gn_cloud("FX_CapCloud", 'cap', M_CAPMAT, 6000, 21)
+SURGE = gn_cloud("FX_SurgeCloud", 'surge', M_SURGE, 12000, 31)
+def gn_surge_body():
+    g = bpy.data.node_groups.new("GN_SurgeBody", 'GeometryNodeTree')
+    g.interface.new_socket("Geometry", in_out='INPUT', socket_type='NodeSocketGeometry')
+    g.interface.new_socket("Geometry", in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    N, L = g.nodes, g.links; go = N.new("NodeGroupOutput")
+    oi = N.new("GeometryNodeObjectInfo"); oi.inputs["Object"].default_value = FX_SURGE; oi.transform_space = 'ORIGINAL'
+    ss = N.new("ShaderNodeSeparateXYZ"); L.new(oi.outputs["Scale"], ss.inputs[0])
+    cc = N.new("GeometryNodeCurvePrimitiveCircle"); cc.inputs["Resolution"].default_value = 400
+    r_ = N.new("ShaderNodeMath"); r_.operation = 'MULTIPLY'; r_.inputs[1].default_value = 0.88; L.new(ss.outputs["X"], r_.inputs[0]); L.new(r_.outputs[0], cc.inputs["Radius"])
+    pc = N.new("GeometryNodeCurvePrimitiveCircle"); pc.inputs["Resolution"].default_value = 24
+    pr = N.new("ShaderNodeMath"); pr.operation = 'MULTIPLY'; pr.inputs[1].default_value = 1.3; L.new(ss.outputs["Z"], pr.inputs[0]); L.new(pr.outputs[0], pc.inputs["Radius"])
+    cm = N.new("GeometryNodeCurveToMesh"); L.new(cc.outputs[0], cm.inputs["Curve"]); L.new(pc.outputs[0], cm.inputs["Profile Curve"])
+    pos = N.new("GeometryNodeInputPosition"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.02; nz.inputs["Detail"].default_value = 6
+    L.new(pos.outputs[0], nz.inputs["Vector"])
+    nrm = N.new("GeometryNodeInputNormal")
+    sub = N.new("ShaderNodeMath"); sub.operation = 'SUBTRACT'; sub.inputs[1].default_value = 0.4; L.new(nz.outputs["Fac"], sub.inputs[0])
+    am = N.new("ShaderNodeMath"); am.operation = 'MULTIPLY'; L.new(sub.outputs[0], am.inputs[0]); L.new(pr.outputs[0], am.inputs[1])
+    vs = N.new("ShaderNodeVectorMath"); vs.operation = 'SCALE'; L.new(nrm.outputs[0], vs.inputs[0]); L.new(am.outputs[0], vs.inputs["Scale"])
+    sp = N.new("GeometryNodeSetPosition"); L.new(cm.outputs[0], sp.inputs["Geometry"]); L.new(vs.outputs[0], sp.inputs["Offset"])
+    sm = N.new("GeometryNodeSetMaterial"); sm.inputs["Material"].default_value = M_SURGE; L.new(sp.outputs[0], sm.inputs["Geometry"])
+    ssm = N.new("GeometryNodeSetShadeSmooth"); L.new(sm.outputs[0], ssm.inputs["Geometry"])
+    L.new(ssm.outputs[0], go.inputs[0])
+    o = bpy.data.objects.new("FX_SurgeBody", bpy.data.meshes.new("FX_SurgeBody")); C_FX.objects.link(o)
+    o.modifiers.new("GN", 'NODES').node_group = g
+    return o
+SURGE_BODY = gn_surge_body()
+SPRAY = gn_cloud("FX_SprayJets", 'spray', M_SPRAY, 2600, 41)
 
 # small debris chunks (keyed in stage B), steel-grey bits of LSM-60
 M_DEB = mat("M_Debris", (0.28, 0.31, 0.35), rough=0.5, metal=0.4)
@@ -824,7 +872,12 @@ for nm, rc, hr, sk_, eb, ht, wt, cl, hcol in SPEC:
         if "casualsuit01" in nl:
             for m in c.data.materials: tint(m, (1.25, 1.35, 1.55))      # chambray work shirt over dungarees
         if "casualsuit06" in nl:
-            for m in c.data.materials: tint(m, (1.05, 1.05, 1.08))
+            tee = bpy.data.images.get("sailor_tee_diffuse") or bpy.data.images.load(os.path.join(os.path.dirname(HERE), "assets/tex/sailor_tee_diffuse.png"))
+            tee.name = "sailor_tee_diffuse"
+            for m in c.data.materials:
+                for nd in m.node_tree.nodes:      # the MakeHuman prints painted out (00_textures.py)
+                    if nd.type == 'TEX_IMAGE' and nd.image and "diffuse" in nd.image.name.lower(): nd.image = tee
+                tint(m, (1.05, 1.05, 1.08))
         if "teeth" in nl:
             for m in c.data.materials: tint(m, (1.5, 1.45, 1.4))
         if "suit" in nl or "shoes" in nl:
@@ -835,8 +888,8 @@ for nm, rc, hr, sk_, eb, ht, wt, cl, hcol in SPEC:
         to_col(c, C_CHAR)
     to_col(r_, C_CHAR)
     # the white "Dixie cup" hat: a lathed brim + crown, Child Of the head bone (seated in stage B on the hair)
-    prof = [(0.0, 0.085), (0.06, 0.084), (0.085, 0.078), (0.095, 0.06), (0.098, 0.0), (0.100, -0.005), (0.112, 0.0), (0.118, 0.035),
-            (0.112, 0.036), (0.104, 0.004), (0.096, 0.004), (0.088, 0.06), (0.08, 0.074), (0.055, 0.079), (0.0, 0.08)]
+    prof = [(0.0, 0.118), (0.06, 0.116), (0.086, 0.106), (0.096, 0.075), (0.098, 0.0), (0.100, -0.005), (0.112, 0.0), (0.118, 0.035),
+            (0.112, 0.036), (0.104, 0.004), (0.096, 0.004), (0.090, 0.075), (0.081, 0.102), (0.056, 0.110), (0.0, 0.112)]
     M_HAT = mat("M_DixieHat", (0.95, 0.95, 0.93), rough=0.75, sheen=0.2)
     hat = lathe(nm + "_Hat", prof, M_HAT, seg=40)
     to_col(hat, C_CHAR)

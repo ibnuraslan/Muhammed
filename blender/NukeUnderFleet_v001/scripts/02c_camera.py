@@ -30,17 +30,18 @@ CAMK = [
     # B5: the dome lifts LSM-60 (slow orbit), the column bursts, LSM-60 is torn apart; pull far back and up
     (B[4],     lambda: P(-305.0, -20.0, 9.0),  lambda: P(0.0, 0.0, 14.0),     80),
     (B[4] + 116, lambda: P(-315.0, 20.0, 12.0), lambda: P(0.0, 0.0, 48.0),   58),
-    (LSMW,     lambda: P(-470.0, 80.0, 24.0),  lambda: P(0.0, 0.0, 110.0),    28),
+    (LSMW - 20, lambda: P(-350.0, 65.0, 20.0), lambda: P(0.0, 0.0, 92.0),    46),
+    (LSMW + 30, lambda: P(-420.0, 90.0, 26.0), lambda: P(0.0, 0.0, 130.0),   30),
     (PULV - 54, lambda: P(-820.0, 300.0, 70.0), lambda: P(0.0, 0.0, 260.0),   24),
     (B[5],     lambda: P(-1300.0, 650.0, 200.0), lambda: P(0.0, 0.0, 520.0),  24),
     # B6: down toward the destroyer going under, the column and the rolling surge behind it (camera stays outside)
     (B[5] + 81, lambda: P(-900.0, 520.0, 90.0), lambda: P(-170.0, 195.0, 20.0), 40),
     (B[6],     lambda: P(-720.0, 450.0, 60.0), lambda: P(-170.0, 195.0, 10.0), 50),
     # B7: the green base surge rolls over the carrier (camera above and outside it); rise over the glowing survivors
-    (B[6] + 91, lambda: P(-880.0, 600.0, 170.0), lambda: P(-560.0, 330.0, 10.0), 35),
-    (B[6] + 181, lambda: P(-800.0, 500.0, 150.0), lambda: P(-600.0, 330.0, 10.0), 32),
-    (B[6] + 291, lambda: P(-900.0, 560.0, 160.0), lambda: P(-560.0, 330.0, 5.0), 30),
-    (B[7],     lambda: P(-1150.0, 700.0, 230.0), lambda: P(-300.0, 0.0, 20.0), 26),
+    (B[6] + 91, lambda: P(-1050.0, 700.0, 190.0), lambda: P(-560.0, 330.0, 10.0), 40),
+    (B[6] + 181, lambda: P(-1000.0, 640.0, 170.0), lambda: P(-600.0, 330.0, 10.0), 40),
+    (B[6] + 291, lambda: P(-1100.0, 700.0, 200.0), lambda: P(-560.0, 330.0, 5.0), 34),
+    (B[7],     lambda: P(-1250.0, 800.0, 260.0), lambda: P(-300.0, 0.0, 20.0), 26),
     # B8: the clouds have thinned; down along the battered, listing carrier
     (B[7] + 96, lambda: P(-880.0, 380.0, 90.0), lambda: P(-560.0, 330.0, 5.0),  32),
     (B[7] + 176, lambda: P(-760.0, 190.0, 30.0), lambda: P(-560.0, 330.0, 5.0), 35),

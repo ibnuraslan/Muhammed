@@ -145,11 +145,18 @@ for r in SAILORS:
     for s in "LR": apply_pose(r, s, "relaxed", 1)
 # Sailor2 glances up at the camera, worried (brows up), then looks ahead again
 S2 = CTRL["Sailor2"]
-for f, hp in ((1, 0.0), (B[2] + 70, 0.0), (B[2] + 95, -18.0), (B[2] + 140, -14.0), (B[2] + 165, 0.0)):
-    HUM["Sailor2"].key_spine(f, flex=4.0, head=(hp, 6.0 if hp else 0.0))
+GL = pchip([(B[2] + 60, 0.0), (B[2] + 90, 1.0), (B[2] + 150, 0.85), (B[2] + 180, 0.0)])
+w0 = WALK0 + int(LANES["Sailor2"][2])
+for f in range(B[2] + 60 + ((B[2] + 60 - w0) % 2), B[2] + 182, 2):      # same frames as the walk's spine keys (no interleave)
+    u = GL(f)
+    for n, w in Human.HEAD_W.items():
+        S2.key_rot(n, f, [("X", -22.0 * u * w), ("Z", 10.0 * u * w)])     # chin up toward the camera, a slight turn
 try:
-    key_face(O["Sailor2"], B[2] + 95, brow=0.8, jaw=0.15)
-    key_face(O["Sailor2"], B[2] + 70, brow=0.0)
+    key_face(O["Sailor2"], B[2] + 60, brow=0.0, jaw=0.0)
+    key_face(O["Sailor2"], B[2] + 90, brow=0.9, jaw=0.2)
+    key_face(O["Sailor2"], B[2] + 150, brow=0.8, jaw=0.1)
+    key_face(O["Sailor2"], B[2] + 185, brow=0.2, jaw=0.0)
+    blinks(O["Sailor2"], [B[2] + 40, B[2] + 125])
 except Exception as e:
     log("face keys skipped", e)
 
@@ -208,7 +215,7 @@ M_W = bpy.data.materials["M_Water"]
 node_val(M_W, "FLASH", [(1, 0.0), (DET - 1, 0.0), (DET + 2, 30.0), (DET + 14, 6.0), (DET + 60, 0.0)])
 node_val(M_W, "SLICK_R", [(1, 0.0), (DET, 0.0), (DET + 40, 320.0), (DET + 90, 700.0)])
 node_val(M_W, "SLICK_A", [(1, 0.0), (DET, 0.0), (DET + 3, 0.9), (DET + 70, 0.5), (DET + 110, 0.0)])
-node_val(M_W, "FOAM_R", [(1, 0.0), (DET + 30, 0.0), (DET + 160, 160.0), (B[5], 420.0), (B[6], 560.0), (B[7], 380.0), (B[8], 140.0), (END, 70.0)])
+node_val(M_W, "FOAM_R", [(1, 0.0), (DET + 30, 0.0), (DET + 160, 160.0), (B[5], 420.0), (B[6], 560.0), (B[7], 300.0), (B[8] - 40, 40.0), (B[8] + 40, 0.0)])
 FL = O["FX_FlashCore"]
 key_series(FL, "scale", [(1, Vector((0.001,) * 3)), (DET - 1, Vector((0.001,) * 3)), (DET + 2, Vector((6.0,) * 3)), (DET + 18, Vector((18.0,) * 3)), (DET + 40, Vector((0.001,) * 3))])
 DOME_K = [(1, (0.001, 0.001)), (DET + 6, (0.001, 0.001)), (DET + 40, (45.0, 22.0)), (B[4] + 120, (95.0, 62.0)), (LSMW + 20, (125.0, 95.0)),
@@ -220,7 +227,7 @@ vis(dome, 1, False); vis(dome, DET + 6, True); vis(dome, PULV + 140, False)
 vis(FL, 1, False); vis(FL, DET - 1, True); vis(FL, DET + 40, False)
 
 # ================================================================== B5: the column, LSM-60 lifted and torn apart
-COLK = [(1, (0.001, 0.001)), (LSMW - 12, (0.001, 0.001)), (LSMW + 30, (95.0, 230.0)), (PULV, (125.0, 760.0)), (B[5], (130.0, 980.0)),
+COLK = [(1, (0.001, 0.001)), (LSMW - 12, (0.001, 0.001)), (LSMW + 30, (30.0, 230.0)), (LSMW + 80, (70.0, 480.0)), (PULV, (125.0, 760.0)), (B[5], (130.0, 980.0)),
         (B[6], (140.0, 1150.0)), (B[7], (150.0, 1250.0)), (END, (160.0, 1300.0))]
 for f, (r_, h_) in COLK:
     O["FX_Column"].scale = (r_, r_, h_); O["FX_Column"].keyframe_insert("scale", frame=f)
@@ -228,14 +235,14 @@ CAPK = [(1, 0.001, 0.0), (PULV - 40, 0.001, 600.0), (B[5], 380.0, 1000.0), (B[6]
 for f, r_, z_ in CAPK:
     O["FX_Cap"].scale = (r_, r_, r_); O["FX_Cap"].location = (0, 0, z_)
     O["FX_Cap"].keyframe_insert("scale", frame=f); O["FX_Cap"].keyframe_insert("location", frame=f)
-SPK = [(1, 0.001, 0), (LSMW - 12, 0.001, 0), (LSMW + 20, 260.0, 1), (PULV + 40, 520.0, 1), (B[6], 620.0, 1), (B[7], 640.0, 1)]
+SPK = [(1, 0.001, 0), (LSMW - 12, 0.001, 0), (LSMW + 40, 90.0, 1), (PULV + 40, 260.0, 1), (B[6], 300.0, 1), (B[7], 310.0, 1)]
 for f, l_, _ in SPK:
     O["FX_Spray"].scale = (l_, 1, 1); O["FX_Spray"].keyframe_insert("scale", frame=f)
 FALLK = [(1, 0.0, 0.0), (B[5] + 10, 0.0, 0.0), (B[6], 0.35, 0.0), (B[6] + 300, 0.6, 0.0), (B[7], 0.75, 0.45), (B[7] + 100, 0.8, 1.0), (END, 0.85, 1.0)]
 for f, v, d in FALLK:
     O["FX_Fall"].location = (v, d, 0); O["FX_Fall"].keyframe_insert("location", frame=f)
 SURK = [(1, 0.001, 0.001), (B[5] - 10, 0.001, 0.001), (B[5] + 40, 260.0, 24.0), (B[6], 560.0, 24.0), (B[6] + 200, 820.0, 22.0),
-        (B[7], 1000.0, 20.0), (END, 1100.0, 20.0)]
+        (B[7] - 60, 960.0, 20.0), (B[7] + 40, 1010.0, 0.3), (END, 1100.0, 0.3)]
 for f, r_, h_ in SURK:
     O["FX_Surge"].scale = (r_, r_, h_); O["FX_Surge"].keyframe_insert("scale", frame=f)
 RINGK = [(1, (0.0, 0.0, 10.0)), (DET + 30, (0.0, 0.0, 10.0)), (PULV, (380.0, 14.0, 22.0)), (B[5], (520.0, 11.0, 26.0)),
@@ -245,6 +252,7 @@ for f, v in RINGK:
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], 1, False)
 vis(O["FX_ColumnCloud"], LSMW - 12, True); vis(O["FX_SprayJets"], LSMW - 12, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[5] - 10, True)
+vis(O["FX_SurgeBody"], 1, False); vis(O["FX_SurgeBody"], B[5] - 10, True); vis(O["FX_SurgeBody"], B[7] + 40, False)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], B[7] + 104, False)        # fully dissipated (every puff has shrunk to nothing) before it is hidden
 # the clouds thin out over the aftermath (a slow fade on the cloud materials, never a pop)
@@ -255,7 +263,7 @@ for mn in ("M_Spray", "M_CapCloud", "M_Surge"):
 
 # LSM-60 rides up on the dome, then breaks apart on "LSM sixty" and its pieces are flung up into the column
 LSM = O["LSM60"]
-for f, z_, rx, ry in ((1, 0.0, 0, 0), (DET + 6, 0.0, 0, 0), (DET + 40, 20.0, 2, -3), (B[4] + 120, 59.0, 6, -9), (LSMW, 88.0, 10, -16)):
+for f, z_, rx, ry in ((1, 0.0, 0, 0), (DET + 6, 0.0, 0, 0), (DET + 40, 25.0, 2, -3), (B[4] + 120, 66.0, 6, -9), (LSMW, 93.0, 10, -16)):
     LSM.location = (0, 0, z_); LSM.rotation_euler = (R_(rx), R_(ry), 0)
     LSM.keyframe_insert("location", frame=f); LSM.keyframe_insert("rotation_euler", frame=f)
 parts = [o for o in O if o.parent == LSM and o.type in ('MESH',)]
@@ -264,8 +272,9 @@ for i, p in enumerate(parts):
     sc.frame_set(LSMW); Mw = p.matrix_world.copy()
     # each piece: its own ballistic arc up and out, tumbling (keyed in the LSM frame, which holds still after LSMW)
     hv = Vector((Mw.translation.x, Mw.translation.y, 0)); hv = hv.normalized() if hv.length > 1 else Vector((random.uniform(-1, 1), random.uniform(-1, 1), 0)).normalized()
-    hv = (hv + Vector((-0.6, 0.35, 0))).normalized() if random.random() < 0.6 else hv      # most fly toward the camera side
-    v0 = hv * random.uniform(55, 95) + Vector((0, 0, random.uniform(70, 120)))
+    side = random.choice((-1, 1))
+    hv = Vector((-0.9, side * random.uniform(0.25, 0.65), 0)).normalized()   # out toward the camera and across the frame
+    v0 = hv * random.uniform(85, 130) + Vector((0, 0, random.uniform(35, 70)))
     spin = Vector((random.uniform(-3, 3), random.uniform(-3, 3), random.uniform(-2, 2)))
     base = Mw.translation.copy(); R0 = Mw.to_3x3()
     p.keyframe_insert("location", frame=1); p.keyframe_insert("rotation_euler", frame=1)
@@ -287,12 +296,15 @@ for i, p in enumerate(parts):
 for i, d_ in enumerate(O[n] for n in sorted(x.name for x in O if x.name.startswith("Debris"))):
     v0 = Vector((random.uniform(-40, 40), random.uniform(-40, 40), random.uniform(60, 160)))
     spin = Vector((random.uniform(-6, 6), random.uniform(-6, 6), random.uniform(-6, 6)))
-    base = Vector((random.uniform(-20, 20), random.uniform(-6, 6), 50.0))
-    for f in range(LSMW, PULV + 80, 4):
+    base = Vector((random.uniform(-25, 25), random.uniform(-6, 6), 92.0))
+    v0 = Vector((random.uniform(-60, 10), random.uniform(-70, 70), random.uniform(30, 110)))
+    for f in range(LSMW, LSMW + 1500, 4):
         tt = (f - LSMW) / 60.0
+        if base.z + v0.z * tt - 4.9 * tt * tt < -10: break
         d_.location = base + v0 * tt + Vector((0, 0, -4.9 * tt * tt)); d_.rotation_euler = spin * tt
         d_.keyframe_insert("location", frame=f); d_.keyframe_insert("rotation_euler", frame=f)
-    vis(d_, 1, False); vis(d_, LSMW, True); vis(d_, PULV + 40 + (i % 7) * 6, False)
+    tl = (v0.z + math.sqrt(v0.z ** 2 + 2 * 9.8 * base.z)) / 9.8
+    vis(d_, 1, False); vis(d_, LSMW, True); vis(d_, LSMW + int(tl * 60), False)
 for nm in ("Cable", "Bomb"):
     vis(O[nm], 1, True); vis(O[nm], DET + 2, False)
 for c in O["Bomb"].children:
@@ -345,8 +357,7 @@ for f, rx, col_, en in ((1, 38, (1.0, 0.95, 0.86), 4.2), (B[7], 38, (1.0, 0.95, 
     SUN.keyframe_insert("rotation_euler", frame=f); SUN.data.keyframe_insert("color", frame=f); SUN.data.keyframe_insert("energy", frame=f)
 
 # ================================================================== B9: the water settles over the empty spot
-for f, r_, a_ in ((1, 0.0, 0.0), (B[8] - 60, 0.0, 0.0), (B[8], 60.0, 0.55), (END, 260.0, 0.45)):
-    O["FX_Rings"].location = (r_, a_, 0); O["FX_Rings"].keyframe_insert("location", frame=f)
+key_series(O["FX_Rings"], "location", [(1, Vector((0, 0, 0))), (B[8] - 80, Vector((0, 0, 0))), (B[8], Vector((70.0, 1.2, 0))), (END, Vector((210.0, 0.9, 0)))], 'LINEAR')
 # the last floating fragment of LSM-60 (a bent hull plate with part of its number) slips under on "erased"
 bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=10, y_segments=6, size=1.0)
 for v in bm.verts:
