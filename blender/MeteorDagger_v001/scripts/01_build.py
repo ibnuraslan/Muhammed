@@ -95,7 +95,7 @@ def tomb_wall():
 M_TOMBWALL = tomb_wall()
 
 # Widmanstaetten pattern: three families of lamellae at 60 deg, warped, plus plessite fill; returns colour into Principled
-def widman_nodes(m, emit_strength=0.0, scale=14.0, reveal=False):
+def widman_nodes(m, emit_strength=0.0, scale=14.0, reveal=False, axis=2):
     N, L = nodes(m); p = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord"); src = tc.outputs["UV"] if reveal else tc.outputs["Object"]
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.0; L.new(src, nz.inputs["Vector"])
@@ -103,10 +103,10 @@ def widman_nodes(m, emit_strength=0.0, scale=14.0, reveal=False):
     L.new(nz.outputs["Color"], warp.inputs[0]); L.new(src, warp.inputs[2])
     acc = None
     for i, ang in enumerate((0, 60, 120)):
-        mp = N.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, R_(ang + 7 * i))
+        mp = N.new("ShaderNodeMapping"); rr_ = [0, 0, 0]; rr_[axis] = R_(ang + 7 * i); mp.inputs["Rotation"].default_value = rr_
         L.new(warp.outputs[0], mp.inputs["Vector"])
         wv = N.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = scale * (0.9 + 0.12 * i); wv.inputs["Distortion"].default_value = 1.5
-        wv.inputs["Detail"].default_value = 3; wv.bands_direction = 'X'; L.new(mp.outputs["Vector"], wv.inputs["Vector"])
+        wv.inputs["Detail"].default_value = 3; wv.bands_direction = ('X' if axis == 2 else 'Z'); L.new(mp.outputs["Vector"], wv.inputs["Vector"])
         th = N.new("ShaderNodeMath"); th.operation = 'GREATER_THAN'; th.inputs[1].default_value = 0.83; L.new(wv.outputs["Fac"], th.inputs[0])
         if acc is None: acc = th
         else:
@@ -119,7 +119,7 @@ def widman_nodes(m, emit_strength=0.0, scale=14.0, reveal=False):
     return N, L, p, mix, acc, tc
 
 M_WIDMAN = mat("MeteorCut", (0.6, 0.6, 0.65), rough=0.25, metal=0.9)
-N_, L_, p_, mix_, acc_, tc_ = widman_nodes(M_WIDMAN, scale=22.0)
+N_, L_, p_, mix_, acc_, tc_ = widman_nodes(M_WIDMAN, scale=22.0, axis=1)
 L_.new(mix_.outputs["Result"], p_.inputs["Base Color"])
 
 # monitor screen: dark-blue scan display; the blade silhouette and the pattern are revealed by a keyed value 'ScanReveal'

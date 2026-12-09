@@ -60,7 +60,7 @@ HEAD_W = MUM.matrix_world @ MUM.pose.bones["head"].head
 MASK = O["GoldMask"]; MASK.rotation_euler = (R_(-90), 0, R_(90))
 upd()
 hb = MUM.matrix_world @ MUM.pose.bones["head"].tail; hh = MUM.matrix_world @ MUM.pose.bones["head"].head
-MASK.location = hh.lerp(hb, 0.55) + Vector((0.0, 0, 0.02))
+MASK.scale = (1.3, 1.3, 1.3); MASK.location = hh.lerp(hb, 0.55) + Vector((-0.03, 0, 0.075))
 c = MASK.constraints.new('CHILD_OF'); c.target = MUM; c.subtarget = "head"; upd(); c.inverse_matrix = (MUM.matrix_world @ MUM.pose.bones["head"].matrix).inverted()
 # dagger on the near-side (-Y) thigh, blade toward the feet
 DAG = O["Dagger"]
@@ -270,11 +270,16 @@ hits = strikes(F_REF, 1012) + strikes(2038, 2205)
 log("smith strikes", hits)
 # contact audit: hammer face to the blade on every strike frame
 sc.frame_set(F_REF); upd(); log("strike face gap mm", round(((HAM.matrix_world @ FACE_L) - STRIKE).length * 1000, 1))
+# tongs: jaws clamp the tail of the work blade on the anvil, handles run back toward his left hand
+TONG = O["W_Tongs"]; TB0 = O["W_TongBar0"]
+jaw = Vector((WB.location.x - 0.13, WB.location.y, WB.location.z + 0.006))
+hdir = Vector((-0.50, -0.86, 0.0)).normalized()
+TONG.matrix_world = Matrix.Translation(jaw) @ Vector((1, 0, 0)).rotation_difference(hdir).to_matrix().to_4x4(); upd()
 for f in (1, F_REF, 1012, 2038, 2205):
-    sc.frame_set(f); kn = SMITH.matrix_world @ SMITH.pose.bones["lowerleg01.L"].head
-    th = SMITH.matrix_world @ SMITH.pose.bones["upperleg01.L"].head
-    place_hand(SMITH, "L", f, th.lerp(kn, 0.75) + Vector((0, 0, 0.075)), Vector((0, 0, -1)), (kn - th).normalized(), skin=0.012)
-    apply_pose(SMITH, "L", "relaxed", f)
+    sc.frame_set(f); upd()
+    hp = TONG.matrix_world @ Vector((0.36, 0.0, 0.06))
+    rep_l = grip_object(SMITH, "L", f, TB0, hp, Vector((0, 0, -1)))
+    if f == F_REF: log("tong grip", rep_l)
 for f, ln, hd in ((700, 20, (26, 0)), (800, 24, (30, 6)), (900, 20, (24, -4)), (1012, 22, (26, 0)), (2038, 22, (28, 0)), (2120, 26, (30, 4)), (2205, 22, (26, 0))):
     smith_pose(f, ln, hd)
 blinks(SMITH, [760, 880, 2080, 2170]); key_face(SMITH, 700, jaw=0.1, brow=-0.3, squint=0.3); key_face(SMITH, 2038, jaw=0.15, brow=-0.4, squint=0.4)
@@ -345,7 +350,7 @@ for i in range(4):
 # ================================================================== VALLEY: time-lapse (sun arcs, sky cycles, sand drift), meteor fall + impact, night ending
 SUN, SUND, MOON, STARS = O["Sun"], O["SunDisc"], O["MoonLight"], O["V_StarDome"]
 ramp = sc.world.node_tree.nodes["SkyRamp"].color_ramp; bgw = sc.world.node_tree.nodes["Background"]
-DAY = ((0.85, 0.94, 1.0), (0.12, 0.50, 0.95)); DUSK = ((1.0, 0.55, 0.25), (0.35, 0.22, 0.55)); NIGHT = ((0.10, 0.08, 0.30), (0.02, 0.03, 0.15))
+DAY = ((0.70, 0.88, 1.0), (0.05, 0.38, 0.95)); DUSK = ((1.0, 0.55, 0.25), (0.35, 0.22, 0.55)); NIGHT = ((0.10, 0.08, 0.30), (0.02, 0.03, 0.15))
 def key_sky(f, pal, strength=0.7, sun_e=3.5, moon_e=0.0):
     ramp.elements[0].color = (*pal[0], 1); ramp.elements[1].color = (*pal[1], 1)
     ramp.elements[0].keyframe_insert("color", frame=f); ramp.elements[1].keyframe_insert("color", frame=f)
@@ -359,18 +364,18 @@ def key_sun(f, az, el):
 TL0, TL1 = BF["B3"]["f0"], BF["B3"]["f1"]
 key_sky(1, DAY); key_sun(1, 20, 18)
 for k in range(0, 2):
-    a = TL0 + k * 97
+    a = TL0 + 20 + k * 87
     key_sun(a, -80, 2); key_sky(a, DUSK, 0.8, 1.5)
     key_sun(a + 25, -30, 30); key_sky(a + 25, DAY, 1.0, 4.5)
     key_sun(a + 50, 30, 34); key_sky(a + 50, DAY, 1.0, 4.5)
     key_sun(a + 75, 80, 3); key_sky(a + 75, DUSK, 0.8, 1.5)
     key_sky(a + 86, NIGHT, 0.35, 0.0, 0.8); key_sun(a + 86, 100, -10)
-key_sun(TL0, 8, 40)   # the frame the camera comes out of the sun: disc high in the north
+key_sky(TL0, DAY); key_sun(TL0, 8, 40)   # the frame the camera comes out of the sun: disc high in the north
 key_sun(TL0 + 194, -60, 30); key_sky(TL0 + 194, DAY, 1.0, 4.5)
 key_sun(1012, -50, 35); key_sky(1012, DAY)
 # meteor fall in the desert: dusk-gold afternoon
 key_sky(1700, DAY); key_sun(1700, 150, 25); key_sky(2037, DAY); key_sun(2037, 150, 25)
-key_sky(2280, NIGHT, 0.35, 0.0, 1.2); key_sun(2280, 150, -20)
+key_sky(2280, NIGHT, 0.35, 0.0, 0.10); key_sun(2280, 150, -20)
 vis_range(STARS, 2280, F_END + 1)
 set_interp(SUN, 'LINEAR'); set_interp(SUND, 'LINEAR')
 DRIFT = O["V_SandDrift"]
@@ -387,7 +392,7 @@ for f in range(F_FALL0, F_IMP + 1, 3):
 FTR.rotation_mode = 'QUATERNION'; FTR.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(-dirv)
 FTR.scale = (3.0, 3.0, 6.0); c = FTR.constraints.new('COPY_LOCATION'); c.target = FALL
 FTR.data = FTR.data.copy()
-for v in FTR.data.vertices: v.co.z += 4.0      # trail extends behind the meteor
+for v in FTR.data.vertices: v.co.z += 5.2      # trail extends behind the meteor
 vis_range(FALL, F_FALL0, F_IMP + 2); vis_range(FTR, F_FALL0, F_IMP + 1)
 FB.location = IMP + Vector((0, 0, 1.0)); CR.location = IMP + Vector((0, 0, -0.2)); DUST.location = IMP
 for f, s in ((F_IMP, 0.5), (F_IMP + 8, 9.0), (F_IMP + 30, 16.0), (F_IMP + 70, 20.0), (2040, 21.0)):
@@ -395,6 +400,18 @@ for f, s in ((F_IMP, 0.5), (F_IMP + 8, 9.0), (F_IMP + 30, 16.0), (F_IMP + 70, 20
 for f, s, h in ((F_IMP, 0.5, 0.3), (F_IMP + 10, 10, 3), (F_IMP + 40, 30, 7), (2040, 42, 9)):
     DUST.scale = (s, s, h); DUST.keyframe_insert("scale", frame=f)
 vis_range(FB, F_IMP, 2038); vis_range(DUST, F_IMP, 2038); vis_range(CR, F_IMP, 2038)
+RING = O["V_Shockwave"]; RING.location = IMP + Vector((0, 0, 0.6))
+for f, sc_ in ((F_IMP, 1.0), (F_IMP + 12, 35.0), (F_IMP + 40, 90.0)):
+    RING.scale = (sc_, sc_, 0.4 + sc_ * 0.02); RING.keyframe_insert("scale", frame=f)
+vis_range(RING, F_IMP, F_IMP + 41)
+for i in range(6):
+    pl = O["V_Plume%d" % i]; ang = i * 1.047; off = Vector((math.cos(ang) * 3, math.sin(ang) * 3, 0))
+    for f, u in ((F_IMP + 2, 0.0), (F_IMP + 25, 0.5), (2040, 1.0)):
+        pl.location = IMP + off * (1 + 2 * u) + Vector((0, 0, 2 + 26 * u * (0.7 + 0.1 * i))); pl.keyframe_insert("location", frame=f)
+        r = 1 + 9 * u; pl.scale = (r, r, r * 1.2); pl.keyframe_insert("scale", frame=f)
+    vis_range(pl, F_IMP + 2, 2038)
+GLOW = O["V_CraterGlow"]; GLOW.location = IMP + Vector((0, 0, 0.25)); vis_range(GLOW, F_IMP, 2038)
+CR.scale = (1.4, 1.4, 0.5)
 for i, d_ in enumerate(O[n] for n in sorted(n for n in O.keys() if n.startswith("V_Debris"))):
     v = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.8, 1.8))).normalized() * rnd.uniform(25, 45)
     for k in range(0, 100, 4):
@@ -404,7 +421,7 @@ for i, d_ in enumerate(O[n] for n in sorted(n for n in O.keys() if n.startswith(
     vis_range(d_, F_IMP, 2038)
 # shooting star in the ending
 SH = O["ShootingStar"]; SH.rotation_mode = 'QUATERNION'
-s0 = Vector((-300, 700, 520)); s1 = Vector((250, 760, 160)); sd_ = (s1 - s0).normalized()
+s0 = Vector((-60, 70, 120)); s1 = Vector((40, 90, 68)); sd_ = (s1 - s0).normalized()
 SH.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(-sd_)
 for f, u in ((2390, 0.0), (2470, 1.0)):
     SH.location = s0.lerp(s1, u); SH.keyframe_insert("location", frame=f)
@@ -423,10 +440,18 @@ for f, e in ((1, 0.0), (1690, 0.0), (1740, 3.0), (1770, 6.0), (F_END, 6.0)):
     pm.inputs["Emission Strength"].default_value = e; pm.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
 TR.rotation_euler = (0, 0, 0); c = TR.constraints.new('COPY_LOCATION'); c.target = MET
 TR.data = TR.data.copy()
-for v in TR.data.vertices: v.co.z += 4.5
-for f, s in ((1690, 0.05), (1730, 0.9), (1770, 2.2)):
-    TR.scale = (s, s, s * 1.5); TR.keyframe_insert("scale", frame=f)
+for v in TR.data.vertices: v.co.z += 5.4
+for f, s in ((1690, 0.05), (1730, 0.6), (1770, 0.9)):
+    TR.scale = (s, s, s * 3.0); TR.keyframe_insert("scale", frame=f)
 vis_range(TR, 1690, 1771)
+for n in ("S_Earth", "S_Clouds", "S_Atmosphere", "S_StarDome", "Meteorite"):
+    vis_range(O[n], 1500, 1772)
+SS = O["S_Sun"]
+for f, e in ((1, 0.0), (1536, 0.0), (1537, 5.0), (1771, 5.0), (1772, 0.0)):
+    SS.data.energy = e; SS.data.keyframe_insert("energy", frame=f)
+for fc in iter_fcurves(SS.data.animation_data.action):
+    for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+FALL.scale = (3.0, 3.0, 3.0); FTR.scale = (2.0, 2.0, 7.0)
 
 # ================================================================== MUSEUM: decades pass (window light cycles)
 MS = O["M_SunBeam"]; WG = bpy.data.materials["WindowGlow"].node_tree.nodes["Emission"]
@@ -450,7 +475,7 @@ def arch_head(f): sc.frame_set(f); return bone_w(ARCH, "head") + Vector((0, 0, 0
 DG = Vector(DAG.location)
 FL1 = O["TorchFlame1"].location.copy()
 # workshop / museum / lab daggers: macro framings relative to each dagger (same framing = seamless match)
-def macro(dag, back=0.20, up=0.10, side=0.0):
+def macro(dag, back=0.12, up=0.16, side=0.0):
     c_ = dag.matrix_world.translation; return (c_ + Vector((side, -back, up)), c_ + Vector((0.03, 0, 0)))
 DW, DM, DL = O["Dagger_Workshop"], O["Dagger_Museum"], O["Dagger_Lab"]
 SEG = []   # list of segments: each a list of (frame, cam_pos, target, lens)
@@ -461,77 +486,98 @@ SMH = headw(SMITH, 830); SCH = headw(SCI, 1380); log("heads", AH, SMH, SCH)
 SEG.append([
     (1, P(-1.50, 0.30, 1.36), P(-0.25, -0.22, 0.95), 24),        # over the gold mask, linen tearing back
     (110, P(-0.60, 0.60, 1.38), P(0.0, -0.25, 1.0), 24),      # gliding down the body with the hand pulling the hem
-    (220, P(0.06, 0.36, 1.13), DG + P(0.02, -0.05, 0.03), 26),          # low on the revealed dagger
-    (300, AH + P(0.25, 1.05, -0.02), AH + P(0, 0, -0.12), 30),      # rise to his awed face across the mummy
+    (220, P(0.06, 0.36, 1.13), DG + P(0.02, -0.05, 0.03), 30, 2.8),          # low on the revealed dagger
+    (300, AH + P(0.22, 0.85, -0.04), AH + P(0, 0, -0.10), 40, 2.8),      # rise to his awed face across the mummy
     (369, P(0.85, 0.65, 1.28), DG.lerp(AH, 0.35), 28),           # orbit
-    (432, DG + P(0.10, 0.17, 0.11), DG + P(0.04, 0, 0), 30),     # push into the blade (macro, everything sharp)
+    (432, DG + P(0.10, 0.17, 0.11), DG + P(0.04, 0, 0), 30, 2.8),  # push into the blade (macro)
     (470, P(1.35, 1.55, 1.85), FL1, 40),                         # rise to the torch flame
     (492, FL1 + P(0, -0.22, 0.02), FL1, 60)])                    # flame fills the frame
 TOMB_EXIT = 492
 SUN0 = Vector((0, 10, GZ)) + Vector((math.cos(R_(40)) * math.sin(R_(8)), math.cos(R_(40)) * math.cos(R_(8)), math.sin(R_(40)))) * 600
 CV = P(4.0, -26.0, GZ + 5.0)
+CLIFFTOP = P(0, 30, GZ + 24)
 SEG.append([
-    (493, CV, SUN0, 400),                                        # out of the sun, crash zoom out
-    (530, CV + P(0.5, 0.5, 0.2), P(0, 30, GZ + 40), 60),
+    (493, CV + P(0, 3, -1.0), CLIFFTOP.lerp(SUN0, 0.02), 60),         # out of the torch fire: the sun blazing over the cliff
     (575, CV + P(1.0, 2.0, 0.0), P(0, 8, GZ + 3), 26),           # the cliff and the tomb door, days racing by
     (687, P(2.0, -12.0, GZ + 3.0), P(0, 7.5, GZ + 0.8), 26),     # sand drifts over the door
-    (760, P(WX - 4.0, WY + 4.5, GZ + 3.5), P(WX, WY + 0.4, GZ + 0.7), 26),   # swoop to the workshop
     (830, SMH + P(0.55, 1.25, -0.05), SMH + P(0.05, 0.2, -0.25), 30),    # the smith hammering bronze, face
-    (900, P(WX - 0.8, WY + 1.8, GZ + 1.1), P(WX - 0.1, WY + 0.4, GZ + 0.7), 28),
+    (900, P(WX - 0.8, WY + 1.6, GZ + 0.95), STRIKE + P(-0.05, 0, 0.02), 40, 2.8),   # macro on the strike, sparks
     (960, P(WX - 1.6, WY + 0.75, GZ + 1.25), P(WX - 1.9, WY + 1.6, GZ + 0.78), 28),   # bronze, copper and gold
-    (1012, macro(DW)[0], macro(DW)[1], 30)])
+    (1012, macro(DW)[0], macro(DW)[1], 30, 2.8)])
 SEG.append([
-    (1013, macro(DM)[0], macro(DM)[1], 30),
-    (1080, DM.location + P(-0.9, -1.0, 0.6), DM.location + P(0, 0, 0.05), 28),
-    (1150, DM.location + P(0.9, -1.1, 0.8), DM.location + P(0, 0, 0.1), 28),
-    (1237, macro(DM)[0], macro(DM)[1], 30)])
-SC_HEAD = P(LX - 0.35, 0.70, 1.55)
+    (1013, macro(DM)[0], macro(DM)[1], 30, 2.8),
+    (1045, DM.location + P(0.0, -0.16, 0.78), DM.location + P(0.02, 0, 0), 30, 4.0),     # up out of the open-top case
+    (1105, DM.location + P(-1.7, -1.9, 1.0), DM.location + P(1.0, 0.2, 0.3), 24),       # the gallery: case, paintings, benches
+    (1175, DM.location + P(1.3, -2.0, 0.9), DM.location + P(0.3, 0.3, 0.2), 24),
+    (1210, DM.location + P(0.0, -0.16, 0.78), DM.location + P(0.02, 0, 0), 30, 4.0),
+    (1237, macro(DM)[0], macro(DM)[1], 30, 2.8)])
 SCR = O["L_Screen"]
 def scr_c(): sc.frame_set(1500); return SCR.matrix_world.translation.copy(), (SCR.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
 SCC, SCN = scr_c()
 SEG.append([
-    (1238, macro(DL)[0], macro(DL)[1], 30),
+    (1238, macro(DL)[0], macro(DL)[1], 30, 2.8),
     (1300, DL.location + P(0.15, -0.75, 0.35), DL.location + P(0, 0.3, 0.25), 26),
-    (1380, SCH + P(0.25, -1.15, -0.12), SCH + P(0, 0, -0.18), 32),      # her face over the scanner
-    (1450, P(LX + 0.30, -1.0, 1.40), SCC.lerp(SCH, 0.5), 28),
-    (1537, SCC + SCN * 0.28, SCC, 30)])
-MC = Vector((SX, -0.22 * 1.0, 0))
+    (1380, SCH + P(0.20, -0.95, -0.10), SCH + P(0, 0, -0.10), 45, 2.8),      # close on her face over the scanner
+    (1440, SCH + P(0.35, -0.85, -0.12), SCH + P(0, 0, -0.10), 50, 2.8),      # her eyes widen
+    (1490, P(LX + 0.30, -1.0, 1.40), SCC.lerp(SCH, 0.4), 28),
+    (1537, SCC + SCN * 0.30, SCC, 30)])
 SEG.append([
-    (1538, P(SX, -0.62, 0.0), P(SX, 0, 0), 30),                    # the same pattern, now an etched meteorite face
-    (1610, P(SX + 1.2, -2.6, 0.8), P(SX, 0, 0), 26),
-    (1687, P(SX + 2.0, -3.5, 2.5), P(SX, 0, -2), 24),               # Earth below
-    (1740, P(SX + 1.0, -2.5, -16), P(SX, 0, -32), 26),
-    (1770, P(SX + 0.3, -0.7, -36), P(SX, 0, -42), 30)])             # fire fills the frame
-SEG.append([
-    (1771, START + P(-6, -20, 4) + dirv * 8, START + dirv * 30, 30),
-    (1850, IMP + P(30, 60, 50), START.lerp(IMP, ((1850 - F_FALL0) / (F_IMP - F_FALL0)) ** 1.15), 28),
+    (1538, P(SX, -0.58, 0.05), P(SX, 0, 0), 30, 4.0),              # the same pattern, now an etched meteorite face
+    (1610, P(SX + 1.0, -2.4, 0.6), P(SX, 0, 0), 30),
+    (1687, P(SX + 1.6, -3.0, 1.8), P(SX, 0, -1.0), 26),            # Earth below
+    (1740, P(SX + 2.5, -4.0, -12), P(SX, 0, -24), 28),             # the dive: meteorite glowing, trail growing
+    (1762, P(SX + 4.5, -6.0, -33), P(SX, 0, -36), 30),
+    (1770, P(SX + 0.4, -0.9, -39), P(SX, 0, -41), 30)])             # into its fire (last 8 frames)
+def fall_at(f):
+    u = max(0.0, min(1.0, (f - F_FALL0) / (F_IMP - F_FALL0))); return START.lerp(IMP + Vector((0, 0, 0.8)), u ** 1.15)
+side = dirv.cross(Vector((0, 0, 1))).normalized()
+chase = []
+for f in (1771, 1800, 1830, 1860, 1890):
+    m_ = fall_at(f); chase.append((f, m_ + side * 11 + dirv * 4 + P(0, 0, 2), m_ - dirv * 4, 30))
+SEG.append(chase + [
     (1935, IMP + P(45, 95, 12), IMP + P(0, 0, 8), 26),
-    (2000, IMP + P(38, 80, 10), IMP + P(0, 0, 12), 24),
-    (2037, IMP + P(6, 12, 9), IMP + P(0, 0, 9), 30)])               # into the fireball
+    (2000, IMP + P(38, 80, 10), IMP + P(0, 0, 14), 24),
+    (2030, IMP + P(14, 28, 9), IMP + P(0, 0, 10), 28),
+    (2037, IMP + P(7, 14, 9), IMP + P(0, 0, 9), 30)])               # into the fireball
 CO = Vector((WX + 1.6, WY + 1.8, GZ + 0.64))
 SEG.append([
-    (2038, CO + P(-0.1, -0.25, 0.12), CO, 40),                      # out of the forge fire
+    (2038, CO + P(-0.1, -0.28, 0.14), CO, 40),                      # out of the forge fire
+    (2056, CO + P(-0.5, -1.2, 0.6), CO + P(-1.0, -1.2, 0.2), 28),
     (2080, SMH + P(-0.5, 1.2, -0.05), SMH + P(0.0, 0.2, -0.25), 30),
-    (2150, P(WX - 0.5, WY + 1.2, GZ + 0.95), STRIKE, 30),
-    (2200, STRIKE + P(0.02, 0.18, 0.08), STRIKE, 34)])
+    (2150, P(WX - 0.5, WY + 1.2, GZ + 0.95), STRIKE, 36, 2.8),
+    (2200, STRIKE + P(0.02, 0.18, 0.08), STRIKE, 34, 2.8)])
 SEG.append([
-    (2201, DG + P(0.10, 0.17, 0.11), DG + P(0.04, 0, 0), 30),
-    (2270, P(0.0, 0.9, 1.55), DG.lerp(Vector((-0.8, 0, 0.9)), 0.5), 24),     # beside the pharaoh
-    (2318, P(0.0, 0.4, 3.15), P(0.0, 0.3, 7.0), 24),                        # rising to the ceiling
-    (2324, P(0.0, 0.4, 4.05), P(0.0, 0.6, 9.0), 24),                        # through it (6 frames), into the night
-    (2345, P(0.0, 0.2, 5.6), P(0.0, 3.0, 13.0), 24),                        # through it, into the night
-    (2420, P(0.0, -2.0, GZ + 6.0), P(-20, 700, 300), 24),
-    (F_END, P(0.0, -2.5, GZ + 6.5), P(0, 700, 260), 22)])
+    (2201, DG + P(0.10, 0.17, 0.11), DG + P(0.04, 0, 0), 30, 2.8),
+    (2270, P(-0.3, 0.75, 1.45), P(-0.85, 0.0, 0.95), 30),                    # the gold mask, the dagger beside the pharaoh
+    (2312, P(-0.3, 0.3, 3.05), P(-0.3, 0.4, 7.0), 24),                       # rising to the ceiling
+    (2318, P(-0.3, 0.3, 4.05), P(-0.3, 1.2, 9.0), 24),                       # through it (6 frames)
+    (2350, P(0.0, -2.0, GZ + 2.2), P(0, 40, GZ + 26), 22),                   # the night valley, cliffs against the stars
+    (2420, P(0.0, -4.5, GZ + 2.6), P(0, 40, GZ + 36), 20),
+    (F_END, P(0.0, -6.0, GZ + 2.8), P(0, 40, GZ + 40), 20)])
+cam_d.dof.use_dof = True; cam_d.dof.focus_object = TGT
+SEG_ENDS = []
 for seg in SEG:
     fx = [k[0] for k in seg]
     fp = [pchip([(k[0], k[1][i]) for k in seg]) for i in range(3)]
     ft = [pchip([(k[0], k[2][i]) for k in seg]) for i in range(3)]
     fl = pchip([(k[0], k[3]) for k in seg])
+    fa = pchip([(k[0], (k[4] if len(k) > 4 else 11.0)) for k in seg])
     for f in range(fx[0], fx[-1] + 1):
         CAM.location = Vector([fp[i](f) for i in range(3)]); CAM.keyframe_insert("location", frame=f)
         TGT.location = Vector([ft[i](f) for i in range(3)]); TGT.keyframe_insert("location", frame=f)
         cam_d.lens = fl(f); cam_d.keyframe_insert("lens", frame=f)
+        cam_d.dof.aperture_fstop = fa(f); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
+    SEG_ENDS.append(fx[-1])
 set_interp(CAM, 'LINEAR'); set_interp(TGT, 'LINEAR'); set_interp(cam_d, 'LINEAR')
+# segment changes happen inside fire / light / blade matches: hold the last frame (no motion-blur smear across the change)
+for ob in (CAM, TGT, cam_d):
+    for fc in iter_fcurves(ob.animation_data.action):
+        for kp in fc.keyframe_points:
+            if int(round(kp.co.x)) in SEG_ENDS: kp.interpolation = 'CONSTANT'
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+try: sc.cycles.motion_blur_position = 'START'
+except Exception: sc.render.motion_blur_position = 'START'
+log("segment ends", SEG_ENDS)
 for o in (ARCH, SMITH, SCI):
     quat_continuity(o)
 sc.frame_set(1)
