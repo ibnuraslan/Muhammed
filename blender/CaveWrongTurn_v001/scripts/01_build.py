@@ -255,6 +255,9 @@ plug.data.materials.clear(); plug.data.materials.append(M_CONC)
 bot = min(v.co.z for v in plug.data.vertices)
 plug.data.transform(Matrix.Translation((0, 0, -bot))); plug.location = (0, 0, bot)
 plug.scale = (1, 1, 0.001)
+_pt = bpy.data.textures.new("conc_lumps", 'CLOUDS'); _pt.noise_scale = 0.12
+_pm = plug.modifiers.new("sub", 'SUBSURF'); _pm.levels = 2; _pm.render_levels = 2
+_pd = plug.modifiers.new("lumps", 'DISPLACE'); _pd.texture = _pt; _pd.strength = 0.012; _pd.mid_level = 0.5
 # concrete stream (a slightly wobbly column) and the chute it comes from
 bpy.ops.mesh.primitive_cylinder_add(radius=0.085, depth=1.0, location=(0, 0.25, 0.5), vertices=20)
 STREAM = bpy.context.active_object; STREAM.name = "CONCRETE_Stream"; STREAM.data.materials.append(M_CONC); to_col(STREAM, C_FX)
@@ -586,16 +589,13 @@ BELIEF = route_curve("MAP_Belief", [(0.0, 0, 0.3), (0.0, 0, -1.25)] + [(x, 0, z)
                      [(x, 0, z) for x, z, h, w in PASS["KNOWN"][1:]] + [(4.45, 0, -2.0)], (0.75, 0.95, 1.0), 9.0)
 REAL = route_curve("MAP_Real", [(x, 0, z) for x, z, h, w in PASS["WRONG"]] + [(6.62, 0, -4.95), (6.72, 0, -5.9), (6.78, 0, -6.6)], (1.0, 0.06, 0.02), 14.0)
 # the "opens up" glow in the big chamber: a soft disc on the cut face
-bpy.ops.mesh.primitive_circle_add(vertices=48, radius=1.0, fill_type='TRIFAN', location=(4.45, -0.48, -2.0), rotation=(math.radians(90), 0, 0))
-GLOW = bpy.context.active_object; GLOW.name = "MAP_ChamberGlow"; GLOW.scale = (1.0, 0.8, 1)
+bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.035, major_segments=64, location=(4.45, -0.48, -2.0), rotation=(math.radians(90), 0, 0))
+GLOW = bpy.context.active_object; GLOW.name = "MAP_ChamberGlow"; GLOW.scale = (1.2, 1.0, 0.95)
 m = bpy.data.materials.new("M_ChamberGlow"); m.use_nodes = True; nt = m.node_tree
 for n in list(nt.nodes):
     if n.type == 'BSDF_PRINCIPLED': nt.nodes.remove(n)
 em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.6, 0.9, 1.0, 1); em.inputs["Strength"].default_value = 0.0
-tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader")
-gr = nt.nodes.new("ShaderNodeTexGradient"); gr.gradient_type = 'SPHERICAL'; tc = nt.nodes.new("ShaderNodeTexCoord")
-nt.links.new(tc.outputs["Object"], gr.inputs["Vector"]); nt.links.new(gr.outputs["Fac"], mx.inputs["Fac"])
-nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
 GLOW.data.materials.append(m); to_col(GLOW, C_FX)
 # the fork marker: a ring that pulses on "wrong turn"
 bpy.ops.mesh.primitive_torus_add(major_radius=0.42, minor_radius=0.03, location=(2.0, -0.5, -2.75), rotation=(math.radians(90), 0, 0))

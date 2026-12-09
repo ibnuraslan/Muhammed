@@ -261,13 +261,15 @@ for k in range(4):
 vis(O["Caver_BeamVol"], 1, True); vis(O["Caver_BeamVol"], B["B3"] + 18, False)
 for nm_ in ("Caver", "Rescuer1", "Rescuer2"):
     O[nm_ + "_Strap"].hide_render = True; O[nm_ + "_Strap"].hide_viewport = True
+for s_ in "LR":
+    O["Caver_KneePad." + s_].hide_render = True; O["Caver_KneePad." + s_].hide_viewport = True
 # ================================================================== RESCUERS (B8-B9): seated hauling on the pocket floor
 RB = {}
 def floor_pt(x, y, ztop=-4.2):
     h = cast((x, y, ztop), (0, 0, -1)); return h
 SEATS = {"Rescuer2": (5.92, 0.06), "Rescuer1": (5.42, 0.5)}
 YAWS = {"Rescuer2": 68.0, "Rescuer1": 82.0}
-FOOTD = {"Rescuer2": 0.34, "Rescuer1": 0.42}
+FOOTD = {"Rescuer2": 0.28, "Rescuer1": 0.42}
 YAW = 68.0
 for rg in (R1, R2):
     H = Human(CTRL[rg.name]); RB[rg.name] = H
@@ -347,12 +349,12 @@ for rg in (R1, R2):
         apply_pose(rg, s_, "relaxed", F_FAIL + 14)
         apply_pose(rg, s_, "relaxed", B["B10"] + 60)
 # the anchor fails: hanger and pulley drop to the floor
-fz = floor_at(6.5, -4.3) or -5.1
+fz = floor_at(6.22, -4.3) or -5.1
 for o, z_end in ((PUL, fz + 0.06), (HANG, fz + 0.03)):
     o.keyframe_insert("location", frame=F_FAIL); o.keyframe_insert("rotation_euler", frame=F_FAIL)
     p0 = o.location.copy()
     for k in range(1, 9):
-        u = k / 8.0; o.location = Vector((lerp(p0.x, 6.48, u), p0.y, lerp(p0.z, z_end, u * u)))
+        u = k / 8.0; o.location = Vector((lerp(p0.x, 6.22, u), p0.y, lerp(p0.z, z_end, u * u)))
         o.keyframe_insert("location", frame=F_FAIL + int(18 * math.sqrt(u)))
     o.rotation_euler = (0, R_(70), 0); o.keyframe_insert("rotation_euler", frame=F_FAIL + 18)
 # rope keys every 2 frames over B8-B10
@@ -382,7 +384,7 @@ for o in (ROPE, O["ROPE_Coil"], PUL, HANG) + tuple(PUL.children):
     vis(o, 1, False); vis(o, B["B8"] - 30, True); vis(o, B["B11"] - 40, False)
 vis(O["ROPE_AnkleLoop"], 1, False)
 for o in [O["CASE"]] + list(O["CASE"].children):
-    vis(o, 1, False); vis(o, B["B8"] - 30, True); vis(o, B["B11"] - 40, False)
+    vis(o, 1, False); vis(o, B["B8"] - 30, True); vis(o, B["B10"] + 12, False)     # no logo in the death beat
 
 # ================================================================== map, front half, concrete
 F_OPEN = B["B3"] + 14
@@ -396,10 +398,11 @@ def key_bev(cd, f, v):
     cd.bevel_factor_end = v; cd.keyframe_insert("bevel_factor_end", frame=f)
 key_bev(BEL, 1, 0.0); key_bev(BEL, B["B3"] + 100, 0.0); key_bev(BEL, B["B3"] + 285, 1.0)
 key_bev(REAL, 1, 0.0); key_bev(REAL, B["B4"] + 5, 0.0); key_bev(REAL, B["B4"] + 90, 0.62); key_bev(REAL, B["B5"] + 140, 0.78)
-for o in (O["MAP_Belief"], O["MAP_Real"], O["MAP_ChamberGlow"]):
+for o in (O["MAP_Belief"], O["MAP_Real"]):
     vis(o, 1, False); vis(o, F_OPEN + 20, True); vis(o, B["B5"] + 70, False); vis(o, B["B11"] + 50, True)
 gl_em = [n for n in bpy.data.materials["M_ChamberGlow"].node_tree.nodes if n.type == 'EMISSION'][0].inputs["Strength"]
-for f, v in ((1, 0), (B["B3"] + 270, 0), (B["B3"] + 310, 2.5), (B["B4"], 2.5), (B["B4"] + 60, 1.2), (B["B5"] + 120, 0.0)):
+vis(O["MAP_ChamberGlow"], 1, False); vis(O["MAP_ChamberGlow"], B["B3"] + 272, True); vis(O["MAP_ChamberGlow"], B["B5"] + 70, False); vis(O["MAP_ChamberGlow"], B["B11"] + 50, True)
+for f, v in ((1, 0.6), (B["B3"] + 272, 0.6), (B["B3"] + 310, 4.0), (B["B4"], 4.0), (B["B4"] + 60, 1.5), (B["B5"] + 120, 1.5)):
     gl_em.default_value = v; gl_em.keyframe_insert("default_value", frame=f)
 bel_em = [n for n in bpy.data.materials["M_MAP_Belief"].node_tree.nodes if n.type == 'EMISSION'][0].inputs["Strength"]
 for f, v in ((1, 9), (B["B4"] + 20, 9), (B["B4"] + 70, 2.0), (B["B11"], 1.5)):
@@ -419,6 +422,13 @@ for f in range(F_C0, F_C1 + 1, 4):
 vis(STR, 1, False); vis(STR, F_C0 - 5, True); vis(STR, F_C1 + 6, False)
 STR.scale = (1, 1, 0.01); STR.keyframe_insert("scale", frame=F_C1 + 6)
 
+# while the front rock slides away, the camera sees night-black instead of sky through the gap
+wnt = sc.world.node_tree; bgn = wnt.nodes["Background"]; src = bgn.inputs["Color"].links[0].from_socket
+vm = wnt.nodes.new("ShaderNodeMix"); vm.data_type = 'RGBA'; vm.inputs["B"].default_value = (0.0, 0.0, 0.0, 1)
+wnt.links.new(src, vm.inputs["A"]); wnt.links.new(vm.outputs["Result"], bgn.inputs["Color"])
+for f, v in ((1, 0.0), (F_OPEN - 4, 0.0), (F_OPEN - 3, 1.0), (F_OPEN + 45, 1.0), (F_OPEN + 46, 0.0)):
+    vm.inputs["Factor"].default_value = v; vm.inputs["Factor"].keyframe_insert("default_value", frame=f)
+set_interp(sc.world.node_tree, 'CONSTANT')
 # ================================================================== lights per range
 KEY = O["L_MapKey"].data; RIM = O["L_MapRim"].data; SUN = O["L_Surface"].data
 for f, k, r_, s_ in ((1, 0, 0, 0), (F_OPEN - 1, 0, 0, 0), (F_OPEN + 30, 1400, 250, 0), (B["B6"], 1100, 200, 0), (B["B10"], 1300, 250, 4.5), (B["END"], 1300, 250, 4.5)):
@@ -441,15 +451,15 @@ def K(f, loc, tgt, lens): CK.append((f, Vector(loc), Vector(tgt), lens))
 def tk(f):
     h = head_w(f); t = tan_at(s_pelvis(min(f, F_SLIDE)) + 0.8); n = up_of(t); return h, t, n
 # B1-B2 inside the tunnel: always ahead of his face and above his hands (no foreground arms), slow orbit side to side
-h, t, n = tk(1);   K(1, h + t * 0.55 + n * 0.16 + Vector((0, -0.16, 0)), h + n * 0.02, 22)
-h, t, n = tk(110); K(110, h + t * 0.62 + n * 0.24 + Vector((0, -0.04, 0)), h, 22)
-h, t, n = tk(220); K(220, h + t * 0.60 + n * 0.22 + Vector((0, 0.10, 0)), h, 22)
-h, t, n = tk(B["B2"] + 20);  K(B["B2"] + 20, h + t * 0.52 + n * 0.18 + Vector((0, -0.08, 0)), h, 22)       # "extremely tight": push in
-h, t, n = tk(B["B2"] + 105); K(B["B2"] + 105, h + t * 0.44 + n * 0.14 + Vector((0, -0.16, 0)), h, 22)
+h, t, n = tk(1);   K(1, h + t * 0.62 + n * 0.07 + Vector((0, -0.14, 0)), h + n * 0.02, 22)
+h, t, n = tk(110); K(110, h + t * 0.66 + n * 0.11 + Vector((0, -0.04, 0)), h, 22)
+h, t, n = tk(220); K(220, h + t * 0.64 + n * 0.12 + Vector((0, 0.08, 0)), h, 22)
+h, t, n = tk(B["B2"] + 20);  K(B["B2"] + 20, h + t * 0.52 + n * 0.26 + Vector((0, -0.08, 0)), h, 22)       # "extremely tight": push in
+h, t, n = tk(B["B2"] + 105); K(B["B2"] + 105, h + t * 0.46 + n * 0.24 + Vector((0, -0.14, 0)), h, 22)
 h, t, n = tk(F_OPEN); K(F_OPEN, h + t * 0.40 + n * 0.10 + Vector((0, -0.12, 0)), h, 22)     # tight on his face while the front rock slides away
 K(F_OPEN + 60, Vector((h.x, -2.2, h.z + 0.1)), Vector((h.x, 0.3, h.z - 0.05)), 24)
-K(B["B3"] + 220, Vector((3.4, -12.0, -2.4)), Vector((3.4, 0.3, -2.6)), 36)                      # the map: whole cave, centred
-K(B["B4"] - 10, Vector((3.2, -12.6, -2.6)), Vector((3.2, 0.3, -2.8)), 36)
+K(B["B3"] + 220, Vector((3.1, -12.0, -2.4)), Vector((3.1, 0.3, -2.6)), 36)                      # the map: whole cave, centred
+K(B["B4"] - 10, Vector((3.0, -12.6, -2.6)), Vector((3.0, 0.3, -2.8)), 36)
 K(B["B4"] + 130, Vector((3.0, -5.8, -3.1)), Vector((3.0, 0.3, -3.4)), 32)                       # push toward the fork and him
 h = head_w(B["B5"] + 120)
 K(B["B5"] + 120, Vector((h.x - 0.2, -2.0, h.z + 0.15)), Vector((h.x, 0.3, h.z)), 30)            # lands on him in the wrong branch
@@ -466,11 +476,12 @@ K(B["B8"] + 135, Vector((5.28, -1.62, -4.66)), Vector((5.42, 0.3, -4.86)), 26)
 K(B["B8"] + 172, Vector((5.85, -2.7, -4.6)), Vector((5.9, 0.3, -4.75)), 24)                        # the pocket: rescuers, rope, pulley, him
 K(B["B9"] - 20, Vector((6.0, -2.6, -4.6)), Vector((6.05, 0.3, -4.75)), 24)
 K(B["B9"] + 60, Vector((6.1, -2.7, -4.8)), Vector((6.2, 0.3, -4.95)), 24)                          # bolt gone, rescuers fallen, his boots slip
-K(B["B10"] + 20, Vector((6.4, -2.4, -5.0)), Vector((6.6, 0.3, -5.25)), 24)
-K(B["B10"] + 95, Vector((3.4, -10.5, -3.2)), Vector((3.2, 0.3, -3.2)), 30)                        # pull back: the whole cave, the pour at the top, him far below
+hs2 = head_w(B["B10"] + 20)
+K(B["B10"] + 20, Vector((hs2.x - 0.1, -1.1, hs2.z + 0.1)), Vector((hs2.x, 0.3, hs2.z + 0.1)), 26)      # his face, lamp still on
+K(B["B10"] + 95, Vector((4.4, -10.5, -3.4)), Vector((4.4, 0.3, -3.7)), 26)                        # pull back: the whole cave, the pour at the top, him far below
 K(B["B11"] - 60, Vector((0.2, -3.7, 0.75)), Vector((0.15, 0.6, 0.15)), 24)                         # mixer, chute, pour into the shaft, memorial stone
 K(B["B11"] + 15, Vector((1.25, -1.3, 0.55)), Vector((1.4, 0.65, 0.32)), 24)                        # the plaque
-K(B["B11"] + 50, Vector((1.8, -6.5, -0.4)), Vector((2.4, 0.3, -1.8)), 28)                          # back out first, then down
+K(B["B11"] + 50, Vector((1.8, -6.5, -0.2)), Vector((1.6, 0.3, -0.6)), 28)                          # back out first, then down
 K(B["END"], Vector((3.2, -15.5, -2.9)), Vector((3.2, 0.3, -3.1)), 30)                               # the whole sealed cave, him still inside
 CK.sort(key=lambda k: k[0])
 fx = pchip([(k[0], k[1].x) for k in CK]); fy = pchip([(k[0], k[1].y) for k in CK]); fz = pchip([(k[0], k[1].z) for k in CK])
@@ -478,7 +489,7 @@ tx = pchip([(k[0], k[2].x) for k in CK]); ty = pchip([(k[0], k[2].y) for k in CK
 fl_ = pchip([(k[0], k[3]) for k in CK])
 CAM.rotation_mode = 'QUATERNION'; prevq = None
 RIM_O = O["L_Rim"]
-for f, e in ((1, 3.0), (F_OPEN, 3.0), (F_OPEN + 40, 25.0), (B["B10"] + 60, 25.0), (B["B10"] + 100, 0.0)):
+for f, e in ((1, 0.0),):      # the follow rim light lit the tunnel roofs into pale arcs: off (the map rim light stays)
     RIM_O.data.energy = e; RIM_O.data.keyframe_insert("energy", frame=f)
 for f in range(1, B["END"] + 1):
     loc = Vector((fx(f), fy(f), fz(f))); tgt = Vector((tx(f), ty(f), tz(f)))
@@ -497,5 +508,8 @@ for f in range(1, B["END"] + 1):
 CAM.data.dof.use_dof = True
 for o in (CAV, R1, R2): quat_continuity(o)
 json.dump(B, open(os.path.join(os.path.dirname(OUT), "beats_used.json"), "w"))
+for L_ in [o for o in O if o.type == 'LIGHT']:
+    L_.visible_camera = False                     # area/spot lights never show up as shapes in frame
+O["ROCK_Front"].cycles.use_motion_blur = False  # the sliding cutaway reads as a clean slide, not a ghost
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("ANIM_DONE", OUT)
