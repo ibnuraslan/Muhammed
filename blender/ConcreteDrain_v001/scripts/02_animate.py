@@ -44,7 +44,7 @@ env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load
 mp = nt.nodes.new("ShaderNodeMapping"); tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
 nt.links.new(mp.outputs["Vector"], env.inputs["Vector"]); mp.inputs["Rotation"].default_value = (0, 0, R_(140))
 mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.name = "STORM"
-mix.inputs["Factor"].default_value = 0.0; mix.inputs["B"].default_value = (0.16, 0.2, 0.34, 1)
+mix.inputs["Factor"].default_value = 0.0; mix.inputs["B"].default_value = (0.32, 0.38, 0.58, 1)
 nt.links.new(env.outputs["Color"], mix.inputs["A"])
 bgn = nt.nodes.new("ShaderNodeBackground"); bgn.name = "BG"; bgn.inputs["Strength"].default_value = 1.0
 outn = nt.nodes.new("ShaderNodeOutputWorld"); nt.links.new(mix.outputs["Result"], bgn.inputs["Color"]); nt.links.new(bgn.outputs["Background"], outn.inputs["Surface"])
@@ -53,7 +53,7 @@ STORM0, STORM1 = B[5][1] - 260, B[6][0] + 60     # the sky darkens while the cam
 CLEAR0, CLEAR1 = B[7][0] - 30, B[7][0] + 120
 for f, v in ((1, 0.0), (STORM0, 0.0), (STORM1, 1.0), (CLEAR0, 1.0), (CLEAR1, 0.55)):
     kv(mix.inputs["Factor"], f, v)
-for f, v in ((1, 1.0), (STORM0, 1.0), (STORM1, 0.45), (CLEAR0, 0.45), (CLEAR1, 0.7)):
+for f, v in ((1, 1.0), (STORM0, 1.0), (STORM1, 0.8), (CLEAR0, 0.8), (CLEAR1, 0.95)):
     kv(bgn.inputs["Strength"], f, v)
 
 # ------------------------------------------------------------------ lights: warm sun key, cool rim, coloured fills
@@ -67,7 +67,7 @@ def light(name, kind, loc, energy, col, size=1.0, rot=None, target=None):
     return o
 SUN = light("SunKey", 'SUN', (0, 0, 30), 3.2, (1.0, 0.86, 0.68), rot=(R_(52), 0, R_(-35)))
 RIM = light("SunRim", 'SUN', (0, 0, 30), 1.4, (0.55, 0.75, 1.0), rot=(R_(70), 0, R_(165)))
-for f, a_, b_ in ((1, 3.2, 1.4), (STORM0, 3.2, 1.4), (STORM1, 0.35, 0.9), (CLEAR0, 0.35, 0.9), (CLEAR1, 1.6, 1.2)):
+for f, a_, b_ in ((1, 3.2, 1.4), (STORM0, 3.2, 1.4), (STORM1, 1.1, 1.3), (CLEAR0, 1.1, 1.3), (CLEAR1, 1.6, 1.2)):
     SUN.data.energy = a_; SUN.data.keyframe_insert("energy", frame=f); RIM.data.energy = b_; RIM.data.keyframe_insert("energy", frame=f)
 # cross-section fill: a long soft warm area light in front of the cut face + a cool one from below-left
 CUTF = light("CutFill", 'AREA', (8, -9, -0.5), 260, (1.0, 0.9, 0.8), size=14, target=(8, 0, -1.8))
@@ -313,7 +313,7 @@ SW = MQ.copy(); SW.data = MQ.data.copy(); SW.name = "MosquitoSwarmUnit"; sc.coll
 dec = SW.modifiers.new("dec", 'DECIMATE'); dec.ratio = 0.03
 SW.location = (0, 0, -60); SW.scale = (2.2, 2.2, 2.2)
 MQ_SPOT = Vector((-6.0, 3.05, 0.0))
-FM0 = B[6][0] + 270                              # hero mosquito lands on the standing water
+FM0 = B[6][0] + 330                              # hero mosquito lands on the standing water
 def flood_z(f):
     sc.frame_set(f); return FL.location.z + 0.002
 MQ.rotation_euler = (0, 0, R_(30))
@@ -340,9 +340,9 @@ SH = Vector((1.75, 11.95, 0.0))
 bpy.ops.mesh.primitive_cone_add(radius1=0.15, radius2=1.0, depth=1.2, vertices=40, location=(SH.x, SH.y, -0.55))
 SC_ = bpy.context.active_object; SC_.name = "SinkCutter"
 d4 = SC_.modifiers.new("ragged", 'DISPLACE'); t4 = bpy.data.textures.new("ragged", 'CLOUDS'); t4.noise_scale = 0.12; d4.texture = t4; d4.strength = 0.12
-SC_.hide_render = True; SC_.display_type = 'WIRE'
+SC_.hide_render = True; SC_.display_type = 'WIRE'; SC_.data.materials.append(bpy.data.materials["mud"])
 for tgt_ in ("Lawns", "Soil"):
-    md = O[tgt_].modifiers.new("sinkhole", 'BOOLEAN'); md.object = SC_; md.solver = 'EXACT'
+    md = O[tgt_].modifiers.new("sinkhole", 'BOOLEAN'); md.object = SC_; md.solver = 'EXACT'; md.material_mode = 'TRANSFER'
 S0 = B[2][0] + 110
 for f, s in ((1, 0.12), (S0, 0.12), (S0 + 40, 0.3), (S0 + 120, 0.55), (B[3][0], 0.6)): ks(SC_, f, (s, s, 1.0))
 # clods tumbling in
@@ -426,6 +426,10 @@ blinks(O["Ruth"], [90, 300, 610, 790, 925, 2470, 2650, 2790])
 
 # ---- Official, beat 7: holds the notice out; she takes it
 OPOS = Vector((-2.02, 11.72, 0.0)); NT = O["Notice"]; NT.rotation_mode = 'XYZ'
+nmt = NT.data.materials[0].node_tree; npb = nmt.nodes["Principled BSDF"]; nti = [n for n in nmt.nodes if n.type == 'TEX_IMAGE'][0]
+geo = nmt.nodes.new("ShaderNodeNewGeometry"); bmx = nmt.nodes.new("ShaderNodeMix"); bmx.data_type = 'RGBA'
+bmx.inputs["B"].default_value = (0.93, 0.92, 0.88, 1); nmt.links.new(geo.outputs["Backfacing"], bmx.inputs["Factor"])
+nmt.links.new(nti.outputs["Color"], bmx.inputs["A"]); nmt.links.new(bmx.outputs["Result"], npb.inputs["Base Color"])
 F7 = B[7][0]
 for f in (F7 - 60, F7, F7 + 70, F7 + 100, F7 + 160, F7 + 260, FEND):
     stand(OFh, f, OPOS, 180.0, flex=4, head=(-6, 0))
@@ -532,9 +536,10 @@ ck(b6[1], (-5.0, 5.8, 2.4), (-2.0, 13.0, 1.4), 28, 5.6)
 ck(b7[0] + 70, (-0.3, 11.2, 1.55), (-2.0, 12.3, 1.3), 32, 4.0, (-2.02, 12.28, 1.15))
 ck(b7[0] + 140, (-1.5, 13.25, 1.62), (-2.0, 12.45, 1.2), 30, 2.8, (-2.0, 12.47, 1.2))
 ck(b7[0] + 215, (-1.65, 13.18, 1.58), (-2.0, 12.45, 1.18), 34, 2.8, (-2.0, 12.47, 1.2))
+ck(b7[0] + 258, (-0.9, 12.95, 1.62), (-2.0, 12.75, 1.45), 40, 2.8, (-2.0, 12.75, 1.5))
 hp = head_at('Ruth', b7[0] + 300); ck(b7[0] + 300, hp + Vector((0.55, -0.95, 0.05)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
 ck(b7[0] + 380, (-0.6, 13.9, 2.2), (2.2, 10.0, 2.3), 40, 5.6, (2.2, 10.0, 2.4))
-ck(FEND, (0.3, 12.7, 2.25), (2.2, 10.0, 2.4), 46, 5.6, (2.2, 10.0, 2.45))
+ck(FEND, (0.3, 12.7, 2.25), (2.05, 9.95, 2.4), 36, 5.6, (2.2, 10.0, 2.45))
 SIGN.location = (2.2, 9.95, 0.0); SIGN.rotation_euler = (0, 0, R_(180 - 25))
 bake_camera()
 

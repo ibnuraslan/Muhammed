@@ -321,7 +321,7 @@ print("WB dims", tuple(wb.dimensions))
 # ------------------------------------------------------------------ characters (MPFB, real MakeHuman garments)
 EB = "eyebrow001/eyebrow001.mhclo"
 for m_ in bpy.data.materials: m_.use_fake_user = True      # MPFB purges orphan data when it builds a human
-SHE, SHE_B = human("Ruth", 0.0, 0.78, {"caucasian": 0.9, "asian": 0.05, "african": 0.05}, "bob02/bob02.mhclo",
+SHE, SHE_B = human("Ruth", 0.0, 0.78, {"caucasian": 0.9, "asian": 0.05, "african": 0.05}, "bob01/bob01.mhclo",
                    "old_caucasian_female/old_caucasian_female.mhmat", "eyebrow010/eyebrow010.mhclo", height=0.45, weight=0.55,
                    muscle=0.45, clothes=["female_casualsuit01/female_casualsuit01.mhclo", "shoes01/shoes01.mhclo"])
 NB, NB_B = human("Neighbour", 1.0, 0.5, {"african": 0.75, "caucasian": 0.2, "asian": 0.05}, "short01/short01.mhclo",
