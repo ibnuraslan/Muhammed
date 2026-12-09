@@ -19,23 +19,27 @@ def F(t): return 1 + round(t * 60)
 def log(*a): print("LOG", " ".join(str(x) for x in a))
 
 # ------------------------------------------------------------------ beats (blocking at 2.4 words/s; replaced by VO times)
-WPS = 2.4
-WORDS = [8, 7, 14, 8, 15, 6, 19, 11, 10]
-t = 0.3; BEAT_T = []
-for n in WORDS:
-    BEAT_T.append(t); t += n / WPS
-END_T = t + 1.1
+# built to the client VO (word timings from pipeline/transcribe.py): every beat and event sits on its word
+VOW = json.load(open(os.path.join(os.path.dirname(HERE), "NukeUnderFleet_v001_VO.words.json")))
+def wi(word, after=0):
+    for i in range(after, len(VOW)):
+        if VOW[i][2].lower().strip(".,!?").startswith(word.lower()): return i
+    raise KeyError(word)
+BEAT_W = [0, wi("then"), wi("Navy") - 1, wi("so"), wi("sitting") - 2, wi("Other"), wi("and"), wi("experiment") - 1, wi("Instead")]
+BEAT_T = [VOW[i][0] for i in BEAT_W]
+END_T = VOW[-1][1] + 0.5
 B = [F(x) for x in BEAT_T] + [F(END_T)]
-def W(beat, word): return F(BEAT_T[beat] + word / WPS)     # frame of a word inside a beat
 END = B[-1]
 sc.frame_start, sc.frame_end = 1, END
-log("BEATS", B, "END", END)
-DET = W(3, 6)          # "detonated"
-LSMW = W(4, 8)         # "L S M sixty"
-PULV = W(4, 14)        # "pulverized"
-RAD = W(6, 13)         # "radiation"
-DESTR = W(6, 18)       # "destroyed"
-ERASE = W(8, 9)        # "erased"
+log("BEATS", B, "END", END, [VOW[i][2] for i in BEAT_W])
+def WF(word, after=0): return F(VOW[wi(word, after)][0])
+DET = WF("detonated")
+LSMW = WF("LSM")
+PULV = WF("pulverized")
+RAD = WF("radiation")
+DESTR = WF("destroyed")
+ERASE = WF("erased")
+WORDS = [BEAT_W[i + 1] - BEAT_W[i] for i in range(len(BEAT_W) - 1)] + [len(VOW) - BEAT_W[-1]]; WPS = None
 log("EVENTS det", DET, "lsm", LSMW, "pulv", PULV, "rad", RAD, "destr", DESTR, "erase", ERASE)
 
 def key_vec(obj, path, f, v, interp=None):
@@ -179,8 +183,9 @@ for r in SAILORS: seat_hat(r, O[r.name + "_Hat"])
 # into the whaleboat (while the camera looks away): Child Of the boat, seated on the thwarts
 WB = O["Whaleboat"]
 BOARD = B[2] + 210
-BOAT_PATH = [(1, Vector((24.0, 11.5, 0.0))), (BOARD, Vector((24.0, 11.5, 0.0))), (BOARD + 40, Vector((34.0, 20.0, 0.0))),
-             (B[3], Vector((95.0, 85.0, 0.0))), (B[3] + 200, Vector((260.0, 260.0, 0.0))), (END, Vector((420.0, 470.0, 0.0)))]
+BOAT_PATH = [(1, Vector((12.0, -14.5, 0.0))), (BOARD, Vector((12.0, -14.5, 0.0))), (BOARD + 30, Vector((40.0, -13.0, 0.0))),
+             (BOARD + 65, Vector((56.0, 6.0, 0.0))), (B[3] + 60, Vector((95.0, 70.0, 0.0))), (B[3] + 260, Vector((260.0, 260.0, 0.0))),
+             (END, Vector((420.0, 470.0, 0.0)))]
 for f in range(1, END + 1, 6):
     pv = Vector([pchip([(k[0], k[1][i]) for k in BOAT_PATH])(f) for i in range(3)])
     nx = Vector([pchip([(k[0], k[1][i]) for k in BOAT_PATH])(f + 6) for i in range(3)])
@@ -235,7 +240,7 @@ CAPK = [(1, 0.001, 0.0), (PULV - 40, 0.001, 600.0), (B[5], 380.0, 1000.0), (B[6]
 for f, r_, z_ in CAPK:
     O["FX_Cap"].scale = (r_, r_, r_); O["FX_Cap"].location = (0, 0, z_)
     O["FX_Cap"].keyframe_insert("scale", frame=f); O["FX_Cap"].keyframe_insert("location", frame=f)
-SPK = [(1, 0.001, 0), (LSMW - 12, 0.001, 0), (LSMW + 40, 90.0, 1), (PULV + 40, 260.0, 1), (B[6], 300.0, 1), (B[7], 310.0, 1)]
+SPK = [(1, 0.001, 0), (DET + 10, 0.001, 0), (DET + 60, 45.0, 1), (LSMW - 12, 60.0, 0), (LSMW + 40, 110.0, 1), (PULV + 40, 260.0, 1), (B[6], 300.0, 1), (B[7], 310.0, 1)]
 for f, l_, _ in SPK:
     O["FX_Spray"].scale = (l_, 1, 1); O["FX_Spray"].keyframe_insert("scale", frame=f)
 FALLK = [(1, 0.0, 0.0), (B[5] + 10, 0.0, 0.0), (B[6], 0.35, 0.0), (B[6] + 300, 0.6, 0.0), (B[7], 0.75, 0.45), (B[7] + 100, 0.8, 1.0), (END, 0.85, 1.0)]
@@ -251,7 +256,7 @@ for f, v in RINGK:
     O["FX_Ring"].location = v; O["FX_Ring"].keyframe_insert("location", frame=f)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], 1, False)
-vis(O["FX_ColumnCloud"], LSMW - 12, True); vis(O["FX_SprayJets"], LSMW - 12, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[5] - 10, True)
+vis(O["FX_ColumnCloud"], LSMW - 12, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[5] - 10, True)
 vis(O["FX_SurgeBody"], 1, False); vis(O["FX_SurgeBody"], B[5] - 10, True); vis(O["FX_SurgeBody"], B[7] + 40, False)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], B[7] + 104, False)        # fully dissipated (every puff has shrunk to nothing) before it is hidden
@@ -263,7 +268,10 @@ for mn in ("M_Spray", "M_CapCloud", "M_Surge"):
 
 # LSM-60 rides up on the dome, then breaks apart on "LSM sixty" and its pieces are flung up into the column
 LSM = O["LSM60"]
-for f, z_, rx, ry in ((1, 0.0, 0, 0), (DET + 6, 0.0, 0, 0), (DET + 40, 25.0, 2, -3), (B[4] + 120, 66.0, 6, -9), (LSMW, 93.0, 10, -16)):
+def dome_h(f):
+    ks = [(k[0], k[1][1]) for k in DOME_K]; return pchip(ks)(f)
+LSMK = [(1, 0.0, 0, 0), (DET + 6, 0.0, 0, 0)] + [(f, max(0.0, dome_h(f) - 4.5), 10 * (f - DET) / (LSMW - DET), -16 * (f - DET) / (LSMW - DET)) for f in range(DET + 12, LSMW + 1, 6)]
+for f, z_, rx, ry in LSMK:
     LSM.location = (0, 0, z_); LSM.rotation_euler = (R_(rx), R_(ry), 0)
     LSM.keyframe_insert("location", frame=f); LSM.keyframe_insert("rotation_euler", frame=f)
 parts = [o for o in O if o.parent == LSM and o.type in ('MESH',)]
@@ -337,7 +345,7 @@ ship_keys("BB_A", [(1, 0, 0, 0, 0), (fb, 0, 0, 0, 0), (fb + 30, 3.0, 12, -2, 0),
 for nm in ("CA_A", "BB_B", "DD_B", "CA_B"):
     ob = O[nm]; rad = ob.location.to_2d().length; ship_keys(nm, rock(nm, ARR(rad), END, 7.0))
 fc_ = ARR(650)
-ship_keys("CV_A", rock("CV_A", fc_, B[6] + 200, 6.0) + [(B[6] + 230, 0.0, 2.0, 0.5, 0), (RAD, -1.5, 5.0, 2.5, 0), (DESTR, -6.0, 9.0, 6.0, 1),
+ship_keys("CV_A", rock("CV_A", fc_, RAD - 60, 6.0) + [(RAD - 30, 0.0, 2.0, 0.5, 0), (RAD, -1.5, 5.0, 2.5, 0), (DESTR, -6.0, 9.0, 6.0, 1),
                                                        (B[7] + 150, -11.0, 14.0, 10.0, 2), (END, -20.0, 18.0, 15.0, 3)])
 # contamination: the survivors' paint picks up a glowing green stain as the base surge rolls over them
 SURGE_AT = lambda rad: int(B[5] - 10 + (rad / 900.0) * (B[6] + 200 - (B[5] - 10)))
@@ -384,7 +392,7 @@ if VO:
     se = sc.sequence_editor; strips = se.strips if hasattr(se, "strips") else se.sequences
     strips.new_sound("VO", VO, 1, 1)
 sc["BEATS"] = B
-json.dump({"beats": B, "words": WORDS, "wps": WPS, "end": END, "events": {"det": DET, "lsm": LSMW, "pulv": PULV, "rad": RAD, "destr": DESTR, "erase": ERASE}},
+json.dump({"beats": B, "beat_words": [VOW[i][2] for i in BEAT_W], "beat_times": BEAT_T, "end": END, "events": {"det": DET, "lsm": LSMW, "pulv": PULV, "rad": RAD, "destr": DESTR, "erase": ERASE}},
           open(os.path.join(os.path.dirname(HERE), "beats.json"), "w"), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("ANIM_DONE", OUT)

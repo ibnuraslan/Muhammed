@@ -122,6 +122,9 @@ nt.links.new(mxw.outputs[0], wo.inputs["Surface"])
 sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", 'SUN')); C_ENV.objects.link(sun)
 sun.data.energy = 4.2; sun.data.angle = R_(1.5); sun.data.color = (1.0, 0.95, 0.86)
 sun.rotation_euler = (R_(38), R_(0), R_(-35))
+rim = bpy.data.objects.new("RimSun", bpy.data.lights.new("RimSun", 'SUN')); C_ENV.objects.link(rim)
+rim.data.energy = 1.6; rim.data.angle = R_(3); rim.data.color = (0.75, 0.88, 1.0); rim.rotation_euler = (R_(62), R_(0), R_(150))
+rim.data.use_shadow = True
 
 # ================================================================== WATER (radial mesh, dense at GZ; GN waves + ring)
 def radial_water(name, r0=0.35, ratio=1.026, rmax=9000.0, seg=1024):
@@ -321,6 +324,9 @@ def import_glb(path, name, c):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=path)
     new = [o for o in bpy.data.objects if o not in before]
+    for o in list(new):        # no national flags or ensigns anywhere (director note 1)
+        if o.type == 'MESH' and any(k in o.name.lower() for k in ("flag", "jp navy", "jp_navy", "ensign")):
+            print("REMOVED flag mesh", o.name); new.remove(o); bpy.data.objects.remove(o, do_unlink=True)
     meshes = [o for o in new if o.type == 'MESH']
     for o in new:
         for cc in list(o.users_collection): cc.objects.unlink(o)
@@ -376,14 +382,14 @@ def navy_paint(name, base=(0.30, 0.34, 0.39), deck=(0.17, 0.19, 0.22), draft=6.0
     mxc.inputs["B"].default_value = (*deck, 1)
     # contamination glow (keyed per ship material in stage B) and rust/scorch (keyed)
     gt = N.new("ShaderNodeMix"); gt.data_type = 'RGBA'; gt.name = "GREEN_TINT"; gt.inputs["Factor"].default_value = 0.0
-    gt.inputs["B"].default_value = (0.18, 0.55, 0.08, 1); L.new(mxc.outputs["Result"], gt.inputs["A"])
+    gt.inputs["B"].default_value = (0.30, 0.42, 0.16, 1); L.new(mxc.outputs["Result"], gt.inputs["A"])
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.6; L.new(tc.outputs["Object"], nz.inputs["Vector"])
     gm_ = N.new("ShaderNodeMath"); gm_.operation = 'MULTIPLY'; L.new(nz.outputs["Fac"], gm_.inputs[0])
     gv = N.new("ShaderNodeValue"); gv.name = "GREEN"; gv.outputs[0].default_value = 0.0; L.new(gv.outputs[0], gm_.inputs[1])
     L.new(gm_.outputs[0], gt.inputs["Factor"])
     L.new(gt.outputs["Result"], p.inputs["Base Color"])
-    p.inputs["Emission Color"].default_value = (0.35, 1.0, 0.15, 1)
-    ge = N.new("ShaderNodeMath"); ge.operation = 'MULTIPLY'; ge.inputs[1].default_value = 1.2; L.new(gm_.outputs[0], ge.inputs[0])
+    p.inputs["Emission Color"].default_value = (0.45, 0.85, 0.30, 1)
+    ge = N.new("ShaderNodeMath"); ge.operation = 'MULTIPLY'; ge.inputs[1].default_value = 0.18; L.new(gm_.outputs[0], ge.inputs[0])
     gq = N.new("ShaderNodeMath"); gq.operation = 'MULTIPLY'; L.new(ge.outputs[0], gq.inputs[0]); L.new(gm_.outputs[0], gq.inputs[1])
     L.new(gq.outputs[0], p.inputs["Emission Strength"])
     L.new(p.outputs[0], out.inputs["Surface"])
@@ -631,7 +637,7 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     tl = N.new("ShaderNodeBsdfTranslucent"); tl.inputs["Color"].default_value = (*col, 1)
     em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*shadow, 1); em.inputs["Strength"].default_value = emit
     gr = N.new("ShaderNodeMix"); gr.data_type = 'RGBA'; gr.name = name_green; gr.inputs["Factor"].default_value = 0.0
-    gr.inputs["B"].default_value = (0.55, 0.90, 0.35, 1)
+    gr.inputs["B"].default_value = (0.72, 0.86, 0.58, 1)
     geo_ = N.new("ShaderNodeNewGeometry"); sz_ = N.new("ShaderNodeSeparateXYZ"); L.new(geo_.outputs["Position"], sz_.inputs[0])
     nz_ = N.new("ShaderNodeSeparateXYZ"); L.new(geo_.outputs["Normal"], nz_.inputs[0])
     hz = N.new("ShaderNodeMapRange"); hz.inputs["From Min"].default_value = 0.0; hz.inputs["From Max"].default_value = 260.0
@@ -902,6 +908,7 @@ cy.samples = 24; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; 
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 32
 cy.caustics_reflective = False; cy.caustics_refractive = False
 sc.render.use_persistent_data = True
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.4
 sc["CABLE_TOP"] = list(CABLE_TOP)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("BUILD_DONE", OUT)

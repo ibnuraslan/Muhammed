@@ -16,14 +16,14 @@ CAMK = [
     (B[1] + 25, lambda: P(5.0, -12.0, -15.0), lambda: P(1.4, -5.2, -1.0),    20),
     (B[1] + 72, lambda: P(5.6, -12.6, -2.2),  lambda: P(10.0, -5.2, 1.2),    21),
     (B[1] + 86, lambda: P(6.2, -13.0, 1.7),   lambda: P(17.0, -5.2, 1.9),    23),
-    (B[1] + 130, lambda: P(10.0, -9.2, 5.8),  lambda: P(8.0, 0.0, 2.4),      24),
+    (B[1] + 130, lambda: P(10.6, -8.2, 7.6),  lambda: P(8.0, 0.0, 2.4),      24),
     (B[2],     lambda: P(12.6, -1.6, 5.0),    lambda: P(0.0, 0.8, 1.8),      26),
     # B3: the crate (logo) and the sailors walking toward the camera; Sailor2 looks up; crane up to the boat; the fleet
     (B[2] + 70, lambda: P(11.0, -0.4, 3.9),   lambda: P(1.8, 1.6, 1.9),      30),
     (B[2] + 140, lambda: P(9.8, 0.2, 3.5),    lambda: head_of(S2R, B[2] + 140), 32),
-    (B[2] + 205, lambda: P(10.2, -0.6, 7.2),  lambda: P(30.0, 10.0, 0.0),    28),
-    (B[2] + 260, lambda: P(8.0, -6.0, 20.0),  lambda: P(42.0, 26.0, 0.0),    26),
-    (B[3],     lambda: P(-60.0, -170.0, 160.0), lambda: P(10.0, 20.0, 0.0),  24),
+    (B[2] + 185, lambda: P(10.4, -0.4, 6.0),  lambda: P(120.0, 70.0, 25.0),  30),
+    (B[2] + 240, lambda: P(14.0, -2.0, 16.0), lambda: P(52.0, 0.0, 0.0),     28),
+    (B[3],     lambda: P(-40.0, -120.0, 70.0), lambda: P(60.0, 30.0, 0.0),   26),
     # B4: the dive to the water line, 300 m out on a long lens; "detonated it": the flash
     (B[3] + 76, lambda: P(-260.0, -90.0, 60.0), lambda: P(0.0, 0.0, 10.0),   35),
     (B[3] + 136, lambda: P(-300.0, -40.0, 8.0), lambda: P(0.0, 0.0, 8.0),    85),
@@ -60,7 +60,8 @@ CPOS = vp([(k[0], k[1]) for k in KF]); CTGT = vp([(k[0], k[2]) for k in KF]); CL
 cam_data = bpy.data.cameras.new("CAM_Film"); cam = bpy.data.objects.new("CAM_Film", cam_data)
 bpy.data.collections["ENV"].objects.link(cam); sc.camera = cam
 cam_data.sensor_fit = 'AUTO'; cam_data.sensor_width = 36.0; cam_data.clip_start = 0.05; cam_data.clip_end = 20000.0
-cam_data.dof.use_dof = False
+cam_data.dof.use_dof = True
+FST = pchip([(1, 4.0), (B[1] - 20, 4.0), (B[1] + 20, 22.0), (B[2] + 50, 22.0), (B[2] + 80, 4.0), (B[2] + 165, 4.0), (B[2] + 200, 22.0)])
 cam.rotation_mode = 'QUATERNION'
 prev_q = None
 for f in range(1, END + 1):
@@ -70,6 +71,13 @@ for f in range(1, END + 1):
     if prev_q is not None and prev_q.dot(q) < 0: q = -q
     prev_q = q
     cam.location = p; cam.rotation_quaternion = q; cam_data.lens = CLENS(f)
+    cam_data.dof.focus_distance = (t_ - p).length; cam_data.dof.aperture_fstop = FST(f)
     cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_quaternion", frame=f); cam_data.keyframe_insert("lens", frame=f)
+    cam_data.keyframe_insert("dof.focus_distance", frame=f); cam_data.keyframe_insert("dof.aperture_fstop", frame=f)
+# a small catchlight near the lens for the sailors' eyes (deck beat only)
+cl = bpy.data.objects.new("CatchLight", bpy.data.lights.new("CatchLight", 'POINT')); bpy.data.collections["ENV"].objects.link(cl)
+cl.data.shadow_soft_size = 0.15; cl.data.color = (1.0, 0.96, 0.9); cl.parent = cam; cl.location = (0.35, 0.25, 0.0)
+for f, e in ((1, 0.0), (B[2] - 10, 0.0), (B[2] + 10, 25.0), (B[2] + 190, 25.0), (B[2] + 205, 0.0)):
+    cl.data.energy = e; cl.data.keyframe_insert("energy", frame=f)
 sc["CAMK"] = CAMK_F
 log("CAMERA baked", len(KF), "keys")
