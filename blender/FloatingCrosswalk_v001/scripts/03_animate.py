@@ -214,6 +214,23 @@ for o in O:
             o["prog"] = 1.01; o.keyframe_insert('["prog"]', frame=F_DARK_ALL)
 
 R1, R2 = O["Roller1"], O["Roller2"]
+BEST_N = {}
+def best_finger_dir(rig, s, f, C, axis, ref, pole):
+    """try 8 finger directions around the pole axis; keep the one the wrist reaches with the least error"""
+    key = (rig.name, s)
+    if key in BEST_N: return BEST_N[key]
+    a0 = (ref - axis * ref.dot(axis)).normalized(); b0 = axis.cross(a0)
+    best = None
+    for k in range(8):
+        ang = k * math.pi / 4; n = a0 * math.cos(ang) + b0 * math.sin(ang)
+        e, a = grip_axis(rig, s, f, C, axis, n, pole=pole)
+        sc_ = a + e * 1000
+        if best is None or sc_ < best[0]: best = (sc_, k)
+    BEST_N[key] = best[1]; log("BEST_GRIP", rig.name, s, "k", best[1], "score", round(best[0], 1))
+    return best[1]
+def finger_dir(rig, s, axis, ref):
+    a0 = (ref - axis * ref.dot(axis)).normalized(); b0 = axis.cross(a0); ang = BEST_N[(rig.name, s)] * math.pi / 4
+    return a0 * math.cos(ang) + b0 * math.sin(ang)
 def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, amp=0.24, side_off=0.0, handle_z=1.08):
     """walks slowly backward along the shape's axis while rolling the sleeve back and forth on it; the paint frontier is the
     point nearest the painter the sleeve has reached"""
@@ -228,6 +245,7 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
     p_front0 = pa + ax * (L * u0)
     foot0 = p_front0 - fw * (reach0 - amp) ; foot0 = foot0 + lf * side_off * 0
     foot0 = p_front0 + ax * (reach0 - amp)
+    back = L * (1.0 - u0) + 0.10
     foot1 = foot0 + ax * back
     path = path_fn([(f0, foot0.to_2d()), (f1, foot1.to_2d())])
     path3 = lambda f: Vector((path(f).x, path(f).y, 0.0))
@@ -248,8 +266,11 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
         down = (M.to_3x3() @ Vector((0, 0, -1))).normalized()
         cR = M @ Vector((0, 0.12, 0)); cL = M @ Vector((0, 0.56, 0))
         hip = foot + Vector((0, 0, 0.95))
-        grip_axis(rig, "R", f, cR, axis, down, pole=cR - lf * 0.30 + Vector((0, 0, -0.35)) - fw * 0.25, search=(f - f0) % 8 == 0)
-        grip_axis(rig, "L", f, cL, axis, down, pole=cL + lf * 0.40 + Vector((0, 0, -0.30)), search=(f - f0) % 8 == 0)
+        poR = cR - lf * 0.30 + Vector((0, 0, -0.35)) - fw * 0.25; poL = cL + lf * 0.40 + Vector((0, 0, -0.30))
+        if f == f0:
+            best_finger_dir(rig, "R", f, cR, axis, lf, poR); best_finger_dir(rig, "L", f, cL, axis, lf, poL)
+        grip_axis(rig, "R", f, cR, axis, finger_dir(rig, "R", axis, lf), pole=poR, search=(f - f0) % 8 == 0)
+        grip_axis(rig, "L", f, cL, axis, finger_dir(rig, "L", axis, lf), pole=poL, search=(f - f0) % 8 == 0)
         near = sleeve - fw * 0.035
         u = (near - pa).dot(ax) / L
         if u > prog:
@@ -280,7 +301,7 @@ def straighten_and_walk(rig, roller, M_last, f_rel, foot, yaw, walk_pts, f_w0, f
     H.key_root(f_rel + 24, Vector((foot.x, foot.y, H.root_head.z - 0.015)), yaw=yaw, flex=3.0)
     key_spine(ctrl, f_rel + 24, flex=2.0)
     hang_hand(ctrl, "L", f_rel + 14)
-    path = path_fn([(f_w0 + (f_w1 - f_w0) * i / (len(walk_pts) - 1), p.to_2d()) for i, p in enumerate([foot] + walk_pts)])
+    path = path_fn([(f_w0 + (f_w1 - f_w0) * i / len(walk_pts), p.to_2d()) for i, p in enumerate([foot] + walk_pts)])
     p3 = lambda f: Vector((path(f).x, path(f).y, 0.0))
     yf = yaw_from_path(lambda f: path(f), f_w0, f_w1, end_yaw)
     def yaw_at(f):
@@ -306,8 +327,8 @@ def straighten_and_walk(rig, roller, M_last, f_rel, foot, yaw, walk_pts, f_w0, f
 random.seed(15)
 F_P0 = FT("B1_open_brake", 3.0)
 fW1b = FT("B1b_dark_shapes", 2.6); fW2b = FT("B2_above", 0.1)
-foot1, yaw1, M1 = painter(W1, R1, TOP8, (0, 1, 0), 0.52, F_P0, fW1b, 0.75)
-foot2, yaw2, M2 = painter(W2, R2, FR3, (0, -1, 0), 0.15, F_P0, fW2b, 0.85, strokes_per_s=0.8)
+foot1, yaw1, M1 = painter(W1, R1, TOP8, (0, 1, 0), 0.60, F_P0, fW1b, 0.75)
+foot2, yaw2, M2 = painter(W2, R2, FR3, (0, -1, 0), 0.55, F_P0, fW2b, 0.85, strokes_per_s=0.8)
 log("W1 foot", foot1, "yaw", round(yaw1, 1), "W2 foot", foot2, "yaw", round(yaw2, 1))
 W1_END = Vector((4.6, 3.2, 0.0))
 straighten_and_walk(W1, R1, M1, fW1b + 2, foot1, yaw1, [W1_END], FT("B2_above", -0.2), FT("B2_above", 2.2), 215.0)
