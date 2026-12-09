@@ -27,14 +27,14 @@ SEGS = [
     (JOLT,       lambda: face(JOLT) + fdir(1) * 0.80 + P(-0.42, 0, -0.10), lambda: face(JOLT).lerp(GLOWP(JOLT), 0.15), 28),
     (JOLT + 22,  lambda: orbit(C0, 1.05, 270, 1.30), lambda: face(JOLT + 22).lerp(GLOWP(JOLT + 22), 0.45), 26),
     (JOLT + 44,  lambda: orbit(C0, 1.00, 215, 1.20), lambda: GLOWP(JOLT + 44).lerp(face(JOLT + 44), 0.30), 26),
-    (X1 - 30,    lambda: GLOWP(X1 - 30) + P(0.02, 0.62, 0.16), lambda: GLOWP(X1 - 30) + P(0, 0, 0.05), 28),
-    (X1,         lambda: GLOWP(X1) + P(0.0, 0.13, 0.01), lambda: GLOWP(X1), 30),
+    (X1 - 30,    lambda: GLOWP(X1 - 30) + P(0.02, 0.62, 0.24), lambda: GLOWP(X1 - 30) + P(0, 0, 0.12), 28),
+    (X1,         lambda: GLOWP(X1) + P(0.0, 0.26, 0.04), lambda: GLOWP(X1), 30),
   ],
   [  # B: the spine island: down the column from behind-left, the rupture (lateral), the trapped nerve (push in) -> red
-    (X1 + 1,     lambda: C45 + N45 * 0.40 + PO45 * 0.40 + LA45 * 0.30, lambda: C45 + N45 * 0.12 + PO45 * 0.08, 30),
-    (RUP - 30,   lambda: C45 + N45 * 0.10 + PO45 * 0.12 + LA45 * 0.48, lambda: C45 + PO45 * 0.05, 32),
-    (RUP + 6,    lambda: C45 + N45 * 0.05 + PO45 * 0.16 + LA45 * 0.36, lambda: C45 + PO45 * 0.08, 34),
-    (WD["trapped"], lambda: C45 + N45 * 0.07 + PO45 * 0.30 + LA45 * 0.30, lambda: HP.lerp(C45, 0.35), 34),
+    (X1 + 1,     lambda: C45 + LA45 * 0.95 + PO45 * 0.14 + N45 * 0.12, lambda: C45 - N45 * 0.06, 30),
+    (RUP - 30,   lambda: C45 + LA45 * 0.58 + PO45 * 0.08 + N45 * 0.03, lambda: C45 + PO45 * 0.03 - N45 * 0.02, 32),
+    (RUP + 6,    lambda: C45 + LA45 * 0.40 + PO45 * 0.14 + N45 * 0.02, lambda: C45 + PO45 * 0.07, 34),
+    (WD["trapped"], lambda: C45 + LA45 * 0.36 + PO45 * 0.26 + N45 * 0.04, lambda: HP.lerp(C45, 0.40), 34),
     (X2 - 40,    lambda: HP + LA45 * 0.24 + PO45 * 0.06 + N45 * 0.05, lambda: HP, 36),
     (X2,         lambda: HP + LA45 * 0.07 + PO45 * 0.01 + N45 * 0.01, lambda: HP, 36),
   ],
@@ -52,7 +52,7 @@ SEGS = [
     (X3 + 1,     lambda: LAMP0 + P(0.10, -0.12, -0.10), lambda: face(X3 + 1), 24),
     (WD["three"], lambda: P(OX - 0.35, -1.45, 1.80), lambda: P(OX - 0.30, 0.30, 1.22), 20),
     (WD["separate"], lambda: P(OX + 0.45, -1.50, 1.75), lambda: P(OX - 0.30, 0.30, 1.20), 20),
-    (WD["times"], lambda: P(OX + 1.05, -1.20, 1.70), lambda: P(OX - 0.40, 0.25, 1.15), 21),
+    (WD["times"], lambda: P(OX + 1.30, -1.70, 1.85), lambda: P(OX - 0.40, 0.25, 1.15), 21),
     (WD["nothing"], lambda: face(WD["nothing"]) + P(0.45, -0.45, 0.32), lambda: face(WD["nothing"]), 30),
     (X4 - 22,    lambda: face(X4 - 22) + P(0.32, -0.34, 0.26), lambda: face(X4 - 22), 34),
     (X4,         lambda: LAMP0 + P(0.03, -0.05, -0.12), lambda: LAMP0, 30),
@@ -62,7 +62,7 @@ SEGS = [
     (X4 + 40,    lambda: P(BX - 0.95, -1.30, 1.65), lambda: FACE_BED.lerp(P(BX - 2.50, 0.75, 1.55), 0.30), 24),
     (WD["two_years"], lambda: P(BX - 1.05, -0.40, 2.05), lambda: FACE_BED.lerp(P(BX - 1.2, 0.75, 0.7), 0.25), 24),
     (WD["in_bed"], lambda: P(BX - 1.30, -0.55, 1.55), lambda: face(WD["in_bed"]), 26),
-    (PK,         lambda: P(BX - 1.45, -0.05, 1.30), lambda: face(PK).lerp(PILLP(PK), 0.45), 30),
+    (PK,         lambda: P(BX - 1.40, 0.05, 1.70), lambda: face(PK).lerp(PILLP(PK), 0.45), 30),
     (WD["halluc"] - 40, lambda: face(WD["halluc"] - 40) + P(0.75, -0.60, 0.30), lambda: face(WD["halluc"] - 40).lerp(PILLP(WD["halluc"] - 40), 0.35), 30),
     (WD["halluc"], lambda: face(WD["halluc"]) + P(1.05, 0.10, 0.25), lambda: face(WD["halluc"]).lerp(P(BX - 2.6, 1.6, 1.6), 0.25), 24),
     (X5 - 30,    lambda: face(X5 - 30) + P(0.55, 0.55, 0.55), lambda: face(X5 - 30).lerp(PILLP(X5 - 30), 0.3), 26),
@@ -115,7 +115,13 @@ for ks in seg_data:
         prev_q = q
         CAM.location = p; CAM.rotation_quaternion = q; cam_d.lens = fl(f)
         CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); cam_d.keyframe_insert("lens", frame=f)
+        dist = (t - p).length
+        cam_d.dof.focus_distance = dist
+        cam_d.dof.aperture_fstop = 5.6 if p.x > SX - 5 else (2.8 if dist < 1.3 else 5.6)
+        cam_d.dof.keyframe_insert("focus_distance", frame=f); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
 set_interp(CAM, 'CONSTANT'); set_interp(cam_d, 'CONSTANT')
+cam_d.dof.use_dof = True
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 # flash card: a plane 8 mm in front of the lens, transparent except around each scene change
 bpy.ops.mesh.primitive_plane_add(size=0.05, location=(0, 0, 0))
 FC = bpy.context.active_object; FC.name = "CAM_FlashCard"; FC.parent = CAM; FC.location = (0, 0, -0.008); FC.visible_shadow = False
@@ -128,9 +134,9 @@ nt_.links.new(ftr.outputs[0], fmx.inputs[1]); nt_.links.new(fe.outputs[0], fmx.i
 FC.data.materials.append(mf)
 fmx.inputs["Fac"].default_value = 0.0; fmx.inputs["Fac"].keyframe_insert("default_value", frame=1)
 for tf_, colr in FLASH:
-    for f, v in ((tf_ - 6, 0.0), (tf_ - 2, 1.0), (tf_ + 2, 1.0), (tf_ + 7, 0.0)):
+    for f, v in ((tf_ - 5, 0.0), (tf_ - 2, 1.0), (tf_ + 1, 1.0), (tf_ + 5, 0.0)):
         fmx.inputs["Fac"].default_value = v; fmx.inputs["Fac"].keyframe_insert("default_value", frame=f)
-    for f in (tf_ - 6, tf_ + 7):
+    for f in (tf_ - 5, tf_ + 5):
         fe.inputs["Color"].default_value = (*colr, 1); fe.inputs["Color"].keyframe_insert("default_value", frame=f)
 # catchlight: a tiny specular-only light just above the lens
 cl_ = bpy.data.lights.new("CAM_Catch", 'POINT'); cl_.energy = 0.6; cl_.shadow_soft_size = 0.01; cl_.color = (1.0, 0.95, 0.9)

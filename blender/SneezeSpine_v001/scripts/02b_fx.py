@@ -1,5 +1,6 @@
 # SneezeSpine v001 stage B part 2 (exec'd by 02_animate.py): effects, props and set animation, all driven by keyed values
 # (never Scene Time), so they follow a VO retime of the beat frames.
+HL0 = X5 - 88          # the hallucination: about 1.5 s, smooth (no strobe)
 def to_col(o, c):
     for cc in list(o.users_collection): cc.objects.unlink(o)
     c.objects.link(o)
@@ -84,11 +85,19 @@ def spray(src, n, tb_rng, sp_rng, cone_max, radii, life, prefix):
                 o.location = p; travel = (p - MOUTH).length
                 grow = (1.0 + 2.5 * min(1.0, travel / 0.6)) if prefix == "FX_Mist" else 1.0
                 s_ = rad * grow * (1.0 if travel < life else max(0.00001, 1 - (travel - life) / 0.35))
+                if prefix == "FX_Mist": s_ *= max(0.00001, min(1.0, (75 - f) / 30.0))
                 o.scale = (s_, s_, s_ * (1.0 if prefix == "FX_Mist" else 1.3))
             o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
         set_interp(o, 'LINEAR')
         vis(o, 1, True); vis(o, X1 - 10, False)
-spray(dsrc, 480, (-0.10, 0.05), (0.7, 2.4), 28, (0.0006, 0.0009, 0.0012, 0.0016, 0.0022, 0.003), 0.50, "FX_Drop")
+spray(dsrc, 520, (-0.10, 0.05), (0.7, 2.4), 28, (0.0004, 0.0006, 0.0008, 0.0011, 0.0015, 0.002), 0.50, "FX_Drop")
+M_VMIST = bpy.data.materials.new("M_MistVolume"); M_VMIST.use_nodes = True; ntv = M_VMIST.node_tree
+for n_ in list(ntv.nodes):
+    if n_.type != 'OUTPUT_MATERIAL': ntv.nodes.remove(n_)
+vs_ = ntv.nodes.new("ShaderNodeVolumePrincipled"); vs_.inputs["Color"].default_value = (0.92, 0.97, 1.0, 1); vs_.inputs["Density"].default_value = 14.0
+ntv.links.new(vs_.outputs[0], ntv.nodes["Material Output"].inputs["Volume"])
+msrc.data.materials.clear(); msrc.data.materials.append(M_VMIST)
+spray(msrc, 14, (-0.08, 0.02), (0.5, 1.3), 16, (0.010, 0.014, 0.018), 0.45, "FX_Mist")
 bpy.data.objects.remove(dsrc, do_unlink=True); bpy.data.objects.remove(msrc, do_unlink=True)
 
 # ================================================================== 2. the pain glow on her lower back (through the tee)
@@ -212,6 +221,23 @@ for f, u in ((X5, 1.0), (tr0, 1.0), (tr0 + 22, 0.0)):
     ROD.location = mid + PO45 * 0.12 * u; ROD.keyframe_insert("location", frame=f)
 vis(ROD, 1, False); vis(ROD, tr0, True); vis(ROD, X6, False)
 
+# ================================================================== 3b. OR: the hospital gown (no red tee in the OR)
+for m in SUIT.data.materials:
+    nt = m.node_tree; pr = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    if not pr.inputs["Base Color"].is_linked: continue
+    src = pr.inputs["Base Color"].links[0].from_socket
+    tc = nt.nodes.new("ShaderNodeTexCoord"); ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 140.0
+    ck.inputs["Color1"].default_value = (0.62, 0.80, 0.95, 1); ck.inputs["Color2"].default_value = (0.82, 0.90, 0.98, 1)
+    nt.links.new(tc.outputs["UV"], ck.inputs["Vector"])
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.name = "GOWN_MIX"
+    nt.links.new(src, mx.inputs["A"]); nt.links.new(ck.outputs["Color"], mx.inputs["B"]); nt.links.new(mx.outputs["Result"], pr.inputs["Base Color"])
+    fsk = mx.inputs["Factor"]
+    for f, v in ((1, 0.0), (X3 - 1, 0.0), (X3, 1.0), (X4 - 1, 1.0), (X4, 0.0)):
+        fsk.default_value = v; fsk.keyframe_insert("default_value", frame=f)
+    for fc in iter_fcurves(nt.animation_data.action):
+        if "GOWN_MIX" in fc.data_path:
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+
 # ================================================================== 4. OR: the three lamp flashes, the drape over Nora
 for i in range(3):
     hd_, ln_, spl = O["OR_LampHead%d" % i], O["OR_LampLens%d" % i], O["OR_LampSpot%d" % i]
@@ -297,7 +323,7 @@ def or_top(x, y):
     if abs(y) <= 0.28: return OR_TOP
     return OR_TOP - min(0.40, (abs(y) - 0.28) * 3.0)
 M_DRAPE = fabric("M_Drape", (0.0, 0.38, 0.52), scale=700, bump=0.15)
-DR = drape("OR_Drape", X3 + 40, [NB, SUIT], neck_or.x + 0.05, feet_or.x + 0.30, -0.42, 0.42, or_top, 0.035, M_DRAPE)
+DR = drape("OR_Drape", X3 + 40, [NB, SUIT], neck_or.x - 0.01, feet_or.x + 0.30, -0.42, 0.42, or_top, 0.035, M_DRAPE)
 to_col(DR, bpy.data.collections["OR"])
 vis(DR, 1, True)
 # bed duvet: from the chest down, over the mattress, hanging over the sides; the arms are left out (they lie on it)
@@ -360,14 +386,17 @@ def inject_hallu(m):
     return mx, wv
 for mn in ("M_Headboard",):
     mx_, wv_ = inject_hallu(bpy.data.materials[mn])
-    for f, v in ((1, 0.0), (WD["halluc"] - 40, 0.0), (WD["halluc"] + 20, 0.8), (X5, 0.95)): key_val(mx_.inputs["Factor"], f, v)
-    for f, v in ((1, 0.0), (WD["halluc"] - 40, 0.0), (X5, 9.0)): key_val(wv_.inputs["Phase Offset"], f, v)
+    for f, v in ((1, 0.0), (HL0, 0.0), (HL0 + 45, 0.8), (X5, 0.95)): key_val(mx_.inputs["Factor"], f, v)
+    for f, v in ((1, 0.0), (HL0, 0.0), (X5, 6.0)): key_val(wv_.inputs["Phase Offset"], f, v)
+lm_ = O["BED_PrintLogo"].data.materials[0]; ntl = lm_.node_tree; prl = ntl.nodes["Principled BSDF"]
+al_src = prl.inputs["Alpha"].links[0].from_socket
+mfade = ntl.nodes.new("ShaderNodeMath"); mfade.operation = 'MULTIPLY'; ntl.links.new(al_src, mfade.inputs[0]); ntl.links.new(mfade.outputs[0], prl.inputs["Alpha"])
+for f, v in ((1, 1.0), (HL0 - 30, 1.0), (HL0 + 5, 0.0)): key_val(mfade.inputs[1], f, v)
 hbm = O["BED_Headboard"].modifiers.new("sub", 'SUBSURF'); hbm.subdivision_type = 'SIMPLE'; hbm.levels = 0; hbm.render_levels = 4
 BW = bpy.data.materials["M_BedWall"].node_tree.nodes
-HL0 = WD["halluc"] - 40
-for f, mixv, hue in ((1, 0.0, 0.5), (HL0, 0.0, 0.5), (HL0 + 40, 0.75, 0.62), (HL0 + 80, 0.9, 0.85), (X5, 0.95, 1.0)):
+for f, mixv, hue in ((1, 0.0, 0.5), (HL0, 0.0, 0.5), (HL0 + 30, 0.75, 0.62), (HL0 + 60, 0.9, 0.85), (X5, 0.95, 1.0)):
     key_val(BW["HALLU_MIX"].inputs["Factor"], f, mixv); key_val(BW["HALLU_HSV"].inputs["Hue"], f, hue)
-for f, ph in ((1, 0.0), (HL0, 0.0), (X5, 9.0)):
+for f, ph in ((1, 0.0), (HL0, 0.0), (X5, 6.0)):
     key_val(BW["HALLU_WAVE"].inputs["Phase Offset"], f, ph)
 # melting walls: a cloud displace whose texture space flows down (an empty), strength keyed
 bpy.ops.object.empty_add(location=(BX, 0, 3.0)); FLOW = bpy.context.active_object; FLOW.name = "BED_MeltFlow"
@@ -378,14 +407,14 @@ for o in O:
     if o.name.startswith(("BED_Wall", "BED_Ceil", "BED_WinL", "BED_WinR", "BED_WinB", "BED_WinT", "BED_Headboard", "BED_PrintFrame", "BED_Print")) and o.type == 'MESH':
         dm = o.modifiers.new("melt", 'DISPLACE'); dm.texture = tex; dm.texture_coords = 'OBJECT'; dm.texture_coords_object = FLOW
         dm.direction = 'NORMAL'; dm.mid_level = 0.5
-        for f, v in ((1, 0.0), (HL0, 0.0), (HL0 + 60, 0.18), (X5, 0.32)):
+        for f, v in ((1, 0.0), (HL0, 0.0), (HL0 + 45, 0.18), (X5, 0.30)):
             dm.strength = v; dm.keyframe_insert("strength", frame=f)
 LAMP_B = O["BED_Lamp"]
-for f, s_ in ((1, 1.0), (HL0 + 20, 1.0), (HL0 + 80, 1.6), (X5, 2.2)):
+for f, s_ in ((1, 1.0), (HL0 + 15, 1.0), (HL0 + 60, 1.6), (X5, 2.1)):
     LAMP_B.scale = (1.0 / math.sqrt(s_), 1.0 / math.sqrt(s_), s_); LAMP_B.keyframe_insert("scale", frame=f)
 # the room light pulses with the hallucination colours
 BF = O["BED_Fill"].data
-for f, c_ in ((1, (0.95, 0.85, 1.0)), (HL0, (0.95, 0.85, 1.0)), (HL0 + 40, (1.0, 0.3, 0.8)), (HL0 + 80, (0.2, 0.9, 1.0)), (X5, (1.0, 0.85, 0.2))):
+for f, c_ in ((1, (0.95, 0.85, 1.0)), (HL0, (0.95, 0.85, 1.0)), (HL0 + 30, (1.0, 0.3, 0.8)), (HL0 + 60, (0.2, 0.9, 1.0)), (X5, (1.0, 0.85, 0.2))):
     BF.color = c_; BF.keyframe_insert("color", frame=f)
 
 # ================================================================== 6. park: the dandelion seeds that pass her face

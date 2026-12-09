@@ -528,6 +528,7 @@ for i, ang in enumerate((90, 210, 330)):
     LAMPS.append((hd_, ln_, so_l))
 area("OR_Fill", (OX - 1.5, -2.5, 2.6), 220, 2.5, (0.85, 0.95, 1.0), (OX, 0, 1.0), c=C_OR)
 area("OR_Fill2", (OX + 2.0, 2.4, 2.4), 130, 2.0, (0.9, 1.0, 0.95), (OX, 0, 1.0), c=C_OR)
+area("OR_Rim", (OX - 0.6, 2.6, 2.2), 260, 1.2, (0.55, 0.85, 1.0), (OX - 0.3, 0.3, 1.3), c=C_OR)
 # instrument trolley + monitor (screen shows a green line, no text)
 tr = [box("OR_TrolleyTop", (0.7, 0.45, 0.03), (0, 0, 0.92), M_STEEL, bevel=0.005), box("OR_TrolleyShelf", (0.7, 0.45, 0.02), (0, 0, 0.35), M_STEEL, bevel=0.005)]
 for dx in (-0.32, 0.32):
@@ -652,6 +653,7 @@ TREE_SRC.location = (BX - 0.6, 5.2, -0.8); to_col(TREE_SRC, C_BED)
 sun = bpy.data.lights.new("BED_WindowLight", 'AREA'); sun.energy = 900; sun.size = 1.6; sun.color = (1.0, 0.92, 0.78)
 so = bpy.data.objects.new("BED_WindowLight", sun); C_BED.objects.link(so); so.location = (BX - 0.4, 3.4, 2.4)
 so.rotation_euler = (Vector((BX - 1.6, 0.6, 0.6)) - so.location).to_track_quat('-Z', 'Y').to_euler()
+area("BED_Rim", (BX - 2.4, 2.3, 2.0), 160, 1.0, (1.0, 0.6, 0.9), (BX - 2.0, 0.75, 0.8), c=C_BED)
 area("BED_Fill", (BX + 0.2, -2.2, 2.3), 300, 2.0, (0.95, 0.85, 1.0), (BX - 1.8, 0.7, 0.7), c=C_BED)
 point("BED_LampL", (BX - 2.32, -0.55, nsz + 0.32), 25, (1.0, 0.75, 0.45), c=C_BED)
 

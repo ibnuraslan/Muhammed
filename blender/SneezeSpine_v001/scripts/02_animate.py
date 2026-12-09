@@ -359,15 +359,16 @@ for f, hold in ((STOP + 2, False), (FING_UP, True), (END + 1, True)):
     stand_root(f, PSTOP, flex=1.5, dz=-0.012); key_spine(NC, f, flex=-4); key_head(NC, f, 0, -8)
     HN.key_foot("L", f, HN.foot_xy("L", PSTOP, 0.0) + Vector((0, -0.12)), 0.0); HN.key_foot("R", f, HN.foot_xy("R", PSTOP, 0.0) + Vector((0, 0.10)), 0.0)
     if hold:
-        nose_pinch(f)
-        hang_hand(NC, "L", f, swing=0.03, out=0.02)
+        # the no-hand fallback (director): she freezes, holds her breath, shoulders up, fists clenched at her sides
+        key_spine(NC, f, flex=-7); key_head(NC, f, 0, -6)
+        hang_hand(NC, "R", f, swing=0.02, out=0.03, pose="power_fist"); hang_hand(NC, "L", f, swing=0.02, out=0.03, pose="power_fist")
     else:
         hang_hand(NC, "R", f, swing=0.05); hang_hand(NC, "L", f, swing=0.03)
 # comic hold: tiny trembles, eyes darting, a held breath; a tiny relieved exhale at the end
 for i, f in enumerate(range(FING_UP + 6, END - 20, 10)):
     key_head(NC, f, 1.2 * math.sin(i * 1.7), -8 + 0.8 * math.sin(i * 2.3))
 saccades(NC, FING_UP, END - 30, every=26, amp=(4, 9), seed=3)
-key_face(NORA, FING_UP, smile=-0.4, jaw=0.0, brow=1.0, squint=0.0)
+key_face(NORA, FING_UP, smile=-0.5, jaw=0.12, brow=1.0, squint=0.0)
 key_face(NORA, END - 40, smile=-0.3, jaw=0.0, brow=1.0, squint=0.0)
 key_face(NORA, END - 10, smile=0.3, jaw=0.08, brow=0.5, squint=0.2)
 
