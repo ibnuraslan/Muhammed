@@ -1,0 +1,391 @@
+"""FloodedRestaurant v001 stage B: acting, props, water, section, lights, and the ONE camera.
+blender -b a.blend --python 02_animate.py -- <out.blend>
+Timing: blocked at 2.4 words/s from 0.3 s (beat frames in beats.json); every beat keyed in its own block for the VO retime."""
+import bpy, sys, os, math, random, json
+from mathutils import Vector, Matrix, Quaternion, Euler
+HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = "/home/user/Muhammed/blender/pipeline"
+exec(open(os.path.join(PIPE, "anim_lib.py")).read())
+exec(open(os.path.join(PIPE, "hand_poses.py")).read())
+exec(open(os.path.join(HERE, "lib_anim.py")).read())
+exec(open(os.path.join(HERE, "lib_water.py")).read())
+OUT = sys.argv[sys.argv.index("--") + 1]
+random.seed(160)
+sc = bpy.context.scene; O = bpy.data.objects
+BEATS = json.load(open(os.path.join(os.path.dirname(HERE), "beats.json")))
+BF = {b["beat"]: b["frame"] for b in BEATS}
+F_END = sc.frame_end
+LOG = []
+def log(*a): print(*a); LOG.append(" ".join(str(x) for x in a))
+
+# ------------------------------------------------------------------ owner rig
+OWR = O["Owner"]
+R = make_human_ctrl(OWR); H = Human(R)
+add_hand_limits(OWR)
+for s in "LR":   # MPFB rest elbow ~46 deg: open the IK limit so arms can hang straight-ish (LESSONS 8)
+    pb = OWR.pose.bones["lowerarm01." + s]; pb.use_ik_limit_x = False
+OX, OY = 0.3, 2.9
+ROOT_Z = OWR.data.bones["root"].head_local.z
+def stand(f, dz=0.0, flex=0.0, twist=0.0, side=0.0, head=(0.0, 0.0), yaw=0.0):
+    H.key_root(f, Vector((OX, OY, ROOT_Z - 0.015 + dz)), yaw=yaw, flex=flex * 0.4, side=side)
+    H.key_spine(f, flex=flex, twist=twist, side=side * 0.5, head=head)
+for s, dx in (("L", 0.13), ("R", -0.13)):
+    for f in (1, F_END):
+        H.key_foot(s, f, Vector((OX + dx, OY + 0.0)), (8 if s == "L" else -8))
+# breathing + idle sway on the spine, key every 30 frames; head direction set per beat below
+HEAD = {}   # frame -> (pitch, yaw) deg ; pitch + = look down
+def head_at(f, pitch, yaw): HEAD[f] = (pitch, yaw)
+SP = [(1, 6, (12, -18)), (150, 5, (6, -30)), (300, 4, (2, -10)), (BF["b2"], 5, (10, -25)), (BF["b3"], 4, (4, 0)),
+      (BF["b6"], 5, (10, -25)), (BF["b6"] + 120, 3, (0, -5)), (BF["b6"] + 230, 4, (4, 8)), (1440, 6, (14, -10)), (1500, 4, (2, 0)),
+      (BF["b7"] + 120, 2, (-2, 0)), (BF["b7"] + 170, 3, (0, 28)), (BF["b7"] + 330, 3, (0, -24)), (BF["b7"] + 470, 2, (-2, 5)),
+      (BF["b8"] + 100, 4, (8, 25)), (BF["b8"] + 200, 4, (14, 10)), (BF["b9"] + 10, 1, (-18, 0)), (BF["b9"] + 70, 2, (-4, 10)),
+      (BF["b10"], 2, (0, 0)), (F_END, 2, (2, 0))]
+for f, fl, hd in SP:
+    stand(f, flex=fl, head=hd)
+upd()
+
+# ------------------------------------------------------------------ nozzle hold (right hand), B1/B2/B6
+NOZ = O["PR_Nozzle"]; GP = O["GP_NozzleGrip"]
+def nozzle_matrix(f):
+    """world matrix of the nozzle (grip centre origin; barrel = local +Y, handle down = local -Z)"""
+    sway = math.sin(f / 47.0) * 0.12 + math.sin(f / 19.0) * 0.03
+    tgt = Vector((-2.0 + 1.6 * math.sin(f / 61.0), 0.9 + 0.5 * math.sin(f / 37.0), 0.7))
+    pos = Vector((OX - 0.24, OY - 0.42, 1.18 + 0.02 * math.sin(f / 23.0)))
+    if f > 1440:   # lowering: nozzle down beside the right thigh
+        u = smoothstep((f - 1440) / 28.0)
+        pos = pos.lerp(Vector((OX - 0.30, OY - 0.20, 0.98)), u); tgt = tgt.lerp(pos + Vector((0, -0.4, -1.2)), u)
+    y = (tgt - pos).normalized(); z_hint = Vector((0, 0, 1)) - y * 0.15
+    M = frame_from(y, z_hint, pos)
+    M = M @ Matrix.Rotation(sway * 0.4, 4, 'Z')
+    return M
+GRIP_F = 1
+NOZ.matrix_world = nozzle_matrix(GRIP_F); upd()
+gc = GP.matrix_world.translation.copy(); barrel_dir = (NOZ.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()
+rep = grip_object(OWR, "R", GRIP_F, GP, gc, barrel_dir)
+log("GRIP nozzle", rep)
+upd(); fs(GRIP_F)
+IKR = OWR.pose.bones["IK_hand.R"]
+M_ik0 = OWR.matrix_world @ IKR.matrix
+REL = NOZ.matrix_world.inverted() @ M_ik0
+R_REL_POSE = {n: OWR.pose.bones[n].rotation_quaternion.copy() for n in OWR.pose.bones.keys() if n.startswith("finger") and n.endswith(".R")}
+RELEASE = 1472
+for f in range(1, RELEASE, 4):
+    R.key_world("IK_hand.R", f, OWR.matrix_world.inverted() @ (nozzle_matrix(f) @ REL))
+# nozzle rides the right wrist (Child Of), released at RELEASE
+NOZ.matrix_world = nozzle_matrix(GRIP_F); upd()
+c = NOZ.constraints.new('CHILD_OF'); c.name = "own_hand"; c.target = OWR; c.subtarget = "wrist.R"
+fs(GRIP_F); c.inverse_matrix = (OWR.matrix_world @ OWR.pose.bones["wrist.R"].matrix).inverted() @ NOZ.matrix_world
+NOZ.rotation_mode = 'QUATERNION'; NOZ.matrix_basis = Matrix.Identity(4)
+c.influence = 1.0; c.keyframe_insert("influence", frame=1)
+for k in ("location", "rotation_quaternion", "scale"): NOZ.keyframe_insert(k, frame=1)
+# release: hand opens, nozzle falls into the water and lies on the floor in front of his feet
+owner_switch(NOZ, RELEASE, None, log=log)
+fs(RELEASE); M0 = NOZ.matrix_world.copy()
+land = Matrix.Translation(Vector((OX - 0.35, OY - 0.55, 0.045))) @ Euler((math.radians(90), 0, math.radians(30))).to_matrix().to_4x4()
+for i, f in enumerate(range(RELEASE + 2, RELEASE + 32, 3)):
+    u = (f - RELEASE) / 30.0; uu = u * u
+    loc = M0.translation.lerp(land.translation, uu); q = M0.to_quaternion().slerp(land.to_quaternion(), smoothstep(u))
+    key_basis(NOZ, f, Matrix.Translation(loc) @ q.to_matrix().to_4x4())
+key_basis(NOZ, RELEASE + 33, land)
+set_interp(NOZ, 'LINEAR')
+apply_pose(OWR, "R", "relaxed", RELEASE + 4)
+# right arm after release: hangs relaxed beside the thigh (palm to the body)
+def hang(s, f, fwd=0.0, out=0.0, up=0.0):
+    sx = 1 if s == "L" else -1
+    p = Vector((OX + sx * (0.27 + out), OY - 0.02 - fwd, 0.86 + up))
+    place_hand(OWR, s, f, p, Vector((-sx, 0.15, 0)), Vector((0, -0.05, -1)), skin=0.035)
+for f in (RELEASE + 14, RELEASE + 40):
+    hang("R", f, fwd=0.02)
+# left hand: relaxed at the side the whole film, with gestures
+apply_pose(OWR, "L", "relaxed", 1)
+for f in range(1, 1650, 60): hang("L", f, fwd=0.03 + 0.01 * math.sin(f / 40), out=0.02)
+
+# ------------------------------------------------------------------ hose (curve hooked to the nozzle coupling)
+HOSE = O["PR_Hose"]; sp = HOSE.data.splines[0]
+fs(1)
+NZW = NOZ.matrix_world
+cpl = NZW @ Vector((0, 0, -0.10)); cpl2 = NZW @ Vector((0, 0, -0.40))
+pts = [cpl, cpl2 + Vector((0.05, 0.1, -0.1)), Vector((OX - 0.1, OY + 0.45, 0.04)), Vector((1.2, 4.6, 0.04)), Vector((2.9, 6.9, 0.04)), Vector((3.0, 8.2, 0.04))]
+for bp, p in zip(sp.bezier_points, pts):
+    bp.co = p; bp.handle_left_type = bp.handle_right_type = 'AUTO'
+HOSE.data.update_tag(); upd()
+for bp in sp.bezier_points: bp.handle_left_type = bp.handle_right_type = 'ALIGNED'
+for i, (idx, off) in enumerate(((0, Vector((0, 0, -0.10))), (1, Vector((0, 0, -0.40))))):
+    e = bpy.data.objects.new("HK_Hose%d" % i, None); bpy.context.collection.objects.link(e)
+    e.parent = NOZ; e.matrix_parent_inverse = Matrix.Identity(4); e.location = off + (Vector((0.05, 0.1, -0.1)) if i else Vector())
+    e.hide_render = True
+    upd()
+    hk = HOSE.modifiers.new("hook%d" % i, 'HOOK'); hk.object = e
+    hk.vertex_indices_set([3 * idx, 3 * idx + 1, 3 * idx + 2])
+    hk.matrix_inverse = e.matrix_world.inverted() @ Matrix.Identity(4)
+    hk.center = e.matrix_world.translation
+
+# ------------------------------------------------------------------ jet + spray drops (hand-keyed from the nozzle)
+JET = O["FX_Jet"]; jsp = JET.data.splines[0]
+DROPS = sorted([o for o in O if o.name.startswith("FX_Drop")], key=lambda o: o.name)
+JET_OFF = 1440
+def water_level_A(f):
+    pass
+LEVEL_KEYS = [(1, 0.50), (BF["b2"], 0.78), (BF["b3"], 0.82), (BF["b6"], 0.86), (BF["b6"] + 280, 1.0), (BF["b8"] + 120, 1.0), (BF["b9"] - 4, -0.03)]
+def levelA(f):
+    for (f0, l0), (f1, l1) in zip(LEVEL_KEYS, LEVEL_KEYS[1:]):
+        if f0 <= f <= f1: return l0 + (l1 - l0) * smoothstep((f - f0) / max(1, f1 - f0)) if f1 > BF["b8"] else l0 + (l1 - l0) * (f - f0) / max(1, f1 - f0)
+    return LEVEL_KEYS[-1][1] if f > LEVEL_KEYS[-1][0] else LEVEL_KEYS[0][1]
+IMPACT = {}
+for f in range(1, JET_OFF + 2, 2):
+    fs(f); M = NOZ.matrix_world; tip = M @ Vector((0, 0.205, 0.075)); d = (M.to_3x3() @ Vector((0, 1, 0))).normalized()
+    v0 = 9.0; g = 9.81; lv = levelA(f)
+    # ballistic: find t where z hits the water
+    vz = d.z * v0; disc = vz * vz + 2 * g * (tip.z - lv); t = (vz + math.sqrt(max(0, disc))) / g
+    hit = tip + d * v0 * t + Vector((0, 0, -0.5 * g * t * t)); hit.z = lv
+    mid = tip + d * v0 * t * 0.5 + Vector((0, 0, -0.5 * g * (t * 0.5) ** 2))
+    IMPACT[f] = hit.copy()
+    for bp, p in zip(jsp.bezier_points, (tip, mid, hit)):
+        bp.co = p; bp.handle_left_type = bp.handle_right_type = 'AUTO'
+        bp.keyframe_insert("co", frame=f); bp.keyframe_insert("handle_left", frame=f); bp.keyframe_insert("handle_right", frame=f)
+vis(JET, 1, True); vis(JET, JET_OFF, False)
+JET.data.bevel_depth = 0.022
+for i, dr in enumerate(DROPS):
+    per = 26 + (i % 7) * 3; ph = random.randint(0, per)
+    vel = Vector((random.uniform(-1.2, 1.2), random.uniform(-1.2, 1.2), random.uniform(1.6, 3.2)))
+    vis(dr, 1, True); vis(dr, JET_OFF + 20, False)
+    for f in range(1, JET_OFF + 20, 2):
+        k = (f + ph) % per; f0 = max(1, min(JET_OFF, f - k)); f0 -= f0 % 2
+        base = IMPACT.get(f0, IMPACT[max(IMPACT)]) ; t = k / 60.0
+        p = base + vel * t + Vector((0, 0, -0.5 * 9.81 * t * t))
+        if p.z < levelA(f) - 0.05 or f > JET_OFF: p = Vector((0, 0, -5))
+        dr.location = p; dr.keyframe_insert("location", frame=f)
+    set_interp(dr, 'LINEAR', "location")
+
+# ------------------------------------------------------------------ inside water A + floating chairs
+W_IN = O["A_WaterIn"]
+for f, l in LEVEL_KEYS: wkey(W_IN, f, Level=l)
+for f in range(1, F_END + 1, 60): wkey(W_IN, f, Time=f / 60.0)
+set_interp(W_IN, 'LINEAR')
+vis(W_IN, 1, True); vis(W_IN, BF["b9"], False)
+CHAIRS_A = [o for o in O if o.name.startswith("A_Chair")]
+TABLES_A = {i: O["A_Table%d" % i] for i in range(5)}
+for c in CHAIRS_A:
+    ti = int(c.name.split("Chair")[1].split("_")[0]); t = TABLES_A[ti]
+    p0 = c.location.copy(); r0 = c.rotation_euler.copy()
+    out = (p0 - t.location); out.z = 0; out = out.normalized()
+    ph = random.uniform(0, 6.28); drift = out * random.uniform(0.32, 0.45) + Vector((random.uniform(-0.12, 0.12), random.uniform(-0.12, 0.12), 0))
+    yaw = math.radians(random.uniform(-25, 25))
+    for f in range(1, F_END + 1, 6):
+        lv = levelA(f); fl = max(0.0, lv - 0.42)                    # buoyant above ~0.42 m of water
+        u = min(1.0, fl / 0.25)
+        z = fl + (0.025 * math.sin(f / 23.0 + ph) * u)
+        c.location = p0 + drift * u + Vector((0, 0, z))
+        c.rotation_euler = (r0.x + math.radians(5 * math.sin(f / 31.0 + ph)) * u, r0.y + math.radians(4 * math.sin(f / 27.0 + ph)) * u, r0.z + yaw * u)
+        if f > BF["b9"] - 10:
+            c.location = p0; c.rotation_euler = r0
+        c.keyframe_insert("location", frame=f); c.keyframe_insert("rotation_euler", frame=f)
+
+# ------------------------------------------------------------------ outside flood + river + logs (A)
+W_OUT = O["OUT_Flood"]
+for f in range(1, F_END + 1, 60): wkey(W_OUT, f, Time=f / 60.0)
+wkey(W_OUT, 1, Level=1.2); wkey(W_OUT, BF["b8"], Level=1.2); wkey(W_OUT, BF["b8"] + 90, Level=0.12)
+wkey(W_OUT, BF["b8"], AmpRiver=0.9); wkey(W_OUT, BF["b8"] + 90, AmpRiver=0.25)
+set_interp(W_OUT, 'LINEAR')
+LOGS = sorted([o for o in O if o.name.startswith("OUT_Log")], key=lambda o: o.name)
+for i, lg in enumerate(LOGS):
+    x = 9.5 + (i % 3) * 3.2; y0 = 26 - i * 9; sp_ = 4.2 + i * 0.3; rz = random.uniform(0, 6.3); ph = random.uniform(0, 6)
+    for f in range(1, F_END + 1, 4):
+        y = y0 - sp_ * f / 60.0
+        while y < -30: y += 60
+        lv = 1.0 if f < BF["b8"] else max(-0.05, 1.0 - (f - BF["b8"]) / 90.0 * 1.05)
+        lg.location = (x + 0.3 * math.sin(f / 40 + ph), y, lv - 0.12 + 0.08 * math.sin(f / 17 + ph))
+        lg.rotation_euler = (math.radians(8 * math.sin(f / 21 + ph)), math.radians(12 * math.sin(f / 33 + ph)), rz + f / 180.0)
+        lg.keyframe_insert("location", frame=f); lg.keyframe_insert("rotation_euler", frame=f)
+    set_interp(lg, 'LINEAR')
+    # wrap-around jumps happen far up/down the river (|y| = 30 m, out of every framing)
+for i, br in enumerate([o for o in O if o.name.startswith("OUT_Branch")]):
+    x = 8.5 + i * 2.1; y0 = 15 - i * 7; ph = random.uniform(0, 6)
+    for f in range(1, BF["b8"] + 1, 4):
+        y = y0 - 3.6 * f / 60.0
+        while y < -30: y += 60
+        br.location = (x, y, 1.0 + 0.06 * math.sin(f / 13 + ph)); br.rotation_euler = (0, 0, f / 90.0 + ph)
+        br.keyframe_insert("location", frame=f); br.keyframe_insert("rotation_euler", frame=f)
+    vis(br, 1, True); vis(br, BF["b8"] + 30, False)
+
+# ------------------------------------------------------------------ restaurant B (memory): surge, doors, tables, chairs, debris, lights
+BX = 100.0
+W_B = O["B_Surge"]; YB = W_B.location.y      # local front = world - YB
+fb0, fdoor = BF["b5"], BF["b5"] + 30
+FRONT = [(1, -30.0), (fb0, -5.0), (fdoor, -0.3), (fdoor + 85, 7.3)]
+for f, yw in FRONT: wkey(W_B, f, Front=yw - YB)
+wkey(W_B, 1, Level=0.0); wkey(W_B, fb0 - 1, Level=0.0); wkey(W_B, fb0, Level=1.05); wkey(W_B, fdoor + 90, Level=1.15)
+wkey(W_B, BF["b6"] - 40, Level=1.2); wkey(W_B, BF["b6"] + 2, Level=1.75)
+wkey(W_B, fb0, Lip=0.45); wkey(W_B, fdoor + 85, Lip=0.45); wkey(W_B, fdoor + 110, Lip=0.0)
+for f in range(1, F_END + 1, 60): wkey(W_B, f, Time=f / 60.0)
+set_interp(W_B, 'LINEAR')
+def front_y(f):
+    for (f0, y0), (f1, y1) in zip(FRONT, FRONT[1:]):
+        if f0 <= f <= f1: return y0 + (y1 - y0) * (f - f0) / (f1 - f0)
+    return FRONT[-1][1] if f > FRONT[-1][0] else FRONT[0][1]
+def f_at_y(y):
+    for f in range(fb0, BF["b6"]):
+        if front_y(f) >= y: return f
+    return BF["b6"]
+# doors burst inward
+for k, sgn in ((0, 1), (1, -1)):
+    d = O["B_Door%d" % k]; d.rotation_mode = 'XYZ'
+    d.rotation_euler = (0, 0, 0); d.keyframe_insert("rotation_euler", frame=fdoor - 2)
+    d.rotation_euler = (0, 0, math.radians(sgn * 70)); d.keyframe_insert("rotation_euler", frame=fdoor + 4)
+    d.rotation_euler = (0, 0, math.radians(sgn * 100)); d.keyframe_insert("rotation_euler", frame=fdoor + 9)
+    d.rotation_euler = (0, 0, math.radians(sgn * 92)); d.keyframe_insert("rotation_euler", frame=fdoor + 16)
+# tables tip + slide; cloths ride their tables; chairs tumble downstream
+for i in range(5):
+    t = O["B_Table%d" % i]; cl = O["B_Cloth%d" % i]
+    cl.parent = t; cl.matrix_parent_inverse = t.matrix_world.inverted() if False else Matrix.Identity(4)
+    cl.location = (0, 0, 0); cl.rotation_euler = (0, 0, 0); cl.scale = (1, 1, 1)
+    p0 = t.location.copy(); r0 = t.rotation_euler.copy(); fh = f_at_y(p0.y - 0.4)
+    t.keyframe_insert("location", frame=fh); t.keyframe_insert("rotation_euler", frame=fh)
+    smax = max(0.3, 5.4 - p0.y)
+    for df, slide, tip_, lift in ((10, 0.5, 35, 0.15), (24, 1.3, 78, 0.35), (45, 2.0, 88, 0.45), (120, 2.6, 92, 0.5)):
+        t.location = p0 + Vector((random.uniform(-0.15, 0.15), min(slide, smax), lift)); t.rotation_euler = (r0.x + math.radians(tip_), r0.y, r0.z + math.radians(random.uniform(-10, 10)))
+        t.keyframe_insert("location", frame=fh + df); t.keyframe_insert("rotation_euler", frame=fh + df)
+for c in [o for o in O if o.name.startswith("B_Chair")]:
+    p0 = c.location.copy(); r0 = c.rotation_euler.copy(); fh = f_at_y(p0.y - 0.3)
+    c.keyframe_insert("location", frame=fh); c.keyframe_insert("rotation_euler", frame=fh)
+    ax = random.choice((0, 1)); sg = random.choice((-1, 1)); dist = min(random.uniform(1.4, 2.6), max(0.4, 5.6 - p0.y))
+    for df, u in ((8, 0.25), (20, 0.6), (40, 0.9), (90, 1.0)):
+        c.location = p0 + Vector((random.uniform(-0.2, 0.2) * u, dist * u, (0.5 + 0.35 * math.sin(u * 3)) * u))
+        rr = [r0.x, r0.y, r0.z + math.radians(40 * sg * u)]; rr[ax] += math.radians(sg * 95 * u)
+        c.rotation_euler = rr; c.keyframe_insert("location", frame=fh + df); c.keyframe_insert("rotation_euler", frame=fh + df)
+# logs + branches ride the front from the street into the room
+for i, lg in enumerate([o for o in O if o.name.startswith("B_Log")] + [o for o in O if o.name.startswith("B_Branch")]):
+    off = 0.8 + i * 0.55; xo = BX - 3.0 + (i * 1.37) % 6.0; ph = random.uniform(0, 6)
+    for f in range(1, BF["b6"] + 1, 2):
+        y = min(front_y(f) - off, 6.0 - 0.3 * i); lvl = 1.05 if f >= fb0 else -3.0
+        lg.location = (xo + 0.3 * math.sin(f / 15 + ph), y, (lvl - 0.15) if f >= fb0 else -3.0)
+        lg.rotation_euler = (math.radians(15 * math.sin(f / 9 + ph)), math.radians(20 * math.sin(f / 11 + ph)), ph + f / 25.0)
+        lg.keyframe_insert("location", frame=f); lg.keyframe_insert("rotation_euler", frame=f)
+    set_interp(lg, 'LINEAR')
+# ------------------------------------------------------------------ lights: shared bulb material (A off until the drain is done; B on until the surge)
+BUL = bpy.data.materials["M_Bulb"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+def bulb(f, s):
+    BUL.default_value = s; BUL.keyframe_insert("default_value", frame=f)
+F_ON = BF["b9"] + 40
+for f, s in ((1, 0.0), (fb0 - 1, 0.0), (fb0, 9.0), (fdoor + 20, 9.0), (fdoor + 22, 0.5), (fdoor + 25, 8.0), (fdoor + 28, 0.0), (fdoor + 33, 6.0), (fdoor + 35, 0.0),
+             (BF["b6"], 0.0), (F_ON, 0.0), (F_ON + 3, 9.0), (F_ON + 6, 2.0), (F_ON + 9, 9.0)):
+    bulb(f, s)
+act = bpy.data.materials["M_Bulb"].node_tree.animation_data.action
+for fc in iter_fcurves(act):
+    for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+for o in O:
+    if o.type == 'LIGHT' and "_Bulb" in o.name:
+        isA = o.name.startswith("A_")
+        seq = [(1, 0.0), (F_ON, 0.0), (F_ON + 3, 40.0), (F_ON + 6, 10.0), (F_ON + 9, 40.0)] if isA else \
+              [(1, 0.0), (fb0, 40.0), (fdoor + 20, 40.0), (fdoor + 22, 2.0), (fdoor + 25, 35.0), (fdoor + 28, 0.0), (fdoor + 33, 25.0), (fdoor + 35, 0.0)]
+        for f, e in seq:
+            o.data.energy = e; o.data.keyframe_insert("energy", frame=f)
+        for fc in iter_fcurves(o.data.animation_data.action):
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+# A floor: wet (glossy) while flooded and draining, dry after
+FL = bpy.data.materials["M_Floor"].node_tree.nodes["Principled BSDF"].inputs["Roughness"]
+for f, r_ in ((1, 0.08), (BF["b9"], 0.08), (BF["b9"] + 70, 0.45)):
+    FL.default_value = r_; FL.keyframe_insert("default_value", frame=f)
+
+# ------------------------------------------------------------------ cross-section: hide the front, show the cut + arrows
+SEC_ON, SEC_OFF = BF["b7"] + 8, BF["b9"] + 6
+FRONT_OBJS = [o for o in O if o.name.startswith(("A_WallFront", "A_Door", "A_WinF1", "A_WinF2", "A_Awning", "A_WainscotFront", "OUT_StreetFront"))]
+for o in FRONT_OBJS:
+    vis(o, 1, True); vis(o, SEC_ON, False); vis(o, SEC_OFF, True)
+SEC_OBJS = [o for o in O if o.name.startswith("SEC_")]
+for o in SEC_OBJS:
+    vis(o, 1, False); vis(o, SEC_ON, True); vis(o, SEC_OFF, False)
+wkey(W_OUT, 1, CutY=-1000.0); wkey(W_OUT, SEC_ON - 1, CutY=-1000.0); wkey(W_OUT, SEC_ON, CutY=-0.3); wkey(W_OUT, SEC_OFF - 1, CutY=-0.3); wkey(W_OUT, SEC_OFF, CutY=-1000.0)
+for fc in iter_fcurves(W_OUT.animation_data.action):
+    if "CutY" in fc.data_path or W_OUT["_ws"]["CutY"] in fc.data_path:
+        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+# section faces follow the levels (inside: levelA; outside: 1.2 -> 0.12 over b8..b8+90)
+SIN, SE, SWf = O["SEC_WaterInFace"], O["SEC_FloodFaceEast"], O["SEC_FloodFaceWest"]
+for f in range(SEC_ON, SEC_OFF + 1, 4):
+    SIN.scale.z = max(0.001, levelA(f)); SIN.keyframe_insert("scale", frame=f)
+    lo = 1.2 if f < BF["b8"] else max(0.12, 1.2 - (f - BF["b8"]) / 90.0 * 1.08)
+    for o in (SE, SWf): o.scale.z = lo; o.keyframe_insert("scale", frame=f)
+# arrows: grow in, pulse toward the wall, fade out when the river drops
+ARR = [o for o in O if o.name.startswith("SEC_Arr")]
+for o in ARR:
+    isin = "ArrIn" in o.name; side = 1 if "_E" in o.name else -1; p0 = o.location.copy()
+    f_in = BF["b7"] + 150 if isin else BF["b7"] + 275
+    d = Vector((side, 0, 0)) if isin else Vector((-side, 0, 0))
+    o.scale = (0.01, 0.01, 0.01); o.keyframe_insert("scale", frame=1); o.keyframe_insert("scale", frame=f_in)
+    o.scale = (1, 1, 1); o.keyframe_insert("scale", frame=f_in + 18)
+    for f in range(f_in, BF["b8"] + 60, 6):
+        o.location = p0 + d * (0.25 * (0.5 + 0.5 * math.sin((f - f_in) / 9.0))); o.keyframe_insert("location", frame=f)
+    o.keyframe_insert("scale", frame=BF["b8"] + 40); o.scale = (0.01, 0.01, 0.01); o.keyframe_insert("scale", frame=BF["b8"] + 70)
+# ------------------------------------------------------------------ pump (patio, drain beat): hidden until the river drops; shakes while it runs
+PUMP = O["PR_Pump"]; PUMP.location = (6.05, 4.1, -0.2); P0 = PUMP.location.copy()
+vis(PUMP, 1, False); vis(PUMP, BF["b8"] + 30, True)
+PUMP.rotation_mode = 'XYZ'; PR0 = PUMP.rotation_euler.copy()
+for f in range(BF["b8"] + 30, F_END + 1, 2):
+    run = BF["b8"] + 110 <= f <= BF["b9"]
+    a_ = 0.004 if run else 0.0
+    PUMP.location = P0 + Vector((random.uniform(-a_, a_), random.uniform(-a_, a_), random.uniform(0, a_)))
+    PUMP.keyframe_insert("location", frame=f)
+# hoses: suction (into the open window, down into the room) and discharge (over the bank wall), as bevelled curves
+def hose_curve(name, pts, r=0.035):
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 4
+    s_ = cu.splines.new('BEZIER'); s_.bezier_points.add(len(pts) - 1)
+    for bp, p in zip(s_.bezier_points, pts):
+        bp.co = p; bp.handle_left_type = bp.handle_right_type = 'AUTO'
+    o = bpy.data.objects.new(name, cu); O["PR_Pump"].users_collection[0].objects.link(o)
+    cu.materials.append(bpy.data.materials.get("M_DischargeHose") or mat_hose()); return o
+def mat_hose():
+    m = bpy.data.materials.new("M_DischargeHose"); m.use_nodes = True
+    p = m.node_tree.nodes["Principled BSDF"]; p.inputs["Base Color"].default_value = (0.05, 0.25, 0.85, 1); p.inputs["Roughness"].default_value = 0.4
+    return m
+SUC = hose_curve("PR_SuctionHose", [P0 + Vector((-0.30, 0.0, 0.35)), Vector((5.6, 4.1, 1.9)), Vector((5.15, 4.1, 2.25)), Vector((4.6, 4.1, 1.5)), Vector((4.2, 4.2, 0.05))])
+DIS = hose_curve("PR_DischargeHose", [P0 + Vector((0.30, 0.0, 0.35)), Vector((6.75, 4.0, 0.75)), Vector((7.3, 3.8, 0.4)), Vector((7.6, 3.6, -0.2))])
+for o in (SUC, DIS): vis(o, 1, False); vis(o, BF["b8"] + 30, True)
+# discharge gush (a short jet from the hose end) while the pump runs
+GUSH = O["FX_Jet"].copy(); GUSH.data = O["FX_Jet"].data.copy(); GUSH.name = "FX_Gush"; O["FX_Jet"].users_collection[0].objects.link(GUSH)
+GUSH.animation_data_clear(); GUSH.data.animation_data_clear()
+gp_ = GUSH.data.splines[0].bezier_points
+for bp, p in zip(gp_, (Vector((7.6, 3.6, -0.18)), Vector((8.1, 3.4, -0.45)), Vector((8.4, 3.3, -1.0)))):
+    bp.co = p; bp.handle_left_type = bp.handle_right_type = 'AUTO'
+GUSH.data.bevel_depth = 0.05
+vis(GUSH, 1, False); vis(GUSH, BF["b8"] + 112, True); vis(GUSH, BF["b9"], False)
+# hose + nozzle on the floor are tidied away for the spotless end (hidden while the camera is outside in the section)
+for o in (HOSE, NOZ): vis(o, 1, True); vis(o, BF["b8"] + 10, False)
+
+# ------------------------------------------------------------------ acting beats (head, spine, face, gestures)
+blinks(OWR, [40, 230, 410, 700, 1230, 1400, 1580, 1760, 1990, 2190, 2350, 2470, 2600])
+# spine/head per beat; head pitch + looks down, yaw + turns to his left (+X)
+for f in range(20, F_END, 40):   # breathing on the root (chest rise) between the beat keys
+    pass
+# face: calm in the hose beats, satisfied smile at "filled the building first", relief at the lights, warm smile at the end
+for f, kw in ((1, dict(smile=0.15, brow=0.1)), (BF["b6"] + 240, dict(smile=0.15)), (BF["b6"] + 280, dict(smile=0.55, brow=0.2)),
+              (BF["b7"] + 100, dict(smile=0.3)), (BF["b7"] + 300, dict(smile=0.0, brow=-0.3, squint=0.2)), (BF["b8"] + 120, dict(smile=0.2, brow=0.1)),
+              (BF["b9"] + 45, dict(smile=0.5, brow=0.5, jaw=0.15)), (BF["b10"], dict(smile=0.7, brow=0.2)), (F_END, dict(smile=0.75, brow=0.2))):
+    key_face(OWR, f, **kw)
+# left-hand gesture: points at the east wall in the section ("pushed outward against the walls")
+GF = BF["b7"] + 160
+place_hand(OWR, "L", GF, Vector((OX + 0.62, OY - 0.30, 1.30)), Vector((0, 0, -1)), Vector((1, -0.25, 0.1)), skin=0.02)
+apply_pose(OWR, "L", "relaxed", GF - 20); apply_pose(OWR, "L", "point", GF); apply_pose(OWR, "L", "point", GF + 90); apply_pose(OWR, "L", "relaxed", GF + 120)
+hang("L", GF - 30, fwd=0.03); hang("L", GF + 130, fwd=0.03)
+for f in range(GF + 160, BF["b10"] - 10, 60): hang("L", f, fwd=0.03 + 0.01 * math.sin(f / 40), out=0.02)
+for f in range(RELEASE + 70, BF["b10"] - 10, 60): hang("R", f, fwd=0.03 + 0.01 * math.sin(f / 37), out=0.02)
+# end: both arms open, palms up, welcoming (no contact)
+EF = BF["b10"] + 25
+for s in "LR":
+    sx = 1 if s == "L" else -1
+    hang(s, BF["b10"] - 5, fwd=0.03)
+    place_hand(OWR, s, EF, Vector((OX + sx * 0.42, OY - 0.42, 1.08)), Vector((0, 0, 1)), Vector((sx * 0.45, -1, 0.05)), skin=0.02)
+    place_hand(OWR, s, F_END, Vector((OX + sx * 0.46, OY - 0.44, 1.10)), Vector((0, 0, 1)), Vector((sx * 0.5, -1, 0.05)), skin=0.02)
+    apply_pose(OWR, s, "relaxed", BF["b10"]); apply_pose(OWR, s, "open_alarm", EF)
+for s in "LR":
+    pb = OWR.pose.bones["Pole_elbow." + s]
+quat_continuity(OWR)
+
+# ------------------------------------------------------------------ the ONE camera
+cd = bpy.data.cameras.new("CAM_Film"); cd.lens = 24; cd.sensor_width = 36; cd.clip_start = 0.05; cd.clip_end = 400
+cam = bpy.data.objects.new("CAM_Film", cd); sc.collection.objects.link(cam); sc.camera = cam
+tgt = bpy.data.objects.new("CAM_Target", None); sc.collection.objects.link(tgt)
+tc_ = cam.constraints.new('TRACK_TO'); tc_.target = tgt; tc_.track_axis = 'TRACK_NEGATIVE_Z'; tc_.up_axis = 'UP_Y'
+cd.dof.use_dof = False
+exec(open(os.path.join(HERE, "02c_camera.py")).read())
+bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+json.dump(LOG, open(os.path.join(os.path.dirname(HERE), "review", "animate_log.json"), "w"), indent=0)
+print("ANIM_OK", OUT)
