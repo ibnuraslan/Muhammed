@@ -109,7 +109,7 @@ def seg(f):
     return len(WP) - 2
 cam_d = bpy.data.cameras.new("CAM_Film"); CAM = bpy.data.objects.new("CAM_Film", cam_d); sc.collection.objects.link(CAM); sc.camera = CAM
 cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.02; cam_d.clip_end = 2500
-cam_d.dof.use_dof = False
+cam_d.dof.use_dof = True; cam_d.dof.aperture_blades = 7
 CAM.rotation_mode = 'QUATERNION'
 # positions/targets: evaluate each waypoint's lambdas at EVERY frame and blend with monotone-cubic weights between the
 # two surrounding waypoints (a moving 'track' that keeps velocity continuous)
@@ -144,11 +144,18 @@ for f in range(1, FRAME_END + 1):
     CAM.location = p; CAM.keyframe_insert("location", frame=f)
     CAM.rotation_quaternion = q; CAM.keyframe_insert("rotation_quaternion", frame=f)
     cam_d.lens = lens_keys[f]; cam_d.keyframe_insert("lens", frame=f)
+    dist = (t - p).length
+    cam_d.dof.focus_distance = min(dist, 400.0); cam_d.dof.keyframe_insert("focus_distance", frame=f)
+    # shallow focus on close-ups/macros (quality bar), deep focus on the wide exterior moves
+    fst = 2.8 if dist < 0.6 else (4.0 if dist < 1.5 else 11.0)
+    cam_d.dof.aperture_fstop = fst; cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
 set_interp(CAM, 'LINEAR'); set_interp(cam_d, 'LINEAR')
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.35
 # max turn per frame (whips <= 60 deg/frame) and max step
 mx_turn = 0; mx_step = 0
 for f in range(2, FRAME_END + 1):
     a = (TGT[f] - POS[f]).normalized(); b = (TGT[f - 1] - POS[f - 1]).normalized()
+    if math.degrees(a.angle(b)) > 40: log('FAST TURN', f, round(math.degrees(a.angle(b)), 1))
     mx_turn = max(mx_turn, math.degrees(a.angle(b))); mx_step = max(mx_step, (POS[f] - POS[f - 1]).length)
 log("camera max turn deg/frame", round(mx_turn, 1), "max step m/frame", round(mx_step, 2))
 # the hard cut to black right after 'hold on' (exposure keyed constant)

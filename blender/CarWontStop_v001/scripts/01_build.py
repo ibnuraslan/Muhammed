@@ -163,8 +163,8 @@ for k, o in wheels.items():
         if m_ and m_.use_nodes:
             for n_ in m_.node_tree.nodes:
                 if n_.type == 'BSDF_PRINCIPLED': n_.inputs["Roughness"].default_value = max(0.3, n_.inputs["Roughness"].default_value)
-    r = (max(v.z for v in bb) - min(v.z for v in bb)) / 2
-    o["radius"] = r
+    zs = [v.co.z for v in o.data.vertices]; r = (max(zs) - min(zs)) / 2
+    o["radius"] = r; print("WHEEL", k, round(r, 3), tuple(round(x, 3) for x in ctr))
     side = -1 if k[1] == "L" else 1
     bpy.ops.mesh.primitive_cylinder_add(radius=r * 0.52, depth=0.03, vertices=40, location=ctr + Vector((-side * 0.07, 0, 0)), rotation=(0, math.radians(90), 0))
     d_ = bpy.context.active_object; d_.name = "BrakeDisc_" + k; to_col(d_, C_CAR); d_.parent = CAR

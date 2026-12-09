@@ -22,10 +22,6 @@ SEAT = {"Mark": Vector((-0.37, 0.20, 0.62)), "Wife": Vector((0.37, 0.20, 0.62)),
         "Daughter": Vector((-0.04, -0.60, 0.62)), "Bro": Vector((0.42, -0.60, 0.62))}
 CUSH = {"Mark": 0.525, "Wife": 0.525, "Daughter": 0.525, "Bro": 0.525}
 REC = {"Mark": -10.0, "Wife": -12.0, "Daughter": -10.0, "Bro": -10.0}      # pelvis recline (deg)
-fs(1)
-for r in RIGS:
-    n = r.name; z = seat_snap(HUM[n], CTRL[n], 1, SEAT[n], YAW, CL[n], CUSH[n], (SEAT[n].x, SEAT[n].y + 0.05), r=0.14, flex=REC[n])
-    SEAT[n].z = z
 # feet on the floor (the driver's right foot on the brake pedal, keyed below)
 FEET = {"Mark": {"L": Vector((-0.50, 0.74, 0)), "R": Vector((-0.30, 0.74, 0))},
         "Wife": {"L": Vector((0.27, 0.74, 0)), "R": Vector((0.47, 0.74, 0))},
@@ -45,6 +41,14 @@ def seated(n, f, flex=0.0, twist=0.0, side=0.0, dz=0.0, dy=0.0):
     p = SEAT[n] + Vector((0, dy, dz))
     H.key_root(f, p, yaw=YAW, flex=REC[n] + flex * 0.3, side=side * 0.3)
     key_spine(C, f, flex=flex * 0.7, twist=twist, side=side * 0.7)
+
+fs(1)
+for r in RIGS:
+    n = r.name
+    seated(n, 1); [key_foot_m(CTRL[n], s_, 1, FEET[n][s_]) for s_ in "LR"]
+for r in RIGS:
+    n = r.name; z = seat_snap(HUM[n], CTRL[n], 1, SEAT[n], YAW, CL[n], CUSH[n], (SEAT[n].x, SEAT[n].y - 0.04), r=0.10, flex=REC[n])
+    SEAT[n].z = z
 
 def body_track(n, f0, f1, flexf, twistf=lambda f: 0.0, sidef=lambda f: 0.0, step=8, feet=True, ph=0.0):
     for f in list(range(f0, f1, step)) + [f1]:
