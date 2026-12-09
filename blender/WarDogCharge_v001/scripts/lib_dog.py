@@ -70,7 +70,7 @@ def gallop_pose(p, amp=1.0):
     for leg, o in off.items():
         ph = 2 * math.pi * (p + o)
         sw = math.cos(ph)                     # +1 reaching forward, -1 pushed back
-        rec = max(0.0, math.sin(ph))          # recovery (foot in the air), folding
+        rec = max(0.0, -math.sin(ph))         # recovery: the leg folds while it swings FORWARD (foot in the air)
         ch = Dog.LEGS[leg]
         if leg[0] == "F":
             P[ch[1]] = 38 * sw * amp

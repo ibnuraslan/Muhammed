@@ -53,7 +53,7 @@ def walk_pose(p, amp=1.0):
     P = {}
     off = {"HL": 0.0, "FL": 0.25, "HR": 0.5, "FR": 0.75}
     for leg, o in off.items():
-        ph = 2 * math.pi * (p + o); sw = math.cos(ph); rec = max(0.0, math.sin(ph)); ch = Dog.LEGS[leg]
+        ph = 2 * math.pi * (p + o); sw = math.cos(ph); rec = max(0.0, -math.sin(ph)); ch = Dog.LEGS[leg]
         if leg[0] == "F":
             P[ch[1]] = 22 * sw * amp; P[ch[2]] = (-40 * rec) * amp; P[ch[3]] = (30 * rec) * amp; P[ch[4]] = (-15 * rec) * amp
         else:
@@ -299,8 +299,8 @@ for nm, p_ in (("Ally1", A1_POS), ("Ally2", A2_POS)):
 body("Gunner", 1, GUNNER0, 180, z=0.60, flex=20, head=(-4, 0), feet="kneel")
 body("Gunner", 700, GUNNER0, 180, z=0.60, flex=20, head=(-4, 0), feet="kneel")
 body("Gunner", 745, GUNNER0, 180, z=0.62, flex=10, head=(4, 20), feet="kneel")      # the dog lands behind him
-body("Gunner", 775, GUNNER1, yaw_to(GUNNER1, BITE_AT) , z=0.78, flex=-6, head=(10, 0), feet="crouch")
-body("Gunner", 990, GUNNER1, yaw_to(GUNNER1, BITE_AT), z=0.80, flex=-10, head=(10, -6), feet="crouch")
+body("Gunner", 775, GUNNER1, yaw_to(GUNNER1, BITE_AT) , z=0.74, flex=14, head=(14, 0), feet="crouch")
+body("Gunner", 990, GUNNER1, yaw_to(GUNNER1, BITE_AT), z=0.76, flex=10, head=(16, -6), feet="crouch")
 G_STAND = nest(-0.72, 1.32)
 body("Gunner", 1030, G_STAND, yaw_to(G_STAND, GUARD6), z=None, flex=-6, head=(6, 0), feet="stand")
 body("Gunner", 2143, G_STAND, yaw_to(G_STAND, GUARD6), z=None, flex=-4, head=(4, 0), feet="stand")
@@ -321,7 +321,7 @@ face("Gunner", 1100, jaw=0.5, brow=1.0)
 body("Loader", 1, LOADER0, 180, z=0.60, flex=24, head=(-10, -15), feet="kneel")
 body("Loader", 745, LOADER0, 180, z=0.60, flex=10, head=(6, 30), feet="kneel")
 L_STAND = nest(-1.42, 0.98)
-body("Loader", 790, LOADER0.lerp(L_STAND, 0.6), yaw_to(L_STAND, BITE_AT), z=0.82, flex=-8, head=(6, 0), feet="crouch")
+body("Loader", 790, LOADER0.lerp(L_STAND, 0.6), yaw_to(L_STAND, BITE_AT), z=0.76, flex=12, head=(10, 0), feet="crouch")
 body("Loader", 1040, L_STAND, yaw_to(L_STAND, GUARD6), z=None, flex=-6, head=(6, 0), feet="stand")
 body("Loader", 2143, L_STAND, yaw_to(L_STAND, GUARD6), z=None, flex=-4, head=(4, 0), feet="stand")
 for s_ in "LR":
@@ -533,7 +533,7 @@ HANDS["Handler"] += [(1699, "R", "hang", {}), (1699, "L", "hang", {}), (2062, "R
 # hand on the dog's back (2080-2143): palm on the withers
 HANDS["Handler"] += [(2085, "L", "on_dog", {}), (2143, "L", "on_dog", {}), (2143, "R", "hang", {})]
 # ---- ceremony (TP..2455)
-H_CER = CER + V((-0.66, 0.28, 0)); YH = 90.0             # kneels at the dog's left side, facing +X
+H_CER = CER + V((-0.50, 0.40, 0)); YH = 90.0             # kneels at the dog's left side, facing +X
 A1_CER, A2_CER = CER + V((1.55, 1.75, 0)), CER + V((2.35, 1.9, 0))
 body("Handler", TP, H_CER, YH, z=0.62, flex=18, head=(-6, 0), feet="kneel")
 body("Handler", 2200, H_CER, YH, z=0.62, flex=22, head=(-10, 0), feet="kneel")
@@ -750,6 +750,8 @@ for f0 in range(200, 680, 26):
     burst(f0, V((dp.x + side_ * random.uniform(0.9, 2.0), dp.y - random.uniform(0.5, 2.5), 0)))
 burst(TAKEOFF_F + 2, V((TAKEOFF.x, TAKEOFF.y + 0.2, 0)), n=6, h=1.0, puff=0.4)         # take-off kick
 burst(LAND_F, V((LAND.x, LAND.y, 0)), n=8, h=0.9, puff=0.55)                         # landing in the nest
+RIM_PT = TAKEOFF.lerp(LAND, 0.36); RIM_PT.z = 1.22
+burst(TAKEOFF_F + 18, RIM_PT, n=14, h=0.7, puff=0.5)                                  # B4: sand sprays off the bag rim as he clears it
 for f0 in range(GRAB_F + 4, GRAB_F + 40, 12):                                        # the runner hits the ground
     burst(f0, LIE0 + V((random.uniform(-0.3, 0.3), random.uniform(-0.3, 0.3), 0)), n=6, h=0.8, puff=0.6)
 for f0 in range(DRAG_F0, DRAG_F1, 14):                                               # the drag dust trail
@@ -775,14 +777,21 @@ for f in range(1, END + 1):
     CACHE[f] = dict(DOG=DROOT.matrix_world.translation.copy(), HEAD=DRIG.matrix_world @ hb.head, EYE=DRIG.matrix_world @ DRIG.pose.bones["Eye_L_13"].head,
                     FWD=hdg_fwd, CHEST=O["Harness_medalpoint"].matrix_world.translation.copy(),
                     RUN=RR.matrix_world @ RR.pose.bones["head"].head, RUNP=RR.matrix_world @ RR.pose.bones["root"].head,
-                    LEG=DRIG.matrix_world @ DRIG.pose.bones["front_shin.R_26"].head)
+                    LEG=DRIG.matrix_world @ DRIG.pose.bones["front_shin.R_26"].head,
+                    GUN=PPL["Gunner"][0].matrix_world @ PPL["Gunner"][0].pose.bones["head"].head)
+    CACHE[f]["MID"] = CACHE[f]["HEAD"].lerp(CACHE[f]["GUN"], 0.5)
+    sd_ = (CACHE[f]["GUN"] - CACHE[f]["HEAD"]); sd_.z = 0; sd_.normalize(); pp_ = V((sd_.y, -sd_.x, 0))
+    if pp_.x < 0: pp_ = -pp_
+    CACHE[f]["PERP"] = pp_
 log("camera cache done")
 def anc(name, f):
     if name == "W": return V((0, 0, 0))
+    if name == "MIDP":                       # beside the dog-gunner line, on the open (+X) side
+        c = CACHE[max(1, min(END, f))]; return c["MID"] + c["PERP"] * 1.45
     return CACHE[max(1, min(END, f))][name]
 def local(f, v):
     """dog-local offset: x = dog's left, y = forward, z = up"""
-    F_ = CACHE[f]["FWD"]; L_ = V((-F_.y, F_.x, 0)) * -1      # left of the heading
+    F_ = CACHE[f]["FWD"]; L_ = V((-F_.y, F_.x, 0))           # the dog's left
     return L_ * v[0] + F_ * v[1] + UP * v[2]
 SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offsets world unless anchor ends with "L")
     (1,    "W", (0.65, -3.75, 0.42), "W", (0.05, -1.05, 0.78), 24),
@@ -794,17 +803,17 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (410,  "DOGL", (0.55, 2.1, 0.45), "DOGL", (0.0, 0.0, 0.55), 26),
     (452,  "DOGL", (0.25, 0.6, 1.55), "DOGL", (0.0, 6.0, 0.60), 24),
     (500,  "W", (0.40, -55.0, 0.95), "W", (0.10, -63.0, 0.70), 24),
-    (532,  "W", (0.36, -59.2, 0.80), "W", (0.25, -63.0, 0.70), 22),
-    (552,  "W", (0.45, -61.0, 1.30), "W", (0.6, -63.5, 0.6), 22),
+    (528,  "W", (0.40, -58.9, 0.80), "W", (-0.5, -61.3, 1.05), 22),
+    (552,  "W", (0.75, -60.3, 1.75), "W", (0.2, -62.8, 0.7), 22),
     (585,  "W", (-1.45, -62.75, 0.62), "W", (0.55, -60.0, 1.15), 22),
     (680,  "W", (-1.35, -62.85, 0.55), "W", (0.75, -59.9, 1.25), 22),
     (720,  "W", (-1.25, -62.90, 0.55), "HEAD", (0.0, 0.0, 0.0), 22),
     (768,  "W", (-0.85, -63.05, 0.70), "HEAD", (0.0, 0.3, 0.1), 22),
-    (820,  "W", (0.95, -61.10, 0.85), "HEAD", (-0.25, 0.35, 0.15), 24),
-    (900,  "W", (1.05, -60.40, 0.95), "HEAD", (-0.30, 0.30, 0.15), 24),
-    (975,  "W", (0.75, -60.05, 1.05), "HEAD", (-0.35, 0.40, 0.20), 24),
-    (1040, "W", (1.25, -62.40, 0.65), "HEAD", (-0.4, 0.6, 0.25), 22),
-    (1150, "W", (1.45, -61.60, 0.80), "HEAD", (-0.55, 0.7, 0.35), 22),
+    (810,  "MIDP", (0.0, -0.35, 0.05), "MID", (0.0, 0.0, -0.05), 26),
+    (900,  "MIDP", (0.0, 0.05, 0.10), "MID", (0.0, 0.0, -0.05), 28),
+    (975,  "MIDP", (0.0, 0.35, 0.15), "MID", (0.0, 0.0, 0.0), 28),
+    (1040, "W", (1.45, -62.75, 0.70), "W", (-0.45, -61.05, 0.95), 22),
+    (1150, "W", (1.60, -62.20, 0.85), "W", (-0.65, -60.95, 1.10), 22),
     (1230, "W", (1.25, -62.40, 1.30), "RUN", (0.0, 0.0, -0.2), 22),
     (1300, "W", (1.70, -65.00, 1.45), "RUN", (0.0, 0.0, -0.3), 22),
     (1360, "DOG", (1.5, 0.3, 0.45), "DOG", (0.0, -1.0, 0.45), 24),
@@ -845,6 +854,9 @@ c_ = CAM.constraints.new('TRACK_TO'); c_.target = TGT; c_.track_axis = 'TRACK_NE
 CAM.data.dof.use_dof = True; CAM.data.dof.focus_object = TGT; CAM.data.dof.aperture_fstop = 8.0
 CAM.data.clip_start = 0.02; CAM.data.clip_end = 900
 lens_f = pchip([(k[0], float(k[5])) for k in SH])
+# QUALITY BAR / director note 1: shallow depth of field on the close-ups (B5, B10, B11, the medal); f/8 on the wides
+fstop_f = pchip([(1, 8.0), (760, 8.0), (790, 2.8), (985, 2.8), (1010, 8.0), (1690, 8.0), (1720, 2.4), (2090, 2.4), (2110, 5.6),
+                 (2190, 5.6), (2215, 8.0), (2232, 2.8), (2275, 2.8), (2295, 8.0), (2400, 8.0), (2440, 2.8), (2455, 2.8)])
 segs = [[]]
 for k in SH:                          # the teleport splits the camera path into two catmull segments
     if k[0] == TP: segs.append([])
@@ -855,6 +867,7 @@ for f in range(1, END + 1):
     CAM.location = catmull(pk)(f); TGT.location = catmull(tk)(f)
     CAM.keyframe_insert("location", frame=f); TGT.keyframe_insert("location", frame=f)
     CAM.data.lens = lens_f(f); CAM.data.keyframe_insert("lens", frame=f)
+    CAM.data.dof.aperture_fstop = fstop_f(f); CAM.data.keyframe_insert("dof.aperture_fstop", frame=f)
 log("camera keyed")
 
 # ================================================================== scene, VO, save

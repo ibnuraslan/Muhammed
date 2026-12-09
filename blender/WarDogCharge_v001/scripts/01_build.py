@@ -396,17 +396,24 @@ dg = bpy.context.evaluated_depsgraph_get(); ev_ = DB.evaluated_get(dg); me_ = ev
 BV = BVHTree.FromPolygons([DB.matrix_world @ v.co for v in me_.vertices], [p.vertices[:] for p in me_.polygons]); ev_.to_mesh_clear()
 def bone_w(n, which="head"):
     b = DRIG.pose.bones[n]; return DRIG.matrix_world @ (b.head if which == "head" else b.tail)
-def ring(cen, axis, extra=0.012, n=40):
+def ring(cen, axis, extra=0.008, n=40):
+    """torso cross-section loop: rays from INSIDE the body outward; the first hit is the skin (never a leg)"""
     axis = axis.normalized(); ex = Vector((1, 0, 0)); ex = (ex - axis * ex.dot(axis)).normalized(); ey = axis.cross(ex)
     pts = []
     for i in range(n):
         th = 2 * math.pi * i / n; d_ = ex * math.cos(th) + ey * math.sin(th)
-        hit = BV.ray_cast(cen + d_ * 0.6, -d_, 0.6)          # from outside inwards: the outer fur surface
-        if i == 0: pass
+        hit = BV.ray_cast(cen, d_, 0.4)
         pts.append(hit[0] + d_ * extra if hit[0] is not None else None)
+    good = [p for p in pts if p is not None]
+    med = sorted((p - cen).length for p in good)[len(good) // 2]
     for i in range(n):
-        if pts[i] is None: pts[i] = pts[i - 1]
-    return pts
+        if pts[i] is None or (pts[i] - cen).length > 1.6 * med or (pts[i] - cen).length < 0.5 * med: pts[i] = None
+    for i in range(n):
+        if pts[i] is None:
+            a_ = next(pts[(i - j) % n] for j in range(1, n) if pts[(i - j) % n] is not None)
+            b_ = next(pts[(i + j) % n] for j in range(1, n) if pts[(i + j) % n] is not None)
+            pts[i] = (a_ + b_) / 2
+    return [(pts[i - 1] + pts[i] * 2 + pts[(i + 1) % n]) / 4 for i in range(n)]
 def strap(name, pts, r=0.012, cyclic=True, matl=None):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 2
     sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1); sp.use_cyclic_u = cyclic
@@ -418,21 +425,22 @@ def strap(name, pts, r=0.012, cyclic=True, matl=None):
     return o
 M_LEATHER = mat("M_Leather", (0.30, 0.12, 0.04), rough=0.5)
 M_BRASS = mat("M_Brass", (0.95, 0.70, 0.25), rough=0.25, metal=1.0)
-ch_c = bone_w("spine.007_32").lerp(bone_w("spine.007_32", "tail"), 0.15); ch_ax = bone_w("spine.007_32", "tail") - bone_w("spine.007_32")
+ch_c = bone_w("spine.007_32").lerp(bone_w("spine.007_32", "tail"), 0.15) - Vector((0, 0, 0.13)); ch_ax = Vector((0, 1, 0))
 nk_c = bone_w("spine.009_18").lerp(bone_w("spine.009_18", "tail"), 0.3); nk_ax = bone_w("spine.009_18", "tail") - bone_w("spine.009_18")
 P1 = ring(ch_c, ch_ax); P2 = ring(nk_c, nk_ax, extra=0.010)
-H1 = strap("Harness_girth", P1, 0.016, matl=M_LEATHER); H2 = strap("Harness_collar", P2, 0.013, matl=M_LEATHER)
+H1 = strap("Harness_girth", P1, 0.011, matl=M_LEATHER); H2 = strap("Harness_collar", P2, 0.010, matl=M_LEATHER)
 top1 = max(P1, key=lambda v: v.z); top2 = max(P2, key=lambda v: v.z)
 bot1 = min(P1, key=lambda v: v.z); bot2 = min(P2, key=lambda v: v.z)
-H3 = strap("Harness_back", [top2, top2.lerp(top1, 0.5) + Vector((0, 0, 0.006)), top1], 0.014, cyclic=False, matl=M_LEATHER)
+H3 = strap("Harness_back", [top2, top2.lerp(top1, 0.5) + Vector((0, 0, 0.006)), top1], 0.010, cyclic=False, matl=M_LEATHER)
 front = min(P2, key=lambda v: v.y)                       # chest front (the dog faces -Y)
 bpy.ops.mesh.primitive_torus_add(major_radius=0.022, minor_radius=0.005, location=top1.lerp(top2, 0.35) + Vector((0, 0, 0.02)), rotation=(0, math.pi / 2, 0))
 RINGO = bpy.context.active_object; RINGO.name = "Harness_ring"; RINGO.data.materials.append(M_BRASS)
 # medal bar hook point: on the chest strap, front
 CHEST_PT = front + Vector((0, -0.018, -0.01))
 hk = bpy.data.objects.new("Harness_medalpoint", None); hk.location = CHEST_PT; sc.collection.objects.link(hk)
+bpy.context.view_layer.update()
 for o, bn_ in ((H1, "spine.007_32"), (H2, "spine.009_18"), (H3, "spine.008_31"), (RINGO, "spine.008_31"), (hk, "spine.008_31")):
-    Wm = o.matrix_world.copy(); o.parent = DRIG; o.parent_type = 'BONE'; o.parent_bone = bn_
+    bpy.context.view_layer.update(); Wm = o.matrix_world.copy(); o.parent = DRIG; o.parent_type = 'BONE'; o.parent_bone = bn_
     bpy.context.view_layer.update(); o.matrix_world = Wm; to_col(o, C_CHR)
 print("HARNESS ok, chest point", tuple(round(x, 3) for x in CHEST_PT))
 # the wound: a small clean red graze on the right foreleg, hidden until the fight (animation stage keys it)
@@ -443,7 +451,8 @@ shin = "front_shin.R_26"
 gp = bone_w(shin).lerp(bone_w(shin, "tail"), 0.35)
 hit = BV.ray_cast(gp + Vector((-0.3, 0, 0)), Vector((1, 0, 0)), 0.4)
 gz.location = (hit[0] if hit[0] is not None else gp) + Vector((-0.004, 0, 0))
-Wm = gz.matrix_world.copy(); gz.parent = DRIG; gz.parent_type = 'BONE'; gz.parent_bone = shin
+bpy.context.view_layer.update(); Wm = gz.matrix_world.copy()
+print("GRAZE at", tuple(round(x, 3) for x in gz.location), "hit", hit[0] is not None); gz.parent = DRIG; gz.parent_type = 'BONE'; gz.parent_bone = shin
 bpy.context.view_layer.update(); gz.matrix_world = Wm; to_col(gz, C_CHR)
 # medals: one bar with three star medals (CC-BY), hung by the handler at the ceremony
 MD = glb("MedalSrc", AS + "/medal.glb", 0.075, 2)
