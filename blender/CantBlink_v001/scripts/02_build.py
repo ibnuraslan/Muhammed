@@ -279,7 +279,7 @@ def add_cutaway(rig, objs, side='L'):
             mixf = nt.nodes.new('ShaderNodeMix'); mixf.data_type = 'FLOAT'
             nt.links.new(zr.outputs[0], mixf.inputs[0]); nt.links.new(w1.outputs['Fac'], mixf.inputs[2]); nt.links.new(w2.outputs['Fac'], mixf.inputs[3])
             ramp = nt.nodes.new('ShaderNodeValToRGB')
-            ramp.color_ramp.elements[0].color = (0.62, 0.06, 0.09, 1); ramp.color_ramp.elements[1].color = (0.98, 0.36, 0.38, 1)
+            ramp.color_ramp.elements[0].color = (0.5, 0.02, 0.05, 1); ramp.color_ramp.elements[1].color = (0.92, 0.22, 0.26, 1)
             nt.links.new(mixf.outputs[0], ramp.inputs['Fac'])
             # cut rim: yellow-orange fat ring then peach skin edge
             rim = nt.nodes.new('ShaderNodeMapRange'); rim.inputs['From Min'].default_value = 0.86; rim.inputs['From Max'].default_value = 0.93
@@ -357,7 +357,7 @@ def add_sling(rig, cut, side='L', depth=-0.0004):
     pts = []
     spec = [(-0.008, 0.021, 'oculi02.' + side), (-0.006, 0.0065, 'orbicularis03.' + side),
             (0.0, 0.0072, 'orbicularis03.' + side), (0.006, 0.0065, 'orbicularis03.' + side),
-            (0.008, 0.021, 'oculi01.' + side), (0.0, 0.024, None)]
+            (0.008, 0.021, 'oculi01.' + side), (0.0, 0.024, None), (-0.008, 0.021, 'oculi02.' + side)]
     # make sure oculi01/02 order matches x direction
     el = rig.data.bones['eye.' + side].head_local
     for dx, dz, bone in spec:
@@ -365,7 +365,7 @@ def add_sling(rig, cut, side='L', depth=-0.0004):
         if p is None: p = rig.matrix_world @ (el + Vector((dx, -0.012, dz)))
         pts.append((p, bone))
     cu = bpy.data.curves.new(rig.name + '_SlingC', 'CURVE'); cu.dimensions = '3D'
-    sp = cu.splines.new('NURBS'); sp.points.add(len(pts) - 1); sp.order_u = 3; sp.use_cyclic_u = True
+    sp = cu.splines.new('NURBS'); sp.points.add(len(pts) - 1); sp.order_u = 3; sp.use_cyclic_u = False; sp.use_endpoint_u = True
     for i, (p, b) in enumerate(pts): sp.points[i].co = (*p, 1)
     cu.bevel_depth = 0.00045; cu.bevel_resolution = 2; cu.resolution_u = 16
     so = bpy.data.objects.new(rig.name + '_Sling', cu); sc.collection.objects.link(so)
@@ -497,7 +497,7 @@ light('S2_Fill', 'AREA', (X2 + 1.0, -0.5, 1.2), (X2, 0.8, 0.95), 20, (0.6, 1.0, 
 X3 = 20.0
 LK = None
 for i in range(7):
-    col = [(0.85, 0.12, 0.08), (0.08, 0.3, 0.85), (0.95, 0.7, 0.05)][i % 3]
+    col = [(0.75, 0.06, 0.04), (0.03, 0.18, 0.7), (0.85, 0.5, 0.01)][i % 3]
     r_, ms_ = glb('S3_Lockers%d' % i, 'lockers2.glb', (X3 - 3.0 + i * (LK or 1.0), 0.80, 0.0), 1.95, 'z', tintc=col, solid=True)
     if LK is None:
         pts = [o.matrix_world @ Vector(c) for o in ms_ for c in o.bound_box]
@@ -619,23 +619,33 @@ R19.key_rot('spine03', 1, [('X', 6)])
 def build_drape():
     sc.frame_set(1); bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
-    hitobs = [(o, o.evaluated_get(dg), o.matrix_world.inverted()) for o in oB if o.type == 'MESH' and 'shoes' not in o.name]
     chin = P(gB, 'neck02')
     nx, ny = 46, 90
     x0, x1 = X2 - 0.42, X2 + 0.42; y0, y1 = 0.2 - 1.0, chin.y - 0.035
     import bmesh
-    bm = bmesh.new(); grid = {}
     top = 0.90
+    # height map from the posed body + clothes vertices (max z per cell, dilated by one cell)
+    hm = {}
+    cx_ = (x1 - x0) / nx; cy_ = (y1 - y0) / ny
+    for o in oB:
+        if o.type != 'MESH' or 'shoes' in o.name: continue
+        me_ = o.evaluated_get(dg).to_mesh()
+        for v in me_.vertices:
+            w = o.matrix_world @ v.co
+            i = int(round((w.x - x0) / cx_)); j = int(round((w.y - y0) / cy_))
+            for di in (-1, 0, 1):
+                for dj in (-1, 0, 1):
+                    k = (i + di, j + dj)
+                    if hm.get(k, -1) < w.z: hm[k] = w.z
+        o.evaluated_get(dg).to_mesh_clear()
+    bm = bmesh.new(); grid = {}
     for j in range(ny + 1):
         for i in range(nx + 1):
-            x = x0 + (x1 - x0) * i / nx; y = y0 + (y1 - y0) * j / ny
+            x = x0 + cx_ * i; y = y0 + cy_ * j
             z = top + 0.012
-            for ob_, be, inv in hitobs:
-                o = inv @ Vector((x, y, 2.0)); d = (inv.to_3x3() @ Vector((0, 0, -1))).normalized()
-                hit, loc, nrm, idx = be.ray_cast(o, d)
-                if hit: z = max(z, (ob_.matrix_world @ loc).z + 0.025)
+            if (i, j) in hm: z = max(z, hm[i, j] + 0.03)
             over = abs(x - X2) - 0.31
-            if over > 0: z = top + 0.012 - over * 2.6
+            if over > 0: z = min(z, top + 0.012) - over * 2.6 if (i, j) not in hm else z
             grid[i, j] = bm.verts.new((x, y, z))
     for j in range(ny):
         for i in range(nx):
@@ -649,7 +659,8 @@ def build_drape():
         for v, z in new.items(): v.co.z = max(v.co.z * 0.4 + z * 0.6, base_z[v.index])
     me = bpy.data.meshes.new('S2_Drape'); bm.to_mesh(me); bm.free()
     for pg in me.polygons: pg.use_smooth = True
-    dr = bpy.data.objects.new('S2_Drape', me); sc.collection.objects.link(dr)
+    for v in me.vertices: v.co.z -= top
+    dr = bpy.data.objects.new('S2_Drape', me); sc.collection.objects.link(dr); dr.location.z = top
     me.materials.append(mat('DrapeGreen', (0.1, 0.55, 0.45), 0.7, noise=(220, 0.12, 0.25)))
     ss = dr.modifiers.new('ss', 'SUBSURF'); ss.levels = 0; ss.render_levels = 1
     return dr
@@ -697,7 +708,7 @@ def vis(o, frames):
     for f, on in frames:
         o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
 vis(slingA, ((1, False), (b5 - 1, True), (b7 + 101, False)))
-vis(slingB, ((1, False), (b4 + 19, True), (b5 + 11, False)))
+vis(slingB, ((1, False), (b4 + 108, True), (b5 + 11, False)))
 for f, on in ((1, False), (b1 + 165, True), (b2 + 2, False)):
     for o in (cutA['slot'], cutA['outline']):
         o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
@@ -740,8 +751,8 @@ mouth(gA, 1, -0.7, 0); mouth(gA, b3, -0.7, 0); mouth(gA, b5 - 1, -0.2, 0); mouth
 head_turn(gA, b7 + 200, 0, 0, 0); head_turn(gA, b7 + 280, 4, 3, 3)
 
 # opening shock image: a tear wells on the lower lid and rolls down her cheek
-tearm = mat('Tear', (0.9, 0.96, 1.0), 0.03, coat=1.0, emit=(0.8, 0.9, 1.0), estr=0.3)
-tearm.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = 0.35
+tearm = mat('Tear', (0.95, 0.98, 1.0), 0.02, coat=1.0)
+tearm.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = 1.0
 tearm.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value = 1.33
 tear = obj('S1_Tear', bpy.ops.mesh.primitive_uv_sphere_add, loc=(0, 0, 0), radius=1, m=tearm, segments=24, ring_count=12)
 tear.data.polygons.foreach_set('use_smooth', [True] * len(tear.data.polygons))
@@ -772,16 +783,33 @@ for f, v in ((1, 0), (b3 + 22, 0), (b3 + 28, 600), (b3 + 60, 450)):
     or_spot.data.energy = v; or_spot.data.keyframe_insert('energy', frame=f)
 cut_open(cutB, 1, 1e-4); cut_open(cutB, b4 + 20, 1e-4); cut_open(cutB, b4 + 90, 0.024); cut_open(cutB, b5 + 10, 0.024)
 slingB.data.bevel_factor_mapping_end = 'SPLINE'
-slingB.data.bevel_factor_end = 0.0; slingB.data.keyframe_insert('bevel_factor_end', frame=b4 + 110)
-slingB.data.bevel_factor_end = 1.0; slingB.data.keyframe_insert('bevel_factor_end', frame=b5 - 60)
-# needle leading the thread
-needlem = mat('NeedleGlow', (0.8, 1, 0.8), 0.2, metal=0.6, emit=(0.5, 1, 0.5), estr=3)
-needle = obj('S2_Needle', bpy.ops.mesh.primitive_cone_add, loc=(0, 0, 0), radius1=0.0007, depth=0.006, m=needlem)
-fp = needle.constraints.new('FOLLOW_PATH'); fp.target = slingB; fp.use_curve_follow = True; fp.use_fixed_location = True
-fp.forward_axis = 'FORWARD_Z'
-fp.offset_factor = 0.0; fp.keyframe_insert('offset_factor', frame=b4 + 110)
-fp.offset_factor = 0.999; fp.keyframe_insert('offset_factor', frame=b5 - 60)
-for f, h in ((1, True), (b4 + 105, False), (b5 - 55, True)):
+sc.frame_set(b4 + 110); bpy.context.view_layer.update()
+bd = slingB.data.bevel_depth; slingB.data.bevel_depth = 0.0; bpy.context.view_layer.update()
+dg_ = bpy.context.evaluated_depsgraph_get(); cm_ = slingB.evaluated_get(dg_).to_mesh()
+line = [slingB.matrix_world @ v.co for v in cm_.vertices]
+slingB.evaluated_get(dg_).to_mesh_clear(); slingB.data.bevel_depth = bd
+seglen = [0.0]
+for a_, b_ in zip(line, line[1:]): seglen.append(seglen[-1] + (b_ - a_).length)
+def along(u):
+    L_ = u * seglen[-1]
+    for k in range(1, len(line)):
+        if seglen[k] >= L_:
+            w_ = (L_ - seglen[k - 1]) / max(1e-9, seglen[k] - seglen[k - 1])
+            return line[k - 1].lerp(line[k], w_), (line[k] - line[k - 1]).normalized()
+    return line[-1], (line[-1] - line[-2]).normalized()
+needlem = mat('NeedleGlow', (0.85, 1, 0.85), 0.2, metal=0.7, emit=(0.5, 1, 0.5), estr=2)
+needle = obj('S2_Needle', bpy.ops.mesh.primitive_cone_add, loc=(0, 0, 0), radius1=0.0006, depth=0.007, m=needlem)
+T0, T1 = b4 + 110, b5 - 60
+NEEDLE = {}
+for f in range(T0, T1 + 1, 3):
+    u = (f - T0) / (T1 - T0); u = u * u * (3 - 2 * u) * 0.7 + u * 0.3
+    slingB.data.bevel_factor_end = max(0.002, u); slingB.data.keyframe_insert('bevel_factor_end', frame=f)
+    p_, d_ = along(u)
+    needle.location = p_ + d_ * 0.0035; needle.rotation_euler = d_.to_track_quat('Z', 'Y').to_euler()
+    needle.keyframe_insert('location', frame=f); needle.keyframe_insert('rotation_euler', frame=f)
+    NEEDLE[f] = p_.copy()
+slingB.data.bevel_factor_end = 0.002; slingB.data.keyframe_insert('bevel_factor_end', frame=1)
+for f, h in ((1, True), (T0 - 2, False), (T1 + 4, True)):
     needle.hide_render = h; needle.keyframe_insert('hide_render', frame=f); needle.hide_viewport = h; needle.keyframe_insert('hide_viewport', frame=f)
 for o in (cutB['slot'], cutB['outline']):
     for f, on in ((1, False), (b4 + 82, True), (b5 - 60, False)):
@@ -800,10 +828,10 @@ Rk1 = Rig(k1)
 # KidA points at her (right arm up and forward, index point)
 hd = k1.data.bones['upperarm01.R'].head_local; tl = k1.data.bones['lowerarm01.R'].head_local
 v = (tl - hd).normalized(); cur = math.degrees(math.atan2(-v.z, abs(v.x)))
-for f in (b8 + 140, b8 + 290):
+for f in (b8 + 140, b8 + 240):
     aim(k1, 'upperarm01.R', f, (-0.2, -0.1, -1)); aim(k1, 'lowerarm01.R', f, (-0.1, -0.35, -0.93))
     apply_pose(k1, 'R', 'relaxed', f)
-for f in (b8 + 172, b8 + 262):
+for f in (b8 + 172, b8 + 212):
     aim(k1, 'upperarm01.R', f, (-0.4, -0.85, -0.25)); aim(k1, 'lowerarm01.R', f, (-0.34, -0.94, 0.04))
     apply_pose(k1, 'R', 'point', f)
 for k, rr in ((k1, 0), (k2, 0.4), (k3, 0.8)):
@@ -880,6 +908,11 @@ sc.frame_set(1); bpy.context.view_layer.update()
 def eyeP(rig, s='L'): return P(rig, 'eye.' + s)
 def faceP(rig): return (P(rig, 'eye.L') + P(rig, 'eye.R')) / 2
 eA = eyeP(gA); fA = faceP(gA); eB = eyeP(gB); fB = faceP(gB); e13 = faceP(g13); e19 = faceP(g19)
+def eyeAt(rig, f, s='L'):
+    sc.frame_set(int(f)); bpy.context.view_layer.update()
+    pb = rig.pose.bones['eye.' + s]; return rig.matrix_world @ pb.head, (rig.matrix_world.to_3x3() @ (pb.tail - pb.head)).normalized()
+def irisKey(rig, f, dist=0.03, lens=60):
+    e, d = eyeAt(rig, f); return (f, e + d * dist, e, lens)
 eA_L13 = eyeP(g13, 'L'); eA_L19 = eyeP(g19, 'L')
 V = Vector
 # segments: list of keys (frame, cam_pos, target, lens)
@@ -891,44 +924,46 @@ SEG.append([
     (b1 + 190, eA + V((-0.03, -0.12, 0.014)), eA + V((0, 0, 0.007)), 55),
     (b1 + 300, fA + V((0.13, -0.30, 0.03)), fA + V((0.02, 0, 0.0)), 50),
     (b2 + 50, fA + V((0.06, -0.34, -0.01)), fA + V((0, 0, -0.01)), 50),
-    (b3 - 18, fA + V((-0.04, -0.37, -0.02)), fA + V((0, 0, 0.0)), 50),
-    (b3 - 6, fA + V((-0.02, -0.40, 0.12)), V((0, -0.55, 1.9)), 50),
+    (b3 - 12, fA + V((-0.04, -0.37, -0.02)), fA + V((0, 0, 0.0)), 50),
+    (b3 - 5, fA + V((-0.02, -0.40, 0.14)), V((0, -0.55, 2.1)), 50),
     (b3 - 1, fA + V((0.0, -0.42, 0.22)), V((0, -0.55, 2.58)), 50),
 ])
 # S2 beat 3-4: from the lamp disc, crane down to her face, macro to the eye, ride the sling
 lampc = lampc0
 SEG.append([
-    (b3, lampc + V((0, -0.02, -0.42)), lampc + V((0, 0.02, 0)), 40),
+    (b3, lampc + V((0.05, -0.15, -0.75)), lampc + V((0, 0.02, 0)), 28),
     (b3 + 45, V((X2 + 0.62, fB.y - 0.25, 1.6)), fB * 0.72 + lampc * 0.28, 24),
     (b3 + 150, V((X2 + 0.45, fB.y - 0.3, 1.45)), fB * 0.85 + lampc * 0.15, 30),
     (b4 - 40, fB + V((0.25, -0.45, 0.35)), fB, 50),
-    (b4 + 60, eB + V((0.03, -0.09, 0.16)), eB + V((0, 0, 0.004)), 60),
-    (b4 + 230, eB + V((0.0, -0.06, 0.12)), eB + V((0, 0.006, 0.012)), 60),
-    (b5 - 30, eB + V((0.0, -0.025, 0.07)), eB + V((0, 0.006, 0.02)), 60),
+    (b4 + 60, eB + V((0.05, -0.09, 0.15)), eB + V((0, 0, 0.004)), 60),
+] + [(f, NEEDLE[f] + V((0.025 * math.cos(k * 0.9), -0.05, 0.065)), NEEDLE[f], 60) for k, f in enumerate(sorted(NEEDLE)[::12])] + [
+    (b5 - 30, eB + V((-0.01, -0.03, 0.07)), eB + V((0, 0.006, 0.02)), 60),
     (b5 - 1, eB + V((0.0, -0.02, 0.05)), eB + V((0, 0.010, 0.02)), 60),
 ])
 # S1 beats 5-7: same anatomy view on awake Mia, pull back, orbit, push into iris
 SEG.append([
     (b5, eA + V((0.0, -0.05, 0.02)), eA + V((0, 0, 0.012)), 60),
-    (b5 + 120, eA + V((0.02, -0.09, 0.012)), eA + V((0, 0, 0.008)), 60),
-    (b6, eA + V((0.035, -0.1, 0.0)), eA + V((0, 0, 0.008)), 60),
-    (b6 + 150, eA + V((-0.03, -0.1, 0.004)), eA + V((0, 0, 0.006)), 60),
+    (b5 + 70, eA + V((0.035, -0.085, 0.014)), eA + V((0, 0, 0.008)), 60),
+    (b5 + 170, eA + V((-0.02, -0.10, 0.0)), eA + V((0, 0, 0.008)), 60),
+    (b6, eA + V((-0.05, -0.095, 0.016)), eA + V((0, 0, 0.008)), 60),
+    (b6 + 110, eA + V((0.0, -0.11, -0.014)), eA + V((0, 0, 0.006)), 60),
+    (b6 + 200, eA + V((0.05, -0.10, 0.01)), eA + V((0, 0, 0.006)), 60),
     (b7, eA + V((-0.05, -0.12, 0.01)), eA + V((0, 0, 0.006)), 55),
     (b7 + 120, fA + V((-0.08, -0.32, 0.01)), fA, 50),
     (b7 + 260, fA + V((0.04, -0.30, 0.0)), fA, 50),
-    (b8 - 1, eA + V((0.0, -0.03, 0.0)), eA, 60),
+    irisKey(gA, b8 - 1),
 ])
 # S3 beat 8: out of Mia13's iris, pull back + low arc showing the kids, back into her iris
 SEG.append([
-    (b8, eA_L13 + V((0.0, -0.03, 0.0)), eA_L13, 60),
+    irisKey(g13, b8),
     (b8 + 60, e13 + V((0.1, -0.6, -0.02)), e13 + V((0.05, 0, -0.05)), 40),
     (b8 + 170, e13 + V((-0.3, -2.3, -0.55)), e13 + V((0.6, 0.15, -0.3)), 30),
     (b8 + 300, e13 + V((-0.25, -0.75, -0.1)), e13 + V((0.05, 0, -0.03)), 45),
-    (b9 - 1, eA_L13 + V((0.0, -0.03, -0.005)), eA_L13, 60),
+    irisKey(g13, b9 - 1),
 ])
 # S4 beat 9: out of Mia19's iris, pull back over the laptop, rising orbit through hearts
 SEG.append([
-    (b9, eA_L19 + V((0.0, -0.03, 0.0)), eA_L19, 60),
+    irisKey(g19, b9),
     (b9 + 50, e19 + V((0.0, -0.3, 0.02)), e19 + V((0, 0, -0.02)), 50),
     (b9 + 150, e19 + V((0.05, -1.15, 0.0)), e19 + V((0, 0, -0.18)), 35),
     (b9 + 280, e19 + V((0.55, -1.0, 0.12)), e19 + V((0, -0.2, -0.12)), 35),
