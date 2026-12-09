@@ -1,0 +1,161 @@
+# CarWontStop v001 stage B part 3 (exec'd by 02_animate.py): the ONE camera (car frame), keyed every frame.
+# Waypoints (frame, position, look-at, lens) are interpolated with monotone cubics (no overshoot); the horizon stays level
+# (look-at with world up). World-fixed moments use the scroll: a point at world y Yw is at car-frame y = Yw - S(f).
+def P(*v): return Vector(v)
+def face(rig, f): fs(f); return (Wh(rig, "eye.L") + Wh(rig, "eye.R")) / 2
+def wpt(x, yw, z, f): return Vector((x, yw - S(f), z))
+SPD = Vector(sc["SPEEDO_C"])
+PADc = lambda f: pad_frame(f)[0]
+YC = S(14)                       # the opening low camera stands still on the road; the car passes it at ~f14
+YH = Y_INT - 36.0                # the hover point before the queue (world y)
+def dash_y(f):
+    """B6: the camera races ahead of the car to the intersection (speed ramp), car-frame y"""
+    a, e = B["B6"]; f0 = a + 55; f1 = a + 205
+    u = min(1.0, max(0.0, (f - f0) / (f1 - f0))); u = u * u * (3 - 2 * u)
+    return 6.0 + (YH - S(f) - 6.0) * u
+def dive_y(f):
+    """B7: from the hover back down the road to meet the car"""
+    a, e = B["B7"]; f0 = a + 30; f1 = a + 120
+    u = min(1.0, max(0.0, (f - f0) / (f1 - f0))); u = u * u * (3 - 2 * u)
+    return (YH - S(f)) * (1 - u) + 7.0 * u
+A1, E1 = B["B1"]; A2, E2 = B["B2"]; A3, E3 = B["B3"]; A4, E4 = B["B4"]; A5, E5 = B["B5"]
+A6, E6 = B["B6"]; A7, E7 = B["B7"]; A8, E8 = B["B8"]; A9, E9 = B["B9"]
+WP = [
+    # ---- B1: on the road surface, the car blasts past the lens (sparks), then the camera chases it
+    (1,   lambda f: wpt(-3.1, YC, 0.28, f), lambda f: P(-0.9, 2.0, 0.45), 20),
+    (6,   lambda f: wpt(-3.1, YC, 0.28, f), lambda f: P(-0.9, 1.6, 0.45), 20),
+    (11,  lambda f: wpt(-3.1, YC, 0.30, f), lambda f: P(-0.9, 0.8, 0.45), 20),
+    (16,  lambda f: wpt(-3.1, YC, 0.32, f), lambda f: P(-0.9, -0.6, 0.45), 20),
+    (22,  lambda f: wpt(-3.0, YC, 0.36, f), lambda f: P(-0.6, -1.8, 0.5), 20),
+    (32,  lambda f: wpt(-2.8, YC, 0.45, f), lambda f: P(-0.3, -2.2, 0.6), 22),
+    (60,  lambda f: P(-2.2, -14.0, 1.0), lambda f: P(-0.2, 0.0, 0.8), 26),
+    (100, lambda f: P(-1.0, -9.0, 2.3), lambda f: P(0.0, 40.0, 3.0), 30),
+    (150, lambda f: P(-0.6, -8.2, 2.6), lambda f: wpt(0.0, Y_SIGN, 6.6, f).lerp(P(0, 60, 3), 0.25), 30),
+    (190, lambda f: P(-0.4, -7.8, 2.9), lambda f: wpt(0.0, Y_SIGN, 7.0, f).lerp(P(0, 60, 3), 0.15), 28),
+    (215, lambda f: P(-0.2, -7.6, 3.0), lambda f: P(4.0, 60.0, 4.0), 28),
+    (250, lambda f: P(0.6, -7.6, 3.0), lambda f: wpt(17.5, Y_BILL, 9.0, f), 30),
+    (300, lambda f: P(1.0, -7.4, 3.0), lambda f: wpt(17.5, Y_BILL, 9.0, f), 30),
+    (345, lambda f: P(1.0, -7.0, 2.9), lambda f: wpt(17.5, Y_BILL, 9.0, f).lerp(P(0, 20, 2), 0.3), 28),
+    (390, lambda f: P(-2.6, -3.4, 1.2), lambda f: P(-0.5, 0.5, 0.8), 24),
+    (425, lambda f: P(-2.7, 2.2, 1.1), lambda f: P(-0.4, 0.4, 0.8), 24),
+    (450, lambda f: P(-1.4, 5.2, 1.3), lambda f: P(0.0, 0.6, 1.0), 24),
+    # ---- B2: push THROUGH the windshield into the cabin: the four of them, the knuckles, the needle at 120
+    (A2,      lambda f: P(0.0, 4.7, 1.42), lambda f: P(0.0, 0.2, 1.12), 24),
+    (A2 + 32, lambda f: P(0.0, 2.7, 1.33), lambda f: P(0.0, 0.0, 1.16), 24),
+    (A2 + 55, lambda f: P(0.0, 1.05, 1.27), lambda f: P(0.0, -0.4, 1.14), 22),
+    (A2 + 72, lambda f: P(0.0, 0.50, 1.22), lambda f: P(0.0, -0.4, 1.13), 22),
+    (A2 + 110, lambda f: P(-0.02, 0.48, 1.20), lambda f: face(MARK, f), 24),
+    (A2 + 160, lambda f: P(-0.06, 0.60, 1.13), lambda f: rim_pt(150).lerp(rim_pt(30), 0.25), 24),
+    (A2 + 205, lambda f: P(0.03, 0.48, 1.19), lambda f: face(WIFE, f), 24),
+    (A2 + 250, lambda f: P(0.0, 0.46, 1.21), lambda f: face(DAUG, f).lerp(face(BRO, f), 0.5), 22),
+    (E2 - 30, lambda f: P(-0.05, 0.44, 1.12), lambda f: SPD, 30),
+    (E2,      lambda f: P(-0.06, 0.47, 1.08), lambda f: SPD, 34),
+    # ---- B3: down into the footwell: the brake pedal stamped to the floor, no effect; back up to the needle
+    (A3 + 25, lambda f: P(-0.09, 0.52, 0.86), lambda f: PADc(f), 24),
+    (A3 + 55, lambda f: P(-0.10, 0.66, 0.60), lambda f: PADc(f), 22),
+    (E3 - 60, lambda f: P(-0.10, 0.66, 0.58), lambda f: PADc(f), 22),
+    (E3 - 25, lambda f: P(-0.07, 0.48, 0.98), lambda f: SPD, 30),
+    (E3,      lambda f: P(-0.06, 0.46, 1.06), lambda f: SPD, 32),
+    # ---- B4: up over the front seats: the brother-in-law on the phone, the daughter
+    (A4 + 45, lambda f: P(0.0, 0.10, 1.34), lambda f: face(BRO, f), 24),
+    (A4 + 120, lambda f: P(0.04, -0.02, 1.36), lambda f: face(BRO, f), 26),
+    (A4 + 200, lambda f: P(0.0, -0.02, 1.36), lambda f: face(DAUG, f), 26),
+    (A4 + 255, lambda f: P(0.06, -0.04, 1.36), lambda f: face(BRO, f), 26),
+    (E4,       lambda f: P(0.08, -0.06, 1.35), lambda f: face(BRO, f), 28),
+    # ---- B5: across the empty rear-left seat and OUT through its window; Mark seen through his window, slower cars torn past
+    (A5 + 30, lambda f: P(-0.42, -0.38, 1.24), lambda f: P(-1.6, -0.5, 1.15), 24),
+    (A5 + 58, lambda f: P(-0.98, -0.46, 1.18), lambda f: P(-2.2, -0.2, 1.2), 24),
+    (A5 + 95, lambda f: P(-1.70, 0.05, 1.24), lambda f: face(MARK, f), 26),
+    (E5,      lambda f: P(-1.60, 0.40, 1.30), lambda f: face(MARK, f), 28),
+    # ---- B6: up over the roof and away: the camera races ahead to the intersection full of stopped cars
+    (A6 + 30, lambda f: P(-1.0, 1.8, 2.6), lambda f: P(0.0, 40.0, 1.5), 26),
+    (A6 + 55, lambda f: P(-0.4, 6.0, 6.0), lambda f: P(0.0, 120.0, 1.0), 28),
+    (A6 + 100, lambda f: P(0.5, dash_y(f), 14.0), lambda f: wpt(0.0, Y_INT, 1.0, f), 30),
+    (A6 + 160, lambda f: P(2.5, dash_y(f), 12.0), lambda f: wpt(0.0, Y_INT - 8, 1.0, f), 32),
+    (A6 + 205, lambda f: wpt(5.0, YH, 8.5, f), lambda f: wpt(-1.0, Y_INT - 12.0, 1.2, f), 32),
+    (E6,       lambda f: wpt(5.5, YH + 4.0, 7.8, f), lambda f: wpt(-1.5, Y_INT - 8.0, 1.2, f), 32),
+    # ---- B7: whip round, dive back up the road to the car, swoop over it and ride the hood: the countdown rushes under
+    (A7 + 30, lambda f: wpt(4.5, YH + 4.0, 8.0, f), lambda f: wpt(0.0, YH - 120.0, 2.0, f), 30),
+    (A7 + 80, lambda f: P(2.0, dive_y(f), 5.0), lambda f: P(0.0, 0.0, 1.0), 26),
+    (A7 + 120, lambda f: P(0.6, 7.0, 3.2), lambda f: P(0.0, 0.5, 0.9), 24),
+    (A7 + 150, lambda f: P(0.2, 3.2, 2.6), lambda f: P(0.0, 6.0, 0.4), 24),
+    (A7 + 180, lambda f: P(0.0, 1.9, 1.95), lambda f: P(0.0, 40.0, 0.6), 24),
+    (E7,       lambda f: P(0.0, 1.8, 1.90), lambda f: P(0.0, 60.0, 0.7), 24),
+    # ---- B8: down through the windshield again: the brother-in-law shouting into the phone, then the red lights ahead
+    (A8 + 25, lambda f: P(0.0, 1.10, 1.32), lambda f: P(0.0, -0.4, 1.12), 22),
+    (A8 + 45, lambda f: P(0.0, 0.40, 1.30), lambda f: face(BRO, f), 24),
+    (A8 + 80, lambda f: P(0.03, -0.02, 1.36), lambda f: face(BRO, f), 26),
+    (A8 + 230, lambda f: P(0.08, -0.08, 1.35), lambda f: face(BRO, f), 28),
+    (A8 + 300, lambda f: P(0.0, -0.12, 1.37), lambda f: P(0.0, 30.0, 1.0), 24),
+    (E8,       lambda f: P(0.0, -0.08, 1.37), lambda f: P(0.0, 40.0, 1.0), 24),
+    # ---- B9: the daughter grabs her mother's hand; whip forward and rush at the red lights -> cut to black on 'hold on'
+    (A9 + 40, lambda f: P(0.02, -0.04, 1.37), lambda f: face(DAUG, f).lerp(P(0.08, -0.25, 0.86), 0.35), 24),
+    (A9 + 110, lambda f: P(0.04, -0.06, 1.37), lambda f: face(DAUG, f).lerp(P(0.08, -0.25, 0.86), 0.35), 24),
+    (A9 + 140, lambda f: P(0.0, 0.0, 1.36), lambda f: P(3.0, 0.4, 1.1), 24),
+    (A9 + 165, lambda f: P(0.0, 0.10, 1.32), lambda f: P(0.0, 30.0, 1.0), 24),
+    (A9 + 205, lambda f: P(0.0, 0.42, 1.28), lambda f: P(0.0, 30.0, 1.0), 24),
+    (END_BLACK - 8, lambda f: P(0.0, 1.40, 1.24), lambda f: P(0.0, 30.0, 1.0), 26),
+    (END_BLACK, lambda f: P(0.0, 3.0, 1.20), lambda f: P(0.0, 30.0, 1.0), 28),
+    (FRAME_END, lambda f: P(0.0, 3.0, 1.20), lambda f: P(0.0, 30.0, 1.0), 28),
+]
+WP.sort(key=lambda w: w[0])
+log("camera waypoints", len(WP))
+# evaluate the waypoints, then densify the world-fixed / moving-target stretches: every frame the target functions are
+# evaluated at that frame (so tracked faces and the scrolling sign stay framed) and blended by the monotone weights.
+frames = [w[0] for w in WP]
+def seg(f):
+    for i in range(len(WP) - 1):
+        if WP[i][0] <= f <= WP[i + 1][0]: return i
+    return len(WP) - 2
+cam_d = bpy.data.cameras.new("CAM_Film"); CAM = bpy.data.objects.new("CAM_Film", cam_d); sc.collection.objects.link(CAM); sc.camera = CAM
+cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.02; cam_d.clip_end = 2500
+cam_d.dof.use_dof = False
+CAM.rotation_mode = 'QUATERNION'
+# positions/targets: evaluate each waypoint's lambdas at EVERY frame and blend with monotone-cubic weights between the
+# two surrounding waypoints (a moving 'track' that keeps velocity continuous)
+def hermite_u(f, i):
+    f0, f1 = WP[i][0], WP[i + 1][0]; u = (f - f0) / max(1e-6, (f1 - f0)); return u * u * (3 - 2 * u)
+pos_keys = {}; tgt_keys = {}; lens_keys = {}
+for f in range(1, FRAME_END + 1):
+    i = seg(f); u = hermite_u(f, i)
+    p0, p1 = WP[i][1](f), WP[i + 1][1](f); t0, t1 = WP[i][2](f), WP[i + 1][2](f)
+    pos_keys[f] = p0.lerp(p1, u); tgt_keys[f] = t0.lerp(t1, u); lens_keys[f] = WP[i][3] + (WP[i + 1][3] - WP[i][3]) * u
+# smooth the position path a little (removes the velocity kinks of the smoothstep at waypoints) with a centred window
+def smooth_track(keys, rad):
+    out = {}
+    fr = sorted(keys)
+    for f in fr:
+        acc = Vector(); wsum = 0.0
+        for d in range(-rad, rad + 1):
+            g = min(max(f + d, fr[0]), fr[-1]); w = 1.0 - abs(d) / (rad + 1); acc += keys[g] * w; wsum += w
+        out[f] = acc / wsum
+    return out
+POS = smooth_track(pos_keys, 6); TGT = smooth_track(tgt_keys, 6)
+# keep the world-fixed opening exact (the car passing the lens), no smoothing there
+for f in range(1, 40): POS[f] = pos_keys[f]; TGT[f] = tgt_keys[f]
+prev_q = None
+for f in range(1, FRAME_END + 1):
+    p = POS[f]; t = TGT[f]
+    d = (t - p)
+    if d.length < 1e-4: d = Vector((0, 1, 0))
+    q = d.normalized().to_track_quat('-Z', 'Y')
+    if prev_q is not None and prev_q.dot(q) < 0: q = -q
+    prev_q = q
+    CAM.location = p; CAM.keyframe_insert("location", frame=f)
+    CAM.rotation_quaternion = q; CAM.keyframe_insert("rotation_quaternion", frame=f)
+    cam_d.lens = lens_keys[f]; cam_d.keyframe_insert("lens", frame=f)
+set_interp(CAM, 'LINEAR'); set_interp(cam_d, 'LINEAR')
+# max turn per frame (whips <= 60 deg/frame) and max step
+mx_turn = 0; mx_step = 0
+for f in range(2, FRAME_END + 1):
+    a = (TGT[f] - POS[f]).normalized(); b = (TGT[f - 1] - POS[f - 1]).normalized()
+    mx_turn = max(mx_turn, math.degrees(a.angle(b))); mx_step = max(mx_step, (POS[f] - POS[f - 1]).length)
+log("camera max turn deg/frame", round(mx_turn, 1), "max step m/frame", round(mx_step, 2))
+# the hard cut to black right after 'hold on' (exposure keyed constant)
+vs = sc.view_settings
+vs.exposure = 0.0; vs.keyframe_insert("exposure", frame=1); vs.keyframe_insert("exposure", frame=END_BLACK - 1)
+vs.exposure = -30.0; vs.keyframe_insert("exposure", frame=END_BLACK)
+if sc.animation_data and sc.animation_data.action:
+    for fc in iter_fcurves(sc.animation_data.action):
+        if "exposure" in fc.data_path:
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
