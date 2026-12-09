@@ -80,10 +80,10 @@ SEG = [
     (1815, lambda: bp(1815) + PERP * 0.20 + UP * 0.03, lambda: bp(1815), 30),
     (1840, lambda: chase2(1840), lambda: bp(1840).lerp(HEAD2, 0.12), 28),
     # b8: chasing it at his face (nothing passes through him); the brief's smash to black before contact
-    (1900, lambda: bp(1900) + BSIDE * 0.30 + UP * 0.04, lambda: bp(1900).lerp(HEAD2, 0.25), 28),
-    (1990, lambda: bp(1990) + BSIDE * 0.45 + BDIR * 0.25 + UP * 0.05, lambda: bp(1990).lerp(HEAD2, 0.6), 28),
-    (2090, lambda: HEAD2 + BSIDE * 0.75 - BDIR * 0.45 + UP * 0.02, lambda: HEAD2 - BDIR * 0.20, 30),
-    (E["BLACK"], lambda: HEAD2 + BSIDE * 0.60 - BDIR * 0.30 + UP * 0.02, lambda: HEAD2 - BDIR * 0.09, 32),
+    (1900, lambda: bp(1900) - BDIR * 0.30 + BSIDE * 0.12 + UP * 0.03, lambda: bp(1900) + BDIR * 0.30, 24),
+    (1990, lambda: bp(1990) - BDIR * 0.32 + BSIDE * 0.10 + UP * 0.03, lambda: bp(1990) + BDIR * 0.12, 24),
+    (2090, lambda: hd(2090) + BSIDE * 0.75 - BDIR * 0.25 + UP * 0.03, lambda: hd(2090) - BDIR * 0.20, 22),
+    (E["BLACK"], lambda: hd(E["BLACK"]) + BSIDE * 0.70 - BDIR * 0.25 + UP * 0.03, lambda: hd(E["BLACK"]) - BDIR * 0.20, 22),
     # b9: the hat in the grass, crane up over him and the fallen crown, up into the smoke
     (E["BLACK_END"], lambda: HP0 - LINE * 1.0 + PERP * 0.25 + UP * 0.28, lambda: HP0.lerp(LIE, 0.35) + UP * 0.08, 28),
     (2270, lambda: HP0 - LINE * 1.6 + PERP * 0.6 + UP * 1.6, lambda: LIE + LINE * 1.0, 26),

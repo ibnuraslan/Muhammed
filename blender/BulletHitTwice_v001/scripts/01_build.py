@@ -719,7 +719,7 @@ try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 12
 cy.volume_bounces = 0; cy.caustics_reflective = False; cy.caustics_refractive = False
-sc.render.use_persistent_data = True; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+sc.render.use_persistent_data = True; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.3
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 1; cy.texture_limit_render = '2048'
 # saturation push on plain M_ materials
 import colorsys

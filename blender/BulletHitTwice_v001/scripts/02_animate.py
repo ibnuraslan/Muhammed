@@ -167,7 +167,7 @@ SMK = sorted([o for o in O if o.name.startswith("Smoke") and not o.name.startswi
 for i in range(2):
     o = [x for x in O if x.name.startswith("SmokeW")][3 + i]
     vis(o, 1, False); vis(o, E["IMPACT"], True); vis(o, E["IMPACT"] + 70, False)
-    for f, k, d in ((E["IMPACT"], 0.005, 0.0), (E["IMPACT"] + 20, 0.03, 0.10), (E["IMPACT"] + 69, 0.004, 0.22)):
+    for f, k, d in ((E["IMPACT"], 0.002, 0.0), (E["IMPACT"] + 20, 0.012, 0.10), (E["IMPACT"] + 69, 0.002, 0.22)):
         o.location = BARK + BN_ * (0.05 + d) + PERP * (0.05 * (i - 1)) + UP * (0.03 * i); o.scale = (k,) * 3
         o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
 # the cutaway (a clean cross-section of the band) while the camera is inside the move
