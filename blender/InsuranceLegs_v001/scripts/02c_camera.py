@@ -1,0 +1,118 @@
+"""InsuranceLegs v001: the ONE camera (exec'd at the end of 02_animate.py). One continuous path through every set:
+the ER -> out of the corridor window -> the night road behind the bike -> ahead into town and in through the scan-room
+window -> out of that window to the thermometer -> across the street under the rising garage door -> up past the bulb
+through the skylight -> over the roof and in through the office window. Monotone (PCHIP) interpolation per axis, so the
+path never overshoots into a wall; a level horizon (track to the look target, world up). DOF focuses on the target."""
+import bpy, math
+from mathutils import Vector
+sc = bpy.context.scene
+cam_d = bpy.data.cameras.new("CAM_Film"); cam_d.lens = 26; cam_d.clip_start = 0.01; cam_d.clip_end = 900
+cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36
+cam_d.dof.use_dof = True; cam_d.dof.aperture_blades = 7
+CAM = bpy.data.objects.new("CAM_Film", cam_d); sc.collection.objects.link(CAM); sc.camera = CAM
+CAM.rotation_mode = 'XYZ'
+V = Vector
+def bk(f, off):
+    fs(f); return Vector(O["Moto"].matrix_world.translation) + V(off)
+D = DTOP
+K = [
+    (1, lambda: V((0.4, gy(1) - 1.65, 1.5)), lambda: V((0.0, gy(1) + 0.5, 1.02)), 20),
+    (60, lambda: V((0.45, gy(60) - 2.3, 0.62)), lambda: V((0.0, gy(60) + 0.3, 1.02)), 21),
+    (130, lambda: V((1.2, gy(130) - 0.95, 1.4)), lambda: V((0.0, gy(130) + 0.45, 1.05)), 24),
+    (200, lambda: V((1.15, gy(200) + 0.25, 1.55)), lambda: V((0.0, gy(200) + 0.6, 1.02)), 28),
+    (262, lambda: V((1.05, gy(262) - 0.7, 1.5)), lambda: V((0.0, gy(262) - 0.35, 0.98)), 28),
+    (330, lambda: V((0.95, -7.0, 1.65)), lambda: V((0.0, -9.2, 1.35)), 24),
+    (430, lambda: V((0.35, -7.3, 1.55)), lambda: V((0.0, -9.0, 1.55)), 24),
+    (466, lambda: V((0.3, -8.0, 2.0)), lambda: V((0.0, -8.8, 2.4)), 28),
+    (482, lambda: V((0.6, -7.9, 2.1)), lambda: V((0.0, -8.8, 2.42)), 28),
+    (498, lambda: V((1.2, -7.55, 2.05)), lambda: V((6.0, -7.5, 1.8)), 24),
+    (508, lambda: V((1.95, -7.5, 2.05)), lambda: V((9.0, -7.6, 1.6)), 24),
+    (528, lambda: V((9.0, -9.2, 1.5)), lambda: V((15.6, -6.5, 0.95)), 24),
+    (545, lambda: bk(545, (0, -1.35, 0.95)), lambda: bk(545, (0, -0.9, 0.9)), 28),
+    (575, lambda: bk(575, (0.45, -2.6, 1.0)), lambda: bk(575, (0, -0.5, 1.05)), 24),
+    (615, lambda: bk(615, (1.3, -0.7, 0.85)), lambda: bk(615, (0.1, 0.1, 0.95)), 28),
+    (650, lambda: bk(650, (1.0, -0.85, 1.14)), lambda: bk(650, (0.2, -0.92, 1.09)), 30),
+    (712, lambda: bk(712, (0.92, -0.62, 1.18)), lambda: bk(712, (0.2, -0.9, 1.09)), 30),
+    (750, lambda: bk(750, (1.05, 0.05, 1.3)), lambda: bk(750, (0.0, -0.05, 1.32)), 30),
+    (775, lambda: bk(775, (0.95, 1.1, 1.45)), lambda: bk(775, (0.0, -0.05, 1.42)), 28),
+    (795, lambda: bk(795, (0.6, 3.0, 2.6)), lambda: bk(795, (0.0, 0.5, 1.2)), 24),
+    (815, lambda: V((11.5, 64.0, 2.4)), lambda: V((6.0, 71.3, 1.6)), 24),
+    (832, lambda: V((7.6, 70.3, 1.75)), lambda: V((4.0, 71.8, 1.6)), 24),
+    (845, lambda: V((6.0, 71.45, 1.62)), lambda: V((3.2, 72.3, 1.6)), 24),
+    (870, lambda: V((4.6, 71.0, 1.62)), lambda: V((2.6, 72.8, 1.62)), 26),
+    (905, lambda: V((2.2, 71.6, 1.65)), lambda: V((3.15, 72.55, 1.6)), 26),
+    (990, lambda: V((2.3, 71.5, 1.62)), lambda: V((3.2, 72.5, 1.62)), 27),
+    (1060, lambda: V((2.95, 71.5, 1.72)), lambda: V((2.67, 72.8, 1.56)), 30),
+    (1150, lambda: V((2.8, 71.35, 1.66)), lambda: V((2.65, 72.8, 1.58)), 32),
+    (1215, lambda: V((3.35, 70.85, 1.65)), lambda: V((4.1, 72.2, 1.55)), 26),
+    (1270, lambda: V((4.2, 70.6, 1.62)), lambda: V((5.6, 71.8, 1.55)), 24),
+    (1300, lambda: V((5.1, 71.05, 1.62)), lambda: V((6.0, 71.45, 1.62)), 24),
+    (1322, lambda: V((6.0, 71.5, 1.6)), lambda: V((9.0, 71.0, 2.05)), 26),
+    (1348, lambda: V((7.6, 71.08, 2.02)), lambda: V((9.0, 71.0, 2.05)), 30),
+    (1395, lambda: V((8.25, 71.02, 2.05)), lambda: V((9.0, 71.0, 2.05)), 30),
+    (1428, lambda: V((8.6, 70.15, 2.15)), lambda: V((9.7, 70.5, 1.85)), 26),
+    (1462, lambda: V((11.6, 69.5, 1.6)), lambda: V((19.0, 70.0, 1.3)), 24),
+    (1520, lambda: V((16.5, 70.05, 1.0)), lambda: V((22.3, 70.0, 0.75)), 24),
+    (1565, lambda: V((19.7, 70.3, 0.95)), lambda: V((22.4, 70.0, 0.7)), 24),
+    (1625, lambda: V((20.85, 69.35, 0.85)), lambda: V((22.3, 70.0, 0.55)), 26),
+    (1700, lambda: V((20.9, 68.95, 1.35)), lambda: V((22.6, 70.0, 1.0)), 26),
+    (1752, lambda: V((21.2, 67.5, 1.6)), lambda: V((23.9, 69.1, 1.5)), 19),
+    (1812, lambda: V((24.4, 68.05, 2.0)), lambda: V((25.9, 68.6, 2.06)), 26),
+    (1872, lambda: V((21.9, 69.3, 1.45)), lambda: V((22.75, 70.0, 1.27)), 30),
+    (1942, lambda: V((21.97, 69.75, 1.38)), lambda: V((22.72, 70.0, 1.33)), 32),
+    (1980, lambda: V((22.0, 69.9, 2.05)), lambda: V((22.2, 70.04, 2.6)), 28),
+    (1995, lambda: V((21.98, 69.9, 2.6)), lambda: V((22.2, 70.05, 3.6)), 26),
+    (2008, lambda: V((22.0, 69.95, 3.7)), lambda: V((28.7, 70.0, 2.4)), 24),
+    (2018, lambda: V((24.6, 70.0, 3.9)), lambda: V((28.7, 70.0, 2.0)), 24),
+    (2025, lambda: V((26.7, 70.0, 3.5)), lambda: V((28.9, 70.0, 1.7)), 24),
+    (2036, lambda: V((28.0, 70.0, 1.75)), lambda: V((31.5, 69.8, 1.3)), 24),
+    (2060, lambda: V((30.6, 70.6, 1.3)), lambda: V((32.0, 69.58, 1.2)), 24),
+    (2100, lambda: V((31.0, 69.85, 0.6)), lambda: V((32.0, 69.58, 1.3)), 22),
+    (2130, lambda: V((32.0, 70.15, 1.05)), lambda: V((32.0, 69.58, 1.4)), 22),
+    (2160, lambda: V((33.0, 69.85, 0.65)), lambda: V((32.0, 69.58, 1.3)), 22),
+    (2215, lambda: V((32.5, 70.1, 1.35)), lambda: V((32.0, 69.58, 1.3)), 28),
+    (2268, lambda: V((32.4, 70.15, 1.4)), lambda: V((32.0, 69.58, 1.28)), 30),
+    (2300, lambda: V((33.7, 68.3, 2.2)), lambda: V((32.0, 70.2, 1.0)), 22),
+    (2340, lambda: V((32.75, 70.35, 1.3)), lambda: V((32.0, 69.6, 1.15)), 26),
+    (2365, lambda: V((32.6, 70.25, 1.25)), lambda: V((32.05, 70.55, 0.88)), 26),
+    (2405, lambda: V((32.02, 70.14, D + 0.56)), lambda: V((32.02, 70.5, D)), 35),
+    (2450, lambda: V((32.02, 70.18, D + 0.5)), lambda: V((32.02, 70.5, D)), 35),
+    (2478, lambda: V((32.05, 70.25, 1.25)), lambda: V((32.0, 69.58, 1.2)), 30),
+    (2496, lambda: V((32.1, 70.3, 1.3)), lambda: V((32.0, 69.6, 1.2)), 30),
+    (2522, lambda: V((32.6, 70.1, 1.35)), lambda: V((31.95, 70.6, 1.0)), 26),
+    (2537, lambda: V((32.05, 70.08, 1.16)), lambda: V((32.0, 70.5, D + 0.15)), 28),
+    (2546, lambda: V((32.04, 70.1, 1.06)), lambda: V((32.0, 70.5, D)), 30),
+    (2575, lambda: V((32.05, 70.12, 1.07)), lambda: V((32.0, 70.5, D)), 30),
+    (2605, lambda: V((32.5, 70.3, 1.25)), lambda: V((32.05, 70.7, 0.95)), 26),
+    (2662, lambda: V((32.45, 70.45, 1.2)), lambda: V((32.1, 70.75, D)), 26),
+    (2705, lambda: V((32.25, 70.35, 1.32)), lambda: V((32.0, 69.58, 1.18)), 30),
+    (END, lambda: V((32.08, 70.0, 1.1)), lambda: V((32.0, 69.58, 1.2)), 38),
+]
+def anchor_w(f):
+    return smoothstep((f - 522) / 23.0) * (1 - smoothstep((f - 795) / 20.0))
+def anchor(f):
+    w = anchor_w(f)
+    return bk(f, (0, 0, 0)) * w if w > 0 else Vector((0, 0, 0))
+EV = []
+for f, l, t, le in K:
+    a_ = anchor(f); EV.append((f, l() - a_, t() - a_, le))
+def pch_v(keys):
+    fx = [pchip([(f, v[i]) for f, v in keys]) for i in range(3)]
+    return lambda x: Vector((fx[0](x), fx[1](x), fx[2](x)))
+P = pch_v([(f, l) for f, l, t, le in EV]); Tg = pch_v([(f, t) for f, l, t, le in EV]); Lf = pchip([(f, le) for f, l, t, le in EV])
+CAMLOG = {}
+for f in range(1, END + 1):
+    a_ = anchor(f); loc = P(f) + a_; tgt = Tg(f) + a_; d = tgt - loc
+    q = d.to_track_quat('-Z', 'Y')
+    CAM.location = loc; CAM.rotation_euler = q.to_euler('XYZ', CAM.rotation_euler)
+    cam_d.lens = Lf(f); cam_d.dof.focus_distance = max(0.05, d.length)
+    cam_d.dof.aperture_fstop = 4.0 if d.length < 1.2 else 8.0
+    for dp in ("location", "rotation_euler"): CAM.keyframe_insert(dp, frame=f)
+    cam_d.keyframe_insert("lens", frame=f); cam_d.dof.keyframe_insert("focus_distance", frame=f); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
+    CAMLOG[f] = (tuple(round(x, 3) for x in loc), tuple(round(x, 3) for x in tgt))
+for o in (CAM, cam_d):
+    for fc in iter_fcurves(o.animation_data.action):
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.15
+sc.cycles.volume_step_rate = 4.0; sc.cycles.volume_max_steps = 64
+print("CAMERA baked 1..", END)
