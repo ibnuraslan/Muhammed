@@ -430,7 +430,7 @@ def hand_spec(nm, f, s_, kind, kw):
         palm_key(nm, f, s_, pt, kw["n"], kw["d"], kw.get("pole", pole_dn), kw.get("pose", "relaxed"))
     elif kind == "overhead":       # lying runner: the grabbed arm stretched above his head toward the dog
         hd = Wb(rig, "head"); sp = (hd - hip); sp.z = 0; sp.normalize()
-        palm_key(nm, f, s_, hd + sp * 0.42 + OUTW * 0.08 + UP * 0.12, -UP, sp, sh - UP * 0.3 + OUTW * 0.3, "relaxed")
+        palm_key(nm, f, s_, hd + sp * 0.36 + OUTW * 0.08 + UP * 0.36, -UP, (sp + UP * 0.6).normalized(), sh - UP * 0.3 + OUTW * 0.3, "relaxed")
     elif kind == "lie_up":         # lying, both hands raised palms out (surrender)
         palm_key(nm, f, s_, sh + UP * 0.42 + OUTW * 0.12, UP, (UP * 0.3 + (Wb(rig, "head") - hip).normalized()).normalized(), sh + OUTW * 0.4, "open_alarm")
 def BODY_YAW(nm, f):
@@ -616,13 +616,13 @@ HFOOT = {k: max(0.03, min(FK[k][f].z for f in run_frames)) for k in FEET}
 IKT = {}
 for k, b in FEET.items():
     e = bpy.data.objects.new("IK_paw_" + k, None); bpy.data.collections["CHARACTERS"].objects.link(e); e.empty_display_size = 0.05
-    c = DRIG.pose.bones[b].constraints.new('IK'); c.target = e; c.chain_count = 3; c.use_tail = True; c.iterations = 200
+    c = DRIG.pose.bones[b].constraints.new('IK'); c.target = e; c.chain_count = 4 if k[0] == "F" else 3; c.use_tail = True; c.iterations = 200
     c.influence = 0.0; c.keyframe_insert("influence", frame=1)
     IKT[k] = (e, c)
 # stance windows: sin(2*pi*(phase + offset)) > 0 (the leg is moving back = on the ground), never while airborne
 def stance(k, f):
     if f in AIR: return False
-    return math.sin(2 * math.pi * (PHASE_F[f] + OFFS[k])) > 0.0
+    return math.sin(2 * math.pi * (PHASE_F[f] + OFFS[k])) > 0.7       # ~25 % duty: a gallop's short contact
 segs_ = []
 for seg in ([f for f in run_frames if f < 1000], [f for f in run_frames if f > 1000]):
     if seg: segs_.append(seg)
@@ -907,7 +907,7 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (2115, "EYEL", (0.34, 0.20, 0.04), "EYE", (0.0, 0.0, 0.0), 40),
     (2143, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
     (2144, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
-    (2175, "EYEL", (0.55, 0.45, 0.10), "EYE", (-0.1, 0.0, -0.05), 40),
+    (2168, "EYEL", (0.80, 0.85, 0.25), "EYE", (-0.1, 0.0, -0.05), 36),
     (2215, "W", tuple(CER + V((0.95, -2.7, 0.95))), "W", tuple(CER + V((0.0, 0.9, 1.0))), 28),
     (2252, "CHEST", (0.30, -0.70, 0.18), "CHEST", (0.0, 0.0, 0.0), 35),
     (2300, "W", tuple(CER + V((0.55, -2.1, 0.95))), "W", tuple(CER + V((0.1, 0.6, 1.05))), 28),
@@ -945,6 +945,11 @@ for f in range(1, END + 1):
     CAM.keyframe_insert("location", frame=f); TGT.keyframe_insert("location", frame=f)
     CAM.data.lens = lens_f(f); CAM.data.keyframe_insert("lens", frame=f)
     CAM.data.dof.aperture_fstop = fstop_f(f); CAM.data.keyframe_insert("dof.aperture_fstop", frame=f)
+for o_ in (CAM, TGT):
+    for fc in iter_fcurves(o_.animation_data.action):
+        for kp in fc.keyframe_points:
+            if int(round(kp.co.x)) == TP - 1: kp.interpolation = 'CONSTANT'
+sc.render.motion_blur_position = 'START'
 log("camera keyed")
 
 # ================================================================== scene, VO, save
