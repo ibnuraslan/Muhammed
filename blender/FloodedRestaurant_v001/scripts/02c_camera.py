@@ -56,7 +56,7 @@ cd.dof.use_dof = True; cd.dof.focus_object = tgt
 for f in range(1, F_END + 1, 4):
     fs(f); dist = (cam.matrix_world.translation - tgt.matrix_world.translation).length
     cd.dof.aperture_fstop = max(2.8, min(16.0, 1.6 * dist)); cd.dof.keyframe_insert("aperture_fstop", frame=f)
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.4
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.25
 try: sc.render.motion_blur_position = 'START'
 except Exception: sc.cycles.motion_blur_position = 'START'
 for o in O:

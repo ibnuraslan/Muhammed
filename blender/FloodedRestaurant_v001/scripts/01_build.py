@@ -294,20 +294,19 @@ CHAIR = load_ph("dining_chair_02/dining_chair_02_1k.blend", "dining_chair_02")
 TABLE = load_ph("dining_table/dining_table_1k.blend", "dining_table")
 CLOTH = load_ph("dining_table/dining_table_1k.blend", "dining_table_cloth")
 TRUNK = load_ph("dead_tree_trunk_02/dead_tree_trunk_02_1k.blend", "dead_tree_trunk_02_LOD2")
-LAMP = load_ph("caged_hanging_light/caged_hanging_light_1k.blend", "caged_hanging_light")
 POT = load_ph("potted_plant_02/potted_plant_02_1k.blend", "potted_plant_02_pot")
 LEAVES = load_ph("potted_plant_02/potted_plant_02_1k.blend", "potted_plant_02_leaves")
-for o in (CHAIR, TABLE, CLOTH, TRUNK, LAMP, POT, LEAVES):
+for o in (CHAIR, TABLE, CLOTH, TRUNK, POT, LEAVES):
     for p in o.data.polygons: p.use_smooth = True
     soften(o, rough_min=0.4)
 # origin of each source at its bottom centre
-for o in (CHAIR, TABLE, CLOTH, TRUNK, LAMP, POT, LEAVES):
+for o in (CHAIR, TABLE, CLOTH, TRUNK, POT, LEAVES):
     vs = [v.co for v in o.data.vertices]
     mn = Vector([min(v[i] for v in vs) for i in range(3)]); mx = Vector([max(v[i] for v in vs) for i in range(3)])
     o["bb_min"] = mn; o["bb_max"] = mx
 def bottom_shift(o):
     mn = Vector(o["bb_min"]); mx = Vector(o["bb_max"]); return Vector(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, mn.z))
-for o in (CHAIR, TABLE, TRUNK, LAMP):
+for o in (CHAIR, TABLE, TRUNK):
     s = bottom_shift(o); o.data.transform(Matrix.Translation(-s))
 # cloth keeps the table's frame
 CLOTH.data.transform(Matrix.Translation(-Vector((0, 0, 0)) - bottom_shift(TABLE) + Vector((0, 0, 0))))
@@ -682,7 +681,7 @@ for R_, coll in ((RA, C_A), (RB, C_B)):
         pl = bpy.data.lights.new(b.name + "L", 'POINT'); pl.energy = 0.0; pl.color = (1.0, 0.78, 0.5); pl.shadow_soft_size = 0.1
         ol = bpy.data.objects.new(b.name + "L", pl); coll.objects.link(ol); ol.location = b.location + Vector((0, 0, -0.12))
 # keep the source assets out of the scene (they have no users except copies' data)
-for o in (CHAIR, TABLE, CLOTH, TRUNK, LAMP, POT, LEAVES):
+for o in (CHAIR, TABLE, CLOTH, TRUNK, POT, LEAVES):
     if o.users == 0: bpy.data.objects.remove(o)
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print("BUILD_OK", OUT)
