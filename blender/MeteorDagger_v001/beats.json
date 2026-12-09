@@ -1,0 +1,98 @@
+{
+ "fps": 60,
+ "wps": 2.4,
+ "note": "placeholder timing at 2.4 words/s from 0.3 s; retime per beat when the client VO arrives",
+ "beats": [
+  {
+   "id": "B1",
+   "text": "When King Tut's mummy was unwrapped, they found an iron dagger buried with him.",
+   "words": 14,
+   "t0": 0.3,
+   "t1": 6.13,
+   "f0": 19,
+   "f1": 369
+  },
+  {
+   "id": "B2",
+   "text": "But there was a problem.",
+   "words": 5,
+   "t0": 6.13,
+   "t1": 8.22,
+   "f0": 369,
+   "f1": 494
+  },
+  {
+   "id": "B3",
+   "text": "His tomb was thousands of years old...",
+   "words": 7,
+   "t0": 8.22,
+   "t1": 11.43,
+   "f0": 494,
+   "f1": 687
+  },
+  {
+   "id": "B4",
+   "text": "from a time when Egyptians shouldn't have had access to iron like this.",
+   "words": 13,
+   "t0": 11.43,
+   "t1": 16.85,
+   "f0": 687,
+   "f1": 1012
+  },
+  {
+   "id": "B5",
+   "text": "For decades, nobody knew where the blade came from.",
+   "words": 9,
+   "t0": 16.85,
+   "t1": 20.6,
+   "f0": 1012,
+   "f1": 1237
+  },
+  {
+   "id": "B6",
+   "text": "Then scientists examined the metal and found a strange pattern inside it.",
+   "words": 12,
+   "t0": 20.6,
+   "t1": 25.6,
+   "f0": 1237,
+   "f1": 1537
+  },
+  {
+   "id": "B7",
+   "text": "A pattern normally found in meteorites.",
+   "words": 6,
+   "t0": 25.6,
+   "t1": 28.1,
+   "f0": 1537,
+   "f1": 1687
+  },
+  {
+   "id": "B8",
+   "text": "Meaning the iron used to make the dagger wasn't dug out of the ground.",
+   "words": 14,
+   "t0": 28.1,
+   "t1": 33.93,
+   "f0": 1687,
+   "f1": 2037
+  },
+  {
+   "id": "B9",
+   "text": "Before it became a weapon buried beside a pharaoh...",
+   "words": 9,
+   "t0": 33.93,
+   "t1": 37.98,
+   "f0": 2037,
+   "f1": 2280
+  },
+  {
+   "id": "B10",
+   "text": "the metal had literally fallen from space.",
+   "words": 7,
+   "t0": 37.98,
+   "t1": 40.9,
+   "f0": 2280,
+   "f1": 2455
+  }
+ ],
+ "frame_end": 2545
+}

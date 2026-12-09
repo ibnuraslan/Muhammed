@@ -1,0 +1,512 @@
+"""MeteorDagger v001 stage B: acting, effects and the one continuous camera.
+blender -b build.blend --python 02_animate.py -- <out.blend>"""
+import bpy, bmesh, sys, os, math, random, json
+from mathutils import Vector, Matrix, Quaternion, Euler
+HERE = os.path.dirname(os.path.abspath(__file__)); PKG = os.path.dirname(HERE); PIPE = os.path.join(os.path.dirname(PKG), "pipeline")
+exec(open(os.path.join(PIPE, "anim_lib.py")).read())
+exec(open(os.path.join(PIPE, "hand_poses.py")).read())
+exec(open(os.path.join(HERE, "lib_anim.py")).read())
+OUT = sys.argv[sys.argv.index("--") + 1]
+sc = bpy.context.scene; O = bpy.data.objects; R_ = math.radians
+LOG = []
+def log(*a):
+    s = " ".join(str(x) for x in a); print("LOG", s); LOG.append(s)
+BEATS = json.load(open(os.path.join(PKG, "beats.json")))
+BF = {b["id"]: b for b in BEATS["beats"]}
+F_END = BEATS["frame_end"]; sc.frame_start, sc.frame_end = 1, F_END
+GZ = 3.8; BZ = 0.72
+rnd = random.Random(7)
+
+def kv(obj, path, f, val, idx=None, interp=None):
+    if idx is None: setattr(obj, path, val); obj.keyframe_insert(path, frame=f)
+    else:
+        getattr(obj, path)[idx] = val; obj.keyframe_insert(path, index=idx, frame=f)
+def vis_range(obj, f0, f1):
+    """visible only in [f0, f1)"""
+    for o in [obj] + list(obj.children):
+        o.hide_render = o.hide_viewport = True
+        for k in ("hide_render", "hide_viewport"): o.keyframe_insert(k, frame=1)
+        if f0 > 1:
+            o.hide_render = o.hide_viewport = True
+            for k in ("hide_render", "hide_viewport"): o.keyframe_insert(k, frame=f0 - 1)
+        o.hide_render = o.hide_viewport = False
+        for k in ("hide_render", "hide_viewport"): o.keyframe_insert(k, frame=f0)
+        o.hide_render = o.hide_viewport = True
+        for k in ("hide_render", "hide_viewport"): o.keyframe_insert(k, frame=f1)
+        set_interp(o, 'CONSTANT', "hide")
+
+# ================================================================== MUMMY: FK pose (arms crossed), lie it in the trough
+MUM = O["Mummy"]; MUM_B = O["Mummy.body"] if "Mummy.body" in O else [c for c in MUM.children if c.type == 'MESH'][0]
+for pb in MUM.pose.bones: pb.rotation_mode = 'QUATERNION'
+def aim_fk(rig, name, d):
+    upd(); pb = rig.pose.bones[name]; cur = pb.matrix.copy(); y = cur.col[1].to_3d().normalized()
+    q = y.rotation_difference(Vector(d).normalized()); R = q.to_matrix() @ cur.to_3x3().normalized()
+    M = R.to_4x4(); M.translation = cur.translation; pb.matrix = M; upd()
+for s, sx in (("L", 1), ("R", -1)):
+    aim_fk(MUM, "upperarm01." + s, (0.12 * sx, -0.18, -1.0)); aim_fk(MUM, "upperarm02." + s, (0.12 * sx, -0.18, -1.0))
+    aim_fk(MUM, "lowerarm01." + s, (-0.75 * sx, -0.45, 0.22)); aim_fk(MUM, "lowerarm02." + s, (-0.75 * sx, -0.45, 0.22))
+    aim_fk(MUM, "wrist." + s, (-0.8 * sx, -0.3, 0.1))
+for pb in MUM.pose.bones:
+    pb.keyframe_insert("rotation_quaternion", frame=1); pb.keyframe_insert("location", frame=1)
+MUM.rotation_euler = (R_(-90), 0, R_(90)); MUM.location = (0.80, 0.0, 0.0); upd()
+pts = [MUM_B.matrix_world @ v.co for v in MUM_B.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().vertices]
+zmin = min(p.z for p in pts); xmin = min(p.x for p in pts)
+MUM.location.z += (BZ + 0.031) - zmin; MUM.location.x += (-0.98 - xmin); upd()
+log("mummy x range", round(xmin, 3), "-> head at -0.98; zmin", round(zmin, 3))
+HEAD_W = MUM.matrix_world @ MUM.pose.bones["head"].head
+# gold mask over the face: mask front faces -Y in its asset frame; rotate it face-up
+MASK = O["GoldMask"]; MASK.rotation_euler = (R_(-90), 0, R_(90))
+upd()
+hb = MUM.matrix_world @ MUM.pose.bones["head"].tail; hh = MUM.matrix_world @ MUM.pose.bones["head"].head
+MASK.location = hh.lerp(hb, 0.55) + Vector((0.0, 0, 0.02))
+c = MASK.constraints.new('CHILD_OF'); c.target = MUM; c.subtarget = "head"; upd(); c.inverse_matrix = (MUM.matrix_world @ MUM.pose.bones["head"].matrix).inverted()
+# dagger on the near-side (-Y) thigh, blade toward the feet
+DAG = O["Dagger"]
+bvh_m = world_bvh(MUM_B)
+def top_of(x, y, objs):
+    best = None
+    for b in objs:
+        h = b.ray_cast(Vector((x, y, 3.0)), Vector((0, 0, -1)), 5.0)
+        if h[0] is not None and (best is None or h[0].z > best): best = h[0].z
+    return best if best is not None else BZ + 0.031
+TROUGH = O["T_TroughBase"]; bvh_t = world_bvh(TROUGH)
+DAG_X, DAG_Y = 0.0, -0.115
+dz = max(top_of(DAG_X + dx, DAG_Y, [bvh_m, bvh_t]) for dx in (-0.18, -0.09, 0, 0.09, 0.18))
+DAG.location = (DAG_X, DAG_Y, dz + 0.014); DAG.rotation_euler = (0, R_(-3), R_(-4))
+log("dagger at", tuple(round(v, 3) for v in DAG.location))
+
+# ================================================================== SHROUD peeled from the waist toward the feet (analytic fold, shape keys)
+X0, X1, YW = -0.22, 0.58, 0.33; NU, NV = 40, 14; TH = 0.012; RF = 0.028
+def drape(x, y):
+    return top_of(x, y, [bvh_m, bvh_t]) + TH
+H = {}
+for i in range(NU + 1):
+    for j in range(NV + 1):
+        x = X0 + (X1 - X0) * i / NU; y = -YW + 2 * YW * j / NV; H[(i, j)] = drape(x, y)
+# smooth the drape a little so it reads as cloth over the body, not shrinkwrap
+for _ in range(3):
+    H2 = dict(H)
+    for (i, j), z in H.items():
+        nb = [H[(a, b)] for a, b in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)) if (a, b) in H]
+        H2[(i, j)] = max(z, 0.5 * z + 0.5 * sum(nb) / len(nb))
+    H = H2
+def hx(x, j):
+    u = (x - X0) / (X1 - X0) * NU; i = max(0, min(NU - 1, int(u))); t = max(0.0, min(1.0, u - i))
+    return H[(i, j)] * (1 - t) + H[(i + 1, j)] * t
+def shroud_state(xf, lift):
+    vs = []
+    for j in range(NV + 1):
+        for i in range(NU + 1):
+            x = X0 + (X1 - X0) * i / NU; y = -YW + 2 * YW * j / NV
+            if x >= xf: vs.append((x, y, hx(x, j)))
+            else:
+                s_ = xf - x
+                base = hx(min(xf, X1), j)
+                if s_ < math.pi * RF:
+                    a = s_ / RF; vs.append((xf - RF * math.sin(a), y, base + RF * (1 - math.cos(a))))
+                else:
+                    xx = xf + (s_ - math.pi * RF); zz = (hx(min(xx, X1), j) if xx <= X1 else hx(X1, j)) + 2 * RF
+                    e = max(0.0, 1.0 - x / 1.0) if False else 0.0
+                    tail = max(0.0, (s_ - math.pi * RF)) / max(1e-3, (xf - X0 - math.pi * RF))
+                    vs.append((xx, y, zz + lift * smoothstep((tail - 0.55) / 0.45) * tail))
+    return vs
+faces = [(j * (NU + 1) + i, j * (NU + 1) + i + 1, (j + 1) * (NU + 1) + i + 1, (j + 1) * (NU + 1) + i) for j in range(NV) for i in range(NU)]
+me = bpy.data.meshes.new("Shroud"); me.from_pydata(shroud_state(X0 - 0.001, 0.0), [], faces); me.update()
+SHR = bpy.data.objects.new("Shroud", me); bpy.data.collections["Tomb"].objects.link(SHR)
+SHR.data.materials.append(bpy.data.materials["Linen"])
+for p_ in me.polygons: p_.use_smooth = True
+so = SHR.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.006; so.offset = 0
+sd = SHR.modifiers.new("subd", 'SUBSURF'); sd.levels = 1; sd.render_levels = 2
+SHR.shape_key_add(name="Basis")
+STAGES = 16; PEEL0, PEEL1 = 1, 236
+XF_END = 0.20
+xf_of = lambda k: X0 + (XF_END - X0) * k / STAGES
+lift_of = lambda k: 0.03 + 0.05 * math.sin(math.pi * min(1.0, k / STAGES))
+for k in range(1, STAGES + 1):
+    kb = SHR.shape_key_add(name="peel%02d" % k)
+    for vi, co in enumerate(shroud_state(xf_of(k), lift_of(k))): kb.data[vi].co = co
+def peel_k(f):
+    u = smoothstep((f - PEEL0) / (PEEL1 - PEEL0)); return 3.5 + (STAGES - 3.5) * u   # already peeling at frame 1
+def key_peel(f):
+    kk = peel_k(f)
+    for k in range(1, STAGES + 1):
+        kb = SHR.data.shape_keys.key_blocks["peel%02d" % k]
+        kb.value = max(0.0, 1.0 - abs(kk - k)) if kk < STAGES or k < STAGES else 1.0
+        kb.keyframe_insert("value", frame=f)
+for f in range(1, PEEL1 + 1, 3): key_peel(f)
+key_peel(PEEL1)
+def edge_point(f, y=-0.24):
+    """held corner of the hem (world) at frame f, interpolated like the shape keys"""
+    kk = peel_k(f); k0 = int(math.floor(kk)); t = kk - k0
+    j = round((y + YW) / (2 * YW) * NV)
+    def p(k):
+        vs = shroud_state(xf_of(k), lift_of(k)); return Vector(vs[j * (NU + 1)])
+    a = p(max(1, k0)); b = p(min(STAGES, k0 + 1)); return a.lerp(b, t)
+# hem: a rolled edge the hand can grip (rides the held edge)
+bpy.ops.mesh.primitive_cylinder_add(radius=0.011, depth=0.62, vertices=16, location=(0, 0, 0), rotation=(R_(90), 0, 0))
+HEM = bpy.context.active_object; HEM.name = "ShroudHem"; HEM.data.materials.append(bpy.data.materials["Linen"])
+for c_ in list(HEM.users_collection): c_.objects.unlink(HEM)
+bpy.data.collections["Tomb"].objects.link(HEM)
+for f in range(1, PEEL1 + 1, 3):
+    e0 = edge_point(f, -YW); e1 = edge_point(f, YW)
+    HEM.location = (e0 + e1) / 2 + Vector((0, 0, 0.004)); HEM.keyframe_insert("location", frame=f)
+HEM.location = (edge_point(PEEL1, -YW) + edge_point(PEEL1, YW)) / 2 + Vector((0, 0, 0.004)); HEM.keyframe_insert("location", frame=PEEL1)
+
+# ================================================================== characters: controls
+def ctrl(name):
+    rig = O[name]; R = make_human_ctrl(rig); add_hand_limits(rig); return rig, R, Human(R)
+ARCH, ARCH_R, ARCH_H = ctrl("Arch")
+SMITH, SMITH_R, SMITH_H = ctrl("Smith")
+SCI, SCI_R, SCI_H = ctrl("Sci")
+
+def stand(Hm, f, pos, yaw, flex=0.0, twist=0.0, head=(0, 0), side=0.0, crouch=0.0):
+    Hm.key_root(f, Vector((pos[0], pos[1], Hm.root_head.z - crouch + pos[2])), yaw=yaw)
+    Hm.key_spine(f, flex=flex, twist=twist, head=head, side=side)
+def feet(Hm, f, pos, yaw, spread=1.0):
+    for s in "LR":
+        Hm.key_foot(s, f, Hm.foot_xy(s, Vector(pos), yaw) , yaw)
+ground_z_override = {}
+def ground_z(x, y):  # noqa: F811 (anim_lib terrain replaced: flat floors per set)
+    if abs(x) < 10 and abs(y) < 10: return 0.0
+    if 280 < x < 420: return 0.0
+    return GZ
+
+# ---------------- ARCHAEOLOGIST (tomb, f1-492): leans over the bier, right hand peels the shroud hem, left hand braced on the bier
+AP = (0.10, -0.80, 0.0); AY = 180.0    # yaw 180: faces +Y
+for f in (1, 492):
+    feet(ARCH_H, f, AP, AY)
+def arch_body(f, flex, twist, head, crouch=0.10):
+    stand(ARCH_H, f, AP, AY, flex=flex, twist=twist, head=head, crouch=crouch + 0.06)
+arch_body(1, 40, -14, (16, 8), 0.12); arch_body(90, 42, -4, (18, 0), 0.12); arch_body(180, 40, 8, (16, -6), 0.12); arch_body(236, 36, 12, (10, -10), 0.11)
+arch_body(300, 32, 8, (4, -14), 0.10); arch_body(369, 34, 4, (10, -10), 0.10); arch_body(430, 38, 0, (16, -4), 0.11); arch_body(492, 36, 0, (14, 0), 0.11)
+# left hand flat on the bier top, outside the trough
+place_hand(ARCH, "L", 1, Vector((-0.12, -0.47, BZ + 0.0)), Vector((0, 0, -1)), Vector((-0.2, 1, 0)), skin=0.012)
+apply_pose(ARCH, "L", "flat_palm", 1)
+place_hand(ARCH, "L", 492, Vector((-0.12, -0.47, BZ + 0.0)), Vector((0, 0, -1)), Vector((-0.2, 1, 0)), skin=0.012)
+GRIP = {}
+for f in list(range(1, PEEL1 + 1, 12)) + [PEEL1]:
+    sc.frame_set(f); e = edge_point(f, -0.22)
+    GRIP[f] = grip_object(ARCH, "R", f, HEM, e + Vector((0, 0, 0.004)), Vector((0, 0.15, -1)), finger_dir=Vector((0, 1, -0.2)))
+# hold the lifted hem after the peel
+for f in (300, 369, 430, 492):
+    sc.frame_set(PEEL1); e = edge_point(PEEL1, -0.22)
+    grip_object(ARCH, "R", f, HEM, e + Vector((0, 0, 0.004)), Vector((0, 0.15, -1)), finger_dir=Vector((0, 1, -0.2)))
+blinks(ARCH, [60, 250, 400]); key_face(ARCH, 1, jaw=0.15, brow=0.3); key_face(ARCH, 200, jaw=0.45, brow=0.9); key_face(ARCH, 330, jaw=0.35, brow=0.8, smile=0.1)
+key_face(ARCH, 492, jaw=0.3, brow=0.7)
+vis_range(ARCH, 1, 493)
+for c_ in ARCH.children: vis_range(c_, 1, 493)
+
+# ---------------- SMITH (workshop, bronze f700-1012; meteoric iron f2038-2200): seated, hammer strikes on the anvil
+WX, WY = 26.0, -24.0
+SEAT = Vector((WX, WY - 0.2, GZ + 0.38))
+HAM = O["Hammer"]
+WB = O["W_WorkBlade"]
+def smith_pose(f, lean, head=(18, 0), twist=0.0):
+    SMITH_H.key_root(f, Vector((SEAT.x, SEAT.y + 0.02, SEAT.z + 0.10)), yaw=180.0, flex=0)
+    SMITH_H.key_spine(f, flex=lean, twist=twist, head=head)
+for f in (1, F_END):
+    for s, dx in (("L", 0.17), ("R", -0.17)):
+        SMITH_H.key_foot(s, f, Vector((SEAT.x + dx, SEAT.y + 0.42)), 180.0)
+# hammer: handle along its long axis; find its head (heavier end = max |x| spread) once, pose by matrices
+hv = [v.co for v in HAM.data.vertices]
+yax = max(range(3), key=lambda i: max(v[i] for v in hv) - min(v[i] for v in hv))
+log("hammer long axis", yax, "dims", tuple(round(x, 3) for x in HAM.dimensions))
+lo = min(v[yax] for v in hv); hi = max(v[yax] for v in hv)
+def width_at(t):
+    sl = [v for v in hv if abs(v[yax] - t) < 0.02]; return max((abs(v[(yax + 1) % 3]) for v in sl), default=0)
+head_end = hi if width_at(hi - 0.03) > width_at(lo + 0.03) else lo
+log("hammer head end", round(head_end, 3))
+STRIKE = Vector((WB.location.x + 0.03, WB.location.y, WB.location.z + 0.012))
+def hammer_matrix(swing):
+    """hammer world matrix: head face on the strike point at swing=0, raised by `swing` degrees about the wrist pivot"""
+    ax = Vector([1.0 if i == yax else 0.0 for i in range(3)]) * (1 if head_end > 0 else -1)
+    # local: handle axis -> world direction pointing from head toward the smith's hand (-Y, up a little)
+    handle_dir = Vector((0.15, -1.0, 0.35)).normalized()
+    R = (-ax).rotation_difference(handle_dir).to_matrix().to_4x4()
+    # head face normal: hammer head striking down: pick local axis perpendicular to handle with min dims -> rotate about handle
+    M = Matrix.Translation(STRIKE + Vector((0, 0, 0.045))) @ R @ Matrix.Translation(-ax * (abs(head_end) - 0.03))
+    piv = STRIKE + handle_dir * 0.30
+    Rs = Matrix.Translation(piv) @ Matrix.Rotation(R_(swing), 4, Vector((1, 0.15, 0)).normalized()) @ Matrix.Translation(-piv)
+    return Rs @ M
+def strikes(f0, f1, period=26):
+    f = f0; n = 0
+    while f + period <= f1:
+        for df, sw in ((0, 0), (5, 18), (13, 62), (21, 8), (period, 0)):
+            HAM.matrix_world = hammer_matrix(sw); upd()
+            key_basis(HAM, f + df, HAM.matrix_world.copy())
+        n += 1; f += period
+    return n
+HAM.rotation_mode = 'QUATERNION'
+hits = strikes(700, 1012) + strikes(2038, 2205)
+log("smith strikes", hits)
+set_interp(HAM, 'BEZIER')
+# right hand rides the hammer handle: grip at each key frame, left hand rests on the left knee
+def grip_handle(f):
+    sc.frame_set(f); upd()
+    M = HAM.matrix_world; ax = Vector([1.0 if i == yax else 0.0 for i in range(3)]) * (1 if head_end > 0 else -1)
+    gp = M @ (-ax * (abs(head_end) - 0.06)) if False else M @ (ax * (head_end - math.copysign(0.27, head_end)) * 1.0)
+    return grip_object(SMITH, "R", f, HAM, gp, Vector((0, 0, -1)).lerp(Vector((0.6, 0, -0.4)), 0.5).normalized())
+for f in sorted({k for k in range(700, 1013, 13)} | {k for k in range(2038, 2206, 13)}):
+    grip_handle(f)
+for f in (1, 700, 1012, 2038, 2205):
+    sc.frame_set(f); kn = SMITH.matrix_world @ SMITH.pose.bones["lowerleg01.L"].head
+    place_hand(SMITH, "L", f, kn + Vector((0, 0.08, 0.06)), Vector((0, 0, -1)), Vector((0, 1, -0.3)), skin=0.03)
+    apply_pose(SMITH, "L", "relaxed", f)
+for f, ln, hd in ((700, 20, (26, 0)), (800, 24, (30, 6)), (900, 20, (24, -4)), (1012, 22, (26, 0)), (2038, 22, (28, 0)), (2120, 26, (30, 4)), (2205, 22, (26, 0))):
+    smith_pose(f, ln, hd)
+blinks(SMITH, [760, 880, 2080, 2170]); key_face(SMITH, 700, jaw=0.1, brow=-0.3, squint=0.3); key_face(SMITH, 2038, jaw=0.15, brow=-0.4, squint=0.4)
+vis_range(SMITH, 600, 1013)
+# second appearance handled by keys: visible again 2038-2206
+for o in [SMITH] + list(SMITH.children):
+    o.hide_render = o.hide_viewport = False
+    for k in ("hide_render", "hide_viewport"): o.keyframe_insert(k, frame=2030)
+    o.hide_render = o.hide_viewport = True
+    for k in ("hide_render", "hide_viewport"): o.keyframe_insert(k, frame=2206)
+    set_interp(o, 'CONSTANT', "hide")
+# work blade: bronze (golden) in the first visit, glowing meteoric iron in the second
+mb = bpy.data.materials["HotIron"]; pb_ = mb.node_tree.nodes["Principled BSDF"]
+for f, col_, st in ((600, (1.0, 0.55, 0.15), 1.5), (1012, (1.0, 0.55, 0.15), 1.5), (2030, (1.0, 0.40, 0.06), 9.0), (2205, (1.0, 0.35, 0.05), 7.0)):
+    pb_.inputs["Emission Color"].default_value = (*col_, 1); pb_.inputs["Emission Strength"].default_value = st
+    pb_.inputs["Emission Color"].keyframe_insert("default_value", frame=f); pb_.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+pb_.inputs["Base Color"].default_value = (0.8, 0.45, 0.15, 1); pb_.inputs["Metallic"].default_value = 1.0
+# sparks at every strike (small emissive beads on ballistic arcs, keyed)
+SPARK_M = bpy.data.materials.new("Spark"); SPARK_M.use_nodes = True
+SPARK_M.node_tree.nodes.clear(); e_ = SPARK_M.node_tree.nodes.new("ShaderNodeEmission"); e_.inputs[0].default_value = (1.0, 0.7, 0.25, 1); e_.inputs[1].default_value = 30
+o_ = SPARK_M.node_tree.nodes.new("ShaderNodeOutputMaterial"); SPARK_M.node_tree.links.new(e_.outputs[0], o_.inputs[0])
+def spark_burst(f, origin, n=10, tag="s"):
+    for i in range(n):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.006, location=origin)
+        sp = bpy.context.active_object; sp.name = "Spark_%s_%d_%d" % (tag, f, i); sp.data.materials.append(SPARK_M); sp.visible_shadow = False
+        for c_ in list(sp.users_collection): c_.objects.unlink(sp)
+        bpy.data.collections["Workshop"].objects.link(sp)
+        v = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.6, 1.6))).normalized() * rnd.uniform(1.2, 2.6)
+        life = rnd.randint(10, 22)
+        for k in range(0, life + 1, 2):
+            t = k / 60.0; sp.location = Vector(origin) + v * t + Vector((0, 0, -4.9 * t * t)); sp.keyframe_insert("location", frame=f + k)
+        sp.scale = (1, 1, 1); sp.keyframe_insert("scale", frame=f + life - 3); sp.scale = (0.01,) * 3; sp.keyframe_insert("scale", frame=f + life)
+        vis_range(sp, f, f + life + 1)
+for f0, f1, tag in ((700, 1012, "b"), (2038, 2205, "i")):
+    f = f0
+    while f + 26 <= f1:
+        spark_burst(f + 13, STRIKE + Vector((0, 0, 0.01)), n=8 if tag == "b" else 14, tag=tag); f += 26
+
+# ---------------- SCIENTIST (lab, f1238-1537): behind the bench, hands braced on it, watches the scan, leans to the monitor
+LX = 400.0
+SP = (LX - 0.35, 0.78, 0.0)
+for f in (1, F_END): feet(SCI_H, f, SP, 0.0)
+for f, flex, tw, hd in ((1238, 16, 0, (24, 0)), (1300, 18, -4, (26, 6)), (1380, 20, -8, (22, -10)), (1420, 24, -14, (16, -24)), (1480, 26, -16, (14, -28)), (1537, 26, -16, (14, -28))):
+    stand(SCI_H, f, SP, 0.0, flex=flex, twist=tw, head=hd, crouch=0.02)
+for f in (1238, 1537):
+    place_hand(SCI, "L", f, Vector((LX - 0.05, 0.30, 0.92)), Vector((0, 0, -1)), Vector((0.1, -1, 0)), skin=0.012)
+    place_hand(SCI, "R", f, Vector((LX - 0.65, 0.30, 0.92)), Vector((0, 0, -1)), Vector((-0.1, -1, 0)), skin=0.012)
+    apply_pose(SCI, "L", "relaxed", f); apply_pose(SCI, "R", "relaxed", f)
+blinks(SCI, [1270, 1350, 1460]); key_face(SCI, 1238, brow=0.2); key_face(SCI, 1380, brow=0.4, jaw=0.1); key_face(SCI, 1430, brow=1.0, jaw=0.4); key_face(SCI, 1537, brow=0.9, jaw=0.35, smile=0.1)
+vis_range(SCI, 1200, 1540)
+# gantry scan + screen reveal
+GAN = O["L_Gantry"]; rv = bpy.data.materials["ScanScreen"].node_tree.nodes["ScanReveal"].outputs[0]
+for f, gx, r in ((1238, LX - 0.62, 0.0), (1262, LX - 0.62, 0.0), (1420, LX + 0.22, 1.02), (1537, LX + 0.22, 1.02)):
+    GAN.location.x = gx; GAN.keyframe_insert("location", index=0, frame=f)
+    rv.default_value = r; rv.keyframe_insert("default_value", frame=f)
+beam = O["L_ScanBeam"]; vis_range(beam, 1262, 1421)
+
+# ================================================================== TOMB torches flicker; tomb dressing visibility
+for i in range(4):
+    fl, lt = O["TorchFlame%d" % i], O["TorchLight%d" % i]
+    for f in range(1, F_END + 1, 6):
+        k = 1.0 + 0.18 * math.sin(f * 0.37 + i * 1.7) + 0.1 * math.sin(f * 1.31 + i)
+        lt.data.energy = 160 * k; lt.data.keyframe_insert("energy", frame=f)
+        fl.scale = (1.0, 1.0, 2.0 * k); fl.keyframe_insert("scale", frame=f)
+
+# ================================================================== VALLEY: time-lapse (sun arcs, sky cycles, sand drift), meteor fall + impact, night ending
+SUN, SUND, MOON, STARS = O["Sun"], O["SunDisc"], O["MoonLight"], O["V_StarDome"]
+ramp = sc.world.node_tree.nodes["SkyRamp"].color_ramp; bgw = sc.world.node_tree.nodes["Background"]
+DAY = ((0.85, 0.94, 1.0), (0.12, 0.50, 0.95)); DUSK = ((1.0, 0.55, 0.25), (0.35, 0.22, 0.55)); NIGHT = ((0.10, 0.08, 0.30), (0.02, 0.03, 0.15))
+def key_sky(f, pal, strength=0.7, sun_e=3.5, moon_e=0.0):
+    ramp.elements[0].color = (*pal[0], 1); ramp.elements[1].color = (*pal[1], 1)
+    ramp.elements[0].keyframe_insert("color", frame=f); ramp.elements[1].keyframe_insert("color", frame=f)
+    bgw.inputs["Strength"].default_value = strength; bgw.inputs["Strength"].keyframe_insert("default_value", frame=f)
+    SUN.data.energy = sun_e; SUN.data.keyframe_insert("energy", frame=f); MOON.data.energy = moon_e; MOON.data.keyframe_insert("energy", frame=f)
+def key_sun(f, az, el):
+    d = Vector((math.cos(R_(el)) * math.sin(R_(az)), math.cos(R_(el)) * math.cos(R_(az)), math.sin(R_(el))))
+    SUN.rotation_mode = 'XYZ'; SUN.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler(); SUN.keyframe_insert("rotation_euler", frame=f)
+    SUND.location = Vector((0, 10, GZ)) + d * 600; SUND.keyframe_insert("location", frame=f)
+# frames 493-687: two fast days (sun across the northern sky behind the cliff), then day for the workshop
+TL0, TL1 = BF["B3"]["f0"], BF["B3"]["f1"]
+key_sky(1, DAY); key_sun(1, 20, 18)
+for k in range(0, 2):
+    a = TL0 + k * 97
+    key_sun(a, -80, 2); key_sky(a, DUSK, 0.8, 1.5)
+    key_sun(a + 25, -30, 30); key_sky(a + 25, DAY, 1.0, 4.5)
+    key_sun(a + 50, 30, 34); key_sky(a + 50, DAY, 1.0, 4.5)
+    key_sun(a + 75, 80, 3); key_sky(a + 75, DUSK, 0.8, 1.5)
+    key_sky(a + 86, NIGHT, 0.35, 0.0, 0.8); key_sun(a + 86, 100, -10)
+key_sun(TL0, 8, 40)   # the frame the camera comes out of the sun: disc high in the north
+key_sun(TL0 + 194, -60, 30); key_sky(TL0 + 194, DAY, 1.0, 4.5)
+key_sun(1012, -50, 35); key_sky(1012, DAY)
+# meteor fall in the desert: dusk-gold afternoon
+key_sky(1700, DAY); key_sun(1700, 150, 25); key_sky(2037, DAY); key_sun(2037, 150, 25)
+key_sky(2280, NIGHT, 0.35, 0.0, 1.2); key_sun(2280, 150, -20)
+vis_range(STARS, 2280, F_END + 1)
+set_interp(SUN, 'LINEAR'); set_interp(SUND, 'LINEAR')
+DRIFT = O["V_SandDrift"]
+for f, z in ((1, GZ - 1.6), (TL0, GZ - 1.6), (TL1, GZ - 0.2), (F_END, GZ - 0.2)):
+    DRIFT.location.z = z; DRIFT.keyframe_insert("location", index=2, frame=f)
+# meteor fall + impact
+FALL, FTR, FB, DUST, CR = O["V_FallingMeteor"], O["V_FallTrail"], O["V_Fireball"], O["V_DustRing"], O["V_CraterRim"]
+IMP = Vector((-30.0, -150.0, GZ)); F_IMP = 1935; F_FALL0 = 1770
+START = IMP + Vector((180.0, 260.0, 330.0))
+dirv = (IMP - START).normalized()
+for f in range(F_FALL0, F_IMP + 1, 3):
+    u = (f - F_FALL0) / (F_IMP - F_FALL0); FALL.location = START.lerp(IMP + Vector((0, 0, 0.8)), u ** 1.15); FALL.keyframe_insert("location", frame=f)
+    FALL.rotation_euler = (f * 0.05, f * 0.03, 0); FALL.keyframe_insert("rotation_euler", frame=f)
+FTR.rotation_mode = 'QUATERNION'; FTR.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(-dirv)
+FTR.scale = (3.0, 3.0, 6.0); c = FTR.constraints.new('COPY_LOCATION'); c.target = FALL
+FTR.data = FTR.data.copy()
+for v in FTR.data.vertices: v.co.z += 4.0      # trail extends behind the meteor
+vis_range(FALL, F_FALL0, F_IMP + 2); vis_range(FTR, F_FALL0, F_IMP + 1)
+FB.location = IMP + Vector((0, 0, 1.0)); CR.location = IMP + Vector((0, 0, -0.2)); DUST.location = IMP
+for f, s in ((F_IMP, 0.5), (F_IMP + 8, 9.0), (F_IMP + 30, 16.0), (F_IMP + 70, 20.0), (2040, 21.0)):
+    FB.scale = (s, s, s * 0.8); FB.keyframe_insert("scale", frame=f)
+for f, s, h in ((F_IMP, 0.5, 0.3), (F_IMP + 10, 10, 3), (F_IMP + 40, 30, 7), (2040, 42, 9)):
+    DUST.scale = (s, s, h); DUST.keyframe_insert("scale", frame=f)
+vis_range(FB, F_IMP, 2038); vis_range(DUST, F_IMP, 2038); vis_range(CR, F_IMP, 2038)
+for i, d_ in enumerate(O[n] for n in sorted(n for n in O.keys() if n.startswith("V_Debris"))):
+    v = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.8, 1.8))).normalized() * rnd.uniform(25, 45)
+    for k in range(0, 100, 4):
+        t = k / 60.0; p_ = IMP + Vector((0, 0, 1)) + v * t + Vector((0, 0, -9.8 * t * t))
+        p_.z = max(p_.z, GZ + 0.3); d_.location = p_; d_.keyframe_insert("location", frame=F_IMP + k)
+        d_.rotation_euler = (k * 0.2, k * 0.13, 0); d_.keyframe_insert("rotation_euler", frame=F_IMP + k)
+    vis_range(d_, F_IMP, 2038)
+# shooting star in the ending
+SH = O["ShootingStar"]; SH.rotation_mode = 'QUATERNION'
+s0 = Vector((-300, 700, 520)); s1 = Vector((250, 760, 160)); sd_ = (s1 - s0).normalized()
+SH.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(-sd_)
+for f, u in ((2390, 0.0), (2470, 1.0)):
+    SH.location = s0.lerp(s1, u); SH.keyframe_insert("location", frame=f)
+vis_range(SH, 2390, 2471)
+
+# ================================================================== SPACE: the meteorite tumbles, then dives and ignites
+MET = O["Meteorite"]; TR = O["S_Trail"]; SX = 2000.0
+MET.rotation_mode = 'XYZ'
+for f, rz, z in ((1537, 0, 0), (1600, R_(-8), 0), (1687, R_(-40), -2), (1770, R_(-90), -40)):
+    MET.rotation_euler = (0, 0, rz); MET.keyframe_insert("rotation_euler", frame=f)
+    MET.location = (SX, 0, z); MET.keyframe_insert("location", frame=f)
+mm = [m for m in MET.data.materials if m and m.name != "MeteorCut"][0]
+pm = [n for n in mm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+pm.inputs["Emission Color"].default_value = (1.0, 0.4, 0.08, 1)
+for f, e in ((1, 0.0), (1690, 0.0), (1740, 3.0), (1770, 6.0), (F_END, 6.0)):
+    pm.inputs["Emission Strength"].default_value = e; pm.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+TR.rotation_euler = (0, 0, 0); c = TR.constraints.new('COPY_LOCATION'); c.target = MET
+TR.data = TR.data.copy()
+for v in TR.data.vertices: v.co.z += 4.5
+for f, s in ((1690, 0.05), (1730, 0.9), (1770, 2.2)):
+    TR.scale = (s, s, s * 1.5); TR.keyframe_insert("scale", frame=f)
+vis_range(TR, 1690, 1771)
+
+# ================================================================== MUSEUM: decades pass (window light cycles)
+MS = O["M_SunBeam"]; WG = bpy.data.materials["WindowGlow"].node_tree.nodes["Emission"]
+F_MU0, F_MU1 = BF["B5"]["f0"], BF["B5"]["f1"]
+for k in range(0, 7):
+    f = F_MU0 + k * 34
+    MS.data.energy = 2500 if k % 2 == 0 else 60; MS.data.keyframe_insert("energy", frame=f)
+    WG.inputs[0].default_value = (0.85, 0.93, 1.0, 1) if k % 2 == 0 else (0.15, 0.2, 0.55, 1); WG.inputs[0].keyframe_insert("default_value", frame=f)
+    MS.location = (300 - 5.5, -1.5 + 3.0 * (k % 2 == 0) * (k / 6), 4.2); MS.keyframe_insert("location", frame=f)
+
+# ================================================================== the ONE camera
+cam_d = bpy.data.cameras.new("CAM_Film"); cam_d.lens = 28; cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36; cam_d.clip_start = 0.02; cam_d.clip_end = 3000
+cam_d.dof.use_dof = False
+CAM = bpy.data.objects.new("CAM_Film", cam_d); sc.collection.objects.link(CAM); sc.camera = CAM
+TGT = bpy.data.objects.new("CAM_Target", None); sc.collection.objects.link(TGT)
+tt = CAM.constraints.new('TRACK_TO'); tt.target = TGT; tt.track_axis = 'TRACK_NEGATIVE_Z'; tt.up_axis = 'UP_Y'
+def P(*a): return Vector(a)
+sc.frame_set(1); upd()
+def bone_w(rig, b): return rig.matrix_world @ rig.pose.bones[b].head
+def arch_head(f): sc.frame_set(f); return bone_w(ARCH, "head") + Vector((0, 0, 0.08))
+DG = Vector(DAG.location)
+FL1 = O["TorchFlame1"].location.copy()
+# workshop / museum / lab daggers: macro framings relative to each dagger (same framing = seamless match)
+def macro(dag, back=0.20, up=0.10, side=0.0):
+    c_ = dag.matrix_world.translation; return (c_ + Vector((side, -back, up)), c_ + Vector((0.03, 0, 0)))
+DW, DM, DL = O["Dagger_Workshop"], O["Dagger_Museum"], O["Dagger_Lab"]
+SEG = []   # list of segments: each a list of (frame, cam_pos, target, lens)
+sc.frame_set(300); AH = arch_head(300)
+SEG.append([
+    (1, P(-1.30, 0.42, 1.32), P(-0.55, -0.05, 0.86), 24),        # over the gold mask, linen tearing back
+    (110, P(-0.55, 0.62, 1.30), P(-0.02, -0.14, 0.88), 24),      # gliding down the body with the hand pulling the hem
+    (220, P(0.18, 0.40, 1.06), DG + P(0.02, 0, 0), 26),          # low on the revealed dagger
+    (300, P(0.55, 0.95, 1.42), AH + P(0, 0.05, -0.08), 26),      # rise to his awed face across the mummy
+    (369, P(0.85, 0.65, 1.28), DG.lerp(AH, 0.35), 28),           # orbit
+    (432, DG + P(0.10, 0.17, 0.11), DG + P(0.04, 0, 0), 30),     # push into the blade (macro, everything sharp)
+    (470, P(1.35, 1.55, 1.85), FL1, 40),                         # rise to the torch flame
+    (492, FL1 + P(0, -0.22, 0.02), FL1, 60)])                    # flame fills the frame
+TOMB_EXIT = 492
+SUN0 = Vector((0, 10, GZ)) + Vector((math.cos(R_(40)) * math.sin(R_(8)), math.cos(R_(40)) * math.cos(R_(8)), math.sin(R_(40)))) * 600
+CV = P(4.0, -26.0, GZ + 5.0)
+SEG.append([
+    (493, CV, SUN0, 400),                                        # out of the sun, crash zoom out
+    (530, CV + P(0.5, 0.5, 0.2), P(0, 30, GZ + 40), 60),
+    (575, CV + P(1.0, 2.0, 0.0), P(0, 8, GZ + 3), 26),           # the cliff and the tomb door, days racing by
+    (687, P(2.0, -12.0, GZ + 3.0), P(0, 7.5, GZ + 0.8), 26),     # sand drifts over the door
+    (760, P(WX - 4.0, WY + 4.5, GZ + 3.5), P(WX, WY + 0.4, GZ + 0.7), 26),   # swoop to the workshop
+    (830, P(WX + 0.9, WY + 1.9, GZ + 1.25), P(WX, WY + 0.0, GZ + 0.85), 28), # the smith hammering bronze, face
+    (900, P(WX - 0.8, WY + 1.8, GZ + 1.1), P(WX - 0.1, WY + 0.4, GZ + 0.7), 28),
+    (960, P(WX - 1.6, WY + 0.75, GZ + 1.25), P(WX - 1.9, WY + 1.6, GZ + 0.78), 28),   # bronze, copper and gold
+    (1012, macro(DW)[0], macro(DW)[1], 30)])
+SEG.append([
+    (1013, macro(DM)[0], macro(DM)[1], 30),
+    (1080, DM.location + P(-0.9, -1.0, 0.6), DM.location + P(0, 0, 0.05), 28),
+    (1150, DM.location + P(0.9, -1.1, 0.8), DM.location + P(0, 0, 0.1), 28),
+    (1237, macro(DM)[0], macro(DM)[1], 30)])
+SC_HEAD = P(LX - 0.35, 0.70, 1.55)
+SCR = O["L_Screen"]
+def scr_c(): sc.frame_set(1500); return SCR.matrix_world.translation.copy(), (SCR.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
+SCC, SCN = scr_c()
+SEG.append([
+    (1238, macro(DL)[0], macro(DL)[1], 30),
+    (1300, DL.location + P(0.15, -0.75, 0.35), DL.location + P(0, 0.3, 0.25), 26),
+    (1380, P(LX - 0.1, -1.25, 1.45), SC_HEAD + P(0, 0, -0.15), 28),      # her face over the scanner
+    (1450, P(LX + 0.35, -1.05, 1.35), SCC.lerp(SC_HEAD, 0.5), 28),
+    (1537, SCC + SCN * 0.28, SCC, 30)])
+MC = Vector((SX, -0.22 * 1.0, 0))
+SEG.append([
+    (1538, P(SX, -0.62, 0.0), P(SX, 0, 0), 30),                    # the same pattern, now an etched meteorite face
+    (1610, P(SX + 1.2, -2.6, 0.8), P(SX, 0, 0), 26),
+    (1687, P(SX + 2.0, -3.5, 2.5), P(SX, 0, -2), 24),               # Earth below
+    (1740, P(SX + 1.0, -2.5, -16), P(SX, 0, -32), 26),
+    (1770, P(SX + 0.3, -0.7, -36), P(SX, 0, -42), 30)])             # fire fills the frame
+SEG.append([
+    (1771, START + P(-6, -20, 4) + dirv * 8, START + dirv * 30, 30),
+    (1850, IMP + P(30, 60, 50), START.lerp(IMP, ((1850 - F_FALL0) / (F_IMP - F_FALL0)) ** 1.15), 28),
+    (1935, IMP + P(45, 95, 12), IMP + P(0, 0, 8), 26),
+    (2000, IMP + P(38, 80, 10), IMP + P(0, 0, 12), 24),
+    (2037, IMP + P(6, 12, 9), IMP + P(0, 0, 9), 30)])               # into the fireball
+CO = Vector((WX + 1.6, WY + 1.8, GZ + 0.64))
+SEG.append([
+    (2038, CO + P(-0.1, -0.25, 0.12), CO, 40),                      # out of the forge fire
+    (2080, P(WX + 0.9, WY + 1.7, GZ + 1.2), P(WX, WY + 0.2, GZ + 0.8), 28),
+    (2150, P(WX - 0.5, WY + 1.2, GZ + 0.95), STRIKE, 30),
+    (2200, STRIKE + P(0.02, 0.18, 0.08), STRIKE, 34)])
+SEG.append([
+    (2201, DG + P(0.10, 0.17, 0.11), DG + P(0.04, 0, 0), 30),
+    (2270, P(0.0, 0.9, 1.55), DG.lerp(Vector((-0.8, 0, 0.9)), 0.5), 24),     # beside the pharaoh
+    (2318, P(0.0, 0.4, 3.15), P(0.0, 0.3, 7.0), 24),                        # rising to the ceiling
+    (2324, P(0.0, 0.4, 4.05), P(0.0, 0.6, 9.0), 24),                        # through it (6 frames), into the night
+    (2345, P(0.0, 0.2, 5.6), P(0.0, 3.0, 13.0), 24),                        # through it, into the night
+    (2420, P(0.0, -2.0, GZ + 6.0), P(-20, 700, 300), 24),
+    (F_END, P(0.0, -2.5, GZ + 6.5), P(0, 700, 260), 22)])
+for seg in SEG:
+    fx = [k[0] for k in seg]
+    fp = [pchip([(k[0], k[1][i]) for k in seg]) for i in range(3)]
+    ft = [pchip([(k[0], k[2][i]) for k in seg]) for i in range(3)]
+    fl = pchip([(k[0], k[3]) for k in seg])
+    for f in range(fx[0], fx[-1] + 1):
+        CAM.location = Vector([fp[i](f) for i in range(3)]); CAM.keyframe_insert("location", frame=f)
+        TGT.location = Vector([ft[i](f) for i in range(3)]); TGT.keyframe_insert("location", frame=f)
+        cam_d.lens = fl(f); cam_d.keyframe_insert("lens", frame=f)
+set_interp(CAM, 'LINEAR'); set_interp(TGT, 'LINEAR'); set_interp(cam_d, 'LINEAR')
+for o in (ARCH, SMITH, SCI):
+    quat_continuity(o)
+sc.frame_set(1)
+json.dump(LOG, open(OUT + ".log.json", "w"), indent=1)
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
+print("ANIM_DONE", OUT)
