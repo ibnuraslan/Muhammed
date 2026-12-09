@@ -9,7 +9,15 @@ Board: `review/blocking_board.jpg` (blocking stills at 270×480, one or two per 
 - **Dr. Hale:** teal scrubs top and trousers. He pushes the gurney and later reads the leg scans.
 - **The insurance agent:** a woman in a navy blazer, at her desk in the office.
 
-**Sets (separate islands, joined by the camera through real openings or lights):**
+**Update after the director's approval note 1 (no flash cuts):** the sets now form ONE connected world, and the camera physically travels between them:
+1. It flies out of an open ER corridor window into the snowy night road and comes up right behind the bike's tail light.
+2. It races ahead of the bike into town as night turns to day, and enters the scan room through its open window.
+3. It flies out of the same window to the thermometer, then across the street under the rising garage door.
+4. It rises past the bulb through a roof skylight and enters the office through its open window.
+
+The dream now plays in the office itself: gold drapes, gold light and the money rain. When reality returns, the drapes sink into the floor and a gust sucks the notes out of the window. The logo moved from the curved tank to a flat red top case on the bike (back and sides, about f545–720), plus the mug.
+
+**Original layout (superseded):**
 1. ER corridor and OR doors.
 2. A snowy mountain road.
 3. The ER scan wall, with an open window onto the street. The thermometer is on a post outside.
