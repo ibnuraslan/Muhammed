@@ -348,7 +348,11 @@ setmat(slide, glassm)
 # the bed top under the slide gets a fine engineering surface (PBR metal plate) so macros have texture
 bedtex = mesh_obj('BedPlate', [(-104, -104, ZB + 0.005), (104, -104, ZB + 0.005), (104, 104, ZB + 0.005), (-104, 104, ZB + 0.005)],
                   [(0, 1, 2, 3)], False, PR)
-setmat(bedtex, pbr('BedMetal', 'metal_plate', scale=0.02, tint=(0.85, 0.9, 1.0), rough_mul=0.7, bump=0.25))
+bedm = mat('BedAluminium', (0.62, 0.66, 0.74), 0.28, 0.9, **{'Anisotropic': 0.6}); bnt = bedm.node_tree
+bnz = bnt.nodes.new('ShaderNodeTexNoise'); bnz.inputs['Scale'].default_value = 0.4; bnz.inputs['Detail'].default_value = 6
+bmr = bnt.nodes.new('ShaderNodeMapRange'); bmr.inputs['To Min'].default_value = 0.22; bmr.inputs['To Max'].default_value = 0.34
+bnt.links.new(bnz.outputs['Fac'], bmr.inputs['Value']); bnt.links.new(bmr.outputs[0], bnt.nodes['Principled BSDF'].inputs['Roughness'])
+setmat(bedtex, bedm)
 
 # ---------------------------------------------------------------- the mosquito tube (hollow, ringed chitin)
 L_TUBE = 2.25; RB, RT = 0.050, 0.026
@@ -383,7 +387,7 @@ INK_T = lathe('InkInTube', [(0.0005, 0), (RB * 0.5, 0), (RT * 0.5, -L_TUBE), (0.
 inkm = mat('InkGreen', (0.1, 1.0, 0.25), 0.2); ib = inkm.node_tree.nodes['Principled BSDF']
 ib.inputs['Emission Color'].default_value = (0.15, 1.0, 0.3, 1); ib.inputs['Emission Strength'].default_value = 4.0
 inkm2 = mat('InkInside', (0.1, 1.0, 0.25), 0.2); ib2 = inkm2.node_tree.nodes['Principled BSDF']
-ib2.inputs['Emission Color'].default_value = (0.15, 1.0, 0.3, 1); ib2.inputs['Emission Strength'].default_value = 0.8
+ib2.inputs['Emission Color'].default_value = (0.15, 1.0, 0.3, 1); ib2.inputs['Emission Strength'].default_value = 2.5
 setmat(INK_T, inkm2); INK_T.parent = TUBE
 # resin coat: glossy clear shell that grows up from the tip (origin at the tip)
 cprof = []
@@ -484,7 +488,7 @@ pusher = mesh_obj('PlungerPusher', [(-7, -7, 142), (7, -7, 142), (7, 10, 142), (
 bv = pusher.modifiers.new('bev', 'BEVEL'); bv.width = 0.8; bv.segments = 3; setmat(pusher, brk.data.materials[0]); pusher.parent = PLUNG
 screw = lathe('LeadScrew', [(0.001, 150), (1.6, 150), (1.6, 186), (0.001, 186)], 16, False); setmat(screw, steel); screw.parent = SYR; screw.location = (0, 4, 0)
 # glue fillet ring where the tube enters the needle
-glue = lathe('GlueFillet', [(NR_I * 0.6, 0.05), (NR_O + 0.05, 0.05), (NR_O * 0.9, -0.12), (RB + 0.03, -0.45), (NR_I * 0.6, -0.45)], 40)
+glue = lathe('GlueFillet', [(NR_I * 0.6, 0.04), (NR_O + 0.025, 0.04), (NR_O * 0.8, -0.05), (RB + 0.012, -0.16), (NR_I * 0.6, -0.16)], 40)
 setmat(glue, coatm); glue.parent = SYR; glue.location = (0, 0, -NEED_L)
 # HEAD placement: the needle tip sits over P0. Head local z keyed; syringe hangs so the tip is at SYR origin - NEED_L
 # (the printer head meshes are re-parented to HEAD, so HEAD moves the carriage too).
@@ -503,7 +507,7 @@ arm.scale = (1, 1, 1)
 HAIR_X = -13.0
 hair = lathe('HumanHair', [(0.001, -12), (0.06, -12), (0.06, 12), (0.001, 12)], 32, False)
 hair.rotation_euler = (math.radians(90), 0, 0); hair.location = (HAIR_X, 46.0, ZS + 0.06)
-hm = mat('Hair', (0.12, 0.06, 0.03), 0.35, 0.0, **{'Coat Weight': 0.4})
+hm = mat('Hair', (0.05, 0.03, 0.02), 0.22, 0.0, **{'Coat Weight': 0.7})
 nt = hm.node_tree; wv = nt.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 8; wv.wave_type = 'RINGS'
 wv.inputs['Distortion'].default_value = 4; bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35
 bp.inputs['Distance'].default_value = 0.003
@@ -521,14 +525,15 @@ bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, ra
 for p in DRIP.data.polygons: p.use_smooth = True
 setmat(DRIP, coatm)
 # sand grain (B09): faceted quartz pebble
-SAND = V(0.6, 46.85, ZS + 0.22)
+SAND = V(0.6, 46.85, ZS + 0.19)
 sg = bpy.data.objects.new('SandGrain', bpy.data.meshes.new('SandGrain')); link(sg)
 bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=0.27)
 for v in bm.verts:
-    n = v.co.normalized(); v.co = n * 0.27 * (1 + 0.18 * math.sin(n.x * 7 + 1) * math.cos(n.y * 5) + 0.1 * math.sin(n.z * 11))
+    n = v.co.normalized(); v.co = n * 0.27 * (1 + 0.09 * math.sin(n.x * 2.3 + 1) + 0.07 * math.cos(n.y * 3.1 + 0.4) + 0.05 * math.sin(n.z * 4.2 + 2))
+    v.co.x *= 1.15
     v.co.z *= 0.8
 bm.to_mesh(sg.data); bm.free(); sg.location = SAND
-setmat(sg, mat('Quartz', (0.78, 0.52, 0.25), 0.45, 0.0, **{'Subsurface Weight': 0.35, 'Subsurface Radius': (1, 0.7, 0.4), 'Subsurface Scale': 0.05}))
+setmat(sg, mat('Quartz', (0.72, 0.6, 0.42), 0.3, 0.0, **{'Transmission Weight': 0.45, 'IOR': 1.54, 'Subsurface Weight': 0.3, 'Subsurface Radius': (1, 0.8, 0.5), 'Subsurface Scale': 0.05}))
 sgn = sg.data.materials[0].node_tree; vor = sgn.nodes.new('ShaderNodeTexVoronoi'); vor.inputs['Scale'].default_value = 30
 bp = sgn.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.9; bp.inputs['Distance'].default_value = 0.02
 sgn.links.new(vor.outputs['Distance'], bp.inputs['Height']); sgn.links.new(bp.outputs['Normal'], sgn.nodes['Principled BSDF'].inputs['Normal'])
@@ -735,7 +740,7 @@ MS = bpy.data.collections.new('Microscope'); sc.collection.children.link(MS)
 MSC = 0.78
 ms_root, ms_objs = import_glb(os.path.join(ASSETS, 'microscope.glb'), MS, MSC)
 # objective lens_5 centre in model space (0,-14.6,122.4); place it 16 mm above the specimen
-ms_root.location = V(SPEC_POS.x + 1.6, SPEC_POS.y + 14.6 * MSC, ZS + 24.0 - 122.4 * MSC)
+ms_root.location = V(SPEC_POS.x + 1.6, SPEC_POS.y + 14.6 * MSC, ZS + 34.0 - 122.4 * MSC)
 LOWER = [o for o in ms_objs if o.type == 'MESH']
 bpy.context.view_layer.update()
 ms_low = []
@@ -803,7 +808,7 @@ tw(b3e, TUBE_NEAR_HAIR, ex, V(0.3, 0.6, 0.74))
 # B04: vertical over clean glass; touch, buckle, wobble, press harder
 b4s, b4e = B['B04']
 FR = V(-6.0, 44.0, ZS)
-down = V(0, 0, -1); BACKV = V(0.6, 0.8, 0.0)
+down = V(0, 0, -1); BACKV = V(0.25, 1.0, 0.0).normalized()   # prongs open left/right of the tube as seen from the camera
 tw(b4s + 55, FR + V(0, 0, L_TUBE + 0.6), down, BACKV)
 tw(b4s + 85, FR + V(0, 0, L_TUBE + 0.25), down, BACKV)
 tw(b4s + 105, FR + V(0, 0, L_TUBE - 0.02), down, BACKV)     # tip touches
@@ -818,7 +823,7 @@ def bend(f, ang):
     for o in (TUBE, INK_T):
         o.modifiers['Buckle'].angle = math.radians(ang); o.keyframe_insert('modifiers["Buckle"].angle', frame=f)
 bend(1, 0); bend(b4s + 105, 0); bend(b4s + 135, 58); bend(b4s + 150, 40); bend(b4s + 160, -22); bend(b4s + 172, 14)
-bend(b4s + 184, -8); bend(b4s + 196, 4); bend(b4s + 208, 0); bend(b4s + 240, 0); bend(b4s + 290, 95); bend(b4s + 320, 80)
+bend(b4s + 184, -8); bend(b4s + 196, 4); bend(b4s + 208, 0); bend(b4s + 240, 0); bend(b4s + 290, 95); bend(b4s + 320, 60); bend(b4e - 10, 10); bend(b4e, 0)
 bend(b4e, 70)
 # B05: over the resin drop, dip, the coat climbs, withdraw, drip, UV cure straightens it
 b5s, b5e = B['B05']
@@ -828,7 +833,7 @@ tw(b5s + 75, DTOP + V(0, 0, L_TUBE - 0.95), down, BACKV)    # tip 0.95 deep
 tw(b5s + 125, DTOP + V(0, 0, L_TUBE - 0.95), down, BACKV)
 tw(b5s + 165, DTOP + V(0, 0, L_TUBE + 0.9), down, BACKV)
 tw(b5e, DTOP + V(-1.0, 0, L_TUBE + 2.2), down, BACKV)
-bend(b5s + 20, 70); bend(b5s + 55, 0)
+bend(b5s + 20, 0)
 key(COAT, 1, sca=(1, 1, 0.0001)); key(COAT, b5s + 72, sca=(1, 1, 0.0001)); key(COAT, b5s + 125, sca=(1, 1, 1.0))
 key(DRIP, 1, loc=DTOP + V(0, 0, 0.3), sca=(0.0001,) * 3)
 DRIP_T0 = b5s + 165
@@ -841,7 +846,7 @@ key(drop, 1, sca=(1, 1, 1)); key(drop, b5s + 70, sca=(1, 1, 1)); key(drop, b5s +
 def uv(f, e, em):
     UVL.energy = e; UVL.keyframe_insert('energy', frame=f)
     cb_.inputs['Emission Strength'].default_value = em; cb_.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
-uv(1, 0, 0); uv(b5s + 175, 0, 0); uv(b5s + 182, 1.2e4, 1.6); uv(b5s + 200, 8e3, 1.0); uv(b5s + 215, 0, 0)
+uv(1, 0, 0); uv(b5s + 175, 0, 0); uv(b5s + 182, 5e4, 3.0); uv(b5s + 200, 3e4, 1.5); uv(b5s + 215, 0, 0)
 # B06: feed the tube base into the needle bore, glue bead, release, retract
 b6s, b6e = B['B06']
 HEAD_UP = 5.0                                     # head raised during the attach
@@ -862,7 +867,7 @@ headkey(1, 0, 0, HEAD_UP); headkey(b6e, 0, 0, HEAD_UP)
 b7s, b7e = B['B07']; b8s, b8e = B['B08']; b9s, b9e = B['B09']; b10s, b10e = B['B10']; b11s, b11e = B['B11']; b12s, b12e = B['B12']
 headkey(b7s + 60, 0, 0, HEAD_UP); headkey(b7s + 110, -6, 0, HEAD_UP + 2)      # the head jogs as the machine comes alive
 headkey(b7e, 0, 0, HEAD_UP + 1); headkey(b8s + 120, 0, 0, 0.0)
-headkey(b9s + 30, LX0, LINE_Y[0] - 46.0, 0.0)
+headkey(b9s + 5, 0, 0, 0.0); headkey(b9s + 30, LX0, LINE_Y[0] - 46.0, 0.0)
 headkey(b9s + 140, LX1, LINE_Y[0] - 46.0, 0.0); headkey(b9s + 160, LX1, LINE_Y[1] - 46.0, 0.0)
 headkey(b9e - 5, LX0, LINE_Y[1] - 46.0, 0.0)
 # B10: the tower grows under the tip (zigzag)
@@ -882,7 +887,7 @@ for k in range(n_z + 1):
     dx = 0.06 * math.cos(k * math.pi / 2); dy = 0.06 * math.sin(k * math.pi / 2)
     headkey(f, T1.x + dx, T1.y - 46.0 + dy, TH1 * t + 0.02)
 headkey(b10e, T1.x + 0.3, T1.y - 46.0, TH1 + 0.4)
-headkey(b11s + 120, -1.0, 0.0, 0.25); headkey(b12s + 100, 1.5, 0.0, 0.25); headkey(b12e, -1.0, 0.0, 0.25)
+headkey(b11s + 120, -1.0, 0.0, 0.25); headkey(b12s + 10, -1.0, 0.0, 0.25); headkey(b12s + 100, 1.5, 0.0, 0.25); headkey(b12e, -1.0, 0.0, 0.25)
 for f, v in ((1, -1.0), (b10s + 29, -1.0), (b10s + 30, 0.0), (b10s + 30 + n_z * 9, TH)): tower_reveal(towers[0], f, v)
 for f, v in ((1, -1.0), (b10s + 195, -1.0), (b10s + 196, 0.0), (b10s + 196 + n_z * 5, TH1)): tower_reveal(towers[1], f, v)
 for t_ in towers:
@@ -899,6 +904,9 @@ for o in (LN1.data, LN2.data):
 # plunger pushes (B08) and the ink fills the tube
 key(PLUNG, 1, loc=(0, 0, 0)); key(PLUNG, b8s + 10, loc=(0, 0, 0)); key(PLUNG, b8s + 150, loc=(0, 0, -3.0)); key(PLUNG, FEND, loc=(0, 0, -6.0))
 key(INK_T, 1, sca=(1, 1, 0.0001)); key(INK_T, b8s + 110, sca=(1, 1, 0.0001)); key(INK_T, b8e - 10, sca=(1, 1, 1))
+vis(INK_T, 1, False); vis(INK_T, b8s + 100, True)
+vis(COAT, 1, False); vis(COAT, B['B05'][0] + 72, True)
+vis(NPRINT, 1, False); vis(NPRINT, b10s + 60, True)
 key(BEAD, 1, sca=(0.0001,) * 3); key(BEAD, b8e - 12, sca=(0.0001,) * 3); key(BEAD, b9s + 25, sca=(1, 1, 1))
 # ---------------------------------------------------------------- tube transform: baked from the tweezers, then the needle
 set_interp(TW, 'BEZIER'); set_interp(HEAD, 'BEZIER')
@@ -964,7 +972,7 @@ for o in [M_LIVE] + list(M_LIVE.children_recursive):
 for o in list(SKIN.objects):
     vis(o, 1, True); vis(o, 160, False)
 # B11: flies in and lands on the slide beside the nozzle, facing the needle
-LAND = V(-6.0, 49.0, ZS + FEET_Z)
+LAND = V(-6.0, 49.0, ZS + FEET_Z + 0.02)
 key(M_LIVE, b11s, loc=LAND + V(-10, 6, 11.5), rot=(math.radians(12), 0, face_x + 0.6))
 key(M_LIVE, b11s + 35, loc=LAND + V(-5.5, 3.5, 6.5), rot=(math.radians(10), 0, face_x + 0.35))
 key(M_LIVE, b11s + 70, loc=LAND + V(-2.0, 0.6, 2.2), rot=(math.radians(6), 0, face_x + 0.15))
@@ -1015,7 +1023,7 @@ HEADL = LIVE_ON_SKIN + V(1.0, 0, -0.1)
 ck(1, LIVE_ON_SKIN + V(4.5, -2.3, 1.5), LIVE_ON_SKIN + V(2.1, 0, -0.8), 35, 3.2)
 ck(45, LIVE_ON_SKIN + V(4.4, -2.0, 1.0), LIVE_ON_SKIN + V(2.4, 0, -1.05), 40, 3.2)
 ck(88, LIVE_ON_SKIN + V(4.2, -1.75, 0.5), LIVE_ON_SKIN + V(2.7, 0, -1.3), 45, 3.2)
-ck(104, LP_TIP + V(0.6, -3.2, 0.9), LIVE_ON_SKIN + V(0.3, 0, 1.2), 50, 4)
+ck(104, LIVE_ON_SKIN + V(3.5, -6.5, 1.6), LIVE_ON_SKIN + V(0.3, 0, 1.0), 45, 4)
 ck(116, LIVE_ON_SKIN + V(1.5, -8.0, 2.5), LIVE_ON_SKIN + V(-0.8, 0, 2.6), 40, 5.6)
 ck(128, LIVE_ON_SKIN + V(-0.5, -11.0, 6.0), LIVE_ON_SKIN + V(-5.5, -2.2, 10.5), 40, 5.6)
 # whip (12 frames) across the lab to the specimen on the slide
@@ -1030,6 +1038,7 @@ for f in (b2s + 20, b2s + 60, b2s + 100, b2e):
     ck(f, mid + V(rad * math.cos(a), rad * math.sin(a), lerp(0.6, 0.2, t)), mid, 60, 3.5)
 # --- B03: head-on into the open base, fly down the bore, exit at the tip, swing to tube + hair
 f0 = b3s; base, tip, ax = tube_pts(b3s + 60)
+ck(b3s + 10, base - ax * 1.6 + V(0, -3.0, 1.2), base + ax * 0.6, 50, 4)
 ck(b3s + 30, base - ax * 3.0 + V(0, -0.9, 0.35), base, 50, 4)
 ck(b3s + 70, base - ax * 0.9, base + ax * 0.5, 30, 8)
 ck(b3s + 84, base - ax * 0.05, base + ax * 1.0, 22, 64)
@@ -1040,6 +1049,9 @@ bt, tt_, ax2 = tube_pts(b3e)
 ck(b3s + 196, tt_ + V(1.4, -2.4, 0.8), (tt_ + V(HAIR_X + 0.0, 46.0 - 0.2, ZS)) / 2, 50, 5.6)
 ck(b3e, tt_ + V(1.0, -1.9, 0.55), (tt_ + V(HAIR_X, 46.0 - 0.1, ZS)) / 2, 50, 5.6)
 # --- B04: low on the glass at the contact point, orbit to profile, push to the kink
+for df in (8, 22):
+    bq, tq, aq = tube_pts(b4s + df); mq = (bq + tq) / 2
+    ck(b4s + df, mq + V(-2.0, -4.5, 1.2), mq, 50, 4)
 ck(b4s + 40, FR + V(-2.5, -5.5, 1.6), FR + V(0, 0, 1.0), 50, 4)
 ck(b4s + 105, FR + V(-1.2, -3.6, 0.5), FR + V(0, 0, 0.6), 60, 4)
 ck(b4s + 160, FR + V(0.6, -3.4, 0.45), FR + V(0, 0, 0.7), 60, 4)
@@ -1054,8 +1066,8 @@ ck(b5s + 175, DTOP + V(-0.6, -3.4, 1.8), DTOP + V(0, 0, 1.5), 55, 4)
 ck(b5e, DTOP + V(-2.6, -3.0, 3.0), DTOP + V(-1.0, 0, 3.0), 50, 4)
 # --- B06: low looking up at the needle tip joint, slow orbit
 NT = NT_ATTACH
-ck(b6s + 30, NT + V(-3.2, -3.6, -2.6), NT + V(0, 0, -0.8), 50, 4)
-ck(b6s + 100, NT + V(-1.6, -2.6, -1.3), NT + V(0, 0, -0.2), 60, 4)
+ck(b6s + 30, NT + V(-3.2, -3.6, -3.0), NT + V(0, 0, -1.5), 45, 4)
+ck(b6s + 100, NT + V(-1.8, -3.0, -2.0), NT + V(0, 0, -0.9), 50, 4)
 ck(b6s + 150, NT + V(0.4, -2.6, -1.0), NT + V(0, 0, -0.4), 60, 4)
 ck(b6e, NT + V(1.6, -2.6, -1.4), NT + V(0, 0, -0.9), 55, 4)
 # --- B07: exponential pull-back up the needle → syringe → whole printer front with the logo
@@ -1075,20 +1087,25 @@ steps = 12
 for k in range(steps + 1):
     t = k / steps; f = int(lerp(b8s + 15, b8s + 140, t)); s = math.exp(lerp(math.log(1000), math.log(3.2), smooth(t)))
     tipw = head_off(f) + V(0, 46.0, TIP_PRINT_Z)
-    aimp = V(0, 10, 300).lerp(tipw + V(0, 0, 1.0), smooth(t) ** 0.7)
+    aimp = V(0, 10, 300).lerp(tipw + V(0, 0, 1.0), min(1.0, t * 3.0))
     dirv = V(-0.45, -1.0, 0.18).normalized()
     ck(f, aimp + dirv * s, aimp, lerp(40, 50, t), lerp(16, 8, t))
-base, tip, ax = tube_pts(b8e)
+base, tip, ax = tube_pts(b8s + 175)
 ck(b8s + 175, base + V(-0.9, -2.2, -0.5), (base + tip) / 2, 45, 8)
+base, tip, ax = tube_pts(b8e)
 ck(b8e, tip + V(-0.9, -2.2, 0.5), tip + V(0, 0, 0.3), 45, 8)
 # --- B09: low tracking dolly beside the tip, the sand grain looming
-for f in range(b9s + 10, b9e - 4, 15):
+for f in range(b9s + 10, b9e - 4, 10):
     base, tip, ax = tube_pts(f)
-    ck(f, V(tip.x - 0.35, tip.y - 1.25, ZS + 0.5), V(tip.x + 0.1, tip.y + 0.25, ZS + 0.28), 40, 4)
+    u = (f - b9s) / (b9e - b9s); oa = math.radians(lerp(-12, 12, u))
+    ck(f, V(tip.x - 1.3 * math.sin(oa), 46.3 - 1.3 * math.cos(oa), ZS + 0.5), V(tip.x + 0.1, 46.55, ZS + 0.28), 30, 4)
 base, tip, ax = tube_pts(b9e)
-ck(b9e, V(tip.x - 0.4, tip.y - 1.35, ZS + 0.55), V(tip.x + 0.1, tip.y + 0.25, ZS + 0.3), 40, 4)
+ck(b9e, V(tip.x + 0.27, 46.3 - 1.27, ZS + 0.55), V(tip.x + 0.1, 46.55, ZS + 0.3), 35, 4)
 # --- B10: orbit up the tower, then slide sideways to reveal the orange layer wall
-for k, f in enumerate(range(b10s + 20, b10s + 200, 30)):
+for df in (2, 14):
+    bq, tq, aq = tube_pts(b10s + df)
+    ck(b10s + df, V(tq.x - 0.35, tq.y - 1.25, ZS + 0.5), V(tq.x + 0.1, tq.y + 0.25, ZS + 0.28), 40, 4)
+for k, f in enumerate(range(b10s + 30, b10s + 200, 30)):
     t = (f - b10s - 20) / 180; a = math.radians(lerp(-60, 40, t))
     ck(f, T0 + V(1.1 * math.cos(a) - 0.2, 1.1 * math.sin(a) - 0.9, ZS + lerp(0.35, 0.75, t)), T0 + V(0.1, 0.1, ZS + lerp(0.2, 0.45, t)), 40, 4)
 ck(b10s + 270, T0 + V(-0.7, -2.3, ZS + 0.9), T0 + V(0.9, 0.3, ZS + 0.4), 35, 5.6)
@@ -1097,14 +1114,14 @@ ck(b10e, T0 + V(-1.1, -3.1, ZS + 1.3), T0 + V(1.2, 0.3, ZS + 0.55), 35, 5.6)
 ck(b11s, LAND + V(-8.0, -6.0, 11.0), LAND + V(-10.0, 6.0, 11.5), 40, 5.6)
 ck(b11s + 35, LAND + V(-4.0, -8.0, 7.0), LAND + V(-5.5, 3.5, 6.5), 40, 5.6)
 ck(b11s + 70, LAND + V(1.0, -8.0, 3.0), LAND + V(-1.5, 0.6, 2.0), 40, 5.6)
-ck(b11s + 110, V(-3.0, 40.5, ZS + 2.2), V(-2.2, 47.2, ZS + 1.2), 45, 5.6)
-ck(b11e, V(1.6, 40.4, ZS + 2.0), V(-1.8, 47.0, ZS + 1.1), 45, 5.6)
+ck(b11s + 110, V(-4.2, 38.0, ZS + 3.0), V(-3.4, 47.6, ZS + 1.1), 28, 5.6)
+ck(b11e, V(-1.0, 37.8, ZS + 2.6), V(-3.0, 47.4, ZS + 1.0), 28, 5.6)
 # --- B12: pull up and back to the lab wide; logo readable at the end
 steps = 10
 for k in range(steps + 1):
     t = k / steps; f = int(lerp(b12s + 10, b12s + 160, t)); s = math.exp(lerp(math.log(8), math.log(1150), smooth(t)))
     aimp = V(-1.0, 47.0, ZS + 1.0).lerp(V(0, 0, 300), smooth(t) ** 1.2)
-    dirv = V(0.25 * (1 - t) - 0.15 * t, -1.0, 0.45 - 0.2 * t).normalized()
+    dirv = V(0.9 * (1 - t) + 0.1 * t, -1.0, 0.7 - 0.45 * t).normalized()
     ck(f, aimp + dirv * s, aimp, lerp(45, 40, t), lerp(5.6, 11, t))
 ck(b12e, V(-20, -760, 330), V(0, 0, 290), 40, 11)
 CAMKEYS.sort(key=lambda k: k[0])

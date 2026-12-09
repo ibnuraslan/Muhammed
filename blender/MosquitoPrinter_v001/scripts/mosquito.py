@@ -23,7 +23,7 @@ def _mat(name, base, rough=0.35, **kw):
 
 
 def materials():
-    chitin = _mat('MQ2_Chitin', (0.025, 0.022, 0.03), 0.3, **{'Coat Weight': 0.6, 'Coat Roughness': 0.15,
+    chitin = _mat('MQ2_Chitin', (0.035, 0.03, 0.035), 0.5, **{'Coat Weight': 0.15, 'Coat Roughness': 0.35,
                                                                'Sheen Weight': 0.5, 'Sheen Tint': (0.6, 0.75, 1.0, 1)})
     scales = _mat('MQ2_WhiteScales', (0.92, 0.93, 0.97), 0.35, **{'Sheen Weight': 0.8, 'Coat Weight': 0.3})
     # compound eyes: dark red-bronze, hex facets (Voronoi bump) with thin-film iridescence
@@ -69,6 +69,8 @@ def _obj(name, bm, col, mats, smooth=True):
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     for p in me.polygons: p.use_smooth = smooth
     o = bpy.data.objects.new(name, me); col.objects.link(o)
+    if any(k in name for k in ('Thorax', 'Head', 'Abdomen', 'Eyes')):
+        sd = o.modifiers.new('sub', 'SUBSURF'); sd.levels = 1; sd.render_levels = 2
     for m in mats: me.materials.append(m)
     return o
 
@@ -166,7 +168,7 @@ def build(tag, col):
         ts = [t0 + (t1 - t0) * k / 6 for k in range(7)]
         pts = [_poly(t, spine) for t in ts]
         rr = [rad(t) * (0.88 + 0.12 * math.sin(math.pi * k / 6)) for k, t in enumerate(ts)]
-        _tube(bm, pts, rr, 16, lambda t: 1 if t < 0.2 else 0)
+        _tube(bm, pts, rr, 16, lambda t: 1 if t < 0.12 else 0)
     abd = child(_obj('MQ_Abdomen' + tag, bm, col, [M['chitin'], M['scales']]), abd_p)
     # wings: veined membranes on hinge empties; rest pose folded back over the abdomen
     wings = {}
