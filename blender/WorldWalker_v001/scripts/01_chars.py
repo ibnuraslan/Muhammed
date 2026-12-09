@@ -112,7 +112,7 @@ for v in b.data.vertices:
 for m in b.data.materials:
     nt = m.node_tree; outn = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     src = outn.inputs["Surface"].links[0].from_socket
-    neo = nt.nodes.new("ShaderNodeBsdfPrincipled"); neo.inputs["Base Color"].default_value = (0.012, 0.03, 0.07, 1)
+    neo = nt.nodes.new("ShaderNodeBsdfPrincipled"); neo.inputs["Base Color"].default_value = (0.02, 0.10, 0.32, 1)
     neo.inputs["Roughness"].default_value = 0.42; neo.inputs["Coat Weight"].default_value = 0.4
     capb = nt.nodes.new("ShaderNodeBsdfPrincipled"); capb.inputs["Base Color"].default_value = (1.0, 0.28, 0.02, 1)
     capb.inputs["Roughness"].default_value = 0.3; capb.inputs["Coat Weight"].default_value = 0.6

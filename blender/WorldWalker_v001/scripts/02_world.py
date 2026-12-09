@@ -220,9 +220,9 @@ def ground_mat(name, c1, c2, scale=3.0, rough=0.9, bump=0.35, c3=None, site=None
     return m
 
 # ---- CHILE: windswept Patagonian gravel and tussock, the Andes on the west (-X)
-G_CHILE = site_disc("Ground_Chile", "CHILE", 10.0, ground_mat("M_Chile", (0.42, 0.24, 0.10), (0.62, 0.42, 0.20), c3=(0.30, 0.36, 0.10), site="CHILE", rad=10.0))
+G_CHILE = site_disc("Ground_Chile", "CHILE", 10.0, ground_mat("M_Chile", (0.36, 0.30, 0.12), (0.50, 0.40, 0.18), c3=(0.26, 0.36, 0.10), site="CHILE", rad=10.0, fade=0.55))
 # ---- JUNGLE: leaf litter
-G_JUNG = site_disc("Ground_Jungle", "JUNGLE", 10.0, ground_mat("M_Jungle", (0.05, 0.16, 0.03), (0.22, 0.13, 0.04), c3=(0.10, 0.32, 0.04), site="JUNGLE", rad=10.0))
+G_JUNG = site_disc("Ground_Jungle", "JUNGLE", 10.0, ground_mat("M_Jungle", (0.05, 0.16, 0.03), (0.22, 0.13, 0.04), c3=(0.10, 0.32, 0.04), site="JUNGLE", rad=10.0, fade=0.5))
 # ---- BERING: tundra shore with snow (y > -2.5); the sea (y < -2.5) is the frozen-sea water under the floes
 G_BER = site_disc("Ground_Bering", "BERING", 13.0, ground_mat("M_Tundra", (0.80, 0.86, 0.95), (0.45, 0.42, 0.40), c3=(0.95, 0.97, 1.0), site="BERING", rad=13.0, scale=2.0))
 # ---- EUROPE: green meadow
@@ -473,17 +473,17 @@ for k in range(26):
     place(o, "CHILE", x, y, -0.03, rnd.uniform(0, 360))
 m_mtn = bpy.data.materials.new("M_Andes"); nt, out = nodes(m_mtn)
 at_ = N(nt, "ShaderNodeAttribute"); at_.attribute_name = "hgt"
-mrh = N(nt, "ShaderNodeMapRange"); mrh.inputs[1].default_value = 2.0; mrh.inputs[2].default_value = 2.4; lk(nt, at_.outputs["Fac"], mrh.inputs[0])
+mrh = N(nt, "ShaderNodeMapRange"); mrh.inputs[1].default_value = 1.75; mrh.inputs[2].default_value = 2.0; lk(nt, at_.outputs["Fac"], mrh.inputs[0])
 tcm = N(nt, "ShaderNodeTexCoord"); nzm = N(nt, "ShaderNodeTexNoise"); nzm.inputs["Scale"].default_value = 3.0; lk(nt, tcm.outputs["Object"], nzm.inputs["Vector"])
-rockc = mixc(nt, nzm.outputs["Fac"], (0.30, 0.22, 0.18), (0.48, 0.36, 0.28))
+rockc = mixc(nt, nzm.outputs["Fac"], (0.28, 0.30, 0.14), (0.46, 0.34, 0.24))
 cm_ = mixc(nt, mrh.outputs[0], rockc, (0.93, 0.96, 1.0))
 pmn = N(nt, "ShaderNodeBsdfPrincipled"); pmn.inputs["Roughness"].default_value = 0.8; lk(nt, cm_, pmn.inputs["Base Color"]); lk(nt, pmn.outputs[0], out.inputs["Surface"])
 bm = bmesh.new(); gx, gy = 34, 60; vid = {}; hl = bm.verts.layers.float.new("hgt")
 for i in range(gx + 1):
     for j in range(gy + 1):
-        x = -17.0 + 9.0 * i / gx; y = -10.0 + 26.0 * j / gy
-        ridge = max(0.0, 1.0 - abs(x + 12.5) / 4.5)
-        hgt = ridge ** 1.4 * (2.6 + 1.6 * noise.noise(Vector((0.0, y * 0.18, 0.3)))) + 0.5 * ridge * noise.noise(Vector((x * 0.7, y * 0.7, 1.1)))
+        x = -7.5 + 6.0 * i / gx; y = -10.0 + 26.0 * j / gy
+        ridge = max(0.0, 1.0 - abs(x + 4.4) / 2.6) * min(1.0, max(0.0, (y + 10.0) / 5.0), max(0.0, (16.0 - y) / 5.0))
+        hgt = ridge ** 1.4 * (1.8 + 0.9 * noise.noise(Vector((0.0, y * 0.18, 0.3)))) + 0.5 * ridge * noise.noise(Vector((x * 0.7, y * 0.7, 1.1)))
         hgt = max(-0.3, hgt - 0.25)
         v = bm.verts.new(L("CHILE", x, y, hgt)); vid[(i, j)] = v; v[hl] = hgt
 for i in range(gx):
@@ -500,8 +500,8 @@ pd = N(nt, "ShaderNodeBsdfPrincipled"); pd.inputs["Base Color"].default_value = 
 trd = N(nt, "ShaderNodeBsdfTransparent"); md = N(nt, "ShaderNodeMixShader"); md.inputs[0].default_value = 0.0; md.name = "DustAlpha"
 lk(nt, trd.outputs[0], md.inputs[1]); lk(nt, pd.outputs[0], md.inputs[2]); lk(nt, md.outputs[0], out.inputs["Surface"])
 DUST = []
-for k in range(14):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.06); o = bpy.context.active_object; o.name = "Dust_%02d" % k
+for k in range(26):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.028); o = bpy.context.active_object; o.name = "Dust_%02d" % k
     o.data.materials.append(m_dust); bpy.ops.object.shade_smooth(); DUST.append(o)
 m_ring = bpy.data.materials.new("M_StompRing"); nt, out = nodes(m_ring)
 pr = N(nt, "ShaderNodeEmission"); pr.inputs["Color"].default_value = (1.0, 0.08, 0.03, 1); pr.inputs["Strength"].default_value = 6.0

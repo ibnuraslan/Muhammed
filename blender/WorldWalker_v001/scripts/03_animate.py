@@ -73,10 +73,15 @@ def attach_rucksack(n):
         # on the outer panel (+Y at rest), upright, facing +Y
         zc = sh.z - 0.56 + 0.92 * 0.62 * 0.5
         ymax = max((bp.matrix_world @ v.co).y for v in bp.data.vertices if abs((bp.matrix_world @ v.co).z - zc) < 0.08 and abs((bp.matrix_world @ v.co).x) < 0.06)
-        lg.matrix_world = Matrix.Translation((0, ymax + 0.006, zc + 0.02)) @ Matrix.Rotation(math.radians(-90), 4, 'X') @ Matrix.Rotation(math.pi, 4, 'Y') @ Matrix.Rotation(math.pi, 4, 'Z')
+        Mr = Matrix(((-1, 0, 0), (0, 0, 1), (0, 1, 0))).transposed().to_4x4() if False else Matrix(((-1, 0, 0, 0), (0, 0, 1, ymax + 0.006), (0, 1, 0, zc + 0.02), (0, 0, 0, 1)))
+        lg.matrix_world = Mr
         cl = lg.constraints.new('CHILD_OF'); cl.target = r; cl.subtarget = "spine03"; cl.inverse_matrix = c.inverse_matrix.copy()
     return bp, lg
 RUCK = {}
+for _n in ("Rucksack_src",):
+    O[_n].hide_render = True; O[_n].hide_viewport = True
+for _n in ("MiniPine", "MiniBroad"):
+    O[_n].location = (0, 0, -3000)
 for n in ("WalkA", "WalkB", "WalkC"):
     RUCK[n] = attach_rucksack(n)
 
@@ -118,10 +123,10 @@ F1 = {}
 F1["stomp"] = 14
 WA_CH = [(1, (0.0, -0.32)), (14, (0.0, -0.05)), (60, (0.0, 0.55)), (330, (0.0, 6.3))]
 # --- B2 Jungle
-J0 = Fb(2, -0.55); J1 = Fb(3, 0.35)
+J0 = Fb(2, -0.55); J1 = B[3][0] - 10
 CHOP1 = Fb(2, 0.85); CHOP2 = Fb(2, 2.35)
 # --- B3/B4 Bering
-BER0 = Fb(3, -0.9)
+BER0 = B[3][0] + 40
 TAKEOFF = Fb(3, 2.25); LAND = TAKEOFF + 26
 GRAB = Fb(4, 2.15)
 BOOM_DOWN = (Fb(4, 1.25), Fb(4, 1.65))
@@ -130,7 +135,7 @@ HG_FALL = (Fb(5, 1.5), Fb(5, 1.95))
 # --- B6 return
 C_IN0 = Fb(6, 0.0); C_STEP = Fb(6, 4.6); C_OFF = Fb(6, 5.3)
 # --- B7 swim
-S0 = Fb(7, -0.6)
+S0 = B[7][0] + 50
 # --- B9 Europe
 E0 = Fb(9, -1.1); E_STEP = Fb(9, 1.9)
 log("schedule", "J", J0, J1, "chops", CHOP1, CHOP2, "takeoff", TAKEOFF, LAND, "grab", GRAB, "lead", LEAD0, LEAD1, "C", C_IN0, C_STEP, C_OFF, "S0", S0, "E", E0, E_STEP)
@@ -408,7 +413,7 @@ for f, e in ((C_STEP, 5.0), (C_STEP + 5, 16.0), (C_STEP + 30, 3.0)):
 HS_, CS_ = HUM["WalkS"], CTRL["WalkS"]; RS = O["WalkS"]
 S_END = B[8][0] + 330
 SW_SPEED = 0.85 / 60.0
-SY0 = -6.5
+SY0 = -3.2
 def sy(f): return SY0 + (f - S0) * SW_SPEED
 PER = 84.0
 def body_rot(yaw, flex, side):
@@ -416,12 +421,12 @@ def body_rot(yaw, flex, side):
 for f in range(S0, S_END + 1, 2):
     ph = ((f - S0) / PER) % 1.0
     y = sy(f); roll = 28 * math.sin(2 * math.pi * ph)
-    HS_.key_root(f, Vector((0.0, y, drop(0, y) - 0.10 + 0.015 * math.sin(4 * math.pi * ph))), yaw=180, flex=84, side=roll)
+    HS_.key_root(f, Vector((0.0, y, drop(0, y) + 0.03 + 0.015 * math.sin(4 * math.pi * ph))), yaw=180, flex=84, side=roll)
     key_spine(CS_, f, flex=-6.0, twist=-roll * 0.35)
     # breathe to the right (+X, toward the boat and the camera) every second stroke cycle
     cyc = (f - S0) / PER; bph = (cyc % 2.0)
     br = math.sin(math.pi * min(1.0, max(0.0, (bph - 0.25) / 0.6))) if 0.25 < bph < 0.85 else 0.0
-    key_head(CS_, f, yaw=-75 * br, pitch=-38 + 10 * br)
+    key_head(CS_, f, yaw=-75 * br, pitch=-48 + 12 * br)
     key_face(CS_.o, f, jaw=0.35 * br) if f % 6 == 0 else None
 fs(S0)
 def swim_hand(f):
@@ -462,13 +467,18 @@ bxs = [(BOAT.matrix_world @ v.co) for v in BOAT.data.vertices]
 bminx = min(v.x for v in bxs); bmaxz = max(v.z for v in bxs)
 BOAT_X = 2.5
 LOGO_B.parent = BOAT; LOGO_B.matrix_parent_inverse = Matrix.Identity(4)
-LOGO_B.matrix_basis = Matrix.Translation((bminx - 0.012, 0.15, 0.42)) @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Rotation(math.radians(-90), 4, 'Y')
+LOGO_B.matrix_basis = Matrix.Translation((bminx - 0.012, 0.15, 0.36)) @ Matrix.Scale(0.62, 4) @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Rotation(math.radians(-90), 4, 'Y')
 for f in range(S0, S_END + 1, 6):
     y = sy(f) + 0.9
     BOAT.matrix_world = Matrix.Translation((BOAT_X, y, drop(BOAT_X, y) - 0.12 + 0.05 * math.sin(f / 23.0))) @ Matrix.Rotation(math.radians(2.5 * math.sin(f / 31.0)), 4, 'Y') @ Matrix.Rotation(math.radians(1.5 * math.sin(f / 17.0)), 4, 'X')
     BOAT.keyframe_insert("location", frame=f); BOAT.keyframe_insert("rotation_euler", frame=f)
 vis(BOAT, 0, False); vis(BOAT, S0 - 30, True); vis(BOAT, S_END, False)
 vis(LOGO_B, 0, False); vis(LOGO_B, S0 - 30, True); vis(LOGO_B, S_END, False)
+uwl = bpy.data.lights.new("UnderwaterFill", 'POINT'); uwl.energy = 60.0; uwl.color = (0.6, 0.9, 1.0); uwl.shadow_soft_size = 1.0
+UWL = bpy.data.objects.new("UnderwaterFill", uwl); sc.collection.objects.link(UWL)
+for f in range(S0, S_END + 1, 10):
+    UWL.location = (0.6, sy(f) - 0.4, drop(0, sy(f)) - 1.2); UWL.keyframe_insert("location", frame=f)
+vis(UWL, 0, False); vis(UWL, S0 + 100, True); vis(UWL, S0 + 300, False)
 WS = O["WaveSpace"]; wb = WS.matrix_basis.copy()
 for f in (0, END):
     WS.matrix_basis = wb @ Matrix.Translation((0.45 * f / 60.0, 0.2 * f / 60.0, 0)); WS.keyframe_insert("location", frame=f)
@@ -476,6 +486,7 @@ set_interp(WS, 'LINEAR')
 
 # ================================================================== WalkC in Europe: the last stretch home
 GZ_OFF["v"] = 0.0
+rig_vis("WalkC", E0 - 40, True); vis(RUCK["WalkC"][0], E0 - 40, True)
 for f in range(E0, E_STEP + 1, 10):
     br = math.sin(2 * math.pi * (f - E0) / 150.0)
     stand(HC_, CC_, f, Vector((0.0, -0.5, drop(0, -0.5))), 180, flex=3.0 + 1.5 * br)
@@ -501,7 +512,7 @@ for f, s_, a_ in ((0, 0.05, 0.0), (F1["stomp"], 0.08, 1.0), (F1["stomp"] + 12, 0
     RA.inputs[0].default_value = a_; RA.inputs[0].keyframe_insert("default_value", frame=f)
 vis(RING, 0, True); vis(RING, F1["stomp"] + 42, False)
 DA = bpy.data.materials["M_Dust"].node_tree.nodes["DustAlpha"]
-for f, a_ in ((0, 0.0), (F1["stomp"], 0.9), (F1["stomp"] + 30, 0.5), (F1["stomp"] + 60, 0.0)):
+for f, a_ in ((0, 0.0), (F1["stomp"], 0.65), (F1["stomp"] + 30, 0.35), (F1["stomp"] + 60, 0.0)):
     DA.inputs[0].default_value = a_; DA.inputs[0].keyframe_insert("default_value", frame=f)
 for k in range(sc["DUST_N"]):
     d = O["Dust_%02d" % k]; rnd = random.Random(k); d.parent = WORLD
@@ -509,7 +520,7 @@ for k in range(sc["DUST_N"]):
     for df in range(0, 61, 4):
         t = df / 60.0; r_ = 0.12 + sp * (1 - math.exp(-3 * t)) * 0.6
         p = Vector((0.10 + r_ * math.cos(ang), -0.05 + r_ * math.sin(ang), 0.03 + 0.25 * (1 - math.exp(-4 * t)) * rnd.uniform(0.4, 1.0)))
-        d.matrix_basis = FR["CHILE"] @ Matrix.Translation((p.x, p.y, drop(p.x, p.y) + p.z)) @ Matrix.Scale(0.8 + 3.0 * t, 4)
+        d.matrix_basis = FR["CHILE"] @ Matrix.Translation((p.x, p.y, drop(p.x, p.y) + p.z)) @ Matrix.Scale(0.7 + 2.2 * t, 4)
         d.keyframe_insert("location", frame=F1["stomp"] + df); d.keyframe_insert("scale", frame=F1["stomp"] + df)
     vis(d, 0, False); vis(d, F1["stomp"], True); vis(d, F1["stomp"] + 62, False)
 
@@ -558,7 +569,7 @@ ROUTE_PTS, RARC_, _ = route_points(lift=0.035)
 
 # ================================================================== WORLD: which site sits at the Blender origin
 SEG = [("CHILE", 1), ("JUNGLE", None), ("BERING", None), ("CASPIAN", None), ("EUROPE", None)]
-TRANS = [("CHILE", "JUNGLE", Fb(1, 4.2), Fb(1, 5.6)), ("JUNGLE", "BERING", J1 + 8, BER0 - 32), ("BERING", "CASPIAN", B[7][0] + 14, S0 - 32),
+TRANS = [("CHILE", "JUNGLE", Fb(1, 4.2), Fb(1, 5.6)), ("JUNGLE", "BERING", J1 + 8, BER0 - 12), ("BERING", "CASPIAN", B[7][0] + 14, S0 - 12),
          ("CASPIAN", "EUROPE", S_END + 4, E0 - 42)]
 log("TRANS", TRANS)
 def world_mat(site): return FR[site].inverted()
@@ -580,6 +591,7 @@ set_interp(WORLD, 'LINEAR')
 sc["TRANS"] = [list(t[2:]) for t in TRANS]
 
 exec(open(HERE + "/04_camera.py").read())
+exec(open(HERE + "/05_polish.py").read())
 
 # ================================================================== VO + save
 if VO:
