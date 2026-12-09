@@ -28,8 +28,15 @@ def burst(tag_, f0, n, spawn, vel, life, m, r, grav=-1.5, drag=0.97, step=3):
         set_interp(o, 'LINEAR')
 # ---- gavel impact: wood dust (frame 10), at the block top facing the camera
 BT = Vector((X0 - 0.42, 1.10, DESK_Z + 0.036))
-burst("Dust", 10, 26, lambda i: BT + Vector((rng.uniform(-0.05, 0.05), rng.uniform(-0.05, 0.03), 0.0)),
+burst("Dust", -1, 26, lambda i: BT + Vector((rng.uniform(-0.05, 0.05), rng.uniform(-0.05, 0.03), 0.0)),
       lambda i: Vector((rng.uniform(-0.25, 0.25), rng.uniform(-0.35, 0.05), rng.uniform(0.15, 0.45))), 34, dust_m, 0.0022, grav=-4.0, drag=0.94, step=2)
+burst("Chip", -1, 9, lambda i: BT + Vector((rng.uniform(-0.04, 0.04), rng.uniform(-0.05, 0.0), 0.002)),
+      lambda i: Vector((rng.uniform(-0.4, 0.4), rng.uniform(-0.5, -0.1), rng.uniform(0.4, 0.8))), 40, dust_m, 0.0045, grav=-6.0, drag=0.96, step=2)
+# ink spray as the SURPRISE stamp slams (small red droplets thrown off the card face)
+ink_m2 = mat("M_InkDrop", (0.75, 0.0, 0.02), rough=0.3, emit=((1.0, 0.02, 0.02), 0.5))
+WEDM = card_world("WED")
+burst("Ink", ST, 22, lambda i: WEDM @ Vector((rng.uniform(-0.12, 0.12), -0.01, rng.uniform(-0.06, 0.02))),
+      lambda i: (WEDM.to_3x3() @ Vector((rng.uniform(-0.9, 0.9), -rng.uniform(0.1, 0.35), rng.uniform(-0.5, 0.7)))), 22, ink_m2, 0.0035, grav=-3.0, drag=0.9, step=2)
 # ---- embers off each burning card (they drift up and out into the room, +X)
 def card_point(d, u, v):
     M = card_world(d); return M @ Vector(((u - 0.5) * CW_, -0.01, (v - 0.5) * CH_))

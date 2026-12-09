@@ -90,7 +90,7 @@ def gavel_M(lift, ang):
     """lift: grip height above rest (m); ang: head raised about the grip (deg)"""
     p = G_REST + Vector((0.0, 0.0, lift))
     return Matrix.Translation(p) @ Matrix.Rotation(math.radians(-ang), 4, 'X') @ R_BASE
-GKEYS = [(1, 0.07, 36), (5, 0.05, 26), (9, 0.012, 4), (10, 0.0, 0), (13, 0.008, 6), (17, 0.0, 0), (60, 0.0, 0),
+GKEYS = [(-10, 0.07, 36), (-6, 0.05, 26), (-2, 0.012, 4), (-1, 0.0, 0), (3, 0.008, 6), (7, 0.0, 0), (60, 0.0, 0),
          (180, 0.0, 0), (200, 0.05, 20), (215, 0.0, 0), (230, 0.0, 0), (609, 0.0, 0)]
 # grip relation: gavel handle across the palm (wrap), head on the index side
 M_wrap = wrap_rel(JUDGE, "R", handle_local=Vector((0, 0, 0)))
@@ -237,6 +237,9 @@ DOOR.rotation_mode = 'XYZ'
 for f, a in ((1, 0), (BANG - 1, 0), (BANG, -4), (BANG + 5, -98), (BANG + 9, -92), (BANG + 13, -97), (BANG + 18, -95), (END, -95)):
     DOOR.rotation_euler = (0, 0, math.radians(a)); DOOR.keyframe_insert("rotation_euler", frame=f)
 set_interp(DOOR, 'LINEAR')
+corl = O["COR_Light"].data; e0 = corl.energy
+for f, e in ((1, e0), (BANG, e0), (BANG + 3, 1400.0), (BANG + 12, 700.0), (BANG + 40, 450.0), (END, 450.0)):
+    corl.energy = e; corl.keyframe_insert("energy", frame=f)
 UP0 = BANG + 6
 p_recline(UP0); hands_relaxed_recline(UP0)
 p_seated(UP0 + 14, flex=-4); key_spine(PC, UP0 + 14, flex=-6)

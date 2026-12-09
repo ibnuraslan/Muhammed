@@ -204,7 +204,7 @@ def text_mesh(body, size, loc_z, y, flip=False):
     cu = bpy.data.curves.new("txt", 'FONT'); cu.body = body; cu.font = FONT; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
     cu.extrude = 0.0008
     o = bpy.data.objects.new("txt", cu); sc.collection.objects.link(o)
-    o.rotation_euler = (math.radians(90), 0, math.radians(180) if flip else 0); o.location = (0, y, loc_z)
+    o.rotation_euler = (math.radians(-90) if flip else math.radians(90), 0, 0); o.location = (0, y, loc_z)   # back '?' authored upside-down: reads upright after the X flip
     bpy.context.view_layer.objects.active = o; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True)
     bpy.ops.object.convert(target='MESH'); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     return o
