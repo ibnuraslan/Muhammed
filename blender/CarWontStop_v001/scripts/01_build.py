@@ -197,10 +197,13 @@ bb = [sw.matrix_world @ Vector(c) for c in sw.bound_box]; swc = sum(bb, Vector()
 sc["WHEEL_C"] = tuple(swc); print("STEERING", swc, sw.dimensions)
 # re-pivot the steering wheel at its own centre so it can be turned (keyed in stage B)
 sw.data.transform(Matrix.Translation(-swc)); sw.location = swc; sw.name = "SteeringWheel"
+bm_ = bmesh.new(); bm_.from_mesh(interior.data)
+kill = [v for v in bm_.verts if abs(v.co.x) < 0.22 and 0.20 < v.co.y < 0.60 and 1.18 < v.co.z < 1.43]
+bmesh.ops.delete(bm_, geom=kill, context='VERTS'); bm_.to_mesh(interior.data); bm_.free(); print("MIRROR verts removed", len(kill))
 dash = [o for o in parts if "Dashboard" in o.name][0]; dash.name = "Dashboard"
 
 # ---- speedometer (generic dial texture) in the cluster behind the wheel, a needle keyed in stage B
-SPD_C = Vector((-0.06, 0.66, 0.985))
+SPD_C = Vector((0.05, 0.66, 0.985))
 bpy.ops.mesh.primitive_circle_add(vertices=48, radius=0.075, fill_type='NGON', location=SPD_C, rotation=(math.radians(60), 0, 0))
 dial = bpy.context.active_object; dial.name = "SpeedoDial"; to_col(dial, C_CAR); dial.parent = CAR
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.uv.cube_project(); bpy.ops.object.mode_set(mode='OBJECT')
@@ -251,7 +254,7 @@ bpy.ops.mesh.primitive_plane_add(size=1); scr = bpy.context.active_object; scr.n
 scr.scale = (0.062, 0.135, 1); bpy.ops.object.transform_apply(scale=True); scr.location = (0, 0, 0.0047)
 scr.data.materials.append(emis("M_PhoneScreen", (0.55, 0.8, 1.0), 2.5)); scr.parent = ph
 bpy.ops.object.light_add(type='AREA', location=(0, 0, 0.03)); pl = bpy.context.active_object; pl.name = "L_PhoneGlow"
-pl.data.energy = 0.3; pl.data.color = (0.55, 0.78, 1.0); pl.data.size = 0.08; pl.parent = ph; pl.rotation_euler = (math.pi, 0, 0)
+pl.data.energy = 0.15; pl.data.color = (0.55, 0.78, 1.0); pl.data.size = 0.08; pl.parent = ph; pl.rotation_euler = (math.pi, 0, 0)
 for o_ in (ph, scr, pl): to_col(o_, C_CAR)
 
 # headlight beams + interior fill (soft, cool, keeps the faces readable at night)
@@ -274,7 +277,7 @@ for nm, loc, tgt, e_, c_ in (("RimMark", (-0.78, -0.30, 1.40), (-0.37, 0.05, 1.1
                              ("RimDaug", (-0.55, -1.25, 1.38), (-0.04, -0.62, 1.12), 8, (0.45, 0.7, 1.0)),
                              ("RimBro", (0.78, -1.20, 1.38), (0.42, -0.62, 1.18), 8, (0.45, 0.7, 1.0)),
                              ("KeyFront", (0.0, 0.62, 1.05), (0.0, 0.0, 1.18), 6, (1.0, 0.78, 0.6)),
-                             ("KeyRear", (0.15, -0.10, 1.40), (0.2, -0.62, 1.12), 4, (1.0, 0.8, 0.65)),
+                             ("KeyRear", (0.15, -0.10, 1.40), (0.2, -0.62, 1.12), 2, (1.0, 0.8, 0.65)),
                              ("FootwellLight", (-0.12, 0.62, 0.70), (-0.33, 0.83, 0.45), 4, (1.0, 0.85, 0.7))):
     bpy.ops.object.light_add(type='AREA', location=loc); L = bpy.context.active_object; L.name = "L_" + nm
     L.data.energy = e_; L.data.size = 0.12; L.data.color = c_
