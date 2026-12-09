@@ -193,7 +193,7 @@ for i, (nm, pts) in enumerate(PASS.items()):
     t.data.materials.append(M_WALL); cutters.append(t)
 for i, (nm, (c, r)) in enumerate(CHAMBERS.items()):
     b = blob("CUT_" + nm, c, r, seed=7 + i); b.data.materials.append(M_WALL); cutters.append(b)
-BACK = box_obj("ROCK_Back", -5.0, 12.0, 0.0, 4.5, -11.5, 0.0); BACK.data.materials.append(M_STRATA)
+BACK = box_obj("ROCK_Back", -5.0, 12.0, 0.0, 4.5, -16.0, 0.0); BACK.data.materials.append(M_STRATA)
 FRONT = box_obj("ROCK_Front", -1.2, 7.6, -2.5, 0.0, -6.2, -0.7); FRONT.data.materials.append(M_STRATA)
 CUTALL = cutters[0].copy(); CUTALL.data = cutters[0].data.copy(); CUTALL.name = "CUT_ALL"; C_SET.objects.link(CUTALL)
 for c in cutters[1:]:
@@ -236,7 +236,7 @@ _nt.links.new(_d.outputs["Color"], _hs.inputs["Color"]); _nt.links.new(_hs.outpu
 _p.inputs["Roughness"].default_value = 0.85
 
 # ================================================================== entrance: concrete plug (grows in 02), chute, plaque on a boulder
-M_CONC = mat("M_Concrete", (0.52, 0.50, 0.47), rough=0.75)
+M_CONC = mat("M_Concrete", (0.30, 0.29, 0.28), rough=0.75)
 _nt = M_CONC.node_tree; _p = _nt.nodes["Principled BSDF"]
 _nz = _nt.nodes.new("ShaderNodeTexNoise"); _nz.inputs["Scale"].default_value = 40.0
 _bp = _nt.nodes.new("ShaderNodeBump"); _bp.inputs["Strength"].default_value = 0.25
@@ -275,7 +275,7 @@ for s_ in (-1, 1):
 bm = bmesh.new()
 res = 0.25; X0, X1, Y0, Y1 = -5.0, 12.0, 0.0, 14.0
 nx, ny = int((X1 - X0) / res), int((Y1 - Y0) / res)
-grid = [[bm.verts.new((X0 + i * res, Y0 + j * res, 0.0)) for j in range(ny + 1)] for i in range(nx + 1)]
+grid = [[bm.verts.new((X0 + i * res, Y0 + j * res, 0.008)) for j in range(ny + 1)] for i in range(nx + 1)]
 for i in range(nx):
     for j in range(ny):
         q = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
@@ -520,6 +520,7 @@ LOOP.location = _an + Vector((0, 0.01, 0.05)); LOOP.scale = (1.0, 0.9, 1.0); par
 # equipment case with the logo (on the pocket floor, logo face toward the open cut, -Y)
 M_CASE = mat("M_Case", (0.03, 0.10, 0.30), rough=0.35, coat=0.3)
 CASE = box("CASE", (0.56, 0.26, 0.34), (5.42, 0.42, -5.08 + 0.17), M_CASE, bevel=0.025)
+CASE.data.transform(Matrix.Translation(-Vector((5.42, 0.42, -4.91)))); CASE.location = (5.42, 0.42, -4.91)
 for k_, dx in enumerate((-0.2, 0.2)):
     lt = box("CASE_Latch%d" % k_, (0.05, 0.02, 0.04), (5.42 + dx, 0.42 - 0.135, -5.08 + 0.30), M_STEEL, bevel=0.004); par(lt, CASE)
 hd = box("CASE_Handle", (0.18, 0.03, 0.025), (5.42, 0.42, -5.08 + 0.355), M_BLACK, bevel=0.008); par(hd, CASE)
@@ -583,9 +584,9 @@ for n in list(nt.nodes):
     if n.type == 'BSDF_PRINCIPLED': nt.nodes.remove(n)
 tr = nt.nodes.new("ShaderNodeBsdfTransparent"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.85, 0.9, 1.0, 1)
 em.inputs["Strength"].default_value = 0.6; lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.6
-mx = nt.nodes.new("ShaderNodeMixShader"); vm = nt.nodes.new("ShaderNodeMath"); vm.operation = 'MULTIPLY'; vm.inputs[1].default_value = 0.35
+mx = nt.nodes.new("ShaderNodeMixShader"); vm = nt.nodes.new("ShaderNodeMath"); vm.operation = "MULTIPLY"; vm.inputs[1].default_value = 0.16
 nt.links.new(lw.outputs["Facing"], vm.inputs[0])
-inv = nt.nodes.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 0.35; nt.links.new(vm.outputs[0], inv.inputs[1])
+inv = nt.nodes.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 0.16; nt.links.new(vm.outputs[0], inv.inputs[1])
 nt.links.new(inv.outputs[0], mx.inputs["Fac"]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
 nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
 for k in range(4):
@@ -593,6 +594,17 @@ for k in range(4):
     o = bpy.context.active_object; o.name = "FX_Breath%d" % k; o.data.materials.append(M_FOG); to_col(o, C_FX)
     for v in o.data.vertices: v.co += v.co.normalized() * 0.012 * noise.noise(v.co * 40)
 
+# a dark backdrop far out on the open side: when the front rock opens the camera sees night, not sky
+bpy.ops.mesh.primitive_plane_add(size=200, location=(0, -30, 0), rotation=(math.radians(90), 0, 0))
+BD = bpy.context.active_object; BD.name = "BACKDROP_Void"
+_mv = bpy.data.materials.new("M_Void"); _mv.use_nodes = True; _nt = _mv.node_tree
+for _n in list(_nt.nodes):
+    if _n.type == 'BSDF_PRINCIPLED': _nt.nodes.remove(_n)
+_em = _nt.nodes.new("ShaderNodeEmission"); _em.inputs["Color"].default_value = (0.006, 0.009, 0.025, 1); _em.inputs["Strength"].default_value = 1.0
+_nt.links.new(_em.outputs[0], _nt.nodes["Material Output"].inputs["Surface"])
+BD.data.materials.append(_mv); to_col(BD, C_SET)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -101.5, 6.0))
+LID = bpy.context.active_object; LID.name = "BACKDROP_Lid"; LID.scale = (200, 197, 1); LID.data.materials.append(bpy.data.materials["M_Void"]); to_col(LID, C_SET)
 # ================================================================== lights + world + render settings
 def light(name, kind, energy, loc, rot=(0, 0, 0), size=1.0, color=(1, 1, 1)):
     L = bpy.data.lights.new(name, kind); L.energy = energy; L.color = color

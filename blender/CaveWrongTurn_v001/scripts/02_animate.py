@@ -253,7 +253,7 @@ for k in range(4):
 RB = {}
 def floor_pt(x, y, ztop=-4.2):
     h = cast((x, y, ztop), (0, 0, -1)); return h
-SEATS = {"Rescuer2": (6.02, 0.12), "Rescuer1": (5.42, 0.16)}
+SEATS = {"Rescuer2": (6.0, 0.06), "Rescuer1": (5.55, 0.48)}
 YAW = 68.0
 for rg in (R1, R2):
     H = Human(CTRL[rg.name]); RB[rg.name] = H
@@ -278,10 +278,10 @@ for rg in (R1, R2):
         # braced feet: IK feet planted ahead on the floor
         for s_ in "LR":
             sx = 1 if s_ == "L" else -1
-            fpt = floor_pt(fp.x + fwd.x * 0.62 + left.x * sx * 0.16, fp.y + fwd.y * 0.62 + left.y * sx * 0.16)
+            fpt = floor_pt(fp.x + fwd.x * 0.5 + left.x * sx * 0.16, fp.y + fwd.y * 0.5 + left.y * sx * 0.16)
             fz = fpt.z if fpt else fp.z
             a_ = H.ankle[s_]
-            tgt = Vector((fp.x + fwd.x * 0.62 + left.x * sx * 0.16, fp.y + fwd.y * 0.62 + left.y * sx * 0.16, fz + a_.z))
+            tgt = Vector((fp.x + fwd.x * 0.5 + left.x * sx * 0.16, fp.y + fwd.y * 0.5 + left.y * sx * 0.16, fz + a_.z))
             M = Matrix.Translation(tgt) @ Matrix.Rotation(R_(YAW), 4, 'Z') @ Matrix.Rotation(R_(-15), 4, 'X') @ Matrix.Translation(-a_) @ rr.rest("IK_foot." + s_)
             rr.key_world("IK_foot." + s_, f, M)
             key_pole(rr, "Pole_knee." + s_, f, tgt + Vector((0, 0, 0.7)) + left * sx * 0.25 - fwd * 0.1)
@@ -291,6 +291,12 @@ for rg in (R1, R2):
     for o in objs:
         vis(o, 1, False); vis(o, B["B8"] - 30, True); vis(o, B["B10"] + 40, False)
 
+# the chute only shows for the pour
+for o in [O["CHUTE"]] + [x for x in O if x.name.startswith("CHUTE_Side")]:
+    vis(o, 1, False); vis(o, B["B10"] + 20, True); vis(o, B["B11"] + 20, False)
+# the equipment case sits on the pocket floor at the left, logo toward the open side
+CASE = O["CASE"]; CASE.location = (5.0, 0.15, (floor_at(5.0, -4.3, 0.15) or -5.0) + 0.165); CASE.rotation_euler = (0, R_(12), 0)
+O["ROPE_Coil"].location = (5.24, 0.45, (floor_at(5.24, -4.3, 0.45) or -5.0) + 0.033)
 # ------------------------------------------------------------------ the rope line: ankle loop -> over the pulley -> through both rescuers' fists -> tail -> coil
 PUL = O["PULLEY"]; ROPE = O["ROPE"]; HANG = O["ANCHOR_Hanger"]
 WC = PUL.location.copy()
@@ -337,7 +343,6 @@ for o, z_end in ((PUL, fz + 0.06), (HANG, fz + 0.03)):
     o.rotation_euler = (0, R_(70), 0); o.keyframe_insert("rotation_euler", frame=F_FAIL + 18)
 # rope keys every 2 frames over B8-B10
 spl = ROPE.data.splines[0]; NRP = len(spl.bezier_points)
-coil = O["ROPE_Coil"].location
 def rope_points(f):
     sc.frame_set(f)
     ank = O["ROPE_AnkleLoop"].matrix_world.translation.copy()
@@ -350,8 +355,10 @@ def rope_points(f):
         mid = ank.lerp(h2[0], 0.5) + Vector((0, 0, -0.15))
         w = [p.lerp(q, u) for p, q in zip([pc + Vector((0.045, 0, -0.005)), pc + Vector((0, 0, 0.047)), pc + Vector((-0.045, 0, -0.005))],
                                           [ank.lerp(mid, 0.33), mid, mid.lerp(h2[0], 0.5)])]
+    coil = O["ROPE_Coil"].location
     tail = h1[1] + (h1[1] - h1[0]).normalized() * 0.35; tail.z = (floor_at(tail.x, -4.4) or tail.z) + 0.008
     return [ank + Vector((0, -0.01, 0.07))] + w + [h2[0], h2[1], h1[0], h1[1], tail, coil + Vector((0.12, 0, 0.03))]
+for bp in spl.bezier_points: bp.handle_left_type = bp.handle_right_type = 'VECTOR'
 for f in range(B["B8"] - 30, B["B10"] + 62, 2):
     pts = rope_points(f)
     for i in range(NRP):
@@ -363,15 +370,13 @@ vis(O["ROPE_AnkleLoop"], 1, False); vis(O["ROPE_AnkleLoop"], B["B8"] - 30, True)
 for o in [O["CASE"]] + list(O["CASE"].children):
     vis(o, 1, False); vis(o, B["B8"] - 30, True); vis(o, B["B10"] + 40, False)
 
-# the chute only shows for the pour
-for o in [O["CHUTE"]] + [x for x in O if x.name.startswith("CHUTE_Side")]:
-    vis(o, 1, False); vis(o, B["B10"] + 20, True)
-# the equipment case sits on the pocket floor at the left, logo toward the open side
-CASE = O["CASE"]; CASE.location = (4.92, 0.30, (floor_at(4.92, -4.3, 0.3) or -5.05) + 0.17)
 # ================================================================== map, front half, concrete
-F_OPEN = B["B3"] + 64
-for o in (O["ROCK_Front"],):
-    vis(o, 1, True); vis(o, F_OPEN, False)
+F_OPEN = B["B3"] + 14
+FR = O["ROCK_Front"]
+for f, y in ((1, 0.0), (F_OPEN - 2, 0.0), (F_OPEN + 8, -0.35), (F_OPEN + 26, -4.5)):
+    FR.location = (0, y, 0); FR.keyframe_insert("location", frame=f)
+set_interp(FR, 'BEZIER')
+vis(FR, 1, True); vis(FR, F_OPEN + 40, False)
 BEL = O["MAP_Belief"].data; REAL = O["MAP_Real"].data
 def key_bev(cd, f, v):
     cd.bevel_factor_end = v; cd.keyframe_insert("bevel_factor_end", frame=f)
@@ -410,7 +415,7 @@ CAM = bpy.data.objects.new("CAM_Film", bpy.data.cameras.new("CAM_Film")); sc.col
 CAM.data.sensor_fit = 'AUTO'; CAM.data.clip_start = 0.02; CAM.data.clip_end = 200
 fill = bpy.data.objects.new("L_CamFill", bpy.data.lights.new("L_CamFill", 'POINT')); sc.collection.objects.link(fill)
 fill.data.energy = 3.0; fill.data.color = (1.0, 0.85, 0.72); fill.data.shadow_soft_size = 0.3; fill.parent = CAM; fill.location = (0.15, 0.25, 0.05)
-for f, e in ((1, 6.0), (F_OPEN, 6.0), (F_OPEN + 60, 0.0), (B["B6"] - 30, 0.0), (B["B6"], 4.0), (B["B10"], 4.0), (B["B10"] + 80, 0.0)):
+for f, e in ((1, 6.0), (250, 6.0), (330, 10.0), (470, 10.0), (520, 6.0), (F_OPEN, 6.0), (F_OPEN + 60, 0.0), (B["B6"] - 30, 0.0), (B["B6"], 4.0), (B["B10"], 4.0), (B["B10"] + 80, 0.0)):
     fill.data.energy = e; fill.data.keyframe_insert("energy", frame=f)
 
 # ================================================================== CAMERA: one continuous move
@@ -420,17 +425,17 @@ def head_w(f, off=(0, 0, 0)): return bone_w(CAV, "head", f, off)
 CK = []      # (frame, cam location, target, lens)
 def K(f, loc, tgt, lens): CK.append((f, Vector(loc), Vector(tgt), lens))
 f_ = 1;      h = head_w(f_); t = tan_at(s_pelvis(f_) + 0.8); n = up_of(t)
-K(1, h + t * 0.55 + n * 0.16 + Vector((0, -0.04, 0)), h + n * 0.03, 20)
+K(1, h + t * 0.50 + n * 0.05 + Vector((0, -0.10, 0)), h + n * 0.02, 20)
 h = head_w(150); t = tan_at(s_pelvis(150) + 0.8); n = up_of(t)
-K(150, h + t * 0.50 + n * 0.17 + Vector((0, -0.10, 0)), h, 20)
+K(150, h + t * 0.46 + n * 0.08 + Vector((0, -0.14, 0)), h, 20)
 h = head_w(300); t = tan_at(s_pelvis(300) + 0.8); n = up_of(t)
 K(300, h + t * 0.45 + n * 0.17 + Vector((0, 0.06, 0)), h - t * 0.6, 18)                       # over his helmet, looking along his squeezed back
 sp = s_pelvis(420) + 1.5; K(420, fl(sp) + up_of(tan_at(sp)) * 0.32, fl(sp + 1.0) + up_of(tan_at(sp + 1.0)) * 0.2, 18)   # flies on down the tunnel he trusts
 h = head_w(B["B2"] + 40); t = tan_at(s_pelvis(B["B2"]) + 0.8); n = up_of(t)
 K(B["B2"] + 20, h + t * 0.65 + n * 0.10 + Vector((0, -0.18, 0)), h, 18)                        # whips back to his face
-K(B["B2"] + 120, h + t * 0.36 + n * 0.0 + Vector((0, -0.26, 0)), h - t * 0.25, 18)             # shoulders jammed between the walls
+K(B["B2"] + 120, h + t * 0.40 + n * 0.09 + Vector((0, -0.2, 0)), h - t * 0.2, 18)             # shoulders jammed between the walls
 h = head_w(F_OPEN); t = tan_at(s_pelvis(F_OPEN) + 0.8); n = up_of(t)
-K(F_OPEN, Vector((h.x + t.x * 0.16, -0.37, h.z + t.z * 0.16 + 0.05)), Vector((h.x - t.x * 0.04, 0.3, h.z - t.z * 0.04)), 18)   # profile, looking +Y: front half opens here
+K(F_OPEN, h + t * 0.40 + n * 0.06 + Vector((0, -0.10, 0)), h, 20)     # tight on his face: the front rock opens behind the edges (all dark)   # profile, looking +Y: front half opens here
 K(F_OPEN + 60, Vector((h.x, -2.2, h.z + 0.1)), Vector((h.x, 0.3, h.z - 0.05)), 24)
 K(B["B3"] + 300, Vector((3.0, -12.5, -3.0)), Vector((3.0, 0.3, -3.2)), 30)                      # the map: whole cave, his route
 K(B["B4"] - 10, Vector((3.3, -14.0, -3.0)), Vector((3.3, 0.3, -3.3)), 30)
@@ -445,12 +450,15 @@ hs = head_w(F_STUCK)
 K(F_TIP, Vector((6.4, -1.6, -5.0)), Vector((6.6, 0.3, -5.5)), 24)
 K(F_STUCK + 10, Vector((hs.x - 0.05, -0.95, hs.z + 0.05)), Vector((hs.x, 0.3, hs.z + 0.15)), 26)  # his upside-down face
 K(B["B8"] - 5, Vector((6.75, -1.25, -5.2)), Vector((6.72, 0.3, -5.0)), 26)                        # up his body to the kicking feet
-K(B["B8"] + 80, Vector((5.85, -2.7, -4.6)), Vector((5.85, 0.3, -4.75)), 24)                       # the pocket: rescuers, rope, pulley, case
+K(B["B8"] + 25, Vector((5.15, -1.55, -4.72)), Vector((5.3, 0.3, -4.88)), 26)      # logo case large, rescuers hauling beside it
+K(B["B8"] + 115, Vector((5.38, -1.8, -4.62)), Vector((5.5, 0.3, -4.84)), 26)
+K(B["B8"] + 185, Vector((5.85, -2.7, -4.6)), Vector((5.85, 0.3, -4.75)), 24)                       # the pocket: rescuers, rope, pulley, case
 K(B["B9"] - 20, Vector((6.0, -2.5, -4.55)), Vector((6.0, 0.3, -4.7)), 24)
 K(B["B9"] + 60, Vector((6.3, -2.0, -4.75)), Vector((6.4, 0.3, -4.85)), 24)
 K(B["B10"] + 20, Vector((6.6, -1.6, -5.15)), Vector((6.72, 0.3, -5.3)), 26)                       # his boots slip down into the crack
 K(B["B10"] + 110, Vector((2.0, -4.2, -1.8)), Vector((1.0, 0.3, -1.2)), 26)                        # rising up the cut face
-K(B["B11"] - 10, Vector((1.0, -2.3, 0.55)), Vector((0.95, 0.6, 0.05)), 24)                          # the sealed shaft + the memorial stone
+K(B["B11"] - 60, Vector((0.7, -2.4, 0.35)), Vector((0.6, 0.5, -0.2)), 24)
+K(B["B11"] + 10, Vector((1.3, -1.25, 0.55)), Vector((1.35, 0.65, 0.3)), 24)                          # the sealed shaft + the memorial stone
 K(B["END"], Vector((3.2, -15.5, -2.9)), Vector((3.2, 0.3, -3.1)), 30)                                # pull back: sealed, him still inside
 CK.sort(key=lambda k: k[0])
 fx = pchip([(k[0], k[1].x) for k in CK]); fy = pchip([(k[0], k[1].y) for k in CK]); fz = pchip([(k[0], k[1].z) for k in CK])
