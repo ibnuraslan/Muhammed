@@ -330,7 +330,7 @@ for f in (1238, 1537):
     place_hand(SCI, "L", f, Vector((LX - 0.05, 0.30, 0.92)), Vector((0, 0, -1)), Vector((0.1, -1, 0)), skin=0.012)
     place_hand(SCI, "R", f, Vector((LX - 0.65, 0.30, 0.92)), Vector((0, 0, -1)), Vector((-0.1, -1, 0)), skin=0.012)
     apply_pose(SCI, "L", "relaxed", f); apply_pose(SCI, "R", "relaxed", f)
-blinks(SCI, [1270, 1350, 1460]); key_face(SCI, 1238, brow=0.2); key_face(SCI, 1380, brow=0.4, jaw=0.1); key_face(SCI, 1430, brow=1.0, jaw=0.4); key_face(SCI, 1537, brow=0.9, jaw=0.35, smile=0.1)
+blinks(SCI, [1270, 1350, 1460]); key_face(SCI, 1238, brow=0.2); key_face(SCI, 1380, brow=0.4, jaw=0.1); key_face(SCI, 1430, brow=1.0, jaw=0.6, squint=0.0); key_face(SCI, 1537, brow=0.9, jaw=0.35, smile=0.1)
 vis_range(SCI, 1200, 1540)
 # gantry scan + screen reveal
 GAN = O["L_Gantry"]; rv = bpy.data.materials["ScanScreen"].node_tree.nodes["ScanReveal"].outputs[0]
@@ -351,7 +351,7 @@ for i in range(4):
 SUN, SUND, MOON, STARS = O["Sun"], O["SunDisc"], O["MoonLight"], O["V_StarDome"]
 ramp = sc.world.node_tree.nodes["SkyRamp"].color_ramp; bgw = sc.world.node_tree.nodes["Background"]
 DAY = ((0.70, 0.88, 1.0), (0.05, 0.38, 0.95)); DUSK = ((1.0, 0.55, 0.25), (0.35, 0.22, 0.55)); NIGHT = ((0.10, 0.08, 0.30), (0.02, 0.03, 0.15))
-def key_sky(f, pal, strength=0.7, sun_e=3.5, moon_e=0.0):
+def key_sky(f, pal, strength=0.8, sun_e=5.0, moon_e=0.0):
     ramp.elements[0].color = (*pal[0], 1); ramp.elements[1].color = (*pal[1], 1)
     ramp.elements[0].keyframe_insert("color", frame=f); ramp.elements[1].keyframe_insert("color", frame=f)
     bgw.inputs["Strength"].default_value = strength; bgw.inputs["Strength"].keyframe_insert("default_value", frame=f)
@@ -366,12 +366,12 @@ key_sky(1, DAY); key_sun(1, 20, 18)
 for k in range(0, 2):
     a = TL0 + 20 + k * 87
     key_sun(a, -80, 2); key_sky(a, DUSK, 0.8, 1.5)
-    key_sun(a + 25, -30, 30); key_sky(a + 25, DAY, 1.0, 4.5)
-    key_sun(a + 50, 30, 34); key_sky(a + 50, DAY, 1.0, 4.5)
+    key_sun(a + 25, -30, 30); key_sky(a + 25, DAY, 0.9, 5.5)
+    key_sun(a + 50, 30, 34); key_sky(a + 50, DAY, 0.9, 5.5)
     key_sun(a + 75, 80, 3); key_sky(a + 75, DUSK, 0.8, 1.5)
     key_sky(a + 86, NIGHT, 0.35, 0.0, 0.8); key_sun(a + 86, 100, -10)
 key_sky(TL0, DAY); key_sun(TL0, 8, 40)   # the frame the camera comes out of the sun: disc high in the north
-key_sun(TL0 + 194, -60, 30); key_sky(TL0 + 194, DAY, 1.0, 4.5)
+key_sun(TL0 + 194, -60, 30); key_sky(TL0 + 194, DAY, 0.9, 5.5)
 key_sun(1012, -50, 35); key_sky(1012, DAY)
 # meteor fall in the desert: dusk-gold afternoon
 key_sky(1700, DAY); key_sun(1700, 150, 25); key_sky(2037, DAY); key_sun(2037, 150, 25)
