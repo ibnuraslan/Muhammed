@@ -192,7 +192,7 @@ def ring_pose(f, lean=6.0, look=0.0, kick=0.0, hands="ring", laugh=0.0, head_yaw
     return pos, Rw
 
 # ================================================================== the goggles: worn on the forehead, then free
-def strap_fit(GW):
+def strap_fit(GW, name="GoggleStrapWorn", end=0.058, back=0.095, depth=0.006):
     """the worn strap: a flat band round the head at the goggles' height, from the outer edge of one eyecup round the
     back of the head to the other. Points are ray-cast inward onto the hair/scalp (outermost hit) + 3 mm. Built at the
     calibration frame in world space and carried by the head bone (Child Of)."""
@@ -201,7 +201,7 @@ def strap_fit(GW):
     bvhs = [world_bvh(m) for m in meshes]
     C = GW.translation; X = GW.col[0].to_3d().normalized(); Yb = GW.col[1].to_3d().normalized()   # X lateral, Y backward
     e, fw, up = face_axes(BOY, CAL2)
-    centre = C - fw * 0.095
+    centre = C - fw * back
     pts = []
     for i in range(0, 41):
         t = math.radians(-150 + 300 * i / 40.0)          # 0 = straight back
@@ -213,12 +213,12 @@ def strap_fit(GW):
             if hit[0] is not None and (best is None or (hit[0] - centre).length > (best - centre).length): best = hit[0]
         if best is not None: pts.append(best + d * 0.003)
     # join the ends to the outer edges of the eyecups
-    pts = [C + X * 0.058] + pts[::-1] + [C - X * 0.058] if (pts[0] - (C - X)).length < (pts[0] - (C + X)).length else [C - X * 0.058] + pts + [C + X * 0.058]
-    cu = bpy.data.curves.new("StrapWorn", 'CURVE'); cu.dimensions = '3D'
+    pts = [C + X * end] + pts[::-1] + [C - X * end] if (pts[0] - (C - X)).length < (pts[0] - (C + X)).length else [C - X * end] + pts + [C + X * end]
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'
     sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
     for k, p_ in enumerate(pts): sp.points[k].co = (*p_, 1)
-    cu.bevel_depth = 0.006; cu.bevel_resolution = 1
-    ob = bpy.data.objects.new("GoggleStrapWorn", cu); bpy.data.collections["PROPS"].objects.link(ob)
+    cu.bevel_depth = depth; cu.bevel_resolution = 1
+    ob = bpy.data.objects.new(name, cu); bpy.data.collections["PROPS"].objects.link(ob)
     ob.scale = (1, 1, 1)
     bpy.context.view_layer.update()
     # flatten the round tube into a band (scale across the band normal ~ radial) is fiddly; a 6 mm round cord reads as a strap
@@ -251,11 +251,11 @@ CAL2 = -300
 key_body(HB, CAL2, Vector((0, 0, HB.root_head.z)), yaw=0)
 GREL = gog_head_rel()
 # visibility: adults hidden until their beats
-for rig, f_on, f_off in ((DAD, 1196, None), (GUARD, 1204, 2000), (MEDIC, 2000, 2345), (MOM, 2477, None)):
+for rig, f_on, f_off in ((DAD, 1196, None), (GUARD, 1204, 2000), (MEDIC, 2000, 2345), (MOM, 2439, None)):
     rig_vis(rig, 1, False); rig_vis(rig, f_on, True)
     if f_off: rig_vis(rig, f_off, False)
 # park the hidden rigs far away
-PARK = {"Dad": (1195, (30, 30, 1.0)), "Guard": (1203, (32, 30, 0.82)), "Medic": (1999, (34, 30, 0.89)), "Mom": (2477, (36, 30, 0.82))}
+PARK = {"Dad": (1195, (30, 30, 1.0)), "Guard": (1203, (32, 30, 0.82)), "Medic": (1999, (34, 30, 0.89)), "Mom": (2439, (36, 30, 0.82))}
 for H_ in (HD, HG, HM, HMo):
     fp, p = PARK[H_.r.o.name]
     H_.key_root(1, Vector(p), yaw=0); H_.key_root(fp, Vector(p), yaw=0)
@@ -370,7 +370,7 @@ key_ring(600, ring_center(600)); key_ring(640, ring_center(600) + Vector((0.25, 
 key_ring(700, ring_center(600) + Vector((0.55, 0.45, 0.0)), tilt=(-3, 2)); key_ring(865, ring_center(600) + Vector((1.6, 0.9, 0.0)))
 key_ring(1190, ring_center(600) + Vector((3.2, 1.0, 0.0)))
 # the grate lift: hinge rotation (0 -> 180), the right hand rides the west bar until 100 deg, then lets go
-key_grate(1, 0); key_grate(684, 0)
+key_grate(1, 180); key_grate(130, 180); key_grate(131, 0); key_grate(684, 0)
 LIFT = [(684, 0), (698, 22), (712, 55), (726, 92), (734, 106)]
 for f, a in LIFT: key_grate(f, a)
 key_grate(748, 165); key_grate(754, 180); key_grate(758, 176); key_grate(762, 180)
@@ -391,7 +391,7 @@ burst(752, (0.62, 0.0, FZ + 0.02), count=60, spread=0.20, rise=0.15, life=1.4, s
 # kick down beside the hole, prone, head over the opening, peering in (f750-865)
 for f in (750, 780, 810, 840, 865):
     u = smoothstep((f - 750) / 115.0)
-    pos = Vector((-0.80 + 0.05 * u, -0.02, -1.12 - 0.05 * u))
+    pos = Vector((-0.90 + 0.02 * u, -0.06, -1.10 - 0.04 * u))
     flex = 92
     key_body(HB, f, pos, yaw=90, flex=flex, spine=(8, 0, 0), head=(18, 0))
     Rw = RW(90, flex)
@@ -402,22 +402,22 @@ for f in (750, 780, 810, 840, 865):
     if f < 840:
         palm_on(HB, "R", f, (-0.36, -0.22, FZ), (1, -0.2, 0), pose="relaxed", pole=(-0.6, -0.55, FZ + 0.35))
     else:
-        hand_world(HB, "R", f, (-0.06, -0.02, FZ + 0.06), (0.3, 0.0, -1), (0, 1, 0), pose="relaxed", pole=(-0.6, -0.6, FZ + 0.4))
+        hand_world(HB, "R", f, (-0.13, -0.04, FZ + 0.05), (0.4, 0.0, -1), (0, 1, 0), pose="relaxed", pole=(-0.6, -0.6, FZ + 0.4))
     key_face(BOY, f, jaw=0.05, brow=0.5)
 
 # ---------------------------------------------------------------- B5: reaching in, the push-up, the leg sucked in, the struggle
 for f in (880, 910, 940):
-    pos = Vector((-0.75, -0.02, -1.17)); Rw = RW(90, 92)
+    pos = Vector((-0.86, -0.06, -1.14)); Rw = RW(90, 92)
     key_body(HB, f, pos, yaw=90, flex=92, spine=(8, 0, 0), head=(24, 0))
     for s, sg in (("L", 1), ("R", -1)):
         k = math.sin(f / 8.0 + (0 if s == "L" else math.pi))
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.04, 0.06 * k, 0.08), pitch=-40, knee=(0, 0.6, 0))
     palm_on(HB, "L", f, (-0.36, 0.20, FZ), (1, 0.2, 0), pose="relaxed", pole=(-0.6, 0.55, FZ + 0.35))
-    hand_world(HB, "R", f, (0.0, -0.02, FZ - 0.16 - 0.03 * math.sin(f / 9.0)), (0.2, 0.0, -1), (0, 1, 0), pose="relaxed", pole=(-0.6, -0.6, FZ + 0.4))
+    hand_world(HB, "R", f, (-0.09, -0.03, FZ - 0.03 - 0.03 * math.sin(f / 9.0)), (0.35, 0.0, -1), (0, 1, 0), pose="relaxed", pole=(-0.6, -0.6, FZ + 0.4))
     key_face(BOY, f, jaw=0.05, brow=0.6, squint=0.3)
 # arm out, both palms on the floor (f955-975), push up and swing the hips forward over the hole (975-1015)
 for f in (958, 975):
-    pos = Vector((-0.72, -0.02, -1.15)); Rw = RW(90, 88)
+    pos = Vector((-0.80, -0.04, -1.13)); Rw = RW(90, 88)
     key_body(HB, f, pos, yaw=90, flex=88, spine=(4, 0, 0), head=(5, 0))
     for s, sg in (("L", 1), ("R", -1)):
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.04, 0.0, 0.08), pitch=-40, knee=(0, 0.6, 0))
@@ -444,91 +444,117 @@ for f0_ in (1030, 1080, 1130):
     burst(f0_, mouth(BOY, f0_), count=22, spread=0.03, rise=0.6, life=1.1, size=0.010, delay=0.35)
 flow_key(1000, 0.0); flow_key(YANK, 1.4); flow_key(1940, 1.4); flow_key(1952, 0.0)
 
-# ---------------------------------------------------------------- B6: the adults plunge in, grab his forearms, heave; he blacks out
+# ---------------------------------------------------------------- B6: the adults plunge in, crouch and lift him under the arms and at the waist; he blacks out
 b0, b1 = BEAT["B6"]
-DPOS = Vector((0.08, -0.80, 0)); GPOS = Vector((0.08, 0.78, 0))
-# Dad south facing +y (yaw 180), the lifeguard north facing -y (yaw 0)
+DPOS = Vector((0.10, -0.64, 0)); GPOS = Vector((0.10, 0.62, 0))
+DYAW, GYAW = 165, 15          # three-quarter to the camera (east), facing the boy
 def adult_stand(H, f, base, yaw, lean=20.0, dz=0.0, knee=0.0, look=(10, 0)):
     pos = Vector((base.x, base.y, FZ + H.root_head.z - 0.02 + dz - knee))
     key_body(H, f, pos, yaw=yaw, flex=lean * 0.3, spine=(lean * 0.7, 0, 0), head=look)
     fwd = yaw_dir(yaw); lat = Vector((-fwd.y, fwd.x, 0))
     for s, sg in (("L", 1), ("R", -1)):
-        floor_foot(H, s, f, (base.x + lat.x * sg * 0.13 - fwd.x * 0.05, base.y + lat.y * sg * 0.13 - fwd.y * 0.05), yaw)
-# plunge: from above the water (feet 0.4 m up) straight down to standing (f1196-1232)
-for H_, base, yaw, fz in ((HD, DPOS, 180, 1196), (HG, GPOS, 0, 1204)):
-    for f, dz in ((fz, 1.6), (fz + 10, 0.9), (fz + 22, 0.15), (fz + 30, -0.05), (fz + 36, 0.0)):
-        adult_stand(H_, f, base, yaw, lean=10, dz=dz, look=(25, 0))
-        rig = H_.r.o
-        for s, sg in (("L", 1), ("R", -1)):
-            fs(f); sh = Wh(rig, "upperarm01." + s); fw = yaw_dir(yaw); lat = Vector((-fw.y, fw.x, 0)) * sg
-            hand_world(H_, s, f, sh + lat * 0.15 + Vector((0, 0, 0.25)) + fw * 0.1, Vector((0, 0, 1)), -lat, pose="relaxed", pole=sh + lat * 0.4 - fw * 0.3)
-    burst(fz + 8, (base.x, base.y, WZ + 0.02), count=60, spread=0.25, rise=2.4, gravity=9.0, life=0.6, size=0.012, delay=0.1, spray=True)
-    burst(fz + 12, (base.x, base.y, WZ - 0.4), count=140, spread=0.30, rise=0.8, life=1.6, size=0.014, delay=0.5)
-# the boy raises his arms to them (f1200-1240)
-for f in range(1190, 1250, 6):
+        floor_foot(H, s, f, (base.x + lat.x * sg * 0.16 - fwd.x * 0.10, base.y + lat.y * sg * 0.16 - fwd.y * 0.10), yaw, pole_fwd=1.0)
+# the boy reaches forward and up (toward the light), arms clear of the adults
+def trap_arms_up(f, u=1.0, pose="open_alarm", wave=0.0):
+    for s, sg in (("L", 1), ("R", -1)):
+        sh = shoulder(BOY, s, f)
+        tgt = sh + Vector((0.20 * u + 0.05, sg * (0.06 + 0.03 * wave), 0.32 * u - 0.05))
+        d = (tgt - sh).normalized()
+        hand_world(HB, s, f, tgt, d, Vector((0, -sg, -0.3)).normalized(), pose=pose, pole=sh + Vector((-0.2, sg * 0.5, -0.4)))
+for f in range(1190, 1256, 6):
     trap_pose(f, lift=0.03 * math.sin(f / 5.0), lean=10, look=-35, phase=f / 6.0, arms_up=1.0)
     trap_arms_up(f, u=smoothstep((f - 1190) / 40.0), wave=math.sin(f / 4.0))
     key_face(BOY, f, jaw=0.5, brow=1.0)
-# grab (f1250): each adult wraps both hands round one of his forearms; the hands then ride the forearm bone
-GRAB = 1250
+GRAB = 1256
 trap_pose(GRAB, lift=0.0, lean=8, look=-35, arms_up=1.0); trap_arms_up(GRAB, u=1.0)
-fs(GRAB)
-def forearm_axis(s, f):
-    fs(f); return Wh(BOY, "lowerarm01." + s), Wh(BOY, "wrist." + s)
-def grip_forearm(H, s_adult, s_boy, u, f):
-    """wrap one adult hand round the boy's forearm at fraction u (0 elbow -> 1 wrist); returns the adult wrist frame relative to the boy's lower-arm bone"""
-    rig = H.r.o; a, b = forearm_axis(s_boy, f); P = a.lerp(b, u)
-    ax = (b - a).normalized()
-    fs(f); sh = Wh(rig, "upperarm01." + s_adult)
-    appr = (P - sh); appr = (appr - ax * appr.dot(ax)).normalized()
-    # a temporary proxy cylinder along the forearm for grip_object
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.032, depth=0.24, location=P, vertices=16)
-    px = bpy.context.active_object; px.rotation_mode = 'QUATERNION'; px.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(ax)
-    bpy.context.view_layer.update()
-    rep = grip_object(rig, s_adult, f, px, P - appr * 0.032, appr)
-    bpy.data.objects.remove(px, do_unlink=True)
+CLOTH = O["Boy.clothes"]
+def grip_side(H, s_adult, bone, f, side_sign, up=0.0, fdir=(0, 0, 1), xoff=0.0):
+    """a flat palm on the boy's side (side_sign +1 = his left, +y), found by a ray cast onto his rash guard.
+    Returns the adult wrist frame relative to the boy's `bone`."""
+    rig = H.r.o; fs(f)
+    c = Wh(BOY, bone) + Vector((xoff, 0, up))
+    nrm = Vector((0, -side_sign, 0))
+    bv = world_bvh(CLOTH); hit = bv.ray_cast(c - nrm * 0.5, nrm, 0.6)
+    P = hit[0] if hit[0] is not None else c - nrm * 0.12
+    place_hand(rig, s_adult, f, P, nrm, Vector(fdir), skin=0.013)
+    apply_pose(rig, s_adult, "relaxed", f)
     fs(f)
-    rel = W(BOY, "lowerarm01." + s_boy).inverted() @ W(rig, "wrist." + s_adult)
-    log("GRIP", rig.name, s_adult, "on boy", s_boy, rep)
-    return rel
-for H_, base, yaw in ((HD, DPOS, 180), (HG, GPOS, 0)):
-    adult_stand(H_, GRAB, base, yaw, lean=28, look=(30, 0))
-REL = {}
-# Dad (south, -y) holds the boy's right forearm (-y side); the lifeguard holds his left
-REL[("Dad", "R")] = grip_forearm(HD, "R", "R", 0.75, GRAB); REL[("Dad", "L")] = grip_forearm(HD, "L", "R", 0.30, GRAB)
-REL[("Guard", "L")] = grip_forearm(HG, "L", "L", 0.75, GRAB); REL[("Guard", "R")] = grip_forearm(HG, "R", "L", 0.30, GRAB)
-# heaves: hips up 0.10-0.14 and back (suction wins); the adults lean back and straighten their knees
-HEAVE = []
-for k, (fa, fb) in enumerate(((1265, 1300), (1320, 1355), (1375, 1410), (1430, 1465), (1490, 1525), (1550, 1585))):
-    HEAVE += [(fa, 0.0), ((fa + fb) // 2, 0.12 - 0.01 * k), (fb, 0.02)]
-heave = pchip([(GRAB, 0.0)] + HEAVE + [(1640, 0.0)])
-KO0, KO1 = 1545, 1620           # eyes close slowly, arms go limp
-def boy_arms_follow(f):
-    """the boy's hands keep the V-up pose; after the black-out they hang from the adults' grips (same targets)"""
-    trap_arms_up(f, u=1.0, pose="relaxed" if f > KO0 else "open_alarm", wave=0.3 * math.sin(f / 5.0) * (0 if f > KO0 else 1))
-def adults_follow(f, lean_extra=0.0):
-    for H_, base, yaw, nm in ((HD, DPOS, 180, "Dad"), (HG, GPOS, 0, "Guard")):
-        h = heave(f)
-        adult_stand(H_, f, base, yaw, lean=28 - 60 * h + lean_extra, knee=0.10 - 0.6 * h, look=(30 - 80 * h, 0))
+    reach = (Wh(rig, "wrist." + s_adult) - Wh(rig, "IK_hand." + s_adult)).length
+    log("GRIPSIDE", rig.name, s_adult, bone, "reach_mm", round(reach * 1000, 1), "hit", hit[0] is not None)
+    return W(BOY, bone).inverted() @ W(rig, "wrist." + s_adult)
+def grip_targets(sgn):
+    fs(GRAB); out = []
+    bv = world_bvh(CLOTH); nrm = Vector((0, -sgn, 0))
+    for bone, up, xo in (("spine01", -0.03, -0.035), ("spine02", -0.02, 0.045)):
+        c = Wh(BOY, bone) + Vector((xo, 0, up)); hit = bv.ray_cast(c - nrm * 0.5, nrm, 0.6)
+        out.append(hit[0] if hit[0] is not None else c - nrm * 0.12)
+    return out
+STANCE = {}
+for nm, H_, sgn, yaw, hi, lo in (("Dad", HD, -1, DYAW, "L", "R"), ("Guard", HG, 1, GYAW, "R", "L")):
+    tg = grip_targets(sgn); rig = H_.r.o; best = None
+    armr = (rig.data.bones["upperarm01.L"].head_local - rig.data.bones["wrist.L"].head_local).length * 0.86
+    bhead = Wh(BOY, "head")
+    for dy in (0.40, 0.45, 0.50, 0.55, 0.60, 0.65):
+        for kn in (0.45, 0.55, 0.65, 0.75):
+            for ln in (5, 15, 25):
+                base = Vector((0.10, sgn * dy, 0)); adult_stand(H_, GRAB, base, yaw, lean=ln, knee=kn, look=(18, 0)); fs(GRAB)
+                d1 = (Wh(rig, "upperarm01." + hi) - tg[0]).length; d2 = (Wh(rig, "upperarm01." + lo) - tg[1]).length
+                hc = min((Wh(rig, "head") - bhead).length, (Wh(rig, "spine01") - bhead).length)
+                cost = max(0, d1 - armr) + max(0, d2 - armr) + max(0, 0.32 - hc) * 3 + 0.02 * kn + 0.001 * ln
+                if best is None or cost < best[0]: best = (cost, dy, kn, ln, d1, d2, hc)
+    STANCE[nm] = best; log("STANCE", nm, [round(x, 3) for x in best], "armr", round(armr, 3))
+DPOS = Vector((0.10, -STANCE["Dad"][1], 0)); GPOS = Vector((0.10, STANCE["Guard"][1], 0))
+KN = {"Dad": STANCE["Dad"][2], "Guard": STANCE["Guard"][2]}; LN = {"Dad": STANCE["Dad"][3], "Guard": STANCE["Guard"][3]}
+for H_, base, yaw, nm in ((HD, DPOS, DYAW, "Dad"), (HG, GPOS, GYAW, "Guard")):
+    adult_stand(H_, GRAB, base, yaw, lean=LN[nm], knee=KN[nm], look=(18, 0))
+# plunge: from above the water straight down into a braced crouch (f1196-1240)
+for H_, base, yaw, fz, nm in ((HD, DPOS, DYAW, 1196, "Dad"), (HG, GPOS, GYAW, 1204, "Guard")):
+    for f, dz, kn in ((fz, 1.6, 0.0), (fz + 10, 0.9, 0.0), (fz + 22, 0.15, 0.1), (fz + 32, 0.0, KN[nm] * 0.75), (fz + 40, 0.0, KN[nm])):
+        adult_stand(H_, f, base, yaw, lean=10 + (LN[nm] - 10) * (kn / KN[nm]), dz=dz, knee=kn, look=(20, 0))
         rig = H_.r.o
+        for s, sg in (("L", 1), ("R", -1)):
+            fs(f); sh = Wh(rig, "upperarm01." + s); fw = yaw_dir(yaw); lat = Vector((-fw.y, fw.x, 0)) * sg
+            hand_world(H_, s, f, sh + lat * 0.12 + fw * 0.30 + Vector((0, 0, -0.15)), fw, -lat, pose="relaxed", pole=sh + lat * 0.4 - fw * 0.2)
+    burst(fz + 8, (base.x, base.y, WZ + 0.02), count=60, spread=0.25, rise=2.4, gravity=9.0, life=0.6, size=0.012, delay=0.1, spray=True)
+    burst(fz + 12, (base.x, base.y, WZ - 0.4), count=140, spread=0.30, rise=0.8, life=1.6, size=0.014, delay=0.5)
+REL = {}; SEGB = {}
+for nm, H_, sgn, hi, lo in (("Dad", HD, -1, "L", "R"), ("Guard", HG, 1, "R", "L")):
+    SEGB[(nm, hi)] = "spine01"; SEGB[(nm, lo)] = "spine02"
+    REL[(nm, hi)] = grip_side(H_, hi, "spine01", GRAB, sgn, up=-0.03, fdir=(-0.3, 0, 1), xoff=-0.035)
+    REL[(nm, lo)] = grip_side(H_, lo, "spine02", GRAB, sgn, up=-0.02, fdir=(1, 0, -0.3), xoff=0.045)
+def follow_hands(f):
+    for nm in ("Dad", "Guard"):
+        rig = O[nm]
         for s in "LR":
-            boy_s = "R" if nm == "Dad" else "L"
-            fs(f); M = W(BOY, "lowerarm01." + boy_s) @ REL[(nm, s)]
+            fs(f); M = W(BOY, SEGB[(nm, s)]) @ REL[(nm, s)]
             CTRL[nm].key_world("IK_hand." + s, f, M @ rig.data.bones["wrist." + s].matrix_local.inverted() @ rig.data.bones["IK_hand." + s].matrix_local)
+HEAVE = []
+for k, (fa, fb) in enumerate(((1270, 1305), (1325, 1360), (1380, 1415), (1435, 1470), (1495, 1530), (1555, 1590))):
+    HEAVE += [(fa, 0.0), ((fa + fb) // 2, 0.11 - 0.01 * k), (fb, 0.02)]
+heave = pchip([(GRAB, 0.0)] + HEAVE + [(1640, 0.0)])
+KO0, KO1 = 1585, 1640
+def boy_arms_follow(f):
+    trap_arms_up(f, u=1.0 if f <= KO0 else 0.85, pose="relaxed" if f > KO0 else "open_alarm", wave=(0 if f > KO0 else math.sin(f / 5.0)))
+def adults_heave(f, h, extra_up=0.0, stand=0.0):
+    for H_, base, yaw, nm in ((HD, DPOS, DYAW, "Dad"), (HG, GPOS, GYAW, "Guard")):
+        kn = max(0.0, KN[nm] - 1.0 * h - stand)
+        adult_stand(H_, f, base, yaw, lean=LN[nm] - 40 * h, knee=kn, look=(18 - 60 * h, 0))
 for f in range(GRAB, 1641, 4):
     h = heave(f); ko = smoothstep((f - KO0) / (KO1 - KO0))
-    trap_pose(f, lift=h, lean=8 - 4 * ko, look=-35 + 45 * ko, arms_up=1.0, twist=0)
-    boy_arms_follow(f)
-    adults_follow(f)
-    if f < KO0: key_face(BOY, f, jaw=0.55 - 0.3 * ko, brow=1.0)
+    trap_pose(f, lift=h, lean=8, look=-35 + 15 * ko, arms_up=1.0, twist=0)
+    boy_arms_follow(f); adults_heave(f, h); follow_hands(f)
+    if f < KO0: key_face(BOY, f, jaw=0.55, brow=1.0)
     else: key_face(BOY, f, jaw=0.15, brow=0.2 * (1 - ko))
-    key_face(DAD, f, jaw=0.45 + 0.25 * h * 6, brow=-0.7, squint=0.6)
-    key_face(GUARD, f, jaw=0.25 + 0.3 * h * 6, brow=-0.6, squint=0.5)
-eyes_closed(BOY, KO0, 2475, ramp=70)
+    key_face(DAD, f, jaw=0.05, brow=-0.8, squint=0.7)
+    key_face(GUARD, f, jaw=0.05, brow=-0.7, squint=0.6)
+eyes_closed(BOY, KO0, 2420, ramp=55)
 for f0_ in (1290, 1370, 1450, 1525):
-    burst(f0_, mouth(BOY, f0_), count=18 if f0_ < 1500 else 6, spread=0.03, rise=0.5, life=1.2, size=0.010 if f0_ < 1500 else 0.006, delay=0.4)
+    burst(f0_, mouth(BOY, f0_), count=18, spread=0.03, rise=0.5, life=1.2, size=0.010, delay=0.4)
+for f0_ in (1310, 1420, 1540, 1760, 1880):
+    burst(f0_, mouth(DAD, f0_), count=12, spread=0.03, rise=0.6, life=1.0, size=0.009, delay=0.4)
+    burst(f0_ + 25, mouth(GUARD, f0_ + 25), count=12, spread=0.03, rise=0.6, life=1.0, size=0.009, delay=0.4)
 
-# ---------------------------------------------------------------- B7: the clock (9 minutes), the final heave, the leg comes free, up through the surface
+# ---------------------------------------------------------------- B7: the clock (9 minutes), the final heave, the leg comes free, they stand up through the surface
 b0, b1 = BEAT["B7"]
 HOUR, MINUTE, SECOND = O["ClockHour"], O["ClockMinute"], O["ClockSecond"]
 for hnd, a0, a1 in ((MINUTE, -50 * 6, -59 * 6), (HOUR, -(2 + 50 / 60) * 30, -(2 + 59 / 60) * 30), (SECOND, 0, -9 * 360)):
@@ -536,42 +562,29 @@ for hnd, a0, a1 in ((MINUTE, -50 * 6, -59 * 6), (HOUR, -(2 + 50 / 60) * 30, -(2 
     hnd.rotation_euler = (0, math.radians(a1), 0); hnd.keyframe_insert("rotation_euler", frame=1800)
     set_interp(hnd, 'LINEAR')
 FREE = 1915
-for f in range(1641, FREE + 1, 4):
-    h = 0.06 * math.sin((f - 1641) / 18.0) ** 2 if f < 1880 else 0.14 * smoothstep((f - 1880) / 35.0)
-    trap_pose(f, lift=h, lean=4, look=10, arms_up=1.0)
-    boy_arms_follow(f)
-    heave_v = h
-    for H_, base, yaw, nm in ((HD, DPOS, 180, "Dad"), (HG, GPOS, 0, "Guard")):
-        adult_stand(H_, f, base, yaw, lean=28 - 60 * heave_v, knee=0.10 - 0.6 * heave_v, look=(30 - 80 * heave_v, 0))
-        rig = H_.r.o
-        for s in "LR":
-            boy_s = "R" if nm == "Dad" else "L"
-            fs(f); M = W(BOY, "lowerarm01." + boy_s) @ REL[(nm, s)]
-            CTRL[nm].key_world("IK_hand." + s, f, M @ rig.data.bones["wrist." + s].matrix_local.inverted() @ rig.data.bones["IK_hand." + s].matrix_local)
+for f in range(1644, FREE + 1, 4):
+    h = 0.06 * math.sin((f - 1641) / 18.0) ** 2 if f < 1880 else 0.13 * smoothstep((f - 1880) / 35.0)
+    trap_pose(f, lift=h, lean=4, look=-20, arms_up=1.0)
+    boy_arms_follow(f); adults_heave(f, h); follow_hands(f)
     key_face(BOY, f, jaw=0.15, brow=0.0)
-    key_face(DAD, f, jaw=0.6, brow=-0.8, squint=0.7)
-    key_face(GUARD, f, jaw=0.45, brow=-0.7, squint=0.6)
-# freed: the hips shoot up, the leg slides out, he is hauled up until his head and shoulders break the surface (f1915-1975)
-LIFT2 = [(FREE, 0.14), (1925, 0.35), (1940, 0.62), (1955, 0.78), (1975, 0.82), (1999, 0.84)]
+    key_face(DAD, f, jaw=0.05, brow=-0.9, squint=0.8)
+    key_face(GUARD, f, jaw=0.05, brow=-0.8, squint=0.7)
+# freed: the adults stand up, lifting him; heads and shoulders break the surface together (f1915-1975)
+LIFT2 = [(FREE, 0.13), (1925, 0.30), (1940, 0.55), (1955, 0.72), (1975, 0.78), (1999, 0.80)]
 lf2 = pchip(LIFT2)
 for f in range(FREE, 2000, 3):
-    h = lf2(f)
+    h = lf2(f); u = smoothstep((f - FREE) / 60.0)
     pos = TRAP_ROOT + Vector((0.02, 0.0, h))
-    key_body(HB, f, pos, yaw=90, flex=2, spine=(4, 0, 0), head=(18, 8))
+    key_body(HB, f, pos, yaw=90, flex=2, spine=(4, 0, 0), head=(-5, 0))
     Rw = RW(90, 2)
     for s, sg in (("L", 1), ("R", -1)):
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.02, 0.02, 0.02 + 0.05 * (s == "R")), pitch=-30, knee=(0, -0.6, 0.1))
     boy_arms_follow(f)
-    for H_, base, yaw, nm in ((HD, DPOS, 180, "Dad"), (HG, GPOS, 0, "Guard")):
-        u = smoothstep((f - FREE) / 60.0)
-        adult_stand(H_, f, base, yaw, lean=10 - 18 * u, knee=0.0, look=(10 - 10 * u, 0))
-        rig = H_.r.o
-        for s in "LR":
-            boy_s = "R" if nm == "Dad" else "L"
-            fs(f); M = W(BOY, "lowerarm01." + boy_s) @ REL[(nm, s)]
-            CTRL[nm].key_world("IK_hand." + s, f, M @ rig.data.bones["wrist." + s].matrix_local.inverted() @ rig.data.bones["IK_hand." + s].matrix_local)
-    key_face(DAD, f, jaw=0.55, brow=0.6)
-    key_face(GUARD, f, jaw=0.35, brow=0.6)
+    for H_, base, yaw, nm in ((HD, DPOS, DYAW, "Dad"), (HG, GPOS, GYAW, "Guard")):
+        adult_stand(H_, f, base, yaw, lean=LN[nm] * (1 - u), knee=KN[nm] * (1 - u), look=(18 - 18 * u, 0))
+    follow_hands(f)
+    key_face(DAD, f, jaw=0.45 * u, brow=0.6 * u)
+    key_face(GUARD, f, jaw=0.35 * u, brow=0.6 * u)
 burst(FREE, (0.02, 0.0, FZ + 0.03), count=90, spread=0.14, rise=0.9, life=1.3, size=0.016, delay=0.25)
 burst(1948, (0.05, -0.05, WZ + 0.02), count=70, spread=0.30, rise=2.0, gravity=9.0, life=0.6, size=0.012, delay=0.2, spray=True)
 
@@ -596,7 +609,7 @@ for f in range(TP2, 2341, 2):
     STR.keyframe_insert("location", frame=f); STR.keyframe_insert("rotation_euler", frame=f)
 STR.location = str_xy(TP2); STR.keyframe_insert("location", frame=TP2 - 1)
 # the boy lies on his back, head at the push-bar end (local -x), feet forward (+x), arms by his sides
-BOY_LIE_Z = SH + 0.10
+BOY_LIE_Z = SH + 0.165
 def boy_lie(f):
     Ms = str_M(f); hd_ = str_head(f)
     # supine: flex -90 (face up); his head points along -x local, so yaw such that the body axis (head) = local -x
@@ -614,6 +627,38 @@ def boy_lie(f):
 for f in range(TP2, 2341, 4): boy_lie(f)
 cut(BOY, TP2 - 1); cut(BOY, 2340)
 key_face(BOY, TP2, jaw=0.08, brow=0.0); key_face(BOY, 2340, jaw=0.08, brow=0.0)
+# ---- the oxygen mask: a clear green dome over nose and mouth, its rim shrink-wrapped 3 mm off the face, an elastic strap
+def oxygen_mask():
+    fs(CAL2); e, fw, up = face_axes(BOY, CAL2); lat = fw.cross(up).normalized()
+    C = e - up * 0.062 + fw * 0.012
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0, location=(0, 0, 0))
+    mk = bpy.context.active_object; mk.name = "OxygenMask"
+    bm = bmesh.new(); bm.from_mesh(mk.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -0.05], context='VERTS')
+    bm.to_mesh(mk.data); bm.free()
+    R3 = Matrix((lat, fw, up)).transposed()
+    mk.data.transform(Matrix.Diagonal((0.042, 0.050, 0.056, 1.0)))
+    mk.data.transform(R3.to_4x4()); mk.data.transform(Matrix.Translation(C))
+    vg = mk.vertex_groups.new(name="rim")
+    rim = [v.index for v in mk.data.vertices if (v.co - C).dot(fw) < 0.012]
+    vg.add(rim, 1.0, 'REPLACE')
+    sw = mk.modifiers.new("onface", 'SHRINKWRAP'); sw.target = O["Boy"].children[0] if False else [c for c in BOY.children if c.name.endswith(".body")][0]
+    sw.vertex_group = "rim"; sw.offset = 0.003; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.wrap_mode = 'OUTSIDE_SURFACE'
+    so = mk.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.002
+    for p_ in mk.data.polygons: p_.use_smooth = True
+    m = bpy.data.materials.new("M_OxyMask"); m.use_nodes = True; pm = m.node_tree.nodes["Principled BSDF"]
+    pm.inputs["Base Color"].default_value = (0.70, 0.95, 0.80, 1); pm.inputs["Roughness"].default_value = 0.15
+    pm.inputs["Transmission Weight"].default_value = 0.75; pm.inputs["Alpha"].default_value = 0.85
+    mk.data.materials.append(m); bpy.data.collections["PROPS"].objects.link(mk) if mk.name not in bpy.data.collections["PROPS"].objects else None
+    c = mk.constraints.new('CHILD_OF'); c.target = BOY; c.subtarget = "head"; c.inverse_matrix = Matrix.Identity(4)
+    Hm = W(BOY, "head"); mk.rotation_mode = 'QUATERNION'; key_basis(mk, 1, Hm.inverted())
+    GW = Matrix((-lat, -fw, up)).transposed().to_4x4(); GW.translation = e - up * 0.05 - fw * 0.01
+    st = strap_fit(GW, name="MaskStrap", end=0.04, back=0.085, depth=0.003)
+    mm_ = bpy.data.materials.new("M_MaskStrap"); mm_.use_nodes = True; mm_.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.10, 0.50, 0.30, 1)
+    st.data.materials.clear(); st.data.materials.append(mm_)
+    for o in (mk, st): vis(o, 1, False); vis(o, TP2, True); vis(o, 2345, False)
+    return mk
+OXY = oxygen_mask()
 # the medic walks behind the push bar, both hands on it
 def bar_pt(f, side):
     return str_M(f) @ Vector((-SL / 2 - 0.08, side * 0.17, SH + 0.12))
@@ -653,7 +698,7 @@ for idb in (bpy.data.materials["M_LightRed"].node_tree, bpy.data.materials["M_Li
 
 # ---------------------------------------------------------------- B9: the hospital - 11 days of sky, then the family walks out
 b0, b1 = BEAT["B9"]
-TL0, TL1 = 2345, 2468
+TL0, TL1 = 2345, 2436
 SUN = O["Sun"]; SUN.rotation_mode = 'XYZ'
 WBG = sc.world.node_tree.nodes["SkyBG"]
 WIN = bpy.data.materials["M_HospWindow"].node_tree.nodes["Principled BSDF"]
@@ -673,13 +718,13 @@ for idb in (sc.world.node_tree, SUN.data, SUN, bpy.data.materials["M_HospWindow"
     set_interp(idb, 'LINEAR')
 # the doors slide open (f2470-2496)
 for nm, sg in (("DoorL", -1), ("DoorR", 1)):
-    d = O[nm]; d.keyframe_insert("location", frame=2470); x0 = d.location.x
-    d.location.x = x0 + sg * 1.9; d.keyframe_insert("location", frame=2496)
+    d = O[nm]; d.keyframe_insert("location", frame=2432); x0 = d.location.x
+    d.location.x = x0 + sg * 1.9; d.keyframe_insert("location", frame=2458)
 # the family walks out toward the camera (-y): Mom (left of the boy as we see them = +x? -> she is on screen left), boy, Dad
-WALK0, WALK1 = 2478, END
-def fam_path(dx, y0=7.2, y1=3.3):
+WALK0, WALK1 = 2440, END
+def fam_path(dx, y0=7.2, y1=3.3):  # (dx: Mom -0.50, Dad +0.55)
     return lambda f: Vector((HX + dx, y0 + (y1 - y0) * smoothstep((f - WALK0) / (WALK1 - WALK0 + 40)) , 0))
-bpath, mpath2, dpath2 = fam_path(0.0), fam_path(-0.62), fam_path(0.66, y0=7.35)
+bpath, mpath2, dpath2 = fam_path(0.0, y0=8.2, y1=4.0), fam_path(-0.50, y0=8.2, y1=4.0), fam_path(0.55, y0=8.35, y1=4.15)
 for H_, C_, pth, rig in ((HB, CB, bpath, BOY), (HMo, CMo, mpath2, MOM), (HD, CD, dpath2, DAD)):
     H_.walk(pth, lambda f: 0.0, WALK0, WALK1, stride=0.55 if rig is BOY else 0.65, lift=0.06, lean=4)
     walk_arms(C_, pth, WALK0, WALK1, stride=0.55 if rig is BOY else 0.65, amp=0.10)

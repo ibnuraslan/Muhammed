@@ -85,8 +85,8 @@ M_DECK = tiles("M_Deck", (0.86, 0.70, 0.50), (0.80, 0.64, 0.45), (0.70, 0.60, 0.
 M_DECK.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.6
 M_COPE = mat("M_Coping", (0.92, 0.90, 0.85), rough=0.45)
 M_GRATE = mat("M_Grate", (0.92, 0.94, 0.96), rough=0.35)
-M_PIPE = mat("M_Pipe", (0.10, 0.16, 0.22), rough=0.5)
-M_DARK = mat("M_PipeDeep", (0.01, 0.02, 0.03), rough=0.8)
+M_PIPE = mat("M_Pipe", (0.30, 0.40, 0.48), rough=0.45)
+M_DARK = mat("M_PipeDeep", (0.08, 0.14, 0.20), rough=0.8)
 M_STUCCO = mat("M_Stucco", (0.96, 0.86, 0.66), rough=0.8)
 M_WHITE = mat("M_White", (0.94, 0.95, 0.96), rough=0.45)
 M_TERRA = mat("M_Terracotta", (0.80, 0.30, 0.12), rough=0.6)
@@ -110,6 +110,9 @@ bg.inputs["Strength"].default_value = 1.0; bg.name = "SkyBG"
 bpy.ops.object.light_add(type='SUN', location=(0, 0, 20))
 SUN = bpy.context.active_object; SUN.name = "Sun"; SUN.data.energy = 4.2; SUN.data.angle = math.radians(1.5)
 SUN.rotation_euler = (math.radians(42), 0, math.radians(-35)); SUN.data.color = (1.0, 0.95, 0.86)
+bpy.ops.object.light_add(type='SUN', location=(0, 0, 20))
+RIM = bpy.context.active_object; RIM.name = "RimSun"; RIM.data.energy = 2.2; RIM.data.angle = math.radians(3)
+RIM.rotation_euler = (math.radians(70), 0, math.radians(145)); RIM.data.color = (0.75, 0.88, 1.0)
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
 cy = sc.cycles; sc.render.engine = 'CYCLES'; cy.device = 'CPU'
 cy.samples = 24; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 8; cy.use_adaptive_sampling = True
@@ -201,6 +204,28 @@ for fc in (WDRIFT.animation_data.action.layers[0].strips[0].channelbags[0].fcurv
 M_WATER = mat("M_Water", (0.55, 0.92, 1.0), rough=0.02)
 pw = M_WATER.node_tree.nodes["Principled BSDF"]; pw.inputs["Transmission Weight"].default_value = 1.0; pw.inputs["IOR"].default_value = 1.33
 WATER.data.materials.append(M_WATER); WATER.visible_shadow = False; to_col(WATER, C_POOL)
+# underwater light shafts: slanted additive cards with a soft gradient (fake volumetrics, no render cost)
+M_SHAFT = bpy.data.materials.new("M_Shaft"); M_SHAFT.use_nodes = True; nts = M_SHAFT.node_tree
+for n_ in list(nts.nodes):
+    if n_.type != 'OUTPUT_MATERIAL': nts.nodes.remove(n_)
+tcs = nts.nodes.new("ShaderNodeTexCoord"); grs = nts.nodes.new("ShaderNodeSeparateXYZ"); nts.links.new(tcs.outputs["UV"], grs.inputs[0])
+mrs = nts.nodes.new("ShaderNodeMath"); mrs.operation = 'MULTIPLY'; nts.links.new(grs.outputs["Y"], mrs.inputs[0]); mrs.inputs[1].default_value = 0.10
+sx_ = nts.nodes.new("ShaderNodeMath"); sx_.operation = 'SINE'; mxp = nts.nodes.new("ShaderNodeMath"); mxp.operation = 'MULTIPLY'
+mxp.inputs[1].default_value = 3.14159; nts.links.new(grs.outputs["X"], mxp.inputs[0]); nts.links.new(mxp.outputs[0], sx_.inputs[0])
+fa = nts.nodes.new("ShaderNodeMath"); fa.operation = 'MULTIPLY'; nts.links.new(mrs.outputs[0], fa.inputs[0]); nts.links.new(sx_.outputs[0], fa.inputs[1])
+ems = nts.nodes.new("ShaderNodeEmission"); ems.inputs["Color"].default_value = (0.85, 0.97, 1.0, 1); ems.inputs["Strength"].default_value = 1.0
+trs = nts.nodes.new("ShaderNodeBsdfTransparent"); ads = nts.nodes.new("ShaderNodeAddShader"); mxs = nts.nodes.new("ShaderNodeMixShader")
+nts.links.new(fa.outputs[0], mxs.inputs[0]); nts.links.new(trs.outputs[0], mxs.inputs[1]); nts.links.new(ems.outputs[0], mxs.inputs[2])
+nts.links.new(mxs.outputs[0], nts.nodes["Material Output"].inputs["Surface"])
+random.seed(77)
+for i in range(14):
+    x = random.uniform(-3.0, 2.5); y = random.uniform(-1.5, 1.5)
+    if abs(x) < 1.3 and abs(y) < 1.2: x += 1.6 * (1 if x >= 0 else -1)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, (WZ + FZ) / 2))
+    sh_ = bpy.context.active_object; sh_.name = "LightShaft%02d" % i
+    sh_.scale = (random.uniform(0.15, 0.35), 1.35, 1); sh_.rotation_euler = (math.radians(90 - 20), math.radians(random.uniform(-8, 8)), math.radians(-35))
+    sh_.data.materials.append(M_SHAFT); sh_.visible_shadow = False; sh_.visible_diffuse = False; sh_.visible_glossy = False
+    sh_.visible_transmission = False; to_col(sh_, C_POOL)
 # pool ladder at the south wall
 LAD = imp(os.path.join(GLB, "ladder.glb"), "PoolLadder", target_dim=1.7, axis=2)
 LAD.location = (-3.0, -HW - 0.05, FZ + 0.05); LAD.rotation_euler = (0, 0, math.radians(90)); to_col(LAD, C_POOL); soften(LAD)
@@ -226,7 +251,7 @@ for i, (x, y, h) in enumerate(palms):
 lawn = box("IslandLawn", (36, 6, 0.06), (-4, HW + 4.5, 0.03), M_GRASS, bevel=0); to_col(lawn, C_POOL)
 LOUNGER = imp(os.path.join(GLB, "lounger.glb"), "LoungerSrc", target_dim=1.9, axis=1); soften(LOUNGER)
 UMB = imp(os.path.join(GLB, "umbrella.glb"), "UmbSrc", target_dim=2.4, axis=2); soften(UMB)
-for i, x in enumerate((-16, -12.5, -6.0, -1.0, 5.5, 9.0)):
+for i, x in enumerate((-16, -12.5, -4.4, 9.5, 12.5)):
     for j, dx in enumerate((-0.7, 0.7)):
         o = LOUNGER if (i == 0 and j == 0) else LOUNGER.copy()
         if o is not LOUNGER: o.data = LOUNGER.data; bpy.context.collection.objects.link(o)
@@ -254,7 +279,7 @@ RING_SRC.data.materials.clear(); RING_SRC.data.materials.append(M_RINGB); RING_S
 RING_SRC.location = (-7.0, 0.3, WZ + 0.02)
 
 # ---- the towel kiosk with the logo sign (x=-9, south deck, facing the pool)
-KX, KY = -9.0, -HW - 5.2
+KX, KY = -8.6, -HW - 2.4
 kp_ = []
 kp_.append(box("k_base", (3.2, 1.4, 1.05), (KX, KY, 0.525), M_WOOD, bevel=0.02))
 kp_.append(box("k_top", (3.4, 1.6, 0.06), (KX, KY + 0.05, 1.08), M_WHITE, bevel=0.01))
@@ -286,8 +311,16 @@ bpy.ops.mesh.primitive_plane_add(size=1, location=(KX, KY + 0.656, 1.85), rotati
 LOGO1 = bpy.context.active_object; LOGO1.name = "LogoKiosk"; LOGO1.scale = (lw_, lh_, 1); bpy.ops.object.transform_apply(scale=True)
 LOGO1.rotation_euler = (math.radians(90), 0, math.radians(180))
 LOGO1.data.materials.append(M_LOGO); to_col(LOGO1, C_POOL)
-# rotation 180 about Z so the plane's front faces +Y (the pool); fix the UV so the logo reads left to right from the pool
-for lp in LOGO1.data.uv_layers.active.data: lp.uv = (lp.uv[0], lp.uv[1])
+# turn the whole kiosk (sign + logo with it) to face the lazy-river camera (from the north-east, about 60 deg from +Y)
+for o_ in (SIGN, LOGO1):
+    mw = o_.matrix_world.copy(); o_.parent = KIOSK; o_.matrix_world = mw
+bpy.context.view_layer.update()
+piv = Vector((KX, KY, 0))
+Rz = Matrix.Translation(piv) @ Matrix.Rotation(math.radians(-55), 4, 'Z') @ Matrix.Translation(-piv)
+KIOSK.matrix_world = Rz @ KIOSK.matrix_world
+bpy.context.view_layer.update()
+sc["LOGO_PT"] = tuple(sum((LOGO1.matrix_world @ v.co for v in LOGO1.data.vertices), Vector()) / len(LOGO1.data.vertices))
+for lp in LOGO1.data.uv_layers.active.data: lp.uv = (1.0 - lp.uv[0], lp.uv[1])     # reads left to right from the pool side
 
 # ---- the pool house with the big clock (wall face at y=-6.5, facing the pool)
 PH = box("PoolHouse", (9.0, 3.5, 3.6), (-1.0, -8.25, 1.8), M_STUCCO, bevel=0.03); to_col(PH, C_POOL)
@@ -400,9 +433,9 @@ for dx in (-3.7, 3.7):
 M_LOBBY = mat("M_Lobby", (0.90, 0.92, 0.94), rough=0.5, emit=((1, 1, 1), 0.35))
 for nm, sz, lc in (("LobbyFloor", (8, 6, 0.1), (HX, 10, -0.05)), ("LobbyBack", (8, 0.2, 3.4), (HX, 13, 1.7)), ("LobbyCeil", (8, 6, 0.2), (HX, 10, 3.0)),
                    ("LobbyWallW", (0.2, 6, 3.4), (HX - 4, 10, 1.7)), ("LobbyWallE", (0.2, 6, 3.4), (HX + 4, 10, 1.7))):
-    lo_ = box(nm, sz, lc, M_LOBBY if nm != "LobbyFloor" else mat("M_LobbyFloor", (0.75, 0.78, 0.80), rough=0.3), bevel=0); to_col(lo_, C_HOSP)
+    lo_ = box(nm, sz, lc, M_LOBBY if nm != "LobbyFloor" else mat("M_LobbyFloor", (0.80, 0.82, 0.84), rough=0.6, emit=((1, 1, 1), 0.5)), bevel=0); to_col(lo_, C_HOSP)
 bpy.ops.object.light_add(type='AREA', location=(HX, 10, 2.85)); la_ = bpy.context.active_object; la_.name = "LobbyLight"
-la_.data.energy = 300; la_.data.size = 4; to_col(la_, C_HOSP)
+la_.data.energy = 1500; la_.data.size = 4; to_col(la_, C_HOSP)
 dfr = box("DoorFrame", (4.6, 0.2, 0.25), (HX, 5.95, 2.85), M_STEEL, bevel=0.01); to_col(dfr, C_HOSP)
 for nm, dx in (("DoorL", -1.0), ("DoorR", 1.0)):
     dp = box(nm, (2.0, 0.05, 2.7), (HX + dx, 5.9, 1.36), M_GLASS, bevel=0.01); to_col(dp, C_HOSP)
