@@ -156,8 +156,9 @@ for o in parts:
         o.data.materials.clear(); o.data.materials.append(M_DARK)
 # wheels: origin at the hub, spin about X in stage B; a glowing brake disc behind each rim
 for k, o in wheels.items():
-    bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
-    ctr = sum(bb, Vector()) / 8
+    vv = [o.matrix_world @ v.co for v in o.data.vertices]
+    ctr = Vector([(min(q[i] for q in vv) + max(q[i] for q in vv)) / 2 for i in range(3)])
+    o.data.transform(o.matrix_world); o.matrix_world = Matrix.Identity(4)
     o.data.transform(Matrix.Translation(-ctr)); o.location = ctr; o.name = "Wheel_" + k
     for m_ in o.data.materials:
         if m_ and m_.use_nodes:

@@ -82,6 +82,7 @@ WP = [
     (A7 + 180, lambda f: P(0.0, 1.9, 1.95), lambda f: P(0.0, 40.0, 0.6), 24),
     (E7,       lambda f: P(0.0, 1.8, 1.90), lambda f: P(0.0, 60.0, 0.7), 24),
     # ---- B8: down through the windshield again: the brother-in-law shouting into the phone, then the red lights ahead
+    (A8 + 12, lambda f: P(0.0, 1.55, 1.50), lambda f: P(4.0, 1.2, 1.1), 24),
     (A8 + 25, lambda f: P(0.0, 1.10, 1.32), lambda f: P(0.0, -0.4, 1.12), 22),
     (A8 + 45, lambda f: P(0.0, 0.40, 1.30), lambda f: face(BRO, f), 24),
     (A8 + 80, lambda f: P(0.03, -0.02, 1.36), lambda f: face(BRO, f), 26),
