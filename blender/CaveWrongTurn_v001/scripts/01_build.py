@@ -236,7 +236,7 @@ _nt.links.new(_d.outputs["Color"], _hs.inputs["Color"]); _nt.links.new(_hs.outpu
 _p.inputs["Roughness"].default_value = 0.85
 
 # ================================================================== entrance: concrete plug (grows in 02), chute, plaque on a boulder
-M_CONC = mat("M_Concrete", (0.30, 0.29, 0.28), rough=0.75)
+M_CONC = mat("M_Concrete", (0.17, 0.165, 0.16), rough=0.85)
 _nt = M_CONC.node_tree; _p = _nt.nodes["Principled BSDF"]
 _nz = _nt.nodes.new("ShaderNodeTexNoise"); _nz.inputs["Scale"].default_value = 40.0
 _bp = _nt.nodes.new("ShaderNodeBump"); _bp.inputs["Strength"].default_value = 0.25
@@ -293,7 +293,7 @@ for i in range(nx):
         bm.faces.new(q)
 for v in bm.verts:
     rr = math.hypot(v.co.x, v.co.y)
-    if v.co.y > 0.3 and rr > 0.9: v.co.z = 0.008 + 0.05 * (1 + noise.noise(Vector((v.co.x * 0.5, v.co.y * 0.5, 1)))) + 0.015 * max(0, v.co.y - 4)
+    if rr > 0.75: v.co.z = 0.008 + (0.05 * (1 + noise.noise(Vector((v.co.x * 0.5, v.co.y * 0.5, 1)))) + 0.015 * max(0, v.co.y - 4)) * min(1.0, max(0.0, (v.co.y - 0.15) / 1.0))
 bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
 me = bpy.data.meshes.new("GROUND"); bm.to_mesh(me); bm.free()
 GROUND = bpy.data.objects.new("GROUND", me); C_SET.objects.link(GROUND); GROUND.data.materials.append(M_SOIL)

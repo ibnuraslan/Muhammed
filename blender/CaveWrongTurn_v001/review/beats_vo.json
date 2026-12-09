@@ -1,0 +1,62 @@
+[
+ {
+  "beat": "B1",
+  "frame": 1,
+  "first_words": "He"
+ },
+ {
+  "beat": "B2",
+  "frame": 331,
+  "first_words": "The"
+ },
+ {
+  "beat": "B3",
+  "frame": 468,
+  "first_words": "but"
+ },
+ {
+  "beat": "B4",
+  "frame": 819,
+  "first_words": "Except,"
+ },
+ {
+  "beat": "B5",
+  "frame": 977,
+  "first_words": "This"
+ },
+ {
+  "beat": "B6",
+  "frame": 1134,
+  "first_words": "It"
+ },
+ {
+  "beat": "B7",
+  "frame": 1349,
+  "first_words": "until"
+ },
+ {
+  "beat": "B8",
+  "frame": 1559,
+  "first_words": "Rescuers"
+ },
+ {
+  "beat": "B9",
+  "frame": 1737,
+  "first_words": "They"
+ },
+ {
+  "beat": "B10",
+  "frame": 1887,
+  "first_words": "After"
+ },
+ {
+  "beat": "B11",
+  "frame": 2076,
+  "first_words": "with"
+ },
+ {
+  "beat": "END",
+  "frame": 2173,
+  "first_words": ""
+ }
+]

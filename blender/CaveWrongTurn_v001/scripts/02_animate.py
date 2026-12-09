@@ -126,7 +126,7 @@ def caver_prone_keys(f):
     ph = (f % CYC) / CYC
     # spine: undulates a little with the pulls; head lifted to look ahead, turned to his right (toward the open side)
     turn = -38.0 if f < B["B3"] + 80 else -30.0
-    pitch = -60.0 if f < 330 else -50.0
+    pitch = -60.0 if f < B["B2"] else -50.0
     HC.key_spine(f, flex=-6 + 4 * math.sin(2 * math.pi * ph), twist=5 * math.sin(2 * math.pi * ph), side=3 * math.sin(2 * math.pi * ph),
                  head=(pitch, turn))
     # legs: follow the passage behind him (hip bends with the tube's curve), alternating toe pushes
@@ -166,7 +166,7 @@ def caver_hand_keys(f0, f1):
             for f in (fp, fm):
                 if f0 <= f <= f1:
                     sh = fl(shoulder_s(f)); n_ = up_of(tan_at(shoulder_s(f)))
-                    key_pole(RC, "Pole_elbow." + s_, f, sh + Vector((0, sy * 3.0, 0)) + n_ * 0.45)
+                    key_pole(RC, "Pole_elbow." + s_, f, sh + Vector((0, sy * 1.6, 0)) + n_ * 0.5)
             k += 1
 for f in range(1, F_SLIDE + 1, 3):
     caver_prone_keys(f)
@@ -226,12 +226,12 @@ for f in list(range(F_SLIDE, F_STUCK + 1, 6)) + list(range(F_STUCK + 6, B["END"]
         key_pole(RC, "Pole_elbow." + s_, f, sh[s_] + side * 0.4 + Vector((0, 0.3, 0)) - down * 0.1)
 
 # face acting + blinks
-for f, kw in ((1, dict(brow=-0.7, jaw=0.18, squint=0.45, smile=-0.4)), (200, dict(brow=-0.2, jaw=0.15, squint=0.2)), (B["B2"], dict(brow=-0.6, jaw=0.3, squint=0.5)),
+for f, kw in ((1, dict(brow=-0.7, jaw=0.18, squint=0.45, smile=-0.4)), (150, dict(brow=-0.2, jaw=0.15, squint=0.2)), (B["B2"], dict(brow=-0.6, jaw=0.3, squint=0.5)),
               (B["B3"], dict(brow=0.1, jaw=0.1, smile=0.15)), (B["B6"], dict(brow=-0.7, jaw=0.35, squint=0.6)), (B["B6"] + 140, dict(brow=-0.8, jaw=0.45, squint=0.7)),
               (B["B7"], dict(brow=0.9, jaw=0.55)), (F_STUCK, dict(brow=0.8, jaw=0.6, squint=0.2)), (B["B8"] + 60, dict(brow=0.6, jaw=0.35)),
               (B["B10"], dict(brow=0.0, jaw=0.05)), (B["END"], dict(brow=0.0, jaw=0.05))):
     key_face(CAV, f, **kw)
-blinks(CAV, [60, 260, 470, 700, 980, 1300, 1560, 1760, 2040, 2200])
+blinks(CAV, [60, 200, 420, 560, 760, 990, 1200, 1500, 1640])
 eyes_closed(CAV, B["B10"] + 20, B["END"] + 30, ramp=30)
 
 # lamp flicker in the squeeze (B6) and dimming at the end
@@ -389,19 +389,19 @@ vis(FR, 1, True); vis(FR, F_OPEN + 40, False)
 BEL = O["MAP_Belief"].data; REAL = O["MAP_Real"].data
 def key_bev(cd, f, v):
     cd.bevel_factor_end = v; cd.keyframe_insert("bevel_factor_end", frame=f)
-key_bev(BEL, 1, 0.0); key_bev(BEL, B["B3"] + 150, 0.0); key_bev(BEL, B["B3"] + 420, 1.0)
-key_bev(REAL, 1, 0.0); key_bev(REAL, B["B4"] + 40, 0.0); key_bev(REAL, B["B4"] + 150, 0.62); key_bev(REAL, B["B5"] + 200, 0.78)
+key_bev(BEL, 1, 0.0); key_bev(BEL, B["B3"] + 100, 0.0); key_bev(BEL, B["B3"] + 285, 1.0)
+key_bev(REAL, 1, 0.0); key_bev(REAL, B["B4"] + 40, 0.0); key_bev(REAL, B["B4"] + 150, 0.62); key_bev(REAL, B["B5"] + 140, 0.78)
 for o in (O["MAP_Belief"], O["MAP_Real"], O["MAP_ChamberGlow"]):
-    vis(o, 1, False); vis(o, F_OPEN + 20, True); vis(o, B["B5"] + 150, False); vis(o, B["B11"] + 70, True)
+    vis(o, 1, False); vis(o, F_OPEN + 20, True); vis(o, B["B5"] + 120, False); vis(o, B["B11"] + 50, True)
 gl_em = [n for n in bpy.data.materials["M_ChamberGlow"].node_tree.nodes if n.type == 'EMISSION'][0].inputs["Strength"]
-for f, v in ((1, 0), (B["B3"] + 380, 0), (B["B3"] + 440, 2.5), (B["B4"], 2.5), (B["B4"] + 60, 1.2), (B["B5"] + 120, 0.0)):
+for f, v in ((1, 0), (B["B3"] + 270, 0), (B["B3"] + 310, 2.5), (B["B4"], 2.5), (B["B4"] + 60, 1.2), (B["B5"] + 120, 0.0)):
     gl_em.default_value = v; gl_em.keyframe_insert("default_value", frame=f)
 bel_em = [n for n in bpy.data.materials["M_MAP_Belief"].node_tree.nodes if n.type == 'EMISSION'][0].inputs["Strength"]
 for f, v in ((1, 9), (B["B4"] + 20, 9), (B["B4"] + 70, 2.0), (B["B11"], 1.5)):
     bel_em.default_value = v; bel_em.keyframe_insert("default_value", frame=f)
 FORK = O["MAP_ForkRing"]
-vis(FORK, 1, False); vis(FORK, B["B4"] - 10, True); vis(FORK, B["B5"] + 150, False)
-for k, f in enumerate(range(B["B4"] - 10, B["B5"] + 150, 30)):
+vis(FORK, 1, False); vis(FORK, B["B4"] - 10, True); vis(FORK, B["B5"] + 120, False)
+for k, f in enumerate(range(B["B4"] - 10, B["B5"] + 120, 30)):
     FORK.scale = (1.0 + (0.35 if k % 2 else 0.0),) * 3; FORK.keyframe_insert("scale", frame=f)
 # concrete (B10): plug fills from the bottom; stream on while filling
 PLUG = O["CONCRETE_Plug"]; STR = O["CONCRETE_Stream"]; CH_ = O["CHUTE"]
@@ -424,7 +424,7 @@ CAM = bpy.data.objects.new("CAM_Film", bpy.data.cameras.new("CAM_Film")); sc.col
 CAM.data.sensor_fit = 'AUTO'; CAM.data.clip_start = 0.02; CAM.data.clip_end = 200
 fill = bpy.data.objects.new("L_CamFill", bpy.data.lights.new("L_CamFill", 'POINT')); sc.collection.objects.link(fill)
 fill.data.energy = 3.0; fill.data.color = (1.0, 0.85, 0.72); fill.data.shadow_soft_size = 0.3; fill.parent = CAM; fill.location = (0.15, 0.25, 0.05)
-for f, e in ((1, 6.0), (250, 6.0), (330, 10.0), (470, 10.0), (520, 6.0), (F_OPEN, 6.0), (F_OPEN + 60, 0.0), (B["B6"] - 30, 0.0), (B["B6"], 4.0), (B["B10"], 4.0), (B["B10"] + 80, 0.0)):
+for f, e in ((1, 6.0), (170, 6.0), (230, 10.0), (B["B2"], 10.0), (B["B2"] + 40, 6.0), (F_OPEN, 6.0), (F_OPEN + 60, 0.0), (B["B6"] - 30, 0.0), (B["B6"], 4.0), (B["B10"], 4.0), (B["B10"] + 80, 0.0)):
     fill.data.energy = e; fill.data.keyframe_insert("energy", frame=f)
 
 # ================================================================== CAMERA: one continuous move
@@ -434,23 +434,23 @@ def head_w(f, off=(0, 0, 0)): return bone_w(CAV, "head", f, off)
 CK = []      # (frame, cam location, target, lens)
 def K(f, loc, tgt, lens): CK.append((f, Vector(loc), Vector(tgt), lens))
 f_ = 1;      h = head_w(f_); t = tan_at(s_pelvis(f_) + 0.8); n = up_of(t)
-K(1, h + t * 0.42 + n * -0.02 + Vector((0, -0.12, 0)), h + n * 0.0, 20)
-h = head_w(150); t = tan_at(s_pelvis(150) + 0.8); n = up_of(t)
-K(150, h + t * 0.46 + n * 0.08 + Vector((0, -0.14, 0)), h, 20)
-h = head_w(300); t = tan_at(s_pelvis(300) + 0.8); n = up_of(t)
-K(300, h + t * 0.45 + n * 0.17 + Vector((0, 0.06, 0)), h - t * 0.6, 18)                       # over his helmet, looking along his squeezed back
-sp = s_pelvis(420) + 1.5; K(420, fl(sp) + up_of(tan_at(sp)) * 0.32, fl(sp + 1.0) + up_of(tan_at(sp + 1.0)) * 0.2, 18)   # flies on down the tunnel he trusts
+K(1, h + t * 0.36 + n * 0.05 + Vector((0, -0.30, 0)), h + n * 0.01, 20)
+h = head_w(100); t = tan_at(s_pelvis(100) + 0.8); n = up_of(t)
+K(100, h + t * 0.40 + n * 0.14 + Vector((0, -0.26, 0)), h, 20)
+h = head_w(200); t = tan_at(s_pelvis(200) + 0.8); n = up_of(t)
+K(200, h + t * 0.45 + n * 0.17 + Vector((0, 0.06, 0)), h - t * 0.6, 18)                       # over his helmet, looking along his squeezed back
+sp = s_pelvis(285) + 1.5; K(285, fl(sp) + up_of(tan_at(sp)) * 0.32, fl(sp + 1.0) + up_of(tan_at(sp + 1.0)) * 0.2, 18)   # flies on down the tunnel he trusts
 h = head_w(B["B2"] + 40); t = tan_at(s_pelvis(B["B2"]) + 0.8); n = up_of(t)
-K(B["B2"] + 20, h + t * 0.65 + n * 0.10 + Vector((0, -0.18, 0)), h, 18)                        # whips back to his face
-K(B["B2"] + 120, h + t * 0.40 + n * 0.09 + Vector((0, -0.2, 0)), h - t * 0.2, 18)             # shoulders jammed between the walls
+K(B["B2"] + 20, h + t * 0.58 + n * 0.16 + Vector((0, -0.12, 0)), h, 18)                        # whips back to his face
+K(B["B2"] + 105, h + t * 0.44 + n * 0.16 + Vector((0, -0.16, 0)), h - t * 0.2, 18)             # shoulders jammed between the walls
 h = head_w(F_OPEN); t = tan_at(s_pelvis(F_OPEN) + 0.8); n = up_of(t)
 K(F_OPEN, h + t * 0.40 + n * 0.06 + Vector((0, -0.10, 0)), h, 20)     # tight on his face: the front rock opens behind the edges (all dark)   # profile, looking +Y: front half opens here
 K(F_OPEN + 60, Vector((h.x, -2.2, h.z + 0.1)), Vector((h.x, 0.3, h.z - 0.05)), 24)
-K(B["B3"] + 300, Vector((3.0, -12.5, -3.0)), Vector((3.0, 0.3, -3.2)), 30)                      # the map: whole cave, his route
+K(B["B3"] + 220, Vector((3.0, -12.5, -3.0)), Vector((3.0, 0.3, -3.2)), 30)                      # the map: whole cave, his route
 K(B["B4"] - 10, Vector((3.3, -14.0, -3.0)), Vector((3.3, 0.3, -3.3)), 30)
-K(B["B4"] + 150, Vector((3.0, -7.0, -3.2)), Vector((2.6, 0.3, -3.4)), 30)                     # push toward the fork
-h = head_w(B["B5"] + 150)
-K(B["B5"] + 150, Vector((h.x - 0.3, -2.6, h.z + 0.25)), Vector((h.x, 0.3, h.z)), 28)
+K(B["B4"] + 130, Vector((3.0, -7.0, -3.2)), Vector((2.6, 0.3, -3.4)), 30)                     # push toward the fork
+h = head_w(B["B5"] + 120)
+K(B["B5"] + 120, Vector((h.x - 0.3, -2.6, h.z + 0.25)), Vector((h.x, 0.3, h.z)), 28)
 h = head_w(B["B6"] + 20); t = tan_at(s_pelvis(B["B6"]) + 0.8)
 K(B["B6"] + 20, Vector((h.x + t.x * 0.55, -1.0, h.z + 0.08)), Vector((h.x - t.x * 0.2, 0.3, h.z - 0.05)), 26)
 h = head_w(B["B7"] - 10); t = tan_at(s_pelvis(B["B7"]) + 0.8)
@@ -461,11 +461,11 @@ K(F_STUCK + 10, Vector((hs.x - 0.05, -0.95, hs.z + 0.05)), Vector((hs.x, 0.3, hs
 K(B["B8"] - 5, Vector((6.75, -1.25, -5.2)), Vector((6.72, 0.3, -5.0)), 26)                        # up his body to the kicking feet
 K(B["B8"] + 25, Vector((5.15, -1.55, -4.72)), Vector((5.3, 0.3, -4.88)), 26)      # logo case large, rescuers hauling beside it
 K(B["B8"] + 115, Vector((5.38, -1.8, -4.62)), Vector((5.5, 0.3, -4.84)), 26)
-K(B["B8"] + 185, Vector((5.85, -2.7, -4.6)), Vector((5.85, 0.3, -4.75)), 24)                       # the pocket: rescuers, rope, pulley, case
+K(B["B8"] + 165, Vector((5.85, -2.7, -4.6)), Vector((5.85, 0.3, -4.75)), 24)                       # the pocket: rescuers, rope, pulley, case
 K(B["B9"] - 20, Vector((6.0, -2.5, -4.55)), Vector((6.0, 0.3, -4.7)), 24)
 K(B["B9"] + 60, Vector((6.3, -2.0, -4.75)), Vector((6.4, 0.3, -4.85)), 24)
 K(B["B10"] + 20, Vector((6.6, -1.6, -5.15)), Vector((6.72, 0.3, -5.3)), 26)                       # his boots slip down into the crack
-K(B["B10"] + 110, Vector((2.0, -4.2, -1.8)), Vector((1.0, 0.3, -1.2)), 26)                        # rising up the cut face
+K(B["B10"] + 95, Vector((3.4, -10.5, -3.2)), Vector((3.2, 0.3, -3.2)), 28)                        # pull back: the whole cave, the pour at the top, him far below
 K(B["B11"] - 60, Vector((0.2, -3.7, 0.75)), Vector((0.15, 0.6, 0.15)), 24)     # mixer, chute, pour into the shaft, memorial stone
 K(B["B11"] + 15, Vector((1.25, -1.3, 0.55)), Vector((1.4, 0.65, 0.32)), 24)                          # the sealed shaft + the memorial stone
 K(B["END"], Vector((3.2, -15.5, -2.9)), Vector((3.2, 0.3, -3.1)), 30)                                # pull back: sealed, him still inside
