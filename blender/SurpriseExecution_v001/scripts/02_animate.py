@@ -84,13 +84,13 @@ for f, fl in ((1, 12), (40, 10), (150, 8), (210, 16), (330, 12), (400, 18), (470
 # gavel: origin = grip point; local -Y = toward the head; local X = head axis. Rest: head on the block, handle toward +Y
 GAVEL = O["Gavel"]; BLOCK = O["SoundBlock"]
 DESK_Z = 1.225
-G_REST = Vector((X0 - 0.42, 1.10 + 0.20, DESK_Z + 0.035 + 0.032))
+G_REST = Vector((X0 - 0.42, 1.10 + 0.20, DESK_Z + 0.035 + 0.066))
 R_BASE = Matrix.Rotation(math.radians(12), 4, 'Z') @ Matrix.Rotation(math.radians(-90), 4, 'Y')
 def gavel_M(lift, ang):
     """lift: grip height above rest (m); ang: head raised about the grip (deg)"""
     p = G_REST + Vector((0.0, 0.0, lift))
     return Matrix.Translation(p) @ Matrix.Rotation(math.radians(-ang), 4, 'X') @ R_BASE
-GKEYS = [(1, 0.10, 52), (5, 0.07, 38), (9, 0.012, 4), (10, 0.0, 0), (13, 0.008, 6), (17, 0.0, 0), (60, 0.0, 0),
+GKEYS = [(1, 0.07, 36), (5, 0.05, 26), (9, 0.012, 4), (10, 0.0, 0), (13, 0.008, 6), (17, 0.0, 0), (60, 0.0, 0),
          (180, 0.0, 0), (200, 0.05, 20), (215, 0.0, 0), (230, 0.0, 0), (609, 0.0, 0)]
 # grip relation: gavel handle across the palm (wrap), head on the index side
 M_wrap = wrap_rel(JUDGE, "R", handle_local=Vector((0, 0, 0)))
@@ -155,9 +155,9 @@ def hands_on_knees(f, inset=0.0):
                      pole=k + Vector((0.45 * sg, 0.45, 0.1)), skin=0.012, normal=(0, 0, -1))
 
 # teleport into the cell at SW: key court pose at 609, cell pose at 609.5 (both CONSTANT)
-P_FRAMES = [609.5, 700, 769, 869, 944, 1050, 1194, 1300, 1369, 1430, 1494, 1600, 1669, 1740, 1769, 1830, 1894, 1944, 2000,
+P_FRAMES = [610, 700, 769, 869, 944, 1050, 1194, 1300, 1369, 1430, 1494, 1600, 1669, 1740, 1769, 1830, 1894, 1944, 2000,
             2100, 2169, 2244, 2319, 2400, 2470]
-LEAN = {609.5: 8, 700: 14, 769: 18, 869: 20, 944: 22, 1050: 20, 1194: 24, 1300: 18, 1369: 16, 1430: 8, 1494: 12, 1600: 16,
+LEAN = {610: 8, 700: 14, 769: 18, 869: 20, 944: 22, 1050: 20, 1194: 24, 1300: 18, 1369: 16, 1430: 8, 1494: 12, 1600: 16,
         1669: 18, 1740: 20, 1769: 20, 1830: 18, 1894: 16, 1944: 10, 2000: 12, 2100: 16, 2169: 14, 2244: 12, 2319: 10, 2400: 8, 2470: 6}
 for f in P_FRAMES:
     p_seated(f, flex=LEAN[f], twist=-8 if f >= 769 else 0)
@@ -176,16 +176,16 @@ for f, u in ((POINT0 + 15, 1.0), (POINT1 - 10, 1.0)):
 hands_on_knees(POINT1 + 15)
 fs(POINT0); hands_on_knees(POINT0, inset=0.0)
 # head: tracks the card that matters
-LOOK = [(609.5, "WED"), (700, "FRI"), (769, "THU"), (869, "THU"), (944, "FRI"), (1194, "FRI"), (1369, "FRI"), (1494, "FRI"), (1600, "WED"),
+LOOK = [(610, "WED"), (700, "FRI"), (769, "THU"), (869, "THU"), (944, "FRI"), (1194, "FRI"), (1369, "FRI"), (1494, "FRI"), (1600, "WED"),
         (1669, "WED"), (1769, "THU"), (1944, "THU"), (2100, "WED"), (2169, "WED"), (2244, "TUE"), (2319, "MON"), (2400, "WED"), (2470, "THU")]
 for f, d in LOOK:
     look_at(PC, f, card_c(d), limit=(80, 40))
-FACE_C = [(609.5, dict(brow=-0.2, squint=0.3)), (744, dict(brow=-0.5, squint=0.5)), (869, dict(brow=-0.4, squint=0.4)), (1194, dict(brow=0.3, squint=0.1)),
+FACE_C = [(610, dict(brow=-0.2, squint=0.3)), (744, dict(brow=-0.5, squint=0.5)), (869, dict(brow=-0.4, squint=0.4)), (1194, dict(brow=0.3, squint=0.1)),
           (1369, dict(smile=0.5, squint=0.3)), (1494, dict(brow=-0.4, squint=0.4)), (1769, dict(brow=0.2)), (1944, dict(smile=0.6, squint=0.3)),
           (2169, dict(smile=0.4)), (2394, dict(smile=0.7, squint=0.2))]
 for f, kw in FACE_C: key_face(PRIS, f, **kw)
 blinks(PRIS, [800, 1000, 1250, 1480, 1700, 1990, 2280])
-constant_around(PRIS, 609, 609.5)
+constant_around(PRIS, 609, 610)
 
 # ---- beat 9 (2494-2719): sits back against the wall, hands behind his head, smug
 RECL0, RECL1 = 2494, 2560
@@ -198,6 +198,18 @@ def p_recline(f):
 p_seated(RECL0, flex=6); hands_on_knees(RECL0)
 for f in (RECL1, 2640, 2719, 2800, 2840):
     p_recline(f)
+def hands_relaxed_recline(f):
+    fs(f)
+    sp = Wh(PRIS, "spine02"); hd = Wh(PRIS, "head")
+    fwd = eyes_mid(PRIS) - hd; fwd.z = 0; fwd.normalize()
+    P = sp + fwd * 0.135 + Vector((0.03, 0, 0.02))
+    apply_pose(PRIS, "L", "relaxed", f)
+    place_hand(PRIS, "L", f, P, -fwd, Vector((-1, 0, -0.2)).normalized(), skin=0.014)
+    key_pole(PC, "L", f, sp + Vector((0.45, 0.2, -0.2)))
+    k = Wh(PRIS, "lowerleg01.R"); th = Wh(PRIS, "upperleg01.R").lerp(k, 0.6) + Vector((0, 0, 0.075))
+    apply_pose(PRIS, "R", "relaxed", f)
+    place_hand(PRIS, "R", f, th, Vector((0, 0, -1)), Vector((0.0, -1, -0.2)).normalized(), skin=0.012)
+    key_pole(PC, "R", f, th + Vector((-0.45, 0.35, 0.15)))
 def hands_behind_head(f):
     fs(f)
     hd = Wh(PRIS, "head"); up = (Wt(PRIS, "head") - hd).normalized()
@@ -205,14 +217,14 @@ def hands_behind_head(f):
     for s in "LR":
         sg = 1 if s == "L" else -1
         lat = Vector((sg, 0, 0))
-        P = hd + up * 0.07 - fwd * 0.115 + lat * 0.035          # palm on the back of the skull
-        fdir = (-lat * 0.9 + up * 0.3).normalized()             # fingers toward the other hand
-        apply_pose(PRIS, s, "relaxed", f)
-        place_hand(PRIS, s, f, P, fwd, fdir, skin=0.014)
+        P = hd + up * 0.085 - fwd * 0.135 + lat * 0.02          # palm on the back of the skull (hidden from the front)
+        fdir = (-lat * 0.95 + up * 0.15).normalized()            # fingers toward the other hand
+        apply_pose(PRIS, s, "flat_palm", f)
+        place_hand(PRIS, s, f, P, fwd, (-lat - fwd * 0.3).normalized(), skin=0.014)
         key_pole(PC, s, f, hd + lat * 0.55 + up * 0.25 - fwd * 0.05)
 fs(RECL0 + 20); hands_on_knees(RECL0 + 20)
 for f in (RECL1 + 10, 2640, 2719, 2800, 2838):
-    hands_behind_head(f)
+    hands_relaxed_recline(f)
 for f in (RECL1, 2640, 2719, 2800):
     look_at(PC, f, Vector((0.2, -1.5, 1.6)), limit=(40, 30), blend=0.7, base=(0, -8))
 key_face(PRIS, RECL1, smile=0.8, squint=0.35); key_face(PRIS, 2719, smile=0.9, squint=0.4); key_face(PRIS, 2840, smile=0.7, squint=0.3)
@@ -222,11 +234,11 @@ eyes_closed(PRIS, 2600, 2690, ramp=10)
 BANG = wf("entered") - 22           # door starts at ~2847
 DOOR = O["CellDoor"]
 DOOR.rotation_mode = 'XYZ'
-for f, a in ((1, 0), (BANG - 1, 0), (BANG, 4), (BANG + 5, 98), (BANG + 9, 92), (BANG + 13, 97), (BANG + 18, 95), (END, 95)):
+for f, a in ((1, 0), (BANG - 1, 0), (BANG, -4), (BANG + 5, -98), (BANG + 9, -92), (BANG + 13, -97), (BANG + 18, -95), (END, -95)):
     DOOR.rotation_euler = (0, 0, math.radians(a)); DOOR.keyframe_insert("rotation_euler", frame=f)
 set_interp(DOOR, 'LINEAR')
 UP0 = BANG + 6
-p_recline(UP0); hands_behind_head(UP0)
+p_recline(UP0); hands_relaxed_recline(UP0)
 p_seated(UP0 + 14, flex=-4); key_spine(PC, UP0 + 14, flex=-6)
 hands_on_knees(UP0 + 16)
 for f in (UP0 + 8, UP0 + 30, UP0 + 60):
@@ -244,9 +256,21 @@ GA_STOP = Vector((0.20, 0.98, 0)); GB_STOP = Vector((-0.92, 0.92, 0))
 WALK0 = BANG + 4; ARR = wf("took") - 14
 A_PTS = [(WALK0, GA0), (WALK0 + 30, Vector((1.35, -0.20, 0))), (ARR - 25, Vector((0.55, 0.55, 0))), (ARR, GA_STOP)]
 B_PTS = [(WALK0 + 10, GB0), (WALK0 + 40, Vector((1.40, -0.30, 0))), (ARR - 25, Vector((-0.35, 0.40, 0))), (ARR, GB_STOP)]
-for H, C_, rig, pts, yaws, start in ((HA, AC, GA, A_PTS, [(WALK0, 90), (WALK0 + 30, 75), (ARR - 25, 60), (ARR, 120)], GA0),
-                                     (HB, BC, GB, B_PTS, [(WALK0 + 10, 90), (WALK0 + 40, 80), (ARR - 25, 125), (ARR, 225)], GB0)):
-    pf = path_fn(pts); yf = yaw_fn(yaws)
+def yaw_of(v): return math.degrees(math.atan2(v.x, -v.y))
+def unwrap(seq):
+    out = [seq[0]]
+    for y in seq[1:]:
+        while y - out[-1] > 180: y -= 360
+        while y - out[-1] < -180: y += 360
+        out.append(y)
+    return out
+P_SEATED_C = Vector((-0.35, 1.20, 0))
+A_STOP_YAW = yaw_of(P_SEATED_C - GA_STOP); B_STOP_YAW = yaw_of(P_SEATED_C - GB_STOP)
+for H, C_, rig, pts, stop_yaw, start in ((HA, AC, GA, A_PTS, A_STOP_YAW, GA0), (HB, BC, GB, B_PTS, B_STOP_YAW, GB0)):
+    pf = path_fn(pts)
+    ks = [(f, yaw_of(pf(f + 2) - pf(f - 2))) for f in range(pts[0][0], pts[-1][0] - 8, 6)] + [(pts[-1][0], stop_yaw)]
+    ys = unwrap([k[1] for k in ks]); yaws = [(k[0], y) for k, y in zip(ks, ys)]
+    yf = yaw_fn(yaws)
     stand(H, C_, 1, start, yaws[0][1]); stand(H, C_, pts[0][0], start, yaws[0][1])
     H.walk(pf, yf, pts[0][0], ARR, stride=0.72, lean=5.0)
     for s in "LR":
@@ -259,6 +283,9 @@ for H, C_, rig, pts, yaws, start in ((HA, AC, GA, A_PTS, [(WALK0, 90), (WALK0 + 
 RISE0, RISE1 = wf("took") + 8, wf("away") + 6
 P_STAND = Vector((-0.35, 0.92, 0.0))
 p_seated(RISE0, flex=-2)
+for f in (RISE0, RISE0 + 14):
+    fs(f)
+    for s in "LR": hang_hand(PC, s, f, swing=0.10, out=0.04, bend=0.35)
 HP.key_root(RISE0 + 14, P_SEAT + Vector((0, -0.12, 0.10)), yaw=0, flex=22)
 key_spine(PC, RISE0 + 14, flex=20)
 stand(HP, PC, RISE1, P_STAND, 0, flex=-2)
@@ -295,7 +322,7 @@ for which in "AB":
     for f in range(ARR, 3420, 20):
         fs(f); hang_hand(ctrl, o_side, f, bend=0.15)
 # guards' bodies during the rise: a small pull back + lean; stand planted
-for H, C_, rig, stop, yw in ((HA, AC, GA, GA_STOP, 120), (HB, BC, GB, GB_STOP, 225)):
+for H, C_, rig, stop, yw in ((HA, AC, GA, GA_STOP, A_STOP_YAW), (HB, BC, GB, GB_STOP, B_STOP_YAW)):
     for f, fl in ((ARR + 1, 6), (RISE0, 12), (RISE0 + 14, 18), (RISE1, 4), (3140, 4)):
         stand(H, C_, f, stop, yw, flex=fl); key_spine(C_, f, flex=fl)
     for f in range(ARR, 3150, 30): look_at(C_, f, eyes_mid(PRIS) if False else P_STAND + Vector((0, 0, 1.6)), blend=0.8)
@@ -310,18 +337,21 @@ for f in (RISE1, SH0 + 60, 3140):
     for s in "LR": hang_hand(PC, s, f, swing=0.03, out=0.06, bend=0.25)
 
 # beat 12 (3144-3394): led toward the door (chest-up framing); he looks back over his shoulder at the wall
-LEAD0, LEAD1 = 3150, 3330
+LEAD0, LEAD1 = 3150, 3300
 lead_path = path_fn([(LEAD0, P_STAND), (LEAD0 + 60, Vector((0.10, 0.55, 0))), (LEAD1, Vector((1.05, -0.05, 0)))])
 lead_yaw = yaw_fn([(LEAD0, 0), (LEAD0 + 60, 40), (LEAD1, 62)])
 HP.walk(lead_path, lead_yaw, LEAD0, LEAD1, stride=0.62, lean=4.0)
 for f in range(LEAD0, LEAD1, 30):
     look_at(PC, f, card_c("WED"), limit=(80, 30), blend=0.85)
     for s in "LR": hang_hand(PC, s, f, swing=0.02, out=0.06, bend=0.25)
-for H, C_, off, yw0 in ((HA, AC, Vector((0.50, 0.15, 0)), 120), (HB, BC, Vector((-0.50, -0.10, 0)), 225)):
+for H, C_, off, yw0 in ((HA, AC, Vector((0.44, 0.02, 0)), A_STOP_YAW), (HB, BC, Vector((-0.44, 0.0, 0)), B_STOP_YAW)):
     def gp(f, off=off):
         p = lead_path(f); yw = lead_yaw(f); R = Matrix.Rotation(math.radians(yw), 3, 'Z'); return p + R @ off
     def gy(f, yw0=yw0):
-        u = smoothstep((f - LEAD0) / 50.0); return yw0 + (lead_yaw(f) - yw0) * u if yw0 < 180 else (yw0 - 360) + (lead_yaw(f) - (yw0 - 360)) * u
+        u = smoothstep((f - LEAD0) / 50.0); t = lead_yaw(f)
+        while t - yw0 > 180: t -= 360
+        while t - yw0 < -180: t += 360
+        return yw0 + (t - yw0) * u
     H.walk(gp, gy, LEAD0, LEAD1, stride=0.62, lean=4.0)
 # out of the room once off camera (3400): parked in the corridor
 for H, C_, rig, p in ((HP, PC, PRIS, Vector((3.6, -0.9, 0))), (HA, AC, GA, Vector((3.7, 0.3, 0))), (HB, BC, GB, Vector((3.0, 0.4, 0)))):
@@ -364,22 +394,22 @@ for d, c in CC.items():
 def glow_set(f, vals, cold=None):
     for d, c in CC.items():
         kprop(c, "glow", f, vals.get(d, 0.0)); kprop(c, "cold", f, (cold or {}).get(d, 0.0))
-glow_set(630, {d: 0.25 for d in CC})
-glow_set(wf("Thursday", 1) - 10, {d: 0.15 for d in CC})
-glow_set(wf("Thursday", 1) + 6, {d: 0.10 for d in CC}, cold={"THU": 0.9})
-glow_set(wf("Friday", 1) - 6, {d: 0.10 for d in CC}, cold={"THU": 0.6})
-glow_set(wf("Friday", 1) + 6, {"MON": 0.05, "TUE": 0.05, "WED": 0.05, "THU": 0.05, "FRI": 1.4})
-glow_set(wf("know") , {"MON": 0.05, "TUE": 0.05, "WED": 0.05, "THU": 0.05, "FRI": 1.8})
-glow_set(wf("Friday", 2) - 4, {"FRI": 2.2})
-glow_set(wf("Wednesday", 1) - 8, {"MON": 0.05, "TUE": 0.05, "WED": 0.1, "THU": 0.1})
-glow_set(wf("Wednesday", 1) + 6, {"WED": 0.2, "THU": 0.1}, cold={"WED": 0.9})
-glow_set(wf("Thursday", 2) - 6, {"WED": 0.1, "THU": 0.1}, cold={"WED": 0.3})
-glow_set(wf("Thursday", 2) + 6, {"WED": 0.05, "THU": 1.6})
-glow_set(wf("Thursday", 3) + 30, {"WED": 0.6, "TUE": 0.3, "MON": 0.2})
+glow_set(630, {d: 0.0 for d in CC})
+glow_set(wf("Thursday", 1) - 10, {d: 0.0 for d in CC})
+glow_set(wf("Thursday", 1) + 6, {d: 0.0 for d in CC}, cold={"THU": 1.5})
+glow_set(wf("Friday", 1) - 6, {d: 0.0 for d in CC}, cold={"THU": 0.6})
+glow_set(wf("Friday", 1) + 6, {"FRI": 2.5})
+glow_set(wf("know") , {"FRI": 3.0})
+glow_set(wf("Friday", 2) - 4, {"FRI": 3.5})
+glow_set(wf("Wednesday", 1) - 8, {})
+glow_set(wf("Wednesday", 1) + 6, {}, cold={"WED": 1.5})
+glow_set(wf("Thursday", 2) - 6, {}, cold={"WED": 0.4})
+glow_set(wf("Thursday", 2) + 6, {"THU": 3.0})
+glow_set(wf("Thursday", 3) + 30, {"WED": 1.2, "TUE": 0.8, "MON": 0.6})
 glow_set(2470, {"WED": 0.0, "TUE": 0.0, "MON": 0.0})
 glow_set(3394, {"WED": 0.0})
-glow_set(3600, {"WED": 0.6})
-glow_set(END, {"WED": 0.5})
+glow_set(3600, {"WED": 1.5})
+glow_set(END, {"WED": 1.2})
 BURN = {"FRI": (wf("Friday", 2) + 2, 70), "THU": (wf("Thursday", 3) + 4, 60), "WED": (wf("worked") , 55), "TUE": (wf("through"), 50),
         "MON": (wf("until", 3) - 10, 55)}
 for d, (b0, dur) in BURN.items():
@@ -388,12 +418,12 @@ for d, (b0, dur) in BURN.items():
     vis(c, 1, True); vis(c, b0 + dur + 2, False)
     for ch in c.children: vis(ch, 1, True); vis(ch, b0 + dur * 0.4, False)
 # WED re-forms (3420-3600) and the stamp slams at "surprising"
-RE0, RE1 = 3420, 3590
+RE0, RE1 = 3335, 3560
 cw = CC["WED"]; kprop(cw, "burn", RE0, 1.0); kprop(cw, "burn", RE1, 0.0); kprop(cw, "burn", END, 0.0)
 vis(cw, RE0 - 1, True)
 STAMP = O["StampSurprise"]; ST = wf("surprising") + 2
 vis(STAMP, 1, False); vis(STAMP, ST, True)
-for f, s_ in ((ST, 2.6), (ST + 4, 0.92), (ST + 7, 1.04), (ST + 10, 1.0), (END, 1.0)):
+for f, s_ in ((ST, 2.1), (ST + 4, 0.74), (ST + 7, 0.83), (ST + 10, 0.8), (END, 0.8)):
     STAMP.scale = (s_, s_, s_); STAMP.keyframe_insert("scale", frame=f)
 # card light (one point light riding the active card) + the burn flashes
 CL = bpy.data.lights.new("CardFX", 'POINT'); CL.shadow_soft_size = 0.08; CLO = bpy.data.objects.new("CardFX", CL); sc.collection.objects.link(CLO)
@@ -455,12 +485,14 @@ vis(O["CT_Dust"], 1, True); vis(O["CT_Dust"], 610, False)
 vis(O["CELL_Dust"], 1, False); vis(O["CELL_Dust"], 610, True)
 # guards are parked in the corridor before the bang
 for H, C_, p in ((HA, AC, GA0), (HB, BC, GB0)):
-    stand(H, C_, 1, p, 90)
+    stand(H, C_, 1, p, -90)
 
 for r in (PRIS, JUDGE, GA, GB):
     n = quat_continuity(r); log("quatfix", r.name, n)
 sc["LOG"] = len(LOG)
 # ================================================================== camera, FX, VO
+exec(open(HERE + "/lib_build.py").read())
+exec(open(HERE + "/02b_fx.py").read())
 if os.path.exists(HERE + "/02c_camera.py"):
     exec(open(HERE + "/02c_camera.py").read())
 for o_ in O:

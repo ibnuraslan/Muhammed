@@ -76,7 +76,7 @@ brass = mat("M_Brass", (0.85, 0.55, 0.12), rough=0.25, metal=1.0)
 green_lamp = mat("M_LampShade", (0.02, 0.35, 0.12), rough=0.15, coat=0.8)
 blanket = fabric("M_Blanket", (0.08, 0.16, 0.45), scale=300, bump=0.4)
 mattress = fabric("M_Mattress", (0.80, 0.74, 0.60), scale=500, bump=0.3)
-cork = mat("M_Cork", (0.55, 0.30, 0.12), rough=0.85)
+cork = mat("M_Cork", (0.30, 0.14, 0.05), rough=0.85)
 nt = cork.node_tree; p = nt.nodes["Principled BSDF"]; nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 400
 bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.4; nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
 red_paint = mat("M_RedFrame", (0.55, 0.02, 0.02), rough=0.35, coat=0.3)
@@ -166,7 +166,7 @@ def burn_material():
     b = M('MULTIPLY_ADD', A("burn"), 1.25, -0.12)                                     # threshold
     rel = M('SUBTRACT', d, b)                                                         # >0 = paper left
     alpha = M('GREATER_THAN', rel, 0.0)
-    ember = M('MULTIPLY', M('LESS_THAN', rel, 0.035), alpha)                         # thin glowing front
+    ember = M('MULTIPLY', M('LESS_THAN', rel, 0.05), alpha)                         # thin glowing front
     char = M('SUBTRACT', 1.0, M('MULTIPLY', rel, 1.0 / 0.12, clamp=True), clamp=True)   # charred band
     # paper colour: red header above v>0.72, cream below; the ink (material slot 1) is dark
     hdr = M('GREATER_THAN', v, 0.74)
@@ -183,16 +183,16 @@ def burn_material():
     L.new(mxi.outputs['Result'], mch.inputs['A']); mch.inputs['B'].default_value = (0.02, 0.012, 0.008, 1)
     L.new(mch.outputs['Result'], p.inputs["Base Color"])
     # emission: header glow (warm or cold) + the burning front
-    gw = M('MULTIPLY', A("glow"), hdr); gc = M('MULTIPLY', A("cold"), 1.0)
+    gw = M('MULTIPLY', A("glow"), M('MULTIPLY_ADD', hdr, 0.6, 0.4)); gc = M('MULTIPLY', A("cold"), 1.0)
     ewarm = N.new("ShaderNodeMix"); ewarm.data_type = 'RGBA'; ewarm.inputs['Factor'].default_value = 1.0
-    cw = N.new("ShaderNodeCombineColor"); L.new(M('MULTIPLY', gw, 1.0), cw.inputs[0]); L.new(M('MULTIPLY', gw, 0.35), cw.inputs[1]); L.new(M('MULTIPLY', gw, 0.05), cw.inputs[2])
+    cw = N.new("ShaderNodeCombineColor"); L.new(M('MULTIPLY', gw, 1.0), cw.inputs[0]); L.new(M('MULTIPLY', gw, 0.22), cw.inputs[1]); L.new(M('MULTIPLY', gw, 0.01), cw.inputs[2])
     cc = N.new("ShaderNodeCombineColor"); L.new(M('MULTIPLY', gc, 0.15), cc.inputs[0]); L.new(M('MULTIPLY', gc, 0.40), cc.inputs[1]); L.new(M('MULTIPLY', gc, 1.0), cc.inputs[2])
-    ce = N.new("ShaderNodeCombineColor"); L.new(M('MULTIPLY', ember, 1.0), ce.inputs[0]); L.new(M('MULTIPLY', ember, 0.32), ce.inputs[1]); L.new(M('MULTIPLY', ember, 0.03), ce.inputs[2])
+    ce = N.new("ShaderNodeCombineColor"); L.new(M('MULTIPLY', ember, 4.0), ce.inputs[0]); L.new(M('MULTIPLY', ember, 1.3), ce.inputs[1]); L.new(M('MULTIPLY', ember, 0.12), ce.inputs[2])
     s1 = N.new("ShaderNodeMix"); s1.data_type = 'RGBA'; s1.blend_type = 'ADD'; s1.inputs['Factor'].default_value = 1.0
     L.new(cw.outputs[0], s1.inputs['A']); L.new(cc.outputs[0], s1.inputs['B'])
     s2 = N.new("ShaderNodeMix"); s2.data_type = 'RGBA'; s2.blend_type = 'ADD'; s2.inputs['Factor'].default_value = 1.0
     L.new(s1.outputs['Result'], s2.inputs['A']); L.new(ce.outputs[0], s2.inputs['B'])
-    L.new(s2.outputs['Result'], p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = 6.0
+    L.new(s2.outputs['Result'], p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = 2.5
     tr = N.new("ShaderNodeBsdfTransparent"); ms = N.new("ShaderNodeMixShader")
     L.new(alpha, ms.inputs["Fac"]); L.new(tr.outputs[0], ms.inputs[1]); L.new(p.outputs[0], ms.inputs[2])
     L.new(ms.outputs[0], out.inputs["Surface"])
@@ -337,7 +337,7 @@ STAMP = join(st_parts, "StampSurprise")
 ink_m = mat("M_StampInk", (0.80, 0.01, 0.02), rough=0.6, emit=((1.0, 0.02, 0.02), 0.6))
 STAMP.data.materials.clear(); STAMP.data.materials.append(ink_m)
 STAMP.parent = CCARDS["WED"]; STAMP.matrix_parent_inverse = Matrix.Identity(4)
-STAMP.location = (0.0, -0.0035, -0.03); STAMP.rotation_euler = (0, math.radians(-14), 0); STAMP.scale = (1, 1, 1)
+STAMP.location = (0.0, -0.0035, -0.03); STAMP.rotation_euler = (0, math.radians(-14), 0); STAMP.scale = (0.8, 0.8, 0.8)
 C(STAMP)
 
 # ================================================================== COURT (X0 = -30)
@@ -375,7 +375,10 @@ for sx in (-0.055, 0.055):
     rg = cyl("GavelBand", 0.034, 0.012, (sx, 0, 0), brass, rot=(0, math.radians(90), 0), verts=32)
     gh = join([gh, rg], "GavelHead")
 hdl = cyl("GavelHandle", 0.012, 0.26, (0, 0.14, 0), walnut, rot=(math.radians(90), 0, 0), verts=24, bevel=0.003)
-GAVEL = join([gh, hdl], "Gavel"); set_origin(GAVEL, (0, 0.20, 0)); K(GAVEL)
+GAVEL = join([gh, hdl], "Gavel")
+bpy.ops.object.select_all(action='DESELECT'); GAVEL.select_set(True); bpy.context.view_layer.objects.active = GAVEL
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+set_origin(GAVEL, (0, 0.20, 0)); K(GAVEL)
 GAVEL.location = (X0 - 0.42, 1.10 + 0.20, DESK_Z + 0.035 + 0.032)      # resting with the head on the block
 np_ = K(box("NamePlateBar", (0.42, 0.06, 0.09), (X0 - 0.06, 1.02, DESK_Z + 0.045), walnut, bevel=0.01))
 K(logo_plane("NamePlateLogo", 0.38, (X0 - 0.06, 0.9885, DESK_Z + 0.047), (math.radians(90), 0, 0), logo=LOGO_DARK, bg=(0.90, 0.66, 0.25), metal=0.8, rough=0.25))
@@ -398,21 +401,21 @@ M_CTCAL = Matrix.Translation((X0 + 1.55, 2.575, 2.05))
 TCARDS, TBOARD = calendar("TCAL", M_CTCAL, "SET_COURT")
 
 # ================================================================== CAST
-def recolor(m, col, gain=1.6, keep=0.12):
+def recolor(m, col, gain=1.6, keep=0.12, offset=0.0):
     if not m or not m.use_nodes: return
     nt = m.node_tree
     for nd in list(nt.nodes):
         if nd.type == 'TEX_IMAGE' and nd.image and "diffuse" in nd.image.name.lower():
             for lk in list(nd.outputs['Color'].links):
                 bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(nd.outputs['Color'], bw.inputs[0])
-                mm = nt.nodes.new("ShaderNodeMath"); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = gain; mm.use_clamp = True
+                mm = nt.nodes.new("ShaderNodeMath"); mm.operation = 'MULTIPLY_ADD'; mm.inputs[1].default_value = gain; mm.inputs[2].default_value = offset; mm.use_clamp = True
                 nt.links.new(bw.outputs[0], mm.inputs[0])
                 mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
                 mx.inputs['B'].default_value = (*col, 1)
                 nt.links.new(mm.outputs[0], mx.inputs['A']); nt.links.new(mx.outputs['Result'], lk.to_socket)
 
 RACE_C = {"asian": 0.03, "caucasian": 0.92, "african": 0.05}
-PRIS, PB = human("Pris", 1.0, 0.56, RACE_C, "short03/short03.mhclo", "young_caucasian_male2/young_caucasian_male2.mhmat",
+PRIS, PB = human("Pris", 1.0, 0.56, RACE_C, "short02/short02.mhclo", "young_caucasian_male2/young_caucasian_male2.mhmat",
                  "eyebrow001/eyebrow001.mhclo", height=0.55, weight=0.5, muscle=0.55,
                  clothes=["male_casualsuit01/male_casualsuit01.mhclo", "shoes03/shoes03.mhclo"])
 JUDGE, JB = human("Judge", 1.0, 0.86, RACE_C, "short01/short01.mhclo", "old_caucasian_male/old_caucasian_male.mhmat",
@@ -428,7 +431,10 @@ CAST = ((PRIS, PB), (JUDGE, JB), (GA, GAB), (GB_, GBB))
 for r, b in CAST:
     bake_keys(b); eye_fix(r)
 eye_group_fix()
-HAIR = {PRIS: (0.10, 0.06, 0.035), JUDGE: (0.75, 0.74, 0.72), GA: (0.05, 0.04, 0.035), GB_: (0.06, 0.05, 0.045)}
+for c in JUDGE.children:
+    if c.type == 'MESH' and any(k in c.name.lower() for k in ("short", "eyebrow")):
+        for m in c.data.materials: recolor(m, (0.80, 0.79, 0.77), gain=0.8, offset=0.35)
+HAIR = {PRIS: (0.10, 0.06, 0.035), GA: (0.05, 0.04, 0.035), GB_: (0.06, 0.05, 0.045)}
 for rig, col in HAIR.items():
     for c in rig.children:
         if c.type == 'MESH' and any(k in c.name.lower() for k in ("short", "eyebrow")):
@@ -450,7 +456,8 @@ for rig, spec in WARD.items():
                 for i, m in enumerate(c.data.materials):
                     if m is None: continue
                     m2 = m.copy(); m2.name = "M_" + rig.name + "_" + key; c.data.materials[i] = m2
-                    recolor(m2, col, gain=1.7 if key != "elegantsuit01" else 1.0)
+                    if rig is PRIS and key != "shoes": recolor(m2, col, gain=0.9, offset=0.45)
+                    else: recolor(m2, col, gain=1.7 if key != "elegantsuit01" else 1.0)
 print("CHILDREN", {r.name: [c.name for c in r.children] for r, _ in CAST})
 
 # ================================================================== look and render settings
