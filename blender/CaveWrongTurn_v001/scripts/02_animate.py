@@ -52,10 +52,11 @@ def catmull_pts(pts, n=10):
     out.append(P[-1]); return out
 ROUTE_C = catmull_pts([(x, 0, z) for x, z, h, w in PASS["WRONG"]] + [(6.45, 0, -4.75)], 12)
 # floor points along the route (ray down from the centre line), smoothed
+Y_OFF = 0.08          # his crawl line sits 12 cm toward the back wall, so both hands plant over real floor in the cut views
 FL = []
 for c in ROUTE_C:
-    z = floor_at(c.x, c.z)
-    FL.append(Vector((c.x, 0, z if z is not None else c.z - 0.3)))
+    z = floor_at(c.x, c.z, Y_OFF)
+    FL.append(Vector((c.x, Y_OFF, z if z is not None else c.z - 0.3)))
 for _ in range(3):
     FL = [FL[0]] + [(FL[i - 1] + FL[i] * 2 + FL[i + 1]) / 4 for i in range(1, len(FL) - 1)] + [FL[-1]]
 ARC = [0.0]
@@ -98,11 +99,12 @@ def key_root_M(H, rig, f, pos, R3):
 def key_pole(rig, name, f, pole):
     pb = rig.PB[name]; pb.location = rig.rest(name).to_3x3().inverted() @ (Vector(pole) - rig.BN[name].head_local)
     pb.keyframe_insert("location", frame=f, group=name)
+FOOT_X = float(os.environ.get('FOOT_X', '35'))
 def leg_fk(rig, s, f, hip_flex=0.0, hip_abd=0.0, knee=0.0):
     sx = 1 if s == "L" else -1
     rig.key_rot("upperleg01." + s, f, [("X", hip_flex), ("Y", -sx * hip_abd)])
     rig.key_rot("lowerleg01." + s, f, [("X", knee)])
-    rig.key_rot("foot." + s, f, [("X", -25.0)])
+    rig.key_rot("foot." + s, f, [("X", FOOT_X)])
 
 # ================================================================== CAVER: crawl B1..B7
 F_SLIDE = B["B7"] + 15          # starts to tip over the lip
@@ -124,32 +126,34 @@ def caver_prone_keys(f):
     ph = (f % CYC) / CYC
     # spine: undulates a little with the pulls; head lifted to look ahead, turned to his right (toward the open side)
     turn = -38.0 if f < B["B3"] + 80 else -30.0
-    pitch = -66.0 if f < 330 else -58.0
+    pitch = -60.0 if f < 330 else -50.0
     HC.key_spine(f, flex=-6 + 4 * math.sin(2 * math.pi * ph), twist=5 * math.sin(2 * math.pi * ph), side=3 * math.sin(2 * math.pi * ph),
                  head=(pitch, turn))
-    # legs: alternating frog push (contralateral to the arms)
+    # legs: follow the passage behind him (hip bends with the tube's curve), alternating toe pushes
+    d_leg = -tan_at(s - 0.5, 0.7)
+    curve = math.degrees(math.asin(max(-1.0, min(1.0, d_leg.dot(n)))))      # + = the passage behind rises: legs lift
     for s_, off in (("L", 0.0), ("R", 0.5)):
         k = 0.5 + 0.5 * math.sin(2 * math.pi * (ph + off))
-        leg_fk(RC, s_, f, hip_flex=-6 - 14 * k, hip_abd=10 + 14 * k, knee=10 + 28 * k)
+        leg_fk(RC, s_, f, hip_flex=curve + 2 * k, hip_abd=3 + 4 * k, knee=8 + 26 * k)
 # hand plants: each hand alternately plants ahead on the floor and pulls the body forward
-SH_AHEAD = 0.50     # plant distance ahead of the shoulder
+SH_AHEAD = 0.40     # plant distance ahead of the shoulder
 def shoulder_s(f): return s_pelvis(f) + 0.52
 def caver_hand_keys(f0, f1):
     for s_, off in (("L", 0), ("R", CYC // 2)):
-        sy = 0.17 if s_ == "L" else -0.17          # body +X (his left) maps to world +Y
+        sy = 0.12 if s_ == "L" else -0.12          # body +X (his left) maps to world +Y
         k = (f0 - off) // CYC - 1
         while True:
             fp = off + k * CYC                       # plant frame
             if fp > f1: break
             fr = fp + int(0.68 * CYC)                # release frame
-            sp = shoulder_s(fp) + SH_AHEAD
+            sp = min(shoulder_s(fp) + SH_AHEAD, ARC[-1] - 0.06)
             t = tan_at(sp); n = up_of(t); c0 = fl(sp) + Vector((0, sy, 0)) + n * 0.3
             hits = [h_ for h_ in (cast(c0, -n, True, 0.6), cast(c0, -n, False, 0.6)) if h_ is not None]
             P = max(hits, key=lambda h_: h_.dot(n)) if hits else fl(sp) + Vector((0, sy, 0))
             P = P + n * 0.006
             for f in (fp, fp + 6, fr):
                 if f0 <= f <= f1:
-                    place_hand(CAV, s_, f, P, -n, t, skin=0.016)
+                    place_hand(CAV, s_, f, P, -n, t, skin=0.026)
                     apply_pose(CAV, s_, "flat_palm", f, amount=0.85)
             # the reach: lift and swing forward to the next plant
             fm = fr + (CYC - int(0.68 * CYC)) // 2
@@ -166,7 +170,7 @@ def caver_hand_keys(f0, f1):
             k += 1
 for f in range(1, F_SLIDE + 1, 3):
     caver_prone_keys(f)
-caver_hand_keys(1, F_SLIDE)
+caver_hand_keys(1, F_SLIDE - 40)
 
 # ------------------------------------------------------------------ B7 slide head-first into the crack, stuck upside down, facing the open side (-Y)
 crack_top = Vector((6.72, 0, floor_at(6.72, -4.4) or -5.0))
