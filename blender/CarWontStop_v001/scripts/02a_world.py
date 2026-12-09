@@ -97,7 +97,7 @@ PASS = [(LANE, 150, 24), (LANE, 300, 26), (LANE, 430, 25), (-LANE, 610, 27), (LA
         (-LANE, 1060, 28), (LANE, 1180, 24), (LANE, 1300, 27), (LANE, 1410, 22), (LANE, 1470, 24), (LANE, 1600, 25),
         (-LANE, 1660, 26), (LANE, 2010, 24), (-LANE, 2080, 25), (LANE, 2230, 22), (LANE, 2380, 24), (-LANE, 2470, 23)]
 for i, (lx, fp, v) in enumerate(PASS):
-    o = traffic_car(TPL[i % len(TPL)], "Traffic_%02d" % i); drive(o, lx, fp, 0.0, v); TR.append(o)
+    o = traffic_car(TPL[i % len(TPL)], "Traffic_%02d" % i); drive(o, lx, round(fp * G_RATIO), 0.0, v); TR.append(o)
 # oncoming traffic on the far carriageway (headlights streaming past)
 OPP_C = MED_X - 0.75 - 0.3 - LANE * 1.5
 for i in range(22):

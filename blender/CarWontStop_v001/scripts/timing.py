@@ -54,3 +54,18 @@ def S(f):
     """distance driven (m) at frame f (fractional ok); S(1) = 0"""
     f = max(1.0, min(len(_S) - 2.0, float(f))); i = int(f); u = f - i
     return _S[i] * (1 - u) + _S[i + 1] * u
+
+# ---- blocking -> VO mapping: action offsets were authored on the blocking timeline; each beat scales by its own ratio
+_BLK = {b: (F(s), F(e)) for b, s, e in _blocking()}
+_BLK["B1"] = (1, _BLK["B1"][1])
+def _ratio(b): return (B[b][1] - B[b][0]) / float(_BLK[b][1] - _BLK[b][0])
+def T(b, k):
+    """frame of an action authored k frames after the start of beat b (blocking timeline)"""
+    return B[b][0] + k * _ratio(b)
+def TE(b, k):
+    """frame of an action authored k frames before the end of beat b"""
+    return B[b][1] - k * _ratio(b)
+def T1(f):
+    """an absolute blocking frame inside B1 (the opening), mapped to the VO timeline"""
+    return T("B1", f - 1)
+G_RATIO = FRAME_END / 2815.0

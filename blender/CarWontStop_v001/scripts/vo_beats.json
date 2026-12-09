@@ -1,0 +1,51 @@
+{
+ "beats": [
+  {
+   "beat": "B1",
+   "start": 0.0,
+   "end": 6.52
+  },
+  {
+   "beat": "B2",
+   "start": 6.52,
+   "end": 10.18
+  },
+  {
+   "beat": "B3",
+   "start": 10.18,
+   "end": 13.3
+  },
+  {
+   "beat": "B4",
+   "start": 13.3,
+   "end": 19.28
+  },
+  {
+   "beat": "B5",
+   "start": 19.28,
+   "end": 21.14
+  },
+  {
+   "beat": "B6",
+   "start": 21.14,
+   "end": 24.88
+  },
+  {
+   "beat": "B7",
+   "start": 24.88,
+   "end": 30.28
+  },
+  {
+   "beat": "B8",
+   "start": 30.28,
+   "end": 34.68
+  },
+  {
+   "beat": "B9",
+   "start": 34.68,
+   "end": 37.6
+  }
+ ],
+ "end": 37.6,
+ "source": "CarWontStop_v001_VO.mp3, faster-whisper small.en word starts: Mark 6.52, when 10.18, His 13.30, Mark 19.28, but 21.14, and 24.88, The 30.28, and 34.68, on. ends 37.60"
+}

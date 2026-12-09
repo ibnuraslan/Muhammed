@@ -462,8 +462,8 @@ FRONT = 2.43                       # hero front bumper (car frame)
 QUEUE_LEN = 23.7                   # stop line -> back of the centre-lane queue
 Y_INT = S(END_BLACK) + FRONT + 12.0 + QUEUE_LEN
 INTX.location = (0, Y_INT, 0)
-Y_SIGN = S(200) + FRONT; GANTRY.location = (0, Y_SIGN, 0)
-Y_BILL = S(380) + FRONT + 6.0; BILL.location = (17.5, Y_BILL, 0); BILL.rotation_euler = (0, 0, math.radians(-18))
+Y_SIGN = S(T1(200)) + FRONT; GANTRY.location = (0, Y_SIGN, 0)
+Y_BILL = S(T1(380)) + FRONT + 6.0; BILL.location = (17.5, Y_BILL, 0); BILL.rotation_euler = (0, 0, math.radians(-18))
 for k, v in enumerate(("05", "04", "03", "02", "01")):
     fk = bf("B7", 0.50 + 0.105 * k); O_ = bpy.data.objects["Pave_" + v]; O_.location = (0, S(fk) + 1.2, 0.008)
 Y_BEND = Y_INT - 150.0             # the freeway ends: the median barrier stops here (a crash cushion)

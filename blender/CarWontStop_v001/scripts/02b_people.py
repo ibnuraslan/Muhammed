@@ -64,10 +64,10 @@ BRK = O["Brake_Pivot"]; PAD = O["Brake_Pad"]
 def pedal_angle_fn():
     k = [(1, 12.0)]
     a3, e3 = B["B3"]
-    k += [(a3 - 30, 12.0), (a3, 14.0), (a3 + 18, 6.0), (a3 + 30, 27.0), (a3 + 58, 27.0), (a3 + 74, 8.0), (a3 + 86, 28.0),
-          (a3 + 118, 28.0), (a3 + 132, 10.0), (a3 + 144, 28.5), (e3, 28.5)]
+    k += [(a3 - 30, 12.0), (a3, 14.0), (T("B3", 18), 6.0), (T("B3", 30), 27.0), (T("B3", 58), 27.0), (T("B3", 74), 8.0), (T("B3", 86), 28.0),
+          (T("B3", 118), 28.0), (T("B3", 132), 10.0), (T("B3", 144), 28.5), (e3, 28.5)]
     a5, e5 = B["B5"]
-    k += [(a5, 28.0), (a5 + 20, 9.0), (a5 + 32, 28.5), (a5 + 60, 28.5), (a5 + 74, 10.0), (a5 + 86, 28.5), (e5, 28.5)]
+    k += [(a5, 28.0), (T("B5", 20), 9.0), (T("B5", 32), 28.5), (T("B5", 60), 28.5), (T("B5", 74), 10.0), (T("B5", 86), 28.5), (e5, 28.5)]
     k += [(B["B9"][0], 28.5), (FRAME_END, 28.5)]
     return pchip(k)
 PEDAL = pedal_angle_fn()
@@ -163,16 +163,16 @@ A1, E1 = B["B1"]; A2, E2 = B["B2"]; A3, E3 = B["B3"]; A4, E4 = B["B4"]; A5, E5 =
 A6, E6 = B["B6"]; A7, E7 = B["B7"]; A8, E8 = B["B8"]; A9, E9 = B["B9"]
 END = FRAME_END
 # --- Mark: braced, arms on the wheel; leans in harder when the pedal goes to the floor; braces back for 'hold on'
-body_track("Mark", 1, END, pchip([(1, 4.0), (A3, 4.0), (A3 + 30, 9.0), (E3, 7.0), (A5, 9.0), (E5, 6.0), (A9 + 40, -2.0), (END, -3.0)]),
+body_track("Mark", 1, END, pchip([(1, 4.0), (A3, 4.0), (T("B3", 30), 9.0), (E3, 7.0), (A5, 9.0), (E5, 6.0), (T("B9", 40), -2.0), (END, -3.0)]),
            twistf=lambda f: 0.0, step=8, ph=0.3)
 GRIP_FR = sorted(set(list(range(1, END, 40)) + [END]))
 for f in GRIP_FR:
     wheel_grip(f, "L", 152.0); wheel_grip(f, "R", 28.0)
 # head: eyes on the road, a glance at the speedometer, at his feet when the pedal sinks, then the road
-for f, yw, pt in ((1, 0, 2), (A2 + 60, 0, 2), (A2 + 140, 6, 10), (A2 + 200, 0, 2), (A3 + 20, -2, 16), (A3 + 60, -2, 22),
-                  (E3 - 30, 0, 8), (A4 + 40, 0, 0), (A4 + 200, 8, 0), (A4 + 260, 0, 0), (A5, -4, 4), (E5, 0, -2), (END, 0, -4)):
+for f, yw, pt in ((1, 0, 2), (T("B2", 60), 0, 2), (T("B2", 140), 6, 10), (T("B2", 200), 0, 2), (T("B3", 20), -2, 16), (T("B3", 60), -2, 22),
+                  (TE("B3", 30), 0, 8), (T("B4", 40), 0, 0), (T("B4", 200), 8, 0), (T("B4", 260), 0, 0), (A5, -4, 4), (E5, 0, -2), (END, 0, -4)):
     key_head(CTRL["Mark"], f, yw, pt)
-for f, kw in ((1, dict(brow=-0.6, squint=0.4, jaw=0.05)), (A3, dict(brow=-0.6, squint=0.4, jaw=0.1)), (A3 + 40, dict(brow=0.8, jaw=0.35)),
+for f, kw in ((1, dict(brow=-0.6, squint=0.4, jaw=0.05)), (A3, dict(brow=-0.6, squint=0.4, jaw=0.1)), (T("B3", 40), dict(brow=0.8, jaw=0.35)),
               (E3, dict(brow=-0.8, squint=0.6, jaw=0.05)), (A5, dict(brow=-1.0, squint=0.7, jaw=0.2)), (E5, dict(brow=-0.8, squint=0.6, jaw=0.1)),
               (A9, dict(brow=0.9, jaw=0.4)), (END, dict(brow=1.0, jaw=0.45))):
     key_face(MARK, f, **kw)
@@ -195,29 +195,29 @@ for f in sorted(set(list(range(1, A9, 40)) + [A9])):
     if f < A9:
         surface_hand(CTRL["Wife"], "L", f, thigh_point(WIFE, "L", f), Vector((0, 1, 0)), pose="relaxed", normal=(0, 0, -1),
                      pole=Wh(WIFE, "upperarm01.L") + Vector((-0.2, -0.2, -0.3)))
-for f, yw, pt in ((1, -25, 4), (A2 + 120, -30, 2), (A2 + 220, -10, 10), (A3, -20, 20), (A4, -40, 0), (A4 + 140, -60, -4),
-                  (A4 + 220, -30, 0), (A6, 0, 0), (A8, -20, 0), (A9, 40, 6), (END, 30, 4)):
+for f, yw, pt in ((1, -25, 4), (T("B2", 120), -30, 2), (T("B2", 220), -10, 10), (A3, -20, 20), (A4, -40, 0), (T("B4", 140), -60, -4),
+                  (T("B4", 220), -30, 0), (A6, 0, 0), (A8, -20, 0), (A9, 40, 6), (END, 30, 4)):
     key_head(CTRL["Wife"], f, yw, pt)
 for f, kw in ((1, dict(brow=0.7, jaw=0.15)), (A3, dict(brow=1.0, jaw=0.3)), (A6, dict(brow=0.9, jaw=0.2)), (A9, dict(brow=1.0, jaw=0.35)), (END, dict(brow=1.0, jaw=0.3))):
     key_face(WIFE, f, **kw)
 blinks(WIFE, [150, 420, 700, 1100, 1500, 1900, 2250])
 
 # --- Daughter: rear centre, hands on her knees, scared; leans forward and grabs her mother's hand at 'hold on' (B9)
-body_track("Daughter", 1, END, pchip([(1, 2.0), (A4, 4.0), (A8, 6.0), (A9, 8.0), (A9 + 50, 10.0), (END, 10.0)]), twistf=pchip([(1, 0.0), (A9, 0.0), (A9 + 50, -6.0), (END, -6.0)]), step=8, ph=2.0)
+body_track("Daughter", 1, END, pchip([(1, 2.0), (A4, 4.0), (A8, 6.0), (A9, 8.0), (T("B9", 18), 16.0), (END, 16.0)]), twistf=pchip([(1, 0.0), (A9, 0.0), (T("B9", 50), -6.0), (END, -6.0)]), step=8, ph=2.0)
 for f in sorted(set(list(range(1, END, 40)) + [END])):
     fs(f)
     for s in "LR":
-        if s == "R" and f > A9: continue
+        if f > A9: continue
         surface_hand(CTRL["Daughter"], s, f, thigh_point(DAUG, s, f, 0.7), Vector((0, 1, -0.2)), pose="relaxed", normal=(0, 0, -1),
                      pole=Wh(DAUG, "upperarm01." + s) + Vector((0.25 * (1 if s == "L" else -1) * -1, -0.2, -0.3)))
-for f, yw, pt in ((1, 10, 0), (A3, 0, 10), (A4, 35, 0), (A6, 0, -2), (A8, 30, 0), (A9, 0, -6), (A9 + 20, 0, -14), (END, 0, -12)):
+for f, yw, pt in ((1, 10, 0), (A3, 0, 10), (A4, 35, 0), (A6, 0, -2), (A8, 30, 0), (A9, 0, -6), (T("B9", 20), 0, -14), (END, 0, -12)):
     key_head(CTRL["Daughter"], f, yw, pt)
 for f, kw in ((1, dict(brow=0.8, jaw=0.1)), (A4, dict(brow=1.0, jaw=0.25)), (A9, dict(brow=1.0, jaw=0.35)), (END, dict(brow=1.0, jaw=0.3))):
     key_face(DAUG, f, **kw)
 blinks(DAUG, [120, 380, 640, 980, 1420, 1830, 2210])
 
 # --- Bro: rear right, the phone at his left ear, shouting to the dispatcher; braces on the seat in front for 'hold on'
-body_track("Bro", 1, END, pchip([(1, 4.0), (A4, 6.0), (A4 + 60, 12.0), (E4, 10.0), (A8, 12.0), (A9, 14.0), (END, 10.0)]),
+body_track("Bro", 1, END, pchip([(1, 4.0), (A4, 6.0), (T("B4", 60), 12.0), (E4, 10.0), (A8, 12.0), (A9, 14.0), (END, 10.0)]),
            twistf=pchip([(1, 0.0), (A4, -6.0), (E4, -6.0), (A9, 0.0), (END, 0.0)]), step=8, ph=0.7)
 for f in sorted(set(list(range(1, END, 30)) + [END])):
     fs(f)
@@ -233,38 +233,29 @@ for f in sorted(set(list(range(1, END, 30)) + [END])):
 fs(1)
 PH.matrix_world = W(BRO, "wrist.L") @ R_PHONE
 owner_switch(PH, 2, BRO, "wrist.L", log=log)
-for f, yw, pt in ((1, 0, 2), (A4, -10, 0), (A4 + 100, -14, -4), (E4, -8, 0), (A8, -6, -2), (A9, 0, 2), (END, 0, 4)):
+for f, yw, pt in ((1, 0, 2), (A4, -10, 0), (T("B4", 100), -14, -4), (E4, -8, 0), (A8, -6, -2), (A9, 0, 2), (END, 0, 4)):
     key_head(CTRL["Bro"], f, yw, pt)
-for f, kw in ((1, dict(brow=0.4, jaw=0.2)), (A4, dict(brow=-0.6, jaw=0.75)), (A4 + 40, dict(brow=-0.8, jaw=0.35)), (A4 + 80, dict(brow=-0.8, jaw=0.85)),
-              (A4 + 130, dict(brow=-0.6, jaw=0.3)), (A4 + 180, dict(brow=-0.9, jaw=0.9)), (A4 + 240, dict(brow=-0.7, jaw=0.4)), (A4 + 300, dict(brow=-0.9, jaw=0.85)),
-              (E4, dict(brow=-0.6, jaw=0.4)), (A8, dict(brow=-0.8, jaw=0.8)), (A8 + 80, dict(brow=-0.8, jaw=0.4)), (A8 + 160, dict(brow=-0.9, jaw=0.9)),
-              (A8 + 260, dict(brow=-0.8, jaw=0.5)), (A9, dict(brow=0.6, jaw=0.95)), (A9 + 120, dict(brow=0.8, jaw=0.9)), (END, dict(brow=0.9, jaw=0.6))):
+for f, kw in ((1, dict(brow=0.4, jaw=0.2)), (A4, dict(brow=-0.6, jaw=0.75)), (T("B4", 40), dict(brow=-0.8, jaw=0.35)), (T("B4", 80), dict(brow=-0.8, jaw=0.85)),
+              (T("B4", 130), dict(brow=-0.6, jaw=0.3)), (T("B4", 180), dict(brow=-0.9, jaw=0.9)), (T("B4", 240), dict(brow=-0.7, jaw=0.4)), (T("B4", 300), dict(brow=-0.9, jaw=0.85)),
+              (E4, dict(brow=-0.6, jaw=0.4)), (A8, dict(brow=-0.8, jaw=0.8)), (T("B8", 80), dict(brow=-0.8, jaw=0.4)), (T("B8", 160), dict(brow=-0.9, jaw=0.9)),
+              (T("B8", 260), dict(brow=-0.8, jaw=0.5)), (A9, dict(brow=0.6, jaw=0.95)), (T("B9", 120), dict(brow=0.8, jaw=0.9)), (END, dict(brow=0.9, jaw=0.6))):
     key_face(BRO, f, **kw)
 blinks(BRO, [200, 520, 900, 1250, 1700, 2100, 2450])
-# --- B9 'hold on': the wife reaches back between the front seats, palm up; the daughter's hand closes over it
-GRAB = Vector((0.03, -0.30, 1.19))
-GA = A9 + 18                     # the hands meet here
-for f, u in ((A9, 0.0), (A9 + 10, 0.55), (GA, 1.0)):
-    fs(f)
-    sh = Wh(WIFE, "upperarm01.L"); start = thigh_point(WIFE, "L", f)
-    P_ = start.lerp(GRAB + Vector((0, 0, 0.05 * (1 - u))), u)
-    if u < 1.0:
-        surface_hand(CTRL["Wife"], "L", f, P_ + Vector((0, 0, 0.25 * math.sin(math.pi * u))), Vector((0, -1, -0.3)), pose="relaxed", normal=(0, 0, -1), pole=sh + Vector((-0.10, -0.05, 0.35)))
-for f in sorted(set(list(range(GA, END, 24)) + [END])):
-    fs(f)
-    jit = Vector((0.004 * math.sin(f * 0.7), 0.003 * math.sin(f * 1.1), 0.004 * math.sin(f * 0.9)))
-    G = GRAB + jit
-    # wife: palm up, fingers pointing back toward the daughter
-    surface_hand(CTRL["Wife"], "L", f, G, Vector((0.1, -1, -0.25)), pose="cup_hold", normal=(0, 0, -1),
-                 pole=Wh(WIFE, "upperarm01.L") + Vector((-0.10, -0.05, 0.35)), skin=0.012)
-    # daughter: palm down onto the wife's palm, fingers forward, curled round the edge of her mother's hand
-    surface_hand(CTRL["Daughter"], "R", f, G - Vector((0, 0, 0.026)), Vector((-0.1, 1, 0.3)), pose="wrap_grip", normal=(0, 0, 1),
-                 pole=Wh(DAUG, "upperarm01.R") + Vector((0.30, -0.10, -0.35)), skin=0.012)
-for f, u in ((A9, 0.0), (A9 + 10, 0.6)):
-    fs(f)
-    st = thigh_point(DAUG, "R", f, 0.7); P_ = st.lerp(GRAB - Vector((0, 0, 0.06)), u)
-    surface_hand(CTRL["Daughter"], "R", f, P_, Vector((0, 1, -0.2)), pose="relaxed", normal=(0, 0, -1),
-                 pole=Wh(DAUG, "upperarm01.R") + Vector((0.30, -0.10, -0.30)))
+# --- B9 'hold on' (simplest clean staging, LESSONS rule 15): the wife braces both palms on the dash; the daughter
+#     throws both hands forward onto the backs of the front seats and holds on, leaning in, terrified
+DASH_L = Vector((0.22, 0.70, 0.99))
+GA = T("B9", 18)
+for f in sorted(set([B["B9"][0], GA] + list(range(int(GA), END, 24)) + [END])):
+    fs(f); u = 0.0 if f <= B["B9"][0] else 1.0
+    jit = Vector((0.003 * math.sin(f * 0.7), 0.0, 0.003 * math.sin(f * 0.9)))
+    if u > 0:
+        surface_hand(CTRL["Wife"], "L", f, DASH_L + jit, Vector((0, 1, -0.2)), pose="flat_palm", normal=(0, 0.4, -1),
+                     pole=Wh(WIFE, "upperarm01.L") + Vector((-0.35, 0.0, -0.35)))
+    for s_, x in (("L", -0.22), ("R", 0.20)):
+        if u == 0: continue
+        P_ = Vector((x, -0.235, 1.06)) + jit
+        surface_hand(CTRL["Daughter"], s_, f, P_, Vector((0, 0.25, 1)), pose="relaxed", normal=(0, 1, 0),
+                     pole=Wh(DAUG, "upperarm01." + s_) + Vector((0.30 * (-1 if s_ == "R" else 1) * -1, -0.10, -0.35)), skin=0.010)
 for r in RIGS:
     quat_continuity(r)
 log("people done")
