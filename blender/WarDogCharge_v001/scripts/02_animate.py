@@ -531,7 +531,7 @@ for nm in ("Ally1", "Ally2"):
 face("Handler", 1900, jaw=0.6, brow=0.6); face("Handler", 2070, smile=0.6, jaw=0.15, brow=0.3)
 HANDS["Handler"] += [(1699, "R", "hang", {}), (1699, "L", "hang", {}), (2062, "R", "hang", {}), (2062, "L", "hang", {})]
 # hand on the dog's back (2080-2143): palm on the withers
-HANDS["Handler"] += [(2085, "L", "on_dog", {}), (2143, "L", "on_dog", {})]
+HANDS["Handler"] += [(2085, "L", "on_dog", {}), (2143, "L", "on_dog", {}), (2143, "R", "hang", {})]
 # ---- ceremony (TP..2455)
 H_CER = CER + V((-0.66, 0.28, 0)); YH = 90.0             # kneels at the dog's left side, facing +X
 A1_CER, A2_CER = CER + V((1.55, 1.75, 0)), CER + V((2.35, 1.9, 0))
@@ -632,12 +632,21 @@ palm = (HR_.matrix_world @ HR_.pose.bones["finger3-1.R"].head).lerp(HR_.matrix_w
 th = HR_.matrix_world @ HR_.pose.bones["finger1-3.R"].tail; ix = HR_.matrix_world @ HR_.pose.bones["finger2-3.R"].tail
 grip_pt = th.lerp(ix, 0.5)
 MB.rotation_mode = 'QUATERNION'
+def wristM(f): sc.frame_set(f); return HR_.matrix_world @ HR_.pose.bones["wrist.R"].matrix
+def boneM(f): sc.frame_set(f); return DRIG.matrix_world @ DRIG.pose.bones["spine.008_31"].matrix
 M0 = Matrix.Translation(grip_pt + V((0, 0, -0.01))) @ Matrix.Rotation(math.radians(CER_HEAD), 4, 'Z')
+OFF_H = wristM(TP).inverted() @ M0                       # held in the pinch, fixed to the wrist
+for f in range(TP, CLIP_F):
+    key_basis(MB, f, wristM(f) @ OFF_H)
+Mc = wristM(CLIP_F - 1) @ OFF_H
+OFF_D = boneM(CLIP_F - 1).inverted() @ Mc               # clipped to the harness: fixed to the withers bone
+for f in range(CLIP_F, END + 1):
+    key_basis(MB, f, boneM(f) @ OFF_D)
 key_basis(MB, 1, M0); key_basis(MB, TP - 1, M0)
+set_interp(MB, 'LINEAR')
 vis(MB, 1, False); vis(MB, TP, True)
 for c in MB.children: vis(c, 1, False); vis(c, TP, True)
-owner_switch(MB, TP, HR_, "wrist.R", log)
-owner_switch(MB, CLIP_F, DRIG, "spine.008_31", log)
+sc.frame_set(CLIP_F)
 log("MEDAL at clip", tuple(round(x, 3) for x in MB.matrix_world.translation), "harness pt",
     tuple(round(x, 3) for x in O["Harness_medalpoint"].matrix_world.translation))
 
@@ -705,7 +714,10 @@ for f0 in range(-60, FIRE1 - 6, 4):
         pass
     tracer(f0, MUZ + V((0, 0.2, 0)), tgt)
 CHUNK = bpy.data.meshes["ChunkMesh"]; PUFF = [m for m in bpy.data.meshes if m.name.startswith("PuffMesh")]
-M_DUST = bpy.data.materials["M_Dust"]
+M_DUST = bpy.data.materials.get("M_Dust")
+if M_DUST is None:
+    M_DUST = bpy.data.materials["M_Smoke"].copy(); M_DUST.name = "M_Dust"
+    M_DUST.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.62, 0.42, 0.22, 1)
 NB = 0
 def burst(f0, p, n=9, h=1.6, puff=0.6):
     """a bullet / boot / landing dirt burst at ground point p: chunks on ballistic arcs + one dust puff"""

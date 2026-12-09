@@ -340,7 +340,7 @@ am = nt.nodes.new("ShaderNodeMath"); am.operation = 'MULTIPLY'; am.inputs[1].def
 nt.links.new(am.outputs[0], p.inputs["Alpha"])
 M_SMOKE_D = M_SMOKE.copy(); M_SMOKE_D.name = "M_SmokeDark"
 M_SMOKE_D.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.32, 0.30, 0.29, 1)
-M_DUST = M_SMOKE.copy(); M_DUST.name = "M_Dust"
+M_DUST = M_SMOKE.copy(); M_DUST.name = "M_Dust"; M_DUST.use_fake_user = True
 M_DUST.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.62, 0.42, 0.22, 1)
 def puff_mesh(name, seed):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0)
