@@ -180,7 +180,7 @@ names = ["desk", "chair", "cabinet", "cabinet2", "Monitor", "Printer_root", "Pri
          "Glue_syringe", "Clinic_plant", "Desk_plant", "Shelf_0", "Mouse", "Exam_lamp"]
 with bpy.data.libraries.load(TOUCAN, link=False) as (src, dst): dst.objects = [n for n in names if n in src.objects]
 for o in dst.objects:
-    if o: link(o, "Clinic")
+    if o: link(o, "Clinic"); o.animation_data_clear(); o.hide_viewport = False; o.hide_render = False   # drop ToucanBeak keyframes/hides
 def place(n, loc, rz=0, s=None):
     o = bpy.data.objects[n]; o.location = loc; o.rotation_mode = 'XYZ'; o.rotation_euler = (0, 0, math.radians(rz))
     if s: o.scale = (s, s, s)

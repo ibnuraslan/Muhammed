@@ -143,7 +143,7 @@ key_vis(tip, 1, False)
 for f, kw in ((F_TP, dict(lean=10, head=(16, -8))), (700, dict(lean=16, head=(22, -10))), (790, dict(lean=18, head=(24, -12))),
               (860, dict(lean=12, head=(10, -16), twist=-6)), (980, dict(lean=12, head=(12, -10), twist=-4)),
               (1040, dict(lean=10, head=(14, -6))), (1150, dict(lean=8, head=(10, 4))), (1269, dict(lean=16, head=(22, -10))),
-              (1400, dict(lean=18, head=(24, -12))), (1518, dict(lean=17, head=(24, -10))), (1700, dict(lean=18, head=(24, -12))),
+              (1400, dict(lean=18, head=(24, -12))), (1518, dict(lean=17, head=(24, -10))), (1640, dict(lean=18, head=(24, -10))), (1675, dict(lean=30, head=(30, -14), dx=-0.18, dy=-0.05)), (1770, dict(lean=30, head=(30, -14), dx=-0.18, dy=-0.05)), (1805, dict(lean=18, head=(24, -12))),
               (1843, dict(lean=14, head=(18, -6))), (1900, dict(lean=4, head=(6, 0), dy=0.12)), (1960, dict(lean=2, head=(-2, 6), dy=0.18)),
               (2010, dict(lean=0, head=(-8, 10), dy=0.2)), (2060, dict(lean=0, head=(-4, 4), dy=0.2)), (2400, dict(lean=0, head=(-2, 2), dy=0.2))):
     stand(f, **kw)
@@ -151,8 +151,8 @@ stand(1, lean=10, head=(16, -8))
 
 # ---------------- left hand: flat on the towelled back, palm down, fingers toward the camera side (-Y)
 def left_on_towel(f, dx=0.0):
-    x, y = 0.22 + dx, 7.16
-    hand("L", f, (x, y, towel_top(x, y) + 0.004), (0, 0, -1), (0, -1, 0.0), "flat_palm")
+    x, y = 0.30 + dx, 7.10
+    hand("L", f, (x, y, TZ + 0.012 + 0.137 + 0.016), (0, 0, -1), (0, -1, 0.0), "flat_palm")
 sc.frame_set(F_TP)
 for f in (1, F_TP, 760, 900, 1044, 1269, 1600, 1843):
     left_on_towel(f, 0.01 * math.sin(f * 0.01))
@@ -276,15 +276,21 @@ follow(tip, headM, 1622, 2400, Matrix.Identity(4), step=4)
 rest_R(1640, y=7.25)
 # syringe: lies on the table; wrap grip at 1660, glue along the seam 1690-1770, put back 1790
 sc.frame_set(1650); bpy.context.view_layer.update(); SY0 = syr.matrix_world.copy(); print('SY0', SY0.translation)
-grip_object(RR, "R", 1660, syr, SY0.translation + SY0.to_3x3() @ Vector((0, 0, 0.0)), (0, 0, -1))
+grip_object(RR, "R", 1660, syr, SY0 @ Vector((0, 0, -0.03)), (0, 0, -1))
 apply_pose(RR, "R", "wrap_grip", 1660)
 OFFS = wr(1660).inverted() @ SY0
 # seam points (head-rest space) around the joint on the camera side
-SEAM = [Vector((-0.021, -0.471, 0.090)), Vector((-0.024, -0.474, 0.072)), Vector((-0.020, -0.478, 0.052)), Vector((-0.012, -0.482, 0.036))]
+SEAM = [Vector((0.021, -0.486, 0.090)), Vector((0.024, -0.489, 0.074)), Vector((0.021, -0.493, 0.058)), Vector((0.014, -0.497, 0.044))]
 def wrist_for_nozzle(f, target):
-    nozL = Vector((0, 0, 0.065))    # syringe needle tip in its local space (along +Z, 12 cm long, origin centred)
-    Ms = Matrix.Translation(target) @ (Vector((0.6, 0.3, -0.75)).normalized().to_track_quat('-Z', 'Y').to_matrix().to_4x4()) @ Matrix.Translation(-nozL)
+    nozL = Vector((0, 0, 0.060))    # syringe needle tip in its local space (along +Z, 12 cm long, origin centred)
+    Ms = Matrix.Translation(target) @ (Vector((0.15, -0.45, -0.88)).normalized().to_track_quat('Z', 'Y').to_matrix().to_4x4()) @ Matrix.Translation(-nozL)
     M = Ms @ OFFS.inverted(); Rg.key_world("IK_hand.R", f, RR.matrix_world.inverted() @ M)
+    pb = RR.pose.bones["IK_hand.R"]; Rl = RR.data.bones["IK_hand.R"].matrix_local.to_3x3().inverted()
+    for _ in range(12):
+        tipw = wr(f) @ OFFS @ nozL
+        e = target - tipw
+        pb.location = pb.location + Rl @ (RR.matrix_world.inverted().to_3x3() @ e); pb.keyframe_insert("location", frame=f, group=pb.name)
+    print("NOZZLE", f, round((target - wr(f) @ OFFS @ nozL).length * 1000, 1), "mm")
 for i, f in enumerate((1690, 1716, 1742, 1768)):
     wrist_for_nozzle(f, headM(f) @ SEAM[i])
 wrist_for_nozzle(1780, headM(1780) @ (SEAM[-1] + Vector((-0.02, 0.01, 0.03))))
