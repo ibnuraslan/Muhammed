@@ -351,9 +351,10 @@ def seat_driver(rig, car_root, car_body, prefix):
     """returns a pose function posing `rig` in car-local space (rig at the world origin), hands ten-to-two on the rim"""
     HD = HUM[rig.name]; CD = CTRL[rig.name]
     SW = [x for x in O if x.name.startswith(prefix + "_") and "Steering_wheel" in x.name][0]
-    fs(1)
-    Mb = car_body.matrix_world.copy()
-    pts_l = [Matrix.Translation(PIV) @ Mb.inverted() @ (SW.matrix_world @ v.co) for v in SW.data.vertices]
+    SW.hide_viewport = False; fs(1); bpy.context.view_layer.update()
+    Mrel = car_body.matrix_world.inverted() @ SW.matrix_world
+    SW.hide_viewport = True
+    pts_l = [Matrix.Translation(PIV) @ Mrel @ v.co for v in SW.data.vertices]
     cen_l = sum(pts_l, Vector()) / len(pts_l)
     import numpy as _np
     _, _, vt = _np.linalg.svd(_np.array([[p.x - cen_l.x, p.y - cen_l.y, p.z - cen_l.z] for p in pts_l]), full_matrices=False)
