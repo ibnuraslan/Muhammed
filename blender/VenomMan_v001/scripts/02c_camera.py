@@ -29,9 +29,9 @@ SEGS = [
     (B[2], lambda: P(-0.18, -1.00, 1.50), lambda: FACE(B[2]).lerp(COBH(B[2]), 0.25), 32),
     (B[2] + 45, lambda: P(-0.48, -0.62, 1.34), lambda: FACE(B[2] + 45).lerp(INJ, 0.55), 32),
     (B[2] + 95, lambda: P(-0.34, -0.30, 1.16), lambda: FACE(B[2] + 95).lerp(INJ, 0.70), 36),
-    (B[2] + 150, lambda: INJ + P(0.10, -0.20, 0.12), lambda: INJ, 45),
-    (TA - 12, lambda: INJ + P(0.035, -0.06, 0.04), lambda: INJ, 50),
-    (TA - 1, lambda: INJ + P(0.018, -0.03, 0.02), lambda: INJ, 50),
+    (B[2] + 150, lambda: INJ + P(0.22, -0.10, 0.10), lambda: INJ - NDIR * 0.03, 40),
+    (TA - 12, lambda: INJ + P(0.17, -0.08, 0.08), lambda: INJ - NDIR * 0.03, 42),
+    (TA - 1, lambda: INJ + P(0.14, -0.06, 0.07), lambda: INJ - NDIR * 0.02, 45),
   ],
   [  # B: the blood stream: the venom cloud bursts in; red cells tumble; the plasma cell sheds antibodies that catch it
     VK(TA, 0.2, math.radians(90), 0.12, 1.4, math.radians(200), 0.1, 26),
@@ -45,14 +45,15 @@ SEGS = [
   ],
   [  # C: the 20 years: out of the needle in his arm -> an arc in front of him (counter, calendar, window behind)
      #    -> the bigger doses -> the counter at 700 -> into the window's sky
-    (TB, lambda: INJ + P(0.02, -0.035, 0.022), lambda: INJ, 48),
+    (TB, lambda: INJ + P(0.14, -0.06, 0.07), lambda: INJ - NDIR * 0.02, 45),
     (TB + 50, lambda: P(-0.34, -0.42, 1.22), lambda: FACE(TB + 50).lerp(INJ, 0.55), 34),
     (B[6], lambda: P(-0.95, -1.05, 1.45), lambda: P(0.0, 0.8, 1.40), 30),
     (B[6] + 100, lambda: P(-0.05, -1.35, 1.55), lambda: P(0.15, 0.9, 1.45), 30),
     (B[6] + 200, lambda: P(0.85, -1.00, 1.45), lambda: P(0.2, 0.8, 1.42), 30),
     (B[7], lambda: P(0.55, -0.55, 1.22), lambda: FACE(B[7]).lerp(SYRC(B[7]), 0.55), 34),
-    (B[7] + 110, lambda: P(0.10, -0.38, 1.12), lambda: FACE(B[7] + 110).lerp(INJ, 0.6), 36),
-    (B[8] - 70, lambda: P(0.55, -0.40, 1.70), lambda: CNTP, 40),
+    (CYC[2] + cf(45), lambda: VB_TOP + P(0.10, -0.20, 0.12), lambda: SYRC(CYC[2] + cf(45)), 45),
+    (CYC[2] + cf(150), lambda: P(0.10, -0.38, 1.12), lambda: FACE(CYC[2] + cf(150)).lerp(INJ, 0.6), 36),
+    (B[8] - 75, lambda: CNTP + P(-0.10, -0.75, -0.02), lambda: CNTP, 40),
     (B[8] - 40, lambda: P(-0.75, -0.55, 1.60), lambda: FACE(B[8] - 40), 36),
     (TC - 9, lambda: P(-1.15, -0.10, 1.66), lambda: FACE(TC - 9), 34),
     (TC - 1, lambda: P(-1.55, 0.25, 1.70), lambda: P(-3.6, 0.35, 1.70), 30),
@@ -61,17 +62,17 @@ SEGS = [
      #    his wince between, low ground-skimming moves -> his shrug -> push into the last bite
     (TC, lambda: P(CX - 0.6, CY - 3.4, 3.0), lambda: P(CX, CY - 0.4, 0.7), 26),
     (B[8] + 18, lambda: BP["mamba"] + P(0.70, -0.75, 0.10), lambda: BP["mamba"].lerp(FACE(B[8] + 18), 0.35), 30),
-    (B[8] + 42, lambda: BP["mamba"] + P(0.28, -0.26, 0.05), lambda: BP["mamba"], 42),
-    (B[8] + 70, lambda: BP["mamba"] + P(0.22, -0.40, 0.25), lambda: BP["mamba"].lerp(FACE(B[8] + 70), 0.6), 38),
+    (B[8] + 42, lambda: BP["mamba"] + P(0.30, -0.95, 0.05), lambda: BP["mamba"] + P(0.15, 0, -0.18), 30),
+    (B[8] + 70, lambda: BP["mamba"] + P(0.22, -0.60, 0.25), lambda: BP["mamba"].lerp(FACE(B[8] + 70), 0.6), 36),
     (B[8] + 110, lambda: FACE(B[8] + 110) + P(0.10, -0.60, -0.28), lambda: FACE(B[8] + 110), 40),
-    (B[8] + 138, lambda: BP["cobra"] + P(-0.30, -0.45, -0.02), lambda: BP["cobra"].lerp(FACE(B[8] + 138), 0.25), 34),
-    (B[8] + 156, lambda: BP["cobra"] + P(-0.20, -0.25, 0.03), lambda: BP["cobra"], 44),
+    (B[8] + 138, lambda: BP["cobra"] + P(-0.50, -0.45, 0.02), lambda: BP["cobra"].lerp(FACE(B[8] + 138), 0.25), 34),
+    (B[8] + 156, lambda: BP["cobra"] + P(-0.80, -0.55, 0.02), lambda: BP["cobra"] + P(0, -0.15, -0.16), 30),
     (B[9] + 15, lambda: FACE(B[9] + 15) + P(-0.15, -0.55, -0.28), lambda: FACE(B[9] + 15), 40),
-    (B[9] + 48, lambda: BP["rattle"] + P(-0.40, -0.35, -0.08), lambda: BP["rattle"].lerp(FACE(B[9] + 48), 0.2), 34),
-    (B[9] + 66, lambda: BP["rattle"] + P(-0.24, -0.22, 0.00), lambda: BP["rattle"], 44),
+    (B[9] + 48, lambda: BP["rattle"] + P(-0.55, -0.30, -0.02), lambda: BP["rattle"].lerp(FACE(B[9] + 48), 0.2), 34),
+    (B[9] + 66, lambda: BP["rattle"] + P(-0.85, -0.35, 0.0), lambda: BP["rattle"] + P(-0.05, -0.10, -0.16), 30),
     (SHRUG + 10, lambda: P(CX - 0.15, CY - 1.15, 1.05), lambda: FACE(SHRUG + 10), 38),
     (SHRUG + 60, lambda: P(CX + 0.05, CY - 0.95, 1.00), lambda: FACE(SHRUG + 60), 42),
-    (TD - 25, lambda: BP["rattle"] + P(-0.10, -0.14, 0.12), lambda: BP["rattle"], 42),
+    (TD - 25, lambda: BP["rattle"] + P(-0.16, -0.22, 0.14), lambda: BP["rattle"], 42),
     (TD - 1, lambda: BP["rattle"] + P(-0.02, -0.03, 0.03), lambda: BP["rattle"], 45),
   ],
   [  # E: his blood: a swarm of golden antibodies
@@ -88,8 +89,8 @@ SEGS = [
     (TE + 230, lambda: P(-0.35, BENCH_Y - 0.75, 1.55), lambda: FACE_R(TE + 230), 40),
     (B[12] - 55, lambda: P(-0.75, MAPC.y + 0.05, 1.25), lambda: FL + P(0.1, 0, 0), 30),
     (B[12] - 20, lambda: FL + P(0.05, -0.35, 0.32), lambda: FL, 32),
-    (B[12] + 40, lambda: FL + P(0.15, -0.55, 0.40), lambda: FL + P(0.2, 0.05, 0), 30),
-    (B[12] + 120, lambda: P(-0.40, MAPC.y - 1.10, 1.45), lambda: P(0.0, MAPC.y + 0.05, MT), 28),
+    (B[12] + 40, lambda: P(-0.10, MAPC.y - 1.00, 1.70), lambda: P(-0.10, MAPC.y + 0.20, 1.15), 28),
+    (B[12] + 120, lambda: P(-0.40, MAPC.y - 1.10, 1.75), lambda: P(0.0, MAPC.y + 0.25, 1.15), 28),
     (END - 110, lambda: P(0.10, MAPC.y - 1.30, 1.75), lambda: P(0.0, MAPC.y + 0.35, 1.10), 28),
     (END - 50, lambda: P(-0.55, MAPC.y - 0.45, 1.62), lambda: FACE(END - 50), 38),
     (END, lambda: P(-0.62, MAPC.y - 0.12, 1.64), lambda: FACE(END), 45),
@@ -128,9 +129,31 @@ for f in sorted(CAMKEYS):
     dist = max(0.03, (t - p).length)
     # macro close-ups get a shallow depth of field (quality bar), wider shots stay sharp (f/8)
     cam_d.dof.focus_distance = dist; cam_d.dof.keyframe_insert("focus_distance", frame=f)
-    cam_d.dof.aperture_fstop = 2.8 + 5.2 * smoothstep((dist - 0.30) / 0.70); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
+    cam_d.dof.aperture_fstop = max(5.6 + 2.4 * smoothstep((dist - 0.30) / 0.70), 12.0 - 22.0 * dist); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.3
 set_interp(CAM, 'CONSTANT'); set_interp(cam_d, 'CONSTANT')
+# no particle closer than 0.32 m to the lens in the vessel (no blurred blobs sweeping the frame)
+def _pos_fcurves(o):
+    ad = o.animation_data
+    if not ad or not ad.action: return {}
+    return {fc.array_index: fc for fc in iter_fcurves(ad.action) if fc.data_path == "location"}
+nclip = 0
+for o in list(O):
+    if not o.name.startswith(("VES_RBC", "VES_AB", "VES_Venom", "VES_ABG")): continue
+    fcs = _pos_fcurves(o)
+    if len(fcs) != 3: continue
+    pts = list(zip(fcs[0].keyframe_points, fcs[1].keyframe_points, fcs[2].keyframe_points))
+    for kx, ky, kz in pts:
+        f = int(round(kx.co.x))
+        if f not in CAMKEYS: continue
+        cp = CAMKEYS[f][0]; p = Vector((kx.co.y, ky.co.y, kz.co.y)); d = p - cp
+        if d.length < 0.60:
+            q = cp + (d.normalized() if d.length > 1e-6 else Vector((0, 0, 1))) * 0.60
+            kx.co.y, ky.co.y, kz.co.y = q.x, q.y, q.z
+            for k in (kx, ky, kz): k.handle_left.y = k.co.y; k.handle_right.y = k.co.y
+            nclip += 1
+    for fc in fcs.values(): fc.update()
+log("near-lens particle keys pushed out", nclip)
 # the vessel lights ride with the camera (one warm light at the lens, one ahead)
 VL, VF = O["VES_CamLight"], O["VES_FarLight"]
 for f in sorted(CAMKEYS):

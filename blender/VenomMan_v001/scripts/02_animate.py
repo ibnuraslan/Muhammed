@@ -421,13 +421,13 @@ for dr in DR:
 PG = [O[n] for n in sc["PAGES"]]
 for k, pg in enumerate(reversed(PG[1:])):
     f0 = B[6] + 10 + k * 22
-    for f_, rx, dy, dz in ((f0, 90, 0, 0), (f0 + 8, 150, -0.05, 0.02), (f0 + 20, 260, -0.30, 0.35)):
+    for f_, rx, dy, dz in ((f0, 90, 0, 0), (f0 + 8, 120, -0.05, 0.02), (f0 + 20, 200, -0.30, 0.35)):
         pg.rotation_euler = (math.radians(rx), 0, math.radians(15 * (f_ - f0) / 20.0)); pg.keyframe_insert("rotation_euler", frame=f_)
         pg.location.y += 0; base = Vector(pg.location)
     vis(pg, 1, True); vis(pg, f0 + 21, False)
     loc0 = pg.location.copy()
-    for f_, dy, dz in ((f0, 0, 0), (f0 + 8, -0.04, 0.01), (f0 + 20, -0.40, 0.30)):
-        pg.location = loc0 + P(0.02 * (f_ - f0) / 20.0, dy, dz); pg.keyframe_insert("location", frame=f_)
+    for f_, dy, dz in ((f0, 0, 0), (f0 + 8, -0.06, -0.05), (f0 + 20, -0.30, -1.10)):
+        pg.location = loc0 + P(0.04 * (f_ - f0) / 20.0, dy, dz); pg.keyframe_insert("location", frame=f_)
 SKY = bpy.data.materials["M_Sky"].node_tree.nodes["Emission"]
 WIN = O["ROOM_Window"].data
 for f_ in list(range(1, B[6], 60)) + list(range(B[6], B[7] + 60, 6)) + [B[8], END]:
@@ -514,7 +514,7 @@ def sit(f, flex=10.0):
 for f_ in range(D0, B[10] + 30, 15):
     sit(f_, flex=10.0 + 1.0 * math.sin(f_ / 30.0))
 # left forearm held out forward (palm down), right hand on the right thigh
-ARM_W = P(CRATE.x + 0.17, CRATE.y - 0.60, 0.72)
+ARM_W = P(CRATE.x + 0.17, CRATE.y - 0.62, 0.64)
 ARM_D = P(-0.15, -1, 0.02).normalized()
 def arm_out(f, dz=0.0, dx=0.0):
     HM.key_hand("L", f, ARM_W + P(dx, 0, dz), ARM_D, P(0, 0, -1), pole=ARM_W + P(0.45, 0.45, -0.25))
@@ -587,7 +587,7 @@ def yard_shapes(bite, G, rise, R, coil_r=(0.07, 0.17), turns=1.6, cw=1):
             G - d * 0.035 + UP * rise * 0.28, G + UP * 0.0]
     tip = bite + UP * 0.010
     back = (-d + UP * 0.9).normalized()
-    strike = [tip, tip + back * 0.10, tip.lerp(G + UP * 0.10, 0.55) - d * 0.02, G - d * 0.02 + UP * 0.06, G + UP * 0.0]
+    strike = [tip, tip + back * 0.10, tip.lerp(G + UP * 0.10, 0.45) + sd * 0.07, tip.lerp(G + UP * 0.05, 0.75) - sd * 0.05, G - d * 0.02 + UP * 0.04, G + UP * 0.0]
     for q in (cock, strike):
         q[-1].z = R
     base = catmull_pts(cock + ground, 8) + tail
@@ -631,8 +631,14 @@ idle_stand(HR, RR, F0, B[12] - 60, RPOS_M, RYAW, flex=4.0, step=12, sway=0.004, 
 for f_, fl in ((F0, 4.0), (F0 + 50, 12.0), (F0 + 160, 12.0), (F0 + 200, 5.0), (B[12] - 60, 4.0)):
     stand(HR, RR, f_, RPOS_M, RYAW, flex=fl)
 for f_ in (F0, F0 + 50, F0 + 160, F0 + 200, B[12] - 60):
-    surface_hand(RR, "L", f_, P(HV0.x + 0.28, BENCH_Y + 0.12, BT), P(0.1, -1, 0), pose="relaxed", pole=P(HV0.x + 0.8, BENCH_Y + 0.9, 1.0))
-    surface_hand(RR, "R", f_, P(HV0.x - 0.22, BENCH_Y + 0.12, BT), P(-0.1, -1, 0), pose="relaxed", pole=P(HV0.x - 0.7, BENCH_Y + 0.9, 1.0))
+    surface_hand(RR, "L", f_, P(HV0.x + 0.26, BENCH_Y + 0.26, BT), P(0.2, -1, 0), pose="relaxed", pole=P(HV0.x + 0.75, BENCH_Y + 0.9, 0.9))
+for f_ in (F0, F0 + 40, B[12] - 60):
+    surface_hand(RR, "R", f_, P(HV0.x - 0.20, BENCH_Y + 0.26, BT), P(-0.2, -1, 0), pose="relaxed", pole=P(HV0.x - 0.7, BENCH_Y + 0.9, 0.9))
+# she points at his glowing vial (no contact: the fingertip stops 6 cm short), holds, and lowers the hand
+for f_ in (F0 + 70, F0 + 150):
+    HR.key_hand("R", f_, HV0 + P(-0.04, 0.17, 0.10), (HV0 - (HV0 + P(-0.04, 0.17, 0.10))).normalized(), P(0, 0, -1), pole=P(HV0.x - 0.6, BENCH_Y + 0.9, 1.0))
+    apply_pose(RES, "R", "point", f_)
+surface_hand(RR, "R", F0 + 190, P(HV0.x - 0.20, BENCH_Y + 0.26, BT), P(-0.2, -1, 0), pose="relaxed", pole=P(HV0.x - 0.7, BENCH_Y + 0.9, 0.9))
 for f_, tgt in ((F0, HV0), (F0 + 50, HV0), (F0 + 160, HV0 + P(0, 0, 0.02)), (F0 + 200, P(-0.3, BENCH_Y - 1.4, 1.35)), (B[12] - 60, P(-0.3, BENCH_Y - 1.4, 1.35))):
     look_at(RR, f_, tgt, limit=(60, 50))
 for f_, sm, br, sq in ((F0, 0.2, 0.5, 0.0), (F0 + 60, 0.0, 0.8, 0.3), (F0 + 150, 0.3, 1.0, 0.0), (F0 + 200, 0.9, 0.7, 0.0), (B[12] - 60, 0.8, 0.4, 0.0)):
@@ -640,7 +646,7 @@ for f_, sm, br, sq in ((F0, 0.2, 0.5, 0.0), (F0 + 60, 0.0, 0.8, 0.3), (F0 + 150,
 blinks(RES, [F0 + 20, F0 + 120, F0 + 240])
 # hidden relocation (the camera is in the map macro): both at the map's far side, facing the camera, looking down at it
 MAPC = Vector(sc["MAPC"]); MH = sc["MH"]; MT = sc["MT"]
-GAP = MAPC.y + MH / 2 + 0.30
+GAP = MAPC.y + MH / 2 + 0.42
 R2 = P(0.45, GAP, 0.0); M2 = P(-0.45, GAP, 0.0)
 RELO = B[12] - 40
 cut(RES, RELO - 1) if False else None

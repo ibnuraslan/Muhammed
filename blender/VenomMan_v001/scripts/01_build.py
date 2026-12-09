@@ -62,7 +62,7 @@ def flatten_chest(rig, body, keep=0.0):
 MAN, MANB = human("Man", 1.0, 0.52, {"asian": 0.05, "caucasian": 0.88, "african": 0.07}, "short02/short02.mhclo",
                   "young_caucasian_male/young_caucasian_male.mhmat", "eyebrow001/eyebrow001.mhclo", height=0.52, weight=0.45,
                   muscle=0.55, clothes=["male_casualsuit06/male_casualsuit06.mhclo", "shoes03/shoes03.mhclo"])
-RES, RESB = human("Res", 0.0, 0.42, {"asian": 0.80, "caucasian": 0.15, "african": 0.05}, "bob02/bob02.mhclo",
+RES, RESB = human("Res", 0.0, 0.42, {"asian": 0.80, "caucasian": 0.15, "african": 0.05}, "ponytail01/ponytail01.mhclo",
                   "young_asian_female/young_asian_female.mhmat", "eyebrow011/eyebrow011.mhclo", height=0.62, weight=0.45,
                   muscle=0.5, clothes=["female_casualsuit01/female_casualsuit01.mhclo", "shoes06/shoes06.mhclo"])
 for r, b in ((MAN, MANB), (RES, RESB)):
@@ -81,7 +81,7 @@ for r in (MAN, RES):
 HAIRC = {MAN: (0.26, 0.14, 0.06), RES: (0.04, 0.03, 0.025)}
 for rig, c_ in HAIRC.items():
     for c in rig.children:
-        if c.type == 'MESH' and any(k in c.name.lower() for k in ("short", "bob", "eyebrow")):
+        if c.type == 'MESH' and any(k in c.name.lower() for k in ("short", "bob", "ponytail", "eyebrow")):
             for m in c.data.materials: tint(m, c_)
 for b, t in ((MANB, (1.0, 0.84, 0.70)), (RESB, (1.0, 0.88, 0.78))):
     for m in b.data.materials: tint(m, t)
@@ -367,14 +367,30 @@ for k in range(4):
 SYR_L = 0.085; SYR_R = 0.0075
 def syringe():
     parts = []
-    barrel = lathe("syr_barrel", [(SYR_R, -SYR_L / 2), (SYR_R, SYR_L / 2), (SYR_R * 0.55, SYR_L / 2 + 0.004), (SYR_R * 0.3, SYR_L / 2 + 0.006)], M_GLASS)
+    M_BARREL = mat("M_SyringeBarrel", (0.92, 0.95, 1.0), rough=0.15, coat=0.5, alpha=1.0)
+    pb_ = M_BARREL.node_tree.nodes["Principled BSDF"]; pb_.inputs["Alpha"].default_value = 0.45
+    # printed dose marks along the barrel (thin dark rings)
+    tcb = M_BARREL.node_tree.nodes.new("ShaderNodeTexCoord"); spb = M_BARREL.node_tree.nodes.new("ShaderNodeSeparateXYZ")
+    M_BARREL.node_tree.links.new(tcb.outputs["Object"], spb.inputs[0])
+    mlb = M_BARREL.node_tree.nodes.new("ShaderNodeMath"); mlb.operation = 'MULTIPLY'; mlb.inputs[1].default_value = 180.0
+    M_BARREL.node_tree.links.new(spb.outputs["Z"], mlb.inputs[0])
+    frb = M_BARREL.node_tree.nodes.new("ShaderNodeMath"); frb.operation = 'FRACT'; M_BARREL.node_tree.links.new(mlb.outputs[0], frb.inputs[0])
+    ltb = M_BARREL.node_tree.nodes.new("ShaderNodeMath"); ltb.operation = 'LESS_THAN'; ltb.inputs[1].default_value = 0.12
+    M_BARREL.node_tree.links.new(frb.outputs[0], ltb.inputs[0])
+    mxb_ = M_BARREL.node_tree.nodes.new("ShaderNodeMix"); mxb_.data_type = 'RGBA'; mxb_.inputs["A"].default_value = (0.92, 0.95, 1.0, 1); mxb_.inputs["B"].default_value = (0.05, 0.08, 0.2, 1)
+    M_BARREL.node_tree.links.new(ltb.outputs[0], mxb_.inputs["Factor"]); M_BARREL.node_tree.links.new(mxb_.outputs["Result"], pb_.inputs["Base Color"])
+    mxa = M_BARREL.node_tree.nodes.new("ShaderNodeMath"); mxa.operation = 'MAXIMUM'; mxa.inputs[1].default_value = 0.45
+    M_BARREL.node_tree.links.new(ltb.outputs[0], mxa.inputs[0]); M_BARREL.node_tree.links.new(mxa.outputs[0], pb_.inputs["Alpha"])
+    barrel = lathe("syr_barrel", [(SYR_R, -SYR_L / 2), (SYR_R, SYR_L / 2), (SYR_R * 0.55, SYR_L / 2 + 0.004), (SYR_R * 0.3, SYR_L / 2 + 0.006)], M_BARREL)
     barrel.rotation_euler = (0, math.radians(90), 0); parts.append(barrel)
     fl_ = box("syr_flange", (0.004, 0.034, 0.016), (-SYR_L / 2 - 0.001, 0, 0), M_WHITE, bevel=0.002); parts.append(fl_)
     hub = cyl("syr_hub", 0.0028, 0.012, (SYR_L / 2 + 0.010, 0, 0), mat("M_Hub", (0.05, 0.45, 0.85), rough=0.3), rot=(0, math.radians(90), 0), verts=16); parts.append(hub)
     ndl = cyl("syr_needle", 0.0005, 0.032, (SYR_L / 2 + 0.032, 0, 0), M_STEEL, rot=(0, math.radians(90), 0), verts=8); parts.append(ndl)
     o = join(parts, "Syringe")
-    for ob in parts[1:]:
-        pass
+    def bake(ob):                       # local axes = world axes, origin at the barrel centre (world 0): +X = needle
+        bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    bake(o)
     to_col(o, C_PROP)
     # the venom fill (scaled along X from the needle end, keyed) and the plunger (moves with the fill)
     fill = cyl("SyringeFill", SYR_R * 0.86, 1.0, (0, 0, 0), M_VENOM, rot=(0, math.radians(90), 0), verts=24)
@@ -384,7 +400,7 @@ def syringe():
     pr = [cyl("pl_rod", 0.0022, 0.07, (-0.035, 0, 0), M_WHITE, rot=(0, math.radians(90), 0), verts=12),
           cyl("pl_head", SYR_R * 0.9, 0.004, (0.0, 0, 0), M_RUBBER, rot=(0, math.radians(90), 0), verts=24),
           cyl("pl_thumb", 0.009, 0.003, (-0.07, 0, 0), M_WHITE, rot=(0, math.radians(90), 0), verts=24)]
-    pl = join(pr, "SyringePlunger"); pl.parent = o; to_col(pl, C_PROP)
+    pl = join(pr, "SyringePlunger"); bake(pl); pl.parent = o; to_col(pl, C_PROP)
     return o, fill, pl
 SYR, SYRF, SYRP = syringe()
 SYR.location = (0.20, -0.22, TT + 0.0095); SYR.rotation_euler = (0, 0, math.radians(200))
@@ -483,13 +499,13 @@ def antibody(name, m):
             u = k / max(1, n - 1); p = Vector(p0).lerp(Vector(p1), u)
             bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=12, ring_count=8, location=p)
             b = bpy.context.active_object; b.scale = (1, 1, 1.25); beads.append(b)
-    chain((0, 0, -0.07), (0, 0, 0.0), 3, 0.016)
+    # a bold, readable Y: a thick stem and two thick arms (fused beads), 1.5x the earlier size
+    chain((0, 0, -0.11), (0, 0, 0.0), 6, 0.024)
     for sx in (1, -1):
-        chain((sx * 0.012, 0, 0.012), (sx * 0.055, 0, 0.065), 3, 0.015)
-        chain((sx * 0.028, 0, 0.008), (sx * 0.072, 0, 0.050), 3, 0.011)
+        chain((sx * 0.012, 0, 0.014), (sx * 0.085, 0, 0.100), 6, 0.022)
     o = join(beads, name); o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
-M_AB = mat("M_Antibody", (0.10, 0.70, 1.0), rough=0.25, emit=((0.15, 0.75, 1.0), 3.0))
-M_AB2 = mat("M_AntibodyGold", (1.0, 0.75, 0.15), rough=0.25, emit=((1.0, 0.70, 0.15), 3.5))
+M_AB = mat("M_Antibody", (0.02, 0.55, 1.0), rough=0.25, emit=((0.05, 0.55, 1.0), 2.2))
+M_AB2 = mat("M_AntibodyGold", (1.0, 0.55, 0.02), rough=0.2, metal=0.3, emit=((1.0, 0.45, 0.0), 2.5))
 AB = antibody("VES_Antibody", M_AB); to_col(AB, C_VES)
 AB2 = antibody("VES_AntibodyGold", M_AB2); to_col(AB2, C_VES)
 # B cell (plasma cell) that releases the antibodies: a ruffled purple sphere
@@ -562,7 +578,7 @@ for x in (-MW / 2 + 0.1, MW / 2 - 0.1):
     for y in (-MH / 2 + 0.1, MH / 2 - 0.1):
         mtb.append(box("mt", (0.08, 0.08, MT - 0.06), (MAPC.x + x, MAPC.y + y, (MT - 0.06) / 2), M_STEEL, bevel=0.004))
 MAPT = join(mtb, "LAB_MapTable"); to_col(MAPT, C_LAB)
-ocean = box("LAB_Ocean", (MW, MH, 0.01), (MAPC.x, MAPC.y, MT + 0.005), mat("M_Ocean", (0.01, 0.12, 0.45), rough=0.15, coat=0.6, emit=((0.02, 0.15, 0.5), 0.3)), bevel=0); to_col(ocean, C_LAB)
+ocean = box("LAB_Ocean", (MW, MH, 0.01), (MAPC.x, MAPC.y, MT + 0.005), mat("M_Ocean", (0.01, 0.10, 0.40), rough=0.6, emit=((0.02, 0.12, 0.45), 0.2)), bevel=0); to_col(ocean, C_LAB)
 geo = json.load(open(os.path.join(GLB, "ne_110m_land.geojson")))
 def ll2xy(lon, lat): return Vector((MAPC.x + lon / 180.0 * MW / 2, MAPC.y + lat / 90.0 * MH / 2, 0))
 bm = bmesh.new()
@@ -595,12 +611,12 @@ dm = bpy.data.materials.new("M_Shield"); dm.use_nodes = True; nt = dm.node_tree;
 for n in list(N):
     if n.type != 'OUTPUT_MATERIAL': N.remove(n)
 lw_ = N.new("ShaderNodeLayerWeight"); lw_.inputs["Blend"].default_value = 0.35
-em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.15, 0.80, 1.0, 1); em.inputs["Strength"].default_value = 3.0
+em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.15, 0.85, 1.0, 1); em.inputs["Strength"].default_value = 6.0
 tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
 hx = N.new("ShaderNodeTexVoronoi"); hx.inputs["Scale"].default_value = 18.0; hx.feature = 'DISTANCE_TO_EDGE'
-gt2 = N.new("ShaderNodeMath"); gt2.operation = 'LESS_THAN'; gt2.inputs[1].default_value = 0.025
+gt2 = N.new("ShaderNodeMath"); gt2.operation = 'LESS_THAN'; gt2.inputs[1].default_value = 0.04
 mxm = N.new("ShaderNodeMath"); mxm.operation = 'MAXIMUM'
-mul = N.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 0.55
+mul = N.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 0.85
 nt.links.new(hx.outputs["Distance"], gt2.inputs[0]); nt.links.new(gt2.outputs[0], mxm.inputs[0]); nt.links.new(lw_.outputs["Facing"], mxm.inputs[1])
 nt.links.new(mxm.outputs[0], mul.inputs[0]); nt.links.new(mul.outputs[0], mx.inputs["Fac"])
 nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], N["Material Output"].inputs["Surface"])

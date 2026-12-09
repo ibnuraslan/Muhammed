@@ -8,7 +8,7 @@ import sys, os
 import numpy as np
 from PIL import Image
 CL = "/root/.config/blender/5.2/extensions/.user/user_default/mpfb/data/clothes"
-FRONT_X = 0.20
+FRONT_X = 0.17
 LOGO = "/home/user/Muhammed/blender/assets/brand/DaKrasFilms_logo_white.png"
 out_dir = sys.argv[1]; os.makedirs(out_dir, exist_ok=True)
 
@@ -36,7 +36,7 @@ txt = (yy > int(0.93 * H)) & (xx > int(0.8 * W))
 out[txt] = np.median(im[(yy > int(0.9 * H)) & (xx > int(0.8 * W)) & (lum > 0.7)], axis=0)
 # the logo on the chest (front panel), upright as the MakeHuman print was
 lg = Image.open(LOGO).convert("RGBA")
-lw = int(0.17 * W); lh = int(lw * lg.size[1] / lg.size[0])
+lw = int(0.145 * W); lh = int(lw * lg.size[1] / lg.size[0])
 lg = lg.resize((lw, lh), Image.LANCZOS)
 la = np.array(lg).astype(np.float32) / 255.0
 a = la[..., 3:4]
