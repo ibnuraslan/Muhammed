@@ -104,8 +104,8 @@ Scene plan direction:
 ## QUALITY BAR (client, added after start; this overrides "good enough")
 The competitor reference films (`C*_reference_1fps.jpg`, e.g. C05, C10, C23, C25, C33) are the bar, and the client says their quality is "insane". Match or beat them:
 - **Macro close-ups dominate**: eyes, hands, objects filling the frame with shallow depth of field (f/1.4–2.8 DOF), and only short wide shots for geography.
-- **Skin**: subsurface scattering, pores and roughness variation; wet eyes with a specular highlight. No plastic or waxy skin.
-- **Materials**: real PBR (Poly Haven / ambientCG CC0) for wood, metal, water, fabric. No flat colours.
+- **Skin**: soft subsurface scattering and wet eyes with a specular highlight, in the stylized animated look (like the reference films). Not photoreal; no plastic or waxy skin.
+- **Materials**: detailed textured surfaces (wood grain, metal sheen, water, fabric weave) WITHIN our stylized 3D-animation look (see STYLE_ANIMATED.md and the reference films). NOT photoreal or live-action. No flat untextured colours.
 - **Lighting**: a motivated key, a strong rim light and a coloured fill; volumetrics where natural (dust, underwater shafts, smoke).
 - **Motion**: every shot moves, with no static frames, motion blur ON, and speed-ramps on impacts.
 - Self-QC compares your frames side by side with the reference sheet at the same beat. If ours looks cheaper, fix it before reporting.
