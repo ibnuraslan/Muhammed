@@ -1,0 +1,471 @@
+"""CaveWrongTurn v001 stage B: all animation + the one camera.
+blender -b build.blend --python 02_animate.py -- <out.blend> [beats.json]
+Beats (2.4 wps blocking, start 0.3 s; retimed per beat when the VO arrives):
+ B1 19 crawl  B2 490 tight  B3 636 read/open up (map)  B4 1157 wrong turn  B5 1353 not the passage
+ B6 1599 tighter  B7 1870 stuck upside down  B8 2066 rescuers  B9 2312 never got him out  B10 2508 sealed  B11 2729 still inside
+ end 2874"""
+import bpy, sys, os, math, json, random
+from mathutils import Vector, Matrix, Quaternion
+from mathutils.bvhtree import BVHTree
+HERE = os.path.dirname(os.path.abspath(__file__))
+PIPE = os.path.join(HERE, "..", "..", "pipeline")
+exec(open(os.path.join(PIPE, "anim_lib.py")).read())
+exec(open(os.path.join(PIPE, "hand_poses.py")).read())
+exec(open(os.path.join(HERE, "lib_anim.py")).read())
+import random
+a = sys.argv[sys.argv.index("--") + 1:]
+OUT = a[0]
+sc = bpy.context.scene; O = bpy.data.objects
+B = dict(B1=19, B2=490, B3=636, B4=1157, B5=1353, B6=1599, B7=1870, B8=2066, B9=2312, B10=2508, B11=2729, END=2874)
+if len(a) > 1 and os.path.exists(a[1]):
+    B.update({k: v for k, v in json.load(open(a[1])).items() if k in B})
+sc.frame_start, sc.frame_end = 1, B["END"]
+PASS = eval(sc["PASS"]); CH = eval(sc["CHAMBERS"])
+R_ = math.radians
+def lerp(a_, b_, u): return a_ + (b_ - a_) * u
+def ss(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+def ramp(f, f0, f1): return ss((f - f0) / max(1, f1 - f0))
+
+# ------------------------------------------------------------------ rock BVHs for floor / ceiling queries
+def bvh_of(o):
+    me = o.data; M = o.matrix_world
+    return BVHTree.FromPolygons([M @ v.co for v in me.vertices], [p.vertices[:] for p in me.polygons])
+BV_BACK = bvh_of(O["ROCK_Back"]); BV_FRONT = bvh_of(O["ROCK_Front"])
+def cast(p, d, back=True, dist=3.0):
+    h = (BV_BACK if back else BV_FRONT).ray_cast(Vector(p), Vector(d).normalized(), dist)
+    return h[0]
+def floor_at(x, z_from, y=0.08):
+    h = cast((x, y, z_from), (0, 0, -1)); return h.z if h else None
+def ceil_at(x, z_from, y=0.08):
+    h = cast((x, y, z_from), (0, 0, 1)); return h.z if h else None
+
+# ------------------------------------------------------------------ the caver's route: WRONG centre line + into the pocket to the crack lip
+def catmull_pts(pts, n=10):
+    P = [Vector(p) for p in pts]; out = []
+    for i in range(len(P) - 1):
+        p0 = P[i - 1] if i > 0 else P[i] * 2 - P[i + 1]
+        p3 = P[i + 2] if i + 2 < len(P) else P[i + 1] * 2 - P[i]
+        p1, p2 = P[i], P[i + 1]
+        for k in range(n):
+            t = k / n
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    out.append(P[-1]); return out
+ROUTE_C = catmull_pts([(x, 0, z) for x, z, h, w in PASS["WRONG"]] + [(6.45, 0, -4.75)], 12)
+# floor points along the route (ray down from the centre line), smoothed
+FL = []
+for c in ROUTE_C:
+    z = floor_at(c.x, c.z)
+    FL.append(Vector((c.x, 0, z if z is not None else c.z - 0.3)))
+for _ in range(3):
+    FL = [FL[0]] + [(FL[i - 1] + FL[i] * 2 + FL[i + 1]) / 4 for i in range(1, len(FL) - 1)] + [FL[-1]]
+ARC = [0.0]
+for p, q in zip(FL, FL[1:]): ARC.append(ARC[-1] + (q - p).length)
+def fl(s):
+    s = max(0.0, min(ARC[-1], s))
+    i = max(j for j in range(len(ARC) - 1) if ARC[j] <= s) if s < ARC[-1] else len(ARC) - 2
+    u = (s - ARC[i]) / max(1e-6, ARC[i + 1] - ARC[i]); return FL[i].lerp(FL[i + 1], u)
+def tan_at(s, span=0.5):
+    return (fl(s + span / 2) - fl(s - span / 2)).normalized()
+def up_of(t):
+    u = Vector((-t.z, 0, t.x))
+    return u if u.z > 0 else -u
+print("ROUTE length", round(ARC[-1], 2))
+
+# ------------------------------------------------------------------ rigs
+CAV = O["Caver"]; R1 = O["Rescuer1"]; R2 = O["Rescuer2"]
+CTRL = {}
+for rg in (CAV, R1, R2):
+    CTRL[rg.name] = make_human_ctrl(rg)
+    add_hand_limits(rg)
+    for s in "LR":   # MPFB rest elbow ~46deg: open the elbow so arms can straighten (LESSONS 8)
+        lo = rg.pose.bones["lowerarm01." + s]; lo.use_ik_limit_x = True; lo.ik_min_x = R_(-40); lo.ik_max_x = R_(145)
+def leg_ik(rg, on):
+    for s in "LR":
+        for c in rg.pose.bones["lowerleg02." + s].constraints:
+            if c.type == 'IK': c.influence = 1.0 if on else 0.0
+        for c in rg.pose.bones["foot." + s].constraints:
+            if c.type == 'COPY_ROTATION': c.influence = 1.0 if on else 0.0
+leg_ik(CAV, False)
+HC = Human(CTRL["Caver"]); RC = CTRL["Caver"]
+
+def body_R(y_axis, z_axis):
+    """rotation taking body +Y to y_axis and body +Z (head) to z_axis"""
+    z = Vector(z_axis).normalized(); y = Vector(y_axis); y = (y - z * y.dot(z)).normalized(); x = y.cross(z)
+    return Matrix((x, y, z)).transposed()
+def key_root_M(H, rig, f, pos, R3):
+    M = Matrix.Translation(pos) @ R3.to_4x4() @ Matrix.Translation(-H.root_head) @ rig.rest("root")
+    rig.key_world("root", f, M)
+def key_pole(rig, name, f, pole):
+    pb = rig.PB[name]; pb.location = rig.rest(name).to_3x3().inverted() @ (Vector(pole) - rig.BN[name].head_local)
+    pb.keyframe_insert("location", frame=f, group=name)
+def leg_fk(rig, s, f, hip_flex=0.0, hip_abd=0.0, knee=0.0):
+    sx = 1 if s == "L" else -1
+    rig.key_rot("upperleg01." + s, f, [("X", hip_flex), ("Y", -sx * hip_abd)])
+    rig.key_rot("lowerleg01." + s, f, [("X", knee)])
+    rig.key_rot("foot." + s, f, [("X", -25.0)])
+
+# ================================================================== CAVER: crawl B1..B7
+F_SLIDE = B["B7"] + 15          # starts to tip over the lip
+S0, S_LIP = 0.95, ARC[-1] - 0.95  # pelvis arc position at f1 and at the start of the slide
+def s_pelvis(f):
+    """slow continuous progress with a surge on every arm pull (cycle 84 f)"""
+    u = (f - 1) / (F_SLIDE - 1)
+    base = S0 + (S_LIP - S0) * u
+    return base + 0.035 * math.sin(2 * math.pi * f / 84.0)
+CYC = 84
+PELV_UP = 0.135                 # pelvis centre above the floor when prone
+def prone_frame(f):
+    s = s_pelvis(f); p = fl(s); t = tan_at(s + 0.35, 0.9); n = up_of(t)
+    return s, p + n * PELV_UP, t, n
+def caver_prone_keys(f):
+    s, pos, t, n = prone_frame(f)
+    R3 = body_R(n, t)
+    key_root_M(HC, RC, f, pos, R3)
+    ph = (f % CYC) / CYC
+    # spine: undulates a little with the pulls; head lifted to look ahead, turned to his right (toward the open side)
+    turn = -38.0 if f < B["B3"] + 80 else -30.0
+    HC.key_spine(f, flex=-6 + 4 * math.sin(2 * math.pi * ph), twist=5 * math.sin(2 * math.pi * ph), side=3 * math.sin(2 * math.pi * ph),
+                 head=(-58.0, turn))
+    # legs: alternating frog push (contralateral to the arms)
+    for s_, off in (("L", 0.0), ("R", 0.5)):
+        k = 0.5 + 0.5 * math.sin(2 * math.pi * (ph + off))
+        leg_fk(RC, s_, f, hip_flex=-6 - 18 * k, hip_abd=10 + 14 * k, knee=12 + 40 * k)
+# hand plants: each hand alternately plants ahead on the floor and pulls the body forward
+SH_AHEAD = 0.50     # plant distance ahead of the shoulder
+def shoulder_s(f): return s_pelvis(f) + 0.52
+def caver_hand_keys(f0, f1):
+    for s_, off in (("L", 0), ("R", CYC // 2)):
+        sy = 0.17 if s_ == "L" else -0.17          # body +X (his left) maps to world +Y
+        k = (f0 - off) // CYC - 1
+        while True:
+            fp = off + k * CYC                       # plant frame
+            if fp > f1: break
+            fr = fp + int(0.68 * CYC)                # release frame
+            sp = shoulder_s(fp) + SH_AHEAD
+            P = fl(sp) + Vector((0, sy, 0)); t = tan_at(sp); n = up_of(t)
+            P = P + n * 0.005
+            for f in (fp, fp + 6, fr):
+                if f0 <= f <= f1:
+                    place_hand(CAV, s_, f, P, -n, t, skin=0.012)
+                    apply_pose(CAV, s_, "relaxed" if f != fp + 6 else "relaxed", f, amount=1.0)
+            # the reach: lift and swing forward to the next plant
+            fm = fr + (CYC - int(0.68 * CYC)) // 2
+            if f0 <= fm <= f1:
+                sp2 = shoulder_s(fm) + SH_AHEAD * 0.75
+                P2 = fl(sp2) + Vector((0, sy * 1.1, 0)) + up_of(tan_at(sp2)) * 0.09
+                place_hand(CAV, s_, fm, P2, -up_of(tan_at(sp2)), tan_at(sp2), skin=0.012)
+            # elbow poles: out to the side and up
+            for f in (fp, fm):
+                if f0 <= f <= f1:
+                    sh = fl(shoulder_s(f)); n_ = up_of(tan_at(shoulder_s(f)))
+                    key_pole(RC, "Pole_elbow." + s_, f, sh + Vector((0, sy * 3.0, 0)) + n_ * 0.45)
+            k += 1
+for f in range(1, F_SLIDE + 1, 3):
+    caver_prone_keys(f)
+caver_hand_keys(1, F_SLIDE)
+
+# ------------------------------------------------------------------ B7 slide head-first into the crack, stuck upside down, facing the open side (-Y)
+crack_top = Vector((6.72, 0, floor_at(6.72, -4.4) or -5.0))
+print("CRACK top", crack_top)
+s_l, pos_l, t_l, n_l = prone_frame(F_SLIDE)
+R_prone = body_R(n_l, t_l).to_quaternion()
+R_down = body_R(Vector((0, 1, 0)), Vector((0, 0, -1))).to_quaternion()     # head down, back to +Y, face to -Y (camera side)
+R_mid = body_R(Vector((-0.2, 0.6, 0.7)), Vector((0.8, 0, -0.6))).to_quaternion()
+P_END = Vector((6.73, -0.02, crack_top.z - 0.52))        # pelvis just inside the crack mouth
+P_MID = Vector((6.45, 0.0, crack_top.z + 0.05))
+F_TIP, F_STUCK = F_SLIDE + 40, F_SLIDE + 95
+slide = [(F_SLIDE, pos_l, R_prone), (F_TIP, P_MID, R_mid), (F_STUCK, P_END, R_down)]
+for f in range(F_SLIDE, F_STUCK + 1, 2):
+    if f <= F_TIP:
+        u = ss((f - F_SLIDE) / (F_TIP - F_SLIDE)); p = pos_l.lerp(P_MID, u); q = R_prone.slerp(R_mid, u)
+    else:
+        u = (f - F_TIP) / (F_STUCK - F_TIP); u2 = 1 - (1 - u) ** 2.2          # accelerates in, wedges hard
+        p = P_MID.lerp(P_END, u2) + Vector((0, 0, 0.06 * math.sin(math.pi * u))); q = R_mid.slerp(R_down, ss(u))
+    key_root_M(HC, RC, f, p, q.to_matrix())
+    w = ramp(f, F_SLIDE, F_STUCK)
+    HC.key_spine(f, flex=lerp(-6, 4, w), head=(lerp(-58, -10, w), lerp(-30, 0, w)))
+    for s_ in "LR":
+        leg_fk(RC, s_, f, hip_flex=lerp(-14, -25, w), hip_abd=lerp(18, 8, w), knee=lerp(30, 55, w))
+# after: stuck. Kicks B7 end, weak kicks in B8, slip down in B9, still from B10
+F_SLIP0, F_SLIP1 = B["B9"] + 40, B["B9"] + 70
+def stuck_pos(f):
+    d = 0.0 if f < F_SLIP0 else 0.12 * ss((f - F_SLIP0) / (F_SLIP1 - F_SLIP0))
+    lift = 0.0
+    if B["B8"] + 30 <= f < F_SLIP0:   # the rope takes a little weight: he rises 4 cm in pulses
+        lift = 0.04 * ss((f - B["B8"] - 30) / 60.0) * (0.7 + 0.3 * math.sin(2 * math.pi * (f - B["B8"]) / 70))
+    return P_END + Vector((0, 0, lift - d))
+for f in range(F_STUCK + 2, B["END"] + 1, 4):
+    key_root_M(HC, RC, f, stuck_pos(f), R_down.to_matrix())
+    kick = 1.0 if f < B["B8"] else (0.35 if f < F_SLIP0 else (0.6 if f < F_SLIP1 + 20 else 0.0))
+    for s_, off in (("L", 0.0), ("R", 0.5)):
+        k = 0.5 + 0.5 * math.sin(2 * math.pi * ((f - F_STUCK) / 34.0 + off))
+        leg_fk(RC, s_, f, hip_flex=-22 - 22 * k * kick, hip_abd=8, knee=45 + 40 * k * kick)
+    HC.key_spine(f, flex=4 + 3 * math.sin(f / 30.0) * (1 if f < B["B10"] else 0), side=4 * math.sin(f / 23.0) * (1 if f < B["B10"] else 0),
+                 head=(-12, 6 * math.sin(f / 40.0) * (1 if f < B["B10"] else 0)))
+# arms during/after the slide: reaching down the crack past the head, palms toward the crack walls (2 cm off)
+for f in list(range(F_SLIDE, F_STUCK + 1, 6)) + list(range(F_STUCK + 6, B["END"] + 1, 30)):
+    sc.frame_set(f)
+    hd = CAV.matrix_world @ CAV.pose.bones["head"].head; sh = {s_: CAV.matrix_world @ CAV.pose.bones["upperarm01." + s_].head for s_ in "LR"}
+    down = (hd - (CAV.matrix_world @ CAV.pose.bones["spine03"].head)).normalized()
+    for s_ in "LR":
+        side = (sh[s_] - hd); side = (side - down * side.dot(down)).normalized()
+        P = hd + down * 0.36 + side * 0.13
+        if f >= F_STUCK - 20:
+            P = P + Vector((0, -0.04, 0))
+        palm_n = side
+        place_hand(CAV, s_, f, P, palm_n, down, skin=0.015)
+        apply_pose(CAV, s_, "relaxed", f)
+        key_pole(RC, "Pole_elbow." + s_, f, sh[s_] + side * 0.4 + Vector((0, 0.3, 0)) - down * 0.1)
+
+# face acting + blinks
+for f, kw in ((1, dict(brow=-0.4, jaw=0.25, squint=0.3)), (200, dict(brow=-0.2, jaw=0.15, squint=0.2)), (B["B2"], dict(brow=-0.6, jaw=0.3, squint=0.5)),
+              (B["B3"], dict(brow=0.1, jaw=0.1, smile=0.15)), (B["B6"], dict(brow=-0.7, jaw=0.35, squint=0.6)), (B["B6"] + 140, dict(brow=-0.8, jaw=0.45, squint=0.7)),
+              (B["B7"], dict(brow=0.9, jaw=0.55)), (F_STUCK, dict(brow=0.8, jaw=0.6, squint=0.2)), (B["B8"] + 60, dict(brow=0.6, jaw=0.35)),
+              (B["B10"], dict(brow=0.0, jaw=0.05)), (B["END"], dict(brow=0.0, jaw=0.05))):
+    key_face(CAV, f, **kw)
+blinks(CAV, [60, 260, 470, 700, 980, 1300, 1560, 1760, 2040, 2200])
+eyes_closed(CAV, B["B10"] + 20, B["END"] + 30, ramp=30)
+
+# lamp flicker in the squeeze (B6) and dimming at the end
+beam = O["Caver_Beam"].data; lens_m = bpy.data.materials["M_LampLens"]
+def key_beam(f, e):
+    beam.energy = 45.0 * e; beam.keyframe_insert("energy", frame=f)
+for f, e in ((1, 1), (B["B6"] + 60, 1), (B["B6"] + 64, 0.25), (B["B6"] + 68, 1), (B["B6"] + 130, 1), (B["B6"] + 133, 0.15), (B["B6"] + 140, 0.9),
+             (B["B6"] + 146, 0.3), (B["B6"] + 152, 1), (B["B11"], 1), (B["END"], 0.35)):
+    key_beam(f, e)
+
+# breath puffs (B1): from the mouth forward, grow and fade
+for k in range(4):
+    o = O["FX_Breath%d" % k]
+    for f0 in range(8 + k * 21, B["B3"], 84):
+        sc.frame_set(f0)
+        m = CAV.matrix_world @ CAV.pose.bones["jaw"].tail
+        hd = CAV.matrix_world @ CAV.pose.bones["head"].head
+        fwd = (m - hd).normalized()
+        o.location = m + fwd * 0.03; o.scale = (0.2,) * 3
+        o.keyframe_insert("location", frame=f0); o.keyframe_insert("scale", frame=f0)
+        o.location = m + fwd * 0.22 + Vector((0, -0.04, 0.02)); o.scale = (1.4,) * 3
+        o.keyframe_insert("location", frame=f0 + 40); o.keyframe_insert("scale", frame=f0 + 40)
+        o.scale = (0.001,) * 3; o.keyframe_insert("scale", frame=f0 + 44); o.keyframe_insert("scale", frame=f0 + 83)
+    vis(o, 1, True); vis(o, B["B3"] + 40, False)
+
+# ================================================================== RESCUERS (B8-B9): seated hauling on the pocket floor
+RB = {}
+def floor_pt(x, y, ztop=-4.2):
+    h = cast((x, y, ztop), (0, 0, -1)); return h
+SEATS = {"Rescuer2": (6.02, 0.12), "Rescuer1": (5.42, 0.16)}
+YAW = 68.0
+for rg in (R1, R2):
+    H = Human(CTRL[rg.name]); RB[rg.name] = H
+for rg in (R1, R2):
+    H = RB[rg.name]; rr = CTRL[rg.name]; x0, y0 = SEATS[rg.name]
+    fp = floor_pt(x0, y0); print("SEAT", rg.name, fp)
+    yaw_m = Matrix.Rotation(R_(YAW), 3, 'Z')
+    fwd = yaw_m @ Vector((0, -1, 0)); left = yaw_m @ Vector((1, 0, 0))
+    ph0 = 0.0 if rg is R2 else 0.35
+    for f in range(B["B8"] - 30, B["B10"] + 60, 3):
+        if f < B["B9"] + 18:
+            cyc = 0.5 - 0.5 * math.cos(2 * math.pi * ((f - B["B8"]) / 70.0 + ph0))      # 0 = forward, 1 = leaning back pulling
+            lean = -8 - 22 * cyc
+            fall = 0.0
+        else:
+            u = ramp(f, B["B9"] + 18, B["B9"] + 40)
+            lean = lerp(-30, -48, u) + 10 * ramp(f, B["B9"] + 70, B["B9"] + 120); fall = u
+        pos = fp + Vector((0, 0, 0.13)) - fwd * 0.05 * fall
+        Rm = Matrix.Rotation(R_(YAW), 3, 'Z') @ Matrix.Rotation(R_(lean), 3, 'X')
+        key_root_M(H, rr, f, pos, Rm)
+        H.key_spine(f, flex=8 + 6 * (1 - abs(lean + 19) / 30.0), head=(lerp(10, -15, ramp(f, B["B9"] + 18, B["B9"] + 40)), 6))
+        # braced feet: IK feet planted ahead on the floor
+        for s_ in "LR":
+            sx = 1 if s_ == "L" else -1
+            fpt = floor_pt(fp.x + fwd.x * 0.62 + left.x * sx * 0.16, fp.y + fwd.y * 0.62 + left.y * sx * 0.16)
+            fz = fpt.z if fpt else fp.z
+            a_ = H.ankle[s_]
+            tgt = Vector((fp.x + fwd.x * 0.62 + left.x * sx * 0.16, fp.y + fwd.y * 0.62 + left.y * sx * 0.16, fz + a_.z))
+            M = Matrix.Translation(tgt) @ Matrix.Rotation(R_(YAW), 4, 'Z') @ Matrix.Rotation(R_(-15), 4, 'X') @ Matrix.Translation(-a_) @ rr.rest("IK_foot." + s_)
+            rr.key_world("IK_foot." + s_, f, M)
+            key_pole(rr, "Pole_knee." + s_, f, tgt + Vector((0, 0, 0.7)) + left * sx * 0.25 - fwd * 0.1)
+# visibility: rescuers only around B8-B9
+for rg in (R1, R2):
+    objs = [rg] + list(rg.children)
+    for o in objs:
+        vis(o, 1, False); vis(o, B["B8"] - 30, True); vis(o, B["B10"] + 40, False)
+
+# ------------------------------------------------------------------ the rope line: ankle loop -> over the pulley -> through both rescuers' fists -> tail -> coil
+PUL = O["PULLEY"]; ROPE = O["ROPE"]; HANG = O["ANCHOR_Hanger"]
+WC = PUL.location.copy()
+F_FAIL = B["B9"] + 18
+def hand_rope_pts(rg, f):
+    """where the rope passes through the fist: centre of the curled fingers (evaluated)"""
+    out = []
+    for s_ in "RL":
+        M = rg.matrix_world; pb = rg.pose.bones
+        palm = M @ pb["wrist." + s_].head.lerp(pb["finger3-1." + s_].head, 0.75)
+        tips = M @ ((pb["finger3-2." + s_].tail + pb["finger4-2." + s_].tail) / 2)
+        out.append(palm.lerp(tips, 0.5))
+    return out
+# first pass: key the rescuers' IK hands on a rope line from the pulley toward them, then wrap the fingers
+for rg in (R2, R1):
+    H = RB[rg.name]; rr = CTRL[rg.name]; x0, y0 = SEATS[rg.name]
+    for f in range(B["B8"] - 30, B["B10"] + 60, 3):
+        sc.frame_set(f)
+        chest = rg.matrix_world @ rg.pose.bones["spine02"].head
+        sh = {s_: rg.matrix_world @ rg.pose.bones["upperarm01." + s_].head for s_ in "LR"}
+        top = WC + Vector((-0.045, 0, 0)) if f < F_FAIL else Vector((6.3, 0.12, -4.95))
+        d = (top - chest); d = d.normalized()
+        # hands 34 cm and 56 cm out from the chest along the rope (R2 front), slack sag after the failure
+        for s_, dist in (("R", 0.50), ("L", 0.30)):
+            P = chest + d * dist + Vector((0, 0, -0.06))
+            perp = d.cross(Vector((0, 0, 1))).normalized()
+            if perp.length < 0.5: perp = Vector((0, 1, 0))
+            place_hand(rg, s_, f, P + Vector((0, 0, 0.022)), Vector((0, 0, -1)), perp if perp.y < 0 else -perp, skin=0.0)
+            key_pole(rr, "Pole_elbow." + s_, f, sh[s_] + Vector((0, 0, -0.5)) + (rg.matrix_world.to_3x3() @ Vector((0.4 if s_ == "L" else -0.4, 0.2, 0))))
+for rg in (R1, R2):
+    for s_ in "LR":
+        apply_pose(rg, s_, "wrap_grip", B["B8"] - 30)
+        apply_pose(rg, s_, "wrap_grip", F_FAIL)
+        apply_pose(rg, s_, "relaxed", F_FAIL + 14)
+        apply_pose(rg, s_, "relaxed", B["B10"] + 60)
+# the anchor fails: hanger and pulley drop to the floor
+fz = floor_at(6.5, -4.3) or -5.1
+for o, z_end in ((PUL, fz + 0.06), (HANG, fz + 0.03)):
+    o.keyframe_insert("location", frame=F_FAIL); o.keyframe_insert("rotation_euler", frame=F_FAIL)
+    p0 = o.location.copy()
+    for k in range(1, 9):
+        u = k / 8.0; o.location = Vector((lerp(p0.x, 6.48, u), p0.y, lerp(p0.z, z_end, u * u)))
+        o.keyframe_insert("location", frame=F_FAIL + int(18 * math.sqrt(u)))
+    o.rotation_euler = (0, R_(70), 0); o.keyframe_insert("rotation_euler", frame=F_FAIL + 18)
+# rope keys every 2 frames over B8-B10
+spl = ROPE.data.splines[0]; NRP = len(spl.bezier_points)
+coil = O["ROPE_Coil"].location
+def rope_points(f):
+    sc.frame_set(f)
+    ank = O["ROPE_AnkleLoop"].matrix_world.translation.copy()
+    pc = PUL.matrix_world.translation
+    h2 = hand_rope_pts(R2, f); h1 = hand_rope_pts(R1, f)
+    if f < F_FAIL:
+        w = [pc + Vector((0.045, 0, -0.005)), pc + Vector((0, 0, 0.047)), pc + Vector((-0.045, 0, -0.005))]
+    else:
+        u = ramp(f, F_FAIL, F_FAIL + 20)
+        mid = ank.lerp(h2[0], 0.5) + Vector((0, 0, -0.15))
+        w = [p.lerp(q, u) for p, q in zip([pc + Vector((0.045, 0, -0.005)), pc + Vector((0, 0, 0.047)), pc + Vector((-0.045, 0, -0.005))],
+                                          [ank.lerp(mid, 0.33), mid, mid.lerp(h2[0], 0.5)])]
+    tail = h1[1] + (h1[1] - h1[0]).normalized() * 0.35; tail.z = (floor_at(tail.x, -4.4) or tail.z) + 0.008
+    return [ank + Vector((0, -0.01, 0.07))] + w + [h2[0], h2[1], h1[0], h1[1], tail, coil + Vector((0.12, 0, 0.03))]
+for f in range(B["B8"] - 30, B["B10"] + 62, 2):
+    pts = rope_points(f)
+    for i in range(NRP):
+        bp = spl.bezier_points[i]; bp.co = pts[min(i, len(pts) - 1)]
+        bp.keyframe_insert("co", frame=f)
+for o in (ROPE, O["ROPE_Coil"], PUL, HANG) + tuple(PUL.children):
+    vis(o, 1, False); vis(o, B["B8"] - 30, True); vis(o, B["B10"] + 40, False)
+vis(O["ROPE_AnkleLoop"], 1, False); vis(O["ROPE_AnkleLoop"], B["B8"] - 30, True)
+for o in [O["CASE"]] + list(O["CASE"].children):
+    vis(o, 1, False); vis(o, B["B8"] - 30, True); vis(o, B["B10"] + 40, False)
+
+# the chute only shows for the pour
+for o in [O["CHUTE"]] + [x for x in O if x.name.startswith("CHUTE_Side")]:
+    vis(o, 1, False); vis(o, B["B10"] + 20, True)
+# the equipment case sits on the pocket floor at the left, logo toward the open side
+CASE = O["CASE"]; CASE.location = (4.92, 0.30, (floor_at(4.92, -4.3, 0.3) or -5.05) + 0.17)
+# ================================================================== map, front half, concrete
+F_OPEN = B["B3"] + 64
+for o in (O["ROCK_Front"],):
+    vis(o, 1, True); vis(o, F_OPEN, False)
+BEL = O["MAP_Belief"].data; REAL = O["MAP_Real"].data
+def key_bev(cd, f, v):
+    cd.bevel_factor_end = v; cd.keyframe_insert("bevel_factor_end", frame=f)
+key_bev(BEL, 1, 0.0); key_bev(BEL, B["B3"] + 150, 0.0); key_bev(BEL, B["B3"] + 420, 1.0)
+key_bev(REAL, 1, 0.0); key_bev(REAL, B["B4"] + 40, 0.0); key_bev(REAL, B["B4"] + 150, 0.62); key_bev(REAL, B["B5"] + 200, 0.78)
+for o in (O["MAP_Belief"], O["MAP_Real"], O["MAP_ChamberGlow"]):
+    vis(o, 1, False); vis(o, F_OPEN + 20, True); vis(o, B["B5"] + 150, False); vis(o, B["B11"] + 70, True)
+gl_em = [n for n in bpy.data.materials["M_ChamberGlow"].node_tree.nodes if n.type == 'EMISSION'][0].inputs["Strength"]
+for f, v in ((1, 0), (B["B3"] + 380, 0), (B["B3"] + 440, 2.5), (B["B4"], 2.5), (B["B4"] + 60, 1.2), (B["B5"] + 120, 0.0)):
+    gl_em.default_value = v; gl_em.keyframe_insert("default_value", frame=f)
+bel_em = [n for n in bpy.data.materials["M_MAP_Belief"].node_tree.nodes if n.type == 'EMISSION'][0].inputs["Strength"]
+for f, v in ((1, 9), (B["B4"] + 20, 9), (B["B4"] + 70, 2.0), (B["B11"], 1.5)):
+    bel_em.default_value = v; bel_em.keyframe_insert("default_value", frame=f)
+FORK = O["MAP_ForkRing"]
+vis(FORK, 1, False); vis(FORK, B["B4"] - 10, True); vis(FORK, B["B5"] + 150, False)
+for k, f in enumerate(range(B["B4"] - 10, B["B5"] + 150, 30)):
+    FORK.scale = (1.0 + (0.35 if k % 2 else 0.0),) * 3; FORK.keyframe_insert("scale", frame=f)
+# concrete (B10): plug fills from the bottom; stream on while filling
+PLUG = O["CONCRETE_Plug"]; STR = O["CONCRETE_Stream"]; CH_ = O["CHUTE"]
+F_C0, F_C1 = B["B10"] + 50, B["B11"] - 10
+for f, v in ((1, 0.001), (F_C0, 0.001), (F_C1, 1.0)):
+    PLUG.scale = (1, 1, v); PLUG.keyframe_insert("scale", frame=f)
+for f in range(F_C0, F_C1 + 1, 4):
+    top_z = PLUG.location.z + 1.77 * ((f - F_C0) / (F_C1 - F_C0))
+    STR.location = (0.0, 0.25, 0.95); STR.scale = (1, 1, max(0.01, 0.95 - top_z)); STR.keyframe_insert("location", frame=f); STR.keyframe_insert("scale", frame=f)
+vis(STR, 1, False); vis(STR, F_C0 - 5, True); vis(STR, F_C1 + 6, False)
+STR.scale = (1, 1, 0.01); STR.keyframe_insert("scale", frame=F_C1 + 6)
+
+# ================================================================== lights per range
+KEY = O["L_MapKey"].data; RIM = O["L_MapRim"].data; SUN = O["L_Surface"].data
+for f, k, r_, s_ in ((1, 0, 0, 0), (F_OPEN - 1, 0, 0, 0), (F_OPEN + 30, 1400, 250, 0), (B["B6"], 1100, 200, 0), (B["B10"], 1300, 250, 2.0), (B["END"], 1300, 250, 2.0)):
+    KEY.energy = k; RIM.energy = r_; SUN.energy = s_
+    for L_ in (KEY, RIM, SUN): L_.keyframe_insert("energy", frame=f)
+# a soft fill riding with the camera (keeps faces readable in the tunnel; <= 10 W)
+CAM = bpy.data.objects.new("CAM_Film", bpy.data.cameras.new("CAM_Film")); sc.collection.objects.link(CAM); sc.camera = CAM
+CAM.data.sensor_fit = 'AUTO'; CAM.data.clip_start = 0.02; CAM.data.clip_end = 200
+fill = bpy.data.objects.new("L_CamFill", bpy.data.lights.new("L_CamFill", 'POINT')); sc.collection.objects.link(fill)
+fill.data.energy = 3.0; fill.data.color = (1.0, 0.85, 0.72); fill.data.shadow_soft_size = 0.3; fill.parent = CAM; fill.location = (0.15, 0.25, 0.05)
+for f, e in ((1, 6.0), (F_OPEN, 6.0), (F_OPEN + 60, 0.0), (B["B6"] - 30, 0.0), (B["B6"], 4.0), (B["B10"], 4.0), (B["B10"] + 80, 0.0)):
+    fill.data.energy = e; fill.data.keyframe_insert("energy", frame=f)
+
+# ================================================================== CAMERA: one continuous move
+def bone_w(rg, bn, f, off=(0, 0, 0)):
+    sc.frame_set(f); return rg.matrix_world @ rg.pose.bones[bn].head + Vector(off)
+def head_w(f, off=(0, 0, 0)): return bone_w(CAV, "head", f, off)
+CK = []      # (frame, cam location, target, lens)
+def K(f, loc, tgt, lens): CK.append((f, Vector(loc), Vector(tgt), lens))
+f_ = 1;      h = head_w(f_); t = tan_at(s_pelvis(f_) + 0.8); n = up_of(t)
+K(1, h + t * 0.55 + n * 0.16 + Vector((0, -0.04, 0)), h + n * 0.03, 20)
+h = head_w(150); t = tan_at(s_pelvis(150) + 0.8); n = up_of(t)
+K(150, h + t * 0.50 + n * 0.17 + Vector((0, -0.10, 0)), h, 20)
+h = head_w(300); t = tan_at(s_pelvis(300) + 0.8); n = up_of(t)
+K(300, h + t * 0.45 + n * 0.17 + Vector((0, 0.06, 0)), h - t * 0.6, 18)                       # over his helmet, looking along his squeezed back
+sp = s_pelvis(420) + 1.5; K(420, fl(sp) + up_of(tan_at(sp)) * 0.32, fl(sp + 1.0) + up_of(tan_at(sp + 1.0)) * 0.2, 18)   # flies on down the tunnel he trusts
+h = head_w(B["B2"] + 40); t = tan_at(s_pelvis(B["B2"]) + 0.8); n = up_of(t)
+K(B["B2"] + 20, h + t * 0.65 + n * 0.10 + Vector((0, -0.18, 0)), h, 18)                        # whips back to his face
+K(B["B2"] + 120, h + t * 0.36 + n * 0.0 + Vector((0, -0.26, 0)), h - t * 0.25, 18)             # shoulders jammed between the walls
+h = head_w(F_OPEN); t = tan_at(s_pelvis(F_OPEN) + 0.8); n = up_of(t)
+K(F_OPEN, Vector((h.x + t.x * 0.16, -0.37, h.z + t.z * 0.16 + 0.05)), Vector((h.x - t.x * 0.04, 0.3, h.z - t.z * 0.04)), 18)   # profile, looking +Y: front half opens here
+K(F_OPEN + 60, Vector((h.x, -2.2, h.z + 0.1)), Vector((h.x, 0.3, h.z - 0.05)), 24)
+K(B["B3"] + 300, Vector((3.0, -12.5, -3.0)), Vector((3.0, 0.3, -3.2)), 30)                      # the map: whole cave, his route
+K(B["B4"] - 10, Vector((3.3, -14.0, -3.0)), Vector((3.3, 0.3, -3.3)), 30)
+K(B["B4"] + 150, Vector((3.0, -7.0, -3.2)), Vector((2.6, 0.3, -3.4)), 30)                     # push toward the fork
+h = head_w(B["B5"] + 150)
+K(B["B5"] + 150, Vector((h.x - 0.3, -2.6, h.z + 0.25)), Vector((h.x, 0.3, h.z)), 28)
+h = head_w(B["B6"] + 20); t = tan_at(s_pelvis(B["B6"]) + 0.8)
+K(B["B6"] + 20, Vector((h.x + t.x * 0.55, -1.0, h.z + 0.08)), Vector((h.x - t.x * 0.2, 0.3, h.z - 0.05)), 26)
+h = head_w(B["B7"] - 10); t = tan_at(s_pelvis(B["B7"]) + 0.8)
+K(B["B7"] - 10, Vector((h.x + t.x * 0.4, -0.75, h.z + 0.05)), Vector((h.x - t.x * 0.1, 0.3, h.z)), 24)
+hs = head_w(F_STUCK)
+K(F_TIP, Vector((6.4, -1.6, -5.0)), Vector((6.6, 0.3, -5.5)), 24)
+K(F_STUCK + 10, Vector((hs.x - 0.05, -0.95, hs.z + 0.05)), Vector((hs.x, 0.3, hs.z + 0.15)), 26)  # his upside-down face
+K(B["B8"] - 5, Vector((6.75, -1.25, -5.2)), Vector((6.72, 0.3, -5.0)), 26)                        # up his body to the kicking feet
+K(B["B8"] + 80, Vector((5.85, -2.7, -4.6)), Vector((5.85, 0.3, -4.75)), 24)                       # the pocket: rescuers, rope, pulley, case
+K(B["B9"] - 20, Vector((6.0, -2.5, -4.55)), Vector((6.0, 0.3, -4.7)), 24)
+K(B["B9"] + 60, Vector((6.3, -2.0, -4.75)), Vector((6.4, 0.3, -4.85)), 24)
+K(B["B10"] + 20, Vector((6.6, -1.6, -5.15)), Vector((6.72, 0.3, -5.3)), 26)                       # his boots slip down into the crack
+K(B["B10"] + 110, Vector((2.0, -4.2, -1.8)), Vector((1.0, 0.3, -1.2)), 26)                        # rising up the cut face
+K(B["B11"] - 10, Vector((1.0, -2.3, 0.55)), Vector((0.95, 0.6, 0.05)), 24)                          # the sealed shaft + the memorial stone
+K(B["END"], Vector((3.2, -15.5, -2.9)), Vector((3.2, 0.3, -3.1)), 30)                                # pull back: sealed, him still inside
+CK.sort(key=lambda k: k[0])
+fx = pchip([(k[0], k[1].x) for k in CK]); fy = pchip([(k[0], k[1].y) for k in CK]); fz = pchip([(k[0], k[1].z) for k in CK])
+tx = pchip([(k[0], k[2].x) for k in CK]); ty = pchip([(k[0], k[2].y) for k in CK]); tz = pchip([(k[0], k[2].z) for k in CK])
+fl_ = pchip([(k[0], k[3]) for k in CK])
+CAM.rotation_mode = 'QUATERNION'; prevq = None
+for f in range(1, B["END"] + 1):
+    loc = Vector((fx(f), fy(f), fz(f))); tgt = Vector((tx(f), ty(f), tz(f)))
+    q = (tgt - loc).to_track_quat('-Z', 'Y')
+    if prevq is not None and prevq.dot(q) < 0: q = -q
+    prevq = q
+    CAM.location = loc; CAM.rotation_quaternion = q; CAM.data.lens = fl_(f)
+    CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); CAM.data.keyframe_insert("lens", frame=f)
+CAM.data.dof.use_dof = False
+for o in (CAV, R1, R2): quat_continuity(o)
+json.dump(B, open(os.path.join(os.path.dirname(OUT), "beats_used.json"), "w"))
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
+print("ANIM_DONE", OUT)
