@@ -40,8 +40,8 @@ PASS = {
     "SHAFT": [(0.0, 0.6, 1.25, 1.25), (0.0, -0.4, 1.2, 1.2), (0.05, -1.5, 1.15, 1.2)],
     "MAIN":  [(0.0, -1.25, 1.1, 1.2), (0.65, -2.15, 1.0, 1.2), (1.35, -2.6, 0.95, 1.15), (2.0, -2.75, 0.95, 1.15)],
     "KNOWN": [(2.0, -2.75, 0.9, 1.1), (2.8, -2.45, 0.85, 1.05), (3.6, -2.15, 0.9, 1.1)],
-    "WRONG": [(2.0, -2.75, 0.9, 1.1), (2.55, -3.25, 0.82, 1.05), (3.3, -3.62, 0.74, 1.02), (4.15, -3.88, 0.70, 0.98),
-              (4.95, -4.22, 0.64, 0.86), (5.55, -4.62, 0.60, 0.80), (6.1, -4.95, 0.78, 0.9)],
+    "WRONG": [(2.0, -2.75, 0.95, 1.1), (2.55, -3.25, 0.92, 1.05), (3.3, -3.62, 0.86, 1.02), (4.15, -3.88, 0.82, 0.98),
+              (4.95, -4.22, 0.76, 0.88), (5.55, -4.62, 0.72, 0.82), (6.1, -4.95, 0.82, 0.9)],
     "CRACK": [(6.66, -4.9, 0.66, 0.80), (6.72, -5.6, 0.60, 0.78), (6.76, -6.4, 0.56, 0.74), (6.80, -7.2, 0.50, 0.70), (6.82, -7.75, 0.42, 0.6)],
 }
 CHAMBERS = {"BIG": ((4.45, 0.0, -2.0), (1.15, 1.05, 0.9)), "POCKET": ((5.9, 0.0, -4.55), (1.25, 0.85, 0.9))}
@@ -256,21 +256,30 @@ bot = min(v.co.z for v in plug.data.vertices)
 plug.data.transform(Matrix.Translation((0, 0, -bot))); plug.location = (0, 0, bot)
 plug.scale = (1, 1, 0.001)
 # concrete stream (a slightly wobbly column) and the chute it comes from
-bpy.ops.mesh.primitive_cylinder_add(radius=0.07, depth=1.0, location=(0, 0.25, 0.5), vertices=16)
+bpy.ops.mesh.primitive_cylinder_add(radius=0.085, depth=1.0, location=(0, 0.25, 0.5), vertices=20)
 STREAM = bpy.context.active_object; STREAM.name = "CONCRETE_Stream"; STREAM.data.materials.append(M_CONC); to_col(STREAM, C_FX)
 for v in STREAM.data.vertices: v.co.x += 0.015 * math.sin(v.co.z * 9); v.co.y += 0.012 * math.cos(v.co.z * 7)
 STREAM.data.transform(Matrix.Translation((0, 0, -0.5)))              # origin at the top
 M_CHUTE = mat("M_Chute", (0.95, 0.55, 0.02), rough=0.35, metal=0.3)
+CH_A, CH_B = Vector((-0.62, 0.5, 0.86)), Vector((-0.06, 0.26, 0.40))
+_L = (CH_B - CH_A).length
 bm = bmesh.new()
-bmesh.ops.create_cube(bm, size=1.0)
-for v in bm.verts: v.co = Vector((v.co.x * 2.2, v.co.y * 0.36, v.co.z * 0.08))
+prof = [(-0.16, 0.12), (-0.16, 0.0), (-0.10, -0.05), (0.10, -0.05), (0.16, 0.0), (0.16, 0.12)]     # U section (y, z)
+rings_ = []
+for xx in (0.0, _L):
+    rings_.append([bm.verts.new((xx, py, pz)) for py, pz in prof])
+for i in range(len(prof) - 1):
+    bm.faces.new((rings_[0][i], rings_[0][i + 1], rings_[1][i + 1], rings_[1][i]))
 me = bpy.data.meshes.new("CHUTE"); bm.to_mesh(me); bm.free()
 CHUTE = bpy.data.objects.new("CHUTE", me); C_SET.objects.link(CHUTE); CHUTE.data.materials.append(M_CHUTE)
-CHUTE.location = (-1.25, 0.3, 1.15); CHUTE.rotation_euler = (0, math.radians(-22), 0)
-bv = CHUTE.modifiers.new("bev", 'BEVEL'); bv.width = 0.02; bv.segments = 2
-for s_ in (-1, 1):
-    side = box("CHUTE_Side%d" % (s_ + 1), (2.2, 0.03, 0.16), (-1.25, 0.3 + s_ * 0.18, 1.22), M_CHUTE, bevel=0.008, rot=(0, math.radians(-22), 0)); to_col(side, C_SET)
-
+CHUTE.location = CH_A; CHUTE.rotation_mode = 'QUATERNION'; CHUTE.rotation_quaternion = (CH_B - CH_A).to_track_quat('X', 'Z')
+so = CHUTE.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.012
+bv = CHUTE.modifiers.new("bev", 'BEVEL'); bv.width = 0.004; bv.segments = 2
+sc["CHUTE_END"] = list(CH_B)
+# the concrete mixer (CC-BY "Cement Mixer" by Victor Hernandez), drum mouth tipped toward the chute
+MIX = imp(os.path.join(PH, "..", "models", "mixer.glb"), "MIXER", target_dim=1.35, axis=2, keep=lambda o: o.name != "Cube")
+MIX.location = (-1.02, 0.72, 0.0); MIX.rotation_euler = (0, 0, math.radians(sc.get("MIX_YAW", 90.0)))
+soften(MIX, rough_min=0.35); to_col(MIX, C_SET)
 # ground: a plane on top of the back half (z=0) with a half-disc hole around the shaft
 bm = bmesh.new()
 res = 0.25; X0, X1, Y0, Y1 = -5.0, 12.0, 0.0, 14.0
@@ -284,7 +293,7 @@ for i in range(nx):
         bm.faces.new(q)
 for v in bm.verts:
     rr = math.hypot(v.co.x, v.co.y)
-    if v.co.y > 0.3 and rr > 0.9: v.co.z = 0.08 * noise.noise(Vector((v.co.x * 0.5, v.co.y * 0.5, 1))) + 0.015 * max(0, v.co.y - 4)
+    if v.co.y > 0.3 and rr > 0.9: v.co.z = 0.008 + 0.05 * (1 + noise.noise(Vector((v.co.x * 0.5, v.co.y * 0.5, 1)))) + 0.015 * max(0, v.co.y - 4)
 bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
 me = bpy.data.meshes.new("GROUND"); bm.to_mesh(me); bm.free()
 GROUND = bpy.data.objects.new("GROUND", me); C_SET.objects.link(GROUND); GROUND.data.materials.append(M_SOIL)
@@ -467,6 +476,22 @@ for nm, (rig, body) in CHARS.items():
     # warm bounce on the face (the lamp light coming back off the rock); 02 keys its energy
     Lf = bpy.data.lights.new(nm + "_Face", 'POINT'); Lf.energy = 3.0; Lf.color = (1.0, 0.82, 0.62); Lf.shadow_soft_size = 0.15
     lf = bpy.data.objects.new(nm + "_Face", Lf); C_PROP.objects.link(lf); lf.location = (0, fy - 0.38, eye_z - 0.04)
+    if nm == "Caver":
+        # visible beam: a thin cone of low-density volume in front of the lamp (dust in the lamp light)
+        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.004, radius2=0.42, depth=1.1, location=(0, fy - 0.045 - 0.55, base_z + 0.035), rotation=(math.radians(90), 0, 0))
+        cone = bpy.context.active_object; cone.name = "Caver_BeamVol"
+        mv = bpy.data.materials.new("M_BeamVol"); mv.use_nodes = True; nt_ = mv.node_tree
+        for n_ in list(nt_.nodes):
+            if n_.type == 'BSDF_PRINCIPLED': nt_.nodes.remove(n_)
+        pv = nt_.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.35; pv.inputs["Color"].default_value = (1.0, 0.95, 0.85, 1)
+        gr_ = nt_.nodes.new("ShaderNodeTexGradient"); gr_.gradient_type = 'SPHERICAL'; tc_ = nt_.nodes.new("ShaderNodeTexCoord")
+        mp_ = nt_.nodes.new("ShaderNodeMapping"); mp_.inputs["Scale"].default_value = (0.9, 0.9, 0.9)
+        nt_.links.new(tc_.outputs["Object"], mp_.inputs["Vector"]); nt_.links.new(mp_.outputs["Vector"], gr_.inputs["Vector"])
+        mm_ = nt_.nodes.new("ShaderNodeMath"); mm_.operation = 'MULTIPLY'; mm_.inputs[1].default_value = 0.35
+        nt_.links.new(gr_.outputs["Fac"], mm_.inputs[0]); nt_.links.new(mm_.outputs[0], pv.inputs["Density"])
+        nt_.links.new(pv.outputs[0], nt_.nodes["Material Output"].inputs["Volume"])
+        cone.data.materials.append(mv); to_col(cone, C_PROP); cone.visible_shadow = False
+        parts.append((cone, "head"))
     parts += [(sh, "head"), (rb, "head"), (rim, "head"), (st, "head"), (lp, "head"), (ln, "head"), (bx, "head"), (lo, "head"), (lf, "head")]
     for o, bn in parts: parent_bone(o, rig, bn)
     GEAR[nm] = [o.name for o, _ in parts]
@@ -613,6 +638,8 @@ def light(name, kind, energy, loc, rot=(0, 0, 0), size=1.0, color=(1, 1, 1)):
 # the cross-section key: a big soft warm-white area light in front of the cut face (blocked by ROCK_Front while it's there)
 light("L_MapKey", 'AREA', 0.0, (3.5, -9.0, -1.0), (math.radians(90), 0, 0), size=12.0, color=(1.0, 0.93, 0.85))
 light("L_MapRim", 'AREA', 0.0, (3.5, -6.0, 4.0), (math.radians(30), 0, 0), size=8.0, color=(0.55, 0.7, 1.0))
+light("L_Rim", 'AREA', 0.0, (0, 0, -20), (0, 0, 0), size=0.6, color=(0.45, 0.8, 1.0))
+O_RIM = bpy.data.objects["L_Rim"]; O_RIM.data.shadow_soft_size = 0.3
 light("L_Surface", 'SUN', 0.0, (0, 0, 10), (math.radians(55), 0, math.radians(-30)), color=(0.55, 0.65, 1.0))
 w = bpy.data.worlds.new("W_Night"); sc.world = w; w.use_nodes = True; nt = w.node_tree
 bg = nt.nodes["Background"]; bg.inputs["Strength"].default_value = 1.0
@@ -634,6 +661,7 @@ cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 12
 cy.caustics_reflective = False; cy.caustics_refractive = False
 sc.render.use_persistent_data = True
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 2
 try:
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'

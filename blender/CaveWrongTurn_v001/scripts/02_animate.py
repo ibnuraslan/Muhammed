@@ -106,7 +106,7 @@ def leg_fk(rig, s, f, hip_flex=0.0, hip_abd=0.0, knee=0.0):
 
 # ================================================================== CAVER: crawl B1..B7
 F_SLIDE = B["B7"] + 15          # starts to tip over the lip
-S0, S_LIP = 0.95, ARC[-1] - 0.95  # pelvis arc position at f1 and at the start of the slide
+S0, S_LIP = 1.3, ARC[-1] - 0.95  # pelvis arc position at f1 and at the start of the slide
 def s_pelvis(f):
     """slow continuous progress with a surge on every arm pull (cycle 84 f)"""
     u = (f - 1) / (F_SLIDE - 1)
@@ -124,12 +124,13 @@ def caver_prone_keys(f):
     ph = (f % CYC) / CYC
     # spine: undulates a little with the pulls; head lifted to look ahead, turned to his right (toward the open side)
     turn = -38.0 if f < B["B3"] + 80 else -30.0
+    pitch = -66.0 if f < 330 else -58.0
     HC.key_spine(f, flex=-6 + 4 * math.sin(2 * math.pi * ph), twist=5 * math.sin(2 * math.pi * ph), side=3 * math.sin(2 * math.pi * ph),
-                 head=(-58.0, turn))
+                 head=(pitch, turn))
     # legs: alternating frog push (contralateral to the arms)
     for s_, off in (("L", 0.0), ("R", 0.5)):
         k = 0.5 + 0.5 * math.sin(2 * math.pi * (ph + off))
-        leg_fk(RC, s_, f, hip_flex=-6 - 18 * k, hip_abd=10 + 14 * k, knee=12 + 40 * k)
+        leg_fk(RC, s_, f, hip_flex=-6 - 14 * k, hip_abd=10 + 14 * k, knee=10 + 28 * k)
 # hand plants: each hand alternately plants ahead on the floor and pulls the body forward
 SH_AHEAD = 0.50     # plant distance ahead of the shoulder
 def shoulder_s(f): return s_pelvis(f) + 0.52
@@ -142,18 +143,21 @@ def caver_hand_keys(f0, f1):
             if fp > f1: break
             fr = fp + int(0.68 * CYC)                # release frame
             sp = shoulder_s(fp) + SH_AHEAD
-            P = fl(sp) + Vector((0, sy, 0)); t = tan_at(sp); n = up_of(t)
-            P = P + n * 0.005
+            t = tan_at(sp); n = up_of(t); c0 = fl(sp) + Vector((0, sy, 0)) + n * 0.3
+            hits = [h_ for h_ in (cast(c0, -n, True, 0.6), cast(c0, -n, False, 0.6)) if h_ is not None]
+            P = max(hits, key=lambda h_: h_.dot(n)) if hits else fl(sp) + Vector((0, sy, 0))
+            P = P + n * 0.006
             for f in (fp, fp + 6, fr):
                 if f0 <= f <= f1:
-                    place_hand(CAV, s_, f, P, -n, t, skin=0.012)
-                    apply_pose(CAV, s_, "relaxed" if f != fp + 6 else "relaxed", f, amount=1.0)
+                    place_hand(CAV, s_, f, P, -n, t, skin=0.016)
+                    apply_pose(CAV, s_, "flat_palm", f, amount=0.85)
             # the reach: lift and swing forward to the next plant
             fm = fr + (CYC - int(0.68 * CYC)) // 2
             if f0 <= fm <= f1:
                 sp2 = shoulder_s(fm) + SH_AHEAD * 0.75
                 P2 = fl(sp2) + Vector((0, sy * 1.1, 0)) + up_of(tan_at(sp2)) * 0.09
-                place_hand(CAV, s_, fm, P2, -up_of(tan_at(sp2)), tan_at(sp2), skin=0.012)
+                place_hand(CAV, s_, fm, P2, -up_of(tan_at(sp2)), tan_at(sp2), skin=0.016)
+                apply_pose(CAV, s_, "relaxed", fm)
             # elbow poles: out to the side and up
             for f in (fp, fm):
                 if f0 <= f <= f1:
@@ -196,7 +200,7 @@ def stuck_pos(f):
     return P_END + Vector((0, 0, lift - d))
 for f in range(F_STUCK + 2, B["END"] + 1, 4):
     key_root_M(HC, RC, f, stuck_pos(f), R_down.to_matrix())
-    kick = 1.0 if f < B["B8"] else (0.35 if f < F_SLIP0 else (0.6 if f < F_SLIP1 + 20 else 0.0))
+    kick = 1.0 if f < B["B8"] - 50 else (0.35 if f < F_SLIP0 else (0.6 if f < F_SLIP1 + 20 else 0.0))
     for s_, off in (("L", 0.0), ("R", 0.5)):
         k = 0.5 + 0.5 * math.sin(2 * math.pi * ((f - F_STUCK) / 34.0 + off))
         leg_fk(RC, s_, f, hip_flex=-22 - 22 * k * kick, hip_abd=8, knee=45 + 40 * k * kick)
@@ -218,7 +222,7 @@ for f in list(range(F_SLIDE, F_STUCK + 1, 6)) + list(range(F_STUCK + 6, B["END"]
         key_pole(RC, "Pole_elbow." + s_, f, sh[s_] + side * 0.4 + Vector((0, 0.3, 0)) - down * 0.1)
 
 # face acting + blinks
-for f, kw in ((1, dict(brow=-0.4, jaw=0.25, squint=0.3)), (200, dict(brow=-0.2, jaw=0.15, squint=0.2)), (B["B2"], dict(brow=-0.6, jaw=0.3, squint=0.5)),
+for f, kw in ((1, dict(brow=-0.7, jaw=0.18, squint=0.45, smile=-0.4)), (200, dict(brow=-0.2, jaw=0.15, squint=0.2)), (B["B2"], dict(brow=-0.6, jaw=0.3, squint=0.5)),
               (B["B3"], dict(brow=0.1, jaw=0.1, smile=0.15)), (B["B6"], dict(brow=-0.7, jaw=0.35, squint=0.6)), (B["B6"] + 140, dict(brow=-0.8, jaw=0.45, squint=0.7)),
               (B["B7"], dict(brow=0.9, jaw=0.55)), (F_STUCK, dict(brow=0.8, jaw=0.6, squint=0.2)), (B["B8"] + 60, dict(brow=0.6, jaw=0.35)),
               (B["B10"], dict(brow=0.0, jaw=0.05)), (B["END"], dict(brow=0.0, jaw=0.05))):
@@ -247,20 +251,21 @@ for k in range(4):
         o.location = m + fwd * 0.22 + Vector((0, -0.04, 0.02)); o.scale = (1.4,) * 3
         o.keyframe_insert("location", frame=f0 + 40); o.keyframe_insert("scale", frame=f0 + 40)
         o.scale = (0.001,) * 3; o.keyframe_insert("scale", frame=f0 + 44); o.keyframe_insert("scale", frame=f0 + 83)
-    vis(o, 1, True); vis(o, B["B3"] + 40, False)
+    vis(o, 1, False)
 
 # ================================================================== RESCUERS (B8-B9): seated hauling on the pocket floor
 RB = {}
 def floor_pt(x, y, ztop=-4.2):
     h = cast((x, y, ztop), (0, 0, -1)); return h
-SEATS = {"Rescuer2": (6.0, 0.06), "Rescuer1": (5.55, 0.48)}
+SEATS = {"Rescuer2": (5.98, 0.06), "Rescuer1": (5.42, 0.5)}
+YAWS = {"Rescuer2": 68.0, "Rescuer1": 82.0}
 YAW = 68.0
 for rg in (R1, R2):
     H = Human(CTRL[rg.name]); RB[rg.name] = H
 for rg in (R1, R2):
     H = RB[rg.name]; rr = CTRL[rg.name]; x0, y0 = SEATS[rg.name]
     fp = floor_pt(x0, y0); print("SEAT", rg.name, fp)
-    yaw_m = Matrix.Rotation(R_(YAW), 3, 'Z')
+    YAW = YAWS[rg.name]; yaw_m = Matrix.Rotation(R_(YAW), 3, 'Z')
     fwd = yaw_m @ Vector((0, -1, 0)); left = yaw_m @ Vector((1, 0, 0))
     ph0 = 0.0 if rg is R2 else 0.35
     for f in range(B["B8"] - 30, B["B10"] + 60, 3):
@@ -271,17 +276,17 @@ for rg in (R1, R2):
         else:
             u = ramp(f, B["B9"] + 18, B["B9"] + 40)
             lean = lerp(-30, -48, u) + 10 * ramp(f, B["B9"] + 70, B["B9"] + 120); fall = u
-        pos = fp + Vector((0, 0, 0.13)) - fwd * 0.05 * fall
+        pos = fp + Vector((0, 0, 0.115)) - fwd * 0.05 * fall
         Rm = Matrix.Rotation(R_(YAW), 3, 'Z') @ Matrix.Rotation(R_(lean), 3, 'X')
         key_root_M(H, rr, f, pos, Rm)
         H.key_spine(f, flex=8 + 6 * (1 - abs(lean + 19) / 30.0), head=(lerp(10, -15, ramp(f, B["B9"] + 18, B["B9"] + 40)), 6))
         # braced feet: IK feet planted ahead on the floor
         for s_ in "LR":
             sx = 1 if s_ == "L" else -1
-            fpt = floor_pt(fp.x + fwd.x * 0.5 + left.x * sx * 0.16, fp.y + fwd.y * 0.5 + left.y * sx * 0.16)
+            fpt = floor_pt(fp.x + fwd.x * 0.42 + left.x * sx * 0.16, fp.y + fwd.y * 0.42 + left.y * sx * 0.16)
             fz = fpt.z if fpt else fp.z
             a_ = H.ankle[s_]
-            tgt = Vector((fp.x + fwd.x * 0.5 + left.x * sx * 0.16, fp.y + fwd.y * 0.5 + left.y * sx * 0.16, fz + a_.z))
+            tgt = Vector((fp.x + fwd.x * 0.42 + left.x * sx * 0.16, fp.y + fwd.y * 0.42 + left.y * sx * 0.16, fz + a_.z))
             M = Matrix.Translation(tgt) @ Matrix.Rotation(R_(YAW), 4, 'Z') @ Matrix.Rotation(R_(-15), 4, 'X') @ Matrix.Translation(-a_) @ rr.rest("IK_foot." + s_)
             rr.key_world("IK_foot." + s_, f, M)
             key_pole(rr, "Pole_knee." + s_, f, tgt + Vector((0, 0, 0.7)) + left * sx * 0.25 - fwd * 0.1)
@@ -401,7 +406,7 @@ for f, v in ((1, 0.001), (F_C0, 0.001), (F_C1, 1.0)):
     PLUG.scale = (1, 1, v); PLUG.keyframe_insert("scale", frame=f)
 for f in range(F_C0, F_C1 + 1, 4):
     top_z = PLUG.location.z + 1.77 * ((f - F_C0) / (F_C1 - F_C0))
-    STR.location = (0.0, 0.25, 0.95); STR.scale = (1, 1, max(0.01, 0.95 - top_z)); STR.keyframe_insert("location", frame=f); STR.keyframe_insert("scale", frame=f)
+    ce = Vector(sc["CHUTE_END"]); STR.location = ce + Vector((0.02, 0, -0.03)); STR.scale = (1, 1, max(0.01, ce.z - 0.03 - top_z)); STR.keyframe_insert("location", frame=f); STR.keyframe_insert("scale", frame=f)
 vis(STR, 1, False); vis(STR, F_C0 - 5, True); vis(STR, F_C1 + 6, False)
 STR.scale = (1, 1, 0.01); STR.keyframe_insert("scale", frame=F_C1 + 6)
 
@@ -425,7 +430,7 @@ def head_w(f, off=(0, 0, 0)): return bone_w(CAV, "head", f, off)
 CK = []      # (frame, cam location, target, lens)
 def K(f, loc, tgt, lens): CK.append((f, Vector(loc), Vector(tgt), lens))
 f_ = 1;      h = head_w(f_); t = tan_at(s_pelvis(f_) + 0.8); n = up_of(t)
-K(1, h + t * 0.50 + n * 0.05 + Vector((0, -0.10, 0)), h + n * 0.02, 20)
+K(1, h + t * 0.42 + n * -0.02 + Vector((0, -0.12, 0)), h + n * 0.0, 20)
 h = head_w(150); t = tan_at(s_pelvis(150) + 0.8); n = up_of(t)
 K(150, h + t * 0.46 + n * 0.08 + Vector((0, -0.14, 0)), h, 20)
 h = head_w(300); t = tan_at(s_pelvis(300) + 0.8); n = up_of(t)
@@ -457,14 +462,17 @@ K(B["B9"] - 20, Vector((6.0, -2.5, -4.55)), Vector((6.0, 0.3, -4.7)), 24)
 K(B["B9"] + 60, Vector((6.3, -2.0, -4.75)), Vector((6.4, 0.3, -4.85)), 24)
 K(B["B10"] + 20, Vector((6.6, -1.6, -5.15)), Vector((6.72, 0.3, -5.3)), 26)                       # his boots slip down into the crack
 K(B["B10"] + 110, Vector((2.0, -4.2, -1.8)), Vector((1.0, 0.3, -1.2)), 26)                        # rising up the cut face
-K(B["B11"] - 60, Vector((0.7, -2.4, 0.35)), Vector((0.6, 0.5, -0.2)), 24)
-K(B["B11"] + 10, Vector((1.3, -1.25, 0.55)), Vector((1.35, 0.65, 0.3)), 24)                          # the sealed shaft + the memorial stone
+K(B["B11"] - 60, Vector((0.2, -3.7, 0.75)), Vector((0.15, 0.6, 0.15)), 24)     # mixer, chute, pour into the shaft, memorial stone
+K(B["B11"] + 15, Vector((1.25, -1.3, 0.55)), Vector((1.4, 0.65, 0.32)), 24)                          # the sealed shaft + the memorial stone
 K(B["END"], Vector((3.2, -15.5, -2.9)), Vector((3.2, 0.3, -3.1)), 30)                                # pull back: sealed, him still inside
 CK.sort(key=lambda k: k[0])
 fx = pchip([(k[0], k[1].x) for k in CK]); fy = pchip([(k[0], k[1].y) for k in CK]); fz = pchip([(k[0], k[1].z) for k in CK])
 tx = pchip([(k[0], k[2].x) for k in CK]); ty = pchip([(k[0], k[2].y) for k in CK]); tz = pchip([(k[0], k[2].z) for k in CK])
 fl_ = pchip([(k[0], k[3]) for k in CK])
 CAM.rotation_mode = 'QUATERNION'; prevq = None
+RIM_O = O["L_Rim"]
+for f, e in ((1, 3.0), (F_OPEN, 3.0), (F_OPEN + 40, 25.0), (B["B10"] + 60, 25.0), (B["B10"] + 100, 0.0)):
+    RIM_O.data.energy = e; RIM_O.data.keyframe_insert("energy", frame=f)
 for f in range(1, B["END"] + 1):
     loc = Vector((fx(f), fy(f), fz(f))); tgt = Vector((tx(f), ty(f), tz(f)))
     q = (tgt - loc).to_track_quat('-Z', 'Y')
@@ -472,7 +480,14 @@ for f in range(1, B["END"] + 1):
     prevq = q
     CAM.location = loc; CAM.rotation_quaternion = q; CAM.data.lens = fl_(f)
     CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); CAM.data.keyframe_insert("lens", frame=f)
-CAM.data.dof.use_dof = False
+    dist = (tgt - loc).length
+    CAM.data.dof.focus_distance = dist; CAM.data.dof.aperture_fstop = 2.8 if dist < 0.9 else (4.0 if dist < 2.0 else 11.0)
+    CAM.data.dof.keyframe_insert("focus_distance", frame=f); CAM.data.dof.keyframe_insert("aperture_fstop", frame=f)
+    if f % 2 == 1:   # rim light: behind/above the subject, opposite the camera (inside the open void)
+        back = (tgt - loc); back.z = 0; back = back.normalized() if back.length > 1e-3 else Vector((0, 1, 0))
+        RIM_O.location = tgt + back * 0.35 + Vector((0, 0, 0.45)); RIM_O.rotation_euler = (loc - RIM_O.location).to_track_quat('-Z', 'Y').to_euler()
+        RIM_O.keyframe_insert("location", frame=f); RIM_O.keyframe_insert("rotation_euler", frame=f)
+CAM.data.dof.use_dof = True
 for o in (CAV, R1, R2): quat_continuity(o)
 json.dump(B, open(os.path.join(os.path.dirname(OUT), "beats_used.json"), "w"))
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
