@@ -215,13 +215,16 @@ def key_touch(f, off=Vector((0, 0, 0))):
 fs(2330); s = "R"
 hp = Wh(SOL, "upperleg01.R"); kn = Wh(SOL, "lowerleg01.R"); P_ = hp.lerp(kn, 0.62) + Vector((0, 0, 0.075)); fd = (kn - hp); fd.z = 0; fd.normalize()
 surface_hand(CS, "R", 2330, P_, fd, pose="relaxed", pole=Wh(SOL, "upperarm01.R") + Vector((-0.3, 0, -0.25)), skin=0.018)
-fs(2348); fw = facing(SOL, 2348); right = Vector((fw.y, -fw.x, 0))
-HS.key_hand("R", 2348, scar_pt(2348) + fw * 0.12 + right * 0.10 + Vector((0, 0, -0.22)), (Vector((0, 0, 1)) + fw * 0.3).normalized(), (-fw).normalized(),
-            pole=Wh(SOL, "upperarm01.R") + right * 0.4 + Vector((0, 0, -0.4)))
-apply_pose(SOL, "R", "point", 2348, amount=0.7)
-for f in range(2366, 2448, 3):
+for f_, o_r, o_u in ((2350, 0.20, -0.02), (2366, 0.10, 0.04)):        # reach over from the side, finger already angled down
+    fs(f_); fw = facing(SOL, f_); right = Vector((fw.y, -fw.x, 0))
+    key_touch(f_, off=right * o_r + Vector((0, 0, o_u)) + fw * 0.04)
+for f in range(2393, 2448, 3):
     tr = 0.0025 * math.sin((f - 2366) / 10.0)
     key_touch(f, off=Vector((0, 0, tr)))
+# the reach 2366 -> 2393: slerp the hand target between the two solved poses (no wrist flip through the IK)
+fs(2366); M0_ = W(SOL, "IK_hand.R").copy(); fs(2393); M1_ = W(SOL, "IK_hand.R").copy()
+for f in range(2369, 2393, 3):
+    key_ik_world(CS, "R", f, interp_mats([(2366, M0_), (2393, M1_)], f))
 fs(2462); fw_ = facing(SOL, 2462); rt_ = Vector((fw_.y, -fw_.x, 0)); sh_ = Wh(SOL, "upperarm01.R")
 apply_pose(SOL, "R", "relaxed", 2462)
 HS.key_hand("R", 2462, sh_ + rt_ * 0.12 + fw_ * 0.22 + Vector((0, 0, -0.30)), (fw_ * 0.6 + Vector((0, 0, -0.4)) - rt_ * 0.3).normalized(), (-rt_ - Vector((0, 0, 1)) * 0.3).normalized(),

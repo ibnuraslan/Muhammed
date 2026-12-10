@@ -82,3 +82,40 @@ Peaks are at −18 dBFS, about 12 dB under a voice mixed at −6 dBFS. There is 
 | `render_check.py` | render check on the packed file |
 
 Asset credits are in `CREDITS.md`.
+
+## Self-QC (round 1, fresh-subagent harsh review + my own watch of every page)
+`review/preview.mp4` is the preview of the packed file, made from every 5th frame with the SFX bed. f2301–2546 were re-rendered from the final package and spliced in. `review/pages/` holds all 11 contact pages.
+
+The review returned FAIL. Fixed since then:
+- the candle mesh was lying sideways in his hand
+- the top-down crane in the tent
+- the hand covering the face at the touch
+- modern clothes and ripped jeans
+- the bullet popping in on the brain
+- the slow, floating eyeball
+- the electric lamp and the "laptop" photo frame (now an oil lantern)
+- moiré on the floor
+
+**Still open:**
+- **f2381–2396 (about 0.3 s).** During the reach to the scar, the old man's index finger flips to point up above his head before it settles on the scar. Three re-stages did not remove it.
+- **f1126–1146.** The fly-through passes close to the door post.
+- **f1401–1546.** During the doctors' head-shakes, the soldier is seen from behind his kepi.
+- **Brain section.** It is stylised: a clean cut with a swirled grey/white-matter pattern.
+
+## Render check (packed file, `--factory-startup`)
+**Render check: PASS** (VO strip still to come):
+- No libraries, all images packed, no drivers or texts.
+- One camera, `CAM_Film`, with no markers.
+- 1080×1920 at 100 %, 60 fps, frames 1–2550.
+- Output to PNG.
+- Cycles: 12 samples, adaptive threshold 0.08, OIDN, AgX Punchy, persistent data on.
+- Full-resolution test frames on 4 CPU cores:
+
+| Frame | Time |
+|---|---|
+| f1 | 25 s |
+| f900 | 83 s |
+| f1300 | 99 s |
+| f2420 | 65 s |
+
+All four are within the 120 s budget, and none is black or pink.
