@@ -11,7 +11,7 @@ Values read back from `BalconyToddler_v004_60fps.blend` in factory-startup Blend
 | Frame rate | 60 fps (fps_base 1.0) |
 | Frame range | **1–1751**, step 1 (29.2 s at 60 fps; the client's voiceover `BalconyToddler_v004_VO.mp3`, identical to v003's, md5 dc15a284…) |
 | Camera | **One camera, `CAM_Film`, in one continuous move.** No camera cuts and no camera markers. Keyed every frame (location, rotation, lens, focus distance, f-stop); horizon always level. f-stop 8 or more (11 on the two face close-ups). |
-| Samples | 48, adaptive, noise threshold 0.05 |
+| Samples | 36, adaptive, noise threshold 0.05 (48 measured up to 145 s a frame on 4 cores; 36 looks the same and stays under 120 s) |
 | Denoising | On (OpenImageDenoise, albedo + normal passes) |
 | Light paths | Max 6, diffuse 3, glossy 3, transmission 6, transparent 12; caustics off |
 | Performance | Persistent data on; Simplify: texture limit 2048, subdivision max 2 |

@@ -6,7 +6,7 @@ sc = bpy.context.scene; r = sc.render; cy = sc.cycles
 r.engine = 'CYCLES'; cy.device = 'CPU'
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
 r.fps, r.fps_base = 60, 1.0
-cy.samples = 48; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
+cy.samples = 36; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05   # 48 measured 145 s worst on 4 cores; 36 = same look, under 120 s
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6
 cy.transparent_max_bounces = 12; cy.volume_bounces = 0
