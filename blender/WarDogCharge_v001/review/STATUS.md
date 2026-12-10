@@ -1,6 +1,9 @@
-# C08 WarDogCharge v001: status after round 6 (the director-approved extra round)
+# C08 WarDogCharge v001: ON HOLD (director decision after round 6)
 
-**Self-QC: FAIL. Not deliverable. No .blend has been pushed.**
+**ON HOLD. No further work for now. No .blend has been pushed. A later simplified rebuild should start from the round 6 fail list below**, including the render-budget failure (f600 133 s and f1637 124 s, against the 120 s/frame budget).
+
+
+**Round 6 self-QC: FAIL. Not deliverable.**
 
 `review/preview.mp4` is preview 9: every 5th frame, 29.3 s, with the client VO and the SFX bed. I watched every page, and a fresh independent reviewer checked it. The confirmed faults are shown in `review/fail_frames_r6.jpg` (f476, f481, f496, f1051, f1066, f1071, f1246, f1346).
 
