@@ -519,7 +519,8 @@ def arm_out(f, dz=0.0, dx=0.0):
     """left forearm resting along the thigh, the hand over the knee (palm down, elbow bent): the snakes strike it there"""
     surface_hand(MR, "L", f, KNEE_L + P(dx, 0, dz), P(-0.05, -1, -0.25), pose="relaxed", pole=P(CRATE.x + 0.75, CRATE.y + 0.35, 0.95))
 def thigh_rest(f):
-    surface_hand(MR, "R", f, P(CRATE.x - 0.13, CRATE.y - 0.22, SEATZ + 0.045), P(0.1, -1, -0.15), pose="relaxed", pole=P(CRATE.x - 0.7, CRATE.y + 0.4, 0.9))
+    # the right hand rests flat on the crate top at his right side (well clear of his lap)
+    surface_hand(MR, "R", f, P(CRATE.x - 0.21, CRATE.y - 0.04, 0.472), P(-0.25, -1, 0), pose="relaxed", pole=P(CRATE.x - 0.75, CRATE.y + 0.3, 0.9))
 for f_ in (D0, B[9] + 140):
     thigh_rest(f_)
 arm_out(D0)
@@ -543,7 +544,7 @@ for nm, fb in BITES:
     key_face(MAN, fb + 22, smile=-0.3, brow=-0.6, squint=0.6, jaw=0.05)
     key_face(MAN, fb + 48, smile=0.45, brow=0.25, squint=0.0)
 key_face(MAN, SHRUG + 18, smile=1.0, brow=1.0); key_face(MAN, SHRUG + 60, smile=0.9, brow=0.6); key_face(MAN, B[10] + 30, smile=0.7, brow=0.3)
-blinks(MAN, [D0 + 20, B[8] + 100, B[9] + 20, SHRUG + 60, B[10] - 20])
+blinks(MAN, [D0 + 20, B[8] + 100, B[9] + 20, SHRUG + 70])
 for f_, tgt in ((D0, ARM_W + P(0.3, -0.8, 0.0)), (B[8] + 30, ARM_W + P(0.2, -0.6, 0.05)), (B[8] + 130, ARM_W + P(0, -0.7, 0.05)), (B[9] + 50, ARM_W + P(-0.3, -0.6, 0.0)),
                 (SHRUG, P(CRATE.x - 0.5, CRATE.y - 2.5, 1.0)), (B[10] + 30, P(CRATE.x - 0.3, CRATE.y - 2.5, 1.0))):
     look_at(MR, f_, tgt, limit=(60, 45))
@@ -575,10 +576,11 @@ BP["cobra"] = bite_point(B[8] + 150, 0.15, 0.0)
 BP["rattle"] = bite_point(B[9] + 60, 0.45, -0.02)
 CX, CY = CRATE.x, CRATE.y
 UP = P(0, 0, 1)
+YG = []
 def yard_shapes(bite, G, rise, R, coil_r=(0.07, 0.17), turns=1.6, cw=1):
     """a ground S-curve body with the neck raised in an S (cocked), and the strike: the neck shoots up to the forearm,
     the head points down onto it, the fangs at the skin"""
-    G = Vector((G[0], G[1], R)); d = (bite - G); d.z = 0; d.normalize(); sd = Vector((-d.y, d.x, 0))
+    G = Vector((G[0], G[1], R)); d = (bite - G); d.z = 0; d.normalize(); sd = Vector((-d.y, d.x, 0)); YG.append((G.copy(), d.copy(), sd.copy()))
     ground = [G - d * 0.10 + sd * 0.06, G - d * 0.24 - sd * 0.07, G - d * 0.38 + sd * 0.06, G - d * 0.50 - sd * 0.02]
     for p_ in ground: p_.z = R
     tail = coil_tail(G - d * 0.62, R, coil_r[0], coil_r[1], turns, a0=math.atan2(d.y, d.x), cw=cw)
@@ -647,19 +649,28 @@ blinks(RES, [F0 + 20, F0 + 120, F0 + 240])
 MAPC = Vector(sc["MAPC"]); MH = sc["MH"]; MT = sc["MT"]
 GAP = MAPC.y + MH / 2 + 0.42
 R2 = P(0.45, GAP, 0.0); M2 = P(-0.45, GAP, 0.0)
-RELO = B[12] - 40
+RELO = B[12] - 54
 cut(RES, RELO - 1) if False else None
-stand(HR, RR, RELO, R2, -8.0, flex=8.0); stand(HR, RR, END, R2, -8.0, flex=8.0)
+stand(HR, RR, RELO, R2, -8.0, flex=13.0); stand(HR, RR, END, R2, -8.0, flex=13.0)
 for s, dx in (("L", 0.12), ("R", -0.12)):
     pass
-hang_hand(RR, "L", RELO, bend=0.15); hang_hand(RR, "R", RELO, bend=0.15); hang_hand(RR, "L", END, bend=0.15); hang_hand(RR, "R", END, bend=0.15)
+# at the map: hands on the table's far edge, elbows bent, leaning in; she points at the spreading shield
+EDGE_Y = MAPC.y + MH / 2 + 0.05
+for f_ in (RELO, END):
+    surface_hand(RR, "L", f_, P(R2.x + 0.16, EDGE_Y, MT + 0.012), P(0.1, -1, 0), pose="relaxed", pole=P(R2.x + 0.7, GAP + 0.3, 1.0))
+surface_hand(RR, "R", RELO, P(R2.x - 0.14, EDGE_Y, MT + 0.012), P(-0.1, -1, 0), pose="relaxed", pole=P(R2.x - 0.7, GAP + 0.3, 1.0))
+for f_ in (B[12] + 60, B[12] + 150):
+    HR.key_hand("R", f_, P(R2.x - 0.12, EDGE_Y - 0.22, MT + 0.22), P(-0.35, -1, -0.45).normalized(), P(0, 0, -1), pole=P(R2.x - 0.7, GAP + 0.2, 1.0))
+    apply_pose(RES, "R", "point", f_)
+surface_hand(RR, "R", B[12] + 190, P(R2.x - 0.14, EDGE_Y, MT + 0.012), P(-0.1, -1, 0), pose="relaxed", pole=P(R2.x - 0.7, GAP + 0.3, 1.0))
+surface_hand(RR, "R", END, P(R2.x - 0.14, EDGE_Y, MT + 0.012), P(-0.1, -1, 0), pose="relaxed", pole=P(R2.x - 0.7, GAP + 0.3, 1.0))
 look_at(RR, RELO, MAPC + P(0.2, 0, MT), limit=(60, 50)); look_at(RR, END - 80, MAPC + P(-0.5, 0.0, MT + 0.2), limit=(60, 50)); look_at(RR, END, P(-0.45, GAP, 1.55), limit=(70, 40))
 key_face(RES, RELO, smile=0.5, brow=0.4); key_face(RES, END, smile=0.7, brow=0.3)
 # the man: old, at the map (he arrives while unseen)
-stand(HM, MR, RELO, M2, 8.0, flex=8.0); stand(HM, MR, END, M2, 8.0, flex=8.0)
+stand(HM, MR, RELO, M2, 8.0, flex=13.0); stand(HM, MR, END, M2, 8.0, flex=13.0)
 for f_ in (RELO, END):
-    hang_hand(MR, "L", f_, bend=0.15); hang_hand(MR, "R", f_, bend=0.15)
-    apply_pose(MAN, "L", "relaxed", f_); apply_pose(MAN, "R", "relaxed", f_)
+    surface_hand(MR, "L", f_, P(M2.x + 0.15, EDGE_Y, MT + 0.012), P(0.1, -1, 0), pose="relaxed", pole=P(M2.x + 0.7, GAP + 0.3, 1.0))
+    surface_hand(MR, "R", f_, P(M2.x - 0.15, EDGE_Y, MT + 0.012), P(-0.1, -1, 0), pose="relaxed", pole=P(M2.x - 0.7, GAP + 0.3, 1.0))
 look_at(MR, RELO, MAPC + P(-0.4, 0, MT), limit=(60, 50)); look_at(MR, END - 110, MAPC + P(-0.6, 0.1, MT + 0.3), limit=(60, 50)); look_at(MR, END - 70, P(0.45, GAP, 1.6), limit=(70, 40)); look_at(MR, END - 25, P(-0.75, MAPC.y - 0.2, 1.62), limit=(70, 40)); look_at(MR, END, P(-0.75, MAPC.y - 0.2, 1.62), limit=(70, 40))
 key_face(MAN, RELO, smile=0.6, brow=0.5); key_face(MAN, END - 110, smile=0.9, brow=0.7); key_face(MAN, END - 40, smile=1.0, brow=0.5); key_face(MAN, END, smile=1.0, brow=0.4)
 blinks(MAN, [RELO + 30, END - 100]); blinks(RES, [RELO + 50, END - 70])
@@ -682,7 +693,7 @@ for S in (COB,):
 # the glowing vial (his blood), then the shield over the world
 BG = bpy.data.materials["M_BloodGlow"].node_tree.nodes["Principled BSDF"]
 for f_, e in ((1, 0.0), (B[11] - 30, 0.0), (B[11] - 6, 8.0), (B[11] + 60, 2.5), (END, 2.5)):
-    BG.inputs["Emission Strength"].default_value = e; BG.inputs["Emission Strength"].keyframe_insert("default_value", frame=f_)
+    BG.inputs["Emission Strength"].default_value = e * 2.5; BG.inputs["Emission Strength"].keyframe_insert("default_value", frame=f_)
 SH = O["LAB_Shield"]
 G0 = B[12] + 10; G1 = END - 40
 for f_ in range(G0 - 1, END + 1, 4):

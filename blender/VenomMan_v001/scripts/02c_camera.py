@@ -13,6 +13,14 @@ SYRC = lambda f: ow(SYR, f)
 CNTP = Vector(sc["CNT"])
 HV = Vector(sc["HISVIAL"]) + P(0, 0, 0.05)
 FL = ll(-81, 27)
+_YN = {"mamba": 0, "cobra": 1, "rattle": 2}
+def BTGT(nm):
+    G, d, sd = YG[_YN[nm]]; return BP[nm] - d * 0.05 + P(0, 0, 0.01)
+def BCAM(nm):
+    G, d, sd = YG[_YN[nm]]
+    t = BTGT(nm); body = P(CX, CY, t.z)
+    side = sd if ((t + sd * 0.3) - body).length > ((t - sd * 0.3) - body).length else -sd   # the side away from his body
+    return BTGT(nm) + side * 0.30 - d * 0.10 + P(0, 0, 0.10)
 def vcam(t, a=0.0, r=0.0, look=1.2, la=0.0, lr=0.0):
     return (lambda: vpt(t, a, r)), (lambda: vpt(t + look, la, lr))
 def VK(f, t, a, r, look, la, lr, lens):
@@ -53,22 +61,28 @@ SEGS = [
     (CYC[1] + cf(200), lambda: P(0.40, -1.25, 1.55), lambda: FACE(CYC[1] + cf(200)).lerp(CNTP, 0.45), 30),
     (CYC[2] + cf(45), lambda: VB_TOP + P(0.16, -0.30, 0.12), lambda: VB_TOP + P(0, 0, 0.05), 40),
     (CYC[2] + cf(150), lambda: INJ + P(0.36, -0.42, 0.22), lambda: INJ.lerp(FACE(CYC[2] + cf(150)), 0.45), 36),
-    (B[8] - 68, lambda: P(0.65, -0.20, 1.72), lambda: FACE(B[8] - 68).lerp(CNTP, 0.35), 36),
-    (B[8] - 30, lambda: CNTP + P(-0.02, -0.70, -0.02), lambda: CNTP, 40),
-    (TC - 1, lambda: CNTP + P(0.0, -0.42, 0.0), lambda: CNTP, 40),
+    (B[8] - 68, lambda: P(0.40, -0.95, 1.70), lambda: FACE(B[8] - 68).lerp(CNTP, 0.50), 30),
+    (B[8] - 30, lambda: CNTP + P(-0.02, -0.95, -0.02), lambda: CNTP, 30),
+    (TC - 1, lambda: CNTP + P(0.0, -0.80, 0.0), lambda: CNTP, 30),
   ],
   [  # D: the yard, 200 bites: out of the sky, down to him on the crate -> each strike seen close (head, fangs, forearm),
      #    his wince between, low ground-skimming moves -> his shrug -> push into the last bite
     (TC, lambda: P(CX - 0.6, CY - 3.4, 3.0), lambda: P(CX, CY - 0.4, 0.7), 26),
-    (B[8] + 18, lambda: BP["mamba"].lerp(FACE(B[8] + 18), 0.35) + P(0.55, -0.75, -0.02), lambda: BP["mamba"].lerp(FACE(B[8] + 18), 0.35), 36),
-    (B[8] + 75, lambda: BP["mamba"].lerp(FACE(B[8] + 75), 0.40) + P(0.45, -0.80, 0.00), lambda: BP["mamba"].lerp(FACE(B[8] + 75), 0.40), 36),
-    (B[8] + 128, lambda: BP["cobra"].lerp(FACE(B[8] + 128), 0.35) + P(0.70, -0.60, -0.02), lambda: BP["cobra"].lerp(FACE(B[8] + 128), 0.35), 36),
-    (B[8] + 185, lambda: BP["cobra"].lerp(FACE(B[8] + 185), 0.40) + P(0.62, -0.68, 0.00), lambda: BP["cobra"].lerp(FACE(B[8] + 185), 0.40), 36),
-    (B[9] + 38, lambda: BP["rattle"].lerp(FACE(B[9] + 38), 0.35) + P(0.40, -0.85, -0.02), lambda: BP["rattle"].lerp(FACE(B[9] + 38), 0.35), 36),
-    (B[9] + 95, lambda: BP["rattle"].lerp(FACE(B[9] + 95), 0.45) + P(0.25, -0.85, 0.02), lambda: BP["rattle"].lerp(FACE(B[9] + 95), 0.45), 36),
-    (SHRUG + 20, lambda: FACE(SHRUG + 20) + P(0.10, -0.85, -0.10), lambda: FACE(SHRUG + 20) + P(0, 0, -0.08), 38),
-    (TD - 25, lambda: FACE(TD - 25) + P(0.05, -0.62, -0.03), lambda: FACE(TD - 25), 42),
-    (TD - 1, lambda: FACE(TD - 1) + P(0.03, -0.50, -0.02), lambda: FACE(TD - 1), 45),
+    (B[8] + 8, lambda: FACE(B[8] + 8) + P(0.25, -0.85, -0.15), lambda: FACE(B[8] + 8) + P(0, 0, -0.12), 36),
+    (B[8] + 32, lambda: BCAM("mamba"), lambda: BTGT("mamba"), 40),
+    (B[8] + 66, lambda: BCAM("mamba"), lambda: BTGT("mamba"), 40),
+    (B[8] + 80, lambda: BTGT("mamba") + P(0.15, -0.70, 0.18), lambda: BTGT("mamba").lerp(FACE(B[8] + 80), 0.5), 36),
+    (B[8] + 100, lambda: FACE(B[8] + 100) + P(0.20, -0.60, -0.04), lambda: FACE(B[8] + 100), 40),
+    (B[8] + 140, lambda: BCAM("cobra"), lambda: BTGT("cobra"), 40),
+    (B[8] + 176, lambda: BCAM("cobra"), lambda: BTGT("cobra"), 40),
+    (B[8] + 190, lambda: BTGT("cobra") + P(0.10, -0.70, 0.18), lambda: BTGT("cobra").lerp(FACE(B[8] + 190), 0.5), 36),
+    (B[8] + 210, lambda: FACE(B[8] + 210) + P(-0.10, -0.60, -0.04), lambda: FACE(B[8] + 210), 40),
+    (B[9] + 50, lambda: BCAM("rattle"), lambda: BTGT("rattle"), 40),
+    (B[9] + 86, lambda: BCAM("rattle"), lambda: BTGT("rattle"), 40),
+    (B[9] + 100, lambda: BTGT("rattle") + P(0.10, -0.70, 0.18), lambda: BTGT("rattle").lerp(FACE(B[9] + 100), 0.5), 36),
+    (SHRUG + 20, lambda: FACE(SHRUG + 20) + P(0.10, -0.70, -0.06), lambda: FACE(SHRUG + 20) + P(0, 0, -0.05), 38),
+    (TD - 25, lambda: FACE(TD - 25) + P(0.05, -0.58, -0.03), lambda: FACE(TD - 25), 42),
+    (TD - 1, lambda: FACE(TD - 1) + P(0.03, -0.48, -0.02), lambda: FACE(TD - 1), 45),
   ],
   [  # E: his blood: a swarm of golden antibodies
     VK(TD, 13.2, math.radians(70), 0.1, 1.4, math.radians(200), 0.1, 26),
@@ -82,11 +96,11 @@ SEGS = [
     (TE + 70, lambda: P(0.45, BENCH_Y - 0.95, 1.20), lambda: HV.lerp(FACE_R(TE + 70), 0.45), 32),
     (TE + 150, lambda: P(-0.15, BENCH_Y - 0.80, 1.40), lambda: FACE_R(TE + 150).lerp(HV, 0.35), 36),
     (TE + 205, lambda: P(-0.35, BENCH_Y - 0.75, 1.55), lambda: FACE_R(TE + 205), 40),
-    (B[12] - 48, lambda: FL + P(0.05, -0.45, 0.42), lambda: FL, 30),
-    (B[12] - 20, lambda: FL + P(0.05, -0.35, 0.32), lambda: FL, 32),
-    (B[12] + 40, lambda: P(-0.10, MAPC.y - 1.05, 1.85), lambda: P(-0.05, MAPC.y + 0.30, 1.38), 28),
-    (B[12] + 120, lambda: P(-0.40, MAPC.y - 1.15, 1.90), lambda: P(0.0, MAPC.y + 0.35, 1.38), 28),
-    (END - 110, lambda: P(0.10, MAPC.y - 1.30, 1.90), lambda: P(0.0, MAPC.y + 0.40, 1.40), 28),
+    (B[12] - 58, lambda: FL + P(0.02, -0.10, 0.48), lambda: FL + P(0, 0.02, 0), 30),
+    (B[12] - 34, lambda: P(-0.15, MAPC.y - 0.75, 1.62), lambda: P(0.0, GAP, 1.52), 32),
+    (B[12] + 40, lambda: P(-0.10, MAPC.y - 0.85, 1.70), lambda: P(0.0, GAP, 1.45), 30),
+    (B[12] + 120, lambda: P(-0.40, MAPC.y - 0.95, 1.78), lambda: P(0.0, GAP - 0.2, 1.40), 30),
+    (END - 110, lambda: P(0.10, MAPC.y - 1.00, 1.75), lambda: P(0.0, GAP - 0.1, 1.45), 30),
     (END - 50, lambda: P(-0.55, MAPC.y - 0.45, 1.62), lambda: FACE(END - 50), 38),
     (END, lambda: P(-0.62, MAPC.y - 0.12, 1.64), lambda: FACE(END), 45),
   ],
