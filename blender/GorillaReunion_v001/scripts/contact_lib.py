@@ -5,9 +5,20 @@ import bpy
 from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
 
+HELPERS = ("JointCubes", "helper", "tights", "skirt", "hair")
+def _skin_verts(o):
+    """MPFB basemeshes carry hidden helper geometry (joint cubes, tights/skirt/hair helpers) that the MASK modifier hides
+    in render: keep only real skin vertices so contacts are measured against what is rendered"""
+    vg = {g.name: g.index for g in o.vertex_groups}
+    if "body" not in vg: return None
+    hid = {vg[n] for n in vg if n.startswith(HELPERS)}
+    return {v.index for v in o.data.vertices if any(g.group == vg["body"] and g.weight > 0 for g in v.groups) and not any(g.group in hid and g.weight > 0 for g in v.groups)}
+
 def tree(o, dg):
+    keep = _skin_verts(o)
     e = o.evaluated_get(dg); m = e.to_mesh()
-    t = BVHTree.FromPolygons([e.matrix_world @ v.co for v in m.vertices], [tuple(p.vertices) for p in m.polygons]); e.to_mesh_clear()
+    polys = [tuple(p.vertices) for p in m.polygons if keep is None or all(i in keep for i in p.vertices)]
+    t = BVHTree.FromPolygons([e.matrix_world @ v.co for v in m.vertices], polys); e.to_mesh_clear()
     return t
 
 DIRS = [V(d).normalized() for d in ((1, 0.31, 0.17), (-0.23, 1, 0.41), (0.13, -0.37, 1), (-1, -0.29, -0.53), (0.37, -1, -0.19))]
