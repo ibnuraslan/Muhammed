@@ -18,18 +18,15 @@ sc.render.image_settings.color_mode = 'RGB'
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
 sc.render.fps, sc.render.fps_base = 60, 1.0
 cy = sc.cycles
-cy.samples = 20; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 6
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 10
+# render budget: <= 120 s/frame on a 4-core CPU (render check): 12 adaptive samples + OIDN, short light paths, no volume
+cy.samples = 12; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.transparent_max_bounces = 8
+vol = bpy.data.objects.get("ShaftVolume")
+if vol: vol.hide_render = True; vol.hide_viewport = True
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
-first = {}
-for im in list(bpy.data.images):
-    key = re.sub(r"\.\d{3}$", "", im.name)
-    if key in first and im.size[:] == first[key].size[:]:
-        im.user_remap(first[key]); bpy.data.images.remove(im)
-    else:
-        first.setdefault(key, im)
+# (no name-based image de-duplication: different models ship different textures under the same names)
 KEEP2K = ("young_lightskinned", "soldier_uniform", "commander_uniform", "crate_logo", "old_lightskinned")
 for im in bpy.data.images:
     if im.size[0] == 0: continue

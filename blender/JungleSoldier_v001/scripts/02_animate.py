@@ -252,10 +252,10 @@ H4 = Vector((-2.3, 3.05, 0)); Y4 = -15.0          # faces out of the hideout tow
 crouch(900, H4, -40.0, depth=0.30, flex=8)
 crouch(930, H4, Y4, depth=0.32, flex=8)
 knees_hands(930, Y4)
-for f in range(960, 1244, 48):
+for f in (960,):
     crouch(f, H4 + Vector((0.01 * math.sin(f / 40), 0, 0)), Y4 + 10 * math.sin(f / 70), depth=0.32 + 0.02 * math.sin(f / 31), flex=8 + 3 * math.sin(f / 45))
     knees_hands(f, Y4)
-for f, t in ((930, (2, -3, 1.4)), (990, (-1, -4, 3)), (1050, (4, -2, 8)), (1110, (0, -5, 2)), (1170, (-3, -3, 10)), (1230, (1, -2, 1.5))):
+for f, t in ((930, (2, -3, 1.4)), (975, (-1, -4, 3))):
     head_to(SC_, f, t)
 face(SOL, 930, brow=-0.5, squint=0.5); face(SOL, 1100, brow=-0.7, squint=0.7); face(SOL, 1230, brow=-0.4, squint=0.4)
 
@@ -270,16 +270,32 @@ def rock_top(x, y, r=None):
 log("rock world box", tuple(round(min(v[i] for v in RV), 2) for i in range(3)), tuple(round(max(v[i] for v in RV), 2) for i in range(3)))
 S5 = Vector((-1.35, 0.36, 0)); Y5 = 180.0           # faces +Y, toward the rock (the camera beyond the rock sees his face)
 # relocation while the camera is up above the canopy (B4 crane, f1150-1250): hold, then jump
-crouch(1243, H4, Y4, depth=0.32, flex=8); knees_hands(1243, Y4)
-cut(SOL, 1243)
-crouch(1244, S5, Y5, depth=0.34, flex=12); knees_hands(1244, Y5)
+fs(990); fw4 = yaw_dir(Y4); lf4 = lat_of(Y4)
+CG = H4 + fw4 * 0.34 - lf4 * 0.30; CG.z = 0.084                      # the coconut on the ground by his right knee
+crouch(990, H4, Y4, depth=0.34, flex=14); knee_hand(990, "L")
+fs(990); sh_ = Wh(SOL, "upperarm01.R")
+Mg_ = ball_hand(HS_, SOL, "R", 990, CG, fw4 + Vector((0, 0, -0.3)), (fw4 + Vector((0, 0, 0.6))).normalized(), REL["S_R_ball"], pole=sh_ - lf4 * 0.5 + Vector((0, 0, -0.2)))
+stand(HS_, SC_, 1004, H4, Y4 + 40, flex=4)
+WALK45 = [(1010, (H4.x, H4.y)), (1035, (-1.95, 1.75)), (1062, (S5.x + 0.05, S5.y - 0.10))]
+path_walk(HS_, SC_, WALK45, 1010, 1062, end_yaw=Y5, stride=0.60, lean=5, arms=False)
+for f in range(1080, 1244, 40):
+    crouch(f, S5, Y5 + 6 * math.sin(f / 50), depth=0.33 + 0.02 * math.sin(f / 31), flex=12 + 3 * math.sin(f / 45)); knee_hand(f, "L")
+for f in range(1004, 1063, 6): hang_hand(SC_, "L", f, swing=0.07 * math.sin(f / 5), bend=0.15)
+def coco_carry(f):
+    fs(f); sh = Wh(SOL, "upperarm01.R"); lv = Wh(SOL, "upperleg01.L") - Wh(SOL, "upperleg01.R"); lv.z = 0; lv.normalize()
+    fw = lv.cross(Vector((0, 0, 1))).normalized()
+    P = sh + fw * 0.26 + Vector((0, 0, -0.33)) - lv * 0.03
+    ball_hand(HS_, SOL, "R", f, P, fw + Vector((0, 0, 0.5)), (fw + Vector((0, 0, 0.6))).normalized(), REL["S_R_ball"], pole=sh - lv * 0.5 + Vector((0, 0, -0.2)))
+for f in list(range(1000, 1070, 5)) + list(range(1080, 1244, 40)): coco_carry(f)
+for f, t in ((1010, (-1.3, 1.2, 0.6)), (1062, (-1.3, 1.25, 0.5)), (1120, (0, -5, 3)), (1180, (-3, -3, 10)), (1230, (-1.3, 1.25, 0.5))): head_to(SC_, f, t)
+crouch(1244, S5, Y5, depth=0.34, flex=12); knee_hand(1244, "L")
 vtop = max(RV, key=lambda v: v.z - 0.6 * max(0.0, ((v.x + 1.3) ** 2 + (v.y - 1.0) ** 2) ** 0.5 - 0.25))
 top = vtop.z; STRIKE = Vector((vtop.x, vtop.y, top + 0.075)); log('strike point', tuple(round(x, 3) for x in STRIKE))
 log("rock top", round(top, 3))
 # the coconut sits on the ground by his right knee; he picks it up (f1262), raises it (f1290), smashes it down (f1318)
 fs(1244); fw5 = yaw_dir(Y5); lf5 = lat_of(Y5)
 COCO.rotation_mode = 'QUATERNION'
-knees_hands(1244, Y5)
+knee_hand(1244, "L")
 crouch(1262, S5, Y5 - 8, depth=0.36, flex=16, side=-4)
 fs(1262); sh = Wh(SOL, "upperarm01.L"); knee_hand(1262, "L")
 fs(1262); sh = Wh(SOL, "upperarm01.R")
@@ -288,9 +304,9 @@ fs(1262); hold = Wh(SOL, "upperarm01.R") + fw5 * 0.34 + Vector((0, 0, -0.30)) - 
 Mhold = ball_hand(HS_, SOL, "R", 1262, hold, fw5 + Vector((0, 0, 0.5)), (fw5 + Vector((0, 0, 0.6))).normalized(), REL["S_R_ball"], pole=sh - lf5 * 0.5 + Vector((0, 0, -0.2)))
 fs(1244); hold0 = Wh(SOL, "upperarm01.R") + fw5 * 0.30 + Vector((0, 0, -0.34))
 Mh0 = ball_hand(HS_, SOL, "R", 1244, hold0, fw5 + Vector((0, 0, 0.5)), (fw5 + Vector((0, 0, 0.6))).normalized(), REL["S_R_ball"], pole=sh - lf5 * 0.5 + Vector((0, 0, -0.2)))
-fs(1244); key_basis(COCO, 1, W(SOL, "wrist.R") @ REL["S_R_ball"]); key_basis(COCO, 1243, W(SOL, "wrist.R") @ REL["S_R_ball"])
-vis(COCO, 1, False); vis(COCO, 1243, False); vis(COCO, 1244, True)
-BAKE = [(COCO, SOL, "wrist.R", REL["S_R_ball"], 1244, 1318), BAKE_BALL]
+key_basis(COCO, 1, Mg_); key_basis(COCO, 989, Mg_)
+vis(COCO, 1, True)
+BAKE = [(COCO, SOL, "wrist.R", REL["S_R_ball"], 990, 1318), BAKE_BALL]
 BAKE_RIFLE = True
 coco_ground = hold
 crouch(1290, S5, Y5, depth=0.26, flex=6)
@@ -564,7 +580,7 @@ head_to(CC_, 3180, (S10.x, S10.y, 1.55)); head_to(CC_, 3392, (S10.x, S10.y, 1.55
 M_TEAR = bpy.data.materials.new("M_Tear"); M_TEAR.use_nodes = True
 pt_ = M_TEAR.node_tree.nodes["Principled BSDF"]; pt_.inputs["Base Color"].default_value = (0.95, 0.97, 1.0, 1); pt_.inputs["Roughness"].default_value = 0.02
 pt_.inputs["Transmission Weight"].default_value = 0.85; pt_.inputs["IOR"].default_value = 1.33
-pt_.inputs["Emission Color"].default_value = (0.9, 0.95, 1.0, 1); pt_.inputs["Emission Strength"].default_value = 0.25
+pt_.inputs["Transmission Weight"].default_value = 1.0; pt_.inputs["Alpha"].default_value = 0.85
 F0 = 3240; fs(F0)
 Hm0 = W(SOL, "head"); eL, eR = Wh(SOL, "eye.L"), Wh(SOL, "eye.R"); em = (eL + eR) / 2
 fwH = (em - Hm0.translation); fwH.z = 0; fwH.normalize()
@@ -578,11 +594,11 @@ for nm, e_, sg in (("Tear_L", eL, 1), ("Tear_R", eR, -1)):
     vis(tr, 1, False); vis(tr, F0 - 1, False); vis(tr, F0, True)
     for f in range(F0, END + 1, 2):
         u = min(1.0, (f - F0) / 120.0)
-        pw_ = e_ - Vector((0, 0, 0.016 + 0.045 * u)) + fwH * (0.013 - 0.004 * u) + lat_ * (0.004 + 0.006 * u)
+        pw_ = e_ - Vector((0, 0, 0.013 + 0.040 * u)) + fwH * (0.011 - 0.002 * u) + lat_ * (0.002 + 0.004 * u)
         loc_ = Hm0.inverted() @ pw_
         fs(f); Hm = W(SOL, "head")
-        sz = 0.0016 + 0.0016 * min(1.0, (f - F0) / 30.0)
-        M = Hm @ Matrix.Translation(loc_) @ Matrix.Diagonal((sz, sz, sz * 1.9, 1.0))
+        sz = 0.0008 + 0.0009 * min(1.0, (f - F0) / 30.0)
+        M = Hm @ Matrix.Translation(loc_) @ Matrix.Diagonal((sz, sz * 0.7, sz * 2.4, 1.0))
         key_basis(tr, f, M)
 log("tears from", F0)
 
