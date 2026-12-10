@@ -1,6 +1,6 @@
 # BulletInBrain_v001 — C11 "The Bullet Stayed In His Brain For 30 Years" (batch 3)
 
-**Status: retimed to the client VO (`C11_VO.mp3`, 31.95 s), with the director's timing notes (round 3) applied by `scripts/04_recut.py`. VO + SFX preview done, package built, render check PASS.**
+**Status: READY. Signed off by the director (round 3, commit 69a4aa2). Packed .blend md5 starts 4bfa4895. The timing notes were applied by `scripts/04_recut.py`. VO + SFX preview done, render check PASS.**
 
 1080×1920, 60 fps, Cycles, one camera. Timed to the client VO: frames **1–1940** (32.3 s). Word timestamps are from faster-whisper (`scripts/vo_words.json`). The blocking was retimed beat by beat with `pipeline/retime_to_vo.py` and `scripts/anchors.json`; `beats.json` lists the beat frames. All frame numbers below are final (retimed) frames.
 
