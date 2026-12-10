@@ -18,10 +18,17 @@ $B -b $W/f2.blend --python $V/hand_fix.py -- $W/fs_f2.json $W/g.blend
 $V/scan_par.sh $W/g.blend $W/fs_g.json
 $B -b $W/g.blend --python $V/finger_fix.py -- $W/fs_g.json $W/h.blend
 $B -b $W/h.blend --python $V/06_finish.py -- $W/h3.blend       # toddler arms relaxed again, softer face fills
-$B -b $W/h3.blend --python $V/hand_restage2.py -- $W/h4.blend  # grandma's hands held behind the toddler, no contact (S25-S26)
-$V/scan_par.sh $W/h4.blend $W/fs_h4.json
-$B -b $W/h4.blend --python $V/finger_fix.py -- $W/fs_h4.json $W/n.blend --inside-only
+$B -b $W/h3.blend --python $V/hand_restage2.py -- $W/h4.blend  # grandma steadies the toddler by his upper arms (S25-S26)
+$B -b $W/h4.blend --python $V/finger_scan.py -- $W/fs_g1.json 1 1490 1751 Grandma
+$B -b $W/h4.blend --python $V/hand_fix.py -- $W/fs_g1.json $W/h5.blend
+$V/scan_par.sh $W/h5.blend $W/fs_h5.json
+$B -b $W/h5.blend --python $V/finger_fix.py -- $W/fs_h5.json $W/n.blend --inside-only
 $B -b $W/n.blend --python $V/07_touchup.py -- $W/p.blend        # lady's pointing hand clear of her hair
-$V/scan_par.sh $W/p.blend $W/fs_p.json                         # the FINGER SCAN result reported in README
-$B -b $W/p.blend --python $V/05_render_settings.py -- $W/i.blend
+$B -b $W/p.blend --python $V/grip_legs.py -- $W/q.blend         # man's grip on the legs, built and seated
+$B -b $W/q.blend --python $V/finger_scan.py -- $W/fs_m1.json 1 850 1412 Man
+$B -b $W/q.blend --python $V/hand_fix.py -- $W/fs_m1.json $W/q2.blend
+$B -b $W/q2.blend --python $V/finger_scan.py -- $W/fs_m2.json 1 850 1412 Man
+$B -b $W/q2.blend --python $V/finger_fix.py -- $W/fs_m2.json $W/q3.blend --inside-only
+$V/scan_par.sh $W/q3.blend $W/fs_final.json                    # the FINGER SCAN result reported in README
+$B -b $W/q3.blend --python $V/05_render_settings.py -- $W/i.blend
 $B -b $W/i.blend --python $R/blender/pipeline/package_for_farm.py -- $R/blender/BalconyToddler_v004/BalconyToddler_v004_60fps.blend
