@@ -181,6 +181,9 @@ def place(rig, s, kind, obj, W0):
     if kind == "pole":                                   # slide along the pole toward the shoulder until reachable
         M = obj.matrix_world; d = (Mi.to_3x3() @ (M.to_3x3() @ Vector((0, 1, 0)))).normalized(); h0 = Mi @ M.translation
         t = (c - h0).dot(d)
+        if s == "L" and any(r0 <= sc.frame_current <= r1 for r0, r1 in RUNS.get((rig.name, "R"), [])):
+            tR = (PB["IK_hand.R"].matrix.translation - h0).dot(d)      # two hands: left below the right
+            t = max(0.02, min(POLE_END - 0.05, tR + LEFT_GAP)); c = h0 + d * t
         for _ in range(60):
             if (c - sh).length <= L: break
             tn = (sh - h0).dot(d); t += max(-0.01, min(0.01, tn - t)); t = max(0.02, min(POLE_END - 0.05, t)); c = h0 + d * t
@@ -204,6 +207,7 @@ def place(rig, s, kind, obj, W0):
         if len(out) == K: break
     return out
 K = 4
+EASE = 12
 PREV = {}
 PREV_ALL = {}
 def rim_frame_arm(rig, obj):
@@ -256,6 +260,42 @@ def roller_reach(rn, on):
         obj.keyframe_insert("location", frame=f); obj.keyframe_insert("rotation_quaternion", frame=f)
     return len(DQ), mx
 
+# 3c. two-handed painting: while the left hand holds, the roller is aimed from its sleeve (on the ground, where the
+# paint goes) at the right wrist, axle level; the left hand grips LEFT_GAP further down the pole (see place())
+LEFT_GAP = 0.35; MAX_TOP = 1.38
+def roller_aim(rn, on):
+    rig = O[rn]; obj = O[on]; Mw = rig.matrix_world; PB = rig.pose.bones
+    runsL = RUNS.get((rn, "L"), [])
+    if not runsL: return 0
+    def wgt(f):
+        dmin = min((0 if r0 <= f <= r1 else min(abs(f - r0), abs(f - r1))) for r0, r1 in runsL)
+        w = max(0.0, 1 - dmin / (EASE + 1)); return w * w * (3 - 2 * w)
+    fr = [f for f in range(F0, F1 + 1) if wgt(f) > 0]
+    ORIG = {}
+    for f in fr:
+        sc.frame_set(f); ORIG[f] = (obj.matrix_world.copy(), Mw @ PB["IK_hand.R"].matrix.translation)
+    up = Vector((0, 0, 1))
+    for f in fr:
+        M, P = ORIG[f]; S = M @ Vector((0, SLEEVE_Y, 0)); o_off = M.inverted() @ S   # local sleeve point
+        for _ in range(10):                              # sleeve slides on the ground toward the hand if too far
+            dv = S - P; dist = dv.length
+            if dist <= MAX_TOP: break
+            hz = Vector((dv.x, dv.y, 0))
+            if hz.length < 1e-6: break
+            S = S - hz.normalized() * min(0.05, dist - MAX_TOP)
+        d = (S - P).normalized()
+        x0 = M.to_3x3().col[0].normalized(); x = d.cross(up)
+        if x.length < 1e-6: x = x0
+        x.normalize()
+        if x.dot(x0) < 0: x = -x
+        z = x.cross(d).normalized()
+        R = Matrix((x, d, z)).transposed()
+        Ma = R.to_4x4(); Ma.translation = S - R @ Vector((0, SLEEVE_Y, 0))
+        w = wgt(f); lo, ro, _ = M.decompose(); la, ra, _ = Ma.decompose()
+        obj.location = lo.lerp(la, w); obj.rotation_quaternion = ro.slerp(ra, w)
+        obj.keyframe_insert("location", frame=f); obj.keyframe_insert("rotation_quaternion", frame=f)
+    return len(fr)
+
 def main():
     # speed: mesh modifiers (subdiv, armature skinning) are not needed to solve bones; restored before saving
     MODS = [(m, m.show_viewport) for o in bpy.data.objects if o.type == 'MESH' for m in o.modifiers]
@@ -290,9 +330,9 @@ def main():
             print("TUBE", rn, "reach worst residual mm", round(reach(rn, kind, on) * 1000, 1), flush=True)
     for rn, kind, on in JOBS:
         if kind == "pole":
-            n, mx = roller_reach(rn, on); print("TUBE", rn, on, "reach-tilted frames", n, "max tilt deg", round(mx, 1), flush=True)
+            n = roller_aim(rn, on); print("TUBE", rn, on, "aimed frames", n, flush=True)
     # original IK targets just outside each held run, to ease in/out instead of snapping (read before any keying)
-    EASE = 12; EDGE = {}
+    EDGE = {}
     for (rn, s), runs in RUNS.items():
         for r0, r1 in runs:
             for f in list(range(r0 - EASE, r0)) + list(range(r1 + 1, r1 + EASE + 1)):
