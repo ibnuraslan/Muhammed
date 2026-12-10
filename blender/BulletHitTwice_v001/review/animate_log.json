@@ -84,9 +84,10 @@
 "GRIP_ERR Man R 1502 mm 4.6 deg 42.5",
 "MATCHGRIP 1502 mm 0.0 deg 0.0",
 "owner Match 1504 None None jump_mm 0.0",
-"camera clearance frames 46 max 0.789",
+"camera clearance frames 43 max 0.789",
 "appear axe 800",
 "appear crates 1046",
 "appear bundle 1230",
+"camera worst turns [(31.4, 0.2, 1465), (25.6, 0.2, 1466), (25.0, 0.23, 1252), (24.5, 0.42, 2201), (23.9, 0.23, 1251), (23.5, 0.18, 1464)]",
 "camera done"
 ]

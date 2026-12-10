@@ -58,6 +58,7 @@ SEG = [
     (650, lambda: root_w(650) - W_DIR * 1.2 - PERP * 1.7 + UP * 0.8, lambda: hd(650), 30),
     (719, lambda: root_w(719) - W_DIR * 3.0 - PERP * 1.4 + UP * 2.2, lambda: hd(719), 26),
     # b4: crane up into the time-lapse orbit round the oak; down to him as he comes back
+    (735, lambda: root_w(719) - W_DIR * 3.2 - PERP * 1.2 + UP * 3.3, lambda: root_w(719) - W_DIR * 3.2 - PERP * 5.2 + UP * 2.6, 25),
     (750, lambda: root_w(719) - W_DIR * 3.4 - PERP * 1.0 + UP * 4.4, lambda: P(0, 0, 3.0), 24),
     (790, lambda: tl_pos(ang_of(root_w(719) - W_DIR * 3.0) + 10, r=9.0, z=3.0), lambda: P(0, 0, 3.0), 24),
     (850, lambda: tl_pos(a_axe + 180, r=10.5), lambda: P(0, 0, 3.4), 24),
@@ -73,8 +74,9 @@ SEG = [
     # b6: low past the crates (the logo), up to the bundle, the match, the fuse
     (1262, lambda: AX_BACK + LOGO_N * 2.6 + SIDEX * 1.2 + UP * 2.4, lambda: LOGO, 26),
     (1285, lambda: LOGO + LOGO_N * 1.55 + UP * 0.10 - LINE * 0.15, lambda: LOGO + UP * 0.02, 30),
-    (1370, lambda: LOGO + LOGO_N * 1.35 + UP * 0.16 + LINE * 0.15, lambda: LOGO + UP * 0.03, 30),
-    (1386, lambda: LOGO + LOGO_N * 2.2 + UP * 1.4, lambda: DP, 28),
+    (1365, lambda: LOGO + LOGO_N * 1.35 + UP * 0.16 + LINE * 0.15, lambda: LOGO + UP * 0.03, 30),
+    (1380, lambda: (-LINE * 0.5 + PERP * 0.87).normalized() * 2.9 + UP * 1.5, lambda: DP, 28),
+    (1390, lambda: (-LINE * 0.97 + PERP * 0.25).normalized() * 2.9 + UP * 1.5, lambda: DP.lerp(hd(1390), 0.3), 28),
     (1400, lambda: DP + DN * 0.55 + SIDE * 1.10 + UP * 0.35, lambda: DP.lerp(hd(1400), 0.40), 30),
     (1428, lambda: DP + DN * 0.65 + SIDE * 1.15 + UP * 0.35, lambda: DP.lerp(hd(1428), 0.45), 30),
     (1444, lambda: MBOX + cside * 1.4 + UP * 1.0, lambda: hd(1444), 30),
@@ -116,6 +118,7 @@ CAM.rotation_mode = 'QUATERNION'
 keys = []
 for f, pf, tf, lens in SEG:
     keys.append((f, Vector(pf()), Vector(tf()), lens))
+LAST_H = [Vector((0, 1, 0))]
 parts = [[k for k in keys if k[0] < E["NEWS"]], [k for k in keys if k[0] >= E["NEWS"]]]
 for ks in parts:
     fx = [pchip([(k[0], k[1][i]) for k in ks]) for i in range(3)]
@@ -124,8 +127,12 @@ for ks in parts:
     for f in range(ks[0][0], ks[-1][0] + 1):
         p = Vector([fx[i](f) for i in range(3)]); t = Vector([ft[i](f) for i in range(3)])
         d = (t - p)
-        if abs(d.normalized().z) > 0.985: d = d + Vector((0, 0.15 * d.length, 0))
-        q = d.to_track_quat('-Z', 'Y')
+        dn = d.normalized(); hz = Vector((dn.x, dn.y, 0))
+        if hz.length < 0.25:          # limit the tilt to ~75 deg and keep the last heading: no flips over vertical
+            hz = (hz.normalized() if hz.length > 1e-4 else LAST_H[0])
+            dn = (hz * 0.25 + Vector((0, 0, math.copysign(0.968, dn.z))))
+        LAST_H[0] = Vector((dn.x, dn.y, 0)).normalized()
+        q = dn.to_track_quat('-Z', 'Y')
         CAM.location = p; CAM.rotation_quaternion = q; cam_d.lens = fl(f)
         CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); cam_d.keyframe_insert("lens", frame=f)
 CLEAR = [(O["Man.body"], 0.45), (O["Man.clothes"], 0.42), (O["Crate"], 0.30), (O["Crate2"], 0.30), (O["Oak_Stump"], 0.40), (O["Oak_Band"], 0.40), (O["Oak_Top"], 0.40)]
@@ -225,4 +232,12 @@ appear_unseen([O["Crate"], O["Crate2"], O["CrateLid"], O["Matchbox"], O["Logo_Cr
 appear_unseen([DYN, STRAP, FUSE, O["StrapBand"]], 1230, 1380, "bundle")
 for o in [O["Matchbox"]] + [o for o in O if o.name.startswith("SpareDyn")]: vis(o, E["BLAST"], False)
 for o in (DYN, STRAP, FUSE): vis(o, E["BLAST"], False)
+_prev = None; worst = []
+for f in range(1, END + 1):
+    fs(f); M = CAM.matrix_world.copy()
+    if _prev is not None and f not in (E["NEWS"],):
+        ang = math.degrees(_prev.to_quaternion().rotation_difference(M.to_quaternion()).angle); mv = (M.translation - _prev.translation).length
+        worst.append((min(ang, 360 - ang), mv, f))
+    _prev = M
+worst.sort(reverse=True); log("camera worst turns", [(round(a, 1), round(m, 2), f) for a, m, f in worst[:6]])
 log("camera done")
