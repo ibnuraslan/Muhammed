@@ -476,10 +476,10 @@ def yh(f): return HYAW + (-135.0 - HYAW) * smooth((f - F_REL) / 45.0)
 for f in keyrange(R0, END, 4):
     h = heave_u(f) if f < F_REL else 0.0
     after = f > F_REL
-    hero_stance(f, flex=(16.0 - 10 * h) if not after else 6.0, crouch=(0.07 + 0.03 * h) if not after else 0.03,
-                lean_side=1.5 * math.sin(f * 0.11), twist=-4 * h, sflex=(8.0 - 14 * h) if not after else 3.0 + 1.2 * math.sin(f / 37.0), yaw=yh(f))
+    hero_stance(f, flex=(12.0 - 8 * h) if not after else 6.0, crouch=(0.07 + 0.03 * h) if not after else 0.03,
+                lean_side=1.5 * math.sin(f * 0.11), twist=-4 * h, sflex=(8.0 - 10 * h) if not after else 3.0 + 1.2 * math.sin(f / 37.0), yaw=yh(f))
     if f <= F_GRAB + 40: handle(f, 20 + 7 * h + 1.2 * math.sin(f * 2.1) * h)
-    if not after: HERO.head(f, 6 * h + 3 * math.sin(f / 50), -4 - 10 * h, 4 * h)
+    if not after: HERO.head(f, -14 + 6 * h + 3 * math.sin(f / 50), -12 - 6 * h, 4 * h)
     else: HERO.head(f, -22 + 4 * math.sin(f / 23.0), 8, 0)
 for f in keyrange(R0, F_REL, 40): hero_feet(f, fwd_l=-0.06, fwd_r=0.06)
 hero_feet(F_REL, fwd_l=-0.06, fwd_r=0.06)
@@ -697,6 +697,12 @@ lowL = [v for v in low if v.x < 0] or low; GEAR_L = sum(lowL, Vector()) / len(lo
 log("gear bottom z", round(gear_z, 3))
 W_POS0 = W_POS.location.copy(); W_ROT0 = W_ROT.location.copy()
 RWY_Y0 = 6000.0; TD_LOCAL = RWY_Y0 + 380.0
+# runway boxes built with the add-location baked into the mesh sit at twice their offset: re-centre them (idempotent)
+for o in list(bpy.data.collections["RUNWAY"].objects):
+    if o.type != 'MESH' or len(o.data.vertices) == 0 or o.data.users > 1: continue
+    cen = sum((v.co for v in o.data.vertices), Vector()) / len(o.data.vertices)
+    if o.location.length > 50 and (cen - o.location).length < 1e-3 * o.location.length:
+        o.data.transform(Matrix.Translation(-cen)); log("runway re-centred", o.name)
 # speed profile (m/s along -Y for the world): cruise 220, the descent 380 (speed ramp through the clouds), approach 75, rollout
 def wspeed(f):
     if f < F_OUT: return 220.0
@@ -706,7 +712,7 @@ def wspeed(f):
 dist = {}; acc = 0.0
 for f in range(1, END + 1): acc += wspeed(f) / 60.0; dist[f] = acc
 # world z (W_POS.z): cruise -1300; F_OUT..F_LOW dive through the cloud layer to 120 m; then the approach to the gear on the runway at F_TD
-z_keys = [(1, -1300.0), (F_OUT, -1300.0), (F_CLOUD, -900.0), (F_LOW, -120.0), (F_TD - 40, gear_z - 4.0), (F_TD, gear_z + 0.05), (END, gear_z + 0.05)]
+z_keys = [(1, -1300.0), (F_OUT, -1300.0), (F_CLOUD, -900.0), (F_LOW, -120.0), (F_TD - 40, gear_z - 4.0), (F_TD, gear_z - 0.10), (END, gear_z - 0.10)]
 zf = pchip(z_keys)
 # y: the touchdown point (TD_LOCAL in world-pos space) passes under the main gear (plane y ~ -6) at F_TD
 gear_y = gear_y_m
@@ -729,17 +735,26 @@ for f in keyrange(1, END, 2):
     EXT_ROOT.rotation_euler = (math.radians(apx(f)), math.radians(arl(f)), 0)
     EXT_ROOT.keyframe_insert("rotation_euler", frame=f)
 # tyre smoke at the touchdown (fog cards at the main gear, in the world frame so they stay on the runway)
-for i in range(12):
+M_SMOKE = bpy.data.materials["M_Fog"].copy(); M_SMOKE.name = "M_TyreSmoke"
+M_SMOKE.node_tree.nodes["FOG_ALPHA"].inputs[1].default_value = 3.2
+M_SMOKE.node_tree.nodes["Emission"].inputs["Color"].default_value = (0.85, 0.82, 0.80, 1)
+random.seed(707)
+CAMO = O["CAM_Film"]
+for i in range(64):
     bpy.ops.mesh.primitive_plane_add(size=1.0)
-    sm = bpy.context.active_object; sm.name = "FX_TyreSmoke%d" % i; sm.data.materials.append(bpy.data.materials["M_Fog"])
+    sm = bpy.context.active_object; sm.name = "FX_TyreSmoke%d" % i; sm.data.materials.append(M_SMOKE)
     for cc in list(sm.users_collection): cc.objects.unlink(sm)
-    bpy.data.collections["RUNWAY"].objects.link(sm)
-    sm.parent = W_POS; sm.rotation_euler = (math.radians(90), 0, math.radians(90 + 25 * (i % 3 - 1)))
-    gx = (GEAR_L.x if i % 2 else -GEAR_L.x) - 0.6 * (i % 3)
-    lp = Vector((gx, TD_LOCAL + 1.5 * (i // 2), 0.6))
-    t0 = F_TD - 1 + (i // 4) * 2
-    for f, s_, dy in ((1, 0.01, 0), (t0, 0.01, 0), (t0 + 3, 2.2, 0), (t0 + 25, 5.0, -6), (t0 + 70, 7.0, -14), (t0 + 110, 0.01, -20)):
-        sm.location = lp + Vector((0, dy, 0.45 * s_)); sm.scale = (s_, s_, s_)
+    bpy.data.collections["RUNWAY"].objects.link(sm); sm.visible_shadow = False
+    sm.parent = W_POS
+    bb_ = sm.constraints.new('TRACK_TO'); bb_.target = CAMO; bb_.track_axis = 'TRACK_Z'; bb_.up_axis = 'UP_Y'   # billboards: always face the lens
+    row = i // 2                                           # the spinning-up tyres smoke for ~0.7 s, a trail that stays on the runway
+    t0 = F_TD - 1 + row * 2
+    gy = TD_LOCAL + (dist[t0] - dist[F_TD])
+    gx = (GEAR_L.x if i % 2 else -GEAR_L.x) + random.uniform(-0.7, 0.7)
+    lp = Vector((gx, gy + random.uniform(-1.0, 1.0), 0.4))
+    smax = (8.0 if row < 3 else 6.0) * (1.0 - row / 48.0) * random.uniform(0.8, 1.15)
+    for f, s_, dy in ((1, 0.01, 0), (t0, 0.01, 0), (t0 + 3, 0.5 * smax, 0), (t0 + 20, 0.85 * smax, -3), (t0 + 50, smax, -6), (t0 + 130, 0.01, -12)):
+        sm.location = lp + Vector((0, dy, 0.42 * s_)); sm.scale = (s_, s_, s_)
         sm.keyframe_insert("location", frame=f); sm.keyframe_insert("scale", frame=f)
 
 # ================================================================== the GRADE: imagination (myth), rewind, reality
@@ -805,7 +820,7 @@ K(F_DOORWAY, Vector((0.0, 2.05, 1.52)), Vector((-0.2, 3.6, 1.35)), 20)
 ec = face_of(CAPT, F_CK); K(F_CK, Vector((0.14, 3.40, 1.56)), ec, 22)
 ec = face_of(CAPT, S("B6", 2.0)); K(S("B6", 2.0), Vector((0.12, 4.60, 1.46)), ec + Vector((0.08, 0, -0.06)), 20)
 ec = face_of(CAPT, S("B6", 3.2)); efo = face_of(FO, S("B6", 3.2)); K(S("B6", 3.2), Vector((0.05, 4.65, 1.48)), mid(ec, efo, 0.35), 19)
-ec = face_of(CAPT, S("B6", 4.0)); K(S("B6", 4.0), Vector((-0.10, 4.55, 1.55)), mid(ec, Vector((-0.27, 6.0, 1.75)), 0.5), 22)
+ec = face_of(CAPT, S("B6", 4.35)); K(S("B6", 4.35), Vector((-0.10, 4.55, 1.55)), mid(ec, Vector((-0.27, 6.0, 1.75)), 0.5), 22)
 K(F_WS - 14, Vector((-0.25, 4.80, 1.62)), Vector((-0.27, 7.0, 1.70)), 20)
 K(F_WS, Vector((-0.27, 5.12, 1.64)), Vector((-0.27, 7.5, 1.68)), 20)
 K(F_WS + 2, Vector((-0.27, 5.40, 1.65)), Vector((-0.27, 8.0, 1.66)), 20)
@@ -821,10 +836,11 @@ KE(S("B7", 2.6), Vector((-8.0, -1.0, 1.2)), Vector((-1.9, 1.2, 0.9)), 26)
 KE(F_LOW, Vector((-22.0, 40.0, 2.0)), Vector((0.0, 0.0, 0.0)), 30)
 EXTG = []      # ground-anchored keys (relative to the touchdown point on the runway): ahead on the centre line, looking back
 def KG(f, loc, lens): EXTG.append((int(f), Vector(loc), lens))
-KG(F_TD - 90, Vector((-42.0, -75.0, 2.0)), 40)
-KG(F_TD - 30, Vector((-40.0, -16.0, 1.1)), 52)
-KG(F_TD + 20, Vector((-40.0, 6.0, 1.0)), 60)
-KG(END, Vector((-40.0, 60.0, 1.2)), 48)
+KG(F_TD - 90, Vector((-34.0, -90.0, 2.0)), 35)
+KG(F_TD - 30, Vector((-31.0, -18.0, 0.9)), 45)
+KG(F_TD + 10, Vector((-30.0, 3.0, 0.6)), 55)
+KG(F_TD + 40, Vector((-27.0, 28.0, 0.6)), 40)
+KG(END, Vector((-27.0, 60.0, 0.7)), 34)
 def plane_M(f):
     fs(f); return EXT_ROOT.matrix_world.copy()
 def ground_M(f):
@@ -852,6 +868,7 @@ for f in range(1, END + 1):
     else:
         Mg = ground_M(f); M = plane_M(f); p, n = Mg @ gl(f), gln(f)
         u_ = smooth((f - (F_TD - 90)) / 60.0); t = (M @ Vector((0, 0.0, 1.0))).lerp(M @ (GEAR_L + Vector((0, 0, 1.2))), u_)
+        t = t.lerp(M @ (GEAR_L + Vector((0, -9.0, 6.0))), smooth((f - F_TD) / 30.0))   # after the hit: frame the smoke streaming off the wheels   # after the hit the frame holds on the smoke
     POS[f] = p; TGT[f] = t; LENS[f] = n
 CAM.constraints.clear() if hasattr(CAM.constraints, "clear") else None
 for c_ in list(CAM.constraints): CAM.constraints.remove(c_)

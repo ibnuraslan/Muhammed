@@ -459,7 +459,10 @@ M_APPR = emit_mat("M_ApproachLight", (1.0, 0.95, 0.85), 30.0)
 M_THR = emit_mat("M_ThresholdLight", (0.2, 1.0, 0.35), 25.0)
 M_PAPIR = emit_mat("M_PapiRed", (1.0, 0.05, 0.02), 25.0)
 def wbox(name, size, loc, m_, c=C_RWY, bevel=0.0):
-    o = box(name, size, loc, m_, bevel=bevel); to_col(o, c); o.parent = W_POS; o.location = loc; return o
+    o = box(name, size, loc, m_, bevel=bevel); to_col(o, c)
+    cen = sum((v.co for v in o.data.vertices), Vector()) / len(o.data.vertices)
+    if (cen - Vector(loc)).length < 1e-3 * max(1.0, Vector(loc).length): o.data.transform(Matrix.Translation(-cen))   # Blender 5.2 bakes the add-location into the mesh
+    o.parent = W_POS; o.location = loc; return o
 wbox("RWY_Grass", (700, RWY_L + 2400, 0.05), (0, RWY_Y0 + RWY_L / 2 - 600, 0.03), M_GRASS)
 wbox("RWY_Asphalt", (RWY_W, RWY_L, 0.06), (0, RWY_Y0 + RWY_L / 2, 0.07), M_ASPH)
 for i in range(int(RWY_L / 60)):                         # centre-line dashes
