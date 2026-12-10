@@ -129,6 +129,7 @@ log("bark burst at", IMP)
 # for every frame where a finger joint or tip of a hand is > 1.5 mm under a surface, the hand's IK target moves out along the
 # surface normal to a 2.5 mm gap; the push is smoothed (max over +-5 frames, tapered) and written on the original motion
 CONTACT = [O[n] for n in ("Oak_Band", "Oak_Stump", "Crate", "Crate2", "CrateLid", "Matchbox", "Dynamite", "Strap", "NEWS_Desk", "AxeHandle", "AxeHead") if n in O]
+FLAT = ("CrateLid", "Matchbox", "Crate", "Crate2", "NEWS_Desk")
 def finger_pts(rig, s_):
     out = []
     for pb in rig.pose.bones:
@@ -143,6 +144,12 @@ def deepest(rig, s_, dg_):
         lo = Vector([min(v[i] for v in bb) for i in range(3)]) - Vector((0.3, 0.3, 0.3)); hi = Vector([max(v[i] for v in bb) for i in range(3)]) + Vector((0.3, 0.3, 0.3))
         if not all(lo[i] <= wr[i] <= hi[i] for i in range(3)): continue
         ev = o.evaluated_get(dg_); inv = o.matrix_world.inverted(); M3 = o.matrix_world.to_3x3()
+        if o.name in FLAT:                 # thin box props: a point just under the top comes OUT OF THE TOP (the nearest face can be the far one)
+            top = max(v.z for v in bb); x0 = min(v.x for v in bb); x1 = max(v.x for v in bb); y0 = min(v.y for v in bb); y1 = max(v.y for v in bb)
+            for p in pts:
+                if x0 <= p.x <= x1 and y0 <= p.y <= y1 and top - 0.045 < p.z < top:
+                    ok, loc, nrm, _ = ev.closest_point_on_mesh(inv @ p, distance=0.08)
+                    if ok and (p - o.matrix_world @ loc).dot((M3 @ nrm).normalized()) < 0 and top - p.z > best[0]: best = (top - p.z, Vector((0, 0, 1)))
         for p in pts:
             try: ok, loc, nrm, _ = ev.closest_point_on_mesh(inv @ p, distance=0.08)
             except RuntimeError: break
@@ -432,7 +439,7 @@ appear_unseen([O["Crate"], O["Crate2"], O["CrateLid"], O["Matchbox"], O["Logo_Cr
 for o in (DYN, STRAP, FUSE): o.hide_viewport = False; o.hide_render = False
 # the strap ring and the sticks each appear on a frame the camera cannot see them (no common frame exists)
 _sf = next((f for f in range(740, 972) if not in_view([STRAP], f)), None)
-_bf = next((f for f in range(max(_sf or 740, 776), 972) if not in_view([DYN, FUSE], f)), None)
+_bf = next((f for f in range(max(_sf or 740, 776), 972) if not in_view([DYN, FUSE], f, margin=0.0)), None)
 if _sf is None: _sf = 972; log("APPEAR_SEEN strap", _sf)
 if _bf is None: _bf = 972; log("APPEAR_SEEN bundle", _bf)
 vis(STRAP, 1, False); vis(STRAP, _sf, True)

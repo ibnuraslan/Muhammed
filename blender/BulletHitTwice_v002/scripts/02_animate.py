@@ -267,6 +267,8 @@ for f, lean in ((1126, 6.0), (1140, 14.0), (1152, 5.0), (1168, 17.0), (1184, 6.0
             fs(1126); Mg = MAN.matrix_world @ MAN.pose.bones["IK_hand." + s_].matrix
             Ma = Mg.copy(); Ma.translation = Mg.translation + HD2 * 0.07 + Vector((0, 0, 0.02))
             ctrl.key_world("IK_hand." + s_, 1123, Ma, rot=True); apply_pose(MAN, s_, "relaxed", 1123)
+            Mb = Mg.copy(); Mb.translation = Mg.translation + HD2 * 0.015 + Vector((0, 0, 0.005))
+            ctrl.key_world("IK_hand." + s_, 1125, Mb, rot=True); apply_pose(MAN, s_, "relaxed", 1125)
     key_head(ctrl, f, 0.0, 15.0 - lean * 0.3)
     key_face(MAN, f, smile=-0.3 if lean > 10 else 0.0, jaw=0.25 if lean > 10 else 0.0, brow=-0.8 if lean > 10 else -0.3, squint=0.9 if lean > 10 else 0.3)
 for s_ in "LR":
