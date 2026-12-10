@@ -349,7 +349,7 @@ for m in MQ.data.materials:
             if n.type == 'BSDF_PRINCIPLED': n.inputs["Roughness"].default_value = max(0.35, n.inputs["Roughness"].default_value)
 SW = MQ.copy(); SW.data = MQ.data.copy(); SW.name = "MosquitoSwarmUnit"; sc.collection.objects.link(SW)
 dec = SW.modifiers.new("dec", 'DECIMATE'); dec.ratio = 0.03
-SW.location = (0, 0, -60); SW.scale = (0.6, 0.6, 0.6)
+SW.location = (0, 0, -60); SW.scale = (1.5, 1.5, 1.5)
 MQ_SPOT = Vector((-6.4, 2.6, 0.0))
 FM0 = B[6][0] + 330                              # hero mosquito lands on the standing water
 def flood_z(f):
@@ -363,15 +363,15 @@ vis(MQ, 1, False); vis(MQ, FM0 - 40, True); vis(MQ, FM0 + 96, False)
 for f in range(FM0 - 40, FM0 - 8, 2):
     MQ.rotation_euler = (R_(random.uniform(-6, 6)), R_(random.uniform(-6, 6)), R_(30 + random.uniform(-8, 8))); MQ.keyframe_insert("rotation_euler", frame=f)
 # the swarm: particles off the water surface, brownian, rising toward the neighbour
-SE = emitter("SwarmEmitter", (1.6, 1.2, 1), (-7.5, 3.9, 0.25))
+SE = emitter("SwarmEmitter", (1.3, 1.3, 1), (-7.6, 4.25, 0.9))
 ps2 = SE.modifiers.new("swarm", 'PARTICLE_SYSTEM').particle_system; s2 = ps2.settings
 s2.count = 300; s2.frame_start = FM0 + 30; s2.frame_end = FM0 + 90; s2.lifetime = 400
-s2.normal_factor = 0.55; s2.effector_weights.gravity = 0.0; s2.brownian_factor = 0.9; s2.damping = 0.08
+s2.normal_factor = 0.25; s2.effector_weights.gravity = 0.0; s2.brownian_factor = 1.6; s2.damping = 0.08
 s2.render_type = 'OBJECT'; s2.instance_object = SW; s2.particle_size = 1.0; s2.size_random = 0.4
 s2.use_rotations = True; s2.rotation_mode = 'VEL'; ps2.seed = 3
 SE.location.z = 0.2
 for f in (FM0 + 30,):
-    kl(SE, f - 1, (-7.5, 3.9, 0.25))
+    kl(SE, f - 1, (-7.6, 4.25, 0.9))
 
 # ================================================================== the sinkhole on her lawn (beat 2)
 SH = Vector((1.75, 11.95, 0.0))
@@ -405,7 +405,7 @@ for i_, o in enumerate(tot):
     on = T0 + i_ * 36; vis(o, 1, False); vis(o, on, True)
     if i_ < len(tot) - 1: vis(o, on + 36, False)
 
-def key_face_strong(rig, f, smile=0.0, brow=0.0, squint=0.0, k=2.4):
+def key_face_strong(rig, f, smile=0.0, brow=0.0, squint=0.0, k=1.5):
     up = Vector((0, 0, 1))
     for s_, sx in (("L", 1), ("R", -1)):
         out = Vector((sx, 0, 0))
@@ -461,8 +461,8 @@ for f, hd in ((700, (-16, -10)), (760, (-12, 4)), (820, (-4, 0)), (840, (-16, 0)
 key_face(O["Ruth"], 1, smile=0.0, brow=-0.3, squint=0.2)
 key_face(O["Ruth"], 600, smile=0.0, brow=-0.2)
 key_face(O["Ruth"], 760, smile=0.15)
-key_face(O["Ruth"], 830, smile=1.0, squint=0.35, brow=0.25)
-key_face(O["Ruth"], 944, smile=1.0, squint=0.3, brow=0.2)
+key_face(O["Ruth"], 830, smile=0.6, squint=0.35, brow=0.25)
+key_face(O["Ruth"], 944, smile=0.6, squint=0.3, brow=0.2)
 # beat 7 position (moved while the camera is underground in the cross-section)
 R7 = Vector((-2.0, 12.85, 0.0)); TELE = B[3][0] + 160
 for f_, sm_ in ((760, 0.0), (830, 1.0), (944, 1.0), (TELE - 1, 1.0), (TELE, 0.0)): key_face_strong(O["Ruth"], f_, smile=sm_)
@@ -478,8 +478,10 @@ geo = nmt.nodes.new("ShaderNodeNewGeometry"); bmx = nmt.nodes.new("ShaderNodeMix
 bmx.inputs["B"].default_value = (0.93, 0.92, 0.88, 1); nmt.links.new(geo.outputs["Backfacing"], bmx.inputs["Factor"])
 nmt.links.new(nti.outputs["Color"], bmx.inputs["A"]); nmt.links.new(bmx.outputs["Result"], npb.inputs["Base Color"])
 F7 = B[7][0]
-for f in (F7 - 60, F7, F7 + 70, F7 + 100, F7 + 160, F7 + 260, FEND):
+for f in (F7 - 60, F7, F7 + 70, F7 + 100, F7 + 160, F7 + 260):
     stand(OFh, f, OPOS, 180.0, flex=4, head=(-6, 0))
+for f in (F7 + 330, FEND):
+    stand(OFh, f, OPOS + Vector((-1.6, -0.9, 0)), 210.0, flex=4, head=(-6, 0)); rest_arms(OFh, f, OPOS + Vector((-1.6, -0.9, 0)), 210.0)
 # his right hand (world -x side when facing +y... facing +y his right is +x)
 NOTE_OUT = Vector((-2.05, 12.28, 1.12))
 def notice_at(f, c, tilt=0.0):
@@ -600,8 +602,8 @@ ck(b7[0] + 140, (-1.75, 13.35, 1.85), (-2.05, 12.47, 1.3), 28, 2.8, (-2.0, 12.47
 ck(b7[0] + 215, (-1.8, 13.25, 1.82), (-2.05, 12.47, 1.28), 30, 2.8, (-2.0, 12.47, 1.3))
 ck(b7[0] + 258, (-0.9, 12.95, 1.62), (-2.0, 12.75, 1.45), 40, 2.8, (-2.0, 12.75, 1.5))
 hp = head_at('Ruth', b7[0] + 300); ck(b7[0] + 300, hp + Vector((0.55, -0.95, 0.05)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
-ck(b7[0] + 380, (-0.35, 11.0, 1.85), (-0.95, 14.6, 1.95), 26, 5.6, (-1.6, 13.5, 1.8))
-ck(FEND, (-0.55, 11.45, 1.8), (-1.05, 14.6, 1.9), 26, 5.6, (-1.6, 13.5, 1.8))
+ck(b7[0] + 380, (-2.25, 11.3, 1.75), (-1.0, 15.0, 2.1), 30, 5.6, (-2.0, 12.8, 1.55))
+ck(FEND, (-2.2, 11.55, 1.72), (-1.05, 15.0, 2.05), 30, 5.6, (-2.0, 12.8, 1.55))
 SIGN.location = (-0.4, 16.2, 0.0); SIGN.rotation_euler = (0, 0, 0)
 bake_camera()
 
