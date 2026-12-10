@@ -742,6 +742,11 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     um.inputs["B"].default_value = (*under, 1)
     L.new(um.outputs["Result"], gr.inputs["A"])
     L.new(gr.outputs["Result"], df.inputs["Color"]); L.new(gr.outputs["Result"], tl.inputs["Color"])
+    # churned-spray surface: a fine noise bump so no puff reads as a smooth cotton ball up close
+    btc = N.new("ShaderNodeTexCoord"); bnz = N.new("ShaderNodeTexNoise"); bnz.inputs["Scale"].default_value = 0.12
+    bnz.inputs["Detail"].default_value = 8; bnz.inputs["Roughness"].default_value = 0.7; L.new(btc.outputs["Object"], bnz.inputs["Vector"])
+    bbp = N.new("ShaderNodeBump"); bbp.inputs["Strength"].default_value = 0.75; L.new(bnz.outputs["Fac"], bbp.inputs["Height"])
+    L.new(bbp.outputs[0], df.inputs["Normal"]); L.new(bbp.outputs[0], tl.inputs["Normal"])
     a1 = N.new("ShaderNodeMixShader"); a1.inputs[0].default_value = 0.25; L.new(df.outputs[0], a1.inputs[1]); L.new(tl.outputs[0], a1.inputs[2])
     a2 = N.new("ShaderNodeAddShader"); L.new(a1.outputs[0], a2.inputs[0]); L.new(em.outputs[0], a2.inputs[1])
     lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
@@ -831,7 +836,7 @@ def gn_cloud(name, kind, m, count, seed):
         hz = M('MULTIPLY', h, M('SUBTRACT', 1.0, M('MULTIPLY', fall, M('ADD', 0.55, M('MULTIPLY', u4, 0.4)))))
         rr = M('MULTIPLY', rr, M('ADD', 1.0, M('MULTIPLY', fall, 0.35)))
         x = M('MULTIPLY', M('COSINE', ang), rr); y = M('MULTIPLY', M('SINE', ang), rr); z = hz
-        size = M('MULTIPLY', R0, M('ADD', 0.075, M('MULTIPLY', M('POWER', u4, 2.0), 0.17)))
+        size = M('MULTIPLY', R0, M('ADD', 0.06, M('MULTIPLY', M('POWER', u4, 2.2), 0.13)))
     elif kind == 'cap':
         cl, cs = oinfo(FX_CAP); CZ, CR = cl.outputs["Z"], cs.outputs["X"]
         el = M('MULTIPLY', M('POWER', u2, 0.6), 1.45)                    # elevation 0..83 deg
@@ -892,7 +897,7 @@ def gn_cloud(name, kind, m, count, seed):
     o = bpy.data.objects.new(name, bpy.data.meshes.new(name)); C_FX.objects.link(o)
     md = o.modifiers.new("GN", 'NODES'); md.node_group = g
     return o
-COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 6500, 11)
+COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 8500, 11)
 CAP = gn_cloud("FX_CapCloud", 'cap', M_CAPMAT, 4000, 21)
 SURGE = gn_cloud("FX_SurgeCloud", 'surge', M_SURGE, 5000, 31)
 def gn_surge_body():
