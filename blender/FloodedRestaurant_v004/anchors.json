@@ -1,0 +1,62 @@
+{
+ "fps": 60,
+ "end": 2260,
+ "note": "old blocking frame (2.4 w/s) -> client VO frame (1 + round(first-word seconds * 60))",
+ "anchors": [
+  [
+   1,
+   1,
+   null
+  ],
+  [
+   394,
+   278,
+   null
+  ],
+  [
+   544,
+   458,
+   null
+  ],
+  [
+   719,
+   577,
+   null
+  ],
+  [
+   844,
+   645,
+   null
+  ],
+  [
+   1194,
+   947,
+   null
+  ],
+  [
+   1519,
+   1193,
+   null
+  ],
+  [
+   2119,
+   1672,
+   null
+  ],
+  [
+   2394,
+   1898,
+   null
+  ],
+  [
+   2469,
+   1966,
+   null
+  ],
+  [
+   2802,
+   2260,
+   null
+  ]
+ ]
+}
