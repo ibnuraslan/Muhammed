@@ -682,7 +682,7 @@ for i in range(10):
 # the pack sprints after it and crowds round it
 for i, (n, d) in enumerate(DOGS.items()):
     ro = RING[n]; tgt = (G5.x + ro[0], G5.y + ro[1]); end = (LAND.x + 0.45 * math.cos(i * 1.57 + 0.4), LAND.y + 0.45 * math.sin(i * 1.57 + 0.4))
-    f0 = F_LAND - 8 + {"DogBlack": 0, "DogBrindle": 4, "DogWhite": 8, "DogFawn": 12}[n]
+    f0 = F_REL + 8 + {"DogBlack": 0, "DogBrindle": 4, "DogWhite": 8, "DogFawn": 12}[n]
     WAY = {"DogFawn": (-2.0, -1.6), "DogBrindle": (-1.6, -1.05), "DogWhite": (-0.6, -0.65)}.get(n)
     if n == "DogBlack": dog_path(d, [(WF(85) + 10, tgt), (f0, tgt), (f0 + 16, (-0.12, -3.55)), (f0 + 32, (-1.6, -3.7)), (f0 + 62, end)])
     else: dog_path(d, [(WF(85) + 10, tgt), (f0, tgt), (f0 + 22, WAY), (f0 + 50, end)])
