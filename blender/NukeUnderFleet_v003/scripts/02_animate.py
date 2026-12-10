@@ -367,6 +367,12 @@ def key_rest_hand(r, s_, f):
     pb = r.pose.bones["IK_hand." + s_]; pb.location, pb.rotation_quaternion = HAND_KEYS[(r.name, s_)]
     pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
 
+def key_rest_up(r, s_, f, dz):
+    # the resting hand raised dz straight up in its resting orientation (nothing turns while the fingers are near the lid)
+    pb = r.pose.bones["IK_hand." + s_]; pb.location, pb.rotation_quaternion = HAND_KEYS[(r.name, s_)]
+    bpy.context.view_layer.update(); M = pb.matrix.copy(); M.translation.z += dz; pb.matrix = M
+    pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
+
 SHADE0, SHADE1 = B[6] + 205, B[6] + 285          # around the surge reaching the carrier
 for i_, r in enumerate(SAILORS):
     H = HUM[r.name]; sx, sy, yw = SEATS[r.name]
@@ -380,10 +386,9 @@ for i_, r in enumerate(SAILORS):
     pole = hc + sideR * 0.55 - Vector((0, 0, 0.30)) + fw * 0.10
     o_ = (i_ - 1) * 4
     W_mid = hc + fw * 0.34 + Vector((0, 0, -0.10)) + sideR * 0.12      # the hand arcs up in front of the chin (clear of hair, face, brim)
-    W_lift = rest_hp + fw * 0.02 + Vector((0, 0, 0.44))      # steeply up off the thigh first (the fingers clear the engine-box lid as the wrist turns)
-    for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 - 10 + o_, "lift"), (SHADE0 - 5 + o_, "mid"), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True),
-                   (SHADE1 + 15 + o_, "mid"), (SHADE1 + 23 + o_, "lift"), (SHADE1 + 30 + o_, False)):
-        if up_ == "lift": H.key_hand("R", f, W_lift, fw, Vector((0, 0, -1.0)), pole=rest_pole)
+    for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 - 11 + o_, "lift"), (SHADE0 - 5 + o_, "mid"), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True),
+                   (SHADE1 + 15 + o_, "mid"), (SHADE1 + 24 + o_, "lift"), (SHADE1 + 30 + o_, False)):
+        if up_ == "lift": key_rest_up(r, "R", f, 0.16)
         elif up_ == "mid": H.key_hand("R", f, W_mid, d_, n_, pole=pole)
         elif up_: H.key_hand("R", f, W, d_, n_, pole=pole)
         else:
