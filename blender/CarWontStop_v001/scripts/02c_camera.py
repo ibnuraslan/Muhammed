@@ -74,9 +74,9 @@ WP = [
     (T("B6", 30), lambda f: P(0.0, 0.85, 1.34), lambda f: face(MARK, f).lerp(face(WIFE, f), 0.5), 24),
     (T("B6", 60), lambda f: P(0.0, 2.2, 1.55), lambda f: P(0.0, 0.0, 1.15), 24),
     (T("B6", 95), lambda f: P(1.5, 1.6, 1.9), lambda f: P(0.3, 0.0, 1.2), 24),
-    (T("B6", 130), lambda f: P(1.4, -0.5, 1.85), lambda f: wpt(0.0, Y_INT, 1.5, f), 40),
-    (T("B6", 200), lambda f: P(1.25, -0.35, 1.80), lambda f: wpt(0.0, Y_INT - 6, 1.5, f), 55),
-    (E6,       lambda f: P(1.2, -0.30, 1.78), lambda f: wpt(0.0, Y_INT - 6, 1.5, f), 60),
+    (T("B6", 130), lambda f: P(0.6, -4.0, 3.0), lambda f: P(0.0, 6.0, 0.8), 30),
+    (T("B6", 200), lambda f: P(0.4, -4.6, 2.7), lambda f: P(0.0, 14.0, 0.9), 32),
+    (E6,       lambda f: P(0.3, -4.8, 2.6), lambda f: P(0.0, 14.0, 0.9), 32),
     # ---- B7: off the roof and ahead of the car: it rushes at the lens, the camera swoops over and rides the hood while
     #          the countdown paint rushes under and the red lights grow
     (T("B7", 30), lambda f: P(1.6, 0.4, 3.2), lambda f: P(0.0, 0.6, 1.2), 26),
@@ -84,17 +84,20 @@ WP = [
     (T("B7", 120), lambda f: P(0.4, 6.0, 1.8), lambda f: P(0.0, 0.5, 1.1), 24),
     (T("B7", 150), lambda f: P(0.4, 3.2, 2.1), lambda f: P(0.0, 0.3, 1.15), 24),
     (T("B7", 170), lambda f: P(0.3, 2.4, 2.2), lambda f: P(0.0, 0.5, 1.30), 24),
-    (T("B7", 190), lambda f: P(0.0, 1.15, 1.62), lambda f: P(0.0, 14.0, 0.2), 24),
-    (E7,       lambda f: P(0.0, 1.2, 1.60), lambda f: P(0.0, 16.0, 0.2), 24),
+    (T("B7", 182), lambda f: P(0.15, 0.5, 2.35), lambda f: P(0.0, -0.6, 1.2), 24),
+    (T("B7", 196), lambda f: P(0.10, -1.75, 2.05), lambda f: P(0.0, 1.5, 1.0), 24),
+    (T("B7", 206), lambda f: P(-0.02, -1.60, 1.32), lambda f: P(-0.03, 4.0, 0.9), 22),
+    (T("B7", 218), lambda f: P(-0.02, -0.95, 1.33), lambda f: P(-0.04, 5.0, 0.8), 22),
+    (T("B7", 232), lambda f: P(-0.02, -0.48, 1.33), lambda f: P(-0.05, 6.0, 0.75), 22),
+    (E7,       lambda f: P(-0.02, -0.40, 1.32), lambda f: P(-0.05, 6.0, 0.75), 22),
     # ---- B8: turn and drop back through the windshield; the brother-in-law shouting; then forward over the heads
-    (T("B8", 20), lambda f: P(0.3, 1.4, 1.85), lambda f: P(1.6, 1.6, 1.2), 24),
-    (T("B8", 40), lambda f: P(0.2, 1.7, 1.85), lambda f: P(0.2, 0.1, 1.30), 24),
-    (T("B8", 62), lambda f: P(0.0, 1.1, 1.36), lambda f: P(0.0, -0.4, 1.14), 22),
+    (T("B8", 25), lambda f: P(0.0, 0.28, 1.33), lambda f: P(-0.05, 8.0, 0.8), 22),
+    (T("B8", 50), lambda f: P(0.0, 0.38, 1.34), lambda f: face(MARK, f), 24),
     (T("B8", 70), lambda f: P(0.0, 0.40, 1.34), lambda f: face(BRO, f).lerp(face(DAUG, f), 0.5), 24),
     (T("B8", 100), lambda f: P(0.05, -0.18, 1.41), lambda f: face(BRO, f), 26),
     (T("B8", 240), lambda f: P(0.10, -0.30, 1.39), lambda f: face(BRO, f), 28),
-    (T("B8", 300), lambda f: P(-0.02, -0.22, 1.36), lambda f: P(-0.25, 2.0, 0.85), 24),
-    (E8,       lambda f: P(-0.05, -0.12, 1.32), lambda f: P(-0.30, 2.0, 0.85), 24),
+    (T("B8", 300), lambda f: P(-0.08, -0.10, 1.37), lambda f: P(-0.40, 1.5, 0.72), 20),
+    (E8,       lambda f: P(-0.10, -0.08, 1.36), lambda f: P(-0.40, 1.5, 0.72), 20),
     # ---- B9: the daughter throws her hands onto the seats (terrified), Mark braced, then the rush at the red lights
     (T("B9", 40), lambda f: P(0.02, -0.20, 1.41), lambda f: face(DAUG, f), 24),
     (T("B9", 105), lambda f: P(0.04, -0.24, 1.41), lambda f: face(DAUG, f), 26),
@@ -178,7 +181,13 @@ def key_hidden(o, frames):
     for f in sorted(frames):
         if f - 1 not in frames: vis(o, f, False)
         if f + 1 not in frames: vis(o, f + 1, True)
-key_hidden(WS, hide_ws); key_hidden(RL, hide_rl)
+RW = O["Rear_window_UCB_GLASS_CLEAN_0"]
+def rw_side(p): return (p.z - 1.06) * (-1.08 + 1.79) - (p.y + 1.79) * (1.45 - 1.06)
+hide_rw = set()
+for f in range(2, FRAME_END + 1):
+    a_, b_ = POS[f - 1], POS[f]
+    if abs(b_.x) < 0.67 and -1.85 < b_.y < -1.0 and (rw_side(a_) > 0) != (rw_side(b_) > 0): hide_rw.update(range(f - 4, f + 4))
+key_hidden(WS, hide_ws); key_hidden(RL, hide_rl); key_hidden(RW, hide_rw); log("rear glass hidden", len(hide_rw))
 log("glass hidden ws", sorted(hide_ws)[:3], len(hide_ws), "rl", len(hide_rl))
 # the hard cut to black right after 'hold on' (exposure keyed constant)
 vs = sc.view_settings

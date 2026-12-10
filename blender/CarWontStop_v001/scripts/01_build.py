@@ -202,6 +202,12 @@ for o_ in [o for o in parts if o.name.startswith(("Interior_GEN4DR", "bottom_UCB
     ztop = 1.47 if o_.name.startswith("bottom") else 1.43
     kill = [v for v in bm_.verts if abs(v.co.x) < 0.22 and 0.12 < v.co.y < 0.66 and 1.10 < v.co.z < ztop]
     bmesh.ops.delete(bm_, geom=kill, context='VERTS'); bm_.to_mesh(o_.data); bm_.free(); print("MIRROR verts removed", o_.name, len(kill))
+# front headrests flattened onto the seat backs: the lens looks between the front seats at the faces (no headrest walls)
+for o_ in [o for o in parts if o.name.startswith("Seats_GEN4DR")]:
+    n_ = 0
+    for v in o_.data.vertices:
+        if v.co.y > -0.55 and v.co.z > 1.10: v.co.z = 1.10 + (v.co.z - 1.10) * 0.12; n_ += 1
+    print("HEADRESTS flattened", o_.name, n_)
 dash = [o for o in parts if "Dashboard" in o.name][0]; dash.name = "Dashboard"
 
 # ---- speedometer (generic dial texture) in the cluster behind the wheel, a needle keyed in stage B
@@ -583,6 +589,41 @@ for nm, g, ag, rc, hr, sk_, eb, ht, wt, mu, cl, ctint, hcol, stint in SPEC:
     for m in b_.data.materials: tint(m, stint)
     for c in r_.children:
         if c.type == 'MESH' and "suit" in c.name.lower(): c.name = nm + ".clothes"
+    if max(hcol) > 0.3:          # grey hair: the colour replaces most of the (dark) texture instead of multiplying it
+        for c in r_.children:
+            if c.type == 'MESH' and any(k in c.name.lower() for k in ("short", "eyebrow")):
+                for m in c.data.materials:
+                    for nd in m.node_tree.nodes:
+                        if nd.type == 'MIX' and nd.blend_type == 'MULTIPLY': nd.blend_type = 'MIX'; nd.inputs['Factor'].default_value = 0.82
+    if nm == "Bro":              # reading glasses (thin dark frames, no lenses) on the head bone
+        bpy.context.view_layer.update()
+        rb = r_.data.bones; Mw = r_.matrix_world
+        eL = Mw @ rb["eye.L"].head_local; eR = Mw @ rb["eye.R"].head_local; hh = Mw @ rb["head"].head_local
+        mid = (eL + eR) / 2; fwd = mid - hh; fwd.z = 0; fwd.normalize()
+        sidev = (eL - eR); sidev.z = 0; sidev.normalize()
+        parts_g = []
+        for e_ in (eL, eR):
+            c_ = e_ + fwd * 0.026
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.019, minor_radius=0.0021, major_segments=28, minor_segments=6, location=c_)
+            t_ = bpy.context.active_object; t_.rotation_mode = 'QUATERNION'; t_.rotation_quaternion = fwd.to_track_quat('Z', 'Y')
+            t_.scale = (1.15, 0.85, 1.0); parts_g.append(t_)
+        def rod(p0, p1, r=0.0018):
+            d_ = p1 - p0; bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=r, depth=d_.length, location=(p0 + p1) / 2)
+            o_ = bpy.context.active_object; o_.rotation_mode = 'QUATERNION'; o_.rotation_quaternion = d_.to_track_quat('Z', 'Y'); parts_g.append(o_)
+        cL = eL + fwd * 0.026; cR = eR + fwd * 0.026
+        sgn = 1 if (cL - cR).dot(sidev) > 0 else -1
+        rod(cL - sidev * sgn * 0.021, cR + sidev * sgn * 0.021)
+        for c_, sd in ((cL, sidev * sgn), (cR, -sidev * sgn)):
+            p0 = c_ + sd * 0.022; rod(p0, p0 - fwd * 0.10 + Vector((0, 0, -0.008)))
+        bpy.ops.object.select_all(action='DESELECT')
+        for o_ in parts_g: o_.select_set(True)
+        bpy.context.view_layer.objects.active = parts_g[0]; bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+        bpy.ops.object.join(); gl = bpy.context.active_object; gl.name = nm + ".glasses"
+        gm = bpy.data.materials.new("M_Glasses"); gm.use_nodes = True
+        bs = gm.node_tree.nodes["Principled BSDF"]; bs.inputs["Base Color"].default_value = (0.02, 0.02, 0.025, 1); bs.inputs["Roughness"].default_value = 0.25
+        bs.inputs["Metallic"].default_value = 0.6; gl.data.materials.append(gm)
+        Mg = gl.matrix_world.copy(); gl.parent = r_; gl.parent_type = 'BONE'; gl.parent_bone = "head"
+        bpy.context.view_layer.update(); gl.matrix_world = Mg; to_col(gl, C_CHAR); print("GLASSES", gl.name, tuple(round(x, 3) for x in mid))
 eye_group_fix()
 EG = bpy.data.node_groups.get("EnhancedEye")
 for n in (EG.nodes if EG else []):
