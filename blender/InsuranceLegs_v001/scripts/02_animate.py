@@ -43,6 +43,14 @@ HR, HD, HA = Human(CR), Human(CD), Human(CA)
 HUM = {"Rick": HR, "Doc": HD, "Agent": HA}
 exec(open(HERE + "/lib_story.py").read())
 for r in (RK, DR, AG): head_signs(r)     # solved once on the standing rest pose
+# face/lid nudge directions are cached per rig: solve them all NOW on the standing rest pose (Rick's were first solved
+# while lying on the gurney, which mirrored his lids: his 'blinks' widened the eyes)
+CALF = -300
+for r in (RK, DR, AG):
+    fs(CALF)
+    key_face(r, CALF, smile=0.5, jaw=0.5, brow=0.5, squint=0.5); key_face(r, CALF, smile=-0.5, jaw=0.0, brow=-0.5, squint=0.0)
+    for s_ in "LR": nudge_q(r, "orbicularis03." + s_, Vector((0, 0, -1)), 26)
+    clear_keys_at(r, CALF)
 
 # ---- calibrated wrap grips (from EscapeArtist v011, director-approved)
 def wrap_axis_rel(rig, s, grip_local, axis_local=Vector((1, 0, 0)), fwd_local=None):
@@ -589,7 +597,7 @@ for f in range(JUMP_DREAM, DREAM1 + 1, 6):
                     pole=sh + Vector((0.5 * sx, -0.1, -0.3)))
 for f, pitch in ((JUMP_DREAM, 0), (2060, -22), (2120, -15), (2180, -25), (2240, -18), (DREAM1, -10)):
     key_head(CR, f, 10 * math.sin(f / 20.0), pitch)
-for f, sm, jw in ((JUMP_DREAM, 0.9, 0.05), (2060, 1.0, 0.18), (2120, 1.0, 0.12), (2180, 1.0, 0.2), (2250, 1.0, 0.15)):
+for f, sm, jw in ((JUMP_DREAM, 0.9, 0.03), (2060, 1.0, 0.08), (2120, 1.0, 0.05), (2180, 1.0, 0.09), (2250, 1.0, 0.06)):
     key_face(RK, f, smile=sm, jaw=jw, brow=0.8, squint=0.3)
 blinks(RK, [2100, 2200])
 # the lap blanket: built on the seated pose (thighs to the knees), rides the wheelchair

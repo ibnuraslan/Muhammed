@@ -484,13 +484,16 @@ for k in range(14):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(random.uniform(27.5, 34.5), random.uniform(-10, 25), 0.0))
     o = bpy.context.active_object; o.name = "Slush%d" % k; o.scale = (random.uniform(0.4, 1.2), random.uniform(0.6, 2.0), 0.05)
     o.data.materials.append(M_SLUSH); bpy.ops.object.shade_smooth(); to_col(o, C_SCAN)
-o = box("Scan_outerwall", (0.3, 60, 9.0), (WX0 + 0.25, 0, 4.5), mat("hosp_ext", (0.85, 0.45, 0.25), rough=0.6), bevel=0)
+o = box("Scan_outerwall", (0.3, 60, 9.0), (WX0 + 0.25, 0, 4.5), mat("hosp_ext", (0.93, 0.78, 0.6), rough=0.6), bevel=0)
 bm = bmesh.new(); bm.from_mesh(o.data); bm.free()
 # cut the window hole through the outer wall: rebuild it as 4 pieces instead
 bpy.data.objects.remove(o)
 for nm, sz, lc in (("S", (0.3, 29.3, 9.0), (WX0 + 0.25, 0.7 - 14.65, 4.5)), ("N", (0.3, 27.7, 9.0), (WX0 + 0.25, 2.3 + 13.85, 4.5)),
                    ("Lo", (0.3, 1.6, 0.95), (WX0 + 0.25, 1.5, 0.475)), ("Hi", (0.3, 1.6, 6.75), (WX0 + 0.25, 1.5, 2.25 + 3.375))):
-    o = box("Hosp_ext" + nm, sz, lc, mat("hosp_ext", (0.85, 0.45, 0.25), rough=0.6), bevel=0); to_col(o, C_SCAN)
+    o = box("Hosp_ext" + nm, sz, lc, mat("hosp_ext", (0.93, 0.78, 0.6), rough=0.6), bevel=0); to_col(o, C_SCAN)
+for k, yy in enumerate([y_ for y_ in range(-24, 28, 3) if not (-0.5 < y_ < 3.5)]):     # lit windows on the scan building facade
+    for zz in (1.7, 4.4, 7.0):
+        o = box("Hosp_win%02d_%d" % (k, int(zz)), (0.05, 1.3, 1.0), (WX0 + 0.42, yy, zz), mat("hosp_win", (0.95, 0.85, 0.6), emit=((1.0, 0.85, 0.55), 1.5)), bevel=0); to_col(o, C_SCAN)
 light("L_street_sun", 'SUN', (30, 0, 20), 0.0, (1.0, 0.93, 0.82), rot=(math.radians(50), 0, math.radians(-70)), coll=C_SCAN)
 # thermometer on a post at (27, 1.0): dial faces -x (toward the window)
 THX, THY, THZ = 26.0, 1.0, 2.05
