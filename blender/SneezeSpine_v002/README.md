@@ -1,6 +1,6 @@
 # SneezeSpine_v002: C12 "One Sneeze Left Her Unable To Move" (batch 3, built from scratch)
 
-**Status: READY** (signed off by the director on v002 211ec53, md5 7a7f87b157900e19526d6e263264e022; render check PASS below).
+**Status: SUPERSEDED: textures swapped, do not render** (use SneezeSpine_v003).
 - Deliverable: `SneezeSpine_v002_60fps.blend` (31 MB, everything packed, client VO packed as the "VO" strip at frame 1).
 - Preview (the packed file, 270x480 every 5th frame, VO + SFX bed): `review/preview.mp4`.
 
