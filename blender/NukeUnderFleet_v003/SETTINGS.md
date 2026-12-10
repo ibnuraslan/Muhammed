@@ -10,7 +10,7 @@
 | Camera | One camera, `CAM_Film`: one continuous move, no cuts, no markers |
 | Samples | 10 adaptive (noise threshold 0.12, min 4), OpenImageDenoise, persistent data on |
 | Light paths | Max bounces 3, diffuse 1, glossy 1, transmission 2, transparent 12 |
-| Motion blur | On, shutter 0.25 (switched off on the FX cloud instances for render time) |
+| Motion blur | Off in the delivered file (keeps every frame within the 120 s budget) |
 | Colour | AgX, look "Punchy" |
 | Output | PNG sequence, written to `//render/NukeUnderFleet_v003_####.png` |
 | Audio | `NukeUnderFleet_v003_VO.mp3` is packed as a sound strip from frame 1. Add the mp3 at frame 1 when you encode at 60 fps. Optional sound-effects bed: `review/vo_sfx_mix.wav` (VO + SFX, same length). |

@@ -56,7 +56,7 @@ Run on the exact delivered file, `NukeUnderFleet_v003_60fps.blend` (52 MB), open
   - AgX Punchy
   - Cycles 10 adaptive samples (threshold 0.12), OIDN
   - bounces 3/1/1/2, transparent 12; persistent data on
-  - motion blur on, except the FX cloud instances
+  - motion blur off (render budget)
 - **Test frames** at full resolution with the file's own settings on a 4-core CPU with no GPU. All are within the 120 s budget, and none is black, empty or pink:
 
 | Frame | Shot | Time |

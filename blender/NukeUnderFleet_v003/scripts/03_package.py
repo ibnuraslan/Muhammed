@@ -28,13 +28,26 @@ cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 sc.render.use_persistent_data = True
-first = {}
+# de-duplicate ONLY byte-identical images (key = pixel-data hash, never the base name: GLB textures such as Image_0 share
+# names across models, and a name-keyed merge would silently swap textures)
+import hashlib, numpy as np
+def _phash(im):
+    try:
+        a_ = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(a_)
+        return hashlib.md5(a_.tobytes()).hexdigest()
+    except Exception:
+        return None
+first = {}; merged = 0
 for im in list(bpy.data.images):
-    key = re.sub(r"\.\d{3}$", "", im.name)
-    if key in first and im.size[:] == first[key].size[:]:
-        im.user_remap(first[key]); bpy.data.images.remove(im)
+    if im.size[0] == 0: continue
+    h_ = _phash(im)
+    if h_ is None: continue
+    key = (tuple(im.size), h_)
+    if key in first:
+        im.user_remap(first[key]); bpy.data.images.remove(im); merged += 1
     else:
-        first.setdefault(key, im)
+        first[key] = im
+print("DEDUP identical images merged:", merged)
 KEEP2K = ("young_", "sailor_tee", "DaKrasFilms", "kloofendal")
 for im in bpy.data.images:
     if im.size[0] == 0: continue
