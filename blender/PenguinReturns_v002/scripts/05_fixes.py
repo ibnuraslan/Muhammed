@@ -368,7 +368,7 @@ hold(1032, 1067, 1031)
 # --- B7 reunion, head cut and crotch read (1234-1290) -> a wider two-shot from a little higher
 # reunion 1165-1290: one side-on two-shot (see side_shot below)
 # --- B8: the penguin walks back into the sea (1291-1365) -> his face watching it go; cut under water at 1366
-face_shot(1291, 1365, dist=1.35, side=0.5, dz=0.04, lens=42, push=0.25)
+face_shot(1278, 1365, dist=1.35, side=0.5, dz=0.04, lens=42, push=0.25)
 # --- B10: the breach (1662-1691) -> on him kneeling, waiting; cut to the penguin on the sand at 1692
 face_shot(1662, 1691, dist=1.0, side=0.35, dz=0.06, lens=55, push=0.10, prefer=-1)
 
@@ -404,7 +404,7 @@ def side_shot(a, b, pitch=-8, lens=34, margin=0.80, dmin=1.6):
     fw = best[0]
     fit_shot(a, b, man_peng_pts, math.degrees(math.atan2(fw.x, fw.y)), pitch, lens=lens, margin=margin, dmin=dmin)
 side_shot(640, 665); side_shot(1736, 1800, pitch=-6)
-side_shot(738, 764, pitch=-5); side_shot(1165, 1290, pitch=-6)
+side_shot(738, 764, pitch=-5); side_shot(1165, 1277, pitch=-6)
 def feed_pts(f):
     fs(f); return [wb(MAN, "head", True) + UP * 0.05, wb(MAN, "head"), wb(PENG, "head", True) + UP * 0.03, wb(PENG, "beak", True),
                    O["Sardine"].matrix_world.translation, wb(MAN, "wrist.L")]
