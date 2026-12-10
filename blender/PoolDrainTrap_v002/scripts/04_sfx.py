@@ -40,7 +40,7 @@ def bubbles(dur, rate, gain, lowpass=3000, size=1.0):
     n = int(dur * SR); x = np.zeros(n)
     for _ in range(int(dur * rate)):
         i = rng.integers(0, max(1, n - 4000)); b = bubble(rng.uniform(380, 1300) / size, rng.uniform(0.03, 0.09) * size)
-        x[i:i + len(b)] += b * rng.uniform(0.3, 1.0)
+        m = min(len(b), n - i); x[i:i + m] += b[:m] * rng.uniform(0.3, 1.0)
     x *= np.minimum(1, np.linspace(0, dur, n) / 0.05) * np.minimum(1, (dur - np.linspace(0, dur, n)) / (dur * 0.6))
     return lp_fast(x, lowpass) * gain
 def splash(dur=0.7, big=1.0):
