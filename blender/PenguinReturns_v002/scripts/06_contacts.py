@@ -55,9 +55,13 @@ def deepest(f):
                 if co is None: continue
                 sd = d if (p - co).dot(nrm) >= 0 else -d
                 if nrm.z > 0.5: nrm = Vector((0, 0, 1))
-                if n == "Basin" and sd < 0:
-                    rad = p - O["Basin"].matrix_world.translation; rad.z = 0
-                    nrm = rad.normalized()                      # thin solidified wall: out is radially outward
+                if n == "Basin" and sd < 0 and abs(nrm.z) < 0.5:
+                    # thin solidified wall: move toward the side of the wall the wrist is on (inside or outside the basin)
+                    c_ = O["Basin"].matrix_world.translation; rad = p - c_; rad.z = 0
+                    wr = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head - c_; wr.z = 0
+                    nrm = rad.normalized() if wr.length > rad.length else -rad.normalized()
+                elif n == "Basin" and sd < 0:
+                    nrm = Vector((0, 0, 1))                     # the floor: up
                 if sd < best[0]: best = (sd, nrm.copy(), n)
         res[s] = best
     return res
