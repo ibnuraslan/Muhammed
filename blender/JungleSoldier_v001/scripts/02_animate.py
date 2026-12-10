@@ -355,11 +355,12 @@ for s in "LR": hang_hand(SC_, s, 1575, bend=0.3)
 RUN = [(1585, (S5.x, S5.y + 0.05)), (1615, (-1.0, 2.2)), (1650, (-0.5, 4.2)), (1690, (S6.x + 0.15, S6.y - 0.95))]
 path_walk(HS_, SC_, RUN, 1585, 1690, end_yaw=-170.0, stride=0.95, lift=0.10, crouch_=0.12, lean=16)
 # he spins round and presses his back to the trunk
-stand(HS_, SC_, 1705, S6 + Vector((0.08, -0.55, 0)), -80.0, flex=-2)
-stand(HS_, SC_, 1720, S6, Y6, flex=-6)
+stand(HS_, SC_, 1712, S6 + Vector((0.08, -0.50, 0)), -90.0, flex=-2)
+stand(HS_, SC_, 1728, S6 + Vector((0.04, -0.25, 0)), -40.0, flex=-4)
+stand(HS_, SC_, 1742, S6, Y6, flex=-6)
 for f in range(1740, 1969, 38):
-    dz_ = -0.22 if 1780 <= f <= 1860 else 0.0          # he slides down the trunk, pressed flat, then back up
-    stand(HS_, SC_, f, S6 + Vector((0.01 * math.sin(f / 23), 0, dz_)), Y6 + 6 * math.sin(f / 41), flex=-6 + 1.5 * math.sin(f / 17))
+    dz_ = -0.20 if 1780 <= f <= 1860 else 0.0          # he slides down the trunk, pressed flat, then back up (feet stay planted)
+    stand(HS_, SC_, f, S6 + Vector((0.01 * math.sin(f / 23), 0, 0)), Y6 + 6 * math.sin(f / 41), flex=-6 + 1.5 * math.sin(f / 17), dz=dz_)
 for f in (1705, 1720, 1800, 1880, 1968):
     for s in "LR": hang_hand(SC_, s, f, bend=0.15, out=0.06, swing=-0.08, pose="flat_palm" if f > 1705 else "relaxed")
 for f, t in ((1600, (8, 12, 26)), (1650, (14, 2, 26)), (1720, (2, -6, 14)), (1745, (-10, -4, 16)), (1770, (8, -6, 18)), (1795, (-6, -8, 12)), (1820, (10, -5, 20)), (1850, (-8, -6, 18)), (1880, (4, -8, 24)), (1920, (2, -8, 30)), (1968, (0, -6, 30))):
@@ -412,6 +413,8 @@ RIFLE.rotation_mode = 'QUATERNION'
 COM_START = Vector((9.5, -2.6, 0)); C9 = Vector((2.20, 1.0, 0))
 WALKC = [(2330, (COM_START.x, COM_START.y)), (2420, (6.0, -1.4)), (2520, (C9.x, C9.y))]
 HC_.key_root(1, Vector((COM_START.x, COM_START.y, HC_.root_head.z - 0.015)), yaw=60)
+for o_ in [COM] + list(COM.children):
+    vis(o_, 1, False); vis(o_, 2299, False); vis(o_, 2300, True)
 stand(HC_, CC_, 2320, COM_START, 60.0)
 pc_, ycf = path_walk(HC_, CC_, WALKC, 2330, 2520, end_yaw=-90.0, stride=0.66, lean=4)
 stand(HC_, CC_, 2540, C9, -90.0, flex=2)

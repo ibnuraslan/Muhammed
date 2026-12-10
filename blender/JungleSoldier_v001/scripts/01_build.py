@@ -514,7 +514,7 @@ def leaflet_rain():
     # two populations by index: 0..2999 drop from the plane's door (t0 in -1..3.2 s), the rest rain from above the canopy
     idx = node("GeometryNodeInputIndex").outputs[0]
     is_plane = math_('LESS_THAN', idx, 3000.0)
-    t0p = rnd(-1.0, 3.2, 3); t0r = rnd(-9.0, 16.0, 4)
+    t0p = rnd(-1.0, 3.2, 3); t0r = math_('ADD', math_('MULTIPLY', rnd(-9.0, 16.0, 4), math_('SUBTRACT', 1.0, math_('GREATER_THAN', idx, 6999.5))), math_('MULTIPLY', rnd(-9.0, 3.0, 33), math_('GREATER_THAN', idx, 6999.5)))
     t0 = node("ShaderNodeMix", data_type='FLOAT'); Lk(is_plane, t0.inputs[0]); Lk(t0r, t0.inputs[2]); Lk(t0p, t0.inputs[3])
     t0 = t0.outputs[0]
     dt = math_('MAXIMUM', math_('SUBTRACT', T, t0), 0.0)
@@ -564,7 +564,7 @@ def leaflet_rain():
     psep = node("ShaderNodeSeparateXYZ"); Lk(node("GeometryNodeInputPosition").outputs[0], psep.inputs[0])
     ddx = math_('SUBTRACT', psep.outputs[0], ssep.outputs[0]); ddy = math_('SUBTRACT', psep.outputs[1], ssep.outputs[1])
     r2 = math_('ADD', math_('MULTIPLY', ddx, ddx), math_('MULTIPLY', ddy, ddy))
-    inside = math_('MULTIPLY', math_('LESS_THAN', r2, 0.30), math_('LESS_THAN', psep.outputs[2], 2.1))
+    inside = math_('MULTIPLY', math_('LESS_THAN', r2, 0.81), math_('LESS_THAN', psep.outputs[2], 2.3))
     inside = math_('MULTIPLY', inside, math_('GREATER_THAN', psep.outputs[2], 0.06))
     dele = node("GeometryNodeDeleteGeometry"); Lk(setp.outputs[0], dele.inputs["Geometry"]); Lk(inside, dele.inputs["Selection"])
     inst = node("GeometryNodeInstanceOnPoints"); Lk(dele.outputs[0], inst.inputs["Points"]); Lk(oi.outputs["Geometry"], inst.inputs["Instance"])
