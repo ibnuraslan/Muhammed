@@ -1,0 +1,50 @@
+[
+ {
+  "beat": "B1",
+  "frame": 7,
+  "first_words": "To film the spider",
+  "frame_blocking": 19
+ },
+ {
+  "beat": "B2",
+  "frame": 165,
+  "first_words": "they first placed a special pattern",
+  "frame_blocking": 219
+ },
+ {
+  "beat": "B3",
+  "frame": 455,
+  "first_words": "Then the spider was moved",
+  "frame_blocking": 644
+ },
+ {
+  "beat": "B4",
+  "frame": 657,
+  "first_words": "A handler climbed above the set",
+  "frame_blocking": 919
+ },
+ {
+  "beat": "B5",
+  "frame": 895,
+  "first_words": "and carefully tapped it",
+  "frame_blocking": 1244
+ },
+ {
+  "beat": "B6",
+  "frame": 1166,
+  "first_words": "But the actual bite wasn't real",
+  "frame_blocking": 1569
+ },
+ {
+  "beat": "B7",
+  "frame": 1299,
+  "first_words": "Once they had the live-action footage",
+  "frame_blocking": 1719
+ },
+ {
+  "beat": "B8",
+  "frame": 1619,
+  "first_words": "So the famous moment",
+  "frame_blocking": 2094
+ }
+]
