@@ -38,6 +38,16 @@ def classify(r, body, dg):
     ev.to_mesh_clear()
     return probe, arm
 dg0 = bpy.context.evaluated_depsgraph_get()
+SLEEVE = {}      # outfit faces dominated by arm bones (a cuff covering the wrist is cloth over the hand, not a surface contact)
+for r in rigs:
+    bones = set(b.name for b in r.data.bones)
+    for c in [m for m in meshes_of(r) if "casualsuit" in m.name or "shirt" in m.name.lower()]:
+        gname = {i: g.name for i, g in enumerate(c.vertex_groups) if g.name in bones}
+        ev = c.evaluated_get(dg0); me = ev.to_mesh(); drop = set()
+        for v in me.vertices:
+            ws = [(g.weight, gname[g.group]) for g in v.groups if g.group in gname]
+            if ws and any(k in max(ws)[1].lower() for k in ARMG): drop.add(v.index)
+        ev.to_mesh_clear(); SLEEVE[c.name] = drop
 for r in rigs:
     ms = meshes_of(r)
     body = next(m for m in ms if m.name.endswith(".body"))
@@ -70,7 +80,7 @@ for f in range(F0, F1 + 1):
         probes = [mw @ me.vertices[i].co for i in pidx]
         ev.to_mesh_clear()
         targets = [("self_body", bvh_world(body, dg, drop=aidx))]
-        targets += [("clothes:" + c.name, bvh_world(c, dg)) for c in clothes]
+        targets += [("clothes:" + c.name, bvh_world(c, dg, drop=SLEEVE.get(c.name))) for c in clothes]   # own sleeves/cuffs excluded
         near = [o for o in hats + props if not o.hide_render and (o.matrix_world.translation - hand_c).length < 30]
         targets += [("prop:" + o.name, bvh_world(o, dg)) for o in near]
         for tname, bvh in targets:

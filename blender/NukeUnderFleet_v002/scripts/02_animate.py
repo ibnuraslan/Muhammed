@@ -5,6 +5,7 @@ Blocked at 2.4 words/s from 0.3 s (frame = 1 + round(t*60)) until the client VO 
 first frame, so the VO retime moves every event with its words. Everything is keyed (no Scene Time, no particles)."""
 import bpy, bmesh, sys, math, random, json, os
 from mathutils import Vector, Matrix, Quaternion, Euler
+from mathutils.bvhtree import BVHTree
 PIPE = "/home/user/Muhammed/blender/pipeline"
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(PIPE + "/anim_lib.py").read())
@@ -210,6 +211,8 @@ for f_, sc_, hd in ((1, 0.02, True), (BOARD - 1, 0.02, True), (BOARD, 0.02, Fals
                      (B[4] - 40, 1.0, False), (B[4] - 12, 0.02, False), (B[4] - 11, 0.02, True)):
     WK.scale = (sc_, sc_ ** 0.5, 1.0); WK.hide_render = hd; WK.hide_viewport = hd
     WK.keyframe_insert("scale", frame=f_); WK.keyframe_insert("hide_render", frame=f_); WK.keyframe_insert("hide_viewport", frame=f_)
+HAND_FW, HAND_SIDE, HAND_Z = 0.30, 1.25, 0.52      # first guess (keyed below, then replaced by the surface-placed palms)
+PALM_FW, PALM_SIDE, PALM_SKIN = 0.20, 0.10, 0.012
 SEATS = {"Sailor1": (1.4, 0.0, 100.0), "Sailor2": (-0.2, 0.0, 100.0), "Sailor3": (-1.8, 0.0, 100.0)}
 for r in SAILORS:
     cn = r.constraints.new('CHILD_OF'); cn.target = WB; cn.name = "InBoat"
@@ -232,7 +235,7 @@ for r in SAILORS:
             fp = seat + fw * 0.48 + side
             H.key_foot(s, f, Vector((fp.x, fp.y)), yw, lift=-0.05)
             # seated: hands resting on the thighs, palms down, elbows soft and pointing back-out
-            hp = seat + fw * 0.30 + side * 1.25 + Vector((0, 0, 0.52))
+            hp = seat + fw * HAND_FW + side * HAND_SIDE + Vector((0, 0, HAND_Z))     # palm down ON the thigh (finger scan: no sinking into the bench)
             H.key_hand(s, f, hp, fw, Vector((0, 0, -1.0)), pole=seat + side * 3.0 - fw * 0.4 + Vector((0, 0, 0.7)))
 
 # the crew's reaction in the boat: wide eyes (brows up), jaws dropping, as the column goes up
@@ -242,21 +245,78 @@ for r in SAILORS:
     key_face(r, B[4] + 100, brow=0.85, jaw=0.35)
     key_face(r, B[5], brow=0.6, jaw=0.2)
 
+# relaxed hands beside the thighs, as before, but every hand is measured (director's finger scan: no finger may sink into the
+# bench, the clothes or the body): its wrist target is raised in 4 mm steps until its evaluated vertices clear the boat by
+# >= 0.5 mm and the body / outfit (arms and sleeves excluded) by >= -2.5 mm (inside the 3 mm tolerance); that target is keyed
+# at every seated frame
+REF = B[4] + 70
+HANDG_ = ("finger", "thumb", "metacarpal", "hand", "palm"); ARMG_ = HANDG_ + ("wrist", "lowerarm", "upperarm", "clavicle", "shoulder")
+def dom_groups(r, ob, dg_):
+    bones = set(b.name for b in r.data.bones); gname = {i: g.name for i, g in enumerate(ob.vertex_groups) if g.name in bones}
+    ev = ob.evaluated_get(dg_); me_ = ev.to_mesh(); out = []
+    for v in me_.vertices:
+        ws = [(g.weight, gname[g.group]) for g in v.groups if g.group in gname]; out.append(max(ws)[1].lower() if ws else "")
+    ev.to_mesh_clear(); return out
+def bvh_of(ob, dg_, drop=None):
+    ev = ob.evaluated_get(dg_); me_ = ev.to_mesh(); mw_ = ob.matrix_world
+    vs = [mw_ @ v.co for v in me_.vertices]; ps = [tuple(p.vertices) for p in me_.polygons if drop is None or not any(i in drop for i in p.vertices)]
+    ev.to_mesh_clear(); return BVHTree.FromPolygons(vs, ps)
+sc.frame_set(REF); dg_ = bpy.context.evaluated_depsgraph_get()
+HAND_KEYS = {}
+for r in SAILORS:
+    H = HUM[r.name]; sx, sy, yw = SEATS[r.name]
+    seat = Vector((sx, sy, 0.0)); fw = Vector((math.cos(R_(yw - 90)), math.sin(R_(yw - 90)), 0)); sideL = Vector((-fw.y, fw.x, 0))
+    body = bpy.data.objects[r.name + ".body"]; suit = next(o for o in bpy.data.objects if o.name.startswith(r.name + ".") and "casualsuit" in o.name)
+    bdom = dom_groups(r, body, dg_); sdom = dom_groups(r, suit, dg_)
+    arm_b = set(i for i, n in enumerate(bdom) if any(k in n for k in ARMG_)); arm_s = set(i for i, n in enumerate(sdom) if any(k in n for k in ARMG_))
+    SOFT = [bvh_of(body, dg_, arm_b), bvh_of(suit, dg_, arm_s)]; HARD = bvh_of(WB, dg_)
+    for s_, so in (("L", 0.13), ("R", -0.13)):
+        side = sideL * so
+        probes = [i for i, n in enumerate(bdom) if n.endswith("." + s_.lower()) and any(k in n for k in HANDG_)]
+        pole = seat + side * 3.0 - fw * 0.4 + Vector((0, 0, 0.7))
+        def clearance(lift):
+            hp = seat + fw * 0.30 + side * 1.25 + Vector((0, 0, 0.52 + lift))
+            H.key_hand(s_, REF, hp, fw, Vector((0, 0, -1.0)), pole=pole)
+            sc.frame_set(REF - 1); sc.frame_set(REF); dg2 = bpy.context.evaluated_depsgraph_get()
+            ev = body.evaluated_get(dg2); me_ = ev.to_mesh(); mw_ = body.matrix_world; soft = hard = 9.0
+            for i in probes:
+                p = mw_ @ me_.vertices[i].co
+                for t in SOFT:
+                    loc, nrm, _, _ = t.find_nearest(p, 0.3)
+                    if loc is not None: soft = min(soft, (p - loc).dot(nrm))
+                loc, nrm, _, _ = HARD.find_nearest(p, 0.3)
+                if loc is not None: hard = min(hard, (p - loc).dot(nrm))
+            ev.to_mesh_clear(); return soft, hard
+        lift = 0.0
+        for k in range(60):
+            soft, hard = clearance(lift)
+            if soft >= -0.0025 and hard >= 0.0005: break
+            lift += 0.004
+        pb = r.pose.bones["IK_hand." + s_]; HAND_KEYS[(r.name, s_)] = (pb.location.copy(), pb.rotation_quaternion.copy())
+        for f in (BOARD, END):
+            H.key_hand(s_, f, seat + fw * 0.30 + side * 1.25 + Vector((0, 0, 0.52 + lift)), fw, Vector((0, 0, -1.0)), pole=pole)
+        log("HAND", r.name, s_, "lift %.3f m: body/outfit %.1f mm, boat %.1f mm" % (lift, soft * 1000, hard * 1000))
+def key_rest_hand(r, s_, f):
+    pb = r.pose.bones["IK_hand." + s_]; pb.location, pb.rotation_quaternion = HAND_KEYS[(r.name, s_)]
+    pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
+
 SHADE0, SHADE1 = B[6] + 205, B[6] + 285          # around the surge reaching the carrier
 for i_, r in enumerate(SAILORS):
     H = HUM[r.name]; sx, sy, yw = SEATS[r.name]
     seat = Vector((sx, sy, 0.0)); fw = Vector((math.cos(R_(yw - 90)), math.sin(R_(yw - 90)), 0))
     sideL = Vector((-fw.y, fw.x, 0)); sideR = -sideL
-    rest_hp = seat + fw * 0.30 + sideR * 0.13 * 1.25 + Vector((0, 0, 0.52))
+    rest_hp = seat + fw * HAND_FW + sideR * 0.13 * HAND_SIDE + Vector((0, 0, HAND_Z))
     rest_pole = seat + sideR * 0.13 * 3.0 - fw * 0.4 + Vector((0, 0, 0.7))
     sc.frame_set(SHADE0 + 10); pb = r.pose.bones["head"]; hc = (pb.head + pb.tail) / 2
-    W = hc + fw * 0.17 + Vector((0, 0, 0.09)) + sideR * 0.09
+    W = hc + fw * 0.21 + Vector((0, 0, 0.06)) + sideR * 0.09      # in front of the brow, clear of the hat brim
     d_ = (sideL + fw * 0.35).normalized(); n_ = Vector((0, 0, -1.0))
     pole = hc + sideR * 0.55 - Vector((0, 0, 0.30)) + fw * 0.10
     o_ = (i_ - 1) * 4
     for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True), (SHADE1 + 30 + o_, False)):
         if up_: H.key_hand("R", f, W, d_, n_, pole=pole)
-        else: H.key_hand("R", f, rest_hp, fw, Vector((0, 0, -1.0)), pole=rest_pole)
+        else:
+            H.key_hand("R", f, rest_hp, fw, Vector((0, 0, -1.0)), pole=rest_pole)    # keys the elbow pole back to rest
+            key_rest_hand(r, "R", f)                                               # then the surface-placed palm
     key_face(r, SHADE0 - 10, brow=0.6, jaw=0.2)
     key_face(r, SHADE0 + 8, brow=-0.5, jaw=0.15, squint=0.7)
     key_face(r, SHADE1, brow=-0.4, jaw=0.15, squint=0.6)
