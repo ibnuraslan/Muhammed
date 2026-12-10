@@ -169,12 +169,12 @@ rx = (max(v.x for v in band) - min(v.x for v in band)) / 2 + 0.004; ry = (max(v.
 htop = max(v.z for v in hv); z0 = ezz + 0.035
 print("KEPI base", round(cx, 3), round(cy, 3), round(rx, 3), round(ry, 3), "hair top", round(htop, 3))
 bmk = bmesh.new(); N = 48; rings = []
-for j, (u, sc_, fwd, dz) in enumerate(((0.0, 1.00, 0.0, 0.0), (0.25, 1.00, 0.0, 0.0), (0.6, 0.96, -0.016, 0.0), (1.0, 0.90, -0.034, 0.0))):
-    z = z0 + u * (htop - z0 + 0.012)
+for j, (u, sc_, fwd, dz) in enumerate(((0.0, 1.00, 0.0, 0.0), (0.25, 1.00, 0.0, 0.0), (0.6, 0.95, -0.014, 0.0), (1.0, 0.86, -0.030, 0.0))):
+    z = z0 + u * 0.080
     ring = []
     for i in range(N):
         a_ = 2 * math.pi * i / N; x = math.sin(a_); y = -math.cos(a_)           # y<0 = front
-        zt = z + (0.0 if u < 0.99 else -0.040 * (-y + 1) / 2)                      # the top slopes down to the front
+        zt = z + (0.0 if u < 0.99 else -0.032 * (-y + 1) / 2)                      # the top slopes down to the front
         ring.append(bmk.verts.new((cx + rx * sc_ * x, cy + ry * sc_ * y + fwd, zt)))
     rings.append(ring)
 for j in range(len(rings) - 1):
@@ -204,6 +204,10 @@ bpy.context.view_layer.objects.active = KEPI; bpy.ops.object.join(); KEPI = bpy.
 ck = KEPI.constraints.new('CHILD_OF'); ck.target = SOL; ck.subtarget = "head"
 bpy.context.view_layer.update(); ck.inverse_matrix = (SOL.matrix_world @ SOL.pose.bones["head"].matrix).inverted()
 to_col(KEPI, C_CHAR)
+# the hair under the cap is masked while he wears it (the old man has his full hair; stage B keys the mask off)
+hvg = hair_.vertex_groups.new(name="under_kepi")
+hvg.add([v.index for v in hair_.data.vertices if (hair_.matrix_world @ v.co).z > z0 + 0.012], 1.0, 'REPLACE')
+hm = hair_.modifiers.new("kepi_mask", 'MASK'); hm.vertex_group = "under_kepi"; hm.invert_vertex_group = True
 
 # ---- bruises on the soldier's skin (a colour attribute painted from the eye positions; plum, clean, no wound)
 me = SB.data
@@ -416,7 +420,33 @@ EYE_R = eyeball("XR_EyeR", -0.032); EYE_L = eyeball("XR_EyeL", 0.032)
 for e_ in (EYE_R, EYE_L): e_.location.y = -0.050; e_.location.z = 0.040
 # island root: everything parented to one empty so the skull can recoil (stage B keys XR_Root)
 XR = bpy.data.objects.new("XR_Root", None); C_XRAY.objects.link(XR); XR.location = (XX, 0, SKZ)
-for o in (SKULL, BRAIN, EYE_R, EYE_L):
+# a faint rim-lit ghost of HIS head round the skull (his own face mesh, rest pose, fresnel glow only, no solid fill)
+gh = SB.copy(); gh.data = SB.data.copy(); gh.name = "XR_GhostHead"; sc.collection.objects.link(gh)
+for md in list(gh.modifiers): gh.modifiers.remove(md)
+gh.parent = None; gh.matrix_world = Matrix.Identity(4)
+for vg in list(gh.vertex_groups): pass
+if gh.data.shape_keys: gh.shape_key_clear()
+bmg = bmesh.new(); bmg.from_mesh(gh.data)
+_dl = bmg.verts.layers.deform.active
+_hg = SB.vertex_groups['HelperGeometry'].index; _jc = SB.vertex_groups['JointCubes'].index
+neckz = SOL.data.bones["neck02"].head_local.z
+bmesh.ops.delete(bmg, geom=[v for v in bmg.verts if v.co.z < neckz + 0.02 or v[_dl].get(_hg, 0) > 0.5 or v[_dl].get(_jc, 0) > 0.5], context='VERTS')
+bmg.to_mesh(gh.data); bmg.free()
+eyeC = (SOL.data.bones["eye.L"].head_local + SOL.data.bones["eye.R"].head_local) / 2
+gh.data.transform(Matrix.Translation(Vector((0, -0.050, 0.040)) - eyeC))
+mgh = bpy.data.materials.new("M_GhostHead"); mgh.use_nodes = True; nt = mgh.node_tree
+for n_ in list(nt.nodes):
+    if n_.type != 'OUTPUT_MATERIAL': nt.nodes.remove(n_)
+lw_ = nt.nodes.new("ShaderNodeLayerWeight"); lw_.inputs["Blend"].default_value = 0.12
+pw_ = nt.nodes.new("ShaderNodeMath"); pw_.operation = 'POWER'; pw_.inputs[1].default_value = 5.0
+em_ = nt.nodes.new("ShaderNodeEmission"); em_.inputs["Color"].default_value = (0.35, 0.80, 1.0, 1); em_.inputs["Strength"].default_value = 0.5; em_.name = "GhostEmit"
+tr_ = nt.nodes.new("ShaderNodeBsdfTransparent"); mx_ = nt.nodes.new("ShaderNodeMixShader")
+nt.links.new(lw_.outputs["Fresnel"], pw_.inputs[0]); nt.links.new(pw_.outputs[0], mx_.inputs["Fac"])
+nt.links.new(tr_.outputs[0], mx_.inputs[1]); nt.links.new(em_.outputs[0], mx_.inputs[2]); nt.links.new(mx_.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+gh.data.materials.clear(); gh.data.materials.append(mgh)
+for p_ in gh.data.polygons: p_.material_index = 0
+gh.visible_shadow = False; gh.visible_diffuse = False; gh.visible_glossy = False
+for o in (SKULL, BRAIN, EYE_R, EYE_L, gh):
     to_col(o, C_XRAY); o.parent = XR
 # measure the orbit fronts / cheekbone on the real skull mesh (raycasts from the front)
 bm2 = bmesh.new(); bm2.from_mesh(SKULL.data); bmesh.ops.triangulate(bm2, faces=bm2.faces[:]); bv2 = BVHTree.FromBMesh(bm2)
@@ -516,8 +546,8 @@ tc = nt.nodes.new("ShaderNodeTexCoord"); se = nt.nodes.new("ShaderNodeSeparateXY
 mz = nt.nodes.new("ShaderNodeMapRange"); mz.inputs["From Min"].default_value = -6; mz.inputs["From Max"].default_value = 6
 nt.links.new(se.outputs["Z"], mz.inputs["Value"])
 cr = nt.nodes.new("ShaderNodeValToRGB")
-cr.color_ramp.elements[0].color = (0.005, 0.03, 0.16, 1); cr.color_ramp.elements[1].color = (0.15, 0.75, 1.0, 1)
-e_ = cr.color_ramp.elements.new(0.5); e_.color = (0.02, 0.22, 0.65, 1)
+cr.color_ramp.elements[0].color = (0.002, 0.006, 0.025, 1); cr.color_ramp.elements[1].color = (0.03, 0.10, 0.22, 1)
+e_ = cr.color_ramp.elements.new(0.5); e_.color = (0.01, 0.035, 0.10, 1)
 nt.links.new(mz.outputs["Result"], cr.inputs["Fac"])
 gw = nt.nodes.new("ShaderNodeTexWave"); gw.wave_type = 'BANDS'; gw.inputs["Scale"].default_value = 18.0
 gw2 = nt.nodes.new("ShaderNodeTexWave"); gw2.wave_type = 'BANDS'; gw2.bands_direction = 'Z'; gw2.inputs["Scale"].default_value = 18.0
@@ -526,7 +556,7 @@ gm = nt.nodes.new("ShaderNodeMath"); gm.operation = 'MAXIMUM'
 nt.links.new(gw.outputs["Fac"], gm.inputs[0]); nt.links.new(gw2.outputs["Fac"], gm.inputs[1])
 gp = nt.nodes.new("ShaderNodeMath"); gp.operation = 'POWER'; gp.inputs[1].default_value = 30.0
 nt.links.new(gm.outputs[0], gp.inputs[0])
-gs = nt.nodes.new("ShaderNodeMath"); gs.operation = 'MULTIPLY'; gs.inputs[1].default_value = 0.18
+gs = nt.nodes.new("ShaderNodeMath"); gs.operation = 'MULTIPLY'; gs.inputs[1].default_value = 0.05
 nt.links.new(gp.outputs[0], gs.inputs[0])
 ad = nt.nodes.new("ShaderNodeMix"); ad.data_type = 'RGBA'; ad.blend_type = 'ADD'
 nt.links.new(gs.outputs[0], ad.inputs["Factor"]); nt.links.new(cr.outputs["Color"], ad.inputs["A"]); ad.inputs["B"].default_value = (0.4, 0.9, 1.0, 1)
@@ -650,7 +680,7 @@ for i in range(24):
 
 # ================================================================== TENT (field hospital)
 TX0, TX1, TY0, TY1, WH, RH = -2.2, 2.2, 6.0, 12.0, 1.7, 3.0
-DW, DH = 1.8, 2.25
+DW, DH = 2.3, 2.25
 def tent_mesh():
     bm = bmesh.new()
     def q(a_, b_, c_, d_): bm.faces.new([bm.verts.new(p) for p in (a_, b_, c_, d_)])

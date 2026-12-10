@@ -39,14 +39,16 @@ sm = np.asarray(Image.fromarray((a[..., :3] * 255).astype(np.uint8)).filter(IF.G
 blue = blue | ((yy > h * 0.55) & (xx < w * 0.48) & (a[..., 3] > 0.5) & (L > 0.03))   # the whole trouser pieces (no worn holes)
 sm = np.asarray(Image.fromarray((a[..., :3] * 255).astype(np.uint8)).filter(IF.GaussianBlur(10))).astype(np.float32) / 255
 a[..., :3] = np.where(blue[..., None], sm, a[..., :3])
-paint(a, blue, (0.42, 0.58, 0.80), 0.25)
+rng = np.random.default_rng(5); wool = 1.0 + 0.05 * np.asarray(Image.fromarray((rng.random((h, w)) * 255).astype(np.uint8)).filter(IF.GaussianBlur(1.2))).astype(np.float32) / 255
+for i, c in enumerate((0.42, 0.56, 0.76)): a[..., i] = np.where(blue, c * wool, a[..., i])      # flat sky-blue kersey, no seams or fading
 save(a, "sol_uniform_diffuse.png")
 # 03: old man
 a = load("male_casualsuit03"); blue, red, L = classes(a); h, w = L.shape; yy, xx = np.mgrid[0:h, 0:w]
 blue = blue | ((yy < h * 0.50) & (xx > w * 0.08) & (xx < w * 0.78) & ~red & (L > 0.03) & (a[..., 2] > a[..., 0]))
 sm = np.asarray(Image.fromarray((a[..., :3] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6))).astype(np.float32) / 255
 a[..., :3] = np.where(blue[..., None], sm, a[..., :3])
-paint(a, blue, (0.28, 0.17, 0.10), 0.3)
+rng = np.random.default_rng(6); wool = 1.0 + 0.05 * np.asarray(Image.fromarray((rng.random((h, w)) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32) / 255
+for i, c in enumerate((0.26, 0.16, 0.09)): a[..., i] = np.where(blue, c * wool, a[..., i])
 r_ = red; a[..., 0] = np.where(r_, a[..., 0] * 0.75, a[..., 0]); a[..., 2] = np.where(r_, a[..., 2] * 0.9, a[..., 2])
 save(a, "old_clothes_diffuse.png")
 # 01: doctor 1

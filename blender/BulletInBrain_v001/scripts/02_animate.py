@@ -155,7 +155,7 @@ for f in range(1142, 1790, 30):
 for f in (1142, 1300, 1420, 1560, 1700, 1790):
     thigh_hands(f)
 # head: looks up at the doctors, flinches at the blast, then exhales, looks to the lantern, nods
-for f, tgt in ((1196, (0.34, 8.98, 1.6)), (1300, (-0.25, 8.75, 1.28)), (1440, (-0.86, 8.08, 1.7)), (1470, (-0.2, 8.4, 1.0)),
+for f, tgt in ((1196, (0.34, 8.98, 1.6)), (1300, (-0.25, 8.75, 1.28)), (1440, (0.34, 8.98, 1.6)), (1470, (0.1, 8.5, 1.0)),
                (1520, (0.34, 8.98, 1.6)), (1640, (0.05, 8.3, 1.35)), (1700, (0.10, 7.9, 1.75)), (1760, (0.05, 8.2, 1.45)), (1790, (0.02, 8.3, 1.32))):
     look_at(CS, f, Vector(tgt))
 for f, sm, jw, br, sq in ((1196, -0.1, 0.1, -0.3, 0.2), (1420, -0.2, 0.2, -0.5, 0.2), (1470, -0.3, 0.4, -0.8, 0.5),
@@ -215,16 +215,12 @@ def key_touch(f, off=Vector((0, 0, 0))):
 fs(2330); s = "R"
 hp = Wh(SOL, "upperleg01.R"); kn = Wh(SOL, "lowerleg01.R"); P_ = hp.lerp(kn, 0.62) + Vector((0, 0, 0.075)); fd = (kn - hp); fd.z = 0; fd.normalize()
 surface_hand(CS, "R", 2330, P_, fd, pose="relaxed", pole=Wh(SOL, "upperarm01.R") + Vector((-0.3, 0, -0.25)), skin=0.018)
-for f_, o_r, o_u in ((2350, 0.20, -0.02), (2366, 0.10, 0.04)):        # reach over from the side, finger already angled down
+for f_, o_r, o_u in ((2350, 0.26, 0.10), (2372, 0.16, 0.30)):        # reach over from the side, high, outside the face
     fs(f_); fw = facing(SOL, f_); right = Vector((fw.y, -fw.x, 0))
     key_touch(f_, off=right * o_r + Vector((0, 0, o_u)) + fw * 0.04)
 for f in range(2393, 2448, 3):
     tr = 0.0025 * math.sin((f - 2366) / 10.0)
     key_touch(f, off=Vector((0, 0, tr)))
-# the reach 2366 -> 2393: slerp the hand target between the two solved poses (no wrist flip through the IK)
-fs(2366); M0_ = W(SOL, "IK_hand.R").copy(); fs(2393); M1_ = W(SOL, "IK_hand.R").copy()
-for f in range(2369, 2393, 3):
-    key_ik_world(CS, "R", f, interp_mats([(2366, M0_), (2393, M1_)], f))
 fs(2462); fw_ = facing(SOL, 2462); rt_ = Vector((fw_.y, -fw_.x, 0)); sh_ = Wh(SOL, "upperarm01.R")
 apply_pose(SOL, "R", "relaxed", 2462)
 HS.key_hand("R", 2462, sh_ + rt_ * 0.12 + fw_ * 0.22 + Vector((0, 0, -0.30)), (fw_ * 0.6 + Vector((0, 0, -0.4)) - rt_ * 0.3).normalized(), (-rt_ - Vector((0, 0, 1)) * 0.3).normalized(),
@@ -243,6 +239,11 @@ vis(UNI, 1, True); vis(UNI, 1790, False)
 if OLDC: vis(OLDC, 1, False); vis(OLDC, 1790, True)
 vis(SCAR, 1, False); vis(SCAR, 1790, True)
 vis(O["Sol.kepi"], 1, True); vis(O["Sol.kepi"], 1790, False)
+for c_ in SOL.children:
+    km_ = c_.modifiers.get("kepi_mask") if c_.type == 'MESH' else None
+    if km_:
+        for f_, v_ in ((1, True), (1789, True), (1790, False)):
+            km_.show_render = v_; km_.show_viewport = v_; km_.keyframe_insert("show_render", frame=f_); km_.keyframe_insert("show_viewport", frame=f_)
 gnode = [n for n in O["Sol.body"].data.materials[0].node_tree.nodes if n.type == 'GROUP'][0]; gt = gnode.node_tree
 ba = gt.nodes["BRUISE_AMT"]
 for f, v in ((1, 0.85), (1789, 0.85), (1790, 0.30), (END, 0.30)):
