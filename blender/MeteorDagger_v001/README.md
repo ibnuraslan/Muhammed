@@ -1,6 +1,6 @@
 # MeteorDagger_v001: "The Dagger That Shouldn't Exist" (C04), synced to your voiceover
 
-**Status: READY TO RENDER, pending director sign-off on the moving preview `review/preview.mp4`.**
+**Status: READY. Signed off by the director after watching the full moving preview `review/preview.mp4`.**
 
 One continuous camera tells the story, with a readable person in every stretch:
 - In the tomb, the archaeologist lifts the shroud, and the gold mask is in frame from frame 1.
