@@ -26,8 +26,8 @@ SEGS = [
     (215, lambda: SPW(215) + P(-0.24, 0.06, 0.10), lambda: SPC(215), 32),
     (265, lambda: P(X0 - 0.50, Y0 + 0.28, 1.30), lambda: SPC(265).lerp(FW(265), 0.6), 28),
     (300, lambda: SPW(300) + P(-0.22, 0.10, 0.12), lambda: ABD(300), 36),
-    (330, lambda: SPW(330) + P(-0.10, 0.04, 0.055), lambda: ABD(330), 44),
-    (400, lambda: SPW(400) + P(-0.085, 0.07, 0.05), lambda: ABD(400), 48),
+    (330, lambda: SPW(330) + P(-0.12, 0.05, 0.07), lambda: ABD(330) + P(0, 0, 0.02), 34),
+    (400, lambda: SPW(400) + P(-0.11, 0.08, 0.07), lambda: ABD(400) + P(0, 0, 0.02), 36),
     (450, lambda: SPW(450) + P(-0.07, 0.12, 0.07), lambda: ABD(450), 44),
     (485, lambda: SPW(485) + P(-0.42, 0.08, 0.30), lambda: SPC(485).lerp(FW(485), 0.4), 30),
     (530, lambda: P(X0 - 0.48, Y0 + 0.26, 1.30), lambda: SPC(530).lerp(FW(530), 0.62), 28),
@@ -35,20 +35,20 @@ SEGS = [
     (640, lambda: SPW(640) + P(-0.25, 0.02, 0.10), lambda: SPC(640), 32),
     (670, lambda: SPW(670) + P(-0.15, -0.01, 0.045), lambda: SPC(670) + P(0, -0.02, 0), 34),
     (730, lambda: SPW(730) + P(-0.12, -0.03, 0.04), lambda: SPC(730), 38),
-    (795, lambda: SPW(795) + P(-0.15, -0.06, 0.06), lambda: SPC(795), 36),
+    (795, lambda: SPW(795) + P(-0.13, 0.05, 0.015), lambda: SPC(795) + P(0, 0.01, -0.008), 40),
     (815, lambda: SPW(815) + P(-0.42, -0.02, 0.18), lambda: SPC(815), 32),
     (840, lambda: FW(840) + P(-0.42, 0.40, -0.20), lambda: SPC(840).lerp(FW(840), 0.4), 30),
-    (875, lambda: FW(875) + P(-0.30, 0.40, -0.05), lambda: SPC(875).lerp(FW(875), 0.55), 30),
-    (898, lambda: FW(898) + P(-0.26, 0.34, 0.0), lambda: SPC(898).lerp(FW(898), 0.6), 31),
+    (875, lambda: FW(875) + P(-0.36, 0.48, -0.02), lambda: SPC(875).lerp(FW(875), 0.72), 28),
+    (898, lambda: FW(898) + P(-0.32, 0.44, 0.02), lambda: SPC(898).lerp(FW(898), 0.78), 29),
         (910, lambda: BULB + P(0.0, 0.0, -0.13), lambda: BULB, 28),
     (918, lambda: BULB + P(0.0, 0.0, -0.07), lambda: BULB, 28),
   ],
   [  # B: B4-B6 the film set: out of the overhead softbox -> the ladder climb (wide, the logo case) -> the reach ->
      #    the spider on the brush -> the taps -> ride down the silk -> the landing and the crawl -> the fake bite
     (919,  lambda: OVH + P(0.0, 0.0, -0.06), lambda: P(-0.10, 0.45, 1.20), 26),
-    (950,  lambda: P(-0.20, -1.25, 3.10), lambda: P(-0.10, -0.20, 1.40), 22),
+    (940,  lambda: P(0.55, -1.75, 2.85), lambda: P(-0.15, -0.30, 1.40), 22),
     (1000, lambda: P(0.85, -2.25, 2.45), lambda: P(0.05, -0.40, 1.20), 22),
-    (1080, lambda: P(0.70, -2.05, 2.30), lambda: P(0.0, -0.40, 1.30), 22),
+    (1080, lambda: P(-0.35, -2.10, 2.05), lambda: P(-0.1, -0.40, 1.45), 22),
     (1150, lambda: P(-0.05, -1.45, 2.35), lambda: FW(1150).lerp(SPC(1150), 0.5), 26),
     (1175, lambda: P(-0.35, -1.25, 2.30), lambda: FW(1175).lerp(SPC(1175), 0.6), 28),
     (1210, lambda: SPC(1210) + P(-0.14, -0.30, 0.06), lambda: SPC(1210).lerp(FW(1210), 0.15), 30),
@@ -56,19 +56,18 @@ SEGS = [
     (1330, lambda: SPC(1330) + P(-0.02, -0.33, 0.02), lambda: SPC(1330) + P(0.04, 0, 0), 32),
     (1380, lambda: SPC(1380) + P(0.10, -0.24, -0.04), lambda: SPC(1380) + P(0.03, 0, 0), 34),
     (1405, lambda: TIPW(1405) + P(-0.06, -0.16, -0.04), lambda: SPC(1405), 36),
-    (1430, lambda: SPC(1430) + P(-0.08, -0.12, 0.02), lambda: SPC(1430), 34),
-    (1455, lambda: SPC(1455) + P(-0.05, -0.24, 0.05), lambda: SPC(1455), 32),
+    (1430, lambda: SPC(1430) + P(-0.16, -0.16, 0.02), lambda: SPC(1430), 34),
+    (1455, lambda: SPC(1455) + P(-0.10, -0.28, 0.05), lambda: SPC(1455), 32),
     (1478, lambda: D + P(0.09, -0.21, 0.12), lambda: SPC(1478), 30),
     (1530, lambda: D + P(0.10, -0.40, 0.22), lambda: SPC(1530).lerp(FA(1530), 0.40), 26),
     (1568, lambda: D + P(0.14, -0.22, 0.10), lambda: SPC(1568).lerp(FA(1568), 0.15), 32),
     (1605, lambda: D + P(0.05, -0.28, 0.12), lambda: SPC(1605).lerp(FA(1605), 0.40), 26),
     (1640, lambda: D + P(0.02, -0.32, 0.14), lambda: SPC(1640).lerp(FA(1640), 0.45), 25),
     (1680, lambda: D + P(-0.07, -0.28, 0.12), lambda: SPC(1680).lerp(FA(1680), 0.40), 26),
-    (1718, lambda: D + P(-0.12, -0.27, 0.16), lambda: SPC(1718).lerp(FA(1718), 0.2), 30),
-    (1735, lambda: D + P(-0.05, -0.50, 0.55), lambda: SCR, 30),
-    (1750, lambda: D + P(0.15, -0.80, 0.55), lambda: SCR, 30),
-    (1762, lambda: P(0.40, -1.75, 1.40), lambda: SCR, 30),
-    (1782, lambda: P(0.30, -2.98, 1.24), lambda: SCR, 32),
+    (1718, lambda: D + P(-0.22, -0.36, 0.26), lambda: SPC(1718).lerp(FA(1718), 0.3), 28),
+    (1740, lambda: P(-1.05, -1.25, 1.40), lambda: SCR, 28),
+    (1764, lambda: P(-1.50, -2.95, 1.32), lambda: SCR, 30),
+    (1784, lambda: P(-0.80, -3.10, 1.26), lambda: SCR, 32),
     (1797, lambda: SCR + P(0.0, -0.52, 0.0), lambda: SCR, 34),
     (1808, lambda: SCR + P(0.0, -0.26, 0.0), lambda: SCR, 34),
   ],
@@ -83,15 +82,16 @@ SEGS = [
   [  # D: B8 video village: out of the monitor -> behind the director's chair (logo) -> round to their faces clapping ->
      #    back behind them, pushing toward the finished shot on the monitor between their heads
     (2090, lambda: SCR + P(0.0, -0.26, 0.0), lambda: SCR, 34),
-    (2120, lambda: SCR + P(0.0, -0.60, 0.05), lambda: SCR, 30),
+    (2120, lambda: SCR + P(0.0, -0.45, 0.25), lambda: SCR, 30),
+    (2160, lambda: P(CX0 + 0.1, -3.45, 1.95), lambda: P(CX0 + 0.1, -2.6, 1.0), 26),
     (2210, lambda: P(CX0 - 0.02, -4.45, 1.18), lambda: P(CX0 + 0.02, -3.0, 0.96), 26),
     (2290, lambda: P(CX0 + 0.0, -4.38, 1.20), lambda: P(CX0 + 0.03, -3.0, 0.96), 27),
     (2370, lambda: P(-1.45, -4.05, 1.55), lambda: FACES(2370), 26),
     (2450, lambda: P(-1.40, -2.90, 1.20), lambda: FACES(2450) + P(0, 0, -0.12), 24),
     (2540, lambda: P(-1.30, -2.82, 1.16), lambda: FACES(2540) + P(0, 0, -0.10), 24),
-    (2630, lambda: P(-1.15, -4.10, 1.55), lambda: SCR.lerp(FACES(2630), 0.3), 26),
-    (2700, lambda: P(VXC, -4.05, 1.52), lambda: SCR, 30),
-    (2749, lambda: P(VXC, -3.85, 1.50), lambda: SCR, 34),
+    (2630, lambda: P(-1.55, -2.55, 1.25), lambda: FACES(2630) + P(0.05, 0, -0.16), 22),
+    (2700, lambda: P(-1.45, -2.50, 1.24), lambda: FACES(2700) + P(0.05, 0, -0.15), 23),
+    (2749, lambda: P(-1.38, -2.48, 1.23), lambda: FACES(2749) + P(0.05, 0, -0.14), 24),
   ],
 ]
 FLASH = [(916, (1.0, 0.85, 0.6)), (1808, (0.55, 0.85, 1.0)), (2090, (0.55, 0.85, 1.0))]
@@ -150,7 +150,8 @@ nt_.links.new(ftr.outputs[0], fmx.inputs[1]); nt_.links.new(fe.outputs[0], fmx.i
 FC.data.materials.append(mf)
 fmx.inputs["Fac"].default_value = 0.0; fmx.inputs["Fac"].keyframe_insert("default_value", frame=1)
 for tf_, colr in FLASH:
-    for f, v in ((tf_ - 3, 0.0), (tf_ - 1, 1.0), (tf_ + 2, 1.0), (tf_ + 4, 0.0)):
+    pre = 9 if tf_ == 916 else 1
+    for f, v in ((tf_ - pre - 2, 0.0), (tf_ - pre, 1.0), (tf_ + 2, 1.0), (tf_ + 4, 0.0)):
         fmx.inputs["Fac"].default_value = v; fmx.inputs["Fac"].keyframe_insert("default_value", frame=f)
     for f in (tf_ - 3, tf_ + 4):
         fe.inputs["Color"].default_value = (*colr, 1); fe.inputs["Color"].keyframe_insert("default_value", frame=f)

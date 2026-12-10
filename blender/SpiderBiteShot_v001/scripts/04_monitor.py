@@ -49,11 +49,11 @@ i2 = nt.nodes.new("ShaderNodeTexImage"); i2.image = bpy.data.images.load(os.path
 for i_ in (i1, i2): nt.links.new(tc.outputs["UV"], i_.inputs[0])
 mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.name = "Swap"
 nt.links.new(i1.outputs["Color"], mx.inputs["A"]); nt.links.new(i2.outputs["Color"], mx.inputs["B"])
-em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 1.6
+em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 1.25
 nt.links.new(mx.outputs["Result"], em.inputs["Color"])
 gl = nt.nodes.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.08
 ad = nt.nodes.new("ShaderNodeAddShader"); nt.links.new(em.outputs[0], ad.inputs[0]); nt.links.new(gl.outputs[0], ad.inputs[1])
-fac = nt.nodes.new("ShaderNodeMixShader"); fac.inputs["Fac"].default_value = 0.04
+fac = nt.nodes.new("ShaderNodeMixShader"); fac.inputs["Fac"].default_value = 0.0
 nt.links.new(em.outputs[0], fac.inputs[1]); nt.links.new(ad.outputs[0], fac.inputs[2])
 nt.links.new(fac.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
 mx.inputs["Factor"].default_value = 0.0; mx.inputs["Factor"].keyframe_insert("default_value", frame=1)

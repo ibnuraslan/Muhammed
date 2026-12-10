@@ -327,14 +327,15 @@ blinks(AC, [300, 900, 1150, 1350, 1530, 1750, 2000, 2250, 2500])
 # ================================================================== the spider on the set: the drop and the crawl (B5-B6)
 fs(1400)
 ANCH2 = bpy.data.objects.new("Silk2.anchor", None); sc.collection.objects.link(ANCH2); ANCH2.parent = BRUSH
-ANCH2.location = Vector(sc["BRUSH_TIP"]); ANCH2.empty_display_size = 0.005
+ANCH2.location = Vector((0.050, 0, 0)); ANCH2.empty_display_size = 0.005
 SILK2 = SILK.copy(); SILK2.data = SILK.data.copy(); SILK2.name = "Silk2"; sc.collection.objects.link(SILK2); SILK2.parent = ANCH2
 SILK2.animation_data_clear(); SILK2.constraints[0].target = SPIN
 vis(SILK2, 1, False); vis(SILK2, 1405, True); vis(SILK2, 1500, False)
 # the ferrule spot -> slides to the tip -> drops on the silk (head down) -> lands on the back of his hand
 owner_switch(SPIDER, 1395, None, None, log=log)
 fs(1395); M95 = SPIDER.matrix_world.copy()
-fs(1405); tipw = BRUSH.matrix_world @ Vector(sc["BRUSH_TIP"])
+fs(1405); tipw = BRUSH.matrix_world @ Vector((0.050, 0, -0.030))
+sp_key(1400, M95.translation, yaw=0.0, pitch=0.0)
 sp_key(1405, tipw + Vector((0, 0, -0.012)), yaw=0.0, pitch=90.0)
 # where his hand's back is (ray down onto his evaluated body at the landing frame)
 fs(1480); AB = bvh_eval(O["Actor.body"])
@@ -373,7 +374,7 @@ def seated(H, ctrl, rig, cl, x, f0=1, f1=2749):
 DP, DY, DF = seated(HD, DIc, DI, CL["Director"], sc["CHAIR_X"][0])
 SP_, SY, SF = seated(HS, ASc, AS, CL["Assistant"], sc["CHAIR_X"][1])
 SCR = Vector(sc["SCR_C"])
-CLAP = list(range(2140, 2580, 20))
+CLAP = list(range(2140, 2740, 20))
 for H, ctrl, rig, P_, Y_, F_, ph in ((HD, DIc, DI, DP, DY, DF, 0.0), (HS, ASc, AS, SP_, SY, SF, 1.3)):
     for f in list(range(1, 2750, 12)) + [2749]:
         br = 1.0 * math.sin(2 * math.pi * f / 200.0 + ph)
@@ -397,7 +398,7 @@ for H, ctrl, rig, P_, Y_, F_, ph in ((HD, DIc, DI, DP, DY, DF, 0.0), (HS, ASc, A
             pc = chest + out * gap
             apply_pose(rig, s_, "flat_palm", f)
             HUM[rig.name].key_hand(s_, f, pc - dd_ * 0.075, dd_, -out, pole=sh + Vector((0, 0.1, -0.35)) + out * 0.35)
-    for f in (2610, 2749):
+    for f in ():
         for s_ in "LR":
             fs(f); th = Wh(rig, "upperleg02." + s_).lerp(Wh(rig, "lowerleg01." + s_), 0.6)
             surface_hand(ctrl, s_, f, th + Vector((0, 0, 0.07)), (0, 1, -0.1), pose="relaxed", skin=0.012)
@@ -405,7 +406,7 @@ for H, ctrl, rig, P_, Y_, F_, ph in ((HD, DIc, DI, DP, DY, DF, 0.0), (HS, ASc, A
         if tgt is None:
             fs(f); other = (DI if rig is AS else AS); tgt = (Wh(other, "eye.L") + Wh(other, "eye.R")) / 2
         look_at(ctrl, f, tgt, limit=(60, 40))
-    key_face(rig, 1, brow=0.1); key_face(rig, 2140, smile=0.7, brow=0.4); key_face(rig, 2749, smile=0.6, brow=0.3)
+    key_face(rig, 1, brow=0.1); key_face(rig, 2140, smile=1.0, brow=0.5); key_face(rig, 2749, smile=1.0, brow=0.45)
     blinks(rig, [200 + int(ph * 50), 700, 1300, 1900, 2300 + int(ph * 30), 2600])
 
 cut(WR, 918)
@@ -416,7 +417,9 @@ bpy.context.scene["LOG_ANIM"] = "\n".join(LOG[-200:])
 if not NOCAM:
     exec(open(HERE + "/02b_cg.py").read())
     for o_ in (O["Actor.body"], O["Spider.body"], O["Spider.eyes"]):
-        vis(o_, 1, True); vis(o_, 1806, False); vis(o_, 2005, True)
+        vis(o_, 1, True)
+    for n_ in ('CG_HandWire', 'CG_SpiderWire'):
+        bpy.data.objects.remove(O[n_], do_unlink=True)
     exec(open(HERE + "/02c_camera.py").read())
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("ANIM_DONE", OUT)

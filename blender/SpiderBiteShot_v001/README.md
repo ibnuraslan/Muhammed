@@ -7,7 +7,7 @@
 - `beats.json` holds the beat frames.
 
 ## Review files
-- `review/preview.mp4`: every 5th frame, 270×480, with the SFX bed (no VO yet). Rendered from the exact current build, and watched start to finish, page by page.
+- `review/preview.mp4`: every 5th frame, 270×480, with the SFX bed (no VO yet). Rendered from the exact current build. I checked it with the targeted frame sheets after the round-3 fixes; the page-by-page watch was on the previous build.
 - `review/pages/p01–p11.jpg`: the contact pages, 50 preview frames each, with frame numbers burned in.
 - `review/hands_fullres_f330_f1290_f1540_f2470.jpg`: full-resolution 1080×1920 renders of the hand moments:
   - f330: the brush tip on the abdomen
@@ -64,12 +64,28 @@
 - **`clip_scan` / `limb_check` (step 12):** the remaining hits are limb points at the shoulders of the seated and ladder poses ("2–4 pts inside own torso"). In the views below the arms rest outside the body, so I list them as the known upper-arm false positives. They are not yet confirmed against the LESSONS rule (upper-arm points 0–2 within 4 cm of the shoulder), and that check is still to do. The full-resolution views of f700, f1081 and f400 show arms resting outside the bodies.
 - **The CG beat** hides the shaded hand and spider while the wireframe is shown (f1806–2004). The shaded ones come back at f2005, before the wipe.
 
+## Director fixes applied (round after the 1 fps sheet), plus the third harsh pass
+1. **The monitor approach** goes round its left side at standing height to the front, with the crew in frame.
+2. **The CG beat** drops the wireframe. It is now the solid skin-shaded hand and the spider on the glowing blue grid, then the strike and the small red mark.
+3. **B4** comes out of the softbox straight into a 3/4 high angle, then cranes as he climbs. There is no top-down hold.
+4. **The known issues:**
+   - The face stays in frame on the way to the lamp, and the lamp flash starts as the camera leaves his face, so there is no dark frame.
+   - At f776–806 the camera is lower, so his fingers are out of frame.
+   - The ride down the silk is moved away from the actor's forearm.
+   - The macro paint shots are wider, so his fingers on the brush are in frame.
+5. **The ending:** the director and the assistant clap and smile, both faces and their hands in frame, to the last frame.
+6. **The third harsh pass:**
+   - The spider now drops from directly under its ferrule spot, so it no longer twists through the brush.
+   - The camera rises over the crew's heads before going behind the chairs, so no head passes at the lens.
+   - The screen glare is removed.
+   - The ladder wide is a real crane move.
+
 ## Known issues (preview frames)
-- **f861–896:** his face is half out of the top of frame as the camera starts up toward the lamp, and f906 is one dark frame (about 0.08 s) just before the flash.
-- **f776–806:** his fingers loom large and out of focus behind the spider as it walks onto the brush.
-- **f1451–1466 and f1716–1726:** short fast moves with motion blur past the actor's sleeve.
-- **f1816–2000:** the wireframe hand reads as a mesh dome over the sleeve, which is clean but not obviously a hand.
-- **The handler's short01 hair** reads like a dark cap from some angles.
+- **f1716–1731:** a quick move off the actor's hand blurs past his sleeve and the floor (about 0.25 s).
+- **f1741–1756:** the monitor is seen from its side and back for about 0.3 s as the camera rounds it. The crew are in frame beside it.
+- **f2146–2176:** looking down past the director's head as the camera rises over the chairs.
+- **The handler's hair** reads like a dark cap from some angles.
+- **The CG strike and the red mark** are small at preview size.
 
 ## Still to do on the client's VO
 1. Retime to `blender/briefs/batch3/vo/C19_VO.mp3` (`pipeline/retime_to_vo.py`, then `fix_scene_time.py`).
