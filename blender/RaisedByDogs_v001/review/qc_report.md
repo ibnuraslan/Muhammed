@@ -63,3 +63,24 @@ Preview: `review/preview.mp4` (VO + SFX, 39.27 s). I watched every page. Then a 
 The pipeline checks ran on the build before the late camera and arm fixes (`review/qc6`, scratch). clip_scan flagged the rescuer 2 arm self-intersection at f1807–1873, since fixed. It also flagged rescuer 1 touching the girl at f2011–2017; I kept her face back from his hand, but the reviewer reports the contact as weak, not as a penetration. limb_check's ARMBODY flags on the all-fours frames are the same false positive as in round 2. body_prop_cross flagged the room table and chair as contacts; the table scene is clean in the preview.
 
 No .blend is pushed, and the package is not marked READY.
+
+---
+# Round 4 (final focused round, must-fix 1–7): independent review FAIL. Stopping
+
+Preview: `review/preview.mp4` (VO + SFX). Every page was watched, then reviewed by a fresh independent reviewer.
+
+**PASS**
+- 1 Kneel: already down, torch at his side with the tip on the snow, hand low, headroom, no light rectangles.
+- 4 Faces in frame in held shots.
+- 7 Pale dogs: now slate grey and tan; readable, but marginal at f1511 and f1901–1921.
+
+**FAIL**
+- 2 Eating, f1216–1266: her face shows side-on, but the ponytail rises up and back off her crown while her head is lowered (worst f1226–1256).
+- 3 Camera: f1651–1656, the van's side fills the frame as the pan leaves the logo. f1506 is a borderline blur at the start of the whip.
+- 5 Dogs vs girl, f1856–1886: the black dog's head, plus rescuer 1's legs and hand, cover her head from the throw camera. Should-fix: the tan dog's head sits against hers at f1036–1096.
+- 6 Meat: after the throw its arc passes through rescuer 1's head (f1891–1901).
+- **New must-fix, f1961–2026:** her face is blown out to flat white in the sniffing beat. The torch beam now lies on the snow aimed at her face, about 0.8 m away, at 150 W.
+
+**Should-fix:** about 0.5 s of empty snow and sky at f1661–1686; the black dog lies far across the kennel at f561–706; the f1716–1731 top-down move is chaotic; at f1926–1936 he is caught mid-drop, half out of the left edge.
+
+No `.blend` is pushed, and the package is not marked READY.
