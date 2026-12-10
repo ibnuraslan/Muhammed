@@ -38,7 +38,20 @@ tt = cam.constraints.new('TRACK_TO'); tt.target = tg; tt.track_axis = 'TRACK_NEG
 cd.dof.use_dof = True; cd.dof.focus_object = tg; cd.sensor_width = 36
 fs = [f[0] for f in FR]
 cp = [pchip([(f[0], f[1][i]) for f in FR]) for i in range(3)]
-tp = [pchip([(f[0], f[2][i]) for f in FR]) for i in range(3)]
+# aim: interpolate yaw/pitch/distance of the look direction (not the target point), so a whip turns at a bounded
+# rate and the target never passes through the camera (that flipped the view 50-120 deg in one frame)
+_yaw, _pit, _dst, _prev = [], [], [], None
+for f in FR:
+    dv = V(f[2]) - V(f[1]); y = math.atan2(dv.y, dv.x)
+    if _prev is not None:
+        while y - _prev > math.pi: y -= 2 * math.pi
+        while y - _prev < -math.pi: y += 2 * math.pi
+    _prev = y; _yaw.append((f[0], y)); _pit.append((f[0], math.asin(dv.z / dv.length))); _dst.append((f[0], dv.length))
+yp, pp, dp = pchip(_yaw), pchip(_pit), pchip(_dst)
+def _tgt(f):
+    c = V([q(f) for q in cp]); y, pi_, d = yp(f), pp(f), dp(f)
+    return c + d * V((math.cos(pi_) * math.cos(y), math.cos(pi_) * math.sin(y), math.sin(pi_)))
+tp = [lambda f, i=i: _tgt(f)[i] for i in range(3)]
 lp = pchip([(f[0], f[3]) for f in FR]); ap = pchip([(f[0], f[4]) for f in FR])
 for f in range(sc.frame_start, sc.frame_end + 1):
     cam.location = [c(f) for c in cp]; tg.location = [t(f) for t in tp]; cd.lens = lp(f); cd.dof.aperture_fstop = ap(f)
