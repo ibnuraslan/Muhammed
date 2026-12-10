@@ -280,7 +280,7 @@ def add_cutaway(rig, objs, side='L'):
             mixf = nt.nodes.new('ShaderNodeMix'); mixf.data_type = 'FLOAT'
             nt.links.new(zr.outputs[0], mixf.inputs[0]); nt.links.new(w1.outputs['Fac'], mixf.inputs[2]); nt.links.new(w2.outputs['Fac'], mixf.inputs[3])
             ramp = nt.nodes.new('ShaderNodeValToRGB')
-            ramp.color_ramp.elements[0].color = (0.5, 0.02, 0.05, 1); ramp.color_ramp.elements[1].color = (0.92, 0.22, 0.26, 1)
+            ramp.color_ramp.elements[0].color = (0.38, 0.01, 0.03, 1); ramp.color_ramp.elements[1].color = (0.9, 0.18, 0.22, 1)
             nt.links.new(mixf.outputs[0], ramp.inputs['Fac'])
             # cut rim: yellow-orange fat ring then peach skin edge
             rim = nt.nodes.new('ShaderNodeMapRange'); rim.inputs['From Min'].default_value = 0.86; rim.inputs['From Max'].default_value = 0.93
@@ -291,7 +291,7 @@ def add_cutaway(rig, objs, side='L'):
             nt.links.new(cm.outputs[2], p.inputs['Base Color'])
             bm_ = nt.nodes.new('ShaderNodeBump'); bm_.inputs['Strength'].default_value = 0.4; bm_.inputs['Distance'].default_value = 0.0004
             nt.links.new(mixf.outputs[0], bm_.inputs['Height']); nt.links.new(bm_.outputs['Normal'], p.inputs['Normal'])
-            p.inputs['Roughness'].default_value = 0.32; p.inputs['Coat Weight'].default_value = 0.6
+            p.inputs['Roughness'].default_value = 0.45; p.inputs['Coat Weight'].default_value = 0.15
             p.inputs['Subsurface Weight'].default_value = 0.15
             gl = nt.nodes.new('ShaderNodeValue'); gl.name = 'FrontGlow'; gl.outputs[0].default_value = 0.0
             gm = nt.nodes.new('ShaderNodeMath'); gm.operation = 'MULTIPLY'
@@ -497,7 +497,7 @@ or_spot = light('S2_LampSpot', 'SPOT', (lampc0.x, lampc0.y, lampc0.z - 0.02), (X
 monitor, _ = glb('S2_Monitor', 'monitor.glb', (X2 + 0.75, 1.3, 0.0), 1.7, 'z', rot=(0, 0, R_(-150)))
 glb('S2_Cabinet', 'cabinet.glb', (X2 - 1.3, 1.95, 0.0), 1.9, 'z', rot=(0, 0, 0))
 glb('S2_Cabinet2', 'cabinet.glb', (X2 - 0.6, 1.95, 0.0), 1.9, 'z', rot=(0, 0, 0))
-light('S2_Key', 'AREA', (X2 - 1.0, -0.6, 2.0), (X2, 0.8, 0.95), 80, (1, 0.95, 0.9), 1.0)
+light('S2_Key', 'AREA', (X2 - 1.0, -0.6, 2.0), (X2, 0.8, 0.95), 50, (1, 0.95, 0.9), 1.0)
 light('S2_Rim', 'AREA', (X2 + 0.8, 1.8, 1.6), (X2, 0.8, 0.95), 60, (0.5, 0.9, 1.0), 0.6)
 light('S2_Fill', 'AREA', (X2 + 1.0, -0.5, 1.2), (X2, 0.8, 0.95), 20, (0.6, 1.0, 0.8), 1.0)
 
@@ -583,7 +583,7 @@ TOP_A = (0.85, 0.12, 0.55)
 C.PTOSIS.update({'MiaA', 'MiaB', 'Mia13'})
 gA, oA = make_girl('MiaA', 0.15, TOP_A, loc=(0, 0, 0))
 gB, oB = make_girl('MiaB', 0.15, TOP_A, loc=(X2, 0, 0))
-g13, o13 = make_girl('Mia13', 0.26, (0.05, 0.55, 0.6), clothes=('female_casualsuit02',), loc=(X3, 0.15, 0))
+g13, o13 = make_girl('Mia13', 0.26, (0.05, 0.55, 0.6), clothes=('female_casualsuit01',), loc=(X3, 0.15, 0))
 g19, o19 = make_girl('Mia19', 0.38, (0.95, 0.7, 0.1), clothes=('female_casualsuit02',), loc=(X4, -0.06, 0))
 k1, ok1 = make_kid('KidA', 0.27, 1.0, (0.1, 0.6, 0.15), 'short02', (0.12, 0.07, 0.04), 'young_african_male', {'african': 0.9, 'caucasian': 0.1, 'asian': 0.0}, (X3 + 1.0, 0.3, 0), -62, ('male_casualsuit02',))
 k2, ok2 = make_kid('KidB', 0.26, 0.0, (0.08, 0.2, 0.8), 'bob01', (0.1, 0.06, 0.03), 'young_asian_female', {'asian': 0.9, 'caucasian': 0.1, 'african': 0.0}, (X3 + 1.35, 0.4, 0), -40, ('female_casualsuit01',))
@@ -602,8 +602,9 @@ gB.location.z += 0.905 - back_z
 bpy.context.view_layer.update()
 
 # ---------------------------------------------------------------- base poses
-for rig in (gA, gB, g13, k1, k2, k3):
+for rig in (gA, gB, k1, k2, k3):
     relax_arms(rig, 1)
+relax_arms(g13, 1, bend=30, fwd=10)
 for s_, sg_ in (('L', 1), ('R', -1)):
     aim(gB, 'upperarm01.' + s_, 1, (sg_ * 0.18, 0.06, -1.0)); aim(gB, 'lowerarm01.' + s_, 1, (sg_ * 0.08, -0.12, -1.0))
 # seated Mia19 at the desk: thighs forward, shins down, forearms on the desk toward the laptop
@@ -842,7 +843,7 @@ head_turn(k1, b8, 0, 0, 0); head_turn(k1, b8 + 150, -22, 4, 0); head_turn(k1, b8
 breathe(g13, b8 - 20, b9 + 20, amp=1.4, period=150)
 head_turn(g13, b8, 0, 0, 0); head_turn(g13, b8 + 90, -20, 4, 0); head_turn(g13, b8 + 150, -26, 6, 0)
 head_turn(g13, b8 + 230, -5, 18, 0); head_turn(g13, b9, 0, 20, 0)
-for f in (b8 + 160, b8 + 300):
+for f in (b8 + 160,):
     brow(g13, f, 0); lids(g13, f, 0.3); brow(g13, f + 12, 5); lids(g13, f + 12, 0.0); brow(g13, f + 30, 0); lids(g13, f + 30, 1.0); lids(g13, f + 40, 0.3)
 mouth(g13, b8, 0, 0); mouth(g13, b8 + 130, 0, 0); mouth(g13, b8 + 190, -0.8, 0)
 Rk1 = Rig(k1)
@@ -861,7 +862,7 @@ for k, rr in ((k1, 0), (k2, 0.4), (k3, 0.8)):
     for f in range(b8, b9 + 20, 40):  # laughing bob
         a = math.sin((f - b8) / 40 * math.pi + rr * 3)
         R.key_rot('spine02', f, [('X', 3 + 3 * a)])
-        mouth(k, f, smile=1.5, open_=2.0 + 3.0 * abs(a))
+        mouth(k, f, smile=1.6, open_=(6.0 + 6.0 * abs(a)) if k is k1 else (2.0 + 3.0 * abs(a)))
 k2r = Rig(k2); k2r.key_rot('neck01', b8, [('Z', 0)]); k2r.key_rot('neck01', b8 + 60, [('Z', -18), ('Y', -12)])
 k3r = Rig(k3); k3r.key_rot('neck01', b8, [('Z', 0)]); k3r.key_rot('neck01', b8 + 70, [('Z', 15), ('Y', 10)])
 
@@ -947,26 +948,26 @@ SEG.append([
     (b1 + 300, fA + V((0.13, -0.30, 0.03)), fA + V((0.02, 0, 0.0)), 50),
     (b2 + 50, fA + V((0.06, -0.34, -0.01)), fA + V((0, 0, -0.01)), 50),
     (b3 - 45, fA + V((-0.03, -0.30, -0.01)), fA + V((0, 0, 0.0)), 50),
-    irisKey(gA, b3 - 12, 0.09),
-    irisKey(gA, b3 - 1, 0.04),
+    irisKey(gA, b3 - 8, 0.10),
+    irisKey(gA, b3 - 1, 0.06),
 ])
 # S2 beat 3-4: from the lamp disc, crane down to her face, macro to the eye, ride the sling
 lampc = lampc0
 SEG.append([
-    irisKey(gB, b3, 0.04),
-    irisKey(gB, b3 + 12, 0.10),
+    irisKey(gB, b3, 0.06),
+    irisKey(gB, b3 + 8, 0.11),
     (b3 + 45, eB + V((0.04, -0.06, 0.22)), fB, 45),
     (b3 + 110, V((X2 + 0.55, fB.y - 1.2, 1.55)), V((X2, fB.y + 0.05, 1.5)), 24),
     (b3 + 200, V((X2 + 0.35, fB.y - 0.95, 1.6)), V((X2, fB.y + 0.05, 1.35)), 26),
     (b4 - 40, fB + V((0.25, -0.45, 0.35)), fB, 50),
     (b4 + 60, eB + V((0.05, -0.09, 0.15)), eB + V((0, 0, 0.004)), 60),
 ] + [(f, (NEEDLE[f] + eB) / 2 + V((0.03 * math.cos(k * 0.9), -0.05, 0.085)), (NEEDLE[f] + eB) / 2, 60) for k, f in enumerate(sorted(NEEDLE)[::12])] + [
-    (b5 - 14, eB + V((-0.01, -0.03, 0.07)), eB + V((0, 0.006, 0.02)), 60),
+    (b5 - 8, eB + V((-0.01, -0.03, 0.075)), eB + V((0, 0.006, 0.02)), 60),
     (b5 - 1, eB + V((0.0, -0.02, 0.05)), eB + V((0, 0.010, 0.02)), 60),
 ])
 # S1 beats 5-7: same anatomy view on awake Mia, pull back, orbit, push into iris
 SEG.append([
-    (b5, eA + V((0.0, -0.05, 0.02)), eA + V((0, 0, 0.012)), 60),
+    (b5, eA + V((0.0, -0.075, 0.02)), eA + V((0, 0, 0.01)), 60),
     (b5 + 60, eA + V((0.03, -0.09, 0.014)), eA + V((0, 0, 0.008)), 60),
     (b5 + 140, fA + V((0.07, -0.26, 0.03)), fA + V((0.012, 0, 0.012)), 50),
     (b6 + 20, fA + V((-0.05, -0.28, 0.02)), fA + V((0.008, 0, 0.01)), 50),
@@ -986,13 +987,13 @@ SEG.append([
     (b8 + 60, e13 + V((0.1, -0.6, -0.02)), e13 + V((0.05, 0, -0.05)), 40),
     (b8 + 170, e13 + V((-0.2, -1.7, -0.4)), e13 + V((0.55, 0.15, -0.25)), 30),
     (b8 + 300, e13 + V((-0.25, -0.75, -0.1)), e13 + V((0.05, 0, -0.03)), 45),
-    irisKey(g13, b9 - 14, 0.10, s='R'),
-    irisKey(g13, b9 - 1, 0.045, s='R'),
+    irisKey(g13, b9 - 8, 0.10, s='R'),
+    irisKey(g13, b9 - 1, 0.055, s='R'),
 ])
 # S4 beat 9: out of Mia19's iris, pull back over the laptop, rising orbit through hearts
 SEG.append([
-    irisKey(g19, b9, 0.045, s='R'),
-    irisKey(g19, b9 + 12, 0.11, s='R'),
+    irisKey(g19, b9, 0.055, s='R'),
+    irisKey(g19, b9 + 8, 0.11, s='R'),
     (b9 + 60, e19 + V((0.0, -0.42, 0.02)), e19 + V((0, 0, -0.03)), 45),
     (b9 + 150, e19 + V((0.05, -1.15, 0.0)), e19 + V((0, 0, -0.18)), 35),
     (b9 + 280, e19 + V((0.55, -1.0, 0.12)), e19 + V((0, -0.2, -0.12)), 35),
@@ -1033,7 +1034,7 @@ sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3
 sc.cycles.transmission_bounces = 6; sc.cycles.transparent_max_bounces = 16; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 r.use_persistent_data = True
-r.use_motion_blur = True; r.motion_blur_shutter = 0.35
+r.use_motion_blur = True; r.motion_blur_shutter = 0.2
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
 r.use_simplify = True; r.simplify_subdivision_render = 2
 r.image_settings.file_format = 'PNG'; r.filepath = '//render/CantBlink_'
