@@ -184,7 +184,7 @@ def feet(Hm, f, pos, yaw, spread=1.0):
         Hm.key_foot(s, f, Hm.foot_xy(s, Vector(pos), yaw) , yaw)
 ground_z_override = {}
 def ground_z(x, y):  # noqa: F811 (anim_lib terrain replaced: flat floors per set)
-    if abs(x) < 10 and abs(y) < 10: return 0.0
+    if abs(x) < 3.7 and abs(y) < 2.7: return 0.0
     if 280 < x < 420: return 0.0
     return GZ
 
@@ -211,8 +211,34 @@ for f in (300, 369, 430, 492):
     grip_object(ARCH, "R", f, HEM, e + Vector((0, 0, 0.004)), Vector((0, 0.15, -1)), finger_dir=Vector((0, 1, -0.2)))
 blinks(ARCH, [60, 250, 400]); key_face(ARCH, 1, jaw=0.15, brow=0.3); key_face(ARCH, 200, jaw=0.45, brow=0.9); key_face(ARCH, 330, jaw=0.35, brow=0.8, smile=0.1)
 key_face(ARCH, 492, jaw=0.3, brow=0.7)
-vis_range(ARCH, 1, 493)
-for c_ in ARCH.children: vis_range(c_, 1, 493)
+# the archaeologist again (fills the empty valley and night beats): a silhouette at the tomb door, looking at the cliff / up at the stars
+DOORP = (0.9, 3.4, GZ)
+def const_at(rig, f):
+    for fc in iter_fcurves(rig.animation_data.action):
+        for kp in fc.keyframe_points:
+            if abs(kp.co.x - f) < 0.5: kp.interpolation = 'CONSTANT'
+def hang_hands(rig, Hm, f, yaw):
+    """relaxed arms beside the thighs (palm toward the leg, fingers down)"""
+    sc.frame_set(f); upd()
+    for s_, sx in (("L", 1), ("R", -1)):
+        th = rig.matrix_world @ rig.pose.bones["upperleg01." + s_].head
+        side = Matrix.Rotation(R_(yaw), 3, 'Z') @ Vector((sx, 0, 0))
+        fwd = Matrix.Rotation(R_(yaw), 3, 'Z') @ Vector((0, -1, 0))
+        place_hand(rig, s_, f, th + side * 0.20 + fwd * 0.03 + Vector((0, 0, -0.12)), -side, Vector((0, 0, -1)) + fwd * 0.15, skin=0.03)
+        apply_pose(rig, s_, "relaxed", f)
+        key_pole(rig, s_, f, th + side * 0.5 - fwd * 0.5 + Vector((0, 0, 0.35)))
+for f in (493, 700, 2280, F_END):
+    feet(ARCH_H, f, (DOORP[0], DOORP[1]), 0.0)
+for f, hd in ((493, (4, 0)), (560, (0, 12)), (640, (-4, -10)), (700, (2, 0)), (2280, (-10, 0)), (2380, (-22, 6)), (2470, (-24, -8)), (F_END, (-20, 0))):
+    stand(ARCH_H, f, (DOORP[0], DOORP[1], GZ), 0.0, flex=2, head=hd)
+    hang_hands(ARCH, ARCH_H, f, 0.0)
+for f in (493, 700, 2280, F_END): key_face(ARCH, f, brow=0.3)
+const_at(ARCH, 492); const_at(ARCH, 700)
+for o in [ARCH] + list(ARCH.children):
+    vis_range(o, 1, 701)
+    o.hide_render = o.hide_viewport = False
+    for k in ("hide_render", "hide_viewport"): o.keyframe_insert(k, frame=2280)
+    set_interp(o, 'CONSTANT', "hide")
 
 # ---------------- SMITH (workshop, bronze f700-1012; meteoric iron f2038-2200): seated, hammer strikes on the anvil
 WX, WY = 26.0, -24.0
@@ -285,6 +311,7 @@ for f in (1, F_REF, 1012, 2038, 2205):
     sc.frame_set(f); upd()
     hp = TONG.matrix_world @ Vector((0.36, 0.0, 0.06))
     rep_l = grip_object(SMITH, "L", f, TB0, hp, Vector((0, 0, -1)))
+    apply_pose(SMITH, "L", "wrap_grip", f, amount=0.6)
     if f == F_REF: log("tong grip", rep_l)
 for f, ln, hd in ((700, 20, (26, 0)), (800, 24, (30, 6)), (900, 20, (24, -4)), (1012, 22, (26, 0)), (2038, 22, (28, 0)), (2120, 26, (30, 4)), (2205, 22, (26, 0))):
     smith_pose(f, ln, hd)
@@ -337,7 +364,15 @@ for f in (1238, 1537):
     place_hand(SCI, "R", f, Vector((LX - 0.65, 0.30, 0.92)), Vector((0, 0, -1)), Vector((-0.1, -1, 0)), skin=0.012)
     apply_pose(SCI, "L", "relaxed", f); apply_pose(SCI, "R", "relaxed", f)
 blinks(SCI, [1270, 1350, 1460]); key_face(SCI, 1238, brow=0.2); key_face(SCI, 1380, brow=0.4, jaw=0.1); key_face(SCI, 1430, brow=1.0, jaw=0.6, squint=0.0); key_face(SCI, 1537, brow=0.9, jaw=0.35, smile=0.1)
-vis_range(SCI, 1200, 1540)
+vis_range(SCI, 1000, 1540)
+# the scientist first visits the museum: leans in at the case (hands relaxed), then the lab
+MP = (300.0 + 0.0, -0.78)
+for f in (1000, 1237): feet(SCI_H, f, MP, 180.0)
+for f, flex, hd in ((1000, 18, (18, 0)), (1100, 26, (24, 8)), (1180, 28, (26, -6)), (1237, 26, (24, 0))):
+    stand(SCI_H, f, (MP[0], MP[1], 0.0), 180.0, flex=flex, head=hd, crouch=0.02)
+    hang_hands(SCI, SCI_H, f, 180.0)
+for f in (1238,): feet(SCI_H, f, SP, 0.0)
+const_at(SCI, 1237)
 # gantry scan + screen reveal
 GAN = O["L_Gantry"]; rv = bpy.data.materials["ScanScreen"].node_tree.nodes["ScanReveal"].outputs[0]
 for f, gx, r in ((1238, LX - 0.62, 0.0), (1262, LX - 0.62, 0.0), (1420, LX + 0.22, 1.02), (1537, LX + 0.22, 1.02)):
@@ -562,13 +597,16 @@ def scr_c(): sc.frame_set(1500); return SCR.matrix_world.translation.copy(), (SC
 SCC, SCN = scr_c()
 SEG.append([
     (1238, macro(DL)[0], macro(DL)[1], 30, 2.8),
+    (1268, P(LX - 0.15, -1.45, 1.22), P(LX - 0.2, -0.27, 1.08), 30),                  # the scanner case: the logo reads in full
+    (1352, P(LX - 0.25, -1.30, 1.20), P(LX - 0.2, -0.27, 1.10), 30),
     (1300, DL.location + P(-0.30, -0.85, 0.95), DL.location + P(0.05, 0.1, 0.0), 26),
-    (1380, SCH + P(0.20, -0.95, -0.10), SCH + P(0, 0, -0.10), 45, 2.8),      # close on her face over the scanner
-    (1440, SCH + P(0.35, -0.85, -0.12), SCH + P(0, 0, -0.10), 50, 2.8),      # her eyes widen
+    (1395, SCH + P(0.20, -0.95, -0.10), SCH + P(0, 0, -0.10), 45, 2.8),      # close on her face over the scanner
+    (1445, SCH + P(0.35, -0.85, -0.12), SCH + P(0, 0, -0.10), 50, 2.8),      # her eyes widen
     (1490, SCC + SCN * 1.1 + P(0, 0, 0.30), SCC, 30),
-    (1537, SCC + SCN * 0.30, SCC, 30)])
+    (1537, SCC + SCN * 0.75 + P(-0.25, 0, 0.12), SCC.lerp(SCH, 0.25), 30)])     # monitor + her, the pattern on screen
+WIN = Vector(O["Meteorite"]["window"]) + Vector((SX, 0, 0)) if "window" in O["Meteorite"] else Vector((SX, -0.3, 0))
 SEG.append([
-    (1538, P(SX, -0.58, 0.05), P(SX, 0, 0), 30, 4.0),              # the same pattern, now an etched meteorite face
+    (1538, WIN + P(0.0, -0.45, 0.05), WIN, 35, 4.0),              # the same pattern, now a polished window in a pitted meteorite
     (1610, P(SX + 1.0, -2.4, 0.6), P(SX, 0, 0), 30),
     (1687, P(SX + 1.6, -3.0, 1.8), P(SX, 0, -1.0), 26),            # Earth below
     (1740, P(SX + 2.5, -4.0, -12), P(SX, 0, -24), 28),             # the dive: meteorite glowing, trail growing
@@ -597,9 +635,9 @@ SEG.append([
     (2290, P(-0.3, 0.3, 3.25), P(-0.3, 0.4, 7.0), 24),                       # rising to the ceiling
     (2294, P(-0.3, 0.3, 4.05), P(-0.3, 2.0, 7.0), 24),                       # through it (4 frames)
     (2304, P(-0.2, 0.0, GZ + 1.0), P(0, 40, GZ + 16), 22),
-    (2350, P(0.0, -2.0, GZ + 2.2), P(0, 40, GZ + 26), 22),                   # the night valley, cliffs against the stars
-    (2420, P(0.0, -4.5, GZ + 2.6), P(0, 40, GZ + 36), 20),
-    (F_END, P(0.0, -1.5, GZ + 2.4), P(0, 40, GZ + 46), 22)])
+    (2350, P(-0.6, -3.0, GZ + 1.5), P(0.4, 40, GZ + 24), 22),                # the night valley: the archaeologist at the door, looking up
+    (2420, P(0.2, -4.5, GZ + 1.6), P(0.6, 40, GZ + 26), 20),
+    (F_END, P(0.4, -2.6, GZ + 1.5), P(0.7, 40, GZ + 24), 22)])
 cam_d.dof.use_dof = True; cam_d.dof.focus_object = TGT
 SEG_ENDS = []
 for seg in SEG:
