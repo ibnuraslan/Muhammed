@@ -10,8 +10,8 @@ from mathutils import Quaternion
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "finger_common.py")).read())
 a = sys.argv[sys.argv.index("--") + 1:]
 scan = json.load(open(a[0])); out = a[1]
-RAMP = 6; LO, HI, CLEAR = 0.0005, 0.0028, 0.0065
-ANG = sorted([x * 2 for x in range(-20, 21)], key=abs)
+RAMP = 2; LO, HI, CLEAR = 0.0005, 0.0028, 0.0065
+ANG = sorted([x for x in range(-40, 41)], key=abs)   # 1 deg steps, +-40
 import math
 
 def fcs(o):
