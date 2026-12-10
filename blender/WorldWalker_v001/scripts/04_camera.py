@@ -92,9 +92,10 @@ ck(E0 + 12, "EUROPE", (-1.1, -2.4, 1.85), (0.4, 6.0, 1.2))
 ck(E0 + 42, "EUROPE", (1.5, -2.4, 1.75), (0.0, -0.5, 1.5))
 ck(E0 + 75, "EUROPE", (1.6, 0.9, 1.65), (0.0, -0.5, 1.5))
 ck(E_STEP - 10, "EUROPE", (1.15, 1.25, 1.62), (0.0, -0.4, 1.58))
-# two-shot: side-on and wide enough for both (37 deg hFOV), then push in to close on his smile
-ck(END - 40, "EUROPE", (4.6, 1.55, 1.62), (0.15, 1.55, 1.35))
-ck(END - 12, "EUROPE", (1.9, 2.5, 1.64), (0.05, 0.75, 1.5))
+# two-shot from behind him toward her (both inside the 37 deg hFOV), then swing round to close on his smile
+ck(E_STEP + 6, "EUROPE", (1.75, -0.95, 1.72), (0.0, -0.2, 1.45))   # arc round his right side, he stays in frame
+ck(END - 40, "EUROPE", (0.9, -1.6, 1.75), (0.15, 1.2, 1.25))
+ck(END - 20, "EUROPE", (1.55, 0.9, 1.68), (0.05, 0.65, 1.5))
 ck(END, "EUROPE", (1.05, 2.05, 1.63), (0.05, 0.75, 1.56))
 
 CK.sort(key=lambda k: k[0])
