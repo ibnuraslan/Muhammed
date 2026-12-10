@@ -1,0 +1,86 @@
+[
+ {
+  "frame": 1,
+  "sec": 86.5,
+  "pink_px": 0,
+  "mean": 0.362
+ },
+ {
+  "frame": 200,
+  "sec": 93.6,
+  "pink_px": 0,
+  "mean": 0.391
+ },
+ {
+  "frame": 420,
+  "sec": 93.1,
+  "pink_px": 0,
+  "mean": 0.406
+ },
+ {
+  "frame": 480,
+  "sec": 89.8,
+  "pink_px": 0,
+  "mean": 0.426
+ },
+ {
+  "frame": 700,
+  "sec": 92.1,
+  "pink_px": 0,
+  "mean": 0.521
+ },
+ {
+  "frame": 895,
+  "sec": 12.0,
+  "pink_px": 0,
+  "mean": 0.973
+ },
+ {
+  "frame": 990,
+  "sec": 80.4,
+  "pink_px": 0,
+  "mean": 0.29
+ },
+ {
+  "frame": 1080,
+  "sec": 45.9,
+  "pink_px": 0,
+  "mean": 0.41
+ },
+ {
+  "frame": 1200,
+  "sec": 111.3,
+  "pink_px": 0,
+  "mean": 0.271
+ },
+ {
+  "frame": 1250,
+  "sec": 102.5,
+  "pink_px": 0,
+  "mean": 0.302
+ },
+ {
+  "frame": 1300,
+  "sec": 106.1,
+  "pink_px": 0,
+  "mean": 0.22
+ },
+ {
+  "frame": 1350,
+  "sec": 100.9,
+  "pink_px": 0,
+  "mean": 0.315
+ },
+ {
+  "frame": 1400,
+  "sec": 110.4,
+  "pink_px": 0,
+  "mean": 0.294
+ },
+ {
+  "frame": 1450,
+  "sec": 113.8,
+  "pink_px": 0,
+  "mean": 0.288
+ }
+]
