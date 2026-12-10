@@ -87,5 +87,43 @@ for a, b in RANGES:
                 push(f, s, nrm.normalized() * (-sd + GAP)); moved += 1
         print("CONTACT pass", it, "frames pushed", moved, "worst before pass (mm)", round(worst * 1000, 1))
         if moved == 0: break
+# last resort for the few frames a directional push cannot clear (fingertip inside the 3 mm basin shell):
+# try small offsets of that hand, keep the first one the scan's own parity-confirmed measure calls clean
+BT = None
+def basin_depth(f, s):
+    global BT
+    fs(f); dg = bpy.context.evaluated_depsgraph_get(); e = BODY.evaluated_get(dg); m = e.to_mesh()
+    P = [e.matrix_world @ m.vertices[i].co for i in HV[s]]; e.to_mesh_clear(); t = bvh_of(O["Basin"]); worst = 0.0
+    for p in P:
+        co, nrm, idx, d = t.find_nearest(p, 0.03)
+        if co is None or (p - co).dot(nrm) >= 0: continue
+        ins = 0
+        for dv in (Vector((0, 0, 1)), Vector((1, 0, 0)), Vector((0, -1, 0))):
+            o_, hits = p.copy(), 0
+            for _ in range(12):
+                loc, nn, ii, dd = t.ray_cast(o_, dv, 3.0)
+                if loc is None: break
+                hits += 1; o_ = loc + dv * 1e-5
+            ins += hits % 2
+        if ins >= 2: worst = min(worst, -d)
+    return worst
+c_ = O["Basin"].matrix_world.translation
+fixed = 0; left = []
+for f in list(range(330, 372)) + list(range(452, 475)):
+    for s in "LR":
+        if basin_depth(f, s) > -0.0005: continue
+        fs(f); wr = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head - c_; wr.z = 0; wr.normalize()
+        ok = False
+        for v in ((0, 0, .003), (0, 0, .006), "in4", "out4", "in4up3", "out4up3", (0, 0, .010), "in8", "out8"):
+            if isinstance(v, str):
+                k = float(v[v.find("n") + 1 if v.startswith("in") else 3:].split("up")[0]) / 1000
+                vec = (-wr if v.startswith("in") else wr) * k + (Vector((0, 0, .003)) if "up" in v else Vector())
+            else: vec = Vector(v)
+            push(f, s, vec)
+            if basin_depth(f, s) > -0.0005: ok = True; break
+            push(f, s, -vec)
+        if ok: fixed += 1
+        else: left.append((f, s))
+print("CONTACT basin brute force fixed", fixed, "left", left[:20])
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("CONTACTS_DONE", OUT)
