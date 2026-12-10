@@ -1,8 +1,8 @@
 [
 "temple <Vector (-3.4855, -1.1773, 1.6629)> True",
 "bark <Vector (-0.5165, -0.1033, 1.6630)> dist 3.156",
-"bundle palm L Oak_Band (-0.548, -0.283, 1.26)",
-"bundle palm R Oak_Band (-0.615, -0.209, 1.26)",
+"bundle palm L Strap (-0.442, -0.222, 1.28)",
+"bundle palm R Strap (-0.537, -0.106, 1.28)",
 "GRIP_ERR Man R 1452 mm 11.7 deg 51.6",
 "GRIP_ERR Man R 1452 mm 10.7 deg 62.1",
 "GRIP_ERR Man R 1452 mm 8.7 deg 57.9",

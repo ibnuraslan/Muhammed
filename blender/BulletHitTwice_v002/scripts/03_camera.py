@@ -144,7 +144,8 @@ def deepest(rig, s_, dg_):
         if not all(lo[i] <= wr[i] <= hi[i] for i in range(3)): continue
         ev = o.evaluated_get(dg_); inv = o.matrix_world.inverted(); M3 = o.matrix_world.to_3x3()
         for p in pts:
-            ok, loc, nrm, _ = ev.closest_point_on_mesh(inv @ p, distance=0.08)
+            try: ok, loc, nrm, _ = ev.closest_point_on_mesh(inv @ p, distance=0.08)
+            except RuntimeError: break
             if not ok: continue
             nw = (M3 @ nrm).normalized(); d = -(p - o.matrix_world @ loc).dot(nw)
             if d > best[0]: best = (d, nw)
@@ -173,6 +174,7 @@ def clear_fingers(rig, f0, f1, label):
         for f in sorted(sm):
             fs(f); pb.matrix = Matrix.Translation(inv3 @ sm[f]) @ orig[f]; pb.keyframe_insert("location", frame=f, group="IK_hand." + s_)
         log("finger clear", label, s_, "frames", min(raw), "-", max(raw), "max push mm", round(max(v.length for v in raw.values()) * 1000, 1))
+for o in CONTACT: o.hide_viewport = False             # an object hidden in the viewport has no evaluated mesh
 for _pass in (1, 2):
     clear_fingers(MAN, 1, E["BLACK"], "man%d" % _pass)
     clear_fingers(READER, E["NEWS"], END, "reader%d" % _pass)
