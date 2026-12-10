@@ -1,8 +1,19 @@
 # BulletHitTwice_v001: C09 "The Bullet That Hit Him Twice" (batch 3)
 
-**Status: IN REVIEW, not packaged.** No `.blend` is delivered yet. It is pushed only on PASS, after the retime to the client VO,
-with a "Render check: PASS" block here. `review/preview.mp4` is the moving preview of the current build (every 5th frame,
-270×480, Cycles 4 samples + OIDN, frame numbers burned in) with the synthesised SFX bed (`review/sfx_mix.wav`).
+**Status: READY FOR DIRECTOR REVIEW: packaged, timed to the client VO.** `BulletHitTwice_v001_60fps.blend` (35 MB) plus
+`BulletHitTwice_v001_VO.mp3`; farm settings in `SETTINGS.md`. `review/preview.mp4` is the moving preview of this exact build
+(every 5th frame, 270×480, Cycles 4 samples + OIDN, frame numbers burned in) with the client VO and the SFX bed (`review/sfx_mix.wav`).
+
+## Render check: PASS
+Run on the delivered file with `blender --factory-startup -b BulletHitTwice_v001_60fps.blend --python scripts/render_check.py`:
+- 0 libraries, 0 unpacked images, the VO packed on a sound strip from frame 1, 0 drivers, one camera (`CAM_Film`), no markers.
+- 1080×1920 at 100 %, 60 fps, frames 1–2320, PNG to `//render/BulletHitTwice_v001_####.png`, Cycles 9 samples adaptive + OIDN, AgX Punchy.
+- Full-resolution test frames on a 4-core CPU: f50 67 s, f1015 63 s, f1300 88 s, **f1340 109 s (the slowest)**, f1370 101 s, f1950 29 s.
+  All are ≤120 s, with no black, empty or pink frames (`review/render_check.jpg`). At 14 samples the fire frames took 127–131 s;
+  at 9 samples they look the same side by side.
+- Checks on the retimed build: qa_check (only the known intended macro, prop and hat flags), clip_scan (hands clear of the thighs
+  after the fix; the remaining flags are hidden behind the crates), limb_check (only the known shoulder and bundle-press false positives),
+  body_prop_cross (every crossing seen at full resolution: hidden by the crates or the frame edge, or the intended axe, bundle and match grips).
 
 One man (ONE MPFB model, young then 10+ years older with grey hair and a fedora), one oak, one continuous camera.
 1080×1920, 60 fps, Cycles, AgX Punchy. **Timed to the client VO** (`BulletHitTwice_v001_VO.mp3`, 38.1 s; speech 0.00–37.76 s):
