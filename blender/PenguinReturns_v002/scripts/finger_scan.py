@@ -38,6 +38,17 @@ for f in range(sc.frame_start, sc.frame_end + 1, STEP):
             co, nrm, idx, d = t.find_nearest(p, 0.05)
             if co is None: continue
             sd = d if (p - co).dot(nrm) >= 0 else -d
+            if sd < 0:
+                # confirm with ray parity (normals on downloaded meshes can be flipped or shells open)
+                ins = 0
+                for dv in (Vector((0, 0, 1)), Vector((1, 0, 0)), Vector((0, -1, 0))):
+                    o_, hits = p.copy(), 0
+                    for _ in range(12):
+                        loc, nn, ii, dd = t.ray_cast(o_, dv, 3.0)
+                        if loc is None: break
+                        hits += 1; o_ = loc + dv * 1e-5
+                    ins += hits % 2
+                if ins < 2: sd = abs(sd)
             dmin = min(dmin, sd)
         if dmin < 0.05:
             contacts.setdefault(n, []).append((f, round(dmin * 1000, 1)))
