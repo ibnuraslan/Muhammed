@@ -449,7 +449,7 @@ for o, bn_ in ((H1, "spine.007_32"), (H2, "spine.009_18"), (H3, "spine.008_31"),
 print("HARNESS ok, chest point", tuple(round(x, 3) for x in CHEST_PT))
 # the wound: a small clean red graze on the right foreleg, hidden until the fight (animation stage keys it)
 bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.022)
-gz = bpy.context.active_object; gz.name = "Dog_graze"; gz.scale = (0.30, 0.55, 0.95)
+gz = bpy.context.active_object; gz.name = "Dog_graze"; gz.scale = (0.38, 0.70, 1.15)
 gz.data.materials.append(mat("M_Graze", (0.42, 0.03, 0.02), rough=0.55))
 shin = "front_shin.R_26"
 gp = bone_w(shin).lerp(bone_w(shin, "tail"), 0.35)
@@ -532,6 +532,7 @@ for nm, side, age, race, skin, hair, eb, ht, wt in SOLDIERS:
     sw = (2 * hw + 0.045) / hdim.x
     hel = bpy.data.objects.new(nm + ".helmet", hs.data.copy()); C_CHR.objects.link(hel)
     hel.data.transform(Matrix.Scale(sw, 4))
+    if side == "enemy": hel.data.transform(Matrix.Diagonal((1.0, 1.0, 0.86, 1.0)))     # shallower shell: the brim clears the eyes
     vs = [v.co for v in hel.data.vertices]; zt_ = max(v.z for v in vs)
     shell_t = 0.006 if side == "ally" else 0.008
     hel.location = (hc.x, hc.y + 0.005, hc.z + 0.012 + shell_t - zt_ + (0.018 if side == "enemy" else 0.0))   # inner crown about 1 cm above the scalp/hair top
