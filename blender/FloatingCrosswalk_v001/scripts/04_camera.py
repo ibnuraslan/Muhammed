@@ -235,6 +235,11 @@ for nd in bpy.data.materials["Asphalt"].node_tree.nodes:
 for m in bpy.data.materials:
     if m.name.startswith("Paint_"):
         k = m.name.split("_")[1]
-        if k in _PAINT: m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*_PAINT[k], 1)
+        if k in _PAINT:
+            pb_ = m.node_tree.nodes["Principled BSDF"]
+            pb_.inputs["Base Color"].default_value = (*_PAINT[k], 1)
+            pb_.inputs["Specular IOR Level"].default_value = 0.0 if k != "top" else 0.15     # no grazing sky sheen on the dark paint
+            pb_.inputs["Roughness"].default_value = 0.9
+_ap = bpy.data.materials["Asphalt"].node_tree.nodes["Principled BSDF"]; _ap.inputs["Specular IOR Level"].default_value = 0.12
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("CAM_SAVED", OUT)

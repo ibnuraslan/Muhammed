@@ -68,7 +68,8 @@ def paint_mat(kind, reveal=False):
     m = bpy.data.materials.get(nm)
     if m: return m
     m = bpy.data.materials.new(nm); m.use_nodes = True; nt = m.node_tree; p = nt.nodes["Principled BSDF"]
-    p.inputs["Base Color"].default_value = (*PAINT[kind], 1); p.inputs["Roughness"].default_value = 0.62
+    p.inputs["Base Color"].default_value = (*PAINT[kind], 1); p.inputs["Roughness"].default_value = 0.9
+    p.inputs["Specular IOR Level"].default_value = 0.0 if kind != "top" else 0.15
     if reveal:
         # painted where the vertex coordinate 'u' (0 at the start of the stroke, 1 at the end) is below the object's 'prog'
         at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_type = 'GEOMETRY'; at.attribute_name = "u"
