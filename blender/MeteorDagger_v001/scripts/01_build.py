@@ -44,7 +44,7 @@ M_BRONZE = noisy("Bronze", (0.80, 0.45, 0.16), (0.62, 0.33, 0.12), scale=25, rou
 M_COPPER = noisy("Copper", (0.85, 0.36, 0.18), (0.62, 0.26, 0.14), scale=25, rough=0.35, bump=0.15, metal=1.0)
 M_IRON = mat("PolishedIron", (0.78, 0.80, 0.85), rough=0.2, metal=1.0)
 M_QUARTZ = noisy("Quartzite", (0.62, 0.30, 0.20), (0.78, 0.45, 0.32), scale=5, rough=0.5, bump=0.2)
-M_LINEN = fabric("Linen", (0.80, 0.66, 0.44), scale=600, bump=0.2)
+M_LINEN = fabric("Linen", (0.80, 0.66, 0.44), scale=600, bump=0.2); M_LINEN.use_fake_user = True   # the shroud (stage B) uses it
 M_WOOD = noisy("Wood", (0.42, 0.22, 0.10), (0.58, 0.33, 0.15), scale=12, rough=0.55, bump=0.2)
 M_EBONY = mat("Ebony", (0.06, 0.04, 0.03), rough=0.35)
 M_SAND = noisy("Sand", (0.95, 0.62, 0.26), (0.88, 0.50, 0.18), scale=1.5, rough=0.85, bump=0.25)
@@ -576,6 +576,7 @@ for c in list(MUM.children):
 MUM_B.data.materials.clear(); MUM_B.data.materials.append(M_BANDAGE)
 eye_group_fix()
 for _m in list(bpy.data.materials) + list(bpy.data.textures) + list(bpy.data.images): _m.use_fake_user = False
+M_LINEN.use_fake_user = True   # kept for the shroud (stage B)
 for o in (ARCH, SMITH, SMITH2, SCI, MUM):
     to_col(o, "Chars")
     for c in o.children: to_col(c, "Chars")

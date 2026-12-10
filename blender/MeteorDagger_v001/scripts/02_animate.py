@@ -380,7 +380,7 @@ vis_range(SCI, 1000, 1540)
 # the scientist first visits the museum: leans in at the case (hands relaxed), then the lab
 MP = (300.0 + 0.0, -0.78)
 for f in (1000, 1237): feet(SCI_H, f, MP, 180.0)
-for f, flex, hd in ((1000, 18, (18, 0)), (1100, 26, (24, 8)), (1180, 28, (26, -6)), (1237, 26, (24, 0))):
+for f, flex, hd in ((1000, 18, (14, 0)), (1100, 24, (10, 8)), (1180, 26, (12, -6)), (1237, 26, (20, 0))):
     stand(SCI_H, f, (MP[0], MP[1], 0.0), 180.0, flex=flex, head=hd, crouch=0.02)
     hang_hands(SCI, SCI_H, f, 180.0)
 for f in (1238,): feet(SCI_H, f, SP, 0.0)
@@ -650,8 +650,8 @@ SEG.append([
 SEG.append([
     (1013, macro(DM)[0], macro(DM)[1], 30, 2.8),
     (1045, DM.location + P(0.0, -0.16, 0.78), DM.location + P(0.02, 0, 0), 30, 4.0),     # up out of the open-top case
-    (1105, SCHM + P(-0.95, 1.30, 0.05), SCHM.lerp(DM.location, 0.3), 30),       # her face 3/4 as she leans in over the case
-    (1175, SCHM + P(0.85, 1.35, 0.10), SCHM.lerp(DM.location, 0.3), 30),
+    (1105, SCHM + P(-0.80, 1.05, -0.42), SCHM + P(0, 0, -0.08), 34, 2.8),       # her face 3/4 as she leans in over the case
+    (1175, SCHM + P(0.75, 1.10, -0.40), SCHM + P(0, 0, -0.08), 34, 2.8),
     (1210, DM.location + P(0.0, -0.16, 0.78), DM.location + P(0.02, 0, 0), 30, 4.0),
     (1237, macro(DM)[0], macro(DM)[1], 30, 2.8)])
 SCR = O["L_Screen"]
@@ -681,21 +681,21 @@ def in_frame(cam, head, tgt, lim=20.0):
         t_ = t_.lerp(head, 0.25); b_ = (t_ - cam).normalized()
     return t_
 segA = []
-for f in (1641, 1675, 1710, 1745):
+for f in (1641, 1670, 1700):
     H2 = headw(SM2, f); c_ = H2 - FWD2 * 1.5 - RT2 * 0.55 + P(0, 0, -0.55)
     segA.append((f, c_, in_frame(c_, H2, H2 + (fall_at(f) - H2).normalized() * 6.0, 24.0), 24))
 SEG.append(segA)
 segB = []
-for f in (1746, 1800, 1850):
+for f in (1701, 1775, 1850):
     H2 = headw(SM2, f); yo, el = look_angles(f); gz_ = Matrix.Rotation(R_(yo * 0.6), 3, 'Z') @ FWD2
     segB.append((f, H2 + gz_ * 1.05 + RT2 * 0.35 + P(0, 0, -0.22), H2 + P(0, 0, -0.03), 42, 2.8))
 SEG.append(segB)
 dI = Vector((IMP.x - ONL.x, IMP.y - ONL.y, 0)).normalized(); rI = dI.cross(Vector((0, 0, 1)))
 segC = []
 for f in (1851, 1900, 1935, 1980, 2022):
-    H2 = headw(SM2, f); c_ = H2 - dI * 1.4 - rI * 0.6 + P(0, 0, 0.05)
-    segC.append((f, c_, in_frame(c_, H2, IMP + P(0, 0, 9), 22.0), 30))
-H2 = headw(SM2, 2037); c_ = H2 - dI * 1.4 - rI * 0.6 + P(0, 0, 0.05)
+    H2 = headw(SM2, f); c_ = H2 - dI * 1.25 - rI * 0.32 + P(0, 0, 0.12)
+    segC.append((f, c_, in_frame(c_, H2, IMP + P(0, 0, 9), 14.0), 30))
+H2 = headw(SM2, 2037); c_ = H2 - dI * 1.25 - rI * 0.32 + P(0, 0, 0.12)
 segC.append((2037, c_, IMP + P(0, 0, 3), 140))                  # zoom into the fireball (fire match to the forge)
 SEG.append(segC)
 CO = Vector((WX + 1.6, WY + 1.8, GZ + 0.64))
