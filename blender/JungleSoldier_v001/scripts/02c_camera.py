@@ -22,9 +22,9 @@ k(145, (0.95, 0.05, 1.20), (0.55, 2.10, 1.30), 24)
 k(200, (0.90, 0.20, 1.15), (0.52, 2.05, 1.15), 26)
 k(250, (0.85, 0.30, 1.12), (0.50, 2.00, 1.08), 28)
 k(300, (0.80, 0.45, 1.05), (0.50, 2.00, 1.05), 30)
-k(368, (0.72, 0.95, 0.85), (0.55, 2.10, 1.18), 34)
+k(368, (0.72, 0.75, 0.92), (0.55, 2.10, 1.05), 30)
 # B2: the glare, the crumple, the fling onto the leaflet-strewn ground (face kept in frame)
-k(430, (0.45, 1.00, 0.88), (0.55, 2.10, 1.18), 34)
+k(430, (0.45, 0.85, 0.92), (0.55, 2.10, 1.08), 30)
 k(470, (0.95, 0.50, 1.10), (0.60, 2.00, 0.85), 26)
 k(518, (0.90, 0.55, 0.95), (0.70, 1.95, 0.70), 26)
 # B3: low angle as he rises and scans the sky, then tracking low beside him into the jungle
@@ -41,9 +41,10 @@ k(1140, (-1.20, -2.50, 11.0), (-1.80, 4.00, 0.50), 24)
 k(1195, (0.00, -8.00, 30.0), (0.00, 120.0, 10.0), 24)
 k(1243, (4.00, -9.00, 34.0), (60.0, 260.0, 20.0), 24)
 # B5: dive back down to the rock: coconut, the strike, the rice, the roar overhead
+k(1262, (-0.60, -1.00, 6.00), (-1.30, 0.40, 0.60), 26)
 k(1285, (-0.70, 1.75, 1.10), (-1.35, 0.45, 0.90), 28)
-k(1318, (-0.75, 1.55, 0.75), (-1.45, 0.60, 0.70), 30)
-k(1345, (-0.80, 1.60, 0.85), (-1.40, 0.45, 0.80), 30)
+k(1318, (-2.35, 0.80, 0.90), (-1.45, 0.70, 0.55), 30)
+k(1345, (-2.30, 1.10, 1.00), (-1.40, 0.50, 0.75), 30)
 k(1375, (-1.60, 1.60, 1.30), (-3.30, 3.60, 0.50), 26)
 k(1410, (-2.40, 1.70, 1.10), (-3.60, 3.75, 0.45), 30)
 k(1445, (-1.20, 1.70, 0.95), (-1.40, 0.40, 0.95), 28)
@@ -55,8 +56,10 @@ k(1612, (-0.40, 1.50, 0.65), (34, -3, 16), 20)
 k(1645, (0.90, 5.20, 1.40), (-0.50, 3.60, 1.20), 26)
 k(1700, (0.90, 5.40, 1.45), (0.00, 6.80, 1.35), 28)
 k(1770, (0.35, 5.25, 1.55), (0.00, 6.90, 1.45), 34)
-k(1850, (-0.40, 5.45, 1.60), (0.00, 6.90, 1.50), 34)
-k(1905, (0.50, -1.50, 4.00), (2.0, 10.0, 20.0), 24)
+k(1800, (0.75, 5.30, 1.30), (0.00, 6.90, 1.25), 34)
+k(1850, (-0.55, 5.35, 1.45), (0.00, 6.90, 1.40), 34)
+k(1890, (0.30, 3.20, 2.20), (0.00, 6.80, 1.60), 28)
+k(1915, (0.40, 0.50, 4.00), tuple(at(FTR, 1915)), 24)
 # the rise up into the sky, after the fighter (clear of the crown)
 def ftr(f, off): return at(FTR, f) + V(off)
 E2 = r'''
@@ -111,7 +114,30 @@ for f in range(1, END + 1):
     CAM.location = p; CAM.rotation_euler = e
     CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_euler", frame=f)
     CAM.data.lens = lx(f); CAM.data.keyframe_insert("lens", frame=f)
-for o in (CAM, CAM.data):
+# quality bar: shallow focus on the close-ups (focus on the aim point), a rim light behind the subject that follows
+# the camera, and a small catchlight above the lens
+CAM.data.dof.use_dof = True
+RIM = bpy.data.objects.get("RimSpot")
+if RIM is None:
+    ld = bpy.data.lights.new("RimSpot", 'SPOT'); ld.spot_size = math.radians(55); ld.spot_blend = 0.6; ld.color = (1.0, 0.82, 0.55)
+    ld.shadow_soft_size = 0.3; RIM = bpy.data.objects.new("RimSpot", ld); sc.collection.objects.link(RIM)
+CL = bpy.data.objects.get("CatchLight")
+if CL is None:
+    ld = bpy.data.lights.new("CatchLight", 'POINT'); ld.energy = 6.0; ld.shadow_soft_size = 0.04; ld.color = (1.0, 0.97, 0.92)
+    CL = bpy.data.objects.new("CatchLight", ld); sc.collection.objects.link(CL); CL.parent = CAM; CL.location = (0, 0.22, 0)
+RIM.animation_data_clear(); RIM.data.animation_data_clear()
+for f in range(1, END + 1):
+    p = V([fx[i](f) for i in range(3)]); t = V([tx[i](f) for i in range(3)]); L = lx(f); dist = (t - p).length
+    CAM.data.dof.focus_distance = max(0.3, dist); CAM.data.dof.aperture_fstop = 2.8 if L >= 34 else (4.5 if L >= 28 else 9.0)
+    if dist > 9.0: CAM.data.dof.aperture_fstop = 16.0
+    CAM.data.dof.keyframe_insert("focus_distance", frame=f); CAM.data.dof.keyframe_insert("aperture_fstop", frame=f)
+    if f % 2 and f != END: continue
+    back = (t - p); back.z = 0
+    back = back.normalized() if back.length > 1e-4 else V((0, 1, 0))
+    RIM.location = t + back * 2.6 + V((0, 0, 1.3)); RIM.rotation_euler = (t - RIM.location).to_track_quat('-Z', 'Y').to_euler()
+    RIM.data.energy = 650.0 if dist < 8.0 else 0.0
+    RIM.keyframe_insert("location", frame=f); RIM.keyframe_insert("rotation_euler", frame=f); RIM.data.keyframe_insert("energy", frame=f)
+for o in (CAM, CAM.data, RIM, RIM.data):
     for fc in iter_fcurves(o.animation_data.action):
         for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 sc["CAM_KEYS"] = str([(f, tuple(round(x, 2) for x in p), tuple(round(x, 2) for x in t), l) for f, p, t, l in K])

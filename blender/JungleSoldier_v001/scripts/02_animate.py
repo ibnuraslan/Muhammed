@@ -139,7 +139,7 @@ def knees_hands(f, yaw, rig=SOL, ctrl=None):
     fw = yaw_dir(yaw)
     for s in "LR":
         k = Wh(rig, "lowerleg01." + s)
-        surface_hand(ctrl, s, f, k + Vector((0, 0, 0.065)) + fw * 0.02, fw * 0.6 + Vector((0, 0, -0.8)), pose="relaxed",
+        surface_hand(ctrl, s, f, k + Vector((0, 0, 0.095)) + fw * 0.03, fw * 0.6 + Vector((0, 0, -0.8)), pose="relaxed",
                      normal=(0, 0, -1), skin=0.012)
 def path_walk(H, ctrl, pts, f0, f1, end_yaw=None, stride=0.62, lift=0.07, crouch_=0.03, lean=6.0, arms=True):
     p = path_fn(pts); yf = yaw_from_path(p, f0, f1, end_yaw=end_yaw)
@@ -184,7 +184,7 @@ owner_switch(LEAF, FG, SOL, "wrist.R", log=log)
 crouch(330, S1, Y1, depth=0.26, flex=8)
 fs(330); sh = Wh(SOL, "upperarm01.R"); eye = (Wh(SOL, "eye.L") + Wh(SOL, "eye.R")) / 2; fw1 = yaw_dir(Y1); lf1 = lat_of(Y1)
 shm = (Wh(SOL, "upperarm01.R") + Wh(SOL, "upperarm01.L")) / 2
-read_pt = shm + fw1 * 0.40 + Vector((0, 0, -0.24)) - lf1 * 0.03
+read_pt = shm + fw1 * 0.40 + Vector((0, 0, -0.05)) - lf1 * 0.03
 for f in (330, 368, 400):
     HS_.key_hand("R", f, read_pt - fw1 * 0.05 + Vector((0, 0, -0.02 + 0.004 * math.sin(f / 9))), fw1 * 1.0 + Vector((0, 0, 0.45)), -fw1 * 0.4 + Vector((0, 0, 1)) * -0.9, pole=sh - lf1 * 0.4 + Vector((0, 0, -0.45)))
 for f in (330, 368):
@@ -271,7 +271,7 @@ fs(1244); fw5 = yaw_dir(Y5); lf5 = lat_of(Y5)
 COCO.rotation_mode = 'QUATERNION'
 knees_hands(1244, Y5)
 crouch(1262, S5, Y5 - 8, depth=0.36, flex=30, side=-4)
-fs(1262); sh = Wh(SOL, "upperarm01.L"); surface_hand(SC_, "L", 1262, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.065)), fw5 * 0.6 + Vector((0, 0, -0.8)))
+fs(1262); sh = Wh(SOL, "upperarm01.L"); surface_hand(SC_, "L", 1262, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.095)), fw5 * 0.6 + Vector((0, 0, -0.8)))
 fs(1262); sh = Wh(SOL, "upperarm01.R")
 # he arrives with the coconut already in his hand (relocated while the camera is in the sky; it is not seen before f1244)
 fs(1262); hold = Wh(SOL, "upperarm01.R") + fw5 * 0.34 + Vector((0, 0, -0.30)) - lf5 * 0.02
@@ -292,8 +292,8 @@ ball_hand(HS_, SOL, "R", 1306, mid_pt, fw5 + Vector((0, 0, 0.3)), (fw5 + Vector(
 crouch(1318, S5, Y5, depth=0.36, flex=20)
 fs(1318)
 ball_hand(HS_, SOL, "R", 1318, STRIKE, fw5, Vector((0, 0, -1)), REL["S_R_ball"], pole=Wh(SOL, "upperarm01.R") - lf5 * 0.6)
-fs(1290); surface_hand(SC_, "L", 1290, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.065)), fw5 * 0.6 + Vector((0, 0, -0.8)))
-fs(1318); surface_hand(SC_, "L", 1318, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.065)), fw5 * 0.6 + Vector((0, 0, -0.8)))
+fs(1290); surface_hand(SC_, "L", 1290, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.095)), fw5 * 0.6 + Vector((0, 0, -0.8)))
+fs(1318); surface_hand(SC_, "L", 1318, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.095)), fw5 * 0.6 + Vector((0, 0, -0.8)))
 # crack: the whole nut hides, the two halves fall apart, white flesh up, a splash of water
 fs(1318); Mstrike = COCO.matrix_world.copy()
 vis(COCO, 1318, True); vis(COCO, 1319, False)
@@ -326,7 +326,7 @@ HS_.key_hand("R", 1330, STRIKE + Vector((0, 0, 0.16)) - fw5 * 0.1, fw5 * 0.6 + V
 apply_pose(SOL, "R", "open_alarm", 1322)
 face(SOL, 1290, brow=0.0, squint=0.6, jaw=0.2); face(SOL, 1318, brow=-0.6, squint=0.9, jaw=0.45); face(SOL, 1340, brow=0.4, squint=0.2, jaw=0.15, smile=0.35)
 for f, t in ((1262, coco_ground), (1290, up_pt), (1318, STRIKE), (1345, STRIKE)): head_to(SC_, f, t)
-fs(1345); surface_hand(SC_, "L", 1345, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.065)), fw5 * 0.6 + Vector((0, 0, -0.8)))
+fs(1345); surface_hand(SC_, "L", 1345, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.095)), fw5 * 0.6 + Vector((0, 0, -0.8)))
 # the stolen rice: the camera whips to the rice pile at his hideout (f1360-1420); he stays crouched at the rock
 vis(SACK, 1, False)
 crouch(1380, S5, Y5 + 10, depth=0.34, flex=20); knees_hands(1380, Y5 + 10)
@@ -357,7 +357,8 @@ path_walk(HS_, SC_, RUN, 1585, 1690, end_yaw=-170.0, stride=0.95, lift=0.10, cro
 stand(HS_, SC_, 1705, S6 + Vector((0, -0.05, 0)), -80.0, flex=-2)
 stand(HS_, SC_, 1720, S6, Y6, flex=-6)
 for f in range(1740, 1969, 38):
-    stand(HS_, SC_, f, S6 + Vector((0.01 * math.sin(f / 23), 0, 0)), Y6 + 6 * math.sin(f / 41), flex=-6 + 1.5 * math.sin(f / 17))
+    dz_ = -0.22 if 1780 <= f <= 1860 else 0.0          # he slides down the trunk, pressed flat, then back up
+    stand(HS_, SC_, f, S6 + Vector((0.01 * math.sin(f / 23), 0, dz_)), Y6 + 6 * math.sin(f / 41), flex=-6 + 1.5 * math.sin(f / 17))
 for f in (1705, 1720, 1800, 1880, 1968):
     for s in "LR": hang_hand(SC_, s, f, bend=0.15, out=0.06, swing=-0.08, pose="flat_palm" if f > 1705 else "relaxed")
 for f, t in ((1600, (8, 12, 26)), (1650, (14, 2, 26)), (1720, (2, -6, 14)), (1745, (-10, -4, 16)), (1770, (8, -6, 18)), (1795, (-6, -8, 12)), (1820, (10, -5, 20)), (1850, (-8, -6, 18)), (1880, (4, -8, 24)), (1920, (2, -8, 30)), (1968, (0, -6, 30))):
@@ -520,7 +521,7 @@ stand(HC_, CC_, 3130, C9, Y10C, flex=3)
 for f in (3130, 3170, 3210):
     carry(f, COM, CC_, HC_, "R", REL["C_R_up"], G_C1, Y10C, fwd=0.26, drop=0.30)
 hang_hand(CC_, "L", 3120, bend=0.2)
-for f in range(3130, 3240, 25): stand(HS_, SC_, f, S10, Y10 - 4 * math.sin(f / 30), flex=10 + 6 * math.sin(f / 20))
+for f in range(3130, 3240, 25): stand(HS_, SC_, f, S10, Y10 - 4 * math.sin(f / 30), flex=3 + 2 * math.sin(f / 20))
 face(SOL, 3140, brow=0.6, squint=0.8, jaw=0.05); eyes_closed(SOL, 3150, 3196)
 face(SOL, 3200, brow=0.3, squint=0.2, smile=0.45); face(SOL, 3240, brow=0.2, smile=0.5)
 face(COM, 3160, brow=0.4, smile=0.45)
@@ -566,7 +567,7 @@ for f in (1, 600):
 vis(DROP, 1, True); vis(DROP, 620, False)
 # check which way the fighter/jet models point (nose = +Y after fly's track) is solved in stage C if needed
 fly(FTR, [(1490, (-150, 30, 22)), (1555, (-40, 10, 17)), (1585, (0, 4, 15)), (1615, (40, -4, 17)), (1660, (100, -20, 30)), (1760, (130, -10, 70)),
-          (1880, (60, 60, 140)), (1969, (10, 160, 165)), (2050, (-30, 260, 172))], bank=[0.2, 0.3, 0.1, 0.4, 0.6, 0.9, 0.8, 0.3, 0.1])
+          (1880, (40, -25, 34)), (1915, (12, -10, 32)), (1969, (5, 60, 90)), (2050, (-30, 260, 172))], bank=[0.2, 0.3, 0.1, 0.4, 0.6, 0.9, 0.8, 0.6, 0.3, 0.1])
 vis(FTR, 1, False); vis(FTR, 1489, False); vis(FTR, 1490, True); vis(FTR, 2046, True); vis(FTR, 2047, False)
 fly(JET, [(2047, (-34, 268, 173)), (2100, (-60, 330, 160)), (2168, (-40, 300, 110)), (2210, (10, 120, 50)), (2240, (20, 20, 30)), (2290, (60, -120, 45))],
     bank=[0.0, 0.5, 1.2, 0.6, 0.2, 0.0])

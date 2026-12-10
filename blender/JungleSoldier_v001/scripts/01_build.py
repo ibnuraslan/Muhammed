@@ -113,7 +113,10 @@ for c in SOL.children:
             age_mix(m, b_color=(0.36, 0.355, 0.34))
 for c in COM.children:
     if c.type == 'MESH' and any(k in c.name.lower() for k in ("short01", "eyebrow")):
-        for m in c.data.materials: tint(m, (0.42, 0.41, 0.40))
+        for m in c.data.materials:
+            tint(m, (0.42, 0.41, 0.40)); age_mix(m, b_color=(0.40, 0.395, 0.38))
+            for n_ in m.node_tree.nodes:
+                if n_.name.startswith("AGE_MIX"): n_.name = "GREY_FIX"; n_.inputs['Factor'].default_value = 0.85
 # the soldier's face ages: the MPFB old-skin texture blends into his skin (AGE_MIX)
 old_skin = "/root/.config/blender/5.2/extensions/.user/user_default/mpfb/data/skins/old_asian_male"
 osk = [f for f in os.listdir(old_skin) if f.endswith(".png") and "diffuse" in f.lower()] if os.path.isdir(old_skin) else []
@@ -575,7 +578,7 @@ try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 12
 cy.volume_bounces = 0; cy.caustics_reflective = False; cy.caustics_refractive = False
-sc.render.use_persistent_data = True; sc.render.use_motion_blur = False
+sc.render.use_persistent_data = True
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 1; cy.texture_limit_render = '2048'
 # world: a clear cyan sky gradient for the camera, soft blue light for the scene
 w = bpy.data.worlds.new("World"); sc.world = w; w.use_nodes = True; nt = w.node_tree
@@ -596,6 +599,19 @@ SUN = bpy.data.objects.new("Sun", sun); C_SET.objects.link(SUN); SUN.rotation_eu
 fl = bpy.data.lights.new("FaceFill", 'AREA'); fl.energy = 2500; fl.size = 8; fl.color = (0.85, 0.92, 1.0)
 FILL = bpy.data.objects.new("FaceFill", fl); C_SET.objects.link(FILL); FILL.location = (0, -7, 5)
 FILL.rotation_euler = (Vector((0, 4, 1.2)) - FILL.location).to_track_quat('-Z', 'Y').to_euler()
+# sun shafts through the canopy: a thin local volume over the clearing only
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 2, 7)); VOL = bpy.context.active_object; VOL.name = "ShaftVolume"
+VOL.scale = (26, 26, 14); bpy.ops.object.transform_apply(scale=True)
+mv = bpy.data.materials.new("M_ShaftVolume"); mv.use_nodes = True; nt = mv.node_tree
+for n_ in list(nt.nodes):
+    if n_.type == 'BSDF_PRINCIPLED': nt.nodes.remove(n_)
+pv = nt.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.0035; pv.inputs["Anisotropy"].default_value = 0.6
+pv.inputs["Color"].default_value = (1.0, 0.95, 0.85, 1)
+nt.links.new(pv.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
+VOL.data.materials.append(mv); to_col(VOL, C_SET)
+VOL.visible_shadow = False
+sc.cycles.volume_bounces = 0; sc.cycles.volume_step_rate = 4.0
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.25
 # camera
 cd = bpy.data.cameras.new("CAM"); CAM = bpy.data.objects.new("CAM", cd); sc.collection.objects.link(CAM); sc.camera = CAM
 cd.lens = 32; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24 * 16 / 9 * 0 + 36; cd.clip_start = 0.05; cd.clip_end = 6000
