@@ -61,7 +61,7 @@ for o in XR_OBJS + [o for o in O if o.name.startswith("SP_ScrewHead_")]:
             vis(o, f, show); prev = show
 
 # the bones and discs read as an x-ray: a faint cool self-glow (they sit inside a lit room now, not on the island)
-for mn, col, st in (("M_Bone", (0.85, 0.93, 1.0), 0.9), ("M_Annulus", (0.70, 0.85, 1.0), 0.6), ("M_Nucleus", (0.95, 0.85, 0.45), 0.5), ("M_PEEK", (0.0, 0.85, 0.75), 0.8), ("M_Titanium", (0.85, 0.92, 1.0), 0.5)):
+for mn, col, st in (("M_Bone", (0.85, 0.93, 1.0), 1.6), ("M_Annulus", (0.70, 0.85, 1.0), 1.0), ("M_Nucleus", (0.95, 0.85, 0.45), 0.8), ("M_PEEK", (0.0, 0.85, 0.75), 2.0), ("M_Titanium", (0.85, 0.92, 1.0), 1.5)):
     if mn in bpy.data.materials:
         pb_ = [n for n in bpy.data.materials[mn].node_tree.nodes if n.type == 'BSDF_PRINCIPLED']
         for p_ in pb_:
@@ -71,7 +71,7 @@ for mn, col, st in (("M_Bone", (0.85, 0.93, 1.0), 0.9), ("M_Annulus", (0.70, 0.8
 # the x-ray shader: inside a soft sphere round the lumbar spine the surface turns to glass with a cool fresnel rim
 XR_KEYS = [(1, 0.0)]
 for a, b, c, d in XW: XR_KEYS += [(a, 0.0), (b, 0.94), (c, 0.94), (d, 0.0)]
-def xray_material(m, r0=0.13, r1=0.24):
+def xray_material(m, r0=0.13, r1=0.24, tint=(0.55, 0.66, 0.82), rim=1.2):
     if not m or not m.use_nodes or m.get("xray"): return
     nt = m.node_tree; outs = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL']
     if not outs or not outs[0].inputs["Surface"].is_linked: return
@@ -84,8 +84,8 @@ def xray_material(m, r0=0.13, r1=0.24):
     vv = nt.nodes.new("ShaderNodeValue"); vv.name = "XRAY_ON"; vv.outputs[0].default_value = 0.0
     mu = nt.nodes.new("ShaderNodeMath"); mu.operation = 'MULTIPLY'; nt.links.new(mr.outputs["Result"], mu.inputs[0]); nt.links.new(vv.outputs[0], mu.inputs[1])
     lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.35
-    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs["Color"].default_value = (0.55, 0.66, 0.82, 1)   # each layer darkens what is behind it: the bones pop
-    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.35, 0.75, 1.0, 1); em.inputs["Strength"].default_value = 1.2
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs["Color"].default_value = (*tint, 1)   # each layer darkens what is behind it: the bones pop
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.35, 0.75, 1.0, 1); em.inputs["Strength"].default_value = rim
     rim = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(lw.outputs["Facing"], rim.inputs["Fac"])
     nt.links.new(tr.outputs[0], rim.inputs[1]); nt.links.new(em.outputs[0], rim.inputs[2])
     fin = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(mu.outputs[0], fin.inputs["Fac"])
@@ -98,6 +98,7 @@ for ob in O:
         for sl in ob.material_slots:
             if sl.material: XR_MATS.add(sl.material)
 for m in XR_MATS:
-    if m.name in ("M_Drape", "M_ORPad", "M_ORPillow", "M_Steel"): xray_material(m, 0.24, 0.34)   # the drape lies ~20 cm off the spine
-    else: xray_material(m)
+    if m.name in ("M_Drape", "M_ORPad", "M_ORPillow", "M_Steel"): xray_material(m, 0.24, 0.34, (1.0, 1.0, 1.0), 0.35)   # drape ~20 cm off the spine: clear glass
+    elif m.name == "Nora.female_casualsuit01": xray_material(m, tint=(0.92, 0.95, 1.0), rim=0.5)
+    else: xray_material(m)                                    # her skin carries the x-ray tint
 log("xray", len(XR_OBJS), "anatomy objects inside Nora;", len(XR_MATS), "x-ray materials:", sorted(m.name for m in XR_MATS))
