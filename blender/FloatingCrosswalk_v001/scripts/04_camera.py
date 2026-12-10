@@ -79,7 +79,7 @@ def lock2(f):
     k = [(F(28.60), Vector((-1.40, 0.70, 1.20)), head, 40.0),
          (FT("B5c_slow", 0.0), Vector((-1.30, 0.40, 1.22)), head, 40.0),
          (FT("B5c_slow", 1.2), Vector((-1.55, 1.30, 1.35)), Vector((-0.30, 0.2, 1.05)), 32.0),
-         (FT("B6_barrier", 0.0), Vector((-1.50, 3.00, 1.55)), Vector((0.0, 8.0, 0.4)), 24.0),
+         (FT("B6_barrier", 0.0), Vector((-1.70, 3.30, 1.95)), Vector((0.0, 8.0, 0.4)), 24.0),
          (FT("B6_barrier", 0.6), Vector((-0.70, 2.10, 1.35)), Vector((-0.3, 10.0, 0.1)), 20.0),
          (FT("B6_barrier", 1.1), Vector((-0.37, EYE_LOCK_Y, 1.20)), Vector((-0.37 + (0.5 - DRIVER_X), EYE_LOCK_Y + 9.0, 0.05)), 18.0)]
     if f <= k[0][0]: p, t, L = k[0][1], k[0][2], k[0][3]
@@ -128,7 +128,7 @@ FREE = [
     (F(4.00), *w1cam(F(4.00), 3.6, 2.0, 30), 24.0),
     (F(5.00), *w1cam(F(5.00), 2.6, 1.6, 15), 28.0),
     (F(5.90), *w1cam(F(5.90), 2.4, 1.5, -5), 30.0),
-    (F(6.35), Vector((-0.9, -0.4, 2.7)), Vector((0.6, -2.8, 0.0)), 24.0),
+    (F(6.35), Vector((-0.9, -0.4, 3.3)), Vector((0.6, -2.8, 0.0)), 22.0),
     (F(6.90), *w2cam(F(6.90), 2.7, 1.45, 10), 28.0),
     (F(7.60), *w2roll(F(7.60)), 26.0),
     (F(8.22), *w2cam(F(8.22), 3.2, 1.7, 15), 24.0),
@@ -139,8 +139,8 @@ FREE = [
     (F(15.60), Vector((1.25, -14.2, 3.0)), Vector((0.5, -1.0, 0.0)), 20.0),
     (F(17.20), Vector((1.38, -12.0, 1.45)), Vector((0.5, -0.5, 0.05)), 18.5),
     (F(18.60), Vector(E_B), Vector((0.5, 0.0, 0.05)), 18.0),
-    (F(21.00), E_B + Vector((0, 0.10, 0)), Vector((0.5, 0.0, -0.05)), 26.0),
-    (F(23.60), E_B + Vector((0, 0.25, 0.0)), Vector((0.5, 0.0, -0.05)), 34.0),
+    (F(21.00), E_B + Vector((0, 0.10, 0)), Vector((0.5, 0.0, -0.45)), 26.0),
+    (F(23.60), E_B + Vector((0, 0.25, 0.0)), Vector((0.5, 0.0, -0.40)), 34.0),
     (F(25.00), E_B + Vector((-0.10, -1.2, 0.02)), Vector((0.5, 0.0, 0.0)), 30.0),
     (F(26.30), Vector((0.40, -17.0, 1.30)), Vector((1.6, -60.0, 0.8)), 26.0),
     (F(27.70), Vector((0.10, -26.0, 1.30)), Vector((1.7, -46.0, 0.9)), 24.0),
@@ -208,7 +208,7 @@ for f in range(1, FRAME_END + 1):
     cd.dof.focus_distance = (t - p).length if f >= f_l2_in1 and f <= FT("B5c_slow", 1.0) else max(0.3, (t - p).length)
     cd.dof.aperture_fstop = fst
     cd.dof.keyframe_insert("focus_distance", frame=f); cd.dof.keyframe_insert("aperture_fstop", frame=f)
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.35
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.2
 # rim light: a low warm sun against the camera's main direction + the existing key; cool sky fill stays from the world
 rim = O.get("RimSun") or bpy.data.objects.new("RimSun", bpy.data.lights.new("RimSun", 'SUN'))
 if rim.name not in sc.collection.objects: sc.collection.objects.link(rim)
@@ -241,5 +241,10 @@ for m in bpy.data.materials:
             pb_.inputs["Specular IOR Level"].default_value = 0.0 if k != "top" else 0.15     # no grazing sky sheen on the dark paint
             pb_.inputs["Roughness"].default_value = 0.9
 _ap = bpy.data.materials["Asphalt"].node_tree.nodes["Principled BSDF"]; _ap.inputs["Specular IOR Level"].default_value = 0.12
+lea = bpy.data.materials.get("WheelLeather") or bpy.data.materials.new("WheelLeather"); lea.use_nodes = True
+_lp = lea.node_tree.nodes["Principled BSDF"]; _lp.inputs["Base Color"].default_value = (0.16, 0.11, 0.08, 1); _lp.inputs["Roughness"].default_value = 0.45
+for o in O:
+    if o.type == 'MESH' and "Steering_wheel" in o.name:
+        for i in range(len(o.data.materials)): o.data.materials[i] = lea
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("CAM_SAVED", OUT)

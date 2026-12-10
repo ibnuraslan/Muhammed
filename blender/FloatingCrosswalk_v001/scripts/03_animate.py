@@ -239,7 +239,7 @@ def best_finger_dir(rig, s, f, C, axis, ref, pole):
 def finger_dir(rig, s, axis, ref):
     a0 = (ref - axis * ref.dot(axis)).normalized(); b0 = axis.cross(a0); ang = BEST_N[(rig.name, s)] * math.pi / 4
     return a0 * math.cos(ang) + b0 * math.sin(ang)
-def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, amp=0.24, side_off=0.0, handle_z=1.08):
+def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, amp=0.22, side_off=0.0, handle_z=1.30):
     """walks slowly backward along the shape's axis while rolling the sleeve back and forth on it; the paint frontier is the
     point nearest the painter the sleeve has reached"""
     H = HUM[rig.name]; ctrl = CTRL[rig.name]
@@ -248,7 +248,7 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
     fw = -ax                                           # the painter faces back along the shape toward pa
     yaw = math.degrees(math.atan2(fw.x, -fw.y))
     lf = Vector((-fw.y, fw.x, 0))
-    reach0 = 1.45
+    reach0 = 1.16
     # where the frontier is at the start: u0 -> point on the axis
     p_front0 = pa + ax * (L * u0)
     foot0 = p_front0 - fw * (reach0 - amp) ; foot0 = foot0 + lf * side_off * 0
@@ -258,21 +258,21 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
     path = path_fn([(f0, foot0.to_2d()), (f1, foot1.to_2d())])
     path3 = lambda f: Vector((path(f).x, path(f).y, 0.0))
     stand(H, ctrl, f0 - 1, foot0, yaw, flex=14.0)
-    H.walk(lambda f: path3(f), lambda f: yaw, f0, f1, stride=0.42, lift=0.05, bob=0.008, crouch=0.07, lean=16.0)
+    H.walk(lambda f: path3(f), lambda f: yaw, f0, f1, stride=0.42, lift=0.05, bob=0.008, crouch=0.04, lean=8.0)
     prog = u0
     shape["prog"] = u0; shape.keyframe_insert('["prog"]', frame=1)
     for f in range(f0, f1 + 1, 2):
         t = (f - f0) / FPS
         ph = math.sin(2 * math.pi * strokes_per_s * t)
         foot = path3(f)
-        key_spine(ctrl, f, flex=12.0 + 5.0 * ph, twist=-5.0)
+        key_spine(ctrl, f, flex=6.0 + 3.0 * ph, twist=-5.0)
         sleeve = foot + fw * (reach0 + amp * ph) + lf * 0.0
         sleeve.z = 0.035
         M = pole_matrix(sleeve, fw, handle_z + 0.03 * ph)
         key_basis(roller, f, M)
         axis = (M.to_3x3() @ Vector((0, 1, 0))).normalized()
         down = (M.to_3x3() @ Vector((0, 0, -1))).normalized()
-        cR = M @ Vector((0, 0.12, 0)); cL = M @ Vector((0, 0.36, 0))
+        cR = M @ Vector((0, 0.10, 0)); cL = M @ Vector((0, 0.42, 0))
         hip = foot + Vector((0, 0, 0.95))
         poR = cR - lf * 0.30 + Vector((0, 0, -0.35)) - fw * 0.25; poL = cL + lf * 0.30 + Vector((0, 0, -0.45)) - fw * 0.15
         if f == f0:
