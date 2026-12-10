@@ -582,8 +582,9 @@ for nm, lst in FACE.items():
 # from every person's head, hands, forearms and chest. The root is pushed back along the dog's heading where needed.
 CLEAR = 0.42
 def person_pts(nm):
-    rig = PPL[nm][0]; M = rig.matrix_world; pb = rig.pose.bones; out = [M @ pb["head"].head, M @ pb["spine03"].head]
+    rig = PPL[nm][0]; M = rig.matrix_world; pb = rig.pose.bones; out = [M @ pb["head"].head, M @ pb["spine03"].head, M @ pb["spine01"].head]
     for s_ in "LR":
+        out += [M @ pb["lowerleg01." + s_].head, M @ pb["lowerleg01." + s_].head.lerp(pb["foot." + s_].head, 0.5), M @ pb["upperleg01." + s_].head.lerp(pb["lowerleg01." + s_].head, 0.5)]
         out += [M @ pb["lowerarm01." + s_].head, M @ pb["lowerarm02." + s_].tail, M @ pb["wrist." + s_].head, M @ pb["finger3-1." + s_].head]
     return out
 def dog_pts():
@@ -594,7 +595,7 @@ def clearance(f):
     for nm in ("Gunner", "Loader", "Runner", "Ally1", "Ally2"):
         for q in person_pts(nm):
             for p in dp:
-                d = (p - q).length
+                d = (p - q).length - (0.13 if nm == "Gunner" else 0.0)      # the gunner gets a wider berth (seen through the slot)
                 if d < best[0]: best = (d, nm)
     return best
 pushed = 0
@@ -866,7 +867,7 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (147,  "DOGL", (1.45, -0.3, 0.30), "DOGL", (0.0, 0.5, 0.45), 26),
     (205,  "DOGL", (1.25, 1.4, 0.34), "DOGL", (0.0, 0.2, 0.50), 26),
     (251,  "DOGL", (0.85, 2.1, 0.45), "DOGL", (0.0, 0.0, 0.55), 26),
-    (278,  "DOGL", (1.10, 0.9, 1.60), "DOGL", (0.0, 6.0, 0.60), 24),
+    (278,  "DOGL", (1.10, 0.9, 1.60), "DOGL", (0.0, 9.0, 1.20), 24),
     (312,  "W", (0.40, -55.0, 0.95), "W", (0.10, -63.0, 0.70), 24),
     (334,  "W", (0.15, -58.75, 0.80), "W", (-0.5, -61.3, 0.90), 22),      # B3: the crew firing, seen through the slot (outside)
     (348,  "W", (0.18, -58.82, 0.84), "W", (-0.5, -61.3, 0.92), 22),
@@ -877,8 +878,8 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (474,  "W", (4.00, -61.6, 1.15), "HEAD", (0.0, 0.0, 0.0), 24),
     (494,  "W", (2.20, -59.40, 2.10), "W", (-0.30, -61.20, 0.90), 28),     # over the outside of the wall, then down to the slot
     (516,  "W", (0.10, -57.00, 0.52), "GUN", (0.0, 0.0, -0.05), 44),      # B5: the gunner's face through the slot (outside, low)
-    (560,  "W", (-0.12, -57.00, 0.52), "GD", (0.0, 0.0, -0.05), 40),
-    (640,  "W", (-0.05, -57.05, 0.54), "GD", (0.0, 0.0, -0.05), 40),
+    (560,  "W", (-0.12, -57.20, 0.52), "GD", (0.0, 0.0, -0.05), 44),
+    (640,  "W", (-0.10, -57.75, 0.56), "GD", (0.0, 0.0, -0.05), 52),      # slow push in on the two of them
     (688,  "W", (0.10, -57.40, 0.90), "W", (-0.45, -61.30, 0.90), 32),
     (712,  "W", (0.30, -59.00, 2.30), "W", (-0.50, -61.60, 0.90), 24),     # B6: up over the lintel, never through the slot
     (742,  "W", W_(nest(1.30, 0.60, 1.55)), "W", (-0.45, -61.05, 0.95), 22),
@@ -888,7 +889,7 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (925,  "W", W_(nest(0.90, -1.40, 2.40)), "RUN", (0.0, 0.0, -0.3), 22),   # B8: wide from behind and above
     (962,  "W", W_(nest(0.60, -3.60, 2.20)), "RUN", (0.0, 0.0, -0.4), 24),
     (992,  "W", W_(nest(0.40, -5.40, 1.85)), "W", W_(nest(0.30, -10.0, 0.6)), 26),   # he dives out of sight behind the stack
-    (1014, "W", W_(nest(-0.40, -6.90, 2.00)), "W", W_(nest(0.30, -10.3, 0.5)), 26),
+    (1014, "W", W_(nest(-1.40, -7.40, 2.10)), "RUN", (0.0, 0.0, -0.2), 26),
     (1042, "W", W_(nest(-1.60, -9.70, 1.35)), "RUN", (0.0, 0.0, -0.1), 30),  # round the west end: his surrendering face, the dog guarding
     (1064, "W", W_(nest(-1.55, -10.05, 1.40)), "DR", (0.0, 0.0, 0.1), 28),
     (1084, "W", W_(nest(-2.40, -11.0, 2.40)), "DR", (0.0, 0.0, 0.0), 26),   # back off to the south-west as he gets up
@@ -898,8 +899,8 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (1240, "W", W_(nest(-1.90, -8.2, 1.90)), "DOG", (0.0, 0.0, 0.4), 28),
     (1270, "DOGL", (1.05, 0.35, 0.30), "LEG", (0.0, 0.0, 0.0), 35),        # B10: the graze on his foreleg
     (1306, "DOGL", (0.90, 0.70, 0.40), "HEAD", (0.0, 0.0, -0.15), 32),
-    (1336, "W", W_(K + KF_ * 2.70 + KL_ * 0.55 + UP * 1.15), "MIDK", (0.0, 0.0, -0.15), 26),   # B11: slow push, both faces
-    (1462, "W", W_(K + KF_ * 2.25 + KL_ * 0.75 + UP * 1.00), "MIDK", (0.0, 0.0, -0.10), 27),
+    (1336, "W", W_(K + KF_ * 3.40 + KL_ * 0.40 + UP * 1.20), "MIDK", (0.0, 0.0, -0.20), 26),   # B11: slow push, both faces
+    (1462, "W", W_(K + KF_ * 2.10 + KL_ * 0.80 + UP * 0.95), "MIDK", (0.0, 0.0, -0.10), 27),
     (1490, "EYEL", (0.42, 0.08, 0.05), "EYE", (0.0, 0.0, 0.0), 40),
     (1518, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
     (1519, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
