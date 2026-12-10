@@ -380,7 +380,7 @@ for i_, r in enumerate(SAILORS):
     pole = hc + sideR * 0.55 - Vector((0, 0, 0.30)) + fw * 0.10
     o_ = (i_ - 1) * 4
     W_mid = hc + fw * 0.34 + Vector((0, 0, -0.10)) + sideR * 0.12      # the hand arcs up in front of the chin (clear of hair, face, brim)
-    W_lift = rest_hp + fw * 0.06 + Vector((0, 0, 0.22))      # straight up off the thigh first, palm still down (clears gunwale and thwart)
+    W_lift = rest_hp - fw * 0.05 + sideR * 0.04 + Vector((0, 0, 0.34))      # straight up off the thigh first, back from the engine-box lid
     for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 - 10 + o_, "lift"), (SHADE0 - 5 + o_, "mid"), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True),
                    (SHADE1 + 15 + o_, "mid"), (SHADE1 + 23 + o_, "lift"), (SHADE1 + 30 + o_, False)):
         if up_ == "lift": H.key_hand("R", f, W_lift, fw, Vector((0, 0, -1.0)), pole=rest_pole)

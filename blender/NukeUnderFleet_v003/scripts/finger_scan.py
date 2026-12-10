@@ -23,6 +23,7 @@ rigs = [o for o in bpy.data.objects if o.type == 'ARMATURE' and (o.name.startswi
 def meshes_of(r):
     return [c for c in bpy.data.objects if c.type == 'MESH' and (c.parent == r or c.find_armature() == r)]
 bodies = {}
+PGRP = {}      # (rig, probe vertex) -> its dominant bone, reported with each hit
 def classify(r, body, dg):
     """probe / arm vertex indices on the EVALUATED body mesh (mask + subsurf change topology); only bone-named groups count"""
     bones = set(b.name for b in r.data.bones)
@@ -33,7 +34,7 @@ def classify(r, body, dg):
         ws = [(g.weight, gname[g.group]) for g in v.groups if g.group in gname]
         if not ws: continue
         n = max(ws)[1].lower()
-        if any(k in n for k in HANDG): probe.append(v.index)
+        if any(k in n for k in HANDG): probe.append(v.index); PGRP[(r.name, v.index)] = max(ws)[1]
         if any(k in n for k in ARMG): arm.add(v.index)
     ev.to_mesh_clear()
     return probe, arm
@@ -93,19 +94,20 @@ for f in range(F0, F1 + 1):
         targets += [("prop:" + o.name, bvh_world(o, dg)) for o in near]
         for tname, bvh in targets:
             if bvh is None: continue
-            worst = 0.0; n = 0; mind = 9.0
-            for p in probes:
+            worst = 0.0; n = 0; mind = 9.0; wv = None
+            for pi_, p in zip(pidx, probes):
                 loc, nrm, _, dist = bvh.find_nearest(p, 0.25)
                 if loc is None: continue
                 d = (p - loc).dot(nrm); mind = min(mind, d)
                 if d < -TOL:
-                    n += 1; worst = min(worst, d)
+                    n += 1
+                    if d < worst: worst = d; wv = (PGRP.get((name, pi_), "?"), [round(x, 3) for x in p])
             if mind < 9.0:
                 k = name + "|" + tname.split(":")[0] + ":" + tname.split(":")[-1][:24]
                 c = res["closest"].setdefault(k, [9.0, 0, 0]); c[2] += 1
                 if mind < c[0]: c[0], c[1] = round(mind * 1000, 1), f
             if n:
-                res["hits"].append({"frame": f, "sailor": name, "target": tname, "verts": n, "worst_mm": round(worst * 1000, 1)})
+                res["hits"].append({"frame": f, "sailor": name, "target": tname, "verts": n, "worst_mm": round(worst * 1000, 1), "worst_vert": wv})
     if f % 100 == 0: print("SCAN frame", f, "hits so far", len(res["hits"]))
 json.dump(res, open(OUT, "w"), indent=1)
 fs = res["frames_scanned"]
