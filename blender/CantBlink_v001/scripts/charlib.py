@@ -28,6 +28,40 @@ def build(name, age=0.2, hair="bob02", clothes=("female_casualsuit01",), skin="y
     HumanService.deserialize_from_dict(info, s)
     new = [o for o in bpy.data.objects if o not in before]
     rig = [o for o in new if o.type == 'ARMATURE'][0]
+    for o in new:
+        if 'eyelash' in o.name or 'eyebrow' in o.name: o.visible_glossy = False   # no lash reflections streaking across the wet eye
+    lash = [o for o in new if 'eyelash' in o.name]
+    if lash:
+        lo = lash[0]; vg = {g.name: g for g in lo.vertex_groups}
+        UPPER = {}
+        for sd in ('L', 'R'):
+            up = vg.get('orbicularis03.' + sd)
+            if not up: continue
+            ids = [v.index for v in lo.data.vertices if any(g.group == up.index and g.weight > 0.01 for g in v.groups)]
+            UPPER[sd] = set(ids)
+            up.add(ids, 1.0, 'REPLACE')
+            for nm in ('head', 'orbicularis04.' + sd, 'eye.' + sd):
+                if nm in vg: vg[nm].remove(ids)
+        # lid rotates about the eye centre, so keeping every upper-lash vertex outside the eyeball radius
+        # at rest keeps it outside at every lid angle (no lash cards seen through the cornea)
+        eyeo = [o for o in new if 'high-poly' in o.name]
+        if eyeo:
+            from mathutils import Vector as _V
+            ev = eyeo[0].data.vertices
+            # tuck the eyeballs 4% inward so a lowered lid never cuts into the eyeball (dark streaks in the white)
+            for sd in ('L', 'R'):
+                ec0 = rig.data.bones['eye.' + sd].head_local
+                for v in ev:
+                    if (v.co - ec0).length < 0.02: v.co = ec0 + (v.co - ec0) * 0.96
+            for sd in ('L', 'R'):
+                ec = rig.data.bones['eye.' + sd].head_local
+                pts = [v.co for v in ev if (v.co - ec).length < 0.02]
+                if not pts: continue
+                rad = max((p_ - ec).length for p_ in pts) + 0.0012
+                for v in lo.data.vertices:
+                    d = v.co - ec
+                    if d.length < rad and v.index in UPPER.get(sd, ()):
+                        v.co = ec + d.normalized() * rad
     for pb in rig.pose.bones: pb.rotation_mode = 'QUATERNION'
     return rig, new
 
