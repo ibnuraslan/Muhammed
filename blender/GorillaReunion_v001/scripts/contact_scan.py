@@ -15,6 +15,7 @@ CONTACTS = [
     ("keeper R hand on bottle", "Young.body", ["finger", "metacarpal"], "R", ["Bottle"], [], (130, 250, 400, 450)),
     ("juvenile hands on keeper", "Juvenile.mesh", ["hand."], None, ["Young.body"], ["Young.male_casualsuit03"], (480, 540, 620)),
     ("juvenile feet on keeper", "Juvenile.mesh", ["foot."], None, ["Young.body"], ["Young.male_casualsuit03"], (480, 540, 620)),
+    ("juvenile body vs keeper (no overlap)", "Juvenile.mesh", ["hips", "spine", "chest", "neck", "head"], None, ["Young.body"], ["Young.male_casualsuit03"], (480, 540, 620)),
     ("gorilla hands on his back (hug 1)", "Silverback.mesh", ["hand."], None, ["Old.body"], ["Old.male_casualsuit01"], (2030, 2120, 2200, 2394)),
     ("his hands on gorilla (hug 1)", "Old.body", ["finger", "metacarpal"], None, ["Silverback.mesh"], [], (2030, 2120, 2200, 2394)),
     ("gorilla hand on his hand (goodbye)", "Silverback.mesh", ["hand.L"], None, ["Old.body"], [], (2885, 2910, 2930)),

@@ -2,7 +2,7 @@
 import math, bpy
 from mathutils import Vector as V, Matrix as M
 R_ = math.radians
-HOME = {"hand.L": V((0.30, -0.37, 0.1815)), "hand.R": V((-0.30, -0.37, 0.1815)), "foot.L": V((0.25, 0.05, 0.0995)), "foot.R": V((-0.25, 0.05, 0.0995))}   # calibrated with contact_scan: knuckles and soles land 0-3 mm above the terrain
+HOME = {"hand.L": V((0.30, -0.37, 0.1811)), "hand.R": V((-0.30, -0.37, 0.1811)), "foot.L": V((0.25, 0.05, 0.1008)), "foot.R": V((-0.25, 0.05, 0.1008))}   # calibrated with contact_scan: knuckles and soles land 0-3 mm above the terrain
 def smooth(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 class Ape:
     def __init__(self, rig, ground=lambda x, y: 0.0):

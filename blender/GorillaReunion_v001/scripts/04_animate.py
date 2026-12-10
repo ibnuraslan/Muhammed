@@ -168,7 +168,7 @@ for i, f in enumerate((805, 815, 825, 835, 844)):     # small wave with the righ
 face(OB["Young"], 470, smile=0.6); face(OB["Young"], 700, smile=0.0, brows=0.6, lids=8); face(OB["Young"], 800, smile=0.3, brows=0.6, lids=4)
 # juvenile: object follows his chest bone while riding (baked), then drops to the ground and knuckle-walks into the leaf wall
 J = OB["Juvenile"]; yr = OB["Young"]
-RIDE_P, RIDE_D, RIDE_H = 15.0, 0.20, 0.45      # pitch (deg), behind his spine03 (m), below spine03 (m) - tested side-on
+RIDE_P, RIDE_D, RIDE_H = 15.0, 0.26, 0.45      # pitch (deg), behind his spine03 (m), below spine03 (m) - tested side-on
 gpose(JU, 470, {"hips": [("X", -55)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
 J.rotation_mode = 'QUATERNION'
 def ride_place(f):
@@ -183,11 +183,11 @@ Jm = ride_place(540); inv = Jm.inverted(); Rm3 = M.Rotation(R_(yawW(540)), 3, 'Z
 for f in (458, 644):
     JU.body(f, V((0, 0, 0)), 0.0, pitch=RIDE_P); gpose(JU, f, {"hips": [("X", -55)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced at his hips
-for n, bn, o_ in (("hand.L", "shoulder01.L", V((0.0, 0.03, 0.09))), ("hand.R", "shoulder01.R", V((0.0, 0.03, 0.09))),
-                  ("foot.L", "pelvis.L", V((0.10, 0.02, -0.02))), ("foot.R", "pelvis.R", V((-0.10, 0.02, -0.02)))):
+for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.04, 0.13, 0.02))), ("hand.R", "shoulder01.R", V((0.04, 0.13, 0.02))),
+                  ("foot.L", "pelvis.L", V((0.12, 0.10, -0.04))), ("foot.R", "pelvis.R", V((-0.12, 0.10, -0.04)))):
     sc.frame_set(540); w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_
     for f in (458, 644):
-        if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.7, -1)))
+        if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.35, 1)))      # palms on his shoulder blades, fingers up
         else: JU.limb(n, f, (inv @ w) * J.scale.x, 0.0)
 jg = stop + M.Rotation(R_(yawW(640)), 3, 'Z') @ V((0.0, -0.75, 0))
 J.location = jg; J.rotation_quaternion = M.Rotation(R_(0), 4, 'Z').to_quaternion(); J.keyframe_insert("location", frame=672); J.keyframe_insert("rotation_quaternion", frame=672)
@@ -263,12 +263,12 @@ def hug(A, f, base, man, face_dir=0.0, sway=0.0, lean=0.0, back=None):
 def man_back_points(f, man):
     """gorilla palms on his flanks, just behind the side seam at lower-rib height (never on the backside)"""
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); sm = OB["Old.male_casualsuit01"].evaluated_get(dg)
-    vs = [sm.matrix_world @ v.co for v in sm.data.vertices if 1.18 < (sm.matrix_world @ v.co).z < 1.28 and abs((sm.matrix_world @ v.co).y - (man.y - 0.02)) < 0.05]
+    vs = [sm.matrix_world @ v.co for v in sm.data.vertices if 1.05 < (sm.matrix_world @ v.co).z < 1.15 and abs((sm.matrix_world @ v.co).y - (man.y - 0.02)) < 0.05]
     out_ = {}
     for s_, k in (("L", 1), ("R", -1)):
         xs = [p.x for p in vs if (p.x - man.x) * k > 0 and abs(p.x - man.x) < 0.3]
         xe = max(xs) if k > 0 else min(xs)
-        out_[s_] = V((xe + k * 0.03, man.y - 0.07, 1.23))
+        out_[s_] = V((xe * 0.75 + man.x * 0.25 + k * 0.02, man.y - 0.11, 1.10))      # mid-back, below his arms
     return out_
 def shoulder_tops(f, base):
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); g = OB["Silverback.mesh"]; ev_ = g.evaluated_get(dg)
@@ -349,7 +349,7 @@ HO.walk(pa, lambda f: 0.0, 2800, 2870, stride=0.62, crouch=0.0, bob=0.012)
 for f in range(2800, 2871, 10): arms_down(HO, OB["Old"], f, 0.0, pa(f) + V((0, 0, 0.93)))
 STOP = pa(2870)
 SB.stand(2800, HUGP + V((0, 0.1, 0)), 0.0); gpose(SB, 2800, NEUT)
-pg = vp([(2805, HUGP + V((0, 0.1, 0))), (2870, V((0.15, -0.05, 0)))])
+pg = vp([(2805, HUGP + V((0, 0.1, 0))), (2870, V((0.15, -0.30, 0)))])
 SB.locomote(pg, lambda f: 0.0, 2805, 2870, stride=0.9, step=2)
 # the gorilla's left hand closes over his left hand (held back behind him at hip height)
 GRIP = STOP + V((0.26, 0.32, 0.86))
