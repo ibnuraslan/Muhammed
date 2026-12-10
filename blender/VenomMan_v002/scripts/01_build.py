@@ -123,7 +123,7 @@ def tee_off_thighs(cl, img_path):
             if w > 0:
                 pg = vg.get("pelvis." + s_) or vg.new(name="pelvis." + s_); pg.add([vi], w, 'ADD'); moved += 1
     print("TEE_OFF_THIGHS", len(red), "tee verts,", moved, "re-weighted")
-def tee_tucked(cl, img_path, z_top=0.978, z_bot=0.966):
+def tee_tucked(cl, img_path, z_top=1.005, z_bot=0.99):
     """the tee's lowest band (below the hip joints, rest pose) reads as the jeans' waistband, as if the tee is tucked in:
     seated, that band was the red V between his thighs"""
     im = bpy.data.images.load(img_path, check_existing=True); W_, H_ = im.size; px = im.pixels[:]

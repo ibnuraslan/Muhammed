@@ -546,8 +546,9 @@ for f_ in (D0, B[10] + 30):
 SHRUG = FB_R + 48
 # right hand on his right hip (never in his lap)
 def hip_rest(f):
-    surface_hand(MR, "R", f, P(CRATE.x - 0.19, CRATE.y + 0.03, SEATZ + 0.12), P(0.05, -0.35, -1), pose="relaxed",
-                 pole=P(CRATE.x - 0.75, CRATE.y + 0.35, 1.0), normal=(1, 0, -0.2))
+    # hand on the front of the hip, elbow out to the side: the arm reads from the front and from his left
+    surface_hand(MR, "R", f, P(CRATE.x - 0.17, CRATE.y - 0.08, SEATZ + 0.15), P(0.05, -0.6, -1), pose="relaxed",
+                 pole=P(CRATE.x - 0.85, CRATE.y - 0.05, 1.0), normal=(0.8, -0.5, -0.1))
 for f_ in (D0, B[10] + 30):
     hip_rest(f_)
 for f_, u in ((SHRUG, 0.0), (SHRUG + 12, 1.0), (SHRUG + 30, 1.0), (SHRUG + 44, 0.0)):
@@ -672,8 +673,8 @@ for nm, fb in BITES:
     pts_ = eval_points(O["Man.body"], lambda i: (DOMB2.get(i) or "").startswith("lowerarm") and (DOMB2.get(i) or "").endswith(".L"))
     near = sorted(pts_, key=lambda t_: (t_[1] - (BP[nm] - P(0, 0, 0.035))).length)[0]
     ax = (Wh(MAN, "lowerarm01.L") - Wh(MAN, "wrist.L")).normalized()
-    for k, off in enumerate((-0.009, 0.009)):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0036, segments=10, ring_count=6, location=near[1] + near[2] * 0.0008 + ax * off)
+    for k, off in enumerate((-0.011, 0.011)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0046, segments=10, ring_count=6, location=near[1] + near[2] * 0.0008 + ax * off)
         dt_ = bpy.context.active_object; dt_.name = "OUT_Puncture_%s%d" % (nm, k); dt_.data.materials.append(M_DOT); dt_.scale = (1, 1, 0.35)
         dt_.rotation_euler = near[2].to_track_quat('Z', 'Y').to_euler(); to_col(dt_, bpy.data.collections["OUT"])
         vis(dt_, 1, False); vis(dt_, fb + 1, True); vis(dt_, B[10] + 5, False)

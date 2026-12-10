@@ -27,6 +27,10 @@ def FACECAM(nm, f):
     t = BP[nm]; G, d, sd = YG[_YN[nm]]; body = P(CX, CY, t.z)
     side = sd if ((t + sd * 0.3) - body).length > ((t - sd * 0.3) - body).length else -sd
     return FACE(f) + side * 0.30 + P(0.0, -0.58, -0.05)
+def BT(f, nm):                     # the bite framing: the forearm in the lower half, his face in the top third
+    return BP[nm].lerp(FACE(f), 0.42)
+def BOVER(f, nm, k=1.0):
+    return BT(f, nm) + P(0.24, -0.70, 0.20) * k
 def T3(f):                         # the montage medium: forearm on the knee and his face
     return BP["cobra"].lerp(FACE(f), 0.5)
 def T5(f, u=0.45):                 # the rattlesnake's strike: forearm and face, a little closer
@@ -83,7 +87,7 @@ SEGS = [
     (CYC[0] + cf(120), lambda: IMED(CYC[0] + cf(120), 1), lambda: ITGT(CYC[0] + cf(120)), 30),
     (CYC[1] + cf(30), lambda: DMED(CYC[1] + cf(30)), lambda: DTGT(CYC[1] + cf(30)), 30),
     (CYC[1] + cf(120), lambda: IMED(CYC[1] + cf(120), 0), lambda: ITGT(CYC[1] + cf(120)), 30),
-    (CYC[1] + cf(200), lambda: P(0.40, -1.25, 1.55), lambda: FACE(CYC[1] + cf(200)).lerp(CNTP, 0.45), 30),
+    (CYC[1] + cf(200), lambda: P(0.70, -1.45, 1.55), lambda: P(0.36, 1.25, 1.45), 26),
     (CYC[2] + cf(45), lambda: DMED(CYC[2] + cf(45)), lambda: DTGT(CYC[2] + cf(45)), 30),
     (CYC[2] + cf(150), lambda: IMED(CYC[2] + cf(150), 2), lambda: ITGT(CYC[2] + cf(150)), 30),
     (B[8] - 68, lambda: P(0.70, -1.45, 1.55), lambda: P(0.36, 1.25, 1.45), 26),     # him (whole, head to waist) + the counter
@@ -96,13 +100,14 @@ SEGS = [
     (YLEV, lambda: P(CX + 0.05, CY - 1.65, 1.00), lambda: P(CX, CY, 0.85), 32),
     (YK2, lambda: P(CX + 0.05, CY - 1.50, 0.78), lambda: P(CX + 0.05, CY - 0.92, 0.0), 32),
     (YK2b, lambda: P(CX + 0.02, CY - 1.47, 0.76), lambda: P(CX + 0.02, CY - 0.90, 0.0), 32),
-    (YK3, lambda: T3(YK3) + P(0.30, -1.05, 0.05), lambda: T3(YK3), 32),
+    (YK3, lambda: BOVER(YK3, "cobra"), lambda: BT(YK3, "cobra"), 30),             # high over his left side: the forearm big, his face above
+    (BITES[1][1] + 10, lambda: BOVER(BITES[1][1] + 10, "cobra", 0.95), lambda: BT(BITES[1][1] + 10, "cobra"), 30),
     (YK3b, lambda: T3(YK3b) + P(0.27, -0.98, 0.05), lambda: T3(YK3b), 32),
     (YK4, lambda: P(CX + 0.0, CY - 1.52, 0.78), lambda: P(CX + 0.0, CY - 0.95, 0.0), 32),
     (YK4b, lambda: P(CX - 0.03, CY - 1.50, 0.76), lambda: P(CX - 0.03, CY - 0.93, 0.0), 32),
-    (YK5, lambda: T5(YK5) + P(0.24, -0.82, 0.02), lambda: T5(YK5), 32),
-    (FB_R + 24, lambda: T5(FB_R + 24) + P(0.22, -0.77, 0.02), lambda: T5(FB_R + 24), 32),
-    (TD - 1, lambda: T5(TD - 1, 0.62) + P(0.18, -0.70, 0.02), lambda: T5(TD - 1, 0.62), 33),
+    (YK5, lambda: BOVER(YK5, "rattle"), lambda: BT(YK5, "rattle"), 30),
+    (FB_R + 12, lambda: BOVER(FB_R + 12, "rattle", 0.95), lambda: BT(FB_R + 12, "rattle"), 30),
+    (TD - 1, lambda: T5(TD - 1, 0.70) + P(0.22, -0.75, 0.02), lambda: T5(TD - 1, 0.70), 32),
   ],
   [  # E: his blood: a swarm of golden antibodies
     VK(TD, 13.2, math.radians(70), 0.1, 1.4, math.radians(200), 0.1, 26),
@@ -114,8 +119,7 @@ SEGS = [
      #    the world map -> the shield spreads; up to the two of them at the map
     (TE, lambda: HV + P(0.0, -0.22, 0.08), lambda: HV, 42),
     (FF(70), lambda: P(0.45, BENCH_Y - 0.95, 1.20), lambda: HV.lerp(FACE_R(FF(70)), 0.45), 32),
-    (FF(150), lambda: P(-0.10, BENCH_Y - 1.60, 1.45), lambda: FACE_R(FF(150)).lerp(MIC, 0.45) + P(0, 0, -0.10), 26),   # her, the vial rack and the microscope
-    (FF(205), lambda: P(-0.35, BENCH_Y - 0.75, 1.55), lambda: FACE_R(FF(205)), 40),
+    (FF(150), lambda: P(-0.10, BENCH_Y - 1.60, 1.45), lambda: FACE_R(FF(150)).lerp(MIC, 0.55) + P(0, 0, -0.12), 25),   # her, the vial rack and the microscope
     (B[12] - 58, lambda: FL + P(0.02, -0.10, 0.48), lambda: FL + P(0, 0.02, 0), 30),
     (B[12] + 12, lambda: P(0.0, MAPC.y - 0.95, 1.66), lambda: P(0.0, GAP, 1.50), 24),
     (B[12] + 120, lambda: P(-0.05, MAPC.y - 1.10, 1.78), lambda: P(0.0, GAP - 0.1, 1.45), 24),
