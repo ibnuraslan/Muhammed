@@ -228,15 +228,20 @@ def roller_reach(rn, on):
                 tgt = Mw @ PB["IK_hand." + s].matrix.translation; sh = Mw @ PB["upperarm01." + s].head
                 L = arm_len(rig, s) * REACH * Mw.to_scale().x
                 t = max(0.0, min(POLE_END, (tgt - h).dot(d))); G = h + d * t
+                if t > SLEEVE_Y - 0.4: continue          # too close to the pivot to help
                 m = (G - sh).length - L
                 if m > 0.002 and (worst is None or m > worst[0]): worst = (m, G, sh)
             if worst is None: break
             m, G, sh = worst; Gt = G - (G - sh).normalized() * m
             q = (G - S).rotation_difference(Gt - S) @ q
+            if q.angle > math.radians(15): q = Quaternion(q.axis, math.radians(15)); break
         if q.angle > 1e-4: DQ[f] = q
     if not DQ: return 0, 0.0
     a, b = max(F0, min(DQ) - 10), min(F1, max(DQ) + 10); ident = Quaternion()
     raw = {f: DQ.get(f, ident) for f in range(a, b + 1)}; mx = 0.0
+    ORIG = {}
+    for f in range(a, b + 1):                            # original transforms first: keying changes nearby frames
+        sc.frame_set(f); ORIG[f] = obj.matrix_world.copy()
     for f in range(a, b + 1):
         acc = Vector((0, 0, 0, 0))
         for g in range(f - 8, f + 9):
@@ -244,7 +249,7 @@ def roller_reach(rn, on):
             if v.dot(Vector(ident)) < 0: v = -v
             acc += v * (9 - abs(g - f))
         raw_s = Quaternion(acc.normalized()); mx = max(mx, math.degrees(raw_s.angle))
-        sc.frame_set(f); M = obj.matrix_world.copy(); S = M @ Vector((0, SLEEVE_Y, 0))
+        M = ORIG[f]; S = M @ Vector((0, SLEEVE_Y, 0))
         Mn = Matrix.Translation(S) @ raw_s.to_matrix().to_4x4() @ Matrix.Translation(-S) @ M
         loc, rot, _ = Mn.decompose(); obj.location = loc; obj.rotation_quaternion = rot
         obj.keyframe_insert("location", frame=f); obj.keyframe_insert("rotation_quaternion", frame=f)
