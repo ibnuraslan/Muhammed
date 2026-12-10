@@ -67,18 +67,19 @@ K = [
  (870, rel(beak, (-0.12, -0.42, 0.10)), rel(beak, (0.04, 0.04, 0.06)), rel(beak, (0.04, 0.04, 0.06)), 45, 8),
  (930, rel(objp('Putty'), (0.16, -0.60, 0.10)), rel(objp('Putty'), (0.04, 0.05, 0.05)), objp('Putty'), 40, 8),
  (990, rel(objp('Putty'), (0.22, -0.58, 0.08)), rel(objp('Putty'), (0.04, 0.05, 0.05)), objp('Putty'), 40, 8),
+ (1015, fixed(0.3, 6.55, 2.80), fixed(0.6, 10.62, 1.98), fixed(0.6, 10.62, 1.98), 35, 5.6),
  (1044, fixed(1.5, 6.70, 2.60), fixed(0.6, 10.62, 1.98), fixed(0.6, 10.62, 1.98), 35, 5.6),
  (1062, fixed(1.35, 8.6, 2.45), (lambda f: MON), (lambda f: MON), 35, 5.6),
  # B5 CAD screen push, whip to the printer, print growing
  (1080, (lambda f: MON + Vector((0.02, -0.72, 0.05))), (lambda f: MON), (lambda f: MON), 40, 5.6),
  (1125, (lambda f: MON + Vector((0.0, -0.42, 0.01))), (lambda f: MON), (lambda f: MON), 45, 8),
- (1138, fixed(1.35, 9.45, 2.15), fixed(1.45, 10.6, 2.0), fixed(1.45, 10.6, 2.0), 28, 5.6),
+ (1138, fixed(1.55, 9.45, 2.15), (lambda f: PRN), (lambda f: PRN), 28, 5.6),
  (1150, (lambda f: PRN + Vector((-0.30, -0.40, 0.08))), (lambda f: PRN), (lambda f: PRN), 40, 8),
  (1190, (lambda f: PRN + Vector((-0.12, -0.24, 0.05))), (lambda f: PRN), (lambda f: PRN), 50, 11),
  (1235, (lambda f: PRN + Vector((-0.03, -0.20, 0.04))), (lambda f: PRN), (lambda f: PRN), 50, 11),
  (1269, (lambda f: PRN + Vector((0.06, -0.20, 0.05))), (lambda f: PRN), (lambda f: PRN), 50, 11),
  # transit back to the table around the rescuer (in front of the table, +X side)
- (1285, fixed(1.6, 8.0, 2.45), fixed(0.0, 7.2, 2.2), fixed(0.0, 7.2, 2.2), 30, 5.6),
+ (1285, fixed(1.2, 6.4, 2.6), fixed(-0.1, 7.3, 2.2), fixed(-0.1, 7.3, 2.2), 30, 5.6),
  (1305, fixed(1.0, 6.35, 2.35), rel(beak, (0, 0, 0)), beak, 35, 5.6),
  # B6 pin macro (orbit slowly)
  (1340, rel(beak, (-0.12, -0.55, 0.14)), rel(beak, (0, 0.05, 0.06)), beak, 40, 11),
@@ -89,8 +90,8 @@ K = [
  (1572, rel(beak, (0.04, -0.50, 0.16)), rel(beak, (-0.04, 0.02, 0.02)), beak, 40, 8),
  (1614, rel(beak, (0.00, -0.46, 0.15)), rel(beak, (-0.03, 0.02, 0.02)), beak, 40, 8),
  (1645, rel(beak, (0.05, -0.40, 0.08)), beak, beak, 45, 11),
- (1700, rel(beak, (0.04, -0.42, 0.08)), rel(beak, (0, 0.02, 0.02)), beak, 45, 11),
- (1780, rel(beak, (0.08, -0.44, 0.06)), rel(beak, (0, 0.02, 0.02)), beak, 45, 11),
+ (1700, rel(beak, (-0.06, -0.30, -0.03)), rel(beak, (0, 0.01, 0.01)), beak, 45, 11),
+ (1780, rel(beak, (0.02, -0.32, -0.03)), rel(beak, (0, 0.01, 0.01)), beak, 45, 11),
  (1843, rel(beak, (0.05, -0.36, 0.04)), rel(beak, (0.04, 0, 0)), eye, 50, 11),
  # B8 pull back: she stands, rescuer smiles, take-off, chase out through the window
  (1890, fixed(-0.80, 6.20, 2.25), rel(body, (0, 0, 0.1)), body, 35, 5.6),
@@ -98,7 +99,7 @@ K = [
  (1995, fixed(-1.25, 6.55, 2.85), rel(body, (0, -0.4, 0.0)), body, 30, 5.6),
  (2025, fixed(-0.05, 6.0, 2.68), rel(body, (0, -0.5, 0)), body, 30, 5.6),
  (2050, fixed(-0.05, 4.3, 2.75), rel(body, (0, -0.5, -0.1)), body, 30, 5.6),
- (2062, fixed(-0.4, 3.5, 2.95), rel(body, (0, -0.3, -0.1)), body, 30, 5.6),
+ (2062, fixed(-0.8, 3.4, 3.3), rel(body, (0, -0.3, -0.1)), body, 30, 5.6),
  (2090, fixed(-2.3, 0.0, 2.5), rel(body, (0.3, 0, 0)), body, 32, 5.6),
  # B9 landing, fish held (eats), mantle to the camera, low rush-in
  (2125, fixed(-0.4, -2.0, ZT + 0.45), rel(body, (0, 0, 0.15)), body, 35, 5.6),

@@ -199,7 +199,7 @@ place("cabinet", (-2.55, 10.65, FZ), 90)
 place("cabinet2", (-2.85, 8.6, FZ), 0)
 place("Clinic_plant", (-2.6, 5.7, FZ), 0)
 place("Shelf_0", (2.9, 8.4, FZ + 1.5), 90)
-place("Exam_lamp", (0.75, 7.25, TZ), 200)
+place("Exam_lamp", (2.75, 7.9, TZ - 0.88 + 0.80), 200)   # off the exam table: kept out of the lens path
 place("Printer_root", (2.25, 10.6, FZ + 0.825), 90)
 gl = bpy.data.objects["Glue_syringe"]; gl.rotation_mode = 'XYZ'; gl.location = (-0.66, 7.30, TZ + 0.008); gl.rotation_euler = (math.radians(90), 0, math.radians(20))
 

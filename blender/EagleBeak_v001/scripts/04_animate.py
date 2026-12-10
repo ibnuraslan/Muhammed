@@ -152,10 +152,10 @@ for f, pn, loc in ((2160, "perch_dip", PD), (2178, "perch_dip", PD), (2200, "per
     pose(pn, f); key_loc_rot(rig, f, loc, R(0, 0, YAW))
 jaw(2150, 0); jaw(2160, 22); jaw(2176, 5); jaw(2400, 5)
 # turn slightly to the camera and spread the wings (mantle) 2260-2300, breathe to the end
-key_loc_rot(rig, 2262, PL, R(0, 0, YAW)); key_loc_rot(rig, 2300, PM, R(0, 0, YAW + 38))
+key_loc_rot(rig, 2262, PL, R(0, 0, YAW)); key_loc_rot(rig, 2300, PM, R(0, 0, YAW + 14))
 pose("perch_look", 2262, {"head": (20, 0, -20)}); pose("mantle", 2298, {"head": (20, 0, -25)})
 pose("mantle", 2350, {"head": (22, 0, -30), "upperwing.L": (-18, -28, -5)}); pose("mantle", 2400, {"head": (20, 0, -25)})
-key_loc_rot(rig, 2400, PM + Vector((0, 0, 0.01)), R(0, 0, YAW + 44))
+key_loc_rot(rig, 2400, PM + Vector((0, 0, 0.01)), R(0, 0, YAW + 18))
 
 # ------------------------------------------------------------------ beak states (one instance visible at a time)
 intact, stump, tip = D["Beak_intact"], D["Beak_stump"], D["Beak_tip"]
@@ -290,7 +290,7 @@ if fish:
         sc.frame_set(f); return rig.matrix_world @ rig.pose.bones["head"].matrix
     FISH_REST = Vector((0.55, -0.05, 0))
     fz = max(rock_z(FISH_REST.x + dx, FISH_REST.y + dy) for dx in (-0.15, 0, 0.15) for dy in (-0.02, 0.02)) + 0.022
-    rest_m = Matrix.Translation(Vector((FISH_REST.x, FISH_REST.y, fz))) @ Euler((math.radians(90), 0, math.radians(75))).to_matrix().to_4x4()
+    rest_m = Matrix.Translation(Vector((FISH_REST.x, FISH_REST.y, fz))) @ Euler((math.radians(90), 0, math.radians(25))).to_matrix().to_4x4()
     sc.frame_set(360); off = None
     def held(f0, f1, slip_f=None):
         H0 = head_world(f0)
