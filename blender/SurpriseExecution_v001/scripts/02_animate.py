@@ -429,7 +429,7 @@ cw = CC["WED"]; kprop(cw, "burn", RE0, 1.0); kprop(cw, "burn", RE1, 0.0); kprop(
 vis(cw, RE0 - 1, True)
 STAMP = O["StampSurprise"]; ST = wf("surprising") + 2
 vis(STAMP, 1, False); vis(STAMP, ST, True)
-for f, s_ in ((ST, 2.4), (ST + 4, 0.88), (ST + 7, 0.99), (ST + 10, 0.95), (END, 0.95)):
+for f, s_ in ((ST, 2.7), (ST + 4, 1.06), (ST + 7, 1.19), (ST + 10, 1.15), (END, 1.15)):
     STAMP.scale = (s_, s_, s_); STAMP.keyframe_insert("scale", frame=f)
 # card light (one point light riding the active card) + the burn flashes
 CL = bpy.data.lights.new("CardFX", 'POINT'); CL.shadow_soft_size = 0.08; CLO = bpy.data.objects.new("CardFX", CL); sc.collection.objects.link(CLO)

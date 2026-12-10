@@ -317,27 +317,29 @@ CCARDS, CBOARD = calendar("CCAL", M_CELLCAL, "SET_CELL")
 # scorch marks on the board (appear as each card burns: an emissive-less dark decal keyed via ["burn"])
 # the SURPRISE stamp for WED (front of the card, local coords; scaled in stage B)
 st_parts = []
-cu = bpy.data.curves.new("stamp", 'FONT'); cu.body = "SURPRISE"; cu.font = FONT; cu.size = 0.062; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = 0.0006
+cu = bpy.data.curves.new("stamp", 'FONT'); cu.body = "SURPRISE"; cu.font = FONT; cu.size = 0.068; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = 0.0006
 so_ = bpy.data.objects.new("StampTxt", cu); sc.collection.objects.link(so_); so_.rotation_euler = (math.radians(90), 0, 0)
 bpy.context.view_layer.objects.active = so_; bpy.ops.object.select_all(action='DESELECT'); so_.select_set(True)
-bpy.ops.object.convert(target='MESH'); bpy.ops.object.transform_apply(rotation=True)
+bpy.ops.object.convert(target='MESH'); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+vs = [v.co for v in so_.data.vertices]; cx_ = (min(v.x for v in vs) + max(v.x for v in vs)) / 2; cz_ = (min(v.z for v in vs) + max(v.z for v in vs)) / 2
+tw = max(v.x for v in vs) - min(v.x for v in vs); th = max(v.z for v in vs) - min(v.z for v in vs)
+so_.data.transform(Matrix.Translation((-cx_, 0, -cz_)))          # centred in the ring
 st_parts.append(so_)
 bm = bmesh.new()
-for (w_, h_) in ((0.36, 0.10), (0.335, 0.078)):
-    pass
-# rectangular border ring
-outer = [Vector((-0.17, 0, -0.045)), Vector((0.17, 0, -0.045)), Vector((0.17, 0, 0.045)), Vector((-0.17, 0, 0.045))]
-inner = [Vector((-0.158, 0, -0.035)), Vector((0.158, 0, -0.035)), Vector((0.158, 0, 0.035)), Vector((-0.158, 0, 0.035))]
+ow, oh = tw / 2 + 0.018, th / 2 + 0.016; iw, ih = ow - 0.010, oh - 0.010
+outer = [Vector((-ow, 0, -oh)), Vector((ow, 0, -oh)), Vector((ow, 0, oh)), Vector((-ow, 0, oh))]
+inner = [Vector((-iw, 0, -ih)), Vector((iw, 0, -ih)), Vector((iw, 0, ih)), Vector((-iw, 0, ih))]
 vo = [bm.verts.new(p_) for p_ in outer]; vi = [bm.verts.new(p_) for p_ in inner]
 for k in range(4):
     bm.faces.new((vo[k], vo[(k + 1) % 4], vi[(k + 1) % 4], vi[k]))
 me = bpy.data.meshes.new("StampRing"); bm.to_mesh(me); bm.free(); ring = bpy.data.objects.new("StampRing", me); sc.collection.objects.link(ring)
 st_parts.append(ring)
+print("STAMP size m", round(2 * ow, 3), round(2 * oh, 3))
 STAMP = join(st_parts, "StampSurprise")
 ink_m = mat("M_StampInk", (0.55, 0.0, 0.01), rough=0.7)
 STAMP.data.materials.clear(); STAMP.data.materials.append(ink_m)
 STAMP.parent = CCARDS["WED"]; STAMP.matrix_parent_inverse = Matrix.Identity(4)
-STAMP.location = (0.0, -0.0035, -0.03); STAMP.rotation_euler = (0, math.radians(-12), 0); STAMP.scale = (0.95, 0.95, 0.95)
+STAMP.location = (0.0, -0.0035, -0.045); STAMP.rotation_euler = (0, math.radians(-10), 0); STAMP.scale = (0.95, 0.95, 0.95)
 C(STAMP)
 
 # ================================================================== COURT (X0 = -30)

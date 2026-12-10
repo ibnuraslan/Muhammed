@@ -109,10 +109,10 @@ log("THU shards", len(SHARDS))
 
 # ---- flame tongues riding each card's burn front (keyed, flickering), and the scorch left on the board
 flame_m = bpy.data.materials.new("M_FlameTongue"); flame_m.use_nodes = True; nt = flame_m.node_tree; N = nt.nodes
-pr = N["Principled BSDF"]; pr.inputs["Base Color"].default_value = (0, 0, 0, 1); pr.inputs["Emission Strength"].default_value = 2.2
+pr = N["Principled BSDF"]; pr.inputs["Base Color"].default_value = (0, 0, 0, 1); pr.inputs["Emission Strength"].default_value = 6.0
 tcn = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); nt.links.new(tcn.outputs["Generated"], sep.inputs[0])
 rp = N.new("ShaderNodeValToRGB"); nt.links.new(sep.outputs["Z"], rp.inputs["Fac"])
-rp.color_ramp.elements[0].color = (1.0, 0.42, 0.03, 1); rp.color_ramp.elements[1].color = (0.8, 0.04, 0.0, 1)
+rp.color_ramp.elements[0].color = (1.0, 0.30, 0.0, 1); rp.color_ramp.elements[1].color = (0.75, 0.02, 0.0, 1)
 nt.links.new(rp.outputs["Color"], pr.inputs["Emission Color"])
 tr = N.new("ShaderNodeBsdfTransparent"); ms = N.new("ShaderNodeMixShader"); mr = N.new("ShaderNodeMapRange")
 mr.inputs["From Min"].default_value = 0.45; mr.inputs["From Max"].default_value = 1.0; nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
