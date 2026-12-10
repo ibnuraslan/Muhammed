@@ -187,8 +187,8 @@ ck(fb("B8", 0.85), FACE8 + fw8 * 0.6 + lf8 * 0.2 + Vector((0, 0, -0.32)), FACE8 
 ck(fb("B9", 0.05), FACE8 + fw8 * 0.9 + lf8 * 0.4 + Vector((0, 0, -0.1)), FACE8.lerp(TREE_C, 0.4), 32, 8)
 for i, ang in enumerate((-60, 30, 120, 210, 300)):
     a = math.radians(ang); ck(fb("B9", 0.2 + 0.13 * i), Vector((math.cos(a) * 3.6, math.sin(a) * 3.6, 2.3 - 0.2 * i)), TREE_C, 28, 8)
-ck(fb("B9", 0.92), CAMEND + Vector((0.08, -0.1, 0.05)), Vector((0.9, -1.0, 0.62)), 24, 8)
-ck(END, CAMEND, Vector((0.9, -1.0, 0.64)), 24, 8)
+ck(fb("B9", 0.92), CAMEND + Vector((0.12, -0.15, 0.08)), Vector((0.85, -0.95, 0.88)), 20, 8)
+ck(END, CAMEND + Vector((0.06, -0.09, 0.04)), Vector((0.85, -0.95, 0.85)), 20, 8)
 CAMK.sort(key=lambda k: k[0])
 xs = [k[0] for k in CAMK]
 def vpchip(keys):
