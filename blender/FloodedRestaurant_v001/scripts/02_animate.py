@@ -95,7 +95,10 @@ for i, f in enumerate(range(RELEASE + 2, RELEASE + 32, 3)):
     key_basis(NOZ, f, Matrix.Translation(loc) @ q.to_matrix().to_4x4())
 key_basis(NOZ, RELEASE + 33, land)
 set_interp(NOZ, 'LINEAR')
-apply_pose(OWR, "R", "relaxed", RELEASE + 4)
+for _f in (RELEASE - 40, RELEASE - 2):          # hold the wrap grip until the release (no slow drift to relaxed)
+    for _n, _q in R_REL_POSE.items():
+        _pb = OWR.pose.bones[_n]; _pb.rotation_quaternion = _q; _pb.keyframe_insert("rotation_quaternion", frame=_f, group=_n)
+apply_pose(OWR, "R", "relaxed", RELEASE + 8)
 # right arm after release: hangs relaxed beside the thigh (palm to the body)
 def hang(s, f, fwd=0.0, out=0.0, up=0.0):
     sx = 1 if s == "L" else -1

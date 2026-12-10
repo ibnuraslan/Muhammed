@@ -32,3 +32,10 @@ Assets: `CREDITS.md` (one CC-BY model: the motor pump).
 - The welcome is palms-up at waist height with bent elbows; the smile is moderate at preview size.
 - b5: the second half of the memory (~f1100–1180) is mostly brown water with drifting chairs and debris.
 - Section: he is small behind the blue face in the wides.
+
+## Checks on this build (before packaging)
+- **Moving preview**: `review/preview.mp4` + `review/pages/` — watched start to finish; the grip-hold fix (f1–560, f1196–1485) and the pump-to-room path (f2266–2396) were re-rendered from the fixed build and spliced in.
+- **clip_scan** (step 12): 0 bad ranges.
+- **limb_check** (step 10): 1 hit, ARMBODY f1681 (2 points of the left upper arm at the shoulder during the FK→IK blend into the point; matches the documented shoulder false-positive pattern; full-res crops clean).
+- **qa_check** (step 12): CAMJUMP f844/f1194 and FILL f841/f1189 = the two intended mud-veil hand-offs; EMPTY = the beats with no person by design (river, memory, pump, section close-ups); PROPMOVE = floating chairs, logs, spray (water moves them); CLAW f1–373 = the nozzle wrap grip, FAN f1669–1717 = the pointing hand — both checked in full-res crops (`review/hands_*.jpg`) and clean; INSIDE f1237/f1249 = rays from just above the water surface (frames clean in the preview).
+- **Full-res hands**: nozzle grip now held to the release (it used to drift open by f1300 — fixed), point, idle and welcome hands.
