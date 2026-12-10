@@ -230,7 +230,7 @@ print("ROCK", len(BACK.data.polygons), len(FRONT.data.polygons))
 M_SOIL = bpy.data.materials.new("M_Soil"); M_SOIL.use_nodes = True
 _nt = M_SOIL.node_tree; _p = _nt.nodes["Principled BSDF"]
 _d = tex_node(_nt, img(phfile("rock_face", "diff")), "Object", 0.5)
-_hs = _nt.nodes.new("ShaderNodeHueSaturation"); _hs.inputs["Saturation"].default_value = 1.4; _hs.inputs["Value"].default_value = 1.7
+_hs = _nt.nodes.new("ShaderNodeHueSaturation"); _hs.inputs["Saturation"].default_value = 1.3; _hs.inputs["Value"].default_value = 2.6
 _mx = _nt.nodes.new("ShaderNodeMix"); _mx.data_type = 'RGBA'; _mx.blend_type = 'MULTIPLY'; _mx.inputs["Factor"].default_value = 0.5; _mx.inputs["B"].default_value = (1.0, 0.72, 0.5, 1)
 _nt.links.new(_d.outputs["Color"], _hs.inputs["Color"]); _nt.links.new(_hs.outputs["Color"], _mx.inputs["A"]); _nt.links.new(_mx.outputs["Result"], _p.inputs["Base Color"])
 _p.inputs["Roughness"].default_value = 0.85
@@ -239,13 +239,15 @@ _p.inputs["Roughness"].default_value = 0.85
 M_CONC = mat("M_Concrete", (0.24, 0.23, 0.22), rough=0.6)
 _nt = M_CONC.node_tree; _p = _nt.nodes["Principled BSDF"]
 _nz = _nt.nodes.new("ShaderNodeTexNoise"); _nz.inputs["Scale"].default_value = 18.0; _nz.inputs["Detail"].default_value = 6.0
-_bp = _nt.nodes.new("ShaderNodeBump"); _bp.inputs["Strength"].default_value = 0.25
+_bp = _nt.nodes.new("ShaderNodeBump"); _bp.inputs["Strength"].default_value = 0.6
+_cv = _nt.nodes.new("ShaderNodeValToRGB"); _cv.color_ramp.elements[0].color = (0.16, 0.155, 0.15, 1); _cv.color_ramp.elements[1].color = (0.34, 0.33, 0.31, 1)
+_nt.links.new(_nz.outputs["Fac"], _cv.inputs["Fac"]); _nt.links.new(_cv.outputs["Color"], _p.inputs["Base Color"])
 _nt.links.new(_nz.outputs["Fac"], _bp.inputs["Height"]); _nt.links.new(_bp.outputs["Normal"], _p.inputs["Normal"])
 # plug: the shaft cutter re-used as a positive solid, trimmed to y>=0 (the open cross-section) and z in [-1.7, 0]
 plug = bpy.data.objects["CUT_SHAFT"].copy(); plug.data = plug.data.copy(); plug.name = "CONCRETE_Plug"; C_SET.objects.link(plug)
 plug.hide_render = False; plug.hide_viewport = False
 bm = bmesh.new(); bm.from_mesh(plug.data)
-for co, no in (((0, 0, 0), (0, 1, 0)), ((0, 0, 0.02), (0, 0, -1)), ((0, 0, -1.75), (0, 0, 1))):
+for co, no in (((0, 0, 0), (0, 1, 0)), ((0, 0, 0.02), (0, 0, -1)), ((0, 0, -1.25), (0, 0, 1))):
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector(co), plane_no=Vector(no), clear_inner=True)
 bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary])
 bm.to_mesh(plug.data); bm.free()
@@ -416,7 +418,7 @@ def verts_world(objs, filt=None):
 def bbox(pts):
     return Vector([min(p[i] for p in pts) for i in range(3)]), Vector([max(p[i] for p in pts) for i in range(3)])
 M_BLACK = mat("M_BlackRubber", (0.015, 0.015, 0.018), rough=0.55)
-M_LENS = mat("M_LampLens", (1, 1, 0.95), emit=((1.0, 0.93, 0.78), 5.0))
+M_LENS = mat("M_LampLens", (1, 1, 0.95), emit=((1.0, 0.93, 0.78), 1.6))
 M_HELM = {"Caver": mat("M_HelmCaver", (1.0, 0.72, 0.0), rough=0.28, coat=0.6),
           "Rescuer1": mat("M_HelmR1", (0.95, 0.95, 0.93), rough=0.28, coat=0.6),
           "Rescuer2": mat("M_HelmR2", (0.95, 0.30, 0.02), rough=0.28, coat=0.6)}
@@ -630,6 +632,8 @@ _nt.links.new(_em.outputs[0], _nt.nodes["Material Output"].inputs["Surface"])
 BD.data.materials.append(_mv); to_col(BD, C_SET)
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -101.5, 6.0))
 LID = bpy.context.active_object; LID.name = "BACKDROP_Lid"; LID.scale = (200, 197, 1); LID.data.materials.append(bpy.data.materials["M_Void"]); to_col(LID, C_SET)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -49.5, -18.0))
+BOT = bpy.context.active_object; BOT.name = "BACKDROP_Floor"; BOT.scale = (200, 100, 1); BOT.data.materials.append(bpy.data.materials["M_Void"]); to_col(BOT, C_SET)
 # ================================================================== lights + world + render settings
 def light(name, kind, energy, loc, rot=(0, 0, 0), size=1.0, color=(1, 1, 1)):
     L = bpy.data.lights.new(name, kind); L.energy = energy; L.color = color

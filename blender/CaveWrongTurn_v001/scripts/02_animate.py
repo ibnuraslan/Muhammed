@@ -181,7 +181,7 @@ R_prone = body_R(n_l, t_l).to_quaternion()
 R_down = body_R(Vector((0, 1, 0)), Vector((0, 0, -1))).to_quaternion()     # head down, back to +Y, face to -Y (camera side)
 R_mid = body_R(Vector((-0.2, 0.6, 0.7)), Vector((0.8, 0, -0.6))).to_quaternion()
 P_END = Vector((6.73, -0.02, crack_top.z - 0.52))        # pelvis just inside the crack mouth
-P_MID = Vector((6.45, 0.0, crack_top.z + 0.05))
+P_MID = Vector((6.42, 0.0, crack_top.z + 0.18))
 F_TIP, F_STUCK = F_SLIDE + 40, F_SLIDE + 95
 slide = [(F_SLIDE, pos_l, R_prone), (F_TIP, P_MID, R_mid), (F_STUCK, P_END, R_down)]
 for f in range(F_SLIDE, F_STUCK + 1, 2):
@@ -192,7 +192,7 @@ for f in range(F_SLIDE, F_STUCK + 1, 2):
         p = P_MID.lerp(P_END, u2) + Vector((0, 0, 0.06 * math.sin(math.pi * u))); q = R_mid.slerp(R_down, ss(u))
     key_root_M(HC, RC, f, p, q.to_matrix())
     w = ramp(f, F_SLIDE, F_STUCK)
-    HC.key_spine(f, flex=lerp(-6, 4, w), head=(lerp(-58, -10, w), lerp(-30, 0, w)))
+    HC.key_spine(f, flex=lerp(-6, 4, w), head=(lerp(-40, -10, w), lerp(-30, 0, w)))
     for s_ in "LR":
         leg_fk(RC, s_, f, hip_flex=lerp(-14, -25, w), hip_abd=lerp(18, 8, w), knee=lerp(30, 55, w))
 # after: stuck. Kicks B7 end, weak kicks in B8, slip down in B9, still from B10
@@ -286,7 +286,7 @@ for rg in (R1, R2):
             fall = 0.0
         else:
             u = ramp(f, B["B9"] + 18, B["B9"] + 40)
-            lean = lerp(-30, -48, u) + 10 * ramp(f, B["B9"] + 70, B["B9"] + 120); fall = u
+            lean = lerp(-30, -48 if rg is R1 else -34, u) + (10 if rg is R1 else 18) * ramp(f, B["B9"] + 70, B["B9"] + 130); fall = u
         pos = fp + Vector((0, 0, 0.115)) - fwd * 0.05 * fall
         Rm = Matrix.Rotation(R_(YAW), 3, 'Z') @ Matrix.Rotation(R_(lean), 3, 'X')
         key_root_M(H, rr, f, pos, Rm)
@@ -400,6 +400,7 @@ key_bev(BEL, 1, 0.0); key_bev(BEL, B["B3"] + 100, 0.0); key_bev(BEL, B["B3"] + 2
 key_bev(REAL, 1, 0.0); key_bev(REAL, B["B4"] + 5, 0.0); key_bev(REAL, B["B4"] + 90, 0.62); key_bev(REAL, B["B5"] + 140, 0.78)
 for o in (O["MAP_Belief"], O["MAP_Real"]):
     vis(o, 1, False); vis(o, F_OPEN + 20, True); vis(o, B["B5"] + 70, False); vis(o, B["B11"] + 50, True)
+vis(O["MAP_Belief"], F_OPEN + 20, False); vis(O["MAP_Belief"], B["B3"] + 104, True)
 gl_em = [n for n in bpy.data.materials["M_ChamberGlow"].node_tree.nodes if n.type == 'EMISSION'][0].inputs["Strength"]
 vis(O["MAP_ChamberGlow"], 1, False); vis(O["MAP_ChamberGlow"], B["B3"] + 272, True); vis(O["MAP_ChamberGlow"], B["B5"] + 70, False); vis(O["MAP_ChamberGlow"], B["B11"] + 50, True)
 for f, v in ((1, 0.6), (B["B3"] + 272, 0.6), (B["B3"] + 310, 4.0), (B["B4"], 4.0), (B["B4"] + 60, 1.5), (B["B5"] + 120, 1.5)):
@@ -412,12 +413,12 @@ vis(FORK, 1, False); vis(FORK, B["B4"] - 10, True); vis(FORK, B["B5"] + 70, Fals
 for k, f in enumerate(range(B["B4"] - 10, B["B5"] + 70, 30)):
     FORK.scale = (1.0 + (0.35 if k % 2 else 0.0),) * 3; FORK.keyframe_insert("scale", frame=f)
 # concrete (B10): plug fills from the bottom; stream on while filling
-PLUG = O["CONCRETE_Plug"]; STR = O["CONCRETE_Stream"]; CH_ = O["CHUTE"]
+PLUG = O["CONCRETE_Plug"]; PLUG_H = max(v.co.z for v in O["CONCRETE_Plug"].data.vertices); STR = O["CONCRETE_Stream"]; CH_ = O["CHUTE"]
 F_C0, F_C1 = B["B10"] + 50, B["B11"] - 10
 for f, v in ((1, 0.001), (F_C0, 0.001), (F_C1, 1.0)):
     PLUG.scale = (1, 1, v); PLUG.keyframe_insert("scale", frame=f)
 for f in range(F_C0, F_C1 + 1, 4):
-    top_z = PLUG.location.z + 1.77 * ((f - F_C0) / (F_C1 - F_C0))
+    top_z = PLUG.location.z + PLUG_H * ((f - F_C0) / (F_C1 - F_C0))
     ce = Vector(sc["CHUTE_END"]); STR.location = ce + Vector((0.02, 0, -0.03)); STR.scale = (1, 1, max(0.01, ce.z - 0.03 - top_z)); STR.keyframe_insert("location", frame=f); STR.keyframe_insert("scale", frame=f)
 vis(STR, 1, False); vis(STR, F_C0 - 5, True); vis(STR, F_C1 + 6, False)
 STR.scale = (1, 1, 0.01); STR.keyframe_insert("scale", frame=F_C1 + 6)
@@ -431,7 +432,7 @@ for f, v in ((1, 0.0), (F_OPEN - 4, 0.0), (F_OPEN - 3, 1.0), (F_OPEN + 45, 1.0),
 set_interp(sc.world.node_tree, 'CONSTANT')
 # ================================================================== lights per range
 KEY = O["L_MapKey"].data; RIM = O["L_MapRim"].data; SUN = O["L_Surface"].data
-for f, k, r_, s_ in ((1, 0, 0, 0), (F_OPEN - 1, 0, 0, 0), (F_OPEN + 30, 1400, 250, 0), (B["B6"], 1100, 200, 0), (B["B10"], 1300, 250, 4.5), (B["END"], 1300, 250, 4.5)):
+for f, k, r_, s_ in ((1, 0, 0, 0), (F_OPEN - 1, 0, 0, 0), (F_OPEN + 30, 1400, 250, 0), (B["B6"], 1100, 200, 0), (B["B10"], 1300, 250, 9.0), (B["END"], 1300, 250, 9.0)):
     KEY.energy = k; RIM.energy = r_; SUN.energy = s_
     for L_ in (KEY, RIM, SUN): L_.keyframe_insert("energy", frame=f)
 # a soft fill riding with the camera (keeps faces readable in the tunnel; <= 10 W)
@@ -454,34 +455,34 @@ def tk(f):
 h, t, n = tk(1);   K(1, h + t * 0.62 + n * 0.07 + Vector((0, -0.14, 0)), h + n * 0.02, 22)
 h, t, n = tk(110); K(110, h + t * 0.66 + n * 0.11 + Vector((0, -0.04, 0)), h, 22)
 h, t, n = tk(220); K(220, h + t * 0.64 + n * 0.12 + Vector((0, 0.08, 0)), h, 22)
-h, t, n = tk(B["B2"] + 20);  K(B["B2"] + 20, h + t * 0.52 + n * 0.26 + Vector((0, -0.08, 0)), h, 22)       # "extremely tight": push in
-h, t, n = tk(B["B2"] + 105); K(B["B2"] + 105, h + t * 0.46 + n * 0.24 + Vector((0, -0.14, 0)), h, 22)
-h, t, n = tk(F_OPEN); K(F_OPEN, h + t * 0.40 + n * 0.10 + Vector((0, -0.12, 0)), h, 22)     # tight on his face while the front rock slides away
+h, t, n = tk(B["B2"] + 20);  K(B["B2"] + 20, h + t * 0.50 + n * 0.36 + Vector((0, -0.06, 0)), h, 22)       # "extremely tight": push in
+h, t, n = tk(B["B2"] + 105); K(B["B2"] + 105, h + t * 0.46 + n * 0.32 + Vector((0, -0.10, 0)), h, 22)
+h, t, n = tk(F_OPEN); K(F_OPEN, h + t * 0.46 + n * 0.16 + Vector((0, -0.04, 0)), h, 22)     # tight on his face while the front rock slides away
 K(F_OPEN + 60, Vector((h.x, -2.2, h.z + 0.1)), Vector((h.x, 0.3, h.z - 0.05)), 24)
 K(B["B3"] + 220, Vector((3.1, -12.0, -2.4)), Vector((3.1, 0.3, -2.6)), 36)                      # the map: whole cave, centred
 K(B["B4"] - 10, Vector((3.0, -12.6, -2.6)), Vector((3.0, 0.3, -2.8)), 36)
-K(B["B4"] + 130, Vector((3.0, -5.8, -3.1)), Vector((3.0, 0.3, -3.4)), 32)                       # push toward the fork and him
+K(B["B4"] + 130, Vector((3.4, -5.8, -3.2)), Vector((3.5, 0.3, -3.5)), 32)                       # push toward the fork and him
 h = head_w(B["B5"] + 120)
 K(B["B5"] + 120, Vector((h.x - 0.2, -2.0, h.z + 0.15)), Vector((h.x, 0.3, h.z)), 30)            # lands on him in the wrong branch
 h, t, n = tk(B["B6"] + 20)
 K(B["B6"] + 20, h + t * 0.50 + n * 0.20 + Vector((0, -0.34, 0)), h + Vector((0, 0.05, 0)), 24)   # the squeeze: low front, face between the arms
 h, t, n = tk(B["B7"] - 10)
-K(B["B7"] - 10, h + t * 0.46 + n * 0.18 + Vector((0, -0.38, 0)), h + Vector((0, 0.05, 0)), 24)
+K(B["B7"] - 10, h + t * 0.66 + n * 0.30 + Vector((0, -0.38, 0)), h + Vector((0, 0.05, 0)), 24)
 hs = head_w(F_STUCK)
 K(F_TIP, Vector((6.3, -1.9, -5.0)), Vector((6.6, 0.3, -5.4)), 24)
-K(F_STUCK + 10, Vector((hs.x - 0.05, -0.95, hs.z + 0.05)), Vector((hs.x, 0.3, hs.z + 0.15)), 26)  # his upside-down face
-K(B["B8"] - 5, Vector((6.25, -2.1, -5.0)), Vector((6.6, 0.3, -5.15)), 24)                         # side crane: whole body in the crack + the pocket above
+K(F_STUCK + 10, Vector((hs.x - 0.05, -0.72, hs.z + 0.02)), Vector((hs.x, 0.3, hs.z + 0.06)), 30)  # his upside-down face
+K(B["B8"] - 5, Vector((6.1, -1.7, -5.45)), Vector((6.7, 0.3, -5.55)), 24)                         # side crane: whole body in the crack + the pocket above
 K(B["B8"] + 25, Vector((5.15, -1.55, -4.72)), Vector((5.3, 0.3, -4.88)), 26)                       # logo case large, rescuers hauling beside it
 K(B["B8"] + 135, Vector((5.28, -1.62, -4.66)), Vector((5.42, 0.3, -4.86)), 26)
 K(B["B8"] + 172, Vector((5.85, -2.7, -4.6)), Vector((5.9, 0.3, -4.75)), 24)                        # the pocket: rescuers, rope, pulley, him
 K(B["B9"] - 20, Vector((6.0, -2.6, -4.6)), Vector((6.05, 0.3, -4.75)), 24)
 K(B["B9"] + 60, Vector((6.1, -2.7, -4.8)), Vector((6.2, 0.3, -4.95)), 24)                          # bolt gone, rescuers fallen, his boots slip
 hs2 = head_w(B["B10"] + 20)
-K(B["B10"] + 20, Vector((hs2.x - 0.1, -1.1, hs2.z + 0.1)), Vector((hs2.x, 0.3, hs2.z + 0.1)), 26)      # his face, lamp still on
+K(B["B10"] + 20, Vector((hs2.x - 0.08, -0.72, hs2.z + 0.02)), Vector((hs2.x, 0.3, hs2.z + 0.06)), 30)      # his face, lamp still on
 K(B["B10"] + 95, Vector((4.4, -10.5, -3.4)), Vector((4.4, 0.3, -3.7)), 26)                        # pull back: the whole cave, the pour at the top, him far below
 K(B["B11"] - 60, Vector((0.2, -3.7, 0.75)), Vector((0.15, 0.6, 0.15)), 24)                         # mixer, chute, pour into the shaft, memorial stone
 K(B["B11"] + 15, Vector((1.25, -1.3, 0.55)), Vector((1.4, 0.65, 0.32)), 24)                        # the plaque
-K(B["B11"] + 50, Vector((1.8, -6.5, -0.2)), Vector((1.6, 0.3, -0.6)), 28)                          # back out first, then down
+K(B["B11"] + 50, Vector((1.7, -9.0, 0.3)), Vector((1.8, 0.3, -1.0)), 28)                          # back out first, then down
 K(B["END"], Vector((3.2, -15.5, -2.9)), Vector((3.2, 0.3, -3.1)), 30)                               # the whole sealed cave, him still inside
 CK.sort(key=lambda k: k[0])
 fx = pchip([(k[0], k[1].x) for k in CK]); fy = pchip([(k[0], k[1].y) for k in CK]); fz = pchip([(k[0], k[1].z) for k in CK])
