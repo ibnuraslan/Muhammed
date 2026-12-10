@@ -7,7 +7,7 @@ import sys, json, math
 import numpy as np
 SR = 48000; FPS = 60; END = 2855
 OUT = sys.argv[1]
-AN = json.load(open(sys.argv[2]))["anchors"] if len(sys.argv) > 2 else None
+AN = [(x[0], x[1]) for x in json.load(open(sys.argv[2]))["anchors"]] if len(sys.argv) > 2 else None
 def warp(f):
     if not AN: return f
     for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
