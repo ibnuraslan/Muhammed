@@ -211,7 +211,7 @@ def water_mat():
     m = bpy.data.materials.new("M_Water"); m.use_nodes = True
     nt, out = nodes_clear(m); N, L = nt.nodes, nt.links
     p = N.new("ShaderNodeBsdfPrincipled")
-    p.inputs["Roughness"].default_value = 0.2; p.inputs["IOR"].default_value = 1.33
+    p.inputs["Roughness"].default_value = 0.3; p.inputs["IOR"].default_value = 1.33
     p.inputs["Coat Weight"].default_value = 0.0
     tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
     vl = N.new("ShaderNodeVectorMath"); vl.operation = 'LENGTH'
@@ -232,7 +232,7 @@ def water_mat():
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.35; nz.inputs["Detail"].default_value = 6.0
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.22; bp.inputs["Distance"].default_value = 0.4
     L.new(tc.outputs["Object"], nz.inputs["Vector"]); L.new(nz.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs[0], p.inputs["Normal"])
-    p.inputs["Specular IOR Level"].default_value = 0.22
+    p.inputs["Specular IOR Level"].default_value = 0.08
     # the shock "slick": a dark ring racing out at detonation (radius keyed on node SLICK_R, strength on SLICK_A)
     sr = N.new("ShaderNodeValue"); sr.name = "SLICK_R"; sr.outputs[0].default_value = 0.0
     sa = N.new("ShaderNodeValue"); sa.name = "SLICK_A"; sa.outputs[0].default_value = 0.0
