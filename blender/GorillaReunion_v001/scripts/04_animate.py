@@ -87,7 +87,7 @@ vis("SilverbackOpen", [(1, 134)])
 SEAT = V((PX + 1.45, PY, 0.31))
 yawY = 90.0      # facing +X
 pel = V((SEAT.x + 0.02, SEAT.y, SEAT.z + 0.11))
-for f in (120, 250, 330, 420, 470):
+for f in (120, 250, 330, 420, 457):
     br = 0.006 * math.sin(f * 0.05)
     HY.key_root(f, pel + V((0, 0, br)), yaw=yawY, flex=-4.0)
     HY.key_spine(f, flex=8.0, head=(30.0, -22.0 + (5.0 if f in (250, 420) else 0.0)))
@@ -96,7 +96,7 @@ for f in (120, 250, 330, 420, 470):
         HY.key_foot(s_, f, V((SEAT.x + 0.52, SEAT.y + k * 0.15)), yawY)
 # baby sits on the step beside him (his right), facing +X, head tilted up to the bottle he holds
 bpos = V((SEAT.x + 0.04, SEAT.y - 0.44, 0.31))
-for f in (120, 250, 330, 420, 470):
+for f in (120, 250, 330, 420, 457):
     BA.body(f, bpos + V((0, 0, 0.003 * math.sin(f * 0.1))), 90.0, pitch=0.0)
     for n in ("hand.L", "hand.R", "foot.L", "foot.R"):
         h = BA.home(n, bpos, 90.0); h.z = 0.31 + (0.18 if n.startswith("hand") else 0.09) * BA.s; BA.limb(n, f, h, 90.0)
@@ -112,21 +112,24 @@ bot = OB["Bottle"]
 axis = V((-0.05, -0.62, -0.42)).normalized()            # from his hand (above, his side) down toward the baby's mouth
 botc = mouth - axis * 0.085
 bot.rotation_mode = 'QUATERNION'; bot.rotation_quaternion = V((0, 0, 1)).rotation_difference(axis); bot.location = botc
-for f in (120, 470): bot.keyframe_insert("location", frame=f); bot.keyframe_insert("rotation_quaternion", frame=f)
+for f in (120, 457): bot.keyframe_insert("location", frame=f); bot.keyframe_insert("rotation_quaternion", frame=f)
 sc.frame_set(120); bpy.context.view_layer.update()
 gp = botc - axis * 0.045
-for f in (120, 250, 330, 420, 470):
+for f in (120, 250, 330, 420, 457):
     pb = OB["Young"].pose.bones["Pole_elbow.R"]
     rep = grip_object(OB["Young"], "R", f, bot, gp, V((0.15, 0.15, -1)).normalized())
     print("GRIP", f, rep)
     HY.key_hand("L", f, pel + V((0.36, 0.13, -0.02)), V((1, 0, -0.3)), V((0, 0, -1)), pole=pel + V((0.1, 0.8, 0.2)))
 apply_pose(OB["Young"], "L", "relaxed", 120)
 face(OB["Young"], 120, jaw=2, smile=1.0, brows=0.3)
-vis("Baby", [(118, 470)]); vis("Young", [(118, 868)])
+vis("Baby", [(118, 457)]); vis("Bottle", [(1, 457)]); vis("Young", [(118, 868)])
 # ================================================================== WALK 480-640 with the juvenile on his back, RELEASE 640-844
 walk_p = vp([(470, V((-1.2, 2.2, 0))), (560, V((1.6, 4.3, 0))), (640, V((4.4, 6.4, 0)))])
 walk_p2 = lambda f: walk_p(f)
 yawW = lambda f: 180.0 + math.degrees(math.atan2(-(4.4 + 1.2), (6.4 - 2.2))) * 0 - 53.0
+HY.key_root(458, walk_p(470) + V((0, 0, 0.94)), yaw=yawW(470), flex=0.0); HY.key_spine(458, flex=2.0, head=(0.0, 0.0))
+for s_ in "LR": HY.key_foot(s_, 458, HY.foot_xy(s_, walk_p(470), yawW(470)), yawW(470))
+arms_down(HY, OB["Young"], 458, yawW(470), walk_p(470) + V((0, 0, 0.93)))
 HY.walk(walk_p2, yawW, 470, 640, stride=0.74, crouch=0.0, bob=0.015)
 for f in range(470, 641, 10): arms_down(HY, OB["Young"], f, yawW(f), walk_p(f) + V((0, 0, 0.93)))
 # stop facing the leaf wall, crouch to the juvenile's level, rise and give a small wave as it goes
@@ -148,20 +151,24 @@ for i, f in enumerate((805, 815, 825, 835, 844)):     # small wave with the righ
 face(OB["Young"], 470, smile=0.6); face(OB["Young"], 700, smile=0.0, brows=0.6, lids=8); face(OB["Young"], 800, smile=0.3, brows=0.6, lids=4)
 # juvenile: object follows his chest bone while riding (baked), then drops to the ground and knuckle-walks into the leaf wall
 J = OB["Juvenile"]; yr = OB["Young"]
-off = M.Translation(V((0, 0.17, -0.5))) @ M.Rotation(R_(0), 4, 'Z')
+RIDE_P, RIDE_D, RIDE_H = 15.0, 0.20, 0.45      # pitch (deg), behind his spine03 (m), below spine03 (m) - tested side-on
 gpose(JU, 470, {"hips": [("X", -55)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
-JU.body(470, V((0, 0, 0)), 0.0)
-for n, p in (("hand.L", V((0.16, -0.18, 0.62))), ("hand.R", V((-0.16, -0.18, 0.62))), ("foot.L", V((0.17, 0.05, 0.18))), ("foot.R", V((-0.17, 0.05, 0.18)))):
-    JU.limb(n, 470, p, 0.0)
 J.rotation_mode = 'QUATERNION'
-for f in range(470, 645, 2):
+def ride_place(f):
     sc.frame_set(f)
-    bm = yr.matrix_world @ yr.pose.bones["spine03"].matrix
-    loc, q, _ = bm.decompose()
-    # juvenile hangs behind his back, upright, facing his back (its -Y = his +Y local)
-    yaw = R_(yawW(f)); Rj = M.Rotation(yaw + math.pi, 4, 'Z')
-    J.location = loc + M.Rotation(yaw, 3, 'Z') @ V((0, 0.22, -0.62)); J.rotation_quaternion = Rj.to_quaternion()
+    loc = (yr.matrix_world @ yr.pose.bones["spine03"].matrix).translation
+    Rm = M.Rotation(R_(yawW(f)), 4, 'Z')
+    J.location = loc + Rm.to_3x3() @ V((0, RIDE_D, -RIDE_H)); J.rotation_quaternion = Rm.to_quaternion()
     J.keyframe_insert("location", frame=f); J.keyframe_insert("rotation_quaternion", frame=f)
+    return M.Translation(J.location) @ Rm @ M.Scale(J.scale.x, 4)
+for f in range(458, 645, 2): ride_place(f)
+Jm = ride_place(540); inv = Jm.inverted(); Rm3 = M.Rotation(R_(yawW(540)), 3, 'Z')
+for f in (458, 644):
+    JU.body(f, V((0, 0, 0)), 0.0, pitch=RIDE_P); gpose(JU, f, {"hips": [("X", -55)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
+for n, bn, o_ in (("hand.L", "clavicle.L", V((0.02, -0.09, 0.04))), ("hand.R", "clavicle.R", V((-0.02, -0.09, 0.04))),
+                  ("foot.L", "pelvis.L", V((0.10, 0.02, -0.02))), ("foot.R", "pelvis.R", V((-0.10, 0.02, -0.02)))):
+    sc.frame_set(540); w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_
+    for f in (458, 644): JU.limb(n, f, (inv @ w) * J.scale.x, 0.0, pitch=RIDE_P if n.startswith("hand") else 0.0)
 jg = stop + M.Rotation(R_(yawW(640)), 3, 'Z') @ V((0.0, -0.75, 0))
 J.location = jg; J.rotation_quaternion = M.Rotation(R_(0), 4, 'Z').to_quaternion(); J.keyframe_insert("location", frame=672); J.keyframe_insert("rotation_quaternion", frame=672)
 for f in (672,):
@@ -175,7 +182,7 @@ yawJ = math.degrees(math.atan2(-(gate - jg).x, (gate - jg).y)) + 180.0
 JU.locomote(lambda f: pj_w(f), lambda f: yawJ, 715, 844, stride=0.9, gait="walk", step=2)
 gpose(JU, 690, {**NEUT, "neck": [("Z", 50), ("X", 10)], "head": [("Z", 60), ("X", 15)]}); gpose(JU, 715, NEUT)
 gpose(JU, 755, NEUT); gpose(JU, 770, {**NEUT, "neck": [("Z", 45)], "head": [("Z", 55)]}); gpose(JU, 790, {**NEUT, "neck": [("Z", 45)], "head": [("Z", 55)]}); gpose(JU, 805, NEUT)
-vis("Juvenile", [(470, 844)])
+vis("Juvenile", [(458, 844)])
 # ================================================================== B3 844-1219: five years later, the older keeper walks in and calls
 pw = vp([(940, V((-0.9, -3.6, 0))), (1100, V((0.0, 0.0, 0)))])
 HO.walk(pw, lambda f: 180.0, 940, 1100, stride=0.74, crouch=0.0, bob=0.015)
@@ -321,7 +328,9 @@ GRIP = STOP + V((0.26, 0.32, 0.86))
 for f in (2885, 2930):
     HO.key_hand("L", f, GRIP + V((0, 0.0, -0.02)), V((0, 0.5, -1)), V((1, 0, 0)), pole=STOP + V((0.7, 0.2, 1.0)))
     apply_pose(OB["Old"], "L", "relaxed", f)
-    SB.limb("hand.L", f, GRIP + V((0.0, 0.03, 0.05)), 180.0, pitch=-40)
+    sc.frame_set(f); pw_ = OB["Old"].pose.bones["wrist.L"]; ho = OB["Old"].matrix_world
+    mh = (ho @ pw_.head) * 0.4 + (ho @ pw_.tail) * 0.6          # middle of his hand
+    SB.limb("hand.L", f, mh + V((0.0, 0.05, 0.06)), 0.0, dirw=V((0.05, -0.45, -1.0)))
 for f in (2885, 2930):
     hold(HO, f, STOP + V((0, 0, 0.94)), 0.0 if f == 2885 else 30.0, spine=2, head=(0, -30 if f == 2885 else -60))
 gpose(SB, 2885, {**NEUT, "head": [("X", 14)]})

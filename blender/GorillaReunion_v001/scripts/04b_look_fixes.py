@@ -2,6 +2,7 @@
 # 1. Silver saddle reads grey (direct neutral colour; melanin read tan/brown) under the warm sun key.
 # 2. Dust puffs: soft spherical falloff x noise instead of a uniform-density sphere (read as hard tan discs).
 import bpy, sys
+from mathutils import Vector as V
 out = sys.argv[sys.argv.index("--") + 1]
 h = [n for n in bpy.data.materials["M_FurSilver"].node_tree.nodes if n.type == 'BSDF_HAIR_PRINCIPLED'][0]
 h.parametrization = 'COLOR'; h.inputs["Color"].default_value = (0.20, 0.205, 0.22, 1)
@@ -30,7 +31,8 @@ for on in ("Silverback.mesh", "SilverbackOpen.mesh"):
     for v in o.data.vertices:
         wa = next((g.weight for g in v.groups if g.group == va), 0.0)
         if wa <= 0: continue
-        s_ = saddle(v.co); vs.add([v.index], s_, 'REPLACE'); vd.add([v.index], 1.0 - s_, 'REPLACE')
+        up = max(0.0, min(1.0, (v.normal.dot(V((0, 0.6, 0.8)).normalized()) - 0.15) / 0.35))   # only up/back-facing skin (no belly)
+        s_ = saddle(v.co) * up; vs.add([v.index], s_, 'REPLACE'); vd.add([v.index], 1.0 - s_, 'REPLACE')
     for m in o.modifiers:
         if m.type == 'PARTICLE_SYSTEM':
             st = m.particle_system.settings; n_ = st.count; st.count = n_ + 1; st.count = n_
