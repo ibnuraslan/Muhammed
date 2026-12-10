@@ -184,7 +184,7 @@ for f in (458, 644):
     JU.body(f, V((0, 0, 0)), 0.0, pitch=RIDE_P); gpose(JU, f, {"hips": [("X", -55)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced at his hips
 for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", "shoulder01.R", V((0.10, 0.13, 0.0))),   # medial: clear of his swinging arms
-                  ("foot.L", "pelvis.L", V((0.12, 0.10, -0.04))), ("foot.R", "pelvis.R", V((-0.12, 0.10, -0.04)))):
+                  ("foot.L", "pelvis.L", V((0.12, 0.15, 0.05))), ("foot.R", "pelvis.R", V((-0.12, 0.15, 0.05)))):   # waist height, clear of his thigh swing
     sc.frame_set(540); w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_
     for f in (458, 644):
         if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.35, 1)))      # palms on his shoulder blades, fingers up
@@ -358,7 +358,7 @@ for f in (2885, 2930):
     apply_pose(OB["Old"], "L", "relaxed", f)
     sc.frame_set(f); pw_ = OB["Old"].pose.bones["wrist.L"]; ho = OB["Old"].matrix_world
     mh = (ho @ pw_.head) * 0.4 + (ho @ pw_.tail) * 0.6          # middle of his hand
-    SB.limb("hand.L", f, mh + V((0.0, 0.05, 0.06)), 0.0, dirw=V((0.05, -0.45, -1.0)))
+    SB.limb("hand.L", f, mh + V((0.0, 0.05, 0.085)), 0.0, dirw=V((0.05, -0.45, -1.0)))     # starts above his hand; 04c closes the gap
 for f in (2885, 2930):
     hold(HO, f, STOP + V((0, 0, 0.94)), 0.0 if f == 2885 else 30.0, spine=2, head=(0, -30 if f == 2885 else -60))
 gpose(SB, 2885, {**NEUT, "head": [("X", 14)]})
