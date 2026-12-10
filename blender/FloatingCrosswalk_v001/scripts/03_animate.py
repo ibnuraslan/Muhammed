@@ -97,7 +97,7 @@ def prof2(t):
 F2_STOP = F2_IN + round(TS * FPS) + 2
 EYE2_STOP = E_B.y - 1.6
 ys2 = integrate(lambda t: prof2(t - (F2_IN - 1) / FPS), EYE2_STOP, F2_IN, F2_STOP)
-F2_GO = FT("B6b_disappears", 4.3)
+F2_GO = FT("B6b_disappears", 2.9)
 def prof3(t):   # pulls away gently over the flat paint
     return 3.6 * smooth(t / 1.4)
 y = EYE2_STOP
