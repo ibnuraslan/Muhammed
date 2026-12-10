@@ -193,6 +193,11 @@ for f in range(1, END + 1, 6):
     hd_ = (nx - pv); yaw_ = math.atan2(hd_.y, hd_.x) if hd_.length > 0.05 else R_(40)
     WB.rotation_euler = (R_(1.2 * math.sin(f / 31.0)), R_(-2.0 if f > BOARD else 0.0), yaw_)
     WB.keyframe_insert("location", frame=f); WB.keyframe_insert("rotation_euler", frame=f)
+# the wake grows in as the boat pulls away (hidden while it waits)
+WK = O["WB_Wake"]
+for f_, sc_, hd in ((1, 0.02, True), (BOARD - 1, 0.02, True), (BOARD, 0.02, False), (BOARD + 30, 1.0, False)):
+    WK.scale = (sc_, sc_ ** 0.5, 1.0); WK.hide_render = hd; WK.hide_viewport = hd
+    WK.keyframe_insert("scale", frame=f_); WK.keyframe_insert("hide_render", frame=f_); WK.keyframe_insert("hide_viewport", frame=f_)
 SEATS = {"Sailor1": (1.4, 0.0, 100.0), "Sailor2": (-0.2, 0.0, 100.0), "Sailor3": (-1.8, 0.0, 100.0)}
 for r in SAILORS:
     cn = r.constraints.new('CHILD_OF'); cn.target = WB; cn.name = "InBoat"

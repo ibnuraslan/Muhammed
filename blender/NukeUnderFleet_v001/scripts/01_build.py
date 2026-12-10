@@ -222,7 +222,8 @@ def water_mat():
     E[1].position = 0.30; E[1].color = (0.004, 0.12, 0.33, 1)
     e = E.new(0.42); e.color = (0.03, 0.55, 0.62, 1)
     e = E.new(0.50); e.color = (0.10, 0.75, 0.72, 1)
-    e = E.new(0.62); e.color = (0.004, 0.10, 0.30, 1)   # past the reef: open ocean, deep blue to the horizon
+    e = E.new(0.77); e.color = (0.06, 0.62, 0.68, 1)
+    e = E.new(0.92); e.color = (0.004, 0.10, 0.30, 1)   # past the reef (r > 4.6 km): open ocean, deep blue to the horizon
     mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.0; mr.inputs["From Max"].default_value = 6000.0
     L.new(vl.outputs["Value"], mr.inputs["Value"]); L.new(mr.outputs[0], cr.inputs[0])
     # contamination tint (sickly green), keyed in stage B through this node's factor
@@ -676,6 +677,47 @@ for m in WB.data.materials:
     tint(m, (1.3, 1.35, 1.45)) if m else None
 WB.location = (-36.0, -9.0, 0.0)
 add_fog(WB.data.materials[0]) if WB.data.materials else None
+# the boat's wake: a V of churned foam trailing the stern (parented to the boat; grown in stage B once it moves)
+def wake_mesh(name, nu=40, nv=16, x0=-3.6, length=42.0, w0=1.1, w1=10.0):
+    me = bpy.data.meshes.new(name); vs, fs, uvs = [], [], []
+    for i in range(nu + 1):
+        u = i / nu
+        for j in range(nv + 1):
+            v = -1 + 2 * j / nv
+            vs.append((x0 - length * u, v * (w0 + (w1 - w0) * u), 0.14)); uvs.append((u, v))
+    for i in range(nu):
+        for j in range(nv):
+            a_ = i * (nv + 1) + j; fs.append((a_, a_ + nv + 1, a_ + nv + 2, a_ + 1))
+    me.from_pydata(vs, [], fs); uvl = me.uv_layers.new(name="UVMap")
+    for poly in me.polygons:
+        for li in poly.loop_indices: uvl.data[li].uv = uvs[me.loops[li].vertex_index]
+    return me
+M_WAKE = bpy.data.materials.new("M_Wake"); M_WAKE.use_nodes = True
+ntw, outw = nodes_clear(M_WAKE); Nw, Lw = ntw.nodes, ntw.links
+def wm(op, a_, b_=None, clamp=False):
+    n = Nw.new("ShaderNodeMath"); n.operation = op; n.use_clamp = clamp
+    for i, v in enumerate((a_, b_)):
+        if v is None: continue
+        if isinstance(v, (int, float)): n.inputs[i].default_value = v
+        else: Lw.new(v, n.inputs[i])
+    return n.outputs[0]
+uvw = Nw.new("ShaderNodeUVMap"); sxw = Nw.new("ShaderNodeSeparateXYZ"); Lw.new(uvw.outputs[0], sxw.inputs[0])
+U_, V_ = sxw.outputs["X"], sxw.outputs["Y"]
+av = wm('ABSOLUTE', V_)
+arms = wm('POWER', wm('MAXIMUM', wm('SUBTRACT', av, 0.55), 0.0), 1.0); arms = wm('MULTIPLY', arms, 2.2, True)   # bright V edges
+churn = wm('MULTIPLY', wm('SUBTRACT', 1.0, av, True), wm('POWER', wm('SUBTRACT', 1.0, U_, True), 3.0))         # prop wash behind the stern
+fade = wm('POWER', wm('SUBTRACT', 1.0, U_, True), 1.3)
+tcw = Nw.new("ShaderNodeTexCoord"); nzw = Nw.new("ShaderNodeTexNoise"); nzw.inputs["Scale"].default_value = 0.9; nzw.inputs["Detail"].default_value = 6
+Lw.new(tcw.outputs["Object"], nzw.inputs["Vector"])
+nrw = Nw.new("ShaderNodeMapRange"); nrw.inputs["From Min"].default_value = 0.38; nrw.inputs["From Max"].default_value = 0.62; Lw.new(nzw.outputs["Fac"], nrw.inputs["Value"])
+alw = wm('MULTIPLY', wm('MULTIPLY', wm('MAXIMUM', arms, churn), fade), nrw.outputs[0], True)
+alw = wm('MULTIPLY', alw, 0.9, True)
+fdw = Nw.new("ShaderNodeBsdfDiffuse"); fdw.inputs["Color"].default_value = (0.86, 0.92, 0.95, 1)
+trw = Nw.new("ShaderNodeBsdfTransparent"); mxw = Nw.new("ShaderNodeMixShader")
+Lw.new(alw, mxw.inputs[0]); Lw.new(trw.outputs[0], mxw.inputs[1]); Lw.new(fdw.outputs[0], mxw.inputs[2]); Lw.new(mxw.outputs[0], outw.inputs["Surface"])
+WAKE = bpy.data.objects.new("WB_Wake", wake_mesh("WB_Wake")); C_PROP.objects.link(WAKE)
+WAKE.data.materials.append(M_WAKE); WAKE.visible_shadow = False
+WAKE.parent = WB; WAKE.matrix_parent_inverse = Matrix.Identity(4)
 
 # ================================================================== FX meshes (keyed in stage B)
 M_SPRAY = bpy.data.materials.new("M_Spray"); M_SPRAY.use_nodes = True
