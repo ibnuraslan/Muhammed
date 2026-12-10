@@ -1,30 +1,37 @@
-# C05 self-QC: preview built to the client VO (frames 1–2357, 39.3 s)
+# C05 self-QC after fix round 2: FAIL (budget used; awaiting the director's call)
 
-`review/preview.mp4`: every 5th frame (12 fps), 270×480, with the client VO + the synthesised SFX bed (`review/sfx_mix.wav`).
-I watched all 10 contact pages (472 frames). Full-res 1080×1920 crops of every flagged moment are in
-`review/fullres_checks_1.jpg` (f120, f960, f1225, f1661) and `review/fullres_checks_2.jpg` (f1849, f1990, f2161, f2273).
+Preview: `review/preview.mp4` (39.3 s, client VO + synthesised SFX, every 5th frame). The fix round 2 build is on this branch (d54a8a4).
+Checks: I watched all pages. A fresh subagent did an independent harsh review of all 472 tiles. There are full-res crops in `review/fullres_checks_round2.jpg`
+and `review/checks_round2_handshot.jpg`. limb_check / clip_scan / qa_check / body_prop_cross / cam_check were run on the build.
 
-**Verdict: FAIL**. The items below go into fix round 1. Not packaged; no .blend pushed.
+## Fixed in rounds 1–2 (verified)
+- The kennel door blocked the lens; it is now an open door hole. The wrist lick is the no-hand fallback.
+- The ghost logo is gone. The van logo reads clean for about 1.6 s.
+- In the room, her hands no longer sink into the table (≤2 mm contact). She is seated on the chair clear of the table (side render) with her elbows bent. The ending is on her face.
+- The meat throw reads (wind-up, release, arc). She no longer crawls through the bowls. The kennel floor is straw. The seasons are natural colours.
+- The camera is re-keyed in order (no 4 m jumps). Tool `scripts/cam_check.py`.
 
-## Fixed earlier, verified in this preview
-- Kennel door: the camera passes cleanly through the open door hole (it was a plank wall that her head poked through).
-- Wrist lick: replaced by the no-hand fallback (director note 6), a dog's lick of the lips.
-- Ghost logo (the logo card's shadow) is gone. The logo on the van door reads clean for f1547–1647 (1.7 s).
-- Camera no longer passes through the black dog or a rescuer. In the B2 walk her face is toward the camera with natural arms. The room ends on her face.
-
-## Still to fix (round 1)
-1. **Room arms (f2050–2357)**: her elbows are locked nearly straight to the table (mannequin arms). Fix: the chair moves 15 cm in, hands come closer, elbows bend.
-2. **Plate sniff (f2273)**: her face comes within 3 cm of the plate (limb_check PROPHEAD). Fix: less lean.
-3. **Meat throw (f1847–1900)**: the meat is too small to read in the throw. Fix: a closer framing on Rescuer 2's throw and a bigger meat.
-4. **Jacket "ragged" pass** reads as camouflage. Fix: subtler wear, closer in colour.
-5. **Time-lapse greens/yellows** are garish. Fix: deeper natural greens, orange-brown autumn.
-6. **Kennel crawl-in f521–536**: the camera sees only the crown of her head for 0.4 s. Fix: lower camera.
-7. **Growth (director note 4)**: hard to see in the wide time-lapse. Fix: the last time-lapse framing puts her beside the same dog she was beside as a small child, so the size change reads.
-8. Her irises render pale grey. Fix: warmer hazel-brown.
-
-## Script checks on this build (see the false-positive notes)
-- **limb_check ARMBODY (girl, ~every frame)**: false positive. In the all-fours pose the upper-arm bone axis runs through her shoulder/deltoid region (shoulder-weighted vertices). Full-res crops f120/f960/f1225 show both sleeves clearly outside the torso.
-- **ARMBACK f1221–1265 (eating)**: false positive. The torso is pitched ~85° into the bowl, so the shoulder plane is nearly horizontal; the hands are planted beside the bowl, in front of her (crop f1225).
-- **Resc1 ARMBODY (walk/kneel)**: the crops f1849/f1990 show the arms outside the body. It will be rechecked after round 1.
-- **qa_check**: CAMJUMP 5 (two are the hidden jumps in the white flashes at f369 and f2039; the rest are the whip-pans, to be listed). EMPTY flags on the van-logo hold (no character by design) and the wide time-lapse. PROPMOVE: kibble scatter and the thrown meat (both are physics, no hand needed).
-- **body_prop_cross**: crossings in the room (seated against the chair/table). These will be re-measured after the chair moves.
+## Must-fix faults still open (independent review + my confirmation)
+| # | Frames | Fault | Planned fix (round 3, if approved) |
+|---|---|---|---|
+| 1 | 671–696 | The black dog's "Sit" hold renders inverted or deformed behind the girl in the kennel | hold the lying pose until she leaves; the dog stands with its walk clip, not the Sit end-frame |
+| 2 | 286–331 | The fawn dog's path crosses the girl in B1 (its head appears out of her head) | re-path it 0.8 m clear of her path |
+| 3 | 1986–2026 | The rescuer's "kneel" looks like sitting on air; his offered arm is held rigid | a real one-knee kneel (knee on the snow) with a slow arm drift |
+| 4 | 1981 | His hand enters from the frame edge before his body | reframe the start of the hand shot |
+| 5 | 1651–1656, 1836, 1876, 1511 | The camera brushes past the van, a rescuer, and once a tree | re-path those whips through open space |
+| 6 | 1216–1271 | The eating beat shows the top of her head and the ponytail sticks up while her head is down | side-on framing on her face; ponytail hidden on head-down beats |
+| 7 | 1716–1796 | The black dog stands over her and hides her; the barks don't read; a hind leg is in the bowl | push the ring out to 1.1 m; keep the Bark clip mouths toward the camera; clear the bowl |
+| 8 | 381–446 | The van is visible in the flashback (continuity) | hide the van until B5 |
+| 9 | 1661–2026 | The hi-vis jackets render brown, not orange | fix the tint (the texture multiply gives brown); a bright orange base |
+Should-fix highlights:
+- the arm held level in the throw/wait (1801–1831)
+- the meat hanging high in the sky (1881–1911)
+- an uncast shadow (the van/flash card?) at 1901–1981
+- faces cut at the frame edge at 1951–1986
+- the girl not leaning in to the hand
+- grey flat skin in the big close-ups (1381–1496)
+- the stiff flashback walk
+## Script-check notes
+- limb_check ARMBODY on the girl in every all-fours frame: a false positive (the upper-arm axis runs through the deltoid in that pose). Crops show the sleeves outside the torso.
+- body_prop_cross: the room contacts are seat/tabletop contacts (side render clean). The bowls are now clear.
+- qa_check CAMJUMP: f369 / f2038–2039 are the two hidden jumps inside the white flashes.
