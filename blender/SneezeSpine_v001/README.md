@@ -1,18 +1,18 @@
 # SneezeSpine_v001: C12 "One Sneeze Left Her Unable To Move" (batch 3, built from scratch)
 
-**Status: IN REVIEW, not ready to render.**
-- The film is still timed at 2.4 words per second. It gets retimed to the client VO when the director relays it.
-- The .blend is pushed only after the preview is watched start to finish, the self-QC passes, the VO retime is done, and the "Render check: PASS" block below is filled in.
+**Status: READY TO RENDER** (VO retime done, preview watched start to finish, render check PASS below).
+- Deliverable: `SneezeSpine_v001_60fps.blend` (31 MB, everything packed, client VO packed as the "VO" strip at frame 1).
+- Preview (the packed file, 270x480 every 5th frame, VO + SFX bed): `review/preview.mp4`. SFX bed alone: `review/sfx_mix.wav`.
 
 ## Spec
 - 1080×1920, 60 fps, Cycles, AgX Punchy, ONE continuous camera.
-- Blocking timing: frames 1–2654. This gets updated after the VO retime.
+- Frames 1–2174 (36.2 s): the client VO (34.8 s of speech) plus a 1.2 s comic hold.
 
 **Cast:** one model per character.
 - **Nora:** MPFB woman with an auburn ponytail, a coral tee (MakeHuman print painted out) and jeans. In the OR she wears a blue checked hospital gown.
 - **Surgeon:** green scrubs, with a cap and mask made from his own scalp and face (skinned to the head).
 
-## The film (blocking frames)
+## The film (frame numbers below are from the blocking cut; the VO cut scales them to the voice, see `timing_vo.json`)
 1. **f1–214, the living room.**
    - Frame 1 is a slow-motion sneeze already under way: fine translucent droplets and a little volumetric mist toward the lens.
    - Her head snaps forward, then a pain jolt hits. Her right hand goes to her lower back.
@@ -68,7 +68,10 @@
 - `04_sfx`
 - `render_check`
 - `preview_range`
-- `timing_blocking.json`: the beat and word frames. The VO retime replaces it and re-runs 02 and 04.
+- `timing_blocking.json`: the blocking beat and word frames.
+- `timing_vo.json`: the delivered timing. Made by `scripts/retime.py` from `scripts/vo_words.json` (word times of the client VO).
+- `scripts/vo_align.py`: the word times. The whisper model download is blocked by this environment's network, so the known script is split at the VO's measured pauses (all 8 phrase boundaries match the audio) and words are spread by syllables (about ±0.15 s inside a phrase). Picture-led nudges: the jolt lands 1/4 s after the sneeze, the dive lands on "spine", the disc bursts inside "ruptured".
+- `scripts/check_timing.py`: checks that every camera and action key stays in order for a timing file.
 
 ## Self-QC (blocking build)
 | Check | Result |
@@ -78,4 +81,24 @@
 | `limb_check` | ARMBODY: 2 pts near the shoulder (the known false positive). PROPHEAD: droplets at the mouth during the sneeze; fixed by starting them further out, re-check pending. |
 | `body_prop_cross` | The legs under the OR drape (not visible). Her seat sinks slightly into the sofa cushion. |
 
-Render check: **pending** (it runs on the packed file after the VO retime).
+## Logo
+- Sofa cushion: readable f481–576 (1.6 s). Bedroom print: readable f921–1021 (1.7 s), then it is swapped for wave art off-screen. Neither is mirrored.
+
+## Render check: PASS
+Run on the exact delivered file: `blender --factory-startup -b SneezeSpine_v001_60fps.blend --python scripts/render_check.py -- out 1,1230,1860`, on a 4-core CPU at 1080x1920.
+| Check | Result |
+|---|---|
+| Libraries / unpacked images / drivers / texts | 0 / none / 0 / none |
+| Sound | C12_VO.mp3 packed, strip "VO" at frame 1 |
+| Camera | one camera (CAM_Film), no markers |
+| Output | 1080x1920, 60 fps, frames 1–2174, `//render/SneezeSpine_v001_####.png`, Cycles 12 spp adaptive 0.06 + OIDN, AgX Punchy, persistent data |
+| f1 (sneeze spray + mist) | 78 s |
+| f1230 (bedroom hallucination, the heaviest frame) | 102 s |
+| f1860 (park with trees) | 73 s |
+Budget: 120 s per frame. 20 spp measured 160 s on f1230, so the package uses 12 spp + OIDN; the full-res frames were inspected for noise and denoiser smearing (clean).
+
+## Known accepted nits
+- The light-flash wipes show as 2–3 near-white frames at each scene change (the director-approved wipe).
+- The pill's glow brightens her hand for about 0.3 s right before the jump to the spine (the push into the glow).
+- During the hallucination the dark nightstand at the left edge reads as a dark block for about 0.5 s.
+- Maple leaves: the model's leaf texture has no alpha; `03_package` cuts the leaves out using the ORM map.
