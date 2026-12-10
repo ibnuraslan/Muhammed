@@ -2,7 +2,15 @@
 
 Built from scratch for batch 3 (`blender/briefs/batch3/BATCH3_BRIEF.md`, section C02). The film is 1080×1920 at 60 fps in Cycles. It uses one continuous camera with no cuts and is synced to the client VO `NukeUnderFleet_v001_VO.mp3` (37.9 s, frames 1–2274).
 
-**Status: IN REVIEW.** The director's fix round is applied: de-cottoned clouds, ship detail, ocean, the boat leaving earlier, full-res crops and a render check. The moving preview from this exact file is `review/preview.mp4`.
+**Status: SELF-QC FAIL (preview 6), fixing.** The .blend is not delivered. The moving preview of the current package is `review/preview.mp4` (contact pages: `review/pages/`).
+
+Self-QC faults in preview 6:
+1. f921–1066: the column fills the frame as a puff wall, with LSM-60 small above it.
+2. f1341–1446: at the destroyer, giant puffs and snow-like foam patches.
+3. f1651–1866: the base surge reads as a translucent sheet or ice shelf.
+4. f1501–1650: a static carrier shot.
+5. f2091–2096: the camera swings across empty water.
+6. The reef band is bright on the horizon in the late shots.
 
 ## Story beats (frames at 60 fps; from the VO word timings, `beats.json`)
 | # | Frames | VO | Action |
