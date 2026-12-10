@@ -214,8 +214,9 @@ def vine_fall(row, f0):
                 bot.keyframe_insert("location", frame=0); bot.keyframe_insert("rotation_euler", frame=0)
         if top:
             ltop = Fi @ Vector(top.data.splines[0].points[0].co[:3])
-            for df, ang in ((0, 0), (5, 14), (14, -8), (24, 4), (34, 0)):
-                Rl = Matrix.Translation(ltop) @ Matrix.Rotation(math.radians(ang), 4, 'X') @ Matrix.Translation(-ltop)
+            sd = 1 if ltop.x >= 0.05 else -1
+            for df, ang in ((0, 0), (5, 40), (12, 78), (24, 70), (40, 74)):
+                Rl = Matrix.Translation(ltop) @ Matrix.Rotation(math.radians(-sd * ang), 4, 'Y') @ Matrix.Translation(-ltop)
                 top.matrix_basis = Fs @ Rl @ Fi; top.keyframe_insert("location", frame=f0 + df); top.keyframe_insert("rotation_euler", frame=f0 + df)
 vine_fall(0, CHOP1 + 1); vine_fall(1, CHOP2 + 1)
 # leaf burst on each chop: small leaves flung out of the cut
@@ -347,8 +348,7 @@ HB_.walk(pw, yw, LEAD0, LEAD1, stride=0.6, duty=0.62, lift=0.06, bob=0.015, lean
 for n, (ox, oy) in (("Guard1", (0.66, 0.10)), ("Guard2", (-0.66, -0.05))):
     gp = path_fn([(LEAD0, (ox, FPY - 0.15 + oy)), (LEAD1, (2.6 + ox * 0.8, FPY + 1.55 + oy - ox * 0.6))])
     HUM[n].walk(gp, yaw_from_path(gp, LEAD0, LEAD1), LEAD0, LEAD1, stride=0.6, duty=0.62, lift=0.06, bob=0.015, lean=5.0, step=2)
-    for f in range(LEAD0, LEAD1 + 1, 4):
-        guard_grab(n, "R" if n == "Guard1" else "L", f, 0)
+    walk_arms(CTRL[n], gp, LEAD0, LEAD1, stride=0.6, amp=0.08, step=4)
 for f in range(LEAD0, LEAD1 + 1, 4):
     for s in "LR": hang_hand(CB_, s, f, swing=0.0, bend=0.3, out=0.06)
 window("WalkB", BER0 - 30, LEAD1 + 2)
@@ -362,12 +362,13 @@ for f, ang in ((0, 88), (BOOM_DOWN[0], 88), (BOOM_DOWN[1] - 4, -3), (BOOM_DOWN[1
     BP.keyframe_insert("rotation_euler", frame=f); BP.keyframe_insert("location", frame=f)
 # the footprint glows once his foot has left it; the hourglass drops in beside it; the time-lapse snow
 FOOT = O["StopFootprint"]; FM = FOOT.data.materials[0].node_tree.nodes["Principled BSDF"]
-for f, e in ((0, 0.0), (LEAD0 + 12, 0.0), (LEAD0 + 30, 5.0)):
+FOOT.scale = (1.3, 1.3, 1.0)
+for f, e in ((0, 0.0), (LEAD0 + 12, 0.0), (LEAD0 + 30, 9.0)):
     FM.inputs["Emission Strength"].default_value = e; FM.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
 vis(FOOT, 0, False); vis(FOOT, LEAD0 + 12, True)
 HG = O["Hourglass"]; hb = HG.matrix_basis.copy()
 vis(HG, 0, False); vis(HG, HG_FALL[0], True)
-for f, h in ((HG_FALL[0], 3.2), (HG_FALL[1], 0.0), (HG_FALL[1] + 4, 0.025), (HG_FALL[1] + 8, 0.0)):
+for f, h in ((HG_FALL[0], -1.45), (HG_FALL[1] + 20, 0.0)):
     HG.matrix_basis = hb @ Matrix.Translation((0, 0, h)); HG.keyframe_insert("location", frame=f)
 SNOWC = O["StopSnow"]; sb = SNOWC.matrix_basis.copy()
 TL0, TL1 = Fb(5, 2.2), Fb(5, 6.2)
@@ -440,7 +441,7 @@ def swim_hand(f):
         sx = 1 if s == "R" else -1
         ph = ((f - S0) / PER + (0.0 if s == "R" else 0.5)) % 1.0
         sh = Wh(RS, "upperarm01." + s)
-        E = Vector((sx * 0.06, 0.62, -0.06)); C = Vector((sx * 0.06, 0.45, -0.42)); Pp = Vector((sx * 0.13, -0.02, -0.44))
+        E = Vector((sx * 0.20, 0.62, -0.06)); C = Vector((sx * 0.14, 0.45, -0.42)); Pp = Vector((sx * 0.13, -0.02, -0.44))
         X = Vector((sx * 0.22, -0.36, 0.02)); Hh = Vector((sx * 0.40, 0.10, 0.42))
         if ph < 0.55:
             u = ph / 0.55; pts = [E, C, Pp, X]
@@ -451,7 +452,8 @@ def swim_hand(f):
             pole = sh + Vector((sx * 0.6, 0.0, 0.3))
         else:
             u = (ph - 0.55) / 0.45
-            off = (X.lerp(Hh, smoothstep(u * 2)) if u < 0.5 else Hh.lerp(E, smoothstep(u * 2 - 1)))
+            Mid = Vector((sx * 0.38, 0.42, 0.22))
+            off = (X.lerp(Hh, smoothstep(u * 3)) if u < 1/3 else (Hh.lerp(Mid, smoothstep(u * 3 - 1)) if u < 2/3 else Mid.lerp(E, smoothstep(u * 3 - 2))))
             d = Vector((0, 0.6, -0.6)).normalized(); n = Vector((sx * 0.4, 0, -1)).normalized()
             pole = sh + Vector((sx * 0.40, -0.05, 0.95))
         apply_pose(RS, s, "relaxed", f)
@@ -582,8 +584,8 @@ tip_key(JF, arc_site("CHILE", 6.3)); tip_key(JT, arc_site("JUNGLE", -3.4))
 for f in range(J0 + 2, J1, 6): tip_key(f, arc_site("JUNGLE", foot_y("WalkA", f) + 0.1))
 BF0 = J1 + 6; BF1 = BER0 + 10
 tip_key(BF0, arc_site("JUNGLE", 3.6)); tip_key(BF1, arc_site("BERING", -9.0))
-for f in range(BF1 + 6, GRAB, 6): tip_key(f, arc_site("BERING", min(FPY, foot_y("WalkB", f) + 0.1)))
-tip_key(GRAB, arc_site("BERING", FPY + 0.12)); tip_key(C_STEP, arc_site("BERING", FPY + 0.12))
+for f in range(BF1 + 6, GRAB, 6): tip_key(f, arc_site("BERING", min(FPY - 0.22, foot_y("WalkB", f) + 0.1)))
+tip_key(GRAB, arc_site("BERING", FPY - 0.22)); tip_key(C_STEP, arc_site("BERING", FPY - 0.22))
 for f in range(C_STEP + 20, B[7][0], 6): tip_key(f, arc_site("BERING", max(FPY + 0.12, foot_y("WalkC", f) + 0.1)))
 CF0 = B[7][0] + 20; CF1 = S0 + 20
 tip_key(CF0, arc_site("BERING", 9.0)); tip_key(CF1, arc_site("CASPIAN", sy(CF1) - 0.6))

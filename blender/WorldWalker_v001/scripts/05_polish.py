@@ -40,7 +40,7 @@ for f in range(1, END + 1, 2):
     cd.dof.focus_distance = max(0.1, dist); cd.dof.keyframe_insert("focus_distance", frame=f)
     cd.dof.aperture_fstop = 2.8 if dist < 1.4 else (4.0 if dist < 4.0 else 16.0)
     cd.dof.keyframe_insert("aperture_fstop", frame=f)
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.3
 # ---- B1 slam: pebbles and grit kicked out of the impact
 m_peb = bpy.data.materials.get("M_Rock")
 for k in range(18):
@@ -112,10 +112,12 @@ for k in range(0):
 log("polish done")
 
 # site grounds read as stickers from orbit: hidden while the camera is far (> 35 m up), with the WORLD swing hiding the switch
-far_objs = [o for o in bpy.data.objects if o.name.startswith(("Ground_", "Sea_Bering"))]
+far_objs = [o for o in bpy.data.objects if o.name.startswith(("Ground_", "Sea_Bering", "Sea_Caspian", "Basin"))]
+near_objs = [bpy.data.objects["HolePatch"]]
 prev_far = None
 for f in range(1, END + 1):
     far = (F_rad(f) - R) > 35.0
     if far != prev_far:
         for o in far_objs: vis(o, f, not far)
+        for o in near_objs: vis(o, f, far)
         prev_far = far

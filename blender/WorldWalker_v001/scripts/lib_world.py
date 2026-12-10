@@ -75,7 +75,7 @@ def route_points(lift=0.03, step=0.35):
     def add_site(s):
         y0, y1 = SITE_LINE[s]; n = max(2, int((y1 - y0) / step))
         for i in range(n + 1):
-            y = y0 + (y1 - y0) * i / n; pts.append(L(s, 0.0, y, lift))
+            y = y0 + (y1 - y0) * i / n; pts.append(L(s, 0.0, y, -0.14 if s == "CASPIAN" else lift))
     def add_gc(a, b):
         a_ = Vector(a).normalized(); b_ = Vector(b).normalized(); ang = a_.angle(b_); n = max(1, int(ang * R / step))
         for i in range(1, n):

@@ -237,7 +237,7 @@ def walk_arms(ctrl, path, f0, f1, stride=0.7, sides="LR", amp=0.10, step=4):
         ph = 2 * math.pi * d / (2 * stride)
         for s_ in sides:
             sg = 1 if s_ == "L" else -1
-            hang_hand(ctrl, s_, f, swing=amp * math.sin(ph) * sg * -1, bend=0.12)
+            hang_hand(ctrl, s_, f, swing=1.4 * amp * math.sin(ph) * sg * -1, bend=0.24)
 def idle_stand(H, ctrl, f0, f1, pos, yaw, flex=3.0, step=12, sway=0.006, seed=0):
     for f in list(range(f0, f1, step)) + [f1]:
         br = math.sin(2 * math.pi * f / 200.0 + seed)

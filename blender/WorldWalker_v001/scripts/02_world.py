@@ -84,6 +84,10 @@ for f in bm.faces:
         if u[0] - umin > 0.5: u[0] -= 1.0
     for lp, u in zip(f.loops, us): lp[uvl].uv = u
     if (f.calc_center_median() - hole_c).length < HOLE_R: kill.append(f)
+bm.faces.index_update(); bmh = bm.copy(); bmh.faces.index_update()
+keep_ids = {f.index for f in kill}
+bmesh.ops.delete(bmh, geom=[f for f in bmh.faces if f.index not in keep_ids], context='FACES')
+meh = bpy.data.meshes.new("HolePatch"); bmh.to_mesh(meh); bmh.free()
 bmesh.ops.delete(bm, geom=kill, context='FACES')
 me = bpy.data.meshes.new("Globe"); bm.to_mesh(me); bm.free()
 GLOBE = bpy.data.objects.new("Globe", me); C_PLANET.objects.link(GLOBE)
@@ -113,7 +117,7 @@ lum = math_n(nt, 'MULTIPLY', math_n(nt, 'ADD', sep.outputs[1], sep.outputs[2]), 
 oc = mixc(nt, lum, (0.004, 0.10, 0.36), (0.0, 0.48, 0.62))
 pl = N(nt, "ShaderNodeBsdfPrincipled"); po = N(nt, "ShaderNodeBsdfPrincipled")
 lk(nt, landcol.outputs[2], pl.inputs["Base Color"]); pl.inputs["Roughness"].default_value = 0.85
-lk(nt, oc, po.inputs["Base Color"]); po.inputs["Roughness"].default_value = 0.18; po.inputs["Coat Weight"].default_value = 0.5
+lk(nt, oc, po.inputs["Base Color"]); po.inputs["Roughness"].default_value = 0.38
 bpn = N(nt, "ShaderNodeBump"); bpn.inputs["Strength"].default_value = 0.35; bpn.inputs["Distance"].default_value = 0.05
 lk(nt, nz2.outputs["Fac"], bpn.inputs["Height"]); lk(nt, bpn.outputs[0], pl.inputs["Normal"])
 wv = N(nt, "ShaderNodeTexNoise"); wv.inputs["Scale"].default_value = 3.0; wv.inputs["Detail"].default_value = 4.0
@@ -123,6 +127,9 @@ lk(nt, wv.outputs["Fac"], bpo.inputs["Height"]); lk(nt, bpo.outputs[0], po.input
 ms = N(nt, "ShaderNodeMixShader"); lk(nt, LAND, ms.inputs[0]); lk(nt, po.outputs[0], ms.inputs[1]); lk(nt, pl.outputs[0], ms.inputs[2])
 lk(nt, ms.outputs[0], out.inputs["Surface"])
 me.materials.append(m_globe)
+HP_ = bpy.data.objects.new("HolePatch", meh); C_PLANET.objects.link(HP_); meh.materials.append(m_globe)
+for p in meh.polygons: p.use_smooth = True
+P(HP_, C_PLANET)
 
 # a thin cloud shell would block the low shots: instead a few soft cloud puffs float high over open ocean (wide views only)
 m_cloud = mat("M_Cloud", (1, 1, 1), rough=1.0); m_cloud.node_tree.nodes["Principled BSDF"].inputs["Subsurface Weight"].default_value = 0.0
@@ -154,7 +161,7 @@ pb_ = N(nt, "ShaderNodeBsdfPrincipled"); pb_.inputs["Base Color"].default_value 
 pb_.inputs["Emission Color"].default_value = (1.0, 0.012, 0.004, 1); pb_.inputs["Emission Strength"].default_value = 2.6; pb_.name = "LineBSDF"
 lk(nt, pb_.outputs[0], out.inputs["Surface"])
 RPTS, RARC, RSTART = route_points(lift=0.035)
-LINE = curve_obj("RouteLine", RPTS, 0.045, m_line)
+LINE = curve_obj("RouteLine", RPTS, 0.03, m_line)
 LINE.data.bevel_factor_mapping_end = 'SPLINE'; LINE.data.bevel_factor_end = 1.0
 sc["ROUTE_LEN"] = RARC[-1]
 sc["ROUTE_SITE_START"] = {k: RARC[v] for k, v in RSTART.items()}
@@ -252,9 +259,9 @@ FLOE_TOP = 0.16
 m_ice = mat("M_Ice", (0.86, 0.94, 1.0), rough=0.35, coat=0.5); m_ice.node_tree.nodes["Principled BSDF"].inputs["Subsurface Weight"].default_value = 0.15
 m_ice.node_tree.nodes["Principled BSDF"].inputs["Subsurface Radius"].default_value = (0.3, 0.6, 1.0)
 def floe(name, site, cx, cy, rx, ry, seed, top=FLOE_TOP):
-    rnd = random.Random(seed); n = 14; ring = []
+    rnd = random.Random(seed); n = 30; ring = []
     for k in range(n):
-        t = 2 * math.pi * k / n; r_ = 1.0 + rnd.uniform(-0.18, 0.12)
+        t = 2 * math.pi * k / n; r_ = 1.0 + 0.12 * math.sin(3 * t + seed) + rnd.uniform(-0.10, 0.06)
         ring.append((cx + rx * r_ * math.cos(t), cy + ry * r_ * math.sin(t)))
     bm = bmesh.new()
     top_v = [bm.verts.new(L(site, x, y, top)) for x, y in ring]
@@ -345,7 +352,7 @@ for k in range(70):
     src = rnd.choice([PALM, PL1, PL1, PL2, PL2, FERN, FERN])
     s = rnd.uniform(0.8, 1.3) * (1.0 if src is not PALM else rnd.uniform(0.9, 1.25))
     JPLANTS.append(inst(src, "Jungle_%02d" % k, "JUNGLE", x, y, rnd.uniform(0, 360), s))
-for k, (x, y) in enumerate([(-1.6, -4.0), (-1.4, 0.5), (-1.8, 3.5), (4.4, -3.0), (4.2, 1.8), (4.6, 5.5), (-1.3, -6.5), (1.0, 7.5)]):
+for k, (x, y) in enumerate([(-1.6, -4.0), (-1.4, 0.5), (-1.8, 3.5), (4.4, -3.0), (4.2, 1.8), (4.6, 5.5), (-1.3, -6.5)]):
     JPLANTS.append(inst(PALM, "JunglePalm_%d" % k, "JUNGLE", x, y, rnd.uniform(0, 360), rnd.uniform(1.0, 1.3)))
 for k, (x, y) in enumerate([(-1.1, -2.0), (-1.2, 2.2), (-1.0, 5.0), (3.9, -1.0), (3.8, 3.6), (-1.0, -5.0)]):
     JPLANTS.append(inst(rnd.choice([PL1, PL2]), "JungleLow_%d" % k, "JUNGLE", x, y, rnd.uniform(0, 360), rnd.uniform(0.9, 1.2)))
@@ -630,8 +637,8 @@ for n in list(nt.nodes): nt.nodes.remove(n)
 o_ = nt.nodes.new("ShaderNodeOutputWorld"); bg = nt.nodes.new("ShaderNodeBackground")
 tcw = nt.nodes.new("ShaderNodeTexCoord"); sxyz = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tcw.outputs["Generated"], sxyz.inputs[0])
 mrz = nt.nodes.new("ShaderNodeMapRange"); mrz.inputs[1].default_value = -0.35; mrz.inputs[2].default_value = 0.7; nt.links.new(sxyz.outputs[2], mrz.inputs[0])
-cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.62, 0.86, 1.0, 1); cr.color_ramp.elements[1].color = (0.06, 0.42, 0.95, 1)
-cr.color_ramp.elements.new(0.45).color = (0.25, 0.65, 1.0, 1)
+cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.40, 0.78, 1.0, 1); cr.color_ramp.elements[1].color = (0.06, 0.42, 0.95, 1)
+cr.color_ramp.elements.new(0.45).color = (0.18, 0.60, 1.0, 1)
 nt.links.new(mrz.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 1.0
 nt.links.new(bg.outputs[0], o_.inputs["Surface"]); bg.name = "SkyBG"; cr.name = "SkyRamp"
 cam_d = bpy.data.cameras.new("CAM_Film"); cam_d.lens = 30; cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36

@@ -118,7 +118,7 @@ for m in b.data.materials:
     src = outn.inputs["Surface"].links[0].from_socket
     neo = nt.nodes.new("ShaderNodeBsdfPrincipled"); neo.inputs["Base Color"].default_value = (0.015, 0.015, 0.02, 1)
     neo.inputs["Roughness"].default_value = 0.42; neo.inputs["Coat Weight"].default_value = 0.4
-    capb = nt.nodes.new("ShaderNodeBsdfPrincipled"); capb.inputs["Base Color"].default_value = (1.0, 0.28, 0.02, 1)
+    capb = nt.nodes.new("ShaderNodeBsdfPrincipled"); capb.inputs["Base Color"].default_value = (1.0, 0.80, 0.0, 1)
     capb.inputs["Roughness"].default_value = 0.3; capb.inputs["Coat Weight"].default_value = 0.6
     a1 = nt.nodes.new("ShaderNodeAttribute"); a1.attribute_name = "suit"; a2 = nt.nodes.new("ShaderNodeAttribute"); a2.attribute_name = "cap"
     m1 = nt.nodes.new("ShaderNodeMixShader"); m2 = nt.nodes.new("ShaderNodeMixShader")
