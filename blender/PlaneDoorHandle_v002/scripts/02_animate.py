@@ -880,11 +880,14 @@ for s_ in "LR":
     hand_on_thigh(HERO, s_, F_SEAT, u=0.55 if s_ == "L" else 0.5, inward=0.3)
     hand_on_thigh(HERO, s_, END, u=0.55 if s_ == "L" else 0.5, inward=0.3)
 key_face(HERO.rig, F_SEAT, brow=0.3, jaw=0.04)
-key_face(HERO.rig, F_IN2 + 10, brow=0.35, jaw=0.05, smile=0.1)
-key_face(HERO.rig, F_IN2 + 45, brow=0.15, jaw=0.14, smile=0.45)                # the long exhale
-key_face(HERO.rig, F_IN2 + 80, brow=0.0, jaw=0.0, smile=0.95)                 # relieved smile
-key_face(HERO.rig, END, brow=0.0, jaw=0.03, smile=0.65)
-blinks(HERO.rig, [F_IN2 + 30, F_IN2 + 100])
+# relief, played on the eyes and breath (the bone 'smile' reads as a grimace on this face): wide-eyed, a long
+# eyes-closed exhale as he sinks back, then the eyes open calm, mouth closed
+key_face(HERO.rig, F_IN2 + 10, brow=0.45, jaw=0.04)
+key_face(HERO.rig, F_IN2 + 40, brow=0.25, jaw=0.12)                          # the long exhale
+key_face(HERO.rig, F_IN2 + 75, brow=0.0, jaw=0.0)
+key_face(HERO.rig, END, brow=0.05, jaw=0.0)
+eyes_closed(HERO.rig, F_IN2 + 38, F_IN2 + 92, ramp=10)
+blinks(HERO.rig, [F_IN2 + 18, F_IN2 + 140])
 for fc in _hmute: fc.mute = False
 log("hero seat", [round(v, 2) for v in HP], "eyes END", [round(v, 2) for v in (fs(END), HERO.eyes())[1]])
 # ================================================================== the GRADE: imagination (myth), rewind, reality
@@ -993,7 +996,7 @@ def KP2(f, loc, tgt, lens): EXTP2.append((int(f), Vector(loc), Vector(tgt), lens
 eh_end = face_live(HERO, END)
 log("eh_end at camera", [round(v, 2) for v in eh_end], "ecap", [round(v, 2) for v in ecap])
 KP2(F_TD + 24, Vector((-4.6, eh_end.y + 1.6, eh_end.z + 0.5)), eh_end, 24)
-KP2(F_IN2, Vector((-1.98, eh_end.y + 0.75, eh_end.z + 0.10)), eh_end, 24)
+KP2(F_IN2, Vector((-1.70, eh_end.y + 0.70, eh_end.z + 0.09)), eh_end, 24)   # already inside: the wall is crossed at speed
 KP2(F_IN2 + 14, eh_end + Vector((-0.20, 0.50, 0.05)), eh_end, 26)
 KP2(END, eh_end + Vector((-0.17, 0.44, 0.04)), eh_end + Vector((0, 0, -0.02)), 27)
 def plane_M(f):
