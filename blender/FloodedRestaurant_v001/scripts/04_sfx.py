@@ -1,15 +1,22 @@
 """FloodedRestaurant v001: the SFX bed (SFX only, no music, no voice), every sound synthesised here (CC0 by construction).
-python3 04_sfx.py <beats.json> <out.wav> [frame_end=2700]
-Frame f starts at t = (f - 1) / 60 s, so the wav lines up with frame 1. Peaks are normalised to -18 dBFS (about 12 dB under a VO
-peaking near -6 dBFS) and the bed is ducked a further 4 dB under the speech span; no layer is constant for the whole film."""
+python3 04_sfx.py <beats_blocking.json> <out.wav> [frame_end=2700] [anchors.json]
+With anchors.json every cue (authored on the 2.4 w/s blocking timeline) is moved through the same piecewise-linear warp
+as the animation (retime_to_vo.py), so the bed follows the client VO.
+Frame f starts at t = (f - 1) / 60 s, so the wav lines up with frame 1. Peaks are normalised to -14 dBFS (about 12 dB under the client VO, which
+peaks at -1.4 dBFS) and the bed is ducked a further 4 dB under the speech span; no layer is constant for the whole film."""
 import sys, json, wave, numpy as np
 SR = 48000
 beats = {b["beat"]: b["frame"] for b in json.load(open(sys.argv[1]))}
 OUT = sys.argv[2]; FEND = int(sys.argv[3]) if len(sys.argv) > 3 else 2700
+AN = [(o, n) for o, n, _ in json.load(open(sys.argv[4]))["anchors"]] if len(sys.argv) > 4 else [(1, 1), (10 ** 6, 10 ** 6)]
+def W(x):
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
 N = int(FEND / 60 * SR) + SR // 2
 mix = np.zeros((N, 2))
 rng = np.random.default_rng(16)
-def t(f): return (f - 1) / 60.0
+def t(f): return (W(f) - 1) / 60.0
 def idx(sec): return max(0, min(N, int(sec * SR)))
 def noise(n, color="white"):
     w = rng.standard_normal(n)
@@ -105,17 +112,18 @@ n = seg(fon, fon + 120); tt = np.arange(n) / SR
 add((np.sin(2 * np.pi * 120 * tt) + 0.3 * np.sin(2 * np.pi * 240 * tt)) * np.linspace(1, 0, n) ** 2, fon, 0.05)
 # -- the end: out on the sunny wet street (distant traffic, a few drips, birds)
 add(whoosh(0.6, 300, 2000), b["b10"] + 85, 0.18)
-f0 = b["b10"] + 95; n = seg(f0, FEND + 20)
+f0 = b["b10"] + 95; n = seg(f0, 2720)
 add(band(noise(n, "brown"), 40, 500) * env(n, 0.6, 0.3), f0, 0.08)
 for k in range(10):
     m = int(0.09 * SR); tt = np.arange(m) / SR; fr = rng.uniform(2800, 4200)
     add(np.sin(2 * np.pi * (fr + 1800 * tt / 0.09) * tt) * np.sin(np.pi * tt / 0.09), f0 + 6 + k * 9 + int(rng.integers(0, 5)), 0.06, rng.uniform(-0.6, 0.6))
 for f in (f0 + 10, f0 + 47, f0 + 81): add(knock(1400, 0.02, 0.1), f, 0.07, 0.4)
 # -- master: duck 4 dB under the speech span, normalise peaks to -18 dBFS, short fades
-spk0, spk1 = idx(t(b["b1"]) + 0.3), idx(t(2619) + 0.45)
+SPK = json.load(open(sys.argv[5]))[-1][1] if len(sys.argv) > 5 else t(2619) + 0.45
+spk0, spk1 = idx(0.0), idx(SPK)
 g = np.ones(N); g[spk0:spk1] = 10 ** (-4 / 20); g = np.convolve(g, np.ones(2400) / 2400, mode="same")
 mix *= g[:, None]
-mix *= (10 ** (-18 / 20)) / (np.abs(mix).max() + 1e-9)
+mix *= (10 ** (-14 / 20)) / (np.abs(mix).max() + 1e-9)
 mix[: int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))[:, None]
 mix = mix[: int(FEND / 60 * SR)]
 pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)

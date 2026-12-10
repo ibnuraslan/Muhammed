@@ -11,7 +11,7 @@ exec(open(os.path.join(HERE, "lib_water.py")).read())
 OUT = sys.argv[sys.argv.index("--") + 1]
 random.seed(160)
 sc = bpy.context.scene; O = bpy.data.objects
-BEATS = json.load(open(os.path.join(os.path.dirname(HERE), "beats.json")))
+BEATS = json.load(open(os.path.join(os.path.dirname(HERE), "beats_blocking_2.4wps.json")))
 BF = {b["beat"]: b["frame"] for b in BEATS}
 F_END = sc.frame_end
 LOG = []

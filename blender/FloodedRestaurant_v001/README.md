@@ -1,14 +1,17 @@
 # FloodedRestaurant_v001 (batch 3, C16): "He Flooded His Own Restaurant To Save It"
 
-**Status: built from scratch, blocked at 2.4 words/s (frames 1–2700, 45.0 s: VO span to ~f2644 + a 0.9 s tail on the sign) — waiting for the client VO. NOT a farm package yet.**
+**Status: synced to the client VO (C16_VO.mp3, 34.9 s of speech), packaged and render-checked: frames 1–2170 (36.2 s). Waiting for the director's watch.**
 The `.blend` is pushed only after the VO retime, the moving preview with the VO, and the render check (batch 3 brief).
-`review/preview.mp4` is the moving preview of the current build (every 5th frame, 270×480) with the SFX bed (`review/sfx_mix.wav`); the VO is added when it arrives.
+`review/preview.mp4` is the moving preview rendered from the exact package (every 5th frame, 270×480) with the client VO + the SFX bed (`review/sfx_mix.wav`).
 
 One character (the owner, MPFB, one model), one continuous camera (`CAM_Film`), built to `beats.json`. Scripts in `scripts/`:
 `01_build` (sets, owner, props, water, look) → `02_animate` (+ `02c_camera`) → `03_package` → `render_check`.
 Assets: `CREDITS.md` (one CC-BY model: the motor pump).
 
-## The film (beats at 2.4 w/s)
+## VO sync
+The film was built on a 2.4 words/s blocking (`beats_blocking_2.4wps.json`, 1–2700) and then warped per beat onto the client VO with `pipeline/retime_to_vo.py` and `anchors.json` (first-word frames from faster-whisper, `review/vo_words.json`). `beats.json` holds the VO frames: b1 1, b2 278, b3 458, b4 577, b5 690, b6 947, b7 1193, b8 1672, b9 1898, b10 1966. The SFX cues follow the same warp (`scripts/04_sfx.py ... anchors.json`). Every animated value (water levels and fronts, lights, visibility, camera, acting) is keyframed, so it all follows the warp; there is no Scene Time and there are no particles. Note: compressing the blocking to the VO speeds the slow idle acting up to ~1.4× in b1/b5 (no walks or foot plants are affected).
+
+## The film (frame numbers below are on the 2.4 w/s blocking timeline; map them through anchors.json)
 1. **b1 f1–393** OPEN in motion: clear water gushing from a hose into the dining room, chairs floating, the owner calm with the red pistol nozzle (one wrap grip, nozzle Child Of `wrist.R`); teal water volume, rippled surface, animated caustics on the tiles; his jeans darken below the waterline.
 2. **b2 f394–543** along the jet to the foaming impact.
 3. **b3 f544–718** through-object move #1: out through the open east window over the raging brown river (logs), reveal of the building with the **DA KRAS FILMS** sign (readable ~f690–790).
