@@ -74,7 +74,8 @@ ck(C_OFF + 40, "BERING", (1.6, 1.0, 1.5), (0.0, 2.2, 1.2))
 # r4: stay on him as he walks off, a short (~0.5 s) high chase over the route, then straight down onto the swimmer
 ck(B[7][0] - 30, "BERING", (1.3, 0.6, 1.7), (0.0, 3.2, 1.1))
 ck(B[7][0] + 2, "BERING", (0.8, 1.4, 3.0), (0.0, 4.4, 0.6))
-chase(B[7][0] + 12, S0 - 10, 24.0, 6.0, back=8.0)
+chase(B[7][0] + 12, B[7][0] + 30, 24.0, 20.0, back=8.0)
+ck(S0 - 11, "CASPIAN", (1.6, sy(S0 - 11) - 5.0, 16.0), (0.0, sy(S0 - 11), 0.0))   # high over the sea, then straight down
 ck(S0 - 1, "CASPIAN", (1.2, sy(S0 - 1) + 2.6, 3.2), (0.0, sy(S0 - 1) - 0.3, 0.0))
 # ---- B7 the swim: beside him, then THROUGH the water surface, under him, and back up between him and the boat
 def swim_y(f): return sy(f)
