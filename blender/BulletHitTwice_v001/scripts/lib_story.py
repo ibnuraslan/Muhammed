@@ -229,7 +229,7 @@ def cut(rig, f):
             if abs(kp.co.x - f) < 0.5: kp.interpolation = 'CONSTANT'
             if abs(kp.co.x - (f + 1)) < 0.5: kp.handle_left_type = kp.handle_right_type = 'VECTOR'
         fc.update()
-def walk_arms(ctrl, path, f0, f1, stride=0.7, sides="LR", amp=0.10, step=4):
+def walk_arms(ctrl, path, f0, f1, stride=0.7, sides="LR", amp=0.10, step=4, out=0.0):
     d = 0.0; prev = path(f0)
     for f in range(f0, f1 + 1):
         p = path(f); d += (p - prev).length; prev = p
@@ -237,7 +237,7 @@ def walk_arms(ctrl, path, f0, f1, stride=0.7, sides="LR", amp=0.10, step=4):
         ph = 2 * math.pi * d / (2 * stride)
         for s_ in sides:
             sg = 1 if s_ == "L" else -1
-            hang_hand(ctrl, s_, f, swing=amp * math.sin(ph) * sg * -1, bend=0.12)
+            hang_hand(ctrl, s_, f, swing=amp * math.sin(ph) * sg * -1, bend=0.12, out=out)
 def idle_stand(H, ctrl, f0, f1, pos, yaw, flex=3.0, step=12, sway=0.006, seed=0):
     for f in list(range(f0, f1, step)) + [f1]:
         br = math.sin(2 * math.pi * f / 200.0 + seed)

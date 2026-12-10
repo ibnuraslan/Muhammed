@@ -45,8 +45,8 @@ def rig_vis(f, show):
         if o is HAT: continue
         vis(o, f, show)
 def eyes(f): fs(f); return (Wh(MAN, "eye.L") + Wh(MAN, "eye.R")) / 2
-def hands_hang(f, swing=0.0, bend=0.0):
-    for s_ in "LR": hang_hand(ctrl, s_, f, swing=swing, bend=bend)
+def hands_hang(f, swing=0.0, bend=0.0, out=0.0):
+    for s_ in "LR": hang_hand(ctrl, s_, f, swing=swing, bend=bend, out=out)
 
 # the man's first mark: shifted so the bullet line through the trunk axis passes his right temple
 MAN1 = Vector(sc["MAN1"]) - PERP * 0.088
@@ -80,6 +80,9 @@ TB = MAN1 - PERP * 0.18 + LINE * 0.05
 for f, yw in ((548, YAW1 - 60), (566, YAW2 + 35), (596, YAW2 + 30)):
     stand(H, ctrl, f, TB, yw, flex=4.0); hands_hang(f)
     look_at(ctrl, f, Vector(sc["HIT"]), limit=(70, 30))
+# the hands follow the 95-degree turn every 3 frames, 3 cm out from the thighs (clip_scan: keyed only at the ends,
+# they slid in a straight line through the left thigh)
+for f in range(548, 597, 3): hands_hang(f, out=0.03)
 key_face(MAN, 570, smile=-0.2, jaw=0.25, brow=0.7, squint=0.0); key_face(MAN, 596, smile=-0.3, jaw=0.1, brow=-0.4, squint=0.3)
 key_head(ctrl, 612, 0.0, 6.0)
 W_DIR = (-LINE * 0.55 - PERP * 0.85).normalized()
@@ -90,7 +93,7 @@ while _y1 - _y0 > 180: _y1 -= 360
 while _y1 - _y0 < -180: _y1 += 360
 wyaw = lambda f: _y1 if f > 622 else _y0 + (_y1 - _y0) * smoothstep((f - 600) / 22.0)
 H.walk(wpath, wyaw, 600, 724, stride=0.72)
-walk_arms(ctrl, wpath, 600, 724, amp=0.10)
+walk_arms(ctrl, wpath, 600, 724, amp=0.10, out=0.025)
 key_face(MAN, 640, smile=-0.1, jaw=0.05, brow=-0.2, squint=0.2)
 # the graze: a thin clean red line on the right temple, drawn as the bullet passes (Child Of the head bone)
 fs(E["GRAZE"]); hc = eyes(E["GRAZE"]) - (-LINE) * 0.075 + UP * 0.02
@@ -233,7 +236,7 @@ R_A = SCAR_STAND - LINE * 3.4 - PERP * 2.6
 rpath = path_fn([(E["BACK"], (R_A.x, R_A.y)), (1030, (SCAR_STAND.x, SCAR_STAND.y))])
 d_ = (SCAR_STAND - R_A); ryaw = lambda f: yaw_of(d_) if f < 1018 else yaw_of(d_) + (YAW2 - yaw_of(d_)) * smoothstep((f - 1018) / 12.0)
 H.walk(rpath, ryaw, E["BACK"], 1030, stride=0.70)
-walk_arms(ctrl, rpath, E["BACK"], 1030, amp=0.09)
+walk_arms(ctrl, rpath, E["BACK"], 1030, amp=0.09, out=0.03)
 look_at(ctrl, 1000, BARK + UP * 0.2, limit=(60, 35))
 key_face(MAN, 960, smile=0.0, jaw=0.0, brow=-0.3, squint=0.3)
 stand(H, ctrl, 1040, SCAR_STAND, YAW2, flex=2.0); hands_hang(1040)
@@ -277,7 +280,8 @@ for f, a_ in ((1126, 0.0), (1140, 1.5), (1152, 0.0), (1168, 2.0), (1184, 0.0)):
     AXH.keyframe_insert("location", frame=f); AXH.keyframe_insert("rotation_quaternion", frame=f)
 AX_BACK = AX_STAND + HD2 * 0.55
 H.walk(path_fn([(1200, (AX_STAND.x, AX_STAND.y)), (1222, (AX_BACK.x, AX_BACK.y))]), lambda f: yaw_of(-HD2), 1200, 1222, stride=0.45)
-hands_hang(1204); hands_hang(1222)
+for f in range(1200, 1223, 4): hands_hang(f, out=0.03)
+hands_hang(1222, out=0.03)
 for f in range(1222, 1272, 8):
     stand(H, ctrl, f, AX_BACK, yaw_of(-HD2), flex=-2.0); hands_hang(f)
 look_at(ctrl, 1226, Vector((0, 0, 6.0)), limit=(50, 45)); key_face(MAN, 1226, smile=-0.2, jaw=0.15, brow=0.4, squint=0.0)
