@@ -1,5 +1,7 @@
 # VenomMan_v002: C13 "He Injected Himself With Snake Venom For 20 Years" (READY TO RENDER)
 
+**Status: READY**: signed off by the director on commit 78da1284 (md5 `eb917ca29c9a05a7d64db27c0c635166`).
+
 The last combined pass agreed with the director, built from VenomMan_v001 (kept untouched) and timed to the client voiceover `VenomMan_v002_VO.mp3` (38.0 s).
 
 What changed from v001:
