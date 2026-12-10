@@ -1,8 +1,8 @@
 # WorldWalker_v002: C20, "He Has Been Walking Across Continents For 27 Years" (batch 3)
 
-**Status: IN REVIEW (texture fix of the signed-off v001).** v002 re-packs the exact v001 animation (same scripts and same anim build) with a fixed packager. In v001, the name-based image de-dup merged 10 DIFFERENT GLB textures (Image_0/1/2 on the ferns, tropical plants, hourglass, houses, rucksack and machete). v002 de-dups only pixel-identical images (just the two DaKrasFilms logo copies). The Render check below is updated once it is re-run on v002.
+**Status: IN REVIEW (texture fix of the signed-off v001), Render check: PASS.** v002 re-packs the exact v001 animation (same scripts and same anim build) with a fixed packager. In v001, the name-based image de-dup merged 10 DIFFERENT GLB textures (Image_0/1/2 on the ferns, tropical plants, hourglass, houses, rucksack and machete). v002 de-dups only pixel-identical images (just the two DaKrasFilms logo copies).
 
-- File: `WorldWalker_v002_60fps.blend` (64.6 MB, everything packed, opens with `--factory-startup`).
+- File: `WorldWalker_v002_60fps.blend` (70.3 MB, everything packed, opens with `--factory-startup`).
 - Timeline: the client VO `WorldWalker_v002_VO.mp3` (43.5 s), beats from its pauses (`beats.json`), frames 1–2641 at 60 fps (44.0 s).
 - Every action is keyed from its beat's start frame, so `scripts/03_animate.py` rebuilds the film to the VO beat frames. Character actions keep their real speed; only the waits change.
 
@@ -52,7 +52,7 @@ Run on the delivered file: `blender --factory-startup -b WorldWalker_v002_60fps.
 - libraries 0, unpacked images none, drivers 0, texts none; VO packed, VO strip at frame 1.
 - Camera CAM_Film (the only one), no markers; 1080×1920 at 100%, 60 fps, frames 1–2641.
 - Output `//render/WorldWalker_v001_####.png`, Cycles 20 samples, adaptive 0.06, OIDN, AgX Punchy, persistent data.
-- Full-res test frames on a 4-core CPU: f14 100 s, f416 116 s, f852 85 s, f1740 98 s, f2620 60 s (all ≤120 s). No black, pink or empty frames.
+- Full-res test frames on a 4-core CPU: f14 69 s, f416 79 s, f1130 40 s, f1740 56 s, f2340 35 s, f2620 37 s (all ≤120 s). No black, pink or empty frames. Side by side with v001: `review/texture_fix_v001_vs_v002_f416_f1130_f2340.jpg` (the v001 houses show the wrong texture; v002 shows the correct siding and roof).
 - Finger scan (every 2nd frame, 7 rigs): no fingertip below the ground (lowest 0.57 m, swimmer excluded) and no fingertip inside any of 38 prop meshes; contacts checked at full res (f416 machete grip, f852 guards' grab).
 - Moving preview from this exact file, watched start to finish: `review/preview.mp4` (VO + SFX).
 
