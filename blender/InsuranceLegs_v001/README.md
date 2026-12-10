@@ -1,6 +1,6 @@
 # InsuranceLegs_v001 (batch 3, C14 "He Destroyed His Own Legs For Insurance Money")
 
-**Status: RETIMED TO THE CLIENT VO, RENDER CHECK PASS.** Awaiting the director's/client's approval before any farm render.
+**Status: READY.** Signed off by the director at commit ff3cf09 (blend md5 `f66e63022ed654dc8af2852633a0100e`). Retimed to the client VO; render check PASS.
 - Retimed to `InsuranceLegs_v001_VO.mp3` (38.6 s). Frames **1–2371** at 60 fps. Retime map: `vo_anchors.json`.
 - `review/preview.mp4` is the moving preview of the exact packed file, every 5th frame, with the VO and the SFX bed. The self-QC notes are `review/selfqc_round1.md` to `review/selfqc_round7.md`.
 
