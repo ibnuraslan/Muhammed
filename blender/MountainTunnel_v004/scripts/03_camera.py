@@ -86,6 +86,24 @@ def catmull_path(f0, f1, pts, aims, lenses, fstop=8.0):
         return cr(i, t), lerp(V(aims[j]), V(aims[j + 1]), ta), lerp(lenses[k], lenses[k + 1], tl), fstop
     return fn
 
+def timed_path(times, pts, aims, lenses, fstop=8.0):
+    """Catmull-Rom through pts, each point reached at its frame in `times` (frame -> index is piecewise linear and
+    then eased), aims and lens blended per segment the same way"""
+    P = [V(p) for p in pts]; A = [V(x) for x in aims]; n = len(P) - 1
+    def idx(f):
+        for i in range(n):
+            if f <= times[i + 1]:
+                return i, ss((f - times[i]) / max(1e-6, times[i + 1] - times[i]))
+        return n - 1, 1.0
+    def cr(i, t):
+        p0 = P[max(0, i - 1)]; p1 = P[i]; p2 = P[i + 1]; p3 = P[min(n, i + 2)]
+        t2, t3 = t * t, t * t * t
+        return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3)
+    def fn(f):
+        i, t = idx(f)
+        return cr(i, t), lerp(A[i], A[i + 1], t), lerp(lenses[i], lenses[i + 1], t), fstop
+    return fn
+
 SHOT = {sid: base_moved(sid) for sid in ORDER}
 # gorge, ledge and macro framings: tighter places, smaller moves
 for sid in ("4c", "5b", "10b", "10c", "11c", "13a"):
@@ -100,12 +118,13 @@ SHOT["1b"] = pchip_path([(218, (-2.4, -59.4, 0.8), (0.0, -52.6, 4.6), 20.0),
 # (C) the hospital on the other side, where two villagers walk to the door
 l5, a5, n5, _ = SHOT["5d"](985)
 wife = V((-17.6, -58.0, 0.25))
-SHOT["6a"] = catmull_path(986, 1150,
-    [l5, l5 + V((-0.8, -2.2, 2.2)), (-21.5, -66.5, 8.0), (-17.0, -45.0, 46.0), (-14.0, 15.0, 58.0), (-12.0, 62.0, 18.0),
-     (-8.5, 72.5, 3.2), (-7.2, 75.5, 2.5)],
-    [a5, wife + V((0, 1.0, 0.6)), wife + V((0, 4.0, 3.0)), (-6.0, 30.0, 6.0), (0.0, 92.0, 3.0), (0.0, 89.0, 1.6),
-     (0.2, 90.0, 1.5)],
-    [n5, 26.0, 24.0, 24.0, 24.0])
+SHOT["6a"] = timed_path(
+    [986, 1014, 1038, 1056, 1070, 1082, 1100, 1150],
+    [l5, l5 + V((-0.8, -2.2, 2.2)), (-23.0, -70.0, 10.0), (-32.0, -50.0, 66.0), (-26.0, 30.0, 56.0), (-8.0, 62.0, 14.0),
+     (-4.2, 77.0, 2.8), (-3.5, 79.5, 2.0)],
+    [a5, wife + V((0, 1.0, 0.6)), wife + V((0, 6.0, 5.0)), (0.0, 15.0, 20.0), (0.0, 80.0, 4.0), (0.0, 88.0, 2.0),
+     (0.2, 88.0, 1.45), (0.3, 88.5, 1.4)],
+    [n5, 26.0, 24.0, 24.0, 24.0, 26.0, 26.0, 26.0])
 
 # 7b: the drag goes on; the camera rises from the 7a side track to behind-above him, the road (and the white route
 # line drawing along it) running ahead into the distance round the mountain
@@ -114,8 +133,8 @@ def man_path(f):
 def fn7b(f):
     u = sss((f - 1232) / (1378 - 1232))
     p = man_path(f)
-    off = lerp(V((-0.9, -5.2, 1.3)), V((-7.5, -3.0, 6.8)), u)
-    aim = lerp(V((-0.9, 0.0, 0.8)), V((13.0, 0.5, 0.0)), u)
+    off = lerp(V((-0.9, -5.2, 1.3)), V((-7.5, -1.2, 6.8)), u)
+    aim = lerp(V((-0.9, 0.0, 0.8)), V((11.0, 0.6, 0.3)), u)
     return p + off, p + aim, lerp(26.0, 22.0, u), 8.0
 SHOT["7b"] = fn7b
 
@@ -128,8 +147,12 @@ SHOT["10a"] = catmull_path(1562, 1627,
     [26.0, 24.0, n10])
 
 # 13c: the old man by the hospital crate (DA KRAS FILMS logo on its front), hospital behind; slow push in
-SHOT["13c"] = pchip_path([(1889, (2.0, 80.6, 1.55), (3.7, 87.6, 1.25), 30.0),
-                          (1991, (2.35, 82.2, 1.58), (3.6, 87.4, 1.35), 30.0)])
+SHOT["13c"] = pchip_path([(1889, (1.3, 82.4, 1.62), (3.7, 87.6, 1.3), 32.0),
+                          (1991, (1.7, 83.5, 1.62), (3.65, 87.6, 1.4), 32.0)])
+
+# 5b: from in front of her on the ledge (her face, the slipping foot and the pebbles breaking off the edge)
+SHOT["5b"] = pchip_path([(817, (-20.6, -53.0, 6.75), (-18.0, -51.1, 6.55), 30.0),
+                         (893, (-20.3, -52.8, 6.7), (-18.0, -51.1, 6.5), 32.0)])
 
 AERIAL = set()
 FSTOP = {sid: 8.0 for sid in ORDER}
@@ -137,15 +160,15 @@ FSTOP = {sid: 8.0 for sid in ORDER}
 # ------------------------------------------------------------------ joins
 # (prev, next): pre frames, post frames, flash?, via points
 JOIN = {
-    ("1a", "4c"): dict(pre=6, post=6, flash=True),
+    ("1a", "4c"): dict(pre=6, post=6, flash=True, via=[(0.4, -55.0, 1.6), (-0.9, -54.6, 1.5)]),
     ("4c", "1b"): dict(pre=6, post=6, flash=True),
     ("1b", "2a"): dict(pre=6, post=6, flash=True),
     ("2a", "3a"): dict(pre=7, post=7, flash=False, via=[(-1.0, -60.5, 1.6)]),
     ("3a", "4a"): dict(pre=7, post=7, flash=True),
-    ("4a", "4b"): dict(pre=6, post=6, flash=True),
+    ("4a", "4b"): dict(pre=6, post=6, flash=True, via=[(1.0, -54.9, 1.35)]),
     ("4b", "5a"): dict(pre=7, post=7, flash=False, via=[(1.0, -57.5, 2.5), (-9.0, -58.5, 6.5), (-15.0, -55.0, 7.4)]),
     ("5a", "5b"): dict(pre=6, post=6, flash=True),
-    ("5b", "5d"): dict(pre=7, post=7, flash=True, via=[(-17.2, -56.5, 6.6)]),
+    ("5b", "5d"): dict(pre=7, post=7, flash=True, via=[(-19.5, -56.5, 5.5)]),
     ("5d", "6a"): None,
     ("6a", "7a"): dict(pre=7, post=7, flash=False, via=[(-3.0, 50.0, 40.0), (4.0, -40.0, 40.0)]),
     ("7a", "7b"): None,
@@ -155,9 +178,9 @@ JOIN = {
     ("9a", "10a"): dict(pre=7, post=7, flash=False, via=[(1.5, -58.0, 20.0)]),
     ("10a", "10b"): None,
     ("10b", "10c"): dict(pre=1, post=12, flash=True),
-    ("10c", "11c"): dict(pre=6, post=6, flash=True),
+    ("10c", "11c"): dict(pre=1, post=12, flash=True),
     ("11c", "13a"): dict(pre=7, post=7, flash=False),
-    ("13a", "13c"): dict(pre=4, post=10, flash=False),
+    ("13a", "13c"): dict(pre=4, post=10, flash=False, via=[(0.3, 58.0, 2.2), (1.2, 72.0, 2.6)], turn=(0.45, 1.0)),
 }
 
 def yaw_pitch(d):
@@ -195,13 +218,15 @@ for a, b in zip(ORDER, ORDER[1:]):
         p0 = P[max(0, i - 1)]; p1 = P[i]; p2 = P[i + 1]; p3 = P[min(n, i + 2)]
         t2, t3 = t * t, t * t * t
         return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3)
+    t0, t1 = j.get("turn", (0.0, 1.0))
     for f in range(fa0 + 1, fb1):
         s = sss((f - fa0) / (fb1 - fa0))
+        so = sss((s - t0) / (t1 - t0))          # orientation may turn later than the move (fly back, then turn)
         d = s * tot; i = 0
         while i < len(seg) - 1 and d > seg[i]:
             d -= seg[i]; i += 1
         p = cr(pts, i, d / max(1e-6, seg[i]))
-        POSE[f] = [p, dir_from(ya + dy * s, lerp(pa, pb, s)), lerp(na, nb, s), lerp(fda, fdb, s), min(sa, sb)]
+        POSE[f] = [p, dir_from(ya + dy * so, lerp(pa, pb, so)), lerp(na, nb, s), lerp(fda, fdb, s), min(sa, sb)]
     if j["flash"]:
         FLASH.append(fb)
 

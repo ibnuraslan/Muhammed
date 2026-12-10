@@ -6,7 +6,7 @@ taken from the deformed body mesh every frame, for every character on set (parke
 Surfaces = every visible mesh near the hand: props (hammer, chisel, stretcher poles/slats/cloth, crates), the rock,
 ground and gorge floor, other people's bodies and clothes, and the character's own clothes (a hand on a thigh).
 The character's own skin is not a "surface" (a fist touching its own palm is not a contact).
-Per fingertip: signed distance to the nearest surface point (negative = inside, by the face normal).
+Per fingertip: signed distance to the nearest surface point within 5 cm (negative = inside: behind the face AND\ninside by ray parity, so deep penetrations are caught too).
 A fingertip is IN CONTACT when the distance is < 10 mm. Result per contact frame: OK when 0 <= d <= 3 mm,
 INSIDE when d < 0, GAP when 3 < d < 10 mm. Contacts are grouped into runs (rig, hand, finger, object).
 """
@@ -175,8 +175,9 @@ for f in range(F0, F1 + 1, STEP):
                         continue
                     wl = M @ loc; wn = (R @ nrm).normalized()
                     d = (p - wl).length
-                    near_back = d < NEAR and (p - wl).dot(wn) < 0
-                    inside = near_back and parity_inside(tree, pl)
+                    behind = (p - wl).dot(wn) < 0          # behind the nearest face (any depth up to 5 cm)
+                    inside = behind and parity_inside(tree, pl)
+                    near_back = behind and d < NEAR
                     if near_back and not inside and (p - wl).dot(wn) < -0.0005 and open_surface(o):
                         inside = True          # below an open sheet (ground, cloth): the face normal decides
                     sd = -d if inside else d

@@ -7,9 +7,12 @@ blender -b --factory-startup s3.blend --python 04_fix_hands.py -- scan.json out.
    multiplied into that bone's rotation keys over the run (+-1 frame), so the grip pose stays the same shape.
 2. Flying rock chips that pass within 10 mm of (or through) a fingertip: the chip's whole flight is moved 6 cm further
    from the hand (horizontally, away from the wrist), so no chip ever touches a finger.
-3. Any other contact (rock, ground, clothes): if INSIDE, the finger is opened (negative flex) until 0.5-2 mm.
+3. Any other INSIDE contact (own or another person's clothes, skirt, rock, ground): the whole hand is pushed out
+   along the surface normal (its IK_hand target, frame by frame) until the deepest fingertip is 1.5 mm out; the
+   offset is eased in and out over 4 frames either side so the hand never pops. (Walking arm swings that brushed the
+   trousers, the laughing villagers' hands, the wife's hand that sank into the kneeling man's trousers in 8a/8b.)
 """
-import bpy, sys, json, math
+import bpy, sys, json, math, re
 from mathutils import Vector as V, Quaternion, Matrix
 from mathutils.bvhtree import BVHTree
 
@@ -44,7 +47,7 @@ def tips_for(n):
     sel = {}
     for v in me.vertices:
         best = max((g for g in v.groups if g.group in gi), key=lambda g: g.weight, default=None)
-        if best and best.weight > 0.5 and gi[best.group].startswith("finger") and gi[best.group][7] == "3":
+        if best and best.weight > 0.5 and re.match(r"finger\d-3\.", gi[best.group]):
             sel.setdefault(gi[best.group], []).append(v.index)
     be.to_mesh_clear()
     TIPS[n] = sel
@@ -167,7 +170,134 @@ def apply_delta(n, bone, f0, f1, ang):
     for fc in fcs:
         fc.update()
 
-# ------------------------------------------------------------------ 1 + 3: fingers
+# ------------------------------------------------------------------ 3: push hands out of non-held surfaces
+PAR_DIRS = [V((0.31, 0.17, 0.93)).normalized(), V((0.88, -0.41, 0.23)).normalized(), V((-0.27, 0.95, -0.12)).normalized()]
+def parity_inside(tree, p):
+    odd = 0
+    for d in PAR_DIRS:
+        o = p.copy(); n = 0
+        for _ in range(40):
+            hit = tree.ray_cast(o, d, 100.0)
+            if hit[0] is None:
+                break
+            n += 1; o = hit[0] + d * 1e-5
+        odd += n % 2
+    return odd >= 2
+
+def live_tree(o):
+    dg = bpy.context.evaluated_depsgraph_get()
+    oe = o.evaluated_get(dg); me = oe.to_mesh()
+    t = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+    M = oe.matrix_world.copy()
+    oe.to_mesh_clear()
+    return t, M
+
+def hand_worst(n, side, objs):
+    """deepest fingertip of one hand against objs: (signed distance m, world normal)"""
+    dg = bpy.context.evaluated_depsgraph_get()
+    rig = bpy.data.objects[n]
+    be = bpy.data.objects[n + ".body"].evaluated_get(dg); me = be.to_mesh(); Mb = be.matrix_world.copy()
+    trees = [live_tree(o) for o in objs]
+    worst = (1.0, V((0, 0, 1)))
+    for k in range(1, 6):
+        bone = f"finger{k}-3.{side}"
+        pb = rig.pose.bones[bone]
+        h = rig.matrix_world @ pb.head; t = rig.matrix_world @ pb.tail
+        ax = t - h; L = ax.length; ax.normalize()
+        for i in tips_for(n)[bone]:
+            p = Mb @ me.vertices[i].co
+            if (p - h).dot(ax) / L < 0.5:
+                continue
+            for tree, M in trees:
+                Mi = M.inverted(); pl = Mi @ p
+                loc, nrm, idx, d = tree.find_nearest(pl, 0.05)
+                if loc is None:
+                    continue
+                wl = M @ loc; wn = (M.to_3x3() @ nrm).normalized()
+                dd = (p - wl).length
+                inside = (p - wl).dot(wn) < 0 and parity_inside(tree, pl)
+                sd = -dd if inside else dd
+                if sd < worst[0]:
+                    worst = (sd, wn if not inside else wn)
+    be.to_mesh_clear()
+    return worst
+
+def ik_fcurves(rig, side):
+    path = f'pose.bones["IK_hand.{side}"].location'
+    return sorted([fc for fc in fcurves(rig) if fc.data_path == path], key=lambda fc: fc.array_index)
+
+push_runs = {}
+for g in R["groups"]:
+    if g["inside"] == 0 or g["obj"].startswith(HELD) or g["obj"].startswith("Chip"):
+        continue
+    key = (g["rig"], g["tip"][-1])
+    for f in g["inside_frames"] or []:
+        push_runs.setdefault(key, {}).setdefault(f, set()).add(g["obj"])
+    # inside_frames is capped at 40 per group: take every frame of the group range for long runs
+    if g["inside"] > len(g["inside_frames"]):
+        for f in range(g["f0"], g["f1"] + 1):
+            push_runs.setdefault(key, {}).setdefault(f, set()).add(g["obj"])
+npush = 0
+for (n, side), frames in push_runs.items():
+    rig = bpy.data.objects[n]; pb = rig.pose.bones["IK_hand." + side]
+    fcs = ik_fcurves(rig, side)
+    if len(fcs) != 3:
+        continue
+    Rinv = rig.matrix_world.inverted().to_3x3()
+    offs = {}
+    for f in sorted(frames):
+        objs = [bpy.data.objects[o] for o in frames[f]]
+        sc.frame_set(f)
+        base = pb.location.copy(); M0 = pb.matrix.copy()
+        tot = V((0, 0, 0))
+        for it in range(6):
+            sd, nrm = hand_worst(n, side, objs)
+            if sd >= 0.0008:
+                break
+            tot += nrm * (0.0015 - sd)
+            M = M0.copy(); M.translation = M0.translation + Rinv @ tot      # armature space; Blender maps to local
+            pb.matrix = M
+            bpy.context.view_layer.update()
+        offs[f] = pb.location - base          # local-space delta of the IK target
+        pb.location = base
+    # max-filter (+-2) then ease 4 frames in/out, so the push is smooth and never smaller than needed
+    allf = sorted(offs)
+    keyed = {}
+    for f in range(allf[0] - 4, allf[-1] + 5):
+        cand = [offs[g_] for g_ in range(f - 2, f + 3) if g_ in offs]
+        if cand:
+            keyed[f] = max(cand, key=lambda v: v.length)
+    for f in list(keyed):
+        pass
+    fs = sorted(keyed)
+    runs = []
+    for f in fs:
+        if runs and f == runs[-1][-1] + 1:
+            runs[-1].append(f)
+        else:
+            runs.append([f])
+    final = {}
+    for r in runs:
+        for f in r:
+            final[f] = keyed[f]
+        for k in range(1, 5):
+            w = 1.0 - k / 5.0
+            fa, fb = r[0] - k, r[-1] + k
+            if fa not in final:
+                final[fa] = keyed[r[0]] * w
+            if fb not in final:
+                final[fb] = keyed[r[-1]] * w
+    orig = {f: [fc.evaluate(f) for fc in fcs] for f in final}
+    for f, off in final.items():
+        for fc, v0, dv in zip(fcs, orig[f], off):
+            k = fc.keyframe_points.insert(f, v0 + dv, options={"FAST"}); k.interpolation = "LINEAR"
+    for fc in fcs:
+        fc.update()
+    npush += 1
+    LOG.append(f"{n} hand {side}: pushed out of {sorted({o for s in frames.values() for o in s})} on {len(frames)} frames "
+               f"({min(frames)}-{max(frames)}), max {max(v.length for v in offs.values()) * 1000:.1f} mm (local)")
+
+# ------------------------------------------------------------------ 1: fingers on held props
 done = 0; failed = []
 for g in R["groups"]:
     bad = g["inside"] > 0 or g["gap"] > 0
@@ -177,8 +307,8 @@ for g in R["groups"]:
     if obj.startswith("Chip"):
         continue
     held = obj.startswith(HELD)
-    if not held and g["inside"] == 0:
-        continue          # near a non-held surface but not inside: not a touch, leave it
+    if not held:
+        continue          # non-held surfaces were handled by the push above (GAP there = not touching)
     o = bpy.data.objects[obj]
     fm = g["inside_frames"][0] if g["inside_frames"] else (g["f0"] + g["f1"]) // 2
     ang, d = solve(g["rig"], g["tip"], o, fm)

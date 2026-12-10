@@ -153,9 +153,29 @@ for n in ("ArrowBlue_Shaft", "ArrowBlue_Head"):
     o = OBJ[n]
     rekey(o, "hide_render", [(986, 1.0), (1050, 0.0)])
     rekey(o, "hide_viewport", [(986, 1.0), (1050, 0.0)])
-rekey(OBJ["ArrowBlue_Shaft"], "scale", [(1050, (1, 0.5, 1)), (1056, (1, 0.5, 1)), (1128, (1, 145.0, 1)), (1150, (1, 145.0, 1))])
-rekey(OBJ["ArrowBlue_Head"], "location", [(1050, (0, -66.0, 40)), (1056, (0, -66.0, 40)), (1128, (0, 78.5, 40)), (1150, (0, 78.5, 40))])
-LOG.append("ArrowBlue: hidden 986-1049, grows 1056-1128 (was 996-1068)")
+for n in ("ArrowBlue_Shaft", "ArrowBlue_Head"):
+    o = OBJ[n]
+    rekey(o, "hide_render", [(986, 1.0), (1030, 0.0)])
+    rekey(o, "hide_viewport", [(986, 1.0), (1030, 0.0)])
+rekey(OBJ["ArrowBlue_Shaft"], "scale", [(1030, (1, 0.5, 1)), (1034, (1, 0.5, 1)), (1106, (1, 145.0, 1)), (1150, (1, 145.0, 1))])
+rekey(OBJ["ArrowBlue_Head"], "location", [(1030, (0, -66.0, 40)), (1034, (0, -66.0, 40)), (1106, (0, 78.5, 40)), (1150, (0, 78.5, 40))])
+LOG.append("ArrowBlue: hidden 986-1029, grows 1034-1106 (was 996-1068: shifted +38, same 72 frames)")
+# the red X stamps on the crest while the camera is over it (was 1076-1090, shifted -20, same timing)
+rekey(OBJ["RedX"], "scale", [(986, (0.01,) * 3), (1056, (0.01,) * 3), (1064, (1.25,) * 3), (1070, (1.0,) * 3), (1150, (1.0,) * 3)])
+for n in ("RedX_A", "RedX_B"):
+    rekey(OBJ[n], "hide_render", [(986, 1.0), (1056, 0.0)])
+    rekey(OBJ[n], "hide_viewport", [(986, 1.0), (1056, 0.0)])
+LOG.append("RedX: stamps 1056-1070 (was 1076-1090)")
+# 5b: the long skirt's back slit opens when her trailing leg lifts; her stockings now match the skirt red, so the
+# slit reads as a fold instead of a grey leg
+ms = bpy.data.materials.get("Mother_Stockings")
+if ms and ms.node_tree:
+    for nd in ms.node_tree.nodes:
+        if nd.type == "BSDF_PRINCIPLED":
+            for lk in list(nd.inputs["Base Color"].links):
+                ms.node_tree.links.remove(lk)
+            nd.inputs["Base Color"].default_value = (0.55, 0.06, 0.07, 1.0)
+    LOG.append("Mother_Stockings: skirt red")
 
 # ------------------------------------------------------------------ hospital logo only in the final beat (13c)
 lh = OBJ["Logo_Hospital"]
