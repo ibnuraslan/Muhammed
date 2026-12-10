@@ -130,14 +130,15 @@ def range_fix(a, b, s, r=16):
     bb = [O["Basin"].matrix_world @ Vector(c) for c in O["Basin"].bound_box]
     rim_z = max(v.z for v in bb); Rr = (max(v.x for v in bb) - min(v.x for v in bb)) / 2
     fs((a + b) // 2); W = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head - c_; W.z = 0
-    for rr in (1.0, 1.08, 0.9, 1.15):
-        for hz in (0.035, 0.05, 0.07, 0.10):
-            P = c_.copy(); P.z = 0; P += W.normalized() * Rr * rr; P.z = rim_z + hz
-            for f in F:
-                w = ramp_w(f, a, b, 16 if r < 16 else r)
-                set_target(f, s, sm[f].lerp(P, w))
-            if all(basin_depth(f, s) > -0.0005 for f in range(a, b + 1)):
-                print("CONTACT range", a, b, s, "cleared: hand resting on the rim", round(rr, 2), "R, wrist", hz, "m above"); return True
+    for rr in (0.9, 1.0, 1.08, 1.15):
+        for hz in (0.05, 0.07, 0.10):
+            for arc in (0.0, 0.08, 0.14, 0.20):
+                P = c_.copy(); P.z = 0; P += W.normalized() * Rr * rr; P.z = rim_z + hz
+                for f in F:
+                    w = ramp_w(f, a, b, r)
+                    set_target(f, s, sm[f].lerp(P, w) + Vector((0, 0, arc * math.sin(math.pi * w) if 0 < w < 1 else 0.0)))
+                if all(basin_depth(f, s) > -0.0005 for f in F):
+                    print("CONTACT range", a, b, s, "cleared (eases included): hand on the rim", rr, "R, wrist", hz, "m above, arc", arc); return True
     for f in F: set_target(f, s, sm[f])
     print("CONTACT range", a, b, s, "NOT cleared"); return False
 def ramp_w(f, a, b, r):
