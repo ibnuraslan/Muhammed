@@ -56,7 +56,7 @@
   - The quality bar: f/2.8 DOF on character close-ups and f/11 on the anatomy island.
   - Motion blur is on.
   - Rim lights, SSS skin and saturated sets.
-- **SFX:** `review/sfx_mix.wav`, built by `scripts/04_sfx.py` from the same beat frames as the animation.
+- **SFX:** built by `scripts/04_sfx.py` from the same beat frames as the animation.
   - Every sound is synthesised here (own work, CC0). The network policy blocks freesound, Sonniss and the other sound hosts.
   - There is no music. Peaks are 12 dB under the voice and ducked under speech once the VO is in.
 
