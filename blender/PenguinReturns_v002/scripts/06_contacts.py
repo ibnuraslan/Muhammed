@@ -158,16 +158,17 @@ def smooth_hands(a, b, k=4):
         for f in range(a, b + 1):
             w = [base[g] for g in range(f - k, f + k + 1)]
             set_target(f, s, sum(w, Vector()) / len(w))
-smooth_hands(328, 540)
+smooth_hands(328, 524)   # never across the hidden relocation at 534
 for it in range(3):
     moved = 0
     for f in range(330, 541):
         r = deepest(f)
         for s in "LR":
             sd, nrm, n = r[s]
-            if nrm is None or sd >= 0 or n != "Table": continue
-            push(f, s, Vector((0, 0, -sd + GAP))); moved += 1
-    print("CONTACT final table pass", it, "pushed", moved)
+            if nrm is None or sd >= 0 or n not in ("Table", "Cooler"): continue
+            if any(R - 9 <= f <= R + 8 for R in (534,)): continue
+            push(f, s, (Vector((0, 0, 1)) if n == "Table" else nrm.normalized()) * (-sd + GAP)); moved += 1
+    print("CONTACT final table/cooler pass", it, "pushed", moved)
     if moved == 0: break
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("CONTACTS_DONE", OUT)
