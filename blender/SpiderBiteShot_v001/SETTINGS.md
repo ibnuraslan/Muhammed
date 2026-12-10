@@ -21,4 +21,4 @@ Full resolution, rendered with the file's own settings on a 4-core CPU with no G
 | 1950 | 107 s | the director and the assistant clapping |
 
 ## Logo frames
-The DA KRAS FILMS logo reads at about f730–805 (the flight case in the ladder wide) and f1640–1720 (the director's chair back).
+The DA KRAS FILMS logo reads at about f710–790 (the flight case in the ladder wide) and f1680–1765 (the director’s chair back).
