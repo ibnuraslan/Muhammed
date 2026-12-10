@@ -113,7 +113,7 @@ M["fruit_fuzzy"] = attr_mat("FruitFuzzy", rough=0.55, sheen=0.9, sss=0.15)      
 M["fruit_gloss"] = attr_mat("FruitGloss", rough=0.18, coat=0.6, sss=0.12)        # cherry, nectarine
 M["fruit_bloom"] = attr_mat("FruitBloom", rough=0.45, sheen=0.6, sss=0.12)       # plums (waxy bloom)
 M["stem"] = simple_mat("Stem", (0.22, 0.25, 0.06), rough=0.6)
-M["petal"] = attr_mat("Petal", rough=0.5, sss=0.3)
+M["petal"] = attr_mat("Petal", rough=0.55, sss=0.05)
 M["stamen"] = simple_mat("Stamen", (0.95, 0.75, 0.15), rough=0.5, emit=(0.9, 0.6, 0.1), emit_s=0.3)
 
 for _m in M.values(): _m.use_fake_user = True

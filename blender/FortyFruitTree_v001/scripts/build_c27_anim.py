@@ -172,9 +172,9 @@ key_vis(THREADS, 1, False); key_vis(THREADS, fb("B3", 0.44), True); key_vis(THRE
 # ================================================================== grafted branches
 GRAFTS = []
 LEAF_OF = {"peach": "peach", "apricot": "peach", "nectarine": "peach", "cherry": "cherry", "almond": "almond", "plum": "plum", "yplum": "plum", "gplum": "plum"}
-BLOSSOM_COL = {"peach": [(0.95, 0.12, 0.40), (0.9, 0.2, 0.5)], "apricot": [(1.0, 0.55, 0.45), (1.0, 0.65, 0.55)], "nectarine": [(0.75, 0.05, 0.45)],
-               "cherry": [(1.0, 1.0, 1.0), (0.98, 0.95, 0.96)], "almond": [(1.0, 0.85, 0.9), (1.0, 0.92, 0.94)], "plum": [(1.0, 1.0, 1.0)],
-               "yplum": [(1.0, 1.0, 0.98)], "gplum": [(0.98, 1.0, 0.98)]}
+BLOSSOM_COL = {"peach": [(0.85, 0.03, 0.25)], "apricot": [(1.0, 0.30, 0.10)], "nectarine": [(0.6, 0.0, 0.35)],
+               "cherry": [(1.0, 1.0, 1.0)], "almond": [(1.0, 0.45, 0.65)], "plum": [(1.0, 1.0, 1.0)],
+               "yplum": [(1.0, 0.85, 0.15)], "gplum": [(0.75, 1.0, 0.55)]}
 FRUIT_COLS = {"peach": [(0.95, 0.35, 0.08), (0.85, 0.15, 0.06)], "apricot": [(1.0, 0.5, 0.05), (0.95, 0.42, 0.04)], "nectarine": [(0.75, 0.06, 0.05), (0.9, 0.25, 0.05)],
               "cherry": [(0.45, 0.0, 0.02), (0.65, 0.02, 0.03), (0.9, 0.7, 0.1)], "almond": [(0.35, 0.55, 0.12), (0.45, 0.6, 0.18)],
               "plum": [(0.15, 0.02, 0.25), (0.35, 0.03, 0.12)], "yplum": [(0.95, 0.8, 0.05), (1.0, 0.65, 0.05)], "gplum": [(0.45, 0.75, 0.1), (0.6, 0.8, 0.15)]}
@@ -196,7 +196,7 @@ def make_graft(name, host, base, out_dir, kind, length, f0, f1, fruit_f0, fruit_
     ob.parent = host; ob.matrix_parent_inverse = host.matrix_world.inverted()
     cols = FRUIT_COLS[kind]
     fol = foliage(name, paths, LEAF_OF[kind], base, ob, leaf_birth=(0.15, 0.85), per_node=2, leaf_step=0.03,
-                  blossom={"every": 1, "cols": BLOSSOM_COL[kind], "birth": (0.25, 0.75), "life": 0.5, "n": 4, "scale": 2.4},
+                  blossom={"every": 1, "cols": BLOSSOM_COL[kind], "birth": (0.25, 0.75), "life": 0.6, "n": 4, "scale": 3.6},
                   fruit={"every": 2, "kinds": [(kind, c) for c in cols], "birth": (0.0, 0.6), "scale": 1.15}, coll=COLL["Grafts"])
     # growth: the shoot scales out of the bud, leaves and blossoms follow along its length, blossoms fall, fruit later
     ob.scale = (0.02, 0.02, 0.02); ob.keyframe_insert("scale", frame=1); ob.keyframe_insert("scale", frame=f0)

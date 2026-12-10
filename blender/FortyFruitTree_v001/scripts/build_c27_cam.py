@@ -150,7 +150,7 @@ for i, (ob, fol, kind) in enumerate([GRAFTS[i] for i in range(1, 6)]):
     base = ob.matrix_world.translation.copy(); c = base + Vector((0, 0, 0.3)); a = az_of(c)
     if prev is not None:
         while a < prev[1]: a += 360
-    f = fb("B6", 0.12 + 0.17 * i); z = c.z + 0.3
+    f = word_f(GRAFT_SPEC[i][4]) - 10 + 45 if i > 0 else word_f(GRAFT_SPEC[0][4]) + 30; z = c.z + 0.3
     if prev is not None: arc_keys(prev[0], prev[1], f, a, 1.9, prev[2], z, prev[3], c, 45, 8)
     ck(f, Vector((math.cos(math.radians(a)) * 1.9, math.sin(math.radians(a)) * 1.9, z)), c, 45, 8)
     prev = (f, a, z, c)
