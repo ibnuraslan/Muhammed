@@ -238,6 +238,19 @@ for r in SAILORS:
             hp = seat + fw * HAND_FW + side * HAND_SIDE + Vector((0, 0, HAND_Z))     # palm down ON the thigh (finger scan: no sinking into the bench)
             H.key_hand(s, f, hp, fw, Vector((0, 0, -1.0)), pole=seat + side * 3.0 - fw * 0.4 + Vector((0, 0, 0.7)))
 
+# hold every pose curve at its last on-deck value until the off-screen hand-off into the boat (no sliding together on the
+# deck between the end of the walk and BOARD; the finger scan found a hand brushing a hat there)
+for r in SAILORS:
+    for fc in iter_fcurves(r.animation_data.action):
+        if not fc.data_path.startswith("pose.bones"): continue
+        before = [k for k in fc.keyframe_points if k.co[0] < BOARD - 1]
+        if not before or any(abs(k.co[0] - (BOARD - 1)) < 0.5 for k in fc.keyframe_points): continue
+        last = max(before, key=lambda k: k.co[0])
+        if not any(k.co[0] >= BOARD for k in fc.keyframe_points): continue
+        kp = fc.keyframe_points.insert(BOARD - 1, last.co[1]); kp.interpolation = 'CONSTANT'
+        last.interpolation = 'CONSTANT'
+    log("HOLD", r.name, "pose held from the end of the walk to BOARD-1")
+
 # the crew's reaction in the boat: wide eyes (brows up), jaws dropping, as the column goes up
 for r in SAILORS:
     key_face(r, B[4] - 60, brow=0.0, jaw=0.0)
@@ -312,8 +325,10 @@ for i_, r in enumerate(SAILORS):
     d_ = (sideL + fw * 0.35).normalized(); n_ = Vector((0, 0, -1.0))
     pole = hc + sideR * 0.55 - Vector((0, 0, 0.30)) + fw * 0.10
     o_ = (i_ - 1) * 4
-    for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True), (SHADE1 + 30 + o_, False)):
-        if up_: H.key_hand("R", f, W, d_, n_, pole=pole)
+    W_mid = hc + fw * 0.34 + Vector((0, 0, -0.10)) + sideR * 0.12      # the hand arcs up in front of the chin (clear of hair, face, brim)
+    for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 - 5 + o_, "mid"), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True), (SHADE1 + 15 + o_, "mid"), (SHADE1 + 30 + o_, False)):
+        if up_ == "mid": H.key_hand("R", f, W_mid, d_, n_, pole=pole)
+        elif up_: H.key_hand("R", f, W, d_, n_, pole=pole)
         else:
             H.key_hand("R", f, rest_hp, fw, Vector((0, 0, -1.0)), pole=rest_pole)    # keys the elbow pole back to rest
             key_rest_hand(r, "R", f)                                               # then the surface-placed palm
