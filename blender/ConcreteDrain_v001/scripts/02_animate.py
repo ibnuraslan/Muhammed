@@ -10,6 +10,7 @@ OUT = sys.argv[sys.argv.index("--") + 1]
 exec(open(os.path.join(PIPE, "anim_lib.py")).read())
 exec(open(os.path.join(PIPE, "hand_poses.py")).read())
 exec(open(os.path.join(HERE, "lib_anim.py")).read())
+exec(open(os.path.join(HERE, "lib_build.py")).read())   # box(), cyl() helpers
 R_ = math.radians
 sc = bpy.context.scene; O = bpy.data.objects
 L = json.load(open(os.path.join(HERE, "layout.json")))
@@ -136,7 +137,9 @@ TC = sum(tray, Vector()) / len(tray)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=32, ring_count=16, location=(TC.x, TC.y, max(v.z for v in tray) - 0.06))
 LOAD = bpy.context.active_object; LOAD.name = "TrayLoad"; LOAD.scale = (0.24, 0.36, 0.08)
 LOAD.data.materials.append(bpy.data.materials["concrete_wet"]); bpy.ops.object.shade_smooth()
-d_ = LOAD.modifiers.new("lumps", 'DISPLACE'); tx_ = bpy.data.textures.new("load_lumps", 'CLOUDS'); tx_.noise_scale = 0.3; d_.texture = tx_; d_.strength = 0.05
+d_ = LOAD.modifiers.new("lumps", 'DISPLACE'); tx_ = bpy.data.textures.new("load_lumps", 'CLOUDS'); tx_.noise_scale = 0.12; d_.texture = tx_; d_.strength = 0.09
+sd_ = LOAD.modifiers.new("sub", 'SUBSURF'); sd_.levels = 1; sd_.render_levels = 2
+LOAD.modifiers.move(1, 0)
 LOAD.parent = PIV; LOAD.matrix_parent_inverse = Matrix.Translation(-AX)
 def tilt(f, deg): kq(PIV, f, Quaternion((1, 0, 0), R_(deg)))
 F1 = B[1]
@@ -149,8 +152,8 @@ def lip_world(f):
     sc.frame_set(f); return PIV.matrix_world @ Matrix.Translation(-AX) @ LIP
 # the pour stream: bezier from the lip down into the drain (keyed point positions), thick while pouring, thinning out
 ST = O["PourStream"]; spl = ST.data.splines[0]; spl.bezier_points.add(4); bp = spl.bezier_points
-ST.data.bevel_depth = 0.034
-RADS = [1.25, 0.8, 1.15, 0.75, 1.1, 0.9]
+ST.data.bevel_depth = 0.05
+RADS = [1.45, 0.7, 1.35, 0.62, 1.3, 0.8]
 for f in range(1, 262, 4):
     lp = lip_world(f) + Vector((0, -0.04, 0.0))
     end = Vector((0.0, HER.y + 0.1, LZ - 0.25))
@@ -161,7 +164,7 @@ for f in range(1, 262, 4):
         bp[i_].co = p_; bp[i_].handle_left = p_ + h_; bp[i_].handle_right = p_ - h_
         bp[i_].radius = RADS[(i_ + f // 8) % 6]
         for k_ in ("co", "handle_left", "handle_right", "radius"): bp[i_].keyframe_insert(k_, frame=f)
-for f, r_ in ((1, 0.034), (200, 0.036), (235, 0.02), (258, 0.004)):
+for f, r_ in ((1, 0.05), (200, 0.052), (235, 0.03), (258, 0.005)):
     ST.data.bevel_depth = r_; ST.data.keyframe_insert("bevel_depth", frame=f)
 vis(ST, 1, True); vis(ST, 262, False)
 
@@ -210,7 +213,13 @@ BLOB = bpy.context.active_object; BLOB.name = "ConcSpill"; BLOB.data.materials.a
 db_ = BLOB.modifiers.new("lumps", 'DISPLACE'); db_.texture = O["ConcLat"].modifiers["lumps"].texture; db_.strength = 0.04
 for f, sc_ in ((1, (0.01, 0.01, 0.01)), (345, (0.01, 0.01, 0.01)), (365, (1.0, 0.7, 1.0)), (395, (1.5, 0.9, 1.3)), (440, (1.6, 0.95, 1.35))): ks(BLOB, f, sc_)
 vis(BLOB, 1, False)   # the spill ball read as a stone: kept hidden, the fills carry the beat
-grow(O["ConcShaft"], 262, 440); grow(O["ConcLat"], 250, 345, ease=False); grow(O["ConcTrunkL"], 352, 440); grow(O["ConcTrunkR"], 352, 440)
+bpy.ops.mesh.primitive_cone_add(radius1=0.34, radius2=0.05, depth=0.3, vertices=40, location=(0, 8.72, LZ - 0.35))
+PILE = bpy.context.active_object; PILE.name = "ConcPile"; PILE.data.materials.append(cm_); bpy.ops.object.shade_smooth()
+PILE.data.transform(Matrix.Translation((0, 0, 0.15))); PILE.location.z = LZ - 0.35
+sp_ = PILE.modifiers.new("sub", 'SUBSURF'); sp_.levels = 2; sp_.render_levels = 2
+dp_ = PILE.modifiers.new("lumps", 'DISPLACE'); dp_.texture = O["ConcLat"].modifiers["lumps"].texture; dp_.strength = 0.05
+for f, sz in ((1, 0.05), (100, 0.4), (250, 1.0)): ks(PILE, f, (min(1.0, 0.4 + sz * 0.6), min(1.0, 0.4 + sz * 0.6), sz))
+grow(O["ConcShaft"], 262, 440); grow(O["ConcLat"], 250, 330, ease=False); grow(O["ConcTrunkL"], 352, 440); grow(O["ConcTrunkR"], 352, 440)
 CM = bpy.data.materials["concrete_wet"]; cp = CM.node_tree.nodes["Principled BSDF"]; wet = CM.node_tree.nodes["WET"]
 H0, H1 = B[5][0], B[5][0] + 110           # "once the concrete hardened": wet gloss -> matte
 for f, v in ((1, 1.0), (H0, 1.0), (H1, 0.0)): kv(wet.inputs["Factor"], f, v)
@@ -230,7 +239,7 @@ for f, v in ((G0, 0.0), (G0 + 20, 4.0), (G0 + 45, 1.5), (G0 + 70, 4.0), (G0 + 95
 WM = bpy.data.materials["water_pipe"]; flow = WM.node_tree.nodes["FLOW"]
 for n_ in WM.node_tree.nodes:
     if n_.type == 'MATH' and n_.operation == 'MULTIPLY_ADD': n_.inputs[1].default_value = 0.6; n_.inputs[2].default_value = 0.12
-WM.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.03; WM.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.02, 0.22, 0.6, 1); WM.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.6
+WM.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.03; WM.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.55; WM.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.33; WM.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.02, 0.22, 0.6, 1); WM.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.6
 for f, x in ((1, 0.0), (FEND, -FEND * 0.035)): kv(flow.inputs["Location"], f, (x, 0, 0))
 for fc in iter_fcurves(WM.node_tree.animation_data.action): [setattr(k, "interpolation", 'LINEAR') for k in fc.keyframe_points]
 def half_water(name, x0, x1, level, r=0.36, z=TZ):
@@ -295,11 +304,11 @@ for fc in iter_fcurves(fm.node_tree.animation_data.action): [setattr(k, "interpo
 GEY = []
 for i, x in enumerate([x for x in L["RISERS"] if x < 0]):
     bpy.ops.mesh.primitive_ico_sphere_add(radius=0.3, subdivisions=4, location=(x, 0.32, -0.05))
-    o = bpy.context.active_object; o.name = "Geyser%d" % i; o.scale = (1.0, 0.8, 0.6)
+    o = bpy.context.active_object; o.name = "Geyser%d" % i; o.scale = (1.2, 0.95, 0.28)
     foam = bpy.data.materials.get("foam") or bpy.data.materials.new("foam"); foam.use_nodes = True
-    fp_ = foam.node_tree.nodes["Principled BSDF"]; fp_.inputs["Base Color"].default_value = (0.82, 0.88, 0.92, 1); fp_.inputs["Roughness"].default_value = 0.35
+    fp_ = foam.node_tree.nodes["Principled BSDF"]; fp_.inputs["Base Color"].default_value = (0.6, 0.58, 0.5, 1); fp_.inputs["Roughness"].default_value = 0.45; fp_.inputs["Transmission Weight"].default_value = 0.3
     o.data.materials.append(foam)
-    d3 = o.modifiers.new("foam", 'DISPLACE'); t3 = bpy.data.textures.new("foam%d" % i, 'CLOUDS'); t3.noise_scale = 0.06; d3.texture = t3; d3.strength = 0.12
+    d3 = o.modifiers.new("foam", 'DISPLACE'); t3 = bpy.data.textures.new("foam%d" % i, 'CLOUDS'); t3.noise_scale = 0.04; d3.texture = t3; d3.strength = 0.07
     bpy.ops.object.shade_smooth()
     f0 = F6 - 20
     ks(o, 1, (1, 1, 0.01)); ks(o, f0, (1, 1, 0.01))
@@ -406,13 +415,13 @@ for i_, o in enumerate(tot):
     on = T0 + i_ * 36; vis(o, 1, False); vis(o, on, True)
     if i_ < len(tot) - 1: vis(o, on + 36, False)
 
-def key_face_strong(rig, f, smile=0.0, brow=0.0, squint=0.0, k=1.5):
+def key_face_strong(rig, f, smile=0.0, brow=0.0, squint=0.0, k=2.3):
     up = Vector((0, 0, 1))
     for s_, sx in (("L", 1), ("R", -1)):
         out = Vector((sx, 0, 0))
-        for b_, amt in (("risorius03." + s_, 14), ("levator05." + s_, 10), ("oris04." + s_, 8)):
+        for b_, amt in (("risorius03." + s_, 14), ("oris04." + s_, 8)):
             if b_ in rig.pose.bones:
-                q = nudge_q(rig, b_, up + out * 0.9, amt * k); pb = rig.pose.bones[b_]
+                q = nudge_q(rig, b_, up + out * 0.9, amt * k * (1.25 if s_ == "L" else 0.75)); pb = rig.pose.bones[b_]
                 pb.rotation_quaternion = Quaternion().slerp(q, smile); pb.keyframe_insert("rotation_quaternion", frame=f)
 # ================================================================== characters
 def rest_arms(Hm, f, pos, yaw, spread=0.0, fwd=0.0, side=("L", "R")):
@@ -462,8 +471,8 @@ for f, hd in ((700, (-16, -10)), (760, (-12, 4)), (820, (-4, 0)), (840, (-16, 0)
 key_face(O["Ruth"], 1, smile=0.0, brow=-0.3, squint=0.2)
 key_face(O["Ruth"], 600, smile=0.0, brow=-0.2)
 key_face(O["Ruth"], 760, smile=0.15)
-key_face(O["Ruth"], 830, smile=0.6, squint=0.35, brow=0.25)
-key_face(O["Ruth"], 944, smile=0.6, squint=0.3, brow=0.2)
+key_face(O["Ruth"], 830, smile=0.3, squint=0.6, brow=0.1)
+key_face(O["Ruth"], 944, smile=0.3, squint=0.55, brow=0.1)
 # beat 7 position (moved while the camera is underground in the cross-section)
 R7 = Vector((-2.0, 12.85, 0.0)); TELE = B[3][0] + 160
 for f_, sm_ in ((760, 0.0), (830, 1.0), (944, 1.0), (TELE - 1, 1.0), (TELE, 0.0)): key_face_strong(O["Ruth"], f_, smile=sm_)
@@ -519,6 +528,18 @@ for f in (F7 + 100, F7 + 160): rest_arms(OFh, f, OPOS, 180.0)
 for f, hd, sm, br, jw in ((F7, (-2, 0), 0.0, 0.0, 0.0), (F7 + 110, (-14, 0), 0.0, 0.0, 0.0), (F7 + 200, (-16, 0), -0.2, 0.9, 0.0),
                           (F7 + 230, (-12, 0), -0.3, 1.0, 0.55), (F7 + 300, (-6, 0), -0.3, 1.0, 0.6), (FEND, (-8, 4), -0.3, 0.9, 0.45)):
     stand(RU, f, R7, 0.0, flex=2, head=hd); key_face(O["Ruth"], f, smile=sm, brow=br, jaw=jw)
+cbm = bpy.data.materials.new("clipboard"); cbm.use_nodes = True; cbm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.35, 0.2, 0.08, 1)
+CB = box("Clipboard", (0.23, 0.012, 0.32), (0, 0, 0), cbm, bevel=0.003)
+pap = box("ClipPaper", (0.20, 0.002, 0.26), (0, -0.0075, -0.015), bpy.data.materials.get("bag_kraft") or cbm, bevel=0.0); pap.data.materials[0] = bpy.data.materials.new("clip_paper")
+pap.data.materials[0].diffuse_color = (0.95, 0.95, 0.92, 1); pap.data.materials[0].use_nodes = True; pap.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.95, 0.95, 0.92, 1)
+pap.parent = CB
+for f_ in (F7 - 60, F7, F7 + 70, F7 + 100, F7 + 160, F7 + 330, FEND): apply_pose(O["Official"], "L", "pinch", f_)
+sc.frame_set(F7); Wm = O["Official"].matrix_world @ O["Official"].pose.bones["wrist.L"].matrix
+hdn = (Wm.to_3x3() @ Vector((0, 1, 0))).normalized()
+CB.matrix_world = Matrix.Translation(Wm.translation + hdn * 0.2) @ Wm.to_3x3().to_4x4()
+cc_ = CB.constraints.new('CHILD_OF'); cc_.target = O["Official"]; cc_.subtarget = "wrist.L"
+cc_.inverse_matrix = (O["Official"].matrix_world @ O["Official"].pose.bones["wrist.L"].matrix).inverted()
+for o_ in (CB, pap): vis(o_, 1, False); vis(o_, B[5][0] + 170, True)
 vis(O["Official"], 1, False); vis(O["Official"], B[5][0] + 170, True)
 for c in O["Official"].children: vis(c, 1, False); vis(c, B[5][0] + 170, True)
 vis(NT, 1, False); vis(NT, B[5][0], True)
@@ -561,8 +582,8 @@ ck(150, (-0.02, 8.42, 0.50), (0.0, 8.95, -1.0), 22, 5.6)
 ck(200, (0.0, 8.42, -0.55), (0.0, 8.98, -2.0), 20, 5.6)
 ck(236, (0.0, 8.36, -1.40), (0.0, 9.40, -1.05), 18, 5.6)
 ck(262, (0.0, 7.10, -1.45), (0.0, 9.0, -1.45), 18, 5.6)
-ck(305, (0.0, 0.45, -1.45), (0.0, 3.0, -1.45), 18, 5.6)
-ck(335, (0.0, -0.95, -1.55), (0.0, 2.0, -1.55), 20, 4.0)
+ck(286, (0.0, 0.45, -1.45), (0.0, 3.0, -1.45), 18, 5.6)
+ck(314, (0.0, -0.95, -1.55), (0.0, 2.0, -1.55), 20, 4.0)
 ck(444, (-1.6, -3.4, -1.3), (0.0, 0.2, -1.9), 30, 4.0)
 # beat 2: rise over the kerb, skim the street, the sinkhole macro, her satisfied face
 ck(520, (-1.2, -2.6, 0.65), (0.0, 4.0, 0.2), 26, 5.6)

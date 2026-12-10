@@ -209,7 +209,11 @@ for nm in ("Street", "KerbNear", "KerbFar", "Sidewalk"):
 # ------------------------------------------------------------------ pipes (orange, halved by the cut plane)
 trunk = tube("Trunk", (X0 - 0.5, 0, TRUNK_Z), (POND_X0 + 1.6, 0, TRUNK_Z), TRUNK_R, TRUNK_R - 0.05, M_PIPE, M_PIPE_IN)
 # her lateral: full tube from the basin to the back wall of the trunk
-lat = tube("Lateral", (0, 8.45, LAT_Z), (0, 0.25, LAT_Z), 0.28, 0.24, M_PIPE, M_PIPE_IN, halve=False)
+M_LAT_IN = mat("lateral_inner", (0.34, 0.31, 0.28), rough=0.7)
+_ln = M_LAT_IN.node_tree; _lp = _ln.nodes["Principled BSDF"]; _ltc = _ln.nodes.new("ShaderNodeTexCoord"); _lw = _ln.nodes.new("ShaderNodeTexWave")
+_lw.bands_direction = 'Y'; _lw.inputs["Scale"].default_value = 3.0; _lb = _ln.nodes.new("ShaderNodeBump"); _lb.inputs["Strength"].default_value = 0.6
+_ln.links.new(_ltc.outputs["Object"], _lw.inputs["Vector"]); _ln.links.new(_lw.outputs["Fac"], _lb.inputs["Height"]); _ln.links.new(_lb.outputs["Normal"], _lp.inputs["Normal"])
+lat = tube("Lateral", (0, 8.45, LAT_Z), (0, 0.25, LAT_Z), 0.28, 0.24, M_PIPE, M_LAT_IN, halve=False)
 # her catch basin: a round concrete shaft from the lateral up to the surface, with a rim
 shaft = tube("HerShaft", (0, 8.7, LAT_Z - 0.32), (0, 8.7, -0.02), 0.45, 0.38, M_BASIN, M_BASIN, halve=False)
 bpy.ops.mesh.primitive_cylinder_add(radius=0.45, depth=0.06, vertices=48, location=(0, 8.7, LAT_Z - 0.35))
@@ -372,6 +376,26 @@ def recolour(rig, kw, hue, sat, val):
                         hs_.inputs["Saturation"].default_value = sat; hs_.inputs["Value"].default_value = val
                         nt_.links.new(nd.outputs['Color'], hs_.inputs['Color']); nt_.links.new(hs_.outputs['Color'], lk.to_socket)
 recolour(NB, ("casualsuit",), 0.9, 1.3, 1.0)     # blue tee -> red, so he never reads as her costume
+# (d) the official's hi-vis vest: a sleeveless torso shell over the coverall, fluorescent with two silver reflective bands
+vest_m = bpy.data.materials.new("hivis_vest"); vest_m.use_nodes = True; vnt = vest_m.node_tree; vp = vnt.nodes["Principled BSDF"]
+vp.inputs["Base Color"].default_value = (0.72, 1.0, 0.04, 1); vp.inputs["Roughness"].default_value = 0.55
+vp.inputs["Emission Color"].default_value = (0.72, 1.0, 0.04, 1); vp.inputs["Emission Strength"].default_value = 0.12
+vtc = vnt.nodes.new("ShaderNodeTexCoord"); vsx = vnt.nodes.new("ShaderNodeSeparateXYZ"); vnt.links.new(vtc.outputs["Object"], vsx.inputs[0])
+band = None
+for zc in (1.06, 1.27):
+    cmp_ = vnt.nodes.new("ShaderNodeMath"); cmp_.operation = 'COMPARE'; cmp_.inputs[1].default_value = zc; cmp_.inputs[2].default_value = 0.028
+    vnt.links.new(vsx.outputs["Z"], cmp_.inputs[0])
+    if band is None: band = cmp_
+    else:
+        mxm = vnt.nodes.new("ShaderNodeMath"); mxm.operation = 'MAXIMUM'; vnt.links.new(band.outputs[0], mxm.inputs[0]); vnt.links.new(cmp_.outputs[0], mxm.inputs[1]); band = mxm
+vmix = vnt.nodes.new("ShaderNodeMix"); vmix.data_type = 'RGBA'; vmix.inputs["A"].default_value = (0.72, 1.0, 0.04, 1); vmix.inputs["B"].default_value = (0.86, 0.87, 0.9, 1)
+vnt.links.new(band.outputs[0], vmix.inputs["Factor"]); vnt.links.new(vmix.outputs["Result"], vp.inputs["Base Color"])
+vem = vnt.nodes.new("ShaderNodeMath"); vem.operation = 'MULTIPLY_ADD'; vem.inputs[1].default_value = -0.12; vem.inputs[2].default_value = 0.12
+vnt.links.new(band.outputs[0], vem.inputs[0]); vnt.links.new(vem.outputs[0], vp.inputs["Emission Strength"])
+vest_m.use_fake_user = True
+VEST, _cov = garment(OF, OF_B, "Official.vest", lambda co, bn: in_region(bn, ("spine", "clavicle", "breast", "pectoral")) and co.z > 0.98,
+                     [], 0.024, vest_m, thick=0.004)
+to_col(VEST, C_CHAR)
 # official: the whole work suit desaturated, then multiplied to hi-vis orange (reads as a city crew coverall)
 for c in OF.children:
     if c.type == 'MESH' and "worksuit" in c.name.lower():
