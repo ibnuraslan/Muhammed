@@ -18,7 +18,9 @@ Beats:
 7. Years later he walks back and sets his boot in the print; the line flashes; he strides on.
 8. Caspian swim (wetsuit, goggles, cap, front crawl) beside the support boat. The camera dives through the surface, passes under him from ahead and comes up on his other side with the boat and logo behind.
 9. A pull-back to the whole globe and the one line.
-10. A dive to Europe: he stands at the line tip, the dashed last stretch leads to a house on the horizon, his face holds, and he steps forward.
+10. A dive to Europe: he stands at the line tip, and the dashed last stretch leads to home in a small village. A woman comes out of the house and waves, he smiles, and it ends on the two of them (no contact).
+
+People: the walker in four outfits (one model each, never two visible at once), two border guards with their own faces, builds, skin tones and hair, plus fitted peaked caps (Child Of the head bone), and the greeter. All are MPFB with CC0 MakeHuman assets.
 
 ## Logo
 DA KRAS FILMS:

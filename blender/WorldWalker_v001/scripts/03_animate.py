@@ -85,15 +85,15 @@ def guard_cap(n):
     upd()
     pts = []
     for c in r.children:
-        if c.type == 'MESH' and (c.name.endswith(".body") or "short0" in c.name.lower()):
+        if c.type == 'MESH' and c.name.endswith(".body"):
             dg = bpy.context.evaluated_depsgraph_get(); ev_ = c.evaluated_get(dg)
             pts += [c.matrix_world @ v.co for v in ev_.data.vertices]
     hd = r.data.bones["head"].head_local
     top = max(p.z for p in pts if (p.xy - hd.xy).length < 0.13)
-    zb = top - 0.075
+    zb = top - 0.085      # skull-fitted: the band sits on the hairline, the crown covers the hair
     ring = [p for p in pts if abs(p.z - zb) < 0.008 and (p.xy - hd.xy).length < 0.14]
     cx = sum(p.x for p in ring) / len(ring); cy = sum(p.y for p in ring) / len(ring)
-    rad = max((p.xy - Vector((cx, cy))).length for p in ring) + 0.006
+    rad = max((p.xy - Vector((cx, cy))).length for p in ring) + 0.002
     parts = []
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=rad, depth=0.075, location=(cx, cy, zb + 0.0375)); cr = bpy.context.active_object
     cr.data.materials.append(m_capg); parts.append(cr)
