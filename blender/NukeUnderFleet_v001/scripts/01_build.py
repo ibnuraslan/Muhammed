@@ -764,7 +764,7 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
 cloud_mat(M_SPRAY, low=(0.36, 0.32, 0.28), hrange=520.0, under=(0.40, 0.37, 0.34), under_amt=0.55, soft=False)
 M_CAPMAT = cloud_mat(bpy.data.materials.new("M_CapCloud"), col=(0.97, 0.95, 0.93), shadow=(0.55, 0.5, 0.55), emit=0.3, low=(0.90, 0.88, 0.86),
                      under=(0.42, 0.36, 0.33), under_amt=0.85, soft=False)
-M_SURGE = cloud_mat(bpy.data.materials.new("M_Surge"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3, soft_lo=0.45, soft_hi=1.0)
+M_SURGE = cloud_mat(bpy.data.materials.new("M_Surge"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3, soft_lo=0.62, soft_hi=1.0)
 M_SURGEP = cloud_mat(bpy.data.materials.new("M_SurgePuff"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3, soft=False)
 M_DOME = cloud_mat(bpy.data.materials.new("M_Dome"), col=(0.92, 0.96, 0.98), shadow=(0.45, 0.62, 0.70), emit=0.25, name_green="DOME_GREEN", soft=False)
 M_GLOW = mat("M_FlashCore", (1, 1, 1), emit=((0.85, 0.97, 1.0), 40.0)); add_fog(M_GLOW)
