@@ -9,10 +9,11 @@ from mathutils.bvhtree import BVHTree
 out = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene; OB = bpy.data.objects
 GAP = 0.0015
+WAS_ON = []
 for o in OB:
     if o.type == 'MESH':
         for m in o.modifiers:
-            if m.type in ("SUBSURF", "MASK") and m.show_viewport: m["_c17_was_on"] = True; m.show_viewport = False
+            if m.type in ("SUBSURF", "MASK") and m.show_viewport: WAS_ON.append(m); m.show_viewport = False
 
 def verts(o, dg, groups, side=None):
     gi = {vg.index for vg in o.vertex_groups if any(vg.name.startswith(g) for g in groups) and (side is None or vg.name.endswith("." + side))}
@@ -70,9 +71,6 @@ for label, rig, bone, src, groups, side, tgts, frames in SPECS:
             if n is None or 0.0 <= d <= 0.003 or it == 4: break
             nudge(R, bone, f, n * (GAP - d))       # inside: d<0 -> push out along n; gap: d>0 -> pull in
         print("SOLVE", label, bone, f, "mm:", hist)
-for o in OB:
-    if o.type == 'MESH':
-        for m in o.modifiers:
-            if m.get("_c17_was_on"): m.show_viewport = True; del m["_c17_was_on"]
+for m in WAS_ON: m.show_viewport = True
 bpy.ops.wm.save_as_mainfile(filepath=out)
 print("CONTACT_SOLVE_DONE")
