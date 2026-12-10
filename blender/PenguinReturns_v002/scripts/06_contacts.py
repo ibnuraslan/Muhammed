@@ -108,25 +108,38 @@ def basin_depth(f, s):
         if ins >= 2: worst = min(worst, -d)
     return worst
 c_ = O["Basin"].matrix_world.translation
-fixed = 0; left = []
-for f in list(range(330, 372)) + list(range(452, 475)):
-    for s in "LR":
-        if basin_depth(f, s) > -0.0005: continue
-        fs(f); Wr_ = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head; Tg_ = MAN.matrix_world @ MAN.pose.bones["IK_hand." + s].head
-        if (Wr_ - Tg_).length > 0.002: push(f, s, Wr_ - Tg_)     # target beyond reach: snap it onto the wrist first
-        fs(f); wr = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head - c_; wr.z = 0; wr.normalize()
-        ok = False
-        for v in ((0, 0, .003), (0, 0, .006), "in4", "out4", "in4up3", "out4up3", (0, 0, .010), "in8", "out8",
-                  "in20", "out20", "in35", "out35", (0, 0, .05), "in50", (0, 0, .09), "out50", (0, 0, .13), "in70", (0, 0, .16)):
-            if isinstance(v, str):
-                k = float(v[v.find("n") + 1 if v.startswith("in") else 3:].split("up")[0]) / 1000
-                vec = (-wr if v.startswith("in") else wr) * k + (Vector((0, 0, .003)) if "up" in v else Vector())
-            else: vec = Vector(v)
-            push(f, s, vec)
-            if basin_depth(f, s) > -0.0005: ok = True; break
-            push(f, s, -vec)
-        if ok: fixed += 1
-        else: left.append((f, s))
-print("CONTACT basin brute force fixed", fixed, "left", left[:20])
+def set_target(f, s, Tw):
+    pb = MAN.pose.bones["IK_hand." + s]; fs(f)
+    M = pb.matrix.copy(); M.translation = MAN.matrix_world.inverted() @ Tw; pb.matrix = M; pb.keyframe_insert("location", frame=f)
+def range_fix(a, b, s, r=10):
+    """one smooth solution per range: the hand path (snapped to what the arm can reach) is smoothed, then a single
+    offset that clears every frame is blended in and out over r frames"""
+    F = list(range(a - r, b + r + 1)); base = {}
+    for f in F:
+        fs(f); W = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head; T = MAN.matrix_world @ MAN.pose.bones["IK_hand." + s].head
+        base[f] = W if (W - T).length > 0.002 else T
+    sm = {f: sum((base[g] for g in F if abs(g - f) <= 3), Vector()) / len([g for g in F if abs(g - f) <= 3]) for f in F}
+    fs((a + b) // 2); wr = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head - c_; wr.z = 0; wr.normalize()
+    cands = [Vector()] + [Vector((0, 0, z)) for z in (.006, .012, .02, .035, .05, .07, .09, .12, .16)] + \
+            [d * k for k in (.02, .035, .05, .07) for d in (-wr, wr)] + [d * k + Vector((0, 0, z)) for k in (.03, .05) for z in (.03, .06) for d in (-wr, wr)]
+    for vec in cands:
+        for f in F: set_target(f, s, sm[f] + vec * ramp_w(f, a, b, r))
+        if all(basin_depth(f, s) > -0.0005 for f in range(a, b + 1)):
+            print("CONTACT range", a, b, s, "cleared with offset (mm)", tuple(round(x * 1000) for x in vec)); return True
+    print("CONTACT range", a, b, s, "NOT cleared"); return False
+def ramp_w(f, a, b, r):
+    if f < a - r or f > b + r: return 0.0
+    if f < a: x = (f - (a - r)) / r
+    elif f > b: x = ((b + r) - f) / r
+    else: return 1.0
+    return x * x * (3 - 2 * x)
+bad = sorted({(f, s) for f in list(range(328, 372)) + list(range(452, 478)) for s in "LR" if basin_depth(f, s) <= -0.0005})
+print("CONTACT basin frames to clear", bad)
+for s in "LR":
+    fr = [f for f, s_ in bad if s_ == s]; groups = []
+    for f in fr:
+        if groups and f - groups[-1][1] <= 6: groups[-1][1] = f
+        else: groups.append([f, f])
+    for a, b in groups: range_fix(a, b, s)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("CONTACTS_DONE", OUT)
