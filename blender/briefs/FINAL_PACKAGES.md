@@ -78,7 +78,7 @@ Same format as above: one packed `.blend` per folder on `claude/beautiful-ptolem
 | B26 | TenDimes | `blender/TenDimes_v003/` | **READY TO RENDER (frames 1–1868)**, watched moving |
 | B22 | MosquitoDoctor | `blender/MosquitoDoctor_v003/` | **READY TO RENDER (frames 1–2113)**, watched moving |
 | B15 | NatashaRyan | `blender/NatashaRyan_v003/` | **READY TO RENDER (frames 1–2136)**, watched moving |
-| B04 | LincolnAssassination | `blender/LincolnAssassination_v003/` | **READY TO RENDER (frames 1–1503)**, watched moving |
+| B04 | LincolnAssassination | `blender/LincolnAssassination_v004/` on claude/b2v4-lincoln-assassination (md5 ddb8bd8b3053dd26b57e1f5bd10b7d65; new animated style, finger scan 0, texture check CLEAN, worst 113.8 s) | **READY TO RENDER (frames 1–1503)**, watched moving; v003 superseded |
 | B34 | LakeSword | `blender/LakeSword_v005/` on claude/b2v4-lake-sword (md5 062d134480ede7ab2983a89e846587d7; new animated style, finger scan 0 inside, texture check CLEAN, worst 98.5 s) | **READY TO RENDER (frames 1–1826)**, watched moving; v003/v004 superseded |
 | B31 | NeverBathed | `blender/NeverBathed_v005/` on claude/b2v4-never-bathed (md5 bb1cabe66203f5c130ccd78cce60d771; new animated style, matted hair, finger scan 0, texture check CLEAN, worst 85.5 s) | **READY TO RENDER (frames 1–1728)**, watched moving; v003/v004 superseded |
 | B05 | LoveCanal | `blender/LoveCanal_v005/` on claude/b2v4-love-canal (md5 ffcafc78c018d319264ad8e5597e477e; new animated style, finger scan 0 on-screen, texture check CLEAN, worst 74.6 s) | **READY TO RENDER (frames 1–1966)**, watched moving; v003/v004 superseded |
