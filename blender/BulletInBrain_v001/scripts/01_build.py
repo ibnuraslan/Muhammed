@@ -116,11 +116,17 @@ def ch(rig, key):
     return r[0] if r else None
 # soldier: deep navy wool jacket + dark trousers (casualsuit05 recoloured), dark-brown hair
 S_JK = ch(SOL, "casualsuit05"); S_JK.name = "Sol.uniform"
-for m in S_JK.data.materials: recolor(m, (0.035, 0.06, 0.26), val=1.5)
+for m in S_JK.data.materials:
+    for nd in m.node_tree.nodes:
+        if nd.type == 'TEX_IMAGE' and nd.image and "diffuse" in nd.image.name.lower():
+            im_ = bpy.data.images.load(os.path.join(PKG, "assets/tex/sol_uniform_diffuse.png")); im_.name = "sol_uniform_diffuse"; nd.image = im_
 S_OLD = ch(SOL, "casualsuit03")
 if S_OLD:
     S_OLD.name = "Sol.oldclothes"
-    for m in S_OLD.data.materials: tint(m, (1.05, 0.85, 0.75))
+    for m in S_OLD.data.materials:
+        for nd in m.node_tree.nodes:
+            if nd.type == 'TEX_IMAGE' and nd.image and "diffuse" in nd.image.name.lower():
+                im_ = bpy.data.images.load(os.path.join(PKG, "assets/tex/old_clothes_diffuse.png")); im_.name = "old_clothes_diffuse"; nd.image = im_
     so = S_OLD.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.003; so.offset = 1.0; so.use_rim = True
     S_OLD.hide_render = True; S_OLD.hide_viewport = True
 for c in SOL.children:
@@ -129,9 +135,12 @@ for c in SOL.children:
 for m in SB.data.materials: tint(m, (1.0, 0.86, 0.74))
 # doctor 1: a cream-white shirt and dark trousers; doctor 2: a dark plum frock-style suit
 D1_CL = ch(D1, "casualsuit01"); D1_CL.name = "Doc1.clothes"
-for m in D1_CL.data.materials: recolor(m, (0.80, 0.76, 0.66), val=1.7)
+for m in D1_CL.data.materials:
+    for nd in m.node_tree.nodes:
+        if nd.type == 'TEX_IMAGE' and nd.image and "diffuse" in nd.image.name.lower():
+            im_ = bpy.data.images.load(os.path.join(PKG, "assets/tex/doc1_clothes_diffuse.png")); im_.name = "doc1_clothes_diffuse"; nd.image = im_
 D2_CL = ch(D2, "elegantsuit01"); D2_CL.name = "Doc2.clothes"
-for m in D2_CL.data.materials: tint(m, (1.25, 0.75, 1.1))
+for m in D2_CL.data.materials: tint(m, (0.75, 0.62, 0.55))
 for c in D1.children:
     if c.type == 'MESH' and any(k in c.name.lower() for k in ("short04", "eyebrow")):
         for m in c.data.materials: tint(m, (0.55, 0.50, 0.46))
@@ -150,6 +159,52 @@ for c in SOL.children:
                     for lk in out: m.node_tree.links.new(mx.outputs['Result'], lk.to_socket)
                     mx.name = "AGE_MIX"
 
+# ---- the kepi (generic 1860s forage cap, no insignia), fitted to his hair, Child Of the head bone
+hair_ = [c for c in SOL.children if c.type == 'MESH' and "short02" in c.name.lower()][0]
+hv = [hair_.matrix_world @ v.co for v in hair_.data.vertices]
+ezz = SOL.data.bones["eye.L"].head_local.z
+band = [v for v in hv if ezz + 0.035 < v.z < ezz + 0.055]
+cx = (min(v.x for v in band) + max(v.x for v in band)) / 2; cy = (min(v.y for v in band) + max(v.y for v in band)) / 2
+rx = (max(v.x for v in band) - min(v.x for v in band)) / 2 + 0.004; ry = (max(v.y for v in band) - min(v.y for v in band)) / 2 + 0.004
+htop = max(v.z for v in hv); z0 = ezz + 0.035
+print("KEPI base", round(cx, 3), round(cy, 3), round(rx, 3), round(ry, 3), "hair top", round(htop, 3))
+bmk = bmesh.new(); N = 48; rings = []
+for j, (u, sc_, fwd, dz) in enumerate(((0.0, 1.00, 0.0, 0.0), (0.25, 1.00, 0.0, 0.0), (0.6, 0.96, -0.016, 0.0), (1.0, 0.90, -0.034, 0.0))):
+    z = z0 + u * (htop - z0 + 0.012)
+    ring = []
+    for i in range(N):
+        a_ = 2 * math.pi * i / N; x = math.sin(a_); y = -math.cos(a_)           # y<0 = front
+        zt = z + (0.0 if u < 0.99 else -0.040 * (-y + 1) / 2)                      # the top slopes down to the front
+        ring.append(bmk.verts.new((cx + rx * sc_ * x, cy + ry * sc_ * y + fwd, zt)))
+    rings.append(ring)
+for j in range(len(rings) - 1):
+    for i in range(N):
+        bmk.faces.new((rings[j][i], rings[j][(i + 1) % N], rings[j + 1][(i + 1) % N], rings[j + 1][i]))
+top = bmk.faces.new(rings[-1])
+mek = bpy.data.meshes.new("Sol.kepi"); bmk.to_mesh(mek); bmk.free()
+KEPI = bpy.data.objects.new("Sol.kepi", mek); sc.collection.objects.link(KEPI)
+mek.materials.append(fabric("K_Kepi", (0.012, 0.018, 0.075), scale=700, bump=0.2))
+so = KEPI.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.004; so.offset = 1.0
+sdk = KEPI.modifiers.new("subd", 'SUBSURF'); sdk.levels = 1; sdk.render_levels = 2
+for p in mek.polygons: p.use_smooth = True
+# visor (black leather) and chin strap band
+bpy.ops.mesh.primitive_cylinder_add(radius=1.0, depth=0.004, vertices=32, location=(0, 0, 0))
+VIS = bpy.context.active_object; VIS.name = "Sol.kepiVisor"
+bmv = bmesh.new(); bmv.from_mesh(VIS.data)
+bmesh.ops.delete(bmv, geom=[v for v in bmv.verts if v.co.y > -0.25], context='VERTS'); bmv.to_mesh(VIS.data); bmv.free()
+VIS.scale = (rx * 0.95, 0.055, 1); VIS.location = (cx, cy - ry + 0.045, z0 + 0.004); VIS.rotation_euler = (R_(-16), 0, 0)
+VIS.data.materials.append(mat("M_Visor", (0.01, 0.01, 0.012), rough=0.25, coat=0.6))
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+bpy.ops.mesh.primitive_cylinder_add(radius=1.0, depth=0.012, vertices=48, location=(cx, cy, z0 + 0.008))
+BAND = bpy.context.active_object; BAND.name = "Sol.kepiBand"; BAND.scale = (rx + 0.003, ry + 0.003, 1); bpy.ops.object.transform_apply(scale=True)
+BAND.data.materials.append(mat("M_KepiBand", (0.02, 0.02, 0.025), rough=0.4))
+bpy.ops.object.select_all(action='DESELECT')
+for o_ in (KEPI, VIS, BAND): o_.select_set(True)
+bpy.context.view_layer.objects.active = KEPI; bpy.ops.object.join(); KEPI = bpy.context.active_object; KEPI.name = "Sol.kepi"
+ck = KEPI.constraints.new('CHILD_OF'); ck.target = SOL; ck.subtarget = "head"
+bpy.context.view_layer.update(); ck.inverse_matrix = (SOL.matrix_world @ SOL.pose.bones["head"].matrix).inverted()
+to_col(KEPI, C_CHAR)
+
 # ---- bruises on the soldier's skin (a colour attribute painted from the eye positions; plum, clean, no wound)
 me = SB.data
 eL = SOL.data.bones["eye.L"].head_local; eR = SOL.data.bones["eye.R"].head_local
@@ -162,7 +217,7 @@ for v in me.vertices:
         d = math.sqrt(dx * dx + dz * dz)
         return max(0.0, min(1.0, (1.0 - d) * 2.2)) * front
     wr = w_(eR, 0.030, 0.024, 1.0)          # the lost (right) eye: full bruise
-    wl = w_(eL, 0.024, 0.019, 0.75)         # the swollen (left) eye
+    wl = w_(eL, 0.022, 0.017, 0.35)         # the swollen (left) eye
     att.data[v.index].color = (wr, wl, 0.0, 1.0)
 gnode = [n for n in SB.data.materials[0].node_tree.nodes if n.type == 'GROUP'][0]; gt = gnode.node_tree
 dt = gt.nodes["DiffuseTexture"]
@@ -225,6 +280,14 @@ M_BONE = mat("M_Bone", (0.95, 0.86, 0.66), rough=0.38, coat=0.4, sss=0.05)
 M_BONECUT = mat("M_BoneCut", (0.92, 0.70, 0.52), rough=0.6)
 M_BRAIN = mat("M_Brain", (0.95, 0.42, 0.50), rough=0.35, coat=0.5, sss=0.1)
 M_BRAINCUT = noisy("M_BrainCut", (0.86, 0.36, 0.42), (0.95, 0.62, 0.62), scale=45, rough=0.35, bump=0.2)
+_nt = M_BRAINCUT.node_tree; _p = _nt.nodes["Principled BSDF"]; _src = _p.inputs["Base Color"].links[0].from_socket
+_tc = _nt.nodes.new("ShaderNodeTexCoord"); _wv = _nt.nodes.new("ShaderNodeTexWave"); _wv.wave_type = 'RINGS'
+_wv.inputs["Scale"].default_value = 18.0; _wv.inputs["Distortion"].default_value = 14.0; _wv.inputs["Detail"].default_value = 3.0
+_nt.links.new(_tc.outputs["Object"], _wv.inputs["Vector"])
+_cr = _nt.nodes.new("ShaderNodeValToRGB"); _cr.color_ramp.elements[0].position = 0.62; _cr.color_ramp.elements[1].position = 0.80
+_mx = _nt.nodes.new("ShaderNodeMix"); _mx.data_type = 'RGBA'; _mx.inputs["B"].default_value = (0.70, 0.30, 0.38, 1)
+_nt.links.new(_wv.outputs["Fac"], _cr.inputs["Fac"]); _nt.links.new(_cr.outputs["Color"], _mx.inputs["Factor"])
+_nt.links.new(_src, _mx.inputs["A"]); _nt.links.new(_mx.outputs["Result"], _p.inputs["Base Color"])
 M_LEAD = mat("M_Lead", (0.42, 0.44, 0.50), rough=0.28, metal=1.0)
 M_SCLERA = mat("M_Sclera", (0.95, 0.95, 0.96), rough=0.15, coat=1.0)
 M_HOT = emis("M_Hot", (1.0, 0.30, 0.05), 0.0)
@@ -389,8 +452,9 @@ for i in range(14):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.003 + 0.003 * random.random(), location=(0, 0, 0))
     o = bpy.context.active_object; o.name = "XR_Chip%02d" % i
     for v in o.data.vertices: v.co *= 0.6 + 0.8 * random.random()
-    o.scale = (1.0, 0.45 + 0.3 * random.random(), 0.8)
+    o.scale = (1.0, 0.25 + 0.15 * random.random(), 0.7)
     o.data.materials.append(M_BONE); to_col(o, C_XRAY); CHIPS.append(o)
+    for p_ in o.data.polygons: p_.use_smooth = False
     o.hide_render = True; o.hide_viewport = True
 # crack lines across the cheekbone and to the orbit (emissive curves on the bone surface, revealed in stage B)
 bm3 = bmesh.new(); bm3.from_mesh(SKULL.data); bmesh.ops.triangulate(bm3, faces=bm3.faces[:]); bv3 = BVHTree.FromBMesh(bm3)
@@ -643,7 +707,7 @@ for sx in (-1, 1):
         o.rotation_euler = d0.to_track_quat('Z', 'Y').to_euler(); to_col(o, C_TENT)
         to_col(cyl("TENT_Peg", 0.02, 0.3, b0 + Vector((0, 0, 0.05)), M_WOOD, verts=8), C_TENT)
 # floor: wooden boards inside the tent
-M_BOARDS = woodmat("M_Boards", (0.45, 0.24, 0.10), (0.33, 0.16, 0.06), scale=3.0)
+M_BOARDS = woodmat("M_Boards", (0.45, 0.24, 0.10), (0.33, 0.16, 0.06), scale=0.9)
 to_col(box("TENT_Floor", (TX1 - TX0 - 0.04, TY1 - TY0 - 0.04, 0.03), (0, (TY0 + TY1) / 2, 0.015), M_BOARDS, bevel=0), C_TENT)
 FZ = 0.03
 # lanterns (CC-BY) hanging from the ridge on short chains; light inside each
@@ -664,41 +728,14 @@ for i, (x, y) in enumerate(((0.0, 7.6), (0.0, 10.4))):
     lo = bpy.data.objects.new("TENT_LanternL%d" % i, ld); C_TENT.objects.link(lo); lo.parent = piv; lo.location = (0, 0, -0.62)
     LANTERNS.append(piv)
 lan_src.location = (0, -50, -10); lan_src.hide_render = True
-# the lightbox stand with the x-ray film (east side, facing west-southwest)
-LBX, LBY = 1.75, 9.9
-M_LB = mat("M_LightboxFrame", (0.06, 0.07, 0.08), rough=0.4, metal=0.5)
-lb = [box("LB_Frame", (0.06, 0.62, 0.78), (0, 0, 0), M_LB, bevel=0.01),
-      cyl("LB_Leg", 0.018, 1.12, (0, 0, -0.95), M_IRON, verts=10),
-      box("LB_Foot", (0.45, 0.45, 0.025), (0, 0, -1.50), M_IRON, bevel=0.005)]
-LB = join(lb, "TENT_Lightbox"); to_col(LB, C_TENT)
-LB.location = (LBX, LBY, 1.52); LB.rotation_euler = (0, 0, R_(-20))
-xf = os.path.join(PKG, "assets", "tex", "xray_film.png")
-mfilm = bpy.data.materials.new("M_XrayFilm"); mfilm.use_nodes = True; nt = mfilm.node_tree
-for n_ in list(nt.nodes):
-    if n_.type != 'OUTPUT_MATERIAL': nt.nodes.remove(n_)
-emf = nt.nodes.new("ShaderNodeEmission"); emf.inputs["Strength"].default_value = 2.2; emf.inputs["Color"].default_value = (0.75, 0.9, 1.0, 1)
-if os.path.exists(xf):
-    ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(xf); ti.image.name = "xray_film"
-    mxf = nt.nodes.new("ShaderNodeMix"); mxf.data_type = 'RGBA'; mxf.blend_type = 'MULTIPLY'; mxf.inputs["Factor"].default_value = 1.0
-    mxf.inputs["B"].default_value = (0.70, 0.88, 1.0, 1)
-    nt.links.new(ti.outputs["Color"], mxf.inputs["A"]); nt.links.new(mxf.outputs["Result"], emf.inputs["Color"])
-nt.links.new(emf.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0), rotation=(R_(90), 0, R_(90)))
-FILM = bpy.context.active_object; FILM.name = "TENT_XrayFilm"; FILM.scale = (0.56, 0.70, 1); bpy.ops.object.transform_apply(scale=True, rotation=True)
-FILM.data.materials.append(mfilm); FILM.parent = LB; FILM.location = (-0.032, 0, 0); to_col(FILM, C_TENT)
-ld = bpy.data.lights.new("TENT_LightboxL", 'AREA'); ld.energy = 25; ld.size = 0.6; ld.color = (0.7, 0.88, 1.0)
-lo = bpy.data.objects.new("TENT_LightboxL", ld); C_TENT.objects.link(lo); lo.parent = LB; lo.location = (-0.08, 0, 0)
-lo.rotation_euler = (0, R_(-90), 0)
-bpy.context.view_layer.update()
-sc["FILM_PT"] = tuple(FILM.matrix_world.translation)
 # crates: the soldier's seat crate and the logo crate (dark green, stencilled DA KRAS FILMS in white)
 def crate(name, sx_, sy_, sz_, loc, rotz, m=M_CRATE):
     parts = [box(name + "_B", (sx_, sy_, sz_), (0, 0, sz_ / 2), m, bevel=0.012)]
     for z in (0.06, sz_ - 0.06):
         parts.append(box(name + "_Band", (sx_ + 0.012, sy_ + 0.012, 0.045), (0, 0, z), M_WOOD, bevel=0.006))
     o = join(parts, name); o.location = loc; o.rotation_euler = (0, 0, R_(rotz)); to_col(o, C_TENT); return o
-SEAT = crate("TENT_SeatCrate", 0.55, 0.40, 0.42, (-0.95, 8.55, FZ), 15)
-sc["SEAT_TOP"] = FZ + 0.42; sc["SEAT_XY"] = (-0.95, 8.55)
+SEAT = crate("TENT_SeatCrate", 0.55, 0.40, 0.42, (-0.55, 9.0, FZ), 37)
+sc["SEAT_TOP"] = FZ + 0.42; sc["SEAT_XY"] = (-0.55, 9.0)
 LCR = crate("TENT_LogoCrate", 0.80, 0.50, 0.55, (1.00, 7.60, FZ), -41)
 crate("TENT_Crate3", 0.60, 0.45, 0.40, (-1.75, 6.65, FZ), 12)
 crate("TENT_Crate4", 0.50, 0.50, 0.50, (-1.75, 11.3, FZ), 5)
@@ -729,7 +766,29 @@ tr_ = [box("TR_Tray", (0.46, 0.32, 0.03), (0, 0, 0.95), M_STEEL, bevel=0.008), c
        box("TR_Foot", (0.36, 0.36, 0.02), (0, 0, 0.01), M_IRON, bevel=0.004)]
 for i in range(4):
     tr_.append(box("TR_Inst", (0.18, 0.012, 0.006), (-0.08 + 0.05 * i, 0.0, 0.972), M_STEEL, bevel=0.002, rot=(0, 0, R_(80 + 5 * i))))
-TRAY = join(tr_, "TENT_Tray"); TRAY.location = (1.45, 11.35, FZ); to_col(TRAY, C_TENT)
+TRAY = join(tr_, "TENT_Tray"); TRAY.location = (-1.38, 8.48, FZ); TRAY.rotation_euler = (0, 0, R_(30)); to_col(TRAY, C_TENT)
+# the open surgical kit on the tray: a wooden case, its lid open, steel instruments in a velvet lining
+kit = [box("KIT_Case", (0.34, 0.20, 0.05), (0, 0, 0.995), M_WOOD, bevel=0.004),
+       box("KIT_Lining", (0.31, 0.17, 0.01), (0, 0, 1.017), mat("M_Velvet", (0.45, 0.02, 0.05), rough=0.9, sheen=0.5), bevel=0.002),
+       box("KIT_Lid", (0.34, 0.012, 0.20), (0, 0.106, 1.115), M_WOOD, bevel=0.004)]
+for i in range(5):
+    kit.append(box("KIT_Inst", (0.22, 0.008, 0.006), (0.0, -0.06 + 0.03 * i, 1.026), M_STEEL, bevel=0.002))
+    kit.append(cyl("KIT_InstHandle", 0.006, 0.06, (-0.10, -0.06 + 0.03 * i, 1.026), M_WOOD, rot=(0, R_(90), 0), verts=10))
+KIT = join(kit, "TENT_Kit"); KIT.location = TRAY.location.copy(); KIT.rotation_euler = TRAY.rotation_euler.copy(); to_col(KIT, C_TENT)
+# the doctor's candle: a brass chamberstick along local +X (stem grip at x=0.05), candle, flame + light
+M_BRASS = mat("M_Brass", (0.85, 0.55, 0.15), rough=0.25, metal=1.0)
+cs = [cyl("CS_Dish", 0.045, 0.008, (0.004, 0, 0), M_BRASS, rot=(0, R_(90), 0), verts=24),
+      cyl("CS_Stem", 0.009, 0.09, (0.05, 0, 0), M_BRASS, rot=(0, R_(90), 0), verts=16),
+      cyl("CS_Cup", 0.016, 0.02, (0.10, 0, 0), M_BRASS, rot=(0, R_(90), 0), verts=16),
+      cyl("CS_Candle", 0.011, 0.09, (0.155, 0, 0), mat("M_Wax", (0.95, 0.90, 0.75), rough=0.5, sss=0.3), rot=(0, R_(90), 0), verts=16)]
+CANDLE = join(cs, "TENT_Candle"); to_col(CANDLE, C_TENT)
+bpy.ops.object.select_all(action='DESELECT'); CANDLE.select_set(True); bpy.context.view_layer.objects.active = CANDLE
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.008, segments=16, ring_count=8, location=(0.215, 0, 0))
+FL_ = bpy.context.active_object; FL_.name = "TENT_CandleFlame"; FL_.scale = (1.9, 1.0, 1.0)
+FL_.data.materials.append(emis("M_CandleFlame", (1.0, 0.62, 0.18), 30.0)); FL_.visible_shadow = False; FL_.parent = CANDLE; to_col(FL_, C_TENT)
+ld = bpy.data.lights.new("TENT_CandleL", 'POINT'); ld.energy = 6.0; ld.color = (1.0, 0.62, 0.25); ld.shadow_soft_size = 0.02
+lo = bpy.data.objects.new("TENT_CandleL", ld); C_TENT.objects.link(lo); lo.parent = CANDLE; lo.location = (0.24, 0, 0)
 # dust motes (fall in stage B when the shell lands)
 M_DUST = emis("M_Dust", (1.0, 0.8, 0.55), 1.5)
 for i in range(40):
@@ -788,15 +847,10 @@ mn, mx_ = vbb(st); st.data.transform(Matrix.Translation(Vector((-(mn.x + mx_.x) 
 mn, mx_ = vbb(st); st.data.transform(Matrix.Scale(0.70 / (mx_.z - mn.z), 4)); soften(st)
 st.location = (HX + 0.85, 0.95, 0); to_col(st, C_HOME)
 mn, mx_ = vbb(st, world=True); ST_TOP = mx_.z
-fr = imp_join(os.path.join(GLB, "frame.glb"), "HOME_PhotoFrame")
-mn, mx_ = vbb(fr); fr.data.transform(Matrix.Translation(Vector((-(mn.x + mx_.x) / 2, -(mn.y + mx_.y) / 2, -mn.z))))
-mn, mx_ = vbb(fr); fr.data.transform(Matrix.Scale(0.20 / (mx_.z - mn.z), 4)); soften(fr)
-fr.location = (HX + 0.92, 1.00, ST_TOP); fr.rotation_euler = (R_(-8), 0, R_(-25)); to_col(fr, C_HOME)
-lamp = [cyl("HL_Base", 0.07, 0.03, (0, 0, 0.015), M_IRON, verts=24), cyl("HL_Stem", 0.012, 0.36, (0, 0, 0.21), M_IRON, verts=10),
-        cyl("HL_Shade", 0.13, 0.17, (0, 0, 0.42), fabric("M_Shade", (0.95, 0.75, 0.35), scale=400), verts=32)]
-LMP = join(lamp, "HOME_Lamp"); LMP.location = (HX + 0.70, 1.10, ST_TOP); to_col(LMP, C_HOME)
+LMP = lan_src.copy(); LMP.name = "HOME_Lamp"; C_HOME.objects.link(LMP); LMP.hide_render = False
+LMP.location = (HX + 0.80, 1.00, ST_TOP + 0.42 * 0.98)
 pl = bpy.data.lights.new("HOME_LampL", 'POINT'); pl.energy = 40; pl.color = (1.0, 0.75, 0.45); pl.shadow_soft_size = 0.1
-o_ = bpy.data.objects.new("HOME_LampL", pl); C_HOME.objects.link(o_); o_.location = LMP.location + Vector((0, 0, 0.40))
+o_ = bpy.data.objects.new("HOME_LampL", pl); C_HOME.objects.link(o_); o_.location = LMP.location + Vector((0, 0, -0.20))
 
 # ================================================================== look + fast render settings
 sc.view_settings.view_transform = 'AgX'

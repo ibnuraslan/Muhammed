@@ -25,7 +25,7 @@ sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage 
 sc.render.fps, sc.render.fps_base = 60, 1.0
 sc.frame_start, sc.frame_end = 1, 2550
 cy = sc.cycles
-cy.samples = 16; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 4
+cy.samples = 12; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 8
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'

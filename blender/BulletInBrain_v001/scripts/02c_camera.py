@@ -5,13 +5,16 @@ def hp(f): return head_pt(SOL, f)
 def XL(*v): return W0 + Vector(v)                     # x-ray island local -> world (skull at rest orientation)
 def bul(f): fs(f); return BUL.matrix_world.translation.copy()
 LOGO = Vector(sc["LOGO_PT"])
+def CFL(f): fs(f); return O["TENT_CandleFlame"].matrix_world.translation.copy()
 D1H = lambda f: head_pt(D1, f); D2H = lambda f: head_pt(D2, f)
 SIDE = Vector((-0.94, 0.33, 0.0)).normalized()
 def track_cam(f):
-    b = W0 + CK - DIRN * bdist(f)
-    return b + SIDE * 0.090 + Vector((0, 0, 0.012)) - DIRN * 0.030
+    b = W0 + CK - DIRN * (0.20 - 0.45 * (0.20 - bdist(f)))         # the camera lags: the bullet visibly travels in frame
+    ang = 0.55 * min(f, 150) / 150.0                                 # and orbits round its flight line
+    SIDE_ = Matrix.Rotation(ang, 3, DIRN) @ SIDE
+    return b + SIDE_ * 0.090 + Vector((0, 0, 0.012)) - DIRN * 0.030
 def track_tgt(f):
-    b = W0 + CK - DIRN * bdist(f)
+    b = W0 + CK - DIRN * (0.20 - 0.45 * (0.20 - bdist(f)))
     return b + DIRN * 0.032 + Vector((0, 0, 0.004))
 LOD = W0 + tp[-1]
 SEGS = [
@@ -39,20 +42,20 @@ SEGS = [
     (1030, lambda: hp(1030) + P(1.35, 0.90, 0.10), lambda: hp(1030) + P(0, 0, -0.30), 26),
     (1058, lambda: hp(1058) + P(1.45, -0.35, 0.30), lambda: hp(1058) + P(0, 0, -0.25), 26),
     (1085, lambda: hp(1085) + P(0.95, -1.25, 0.55), lambda: hp(1085) + P(0, 2.6, -0.25), 24),
-    (1115, lambda: hp(1115) + P(0.30, -0.35, 1.00), lambda: P(0.0, 6.0, 1.30), 24),
-    (1140, lambda: P(0.0, 5.85, 1.60), lambda: P(0.40, 8.5, 1.40), 22),
-    (1160, lambda: P(0.05, 6.45, 1.45), lambda: LOGO.lerp(D1H(1160), 0.55), 24),
-    (1195, lambda: P(0.05, 6.70, 1.35), lambda: LOGO.lerp(D1H(1195), 0.35), 24),
-    (1250, lambda: P(0.30, 7.25, 1.45), lambda: LOGO.lerp(D1H(1250), 0.55), 24),
-    (1300, lambda: P(0.55, 8.05, 1.58), lambda: D1H(1300).lerp(FILM_C, 0.35), 26),
-    (1345, lambda: P(1.40, 8.75, 1.62), lambda: D1H(1345).lerp(D2H(1345), 0.45), 26),
-    (1420, lambda: P(1.50, 8.95, 1.62), lambda: D1H(1420).lerp(D2H(1420), 0.45), 26),
-    (1460, lambda: P(1.10, 8.70, 1.55), lambda: D1H(1460).lerp(hp(1460), 0.5), 24),
-    (1490, lambda: P(0.55, 8.60, 1.45), lambda: hp(1490), 26),
-    (1560, lambda: P(0.15, 9.15, 1.36), lambda: hp(1560), 30),
-    (1650, lambda: P(-0.20, 8.98, 1.28), lambda: hp(1650), 34),
-    (1720, lambda: P(-0.40, 8.88, 1.34), lambda: hp(1720), 38),
-    (1780, lambda: P(-0.50, 8.82, 1.25), lambda: hp(1780), 42),
+    (1115, lambda: hp(1115) + P(0.25, -0.30, 0.45), lambda: P(0.0, 6.0, 1.20), 24),
+    (1140, lambda: P(0.0, 5.85, 1.45), lambda: P(1.6, 7.6, 0.9), 22),
+    (1160, lambda: P(0.15, 6.50, 1.45), lambda: LOGO + P(0.1, 0.1, 0.1), 24),
+    (1195, lambda: P(0.20, 6.75, 1.32), lambda: LOGO.lerp(hp(1195), 0.40), 24),
+    (1250, lambda: P(0.30, 7.30, 1.40), lambda: hp(1250).lerp(CFL(1250), 0.5), 26),
+    (1310, lambda: P(0.08, 7.65, 1.38), lambda: hp(1310).lerp(CFL(1310), 0.3), 32),
+    (1365, lambda: P(0.03, 7.95, 1.33), lambda: hp(1365).lerp(CFL(1365), 0.35), 42),
+    (1415, lambda: P(-0.10, 8.20, 1.50), lambda: hp(1415).lerp(D1H(1415), 0.5), 26),
+    (1470, lambda: P(-0.13, 8.27, 1.53), lambda: hp(1470).lerp(D1H(1470), 0.5), 24),
+    (1530, lambda: P(-0.08, 8.30, 1.55), lambda: hp(1530).lerp(D1H(1530), 0.5), 24),
+    (1600, lambda: P(0.02, 8.24, 1.36), lambda: hp(1600), 30),
+    (1660, lambda: P(-0.10, 8.40, 1.30), lambda: hp(1660), 34),
+    (1720, lambda: P(-0.18, 8.50, 1.29), lambda: hp(1720), 38),
+    (1780, lambda: P(-0.22, 8.55, 1.28), lambda: hp(1780), 40),
   ],
   [  # D: x-ray island again, framed like his face -> rise over the cranium; flakes drift to the forehead
     (1781, lambda: XL(0.02, -0.45, 0.05), lambda: XL(0, 0, 0.04), 40),
@@ -73,7 +76,7 @@ FLASH = [(668, (1.0, 0.75, 0.45)), (1780, (0.75, 0.92, 1.0)), (2130, (1.0, 0.92,
 
 cam_d = bpy.data.cameras.new("CAM_Film"); CAM = bpy.data.objects.new("CAM_Film", cam_d); sc.collection.objects.link(CAM); sc.camera = CAM
 cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.004; cam_d.clip_end = 300.0
-cam_d.dof.use_dof = False
+cam_d.dof.use_dof = True
 CAM.rotation_mode = 'QUATERNION'
 seg_data = []
 for seg in SEGS:
@@ -94,7 +97,12 @@ for ks in seg_data:
         prev_q = q
         CAM.location = p; CAM.rotation_quaternion = q; cam_d.lens = fl(f)
         CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); cam_d.keyframe_insert("lens", frame=f)
+        # quality bar: shallow depth of field on the close-ups, focused on the subject every frame
+        cam_d.dof.focus_distance = max(0.05, (t - p).length)
+        cam_d.dof.aperture_fstop = 2.8 if fl(f) >= 38 else (4.0 if fl(f) >= 30 else 5.6)
+        cam_d.dof.keyframe_insert("focus_distance", frame=f); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
 set_interp(CAM, 'CONSTANT'); set_interp(cam_d, 'CONSTANT')
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 # flash card: a plane 8 mm in front of the lens, transparent except around each scene change, where a light fills the frame
 bpy.ops.mesh.primitive_plane_add(size=0.05, location=(0, 0, 0))
 FC = bpy.context.active_object; FC.name = "CAM_FlashCard"; FC.parent = CAM; FC.location = (0, 0, -0.008); FC.visible_shadow = False

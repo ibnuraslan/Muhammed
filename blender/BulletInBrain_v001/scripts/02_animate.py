@@ -57,28 +57,28 @@ YAW_N = 180.0                                    # facing +Y (north, toward the 
 P0 = Vector((0.0, -4.2, 0)); P1 = Vector((0.0, 5.0, 0))
 # stagger path: slow and swaying at first (the eye shut), then a determined stumble north
 path_keys = [(669, (0.00, -4.20)), (760, (0.08, -3.75)), (830, (-0.05, -3.30)), (930, (0.10, -1.60)),
-             (1040, (-0.05, 0.60)), (1130, (0.05, 2.75)), (1190, (0.0, 4.10))]
+             (1040, (-0.05, 0.60)), (1100, (0.05, 2.10)), (1138, (0.0, 3.30))]
 SPATH = path_fn(path_keys)
 syaw = lambda f: YAW_N + 4.0 * math.sin(f / 23.0)
 # the x-ray beats: he stands at the start of the path (never seen; the camera is on the island)
 stand(HS, CS, 1, P0, YAW_N); stand(HS, CS, 600, P0, YAW_N)
-HS.walk(SPATH, syaw, 669, 1190, stride=0.62, lean=10.0, crouch=0.05, bob=0.03)
+HS.walk(SPATH, syaw, 669, 1138, stride=0.62, lean=10.0, crouch=0.05, bob=0.03)
 # extra stagger: a lurch at 700 and 900 (spine side-lean pulses over the walk keys)
 for f in range(669, 1191, 4):
     lurch = 6.0 * math.exp(-((f - 712) / 18.0) ** 2) - 5.0 * math.exp(-((f - 905) / 16.0) ** 2)
     if abs(lurch) > 0.3:
         key_spine(CS, f, flex=10.0, side=lurch, twist=0.0)
 # head: down and dazed at first, then up and searching
-for f, yaw, pitch in ((669, 8, 22), (720, -10, 14), (780, 4, 10), (830, 0, 4), (900, -12, 2), (960, 10, 0), (1020, -6, 2), (1100, 4, 0), (1190, 0, 4)):
+for f, yaw, pitch in ((669, 8, 22), (720, -10, 14), (780, 4, 10), (830, 0, 4), (900, -12, 2), (960, 10, 0), (1020, -6, 2), (1100, 4, 0), (1138, 0, 4)):
     key_head(CS, f, yaw, pitch)
 # the lost right eye: shut the whole film; the swollen left eye: sagging shut, then held open by his finger
 lid(SOL, "R", 1, 1.0); lid(SOL, "R", END, 1.0)
-for f, u in ((1, 0.0), (669, 0.55), (700, 0.75), (740, 0.92), (790, 0.92), (812, 0.80), (826, 0.20), (1150, 0.20), (1160, 0.55),
+for f, u in ((1, 0.0), (669, 0.55), (700, 0.75), (740, 0.92), (790, 0.92), (812, 0.80), (826, 0.03), (1136, 0.03), (1146, 0.55),
              (1200, 0.45), (1700, 0.40), (1760, 0.30), (2131, 0.25), (END, 0.25)):
     lid(SOL, "L", f, u)
 # face: pain/strain while walking (brows down, squint), relief later
 for f, sm, jw, br, sq in ((669, -0.3, 0.25, -0.6, 0.6), (760, -0.4, 0.35, -0.8, 0.7), (830, -0.2, 0.2, -0.5, 0.4),
-                          (1000, -0.3, 0.3, -0.6, 0.4), (1150, -0.2, 0.15, -0.4, 0.3)):
+                          (1000, -0.3, 0.3, -0.6, 0.4), (1136, -0.2, 0.15, -0.4, 0.3)):
     key_face(SOL, f, smile=sm, jaw=jw, brow=br, squint=sq)
 # arms: right arm swings / reaches blindly forward early; left hand comes up to hold the eye open (819 on)
 def eye_target(f):
@@ -86,7 +86,7 @@ def eye_target(f):
     fs(f)
     e = Wh(SOL, "eye.L"); hd = Wh(SOL, "head"); fw = (e - hd); fw.z = 0; fw.normalize()
     left = Vector((-fw.y, fw.x, 0))                        # the rig's left
-    o_ = e + fw * 0.12 + Vector((0, 0, 0.0095)) - left * 0.006
+    o_ = e + fw * 0.12 + Vector((0, 0, 0.0080)) - left * 0.006
     b_ = world_bvh(O["Sol.body"]); h_ = b_.ray_cast(o_, -fw, 0.2)
     T = h_[0] if h_[0] is not None else e + fw * 0.017 + Vector((0, 0, 0.0105))
     return T, fw, left
@@ -112,10 +112,10 @@ def key_eye_hand(f, amount=1.0):
     e, a_ = key_prop_hand(CS, "L", f, Kw, R_PRESS_L, pose="point", pole=sh + left * 0.35 + Vector((0, 0, -0.45)) + fw * 0.35)
     e2 = fix_tip(CS, "L", f, T + X * 0.006 + Z * 0.008)
     EYE_HOLD.append((f, round(e2 * 1000, 1), round(a_, 1)))
-walk_arms(CS, SPATH, 669, 1190, stride=0.62, sides="R", amp=0.12, step=4)
+walk_arms(CS, SPATH, 669, 1138, stride=0.62, sides="R", amp=0.12, step=4)
 for f in range(669, 776, 6):
     hang_hand(CS, "L", f, swing=0.10 + 0.06 * math.sin(f / 9.0), out=0.06, lift=0.10, bend=0.25, pose="open_alarm")
-for f in list(range(826, 1152, 3)) + [1152]:
+for f in list(range(826, 1137, 3)) + [1138]:
     key_eye_hand(f)
 # the hand rises from the reach to the eye (776-826): two in-betweens
 for f, u in ((790, 0.35), (806, 0.7)):
@@ -128,7 +128,7 @@ for f, u in ((790, 0.35), (806, 0.7)):
 log("eye-hold contact error mm/deg (max)", max(x[1] for x in EYE_HOLD), max(x[2] for x in EYE_HOLD), "frames", len(EYE_HOLD))
 # ---- hidden relocation (1196): he sits on the seat crate in the tent (the camera looks at the lightbox, away)
 SEAT_XY = Vector(sc["SEAT_XY"]); SEAT_TOP = sc["SEAT_TOP"]
-SYAW = 132.0
+SYAW = 36.9
 TROUS = O["Sol.uniform"]
 def seat_pose(f, flex=8.0, side=0.0):
     z = seat_snap(HS, CS, f, (SEAT_XY.x, SEAT_XY.y, 0.60), SYAW, TROUS, SEAT_TOP, SEAT_XY, r=0.14, flex=flex)
@@ -147,16 +147,16 @@ def thigh_hands(f, rig=SOL, ctrl=CS):
         fd = (kn - hp); fd.z = 0; fd.normalize()
         surface_hand(ctrl, s, f, P, fd, pose="relaxed", pole=Wh(rig, "upperarm01." + s) + Vector((0, 0, -0.25)) + (Vector((-fd.y, fd.x, 0)) * (0.3 if s == "L" else -0.3)), skin=0.018)
 cut(SOL, 1195) if False else None
-for f in (1196, 1300, 1420, 1560, 1700, 1790):
+for f in (1142, 1300, 1420, 1560, 1700, 1790):
     seat_pose(f, flex=8.0 + 3.0 * math.sin(f / 40.0))
 # breathing on the seated holds
-for f in range(1196, 1790, 30):
+for f in range(1142, 1790, 30):
     key_spine(CS, f, flex=8.0 + 1.5 * math.sin(2 * math.pi * f / 200.0))
-for f in (1196, 1300, 1420, 1560, 1700, 1790):
+for f in (1142, 1300, 1420, 1560, 1700, 1790):
     thigh_hands(f)
 # head: looks up at the doctors, flinches at the blast, then exhales, looks to the lantern, nods
-for f, tgt in ((1196, (1.0, 9.4, 1.6)), (1300, (1.2, 9.5, 1.65)), (1440, (1.0, 9.3, 1.6)), (1470, (0.6, 9.0, 1.2)),
-               (1520, (0.9, 9.4, 1.65)), (1640, (0.8, 9.2, 1.6)), (1700, (0.3, 8.9, 1.62)), (1760, (0.3, 9.0, 1.5)), (1790, (0.6, 8.9, 1.45))):
+for f, tgt in ((1196, (0.34, 8.98, 1.6)), (1300, (-0.25, 8.75, 1.28)), (1440, (-0.86, 8.08, 1.7)), (1470, (-0.2, 8.4, 1.0)),
+               (1520, (0.34, 8.98, 1.6)), (1640, (0.05, 8.3, 1.35)), (1700, (0.10, 7.9, 1.75)), (1760, (0.05, 8.2, 1.45)), (1790, (0.02, 8.3, 1.32))):
     look_at(CS, f, Vector(tgt))
 for f, sm, jw, br, sq in ((1196, -0.1, 0.1, -0.3, 0.2), (1420, -0.2, 0.2, -0.5, 0.2), (1470, -0.3, 0.4, -0.8, 0.5),
                           (1560, -0.2, 0.1, -0.4, 0.2), (1660, 0.0, 0.25, 0.1, 0.0), (1720, 0.35, 0.0, 0.3, 0.1), (1790, 0.4, 0.0, 0.3, 0.1)):
@@ -182,9 +182,9 @@ def arm_pose(f, flex=-4.0):
 for f in (1800, 1950, 2131, 2250, 2330, 2450, END):
     arm_pose(f, flex=-2.0 + 2.0 * math.sin(f / 50.0))
 cut(SOL, 1799)
-cut(SOL, 1195)
-for f in range(1800, END + 1, 30):
-    key_spine(CS, f, flex=2.0 + 1.5 * math.sin(2 * math.pi * f / 220.0))
+cut(SOL, 1141)
+for f in range(1800, END + 1, 20):
+    key_spine(CS, f, flex=2.0 + 3.0 * math.sin(2 * math.pi * f / 160.0), side=2.5 * math.sin(2 * math.pi * f / 230.0))
 # old man's head: looks at the window, then down, then up to the camera with the touch; slow nod
 for f, yaw, pitch in ((2131, 28, 2), (2165, 30, 12), (2200, -15, 6), (2235, -22, 14), (2270, 8, -4), (2300, 25, 4), (2330, 0, -2), (2400, 2, -4), (2470, 0, 4), (2510, 0, -2), (END, 0, 0)):
     key_head(CS, f, yaw, pitch)
@@ -205,10 +205,10 @@ fs(2400); log('scar world', tuple(round(x,3) for x in scar_pt(2400)), 'head', tu
 def key_touch(f, off=Vector((0, 0, 0))):
     fs(f)
     T = scar_pt(f) + off; fw = facing(SOL, f); right = Vector((fw.y, -fw.x, 0)); up = Vector((0, 0, 1))
-    X = (up * 0.88 - right * 0.40 - fw * 0.10).normalized()     # finger up from below-right, pad on the scar
-    Z = (fw * 0.95 + up * 0.20).normalized()
+    X = (-up * 0.75 - right * 0.45 + fw * 0.10).normalized()    # finger down onto the scar from above-right, the palm clear of the face
+    Z = (fw * 0.90 + up * 0.35).normalized()
     sh = Wh(SOL, "upperarm01.R")
-    e, a_ = key_prop_hand(CS, "R", f, KM(T, X, Z), R_PRESS_R, pose="point", pole=sh + right * 0.35 + Vector((0, 0, -0.45)) + fw * 0.35)
+    e, a_ = key_prop_hand(CS, "R", f, KM(T, X, Z), R_PRESS_R, pose="point", pole=sh + right * 0.50 + Vector((0, 0, 0.10)) + fw * 0.25)
     e2 = fix_tip(CS, "R", f, T + X * 0.006 + Z * 0.008)
     TOUCH.append((f, round(e2 * 1000, 1), round(a_, 1)))
 # in-between rise (2330 on the thigh -> 2365 at the scar)
@@ -239,6 +239,7 @@ UNI, OLDC = O["Sol.uniform"], O.get("Sol.oldclothes")
 vis(UNI, 1, True); vis(UNI, 1790, False)
 if OLDC: vis(OLDC, 1, False); vis(OLDC, 1790, True)
 vis(SCAR, 1, False); vis(SCAR, 1790, True)
+vis(O["Sol.kepi"], 1, True); vis(O["Sol.kepi"], 1790, False)
 gnode = [n for n in O["Sol.body"].data.materials[0].node_tree.nodes if n.type == 'GROUP'][0]; gt = gnode.node_tree
 ba = gt.nodes["BRUISE_AMT"]
 for f, v in ((1, 0.85), (1789, 0.85), (1790, 0.30), (END, 0.30)):
@@ -280,57 +281,64 @@ for f, v in ((1, 0.0), (1789, 0.0), (1790, 0.3), (2131, 0.35), (2300, 1.0), (END
     sag.value = v; sag.keyframe_insert("value", frame=f)
 log("soldier done")
 
-# ================================================================== DOCTORS (in the tent 1144-1790)
-LB = O["TENT_Lightbox"]; LB.rotation_euler = (0, 0, math.radians(-20)); bpy.context.view_layer.update()
-FILM = O["TENT_XrayFilm"]
-def film_pt(dx=0.0, dz=0.0):
-    fs(1200); M = FILM.matrix_world; return M @ Vector((0, dx, dz))
-FILM_N = -(LB.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized()
-FILM_C = film_pt()
-log("film centre", tuple(round(x, 3) for x in FILM_C), "normal", tuple(round(x, 3) for x in FILM_N))
-FN2 = Vector((FILM_N.x, FILM_N.y, 0)).normalized()
-side_ = Vector((-FN2.y, FN2.x, 0))
-D1P = FILM_C + FN2 * 0.95 + side_ * 0.42; D1P.z = 0.03
-D2P = FILM_C + FN2 * 1.00 - side_ * 0.45; D2P.z = 0.03
+# ================================================================== DOCTORS (in the tent 1144-1790): a candle exam, no x-ray (1860s)
+fwS = yaw_dir(SYAW); lfS = Vector((-fwS.y, fwS.x, 0))
+D1P = Vector((SEAT_XY.x, SEAT_XY.y, 0)) + fwS * 0.55 + lfS * 0.70; D1P.z = 0.03
+D2P = Vector((SEAT_XY.x, SEAT_XY.y, 0)) + fwS * 0.55 - lfS * 0.80; D2P.z = 0.03
+KITP = O["TENT_Kit"].location.copy() + Vector((0, 0, 1.0))
 def yaw_to(p, t):
     d = Vector(t) - Vector(p); return math.degrees(math.atan2(d.x, -d.y))
+SEAT_HEAD = Vector((SEAT_XY.x, SEAT_XY.y, 1.25))
 for ctrl, H, P in ((C1, H1, D1P), (C2, H2, D2P)):
-    yw = yaw_to(P, FILM_C)
-    idle_stand(H, ctrl, 1, END, P, yw, flex=4.0, step=24, seed=hash(ctrl.o.name) % 7)
+    yw = yaw_to(P, SEAT_HEAD)
+    idle_stand(H, ctrl, 1, END, P, yw, flex=6.0, step=24, seed=hash(ctrl.o.name) % 7)
     for s in "LR":
         for f in range(1, END + 1, 40):
             hang_hand(ctrl, s, f, swing=0.02 * math.sin(f / 31.0), bend=0.15)
-# doctor 1 points at the bullet on the film (1180-1300), no contact (finger 9 cm off the film)
-BUL_ON_FILM = film_pt(-0.05, 0.10)
-for f, u in ((1176, 0.0), (1200, 1.0), (1290, 1.0), (1320, 0.0)):
-    if u <= 0.0:
-        hang_hand(C1, "R", f, bend=0.15)
+# doctor 1 holds a brass chamberstick in his left hand (wrap grip on the stem, Child Of the wrist): raised beside
+# the soldier's face to look at the wound (1190-1430), lowered to his chest for the verdict
+CANDLE = O["TENT_Candle"]
+R_CANDLE = wrap_rel(D1, "L", handle_local=Vector((0.05, 0, 0))); clear_keys_at(D1, CAL)
+cc = CANDLE.constraints.new('CHILD_OF'); cc.target = D1; cc.subtarget = "wrist.L"; cc.inverse_matrix = Matrix.Identity(4)
+loc_, q_, s_ = R_CANDLE.decompose(); CANDLE.rotation_mode = 'QUATERNION'; CANDLE.location = loc_; CANDLE.rotation_quaternion = q_; CANDLE.scale = s_
+fs(1200); SH0 = head_pt(SOL, 1300)
+D1F = (SEAT_HEAD - D1P); D1F.z = 0; D1F.normalize()
+def candle_world(f, high):
+    if high:
+        p = SH0 + fwS * 0.20 + lfS * 0.14 + Vector((0, 0, 0.03 * math.sin(f / 23.0))) + lfS * 0.02 * math.sin(f / 17.0)
     else:
-        T = BUL_ON_FILM + FILM_N * 0.09
-        fs(f); sh = Wh(D1, "upperarm01.R")
-        d = (T - sh); d.normalize()
-        apply_pose(D1, "R", "point", f)
-        H1.key_hand("R", f, T - d * 0.17, d, Vector((0, 0, -1)), pole=sh + Vector((0, 0, -0.45)) + Vector((-d.y, d.x, 0)) * -0.3)
-# heads: at the film, at each other (shake), at the soldier (shake), flinch at the blast
-SEAT_HEAD = Vector((SEAT_XY.x, SEAT_XY.y, 1.25))
+        fs(f); p = Wh(D1, "spine03") + D1F * 0.30 + Vector((0, 0, 0.02)) - Vector((-D1F.y, D1F.x, 0)) * -0.12
+    z_ = (D1P - p); z_.z = 0; z_.normalize()
+    return KM(p - Vector((0, 0, 0.215)), (0, 0, 1), z_)      # the object origin is the dish; the flame 21.5 cm above
+CGRIP = []
+for f in list(range(1150, 1191, 10)) + list(range(1200, 1431, 6)) + list(range(1446, 1801, 20)):
+    high = 1200 <= f <= 1430
+    e, a_ = key_prop_hand(C1, "L", f, candle_world(f, high), R_CANDLE, pose="wrap_grip", pole=Wh(D1, "upperarm01.L") + Vector((0, 0, -0.45)) + D1F * -0.2)
+    CGRIP.append((f, round(e * 1000, 1), round(a_, 1)))
+log("candle grip error mm/deg (max)", max(x[1] for x in CGRIP), max(x[2] for x in CGRIP))
+for o in (CANDLE, O["TENT_CandleFlame"]):
+    vis(o, 1, False); vis(o, 1140, True); vis(o, 1800, False)
+cl = O["TENT_CandleL"].data
+for f, e in ((1, 0.0), (1139, 0.0), (1140, 6.0), (1799, 6.0), (1800, 0.0)):
+    cl.energy = e; cl.keyframe_insert("energy", frame=f)
+# heads: doctor 1 studies the wound by candlelight then shakes his head; doctor 2 looks at the kit, at doctor 1, shakes his head
 def shake(ctrl, rig, f0, f1, target, amp=14, per=22):
     for f in range(f0, f1 + 1, 6):
         look_at(ctrl, f, target, base=(amp * math.sin(2 * math.pi * (f - f0) / per), 0.0))
-for ctrl, rig, other in ((C1, D1, D2), (C2, D2, D1)):
-    for f in (1150, 1200, 1280):
-        look_at(ctrl, f, FILM_C)
-    fs(1300); oh = head_pt(other, 1300)
-    look_at(ctrl, 1310, oh)
-    shake(ctrl, rig, 1316, 1400, oh, amp=12)
-    look_at(ctrl, 1420, SEAT_HEAD)
-    shake(ctrl, rig, 1500, 1600, SEAT_HEAD, amp=10, per=26)
-    look_at(ctrl, 1640, SEAT_HEAD); look_at(ctrl, 1790, SEAT_HEAD)
+fs(1300); EYE_S = (Wh(SOL, "eye.L") + Wh(SOL, "eye.R")) / 2
+for f in (1150, 1200, 1300, 1420): look_at(C1, f, EYE_S)
+for f in (1150, 1250): look_at(C2, f, KITP)
+fs(1300); h1 = head_pt(D1, 1300); h2 = head_pt(D2, 1300)
+look_at(C2, 1300, h1); shake(C2, D2, 1316, 1400, h1, amp=12)
+look_at(C1, 1440, h2); shake(C1, D1, 1450, 1500, h2, amp=10)
+look_at(C2, 1430, SEAT_HEAD)
+shake(C1, D1, 1510, 1610, SEAT_HEAD, amp=10, per=26); shake(C2, D2, 1520, 1620, SEAT_HEAD, amp=9, per=28)
+for c_ in (C1, C2): look_at(c_, 1660, SEAT_HEAD); look_at(c_, 1790, SEAT_HEAD)
 for rig, ctrl in ((D1, C1), (D2, C2)):
     for f, sm, jw, br, sq in ((1150, 0.0, 0.05, -0.4, 0.2), (1320, -0.2, 0.15, -0.6, 0.2), (1460, 0.0, 0.3, 0.5, 0.0), (1520, -0.2, 0.1, -0.5, 0.2), (1790, -0.1, 0.05, -0.3, 0.1)):
         key_face(rig, f, smile=sm, jaw=jw, brow=br, squint=sq)
     blinks(rig, [1230 + (7 if rig is D2 else 0), 1380, 1540, 1700])
-    rig_vis = [o for o in [rig] + list(rig.children)]
-    for o in rig_vis:
+    for o in [rig] + list(rig.children):
         vis(o, 1, False); vis(o, 1140, True); vis(o, 1800, False)
 # the shell outside (1460): lanterns swing, dust falls, canvas shudders, everyone flinches
 for i, piv in enumerate((O["TENT_LanternPivot0"], O["TENT_LanternPivot1"])):
@@ -358,7 +366,7 @@ CK = Vector(sc["XR_CHEEK"]); LODGE = Vector(sc["XR_LODGE"]); CUTZ = sc["XR_CUTZ"
 def XW(local): return XRR.matrix_world @ Vector(local)
 DIRN = Vector((0.30, 1.0, 0.10)).normalized()
 def bdist(f):
-    if f <= 140: return 0.13 - 0.05 * (f - 1) / 139.0
+    if f <= 140: return 0.20 - 0.12 * (f - 1) / 139.0
     if f <= 168: return 0.08 * (1 - (f - 140) / 28.0) ** 1.4
     return 0.0
 def bullet_rot(d, spin):
@@ -399,10 +407,10 @@ for i, o in enumerate(sorted([o for o in O if o.name.startswith("XR_Chip")], key
 # the right eyeball is punched out of the orbit (344-470) and tumbles down out of frame
 ER = O["XR_EyeR"]; e0 = ER.location.copy(); ER.rotation_mode = 'XYZ'
 for f, p, r in ((1, e0, (0, 0, 0)), (340, e0, (0, 0, 0)), (352, e0 + Vector((-0.004, -0.030, 0.004)), (0.2, 0, 0.1)),
-                (372, e0 + Vector((-0.020, -0.085, 0.000)), (0.9, 0.2, 0.5)), (410, e0 + Vector((-0.040, -0.140, -0.060)), (2.2, 0.5, 1.2)),
-                (450, e0 + Vector((-0.055, -0.175, -0.190)), (3.6, 0.9, 1.9)), (480, e0 + Vector((-0.065, -0.195, -0.330)), (4.6, 1.2, 2.4))):
+                (364, e0 + Vector((-0.020, -0.085, 0.004)), (1.4, 0.3, 0.7)), (384, e0 + Vector((-0.045, -0.150, -0.060)), (3.4, 0.8, 1.8)),
+                (404, e0 + Vector((-0.060, -0.190, -0.200)), (5.6, 1.3, 2.9)), (424, e0 + Vector((-0.070, -0.210, -0.420)), (7.8, 1.8, 3.9))):
     ER.location = p; ER.rotation_euler = r; ER.keyframe_insert("location", frame=f); ER.keyframe_insert("rotation_euler", frame=f)
-vis(ER, 1, True); vis(ER, 520, False); vis(ER, 1781, False)
+vis(ER, 1, True); vis(ER, 430, False); vis(ER, 1781, False)
 # the bullet resurfaces in the brain's cut face and ploughs to the lodge point (540-600); the red channel follows it
 TRK = O["XR_Track"]
 for f, v in ((1, 0.0), (536, 0.0), (600, 1.0)):
@@ -424,7 +432,8 @@ for f in range(538, 603, 2):
     u = smoothstep((f - 538) / 62.0) if f < 600 else 1.0
     p, d = track_at(u)
     d3 = (d + Vector((0, 0, -0.45))).normalized()
-    BUL.location = W0 + p + Vector((0, 0, -0.0035)); BUL.rotation_euler = bullet_rot(d3, 0.0)
+    rise = -0.022 * (1 - smoothstep((f - 538) / 16.0))          # it surfaces out of the cut face, never pops in
+    BUL.location = W0 + p + Vector((0, 0, -0.0035 + rise)); BUL.rotation_euler = bullet_rot(d3, 0.0)
     BUL.keyframe_insert("location", frame=f); BUL.keyframe_insert("rotation_euler", frame=f)
 BUL_LODGE_W = W0 + tp[-1] + Vector((0, 0, -0.0035))
 # the brain jolts as it stops
