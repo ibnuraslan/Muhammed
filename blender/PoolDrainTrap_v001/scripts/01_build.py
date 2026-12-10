@@ -87,7 +87,7 @@ M_COPE = mat("M_Coping", (0.92, 0.90, 0.85), rough=0.45)
 M_GRATE = mat("M_Grate", (0.92, 0.94, 0.96), rough=0.35)
 M_PIPE = mat("M_Pipe", (0.30, 0.40, 0.48), rough=0.45)
 M_DARK = mat("M_PipeDeep", (0.08, 0.14, 0.20), rough=0.8)
-M_STUCCO = mat("M_Stucco", (0.96, 0.86, 0.66), rough=0.8)
+M_STUCCO = mat("M_Stucco", (0.10, 0.52, 0.60), rough=0.8)
 M_WHITE = mat("M_White", (0.94, 0.95, 0.96), rough=0.45)
 M_TERRA = mat("M_Terracotta", (0.80, 0.30, 0.12), rough=0.6)
 M_WOOD = mat("M_Wood", (0.55, 0.28, 0.10), rough=0.55)
@@ -119,7 +119,7 @@ cy.samples = 24; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 8; cy.u
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 6; cy.transparent_max_bounces = 12
 cy.caustics_reflective = False; cy.caustics_refractive = False
-sc.render.use_persistent_data = True
+sc.render.use_persistent_data = False   # Persistent Data ignored animated visibility (a hidden logo still rendered), so it stays off
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 2
 
 # ================================================================== the lazy river
@@ -203,6 +203,11 @@ for fc in (WDRIFT.animation_data.action.layers[0].strips[0].channelbags[0].fcurv
     for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 M_WATER = mat("M_Water", (0.55, 0.92, 1.0), rough=0.02)
 pw = M_WATER.node_tree.nodes["Principled BSDF"]; pw.inputs["Transmission Weight"].default_value = 1.0; pw.inputs["IOR"].default_value = 1.33
+ntw = M_WATER.node_tree; outw = ntw.nodes["Material Output"]; geo = ntw.nodes.new("ShaderNodeNewGeometry")
+trw = ntw.nodes.new("ShaderNodeBsdfTransparent"); trw.inputs["Color"].default_value = (0.80, 0.95, 1.0, 1)
+mxw = ntw.nodes.new("ShaderNodeMixShader")
+ntw.links.new(geo.outputs["Backfacing"], mxw.inputs["Fac"]); ntw.links.new(pw.outputs["BSDF"], mxw.inputs[1]); ntw.links.new(trw.outputs["BSDF"], mxw.inputs[2])
+ntw.links.new(mxw.outputs["Shader"], outw.inputs["Surface"])
 WATER.data.materials.append(M_WATER); WATER.visible_shadow = False; to_col(WATER, C_POOL)
 # underwater light shafts: slanted additive cards with a soft gradient (fake volumetrics, no render cost)
 M_SHAFT = bpy.data.materials.new("M_Shaft"); M_SHAFT.use_nodes = True; nts = M_SHAFT.node_tree
@@ -227,8 +232,7 @@ for i in range(0):   # light-shaft cards removed after review (read as flat pane
     sh_.data.materials.append(M_SHAFT); sh_.visible_shadow = False; sh_.visible_diffuse = False; sh_.visible_glossy = False
     sh_.visible_transmission = False; to_col(sh_, C_POOL)
 # pool ladder at the south wall
-LAD = imp(os.path.join(GLB, "ladder.glb"), "PoolLadder", target_dim=1.7, axis=2)
-LAD.location = (-3.0, -HW - 0.05, FZ + 0.05); LAD.rotation_euler = (0, 0, math.radians(90)); to_col(LAD, C_POOL); soften(LAD)
+# (the pool ladder was removed after review: its white side read as a blank panel underwater)
 
 # ================================================================== resort dressing
 def place(o, loc, rot_z=0.0, c=C_POOL):
@@ -336,7 +340,7 @@ for m_ in CLOCK.data.materials:
     if m_ and "Glass" in m_.name:
         p_ = m_.node_tree.nodes.get("Principled BSDF"); p_.inputs["Alpha"].default_value = 0.0
 CLOCK.rotation_euler = (0, 0, math.radians(180))
-CLOCK.location = (-1.0, -6.46, 1.8); to_col(CLOCK, C_POOL)
+CLOCK.location = (-1.0, -6.46, 2.42); to_col(CLOCK, C_POOL)
 bpy.context.view_layer.update()
 cc = sum((CLOCK.matrix_world @ Vector(c) for c in CLOCK.bound_box), Vector()) / 8
 sc["CLOCK_C"] = tuple(cc)
@@ -580,7 +584,7 @@ def flow_group():
     ri = N.new("GeometryNodeRealizeInstances"); L.new(iop.outputs[0], ri.inputs[0]); L.new(ri.outputs[0], go.inputs[0])
     return g
 FLG = flow_group()
-M_FLOW = mat("M_Flow", (0.8, 1.0, 1.0), rough=0.2, emit=((0.75, 0.97, 1.0), 1.2))
+M_FLOW = mat("M_Flow", (0.8, 1.0, 1.0), rough=0.2, emit=((0.75, 0.97, 1.0), 0.7))
 me = bpy.data.meshes.new("FlowLines"); FLOW = bpy.data.objects.new("FlowLines", me); C_FX.objects.link(FLOW)
 FLOW.location = (0, 0, FZ + 0.01); md = FLOW.modifiers.new("flow", 'NODES'); md.node_group = FLG
 FLOW.data.materials.append(M_FLOW)

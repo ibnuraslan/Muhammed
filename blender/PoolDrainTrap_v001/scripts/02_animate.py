@@ -187,7 +187,7 @@ def ring_pose(f, lean=6.0, look=0.0, kick=0.0, hands="ring", laugh=0.0, head_yaw
     if hands:     # treading water: both hands scull in front of the chest, under the surface (no contacts)
         for s, sg in (("L", 1), ("R", -1)):
             w = math.sin(f / 7.0 + (0 if s == "L" else 1.3))
-            hand_body(HB, s, f, Rw, (sg * (0.20 + 0.08 * w), -0.24, -0.20), (sg * 0.3, -1, -0.15), (0, 0, -1), pose="relaxed", pole_loc=(0.1, 0.4, -0.3))
+            hand_body(HB, s, f, Rw, (sg * (0.13 + 0.05 * w), -0.30, -0.10), (sg * 0.2, -1, 0.1), (0, 0, -1), pose="relaxed", pole_loc=(0.15, 0.4, -0.35))
     return pos, Rw
 
 # ================================================================== the goggles: worn on the forehead, then free
@@ -282,7 +282,7 @@ burst(1, (0.02, 0.0, FZ + 0.02), count=60, spread=0.10, rise=0.7, life=1.5, size
 mb = burst(4, mouth(BOY, 4), count=45, spread=0.03, rise=0.55, life=1.4, size=0.011, delay=0.9,
            ages=[(3, -0.01), (4, 0.0), (96, 1.53), (126, -0.2), (127, -0.2)])
 burst(40, mouth(BOY, 40), count=25, spread=0.03, rise=0.6, life=1.0, size=0.010, delay=0.3)
-flow_key(1, 0.8); flow_key(96, 0.8); flow_key(118, 0.0)
+flow_key(1, 0.55); flow_key(96, 0.55); flow_key(118, 0.0)
 
 # ---------------------------------------------------------------- B2: the lazy river, laughing in the ring; the dunk; the goggles
 b0, b1 = BEAT["B2"]
@@ -442,7 +442,7 @@ for f in range(YANK, 1190, 6):
 burst(YANK, (0.02, 0.0, FZ + 0.02), count=70, spread=0.12, rise=0.7, life=1.5, size=0.014, delay=0.3)
 for f0_ in (1030, 1080, 1130):
     burst(f0_, mouth(BOY, f0_), count=22, spread=0.03, rise=0.6, life=1.1, size=0.010, delay=0.35)
-flow_key(1000, 0.0); flow_key(YANK, 0.8); flow_key(1940, 0.8); flow_key(1952, 0.0)
+flow_key(1000, 0.0); flow_key(YANK, 0.55); flow_key(1940, 0.55); flow_key(1952, 0.0)
 
 # ---------------------------------------------------------------- B6: the adults plunge in, crouch and lift him under the arms and at the waist; he blacks out
 b0, b1 = BEAT["B6"]
@@ -515,7 +515,7 @@ for H_, base, yaw, fz, nm in ((HD, DPOS, DYAW, 1196, "Dad"), (HG, GPOS, GYAW, 12
         rig = H_.r.o
         for s, sg in (("L", 1), ("R", -1)):
             fs(f); sh = Wh(rig, "upperarm01." + s); fw = yaw_dir(yaw); lat = Vector((-fw.y, fw.x, 0)) * sg
-            hand_world(H_, s, f, sh + lat * 0.12 + fw * 0.30 + Vector((0, 0, -0.15)), fw, -lat, pose="relaxed", pole=sh + lat * 0.4 - fw * 0.2)
+            hand_world(H_, s, f, sh + lat * 0.16 + fw * 0.08 + Vector((0, 0, -0.42)), Vector((0, 0, -1)) + fw * 0.3, -lat, pose="relaxed", pole=sh + lat * 0.3 - fw * 0.4)
     burst(fz + 8, (base.x, base.y, WZ + 0.02), count=60, spread=0.25, rise=2.4, gravity=9.0, life=0.6, size=0.012, delay=0.1, spray=True)
     burst(fz + 12, (base.x, base.y, WZ - 0.4), count=140, spread=0.30, rise=0.8, life=1.6, size=0.014, delay=0.5)
 REL = {}; SEGB = {}
@@ -533,7 +533,7 @@ HEAVE = []
 for k, (fa, fb) in enumerate(((1270, 1305), (1325, 1360), (1380, 1415), (1435, 1470), (1495, 1530), (1555, 1590))):
     HEAVE += [(fa, 0.0), ((fa + fb) // 2, 0.11 - 0.01 * k), (fb, 0.02)]
 heave = pchip([(GRAB, 0.0)] + HEAVE + [(1640, 0.0)])
-KO0, KO1 = 1570, 1615
+KO0, KO1 = 1582, 1615
 def boy_arms_follow(f):
     trap_arms_up(f, u=1.0 if f <= KO0 else 0.85, pose="relaxed" if f > KO0 else "open_alarm", wave=(0 if f > KO0 else math.sin(f / 5.0)))
 def adults_heave(f, h, extra_up=0.0, stand=0.0):
@@ -545,10 +545,10 @@ for f in range(GRAB, 1641, 4):
     trap_pose(f, lift=BASE_UP * smoothstep((f - GRAB + 20) / 20.0) + h, lean=8, look=-35 + 15 * ko, arms_up=1.0, twist=0)
     boy_arms_follow(f); adults_heave(f, h); follow_hands(f)
     if f < KO0: key_face(BOY, f, jaw=0.55, brow=1.0)
-    else: key_face(BOY, f, jaw=0.15, brow=0.2 * (1 - ko))
+    else: key_face(BOY, f, jaw=0.04, brow=0.0)
     key_face(DAD, f, jaw=0.05, brow=-0.8, squint=0.7)
     key_face(GUARD, f, jaw=0.05, brow=-0.7, squint=0.6)
-eyes_closed(BOY, KO0, 2400, ramp=40, deg=40)
+eyes_closed(BOY, KO0, 2400, ramp=30, deg=40)
 for f0_ in (1290, 1370, 1450, 1525):
     burst(f0_, mouth(BOY, f0_), count=18, spread=0.03, rise=0.5, life=1.2, size=0.010, delay=0.4)
 for f0_ in (1310, 1420, 1540, 1760, 1880):
@@ -632,14 +632,14 @@ key_face(BOY, TP2, jaw=0.08, brow=0.0); key_face(BOY, 2340, jaw=0.08, brow=0.0)
 # ---- the oxygen mask: a clear green dome over nose and mouth, its rim shrink-wrapped 3 mm off the face, an elastic strap
 def oxygen_mask():
     fs(CAL2); e, fw, up = face_axes(BOY, CAL2); lat = fw.cross(up).normalized()
-    C = e - up * 0.062 + fw * 0.012
+    C = e - up * 0.072 + fw * 0.010
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0, location=(0, 0, 0))
     mk = bpy.context.active_object; mk.name = "OxygenMask"
     bm = bmesh.new(); bm.from_mesh(mk.data)
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -0.05], context='VERTS')
     bm.to_mesh(mk.data); bm.free()
     R3 = Matrix((lat, fw, up)).transposed()
-    mk.data.transform(Matrix.Diagonal((0.042, 0.050, 0.056, 1.0)))
+    mk.data.transform(Matrix.Diagonal((0.036, 0.044, 0.046, 1.0)))
     mk.data.transform(R3.to_4x4()); mk.data.transform(Matrix.Translation(C))
     vg = mk.vertex_groups.new(name="rim")
     rim = [v.index for v in mk.data.vertices if (v.co - C).dot(fw) < 0.012]
@@ -733,10 +733,10 @@ def fam_path(dx, y0=7.2, y1=3.3):  # (dx: Mom -0.50, Dad +0.55)
 bpath, mpath2, dpath2 = fam_path(0.0, y0=7.6, y1=3.0), fam_path(-0.50, y0=7.6, y1=3.0), fam_path(0.55, y0=7.75, y1=3.15)
 for H_, C_, pth, rig in ((HB, CB, bpath, BOY), (HMo, CMo, mpath2, MOM), (HD, CD, dpath2, DAD)):
     H_.walk(pth, lambda f: 0.0, WALK0, WALK1, stride=0.55 if rig is BOY else 0.65, lift=0.06, lean=4)
-    walk_arms(C_, pth, WALK0, WALK1, stride=0.55 if rig is BOY else 0.65, amp=0.10)
+    walk_arms(C_, pth, WALK0, WALK1, stride=0.55 if rig is BOY else 0.65, amp=0.17)
     cut(rig, WALK0 - 1)
 for f in range(WALK0, END + 1, 15):
-    key_face(BOY, f, smile=0.9, jaw=0.12, brow=0.4)
+    key_face(BOY, f, smile=1.0, jaw=0.04, brow=0.5, squint=0.3)
     key_face(MOM, f, smile=0.8, jaw=0.08, brow=0.3)
     key_face(DAD, f, smile=0.75, jaw=0.05, brow=0.3)
 for f in range(WALK0, END + 1, 20):
@@ -753,7 +753,7 @@ for rig in (BOY, DAD, GUARD, MEDIC, MOM):
         for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'
 apply_cuts()
 # the kiosk logo never shows in the tragic beats (client rule): hidden from 1900 (the camera is underwater on the trio)
-vis(O["LogoKiosk"], 1, True); vis(O["LogoKiosk"], 1900, False)
+vis(O["LogoKiosk"], 1, True); vis(O["LogoKiosk"], 1000, False)
 log("acting done")
 exec(open(HERE + "/02c_camera.py").read())
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
