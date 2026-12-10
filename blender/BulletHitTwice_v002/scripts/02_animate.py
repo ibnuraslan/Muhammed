@@ -269,6 +269,8 @@ for f, lean in ((1126, 6.0), (1140, 14.0), (1152, 5.0), (1168, 17.0), (1184, 6.0
             ctrl.key_world("IK_hand." + s_, 1123, Ma, rot=True); apply_pose(MAN, s_, "relaxed", 1123)
             Mb = Mg.copy(); Mb.translation = Mg.translation + HD2 * 0.015 + Vector((0, 0, 0.005))
             ctrl.key_world("IK_hand." + s_, 1125, Mb, rot=True); apply_pose(MAN, s_, "relaxed", 1125)
+        fs(1126); Mg = MAN.matrix_world @ MAN.pose.bones["IK_hand.L"].matrix          # as the lean starts the left palm stays 4 mm off
+        Mc = Mg.copy(); Mc.translation = Mg.translation + HD2 * 0.004 + Vector((0, 0, 0.003)); ctrl.key_world("IK_hand.L", 1128, Mc, rot=True)
     key_head(ctrl, f, 0.0, 15.0 - lean * 0.3)
     key_face(MAN, f, smile=-0.3 if lean > 10 else 0.0, jaw=0.25 if lean > 10 else 0.0, brow=-0.8 if lean > 10 else -0.3, squint=0.9 if lean > 10 else 0.3)
 for s_ in "LR":
@@ -360,6 +362,8 @@ owner_switch(MATCH, 1431, MAN, "wrist.R", log=log)
 apply_pose(MAN, "R", "pinch", 1431)
 HOLD = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.12)) + cdir * 0.22 - cside * 0.04      # well above the lid
 SDIR = (cdir * 0.55 + UP * 0.83).normalized()
+fs(1448); Kup = KMATCH(HOLD() - cdir * 0.16 + UP * 0.06, SDIR)          # up and back first: the hand rises clear of the lid edge
+key_prop_hand(ctrl, "R", 1449, Kup, R_PINCH, pose="pinch", pole=PRH(), search=True, tol_deg=90)
 for f, lift in ((1452, 0.0), (1457, 0.035), (1461, 0.0), (1468, 0.01)):
     fs(f - 1); Kw = KMATCH(HOLD() + UP * lift, SDIR)
     e, a_ = key_prop_hand(ctrl, "R", f, Kw, R_PINCH, pose="pinch", pole=PRH(), search=True, tol_deg=12)
