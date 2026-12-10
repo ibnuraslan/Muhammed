@@ -13,7 +13,7 @@ SYRC = lambda f: ow(SYR, f)
 CNTP = Vector(sc["CNT"])
 HV = Vector(sc["HISVIAL"]) + P(0, 0, 0.05)
 MIC = Vector(sc["MIC"])
-FL = ll(-81, 27)
+FL = ll(18, -22)          # the map macro starts over southern Africa, well clear of them
 _YN = {"mamba": 0, "cobra": 1, "rattle": 2}
 def GLT(nm, f):
     g0, g1, q, cum, sh, L = GL[nm]; return along(q, cum, sh(f) - 0.45 * L) + P(0, 0, 0.02)
@@ -59,9 +59,9 @@ SEGS = [
   [  # A: the snake room. Frame 1: the cobra lunging at the lens over the jar -> fangs through the membrane, venom drips
      #    -> up to him (face) with the cobra reared -> his forearm, the needle goes in -> push to the needle tip (glow)
     (1,  lambda: P(-0.50, -0.36, TT + 0.20), lambda: P(0.02, -0.15, TT + 0.26), 32),
-    (30, lambda: P(-0.46, -0.33, TT + 0.21), lambda: P(0.03, -0.15, TT + 0.27), 33),
-    (48, lambda: P(-0.62, -0.44, TT + 0.26), lambda: MEM_TOP + P(0.04, 0, 0.06), 36),
-    (76, lambda: P(-0.58, -0.42, TT + 0.22), lambda: MEM_TOP + P(0.02, 0, -0.01), 42),
+    (26, lambda: P(-0.46, -0.33, TT + 0.21), lambda: P(0.03, -0.15, TT + 0.27), 33),
+    (58, lambda: P(-0.62, -0.44, TT + 0.26), lambda: MEM_TOP + P(0.04, 0, 0.06), 36),
+    (84, lambda: P(-0.58, -0.42, TT + 0.22), lambda: MEM_TOP + P(0.02, 0, -0.01), 42),
     (100, lambda: P(-0.45, -0.46, TT + 0.27), lambda: MEM_TOP.lerp(COBH(100), 0.5), 36),
     (B[2] + 22, lambda: P(-0.18, -1.00, 1.50), lambda: FACE(B[2] + 22).lerp(COBH(B[2] + 22), 0.25), 32),
     (B[2] + 45, lambda: P(-0.48, -0.62, 1.34), lambda: FACE(B[2] + 45).lerp(INJ, 0.55), 32),
@@ -101,8 +101,8 @@ SEGS = [
     (YK2, lambda: P(CX + 0.05, CY - 1.50, 0.78), lambda: P(CX + 0.05, CY - 0.92, 0.0), 32),
     (YK2b, lambda: P(CX + 0.02, CY - 1.47, 0.76), lambda: P(CX + 0.02, CY - 0.90, 0.0), 32),
     (YK3, lambda: BOVER(YK3, "cobra"), lambda: BT(YK3, "cobra"), 30),             # high over his left side: the forearm big, his face above
-    (BITES[1][1] + 10, lambda: BOVER(BITES[1][1] + 10, "cobra", 0.95), lambda: BT(BITES[1][1] + 10, "cobra"), 30),
-    (YK3b, lambda: T3(YK3b) + P(0.27, -0.98, 0.05), lambda: T3(YK3b), 32),
+    (BITES[1][1] + 6, lambda: BOVER(BITES[1][1] + 6, "cobra", 0.95), lambda: BT(BITES[1][1] + 6, "cobra"), 30),
+    (YK3b, lambda: FACE(YK3b).lerp(BP["cobra"], 0.22) + P(0.22, -0.85, 0.02), lambda: FACE(YK3b).lerp(BP["cobra"], 0.22), 36),   # chest up: his face
     (YK4, lambda: P(CX + 0.0, CY - 1.52, 0.78), lambda: P(CX + 0.0, CY - 0.95, 0.0), 32),
     (YK4b, lambda: P(CX - 0.03, CY - 1.50, 0.76), lambda: P(CX - 0.03, CY - 0.93, 0.0), 32),
     (YK5, lambda: BOVER(YK5, "rattle"), lambda: BT(YK5, "rattle"), 30),
@@ -170,7 +170,7 @@ for f in sorted(CAMKEYS):
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.15
 sc.render.keyframe_insert("motion_blur_shutter", frame=1)
 for _nm, _fb in BITES[2:]:                 # the rattlesnake's dart: a visible blurred streak (longer shutter on it)
-    for _f, _v in ((_fb - 6, 0.15), (_fb - 5, 0.5), (_fb + 6, 0.5), (_fb + 7, 0.15)):
+    for _f, _v in ((_fb - 6, 0.15), (_fb - 5, 0.5), (_fb + 7, 0.5), (_fb + 8, 0.15)):
         sc.render.motion_blur_shutter = _v; sc.render.keyframe_insert("motion_blur_shutter", frame=_f)
 for _fc in iter_fcurves(sc.animation_data.action):
     if "motion_blur_shutter" in _fc.data_path:

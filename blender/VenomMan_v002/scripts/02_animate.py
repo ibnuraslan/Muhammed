@@ -529,15 +529,15 @@ def thigh_rest(f):
 # to him: two dots each, a wince, a grin. The rattlesnake gets the full beat: its body slides past, it coils by his
 # foot (out of frame), and a visible blurred dart (5 frames) hits the forearm; two dots; a long wince, then a grin.
 YT0 = D0                                    # 1: down from the sky to him on the crate (level at YLEV)
-YLEV = D0 + 30
-YK2 = YLEV + 26                             # 2: tilted down onto the two bodies (hold)
-YK2b = YK2 + 30
-YK3 = YK2b + 34                             # 3: up to him (forearm + face): the montage dots
-BITES = [("mamba", YK3 + 8), ("cobra", YK3 + 34)]
-YK3b = BITES[1][1] + 30
+YLEV = D0 + 28
+YK2 = YLEV + 36                             # 2: tilted down onto the two bodies (hold)
+YK2b = YK2 + 22
+YK3 = YK2b + 40                             # 3: up over the forearm (his face above): the montage dots
+BITES = [("mamba", YK3 + 6), ("cobra", YK3 + 28)]
+YK3b = BITES[1][1] + 36
 YK4 = YK3b + 30                             # 4: down onto the rattlesnake's body
-YK4b = YK4 + 18
-YK5 = YK4b + 28                             # 5: up to the forearm + face for the strike
+YK4b = YK4 + 12
+YK5 = YK4b + 32                             # 5: up over the forearm for the strike
 FB_R = max(YK5 + 10, B[10] - 62)
 BITES.append(("rattle", FB_R))
 log("yard keys", dict(YT0=YT0, YLEV=YLEV, YK2=YK2, YK2b=YK2b, YK3=YK3, YK3b=YK3b, YK4=YK4, YK4b=YK4b, YK5=YK5, bites=BITES, TD=B[10]))
@@ -557,7 +557,7 @@ for f_, u in ((SHRUG, 0.0), (SHRUG + 12, 1.0), (SHRUG + 30, 1.0), (SHRUG + 44, 0
 key_face(MAN, D0, smile=0.4, brow=0.2)
 fbm, fbc = BITES[0][1], BITES[1][1]
 for f_, sm, br, sq, jw in ((fbm - 6, 0.35, 0.1, 0.0, 0.0), (fbm + 2, -0.6, -0.9, 0.9, 0.15), (fbm + 16, -0.2, -0.4, 0.4, 0.0),
-                           (fbc + 2, -0.6, -0.9, 0.9, 0.15), (fbc + 14, -0.5, -0.8, 0.7, 0.08), (fbc + 28, 0.9, 0.6, 0.0, 0.0),
+                           (fbc + 2, -0.6, -0.9, 0.9, 0.15), (fbc + 14, -0.5, -0.8, 0.7, 0.08), (fbc + 32, -0.4, -0.7, 0.6, 0.05), (fbc + 48, 0.9, 0.6, 0.0, 0.0),
                            (FB_R - 8, 0.4, 0.2, 0.0, 0.0), (FB_R + 2, -0.7, -1.0, 1.0, 0.18), (FB_R + 30, -0.5, -0.8, 0.8, 0.10),
                            (FB_R + 46, 1.0, 0.7, 0.0, 0.0)):
     key_face(MAN, f_, smile=sm, brow=br, squint=sq, jaw=jw)
@@ -650,12 +650,12 @@ def rattle_all():
             pts = body_on(q, cum, sh(f_), L, f_)
         elif f_ < fbr - 5:
             u = ease((f_ - fbb) / max(1, fbr - 5 - fbb)); pts = lerp_pts(body_on(q, cum, sh(fbb), L, fbb), RAT_BASE(f_), u)
-        elif f_ < fbr:                                   # the dart: 5 frames in
-            u = (f_ - fbr + 5) / 5.0; pts = lerp_pts(RAT_BASE(f_), RAT_STR(f_), u * u); jaw = 0.8 * u
-        elif f_ <= fbr + 1:
+        elif f_ < fbr:                                   # the dart: 5 frames in (linear, so every frame shows it)
+            u = (f_ - fbr + 5) / 5.0; pts = lerp_pts(RAT_BASE(f_), RAT_STR(f_), 0.45 + 0.55 * u); jaw = 0.8 * u
+        elif f_ <= fbr + 3:
             pts = RAT_STR(f_); jaw = 0.8
-        elif f_ < fbr + 6:
-            u = (f_ - fbr - 1) / 4.0; pts = lerp_pts(RAT_STR(f_), RAT_BASE(f_), u); jaw = 0.8 * (1 - u)
+        elif f_ < fbr + 8:
+            u = (f_ - fbr - 3) / 4.0; pts = lerp_pts(RAT_STR(f_), RAT_BASE(f_), min(1.0, u)); jaw = 0.8 * (1 - min(1.0, u))
         else:
             pts = wiggle(RAT_BASE(f_), 0.008, f_, per=60.0)
         pts = list(pts); n_ = len(pts)
@@ -671,10 +671,12 @@ DOMB2 = dom_bones(O["Man.body"], MAN)
 for nm, fb in BITES:
     fs(fb + 1)
     pts_ = eval_points(O["Man.body"], lambda i: (DOMB2.get(i) or "").startswith("lowerarm") and (DOMB2.get(i) or "").endswith(".L"))
-    near = sorted(pts_, key=lambda t_: (t_[1] - (BP[nm] - P(0, 0, 0.035))).length)[0]
     ax = (Wh(MAN, "lowerarm01.L") - Wh(MAN, "wrist.L")).normalized()
+    c_ = BP[nm] - P(0, 0, 0.035); vdir = P(0.24, -0.70, 0.20).normalized()        # toward the bite camera
+    band = [t_ for t_ in pts_ if abs((t_[1] - c_).dot(ax)) < 0.012] or pts_
+    near = max(band, key=lambda t_: t_[2].dot(vdir))                              # the skin facing the camera
     for k, off in enumerate((-0.011, 0.011)):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0046, segments=10, ring_count=6, location=near[1] + near[2] * 0.0008 + ax * off)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0055, segments=10, ring_count=6, location=near[1] + near[2] * 0.0008 + ax * off)
         dt_ = bpy.context.active_object; dt_.name = "OUT_Puncture_%s%d" % (nm, k); dt_.data.materials.append(M_DOT); dt_.scale = (1, 1, 0.35)
         dt_.rotation_euler = near[2].to_track_quat('Z', 'Y').to_euler(); to_col(dt_, bpy.data.collections["OUT"])
         vis(dt_, 1, False); vis(dt_, fb + 1, True); vis(dt_, B[10] + 5, False)

@@ -123,7 +123,7 @@ def tee_off_thighs(cl, img_path):
             if w > 0:
                 pg = vg.get("pelvis." + s_) or vg.new(name="pelvis." + s_); pg.add([vi], w, 'ADD'); moved += 1
     print("TEE_OFF_THIGHS", len(red), "tee verts,", moved, "re-weighted")
-def tee_tucked(cl, img_path, z_top=1.005, z_bot=0.99):
+def tee_tucked(cl, img_path, z_top=1.045, z_bot=1.040, belt=0.022):
     """the tee's lowest band (below the hip joints, rest pose) reads as the jeans' waistband, as if the tee is tucked in:
     seated, that band was the red V between his thighs"""
     im = bpy.data.images.load(img_path, check_existing=True); W_, H_ = im.size; px = im.pixels[:]
@@ -133,9 +133,10 @@ def tee_tucked(cl, img_path, z_top=1.005, z_bot=0.99):
             u, v = uvl[li].uv; x = min(W_ - 1, max(0, int(u % 1.0 * W_))); y = min(H_ - 1, max(0, int(v % 1.0 * H_)))
             k = 4 * (y * W_ + x)
             if px[k] > 0.35 and px[k] > 2.0 * px[k + 1] and px[k] > 2.0 * px[k + 2]: red.add(cl.data.loops[li].vertex_index)
-    at = cl.data.attributes.new("tee_hem", 'FLOAT', 'POINT')
+    at = cl.data.attributes.new("tee_hem", 'FLOAT', 'POINT'); bt_ = cl.data.attributes.new("tee_belt", 'FLOAT', 'POINT')
     for v in cl.data.vertices:
         at.data[v.index].value = (min(1.0, max(0.0, (z_top - v.co.z) / (z_top - z_bot))) if v.index in red else 0.0)
+        bt_.data[v.index].value = (1.0 if (v.index in red and z_top - belt <= v.co.z <= z_top) else 0.0)
     for m in cl.data.materials:
         nt = m.node_tree; pr = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
         lk = pr.inputs["Base Color"].links
@@ -147,7 +148,10 @@ def tee_tucked(cl, img_path, z_top=1.005, z_bot=0.99):
         nt.links.new(ns.outputs["Fac"], dn.inputs["Factor"])
         mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'
         nt.links.new(an.outputs["Fac"], mx.inputs["Factor"]); nt.links.new(src, mx.inputs["A"]); nt.links.new(dn.outputs["Result"], mx.inputs["B"])
-        nt.links.new(mx.outputs["Result"], pr.inputs["Base Color"])
+        ab = nt.nodes.new("ShaderNodeAttribute"); ab.attribute_name = "tee_belt"            # a dark leather belt at the tuck
+        mb = nt.nodes.new("ShaderNodeMix"); mb.data_type = 'RGBA'; mb.inputs["B"].default_value = (0.05, 0.03, 0.02, 1)
+        nt.links.new(ab.outputs["Fac"], mb.inputs["Factor"]); nt.links.new(mx.outputs["Result"], mb.inputs["A"])
+        nt.links.new(mb.outputs["Result"], pr.inputs["Base Color"])
     print("TEE_TUCKED", sum(1 for d in at.data if d.value > 0.5))
 tee_off_thighs(M_CL, os.path.join(PKG, "assets/tex/man_tee_diffuse.png"))
 tee_tucked(M_CL, os.path.join(PKG, "assets/tex/man_tee_diffuse.png"))

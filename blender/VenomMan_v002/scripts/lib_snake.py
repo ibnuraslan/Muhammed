@@ -354,7 +354,7 @@ def snake_material(name, kind, hl_frac=0.06):
     elif kind == "mamba":
         top1, bel = (0.10, 0.10, 0.08), (0.55, 0.56, 0.42)
         ns = N.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = 40.0
-        cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.20, 0.21, 0.13, 1); cr.color_ramp.elements[1].color = (0.34, 0.35, 0.24, 1)   # olive-grey
+        cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.17, 0.16, 0.05, 1); cr.color_ramp.elements[1].color = (0.33, 0.31, 0.11, 1)   # olive
         Lk.new(ns.outputs["Fac"], cr.inputs["Fac"]); topc = cr.outputs["Color"]
     else:
         bel = (0.75, 0.66, 0.44)
