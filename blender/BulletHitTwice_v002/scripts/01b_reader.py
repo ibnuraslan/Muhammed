@@ -56,6 +56,8 @@ bot = min((MB.matrix_world @ Vector(c)).z for c in MB.bound_box); MB.location.z 
 top = max((MB.matrix_world @ Vector(c)).z for c in MB.bound_box)
 sc["MBOX"] = (MB.matrix_world.translation.x, MB.matrix_world.translation.y, top - 0.008)
 print("MATCHBOX", tuple(round(x, 3) for x in MB.dimensions), "top", round(top, 3))
+# director's finger check: the wrapped left palm sat 3-7 mm inside the 24 mm handle; a slimmer handle (x0.8 across its axis)
+AXH = bpy.data.objects["AxeHandle"]; AXH.scale = (AXH.scale.x * 0.8, AXH.scale.y * 0.8, AXH.scale.z)
 # her marks (room-local): reading at the desk's left end facing +x; then beside the board, turned to the "?"
 sc["READ_POS"] = tuple(at((-0.72, -0.10, 0.0))); sc["BOARD_POS"] = tuple(at((-0.68, 0.49, 0.0)))
 sc["QMARK"] = tuple(at((0.0, 0.715, 1.58)))
