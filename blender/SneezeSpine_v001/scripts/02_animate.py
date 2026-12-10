@@ -292,8 +292,18 @@ for f in range(WALK0, STOP - 3):
     ph = 2 * math.pi * _d / (2 * 0.72)
     for s_, sg in (("L", 1), ("R", -1)):
         hang_hand(NC, s_, f, swing=-0.17 * math.sin(ph) * sg, bend=0.28, out=0.065)
-for f in range(WALK0, STOP, 12):
-    key_spine(NC, f, flex=2.0, twist=3 * math.sin(f * 0.17)); key_head(NC, f, 3 * math.sin(f * 0.05), -2)
+# mid-walk she tests her back: a careful twist left, right, then a relieved grin (director: add life to the park walk)
+TT0 = WD["walking"] + 24; TT1 = TT0 + 84
+def _tw(f):
+    if TT0 <= f <= TT1:
+        u = (f - TT0) / (TT1 - TT0); return 17.0 * math.sin(u * 2 * math.pi) * math.sin(u * math.pi)
+    return 3 * math.sin(f * 0.17)
+for f in sorted(set(list(range(WALK0, STOP, 12)) + list(range(TT0, TT1 + 1, 6)))):
+    tw = _tw(f); key_spine(NC, f, flex=2.0, twist=tw); key_head(NC, f, 3 * math.sin(f * 0.05) + 0.9 * tw, -2 - (6 if TT0 <= f <= TT1 else 0))
+key_face(NORA, TT0 - 6, smile=0.5, jaw=0.04, brow=0.2, squint=0.1)
+key_face(NORA, TT0 + 20, smile=-0.1, jaw=0.06, brow=0.5, squint=0.3)      # careful... will it hurt?
+key_face(NORA, TT1 - 10, smile=1.0, jaw=0.16, brow=0.6, squint=0.35)      # it doesn't: big grin
+key_face(NORA, TT1 + 40, smile=0.8, jaw=0.08, brow=0.3, squint=0.2)
 key_face(NORA, X6, smile=0.8, jaw=0.08, brow=0.3, squint=0.2)
 key_face(NORA, WD["sneeze_caused"], smile=0.6, jaw=0.05, brow=0.2, squint=0.1)
 blinks(NORA, [X6 + 30, X6 + 110, WD["sneeze_caused"] + 20])

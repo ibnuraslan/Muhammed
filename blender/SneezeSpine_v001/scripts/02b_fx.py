@@ -116,17 +116,31 @@ for m in SUIT.data.materials:
     nt = m.node_tree; pr = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
     tc = nt.nodes.new("ShaderNodeTexCoord"); tc.object = GLOW
     ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'
-    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.0; mr.inputs["From Max"].default_value = 0.13
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.0; mr.inputs["From Max"].default_value = 0.17
     mr.inputs["To Min"].default_value = 1.0; mr.inputs["To Max"].default_value = 0.0; mr.clamp = True
-    pw = nt.nodes.new("ShaderNodeMath"); pw.operation = 'POWER'; pw.inputs[1].default_value = 1.8
+    pw = nt.nodes.new("ShaderNodeMath"); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.6
     vv = nt.nodes.new("ShaderNodeValue"); vv.name = "GLOW_STR"; vv.outputs[0].default_value = 0.0
     mu = nt.nodes.new("ShaderNodeMath"); mu.operation = 'MULTIPLY'
     nt.links.new(tc.outputs["Object"], ln.inputs[0]); nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
     nt.links.new(mr.outputs["Result"], pw.inputs[0]); nt.links.new(pw.outputs[0], mu.inputs[0]); nt.links.new(vv.outputs[0], mu.inputs[1])
     nt.links.new(mu.outputs[0], pr.inputs["Emission Strength"]); pr.inputs["Emission Color"].default_value = (1.0, 0.07, 0.02, 1)
+    # the glow reads THROUGH the fabric: the emission colour carries the tee's own weave texture (no flat ball)
+    if pr.inputs["Base Color"].is_linked:
+        src = pr.inputs["Base Color"].links[0].from_socket
+        em = nt.nodes.new("ShaderNodeMix"); em.data_type = 'RGBA'; em.blend_type = 'MULTIPLY'; em.inputs["Factor"].default_value = 0.85
+        em.inputs["A"].default_value = (1.0, 0.10, 0.04, 1); nt.links.new(src, em.inputs["B"]); nt.links.new(em.outputs["Result"], pr.inputs["Emission Color"])
     GSTR = vv.outputs[0]
-for f, v in ((1, 0.0), (JOLT - 2, 0.0), (JOLT + 6, 9.0), (JOLT + 20, 4.0), (JOLT + 34, 10.0), (JOLT + 48, 5.0), (X1 - 20, 7.0), (X1 - 4, 30.0),
-             (X1 + 6, 0.0), (X2 - 6, 30.0), (X2 + 6, 8.0), (X2 + 24, 3.0), (X2 + 40, 7.0), (SIT - 4, 3.0), (SIT + 4, 0.0)):
+# a soft heartbeat pulse (throb up, ease down) rather than a steady ball; it swells into the push through the back
+GK = [(1, 0.0), (JOLT - 2, 0.0), (JOLT + 6, 6.0)]
+f_, hi = JOLT + 6, True
+while f_ + 16 < X1 - 24:
+    f_ += 16 if hi else 12; hi = not hi; GK.append((f_, 6.5 if hi else 2.0))
+GK += [(X1 - 4, 18.0), (X1 + 6, 0.0), (X2 - 6, 18.0), (X2 + 6, 6.0)]
+f_, hi = X2 + 6, True
+while f_ + 16 < SIT - 6:
+    f_ += 16 if hi else 12; hi = not hi; GK.append((f_, 5.0 if hi else 1.5))
+GK += [(SIT - 4, 2.0), (SIT + 4, 0.0)]
+for f, v in GK:
     key_val(GSTR, f, v)
 
 # ================================================================== 3. spine island: the rupture, the pinched nerve, the cage
