@@ -1,6 +1,6 @@
 # RaisedByDogs_v002: "The Girl Who Lived With Dogs" (batch 3, C05)
 
-**Status: v002 IN CHECK (finger-scan fix of the signed-off v001; v001 stays untouched).** The package is pushed only after the preview, render check and report.
+**Status: v002 delivered, awaiting director sign-off.** It is the finger-scan fix of the signed-off v001 (v001 untouched). Package md5 `016aed1eb96afe7f1998556cd114de88`. Render check: PASS (below).
 The deliverable is `RaisedByDogs_v002_60fps.blend`, and its render sheet is `SETTINGS.md`.
 
 ## The film
@@ -27,11 +27,22 @@ The camera is one continuous move. Scene changes happen at the peak of a white f
 
 These are the only two camera jumps, and each is hidden under full white.
 
+## v002: finger scan (client rule: no fingers inside surfaces)
+- **Cause:** on all fours, the girl's wrist limit (±60°) stopped her palm lying flat, so her fingers pointed down up to 7 cm into the snow. In the room her palms also dipped up to 6 mm into the table top.
+- **Fix in `02_animate.py`:**
+  - Her wrist follows its IK target, so the palm lies flat.
+  - A per-frame correction pass lifts the hand target wherever the lowest hand vertex (fingers, palm or wrist) would go below the snow or table top. It is lifted to 2–4 mm above the surface.
+  - Her table palms rest on the top.
+- **Scan** (`scripts/finger_scan.py`, results in `review/finger_scan.txt`):
+  - Ground: every frame from 1 to 2038, for the girl and both rescuers, 3150 hand-frames. The minimum is −0.5 mm, which is contact within the mesh's precision.
+  - Table: every frame from 2039 to 2357. The minimum gap is 2.2 mm, and no frame goes below the top.
+- **Crops:** full-resolution contact crops are in `review/finger_contacts_fullres.jpg`.
+
 ## Director's notes (after b955b20)
 - **Time-lapse ground:** the snow now stays white in every frame. The season colours (green and brown ground) were removed. I checked every second frame of f700–900: `review/snow_f700_900_every2.jpg`.
 - **White flashes:** shortened to about 0.22 s each, fully white for 4 frames.
 
-Package md5: `89990f0460c05ed337c316dde47b74c4`
+v001 package md5: `89990f0460c05ed337c316dde47b74c4`
 
 ## Logo
 DA KRAS FILMS is on the van's driver door. It is large and sharp from about f1556 to f1660 (1.7 s).
@@ -62,9 +73,9 @@ Full-resolution test frames (images in `review/render_check/`):
 
 | Frame | Scene | Time |
 |---|---|---|
-| f640 | kennel at night | 79 s |
-| f1240 | eating, day | 57 s |
-| f1990 | the kneel at night | 78 s |
+| f640 | kennel at night | 85 s |
+| f1240 | eating, day | 65 s |
+| f1990 | the kneel at night | 81 s |
 
 The budget is 120 s per frame.
 

@@ -21,6 +21,6 @@ DA KRAS FILMS, on the van's driver door: large and sharp at frames ~1556–1660 
 ## Test frames before the full job
 | Frame | Scene | Local time per frame (4 CPU threads) |
 |---|---|---|
-| 640 | in the kennel at night | 79 s |
-| 1240 | eating from the bowl, day | 57 s |
-| 1990 | the rescuer kneels and offers his hand | 78 s |
+| 640 | in the kennel at night | 85 s |
+| 1240 | eating from the bowl, day | 65 s |
+| 1990 | the rescuer kneels and offers his hand | 81 s |
