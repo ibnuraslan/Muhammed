@@ -10,7 +10,7 @@
 | Camera | One camera, no markers. Clean cuts are baked into the keys. DOF is on, with a keyed focus pull. |
 | Motion blur | On (shutter 0.5) |
 | Colour | AgX, look "AgX - Punchy" |
-| Output | PNG sequence, written to `####.png` |
+| Output | PNG sequence, written to `//render/PenguinReturns_v001_####.png` |
 | Audio | `PenguinReturns_v001_VO.mp3` is packed as a sound strip from frame 1. When you encode at 60 fps, add the VO mp3 and `review/sfx_mix.wav`, both at frame 1. |
 
 ## Test frames before the full job
