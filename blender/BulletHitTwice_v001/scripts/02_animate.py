@@ -109,7 +109,7 @@ vis(GRZ, 1, False); vis(GRZ, E["GRAZE"] - 8, True)
 
 # ================================================================== the bullet: graze -> tree (b1, b2)
 BUL = O["Bullet"]; BUL.rotation_mode = 'QUATERNION'
-fs(E["GRAZE"]); TPATH0 = Vector((TEMPLE.x, TEMPLE.y, TEMPLE.z)) + PERP * 0.045
+fs(E["GRAZE"]); TPATH0 = Vector((TEMPLE.x, TEMPLE.y, TEMPLE.z)) + PERP * 0.08
 # where the line meets the bark (ray onto the band)
 band = O["Oak_Band"]; inv = band.matrix_world.inverted()
 ok, loc, nrm, _ = band.ray_cast(inv @ TPATH0, inv.to_3x3() @ LINE)
