@@ -1,10 +1,42 @@
 [
- {"beat": "S1", "frame": 19, "first_words": "He raised the gorilla"},
- {"beat": "S2", "frame": 569, "first_words": "Eventually, the gorilla"},
- {"beat": "S3", "frame": 844, "first_words": "Five years passed"},
- {"beat": "S4", "frame": 1219, "first_words": "A gorilla suddenly appeared"},
- {"beat": "S5", "frame": 1469, "first_words": "For a moment"},
- {"beat": "S6", "frame": 1969, "first_words": "But when the gorilla reached him"},
- {"beat": "S7", "frame": 2394, "first_words": "He even brought other gorillas"},
- {"beat": "S8", "frame": 2744, "first_words": "And when it was time to say goodbye"}
+ {
+  "beat": "S1",
+  "frame": 11,
+  "first_words": "He raised the gorilla"
+ },
+ {
+  "beat": "S2",
+  "frame": 393,
+  "first_words": "Eventually, the gorilla"
+ },
+ {
+  "beat": "S3",
+  "frame": 605,
+  "first_words": "Five years passed"
+ },
+ {
+  "beat": "S4",
+  "frame": 866,
+  "first_words": "A gorilla suddenly appeared"
+ },
+ {
+  "beat": "S5",
+  "frame": 1083,
+  "first_words": "For a moment"
+ },
+ {
+  "beat": "S6",
+  "frame": 1413,
+  "first_words": "But when the gorilla reached him"
+ },
+ {
+  "beat": "S7",
+  "frame": 1689,
+  "first_words": "He even brought other gorillas"
+ },
+ {
+  "beat": "S8",
+  "frame": 1936,
+  "first_words": "And when it was time to say goodbye"
+ }
 ]

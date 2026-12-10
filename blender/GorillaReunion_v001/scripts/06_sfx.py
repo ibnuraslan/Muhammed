@@ -1,10 +1,19 @@
 """C17 SFX bed, fully synthesised (numpy only, no third-party samples -> no licence issue).
-python3 06_sfx.py out.wav [fps=60] [frames=3180]
+python3 06_sfx.py out.wav [fps=60] [frames=3180] [vo_anchors.json]
 Story-matched, subtle: gallop thuds, leaf bursts, whooshes on whips, footsteps on dirt, birds, a low heartbeat in the
 slow-motion charge, two soft gorilla grunts, cloth/hug thumps. Peak -18 dBFS so it sits ~12 dB under a normalised VO.
-Event frames follow the blocked timeline (beats.json); retime with the VO anchors."""
-import sys, wave, numpy as np
+Event frames are written on the blocked timeline; with vo_anchors.json they are warped exactly like retime_to_vo.py warps the keys."""
+import sys, wave, json, numpy as np
 out = sys.argv[1]; FPS = int(sys.argv[2]) if len(sys.argv) > 2 else 60; NF = int(sys.argv[3]) if len(sys.argv) > 3 else 3180
+AN = None
+if len(sys.argv) > 4:
+    cfg = json.load(open(sys.argv[4])); AN = [(o, n if n is not None else 1 + round(t * FPS)) for o, n, t in cfg["anchors"]]
+def warp(x):
+    if AN is None: return x
+    if x <= AN[0][0]: return AN[0][1] + (x - AN[0][0])
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
 SR = 48000; N = int(NF / FPS * SR) + SR; mix = np.zeros(N); rng = np.random.default_rng(17)
 def t0(f): return int((f - 1) / FPS * SR)
 def band(x, lo, hi):
@@ -13,7 +22,7 @@ def env(n, a, d):
     e = np.ones(n); na = max(1, int(a * SR)); e[:na] = np.linspace(0, 1, na); nd = n - na
     e[na:] = np.exp(-np.linspace(0, d, nd)); return e
 def add(f, x, g):
-    i = t0(f); j = min(N, i + len(x)); mix[i:j] += g * x[:j - i]
+    i = t0(warp(f)); j = min(N, i + len(x)); mix[i:j] += g * x[:j - i]
 def thud(f, g=1.0, pitch=1.0):          # knuckle / foot plant on dirt
     n = int(0.35 * SR); t = np.arange(n) / SR
     body = np.sin(2 * np.pi * (55 * pitch) * t * (1 - 0.4 * t)) * np.exp(-t * 14)
