@@ -465,7 +465,7 @@ def carry(f, rig, ctrl, H, s, rel, grip_local, yaw, fwd=0.30, drop=0.36, side=0.
 stand(HS_, SC_, 2445, SG, 120.0, flex=6)
 WALKS = [(2455, (SG.x, SG.y)), (2510, (0.9, 3.6)), (2575, (1.25, 1.0))]
 ps_, ysf = path_walk(HS_, SC_, WALKS, 2455, 2575, end_yaw=90.0, stride=0.55, lean=8, arms=False)
-for f in list(range(2425, 2460, 5)) + list(range(2460, 2576, 10)):
+for f in list(range(2425, 2500, 3)) + list(range(2500, 2576, 6)):
     carry(f, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, 0.0, fwd=0.30 if f >= 2445 else 0.36)
     hang_hand(SC_, "R", f, swing=0.06 * math.sin(f / 9), bend=0.2)
 for f, t in ((2440, (2.45, 1.0, 1.55)), (2500, (2.45, 1.0, 1.55)), (2570, (2.45, 1.0, 1.55))): head_to(SC_, f, t)
