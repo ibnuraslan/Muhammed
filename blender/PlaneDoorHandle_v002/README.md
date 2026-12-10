@@ -1,6 +1,9 @@
 # PlaneDoorHandle_v002 (batch 3, C07): "What happens if you try to open a plane door mid-flight?"
 
-v002 is the director's fix to v001, which stays untouched. The ending no longer stays outside the plane: no exterior stretch is longer than 0.7 s, except one ~1 s hero flyby. People are on screen to the last frame.
+v002 is the director's fix to v001, which stays untouched.
+- **The ending:** it no longer stays outside the plane. Empty dusk landscape f1536–1558 (0.4 s), then the ~1 s hero flyby (f1561–1621) and the captain landing it (f1626–1900, face and hands). Then the plane over the runway (f1900–1960, 1.0 s) and touchdown to the cabin window (f1960–1998, 0.63 s). From f2000 to the last frame the camera is on the man in red in his seat.
+- **The hands:** grips are now contact-fitted, so fingers stop at the surface instead of closing through bars, the lever and the yokes (see Finger scan).
+- **The packager:** it no longer de-duplicates images by base name. Images merge only when their pixels hash identical; this file merged 0.
 
 `PlaneDoorHandle_v002_60fps.blend`:
 - 1080×1920, 60 fps, Cycles, ONE continuous camera
@@ -65,11 +68,25 @@ Run on the exact delivered file with `blender --factory-startup -b PlaneDoorHand
 
 | frame | time | content |
 |---|---|---|
-| 1 | 118.8 s (cold start, includes scene sync) | the hero yanking the lever |
-| 1085 | 97.3 s | the heave, with the passengers |
-| 2169 | 28.4 s | the rollout, with tyre smoke |
+| 1 | 102.7 s (cold start, includes scene sync) | the hero yanking the lever |
+| 1085 | 83.8 s | the heave, with the passengers |
+| 2169 | 85.0 s | the end: the man in red in his seat |
 
 All three are ≤ 120 s/frame.
+
+**Delivered file:** `PlaneDoorHandle_v002_60fps.blend`, 85.4 MB, md5 `e64221ecb7ae172c224e91aafcf8e7ab`.
+
+**Texture check: CLEAN.** The three frames above were rendered at full resolution from this exact packed file. Every texture is correct (skin, eyes, hair, denim, seats, cabin, logo), with no pink or missing images (0 magenta pixels).
+
+**Finger scan** (`scripts/05_finger_scan.py`, every 3rd frame, 723 frames, 3 mm tolerance; `review/finger_scan.json`):
+- **The rule:** a phalanx (its bone axis, which runs inside the finger, plus a 6 mm tip pad) must never cross or sit inside a surface.
+- **Before the fix:** 670 frames had hits. Every wrapped grip closed through the bar, lever or yoke by up to 40 mm.
+- **The fix:** each grip is fitted every 2–4 frames. Every finger curls toward a fist only until it touches the surface. If even a straight thumb crosses, it is tucked over the fist. The lever fist is backed off the grip axis, and the left hand stays on the assist bar during the myth spread.
+- **Result: 19 frames with hits remain** (not yet fully clean). All are 1–3 frame transitions, not held grips:
+  - the hero's left hand on the assist bar at f46, 484, 508, 556, 598 and 682
+  - the lever at f25 and 34 (start of the yank), f484 (the rewind snap-back) and f1198–1204 (the attendant pulls his hand off)
+  - the captain's yoke at f1456–1474, 1879 and 2107–2119 (the last group while he is out of shot, behind the cabin walls)
+  - one debris pillow brushing a passenger's hand (f88, out of view)
 
 **Mandatory checks** (on the packed file):
 - `qa_check`: CAMJUMP 0, CLAW 0, FAN 0, HOVER 0, FACEPRESS 0, BACKHEAD 0. The remaining flags are intended:

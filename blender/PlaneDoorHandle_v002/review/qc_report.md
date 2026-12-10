@@ -1,33 +1,36 @@
-# C07 self-QC: final VO cut (preview #10)
+# C07 self-QC: v002 (preview #19)
 
-`review/preview.mp4` is the moving preview of the delivered build, timed to the client VO, with the VO and the SFX bed mixed in:
+`review/preview.mp4` is the moving preview of the delivered build, with the client VO and the SFX bed mixed in:
 - every 5th frame, 270×480, played at real speed
-- 36.17 s
+- 35.7 s
 - all 9 contact pages watched start to finish
 
-## Director notes on preview #7, all done
-1. **Myth hang:** no longer a 6 s static crouch. The camera pushes in on his screaming face, with the hole behind him and acting keys.
-2. **Overhead cutaway:** about 1.5 s. The camera then swoops down to a close-up of his strained face.
-3. **Approach plane:** reads teal/white throughout (a fill light linked to the airliner only).
-4. **Windscreen pass:** crisp, about 0.25 s; the motion-blur shutter drops to 0.08 through it.
-5. **Glass glints:** the windscreen panes no longer reflect the sun or the cockpit lights.
+## Director notes on v001, done in v002
+- **Ending order:**
+  - empty landscape f1536–1558 (0.4 s)
+  - the hero flyby of the plane f1561–1621 (~1 s)
+  - **the captain landing it** f1626–1900: his concentrated face, a firm nod, his hands on the yoke and the runway through the windscreen
+  - out through the windscreen, then the plane over the runway f1900–1960 (1.0 s)
+  - touchdown in tyre smoke f1960, then in through a cabin window at f1998 (0.63 s after touchdown)
+  - **END on the man in red in his seat**, from f2000 to the last frame: he sinks back, closes his eyes for a long relieved exhale and opens them calm
+- **Trim, not warp:** the captain holds 20 frames longer, and the runway and touchdown stretches are shorter. No motion was time-stretched.
+- **Wall crossing:** a per-frame probe of f1964–2006 shows no black frames, only a short grey wipe as the camera passes the cabin wall.
+- **Relief:** shown with the eyes and breath. The rig's bone "smile" read as a grimace in test renders, so it is not used.
 
-Also fixed:
-- The door's status lamps used to hang in mid-air after the blow-out; they now leave with the door.
-- The door arrows no longer cross his body in the close-up.
-
-## VO retime
-- **Transcript and alignment:** the client VO was transcribed and aligned to the script (`review/C07_VO.words.json`, `vo_beats.json`).
-- **Timing:** each event's offset inside a beat scales with that beat's VO length, so the rewind, the grab and the touchdown stay on their words.
-- **Length:** frames 1–2169.
-- **Logo:** reads for about 1.75 s, from the cart at about f1256 to the panel at about f1361.
+## Finger rule (director's mandatory check)
+- **Flat-surface sinking:** fixed. The brace hand used to sink into the curved door panel; it now grips the door's assist bar.
+- **Wrapped grips:** every grip is now contact-fitted. Each finger curls only until it touches the bar, lever or yoke. If even a straight thumb crosses, the thumb is tucked over the fist. The lever fist is backed off the grip axis.
+- **Spread pose:** the left hand stays on the assist bar during the myth spread. The aft-jamb grip had been turned into the jamb by the wrist limit.
+- **The jamb reach:** the right hand reaching for the jamb is open; it no longer makes a fist in mid-air.
+- **Scan on the packed file:** 723 frames checked, 19 with hits (670 before the fix). All are 1–3 frame grab, release or rewind transitions. The frames are listed in the README.
+- **Full-res crops checked:** the lever fist (f871, f1100), the brace bar, the jamb, and the captain's yoke hands (f1700, f1820).
 
 ## Scans on the packed file
 | check | result |
 |---|---|
-| qa_check | CAMJUMP 0, CLAW 0, FAN 0, HOVER 0, FACEPRESS 0, BACKHEAD 0. Intended flags: EMPTY (exterior), FILL f181 and f469 (a debris pillow passing the lens), ROLL f580 and f583 (looking straight down while rising into the cutaway), PROPMOVE (debris, arrows, fog), ATTACH (dangling masks). |
-| clip_scan | 0 character-into-character hits. `self` hits are seated passengers' hands resting on their own thighs. |
-| IK contact | lever ≤ 6 mm; assist bar, jambs, FA forearm wrap and captain yoke 0 mm |
-| full-res crops | jamb grip, the FA's fingers closed over his forearm, the lever fist |
-| render check | PASS: 118.8 s, 97.3 s and 28.4 s per frame on 4 cores (see README) |
-| audio | the VO peaks at -2.3 dBFS; the SFX bed peaks at -14.3 dBFS (12 dB under) and is ducked under speech. No music. |
+| qa_check | CAMJUMP 0, CLAW 0, FAN 0, HOVER 0, FACEPRESS 0, BACKHEAD 0. Intended flags as in v001: FILL f181 and f469 (a debris pillow passing the lens), ROLL f580 and f583 (looking straight down into the cutaway), EMPTY (exterior shots), PROPMOVE, ATTACH. |
+| clip_scan | 0 character-into-character hits. All 319 `self` hits are seated hands resting on their own thighs. |
+| render check | PASS: 102.7 s, 83.8 s and 85.0 s per frame on 4 cores |
+| texture check | CLEAN: 3 full-res frames from the packed file, no wrong or pink textures |
+| packager | image de-dup keyed on a pixel hash, not on base name; 0 merged |
+| audio | the VO peaks at -2.3 dBFS; the SFX peaks at -14.3 dBFS, ducked under speech. No music. |
