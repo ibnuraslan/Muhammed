@@ -37,13 +37,23 @@ c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.tr
 c.caustics_reflective = c.caustics_refractive = False
 sc.render.use_persistent_data = True
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 2
-first = {}
+# de-duplicate images ONLY when their pixels are identical (a name-based de-dup merged different GLB textures that share a
+# name, e.g. Image_0 / Image_0.001, and swapped textures in the packed file)
+import hashlib
+import numpy as np
+first = {}; merged = 0
 for im in list(bpy.data.images):
-    key = re.sub(r"\.\d{3}$", "", im.name)
-    if key in first and im.size[:] == first[key].size[:] and im.filepath == first[key].filepath:
-        im.user_remap(first[key]); bpy.data.images.remove(im)
+    if im.size[0] == 0 or im.source not in ('FILE', 'GENERATED'): continue
+    try:
+        buf = np.empty(im.size[0] * im.size[1] * im.channels, dtype=np.float32); im.pixels.foreach_get(buf)
+    except Exception:
+        continue
+    key = (tuple(im.size[:]), im.channels, hashlib.sha1(buf.tobytes()).hexdigest())
+    if key in first and first[key] is not im:
+        im.user_remap(first[key]); bpy.data.images.remove(im); merged += 1
     else:
         first.setdefault(key, im)
+print("IMAGES merged (identical pixels):", merged)
 def imgs_of(prefixes):
     out = set()
     for o in bpy.data.objects:
