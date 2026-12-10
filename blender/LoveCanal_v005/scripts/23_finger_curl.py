@@ -11,7 +11,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "finger_commo
 a = sys.argv[sys.argv.index("--") + 1:]
 scan = json.load(open(a[0])); out = a[1]
 RAMP = 6; LO, HI, CLEAR = 0.0005, 0.0028, 0.0065
-ANG = sorted([x * 2 for x in range(-12, 13)], key=abs)
+ANG = sorted([x * 2 for x in range(-20, 21)], key=abs)
 import math
 
 def fcs(o):
