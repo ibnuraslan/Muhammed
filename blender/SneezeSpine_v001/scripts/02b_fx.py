@@ -214,6 +214,7 @@ for k, o in (("L04", O["SP_Screw_L04"]), ("L05", O["SP_Screw_L05"])):
     th.name = "SP_ScrewHead_" + k; th.data.materials.append(bpy.data.materials["M_Titanium"]); th.scale = (1, 1, 0.8)
     for p_ in th.data.polygons: p_.use_smooth = True
     th.parent = o; th.location = (0, 0, 0.004); to_col(th, bpy.data.collections["SPINE"])
+    vis(th, 1, False); vis(th, X5, True); vis(th, X6, False)
 ROD = O["SP_Rod"]
 h4, h5 = SCR[0][0] - SCR[0][1] * 0.039, SCR[1][0] - SCR[1][1] * 0.039
 mid = (h4 + h5) / 2; ax_r = (h4 - h5).normalized()
@@ -460,9 +461,9 @@ for i, o in enumerate(O[n] for n in sorted(x.name for x in O if x.name.startswit
 
 # ================================================================== 7. the logo printed on the sofa cushion
 CUSH = O["LIV_LogoCushion"]
-hb = ray_obj(SOFA, (1.02, 1.2, SEAT_Z + 0.30), Vector((0, 1, 0)))
+hb = ray_obj(SOFA, (1.10, 1.2, SEAT_Z + 0.30), Vector((0, 1, 0)))
 back_y = hb[0].y if hb[0] is not None else SEAT_FRONT + 0.60
-CUSH.location = (1.02, back_y - 0.10, SEAT_Z + 0.235)
+CUSH.location = (1.16, back_y - 0.10, SEAT_Z + 0.235)
 CUSH.rotation_euler = (math.radians(-14), 0, math.radians(-8))
 lg = bpy.data.images.get("DaKrasFilms_logo_dark.png") or bpy.data.images.load("/home/user/Muhammed/blender/assets/brand/DaKrasFilms_logo_dark.png")
 mcu = CUSH.data.materials[0]; nt = mcu.node_tree; p_ = nt.nodes["Principled BSDF"]

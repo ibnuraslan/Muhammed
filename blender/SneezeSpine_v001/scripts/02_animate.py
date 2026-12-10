@@ -173,7 +173,7 @@ for f in range(SIT - 8, SIT + 20, 4):
     back_hand(f, seated_M(f, flex=20))
 fs(SIT + 8); knee_hand(SIT + 8, None)
 # rocking + breathing in extreme pain until X3
-for i, f in enumerate(range(SIT + 20, X3 + 2, 16)):
+for i, f in enumerate(list(range(SIT + 20, X3 - 1, 16)) + [X3 - 1]):
     ph = math.sin(i * 0.9)
     fl = 22 + 8 * ph
     HN.key_root(f, Vector((SEAT_P.x, SEAT_P.y, SEAT_P.z + 0.16)), flex=fl * 0.5, side=-1)
@@ -205,7 +205,7 @@ def arms_lying_sides(f, M):
     for s, sg in (("L", 1), ("R", -1)):
         key_hand_local(HN, s, f, M, (sg * 0.22, 0.02, 0.83), (sg * 0.05, -0.05, -1.0), (-sg, 0, 0), pole_l=(sg * 0.35, 0.3, 1.0))
         apply_pose(NORA, s, "relaxed", f)
-for f in range(X3 - 1, X4 + 2, 30):
+for f in list(range(X3, X4 - 1, 30)) + [X4 - 1]:
     M = lying(f, LIE_OR, head=(0, -6))
     arms_lying_sides(f, M)
 key_face(NORA, X3, smile=0.0, jaw=0.0, brow=0.0, squint=0.0)
@@ -227,7 +227,7 @@ def belly_hands(f, M, lift_r=0.0):
         key_hand_local(HN, s, f, M, (sg * 0.105, -0.205, 1.00 + (0.05 if s == "L" else -0.04)), (-sg * 0.35, -0.05, 0.9), (0, 1, 0),
                        pole_l=(sg * 0.45, 0.25, 1.0))
         apply_pose(NORA, s, "relaxed", f)
-keys_bed = [(X4 - 1, 0, (0, -4)), (TOSS[0], 12, (28, -2)), (TOSS[1], -12, (-30, -4)), (TOSS[2], 10, (24, -6)), (TOSS[3], -12, (-28, -2)), (TOSS[4], 12, (26, -4)), (TOSS[5], -8, (-20, -4)), (WD["in_bed"], 0, (-6, -8))]
+keys_bed = [(X4, 0, (0, -4)), (TOSS[0], 12, (28, -2)), (TOSS[1], -12, (-30, -4)), (TOSS[2], 10, (24, -6)), (TOSS[3], -12, (-28, -2)), (TOSS[4], 12, (26, -4)), (TOSS[5], -8, (-20, -4)), (WD["in_bed"], 0, (-6, -8))]
 for f, tw, hd_ in keys_bed:
     M = lying(f, LIE_BED, twist=tw, head=hd_, dk=0.05); belly_hands(f, M)
 key_face(NORA, X4, smile=-0.3, jaw=0.05, brow=-0.6, squint=0.3)
