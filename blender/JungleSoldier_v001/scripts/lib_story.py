@@ -126,7 +126,7 @@ def hang_hand(ctrl, s, f, swing=0.0, out=0.0, lift=0.0, pose="relaxed", bend=0.0
     fwd = (Wh(rig, "eye.L") + Wh(rig, "eye.R")) / 2 - Wh(rig, "head"); fwd.z = 0; fwd.normalize()
     sg = 1 if s == "L" else -1
     lat = Vector((-fwd.y, fwd.x, 0)) * sg          # outward for this side
-    Wp = sh + Vector((0, 0, -0.48 + lift)) + lat * (0.075 + out) + fwd * (0.05 + swing + bend * 0.5)
+    Wp = sh + Vector((0, 0, -0.48 + lift)) + lat * (0.075 + out) + fwd * (0.11 + swing + bend * 0.5)
     d = (Vector((0, 0, -1)) + fwd * (0.25 + swing * 1.5 + bend)).normalized()
     n = -lat
     apply_pose(rig, s, pose, f)

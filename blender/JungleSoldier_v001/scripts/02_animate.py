@@ -39,6 +39,7 @@ SC_, CC_ = CTRL["Soldier"], CTRL["Commander"]
 HS_, HC_ = Human(SC_), Human(CC_)
 HUM = {"Soldier": HS_, "Commander": HC_}
 exec(open(HERE + "/lib_story.py").read())
+SHD = O["LeafShield"]; cs_ = SHD.constraints.new('CHILD_OF'); cs_.target = SOL; cs_.subtarget = "spine03"; cs_.inverse_matrix = Matrix.Identity(4)
 def lat_of(yaw): f_ = yaw_dir(yaw); return Vector((-f_.y, f_.x, 0))     # the rig's left
 
 # ---- grips (prop relative to the wrist)
@@ -163,7 +164,7 @@ crouch(FG, S1, Y1 + 6, depth=0.30, flex=12); fs(FG)
 fw1 = yaw_dir(Y1 + 6); lf1 = lat_of(Y1 + 6)
 sh = Wh(SOL, "upperarm01.R")
 shm0 = (Wh(SOL, "upperarm01.R") + Wh(SOL, "upperarm01.L")) / 2
-grab = shm0 + fw1 * 0.40 + Vector((0, 0, 0.02)) - lf1 * 0.02
+grab = shm0 + fw1 * 0.40 + Vector((0, 0, -0.17)) - lf1 * 0.02
 HS_.key_hand("R", FG, grab - fw1 * 0.06, fw1 + Vector((0, 0, 0.25)), Vector((0, 0, -1)) - lf1 * 0.3, pole=sh - lf1 * 0.35 + Vector((0, 0, -0.35)))
 apply_pose(SOL, "R", "pinch", FG)
 HS_.key_hand("R", FG - 22, grab - fw1 * 0.12 + Vector((0, 0, -0.22)) - lf1 * 0.06, fw1 + Vector((0, 0, 0.4)), Vector((0, 0, -1)) - lf1 * 0.3, pole=sh - lf1 * 0.35 + Vector((0, 0, -0.35)))
@@ -174,7 +175,7 @@ fs(FG); Mg = W(SOL, "wrist.R") @ REL["S_R_pinch"] @ Matrix.Rotation(math.radians
 LEAF.rotation_mode = 'QUATERNION'
 for f in range(200, FG + 1, 4):
     u = (FG - f) / 100.0
-    off = Vector((0.35 * math.sin(f / 9.0) * u, 0.12 * math.cos(f / 7.0) * u, 2.4 * u))
+    off = Vector((0.35 * math.sin(f / 9.0) * u, 0.12 * math.cos(f / 7.0) * u, 2.4 * u)) + fw1 * 0.35 * min(1.0, u * 3)
     R = Mg.to_quaternion() @ Quaternion(Vector((1, 0.3, 0)).normalized(), 1.4 * math.sin(f / 6.0) * u)
     M = R.to_matrix().to_4x4(); M.translation = Mg.translation + off
     key_basis(LEAF, f, M)
@@ -351,10 +352,10 @@ log("trunk front y", round(TY, 3))
 S6 = Vector((0.0, TY - 0.20, 0)); Y6 = 0.0
 stand(HS_, SC_, 1575, S5 + fw5 * -0.15, Y5 - 10, flex=8)
 for s in "LR": hang_hand(SC_, s, 1575, bend=0.3)
-RUN = [(1585, (S5.x, S5.y + 0.05)), (1615, (-1.0, 2.2)), (1650, (-0.5, 4.2)), (1690, (S6.x, S6.y - 0.25))]
+RUN = [(1585, (S5.x, S5.y + 0.05)), (1615, (-1.0, 2.2)), (1650, (-0.5, 4.2)), (1690, (S6.x + 0.15, S6.y - 0.95))]
 path_walk(HS_, SC_, RUN, 1585, 1690, end_yaw=-170.0, stride=0.95, lift=0.10, crouch_=0.12, lean=16)
 # he spins round and presses his back to the trunk
-stand(HS_, SC_, 1705, S6 + Vector((0, -0.05, 0)), -80.0, flex=-2)
+stand(HS_, SC_, 1705, S6 + Vector((0.08, -0.55, 0)), -80.0, flex=-2)
 stand(HS_, SC_, 1720, S6, Y6, flex=-6)
 for f in range(1740, 1969, 38):
     dz_ = -0.22 if 1780 <= f <= 1860 else 0.0          # he slides down the trunk, pressed flat, then back up
@@ -424,12 +425,14 @@ for f, t in ((2330, (6, -2, 1.6)), (2380, (4, -0.5, 1.6))): head_to(SC_, f, t)
 face(SOL, 2340, brow=0.9, jaw=0.35)
 crouch(2385, S6 + Vector((0.3, -0.25, 0)), 120.0, depth=0.40, flex=30)
 knees_hands(2385, 120.0)
-YG = 180.0; SG = Vector((0.75, TY - 0.55, 0))
-crouch(2420, SG, YG, depth=0.30, flex=18)
+YG = 180.0
+AX_R = Vector((0, 0.21, 0.98)).normalized()           # the rifle leans back onto the bark
+P_g = Vector((0.52, 0, 0.67 * AX_R.z + 0.015)); P_g.y = trunk_y(0.52, 1.15) - 0.43 * AX_R.y - 0.02
+SG = Vector((P_g.x + 0.22, P_g.y - 0.52, 0))
+crouch(2420, SG, YG, depth=0.40, flex=8)
 fs(2420); sh = Wh(SOL, "upperarm01.L"); lfg = lat_of(YG); fwg = yaw_dir(YG)
-P_g = sh + fwg * 0.36 + lfg * 0.04; P_g.z = (0.555 + X_FORE * (-BUTT)) + 0.015
 apply_pose(SOL, "L", "open_alarm", 2404)
-RIF_hand = rod_hand(HS_, SOL, "L", 2420, P_g, -lfg, REL["S_L_fore"], G_FORE, pole=sh + lfg * 0.45 + Vector((0, 0, -0.35)))
+RIF_hand = rod_hand(HS_, SOL, "L", 2420, P_g, -lfg, REL["S_L_fore"], G_FORE, pole=sh + lfg * 0.45 + Vector((0, 0, -0.35)), up=AX_R)
 # the rifle stands upright against the trunk exactly where the hand closes on it
 RIF0 = RIF_hand
 log("rifle at trunk", tuple(round(x, 3) for x in RIF0.translation), "trunk y", round(TY, 3), "butt z", round((RIF0 @ Vector((BUTT * 0.555, 0, 0))).z, 3))
@@ -489,7 +492,7 @@ log("salute tip", tuple(round(x, 3) for x in tip))
 hang_hand(SC_, "R", 2995, bend=0.1)
 face(SOL, 2945, brow=0.2, squint=0.3, jaw=0.0); face(SOL, 2985, brow=0.4, squint=0.5)
 MID = (S10 + C9) / 2
-P_off = Vector((MID.x - 0.10, MID.y + 0.12, 1.02))
+P_off = Vector((MID.x + 0.03, MID.y + 0.16, 0.98))
 stand(HS_, SC_, 3000, S10, Y10, flex=4, stance=0.07)
 carry(3000, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, Y10)
 stand(HS_, SC_, 3040, S10, Y10, flex=10, stance=0.07)

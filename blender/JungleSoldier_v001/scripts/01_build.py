@@ -439,10 +439,10 @@ def leaflet_mesh(name, w=0.15, h=0.21, bend=0.012):
 LEAF = leaflet_mesh("Leaflet_Hero"); to_col(LEAF, C_PROP)
 LEAF_INST = leaflet_mesh("Leaflet_Inst"); to_col(LEAF_INST, C_LIB)
 BALL = None
-bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=0.035)
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=0.028)
 BALL = bpy.context.active_object; BALL.name = "Leaflet_Crumpled"
 for v in BALL.data.vertices: v.co *= 1.0 + 0.35 * pnoise(v.co * 70)
-BALL.data.materials.append(M_LEAF); bpy.ops.object.shade_flat(); to_col(BALL, C_PROP)
+BALL.data.materials.append(mat("M_PaperBall", (0.93, 0.91, 0.84), rough=0.7)); bpy.ops.object.shade_flat(); to_col(BALL, C_PROP)
 
 # ================================================================== aircraft (no national markings anywhere: flat paint)
 def aircraft(fname, name, length_axis, length, paint, keep=None):
@@ -557,7 +557,17 @@ def leaflet_rain():
     rz = math_('ADD', math_('MULTIPLY', dte, rnd(-2, 2, 20)), rnd(0, 6.28, 21))
     cr_ = node("ShaderNodeCombineXYZ"); Lk(rx, cr_.inputs[0]); Lk(ry, cr_.inputs[1]); Lk(rz, cr_.inputs[2])
     oi = node("GeometryNodeObjectInfo"); oi.inputs["Object"].default_value = LEAF_INST; oi.transform_space = 'ORIGINAL'
-    inst = node("GeometryNodeInstanceOnPoints"); Lk(setp.outputs[0], inst.inputs["Points"]); Lk(oi.outputs["Geometry"], inst.inputs["Instance"])
+    # no leaflet passes through the soldier: points inside a 0.5 m column round him (LeafShield rides his spine) are removed
+    shd = bpy.data.objects.new("LeafShield", None); C_SKY.objects.link(shd)
+    so_ = node("GeometryNodeObjectInfo"); so_.inputs["Object"].default_value = shd; so_.transform_space = 'ORIGINAL'
+    ssep = node("ShaderNodeSeparateXYZ"); Lk(so_.outputs["Location"], ssep.inputs[0])
+    psep = node("ShaderNodeSeparateXYZ"); Lk(node("GeometryNodeInputPosition").outputs[0], psep.inputs[0])
+    ddx = math_('SUBTRACT', psep.outputs[0], ssep.outputs[0]); ddy = math_('SUBTRACT', psep.outputs[1], ssep.outputs[1])
+    r2 = math_('ADD', math_('MULTIPLY', ddx, ddx), math_('MULTIPLY', ddy, ddy))
+    inside = math_('MULTIPLY', math_('LESS_THAN', r2, 0.30), math_('LESS_THAN', psep.outputs[2], 2.1))
+    inside = math_('MULTIPLY', inside, math_('GREATER_THAN', psep.outputs[2], 0.06))
+    dele = node("GeometryNodeDeleteGeometry"); Lk(setp.outputs[0], dele.inputs["Geometry"]); Lk(inside, dele.inputs["Selection"])
+    inst = node("GeometryNodeInstanceOnPoints"); Lk(dele.outputs[0], inst.inputs["Points"]); Lk(oi.outputs["Geometry"], inst.inputs["Instance"])
     Lk(cr_.outputs[0], inst.inputs["Rotation"])
     scl = math_('MULTIPLY', alive, rnd(0.9, 1.15, 22))
     Lk(scl, inst.inputs["Scale"]); Lk(alive, inst.inputs["Selection"])
