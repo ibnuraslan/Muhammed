@@ -111,7 +111,7 @@ c_ = O["Basin"].matrix_world.translation
 def set_target(f, s, Tw):
     pb = MAN.pose.bones["IK_hand." + s]; fs(f)
     M = pb.matrix.copy(); M.translation = MAN.matrix_world.inverted() @ Tw; pb.matrix = M; pb.keyframe_insert("location", frame=f)
-def range_fix(a, b, s, r=10):
+def range_fix(a, b, s, r=16):
     """one smooth solution per range: the hand path (snapped to what the arm can reach) is smoothed, then a single
     offset that clears every frame is blended in and out over r frames"""
     F = list(range(a - r, b + r + 1)); base = {}
@@ -126,6 +126,19 @@ def range_fix(a, b, s, r=10):
         for f in F: set_target(f, s, sm[f] + vec * ramp_w(f, a, b, r))
         if all(basin_depth(f, s) > -0.0005 for f in range(a, b + 1)):
             print("CONTACT range", a, b, s, "cleared with offset (mm)", tuple(round(x * 1000) for x in vec)); return True
+    # the path itself sweeps through the wall: park the hand at one rest point on the rim (eased in/out) instead
+    bb = [O["Basin"].matrix_world @ Vector(c) for c in O["Basin"].bound_box]
+    rim_z = max(v.z for v in bb); Rr = (max(v.x for v in bb) - min(v.x for v in bb)) / 2
+    fs((a + b) // 2); W = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head - c_; W.z = 0
+    for rr in (1.0, 1.08, 0.9, 1.15):
+        for hz in (0.035, 0.05, 0.07, 0.10):
+            P = c_.copy(); P.z = 0; P += W.normalized() * Rr * rr; P.z = rim_z + hz
+            for f in F:
+                w = ramp_w(f, a, b, 16 if r < 16 else r)
+                set_target(f, s, sm[f].lerp(P, w))
+            if all(basin_depth(f, s) > -0.0005 for f in range(a, b + 1)):
+                print("CONTACT range", a, b, s, "cleared: hand resting on the rim", round(rr, 2), "R, wrist", hz, "m above"); return True
+    for f in F: set_target(f, s, sm[f])
     print("CONTACT range", a, b, s, "NOT cleared"); return False
 def ramp_w(f, a, b, r):
     if f < a - r or f > b + r: return 0.0
