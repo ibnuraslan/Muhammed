@@ -236,7 +236,7 @@ for f, a in ((1, 0), (BANG - 1, 0), (BANG, -4), (BANG + 5, -98), (BANG + 9, -92)
     DOOR.rotation_euler = (0, 0, math.radians(a)); DOOR.keyframe_insert("rotation_euler", frame=f)
 set_interp(DOOR, 'LINEAR')
 corl = O["COR_Light"].data; e0 = corl.energy
-for f, e in ((1, e0), (BANG, e0), (BANG + 3, 1400.0), (BANG + 12, 700.0), (BANG + 40, 450.0), (END, 450.0)):
+for f, e in ((1, e0), (BANG, e0), (BANG + 3, 1400.0), (BANG + 12, 600.0), (BANG + 40, 260.0), (END, 260.0)):
     corl.energy = e; corl.keyframe_insert("energy", frame=f)
 UP0 = BANG + 6
 p_recline(UP0); hands_relaxed_recline(UP0)
@@ -335,30 +335,27 @@ for f in (RISE1, SH0, SH0 + 50, 3140):
 for f in (RISE1, SH0 + 60, 3140):
     for s in "LR": hang_hand(PC, s, f, swing=0.03, out=0.06, bend=0.25)
 
-# beat 12 (3144-3394): led toward the door (chest-up framing); he looks back over his shoulder at the wall
-LEAD0, LEAD1 = 3150, 3300
-lead_path = path_fn([(LEAD0, P_STAND), (LEAD0 + 60, Vector((0.10, 0.55, 0))), (LEAD1, Vector((1.05, -0.05, 0)))])
-lead_yaw = yaw_fn([(LEAD0, 0), (LEAD0 + 60, 40), (LEAD1, 62)])
-HP.walk(lead_path, lead_yaw, LEAD0, LEAD1, stride=0.62, lean=4.0)
-for f in range(LEAD0, LEAD1, 30):
-    look_at(PC, f, card_c("WED"), limit=(80, 30), blend=0.85)
-    for s in "LR": hang_hand(PC, s, f, swing=0.02, out=0.06, bend=0.25)
-for H, C_, off, yw0 in ((HA, AC, Vector((0.10, -0.62, 0)), A_STOP_YAW), (HB, BC, Vector((-0.44, 0.0, 0)), B_STOP_YAW)):   # A leads ahead (clear of the cot), B holds his right arm
-    def gp(f, off=off):
-        p = lead_path(f); yw = lead_yaw(f); R = Matrix.Rotation(math.radians(yw), 3, 'Z'); return p + R @ off
-    def gy(f, yw0=yw0):
-        u = smoothstep((f - LEAD0) / 50.0); t = lead_yaw(f)
-        while t - yw0 > 180: t -= 360
-        while t - yw0 < -180: t += 360
-        return yw0 + (t - yw0) * u
-    H.walk(gp, gy, LEAD0, LEAD1, stride=0.62, lean=4.0)
-    for s in "LR":                                     # hands keyed AFTER the walk so they follow the body (no stretched arms)
-        for f in range(LEAD0, 3420, 12):
-            fs(f); hang_hand(C_, s, f, swing=0.06 * math.sin(f / 6.0) * (1 if s == "L" else -1), bend=0.15)
-# out of the room once off camera (3400): parked in the corridor
-for H, C_, rig, p in ((HP, PC, PRIS, Vector((3.6, -0.9, 0))), (HA, AC, GA, Vector((3.7, 0.3, 0))), (HB, BC, GB, Vector((3.0, 0.4, 0)))):
-    stand(H, C_, 3400, p, 90)
-    constant_around(rig, LEAD1 - 1, 3400)
+# beat 12-13 (3144-END): the guards HOLD him by the cot (no walk-out, no cut); he turns his head to stare at the wall
+# where WED re-forms and is stamped. The camera keeps his head/shoulder in frame to the last frame.
+for f, fl in ((3150, -2), (3300, -1), (3450, 1), (3600, 2), (3720, -3), (END, -1)):
+    stand(HP, PC, f, P_STAND, 0, flex=fl); key_spine(PC, f, flex=fl, twist=-10 if f >= 3300 else -4)
+    for s in "LR": hang_hand(PC, s, f, swing=0.03, out=0.07, bend=0.25)
+for f in (3170, 3260, 3400, 3550, 3700, END):
+    look_at(PC, f, card_c("WED") + Vector((0, 0, 0.02 * math.sin(f / 40.0))), limit=(80, 30), blend=0.9)
+for f, kw in ((3200, dict(brow=0.7, jaw=0.2)), (3394, dict(brow=0.4, squint=0.3)), (3560, dict(brow=0.9, jaw=0.25)),
+              (wf("surprising"), dict(brow=1.0, jaw=0.45)), (END, dict(brow=0.9, jaw=0.35))):
+    key_face(PRIS, f, **kw)
+blinks(PRIS, [3250, 3480, 3640])
+for which in "AB":
+    for f in range(3138, END + 1, 4):
+        guard_grip(f, which)
+for H, C_, rig, stop, yw in ((HA, AC, GA, GA_STOP, A_STOP_YAW), (HB, BC, GB, GB_STOP, B_STOP_YAW)):
+    o_side = "L" if rig is GA else "R"
+    for f, fl in ((3300, 5), (3500, 3), (3700, 6), (END, 4)):
+        stand(H, C_, f, stop, yw, flex=fl); key_spine(C_, f, flex=fl)
+    for f in range(3150, END + 1, 20):
+        fs(f); hang_hand(C_, o_side, f, swing=0.03 * math.sin(f / 9.0), bend=0.15)
+    for f in range(3150, END, 40): look_at(C_, f, P_STAND + Vector((0, 0, 1.6)), blend=0.7)
 
 # guards before the walk-in: parked in the corridor out of view, and they are also parked there during the court
 # ================================================================== the calendar cards
@@ -475,7 +472,7 @@ for f, (bot, top) in ((1, ((0.05, 0.10, 0.45), (0.01, 0.02, 0.15))), (MORN - 30,
     ramp.color_ramp.elements[0].color = (*bot, 1); ramp.color_ramp.elements[1].color = (*top, 1)
     ramp.color_ramp.elements[0].keyframe_insert("color", frame=f); ramp.color_ramp.elements[1].keyframe_insert("color", frame=f)
 dust = bpy.data.materials["M_Dust"].node_tree.nodes["Principled Volume"].inputs["Density"]
-for f, v in ((1, 0.012), (MORN - 30, 0.012), (MORN + 20, 0.05), (END, 0.04)):
+for f, v in ((1, 0.010), (MORN - 30, 0.010), (MORN + 20, 0.018), (END, 0.014)):   # no milky haze
     dust.default_value = v; dust.keyframe_insert("default_value", frame=f)
 ctsun = O["CT_Sun"].data
 for f, e in ((1, ctsun.energy), (609, ctsun.energy), (SW, 0.0)):
