@@ -1,0 +1,6 @@
+{"fps": 60, "end": 2320,
+ "anchors": [[1, 1, null], [194, 114, null], [375, 290, null], [519, 389, null], [719, 564, null],
+             [1044, 827, null], [1269, 968, null], [1280, 978, null], [1378, 1074, null], [1544, 1177, null],
+             [1645, 1259, null], [1994, 1494, null], [2196, 1612, null], [2208, 1624, null], [2219, 1630, null],
+             [2344, 1790, null], [2719, 2081, null], [3024, 2320, null]],
+ "notes": "beat starts on the first VO word (1 + round(t*60)): b2 'but' 1.88, b3 'He' 6.46, b4 'More' 9.38, b5 'The' 13.76, b6 'so' 16.12, b7 'According' 19.60, b8 'It' 24.88, b9 'only' 27.14, b10 'The' 29.82, b11 'although' 34.66; 375 impact, 1280-1378 logo kept at 1.6 s, 1645 blast on 'blast' 20.96, 2196-2208 black kept at 12 frames; end 2320 (last word ends 37.76 s)"}

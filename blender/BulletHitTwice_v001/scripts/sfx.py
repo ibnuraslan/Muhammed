@@ -1,7 +1,8 @@
 """BulletHitTwice v001: the SFX bed, fully synthesised here (numpy), so every sound is CC0 by construction.
-python3 sfx.py <out.wav> [timing.json]
-Events are placed on the film's frames (frame f -> t = (f - 1) / 60 s). timing.json holds B and E from the
-.blend (sc["B"], sc["E"]); without it the blocking timeline below is used. Peaks: the blast at about -12 dBFS,
+python3 sfx.py <out.wav> [anchors.json]
+Events are written on the blocking timeline below. With the VO anchors (review/C09.anchors.json, the same
+piecewise-linear warp pipeline/retime_to_vo.py applied to the .blend) every frame f is warped first, so each
+sound lands on the retimed picture (t = (warp(f) - 1) / 60 s). Peaks: the blast at about -15.5 dBFS (12 dB under the VO peak),
 everything else -18 to -30 dBFS, so the bed sits ~12 dB or more under a normal VO. No music, no constant noise."""
 import sys, json, wave, numpy as np
 OUT = sys.argv[1]
@@ -9,12 +10,18 @@ SR = 48000
 B = dict(b1=1, b2=194, b3=519, b4=719, b5=1044, b6=1269, b7=1544, b8=1994, b9=2219, b10=2344, b11=2719, end=3024)
 E = dict(GRAZE=110, IMPACT=375, CUT_ON=428, CUT_OFF=552, TL0=740, TL1=960, BACK=930, BLAST=1645, OUT=1795, BLACK=2196,
          BLACK_END=2208, WHITE=2356, NEWS=2362)
+AN = [(1, 1), (B["end"], B["end"])]
 if len(sys.argv) > 2:
-    j = json.load(open(sys.argv[2])); B.update(j.get("B", {})); E.update(j.get("E", {}))
-N = int((B["end"] + 30) / 60 * SR)
+    AN = [(o, n) for o, n, _ in json.load(open(sys.argv[2]))["anchors"]]
+def warp(x):
+    if x <= AN[0][0]: return AN[0][1] + (x - AN[0][0])
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
+N = int((warp(B["end"]) + 30) / 60 * SR)
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(9)
-def t_(f): return (f - 1) / 60.0
+def t_(f): return (warp(f) - 1) / 60.0
 def db(x): return 10 ** (x / 20.0)
 def noise(n): return rng.standard_normal(n)
 def shape(x, lo=None, hi=None, tilt=0.0):
@@ -113,7 +120,7 @@ add(norm(sweep_noise(0.5, 300, 1500, q=0.5) * np.hanning(int(0.5 * SR)), -27), E
 for f in (E["NEWS"] + 4, 2470, 2600, 2760, 2900):
     n = int(0.45 * SR); add(norm(shape(noise(n), 1200, 9000) * env(n, 0.06, 0.14) * (1 + 0.5 * np.sin(np.arange(n) / SR * 60)), -30), f, pan=rng.uniform(-0.4, 0.4))
 mx = max(np.max(np.abs(L)), np.max(np.abs(R)))
-if mx > db(-11.5): L *= db(-11.5) / mx; R *= db(-11.5) / mx
+if mx > db(-15.5): L *= db(-15.5) / mx; R *= db(-15.5) / mx   # 12 dB under the client VO peak (-3.3 dBFS)
 st = np.stack([L, R], 1); st = (np.clip(st, -1, 1) * 32767).astype(np.int16)
 w = wave.open(OUT, "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(st.tobytes()); w.close()
-print("SFX_OK", OUT, round(N / SR, 2), "s, peak dBFS", round(20 * np.log10(max(mx, 1e-9)), 1))
+print("SFX_OK", OUT, round(N / SR, 2), "s, peak dBFS", round(20 * np.log10(max(np.max(np.abs(L)), np.max(np.abs(R)), 1e-9)), 1))

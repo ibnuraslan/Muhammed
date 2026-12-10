@@ -10,6 +10,11 @@ if se:
     strips = se.strips if hasattr(se, "strips") else se.sequences
     for s_ in list(strips):
         if s_.type == 'SOUND': s_.sound.filepath = vo
+# empty image-texture nodes (the MPFB fedora's unused displacement map) log "Image file does not exist" on the farm
+for m in bpy.data.materials:
+    if m.node_tree:
+        for n in [n for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image is None]:
+            print("DROP empty image node", m.name, n.name); m.node_tree.nodes.remove(n)
 # grip proxies and helper objects that never render
 for o in list(bpy.data.objects):
     if o.name.startswith(("GP_", "AxeGripProxy", "FenceSrc", "SnapCam")) or o.name.startswith("ShockRing"): bpy.data.objects.remove(o, do_unlink=True)
