@@ -27,9 +27,9 @@ sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage 
 sc.render.fps, sc.render.fps_base = 60, 1.0
 import json
 B_ = json.loads(sc["B"]); sc.frame_start, sc.frame_end = 1, B_["end"]
-# render-time budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 11 samples with OIDN (the blast frames ran 131 s at 14, 98 s at 10, no visible difference), short light paths
+# render-time budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 9 samples with OIDN (blast frames: 131 s at 14 and 127 s at 11 for f1340, 107 s at 9; no visible difference), short light paths
 cy = sc.cycles
-cy.samples = 11; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4
+cy.samples = 9; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4
 cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 3; cy.transparent_max_bounces = 12
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
