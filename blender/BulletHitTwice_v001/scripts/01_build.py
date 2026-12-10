@@ -275,7 +275,7 @@ rim = nt.nodes.new("ShaderNodeMath"); rim.operation = 'GREATER_THAN'; rim.inputs
 nt.links.new(ln.outputs["Value"], rim.inputs[0])
 mixr = nt.nodes.new("ShaderNodeMix"); mixr.data_type = 'RGBA'; mixr.inputs["B"].default_value = (0.20, 0.11, 0.05, 1)
 nt.links.new(rim.outputs[0], mixr.inputs["Factor"]); nt.links.new(rr.outputs["Color"], mixr.inputs["A"]); nt.links.new(mixr.outputs["Result"], p.inputs["Base Color"])
-p.inputs["Roughness"].default_value = 0.55; p.inputs["Coat Weight"].default_value = 0.15
+p.inputs["Roughness"].default_value = 0.8; p.inputs["Coat Weight"].default_value = 0.0; p.inputs["Specular IOR Level"].default_value = 0.2
 for o in (TOP, STUMP, BAND):
     o.data.materials.append(M_RINGS); mi = len(o.data.materials) - 1
     for pl in o.data.polygons:
@@ -355,15 +355,18 @@ for a_, b_ in zip(rings, rings[1:]):
 bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
 me = bpy.data.meshes.new("Bullet"); bm.to_mesh(me); bm.free()
 BULLET = bpy.data.objects.new("Bullet", me); C_PROP.objects.link(BULLET); me.materials.append(M_COPPER); BULLET.visible_shadow = False
-try: BULLET.cycles.use_motion_blur = False
-except Exception: pass
+# motion blur stays ON for the bullet: the camera tracks it, so its relative motion is ~0 and it renders sharp (the old ghost came from the separate groove objects, now joined)
 for pl in me.polygons: pl.use_smooth = True
 me.transform(Matrix.Translation((0, 0, -0.0125)))      # origin at its middle, nose +Z
 # cannelure band (two dark grooves) so it reads as a bullet, not a pill
+GRV = []
 for zz in (-0.0075, -0.0045):
     bpy.ops.mesh.primitive_torus_add(major_radius=0.00502, minor_radius=0.00035, major_segments=32, minor_segments=6, location=(0, 0, zz))
     t_ = bpy.context.active_object; t_.data.materials.append(mat("M_BulletGroove", (0.25, 0.12, 0.06), rough=0.4, metal=1.0))
-    t_.parent = BULLET; to_col(t_, C_PROP); t_.name = "BulletGroove"
+    t_.matrix_world = BULLET.matrix_world @ t_.matrix_world; GRV.append(t_)
+bpy.ops.object.select_all(action='DESELECT')
+for t_ in GRV: t_.select_set(True)
+BULLET.select_set(True); bpy.context.view_layer.objects.active = BULLET; bpy.ops.object.join()      # ONE object: one visibility, no blur on its parts
 # shock rings + trail (stylised air disturbance in bullet time)
 M_RING = mat("M_ShockRing", (0.9, 0.95, 1.0), rough=0.2, emit=((0.85, 0.92, 1.0), 0.6)); M_RING.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.12
 RINGS = []

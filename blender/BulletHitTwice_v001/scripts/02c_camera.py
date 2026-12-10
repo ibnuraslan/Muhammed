@@ -26,6 +26,7 @@ def chase2(f, back=0.16, lat=0.08, up=0.03):
     b = bp(f); d = (HEAD2 - b).normalized(); side = Vector((-d.y, d.x, 0)).normalized()
     return b - d * back - side * lat + UP * up
 BDIR = (HEAD2 - EXIT); BDIR.z = 0; BDIR.normalize(); BSIDE = Vector((-BDIR.y, BDIR.x, 0))
+SLC = Vector((0, 0, sc["ZC"]))
 SEG = [
     # b1: bullet time, orbit round his head from front-right to his right side, the bullet beside the temple
     (1, lambda: borb(1, 40, 0.17), lambda: bp(1).lerp(hd(1), 0.35), 30),
@@ -52,8 +53,10 @@ SEG = [
     (E["IMPACT"], lambda: BARK + BN_ * 0.50 + PERP * 0.08 + UP * 0.04, lambda: BARK, 34),
     (415, lambda: BARK + BN_ * 0.45 + PERP * 0.04, lambda: BARK, 34),
     (E["CUT_ON"], lambda: BARK + BN_ * 0.38 - PERP * 0.05, lambda: LODGE, 34),
-    (470, lambda: LODGE + BN_ * 0.11 - PERP * 0.04 + UP * 0.11, lambda: LODGE - LINE * 0.01, 32),
-    (519, lambda: LODGE + BN_ * 0.17 - PERP * 0.08 + UP * 0.16, lambda: LODGE - LINE * 0.02, 32),
+    (452, lambda: SLC + BN_ * 0.95 + UP * 0.75, lambda: SLC.lerp(LODGE, 0.5), 26),
+    (478, lambda: SLC + BN_ * 0.75 + UP * 1.80, lambda: SLC, 24),
+    (500, lambda: SLC.lerp(LODGE, 0.7) + BN_ * 0.35 + UP * 0.55, lambda: SLC.lerp(LODGE, 0.85), 28),
+    (519, lambda: LODGE + BN_ * 0.06 - PERP * 0.07 + UP * 0.24, lambda: LODGE, 30),
     # b3: pull back and whip to him (the cut band leaves frame before it closes), he looks back, walks away
     (529, lambda: LODGE + BN_ * 0.45 - PERP * 0.35 + UP * 0.22, lambda: LODGE.lerp(hd(529), 0.25), 30),
     (538, lambda: LODGE - PERP * 0.9 + BN_ * 0.8 + UP * 0.15, lambda: hd(538), 28),
@@ -85,7 +88,6 @@ SEG = [
     (1428, lambda: DP + DN * 0.65 + SIDE * 1.15 + UP * 0.35, lambda: DP.lerp(hd(1428), 0.45), 30),
     (1444, lambda: MBOX + cside * 1.4 + UP * 1.0, lambda: hd(1444), 30),
     (1458, lambda: MBOX + cside * 0.75 + cdir * 0.35 + UP * 0.35, lambda: MBOX.lerp(hd(1458), 0.45), 32),
-    (1476, lambda: MBOX.lerp(FEND, 0.5) + SIDE * 1.5 + PERP * 0.5 + UP * 0.9, lambda: hd(1476), 30),
     (1494, lambda: FEND + DN * 0.55 + SIDE * 0.95 + UP * 0.45, lambda: FEND.lerp(hd(1494), 0.45), 30),
     (1524, lambda: FEND + DN * 1.10 - SIDE * 0.80 + UP * 0.35, lambda: FEND.lerp(hd(1524), 0.5), 26),
     # b7: alongside the run; over his shoulder for the blast; into the fire to the bullet; round behind it
@@ -182,8 +184,9 @@ for f in range(1, END + 1):
     elif f <= E["IMPACT"] or E["OUT"] - 40 <= f < E["BLACK"]: foc = BUL.matrix_world.translation
     else:
         a0, a1, ft_ = [t for t in tg if t[0] <= f <= t[1]][0]; foc = Vector([ft_[i](f) for i in range(3)])
-    d = max(0.05, (foc - cp).length)
-    cam_d.dof.focus_distance = d; cam_d.dof.aperture_fstop = (11.0 if 1830 <= f < 2060 else 5.6) if d < 0.5 else (8.0 if d < 1.5 else 11.0)
+    vdir = (CAM.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized()
+    d = max(0.03, (foc - cp).dot(vdir))          # Blender focuses on depth along the view axis, not the straight distance
+    cam_d.dof.focus_distance = d; cam_d.dof.aperture_fstop = 22.0 if d < 0.2 else ((11.0 if 1830 <= f < 2060 else 5.6) if d < 0.5 else (8.0 if d < 1.5 else 11.0))
     cam_d.dof.keyframe_insert("focus_distance", frame=f); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
 set_interp(CAM, 'LINEAR'); set_interp(cam_d, 'LINEAR')
 # flash card: a plane 8 mm in front of the lens, transparent except the 12 black frames and the short white of the smoke
@@ -248,4 +251,16 @@ for f in range(1, END + 1):
         worst.append((min(ang, 360 - ang), mv, f))
     _prev = M
 worst.sort(reverse=True); log("camera worst turns", [(round(a, 1), round(m, 2), f) for a, m, f in worst[:6]])
+# the crown is lifted out of the picture while the camera looks down on the slice (it goes and comes back unseen)
+CROWN = [O["Oak_Top"]] + [o for o in O if o.name.startswith("Oak_Leaves")]
+for f in range(E["CUT_ON"] - 20, 478):
+    if not in_view(CROWN, f):
+        for o in CROWN: vis(o, 1, True); vis(o, f, False)
+        log("crown off", f); break
+else:
+    log("CROWN_OFF_SEEN")
+for f in range(E["CUT_OFF"], 700):
+    if not in_view(CROWN, f):
+        for o in CROWN: vis(o, f, True)
+        log("crown on", f); break
 log("camera done")
