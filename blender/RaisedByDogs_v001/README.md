@@ -1,6 +1,6 @@
 # RaisedByDogs_v001: "The Girl Who Lived With Dogs" (batch 3, C05)
 
-**Status: delivered for render after the cleanup round.** Independent review: PASS, no must-fix. Render check: PASS (below).
+**Status: READY. Signed off by the director at 20b81ad** (package md5 `89990f0460c05ed337c316dde47b74c4`). Independent review: PASS, no must-fix. Render check: PASS (below).
 The deliverable is `RaisedByDogs_v001_60fps.blend`, and its render sheet is `SETTINGS.md`.
 
 ## The film
