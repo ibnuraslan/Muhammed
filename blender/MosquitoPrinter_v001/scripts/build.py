@@ -996,16 +996,16 @@ key(M_LIVE, b11s + 35, loc=LAND + V(-5.5, 3.5, 6.5), rot=(math.radians(10), 0, f
 key(M_LIVE, b11s + 70, loc=LAND + V(-2.0, 0.6, 2.2), rot=(math.radians(6), 0, face_x + 0.15))
 key(M_LIVE, b11s + 95, loc=LAND + V(0, 0, 0.05), rot=(0, 0, face_x))
 key(M_LIVE, b11s + 105, loc=LAND, rot=(0, 0, face_x))
-key(M_LIVE, b12s + 105, loc=LAND, rot=(0, 0, face_x))
-key(M_LIVE, b12s + 122, loc=LAND + V(-0.5, -1.0, 5.0), rot=(math.radians(12), 0, face_x - 0.2))
-key(M_LIVE, b12s + 175, loc=LAND + V(-25, -40, 60), rot=(math.radians(16), 0, face_x - 0.8))
-wings_flap(P_LIVE, b10e - 26, b11s + 96); wings_rest(P_LIVE, b11s + 100); wings_rest(P_LIVE, b12s + 100)
-wings_flap(P_LIVE, b12s + 104, b12s + 178)
+key(M_LIVE, b12s + 22, loc=LAND, rot=(0, 0, face_x))
+key(M_LIVE, b12s + 42, loc=LAND + V(-0.5, -1.0, 5.0), rot=(math.radians(12), 0, face_x - 0.2))
+key(M_LIVE, b12s + 95, loc=LAND + V(-25, -40, 60), rot=(math.radians(16), 0, face_x - 0.8))
+wings_flap(P_LIVE, b10e - 26, b11s + 96); wings_rest(P_LIVE, b11s + 100); wings_rest(P_LIVE, b12s + 18)
+wings_flap(P_LIVE, b12s + 20, b12s + 100)
 antennae(P_LIVE, b11s, b12s + 180, 0.1, 15)
 for f_ in range(b11s + 100, b12s + 100, 16):
     ab.scale = (1, 1, 1); ab.keyframe_insert('scale', frame=f_); ab.scale = (1.06, 1.0, 1.08); ab.keyframe_insert('scale', frame=f_ + 8)
 for o in [M_LIVE] + list(M_LIVE.children_recursive):
-    if o.type == 'MESH': vis(o, b12s + 176, False)
+    if o.type == 'MESH': vis(o, b12s + 100, False)
 set_interp(M_LIVE, 'BEZIER')
 # specimen stays on the slide, hidden once the printer assembles (camera is close on the needle then)
 for o in [M_SPEC] + list(M_SPEC.children_recursive):
