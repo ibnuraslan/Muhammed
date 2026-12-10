@@ -1,6 +1,6 @@
 # WorldWalker_v001: C20, "He Has Been Walking Across Continents For 27 Years" (batch 3)
 
-**Status: READY.** Signed off by the director on commit 04c8451 (.blend md5 e45544827436e13a136b23c6b88976a3). Render check: PASS (below).
+**Status: SUPERSEDED: textures swapped, do not render.** Use `WorldWalker_v002` instead (the packager's name-based de-dup swapped GLB textures in this file).
 
 - File: `WorldWalker_v001_60fps.blend` (64.6 MB, everything packed, opens with `--factory-startup`).
 - Timeline: the client VO `WorldWalker_v001_VO.mp3` (43.5 s), beats from its pauses (`beats.json`), frames 1–2641 at 60 fps (44.0 s).

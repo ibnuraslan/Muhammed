@@ -1,6 +1,6 @@
 # WorldWalker_v002: C20, "He Has Been Walking Across Continents For 27 Years" (batch 3)
 
-**Status: IN REVIEW (texture fix of the signed-off v001), Render check: PASS.** v002 re-packs the exact v001 animation (same scripts and same anim build) with a fixed packager. In v001, the name-based image de-dup merged 10 DIFFERENT GLB textures (Image_0/1/2 on the ferns, tropical plants, hourglass, houses, rucksack and machete). v002 de-dups only pixel-identical images (just the two DaKrasFilms logo copies).
+**Status: READY.** Signed off by the director on commit c964fbc (.blend md5 e7a9c42bbee4be8d3c38c054f62cffc9). Texture fix of v001, Render check: PASS. v002 re-packs the exact v001 animation (same scripts and same anim build) with a fixed packager. In v001, the name-based image de-dup merged 10 DIFFERENT GLB textures (Image_0/1/2 on the ferns, tropical plants, hourglass, houses, rucksack and machete). v002 de-dups only pixel-identical images (just the two DaKrasFilms logo copies).
 
 - File: `WorldWalker_v002_60fps.blend` (70.3 MB, everything packed, opens with `--factory-startup`).
 - Timeline: the client VO `WorldWalker_v002_VO.mp3` (43.5 s), beats from its pauses (`beats.json`), frames 1–2641 at 60 fps (44.0 s).
