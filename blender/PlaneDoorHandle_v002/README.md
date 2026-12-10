@@ -24,14 +24,14 @@ blender -b anim.blend --python scripts/03_package.py -- <dir> PlaneDoorHandle_v0
 ## The film
 | Beat | Frames | Picture |
 |---|---|---|
-| B1 | 1–198 | **The myth, frame 1 already moving.** A 3/4 close-up of his straining face as he yanks the red lever, his other palm on the door. Hot "imagination" grade. The seal bursts, the plug door blasts out and tumbles away into the sunset, and debris rips toward the hole. He catches the assist bar, and the camera pushes in on his screaming face with the hole behind him. |
+| B1 | 1–198 | **The myth, frame 1 already moving.** A 3/4 close-up of his straining face as he yanks the red lever, his other hand gripping the door's assist bar. Hot "imagination" grade. The seal bursts, the plug door blasts out and tumbles away into the sunset, and debris rips toward the hole. He catches the assist bar, and the camera pushes in on his screaming face with the hole behind him. |
 | B2 | 199–479 | The passengers' faces with the gaping hole behind them. On "sucked outside", a medium shot: he is spread across the doorway, a hand on each jamb, legs pulled into the slipstream (non-graphic). Then a cyan **rewind** back to reality (444–487). |
 | B3 | 480–973 | **Reality.** He heaves and the lever only creaks. The camera rises through the hidden ceiling into a ~1.5 s top-down cutaway: orange arrows of cabin pressure push the walls out and hammer the door into its frame. The camera swoops back down to a close-up of his strained face. |
 | B4 | 974–1130 | One more yank. The lamps flash red and the passengers turn to stare. |
 | B5 | 1131–1342 | The flight attendant (firm, calm) walks up and wraps his forearm (from 1210). The camera rises over her to the DA KRAS FILMS panel. |
 | B6 | 1343–1667 | Through the cockpit doorway: the captain radios on his headset with both hands on the yoke, and the FO turns. The camera flies **out through the windscreen** (a crisp ~0.25 s pass) into a ~1 s hero flyby of the teal/white jet banking at dusk, then dives **back in through the windscreen** (from f1622) onto the captain's face. |
-| B7 | 1668–1955 | **The captain lands it:** his concentrated face and a firm nod, his hands on the yoke, the runway rising through the windscreen. The camera bursts **out through the windscreen** (f1880) and whips round onto the runway. |
-| B8 | 1956–2169 | The plane over the runway (≤ 1 s), the wheels hitting in a burst of tyre smoke (f1960, ≤ 0.7 s), then the camera flies **in through a cabin window** (f2012) and ends on **the man in red in his seat**: he sinks back, exhales and smiles with relief. |
+| B7 | 1668–1955 | **The captain lands it:** his concentrated face and a firm nod, his hands on the yoke, the runway rising through the windscreen. The camera bursts **out through the windscreen** (f1900) and whips round onto the runway. |
+| B8 | 1956–2169 | The plane over the runway (f1900–1960, 1.0 s), the wheels hitting in a burst of tyre smoke (f1960), then the camera flies **in through a cabin window** (f1998, 0.63 s after touchdown) and ends on **the man in red in his seat** (on screen from f2000 to the last frame): he sinks back, closes his eyes for a long relieved exhale, and opens them calm. |
 
 ## Logo
 DA KRAS FILMS is on the purple bulkhead panel and the galley cart, reading in full from about frame 1265 to 1380 (≥ 1.5 s). It is also on both sides of the airliner's tail, the only marking on the fictional teal/white livery.
