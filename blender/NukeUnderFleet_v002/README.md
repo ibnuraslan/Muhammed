@@ -2,23 +2,23 @@
 
 Built from scratch for batch 3 (`blender/briefs/batch3/BATCH3_BRIEF.md`, section C02). The film is 1080×1920 at 60 fps in Cycles. It uses one continuous camera with no cuts and is synced to the client VO `NukeUnderFleet_v002_VO.mp3` (37.9 s, frames 1–2274).
 
-**Status: READY FOR DIRECTOR REVIEW (self-QC PASS on preview 9).** `review/preview.mp4` is a full moving preview of this exact package (37.9 s, VO + SFX; contact pages in `review/pages/`). Every page was watched.
+**Status: READY FOR DIRECTOR REVIEW.** v002 = v001 (9b53623) + the director's crew beats + the finger-scan fix. v001 is kept untouched as delivered.
 
-Package md5: `47f6403fddc4c29fb5faa4037a1566d5`.
+- Package md5: `a710698630557b316b5d44dab82da078`.
+- `review/preview.mp4` is a full moving preview of this exact package (37.9 s, VO + SFX; contact pages in `review/pages/`). Every page was watched.
 
-Director round (3fded06 → this): trimmed, not warped.
-- **Opening:**
-  - The bomb is on screen alone for about 1.8 s (f1–110), then the camera rises up the cable.
-  - It surfaces beside the "60" at about f200, then looks across at the ships.
-- **The white wall is gone:**
-  - The dome (f850–895) whips out in 0.67 s to the crew's whaleboat.
-  - The boat has stopped 1.2 km north-west, outside the surge, and faces ground zero.
-- **Reaction (f936–990, 1 s):** the three sailors' faces, close, with brows up and jaws dropped.
-- **After the reaction:**
-  - The camera circles behind them.
-  - The column rises over the sailors' shoulders (f1036–1146), with LSM-60 bursting small in the distance.
-  - Then a crane up into the wide (f1263).
-- **Empty-water moments:** the pan at f1446–1456 is 0.25 s, and f2081–2086 is 0.15 s.
+Changes since v001:
+- **Crew beats in the aftermath:**
+  - **(a) f1641–1711 (about 1 s):** as the surge reaches the carrier, the sailors shade their eyes, with the column and surge looming behind them. The hand arcs up in front of the chin.
+  - **(b) f2191–2274 (1.4 s), the end:** the camera holds on the three sailors' stunned faces, brows up and jaws dropped.
+  - The "60" fragment now slips under on "bomb was" (f2167), so "practically erased" plays on the crew's faces.
+  - To make room, the fragment-and-ripples shot is trimmed to about 1 s and the carrier-and-surge span is shorter. Nothing is time-warped.
+- **Finger scan (director's mandatory check):** the scan is `scripts/finger_scan.py`.
+  - **Method:** every evaluated hand and finger vertex is tested against the boat, LSM-60, the crate, the hats, the sailor's own outfit and his body away from the arms. Tolerance is 3 mm. The sailor's own sleeves and cuffs are excluded, because a cuff over the wrist is cloth, not a surface contact.
+  - **v001 had:** Sailor 2's fingers in the bench, up to 140 mm, on every boat frame from f623.
+  - **Fix:** each seated hand's wrist is raised in 4 mm steps until it measurably clears the bench. Sailor 2's hands come up 8.8 cm, onto his knees. The deck pose is held until the off-screen boarding.
+  - **Result:** 1087 frames scanned (1–659, 931–1169, 1627–1727, 2187–2274; every frame with a sailor within 40 m of the camera), **0 hits**. The closest contact is the jeans at −1.5 mm.
+  - Full-res crops were checked at f965, f1680 and f2240.
 
 ## Story beats (frames at 60 fps; from the VO word timings, `beats.json`)
 | # | Frames | VO | Action |
@@ -61,10 +61,12 @@ Run on the exact delivered file, `NukeUnderFleet_v002_60fps.blend` (52 MB), open
 
 | Frame | Shot | Time |
 |---|---|---|
-| 1 | The bomb under LSM-60 | 55 s |
+| 1 | The bomb under LSM-60 | 65 s |
 | 520 | Sailors on deck (faces, hands, hats checked in a full-res crop) | 84 s* |
-| 965 | The crew's reaction in the boat (faces, hands, hats checked in a full-res frame) | 45 s |
-| 1300 | Column, cap and falling spray (the heaviest frame) | 102 s |
+| 965 | The crew's reaction in the boat (faces, hands, hats checked in a full-res frame) | 51 s |
+| 1300 | Column, cap and falling spray | 106 s |
+| 1680 | Crew shading their eyes, the surge and column behind (the heaviest frame) | 109 s |
+| 2240 | The ending on the crew's faces | 47 s |
 | 1480 | The camera passes over the carrier | 88 s* |
 | 1700 | The surge reaches the carrier | 92 s* |
 | 2200 | The ending | 47 s* |
