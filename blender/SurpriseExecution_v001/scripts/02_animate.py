@@ -320,10 +320,10 @@ for which in "AB":
     ctrl = AC if which == "A" else BC; rig = GA if which == "A" else GB
     g_side = "R" if which == "A" else "L"; o_side = "L" if which == "A" else "R"
     fs(GRIP0 - 10); hang_hand(ctrl, g_side, GRIP0 - 10, bend=0.2)
-    for f in range(GRIP0, (3398 if which == "B" else LEAD0 + 4), 4):
+    for f in range(GRIP0, (3398 if which == "B" else 3154), 4):   # 3150 = LEAD0 (defined below)
         guard_grip(f, which)
     if which == "A":
-        for f in range(LEAD0 + 16, 3420, 16):
+        for f in range(3166, 3420, 16):
             fs(f); hang_hand(ctrl, g_side, f, swing=0.05 * math.sin(f / 7.0), bend=0.15)
     for f in range(ARR, 3420, 20):
         fs(f); hang_hand(ctrl, o_side, f, bend=0.15)
@@ -350,7 +350,7 @@ HP.walk(lead_path, lead_yaw, LEAD0, LEAD1, stride=0.62, lean=4.0)
 for f in range(LEAD0, LEAD1, 30):
     look_at(PC, f, card_c("WED"), limit=(80, 30), blend=0.85)
     for s in "LR": hang_hand(PC, s, f, swing=0.02, out=0.06, bend=0.25)
-for H, C_, off, yw0 in ((HA, AC, Vector((0.10, -0.62, 0)), A_STOP_YAW), (HB, BC, Vector((-0.44, 0.0, 0)), B_STOP_YAW))   # A leads ahead (clear of the cot), B holds his right arm:
+for H, C_, off, yw0 in ((HA, AC, Vector((0.10, -0.62, 0)), A_STOP_YAW), (HB, BC, Vector((-0.44, 0.0, 0)), B_STOP_YAW)):   # A leads ahead (clear of the cot), B holds his right arm
     def gp(f, off=off):
         p = lead_path(f); yw = lead_yaw(f); R = Matrix.Rotation(math.radians(yw), 3, 'Z'); return p + R @ off
     def gy(f, yw0=yw0):
