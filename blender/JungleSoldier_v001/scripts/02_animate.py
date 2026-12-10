@@ -348,6 +348,7 @@ face(SOL, 1380, brow=-0.3, squint=0.5); face(SOL, 1440, brow=-0.2, squint=0.3, s
 # engine roar: he freezes and looks up (f1470-1543)
 crouch(1470, S5, Y5 + 5, depth=0.32, flex=14); knees_hands(1475, Y5 + 5)
 crouch(1543, S5, Y5 - 5, depth=0.36, flex=6)
+crouch(1562, S5, Y5 - 8, depth=0.20, flex=6)
 for f, t in ((1470, (-1, 3, 2)), (1495, (-6, 8, 25)), (1520, (2, 10, 30)), (1543, (8, 8, 26))): head_to(SC_, f, t)
 face(SOL, 1480, brow=0.9, jaw=0.3); face(SOL, 1543, brow=0.6, squint=0.4, jaw=0.2)
 
@@ -392,17 +393,17 @@ def sit(f, pos, yaw, lean=-14.0, knee=0.42, side=0.0):
     for s in "LR":
         pb = SC_.PB["Pole_knee." + s]
         key_pole(SC_, s, f, pos + fw * 0.7 + lf * (0.06 if s == "L" else -0.06) + Vector((0, 0, 1.2)), kind="knee")
-stand(HS_, SC_, 1969, S6, Y6, flex=-6)
-cut(SOL, 1969)     # the camera is up in the sky (B7): he is seated against the trunk from here on
+stand(HS_, SC_, 1940, S6, Y6, flex=-6)
+crouch(1958, S6 + Vector((0, -0.05, 0)), Y6, depth=0.30, flex=4); knees_hands(1958, Y6)     # he slides down the bark and sits (on camera)
 def sit_hands(f, pos, yaw):
     fw = yaw_dir(yaw); lf = lat_of(yaw)
     for s_, sg in (("L", 1), ("R", -1)):
         fs(f); k_ = Wh(SOL, "lowerleg01." + s_)
-        surface_hand(SC_, s_, f, k_ + Vector((0, 0, 0.075)) + fw * 0.02, fw * 0.8 + Vector((0, 0, -0.5)), pose="relaxed", normal=(0, 0, -1), skin=0.012)
-for f in range(1970, 2320, 30):
+        surface_hand(SC_, s_, f, k_ + Vector((0, 0, 0.085)) - fw * 0.03 + lf * sg * 0.01, fw * 0.9 + Vector((0, 0, -0.35)), pose="relaxed", normal=(0, 0, 1), skin=0.012)
+for f in range(1978, 2320, 30):
     sit(f, S8, Y8 + 5 * math.sin(f / 60), lean=-14 + 2 * math.sin(f / 33))
     sit_hands(f, S8, Y8)
-for f, t in ((1970, (0, -5, 1)), (2200, (12, -8, 30)), (2240, (-8, -6, 30)), (2290, (0, -6, 2)), (2318, (4, -5, 1.6))): head_to(SC_, f, t)
+for f, t in ((1978, (0, -5, 1)), (2080, (2, -6, 1.2)), (2160, (-2, -6, 0.9)), (2240, (0, -6, 1.4)), (2290, (0, -6, 2)), (2318, (4, -5, 1.6))): head_to(SC_, f, t)
 face(SOL, 2200, brow=0.5, squint=0.3, jaw=0.15); face(SOL, 2290, brow=-0.2, squint=0.4)
 # ageing: short hair -> long grey hair (the swap happens at f1969 while the camera is in the sky), uniform fades, old skin
 AGE = []
@@ -411,7 +412,7 @@ for nt in [m.node_tree for m in bpy.data.materials if m.use_nodes] + list(bpy.da
         if n.name.startswith("AGE_MIX"): AGE.append((nt, n))
 log("AGE nodes", len(AGE))
 for nt, n in AGE:
-    for f, v in ((1, 0.0), (1969, 0.0), (1970, 0.55), (2318, 1.0)):
+    for f, v in ((1, 0.0), (1975, 0.0), (2290, 1.0)):
         n.inputs['Factor'].default_value = v; n.inputs['Factor'].keyframe_insert("default_value", frame=f)
 # the sun races across the sky (time-lapse) and settles back to the day light
 SUN = O["Sun"]; SUN.rotation_mode = 'XYZ'
@@ -500,7 +501,7 @@ stand(HS_, SC_, 2930, S10, Y10, flex=-2, stance=0.07)
 carry(2930, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, Y10)
 fs(2945); shr = Wh(SOL, "upperarm01.R")
 up_ = Vector((0, 0, 1)); rgt = -lfS
-tip = Wh(SOL, "eye.R") + rgt * 0.06 + up_ * 0.02 + fwS * 0.03
+tip = Wh(SOL, "eye.R") + rgt * 0.035 + up_ * 0.035 + fwS * 0.085
 dsal = (lfS * 0.55 + up_ * 0.30 + fwS * 0.15).normalized()
 palm_c = tip - dsal * 0.095 + rgt * 0.015
 for f in (2948, 2978):
@@ -539,24 +540,51 @@ face(COM, 3040, brow=0.4); face(COM, 3100, brow=0.6, smile=0.3)
 
 # ================================================================== B12: relief; the commander carries the rifle upright; they walk out of the jungle together
 stand(HC_, CC_, 3130, C9, Y10C, flex=3)
-for f in (3130, 3170, 3210):
+for f in (3130, 3170, 3210, 3260, 3320, 3392):
+    if f > 3130: stand(HC_, CC_, f, C9, Y10C + 3 * math.sin(f / 40), flex=3 + 1.5 * math.sin(f / 27))
     carry(f, COM, CC_, HC_, "R", REL["C_R_up"], G_C1, Y10C, fwd=0.26, drop=0.30)
-hang_hand(CC_, "L", 3120, bend=0.2)
-for f in range(3130, 3240, 25): stand(HS_, SC_, f, S10, Y10 - 4 * math.sin(f / 30), flex=3 + 2 * math.sin(f / 20))
+for f in (3120, 3200, 3290, 3392): hang_hand(CC_, "L", f, bend=0.2)
+# the soldier turns from the commander towards the lens: relief, eyes closed, then tears and a small smile (final close-up)
+Y12 = 150.0
+stand(HS_, SC_, 3130, S10, Y10, flex=3)
+stand(HS_, SC_, 3180, S10, 118.0, flex=4)
+stand(HS_, SC_, 3225, S10, Y12, flex=5)
+for f in range(3260, 3393, 33): stand(HS_, SC_, f, S10, Y12 + 3 * math.sin(f / 31), flex=5 + 1.5 * math.sin(f / 23))
+for f in (3130, 3180, 3225, 3290, 3350, 3392):
+    hang_hand(SC_, "L", f, bend=0.15, swing=0.03 * math.sin(f / 13)); hang_hand(SC_, "R", f, bend=0.15, swing=-0.03 * math.sin(f / 13))
 face(SOL, 3140, brow=0.6, squint=0.8, jaw=0.05); eyes_closed(SOL, 3150, 3196)
-face(SOL, 3200, brow=0.3, squint=0.2, smile=0.45); face(SOL, 3240, brow=0.2, smile=0.5)
-face(COM, 3160, brow=0.4, smile=0.45)
-for f in (3130, 3200): hang_hand(SC_, "L", f, bend=0.15); hang_hand(SC_, "R", f, bend=0.15)
-head_to(SC_, 3140, P_off + Vector((0, 0, 0.1))); head_to(SC_, 3210, (C9.x, C9.y, 1.5))
-head_to(CC_, 3180, (S10.x, S10.y, 1.55))
-EXIT_S = [(3245, (S10.x, S10.y)), (3300, (1.5, -0.2)), (3392, (2.4, -2.6))]
-EXIT_C = [(3240, (C9.x, C9.y)), (3300, (2.45, 0.0)), (3392, (3.2, -2.3))]
-path_walk(HS_, SC_, EXIT_S, 3245, 3392, stride=0.62, lean=4)
-pcx, ycx = path_walk(HC_, CC_, EXIT_C, 3240, 3392, stride=0.62, lean=3, arms=False)
-for f in range(3240, 3393, 12):
-    carry(f, COM, CC_, HC_, "R", REL["C_R_up"], G_C1, ycx(f), fwd=0.26, drop=0.30)
-    hang_hand(CC_, "L", f, swing=0.06 * math.sin(f / 10), bend=0.2)
-head_to(SC_, 3290, (2.8, 0.0, 1.6)); head_to(SC_, 3340, (2.0, -6, 1.8)); head_to(SC_, 3392, (2.5, -8, 2.0)); head_to(CC_, 3300, (1.5, -0.2, 1.6)); head_to(CC_, 3360, (3.0, -8, 1.7))
+face(SOL, 3215, brow=0.6, squint=0.5, jaw=0.1); face(SOL, 3265, brow=0.7, squint=0.6, smile=0.3)
+face(SOL, 3320, brow=0.6, squint=0.7, smile=0.5, jaw=0.05); face(SOL, 3392, brow=0.55, squint=0.65, smile=0.45)
+face(COM, 3160, brow=0.4, smile=0.45); face(COM, 3300, brow=0.3, smile=0.5)
+head_to(SC_, 3140, P_off + Vector((0, 0, 0.1))); head_to(SC_, 3195, (C9.x, C9.y, 1.5))
+fwE = yaw_dir(Y12)
+head_to(SC_, 3250, S10 + fwE * 2.0 + Vector((0, 0, 1.2))); head_to(SC_, 3310, S10 + fwE * 2.0 + Vector((0, 0, 1.75))); head_to(SC_, 3392, S10 + fwE * 2.0 + Vector((0, 0, 1.6)))
+head_to(CC_, 3180, (S10.x, S10.y, 1.55)); head_to(CC_, 3392, (S10.x, S10.y, 1.55))
+# tears: two small wet drops form under the eyes and run down the cheeks (follow the head bone, baked per frame)
+M_TEAR = bpy.data.materials.new("M_Tear"); M_TEAR.use_nodes = True
+pt_ = M_TEAR.node_tree.nodes["Principled BSDF"]; pt_.inputs["Base Color"].default_value = (0.95, 0.97, 1.0, 1); pt_.inputs["Roughness"].default_value = 0.02
+pt_.inputs["Transmission Weight"].default_value = 0.85; pt_.inputs["IOR"].default_value = 1.33
+pt_.inputs["Emission Color"].default_value = (0.9, 0.95, 1.0, 1); pt_.inputs["Emission Strength"].default_value = 0.25
+F0 = 3240; fs(F0)
+Hm0 = W(SOL, "head"); eL, eR = Wh(SOL, "eye.L"), Wh(SOL, "eye.R"); em = (eL + eR) / 2
+fwH = (em - Hm0.translation); fwH.z = 0; fwH.normalize()
+for nm, e_, sg in (("Tear_L", eL, 1), ("Tear_R", eR, -1)):
+    lat_ = (e_ - em); lat_.z = 0; lat_.normalize()
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+    tr = bpy.context.active_object; tr.name = nm; tr.data.materials.append(M_TEAR); bpy.ops.object.shade_smooth()
+    for c in list(tr.users_collection): c.objects.unlink(tr)
+    bpy.data.collections["PROPS"].objects.link(tr)
+    tr.rotation_mode = 'QUATERNION'
+    vis(tr, 1, False); vis(tr, F0 - 1, False); vis(tr, F0, True)
+    for f in range(F0, END + 1, 2):
+        u = min(1.0, (f - F0) / 120.0)
+        pw_ = e_ - Vector((0, 0, 0.016 + 0.045 * u)) + fwH * (0.013 - 0.004 * u) + lat_ * (0.004 + 0.006 * u)
+        loc_ = Hm0.inverted() @ pw_
+        fs(f); Hm = W(SOL, "head")
+        sz = 0.0016 + 0.0016 * min(1.0, (f - F0) / 30.0)
+        M = Hm @ Matrix.Translation(loc_) @ Matrix.Diagonal((sz, sz, sz * 1.9, 1.0))
+        key_basis(tr, f, M)
+log("tears from", F0)
 
 # ================================================================== blinks
 blinks(SOL, [80, 260, 520, 690, 980, 1160, 1420, 1700, 1890, 2250, 2470, 2660, 2860, 3050, 3280])
@@ -580,6 +608,8 @@ def fly(obj, keys, bank=None):
     for fc in iter_fcurves(obj.animation_data.action):
         for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 DROP, FTR, JET = O["DropPlane"], O["Fighter"], O["Jet"]
+for o_ in (DROP, FTR, JET):
+    for oo in [o_] + list(o_.children_recursive): oo.cycles.use_motion_blur = False      # fast aircraft ghosted into doubled wings
 # the drop plane: x = -10 + 38 t at z 42 (the leaflet door path), y 3; fuselage along x
 fly(DROP, [(1, (-10.0 - 0.0, 3.0, 42.0)), (600, (-10.0 + 38 * 10, 3.0, 42.0))])
 DROP.rotation_mode = 'XYZ'
@@ -590,12 +620,12 @@ vis(DROP, 1, True); vis(DROP, 620, False)
 fly(FTR, [(1490, (-150, 30, 22)), (1555, (-40, -4, 14)), (1585, (-2, -8, 12)), (1615, (38, -14, 14)), (1660, (100, -20, 30)), (1760, (130, -10, 70)),
           (1880, (40, -25, 34)), (1915, (12, -10, 32)), (1969, (5, 60, 90)), (2050, (-30, 260, 172))], bank=[0.2, 0.3, 0.1, 0.4, 0.6, 0.9, 0.8, 0.6, 0.3, 0.1])
 vis(FTR, 1, False); vis(FTR, 1489, False); vis(FTR, 1490, True); vis(FTR, 2046, True); vis(FTR, 2047, False)
-fly(JET, [(2047, (-34, 268, 173)), (2100, (-60, 330, 160)), (2168, (-40, 300, 110)), (2210, (10, 120, 50)), (2240, (20, 20, 30)), (2290, (60, -120, 45))],
+fly(JET, [(2047, (-34, 268, 173)), (2100, (-60, 330, 160)), (2168, (-40, 300, 120)), (2210, (10, 120, 80)), (2240, (18, 10, 70)), (2290, (50, -150, 130))],
     bank=[0.0, 0.5, 1.2, 0.6, 0.2, 0.0])
 vis(JET, 1, False); vis(JET, 2046, False); vis(JET, 2047, True); vis(JET, 2300, False)
 # a cloud bank the fighter dives into (the jet comes out): placed on the path at f2046
 fs(2046); cb = FTR.matrix_world.translation.copy()
-for i in range(7):
+for i in range(0):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=1, location=cb + Vector((random.uniform(-3, 3), random.uniform(-3, 3), random.uniform(-2, 2))))
     c = bpy.context.active_object; c.name = "CloudBank_%d" % i
     for v in c.data.vertices: v.co *= 1 + 0.35 * math.sin(v.co.x * 3 + i) * math.cos(v.co.y * 2)
