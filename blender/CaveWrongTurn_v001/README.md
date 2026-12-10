@@ -1,6 +1,6 @@
 # CaveWrongTurn_v001: C03 "He Thought He Knew Where the Tunnel Went" (batch 3)
 
-**Status: IN REVIEW. Do not render yet.** This is the fix round 4 package (final round, approved by the director after round 3).
+**Status: READY.** Signed off by the director after fix round 4 and the render-time pass. Render this exact file: `CaveWrongTurn_v001_60fps.blend`, md5 `fc650fd25420597c22ebcaa92dae8e6d`.
 The full moving preview of this exact file (`review/preview.mp4`, 270×480, every 5th frame, with the VO and SFX) is
 being watched and reviewed now. This line will change only after that watch.
 
