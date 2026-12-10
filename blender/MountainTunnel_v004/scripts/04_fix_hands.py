@@ -229,8 +229,12 @@ def ik_fcurves(rig, side):
     return sorted([fc for fc in fcurves(rig) if fc.data_path == path], key=lambda fc: fc.array_index)
 
 push_runs = {}
+# 8a/8b: the wife's right hand keeps its original lying pose; 04c moves the kneeling man away from it instead
+SKIP = [("Wife", "R", 1370, 1510)]
+def skipped(g):
+    return any(g["rig"] == r and g["tip"].endswith("." + s_) and g["f0"] <= b_ and g["f1"] >= a_ for r, s_, a_, b_ in SKIP)
 for g in R["groups"]:
-    if g["inside"] == 0 or g["obj"].startswith(HELD) or g["obj"].startswith("Chip"):
+    if g["inside"] == 0 or g["obj"].startswith(HELD) or g["obj"].startswith("Chip") or skipped(g):
         continue
     key = (g["rig"], g["tip"][-1])
     for f in g["inside_frames"] or []:

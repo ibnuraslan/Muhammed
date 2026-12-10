@@ -1,9 +1,9 @@
 """MountainTunnel v004, step 4c: the last hand contacts the per-frame push could not settle.
 blender -b --factory-startup in.blend --python 04c_clear_hands.py -- out.blend
 
-1. 8a/8b (1379-1501): the man kneels on the wife's right hand (her fingertips came out through his trouser leg).
-   Her right hand now rests on the stretcher deck beside her thigh, 26 cm from his knee, eased in/out over 4 frames.
-   Replaces the 7 cm tuck of 04b (run on the file before 04b, or after: this sets absolute targets).
+1. 8a/8b (1379-1501): the man knelt on the wife's right hand (her fingertips came out through his trouser leg).
+   He now kneels 12 cm further from her; his hands are re-keyed to their old world positions on the bamboo pole.
+   Her hand keeps its original lying pose (04_fix_hands skips it; 04b is no longer used).
 2. The man's three walks (4a 463-574, 9a turn 1502-1561, 11c 1747-1824): the arm swing brushed the fingertips through
    the trouser sides for 1-3 frames at a time. Both hands swing 6 cm further out from the body for the whole walk
    (eased over 6 frames at each end), so the fingertips pass beside the trousers, never through them.
@@ -54,18 +54,26 @@ def wpos(rig, bone, tail=False):
     pb = rig.pose.bones[bone]
     return rig.matrix_world @ (pb.tail if tail else pb.head)
 
-# 1: wife's right hand resting on the stretcher deck beside her thigh in 8a/8b (between her hip and the man's knees:
-#    her hip at y -70.77, his knees at y -70.26; deck top z 0.075). Absolute world target for the wrist (IK_hand head).
+# 1: 8a/8b: the man knelt on the wife's right hand. She keeps her original lying pose; the man kneels 12 cm further
+#    from her (+Y), and his hands are re-keyed to the SAME world positions on the bamboo pole, so only his body moves.
+M = bpy.data.objects["Man"]
+F0, F1, DY = 1379, 1501, 0.12
 W = bpy.data.objects["Wife"]
-F0, F1, E = 1379, 1501, 4
-REST = V((42.17, -70.55, 0.115))
-def beside(f):
-    w = 1.0 if F0 <= f <= F1 else 1.0 - min(abs(f - F0), abs(f - F1)) / (E + 1)
-    sc.frame_set(f)
-    hand = W.matrix_world @ W.pose.bones["IK_hand.R"].matrix.translation
-    return hand.lerp(REST, w)
-n1 = bake(W, "R", range(F0 - E, F1 + E + 1), beside)
-LOG.append(f"wife R hand on the stretcher deck beside her thigh, {n1} frames 1375-1505")
+hands = {}
+for s in "LR":
+    for f in range(F0, F1 + 1):
+        sc.frame_set(f)
+        hands[(s, f)] = M.matrix_world @ M.pose.bones["IK_hand." + s].matrix.translation
+locs = [fc for fc in fcurves(M) if fc.data_path == "location"]
+for fc in locs:
+    base = {f: fc.evaluate(f) for f in (F0 - 1, F0, F1, F1 + 1)}
+    for f in (F0 - 1, F0, F1, F1 + 1):
+        v = base[f] + (DY if (fc.array_index == 1 and F0 <= f <= F1) else 0.0)
+        k = fc.keyframe_points.insert(f, v, options={"FAST"}); k.interpolation = "CONSTANT"
+    fc.update()
+for s in "LR":
+    bake(M, s, range(F0, F1 + 1), lambda f, s=s: hands[(s, f)])
+LOG.append("8a/8b: man kneels 12 cm further from the wife (hands kept on the pole); her right hand keeps its pose")
 
 # 2: the man's walks, hands 3.5 cm further out
 M = bpy.data.objects["Man"]
