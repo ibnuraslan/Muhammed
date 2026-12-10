@@ -401,6 +401,7 @@ for k in range(26):
 SIGN = O["Sign"]; SIGN.location = (3.9, 13.4, 0.0); SIGN.rotation_euler = (0, 0, R_(175))
 tot = [o for o in O if o.name.startswith("SignTotal")]; tot.sort(key=lambda o: o.name)
 T0 = B[7][0] + 330
+L1 = O["SignLine1"]; vis(L1, 1, False); vis(L1, T0 - 50, True)   # the panel stays dark until the payoff
 for i_, o in enumerate(tot):
     on = T0 + i_ * 36; vis(o, 1, False); vis(o, on, True)
     if i_ < len(tot) - 1: vis(o, on + 36, False)
@@ -469,7 +470,7 @@ for f_, sm_ in ((760, 0.0), (830, 1.0), (944, 1.0), (TELE - 1, 1.0), (TELE, 0.0)
 stand(RU, TELE - 1, RPOS + Vector((0.0, 0.08, 0)), 0.0, flex=3, head=(-8, 2)); rest_arms(RU, TELE - 1, RPOS + Vector((0.0, 0.08, 0)), 0.0)
 stand(RU, TELE, R7, 0.0, flex=2, head=(-2, 0)); rest_arms(RU, TELE, R7, 0.0)
 key_face(O["Ruth"], TELE - 1, smile=0.65, squint=0.2); key_face(O["Ruth"], TELE, smile=0.0)
-blinks(O["Ruth"], [90, 300, 610, 790, 925, 2470, 2650, 2790])
+blinks(O["Ruth"], [90, 300, 610, 790, 925, 2470, 2560, 2735])
 
 # ---- Official, beat 7: holds the notice out; she takes it
 OPOS = Vector((-2.02, 11.72, 0.0)); NT = O["Notice"]; NT.rotation_mode = 'XYZ'
