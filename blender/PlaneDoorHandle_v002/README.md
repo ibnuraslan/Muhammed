@@ -25,7 +25,7 @@ blender -b anim.blend --python scripts/03_package.py -- <dir> PlaneDoorHandle_v0
 | Beat | Frames | Picture |
 |---|---|---|
 | B1 | 1–198 | **The myth, frame 1 already moving.** A 3/4 close-up of his straining face as he yanks the red lever, his other hand gripping the door's assist bar. Hot "imagination" grade. The seal bursts, the plug door blasts out and tumbles away into the sunset, and debris rips toward the hole. He catches the assist bar, and the camera pushes in on his screaming face with the hole behind him. |
-| B2 | 199–479 | The passengers' faces with the gaping hole behind them. On "sucked outside", a medium shot: he is spread across the doorway, a hand on each jamb, legs pulled into the slipstream (non-graphic). Then a cyan **rewind** back to reality (444–487). |
+| B2 | 199–479 | The passengers' faces with the gaping hole behind them. On "sucked outside", a medium shot: he is spread across the doorway, one hand on the forward jamb and the other still locked on the assist bar, legs pulled into the slipstream (non-graphic). Then a cyan **rewind** back to reality (444–487). |
 | B3 | 480–973 | **Reality.** He heaves and the lever only creaks. The camera rises through the hidden ceiling into a ~1.5 s top-down cutaway: orange arrows of cabin pressure push the walls out and hammer the door into its frame. The camera swoops back down to a close-up of his strained face. |
 | B4 | 974–1130 | One more yank. The lamps flash red and the passengers turn to stare. |
 | B5 | 1131–1342 | The flight attendant (firm, calm) walks up and wraps his forearm (from 1210). The camera rises over her to the DA KRAS FILMS panel. |
