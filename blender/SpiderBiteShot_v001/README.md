@@ -1,0 +1,84 @@
+# SpiderBiteShot_v001: C19 "How They Filmed The Spider Bite" (batch 3)
+
+**Status: preview for the director's review. NOT a delivery.**
+
+- No `.blend` is pushed yet. Per BATCH3_BRIEF it goes up only after a PASS and after it has been retimed to the client's C19 voiceover, which has not arrived yet.
+- The film is blocked at 2.4 words/s from 0.3 s. It runs frames 1–2749 at 60 fps (45.8 s), 1080×1920, Cycles, one continuous camera.
+- `beats.json` holds the beat frames.
+
+## Review files
+- `review/preview.mp4`: every 5th frame, 270×480, with the SFX bed (no VO yet). Rendered from the exact current build, and watched start to finish, page by page.
+- `review/pages/p01–p11.jpg`: the contact pages, 50 preview frames each, with frame numbers burned in.
+- `review/hands_fullres_f330_f1290_f1540_f2470.jpg`: full-resolution 1080×1920 renders of the hand moments:
+  - f330: the brush tip on the abdomen
+  - f1290: his fist grip on the brush, with the spider on the ferrule
+  - f1540: the spider on the actor's hand
+  - f2470: the claps
+- `review/sfx_mix.wav`: the SFX only, full length, aligned to frame 1.
+- `review/scene_plan.md` and `review/board_blocking.jpg`: the approved plan.
+
+## The film
+1. **B1, 0–3.6 s.** A big wolf spider lowers itself head-first on its silk from the handler's brush tip, straight at the lens, then flips onto its feet on a white enamel tray.
+2. **B2, 3.6–10.7 s.** The handler paints red and blue markings on its abdomen with the brush. The pattern grows stroke by stroke, shown in a macro and on his concentrating face.
+3. **B3, 10.7–15.3 s.** He lays the brush tip in front of it. It walks up the bristles onto the ferrule and he lifts it to his face. The camera rises into the work lamp (light flash).
+4. **B4, 15.3–20.7 s.**
+   - The camera comes out of the overhead softbox into a high wide: he climbs the orange step ladder, feet on the steps.
+   - The DA KRAS FILMS flight case reads at about f990–1100.
+   - He reaches the brush, held in his fist, out over the seated actor's hand.
+5. **B5, 20.7–26.1 s.** Three taps, then the spider drops. The camera rides down the silk past the actor's upturned face onto his hand, and the spider crawls.
+6. **B6, 26.1–28.6 s.** The spider rears and the actor fakes a wince, face in frame.
+7. **B7, 28.6–34.9 s.**
+   - The camera goes round to the front of the video-village monitor (live shot on screen) and through the screen (flash).
+   - Inside is a CG view: a cyan wireframe hand and spider on a navy grid. The fangs strike and a small clean red mark appears.
+   - The real hand and spider appear and the wireframe wipes away. The camera comes out of the screen (flash).
+8. **B8, 34.9–45.8 s.**
+   - Out of the monitor, the logo reads on the director's chair back at about f2180–2300.
+   - Round to the assistant and the director clapping and smiling, with the actor and the handler on the set behind.
+   - It ends over their heads on the monitor showing the finished shot.
+
+**IP:** there is no costume, logo, web motif or named character. The set is generic, the actor wears a green jacket, and only the spider is painted red and blue.
+
+## Built to the client's rules
+- **One model per character.** All four use real CC0 MakeHuman garments with the prints painted out (`scripts/00_textures.py`). The eye fix and a camera catchlight are applied.
+- **The brush stays in his hand for the whole film.** It is Child Of his wrist: a calibrated pinch at the bench, and a fist grip on the ladder, switched inside the light flash.
+- **The spider is always on the brush, the silk, the tray or the hand.**
+- **Resting hands get per-shoulder elbow poles.** Without them the elbows aimed toward the world origin, putting the director's forearm into her chest and the handler's brush hand into his torso; both were fixed in this round.
+- **Look:** AgX Punchy, motion blur on, and coloured rim lights in all three areas. Depth of field is shallow: f/8 inside 0.2 m, f/5.6 on close shots, f/8 on medium shots. The backgrounds blur strongly at macro distance while the subject stays sharp.
+- **Scene changes** use three light flashes (the lamp at 916, the monitor at 1808 and 2090), each about 0.1–0.2 s of white.
+
+## SFX (`review/sfx_mix.wav`)
+- All the sounds are synthesised by `scripts/05_sfx.py` (numpy). They are our own work, released as CC0, with no third-party recordings.
+- The sounds: a silk glide, leg patter, brush swishes, aluminium ladder clanks with creaks, three taps on the handle, the drop whoosh, a landing thump, a jacket rustle, flash whooshes, digital blips and a scan sweep in the CG beat, a bite tick, and claps timed to the palm contacts.
+- There is no music and no constant noise. Peaks are at −18 dBFS, about 12 dB under a VO peaking near −6 dBFS.
+
+## Checks run on this build
+- **Self-QC.** Two fresh reviewer passes found faults, all fixed in this round:
+  - the spider rig stood on its tail (a 90° root offset lost on import)
+  - a clamp-stand rod that read as a rod through the handler's arm (removed)
+  - camera sweeps past hands
+  - a rolled camera at f921
+  - the monitor approached from behind
+  - an x-ray-looking CG layer
+  - the brush hold with no hand
+  - static holds
+- **`clip_scan` / `limb_check` (step 12):** the remaining hits are limb points at the shoulders of the seated and ladder poses ("2–4 pts inside own torso"). In the views below the arms rest outside the body, so I list them as the known upper-arm false positives. They are not yet confirmed against the LESSONS rule (upper-arm points 0–2 within 4 cm of the shoulder), and that check is still to do. The full-resolution views of f700, f1081 and f400 show arms resting outside the bodies.
+- **The CG beat** hides the shaded hand and spider while the wireframe is shown (f1806–2004). The shaded ones come back at f2005, before the wipe.
+
+## Known issues (preview frames)
+- **f861–896:** his face is half out of the top of frame as the camera starts up toward the lamp, and f906 is one dark frame (about 0.08 s) just before the flash.
+- **f776–806:** his fingers loom large and out of focus behind the spider as it walks onto the brush.
+- **f1451–1466 and f1716–1726:** short fast moves with motion blur past the actor's sleeve.
+- **f1816–2000:** the wireframe hand reads as a mesh dome over the sleeve, which is clean but not obviously a hand.
+- **The handler's short01 hair** reads like a dark cap from some angles.
+
+## Still to do on the client's VO
+1. Retime to `blender/briefs/batch3/vo/C19_VO.mp3` (`pipeline/retime_to_vo.py`, then `fix_scene_time.py`).
+2. Build the preview with the VO and SFX.
+3. Run `scripts/03_package.py` (packed, under 95 MB) and `scripts/render_check.py` (3 full-resolution test frames, timed).
+4. Write the "Render check: PASS" block, then push the `.blend`.
+
+## Rebuild
+```
+scripts/run_all.sh <work_dir> <vo.mp3|none>
+```
+This runs `01_build`, `02_animate` (which includes `02b_cg` and `02c_camera`) and `04_monitor`. Then run `03_package`. The assets come from `pipeline/find_models.py` and `fetch_polyhaven.py`; the IDs are in `CREDITS.md`.
