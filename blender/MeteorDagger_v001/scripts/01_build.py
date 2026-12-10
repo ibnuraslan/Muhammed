@@ -118,7 +118,7 @@ def widman_nodes(m, emit_strength=0.0, scale=14.0, reveal=False, axis=2):
     mix.inputs["B"].default_value = (0.95, 0.97, 1.0, 1)
     return N, L, p, mix, acc, tc
 
-M_WIDMAN = mat("MeteorCut", (0.6, 0.6, 0.65), rough=0.25, metal=0.9)
+M_WIDMAN = mat("MeteorCut", (0.6, 0.6, 0.65), rough=0.38, metal=0.75)
 N_, L_, p_, mix_, acc_, tc_ = widman_nodes(M_WIDMAN, scale=22.0, axis=1)
 L_.new(mix_.outputs["Result"], p_.inputs["Base Color"])
 
@@ -466,10 +466,16 @@ bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4)
 ymin_ = min(v.co.y for v in bm.verts)
 # no cut (a cut left see-through holes): the polished, etched window is the material on the faces of the -Y side nearest the surface
 METEOR.data.materials.append(M_WIDMAN); wi_ = len(METEOR.data.materials) - 1
-win_f = [f_ for f_ in bm.faces if f_.calc_center_median().y < ymin_ + 0.05 and f_.normal.y < -0.5]
-for f_ in win_f: f_.material_index = wi_
+# grind a small flat window: the verts that stick out furthest on -Y are pushed back onto one plane (no holes)
+ext_y = max(v.co.y for v in bm.verts) - ymin_; d_ = 0.035 * ext_y
+for v in bm.verts:
+    if v.co.y < ymin_ + d_: v.co.y = ymin_ + d_
+win_f = [f_ for f_ in bm.faces if all(v.co.y <= ymin_ + d_ + 1e-6 for v in f_.verts)]
+for f_ in win_f: f_.material_index = wi_; f_.smooth = False
 if win_f:
     c_ = sum((f_.calc_center_median() for f_ in win_f), Vector()) / len(win_f); METEOR["window"] = list(c_)
+    METEOR["win_r"] = max((v.co - c_).length for f_ in win_f for v in f_.verts)
+    print("METEOR window r", METEOR["win_r"], "ext_y", ext_y)
     print("METEOR window faces", len(win_f), "centre", tuple(round(x, 3) for x in c_))
 bm.to_mesh(METEOR.data); bm.free()
 EARTH = bpy.data.objects.new("S_Earth", bpy.data.meshes.new("Earth")); col(S).objects.link(EARTH)

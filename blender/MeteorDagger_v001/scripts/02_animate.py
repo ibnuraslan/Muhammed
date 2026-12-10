@@ -598,15 +598,14 @@ SCC, SCN = scr_c()
 SEG.append([
     (1238, macro(DL)[0], macro(DL)[1], 30, 2.8),
     (1262, P(LX - 0.15, -1.50, 1.22), P(LX - 0.2, -0.27, 1.08), 30),                  # the scanner case: the logo reads in full
-    (1372, P(LX - 0.25, -1.38, 1.20), P(LX - 0.2, -0.27, 1.10), 30),
-    (1300, DL.location + P(-0.30, -0.85, 0.95), DL.location + P(0.05, 0.1, 0.0), 26),
-    (1412, SCH + P(0.20, -0.95, -0.10), SCH + P(0, 0, -0.10), 45, 2.8),      # close on her face over the scanner
-    (1455, SCH + P(0.35, -0.85, -0.12), SCH + P(0, 0, -0.10), 50, 2.8),      # her eyes widen
-    (1495, SCC + SCN * 1.3 + P(0.1, -0.2, 0.30), SCC.lerp(SCH, 0.35), 26),
+    (1400, P(LX - 0.22, -1.42, 1.21), P(LX - 0.2, -0.27, 1.09), 30),
+    (1432, SCH + P(0.20, -0.95, -0.10), SCH + P(0, 0, -0.10), 45, 2.8),      # close on her face over the scanner
+    (1468, SCH + P(0.35, -0.85, -0.12), SCH + P(0, 0, -0.10), 50, 2.8),      # her eyes widen
+    (1503, SCC + SCN * 1.3 + P(0.1, -0.2, 0.30), SCC.lerp(SCH, 0.35), 26),
     (1537, SCC + SCN * 1.0 + P(0.2, -0.35, 0.15), SCC.lerp(SCH, 0.3), 26)])     # monitor + her, the pattern on screen
-WIN = Vector(O["Meteorite"]["window"]) + Vector((SX, 0, 0)) if "window" in O["Meteorite"] else Vector((SX, -0.3, 0))
+WR = float(O["Meteorite"].get("win_r", 0.12)); WIN = Vector(O["Meteorite"]["window"]) + Vector((SX, 0, 0)) if "window" in O["Meteorite"] else Vector((SX, -0.3, 0))
 SEG.append([
-    (1538, WIN + P(0.0, -0.45, 0.05), WIN, 35, 4.0),              # the same pattern, now a polished window in a pitted meteorite
+    (1538, WIN + P(0.0, -WR * 4.0, WR * 0.6), WIN, 35, 4.0),     # window framed inside the rough rock              # the same pattern, now a polished window in a pitted meteorite
     (1610, P(SX + 1.0, -2.4, 0.6), P(SX, 0, 0), 30),
     (1687, P(SX + 1.6, -3.0, 1.8), P(SX, 0, -1.0), 26),            # Earth below
     (1740, P(SX + 2.5, -4.0, -12), P(SX, 0, -24), 28),             # the dive: meteorite glowing, trail growing
