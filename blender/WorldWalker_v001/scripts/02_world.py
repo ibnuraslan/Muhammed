@@ -638,8 +638,8 @@ for n in list(nt.nodes): nt.nodes.remove(n)
 o_ = nt.nodes.new("ShaderNodeOutputWorld"); bg = nt.nodes.new("ShaderNodeBackground")
 tcw = nt.nodes.new("ShaderNodeTexCoord"); sxyz = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tcw.outputs["Generated"], sxyz.inputs[0])
 mrz = nt.nodes.new("ShaderNodeMapRange"); mrz.inputs[1].default_value = -0.35; mrz.inputs[2].default_value = 0.7; nt.links.new(sxyz.outputs[2], mrz.inputs[0])
-cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.40, 0.78, 1.0, 1); cr.color_ramp.elements[1].color = (0.06, 0.42, 0.95, 1)
-cr.color_ramp.elements.new(0.45).color = (0.18, 0.60, 1.0, 1)
+cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.10, 0.48, 0.95, 1); cr.color_ramp.elements[1].color = (0.02, 0.22, 0.75, 1)
+cr.color_ramp.elements.new(0.45).color = (0.05, 0.36, 0.90, 1)
 nt.links.new(mrz.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 1.0
 nt.links.new(bg.outputs[0], o_.inputs["Surface"]); bg.name = "SkyBG"; cr.name = "SkyRamp"
 cam_d = bpy.data.cameras.new("CAM_Film"); cam_d.lens = 30; cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36
