@@ -1,0 +1,5 @@
+[
+"GRIP nozzle {'finger2-3.R': 0.575, 'finger3-3.R': 0.6, 'finger4-3.R': 0.6, 'finger5-3.R': 0.225, 'finger1-3.R': 0.0081}",
+"owner PR_Nozzle 1472 None None jump_mm 0.0",
+"FKAX {'shL': ((0, 0, 1), -1), 'uaL': ((0, 0, 1), -1), 'flL': ((1, 0, 0), 1), 'shR': ((0, 0, 1), 1), 'uaR': ((0, 0, 1), 1), 'flR': ((1, 0, 0), 1), 'twL': 0, 'twR': 0}"
+]
