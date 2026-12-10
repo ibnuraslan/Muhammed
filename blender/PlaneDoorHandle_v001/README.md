@@ -54,7 +54,29 @@ It is ducked under speech and peaks at -14.3 dBFS against a VO peak of -2.3 dBFS
 - motion blur on, DOF on, CPU compositor
 - PNG output to `//render/PlaneDoorHandle_v001_####.png`
 
-RENDER_CHECK_PLACEHOLDER
+## Render check: PASS
+Run on the exact delivered file with `blender --factory-startup -b PlaneDoorHandle_v001_60fps.blend --python scripts/04_render_check.py`:
+- **Opens:** with factory startup, with no errors. No linked libraries, missing images or unpacked files.
+- **Audio:** one VO strip, `PlaneDoorHandle_v001_VO.mp3`, packed, at frame 1.
+- **Scene:** camera `CAM_Film`; 1080×1920 at 100 %; 60 fps; frames 1–2169; PNG output to `//render/PlaneDoorHandle_v001_####.png`; CPU compositor.
+- **Test frames:** rendered at full resolution on a 4-core CPU with the file's own settings. None is black, empty or pink.
+
+| frame | time | content |
+|---|---|---|
+| 1 | 118.8 s (cold start, includes scene sync) | the hero yanking the lever |
+| 1085 | 97.3 s | the heave, with the passengers |
+| 2169 | 28.4 s | the rollout, with tyre smoke |
+
+All three are ≤ 120 s/frame.
+
+**Mandatory checks** (on the packed file):
+- `qa_check`: CAMJUMP 0, CLAW 0, FAN 0, HOVER 0, FACEPRESS 0, BACKHEAD 0. The remaining flags are intended:
+  - EMPTY: the exterior and runway shots, which have no characters.
+  - FILL ×2 (f181, f469): a debris pillow whipping past the lens.
+  - ROLL ×2 (f580, f583): the camera looks straight down while rising into the cutaway, with no horizon in view.
+  - PROPMOVE: decompression debris, arrows and fog.
+  - ATTACH: the dangling oxygen masks.
+- `clip_scan`: 0 character-into-character hits. The remaining `self` hits are seated passengers' hands resting on their own thighs.
 
 ## Build
 `scripts/`:
