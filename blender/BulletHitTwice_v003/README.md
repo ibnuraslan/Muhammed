@@ -10,7 +10,7 @@ Run on the delivered file with `blender --factory-startup -b BulletHitTwice_v003
 - 0 libraries, 0 unpacked images, the VO packed on a sound strip from frame 1, 0 drivers, one camera (`CAM_Film`), no markers.
 - 1080×1920 at 100 %, 60 fps, frames 1–2320, PNG to `//render/BulletHitTwice_v003_####.png`, Cycles 9 samples adaptive + OIDN, AgX Punchy.
 - Full-resolution frames on a 4-core CPU: f50 71 s, f600 73 s, f1015 60 s, f1106 65 s, f1285 (the blast) 90 s, f1340 56 s,
-  f1630 (the aftermath smoke) 70 s, f1670 67 s, f2200 34 s. All ≤120 s; no black, empty or pink frames (`review/render_check.jpg`).
+  f1630 (the aftermath smoke) 70 s, f1670 67 s, f2200 34 s. All ≤120 s; no black, empty or pink frames (`review/render_check.jpg`). The smoke fix: `review/smoke_v003.jpg` (preview frames f1601–1711) and `review/smoke_fullres_1630_1670.jpg`.
 - **Texture check CLEAN**: the packager no longer de-duplicates images by name (the director's fix: the GLBs all name their textures
   `Image_0`…); bark, grass, crate wood and logo, dynamite, farmhouse, fence, skin, clothes, the reader and the board all render with their own textures.
 - **Finger scan clean** (`scripts/finger_scan.py`, `review/finger_scan.json`): every finger joint and fingertip of both rigs against the trunk,
