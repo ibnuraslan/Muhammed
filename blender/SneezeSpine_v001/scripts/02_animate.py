@@ -262,7 +262,7 @@ c_.inverse_matrix = (NORA.matrix_world @ NORA.pose.bones["wrist.R"].matrix).inve
 PILL.matrix_basis = Matrix.Identity(4)
 vis(PILL, 1, False); vis(PILL, PK - 19, False); vis(PILL, PK - 18, True); vis(PILL, X5, False)
 MP = PILL.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-for f, v in ((1, 0.0), (WD["halluc"] - 40, 0.0), (WD["halluc"] - 10, 1.5), (X5 - 12, 3.0), (X5, 14.0)):
+for f, v in ((1, 0.0), (WD["halluc"] - 40, 0.0), (WD["halluc"] - 10, 0.8), (X5 - 12, 1.6), (X5, 14.0)):
     MP.default_value = v; MP.keyframe_insert("default_value", frame=f)
 key_face(NORA, PK - 20, smile=-0.2, jaw=0.05, brow=-0.3, squint=0.2)
 key_face(NORA, PK + 40, smile=-0.1, jaw=0.05, brow=0.2, squint=0.0)
@@ -302,8 +302,10 @@ TW = STOP - 50
 key_face(NORA, TW, smile=0.5, jaw=0.05, brow=0.1, squint=0.0)
 key_face(NORA, TW + 8, smile=-0.3, jaw=0.18, brow=0.6, squint=0.5)
 key_face(NORA, TW + 16, smile=0.2, jaw=0.05, brow=0.2, squint=0.1)
-key_face(NORA, STOP - 8, smile=-0.4, jaw=0.30, brow=0.6, squint=0.6)
-key_face(NORA, STOP + 4, smile=-0.5, jaw=0.10, brow=1.0, squint=0.0)          # eyes wide, terrified
+key_face(NORA, STOP - 30, smile=-0.2, jaw=0.22, brow=0.5, squint=0.4)
+key_face(NORA, STOP - 6, smile=-0.4, jaw=0.45, brow=0.8, squint=0.85)   # the "ah-" of a sneeze building
+key_head(NC, STOP - 30, 0, -6); key_head(NC, STOP - 6, 0, -18)
+key_face(NORA, STOP + 4, smile=-0.85, jaw=0.0, brow=1.0, squint=0.0)          # eyes wide, terrified
 PSTOP = wpath(STOP)
 stand_root(STOP + 2, PSTOP, flex=1.5, dz=-0.012)
 key_spine(NC, STOP + 2, flex=-4); key_head(NC, STOP + 2, 0, -8)
@@ -378,7 +380,7 @@ for f, hold in ((STOP + 2, False), (FING_UP, True), (END + 1, True)):
 def key_fear(rig, f, amt):
     up = Vector((0, 0, 1))
     for s_ in "LR":
-        for bn, deg, d_ in (("oculi01." + s_, 22, up), ("oculi02." + s_, 22, up), ("orbicularis03." + s_, 7, up), ("levator05." + s_, 9, up)):
+        for bn, deg, d_ in (("oculi01." + s_, 30, up), ("oculi02." + s_, 30, up), ("orbicularis03." + s_, 9, up), ("levator05." + s_, 12, up)):
             if bn in rig.pose.bones:
                 pb = rig.pose.bones[bn]; pb.rotation_quaternion = Quaternion().slerp(nudge_q(rig, bn, d_, deg), amt); pb.keyframe_insert("rotation_quaternion", frame=f)
 for f, amt in ((STOP - 2, 0.0), (STOP + 8, 1.0), (END - 30, 1.0), (END - 8, 0.5)):
@@ -388,8 +390,8 @@ key_head(NC, STOP + 2, 0, -2); key_head(NC, STOP + 12, 0, -16); key_head(NC, STO
 for i, f in enumerate(range(FING_UP + 6, END - 20, 7)):
     key_head(NC, f, 7.0 * math.sin(i * 1.3) * (1 if (f - FING_UP) < 70 else 0.35), -10 + 1.5 * math.sin(i * 2.3))
 saccades(NC, FING_UP, END - 30, every=26, amp=(4, 9), seed=3)
-key_face(NORA, FING_UP, smile=-0.5, jaw=0.12, brow=1.0, squint=0.0)
-key_face(NORA, END - 40, smile=-0.3, jaw=0.0, brow=1.0, squint=0.0)
+key_face(NORA, FING_UP, smile=-0.85, jaw=0.0, brow=1.0, squint=0.0)
+key_face(NORA, END - 40, smile=-0.7, jaw=0.0, brow=1.0, squint=0.0)
 key_face(NORA, END - 10, smile=0.3, jaw=0.08, brow=0.5, squint=0.2)
 
 # ================================================================== SURGEON (OR only)

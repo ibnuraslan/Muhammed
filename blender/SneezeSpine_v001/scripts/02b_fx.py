@@ -489,6 +489,6 @@ log("fx done")
 # ================================================================== the pill glow floods the frame before the jump to the spine
 pl_ = bpy.data.lights.new("FX_PillLight", 'POINT'); pl_.energy = 0.0; pl_.color = (1.0, 0.55, 0.9); pl_.shadow_soft_size = 0.02
 PLO = bpy.data.objects.new("FX_PillLight", pl_); sc.collection.objects.link(PLO)
-PLO.parent = PILL; PLO.location = (0, 0, 0.02)
-for f, e_ in ((1, 0.0), (WD["halluc"] - 20, 0.0), (WD["halluc"] + 10, 3.0), (X5 - 12, 8.0), (X5 - 2, 60.0), (X5 + 1, 0.0)):
+PLO.parent = PILL; PLO.location = (0, 0, 0.06)
+for f, e_ in ((1, 0.0), (WD["halluc"] - 20, 0.0), (WD["halluc"] + 10, 0.35), (X5 - 12, 1.2), (X5 - 2, 40.0), (X5 + 1, 0.0)):
     pl_.energy = e_; pl_.keyframe_insert("energy", frame=f)

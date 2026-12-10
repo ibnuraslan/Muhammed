@@ -43,7 +43,7 @@ SEGS = [
     (X2 + 1,     lambda: P(P0.x + 0.15, P0.y - 1.55, 1.05), lambda: face(X2 + 1) + P(0, 0, -0.12), 28),
     (BK + 30,    lambda: P(P0.x + 0.35, P0.y - 1.65, 1.08), lambda: face(BK + 30) + P(0, 0, -0.10), 28),
     (SIT,        lambda: P(-0.30, 0.55, 1.02), lambda: face(SIT).lerp(Vector(sc["LOGO_CUSH"]), 0.40), 26),
-    (SIT + 110,  lambda: P(-0.05, 0.75, 1.05), lambda: face(SIT + 110).lerp(Vector(sc["LOGO_CUSH"]), 0.42), 28),
+    (SIT + 110,  lambda: P(-0.18, 0.70, 1.05), lambda: face(SIT + 110).lerp(Vector(sc["LOGO_CUSH"]), 0.26), 27),
     (WD["extreme_pain"], lambda: face(WD["extreme_pain"]) + P(-0.28, -0.55, 0.04), lambda: face(WD["extreme_pain"]), 34),
     (X3 - 12,    lambda: face(X3 - 12) + P(-0.22, -0.45, 0.14), lambda: face(X3 - 12), 34),
     (X3 - 4,     lambda: BULB + P(0.0, -0.18, -0.24), lambda: BULB, 30),
@@ -60,7 +60,7 @@ SEGS = [
     (X4,         lambda: LAMP1 + P(-0.03, -0.03, -0.12), lambda: LAMP1, 30),
   ],
   [  # E: the bedroom: out of the bedside lamp, the time-lapse arc, the pill on her palm, the melting room (orbit) -> the pill glow
-    (X4 + 1,     lambda: BLAMPP + P(0.10, -0.10, 0.02), lambda: BLAMPP, 28),
+    (X4 + 1,     lambda: BLAMPP + P(0.03, -0.04, 0.01), lambda: BLAMPP, 28),
     (X4 + 34,    lambda: FACE_BED + P(0.20, -1.75, 1.20), lambda: FACE_BED.lerp(LOGOB, 0.52), 21),
     (WD["two_years"], lambda: FACE_BED + P(0.80, -1.55, 0.85), lambda: FACE_BED.lerp(LOGOB, 0.50) + P(0.06, 0, 0), 21),
     (WD["in_bed"] - 90, lambda: FACE_BED + P(1.15, -1.25, 0.62), lambda: FACE_BED.lerp(LOGOB, 0.48) + P(0.10, 0, 0), 21),
