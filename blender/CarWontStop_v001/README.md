@@ -11,7 +11,7 @@ The film is built from scratch: one continuous camera, a night freeway, a deep-r
 - **`review/preview.mp4`:** the preview with VO + SFX.
 - **`review/pages/`:** contact pages of every preview frame.
 - **`review/hands_fullres_crops.jpg` and `review/fullres_*.jpg`:** hand and face checks at full resolution.
-- **`review/render_check_f0300_f1080_f2240.jpg`:** the render-check frames.
+- **`review/render_check_f0300_f1080_f2040.jpg`:** the render-check frames.
 - **`review/scene_plan.md`:** the scene plan, written on the blocking timeline. The VO frames are in `beats.json`.
 - **`review/self_qc.md`**
 - **`scripts/`:**
