@@ -272,9 +272,9 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
         key_basis(roller, f, M)
         axis = (M.to_3x3() @ Vector((0, 1, 0))).normalized()
         down = (M.to_3x3() @ Vector((0, 0, -1))).normalized()
-        cR = M @ Vector((0, 0.12, 0)); cL = M @ Vector((0, 0.46, 0))
+        cR = M @ Vector((0, 0.12, 0)); cL = M @ Vector((0, 0.36, 0))
         hip = foot + Vector((0, 0, 0.95))
-        poR = cR - lf * 0.30 + Vector((0, 0, -0.35)) - fw * 0.25; poL = cL + lf * 0.40 + Vector((0, 0, -0.30))
+        poR = cR - lf * 0.30 + Vector((0, 0, -0.35)) - fw * 0.25; poL = cL + lf * 0.30 + Vector((0, 0, -0.45)) - fw * 0.15
         if f == f0:
             best_finger_dir(rig, "R", f, cR, axis, lf, poR); best_finger_dir(rig, "L", f, cL, axis, lf, poL)
         grip_axis(rig, "R", f, cR, axis, finger_dir(rig, "R", axis, lf), pole=poR, search=(f - f0) % 8 == 0)
