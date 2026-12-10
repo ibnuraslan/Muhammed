@@ -66,7 +66,7 @@ Same format as above: one packed `.blend` per folder on `claude/beautiful-ptolem
 | B16 | TitanImplosion | `blender/TitanImplosion_v003/` | **READY TO RENDER (frames 1–1825)**, watched moving |
 | B14 | MomLiftsCar | `blender/MomLiftsCar_v003/` | **READY TO RENDER (frames 1–1577)**, watched moving |
 | B24 | TongueFromArm | `blender/TongueFromArm_v003/` | **READY TO RENDER (frames 1–1404)**, watched moving |
-| B29 | FakeDrainRescue | `blender/FakeDrainRescue_v003/` | **READY TO RENDER (frames 1–1752)**, watched moving |
+| B29 | FakeDrainRescue | `blender/FakeDrainRescue_v004/` on claude/b2v4-fake-drain-rescue (md5 664fac0f31d29050cb9b28a256dc3a7f; new animated style, finger scan 0, texture check CLEAN, worst 98 s) | **READY TO RENDER (frames 1–1752)**, watched moving; v003 superseded |
 | B20 | SafetyPin | `blender/SafetyPin_v003/` | **READY TO RENDER (frames 1–1857)**, watched moving |
 | B35 | BalconyToddler | `blender/BalconyToddler_v003/` | **READY TO RENDER (frames 1–1751)**, watched moving |
 | B37 | YardTrench | `blender/YardTrench_v003/` | **READY TO RENDER (frames 1–1825)**, watched moving |
