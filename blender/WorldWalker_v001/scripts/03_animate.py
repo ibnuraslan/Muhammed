@@ -163,7 +163,7 @@ F1["stomp"] = 14
 WA_CH = [(1, (0.0, -0.32)), (14, (0.0, -0.05)), (60, (0.0, 0.55)), (330, (0.0, 6.3))]
 # --- B2 Jungle
 J0 = Fb(2, -0.55); J1 = B[3][0] - 10
-CHOP1 = Fb(2, 0.85); CHOP2 = Fb(2, 2.35)
+CHOP1 = Fb(2, 0.55); CHOP2 = Fb(2, 1.75)
 # --- B3/B4 Bering
 BER0 = B[3][0] + 40
 TAKEOFF = Fb(3, 2.25); LAND = TAKEOFF + 26
@@ -172,7 +172,7 @@ BOOM_DOWN = (Fb(4, 1.25), Fb(4, 1.65))
 LEAD0, LEAD1 = Fb(5, 0.25), Fb(5, 2.6)
 HG_FALL = (Fb(5, 1.5), Fb(5, 1.95))
 # --- B6 return
-C_IN0 = Fb(6, 0.0); C_STEP = Fb(6, 4.6); C_OFF = Fb(6, 5.3)
+C_IN0 = Fb(6, 0.0); C_STEP = Fb(6, 2.6); C_OFF = Fb(6, 3.2)
 # --- B7 swim
 S0 = B[7][0] + 50
 # --- B9 Europe
@@ -191,14 +191,14 @@ for f in (1, 4, 8, 11, 14):
     HA.key_foot("L", f, Vector((-0.10, -0.42)), 180, 0.0, 0.0)
     HA.key_foot("R", f, Vector((0.10, -0.05 - 0.12 * (1 - u))), 180, 0.22 * (1 - u) ** 1.6, -12 * (1 - u))
     hang_hand(CA, "L", f, swing=0.10, bend=0.25); hang_hand(CA, "R", f, swing=-0.10, bend=0.25)
-window("WalkA", 1, 300)
+window("WalkA", 1, 255)
 rig_vis("WalkA", J0 - 25, True); rig_vis("WalkA", J1, False)
 for o in RUCK["WalkA"]:
-    if o: vis(o, 0, True); vis(o, 300, False); vis(o, J0 - 25, True); vis(o, J1, False)
+    if o: vis(o, 0, True); vis(o, 255, False); vis(o, J0 - 25, True); vis(o, J1, False)
 for n in ("WalkB", "WalkC"):
     vis(RUCK[n][0], 0, False)
 # jungle walk: y -3.6 -> 3.8, pausing for the two chops
-JP = [(J0, (0.0, -3.6)), (CHOP1 - 24, (0.0, -2.15)), (CHOP1 + 14, (0.0, -1.95)), (CHOP2 - 24, (0.0, 0.45)), (CHOP2 + 14, (0.0, 0.65)), (J1, (0.0, 3.4))]
+JP = [(J0, (0.0, -3.6)), (CHOP1 - 24, (0.0, -2.15)), (CHOP1 + 14, (0.0, -1.95)), (CHOP2 - 24, (0.0, 0.45)), (CHOP2 + 14, (0.0, 0.65)), (J1, (0.0, 1.5))]
 jpath = path_fn(JP); jyaw = yaw_from_path(jpath, J0, J1, end_yaw=180)
 HA.walk(jpath, lambda f: 180.0, J0, J1, stride=0.62, duty=0.64, lift=0.07, bob=0.018, lean=7.0, step=2)
 walk_arms(CA, jpath, J0, J1, stride=0.62, sides="L", amp=0.09, step=4)
@@ -406,18 +406,19 @@ vis(HG, 0, False); vis(HG, HG_FALL[0], True)
 for f, h in ((HG_FALL[0], -1.45), (HG_FALL[1] + 20, 0.0)):
     HG.matrix_basis = hb @ Matrix.Translation((0, 0, h)); HG.keyframe_insert("location", frame=f)
 SNOWC = O["StopSnow"]; sb = SNOWC.matrix_basis.copy()
-TL0, TL1 = Fb(5, 2.2), Fb(5, 6.2)
+TL0, TL1 = Fb(5, 2.2), B[6][0] - 10
 SNOWC.scale = (0.0001, 0.0001, 0.0001)
-for f, sxy, sz in ((0, 0.001, 0.001), (TL0 + 20, 0.001, 0.001), (TL0 + 60, 0.5, 0.6), (TL0 + 110, 0.75, 1.2), (TL0 + 160, 0.75, 1.0),
-                   (TL0 + 200, 0.55, 0.4), (TL1 - 25, 0.001, 0.001)):
+TLL = TL1 - TL0
+for f, sxy, sz in ((0, 0.001, 0.001), (TL0 + int(0.08 * TLL), 0.001, 0.001), (TL0 + int(0.25 * TLL), 0.5, 0.6), (TL0 + int(0.45 * TLL), 0.75, 1.2),
+                   (TL0 + int(0.65 * TLL), 0.75, 1.0), (TL0 + int(0.80 * TLL), 0.55, 0.4), (TL1 - 10, 0.001, 0.001)):
     SNOWC.matrix_basis = sb @ Matrix.Diagonal(Vector((sxy, sxy, sz, 1)))
     SNOWC.keyframe_insert("scale", frame=f); SNOWC.keyframe_insert("location", frame=f)
-vis(SNOWC, 0, False); vis(SNOWC, TL0 + 18, True); vis(SNOWC, TL1 - 20, False)
+vis(SNOWC, 0, False); vis(SNOWC, TL0 + int(0.08 * TLL) - 2, True); vis(SNOWC, TL1 - 8, False)
 
 # ================================================================== WalkC: years later, back to the exact footprint
 HC_, CC_ = HUM["WalkC"], CTRL["WalkC"]
 GZ_OFF["v"] = 0.0
-cin = [(C_IN0, (4.6, -1.2)), (C_STEP - 60, (1.4, 0.05)), (C_STEP - 22, (0.45, 0.30))]
+cin = [(C_IN0, (2.7, -0.75)), (C_STEP - 60, (1.4, 0.05)), (C_STEP - 22, (0.45, 0.30))]
 pc = path_fn(cin); yc = yaw_from_path(pc, C_IN0, C_STEP - 22, end_yaw=150)
 HC_.walk(pc, yc, C_IN0, C_STEP - 22, stride=0.68, duty=0.62, lift=0.07, bob=0.02, lean=5.0, step=2)
 walk_arms(CC_, pc, C_IN0, C_STEP - 22, stride=0.68, amp=0.1, step=4)
@@ -436,7 +437,7 @@ look_at(CC_, C_STEP + 10, Vector((FPX, FPY + 0.4, 0.0)), blend=0.9)
 look_at(CC_, C_OFF - 6, Vector((0.0, 6.0, 1.2)), blend=1.0)
 key_face(CC_.o, C_STEP - 10, brow=0.3); key_face(CC_.o, C_STEP + 8, smile=0.5, brow=0.2); key_face(CC_.o, C_OFF + 30, smile=0.3)
 # then he strides on along the line
-p_off = [(C_STEP + 20, (0.0, 0.40)), (C_OFF + 30, (0.0, 1.4)), (B[7][0] + 10, (0.0, 7.6))]
+p_off = [(C_STEP + 20, (0.0, 0.40)), (C_OFF + 30, (0.0, 1.3)), (B[7][0] + 10, (0.0, 3.6))]
 poff = path_fn(p_off)
 HC_.walk(poff, lambda f: 180.0, C_STEP + 20, B[7][0] + 10, stride=0.76, duty=0.62, lift=0.08, bob=0.022, lean=6.0, step=2)
 walk_arms(CC_, poff, C_STEP + 20, B[7][0] + 10, stride=0.76, amp=0.11, step=4)
@@ -452,7 +453,7 @@ for f, e in ((C_STEP, 5.0), (C_STEP + 5, 16.0), (C_STEP + 30, 3.0)):
 
 # ================================================================== WalkS: the Caspian swim (front crawl), the support boat
 HS_, CS_ = HUM["WalkS"], CTRL["WalkS"]; RS = O["WalkS"]
-S_END = B[8][0] + 330
+S_END = B[8][0] + 280
 SW_SPEED = 0.85 / 60.0
 SY0 = -3.2
 def sy(f): return SY0 + (f - S0) * SW_SPEED
@@ -574,18 +575,18 @@ look_at(CC_, E0, Vector((0.0, 6.0, 0.6)), blend=0.6)
 look_at(CC_, E0 + 70, Vector((0.6, 11.0, 2.0)), blend=1.0)
 look_at(CC_, E_STEP, Vector((0.6, 11.0, 1.8)), blend=1.0)
 key_face(CC_.o, E0, smile=0.0); key_face(CC_.o, E0 + 80, smile=0.45, brow=0.3); key_face(CC_.o, E_STEP + 20, smile=0.6)
-pe = path_fn([(E_STEP, (0.0, -0.5)), (END, (0.05, 1.6))])
+pe = path_fn([(E_STEP, (0.0, -0.5)), (END, (0.05, 0.75))])
 HC_.walk(pe, lambda f: 180.0, E_STEP, END, stride=0.7, duty=0.62, lift=0.07, bob=0.02, lean=5.0, step=2)
 walk_arms(CC_, pe, E_STEP, END, stride=0.7, amp=0.1, step=4)
 rig_vis("WalkC", E0 - 40, True); vis(RUCK["WalkC"][0], E0 - 40, True)
 # ---- the greeter comes out of the house toward him and waves
 HG_, CG_ = HUM["Greeter"], CTRL["Greeter"]
 GW0, GW1 = E0 + 10, END - 45
-gpth = path_fn([(GW0, (0.55, 10.0)), (GW1, (0.25, 3.3))])
+gpth = path_fn([(GW0, (0.55, 7.6)), (GW1, (0.25, 3.0))])
 HG_.walk(gpth, yaw_from_path(gpth, GW0, GW1, end_yaw=0.0), GW0, GW1, stride=0.62, duty=0.62, lift=0.06, bob=0.015, lean=3.0, step=2)
 walk_arms(CG_, gpth, GW0, GW1, stride=0.62, amp=0.09, step=4)
 for f in range(GW1, END + 1, 6):
-    stand(HG_, CG_, f, Vector((0.25, 3.3, drop(0.25, 3.3))), 0.0, flex=2.0)
+    stand(HG_, CG_, f, Vector((0.25, 3.0, drop(0.25, 3.0))), 0.0, flex=2.0)
     hang_hand(CG_, "L", f, swing=0.02, bend=0.25)
     fs(f); sh = Wh(O["Greeter"], "upperarm01.R")
     wv = math.sin((f - GW1) / 5.0)
@@ -594,7 +595,7 @@ for f in range(GW1, END + 1, 6):
                  pole=sh + Vector((-0.45, 0.25, -0.15)))
 look_at(CG_, GW1, Vector((0.0, 0.5, 1.55)), blend=1.0); look_at(CG_, END, Vector((0.05, 1.4, 1.6)), blend=1.0)
 key_face(CG_.o, GW0, smile=0.4); key_face(CG_.o, GW1, smile=0.8, brow=0.4)
-look_at(CC_, END - 50, Vector((0.25, 3.3, 1.55)), blend=1.0)
+look_at(CC_, END - 50, Vector((0.25, 3.0, 1.55)), blend=1.0)
 key_face(CC_.o, END - 50, smile=0.6, brow=0.3); key_face(CC_.o, END, smile=1.0, brow=0.4)
 window("Greeter", E0 - 40, END + 1)
 
@@ -653,7 +654,7 @@ for f in range(1, END + 1, 2):
     LINE.data.bevel_factor_end = max(0.0, min(1.0, a_ / RL)); LINE.data.keyframe_insert("bevel_factor_end", frame=f)
     GH.data.bevel_factor_start = max(0.0, min(1.0, a_ / GL)); GH.data.keyframe_insert("bevel_factor_start", frame=f)
 # the ghost (the planned route) races round the globe in B1c, then stays (dashed, ahead of the red tip)
-G0 = Fb(1, 3.4); G1 = Fb(1, 5.3)
+G0 = Fb(1, 3.4); G1 = Fb(1, 4.8)
 for f, e in ((0, 0.003), (G0, 0.003), (G1, 1.0)):
     GH.data.bevel_factor_end = e; GH.data.keyframe_insert("bevel_factor_end", frame=f)
 sc["TIP_KEYS"] = {str(k): v for k, v in TIP.items()}
@@ -668,7 +669,7 @@ ROUTE_PTS, RARC_, _ = route_points(lift=0.035)
 
 # ================================================================== WORLD: which site sits at the Blender origin
 SEG = [("CHILE", 1), ("JUNGLE", None), ("BERING", None), ("CASPIAN", None), ("EUROPE", None)]
-TRANS = [("CHILE", "JUNGLE", Fb(1, 4.2), Fb(1, 5.6)), ("JUNGLE", "BERING", J1 + 8, BER0 - 12), ("BERING", "CASPIAN", B[7][0] + 14, S0 - 12),
+TRANS = [("CHILE", "JUNGLE", Fb(1, 4.2), B[1][1] - 40), ("JUNGLE", "BERING", J1 + 8, BER0 - 12), ("BERING", "CASPIAN", B[7][0] + 14, S0 - 12),
          ("CASPIAN", "EUROPE", S_END + 4, E0 - 42)]
 log("TRANS", TRANS)
 def world_mat(site): return FR[site].inverted()

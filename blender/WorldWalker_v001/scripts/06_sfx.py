@@ -12,6 +12,9 @@ sched = next(l for l in log if l.startswith("schedule"))
 nums = [int(x) for x in re.findall(r"(?<=\s)-?\d+\b", sched)]
 J0, J1, CH1, CH2, TAKEOFF, LAND, GRAB, LEAD0, LEAD1, C_IN0, C_STEP, C_OFF, S0, E0, E_STEP = nums
 END = int(args[2]) if len(args) > 2 else 3249
+BJ = json.load(open(args[3])) if len(args) > 3 else None
+BB = {b['beat']: (b['frame'], b['end_frame']) for b in BJ['beats']} if BJ else None
+B1E = BB[1][1] if BB else 444; B8S = BB[8][0] if BB else 2494
 N = int(END / FPS * SR) + SR
 mix = np.zeros(N)
 rng = np.random.default_rng(20)
@@ -86,13 +89,13 @@ def steps(f0, f1, every, kind="gravel", gain=0.5):
         s = crunch(0.10, 3 if kind == "gravel" else 8) if kind != "grass" else crunch(0.08, 14) * 0.6
         add(s, f, gain * rng.uniform(0.8, 1.1)); f += every
 # ---- B1 Chile
-bed(1, 330, "wind", 0.18)
+bed(1, B1E - 60, "wind", 0.18)
 add(thud(48, 0.9, 0.6), 14, 1.0); add(crunch(0.35, 2), 14, 0.9); add(whoosh(0.6, False, 20), 12, 0.25)
-steps(44, 300, 26, "gravel", 0.35)
+steps(44, 255, 26, "gravel", 0.35)
 add(whoosh(1.3, True), 180, 0.55)
-bed(230, 400, "space", 0.25)
-add(chirp(600, 1800, 1.6, 0.08), 230)                    # the ghost route racing round the globe (a soft shimmer)
-add(whoosh(1.2, False), 340, 0.5)
+bed(220, B1E - 20, "space", 0.25)
+add(chirp(600, 1800, 1.4, 0.08), 211)                    # the ghost route racing round the globe (a soft shimmer)
+add(whoosh(1.2, False), B1E - 75, 0.5)
 # ---- B2 jungle
 bed(J0 - 10, J1 + 10, "jungle", 0.20)
 steps(J0, J1, 22, "grass", 0.35)
@@ -107,35 +110,35 @@ add(splash(0.9, 1.0), TAKEOFF + 14, 0.6)
 add(thud(55, 0.5, 0.8), LAND, 0.8); add(crunch(0.25, 8), LAND, 0.7)
 steps(LAND + 20, GRAB - 8, 24, "snow", 0.4)
 steps(GRAB - 80, GRAB - 4, 15, "snow", 0.35)                   # guards running in
-bm = int(GRAB - 973 + 943)
+bm = int(GRAB - 54)
 add(thud(220, 0.35, 1.5) + np.concatenate([np.zeros(int(0.03 * SR)), thud(330, 0.32, 1.0)])[:int(0.35 * SR)], bm, 0.45)   # the boom clanks down
 add(lp_fast(noise(0.3), 10) * env(int(0.3 * SR), 0.01, 0.25), GRAB, 0.5)      # cloth grab
 # ---- B5 the stop
 steps(LEAD0, LEAD1, 22, "snow", 0.3)
-hg_land = LEAD0 - 1084 + 1186
+hg_land = LEAD0 + 102
 add(thud(70, 0.7, 0.5), hg_land, 0.7); add(chirp(1800, 1700, 0.4, 0.15), hg_land)
 tick = np.zeros(int(0.03 * SR)); tick[:200] = np.sin(np.arange(200) * 0.9) * np.exp(-np.arange(200) / 40)
 for f in range(hg_land + 20, C_IN0 - 10, 30): add(tick, f, 0.35)
-bed(hg_land, C_IN0 + 60, "wind", 0.14)
+bed(hg_land, C_IN0 + 40, "wind", 0.14)
 # ---- B6 the return
 steps(C_IN0, C_STEP - 22, 24, "snow", 0.4)
 add(crunch(0.2, 6), C_STEP, 0.7); add(chirp(220, 880, 0.9, 0.22), C_STEP + 2); add(whoosh(0.8, True, 15), C_STEP + 4, 0.35)
-steps(C_STEP + 20, C_OFF + 240, 23, "snow", 0.4)
-add(whoosh(1.2, True), C_OFF + 220, 0.5)
+steps(C_STEP + 20, C_OFF + 110, 23, "snow", 0.4)
+add(whoosh(1.2, True), C_OFF + 100, 0.5)
 # ---- B7 the swim
-bed(S0 - 40, S0 + 800, "sea", 0.30)
-bed(S0 - 20, S0 + 800, "motor", 0.10)
+bed(S0 - 40, B8S + 260, "sea", 0.30)
+bed(S0 - 20, B8S + 220, "motor", 0.10)
 for k in range(30):
     f = S0 + int(84 * k / 2)
-    if f > S0 + 780: break
+    if f > B8S + 200: break
     add(splash(0.35, 0.6), f, 0.35)
 D0 = S0 + 150
 add(splash(1.0, 1.4), D0 + 10, 0.6)
 add(lp_fast(noise(1.4), 60) * 4 * env(int(1.4 * SR), 0.05, 0.5), D0 + 18, 0.35)   # muffled underwater rumble
 add(splash(0.8, 1.2), D0 + 85, 0.55)
 # ---- B8 the pull-back, the dive to Europe
-add(whoosh(2.5, True), S0 + 480, 0.5)
-bed(S0 + 560, E0 - 40, "space", 0.25)
+add(whoosh(2.5, True), B8S + 80, 0.5)
+bed(B8S + 200, E0 - 40, "space", 0.25)
 add(whoosh(1.4, False), E0 - 80, 0.5)
 # ---- B9 Europe
 bed(E0 - 30, END, "meadow", 0.2)
