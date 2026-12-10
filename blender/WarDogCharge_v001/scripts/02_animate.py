@@ -339,7 +339,7 @@ face("Gunner", 1100, jaw=0.5, brow=1.0)
 body("Loader", 1, LOADER0, 180, z=0.60, flex=24, head=(-10, -15), feet="kneel")
 body("Loader", 745, LOADER0, 180, z=0.60, flex=10, head=(6, 30), feet="kneel")
 L_STAND = nest(-1.42, 0.98)
-L_HIDE = nest(-1.70, -0.30)
+L_HIDE = nest(-1.72, 1.30)       # beside the west wall, out of the side-on bite shot
 body("Loader", 790, L_HIDE, yaw_to(L_HIDE, BITE_AT), z=0.76, flex=10, head=(-8, 0), feet="crouch")
 body("Loader", 990, L_HIDE, yaw_to(L_HIDE, BITE_AT), z=0.78, flex=8, head=(-8, 10), feet="crouch")
 body("Loader", 1040, L_STAND, yaw_to(L_STAND, GUARD6), z=None, flex=-6, head=(-6, 0), feet="stand")
@@ -899,7 +899,7 @@ for f in range(1, END + 1):
     CACHE[f]["DR"] = (CACHE[f]["DOG"] + UP * 0.45).lerp(CACHE[f]["RUNP"] + UP * 0.25, 0.5)
     CACHE[f]["MOUTH"] = dog_mouth_world()
     Fh_ = CACHE[f]["FWD"]; Lh_ = V((-Fh_.y, Fh_.x, 0)); 
-    if (NC - CACHE[f]["MOUTH"]).dot(Lh_) < 0: Lh_ = -Lh_
+    if (NC - CACHE[f]["MOUTH"]).dot(Lh_) > 0: Lh_ = -Lh_          # the open side by the gun, away from the crew
     CACHE[f]["BITEC"] = CACHE[f]["MOUTH"] + Lh_ * 1.15 - Fh_ * 0.35
     sd_ = (CACHE[f]["GUN"] - CACHE[f]["HEAD"]); sd_.z = 0; sd_.normalize(); pp_ = V((sd_.y, -sd_.x, 0))
     if pp_.x < 0: pp_ = -pp_
@@ -926,8 +926,8 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (410,  "DOGL", (0.85, 2.1, 0.45), "DOGL", (0.0, 0.0, 0.55), 26),
     (452,  "DOGL", (1.10, 0.9, 1.60), "DOGL", (0.0, 6.0, 0.60), 24),
     (500,  "W", (0.40, -55.0, 0.95), "W", (0.10, -63.0, 0.70), 24),
-    (528,  "W", (0.45, -58.9, 0.60), "W", (-0.5, -61.3, 0.85), 22),       # the crew's faces through the slot (under the lintel)
-    (541,  "W", (0.70, -60.5, 0.66), "W", (1.6, -62.6, 0.80), 22),       # through: still at slot height, past the wall, clear of the crew
+    (528,  "W", (0.15, -58.9, 0.62), "W", (-0.5, -61.3, 0.85), 22),       # the crew's faces through the slot (under the lintel)
+    (541,  "W", (0.30, -60.5, 0.68), "W", (1.6, -62.6, 0.80), 22),       # through: still at slot height, past the wall, clear of the crew
     (566,  "W", (1.30, -61.7, 2.15), "W", (0.2, -55.0, 0.6), 24),         # up and turn: look back out at the charging dog
     (610,  "W", (1.45, -62.3, 2.00), "DOG", (0.0, 0.0, 0.5), 55),         # telephoto: the dog charging straight at us
     (650,  "W", (3.30, -61.4, 1.95), "DOG", (0.0, 0.0, 0.5), 40),         # out over the east wall for the leap profile
@@ -938,8 +938,9 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (812,  "BITEC", (0.0, 0.0, 0.05), "MOUTH", (0.0, 0.0, 0.08), 28),     # side-on: the jaws on his forearm, his face above
     (900,  "BITEC", (0.0, 0.0, 0.10), "MOUTH", (0.0, 0.0, 0.12), 30),
     (975,  "BITEC", (0.0, 0.0, 0.15), "MOUTH", (0.0, 0.0, 0.14), 30),
-    (1040, "W", (1.90, -63.30, 0.95), "W", (-0.45, -61.05, 0.95), 22),
-    (1150, "W", (2.00, -62.60, 1.05), "W", (-0.65, -60.95, 1.10), 22),
+    (1012, "W", W_(nest(1.30, 0.60, 1.35)), "W", (-0.45, -61.05, 0.95), 22),
+    (1040, "W", W_(nest(1.45, -0.80, 1.05)), "W", (-0.45, -61.05, 0.95), 22),
+    (1150, "W", W_(nest(1.60, -0.30, 1.15)), "W", (-0.65, -60.95, 1.10), 22),
     (1230, "W", (1.60, -63.20, 1.60), "RUN", (0.0, 0.0, -0.2), 22),
     (1290, "RUN", (1.4, -2.6, 0.15), "RUN", (0.0, 0.0, -0.15), 24),       # ahead of the runner: his face, the dog behind
     (1360, "RUN", (1.3, -2.0, 0.05), "RUN", (0.0, 1.5, -0.35), 24),
