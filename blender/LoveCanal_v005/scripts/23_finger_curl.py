@@ -72,6 +72,19 @@ for (rn, side, k), frames in sorted(groups.items()):
                     if fc is None: continue
                     kp = fc.keyframe_points.insert(f, v[i], options={'FAST'}); kp.interpolation = 'LINEAR'
         for fc in fmap.values(): fc.update()
+        nraw = 0
+        for f in ks:
+            if abs(sol[f] - med[f]) < 1e-6: continue
+            sc.frame_set(f); sd = tip_sd(rn, side, k)
+            if LO <= sd <= HI or sd > CLEAR: continue
+            for b, b0, w in zip(bones, base[f], W):
+                v = b0 @ Quaternion((1, 0, 0), math.radians(sol[f] * w))
+                for i in range(4):
+                    fc = fmap.get((b, i))
+                    if fc is not None:
+                        kp = fc.keyframe_points.insert(f, v[i], options={'FAST'}); kp.interpolation = 'LINEAR'
+            for fc in fmap.values(): fc.update()
+            nraw += 1
         mx = max(abs(v) for v in med.values())
         report.append(dict(rig=rn, side=side, finger=k, range=[fa, fb], max_deg=mx))
         print("[curl]", rn, side, k, fa, fb, "max %.0f deg" % mx, flush=True)

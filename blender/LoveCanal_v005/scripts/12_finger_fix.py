@@ -91,7 +91,7 @@ for (rn, side), frames in sorted(byhand.items()):
             sc.frame_set(f); l_, q_, _ = (REST.inverted() @ wb.matrix).decompose()
             base[f] = (l_.copy(), q_.copy(), rig.matrix_world.to_3x3().inverted())
         offs = {}
-        sample = list(range(fa - step, fb + step + 1, 3))
+        sample = list(range(fa - step, fb + step + 1, 1))
         if sample[-1] != fb + step: sample.append(fb + step)
         for f in sample:
             sc.frame_set(f); L0, Q0, R_arm = base[f]
@@ -119,6 +119,17 @@ for (rn, side), frames in sorted(byhand.items()):
                 kp = fq[i].keyframe_points.insert(f, Q0[i], options={'FAST'}); kp.interpolation = 'LINEAR'
         for i in range(3): fc[i].update()
         for i in range(4): fq[i].update()
+        # verify: where the smoothed offset fails, key that frame's own solution
+        nraw = 0
+        for f in range(ks[0], ks[-1] + 1):
+            sc.frame_set(f); b_, _ = ok_state(rn, side)
+            if b_ and f in offs and (offs[f] - sm[f]).length > 1e-5:
+                L0, Q0, R_arm = base[f]; v = L0 + R_rest @ (R_arm @ offs[f])
+                for i in range(3):
+                    kp = fc[i].keyframe_points.insert(f, v[i], options={'FAST'}); kp.interpolation = 'LINEAR'
+                for i in range(3): fc[i].update()
+                nraw += 1
+        print("[finger_fix]   raw frames", nraw, flush=True)
         mx = max((sm[f].length for f in ks), default=0)
         report.append(dict(rig=rn, side=side, range=[fa, fb], keyed=[f0, f1], max_offset_mm=round(mx * 1000, 1)))
         print("[finger_fix]", rn, side, fa, fb, "max offset %.1f mm" % (mx * 1000), flush=True)
