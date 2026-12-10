@@ -1,0 +1,97 @@
+{
+ "fps": 60,
+ "source": "client VO C20_VO.mp3 (43.5 s): sentence starts from the VO's pauses (ffmpeg silencedetect, comma pauses at 8.9 s 'roads,' and 26.2 s 'Later,'); whisper word timing unavailable offline",
+ "frame_end": 2641,
+ "beats": [
+  {
+   "beat": 1,
+   "frame": 7,
+   "end_frame": 383,
+   "t0": 0.1,
+   "t1": 6.36,
+   "words": 17,
+   "first_words": "He started in South",
+   "text": "He started in South America with one goal: keep travelling across the world without breaking the route."
+  },
+  {
+   "beat": 2,
+   "frame": 383,
+   "end_frame": 542,
+   "t0": 6.36,
+   "t1": 9.01,
+   "words": 8,
+   "first_words": "That meant pushing through",
+   "text": "That meant pushing through jungle with no roads,"
+  },
+  {
+   "beat": 3,
+   "frame": 542,
+   "end_frame": 723,
+   "t0": 9.01,
+   "t1": 12.04,
+   "words": 8,
+   "first_words": "crossing the frozen sea",
+   "text": "crossing the frozen sea between Alaska and Russia,"
+  },
+  {
+   "beat": 4,
+   "frame": 723,
+   "end_frame": 902,
+   "t0": 12.04,
+   "t1": 15.02,
+   "words": 9,
+   "first_words": "and even getting arrested",
+   "text": "and even getting arrested after entering through the border."
+  },
+  {
+   "beat": 5,
+   "frame": 902,
+   "end_frame": 1243,
+   "t0": 15.02,
+   "t1": 20.7,
+   "words": 15,
+   "first_words": "At one point, he",
+   "text": "At one point, he ran out of money and had to stop for several years."
+  },
+  {
+   "beat": 6,
+   "frame": 1243,
+   "end_frame": 1543,
+   "t0": 20.7,
+   "t1": 25.7,
+   "words": 22,
+   "first_words": "But when he could",
+   "text": "But when he could finally continue, he returned to the exact place where he had stopped and started walking again from there."
+  },
+  {
+   "beat": 7,
+   "frame": 1543,
+   "end_frame": 2001,
+   "t0": 25.7,
+   "t1": 33.33,
+   "words": 20,
+   "first_words": "Later, he spent 31",
+   "text": "Later, he spent 31 days swimming more than 180 miles across a sea just so the route would remain connected."
+  },
+  {
+   "beat": 8,
+   "frame": 2001,
+   "end_frame": 2463,
+   "t0": 33.33,
+   "t1": 41.04,
+   "words": 21,
+   "first_words": "After more than 27",
+   "text": "After more than 27 years, he has crossed huge sections of the planet while trying to maintain that single unbroken journey."
+  },
+  {
+   "beat": 9,
+   "frame": 2463,
+   "end_frame": 2611,
+   "t0": 41.04,
+   "t1": 43.5,
+   "words": 8,
+   "first_words": "And now, only the",
+   "text": "And now, only the final stretch home remains."
+  }
+ ]
+}

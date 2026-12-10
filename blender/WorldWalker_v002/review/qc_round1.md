@@ -1,0 +1,9 @@
+# C20 self-QC, round 1 (preview of build e64bc53, estimate timeline, SFX bed, no VO yet). Verdict: FAIL
+
+The preview was watched on all 13 pages (my own pass), and a fresh reviewer gave a harsh pass on every page. Faults, all being fixed in round 2:
+- **Camera through objects or lens blockers**: jungle exit through the monstera (f601–616); Guard1 running into the lens (f921–946); guards' legs filling the frame on the lead-away (f1121–1146); the camera passing through him in Europe (f2996).
+- **Contact**: the guards' hands sink into his back and rucksack on the lead-away (f1076–1146). The guards now let go and walk beside him. The hanging vine halves pass through his torso after the chops (f521–526); they now swing out sideways.
+- **Story clarity**: the glowing footprint is hidden under the line's end (f1141–1746); the line now stops behind the heel and the print is larger and brighter. The hourglass dropping in from the sky read as a pop; it now rises out of the snow.
+- **No subject**: f1151–1186, f1446–1466, f1596–1666 and f3016–3066. The camera now follows him in and keeps him in frame.
+- **Swim**: the recovering arm crossed his head underwater (f2206–2256), and the camera rolled when it looked straight up (f2266–2276). The arm path is now wider and the underwater camera never looks straight up. The orange cap read as a bald head, so it is now yellow. The route line on the water looked like a pool noodle; it now runs under the surface.
+- **Look**: the globe floated on a grey void (the sky ramp is now saturated blue); the ocean sun glint was a hard hotspot (the ocean is rougher now); the Caspian water read as a sticker disc from orbit (the cut-out globe patch now replaces it when far); the floes were hexagonal (their outlines are now irregular); the line is thinner; the arm swing is now larger and bent.
