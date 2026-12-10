@@ -78,7 +78,7 @@ SEGS = [
     (WD["halluc"], lambda: face(WD["halluc"]) + P(1.05, -0.35, 0.50), lambda: face(WD["halluc"]), 24),
     (X5 - 30,    lambda: face(X5 - 30) + P(0.55, 0.55, 0.55), lambda: face(X5 - 30).lerp(PILLP(X5 - 30), 0.3), 26),
     (X5 - 10,    lambda: PILLP(X5 - 10) + P(0.42, 0.24, 0.30), lambda: PILLP(X5 - 10).lerp(face(X5 - 10), 0.35), 30),
-    (X5,         lambda: PILLP(X5) + P(0.30, 0.16, 0.22), lambda: PILLP(X5), 30),
+    (X5,         lambda: PILLP(X5 - 1) + P(0.30, 0.16, 0.22), lambda: PILLP(X5 - 1), 30),   # she is on the OR table from X5
   ],
   [  # F (director round 3): back on the OR table; the cage surgery as an x-ray through the drape, cut with her face and the surgeon
     (X5 + 1,     lambda: P(OX - 1.25, -1.00, 1.60), lambda: P(OX - 0.45, 0.25, 1.15), 22),

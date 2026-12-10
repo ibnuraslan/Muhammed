@@ -282,7 +282,7 @@ key_face(NORA, PK - 20, smile=-0.2, jaw=0.05, brow=-0.3, squint=0.2)
 key_face(NORA, PK + 40, smile=-0.1, jaw=0.05, brow=0.2, squint=0.0)
 # hallucination: eyes wide, slow head roll
 HL = WD["halluc"]
-for f, hy, hp, br in ((HL - 40, -12, -14, 0.3), (HL, 14, -10, 1.0), (HL + 40, -16, -12, 1.0), (X5 + 2, 10, -8, 1.0)):
+for f, hy, hp, br in ((HL - 40, -12, -14, 0.3), (HL, 14, -10, 1.0), (HL + 40, -16, -12, 1.0), (X5 - 1, 10, -8, 1.0)):   # she is on the OR table from X5
     M = lying(f, LIE_BED, twist=4 if hy > 0 else -4, head=(hy, hp), dk=0.05)
     belly_hands(f, M, lift_r=1); pill_hand(f, M, (-0.05, -0.23, 1.24))
     key_face(NORA, f, smile=0.1, jaw=0.35, brow=br, squint=0.0)
