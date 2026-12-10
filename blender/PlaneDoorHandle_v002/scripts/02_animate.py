@@ -173,11 +173,19 @@ def chest_hand(ch, s, f, fwd_v, height=-0.05, ahead=0.30, out=0.16, pose="open_a
     ch.H.key_hand(s, f, wrist, d, n, pole=sh + rt * sg * 0.35 - UP * 0.45)
     apply_pose(ch.rig, s, pose, f, amount=amount)
 GRIP_BACK = 0.0
-def grip_rel(ch, s, f, grip_obj, approach, finger_dir=None, point=None, back=None):
+def grip_rel(ch, s, f, grip_obj, approach, finger_dir=None, point=None, back=None, radial=False):
     fs(f)
     rep = grip_object(ch.rig, s, f, grip_obj, point if point is not None else grip_obj.matrix_world.translation, approach, finger_dir=finger_dir)
     fs(f)
+    _rb = back if back is not None else 0.0
     back = Matrix.Translation(-Vector(approach).normalized() * (GRIP_BACK if back is None else back)) if grip_obj.name != "FX_ForearmGripHelper" else Matrix()
+    if radial:                   # cylinder grips: move the fist straight OUT from the grip axis (knuckle side)
+        pb_ = ch.rig.pose.bones; Mw_ = ch.rig.matrix_world
+        K_ = sum((Mw_ @ pb_["finger%d-1.%s" % (i, s)].head for i in (2, 3, 4, 5)), Vector()) / 4.0
+        ax_ = (grip_obj.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); v_ = K_ - grip_obj.matrix_world.translation
+        rad_ = v_ - ax_ * v_.dot(ax_)
+        log("radial back", grip_obj.name, "knuckle r mm", round(rad_.length * 1000, 1))
+        back = Matrix.Translation(rad_.normalized() * _rb)
     Mik = ch.rig.matrix_world @ ch.ik_world(s)                       # the IK target in world
     Mik = back @ Mik                                                  # backed off along the approach: the closed fist sat ~1-2 cm deep
     rel = grip_obj.matrix_world.inverted() @ (ch.rig.matrix_world.inverted() @ Mik)
@@ -273,13 +281,20 @@ def key_fingers(ch, s, f, rots, open_extra=()):
     if isinstance(hit1.get(1), str) and hit1[1].startswith("UNFIXED") and names.get(1):
         # the thumb lies across the grip even straight (the wrist limit turned the hand): swing it out at its base until clear
         setp({**ok, 1: 0.0}); b1 = names[1][0]
+        best_ = None; idx_ = "finger2-2." + s
         for ang in (15, 30, 45, 60):
             for axv in (Vector((1, 0, 0)), Vector((0, 0, 1)), Vector((0, 1, 0))):
                 for sg in (1, -1):
-                    pb[b1].rotation_quaternion = Quaternion(axv, math.radians(ang * sg)); upd()
-                    if _finger_hits(ch.rig, s, 1, bvhs) is None: thumb_out = pb[b1].rotation_quaternion.copy(); break
-                if thumb_out is not None: break
-            if thumb_out is not None: break
+                    q_ = Quaternion(axv, math.radians(ang * sg))
+                    for tc in (0.6, 0.3, 0.0):                 # also curl the thumb's outer joints over the fist
+                        pb[b1].rotation_quaternion = q_
+                        for n_ in names[1][1:]: pb[n_].rotation_quaternion = Q0[n_].slerp(Q1[n_], tc)
+                        upd()
+                        if _finger_hits(ch.rig, s, 1, bvhs) is None:
+                            tip_ = ch.rig.matrix_world @ pb[names[1][-1]].tail; d_ = (tip_ - ch.rig.matrix_world @ pb[idx_].head).length
+                            if best_ is None or d_ < best_[0]: best_ = (d_, q_.copy(), tc)
+        if best_ is not None:
+            thumb_out = (best_[1], best_[2])
         if thumb_out is not None: ok[1] = 0.0; hit1[1] = "THUMB_OUT:" + hit1[1][8:]
     if bad:
         for _ in range(8):
@@ -288,7 +303,10 @@ def key_fingers(ch, s, f, rots, open_extra=()):
                 if _finger_hits(ch.rig, s, i, bvhs) is None: ok[i] = mid[i]
                 else: bad[i] = mid[i]
     setp(ok)
-    if thumb_out is not None: pb[names[1][0]].rotation_quaternion = thumb_out; upd()
+    if thumb_out is not None:
+        pb[names[1][0]].rotation_quaternion = thumb_out[0]
+        for n_ in names[1][1:]: pb[n_].rotation_quaternion = Q0[n_].slerp(Q1[n_], thumb_out[1])
+        upd()
     for i in names:
         for n in names[i]: pb[n].keyframe_insert("rotation_quaternion", frame=f)
     FIT_LOG.append((ch.n, s, int(f), {i: round(ok[i], 2) for i in names}, sorted({v for v in hit1.values() if v}), [i for i, v in hit1.items() if isinstance(v, str) and v.startswith("UNFIXED")]))
@@ -416,7 +434,7 @@ for f in (1, REW_TO):
     hero_stance(f); hero_feet(f, fwd_l=-0.06, fwd_r=0.06)
 fs(REW_TO)
 fs(REW_TO); _hax = (HGRIP.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()   # the grip axis: slide the fist off the lever arm
-relH = grip_rel(HERO, "R", REW_TO, HGRIP, Vector((0, 0.15, 1.0)).normalized(), finger_dir=Vector((0, 1, 0)), point=HGRIP.matrix_world.translation + _hax * 0.045, back=0.025); GF_H = grab_fingers(HERO, "R", REW_TO)
+relH = grip_rel(HERO, "R", REW_TO, HGRIP, Vector((0, 0.15, 1.0)).normalized(), finger_dir=Vector((0, 1, 0)), point=HGRIP.matrix_world.translation + _hax * 0.045, back=0.02, radial=True); GF_H = grab_fingers(HERO, "R", REW_TO)
 # remove the temp handle key at REW_TO (myth keys own that frame range)
 for fc in iter_fcurves(HPIV.animation_data.action):
     for kp in list(fc.keyframe_points):
