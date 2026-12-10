@@ -1,6 +1,6 @@
 # PaperclipHouse_v004: the animated-style rebuild (Batch 2, B36)
 
-**Status: AWAITING DIRECTOR REVIEW.** Watch `review/preview.mp4` before rendering anything.
+**Status: READY.** Signed off by the director on 2026-12-10 after the preview review and the texture check (CLEAN; f190, f1000, f1800 rendered at full res from this exact file, md5 `6ba82b0fdb4985adee14bf2b538f9949`). Send `review/preview.mp4` with the download link.
 
 **How did a man trade a paperclip for a house.** 33.3 s, 1080×1920, 60 fps, Cycles. v004 restyles every shot of v003 to the current `STYLE_ANIMATED.md` (bright, clean CGI with deep, rich colour). Animation and geometry changes are limited to:
 - the hand fixes from the finger scan;
