@@ -27,8 +27,8 @@ Rebuild:
 - **B10:** death, non-graphic. His eyes close and his lamp flickers out. The camera pulls back to the whole cave, then up to the surface, where a mixer pours concrete into the shaft. A generic memorial plaque, with no name, no face and no text.
 - **B11:** the whole sealed cave, with him still inside.
 
-## Render check: PASS (re-check on this file's md5 in progress)
-The current file is md5 `642fb2bd2fa1919b684f1ea237a18faa`. The only change from the checked file is the death-beat animation (eyelids and lamp keys); render settings are unchanged. The results below are from the previous md5 `813037c9…` and are being re-run on this file now.
+## Render check: re-running on this file (md5 `63695bfa9509f8914939d5eb3a820971`)
+This file drops the lamp-beam haze. On the previous file the tunnel frames took 124–127 s, which is over the 120 s budget. The settings checks below are unchanged. New timings will replace the table when the check finishes.
 This was run with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
 - It opens with no errors. It has 0 linked libraries, 0 unpacked images, 0 drivers and 0 text blocks. The VO sound is packed as strip `VO` at frame 1.
 - Camera `CAM_Film` is the only camera, with no camera markers. 1080×1920 at 100 %, 60 fps, frames 1–2173. Output is `//render/CaveWrongTurn_v001_####.png` (PNG).
