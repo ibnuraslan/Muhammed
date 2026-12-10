@@ -69,6 +69,13 @@ SEGS = [
     (B[2] + 150, lambda: IMED(B[2] + 150, 1), lambda: ITGT(B[2] + 150), 30),
     (TA - 12, lambda: IMED(TA - 12, 2), lambda: ITGT(TA - 12), 30),
     (TA - 1, lambda: IMED(TA - 1, 0), lambda: ITGT(TA - 1), 30),
+    (TA + 44, lambda: FACE(TA + 44) + P(0.22, -0.58, -0.02), lambda: FACE(TA + 44).lerp(INJ, 0.25), 34),      # his wince
+    (B[4] - 8, lambda: IMED(B[4] - 8, 1), lambda: ITGT(B[4] - 8), 30),
+    (B[4] + 50, lambda: FACE(B[4] + 50) + P(0.26, -0.62, -0.04), lambda: FACE(B[4] + 50).lerp(INJ, 0.30), 34), # watching his arm
+    (B[4] + 88, lambda: IMED(B[4] + 88, 2), lambda: ITGT(B[4] + 88), 30),
+    (B[4] + 150, lambda: FACE(B[4] + 150) + P(0.20, -0.60, -0.02), lambda: FACE(B[4] + 150).lerp(INJ, 0.25), 34),
+    (B[5] - 40, lambda: IMED(B[5] - 40, 0), lambda: ITGT(B[5] - 40), 30),
+    (TB - 1, lambda: IMED(TB - 1, 1), lambda: ITGT(TB - 1), 30),
   ],
   [  # B: the blood stream: the venom cloud bursts in; red cells tumble; the plasma cell sheds antibodies that catch it
     VK(TA, 0.2, math.radians(90), 0.12, 1.4, math.radians(200), 0.1, 26),
@@ -108,6 +115,10 @@ SEGS = [
     (YK5, lambda: BOVER(YK5, "rattle"), lambda: BT(YK5, "rattle"), 30),
     (FB_R + 12, lambda: BOVER(FB_R + 12, "rattle", 0.95), lambda: BT(FB_R + 12, "rattle"), 30),
     (TD - 1, lambda: T5(TD - 1, 0.70) + P(0.22, -0.75, 0.02), lambda: T5(TD - 1, 0.70), 32),
+    (TD + 60, lambda: BOVER(TD + 60, "rattle", 1.05), lambda: BT(TD + 60, "rattle"), 30),                    # he looks at the bites
+    (TD + 90, lambda: BOVER(TD + 90, "rattle", 1.1), lambda: BT(TD + 90, "rattle"), 30),
+    (TD + 150, lambda: T5(TD + 150, 0.72) + P(0.20, -0.72, 0.02), lambda: T5(TD + 150, 0.72), 33),             # his grin
+    (TE - 1, lambda: T5(TE - 1, 0.75) + P(0.18, -0.68, 0.02), lambda: T5(TE - 1, 0.75), 34),
   ],
   [  # E: his blood: a swarm of golden antibodies
     VK(TD, 13.2, math.radians(70), 0.1, 1.4, math.radians(200), 0.1, 26),
@@ -120,7 +131,10 @@ SEGS = [
     (TE, lambda: HV + P(0.0, -0.22, 0.08), lambda: HV, 42),
     (FF(70), lambda: P(0.45, BENCH_Y - 0.95, 1.20), lambda: HV.lerp(FACE_R(FF(70)), 0.45), 32),
     (FF(150), lambda: P(-0.10, BENCH_Y - 1.60, 1.45), lambda: FACE_R(FF(150)).lerp(MIC, 0.55) + P(0, 0, -0.12), 25),   # her, the vial rack and the microscope
-    (B[12] - 58, lambda: FL + P(0.02, -0.10, 0.48), lambda: FL + P(0, 0.02, 0), 30),
+    (RELO - 1, lambda: P(-0.14, BENCH_Y - 1.66, 1.46), lambda: FACE_R(RELO - 1).lerp(MIC, 0.55) + P(0, 0, -0.12), 25),
+  ],
+  [  # F2: at the map (entered by a flash): the two of them, the shield spreads, faces up
+    (RELO, lambda: P(0.0, MAPC.y - 1.00, 1.74), lambda: P(0.0, GAP, 1.40), 24),
     (B[12] + 12, lambda: P(0.0, MAPC.y - 0.95, 1.66), lambda: P(0.0, GAP, 1.50), 24),
     (B[12] + 120, lambda: P(-0.05, MAPC.y - 1.10, 1.78), lambda: P(0.0, GAP - 0.1, 1.45), 24),
     (END - 110, lambda: P(0.05, MAPC.y - 1.10, 1.78), lambda: P(0.0, GAP - 0.1, 1.48), 24),
@@ -128,7 +142,12 @@ SEGS = [
     (END, lambda: P(0.0, MAPC.y - 0.80, 1.62), lambda: P(0.0, GAP, 1.42), 25),
   ],
 ]
-FLASH = [(TA, (1.0, 0.95, 0.35)), (TB, (1.0, 0.95, 0.35)), (TC, (1.0, 0.75, 0.35)), (TD, (1.0, 0.55, 0.45)), (TE, (0.6, 0.85, 1.0))]
+# the blood cuts: <= 0.6 s each, inside the room (B) and the yard (E) segments, with his face between them
+VWIN = {1: [(TA, TA + 36), (B[4] + 3, B[4] + 39), (B[4] + 93, B[4] + 129)],
+        4: [(TD, TD + 36), (TD + 100, TD + 136)]}
+VES_FRAMES = set()
+for _w in VWIN.values():
+    for _a, _b in _w: VES_FRAMES.update(range(_a, _b))
 
 cam_d = bpy.data.cameras.new("CAM_Film"); CAM = bpy.data.objects.new("CAM_Film", cam_d); sc.collection.objects.link(CAM); sc.camera = CAM
 cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.004; cam_d.clip_end = 200.0
@@ -143,21 +162,30 @@ for seg in SEGS:
 for si, ks in enumerate(seg_data):                   # the keys of every segment must run forward, well spaced
     fr_ = [k[0] for k in ks]
     for a_, b_ in zip(fr_, fr_[1:]):
-        if b_ - a_ < 14: print("CAMKEY_WARN seg", "ABCDEF"[si], a_, b_)
-    print("CAMKEYS", "ABCDEF"[si], fr_)
-prev_q = None
-CAMKEYS = {}
-for ks in seg_data:
+        if b_ - a_ < 14: print("CAMKEY_WARN seg", si, a_, b_)
+    print("CAMKEYS", si, fr_)
+RAW = {}; SRC = {}
+for si, ks in enumerate(seg_data):
     f0, f1 = ks[0][0], ks[-1][0]
     fx = [pchip([(k[0], k[1][i]) for k in ks]) for i in range(3)]
     ft = [pchip([(k[0], k[2][i]) for k in ks]) for i in range(3)]
     fl = pchip([(k[0], k[3]) for k in ks])
     for f in range(f0, f1 + 1):
-        p = Vector([fx[i](f) for i in range(3)]); t = Vector([ft[i](f) for i in range(3)])
-        q = (t - p).to_track_quat('-Z', 'Y')
-        if prev_q is not None and prev_q.dot(q) < 0: q = -q
-        prev_q = q
-        CAMKEYS[f] = (p, q, fl(f), t)
+        if si in VWIN and not any(a_ <= f < b_ for a_, b_ in VWIN[si]): continue
+        if si not in VWIN and f in RAW and SRC.get(f) in VWIN: continue
+        RAW[f] = (Vector([fx[i](f) for i in range(3)]), Vector([ft[i](f) for i in range(3)]), fl(f)); SRC[f] = si
+prev_q = None
+CAMKEYS = {}
+CUTS = []
+for f in sorted(RAW):
+    p, t, l_ = RAW[f]
+    q = (t - p).to_track_quat('-Z', 'Y')
+    if prev_q is not None and prev_q.dot(q) < 0: q = -q
+    prev_q = q
+    CAMKEYS[f] = (p, q, l_, t)
+    if f - 1 in SRC and SRC[f - 1] != SRC[f]: CUTS.append(f)
+log("camera cuts (each inside a flash)", CUTS)
+FLASH = [(f_, (1.0, 0.92, 0.45) if (SRC[f_] in VWIN or SRC[f_ - 1] in VWIN) else (0.95, 0.92, 0.85)) for f_ in CUTS]
 cam_d.dof.use_dof = True
 for f in sorted(CAMKEYS):
     p, q, l, t = CAMKEYS[f]
@@ -180,7 +208,7 @@ set_interp(CAM, 'LINEAR'); set_interp(cam_d, 'LINEAR')   # linear between per-fr
 for _o in (CAM, cam_d):                                       # hard cuts only across the flash-card segment changes
     for _fc in iter_fcurves(_o.animation_data.action):
         for _k in _fc.keyframe_points:
-            if any(abs(_k.co.x - (_T - 1)) < 0.5 for _T in (TA, TB, TC, TD, TE)): _k.interpolation = 'CONSTANT'
+            if any(abs(_k.co.x - (_T - 1)) < 0.5 for _T in CUTS): _k.interpolation = 'CONSTANT'
 # no particle closer than 0.32 m to the lens in the vessel (no blurred blobs sweeping the frame)
 def _pos_fcurves(o):
     ad = o.animation_data
@@ -206,8 +234,8 @@ log("near-lens particle keys pushed out", nclip)
 # the vessel lights ride with the camera (one warm light at the lens, one ahead)
 VL, VF = O["VES_CamLight"], O["VES_FarLight"]
 for f in sorted(CAMKEYS):
-    if (TA <= f < TB) or (TD <= f < TE):
-        if f % 4: continue
+    if f in VES_FRAMES:
+        if f % 2: continue
         p, q, l, _t = CAMKEYS[f]
         fwd = q @ Vector((0, 0, -1))
         VL.location = p + fwd * 0.15; VL.keyframe_insert("location", frame=f)
@@ -224,9 +252,9 @@ nt_.links.new(ftr.outputs[0], fmx.inputs[1]); nt_.links.new(fe.outputs[0], fmx.i
 FC.data.materials.append(mf)
 fmx.inputs["Fac"].default_value = 0.0; fmx.inputs["Fac"].keyframe_insert("default_value", frame=1)
 for tf_, colr in FLASH:
-    for f, v in ((tf_ - 7, 0.0), (tf_ - 2, 1.0), (tf_ + 2, 1.0), (tf_ + 8, 0.0)):
+    for f, v in ((tf_ - 4, 0.0), (tf_ - 1, 1.0), (tf_ + 1, 1.0), (tf_ + 5, 0.0)):      # <= 0.15 s of white
         fmx.inputs["Fac"].default_value = v; fmx.inputs["Fac"].keyframe_insert("default_value", frame=f)
-    for f in (tf_ - 7, tf_ + 8):
+    for f in (tf_ - 4, tf_ + 5):
         fe.inputs["Color"].default_value = (*colr, 1); fe.inputs["Color"].keyframe_insert("default_value", frame=f)
 # catchlight: a tiny specular-only light just above the lens
 cl_ = bpy.data.lights.new("CAM_Catch", 'POINT'); cl_.energy = 0.6; cl_.shadow_soft_size = 0.01; cl_.color = (1.0, 0.95, 0.9)

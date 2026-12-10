@@ -167,7 +167,7 @@ def hand_rest(f):
     """right hand relaxed in front of the hip, the syringe pinched, needle pointing forward and down"""
     HM.key_hand("R", f, P(-0.20, 0.44, 1.02), P(0.15, -1.0, -0.35), P(0.55, 0.0, -0.8), pole=P(-0.65, 0.9, 0.95))
     apply_pose(MAN, "R", "pinch", f)
-man_idle(1, B[3] + 20, flex=6.0)
+man_idle(1, B[5] + 8, flex=6.0)       # he stays in the room through the short blood cuts
 left_rest(1); left_rest(B[2] + 10)
 # hand holds the syringe from frame 1 (pinch): the prop is keyed to the hand pose, then owned by the wrist (Child Of)
 hand_rest(1)
@@ -206,6 +206,13 @@ for f, tgt in ((1, MEM_TOP + P(0.1, 0, 0.1)), (70, MEM_TOP), (98, P(0.5, -0.2, T
 for f, sm, br, sq in ((1, 0.4, 0.6, 0.0), (60, 0.8, 0.5, 0.0), (B[2], 0.3, 0.1, 0.0), (B[2] + 90, -0.5, -0.9, 0.8), (B[2] + 120, -0.2, -0.5, 0.4), (B[2] + 170, 0.7, 0.3, 0.0)):
     key_face(MAN, f, smile=sm, brow=br, squint=sq)
 
+# between the short blood cuts (B3 .. B5) he stays with the needle in: a wince, watching his arm, a slow breath, a nod
+for f, sm, br, sq in ((B[3] + 10, -0.5, -0.8, 0.7), (B[3] + 60, -0.2, -0.3, 0.3), (B[4] + 10, 0.0, 0.4, 0.0), (B[4] + 90, 0.3, 0.6, 0.0),
+                      (B[4] + 170, 0.6, 0.3, 0.0), (B[5] + 5, 0.4, 0.2, 0.0)):
+    key_face(MAN, f, smile=sm, brow=br, squint=sq)
+for f, tgt in ((B[3] + 40, INJ), (B[4] + 40, INJ + P(0.0, -0.3, 0.25)), (B[4] + 120, INJ), (B[5] + 5, INJ)):
+    look_at(MR, f, tgt, limit=(60, 40))
+blinks(MAN, [B[3] + 90, B[4] + 60, B[4] + 200])
 # ---- the cobra: lunging at frame 1, fangs through the membrane, venom drips, it pulls back and sways (hood open)
 CC = P(0.48, -0.10, TT + 0.028)                 # its coil on the table, right front
 def cob_tail(): return coil_tail(CC, TT + 0.028, 0.09, 0.22, 1.7, a0=math.pi, cw=-1)
@@ -513,7 +520,7 @@ def sit(f, flex=10.0):
     seat_root(HM, MR, f, (SPOS.x, SPOS.y, SEATZ), 0.0, flex=flex)
     pts = {s: FEET[s] + P(0, 0, MR.BN["foot." + s].head_local.z) for s in "LR"}
     plant_feet(MR, f, pts, 0.0, pole_fwd=0.8)
-for f_ in range(D0, B[10] + 30, 15):
+for f_ in range(D0, (B[11] - 5) + 2, 15):
     sit(f_, flex=10.0 + 1.0 * math.sin(f_ / 30.0))
 # left forearm held out forward (palm down), right hand on the right thigh
 KNEE_L = P(CRATE.x + 0.15, CRATE.y - 0.44, SEATZ + 0.025)
@@ -541,7 +548,7 @@ YK5 = YK4b + 32                             # 5: up over the forearm for the str
 FB_R = max(YK5 + 10, B[10] - 62)
 BITES.append(("rattle", FB_R))
 log("yard keys", dict(YT0=YT0, YLEV=YLEV, YK2=YK2, YK2b=YK2b, YK3=YK3, YK3b=YK3b, YK4=YK4, YK4b=YK4b, YK5=YK5, bites=BITES, TD=B[10]))
-for f_ in (D0, B[10] + 30):
+for f_ in (D0, B[10] + 30, (B[11] - 5)):
     arm_out(f_)
 SHRUG = FB_R + 48
 # right hand on his right hip (never in his lap)
@@ -549,7 +556,7 @@ def hip_rest(f):
     # hand on the front of the hip, elbow out to the side: the arm reads from the front and from his left
     surface_hand(MR, "R", f, P(CRATE.x - 0.17, CRATE.y - 0.08, SEATZ + 0.15), P(0.05, -0.6, -1), pose="relaxed",
                  pole=P(CRATE.x - 0.85, CRATE.y - 0.05, 1.0), normal=(0.8, -0.5, -0.1))
-for f_ in (D0, B[10] + 30):
+for f_ in (D0, B[10] + 30, (B[11] - 5)):
     hip_rest(f_)
 for f_, u in ((SHRUG, 0.0), (SHRUG + 12, 1.0), (SHRUG + 30, 1.0), (SHRUG + 44, 0.0)):
     for s_ in "LR":
@@ -561,7 +568,8 @@ for f_, sm, br, sq, jw in ((fbm - 6, 0.35, 0.1, 0.0, 0.0), (fbm + 2, -0.6, -0.9,
                            (FB_R - 8, 0.4, 0.2, 0.0, 0.0), (FB_R + 2, -0.7, -1.0, 1.0, 0.18), (FB_R + 30, -0.5, -0.8, 0.8, 0.10),
                            (FB_R + 46, 1.0, 0.7, 0.0, 0.0)):
     key_face(MAN, f_, smile=sm, brow=br, squint=sq, jaw=jw)
-key_face(MAN, B[10] + 30, smile=0.9, brow=0.4)
+key_face(MAN, B[10] + 30, smile=0.9, brow=0.4); key_face(MAN, B[10] + 70, smile=0.5, brow=0.8); key_face(MAN, B[10] + 120, smile=1.0, brow=0.5); key_face(MAN, (B[11] - 5), smile=0.9, brow=0.4)
+look_at(MR, B[10] + 40, ARM_W + P(0.0, -0.4, -0.2), limit=(60, 45)); look_at(MR, B[10] + 120, P(CRATE.x + 0.3, CRATE.y - 2.5, 1.1), limit=(60, 45)); look_at(MR, (B[11] - 5), P(CRATE.x + 0.3, CRATE.y - 2.5, 1.1), limit=(60, 45))
 blinks(MAN, [D0 + 20, YK3 + 2, FB_R + 60])
 look_at(MR, D0, ARM_W + P(0.3, -0.8, 0.0), limit=(60, 45))
 for nm, fb in BITES:
@@ -679,7 +687,7 @@ for nm, fb in BITES:
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0055, segments=10, ring_count=6, location=near[1] + near[2] * 0.0008 + ax * off)
         dt_ = bpy.context.active_object; dt_.name = "OUT_Puncture_%s%d" % (nm, k); dt_.data.materials.append(M_DOT); dt_.scale = (1, 1, 0.35)
         dt_.rotation_euler = near[2].to_track_quat('Z', 'Y').to_euler(); to_col(dt_, bpy.data.collections["OUT"])
-        vis(dt_, 1, False); vis(dt_, fb + 1, True); vis(dt_, B[10] + 5, False)
+        vis(dt_, 1, False); vis(dt_, fb + 1, True); vis(dt_, (B[11] - 5) + 2, False)
 # the rattlesnake and the mamba wait off the yard until then (their first keys are already in the yard: they are only
 # ever seen there); the mamba is not in the room
 log("cycle len", CL, "C_END", C_END)
@@ -767,7 +775,7 @@ def hold_cut(obj, f):
         for k in fc.keyframe_points:
             if abs(k.co.x - f) < 0.5: k.interpolation = 'CONSTANT'
         fc.update()
-hold_cut(MAN, D0 - 3); hold_cut(MAN, B[10] + 30); hold_cut(RES, B[12] - 60)
+hold_cut(MAN, D0 - 3); hold_cut(MAN, (B[11] - 5) - 2); hold_cut(RES, B[12] - 60)
 for S in (COB,):
     hold_cut(S["rig"], B[8] - 4)
     for o in [S["mesh"].data.shape_keys] + S["fangs"] + [S["tongue"]]:
