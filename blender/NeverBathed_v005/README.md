@@ -1,6 +1,6 @@
 # NeverBathed_v005 (B31): v004 + matted hair and beard (director note)
 
-**Status: AWAITING DIRECTOR REVIEW.** No render has been submitted. `../NeverBathed_v004/` is untouched.
+**Status: READY (signed off by the director on commit 8657176, md5 bb1cabe66203f5c130ccd78cce60d771; texture check CLEAN).** No render has been submitted. `../NeverBathed_v004/` is untouched.
 
 v005 is v004 with the director's notes on ee76402 applied. Everything else is unchanged: the same VO, the same
 frames **1–1728**, `beats.json`, the one-camera path, the look, the garments and the logo placements.

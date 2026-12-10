@@ -1,6 +1,8 @@
 # NeverBathed_v004 (B31): the man who refused to bathe for 60 years, in the animated look
 
-**Status: AWAITING DIRECTOR REVIEW.** No render has been submitted.
+> **SUPERSEDED: do not render.** Use `../NeverBathed_v005/` instead. This v004 package buries the 1a clay pots and floor (frames 1-84).
+
+**Status: SUPERSEDED by v005 (do not render).** No render has been submitted.
 
 v004 rebuilds v003, which the client never rendered, in the new style (`blender/STYLE_ANIMATED.md`: bright, clean CGI,
 neither photoreal nor cartoon). It keeps the client's VO and timing exactly: frames **1–1728**, the same 20 beats
