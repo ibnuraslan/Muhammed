@@ -1,0 +1,110 @@
+{
+ "beats": [
+  {
+   "beat": "B1",
+   "start": 19,
+   "words": 10,
+   "text": "If someone pulls the emergency door handle during a flight,",
+   "end": 268
+  },
+  {
+   "beat": "B2",
+   "start": 269,
+   "words": 15,
+   "text": "most people think the door would suddenly fly open and passengers would be sucked outside.",
+   "end": 643
+  },
+  {
+   "beat": "B3",
+   "start": 644,
+   "words": 27,
+   "text": "But at cruising altitude, the pressure inside the cabin pushes the door so tightly into place that a person usually wouldn't be strong enough to open it.",
+   "end": 1318
+  },
+  {
+   "beat": "B4",
+   "start": 1319,
+   "words": 8,
+   "text": "That doesn't mean pulling the handle is harmless.",
+   "end": 1518
+  },
+  {
+   "beat": "B5",
+   "start": 1519,
+   "words": 10,
+   "text": "The crew can be alerted immediately, flight attendants will intervene,",
+   "end": 1768
+  },
+  {
+   "beat": "B6",
+   "start": 1769,
+   "words": 18,
+   "text": "and if the situation becomes dangerous enough, the pilots may divert the aircraft and make an emergency landing.",
+   "end": 2218
+  },
+  {
+   "beat": "B7",
+   "start": 2219,
+   "words": 14,
+   "text": "So trying to open the door probably won't throw everyone out of the plane.",
+   "end": 2568
+  },
+  {
+   "beat": "B8",
+   "start": 2569,
+   "words": 10,
+   "text": "But it could still bring the entire plane back down.",
+   "end": 2861
+  }
+ ],
+ "pulls": [
+  [
+   673,
+   723
+  ],
+  [
+   763,
+   818
+  ],
+  [
+   920,
+   980
+  ],
+  [
+   1040,
+   1094
+  ],
+  [
+   1136,
+   1184
+  ],
+  [
+   1331,
+   1415
+  ]
+ ],
+ "events": {
+  "BLOW": 46,
+  "SP0": 505,
+  "SUCK": 545,
+  "REW0": 596,
+  "REW1": 653,
+  "RISE": 758,
+  "TOP": 860,
+  "DOWN": 1208,
+  "ALARM": 1355,
+  "ALARM_END": 1738,
+  "FA0": 1519,
+  "GRAB": 1612,
+  "REL": 1598,
+  "DOORWAY": 1820,
+  "CK": 1850,
+  "TALK0": 1805,
+  "TALK1": 2045,
+  "WS": 2057,
+  "OUT": 2081,
+  "LOW": 2435,
+  "TD": 2782,
+  "END": 2861
+ }
+}

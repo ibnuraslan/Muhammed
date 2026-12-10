@@ -453,7 +453,7 @@ def noise_mat(name, c1, c2, scale=30.0, rough=0.6, coat=0.0, bump=0.1, metal=0.0
     return m
 M_ASPH = noise_mat("M_Asphalt", (0.045, 0.045, 0.055), (0.07, 0.07, 0.08), scale=0.4, rough=0.85)
 M_MARK = mat("M_RwyMark", (0.95, 0.95, 0.95), rough=0.6)
-M_GRASS = noise_mat("M_AirfieldGrass", (0.05, 0.22, 0.03), (0.10, 0.32, 0.05), scale=0.05, rough=0.9)
+M_GRASS = noise_mat("M_AirfieldGrass", (0.12, 0.40, 0.05), (0.22, 0.52, 0.08), scale=0.05, rough=0.9)
 M_EDGE = emit_mat("M_EdgeLight", (1.0, 0.85, 0.55), 18.0)
 M_APPR = emit_mat("M_ApproachLight", (1.0, 0.95, 0.85), 30.0)
 M_THR = emit_mat("M_ThresholdLight", (0.2, 1.0, 0.35), 25.0)
@@ -540,7 +540,7 @@ def ramp_z(z0, z1):
     mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = z0; mr.inputs["From Max"].default_value = z1
     mr.clamp = True; nt.links.new(sp.outputs["Z"], mr.inputs["Value"]); return mr
 belly = ramp_z(1.15, 1.20)      # below z~1.0 (object space, metres above the belly) -> blue
-white = (0.93, 0.94, 0.97, 1); blue = (0.02, 0.10, 0.55, 1); orange = (1.0, 0.32, 0.0, 1)
+white = (0.93, 0.94, 0.97, 1); blue = (0.0, 0.36, 0.40, 1); orange = (0.93, 0.94, 0.97, 1)   # fictional livery: teal belly, white top, no stripe
 mx1 = nt.nodes.new("ShaderNodeMix"); mx1.data_type = 'RGBA'; mx1.inputs["A"].default_value = blue; mx1.inputs["B"].default_value = white
 nt.links.new(belly.outputs["Result"], mx1.inputs["Factor"])
 # cheat line band z 1.05..1.20
@@ -568,10 +568,10 @@ nt.links.new(mx3.outputs["Result"], p.inputs["Base Color"])
 em = nt.nodes.new("ShaderNodeMath"); em.operation = 'MULTIPLY'; em.inputs[1].default_value = 4.0; nt.links.new(w4.outputs[0], em.inputs[0])
 p.inputs["Emission Color"].default_value = (1.0, 0.70, 0.35, 1); nt.links.new(em.outputs[0], p.inputs["Emission Strength"])
 keep_names = {"Partwipers1Mtl": None, "Blades1Mtl": mat("M_ExtBlades", (0.25, 0.25, 0.28), rough=0.3, metal=0.8),
-              "Engine1Mtl": mat("M_ExtEngine", (0.02, 0.10, 0.55), rough=0.25, coat=0.5),
+              "Engine1Mtl": mat("M_ExtEngine", (0.0, 0.36, 0.40), rough=0.25, coat=0.5),
               "Gear1Mtl": mat("M_ExtGear", (0.35, 0.36, 0.40), rough=0.4, metal=0.6), "Gear2Mtl": mat("M_ExtGear2", (0.05, 0.05, 0.05), rough=0.7),
-              "LeftTail1Mtl": mat("M_ExtTail", (0.02, 0.10, 0.55), rough=0.25, coat=0.5), "RightTail1Mtl": None,
-              "Winglets1Mtl": mat("M_ExtWinglet", (1.0, 0.32, 0.0), rough=0.25, coat=0.5),
+              "LeftTail1Mtl": mat("M_ExtTail", (0.0, 0.36, 0.40), rough=0.25, coat=0.5), "RightTail1Mtl": None,
+              "Winglets1Mtl": mat("M_ExtWinglet", (0.0, 0.36, 0.40), rough=0.25, coat=0.5),
               "WingbodyLights1Mtl": mat("M_ExtCockpitGlass", (0.01, 0.015, 0.03), rough=0.05, coat=1.0),
               "Strobe1Mtl": emit_mat("M_NavRed", (1.0, 0.03, 0.02), 4.0), "Strobe3Mtl": emit_mat("M_NavGreen", (0.1, 1.0, 0.2), 3.0),
               "Strobe5Mtl": emit_mat("M_Strobe", (1, 1, 1), 5.0), "Strobe8Mtl": emit_mat("M_Strobe2", (1, 1, 1), 5.0),
@@ -587,6 +587,38 @@ for p_ in EXT.data.polygons: p_.use_smooth = True
 wn = EXT.modifiers.new("wn", 'WEIGHTED_NORMAL') if False else None
 print("EXT airliner placed", [round(x, 2) for x in EXT.dimensions])
 
+# the logo on both sides of the tail (white on teal): the only marking on the airliner
+upd_ = bpy.context.view_layer.update(); dgt = bpy.context.evaluated_depsgraph_get(); et = EXT.evaluated_get(dgt); met = et.to_mesh()
+TV = [EXT.matrix_world @ v.co for v in met.vertices]; et.to_mesh_clear()
+ztop = max(v.z for v in TV); tail = [v for v in TV if v.z > ztop - 4.0 and abs(v.x) < 1.0]
+tc_ = sum(tail, Vector()) / len(tail)
+BVt = BVHTree.FromPolygons(TV, [p_.vertices[:] for p_ in EXT.data.polygons]) if False else None
+from mathutils.bvhtree import BVHTree as _BVH
+dgt = bpy.context.evaluated_depsgraph_get(); et = EXT.evaluated_get(dgt); met = et.to_mesh()
+BVt = _BVH.FromPolygons([EXT.matrix_world @ v.co for v in met.vertices], [p_.vertices[:] for p_ in met.polygons]); et.to_mesh_clear()
+M_TAILLOGO = logo_mat("M_TailLogo", logo_w, (0.0, 0.36, 0.40))
+for sx_ in (-1, 1):
+    h_ = BVt.ray_cast(Vector((sx_ * 8.0, tc_.y, tc_.z - 0.6)), Vector((-sx_, 0, 0)), 9.0)
+    if h_[0] is None: continue
+    bpy.ops.mesh.primitive_plane_add(size=1, location=h_[0] + Vector((sx_ * 0.03, 0, 0)), rotation=(math.radians(90), 0, math.radians(90 * sx_)))
+    tl = bpy.context.active_object; tl.name = "EXT_TailLogo%s" % ("R" if sx_ > 0 else "L"); tl.scale = (3.4, 3.4 * 414 / 967, 1)
+    tl.data.materials.append(M_TAILLOGO); to_col(tl, C_EXT); tl.parent = EXT_ROOT; tl.matrix_parent_inverse = EXT_ROOT.matrix_world.inverted()
+print("TAIL logo at", tc_)
+# stylized farmland: rectangular fields (Chebychev cells), crop rows, light roads between fields, dusk haze
+mg = bpy.data.materials.get("M_Ground")
+if mg:
+    for nd in mg.node_tree.nodes:
+        if nd.type == 'TEX_VORONOI': nd.distance = 'CHEBYCHEV'; nd.inputs["Scale"].default_value = 0.006
+        if nd.type == 'MIX' and not nd.inputs["B"].is_linked and tuple(round(c, 2) for c in nd.inputs["B"].default_value)[:3] == (0.02, 0.12, 0.02):
+            nd.inputs["B"].default_value = (0.62, 0.56, 0.45, 1)          # roads/tracks
+        if nd.type == 'MIX' and not nd.inputs["B"].is_linked and tuple(round(c, 2) for c in nd.inputs["B"].default_value)[:3] == (0.25, 0.62, 1.0):
+            nd.inputs["B"].default_value = (0.80, 0.50, 0.62, 1)          # dusk haze
+        if nd.type == 'MATH' and nd.operation == 'LESS_THAN' and abs(nd.inputs[1].default_value - 0.012) < 1e-4: nd.inputs[1].default_value = 0.008
+        if nd.type == 'TEX_WAVE': nd.inputs["Scale"].default_value = 1.2
+    cr_ = [nd for nd in mg.node_tree.nodes if nd.type == 'VALTORGB'][0].color_ramp
+    pal = [(0.18, 0.55, 0.10), (0.55, 0.68, 0.12), (0.88, 0.70, 0.22), (0.25, 0.48, 0.12), (0.70, 0.45, 0.18), (0.12, 0.60, 0.22), (0.92, 0.82, 0.35), (0.40, 0.62, 0.10)]
+    for e_, c_ in zip(cr_.elements, pal): e_.color = (*c_, 1)
+    print("GROUND restyled")
 # ================================================================== 12. compositor grade: imagination (warm/magenta) / rewind (cyan, desaturated) / reality
 # Values keyed in 02_animate on the node inputs: IMAG (Factor of the colour balance + hue/sat), REW (Factor of the rewind hue/sat).
 sc.render.compositor_device = "CPU"
