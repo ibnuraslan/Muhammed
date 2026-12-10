@@ -382,8 +382,8 @@ bpy.ops.object.select_all(action='DESELECT'); GAVEL.select_set(True); bpy.contex
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 set_origin(GAVEL, (0, 0.20, 0)); K(GAVEL)
 GAVEL.location = (X0 - 0.25, 1.42 + 0.20, DESK_Z + 0.035 + 0.066)      # resting with the head on the block
-np_ = K(box("NamePlateBar", (0.42, 0.06, 0.09), (X0 + 0.12, 1.02, DESK_Z + 0.045), walnut, bevel=0.01))
-K(logo_plane("NamePlateLogo", 0.38, (X0 + 0.12, 0.9885, DESK_Z + 0.047), (math.radians(90), 0, 0), logo=LOGO_DARK, bg=(0.90, 0.66, 0.25), metal=0.8, rough=0.25))
+np_ = K(box("NamePlateBar", (0.42, 0.06, 0.19), (X0 + 0.12, 1.02, DESK_Z + 0.095), walnut, bevel=0.01))
+K(logo_plane("NamePlateLogo", 0.38, (X0 + 0.12, 0.9885, DESK_Z + 0.097), (math.radians(90), 0, 0), logo=LOGO_DARK, bg=(0.90, 0.66, 0.25), metal=0.8, rough=0.25))
 # banker's lamp
 K(cyl("LampBase", 0.07, 0.025, (X0 + 0.95, 1.35, DESK_Z + 0.0125), brass, bevel=0.005))
 K(cyl("LampStem", 0.01, 0.30, (X0 + 0.95, 1.38, DESK_Z + 0.16), brass))
