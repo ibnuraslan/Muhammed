@@ -81,7 +81,7 @@ Same format as above: one packed `.blend` per folder on `claude/beautiful-ptolem
 | B04 | LincolnAssassination | `blender/LincolnAssassination_v003/` | **READY TO RENDER (frames 1–1503)**, watched moving |
 | B34 | LakeSword | `blender/LakeSword_v005/` on claude/b2v4-lake-sword (md5 062d134480ede7ab2983a89e846587d7; new animated style, finger scan 0 inside, texture check CLEAN, worst 98.5 s) | **READY TO RENDER (frames 1–1826)**, watched moving; v003/v004 superseded |
 | B31 | NeverBathed | `blender/NeverBathed_v005/` on claude/b2v4-never-bathed (md5 bb1cabe66203f5c130ccd78cce60d771; new animated style, matted hair, finger scan 0, texture check CLEAN, worst 85.5 s) | **READY TO RENDER (frames 1–1728)**, watched moving; v003/v004 superseded |
-| B05 | LoveCanal | `blender/LoveCanal_v003/` | **READY TO RENDER (frames 1–1966)**, watched moving |
+| B05 | LoveCanal | `blender/LoveCanal_v005/` on claude/b2v4-love-canal (md5 ffcafc78c018d319264ad8e5597e477e; new animated style, finger scan 0 on-screen, texture check CLEAN, worst 74.6 s) | **READY TO RENDER (frames 1–1966)**, watched moving; v003/v004 superseded |
 | B32 | KidHacker | `blender/KidHacker_v003/` | **READY TO RENDER (frames 1–2234)**, watched moving |
 | B28 | CrocodileFriend | `blender/CrocodileFriend_v003/` | **READY TO RENDER (frames 1–1895)**, watched moving |
 | B36 | PaperclipHouse | `blender/PaperclipHouse_v004/` on claude/b2v4-paperclip-house (md5 6ba82b0fdb4985adee14bf2b538f9949; new animated style, finger scan 0, texture check CLEAN, worst 104.5 s) | **READY TO RENDER (frames 1–2000)**, watched moving; v003 superseded |
