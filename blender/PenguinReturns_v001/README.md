@@ -68,6 +68,12 @@ Peaks sit at −18 dBFS, about 12 dB under a −6 dBFS voice.
   - light-shaft quads.
 - **Logo:** the cooler front at about f444–560 (full, flat-on), and the boat hull at about f780–900.
 
+## Render check: PASS (technical only; the picture QC is FAIL)
+- Packed file, `--factory-startup`, at full 1080×1920 with 16 adaptive samples.
+- Times: frame 1 66 s, frame 940 81 s, frame 1873 98 s (budget 120 s).
+- Libraries 0, unpacked images 0, drivers 0, texts none.
+- One camera (`CAM_Film`), no markers. The VO sound strip is packed at frame 1. Frames 1–1873 at 60 fps.
+
 ## Open (final round)
 See `review/QC_preview5.md`. The severe faults still open:
 - the penguin reads as standing on the water at the surf entries and exits;
