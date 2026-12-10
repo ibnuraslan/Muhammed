@@ -296,8 +296,8 @@ DYN_STAND = Vector((DP.x, DP.y, 0)) + DN * 0.62
 H.walk(path_fn([(1272, (AX_BACK.x, AX_BACK.y)), (1300, (DYN_STAND.x, DYN_STAND.y))]), lambda f: yaw_of(-HD2) + (yaw_of(-DN) - yaw_of(-HD2)) * smoothstep((f - 1272) / 28.0), 1272, 1300, stride=0.6)
 walk_arms(ctrl, path_fn([(1272, (AX_BACK.x, AX_BACK.y)), (1300, (DYN_STAND.x, DYN_STAND.y))]), 1272, 1300, amp=0.06)
 SIDE = Vector((-DN.y, DN.x, 0))
-# v002 (director's finger check): the palms sit ON the sticks' front face (ray-cast), 6 cm lower so the fingers stay on the
-# sticks and off the bark flare above; no pressing in (v001 put them 4 mm inside the bark point, fingers 59 mm into the band)
+# v002 (director's finger check): the palms sit flat ON the bark either side of the bundle (ray-cast), clear of the sticks;
+# no pressing in (v001 put them on the sticks' face with the fingers 59 mm into the band above); 03_camera.py clears the rest
 _dg = bpy.context.evaluated_depsgraph_get()
 def dyn_front(off):
     o_ = DP + off + DN * 0.30
@@ -307,7 +307,7 @@ for f, push in ((1300, 0.0), (1380, 0.0), (1392, 1.0), (1404, 0.4), (1414, 1.0),
     stand(H, ctrl, f, DYN_STAND + DN * 0.02 * (1 - push), yaw_of(-DN), flex=6.0 + 6.0 * push)
     if f >= 1380 and f < 1424:
         for s_, sg in (("L", 1), ("R", -1)):
-            fp_, hn_ = dyn_front(SIDE * sg * 0.05 - UP * 0.04)
+            fp_, hn_ = dyn_front(SIDE * sg * 0.075 - UP * 0.02)      # flat on the bark either side of the 7 cm bundle
             if f == 1380: log("bundle palm", s_, hn_, tuple(round(x, 3) for x in fp_))
             surface_hand(ctrl, s_, f, fp_ + DN * 0.002, UP, pose="flat_palm", skin=0.012, normal=-DN)
     else:

@@ -87,7 +87,7 @@ for k, f in enumerate(range(N0 - 2, N0 + 181, 30)):     # her eyes run along the
     look_at(CTRL_R, f, NP + Vector((0.10 * (-1) ** k, 0.06 * (-1) ** k, 0)), limit=(50, 60))
 key_face(READER, N0, smile=0.0, jaw=0.05, brow=0.1, squint=0.1)
 LIFT = N0 + 182                                        # on "repeated ever since" she lifts her eyes to the board
-look_at(CTRL_R, LIFT + 18, QM, limit=(60, 40)); key_face(READER, LIFT + 18, smile=-0.1, jaw=0.1, brow=0.5, squint=0.0)
+look_at(CTRL_R, LIFT + 18, QM - Vector((0, 0, 0.12)), limit=(60, 25)); key_face(READER, LIFT + 18, smile=-0.1, jaw=0.1, brow=0.5, squint=0.0)
 stand(HR, CTRL_R, LIFT + 12, RP, YR, flex=4.0)
 STEP0, STEP1 = LIFT + 22, LIFT + 66
 sp = path_fn([(STEP0, (RP.x, RP.y)), (STEP1, (BPOS.x, BPOS.y))])
@@ -95,7 +95,7 @@ HR.walk(sp, lambda f: YR + (YB - YR) * smoothstep((f - STEP0) / float(STEP1 - ST
 walk_arms(CTRL_R, sp, STEP0, STEP1, stride=0.45, amp=0.06, out=0.035)
 for i, f in enumerate(range(STEP1 + 4, END + 1, 40)):
     stand(HR, CTRL_R, f, BPOS, YB + 3.0 * math.sin(i * 1.3), flex=2.0 + 1.0 * math.sin(i)); hang_hand(CTRL_R, "L", f, bend=0.15, out=0.035); hang_hand(CTRL_R, "R", f, bend=0.15, out=0.035)
-    look_at(CTRL_R, f, QM + Vector((0.06 * math.sin(i * 1.7), 0, 0.10 * math.cos(i * 1.1))), limit=(60, 40))
+    look_at(CTRL_R, f, QM + Vector((0.06 * math.sin(i * 1.7), 0, -0.14 + 0.05 * math.cos(i * 1.1))), limit=(60, 25))
 stand(HR, CTRL_R, END, BPOS, YB, flex=2.0)
 key_face(READER, STEP1 + 30, smile=-0.25, jaw=0.15, brow=-0.6, squint=0.5)
 key_face(READER, STEP1 + 150, smile=-0.35, jaw=0.25, brow=-0.8, squint=0.6)
@@ -138,8 +138,7 @@ def finger_pts(rig, s_):
 def deepest(rig, s_, dg_):
     pts = finger_pts(rig, s_); best = (0.0, None)
     wr = rig.matrix_world @ rig.pose.bones["wrist." + s_].head
-    for o in CONTACT:
-        if o.hide_render: continue
+    for o in CONTACT:                      # hidden props count too: they appear (unseen) before any hand reaches them
         bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
         lo = Vector([min(v[i] for v in bb) for i in range(3)]) - Vector((0.3, 0.3, 0.3)); hi = Vector([max(v[i] for v in bb) for i in range(3)]) + Vector((0.3, 0.3, 0.3))
         if not all(lo[i] <= wr[i] <= hi[i] for i in range(3)): continue
@@ -174,8 +173,9 @@ def clear_fingers(rig, f0, f1, label):
         for f in sorted(sm):
             fs(f); pb.matrix = Matrix.Translation(inv3 @ sm[f]) @ orig[f]; pb.keyframe_insert("location", frame=f, group="IK_hand." + s_)
         log("finger clear", label, s_, "frames", min(raw), "-", max(raw), "max push mm", round(max(v.length for v in raw.values()) * 1000, 1))
-clear_fingers(MAN, 1, E["BLACK"], "man")
-clear_fingers(READER, E["NEWS"], END, "reader")
+for _pass in (1, 2):
+    clear_fingers(MAN, 1, E["BLACK"], "man%d" % _pass)
+    clear_fingers(READER, E["NEWS"], END, "reader%d" % _pass)
 RD = lambda f: (Wh(READER, "eye.L") + Wh(READER, "eye.R")) / 2 if (fs(f) or True) else None
 SEG = [
     # b1 (VO 0.0-1.9 s): bullet time at his temple, the camera orbits from his face to his ear; the graze on "head"
