@@ -1,6 +1,10 @@
 # PenguinReturns_v001: C06 "The Penguin That Kept Coming Back" (batch 3, built from scratch)
 
-**Status: IN REVIEW, not delivered.** The `.blend` is not pushed yet. Per the batch 3 brief it goes up only after the preview passes and the film is retimed to the client VO (not received yet). `review/preview.mp4` is the moving preview of the current build (every 5th frame, 270×480, with the SFX bed). `review/sfx_mix.wav` is the SFX bed on its own (full length, aligned to frame 1).
+**Status: FAIL at the final round (preview 5, with VO + SFX). Not delivered, and the `.blend` is not pushed.** The film is retimed to the client VO (`PenguinReturns_v001_VO.mp3`, 29.7 s). It now runs frames 1–1873 (31.2 s, including a 1 s end hold); the warp anchors are in `scripts/C06.anchors.json`.
+- `review/preview.mp4` is the moving preview of the packed file (every 5th frame, 270×480, with the VO and SFX).
+- `review/sfx_mix.wav` is the SFX bed on its own (31.3 s, aligned to frame 1).
+- `review/QC_preview5.md` lists the frames still open.
+- The frame numbers in "The film" below are the pre-VO blocking frames; `beats.json` has the VO frames.
 
 One man, one penguin, one beach, and one continuous camera that dives under the water and comes back up with the penguin. The film is blocked at 2.4 words/s from 0.3 s (frames 1–2525, 42.1 s at 60 fps). Each beat is keyed in its own block (`beats.json`), ready to retime to the VO.
 
@@ -64,6 +68,12 @@ Peaks sit at −18 dBFS, about 12 dB under a −6 dBFS voice.
   - light-shaft quads.
 - **Logo:** the cooler front at about f444–560 (full, flat-on), and the boat hull at about f780–900.
 
-## Open
-- The client VO has not arrived. Retime the beats, re-render the preview with VO + SFX, and then package and run the "Render check".
-- Full-resolution hand crops are due on the final package.
+## Open (final round)
+See `review/QC_preview5.md`. The severe faults still open:
+- the penguin reads as standing on the water at the surf entries and exits;
+- empty swing frames;
+- his head is cut on two beats;
+- several intersections and crotch reads;
+- straight arms.
+
+This was the last approved fix round, so per the director the work stops here with the frame list.
