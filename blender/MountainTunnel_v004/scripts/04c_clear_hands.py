@@ -8,7 +8,7 @@ blender -b --factory-startup in.blend --python 04c_clear_hands.py -- out.blend
    the front of his trousers (a hand at the crotch at 526) and through the trouser sides. Each hand is now kept at least
    28 cm out to its own side of his centre line for the whole walk
    (eased over 6 frames at each end), so the fingertips pass beside the trousers, never through them.
-3. 1150-1158: the wife's right fingertips touched her own skirt for one frame on the stretcher: 2 cm further out.
+3. 1150-1158: the wife's right fingertips touched her own skirt for one frame on the stretcher: 4 cm further out.
 """
 import bpy, sys, os, math
 from mathutils import Vector as V, Quaternion
@@ -76,7 +76,7 @@ for f in list(range(F0, F1 + 1, 4)) + [F1]:
     sc.frame_set(f)
     # beside her waist (x 42.30): 0.47 m from her shoulder, inside her reach (at x 42.12 it was 0.64 m, past it, so the
     # hand stopped short and sagged into the deck). palm_point 15 mm above the deck cloth; place_hand adds 12 mm skin
-    HP["place_hand"](W, "R", f, V((42.30, -70.645, 0.090)), V((0, 0, -1)), V((-1, 0, -0.04)))
+    HP["place_hand"](W, "R", f, V((42.30, -70.67, 0.090)), V((0, 0, -1)), V((-1, 0, -0.04)))
     HP["apply_pose"](W, "R", "flat_palm", f)      # straight fingers: nothing curls down into the slats
 LOG.append("wife R hand flat beside her hip on the stretcher deck, 1379-1501")
 
@@ -132,9 +132,9 @@ def out_w(f):
     sc.frame_set(f)
     hand = W.matrix_world @ W.pose.bones["IK_hand.R"].matrix.translation
     d = hand - wpos(W, "root"); d.z = 0
-    return hand + d.normalized() * 0.02 * max(0.0, ease)
+    return hand + d.normalized() * 0.04 * max(0.0, ease)
 bake(W, "R", range(1150, 1159), out_w)
-LOG.append("wife R hand 2 cm out 1150-1158")
+LOG.append("wife R hand 4 cm out 1150-1158")
 
 sc.frame_set(1)
 for l in LOG:
