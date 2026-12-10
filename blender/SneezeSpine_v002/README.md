@@ -1,7 +1,7 @@
-# SneezeSpine_v001: C12 "One Sneeze Left Her Unable To Move" (batch 3, built from scratch)
+# SneezeSpine_v002: C12 "One Sneeze Left Her Unable To Move" (batch 3, built from scratch)
 
 **Status: READY TO RENDER** (VO retime done, preview watched start to finish, render check PASS below).
-- Deliverable: `SneezeSpine_v001_60fps.blend` (31 MB, everything packed, client VO packed as the "VO" strip at frame 1).
+- Deliverable: `SneezeSpine_v002_60fps.blend` (31 MB, everything packed, client VO packed as the "VO" strip at frame 1).
 - Preview (the packed file, 270x480 every 5th frame, VO + SFX bed): `review/preview.mp4`. SFX bed alone: `review/sfx_mix.wav`.
 
 ## Spec
@@ -85,19 +85,27 @@
 - Sofa cushion: readable f481–576 (1.6 s). Bedroom print: readable f921–1021 (1.7 s), then it is swapped for wave art off-screen. Neither is mirrored.
 
 ## Render check: PASS
-Run on the exact delivered file: `blender --factory-startup -b SneezeSpine_v001_60fps.blend --python scripts/render_check.py -- out 1,250,1230,1500,1860`, on a 4-core CPU at 1080x1920.
+Run on the exact delivered file: `blender --factory-startup -b SneezeSpine_v002_60fps.blend --python scripts/render_check.py -- out 1,250,1230,1500,1860`, on a 4-core CPU at 1080x1920.
 | Check | Result |
 |---|---|
 | Libraries / unpacked images / drivers / texts | 0 / none / 0 / none |
 | Sound | C12_VO.mp3 packed, strip "VO" at frame 1 |
 | Camera | one camera (CAM_Film), no markers |
-| Output | 1080x1920, 60 fps, frames 1–2174, `//render/SneezeSpine_v001_####.png`, Cycles 9 spp adaptive 0.06 + OIDN, 5 transparent bounces, AgX Punchy, persistent data |
-| f1 (sneeze spray + mist) | 57 s |
-| f250 (rupture x-ray) | 85 s |
-| f1230 (bedroom hallucination) | 80 s |
-| f1500 (surgery x-ray through the drape) | 91 s |
-| f1860 (park with trees) | 54 s |
-Budget: 120 s per frame. The x-ray surgery frame measured 163 s at 12 spp / 10 transparent bounces; 5 bounces is the fewest that still shows the spine through drape + gown + skin (4 blacks it out). The full-res frames were inspected for noise and denoiser smearing (clean).
+| Output | 1080x1920, 60 fps, frames 1–2174, `//render/SneezeSpine_v002_####.png`, Cycles 9 spp adaptive 0.06 + OIDN, 5 transparent bounces, AgX Punchy |
+| f1 (sneeze) | 63 s |
+| f250 (rupture x-ray) | 86 s |
+| f1230 (hallucination) | 75 s |
+| f1500 (surgery x-ray) | 76 s |
+| f1860 (park) | 53 s |
+Budget: 120 s per frame. The full-res frames were inspected (clean, all real images).
+
+## v002 (director notes on v001 3aa0683)
+- Surgery x-ray made contrasty: the gown (the haze) opens a wider glass window in the OR only; the table pad under her goes near-black (the x-ray backdrop); the drape loses its milky rim; bones/cage/screws glow brighter. The rupture x-ray (approved) is unchanged.
+- The OR cuts come from one high spot beside the table: the camera only pans between the surgeon, the x-ray and her face (14-frame pans, shutter 0.12 during each pan), so nothing travels through the drape: the ~f1610 blank is gone.
+- Camera focus bug fixed: in v001 a frame change between setting and keying the focus froze the focus distance at 0.41 m from round 3 on (soft faces in the OR). v002 keys the right focus on every frame.
+
+## Finger-contact scan: clean
+Every 2nd frame (1087 frames), both rigs, all finger/metacarpal/wrist bones vs 117 set surfaces: 0 penetrations. The only surface within 3 cm of a hand is the OR drape, with the hands at least 18.8 mm under it. There are no hand-to-surface contacts in this film: every hand contact is with her own body.
 
 ## Director round 3: no spine macros without her
 - The anatomy (scripts/02d_xray.py) rides INSIDE Nora at real scale (L3–L5 + discs + roots; Child Of spine04) and a soft x-ray window opens in her skin and tee (and the OR drape, table pad and pillow) around it. One continuous camera, no cuts.
