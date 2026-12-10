@@ -73,8 +73,7 @@ SEGS = [
     (1800, lambda: q34(GUARD, 1800), lambda: face(GUARD, 1800), 26),
     (1838, lambda: q34(GUARD, 1838, dist=0.55), lambda: face(GUARD, 1838), 28),
     (1872, lambda: q34(DAD, 1872, dist=0.75, side=0.55), lambda: face(DAD, 1872), 24),
-    (1896, lambda: P(0.20, -1.00, -1.22), lambda: HOLE + P(0, 0, 0.18), 24),
-    (1914, lambda: P(0.25, -0.95, -1.15), lambda: HOLE + P(0, 0, 0.30), 24),
+    (1908, lambda: q34(GUARD, 1908, dist=0.75, side=0.55), lambda: face(GUARD, 1908), 24),   # the final heave on her face
     (1948, lambda: P(1.40, 0.00, -0.05), lambda: trio(1948), 21),
     (1985, lambda: P(1.40, -0.10, 0.45), lambda: trio(1985), 22),
     (1999, lambda: P(1.55, -0.65, 0.80), lambda: P(3.0, -3.4, 0.9), 24),
@@ -91,8 +90,8 @@ SEGS = [
     (2372, lambda: P(HX + 0.9, -6.5, 1.3), lambda: P(HX, 6.0, 3.6), 22),
     (2420, lambda: P(HX - 0.6, -3.6, 1.25), lambda: fam(2420), 26),
     (2470, lambda: P(HX - 0.9, -2.0, 1.25), lambda: fam(2470), 28),
-    (2500, lambda: P(HX - 1.05, -1.75, 0.80), lambda: fam(2500) + P(0, 0, 0.45), 26),
-    (2600, lambda: P(HX - 0.80, -0.85, 1.00), lambda: face(BOY, 2600).lerp(Wh(MOM, "spine03"), 0.45), 28),   # Mom's tee logo stays in frame
+    (2500, lambda: P(HX - 1.05, -1.75, 1.15), lambda: fam(2500) + P(0, 0, 0.25), 26),
+    (2600, lambda: P(HX - 0.80, -0.85, 1.20), lambda: face(BOY, 2600).lerp(Wh(MOM, "spine03"), 0.45), 28),   # Mom's tee logo stays in frame   # Mom's tee logo stays in frame
   ],
 ]
 FLASH = [(2332, (1.0, 0.15, 0.10))]

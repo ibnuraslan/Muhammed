@@ -256,11 +256,11 @@ CAL2 = -300
 key_body(HB, CAL2, Vector((0, 0, HB.root_head.z)), yaw=0)
 GREL = gog_head_rel()
 # visibility: adults hidden until their beats
-for rig, f_on, f_off in ((DAD, 1196, None), (GUARD, 1204, 2000), (MEDIC, 2000, 2345), (MOM, 2419, None)):
+for rig, f_on, f_off in ((DAD, 1196, None), (GUARD, 1204, 2000), (MEDIC, 2000, 2345), (MOM, 2373, None)):
     rig_vis(rig, 1, False); rig_vis(rig, f_on, True)
     if f_off: rig_vis(rig, f_off, False)
 # park the hidden rigs far away
-PARK = {"Dad": (1195, (30, 30, 1.0)), "Guard": (1203, (32, 30, 0.82)), "Medic": (1999, (34, 30, 0.89)), "Mom": (2419, (36, 30, 0.82))}
+PARK = {"Dad": (1195, (30, 30, 1.0)), "Guard": (1203, (32, 30, 0.82)), "Medic": (1999, (34, 30, 0.89)), "Mom": (2373, (36, 30, 0.82))}
 for H_ in (HD, HG, HM, HMo):
     fp, p = PARK[H_.r.o.name]
     H_.key_root(1, Vector(p), yaw=0); H_.key_root(fp, Vector(p), yaw=0)
