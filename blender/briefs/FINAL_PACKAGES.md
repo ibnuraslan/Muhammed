@@ -68,7 +68,7 @@ Same format as above: one packed `.blend` per folder on `claude/beautiful-ptolem
 | B24 | TongueFromArm | `blender/TongueFromArm_v003/` | **READY TO RENDER (frames 1–1404)**, watched moving |
 | B29 | FakeDrainRescue | `blender/FakeDrainRescue_v004/` on claude/b2v4-fake-drain-rescue (md5 664fac0f31d29050cb9b28a256dc3a7f; new animated style, finger scan 0, texture check CLEAN, worst 98 s) | **READY TO RENDER (frames 1–1752)**, watched moving; v003 superseded |
 | B20 | SafetyPin | `blender/SafetyPin_v003/` | **READY TO RENDER (frames 1–1857)**, watched moving |
-| B35 | BalconyToddler | `blender/BalconyToddler_v003/` | **READY TO RENDER (frames 1–1751)**, watched moving |
+| B35 | BalconyToddler | `blender/BalconyToddler_v004/` on claude/b2v4-balcony-toddler (md5 36871182d05cf3a3b9cc94ba5a5288ae; new animated style, one continuous camera, finger scan PASS, texture check CLEAN, worst 102.8 s) | **READY TO RENDER (frames 1–1751)**, watched moving; v003 superseded |
 | B37 | YardTrench | `blender/YardTrench_v003/` | **READY TO RENDER (frames 1–1825)**, watched moving |
 | B11 | FridgeTenYears | `blender/FridgeTenYears_v003/` | **READY TO RENDER (frames 1–1651)**, watched moving |
 | B10 | SodaMouse | `blender/SodaMouse_v003/` | **READY TO RENDER (frames 1–1702)**, watched moving |
