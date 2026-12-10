@@ -87,26 +87,58 @@ def rim_geometry(wheel):
     r = _np.linalg.norm((V - c) - _np.outer((V - c) @ n, n), axis=1)
     rim = V[r > r.max() * 0.80]; rr = _np.linalg.norm((rim - c) - _np.outer((rim - c) @ n, n), axis=1)
     return Vector(c.tolist()), Vector(n.tolist()).normalized(), float((rr.max() + rr.min()) / 2), float((rr.max() - rr.min()) / 2)
-def grip_points(rig, wheel, s):
-    c, n, R, tr = rim_geometry(wheel); Mw = wheel.matrix_world; R3 = Mw.to_3x3()
+def wheel_frame(rig, wheel):
+    c, n, R, tr = rim_geometry(wheel); Mw = wheel.matrix_world; R3 = Mw.to_3x3(); k = Mw.to_scale().x
     cw = Mw @ c; nw = (R3 @ n).normalized()
-    eye = rig.matrix_world @ rig.pose.bones["head"].head
-    if nw.dot(eye - cw) < 0: nw = -nw                      # normal points at the driver
+    if nw.dot(rig.matrix_world @ rig.pose.bones["head"].head - cw) < 0: nw = -nw      # normal points at the driver
     up = (Vector((0, 0, 1)) - nw * nw.z).normalized(); rt = up.cross(nw).normalized()
     if rt.dot(rig.matrix_world @ rig.pose.bones["upperarm01.R"].head - cw) < 0: rt = -rt
-    sg = 1 if s == "R" else -1
-    rdir = (rt * sg * math.cos(math.radians(30)) + up * math.sin(math.radians(30))).normalized()
-    sc_ = Mw.to_scale().x
-    C = cw + rdir * R * sc_ + nw * tr * sc_                  # the back of the rim tube, facing the driver
-    return C, -nw, -rdir                                     # contact, approach (hand -> rim), fingers point inward
+    return cw, nw, up, rt, R * k, tr * k
+def grip_frame(rig, wheel, s, th, al, sg, ph):
+    """contact point, approach (hand -> rim) and finger direction for: rim angle th above horizontal, palm on the
+    tube at angle al from the back (driver side) toward the outside, fingers across the tube (sg = +1 inward)
+    turned ph about the palm normal"""
+    cw, nw, up, rt, R, tr = wheel_frame(rig, wheel); side = 1 if s == "R" else -1
+    rdir = (rt * side * math.cos(th) + up * math.sin(th)).normalized()
+    tang = nw.cross(rdir).normalized()
+    u = (nw * math.cos(al) + rdir * math.sin(al)).normalized()                  # tube surface normal at the palm
+    fd = -rdir * math.cos(al) + nw * math.sin(al)                               # across the tube, inward
+    fd = (Quaternion(u, ph) @ (fd * sg)).normalized()
+    return cw + rdir * R + u * tr, -u, fd
+GRID = [(math.radians(t), math.radians(a), g, math.radians(p)) for t in (15, 30, 45, 60) for a in (-20, 10, 40, 70)
+        for g in (1, -1) for p in (-30, 0, 30)]
+def misfit(rig, wheel, s, f, cand):
+    """degrees between the hand frame asked for and the one the wrist limits allow"""
+    C, ap, fd = grip_frame(rig, wheel, s, *cand); place_hand(rig, s, f, C, ap, fd); sc.frame_set(f)
+    H = _Hand(rig, s); _, d, n, _ = H.frame(); R3 = rig.matrix_world.to_3x3()
+    return math.degrees((R3 @ n).normalized().angle(ap)) + math.degrees((R3 @ d).normalized().angle(fd))
+def solve_key(rig, wheel, s, f, prev, Wr):
+    """try the wrist-feasible grips (nearest to the previous key's first), close the fingers on the rim and keep
+    the first with no crossing and palm/finger skin within 6 mm of the rim"""
+    def step(c):
+        if prev is None: return 0
+        return sum(abs(x - y) for x, y in zip(c, prev))
+    ranked = sorted(GRID, key=lambda c: misfit(rig, wheel, s, f, c) + 40 * step(c))
+    best = None
+    for c in ranked[:5]:
+        C, ap, fd = grip_frame(rig, wheel, s, *c)
+        grip_object(rig, s, f, wheel, C, ap, finger_dir=fd)
+        sc.frame_set(f); n, g = check(rig, Wr, wheel)
+        sc_ = n[s] * 10 + max(0.0, g[s] * 1000 - 3)
+        if best is None or sc_ < best[0]: best = (sc_, c, n[s], g[s])
+        if sc_ == 0: break
+    if best[1] != c:
+        C, ap, fd = grip_frame(rig, wheel, s, *best[1]); grip_object(rig, s, f, wheel, C, ap, finger_dir=fd)
+    return best
 def key_frames(rig):
     return sorted({round(k.co.x) for fc in fcurves(rig) if "IK_hand.L" in fc.data_path for k in fc.keyframe_points})
-def grip_all(rn, car):
-    rig = O[rn]; wheel = O[car + "_Steering_wheel_GEN4DR_INTERIOR_0"]
+def grip_all(rn, car, report=False):
+    rig = O[rn]; wheel = O[car + "_Steering_wheel_GEN4DR_INTERIOR_0"]; Wr = wear(rig); prev = {"L": None, "R": None}; out = []
     for f in key_frames(rig):
         for s in "LR":
-            sc.frame_set(f); C, ap, fd = grip_points(rig, wheel, s)
-            grip_object(rig, s, f, wheel, C, ap, finger_dir=fd)
+            sc.frame_set(f); b = solve_key(rig, wheel, s, f, prev[s], Wr); prev[s] = b[1]
+            if b[0] > 0: out.append((f, s, b[2], round(b[3] * 1000, 1)))
+    if report: print("DRVGRIP", rn, "keys", len(key_frames(rig)), "not clean (frame, side, crossings, gap mm):", out[:40], flush=True)
 def root_fcs(rig):
     return {fc.array_index: fc for fc in fcurves(rig) if fc.data_path == 'pose.bones["root"].location'}
 def reach(rn):
@@ -126,15 +158,14 @@ def reach(rn):
         sc.frame_set(f)
         worst = max(worst, max((rig.pose.bones["IK_hand." + sd].matrix.translation - rig.pose.bones["wrist." + sd].matrix.translation).length for sd in "LR"))
     return worst
+ONLY = os.environ.get("DRV_ONLY")
 for rn, car in PAIRS:
+    if ONLY and rn != ONLY: continue
+    if os.environ.get("DRV_KEYS"):
+        _kf = [int(x) for x in os.environ["DRV_KEYS"].split(",")]; key_frames = lambda rig, _kf=_kf: _kf
     grip_all(rn, car)
     w = reach(rn); print("DRVGRIP", rn, "reach: worst wrist-target gap", round(w * 1000, 1), "mm", flush=True)
-    grip_all(rn, car)
-    rig = O[rn]; Wr = wear(rig); wheel = O[car + "_Steering_wheel_GEN4DR_INTERIOR_0"]; bad = []
-    for f in key_frames(rig)[::2]:
-        sc.frame_set(f); n, g = check(rig, Wr, wheel)
-        if n["L"] or n["R"] or g["L"] > 0.006 or g["R"] > 0.006: bad.append((f, n, {k: round(v * 1000, 1) for k, v in g.items()}))
-    print("DRVGRIP", rn, "keys checked", len(key_frames(rig)[::2]), "not clean (crossings, gap mm):", bad[:30], flush=True)
+    grip_all(rn, car, report=True)
 
 # 4. the road wheels: 01_set took the rolling radius from the first "wheel_" object, the steering wheel
 #    (0.151 m), so the tyres spun about twice too fast. Scale their spin to the tyre radius.
