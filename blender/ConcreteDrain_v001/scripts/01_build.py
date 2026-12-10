@@ -69,7 +69,7 @@ M_ROOF = pbr("roof", "roof_slates_02", 0.5, tint=(0.7, 0.7, 0.8))
 M_KERB = pbr("kerb", "concrete_pavement", 0.9, tint=(1.15, 1.12, 1.08))
 # wet concrete: brushed concrete base, glossy and lumpy while wet; ROUGH_MIX keyed 0 (wet) -> 1 (hardened)
 def concrete_mat(name):
-    m = pbr(name, "brushed_concrete", 1.2, tint=(0.78, 0.8, 0.84), bump=0.4, sat=0.6, rough_min=0.05)
+    m = pbr(name, "brushed_concrete", 1.2, tint=(1.08, 1.08, 1.1), bump=0.4, sat=0.6, rough_min=0.05)
     nt = m.node_tree; p = nt.nodes["Principled BSDF"]
     src = p.inputs["Roughness"].links[0].from_socket if p.inputs["Roughness"].is_linked else None
     wet = nt.nodes.new("ShaderNodeMix"); wet.data_type = 'FLOAT'; wet.name = "WET"; wet.inputs["Factor"].default_value = 1.0
@@ -229,7 +229,7 @@ for i, x in enumerate(RISERS):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.30, depth=0.8, vertices=48, location=(x, 0.0, TRUNK_Z + 0.3))
     rh = bpy.context.active_object; boolean(trunk, rh); apply_mods(trunk); bpy.data.objects.remove(rh, do_unlink=True)
     riser_objs.append(r)
-CONN = [-22.0, -9.0, 8.0, 21.0]
+CONN = []
 for i, x in enumerate(CONN):
     tube("Conn%d" % i, (x - 1.2, 0, -0.35), (x, 0, TRUNK_Z + TRUNK_R - 0.04), 0.17, 0.13, M_PIPE, M_PIPE_IN)
 json.dump(dict(HER=list(HER), TRUNK_Z=TRUNK_Z, TRUNK_R=TRUNK_R, LAT_Z=LAT_Z, RISERS=RISERS, CONN=CONN, POND=[POND_X0, POND_X1, POND_W]),
@@ -439,7 +439,7 @@ def cfill(name, p0, p1, r, halve=False, verts=40):
     d2 = o.modifiers.new("lumps", 'DISPLACE'); tx = bpy.data.textures.new(name + "_lumps", 'CLOUDS'); tx.noise_scale = 0.08
     d2.texture = tx; d2.strength = 0.012; d2.texture_coords = 'GLOBAL'
     o.data.materials.append(M_CONC); bpy.ops.object.shade_smooth(); to_col(o, C_UG); return o
-cfill("ConcShaft", (0, 8.7, LAT_Z - 0.32), (0, 8.7, -0.9), 0.375)
+cfill("ConcShaft", (0, 8.7, LAT_Z - 0.32), (0, 8.7, -0.12), 0.375)
 cfill("ConcLat", (0, 8.6, LAT_Z), (0, 0.3, LAT_Z), 0.235)
 cfill("ConcTrunkL", (0.12, 0, TRUNK_Z), (-1.6, 0, TRUNK_Z), TRUNK_R - 0.055, halve=True)
 cfill("ConcTrunkR", (-0.12, 0, TRUNK_Z), (1.6, 0, TRUNK_Z), TRUNK_R - 0.055, halve=True)

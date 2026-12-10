@@ -34,7 +34,7 @@ r.use_persistent_data = True
 r.use_simplify = True; r.simplify_subdivision_render = 2
 try: cy.texture_limit_render = '2048'
 except Exception: pass
-r.use_motion_blur = True; r.motion_blur_shutter = 0.5
+r.use_motion_blur = True; r.motion_blur_shutter = 0.2
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
 r.image_settings.file_format = 'PNG'; r.filepath = "//render/C22_"
 
@@ -44,7 +44,7 @@ env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load
 mp = nt.nodes.new("ShaderNodeMapping"); tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
 nt.links.new(mp.outputs["Vector"], env.inputs["Vector"]); mp.inputs["Rotation"].default_value = (0, 0, R_(140))
 mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.name = "STORM"
-mix.inputs["Factor"].default_value = 0.0; mix.inputs["B"].default_value = (0.32, 0.38, 0.58, 1)
+mix.inputs["Factor"].default_value = 0.0; mix.inputs["B"].default_value = (0.36, 0.38, 0.43, 1)
 nt.links.new(env.outputs["Color"], mix.inputs["A"])
 bgn = nt.nodes.new("ShaderNodeBackground"); bgn.name = "BG"; bgn.inputs["Strength"].default_value = 1.0
 outn = nt.nodes.new("ShaderNodeOutputWorld"); nt.links.new(mix.outputs["Result"], bgn.inputs["Color"]); nt.links.new(bgn.outputs["Background"], outn.inputs["Surface"])
@@ -53,7 +53,7 @@ STORM0, STORM1 = B[5][1] - 260, B[6][0] + 60     # the sky darkens while the cam
 CLEAR0, CLEAR1 = B[7][0] - 30, B[7][0] + 120
 for f, v in ((1, 0.0), (STORM0, 0.0), (STORM1, 1.0), (CLEAR0, 1.0), (CLEAR1, 0.55)):
     kv(mix.inputs["Factor"], f, v)
-for f, v in ((1, 1.0), (STORM0, 1.0), (STORM1, 1.0), (CLEAR0, 1.0), (CLEAR1, 1.0)):
+for f, v in ((1, 1.0), (STORM0, 1.0), (STORM1, 1.5), (CLEAR0, 1.5), (CLEAR1, 1.2)):
     kv(bgn.inputs["Strength"], f, v)
 
 # ------------------------------------------------------------------ lights: warm sun key, cool rim, coloured fills
@@ -67,7 +67,7 @@ def light(name, kind, loc, energy, col, size=1.0, rot=None, target=None):
     return o
 SUN = light("SunKey", 'SUN', (0, 0, 30), 3.2, (1.0, 0.86, 0.68), rot=(R_(52), 0, R_(-35)))
 RIM = light("SunRim", 'SUN', (0, 0, 30), 1.4, (0.55, 0.75, 1.0), rot=(R_(70), 0, R_(165)))
-for f, a_, b_ in ((1, 3.2, 1.4), (STORM0, 3.2, 1.4), (STORM1, 1.8, 1.5), (CLEAR0, 1.8, 1.5), (CLEAR1, 1.6, 1.2)):
+for f, a_, b_ in ((1, 3.2, 1.4), (STORM0, 3.2, 1.4), (STORM1, 0.6, 1.2), (CLEAR0, 0.6, 1.2), (CLEAR1, 1.6, 1.2)):
     SUN.data.energy = a_; SUN.data.keyframe_insert("energy", frame=f); RIM.data.energy = b_; RIM.data.keyframe_insert("energy", frame=f)
 # cross-section fill: a long soft warm area light in front of the cut face + a cool one from below-left
 CUTF = light("CutFill", 'AREA', (8, -9, -0.5), 260, (1.0, 0.9, 0.8), size=14, target=(8, 0, -1.8))
@@ -210,7 +210,7 @@ BLOB = bpy.context.active_object; BLOB.name = "ConcSpill"; BLOB.data.materials.a
 db_ = BLOB.modifiers.new("lumps", 'DISPLACE'); db_.texture = O["ConcLat"].modifiers["lumps"].texture; db_.strength = 0.04
 for f, sc_ in ((1, (0.01, 0.01, 0.01)), (345, (0.01, 0.01, 0.01)), (365, (1.0, 0.7, 1.0)), (395, (1.5, 0.9, 1.3)), (440, (1.6, 0.95, 1.35))): ks(BLOB, f, sc_)
 vis(BLOB, 1, False)   # the spill ball read as a stone: kept hidden, the fills carry the beat
-grow(O["ConcShaft"], 262, 440); grow(O["ConcLat"], 250, 362, ease=False); grow(O["ConcTrunkL"], 352, 440); grow(O["ConcTrunkR"], 352, 440)
+grow(O["ConcShaft"], 262, 440); grow(O["ConcLat"], 250, 345, ease=False); grow(O["ConcTrunkL"], 352, 440); grow(O["ConcTrunkR"], 352, 440)
 CM = bpy.data.materials["concrete_wet"]; cp = CM.node_tree.nodes["Principled BSDF"]; wet = CM.node_tree.nodes["WET"]
 H0, H1 = B[5][0], B[5][0] + 110           # "once the concrete hardened": wet gloss -> matte
 for f, v in ((1, 1.0), (H0, 1.0), (H1, 0.0)): kv(wet.inputs["Factor"], f, v)
@@ -229,8 +229,8 @@ for f, v in ((G0, 0.0), (G0 + 20, 4.0), (G0 + 45, 1.5), (G0 + 70, 4.0), (G0 + 95
 # ================================================================== water network (beats 3-5)
 WM = bpy.data.materials["water_pipe"]; flow = WM.node_tree.nodes["FLOW"]
 for n_ in WM.node_tree.nodes:
-    if n_.type == 'MATH' and n_.operation == 'MULTIPLY_ADD': n_.inputs[1].default_value = 0.9; n_.inputs[2].default_value = 0.25
-WM.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.03; WM.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.6
+    if n_.type == 'MATH' and n_.operation == 'MULTIPLY_ADD': n_.inputs[1].default_value = 0.6; n_.inputs[2].default_value = 0.12
+WM.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.03; WM.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.02, 0.22, 0.6, 1); WM.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.6
 for f, x in ((1, 0.0), (FEND, -FEND * 0.035)): kv(flow.inputs["Location"], f, (x, 0, 0))
 for fc in iter_fcurves(WM.node_tree.animation_data.action): [setattr(k, "interpolation", 'LINEAR') for k in fc.keyframe_points]
 def half_water(name, x0, x1, level, r=0.36, z=TZ):
@@ -288,7 +288,7 @@ vis(FL, 1, False); vis(FL, F6 - 10, True)
 # rain ripples: 4D noise W keyed
 fm = bpy.data.materials["water_flood"]; fpb = fm.node_tree.nodes["Principled BSDF"]
 fpb.inputs["Base Color"].default_value = (0.16, 0.18, 0.13, 1); fpb.inputs["Transmission Weight"].default_value = 0.0; fpb.inputs["Alpha"].default_value = 1.0
-fpb.inputs["Roughness"].default_value = 0.08; fpb.inputs["Specular IOR Level"].default_value = 0.2; fnz = [n for n in fm.node_tree.nodes if n.type == 'TEX_NOISE'][0]; fnz.noise_dimensions = '4D'
+fpb.inputs["Roughness"].default_value = 0.16; fpb.inputs["Specular IOR Level"].default_value = 0.2; fnz = [n for n in fm.node_tree.nodes if n.type == 'TEX_NOISE'][0]; fnz.noise_dimensions = '4D'
 for f, w in ((1, 0.0), (FEND, 60.0)): kv(fnz.inputs["W"], f, w)
 for fc in iter_fcurves(fm.node_tree.animation_data.action): [setattr(k, "interpolation", 'LINEAR') for k in fc.keyframe_points]
 # geysers out of the kerb inlets: short white-water columns pulsing up
@@ -309,8 +309,8 @@ for i, x in enumerate([x for x in L["RISERS"] if x < 0]):
 
 # ================================================================== rain (beat 6) and mosquitoes
 def emitter(name, size, loc):
-    bpy.ops.mesh.primitive_plane_add(size=1, location=loc); e = bpy.context.active_object; e.name = name; e.scale = size
-    bpy.ops.object.transform_apply(scale=True); e.show_instancer_for_render = False; e.show_instancer_for_viewport = False; return e
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); e = bpy.context.active_object; e.name = name; e.scale = size
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); e.location = loc; e.show_instancer_for_render = False; e.show_instancer_for_viewport = False; return e
 bpy.ops.mesh.primitive_cylinder_add(radius=0.005, depth=0.36, vertices=6, location=(0, 0, -50))
 DROP = bpy.context.active_object; DROP.name = "RainDrop"
 DROP.data.materials.append(bpy.data.materials.new("rain")); rm = DROP.data.materials[0]; rm.use_nodes = True
@@ -350,7 +350,7 @@ for m in MQ.data.materials:
 SW = MQ.copy(); SW.data = MQ.data.copy(); SW.name = "MosquitoSwarmUnit"; sc.collection.objects.link(SW)
 dec = SW.modifiers.new("dec", 'DECIMATE'); dec.ratio = 0.03
 SW.location = (0, 0, -60); SW.scale = (0.6, 0.6, 0.6)
-MQ_SPOT = Vector((-7.15, 3.6, 0.0))
+MQ_SPOT = Vector((-6.4, 2.6, 0.0))
 FM0 = B[6][0] + 330                              # hero mosquito lands on the standing water
 def flood_z(f):
     sc.frame_set(f); return FL.location.z + 0.002
@@ -385,8 +385,8 @@ S0 = B[2][0] + 110
 for f, s in ((1, 0.12), (S0, 0.12), (S0 + 40, 0.3), (S0 + 120, 0.55), (B[3][0], 0.6)): ks(SC_, f, (s, s, 1.0))
 # clods tumbling in
 mudm = bpy.data.materials["mud"]; grassm = bpy.data.materials["grass"]
-for k in range(12):
-    bpy.ops.mesh.primitive_ico_sphere_add(radius=random.uniform(0.025, 0.06), subdivisions=2)
+for k in range(26):
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=random.uniform(0.012, 0.024), subdivisions=1)
     c_ = bpy.context.active_object; c_.name = "Clod%d" % k; c_.data.materials.append(mudm); c_.scale = (random.uniform(0.8, 1.5), random.uniform(0.6, 1.1), random.uniform(0.5, 0.9))
     d5 = c_.modifiers.new("rough", 'DISPLACE'); d5.strength = 0.03; d5.texture = t4
     a = random.uniform(0, 6.28); r0 = random.uniform(0.18, 0.4)
@@ -405,6 +405,14 @@ for i_, o in enumerate(tot):
     on = T0 + i_ * 36; vis(o, 1, False); vis(o, on, True)
     if i_ < len(tot) - 1: vis(o, on + 36, False)
 
+def key_face_strong(rig, f, smile=0.0, brow=0.0, squint=0.0, k=2.4):
+    up = Vector((0, 0, 1))
+    for s_, sx in (("L", 1), ("R", -1)):
+        out = Vector((sx, 0, 0))
+        for b_, amt in (("risorius03." + s_, 14), ("levator05." + s_, 10), ("oris04." + s_, 8)):
+            if b_ in rig.pose.bones:
+                q = nudge_q(rig, b_, up + out * 0.9, amt * k); pb = rig.pose.bones[b_]
+                pb.rotation_quaternion = Quaternion().slerp(q, smile); pb.keyframe_insert("rotation_quaternion", frame=f)
 # ================================================================== characters
 def rest_arms(Hm, f, pos, yaw, spread=0.0, fwd=0.0, side=("L", "R")):
     """arms hanging relaxed with a slight elbow bend, hands beside the thighs (no mannequin arms)"""
@@ -457,6 +465,7 @@ key_face(O["Ruth"], 830, smile=1.0, squint=0.35, brow=0.25)
 key_face(O["Ruth"], 944, smile=1.0, squint=0.3, brow=0.2)
 # beat 7 position (moved while the camera is underground in the cross-section)
 R7 = Vector((-2.0, 12.85, 0.0)); TELE = B[3][0] + 160
+for f_, sm_ in ((760, 0.0), (830, 1.0), (944, 1.0), (TELE - 1, 1.0), (TELE, 0.0)): key_face_strong(O["Ruth"], f_, smile=sm_)
 stand(RU, TELE - 1, RPOS + Vector((0.0, 0.08, 0)), 0.0, flex=3, head=(-8, 2)); rest_arms(RU, TELE - 1, RPOS + Vector((0.0, 0.08, 0)), 0.0)
 stand(RU, TELE, R7, 0.0, flex=2, head=(-2, 0)); rest_arms(RU, TELE, R7, 0.0)
 key_face(O["Ruth"], TELE - 1, smile=0.65, squint=0.2); key_face(O["Ruth"], TELE, smile=0.0)
@@ -493,7 +502,13 @@ for s, sx in (("L", 1), ("R", -1)):
 # hand-over: from F7+71 she owns it; he lets go and drops his arm
 NOTE_READ = Vector((-2.0, 12.47, 1.3))
 notice_at(F7 + 110, NOTE_READ, tilt=-12)
-for f in (F7 + 110, F7 + 160, FEND):
+NOTE_LOW = NOTE_READ + Vector((0, 0.06, -0.3))
+notice_at(F7 + 230, NOTE_READ, tilt=-12); notice_at(F7 + 262, NOTE_LOW, tilt=-40)
+for f in (F7 + 262, FEND):
+    for s, sx in (("L", 1), ("R", -1)):
+        place_hand(O["Ruth"], s, f, NOTE_LOW + Vector((sx * 0.112, 0.01, 0.02)), (-sx * 1.0, -0.3, 0.0), (0, -0.2, 1.0))
+        apply_pose(O["Ruth"], s, "pinch", f)
+for f in (F7 + 110, F7 + 160, F7 + 230):
     for s, sx in (("L", 1), ("R", -1)):
         place_hand(O["Ruth"], s, f, NOTE_READ + Vector((sx * 0.112, 0.006, 0.02)), (-sx * 1.0, -0.3, 0.0), (0, -0.2, 1.0))
         apply_pose(O["Ruth"], s, "pinch", f)
@@ -501,8 +516,8 @@ for f in (F7 + 100, F7 + 160): rest_arms(OFh, f, OPOS, 180.0)
 for f, hd, sm, br, jw in ((F7, (-2, 0), 0.0, 0.0, 0.0), (F7 + 110, (-14, 0), 0.0, 0.0, 0.0), (F7 + 200, (-16, 0), -0.2, 0.9, 0.0),
                           (F7 + 230, (-12, 0), -0.3, 1.0, 0.55), (F7 + 300, (-6, 0), -0.3, 1.0, 0.6), (FEND, (-8, 4), -0.3, 0.9, 0.45)):
     stand(RU, f, R7, 0.0, flex=2, head=hd); key_face(O["Ruth"], f, smile=sm, brow=br, jaw=jw)
-vis(O["Official"], 1, False); vis(O["Official"], B[5][0], True)
-for c in O["Official"].children: vis(c, 1, False); vis(c, B[5][0], True)
+vis(O["Official"], 1, False); vis(O["Official"], B[5][0] + 170, True)
+for c in O["Official"].children: vis(c, 1, False); vis(c, B[5][0] + 170, True)
 vis(NT, 1, False); vis(NT, B[5][0], True)
 vis(SIGN, 1, False); vis(SIGN, B[5][0] + 170, True)
 for c in SIGN.children:
@@ -513,10 +528,12 @@ NB0 = Vector((-12.4, 4.7, -0.15)); NB1 = Vector((-8.0, 4.35, -0.15))
 WD0, WD1 = B[6][0] + 70, B[6][0] + 300
 path = lambda f: NB0.lerp(NB1, smooth((f - WD0) / (WD1 - WD0)))
 NBh.walk(path, lambda f: 90.0, WD0, WD1, stride=0.55, lift=0.14, bob=0.03, crouch=0.06, lean=8.0)
-for f in range(WD0, WD1 + 1, 30): rest_arms(NBh, f, path(f), 90.0, spread=0.06)
+for k_, f in enumerate(range(WD0, WD1 + 1, 18)):
+    for sd in ("L", "R"):
+        rest_arms(NBh, f, path(f), 90.0, spread=0.07, fwd=(0.16 if (k_ + (sd == 'R')) % 2 else -0.06), side=(sd,))
 stand(NBh, 1, NB0, 90.0); rest_arms(NBh, 1, NB0, 90.0)
 SW0 = FM0 + 60
-for k, f in enumerate(range(SW0, B[6][1] + 40, 16)):
+for k, f in enumerate(range(SW0, B[6][1] + 40, 9)):
     stand(NBh, f, NB1, 90.0 + (8 if k % 2 else -8), flex=6, head=(8, (10 if k % 2 else -10)))
     rest_arms(NBh, f, NB1, 90.0, side=("L",))
     Rz = Matrix.Rotation(R_(90), 3, 'Z')
@@ -535,14 +552,14 @@ def head_at(nm, f):
     sc.frame_set(f); rg = O[nm]; return rg.matrix_world @ rg.pose.bones["head"].tail.lerp(rg.pose.bones["head"].head, 0.55)
 # beat 1: pour macro -> dive into the drain -> chased down the lateral -> out into the cross-section
 ck(1, (-1.3, 7.25, 1.05), (0.0, 9.55, 0.55), 24, 4.0, (0.0, 8.9, 0.35))
-ck(70, (-0.8, 7.7, 0.95), (0.0, 8.95, 0.2), 26, 4.0, (0.0, 8.85, 0.2))
+ck(70, (-1.15, 7.5, 1.0), (0.0, 9.3, 0.4), 24, 4.0, (0.0, 8.85, 0.25))
 ck(120, (-0.3, 8.15, 0.8), (0.0, 8.8, -0.3), 24, 5.6)
 ck(150, (-0.02, 8.42, 0.50), (0.0, 8.95, -1.0), 22, 5.6)
 ck(200, (0.0, 8.42, -0.55), (0.0, 8.98, -2.0), 20, 5.6)
 ck(236, (0.0, 8.36, -1.40), (0.0, 9.40, -1.05), 18, 5.6)
 ck(262, (0.0, 7.10, -1.45), (0.0, 9.0, -1.45), 18, 5.6)
-ck(330, (0.0, 0.45, -1.45), (0.0, 3.0, -1.45), 18, 5.6)
-ck(362, (0.0, -0.95, -1.55), (0.0, 2.0, -1.55), 20, 4.0)
+ck(305, (0.0, 0.45, -1.45), (0.0, 3.0, -1.45), 18, 5.6)
+ck(335, (0.0, -0.95, -1.55), (0.0, 2.0, -1.55), 20, 4.0)
 ck(444, (-1.6, -3.4, -1.3), (0.0, 0.2, -1.9), 30, 4.0)
 # beat 2: rise over the kerb, skim the street, the sinkhole macro, her satisfied face
 ck(520, (-1.2, -2.6, 0.65), (0.0, 4.0, 0.2), 26, 5.6)
@@ -557,12 +574,12 @@ ck(1010, (0.9, 6.2, 3.0), (0.0, 9.6, 0.6), 28, 6.0)
 ck(1048, (0.5, 1.6, 2.3), (0.0, 9.2, 0.6), 28, 6.0)
 ck(1085, (0.0, -2.5, 0.8), (0.0, 2.0, -1.6), 26, 6.0)
 ck(1150, (0.0, -4.6, -1.4), (0.0, 0.0, -1.8), 24, 6.0)
-ck(1219, (2.0, -7.0, -1.2), (4.0, 0.0, -1.8), 24, 6.0)
+ck(1219, (2.0, -5.5, -1.5), (4.0, 0.0, -1.8), 26, 6.0)
 # beat 4: dolly right along the network to the pond, then a wide
-ck(1300, (9.0, -6.5, -1.2), (11.0, 0.0, -1.5), 24, 6.0)
-ck(1380, (17.0, -7.5, -0.6), (19.0, 0.0, -1.6), 24, 6.0)
+ck(1300, (9.0, -5.2, -1.4), (11.0, 0.0, -1.6), 26, 6.0)
+ck(1380, (17.0, -5.6, -1.0), (19.0, 0.0, -1.6), 26, 6.0)
 ck(1500, (31.0, -7.0, -1.4), (33.5, 0.0, -2.0), 26, 5.6)
-ck(1594, (24.0, -21.0, 1.6), (18.0, 0.0, -0.9), 20, 8.0)
+ck(1594, (22.0, -15.0, 0.8), (18.0, 0.0, -0.6), 22, 8.0)
 # beat 5: whip back to the plug, push in, rise with the water in the riser beside it
 ck(1645, (-1.0, -3.0, -1.6), (-0.8, 0.0, -2.0), 30, 4.0)
 ck(1705, (-2.6, -2.2, -1.9), (-1.6, 0.0, -2.0), 35, 2.8, (-1.62, 0.1, -2.0))
@@ -572,18 +589,19 @@ ck(1844, (-3.7, -2.2, 0.35), (-5.0, 0.5, 0.0), 28, 5.6)
 ck(1905, (-3.4, -1.1, 1.3), (-5.0, 3.0, 0.0), 24, 6.0)
 ck(1995, (-5.6, 0.9, 1.05), (-9.5, 4.5, 0.9), 32, 5.6, (-10.2, 4.6, 1.1))
 ck(2085, (-6.6, 2.1, 0.75), (-8.6, 4.3, 0.95), 35, 4.0, (-8.9, 4.4, 1.2))
-ck(FM0 - 30, (-6.45, 2.95, 0.5), (-7.15, 3.6, 0.2), 40, 2.8, (-7.15, 3.6, 0.2))
-ck(FM0 + 50, (-6.7, 3.15, 0.38), (-7.15, 3.6, 0.22), 45, 2.8, (-7.15, 3.6, 0.2))
+ck(FM0 - 30, (-6.95, 2.5, 0.42), (-6.4, 2.6, 0.2), 45, 2.8, (-6.4, 2.6, 0.2))
+ck(FM0 + 50, (-6.82, 2.56, 0.34), (-6.4, 2.6, 0.21), 50, 2.8, (-6.4, 2.6, 0.2))
 ck(FM0 + 110, (-5.9, 2.4, 1.1), (-7.7, 4.1, 1.35), 30, 4.0, (-7.8, 4.2, 1.45))
-ck(b6[1], (-5.0, 5.8, 2.4), (-2.0, 13.0, 1.4), 28, 5.6)
+ck(b6[1] - 30, (-4.6, 5.0, 2.2), (-2.2, 12.6, 1.3), 28, 5.6)
+ck(b6[1], (-3.8, 7.2, 2.3), (-2.0, 12.6, 1.3), 28, 5.6)
 # beat 7: the notice hand-over, the notice macro, her face, then the LED fine sign ticking up
 ck(b7[0] + 70, (0.35, 12.25, 1.6), (-2.0, 12.25, 1.35), 28, 4.0, (-2.02, 12.28, 1.2))
-ck(b7[0] + 140, (-1.55, 13.3, 1.85), (-2.0, 12.47, 1.3), 30, 2.8, (-2.0, 12.47, 1.3))
-ck(b7[0] + 215, (-1.65, 13.2, 1.82), (-2.0, 12.47, 1.28), 34, 2.8, (-2.0, 12.47, 1.3))
+ck(b7[0] + 140, (-1.75, 13.35, 1.85), (-2.05, 12.47, 1.3), 28, 2.8, (-2.0, 12.47, 1.3))
+ck(b7[0] + 215, (-1.8, 13.25, 1.82), (-2.05, 12.47, 1.28), 30, 2.8, (-2.0, 12.47, 1.3))
 ck(b7[0] + 258, (-0.9, 12.95, 1.62), (-2.0, 12.75, 1.45), 40, 2.8, (-2.0, 12.75, 1.5))
 hp = head_at('Ruth', b7[0] + 300); ck(b7[0] + 300, hp + Vector((0.55, -0.95, 0.05)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
-ck(b7[0] + 380, (-1.35, 11.1, 2.1), (-0.5, 16.2, 2.35), 24, 5.6, (-0.4, 16.2, 2.45))
-ck(FEND, (-1.05, 11.7, 2.2), (-0.5, 16.2, 2.4), 26, 5.6, (-0.4, 16.2, 2.45))
+ck(b7[0] + 380, (-0.35, 11.0, 1.85), (-0.95, 14.6, 1.95), 26, 5.6, (-1.6, 13.5, 1.8))
+ck(FEND, (-0.55, 11.45, 1.8), (-1.05, 14.6, 1.9), 26, 5.6, (-1.6, 13.5, 1.8))
 SIGN.location = (-0.4, 16.2, 0.0); SIGN.rotation_euler = (0, 0, 0)
 bake_camera()
 
