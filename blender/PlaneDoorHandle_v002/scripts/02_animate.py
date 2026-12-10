@@ -264,7 +264,23 @@ def key_fingers(ch, s, f, rots, open_extra=()):
     if bad:                                            # a finger that touches even straight: placement problem, keep the fist (logged)
         setp({**ok, **{i: 0.0 for i in bad}})
         for i in list(bad):
-            if _finger_hits(ch.rig, s, i, bvhs) is not None: ok[i] = 1.0; del bad[i]; hit1[i] = "UNFIXED:" + hit1[i]
+            if _finger_hits(ch.rig, s, i, bvhs) is not None:
+                del bad[i]; ok[i] = 1.0; hit1[i] = "UNFIXED:" + hit1[i]
+                for tt in (0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1):     # both ends cross: look for a clear curl in between
+                    setp({**ok, i: tt})
+                    if _finger_hits(ch.rig, s, i, bvhs) is None: ok[i] = tt; hit1[i] = "MIDCURL:" + hit1[i][8:]; break
+    thumb_out = None
+    if isinstance(hit1.get(1), str) and hit1[1].startswith("UNFIXED") and names.get(1):
+        # the thumb lies across the grip even straight (the wrist limit turned the hand): swing it out at its base until clear
+        setp({**ok, 1: 0.0}); b1 = names[1][0]
+        for ang in (15, 30, 45, 60):
+            for axv in (Vector((1, 0, 0)), Vector((0, 0, 1)), Vector((0, 1, 0))):
+                for sg in (1, -1):
+                    pb[b1].rotation_quaternion = Quaternion(axv, math.radians(ang * sg)); upd()
+                    if _finger_hits(ch.rig, s, 1, bvhs) is None: thumb_out = pb[b1].rotation_quaternion.copy(); break
+                if thumb_out is not None: break
+            if thumb_out is not None: break
+        if thumb_out is not None: ok[1] = 0.0; hit1[1] = "THUMB_OUT:" + hit1[1][8:]
     if bad:
         for _ in range(8):
             mid = {i: 0.5 * (ok[i] + bad[i]) for i in bad}; setp({**ok, **mid})
@@ -272,9 +288,10 @@ def key_fingers(ch, s, f, rots, open_extra=()):
                 if _finger_hits(ch.rig, s, i, bvhs) is None: ok[i] = mid[i]
                 else: bad[i] = mid[i]
     setp(ok)
+    if thumb_out is not None: pb[names[1][0]].rotation_quaternion = thumb_out; upd()
     for i in names:
         for n in names[i]: pb[n].keyframe_insert("rotation_quaternion", frame=f)
-    FIT_LOG.append((ch.n, s, int(f), {i: round(ok[i], 2) for i in names}, sorted({v for v in hit1.values() if v})))
+    FIT_LOG.append((ch.n, s, int(f), {i: round(ok[i], 2) for i in names}, sorted({v for v in hit1.values() if v}), [i for i, v in hit1.items() if isinstance(v, str) and v.startswith("UNFIXED")]))
 
 # ================================================================== PASSENGERS (one model each), awake; react in the myth and at the alarm
 PAX = [  # name, row, seat, base head (yaw, pitch, roll), side
@@ -399,7 +416,7 @@ for f in (1, REW_TO):
     hero_stance(f); hero_feet(f, fwd_l=-0.06, fwd_r=0.06)
 fs(REW_TO)
 fs(REW_TO); _hax = (HGRIP.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()   # the grip axis: slide the fist off the lever arm
-relH = grip_rel(HERO, "R", REW_TO, HGRIP, Vector((0, 0.15, 1.0)).normalized(), finger_dir=Vector((0, 1, 0)), point=HGRIP.matrix_world.translation + _hax * 0.045); GF_H = grab_fingers(HERO, "R", REW_TO)
+relH = grip_rel(HERO, "R", REW_TO, HGRIP, Vector((0, 0.15, 1.0)).normalized(), finger_dir=Vector((0, 1, 0)), point=HGRIP.matrix_world.translation + _hax * 0.045, back=0.025); GF_H = grab_fingers(HERO, "R", REW_TO)
 # remove the temp handle key at REW_TO (myth keys own that frame range)
 for fc in iter_fcurves(HPIV.animation_data.action):
     for kp in list(fc.keyframe_points):
@@ -439,7 +456,7 @@ for f in (1, F_BLOW):
     hero_stance(f, flex=14.0, sflex=6.0); hero_feet(f, fwd_l=-0.06, fwd_r=0.06)
 hero_stance(30, flex=4.0, crouch=0.02, sflex=-4.0)                        # the yank: rises up
 hold(HERO, "R", HGRIP, relH, 1, F_BLOW - 2, step=2)
-for f in (1, 20, F_BLOW - 2):
+for f in keyrange(1, F_BLOW - 2, 6):
     fs(f); sh = HERO.wh("upperarm01.R"); HERO.pole("R", f, sh + rtH * 0.40 - UP * 0.35 + fwH * 0.1)
     key_fingers(HERO, "R", f, GF_H, open_extra=("finger5-",))
     brace(f)
@@ -461,7 +478,7 @@ for f in keyrange(F_BLOW + 30, F_SP0, 30):
     k = (f - F_BLOW) / max(1, (F_SUCK - F_BLOW))
     hero_feet(f, spread=0.16, fwd_l=0.12 + 0.12 * k, fwd_r=0.18 + 0.14 * k, base=HANG, yaw=HANG_YAW)
 hold(HERO, "L", BAR, relB, F_BLOW + 14, F_SP0, step=2)
-for f in keyrange(F_BLOW + 14, F_SP0, 40):
+for f in keyrange(F_BLOW + 14, F_SP0, 6):
     fs(f); sh = HERO.wh("upperarm01.L"); HERO.pole("L", f, sh - rtH * 0.45 - UP * 0.30 - fwH * 0.2)
     key_fingers(HERO, "L", f, GF_B)
 fwB = Vector((-0.25, 0.97, 0)).normalized()                                # flailing right arm: reaching forward along the cabin, to his right
@@ -489,11 +506,12 @@ for f in keyrange(F_SP0, F_REW0, 4):
 fs(F_SP0 + 14)
 # (v002) his LEFT hand keeps its grip on the aft assist bar through the spread: on the aft jamb the wrist limit turned the
 # hand into the jamb as his body was pulled out (fingers inside the frame). The bar is right beside the jamb.
-relJF = grip_rel(HERO, "R", F_SP0 + 10, JF, Vector((0, 1.0, -0.1)).normalized(), point=jamb_pt(JF, 1.32), back=0.02); GF_JF = grab_fingers(HERO, "R", F_SP0 + 10)
+_jfy = min((JF.matrix_world @ Vector(c)).y for c in JF.bound_box)   # the face toward the hole (its bbox centre is inside the wall)
+relJF = grip_rel(HERO, "R", F_SP0 + 10, JF, Vector((0, 1.0, -0.1)).normalized(), finger_dir=Vector((1, 0, 0)), point=Vector((-1.79, _jfy - 0.03, 1.32)), back=0.02); GF_JF = grab_fingers(HERO, "R", F_SP0 + 10)
 hold(HERO, "L", BAR, relB, F_SP0, F_REW0, step=2)
 hold(HERO, "R", JF, relJF, F_SP0 + 10, F_REW0, step=2)
 key_fingers(HERO, "R", F_SP0 + 6, GF_JF)
-for f in keyrange(F_SP0 + 14, F_REW0, 20):
+for f in keyrange(F_SP0 + 14, F_REW0, 4):
     for s_, sg in (("L", -1), ("R", 1)):
         fs(f); sh = HERO.wh("upperarm01." + s_); HERO.pole(s_, f, sh + Vector((0.35, sg * 0.15, -0.35)))
         key_fingers(HERO, s_, f, GF_B if s_ == "L" else GF_JF)
@@ -617,10 +635,10 @@ hero_feet(F_REL + 18, fwd_l=-0.04, fwd_r=0.04, yaw=yh(F_REL + 18), lift=(0.0, 0.
 hero_feet(F_REL + 36, fwd_l=-0.03, fwd_r=0.03, yaw=yh(F_REL + 36), lift=(0.05, 0.0))
 hero_feet(F_REL + 50, fwd_l=-0.02, fwd_r=0.02, yaw=yh(F_REL + 50)); hero_feet(END, fwd_l=-0.02, fwd_r=0.02, yaw=yh(END))
 hold(HERO, "R", HGRIP, relH, R0, F_REL, step=2)
-for f in keyrange(R0, F_REL, 30):
+for f in keyrange(R0, F_REL, 6):
     fs(f); sh = HERO.wh("upperarm01.R"); HERO.pole("R", f, sh + rtH * 0.40 - UP * 0.35 + fwH * 0.1)
     key_fingers(HERO, "R", f, GF_H, open_extra=("finger5-",))
-for f in keyrange(R0, F_REL, 20): brace(f, lift=0.0)
+for f in keyrange(R0, F_REL, 6): brace(f, lift=0.0)
 for f in (F_REL + 14, F_REL + 40, END):
     fw_ = yaw_vec(yh(f)); hang_hand(HERO, "L", f, fw_, swing=0.04, out=0.10)
 # right forearm raised at his waist as he turns to her: she wraps it there, in the shot (it would hang out of frame)
@@ -703,6 +721,10 @@ for ch, seat, x in ((CAPT, PS_L, -0.56), (FO, PS_R, 0.56)):
         br = 1.0 * math.sin(2 * math.pi * f / 220 + x)
         sit_keys(ch, f, P, recline=-6.0, flex=6 + br, twist=0, feet_fwd=0.58, feet_w=0.12, feet=(f == 1 or f >= END - 15))
 GRIP = {"L": O["YOKE_gripLL"], "R": O["YOKE_gripLR"]}
+# the yokes bank left for the diversion (keyed BEFORE the hands are held, so the hands follow the grips)
+for f, r in ((1, 0), (S("B6", 2.6), 0), (S("B6", 3.4), -14), (S("B7", 2.0), -10), (END, 0)):
+    for t in "LR":
+        O["YOKE_wheel" + t].rotation_euler = (0, math.radians(r), 0); O["YOKE_wheel" + t].keyframe_insert("rotation_euler", frame=f)
 relC = grip_rel(CAPT, "L", 1, GRIP["L"], Vector((1, 0.15, 0)).normalized()); GF_CL = grab_fingers(CAPT, "L", 1)
 hold(CAPT, "L", GRIP["L"], relC, 1, END, step=4)
 relT = grip_rel(CAPT, "R", 1, GRIP["R"], Vector((-1, 0.15, 0)).normalized()); GF_CR = grab_fingers(CAPT, "R", 1)
@@ -712,12 +734,8 @@ for s in "LR":
     for f in (1, END):
         fs(f); sh = CAPT.wh("upperarm01." + s); sg = -1 if s == "L" else 1
         CAPT.pole(s, f, sh + Vector((sg * 0.40, 0.05, -0.45)))
-for f in (1, END):
+for f in keyrange(1, END, 12):
     key_fingers(CAPT, "L", f, GF_CL); key_fingers(CAPT, "R", f, GF_CR)
-# the yokes bank left for the diversion
-for f, r in ((1, 0), (S("B6", 2.6), 0), (S("B6", 3.4), -14), (S("B7", 2.0), -10), (END, 0)):
-    for t in "LR":
-        O["YOKE_wheel" + t].rotation_euler = (0, math.radians(r), 0); O["YOKE_wheel" + t].keyframe_insert("rotation_euler", frame=f)
 # talking on the radio: jaw flaps over B6 words, head small nods, eyes forward then to the FO
 for f in keyrange(1, END, 8):
     talk = S("B6", 0.6) <= f <= S("B6", 4.6)
@@ -969,8 +987,9 @@ key_face(HERO.rig, END, brow=0.05, jaw=0.0)
 eyes_closed(HERO.rig, F_IN2 + 38, F_IN2 + 92, ramp=10)
 blinks(HERO.rig, [F_IN2 + 18, F_IN2 + 140])
 for fc in _hmute: fc.mute = False
-log("finger fit", len(FIT_LOG), "unfixed", [(c, s_, f_, o_) for c, s_, f_, t_, o_ in FIT_LOG if any(str(x).startswith("UNFIXED") for x in o_)])
-log("finger fit low", [(c, s_, f_, t_) for c, s_, f_, t_, o_ in FIT_LOG if min(t_.values()) < 0.6])
+log("finger fit", len(FIT_LOG), "thumb_out", sum(1 for e in FIT_LOG if any(str(x).startswith("THUMB_OUT") for x in e[4])), "unfixed", [(c, s_, f_, o_) for c, s_, f_, t_, o_, *_u in FIT_LOG if any(str(x).startswith("UNFIXED") for x in o_)])
+log("finger fit low", [(c, s_, f_, t_) for c, s_, f_, t_, o_, *_u in FIT_LOG if min(t_.values()) < 0.6])
+log("finger fit unfixed detail", [(c, s_, f_, _u) for c, s_, f_, t_, o_, *_u in FIT_LOG if any(str(x).startswith("UNFIXED") for x in o_)])
 log("hero seat", [round(v, 2) for v in HP], "eyes END", [round(v, 2) for v in (fs(END), HERO.eyes())[1]])
 # ================================================================== the GRADE: imagination (myth), rewind, reality
 NG = bpy.data.node_groups["C07_Grade"]
