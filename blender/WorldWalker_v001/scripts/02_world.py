@@ -347,14 +347,15 @@ rnd = random.Random(5)
 JPLANTS = []
 for k in range(70):
     x = rnd.uniform(-9, 9); y = rnd.uniform(-9, 9)
-    if -0.9 < x < 3.6 and -7 < y < 6.5: continue      # the walking path and the camera lane stay clear
+    if -0.9 < x < 3.6 and -7 < y < 6.5: continue
+    if -2.2 < x < 5.0 and y > 2.5: continue      # the exit corridor the camera rises through      # the walking path and the camera lane stay clear
     if x * x + y * y > 85: continue
     src = rnd.choice([PALM, PL1, PL1, PL2, PL2, FERN, FERN])
     s = rnd.uniform(0.8, 1.3) * (1.0 if src is not PALM else rnd.uniform(0.9, 1.25))
     JPLANTS.append(inst(src, "Jungle_%02d" % k, "JUNGLE", x, y, rnd.uniform(0, 360), s))
-for k, (x, y) in enumerate([(-1.6, -4.0), (-1.4, 0.5), (-1.8, 3.5), (4.4, -3.0), (4.2, 1.8), (4.6, 5.5), (-1.3, -6.5)]):
+for k, (x, y) in enumerate([(-1.6, -4.0), (-1.4, 0.5), (4.4, -3.0), (4.2, 1.8), (-1.3, -6.5)]):
     JPLANTS.append(inst(PALM, "JunglePalm_%d" % k, "JUNGLE", x, y, rnd.uniform(0, 360), rnd.uniform(1.0, 1.3)))
-for k, (x, y) in enumerate([(-1.1, -2.0), (-1.2, 2.2), (-1.0, 5.0), (3.9, -1.0), (3.8, 3.6), (-1.0, -5.0)]):
+for k, (x, y) in enumerate([(-1.1, -2.0), (-1.2, 2.2), (3.9, -1.0), (-1.0, -5.0)]):
     JPLANTS.append(inst(rnd.choice([PL1, PL2]), "JungleLow_%d" % k, "JUNGLE", x, y, rnd.uniform(0, 360), rnd.uniform(0.9, 1.2)))
 # hanging vines across the path at y = -1.2 and y = 1.6: strands from a branch, each strand two halves so a chop splits it
 m_vine = mat("M_Vine", (0.10, 0.30, 0.04), rough=0.6); m_leaf = mat("M_VineLeaf", (0.10, 0.45, 0.05), rough=0.5)
@@ -430,7 +431,7 @@ def footprint_mesh(name, m_):
     return o
 FOOT = footprint_mesh("StopFootprint", m_fp)
 sc["STOP_FOOT"] = (0.11, 0.45)
-place(FOOT, "BERING", 0.11, 0.45, 0.003, 0)
+place(FOOT, "BERING", 0.11, 0.45, 0.014, 0)
 HG = imp(os.path.join(GLB, "hourglass.glb"), "Hourglass", target_dim=1.3, axis=2)
 soften(HG, rough_min=0.15)
 place(HG, "BERING", -0.75, 0.75, -0.01, 20)

@@ -115,9 +115,17 @@ log("polish done")
 far_objs = [o for o in bpy.data.objects if o.name.startswith(("Ground_", "Sea_Bering", "Sea_Caspian", "Basin"))]
 near_objs = [bpy.data.objects["HolePatch"]]
 prev_far = None
+CASP = [o for o in far_objs if o.name.startswith(("Sea_Caspian", "Basin"))]
+far_objs = [o for o in far_objs if o not in CASP]
+prev_c = None
+for f in range(1, END + 1):
+    fc = (F_rad(f) - R) > 9.0
+    if fc != prev_c:
+        for o in CASP: vis(o, f, not fc)
+        for o in near_objs: vis(o, f, fc)
+        prev_c = fc
 for f in range(1, END + 1):
     far = (F_rad(f) - R) > 35.0
     if far != prev_far:
         for o in far_objs: vis(o, f, not far)
-        for o in near_objs: vis(o, f, far)
         prev_far = far
