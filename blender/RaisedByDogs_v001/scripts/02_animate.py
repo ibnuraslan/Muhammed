@@ -225,7 +225,7 @@ DB, DBr, DF, DW = DOGS["DogBlack"], DOGS["DogBrindle"], DOGS["DogFawn"], DOGS["D
 dog_clip(DB, "Bark", 1, 120); dog_clip(DBr, "Bark", 1, 140, start_at=0.4)
 dog_path(DB, [(1, (0.22, 2.50)), (110, (0.25, 2.25)), (150, (0.50, 1.05)), (200, (0.80, 0.05)), (250, (1.45, -0.45)), (300, (1.20, -1.10)), (T1 - 1, (0.45, -0.85))])
 dog_clip(DB, "Walkl", 120, 300, speed=1.3); dog_clip(DB, "Bark", 296, T1 + 2)
-dog_path(DBr, [(1, (1.18, 2.52)), (150, (1.15, 2.20)), (200, (0.78, 0.95)), (240, (0.80, -0.30)), (300, (-0.35, -0.75)), (T1 - 1, (-1.35, -1.25))])
+dog_path(DBr, [(1, (1.18, 2.52)), (150, (1.15, 2.20)), (200, (0.78, 0.95)), (240, (0.55, 0.15)), (300, (-0.70, 0.05)), (T1 - 1, (-1.60, -0.35))])
 dog_clip(DBr, "Walkl", 140, 310, speed=1.3); dog_clip(DBr, "Bark", 306, T1 + 2)
 dog_path(DF, [(1, (-2.6, -2.4)), (200, (-2.4, -2.3)), (T1 - 1, (-1.9, -2.6))], yaw_override=lambda f: 60.0)
 dog_clip(DF, "IDdle", 1, 200); dog_clip(DF, "Bark", 196, T1 + 2, start_at=0.2)
@@ -410,9 +410,10 @@ era(WF(41), "day")
 G4 = Vector((-1.2, -2.4, 0)); Y4 = -25.0
 F4 = WF(41)
 D4 = Vector((-2.0, -2.15, 0))
-dog_path(DF, [FE["DogFawn"], (WF(40) + 60, (-2.6, -2.75)), (F4 + 24, (D4.x + 0.3, D4.y - 0.3))])
+# round 3: the fawn comes round BEHIND her (far side from the lens), through the gap between the bowls, then to its spot
+dog_path(DF, [FE["DogFawn"], (WF(40) + 44, (-0.1, -3.3)), (WF(40) + 58, (-0.25, -2.3)), (WF(40) + 76, (-0.9, -1.5)), (F4 + 24, (-1.95, -1.95))])
 dog_clip(DF, "Walkl", FE["DogFawn"][0], F4 + 28, speed=1.3)
-dog_path(DF, [(F4 + 24, (D4.x + 0.3, D4.y - 0.3)), (F4 + 50, (D4.x, D4.y)), (WF(55), (D4.x, D4.y))], yaw_override=lambda f: -10.0)
+dog_path(DF, [(F4 + 24, (-1.95, -1.95)), (F4 + 50, (D4.x, D4.y)), (WF(55), (D4.x, D4.y))], yaw_override=lambda f: -10.0)
 dog_clip(DF, "IDdle", F4 + 24, WF(43)); dog_clip(DF, "Bark", WF(43), WF(46) + 10); dog_clip(DF, "Eat", WF(48), WF(52))
 dog_clip(DF, "IDdle", WF(52), WF(55))
 F_B4D = WF(41) + 50
