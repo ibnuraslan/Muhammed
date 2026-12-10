@@ -8,7 +8,8 @@ There are no humans in the film: tools are held by machines (a micromanipulator 
 - `review/preview.mp4`: the latest moving preview (every 5th frame, 270×480, with the SFX bed). Self-QC history:
   - Preview 1: FAIL.
   - Fix round 1: FAIL.
-  - Fix round 2: one hard fault (empty frames during the B10→B11 move). It is fixed in the final preview.
+  - Fix round 2: one hard fault (empty frames during the B10→B11 move), fixed.
+  - Final preview (this file): self-QC PASS, with minor notes (B12 take-off arcs low; short transition blurs ≤ 2 preview frames).
 - **The .blend is not pushed yet.** Per the batch-3 brief, it is pushed only after a PASS and the retime to the client VO (`blender/briefs/batch3/vo/C26_VO.mp3`, not delivered yet).
 - `review/sfx_mix.wav`: the SFX bed only (48.0 s, starts at frame 1, peaks −14 dBFS, mean about −33 dB, no music). It will be re-generated against the VO timing after the retime.
 
