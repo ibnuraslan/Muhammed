@@ -35,7 +35,7 @@ for s_ in "LR":
               ("gorilla hand on his back 2", "Silverback", "IK_hand." + s_, "Silverback.mesh", ["hand." + s_], None, (["Old.body"], ["Old.male_casualsuit01"]), HUG2),
               ("his hand on gorilla 1", "Old", "IK_hand." + s_, "Old.body", ["finger", "metacarpal"], s_, (["Silverback.mesh"], []), MANH1),
               ("his hand on gorilla 2", "Old", "IK_hand." + s_, "Old.body", ["finger", "metacarpal"], s_, (["Silverback.mesh"], []), MANH2)]
-SPECS = [x for x in SPECS if x] + [("gorilla hand on his hand", "Silverback", "IK_hand.L", "Silverback.mesh", ["hand.L"], None, (["Old.body"], []), (2885, 2905, 2930))]
+SPECS = [x for x in SPECS if x] + [("gorilla hand on his hand", "Silverback", "IK_hand.L", "Silverback.mesh", ["hand.L"], None, (["Old.body"], []), (2885, 2930))]
 for label, rig, bone, src, groups, side, (skins, cloths), frames in SPECS + SPECS:     # two passes: later solves move shared limbs
     R = OB[rig]; pb = R.pose.bones[bone]
     for f in frames:
