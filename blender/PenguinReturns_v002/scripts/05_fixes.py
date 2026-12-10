@@ -213,11 +213,11 @@ SAR = O["Sardine"]
 for fc in fcurves(SAR):
     if fc.data_path in ("hide_render", "hide_viewport"):
         for k in fc.keyframe_points:
-            if abs(k.co.x - 432.0) < 0.6: k.co.x = 448.0; k.handle_left.x = 447.5; k.handle_right.x = 448.5
+            if abs(k.co.x - 432.0) < 0.6: k.co.x = 438.0; k.handle_left.x = 437.5; k.handle_right.x = 438.5
 s0 = SAR.scale.copy()
-for f, k in ((436, 1.0), (441, 0.75), (446, 0.12)):
+for f, k in ((431, 1.0), (434, 0.55), (437, 0.08)):
     SAR.scale = s0 * k; SAR.keyframe_insert("scale", frame=f)
-log("fish kept in the beak after the snap (430.7) and swallowed by 446, hidden at 448")
+log("fish snapped at 430.7, swallowed (shrinks) by 437, hidden at 438")
 # ---- penguin neck twists (head turned back over the body): damp the neck/head rotation
 def damp_rot(rig, bone, a, b, r, keep=0.35):
     pb = rig.pose.bones[bone]; vals = []
