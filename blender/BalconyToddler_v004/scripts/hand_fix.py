@@ -1,22 +1,26 @@
 """HAND FIX: fingertips INSIDE a surface by more than 0.5 mm -> move the whole hand (IK_hand) out along the
-surface normal so the deepest tip sits at 1.5 mm. Per-frame keys, smoothed (median 5) and tapered over 8
+surface normal so the deepest tip sits at 1.5 mm. With --settle, a hand whose closest tip hovers 3-8 mm off a
+surface is also moved in so that tip sits at 1.5 mm. Per-frame keys, smoothed (median 5) and tapered over 8
 frames before/after each run so the hand glides, never pops.
 blender -b film.blend --python hand_fix.py -- scan.json out.blend"""
 import bpy, sys, json
 from collections import defaultdict
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-A = sys.argv[sys.argv.index("--") + 1:]; recs = json.load(open(A[0])); OUT = A[1]
+A = sys.argv[sys.argv.index("--") + 1:]; recs = json.load(open(A[0])); OUT = A[1]; SETTLE = "--settle" in A
 sc = bpy.context.scene
 for o in bpy.data.objects:
     if o.type == 'MESH' and o.parent and o.parent.type == 'ARMATURE':
         for m in o.modifiers:
             if m.type == 'SUBSURF': m.levels = m.render_levels
-deep = defaultdict(dict)       # (char, side) -> {frame: rec}
+allmin = defaultdict(dict)     # (char, side) -> {frame: closest tip record}
 for r in recs:
-    if r["d_mm"] < -0.5:
-        k = (r["char"], r["finger"][-1]); cur = deep[k].get(r["f"])
-        if cur is None or r["d_mm"] < cur["d_mm"]: deep[k][r["f"]] = r
+    k = (r["char"], r["finger"][-1]); cur = allmin[k].get(r["f"])
+    if cur is None or r["d_mm"] < cur["d_mm"]: allmin[k][r["f"]] = r
+deep = defaultdict(dict)
+for k, d in allmin.items():
+    for f, r in d.items():
+        if r["d_mm"] < -0.5 or (SETTLE and r["d_mm"] > 3.0): deep[k][f] = r
 print("[hand] hands with penetrating tips:", {k: len(v) for k, v in deep.items()})
 delta = defaultdict(dict)
 frames = sorted({f for d in deep.values() for f in d})
