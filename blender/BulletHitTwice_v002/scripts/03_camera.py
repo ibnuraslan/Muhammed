@@ -42,7 +42,7 @@ def P(*v): return Vector(v)
 HIT = Vector(sc["HIT"])
 LOGO = Vector(sc["LOGO_PT"]); LOGO_N = Vector(sc["LOGO_N"])
 NEWS = Vector((300.0, 0.0, 0.0)); def_room = lambda *v: NEWS + Vector(v)
-NP = Vector(sc["NEWS_PAPER"]); RP = Vector(sc["READ_POS"]) - Vector((0.08, 0, 0)); BPOS = Vector(sc["BOARD_POS"]); QM = Vector(sc["QMARK"])
+NP = Vector(sc["NEWS_PAPER"]); RP = Vector(sc["READ_POS"]) - Vector((0.08, 0, 0)); _bp_shift = Vector((-0.08, 0, 0)); BPOS = Vector(sc["BOARD_POS"]) + Vector((-0.08, 0, 0)); QM = Vector(sc["QMARK"])
 SIDEX = Vector((-HD2.y, HD2.x, 0))
 R_A = SCAR_STAND - LINE * 3.4 - PERP * 2.6
 def chase2(f, back=0.16, lat=0.08, up=0.03):
@@ -125,6 +125,57 @@ for i in range(0):
         o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
 log("bark burst at", IMP)
 # ------------------------------------------------------------------ the camera: keys on the VO timeline
+# ------------------------------------------------------------------ fingers never under a surface (director's mandatory check)
+# for every frame where a finger joint or tip of a hand is > 1.5 mm under a surface, the hand's IK target moves out along the
+# surface normal to a 2.5 mm gap; the push is smoothed (max over +-5 frames, tapered) and written on the original motion
+CONTACT = [O[n] for n in ("Oak_Band", "Oak_Stump", "Crate", "Crate2", "CrateLid", "Matchbox", "Dynamite", "Strap", "NEWS_Desk", "AxeHandle", "AxeHead") if n in O]
+def finger_pts(rig, s_):
+    out = []
+    for pb in rig.pose.bones:
+        if (pb.name.startswith("finger") or pb.name.startswith("metacarpal")) and pb.name.endswith("." + s_):
+            out.append(rig.matrix_world @ pb.head); out.append(rig.matrix_world @ pb.tail)
+    return out
+def deepest(rig, s_, dg_):
+    pts = finger_pts(rig, s_); best = (0.0, None)
+    wr = rig.matrix_world @ rig.pose.bones["wrist." + s_].head
+    for o in CONTACT:
+        if o.hide_render: continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        lo = Vector([min(v[i] for v in bb) for i in range(3)]) - Vector((0.3, 0.3, 0.3)); hi = Vector([max(v[i] for v in bb) for i in range(3)]) + Vector((0.3, 0.3, 0.3))
+        if not all(lo[i] <= wr[i] <= hi[i] for i in range(3)): continue
+        ev = o.evaluated_get(dg_); inv = o.matrix_world.inverted(); M3 = o.matrix_world.to_3x3()
+        for p in pts:
+            ok, loc, nrm, _ = ev.closest_point_on_mesh(inv @ p, distance=0.08)
+            if not ok: continue
+            nw = (M3 @ nrm).normalized(); d = -(p - o.matrix_world @ loc).dot(nw)
+            if d > best[0]: best = (d, nw)
+    return best
+def clear_fingers(rig, f0, f1, label):
+    for s_ in "LR":
+        raw = {}
+        for f in range(f0, f1 + 1):
+            fs(f)
+            if rig.hide_render: continue
+            d, n = deepest(rig, s_, bpy.context.evaluated_depsgraph_get())
+            if d > 0.0015: raw[f] = n * (d + 0.0025)
+        if not raw: continue
+        sm = {}
+        for f in range(min(raw) - 6, max(raw) + 7):
+            best = None
+            for k in range(-5, 6):
+                v = raw.get(f + k)
+                if v is None: continue
+                w_ = 1.0 if abs(k) <= 1 else (1 - (abs(k) - 1) / 5.0)
+                if best is None or (v * w_).length > best.length: best = v * w_
+            if best is not None: sm[f] = best
+        pb = rig.pose.bones["IK_hand." + s_]; orig = {}
+        for f in sm: fs(f); orig[f] = pb.matrix.copy()
+        inv3 = rig.matrix_world.inverted().to_3x3()
+        for f in sorted(sm):
+            fs(f); pb.matrix = Matrix.Translation(inv3 @ sm[f]) @ orig[f]; pb.keyframe_insert("location", frame=f, group="IK_hand." + s_)
+        log("finger clear", label, s_, "frames", min(raw), "-", max(raw), "max push mm", round(max(v.length for v in raw.values()) * 1000, 1))
+clear_fingers(MAN, 1, E["BLACK"], "man")
+clear_fingers(READER, E["NEWS"], END, "reader")
 RD = lambda f: (Wh(READER, "eye.L") + Wh(READER, "eye.R")) / 2 if (fs(f) or True) else None
 SEG = [
     # b1 (VO 0.0-1.9 s): bullet time at his temple, the camera orbits from his face to his ear; the graze on "head"
