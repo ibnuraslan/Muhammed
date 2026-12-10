@@ -26,7 +26,7 @@ WORLD = O["WORLD"]; CAM = O["CAM_Film"]; SUN = O["Sun"]
 
 # ================================================================== rigs
 CTRL, HUM = {}, {}
-NAMES = ("WalkA", "WalkB", "WalkC", "WalkS", "Guard1", "Guard2")
+NAMES = ("WalkA", "WalkB", "WalkC", "WalkS", "Guard1", "Guard2", "Greeter")
 for n in NAMES:
     r = O[n]; CTRL[n] = make_human_ctrl(r); add_hand_limits(r)
     for pb in r.pose.bones: pb.rotation_mode = 'QUATERNION'
@@ -78,6 +78,40 @@ def attach_rucksack(n):
         cl = lg.constraints.new('CHILD_OF'); cl.target = r; cl.subtarget = "spine03"; cl.inverse_matrix = c.inverse_matrix.copy()
     return bp, lg
 RUCK = {}
+m_capg = mat("M_GuardCap", (0.16, 0.22, 0.10), rough=0.6); m_band = mat("M_CapBand", (0.55, 0.05, 0.04), rough=0.5); m_peak = mat("M_CapPeak", (0.04, 0.04, 0.04), rough=0.3, coat=0.6)
+def guard_cap(n):
+    r = O[n]; fs(-300)
+    for pb in r.pose.bones: pb.matrix_basis = Matrix.Identity(4)
+    upd()
+    pts = []
+    for c in r.children:
+        if c.type == 'MESH' and (c.name.endswith(".body") or "short0" in c.name.lower()):
+            dg = bpy.context.evaluated_depsgraph_get(); ev_ = c.evaluated_get(dg)
+            pts += [c.matrix_world @ v.co for v in ev_.data.vertices]
+    hd = r.data.bones["head"].head_local
+    top = max(p.z for p in pts if (p.xy - hd.xy).length < 0.13)
+    zb = top - 0.075
+    ring = [p for p in pts if abs(p.z - zb) < 0.008 and (p.xy - hd.xy).length < 0.14]
+    cx = sum(p.x for p in ring) / len(ring); cy = sum(p.y for p in ring) / len(ring)
+    rad = max((p.xy - Vector((cx, cy))).length for p in ring) + 0.006
+    parts = []
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=rad, depth=0.075, location=(cx, cy, zb + 0.0375)); cr = bpy.context.active_object
+    cr.data.materials.append(m_capg); parts.append(cr)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=rad * 1.22, depth=0.022, location=(cx, cy, zb + 0.083)); tp = bpy.context.active_object
+    tp.data.materials.append(m_capg); parts.append(tp)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=rad + 0.003, depth=0.02, location=(cx, cy, zb + 0.018)); bd = bpy.context.active_object
+    bd.data.materials.append(m_band); parts.append(bd)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=rad * 0.9, depth=0.008, location=(cx, cy - rad * 0.55, zb + 0.004)); pk = bpy.context.active_object
+    pk.scale = (1.0, 0.75, 1.0); pk.rotation_euler = (math.radians(-12), 0, 0); pk.data.materials.append(m_peak); parts.append(pk)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in parts: o.select_set(True)
+    bpy.context.view_layer.objects.active = cr; bpy.ops.object.join(); cap_ = bpy.context.active_object; cap_.name = n + ".cap"
+    bv_ = cap_.modifiers.new("b", 'BEVEL'); bv_.width = 0.004; bv_.segments = 2
+    bpy.ops.object.shade_smooth()
+    c = cap_.constraints.new('CHILD_OF'); c.target = r; c.subtarget = "head"; c.inverse_matrix = (r.matrix_world @ r.data.bones["head"].matrix_local).inverted()
+    log("cap", n, "radius", round(rad, 3), "bottom", round(zb, 3))
+    return cap_
+CAPS = {n: guard_cap(n) for n in ("Guard1", "Guard2")}
 for _n in ("Rucksack_src",):
     O[_n].hide_render = True; O[_n].hide_viewport = True
 for _n in ("MiniPine", "MiniBroad"):
@@ -353,7 +387,8 @@ for f in range(LEAD0, LEAD1 + 1, 4):
     for s in "LR": hang_hand(CB_, s, f, swing=0.0, bend=0.3, out=0.06)
 window("WalkB", BER0 - 30, LEAD1 + 2)
 vis(RUCK["WalkB"][0], BER0 - 30, True); vis(RUCK["WalkB"][0], LEAD1 + 2, False)
-for n in ("Guard1", "Guard2"): window(n, G_RUN0 - 2, LEAD1 + 2)
+for n in ("Guard1", "Guard2"):
+    window(n, G_RUN0 - 2, LEAD1 + 2); vis(CAPS[n], 0, False); vis(CAPS[n], G_RUN0 - 2, True); vis(CAPS[n], LEAD1 + 2, False)
 # the barrier boom: up (vertical) until he has passed, then it swings down behind him
 BP = O["BoomPivot"]; base = BP.matrix_basis.copy()
 BP.rotation_mode = 'XYZ'
@@ -543,6 +578,25 @@ pe = path_fn([(E_STEP, (0.0, -0.5)), (END, (0.05, 1.6))])
 HC_.walk(pe, lambda f: 180.0, E_STEP, END, stride=0.7, duty=0.62, lift=0.07, bob=0.02, lean=5.0, step=2)
 walk_arms(CC_, pe, E_STEP, END, stride=0.7, amp=0.1, step=4)
 rig_vis("WalkC", E0 - 40, True); vis(RUCK["WalkC"][0], E0 - 40, True)
+# ---- the greeter comes out of the house toward him and waves
+HG_, CG_ = HUM["Greeter"], CTRL["Greeter"]
+GW0, GW1 = E0 + 10, END - 45
+gpth = path_fn([(GW0, (0.55, 10.0)), (GW1, (0.25, 3.3))])
+HG_.walk(gpth, yaw_from_path(gpth, GW0, GW1, end_yaw=0.0), GW0, GW1, stride=0.62, duty=0.62, lift=0.06, bob=0.015, lean=3.0, step=2)
+walk_arms(CG_, gpth, GW0, GW1, stride=0.62, amp=0.09, step=4)
+for f in range(GW1, END + 1, 6):
+    stand(HG_, CG_, f, Vector((0.25, 3.3, drop(0.25, 3.3))), 0.0, flex=2.0)
+    hang_hand(CG_, "L", f, swing=0.02, bend=0.25)
+    fs(f); sh = Wh(O["Greeter"], "upperarm01.R")
+    wv = math.sin((f - GW1) / 5.0)
+    apply_pose(O["Greeter"], "R", "open_alarm", f)
+    HG_.key_hand("R", f, sh + Vector((-0.16 + 0.05 * wv, -0.10, 0.30)), Vector((0.15 * wv, 0, 1)).normalized(), Vector((0, -1, 0)),
+                 pole=sh + Vector((-0.45, 0.25, -0.15)))
+look_at(CG_, GW1, Vector((0.0, 0.5, 1.55)), blend=1.0); look_at(CG_, END, Vector((0.05, 1.4, 1.6)), blend=1.0)
+key_face(CG_.o, GW0, smile=0.4); key_face(CG_.o, GW1, smile=0.8, brow=0.4)
+look_at(CC_, END - 50, Vector((0.25, 3.3, 1.55)), blend=1.0)
+key_face(CC_.o, END - 50, smile=0.6, brow=0.3); key_face(CC_.o, END, smile=1.0, brow=0.4)
+window("Greeter", E0 - 40, END + 1)
 
 # ================================================================== blizzard, dust, ring
 SNOWCTL = O["SnowClock"]; SN = O["Blizzard"]

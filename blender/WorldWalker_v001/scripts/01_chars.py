@@ -47,26 +47,31 @@ SPEC = [  # name, age, race, hair, skin, brow, height, weight, muscle, clothes, 
     ("WalkC", 0.58, WALK_RACE, "short02/short02.mhclo", WSKIN, "eyebrow001/eyebrow001.mhclo", 0.58, 0.48, 0.6,
      ["male_casualsuit06/male_casualsuit06.mhclo", "shoes03/shoes03.mhclo"], "walkC_suit_diffuse.png"),
     ("WalkS", 0.55, WALK_RACE, "", WSKIN, "eyebrow001/eyebrow001.mhclo", 0.58, 0.48, 0.6, [], None),
-    ("Guard1", 0.40, {"caucasian": 0.9, "asian": 0.1, "african": 0.0}, "short01/short01.mhclo",
-     "young_caucasian_male/young_caucasian_male.mhmat", "eyebrow002/eyebrow002.mhclo", 0.62, 0.55, 0.65,
+    ("Guard1", 0.45, {"caucasian": 0.15, "asian": 0.05, "african": 0.8}, "short04/short04.mhclo",
+     "middleage_african_male/middleage_african_male.mhmat", "eyebrow007/eyebrow007.mhclo", 0.72, 0.72, 0.75,
      ["male_worksuit01/male_worksuit01.mhclo", "shoes03/shoes03.mhclo"], "guard_suit_diffuse.png"),
-    ("Guard2", 0.62, {"caucasian": 0.7, "asian": 0.3, "african": 0.0}, "short03/short03.mhclo",
-     "middleage_caucasian_male/middleage_caucasian_male.mhmat", "eyebrow003/eyebrow003.mhclo", 0.55, 0.62, 0.6,
+    ("Guard2", 0.78, {"caucasian": 0.1, "asian": 0.9, "african": 0.0}, "short01/short01.mhclo",
+     "middleage_asian_male/middleage_asian_male.mhmat", "eyebrow010/eyebrow010.mhclo", 0.45, 0.78, 0.5,
      ["male_worksuit01/male_worksuit01.mhclo", "shoes03/shoes03.mhclo"], "guard_suit_diffuse.png"),
+    ("Greeter", 0.55, {"caucasian": 0.6, "asian": 0.1, "african": 0.3}, "bob01/bob01.mhclo",
+     "middleage_caucasian_female/middleage_caucasian_female.mhmat", "eyebrow011/eyebrow011.mhclo", 0.45, 0.5, 0.45,
+     ["female_elegantsuit01/female_elegantsuit01.mhclo", "shoes01/shoes01.mhclo"], None),
 ]
+GENDER = {"Greeter": 0.0}
 RIGS = {}
 for nm, age, race, hair, skin, brow, ht, wt, mu, cl, tex in SPEC:
-    r, b = human(nm, 1.0, age, race, hair, skin, brow, height=ht, weight=wt, muscle=mu, clothes=cl)
-    bake_keys(b); eye_fix(r); flatten_chest(r, b)
+    r, b = human(nm, GENDER.get(nm, 1.0), age, race, hair, skin, brow, height=ht, weight=wt, muscle=mu, clothes=cl)
+    bake_keys(b); eye_fix(r)
+    if nm != "Greeter": flatten_chest(r, b)
     RIGS[nm] = (r, b, tex)
 eye_group_fix()
 HAIRC = {"WalkA": (0.20, 0.12, 0.07), "WalkB": (0.20, 0.12, 0.07), "WalkC": (0.30, 0.25, 0.21), "WalkS": (0.20, 0.12, 0.07),
-         "Guard1": (0.30, 0.20, 0.10), "Guard2": (0.08, 0.06, 0.05)}
+         "Guard1": (0.05, 0.04, 0.03), "Guard2": (0.03, 0.03, 0.03), "Greeter": (0.25, 0.14, 0.07)}
 for nm, (r, b, tex) in RIGS.items():
     for c in r.children:
         if c.type != 'MESH': continue
         nl = c.name.lower()
-        if any(k in nl for k in ("short0", "eyebrow")):
+        if any(k in nl for k in ("short0", "eyebrow", "bob0")):
             for m in c.data.materials: tint(m, HAIRC[nm])
         if "teeth" in nl:
             for m in c.data.materials: tint(m, (1.5, 1.45, 1.4))
@@ -101,7 +106,7 @@ idx2name = {vg.index: vg.name for vg in b.vertex_groups if vg.name in bone_names
 head_z = r.data.bones["head"].head_local.z
 brow_z = (r.data.bones["eye.L"].head_local.z if "eye.L" in r.data.bones else head_z + 0.08)
 SK = ("head", "jaw", "eye", "orbic", "oris", "levator", "risor", "temporal", "tongue", "neck", "wrist", "finger", "metacarpal", "special", "nose", "cheek", "lip", "ear", "mouth")
-attr = b.data.attributes.new("suit", 'FLOAT', 'POINT'); cap = b.data.attributes.new("cap", 'FLOAT', 'POINT'); pan = b.data.attributes.new("panel", 'FLOAT', 'POINT')
+attr = b.data.attributes.new("suit", 'FLOAT', 'POINT'); cap = b.data.attributes.new("cap", 'FLOAT', 'POINT'); pan = b.data.attributes.new("panel", 'FLOAT', 'POINT'); rim = b.data.attributes.new("caprim", 'FLOAT', 'POINT')
 eye_z = r.data.bones["eye.L"].head_local.z
 for v in b.data.vertices:
     bn = dom_bone(((g.group, g.weight) for g in v.groups), idx2name)
@@ -112,13 +117,14 @@ for v in b.data.vertices:
     pan.data[v.index].value = 1.0 if (bn is not None and bn.startswith(("upperarm", "lowerarm", "clavicle", "shoulder"))) else 0.0
     strap = abs(v.co.z - eye_z) < 0.013 and v.co.y > -0.02 and bn is not None and bn.startswith(("head", "temporal", "special"))
     if strap: attr.data[v.index].value = 1.0
+    rim.data[v.index].value = 1.0 if (not strap and brow_z + 0.045 < v.co.z < brow_z + 0.062 and v.co.y > -0.06 and bn is not None and bn.startswith(("head", "temporal", "special"))) else 0.0
     cap.data[v.index].value = 0.0 if strap else 1.0 if (v.co.z > brow_z + 0.045 and bn is not None and any(bn.startswith(k) for k in ("head", "temporal", "special"))) and v.co.y > -0.06 else 0.0
 for m in b.data.materials:
     nt = m.node_tree; outn = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
     src = outn.inputs["Surface"].links[0].from_socket
     neo = nt.nodes.new("ShaderNodeBsdfPrincipled"); neo.inputs["Base Color"].default_value = (0.015, 0.015, 0.02, 1)
     neo.inputs["Roughness"].default_value = 0.42; neo.inputs["Coat Weight"].default_value = 0.4
-    capb = nt.nodes.new("ShaderNodeBsdfPrincipled"); capb.inputs["Base Color"].default_value = (1.0, 0.80, 0.0, 1)
+    capb = nt.nodes.new("ShaderNodeBsdfPrincipled"); capb.inputs["Base Color"].default_value = (0.95, 0.06, 0.03, 1)
     capb.inputs["Roughness"].default_value = 0.3; capb.inputs["Coat Weight"].default_value = 0.6
     a1 = nt.nodes.new("ShaderNodeAttribute"); a1.attribute_name = "suit"; a2 = nt.nodes.new("ShaderNodeAttribute"); a2.attribute_name = "cap"
     m1 = nt.nodes.new("ShaderNodeMixShader"); m2 = nt.nodes.new("ShaderNodeMixShader")
@@ -127,7 +133,10 @@ for m in b.data.materials:
     m0 = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(a3.outputs["Fac"], m0.inputs[0]); nt.links.new(neo.outputs[0], m0.inputs[1]); nt.links.new(blu.outputs[0], m0.inputs[2])
     nt.links.new(a1.outputs["Fac"], m1.inputs[0]); nt.links.new(src, m1.inputs[1]); nt.links.new(m0.outputs[0], m1.inputs[2])
     nt.links.new(a2.outputs["Fac"], m2.inputs[0]); nt.links.new(m1.outputs[0], m2.inputs[1]); nt.links.new(capb.outputs[0], m2.inputs[2])
-    nt.links.new(m2.outputs[0], outn.inputs["Surface"])
+    a4 = nt.nodes.new("ShaderNodeAttribute"); a4.attribute_name = "caprim"
+    wht = nt.nodes.new("ShaderNodeBsdfPrincipled"); wht.inputs["Base Color"].default_value = (0.95, 0.95, 0.95, 1); wht.inputs["Roughness"].default_value = 0.3
+    m3 = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(a4.outputs["Fac"], m3.inputs[0]); nt.links.new(m2.outputs[0], m3.inputs[1]); nt.links.new(wht.outputs[0], m3.inputs[2])
+    nt.links.new(m3.outputs[0], outn.inputs["Surface"])
 print("CHARS", list(RIGS))
 for o in bpy.data.objects: print("OBJ", o.name, o.type, o.parent.name if o.parent else None)
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)

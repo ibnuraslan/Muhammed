@@ -83,7 +83,7 @@ def route_points(lift=0.03, step=0.35):
     site_start = {}
     for k, s in enumerate(ORDER):
         if k > 0:
-            prev = ORDER[k - 1]; ctrl = [pts[-1]] + [nvec(*w) * R for w in LEGS[(prev, s)]] + [L(s, 0.0, SITE_LINE[s][0], lift)]
+            prev = ORDER[k - 1]; ctrl = [pts[-1]] + [nvec(*w) * R for w in LEGS[(prev, s)]] + [L(s, 0.0, SITE_LINE[s][0] - 9.0, lift), L(s, 0.0, SITE_LINE[s][0], lift)]
             for a, b in zip(ctrl, ctrl[1:]):
                 add_gc(a, b); pts.append(Vector(b).normalized() * (R + lift) if b is not ctrl[-1] else b)
             pts.pop()

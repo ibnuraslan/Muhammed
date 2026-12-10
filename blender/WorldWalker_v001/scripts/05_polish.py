@@ -39,6 +39,7 @@ for f in range(1, END + 1, 2):
     dist = (P_ - T_).length
     cd.dof.focus_distance = max(0.1, dist); cd.dof.keyframe_insert("focus_distance", frame=f)
     cd.dof.aperture_fstop = 2.8 if dist < 1.4 else (4.0 if dist < 4.0 else 16.0)
+    if S0 - 30 <= f <= S_END: cd.dof.aperture_fstop = max(cd.dof.aperture_fstop, 8.0)   # the swimmer's face and goggles stay sharp
     cd.dof.keyframe_insert("aperture_fstop", frame=f)
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.3
 # ---- B1 slam: pebbles and grit kicked out of the impact
@@ -119,13 +120,17 @@ CASP = [o for o in far_objs if o.name.startswith(("Sea_Caspian", "Basin"))]
 SWIMSET = [bpy.data.objects[n] for n in ("SupportBoat", "Logo_Boat", "Goggle.L", "Goggle.R", "GoggleBridge")] + [bpy.data.objects["WalkS"]] + list(bpy.data.objects["WalkS"].children)
 far_objs = [o for o in far_objs if o not in CASP]
 prev_c = None
+prev_s = None
+for f in range(S0, S_END):
+    fs_ = (F_rad(f) - R) > 14.0
+    if fs_ != prev_s:
+        for o in SWIMSET: vis(o, f, not fs_)
+        prev_s = fs_
 for f in range(1, END + 1):
-    fc = (F_rad(f) - R) > 9.0
+    fc = (F_rad(f) - R) > 40.0
     if fc != prev_c:
         for o in CASP: vis(o, f, not fc)
         for o in near_objs: vis(o, f, fc)
-        if fc and S0 < f < S_END:
-            for o in SWIMSET: vis(o, f, False)
         prev_c = fc
 for f in range(1, END + 1):
     far = (F_rad(f) - R) > 35.0

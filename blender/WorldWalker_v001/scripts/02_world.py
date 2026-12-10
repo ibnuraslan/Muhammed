@@ -133,7 +133,7 @@ P(HP_, C_PLANET)
 
 # a thin cloud shell would block the low shots: instead a few soft cloud puffs float high over open ocean (wide views only)
 m_cloud = mat("M_Cloud", (1, 1, 1), rough=1.0); m_cloud.node_tree.nodes["Principled BSDF"].inputs["Subsurface Weight"].default_value = 0.0
-for k, (la, lo) in enumerate([(-30, -120), (-20, -30), (10, -40), (30, -45), (0, -140), (35, 165), (-40, 80), (20, 80), (-5, 60),
+for k, (la, lo) in enumerate([] and [(-30, -120), (-20, -30), (10, -40), (30, -45), (0, -140), (35, 165), (-40, 80), (20, 80), (-5, 60),
                               (50, -30), (-55, -20), (5, 170), (25, -150), (-15, 120)]):
     pts = []
     bm = bmesh.new()
@@ -355,7 +355,7 @@ for k in range(70):
     JPLANTS.append(inst(src, "Jungle_%02d" % k, "JUNGLE", x, y, rnd.uniform(0, 360), s))
 for k, (x, y) in enumerate([(-1.6, -4.0), (-1.4, 0.5), (4.4, -3.0), (4.2, 1.8), (-1.3, -6.5)]):
     JPLANTS.append(inst(PALM, "JunglePalm_%d" % k, "JUNGLE", x, y, rnd.uniform(0, 360), rnd.uniform(1.0, 1.3)))
-for k, (x, y) in enumerate([(-1.1, -2.0), (-1.2, 2.2), (3.9, -1.0), (-1.0, -5.0)]):
+for k, (x, y) in enumerate([(-1.1, -2.0), (3.9, -1.0), (-1.0, -5.0)]):
     JPLANTS.append(inst(rnd.choice([PL1, PL2]), "JungleLow_%d" % k, "JUNGLE", x, y, rnd.uniform(0, 360), rnd.uniform(0.9, 1.2)))
 # hanging vines across the path at y = -1.2 and y = 1.6: strands from a branch, each strand two halves so a chop splits it
 m_vine = mat("M_Vine", (0.10, 0.30, 0.04), rough=0.6); m_leaf = mat("M_VineLeaf", (0.10, 0.45, 0.05), rough=0.5)
@@ -450,6 +450,9 @@ HOUSE = imp(os.path.join(GLB, "house.glb"), "Home", target_dim=3.6, axis=2,
 soften(HOUSE, rough_min=0.4)
 sc["HOME_XY"] = HOME_XY
 place(HOUSE, "EUROPE", HOME_XY[0], HOME_XY[1] + 1.6, -0.05, 180)
+for k_, (hx, hy, hyaw, hs) in enumerate(((-5.2, 11.6, 205, 0.9), (6.0, 11.0, 150, 0.85))):
+    h2 = HOUSE.copy(); h2.name = "Village_%d" % k_; sc.collection.objects.link(h2); h2.parent = None
+    h2.matrix_world = frame_at("EUROPE", hx, hy, -0.05, hyaw) @ Matrix.Scale(hs, 4); P(h2)
 TREE = PALM  # placeholder source for broadleaf trees is built below
 m_trunk = mat("M_Trunk", (0.30, 0.18, 0.08), rough=0.8); m_crown = mat("M_Crown", (0.10, 0.45, 0.05), rough=0.6)
 def broadleaf(name, h):
