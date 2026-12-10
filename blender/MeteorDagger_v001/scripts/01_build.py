@@ -467,15 +467,21 @@ ymin_ = min(v.co.y for v in bm.verts)
 # no cut (a cut left see-through holes): the polished, etched window is the material on the faces of the -Y side nearest the surface
 METEOR.data.materials.append(M_WIDMAN); wi_ = len(METEOR.data.materials) - 1
 # grind a small flat window: the verts that stick out furthest on -Y are pushed back onto one plane (no holes)
-ext_y = max(v.co.y for v in bm.verts) - ymin_; d_ = 0.035 * ext_y
-for v in bm.verts:
-    if v.co.y < ymin_ + d_: v.co.y = ymin_ + d_
-win_f = [f_ for f_ in bm.faces if all(v.co.y <= ymin_ + d_ + 1e-6 for v in f_.verts)]
+# a small round window: a disc (radius 12% of the rock's width) around the outermost -Y point, ground flat
+ext_y = max(v.co.y for v in bm.verts) - ymin_
+xs_ = [v.co.x for v in bm.verts]; zs_ = [v.co.z for v in bm.verts]
+wr_ = 0.12 * min(max(xs_) - min(xs_), max(zs_) - min(zs_))
+v0_ = min(bm.verts, key=lambda v: v.co.y); cx_, cz_ = v0_.co.x, v0_.co.z
+def _dd(v): return math.hypot(v.co.x - cx_, v.co.z - cz_)
+disc_ = [v for v in bm.verts if _dd(v) < wr_ and v.co.y < ymin_ + 0.5 * ext_y]
+py_ = sorted(v.co.y for v in disc_)[len(disc_) // 2]          # median depth: the ground plane
+for v in disc_: v.co.y = py_
+win_f = [f_ for f_ in bm.faces if all(_dd(v) < wr_ and abs(v.co.y - py_) < 1e-6 for v in f_.verts)]
 for f_ in win_f: f_.material_index = wi_; f_.smooth = False
 if win_f:
     c_ = sum((f_.calc_center_median() for f_ in win_f), Vector()) / len(win_f); METEOR["window"] = list(c_)
     METEOR["win_r"] = max((v.co - c_).length for f_ in win_f for v in f_.verts)
-    print("METEOR window r", METEOR["win_r"], "ext_y", ext_y)
+    print("METEOR window r", METEOR["win_r"], "faces", len(win_f), "ext_y", ext_y)
     print("METEOR window faces", len(win_f), "centre", tuple(round(x, 3) for x in c_))
 bm.to_mesh(METEOR.data); bm.free()
 EARTH = bpy.data.objects.new("S_Earth", bpy.data.meshes.new("Earth")); col(S).objects.link(EARTH)
