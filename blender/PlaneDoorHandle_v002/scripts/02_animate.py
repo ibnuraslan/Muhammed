@@ -985,7 +985,13 @@ def seg_G(f):
     t = t.lerp(M @ (GEAR_L + Vector((0, -2.0, 2.2))), smooth((f - F_TD) / 14.0))
     return Mg @ gl(f), t, gln(f)
 def seg_P2(f): M = plane_M(f); return M @ pl2(f), M @ pt2(f), pn2(f)
-def blend(a, b, w): return a[0].lerp(b[0], w), a[1].lerp(b[1], w), a[2] + (b[2] - a[2]) * w
+def blend(a, b, w):
+    """position lerp; the aim turns by angle (slerp of the view direction), so a whip never jumps through the lens"""
+    p = a[0].lerp(b[0], w)
+    da = (a[1] - a[0]); db = (b[1] - b[0]); ra = max(da.length, 1e-6); rb = max(db.length, 1e-6)
+    qa_ = da.normalized().to_track_quat('-Z', 'Z'); qb_ = db.normalized().to_track_quat('-Z', 'Z')
+    d = qa_.slerp(qb_, w) @ Vector((0, 0, -1))
+    return p, p + d * (ra + (rb - ra) * w), a[2] + (b[2] - a[2]) * w
 POS = {}; TGT = {}; LENS = {}
 for f in range(1, END + 1):
     if f <= F_OUT + 10:
@@ -993,8 +999,10 @@ for f in range(1, END + 1):
     elif f <= EXTK[-1][0]:
         p, t, n = seg_P1(f)
     elif f < G0:                                                    # whip round from ahead of the nose onto the runway frame
-        w_ = smooth((f - EXTK[-1][0]) / float(G0 - EXTK[-1][0])); p, t, n = blend(seg_P1(min(f, EXTK[-1][0])), seg_G(G0), w_)
-        Mg = ground_M(f); p = p.lerp(Mg @ gl(G0), w_)
+        w_ = smooth((f - EXTK[-1][0]) / float(G0 - EXTK[-1][0]))
+        a_ = seg_P1(EXTK[-1][0]); b_ = seg_G(f)                     # both ends evaluated at this frame's world
+        M1 = plane_M(f); a_ = (M1 @ el(EXTK[-1][0]), M1 @ etg(EXTK[-1][0]), a_[2]); b_ = (ground_M(f) @ gl(G0), b_[1], b_[2])
+        p, t, n = blend(a_, b_, w_)
     elif f <= G1:
         p, t, n = seg_G(f)
     elif f < EXTP2[0][0]:                                           # chase the cabin window
