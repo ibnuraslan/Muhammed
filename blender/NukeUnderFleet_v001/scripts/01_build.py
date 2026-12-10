@@ -220,9 +220,9 @@ def water_mat():
     cr = N.new("ShaderNodeValToRGB"); E = cr.color_ramp.elements
     E[0].position = 0.0; E[0].color = (0.002, 0.07, 0.26, 1)
     E[1].position = 0.30; E[1].color = (0.004, 0.12, 0.33, 1)
-    e = E.new(0.42); e.color = (0.03, 0.55, 0.62, 1)
-    e = E.new(0.50); e.color = (0.10, 0.75, 0.72, 1)
-    e = E.new(0.77); e.color = (0.06, 0.62, 0.68, 1)
+    e = E.new(0.42); e.color = (0.02, 0.38, 0.50, 1)
+    e = E.new(0.50); e.color = (0.05, 0.50, 0.58, 1)
+    e = E.new(0.77); e.color = (0.03, 0.40, 0.52, 1)
     e = E.new(0.92); e.color = (0.004, 0.10, 0.30, 1)   # past the reef (r > 4.6 km): open ocean, deep blue to the horizon
     mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.0; mr.inputs["From Max"].default_value = 6000.0
     L.new(vl.outputs["Value"], mr.inputs["Value"]); L.new(mr.outputs[0], cr.inputs[0])
@@ -255,7 +255,7 @@ def water_mat():
     # foam: white churn near GZ after the blast (radius FOAM_R, keyed), plus ring-wave crests via the slick ring
     fo = N.new("ShaderNodeValue"); fo.name = "FOAM_R"; fo.outputs[0].default_value = 0.0
     fdist = N.new("ShaderNodeMath"); fdist.operation = 'DIVIDE'; L.new(vl.outputs["Value"], fdist.inputs[0]); L.new(fo.outputs[0], fdist.inputs[1])
-    fnz = N.new("ShaderNodeTexNoise"); fnz.inputs["Scale"].default_value = 0.08; fnz.inputs["Detail"].default_value = 4; L.new(tc.outputs["Object"], fnz.inputs["Vector"])
+    fnz = N.new("ShaderNodeTexNoise"); fnz.inputs["Scale"].default_value = 0.3; fnz.inputs["Detail"].default_value = 6; L.new(tc.outputs["Object"], fnz.inputs["Vector"])
     fadd = N.new("ShaderNodeMath"); fadd.operation = 'ADD'; L.new(fdist.outputs[0], fadd.inputs[0]); L.new(fnz.outputs["Fac"], fadd.inputs[1])
     fstep = N.new("ShaderNodeMapRange"); fstep.inputs["From Min"].default_value = 1.2; fstep.inputs["From Max"].default_value = 1.0
     L.new(fadd.outputs[0], fstep.inputs["Value"])
@@ -722,7 +722,7 @@ WAKE.parent = WB; WAKE.matrix_parent_inverse = Matrix.Identity(4)
 # ================================================================== FX meshes (keyed in stage B)
 M_SPRAY = bpy.data.materials.new("M_Spray"); M_SPRAY.use_nodes = True
 def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, name_green="SPRAY_GREEN", low=(0.62, 0.70, 0.76),
-              under=(0.50, 0.50, 0.55), under_amt=0.5, soft=True, hrange=260.0):
+              under=(0.50, 0.50, 0.55), under_amt=0.5, soft=True, hrange=260.0, soft_lo=0.05, soft_hi=0.95):
     nt, out = nodes_clear(m); N, L = nt.nodes, nt.links
     df = N.new("ShaderNodeBsdfDiffuse"); df.inputs["Color"].default_value = (*col, 1)
     tl = N.new("ShaderNodeBsdfTranslucent"); tl.inputs["Color"].default_value = (*col, 1)
@@ -750,7 +750,7 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     a1 = N.new("ShaderNodeMixShader"); a1.inputs[0].default_value = 0.25; L.new(df.outputs[0], a1.inputs[1]); L.new(tl.outputs[0], a1.inputs[2])
     a2 = N.new("ShaderNodeAddShader"); L.new(a1.outputs[0], a2.inputs[0]); L.new(em.outputs[0], a2.inputs[1])
     lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
-    sr = N.new("ShaderNodeMapRange"); sr.inputs["From Min"].default_value = 0.05 if soft else 5.0; sr.inputs["From Max"].default_value = 0.95 if soft else 6.0
+    sr = N.new("ShaderNodeMapRange"); sr.inputs["From Min"].default_value = soft_lo if soft else 5.0; sr.inputs["From Max"].default_value = soft_hi if soft else 6.0
     sr.inputs["To Min"].default_value = 0.0; sr.inputs["To Max"].default_value = 1.0; L.new(lw.outputs["Facing"], sr.inputs["Value"])
     if soft:     # wispy edges: noise breaks up each puff's silhouette so neighbouring puffs blend
         wnz = N.new("ShaderNodeTexNoise"); wnz.inputs["Scale"].default_value = 0.15; wnz.inputs["Detail"].default_value = 6
@@ -764,7 +764,8 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
 cloud_mat(M_SPRAY, low=(0.36, 0.32, 0.28), hrange=520.0, under=(0.40, 0.37, 0.34), under_amt=0.55, soft=False)
 M_CAPMAT = cloud_mat(bpy.data.materials.new("M_CapCloud"), col=(0.97, 0.95, 0.93), shadow=(0.55, 0.5, 0.55), emit=0.3, low=(0.90, 0.88, 0.86),
                      under=(0.42, 0.36, 0.33), under_amt=0.85, soft=False)
-M_SURGE = cloud_mat(bpy.data.materials.new("M_Surge"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3)
+M_SURGE = cloud_mat(bpy.data.materials.new("M_Surge"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3, soft_lo=0.62, soft_hi=1.0)
+M_SURGEP = cloud_mat(bpy.data.materials.new("M_SurgePuff"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3, soft=False)
 M_DOME = cloud_mat(bpy.data.materials.new("M_Dome"), col=(0.92, 0.96, 0.98), shadow=(0.45, 0.62, 0.70), emit=0.25, name_green="DOME_GREEN", soft=False)
 M_GLOW = mat("M_FlashCore", (1, 1, 1), emit=((0.85, 0.97, 1.0), 40.0)); add_fog(M_GLOW)
 
@@ -847,9 +848,9 @@ def gn_cloud(name, kind, m, count, seed):
         size = M('MULTIPLY', CR, M('ADD', 0.065, M('MULTIPLY', M('POWER', u4, 2.0), 0.14)))
     elif kind == 'surge':
         sl, ss = oinfo(FX_SURGE); SR, SH = ss.outputs["X"], ss.outputs["Z"]
-        rr = M('MULTIPLY', SR, M('ADD', 0.78, M('MULTIPLY', M('POWER', u3, 0.6), 0.27)))
+        rr = M('MULTIPLY', SR, M('ADD', 0.80, M('MULTIPLY', M('POWER', u3, 0.8), 0.16)))       # along the crest of the surge body
         x = M('MULTIPLY', M('COSINE', ang), rr); y = M('MULTIPLY', M('SINE', ang), rr)
-        z = M('MULTIPLY', SH, M('MULTIPLY', u2, 0.55))
+        z = M('MULTIPLY', SH, M('ADD', 0.9, M('MULTIPLY', u2, 0.8)))
         size = M('MULTIPLY', SH, M('ADD', 0.15, M('MULTIPLY', M('POWER', u4, 2.0), 0.30)))
     elif kind == 'fall':
         cl, cs = oinfo(FX_CAP); CZ, CR = cl.outputs["Z"], cs.outputs["X"]
@@ -899,7 +900,7 @@ def gn_cloud(name, kind, m, count, seed):
     return o
 COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 8500, 11)
 CAP = gn_cloud("FX_CapCloud", 'cap', M_CAPMAT, 4000, 21)
-SURGE = gn_cloud("FX_SurgeCloud", 'surge', M_SURGE, 5000, 31)
+SURGE = gn_cloud("FX_SurgeCloud", 'surge', M_SURGEP, 3000, 31)
 def gn_surge_body():
     g = bpy.data.node_groups.new("GN_SurgeBody", 'GeometryNodeTree')
     g.interface.new_socket("Geometry", in_out='INPUT', socket_type='NodeSocketGeometry')

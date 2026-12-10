@@ -31,15 +31,15 @@ CAMK = [
     (B[3] + 136, lambda: P(-300.0, -40.0, 8.0), lambda: P(0.0, 0.0, 8.0),    85),
     # B5: the dome lifts LSM-60 (slow orbit), the column bursts, LSM-60 is torn apart; pull far back and up
     (B[4],     lambda: P(-300.0, -30.0, 12.0), lambda: P(0.0, 0.0, lsm_h(B[4]) - 10.0), 40),
-    (B[4] + 60, lambda: P(-320.0, 30.0, lsm_h(B[4] + 60) * 0.8), lambda: P(0.0, 0.0, lsm_h(B[4] + 60) - 40.0), 50),
-    (B[4] + 116, lambda: P(-340.0, 80.0, lsm_h(B[4] + 116) * 0.85), lambda: P(0.0, 0.0, lsm_h(B[4] + 116) - 30.0), 60),
-    (LSMW - 20, lambda: P(-360.0, 65.0, lsm_h(LSMW - 20) * 0.9), lambda: P(0.0, 0.0, lsm_h(LSMW - 20) - 25.0), 62),
+    (B[4] + 60, lambda: P(-320.0, 30.0, lsm_h(B[4] + 60) * 0.8), lambda: P(0.0, 0.0, lsm_h(B[4] + 60) + 12.0), 45),
+    (B[4] + 116, lambda: P(-340.0, 80.0, lsm_h(B[4] + 116) * 0.85), lambda: P(0.0, 0.0, lsm_h(B[4] + 116) + 14.0), 50),
+    (LSMW - 20, lambda: P(-360.0, 65.0, lsm_h(LSMW - 20) * 0.9), lambda: P(0.0, 0.0, lsm_h(LSMW - 20) + 10.0), 52),
     (LSMW + 40, lambda: P(-450.0, 100.0, 200.0), lambda: P(-60.0, 0.0, 220.0), 34),
     (PULV - 54, lambda: P(-820.0, 300.0, 70.0), lambda: P(0.0, 0.0, 260.0),   24),
     (B[5],     lambda: P(-900.0, 1000.0, 220.0), lambda: P(0.0, 0.0, 520.0),  24),
     # B6: from the north, the destroyer rolling and going under, the column behind it (no ship between, surge not yet out)
     (B[5] + 81, lambda: P(-300.0, 750.0, 120.0), lambda: P(-170.0, 195.0, 15.0), 35),
-    (B[6],     lambda: P(-190.0, 520.0, 28.0), lambda: P(-170.0, 195.0, 5.0),   85),
+    (B[6],     lambda: P(-200.0, 600.0, 36.0), lambda: P(-170.0, 195.0, 8.0),   50),
     # B7: rising above the low base surge as it rolls out over the carrier; wide over the survivors
     (B[6] + 91, lambda: P(-350.0, 700.0, 160.0), lambda: P(-560.0, 330.0, 10.0), 35),
     (B[6] + 181, lambda: P(-470.0, 560.0, 110.0), lambda: P(-600.0, 330.0, 10.0), 45),
@@ -50,6 +50,7 @@ CAMK = [
     (B[7] + 176, lambda: P(-430.0, 270.0, 45.0), lambda: P(-600.0, 345.0, 5.0), 35),
     (B[8],     lambda: P(-380.0, 180.0, 60.0), lambda: P(-560.0, 330.0, 5.0),  32),
     (B[8] + 45, lambda: P(-330.0, 150.0, 62.0), lambda: P(-560.0, 320.0, 5.0), 32),
+    (B[8] + 65, lambda: P(-260.0, 120.0, 58.0), lambda: P(230.0, 150.0, 8.0), 34),
     (B[8] + 85, lambda: P(-190.0, 90.0, 50.0), lambda: P(10.0, -6.0, 0.0),  36),
     (ERASE - 20, lambda: P(-40.0, 22.0, 26.0), lambda: P(18.0, -10.0, 0.0),  40),
     (END,      lambda: P(-30.0, 16.0, 24.0),   lambda: P(40.0, -24.0, 10.0),  32),

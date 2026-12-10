@@ -272,15 +272,15 @@ for f, v in RINGK:
     O["FX_Ring"].location = v; O["FX_Ring"].keyframe_insert("location", frame=f)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], 1, False)
-vis(O["FX_ColumnCloud"], DET + 50, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[6] - 30, False)       # the surge is the continuous mist ring only (no ball puffs)
-vis(O["FX_SurgeBody"], 1, False); vis(O["FX_SurgeBody"], B[6] - 30, True); vis(O["FX_SurgeBody"], B[7] + 62, False)
+vis(O["FX_ColumnCloud"], DET + 50, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[6] - 30, True)       # opaque crest puffs break the surge body's silhouette
+vis(O["FX_SurgeBody"], 1, False); vis(O["FX_SurgeBody"], B[6] - 30, True); vis(O["FX_SurgeBody"], B[7] + 62, False); vis(O["FX_SurgeCloud"], B[7] + 62, False)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], B[7] + 194, False)
 vis(O["FX_FallSpray"], 1, False); vis(O["FX_FallSpray"], PULV, True); vis(O["FX_FallSpray"], B[7] + 194, False)
 vis(O["FX_ColumnShell"], 1, False); vis(O["FX_ColumnShell"], DET + 50, True); vis(O["FX_ColumnShell"], B[7] + 194, False)
 vis(O["FX_CapShell"], 1, False); vis(O["FX_CapShell"], PULV - 40, True); vis(O["FX_CapShell"], B[7] + 194, False)        # fully dissipated (every puff has shrunk to nothing) before it is hidden
 # the clouds thin out over the aftermath (a slow fade on the cloud materials, never a pop)
-for mn in ("M_Spray", "M_CapCloud", "M_Surge"):
+for mn in ("M_Spray", "M_CapCloud", "M_Surge", "M_SurgePuff"):
     m = bpy.data.materials[mn]; nt = m.node_tree; out = nt.nodes["Material Output"]
     src = out.inputs["Surface"].links[0].from_socket
     node_val(m, "SPRAY_GREEN", [(1, 0.0), (B[6] + 20, 0.0), (RAD, 0.8), (DESTR, 0.7)], sock=0)
