@@ -1,14 +1,15 @@
 # SpiderBiteShot_v001: C19 "How They Filmed The Spider Bite" (batch 3)
 
-**Status: synced to the client's C19 VO, packaged and render-checked; awaiting the director's review.**
+**Status: READY. The director signed off on commit e010e5d (`SpiderBiteShot_v001_60fps.blend`, md5 3fd2d40c…), after watching it at 2 and 3 fps.**
 
-- No `.blend` is pushed yet. Per BATCH3_BRIEF it goes up only after a PASS and after it has been retimed to the client's C19 voiceover, which has not arrived yet.
-- The film is blocked at 2.4 words/s from 0.3 s. It runs frames 1–2749 at 60 fps (45.8 s), 1080×1920, Cycles, one continuous camera.
-- `beats.json` holds the beat frames.
+- **Delivered file:** `SpiderBiteShot_v001_60fps.blend`, 81 MB, everything packed.
+- **Timing:** synced to the client's C19 VO (`SpiderBiteShot_v001_VO.mp3`, packed). Frames 1–2083 at 60 fps (34.7 s), 1080×1920, Cycles, one continuous camera.
+- **Beats:** `beats.json` holds the beat frames on the VO timeline. The old blocking frames are kept under `frame_blocking`.
+- **Render settings and test frames:** `SETTINGS.md`. The render check is below.
 
 ## Review files
-- `review/preview.mp4`: every 5th frame, 270×480, with the SFX bed (no VO yet). Rendered from the exact current build. I checked it with the targeted frame sheets after the round-3 fixes; the page-by-page watch was on the previous build.
-- `review/pages/p01–p11.jpg`: the contact pages, 50 preview frames each, with frame numbers burned in.
+- `review/preview.mp4`: every 5th frame, 270×480, with the VO and SFX mixed. Rendered from the packed file; the director watched it before signing off.
+- `review/pages/p01–p09.jpg`: the contact pages, 50 preview frames each, with frame numbers burned in.
 - `review/hands_fullres_f330_f1290_f1540_f2470.jpg`: full-resolution 1080×1920 renders of the hand moments:
   - f330: the brush tip on the abdomen
   - f1290: his fist grip on the brush, with the spider on the ferrule
