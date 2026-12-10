@@ -113,7 +113,13 @@ CAMK = [
     (B[7] + 175, lambda: OTS(CARRIER, back=4.4, side=0.6)[0], lambda: OTS(CARRIER, back=4.4, side=0.6)[1], 36),
     # "Instead, the ship closest to the bomb was practically erased": over their shoulders on a long lens, the ripples and the
     # "60" going under at ground zero; then round to their faces and in, ending on them
-    (B[8] + 40, lambda: OTS(RIPPLES, back=14.0, side=0.5, up=1.3)[0], lambda: OTS(RIPPLES, back=14.0, side=0.5, up=1.3)[1], 110),
+    # v003: round to their faces for the carrier going over, then back over their shoulders for the "60"
+    (B[7] + 198, lambda: BP(-1.0, 5.0, 2.0), lambda: faces_of(B[7] + 198), 40),
+    (B[7] + 214, lambda: BP(4.0, 2.6, 1.6), lambda: faces_of(B[7] + 214), 58),
+    (B[7] + 232, lambda: BP(3.9, 2.5, 1.6), lambda: faces_of(B[7] + 232), 60),
+    (B[7] + 240, lambda: BP(-1.0, 5.0, 2.0), lambda: faces_of(B[7] + 240), 40),
+    (B[7] + 262, lambda: OTS(RIPPLES, back=4.6, side=0.5, up=1.3)[0], lambda: OTS(RIPPLES, back=4.6, side=0.5, up=1.3)[1], 34),
+    (B[8] + 100, lambda: OTS(RIPPLES, back=14.0, side=0.5, up=1.3)[0], lambda: OTS(RIPPLES, back=14.0, side=0.5, up=1.3)[1], 110),
     (FE - 4,   lambda: OTS(RIPPLES, back=13.6, side=0.5, up=1.3)[0], lambda: OTS(RIPPLES, back=13.6, side=0.5, up=1.3)[1], 118),
     (FE + 8,   lambda: BP(-4.0, 5.0, 2.2), lambda: faces_of(FE + 8), 40),
     (FE + 24,  lambda: BP(4.5, 3.0, 1.7), lambda: faces_of(FE + 24), 48),

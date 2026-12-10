@@ -457,6 +457,12 @@ RINGK = [(1, (0.0, 0.0, 10.0)), (DET + 30, (0.0, 0.0, 10.0)), (PULV, (380.0, 14.
          (B[6], (820.0, 6.0, 30.0)), (B[6] + 240, (1500.0, 3.0, 34.0)), (B[7], (2400.0, 0.0, 34.0))]
 for f, v in RINGK:
     O["FX_Ring"].location = v; O["FX_Ring"].keyframe_insert("location", frame=f)
+# v003: the ring's height fades out before it reaches the far-stop whaleboat (r ~1150 m, ~B6+160); at full height (~4 m) it
+# rolled over the boat and the hull vanished under the sea surface for ~20 frames. Radius/width keys are unchanged.
+for f, _ in RINGK:
+    O["FX_Ring"].keyframe_delete("location", index=1, frame=f)
+for f, a_ in [(1, 0.0), (DET + 30, 0.0), (PULV, 14.0), (B[5], 11.0), (B[6], 6.0), (B[6] + 100, 0.3), (B[6] + 240, 0.0), (B[7], 0.0)]:
+    O["FX_Ring"].location.y = a_; O["FX_Ring"].keyframe_insert("location", index=1, frame=f)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], 1, False)
 vis(O["FX_ColumnCloud"], DET + 50, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[6] - 30, False)       # the surge is the continuous mist bank only (crest puffs read as beads)
