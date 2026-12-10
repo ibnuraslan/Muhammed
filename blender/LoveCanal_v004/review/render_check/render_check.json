@@ -1,0 +1,44 @@
+[
+ {
+  "frame": 1,
+  "seconds": 54.3,
+  "mean": 0.509,
+  "std": 0.139,
+  "pink": 0.0
+ },
+ {
+  "frame": 376,
+  "seconds": 102.2,
+  "mean": 0.717,
+  "std": 0.13,
+  "pink": 0.0
+ },
+ {
+  "frame": 983,
+  "seconds": 40.7,
+  "mean": 0.505,
+  "std": 0.121,
+  "pink": 0.0
+ },
+ {
+  "frame": 1430,
+  "seconds": 75.1,
+  "mean": 0.534,
+  "std": 0.157,
+  "pink": 0.0
+ },
+ {
+  "frame": 1875,
+  "seconds": 71.0,
+  "mean": 0.516,
+  "std": 0.195,
+  "pink": 0.0
+ },
+ {
+  "frame": 1966,
+  "seconds": 67.0,
+  "mean": 0.53,
+  "std": 0.198,
+  "pink": 0.0
+ }
+]

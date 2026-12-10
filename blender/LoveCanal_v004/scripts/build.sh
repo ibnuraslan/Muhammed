@@ -17,3 +17,6 @@ $B -b LoveCanal_v004_60fps.blend -P scripts/person_check.py -- review/person_che
 $B -b LoveCanal_v004_60fps.blend -P ../pipeline/preview.py -- review/preview 5                         # moving preview
 bash ../pipeline/watch_pages.sh review/preview 5 LoveCanal_v004_VO.mp3
 $B --factory-startup -b LoveCanal_v004_60fps.blend -P scripts/render_check.py -- review/render_check 1,983,1966
+# Notes for the delivered package: after the full fix pass, S9 (Worker R 925-991) was restored from b3_people with
+# restore_range.py and re-fixed with "keep_contact"; a final targeted pass ran on the remaining on-screen faults
+# (bike grips with keep_contact, the rest without) before 15_render_opt.py.
