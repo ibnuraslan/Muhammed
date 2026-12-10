@@ -85,7 +85,7 @@ for f, fl in ((1, 12), (40, 10), (150, 8), (210, 16), (330, 12), (400, 18), (470
 GAVEL = O["Gavel"]; BLOCK = O["SoundBlock"]
 DESK_Z = 1.225
 G_YAW = 55.0                                                    # handle turned toward his right hand: the gavel reads as a T from the front
-G_HEAD = Vector((X0 - 0.36, 1.25, DESK_Z + 0.035 + 0.066))
+G_HEAD = Vector((X0 - 0.25, 1.42, DESK_Z + 0.035 + 0.066))   # within an elbow-bent reach of his right shoulder
 G_REST = G_HEAD + Matrix.Rotation(math.radians(G_YAW), 3, 'Z') @ Vector((0, 0.20, 0))
 R_BASE = Matrix.Rotation(math.radians(-90), 4, 'Y')
 def gavel_M(lift, ang):
@@ -172,7 +172,7 @@ hands_on_knees(POINT0 - 15)
 for f, u in ((POINT0 + 15, 1.0), (POINT1 - 10, 1.0)):
     fs(f)
     sh = Wh(PRIS, "upperarm01.R"); tgt = card_c("THU")
-    d = (tgt - sh).normalized(); Wp = sh + d * 0.50 + Vector((0, 0, -0.02))
+    d = (tgt - sh).normalized(); Wp = sh + d * 0.40 + Vector((0, 0, -0.07))     # shorter reach: the elbow stays bent
     apply_pose(PRIS, "R", "point", f)
     HP.key_hand("R", f, Wp, d, Vector((0, 0, -1)), pole=sh + Vector((0.0, 0.35, -0.35)))
 hands_on_knees(POINT1 + 15)
@@ -225,8 +225,8 @@ for f in (RECL1 + 10, 2640, 2719, 2800, 2838):
     hands_relaxed_recline(f)
 for f in (RECL1, 2640, 2719, 2800):
     look_at(PC, f, Vector((0.2, -1.5, 1.6)), limit=(40, 30), blend=0.7, base=(0, -8))
-key_face(PRIS, RECL1, smile=0.8, squint=0.35); key_face(PRIS, 2719, smile=0.9, squint=0.4); key_face(PRIS, 2840, smile=0.7, squint=0.3)
-eyes_closed(PRIS, 2600, 2690, ramp=10)
+key_face(PRIS, RECL1, smile=0.45, squint=0.1); key_face(PRIS, 2719, smile=0.5, squint=0.15); key_face(PRIS, 2840, smile=0.4, squint=0.1)
+eyes_closed(PRIS, 2610, 2660, ramp=10)
 
 # ---- beat 10 (2844-3044): the door bangs; he jerks upright; the guards grab his arms and haul him up
 BANG = wf("entered") - 22           # door starts at ~2847

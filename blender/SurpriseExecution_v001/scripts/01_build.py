@@ -370,7 +370,7 @@ for dx in (-0.22, 0.22):
 JUDGE_SEAT_Z = 0.96
 # gavel + sound block on the desk (judge's right = -X), nameplate with the logo at the desk front edge (+X side)
 DESK_Z = 1.225
-BLOCK = K(cyl("SoundBlock", 0.075, 0.035, (X0 - 0.36, 1.25, DESK_Z + 0.0175), walnut, verts=48, bevel=0.006))
+BLOCK = K(cyl("SoundBlock", 0.075, 0.035, (X0 - 0.25, 1.42, DESK_Z + 0.0175), walnut, verts=48, bevel=0.006))
 # gavel: head along local X, handle along local +Y; origin at the handle grip point
 gh = cyl("GavelHead", 0.032, 0.13, (0, 0, 0), walnut, rot=(0, math.radians(90), 0), verts=32, bevel=0.006)
 for sx in (-0.055, 0.055):
@@ -381,7 +381,7 @@ GAVEL = join([gh, hdl], "Gavel")
 bpy.ops.object.select_all(action='DESELECT'); GAVEL.select_set(True); bpy.context.view_layer.objects.active = GAVEL
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 set_origin(GAVEL, (0, 0.20, 0)); K(GAVEL)
-GAVEL.location = (X0 - 0.36, 1.25 + 0.20, DESK_Z + 0.035 + 0.066)      # resting with the head on the block
+GAVEL.location = (X0 - 0.25, 1.42 + 0.20, DESK_Z + 0.035 + 0.066)      # resting with the head on the block
 np_ = K(box("NamePlateBar", (0.42, 0.06, 0.09), (X0 + 0.12, 1.02, DESK_Z + 0.045), walnut, bevel=0.01))
 K(logo_plane("NamePlateLogo", 0.38, (X0 + 0.12, 0.9885, DESK_Z + 0.047), (math.radians(90), 0, 0), logo=LOGO_DARK, bg=(0.90, 0.66, 0.25), metal=0.8, rough=0.25))
 # banker's lamp

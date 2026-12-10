@@ -27,7 +27,7 @@ def burst(tag_, f0, n, spawn, vel, life, m, r, grav=-1.5, drag=0.97, step=3):
         o.location = (0, 0, 9); o.keyframe_insert("location", frame=fs0 - 1)
         set_interp(o, 'LINEAR')
 # ---- gavel impact: wood dust (frame 10), at the block top facing the camera
-BT = Vector((X0 - 0.36, 1.25, DESK_Z + 0.036))
+BT = Vector((X0 - 0.25, 1.42, DESK_Z + 0.036))
 burst("Dust", -1, 26, lambda i: BT + Vector((rng.uniform(-0.05, 0.05), rng.uniform(-0.05, 0.03), 0.0)),
       lambda i: Vector((rng.uniform(-0.25, 0.25), rng.uniform(-0.35, 0.05), rng.uniform(0.15, 0.45))), 34, dust_m, 0.0022, grav=-4.0, drag=0.94, step=2)
 burst("Chip", -1, 9, lambda i: BT + Vector((rng.uniform(-0.04, 0.04), rng.uniform(-0.05, 0.0), 0.002)),
