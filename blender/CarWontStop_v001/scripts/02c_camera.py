@@ -96,8 +96,8 @@ WP = [
     (T("B8", 70), lambda f: P(0.0, 0.40, 1.34), lambda f: face(BRO, f).lerp(face(DAUG, f), 0.5), 24),
     (T("B8", 100), lambda f: P(0.05, -0.18, 1.41), lambda f: face(BRO, f), 26),
     (T("B8", 240), lambda f: P(0.10, -0.30, 1.39), lambda f: face(BRO, f), 28),
-    (T("B8", 300), lambda f: P(-0.08, -0.10, 1.37), lambda f: P(-0.40, 1.5, 0.72), 20),
-    (E8,       lambda f: P(-0.10, -0.08, 1.36), lambda f: P(-0.40, 1.5, 0.72), 20),
+    (T("B8", 300), lambda f: P(0.13, -0.02, 1.31), lambda f: P(-0.30, 0.9, 0.82), 18),
+    (E8,       lambda f: P(0.12, -0.01, 1.31), lambda f: P(-0.30, 0.9, 0.82), 18),
     # ---- B9: the daughter throws her hands onto the seats (terrified), Mark braced, then the rush at the red lights
     (T("B9", 40), lambda f: P(0.02, -0.20, 1.41), lambda f: face(DAUG, f), 24),
     (T("B9", 105), lambda f: P(0.04, -0.24, 1.41), lambda f: face(DAUG, f), 26),
