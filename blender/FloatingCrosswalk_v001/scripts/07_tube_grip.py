@@ -222,8 +222,9 @@ def main():
                 sc.frame_set(f)
                 if holds(rig, kind, obj, s): fr.append(f)
             runs = []
-            for f in fr:                                  # gaps up to 20 frames are filled, runs under 10 dropped
-                if runs and f <= runs[-1][1] + 21: runs[-1][1] = f
+            gap = 41 if kind == "pole" else 21
+            for f in fr:                                  # gaps up to 40 (pole) / 20 frames are filled, runs under 10 dropped
+                if runs and f <= runs[-1][1] + gap: runs[-1][1] = f
                 else: runs.append([f, f])
             runs = [r for r in runs if r[1] - r[0] >= 9]
             RUNS[(rn, s)] = runs
