@@ -62,31 +62,38 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (WF(53), (-1.50, -3.55, 0.46), HEAD(0.0), 35),
     (WF(55), (-1.62, -3.38, 0.42), HEAD(0.0), 45),
     # B5: low on the bowls, up to her face, the lick, the failed words; light goes to dusk
-    (WF(57) + 8, (-0.25, -3.95, 0.30), PT((-0.6, -2.95, 0.06)), 40),
-    (WF(59), (0.15, -3.05, 0.16), MIX(PT((-0.55, -2.95, 0.05)), HEAD(0.0), 0.5), 40),
+    (WF(57) + 8, (-0.20, -3.85, 0.26), MIX(PT((-0.55, -2.95, 0.06)), HEAD(0.0), 0.5), 40),
+    (WF(59), (-0.30, -3.60, 0.14), HEAD(-0.04), 42),
     (WF(61), (-0.20, -3.40, 0.38), HEAD(0.0), 40),
     (WF(63), (0.08, -3.25, 0.42), HEAD(-0.02), 40),
     (WF(66), (-0.55, -3.30, 0.42), HEAD(0.0), 48),
     (WF(71), (-0.42, -3.25, 0.44), HEAD(0.0), 50),
     # B6: headlights; whip to the van, track the logo door; the rescuers; low between the dogs; slow lunge
     (WF(72) - 8, (-0.25, -3.30, 0.46), HEAD(0.0), 45),
-    (WF(72) + 22, (0.9, -4.2, 0.9), PT((LOGO.x - 1.0, LOGO.y, LOGO.z)), 32),
-    (WF(72) + 44, (5.6, -5.15, 1.30), PT((LOGO.x, LOGO.y, LOGO.z)), 35),
-    (WF(72) + 134, (7.2, -5.05, 1.30), PT((LOGO.x, LOGO.y, LOGO.z)), 35),
-    (WF(80) - 14, (3.0, -5.3, 1.85), MIX(HEAD(0.1, rig=R1), HEAD(0.0), 0.4), 26),
-    (WF(81) + 4, (0.2, -5.4, 2.0), PT((-0.5, -2.6, 0.3)), 24),
-    (WF(82) + 6, (-1.9, -4.6, 0.95), PT((-0.5, -2.6, 0.30)), 24),
-    (WF(83), (-1.65, -4.05, 0.45), MIX(PT((-0.5, -2.7, 0.3)), DOGHEAD(DOGS["DogBlack"]), 0.5), 24),
-    (WF(84), (-1.55, -3.75, 0.55), MIX(HEAD(0.0), DOGHEAD(DOGS["DogBlack"]), 0.4), 24),
-    (WF(85) + 4, (-0.6, -2.0, 2.4), PT((0.6, -4.0, 0.9)), 22),
-    # B7: the throw, the arc, the pack runs; back to the girl and the offered hand
-    (WF(87), (2.25, -3.35, 1.45), MIX(HEAD(-0.30, rig=R2), OBJ(MEAT), 0.4), 30),
-    (F_REL, (2.35, -3.0, 1.5), MIX(OBJ(MEAT), HEAD(-0.15, rig=R2), 0.5), 26),
-    (F_LAND, (2.2, -1.8, 1.5), MIX(PT(LAND), HEAD(0.0), 0.4), 22),
-    (F_LAND + 50, (1.3, -2.0, 1.2), MIX(PT((LAND.x + 0.3, LAND.y - 0.1, 0.3)), HEAD(0.0), 0.4), 24),
-    (WF(95), (1.35, -1.60, 0.80), MIX(HEAD(0.0), HEAD(-0.25, rig=R1), 0.5), 28),
-    (WF(97), (1.15, -1.80, 0.62), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.5), 28),
-    (T2 - 1, (1.05, -1.90, 0.60), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.5), 30),
+    # round 3: the whip turns clockwise through fixed aim points (no aim line through the lens), then a slow push on the logo
+    (WF(72), (0.06, -3.54, 0.58), PT((2.4, -0.2, 0.5)), 40),
+    (WF(72) + 7, (0.33, -3.75, 0.68), PT((4.09, -2.38, 0.7)), 36),
+    (WF(72) + 14, (0.59, -3.96, 0.78), PT((4.45, -5.0, 0.9)), 34),
+    (WF(72) + 22, (0.9, -4.2, 0.9), PT((LOGO.x - 1.0, LOGO.y, LOGO.z)), 34),
+    # logo: from inside the run, above the fence line (clear sight line past the fence end to the van side), held >1.5 s; then crane up
+    (WF(72) + 52, (3.6, -3.3, 2.1), PT((LOGO.x, LOGO.y, LOGO.z)), 40),
+    (WF(72) + 77, (5.0, -3.9, 2.3), PT((LOGO.x, LOGO.y, LOGO.z)), 45),
+    (WF(72) + 142, (5.3, -4.05, 2.3), PT((LOGO.x, LOGO.y, LOGO.z)), 48),
+    (WF(80) + 4, (3.4, -2.4, 3.0), MIX(PT((-0.4, -2.6, 0.3)), HEAD(0.1, rig=R1), 0.4), 24),
+    (WF(82) + 6, (0.4, -2.2, 2.8), PT((-0.4, -2.6, 0.2)), 24),
+    (WF(82) + 26, (-1.3, -3.2, 1.8), MIX(PT((-0.4, -2.6, 0.2)), HEAD(0.1, rig=R1), 0.3), 24),
+    # the lunge and "protected her" from the south-west: the black dog beside her, Rescuer 1 to the right
+    (WF(83), (-1.5, -4.3, 0.8), MIX(DOGHEAD(DOGS["DogBlack"]), HEAD(0.1, rig=R1), 0.55), 22),
+    (WF(84), (-1.45, -4.2, 0.7), MIX(HEAD(0.0), DOGHEAD(DOGS["DogBlack"]), 0.3), 28),
+    # B7: the throw (seen from the west), the arc, the pack runs to the meat; then the kneel from the south
+    (WF(85) + 4, (-1.2, -4.95, 1.5), HEAD(-0.3, rig=R2), 28),
+    (WF(87), (-1.3, -4.9, 1.45), MIX(HEAD(-0.30, rig=R2), OBJ(MEAT), 0.4), 30),
+    (F_REL, (-1.35, -4.85, 1.5), MIX(OBJ(MEAT), HEAD(-0.15, rig=R2), 0.5), 28),
+    (F_LAND, (-1.3, -4.7, 1.6), MIX(PT(LAND), DOGHEAD(DOGS["DogFawn"]), 0.5), 24),
+    (F_LAND + 37, (-0.9, -4.8, 1.2), MIX(PT(LAND), MIX(HEAD(0.0), HEAD(-0.40, rig=R1), 0.5), 0.9), 24),
+    (WF(95), (-0.45, -4.6, 0.85), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.5), 26),
+    (WF(97), (-0.34, -4.50, 0.72), MIX(HEAD(0.0), HEAD(-0.20, rig=R1), 0.45), 27),
+    (T2 - 1, (-0.28, -4.42, 0.68), MIX(HEAD(0.0), HEAD(-0.20, rig=R1), 0.4), 28),
     # B8: the room: pull back to reveal, then a slow push-in on her face
     (T2, (RX + 0.05, -0.30, 1.10), HEAD(0.0), 32),
     (WF(103), (RX + 0.15, -0.60, 1.14), HEAD(-0.1), 40),
@@ -146,8 +153,12 @@ for T in CUTS:
 
 # ---- a soft face key that rides with the camera on the night beats (keeps faces readable)
 FK.parent = CAM; FK.location = (0.35, 0.25, 0.1); FK.rotation_euler = (0, 0, 0)
-for f, e in ((1, 7.0), (T1, 6.0), (WF(28) + 40, 4.0), (WF(33), 0.0), (WF(70), 1.5), (WF(72) + 20, 6.0), (T2, 0.0)):
+for f, e in ((1, 7.0), (T1, 6.0), (WF(28) + 40, 4.0), (WF(33), 0.0), (WF(52), 0.0), (WF(54), 9.0), (WF(57), 9.0), (WF(59), 11.0),
+             (WF(69), 9.0), (WF(70), 4.0), (WF(72) + 20, 6.0), (T2, 0.0)):
     FK.data.energy = e; FK.data.keyframe_insert("energy", frame=f)
+# round 3: a warmer key on the faces in the close-ups (B4/B5), cooler-neutral at night
+for f, c in ((1, (1.0, 0.92, 0.85)), (WF(33), (1.0, 0.92, 0.85)), (WF(52), (1.0, 0.78, 0.60)), (WF(70), (1.0, 0.78, 0.60)), (WF(72), (1.0, 0.92, 0.85))):
+    FK.data.color = c; FK.data.keyframe_insert("color", frame=f)
 
 # ---- falling snow follows the camera; on in the night / winter beats only
 SE = O["SnowEmitter"]

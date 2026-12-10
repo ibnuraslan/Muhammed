@@ -115,6 +115,43 @@ def tint_region(m, upper_mult, lower_mult, stripes=False):
                 return mu
     return None
 
+def hivis_region(m, lower_mult, z0, H):
+    """round 3: a generic hi-vis jacket. Above the waist: solid saturated orange (base #FF6A00, the cloth texture only
+    shades it a little), emission-free, with two reflective grey bands (chest and waist) and grey cuffs;
+    below the waist: the jeans texture as before."""
+    nt = m.node_tree
+    P = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    P.inputs["Emission Strength"].default_value = 0.0
+    for nd in list(nt.nodes):
+        if nd.type == 'TEX_IMAGE' and nd.image and "diffuse" in nd.image.name.lower():
+            for lk in list(nd.outputs['Color'].links):
+                at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = "upper"; at.attribute_type = 'GEOMETRY'
+                lo = nt.nodes.new('ShaderNodeMix'); lo.data_type = 'RGBA'; lo.blend_type = 'MULTIPLY'; lo.inputs['Factor'].default_value = 1.0
+                lo.inputs['B'].default_value = (*lower_mult, 1); nt.links.new(nd.outputs['Color'], lo.inputs['A'])
+                orc = nt.nodes.new('ShaderNodeMix'); orc.data_type = 'RGBA'; orc.blend_type = 'MULTIPLY'; orc.inputs['Factor'].default_value = 0.25
+                orc.inputs['A'].default_value = (1.0, 0.144, 0.0, 1); nt.links.new(nd.outputs['Color'], orc.inputs['B'])
+                tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sp.inputs['Vector'])
+                band = None
+                for a, b in ((0.655, 0.685), (0.505, 0.530)):
+                    lo_ = nt.nodes.new('ShaderNodeMath'); lo_.operation = 'GREATER_THAN'; lo_.inputs[1].default_value = z0 + H * a
+                    hi_ = nt.nodes.new('ShaderNodeMath'); hi_.operation = 'LESS_THAN'; hi_.inputs[1].default_value = z0 + H * b
+                    nt.links.new(sp.outputs['Z'], lo_.inputs[0]); nt.links.new(sp.outputs['Z'], hi_.inputs[0])
+                    mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; nt.links.new(lo_.outputs[0], mu.inputs[0]); nt.links.new(hi_.outputs[0], mu.inputs[1])
+                    if band is None: band = mu
+                    else:
+                        mx_ = nt.nodes.new('ShaderNodeMath'); mx_.operation = 'MAXIMUM'; nt.links.new(band.outputs[0], mx_.inputs[0]); nt.links.new(mu.outputs[0], mx_.inputs[1]); band = mx_
+                gr = nt.nodes.new('ShaderNodeMix'); gr.data_type = 'RGBA'; gr.inputs['B'].default_value = (0.62, 0.64, 0.66, 1)
+                nt.links.new(band.outputs[0], gr.inputs['Factor']); nt.links.new(orc.outputs['Result'], gr.inputs['A'])
+                up = nt.nodes.new('ShaderNodeMix'); up.data_type = 'RGBA'
+                nt.links.new(at.outputs['Fac'], up.inputs['Factor']); nt.links.new(lo.outputs['Result'], up.inputs['A']); nt.links.new(gr.outputs['Result'], up.inputs['B'])
+                nt.links.new(up.outputs['Result'], lk.to_socket)
+                # the grey bands are a little glossier (retro-reflective tape look, still no emission)
+                rf = nt.nodes.new('ShaderNodeMapRange'); rf.inputs['To Min'].default_value = P.inputs["Roughness"].default_value; rf.inputs['To Max'].default_value = 0.25
+                nt.links.new(band.outputs[0], rf.inputs['Value'])
+                if not P.inputs["Roughness"].is_linked: nt.links.new(rf.outputs['Result'], P.inputs["Roughness"])
+                return up
+    return None
+
 def solid_cloth(c):
     so = c.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.003; so.offset = 1.0; so.use_rim = True
     i = c.modifiers.find("solid")
@@ -130,7 +167,8 @@ for rig, jacket, lower in ((GIRL, (0.55, 1.05, 0.75), (0.85, 0.95, 1.2)), (R1, (
         zs = sorted(v.co.z for v in b.data.vertices); H = zs[-1] - zs[0]
         region_attr(c, zs[0] + H * 0.475)
         c.data.materials[0] = c.data.materials[0].copy()
-        TINTS[rig.name] = tint_region(c.data.materials[0], jacket, lower, stripes=(rig is not GIRL))
+        if rig is GIRL: TINTS[rig.name] = tint_region(c.data.materials[0], jacket, lower)
+        else: TINTS[rig.name] = hivis_region(c.data.materials[0], lower, zs[0], H)
         solid_cloth(c); to_col(c, C_CHAR)
     for c in parts(rig, "shoes") + parts(rig, "elegantsuit"):
         solid_cloth(c); to_col(c, C_CHAR)
@@ -146,7 +184,12 @@ for rig, hc in ((GIRL, (0.80, 0.52, 0.32)), (R1, (0.05, 0.035, 0.03)), (R2, (0.0
         if "teeth" in nl:
             for m in c.data.materials: tint(m, (1.5, 1.45, 1.4))
         if c.name.endswith(".body"):
-            for m in c.data.materials: tint(m, (1.0, 0.86, 0.74))
+            for m in c.data.materials:
+                tint(m, (1.0, 0.86, 0.74))
+                for n in m.node_tree.nodes:      # round 3: more subsurface, a warmer mix-in
+                    if n.type == 'GROUP' and "SSS strength" in n.inputs:
+                        n.inputs["SSS strength"].default_value = 0.45; n.inputs["SSS radius scale"].default_value = 0.15
+                        n.inputs["colorMixIn"].default_value = (1.0, 0.55, 0.38, 1); n.inputs["colorMixInStrength"].default_value = 0.10
         to_col(c, C_CHAR)
     to_col(rig, C_CHAR)
 for rig in (GIRL, R1, R2):

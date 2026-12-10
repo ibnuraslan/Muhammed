@@ -7,7 +7,7 @@ for f in range(sc.frame_start, sc.frame_end + 1):
     sc.frame_set(f); M = cam.matrix_world.copy()
     if prev is not None and f not in cuts:
         d = (M.translation - prev.translation).length
-        a = prev.to_quaternion().rotation_difference(M.to_quaternion()).angle * 57.2958
+        a = prev.to_quaternion().rotation_difference(M.to_quaternion()).angle * 57.2958; a = min(a, 360 - a)
         if d > mx[0]: mx = (d, f)
         if d > 0.25 or a > 20: bad.append((f, round(d, 2), round(a, 1)))
     prev = M
