@@ -43,7 +43,7 @@ W = sc.world or bpy.data.worlds.new("World"); sc.world = W; W.use_nodes = True; 
 env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(SCR + "/ph/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr")
 mp = nt.nodes.new("ShaderNodeMapping"); tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
 nt.links.new(mp.outputs["Vector"], env.inputs["Vector"]); mp.inputs["Rotation"].default_value = (0, 0, R_(140))
-mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.name = "STORM"
+mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'; mix.blend_type = 'MIX'; mix.name = "STORM"
 mix.inputs["Factor"].default_value = 0.0; mix.inputs["B"].default_value = (0.36, 0.38, 0.43, 1)
 nt.links.new(env.outputs["Color"], mix.inputs["A"])
 bgn = nt.nodes.new("ShaderNodeBackground"); bgn.name = "BG"; bgn.inputs["Strength"].default_value = 1.0
@@ -52,7 +52,7 @@ def kv(sock, f, v): sock.default_value = v; sock.keyframe_insert("default_value"
 STORM0, STORM1 = B[5][1] - 260, B[6][0] + 60     # the sky darkens while the camera is underground
 CLEAR0, CLEAR1 = B[7][0] - 30, B[7][0] + 120
 for f, v in ((1, 0.0), (STORM0, 0.0), (STORM1, 1.0), (CLEAR0, 1.0), (CLEAR1, 0.55)):
-    kv(mix.inputs["Factor"], f, v)
+    kv(mix.inputs["Factor"], f, v * 0.92)
 for f, v in ((1, 1.0), (STORM0, 1.0), (STORM1, 1.5), (CLEAR0, 1.5), (CLEAR1, 1.2)):
     kv(bgn.inputs["Strength"], f, v)
 
@@ -288,7 +288,7 @@ vis(FL, 1, False); vis(FL, F6 - 10, True)
 # rain ripples: 4D noise W keyed
 fm = bpy.data.materials["water_flood"]; fpb = fm.node_tree.nodes["Principled BSDF"]
 fpb.inputs["Base Color"].default_value = (0.16, 0.18, 0.13, 1); fpb.inputs["Transmission Weight"].default_value = 0.0; fpb.inputs["Alpha"].default_value = 1.0
-fpb.inputs["Roughness"].default_value = 0.16; fpb.inputs["Specular IOR Level"].default_value = 0.2; fnz = [n for n in fm.node_tree.nodes if n.type == 'TEX_NOISE'][0]; fnz.noise_dimensions = '4D'
+fpb.inputs["Roughness"].default_value = 0.3; fpb.inputs["Specular IOR Level"].default_value = 0.12; fpb.inputs["Specular IOR Level"].default_value = 0.2; fnz = [n for n in fm.node_tree.nodes if n.type == 'TEX_NOISE'][0]; fnz.noise_dimensions = '4D'
 for f, w in ((1, 0.0), (FEND, 60.0)): kv(fnz.inputs["W"], f, w)
 for fc in iter_fcurves(fm.node_tree.animation_data.action): [setattr(k, "interpolation", 'LINEAR') for k in fc.keyframe_points]
 # geysers out of the kerb inlets: short white-water columns pulsing up
@@ -355,8 +355,8 @@ FM0 = B[6][0] + 330                              # hero mosquito lands on the st
 def flood_z(f):
     sc.frame_set(f); return FL.location.z + 0.002
 MQ.rotation_euler = (0, 0, R_(30))
-for f, p in ((FM0 - 40, MQ_SPOT + Vector((-0.25, -0.2, 0.3))), (FM0 - 10, MQ_SPOT + Vector((-0.03, -0.02, 0.04))), (FM0, MQ_SPOT),
-             (FM0 + 70, MQ_SPOT), (FM0 + 95, MQ_SPOT + Vector((0.15, 0.2, 0.45)))):
+for f, p in ((FM0 - 40, MQ_SPOT + Vector((0.45, 0.2, 0.32))), (FM0 - 10, MQ_SPOT + Vector((0.05, 0.02, 0.04))), (FM0, MQ_SPOT),
+             (FM0 + 70, MQ_SPOT), (FM0 + 95, MQ_SPOT + Vector((0.45, 0.35, 0.5)))):
     kl(MQ, f, (p.x, p.y, p.z + (flood_z(f) if p.z < 0.05 else flood_z(FM0))))
 vis(MQ, 1, False); vis(MQ, FM0 - 40, True); vis(MQ, FM0 + 96, False)
 # the hovering buzz: a tiny fast jitter while airborne
@@ -568,7 +568,8 @@ ck(520, (-1.2, -2.6, 0.65), (0.0, 4.0, 0.2), 26, 5.6)
 ck(585, (0.3, 2.5, 0.55), (1.7, 11.9, 0.0), 30, 5.6)
 ck(660, (1.45, 10.55, 0.80), (1.75, 11.9, -0.15), 32, 2.4, (1.75, 11.85, -0.05))
 ck(735, (2.25, 10.95, 0.55), (1.75, 11.95, -0.2), 32, 2.4, (1.75, 11.95, -0.1))
-hp = head_at('Ruth', 810); ck(772, (1.9, 10.2, 1.15), (0.2, 10.85, 1.25), 40, 4.0, (0.1, 10.8, 1.3))
+hp = head_at('Ruth', 810); ck(755, (2.1, 10.6, 0.8), (0.9, 11.2, 0.6), 34, 4.0, (0.4, 10.9, 0.9))
+ck(778, (1.9, 10.2, 1.15), (0.2, 10.85, 1.25), 40, 4.0, (0.1, 10.8, 1.3))
 ck(810, hp + Vector((1.2, -1.0, -0.08)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
 hp = head_at('Ruth', 944); ck(944, hp + Vector((0.42, -0.95, 0.0)), hp, 70, 2.8, hp + Vector((0, -0.08, 0.02)))
 # beat 3: pull up and drop in front of the cut
@@ -591,9 +592,11 @@ ck(1844, (-3.7, -2.2, 0.35), (-5.0, 0.5, 0.0), 28, 5.6)
 ck(1905, (-3.4, -1.1, 1.3), (-5.0, 3.0, 0.0), 24, 6.0)
 ck(1995, (-5.6, 0.9, 1.05), (-9.5, 4.5, 0.9), 32, 5.6, (-10.2, 4.6, 1.1))
 ck(2085, (-6.6, 2.1, 0.75), (-8.6, 4.3, 0.95), 35, 4.0, (-8.9, 4.4, 1.2))
+ck(FM0 - 62, (-7.05, 2.35, 0.75), (-6.4, 2.6, 0.22), 35, 4.0, (-6.4, 2.6, 0.22))
 ck(FM0 - 30, (-6.95, 2.5, 0.42), (-6.4, 2.6, 0.2), 45, 2.8, (-6.4, 2.6, 0.2))
 ck(FM0 + 50, (-6.82, 2.56, 0.34), (-6.4, 2.6, 0.21), 50, 2.8, (-6.4, 2.6, 0.2))
-ck(FM0 + 110, (-5.9, 2.4, 1.1), (-7.7, 4.1, 1.35), 30, 4.0, (-7.8, 4.2, 1.45))
+ck(FM0 + 78, (-6.3, 2.45, 0.8), (-7.7, 4.15, 1.3), 35, 5.6, (-7.8, 4.25, 1.45))
+ck(FM0 + 110, (-5.9, 2.4, 1.1), (-7.7, 4.1, 1.35), 30, 5.6, (-7.8, 4.2, 1.45))
 ck(b6[1] - 30, (-4.6, 5.0, 2.2), (-2.2, 12.6, 1.3), 28, 5.6)
 ck(b6[1], (-3.8, 7.2, 2.3), (-2.0, 12.6, 1.3), 28, 5.6)
 # beat 7: the notice hand-over, the notice macro, her face, then the LED fine sign ticking up
@@ -602,8 +605,8 @@ ck(b7[0] + 140, (-1.75, 13.35, 1.85), (-2.05, 12.47, 1.3), 28, 2.8, (-2.0, 12.47
 ck(b7[0] + 215, (-1.8, 13.25, 1.82), (-2.05, 12.47, 1.28), 30, 2.8, (-2.0, 12.47, 1.3))
 ck(b7[0] + 258, (-0.9, 12.95, 1.62), (-2.0, 12.75, 1.45), 40, 2.8, (-2.0, 12.75, 1.5))
 hp = head_at('Ruth', b7[0] + 300); ck(b7[0] + 300, hp + Vector((0.55, -0.95, 0.05)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
-ck(b7[0] + 380, (-2.25, 11.3, 1.75), (-1.0, 15.0, 2.1), 30, 5.6, (-2.0, 12.8, 1.55))
-ck(FEND, (-2.2, 11.55, 1.72), (-1.05, 15.0, 2.05), 30, 5.6, (-2.0, 12.8, 1.55))
+ck(b7[0] + 380, (-2.5, 10.75, 1.8), (-1.15, 15.0, 1.8), 26, 5.6, (-2.0, 12.8, 1.55))
+ck(FEND, (-2.45, 10.95, 1.75), (-1.15, 15.0, 1.75), 26, 5.6, (-2.0, 12.8, 1.55))
 SIGN.location = (-0.4, 16.2, 0.0); SIGN.rotation_euler = (0, 0, 0)
 bake_camera()
 
