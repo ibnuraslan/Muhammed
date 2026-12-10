@@ -1,0 +1,88 @@
+# fix_Girl_L.json
+PUSH Girl L f1-103 max offset 45.8 mm
+PUSH Girl L f215-241 max offset 37.0 mm
+PUSH Girl L f407-771 max offset 50.1 mm
+PUSH Girl L f961-1065 max offset 54.0 mm
+PUSH Girl L f1213-1457 max offset 31.4 mm
+PUSH Girl L f1771-1785 max offset 29.8 mm
+PUSH Girl L f1779-1805 max offset 28.4 mm
+PUSH Girl L f1799-1817 max offset 32.4 mm
+PUSH Girl L f1811-1825 max offset 26.0 mm
+# fix_Girl_R.json
+PUSH Girl R f1-103 max offset 78.9 mm
+PUSH Girl R f211-235 max offset 9.5 mm
+PUSH Girl R f265-327 max offset 37.1 mm
+PUSH Girl R f703-771 max offset 37.6 mm
+PUSH Girl R f829-1065 max offset 51.2 mm
+PUSH Girl R f1213-1457 max offset 51.1 mm
+PUSH Girl R f1771-1785 max offset 25.1 mm
+PUSH Girl R f1779-1795 max offset 19.3 mm
+PUSH Girl R f1789-1807 max offset 25.9 mm
+PUSH Girl R f1801-1815 max offset 12.0 mm
+PUSH Girl R f1809-1826 max offset 27.5 mm
+CURL Girl R f355-371 keys 7
+CURL Girl R f365-713 keys 117
+# fix_Dad_L_Dad_R_Warrior_L_Warrior_R.json
+PUSH Dad L f829-971 max offset 14.0 mm
+PUSH Dad R f829-971 max offset 12.2 mm
+PUSH Warrior L f1451-1479 max offset 78.9 mm
+PUSH Warrior L f1483-1513 max offset 76.2 mm
+PUSH Warrior L f1511-1535 max offset 78.2 mm
+PUSH Warrior L f1531-1545 max offset 80.0 mm
+PUSH Warrior L f1541-1621 max offset 18.0 mm
+PUSH Warrior R f1447-1463 max offset 30.2 mm
+PUSH Warrior R f1459-1477 max offset 26.3 mm
+PUSH Warrior R f1475-1495 max offset 26.3 mm
+PUSH Warrior R f1493-1509 max offset 26.4 mm
+PUSH Warrior R f1509-1527 max offset 27.5 mm
+PUSH Warrior R f1525-1543 max offset 26.9 mm
+PUSH Warrior R f1541-1607 max offset 25.5 mm
+PUSH Warrior R f1601-1705 max offset 60.8 mm
+PUSH Warrior R f1703-1781 max offset 43.6 mm
+CURL Dad R f761-839 keys 27
+# fix_ExpF_L_ExpF_R_ExpM_L_ExpM_R.json
+PUSH ExpF L f961-1223 max offset 62.9 mm
+PUSH ExpF R f829-963 max offset 73.1 mm
+PUSH ExpF R f957-1009 max offset 63.0 mm
+PUSH ExpF R f1055-1223 max offset 31.9 mm
+PUSH ExpM L f829-851 max offset 10.7 mm
+PUSH ExpM L f925-1223 max offset 14.3 mm
+PUSH ExpM R f951-1223 max offset 80.0 mm
+CURL ExpF R f961-989 keys 11
+# fix_p2_Girl_R.json
+CURL Girl R f361-375 keys 6
+CURL Girl R f375-457 keys 29
+CURL Girl R f603-615 keys 5
+CURL Girl R f615-631 keys 7
+# fix_p2_Warrior_R_Girl_L.json
+PUSH Girl L f701-713 max offset 8.6 mm
+PUSH Warrior R f1645-1661 max offset 6.7 mm
+PUSH Warrior R f1665-1679 max offset 18.9 mm
+PUSH Warrior R f1729-1751 max offset 20.7 mm
+CURL Girl L f701-713 keys 5
+CURL Warrior R f1645-1661 keys 7
+CURL Warrior R f1665-1679 keys 6
+CURL Warrior R f1729-1751 keys 9
+# fix_p2_Dad_R_ExpF_R.json
+CURL Dad R f769-781 keys 5
+CURL Dad R f789-801 keys 5
+CURL ExpF R f961-989 keys 11
+# fix_p3_Girl_R.json
+CURL Girl R f363-375 keys 13
+CURL Girl R f373-457 keys 85
+CURL Girl R f605-617 keys 13
+CURL Girl R f613-625 keys 13
+CURL Girl R f619-631 keys 13
+# fix_p3_Warrior_R.json
+PUSH Warrior R f1727-1749 max offset 3.7 mm
+CURL Warrior R f1727-1749 keys 23
+# fix_p3_Dad_R_ExpF_R.json
+CURL Dad R f771-783 keys 13
+CURL Dad R f791-803 keys 13
+CURL ExpF R f961-977 keys 17
+CURL ExpF R f977-989 keys 13
+# fix_p4.json
+PUSH Girl L f1820-1826 max offset 2.5 mm
+PUSH Warrior R f1666-1678 max offset 2.3 mm
+CURL Girl L f1820-1826 keys 7
+CURL Warrior R f1666-1678 keys 13

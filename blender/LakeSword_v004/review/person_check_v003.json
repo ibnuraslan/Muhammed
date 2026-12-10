@@ -1,0 +1,5415 @@
+{
+"step": 3,
+"max_s": 0.7,
+"no_person": [
+{
+"f0": 1219,
+"f1": 1450,
+"seconds": 3.9
+},
+{
+"f0": 1618,
+"f1": 1774,
+"seconds": 2.65
+}
+],
+"no_face": [
+{
+"f0": 1219,
+"f1": 1450,
+"seconds": 3.9
+},
+{
+"f0": 1618,
+"f1": 1774,
+"seconds": 2.65
+}
+],
+"worst_no_person_s": 3.9,
+"frames": [
+{
+"f": 1,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 4,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 7,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 10,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 13,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 16,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 19,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 22,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 25,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 28,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 31,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 34,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 37,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 40,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 43,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 46,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 49,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 52,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 55,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 58,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 61,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 64,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 67,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 70,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 73,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 76,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 79,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 82,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 85,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 88,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 91,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 94,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 97,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 100,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 103,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 106,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 109,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 112,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 115,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 118,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 121,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 124,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 127,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 130,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 133,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 136,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 139,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 142,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 145,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 148,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 151,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 154,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 157,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 160,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 163,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 166,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 169,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 172,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 175,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 178,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 181,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 184,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 187,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 190,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 193,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 196,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 199,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 202,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 205,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 208,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 211,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 214,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 217,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 220,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 223,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 226,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 229,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 232,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 235,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 238,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 241,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 244,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 247,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 250,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 253,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 256,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 259,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 262,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 265,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 268,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 271,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 274,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 277,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 280,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 283,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 286,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 289,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 292,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 295,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 298,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 301,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 304,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 307,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 310,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 313,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 316,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 319,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 322,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 325,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 328,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 331,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 334,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 337,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 340,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 343,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 346,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 349,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 352,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 355,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 358,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 361,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 364,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 367,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 370,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 373,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 376,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 379,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 382,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 385,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 388,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 391,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 394,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 397,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 400,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 403,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 406,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 409,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 412,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 415,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 418,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 421,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 424,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 427,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 430,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 433,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 436,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 439,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 442,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 445,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 448,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 451,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 454,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 457,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 460,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 463,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 466,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 469,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 472,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 475,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 478,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 481,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 484,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 487,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 490,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 493,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 496,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 499,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 502,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 505,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 508,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 511,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 514,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 517,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 520,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 523,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 526,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 529,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 532,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 535,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 538,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 541,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 544,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 547,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 550,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 553,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 556,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 559,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 562,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 565,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 568,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 571,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 574,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 577,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 580,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 583,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 586,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 589,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 592,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 595,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 598,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 601,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 604,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 607,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 610,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 613,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 616,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 619,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 622,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 625,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 628,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 631,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 634,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 637,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 640,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 643,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 646,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 649,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 652,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 655,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 658,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 661,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 664,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 667,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 670,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 673,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 676,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 679,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 682,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 685,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 688,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 691,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 694,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 697,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 700,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 703,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 706,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 709,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 712,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 715,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 718,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 721,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 724,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 727,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 730,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 733,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 736,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 739,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 742,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 745,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 748,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 751,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 754,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 757,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 760,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 763,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 766,
+"who": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+],
+"face": [
+"Comp",
+"Dad",
+"ExpF",
+"ExpM",
+"Girl",
+"Warrior"
+]
+},
+{
+"f": 769,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 772,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 775,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 778,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 781,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 784,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 787,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 790,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 793,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 796,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 799,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 802,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 805,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 808,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 811,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 814,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 817,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 820,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 823,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 826,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 829,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 832,
+"who": [
+"Dad"
+],
+"face": [
+"Dad"
+]
+},
+{
+"f": 835,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 838,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 841,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 844,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 847,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 850,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 853,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 856,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 859,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 862,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 865,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 868,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 871,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 874,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 877,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 880,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 883,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 886,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 889,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 892,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 895,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 898,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 901,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 904,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 907,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 910,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 913,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 916,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 919,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 922,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 925,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 928,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 931,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 934,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 937,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 940,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 943,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 946,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 949,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 952,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 955,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 958,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 961,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 964,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 967,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 970,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 973,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 976,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 979,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 982,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 985,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 988,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 991,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 994,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 997,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1000,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1003,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1006,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1009,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1012,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1015,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1018,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1021,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1024,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1027,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1030,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1033,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1036,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1039,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1042,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1045,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1048,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1051,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1054,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1057,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1060,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1063,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1066,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1069,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1072,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1075,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1078,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1081,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1084,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1087,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1090,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1093,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1096,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1099,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1102,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1105,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1108,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1111,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1114,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1117,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1120,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1123,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1126,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1129,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF",
+"ExpM"
+]
+},
+{
+"f": 1132,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1135,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1138,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1141,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1144,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1147,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1150,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1153,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1156,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1159,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1162,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1165,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1168,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1171,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1174,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1177,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1180,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1183,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1186,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1189,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1192,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1195,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1198,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1201,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1204,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1207,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1210,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1213,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1216,
+"who": [
+"ExpF",
+"ExpM"
+],
+"face": [
+"ExpF"
+]
+},
+{
+"f": 1219,
+"who": [],
+"face": []
+},
+{
+"f": 1222,
+"who": [],
+"face": []
+},
+{
+"f": 1225,
+"who": [],
+"face": []
+},
+{
+"f": 1228,
+"who": [],
+"face": []
+},
+{
+"f": 1231,
+"who": [],
+"face": []
+},
+{
+"f": 1234,
+"who": [],
+"face": []
+},
+{
+"f": 1237,
+"who": [],
+"face": []
+},
+{
+"f": 1240,
+"who": [],
+"face": []
+},
+{
+"f": 1243,
+"who": [],
+"face": []
+},
+{
+"f": 1246,
+"who": [],
+"face": []
+},
+{
+"f": 1249,
+"who": [],
+"face": []
+},
+{
+"f": 1252,
+"who": [],
+"face": []
+},
+{
+"f": 1255,
+"who": [],
+"face": []
+},
+{
+"f": 1258,
+"who": [],
+"face": []
+},
+{
+"f": 1261,
+"who": [],
+"face": []
+},
+{
+"f": 1264,
+"who": [],
+"face": []
+},
+{
+"f": 1267,
+"who": [],
+"face": []
+},
+{
+"f": 1270,
+"who": [],
+"face": []
+},
+{
+"f": 1273,
+"who": [],
+"face": []
+},
+{
+"f": 1276,
+"who": [],
+"face": []
+},
+{
+"f": 1279,
+"who": [],
+"face": []
+},
+{
+"f": 1282,
+"who": [],
+"face": []
+},
+{
+"f": 1285,
+"who": [],
+"face": []
+},
+{
+"f": 1288,
+"who": [],
+"face": []
+},
+{
+"f": 1291,
+"who": [],
+"face": []
+},
+{
+"f": 1294,
+"who": [],
+"face": []
+},
+{
+"f": 1297,
+"who": [],
+"face": []
+},
+{
+"f": 1300,
+"who": [],
+"face": []
+},
+{
+"f": 1303,
+"who": [],
+"face": []
+},
+{
+"f": 1306,
+"who": [],
+"face": []
+},
+{
+"f": 1309,
+"who": [],
+"face": []
+},
+{
+"f": 1312,
+"who": [],
+"face": []
+},
+{
+"f": 1315,
+"who": [],
+"face": []
+},
+{
+"f": 1318,
+"who": [],
+"face": []
+},
+{
+"f": 1321,
+"who": [],
+"face": []
+},
+{
+"f": 1324,
+"who": [],
+"face": []
+},
+{
+"f": 1327,
+"who": [],
+"face": []
+},
+{
+"f": 1330,
+"who": [],
+"face": []
+},
+{
+"f": 1333,
+"who": [],
+"face": []
+},
+{
+"f": 1336,
+"who": [],
+"face": []
+},
+{
+"f": 1339,
+"who": [],
+"face": []
+},
+{
+"f": 1342,
+"who": [],
+"face": []
+},
+{
+"f": 1345,
+"who": [],
+"face": []
+},
+{
+"f": 1348,
+"who": [],
+"face": []
+},
+{
+"f": 1351,
+"who": [],
+"face": []
+},
+{
+"f": 1354,
+"who": [],
+"face": []
+},
+{
+"f": 1357,
+"who": [],
+"face": []
+},
+{
+"f": 1360,
+"who": [],
+"face": []
+},
+{
+"f": 1363,
+"who": [],
+"face": []
+},
+{
+"f": 1366,
+"who": [],
+"face": []
+},
+{
+"f": 1369,
+"who": [],
+"face": []
+},
+{
+"f": 1372,
+"who": [],
+"face": []
+},
+{
+"f": 1375,
+"who": [],
+"face": []
+},
+{
+"f": 1378,
+"who": [],
+"face": []
+},
+{
+"f": 1381,
+"who": [],
+"face": []
+},
+{
+"f": 1384,
+"who": [],
+"face": []
+},
+{
+"f": 1387,
+"who": [],
+"face": []
+},
+{
+"f": 1390,
+"who": [],
+"face": []
+},
+{
+"f": 1393,
+"who": [],
+"face": []
+},
+{
+"f": 1396,
+"who": [],
+"face": []
+},
+{
+"f": 1399,
+"who": [],
+"face": []
+},
+{
+"f": 1402,
+"who": [],
+"face": []
+},
+{
+"f": 1405,
+"who": [],
+"face": []
+},
+{
+"f": 1408,
+"who": [],
+"face": []
+},
+{
+"f": 1411,
+"who": [],
+"face": []
+},
+{
+"f": 1414,
+"who": [],
+"face": []
+},
+{
+"f": 1417,
+"who": [],
+"face": []
+},
+{
+"f": 1420,
+"who": [],
+"face": []
+},
+{
+"f": 1423,
+"who": [],
+"face": []
+},
+{
+"f": 1426,
+"who": [],
+"face": []
+},
+{
+"f": 1429,
+"who": [],
+"face": []
+},
+{
+"f": 1432,
+"who": [],
+"face": []
+},
+{
+"f": 1435,
+"who": [],
+"face": []
+},
+{
+"f": 1438,
+"who": [],
+"face": []
+},
+{
+"f": 1441,
+"who": [],
+"face": []
+},
+{
+"f": 1444,
+"who": [],
+"face": []
+},
+{
+"f": 1447,
+"who": [],
+"face": []
+},
+{
+"f": 1450,
+"who": [],
+"face": []
+},
+{
+"f": 1453,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1456,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1459,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1462,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1465,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1468,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1471,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1474,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1477,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1480,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1483,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1486,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1489,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1492,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1495,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1498,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1501,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1504,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1507,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1510,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1513,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1516,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1519,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1522,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1525,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1528,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1531,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1534,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1537,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1540,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1543,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1546,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1549,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1552,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1555,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1558,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1561,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1564,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1567,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1570,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1573,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1576,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1579,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1582,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1585,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1588,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1591,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1594,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1597,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1600,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1603,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1606,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1609,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1612,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1615,
+"who": [
+"Warrior"
+],
+"face": [
+"Warrior"
+]
+},
+{
+"f": 1618,
+"who": [],
+"face": []
+},
+{
+"f": 1621,
+"who": [],
+"face": []
+},
+{
+"f": 1624,
+"who": [],
+"face": []
+},
+{
+"f": 1627,
+"who": [],
+"face": []
+},
+{
+"f": 1630,
+"who": [],
+"face": []
+},
+{
+"f": 1633,
+"who": [],
+"face": []
+},
+{
+"f": 1636,
+"who": [],
+"face": []
+},
+{
+"f": 1639,
+"who": [],
+"face": []
+},
+{
+"f": 1642,
+"who": [],
+"face": []
+},
+{
+"f": 1645,
+"who": [],
+"face": []
+},
+{
+"f": 1648,
+"who": [],
+"face": []
+},
+{
+"f": 1651,
+"who": [],
+"face": []
+},
+{
+"f": 1654,
+"who": [],
+"face": []
+},
+{
+"f": 1657,
+"who": [],
+"face": []
+},
+{
+"f": 1660,
+"who": [],
+"face": []
+},
+{
+"f": 1663,
+"who": [],
+"face": []
+},
+{
+"f": 1666,
+"who": [],
+"face": []
+},
+{
+"f": 1669,
+"who": [],
+"face": []
+},
+{
+"f": 1672,
+"who": [],
+"face": []
+},
+{
+"f": 1675,
+"who": [],
+"face": []
+},
+{
+"f": 1678,
+"who": [],
+"face": []
+},
+{
+"f": 1681,
+"who": [],
+"face": []
+},
+{
+"f": 1684,
+"who": [],
+"face": []
+},
+{
+"f": 1687,
+"who": [],
+"face": []
+},
+{
+"f": 1690,
+"who": [],
+"face": []
+},
+{
+"f": 1693,
+"who": [],
+"face": []
+},
+{
+"f": 1696,
+"who": [],
+"face": []
+},
+{
+"f": 1699,
+"who": [],
+"face": []
+},
+{
+"f": 1702,
+"who": [],
+"face": []
+},
+{
+"f": 1705,
+"who": [],
+"face": []
+},
+{
+"f": 1708,
+"who": [],
+"face": []
+},
+{
+"f": 1711,
+"who": [],
+"face": []
+},
+{
+"f": 1714,
+"who": [],
+"face": []
+},
+{
+"f": 1717,
+"who": [],
+"face": []
+},
+{
+"f": 1720,
+"who": [],
+"face": []
+},
+{
+"f": 1723,
+"who": [],
+"face": []
+},
+{
+"f": 1726,
+"who": [],
+"face": []
+},
+{
+"f": 1729,
+"who": [],
+"face": []
+},
+{
+"f": 1732,
+"who": [],
+"face": []
+},
+{
+"f": 1735,
+"who": [],
+"face": []
+},
+{
+"f": 1738,
+"who": [],
+"face": []
+},
+{
+"f": 1741,
+"who": [],
+"face": []
+},
+{
+"f": 1744,
+"who": [],
+"face": []
+},
+{
+"f": 1747,
+"who": [],
+"face": []
+},
+{
+"f": 1750,
+"who": [],
+"face": []
+},
+{
+"f": 1753,
+"who": [],
+"face": []
+},
+{
+"f": 1756,
+"who": [],
+"face": []
+},
+{
+"f": 1759,
+"who": [],
+"face": []
+},
+{
+"f": 1762,
+"who": [],
+"face": []
+},
+{
+"f": 1765,
+"who": [],
+"face": []
+},
+{
+"f": 1768,
+"who": [],
+"face": []
+},
+{
+"f": 1771,
+"who": [],
+"face": []
+},
+{
+"f": 1774,
+"who": [],
+"face": []
+},
+{
+"f": 1777,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1780,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1783,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1786,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1789,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1792,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1795,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1798,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1801,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1804,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1807,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1810,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1813,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1816,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1819,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1822,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+},
+{
+"f": 1825,
+"who": [
+"Girl"
+],
+"face": [
+"Girl"
+]
+}
+]
+}

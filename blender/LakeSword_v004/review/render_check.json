@@ -1,0 +1,157 @@
+{
+ "file": "/home/user/Muhammed/blender/LakeSword_v004/LakeSword_v004_60fps.blend",
+ "blender": "5.2.2 LTS",
+ "threads": 4,
+ "frames": {
+  "1": {
+   "seconds": 96.6,
+   "mean_lum": 0.524,
+   "pink": 0.0,
+   "dark": 0.0,
+   "ok": true
+  },
+  "49": {
+   "seconds": 94.7,
+   "mean_lum": 0.52,
+   "pink": 0.0,
+   "dark": 0.0,
+   "ok": true
+  },
+  "159": {
+   "seconds": 92.7,
+   "mean_lum": 0.49,
+   "pink": 0.0,
+   "dark": 0.0,
+   "ok": true
+  },
+  "290": {
+   "seconds": 91.2,
+   "mean_lum": 0.48,
+   "pink": 0.0,
+   "dark": 0.001,
+   "ok": true
+  },
+  "405": {
+   "seconds": 97.7,
+   "mean_lum": 0.49,
+   "pink": 0.0,
+   "dark": 0.001,
+   "ok": true
+  },
+  "523": {
+   "seconds": 95.2,
+   "mean_lum": 0.435,
+   "pink": 0.0,
+   "dark": 0.002,
+   "ok": true
+  },
+  "652": {
+   "seconds": 87.9,
+   "mean_lum": 0.449,
+   "pink": 0.0,
+   "dark": 0.003,
+   "ok": true
+  },
+  "738": {
+   "seconds": 78.1,
+   "mean_lum": 0.438,
+   "pink": 0.0,
+   "dark": 0.001,
+   "ok": true
+  },
+  "800": {
+   "seconds": 96.8,
+   "mean_lum": 0.358,
+   "pink": 0.0,
+   "dark": 0.002,
+   "ok": true
+  },
+  "900": {
+   "seconds": 89.0,
+   "mean_lum": 0.43,
+   "pink": 0.0,
+   "dark": 0.004,
+   "ok": true
+  },
+  "1014": {
+   "seconds": 94.4,
+   "mean_lum": 0.439,
+   "pink": 0.0,
+   "dark": 0.003,
+   "ok": true
+  },
+  "1139": {
+   "seconds": 85.8,
+   "mean_lum": 0.503,
+   "pink": 0.0,
+   "dark": 0.009,
+   "ok": true
+  },
+  "1254": {
+   "seconds": 98.5,
+   "mean_lum": 0.454,
+   "pink": 0.0,
+   "dark": 0.0,
+   "ok": true
+  },
+  "1372": {
+   "seconds": 86.9,
+   "mean_lum": 0.449,
+   "pink": 0.0,
+   "dark": 0.001,
+   "ok": true
+  },
+  "1500": {
+   "seconds": 89.6,
+   "mean_lum": 0.385,
+   "pink": 0.0,
+   "dark": 0.003,
+   "ok": true
+  },
+  "1590": {
+   "seconds": 94.8,
+   "mean_lum": 0.335,
+   "pink": 0.0,
+   "dark": 0.004,
+   "ok": true
+  },
+  "1696": {
+   "seconds": 82.0,
+   "mean_lum": 0.45,
+   "pink": 0.0,
+   "dark": 0.009,
+   "ok": true
+  },
+  "1801": {
+   "seconds": 80.1,
+   "mean_lum": 0.481,
+   "pink": 0.0,
+   "dark": 0.0,
+   "ok": true
+  },
+  "1826": {
+   "seconds": 79.2,
+   "mean_lum": 0.479,
+   "pink": 0.0,
+   "dark": 0.0,
+   "ok": true
+  }
+ },
+ "problems": [],
+ "frame_range": [
+  1,
+  1826
+ ],
+ "camera": "CAM_Film",
+ "output": "//render/LakeSword_v004_",
+ "samples": 24,
+ "adaptive": 0.05000000074505806,
+ "denoiser": "OPENIMAGEDENOISE",
+ "view": [
+  "AgX",
+  "AgX - Punchy"
+ ],
+ "worst_seconds": 98.5,
+ "worst_frame": 1254,
+ "pass": true
+}
