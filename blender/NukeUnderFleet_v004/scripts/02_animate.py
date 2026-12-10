@@ -423,6 +423,20 @@ SF = bpy.context.active_object; SF.name = "FX_SurfaceFlash"; bpy.data.collection
 msf = bpy.data.materials.new("M_SurfaceFlash"); msf.use_nodes = True
 pf = msf.node_tree.nodes["Principled BSDF"]; pf.inputs["Emission Color"].default_value = (1.0, 0.88, 0.65, 1); pf.inputs["Emission Strength"].default_value = 25.0
 pf.inputs["Base Color"].default_value = (1, 1, 1, 1); SF.data.materials.append(msf); SF.visible_shadow = False
+# v004: a soft glow (bright core fading to nothing at the rim), not a hard white disk
+_N, _L = msf.node_tree.nodes, msf.node_tree.links
+_out = next(n for n in _N if n.bl_idname == "ShaderNodeOutputMaterial")
+for _n in list(_N):
+    if _n.name != _out.name: _N.remove(_n)
+_lw = _N.new("ShaderNodeLayerWeight"); _lw.inputs["Blend"].default_value = 0.5
+_pw = _N.new("ShaderNodeMath"); _pw.operation = 'POWER'; _pw.inputs[1].default_value = 1.6; _L.new(_lw.outputs["Facing"], _pw.inputs[0])
+_inv = _N.new("ShaderNodeMath"); _inv.operation = 'SUBTRACT'; _inv.inputs[0].default_value = 1.0; _L.new(_pw.outputs[0], _inv.inputs[1])
+_em = _N.new("ShaderNodeEmission"); _em.inputs["Color"].default_value = (1.0, 0.88, 0.65, 1); _c3 = _N.new("ShaderNodeMath"); _c3.operation = 'POWER'; _c3.inputs[1].default_value = 3.0; _L.new(_inv.outputs[0], _c3.inputs[0])
+_cs = _N.new("ShaderNodeMath"); _cs.operation = 'MULTIPLY'; _cs.inputs[1].default_value = 25.0; _L.new(_c3.outputs[0], _cs.inputs[0]); _L.new(_cs.outputs[0], _em.inputs["Strength"])
+_tr = _N.new("ShaderNodeBsdfTransparent"); _mx = _N.new("ShaderNodeMixShader")
+_L.new(_inv.outputs[0], _mx.inputs[0]); _L.new(_tr.outputs[0], _mx.inputs[1]); _L.new(_em.outputs[0], _mx.inputs[2]); _L.new(_mx.outputs[0], _out.inputs["Surface"])
+for _p in SF.data.polygons: _p.use_smooth = True
+_ss = SF.modifiers.new("smooth", 'SUBSURF'); _ss.levels = _ss.render_levels = 2
 key_series(SF, "scale", [(1, Vector((0.001,) * 3)), (DET - 1, Vector((0.001,) * 3)), (DET + 2, Vector((30.0, 30.0, 18.0))), (DET + 7, Vector((55.0, 55.0, 30.0))), (DET + 16, Vector((0.001,) * 3))])
 vis(SF, 1, False); vis(SF, DET - 1, True); vis(SF, DET + 17, False)
 key_series(FL, "scale", [(1, Vector((0.001,) * 3)), (DET - 1, Vector((0.001,) * 3)), (DET + 2, Vector((6.0,) * 3)), (DET + 18, Vector((18.0,) * 3)), (DET + 40, Vector((0.001,) * 3))])

@@ -77,7 +77,7 @@ def haze_shell(N, L, M, geo, ref, k, mat_):
     return sm.outputs[0]
 
 
-def fuse_cloud(obj_name, size_k, vox_ref, vox_k, vox_min, amp_k, freq_k, rise_k, thresh=0.3, fill=False, zsq=1.0, haze=0.0):
+def fuse_cloud(obj_name, size_k, vox_ref, vox_k, vox_min, amp_k, freq_k, rise_k, thresh=0.3, fill=False, zsq=1.0, haze=0.0, big=None):
     """Replace the puff instancing of a gn_cloud object by a fused, churned surface."""
     o = O[obj_name]; g = o.modifiers["GN"].node_group; N, L = g.nodes, g.links
     M = new_mathf(N, L)
@@ -102,7 +102,10 @@ def fuse_cloud(obj_name, size_k, vox_ref, vox_k, vox_min, amp_k, freq_k, rise_k,
     v2m = N.new("GeometryNodeVolumeToMesh"); v2m.inputs["Resolution Mode"].default_value = 'Grid'
     v2m.inputs["Threshold"].default_value = thresh
     L.new(p2v.outputs[0], v2m.inputs["Volume"])
-    geo = churn(N, L, M, v2m.outputs[0], ref, amp_k, freq_k, rise_k, smooth_iter=2, zsq=zsq)
+    geo = v2m.outputs[0]
+    if big:     # large, slow, irregular swell first: the silhouette wanders (no straight tube, no even bump lattice)
+        geo = churn(N, L, M, geo, ref, big[0], big[1], big[2], w_k=0.05, detail=3.0, rough=0.5, smooth_iter=big[4], snrm_iter=10, zsq=big[3])
+    geo = churn(N, L, M, geo, ref, amp_k, freq_k, rise_k, smooth_iter=0 if big else 2, zsq=zsq)
     # dissolve (FX_Fall.y 0..1): patchy world-noise alpha, so the cloud thins and tears apart instead of shrinking
     fi = N.new("GeometryNodeObjectInfo"); fi.inputs["Object"].default_value = O["FX_Fall"]; fi.transform_space = 'ORIGINAL'
     fsx = N.new("ShaderNodeSeparateXYZ"); L.new(fi.outputs["Location"], fsx.inputs[0])
@@ -144,7 +147,8 @@ def haze_mat():
 M_HAZE = haze_mat()
 
 # column: puffs radius R0*(0.06..0.19) -> fused tube with billows; feature size ~0.45 R0
-fuse_cloud("FX_ColumnCloud", 2.0, ("FX_Column", "X"), 0.04, 0.6, 0.34, 0.30, 0.10, fill=True, zsq=0.25, haze=0.0)
+fuse_cloud("FX_ColumnCloud", 2.8, ("FX_Column", "X"), 0.05, 0.6, 0.14, 0.35, 0.12, fill=True, zsq=0.16, haze=0.0,
+           big=(0.36, 1.4, 0.06, 0.45, 30))   # 30 blur passes melt the source puffs away
 # cap: cauliflower crown
 fuse_cloud("FX_CapCloud", 1.8, ("FX_Cap", "X"), 0.022, 0.6, 0.22, 0.16, 0.03, zsq=0.7, haze=0.0)
 # surge puff crest along the mist bank (low, wide): reference = surge height
@@ -159,7 +163,7 @@ g.interface.new_socket("Geometry", in_out='INPUT', socket_type='NodeSocketGeomet
 g.interface.new_socket("Geometry", in_out='OUTPUT', socket_type='NodeSocketGeometry')
 N, L = g.nodes, g.links; M = new_mathf(N, L)
 gi = N.new("NodeGroupInput"); go = N.new("NodeGroupOutput")
-sub = N.new("GeometryNodeSubdivideMesh"); sub.inputs["Level"].default_value = 2; L.new(gi.outputs[0], sub.inputs["Mesh"])
+sub = N.new("GeometryNodeSubdivideMesh"); sub.inputs["Level"].default_value = 3; L.new(gi.outputs[0], sub.inputs["Mesh"])
 # the dome mesh is a unit sphere scaled by FX_Dome via a constraint, so it is displaced in its own unit space:
 # streaky spray -- noise stretched along the outward normal (radial jets), scrolling outward with time
 ti = N.new("GeometryNodeObjectInfo"); ti.inputs["Object"].default_value = FX_T; ti.transform_space = 'ORIGINAL'
@@ -168,18 +172,18 @@ pos = N.new("GeometryNodeInputPosition"); nrm = N.new("GeometryNodeInputNormal")
 ln = N.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; L.new(pos.outputs[0], ln.inputs[0])
 dirn = N.new("ShaderNodeVectorMath"); dirn.operation = 'NORMALIZE'; L.new(pos.outputs[0], dirn.inputs[0])
 # jets: 3D noise of the direction only (constant along a ray) = radial streaks; plus 4D churn
-nz1 = N.new("ShaderNodeTexNoise"); nz1.noise_dimensions = '4D'; nz1.inputs["Scale"].default_value = 9.0
-nz1.inputs["Detail"].default_value = 5; nz1.inputs["Roughness"].default_value = 0.65
+nz1 = N.new("ShaderNodeTexNoise"); nz1.noise_dimensions = '4D'; nz1.inputs["Scale"].default_value = 7.0
+nz1.inputs["Detail"].default_value = 2.5; nz1.inputs["Roughness"].default_value = 0.5
 L.new(dirn.outputs[0], nz1.inputs["Vector"]); L.new(M('MULTIPLY', t, 0.6), nz1.inputs["W"])
 nz2 = N.new("ShaderNodeTexNoise"); nz2.noise_dimensions = '4D'; nz2.inputs["Scale"].default_value = 5.0
-nz2.inputs["Detail"].default_value = 7; nz2.inputs["Roughness"].default_value = 0.6
+nz2.inputs["Detail"].default_value = 3; nz2.inputs["Roughness"].default_value = 0.5
 L.new(pos.outputs[0], nz2.inputs["Vector"]); L.new(M('MULTIPLY', t, 0.9), nz2.inputs["W"])
-d = M('ADD', M('MULTIPLY', M('SUBTRACT', nz1.outputs["Fac"], 0.42), 0.55), M('MULTIPLY', M('SUBTRACT', nz2.outputs["Fac"], 0.5), 0.28))
+d = M('ADD', M('MULTIPLY', M('SUBTRACT', nz1.outputs["Fac"], 0.42), 0.30), M('MULTIPLY', M('SUBTRACT', nz2.outputs["Fac"], 0.5), 0.07))
 # keep the foot under the water seated (no lift below z~0)
 sz = N.new("ShaderNodeSeparateXYZ"); L.new(pos.outputs[0], sz.inputs[0])
 fz = M('MINIMUM', M('MAXIMUM', M('MULTIPLY', M('ADD', sz.outputs["Z"], 0.3), 3.0), 0.0), 1.0)
 vs = N.new("ShaderNodeVectorMath"); vs.operation = 'SCALE'; L.new(dirn.outputs[0], vs.inputs[0]); L.new(M('MULTIPLY', d, fz), vs.inputs["Scale"])
-sp = N.new("GeometryNodeSetPosition"); L.new(store_snrm(N, L, sub.outputs[0], 4), sp.inputs["Geometry"]); L.new(vs.outputs[0], sp.inputs["Offset"])
+sp = N.new("GeometryNodeSetPosition"); L.new(store_snrm(N, L, sub.outputs[0], 6), sp.inputs["Geometry"]); L.new(vs.outputs[0], sp.inputs["Offset"])
 ssm = N.new("GeometryNodeSetShadeSmooth"); L.new(sp.outputs[0], ssm.inputs["Geometry"]); L.new(ssm.outputs[0], go.inputs[0])
 dome.modifiers.new("GN", 'NODES').node_group = g
 print("SMOKE dome")
@@ -197,7 +201,7 @@ print("SMOKE surge body")
 
 # ------------------------------------------------------------------ smoke shader
 def smoke_shader(mat, base=(0.93, 0.94, 0.95), deep=(0.40, 0.40, 0.42), edge_lo=0.02, edge_hi=0.55, feat=60.0, wisp=0.7,
-                 trans=0.30, emit_k=0.5):
+                 trans=0.30, emit_k=0.5, streak=0.35, bump=0.4):
     """Keeps the material's existing colour chain (height ramp, underside shade, the GREEN mix node 02_animate keys)
     and replaces what follows it: density variation (grey crevices), a fine billow bump, translucency, and soft,
     noise-broken edges (alpha falls off toward the silhouette, broken up by world noise -> wisps)."""
@@ -218,7 +222,7 @@ def smoke_shader(mat, base=(0.93, 0.94, 0.95), deep=(0.40, 0.40, 0.42), edge_lo=
     n1 = N.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 1.0 / feat; n1.inputs["Detail"].default_value = 6
     n1.inputs["Roughness"].default_value = 0.6; L.new(geo.outputs["Position"], n1.inputs["Vector"])
     n2 = N.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 7.0 / feat; n2.inputs["Detail"].default_value = 8
-    n2.inputs["Roughness"].default_value = 0.65; sq2 = N.new("ShaderNodeVectorMath"); sq2.operation = 'MULTIPLY'; sq2.inputs[1].default_value = (1.0, 1.0, 0.35)
+    n2.inputs["Roughness"].default_value = 0.65; sq2 = N.new("ShaderNodeVectorMath"); sq2.operation = 'MULTIPLY'; sq2.inputs[1].default_value = (1.0, 1.0, streak)
     L.new(geo.outputs["Position"], sq2.inputs[0]); L.new(sq2.outputs[0], n2.inputs["Vector"])
     dens = M('ADD', M('MULTIPLY', n1.outputs["Fac"], 0.6), M('MULTIPLY', n2.outputs["Fac"], 0.4))
     dr = N.new("ShaderNodeMapRange"); dr.inputs["From Min"].default_value = 0.30; dr.inputs["From Max"].default_value = 0.68
@@ -228,7 +232,7 @@ def smoke_shader(mat, base=(0.93, 0.94, 0.95), deep=(0.40, 0.40, 0.42), edge_lo=
     if col is not None: L.new(col, mx.inputs["B"])
     else: mx.inputs["B"].default_value = (*base, 1)
     # billow bump from the same field
-    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.4; bp.inputs["Distance"].default_value = feat * 0.05
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = bump; bp.inputs["Distance"].default_value = feat * 0.05
     L.new(n2.outputs["Fac"], bp.inputs["Height"])
     df = N.new("ShaderNodeBsdfDiffuse"); L.new(mx.outputs["Result"], df.inputs["Color"]); L.new(bp.outputs[0], df.inputs["Normal"])
     tl = N.new("ShaderNodeBsdfTranslucent"); L.new(mx.outputs["Result"], tl.inputs["Color"])
@@ -247,7 +251,7 @@ def smoke_shader(mat, base=(0.93, 0.94, 0.95), deep=(0.40, 0.40, 0.42), edge_lo=
     fs = M('ABSOLUTE', dt.outputs["Value"])
     ln_ = N.new("ShaderNodeVectorMath"); ln_.operation = 'LENGTH'; L.new(at.outputs["Vector"], ln_.inputs[0])
     has = M('GREATER_THAN', ln_.outputs["Value"], 0.3)
-    facing = M('ADD', M('MULTIPLY', has, fs), M('MULTIPLY', M('SUBTRACT', 1.0, has), lw.outputs["Facing"]))
+    facing = M('ADD', M('MULTIPLY', has, fs), M('MULTIPLY', M('SUBTRACT', 1.0, has), M('SUBTRACT', 1.0, lw.outputs["Facing"])))
     fac = M('ADD', facing, M('MULTIPLY', M('SUBTRACT', n3.outputs["Fac"], 0.5), wisp))
     sr = N.new("ShaderNodeMapRange"); sr.inputs["From Min"].default_value = edge_lo; sr.inputs["From Max"].default_value = edge_hi
     sr.interpolation_type = 'SMOOTHSTEP'; L.new(fac, sr.inputs["Value"])
@@ -259,11 +263,38 @@ def smoke_shader(mat, base=(0.93, 0.94, 0.95), deep=(0.40, 0.40, 0.42), edge_lo=
     print("SMOKE shader", mat.name)
 
 
-smoke_shader(bpy.data.materials["M_Spray"], feat=70.0, trans=0.1, edge_hi=0.38, wisp=0.5)
+# spray jets get their own, much softer copy (thin streaks of mist, not shards)
+_jm = bpy.data.materials["M_Spray"].copy(); _jm.name = "M_SprayJet"
+O["FX_SprayJets"].modifiers["GN"].node_group.nodes[next(n.name for n in O["FX_SprayJets"].modifiers["GN"].node_group.nodes
+    if n.bl_idname == "GeometryNodeSetMaterial")].inputs["Material"].default_value = _jm
+for _n in O["FX_SprayJets"].modifiers["GN"].node_group.nodes:      # longer, thinner jets
+    if _n.bl_idname == "ShaderNodeMath" and _n.operation == 'MULTIPLY' and abs(_n.inputs[1].default_value - 1.9) < 1e-6:
+        _n.inputs[1].default_value = 4.5
+smoke_shader(_jm, feat=40.0, trans=0.3, edge_lo=0.25, edge_hi=1.05, wisp=0.9, streak=0.2)
+smoke_shader(bpy.data.materials["M_Spray"], feat=70.0, trans=0.45, edge_lo=0.03, edge_hi=0.62, wisp=0.85, streak=0.08, emit_k=0.9, bump=0.2)
 smoke_shader(bpy.data.materials["M_CapCloud"], feat=160.0, trans=0.1, edge_hi=0.38, wisp=0.5)
 smoke_shader(bpy.data.materials["M_SurgePuff"], feat=14.0)
 smoke_shader(bpy.data.materials["M_Surge"], feat=22.0, edge_lo=0.05, edge_hi=0.55, wisp=0.7)
-smoke_shader(bpy.data.materials["M_Dome"], feat=25.0, deep=(0.46, 0.52, 0.56), wisp=0.9, edge_hi=0.7, emit_k=0.3)
+smoke_shader(bpy.data.materials["M_Dome"], feat=25.0, deep=(0.46, 0.52, 0.56), wisp=1.1, edge_lo=0.2, edge_hi=1.25, emit_k=0.6, trans=0.45, streak=0.12, bump=0.1)
+
+# ------------------------------------------------------------------ flash core: a soft glow, not a white disk
+fm = bpy.data.materials["M_FlashCore"]; N, L = fm.node_tree.nodes, fm.node_tree.links; M = new_mathf(N, L)
+out = next(n for n in N if n.bl_idname == "ShaderNodeOutputMaterial")
+for n in list(N):
+    if n.name != out.name: N.remove(n)
+lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
+nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 4
+tc = N.new("ShaderNodeTexCoord"); L.new(tc.outputs["Object"], nz.inputs["Vector"])
+fa = M('POWER', M('MINIMUM', M('MAXIMUM', M('ADD', M('SUBTRACT', 1.0, lw.outputs["Facing"]), M('MULTIPLY', M('SUBTRACT', nz.outputs["Fac"], 0.5), 0.5)), 0.0), 1.0), 2.2)
+em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.85, 0.97, 1.0, 1); L.new(M('MULTIPLY', fa, 40.0), em.inputs["Strength"])
+tr = N.new("ShaderNodeBsdfTransparent"); ad = N.new("ShaderNodeAddShader"); L.new(tr.outputs[0], ad.inputs[0]); L.new(em.outputs[0], ad.inputs[1])
+mx = N.new("ShaderNodeMixShader"); L.new(M('MINIMUM', M('MULTIPLY', fa, 1.6), 1.0), mx.inputs[0]); L.new(ad.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2])
+L.new(mx.outputs[0], out.inputs["Surface"])
+fc = O["FX_FlashCore"]
+for p_ in fc.data.polygons: p_.use_smooth = True
+if not any(m_.type == 'SUBSURF' for m_ in fc.modifiers):
+    ss_ = fc.modifiers.new("smooth", 'SUBSURF'); ss_.levels = ss_.render_levels = 2
+print("SMOKE flash")
 
 if "--hide-shells" in sys.argv:          # test builds only: stage B (02_animate) keeps them hidden itself
     for nm in ("FX_ColumnShell", "FX_CapShell"):
