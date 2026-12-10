@@ -84,7 +84,7 @@ if mixn:
 nt_ = JM.node_tree; P_ = [n for n in nt_.nodes if n.type == 'BSDF_PRINCIPLED'][0]
 if P_.inputs["Base Color"].is_linked:
     src_ = P_.inputs["Base Color"].links[0].from_socket
-    tc_ = nt_.nodes.new("ShaderNodeTexCoord"); nz_ = nt_.nodes.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 9.0; nz_.inputs["Detail"].default_value = 6
+    tc_ = nt_.nodes.new("ShaderNodeTexCoord"); nz_ = nt_.nodes.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 22.0; nz_.inputs["Detail"].default_value = 6
     nt_.links.new(tc_.outputs["Object"], nz_.inputs["Vector"])
     cr_ = nt_.nodes.new("ShaderNodeValToRGB"); cr_.color_ramp.elements[0].position = 0.45; cr_.color_ramp.elements[1].position = 0.62
     nt_.links.new(nz_.outputs["Fac"], cr_.inputs["Fac"])
@@ -92,7 +92,7 @@ if P_.inputs["Base Color"].is_linked:
     nt_.links.new(cr_.outputs["Color"], rag.inputs[0])
     mx_ = nt_.nodes.new("ShaderNodeMix"); mx_.data_type = 'RGBA'; mx_.inputs['B'].default_value = (0.42, 0.36, 0.26, 1)
     nt_.links.new(rag.outputs[0], mx_.inputs['Factor']); nt_.links.new(src_, mx_.inputs['A']); nt_.links.new(mx_.outputs['Result'], P_.inputs["Base Color"])
-    for f, v in ((1, 0.75), (T1 - 1, 0.75), (T1, 0.0), (GROW0, 0.0), (GROW1, 0.75)):
+    for f, v in ((1, 0.35), (T1 - 1, 0.35), (T1, 0.0), (GROW0, 0.0), (GROW1, 0.35)):
         rag.inputs[1].default_value = v; rag.inputs[1].keyframe_insert("default_value", frame=f)
     for fc in iter_fcurves(nt_.animation_data.action):
         for kp in fc.keyframe_points:
@@ -150,9 +150,8 @@ def dog_hold(dog, clip, frame_in_clip, f0, f1, blend=8):
     try:
         if a.slots: st.action_slot = a.slots[0]
     except Exception: pass
-    st.action_frame_start = frame_in_clip; st.action_frame_end = frame_in_clip + 0.01
-    st.scale = 1.0; st.repeat = 1.0
-    st.frame_end = f1
+    st.action_frame_start = frame_in_clip - 1; st.action_frame_end = frame_in_clip
+    st.repeat = 1.0; st.scale = max(1.0, float(f1 - f0))
     st.blend_in = blend; st.extrapolation = 'NOTHING'
     return st
 def dog_key(dog, f, xy, yaw_deg, z=None):
@@ -233,7 +232,7 @@ dog_clip(DF, "IDdle", 1, 200); dog_clip(DF, "Bark", 196, T1 + 2, start_at=0.2)
 dog_path(DW, [(1, (2.9, -2.6)), (T1 - 1, (2.4, -2.8))], yaw_override=lambda f: -70.0)
 dog_clip(DW, "IDdle", 1, 220); dog_clip(DW, "Bark", 216, T1 + 2, start_at=0.6)
 # rescuers are off-screen in B1: their flashlight beams sweep in from behind the camera
-def beam(name, loc, energy=900.0, size=24.0):
+def beam(name, loc, energy=350.0, size=24.0):
     bpy.ops.object.light_add(type='SPOT', location=loc); b = bpy.context.active_object; b.name = name
     b.data.energy = energy; b.data.spot_size = math.radians(size); b.data.spot_blend = 0.3; b.data.color = (1.0, 0.95, 0.82)
     b.data.shadow_soft_size = 0.03
@@ -276,7 +275,16 @@ def hug(f):
         apply_pose(GIRL, s, "cup_hold", f)
         place_hand(GIRL, s, f, P, (Wh(GIRL, "upperarm01." + o) - Wh(GIRL, "upperarm01." + s)).normalized(), (Vector((0, 0, 1)) + fw * 0.3).normalized(), skin=0.03)
         key_pole(GC, s, f, LOC(Wh(GIRL, "lowerarm01." + s) + left_of(yaw2) * sg * 0.3 + Vector((0, 0, -0.2))), kind="elbow")
-for f in range(T1, F_WALK1 - 10, 6): hug(f)
+def girl_hang(f, s_, yaw, swing=0.04, lift=0.06):
+    """arms hanging close to the body, elbows a little bent, hunched against the cold (armature space: she is scaled)"""
+    fs(f); sh = LOC(Wh(GIRL, "upperarm01." + s_)); fw = fwd_of(yaw); sg = 1 if s_ == "L" else -1
+    lat = Vector((-fw.y, fw.x, 0)) * sg
+    Wp = sh + Vector((0, 0, -0.44 + lift)) + lat * 0.03 + fw * (0.07 + swing)
+    d = (Vector((0, 0, -1)) + fw * 0.35).normalized()
+    apply_pose(GIRL, s_, "relaxed", f)
+    HG.key_hand(s_, f, Wp, d, -lat, pole=sh + Vector((0, 0, -0.3)) - fw * 0.5 + lat * 0.25)
+for i, f in enumerate(range(T1, F_WALK1 + 4, 8)):
+    for s_ in "LR": girl_hang(f, s_, yaw2, swing=0.05 * math.sin(i * 1.3 + (0 if s_ == "L" else math.pi)))
 blinks(GIRL, [T1 + 30, T1 + 70])
 # she drops to hands and knees at the door and crawls in
 F_IN0 = F_WALK1 + 18
@@ -477,10 +485,16 @@ def lick_pose(f, amt):
         apply_pose(GIRL, "R", "relaxed", f)
         place_hand(GIRL, "R", f, P, Vector((0, 0, -1)), left_of(Y5), skin=0.012)
         key_pole(GC, "R", f, LOC(sh + Vector((0, 0, -0.25)) - left_of(Y5) * 0.3 + fwd_of(Y5) * 0.1), kind="elbow")
-for f, amt in ((F_L0, 0.0), (F_L0 + 16, 0.6), (F_L0 + 26, 1.0), (F_L1 - 24, 1.0), (F_L1 - 10, 0.5), (F_L1, 0.0)):
-    lick_pose(f, amt)
-for f in range(F_L0 + 26, F_L1 - 24, 6):
-    face(f, jaw=0.3 + 0.1 * math.sin(f), smile=-0.1, squint=0.6, brow=0.0)
+# (director note 6: the wrist lick crossed her face in the preview, so the no-hand fallback: a dog's lick of the lips)
+TG = GIRL.pose.bones["tongue00"]
+def tongue(f, out):
+    TG.location = (0, out, 0); TG.keyframe_insert("location", frame=f)
+tongue(1, 0.0); tongue(F_L0, 0.0)
+for i, f in enumerate(range(F_L0, F_L1, 8)):
+    quad_pose(f, G5, Y5, hip_h=0.36, pitch=74, head_pitch=-58 + (4 if i % 2 else 0), head_yaw=-6)
+    lk = (i % 3 != 2)
+    face(f, jaw=0.32 if lk else 0.12, smile=-0.1, squint=0.6, brow=0.0); tongue(f, 0.028 if lk else 0.0)
+tongue(F_L1, 0.0)
 # "lost the ability to properly speak": lips work, no words, frustration, a hoarse growl
 F_S0 = WF(65)
 girl_hold(F_S0, WF(72) - 6, G5, Y5, step=16, head_pitch=-62, head_yaw=-8)
@@ -497,7 +511,7 @@ VAN.location = VP + Vector((10, 0, 0)); VAN.keyframe_insert("location", frame=WF
 VAN.location = VP; VAN.keyframe_insert("location", frame=WF(72) + 6)
 HL = [O["HeadlightL"], O["HeadlightR"]]
 for h in HL:
-    h.data.energy = 0; h.data.keyframe_insert("energy", frame=WF(68)); h.data.energy = 2500; h.data.keyframe_insert("energy", frame=WF(70))
+    h.data.energy = 0; h.data.keyframe_insert("energy", frame=WF(68)); h.data.energy = 300; h.data.keyframe_insert("energy", frame=WF(70))
 # she snaps her head to the lights
 quad_pose(WF(72) - 4, G5, Y5, head_pitch=-60, head_yaw=-8)
 quad_pose(WF(72) + 8, G5, Y5, head_pitch=-62, head_yaw=-45)
@@ -540,7 +554,7 @@ for f in range(FR0 - 20, WF(83) + 1, 6):
     carry(C1, H1, R1, "R", f, yw, swing=0.12 + 0.05 * math.sin(f / 10.0), fwd_extra=0.08)
 fs(FR0 - 22); key_basis(FL1, FR0 - 22, W(R1, "wrist.R") @ R_FL)
 owner_switch(FL1, FR0 - 21, R1, "wrist.R")
-FLB.data.energy = 0; FLB.data.keyframe_insert("energy", frame=FR0 - 22); FLB.data.energy = 700; FLB.data.keyframe_insert("energy", frame=FR0 - 20)
+FLB.data.energy = 0; FLB.data.keyframe_insert("energy", frame=FR0 - 22); FLB.data.energy = 150; FLB.data.keyframe_insert("energy", frame=FR0 - 20)
 FLB.data.keyframe_insert("energy", frame=T2 - 1); FLB.data.energy = 0; FLB.data.keyframe_insert("energy", frame=T2)
 # Rescuer 1 reaches out an open left hand ("take her away")
 F_RE0 = FR1 - 6
@@ -697,7 +711,7 @@ def sit(f, lean=0.0, head_pitch=4.0, head_yaw=0.0, head_roll=0.0, sniff=0.0):
         GC.key_world("IK_foot." + s, f, M)
         key_pole(GC, s, f, LOC(Vector((kn.x, kn.y - 0.6, 0.5))), kind="knee")
         sh = Wh(GIRL, "upperarm01." + s)
-        Hp = Vector((SEAT.x + sg * (0.25 - lean * 0.002), 0.30 - lean * 0.003, TT))
+        Hp = Vector((SEAT.x + sg * (0.20 - lean * 0.002), 0.27 - lean * 0.003, TT))
         surface_hand(GC, s, f, Hp, Vector((-sg * 0.35, -1, 0)).normalized(), pose="relaxed", skin=0.012, normal=(0, 0, -1))
         key_pole(GC, s, f, LOC(sh + Vector((sg * 0.35, 0.2, -0.3))), kind="elbow")
 F8 = T2
@@ -711,7 +725,7 @@ for i, f in enumerate(range(WF(106), WF(109), 6)):
 sit(WF(109) + 10, 22, 20, head_roll=10)
 for i, f in enumerate(range(WF(109) + 20, WF(111) + 10, 6)):
     sit(f, 30, 28 + (4 if i % 2 else 0), head_roll=6)
-sit(WF(112) + 4, 26, 2, head_roll=10); sit(END, 25, 0, head_roll=12)
+sit(WF(112) + 4, 8, 0, head_roll=14); sit(END, 6, -2, head_roll=16)
 face(WF(112) + 4, brow=0.4, squint=0.1, smile=0.0); face(END, brow=0.4, squint=0.2, smile=0.05)
 blinks(GIRL, [F8 + 40, WF(102), WF(110), END - 40])
 for o in (MEAT, FL1): pass

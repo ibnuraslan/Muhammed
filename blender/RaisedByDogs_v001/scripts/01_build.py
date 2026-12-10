@@ -331,6 +331,8 @@ SHED_O = bpy.data.objects["Shed"]; DOOR = bpy.data.objects["ShedDoor"]
 hinge = Vector((SHED.x + 1.085, SHED.y - 1.335, 0))
 DOOR.data.transform(Matrix.Translation(-hinge)); DOOR.location = hinge
 DOOR.rotation_euler = (0, 0, math.radians(165))   # folded flat against the outside front wall, clear of the door lane
+# the kennel has an open door hole: the door panel is removed so nothing can block the camera or her path
+bpy.data.objects.remove(DOOR, do_unlink=True)
 sc["DOOR_X"] = (SHED.x + 0.34, SHED.x + 1.06); sc["DOOR_Y"] = SHED.y - 1.335
 # straw floor inside the kennel + loose straw tufts
 bpy.ops.mesh.primitive_plane_add(size=1, location=(SHED.x, SHED.y, 0.012)); st_ = bpy.context.active_object; st_.name = "StrawFloor"
@@ -490,7 +492,7 @@ for o in new:
                 if n.type == 'BSDF_PRINCIPLED' and ("body" in nl or "paint" in nl):
                     n.inputs["Base Color"].default_value = (0.92, 0.93, 0.95, 1)
                     for l in list(n.inputs["Base Color"].links): mt.node_tree.links.remove(l)
-                    n.inputs["Roughness"].default_value = 0.3; n.inputs["Coat Weight"].default_value = 0.5
+                    n.inputs["Roughness"].default_value = 0.45; n.inputs["Coat Weight"].default_value = 0.0
 print("VAN mats", sorted({m.name for o in new if o.type == 'MESH' for m in o.data.materials if m}))
 # van: imported length along Y (front at -Y). Turn it to face +X, left side (-Y after turn) toward the run
 VAN.rotation_euler = (0, 0, math.radians(90))
@@ -507,6 +509,7 @@ LV.rotation_euler = (math.radians(90), 0, math.radians(180))
 cab_x = vmax.x - 1.15
 LV.location = (cab_x, vmax.y + 0.012, 1.25)
 LV.data.materials.append(mat_img("M_LogoVan", LOGO_D, rough=0.35)); to_col(LV, C_SET)
+LV.visible_shadow = False   # an alpha card casts a ghost-logo shadow on the door
 sc["LOGO_VAN"] = (cab_x, vmax.y, 1.25)
 # headlights (keyed on in 02)
 for s_, dy in (("L", -0.62), ("R", 0.62)):
@@ -619,6 +622,7 @@ bpy.ops.uv.cylinder_project(direction='ALIGN_TO_OBJECT', scale_to_bounds=True); 
 lm = mat_img("M_LogoMug", LOGO_W, rough=0.3)
 lm.blend_method = 'HASHED' if hasattr(lm, "blend_method") else None
 ML.data.materials.append(lm); to_col(ML, C_ROOM)
+ML.visible_shadow = False
 # keep only the front half of the decal (faces looking toward -Y) so the logo reads once, facing the girl's camera side
 bm = bmesh.new(); bm.from_mesh(ML.data)
 kill = [f for f in bm.faces if f.calc_center_median().y > -0.0 + 0.0 and (f.calc_center_median().y - 0.14) > -0.02]
