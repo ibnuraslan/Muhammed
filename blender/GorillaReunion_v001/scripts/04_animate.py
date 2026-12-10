@@ -182,10 +182,13 @@ for f in range(458, 645, 2): ride_place(f)
 Jm = ride_place(540); inv = Jm.inverted(); Rm3 = M.Rotation(R_(yawW(540)), 3, 'Z')
 for f in (458, 644):
     JU.body(f, V((0, 0, 0)), 0.0, pitch=RIDE_P); gpose(JU, f, {"hips": [("X", -55)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
-for n, bn, o_ in (("hand.L", "clavicle.L", V((0.02, -0.09, 0.04))), ("hand.R", "clavicle.R", V((-0.02, -0.09, 0.04))),
+# hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced at his hips
+for n, bn, o_ in (("hand.L", "shoulder01.L", V((0.0, 0.03, 0.09))), ("hand.R", "shoulder01.R", V((0.0, 0.03, 0.09))),
                   ("foot.L", "pelvis.L", V((0.10, 0.02, -0.02))), ("foot.R", "pelvis.R", V((-0.10, 0.02, -0.02)))):
     sc.frame_set(540); w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_
-    for f in (458, 644): JU.limb(n, f, (inv @ w) * J.scale.x, 0.0, pitch=RIDE_P if n.startswith("hand") else 0.0)
+    for f in (458, 644):
+        if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.7, -1)))
+        else: JU.limb(n, f, (inv @ w) * J.scale.x, 0.0)
 jg = stop + M.Rotation(R_(yawW(640)), 3, 'Z') @ V((0.0, -0.75, 0))
 J.location = jg; J.rotation_quaternion = M.Rotation(R_(0), 4, 'Z').to_quaternion(); J.keyframe_insert("location", frame=672); J.keyframe_insert("rotation_quaternion", frame=672)
 for f in (672,):
@@ -281,16 +284,18 @@ for n, d in (("foot.L", V((0.24, 0.16, 0.09))), ("foot.R", V((-0.24, 0.16, 0.09)
 SB.body(1940, pc(1900), 0.0)
 MAN = V((0, -0.06, 0))
 def man_hold_shoulders(f, man, gbase):
-    """his arms go AROUND the gorilla: palms on its upper back (shoulder-blade height), elbows out; the hand on the side
-    where the gorilla's head rests drops to mid-back so his arm passes under its head (no arm across its chest or face)"""
-    sc.frame_set(f); R = OB["Silverback"]; mw = R.matrix_world
+    """his arms go around the gorilla's shoulders: palms resting on top/back of its shoulders (reachable), fingers down its
+    back, elbows out; never across its chest or face. The side where its head rests: hand further back on the upper back."""
+    tops = shoulder_tops(f, gbase); R = OB["Silverback"]; mw = R.matrix_world
     C = mw @ R.pose.bones["chest"].head; Hd = mw @ R.pose.bones["head"].head
     a = V((C.x - man.x, C.y - man.y, 0)).normalized(); left = V((-a.y, a.x, 0))
     for s_ in "LR":
         side = left if s_ == "L" else -left
-        low = 0.16 if (Hd - C).dot(side) > 0.04 else 0.0
-        W = V((C.x, C.y, 0)) + a * 0.20 + side * 0.15 + V((0, 0, C.z + 0.10 - low))
-        HO.key_hand(s_, f, W, (-side * 0.6 + V((0, 0, -1))).normalized(), -a, pole=man + side * 0.8 + a * 0.25 + V((0, 0, 1.25)))
+        top = tops["R" if s_ == "L" else "L"]                 # same world side of the gorilla
+        back = 0.12 if (Hd - C).dot(side) > 0.04 else 0.05
+        W = top + a * back + V((0, 0, 0.02 - (0.05 if back > 0.1 else 0.0)))
+        HO.key_hand(s_, f, W, (a * 0.7 + V((0, 0, -0.7))).normalized(), (-a * 0.4 + V((0, 0, -1))).normalized(),
+                    pole=man + side * 0.8 + a * 0.2 + V((0, 0, 1.2)))
         apply_pose(OB["Old"], s_, "relaxed", f)
 def fit_hug(f, base, man, fd, sw, gap=0.025):
     """key the hug, then slide the gorilla so its torso front sits `gap` from the man's clothes (no interpenetration)"""

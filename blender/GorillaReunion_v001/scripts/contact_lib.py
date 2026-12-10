@@ -1,0 +1,57 @@
+"""Shared contact measurement for C17 (04c_contact_solve.py and contact_scan.py).
+signed distance of a set of points to a 'skin' (closed body mesh, inside/outside by ray parity) plus an optional
+'cloth' layer (open garment over that body): a point outside the body but under the garment counts as inside."""
+import bpy
+from mathutils import Vector as V
+from mathutils.bvhtree import BVHTree
+
+def tree(o, dg):
+    e = o.evaluated_get(dg); m = e.to_mesh()
+    t = BVHTree.FromPolygons([e.matrix_world @ v.co for v in m.vertices], [tuple(p.vertices) for p in m.polygons]); e.to_mesh_clear()
+    return t
+
+DIRS = [V(d).normalized() for d in ((1, 0.31, 0.17), (-0.23, 1, 0.41), (0.13, -0.37, 1), (-1, -0.29, -0.53), (0.37, -1, -0.19))]
+def is_inside(p, t):
+    """majority vote of ray-parity tests in five directions (the sculpt and MPFB meshes have small holes)"""
+    votes = 0
+    for axis in DIRS:
+        n, o = 0, p.copy()
+        for _ in range(40):
+            loc, nrm, i, d = t.ray_cast(o, axis, 50.0)
+            if loc is None: break
+            n += 1; o = loc + axis * 1e-4
+        votes += n % 2
+    return votes >= 3
+
+def measure(pts, skins, cloths=()):
+    """(signed distance m, outward normal at the governing surface point); negative = inside (deepest), else closest gap"""
+    deep, gap = (0.0, None), (9.0, None)
+    for p in pts:
+        ins = False
+        for t in skins:
+            loc, n, i, d = t.find_nearest(p, 0.5)
+            if loc is None: continue
+            if is_inside(p, t):
+                ins = True
+                if -d < deep[0]: deep = (-d, (loc - p).normalized() if d > 1e-6 else n.copy())
+            elif not cloths and d < gap[0]: gap = (d, n.copy())
+        if ins: continue
+        for t in cloths:
+            loc, n, i, d = t.find_nearest(p, 0.5)
+            if loc is None: continue
+            if (p - loc).dot(n) < 0:
+                if -d < deep[0]: deep = (-d, n.copy())
+            elif d < gap[0]: gap = (d, n.copy())
+    return deep if deep[1] is not None else gap
+
+def group_verts(o, dg, groups, side=None, wmin=0.5):
+    gi = {vg.index for vg in o.vertex_groups if any(vg.name.startswith(g) for g in groups) and (side is None or vg.name.endswith("." + side))}
+    e = o.evaluated_get(dg); mw = e.matrix_world
+    return [mw @ e.data.vertices[v.index].co for v in o.data.vertices if any(g.group in gi and g.weight > wmin for g in v.groups)]
+
+def modifiers_off(objs):
+    off = []
+    for o in objs:
+        for m in o.modifiers:
+            if m.type in ("SUBSURF", "MASK") and m.show_viewport: off.append(m); m.show_viewport = False
+    return off

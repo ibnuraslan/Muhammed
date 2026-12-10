@@ -1,87 +1,59 @@
 """C17 contact scan: every hand / knuckle contact, signed distance from the contact vertices to the touched surface.
-blender -b film.blend --python contact_scan.py -- out.json [frame_offset_map.json]
-Frames are on the BLOCKED timeline (run it on the film before retime_to_vo). PASS = min signed distance in [0, 3] mm
-(touching, never inside). Signed distance: closest point on the target's evaluated surface, sign from its normal.
-Knuckles: gorilla hand + foot vertices vs the Ground on every frame where that limb is planted (lowest vertex < 4 cm)."""
-import bpy, sys, json, math
+blender -b film.blend --python contact_scan.py -- out.json
+Run on the film BEFORE retime_to_vo (frames are on the blocked timeline). PASS = signed distance in [0, 3] mm
+(touching, never inside). Inside/outside: ray-parity majority vote against the closed body ('skin'); a point under the
+garment ('cloth') counts as inside. Knuckles/soles: for each stance (run of frames where the limb's lowest vertex is
+within 2 cm of the terrain), the lowest point over the stance must sit 0-3 mm above the ground."""
+import bpy, sys, json
 from mathutils import Vector as V
-from mathutils.bvhtree import BVHTree
+sys.path.insert(0, "/home/user/Muhammed/blender/GorillaReunion_v001/scripts")
+from contact_lib import tree, measure, group_verts, modifiers_off
 out = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene; OB = bpy.data.objects
-
-def ev(o, dg):
-    return o.evaluated_get(dg)
-
-def no_subsurf(objs):
-    for o in objs:
-        for m in o.modifiers:
-            if m.type in ("SUBSURF", "MASK"): m.show_viewport = False
-
-def verts(o, dg, groups, wmin=0.5, side=None):
-    gi = {vg.index for vg in o.vertex_groups if any(vg.name == g or vg.name.startswith(g) for g in groups) and (side is None or vg.name.endswith("." + side))}
-    e = ev(o, dg); mw = e.matrix_world
-    return [mw @ e.data.vertices[v.index].co for v in o.data.vertices if any(g.group in gi and g.weight > wmin for g in v.groups)]
-
-def bvh(objs, dg):
-    trees = []
-    for o in objs:
-        e = ev(o, dg); m = e.to_mesh(); m.transform(e.matrix_world)
-        trees.append(BVHTree.FromPolygons([v.co.copy() for v in m.vertices], [tuple(p.vertices) for p in m.polygons]))
-        e.to_mesh_clear()
-    return trees
-
-def min_signed(pts, trees):
-    """most negative distance if anything is inside, else the smallest positive gap"""
-    inside, gap = 0.0, 9.0
-    for p in pts:
-        for t in trees:
-            loc, n, i, d = t.find_nearest(p, 0.3)
-            if loc is None: continue
-            if (p - loc).dot(n) < 0: inside = min(inside, -d)
-            else: gap = min(gap, d)
-    return inside if inside < 0 else gap
-
+modifiers_off([o for o in OB if o.type == 'MESH'])
 CONTACTS = [
-    ("keeper R hand on bottle", "Young.body", ["finger1-", "finger2-", "finger3-", "finger4-", "finger5-"], "R", ["Bottle"], (130, 250, 400, 450)),
-    ("juvenile hands on keeper shoulders", "Juvenile.mesh", ["hand.L", "hand.R"], None, ["Young.male_casualsuit03", "Young.body"], (480, 540, 620)),
-    ("juvenile feet on keeper hips", "Juvenile.mesh", ["foot.L", "foot.R"], None, ["Young.male_casualsuit03", "Young.body"], (480, 540, 620)),
-    ("gorilla hands on his back (hug 1)", "Silverback.mesh", ["hand.L", "hand.R"], None, ["Old.male_casualsuit01"], (2030, 2200, 2394)),
-    ("his hands on gorilla back (hug 1)", "Old.body", ["finger", "metacarpal"], None, ["Silverback.mesh"], (2030, 2200, 2394)),
-    ("gorilla hand on his hand (goodbye)", "Silverback.mesh", ["hand.L"], None, ["Old.body"], (2885, 2910, 2930)),
-    ("gorilla hands on his back (hug 2)", "Silverback.mesh", ["hand.L", "hand.R"], None, ["Old.male_casualsuit01"], (3040, 3120, 3180)),
-    ("his hands on gorilla back (hug 2)", "Old.body", ["finger", "metacarpal"], None, ["Silverback.mesh"], (3040, 3120, 3180)),
+    ("keeper R hand on bottle", "Young.body", ["finger", "metacarpal"], "R", ["Bottle"], [], (130, 250, 400, 450)),
+    ("juvenile hands on keeper", "Juvenile.mesh", ["hand."], None, ["Young.body"], ["Young.male_casualsuit03"], (480, 540, 620)),
+    ("juvenile feet on keeper", "Juvenile.mesh", ["foot."], None, ["Young.body"], ["Young.male_casualsuit03"], (480, 540, 620)),
+    ("gorilla hands on his back (hug 1)", "Silverback.mesh", ["hand."], None, ["Old.body"], ["Old.male_casualsuit01"], (2030, 2120, 2200, 2394)),
+    ("his hands on gorilla (hug 1)", "Old.body", ["finger", "metacarpal"], None, ["Silverback.mesh"], [], (2030, 2120, 2200, 2394)),
+    ("gorilla hand on his hand (goodbye)", "Silverback.mesh", ["hand.L"], None, ["Old.body"], [], (2885, 2910, 2930)),
+    ("gorilla hands on his back (hug 2)", "Silverback.mesh", ["hand."], None, ["Old.body"], ["Old.male_casualsuit01"], (3040, 3120, 3180)),
+    ("his hands on gorilla (hug 2)", "Old.body", ["finger", "metacarpal"], None, ["Silverback.mesh"], [], (3040, 3120, 3180)),
 ]
 res = {"contacts": [], "knuckles": {}}
-allobjs = [OB[n] for n in ("Young.body", "Old.body", "Juvenile.mesh", "Silverback.mesh", "SilverbackOpen.mesh", "Female.mesh", "Kid.mesh",
-                           "Young.male_casualsuit03", "Old.male_casualsuit01") if n in OB]
-no_subsurf(allobjs)
-for name, src, groups, side, targets, frames in CONTACTS:
+for name, src, groups, side, skins, cloths, frames in CONTACTS:
     for f in frames:
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
-        pts = verts(OB[src], dg, groups, side=side)
-        if not pts: res["contacts"].append(dict(name=name, frame=f, error="no vertices")); continue
-        d = min_signed(pts, bvh([OB[t] for t in targets if t in OB], dg))
-        res["contacts"].append(dict(name=name, frame=f, mm=round(d * 1000, 1), ok=(0.0 <= d <= 0.003)))
-        print("CONTACT", name, f, round(d * 1000, 1), "mm")
-g_tree = bvh([OB["Ground"]], bpy.context.evaluated_depsgraph_get())
-for rig, mesh, rng in (("SilverbackOpen", "SilverbackOpen.mesh", range(1, 136, 2)), ("Silverback", "Silverback.mesh", range(1300, 1901, 6)),
-                       ("Juvenile", "Juvenile.mesh", range(715, 845, 4)), ("Female", "Female.mesh", range(2470, 2661, 6)), ("Kid", "Kid.mesh", range(2470, 2661, 6))):
-    if mesh not in OB: continue
-    rows = []
+        pts = group_verts(OB[src], dg, groups, side)
+        d, n = measure(pts, [tree(OB[t], dg) for t in skins], [tree(OB[t], dg) for t in cloths])
+        ok = 0.0 <= d <= 0.003
+        res["contacts"].append(dict(name=name, frame=f, mm=round(d * 1000, 1), ok=ok))
+        print("CONTACT", "OK  " if ok else "FAIL", name, f, round(d * 1000, 1), "mm")
+gt = tree(OB["Ground"], bpy.context.evaluated_depsgraph_get())
+def ground_gap(p):
+    h = gt.ray_cast(V((p.x, p.y, p.z + 5.0)), V((0, 0, -1)), 20.0)
+    return p.z - h[0].z if h[0] is not None else 9.0
+for rig, mesh, rng in (("SilverbackOpen", "SilverbackOpen.mesh", range(1, 136)), ("Silverback", "Silverback.mesh", range(1300, 1901, 2)),
+                       ("Juvenile", "Juvenile.mesh", range(715, 845)), ("Female", "Female.mesh", range(2470, 2661, 2)), ("Kid", "Kid.mesh", range(2470, 2661, 2))):
+    low = {l: [] for l in ("hand.L", "hand.R", "foot.L", "foot.R")}
     for f in rng:
         sc.frame_set(f)
         if OB[mesh].hide_render: continue
         dg = bpy.context.evaluated_depsgraph_get()
-        for limb in ("hand.L", "hand.R", "foot.L", "foot.R"):
-            pts = verts(OB[mesh], dg, [limb])
-            if not pts: continue
-            low = min(pts, key=lambda p: p.z)
-            loc, n, i, d = g_tree[0].find_nearest(low, 1.0)
-            if loc is None: continue
-            s = d if (low - loc).dot(n) >= 0 else -d
-            if s < 0.04: rows.append((f, limb, round(s * 1000, 1)))
-    bad = [r for r in rows if not (0.0 <= r[2] / 1000 <= 0.003)]
-    res["knuckles"][rig] = dict(planted=len(rows), bad=len(bad), worst=sorted(bad, key=lambda r: abs(r[2]))[-8:])
-    print("KNUCKLES", rig, len(rows), "planted,", len(bad), "outside 0-3 mm", sorted(bad, key=lambda r: abs(r[2]))[-5:])
+        for l in low:
+            pts = group_verts(OB[mesh], dg, [l])
+            if pts: low[l].append((f, min(ground_gap(p) for p in pts)))
+    stances, bad = 0, []
+    for l, seq in low.items():
+        run = []
+        for f, g in seq + [(None, 9.0)]:
+            if g < 0.02: run.append((f, g)); continue
+            if run:
+                m = min(run, key=lambda r: r[1]); stances += 1
+                if not (0.0 <= m[1] <= 0.003): bad.append((l, run[0][0], run[-1][0], round(m[1] * 1000, 1)))
+                run = []
+    res["knuckles"][rig] = dict(stances=stances, bad=bad)
+    print("KNUCKLES", rig, stances, "stances,", len(bad), "outside 0-3 mm:", bad[:8])
 json.dump(res, open(out, "w"), indent=1)
 print("CONTACT_SCAN_DONE")
