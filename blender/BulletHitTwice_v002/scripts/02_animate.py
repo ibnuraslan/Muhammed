@@ -325,7 +325,7 @@ key_face(MAN, 1392, smile=-0.2, jaw=0.1, brow=-0.6, squint=0.5)
 # to the crates; pick a match from the box; strike it on the box side; back to the fuse end
 CT = Vector(sc["CRATE_TOP"]); MBOX = Vector(sc["MBOX"])
 _to = (Vector((DYN_STAND.x, DYN_STAND.y, 0)) - Vector((MBOX.x, MBOX.y, 0))).normalized()
-CR_STAND = Vector((MBOX.x, MBOX.y, 0)) + _to * 0.60          # v002: no reach to the box any more; hands clear of the crates
+CR_STAND = Vector((MBOX.x, MBOX.y, 0)) + _to * 0.75          # v002: no reach to the box any more; hands clear of the crates
 cpath = path_fn([(1426, (DYN_STAND.x, DYN_STAND.y)), (1446, (CR_STAND.x, CR_STAND.y))])
 cdir = -_to
 H.walk(cpath, lambda f: yaw_of(-DN) + (yaw_of(cdir) - yaw_of(-DN)) * smoothstep((f - 1426) / 20.0), 1426, 1446, stride=0.55)
@@ -352,7 +352,7 @@ def dirs_around(base, tilts, step=20):
     return out
 for f, fl_ in ((1446, 14.0), (1452, 22.0), (1470, 18.0)):
     stand(H, ctrl, f, CR_STAND, yaw_of(cdir), flex=fl_); hang_hand(ctrl, "L", f, out=0.08)      # clear of the crate side
-hang_hand(ctrl, "R", 1440); hang_hand(ctrl, "R", 1446, out=0.12, swing=-0.05)      # out from the crate side before he raises the match
+hang_hand(ctrl, "R", 1440); hang_hand(ctrl, "R", 1444, out=0.14, swing=-0.05, lift=0.22)      # out from the crate side before he raises the match
 PRH = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.45)) + cdir * 0.1 - cside * 0.35
 # v002 (director's finger check, simplify rule): no pinch off the box (the thumb went under the match into the box and
 # the knuckles into the lid). The match is already in his right hand from the walk to the crate (it appears unseen,
@@ -362,8 +362,8 @@ owner_switch(MATCH, 1431, MAN, "wrist.R", log=log)
 apply_pose(MAN, "R", "pinch", 1431)
 HOLD = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.12)) + cdir * 0.22 - cside * 0.04      # well above the lid
 SDIR = (cdir * 0.55 + UP * 0.83).normalized()
-fs(1448); Kup = KMATCH(HOLD() - cdir * 0.16 + UP * 0.06, SDIR)          # up and back first: the hand rises clear of the lid edge
-key_prop_hand(ctrl, "R", 1449, Kup, R_PINCH, pose="pinch", pole=PRH(), search=True, tol_deg=90)
+fs(1447); Kup = KMATCH(HOLD() - cdir * 0.16 + UP * 0.06, SDIR)          # up and back first: the hand rises clear of the lid edge
+key_prop_hand(ctrl, "R", 1448, Kup, R_PINCH, pose="pinch", pole=PRH(), search=True, tol_deg=90)
 for f, lift in ((1452, 0.0), (1457, 0.035), (1461, 0.0), (1468, 0.01)):
     fs(f - 1); Kw = KMATCH(HOLD() + UP * lift, SDIR)
     e, a_ = key_prop_hand(ctrl, "R", f, Kw, R_PINCH, pose="pinch", pole=PRH(), search=True, tol_deg=12)
