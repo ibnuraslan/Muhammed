@@ -270,7 +270,7 @@ for f, lean in ((1126, 6.0), (1140, 14.0), (1152, 5.0), (1168, 17.0), (1184, 6.0
             Mb = Mg.copy(); Mb.translation = Mg.translation + HD2 * 0.015 + Vector((0, 0, 0.005))
             ctrl.key_world("IK_hand." + s_, 1125, Mb, rot=True); apply_pose(MAN, s_, "relaxed", 1125)
         fs(1126); Mg = MAN.matrix_world @ MAN.pose.bones["IK_hand.L"].matrix          # as the lean starts the left palm stays 4 mm off
-        Mc = Mg.copy(); Mc.translation = Mg.translation + HD2 * 0.004 + Vector((0, 0, 0.003)); ctrl.key_world("IK_hand.L", 1128, Mc, rot=True)
+        Mc = Mg.copy(); Mc.translation = Mg.translation + HD2 * 0.008 + Vector((0, 0, 0.004)); ctrl.key_world("IK_hand.L", 1128, Mc, rot=True)
     key_head(ctrl, f, 0.0, 15.0 - lean * 0.3)
     key_face(MAN, f, smile=-0.3 if lean > 10 else 0.0, jaw=0.25 if lean > 10 else 0.0, brow=-0.8 if lean > 10 else -0.3, squint=0.9 if lean > 10 else 0.3)
 for s_ in "LR":
