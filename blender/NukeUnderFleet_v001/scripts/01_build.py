@@ -708,9 +708,9 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     L.new(sr.outputs[0], a3.inputs[0]); L.new(a2.outputs[0], a3.inputs[1]); L.new(trn.outputs[0], a3.inputs[2])
     L.new(a3.outputs[0], out.inputs["Surface"])
     return m
-cloud_mat(M_SPRAY, low=(0.50, 0.46, 0.42), hrange=520.0, under=(0.45, 0.43, 0.42), under_amt=0.55)
+cloud_mat(M_SPRAY, low=(0.50, 0.46, 0.42), hrange=520.0, under=(0.45, 0.43, 0.42), under_amt=0.55, soft=False)
 M_CAPMAT = cloud_mat(bpy.data.materials.new("M_CapCloud"), col=(0.97, 0.95, 0.93), shadow=(0.55, 0.5, 0.55), emit=0.3, low=(0.90, 0.88, 0.86),
-                     under=(0.42, 0.36, 0.33), under_amt=0.85)
+                     under=(0.42, 0.36, 0.33), under_amt=0.85, soft=False)
 M_SURGE = cloud_mat(bpy.data.materials.new("M_Surge"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3)
 M_DOME = cloud_mat(bpy.data.materials.new("M_Dome"), col=(0.92, 0.96, 0.98), shadow=(0.45, 0.62, 0.70), emit=0.25, name_green="DOME_GREEN", soft=False)
 M_GLOW = mat("M_FlashCore", (1, 1, 1), emit=((0.85, 0.97, 1.0), 40.0)); add_fog(M_GLOW)
@@ -734,7 +734,7 @@ FLASH.scale = (0.001, 0.001, 0.001)
 
 # column, cap and base surge: geometry-nodes puff clouds driven by the FX empties
 def puff_mesh():
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1.0)     # 320 faces: render budget
     p = bpy.context.active_object; p.name = "FX_Puff"; to_col(p, C_FX)
     t_ = bpy.data.textures.new("T_Puff", 'CLOUDS'); t_.noise_scale = 0.32; t_.noise_depth = 3
     d_ = p.modifiers.new("d", 'DISPLACE'); d_.texture = t_; d_.strength = 0.55
@@ -843,8 +843,8 @@ def gn_cloud(name, kind, m, count, seed):
     o = bpy.data.objects.new(name, bpy.data.meshes.new(name)); C_FX.objects.link(o)
     md = o.modifiers.new("GN", 'NODES'); md.node_group = g
     return o
-COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 17000, 11)
-CAP = gn_cloud("FX_CapCloud", 'cap', M_CAPMAT, 9000, 21)
+COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 6500, 11)
+CAP = gn_cloud("FX_CapCloud", 'cap', M_CAPMAT, 4000, 21)
 SURGE = gn_cloud("FX_SurgeCloud", 'surge', M_SURGE, 5000, 31)
 def gn_surge_body():
     g = bpy.data.node_groups.new("GN_SurgeBody", 'GeometryNodeTree')
@@ -883,7 +883,7 @@ M_SHELL = bpy.data.materials.new("M_MistShell"); M_SHELL.use_nodes = True
 nts_, outs_ = nodes_clear(M_SHELL)
 lw_ = nts_.nodes.new("ShaderNodeLayerWeight"); lw_.inputs["Blend"].default_value = 0.35
 mr_ = nts_.nodes.new("ShaderNodeMapRange"); mr_.inputs["From Min"].default_value = 0.15; mr_.inputs["From Max"].default_value = 0.95
-mr_.inputs["To Min"].default_value = 0.42; mr_.inputs["To Max"].default_value = 0.0
+mr_.inputs["To Min"].default_value = 0.58; mr_.inputs["To Max"].default_value = 0.0
 nts_.links.new(lw_.outputs["Facing"], mr_.inputs["Value"])
 nzs = nts_.nodes.new("ShaderNodeTexNoise"); nzs.inputs["Scale"].default_value = 0.02; nzs.inputs["Detail"].default_value = 5
 mls = nts_.nodes.new("ShaderNodeMath"); mls.operation = 'MULTIPLY'; nts_.links.new(mr_.outputs[0], mls.inputs[0]); nts_.links.new(nzs.outputs["Fac"], mls.inputs[1])
@@ -996,10 +996,12 @@ eye_group_fix()
 # ================================================================== render look + save
 cy = sc.cycles
 cy.samples = 24; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.use_denoising = True
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 32
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.transparent_max_bounces = 12
 cy.caustics_reflective = False; cy.caustics_refractive = False
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.25
+for o in bpy.data.objects:      # the slow clouds need no motion blur (render budget)
+    if o.name.startswith("FX_"): o.cycles.use_motion_blur = False
 sc["CABLE_TOP"] = list(CABLE_TOP)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("BUILD_DONE", OUT)

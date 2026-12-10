@@ -21,8 +21,8 @@ B = json.load(open(os.path.join(pkg, "beats.json")))
 sc.frame_start, sc.frame_end = 1, B["end"]
 sc.render.use_motion_blur = False
 cy = sc.cycles
-cy.samples = 20; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 4
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 32
+cy.samples = 10; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.12; cy.adaptive_min_samples = 4
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.transparent_max_bounces = 12
 cy.caustics_reflective = False; cy.caustics_refractive = False
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
