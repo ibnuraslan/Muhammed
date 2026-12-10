@@ -41,37 +41,6 @@ for _, car in PAIRS:
     piv.parent = body; piv.matrix_parent_inverse = Matrix.Identity(4); piv.matrix_basis = rel
     print("DRVGRIP", piv.name, "-> parent", body.name, "local", [round(x, 3) for x in rel.translation])
 
-# 1b. reach: the red car's driver (casualsuit01) sat too far back for his arms; in the original keys his hands
-#     stopped 8-32 cm short of the rim (1242-1386) and the right hand 7.5 cm short from 1626 on. Per root key,
-#     move his body toward the wheel along the hands' reach error until both wrists reach their IK targets.
-def root_fcs(rig):
-    g = {}
-    for fc in fcurves(rig):
-        if fc.data_path == 'pose.bones["root"].location': g[fc.array_index] = fc
-    return g
-for rn, _ in PAIRS:
-    rig = O[rn]; RL = root_fcs(rig); pb = rig.pose.bones["root"]
-    nk = len(RL[0].keyframe_points); worst = 0.0; moved = 0.0
-    for j in range(nk):
-        f = round(RL[0].keyframe_points[j].co.x)
-        for it in range(6):
-            sc.frame_set(f)
-            err = Vector()
-            for sd in "LR":
-                e = rig.pose.bones["IK_hand." + sd].matrix.translation - rig.pose.bones["wrist." + sd].matrix.translation
-                if e.length > 0.003: err += e
-            if err.length < 0.003: break
-            M = pb.matrix.copy(); M.translation += err * 0.8; pb.matrix = M
-            bpy.context.view_layer.update()
-            for i in range(3):
-                kp = RL[i].keyframe_points[j]; v = pb.location[i]; dy = v - kp.co.y
-                kp.co.y = v; kp.handle_left.y += dy; kp.handle_right.y += dy
-                RL[i].update()
-        sc.frame_set(f)
-        e = max((rig.pose.bones["IK_hand." + sd].matrix.translation - rig.pose.bones["wrist." + sd].matrix.translation).length for sd in "LR")
-        worst = max(worst, e)
-    print("DRVGRIP", rn, "reach pass: root keys", nk, "worst wrist-target gap after", round(worst * 1000, 1), "mm", flush=True)
-
 # 2. one clean grip per driver ----------------------------------------------------------
 HANDY = ("wrist", "finger", "metacarpal", "lowerarm")
 def wear(rig):
@@ -123,6 +92,37 @@ for rn, car in PAIRS:
         for kp in fc.keyframe_points:
             dy = v - kp.co.y; kp.co.y = v; kp.handle_left.y += dy; kp.handle_right.y += dy
         fc.update()
+
+# 2b. reach (after the freeze, which moves the IK targets): the red car's driver (casualsuit01) sat too far back for his arms; in the original keys his hands
+#     stopped 8-32 cm short of the rim (1242-1386) and the right hand 7.5 cm short from 1626 on. Per root key,
+#     move his body toward the wheel along the hands' reach error until both wrists reach their IK targets.
+def root_fcs(rig):
+    g = {}
+    for fc in fcurves(rig):
+        if fc.data_path == 'pose.bones["root"].location': g[fc.array_index] = fc
+    return g
+for rn, _ in PAIRS:
+    rig = O[rn]; RL = root_fcs(rig); pb = rig.pose.bones["root"]
+    nk = len(RL[0].keyframe_points); worst = 0.0; moved = 0.0
+    for j in range(nk):
+        f = round(RL[0].keyframe_points[j].co.x)
+        for it in range(6):
+            sc.frame_set(f)
+            err = Vector()
+            for sd in "LR":
+                e = rig.pose.bones["IK_hand." + sd].matrix.translation - rig.pose.bones["wrist." + sd].matrix.translation
+                if e.length > 0.003: err += e
+            if err.length < 0.003: break
+            M = pb.matrix.copy(); M.translation += err * 0.8; pb.matrix = M
+            bpy.context.view_layer.update()
+            for i in range(3):
+                kp = RL[i].keyframe_points[j]; v = pb.location[i]; dy = v - kp.co.y
+                kp.co.y = v; kp.handle_left.y += dy; kp.handle_right.y += dy
+                RL[i].update()
+        sc.frame_set(f)
+        e = max((rig.pose.bones["IK_hand." + sd].matrix.translation - rig.pose.bones["wrist." + sd].matrix.translation).length for sd in "LR")
+        worst = max(worst, e)
+    print("DRVGRIP", rn, "reach pass: root keys", nk, "worst wrist-target gap after", round(worst * 1000, 1), "mm", flush=True)
 
 # 3. the frozen grip still closed through the rim (wrap_grip is tighter than the rim): per hand, open the
 #    fingers a little and slide the IK hand a few mm, keeping skin within 4 mm of the rim (no gap) ------------
