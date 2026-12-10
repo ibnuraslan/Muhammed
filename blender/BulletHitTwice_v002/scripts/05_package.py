@@ -34,13 +34,8 @@ cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmissi
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
-first = {}
-for im in list(bpy.data.images):
-    key = re.sub(r"\.\d{3}$", "", im.name)
-    if key in first and im.size[:] == first[key].size[:]:
-        im.user_remap(first[key]); bpy.data.images.remove(im)
-    else:
-        first.setdefault(key, im)
+# v002 (director): NO de-duplication by image name. Different GLBs all name their textures Image_0, Image_1...,
+# and a name-keyed merge swaps textures between models in the packed file. Every image is kept as it is.
 KEEP2K = ("young_caucasian_male_diffuse", "short02", "DaKrasFilms", "news_1905", "Image_0")
 for im in bpy.data.images:
     if im.size[0] == 0: continue
