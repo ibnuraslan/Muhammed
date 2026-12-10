@@ -35,3 +35,31 @@ Should-fix highlights:
 - limb_check ARMBODY on the girl in every all-fours frame: a false positive (the upper-arm axis runs through the deltoid in that pose). Crops show the sleeves outside the torso.
 - body_prop_cross: the room contacts are seat/tabletop contacts (side render clean). The bowls are now clear.
 - qa_check CAMJUMP: f369 / f2038–2039 are the two hidden jumps inside the white flashes.
+
+---
+# Round 3 (last round): self-QC = FAIL. Stopping, as the director instructed
+
+Preview: `review/preview.mp4` (VO + SFX, 39.27 s). I watched every page. Then a fresh independent reviewer read all ten contact pages and the MP4.
+
+## Fixed this round (both confirmed)
+- Hi-vis jackets are now saturated orange with a grey reflective band and no emission.
+- The black dog lies beside her in the kennel. The inverted Sit pose is gone.
+- In the ring the black dog stands beside her. Its jaw opens on each bark (a jaw-open layer added on top of the clip) and its paws stay out of the bowls.
+- The van is hidden in the flashback. The DA KRAS FILMS logo is clearly readable for about 1.67 s (f1556–1656).
+- The meat arc is lower and believable. Skin has more subsurface, and the close-ups get a warmer key.
+- Geometry checks: no dog intersects the girl's mesh and no dog enters a bowl (proximity check, every 3rd frame).
+- The camera has no jumps outside the two flashes. One exception: a 25° turn at f1506, the start of the motivated whip pan.
+
+## Still failing (frame ranges from the independent review)
+1. **Kneel / hand beat (f1921–2031):** the rescuer's entrance is not seen. His head blurs across the bottom of the frame at f1921–1931 as the camera passes over him. His right hand holds the torch up at chest height, so it reads as a raised object, not a relaxed arm. The offered palm is not clearly open and low. His head touches the top edge at f1996–2031. Hard white light rectangles on the snow at f1951–2031 come from light through the kennel gaps.
+2. **Eating (f1216–1271):** the face is hidden for most of the beat (only the top of her head shows), and the ponytail sticks up at f1256–1266. Her face reads only from f1276.
+3. **Camera brushes:** f1661–1676 (whip off the logo, the fence mesh fills the frame and the van wheel smears past); f1921–1931 (over the kneeling rescuer).
+4. **Faces cut at the edge in moving holds:** f1531–1546, f1786–1801, f1856–1876 (rescuer 1).
+5. **Dog crowding:** f1896–1911, where the white dog's snout meets the black dog and the black dog blocks her head after the dogs run to the meat. The tan dog's head is close to hers at f1081–1101 (borderline). The black dog is slightly against her hip at f566–606.
+6. **Prop:** f1826–1846, the meat in rescuer 2's hand passes into rescuer 1's thigh.
+7. **Readability:** the white and cream dogs nearly vanish against the snow (f1511, f1771–1786).
+8. **Should-fix:** no rescuer appears in the opening (f1–360); a blur at the lower left at f236–261; her head is cropped in the f1401–1496 close-up; a shadow with no caster at f851–866; an unidentified teal box behind the fence at f381–421.
+
+The pipeline checks ran on the build before the late camera and arm fixes (`review/qc6`, scratch). clip_scan flagged the rescuer 2 arm self-intersection at f1807–1873, since fixed. It also flagged rescuer 1 touching the girl at f2011–2017; I kept her face back from his hand, but the reviewer reports the contact as weak, not as a penetration. limb_check's ARMBODY flags on the all-fours frames are the same false positive as in round 2. body_prop_cross flagged the room table and chair as contacts; the table scene is clean in the preview.
+
+No .blend is pushed, and the package is not marked READY.
