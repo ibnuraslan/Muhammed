@@ -55,10 +55,10 @@ F_DOORWAY = S("B6", 1.0); F_CK = S("B6", 1.45); F_WS = S("B6", 4.8); F_OUT = S("
 # runway (<= 1 s) -> touchdown (<= 0.7 s) -> in through a cabin window to the man in red, relieved, in his seat
 F_IN1 = F_OUT + 62                 # the camera re-enters the cockpit through the windscreen
 F_CLOUD = F_IN1 + 50               # (the descent through the clouds is seen through the windscreen)
-F_OUT2 = S("B7", 4.3)              # out through the windscreen again, ahead of the plane
+F_OUT2 = S("B7", 4.3) + 20         # out through the windscreen again, ahead of the plane (v002: more pilot, less exterior)
 F_LOW = F_OUT2 - 30
-F_TD = F_OUT2 + 80                 # touchdown
-F_IN2 = F_TD + 52                  # in through a cabin window
+F_TD = F_OUT2 + 60                 # touchdown (plane over the runway <= 1 s)
+F_IN2 = F_TD + 38                  # in through a cabin window (touchdown <= 0.7 s)
 F_SEAT = F_WS + 7                  # the hero is in his seat from here (off camera until F_IN2)
 log("events", dict(BLOW=F_BLOW, SUCK=F_SUCK, REW=(F_REW0, F_REW1), RISE=F_RISE0, TOP=F_TOP, ORB=F_ORB, DOWN=F_DOWN, ALARM=F_ALARM,
                    GRAB=F_GRAB, DOORWAY=F_DOORWAY, WS=F_WS, OUT=F_OUT, CLOUD=F_CLOUD, LOW=F_LOW, TD=F_TD, END=END))
@@ -822,7 +822,7 @@ for f in range(1, END + 1, 4):
 # the plane's own attitude outside: bank left to divert, level, slight nose-down descent, the flare, the touchdown
 EXT_ROOT.rotation_mode = 'XYZ'
 ATT = [(1, 0, 0, 0), (F_OUT, 0, 0, 0), (F_OUT + 34, -2, -20, 8), (F_IN1 - 16, 0, 0, 0), (F_OUT2 + 12, 0, 0, 0),   # level while the camera crosses the skin
-       (F_OUT2 + 40, -3, 0, 0), (F_TD - 20, 4, 0, 0), (F_TD, 3, 0, 0), (F_TD + 30, 0, 0, 0), (END, 0, 0, 0)]
+       (F_OUT2 + 26, -3, 0, 0), (F_TD - 20, 4, 0, 0), (F_TD, 3, 0, 0), (F_TD + 30, 0, 0, 0), (END, 0, 0, 0)]
 apx = pchip([(a[0], a[1]) for a in ATT]); arl = pchip([(a[0], a[2]) for a in ATT]); ahd = pchip([(a[0], a[3]) for a in ATT])
 for f in keyrange(1, END, 2):
     EXT_ROOT.rotation_euler = (math.radians(apx(f)), math.radians(arl(f)), 0)
@@ -881,8 +881,8 @@ for s_ in "LR":
     hand_on_thigh(HERO, s_, END, u=0.55 if s_ == "L" else 0.5, inward=0.3)
 key_face(HERO.rig, F_SEAT, brow=0.3, jaw=0.04)
 key_face(HERO.rig, F_IN2 + 10, brow=0.35, jaw=0.05, smile=0.1)
-key_face(HERO.rig, F_IN2 + 50, brow=0.15, jaw=0.18, smile=0.25)                # the long exhale
-key_face(HERO.rig, F_IN2 + 90, brow=0.0, jaw=0.03, smile=0.6)                  # relieved smile
+key_face(HERO.rig, F_IN2 + 45, brow=0.15, jaw=0.14, smile=0.45)                # the long exhale
+key_face(HERO.rig, F_IN2 + 80, brow=0.0, jaw=0.0, smile=0.95)                 # relieved smile
 key_face(HERO.rig, END, brow=0.0, jaw=0.03, smile=0.65)
 blinks(HERO.rig, [F_IN2 + 30, F_IN2 + 100])
 for fc in _hmute: fc.mute = False
@@ -985,15 +985,14 @@ KE(F_OUT2 + 14, Vector((-0.4, 16.0, 2.2)), Vector((0.0, 40.0, 0.0)), 20)
 EXTK.sort(key=lambda k: k[0])
 EXTG = []      # ground keys (relative to the touchdown point): the plane over the runway, the wheels hitting, it thunders past
 def KG(f, loc, lens): EXTG.append((int(f), Vector(loc), lens))
-KG(F_OUT2 + 34, Vector((-14.0, 46.0, 5.0)), 26)
-KG(F_TD - 30, Vector((-13.0, 24.0, 1.1)), 26)
+KG(F_TD - 30, Vector((-13.5, 30.0, 2.0)), 26)
 KG(F_TD, Vector((-12.5, 14.0, 0.5)), 24)
-KG(F_TD + 18, Vector((-12.5, 11.0, 0.6)), 22)
+KG(F_TD + 10, Vector((-12.5, 11.5, 0.6)), 22)
 EXTP2 = []     # the cabin (plane frame): outside the window, through the wall, onto his face
 def KP2(f, loc, tgt, lens): EXTP2.append((int(f), Vector(loc), Vector(tgt), lens))
 eh_end = face_live(HERO, END)
 log("eh_end at camera", [round(v, 2) for v in eh_end], "ecap", [round(v, 2) for v in ecap])
-KP2(F_TD + 40, Vector((-4.6, eh_end.y + 1.6, eh_end.z + 0.5)), eh_end, 24)
+KP2(F_TD + 24, Vector((-4.6, eh_end.y + 1.6, eh_end.z + 0.5)), eh_end, 24)
 KP2(F_IN2, Vector((-1.98, eh_end.y + 0.75, eh_end.z + 0.10)), eh_end, 24)
 KP2(F_IN2 + 14, eh_end + Vector((-0.20, 0.50, 0.05)), eh_end, 26)
 KP2(END, eh_end + Vector((-0.17, 0.44, 0.04)), eh_end + Vector((0, 0, -0.02)), 27)
