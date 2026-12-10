@@ -390,7 +390,7 @@ for f, hold in ((STOP + 2, False), (FING_UP, True), (END + 1, True)):
 def key_fear(rig, f, amt):
     up = Vector((0, 0, 1))
     for s_ in "LR":
-        for bn, deg, d_ in (("oculi01." + s_, 30, up), ("oculi02." + s_, 30, up), ("orbicularis03." + s_, 9, up), ("levator05." + s_, 12, up)):
+        for bn, deg, d_ in (("orbicularis03." + s_, 10, up),):   # upper lids wide open; brows/levator stay with key_face (keying them here too kinked the brow)
             if bn in rig.pose.bones:
                 pb = rig.pose.bones[bn]; pb.rotation_quaternion = Quaternion().slerp(nudge_q(rig, bn, d_, deg), amt); pb.keyframe_insert("rotation_quaternion", frame=f)
 for f, amt in ((STOP - 2, 0.0), (STOP + 8, 1.0), (END - 30, 1.0), (END - 8, 0.5)):
