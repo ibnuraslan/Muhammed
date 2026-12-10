@@ -1,6 +1,6 @@
 # PoolDrainTrap_v003: C10 "His Leg Got Trapped In A Pool Drain" (batch 3)
 
-**Status: built to the client VO, render check PASS, preview with VO + SFX watched start to finish.** v003 covers the director's notes on the a56e80c (v002) package. v001 and v002 are kept unchanged.
+**Status: READY (signed off by the director on 10c5d28; .blend md5 7d79b6bf36f72ed95620a57118c9d1ba). Built to the client VO, render check PASS, preview with VO + SFX watched start to finish.** v003 covers the director's notes on the a56e80c (v002) package. v001 and v002 are kept unchanged.
 - **Clock run:** the camera keeps the people in frame until a fast whip up out of the water. The clock is alone for at most 0.7 s (f1256–1296).
 - **Hospital exterior:** a closer, 0.55 s time-lapse ends as the doors open on the family. The empty facade plus the flash is about 0.65 s, and the family reads by f1736.
 - Both are trimmed in the camera keys, not sped up by the warp.
