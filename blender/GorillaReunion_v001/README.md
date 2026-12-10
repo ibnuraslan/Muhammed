@@ -3,7 +3,7 @@
 Status: IN BUILD / REVIEW — not delivered. No .blend pushed yet (pushed only after PASS and the client-VO retime).
 
 - Timeline: blocked at 2.4 words/s (no client VO yet), 3180 frames @ 60 fps. See SETTINGS.md, beats.json.
-- Build: `scripts/01_build_men.py` → `02_rig_gorilla.py` → `03_build_set.py` → `04_animate.py` → `04b_look_fixes.py` → `05_camera_light.py` (assets: see CREDITS.md).
+- Build: `scripts/01_build_men.py` → `02_rig_gorilla.py` → `03_build_set.py` → `04_animate.py` → `04b_look_fixes.py` → `04c_contact_solve.py` → `05_camera_light.py` (QA: `scripts/contact_scan.py`) (assets: see CREDITS.md).
 - Review: `review/scene_plan.md`, boards `review/blocking_board*.jpg`, preview `review/preview.mp4` (when pushed).
 
 ## SFX (`review/sfx_mix.wav`)

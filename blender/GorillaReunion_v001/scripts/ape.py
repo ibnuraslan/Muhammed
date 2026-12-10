@@ -2,7 +2,7 @@
 import math, bpy
 from mathutils import Vector as V, Matrix as M
 R_ = math.radians
-HOME = {"hand.L": V((0.30, -0.37, 0.18)), "hand.R": V((-0.30, -0.37, 0.18)), "foot.L": V((0.25, 0.05, 0.09)), "foot.R": V((-0.25, 0.05, 0.09))}
+HOME = {"hand.L": V((0.30, -0.37, 0.18)), "hand.R": V((-0.30, -0.37, 0.18)), "foot.L": V((0.25, 0.05, 0.0915)), "foot.R": V((-0.25, 0.05, 0.0915))}   # soles rest 1.5 mm above the plant
 def smooth(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 class Ape:
     def __init__(self, rig, ground=lambda x, y: 0.0):

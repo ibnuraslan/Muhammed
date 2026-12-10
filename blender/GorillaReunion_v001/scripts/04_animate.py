@@ -71,7 +71,14 @@ def arms_down(H, rig, f, yaw, pos, spread=0.0):
         H.key_hand(s, f, W, Rz @ V((0, -0.15, -1)), Rz @ V((-k, 0, 0)), pole=V(pos) + Rz @ V((k * 0.6, 0.5, 0.35)))
         apply_pose(rig, s, "relaxed", f)
 # ------------------------------------------------------------------ gorillas
-SB = Ape(OB["Silverback"]); SO = Ape(OB["SilverbackOpen"]); BA = Ape(OB["Baby"]); JU = Ape(OB["Juvenile"]); FE = Ape(OB["Female"]); KI = Ape(OB["Kid"])
+from mathutils.bvhtree import BVHTree
+_gm = OB["Ground"].evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); _gw = OB["Ground"].matrix_world
+_GT = BVHTree.FromPolygons([_gw @ v.co for v in _gm.vertices], [tuple(p_.vertices) for p_ in _gm.polygons])
+def GZ(x, y):
+    """terrain height (the ground has relief outside r = 9 m): every knuckle / foot plant sits on the real surface"""
+    h = _GT.ray_cast(V((x, y, 60.0)), V((0, 0, -1)))
+    return h[0].z if h[0] is not None else 0.0
+SB = Ape(OB["Silverback"], GZ); SO = Ape(OB["SilverbackOpen"], GZ); BA = Ape(OB["Baby"]); JU = Ape(OB["Juvenile"]); FE = Ape(OB["Female"], GZ); KI = Ape(OB["Kid"], GZ)
 def gpose(A, f, P):
     for n, seq in P.items():
         pb = A.r.pose.bones[n]; pb.rotation_quaternion = lq(A.r, n, seq); pb.keyframe_insert("rotation_quaternion", frame=f, group=n)
@@ -187,6 +194,7 @@ gate = V((7.5, 10.6, 0))
 pj = vp([(715, V((0, 0, 0))), (760, (gate - jg) * (0.3 / 0.55)), (790, (gate - jg) * (0.36 / 0.55)), (844, (gate - jg) * (0.95 / 0.55))])
 # juvenile walks in its own object frame (object sits at jg, scale 0.55): path in armature-space metres * scale
 JU.s = 0.55  # object scale
+JU.gz = lambda x, y: GZ(x + jg.x, y + jg.y)     # its path is in its own object frame (object at jg)
 def pj_w(f): return pj(f) * 0.55
 yawJ = math.degrees(math.atan2(-(gate - jg).x, (gate - jg).y)) + 180.0
 JU.locomote(lambda f: pj_w(f), lambda f: yawJ, 715, 844, stride=0.9, gait="walk", step=2)
@@ -210,7 +218,7 @@ for f in (1140, 1219): arms_down(HO, OB["Old"], f, 180.0, ORIG + V((0, 0, -0.01)
 face(OB["Old"], 1100, jaw=0)
 for f, j in ((1130, 2), (1142, 10), (1160, 3), (1172, 11), (1192, 3), (1204, 10), (1219, 4)): face(OB["Old"], f, jaw=j, brows=0.8)
 hold(HO, 900, pw(940) + V((0, 0, 0.94)), 180.0, head=(0, 22)); hold(HO, 925, pw(940) + V((0, 0, 0.94)), 180.0, head=(0, -15))
-vis("Old", [(860, 3180)])
+vis("Old", [(846, 3180)])
 # ================================================================== B4/B5 1219-1969: the burst and the slow-motion charge
 def tw(f):   # story time of the charge (slow motion 1380-1900)
     if f < 1380: return f
@@ -316,7 +324,7 @@ face(OB["Old"], 2030, jaw=2, lids=14, smile=1.0, brows=0.2); face(OB["Old"], 239
 SB.stand(2440, HUGP + V((0, 0.35, 0)), 0.0)
 gpose(SB, 2440, NEUT); gpose(SB, 2480, {**NEUT, "neck": [("Z", 25)], "head": [("Z", 35)], "jaw": [("X", 12)]}); gpose(SB, 2560, NEUT)
 SB.stand(2744, HUGP + V((0, 0.35, 0)), 0.0)
-for A, nm, a, b in ((FE, "Female", V((-2.6, 9.0, 0)), V((-1.4, 2.6, 0))), (KI, "Kid", V((2.5, 9.4, 0)), V((1.3, 2.3, 0)))):
+for A, nm, a, b in ((FE, "Female", V((-2.6, 9.0, 0)), V((-1.05, 1.05, 0))), (KI, "Kid", V((2.5, 9.4, 0)), V((1.05, 0.85, 0)))):
     gpose(A, 2394, NEUT)
     pth = vp([(2470, a), (2660, b)])
     yw = math.degrees(math.atan2(-(b - a).x, (b - a).y)) + 180.0
