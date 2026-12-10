@@ -3,7 +3,7 @@ blender -b --factory-startup in.blend --python 04c_clear_hands.py -- out.blend
 
 1. 8a/8b (1379-1501): the man knelt on the wife's right hand (her fingertips came out through his trouser leg).
    Her right hand now lies flat beside her hip on the stretcher, inside the pole, clear of him (04_fix_hands skips it).
-2b. The same walks: fingers 2-5 a little straighter, so the fingertips lift off the trouser side at the bottom of the swing.
+2b. The same walks: fingers 2-5 curl into a loose fist, so the fingertips tuck toward the palm, off the trouser side.
 2. The man's three walks (4a 463-574, 9a turn 1502-1561, 11c 1747-1824): the v003 arm swing carried the hands across
    the front of his trousers (a hand at the crotch at 526) and through the trouser sides. Each hand is now kept at least
    28 cm out to its own side of his centre line for the whole walk
@@ -74,8 +74,9 @@ for fc in fcurves(W):        # her old right-hand keys inside 8a/8b (incl. the 8
         fc.update()
 for f in list(range(F0, F1 + 1, 4)) + [F1]:
     sc.frame_set(f)
-    # palm_point 15 mm above the deck cloth top (z 0.075); place_hand keeps the palm 12 mm (skin) above that
-    HP["place_hand"](W, "R", f, V((42.12, -70.645, 0.090)), V((0, 0, -1)), V((-1, 0, -0.04)))
+    # beside her waist (x 42.30): 0.47 m from her shoulder, inside her reach (at x 42.12 it was 0.64 m, past it, so the
+    # hand stopped short and sagged into the deck). palm_point 15 mm above the deck cloth; place_hand adds 12 mm skin
+    HP["place_hand"](W, "R", f, V((42.30, -70.645, 0.090)), V((0, 0, -1)), V((-1, 0, -0.04)))
     HP["apply_pose"](W, "R", "flat_palm", f)      # straight fingers: nothing curls down into the slats
 LOG.append("wife R hand flat beside her hip on the stretcher deck, 1379-1501")
 
@@ -101,15 +102,16 @@ for a, b in ((463, 574), (1502, 1561), (1747, 1824)):
     LOG.append(f"man walk {a}-{b}: hands kept >= 28 cm to the side")
 
 # 2b: at the bottom of the swing his arm is straight, so the target cannot move the hand further out; there the
-#     fingertips (palm toward the thigh) touched the trouser side. Fingers 2-5 are a little straighter during the walks
-#     (distal -25 deg, middle -10 deg, eased over 6 frames), which lifts the tips off the thigh.
+#     fingertips (palm toward the thigh) touched the trouser side. Fingers 2-5 curl a little more into a loose relaxed
+#     fist during the walks (distal +30 deg, middle +20 deg, eased over 6 frames): the tips tuck toward the palm, which
+#     stays clear of the thigh.
 def rot_fcs(rig, bone):
     return sorted([fc for fc in fcurves(rig) if fc.data_path == f'pose.bones["{bone}"].rotation_quaternion'],
                   key=lambda f: f.array_index)
 for a, b in ((463, 574), (1502, 1561), (1747, 1824)):
     for s in "LR":
         for k in range(2, 6):
-            for seg, deg in ((3, -25.0), (2, -10.0)):
+            for seg, deg in ((3, 30.0), (2, 20.0)):
                 bone = f"finger{k}-{seg}.{s}"
                 fcs = rot_fcs(M, bone)
                 if len(fcs) != 4:
@@ -122,7 +124,7 @@ for a, b in ((463, 574), (1502, 1561), (1747, 1824)):
                         kk = fc.keyframe_points.insert(f, v, options={"FAST"}); kk.interpolation = "LINEAR"
                 for fc in fcs:
                     fc.update()
-    LOG.append(f"man walk {a}-{b}: fingers 2-5 slightly straighter")
+    LOG.append(f"man walk {a}-{b}: fingers 2-5 in a loose fist")
 
 # 3: wife on the stretcher, one frame of fingertip on her skirt
 def out_w(f):
