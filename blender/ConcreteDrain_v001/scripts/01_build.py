@@ -247,7 +247,7 @@ btc = bnt.nodes.new("ShaderNodeTexCoord"); bsx = bnt.nodes.new("ShaderNodeSepara
 bcr = bnt.nodes.new("ShaderNodeValToRGB"); bcr.color_ramp.elements[0].color = (0.015, 0.012, 0.01, 1); bcr.color_ramp.elements[1].color = (0.09, 0.075, 0.06, 1)
 bnt.links.new(bsx.outputs["Z"], bcr.inputs["Fac"]); bnt.links.new(bcr.outputs["Color"], bem.inputs["Color"])
 bout = bnt.nodes.new("ShaderNodeOutputMaterial"); bnt.links.new(bem.outputs["Emission"], bout.inputs["Surface"])
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -40.0, -30.4), rotation=(R_(90), 0, 0))
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -40.0, -15.0), rotation=(R_(90), 0, 0))
 VOIDB = bpy.context.active_object; VOIDB.name = "VoidBackdrop"; VOIDB.scale = (260, 60, 1); VOIDB.data.materials.append(bd_m); to_col(VOIDB, C_SET)
 VOIDB.visible_shadow = False
 # ------------------------------------------------------------------ pond: water body (cut open at y=0) + reeds

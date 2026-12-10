@@ -543,6 +543,7 @@ for o in [O["Neighbour"]] + list(O["Neighbour"].children): vis(o, 1, False); vis
 NBF = light("NeighbourFill", 'AREA', (-6.2, 2.6, 2.2), 60, (1.0, 0.88, 0.75), size=1.5, target=(-8.0, 4.35, 1.5))
 ENDF = light("EndFaceFill", 'AREA', (-2.6, 11.0, 2.2), 0, (1.0, 0.9, 0.8), size=1.2, target=(-2.0, 12.85, 1.55))
 for f_, e_ in ((1, 0), (B[7][0], 0), (B[7][0] + 20, 45)): ENDF.data.energy = e_; ENDF.data.keyframe_insert("energy", frame=f_)
+VB = O["VoidBackdrop"]; vis(VB, 1, False); vis(VB, 225, True); vis(VB, B[5][1] - 10, False)   # only while the camera is below ground
 # ================================================================== the one camera (framings per beat, PCHIP between them)
 b1, b2, b3, b4, b5, b6, b7 = (B[i] for i in range(1, 8))
 FACE_R = lambda f: O["Ruth"].matrix_world @ O["Ruth"].pose.bones["head"].head
