@@ -248,7 +248,7 @@ def roller_reach(rn, on):
             qq = raw.get(g, ident); v = Vector(qq)
             if v.dot(Vector(ident)) < 0: v = -v
             acc += v * (9 - abs(g - f))
-        raw_s = Quaternion(acc.normalized()); mx = max(mx, math.degrees(raw_s.angle))
+        raw_s = Quaternion(tuple(acc / acc.length)); mx = max(mx, math.degrees(raw_s.angle))
         M = ORIG[f]; S = M @ Vector((0, SLEEVE_Y, 0))
         Mn = Matrix.Translation(S) @ raw_s.to_matrix().to_4x4() @ Matrix.Translation(-S) @ M
         loc, rot, _ = Mn.decompose(); obj.location = loc; obj.rotation_quaternion = rot
