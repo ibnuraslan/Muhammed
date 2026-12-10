@@ -115,7 +115,7 @@ bgd = nt.nodes.new("ShaderNodeBackground"); bgd.inputs["Color"].default_value = 
 mxw = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(lt.outputs[0], mxw.inputs[0]); nt.links.new(bg.outputs[0], mxw.inputs[1]); nt.links.new(bgd.outputs[0], mxw.inputs[2])
 # the sky tint key (day -> late-afternoon in the aftermath): a keyed multiply colour
 skt = nt.nodes.new("ShaderNodeMix"); skt.data_type = 'RGBA'; skt.blend_type = 'MULTIPLY'; skt.name = "SKY_TINT"
-skt.inputs["Factor"].default_value = 0.0; skt.inputs["B"].default_value = (1.0, 0.62, 0.42, 1)
+skt.inputs["Factor"].default_value = 0.0; skt.inputs["B"].default_value = (1.0, 0.80, 0.58, 1)
 nt.links.new(hs.outputs[0], skt.inputs["A"]); nt.links.new(skt.outputs["Result"], bg.inputs[0])
 nt.links.new(mxw.outputs[0], wo.inputs["Surface"])
 
@@ -745,7 +745,7 @@ def gn_cloud(name, kind, m, count, seed):
         rr = M('MULTIPLY', M('MULTIPLY', R0, flare), M('ADD', 0.78, M('MULTIPLY', u3, 0.3)))
         # collapse: puffs slump down and outward
         hz = M('MULTIPLY', h, M('SUBTRACT', 1.0, M('MULTIPLY', fall, M('ADD', 0.55, M('MULTIPLY', u4, 0.4)))))
-        rr = M('MULTIPLY', rr, M('ADD', 1.0, M('MULTIPLY', fall, 0.9)))
+        rr = M('MULTIPLY', rr, M('ADD', 1.0, M('MULTIPLY', fall, 0.35)))
         x = M('MULTIPLY', M('COSINE', ang), rr); y = M('MULTIPLY', M('SINE', ang), rr); z = hz
         size = M('MULTIPLY', R0, M('ADD', 0.10, M('MULTIPLY', M('POWER', u4, 2.0), 0.22)))
     elif kind == 'cap':
@@ -761,7 +761,7 @@ def gn_cloud(name, kind, m, count, seed):
         rr = M('MULTIPLY', SR, M('ADD', 0.78, M('MULTIPLY', M('POWER', u3, 0.6), 0.27)))
         x = M('MULTIPLY', M('COSINE', ang), rr); y = M('MULTIPLY', M('SINE', ang), rr)
         z = M('MULTIPLY', SH, M('MULTIPLY', u2, 0.55))
-        size = M('MULTIPLY', SH, M('ADD', 0.22, M('MULTIPLY', M('POWER', u4, 2.0), 0.42)))
+        size = M('MULTIPLY', SH, M('ADD', 0.15, M('MULTIPLY', M('POWER', u4, 2.0), 0.30)))
     else:  # spray jets
         sl, ss = oinfo(FX_SPRAY); SL = ss.outputs["X"]
         _, cs = oinfo(FX_COL); R0 = cs.outputs["X"]
@@ -800,7 +800,7 @@ def gn_cloud(name, kind, m, count, seed):
     return o
 COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 11000, 11)
 CAP = gn_cloud("FX_CapCloud", 'cap', M_CAPMAT, 6000, 21)
-SURGE = gn_cloud("FX_SurgeCloud", 'surge', M_SURGE, 12000, 31)
+SURGE = gn_cloud("FX_SurgeCloud", 'surge', M_SURGE, 5000, 31)
 def gn_surge_body():
     g = bpy.data.node_groups.new("GN_SurgeBody", 'GeometryNodeTree')
     g.interface.new_socket("Geometry", in_out='INPUT', socket_type='NodeSocketGeometry')
@@ -810,10 +810,15 @@ def gn_surge_body():
     ss = N.new("ShaderNodeSeparateXYZ"); L.new(oi.outputs["Scale"], ss.inputs[0])
     cc = N.new("GeometryNodeCurvePrimitiveCircle"); cc.inputs["Resolution"].default_value = 400
     r_ = N.new("ShaderNodeMath"); r_.operation = 'MULTIPLY'; r_.inputs[1].default_value = 0.88; L.new(ss.outputs["X"], r_.inputs[0]); L.new(r_.outputs[0], cc.inputs["Radius"])
-    pc = N.new("GeometryNodeCurvePrimitiveCircle"); pc.inputs["Resolution"].default_value = 24
-    pr = N.new("ShaderNodeMath"); pr.operation = 'MULTIPLY'; pr.inputs[1].default_value = 1.3; L.new(ss.outputs["Z"], pr.inputs[0]); L.new(pr.outputs[0], pc.inputs["Radius"])
-    cm = N.new("GeometryNodeCurveToMesh"); L.new(cc.outputs[0], cm.inputs["Curve"]); L.new(pc.outputs[0], cm.inputs["Profile Curve"])
-    pos = N.new("GeometryNodeInputPosition"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.02; nz.inputs["Detail"].default_value = 6
+    pc = N.new("GeometryNodeCurvePrimitiveCircle"); pc.inputs["Resolution"].default_value = 40
+    pr = N.new("ShaderNodeMath"); pr.operation = 'MULTIPLY'; pr.inputs[1].default_value = 1.7; L.new(ss.outputs["Z"], pr.inputs[0]); L.new(pr.outputs[0], pc.inputs["Radius"])
+    wf = N.new("ShaderNodeMath"); wf.operation = 'DIVIDE'; L.new(ss.outputs["X"], wf.inputs[0]); L.new(pr.outputs[0], wf.inputs[1])
+    wf2 = N.new("ShaderNodeMath"); wf2.operation = 'MULTIPLY'; wf2.inputs[1].default_value = 0.16; L.new(wf.outputs[0], wf2.inputs[0])
+    wf3 = N.new("ShaderNodeMath"); wf3.operation = 'MINIMUM'; wf3.inputs[1].default_value = 12.0; L.new(wf2.outputs[0], wf3.inputs[0])
+    sv = N.new("ShaderNodeCombineXYZ"); L.new(wf3.outputs[0], sv.inputs["X"]); sv.inputs["Y"].default_value = 1.0; sv.inputs["Z"].default_value = 1.0
+    tg = N.new("GeometryNodeTransform"); L.new(pc.outputs[0], tg.inputs["Geometry"]); L.new(sv.outputs[0], tg.inputs["Scale"])
+    cm = N.new("GeometryNodeCurveToMesh"); L.new(cc.outputs[0], cm.inputs["Curve"]); L.new(tg.outputs[0], cm.inputs["Profile Curve"])
+    pos = N.new("GeometryNodeInputPosition"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.012; nz.inputs["Detail"].default_value = 8
     L.new(pos.outputs[0], nz.inputs["Vector"])
     nrm = N.new("GeometryNodeInputNormal")
     sub = N.new("ShaderNodeMath"); sub.operation = 'SUBTRACT'; sub.inputs[1].default_value = 0.4; L.new(nz.outputs["Fac"], sub.inputs[0])
@@ -920,7 +925,7 @@ cy.samples = 24; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; 
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 32
 cy.caustics_reflective = False; cy.caustics_refractive = False
 sc.render.use_persistent_data = True
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.4
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.25
 sc["CABLE_TOP"] = list(CABLE_TOP)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("BUILD_DONE", OUT)

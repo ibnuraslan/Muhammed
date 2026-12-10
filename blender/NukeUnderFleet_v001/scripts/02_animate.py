@@ -240,14 +240,14 @@ CAPK = [(1, 0.001, 0.0), (PULV - 40, 0.001, 600.0), (B[5], 380.0, 1000.0), (B[6]
 for f, r_, z_ in CAPK:
     O["FX_Cap"].scale = (r_, r_, r_); O["FX_Cap"].location = (0, 0, z_)
     O["FX_Cap"].keyframe_insert("scale", frame=f); O["FX_Cap"].keyframe_insert("location", frame=f)
-SPK = [(1, 0.001, 0), (DET + 10, 0.001, 0), (DET + 60, 45.0, 1), (LSMW - 12, 60.0, 0), (LSMW + 40, 110.0, 1), (PULV + 40, 260.0, 1), (B[6], 300.0, 1), (B[7], 310.0, 1)]
+SPK = [(1, 0.001, 0), (DET + 10, 0.001, 0), (DET + 60, 45.0, 1), (LSMW - 12, 60.0, 0), (LSMW + 40, 110.0, 1), (PULV + 40, 260.0, 1), (B[5] + 40, 180.0, 1), (B[6] - 20, 0.001, 1), (END, 0.001, 1)]
 for f, l_, _ in SPK:
     O["FX_Spray"].scale = (l_, 1, 1); O["FX_Spray"].keyframe_insert("scale", frame=f)
-FALLK = [(1, 0.0, 0.0), (B[5] + 10, 0.0, 0.0), (B[6], 0.35, 0.0), (B[6] + 300, 0.6, 0.0), (B[7], 0.75, 0.45), (B[7] + 100, 0.8, 1.0), (END, 0.85, 1.0)]
+FALLK = [(1, 0.0, 0.0), (B[5] + 10, 0.0, 0.0), (B[6], 0.35, 0.0), (B[6] + 300, 0.6, 0.0), (B[7] + 60, 0.7, 0.0), (B[7] + 190, 0.8, 1.0), (END, 0.85, 1.0)]
 for f, v, d in FALLK:
     O["FX_Fall"].location = (v, d, 0); O["FX_Fall"].keyframe_insert("location", frame=f)
-SURK = [(1, 0.001, 0.001), (B[5] - 10, 0.001, 0.001), (B[5] + 40, 260.0, 24.0), (B[6], 560.0, 24.0), (B[6] + 200, 820.0, 22.0),
-        (B[7] - 60, 960.0, 20.0), (B[7] + 40, 1010.0, 0.3), (END, 1100.0, 0.3)]
+SURK = [(1, 0.001, 0.001), (B[6] - 30, 0.001, 0.001), (B[6] + 30, 260.0, 26.0), (B[6] + 150, 560.0, 28.0), (B[6] + 300, 820.0, 26.0),
+        (B[7], 1000.0, 22.0), (B[7] + 60, 1010.0, 0.3), (END, 1100.0, 0.3)]
 for f, r_, h_ in SURK:
     O["FX_Surge"].scale = (r_, r_, h_); O["FX_Surge"].keyframe_insert("scale", frame=f)
 RINGK = [(1, (0.0, 0.0, 10.0)), (DET + 30, (0.0, 0.0, 10.0)), (PULV, (380.0, 14.0, 22.0)), (B[5], (520.0, 11.0, 26.0)),
@@ -256,10 +256,10 @@ for f, v in RINGK:
     O["FX_Ring"].location = v; O["FX_Ring"].keyframe_insert("location", frame=f)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], 1, False)
-vis(O["FX_ColumnCloud"], LSMW - 12, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[5] - 10, True)
-vis(O["FX_SurgeBody"], 1, False); vis(O["FX_SurgeBody"], B[5] - 10, True); vis(O["FX_SurgeBody"], B[7] + 40, False)
+vis(O["FX_ColumnCloud"], LSMW - 12, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[6] - 30, False)       # the surge is the continuous mist ring only (no ball puffs)
+vis(O["FX_SurgeBody"], 1, False); vis(O["FX_SurgeBody"], B[6] - 30, True); vis(O["FX_SurgeBody"], B[7] + 62, False)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
-    vis(O[nm], B[7] + 104, False)        # fully dissipated (every puff has shrunk to nothing) before it is hidden
+    vis(O[nm], B[7] + 194, False)        # fully dissipated (every puff has shrunk to nothing) before it is hidden
 # the clouds thin out over the aftermath (a slow fade on the cloud materials, never a pop)
 for mn in ("M_Spray", "M_CapCloud", "M_Surge"):
     m = bpy.data.materials[mn]; nt = m.node_tree; out = nt.nodes["Material Output"]
@@ -274,6 +274,11 @@ LSMK = [(1, 0.0, 0, 0), (DET + 6, 0.0, 0, 0)] + [(f, max(0.0, dome_h(f) + 1.5), 
 for f, z_, rx, ry in LSMK:
     LSM.location = (0, 0, z_); LSM.rotation_euler = (R_(rx), R_(ry), 0)
     LSM.keyframe_insert("location", frame=f); LSM.keyframe_insert("rotation_euler", frame=f)
+TAU, GRAV = 1.1, 19.6
+def fly(base, v0, tt):
+    # air drag on the throw (pieces fall back into the spray round the column), heavy stylised gravity
+    k = TAU * (1 - math.exp(-tt / TAU))
+    return base + Vector((v0.x * k, v0.y * k, v0.z * k - 0.5 * GRAV * tt * tt))
 parts = [o for o in O if o.parent == LSM and o.type in ('MESH',)]
 sc.frame_set(LSMW); LSM_M = LSM.matrix_world.copy(); LSM_Mi = LSM_M.inverted()
 for i, p in enumerate(parts):
@@ -289,15 +294,14 @@ for i, p in enumerate(parts):
     p.keyframe_insert("location", frame=LSMW); p.keyframe_insert("rotation_euler", frame=LSMW)
     for f in range(LSMW + 4, LSMW + 1500, 4):
         tt = (f - LSMW) / 60.0
-        pos = base + v0 * tt + Vector((0, 0, -4.9 * tt * tt))
+        pos = fly(base, v0, tt)
         if pos.z < -10: break
         Rt = Euler((spin.x * tt, spin.y * tt, spin.z * tt)).to_matrix() @ R0
         Ml = LSM_Mi @ (Matrix.Translation(pos) @ Rt.to_4x4())
         loc_, q_, _ = Ml.decompose()
         p.location = loc_; p.rotation_euler = q_.to_euler('XYZ', p.rotation_euler)
         p.keyframe_insert("location", frame=f); p.keyframe_insert("rotation_euler", frame=f)
-    tl = (v0.z + math.sqrt(v0.z ** 2 + 2 * 9.8 * max(base.z, 0.0))) / 9.8      # lands back in the spray
-    fend = LSMW + int(tl * 60)
+    fend = next(f for f in range(LSMW, LSMW + 3000, 2) if fly(base, v0, (f - LSMW) / 60.0).z < -1.0)     # lands back in the spray
     vis(p, 1, True); vis(p, fend, False)
     for c in p.children_recursive:
         vis(c, 1, True); vis(c, fend, False)
@@ -308,11 +312,11 @@ for i, d_ in enumerate(O[n] for n in sorted(x.name for x in O if x.name.startswi
     v0 = Vector((random.uniform(-60, 10), random.uniform(-70, 70), random.uniform(30, 110)))
     for f in range(LSMW, LSMW + 1500, 4):
         tt = (f - LSMW) / 60.0
-        if base.z + v0.z * tt - 4.9 * tt * tt < -10: break
-        d_.location = base + v0 * tt + Vector((0, 0, -4.9 * tt * tt)); d_.rotation_euler = spin * tt
+        if fly(base, v0, tt).z < -10: break
+        d_.location = fly(base, v0, tt); d_.rotation_euler = spin * tt
         d_.keyframe_insert("location", frame=f); d_.keyframe_insert("rotation_euler", frame=f)
-    tl = (v0.z + math.sqrt(v0.z ** 2 + 2 * 9.8 * base.z)) / 9.8
-    vis(d_, 1, False); vis(d_, LSMW, True); vis(d_, LSMW + int(tl * 60), False)
+    fe = next(f for f in range(LSMW, LSMW + 3000, 2) if fly(base, v0, (f - LSMW) / 60.0).z < -1.0)
+    vis(d_, 1, False); vis(d_, LSMW, True); vis(d_, fe, False)
 for nm in ("Cable", "Bomb"):
     vis(O[nm], 1, True); vis(O[nm], DET + 2, False)
 for c in O["Bomb"].children:
@@ -345,10 +349,10 @@ ship_keys("BB_A", [(1, 0, 0, 0, 0), (fb, 0, 0, 0, 0), (fb + 30, 3.0, 12, -2, 0),
 for nm in ("CA_A", "BB_B", "DD_B", "CA_B"):
     ob = O[nm]; rad = ob.location.to_2d().length; ship_keys(nm, rock(nm, ARR(rad), END, 7.0))
 fc_ = ARR(650)
-ship_keys("CV_A", rock("CV_A", fc_, RAD - 60, 6.0) + [(RAD - 30, 0.0, 2.0, 0.5, 0), (RAD, -1.5, 5.0, 2.5, 0), (DESTR, -6.0, 9.0, 6.0, 1),
-                                                       (B[7] + 150, -11.0, 14.0, 10.0, 2), (END, -20.0, 18.0, 15.0, 3)])
+ship_keys("CV_A", rock("CV_A", fc_, RAD - 60, 6.0) + [(RAD - 30, 0.0, 2.0, 0.5, 0), (RAD, -1.5, 5.0, 2.5, 0), (DESTR, -4.0, 8.0, 5.0, 1),
+                                                       (B[7] + 150, -7.0, 12.0, 8.0, 2), (END, -9.0, 14.0, 9.0, 3)])
 # contamination: the survivors' paint picks up a glowing green stain as the base surge rolls over them
-SURGE_AT = lambda rad: int(B[5] - 10 + (rad / 900.0) * (B[6] + 200 - (B[5] - 10)))
+SURGE_AT = lambda rad: int(B[6] - 30 + (rad / 820.0) * 330)
 for nm in ("CA_A", "BB_B", "DD_B", "CA_B", "CV_A", "DD_A", "BB_A"):
     ob = O[nm]; m = ob.data.materials[0]; rad = ob.location.to_2d().length
     if m.node_tree.animation_data and m.node_tree.animation_data.action: continue
@@ -357,7 +361,7 @@ for nm in ("CA_A", "BB_B", "DD_B", "CA_B", "CV_A", "DD_A", "BB_A"):
 node_val(M_W, "GREEN_TINT", [(1, 0.0), (B[5], 0.0), (RAD, 0.25), (END, 0.12)], sock=0)
 # light: day -> late afternoon in the aftermath (sky tint + warmer, lower sun)
 SKY = sc.world.node_tree.nodes["SKY_TINT"]
-for f, v in ((1, 0.0), (B[7], 0.0), (B[8] + 60, 0.55), (END, 0.65)):
+for f, v in ((1, 0.0), (B[7], 0.0), (B[8] + 60, 0.30), (END, 0.35)):
     SKY.inputs["Factor"].default_value = v; SKY.inputs["Factor"].keyframe_insert("default_value", frame=f)
 SUN = O["Sun"]
 for f, rx, col_, en in ((1, 38, (1.0, 0.95, 0.86), 4.2), (B[7], 38, (1.0, 0.95, 0.86), 4.2), (END, 66, (1.0, 0.72, 0.45), 3.6)):
@@ -369,14 +373,14 @@ key_series(O["FX_Rings"], "location", [(1, Vector((0, 0, 0))), (B[8] - 80, Vecto
 # the last floating fragment of LSM-60 (a bent hull plate with part of its number) slips under on "erased"
 bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=10, y_segments=6, size=1.0)
 for v in bm.verts:
-    v.co.x *= 2.6; v.co.y *= 1.6; v.co.z = 0.12 * math.sin(v.co.x * 1.3) + 0.06 * v.co.y * v.co.y
+    v.co.x *= 5.2; v.co.y *= 3.2; v.co.z = 0.24 * math.sin(v.co.x * 1.3) + 0.06 * v.co.y * v.co.y
     v.co.x += random.uniform(-0.05, 0.05)
 FRAG = bpy.data.objects.new("LSM_Fragment", bpy.data.meshes.new("LSM_Fragment")); bm.to_mesh(FRAG.data); bm.free()
 bpy.data.collections["FX"].objects.link(FRAG); FRAG.data.materials.append(bpy.data.materials["M_LSM"])
 so = FRAG.modifiers.new("t", 'SOLIDIFY'); so.thickness = 0.06
-cu = bpy.data.curves.new("FragNum", 'FONT'); cu.body = "60"; cu.size = 1.5; cu.extrude = 0.01; cu.align_x = 'CENTER'
+cu = bpy.data.curves.new("FragNum", 'FONT'); cu.body = "60"; cu.size = 3.0; cu.extrude = 0.02; cu.align_x = 'CENTER'
 FN = bpy.data.objects.new("LSM_FragmentNum", cu); bpy.data.collections["FX"].objects.link(FN); cu.materials.append(bpy.data.materials["M_HullNumber"])
-FN.parent = FRAG; FN.location = (0.3, -0.5, 0.2)
+FN.parent = FRAG; FN.location = (0.6, -1.0, 0.35)
 for f, z_, rx in ((1, 0.1, 0.0), (B[8] + 40, 0.1, 3.0), (ERASE - 40, 0.0, 8.0), (ERASE, -1.2, 25.0), (ERASE + 40, -4.0, 40.0)):
     FRAG.location = (38.0, -22.0, z_); FRAG.rotation_euler = (R_(rx), R_(4), R_(20))
     FRAG.keyframe_insert("location", frame=f); FRAG.keyframe_insert("rotation_euler", frame=f)

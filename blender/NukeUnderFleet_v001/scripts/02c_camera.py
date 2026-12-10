@@ -21,7 +21,8 @@ CAMK = [
     # B3: the crate (logo) and the sailors walking toward the camera; Sailor2 looks up; crane up to the boat; the fleet
     (B[2] + 70, lambda: P(11.0, -0.4, 3.9),   lambda: P(1.8, 1.6, 1.9),      30),
     (B[2] + 140, lambda: P(10.6, 0.2, 3.9),   lambda: head_of(S2R, B[2] + 140), 34),
-    (B[2] + 185, lambda: P(10.4, -0.4, 6.0),  lambda: P(120.0, 70.0, 25.0),  30),
+    (B[2] + 165, lambda: P(10.6, -0.2, 4.8),  lambda: P(40.0, 18.0, 8.0),    32),
+    (B[2] + 195, lambda: P(10.4, -0.4, 6.4),  lambda: P(120.0, 70.0, 25.0),  30),
     (B[2] + 240, lambda: P(14.0, -2.0, 16.0), lambda: P(52.0, 0.0, 0.0),     28),
     (B[3],     lambda: P(-40.0, -120.0, 70.0), lambda: P(60.0, 30.0, 0.0),   26),
     # B4: the dive to the water line, 300 m out on a long lens; "detonated it": the flash
@@ -33,22 +34,22 @@ CAMK = [
     (LSMW - 20, lambda: P(-350.0, 65.0, 20.0), lambda: P(0.0, 0.0, 92.0),    46),
     (LSMW + 30, lambda: P(-420.0, 90.0, 26.0), lambda: P(0.0, 0.0, 130.0),   30),
     (PULV - 54, lambda: P(-820.0, 300.0, 70.0), lambda: P(0.0, 0.0, 260.0),   24),
-    (B[5],     lambda: P(-1300.0, 650.0, 200.0), lambda: P(0.0, 0.0, 520.0),  24),
-    # B6: down toward the destroyer going under, the column and the rolling surge behind it (camera stays outside)
-    (B[5] + 81, lambda: P(-900.0, 520.0, 90.0), lambda: P(-170.0, 195.0, 20.0), 40),
-    (B[6],     lambda: P(-720.0, 450.0, 60.0), lambda: P(-170.0, 195.0, 10.0), 50),
-    # B7: the green base surge rolls over the carrier (camera above and outside it); rise over the glowing survivors
-    (B[6] + 91, lambda: P(-1050.0, 700.0, 190.0), lambda: P(-560.0, 330.0, 10.0), 40),
-    (B[6] + 181, lambda: P(-1000.0, 640.0, 170.0), lambda: P(-600.0, 330.0, 10.0), 40),
-    (B[6] + 291, lambda: P(-1100.0, 700.0, 200.0), lambda: P(-560.0, 330.0, 5.0), 34),
-    (B[7],     lambda: P(-1250.0, 800.0, 260.0), lambda: P(-300.0, 0.0, 20.0), 26),
-    # B8: the clouds have thinned; down along the battered, listing carrier
-    (B[7] + 96, lambda: P(-880.0, 380.0, 90.0), lambda: P(-560.0, 330.0, 5.0),  32),
-    (B[7] + 176, lambda: P(-760.0, 190.0, 30.0), lambda: P(-560.0, 330.0, 5.0), 35),
-    (B[8],     lambda: P(-640.0, 120.0, 40.0), lambda: P(-300.0, 0.0, 10.0),   34),
+    (B[5],     lambda: P(-900.0, 1000.0, 220.0), lambda: P(0.0, 0.0, 520.0),  24),
+    # B6: from the north, the destroyer rolling and going under, the column behind it (no ship between, surge not yet out)
+    (B[5] + 81, lambda: P(-300.0, 750.0, 120.0), lambda: P(-170.0, 195.0, 15.0), 35),
+    (B[6],     lambda: P(-190.0, 520.0, 28.0), lambda: P(-170.0, 195.0, 5.0),   50),
+    # B7: rising above the low base surge as it rolls out over the carrier; wide over the survivors
+    (B[6] + 91, lambda: P(-350.0, 700.0, 160.0), lambda: P(-560.0, 330.0, 10.0), 35),
+    (B[6] + 181, lambda: P(-330.0, 690.0, 150.0), lambda: P(-600.0, 330.0, 10.0), 35),
+    (B[6] + 291, lambda: P(-420.0, 820.0, 190.0), lambda: P(-560.0, 330.0, 5.0), 32),
+    (B[7],     lambda: P(-500.0, 1000.0, 260.0), lambda: P(-300.0, 0.0, 20.0),  26),
+    # B8: down to the battered, listing carrier, looking out to sea (the dissipating cloud stays behind the camera)
+    (B[7] + 96, lambda: P(-450.0, 520.0, 120.0), lambda: P(-560.0, 330.0, 5.0), 32),
+    (B[7] + 176, lambda: P(-430.0, 270.0, 45.0), lambda: P(-600.0, 345.0, 5.0), 35),
+    (B[8],     lambda: P(-380.0, 180.0, 60.0), lambda: P(-560.0, 330.0, 5.0),  32),
     # B9: the push toward the empty water where LSM-60 was
     (B[8] + 131, lambda: P(-300.0, 60.0, 90.0), lambda: P(20.0, -10.0, 0.0),  38),
-    (END,      lambda: P(-120.0, 25.0, 55.0),  lambda: P(30.0, -18.0, 0.0),   40),
+    (END,      lambda: P(-60.0, 10.0, 32.0),   lambda: P(38.0, -22.0, 0.0),   45),
 ]
 KF = [(k[0], k[1](), k[2](), k[3]) for k in CAMK]
 CAMK_F = [k[0] for k in KF]
@@ -61,7 +62,7 @@ cam_data = bpy.data.cameras.new("CAM_Film"); cam = bpy.data.objects.new("CAM_Fil
 bpy.data.collections["ENV"].objects.link(cam); sc.camera = cam
 cam_data.sensor_fit = 'AUTO'; cam_data.sensor_width = 36.0; cam_data.clip_start = 0.05; cam_data.clip_end = 20000.0
 cam_data.dof.use_dof = True
-FST = pchip([(1, 4.0), (B[1] - 20, 4.0), (B[1] + 20, 22.0), (B[2] + 50, 22.0), (B[2] + 80, 4.0), (B[2] + 165, 4.0), (B[2] + 200, 22.0)])
+FST = pchip([(1, 4.0), (B[1] - 20, 4.0), (B[1] + 20, 22.0), (B[2] + 50, 22.0), (B[2] + 80, 4.0), (B[2] + 128, 4.0), (B[2] + 150, 22.0)])
 cam.rotation_mode = 'QUATERNION'
 prev_q = None
 for f in range(1, END + 1):
