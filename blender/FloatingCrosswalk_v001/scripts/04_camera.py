@@ -142,8 +142,8 @@ FREE = [
     (F(21.00), E_B + Vector((0, 0.10, 0)), Vector((0.5, 0.0, -0.05)), 26.0),
     (F(23.60), E_B + Vector((0, 0.25, 0.0)), Vector((0.5, 0.0, -0.05)), 34.0),
     (F(25.00), E_B + Vector((-0.10, -1.2, 0.02)), Vector((0.5, 0.0, 0.0)), 30.0),
-    (F(26.50), Vector((0.90, -18.0, 1.25)), Vector((0.6, 0.0, 0.2)), 24.0),
-    (F(27.70), Vector((0.10, -27.0, 1.30)), Vector((0.8, -5.0, 0.6)), 22.0),
+    (F(26.30), Vector((0.40, -17.0, 1.30)), Vector((1.6, -60.0, 0.8)), 26.0),
+    (F(27.70), Vector((0.10, -26.0, 1.30)), Vector((1.7, -46.0, 0.9)), 24.0),
 ]
 # after the hood view the camera slides right, off the design axis; then a low side view while the car drives over
 FREE2 = [
@@ -229,7 +229,9 @@ for f in range(1, FRAME_END + 1):
     pp, pq = p, q
 print("CAM max speed m/frame", round(mx[0], 3), "at", mx[1], "max turn deg/frame", round(mxa[0], 2), "at", mxa[1])
 # paint colours from lib_xwalk (kept in sync without rebuilding the set)
-_PAINT = {"top": (0.86, 0.86, 0.84), "front": (0.035, 0.036, 0.04), "side": (0.012, 0.012, 0.014), "shadow": (0.004, 0.004, 0.005)}
+_PAINT = {"top": (0.88, 0.88, 0.86), "front": (0.006, 0.006, 0.007), "side": (0.018, 0.018, 0.02), "shadow": (0.002, 0.002, 0.0025)}
+for nd in bpy.data.materials["Asphalt"].node_tree.nodes:
+    if nd.type == "MIX" and nd.blend_type == "MULTIPLY": nd.inputs["B"].default_value = (0.88, 0.89, 0.94, 1)
 for m in bpy.data.materials:
     if m.name.startswith("Paint_"):
         k = m.name.split("_")[1]

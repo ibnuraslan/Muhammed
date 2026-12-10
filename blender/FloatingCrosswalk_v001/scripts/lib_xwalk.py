@@ -61,7 +61,7 @@ def shapes(E, yc):
         S.append(("top", i, [Vector((x0, y0, 0)), Vector((x1, y0, 0)), Vector((x1, y1, 0)), Vector((x0, y1, 0))]))
     return S
 
-PAINT = {"top": (0.86, 0.86, 0.84), "front": (0.035, 0.036, 0.04), "side": (0.012, 0.012, 0.014), "shadow": (0.004, 0.004, 0.005)}
+PAINT = {"top": (0.88, 0.88, 0.86), "front": (0.006, 0.006, 0.007), "side": (0.018, 0.018, 0.02), "shadow": (0.002, 0.002, 0.0025)}
 
 def paint_mat(kind, reveal=False):
     nm = "Paint_" + kind + ("_rev" if reveal else "")

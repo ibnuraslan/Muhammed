@@ -37,7 +37,7 @@ sun.rotation_euler = (-SUN_DIR).to_track_quat('Z', 'Y').to_euler()
 # ---------------------------------------------------------------- road, kerbs, sidewalks
 cS = coll("Set"); bpy.context.view_layer.active_layer_collection = bpy.context.view_layer.layer_collection.children["Set"]
 asph = img_mat("Asphalt", A + "/ph/clean_asphalt/textures/clean_asphalt_diff_1k.jpg", A + "/ph/clean_asphalt/textures/clean_asphalt_nor_gl_1k.exr",
-               scale=1.0, tint=(0.62, 0.63, 0.68), bump=0.25)
+               scale=1.0, tint=(0.88, 0.89, 0.94), bump=0.25)
 tiles = img_mat("Sidewalk", A + "/ph/concrete_tiles/textures/concrete_tiles_diff_1k.jpg", A + "/ph/concrete_tiles/textures/concrete_tiles_nor_gl_1k.exr",
                 scale=1.0, tint=(1.0, 0.93, 0.85), bump=0.3)
 kerb = mat("Kerb", (0.62, 0.62, 0.64), rough=0.6)
