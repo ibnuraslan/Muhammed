@@ -11,7 +11,8 @@ sc = bpy.context.scene; O = bpy.data.objects
 BODY = O["Man.body"]
 SURF = [n for n in ("Table", "Cooler", "Logo_Cooler", "Basin", "Sand", "PerchRock", "Rock_A", "Rock_B", "Rock_C", "Rock_D", "Boat", "House") if n in O]
 HANDG = [g.index for g in BODY.vertex_groups if any(k in g.name.lower() for k in ("finger", "metacarpal", "wrist", "thumb"))]
-hv = [v.index for v in BODY.data.vertices if any(g.group in HANDG and g.weight > 0.3 for g in v.groups)]
+sc.frame_set(1); _e = BODY.evaluated_get(bpy.context.evaluated_depsgraph_get()); _m = _e.to_mesh()
+hv = [v.index for v in _m.vertices if any(g.group in HANDG and g.weight > 0.3 for g in v.groups)]; _e.to_mesh_clear()
 print("SCAN hand-skin vertices", len(hv), "surfaces", SURF)
 def bvh_of(o):
     dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg); m = e.to_mesh()
