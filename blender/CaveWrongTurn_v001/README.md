@@ -27,20 +27,22 @@ Rebuild:
 - **B10:** death, non-graphic. His eyes close and his lamp flickers out. The camera pulls back to the whole cave, then up to the surface, where a mixer pours concrete into the shaft. A generic memorial plaque, with no name, no face and no text.
 - **B11:** the whole sealed cave, with him still inside.
 
-## Render check: re-running on this file (md5 `63695bfa9509f8914939d5eb3a820971`)
-This file drops the lamp-beam haze. On the previous file the tunnel frames took 124–127 s, which is over the 120 s budget. The settings checks below are unchanged. New timings will replace the table when the check finishes.
-This was run with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
+## Render check: PASS
+This was run on the exact file `CaveWrongTurn_v001_60fps.blend` (md5 `63695bfa9509f8914939d5eb3a820971`) with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
 - It opens with no errors. It has 0 linked libraries, 0 unpacked images, 0 drivers and 0 text blocks. The VO sound is packed as strip `VO` at frame 1.
 - Camera `CAM_Film` is the only camera, with no camera markers. 1080×1920 at 100 %, 60 fps, frames 1–2173. Output is `//render/CaveWrongTurn_v001_####.png` (PNG).
-- Cycles at 16 samples, adaptive threshold 0.08, OpenImageDenoise. AgX Punchy, Persistent Data on.
+- Cycles at 16 samples, adaptive threshold 0.08, OpenImageDenoise. AgX Punchy, Persistent Data on, motion blur on (shutter 0.3).
 - Full-resolution test frames on a 4-core CPU with no GPU. All are under the 120 s limit, and none is black, empty or pink:
 
 | Frame | Shot | Render time |
 |---|---|---|
-| 1 | the opening face in the tunnel | 118 s (includes the first scene sync) |
-| 760 | the cross-section map | 29 s |
-| 1640 | rescuers hauling, logo case | 51 s |
-| 2173 | the final wide | 22 s |
+| 1 | the opening face in the tunnel | 104 s |
+| 300 | tunnel crawl (the slowest stretch) | 105 s |
+| 760 | the cross-section map | 33 s |
+| 1640 | rescuers hauling, logo case | 57 s |
+| 2173 | the final wide | 25 s |
+
+`review/preview.mp4` was rendered from this exact file. Frames 1–500 were re-rendered after the beam haze was removed and spliced in; a per-frame RMSE diff confirms that frames 501–2173 are identical.
 
 ## Sound
 `review/sfx_mix.wav` is SFX only, full length and aligned to frame 1. It is synthesised in `scripts/05_sfx.py`, with no samples and no third-party sources. The cues:

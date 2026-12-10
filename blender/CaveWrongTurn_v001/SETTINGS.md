@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| File | `CaveWrongTurn_v001_60fps.blend` (36.3 MB, compressed). All images and the VO are packed, there are no linked libraries, and it opens in Blender 5.2.2 with no add-ons. |
+| File | `CaveWrongTurn_v001_60fps.blend` (36 MB, compressed, md5 63695bfa…). All images and the VO are packed, there are no linked libraries, and it opens in Blender 5.2.2 with no add-ons. |
 | Engine | Cycles, CPU or GPU. 16 samples, adaptive threshold 0.08, OpenImageDenoise. |
 | Bounces | max 3 (diffuse 2, glossy 1, transmission 3, transparent 6). Caustics off, Persistent Data on. |
 | Resolution | 1080 × 1920 at 100 % |
@@ -13,7 +13,7 @@
 | Colour | AgX, look "Punchy" |
 | Output | PNG sequence, `//render/CaveWrongTurn_v001_####.png` |
 | Audio | `CaveWrongTurn_v001_VO.mp3` is packed as sound strip `VO` from frame 1. When you encode at 60 fps, add the VO at frame 1 and `review/sfx_mix.wav` (SFX only, frame-1 aligned) under it. |
-| Measured render time | 118 s (f1), 29 s (f760), 51 s (f1640), 22 s (f2173) per frame, measured on a 4-core CPU with no GPU. f1 includes the first scene sync. |
+| Measured render time | 104 s (f1), 105 s (f300), 33 s (f760), 57 s (f1640), 25 s (f2173) per frame, on a 4-core CPU with no GPU |
 
 ## Beats (VO frames, `beats.json`)
 | Beat | Frame | Beat | Frame |
@@ -29,7 +29,8 @@
 DA KRAS FILMS appears on the rescuers' navy equipment case in the pocket. It is readable full-frame from f1576 to f1706 (more than 2 s). It is hidden from f1899, before the death beat.
 
 ## Test frames before the full job
-- **1**: the opening face in the tunnel (the slowest frame)
+- **1**: the opening face in the tunnel
+- **300**: the tunnel crawl (the slowest stretch)
 - **760**: the cross-section map
 - **1640**: the rescuers hauling, logo case
 - **2173**: the final wide
