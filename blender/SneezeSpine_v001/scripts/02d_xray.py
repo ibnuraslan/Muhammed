@@ -40,7 +40,7 @@ XW = [(X1 - 6, X1 + 2, X2 - 16, X2 - 4), (X5, X5 + 6, X6 - 8, X6)]
 def in_window(f): return any(a <= f <= d for a, b, c, d in XW)
 # only L3..sacrum tell the story; the upper column would leave her body above the lumbar curve -> never shown
 UPPER = ("SP_T11", "SP_T12", "SP_L01", "SP_L02", "SP_Disc_T11_T12", "SP_Disc_T12_L01", "SP_Disc_L01_L02", "SP_Disc_L02_L03",
-         "SP_Root_T11_L", "SP_Root_T11_R", "SP_Root_T12_L", "SP_Root_T12_R", "SP_Root_L01_L", "SP_Root_L01_R", "SP_Root_L02_L", "SP_Root_L02_R")
+         "SP_Root_T11_L", "SP_Root_T11_R", "SP_Root_T12_L", "SP_Root_T12_R", "SP_Root_L01_L", "SP_Root_L01_R", "SP_Root_L02_L", "SP_Root_L02_R", "SP_Sacrum")   # the sacrum tip leaves her body below the waist
 
 # anatomy visible only while an x-ray window is open (merged with the props' own visibility keys)
 for o in XR_OBJS + [o for o in O if o.name.startswith("SP_ScrewHead_")]:

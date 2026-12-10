@@ -21,8 +21,8 @@ sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage 
 sc.render.fps, sc.render.fps_base = 60, 1.0
 # render-time budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive samples with OIDN, short light paths
 cy = sc.cycles
-cy.samples = 12; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 6   # 20 spp measured 160 s on the bedroom trip frame; 12 spp + OIDN fits the budget
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 10
+cy.samples = 9; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 4   # the x-ray surgery frame measured 163 s at 12 spp / 10 transparent bounces
+cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 5   # 5 = the fewest that still shows the spine through drape + gown + skin (4 blacks it out)
 cy.caustics_reflective = False; cy.caustics_refractive = False
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
