@@ -31,9 +31,9 @@ CAMK = [
     (B[3] + 136, lambda: P(-300.0, -40.0, 8.0), lambda: P(0.0, 0.0, 8.0),    85),
     # B5: the dome lifts LSM-60 (slow orbit), the column bursts, LSM-60 is torn apart; pull far back and up
     (B[4],     lambda: P(-300.0, -30.0, 12.0), lambda: P(0.0, 0.0, lsm_h(B[4]) - 10.0), 40),
-    (B[4] + 60, lambda: P(-320.0, 30.0, lsm_h(B[4] + 60) * 0.8), lambda: P(0.0, 0.0, lsm_h(B[4] + 60) + 12.0), 45),
-    (B[4] + 116, lambda: P(-340.0, 80.0, lsm_h(B[4] + 116) * 0.85), lambda: P(0.0, 0.0, lsm_h(B[4] + 116) + 14.0), 50),
-    (LSMW - 20, lambda: P(-360.0, 65.0, lsm_h(LSMW - 20) * 0.9), lambda: P(0.0, 0.0, lsm_h(LSMW - 20) + 10.0), 52),
+    (B[4] + 60, lambda: P(-320.0, 30.0, lsm_h(B[4] + 60) * 0.8), lambda: P(0.0, 0.0, lsm_h(B[4] + 60) + 30.0), 45),
+    (B[4] + 116, lambda: P(-340.0, 80.0, lsm_h(B[4] + 116) * 0.85), lambda: P(0.0, 0.0, lsm_h(B[4] + 116) + 34.0), 50),
+    (LSMW - 20, lambda: P(-360.0, 65.0, lsm_h(LSMW - 20) * 0.9), lambda: P(0.0, 0.0, lsm_h(LSMW - 20) + 30.0), 52),
     (LSMW + 40, lambda: P(-450.0, 100.0, 200.0), lambda: P(-60.0, 0.0, 220.0), 34),
     (PULV - 54, lambda: P(-820.0, 300.0, 70.0), lambda: P(0.0, 0.0, 260.0),   24),
     (B[5],     lambda: P(-900.0, 1000.0, 220.0), lambda: P(0.0, 0.0, 520.0),  24),
@@ -41,10 +41,11 @@ CAMK = [
     (B[5] + 81, lambda: P(-700.0, 380.0, 120.0), lambda: P(-170.0, 195.0, 15.0), 35),
     (B[6],     lambda: P(-520.0, 80.0, 32.0), lambda: P(-170.0, 195.0, 6.0),   50),
     # B7: rising above the low base surge as it rolls out over the carrier; wide over the survivors
-    (B[6] + 91, lambda: P(-350.0, 700.0, 160.0), lambda: P(-560.0, 330.0, 10.0), 35),
-    (B[6] + 181, lambda: P(-505.0, 540.0, 80.0), lambda: P(-600.0, 330.0, 8.0), 50),
-    (B[6] + 291, lambda: P(-420.0, 820.0, 190.0), lambda: P(-560.0, 330.0, 5.0), 32),
-    (B[7],     lambda: P(-500.0, 1000.0, 260.0), lambda: P(-300.0, 0.0, 20.0),  26),
+    (B[6] + 45, lambda: P(-640.0, 260.0, 90.0), lambda: P(-560.0, 330.0, 8.0), 40),
+    (B[6] + 91, lambda: P(-560.0, 760.0, 150.0), lambda: P(-560.0, 330.0, 10.0), 35),
+    (B[6] + 181, lambda: P(-580.0, 640.0, 95.0), lambda: P(-590.0, 330.0, 8.0), 50),
+    (B[6] + 291, lambda: P(-560.0, 1180.0, 260.0), lambda: P(-560.0, 330.0, 5.0), 32),
+    (B[7],     lambda: P(-640.0, 1380.0, 330.0), lambda: P(-300.0, 0.0, 20.0),  26),
     # B8: down to the battered, listing carrier, looking out to sea (the dissipating cloud stays behind the camera)
     (B[7] + 96, lambda: P(-450.0, 520.0, 120.0), lambda: P(-560.0, 330.0, 5.0), 32),
     (B[7] + 176, lambda: P(-430.0, 270.0, 45.0), lambda: P(-600.0, 345.0, 5.0), 35),
