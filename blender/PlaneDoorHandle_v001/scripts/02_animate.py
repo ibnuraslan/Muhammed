@@ -49,8 +49,8 @@ F_REW1 = S("B3", 0.15)             # reality from here (= the myth state of fram
 REW_TO = 20
 F_RISE0 = S("B3", 1.9); F_TOP = S("B3", 3.0); F_ORB = S("B3", 3.8); F_DOWN = S("B3", 4.4)   # overhead <= ~1.5 s (director)
 F_ALARM = S("B4", 0.6)
-F_FA0 = S("B5", 0.0); F_GRAB = S("B5", 1.55); F_LEAVE = S("B5", 2.6)
-F_DOORWAY = S("B6", 0.85); F_CK = S("B6", 1.35); F_WS = S("B6", 4.8); F_OUT = S("B6", 5.2)
+F_FA0 = S("B5", 0.0); F_GRAB = S("B5", 1.55); F_LEAVE = S("B5", 2.25)     # the logo hold (LEAVE+30 .. DOORWAY) must read >= 1.5 s
+F_DOORWAY = S("B6", 1.0); F_CK = S("B6", 1.45); F_WS = S("B6", 4.8); F_OUT = S("B6", 5.2)
 F_CLOUD = S("B7", 1.6); F_LOW = S("B7", 3.6); F_TD = S("B8", 3.55)
 log("events", dict(BLOW=F_BLOW, SUCK=F_SUCK, REW=(F_REW0, F_REW1), RISE=F_RISE0, TOP=F_TOP, ORB=F_ORB, DOWN=F_DOWN, ALARM=F_ALARM,
                    GRAB=F_GRAB, DOORWAY=F_DOORWAY, WS=F_WS, OUT=F_OUT, CLOUD=F_CLOUD, LOW=F_LOW, TD=F_TD, END=END))
