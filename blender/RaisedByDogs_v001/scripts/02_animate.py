@@ -663,7 +663,7 @@ owner_switch(MEAT, F_REL + 1, None)
 fs(F_REL + 1); P0 = MEAT.matrix_world.translation.copy(); R0 = MEAT.matrix_world.to_quaternion()
 for k_ in range(0, F_LAND - F_REL):
     u = k_ / (F_LAND - F_REL - 1)
-    p = P0.lerp(LAND, u) + Vector((0, 0, 1.0 * math.sin(math.pi * u) * (1 - 0.3 * u)))
+    p = P0.lerp(LAND, u) + Vector((0, 0, 1.9 * math.sin(math.pi * u) * (1 - 0.3 * u)))
     M = Matrix.Translation(p) @ (R0 @ Quaternion((1, 0, 0), u * 6.0)).to_matrix().to_4x4()
     key_basis(MEAT, F_REL + 1 + k_, M)
 key_basis(MEAT, F_LAND + 1, Matrix.Translation(LAND) @ Matrix.Rotation(0.3, 4, 'Z'))
@@ -741,6 +741,18 @@ apply_pose(R1, "R", "wrap_grip", F_TD)
 H1.key_hand("R", F_TD, PG + Vector((0, 0, 0.09)), (fwK + Vector((0, 0, -0.4))).normalized(), lfK, pole=sh - lfK * 0.4 + Vector((0, 0, -0.2)) - fwK * 0.2)
 fs(F_TD + 1); MT = FL1.matrix_world.copy()
 owner_switch(FL1, F_TD + 2, None)
+# lay the torch flat on the snow beside his right knee, pointing at her (long axis along the ground)
+bb = [Vector(c) for c in FL1.bound_box]; dims = [max(v[i] for v in bb) - min(v[i] for v in bb) for i in range(3)]
+ax = dims.index(max(dims)); ctr = sum(bb, Vector()) / 8
+loc_axis = Vector([1.0 if i == ax else 0.0 for i in range(3)])
+tip = (MT.to_3x3() @ loc_axis); tip.z = 0; tip.normalize()
+q = tip.rotation_difference((fwK - lfK * 0.3).normalized())
+Rm = (q.to_matrix() @ MT.to_3x3()).to_4x4()
+# flatten: rotate so the long axis is horizontal
+la = (Rm.to_3x3() @ loc_axis); la_h = Vector((la.x, la.y, 0)).normalized()
+Rm = (la.rotation_difference(la_h).to_matrix() @ Rm.to_3x3()).to_4x4()
+PGf = R1K - lfK * 0.42 + fwK * 0.12
+MT = Matrix.Translation(PGf) @ Rm @ Matrix.Translation(-ctr)
 zmin = min((MT @ Vector(c)).z for c in FL1.bound_box); MT.translation.z += 0.012 - zmin
 key_basis(FL1, F_TD + 2, MT); key_basis(FL1, T2, MT)
 # cleanup round: the torch on the snow is close to her face, so its beam drops to a soft glow
@@ -829,8 +841,8 @@ sit(WF(105) + 10, 0, 0, head_roll=22)
 for i, f in enumerate(range(WF(106), WF(109), 6)):
     sit(f, 2, -6 - (5 if i % 2 else 0), head_roll=22, head_yaw=5)
     face(f, squint=0.6 if i % 2 else 0.4, brow=-0.2, smile=-0.1)
-sit(WF(109) + 10, 18, 16, head_roll=10)
-for i, f in enumerate(range(WF(109) + 20, WF(111) + 10, 6)):
+sit(WF(109) + 30, 18, 16, head_roll=10)
+for i, f in enumerate(range(WF(109) + 36, WF(111) + 10, 6)):
     sit(f, 22, 20 + (4 if i % 2 else 0), head_roll=6)
 sit(WF(112) + 4, 8, 0, head_roll=14); sit(END, 6, -2, head_roll=16)
 face(WF(112) + 4, brow=0.4, squint=0.1, smile=0.0); face(END, brow=0.4, squint=0.2, smile=0.05)
