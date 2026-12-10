@@ -8,6 +8,7 @@ out = sys.argv[sys.argv.index("--") + 1]
 ARGS = sys.argv[sys.argv.index("--") + 2:]
 sc = bpy.context.scene; OB = bpy.data.objects
 RAFT = OB["Raft"]; DECK = sc["DECK"]
+OB['Sea'].modifiers['Ocean'].resolution = 10
 def ground_z(x, y): return DECK
 random.seed(11)
 # ============================================================ helpers
@@ -259,7 +260,7 @@ HOOK_REL = 440
 def post_b12():
     bake_attach(torch, "R", 1, 198, step=2)
     sc.frame_set(198); M200 = torch.matrix_world.copy()
-    key_obj(torch, 220, loc=Vector((-0.34, SY - 0.48, DECK)), rot=(0, 0, 22)); key_obj(torch, 228, loc=Vector((-0.36, SY - 0.49, DECK)), rot=(0, 0, 18))
+    key_obj(torch, 220, loc=Vector((-0.55, SY - 0.15, DECK)), rot=(0, 0, 62)); key_obj(torch, 228, loc=Vector((-0.6, SY - 0.12, DECK)), rot=(0, 0, 70))
     drive_pinch("L", [f for f, _ in PULL], lambda f: torch_tail() + torch_axis() * pull_dx(f))
     def coil_m(f):
         Lp = pinch_point("L")
@@ -409,7 +410,7 @@ def post_b5():
 POST.append(post_b5)
 
 # ============================================================ B6: the gull (1194 .. 1493)
-GF = [(1194, (-7, -10, 7.5)), (1230, (-1, -9, 6)), (1260, (3.5, -6, 4.2)), (1290, (2.2, -2.8, 2.2)), (1312, (0.3, -1.5, 1.0)), (1326, (-0.22, -0.88, DECK + 0.05))]
+GF = [(1194, (-3, -5.5, 3.6)), (1230, (0.5, -4.6, 3.0)), (1260, (2.2, -3.4, 2.4)), (1290, (1.8, -2.4, 1.7)), (1312, (0.3, -1.5, 1.0)), (1326, (-0.22, -0.88, DECK + 0.05))]
 prev = None
 for i, (f, p) in enumerate(GF):
     p = Vector(p); nxt = Vector(GF[min(i + 1, len(GF) - 1)][1]); d = (nxt - p) if i < len(GF) - 1 else (p - prev)
@@ -456,6 +457,12 @@ for f, p, yw, pit in SHK:
 for f, yw, dy in ((1890, 4, 0), (1915, 8, 0), (1932, -12, 0.03), (1944, -19, 0.05), (1960, -12, 0.03), (1990, -8, 0.02), (2144, -8, 0.02), (2380, -8, 0.02)):
     key_obj(shark, f, loc=SHC + Vector((0, dy, 0)), rot=(0, 0, yw))
 SHEAD = head_of(SHC + Vector((0, 0.02, 0)), -8) + Vector((0, 0, 0.32))
+wm_ = bpy.data.materials['Water']; Nw = wm_.node_tree.nodes; Lw = wm_.node_tree.links
+emw = next(n for n in Nw if n.type == 'EMISSION'); emw.inputs[0].default_value = (0.10, 0.42, 0.72, 1); emw.inputs[1].default_value = 1.0
+nzw = Nw.new('ShaderNodeTexVoronoi'); nzw.inputs['Scale'].default_value = 3.0; rmp = Nw.new('ShaderNodeMapRange'); rmp.inputs[3].default_value = 0.55; rmp.inputs[4].default_value = 1.6
+Lw.new(nzw.outputs['Distance'], rmp.inputs[0]); Lw.new(rmp.outputs[0], emw.inputs[1])
+vm_ = bpy.data.materials['UnderVolume']; pv_ = next(n for n in vm_.node_tree.nodes if n.type == 'PRINCIPLED_VOLUME')
+pv_.inputs['Color'].default_value = (0.04, 0.32, 0.62, 1); pv_.inputs['Density'].default_value = 0.03; pv_.inputs['Absorption Color'].default_value = (0.01, 0.18, 0.45, 1)
 print("SHEAD", SHEAD, "attack head", head_of(SHC + Vector((0, 0.05, 0)), -19))
 nla(SHARM, [("Swimming", 1494, 3, 1.0), ("Biting", 1655, 1, 1.0), ("Swimming", 1715, 4, 2.4), ("Biting", 1925, 1, 1.4),
             ("Swimming", 1968, 4, 2.4), ("Swimming", 2150, 1, 1.2)])
@@ -477,7 +484,7 @@ for f in (1870, 1925):
     hand("L", f, Vector((0.15, SY - 0.28, DECK + 0.55)), (0, -0.7, -0.7), (0, 0.2, -1)); hand("R", f, Vector((-0.15, SY - 0.28, DECK + 0.55)), (0, -0.7, -0.7), (0, 0.2, -1))
     apply_pose(rig, "L", "relaxed", f); apply_pose(rig, "R", "relaxed", f)
 for f in (1942, 1985):
-    hand("L", f, Vector((0.2, SY - 0.38, DECK + 0.78)), (0.1, -0.2, 1), (0, -1, 0.1)); hand("R", f, Vector((-0.2, SY - 0.38, DECK + 0.78)), (-0.1, -0.2, 1), (0, -1, 0.1))
+    hand("L", f, Vector((0.15, SY - 0.3, DECK + 0.95)), (0.0, -0.3, 1), (0, -1, 0.2), pole=Vector((0.6, SY - 0.1, DECK + 0.55))); hand("R", f, Vector((-0.15, SY - 0.3, DECK + 0.95)), (0.0, -0.3, 1), (0, -1, 0.2), pole=Vector((-0.6, SY - 0.1, DECK + 0.55)))
     apply_pose(rig, "L", "shield", f); apply_pose(rig, "R", "shield", f)
 face(1925, jaw=4, brow=10, lid=8); face(1940, jaw=16, brow=-14, lid=24, low=-4); face(1985, jaw=10, brow=-6, lid=16)
 def post_b7():
@@ -509,10 +516,16 @@ def post_grip_can():
     print("GRIP can", grip_object(rig, "L", 2044, can_handle, HANDLE, Vector((0, 0, -1))))
 POST.append(post_grip_can)
 HX, HY = SHEAD.x + 0.05, SHEAD.y + 0.1
-LIFT = [(2090, (0.35, -0.4, 1.32)), (2125, (HX + 0.12, HY + 0.2, 1.45)), (2144, (HX, HY, SHEAD.z + 0.44)), (2170, (HX + 0.1, HY + 0.18, 1.45)),
-        (2194, (HX, HY, SHEAD.z + 0.44)), (2207, (HX + 0.1, HY + 0.15, 1.4)), (2219, (HX, HY, SHEAD.z + 0.43)), (2236, (0.3, -0.5, 1.12)), (2256, (0.4, -0.42, DECK + 0.56))]
-for f, p in LIFT:
-    hand("L", f, Vector(p), (0.15, -0.3, -0.9), (0, 0.6, -0.8), pole=Vector((1.2, 0.2, 1.0)))
+LIFT = [(2090, (0.35, -0.4, 1.12)), (2125, (HX + 0.12, HY + 0.2, 1.26)), (2144, (HX, HY, SHEAD.z + 0.44)), (2170, (HX + 0.1, HY + 0.18, 1.26)),
+        (2194, (HX, HY, SHEAD.z + 0.44)), (2207, (HX + 0.1, HY + 0.15, 1.24)), (2219, (HX, HY, SHEAD.z + 0.43)), (2236, (0.3, -0.5, 1.12)), (2256, (0.4, -0.42, DECK + 0.56))]
+def post_lift():
+    pb = rig.pose.bones["IK_hand.L"]; sc.frame_set(2044); l0, q0 = pb.location.copy(), pb.rotation_quaternion.copy()
+    w0 = rig.matrix_world @ rig.pose.bones["wrist.L"].head
+    for f, p in LIFT:
+        pb.location = l0; pb.rotation_quaternion = q0
+        pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
+        ikh_move("L", f, Vector(p) - w0)
+POST.append(post_lift)
 kneel(2090, h=0.6, lean=6, side=-6, twist=-14, head=(20, 22)); kneel(2125, h=0.62, lean=0, twist=-10, head=(22, 18))
 for f in (2144, 2194, 2219): kneel(f, h=0.58, lean=22, twist=-12, head=(34, 16)); face(f, jaw=12, brow=30, lid=-2, low=14)
 for f in (2170, 2207): kneel(f, h=0.62, lean=4, twist=-10, head=(24, 16))
@@ -574,7 +587,7 @@ wnode = sc.world.node_tree.nodes["NIGHT"]
 def night(f, v): wnode.inputs[0].default_value = v; wnode.inputs[0].keyframe_insert("default_value", frame=f)
 night(1, 0); night(2368, 0); night(2398, 1); night(2694, 1); night(2724, 0)
 kv(SUN, "energy", 1, 4.2); kv(SUN, "energy", 2368, 4.2); kv(SUN, "energy", 2398, 0.0); kv(SUN, "energy", 2694, 0.0); kv(SUN, "energy", 2724, 4.2)
-kv(MOON, "energy", 2368, 0.0); kv(MOON, "energy", 2398, 0.35); kv(MOON, "energy", 2694, 0.35); kv(MOON, "energy", 2724, 0.0)
+kv(MOON, "energy", 2368, 0.0); kv(MOON, "energy", 2398, 1.1); kv(MOON, "energy", 2694, 1.1); kv(MOON, "energy", 2724, 0.0)
 kv(FILL, "energy", 2368, 40); kv(FILL, "energy", 2398, 0); kv(FILL, "energy", 2694, 0); kv(FILL, "energy", 2724, 40)
 # time-lapse: sun sweeps, clouds race
 sun.keyframe_insert("rotation_euler", frame=2724)
@@ -609,8 +622,8 @@ vis(wake, [(2400, 2470)])
 # explosion: fire balls (emission, noise-displaced), water column, smoke
 firem = bpy.data.materials.new("Fire"); firem.use_nodes = True; nt = firem.node_tree; Nn = nt.nodes; Ln = nt.links
 Nn.remove(Nn["Principled BSDF"]); em = Nn.new("ShaderNodeEmission"); nz = Nn.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3
-cr = Nn.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (1.0, 0.18, 0.02, 1); cr.color_ramp.elements[1].color = (1.0, 0.85, 0.35, 1)
-Ln.new(nz.outputs[0], cr.inputs[0]); Ln.new(cr.outputs[0], em.inputs[0]); em.inputs[1].default_value = 2.2; Ln.new(em.outputs[0], Nn["Material Output"].inputs[0])
+cr = Nn.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.9, 0.12, 0.01, 1); cr.color_ramp.elements[1].color = (1.0, 0.55, 0.08, 1)
+Ln.new(nz.outputs[0], cr.inputs[0]); Ln.new(cr.outputs[0], em.inputs[0]); em.inputs[1].default_value = 1.1; Ln.new(em.outputs[0], Nn["Material Output"].inputs[0])
 smokem = mat("Smoke", (0.05, 0.045, 0.05), rough=1.0)
 FX = []
 def blob(name, m, c, r):
@@ -634,11 +647,11 @@ for i in range(6):
     o = blob("DeckFire%d" % i, firem, c, random.uniform(1.5, 3)); o.parent = None
     key_obj(o, 2470, scale=0.1); key_obj(o, 2500 + 5 * i, scale=1.0); key_obj(o, 2690, loc=c + Vector((0, 0, -4)), scale=0.8)
     vis(o, [(2470, 2694)])
-col = blob("WaterColumn", mat("Spray", (0.85, 0.92, 1.0), rough=0.4, emit=(0.5, 0.6, 0.8), es=0.3), EXP + Vector((2, -2, 0)), 3)
+col = blob("WaterColumn", mat("Spray", (0.85, 0.92, 1.0), rough=0.4), EXP + Vector((2, -2, 0)), 3)
 col.scale = (1, 1, 0.1); key_obj(col, 2444, scale=(0.4, 0.4, 0.1)); key_obj(col, 2460, scale=(1.0, 1.0, 3.5)); key_obj(col, 2500, loc=EXP + Vector((2, -2, -6)), scale=(1.5, 1.5, 2.0))
 vis(col, [(2444, 2500)])
 firel.location = EXP + Vector((0, 8, 4))
-kv(FIRE, "energy", 2443, 0); kv(FIRE, "energy", 2446, 4e5); kv(FIRE, "energy", 2470, 1.6e5); kv(FIRE, "energy", 2690, 1.0e5); kv(FIRE, "energy", 2700, 0)
+kv(FIRE, "energy", 2443, 0); kv(FIRE, "energy", 2446, 1.5e5); kv(FIRE, "energy", 2470, 6e4); kv(FIRE, "energy", 2690, 4e4); kv(FIRE, "energy", 2700, 0)
 # the sailor at night: seiza, hands on thighs, watching the ship burn
 kneel(2380, h=0.44, lean=4, head=(4, 0)); kneel(2560, h=0.44, lean=2, head=(-2, -4)); kneel(2690, h=0.44, lean=6, head=(6, 0))
 for s_, sx in (("L", 1), ("R", -1)):
@@ -756,6 +769,8 @@ lb = OB["Logo_Crate"].copy(); lb.data = OB["Logo_Crate"].data.copy(); lb.name = 
 lb.parent = boat; lb.matrix_parent_inverse = Matrix.Identity(4)
 hl = boat.matrix_world.inverted() @ hit[1] if hit else Vector((bow_x - 2.2, -1.0, DZ - 0.45))
 lb.location = (hl.x, hl.y - 0.03, hl.z); lb.rotation_euler = (R_(90), 0, 0); lb.scale = (2.4, 2.4, 2.4)
+lbm = lb.data.materials[0].copy(); lb.data.materials[0] = lbm
+next(n for n in lbm.node_tree.nodes if n.type == 'TEX_IMAGE').image = bpy.data.images.load("/home/user/Muhammed/blender/assets/brand/DaKrasFilms_logo_dark.png", check_existing=True)
 print("LOGO local", hl)
 vis(lb, [(2964, 3400)])
 
@@ -773,26 +788,31 @@ for o in (OB["Sea"],):
 
 # ============================================================ camera
 CAM = [  # frame, position, target, lens, fstop
- (1,    ('rel', (0.20, -0.30, 0.07)), 'PL', 50, 6.0),
- (90,   ('rel', (0.15, -0.31, 0.09)), 'PL', 52, 6.0),
- (160,  ('rel', (0.10, -0.36, 0.14)), 'PLR', 45, 5.0),
+ (1,    ('rel', (0.17, -0.30, -0.09)), 'PL', 45, 6.0),
+ (90,   ('rel', (0.13, -0.32, -0.08)), 'PL', 45, 6.0),
+ (160,  ('rel', (0.08, -0.40, -0.05)), 'PLR', 42, 5.0),
  (210,  ('rel', (0.12, -0.58, -0.04)), 'FACE', 45, 4.0),
- (250,  ('rel', (-0.05, -0.32, 0.07)), 'PLR', 58, 6.0),
- (310,  ('rel', (0.12, -0.31, 0.05)), 'PLR', 58, 6.0),
+ (250,  ('rel', (-0.05, -0.32, -0.07)), 'PLR', 50, 6.0),
+ (310,  ('rel', (0.11, -0.31, -0.07)), 'PLR', 50, 6.0),
  (362,  ('rel', (0.06, -0.48, 0.12)), 'PL', 40, 4.0),
  (410,  (0.62, -1.25, 1.20), (0.10, -0.60, 1.00), 28, 5.6),
- (440,  (0.35, -1.62, 0.95), (-0.10, -2.00, 0.40), 28, 5.6),
- (460,  (-0.05, -1.95, 0.30), (-0.20, -2.30, -0.30), 28, 5.6),
- (472,  (-0.12, -2.00, -0.35), (-0.22, -2.35, -1.00), 28, 5.6),
- (505,  (-0.65, -1.72, -0.95), (-0.25, -2.32, -1.15), 32, 4.0),
- (534,  (-0.55, -1.90, -1.20), (-0.35, -2.36, -1.30), 40, 4.0),
- (560,  (-0.45, -2.00, -1.10), (-0.10, -1.95, -0.25), 30, 4.0),
- (605,  (-0.60, -1.62, -1.05), (-0.15, -2.10, -0.60), 30, 4.0),
- (680,  (0.15, -1.55, -1.50), (-0.15, -2.15, -1.30), 32, 4.0),
+ (440,  (0.35, -1.62, 0.95), 'HOOK', 28, 5.6),
+ (458,  (-0.05, -1.85, 0.28), 'HOOK', 30, 5.6),
+ (466,  (-0.10, -1.92, 0.10), 'HOOK', 30, 5.6),
+ (468,  (-0.11, -1.93, -0.10), 'HOOK', 30, 5.6),
+ (474,  (-0.12, -1.95, -0.25), 'HOOK', 30, 5.6),
+ (505,  ('rel', (-0.30, 0.50, 0.15)), 'HOOK', 35, 4.0),
+ (534,  ('rel', (-0.22, 0.45, 0.05)), 'HOOK', 40, 4.0),
+ (556,  ('rel', (-0.30, 0.50, -0.35)), 'HOOK', 32, 4.0),
+ (580,  (-0.45, -1.90, -0.75), (0.00, -1.00, -0.15), 26, 4.0),
+ (605,  ('rel', (-0.35, 0.45, 0.0)), 'HOOK', 32, 4.0),
+ (680,  ('rel', (0.30, 0.55, -0.10)), 'HOOK', 32, 4.0),
  (760,  (-0.62, -1.62, -1.50), (0.80, -3.20, -2.00), 26, 4.0),
  (812,  (-0.55, -1.75, -1.36), (0.00, -2.25, -1.36), 35, 4.0),
  (830,  (-0.50, -1.72, -1.00), (0.00, -2.00, -1.00), 30, 4.0),
  (845,  (-0.45, -1.62, -0.25), (0.00, -1.60, 0.00), 28, 4.0),
+ (849,  (-0.46, -1.64, -0.10), (0.00, -1.55, 0.20), 28, 4.0),
+ (851,  (-0.47, -1.66, 0.10), (0.00, -1.50, 0.40), 28, 4.0),
  (854,  (-0.50, -1.70, 0.35), (0.00, -1.40, 0.60), 26, 4.0),
  (868,  (-0.95, -2.05, 1.20), (0.00, -0.70, 0.60), 24, 5.6),
  (905,  ('rel', (-0.32, -0.45, 0.22)), 'PLR', 38, 4.0),
@@ -801,29 +821,33 @@ CAM = [  # frame, position, target, lens, fstop
  (1060, (-0.58, -1.92, 0.92), (-0.60, -0.30, 0.60), 28, 5.6),
  (1125, (-0.32, -2.30, 1.00), (-0.55, 0.20, 0.70), 28, 5.6),
  (1175, (-1.20, -1.60, 0.55), (-0.65, -0.75, 0.42), 30, 4.0),
- (1215, (-0.70, -1.55, 0.75), (-1.20, -8.00, 5.50), 24, 8.0),
- (1260, (-0.70, -1.60, 0.78), (3.20, -6.00, 4.00), 24, 8.0),
- (1295, (-1.00, -1.80, 0.85), (1.80, -2.60, 1.90), 26, 5.6),
+ (1215, ('rel', (1.6, 2.6, -1.2)), 'GULLF', 40, 8.0),
+ (1260, ('rel', (-1.5, 2.2, -1.0)), 'GULLF', 40, 8.0),
+ (1295, (-1.00, -1.80, 0.85), 'GULLF', 30, 5.6),
  (1330, (-1.00, -1.80, 0.62), (-0.30, -1.00, 0.50), 35, 4.0),
  (1380, (-0.92, -1.70, 0.82), (-0.20, -0.80, 0.85), 35, 4.0),
  (1406, ('rel', (-0.45, -0.55, 0.15)), 'PLR', 35, 4.0),
  (1450, ('rel', (-0.3, -0.7, -0.12)), 'FACE', 35, 4.0),
- (1488, (0.20, -1.55, 1.00), (0.10, -1.40, 0.20), 30, 5.6),
- (1504, (0.25, -1.85, 0.30), (0.20, -2.20, -0.40), 28, 5.6),
- (1516, (0.30, -2.00, -0.35), (0.40, -2.60, -1.40), 28, 5.6),
+ (1488, (0.60, -1.90, 0.70), (0.60, -0.90, 0.10), 30, 5.6),
+ (1498, (0.30, -1.85, 0.12), (0.60, -0.90, -0.05), 28, 5.6),
+ (1500, (0.26, -1.88, -0.10), 'BAIT', 28, 5.6),
+ (1508, (0.28, -1.95, -0.30), 'BAIT', 28, 5.6),
  (1560, (-0.30, -1.70, -0.90), (2.20, -5.00, -4.00), 26, 4.0),
  (1620, (-0.25, -1.75, -1.00), (1.30, -3.20, -2.30), 28, 4.0),
  (1669, (-0.20, -1.80, -1.10), (0.60, -2.30, -1.40), 32, 4.0),
  (1705, (-0.45, -2.05, -1.35), (0.70, -1.60, -0.30), 24, 4.0),
  (1760, (0.20, -2.45, -0.90), (0.90, -1.80, -0.30), 26, 4.0),
  (1792, (0.30, -2.60, -0.20), (0.90, -1.60, 0.20), 26, 4.0),
+ (1796, (0.30, -2.64, -0.10), (0.88, -1.55, 0.30), 26, 4.0),
+ (1798, (0.30, -2.66, 0.10), (0.86, -1.50, 0.40), 26, 4.0),
  (1802, (0.30, -2.70, 0.30), (0.80, -1.40, 0.50), 26, 4.0),
  (1830, (0.20, -2.90, 0.95), (0.50, -0.90, 0.60), 24, 5.6),
  (1868, (1.40, -2.20, 0.80), (0.40, -0.80, 0.70), 26, 4.0),
  (1905, (-0.90, -1.90, 0.70), (-0.10, -0.85, 0.60), 28, 4.0),
  (1944, (-0.75, -1.50, 0.62), (-0.05, -0.60, 0.85), 28, 4.0),
  (1990, (-0.90, -1.60, 0.95), (0.00, -0.50, 1.00), 30, 4.0),
- (2044, (1.30, -0.95, 1.00), (0.45, -0.20, 0.70), 30, 4.0),
+ (2018, (0.20, -1.95, 1.65), (0.30, -0.40, 0.90), 28, 4.0),
+ (2044, (1.30, -0.95, 1.00), (0.40, -0.40, 0.70), 30, 4.0),
  (2100, (0.90, -1.90, 1.30), (0.10, -0.60, 1.00), 28, 4.0),
  (2144, (-0.90, -1.90, 0.90), (-0.20, -0.85, 0.65), 28, 4.0),
  (2194, (0.00, -2.10, 0.95), (-0.15, -0.80, 0.70), 28, 4.0),
@@ -837,16 +861,19 @@ CAM = [  # frame, position, target, lens, fstop
  (2428, (8.00, -26.0, 1.90), (26.0, -86.0, 1.00), 24, 8.0),
  (2444, (20.0, -58.0, 2.60), (24.0, -88.0, 5.00), 24, 8.0),
  (2500, (10.0, -25.0, 3.00), (22.0, -85.0, 6.00), 24, 8.0),
- (2560, (-0.70, 2.30, 2.20), (20.0, -80.0, 6.00), 24, 8.0),
+ (2560, (-1.60, 1.40, 1.25), (20.0, -80.0, 6.00), 24, 8.0),
  (2620, ('rel', (1.1, -0.3, 0.15)), 'FACE', 35, 4.0),
  (2690, ('rel', (0.8, -0.62, 0.05)), 'FACE', 40, 4.0),
 ]
 for i, a in enumerate(range(0, 271, 30)):   # B11 orbit
-    f = 2694 + i * 30; ang = R_(-50 + a * 0.95); r = 3.0 - i * 0.08
-    CAM.append((f, (r * math.sin(ang), -0.4 - r * math.cos(ang), 1.6 - 0.04 * i), (0, -0.4, 0.75), 24, 5.6))
+    f = 2694 + i * 30; ang = R_(-70 + a * 0.5); r = 2.4 - i * 0.05
+    CAM.append((f, (r * math.sin(ang), -0.4 - r * math.cos(ang), 1.5 - 0.03 * i), (0, -0.35, 0.95), 26, 5.6))
 CAM += [
+ (2972, (0.70, -1.70, 1.00), (0.20, -0.85, 0.40), 30, 6.0),
  (2995, ('rel', (0.1, -0.32, 0.2)), 'PL', 40, 6.0),
  (3060, ('rel', (0.14, -0.3, 0.16)), 'PL', 42, 6.0),
+ (3072, (0.60, -1.15, 0.70), (0.30, -2.50, 0.80), 30, 8.0),
+ (3085, (0.90, -1.00, 0.95), (0.30, -4.00, 1.20), 28, 8.0),
  (3110, (0.90, -0.40, 0.70), (0.30, -9.00, 1.80), 24, 8.0),
  (3170, (1.40, 0.30, 1.00), (0.20, -1.40, 1.30), 24, 5.6),
  (3215, (1.45, -0.55, 1.05), (0.20, -1.30, 1.15), 26, 4.0),
@@ -862,6 +889,9 @@ def resolve(entry):
         elif tgt == 'PR': t = pinch_point("R")
         elif tgt == 'PLR': t = (pinch_point("L") + pinch_point("R")) / 2
         elif tgt == 'FACE': t = face_pt()
+        elif tgt == 'HOOK': t = wire.matrix_world.translation.copy()
+        elif tgt == 'BAIT': t = bait.matrix_world.translation.copy()
+        elif tgt == 'GULLF': t = gullf.matrix_world.translation.copy()
         else: t = Vector(tgt)
         p = t + Vector(pos[1]) if pos[0] == 'rel' else Vector(pos)
         return (f, tuple(p), tuple(t), lens, fs)
@@ -903,6 +933,7 @@ for f in range(1, END + 1):
         fill.keyframe_insert("location", frame=f); fill.keyframe_insert("rotation_euler", frame=f)
         catch.location = c + Vector((0, 0, 0.12)) + side * 0.1; catch.keyframe_insert("location", frame=f)
 catch.visible_diffuse = False; catch.visible_volume_scatter = False
+for l_ in (rim, fill, firel): l_.visible_glossy = False
 # rim off under water (it would light the volume)
 for f in range(1, END + 1, 2):
     z = FP[2](f); v = 0 if z < 0 else (220 if not (2398 <= f < 2694) else 120)
