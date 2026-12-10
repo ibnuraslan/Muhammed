@@ -237,7 +237,7 @@ def saddle(co):
     x, y, z = co
     return max(0.0, min(1.0, (y + 0.06) / 0.1)) * max(0.0, min(1.0, (z - 0.5) / 0.1)) * max(0.0, min(1.0, (1.18 - z) / 0.1))
 md = gm.data
-for nm, fn in (("fur_dark", lambda c: 0.0 if bare(c) else 1.0 - 0.85 * saddle(c)), ("fur_silver", lambda c: 0.0 if bare(c) else saddle(c)), ("fur_all", lambda c: 0.0 if bare(c) else 1.0)):
+for nm, fn in (("fur_dark", lambda c: 0.0 if bare(c) else 1.0 - saddle(c)), ("fur_silver", lambda c: 0.0 if bare(c) else saddle(c)), ("fur_all", lambda c: 0.0 if bare(c) else 1.0)):
     vg_from(gm, nm, fn)
 def hairmat(name, melanin, redness, rough=0.42, color=None):
     m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree.nodes
@@ -258,7 +258,7 @@ if skin.use_nodes:
             lk = nd.inputs["Base Color"].links
             if lk:   # gorilla skin is near-black: darken the grey/white texture patches on chest and face
                 mul = skin.node_tree.nodes.new("ShaderNodeMix"); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1.0
-                mul.inputs[7].default_value = (0.26, 0.24, 0.23, 1); skin.node_tree.links.new(lk[0].from_socket, mul.inputs[6])
+                mul.inputs[7].default_value = (0.42, 0.39, 0.37, 1); skin.node_tree.links.new(lk[0].from_socket, mul.inputs[6])
                 skin.node_tree.links.new(mul.outputs[2], nd.inputs["Base Color"])
 def fur_settings(name, count, length, mat_index, children=8, clump=0.35):
     ps = bpy.data.particles.new(name); ps.type = 'HAIR'; ps.count = count; ps.hair_length = length
@@ -270,7 +270,7 @@ def fur_settings(name, count, length, mat_index, children=8, clump=0.35):
     ps.factor_random = 0.0; ps.normal_factor = 1.0; ps.brownian_factor = 0.0
     ps.hair_length = length; ps["fur_len"] = length
     return ps
-PS_DARK = fur_settings("Fur_dark", 26000, 0.045, 1, clump=0.55); PS_SILV = fur_settings("Fur_silver", 14000, 0.03, 2, clump=0.35)
+PS_DARK = fur_settings("Fur_dark", 26000, 0.045, 1, clump=0.55); PS_SILV = fur_settings("Fur_silver", 20000, 0.045, 2, clump=0.45)
 PS_BABY = fur_settings("Fur_baby", 22000, 0.05, 3, clump=0.15)
 def add_fur(obj, systems):
     for ps, vg in systems:
@@ -304,6 +304,27 @@ for i in range(160):
 for i in range(40):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.12); o = bpy.context.object; o.name = "Puff_%02d" % i
     o.data.materials.append(dm); [c.objects.unlink(o) for c in o.users_collection]; DUST.objects.link(o)
+# ---------------- eyes. Humans: the LESSONS black-hole-eye recipe (cornea transmission -> transparent mix).
+for ng in [g for g in bpy.data.node_groups if g.name.startswith("EnhancedEye")]:
+    pr = ng.nodes["Principled BSDF"]; tv = ng.nodes["TransmissionValue"]
+    for l_ in list(pr.inputs["Transmission Weight"].links): ng.links.remove(l_)
+    pr.inputs["Transmission Weight"].default_value = 0.0
+    out_ = [n for n in ng.nodes if n.type == 'GROUP_OUTPUT'][0]
+    tr = ng.nodes.new("ShaderNodeBsdfTransparent"); mx = ng.nodes.new("ShaderNodeMixShader")
+    ng.links.new(tv.outputs[0], mx.inputs[0]); ng.links.new(pr.outputs[0], mx.inputs[1]); ng.links.new(tr.outputs[0], mx.inputs[2])
+    ng.links.new(mx.outputs[0], out_.inputs[0])
+    print("EYEFIX", ng.name)
+# gorilla eyes: deep brown iris, glossy wet coat (catchlight)
+em = bpy.data.objects["Silverback.eyes"].material_slots[0].material
+eb = em.node_tree.nodes["Principled BSDF"]; eb.inputs["Base Color"].default_value = (0.11, 0.045, 0.015, 1)
+eb.inputs["Roughness"].default_value = 0.2; eb.inputs["Coat Weight"].default_value = 1.0; eb.inputs["Coat Roughness"].default_value = 0.02
+# gorilla face/hands: stronger sculpt normal + fine wrinkle bump
+for nd in skin.node_tree.nodes:
+    if nd.type == 'NORMAL_MAP': nd.inputs["Strength"].default_value = 2.0; nmap = nd
+wn = skin.node_tree.nodes.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 180.0; wn.inputs["Detail"].default_value = 8.0
+wb = skin.node_tree.nodes.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.25; wb.inputs["Distance"].default_value = 0.002
+skin.node_tree.links.new(wn.outputs["Fac"], wb.inputs["Height"]); skin.node_tree.links.new(nmap.outputs[0], wb.inputs["Normal"])
+pb_ = [nd for nd in skin.node_tree.nodes if nd.type == 'BSDF_PRINCIPLED'][0]; skin.node_tree.links.new(wb.outputs[0], pb_.inputs["Normal"])
 # ---------------- leaf-burst debris cards (keyed in 04_animate)
 leafm = bpy.data.materials.new("M_LeafCard"); leafm.use_nodes = True
 bl = leafm.node_tree.nodes["Principled BSDF"]; bl.inputs["Base Color"].default_value = (0.08, 0.32, 0.05, 1); bl.inputs["Roughness"].default_value = 0.5
