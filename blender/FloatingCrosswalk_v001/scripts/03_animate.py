@@ -334,7 +334,7 @@ def straighten_and_walk(rig, roller, M_last, f_rel, foot, yaw, walk_pts, f_w0, f
                   pole=g - lf * 0.3 + Vector((0, 0, -0.35)) - fw * 0.3)
     H.key_root(f_rel + 24, Vector((foot.x, foot.y, H.root_head.z - 0.015)), yaw=yaw, flex=3.0)
     key_spine(ctrl, f_rel + 24, flex=2.0)
-    hang_hand(ctrl, "L", f_rel + 14)
+    hang_hand(ctrl, "L", f_rel + 14, out=0.06)
     path = path_fn([(f_w0 + (f_w1 - f_w0) * i / len(walk_pts), p.to_2d()) for i, p in enumerate([foot] + walk_pts)])
     p3 = lambda f: Vector((path(f).x, path(f).y, 0.0))
     yf = yaw_from_path(lambda f: path(f), f_w0, f_w1, end_yaw)
