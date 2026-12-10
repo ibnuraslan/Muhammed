@@ -244,9 +244,10 @@ def droot(f, loc, rot):
     DROOT.keyframe_insert("location", frame=f); DROOT.keyframe_insert("rotation_euler", frame=f)
 L0 = D0.translation.copy()
 droot(1, L0, (0, 0, 0)); droot(F_BLOW - 4, L0, (0, 0, 0)); droot(F_BLOW - 2, L0 + Vector((-0.02, 0, 0.01)), (0, 0, 1))
-droot(F_BLOW + 4, L0 + Vector((-1.2, -0.4, 0.1)), (8, -14, 20))
-droot(F_BLOW + 12, L0 + Vector((-4.5, -3.5, -0.6)), (30, -60, 70))
-droot(F_BLOW + 30, L0 + Vector((-12, -16, -5)), (80, -150, 160))
+droot(F_BLOW + 4, L0 + Vector((-0.45, -0.05, 0.05)), (4, -6, 8))           # the plug door bursts outward and tumbles away IN view
+droot(F_BLOW + 12, L0 + Vector((-1.5, -0.6, 0.1)), (14, -30, 35))
+droot(F_BLOW + 24, L0 + Vector((-4.0, -2.6, -0.5)), (35, -75, 85))
+droot(F_BLOW + 45, L0 + Vector((-12, -16, -5)), (80, -150, 160))
 droot(F_BLOW + 70, L0 + Vector((-30, -60, -22)), (170, -320, 330))
 droot(F_SUCK + 40, L0 + Vector((-90, -260, -110)), (420, -720, 700))
 # door lamps: green (armed, normal) -> red flashing in the myth and from the reality alarm
@@ -716,6 +717,11 @@ _g = bpy.data.materials["M_AirfieldGrass"].node_tree.nodes
 for nd in _g:
     if nd.type == 'VALTORGB':
         nd.color_ramp.elements[0].color = (0.20, 0.42, 0.10, 1); nd.color_ramp.elements[1].color = (0.34, 0.58, 0.16, 1)
+for nd in bpy.data.materials["M_Asphalt"].node_tree.nodes:            # the asphalt read near-black at dusk: lighter grey so the markings read
+    if nd.type == 'VALTORGB':
+        nd.color_ramp.elements[0].color = (0.16, 0.16, 0.18, 1); nd.color_ramp.elements[1].color = (0.24, 0.24, 0.26, 1)
+_mk = bpy.data.materials["M_RwyMark"].node_tree.nodes["Principled BSDF"]
+_mk.inputs["Emission Color"].default_value = (1, 1, 1, 1); _mk.inputs["Emission Strength"].default_value = 0.6
 _gp = bpy.data.materials["M_AirfieldGrass"].node_tree.nodes["Principled BSDF"]   # grazing low sun left the grass black: a soft self-glow
 _gp.inputs["Emission Color"].default_value = (0.26, 0.50, 0.14, 1); _gp.inputs["Emission Strength"].default_value = 0.35
 for o in [o for o in bpy.data.collections["RUNWAY"].objects if o.name.startswith("RWY_L") and o.type == 'MESH']:
@@ -731,7 +737,7 @@ def wspeed(f):
 dist = {}; acc = 0.0
 for f in range(1, END + 1): acc += wspeed(f) / 60.0; dist[f] = acc
 # world z (W_POS.z): cruise -1300; F_OUT..F_LOW dive through the cloud layer to 120 m; then the approach to the gear on the runway at F_TD
-_gr = O["RWY_Grass"]; _gr.scale.x = 160.0 / 700.0          # an airfield strip around the runway, farmland beyond
+_gr = O["RWY_Grass"]; _gr.scale.x = 80.0 / 700.0          # an airfield strip around the runway, farmland beyond
 for f_, h_ in ((1, True), (F_LOW - 90, True), (F_LOW - 89, False)):
     _gr.hide_render = h_; _gr.hide_viewport = h_; _gr.keyframe_insert("hide_render", frame=f_); _gr.keyframe_insert("hide_viewport", frame=f_)
 z_keys = [(1, -1300.0), (F_OUT, -1300.0), (F_CLOUD, -900.0), (F_LOW, -120.0), (F_TD - 40, gear_z - 4.0), (F_TD, gear_z - 0.10), (END, gear_z - 0.10)]
@@ -774,7 +780,7 @@ for i in range(64):
     gy = TD_LOCAL + (dist[t0] - dist[F_TD])
     gx = (GEAR_L.x if i % 2 else -GEAR_L.x) + random.uniform(-0.7, 0.7)
     lp = Vector((gx, gy + random.uniform(-1.0, 1.0), 0.4))
-    smax = (8.0 if row < 3 else 6.0) * (1.0 - row / 48.0) * random.uniform(0.8, 1.15)
+    smax = (10.0 if row < 4 else 5.0 * (1.0 - row / 34.0)) * random.uniform(0.8, 1.15)   # a big contact burst, then a thinning trail
     for f, s_, dy in ((1, 0.01, 0), (t0, 0.01, 0), (t0 + 3, 0.5 * smax, 0), (t0 + 20, 0.85 * smax, -3), (t0 + 50, smax, -6), (t0 + 130, 0.01, -12)):
         sm.location = lp + Vector((0, dy, 0.42 * s_)); sm.scale = (s_, s_, s_)
         sm.keyframe_insert("location", frame=f); sm.keyframe_insert("scale", frame=f)
@@ -786,7 +792,7 @@ for f, im, rw in ((1, 1.0, 0.0), (F_REW0 - 2, 1.0, 0.0), (F_REW0 + 4, 0.6, 1.0),
     for s_ in IMF: s_.default_value = im; s_.keyframe_insert("default_value", frame=f)
     RWF.default_value = rw; RWF.keyframe_insert("default_value", frame=f)
 
-for f, ev_ in ((1, -0.45), (F_OUT, -0.45), (F_OUT + 30, -0.15), (F_LOW, 0.05), (END, 0.15)):
+for f, ev_ in ((1, -0.45), (F_OUT, -0.45), (F_OUT + 30, -0.15), (F_LOW - 60, 0.35), (F_TD - 90, 0.35), (F_TD - 40, 0.2), (END, 0.2)):
     sc.view_settings.exposure = ev_; sc.view_settings.keyframe_insert("exposure", frame=f)
 # ================================================================== the ONE camera
 meshes(False)
@@ -858,11 +864,12 @@ KE(S("B7", 2.6), Vector((-8.0, -1.0, 1.2)), Vector((-1.9, 1.2, 0.9)), 26)
 KE(F_LOW, Vector((-22.0, 40.0, 2.0)), Vector((0.0, 0.0, 0.0)), 30)
 EXTG = []      # ground-anchored keys (relative to the touchdown point on the runway): ahead on the centre line, looking back
 def KG(f, loc, lens): EXTG.append((int(f), Vector(loc), lens))
-KG(F_TD - 90, Vector((-34.0, -90.0, 2.0)), 35)
-KG(F_TD - 30, Vector((-31.0, -18.0, 0.9)), 45)
-KG(F_TD + 10, Vector((-30.0, 3.0, 0.6)), 55)
-KG(F_TD + 40, Vector((-30.0, 28.0, 0.6)), 40)
-KG(END, Vector((-30.0, 60.0, 0.7)), 34)
+KG(F_TD - 90, Vector((-16.0, 70.0, 1.6)), 30)        # low on the runway edge, ahead of the touchdown point: the plane comes at us
+KG(F_TD - 30, Vector((-13.5, 32.0, 0.6)), 28)
+KG(F_TD, Vector((-12.5, 18.0, 0.45)), 24)               # wheels hit 18 m in front of the lens, centre-line dashes leading in
+KG(F_TD + 16, Vector((-13.0, 16.0, 0.45)), 22)          # it thunders past, the wing sweeps over us
+KG(F_TD + 45, Vector((-13.0, 2.0, 0.7)), 24)
+KG(END, Vector((-12.5, -8.0, 0.9)), 30)                 # end behind the touchdown point: the smoke in front, the plane rolling away
 def plane_M(f):
     fs(f); return EXT_ROOT.matrix_world.copy()
 def ground_M(f):
@@ -890,16 +897,45 @@ for f in range(1, END + 1):
     else:
         Mg = ground_M(f); M = plane_M(f); p, n = Mg @ gl(f), gln(f)
         u_ = smooth((f - (F_TD - 90)) / 60.0); t = (M @ Vector((0, 0.0, 1.0))).lerp(M @ (GEAR_L + Vector((0, 0, 1.2))), u_)
-        t = t.lerp(M @ (GEAR_L + Vector((0, -9.0, 6.0))), smooth((f - F_TD) / 30.0))   # after the hit: frame the smoke streaming off the wheels   # after the hit the frame holds on the smoke
+        t = t.lerp(M @ (GEAR_L + Vector((0, -2.0, 2.2))), smooth((f - F_TD) / 20.0))   # after the hit: frame the smoke streaming off the wheels   # after the hit the frame holds on the smoke
     if F_OUT + 10 < f <= F_OUT + 40:                       # ease the interior path into the plane-frame path (no hop at the hand-over)
         pr, tr, nr = cam_raw(f); w_ = smooth((f - F_OUT - 10) / 30.0)
         p, t, n = pr.lerp(p, w_), tr.lerp(t, w_), nr + (n - nr) * w_
     POS[f] = p; TGT[f] = t; LENS[f] = n
 CAM.constraints.clear() if hasattr(CAM.constraints, "clear") else None
 for c_ in list(CAM.constraints): CAM.constraints.remove(c_)
-tt = CAM.constraints.new('TRACK_TO'); tt.target = CTG; tt.track_axis = 'TRACK_NEGATIVE_Z'; tt.up_axis = 'UP_Y'
+# aim = Track-To (-Z at the target, world-up), keyed as quaternions so the roll can be smoothed where the camera passes
+# overhead in the cutaway (a plain Track-To spun the frame ~130 deg in 40 frames there)
+Q0 = {}; ANG = {}
+for f in range(1, END + 1):
+    d_ = TGT[f] - POS[f]
+    if d_.length < 1e-6: d_ = Vector((0, 1, 0))
+    q_ = d_.normalized().to_track_quat('-Z', 'Y'); Q0[f] = q_
+    up_ = q_ @ Vector((0, 1, 0)); ANG[f] = math.atan2(up_.x, up_.y)
+R0_, R1_ = F_TOP - 40, F_DOWN + 70
+seq = [ANG[f] for f in range(R0_, R1_ + 1)]
+for i in range(1, len(seq)):
+    while seq[i] - seq[i - 1] > math.pi: seq[i] -= 2 * math.pi
+    while seq[i] - seq[i - 1] < -math.pi: seq[i] += 2 * math.pi
+W_ = 90; sm_ = []
+for i in range(len(seq)):
+    lo, hi = max(0, i - W_), min(len(seq), i + W_ + 1); sm_.append(sum(seq[lo:hi]) / (hi - lo))
+ROLL = {}
+for i, f in enumerate(range(R0_, R1_ + 1)):
+    taper = min(1.0, (f - R0_) / 30.0, (R1_ - f) / 30.0)
+    ROLL[f] = (sm_[i] - seq[i]) * max(0.0, taper)
+CAM.rotation_mode = 'QUATERNION'; _qprev = Quaternion()
+def _cam_q(f):
+    r_ = ROLL.get(f, 0.0); q_ = Q0[f] @ Quaternion((0, 0, 1), r_)
+    up_ = q_ @ Vector((0, 1, 0)); got = math.atan2(up_.x, up_.y)
+    if r_ and abs(math.atan2(math.sin(got - ANG[f] - r_), math.cos(got - ANG[f] - r_))) > 0.01 and abs(r_) > 0.02:
+        q_ = Q0[f] @ Quaternion((0, 0, 1), -r_)
+    return q_
 for f in range(1, END + 1):
     CAM.location = POS[f]; CAM.keyframe_insert("location", frame=f)
+    q_ = _cam_q(f)
+    if f > 1 and q_.dot(_qprev) < 0: q_ = -q_
+    _qprev = q_; CAM.rotation_quaternion = q_; CAM.keyframe_insert("rotation_quaternion", frame=f)
     CTG.location = TGT[f]; CTG.keyframe_insert("location", frame=f)
     CAM.data.lens = LENS[f]; CAM.data.keyframe_insert("lens", frame=f)
 CAM.data.clip_start = 0.02
