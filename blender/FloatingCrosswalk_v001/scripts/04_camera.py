@@ -96,6 +96,26 @@ y_root_stop = fcv(CAR2, "location", 1).evaluate(FT("B6_barrier", 0.5))
 EYE_LOCK_Y = E_B.y - y_root_stop
 print("CAM E_B local y", EYE_LOCK_Y)
 
+# ---------------------------------------------------------------- painters' actual positions (evaluated rigs)
+def rigpos(name, f):
+    sc.frame_set(f); r = O[name]; return r.matrix_world @ r.pose.bones["root"].head
+def facing(name, f):
+    sc.frame_set(f); r = O[name]; pb = r.pose.bones
+    e = (r.matrix_world @ pb["eye.L"].head + r.matrix_world @ pb["eye.R"].head) / 2 - r.matrix_world @ pb["head"].head
+    e.z = 0; return e.normalized()
+def w1cam(f, dist, h, side_deg):
+    p = rigpos("W1", f); fw = facing("W1", f); p.z = 0
+    d = Matrix.Rotation(math.radians(side_deg), 3, 'Z') @ fw
+    return p + d * dist + Vector((0, 0, h)), p + fw * 0.6 + Vector((0, 0, 0.95))
+def w2cam(f, dist, h, side_deg):
+    p = rigpos("W2", f); fw = facing("W2", f); p.z = 0
+    d = Matrix.Rotation(math.radians(side_deg), 3, 'Z') @ fw
+    return p + d * dist + Vector((0, 0, h)), p + fw * 0.5 + Vector((0, 0, 0.85))
+def w2roll(f, up=0.0):
+    sc.frame_set(f); R = O["Roller2"].matrix_world; sl = R @ Vector((0.0, 1.45, 0.10)); sl.z = 0.05
+    p = rigpos("W2", f); p.z = 0; fw = facing("W2", f)
+    return sl + fw * 1.25 + Vector((0, 0, 0.55 + up)) + Vector((-fw.y, fw.x, 0)) * 0.35, sl + (p - sl) * 0.35 + Vector((0, 0, 0.15 + up * 0.6))
+
 # ---------------------------------------------------------------- free framings (frame, position, target, lens)
 fs_ = lambda n, d=0.0: FT(n, d)
 p0, t0 = lock1(F(1.75))
@@ -104,12 +124,12 @@ FREE = [
     (F(2.15), Vector((1.10, XW_A + 1.8, 1.55)), Vector((0.8, XW_A + 16, 0.5)), 21.0),
     (F(2.75), Vector((0.70, -52.0, 3.0)), Vector((0.8, -30.0, 0.8)), 22.0),
     (F(3.35), Vector((0.60, -24.0, 3.2)), Vector((2.0, -4.0, 0.8)), 23.0),
-    (F(4.00), Vector((1.50, -4.6, 2.20)), Vector((3.6, 2.6, 0.85)), 26.0),
-    (F(5.00), Vector((1.25, -1.6, 1.70)), Vector((3.7, 2.7, 0.95)), 28.0),
-    (F(5.90), Vector((0.70, -0.4, 1.55)), Vector((3.4, 2.6, 0.80)), 28.0),
-    (F(6.70), Vector((-0.55, -2.95, 1.35)), Vector((-0.25, -6.6, 0.85)), 27.0),
-    (F(7.60), Vector((-0.40, -4.05, 0.85)), Vector((-0.30, -5.6, 0.10)), 26.0),
-    (F(8.22), Vector((-0.45, -4.10, 1.25)), Vector((-0.30, -5.4, 0.30)), 25.0),
+    (F(4.00), *w1cam(F(4.00), 3.6, 2.0, 30), 24.0),
+    (F(5.00), *w1cam(F(5.00), 2.6, 1.6, 15), 28.0),
+    (F(5.90), *w1cam(F(5.90), 2.4, 1.5, -5), 30.0),
+    (F(6.80), *w2cam(F(6.80), 2.7, 1.45, 10), 28.0),
+    (F(7.60), *w2roll(F(7.60)), 26.0),
+    (F(8.22), *w2roll(F(8.22), up=0.5), 25.0),
     (F(9.30), Vector((-0.20, -3.00, 6.50)), Vector((0.0, -2.2, 0.0)), 24.0),
     (F(10.50), Vector((0.00, -1.70, 13.5)), Vector((0.0, -1.60, 0.0)), 24.0),
     (F(12.30), Vector((0.10, -1.85, 12.8)), Vector((0.1, -1.75, 0.0)), 24.0),
@@ -191,7 +211,7 @@ rim = O.get("RimSun") or bpy.data.objects.new("RimSun", bpy.data.lights.new("Rim
 if rim.name not in sc.collection.objects: sc.collection.objects.link(rim)
 rim.data.energy = 1.6; rim.data.color = (1.0, 0.72, 0.45); rim.data.angle = math.radians(3)
 rim.rotation_euler = Vector((-0.45, -0.85, -0.35)).to_track_quat('-Z', 'Y').to_euler()
-rim.data.visible_glossy = True
+
 
 # camera speed report (m per frame) and angular speed (deg per frame)
 mx = (0, 0); mxa = (0, 0); pp = None; pq = None
@@ -205,5 +225,11 @@ for f in range(1, FRAME_END + 1):
         if a > mxa[0]: mxa = (a, f)
     pp, pq = p, q
 print("CAM max speed m/frame", round(mx[0], 3), "at", mx[1], "max turn deg/frame", round(mxa[0], 2), "at", mxa[1])
+# paint colours from lib_xwalk (kept in sync without rebuilding the set)
+_PAINT = {"top": (0.86, 0.86, 0.84), "front": (0.40, 0.41, 0.43), "side": (0.045, 0.046, 0.05), "shadow": (0.006, 0.006, 0.007)}
+for m in bpy.data.materials:
+    if m.name.startswith("Paint_"):
+        k = m.name.split("_")[1]
+        if k in _PAINT: m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*_PAINT[k], 1)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("CAM_SAVED", OUT)

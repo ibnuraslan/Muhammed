@@ -163,7 +163,15 @@ for r in (W1, W2, DRV, O["Driver1"]):
 
 # ---------------------------------------------------------------- painters
 # The roller object: origin at the handle end, local +Y along the pole toward the roller, sleeve centre at SLEEVE.
-POLE_L = 1.55
+# (02_chars joined the parts with the origin at the pole's middle: move it to the handle end, and shorten the pole to 1.25 m)
+for _rn in ("Roller1", "Roller2"):
+    _me = O[_rn].data
+    if not O[_rn].get("origin_fixed"):
+        _me.transform(Matrix.Translation((0, 1.55 / 2, 0)))
+        for _v in _me.vertices:
+            if _v.co.y > 0.40: _v.co.y -= 0.30
+        _me.update(); O[_rn]["origin_fixed"] = 1
+POLE_L = 1.25
 SLEEVE = Vector((0.0, POLE_L + 0.20, 0.10))
 SLEN = SLEEVE.length
 def pole_matrix(sleeve_c, fw, handle_z):
@@ -240,7 +248,7 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
     fw = -ax                                           # the painter faces back along the shape toward pa
     yaw = math.degrees(math.atan2(fw.x, -fw.y))
     lf = Vector((-fw.y, fw.x, 0))
-    reach0 = 1.30
+    reach0 = 1.45
     # where the frontier is at the start: u0 -> point on the axis
     p_front0 = pa + ax * (L * u0)
     foot0 = p_front0 - fw * (reach0 - amp) ; foot0 = foot0 + lf * side_off * 0
@@ -455,5 +463,5 @@ for n_, hv in _HIDDEN:
 log("anim seconds", round(_time.time() - _T0))
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 json.dump(dict(car1_stop=F1_STOP, car2_in=F2_IN, car2_stop=F2_STOP, car2_go=F2_GO, ys1={k: ys1[k] for k in (1, F1_STOP)},
-               w1=[fW1a, fW1b], w2=[fW2a, fW2b], rel=FREL, walk=[fWalk0, fWalk1], log=LOG), open(OUT + ".anim.json", "w"), indent=1)
+               w1=[F_P0, fW1b], w2=[F_P0, fW2b], log=[str(x) for x in LOG]), open(OUT + ".anim.json", "w"), indent=1)
 print("ANIM_SAVED", OUT)
