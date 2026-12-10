@@ -21,11 +21,12 @@ sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage 
 sc.render.use_persistent_data = False   # animated hide_render (characters, mask, logo) needs a fresh sync per frame
 sc.render.fps, sc.render.fps_base = 60, 1.0
 sc.frame_start, sc.frame_end = 1, int(sys.argv[sys.argv.index('--') + 2]) if len(sys.argv) > sys.argv.index('--') + 2 else 2600
-# render-time budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 14 samples with OIDN, short light paths
+# render-time budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 8 samples with OIDN, short light paths
 cy = sc.cycles
-cy.samples = 20; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 6
-# water needs transmission depth (surface + bubbles + glass doors); diffuse/glossy kept short
-cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 6; cy.transparent_max_bounces = 10
+# measured on the delivered file (4-core CPU): 20 samples took 126-240 s/frame; 8 adaptive + OIDN is visually identical
+# in full-res crops and takes 59-103 s (render check in README)
+cy.samples = 8; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.1; cy.adaptive_min_samples = 6
+cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 4; cy.transparent_max_bounces = 8
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
