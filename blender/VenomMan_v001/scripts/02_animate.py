@@ -362,7 +362,7 @@ bpy.ops.mesh.primitive_cylinder_add(radius=0.016, depth=0.012, location=VB + P(0
 vc = bpy.context.active_object; vc.name = "ROOM_VenomBottleCap"; vc.data.materials.append(bpy.data.materials["M_Red"]); bpy.ops.object.shade_smooth()
 for o in (vb, vl, vc): to_col(o, bpy.data.collections["PROPS"])
 VB_TOP = VB + P(0, 0, 0.082)
-DRAW = KM(VB_TOP + P(0, 0, 0.012) + P(0, 0, NEEDLE_TIP.x), P(0, 0, -1), P(0, 1, 0))     # needle straight down into the cap
+DRAW = KM(VB_TOP + P(0, 0, -0.008) + P(0, 0, NEEDLE_TIP.x), P(0, 0, -1), P(0, 1, 0))      # the needle through the cap's septum     # needle straight down into the cap
 LIFT = KM(VB_TOP + P(0.02, 0.06, 0.20), P(0.2, -0.5, -0.8), P(0, 1, 0))
 # montage starts with the needle in the arm (matching the exit from the blood stream)
 CYC = []
@@ -405,19 +405,18 @@ def count(f):
     if f <= N0: return 1.0
     if f >= N1: return 700.0
     u = (f - N0) / (N1 - N0); return 1.0 + 699.0 * (u ** 1.3)
-DR = [O["ROOM_Drum%d" % k] for k in range(3)]
-for f in list(range(1, N0, 40)) + list(range(N0, N1 + 1)) + [B[8], END]:
-    n = count(f)
-    for k, dr in enumerate(DR):
-        div = (100, 10, 1)[k]
-        v = n / div
-        if k < 2:     # carry: the upper drum turns only as the lower rolls over 9 -> 0
-            base = math.floor(v); frac = (n % div) / div
-            roll = max(0.0, (frac - 0.9) / 0.1)
-            v = base + roll
-        dr.rotation_euler = (2 * math.pi * (v % 10) / 10.0, 0, 0); dr.keyframe_insert("rotation_euler", frame=f)
-for dr in DR:
-    set_interp(dr, 'LINEAR')
+DIG = [[O["ROOM_Dig%d_%d" % (k, v)] for v in range(10)] for k in range(3)]
+def digits(n):
+    n = int(round(n)); return (n // 100 % 10, n // 10 % 10, n % 10)
+cur = None
+for f in [1] + list(range(N0, N1 + 1)):
+    d = digits(count(f))
+    for k in range(3):
+        if cur is None or cur[k] != d[k]:
+            for v in range(10):
+                if cur is None or v in (d[k], cur[k]):
+                    vis(DIG[k][v], f, v == d[k])
+    cur = d
 PG = [O[n] for n in sc["PAGES"]]
 for k, pg in enumerate(reversed(PG[1:])):
     f0 = B[6] + 10 + k * 22
@@ -514,11 +513,11 @@ def sit(f, flex=10.0):
 for f_ in range(D0, B[10] + 30, 15):
     sit(f_, flex=10.0 + 1.0 * math.sin(f_ / 30.0))
 # left forearm held out forward (palm down), right hand on the right thigh
-ARM_W = P(CRATE.x + 0.17, CRATE.y - 0.62, 0.64)
-ARM_D = P(-0.15, -1, 0.02).normalized()
+KNEE_L = P(CRATE.x + 0.15, CRATE.y - 0.44, SEATZ + 0.025)
+ARM_W = KNEE_L + P(0, 0, 0.10)
 def arm_out(f, dz=0.0, dx=0.0):
-    HM.key_hand("L", f, ARM_W + P(dx, 0, dz), ARM_D, P(0, 0, -1), pole=ARM_W + P(0.45, 0.45, -0.25))
-    apply_pose(MAN, "L", "relaxed", f)
+    """left forearm resting along the thigh, the hand over the knee (palm down, elbow bent): the snakes strike it there"""
+    surface_hand(MR, "L", f, KNEE_L + P(dx, 0, dz), P(-0.05, -1, -0.25), pose="relaxed", pole=P(CRATE.x + 0.75, CRATE.y + 0.35, 0.95))
 def thigh_rest(f):
     surface_hand(MR, "R", f, P(CRATE.x - 0.13, CRATE.y - 0.22, SEATZ + 0.045), P(0.1, -1, -0.15), pose="relaxed", pole=P(CRATE.x - 0.7, CRATE.y + 0.4, 0.9))
 for f_ in (D0, B[9] + 140):
@@ -529,7 +528,7 @@ BITES = [("mamba", B[8] + 40), ("cobra", B[8] + 150), ("rattle", B[9] + 60)]
 for nm, fb in BITES:
     arm_out(fb - 2); arm_out(fb + 4, dz=-0.025, dx=0.01); arm_out(fb + 30)
 SHRUG = B[9] + 120
-arm_out(SHRUG); arm_out(SHRUG + 30, dz=-0.10)
+arm_out(SHRUG); arm_out(SHRUG + 30)
 surface_hand(MR, "L", SHRUG + 70, P(CRATE.x + 0.13, CRATE.y - 0.22, SEATZ + 0.045), P(-0.1, -1, -0.15), pose="relaxed", pole=P(CRATE.x + 0.7, CRATE.y + 0.4, 0.9))
 surface_hand(MR, "L", B[10] + 30, P(CRATE.x + 0.13, CRATE.y - 0.22, SEATZ + 0.045), P(-0.1, -1, -0.15), pose="relaxed", pole=P(CRATE.x + 0.7, CRATE.y + 0.4, 0.9))
 # shrug: clavicles up, head tilt, eyebrows up and a grin
@@ -571,9 +570,9 @@ def snake_strike(S, base_pts_fn, strike_pts_fn, fb, f0, f1, jaw_open=0.7, hood=N
                 pts[i] = pts[i] + P(0.008 * math.sin(f_ * 2.6), 0.0, 0.0)
         key_snake(S, f_, pts, jaw=jaw, hood=hood, tongue=tg)
 BP = {}
-BP["mamba"] = bite_point(B[8] + 40, 0.45, 0.012)
-BP["cobra"] = bite_point(B[8] + 150, 0.25, 0.0)
-BP["rattle"] = bite_point(B[9] + 60, 0.62, -0.012)
+BP["mamba"] = bite_point(B[8] + 40, 0.35, 0.02)
+BP["cobra"] = bite_point(B[8] + 150, 0.15, 0.0)
+BP["rattle"] = bite_point(B[9] + 60, 0.45, -0.02)
 CX, CY = CRATE.x, CRATE.y
 UP = P(0, 0, 1)
 def yard_shapes(bite, G, rise, R, coil_r=(0.07, 0.17), turns=1.6, cw=1):
@@ -586,16 +585,16 @@ def yard_shapes(bite, G, rise, R, coil_r=(0.07, 0.17), turns=1.6, cw=1):
     cock = [G + d * 0.07 + UP * rise, G - d * 0.03 + UP * (rise + 0.01), G + sd * 0.035 + UP * rise * 0.62,
             G - d * 0.035 + UP * rise * 0.28, G + UP * 0.0]
     tip = bite + UP * 0.010
-    back = (-d + UP * 0.9).normalized()
-    strike = [tip, tip + back * 0.10, tip.lerp(G + UP * 0.10, 0.45) + sd * 0.07, tip.lerp(G + UP * 0.05, 0.75) - sd * 0.05, G - d * 0.02 + UP * 0.04, G + UP * 0.0]
+    back = (-d + UP * 0.55).normalized()
+    strike = [tip, tip + back * 0.10, tip.lerp(G + UP * 0.12, 0.40) + sd * 0.12 + UP * 0.03, tip.lerp(G + UP * 0.05, 0.72) - sd * 0.10, G - d * 0.02 + UP * 0.03, G + UP * 0.0]
     for q in (cock, strike):
         q[-1].z = R
     base = catmull_pts(cock + ground, 8) + tail
     stk = catmull_pts(strike + ground, 8) + tail
     return (lambda f: base), (lambda f: stk)
-MAM_BASE, MAM_STR = yard_shapes(BP["mamba"], (BP["mamba"].x + 0.36, BP["mamba"].y - 0.06), 0.46, 0.024, coil_r=(0.08, 0.20), turns=2.0)
-COB_BASE, COB_STR = yard_shapes(BP["cobra"], (BP["cobra"].x + 0.02, BP["cobra"].y - 0.40), 0.42, 0.030, coil_r=(0.08, 0.18), cw=-1)
-RAT_BASE, RAT_STR = yard_shapes(BP["rattle"], (BP["rattle"].x - 0.26, BP["rattle"].y - 0.28), 0.22, 0.036, coil_r=(0.07, 0.16), turns=2.0)
+MAM_BASE, MAM_STR = yard_shapes(BP["mamba"], (BP["mamba"].x + 0.85, BP["mamba"].y - 0.30), 0.30, 0.024, coil_r=(0.08, 0.20), turns=2.0)
+COB_BASE, COB_STR = yard_shapes(BP["cobra"], (BP["cobra"].x + 0.10, BP["cobra"].y - 0.90), 0.34, 0.030, coil_r=(0.08, 0.18), cw=-1)
+RAT_BASE, RAT_STR = yard_shapes(BP["rattle"], (BP["rattle"].x + 0.40, BP["rattle"].y - 0.85), 0.20, 0.036, coil_r=(0.07, 0.16), turns=2.0)
 snake_strike(MAM, MAM_BASE, MAM_STR, BITES[0][1], D0, B[10] + 30, jaw_open=0.65)
 snake_strike(COB, COB_BASE, COB_STR, BITES[1][1], D0, B[10] + 30, jaw_open=0.65, hood=1.0)
 snake_strike(RAT, RAT_BASE, RAT_STR, BITES[2][1], D0, B[10] + 30, jaw_open=0.8, rattle_tail=True)
@@ -711,14 +710,14 @@ for S, lon, lat, kind, fr in ((MCOB, 79, 22, "cobra", 0.55), (MMAM, 30, -12, "ma
 M_PT = bpy.data.materials.new("M_MapPoint"); M_PT.use_nodes = True
 for n_ in list(M_PT.node_tree.nodes):
     if n_.type != 'OUTPUT_MATERIAL': M_PT.node_tree.nodes.remove(n_)
-ptE = M_PT.node_tree.nodes.new("ShaderNodeEmission"); ptE.inputs["Color"].default_value = (0.3, 0.95, 1.0, 1); ptE.inputs["Strength"].default_value = 8.0
+ptE = M_PT.node_tree.nodes.new("ShaderNodeEmission"); ptE.inputs["Color"].default_value = (0.3, 0.95, 1.0, 1); ptE.inputs["Strength"].default_value = 14.0
 M_PT.node_tree.links.new(ptE.outputs[0], M_PT.node_tree.nodes["Material Output"].inputs["Surface"])
 CITIES = [(-74, 40.7), (-118, 34), (-99, 19.4), (-46.6, -23.5), (-58.4, -34.6), (-77, -12), (-0.1, 51.5), (2.3, 48.9), (13.4, 52.5), (37.6, 55.7),
           (31.2, 30), (3.4, 6.5), (36.8, -1.3), (28, -26.2), (18.4, -33.9), (55.3, 25.2), (51.4, 35.7), (72.9, 19.1), (77.2, 28.6), (88.4, 22.6),
           (90.4, 23.8), (100.5, 13.7), (106.8, -6.2), (116.4, 39.9), (121.5, 31.2), (139.7, 35.7), (126.9, 37.5), (151.2, -33.9), (144.9, -37.8), (-80.2, 25.8),
           (-87.6, 41.9), (-123.1, 49.3), (-43.2, -22.9), (39.2, 21.5), (67, 24.9), (103.8, 1.35), (120.9, 14.6), (-70.6, -33.4), (-3.7, 40.4), (12.5, 41.9)]
 for i, (lo, la) in enumerate(CITIES):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.011, segments=12, ring_count=8, location=ll(lo, la) + P(0, 0, -0.005))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.02, segments=12, ring_count=8, location=ll(lo, la) + P(0, 0, -0.004))
     pt = bpy.context.active_object; pt.name = "LAB_MapPoint%02d" % i; pt.data.materials.append(M_PT); to_col(pt, bpy.data.collections["LAB"])
     dist = (P(lo, la, 0) - P(-81, 27, 0)).length / 260.0
     fon = G0 + int(min(1.0, dist) * (G1 - G0) * 0.95)

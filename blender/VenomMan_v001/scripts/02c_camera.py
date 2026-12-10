@@ -22,8 +22,8 @@ SEGS = [
   [  # A: the snake room. Frame 1: the cobra lunging at the lens over the jar -> fangs through the membrane, venom drips
      #    -> up to him (face) with the cobra reared -> his forearm, the needle goes in -> push to the needle tip (glow)
     (1,  lambda: P(-0.50, -0.36, TT + 0.20), lambda: P(0.02, -0.15, TT + 0.26), 32),
-    (12, lambda: P(-0.46, -0.34, TT + 0.21), lambda: MEM_TOP + P(0.04, 0, 0.06), 34),
-    (40, lambda: P(-0.43, -0.30, TT + 0.20), lambda: MEM_TOP + P(0.01, 0, -0.03), 40),
+    (12, lambda: P(-0.62, -0.44, TT + 0.26), lambda: MEM_TOP + P(0.04, 0, 0.06), 36),
+    (40, lambda: P(-0.58, -0.42, TT + 0.22), lambda: MEM_TOP + P(0.02, 0, -0.01), 42),
     (75, lambda: P(-0.45, -0.46, TT + 0.27), lambda: MEM_TOP.lerp(COBH(75), 0.5), 36),
     (115, lambda: P(-0.40, -0.98, 1.36), lambda: FACE(115).lerp(COBH(115), 0.45), 30),
     (B[2], lambda: P(-0.18, -1.00, 1.50), lambda: FACE(B[2]).lerp(COBH(B[2]), 0.25), 32),
@@ -51,12 +51,12 @@ SEGS = [
     (B[6] + 100, lambda: P(-0.05, -1.35, 1.55), lambda: P(0.15, 0.9, 1.45), 30),
     (B[6] + 200, lambda: P(0.85, -1.00, 1.45), lambda: P(0.2, 0.8, 1.42), 30),
     (B[7], lambda: P(0.55, -0.55, 1.22), lambda: FACE(B[7]).lerp(SYRC(B[7]), 0.55), 34),
-    (CYC[2] + cf(45), lambda: VB_TOP + P(0.10, -0.20, 0.12), lambda: SYRC(CYC[2] + cf(45)), 45),
+    (CYC[2] + cf(45), lambda: VB_TOP + P(0.14, -0.26, 0.10), lambda: VB_TOP + P(0, 0, 0.05), 40),
     (CYC[2] + cf(150), lambda: P(0.10, -0.38, 1.12), lambda: FACE(CYC[2] + cf(150)).lerp(INJ, 0.6), 36),
-    (B[8] - 75, lambda: CNTP + P(-0.10, -0.75, -0.02), lambda: CNTP, 40),
-    (B[8] - 40, lambda: P(-0.75, -0.55, 1.60), lambda: FACE(B[8] - 40), 36),
-    (TC - 9, lambda: P(-1.15, -0.10, 1.66), lambda: FACE(TC - 9), 34),
-    (TC - 1, lambda: P(-1.55, 0.25, 1.70), lambda: P(-3.6, 0.35, 1.70), 30),
+    (B[8] - 95, lambda: CNTP + P(-0.08, -0.80, -0.02), lambda: CNTP, 40),
+    (B[8] - 60, lambda: CNTP + P(-0.02, -0.72, -0.02), lambda: CNTP, 40),
+    (B[8] - 25, lambda: CNTP + P(0.0, -0.30, 0.0), lambda: CNTP, 40),
+    (TC - 1, lambda: CNTP + P(0.0, -0.10, 0.0), lambda: CNTP, 40),
   ],
   [  # D: the yard, 200 bites: out of the sky, down to him on the crate -> each strike seen close (head, fangs, forearm),
      #    his wince between, low ground-skimming moves -> his shrug -> push into the last bite
@@ -68,12 +68,12 @@ SEGS = [
     (B[8] + 138, lambda: BP["cobra"] + P(-0.50, -0.45, 0.02), lambda: BP["cobra"].lerp(FACE(B[8] + 138), 0.25), 34),
     (B[8] + 156, lambda: BP["cobra"] + P(-0.80, -0.55, 0.02), lambda: BP["cobra"] + P(0, -0.15, -0.16), 30),
     (B[9] + 15, lambda: FACE(B[9] + 15) + P(-0.15, -0.55, -0.28), lambda: FACE(B[9] + 15), 40),
-    (B[9] + 48, lambda: BP["rattle"] + P(-0.55, -0.30, -0.02), lambda: BP["rattle"].lerp(FACE(B[9] + 48), 0.2), 34),
-    (B[9] + 66, lambda: BP["rattle"] + P(-0.85, -0.35, 0.0), lambda: BP["rattle"] + P(-0.05, -0.10, -0.16), 30),
+    (B[9] + 48, lambda: BP["rattle"] + P(0.20, -0.75, 0.02), lambda: BP["rattle"].lerp(FACE(B[9] + 48), 0.2), 34),
+    (B[9] + 66, lambda: BP["rattle"] + P(-0.35, -0.80, 0.02), lambda: BP["rattle"] + P(0.10, -0.25, -0.12), 30),
     (SHRUG + 10, lambda: P(CX - 0.15, CY - 1.15, 1.05), lambda: FACE(SHRUG + 10), 38),
     (SHRUG + 60, lambda: P(CX + 0.05, CY - 0.95, 1.00), lambda: FACE(SHRUG + 60), 42),
-    (TD - 25, lambda: BP["rattle"] + P(-0.16, -0.22, 0.14), lambda: BP["rattle"], 42),
-    (TD - 1, lambda: BP["rattle"] + P(-0.02, -0.03, 0.03), lambda: BP["rattle"], 45),
+    (TD - 25, lambda: BP["rattle"] + P(-0.05, -0.30, 0.30), lambda: BP["rattle"], 40),
+    (TD - 1, lambda: BP["rattle"] + P(-0.05, -0.22, 0.26), lambda: BP["rattle"], 42),
   ],
   [  # E: his blood: a swarm of golden antibodies
     VK(TD, 13.2, math.radians(70), 0.1, 1.4, math.radians(200), 0.1, 26),
@@ -83,11 +83,11 @@ SEGS = [
   ],
   [  # F: the lab: out of his glowing vial -> the researcher at the microscope (the cooler with the logo) -> down into
      #    the world map -> the shield spreads; up to the two of them at the map
-    (TE, lambda: HV + P(0.0, -0.05, 0.03), lambda: HV, 45),
+    (TE, lambda: HV + P(0.0, -0.13, 0.05), lambda: HV, 45),
     (TE + 70, lambda: P(0.45, BENCH_Y - 0.95, 1.20), lambda: HV.lerp(FACE_R(TE + 70), 0.45), 32),
     (TE + 150, lambda: P(-0.15, BENCH_Y - 0.80, 1.40), lambda: FACE_R(TE + 150).lerp(HV, 0.35), 36),
     (TE + 230, lambda: P(-0.35, BENCH_Y - 0.75, 1.55), lambda: FACE_R(TE + 230), 40),
-    (B[12] - 55, lambda: P(-0.75, MAPC.y + 0.05, 1.25), lambda: FL + P(0.1, 0, 0), 30),
+    (B[12] - 48, lambda: FL + P(0.05, -0.45, 0.42), lambda: FL, 30),
     (B[12] - 20, lambda: FL + P(0.05, -0.35, 0.32), lambda: FL, 32),
     (B[12] + 40, lambda: P(-0.10, MAPC.y - 1.00, 1.70), lambda: P(-0.10, MAPC.y + 0.20, 1.15), 28),
     (B[12] + 120, lambda: P(-0.40, MAPC.y - 1.10, 1.75), lambda: P(0.0, MAPC.y + 0.25, 1.15), 28),
@@ -96,7 +96,7 @@ SEGS = [
     (END, lambda: P(-0.62, MAPC.y - 0.12, 1.64), lambda: FACE(END), 45),
   ],
 ]
-FLASH = [(TA, (1.0, 0.95, 0.35)), (TB, (1.0, 0.95, 0.35)), (TC, (0.85, 0.93, 1.0)), (TD, (1.0, 0.55, 0.45)), (TE, (0.6, 0.85, 1.0))]
+FLASH = [(TA, (1.0, 0.95, 0.35)), (TB, (1.0, 0.95, 0.35)), (TC, (1.0, 0.75, 0.35)), (TD, (1.0, 0.55, 0.45)), (TE, (0.6, 0.85, 1.0))]
 
 cam_d = bpy.data.cameras.new("CAM_Film"); CAM = bpy.data.objects.new("CAM_Film", cam_d); sc.collection.objects.link(CAM); sc.camera = CAM
 cam_d.sensor_fit = 'AUTO'; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.004; cam_d.clip_end = 200.0
@@ -147,8 +147,8 @@ for o in list(O):
         f = int(round(kx.co.x))
         if f not in CAMKEYS: continue
         cp = CAMKEYS[f][0]; p = Vector((kx.co.y, ky.co.y, kz.co.y)); d = p - cp
-        if d.length < 0.60:
-            q = cp + (d.normalized() if d.length > 1e-6 else Vector((0, 0, 1))) * 0.60
+        if d.length < 0.90:
+            q = cp + (d.normalized() if d.length > 1e-6 else Vector((0, 0, 1))) * 0.90
             kx.co.y, ky.co.y, kz.co.y = q.x, q.y, q.z
             for k in (kx, ky, kz): k.handle_left.y = k.co.y; k.handle_right.y = k.co.y
             nclip += 1

@@ -319,9 +319,17 @@ CNT = Vector((0.95, 2.29, 1.72))
 cb = box("ROOM_CounterBox", (0.56, 0.10, 0.26), (CNT.x, CNT.y + 0.02, CNT.z), mat("M_CounterBody", (0.75, 0.42, 0.02), rough=0.3, metal=0.6), bevel=0.012)
 to_col(cb, C_ROOM)
 fm = box("ROOM_CounterFace", (0.46, 0.012, 0.17), (CNT.x, CNT.y - 0.035, CNT.z), M_BLACK, bevel=0.004); to_col(fm, C_ROOM)
-DRUMS = []
+# a lit 3-digit tally display (amber digits on the black face); one text mesh per digit value per slot,
+# shown/hidden in stage B as the count rolls (the old number drums wrapped their glyphs unreliably)
+M_DIGIT = emis("M_Digit", (1.0, 0.55, 0.05), 6.0)
 for k, dx in enumerate((-0.14, 0.0, 0.14)):
-    DRUMS.append(digit_drum("ROOM_Drum%d" % k, (CNT.x + dx, CNT.y - 0.075, CNT.z), 0.07, 0.11, M_BLACK))
+    for v in range(10):
+        bpy.ops.object.text_add(location=(0, 0, 0)); t = bpy.context.active_object
+        t.data.body = str(v); t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'; t.data.size = 0.15; t.data.extrude = 0.001
+        bpy.ops.object.convert(target='MESH'); t = bpy.context.active_object
+        t.name = "ROOM_Dig%d_%d" % (k, v); t.data.materials.clear(); t.data.materials.append(M_DIGIT)
+        t.rotation_euler = (math.radians(90), 0, 0); t.location = (CNT.x + dx, CNT.y - 0.043, CNT.z)
+        to_col(t, C_ROOM)
 sc["CNT"] = tuple(CNT)
 # calendar (12 pages, each a thin sheet with a red header band and a day grid; they tear off in the montage)
 CAL = Vector((-0.95, 2.29, 1.70))
@@ -505,7 +513,7 @@ def antibody(name, m):
         chain((sx * 0.012, 0, 0.014), (sx * 0.085, 0, 0.100), 6, 0.022)
     o = join(beads, name); o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
 M_AB = mat("M_Antibody", (0.02, 0.55, 1.0), rough=0.25, emit=((0.05, 0.55, 1.0), 2.2))
-M_AB2 = mat("M_AntibodyGold", (1.0, 0.55, 0.02), rough=0.2, metal=0.3, emit=((1.0, 0.45, 0.0), 2.5))
+M_AB2 = mat("M_AntibodyGold", (1.0, 0.42, 0.0), rough=0.2, metal=0.3, emit=((1.0, 0.38, 0.0), 4.0))
 AB = antibody("VES_Antibody", M_AB); to_col(AB, C_VES)
 AB2 = antibody("VES_AntibodyGold", M_AB2); to_col(AB2, C_VES)
 # B cell (plasma cell) that releases the antibodies: a ruffled purple sphere
@@ -555,7 +563,7 @@ for dx in (-0.145, 0.145):
     rk.append(box("rk", (0.012, 0.08, 0.07), (0.35 + dx, BENCH_Y - 0.18, BT + 0.035), M_WHITE, bevel=0.002))
 RACK = join(rk, "LAB_Rack"); to_col(RACK, C_LAB)
 M_BLOOD = mat("M_Blood", (0.45, 0.01, 0.02), rough=0.1, coat=0.6)
-M_BLOODGLOW = mat("M_BloodGlow", (0.55, 0.02, 0.05), rough=0.1, emit=((0.25, 0.75, 1.0), 0.0))
+M_BLOODGLOW = mat("M_BloodGlow", (0.65, 0.02, 0.03), rough=0.1, emit=((1.0, 0.45, 0.08), 0.0))
 VIALS = []
 for k in range(6):
     x = 0.35 - 0.125 + 0.05 * k

@@ -343,12 +343,12 @@ def snake_material(name, kind):
     Lk.new(sep.outputs[1], mv2.inputs[0]); Lk.new(mv2.outputs[0], cmb2.inputs[1]); Lk.new(cmb2.outputs[0], wv.inputs["Vector"])
     # colour pattern
     if kind == "cobra":
-        top1, top2, bel = (0.10, 0.05, 0.012), (0.50, 0.30, 0.05), (0.78, 0.62, 0.26)
+        top1, top2, bel = (0.025, 0.028, 0.02), (0.45, 0.36, 0.12), (0.80, 0.68, 0.32)       # king cobra: near-black with pale bands
         bands = N.new("ShaderNodeTexWave"); bands.wave_type = 'BANDS'; bands.bands_direction = 'Y'; bands.inputs["Scale"].default_value = 1.0
         cmb3 = N.new("ShaderNodeCombineXYZ"); mv3 = N.new("ShaderNodeMath"); mv3.operation = 'MULTIPLY'; mv3.inputs[1].default_value = 22.0
         Lk.new(sep.outputs[1], mv3.inputs[0]); Lk.new(mv3.outputs[0], cmb3.inputs[1]); Lk.new(cmb3.outputs[0], bands.inputs["Vector"])
-        cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].position = 0.25; cr.color_ramp.elements[0].color = (*top1, 1)
-        cr.color_ramp.elements[1].position = 0.75; cr.color_ramp.elements[1].color = (*top2, 1)
+        cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].position = 0.68; cr.color_ramp.elements[0].color = (*top1, 1)
+        cr.color_ramp.elements[1].position = 0.80; cr.color_ramp.elements[1].color = (*top2, 1)
         Lk.new(bands.outputs["Fac"], cr.inputs["Fac"]); topc = cr.outputs["Color"]
     elif kind == "mamba":
         top1, bel = (0.10, 0.10, 0.08), (0.55, 0.56, 0.42)
