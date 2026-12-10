@@ -474,7 +474,7 @@ for f in (1, F_BLOW):
     hero_stance(f, flex=14.0, sflex=6.0); hero_feet(f, fwd_l=-0.06, fwd_r=0.06)
 hero_stance(30, flex=4.0, crouch=0.02, sflex=-4.0)                        # the yank: rises up
 hold(HERO, "R", HGRIP, relH, 1, F_BLOW - 2, step=2)
-for f in keyrange(1, F_BLOW - 2, 6):
+for f in keyrange(1, F_BLOW - 2, 2):
     fs(f); sh = HERO.wh("upperarm01.R"); HERO.pole("R", f, sh + rtH * 0.40 - UP * 0.35 + fwH * 0.1)
     key_fingers(HERO, "R", f, GF_H, open_extra=("finger5-",))
     brace(f)
@@ -496,7 +496,7 @@ for f in keyrange(F_BLOW + 30, F_SP0, 30):
     k = (f - F_BLOW) / max(1, (F_SUCK - F_BLOW))
     hero_feet(f, spread=0.16, fwd_l=0.12 + 0.12 * k, fwd_r=0.18 + 0.14 * k, base=HANG, yaw=HANG_YAW)
 hold(HERO, "L", BAR, relB, F_BLOW + 14, F_SP0, step=2)
-for f in keyrange(F_BLOW + 14, F_SP0, 6):
+for f in keyrange(F_BLOW + 14, F_SP0, 3):
     fs(f); sh = HERO.wh("upperarm01.L"); HERO.pole("L", f, sh - rtH * 0.45 - UP * 0.30 - fwH * 0.2)
     key_fingers(HERO, "L", f, GF_B)
 fwB = Vector((-0.25, 0.97, 0)).normalized()                                # flailing right arm: reaching forward along the cabin, to his right
@@ -528,8 +528,8 @@ _jfy = min((JF.matrix_world @ Vector(c)).y for c in JF.bound_box)   # the face t
 relJF = grip_rel(HERO, "R", F_SP0 + 10, JF, Vector((0, 1.0, -0.1)).normalized(), finger_dir=Vector((1, 0, 0)), point=Vector((-1.79, _jfy - 0.03, 1.32)), back=0.02); GF_JF = grab_fingers(HERO, "R", F_SP0 + 10)
 hold(HERO, "L", BAR, relB, F_SP0, F_REW0, step=2)
 hold(HERO, "R", JF, relJF, F_SP0 + 10, F_REW0, step=2)
-key_fingers(HERO, "R", F_SP0 + 6, GF_JF)
-for f in keyrange(F_SP0 + 14, F_REW0, 4):
+apply_pose(HERO.rig, "R", "relaxed", F_SP0 + 6)   # reaching for the jamb: open hand (a fitted fist in the air read as a claw)
+for f in keyrange(F_SP0 + 14, F_REW0, 2):
     for s_, sg in (("L", -1), ("R", 1)):
         fs(f); sh = HERO.wh("upperarm01." + s_); HERO.pole(s_, f, sh + Vector((0.35, sg * 0.15, -0.35)))
         key_fingers(HERO, s_, f, GF_B if s_ == "L" else GF_JF)
@@ -653,10 +653,10 @@ hero_feet(F_REL + 18, fwd_l=-0.04, fwd_r=0.04, yaw=yh(F_REL + 18), lift=(0.0, 0.
 hero_feet(F_REL + 36, fwd_l=-0.03, fwd_r=0.03, yaw=yh(F_REL + 36), lift=(0.05, 0.0))
 hero_feet(F_REL + 50, fwd_l=-0.02, fwd_r=0.02, yaw=yh(F_REL + 50)); hero_feet(END, fwd_l=-0.02, fwd_r=0.02, yaw=yh(END))
 hold(HERO, "R", HGRIP, relH, R0, F_REL, step=2)
-for f in keyrange(R0, F_REL, 6):
+for f in keyrange(R0, F_REL, 2):
     fs(f); sh = HERO.wh("upperarm01.R"); HERO.pole("R", f, sh + rtH * 0.40 - UP * 0.35 + fwH * 0.1)
     key_fingers(HERO, "R", f, GF_H, open_extra=("finger5-",))
-for f in keyrange(R0, F_REL, 6): brace(f, lift=0.0)
+for f in keyrange(R0, F_REL, 2): brace(f, lift=0.0)
 for f in (F_REL + 14, F_REL + 40, END):
     fw_ = yaw_vec(yh(f)); hang_hand(HERO, "L", f, fw_, swing=0.04, out=0.10)
 # right forearm raised at his waist as he turns to her: she wraps it there, in the shot (it would hang out of frame)
@@ -752,7 +752,7 @@ for s in "LR":
     for f in (1, END):
         fs(f); sh = CAPT.wh("upperarm01." + s); sg = -1 if s == "L" else 1
         CAPT.pole(s, f, sh + Vector((sg * 0.40, 0.05, -0.45)))
-for f in keyrange(1, END, 12):
+for f in keyrange(1, END, 4):
     key_fingers(CAPT, "L", f, GF_CL); key_fingers(CAPT, "R", f, GF_CR)
 # talking on the radio: jaw flaps over B6 words, head small nods, eyes forward then to the FO
 for f in keyrange(1, END, 8):
