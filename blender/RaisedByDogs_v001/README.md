@@ -28,7 +28,7 @@ The camera is one continuous move. Scene changes happen at the peak of a white f
 These are the only two camera jumps, and each is hidden under full white.
 
 ## Director's notes (after b955b20)
-- **Time-lapse ground:** the snow now stays white in every frame. The season colours (green and brown ground) were removed. I checked every second frame of f700–900: .
+- **Time-lapse ground:** the snow now stays white in every frame. The season colours (green and brown ground) were removed. I checked every second frame of f700–900: `review/snow_f700_900_every2.jpg`.
 - **White flashes:** shortened to about 0.22 s each, fully white for 4 frames.
 
 Package md5: `89990f0460c05ed337c316dde47b74c4`
