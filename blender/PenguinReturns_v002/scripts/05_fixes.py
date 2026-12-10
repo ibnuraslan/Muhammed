@@ -409,12 +409,16 @@ def feed_pts(f):
     fs(f); return [wb(MAN, "head", True) + UP * 0.05, wb(MAN, "head"), wb(PENG, "head", True) + UP * 0.03, wb(PENG, "beak", True),
                    O["Sardine"].matrix_world.translation, wb(MAN, "wrist.L")]
 def side_feed(a, b):
-    m = (a + b) // 2; fs(m); ax = wb(PENG, "head") - wb(MAN, "head"); ax.z = 0; ax.normalize(); F = face_dir(m)
+    """the camera direction that best shows BOTH his face and the penguin's beak meeting the fish (at the snap)"""
+    m = 428; fs(m); F = face_dir(m)
+    PF = wb(PENG, "beak", True) - wb(PENG, "head"); PF.z = 0; PF.normalize()
     best = None
-    for sgn in (1, -1):
-        fw = Matrix.Rotation(math.radians(90 * sgn), 3, 'Z') @ ax
-        if best is None or fw.dot(F) < best[1]: best = (fw, fw.dot(F))
-    fw = best[0]; fit_shot(a, b, feed_pts, math.degrees(math.atan2(fw.x, fw.y)), -6, lens=40, margin=0.80, dmin=0.9)
+    for k in range(0, 360, 10):
+        y = math.radians(k); fw = Vector((math.sin(y), math.cos(y), 0))
+        sc_ = min(-fw.dot(F), -fw.dot(PF))
+        if best is None or sc_ > best[1]: best = (k, sc_)
+    log("feed camera yaw", best[0], "min facing score", round(best[1], 2))
+    fit_shot(a, b, feed_pts, best[0], -6, lens=40, margin=0.80, dmin=0.9)
 side_feed(398, 447)
 # finale: keep both whole in frame (the penguin was cut by the left edge)
 for f in range(1830, END + 1):
