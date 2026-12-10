@@ -1,0 +1,80 @@
+{
+ "file": "/home/user/Muhammed/blender/LakeSword_v005/LakeSword_v005_60fps.blend",
+ "blender": "5.2.2 LTS",
+ "threads": 4,
+ "frames": {
+  "1": {
+   "seconds": 75.3,
+   "mean_lum": 0.524,
+   "pink": 0.0,
+   "dark": 0.0,
+   "ok": true
+  },
+  "290": {
+   "seconds": 65.4,
+   "mean_lum": 0.48,
+   "pink": 0.0,
+   "dark": 0.001,
+   "ok": true
+  },
+  "380": {
+   "seconds": 70.8,
+   "mean_lum": 0.491,
+   "pink": 0.0,
+   "dark": 0.0,
+   "ok": true
+  },
+  "430": {
+   "seconds": 68.4,
+   "mean_lum": 0.49,
+   "pink": 0.0,
+   "dark": 0.0,
+   "ok": true
+  },
+  "900": {
+   "seconds": 65.7,
+   "mean_lum": 0.43,
+   "pink": 0.0,
+   "dark": 0.004,
+   "ok": true
+  },
+  "1254": {
+   "seconds": 74.5,
+   "mean_lum": 0.454,
+   "pink": 0.0,
+   "dark": 0.0,
+   "ok": true
+  },
+  "1590": {
+   "seconds": 83.1,
+   "mean_lum": 0.335,
+   "pink": 0.0,
+   "dark": 0.004,
+   "ok": true
+  },
+  "1696": {
+   "seconds": 73.7,
+   "mean_lum": 0.45,
+   "pink": 0.0,
+   "dark": 0.009,
+   "ok": true
+  }
+ },
+ "problems": [],
+ "frame_range": [
+  1,
+  1826
+ ],
+ "camera": "CAM_Film",
+ "output": "//render/LakeSword_v005_",
+ "samples": 24,
+ "adaptive": 0.05000000074505806,
+ "denoiser": "OPENIMAGEDENOISE",
+ "view": [
+  "AgX",
+  "AgX - Punchy"
+ ],
+ "worst_seconds": 83.1,
+ "worst_frame": 1590,
+ "pass": true
+}

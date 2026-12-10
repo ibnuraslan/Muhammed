@@ -1,0 +1,640 @@
+{
+ "frames": {
+  "1": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ]
+  ],
+  "4": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ]
+  ],
+  "7": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ]
+  ],
+  "10": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ]
+  ],
+  "13": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ]
+  ],
+  "16": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ]
+  ],
+  "19": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ]
+  ],
+  "22": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ]
+  ],
+  "25": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 12%"
+   ]
+  ],
+  "337": [
+   [
+    "CLAW",
+    "Girl.R curl 29"
+   ]
+  ],
+  "340": [
+   [
+    "CLAW",
+    "Girl.R curl 27"
+   ]
+  ],
+  "361": [
+   [
+    "BACKHEAD",
+    "Girl"
+   ]
+  ],
+  "961": [
+   [
+    "CLAW",
+    "ExpF.R curl 35"
+   ]
+  ],
+  "964": [
+   [
+    "CLAW",
+    "ExpF.R curl 44"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "967": [
+   [
+    "CLAW",
+    "ExpF.R curl 47"
+   ],
+   [
+    "CAMJUMP",
+    "cut: 0.60 m, 13 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 39 deg (index vs little)"
+   ]
+  ],
+  "970": [
+   [
+    "CLAW",
+    "ExpF.R curl 47"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 39 deg (index vs little)"
+   ]
+  ],
+  "973": [
+   [
+    "CLAW",
+    "ExpF.R curl 47"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 38 deg (index vs little)"
+   ]
+  ],
+  "976": [
+   [
+    "CLAW",
+    "ExpF.R curl 47"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 38 deg (index vs little)"
+   ]
+  ],
+  "979": [
+   [
+    "CLAW",
+    "ExpF.R curl 46"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 37 deg (index vs little)"
+   ]
+  ],
+  "982": [
+   [
+    "CLAW",
+    "ExpF.R curl 46"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 35 deg (index vs little)"
+   ]
+  ],
+  "985": [
+   [
+    "CLAW",
+    "ExpF.R curl 45"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 34 deg (index vs little)"
+   ]
+  ],
+  "988": [
+   [
+    "CLAW",
+    "ExpF.R curl 44"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "991": [
+   [
+    "CLAW",
+    "ExpF.R curl 43"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 30 deg (index vs little)"
+   ]
+  ],
+  "994": [
+   [
+    "CLAW",
+    "ExpF.R curl 42"
+   ],
+   [
+    "FAN",
+    "ExpF.R fingers fanned 28 deg (index vs little)"
+   ]
+  ],
+  "997": [
+   [
+    "CLAW",
+    "ExpF.R curl 41"
+   ]
+  ],
+  "1000": [
+   [
+    "CLAW",
+    "ExpF.R curl 40"
+   ]
+  ],
+  "1003": [
+   [
+    "CLAW",
+    "ExpF.R curl 38"
+   ]
+  ],
+  "1006": [
+   [
+    "CLAW",
+    "ExpF.R curl 37"
+   ]
+  ],
+  "1009": [
+   [
+    "CLAW",
+    "ExpF.R curl 36"
+   ]
+  ],
+  "1012": [
+   [
+    "CLAW",
+    "ExpF.R curl 34"
+   ]
+  ],
+  "1015": [
+   [
+    "CLAW",
+    "ExpF.R curl 33"
+   ]
+  ],
+  "1018": [
+   [
+    "CLAW",
+    "ExpF.R curl 32"
+   ]
+  ],
+  "1669": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 17.8 cm with no hand on it (nearest finger 13 cm)"
+   ]
+  ],
+  "1672": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 18.1 cm with no hand on it (nearest finger 22 cm)"
+   ]
+  ],
+  "1675": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 13.2 cm with no hand on it (nearest finger 35 cm)"
+   ]
+  ],
+  "1678": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 6.7 cm with no hand on it (nearest finger 44 cm)"
+   ]
+  ],
+  "1681": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 4.5 cm with no hand on it (nearest finger 51 cm)"
+   ]
+  ],
+  "1684": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 3.5 cm with no hand on it (nearest finger 56 cm)"
+   ]
+  ],
+  "1687": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 3.2 cm with no hand on it (nearest finger 58 cm)"
+   ]
+  ],
+  "1690": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 3.3 cm with no hand on it (nearest finger 60 cm)"
+   ]
+  ],
+  "1693": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 3.2 cm with no hand on it (nearest finger 61 cm)"
+   ]
+  ],
+  "1696": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 2.7 cm with no hand on it (nearest finger 63 cm)"
+   ]
+  ],
+  "1699": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 1.9 cm with no hand on it (nearest finger 64 cm)"
+   ]
+  ],
+  "1702": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 1.2 cm with no hand on it (nearest finger 66 cm)"
+   ]
+  ],
+  "1705": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ],
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 0.6 cm with no hand on it (nearest finger 68 cm)"
+   ]
+  ],
+  "1708": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1711": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1714": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1717": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1720": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1723": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1726": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1729": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1732": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1735": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1738": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1741": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1744": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1747": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1750": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1753": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1756": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1759": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1762": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1765": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1768": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1771": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1774": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "98": [
+   [
+    "CAMJUMP",
+    "cut: 0.76 m, 31 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "221": [
+   [
+    "CAMJUMP",
+    "cut: 1.92 m, 69 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "360": [
+   [
+    "CAMJUMP",
+    "cut: 2.01 m, 71 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "595": [
+   [
+    "CAMJUMP",
+    "cut: 0.64 m, 5 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "709": [
+   [
+    "CAMJUMP",
+    "cut: 7.54 m, 86 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "767": [
+   [
+    "CAMJUMP",
+    "cut: 2.58 m, 81 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "834": [
+   [
+    "CAMJUMP",
+    "cut: 101.10 m, 18 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "1061": [
+   [
+    "CAMJUMP",
+    "cut: 0.86 m, 6 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "1218": [
+   [
+    "CAMJUMP",
+    "cut: 99.40 m, 66 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "1453": [
+   [
+    "CAMJUMP",
+    "cut: 300.31 m, 68 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "1547": [
+   [
+    "CAMJUMP",
+    "cut: 2.20 m, 38 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "1616": [
+   [
+    "CAMJUMP",
+    "cut: 7.66 m, 50 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "1776": [
+   [
+    "CAMJUMP",
+    "cut: 303.20 m, 13 deg in one frame (neighbours 0.00 m, 0 deg)"
+   ]
+  ],
+  "1657": [
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 6.2 cm with no hand on it (nearest finger 3 cm)"
+   ]
+  ],
+  "1660": [
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 7.6 cm with no hand on it (nearest finger 4 cm)"
+   ]
+  ],
+  "1663": [
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 11.2 cm with no hand on it (nearest finger 3 cm)"
+   ]
+  ],
+  "1666": [
+   [
+    "PROPMOVE",
+    "Sword_Warrior_17 moves 14.4 cm with no hand on it (nearest finger 4 cm)"
+   ]
+  ],
+  "352": [
+   [
+    "FAN",
+    "Girl.R fingers fanned 29 deg (index vs little)"
+   ]
+  ],
+  "355": [
+   [
+    "FAN",
+    "Girl.R fingers fanned 29 deg (index vs little)"
+   ]
+  ],
+  "358": [
+   [
+    "FAN",
+    "Girl.R fingers fanned 29 deg (index vs little)"
+   ]
+  ]
+ },
+ "counts": {
+  "EMPTY": 45,
+  "CLAW": 22,
+  "BACKHEAD": 1,
+  "CAMJUMP": 14,
+  "PROPMOVE": 17,
+  "FAN": 14
+ }
+}

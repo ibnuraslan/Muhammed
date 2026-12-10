@@ -1,0 +1,90 @@
+{
+ "images": 144,
+ "unpacked": [],
+ "pixels_differ_from_v003": [],
+ "pixels_differ_from_v004": [],
+ "users_changed_vs_v003": [],
+ "removed_vs_v003": [
+  "afro_diffuse.png",
+  "eyebrow002.png",
+  "eyelashes01.png.005",
+  "male_casualsuit05_ao.png",
+  "male_casualsuit05_diffuse.png",
+  "male_casualsuit05_normal.png",
+  "shoes02_diffuse.png.001",
+  "sss.png.005",
+  "teeth.png.005",
+  "tongue01_diffuse.png.005",
+  "young_darkskinned_male_diffuse.png"
+ ],
+ "identical_pixel_groups": [
+  [
+   "dry_branches_medium_01_diff.png",
+   "dry_branches_medium_01_diff.png.001"
+  ],
+  [
+   "dry_branches_medium_01_nor_gl.png",
+   "dry_branches_medium_01_nor_gl.png.001"
+  ],
+  [
+   "dry_branches_medium_01_rough.png",
+   "dry_branches_medium_01_rough.png.001"
+  ],
+  [
+   "eyebrow003.png",
+   "eyebrow003.png.001"
+  ],
+  [
+   "eyelashes01.png",
+   "eyelashes01.png.001",
+   "eyelashes01.png.002",
+   "eyelashes01.png.003",
+   "eyelashes01.png.004"
+  ],
+  [
+   "fir_tree_01_trunk_a_diff.png",
+   "pine_tree_01_trunk_a_diff.png"
+  ],
+  [
+   "fir_tree_01_trunk_a_nor_gl.png",
+   "pine_tree_01_trunk_a_nor_gl.png"
+  ],
+  [
+   "fir_tree_01_trunk_a_rough.png",
+   "pine_tree_01_trunk_a_rough.png"
+  ],
+  [
+   "shoes01_normal.png",
+   "shoes04_normal.png",
+   "shoes04_normal.png.001"
+  ],
+  [
+   "shoes04_diffuse.png",
+   "shoes04_diffuse.png.001"
+  ],
+  [
+   "short01_diffuse.png",
+   "short01_diffuse.png.001"
+  ],
+  [
+   "sss.png",
+   "sss.png.001",
+   "sss.png.002",
+   "sss.png.003",
+   "sss.png.004"
+  ],
+  [
+   "teeth.png.001",
+   "teeth.png.002",
+   "teeth.png.003",
+   "teeth.png.004"
+  ],
+  [
+   "tongue01_diffuse.png",
+   "tongue01_diffuse.png.001",
+   "tongue01_diffuse.png.002",
+   "tongue01_diffuse.png.003",
+   "tongue01_diffuse.png.004"
+  ]
+ ]
+}

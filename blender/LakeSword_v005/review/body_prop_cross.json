@@ -1,0 +1,492 @@
+{
+"visible_frames": [
+361,
+363,
+365,
+367,
+369,
+371,
+373,
+375,
+377,
+379,
+381,
+383,
+385,
+387,
+389,
+391,
+393,
+395,
+397,
+399,
+401,
+403,
+405,
+407,
+409,
+411,
+413,
+415,
+417,
+419,
+421,
+423,
+425,
+427,
+429,
+431,
+433,
+435,
+437,
+439,
+441,
+443,
+445,
+447,
+449
+],
+"frames": {
+"361": {
+"lowerarm01.R|Sword_Found_05|VIS": 5,
+"finger4-3.R|Sword_Found_05|VIS": 3
+},
+"363": {
+"lowerarm01.R|Sword_Found_05|VIS": 5,
+"finger4-3.R|Sword_Found_05|VIS": 3
+},
+"365": {
+"lowerarm01.R|Sword_Found_05|VIS": 2,
+"finger4-3.R|Sword_Found_05|VIS": 3
+},
+"367": {
+"lowerarm01.R|Sword_Found_05|VIS": 2,
+"finger4-3.R|Sword_Found_05|VIS": 3
+},
+"369": {
+"lowerarm01.R|Sword_Found_05|VIS": 5,
+"finger4-3.R|Sword_Found_05|VIS": 3
+},
+"371": {
+"lowerarm01.R|Sword_Found_05|VIS": 5,
+"finger4-3.R|Sword_Found_05|VIS": 3
+},
+"373": {
+"lowerarm01.R|Sword_Found_05|VIS": 4,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"375": {
+"lowerarm01.R|Sword_Found_05|VIS": 4,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"377": {
+"lowerarm01.R|Sword_Found_05|VIS": 4,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"379": {
+"lowerarm01.R|Sword_Found_05|VIS": 4,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"381": {
+"lowerarm01.R|Sword_Found_05|VIS": 4,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"383": {
+"lowerarm01.R|Sword_Found_05|VIS": 4,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"385": {
+"lowerarm01.R|Sword_Found_05|VIS": 4,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"387": {
+"lowerarm01.R|Sword_Found_05|VIS": 5,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"389": {
+"lowerarm01.R|Sword_Found_05|VIS": 5,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"391": {
+"lowerarm01.R|Sword_Found_05|VIS": 4,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"393": {
+"lowerarm01.R|Sword_Found_05|VIS": 4,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"395": {
+"lowerarm01.R|Sword_Found_05|VIS": 4,
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"397": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"399": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"401": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"403": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"405": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"407": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"409": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"411": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"413": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"415": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"417": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"419": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"421": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"423": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"425": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"427": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"429": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"431": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"433": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"435": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"437": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"439": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"441": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"443": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"445": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"447": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"449": {
+"finger4-3.R|Sword_Found_05|VIS": 4
+},
+"767": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 9,
+"metacarpal1.R|Sword_Found_09|off": 9,
+"finger1-1.R|Sword_Found_09|off": 7,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"769": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 9,
+"metacarpal1.R|Sword_Found_09|off": 9,
+"finger1-1.R|Sword_Found_09|off": 7,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"771": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 9,
+"metacarpal1.R|Sword_Found_09|off": 9,
+"finger1-1.R|Sword_Found_09|off": 7,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"773": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 9,
+"metacarpal1.R|Sword_Found_09|off": 10,
+"finger1-1.R|Sword_Found_09|off": 8,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"775": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 9,
+"metacarpal1.R|Sword_Found_09|off": 10,
+"finger1-1.R|Sword_Found_09|off": 8,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"777": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 9,
+"metacarpal1.R|Sword_Found_09|off": 10,
+"finger1-1.R|Sword_Found_09|off": 8,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"779": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 9,
+"metacarpal1.R|Sword_Found_09|off": 10,
+"finger1-1.R|Sword_Found_09|off": 9,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"781": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 10,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 10,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"783": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 10,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 10,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"785": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 10,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 10,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"787": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 10,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 10,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"789": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 10,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 10,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"791": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 10,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 11,
+"finger5-2.R|Sword_Found_09|off": 4,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"793": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 10,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 11,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"795": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 12,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 11,
+"finger5-2.R|Sword_Found_09|off": 8,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"797": {
+"finger4-2.R|Sword_Found_09|off": 10,
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 12,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 11,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"799": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 12,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 11,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"801": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 12,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 11,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"803": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 12,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 11,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"805": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 12,
+"metacarpal1.R|Sword_Found_09|off": 12,
+"finger1-1.R|Sword_Found_09|off": 12,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"807": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 12,
+"metacarpal1.R|Sword_Found_09|off": 12,
+"finger1-1.R|Sword_Found_09|off": 12,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"809": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 17,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 12,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"811": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 16,
+"metacarpal1.R|Sword_Found_09|off": 12,
+"finger1-1.R|Sword_Found_09|off": 12,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"813": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 16,
+"metacarpal1.R|Sword_Found_09|off": 12,
+"finger1-1.R|Sword_Found_09|off": 12,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"815": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 16,
+"metacarpal1.R|Sword_Found_09|off": 12,
+"finger1-1.R|Sword_Found_09|off": 10,
+"finger5-2.R|Sword_Found_09|off": 4,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"817": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 16,
+"metacarpal1.R|Sword_Found_09|off": 12,
+"finger1-1.R|Sword_Found_09|off": 10,
+"finger5-2.R|Sword_Found_09|off": 4,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"819": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 16,
+"metacarpal1.R|Sword_Found_09|off": 12,
+"finger1-1.R|Sword_Found_09|off": 10,
+"finger5-2.R|Sword_Found_09|off": 4,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"821": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 18,
+"metacarpal1.R|Sword_Found_09|off": 12,
+"finger1-1.R|Sword_Found_09|off": 7,
+"finger5-2.R|Sword_Found_09|off": 4,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"823": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 18,
+"metacarpal1.R|Sword_Found_09|off": 12,
+"finger1-1.R|Sword_Found_09|off": 7,
+"finger5-2.R|Sword_Found_09|off": 4,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"825": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 18,
+"metacarpal1.R|Sword_Found_09|off": 12,
+"finger1-1.R|Sword_Found_09|off": 7,
+"finger5-2.R|Sword_Found_09|off": 1,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"827": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 22,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 6,
+"finger5-2.R|Sword_Found_09|off": 1,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"829": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 22,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 6,
+"finger5-2.R|Sword_Found_09|off": 5,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"831": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 22,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 6,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+},
+"833": {
+"metacarpal2.R|Sword_Found_09|off": 7,
+"finger1-2.R|Sword_Found_09|off": 22,
+"metacarpal1.R|Sword_Found_09|off": 13,
+"finger1-1.R|Sword_Found_09|off": 6,
+"finger5-2.R|Sword_Found_09|off": 6,
+"metacarpal4.R|Sword_Found_09|off": 1
+}
+}
+}
