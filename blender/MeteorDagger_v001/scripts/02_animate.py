@@ -405,7 +405,7 @@ vis_range(FALL, F_FALL0, F_IMP + 2); vis_range(FTR, F_FALL0, F_IMP + 1)
 for nm in ("V_FallTrail_Core",):
     o_ = O[nm]; o_.rotation_mode = 'QUATERNION'; o_.rotation_quaternion = FTR.rotation_quaternion
     o_.constraints.new('COPY_LOCATION').target = FALL; vis_range(o_, F_FALL0, F_IMP + 1)
-O["V_FallTrail_Core"].scale = (1.0, 1.0, 5.0); FTR.scale = (0.01, 0.01, 0.01)
+O["V_FallTrail_Core"].scale = (1.0, 1.0, 5.0)
 # sparks shedding off the meteor (keyed, drift back along the trail and fade)
 for i in range(40):
     f0 = F_FALL0 + rnd.randint(0, F_IMP - F_FALL0 - 12)
@@ -453,6 +453,11 @@ SH.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(-sd_)
 for f, u in ((2390, 0.0), (2470, 1.0)):
     SH.location = s0.lerp(s1, u); SH.keyframe_insert("location", frame=f)
 vis_range(SH, 2390, 2471)
+SH2 = SH.copy(); SH2.name = "ShootingStar2"; bpy.data.collections["Valley"].objects.link(SH2); SH2.animation_data_clear()
+a2, b2 = Vector((60, 80, 140)), Vector((-30, 95, 85)); SH2.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(-(b2 - a2).normalized())
+for f, u in ((2470, 0.0), (2535, 1.0)):
+    SH2.location = a2.lerp(b2, u); SH2.keyframe_insert("location", frame=f)
+vis_range(SH2, 2470, 2536)
 
 # ================================================================== SPACE: the meteorite tumbles, then dives and ignites
 MET = O["Meteorite"]; TR = O["S_Trail"]; SX = 2000.0
@@ -482,7 +487,7 @@ for f, e in ((1, 0.0), (1536, 0.0), (1537, 5.0), (1771, 5.0), (1772, 0.0)):
     SS.data.energy = e; SS.data.keyframe_insert("energy", frame=f)
 for fc in iter_fcurves(SS.data.animation_data.action):
     for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
-FALL.scale = (3.0, 3.0, 3.0); FTR.scale = (1.3, 1.3, 7.0)
+FALL.scale = (3.0, 3.0, 3.0); bpy.data.objects.remove(FTR, do_unlink=True)
 
 # ================================================================== MUSEUM: decades pass (window light cycles)
 MS = O["M_SunBeam"]; WG = bpy.data.materials["WindowGlow"].node_tree.nodes["Emission"]
@@ -557,7 +562,7 @@ def scr_c(): sc.frame_set(1500); return SCR.matrix_world.translation.copy(), (SC
 SCC, SCN = scr_c()
 SEG.append([
     (1238, macro(DL)[0], macro(DL)[1], 30, 2.8),
-    (1300, DL.location + P(-0.25, -1.05, 0.55), DL.location + P(0.0, 0.2, 0.05), 26),
+    (1300, DL.location + P(-0.30, -0.85, 0.95), DL.location + P(0.05, 0.1, 0.0), 26),
     (1380, SCH + P(0.20, -0.95, -0.10), SCH + P(0, 0, -0.10), 45, 2.8),      # close on her face over the scanner
     (1440, SCH + P(0.35, -0.85, -0.12), SCH + P(0, 0, -0.10), 50, 2.8),      # her eyes widen
     (1490, SCC + SCN * 1.1 + P(0, 0, 0.30), SCC, 30),
@@ -582,7 +587,7 @@ SEG.append(chase + [
     (2037, IMP + P(12, 24, 2.5), IMP + P(0, 0, 2), 30)])               # into the fireball
 CO = Vector((WX + 1.6, WY + 1.8, GZ + 0.64))
 SEG.append([
-    (2038, CO + P(-0.1, -0.28, 0.14), CO, 40),                      # out of the forge fire
+    (2038, CO + P(-0.2, -0.55, 0.35), CO, 34),                      # out of the forge fire
     (2080, P(WX + 1.2, WY + 1.3, GZ + 1.35), SMH + P(0.0, 0.0, -0.25), 30),
     (2150, P(WX - 0.7, WY + 1.1, GZ + 1.25), STRIKE, 30, 2.8),
     (2200, STRIKE + P(-0.25, 0.45, 0.28), STRIKE, 34, 2.8)])
@@ -594,7 +599,7 @@ SEG.append([
     (2304, P(-0.2, 0.0, GZ + 1.0), P(0, 40, GZ + 16), 22),
     (2350, P(0.0, -2.0, GZ + 2.2), P(0, 40, GZ + 26), 22),                   # the night valley, cliffs against the stars
     (2420, P(0.0, -4.5, GZ + 2.6), P(0, 40, GZ + 36), 20),
-    (F_END, P(0.0, -6.0, GZ + 2.8), P(0, 40, GZ + 40), 20)])
+    (F_END, P(0.0, -1.5, GZ + 2.4), P(0, 40, GZ + 46), 22)])
 cam_d.dof.use_dof = True; cam_d.dof.focus_object = TGT
 SEG_ENDS = []
 for seg in SEG:

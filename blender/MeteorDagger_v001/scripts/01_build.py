@@ -252,10 +252,10 @@ for nm, s, l in (("T_WallN", (7.2, 0.3, 3.4), (0, 2.65, 1.7)), ("T_WallS", (7.2,
     o = B(nm, s, l, M_TOMBWALL, T, bevel=0)
 # funerary bier (gilded) with a shallow gold coffin trough; the mummy lies along X, head at -X
 BZ = 0.72
-B("T_BierTop", (2.3, 1.0, 0.08), (0, 0, BZ - 0.04), M_GOLD2, T, bevel=0.015)
+B("T_BierTop", (2.5, 1.0, 0.08), (-0.08, 0, BZ - 0.04), M_GOLD2, T, bevel=0.015)
 for i, (x, y) in enumerate(((-1.05, -0.42), (1.05, -0.42), (-1.05, 0.42), (1.05, 0.42))):
     C("T_BierLeg%d" % i, 0.05, BZ - 0.08, (x, y, (BZ - 0.08) / 2), M_GOLD2, T, bevel=0.01)
-B("T_BierHead", (0.08, 1.0, 0.5), (-1.15, 0, BZ + 0.2), M_GOLD2, T, bevel=0.02)
+B("T_BierHead", (0.08, 1.0, 0.5), (-1.26, 0, BZ + 0.2), M_GOLD2, T, bevel=0.02)
 B("T_TroughBase", (2.12, 0.74, 0.03), (0, 0, BZ + 0.015), M_GOLD, T, bevel=0.01)
 for nm, s, l in (("T_TroughN", (2.12, 0.03, 0.14), (0, 0.355, BZ + 0.07)), ("T_TroughS", (2.12, 0.03, 0.14), (0, -0.355, BZ + 0.07)),
                  ("T_TroughE", (0.03, 0.74, 0.14), (1.045, 0, BZ + 0.07))):
@@ -450,7 +450,7 @@ MON = B("L_Monitor", (0.62, 0.04, 0.40), (LX + 0.75, 0.05, BENCH_Z + 0.48), M_CA
 SCR = bpy.data.objects.new("L_Screen", bpy.data.meshes.new("Screen")); col(LB).objects.link(SCR)
 bm = bmesh.new(); bm.loops.layers.uv.new("UVMap"); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5, calc_uvs=True); bm.to_mesh(SCR.data); bm.free()
 SCR.data.materials.append(M_SCREEN); SCR.parent = MON; SCR.location = (0, -0.0205, 0); SCR.rotation_euler = (R_(90), 0, 0); SCR.scale = (1.14, 0.72, 1)
-C("L_MonStand", 0.03, 0.45, (LX + 0.75, 0.05, BENCH_Z + 0.22), M_DARKMETAL, LB)
+C("L_MonStand", 0.03, 0.30, (LX + 0.80, 0.16, BENCH_Z + 0.15), M_DARKMETAL, LB)
 for i in range(3):
     C("L_Vial%d" % i, 0.02, 0.12, (LX + 1.0 + 0.06 * i, 0.25, BENCH_Z + 0.06), mat("Vial%d" % i, ((0.1, 0.8, 0.3), (0.9, 0.2, 0.6), (0.2, 0.5, 1.0))[i], rough=0.2), LB)
 light("L_Key", 'AREA', (LX - 1.0, -2.0, 2.6), 380, (0.95, 0.95, 1.0), LB, size=2.0, rot=(R_(55), 0, R_(-25)))

@@ -204,7 +204,7 @@ M_BRASS = mat("Brass", (0.95, 0.70, 0.30), rough=0.25, metal=1.0)
 cz = 1.05 + 0.20
 for nm, s, l in (("M_GlassN", (0.56, 0.006, 0.40), (MX, 0.28, cz)), ("M_GlassS", (0.56, 0.006, 0.40), (MX, -0.28, cz)),
                  ("M_GlassE", (0.006, 0.56, 0.40), (MX + 0.28, 0, cz)), ("M_GlassW", (0.006, 0.56, 0.40), (MX - 0.28, 0, cz))):
-    B(nm, s, l, gl, "Museum", bevel=0)
+    pass   # glass panes dropped: they rendered as dark reflections; the case reads as a brass-framed vitrine
 for i, (dx, dy) in enumerate(((-0.28, -0.28), (0.28, -0.28), (-0.28, 0.28), (0.28, 0.28))):
     B("M_CaseEdge%d" % i, (0.014, 0.014, 0.42), (MX + dx, dy, cz), M_BRASS, "Museum", bevel=0.002)
 for i in range(3):
@@ -412,6 +412,10 @@ hl = light("W_DaggerHero", 'SPOT', (WX - 1.75, WY + 0.9, GZ + 1.9), 250, (0.85, 
 aim(hl, (WX - 1.75, WY + 1.45, GZ + 0.78))
 light("T_MaskGleam", 'POINT', (-1.0, 0.45, 1.45), 25, (1.0, 0.75, 0.4), "Tomb", size=0.05)
 # night: brighter stars and shooting star
+for n in CORE.node_tree.nodes:
+    if n.type == 'VALTORGB':
+        n.color_ramp.elements[0].color = (1.0, 0.85, 0.35, 1); n.color_ramp.elements[1].color = (0.7, 0.04, 0.0, 1); n.color_ramp.elements[2].color = (1.0, 0.35, 0.02, 1)
+    if n.type == 'EMISSION': n.inputs["Strength"].default_value = 4.0
 for n in bpy.data.materials["ShootTail"].node_tree.nodes:
     if n.type == 'EMISSION': n.inputs["Strength"].default_value = 25.0
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
