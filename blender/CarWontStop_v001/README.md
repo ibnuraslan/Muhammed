@@ -59,10 +59,17 @@ Run on the exact delivered file, `CarWontStop_v001_60fps.blend`, opened with `bl
   - 1080 × 1920 at 100 %, 60 fps (fps_base 1.0), frames 1–2281
   - PNG to `//render/CarWontStop_v001_####.png`
 - **Look and sampling:** AgX Punchy. Cycles 16 adaptive samples (threshold 0.05), OIDN, persistent data on, motion blur on.
-- **Test frames** at full resolution, with the file's own settings, on a 4-core CPU with no GPU. None is black, empty or pink, and the noise is clean after OIDN (`review/render_check_f0300_f1080_f2240.jpg`):
+- **Test frames** at full resolution, with the file's own settings, on a 4-core CPU with no GPU. None is black, empty or pink, and the noise is clean after OIDN (`review/render_check_f0300_f1080_f2040.jpg`):
 
 | Frame | Time | Content |
 |---|---|---|
-| 300 | 41 s | the chase: the car with sparks and the lamps |
-| 1080 | 90 s | the worst interior: the brother-in-law on the phone (the first frame, including scene sync) |
-| 2240 | 28 s | the rush at the queue's brake lights |
+| 300 | 39 s | the chase: the car with sparks and the lamps |
+| 1080 | 98 s | the worst interior: the brother-in-law on the phone (the first frame, including scene sync) |
+| 2040 | 74 s | the forward view over Mark's shoulder: both hands on the wheel, the dash and the road |
+
+## Fix round 2 (director notes)
+1. f1706–1826 countdown ride: the camera goes over the roof, in through the rear window and settles between the front seats. Mark, the wife, the dash, the hood and the countdown paint are all in frame.
+2. f1346 and f1526: B6 ends on a high chase that keeps the whole car in frame, and B7 swoops down from it, so there are no dark or smeared frames.
+3. f506 and B2: the front headrests are flattened onto the seat backs, so no headrest fills the frame. The B2 pan runs at eye height from Mark's face to the wife's.
+4. Brother-in-law: old skin, grey hair, an older and heavier body, and thin dark glasses.
+5. f2006–2066 forward views: the camera sits over Mark's right side. Both his hands are on the wheel, with his arm and shoulder, the dash, the hood and the road in frame.
