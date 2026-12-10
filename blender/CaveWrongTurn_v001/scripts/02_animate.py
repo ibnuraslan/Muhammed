@@ -274,7 +274,7 @@ for k in range(4):
         o.scale = (0.001,) * 3; o.keyframe_insert("scale", frame=f0 + 44); o.keyframe_insert("scale", frame=f0 + 83)
     vis(o, 1, False)
 
-vis(O["Caver_BeamVol"], 1, True); vis(O["Caver_BeamVol"], B["B3"] + 18, False)
+O["Caver_BeamVol"].hide_render = True; O["Caver_BeamVol"].hide_viewport = True   # beam haze removed: it pushed tunnel frames over the 120 s render budget
 for nm_ in ("Caver", "Rescuer1", "Rescuer2"):
     O[nm_ + "_Strap"].hide_render = True; O[nm_ + "_Strap"].hide_viewport = True
 for s_ in "LR":
