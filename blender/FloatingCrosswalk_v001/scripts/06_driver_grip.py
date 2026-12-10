@@ -12,7 +12,7 @@ blender -b in.blend --python 06_driver_grip.py -- out.blend
    edge ray cast (as body_prop_cross does) finds both hands clean, or the fewest crossings.
 """
 import bpy, sys
-from mathutils import Matrix
+from mathutils import Matrix, Vector, Quaternion
 from mathutils.bvhtree import BVHTree
 
 OUT = sys.argv[sys.argv.index("--") + 1]
