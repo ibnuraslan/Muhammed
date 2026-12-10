@@ -26,6 +26,18 @@ def side_verts():
                 if n.endswith(".r"): out["R"].append(v.index); break
     e.to_mesh_clear(); return out
 HV = side_verts(); print("CONTACT hand verts", {k: len(v) for k, v in HV.items()})
+# the cooler model's open lid stood on HIS side of the box, so his reaching hand passed through it:
+# mirror the cooler body in X about its centre (lid hinge now on the far side); the logo decal is unparented first
+lg = O["Logo_Cooler"]; Mw = lg.matrix_world.copy(); lg.parent = None; lg.matrix_world = Mw
+co_ = O["Cooler"]
+if co_.data.users > 1: co_.data = co_.data.copy()
+cx = sum(v.co.x for v in co_.data.vertices) / len(co_.data.vertices)
+xs = [v.co.x for v in co_.data.vertices]; cx = (min(xs) + max(xs)) / 2
+for v in co_.data.vertices: v.co.x = 2 * cx - v.co.x
+co_.data.flip_normals(); co_.data.update()
+print("CONTACT cooler mirrored in X (lid hinge to the far side), logo kept on the front")
+T_TOP = sc["T_TOP"]; TB = [O["Table"].matrix_world @ Vector(c) for c in O["Table"].bound_box]
+TLO = Vector((min(v.x for v in TB), min(v.y for v in TB), 0)); THI = Vector((max(v.x for v in TB), max(v.y for v in TB), 0))
 def deepest(f):
     """per side: (signed distance, normal) of the deepest hand vertex inside any surface"""
     fs(f); dg = bpy.context.evaluated_depsgraph_get(); e = BODY.evaluated_get(dg); m = e.to_mesh()
@@ -35,9 +47,14 @@ def deepest(f):
         best = (1.0, None, None)
         for n, t in T.items():
             for p in P[s]:
+                if n == "Table" and TLO.x < p.x < THI.x and TLO.y < p.y < THI.y and T_TOP - 0.07 < p.z < T_TOP:
+                    sd = p.z - T_TOP                            # under the tabletop: out is straight up
+                    if sd < best[0]: best = (sd, Vector((0, 0, 1)), n)
+                    continue
                 co, nrm, idx, d = t.find_nearest(p, 0.06)
                 if co is None: continue
                 sd = d if (p - co).dot(nrm) >= 0 else -d
+                if nrm.z > 0.5: nrm = Vector((0, 0, 1))
                 if sd < best[0]: best = (sd, nrm.copy(), n)
         res[s] = best
     return res
