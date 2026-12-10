@@ -158,8 +158,8 @@ l.new(tc_.outputs["Generated"], mp_.inputs[0])
 # crate front face is +X; generated (y,z) -> logo (u,v); logo 967x414 ~ 2.34:1 on a 0.8 x 0.55 face
 mp_.vector_type = 'POINT'
 sep = n.new("ShaderNodeSeparateXYZ"); comb = n.new("ShaderNodeCombineXYZ"); l.new(tc_.outputs["Generated"], sep.inputs[0])
-mu = n.new("ShaderNodeMath"); mu.operation = 'MULTIPLY_ADD'; mu.inputs[1].default_value = 1.12; mu.inputs[2].default_value = -0.06
-mv = n.new("ShaderNodeMath"); mv.operation = 'MULTIPLY_ADD'; mv.inputs[1].default_value = 1.75; mv.inputs[2].default_value = -0.42
+mu = n.new("ShaderNodeMath"); mu.operation = 'MULTIPLY_ADD'; mu.inputs[1].default_value = 1.4; mu.inputs[2].default_value = -0.2
+mv = n.new("ShaderNodeMath"); mv.operation = 'MULTIPLY_ADD'; mv.inputs[1].default_value = 2.1; mv.inputs[2].default_value = -0.6
 l.new(sep.outputs[1], mu.inputs[0]); l.new(sep.outputs[2], mv.inputs[0]); l.new(mu.outputs[0], comb.inputs[0]); l.new(mv.outputs[0], comb.inputs[1])
 l.new(comb.outputs[0], lt.inputs[0])
 mx = n.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs[6].default_value = (0.05, 0.16, 0.07, 1)
@@ -316,7 +316,7 @@ for ng in [g for g in bpy.data.node_groups if g.name.startswith("EnhancedEye")]:
     print("EYEFIX", ng.name)
 # gorilla eyes: deep brown iris, glossy wet coat (catchlight)
 em = bpy.data.objects["Silverback.eyes"].material_slots[0].material
-eb = em.node_tree.nodes["Principled BSDF"]; eb.inputs["Base Color"].default_value = (0.11, 0.045, 0.015, 1)
+eb = em.node_tree.nodes["Principled BSDF"]; eb.inputs["Base Color"].default_value = (0.045, 0.018, 0.006, 1)
 eb.inputs["Roughness"].default_value = 0.2; eb.inputs["Coat Weight"].default_value = 1.0; eb.inputs["Coat Roughness"].default_value = 0.02
 # gorilla face/hands: stronger sculpt normal + fine wrinkle bump
 for nd in skin.node_tree.nodes:
