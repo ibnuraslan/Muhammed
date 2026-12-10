@@ -147,13 +147,37 @@ def ramp_w(f, a, b, r):
     elif f > b: x = ((b + r) - f) / r
     else: return 1.0
     return x * x * (3 - 2 * x)
-bad = sorted({(f, s) for f in list(range(328, 372)) + list(range(452, 478)) for s in "LR" if basin_depth(f, s) <= -0.0005})
-print("CONTACT basin frames to clear", bad)
-for s in "LR":
-    fr = [f for f, s_ in bad if s_ == s]; groups = []
-    for f in fr:
-        if groups and f - groups[-1][1] <= 6: groups[-1][1] = f
-        else: groups.append([f, f])
-    for a, b in groups: range_fix(a, b, s)
+# the right hand rests against the basin's left wall for ~200 frames and its path sweeps through the 3 mm shell;
+# instead of fighting the animation, shift the basin (with its water, foam and splash emitter) a few cm: smallest shift
+# that leaves both hands and the penguin clear of the wall on every sampled frame
+GROUP = [n for n in ("Basin", "TubWater", "TubFoam", "Spl_Tub") if n in O]
+def peng_in_wall(f):
+    fs(f); dg = bpy.context.evaluated_depsgraph_get(); e = O["Peng.body"].evaluated_get(dg); m = e.to_mesh()
+    P = [e.matrix_world @ v.co for v in m.vertices[::7]]; e.to_mesh_clear(); t = bvh_of(O["Basin"])
+    for p in P:
+        co, nrm, idx, d = t.find_nearest(p, 0.02)
+        if co is None or (p - co).dot(nrm) >= 0: continue
+        ins = 0
+        for dv in (Vector((0, 0, 1)), Vector((1, 0, 0)), Vector((0, -1, 0))):
+            o_, hits = p.copy(), 0
+            for _ in range(12):
+                loc, nn, ii, dd = t.ray_cast(o_, dv, 3.0)
+                if loc is None: break
+                hits += 1; o_ = loc + dv * 1e-5
+            ins += hits % 2
+        if ins >= 2: return True
+    return False
+cands = sorted({(dx, dy) for dx in (0, .015, .03, .045, -.015, -.03) for dy in (0, .015, .03, -.015, -.03)}, key=lambda v: v[0] ** 2 + v[1] ** 2)
+base_dl = {n: O[n].delta_location.copy() for n in GROUP}
+chosen = None
+for dx, dy in cands:
+    for n in GROUP: O[n].delta_location = base_dl[n] + Vector((dx, dy, 0))
+    ok = True
+    for f in range(200, 541, 3):
+        if basin_depth(f, "L") <= -0.0005 or basin_depth(f, "R") <= -0.0005: ok = False; break
+    if ok and not any(peng_in_wall(f) for f in range(200, 541, 10)): chosen = (dx, dy); break
+if chosen is None:
+    for n in GROUP: O[n].delta_location = base_dl[n]
+print("CONTACT basin shift", chosen, "applied to", GROUP)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("CONTACTS_DONE", OUT)
