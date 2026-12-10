@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| File | `CaveWrongTurn_v001_60fps.blend` (36 MB, compressed, md5 eadad193…). All images and the VO are packed, there are no linked libraries, and it opens in Blender 5.2.2 with no add-ons. |
+| File | `CaveWrongTurn_v001_60fps.blend` (36 MB, compressed, md5 fc650fd2…). All images and the VO are packed, there are no linked libraries, and it opens in Blender 5.2.2 with no add-ons. |
 | Engine | Cycles, CPU or GPU. 16 samples, adaptive threshold 0.08, OpenImageDenoise. |
 | Bounces | max 3 (diffuse 2, glossy 1, transmission 3, transparent 6). Caustics off, Persistent Data on. |
 | Resolution | 1080 × 1920 at 100 % |
@@ -13,7 +13,7 @@
 | Colour | AgX, look "Punchy" |
 | Output | PNG sequence, `//render/CaveWrongTurn_v001_####.png` |
 | Audio | `CaveWrongTurn_v001_VO.mp3` is packed as sound strip `VO` from frame 1. When you encode at 60 fps, add the VO at frame 1 and `review/sfx_mix.wav` (SFX only, frame-1 aligned) under it. |
-| Measured render time | 115 s (f1), 109 s (f300), 33 s (f760), 59 s (f1640), 26 s (f2173) per frame, on a 4-core CPU with no GPU |
+| Measured render time | 79 s (f1), 77 s (f300), 24 s (f760), 50 s (f1640), 21 s (f2173) per frame, on a 4-core CPU with no GPU |
 
 ## Beats (VO frames, `beats.json`)
 | Beat | Frame | Beat | Frame |

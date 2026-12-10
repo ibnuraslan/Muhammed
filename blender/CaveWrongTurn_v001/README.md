@@ -28,23 +28,23 @@ Rebuild:
 - **B11:** the whole sealed cave, with him still inside.
 
 ## Render check: PASS
-This was run on the exact file `CaveWrongTurn_v001_60fps.blend` (md5 `eadad193375b1394712f920d200d946c`) with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
+This was run on the exact file `CaveWrongTurn_v001_60fps.blend` (md5 `fc650fd25420597c22ebcaa92dae8e6d`) with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
 - It opens with no errors. It has 0 linked libraries, 0 unpacked images, 0 drivers and 0 text blocks. The VO sound is packed as strip `VO` at frame 1.
 - Camera `CAM_Film` is the only camera, with no camera markers. 1080×1920 at 100 %, 60 fps, frames 1–2173. Output is `//render/CaveWrongTurn_v001_####.png` (PNG).
-- Cycles at 16 samples, adaptive threshold 0.08, OpenImageDenoise. AgX Punchy, Persistent Data on, motion blur on (shutter 0.3).
+- Cycles at 16 samples, adaptive threshold 0.08, OpenImageDenoise, light tree off, max bounces 3 (diffuse 2, glossy 1, transmission 3, transparent 4), caustics off, indirect clamp 10. AgX Punchy, Persistent Data on, motion blur on (shutter 0.3).
 - Full-resolution test frames on a 4-core CPU with no GPU. All are under the 120 s limit, and none is black, empty or pink:
 
 | Frame | Shot | Render time |
 |---|---|---|
-| 1 | the opening face in the tunnel | 115 s (125 s in a run that shared the CPU with another job) |
-| 300 | tunnel crawl (the slowest stretch) | 109 s |
-| 760 | the cross-section map | 33 s |
-| 1640 | rescuers hauling, logo case | 59 s |
-| 2173 | the final wide | 26 s |
+| 1 | the opening face in the tunnel | 79 s |
+| 300 | tunnel crawl (the slowest stretch) | 77 s |
+| 760 | the cross-section map | 24 s |
+| 1640 | rescuers hauling, logo case | 50 s |
+| 2173 | the final wide | 21 s |
 
 `review/preview.mp4` was rendered in full (every 5th frame, 435 frames) from this exact file, with no splicing. The round-4 changes also moved frames outside the planned ranges (f1201, f1501), so the whole preview was re-rendered.
 
-Note: f1 and f300 have the least headroom (115 s and 109 s against the 120 s limit on a 4-core CPU with no GPU). Timings vary by about 10 s between runs on this machine.
+Render-time headroom (director's final request): the light tree is now off and transparent bounces are 4 (was 6); caustics stay off and indirect clamp stays at 10. Samples, adaptive threshold, bounces otherwise, animation and camera are unchanged. The worst frame went from 115 s to 79 s. Full-res stills before and after differ by an RMSE of 0.25–0.41 %, with no visible change. `review/render_settings_compare.jpg` shows f1, f300 and f1640 before and after, each with a 1:1 crop. The preview was not re-rendered, because only render settings changed.
 
 ## Sound
 `review/sfx_mix.wav` is SFX only, full length and aligned to frame 1. It is synthesised in `scripts/05_sfx.py`, with no samples and no third-party sources. The cues:

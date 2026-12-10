@@ -27,7 +27,9 @@ sc.frame_start = 1
 cy = sc.cycles
 cy.samples = 16; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4
 cy.volume_step_rate = 4.0; cy.volume_max_steps = 128
-cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 3; cy.transparent_max_bounces = 6
+cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 3; cy.transparent_max_bounces = 4
+cy.use_light_tree = False      # only a handful of lights: the light tree cost ~25% render time here and gave no visible gain
+cy.caustics_reflective = False; cy.caustics_refractive = False; cy.sample_clamp_indirect = 10.0
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
