@@ -1,0 +1,56 @@
+[
+ {
+  "beat": "B1",
+  "frame": 1,
+  "end": 392,
+  "first_words": "The freeway ended in"
+ },
+ {
+  "beat": "B2",
+  "frame": 392,
+  "end": 612,
+  "first_words": "Mark Saylor was driving"
+ },
+ {
+  "beat": "B3",
+  "frame": 612,
+  "end": 799,
+  "first_words": "when the brakes suddenly"
+ },
+ {
+  "beat": "B4",
+  "frame": 799,
+  "end": 1158,
+  "first_words": "His brother-in-law called 911"
+ },
+ {
+  "beat": "B5",
+  "frame": 1158,
+  "end": 1269,
+  "first_words": "Mark kept trying the"
+ },
+ {
+  "beat": "B6",
+  "frame": 1269,
+  "end": 1494,
+  "first_words": "but ahead of them"
+ },
+ {
+  "beat": "B7",
+  "frame": 1494,
+  "end": 1818,
+  "first_words": "And at 120 miles"
+ },
+ {
+  "beat": "B8",
+  "frame": 1818,
+  "end": 2082,
+  "first_words": "The last thing his"
+ },
+ {
+  "beat": "B9",
+  "frame": 2082,
+  "end": 2257,
+  "first_words": "and then told everyone"
+ }
+]
