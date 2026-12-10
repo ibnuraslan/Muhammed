@@ -73,7 +73,7 @@ Same format as above: one packed `.blend` per folder on `claude/beautiful-ptolem
 | B11 | FridgeTenYears | `blender/FridgeTenYears_v003/` | **READY TO RENDER (frames 1–1651)**, watched moving |
 | B10 | SodaMouse | `blender/SodaMouse_v003/` | **READY TO RENDER (frames 1–1702)**, watched moving |
 | B25 | Milgram | `blender/Milgram_v003/` | **READY TO RENDER (frames 1–1982)**, watched moving |
-| B03 | WeepingStatue | `blender/WeepingStatue_v003/` | **READY TO RENDER (frames 1–1724)**, watched moving |
+| B03 | WeepingStatue | `blender/WeepingStatue_v004/` on claude/b2v4-weeping-statue (md5 091df1b93c47454867bd2c46d58506ea; new animated style, finger scan PASS, texture check CLEAN, worst 90 s) | **READY TO RENDER (frames 1–1724)**, watched moving; v003 superseded |
 | B33 | BogBurials | `blender/BogBurials_v003/` | **READY TO RENDER (frames 1–2187)**, watched moving |
 | B26 | TenDimes | `blender/TenDimes_v003/` | **READY TO RENDER (frames 1–1868)**, watched moving |
 | B22 | MosquitoDoctor | `blender/MosquitoDoctor_v003/` | **READY TO RENDER (frames 1–2113)**, watched moving |
