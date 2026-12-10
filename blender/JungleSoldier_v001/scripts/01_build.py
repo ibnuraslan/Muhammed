@@ -334,7 +334,7 @@ for i in range(90):
     if 1.5 < x < 6 and -3 < y < 3.5: continue          # the commander's way in and the two-shot background
     place(L_MON if i % 2 else L_TP2, "Floor_%d" % i, (x, y), s=random.uniform(0.6, 1.0))
 # rocks
-ROCK = place(L_ROCK, "CoconutRock", (-1.3, 1.25), s=0.95, rz=0.3, c=C_SET, sink=0.04); ROCK.scale.z = 0.95 * 1.7
+ROCK = place(L_ROCK, "CoconutRock", (-1.3, 1.25), s=0.95, rz=0.3, c=C_SET, sink=0.04); ROCK.scale.z = 0.95 * 2.4
 for i in range(14):
     th = random.uniform(0, 6.283); r = random.uniform(8, 20); place(L_ROCK, "Rock_%d" % i, (r * math.cos(th), r * math.sin(th)), s=random.uniform(0.8, 2.2), sink=0.2)
 # island cover: palms instanced by a particle system (far from the clearing)
@@ -444,7 +444,7 @@ def leaflet_mesh(name, w=0.15, h=0.21, bend=0.012):
     o.data.materials.append(M_LEAF)
     so = o.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.0008
     return o
-LEAF = leaflet_mesh("Leaflet_Hero"); to_col(LEAF, C_PROP)
+LEAF = leaflet_mesh("Leaflet_Hero"); LEAF.data.transform(Matrix.Translation((0, 0.105, 0))); to_col(LEAF, C_PROP)   # origin on the pinched edge
 LEAF_INST = leaflet_mesh("Leaflet_Inst"); to_col(LEAF_INST, C_LIB)
 BALL = None
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=0.028)

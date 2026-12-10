@@ -176,7 +176,7 @@ apply_pose(SOL, "R", "pinch", FG)
 HS_.key_hand("R", FG - 22, grab - fw1 * 0.12 + Vector((0, 0, -0.22)) - lf1 * 0.06, fw1 + Vector((0, 0, 0.4)), Vector((0, 0, -1)) - lf1 * 0.3, pole=sh - lf1 * 0.35 + Vector((0, 0, -0.35)))
 apply_pose(SOL, "R", "open_alarm", FG - 22)
 knees_hands(FG - 40, Y1); apply_pose(SOL, "L", "relaxed", FG)
-fs(FG); Mg = W(SOL, "wrist.R") @ REL["S_R_pinch"] @ Matrix.Rotation(math.radians(-90), 4, 'Z') @ Matrix.Translation((0, 0.093, 0))
+fs(FG); Mg = W(SOL, "wrist.R") @ REL["S_R_pinch"] @ Matrix.Rotation(math.radians(-90), 4, 'Z') @ Matrix.Translation((0, -0.012, 0))
 # the free fall (flutter) into the grab
 LEAF.rotation_mode = 'QUATERNION'
 for f in range(200, FG + 1, 4):
@@ -205,8 +205,8 @@ head_to(SC_, 400, read_pt + Vector((0, 0, 0.1))); head_to(SC_, 440, read_pt + fw
 face(SOL, 400, brow=-0.8, squint=0.85); face(SOL, 440, brow=-1.0, squint=0.9, jaw=0.1)
 apply_pose(SOL, "R", "pinch", 418); apply_pose(SOL, "R", "power_fist", 432)
 fs(426); BALL.location = W(SOL, "wrist.R").translation
-vis(BALL, 1, False); vis(BALL, 431, False); vis(BALL, 432, True); vis(LEAF, 432, False)
-for f_, s_ in ((416, 1.0), (431, 0.22)):
+vis(BALL, 1, False); vis(BALL, 427, False); vis(BALL, 428, True); vis(LEAF, 428, False)
+for f_, s_ in ((414, 1.0), (427, 0.30)):
     LEAF.scale = (s_, s_, s_); LEAF.keyframe_insert('scale', frame=f_)       # the sheet balls up inside the closing fist
 # the ball rides the fist (calibrated inside the curled fingers)
 fs(432); wr, d, n, a = hand_frame_world(SOL, "R"); ball_c = Wh(SOL, "wrist.R").lerp(Wh(SOL, "finger3-1.R"), 1.05) + n * 0.035
@@ -218,7 +218,7 @@ fs(440); sh = Wh(SOL, "upperarm01.R")
 HS_.key_hand("R", 462, sh + fw1 * 0.38 - lf1 * 0.30 + Vector((0, 0, -0.42)), fw1 * 0.5 + Vector((0, 0, -1)) - lf1 * 0.4, -lf1, pole=sh - lf1 * 0.5 + Vector((0, 0, -0.3)))
 apply_pose(SOL, "R", "power_fist", 458); apply_pose(SOL, "R", "open_alarm", 466)
 fs(464); Mrel = W(SOL, "wrist.R") @ REL["ball"]
-BAKE_BALL = (BALL, SOL, "wrist.R", REL["ball"], 432, 464)
+BAKE_BALL = (BALL, SOL, "wrist.R", REL["ball"], 428, 464)
 land = Mrel.translation + fw1 * 0.55 - lf1 * 0.45; land.z = 0.035
 for i, f in enumerate(range(465, 487, 3)):
     u = (f - 465) / 21.0
@@ -305,7 +305,7 @@ ball_hand(HS_, SOL, "R", 1318, STRIKE, fw5, Vector((0, 0, -1)), REL["S_R_ball"],
 fs(1290); knee_hand(1290, "L")
 fs(1318); knee_hand(1318, "L")
 # crack: the whole nut hides, the two halves fall apart, white flesh up, a splash of water
-fs(1318); Mstrike = COCO.matrix_world.copy()
+fs(1318); Mstrike = W(SOL, "wrist.R") @ REL["S_R_ball"]; log('coconut at strike', tuple(round(x, 3) for x in Mstrike.translation), 'rock top', round(top, 3))
 vis(COCO, 1318, True); vis(COCO, 1319, False)
 for h_, sg in ((CA, 1), (CB, -1)):
     vis(h_, 1, False); vis(h_, 1318, False); vis(h_, 1319, True)
@@ -370,8 +370,8 @@ stand(HS_, SC_, 1742, S6, Y6, flex=-6)
 for f in range(1740, 1969, 38):
     dz_ = -0.20 if 1780 <= f <= 1860 else 0.0          # he slides down the trunk, pressed flat, then back up (feet stay planted)
     stand(HS_, SC_, f, S6 + Vector((0.01 * math.sin(f / 23), 0, 0)), Y6 + 6 * math.sin(f / 41), flex=-6 + 1.5 * math.sin(f / 17), dz=dz_)
-for f in (1712, 1728, 1742) + tuple(range(1760, 1969, 20)):
-    for s in "LR": hang_hand(SC_, s, f, bend=0.15, out=0.06, swing=-0.08, pose="flat_palm" if f > 1742 else "relaxed")
+for f in (1712, 1720, 1728, 1735, 1742) + tuple(range(1760, 1969, 20)):
+    for s in "LR": hang_hand(SC_, s, f, bend=0.15, out=0.0 if f <= 1742 else 0.06, swing=0.05 if f <= 1742 else -0.08, pose="flat_palm" if f > 1742 else "relaxed")
 for f, t in ((1600, (8, 12, 26)), (1650, (14, 2, 26)), (1720, (2, -6, 14)), (1745, (-10, -4, 16)), (1770, (8, -6, 18)), (1795, (-6, -8, 12)), (1820, (10, -5, 20)), (1850, (-8, -6, 18)), (1880, (4, -8, 24)), (1920, (2, -8, 30)), (1968, (0, -6, 30))):
     head_to(SC_, f, t)
 face(SOL, 1600, brow=0.9, jaw=0.4); face(SOL, 1720, brow=-0.3, squint=0.7, jaw=0.1); face(SOL, 1860, brow=-0.8, squint=0.8); face(SOL, 1968, brow=-0.6, squint=0.6)
@@ -454,14 +454,15 @@ owner_switch(RIFLE, 2420, SOL, "wrist.L", log=log)
 hang_hand(SC_, "R", 2420, bend=0.25)
 def carry(f, rig, ctrl, H, s, rel, grip_local, yaw, fwd=0.30, drop=0.36, side=0.12):
     """the rifle carried upright in front of the hip (forearm forward, thumb up, muzzle up)"""
-    fs(f); sh = Wh(rig, "upperarm01." + s); fw = yaw_dir(yaw); lf = lat_of(yaw); sg = 1 if s == "L" else -1
+    fs(f); sh = Wh(rig, "upperarm01." + s); sg = 1 if s == "L" else -1
+    lf = Wh(rig, "upperleg01.L") - Wh(rig, "upperleg01.R"); lf.z = 0; lf.normalize(); fw = lf.cross(Vector((0, 0, 1))).normalized()
     P = sh + Vector((0, 0, -drop)) + fw * fwd - lf * sg * 0.02 + lf * sg * (side - 0.12)
     return rod_hand(H, rig, s, f, P, -lf * sg, rel, grip_local, pole=sh + lf * sg * 0.35 + Vector((0, 0, -0.35)) - fw * 0.2, it=4)
 stand(HS_, SC_, 2445, SG, 120.0, flex=6)
 WALKS = [(2455, (SG.x, SG.y)), (2510, (0.9, 3.6)), (2575, (1.25, 1.0))]
 ps_, ysf = path_walk(HS_, SC_, WALKS, 2455, 2575, end_yaw=90.0, stride=0.55, lean=8, arms=False)
-for f in list(range(2430, 2576, 10)):
-    carry(f, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, ysf(f) if f >= 2455 else 150.0)
+for f in list(range(2425, 2460, 5)) + list(range(2460, 2576, 10)):
+    carry(f, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, 0.0, fwd=0.30 if f >= 2445 else 0.36)
     hang_hand(SC_, "R", f, swing=0.06 * math.sin(f / 9), bend=0.2)
 for f, t in ((2440, (2.45, 1.0, 1.55)), (2500, (2.45, 1.0, 1.55)), (2570, (2.45, 1.0, 1.55))): head_to(SC_, f, t)
 face(SOL, 2450, brow=0.7, squint=0.0, jaw=0.2); face(SOL, 2560, brow=0.8, jaw=0.15)
@@ -470,7 +471,7 @@ face(SOL, 2450, brow=0.7, squint=0.0, jaw=0.2); face(SOL, 2560, brow=0.8, jaw=0.
 S10 = Vector((1.25, 1.0, 0)); Y10 = 90.0; Y10C = -90.0
 for f in range(2600, 2919, 30):
     stand(HS_, SC_, f, S10, Y10 + 4 * math.sin(f / 19), flex=-1 + 2.0 * math.sin(f / 21), stance=0.08)
-    carry(f, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, Y10)
+    carry(f, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, Y10, fwd=0.06, side=0.24)       # at his side, out of the commander's way
     hang_hand(SC_, "R", f, bend=0.08, out=-0.01)
 for f in range(2560, 2919, 30):
     stand(HC_, CC_, f, C9, Y10C + 6 * math.sin(f / 37), flex=2 + (6 if 2640 <= f <= 2860 else 0) + 1.5 * math.sin(f / 25))
@@ -582,7 +583,7 @@ for f in (1, 600):
     fs(f); DROP.rotation_euler = (0, 0, 0 if nose_sign(DROP, 0) > 0 else math.pi); DROP.keyframe_insert("rotation_euler", frame=f)
 vis(DROP, 1, True); vis(DROP, 620, False)
 # check which way the fighter/jet models point (nose = +Y after fly's track) is solved in stage C if needed
-fly(FTR, [(1490, (-150, 30, 22)), (1555, (-40, 10, 17)), (1585, (0, 4, 15)), (1615, (40, -4, 17)), (1660, (100, -20, 30)), (1760, (130, -10, 70)),
+fly(FTR, [(1490, (-150, 30, 22)), (1555, (-40, -4, 14)), (1585, (-2, -8, 12)), (1615, (38, -14, 14)), (1660, (100, -20, 30)), (1760, (130, -10, 70)),
           (1880, (40, -25, 34)), (1915, (12, -10, 32)), (1969, (5, 60, 90)), (2050, (-30, 260, 172))], bank=[0.2, 0.3, 0.1, 0.4, 0.6, 0.9, 0.8, 0.6, 0.3, 0.1])
 vis(FTR, 1, False); vis(FTR, 1489, False); vis(FTR, 1490, True); vis(FTR, 2046, True); vis(FTR, 2047, False)
 fly(JET, [(2047, (-34, 268, 173)), (2100, (-60, 330, 160)), (2168, (-40, 300, 110)), (2210, (10, 120, 50)), (2240, (20, 20, 30)), (2290, (60, -120, 45))],
