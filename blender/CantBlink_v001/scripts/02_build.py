@@ -211,14 +211,67 @@ def warm_skin(objs, col=(0.95, 0.6, 0.45), k=0.22):
                 if n.type == 'GROUP' and 'colorMixIn' in n.inputs:
                     n.inputs['colorMixIn'].default_value = (*col, 1); n.inputs['colorMixInStrength'].default_value = k
 
+def strand_hair(objs, part):
+    """Hair cards: fine strand bands along the card UV, anisotropic sheen, darker roots -> less 'helmet'."""
+    for o in objs:
+        if part not in o.name or o.type != 'MESH': continue
+        for sl in o.material_slots:
+            m = sl.material
+            if not m: continue
+            nt = m.node_tree
+            pr = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED']
+            if not pr: continue
+            pr = pr[0]; bc = pr.inputs['Base Color']
+            uv = nt.nodes.new('ShaderNodeUVMap')
+            wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'
+            wv.inputs['Scale'].default_value = 90; wv.inputs['Distortion'].default_value = 3; wv.inputs['Detail'].default_value = 3
+            nt.links.new(uv.outputs['UV'], wv.inputs['Vector'])
+            rp = nt.nodes.new('ShaderNodeValToRGB')
+            rp.color_ramp.elements[0].color = (0.55, 0.55, 0.55, 1); rp.color_ramp.elements[1].color = (1.15, 1.15, 1.15, 1)
+            nt.links.new(wv.outputs['Fac'], rp.inputs['Fac'])
+            mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+            if bc.is_linked: nt.links.new(bc.links[0].from_socket, mx.inputs[6])
+            else: mx.inputs[6].default_value = bc.default_value[:]
+            nt.links.new(rp.outputs['Color'], mx.inputs[7]); nt.links.new(mx.outputs[2], bc)
+            bmp = nt.nodes.new('ShaderNodeBump'); bmp.inputs['Strength'].default_value = 0.5
+            nt.links.new(wv.outputs['Fac'], bmp.inputs['Height'])
+            if not pr.inputs['Normal'].is_linked: nt.links.new(bmp.outputs['Normal'], pr.inputs['Normal'])
+            tg = nt.nodes.new('ShaderNodeTangent'); tg.direction_type = 'UV_MAP'
+            if 'Specular Tangent' in pr.inputs: nt.links.new(tg.outputs['Tangent'], pr.inputs['Specular Tangent'])
+            if 'Anisotropic' in pr.inputs: pr.inputs['Anisotropic'].default_value = 0.8
+            if not pr.inputs['Roughness'].is_linked: pr.inputs['Roughness'].default_value = 0.35
+            pr.inputs['Coat Weight'].default_value = 0.0
+
 def make_girl(name, age, top, hair_col=(1.0, 0.86, 0.66), clothes=('female_casualsuit01',), loc=(0, 0, 0), rotz=0):
     rig, objs = C.build(name, age=age, hair='long01', clothes=clothes, skin='young_caucasian_female', brows='eyebrow010')
     C.eye_fix(objs); warm_skin(objs)
     tint(objs, 'long01', hair_col)
+    strand_hair(objs, 'long01')
     for c in clothes: tint(objs, c, top, rough=0.7, mult=False, fabric=True)
     rig.location = loc; rig.rotation_euler = (0, 0, R_(rotz))
     for o in objs:
         if o.type == 'MESH': o.data.materials and None
+    return rig, objs
+
+def gloves(objs, col=(0.25, 0.55, 0.95)):
+    body = [o for o in objs if o.name.endswith('.body')][0]
+    gm = mat(body.name + '_Glove', col, 0.3, coat=0.4)
+    body.data.materials.append(gm); gi = len(body.data.materials) - 1
+    names = {g.index: g.name for g in body.vertex_groups}
+    handv = set()
+    for v in body.data.vertices:
+        w = sum(g.weight for g in v.groups if any(k in names.get(g.group, '') for k in ('finger', 'wrist', 'metacarpal')))
+        if w > 0.5: handv.add(v.index)
+    for pg in body.data.polygons:
+        if all(i in handv for i in pg.vertices): pg.material_index = gi
+
+def make_adult(name, gender, top, hair, hair_col, skin, loc, rotz, clothes, age=0.5, race=None):
+    rig, objs = C.build(name, age=age, gender=gender, hair=hair, clothes=clothes, skin=skin, race=race,
+                        brows='eyebrow001' if gender > 0.5 else 'eyebrow010', height=0.55)
+    C.eye_fix(objs); warm_skin(objs, k=0.12)
+    tint(objs, hair, hair_col); strand_hair(objs, hair)
+    tint(objs, clothes[0], top, rough=0.7, mult=False, fabric=True)
+    rig.location = loc; rig.rotation_euler = (0, 0, R_(rotz))
     return rig, objs
 
 def make_kid(name, age, gender, top, hair, hair_col, skin, race, loc, rotz, clothes):
@@ -266,33 +319,61 @@ def add_cutaway(rig, objs, side='L'):
             nt.links.new(mx.outputs[0], outn.inputs['Surface'])
             if o is not body:
                 tr = nt.nodes.new('ShaderNodeBsdfTransparent'); nt.links.new(tr.outputs[0], mx.inputs[2]); continue
-            # muscle shader
+            # muscle shader: fine fibres (orbicularis around the eye, frontalis vertical above), tarsal plate on the lid,
+            # a shadowed wall and a cut skin/fat lip at the window edge so the window reads as a recess with depth
             p = nt.nodes.new('ShaderNodeBsdfPrincipled')
             t2 = nt.nodes.new('ShaderNodeTexCoord'); t2.object = TR
+            nzv = nt.nodes.new('ShaderNodeTexNoise'); nzv.inputs['Scale'].default_value = 900; nzv.inputs['Detail'].default_value = 4
+            nt.links.new(t2.outputs['Object'], nzv.inputs['Vector'])
             w1 = nt.nodes.new('ShaderNodeTexWave'); w1.wave_type = 'RINGS'; w1.rings_direction = 'Y'
-            w1.inputs['Scale'].default_value = 70; w1.inputs['Distortion'].default_value = 1.5; w1.inputs['Detail'].default_value = 3
+            w1.inputs['Scale'].default_value = 420; w1.inputs['Distortion'].default_value = 6; w1.inputs['Detail'].default_value = 4; w1.inputs['Detail Scale'].default_value = 3
             w2 = nt.nodes.new('ShaderNodeTexWave'); w2.wave_type = 'BANDS'; w2.bands_direction = 'X'
-            w2.inputs['Scale'].default_value = 130; w2.inputs['Distortion'].default_value = 1.5; w2.inputs['Detail'].default_value = 3
+            w2.inputs['Scale'].default_value = 520; w2.inputs['Distortion'].default_value = 6; w2.inputs['Detail'].default_value = 4; w2.inputs['Detail Scale'].default_value = 3
             for w in (w1, w2): nt.links.new(t2.outputs['Object'], w.inputs['Vector'])
             sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(t2.outputs['Object'], sep.inputs[0])
             zr = nt.nodes.new('ShaderNodeMapRange'); zr.inputs['From Min'].default_value = 0.012; zr.inputs['From Max'].default_value = 0.017
             nt.links.new(sep.outputs['Z'], zr.inputs['Value'])
             mixf = nt.nodes.new('ShaderNodeMix'); mixf.data_type = 'FLOAT'
             nt.links.new(zr.outputs[0], mixf.inputs[0]); nt.links.new(w1.outputs['Fac'], mixf.inputs[2]); nt.links.new(w2.outputs['Fac'], mixf.inputs[3])
+            fib = nt.nodes.new('ShaderNodeMath'); fib.operation = 'MULTIPLY_ADD'; fib.inputs[1].default_value = 0.8
+            nt.links.new(mixf.outputs[0], fib.inputs[0]); nt.links.new(nzv.outputs['Fac'], fib.inputs[2])
             ramp = nt.nodes.new('ShaderNodeValToRGB')
-            ramp.color_ramp.elements[0].color = (0.38, 0.01, 0.03, 1); ramp.color_ramp.elements[1].color = (0.9, 0.18, 0.22, 1)
-            nt.links.new(mixf.outputs[0], ramp.inputs['Fac'])
-            # cut rim: yellow-orange fat ring then peach skin edge
-            rim = nt.nodes.new('ShaderNodeMapRange'); rim.inputs['From Min'].default_value = 0.86; rim.inputs['From Max'].default_value = 0.93
-            nt.links.new(ln.outputs['Value'], rim.inputs['Value'])
+            ramp.color_ramp.elements[0].position = 0.35; ramp.color_ramp.elements[1].position = 1.2
+            ramp.color_ramp.elements[0].color = (0.42, 0.03, 0.05, 1); ramp.color_ramp.elements[1].color = (0.85, 0.22, 0.24, 1)
+            nt.links.new(fib.outputs[0], ramp.inputs['Fac'])
+            # tarsal plate: the upper-lid region (vertex group of the lid bone) is a firm, glossy cream plate
+            at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'orbicularis03.' + side
+            tp = nt.nodes.new('ShaderNodeMapRange'); tp.inputs['From Min'].default_value = 0.45; tp.inputs['From Max'].default_value = 0.6
+            nt.links.new(at.outputs['Fac'], tp.inputs['Value'])
+            cpl = nt.nodes.new('ShaderNodeMix'); cpl.data_type = 'RGBA'; cpl.inputs[7].default_value = (0.98, 0.86, 0.72, 1)
+            nt.links.new(tp.outputs[0], cpl.inputs[0]); nt.links.new(ramp.outputs['Color'], cpl.inputs[6])
+            # wall shadow just inside the edge (stronger at the top: light comes from above)
+            wsh = nt.nodes.new('ShaderNodeMapRange'); wsh.inputs['From Min'].default_value = 0.72; wsh.inputs['From Max'].default_value = 0.9
+            wsh.inputs['To Min'].default_value = 1.0; wsh.inputs['To Max'].default_value = 0.35
+            nt.links.new(ln.outputs['Value'], wsh.inputs['Value'])
+            dk = nt.nodes.new('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.blend_type = 'MULTIPLY'; dk.inputs[0].default_value = 1.0
+            cv = nt.nodes.new('ShaderNodeCombineColor'); nt.links.new(wsh.outputs[0], cv.inputs[0]); nt.links.new(wsh.outputs[0], cv.inputs[1]); nt.links.new(wsh.outputs[0], cv.inputs[2])
+            nt.links.new(cpl.outputs[2], dk.inputs[6]); nt.links.new(cv.outputs[0], dk.inputs[7])
+            # cut lip: lumpy yellow fat, then a thin pale skin edge at the very rim
+            fat = nt.nodes.new('ShaderNodeMapRange'); fat.inputs['From Min'].default_value = 0.9; fat.inputs['From Max'].default_value = 0.93
+            nt.links.new(ln.outputs['Value'], fat.inputs['Value'])
+            fz = nt.nodes.new('ShaderNodeTexVoronoi'); fz.inputs['Scale'].default_value = 1200; nt.links.new(t2.outputs['Object'], fz.inputs['Vector'])
+            fc = nt.nodes.new('ShaderNodeMix'); fc.data_type = 'RGBA'; fc.inputs[6].default_value = (1.0, 0.75, 0.25, 1); fc.inputs[7].default_value = (0.95, 0.6, 0.15, 1)
+            nt.links.new(fz.outputs['Distance'], fc.inputs[0])
             cm = nt.nodes.new('ShaderNodeMix'); cm.data_type = 'RGBA'
-            cm.inputs[7].default_value = (1.0, 0.72, 0.25, 1)
-            nt.links.new(rim.outputs[0], cm.inputs[0]); nt.links.new(ramp.outputs['Color'], cm.inputs[6])
-            nt.links.new(cm.outputs[2], p.inputs['Base Color'])
-            bm_ = nt.nodes.new('ShaderNodeBump'); bm_.inputs['Strength'].default_value = 0.4; bm_.inputs['Distance'].default_value = 0.0004
-            nt.links.new(mixf.outputs[0], bm_.inputs['Height']); nt.links.new(bm_.outputs['Normal'], p.inputs['Normal'])
-            p.inputs['Roughness'].default_value = 0.45; p.inputs['Coat Weight'].default_value = 0.15
-            p.inputs['Subsurface Weight'].default_value = 0.15
+            nt.links.new(fat.outputs[0], cm.inputs[0]); nt.links.new(dk.outputs[2], cm.inputs[6]); nt.links.new(fc.outputs[2], cm.inputs[7])
+            skn = nt.nodes.new('ShaderNodeMapRange'); skn.inputs['From Min'].default_value = 0.965; skn.inputs['From Max'].default_value = 0.98
+            nt.links.new(ln.outputs['Value'], skn.inputs['Value'])
+            cm2 = nt.nodes.new('ShaderNodeMix'); cm2.data_type = 'RGBA'; cm2.inputs[7].default_value = (1.0, 0.86, 0.8, 1)
+            nt.links.new(skn.outputs[0], cm2.inputs[0]); nt.links.new(cm.outputs[2], cm2.inputs[6])
+            nt.links.new(cm2.outputs[2], p.inputs['Base Color'])
+            # relief: fibres + a bevelled lip (height rises toward the rim)
+            hh = nt.nodes.new('ShaderNodeMath'); hh.operation = 'MULTIPLY_ADD'; hh.inputs[1].default_value = 0.25
+            nt.links.new(fib.outputs[0], hh.inputs[0]); nt.links.new(fat.outputs[0], hh.inputs[2])
+            bm_ = nt.nodes.new('ShaderNodeBump'); bm_.inputs['Strength'].default_value = 0.9; bm_.inputs['Distance'].default_value = 0.0006
+            nt.links.new(hh.outputs[0], bm_.inputs['Height']); nt.links.new(bm_.outputs['Normal'], p.inputs['Normal'])
+            p.inputs['Roughness'].default_value = 0.38; p.inputs['Coat Weight'].default_value = 0.35; p.inputs['Coat Roughness'].default_value = 0.2
+            p.inputs['Subsurface Weight'].default_value = 0.25; p.inputs['Subsurface Radius'].default_value = (0.002, 0.0008, 0.0005)
             gl = nt.nodes.new('ShaderNodeValue'); gl.name = 'FrontGlow'; gl.outputs[0].default_value = 0.0
             gm = nt.nodes.new('ShaderNodeMath'); gm.operation = 'MULTIPLY'
             nt.links.new(zr.outputs[0], gm.inputs[0]); nt.links.new(gl.outputs[0], gm.inputs[1])
@@ -368,11 +449,12 @@ def add_sling(rig, cut, side='L', depth=-0.0004):
     cu = bpy.data.curves.new(rig.name + '_SlingC', 'CURVE'); cu.dimensions = '3D'
     sp = cu.splines.new('NURBS'); sp.points.add(len(pts) - 1); sp.order_u = 3; sp.use_cyclic_u = False; sp.use_endpoint_u = True
     for i, (p, b) in enumerate(pts): sp.points[i].co = (*p, 1)
-    cu.bevel_depth = 0.00045; cu.bevel_resolution = 2; cu.resolution_u = 16
+    cu.bevel_depth = 0.0004; cu.bevel_resolution = 4; cu.resolution_u = 24
     so = bpy.data.objects.new(rig.name + '_Sling', cu); sc.collection.objects.link(so)
     m = bpy.data.materials.new(rig.name + '_SlingM'); m.use_nodes = True; p_ = m.node_tree.nodes['Principled BSDF']
     p_.inputs['Base Color'].default_value = (0.05, 0.9, 0.1, 1)
-    p_.inputs['Emission Color'].default_value = (0.05, 1.0, 0.12, 1); p_.inputs['Emission Strength'].default_value = 2.2
+    p_.inputs['Emission Color'].default_value = (0.05, 1.0, 0.12, 1); p_.inputs['Emission Strength'].default_value = 0.25
+    p_.inputs['Roughness'].default_value = 0.2; p_.inputs['Coat Weight'].default_value = 0.8
     # only visible inside the cutaway window (it lies under the skin)
     snt = m.node_tree; tcs = snt.nodes.new('ShaderNodeTexCoord'); tcs.object = cut['mask']
     lns = snt.nodes.new('ShaderNodeVectorMath'); lns.operation = 'LENGTH'; snt.links.new(tcs.outputs['Object'], lns.inputs[0])
@@ -587,6 +669,9 @@ g13, o13 = make_girl('Mia13', 0.26, (0.05, 0.55, 0.6), clothes=('female_casualsu
 g19, o19 = make_girl('Mia19', 0.38, (0.95, 0.7, 0.1), clothes=('female_casualsuit02',), loc=(X4, -0.06, 0))
 k1, ok1 = make_kid('KidA', 0.27, 1.0, (0.1, 0.6, 0.15), 'short02', (0.12, 0.07, 0.04), 'young_african_male', {'african': 0.9, 'caucasian': 0.1, 'asian': 0.0}, (X3 + 1.0, 0.3, 0), -62, ('male_casualsuit02',))
 k2, ok2 = make_kid('KidB', 0.26, 0.0, (0.08, 0.2, 0.8), 'bob01', (0.1, 0.06, 0.03), 'young_asian_female', {'asian': 0.9, 'caucasian': 0.1, 'african': 0.0}, (X3 + 1.35, 0.4, 0), -40, ('female_casualsuit01',))
+mom, omom = make_adult('Mom', 0.0, (0.1, 0.18, 0.5), 'bob02', (0.25, 0.14, 0.07), 'middleage_caucasian_female', (0.3, 0.3, 0), -22, ('female_elegantsuit01',))
+surg, osurg = make_adult('Surgeon', 1.0, (0.1, 0.45, 0.55), 'short02', (0.1, 0.06, 0.03), 'middleage_african_male', (X2 + 0.5, 0.55, 0), -90, ('male_worksuit01',), race={'african': 0.8, 'caucasian': 0.2, 'asian': 0.0})
+gloves(osurg)
 k3, ok3 = make_kid('KidC', 0.28, 1.0, (0.8, 0.08, 0.12), 'short04', (0.5, 0.3, 0.12), 'young_caucasian_male', None, (X3 + 1.7, 0.25, 0), -50, ('male_casualsuit04',))
 
 # OR girl lies on her back on the table: head toward +y, face up
@@ -602,8 +687,29 @@ gB.location.z += 0.905 - back_z
 bpy.context.view_layer.update()
 
 # ---------------------------------------------------------------- base poses
-for rig in (gA, gB, k1, k2, k3):
+for rig in (gA, gB, k1, k2, k3, mom):
     relax_arms(rig, 1)
+# surgeon: scrubbed-in pose (forearms up, gloved hands in front of the chest, touching nothing)
+for s_, sg_ in (('L', 1), ('R', -1)):
+    aim(surg, 'upperarm01.' + s_, 1, (sg_ * 0.2, -0.3, -0.93)); aim(surg, 'lowerarm01.' + s_, 1, (-sg_ * 0.25, -0.6, 0.76))
+    apply_pose(surg, s_, 'relaxed', 1)
+Rig(surg).key_rot('spine03', 1, [('X', 12)]); Rig(surg).key_rot('neck01', 1, [('X', 18)])
+# surgical cap on the head bone
+sc.frame_set(1); bpy.context.view_layer.update()
+hb_ = surg.pose.bones['head']; htop = surg.matrix_world @ hb_.tail
+cap = obj('S2_SurgeonCap', bpy.ops.mesh.primitive_uv_sphere_add, loc=(0, 0, 0), radius=1, m=mat('CapM', (0.1, 0.45, 0.55), 0.7, noise=(200, 0.1, 0.2)), segments=32, ring_count=16)
+for v in cap.data.vertices:
+    if v.co.z < -0.15: v.co.z = -0.15
+cap.data.polygons.foreach_set('use_smooth', [True] * len(cap.data.polygons))
+hair_s = [o for o in osurg if 'short02' in o.name][0]
+dgc_ = bpy.context.evaluated_depsgraph_get(); hme_ = hair_s.evaluated_get(dgc_).to_mesh()
+hp_ = [hair_s.matrix_world @ v.co for v in hme_.vertices]
+cc_ = sum(hp_, Vector()) / len(hp_)
+ext = Vector([max(v[i] for v in hp_) - min(v[i] for v in hp_) for i in range(3)])
+cap.matrix_world = Matrix.Translation(cc_ + Vector((0, 0, ext.z * 0.12))) @ Matrix.Diagonal((ext.x * 0.56, ext.y * 0.56, ext.z * 0.62, 1))
+mw_ = cap.matrix_world.copy(); cap.parent = surg; cap.parent_type = 'BONE'; cap.parent_bone = 'head'
+bpy.context.view_layer.update(); cap.matrix_world = mw_
+hair_s.hide_render = True; hair_s.hide_viewport = True
 relax_arms(g13, 1, bend=30, fwd=10)
 for s_, sg_ in (('L', 1), ('R', -1)):
     aim(gB, 'upperarm01.' + s_, 1, (sg_ * 0.18, 0.06, -1.0)); aim(gB, 'lowerarm01.' + s_, 1, (sg_ * 0.08, -0.12, -1.0))
@@ -714,13 +820,13 @@ for i, f in enumerate(range(20, b2 - 20, 44)):
     brow(gA, f, 0.0); lids(gA, f, DROOP)
     brow(gA, f + 14, 4.0); lids(gA, f + 14, DROOP - 0.07)
     lids(gA, f + 22, DROOP + 0.02)
-cut_open(cutA, 1, 1e-4); cut_open(cutA, b1 + 100, 1e-4); cut_open(cutA, b1 + 170, 0.022); cut_open(cutA, b2 - 10, 0.022); cut_open(cutA, b2 + 30, 1e-4)
+cut_open(cutA, 1, 1e-4); cut_open(cutA, b1 + 100, 1e-4); cut_open(cutA, b1 + 150, 0.024); cut_open(cutA, b1 + 240, 0.024); cut_open(cutA, b1 + 275, 1e-4)
 def vis(o, frames):
     for f, on in frames:
         o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
-vis(slingA, ((1, False), (b5 - 1, True), (b7 + 101, False)))
-vis(slingB, ((1, False), (b4 + 108, True), (b5 + 11, False)))
-for f, on in ((1, False), (b1 + 165, True), (b2 + 2, False)):
+vis(slingA, ((1, False), (b5 - 1, True), (b5 + 180, False)))
+vis(slingB, ((1, False), (b4 + 168, True), (b5 + 11, False)))
+for f, on in ((1, False), (b1 + 150, True), (b1 + 262, False)):
     for o in (cutA['slot'], cutA['outline']):
         o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
 ol_m = cutA['outline'].data.materials[0]
@@ -734,7 +840,7 @@ for f in (b2 + 15, b2 + 50, b2 + 85):
     brow(gA, f, 0); brow(gA, f + 8, -1.5); brow(gA, f + 16, 0)
 # beats 5-7: sling demo
 lids(gA, b5 - 1, DROOP); brow(gA, b5 - 1, 0)
-cut_open(cutA, b5 - 1, 0.031); cut_open(cutA, b5 + 60, 0.035); cut_open(cutA, b7 + 60, 0.035); cut_open(cutA, b7 + 100, 1e-4)
+cut_open(cutA, b5 - 1, 0.031); cut_open(cutA, b5 + 60, 0.035); cut_open(cutA, b5 + 150, 0.035); cut_open(cutA, b5 + 185, 1e-4)
 head_turn(gA, b5 - 1, 0, 0, 0)
 def brow_blink(rig, f, up=7.0, hold=20, ramp=14, mat_=None):
     brow(rig, f, 0); lids(rig, f, DROOP)
@@ -748,47 +854,55 @@ def brow_blink(rig, f, up=7.0, hold=20, ramp=14, mat_=None):
 brow(gA, b5 + 40, 0); lids(gA, b5 + 40, DROOP)
 brow(gA, b5 + 110, 8); lids(gA, b5 + 110, -0.18)
 node_key(cutA['shellmat'], 'FrontGlow', b5 + 40, 0); node_key(cutA['shellmat'], 'FrontGlow', b5 + 110, 3.0)
-brow(gA, b6 - 10, 8); lids(gA, b6 - 10, -0.18); node_key(cutA['shellmat'], 'FrontGlow', b6 - 10, 3.0)
 # beat 6: relax -> lid closes; repeat once faster
-brow(gA, b6 + 70, 0); lids(gA, b6 + 70, 1.0); node_key(cutA['shellmat'], 'FrontGlow', b6 + 70, 0)
-brow(gA, b6 + 110, 0); lids(gA, b6 + 110, 0.9)
-brow_blink(gA, b6 + 130, hold=18, ramp=16, mat_=cutA['shellmat'])
+brow(gA, b5 + 150, 8); lids(gA, b5 + 150, -0.18)
+brow(gA, b5 + 190, 0); lids(gA, b5 + 190, 1.0); node_key(cutA['shellmat'], 'FrontGlow', b5 + 190, 0)
+brow(gA, b5 + 215, 0); lids(gA, b5 + 215, DROOP)
+for f_ in (b5 + 235, b6 + 30, b6 + 100, b6 + 170):
+    brow_blink(gA, f_, up=7, hold=14, ramp=12)
+head_turn(gA, b5 + 230, 0, 0, 0); head_turn(gA, b6 + 20, 14, 2, -3); head_turn(gA, b6 + 140, 18, 4, -4); head_turn(gA, b6 + 230, 4, 0, 0)
 lids(gA, b7 + 10, DROOP); brow(gA, b7 + 10, 0)
 lids(gA, b3 - 40, DROOP); lids(gA, b3 - 22, 1.0); lids(gA, b5 - 2, 1.0)
 # beat 7: brow-blinks then a smile
 for f in (b7 + 40, b7 + 120, b7 + 190):
     brow_blink(gA, f, up=6, hold=10, ramp=12)
 lids(gA, b7 + 240, 0.25); brow(gA, b7 + 240, 4)
-mouth(gA, 1, -0.7, 0); mouth(gA, b3, -0.7, 0); mouth(gA, b5 - 1, -0.2, 0); mouth(gA, b7 + 190, -0.1, 0); mouth(gA, b7 + 250, 1.6, 1.2)
+mouth(gA, 1, -0.7, 0); mouth(gA, b3, -0.7, 0); mouth(gA, b5 - 1, -0.2, 0); mouth(gA, b5 + 230, -0.2, 0); mouth(gA, b6 + 60, 0.5, 0.3); mouth(gA, b6 + 200, 0.9, 0.6); mouth(gA, b7 + 190, 1.0, 0.6); mouth(gA, b7 + 250, 1.7, 1.4)
 head_turn(gA, b7 + 200, 0, 0, 0); head_turn(gA, b7 + 280, 4, 3, 3)
 
 # opening shock image: a tear wells on the lower lid and rolls down her cheek
-tearm = mat('Tear', (0.8, 0.9, 1.0), 0.02)
-_tn = tearm.node_tree; _tp = _tn.nodes['Principled BSDF']; _tp.inputs['Alpha'].default_value = 1.0
-_tr = _tn.nodes.new('ShaderNodeBsdfTransparent'); _gl = _tn.nodes.new('ShaderNodeBsdfGlossy'); _gl.inputs['Roughness'].default_value = 0.02
-_fr = _tn.nodes.new('ShaderNodeFresnel'); _fr.inputs['IOR'].default_value = 1.8
-_mx = _tn.nodes.new('ShaderNodeMixShader'); _tn.links.new(_fr.outputs[0], _mx.inputs[0]); _tn.links.new(_tr.outputs[0], _mx.inputs[1]); _tn.links.new(_gl.outputs[0], _mx.inputs[2])
-_em = _tn.nodes.new('ShaderNodeEmission'); _em.inputs['Color'].default_value = (0.85, 0.93, 1.0, 1); _em.inputs['Strength'].default_value = 0.25
-_ad = _tn.nodes.new('ShaderNodeAddShader'); _tn.links.new(_mx.outputs[0], _ad.inputs[0]); _tn.links.new(_em.outputs[0], _ad.inputs[1])
-_tn.links.new(_ad.outputs[0], _tn.nodes['Material Output'].inputs['Surface'])
-tearm.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value = 1.33
+tearm = mat('Tear', (0.6, 0.68, 0.78), 0.02, coat=1.0, alpha=0.4)
+tearm.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 1.0
 tear = obj('S1_Tear', bpy.ops.mesh.primitive_uv_sphere_add, loc=(0, 0, 0), radius=1, m=tearm, segments=24, ring_count=12)
 tear.data.polygons.foreach_set('use_smooth', [True] * len(tear.data.polygons))
 sc.frame_set(1); bpy.context.view_layer.update()
 elA = gA.data.bones['eye.L'].head_local; bodyA = [o for o in oA if o.name.endswith('.body')][0]
 path_ = []
-for i, (dx, dz) in enumerate([(-0.004, -0.0085), (-0.0045, -0.011), (-0.005, -0.015), (-0.0058, -0.021), (-0.0068, -0.028), (-0.008, -0.036)]):
-    p_ = surface_point(bodyA, elA.x + dx, elA.z + dz, elA.y, -0.0016, gA)
+for i, (dx, dz) in enumerate([(-0.003, -0.0105), (-0.0033, -0.0118), (-0.0038, -0.013), (-0.0045, -0.0165), (-0.0052, -0.020), (-0.006, -0.024)]):
+    p_ = surface_point(bodyA, elA.x + dx, elA.z + dz, elA.y, -0.0011, gA)
     path_.append(p_ or (gA.matrix_world @ (elA + Vector((dx, -0.012, dz)))))
 hb = gA.pose.bones['head']
 tear.parent = gA; tear.parent_type = 'BONE'; tear.parent_bone = 'head'
-fr_ = [1, 40, 110, 170, 230, 300]
-sz_ = [0.0016, 0.0022, 0.0022, 0.0021, 0.002, 0.0019]
-for f_, p_, z_ in zip(fr_, path_, sz_):
+fr_ = [1, 12, 30, 60, 105, 165]
+sz_ = [0.0016, 0.0026, 0.0027, 0.0026, 0.0025, 0.0024]
+tear.rotation_mode = 'QUATERNION'
+def _interp(keys, f):
+    if f <= keys[0][0]: return keys[0][1]
+    for (f0, v0), (f1, v1) in zip(keys, keys[1:]):
+        if f0 <= f <= f1: return v0 + (v1 - v0) * ((f - f0) / (f1 - f0))
+    return keys[-1][1]
+for f_ in list(range(1, 166, 6)) + [165]:
     sc.frame_set(f_); bpy.context.view_layer.update()
-    tear.matrix_world = Matrix.Translation(p_) @ Matrix.Diagonal((z_, z_ * 0.8, z_ * 1.25, 1))
-    tear.keyframe_insert('location', frame=f_); tear.keyframe_insert('scale', frame=f_)
-vis(tear, ((1, True), (b1 + 230, False)))
+    dg_ = bpy.context.evaluated_depsgraph_get(); be_ = bodyA.evaluated_get(dg_); inv_ = bodyA.matrix_world.inverted()
+    tgt = _interp(list(zip(fr_, path_)), f_)
+    ok_, loc_, nrm_, _i = be_.ray_cast(inv_ @ (tgt + Vector((0, -0.05, 0))), (inv_.to_3x3() @ Vector((0, 1, 0))).normalized())
+    if not ok_: ok_, loc_, nrm_, _i = be_.closest_point_on_mesh(inv_ @ tgt)
+    n_ = (bodyA.matrix_world.to_3x3() @ nrm_).normalized(); w_ = bodyA.matrix_world @ loc_
+    z_ = _interp(list(zip(fr_, sz_)), f_)
+    q_ = n_.to_track_quat('Z', 'Y')
+    tear.matrix_world = Matrix.Translation(w_ + n_ * z_ * 0.5) @ q_.to_matrix().to_4x4() @ Matrix.Diagonal((z_, z_ * 1.3, z_ * 0.55, 1))
+    tear.keyframe_insert('location', frame=f_); tear.keyframe_insert('rotation_quaternion', frame=f_); tear.keyframe_insert('scale', frame=f_)
+vis(tear, ((1, True), (170, False)))
 
 # --- Mia B (OR, asleep): breathing, ECG, lamp burst, sling threading
 lids(gB, 1, 1.0); brow(gB, 1, 0)
@@ -799,9 +913,9 @@ for f, v in ((1, 0.6), (b3 + 112, 0.6), (b3 + 118, 7), (b3 + 136, 4)):
     es.default_value = v; es.keyframe_insert('default_value', frame=f)
 for f, v in ((1, 0), (b3 + 112, 0), (b3 + 118, 600), (b3 + 150, 450)):
     or_spot.data.energy = v; or_spot.data.keyframe_insert('energy', frame=f)
-cut_open(cutB, 1, 1e-4); cut_open(cutB, b4 + 20, 1e-4); cut_open(cutB, b4 + 90, 0.031); cut_open(cutB, b5 + 10, 0.031)
+cut_open(cutB, 1, 1e-4); cut_open(cutB, b4 + 120, 1e-4); cut_open(cutB, b4 + 170, 0.031); cut_open(cutB, b5 + 10, 0.031)
 slingB.data.bevel_factor_mapping_end = 'SPLINE'
-sc.frame_set(b4 + 110); bpy.context.view_layer.update()
+sc.frame_set(b4 + 175); bpy.context.view_layer.update()
 bd = slingB.data.bevel_depth; slingB.data.bevel_depth = 0.0; bpy.context.view_layer.update()
 dg_ = bpy.context.evaluated_depsgraph_get(); cm_ = slingB.evaluated_get(dg_).to_mesh()
 line = [slingB.matrix_world @ v.co for v in cm_.vertices]
@@ -817,7 +931,7 @@ def along(u):
     return line[-1], (line[-1] - line[-2]).normalized()
 needlem = mat('NeedleGlow', (0.6, 1, 0.6), 0.3, emit=(0.4, 1, 0.4), estr=12)
 needle = obj('S2_ThreadSpark', bpy.ops.mesh.primitive_uv_sphere_add, loc=(0, 0, 0), radius=0.0011, m=needlem)
-T0, T1 = b4 + 110, b5 - 60
+T0, T1 = b4 + 170, b5 - 50
 NEEDLE = {}
 for f in range(T0, T1 + 1, 3):
     u = (f - T0) / (T1 - T0); u = u * u * (3 - 2 * u) * 0.7 + u * 0.3
@@ -830,9 +944,20 @@ slingB.data.bevel_factor_end = 0.002; slingB.data.keyframe_insert('bevel_factor_
 for f, h in ((1, True), (T0 - 2, False), (T1 + 4, True)):
     needle.hide_render = h; needle.keyframe_insert('hide_render', frame=f); needle.hide_viewport = h; needle.keyframe_insert('hide_viewport', frame=f)
 for o in (cutB['slot'], cutB['outline']):
-    for f, on in ((1, False), (b4 + 82, True), (b5 - 60, False)):
+    for f, on in ((1, False), (b4 + 150, True), (b5 - 50, False)):
         o.hide_render = not on; o.keyframe_insert('hide_render', frame=f); o.hide_viewport = not on; o.keyframe_insert('hide_viewport', frame=f)
 node_key(cutB['shellmat'], 'FrontGlow', b5 - 70, 0); node_key(cutB['shellmat'], 'FrontGlow', b5 - 50, 4); node_key(cutB['shellmat'], 'FrontGlow', b5 - 20, 1.5)
+
+# mom: watches Mia, a smile builds, small nods
+breathe(mom, 1, b8, amp=1.0, period=190, phase=0.5)
+head_turn(mom, 1, -18, 14, 0); head_turn(mom, b6, -18, 14, 0)
+for k_, f_ in enumerate(range(b6 + 40, b7 + 200, 50)):
+    head_turn(mom, f_, -16 + 2 * (k_ % 2), 18 - 6 * (k_ % 2), 2)
+mouth(mom, 1, 0.0, 0); mouth(mom, b6 + 20, 0.2, 0); mouth(mom, b6 + 150, 1.3, 1.0); mouth(mom, b7 + 200, 1.6, 2.0)
+brow(mom, b6 + 20, 0); brow(mom, b6 + 120, 4); brow(mom, b7 + 100, 2)
+# surgeon: breathes, leans in a little, looks at her face
+breathe(surg, 1, b5, amp=0.8, period=220)
+head_turn(surg, b3, 0, 0, 0); head_turn(surg, b3 + 200, 6, 6, 0); head_turn(surg, b4 + 100, 2, 10, 0)
 
 # --- corridor: Mia13 at her locker, classmates point and whisper
 lids(g13, 1, 0.3); brow(g13, 1, 0)
@@ -937,6 +1062,7 @@ def eyeAt(rig, f, s='L'):
 def irisKey(rig, f, dist=0.03, lens=60, s='L'):
     e, d = eyeAt(rig, f, s); return (f, e + d * dist, e, lens)
 eA_L13 = eyeP(g13, 'L'); eA_L19 = eyeP(g19, 'L')
+fM = faceP(mom); TW = (fA * 0.55 + fM * 0.45)
 V = Vector
 # segments: list of keys (frame, cam_pos, target, lens)
 SEG = []
@@ -956,11 +1082,11 @@ lampc = lampc0
 SEG.append([
     irisKey(gB, b3, 0.06),
     irisKey(gB, b3 + 8, 0.11),
-    (b3 + 45, eB + V((0.04, -0.06, 0.22)), fB, 45),
-    (b3 + 110, V((X2 + 0.55, fB.y - 1.2, 1.55)), V((X2, fB.y + 0.05, 1.5)), 24),
-    (b3 + 200, V((X2 + 0.35, fB.y - 0.95, 1.6)), V((X2, fB.y + 0.05, 1.35)), 26),
-    (b4 - 40, fB + V((0.25, -0.45, 0.35)), fB, 50),
-    (b4 + 60, eB + V((0.05, -0.09, 0.15)), eB + V((0, 0, 0.004)), 60),
+    (b3 + 45, eB + V((-0.02, -0.12, 0.24)), fB, 45),
+    (b3 + 110, V((X2 - 0.75, fB.y - 0.55, 1.4)), V((X2 + 0.2, fB.y - 0.15, 1.3)), 26),
+    (b3 + 200, V((X2 - 0.6, fB.y - 0.2, 1.35)), V((X2 + 0.25, fB.y - 0.2, 1.3)), 28),
+    (b4 - 40, fB + V((-0.3, -0.25, 0.3)), fB, 45),
+    (b4 + 120, eB + V((0.02, -0.1, 0.15)), eB + V((0, 0, 0.004)), 60),
 ] + [(f, (NEEDLE[f] + eB) / 2 + V((0.03 * math.cos(k * 0.9), -0.05, 0.085)), (NEEDLE[f] + eB) / 2, 60) for k, f in enumerate(sorted(NEEDLE)[::12])] + [
     (b5 - 8, eB + V((-0.01, -0.03, 0.075)), eB + V((0, 0.006, 0.02)), 60),
     (b5 - 1, eB + V((0.0, -0.02, 0.05)), eB + V((0, 0.010, 0.02)), 60),
@@ -969,12 +1095,11 @@ SEG.append([
 SEG.append([
     (b5, eA + V((0.0, -0.075, 0.02)), eA + V((0, 0, 0.01)), 60),
     (b5 + 60, eA + V((0.03, -0.09, 0.014)), eA + V((0, 0, 0.008)), 60),
-    (b5 + 140, fA + V((0.07, -0.26, 0.03)), fA + V((0.012, 0, 0.012)), 50),
-    (b6 + 20, fA + V((-0.05, -0.28, 0.02)), fA + V((0.008, 0, 0.01)), 50),
-    (b6 + 95, fA + V((-0.03, -0.24, 0.0)), fA + V((0.012, 0, 0.008)), 50),
-    (b6 + 150, eA + V((0.0, -0.11, -0.01)), eA + V((0, 0, 0.006)), 60),
-    (b6 + 220, eA + V((0.05, -0.10, 0.01)), eA + V((0, 0, 0.006)), 60),
-    (b7, eA + V((-0.05, -0.12, 0.01)), eA + V((0, 0, 0.006)), 55),
+    (b5 + 140, fA + V((0.05, -0.24, 0.03)), fA + V((0.012, 0, 0.012)), 50),
+    (b5 + 230, fA + V((-0.06, -0.30, 0.02)), fA, 50),
+    (b6 + 50, TW + V((-0.3, -1.05, 0.0)), TW, 35),
+    (b6 + 160, TW + V((0.25, -1.0, -0.05)), TW, 35),
+    (b7, fA + V((0.06, -0.34, 0.0)), fA, 50),
     (b7 + 120, fA + V((-0.08, -0.32, 0.01)), fA, 50),
     (b7 + 260, fA + V((0.04, -0.30, 0.0)), fA, 50),
     irisKey(gA, b8 - 14, 0.10),
@@ -999,6 +1124,7 @@ SEG.append([
     (b9 + 280, e19 + V((0.55, -1.0, 0.12)), e19 + V((0, -0.2, -0.12)), 35),
     (END, e19 + V((-0.12, -0.75, 0.08)), e19 + V((0, 0, -0.04)), 45),
 ])
+seg_up = {id(SEG[1]): Vector((0, 0.75, 0.66)).normalized()}
 foc = []
 for seg in SEG:
     xs = [k[0] for k in seg]
@@ -1007,7 +1133,16 @@ for seg in SEG:
     fl_ = pchip([(k[0], k[3]) for k in seg])
     for f in range(xs[0], xs[-1] + 1):
         p = V([g(f) for g in fp_]); tg = V([g(f) for g in ft_])
-        cam.location = p; cam.rotation_euler = (tg - p).to_track_quat('-Z', 'Y').to_euler()
+        cam.location = p
+        upv = Vector((0, 0, 1))
+        if id(seg) in seg_up:
+            yv = seg_up[id(seg)]
+            w_ = 1.0 - smooth((f - b3) / 50.0) + smooth((f - (b4 + 60)) / 60.0)
+            upv = upv.lerp(yv, max(0.0, min(1.0, w_))).normalized()
+        fw = (tg - p).normalized(); rt = fw.cross(upv)
+        if rt.length < 1e-4: rt = fw.cross(Vector((0, 1, 0)))
+        rt.normalize(); uu = rt.cross(fw)
+        cam.rotation_euler = Matrix((rt, uu, -fw)).transposed().to_euler()
         cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
         camd.lens = fl_(f); camd.keyframe_insert('lens', frame=f)
         u = (tg - p).length
