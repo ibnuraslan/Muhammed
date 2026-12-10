@@ -89,15 +89,15 @@ TB2 = TB + 1.15                                          # hard brake ends
 TC = T["B5c_slow"] - T["B5_drivers"]               # creep -> stop
 TS = TC + 1.3
 def prof2(t):
-    if t < TB: return 11.0
-    if t < TB2: return 11.0 + (3.2 - 11.0) * smooth((t - TB) / (TB2 - TB))
+    if t < TB: return 13.0
+    if t < TB2: return 13.0 + (3.2 - 13.0) * smooth((t - TB) / (TB2 - TB))
     if t < TC: return 3.2
     if t < TS: return 3.2 * (1 - smooth((t - TC) / (TS - TC)))
     return 0.0
 F2_STOP = F2_IN + round(TS * FPS) + 2
 EYE2_STOP = E_B.y - 1.6
 ys2 = integrate(lambda t: prof2(t - (F2_IN - 1) / FPS), EYE2_STOP, F2_IN, F2_STOP)
-F2_GO = FT("B6c_seat", 0.15)
+F2_GO = FT("B6b_disappears", 3.2)
 def prof3(t):   # pulls away gently over the flat paint
     return 3.6 * smooth(t / 1.4)
 y = EYE2_STOP

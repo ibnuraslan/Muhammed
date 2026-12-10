@@ -76,10 +76,11 @@ def lock2(f):
     over the hood to the design eye"""
     M = car_matrix(CAR2, CAR2B, f, with_pitch=False)
     head = Vector(sc["EYE2_L"]) + Vector((0, 0.0, -0.03))
-    k = [(FT("B5b_think", -0.4), Vector((-1.40, 0.70, 1.20)), head, 40.0),
+    k = [(F(28.60), Vector((-1.40, 0.70, 1.20)), head, 40.0),
          (FT("B5c_slow", 0.0), Vector((-1.30, 0.40, 1.22)), head, 40.0),
-         (FT("B5c_slow", 1.2), Vector((-1.25, 1.10, 1.30)), Vector((-0.30, 0.0, 1.05)), 32.0),
-         (FT("B6_barrier", 0.0), Vector((-1.05, 2.20, 1.42)), Vector((0.0, 6.0, 0.6)), 24.0),
+         (FT("B5c_slow", 1.2), Vector((-1.55, 1.30, 1.35)), Vector((-0.30, 0.2, 1.05)), 32.0),
+         (FT("B6_barrier", 0.0), Vector((-1.50, 3.00, 1.55)), Vector((0.0, 8.0, 0.4)), 24.0),
+         (FT("B6_barrier", 0.6), Vector((-0.70, 2.10, 1.35)), Vector((-0.3, 10.0, 0.1)), 20.0),
          (FT("B6_barrier", 1.1), Vector((-0.37, EYE_LOCK_Y, 1.20)), Vector((-0.37 + (0.5 - DRIVER_X), EYE_LOCK_Y + 9.0, 0.05)), 18.0)]
     if f <= k[0][0]: p, t, L = k[0][1], k[0][2], k[0][3]
     elif f >= k[-1][0]: p, t, L = k[-1][1], k[-1][2], k[-1][3]
@@ -127,7 +128,8 @@ FREE = [
     (F(4.00), *w1cam(F(4.00), 3.6, 2.0, 30), 24.0),
     (F(5.00), *w1cam(F(5.00), 2.6, 1.6, 15), 28.0),
     (F(5.90), *w1cam(F(5.90), 2.4, 1.5, -5), 30.0),
-    (F(6.80), *w2cam(F(6.80), 2.7, 1.45, 10), 28.0),
+    (F(6.35), Vector((-0.9, -0.4, 2.7)), Vector((0.6, -2.8, 0.0)), 24.0),
+    (F(6.90), *w2cam(F(6.90), 2.7, 1.45, 10), 28.0),
     (F(7.60), *w2roll(F(7.60)), 26.0),
     (F(8.22), *w2cam(F(8.22), 3.2, 1.7, 15), 24.0),
     (F(9.30), Vector((-0.20, -3.00, 6.50)), Vector((0.0, -2.2, 0.0)), 24.0),
@@ -137,16 +139,17 @@ FREE = [
     (F(15.60), Vector((1.25, -14.2, 3.0)), Vector((0.5, -1.0, 0.0)), 20.0),
     (F(17.20), Vector((1.38, -12.0, 1.45)), Vector((0.5, -0.5, 0.05)), 18.5),
     (F(18.60), Vector(E_B), Vector((0.5, 0.0, 0.05)), 18.0),
-    (F(21.00), E_B + Vector((0, 0.25, 0)), Vector((0.5, 0.0, 0.08)), 18.5),
-    (F(23.80), E_B + Vector((0, 0.55, 0.0)), Vector((0.5, 0.0, 0.10)), 19.5),
-    (F(24.60), Vector((0.55, -9.2, 1.30)), Vector((-1.5, -8.0, 0.9)), 21.0),
-    (F(25.30), Vector((0.10, -12.6, 1.35)), Vector((1.2, -40.0, 0.9)), 22.0),
-    (F(27.20), Vector((0.10, -16.5, 1.30)), Vector((1.4, -30.0, 1.0)), 24.0),
+    (F(21.00), E_B + Vector((0, 0.10, 0)), Vector((0.5, 0.0, -0.05)), 26.0),
+    (F(23.60), E_B + Vector((0, 0.25, 0.0)), Vector((0.5, 0.0, -0.05)), 34.0),
+    (F(25.00), E_B + Vector((-0.10, -1.2, 0.02)), Vector((0.5, 0.0, 0.0)), 30.0),
+    (F(26.50), Vector((0.90, -18.0, 1.25)), Vector((0.6, 0.0, 0.2)), 24.0),
+    (F(27.70), Vector((0.10, -27.0, 1.30)), Vector((0.8, -5.0, 0.6)), 22.0),
 ]
 # after the hood view the camera slides right, off the design axis; then a low side view while the car drives over
 FREE2 = [
     (FT("B6_barrier", 1.1), None, None, 18.0),
-    (FT("B6b_disappears", 0.2), E_B + Vector((0.4, 0.15, 0.05)), Vector((0.5, 0.0, 0.05)), 18.5),
+    (FT("B6_barrier", 3.6), E_B + Vector((0.0, 0.05, 0.0)), Vector((0.5, 0.0, -0.05)), 28.0),
+    (FT("B6b_disappears", 0.4), E_B + Vector((0.5, 0.15, 0.05)), Vector((0.5, 0.0, 0.0)), 24.0),
     (FT("B6b_disappears", 2.4), Vector((4.0, -8.0, 1.45)), Vector((0.6, -0.8, 0.0)), 20.0),
     (FT("B6c_seat", 0.0), Vector((5.6, -6.6, 1.50)), Vector((0.8, -0.6, 0.1)), 20.5),
     (FT("B6c_seat", 1.4), Vector((4.3, -4.6, 0.75)), Vector((2.4, -2.2, 0.30)), 24.0),
@@ -158,7 +161,7 @@ def spline(keys):
     return lambda f: (Vector((fx[0](f), fx[1](f), fx[2](f))), Vector((fx[3](f), fx[4](f), fx[5](f))), fl(f))
 free1 = spline(FREE)
 
-f_l2_in0, f_l2_in1 = F(27.25), FT("B5b_think", -0.4)
+f_l2_in0, f_l2_in1 = F(27.85), F(28.60)
 f_l2_out = FT("B6_barrier", 1.1)
 pE, tE, lE = lock2(f_l2_out)
 FREE2[0] = (f_l2_out, pE, tE, lE)
@@ -226,7 +229,7 @@ for f in range(1, FRAME_END + 1):
     pp, pq = p, q
 print("CAM max speed m/frame", round(mx[0], 3), "at", mx[1], "max turn deg/frame", round(mxa[0], 2), "at", mxa[1])
 # paint colours from lib_xwalk (kept in sync without rebuilding the set)
-_PAINT = {"top": (0.86, 0.86, 0.84), "front": (0.40, 0.41, 0.43), "side": (0.045, 0.046, 0.05), "shadow": (0.006, 0.006, 0.007)}
+_PAINT = {"top": (0.86, 0.86, 0.84), "front": (0.035, 0.036, 0.04), "side": (0.012, 0.012, 0.014), "shadow": (0.004, 0.004, 0.005)}
 for m in bpy.data.materials:
     if m.name.startswith("Paint_"):
         k = m.name.split("_")[1]
