@@ -264,14 +264,21 @@ def man_hold_shoulders(f, man, gbase):
         apply_pose(OB["Old"], s_, "relaxed", f)
 def fit_hug(f, base, man, fd, sw, gap=0.025):
     """key the hug, then slide the gorilla so its torso front sits `gap` from the man's clothes (no interpenetration)"""
-    gm_ = OB["Silverback.mesh"]; tor = {gm_.vertex_groups[n].index for n in ("spine", "chest", "hips")}
+    gm_ = OB["Silverback.mesh"]; tor = {vg.index for vg in gm_.vertex_groups if not vg.name.split(".")[0] in ("uparm", "forearm", "hand", "clav") and not vg.name.startswith("fur")}
     bk = man_back_points(f, man)
     for it in range(3):
         hug(SB, f, base, man, face_dir=fd, sway=sw, back=bk); sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
         eg = gm_.evaluated_get(dg); ev_ = [eg.matrix_world @ v.co for v in eg.data.vertices if any(g.group in tor and g.weight > 0.5 for g in gm_.data.vertices[v.index].groups)]
-        sm = OB["Old.male_casualsuit01"].evaluated_get(dg); mv = [sm.matrix_world @ v.co for v in sm.data.vertices]
-        gfront = min(p.y for p in ev_ if 1.15 < p.z < 1.45 and abs(p.x - man.x) < 0.2)
-        mfront = max(p.y for p in mv if 1.15 < p.z < 1.45 and abs(p.x - man.x) < 0.12)
+        ob_ = OB["Old.body"]
+        for m_ in ob_.modifiers:
+            if m_.type in ("MASK", "SUBSURF"): m_.show_viewport = False
+        dg = bpy.context.evaluated_depsgraph_get(); keep = {vg.index for vg in ob_.vertex_groups if vg.name.startswith(("spine", "neck", "head", "breast", "pelvis", "jaw", "special", "oris", "levator", "orbicularis", "eye"))}
+        eb_ = ob_.evaluated_get(dg)
+        mv = [eb_.matrix_world @ eb_.data.vertices[v.index].co for v in ob_.data.vertices if any(g.group in keep and g.weight > 0.5 for g in v.groups)]
+        gfront = min(p.y for p in ev_ if 0.9 < p.z < 1.75 and abs(p.x - man.x) < 0.22)
+        mfront = max(p.y for p in mv if 0.9 < p.z < 1.75 and abs(p.x - man.x) < 0.14) + 0.03   # + shirt thickness
+        for m_ in ob_.modifiers:
+            if m_.type in ("MASK", "SUBSURF"): m_.show_viewport = True
         base = base + V((0, (mfront + gap) - gfront, 0))
         print("FIT", f, it, round(gfront, 3), round(mfront, 3), "-> base", tuple(round(x, 3) for x in base))
     hug(SB, f, base, man, face_dir=fd, sway=sw, back=bk)
