@@ -544,8 +544,9 @@ NBF = light("NeighbourFill", 'AREA', (-6.2, 2.6, 2.2), 60, (1.0, 0.88, 0.75), si
 ENDF = light("EndFaceFill", 'AREA', (-2.6, 11.0, 2.2), 0, (1.0, 0.9, 0.8), size=1.2, target=(-2.0, 12.85, 1.55))
 for f_, e_ in ((1, 0), (B[7][0], 0), (B[7][0] + 20, 45)): ENDF.data.energy = e_; ENDF.data.keyframe_insert("energy", frame=f_)
 VB = O["VoidBackdrop"]; vis(VB, 1, False); vis(VB, 225, True); vis(VB, B[5][1] - 10, False)   # only while the camera is below ground
+VB.scale = (260.0, 200.0, 1.0)   # tall enough that an 18 mm upward ray never reaches sky
 VB2 = VB.copy(); VB2.name = "VoidBackdropSide"; VB.users_collection[0].objects.link(VB2)
-VB2.animation_data_clear(); VB2.location = (-40.0, -30.0, -10.0); VB2.rotation_euler = (math.radians(90), 0.0, math.radians(90)); VB2.scale = (30.0, 60.0, 1.0)
+VB2.animation_data_clear(); VB2.location = (-40.0, -45.0, -10.0); VB2.rotation_euler = (math.radians(90), 0.0, math.radians(90)); VB2.scale = (90.0, 200.0, 1.0)   # plane size 1: y -90..0, z -110..90
 vis(VB2, 1, False); vis(VB2, 284, True); vis(VB2, 332, False)   # covers the -x side of the void while the camera turns at the pipe exit
 # ================================================================== the one camera (framings per beat, PCHIP between them)
 b1, b2, b3, b4, b5, b6, b7 = (B[i] for i in range(1, 8))
@@ -562,7 +563,7 @@ ck(222, (0.0, 8.4, -1.12), (0.0, 8.72, -1.85), 18, 5.6, (0.0, 8.72, -1.75))
 ck(240, (0.0, 8.34, -1.42), (0.0, 7.2, -1.5), 18, 5.6)
 ck(262, (0.0, 7.10, -1.45), (0.0, 0.0, -1.45), 18, 5.6)
 ck(280, (0.0, 1.2, -1.45), (0.0, -4.0, -1.45), 18, 5.6)
-ck(289, (0.0, -0.45, -1.45), (-0.6, -4.0, -1.55), 18, 5.6)
+ck(289, (0.0, -0.45, -1.45), (-1.6, -4.0, -1.75), 18, 5.6)
 ck(295, (-0.15, -0.75, -1.48), (-3.2, -1.2, -1.7), 18, 5.6)
 ck(302, (-0.35, -1.05, -1.5), (-2.2, 0.3, -1.85), 20, 5.6)
 ck(318, (-0.7, -1.6, -1.5), (-1.0, 0.3, -1.9), 24, 5.6)
