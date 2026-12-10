@@ -87,7 +87,7 @@ fc = fill.constraints.new('TRACK_TO'); fc.target = tg; fc.track_axis = 'TRACK_NE
 fill.parent = cam; fill.location = (-1.2, 0.4, 0.3)
 # small catchlight beside the lens so every eye (human and gorilla) gets a specular highlight
 catch = bpy.data.objects.new("Catchlight", bpy.data.lights.new("Catchlight", 'AREA')); sc.collection.objects.link(catch)
-catch.data.energy = 6; catch.data.size = 0.25; catch.parent = cam; catch.location = (0.12, 0.1, 0.05)
+catch.data.energy = 2; catch.data.size = 0.25; catch.parent = cam; catch.location = (0.12, 0.1, 0.05)
 catch.visible_diffuse = False
 porch = bpy.data.objects.new("PorchKey", bpy.data.lights.new("PorchKey", 'AREA')); sc.collection.objects.link(porch)
 porch.data.size = 1.2; porch.data.color = (1.0, 0.82, 0.62); porch.location = (-4.2, -3.2, 1.6)

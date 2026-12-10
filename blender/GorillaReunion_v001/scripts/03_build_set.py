@@ -316,7 +316,7 @@ for ng in [g for g in bpy.data.node_groups if g.name.startswith("EnhancedEye")]:
     print("EYEFIX", ng.name)
 # gorilla eyes: deep brown iris, glossy wet coat (catchlight)
 em = bpy.data.objects["Silverback.eyes"].material_slots[0].material
-eb = em.node_tree.nodes["Principled BSDF"]; eb.inputs["Base Color"].default_value = (0.045, 0.018, 0.006, 1)
+eb = em.node_tree.nodes["Principled BSDF"]; eb.inputs["Base Color"].default_value = (0.018, 0.008, 0.003, 1); eb.inputs["Specular IOR Level"].default_value = 0.35
 eb.inputs["Roughness"].default_value = 0.2; eb.inputs["Coat Weight"].default_value = 1.0; eb.inputs["Coat Roughness"].default_value = 0.02
 # gorilla face/hands: stronger sculpt normal + fine wrinkle bump
 for nd in skin.node_tree.nodes:
