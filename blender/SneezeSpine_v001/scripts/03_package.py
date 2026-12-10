@@ -28,6 +28,10 @@ cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 sc.render.use_persistent_data = True
+# render budget: random-walk SSS on the maple leaves (seen through the bedroom window and in the park) doubled the frame time
+if "M_Leaf" in bpy.data.materials:
+    for n in bpy.data.materials["M_Leaf"].node_tree.nodes:
+        if n.type == 'BSDF_PRINCIPLED': n.inputs["Subsurface Weight"].default_value = 0.0
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 2; cy.texture_limit_render = '2048'
 first = {}
 for im in list(bpy.data.images):
