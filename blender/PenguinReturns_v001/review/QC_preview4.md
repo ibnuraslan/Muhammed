@@ -32,3 +32,20 @@ These are frame numbers in the blocking timeline (2.4 words/s). The review combi
    - frame-edge cuts at 101–106, 191–211, 1121–1146 and 1501–1556
 
 The logo reads in full on the cooler at 451–501 and is cut at 511–546.
+
+## Full-resolution frames (1080×1920, from the packed file with its own settings)
+- **Render times on a 4-core CPU:**
+
+  | Frame | Render time |
+  |---|---|
+  | 170 | 101 s |
+  | 330 | 108 s |
+  | 560 | 114 s |
+  | 800 | 100 s |
+  | 2480 | 82 s |
+
+  All are within the 120 s budget.
+- **Packing:** 0 libraries, 0 unpacked images, 0 drivers, 1 camera.
+- **Hands** (`review/hands_fullres_f170_330_560_800_2480.jpg`):
+  - clean at 330 (scrub in the foam), 560 (sardine pinch), 800 (release) and 2480 (hand on its head);
+  - **at 170 the penguin hovers above the perch rock** (its feet are off the surface). To fix.
