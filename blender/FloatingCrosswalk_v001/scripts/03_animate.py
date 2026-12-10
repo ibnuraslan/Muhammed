@@ -273,7 +273,7 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
     # where the frontier is at the start: u0 -> point on the axis
     p_front0 = pa + ax * (L * u0)
     foot0 = p_front0 - fw * (reach0 - amp) ; foot0 = foot0 + lf * side_off * 0
-    foot0 = p_front0 + ax * (reach0 - amp)
+    foot0 = p_front0 + ax * (reach0 - amp) + lf * side_off
     back = L * (1.0 - u0) + 0.10
     foot1 = foot0 + ax * back
     path = path_fn([(f0, foot0.to_2d()), (f1, foot1.to_2d())])
@@ -361,8 +361,8 @@ def straighten_and_walk(rig, roller, M_last, f_rel, foot, yaw, walk_pts, f_w0, f
 random.seed(15)
 F_P0 = FT("B1_open_brake", 3.0)
 fW1b = FT("B1b_dark_shapes", 2.6); fW2b = FT("B2_above", 0.1)
-foot1, yaw1, M1 = painter(W1, R1, TOP8, (0, 1, 0), 0.60, F_P0, fW1b, 0.75)
-foot2, yaw2, M2 = painter(W2, R2, FR3, (0, -1, 0), 0.55, F_P0, fW2b, 0.85, strokes_per_s=0.8)
+foot1, yaw1, M1 = painter(W1, R1, TOP8, (0, 1, 0), 0.60, F_P0, fW1b, 0.75, side_off=-0.28)
+foot2, yaw2, M2 = painter(W2, R2, FR3, (0, -1, 0), 0.55, F_P0, fW2b, 0.85, strokes_per_s=0.8, side_off=0.45)
 log("W1 foot", foot1, "yaw", round(yaw1, 1), "W2 foot", foot2, "yaw", round(yaw2, 1))
 W1_END = Vector((4.6, 3.2, 0.0))
 straighten_and_walk(W1, R1, M1, fW1b + 2, foot1, yaw1, [W1_END], FT("B2_above", -0.2), FT("B2_above", 2.2), 215.0)
