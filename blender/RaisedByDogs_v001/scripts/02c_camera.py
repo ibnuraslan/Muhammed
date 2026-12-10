@@ -84,9 +84,9 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (F_REL, (2.35, -3.0, 1.5), MIX(OBJ(MEAT), HEAD(-0.15, rig=R2), 0.5), 26),
     (F_LAND, (2.2, -1.8, 1.5), MIX(PT(LAND), HEAD(0.0), 0.4), 22),
     (F_LAND + 50, (1.3, -2.0, 1.2), MIX(PT((LAND.x + 0.3, LAND.y - 0.1, 0.3)), HEAD(0.0), 0.4), 24),
-    (WF(95), (1.65, -3.10, 0.78), MIX(HEAD(0.0), HEAD(-0.25, rig=R1), 0.5), 26),
-    (WF(97), (1.40, -3.00, 0.66), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.45), 27),
-    (T2 - 1, (1.30, -2.95, 0.62), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.45), 28),
+    (WF(95), (1.35, -1.60, 0.80), MIX(HEAD(0.0), HEAD(-0.25, rig=R1), 0.5), 28),
+    (WF(97), (1.15, -1.80, 0.62), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.5), 28),
+    (T2 - 1, (1.05, -1.90, 0.60), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.5), 30),
     # B8: the room: pull back to reveal, then a slow push-in on her face
     (T2, (RX + 0.05, -0.30, 1.10), HEAD(0.0), 32),
     (WF(103), (RX + 0.15, -0.60, 1.14), HEAD(-0.1), 40),
