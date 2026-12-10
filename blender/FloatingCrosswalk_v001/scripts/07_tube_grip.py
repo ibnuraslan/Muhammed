@@ -205,6 +205,7 @@ def place(rig, s, kind, obj, W0):
     return out
 K = 4
 PREV = {}
+PREV_ALL = {}
 def rim_frame_arm(rig, obj):
     c, n, R, tr = RIM[obj.name]; Mi = rig.matrix_world.inverted(); M = obj.matrix_world
     cw = Mi @ (M @ c); nw = (Mi.to_3x3() @ (M.to_3x3() @ n)).normalized()
@@ -213,7 +214,7 @@ def rim_frame_arm(rig, obj):
 
 # 3b. painter reach: where a held pole is beyond the arms, tilt the roller about its sleeve (which stays on the
 # ground) until both grip points are within reach; the tilt is smoothed over +-8 frames and keyed every frame
-SLEEVE_Y = 1.45; REACH = 0.86
+SLEEVE_Y = 1.45; REACH = 0.86; TILT_MAX = 25
 def roller_reach(rn, on):
     rig = O[rn]; obj = O[on]; PB = rig.pose.bones; Mw = rig.matrix_world
     DQ = {}
@@ -234,7 +235,7 @@ def roller_reach(rn, on):
             if worst is None: break
             m, G, sh = worst; Gt = G - (G - sh).normalized() * m
             q = (G - S).rotation_difference(Gt - S) @ q
-            if q.angle > math.radians(15): q = Quaternion(q.axis, math.radians(15)); break
+            if q.angle > math.radians(TILT_MAX): q = Quaternion(q.axis, math.radians(TILT_MAX)); break
         if q.angle > 1e-4: DQ[f] = q
     if not DQ: return 0, 0.0
     a, b = max(F0, min(DQ) - 10), min(F1, max(DQ) + 10); ident = Quaternion()
@@ -290,6 +291,16 @@ def main():
     for rn, kind, on in JOBS:
         if kind == "pole":
             n, mx = roller_reach(rn, on); print("TUBE", rn, on, "reach-tilted frames", n, "max tilt deg", round(mx, 1), flush=True)
+    # original IK targets just outside each held run, to ease in/out instead of snapping (read before any keying)
+    EASE = 12; EDGE = {}
+    for (rn, s), runs in RUNS.items():
+        for r0, r1 in runs:
+            for f in list(range(r0 - EASE, r0)) + list(range(r1 + 1, r1 + EASE + 1)):
+                if F0 <= f <= F1 and not any(a <= f <= b for a, b in runs): EDGE.setdefault((rn, s, r0, r1), {})[f] = None
+    for f in sorted({f for d in EDGE.values() for f in d}):
+        sc.frame_set(f)
+        for (rn, s, r0, r1), d in EDGE.items():
+            if f in d: d[f] = O[rn].pose.bones["IK_hand." + s].matrix.copy()
     # per frame: all hands of all rigs together (one depsgraph pass per iteration)
     worst = {}
     for f in range(F0, F1 + 1):
@@ -316,7 +327,7 @@ def main():
                     e += 0.5 * math.degrees(pv[1].to_quaternion().rotation_difference(Wd.to_quaternion()).angle)
                 if best[i] is None or e < best[i][0] - 0.5: best[i] = (e, Wd)
         todo = [(rig, s, best[i][1]) for i, (rig, s, C) in enumerate(todo)]
-        for rig, s, Wd in todo: rig.pose.bones["IK_hand." + s].matrix = Wd; PREV[(rig.name, s)] = (f, Wd)
+        for rig, s, Wd in todo: rig.pose.bones["IK_hand." + s].matrix = Wd; PREV[(rig.name, s)] = (f, Wd); PREV_ALL.setdefault((rig.name, s), {})[f] = Wd.copy()
         bpy.context.view_layer.update()
         for rig, s, Wd in todo:
             pi = rig.pose.bones["IK_hand." + s]; Wm = rig.pose.bones["wrist." + s].matrix
@@ -326,6 +337,15 @@ def main():
             pi.keyframe_insert("location", frame=f, group=pi.name); pi.keyframe_insert("rotation_quaternion", frame=f, group=pi.name)
         if f % 100 == 0: print("TUBE f", f, len(todo), flush=True)
     for k, v in worst.items(): print("TUBE residual", k, "worst (mm, deg, frame)", v)
+    for (rn, s, r0, r1), d in EDGE.items():               # ease: solved grip at the run edge -> original target
+        pi = O[rn].pose.bones["IK_hand." + s]
+        for f, Mo in d.items():
+            edge = r0 if f < r0 else r1
+            if (rn, s) not in PREV_ALL or edge not in PREV_ALL[(rn, s)]: continue
+            Ms = PREV_ALL[(rn, s)][edge]; w = abs(f - edge) / (EASE + 1); w = w * w * (3 - 2 * w)
+            loc = Ms.translation.lerp(Mo.translation, w); rot = Ms.to_quaternion().slerp(Mo.to_quaternion(), w)
+            M = rot.to_matrix().to_4x4(); M.translation = loc; pi.matrix = M
+            pi.keyframe_insert("location", frame=f, group=pi.name); pi.keyframe_insert("rotation_quaternion", frame=f, group=pi.name)
     # fingers: solved fist over every held run
     for (rn, s), runs in RUNS.items():
         if (rn, s) not in FIST: continue
