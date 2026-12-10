@@ -1,6 +1,6 @@
 """Last hand touch-ups from the final finger scan and the hand-to-hand check:
 - S17-S20 (f905-1410): the climbing man held both shins at the same height and his fingers met between the
-  toddler's legs; his left hand now holds 4 cm higher on the legs and his right 4 cm lower, each 6 mm further out to the side (same timing), so the fingertips of the two hands no longer touch behind the legs.
+  toddler's legs; his left hand now holds 7.5 cm higher (near the knee) and his right 7.5 cm lower (near the ankle), same timing, so the fingertips of the two hands never meet behind the legs.
 -  as the lady raises her right arm to point (S10, f552-566)
 her index finger passed through her own bob hair and collar. Her hand now travels 10 cm further in front
 of her face on the way up (same timing, 6-frame taper).
@@ -36,7 +36,7 @@ def shift(ch, side, f0, f1, d, taper=8):
         pb.location = loc + toL @ dd; pb.rotation_quaternion = q
         pb.keyframe_insert("location", frame=f, group=bn); pb.keyframe_insert("rotation_quaternion", frame=f, group=bn)
     print("[touchup] %s %s %d-%d shift %s" % (ch, side, f0, f1, d))
-shift("Man", "L", 905, 1410, (-0.006, 0, 0.04)); shift("Man", "R", 905, 1410, (0.006, 0, -0.04))
+shift("Man", "L", 905, 1410, (0, 0, 0.075)); shift("Man", "R", 905, 1410, (0, 0, -0.075))
 import math
 from mathutils import Quaternion
 def uncurl(ch, bones, f0, f1, deg, taper=8):
