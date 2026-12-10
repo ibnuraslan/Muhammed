@@ -1,14 +1,23 @@
 """SFX bed for BulletInBrain v001, fully synthesised (no samples, so no licence questions; CC0 by construction).
-python3 sfx_synth.py <out.wav> [end_frame=2550]
+python3 sfx_synth.py <out.wav> [end_frame=2550] [anchors.json]  (events are authored on the blocking timeline and warped to the VO)
 Every event is placed at its film frame (t = (frame-1)/60). Peaks normalised to -18 dBFS so the bed sits about
 12 dB under a voice mixed at about -6 dBFS. No music, no constant noise bed louder than -40 dBFS."""
 import sys, wave, numpy as np
 SR = 48000
 out = sys.argv[1]; END = int(sys.argv[2]) if len(sys.argv) > 2 else 2550
-N = int(END / 60 * SR) + SR // 2
-mix = np.zeros((N, 2), np.float32)
+import json
+AN = None
+if len(sys.argv) > 3:      # the VO retime: warp every event frame through the same anchors as the film
+    cfg = json.load(open(sys.argv[3])); AN = [(o, n if n is not None else 1 + round(t * 60)) for o, n, t in cfg["anchors"]]
+def warp(x):
+    if AN is None: return x
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
 rng = np.random.default_rng(11)
-def T(f): return (f - 1) / 60.0
+def T(f): return (warp(f) - 1) / 60.0
+N = int(warp(END) / 60 * SR) + SR // 2
+mix = np.zeros((N, 2), np.float32)
 def band(x, lo, hi):
     X = np.fft.rfft(x); fr = np.fft.rfftfreq(len(x), 1 / SR)
     X[(fr < lo) | (fr > hi)] = 0; return np.fft.irfft(X, len(x)).astype(np.float32)

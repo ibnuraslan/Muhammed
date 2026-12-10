@@ -4,12 +4,12 @@
 |---|---|
 | Resolution | 1080 × 1920, 100 % |
 | Frame rate | 60 fps |
-| Frame range | **1 – 2550** (42.5 s, placeholder timing at 2.4 words/s; will change when retimed to the client VO) |
-| Engine | Cycles (CPU), 16 samples adaptive (threshold 0.06, min 4), OpenImageDenoise |
+| Frame range | **1 – 1940** (32.3 s, retimed to the client VO C11_VO.mp3, 31.95 s) |
+| Engine | Cycles (CPU), 12 samples adaptive (threshold 0.08, min 4), DOF + motion blur, OpenImageDenoise |
 | Light paths | max 4, diffuse 2, glossy 2, transmission 4, transparent 8, caustics off |
 | Colour | AgX, look Punchy |
 | Persistent data | on; Simplify: subdivision 1, textures 2048 |
 | Output | `//render/BulletInBrain_v001_####.png` (PNG RGB) |
 | Camera | `CAM_Film` (the only camera, no markers) |
-| Logo | DA KRAS FILMS on the green supply crate in the tent, readable about f1150–1260 |
-| Audio | no VO strip yet (client VO not received) |
+| Logo | DA KRAS FILMS on the green supply crate in the tent, readable about f840–920 |
+| Audio | VO strip `BulletInBrain_v001_VO.mp3` at frame 1 (packed); the SFX bed is delivered separately as review/sfx_mix.wav |
