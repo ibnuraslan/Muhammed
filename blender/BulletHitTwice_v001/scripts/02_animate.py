@@ -164,7 +164,7 @@ for i, o in enumerate(CHIPS):
     dv = (BN_ + PERP * random.uniform(-0.8, 0.8) + UP * random.uniform(-0.3, 0.9)).normalized() * random.uniform(0.6, 1.6)
     ballistic(o, E["IMPACT"], E["IMPACT"] + 80, BARK + BN_ * 0.01, dv, Vector((random.random(), random.random(), random.random())).normalized(), 9.0, g=2.0)
 SMK = sorted([o for o in O if o.name.startswith("Smoke") and not o.name.startswith("SmokeW")], key=lambda o: o.name)
-for i in range(2):
+for i in range(0):
     o = [x for x in O if x.name.startswith("SmokeW")][3 + i]
     vis(o, 1, False); vis(o, E["IMPACT"], True); vis(o, E["IMPACT"] + 70, False)
     for f, k, d in ((E["IMPACT"], 0.002, 0.0), (E["IMPACT"] + 20, 0.012, 0.10), (E["IMPACT"] + 69, 0.002, 0.22)):

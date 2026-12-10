@@ -31,12 +31,24 @@ SEG = [
     (160, lambda: orbit(86, r=0.28), lambda: bp(160), 34),
     (194, lambda: chase(194, back=0.18, lat=0.12), lambda: bp(194) + LINE * 0.03, 30),
     # b2: trailing the bullet to the bark, impact, push into the hole, the cross-section swings into view
-    (240, lambda: chase(240), lambda: bp(240) + LINE * 0.03, 28),
-    (300, lambda: chase(300), lambda: bp(300) + LINE * 0.03, 28),
+    (205, lambda: chase(205), lambda: bp(205) + LINE * 0.03, 28),
+    (215, lambda: chase(215), lambda: bp(215) + LINE * 0.03, 28),
+    (225, lambda: chase(225), lambda: bp(225) + LINE * 0.03, 28),
+    (235, lambda: chase(235), lambda: bp(235) + LINE * 0.03, 28),
+    (245, lambda: chase(245), lambda: bp(245) + LINE * 0.03, 28),
+    (255, lambda: chase(255), lambda: bp(255) + LINE * 0.03, 28),
+    (265, lambda: chase(265), lambda: bp(265) + LINE * 0.03, 28),
+    (275, lambda: chase(275), lambda: bp(275) + LINE * 0.03, 28),
+    (285, lambda: chase(285), lambda: bp(285) + LINE * 0.03, 28),
+    (295, lambda: chase(295), lambda: bp(295) + LINE * 0.03, 28),
+    (305, lambda: chase(305), lambda: bp(305) + LINE * 0.03, 28),
+    (315, lambda: chase(315), lambda: bp(315) + LINE * 0.03, 28),
+    (325, lambda: chase(325), lambda: bp(325) + LINE * 0.03, 28),
+    (335, lambda: chase(335), lambda: bp(335) + LINE * 0.03, 28),
     (350, lambda: BARK + BN_ * 0.55 + PERP * 0.12 + UP * 0.04, lambda: bp(350).lerp(BARK, 0.5), 30),
     (E["IMPACT"], lambda: BARK + BN_ * 0.30 + PERP * 0.07 + UP * 0.03, lambda: BARK, 34),
-    (415, lambda: BARK + BN_ * 0.30 + PERP * 0.03, lambda: BARK, 34),
-    (E["CUT_ON"], lambda: BARK + BN_ * 0.24 - PERP * 0.04, lambda: LODGE, 34),
+    (415, lambda: BARK + BN_ * 0.45 + PERP * 0.04, lambda: BARK, 34),
+    (E["CUT_ON"], lambda: BARK + BN_ * 0.38 - PERP * 0.05, lambda: LODGE, 34),
     (470, lambda: LODGE - PERP * 0.26 + BN_ * 0.10 + UP * 0.03, lambda: LODGE - LINE * 0.03, 32),
     (519, lambda: LODGE - PERP * 0.34 + BN_ * 0.14 + UP * 0.05, lambda: LODGE - LINE * 0.05, 32),
     # b3: pull back and whip to him (the cut band leaves frame before it closes), he looks back, walks away
@@ -46,7 +58,7 @@ SEG = [
     (650, lambda: root_w(650) - W_DIR * 1.2 - PERP * 1.7 + UP * 0.8, lambda: hd(650), 30),
     (719, lambda: root_w(719) - W_DIR * 3.0 - PERP * 1.4 + UP * 2.2, lambda: hd(719), 26),
     # b4: crane up into the time-lapse orbit round the oak; down to him as he comes back
-    (750, lambda: root_w(719) - W_DIR * 3.4 - PERP * 1.0 + UP * 3.2, lambda: P(0, 0, 2.6), 24),
+    (750, lambda: root_w(719) - W_DIR * 3.4 - PERP * 1.0 + UP * 4.4, lambda: P(0, 0, 3.0), 24),
     (790, lambda: tl_pos(ang_of(root_w(719) - W_DIR * 3.0) + 10, r=9.0, z=3.0), lambda: P(0, 0, 3.0), 24),
     (850, lambda: tl_pos(a_axe + 180, r=10.5), lambda: P(0, 0, 3.4), 24),
     (930, lambda: tl_pos(a_axe + 180 + 110, r=10.0), lambda: P(0, 0, 3.0), 24),
@@ -59,7 +71,7 @@ SEG = [
     (1190, lambda: AX_STAND - HD2 * 0.55 + SIDEX * 1.15 + UP * 0.95, lambda: hd(1190).lerp(G1, 0.45), 26),
     (1240, lambda: AX_BACK - HD2 * 1.1 + SIDEX * 0.9 + UP * 1.15, lambda: hd(1240), 24),
     # b6: low past the crates (the logo), up to the bundle, the match, the fuse
-    (1262, lambda: AX_BACK + LOGO_N * 1.8 + UP * 2.2, lambda: LOGO, 26),
+    (1262, lambda: AX_BACK + LOGO_N * 2.6 + SIDEX * 1.2 + UP * 2.4, lambda: LOGO, 26),
     (1285, lambda: LOGO + LOGO_N * 1.55 + UP * 0.10 - LINE * 0.15, lambda: LOGO + UP * 0.02, 30),
     (1370, lambda: LOGO + LOGO_N * 1.35 + UP * 0.16 + LINE * 0.15, lambda: LOGO + UP * 0.03, 30),
     (1386, lambda: LOGO + LOGO_N * 2.2 + UP * 1.4, lambda: DP, 28),
@@ -82,6 +94,7 @@ SEG = [
     # b8: chasing it at his face (nothing passes through him); the brief's smash to black before contact
     (1900, lambda: bp(1900) - BDIR * 0.30 + BSIDE * 0.12 + UP * 0.03, lambda: bp(1900) + BDIR * 0.30, 24),
     (1990, lambda: bp(1990) - BDIR * 0.32 + BSIDE * 0.10 + UP * 0.03, lambda: bp(1990) + BDIR * 0.12, 24),
+    (2040, lambda: hd(2040) + BSIDE * 1.5 - BDIR * 0.9 + UP * 0.05, lambda: hd(2040), 24),
     (2090, lambda: hd(2090) + BSIDE * 0.75 - BDIR * 0.25 + UP * 0.03, lambda: hd(2090) - BDIR * 0.20, 22),
     (E["BLACK"], lambda: hd(E["BLACK"]) + BSIDE * 0.70 - BDIR * 0.25 + UP * 0.03, lambda: hd(E["BLACK"]) - BDIR * 0.20, 22),
     # b9: the hat in the grass, crane up over him and the fallen crown, up into the smoke
@@ -115,10 +128,10 @@ for ks in parts:
         q = d.to_track_quat('-Z', 'Y')
         CAM.location = p; CAM.rotation_quaternion = q; cam_d.lens = fl(f)
         CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); cam_d.keyframe_insert("lens", frame=f)
-CLEAR = [(O["Man.body"], 0.32), (O["Man.clothes"], 0.30), (O["Crate"], 0.25), (O["Crate2"], 0.25)]
+CLEAR = [(O["Man.body"], 0.45), (O["Man.clothes"], 0.42), (O["Crate"], 0.30), (O["Crate2"], 0.30), (O["Oak_Stump"], 0.40), (O["Oak_Band"], 0.40), (O["Oak_Top"], 0.40)]
 push = {}
 for f in range(1, END + 1):
-    if f < 560 or E["NEWS"] <= f: continue
+    if f < 560 or E["NEWS"] <= f or 1700 <= f < E["OUT"] + 20: continue
     fs(f); cp = CAM.matrix_world.translation.copy(); dg_ = bpy.context.evaluated_depsgraph_get(); tot = Vector()
     for o, cl in CLEAR:
         if o.hide_render: continue

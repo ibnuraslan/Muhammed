@@ -341,7 +341,7 @@ bpy.ops.object.shade_smooth(); to_col(CAL, C_TREE); CAL.scale = (0.001, 0.001, 0
 # ================================================================== props
 M_STEEL = mat("M_Steel", (0.70, 0.72, 0.76), rough=0.28, metal=1.0)
 M_HANDLE = mat("M_AxeHandle", (0.62, 0.36, 0.14), rough=0.45, coat=0.25)
-M_COPPER = mat("M_Bullet", (0.85, 0.50, 0.26), rough=0.22, metal=1.0)
+M_COPPER = mat("M_Bullet", (0.85, 0.50, 0.26), rough=0.38, metal=1.0)
 # ---- the bullet: a round-nose slug (lathe), 1.6x real size so it reads in the macros
 prof = [(0.0, 0.0), (0.0055, 0.0), (0.0058, 0.003), (0.0058, 0.010), (0.0054, 0.0135), (0.0044, 0.0160), (0.0028, 0.0178), (0.0, 0.0186)]
 bm = bmesh.new(); segs = 32; rings = []
@@ -447,10 +447,18 @@ Mdyn = Matrix((Vector((-X_.y, X_.x, 0)), X_, Vector((0, 0, 1)))).transposed().to
 DYN.matrix_world = Matrix.Translation(p_dyn + X_ * (dd.y * 0.5 + 0.002) - Vector((0, 0, dd.z * 0.5))) @ Mdyn
 sc["DYN_PT"] = tuple(p_dyn + X_ * (dd.y + 0.004)); sc["DYN_N"] = tuple(X_)
 # strap: a leather band hugging the trunk + over the bundle (shrinkwrapped ring, solidified)
-bpy.ops.mesh.primitive_cylinder_add(radius=r16 + 0.25, depth=0.045, vertices=96, end_fill_type='NOTHING', location=(0, 0, 1.30))
-STRAP = bpy.context.active_object; STRAP.name = "Strap"
-sw = STRAP.modifiers.new("sw", 'SHRINKWRAP'); sw.target = BAND; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.offset = 0.006
-bpy.ops.object.modifier_apply(modifier="sw")
+bm = bmesh.new(); ring = []
+for i in range(96):
+    a_ = 2 * math.pi * i / 96; dv = Vector((math.cos(a_), math.sin(a_), 0))
+    ph, pn = trunk_hit(1.30, dv)
+    if ph is None: ph = dv * r16 + Vector((0, 0, 1.30))
+    q = Vector((ph.x, ph.y, 0)); q = q + q.normalized() * 0.006
+    ring.append((bm.verts.new((q.x, q.y, 1.2775)), bm.verts.new((q.x, q.y, 1.3225))))
+for i in range(96):
+    a0, b0 = ring[i]; a1, b1 = ring[(i + 1) % 96]; bm.faces.new((a0, a1, b1, b0))
+me = bpy.data.meshes.new("Strap"); bm.to_mesh(me); bm.free()
+STRAP = bpy.data.objects.new("Strap", me); bpy.context.collection.objects.link(STRAP)
+bpy.context.view_layer.objects.active = STRAP
 SBAND = box("StrapBand", (0.16, 0.012, 0.045), (0, 0, 0), mat("M_StrapB", (0.35, 0.16, 0.05), rough=0.55, coat=0.2), bevel=0.003)
 SBAND.matrix_world = Matrix.Translation(p_dyn + X_ * (dd.y + 0.008) + Vector((0, 0, 0.0))) @ Mdyn; to_col(SBAND, C_PROP)
 so = STRAP.modifiers.new("s", 'SOLIDIFY'); so.thickness = 0.005
