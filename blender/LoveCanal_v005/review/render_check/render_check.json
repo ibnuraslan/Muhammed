@@ -1,0 +1,58 @@
+[
+ {
+  "frame": 1,
+  "seconds": 43.2,
+  "mean": 0.508,
+  "std": 0.139,
+  "pink": 0.0
+ },
+ {
+  "frame": 376,
+  "seconds": 74.6,
+  "mean": 0.717,
+  "std": 0.13,
+  "pink": 0.0
+ },
+ {
+  "frame": 700,
+  "seconds": 38.2,
+  "mean": 0.484,
+  "std": 0.197,
+  "pink": 0.0
+ },
+ {
+  "frame": 983,
+  "seconds": 31.1,
+  "mean": 0.505,
+  "std": 0.121,
+  "pink": 0.0
+ },
+ {
+  "frame": 1430,
+  "seconds": 60.6,
+  "mean": 0.534,
+  "std": 0.157,
+  "pink": 0.0
+ },
+ {
+  "frame": 1660,
+  "seconds": 40.9,
+  "mean": 0.465,
+  "std": 0.158,
+  "pink": 0.0
+ },
+ {
+  "frame": 1875,
+  "seconds": 56.9,
+  "mean": 0.516,
+  "std": 0.195,
+  "pink": 0.0
+ },
+ {
+  "frame": 1966,
+  "seconds": 56.4,
+  "mean": 0.53,
+  "std": 0.198,
+  "pink": 0.0
+ }
+]
