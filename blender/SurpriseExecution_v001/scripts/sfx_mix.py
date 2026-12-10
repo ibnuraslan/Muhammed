@@ -120,8 +120,8 @@ for k in range(9):                                                        # boot
 place(rustle(0.6), wf("took") - 6, 0.5, 0.2); place(rustle(0.6), wf("took") + 2, 0.5, -0.3)   # the grab
 place(thud(0.3, 40, 250), wf("away") + 4, 0.5)                           # hauled up
 place(whoosh(0.5, 200, 2500, 0.2), 3044, 0.35)                            # shock push-in
-for k in range(12): place(step(), 3155 + k * 16, 0.5 - 0.03 * k, 0.4)     # led out
-place(door_bang() * 0.35, 3390, 0.5, 0.8)                                 # the door shuts off screen
+place(rustle(0.7), 3150, 0.35, 0.2)                                       # the guards tighten their grip
+place(step(), 3168, 0.35, -0.3)                                           # a shuffled half step
 rev = ignite(3.6)[::-1]; place(rev, 3335, 0.45, -0.4)                     # embers re-form WED (reversed fire)
 place(stamp(), wf("surprising") + 2, 1.0)
 
