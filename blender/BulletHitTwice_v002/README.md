@@ -1,10 +1,23 @@
 # BulletHitTwice_v002: C09 "The Bullet That Hit Him Twice" (batch 3, director round 1)
 
-**Status: IN REVIEW (round 1 fixes).** Source version `BulletHitTwice_v001` is unchanged. The package (`BulletHitTwice_v002_60fps.blend`
-plus `BulletHitTwice_v002_VO.mp3`, farm settings in `SETTINGS.md`) is pushed only after the preview is watched and the render check passes;
-the Render check block below is filled in then. `review/preview.mp4` is the moving preview of the current build (every 5th frame, 270×480,
-Cycles 4 samples + OIDN, frame numbers burned in) with the client VO and the SFX bed (`review/sfx_mix.wav`, a placeholder; the client's
-real recordings will replace it).
+**Status: READY FOR DIRECTOR REVIEW (round 1 fixes): packaged, timed to the client VO.** Source version `BulletHitTwice_v001` is unchanged.
+`BulletHitTwice_v002_60fps.blend` (46 MB, md5 `90012c2211083275c83a29853ff6e51d`) plus `BulletHitTwice_v002_VO.mp3`; farm settings in `SETTINGS.md`.
+`review/preview.mp4` is the moving preview of this exact build (every 5th frame, 270×480, Cycles 4 samples + OIDN, frame numbers burned in)
+with the client VO and the SFX bed (`review/sfx_mix.wav`, a placeholder; the client's real recordings will replace it).
+
+## Render check: PASS
+Run on the delivered file with `blender --factory-startup -b BulletHitTwice_v002_60fps.blend --python scripts/render_check.py`:
+- 0 libraries, 0 unpacked images, the VO packed on a sound strip from frame 1, 0 drivers, one camera (`CAM_Film`), no markers.
+- 1080×1920 at 100 %, 60 fps, frames 1–2320, PNG to `//render/BulletHitTwice_v002_####.png`, Cycles 9 samples adaptive + OIDN, AgX Punchy.
+- Full-resolution frames on a 4-core CPU: f50 73 s, f600 78 s, f1015 68 s, f1106 73 s, f1285 (the blast) 103 s, f1340 58 s, f1370 61 s,
+  f2200 39 s. All ≤120 s; no black, empty or pink frames (`review/render_check.jpg`).
+- **Texture check CLEAN**: the packager no longer de-duplicates images by name (the director's fix: the GLBs all name their textures
+  `Image_0`…); bark, grass, crate wood and logo, dynamite, farmhouse, fence, skin, clothes, the reader and the board all render with their own textures.
+- **Finger scan clean** (`scripts/finger_scan.py`, `review/finger_scan.json`): every finger joint and fingertip of both rigs against the trunk,
+  crates, lid, matchbox, dynamite, strap, axe and desk, every frame 1–2320: no point under a surface by more than 3 mm. Full-resolution crops
+  of every contact (axe grip f800–875, the match f1110–1118, the fuse f1150, the reader at the desk f1900/f2150) checked.
+  Re-staged for it: no hand contact with the bundle (he checks it by eye); the match is lit with a thumbnail flick in the air (no pinch off the
+  box); a slimmer axe handle with an open-hand approach and release; a per-frame IK push-out pass for the rest.
 
 One continuous camera, 1080×1920, 60 fps, Cycles, AgX Punchy. Timed to the client VO (`BulletHitTwice_v002_VO.mp3`, 38.1 s, speech
 0.00–37.76 s): frames **1–2320** (38.7 s). Word times: `review/C09_VO.words.json`. Beat frames on the VO words: `beats.json`.
