@@ -2,15 +2,21 @@
 blender -b --factory-startup in.blend --python 04c_clear_hands.py -- out.blend
 
 1. 8a/8b (1379-1501): the man knelt on the wife's right hand (her fingertips came out through his trouser leg).
-   Her right hand now rests beside her hip on the stretcher, inside the pole, clear of him (04_fix_hands skips it).
+   Her right hand now lies flat beside her hip on the stretcher, inside the pole, clear of him (04_fix_hands skips it).
+2b. The same walks: fingers 2-5 a little straighter, so the fingertips lift off the trouser side at the bottom of the swing.
 2. The man's three walks (4a 463-574, 9a turn 1502-1561, 11c 1747-1824): the arm swing brushed the fingertips through
    the trouser sides for 1-3 frames at a time. Both hands swing 6 cm further out to his sides (along the hip-to-shoulder side axis, so a forward swing
    still moves sideways) for the whole walk
    (eased over 6 frames at each end), so the fingertips pass beside the trousers, never through them.
 3. 1150-1158: the wife's right fingertips touched her own skirt for one frame on the stretcher: 2 cm further out.
 """
-import bpy, sys
-from mathutils import Vector as V
+import bpy, sys, os, math
+from mathutils import Vector as V, Quaternion
+PIPE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pipeline")
+HP = {"bpy": bpy, "math": math, "__name__": "hp"}
+exec("from mathutils import Vector, Matrix, Euler, Quaternion\nV = Vector", HP)
+exec(open(os.path.join(PIPE, "anim_lib.py")).read(), HP)
+exec(open(os.path.join(PIPE, "hand_poses.py")).read(), HP)
 
 OUT = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene
@@ -55,19 +61,23 @@ def wpos(rig, bone, tail=False):
     return rig.matrix_world @ (pb.tail if tail else pb.head)
 
 # 1: 8a/8b: in v003 her right arm reached 0.5 m out to the side, at shoulder height, under the man's knee (her
-#    fingertips came out through his trouser leg). Her right hand now rests beside her hip on the stretcher, just inside
-#    the bamboo pole (pole at y -70.58, her hip at -70.77, deck top z 0.072): wrist at (42.20, -70.625, 0.14),
-#    fingers toward her feet, clear of the pole and the man. Eased in/out over 4 frames.
+#    fingertips came out through his trouser leg). Her right hand now lies flat beside her hip on the stretcher deck,
+#    just inside the bamboo pole (pole at y -70.58, her hip at -70.77, deck top z 0.072): palm down, fingers toward her
+#    feet, relaxed preset (hand_poses.place_hand + apply_pose). 8a and 8b both begin and end inside a camera whip.
 W = bpy.data.objects["Wife"]
-F0, F1, E = 1379, 1501, 4
-REST = V((42.20, -70.625, 0.14))
-def beside(f):
-    w = 1.0 if F0 <= f <= F1 else 1.0 - min(abs(f - F0), abs(f - F1)) / (E + 1)
+F0, F1 = 1379, 1501
+for fc in fcurves(W):        # her old right-hand keys inside 8a/8b (incl. the 8a/8b boundary keys) go first
+    if any(f'pose.bones["{b_}' in fc.data_path for b_ in ("IK_hand.R", "Pole_elbow.R", "wrist.R")) or \
+            (fc.data_path.startswith('pose.bones["finger') and '.R"]' in fc.data_path):
+        for i in reversed([i for i, k in enumerate(fc.keyframe_points) if F0 - 0.5 < k.co.x < F1 + 0.5]):
+            fc.keyframe_points.remove(fc.keyframe_points[i], fast=True)
+        fc.update()
+for f in list(range(F0, F1 + 1, 4)) + [F1]:
     sc.frame_set(f)
-    hand = W.matrix_world @ W.pose.bones["IK_hand.R"].matrix.translation
-    return hand.lerp(REST, w)
-n1 = bake(W, "R", range(F0 - E, F1 + E + 1), beside)
-LOG.append(f"wife R hand beside her hip inside the pole, {n1} frames 1375-1505")
+    # palm_point is the deck surface under the palm; place_hand keeps the palm 12 mm (skin) above it
+    HP["place_hand"](W, "R", f, V((42.12, -70.645, 0.072)), V((0, 0, -1)), V((-1, 0, -0.04)))
+    HP["apply_pose"](W, "R", "relaxed", f)
+LOG.append("wife R hand flat beside her hip on the stretcher deck, 1379-1501")
 
 # 2: the man's walks, hands 3.5 cm further out
 M = bpy.data.objects["Man"]
@@ -84,6 +94,30 @@ for a, b in ((463, 574), (1502, 1561), (1747, 1824)):
             return hand + d.normalized() * 0.06 * max(0.0, ease)
         n2 = bake(M, s, range(a, b + 1), out_fn)
     LOG.append(f"man walk {a}-{b}: hands 6 cm out")
+
+# 2b: at the bottom of the swing his arm is straight, so the target cannot move the hand further out; there the
+#     fingertips (palm toward the thigh) touched the trouser side. Fingers 2-5 are a little straighter during the walks
+#     (distal -25 deg, middle -10 deg, eased over 6 frames), which lifts the tips off the thigh.
+def rot_fcs(rig, bone):
+    return sorted([fc for fc in fcurves(rig) if fc.data_path == f'pose.bones["{bone}"].rotation_quaternion'],
+                  key=lambda f: f.array_index)
+for a, b in ((463, 574), (1502, 1561), (1747, 1824)):
+    for s in "LR":
+        for k in range(2, 6):
+            for seg, deg in ((3, -25.0), (2, -10.0)):
+                bone = f"finger{k}-{seg}.{s}"
+                fcs = rot_fcs(M, bone)
+                if len(fcs) != 4:
+                    continue
+                vals = {f: Quaternion([fc.evaluate(f) for fc in fcs]) for f in range(a, b + 1)}
+                for f, q in vals.items():
+                    ease = max(0.0, min(1.0, (f - a + 1) / 6.0, (b - f + 1) / 6.0))
+                    q2 = q @ Quaternion((1, 0, 0), math.radians(deg) * ease)
+                    for fc, v in zip(fcs, q2):
+                        kk = fc.keyframe_points.insert(f, v, options={"FAST"}); kk.interpolation = "LINEAR"
+                for fc in fcs:
+                    fc.update()
+    LOG.append(f"man walk {a}-{b}: fingers 2-5 slightly straighter")
 
 # 3: wife on the stretcher, one frame of fingertip on her skirt
 def out_w(f):
