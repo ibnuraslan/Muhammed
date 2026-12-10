@@ -229,8 +229,8 @@ for c in CHAIRS_A:
 # ------------------------------------------------------------------ outside flood + river + logs (A)
 W_OUT = O["OUT_Flood"]
 for f in range(1, F_END + 1, 60): wkey(W_OUT, f, Time=f / 60.0)
-wkey(W_OUT, 1, Level=1.45); wkey(W_OUT, BF["b8"], Level=1.45); wkey(W_OUT, BF["b8"] + 90, Level=-0.12)
-wkey(W_OUT, BF["b8"], AmpRiver=0.9); wkey(W_OUT, BF["b8"] + 90, AmpRiver=0.25)
+wkey(W_OUT, 1, Level=1.45); wkey(W_OUT, BF["b8"] + 30, Level=1.45); wkey(W_OUT, BF["b8"] + 115, Level=-0.12)
+wkey(W_OUT, BF["b8"] + 30, AmpRiver=0.9); wkey(W_OUT, BF["b8"] + 115, AmpRiver=0.25)
 set_interp(W_OUT, 'LINEAR')
 LOGS = sorted([o for o in O if o.name.startswith("OUT_Log")], key=lambda o: o.name)
 for i, lg in enumerate(LOGS):
@@ -384,7 +384,7 @@ for f in range(SEC_ON, SEC_OFF + 1, 4):
 ARR = [o for o in O if o.name.startswith("SEC_Arr")]
 for o in ARR:
     isin = "ArrIn" in o.name; side = 1 if "_E" in o.name else -1; p0 = o.location.copy()
-    f_in = BF["b7"] + 225 if isin else BF["b7"] + 300
+    f_in = BF["b7"] + 225 if isin else BF["b7"] + 258
     d = Vector((side, 0, 0)) if isin else Vector((-side, 0, 0))
     o.scale = (0.01, 0.01, 0.01); o.keyframe_insert("scale", frame=1); o.keyframe_insert("scale", frame=f_in)
     o.scale = (1, 1, 1); o.keyframe_insert("scale", frame=f_in + 18)
@@ -424,7 +424,7 @@ for bp, p in zip(gp_, (Vector((7.6, 3.6, -0.18)), Vector((8.1, 3.4, -0.45)), Vec
 GUSH.data.bevel_depth = 0.05
 vis(GUSH, 1, False); vis(GUSH, BF["b8"] + 112, True); vis(GUSH, BF["b9"], False)
 # hose + nozzle on the floor are tidied away for the spotless end (hidden while the camera is outside in the section)
-for o in (HOSE, NOZ): vis(o, 1, True); vis(o, BF["b8"] + 10, False)
+for o in (HOSE, NOZ): vis(o, 1, True); vis(o, BF["b8"] + 100, False)
 
 # ------------------------------------------------------------------ acting beats (head, spine, face, gestures)
 blinks(OWR, [40, 230, 410, 700, 1230, 1400, 1580, 1760, 1990, 2190, 2350, 2470, 2600])

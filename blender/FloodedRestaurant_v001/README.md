@@ -1,6 +1,6 @@
 # FloodedRestaurant_v001 (batch 3, C16): "He Flooded His Own Restaurant To Save It"
 
-**Status: synced to the client VO (C16_VO.mp3, 34.9 s of speech), packaged and render-checked: frames 1–2170 (36.2 s). Waiting for the director's watch.**
+**Status: synced to the client VO (C16_VO.mp3, 34.9 s of speech), packaged and render-checked: frames 1–2170 (36.2 s). Fix round (no-person stretches) applied; waiting for the director's watch.**
 The `.blend` is pushed only after the VO retime, the moving preview with the VO, and the render check (batch 3 brief).
 `review/preview.mp4` is the moving preview rendered from the exact package (every 5th frame, 270×480) with the client VO + the SFX bed (`review/sfx_mix.wav`).
 
@@ -23,10 +23,17 @@ The film was built on a 2.4 words/s blocking (`beats_blocking_2.4wps.json`, 1–
 9. **b9 f2394–2468** through-object move #2: in through the doorway; floor dries, lamps flicker back on.
 10. **b10 f2469–2660** welcome gesture with a smile, then pull back out through the doorway to the facade and the full sign (f2596–2700, 1.7 s, him visible inside) over a sunny wet street with puddle reflections.
 
+## Fix round: no-person stretches (director notes on 3ba8f0a; VO-timeline frames)
+- **Memory doorway** (VO ~800–940): camera pushed in on the kitchen doorway (32 mm at ~2 m), so his shocked face reads for the whole shot (~f811–931) instead of a tiny figure in the opening.
+- **Arrow cross-section**: cut to ~1.3 s with no person in frame (VO ~f1391–1471), with his face before it (pointing, to ~f1386) and after it (from ~f1481). The orange arrows now grow in during the shot.
+- **River/pump section**: the old wide + outdoor loop (~2.3 s) is replaced by one ~1.25 s move with no person in frame (VO ~f1711–1786). It goes from his face out through the open east window and down onto the patio pump as the river drops and the pump comes up out of it, then back in through the window to his face while the room drains. His face holds the stretch between the arrows and the pump (~f1481–1705). The river drop moved to blocking b8+30..b8+115 so it happens on screen. The floor hose and nozzle now disappear while the camera is outside.
+- The section reveal pullback (VO ~f1236–1296) stays at about 1 s.
+- SFX unchanged (`review/sfx_mix.wav` is the old bed; the director redoes it with recorded SFX at the final stage).
+
 ## Rules applied
 - Idle arms are FK (relaxed, slightly bent); IK only for the nozzle grip, the point and the welcome (the IK solve twisted the upper arm and ballooned the sleeve).
 - Water levels, wave fronts and flow are keyed Geometry-Nodes modifier inputs (they follow a VO retime); spray drops are hand-keyed objects; no particles, no Scene Time.
-- Quality bar: DOF focused on the look-at point (f/2.8 close-ups → f/16 wides), motion blur (shutter 0.15, opens on the frame), key + cool rim + blue fill.
+- Quality bar: DOF focused on the look-at point (f/2.8 close-ups → f/16 wides), motion blur (shutter 0.1, opens on the frame), key + cool rim + blue fill.
 - Two scene hand-offs happen behind a swirling mud veil on the lens (≤0.3 s); everything else is one continuous move.
 
 ## SFX (review/sfx_mix.wav, SFX only, 45.0 s, aligned to frame 1)
@@ -50,11 +57,13 @@ Run on the exact delivered file, `FloodedRestaurant_v001_60fps.blend` (48 MB), o
 
 | Frame | Time | Content |
 |---|---|---|
-| 150 | 94 s (includes first-frame scene sync) | the owner with the hose, clean water rising |
-| 1300 | 87 s | the cross-section close beat, him pointing at the wall |
+| 870 | 59 s (includes first-frame scene sync) | the memory push-in: his shocked face in the kitchen doorway |
+| 1760 | 38 s | the new pump beat: the pump on the patio, hoses, the river just receded |
 | 2100 | 33 s | the end: the facade and the full DA KRAS FILMS sign |
 
-- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, client VO + SFX bed) rendered from this exact package and watched start to finish (`review/pages/`). The river-whip fix range (f466–660) was re-rendered from the final package and spliced in.
+(Previous package: f150 94 s, f1300 87 s. Those beats are unchanged.)
+
+- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, client VO + SFX bed) rendered from this exact package and watched start to finish (`review/pages/`). The fix-round ranges (f756–955 and f1351–1910) were re-rendered from this exact package and spliced in; the earlier whip-fix range f466–660 is also from the final package.
 
 ## Checks on this build (before packaging)
 - **Moving preview**: `review/preview.mp4` (with the SFX bed) + `review/pages/` — the full film was rendered from this build and watched page by page; the section return path (f1846–1975, chair cleared from the lens) was re-rendered from the fixed build and spliced in.
