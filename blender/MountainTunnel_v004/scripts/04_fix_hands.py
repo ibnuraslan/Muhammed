@@ -64,6 +64,7 @@ def prop_tree(o):
 
 def tip_dist(n, bone, o):
     """min signed distance (m) of the bone's tip vertices to object o, in the CURRENT evaluated state"""
+    tree = prop_tree(o); TT = tips_for(n)
     dg = bpy.context.evaluated_depsgraph_get()
     rig = bpy.data.objects[n]; pb = rig.pose.bones[bone]
     h = rig.matrix_world @ pb.head; t = rig.matrix_world @ pb.tail
@@ -72,7 +73,7 @@ def tip_dist(n, bone, o):
     oe = o.evaluated_get(dg); M = oe.matrix_world.copy(); Mi = M.inverted(); Rm = M.to_3x3()
     tree = prop_tree(o)
     best = None
-    for i in tips_for(n)[bone]:
+    for i in TT[bone]:
         p = Mb @ me.vertices[i].co
         if (p - h).dot(ax) / L < 0.5:
             continue
@@ -194,17 +195,18 @@ def live_tree(o):
 
 def hand_worst(n, side, objs):
     """deepest fingertip of one hand against objs: (signed distance m, world normal)"""
+    TT = tips_for(n)                               # first: these evaluate meshes, which would free a temp mesh
+    trees = [live_tree(o) for o in objs]
     dg = bpy.context.evaluated_depsgraph_get()
     rig = bpy.data.objects[n]
     be = bpy.data.objects[n + ".body"].evaluated_get(dg); me = be.to_mesh(); Mb = be.matrix_world.copy()
-    trees = [live_tree(o) for o in objs]
     worst = (1.0, V((0, 0, 1)))
     for k in range(1, 6):
         bone = f"finger{k}-3.{side}"
         pb = rig.pose.bones[bone]
         h = rig.matrix_world @ pb.head; t = rig.matrix_world @ pb.tail
         ax = t - h; L = ax.length; ax.normalize()
-        for i in tips_for(n)[bone]:
+        for i in TT[bone]:
             p = Mb @ me.vertices[i].co
             if (p - h).dot(ax) / L < 0.5:
                 continue
