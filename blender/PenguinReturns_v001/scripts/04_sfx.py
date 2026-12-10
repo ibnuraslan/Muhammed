@@ -1,5 +1,5 @@
-"""PenguinReturns v001: the SFX bed, fully synthesised (no samples, so no licence issues; numpy only).
-python3 04_sfx.py <beats.json> <out.wav> [end_frame]
+"""PenguinReturns v001: the SFX bed (cue frames are blocking frames, warped through the VO anchors when given), fully synthesised (no samples, so no licence issues; numpy only).
+python3 04_sfx.py <beats_blocking.json> <out.wav> <end_frame_after_retime> [anchors.json]
 Story-matched, subtle, no music: surf + wind bed, rock spray, flutters, sand footsteps, tub sloshing, the fish snap,
 splashes, the dives and the breach, an underwater rumble with bubbles between the two surface crossings.
 Peaks are normalised to -18 dBFS so they sit about 12 dB under a VO mixed at -6 dBFS (ducked under speech in the mix)."""
@@ -11,7 +11,14 @@ OUT = sys.argv[2]; END = int(sys.argv[3]) if len(sys.argv) > 3 else 2525
 N = int(END / 60 * SR) + SR // 10
 rng = np.random.default_rng(6)
 L = np.zeros(N); R = np.zeros(N)
-def t(f): return (f - 1) / 60.0
+ANCH = json.load(open(sys.argv[4]))["anchors"] if len(sys.argv) > 4 else None
+def warp(x):
+    if not ANCH: return x
+    AN = [(o, n) for o, n, _ in ANCH]
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
+def t(f): return (warp(f) - 1) / 60.0
 def bf(n, k=0): return beats[n] + k
 
 def band(x, lo, hi):

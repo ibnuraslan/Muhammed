@@ -2,61 +2,71 @@
  {
   "beat": "1",
   "frame": 1,
+  "picture_frame": 1,
   "first_words": "He found a penguin",
-  "words": 9
+  "vo_seconds": 0.0
  },
  {
   "beat": "2",
-  "frame": 244,
+  "frame": 194,
+  "picture_frame": 194,
   "first_words": "so he took it",
-  "words": 8
+  "vo_seconds": 3.22
  },
  {
   "beat": "3",
-  "frame": 444,
+  "frame": 337,
+  "picture_frame": 337,
   "first_words": "and fed it until",
-  "words": 13
+  "vo_seconds": 5.6
  },
  {
   "beat": "4",
-  "frame": 769,
+  "frame": 529,
+  "picture_frame": 553,
   "first_words": "But when he finally",
-  "words": 12
+  "vo_seconds": 8.8
  },
  {
   "beat": "5",
-  "frame": 1069,
+  "frame": 761,
+  "picture_frame": 761,
   "first_words": "Eventually it disappeared into",
-  "words": 6
+  "vo_seconds": 12.66
  },
  {
   "beat": "6",
-  "frame": 1219,
+  "frame": 883,
+  "picture_frame": 883,
   "first_words": "and he assumed that",
-  "words": 9
+  "vo_seconds": 14.7
  },
  {
   "beat": "7",
-  "frame": 1444,
+  "frame": 1015,
+  "picture_frame": 1040,
   "first_words": "Then a few months",
-  "words": 9
+  "vo_seconds": 16.9
  },
  {
   "beat": "8",
-  "frame": 1669,
+  "frame": 1229,
+  "picture_frame": 1229,
   "first_words": "And it kept coming",
-  "words": 8
+  "vo_seconds": 20.46
  },
  {
   "beat": "9",
-  "frame": 1869,
+  "frame": 1413,
+  "picture_frame": 1413,
   "first_words": "For the next eight",
-  "words": 14
+  "vo_seconds": 23.54
  },
  {
   "beat": "10",
-  "frame": 2219,
+  "frame": 1640,
+  "picture_frame": 1640,
   "first_words": "just to return to",
-  "words": 11
+  "vo_seconds": 27.32
  }
 ]
