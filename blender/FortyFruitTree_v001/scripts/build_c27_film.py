@@ -88,7 +88,7 @@ BUD = new_mesh_obj("Bud", [Mb @ v for v in V], Fc, COLL["Section"]); BUD.data.ma
 # petiole stub (flat strip, 12 mm) below the bud, pointing out (the gardener's handle)
 st0 = gmat(0.004, 0, GR); sd = (GN * 0.9 + GT * 0.42).normalized(); sw = GS * 0.0016; sth = (sd.cross(GS)).normalized() * 0.0006
 V = [st0 - sw - sth, st0 + sw - sth, st0 + sw + sth, st0 - sw + sth]
-V += [v + sd * 0.007 for v in V]
+V += [v + sd * 0.010 for v in V]
 STUB = new_mesh_obj("Stalk", V, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], COLL["Section"], smooth=False)
 STUB.data.materials.append(simple_mat("StalkMat", (0.35, 0.45, 0.12), rough=0.4))
 for ob in (BUD, STUB):

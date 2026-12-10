@@ -111,13 +111,13 @@ best = None
 nth = sd.cross(GS).normalized()
 for fd in (Vector((0.3, 0.5, -1)), Vector((0.5, 0.3, -1)), Vector((0.2, 0.7, -0.8)), Vector((0.6, 0.6, -0.6)), Vector((0.0, 0.8, -0.6)), Vector((0.4, 0.9, -0.2)), Vector((-0.2, 0.6, -0.8))):
     for pn in (nth, -nth, Vector((0, 0, -1)), Vector((0, 1, 0)), Vector((1, 0, 0)), Vector((-1, 0, 0))):
-        e = pinch_at(KEY_SEATED, stub_mid + sd * 0.003, fd, pn)
+        e = pinch_at(KEY_SEATED, stub_mid + sd * 0.004, fd, pn)
         sc.frame_set(KEY_SEATED); wr = RIG.pose.bones["wrist.L"].head; ik = RIG.pose.bones["IK_hand.L"].head
         clear = min(_dist_to(S1, RIG.pose.bones[b].head.lerp(RIG.pose.bones[b].tail, u)) for b in
                     ["finger%d-%d.L" % (k, j) for k in (2, 3, 4, 5) for j in (1, 2, 3)] + ["wrist.L", "lowerarm02.L"] for u in (0.0, 0.5, 1.0))
         err = e + (wr - ik).length + max(0.0, 0.012 - clear) * 10
         if best is None or err < best[0]: best = (err, fd, pn)
-GRIP_L = pinch_at(KEY_SEATED, stub_mid + sd * 0.003, best[1], best[2])
+GRIP_L = pinch_at(KEY_SEATED, stub_mid + sd * 0.004, best[1], best[2])
 print("GRIP_L pinch error m", round(GRIP_L, 4), best)
 sc.frame_set(KEY_SEATED); print("GRIP_L clearance", min(_dist_to(S1, RIG.pose.bones["finger%d-%d.L" % (k, j)].tail) for k in (2, 3, 4, 5) for j in (1, 2, 3)))
 sc.frame_set(KEY_SEATED); HL0 = RIG.pose.bones["IK_hand.L"].matrix.copy(); OFF_L = BC_HOME.inverted() @ HL0
