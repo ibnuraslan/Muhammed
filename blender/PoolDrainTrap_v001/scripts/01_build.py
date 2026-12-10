@@ -411,10 +411,10 @@ sc["STR_H"] = SH + 0.05; sc["STR_L"] = SL; sc["STR_W"] = SW
 
 # ================================================================== hospital island (x=100)
 hd = box("HospGround", (60, 40, 0.3), (HX, -8, -0.15), M_DECK, bevel=0); to_col(hd, C_HOSP)
-walk = box("HospWalk", (6, 18, 0.02), (HX, -3, 0.01), mat("M_Pave", (0.82, 0.80, 0.76), rough=0.7), bevel=0); to_col(walk, C_HOSP)
+walk = box("HospWalk", (6, 18, 0.02), (HX, -3, 0.01), mat("M_Pave", (0.85, 0.45, 0.30), rough=0.7), bevel=0); to_col(walk, C_HOSP)
 # the facade with a doorway (4.4 m wide, 2.9 m tall) at x = HX
 for nm, sx_, cx_, sz_, cz_ in (("HospFacadeW", 17.8, HX - 11.1, 14, 7), ("HospFacadeE", 17.8, HX + 11.1, 14, 7), ("HospFacadeTop", 4.4, HX, 11.1, 2.9 + 5.55)):
-    fo = box(nm, (sx_, 1.0, sz_), (cx_, 6.5, cz_), mat("M_HospFacade", (0.97, 0.95, 0.90), rough=0.6), bevel=0.02); to_col(fo, C_HOSP)
+    fo = box(nm, (sx_, 1.0, sz_), (cx_, 6.5, cz_), mat("M_HospFacade", (0.98, 0.86, 0.66), rough=0.6), bevel=0.02); to_col(fo, C_HOSP)
 M_WIN = mat("M_HospWindow", (0.25, 0.45, 0.60), rough=0.1, emit=((1.0, 0.85, 0.55), 0.0))
 WINS = []
 for fl in range(1, 4):
@@ -430,10 +430,10 @@ canopy = box("HospCanopy", (8, 4, 0.3), (HX, 4.0, 3.4), M_WHITE, bevel=0.03); to
 for dx in (-3.7, 3.7):
     pc_ = cyl("CanopyPost%d" % dx, 0.12, 3.3, (HX + dx, 2.3, 1.65), M_WHITE, verts=24); to_col(pc_, C_HOSP)
 # the sliding doors (two panes, keyed open in stage B) + a dark interior box behind them
-M_LOBBY = mat("M_Lobby", (0.90, 0.92, 0.94), rough=0.5, emit=((1, 1, 1), 0.35))
+M_LOBBY = mat("M_Lobby", (0.45, 0.78, 0.80), rough=0.5, emit=((1, 1, 1), 0.05))
 for nm, sz, lc in (("LobbyFloor", (8, 6, 0.1), (HX, 10, -0.05)), ("LobbyBack", (8, 0.2, 3.4), (HX, 13, 1.7)), ("LobbyCeil", (8, 6, 0.2), (HX, 10, 3.0)),
                    ("LobbyWallW", (0.2, 6, 3.4), (HX - 4, 10, 1.7)), ("LobbyWallE", (0.2, 6, 3.4), (HX + 4, 10, 1.7))):
-    lo_ = box(nm, sz, lc, M_LOBBY if nm != "LobbyFloor" else mat("M_LobbyFloor", (0.80, 0.82, 0.84), rough=0.6, emit=((1, 1, 1), 0.5)), bevel=0); to_col(lo_, C_HOSP)
+    lo_ = box(nm, sz, lc, M_LOBBY if nm != "LobbyFloor" else mat("M_LobbyFloor", (0.80, 0.70, 0.55), rough=0.6, emit=((1, 1, 1), 0.1)), bevel=0); to_col(lo_, C_HOSP)
 bpy.ops.object.light_add(type='AREA', location=(HX, 10, 2.85)); la_ = bpy.context.active_object; la_.name = "LobbyLight"
 la_.data.energy = 1500; la_.data.size = 4; to_col(la_, C_HOSP)
 dfr = box("DoorFrame", (4.6, 0.2, 0.25), (HX, 5.95, 2.85), M_STEEL, bevel=0.01); to_col(dfr, C_HOSP)
@@ -579,7 +579,7 @@ def flow_group():
     ri = N.new("GeometryNodeRealizeInstances"); L.new(iop.outputs[0], ri.inputs[0]); L.new(ri.outputs[0], go.inputs[0])
     return g
 FLG = flow_group()
-M_FLOW = mat("M_Flow", (0.8, 1.0, 1.0), rough=0.2, emit=((0.75, 0.97, 1.0), 3.0))
+M_FLOW = mat("M_Flow", (0.8, 1.0, 1.0), rough=0.2, emit=((0.75, 0.97, 1.0), 1.2))
 me = bpy.data.meshes.new("FlowLines"); FLOW = bpy.data.objects.new("FlowLines", me); C_FX.objects.link(FLOW)
 FLOW.location = (0, 0, FZ + 0.01); md = FLOW.modifiers.new("flow", 'NODES'); md.node_group = FLG
 FLOW.data.materials.append(M_FLOW)

@@ -250,11 +250,11 @@ CAL2 = -300
 key_body(HB, CAL2, Vector((0, 0, HB.root_head.z)), yaw=0)
 GREL = gog_head_rel()
 # visibility: adults hidden until their beats
-for rig, f_on, f_off in ((DAD, 1196, None), (GUARD, 1204, 2000), (MEDIC, 2000, 2345), (MOM, 2439, None)):
+for rig, f_on, f_off in ((DAD, 1196, None), (GUARD, 1204, 2000), (MEDIC, 2000, 2345), (MOM, 2419, None)):
     rig_vis(rig, 1, False); rig_vis(rig, f_on, True)
     if f_off: rig_vis(rig, f_off, False)
 # park the hidden rigs far away
-PARK = {"Dad": (1195, (30, 30, 1.0)), "Guard": (1203, (32, 30, 0.82)), "Medic": (1999, (34, 30, 0.89)), "Mom": (2439, (36, 30, 0.82))}
+PARK = {"Dad": (1195, (30, 30, 1.0)), "Guard": (1203, (32, 30, 0.82)), "Medic": (1999, (34, 30, 0.89)), "Mom": (2419, (36, 30, 0.82))}
 for H_ in (HD, HG, HM, HMo):
     fp, p = PARK[H_.r.o.name]
     H_.key_root(1, Vector(p), yaw=0); H_.key_root(fp, Vector(p), yaw=0)
@@ -282,7 +282,7 @@ burst(1, (0.02, 0.0, FZ + 0.02), count=60, spread=0.10, rise=0.7, life=1.5, size
 mb = burst(4, mouth(BOY, 4), count=45, spread=0.03, rise=0.55, life=1.4, size=0.011, delay=0.9,
            ages=[(3, -0.01), (4, 0.0), (96, 1.53), (126, -0.2), (127, -0.2)])
 burst(40, mouth(BOY, 40), count=25, spread=0.03, rise=0.6, life=1.0, size=0.010, delay=0.3)
-flow_key(1, 1.0); flow_key(96, 1.0); flow_key(118, 0.0)
+flow_key(1, 0.8); flow_key(96, 0.8); flow_key(118, 0.0)
 
 # ---------------------------------------------------------------- B2: the lazy river, laughing in the ring; the dunk; the goggles
 b0, b1 = BEAT["B2"]
@@ -311,7 +311,7 @@ key_basis(GOG, 1, GREL)
 # head bone matrix is in armature space; the rig sits at the world origin with identity, so this is exact
 GOG_FREE = 258
 fs(CAL2); SW = strap_fit(W(BOY, "head") @ GREL)
-vis(SW, 1, True); vis(SW, GOG_FREE, False); vis(STRAP, 1, False); vis(STRAP, GOG_FREE, True)
+vis(SW, 1, True); vis(SW, GOG_FREE, False); vis(STRAP, 1, False)     # only the lens part falls ("part of his goggles")
 owner_switch(GOG, GOG_FREE, None)
 fs(GOG_FREE); G0 = GOG.matrix_world.copy()
 p0 = G0.translation.copy()
@@ -442,7 +442,7 @@ for f in range(YANK, 1190, 6):
 burst(YANK, (0.02, 0.0, FZ + 0.02), count=70, spread=0.12, rise=0.7, life=1.5, size=0.014, delay=0.3)
 for f0_ in (1030, 1080, 1130):
     burst(f0_, mouth(BOY, f0_), count=22, spread=0.03, rise=0.6, life=1.1, size=0.010, delay=0.35)
-flow_key(1000, 0.0); flow_key(YANK, 1.4); flow_key(1940, 1.4); flow_key(1952, 0.0)
+flow_key(1000, 0.0); flow_key(YANK, 0.8); flow_key(1940, 0.8); flow_key(1952, 0.0)
 
 # ---------------------------------------------------------------- B6: the adults plunge in, crouch and lift him under the arms and at the waist; he blacks out
 b0, b1 = BEAT["B6"]
@@ -458,7 +458,7 @@ def adult_stand(H, f, base, yaw, lean=20.0, dz=0.0, knee=0.0, look=(10, 0)):
 def trap_arms_up(f, u=1.0, pose="open_alarm", wave=0.0):
     for s, sg in (("L", 1), ("R", -1)):
         sh = shoulder(BOY, s, f)
-        tgt = sh + Vector((0.20 * u + 0.05, sg * (0.06 + 0.03 * wave), 0.32 * u - 0.05))
+        tgt = sh + Vector((0.16 * u + 0.05, sg * (0.00 + 0.02 * wave), 0.36 * u - 0.05))
         d = (tgt - sh).normalized()
         hand_world(HB, s, f, tgt, d, Vector((0, -sg, -0.3)).normalized(), pose=pose, pole=sh + Vector((-0.2, sg * 0.5, -0.4)))
 for f in range(1190, 1256, 6):
@@ -532,7 +532,7 @@ HEAVE = []
 for k, (fa, fb) in enumerate(((1270, 1305), (1325, 1360), (1380, 1415), (1435, 1470), (1495, 1530), (1555, 1590))):
     HEAVE += [(fa, 0.0), ((fa + fb) // 2, 0.11 - 0.01 * k), (fb, 0.02)]
 heave = pchip([(GRAB, 0.0)] + HEAVE + [(1640, 0.0)])
-KO0, KO1 = 1585, 1640
+KO0, KO1 = 1570, 1615
 def boy_arms_follow(f):
     trap_arms_up(f, u=1.0 if f <= KO0 else 0.85, pose="relaxed" if f > KO0 else "open_alarm", wave=(0 if f > KO0 else math.sin(f / 5.0)))
 def adults_heave(f, h, extra_up=0.0, stand=0.0):
@@ -547,7 +547,7 @@ for f in range(GRAB, 1641, 4):
     else: key_face(BOY, f, jaw=0.15, brow=0.2 * (1 - ko))
     key_face(DAD, f, jaw=0.05, brow=-0.8, squint=0.7)
     key_face(GUARD, f, jaw=0.05, brow=-0.7, squint=0.6)
-eyes_closed(BOY, KO0, 2420, ramp=55)
+eyes_closed(BOY, KO0, 2400, ramp=40, deg=40)
 for f0_ in (1290, 1370, 1450, 1525):
     burst(f0_, mouth(BOY, f0_), count=18, spread=0.03, rise=0.5, life=1.2, size=0.010, delay=0.4)
 for f0_ in (1310, 1420, 1540, 1760, 1880):
@@ -570,7 +570,7 @@ for f in range(1644, FREE + 1, 4):
     key_face(DAD, f, jaw=0.05, brow=-0.9, squint=0.8)
     key_face(GUARD, f, jaw=0.05, brow=-0.8, squint=0.7)
 # freed: the adults stand up, lifting him; heads and shoulders break the surface together (f1915-1975)
-LIFT2 = [(FREE, 0.13), (1925, 0.30), (1940, 0.55), (1955, 0.72), (1975, 0.78), (1999, 0.80)]
+LIFT2 = [(FREE, 0.13), (1925, 0.28), (1940, 0.50), (1955, 0.63), (1975, 0.68), (1999, 0.70)]
 lf2 = pchip(LIFT2)
 for f in range(FREE, 2000, 3):
     h = lf2(f); u = smoothstep((f - FREE) / 60.0)
@@ -579,7 +579,8 @@ for f in range(FREE, 2000, 3):
     Rw = RW(90, 2)
     for s, sg in (("L", 1), ("R", -1)):
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.02, 0.02, 0.02 + 0.05 * (s == "R")), pitch=-30, knee=(0, -0.6, 0.1))
-    boy_arms_follow(f)
+    for s_, sg_ in (("L", 1), ("R", -1)):      # arms come down to his sides, held under the arms by the adults
+        hand_body(HB, s_, f, Rw, (sg_ * (0.10 + 0.25 * (1 - u)), -0.08, -0.30 + 0.62 * (1 - u)), (0, -0.2, -1 + 1.8 * (1 - u)), (-sg_, 0, 0), pose="relaxed", pole_loc=(0.1, 0.4, -0.3))
     for H_, base, yaw, nm in ((HD, DPOS, DYAW, "Dad"), (HG, GPOS, GYAW, "Guard")):
         adult_stand(H_, f, base, yaw, lean=LN[nm] * (1 - u), knee=KN[nm] * (1 - u), look=(18 - 18 * u, 0))
     follow_hands(f)
@@ -609,7 +610,7 @@ for f in range(TP2, 2341, 2):
     STR.keyframe_insert("location", frame=f); STR.keyframe_insert("rotation_euler", frame=f)
 STR.location = str_xy(TP2); STR.keyframe_insert("location", frame=TP2 - 1)
 # the boy lies on his back, head at the push-bar end (local -x), feet forward (+x), arms by his sides
-BOY_LIE_Z = SH + 0.165
+BOY_LIE_Z = SH + 0.115
 def boy_lie(f):
     Ms = str_M(f); hd_ = str_head(f)
     # supine: flex -90 (face up); his head points along -x local, so yaw such that the body axis (head) = local -x
@@ -698,7 +699,7 @@ for idb in (bpy.data.materials["M_LightRed"].node_tree, bpy.data.materials["M_Li
 
 # ---------------------------------------------------------------- B9: the hospital - 11 days of sky, then the family walks out
 b0, b1 = BEAT["B9"]
-TL0, TL1 = 2345, 2436
+TL0, TL1 = 2345, 2412
 SUN = O["Sun"]; SUN.rotation_mode = 'XYZ'
 WBG = sc.world.node_tree.nodes["SkyBG"]
 WIN = bpy.data.materials["M_HospWindow"].node_tree.nodes["Principled BSDF"]
@@ -718,13 +719,17 @@ for idb in (sc.world.node_tree, SUN.data, SUN, bpy.data.materials["M_HospWindow"
     set_interp(idb, 'LINEAR')
 # the doors slide open (f2470-2496)
 for nm, sg in (("DoorL", -1), ("DoorR", 1)):
-    d = O[nm]; d.keyframe_insert("location", frame=2432); x0 = d.location.x
-    d.location.x = x0 + sg * 1.9; d.keyframe_insert("location", frame=2458)
+    d = O[nm]; d.keyframe_insert("location", frame=2408); x0 = d.location.x
+    d.location.x = x0 + sg * 1.9; d.keyframe_insert("location", frame=2432)
 # the family walks out toward the camera (-y): Mom (left of the boy as we see them = +x? -> she is on screen left), boy, Dad
-WALK0, WALK1 = 2440, END
+WALK0, WALK1 = 2420, END
 def fam_path(dx, y0=7.2, y1=3.3):  # (dx: Mom -0.50, Dad +0.55)
-    return lambda f: Vector((HX + dx, y0 + (y1 - y0) * smoothstep((f - WALK0) / (WALK1 - WALK0 + 40)) , 0))
-bpath, mpath2, dpath2 = fam_path(0.0, y0=8.2, y1=4.0), fam_path(-0.50, y0=8.2, y1=4.0), fam_path(0.55, y0=8.35, y1=4.15)
+    def p_(f):
+        u = max(0.0, min(1.0, (f - WALK0) / (WALK1 - WALK0)))
+        u = u * u / (2 * 0.12) if u < 0.12 else (u - 0.06) / 0.94      # ease in, then a steady walk
+        return Vector((HX + dx, y0 + (y1 - y0) * u, 0))
+    return p_
+bpath, mpath2, dpath2 = fam_path(0.0, y0=7.6, y1=3.0), fam_path(-0.50, y0=7.6, y1=3.0), fam_path(0.55, y0=7.75, y1=3.15)
 for H_, C_, pth, rig in ((HB, CB, bpath, BOY), (HMo, CMo, mpath2, MOM), (HD, CD, dpath2, DAD)):
     H_.walk(pth, lambda f: 0.0, WALK0, WALK1, stride=0.55 if rig is BOY else 0.65, lift=0.06, lean=4)
     walk_arms(C_, pth, WALK0, WALK1, stride=0.55 if rig is BOY else 0.65, amp=0.10)

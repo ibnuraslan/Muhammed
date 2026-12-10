@@ -205,9 +205,9 @@ def blinks(rig, frames, close_deg=26):
             for df, u in ((0, 0), (3, 1), (6, 1), (11, 0)):
                 pb.rotation_quaternion = Quaternion().slerp(q, u); pb.keyframe_insert("rotation_quaternion", frame=bf + df)
 
-def eyes_closed(rig, f0, f1, ramp=8):
+def eyes_closed(rig, f0, f1, ramp=8, deg=26):
     for s in "LR":
-        b = "orbicularis03." + s; pb = rig.pose.bones[b]; q = nudge_q(rig, b, Vector((0, 0, -1)), 26)
+        b = "orbicularis03." + s; pb = rig.pose.bones[b]; q = nudge_q(rig, b, Vector((0, 0, -1)), deg)
         for f, u in ((f0, 0), (f0 + ramp, 1), (f1 - ramp, 1), (f1, 0)):
             pb.rotation_quaternion = Quaternion().slerp(q, u); pb.keyframe_insert("rotation_quaternion", frame=f)
 
