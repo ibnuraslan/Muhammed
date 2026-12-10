@@ -80,7 +80,7 @@ Same format as above: one packed `.blend` per folder on `claude/beautiful-ptolem
 | B15 | NatashaRyan | `blender/NatashaRyan_v003/` | **READY TO RENDER (frames 1–2136)**, watched moving |
 | B04 | LincolnAssassination | `blender/LincolnAssassination_v003/` | **READY TO RENDER (frames 1–1503)**, watched moving |
 | B34 | LakeSword | `blender/LakeSword_v003/` | **READY TO RENDER (frames 1–1826)**, watched moving |
-| B31 | NeverBathed | `blender/NeverBathed_v003/` | **READY TO RENDER (frames 1–1728)**, watched moving |
+| B31 | NeverBathed | `blender/NeverBathed_v005/` on claude/b2v4-never-bathed (md5 bb1cabe66203f5c130ccd78cce60d771; new animated style, matted hair, finger scan 0, texture check CLEAN, worst 85.5 s) | **READY TO RENDER (frames 1–1728)**, watched moving; v003/v004 superseded |
 | B05 | LoveCanal | `blender/LoveCanal_v003/` | **READY TO RENDER (frames 1–1966)**, watched moving |
 | B32 | KidHacker | `blender/KidHacker_v003/` | **READY TO RENDER (frames 1–2234)**, watched moving |
 | B28 | CrocodileFriend | `blender/CrocodileFriend_v003/` | **READY TO RENDER (frames 1–1895)**, watched moving |
