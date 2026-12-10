@@ -367,10 +367,14 @@ def key_rest_hand(r, s_, f):
     pb = r.pose.bones["IK_hand." + s_]; pb.location, pb.rotation_quaternion = HAND_KEYS[(r.name, s_)]
     pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
 
-def key_rest_up(r, s_, f, dz):
-    # the resting hand raised dz straight up in its resting orientation (nothing turns while the fingers are near the lid)
+def key_rest_up(r, s_, f, dz, back, fw):
+    # the resting hand raised dz and drawn back from the thwart in front of the seat, in its resting orientation (the
+    # finger scan found the fingertips swinging forward into the thwart's back face as the hand rose)
     pb = r.pose.bones["IK_hand." + s_]; pb.location, pb.rotation_quaternion = HAND_KEYS[(r.name, s_)]
-    bpy.context.view_layer.update(); M = pb.matrix.copy(); M.translation.z += dz; pb.matrix = M
+    sc.frame_set(f); bpy.context.view_layer.update()
+    Mw = r.matrix_world @ pb.matrix
+    Mw.translation += (WB.matrix_world.to_3x3() @ fw).normalized() * (-back) + Vector((0, 0, dz))
+    pb.matrix = r.matrix_world.inverted() @ Mw
     pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
 
 SHADE0, SHADE1 = B[6] + 205, B[6] + 285          # around the surge reaching the carrier
@@ -388,7 +392,7 @@ for i_, r in enumerate(SAILORS):
     W_mid = hc + fw * 0.34 + Vector((0, 0, -0.10)) + sideR * 0.12      # the hand arcs up in front of the chin (clear of hair, face, brim)
     for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 - 11 + o_, "lift"), (SHADE0 - 5 + o_, "mid"), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True),
                    (SHADE1 + 15 + o_, "mid"), (SHADE1 + 24 + o_, "lift"), (SHADE1 + 30 + o_, False)):
-        if up_ == "lift": key_rest_up(r, "R", f, 0.16)
+        if up_ == "lift": key_rest_up(r, "R", f, 0.16, 0.05, fw)
         elif up_ == "mid": H.key_hand("R", f, W_mid, d_, n_, pole=pole)
         elif up_: H.key_hand("R", f, W, d_, n_, pole=pole)
         else:
