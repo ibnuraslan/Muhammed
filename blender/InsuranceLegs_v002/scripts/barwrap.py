@@ -96,7 +96,7 @@ def _axis_dist_L(body, ids, c, a, L):
 REFIT = []
 _AV = {}
 def _inside_any(body, ids, avoid):
-    """per group: True if any vertex lies inside one of the `avoid` meshes (parity of +z crossings, near verts only)"""
+    """per group: True if any vertex lies inside (behind the nearest face of) or within 0.6 mm of one of the `avoid` meshes"""
     if not avoid: return {k: False for k in ids}
     dg = bpy.context.evaluated_depsgraph_get(); ev = body.evaluated_get(dg); me = ev.to_mesh(); M = ev.matrix_world
     out = {k: False for k in ids}
@@ -109,15 +109,11 @@ def _inside_any(body, ids, avoid):
             if out[k]: continue
             for i in vs:
                 lp = Mi @ (M @ me.vertices[i].co)
-                nr = t.find_nearest(lp, 0.03)
+                nr = t.find_nearest(lp, 0.012)
                 if nr[0] is None: continue
-                if nr[3] < 0.0004: out[k] = True; break
-                n_ = 0; q = lp.copy()
-                for _ in range(40):
-                    h = t.ray_cast(q, up, 5.0)
-                    if h[0] is None: break
-                    n_ += 1; q = h[0] + up * 1e-5
-                if n_ % 2: out[k] = True; break
+                # inside = behind the nearest face (thin, open parts such as the levers defeat a crossing count),
+                # or closer than 0.6 mm to it
+                if nr[3] < 0.0006 or (lp - nr[0]).dot(nr[1]) < 0: out[k] = True; break
     ev.to_mesh_clear(); return out
 def refit_grip(rig, s, f, C, A, R, L, gap=0.0005, avoid=()):
     body = bpy.data.objects[rig.name + ".body"]; key = (rig.name, s)

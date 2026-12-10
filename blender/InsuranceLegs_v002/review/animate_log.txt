@@ -14,9 +14,9 @@ desk settle (frame, side, gap mm): worst (2400, 'L', -0.2) max (2666, 'L', 46.8)
 BARWRAP Agent R R mm 24.0 axis off palm mm 45.0 curl {'f2': 0.28, 'f3': 0.3, 'f4': 0.24, 'f5': 0.07, 'thumb': 0.0} skin gap mm {'f2': 0.4, 'f3': 0.3, 'palm': 1.2, 'f4': 0.3, 'f5': 0.2, 'thumb': -7.6}
 stamp grip: wrist to handle at the slam (m) 0.086 target was 0.076
 stamp deviation from plan (mm), worst (2523, 11.1) slam [(2545, 0.0)]
-grip refit Doc n 472 min skin gap mm 0.2 max 0.2
-grip refit Rick n 356 min skin gap mm 0.2 max 0.4
-grip refit Agent n 1 min skin gap mm 0.3 max 0.3
+grip refit Doc n 472 min skin gap mm 0.8 max 0.8
+grip refit Rick n 356 min skin gap mm 0.8 max 0.9
+grip refit Agent n 1 min skin gap mm 0.8 max 0.8
 notes ok
 v002 interpolation: keys set back to BEZIER 132186 relocation keys kept CONSTANT [('Doc', 599), ('Moto', 830), ('Rick', 475), ('Rick', 830), ('Rick', 1979)]
 blanket f200 y -6.75 -5.66 z 0.86 1.31 rick knee (0.15, -6.08, 1.14)
