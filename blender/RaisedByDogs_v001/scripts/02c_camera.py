@@ -80,7 +80,7 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (WF(72) + 52, (4.2, -3.5, 2.3), PT((LOGO.x, LOGO.y, LOGO.z)), 42),
     (WF(72) + 77, (4.5, -3.9, 2.35), PT((LOGO.x, LOGO.y, LOGO.z)), 45),
     (WF(72) + 138, (4.6, -4.1, 2.3), PT((LOGO.x, LOGO.y, LOGO.z)), 48),
-    (WF(72) + 156, (4.5, -3.7, 3.0), PT((9.0, 6.0, 2.0)), 24),
+    (WF(72) + 154, (4.0, -2.2, 3.4), PT((LOGO.x, LOGO.y, LOGO.z)), 24),
     (WF(80) + 16, (3.2, -2.6, 3.4), MIX(PT((-0.4, -2.6, 0.3)), HEAD(0.1, rig=R1), 0.4), 24),
     (WF(82) + 14, (-0.3, -1.5, 2.8), PT((-0.4, -2.6, 0.2)), 24),
     # the lunge and "protected her" from the south-west: the black dog beside her, Rescuer 1 to the right
