@@ -440,7 +440,18 @@ for o in (DYN, STRAP, FUSE): o.hide_viewport = False; o.hide_render = False
 appear_unseen([O["Match"]], nf(1426), nf(1452), "match in hand")
 # the strap ring and the sticks each appear on a frame the camera cannot see them (no common frame exists)
 _sf = next((f for f in range(740, 972) if not in_view([STRAP], f)), None)
-_bf = next((f for f in range(max(_sf or 740, 776), 972) if not in_view([DYN, FUSE], f, margin=0.0)), None)
+def geo_in_view(o, f, every=6):
+    """points ON the object's evaluated geometry (a curve's bound box has corners hanging in the air)"""
+    fs(f); dg_ = bpy.context.evaluated_depsgraph_get(); cp = CAM.matrix_world.translation
+    ev = o.evaluated_get(dg_); me = ev.to_mesh(); pts = [o.matrix_world @ v.co for v in me.vertices][::every]; ev.to_mesh_clear()
+    for q in pts:
+        v = world_to_camera_view(sc, CAM, q)
+        if v.z > 0 and 0 <= v.x <= 1 and 0 <= v.y <= 1:
+            d = q - cp; o0 = cp + d.normalized() * 0.03
+            hit, loc, n_, i_, ob, *_ = sc.ray_cast(dg_, o0, d.normalized(), distance=d.length - 0.01)
+            if not hit or ob in (o,): return True
+    return False
+_bf = next((f for f in range(max(_sf or 740, 776), 972) if not geo_in_view(DYN, f) and not geo_in_view(FUSE, f)), None)
 if _sf is None: _sf = 972; log("APPEAR_SEEN strap", _sf)
 if _bf is None: _bf = 972; log("APPEAR_SEEN bundle", _bf)
 vis(STRAP, 1, False); vis(STRAP, _sf, True)

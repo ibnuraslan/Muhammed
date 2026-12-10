@@ -280,6 +280,11 @@ fs(1126)
 _fq = {pb.name: pb.rotation_quaternion.copy() for pb in MAN.pose.bones if pb.name.startswith("finger")}
 for n_, q_ in _fq.items():
     pb = MAN.pose.bones[n_]; pb.rotation_quaternion = q_; pb.keyframe_insert("rotation_quaternion", frame=1198, group=n_)
+# v002 (finger check): the release: both open hands lift 6 cm off the handle (toward him) before they drop
+for s_ in "LR":
+    fs(1198); Mg = MAN.matrix_world @ MAN.pose.bones["IK_hand." + s_].matrix
+    Mr = Mg.copy(); Mr.translation = Mg.translation + HD2 * 0.06 + Vector((0, 0, 0.02))
+    ctrl.key_world("IK_hand." + s_, 1201, Mr, rot=True); apply_pose(MAN, s_, "relaxed", 1201)
 # axe wobbles on each yank (it stays stuck)
 AXH.rotation_mode = 'QUATERNION'; M0 = AXH.matrix_basis.copy()
 for f, a_ in ((1126, 0.0), (1140, 1.5), (1152, 0.0), (1168, 2.0), (1184, 0.0)):
@@ -287,7 +292,7 @@ for f, a_ in ((1126, 0.0), (1140, 1.5), (1152, 0.0), (1168, 2.0), (1184, 0.0)):
     AXH.keyframe_insert("location", frame=f); AXH.keyframe_insert("rotation_quaternion", frame=f)
 AX_BACK = AX_STAND + HD2 * 0.55
 H.walk(path_fn([(1200, (AX_STAND.x, AX_STAND.y)), (1222, (AX_BACK.x, AX_BACK.y))]), lambda f: yaw_of(-HD2), 1200, 1222, stride=0.45)
-for f in range(1200, 1223, 4): hands_hang(f, out=0.03)
+for f in range(1205, 1223, 4): hands_hang(f, out=0.03)
 hands_hang(1222, out=0.03)
 for f in range(1222, 1272, 8):
     stand(H, ctrl, f, AX_BACK, yaw_of(-HD2), flex=-2.0); hands_hang(f)
@@ -353,7 +358,7 @@ PRH = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.45)) + cdir * 0.1 - csi
 fs(1430); MATCH.matrix_world = W(MAN, "wrist.R") @ R_PINCH; MATCH.keyframe_insert("location", frame=1); MATCH.keyframe_insert("rotation_quaternion", frame=1)
 owner_switch(MATCH, 1431, MAN, "wrist.R", log=log)
 apply_pose(MAN, "R", "pinch", 1431)
-HOLD = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.24)) + cdir * 0.30 - cside * 0.04
+HOLD = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.12)) + cdir * 0.22 - cside * 0.04      # well above the lid
 SDIR = (cdir * 0.55 + UP * 0.83).normalized()
 for f, lift in ((1452, 0.0), (1457, 0.035), (1461, 0.0), (1468, 0.01)):
     fs(f - 1); Kw = KMATCH(HOLD() + UP * lift, SDIR)
