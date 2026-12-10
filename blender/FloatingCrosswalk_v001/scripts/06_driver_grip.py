@@ -152,6 +152,41 @@ for rn, car in PAIRS:
         set_all(g["IK_hand." + side]["location"], [loc0[i] + d[i] for i in range(3)])
         print("DRVGRIP", rn, side, "crossings", n, "finger open k", k, "IK offset", d, flush=True)
 
+# 3b. the wrist limits clamp the hand roll differently as the body leans (braking, acting), so one offset is
+#     not clean at every key: per IK key, walk the hand in 5 mm steps from the previous key's offset until the
+#     rim is clean and the skin still touches it.
+def score(rig, Wr, wheel, side, f):
+    sc.frame_set(f)
+    n = crossings(rig, Wr, wheel)[side]
+    return n + (1000 if gap(rig, Wr, wheel, side) > 0.004 else 0)
+DIRS = [Vector(v) * 0.005 for v in ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1))]
+for rn, car in PAIRS:
+    rig = O[rn]; Wr = wear(rig); wheel = O[car + "_Steering_wheel_GEN4DR_INTERIOR_0"]
+    for side in "LR":
+        L = chans(rig, side)["IK_hand." + side]["location"]
+        base = [L[i].keyframe_points[0].co.y for i in range(3)]
+        nk = len(L[0].keyframe_points)
+        d = Vector(); bad = []
+        for j in range(nk):
+            f = round(L[0].keyframe_points[j].co.x)
+            def put(dd):
+                for i in range(3):
+                    kp = L[i].keyframe_points[j]; v = base[i] + dd[i]; dy = v - kp.co.y
+                    kp.co.y = v; kp.handle_left.y += dy; kp.handle_right.y += dy
+                    L[i].update()
+            put(d); sc_ = score(rig, Wr, wheel, side, f); it = 0
+            while sc_ > 0 and it < 8:
+                cands = []
+                for st in DIRS:
+                    if (d + st).length > 0.03: continue
+                    put(d + st); cands.append((score(rig, Wr, wheel, side, f), (d + st).length, d + st))
+                cands.sort(key=lambda c: (c[0], c[1]))
+                if not cands or cands[0][0] >= sc_: break
+                sc_, _, d = cands[0]; d = d.copy(); it += 1
+            put(d)
+            if sc_ > 0: bad.append((f, sc_))
+        print("DRVGRIP", rn, side, "per-key pass: keys", nk, "not clean", bad, flush=True)
+
 # 4. the road wheels: 01_set took the rolling radius from the first "wheel_" object, the steering wheel
 #    (0.151 m), so the tyres spun about twice too fast. Scale their spin to the tyre radius.
 sc.frame_set(1)
