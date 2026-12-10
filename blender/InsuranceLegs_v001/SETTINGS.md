@@ -20,5 +20,6 @@ DA KRAS FILMS on the motorcycle's red top case: the back face at about f419–46
 ## Test frames
 - **112**: the ER gurney
 - **534**: the ride, with the logo
+- **1100**: Dr. Hale over-the-shoulder on the thermometer
 - **1510**: the garage, the cooler and the clock
 - **2158**: the FRAUD slam
