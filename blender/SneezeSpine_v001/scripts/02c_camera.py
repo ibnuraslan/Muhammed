@@ -36,16 +36,16 @@ SEGS = [
     (JOLT + (X1 - JOLT) * 4 // 10,  lambda: orbit(C0, 1.00, 215, 1.20), lambda: GLOWP(JOLT + (X1 - JOLT) * 4 // 10).lerp(face(JOLT + (X1 - JOLT) * 4 // 10), 0.30), 26),
     (X1 - 30,    lambda: GLOWP(X1 - 30) + P(0.02, 0.75, 0.40), lambda: GLOWP(X1 - 30) + P(0, 0, 0.24), 28),
     # B (director round 3): the rupture as an x-ray inside her lower back; every <=0.7 s of spine cuts back to her face
-    (X1,         lambda: XV(X1, 0.30, 0.10, 0.06), lambda: LUMB(X1), 38),
-    (X1 + 34,    lambda: XV(X1 + 34, 0.24, 0.06, 0.03), lambda: LUMB(X1 + 34), 40),
+    (X1,         lambda: XV(X1, 0.66, 0.34, 0.08), lambda: LUMB(X1), 60),
+    (X1 + 34,    lambda: XV(X1 + 34, 0.60, 0.30, 0.05), lambda: LUMB(X1 + 34), 66),
     (X1 + 44,    lambda: face(X1 + 44) + fdir(X1 + 44) * 0.50 + P(0, 0, 0.02), lambda: face(X1 + 44), 34),
     (X1 + 76,    lambda: face(X1 + 76) + fdir(X1 + 76) * 0.42 + P(0, 0, 0.01), lambda: face(X1 + 76), 36),
-    (X1 + 86,    lambda: XV(X1 + 86, 0.26, 0.02, -0.02), lambda: HPW(X1 + 86), 40),
-    (X1 + 116,   lambda: XV(X1 + 116, 0.20, 0.00, -0.03), lambda: HPW(X1 + 116), 42),
+    (X1 + 86,    lambda: XV(X1 + 86, 0.66, 0.26, -0.04), lambda: HPW(X1 + 86), 64),
+    (X1 + 116,   lambda: XV(X1 + 116, 0.58, 0.24, -0.05), lambda: HPW(X1 + 116), 72),
     (X1 + 126,   lambda: face(X1 + 126) + fdir(X1 + 126) * 0.85 + P(0, 0, -0.12), lambda: face(X1 + 126) + P(0, 0, -0.18), 30),
     (X1 + 160,   lambda: face(X1 + 160) + fdir(X1 + 160) * 0.70 + P(0, 0, -0.08), lambda: face(X1 + 160) + P(0, 0, -0.12), 32),
-    (X1 + 170,   lambda: XV(X1 + 170, 0.22, -0.02, 0.02), lambda: HPW(X1 + 170).lerp(LUMB(X1 + 170), 0.5), 40),
-    (X2 - 8,     lambda: XV(X2 - 8, 0.17, 0.00, 0.00), lambda: HPW(X2 - 8).lerp(LUMB(X2 - 8), 0.5), 42),
+    (X1 + 170,   lambda: XV(X1 + 170, 0.62, 0.32, 0.06), lambda: HPW(X1 + 170).lerp(LUMB(X1 + 170), 0.5), 64),
+    (X2 - 8,     lambda: XV(X2 - 8, 0.56, 0.28, 0.04), lambda: HPW(X2 - 8).lerp(LUMB(X2 - 8), 0.5), 74),
     # C: back to the living-room wide: the knees buckle, the drop onto the sofa (logo cushion), the pain close-up
     (X2 + 10,    lambda: P(P0.x + 0.15, P0.y - 1.55, 1.05), lambda: face(X2 + 10) + P(0, 0, -0.12), 28),
     (BK + 30,    lambda: P(P0.x + 0.35, P0.y - 1.65, 1.08), lambda: face(BK + 30) + P(0, 0, -0.10), 28),
@@ -85,18 +85,18 @@ SEGS = [
     (X5 + 30,    lambda: P(OX - 0.95, -1.15, 1.55), lambda: P(OX - 0.45, 0.25, 1.12), 22),
     (X5 + 42,    lambda: P(OX - 0.20, -1.30, 1.90), lambda: P(OX - 0.30, 0.05, 1.00), 22),
     (X5 + 70,    lambda: P(OX - 0.05, -1.20, 1.80), lambda: P(OX - 0.25, 0.05, 1.00), 24),
-    (X5 + 82,    lambda: face(X5 + 82, SURG) + P(-0.30, -0.60, 0.05), lambda: face(X5 + 82, SURG), 32),
-    (X5 + 110,   lambda: face(X5 + 110, SURG) + P(-0.20, -0.55, 0.02), lambda: face(X5 + 110, SURG), 34),
-    (X5 + 122,   lambda: XVF(X5 + 122, 0.36, -0.06, 0.03), lambda: LUMB(X5 + 122), 38),
-    (X5 + 150,   lambda: XVF(X5 + 150, 0.30, -0.05, 0.00), lambda: LUMB(X5 + 150), 40),
+    (X5 + 82,    lambda: face(X5 + 82, SURG) + P(-0.45, -0.95, 0.10), lambda: face(X5 + 82, SURG), 32),
+    (X5 + 110,   lambda: face(X5 + 110, SURG) + P(-0.35, -0.90, 0.06), lambda: face(X5 + 110, SURG), 34),
+    (X5 + 122,   lambda: XVF(X5 + 122, 0.66, -0.34, 0.04), lambda: LUMB(X5 + 122), 62),
+    (X5 + 150,   lambda: XVF(X5 + 150, 0.60, -0.32, 0.00), lambda: LUMB(X5 + 150), 70),
     (X5 + 162,   lambda: face(X5 + 162) + P(0.05, -0.42, 0.22), lambda: face(X5 + 162), 34),
     (X5 + 190,   lambda: face(X5 + 190) + P(0.00, -0.36, 0.18), lambda: face(X5 + 190), 36),
-    (X5 + 202,   lambda: XVF(X5 + 202, 0.36, 0.02, -0.02), lambda: LUMB(X5 + 202), 38),
-    (X5 + 230,   lambda: XVF(X5 + 230, 0.30, 0.04, 0.00), lambda: LUMB(X5 + 230), 40),
-    (X5 + 242,   lambda: face(X5 + 242, SURG) + P(-0.25, -0.50, 0.00), lambda: face(X5 + 242, SURG), 34),
-    (X5 + 270,   lambda: face(X5 + 270, SURG) + P(-0.18, -0.46, 0.02), lambda: face(X5 + 270, SURG), 36),
-    (X5 + 280,   lambda: XVF(X5 + 280, 0.30, -0.04, 0.00), lambda: HPW(X5 + 280), 40),
-    (X5 + 310,   lambda: XVF(X5 + 310, 0.24, -0.03, 0.00), lambda: HPW(X5 + 310), 42),
+    (X5 + 202,   lambda: XVF(X5 + 202, 0.66, -0.30, -0.04), lambda: LUMB(X5 + 202), 62),
+    (X5 + 230,   lambda: XVF(X5 + 230, 0.60, -0.28, -0.02), lambda: LUMB(X5 + 230), 70),
+    (X5 + 242,   lambda: face(X5 + 242, SURG) + P(-0.40, -0.95, 0.04), lambda: face(X5 + 242, SURG), 34),
+    (X5 + 270,   lambda: face(X5 + 270, SURG) + P(-0.30, -0.90, 0.02), lambda: face(X5 + 270, SURG), 36),
+    (X5 + 280,   lambda: XVF(X5 + 280, 0.64, -0.32, 0.02), lambda: HPW(X5 + 280), 64),
+    (X5 + 310,   lambda: XVF(X5 + 310, 0.58, -0.30, 0.00), lambda: HPW(X5 + 310), 72),
     (X5 + 320,   lambda: face(X5 + 320) + P(0.05, -0.45, 0.20), lambda: face(X5 + 320), 34),
     (X6,         lambda: face(X6) + P(0.02, -0.30, 0.12), lambda: face(X6), 38),
   ],
@@ -140,7 +140,7 @@ for ks in seg_data:
         CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); cam_d.keyframe_insert("lens", frame=f)
         dist = (t - p).length
         cam_d.dof.focus_distance = dist
-        xr_close = in_window(f) and (t - LUMB(f)).length < 0.12
+        xr_close = in_window(f) and (t - LUMB(f)).length < 0.15
         cam_d.dof.aperture_fstop = 8.0 if xr_close else (2.8 if dist < 1.3 else 5.6)
         cam_d.dof.keyframe_insert("focus_distance", frame=f); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
 set_interp(CAM, 'CONSTANT'); set_interp(cam_d, 'CONSTANT')
