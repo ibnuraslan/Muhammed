@@ -14,6 +14,18 @@ CNTP = Vector(sc["CNT"])
 HV = Vector(sc["HISVIAL"]) + P(0, 0, 0.05)
 FL = ll(-81, 27)
 _YN = {"mamba": 0, "cobra": 1, "rattle": 2}
+def GLT(nm, f):
+    g0, g1, q, cum, sh, L = GL[nm]; return along(q, cum, sh(f) - 0.45 * L) + P(0, 0, 0.02)
+def GLC(nm, f):
+    return GLT(nm, f) + P(0.12, -0.46, 0.30)
+def FCAM(nm):
+    t = BP[nm]; G, d, sd = YG[_YN[nm]]; body = P(CX, CY, t.z)
+    side = sd if ((t + sd * 0.3) - body).length > ((t - sd * 0.3) - body).length else -sd
+    return t + side * 0.42 - d * 0.20 + P(0, 0, 0.16)
+def FACECAM(nm, f):
+    t = BP[nm]; G, d, sd = YG[_YN[nm]]; body = P(CX, CY, t.z)
+    side = sd if ((t + sd * 0.3) - body).length > ((t - sd * 0.3) - body).length else -sd
+    return FACE(f) + side * 0.30 + P(0.0, -0.58, -0.05)
 def BTGT(nm):
     G, d, sd = YG[_YN[nm]]; return BP[nm] - d * 0.05 + P(0, 0, 0.01)
 def BCAM(nm):
@@ -37,9 +49,9 @@ SEGS = [
     (B[2], lambda: P(-0.18, -1.00, 1.50), lambda: FACE(B[2]).lerp(COBH(B[2]), 0.25), 32),
     (B[2] + 45, lambda: P(-0.48, -0.62, 1.34), lambda: FACE(B[2] + 45).lerp(INJ, 0.55), 32),
     (B[2] + 95, lambda: INJ + P(0.40, -0.40, 0.22), lambda: INJ.lerp(FACE(B[2] + 95), 0.35), 36),
-    (B[2] + 150, lambda: INJ + P(0.30, -0.24, 0.14), lambda: INJ.lerp(FACE(B[2] + 150), 0.15), 40),
-    (TA - 12, lambda: INJ + P(0.24, -0.18, 0.11), lambda: INJ, 42),
-    (TA - 1, lambda: INJ + P(0.22, -0.16, 0.10), lambda: INJ, 44),
+    (B[2] + 150, lambda: INJ + P(0.42, -0.52, 0.30), lambda: INJ.lerp(FACE(B[2] + 150), 0.45), 34),
+    (TA - 12, lambda: INJ + P(0.36, -0.44, 0.26), lambda: INJ.lerp(FACE(TA - 12), 0.42), 34),
+    (TA - 1, lambda: INJ + P(0.33, -0.40, 0.24), lambda: INJ.lerp(FACE(TA - 1), 0.40), 34),
   ],
   [  # B: the blood stream: the venom cloud bursts in; red cells tumble; the plasma cell sheds antibodies that catch it
     VK(TA, 0.2, math.radians(90), 0.12, 1.4, math.radians(200), 0.1, 26),
@@ -52,7 +64,7 @@ SEGS = [
   ],
   [  # C: the 20 years: out of the needle in his arm -> an arc in front of him (counter, calendar, window behind)
      #    -> the bigger doses -> the counter at 700 -> into the window's sky
-    (TB, lambda: INJ + P(0.22, -0.16, 0.10), lambda: INJ, 44),
+    (TB, lambda: INJ + P(0.33, -0.40, 0.24), lambda: INJ.lerp(FACE(TB), 0.40), 34),
     (TB + 40, lambda: INJ + P(0.40, -0.40, 0.22), lambda: INJ.lerp(FACE(TB + 40), 0.40), 36),
     (CYC[0] + cf(30), lambda: VB_TOP + P(0.22, -0.42, 0.22), lambda: VB_TOP + P(0, 0, 0.07), 38),
     (CYC[0] + cf(120), lambda: INJ + P(0.36, -0.42, 0.20), lambda: INJ.lerp(FACE(CYC[0] + cf(120)), 0.35), 36),
@@ -62,27 +74,26 @@ SEGS = [
     (CYC[2] + cf(45), lambda: VB_TOP + P(0.16, -0.30, 0.12), lambda: VB_TOP + P(0, 0, 0.05), 40),
     (CYC[2] + cf(150), lambda: INJ + P(0.36, -0.42, 0.22), lambda: INJ.lerp(FACE(CYC[2] + cf(150)), 0.45), 36),
     (B[8] - 68, lambda: P(0.40, -0.95, 1.70), lambda: FACE(B[8] - 68).lerp(CNTP, 0.50), 30),
-    (B[8] - 30, lambda: CNTP + P(-0.02, -0.95, -0.02), lambda: CNTP, 30),
-    (TC - 1, lambda: CNTP + P(0.0, -0.80, 0.0), lambda: CNTP, 30),
+    (B[8] - 30, lambda: P(0.55, -1.15, 1.72), lambda: FACE(B[8] - 30).lerp(CNTP, 0.62), 32),
+    (TC - 1, lambda: CNTP + P(0.0, -0.85, 0.0), lambda: CNTP, 30),
   ],
   [  # D: the yard, 200 bites: out of the sky, down to him on the crate -> each strike seen close (head, fangs, forearm),
      #    his wince between, low ground-skimming moves -> his shrug -> push into the last bite
     (TC, lambda: P(CX - 0.6, CY - 3.4, 3.0), lambda: P(CX, CY - 0.4, 0.7), 26),
-    (B[8] + 8, lambda: FACE(B[8] + 8) + P(0.25, -0.85, -0.15), lambda: FACE(B[8] + 8) + P(0, 0, -0.12), 36),
-    (B[8] + 32, lambda: BCAM("mamba"), lambda: BTGT("mamba"), 40),
-    (B[8] + 66, lambda: BCAM("mamba"), lambda: BTGT("mamba"), 40),
-    (B[8] + 80, lambda: BTGT("mamba") + P(0.15, -0.70, 0.18), lambda: BTGT("mamba").lerp(FACE(B[8] + 80), 0.5), 36),
-    (B[8] + 100, lambda: FACE(B[8] + 100) + P(0.20, -0.60, -0.04), lambda: FACE(B[8] + 100), 40),
-    (B[8] + 140, lambda: BCAM("cobra"), lambda: BTGT("cobra"), 40),
-    (B[8] + 176, lambda: BCAM("cobra"), lambda: BTGT("cobra"), 40),
-    (B[8] + 190, lambda: BTGT("cobra") + P(0.10, -0.70, 0.18), lambda: BTGT("cobra").lerp(FACE(B[8] + 190), 0.5), 36),
-    (B[8] + 210, lambda: FACE(B[8] + 210) + P(-0.10, -0.60, -0.04), lambda: FACE(B[8] + 210), 40),
-    (B[9] + 50, lambda: BCAM("rattle"), lambda: BTGT("rattle"), 40),
-    (B[9] + 86, lambda: BCAM("rattle"), lambda: BTGT("rattle"), 40),
-    (B[9] + 100, lambda: BTGT("rattle") + P(0.10, -0.70, 0.18), lambda: BTGT("rattle").lerp(FACE(B[9] + 100), 0.5), 36),
-    (SHRUG + 20, lambda: FACE(SHRUG + 20) + P(0.10, -0.70, -0.06), lambda: FACE(SHRUG + 20) + P(0, 0, -0.05), 38),
-    (TD - 25, lambda: FACE(TD - 25) + P(0.05, -0.58, -0.03), lambda: FACE(TD - 25), 42),
-    (TD - 1, lambda: FACE(TD - 1) + P(0.03, -0.48, -0.02), lambda: FACE(TD - 1), 45),
+    (dict(BITES)["mamba"] - 46, lambda: GLC("mamba", dict(BITES)["mamba"] - 46), lambda: GLT("mamba", dict(BITES)["mamba"] - 46), 35),
+    (dict(BITES)["mamba"] - 28, lambda: GLC("mamba", dict(BITES)["mamba"] - 28), lambda: GLT("mamba", dict(BITES)["mamba"] - 28), 35),
+    (dict(BITES)["mamba"] - 6, lambda: FCAM("mamba"), lambda: BP["mamba"], 38),
+    (dict(BITES)["mamba"] + 12, lambda: FCAM("mamba") + P(0, 0.03, 0.01), lambda: BP["mamba"], 38),
+    (dict(BITES)["mamba"] + 42, lambda: FACECAM("mamba", dict(BITES)["mamba"] + 42), lambda: FACE(dict(BITES)["mamba"] + 42), 40),
+    (dict(BITES)["cobra"] - 28, lambda: GLC("cobra", dict(BITES)["cobra"] - 28), lambda: GLT("cobra", dict(BITES)["cobra"] - 28), 35),
+    (dict(BITES)["cobra"] - 6, lambda: FCAM("cobra"), lambda: BP["cobra"], 38),
+    (dict(BITES)["cobra"] + 12, lambda: FCAM("cobra") + P(0, 0.03, 0.01), lambda: BP["cobra"], 38),
+    (dict(BITES)["cobra"] + 42, lambda: FACECAM("cobra", dict(BITES)["cobra"] + 42), lambda: FACE(dict(BITES)["cobra"] + 42), 40),
+    (dict(BITES)["rattle"] - 28, lambda: GLC("rattle", dict(BITES)["rattle"] - 28), lambda: GLT("rattle", dict(BITES)["rattle"] - 28), 35),
+    (dict(BITES)["rattle"] - 6, lambda: FCAM("rattle"), lambda: BP["rattle"], 38),
+    (dict(BITES)["rattle"] + 12, lambda: FCAM("rattle") + P(0, 0.03, 0.01), lambda: BP["rattle"], 38),
+    (dict(BITES)["rattle"] + 42, lambda: FACECAM("rattle", dict(BITES)["rattle"] + 42), lambda: FACE(dict(BITES)["rattle"] + 42), 40),
+    (TD - 1, lambda: FACE(TD - 1) + P(0.06, -0.55, -0.04), lambda: FACE(TD - 1), 42),
   ],
   [  # E: his blood: a swarm of golden antibodies
     VK(TD, 13.2, math.radians(70), 0.1, 1.4, math.radians(200), 0.1, 26),
@@ -97,10 +108,9 @@ SEGS = [
     (TE + 150, lambda: P(-0.15, BENCH_Y - 0.80, 1.40), lambda: FACE_R(TE + 150).lerp(HV, 0.35), 36),
     (TE + 205, lambda: P(-0.35, BENCH_Y - 0.75, 1.55), lambda: FACE_R(TE + 205), 40),
     (B[12] - 58, lambda: FL + P(0.02, -0.10, 0.48), lambda: FL + P(0, 0.02, 0), 30),
-    (B[12] - 34, lambda: P(-0.15, MAPC.y - 0.75, 1.62), lambda: P(0.0, GAP, 1.52), 32),
-    (B[12] + 40, lambda: P(-0.10, MAPC.y - 0.85, 1.70), lambda: P(0.0, GAP, 1.45), 30),
-    (B[12] + 120, lambda: P(-0.40, MAPC.y - 0.95, 1.78), lambda: P(0.0, GAP - 0.2, 1.40), 30),
-    (END - 110, lambda: P(0.10, MAPC.y - 1.00, 1.75), lambda: P(0.0, GAP - 0.1, 1.45), 30),
+    (B[12] + 12, lambda: P(0.0, MAPC.y - 0.95, 1.66), lambda: P(0.0, GAP, 1.50), 28),
+    (B[12] + 120, lambda: P(-0.20, MAPC.y - 1.10, 1.78), lambda: P(0.0, GAP - 0.1, 1.45), 28),
+    (END - 110, lambda: P(0.05, MAPC.y - 1.10, 1.78), lambda: P(0.0, GAP - 0.1, 1.48), 28),
     (END - 50, lambda: P(-0.55, MAPC.y - 0.45, 1.62), lambda: FACE(END - 50), 38),
     (END, lambda: P(-0.62, MAPC.y - 0.12, 1.64), lambda: FACE(END), 45),
   ],
@@ -139,8 +149,20 @@ for f in sorted(CAMKEYS):
     # macro close-ups get a shallow depth of field (quality bar), wider shots stay sharp (f/8)
     cam_d.dof.focus_distance = dist; cam_d.dof.keyframe_insert("focus_distance", frame=f)
     cam_d.dof.aperture_fstop = max(5.6 + 2.4 * smoothstep((dist - 0.30) / 0.70), 12.0 - 22.0 * dist); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.3
-set_interp(CAM, 'CONSTANT'); set_interp(cam_d, 'CONSTANT')
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.15
+sc.render.keyframe_insert("motion_blur_shutter", frame=1)
+for _nm, _fb in BITES:                     # the dart is a smear: long shutter only on the 6 strike frames
+    for _f, _v in ((_fb - 3, 0.15), (_fb - 2, 0.9), (_fb + 3, 0.9), (_fb + 4, 0.15)):
+        sc.render.motion_blur_shutter = _v; sc.render.keyframe_insert("motion_blur_shutter", frame=_f)
+for _fc in iter_fcurves(sc.animation_data.action):
+    if "motion_blur_shutter" in _fc.data_path:
+        for _k in _fc.keyframe_points: _k.interpolation = 'CONSTANT'
+sc.render.motion_blur_shutter = 0.15
+set_interp(CAM, 'LINEAR'); set_interp(cam_d, 'LINEAR')   # linear between per-frame keys: no sub-frame jump in the shutter
+for _o in (CAM, cam_d):                                       # hard cuts only across the flash-card segment changes
+    for _fc in iter_fcurves(_o.animation_data.action):
+        for _k in _fc.keyframe_points:
+            if any(abs(_k.co.x - (_T - 1)) < 0.5 for _T in (TA, TB, TC, TD, TE)): _k.interpolation = 'CONSTANT'
 # no particle closer than 0.32 m to the lens in the vessel (no blurred blobs sweeping the frame)
 def _pos_fcurves(o):
     ad = o.animation_data

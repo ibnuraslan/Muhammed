@@ -217,12 +217,12 @@ BITE = [tip_bite, tip_bite + P(0.075, 0.0, 0.050), P(-0.10, -0.15, TT + 0.27), P
 REST = [P(0.30, -0.30, TT + 0.035), P(0.38, -0.30, TT + 0.035), P(0.46, -0.28, TT + 0.035), P(0.55, -0.24, TT + 0.035)]
 def cobra_A(f):
     if f <= 10:
-        u = ease((f + 4) / 14.0); pts = lerp_pts(cob_body(COCK), cob_body(BITE), u); jaw = 0.75 * u; hood = 1.0
+        u = ease((f + 4) / 14.0); pts = lerp_pts(cob_body(COCK), cob_body(BITE), u); jaw = 1.0 * u; hood = 1.0
     elif f <= 70:
-        pts = cob_body(BITE); jaw = 0.75; hood = 1.0
+        pts = cob_body(BITE); jaw = 1.0; hood = 1.0
         pts = [p + P(0, 0, 0.003 * math.sin(f * 0.9)) * (1 if i < 10 else 0) for i, p in enumerate(pts)]
     elif f <= 100:
-        u = ease((f - 70) / 30.0); pts = lerp_pts(cob_body(BITE), cob_body(REAR), u); jaw = 0.75 * (1 - u); hood = 1.0
+        u = ease((f - 70) / 30.0); pts = lerp_pts(cob_body(BITE), cob_body(REAR), u); jaw = 1.0 * (1 - u); hood = 1.0
     elif f <= B[2] + 40:
         pts = wiggle(cob_body(REAR), 0.012, f, per=90.0); jaw = 0.0; hood = 1.0
     elif f <= B[2] + 120:
@@ -400,7 +400,7 @@ for k, c0 in enumerate(CYC):
 look_at(MR, B[8] - 5, P(-0.3, -2.0, 1.55), limit=(60, 40))
 blinks(MAN, [M0 + 30, M0 + 150, M0 + 290, M0 + 420, M0 + 560, M0 + 700])
 # the counter rolls from 1 to 700 (hundreds, tens, units drums), the calendar sheds its pages, the window cycles day/night
-N0, N1 = B[6] + 5, B[7] - 10
+N0, N1 = B[6] + 5, CYC[2] + cf(200)
 def count(f):
     if f <= N0: return 1.0
     if f >= N1: return 700.0
@@ -521,65 +521,46 @@ def arm_out(f, dz=0.0, dx=0.0):
 def thigh_rest(f):
     # the right hand rests flat on the crate top at his right side (well clear of his lap)
     surface_hand(MR, "R", f, P(CRATE.x - 0.21, CRATE.y - 0.04, 0.472), P(-0.25, -1, 0), pose="relaxed", pole=P(CRATE.x - 0.75, CRATE.y + 0.3, 0.9))
-for f_ in (D0, B[9] + 140):
-    thigh_rest(f_)
-arm_out(D0)
-# bites: the mamba (from his left), the cobra (front), the rattlesnake (front right); a small jolt at each bite
-BITES = [("mamba", B[8] + 40), ("cobra", B[8] + 150), ("rattle", B[9] + 60)]
-for nm, fb in BITES:
-    arm_out(fb - 2); arm_out(fb + 4, dz=-0.025, dx=0.01); arm_out(fb + 30)
-SHRUG = B[9] + 120
-arm_out(SHRUG); arm_out(SHRUG + 30)
-surface_hand(MR, "L", SHRUG + 70, P(CRATE.x + 0.13, CRATE.y - 0.22, SEATZ + 0.045), P(-0.1, -1, -0.15), pose="relaxed", pole=P(CRATE.x + 0.7, CRATE.y + 0.4, 0.9))
-surface_hand(MR, "L", B[10] + 30, P(CRATE.x + 0.13, CRATE.y - 0.22, SEATZ + 0.045), P(-0.1, -1, -0.15), pose="relaxed", pole=P(CRATE.x + 0.7, CRATE.y + 0.4, 0.9))
-# shrug: clavicles up, head tilt, eyebrows up and a grin
-for f_, u in ((SHRUG, 0.0), (SHRUG + 18, 1.0), (SHRUG + 50, 1.0), (SHRUG + 70, 0.0)):
-    for s in "LR":
-        MR.key_rot("clavicle." + s, f_, [("Z", (12 if s == "L" else -12) * u)]) if "clavicle." + s in MR.PB else None
-# face: calm confidence, a sharp wince at each bite, then calm again; a big grin with the shrug
+# bites, implied (director's final staging): each snake's patterned body glides through the sand at his feet (no head in
+# frame), then a <=3-frame dart into the forearm shot, two small puncture dots, his wince turning into a grin
+SPAN = B[10] - B[8]
+BITES = [("mamba", B[8] + int(0.25 * SPAN)), ("cobra", B[8] + int(0.56 * SPAN)), ("rattle", B[8] + int(0.87 * SPAN))]
+for f_ in (D0, B[10] + 30):
+    arm_out(f_)
+SHRUG = BITES[2][1] + 30
+# right hand on his right hip (never in his lap)
+def hip_rest(f):
+    surface_hand(MR, "R", f, P(CRATE.x - 0.19, CRATE.y + 0.03, SEATZ + 0.12), P(0.05, -0.35, -1), pose="relaxed",
+                 pole=P(CRATE.x - 0.75, CRATE.y + 0.35, 1.0), normal=(1, 0, -0.2))
+for f_ in (D0, B[10] + 30):
+    hip_rest(f_)
+for f_, u in ((SHRUG, 0.0), (SHRUG + 15, 1.0), (SHRUG + 40, 1.0), (SHRUG + 60, 0.0)):
+    for s_ in "LR":
+        MR.key_rot("clavicle." + s_, f_, [("Z", (12 if s_ == "L" else -12) * u)]) if "clavicle." + s_ in MR.PB else None
 key_face(MAN, D0, smile=0.4, brow=0.2)
 for nm, fb in BITES:
-    key_face(MAN, fb - 6, smile=0.35, brow=0.1)
-    key_face(MAN, fb + 3, smile=-0.5, brow=-0.9, squint=0.9, jaw=0.15)
-    key_face(MAN, fb + 22, smile=-0.3, brow=-0.6, squint=0.6, jaw=0.05)
-    key_face(MAN, fb + 48, smile=0.45, brow=0.25, squint=0.0)
-key_face(MAN, SHRUG + 18, smile=1.0, brow=1.0); key_face(MAN, SHRUG + 60, smile=0.9, brow=0.6); key_face(MAN, B[10] + 30, smile=0.7, brow=0.3)
-blinks(MAN, [D0 + 20, B[8] + 100, B[9] + 20, SHRUG + 70])
-for f_, tgt in ((D0, ARM_W + P(0.3, -0.8, 0.0)), (B[8] + 30, ARM_W + P(0.2, -0.6, 0.05)), (B[8] + 130, ARM_W + P(0, -0.7, 0.05)), (B[9] + 50, ARM_W + P(-0.3, -0.6, 0.0)),
-                (SHRUG, P(CRATE.x - 0.5, CRATE.y - 2.5, 1.0)), (B[10] + 30, P(CRATE.x - 0.3, CRATE.y - 2.5, 1.0))):
-    look_at(MR, f_, tgt, limit=(60, 45))
-# snakes in the yard
-fs(B[8] + 40)
+    key_face(MAN, fb - 8, smile=0.35, brow=0.1)
+    key_face(MAN, fb + 4, smile=-0.6, brow=-0.9, squint=0.9, jaw=0.15)
+    key_face(MAN, fb + 24, smile=-0.3, brow=-0.6, squint=0.6, jaw=0.05)
+    key_face(MAN, fb + 40, smile=0.9, brow=0.6, squint=0.0)
+key_face(MAN, B[10] + 30, smile=0.9, brow=0.4)
+blinks(MAN, [D0 + 20] + [fb + 60 for nm, fb in BITES[:2]])
+for nm, fb in BITES:
+    look_at(MR, fb - 20, ARM_W + P(0.0, -0.5, -0.3), limit=(60, 45))
+    look_at(MR, fb + 30, P(CRATE.x - 0.2, CRATE.y - 2.5, 1.1), limit=(60, 45))
+look_at(MR, D0, ARM_W + P(0.3, -0.8, 0.0), limit=(60, 45))
+fs(BITES[0][1])
 def bite_point(f, u, side=0.0):
     fs(f); w_ = Wh(MAN, "wrist.L"); e_ = Wh(MAN, "lowerarm01.L")
     return w_.lerp(e_, u) + P(side, 0, 0.035)
-def snake_strike(S, base_pts_fn, strike_pts_fn, fb, f0, f1, jaw_open=0.7, hood=None, rattle_tail=False):
-    for f_ in range(f0, f1 + 1):
-        if f_ < fb - 10:
-            pts = wiggle(base_pts_fn(f_), 0.01, f_, per=60.0); jaw = 0.0; tg = tongue_flick(f_, f0, every=55)
-        elif f_ < fb:
-            u = ease((f_ - fb + 10) / 10.0); pts = lerp_pts(base_pts_fn(f_), strike_pts_fn(f_), u); jaw = jaw_open * u; tg = 0.0
-        elif f_ < fb + 26:
-            pts = strike_pts_fn(f_); jaw = jaw_open; tg = 0.0
-        elif f_ < fb + 46:
-            u = ease((f_ - fb - 26) / 20.0); pts = lerp_pts(strike_pts_fn(f_), base_pts_fn(f_), u); jaw = jaw_open * (1 - u); tg = 0.0
-        else:
-            pts = wiggle(base_pts_fn(f_), 0.01, f_, per=60.0); jaw = 0.0; tg = tongue_flick(f_, f0, every=55)
-        if rattle_tail:
-            pts = list(pts); n = len(pts)
-            for i in range(n - 8, n):
-                pts[i] = pts[i] + P(0.008 * math.sin(f_ * 2.6), 0.0, 0.0)
-        key_snake(S, f_, pts, jaw=jaw, hood=hood, tongue=tg)
 BP = {}
-BP["mamba"] = bite_point(B[8] + 40, 0.35, 0.02)
-BP["cobra"] = bite_point(B[8] + 150, 0.15, 0.0)
-BP["rattle"] = bite_point(B[9] + 60, 0.45, -0.02)
+BP["mamba"] = bite_point(BITES[0][1], 0.40, 0.02)
+BP["cobra"] = bite_point(BITES[1][1], 0.25, 0.0)
+BP["rattle"] = bite_point(BITES[2][1], 0.55, -0.02)
 CX, CY = CRATE.x, CRATE.y
 UP = P(0, 0, 1)
 YG = []
 def yard_shapes(bite, G, rise, R, coil_r=(0.07, 0.17), turns=1.6, cw=1):
-    """a ground S-curve body with the neck raised in an S (cocked), and the strike: the neck shoots up to the forearm,
-    the head points down onto it, the fangs at the skin"""
     G = Vector((G[0], G[1], R)); d = (bite - G); d.z = 0; d.normalize(); sd = Vector((-d.y, d.x, 0)); YG.append((G.copy(), d.copy(), sd.copy()))
     ground = [G - d * 0.10 + sd * 0.06, G - d * 0.24 - sd * 0.07, G - d * 0.38 + sd * 0.06, G - d * 0.50 - sd * 0.02]
     for p_ in ground: p_.z = R
@@ -594,12 +575,70 @@ def yard_shapes(bite, G, rise, R, coil_r=(0.07, 0.17), turns=1.6, cw=1):
     base = catmull_pts(cock + ground, 8) + tail
     stk = catmull_pts(strike + ground, 8) + tail
     return (lambda f: base), (lambda f: stk)
+GL = {}
+def glide_path(nm, G, d, sd, R, L):
+    """the approach through the sand: a gentle S on the ground ending at G (head first); returns (polyline, length)"""
+    c = [G - d * 1.25 + sd * 0.40, G - d * 0.80 - sd * 0.20, G - d * 0.38 + sd * 0.18, G]
+    q = catmull_pts([Vector((p_.x, p_.y, R)) for p_ in c], 14)
+    ext = q[0] - (q[1] - q[0]).normalized() * (L + 0.2)
+    q = [ext] + q
+    cum = [0.0]
+    for a_, b_ in zip(q, q[1:]): cum.append(cum[-1] + (b_ - a_).length)
+    return q, cum
+def along(q, cum, s_):
+    s_ = max(0.0, min(cum[-1], s_)); k = 0
+    while k < len(q) - 2 and cum[k + 1] < s_: k += 1
+    u = (s_ - cum[k]) / max(1e-9, cum[k + 1] - cum[k]); return q[k].lerp(q[k + 1], u)
+def snake_implied(S, nm, base_fn, strike_fn, fb, f0, f1, G, d, sd, R, jaw_open=0.7, hood=None, rattle_tail=False):
+    L = S["rig"]["L"]; q, cum = glide_path(nm, G, d, sd, R, L)
+    g0, g1 = fb - 72, fb - 16
+    sh = lambda f: cum[-1] - 0.95 * (1 - smoothstep((f - g0) / max(1, g1 - g0)))
+    GL[nm] = (g0, g1, q, cum, sh, L)
+    for f_ in range(f0, f1 + 1):
+        tg = 0.0; jaw = 0.0
+        if f_ <= g1:
+            h = sh(f_); n = 90
+            pts = [along(q, cum, h - L * i / n) for i in range(n + 1)]
+            pts = wiggle(pts, 0.035 if g0 <= f_ <= g1 else 0.01, f_, per=34.0, keep_head=3, waves=2.6)
+            tg = tongue_flick(f_, f0, every=40)
+        elif f_ < fb - 2:
+            u = ease((f_ - g1) / max(1, fb - 2 - g1)); h = sh(g1); n = 90
+            gp = wiggle([along(q, cum, h - L * i / n) for i in range(n + 1)], 0.035, g1, per=34.0, keep_head=3, waves=2.6)
+            pts = lerp_pts(gp, base_fn(f_), u)
+        elif f_ < fb:                                   # a 2-frame dart in, 1 frame on the arm, 3 frames out (blurred)
+            u = (f_ - fb + 2) / 2.0; pts = lerp_pts(base_fn(f_), strike_fn(f_), u); jaw = jaw_open * u
+        elif f_ == fb:
+            pts = strike_fn(f_); jaw = jaw_open
+        elif f_ < fb + 4:
+            u = (f_ - fb) / 3.0; pts = lerp_pts(strike_fn(f_), base_fn(f_), u); jaw = jaw_open * (1 - u)
+        else:
+            pts = wiggle(base_fn(f_), 0.008, f_, per=60.0); tg = tongue_flick(f_, f0, every=55)
+        if rattle_tail:
+            pts = list(pts); n_ = len(pts)
+            for i in range(n_ - 8, n_):
+                pts[i] = pts[i] + P(0.008 * math.sin(f_ * 2.6), 0.0, 0.0)
+        key_snake(S, f_, pts, jaw=jaw, hood=hood, tongue=tg)
 MAM_BASE, MAM_STR = yard_shapes(BP["mamba"], (BP["mamba"].x + 0.85, BP["mamba"].y - 0.30), 0.30, 0.024, coil_r=(0.08, 0.20), turns=2.0)
 COB_BASE, COB_STR = yard_shapes(BP["cobra"], (BP["cobra"].x + 0.10, BP["cobra"].y - 0.90), 0.34, 0.030, coil_r=(0.08, 0.18), cw=-1)
 RAT_BASE, RAT_STR = yard_shapes(BP["rattle"], (BP["rattle"].x + 0.40, BP["rattle"].y - 0.85), 0.20, 0.036, coil_r=(0.07, 0.16), turns=2.0)
-snake_strike(MAM, MAM_BASE, MAM_STR, BITES[0][1], D0, B[10] + 30, jaw_open=0.65)
-snake_strike(COB, COB_BASE, COB_STR, BITES[1][1], D0, B[10] + 30, jaw_open=0.65, hood=1.0)
-snake_strike(RAT, RAT_BASE, RAT_STR, BITES[2][1], D0, B[10] + 30, jaw_open=0.8, rattle_tail=True)
+for (S, nm, bf, sf, jo, hd, rt), (G, d, sd), RTE in zip(((MAM, "mamba", MAM_BASE, MAM_STR, 0.65, None, False), (COB, "cobra", COB_BASE, COB_STR, 0.65, 1.0, False),
+                                                        (RAT, "rattle", RAT_BASE, RAT_STR, 0.8, None, True)), YG, (0.024, 0.030, 0.036)):
+    fb = dict(BITES)[nm]
+    snake_implied(S, nm, bf, sf, fb, D0, B[10] + 30, G, d, sd, RTE, jaw_open=jo, hood=hd, rattle_tail=rt)
+# two small puncture dots on the forearm skin at each bite (no blood)
+M_DOT = bpy.data.materials.new("M_Puncture"); M_DOT.use_nodes = True
+M_DOT.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.35, 0.02, 0.03, 1)
+DOMB2 = dom_bones(O["Man.body"], MAN)
+for nm, fb in BITES:
+    fs(fb + 1)
+    pts_ = eval_points(O["Man.body"], lambda i: (DOMB2.get(i) or "").startswith("lowerarm") and (DOMB2.get(i) or "").endswith(".L"))
+    near = sorted(pts_, key=lambda t_: (t_[1] - (BP[nm] - P(0, 0, 0.035))).length)[0]
+    ax = (Wh(MAN, "lowerarm01.L") - Wh(MAN, "wrist.L")).normalized()
+    for k, off in enumerate((-0.007, 0.007)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0024, segments=10, ring_count=6, location=near[1] + near[2] * 0.0006 + ax * off)
+        dt_ = bpy.context.active_object; dt_.name = "OUT_Puncture_%s%d" % (nm, k); dt_.data.materials.append(M_DOT); dt_.scale = (1, 1, 0.35)
+        dt_.rotation_euler = near[2].to_track_quat('Z', 'Y').to_euler(); to_col(dt_, bpy.data.collections["OUT"])
+        vis(dt_, 1, False); vis(dt_, fb + 1, True); vis(dt_, B[10] + 5, False)
 # the rattlesnake and the mamba wait off the yard until then (their first keys are already in the yard: they are only
 # ever seen there); the mamba is not in the room
 log("cycle len", CL, "C_END", C_END)
@@ -664,7 +703,7 @@ for f_ in (B[12] + 60, B[12] + 150):
     apply_pose(RES, "R", "point", f_)
 surface_hand(RR, "R", B[12] + 190, P(R2.x - 0.14, EDGE_Y, MT + 0.012), P(-0.1, -1, 0), pose="relaxed", pole=P(R2.x - 0.7, GAP + 0.3, 1.0))
 surface_hand(RR, "R", END, P(R2.x - 0.14, EDGE_Y, MT + 0.012), P(-0.1, -1, 0), pose="relaxed", pole=P(R2.x - 0.7, GAP + 0.3, 1.0))
-look_at(RR, RELO, MAPC + P(0.2, 0, MT), limit=(60, 50)); look_at(RR, END - 80, MAPC + P(-0.5, 0.0, MT + 0.2), limit=(60, 50)); look_at(RR, END, P(-0.45, GAP, 1.55), limit=(70, 40))
+look_at(RR, RELO, MAPC + P(0.2, 0, MT), limit=(60, 50)); look_at(RR, B[12] + 40, MAPC + P(-0.3, 0.1, MT + 0.1), limit=(60, 50)); look_at(RR, B[12] + 110, P(-0.45, GAP, 1.62), limit=(70, 40)); look_at(RR, END, P(-0.45, GAP, 1.62), limit=(70, 40))
 key_face(RES, RELO, smile=0.5, brow=0.4); key_face(RES, END, smile=0.7, brow=0.3)
 # the man: old, at the map (he arrives while unseen)
 stand(HM, MR, RELO, M2, 8.0, flex=13.0); stand(HM, MR, END, M2, 8.0, flex=13.0)
@@ -717,6 +756,8 @@ for S, lon, lat, kind, fr in ((MCOB, 79, 22, "cobra", 0.55), (MMAM, 30, -12, "ma
         else:
             u = ease((f_ - fhit) / 25.0); pts = lerp_pts(catmull_pts(rise, 6) + tail(), catmull_pts(low, 6) + tail(), u); jaw = 0.3 * (1 - u); hood = 1 - u
         key_snake(S, f_, pts, jaw=jaw, hood=hood if kind == "cobra" else None, tongue=tongue_flick(f_, G0, every=40))
+for o_ in O:
+    if o_.name.startswith(("MapCobra", "MapMamba", "MapRattle")): o_.hide_render = True; o_.hide_viewport = True
 # glowing points (people protected) light up on the land as the shield spreads
 M_PT = bpy.data.materials.new("M_MapPoint"); M_PT.use_nodes = True
 for n_ in list(M_PT.node_tree.nodes):

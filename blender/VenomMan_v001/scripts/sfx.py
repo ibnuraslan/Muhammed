@@ -78,6 +78,8 @@ for f in range(ya + 20, yb, 37):                                    # birds, spa
         for k in range(rng.integers(2, 4)): put(chirp(2800 + rng.integers(0, 900)), f + 5 * k, 0.5)
 ra, rb = ev["rattle"]; put(rattle((rb - ra) / FPS), ra, 0.35)
 for f in ev["bites"]: put(whoosh(0.18), f - 9, 1.0); put(hiss(0.5, 0.8), f - 20); put(thump(110, 0.12), f, 0.8)
+for f in ev["bites"]:                      # the body sliding through the sand before each bite
+    x = lp(noise(0.95), 0.12) * 5; x *= env(len(x), 0.2, 0.4) * (0.6 + 0.4 * np.sin(np.linspace(0, 18, len(x))) ** 2); put(x, f - 72, 0.5)
 put(whoosh(0.4, up=False), ev["shrug"], 0.3)
 g0, g1 = ev["shield"]                                                # the shield: a soft rising shimmer of pings
 for k, f in enumerate(range(g0, g1, 14)):

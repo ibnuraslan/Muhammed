@@ -513,7 +513,7 @@ def antibody(name, m):
         chain((sx * 0.012, 0, 0.014), (sx * 0.085, 0, 0.100), 6, 0.022)
     o = join(beads, name); o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
 M_AB = mat("M_Antibody", (0.02, 0.55, 1.0), rough=0.25, emit=((0.05, 0.55, 1.0), 2.2))
-M_AB2 = mat("M_AntibodyGold", (1.0, 0.42, 0.0), rough=0.2, metal=0.3, emit=((1.0, 0.38, 0.0), 4.0))
+M_AB2 = mat("M_AntibodyGold", (0.95, 0.38, 0.0), rough=0.2, metal=0.5, emit=((1.0, 0.32, 0.0), 1.6))
 AB = antibody("VES_Antibody", M_AB); to_col(AB, C_VES)
 AB2 = antibody("VES_AntibodyGold", M_AB2); to_col(AB2, C_VES)
 # B cell (plasma cell) that releases the antibodies: a ruffled purple sphere
