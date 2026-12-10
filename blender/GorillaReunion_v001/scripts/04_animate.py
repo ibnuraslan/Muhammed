@@ -349,10 +349,10 @@ HO.walk(pa, lambda f: 0.0, 2800, 2870, stride=0.62, crouch=0.0, bob=0.012)
 for f in range(2800, 2871, 10): arms_down(HO, OB["Old"], f, 0.0, pa(f) + V((0, 0, 0.93)))
 STOP = pa(2870)
 SB.stand(2800, HUGP + V((0, 0.1, 0)), 0.0); gpose(SB, 2800, NEUT)
-pg = vp([(2805, HUGP + V((0, 0.1, 0))), (2870, V((0.15, -0.30, 0)))])
+pg = vp([(2805, HUGP + V((0, 0.1, 0))), (2870, V((0.34, 0.06, 0)))])     # ~0.6 m behind his held-back hand (arm clear of its face)
 SB.locomote(pg, lambda f: 0.0, 2805, 2870, stride=0.9, step=2)
 # the gorilla's left hand closes over his left hand (held back behind him at hip height)
-GRIP = STOP + V((0.36, 0.44, 0.92))      # his arm stretched back, hand clear of his hip
+GRIP = STOP + V((0.36, 0.42, 0.80))      # his arm stretched back and down, hand clear of his hip and of its face
 for f in (2885, 2930):
     HO.key_hand("L", f, GRIP + V((0, 0.0, -0.02)), V((0, 0.5, -1)), V((1, 0, 0)), pole=STOP + V((0.7, 0.2, 1.0)))
     apply_pose(OB["Old"], "L", "relaxed", f)
