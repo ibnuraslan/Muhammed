@@ -743,7 +743,7 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     L.new(um.outputs["Result"], gr.inputs["A"])
     L.new(gr.outputs["Result"], df.inputs["Color"]); L.new(gr.outputs["Result"], tl.inputs["Color"])
     # churned-spray surface: a fine noise bump so no puff reads as a smooth cotton ball up close
-    btc = N.new("ShaderNodeTexCoord"); bnz = N.new("ShaderNodeTexNoise"); bnz.inputs["Scale"].default_value = 0.12
+    btc = N.new("ShaderNodeTexCoord"); bnz = N.new("ShaderNodeTexNoise"); bnz.inputs["Scale"].default_value = 3.0
     bnz.inputs["Detail"].default_value = 8; bnz.inputs["Roughness"].default_value = 0.7; L.new(btc.outputs["Object"], bnz.inputs["Vector"])
     bbp = N.new("ShaderNodeBump"); bbp.inputs["Strength"].default_value = 0.75; L.new(bnz.outputs["Fac"], bbp.inputs["Height"])
     L.new(bbp.outputs[0], df.inputs["Normal"]); L.new(bbp.outputs[0], tl.inputs["Normal"])
@@ -951,7 +951,7 @@ ads_ = nts_.nodes.new("ShaderNodeAddShader"); nts_.links.new(ems_.outputs[0], ad
 trs_ = nts_.nodes.new("ShaderNodeBsdfTransparent"); mxs_ = nts_.nodes.new("ShaderNodeMixShader")
 nts_.links.new(mls.outputs[0], mxs_.inputs[0]); nts_.links.new(trs_.outputs[0], mxs_.inputs[1]); nts_.links.new(ads_.outputs[0], mxs_.inputs[2])
 nts_.links.new(mxs_.outputs[0], outs_.inputs["Surface"])
-bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=1.55, depth=1.0, location=(0, 0, 0.5), end_fill_type='NOTHING')
+bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=1.15, depth=1.0, location=(0, 0, 0.5), end_fill_type='NOTHING')
 SHC = bpy.context.active_object; SHC.name = "FX_ColumnShell"; to_col(SHC, C_FX)
 SHC.data.transform(Matrix.Translation(Vector((0, 0, 0.5)))); SHC.location = (0, 0, 0)
 SHC.data.materials.append(M_SHELL); SHC.visible_shadow = False
