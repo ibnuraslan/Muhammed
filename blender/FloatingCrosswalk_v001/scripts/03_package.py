@@ -27,13 +27,21 @@ cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmissi
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
+# de-duplicate images only when their PIXELS are identical (never by name: GLB textures such as Image_0 /
+# Image_0.001 are different pictures; the director's C18 note: a name de-dup swapped textures in the package)
+import hashlib
 first = {}
 for im in list(bpy.data.images):
-    key = re.sub(r"\.\d{3}$", "", im.name)
-    if key in first and im.size[:] == first[key].size[:]:
+    if im.size[0] == 0 or im.type != 'IMAGE': continue
+    try:
+        px = im.pixels[:]
+    except Exception:
+        continue
+    key = (tuple(im.size), hashlib.sha1(memoryview(bytearray(__import__("array").array("f", px).tobytes()))).hexdigest())
+    if key in first:
         im.user_remap(first[key]); bpy.data.images.remove(im)
     else:
-        first.setdefault(key, im)
+        first[key] = im
 KEEP2K = ("DaKrasFilms", "skinned_male_diffuse")
 for im in bpy.data.images:
     if im.size[0] == 0: continue
