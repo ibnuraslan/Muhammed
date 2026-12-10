@@ -90,14 +90,23 @@ def solve_fist(rig, s, radius):
         F = H.fk(R)
         return any(dist(F[bn][0].lerp(F[bn][1], u)) < FINGER_R for bn in bones for u in (0.35, 0.7, 1.0))
     rep = {}
-    for k in FING + (1,):
-        chain = [_b(k, j, s) for j in (1, 2, 3)]; probe = chain[1:] if k == 1 else chain; hit = None
+    th = [_b(1, j, s) for j in (1, 2, 3)]; best = None
+    for i in range(41):
+        u = i / 40.0; trial = dict(rot)
+        for bn in th: trial[bn] = open_[bn].slerp(closed[bn], u)
+        F = H.fk(trial)
+        pen = sum(max(0.0, FINGER_R - dist(F[bn][0].lerp(F[bn][1], w))) for bn in th[1:] for w in (0.35, 0.7, 1.0))
+        if best is None or pen <= best[0] + 1e-5: best = (pen, u, trial)
+    thumb = {bn: best[2][bn] for bn in th}
+    for k in FING:
+        chain = [_b(k, j, s) for j in (1, 2, 3)]; probe = chain; hit = None
         for i in range(41):
             u = i / 40.0; trial = dict(rot)
             for bn in chain: trial[bn] = open_[bn].slerp(closed[bn], u)
             if touching(probe, trial): hit = u; break
             rot = trial
         rep[k] = hit
+    rot.update(thumb); rep[1] = (best[1], round(best[0] * 1000, 1))
     Wm = PB["wrist." + s].matrix
     loc = Wm.inverted() @ p0; dl = (Wm.to_3x3().inverted() @ ax).normalized()
     return rot, loc, dl, rep
@@ -120,10 +129,10 @@ def ik_range(rig):
     fr = sorted({round(k.co.x) for fc in fcurves(rig) if "IK_hand" in fc.data_path for k in fc.keyframe_points})
     return fr[0], fr[-1]
 def holds(rig, kind, obj, s):
-    w = rig.matrix_world @ rig.pose.bones["wrist." + s].matrix.translation
+    w = rig.matrix_world @ rig.pose.bones["IK_hand." + s].matrix.translation
     if kind == "rim": return True
     M = obj.matrix_world; d = (M.to_3x3() @ Vector((0, 1, 0))).normalized(); t = (w - M.translation).dot(d)
-    return -0.05 < t < POLE_END and ((w - M.translation) - d * t).length < 0.10
+    return -0.05 < t < POLE_END and ((w - M.translation) - d * t).length < 0.12
 
 # 4. red driver reach (before the per-frame pass: it moves his body) ----------------------
 def reach(rn, kind, on):
@@ -137,8 +146,7 @@ def reach(rn, kind, on):
             sc.frame_set(f)
             W0 = {sd: rig.pose.bones["wrist." + sd].matrix.copy() for sd in "LR"}
             for sd in "LR":                       # IK targets onto the rim (from the animated wrist)
-                pi = rig.pose.bones["IK_hand." + sd]; Wd = place(rig, sd, kind, O[on], W0[sd])
-                pi.matrix = Wd @ W0[sd].inverted() @ pi.matrix
+                rig.pose.bones["IK_hand." + sd].matrix = place(rig, sd, kind, O[on], W0[sd])[0]
             bpy.context.view_layer.update()
             err = Vector()
             for sd in "LR":
@@ -156,16 +164,52 @@ def reach(rn, kind, on):
 # 3. per-frame placement ------------------------------------------------------------------
 FIST = {}
 RUNS = {}
+ARM = {}
+def arm_len(rig, s):
+    if (rig.name, s) not in ARM:
+        ARM[(rig.name, s)] = sum(rig.data.bones[n + "." + s].length for n in ("upperarm01", "upperarm02", "lowerarm01", "lowerarm02"))
+    return ARM[(rig.name, s)]
 def place(rig, s, kind, obj, W0):
-    """IK_hand matrix (armature space) that lays this hand's fist axis on the tube, from wrist matrix W0"""
-    _, loc, dl, _ = FIST[(rig.name, s)]; Mw = rig.matrix_world; Mi = Mw.inverted()
-    h = W0 @ loc; a = (W0.to_3x3() @ dl).normalized()
-    c, u = tube_at(kind, obj, Mw @ h); c = Mi @ c; u = (Mi.to_3x3() @ u).normalized()
-    if a.dot(u) < 0: u = -u
-    Q = a.rotation_difference(u).to_matrix().to_4x4()
-    Wd = Matrix.Translation(h) @ Q @ Matrix.Translation(-h) @ W0
-    hd = Wd @ loc; Wd.translation += c - hd
-    return Wd
+    """wrist matrix (armature space) for this hand on the tube: the fist axis on the tube's centre line, at the
+    hand's animated slide position (pulled within reach), rolled round the tube to the most neutral wrist"""
+    _, loc, dl, _ = FIST[(rig.name, s)]; Mw = rig.matrix_world; Mi = Mw.inverted(); PB = rig.pose.bones; BN = rig.data.bones
+    LA = PB["lowerarm02." + s].matrix
+    N = LA.to_3x3() @ (BN["lowerarm02." + s].matrix_local.inverted() @ BN["wrist." + s].matrix_local).to_3x3()
+    sh = PB["upperarm01." + s].head; L = arm_len(rig, s) * 0.96
+    tgt = PB["IK_hand." + s].matrix.translation
+    c, u = tube_at(kind, obj, Mw @ tgt); c = Mi @ c; u = (Mi.to_3x3() @ u).normalized()
+    if kind == "pole":                                   # slide along the pole toward the shoulder until reachable
+        M = obj.matrix_world; d = (Mi.to_3x3() @ (M.to_3x3() @ Vector((0, 1, 0)))).normalized(); h0 = Mi @ M.translation
+        t = (c - h0).dot(d)
+        for _ in range(60):
+            if (c - sh).length <= L: break
+            tn = (sh - h0).dot(d); t += max(-0.01, min(0.01, tn - t)); t = max(0.02, min(POLE_END - 0.05, t)); c = h0 + d * t
+    cands = []
+    for sg in (1, -1):
+        B = (N @ dl).rotation_difference(u * sg).to_matrix() @ N
+        for i in range(36):
+            R = Matrix.Rotation(math.radians(i * 10), 3, u) @ B
+            T = c - R @ Vector(loc)
+            ang = (N.inverted() @ R).to_quaternion().angle
+            pen = 0.0
+            if kind == "rim":                            # the hand stays on the driver's side of the rim
+                cw, nw, *_ = rim_frame_arm(rig, obj)
+                pen = max(0.0, -(T - c).dot(nw)) * 20
+            if (T - sh).length > arm_len(rig, s): pen += 5
+            cands.append((ang + pen, R, T))
+    cands.sort(key=lambda x: x[0]); out = []
+    for _, R, T in cands:
+        if any((R.to_quaternion().rotation_difference(o.to_quaternion())).angle < math.radians(15) for o in out): continue
+        M = R.to_4x4(); M.translation = T; out.append(M)
+        if len(out) == K: break
+    return out
+K = 4
+PREV = {}
+def rim_frame_arm(rig, obj):
+    c, n, R, tr = RIM[obj.name]; Mi = rig.matrix_world.inverted(); M = obj.matrix_world
+    cw = Mi @ (M @ c); nw = (Mi.to_3x3() @ (M.to_3x3() @ n)).normalized()
+    if nw.dot(rig.pose.bones["head"].head - cw) < 0: nw = -nw
+    return cw, nw
 
 def main():
     for rn, kind, on in JOBS:
@@ -178,9 +222,10 @@ def main():
                 sc.frame_set(f)
                 if holds(rig, kind, obj, s): fr.append(f)
             runs = []
-            for f in fr:
-                if runs and f == runs[-1][1] + 1: runs[-1][1] = f
+            for f in fr:                                  # gaps up to 20 frames are filled, runs under 10 dropped
+                if runs and f <= runs[-1][1] + 21: runs[-1][1] = f
                 else: runs.append([f, f])
+            runs = [r for r in runs if r[1] - r[0] >= 9]
             RUNS[(rn, s)] = runs
             if not runs: continue
             sc.frame_set(runs[0][0])
@@ -200,11 +245,22 @@ def main():
                     W0 = rig.pose.bones["wrist." + s].matrix.copy()
                     todo.append((rig, s, place(rig, s, kind, O[on], W0)))
         if not todo: continue
-        for it in range(3):
-            for rig, s, Wd in todo:
-                pi = rig.pose.bones["IK_hand." + s]; Wm = rig.pose.bones["wrist." + s].matrix
-                pi.matrix = Wd @ Wm.inverted() @ pi.matrix
+        best = [None] * len(todo)
+        def err(rig, s, Wd):
+            Wm = rig.pose.bones["wrist." + s].matrix
+            return math.degrees(Wm.to_quaternion().rotation_difference(Wd.to_quaternion()).angle) + (Wm.translation - Wd.translation).length * 1000
+        for k in range(K):
+            for rig, s, C in todo: rig.pose.bones["IK_hand." + s].matrix = C[min(k, len(C) - 1)]
             bpy.context.view_layer.update()
+            for i, (rig, s, C) in enumerate(todo):
+                Wd = C[min(k, len(C) - 1)]; e = err(rig, s, Wd)
+                pv = PREV.get((rig.name, s))
+                if pv is not None and pv[0] == f - 1:     # no roll flips between frames
+                    e += 0.5 * math.degrees(pv[1].to_quaternion().rotation_difference(Wd.to_quaternion()).angle)
+                if best[i] is None or e < best[i][0] - 0.5: best[i] = (e, Wd)
+        todo = [(rig, s, best[i][1]) for i, (rig, s, C) in enumerate(todo)]
+        for rig, s, Wd in todo: rig.pose.bones["IK_hand." + s].matrix = Wd; PREV[(rig.name, s)] = (f, Wd)
+        bpy.context.view_layer.update()
         for rig, s, Wd in todo:
             pi = rig.pose.bones["IK_hand." + s]; Wm = rig.pose.bones["wrist." + s].matrix
             e_mm = (Wm.translation - Wd.translation).length * 1000
