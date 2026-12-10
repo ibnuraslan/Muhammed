@@ -304,7 +304,7 @@ def yaw_to(d, fwd=(-1, 0)):
 # ============================================================ B3 + B4: underwater small fish -> bait -> tuna (468 .. 868)
 HOOK_IN = Vector((-0.2, -2.3, -0.02)); BAITP = Vector((-0.15, -2.15, -1.3))
 smallf.scale = (1, 1, 1)
-SF = [(470, (-1.7, -2.8, -1.6), 90), (500, (-1.0, -2.55, -1.4), 80), (526, (-0.42, -2.36, -1.3), 95)]
+SF = [(470, (-1.6, -2.7, -1.55), 90), (500, (-0.95, -2.45, -1.4), 80), (526, (-0.42, -2.26, -1.3), 92), (533, (-0.36, -2.25, -1.28), 92)]
 for f, p, yw in SF: key_obj(smallf, f, loc=Vector(p), rot=(0, 0, yw))
 wiggle(smallf, range(470, 900, 4), amp=18, period=12, axis='X')
 vis(smallf, [(470, 870)])
@@ -336,6 +336,9 @@ def post_b34():
         wire.keyframe_insert("location", frame=f); wire.keyframe_insert("rotation_euler", frame=f)
     for f in range(470, 531, 6): hk(f, HOOK_IN.lerp(BAITP + Vector((-0.05, -0.05, 0.05)), (f - 470) / 60), 6 * math.sin(f * 0.2))
     hk(534, BAITP + Vector((-0.05, -0.05, 0.05)))
+    sc.frame_set(534); tipw = wire.matrix_world @ Vector(hook_pts(1)[-1]); rootw = tipw - Vector((0.1, 0, 0.05))
+    smallf.matrix_world = Matrix.Translation(rootw) @ Matrix.Rotation(R_(92), 4, 'Z')
+    for ff in (533, 534): smallf.keyframe_insert("location", frame=ff); smallf.keyframe_insert("rotation_euler", frame=ff)
     # bite at 534: fish rides the hook from here
     sc.frame_set(534); offF = wire.matrix_world.inverted() @ smallf.matrix_world
     YANK = [(540, BAITP + Vector((0, 0, 0.1))), (552, BAITP + Vector((0.05, 0.25, 0.7))), (566, Vector((0.0, -1.7, 0.4)))]
@@ -516,20 +519,33 @@ def post_grip_can():
     print("GRIP can", grip_object(rig, "L", 2044, can_handle, HANDLE, Vector((0, 0, -1))))
 POST.append(post_grip_can)
 HX, HY = SHEAD.x + 0.05, SHEAD.y + 0.1
-LIFT = [(2090, (0.35, -0.4, 1.12)), (2125, (HX + 0.12, HY + 0.2, 1.26)), (2144, (HX, HY, SHEAD.z + 0.44)), (2170, (HX + 0.1, HY + 0.18, 1.26)),
-        (2194, (HX, HY, SHEAD.z + 0.44)), (2207, (HX + 0.1, HY + 0.15, 1.24)), (2219, (HX, HY, SHEAD.z + 0.43)), (2236, (0.3, -0.5, 1.12)), (2256, (0.4, -0.42, DECK + 0.56))]
-def post_lift():
+HIT = Vector((SHEAD.x + 0.13, SHEAD.y + 0.12, SHEAD.z - 0.02))
+CANPATH = [(2090, (0.28, -0.55, DECK + 0.30)), (2125, (0.06, -0.74, DECK + 0.50)), (2144, tuple(HIT)), (2170, (0.0, -0.76, DECK + 0.48)),
+           (2194, tuple(HIT)), (2207, (0.0, -0.78, DECK + 0.46)), (2219, tuple(HIT)), (2236, (0.1, -0.62, DECK + 0.35)),
+           (2256, (0.36, -0.44, DECK + 0.04)), (2262, (0.36, -0.44, DECK))]
+key_obj(can, 2044, loc=CANP, rot=(0, 0, -20))
+for f, p in CANPATH:
+    tilt = 8 if Vector(p) == HIT else 0
+    key_obj(can, f, loc=Vector(p), rot=(tilt, 0, -20))
+for fc in all_fcurves(can):
+    for k in fc.keyframe_points:
+        if int(k.co[0]) in (2144, 2194, 2219): k.interpolation = 'LINEAR'
+def post_drive_can():
     pb = rig.pose.bones["IK_hand.L"]; sc.frame_set(2044); l0, q0 = pb.location.copy(), pb.rotation_quaternion.copy()
     w0 = rig.matrix_world @ rig.pose.bones["wrist.L"].head
-    for f, p in LIFT:
+    off = w0 - can.matrix_world.translation
+    for f in list(range(2046, 2263, 3)) + [2144, 2194, 2219, 2262]:
         pb.location = l0; pb.rotation_quaternion = q0
         pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
-        ikh_move("L", f, Vector(p) - w0)
-POST.append(post_lift)
-kneel(2090, h=0.6, lean=6, side=-6, twist=-14, head=(20, 22)); kneel(2125, h=0.62, lean=0, twist=-10, head=(22, 18))
-for f in (2144, 2194, 2219): kneel(f, h=0.58, lean=22, twist=-12, head=(34, 16)); face(f, jaw=12, brow=30, lid=-2, low=14)
-for f in (2170, 2207): kneel(f, h=0.62, lean=4, twist=-10, head=(24, 16))
-kneel(2256, h=0.5, lean=34, side=-6, twist=-10, head=(26, 20)); kneel(2300, h=0.46, lean=6, head=(6, 0))
+        for _ in range(3):
+            sc.frame_set(f); e = (can.matrix_world.translation + off) - (rig.matrix_world @ rig.pose.bones["wrist.L"].head)
+            if e.length < 0.004: break
+            ikh_move("L", f, e)
+POST.append(post_drive_can)
+kneel(2090, h=0.55, lean=24, side=-6, twist=-6, head=(26, 16)); kneel(2125, h=0.58, lean=26, twist=0, head=(30, 8))
+for f in (2144, 2194, 2219): kneel(f, h=0.55, lean=40, twist=0, head=(40, 8)); face(f, jaw=12, brow=30, lid=-2, low=14)
+for f in (2170, 2207): kneel(f, h=0.58, lean=26, twist=0, head=(30, 8))
+kneel(2256, h=0.5, lean=30, side=-8, twist=-12, head=(26, 20)); kneel(2300, h=0.46, lean=6, head=(6, 0))
 hand("L", 2290, Vector((0.12, SY - 0.26, DECK + 0.53)), (0, -0.7, -0.7), (0, 0.2, -1)); apply_pose(rig, "L", "relaxed", 2290)
 # spray bursts
 def burst(f0, c, n=22, sp=2.2, src_objs=None):
@@ -548,7 +564,7 @@ def spray(f0, c, n=26, speed=2.0, life=36):
             if p.z < DECK - 0.02 and k > 0: p.z = DECK - 0.05
             key_obj(o, f0 + k, loc=p, scale=max(0.2, 1 - k / life))
         vis(o, [(f0, f0 + life)]); DROP_OBJS.append(o)
-for f in (2144, 2194, 2219): spray(f, SHEAD + Vector((0, 0, 0.02)))
+for f in (2144, 2194, 2219): spray(f, HIT + Vector((0, 0, 0.03)))
 # 'ate that too': shark meat in the right hand, chewing
 place_hand(rig, "R", 2266, (-0.16, SY - 0.24, DECK + 0.46), (0, 0, -1), (0, -1, 0)); apply_pose(rig, "R", "pinch", 2266)
 key_obj(sharkmeat, 1, loc=Vector((-0.5, 0.5, DECK)))
@@ -557,9 +573,6 @@ hand("R", 2343, Vector((-0.07, SY - 0.24, DECK + 0.88)), (0.3, -0.3, 0.9), (0.6,
 for f in range(2300, 2344, 10): face(f, jaw=8 if (f // 10) % 2 else 1, brow=4, lid=-6, low=8)
 vis(sharkmeat, [(2266, 2380)])
 def post_b9():
-    bake_attach(can, "L", 2044, 2258)
-    sc.frame_set(2258); M = can.matrix_world.copy(); loc_r = RAFT.matrix_world.inverted() @ M.translation
-    key_obj(can, 2264, loc=Vector((loc_r.x, loc_r.y, DECK)), rot=(0, 0, -30))
     sc.frame_set(2266)
     sharkmeat.matrix_world = Matrix.Translation(pinch_point("R")) @ Matrix.Rotation(R_(90), 4, 'X') @ Matrix.Translation((0, 0.0, 0)) @ Matrix.Translation((0.0, 0.0, 0.0))
     sharkmeat.keyframe_insert("location", frame=2266); sharkmeat.keyframe_insert("rotation_euler", frame=2266)
@@ -801,11 +814,11 @@ CAM = [  # frame, position, target, lens, fstop
  (466,  (-0.10, -1.92, 0.10), 'HOOK', 30, 5.6),
  (468,  (-0.11, -1.93, -0.10), 'HOOK', 30, 5.6),
  (474,  (-0.12, -1.95, -0.25), 'HOOK', 30, 5.6),
- (505,  ('rel', (-0.30, 0.50, 0.15)), 'HOOK', 35, 4.0),
- (534,  ('rel', (-0.22, 0.45, 0.05)), 'HOOK', 40, 4.0),
- (556,  ('rel', (-0.30, 0.50, -0.35)), 'HOOK', 32, 4.0),
+ (505,  ('rel', (0.40, 0.60, 0.10)), 'HOOK', 32, 4.0),
+ (534,  ('rel', (0.30, 0.45, 0.02)), 'HOOK', 38, 4.0),
+ (556,  (-0.45, -1.85, -0.85), (0.60, -0.90, -0.05), 26, 4.0),
  (580,  (-0.45, -1.90, -0.75), (0.00, -1.00, -0.15), 26, 4.0),
- (605,  ('rel', (-0.35, 0.45, 0.0)), 'HOOK', 32, 4.0),
+ (605,  ('rel', (-0.35, 0.45, -0.35)), 'HOOK', 32, 4.0),
  (680,  ('rel', (0.30, 0.55, -0.10)), 'HOOK', 32, 4.0),
  (760,  (-0.62, -1.62, -1.50), (0.80, -3.20, -2.00), 26, 4.0),
  (812,  (-0.55, -1.75, -1.36), (0.00, -2.25, -1.36), 35, 4.0),
@@ -862,6 +875,7 @@ CAM = [  # frame, position, target, lens, fstop
  (2444, (20.0, -58.0, 2.60), (24.0, -88.0, 5.00), 24, 8.0),
  (2500, (10.0, -25.0, 3.00), (22.0, -85.0, 6.00), 24, 8.0),
  (2560, (-1.60, 1.40, 1.25), (20.0, -80.0, 6.00), 24, 8.0),
+ (2592, (-1.40, -1.20, 1.35), (0.00, -0.30, 1.35), 30, 5.6),
  (2620, ('rel', (1.1, -0.3, 0.15)), 'FACE', 35, 4.0),
  (2690, ('rel', (0.8, -0.62, 0.05)), 'FACE', 40, 4.0),
 ]
