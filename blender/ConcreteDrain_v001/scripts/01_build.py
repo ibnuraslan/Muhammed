@@ -213,7 +213,7 @@ M_LAT_IN = mat("lateral_inner", (0.34, 0.31, 0.28), rough=0.7)
 _ln = M_LAT_IN.node_tree; _lp = _ln.nodes["Principled BSDF"]; _ltc = _ln.nodes.new("ShaderNodeTexCoord"); _lw = _ln.nodes.new("ShaderNodeTexWave")
 _lw.bands_direction = 'Y'; _lw.inputs["Scale"].default_value = 3.0; _lb = _ln.nodes.new("ShaderNodeBump"); _lb.inputs["Strength"].default_value = 0.6
 _ln.links.new(_ltc.outputs["Object"], _lw.inputs["Vector"]); _ln.links.new(_lw.outputs["Fac"], _lb.inputs["Height"]); _ln.links.new(_lb.outputs["Normal"], _lp.inputs["Normal"])
-lat = tube("Lateral", (0, 8.45, LAT_Z), (0, 0.25, LAT_Z), 0.28, 0.24, M_PIPE, M_LAT_IN, halve=False)
+lat = tube("Lateral", (0, 8.33, LAT_Z), (0, 0.25, LAT_Z), 0.28, 0.24, M_PIPE, M_LAT_IN, halve=False)
 # her catch basin: a round concrete shaft from the lateral up to the surface, with a rim
 shaft = tube("HerShaft", (0, 8.7, LAT_Z - 0.32), (0, 8.7, -0.02), 0.45, 0.38, M_BASIN, M_BASIN, halve=False)
 bpy.ops.mesh.primitive_cylinder_add(radius=0.45, depth=0.06, vertices=48, location=(0, 8.7, LAT_Z - 0.35))
@@ -240,6 +240,16 @@ json.dump(dict(HER=list(HER), TRUNK_Z=TRUNK_Z, TRUNK_R=TRUNK_R, LAT_Z=LAT_Z, RIS
           open(os.path.join(HERE, "layout.json"), "w"))
 # trunk end caps upstream (left) - closed so the left end of the network reads as continuing off frame
 # outfall: a concrete headwall at the pond bank
+# the underground void in front of the cut face: a dark backdrop far away (never sky below ground level)
+bd_m = bpy.data.materials.new("void_backdrop"); bd_m.use_nodes = True; bnt = bd_m.node_tree; bnt.nodes.clear()
+bem = bnt.nodes.new("ShaderNodeEmission"); bem.inputs["Strength"].default_value = 1.0
+btc = bnt.nodes.new("ShaderNodeTexCoord"); bsx = bnt.nodes.new("ShaderNodeSeparateXYZ"); bnt.links.new(btc.outputs["Generated"], bsx.inputs[0])
+bcr = bnt.nodes.new("ShaderNodeValToRGB"); bcr.color_ramp.elements[0].color = (0.015, 0.012, 0.01, 1); bcr.color_ramp.elements[1].color = (0.09, 0.075, 0.06, 1)
+bnt.links.new(bsx.outputs["Z"], bcr.inputs["Fac"]); bnt.links.new(bcr.outputs["Color"], bem.inputs["Color"])
+bout = bnt.nodes.new("ShaderNodeOutputMaterial"); bnt.links.new(bem.outputs["Emission"], bout.inputs["Surface"])
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -40.0, -30.4), rotation=(R_(90), 0, 0))
+VOIDB = bpy.context.active_object; VOIDB.name = "VoidBackdrop"; VOIDB.scale = (260, 60, 1); VOIDB.data.materials.append(bd_m); to_col(VOIDB, C_SET)
+VOIDB.visible_shadow = False
 # ------------------------------------------------------------------ pond: water body (cut open at y=0) + reeds
 bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=64, ring_count=32, location=((POND_X0 + POND_X1) / 2, 6.0, 0.1))
 pw = bpy.context.active_object; pw.name = "PondWater"; pw.scale = ((POND_X1 - POND_X0) / 2 - 0.05, 8.95, 3.85)
