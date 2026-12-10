@@ -445,8 +445,9 @@ EF = BF["b10"] + 25
 for s in "LR":
     sx = 1 if s == "L" else -1
     hang(s, BF["b10"] - 5, fwd=0.03)
-    place_hand(OWR, s, EF, Vector((OX + sx * 0.42, OY - 0.40, 1.14)), Vector((0, 0, 1)), Vector((sx * 0.55, -1, 0.08)), skin=0.02)
-    place_hand(OWR, s, F_END, Vector((OX + sx * 0.46, OY - 0.40, 1.16)), Vector((0, 0, 1)), Vector((sx * 0.6, -1, 0.08)), skin=0.02)
+    place_hand(OWR, s, EF, Vector((OX + sx * 0.31, OY - 0.36, 1.14)), Vector((0, 0, 1)), Vector((sx * 0.45, -1, 0.1)), skin=0.02)
+    place_hand(OWR, s, F_END, Vector((OX + sx * 0.34, OY - 0.37, 1.16)), Vector((0, 0, 1)), Vector((sx * 0.5, -1, 0.1)), skin=0.02)
+    for f_ in (EF - 10, F_END): key_pole(s, f_, (OX + sx * 0.50, OY + 0.25, 0.85))
     apply_pose(OWR, s, "relaxed", BF["b10"]); apply_pose(OWR, s, "open_alarm", EF)
 for s in "LR":
     pb = OWR.pose.bones["Pole_elbow." + s]
@@ -470,9 +471,27 @@ for s_ in "LR":
     FKAX["sh" + s_] = _axis_for("shoulder01." + s_, "wrist." + s_, (0, 0, -1), 8)
     FKAX["ua" + s_] = _axis_for("upperarm01." + s_, "wrist." + s_, (0, 0, -1), 38)
     FKAX["fl" + s_] = _axis_for("lowerarm01." + s_, "wrist." + s_, (0, -1, 0), 20)
+# forearm twist so the idle palm faces the thigh (not up/forward)
+def _palm_n(s_):
+    PB = OWR.pose.bones; Mw = OWR.matrix_world
+    d = (Mw @ PB["finger3-1." + s_].head) - (Mw @ PB["wrist." + s_].head); a = (Mw @ PB["finger2-1." + s_].head) - (Mw @ PB["finger5-1." + s_].head)
+    n = d.cross(a) if s_ == "L" else a.cross(d); return n.normalized()
+for s_ in "LR":
+    for key, bone, ang in (("sh", "shoulder01.", 7.0), ("ua", "upperarm01.", 39.0), ("fl", "lowerarm01.", 10.0)):
+        ax, d = FKAX[key + s_]; OWR.pose.bones[bone + s_].rotation_quaternion = Quaternion(ax, math.radians(ang * d))
+    upd(); best = None
+    body = Vector((-1 if s_ == "L" else 1, 0, 0))
+    for tw in range(-90, 91, 10):
+        OWR.pose.bones["lowerarm02." + s_].rotation_quaternion = Quaternion((0, 1, 0), math.radians(tw)); upd()
+        v = -_palm_n(s_).dot(body) if False else _palm_n(s_).dot(body)
+        if best is None or v > best[0]: best = (v, tw)
+    FKAX["tw" + s_] = best[1]
+    for bone in ("shoulder01.", "upperarm01.", "lowerarm01.", "lowerarm02."): OWR.pose.bones[bone + s_].rotation_quaternion = Quaternion()
 for c_, inf, mu in _old: c_.mute = mu
 upd(); log("FKAX", FKAX)
-def fk_hang(s_, f, swing=0.0, bend=16.0):
+def fk_hang(s_, f, swing=0.0, bend=10.0):
+    pbt = OWR.pose.bones["lowerarm02." + s_]; pbt.rotation_mode = 'QUATERNION'
+    pbt.rotation_quaternion = Quaternion((0, 1, 0), math.radians(FKAX["tw" + s_])); pbt.keyframe_insert("rotation_quaternion", frame=f, group=pbt.name)
     for key, bone, ang in (("sh", "shoulder01.", 7.0), ("ua", "upperarm01.", 39.0), ("fl", "lowerarm01.", bend)):
         ax, d = FKAX[key + s_]; pb = OWR.pose.bones[bone + s_]; pb.rotation_mode = 'QUATERNION'
         q = Quaternion(ax, math.radians(ang * d))
@@ -484,7 +503,7 @@ def ik_amount(s_, f, v):
         c_.influence = v; c_.keyframe_insert("influence", frame=f)
 def fk_span(s_, f0, f1):
     for f in list(range(f0, f1, 40)) + [f1]:
-        fk_hang(s_, f, swing=2.0 * math.sin(f / 53.0 + (0 if s_ == "L" else 1.7)), bend=14 + 4 * math.sin(f / 71.0))
+        fk_hang(s_, f, swing=2.0 * math.sin(f / 53.0 + (0 if s_ == "L" else 1.7)), bend=9 + 3 * math.sin(f / 71.0))
 ik_amount("L", 1, 0.0); fk_span("L", 1, GF - 5)
 ik_amount("L", GF - 30, 0.0); ik_amount("L", GF - 8, 1.0); ik_amount("L", GF + 122, 1.0); ik_amount("L", GF + 146, 0.0)
 fk_span("L", GF + 120, BF["b10"] + 5)

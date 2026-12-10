@@ -5,8 +5,8 @@ S1 = [  # A: the dining room filling with clean water, out through the open east
     (1, (2.6, 0.35, 0.82), (-0.6, 2.9, 0.95)), (60, (1.9, 0.75, 0.95), (-0.4, 2.9, 1.1)), (130, (1.15, 1.2, 1.3), (0.1, 2.9, 1.4)),
     (210, (0.55, 1.55, 1.5), (0.25, 2.9, 1.52)), (290, (-0.35, 1.45, 1.4), (-0.15, 2.8, 1.25)), (b["b2"], (-0.2, 1.3, 1.15), (-0.4, 2.6, 1.15)),
     (440, (-0.9, 1.25, 1.05), (-1.2, 2.7, 0.95)), (490, (-1.5, 1.4, 1.1), (-1.8, 2.8, 0.85)), (525, (-0.6, 0.9, 1.5), (0.6, 2.6, 1.6)),
-    (560, (1.4, 2.0, 2.3), (5.2, 4.1, 2.1)), (588, (3.6, 3.85, 2.35), (8.0, 4.1, 2.1)), (604, (5.15, 4.1, 2.1), (9.5, 3.7, 1.7)),
-    (636, (8.6, 3.2, 2.7), (13.0, -8.0, 1.0)), (672, (11.8, -3.2, 4.0), (4.5, 2.0, 2.2)), (712, (3.6, -10.4, 4.6), (2.6, 0.0, 3.6)),
+    (560, (1.4, 2.6, 2.6), (5.2, 3.9, 2.3)), (588, (3.6, 3.6, 2.55), (8.0, 4.1, 2.2)), (604, (5.15, 4.1, 2.4), (9.5, 3.7, 1.8)),
+    (636, (8.6, 3.2, 2.7), (12.0, -4.0, 1.2)), (672, (11.8, -3.2, 4.0), (4.5, 2.0, 2.2)), (712, (3.6, -10.4, 4.6), (2.6, 0.0, 3.6)),
     (775, (4.3, -9.6, 4.2), (3.0, 0.5, 3.0)), (805, (7.6, -5.4, 2.0), (8.4, 4.0, 1.0)), (832, (8.5, -2.7, 1.2), (9.0, 3.0, 0.6)),
     (b["b5"] - 1, (8.8, -1.7, 0.55), (9.0, 2.5, 0.2))]
 S2 = [  # B: the memory, the surge bursts the doors and wrecks the room; the water rises over the lens
@@ -23,7 +23,7 @@ S3 = [  # A again: he fills it first; the cross-section; the river drops; the pu
     (b["b7"] + 165, (1.2, -5.0, 1.35), (1.0, 3.0, 1.0)), (b["b7"] + 240, (4.2, -3.6, 1.05), (5.15, 0.5, 0.55)),
     (b["b7"] + 340, (6.6, -3.4, 1.05), (5.3, 0.5, 0.55)), (b["b7"] + 430, (-4.0, -3.8, 1.1), (-5.15, 0.5, 0.55)),
     (b["b8"], (0.5, -6.5, 1.6), (0.5, 3.0, 0.9)), (b["b8"] + 80, (3.5, -7.0, 1.8), (4.5, 3.0, 0.6)),
-    (b["b8"] + 150, (6.3, 2.2, 1.35), (6.05, 4.1, 0.15)), (b["b8"] + 175, (6.25, 2.6, 1.25), (6.0, 4.1, 0.2)), (b["b8"] + 222, (3.5, -2.6, 1.9), (1.5, 3.5, 0.4)),
+    (b["b8"] + 150, (8.4, 1.6, 1.7), (6.05, 4.1, 0.15)), (b["b8"] + 175, (8.2, 2.1, 1.6), (6.0, 4.1, 0.2)), (b["b8"] + 222, (3.5, -3.5, 1.9), (1.5, 3.5, 0.4)),
     (b["b9"] - 2, (0.3, -0.6, 1.6), (0.3, 2.9, 1.3)), (b["b9"] + 10, (0.3, 0.45, 1.6), (0.3, 2.9, 1.35)),
     (b["b9"] + 40, (-0.8, 1.55, 1.7), (0.3, 2.9, 1.6)), (b["b10"], (0.6, 1.2, 1.6), (0.3, 2.9, 1.55)),
     (b["b10"] + 40, (0.3, 1.55, 1.55), (0.3, 2.9, 1.38)), (b["b10"] + 80, (0.25, 1.45, 1.58), (0.3, 2.9, 1.4)),
@@ -56,7 +56,7 @@ cd.dof.use_dof = True; cd.dof.focus_object = tgt
 for f in range(1, F_END + 1, 4):
     fs(f); dist = (cam.matrix_world.translation - tgt.matrix_world.translation).length
     cd.dof.aperture_fstop = max(2.8, min(16.0, 1.6 * dist)); cd.dof.keyframe_insert("aperture_fstop", frame=f)
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.25
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.15
 try: sc.render.motion_blur_position = 'START'
 except Exception: sc.cycles.motion_blur_position = 'START'
 for o in O:
@@ -71,6 +71,6 @@ _r.color_ramp.elements[0].color = (0.16, 0.07, 0.02, 1); _r.color_ramp.elements[
 mv.node_tree.links.new(_t.outputs["Fac"], _r.inputs["Fac"]); mv.node_tree.links.new(_r.outputs["Color"], _p.inputs["Base Color"])
 _p.inputs["Emission Color"].default_value = (0.3, 0.15, 0.05, 1); _p.inputs["Emission Strength"].default_value = 0.6
 veil.data.materials.append(mv); veil.cycles.use_motion_blur = False
-for f0, f1 in ((b["b5"] - 6, b["b5"] + 5), (b["b6"] - 7, b["b6"] + 2)):
+for f0, f1 in ((b["b5"] - 12, b["b5"] + 5), (b["b6"] - 14, b["b6"] + 2)):
     vis(veil, 1, False); vis(veil, f0, True); vis(veil, f1, False)
     veil.rotation_euler = (0, 0, 0); veil.keyframe_insert("rotation_euler", frame=f0); veil.rotation_euler = (0, 0, 1.2); veil.keyframe_insert("rotation_euler", frame=f1)

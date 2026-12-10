@@ -195,7 +195,7 @@ M_MUD = water_mat("M_FloodBrown", (0.36, 0.17, 0.06), rough=0.18, foam_col=(0.80
 M_MUD_B = water_mat("M_SurgeBrown", (0.20, 0.085, 0.025), rough=0.06, foam_col=(0.62, 0.48, 0.32), spec=0.5)
 M_SECW = mat("M_SectionWaterBlue", (0.05, 0.45, 0.95), rough=0.1)   # section faces of the clean water (diagram)
 M_SECW.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.0
-for _m, _a in ((M_SECW, 0.42), (M_SECM := mat("M_SectionWaterBrown", (0.36, 0.17, 0.06), rough=0.2), 0.7)):
+for _m, _a in ((M_SECW, 0.42), (M_SECM := mat("M_SectionWaterBrown", (0.30, 0.14, 0.05), rough=0.2), 0.94)):
     _m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = _a
 M_ARR_B = emis("M_ArrowBlue", (0.05, 0.45, 1.0), 2.2)
 M_ARR_O = emis("M_ArrowOrange", (1.0, 0.30, 0.03), 2.2)
