@@ -43,6 +43,9 @@ Technical: the B water is now two keyed GN surfaces, `B_Surge` (the thin mud fil
 
 - **Finger scan, v003** (final package, every 2nd frame, f1–2170): **0 hits, 0 near-contacts** (nothing within 3 cm) against every solid mesh. Water surfaces are excluded: he wades with his hands in the surge water in the memory, which is not a contact surface. No contact frames, so no crops are needed.
 
+- **Packager fix (director's mandatory note)**: `03_package.py` no longer de-duplicates images by base name. It merges only images whose pixel data hashes identically (SHA-1 of the size, the channels and all pixels). On this film the old name-based code had merged exactly the same 4 pairs, all byte-identical copies of one source file each: the logo and the dining table's diffuse, normal and roughness maps. No texture was ever swapped. Re-packaged with the hash version from the same animated file.
+- **Texture check CLEAN**: 4 full-res frames from the exact packed file (f700, 1300, 2000, 2170): 0.0 % pink pixels, every texture on the right object (shirt stripes, denim, wood tables, tiles, brick, leather chairs, the logo).
+
 ## v002: finger scan (director's new mandatory check)
 - **Scan** (every 2nd frame, 1–2170, on the packaged file): all 40 hand, finger and thumb bones of the owner (tails and heads) against every solid mesh nearby. Water, effects, the gripped hose and nozzle, and his own body/clothes are excluded. A point counts as a hit if it is more than 0.5 mm below the nearest surface along its normal.
 - **v001 result**: 174 hits, one cause. In the memory scene (f671–919, 8 short bursts during the idle hand swing) the left-hand fingers went up to **19 mm into `B_Wainscot`**, the 4 cm teal panel across the kitchen doorway he stands behind. No other surface was touched anywhere in the film.
@@ -96,11 +99,12 @@ Run on the exact delivered file, `FloodedRestaurant_v003_60fps.blend` (48 MB), o
 
 | Frame | Time | Content |
 |---|---|---|
-| 700 | 74 s (includes first-frame scene sync) | v003 memory: him in his open front door as the mud film rolls in |
-| 1300 | 94 s (worst) | the clean flood, him wading |
-| 2170 | 33 s | the last frame: the river wide with the restaurant and the full DA KRAS FILMS sign |
+| 700 | 72 s (includes first-frame scene sync) | v003 memory: him in his open front door as the mud film rolls in |
+| 1300 | 88 s (worst) | the clean flood, him wading |
+| 2000 | 60 s | the welcome close-up (shirt, jeans, wood tables, tiles) |
+| 2170 | 31 s | the last frame: the river wide with the restaurant and the full DA KRAS FILMS sign |
 
-(Earlier packages: f150 94 s, f1760 45 s. Worst known frame: 94 s, within the 120 s budget.)
+(Earlier packages: f150 94 s, f1300 94 s, f1760 45 s. Worst known frame: 94 s, within the 120 s budget.)
 
 - **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, client VO + SFX bed) rendered from this exact package and watched start to finish (`review/pages/`). v003: the FULL film (f1–2170) was rendered from the v003 package and watched start to finish. The memory range f641–950 and the end f2116–2170 were then re-rendered from the final v003 package (framing tweaks) and spliced in; the earlier whip-fix range f466–660 is also from the final package.
 

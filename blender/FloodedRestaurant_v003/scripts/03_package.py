@@ -23,13 +23,23 @@ cy.volume_step_rate = 4.0; cy.volume_max_steps = 64
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
+# de-duplicate images ONLY when their pixel data is identical (never by name: different textures can share a base name)
+import hashlib
+def _pix_hash(im):
+    try:
+        if im.size[0] == 0: return None
+        px = im.pixels[:]
+        return hashlib.sha1(("%dx%dx%d|" % (im.size[0], im.size[1], im.channels)).encode() + bytes(bytearray(int(max(0.0, min(1.0, v)) * 255) for v in px))).hexdigest()
+    except Exception:
+        return None
 first = {}
 for im in list(bpy.data.images):
-    key = re.sub(r"\.\d{3}$", "", im.name)
-    if key in first and im.size[:] == first[key].size[:]:
-        im.user_remap(first[key]); bpy.data.images.remove(im)
+    h = _pix_hash(im)
+    if h is None: continue
+    if h in first:
+        print("DEDUP", im.name, "->", first[h].name); im.user_remap(first[h]); bpy.data.images.remove(im)
     else:
-        first.setdefault(key, im)
+        first[h] = im
 for im in bpy.data.images:
     if im.size[0] == 0: continue
     big = max(im.size); tgt = min(big, 2048) if ("DaKras" in im.name or "middleage" in im.name) else min(big, 1024)
