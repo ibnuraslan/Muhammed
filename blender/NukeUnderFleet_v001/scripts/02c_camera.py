@@ -41,7 +41,7 @@ CAMK = [
     (B[5] + 81, lambda: P(-700.0, 380.0, 120.0), lambda: P(-170.0, 195.0, 15.0), 35),
     (B[6],     lambda: P(-520.0, 80.0, 32.0), lambda: P(-170.0, 195.0, 6.0),   50),
     # B7: rising above the low base surge as it rolls out over the carrier; wide over the survivors
-    (B[6] + 45, lambda: P(-640.0, 260.0, 90.0), lambda: P(-560.0, 330.0, 8.0), 40),
+    (B[6] + 45, lambda: P(-780.0, 180.0, 150.0), lambda: P(-560.0, 330.0, 8.0), 40),
     (B[6] + 91, lambda: P(-560.0, 760.0, 150.0), lambda: P(-560.0, 330.0, 10.0), 35),
     (B[6] + 181, lambda: P(-580.0, 640.0, 95.0), lambda: P(-590.0, 330.0, 8.0), 50),
     (B[6] + 291, lambda: P(-560.0, 1180.0, 260.0), lambda: P(-560.0, 330.0, 5.0), 32),
