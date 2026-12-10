@@ -9,7 +9,8 @@
   Light paths 6 / diffuse 3 / glossy 3 / transmission 6 / transparent 12 / volume 0, caustics off. Simplify: subdivision 1, textures ≤ 2048.
 - Colour: AgX, look "AgX - Punchy". Exposure keyed per set (constant): theatre 0.3, street 0.9, barn 0.2 (as v003).
 - Output: `//render/LincolnAssassination_v004_` PNG sequence (set your farm output). The VO is the sequencer strip at frame 1.
-- No simulation caches, no drivers, no Python text blocks. Fire and smoke are keyed values; nothing reads Scene Time.
+- No simulation caches, no drivers, no Python text blocks. The fire is keyed values; nothing reads Scene Time.
+- The barn smoke volumes (BarnFireVol*) are switched off for render (they took a barn frame to 164 s); the flame cards and fire lights stay.
 - Logo frames (DA KRAS FILMS): playbill banner on the theatre wall above the stage, f1–100, clear of the top hat;
   street poster beside the gallop, f975–1015 (both checked in the preview).
 - Measured render times per test frame: see the "Render check" block in README.md.
