@@ -24,7 +24,11 @@ VOB = json.load(open(args[2])) if len(args) > 2 else None
 TAB = BT_.table(VOB["starts"], VOB["end"]) if VOB else BT_.table()
 B = {d["beat"]: d for d in TAB}
 END = TAB[-1]["end"]
-def S(beat, sec=0.0): return int(round(B[beat]["start"] + sec * 60))      # frame at `sec` seconds into `beat`
+TAB0 = {d["beat"]: d for d in BT_.table()}                              # the 2.4 wps blocking every offset was authored on
+def S(beat, sec=0.0):
+    """frame at `sec` (blocking seconds) into `beat`; with a VO the offset scales with the beat's VO length"""
+    d0 = TAB0[beat]; k = (B[beat]["end"] - B[beat]["start"] + 1) / float(d0["end"] - d0["start"] + 1)
+    return int(round(B[beat]["start"] + sec * 60 * k))
 def E(beat): return B[beat]["end"]
 random.seed(7)
 LOG = []
@@ -662,7 +666,7 @@ for nm_, loc_, col_, en_ in (("L_RimHero", (-1.05, -0.35, 1.95), (1.0, 0.55, 0.3
 ARW = [o for o in O if o.name.startswith("ARW_")]
 for o in ARW:
     base = Vector(o["base"]); d = Vector(o["dir"]); kind = o["kind"]
-    t_in = F_TOP - 40 + (0 if kind == "wall" else 50 if kind == "door" else 90) + int(random.uniform(0, 30))
+    t_in = F_TOP - 40 + (0 if kind == "wall" else 15 if kind == "door" else 30) + int(random.uniform(0, 15))
     t_out = F_DOWN - 24 + (30 if kind == "door" else 0) + int(random.uniform(0, 10))
     sc_ = 1.0
     keys_ = [(1, 0.001), (t_in, 0.001), (t_in + 14, sc_), (t_out, sc_), (t_out + 14, 0.001)]
@@ -791,7 +795,7 @@ for i in range(64):
     bb_ = sm.constraints.new('TRACK_TO'); bb_.target = CAMO; bb_.track_axis = 'TRACK_Z'; bb_.up_axis = 'UP_Y'   # billboards: always face the lens
     row = i // 2                                           # the spinning-up tyres smoke for ~0.7 s, a trail that stays on the runway
     t0 = F_TD - 1 + row * 2
-    gy = TD_LOCAL + (dist[t0] - dist[F_TD])
+    gy = TD_LOCAL + (dist[min(t0, END)] - dist[F_TD]) + max(0, t0 - END) * 0.75   # rows past the last frame never show
     gx = (GEAR_L.x if i % 2 else -GEAR_L.x) + random.uniform(-0.7, 0.7)
     lp = Vector((gx, gy + random.uniform(-1.0, 1.0), 0.4))
     smax = (10.0 if row < 4 else 5.0 * (1.0 - row / 34.0)) * random.uniform(0.8, 1.15)   # a big contact burst, then a thinning trail
@@ -831,8 +835,7 @@ K(F_REW1, *CAM20)
 eh = face_of(HERO, 30); K(30, CORNER + Vector((0.05, -0.04, 0.04)), mid(eh, HND(30), 0.30), 22)
 K(F_BLOW + 4, Vector((-1.25, 1.92, 1.42)), Vector((-1.70, 0.80, 1.10)), 19)
 K(F_BLOW + 40, Vector((-0.35, 1.85, 1.42)), Vector((-1.55, 0.75, 1.10)), 17)
-eh = face_of(HERO, F_BLOW + 110); K(F_BLOW + 110, Vector((-0.15, 1.70, 1.40)), mid(eh, HOLE, 0.45), 18)
-eh = face_of(HERO, E("B1") - 90); K(E("B1") - 90, eh + Vector((0.95, 0.55, 0.06)), mid(eh, HOLE, 0.18), 22)        # push in on his face
+eh = face_of(HERO, E("B1") - 70); K(E("B1") - 70, eh + Vector((0.95, 0.55, 0.06)), mid(eh, HOLE, 0.18), 22)        # push in on his face
 eh = face_of(HERO, E("B1") - 10); K(E("B1") - 10, eh + Vector((0.55, 0.32, 0.02)), mid(eh, HOLE, 0.08), 26)
 # --- B2: round to the row-5/6 passengers (their faces, the hole behind), the hero clinging, then he's sucked out
 e5 = face_of(C["PAX5"], S("B2", 1.6)); K(S("B2", 1.6), Vector((-0.10, 1.35, 1.36)), mid(e5, HOLE, 0.40), 18)
@@ -846,7 +849,7 @@ eh = face_of(HERO, F_REW0); K(F_REW0, Vector((-1.18, 1.86, 1.40)), mid(eh, HR(F_
 eh = face_of(HERO, F_REW1 + 10); K(F_REW1 + 10, CORNER + Vector((0.02, 0.06, 0.0)), mid(eh, HND(F_REW1 + 10), 0.25), 21)
 eh = face_of(HERO, F_RISE0 - 30); K(F_RISE0 - 30, CORNER + Vector((0.06, -0.02, 0.02)), mid(eh, HND(F_RISE0 - 30), 0.30), 22)
 K(F_RISE0 + 12, Vector((-1.40, 1.75, 1.40)), Vector((-1.45, 1.05, 0.70)), 22)       # tilted down (no ceiling in view) when it hides
-K(F_RISE0 + 50, Vector((-1.25, 1.50, 2.60)), Vector((-1.40, 0.95, 0.70)), 20)
+K((F_RISE0 + 12 + F_TOP) // 2, Vector((-1.25, 1.50, 2.60)), Vector((-1.40, 0.95, 0.70)), 20)
 K(F_TOP, Vector((-0.85, 1.00, 4.90)), Vector((-1.15, 0.95, 0.75)), 21)
 K(F_ORB, Vector((-2.05, 0.25, 6.40)), Vector((-1.25, 0.85, 1.30)), 26)            # outside, high above: over the wall top to his face
 K(F_DOWN, Vector((-1.60, 1.80, 3.20)), Vector((-1.40, 1.00, 1.10)), 22)
@@ -900,7 +903,7 @@ def ground_M(f):
 gk = EXTG[0]
 pw = ground_M(gk[0]) @ gk[1]
 KE(gk[0], plane_M(gk[0]).inverted() @ pw, Vector((0, 0.0, 1.0)), gk[2])
-CAMK.sort(key=lambda k: k[0])
+log("CAMK order", [k[0] for k in CAMK]); CAMK.sort(key=lambda k: k[0])
 cl = vpchip([(f, l) for f, l, t, n in CAMK]); ctg = vpchip([(f, t) for f, l, t, n in CAMK]); cln = pchip(sorted({f: (f, n) for f, l, t, n in CAMK}.values()))
 el = vpchip([(f, l) for f, l, t, n in EXTK]); etg = vpchip([(f, t) for f, l, t, n in EXTK]); eln = pchip(sorted({f: (f, n) for f, l, t, n in EXTK}.values()))
 EXTK.sort(key=lambda k: k[0])
