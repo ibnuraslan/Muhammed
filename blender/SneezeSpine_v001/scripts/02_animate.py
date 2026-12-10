@@ -220,7 +220,7 @@ hitb = ray_obj(BED, (BX - 1.35, 0.75, 2.0)); BED_Z = hitb[0].z if hitb[0] is not
 PIL_Z = BED_Z + 0.10
 log("bed top", round(BED_Z, 3), "pillow", round(PIL_Z, 3))
 LIE_BED = Vector((BX - 2.22 + 0.64, 0.75, BED_Z + 0.115))
-TOSS = [X4 + 35, X4 + 80, WD["two_years"] - 20, WD["two_years"] + 35, WD["two_years"] + 90, WD["in_bed"] - 60]
+TOSS = [int(X4 + 30 + i * (WD["in_bed"] - 50 - X4 - 30) / 5) for i in range(6)]   # six tosses spread over the two years
 def belly_hands(f, M, lift_r=0.0):
     for s, sg in (("L", 1), ("R", -1)):
         if s == "R" and lift_r > 0: continue

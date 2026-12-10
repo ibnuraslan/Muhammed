@@ -1,0 +1,45 @@
+{
+ "beats": {
+  "b1": 4,
+  "b2": 353,
+  "b3": 665,
+  "b4": 896,
+  "b5": 1286,
+  "b6": 1655,
+  "b7": 1796
+ },
+ "words": {
+  "sneeze_snap": 20,
+  "sneeze_end": 59,
+  "jolt": 75,
+  "ruptured": 165,
+  "trapped": 202,
+  "lost_move": 507,
+  "extreme_pain": 600,
+  "three": 729,
+  "separate": 743,
+  "times": 775,
+  "nothing": 812,
+  "two_years": 948,
+  "in_bed": 1067,
+  "painkillers": 1102,
+  "halluc": 1168,
+  "cage": 1392,
+  "damaged": 1436,
+  "relieve": 1532,
+  "walking": 1728,
+  "sneeze_caused": 1903,
+  "terrified": 1978,
+  "powerful": 1145
+ },
+ "X": [
+  141,
+  353,
+  665,
+  896,
+  1286,
+  1655
+ ],
+ "END": 2174,
+ "source": "client VO C12_VO.mp3 (pause-aligned word times, scripts/vo_words.json)"
+}
