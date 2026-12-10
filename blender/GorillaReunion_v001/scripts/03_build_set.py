@@ -117,6 +117,7 @@ for i in range(2600):
     x, y = rnd.uniform(-22, 22), rnd.uniform(-16, 24)
     if -10.6 < x < -4.2 and -4.6 < y < 0.6: continue
     inst(rnd.choice(GRASS), (x, y, gz(x, y)), rnd.uniform(0.8, 1.6))
+inst(TREE[0], (-5.8, 5.2, 0), 1.25, name="HeroTree")
 # the silverback's burst bush and the release leaf wall: named hero plants (animated later)
 HERO = coll("HERO_PLANTS", SET)
 for i, (x, y, c, s) in enumerate([(-0.9, 10.6, CAL[0], 3.4), (0.8, 10.8, CAL[1], 3.2), (0.0, 11.6, PACH[0], 3.0), (-1.8, 11.0, FERN[0], 3.0), (1.9, 10.9, FERN[1], 3.0)]):
@@ -163,7 +164,7 @@ l.new(sep.outputs[1], mu.inputs[0]); l.new(sep.outputs[2], mv.inputs[0]); l.new(
 l.new(comb.outputs[0], lt.inputs[0])
 mx = n.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs[6].default_value = (0.05, 0.16, 0.07, 1)
 l.new(lt.outputs["Alpha"], mx.inputs[0]); l.new(lt.outputs["Color"], mx.inputs[7]); l.new(mx.outputs[2], b.inputs["Base Color"])
-cr = box("LogoCrate", (PX + 2.35, PY - 1.35, 0.3), (0.6, 0.85, 0.6), crate_m, rot=(0, 0, math.radians(-25)))
+cr = box("LogoCrate", (-4.3, -3.3, 0.3), (0.6, 0.85, 0.6), crate_m, rot=(0, 0, math.radians(-14)))
 # feeding bottle (Sketchfab CC-BY, Arline Tjandra)
 bpy.ops.import_scene.gltf(filepath=SCR + "assets/bottle.glb")
 bm = [o for o in bpy.context.selected_objects if o.type == 'MESH']
@@ -198,8 +199,104 @@ def dup_gorilla(name, scale):
     return r2
 dup_gorilla("SilverbackOpen", 1.0)
 dup_gorilla("Baby", 0.26)
-dup_gorilla("Juvenile", 0.6)
+dup_gorilla("Juvenile", 0.55)
 dup_gorilla("Female", 0.82)
 dup_gorilla("Kid", 0.52)
+# ---------------- older keeper: greying hair, slightly greyer brows
+for n in ("Old.short02", "Old.eyebrow001"):
+    o = OB_[n] if (OB_ := bpy.data.objects) and n in OB_ else None
+    if not o: continue
+    for slot in o.material_slots:
+        m = slot.material.copy(); slot.material = m
+        for nd in m.node_tree.nodes:
+            if nd.type == 'BSDF_PRINCIPLED':
+                lk = nd.inputs["Base Color"].links
+                hs = m.node_tree.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.15; hs.inputs["Value"].default_value = 2.6
+                if lk:
+                    src = lk[0].from_socket; m.node_tree.links.new(src, hs.inputs["Color"])
+                else:
+                    hs.inputs["Color"].default_value = nd.inputs["Base Color"].default_value
+                m.node_tree.links.new(hs.outputs[0], nd.inputs["Base Color"])
+            if nd.type == 'BSDF_HAIR_PRINCIPLED' or nd.type == 'BSDF_HAIR':
+                if "Melanin" in nd.inputs: nd.inputs["Melanin"].default_value = 0.25
+# ---------------- gorilla fur (particle hair, Principled Hair), silver saddle on the silverbacks
+gm = bpy.data.objects["Silverback.mesh"]
+def vg_from(obj, name, fn):
+    vg = obj.vertex_groups.new(name=name)
+    for v in obj.data.vertices:
+        w = fn(v.co)
+        if w > 0: vg.add([v.index], w, 'REPLACE')
+    return vg
+def bare(co):   # face, palms/fingers, soles, chest are near-bare on a gorilla
+    x, y, z = co
+    if z > 1.12 and y < -0.2: return True
+    if z < 0.22: return True
+    if y < -0.12 and 0.62 < z < 1.05 and abs(x) < 0.24: return True
+    return False
+def saddle(co):
+    x, y, z = co
+    return max(0.0, min(1.0, (y - 0.02) / 0.1)) * max(0.0, min(1.0, (z - 0.55) / 0.1)) * max(0.0, min(1.0, (1.12 - z) / 0.1))
+md = gm.data
+for nm, fn in (("fur_dark", lambda c: 0.0 if bare(c) else 1.0 - 0.85 * saddle(c)), ("fur_silver", lambda c: 0.0 if bare(c) else saddle(c)), ("fur_all", lambda c: 0.0 if bare(c) else 1.0)):
+    vg_from(gm, nm, fn)
+def hairmat(name, melanin, redness, rough=0.42, color=None):
+    m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree.nodes
+    n.remove(n["Principled BSDF"]); h = n.new("ShaderNodeBsdfHairPrincipled")
+    h.parametrization = 'MELANIN'; h.inputs["Melanin"].default_value = melanin; h.inputs["Melanin Redness"].default_value = redness
+    h.inputs["Roughness"].default_value = rough; h.inputs["Radial Roughness"].default_value = 0.6; h.inputs["Coat"].default_value = 0.1
+    m.node_tree.links.new(h.outputs[0], n["Material Output"].inputs[0]); return m
+M_DARK = hairmat("M_FurDark", 0.86, 0.18); M_SILV = hairmat("M_FurSilver", 0.35, 0.05, rough=0.38); M_BABY = hairmat("M_FurBaby", 0.85, 0.45)
+for mt in (M_DARK, M_SILV, M_BABY): md.materials.append(mt)
+skin = md.materials[0]
+if skin.use_nodes:
+    for nd in skin.node_tree.nodes:
+        if nd.type == 'BSDF_PRINCIPLED':
+            nd.inputs["Subsurface Weight"].default_value = 0.08; nd.inputs["Subsurface Radius"].default_value = (0.6, 0.25, 0.15)
+            nd.inputs["Subsurface Scale"].default_value = 0.01; nd.inputs["Roughness"].default_value = 0.55
+            lk = nd.inputs["Base Color"].links
+            if lk:   # gorilla skin is near-black: darken the grey/white texture patches on chest and face
+                mul = skin.node_tree.nodes.new("ShaderNodeMix"); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1.0
+                mul.inputs[7].default_value = (0.32, 0.29, 0.27, 1); skin.node_tree.links.new(lk[0].from_socket, mul.inputs[6])
+                skin.node_tree.links.new(mul.outputs[2], nd.inputs["Base Color"])
+def fur_settings(name, count, length, mat_index, children=8, clump=0.35):
+    ps = bpy.data.particles.new(name); ps.type = 'HAIR'; ps.count = count; ps.hair_length = length
+    ps.emit_from = 'FACE'; ps.use_advanced_hair = True; ps.material = mat_index + 1
+    ps.child_type = 'INTERPOLATED'; ps.child_percent = children; ps.rendered_child_count = children
+    ps.clump_factor = clump; ps.roughness_1 = 0.012; ps.roughness_2 = 0.02; ps.roughness_endpoint = 0.01
+    ps.child_length = 1.0; ps.kink = 'NO'; ps.root_radius = 0.9; ps.tip_radius = 0.0; ps.radius_scale = 0.0035
+    ps.display_step = 3; ps.render_step = 3; ps.use_hair_bspline = True
+    ps.factor_random = 0.0; ps.normal_factor = 1.0; ps.brownian_factor = 0.0
+    ps.hair_length = length; ps["fur_len"] = length
+    return ps
+PS_DARK = fur_settings("Fur_dark", 22000, 0.05, 1); PS_SILV = fur_settings("Fur_silver", 9000, 0.035, 2, clump=0.2)
+PS_BABY = fur_settings("Fur_baby", 22000, 0.05, 3, clump=0.15)
+def add_fur(obj, systems):
+    for ps, vg in systems:
+        mod = obj.modifiers.new(ps.name, 'PARTICLE_SYSTEM'); sys_ = obj.particle_systems[-1]; sys_.settings = ps; sys_.vertex_group_density = vg
+        ps.hair_length = ps["fur_len"]
+        # keep the armature first so fur follows the deformed skin
+    bpy.context.view_layer.objects.active = obj
+    while obj.modifiers[0].type != 'ARMATURE':
+        bpy.ops.object.modifier_move_up(modifier=[m for m in obj.modifiers if m.type == 'ARMATURE'][0].name)
+for n in ("Silverback.mesh", "SilverbackOpen.mesh"):
+    add_fur(bpy.data.objects[n], [(PS_DARK, "fur_dark"), (PS_SILV, "fur_silver")])
+for n in ("Female.mesh", "Kid.mesh", "Juvenile.mesh"):
+    add_fur(bpy.data.objects[n], [(PS_DARK, "fur_all")])
+add_fur(bpy.data.objects["Baby.mesh"], [(PS_BABY, "fur_all")])
+# ---------------- leaf-burst debris cards (keyed in 04_animate)
+leafm = bpy.data.materials.new("M_LeafCard"); leafm.use_nodes = True
+bl = leafm.node_tree.nodes["Principled BSDF"]; bl.inputs["Base Color"].default_value = (0.08, 0.32, 0.05, 1); bl.inputs["Roughness"].default_value = 0.5
+bl.inputs["Subsurface Weight"].default_value = 0.0
+DEB = coll("DEBRIS", SET)
+import bmesh
+for i in range(90):
+    me = bpy.data.meshes.new("leaf%d" % i); bm_ = bmesh.new()
+    L = rnd.uniform(0.07, 0.16); Wd = L * 0.42; pts = []
+    for t in range(9):
+        u = t / 8; w = Wd * math.sin(math.pi * u); pts.append((w, u * L))
+    vs = [bm_.verts.new((0, 0, 0))] + [bm_.verts.new((x, y, 0.01 * math.sin(math.pi * y / L))) for x, y in pts[1:-1]] + [bm_.verts.new((0, L, 0))] + [bm_.verts.new((-x, y, 0.01 * math.sin(math.pi * y / L))) for x, y in reversed(pts[1:-1])]
+    bm_.faces.new(vs); bm_.to_mesh(me); bm_.free()
+    o = bpy.data.objects.new("LeafBit_%02d" % i, me); o.data.materials.append(leafm); DEB.objects.link(o)
+    so = o.modifiers.new("so", 'SOLIDIFY'); so.thickness = 0.002
 bpy.ops.wm.save_as_mainfile(filepath=out)
-print("SET_SAVED", out)
+print("SET_SAVED", out, [(p.name, round(p.hair_length, 3)) for p in bpy.data.particles])

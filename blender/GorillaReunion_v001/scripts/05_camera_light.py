@@ -10,24 +10,24 @@ FR = [
  (1, (0.25, 8.9, 0.45), (0, 11.4, 0.9), 24, 5.6), (60, (0.3, 5.2, 0.4), (0, 7.1, 0.8), 24, 5.6),
  (100, (0.35, 3.9, 0.45), (0, 5.2, 0.95), 24, 4.0), (112, (0.35, 3.75, 0.5), (0, 5.0, 1.0), 26, 4.0),
  (135, (-2.6, -1.2, 1.05), (-5.3, -2.0, 0.85), 35, 4.0),
- (175, (-4.85, -2.38, 0.98), (-5.27, -2.0, 0.86), 50, 2.8), (255, (-4.72, -2.3, 1.22), (-5.4, -2.0, 1.08), 50, 2.8),
- (330, (-3.3, -3.8, 1.15), (-4.95, -2.6, 0.7), 35, 5.6), (420, (-3.05, -3.5, 1.35), (-5.0, -2.4, 0.75), 35, 5.6),
- (470, (-2.6, -1.4, 1.6), (-6.0, 4.0, 7.0), 24, 8.0), (520, (-0.6, 0.8, 2.2), (-1.0, 9.0, 8.0), 24, 8.0),
+ (175, (-4.95, -2.95, 0.72), (-5.41, -2.42, 0.62), 50, 2.8), (255, (-4.85, -2.85, 0.98), (-5.45, -2.3, 0.82), 45, 2.8),
+ (330, (-2.7, -3.85, 1.05), (-4.6, -2.95, 0.55), 35, 8.0), (420, (-2.6, -3.45, 1.2), (-4.75, -2.6, 0.6), 35, 8.0),
+ (470, (-2.4, -1.6, 1.5), (-5.6, 4.6, 5.5), 24, 8.0), (520, (-1.2, 0.6, 1.9), (-5.2, 5.2, 6.0), 24, 8.0),
  (560, (3.5, 2.4, 1.5), (1.6, 4.3, 1.2), 35, 5.6), (600, (4.9, 3.4, 1.45), (3.0, 5.4, 1.2), 35, 5.6),
- (640, (6.3, 4.6, 1.35), (4.4, 6.4, 1.15), 35, 5.6), (700, (5.7, 8.7, 0.65), (4.6, 6.6, 1.0), 32, 5.6),
- (760, (6.5, 9.0, 0.7), (5.0, 6.9, 1.0), 32, 5.6), (800, (6.5, 8.7, 0.8), (7.5, 10.6, 0.6), 28, 8.0),
- (850, (7.5, 10.8, 0.95), (7.6, 14.0, 1.6), 24, 8.0), (880, (7.6, 12.6, 1.8), (7.8, 16.0, 5.0), 24, 8.0),
- (940, (6.0, 10.0, 13.0), (0.0, 1.0, 0.0), 24, 8.0), (1000, (3.0, 5.0, 6.0), (-0.5, -1.5, 1.0), 28, 8.0),
+ (640, (6.3, 4.6, 1.35), (4.4, 6.4, 1.15), 35, 5.6), (700, (6.2, 8.3, 0.7), (4.6, 6.6, 0.8), 32, 5.6),
+ (760, (6.6, 9.1, 0.75), (5.0, 6.9, 0.8), 32, 5.6), (800, (6.5, 8.7, 0.8), (7.5, 10.6, 0.6), 28, 8.0),
+ (850, (7.5, 10.8, 0.95), (7.6, 14.0, 1.6), 24, 8.0), (880, (7.6, 12.6, 1.8), (7.8, 16.0, 2.2), 24, 8.0),
+ (940, (5.0, 8.0, 9.0), (0.0, 0.0, 0.5), 24, 8.0), (1000, (3.0, 5.0, 6.0), (-0.5, -1.5, 1.0), 28, 8.0),
  (1100, (1.6, 2.0, 1.6), (0.0, 0.0, 1.4), 35, 5.6), (1150, (0.35, 0.9, 1.68), (0.0, 0.0, 1.62), 50, 2.8), (1219, (0.5, 0.8, 1.65), (0.0, 0.0, 1.6), 50, 2.8),
- (1262, (0.65, -1.3, 1.65), (0.0, 8.0, 1.0), 35, 5.6), (1300, (0.6, -0.9, 1.6), (0.0, 11.0, 1.0), 50, 5.6),
- (1340, (1.2, 3.5, 0.6), (0.0, 9.0, 0.8), 28, 5.6), (1380, (0.5, 3.6, 0.4), (0.0, 5.7, 0.8), 24, 4.0),
- (1469, (0.3, 0.75, 1.66), (0.0, 0.0, 1.64), 60, 2.8), (1560, (0.45, 0.8, 1.6), (0.0, 0.0, 1.62), 60, 2.8),
+ (1262, (0.6, -1.1, 1.62), (0.0, 8.0, 1.0), 45, 5.6), (1300, (0.5, -0.8, 1.58), (0.0, 10.6, 0.9), 75, 5.6),
+ (1340, (1.2, 3.5, 0.6), (0.0, 9.0, 0.8), 28, 5.6), (1380, (0.5, 3.6, 0.4), (0.0, 5.7, 0.8), 24, 4.0), (1420, (1.4, 2.0, 1.2), (2.6, 0.9, 1.3), 30, 5.6), (1440, (0.9, 1.1, 1.55), (-0.6, 0.6, 1.55), 45, 4.0),
+ (1469, (0.3, 0.75, 1.66), (0.0, 0.0, 1.64), 60, 2.8), (1560, (0.42, 0.82, 1.62), (0.0, 0.0, 1.62), 60, 2.8), (1582, (1.35, 1.7, 1.0), (0.6, 2.9, 0.5), 35, 4.0),
  (1600, (1.0, 2.6, 0.25), (0.3, 3.4, 0.15), 40, 2.8), (1700, (0.5, 1.2, 1.15), (0.0, 2.45, 1.1), 50, 2.8),
  (1800, (2.4, 0.8, 1.3), (0.0, 1.0, 1.1), 35, 5.6), (1900, (2.3, 0.6, 1.4), (0.0, 0.6, 1.2), 35, 5.6),
  (1990, (2.0, 0.3, 1.5), (0.0, 0.35, 1.35), 40, 4.0), (2100, (1.2, -1.6, 1.6), (0.0, 0.3, 1.4), 40, 4.0),
  (2200, (-1.0, -1.6, 1.6), (0.0, 0.3, 1.45), 40, 4.0), (2300, (-1.9, 0.6, 1.5), (0.0, 0.3, 1.45), 45, 4.0),
- (2394, (-1.6, 1.6, 1.5), (0.0, 0.3, 1.4), 40, 4.0), (2470, (-2.5, -3.0, 2.6), (0.0, 4.0, 0.8), 28, 8.0),
- (2600, (0.0, -4.5, 3.2), (0.0, 3.5, 0.6), 28, 8.0), (2700, (2.4, -3.6, 2.2), (0.0, 2.0, 0.8), 28, 8.0),
+ (2394, (-1.6, 1.6, 1.5), (0.0, 0.3, 1.4), 40, 4.0), (2470, (-2.0, -2.6, 2.1), (0.0, 3.0, 0.8), 28, 8.0),
+ (2600, (0.4, -3.4, 2.4), (0.0, 2.8, 0.6), 30, 8.0), (2700, (2.2, -2.8, 1.9), (0.0, 1.8, 0.8), 30, 8.0),
  (2780, (2.4, -2.6, 1.5), (0.0, -0.5, 1.1), 35, 5.6), (2880, (1.8, -2.8, 1.3), (0.0, -0.6, 1.1), 35, 5.6),
  (2960, (1.4, -2.4, 1.5), (0.0, -0.7, 1.3), 40, 4.0), (3060, (0.8, -1.9, 1.6), (0.0, -0.8, 1.45), 45, 4.0),
  (3180, (0.55, -1.6, 1.62), (0.1, -0.6, 1.5), 50, 2.8)]
@@ -43,27 +43,41 @@ for f in range(sc.frame_start, sc.frame_end + 1):
     cam.location = [c(f) for c in cp]; tg.location = [t(f) for t in tp]; cd.lens = lp(f); cd.dof.aperture_fstop = ap(f)
     cam.keyframe_insert("location", frame=f); tg.keyframe_insert("location", frame=f)
     cd.keyframe_insert("lens", frame=f); cd.dof.keyframe_insert("aperture_fstop", frame=f)
+# ---------------- keep the lens clear: remove background plant instances that come within reach of the camera path
+camp = [V([c(f) for c in cp]) for f in range(1, sc.frame_end + 1, 3)]
+gone = 0
+for o in list(bpy.data.objects):
+    if o.instance_type != 'COLLECTION' or not o.name.startswith("I_"): continue
+    tree = "tree" in o.instance_collection.name
+    rad = 2.8 if tree else 1.0 + 0.9 * o.scale.x
+    lo = o.location
+    if any((V((p.x, p.y)) - V((lo.x, lo.y))).length < rad and p.z < lo.z + 2.2 * o.scale.x + (12 if tree else 0) for p in camp):
+        bpy.data.objects.remove(o); gone += 1
+print("LENS_CLEAR removed", gone)
 # ---------------- lights: warm sun key, cool sky fill from the HDRI, rim area light following the camera's back side
 sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", 'SUN')); sc.collection.objects.link(sun)
 sun.data.energy = 4.5; sun.data.color = (1.0, 0.88, 0.7); sun.data.angle = math.radians(2.5)
-sun.rotation_euler = (math.radians(48), 0, math.radians(200))
-# time-lapse of five years (470-560 and 880-1000): the sun sweeps across the sky
-sun.keyframe_insert("rotation_euler", frame=468); sun.keyframe_insert("rotation_euler", frame=878)
-sun.rotation_euler = (math.radians(48), 0, math.radians(560)); sun.keyframe_insert("rotation_euler", frame=562)
-sun.rotation_euler = (math.radians(48), 0, math.radians(200)); sun.keyframe_insert("rotation_euler", frame=563)
-sun.rotation_euler = (math.radians(48), 0, math.radians(920)); sun.keyframe_insert("rotation_euler", frame=1000)
-sun.rotation_euler = (math.radians(48), 0, math.radians(200 + 720)); sun.keyframe_insert("rotation_euler", frame=3180)
+def sunkey(f, z):
+    sun.rotation_euler = (math.radians(48), 0, math.radians(z)); sun.keyframe_insert("rotation_euler", frame=f)
+# key light from +X / -Y (side-front for both faces in the clearing); time-lapse of five years at 470-560 and 880-1000
+for f, z in ((1, 60), (468, 60), (562, 420), (563, 60), (878, 60), (1000, 780), (1001, 60), (3180, 60)):
+    sunkey(f, z)
 rim = bpy.data.objects.new("Rim", bpy.data.lights.new("Rim", 'AREA')); sc.collection.objects.link(rim)
-rim.data.energy = 120; rim.data.size = 2.0; rim.data.color = (1.0, 0.92, 0.8)
+rim.data.energy = 160; rim.data.size = 2.0; rim.data.color = (1.0, 0.92, 0.8)
 rc = rim.constraints.new('TRACK_TO'); rc.target = tg; rc.track_axis = 'TRACK_NEGATIVE_Z'; rc.up_axis = 'UP_Y'
 for f in range(1, sc.frame_end + 1, 4):
     c = V([p(f) for p in cp]); t = V([p(f) for p in tp]); d = (t - c); d.z = 0
     if d.length < 1e-3: d = V((0, 1, 0))
     d.normalize(); rim.location = t + d * 2.2 + V((-d.y, d.x, 0)) * 0.8 + V((0, 0, 1.0)); rim.keyframe_insert("location", frame=f)
 fill = bpy.data.objects.new("Fill", bpy.data.lights.new("Fill", 'AREA')); sc.collection.objects.link(fill)
-fill.data.energy = 25; fill.data.size = 3.0; fill.data.color = (0.55, 0.75, 1.0)
+fill.data.energy = 70; fill.data.size = 3.0; fill.data.color = (0.55, 0.75, 1.0)
 fc = fill.constraints.new('TRACK_TO'); fc.target = tg; fc.track_axis = 'TRACK_NEGATIVE_Z'; fc.up_axis = 'UP_Y'
 fill.parent = cam; fill.location = (-1.2, 0.4, 0.3)
+porch = bpy.data.objects.new("PorchKey", bpy.data.lights.new("PorchKey", 'AREA')); sc.collection.objects.link(porch)
+porch.data.size = 1.2; porch.data.color = (1.0, 0.82, 0.62); porch.location = (-4.2, -3.2, 1.6)
+pc_ = porch.constraints.new('TRACK_TO'); pc_.target = tg; pc_.track_axis = 'TRACK_NEGATIVE_Z'; pc_.up_axis = 'UP_Y'
+for f, e in ((1, 0), (118, 0), (125, 140), (468, 140), (475, 0)):
+    porch.data.energy = e; porch.data.keyframe_insert("energy", frame=f)
 # ---------------- render settings (farm: adaptive 64 max, OIDN, motion blur on per the batch-3 quality bar)
 r = sc.render; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100; r.fps = 60
 cy = sc.cycles; cy.samples = 64; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'

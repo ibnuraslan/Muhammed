@@ -14,19 +14,26 @@ class Ape:
         if pb.rotation_quaternion.dot(q) < 0: q = -q
         pb.location = loc; pb.keyframe_insert("location", frame=f, group=n)
         if rot: pb.rotation_quaternion = q; pb.keyframe_insert("rotation_quaternion", frame=f, group=n)
-    def body(self, f, pos, yaw=0.0, pitch=0.0, roll=0.0):
+    def body(self, f, pos, yaw=0.0, pitch=0.0, roll=0.0, poles=None):
         """pos = world point under the root (ground level); yaw deg (0 = facing -Y)."""
         p = V(pos) / self.s; rh = self.B["root"].head_local
         Mw = M.Translation(p) @ M.Rotation(R_(yaw), 4, 'Z') @ M.Rotation(R_(pitch), 4, 'X') @ M.Rotation(R_(roll), 4, 'Y') @ M.Translation(-rh) @ self.B["root"].matrix_local
         self._kw("root", f, Mw)
         for s, k in (("L", 1), ("R", -1)):
-            for pole, loc in (("Pole_elbow." + s, V((k * 0.75, 0.35, 0.7))), ("Pole_knee." + s, V((k * 0.55, -0.7, 0.5)))):
+            pe = (poles or {}).get("elbow", V((0.75, 0.35, 0.7))); pe = V((k * pe.x, pe.y, pe.z))
+            for pole, loc in (("Pole_elbow." + s, pe), ("Pole_knee." + s, V((k * 0.55, -0.7, 0.5)))):
                 w = M.Translation(p) @ M.Rotation(R_(yaw), 4, 'Z') @ M.Translation(loc - self.B[pole].head_local) @ self.B[pole].matrix_local
                 self._kw(pole, f, w, rot=False)
-    def limb(self, n, f, wpos, yaw=0.0, pitch=0.0):
-        """place IK target of limb n ('hand.L' ...) with its contact (rest head) at world wpos"""
+    def limb(self, n, f, wpos, yaw=0.0, pitch=0.0, dirw=None):
+        """place IK target of limb n ('hand.L' ...) with its contact (rest head) at world wpos;
+        dirw: explicit world direction for the hand/foot bone (minimal rotation from rest)"""
         ik = "IK_" + n; h = self.B[ik].head_local
-        Mw = M.Translation(V(wpos) / self.s) @ M.Rotation(R_(yaw), 4, 'Z') @ M.Rotation(R_(pitch), 4, 'X') @ M.Translation(-h) @ self.B[ik].matrix_local
+        if dirw is not None:
+            rest_d = (self.B[ik].tail_local - h).normalized()
+            Rm = rest_d.rotation_difference(V(dirw).normalized()).to_matrix().to_4x4()
+        else:
+            Rm = M.Rotation(R_(yaw), 4, 'Z') @ M.Rotation(R_(pitch), 4, 'X')
+        Mw = M.Translation(V(wpos) / self.s) @ Rm @ M.Translation(-h) @ self.B[ik].matrix_local
         self._kw(ik, f, Mw)
     def home(self, n, pos, yaw):
         o = M.Rotation(R_(yaw), 3, 'Z') @ (HOME[n] * self.s); return V((pos[0] + o.x, pos[1] + o.y, self.gz(pos[0] + o.x, pos[1] + o.y) + HOME[n].z * self.s))
