@@ -144,3 +144,9 @@ Check each film's CREDITS.md for any other CC-BY asset before captioning.
 | 34 | EscapeArtist | claude/rebuild34-escape-artist: blender/EscapeArtist_v011/EscapeArtist_v011_60fps.blend (client-approved, Render check PASS) | 1–2815 |
 | 31 | PopeShot | claude/rebuild31-pope-shot: blender/PopeShot_v013/PopeShot_v013_60fps.blend (client-approved, Render check PASS; CC-BY credits) | 1–1475 |
 Batch 1 status: 35/35 READY.
+
+## Batch 3 (33 films, C01–C33, client's rewritten scripts + client VO + SFX bed)
+| # | Film | Package | Frames |
+|---|------|---------|--------|
+| C03 | CaveWrongTurn | claude/batch3-c03-cave-wrong-turn: blender/CaveWrongTurn_v001/CaveWrongTurn_v001_60fps.blend (md5 fc650fd25420597c22ebcaa92dae8e6d; director-approved from the full moving preview, Render check PASS, worst frame 79 s/4-core; CC-BY mixer credit in CREDITS.md; mix review/sfx_mix.wav into the final video) | 1–2173 |
+Batch 3 status: 1/33 READY.
