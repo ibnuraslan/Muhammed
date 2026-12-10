@@ -133,7 +133,7 @@ for r in SAILORS:
     H.walk(p, yaw, WALK0 + int(df), WALK1 + int(df), stride=0.78, duty=0.6, lift=0.08, bob=0.02, crouch=0.02, lean=5.0, step=2)
     # relaxed arm swing: IK hand targets beside the thighs, elbows softly bent and pointing back
     BN = r.data.bones; rh = H.root_head
-    for f in range(1, WALK1 + int(df) + 30, 3):
+    for f in range(1, min(WALK1 + int(df) + 30, B[2] + 208), 3):
         pf = p(f); Ry = Matrix.Rotation(R_(90.0), 3, 'Z')
         walking = f > WALK0 + df
         ph = 2 * math.pi * max(0.0, (pf.x - LANES[r.name][1])) / (2 * 0.78)
@@ -207,13 +207,16 @@ for r in SAILORS:
     H = HUM[r.name]; sx, sy, yw = SEATS[r.name]
     for f in (BOARD, END):
         seat = Vector((sx, sy, 0.0))
-        H.key_root(f, Vector((sx, sy, 0.38 + 0.10)), yaw=yw, flex=-72.0)
+        H.key_root(f, Vector((sx, sy, 0.56)), yaw=yw, flex=-4.0)
         H.key_spine(f, flex=10.0, head=(-12.0, 25.0 if r.name == "Sailor2" else -10.0))
         fw = Vector((math.cos(R_(yw - 90)), math.sin(R_(yw - 90)), 0))
         for s, so in (("L", 0.13), ("R", -0.13)):
             side = Vector((-fw.y, fw.x, 0)) * so
             fp = seat + fw * 0.48 + side
             H.key_foot(s, f, Vector((fp.x, fp.y)), yw, lift=-0.05)
+            # seated: hands resting on the thighs, palms down, elbows soft and pointing back-out
+            hp = seat + fw * 0.30 + side * 1.25 + Vector((0, 0, 0.52))
+            H.key_hand(s, f, hp, fw, Vector((0, 0, -1.0)), pole=seat + side * 3.0 - fw * 0.4 + Vector((0, 0, 0.7)))
 
 # ================================================================== B4: detonation (flash, slick, dome)
 M_W = bpy.data.materials["M_Water"]
@@ -267,7 +270,10 @@ for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
 vis(O["FX_ColumnCloud"], DET + 50, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[6] - 30, False)       # the surge is the continuous mist ring only (no ball puffs)
 vis(O["FX_SurgeBody"], 1, False); vis(O["FX_SurgeBody"], B[6] - 30, True); vis(O["FX_SurgeBody"], B[7] + 62, False)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
-    vis(O[nm], B[7] + 194, False)        # fully dissipated (every puff has shrunk to nothing) before it is hidden
+    vis(O[nm], B[7] + 194, False)
+vis(O["FX_FallSpray"], 1, False); vis(O["FX_FallSpray"], PULV, True); vis(O["FX_FallSpray"], B[7] + 194, False)
+vis(O["FX_ColumnShell"], 1, False); vis(O["FX_ColumnShell"], DET + 50, True); vis(O["FX_ColumnShell"], B[7] + 194, False)
+vis(O["FX_CapShell"], 1, False); vis(O["FX_CapShell"], PULV - 40, True); vis(O["FX_CapShell"], B[7] + 194, False)        # fully dissipated (every puff has shrunk to nothing) before it is hidden
 # the clouds thin out over the aftermath (a slow fade on the cloud materials, never a pop)
 for mn in ("M_Spray", "M_CapCloud", "M_Surge"):
     m = bpy.data.materials[mn]; nt = m.node_tree; out = nt.nodes["Material Output"]

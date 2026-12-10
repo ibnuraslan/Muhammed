@@ -218,8 +218,8 @@ def water_mat():
     cxy = N.new("ShaderNodeCombineXYZ"); L.new(sep.outputs["X"], cxy.inputs["X"]); L.new(sep.outputs["Y"], cxy.inputs["Y"]); L.new(cxy.outputs[0], vl.inputs[0])
     # lagoon colour: deep teal-blue in the lagoon, bright turquoise shallows toward the islands (r 2.2-2.8 km)
     cr = N.new("ShaderNodeValToRGB"); E = cr.color_ramp.elements
-    E[0].position = 0.0; E[0].color = (0.003, 0.12, 0.30, 1)
-    E[1].position = 0.30; E[1].color = (0.005, 0.18, 0.36, 1)
+    E[0].position = 0.0; E[0].color = (0.002, 0.07, 0.26, 1)
+    E[1].position = 0.30; E[1].color = (0.004, 0.12, 0.33, 1)
     e = E.new(0.42); e.color = (0.03, 0.55, 0.62, 1)
     e = E.new(0.55); e.color = (0.10, 0.75, 0.72, 1)
     mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.0; mr.inputs["From Max"].default_value = 6000.0
@@ -435,6 +435,28 @@ DD_A = place_ship("DD_A", "samidare.glb", 106.0, (-170, 195, 0), -40, 3.6, M_NAV
 CA_A = place_ship("CA_A", "cleveland.glb", 186.0, (360, -230, 0), 165, 6.5, M_NAVY3)
 BB_B = place_ship("BB_B", "sdakota.glb", 180.0, (-380, -300, 0), 200, 8.0, M_NAVY4)
 CV_A = place_ship("CV_A", "enterprise.glb", 262.0, (-560, 330, 0), -20, 7.0, M_NAVY5)
+def flight_deck(m):
+    nt = m.node_tree; N, L = nt.nodes, nt.links
+    pm2 = [n for n in N if n.type == 'MIX' and n.blend_type == 'MULTIPLY' and n.inputs["A"].links and n.inputs["A"].links[0].from_node.blend_type == 'MULTIPLY'][0]
+    tc = [n for n in N if n.type == 'TEX_COORD'][0]
+    sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sp.inputs[0])
+    geo = N.new("ShaderNodeNewGeometry"); ns = N.new("ShaderNodeSeparateXYZ"); L.new(geo.outputs["Normal"], ns.inputs[0])
+    up = N.new("ShaderNodeMath"); up.operation = 'GREATER_THAN'; up.inputs[1].default_value = 0.85; L.new(ns.outputs["Z"], up.inputs[0])
+    hi = N.new("ShaderNodeMath"); hi.operation = 'GREATER_THAN'; hi.inputs[1].default_value = 10.0; L.new(sp.outputs["Z"], hi.inputs[0])
+    dk = N.new("ShaderNodeMath"); dk.operation = 'MULTIPLY'; L.new(up.outputs[0], dk.inputs[0]); L.new(hi.outputs[0], dk.inputs[1])
+    pl = N.new("ShaderNodeTexBrick"); pl.inputs["Scale"].default_value = 0.6; pl.inputs["Brick Width"].default_value = 2.5; pl.inputs["Row Height"].default_value = 0.18
+    pl.inputs["Color1"].default_value = (0.22, 0.20, 0.17, 1); pl.inputs["Color2"].default_value = (0.19, 0.17, 0.15, 1); pl.inputs["Mortar"].default_value = (0.12, 0.11, 0.10, 1)
+    pl.inputs["Mortar Size"].default_value = 0.01; L.new(tc.outputs["Object"], pl.inputs["Vector"])
+    ay = N.new("ShaderNodeMath"); ay.operation = 'ABSOLUTE'; L.new(sp.outputs["Y"], ay.inputs[0])
+    cl = N.new("ShaderNodeMath"); cl.operation = 'LESS_THAN'; cl.inputs[1].default_value = 0.45; L.new(ay.outputs[0], cl.inputs[0])
+    dash = N.new("ShaderNodeMath"); dash.operation = 'PINGPONG'; dash.inputs[1].default_value = 6.0; L.new(sp.outputs["X"], dash.inputs[0])
+    dsh = N.new("ShaderNodeMath"); dsh.operation = 'GREATER_THAN'; dsh.inputs[1].default_value = 2.5; L.new(dash.outputs[0], dsh.inputs[0])
+    cl2 = N.new("ShaderNodeMath"); cl2.operation = 'MULTIPLY'; L.new(cl.outputs[0], cl2.inputs[0]); L.new(dsh.outputs[0], cl2.inputs[1])
+    mxd = N.new("ShaderNodeMix"); mxd.data_type = 'RGBA'; L.new(cl2.outputs[0], mxd.inputs["Factor"]); L.new(pl.outputs["Color"], mxd.inputs["A"])
+    mxd.inputs["B"].default_value = (0.85, 0.85, 0.80, 1)
+    fin = N.new("ShaderNodeMix"); fin.data_type = 'RGBA'; L.new(dk.outputs[0], fin.inputs["Factor"]); L.new(pm2.outputs["Result"], fin.inputs["A"]); L.new(mxd.outputs["Result"], fin.inputs["B"])
+    pr = [n for n in N if n.type == 'BSDF_PRINCIPLED'][0]; L.new(fin.outputs["Result"], pr.inputs["Base Color"])
+M_CV = M_NAVY5.copy(); M_CV.name = "M_Navy_CV"; CV_A.data.materials[0] = M_CV; flight_deck(M_CV)
 DD_B = place_ship("DD_B", "samidare.glb", 106.0, (560, 120, 0), 75, 3.6, M_NAVY2)
 CA_B = place_ship("CA_B", "cleveland.glb", 186.0, (80, -520, 0), 10, 6.5, M_NAVY)
 # the Samidare carries a foreign ensign and markings in its textures: it is repainted, and any flag geometry is removed
@@ -652,7 +674,7 @@ add_fog(WB.data.materials[0]) if WB.data.materials else None
 # ================================================================== FX meshes (keyed in stage B)
 M_SPRAY = bpy.data.materials.new("M_Spray"); M_SPRAY.use_nodes = True
 def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, name_green="SPRAY_GREEN", low=(0.62, 0.70, 0.76),
-              under=(0.50, 0.50, 0.55), under_amt=0.5, soft=True):
+              under=(0.50, 0.50, 0.55), under_amt=0.5, soft=True, hrange=260.0):
     nt, out = nodes_clear(m); N, L = nt.nodes, nt.links
     df = N.new("ShaderNodeBsdfDiffuse"); df.inputs["Color"].default_value = (*col, 1)
     tl = N.new("ShaderNodeBsdfTranslucent"); tl.inputs["Color"].default_value = (*col, 1)
@@ -661,7 +683,7 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     gr.inputs["B"].default_value = (0.72, 0.86, 0.58, 1)
     geo_ = N.new("ShaderNodeNewGeometry"); sz_ = N.new("ShaderNodeSeparateXYZ"); L.new(geo_.outputs["Position"], sz_.inputs[0])
     nz_ = N.new("ShaderNodeSeparateXYZ"); L.new(geo_.outputs["Normal"], nz_.inputs[0])
-    hz = N.new("ShaderNodeMapRange"); hz.inputs["From Min"].default_value = 0.0; hz.inputs["From Max"].default_value = 260.0
+    hz = N.new("ShaderNodeMapRange"); hz.inputs["From Min"].default_value = 0.0; hz.inputs["From Max"].default_value = hrange
     L.new(sz_.outputs["Z"], hz.inputs["Value"])
     hr = N.new("ShaderNodeValToRGB"); hr.color_ramp.elements[0].color = (*low, 1); hr.color_ramp.elements[1].color = (*col, 1)
     L.new(hz.outputs[0], hr.inputs[0])
@@ -686,7 +708,7 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     L.new(sr.outputs[0], a3.inputs[0]); L.new(a2.outputs[0], a3.inputs[1]); L.new(trn.outputs[0], a3.inputs[2])
     L.new(a3.outputs[0], out.inputs["Surface"])
     return m
-cloud_mat(M_SPRAY)
+cloud_mat(M_SPRAY, low=(0.50, 0.46, 0.42), hrange=520.0, under=(0.45, 0.43, 0.42), under_amt=0.55)
 M_CAPMAT = cloud_mat(bpy.data.materials.new("M_CapCloud"), col=(0.97, 0.95, 0.93), shadow=(0.55, 0.5, 0.55), emit=0.3, low=(0.90, 0.88, 0.86),
                      under=(0.42, 0.36, 0.33), under_amt=0.85)
 M_SURGE = cloud_mat(bpy.data.materials.new("M_Surge"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3)
@@ -761,7 +783,7 @@ def gn_cloud(name, kind, m, count, seed):
         hz = M('MULTIPLY', h, M('SUBTRACT', 1.0, M('MULTIPLY', fall, M('ADD', 0.55, M('MULTIPLY', u4, 0.4)))))
         rr = M('MULTIPLY', rr, M('ADD', 1.0, M('MULTIPLY', fall, 0.35)))
         x = M('MULTIPLY', M('COSINE', ang), rr); y = M('MULTIPLY', M('SINE', ang), rr); z = hz
-        size = M('MULTIPLY', R0, M('ADD', 0.10, M('MULTIPLY', M('POWER', u4, 2.0), 0.22)))
+        size = M('MULTIPLY', R0, M('ADD', 0.075, M('MULTIPLY', M('POWER', u4, 2.0), 0.17)))
     elif kind == 'cap':
         cl, cs = oinfo(FX_CAP); CZ, CR = cl.outputs["Z"], cs.outputs["X"]
         el = M('MULTIPLY', M('POWER', u2, 0.6), 1.45)                    # elevation 0..83 deg
@@ -769,13 +791,19 @@ def gn_cloud(name, kind, m, count, seed):
         x = M('MULTIPLY', M('MULTIPLY', M('COSINE', ang), M('COSINE', el)), rr)
         y = M('MULTIPLY', M('MULTIPLY', M('SINE', ang), M('COSINE', el)), rr)
         z = M('ADD', M('MULTIPLY', M('MULTIPLY', M('SINE', el), rr), 0.62), M('MULTIPLY', CZ, M('SUBTRACT', 1.0, M('MULTIPLY', fall, 0.45))))
-        size = M('MULTIPLY', CR, M('ADD', 0.08, M('MULTIPLY', M('POWER', u4, 2.0), 0.17)))
+        size = M('MULTIPLY', CR, M('ADD', 0.065, M('MULTIPLY', M('POWER', u4, 2.0), 0.14)))
     elif kind == 'surge':
         sl, ss = oinfo(FX_SURGE); SR, SH = ss.outputs["X"], ss.outputs["Z"]
         rr = M('MULTIPLY', SR, M('ADD', 0.78, M('MULTIPLY', M('POWER', u3, 0.6), 0.27)))
         x = M('MULTIPLY', M('COSINE', ang), rr); y = M('MULTIPLY', M('SINE', ang), rr)
         z = M('MULTIPLY', SH, M('MULTIPLY', u2, 0.55))
         size = M('MULTIPLY', SH, M('ADD', 0.15, M('MULTIPLY', M('POWER', u4, 2.0), 0.30)))
+    elif kind == 'fall':
+        cl, cs = oinfo(FX_CAP); CZ, CR = cl.outputs["Z"], cs.outputs["X"]
+        rr = M('MULTIPLY', CR, M('ADD', 0.55, M('MULTIPLY', u3, 0.45)))
+        x = M('MULTIPLY', M('COSINE', ang), rr); y = M('MULTIPLY', M('SINE', ang), rr)
+        z = M('MULTIPLY', CZ, M('SUBTRACT', 0.9, M('MULTIPLY', M('POWER', u2, 1.4), 0.55)))
+        size = M('MULTIPLY', CR, M('ADD', 0.0025, M('MULTIPLY', u4, 0.004)))
     else:  # spray jets
         sl, ss = oinfo(FX_SPRAY); SL = ss.outputs["X"]
         _, cs = oinfo(FX_COL); R0 = cs.outputs["X"]
@@ -795,7 +823,10 @@ def gn_cloud(name, kind, m, count, seed):
     sp_ = N.new("GeometryNodeSetPosition"); L.new(mp.outputs[0], sp_.inputs["Geometry"]); L.new(cxyz.outputs[0], sp_.inputs["Position"])
     oi = N.new("GeometryNodeObjectInfo"); oi.inputs["Object"].default_value = PUFF
     inst = N.new("GeometryNodeInstanceOnPoints"); L.new(sp_.outputs[0], inst.inputs["Points"]); L.new(oi.outputs["Geometry"], inst.inputs["Instance"])
-    if kind == 'spray':
+    if kind == 'fall':
+        scv = N.new("ShaderNodeCombineXYZ"); L.new(size, scv.inputs["X"]); L.new(size, scv.inputs["Y"]); L.new(M('MULTIPLY', size, 7.0), scv.inputs["Z"])
+        L.new(scv.outputs[0], inst.inputs["Scale"])
+    elif kind == 'spray':
         dvx = N.new("ShaderNodeCombineXYZ"); L.new(M('MULTIPLY', M('COSINE', ang), M('COSINE', el)), dvx.inputs["X"])
         L.new(M('MULTIPLY', M('SINE', ang), M('COSINE', el)), dvx.inputs["Y"]); L.new(M('SINE', el), dvx.inputs["Z"])
         al = N.new("FunctionNodeAlignEulerToVector"); al.axis = 'Z'; L.new(dvx.outputs[0], al.inputs["Vector"])
@@ -812,8 +843,8 @@ def gn_cloud(name, kind, m, count, seed):
     o = bpy.data.objects.new(name, bpy.data.meshes.new(name)); C_FX.objects.link(o)
     md = o.modifiers.new("GN", 'NODES'); md.node_group = g
     return o
-COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 11000, 11)
-CAP = gn_cloud("FX_CapCloud", 'cap', M_CAPMAT, 6000, 21)
+COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 17000, 11)
+CAP = gn_cloud("FX_CapCloud", 'cap', M_CAPMAT, 9000, 21)
 SURGE = gn_cloud("FX_SurgeCloud", 'surge', M_SURGE, 5000, 31)
 def gn_surge_body():
     g = bpy.data.node_groups.new("GN_SurgeBody", 'GeometryNodeTree')
@@ -846,6 +877,34 @@ def gn_surge_body():
     o.modifiers.new("GN", 'NODES').node_group = g
     return o
 SURGE_BODY = gn_surge_body()
+FALLSPRAY = gn_cloud("FX_FallSpray", 'fall', M_SPRAY, 1400, 51)
+# translucent mist shells: a soft single-scatter look round the column and the cap (emission + transparency by facing)
+M_SHELL = bpy.data.materials.new("M_MistShell"); M_SHELL.use_nodes = True
+nts_, outs_ = nodes_clear(M_SHELL)
+lw_ = nts_.nodes.new("ShaderNodeLayerWeight"); lw_.inputs["Blend"].default_value = 0.35
+mr_ = nts_.nodes.new("ShaderNodeMapRange"); mr_.inputs["From Min"].default_value = 0.15; mr_.inputs["From Max"].default_value = 0.95
+mr_.inputs["To Min"].default_value = 0.42; mr_.inputs["To Max"].default_value = 0.0
+nts_.links.new(lw_.outputs["Facing"], mr_.inputs["Value"])
+nzs = nts_.nodes.new("ShaderNodeTexNoise"); nzs.inputs["Scale"].default_value = 0.02; nzs.inputs["Detail"].default_value = 5
+mls = nts_.nodes.new("ShaderNodeMath"); mls.operation = 'MULTIPLY'; nts_.links.new(mr_.outputs[0], mls.inputs[0]); nts_.links.new(nzs.outputs["Fac"], mls.inputs[1])
+ems_ = nts_.nodes.new("ShaderNodeEmission"); ems_.inputs["Color"].default_value = (0.86, 0.90, 0.94, 1); ems_.inputs["Strength"].default_value = 0.9
+dfs_ = nts_.nodes.new("ShaderNodeBsdfDiffuse"); dfs_.inputs["Color"].default_value = (0.92, 0.94, 0.96, 1)
+ads_ = nts_.nodes.new("ShaderNodeAddShader"); nts_.links.new(ems_.outputs[0], ads_.inputs[0]); nts_.links.new(dfs_.outputs[0], ads_.inputs[1])
+trs_ = nts_.nodes.new("ShaderNodeBsdfTransparent"); mxs_ = nts_.nodes.new("ShaderNodeMixShader")
+nts_.links.new(mls.outputs[0], mxs_.inputs[0]); nts_.links.new(trs_.outputs[0], mxs_.inputs[1]); nts_.links.new(ads_.outputs[0], mxs_.inputs[2])
+nts_.links.new(mxs_.outputs[0], outs_.inputs["Surface"])
+bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=1.55, depth=1.0, location=(0, 0, 0.5), end_fill_type='NOTHING')
+SHC = bpy.context.active_object; SHC.name = "FX_ColumnShell"; to_col(SHC, C_FX)
+SHC.data.transform(Matrix.Translation(Vector((0, 0, 0.5)))); SHC.location = (0, 0, 0)
+SHC.data.materials.append(M_SHELL); SHC.visible_shadow = False
+for pp in SHC.data.polygons: pp.use_smooth = True
+c_ = SHC.constraints.new('COPY_SCALE'); c_.target = FX_COL
+bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)
+SHP = bpy.context.active_object; SHP.name = "FX_CapShell"; to_col(SHP, C_FX); SHP.data.materials.append(M_SHELL); SHP.visible_shadow = False
+SHP.data.transform(Matrix.Scale(1.25, 4) @ Matrix.Diagonal((1, 1, 0.62, 1)))
+for pp in SHP.data.polygons: pp.use_smooth = True
+c_ = SHP.constraints.new('COPY_LOCATION'); c_.target = FX_CAP
+c_ = SHP.constraints.new('COPY_SCALE'); c_.target = FX_CAP
 SPRAY = gn_cloud("FX_SprayJets", 'spray', M_SPRAY, 2600, 41)
 
 # small debris chunks (keyed in stage B), steel-grey bits of LSM-60
