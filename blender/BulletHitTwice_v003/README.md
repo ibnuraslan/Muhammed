@@ -1,28 +1,33 @@
-# BulletHitTwice_v002: C09 "The Bullet That Hit Him Twice" (batch 3, director round 1)
+# BulletHitTwice_v003: C09 "The Bullet That Hit Him Twice" (batch 3, director round 2: the aftermath smoke)
 
-**Status: READY FOR DIRECTOR REVIEW (round 1 fixes): packaged, timed to the client VO.** Source version `BulletHitTwice_v001` is unchanged.
-`BulletHitTwice_v002_60fps.blend` (46 MB, md5 `90012c2211083275c83a29853ff6e51d`) plus `BulletHitTwice_v002_VO.mp3`; farm settings in `SETTINGS.md`.
+**Status: READY FOR DIRECTOR REVIEW (round 2 fix): packaged, timed to the client VO.** Source version `BulletHitTwice_v002` is unchanged.
+`BulletHitTwice_v003_60fps.blend` (45 MB, md5 `9356973e32306f99e046eb78b603dc91`) plus `BulletHitTwice_v003_VO.mp3`; farm settings in `SETTINGS.md`.
 `review/preview.mp4` is the moving preview of this exact build (every 5th frame, 270×480, Cycles 4 samples + OIDN, frame numbers burned in)
 with the client VO and the SFX bed (`review/sfx_mix.wav`, a placeholder; the client's real recordings will replace it).
 
 ## Render check: PASS
-Run on the delivered file with `blender --factory-startup -b BulletHitTwice_v002_60fps.blend --python scripts/render_check.py`:
+Run on the delivered file with `blender --factory-startup -b BulletHitTwice_v003_60fps.blend --python scripts/render_check.py`:
 - 0 libraries, 0 unpacked images, the VO packed on a sound strip from frame 1, 0 drivers, one camera (`CAM_Film`), no markers.
-- 1080×1920 at 100 %, 60 fps, frames 1–2320, PNG to `//render/BulletHitTwice_v002_####.png`, Cycles 9 samples adaptive + OIDN, AgX Punchy.
-- Full-resolution frames on a 4-core CPU: f50 73 s, f600 78 s, f1015 68 s, f1106 73 s, f1285 (the blast) 103 s, f1340 58 s, f1370 61 s,
-  f2200 39 s. All ≤120 s; no black, empty or pink frames (`review/render_check.jpg`).
+- 1080×1920 at 100 %, 60 fps, frames 1–2320, PNG to `//render/BulletHitTwice_v003_####.png`, Cycles 9 samples adaptive + OIDN, AgX Punchy.
+- Full-resolution frames on a 4-core CPU: f50 71 s, f600 73 s, f1015 60 s, f1106 65 s, f1285 (the blast) 90 s, f1340 56 s,
+  f1630 (the aftermath smoke) 70 s, f1670 67 s, f2200 34 s. All ≤120 s; no black, empty or pink frames (`review/render_check.jpg`).
 - **Texture check CLEAN**: the packager no longer de-duplicates images by name (the director's fix: the GLBs all name their textures
   `Image_0`…); bark, grass, crate wood and logo, dynamite, farmhouse, fence, skin, clothes, the reader and the board all render with their own textures.
 - **Finger scan clean** (`scripts/finger_scan.py`, `review/finger_scan.json`): every finger joint and fingertip of both rigs against the trunk,
-  crates, lid, matchbox, dynamite, strap, axe and desk, every frame 1–2320: no point under a surface by more than 3 mm. Full-resolution crops
+  crates, lid, matchbox, dynamite, strap, axe and desk, every frame 1–2320: no point under a surface by more than 3 mm (re-run on the exact v003 package: 0 frames with hits). Full-resolution crops
   of every contact (axe grip f800–875, the match f1110–1118, the fuse f1150, the reader at the desk f1900/f2150) checked.
   Re-staged for it: no hand contact with the bundle (he checks it by eye); the match is lit with a thumbnail flick in the air (no pinch off the
   box); a slimmer axe handle with an open-hand approach and release; a per-frame IK push-out pass for the rest.
 
-One continuous camera, 1080×1920, 60 fps, Cycles, AgX Punchy. Timed to the client VO (`BulletHitTwice_v002_VO.mp3`, 38.1 s, speech
+One continuous camera, 1080×1920, 60 fps, Cycles, AgX Punchy. Timed to the client VO (`BulletHitTwice_v003_VO.mp3`, 38.1 s, speech
 0.00–37.76 s): frames **1–2320** (38.7 s). Word times: `review/C09_VO.words.json`. Beat frames on the VO words: `beats.json`.
 
-## Director round 1 (v001 08f448a not signed off) and what changed
+## Director round 2 (v002 de0b465: notes 1–5 accepted, one fix) and what changed in v003
+| Note | v003 |
+|---|---|
+| f1560–1760: the explosion cloud is a static, lumpy brown blob hanging over the frame for ~3 s ("clay, not smoke") | `scripts/03s_smoke.py`: the blast's surface blobs (smoke, fire, fire cores) are hidden while the frame is black (f1614). After the black, a thin grey-brown smoke column rises off the broken stump: 9 soft camera-facing puffs with a round falloff and churning noise. They rise 0.55–1.45 m/s, drift sideways, grow ×1.35–1.7 and thin to nothing by f1716 (~1.5 s; the top thins first). They are hidden at f1728. The column sits at the upper-left edge of the body shot and leaves frame upward. The blast itself (f1268–1611) is unchanged. A volumetric version was tried and rejected: grainy at 9 samples, 122 s/frame. |
+
+## Director round 1 (v001 08f448a not signed off) and what changed in v002
 | Note | v002 |
 |---|---|
 | ≤0.7 s with no person: the bullet into the tree, bark macro and cross-section (~3 s) | The cross-section and bark macro are cut. The bullet leaves his temple; the camera eases to his front-right, his face in the foreground and the oak behind him; the bark bursts behind his head on "burying itself" (f253). |
@@ -46,14 +51,14 @@ arrives at f550, the axe at f525, the crates at f698, the strap at f740 and the 
 | 6 | 947–1195 | "so he strapped dynamite to it and set off the explosives." | The camera orbits round him to the **DA KRAS FILMS** crates (logo readable f961–1041+) with him pressing the bundle behind them; the match, the fuse, the run. |
 | 7 | 1195–1494 | "According to the story, the blast tore through the tree and sent the old bullet flying back out." | Over his shoulder for the blast (f1268), his lit face, back along the line until the bullet passes the lens and flies at him. |
 | 8 | 1494–1630 | "It struck the same man in the head again." | Side-on: his face in slow-motion fear, the bullet coming. **Smash to black f1612–1623** (no contact). |
-| 9 | 1624–1790 | "Only this time, he died." | His hat rolls to a stop; he lies still beyond it; the camera cranes up into the smoke. |
+| 9 | 1624–1790 | "Only this time, he died." | His hat rolls to a stop; he lies still beyond it; a thin smoke column rises off the stump and thins out; the camera cranes up into the white smoke. |
 | 10 | 1790–2081 | "The story first appeared in a newspaper in 1905 and has been repeated ever since," | White flash; over the reader's shoulder onto the 1905 page; she looks up and steps to the board. |
 | 11 | 2081–2320 | "although there has never been solid proof that it actually happened." | Push in on the red-string "?" with her profile in the foreground. |
 
-## Pipeline (v002)
+## Pipeline (v003)
 `00_textures.py` → `01_build.py` (a.blend) → `01b_reader.py` (the reader; the desk slides 0.5 m right; the page moves to its left end)
 → `02_animate.py` (acting on the blocking timeline, then `02w_warp.py` warps every key onto the VO) → `03_camera.py` (the camera on the VO
-timeline, DOF, flash card, visibility, props appearing unseen, the reader's acting, the bark burst, VO strip) → `05_package.py`.
+timeline, DOF, flash card, visibility, props appearing unseen, the reader's acting, the bark burst, VO strip) → `03s_smoke.py` (v003: the aftermath smoke column) → `05_package.py`.
 `02c_camera_v001.py` is kept for reference only. `sfx.py` places the bed through the same anchors (`review/C09.anchors.json`).
 
 ## Built to the lessons
