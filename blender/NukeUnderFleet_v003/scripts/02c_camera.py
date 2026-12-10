@@ -28,7 +28,7 @@ def boat_local(f, x, y, z):      # a point fixed to the (moving) whaleboat: +x i
 SN = P(-165.0, -58.3, 0.0)
 def SBP(au, ap, z): return SN + U_ * au + PS_ * ap + P(0, 0, z)      # the boat sits at the same heading as at PB: same framing
 def SOTS(ev, back=5.0, side=0.6, up=1.2):
-    C = SN + UN * (-0.2) + P(0, 0, 1.25); d = P(ev.x - C.x, ev.y - C.y, 0).normalized(); sv = P(-d.y, d.x, 0)
+    C = SN + U_ * (-0.2) + P(0, 0, 1.25); d = P(ev.x - C.x, ev.y - C.y, 0).normalized(); sv = P(-d.y, d.x, 0)
     cam = C - d * back + sv * side + P(0, 0, up)
     b = ((C - cam).normalized() + (ev - cam).normalized()).normalized()
     return cam, cam + b * 100.0
