@@ -370,8 +370,9 @@ def key_rest_hand(r, s_, f):
 def key_rest_up(r, s_, f, dz, back, fw):
     # the resting hand raised dz and drawn back from the thwart in front of the seat, in its resting orientation (the
     # finger scan found the fingertips swinging forward into the thwart's back face as the hand rose)
+    sc.frame_set(f)          # first: frame_set re-applies the animation to the pose
     pb = r.pose.bones["IK_hand." + s_]; pb.location, pb.rotation_quaternion = HAND_KEYS[(r.name, s_)]
-    sc.frame_set(f); bpy.context.view_layer.update()
+    bpy.context.view_layer.update()
     Mw = r.matrix_world @ pb.matrix
     Mw.translation += (WB.matrix_world.to_3x3() @ fw).normalized() * (-back) + Vector((0, 0, dz))
     pb.matrix = r.matrix_world.inverted() @ Mw
@@ -392,7 +393,7 @@ for i_, r in enumerate(SAILORS):
     W_mid = hc + fw * 0.34 + Vector((0, 0, -0.10)) + sideR * 0.12      # the hand arcs up in front of the chin (clear of hair, face, brim)
     for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 - 11 + o_, "lift"), (SHADE0 - 5 + o_, "mid"), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True),
                    (SHADE1 + 15 + o_, "mid"), (SHADE1 + 24 + o_, "lift"), (SHADE1 + 30 + o_, False)):
-        if up_ == "lift": key_rest_up(r, "R", f, 0.16, 0.05, fw)
+        if up_ == "lift": key_rest_up(r, "R", f, 0.14, 0.08, fw)
         elif up_ == "mid": H.key_hand("R", f, W_mid, d_, n_, pole=pole)
         elif up_: H.key_hand("R", f, W, d_, n_, pole=pole)
         else:
