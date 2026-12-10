@@ -155,7 +155,7 @@ plant_feet(NC, BK + 30, {"L": feet_split(BK + 10, P0)["L"], "R": FEET_SEAT["R"]}
 plant_feet(NC, BK + 44, FEET_SEAT, 0.0)
 for f in range(BK, BK + 50, 6):
     Mf = rigid(HN, (P0.x, P0.y, HN.root_head.z - 0.05), flex=3, side=-2); back_hand(f, Mf)
-hang_local("L", BK, MJ, out=0.05, pose="open_alarm"); hang_local("L", BK + 30, MJ, out=0.12, swing=-0.06, pose="open_alarm")
+hang_local("L", BK, MJ, out=0.08, swing=-0.10, pose="open_alarm"); hang_local("L", BK + 30, MJ, out=0.16, swing=-0.16, pose="open_alarm")
 # the drop onto the seat (a soft bounce)
 for f, z, flex in ((SIT - 8, SEAT_P.z + 0.22, 18), (SIT, SEAT_P.z + 0.155, 22), (SIT + 6, SEAT_P.z + 0.165, 20), (SIT + 14, SEAT_P.z + 0.16, 21)):
     HN.key_root(f, Vector((SEAT_P.x, SEAT_P.y, z)), flex=flex * 0.5, side=-1)
@@ -175,7 +175,7 @@ fs(SIT + 8); knee_hand(SIT + 8, None)
 # rocking + breathing in extreme pain until X3
 for i, f in enumerate(range(SIT + 20, X3 + 2, 16)):
     ph = math.sin(i * 0.9)
-    fl = 22 + 5 * ph
+    fl = 22 + 8 * ph
     HN.key_root(f, Vector((SEAT_P.x, SEAT_P.y, SEAT_P.z + 0.16)), flex=fl * 0.5, side=-1)
     key_spine(NC, f, flex=fl, side=-1.0, twist=1.5 * ph); key_head(NC, f, 2 * ph, 2 - 6 * ph)
     plant_feet(NC, f, FEET_SEAT, 0.0)
@@ -242,7 +242,7 @@ def pill_hand(f, M, pt):
     place_hand(NORA, "R", f, M @ Vector(pt), (R3 @ Vector((0, -1.0, 0.45))).normalized(), (R3 @ Vector((0.45, -0.1, 0.9))).normalized(), skin=0.012)
     key_pole(NC, "R", f, M @ Vector((-0.45, 0.15, 1.05)))
     apply_pose(NORA, "R", "hold_flat_object", f)
-for f, w_ in ((PK - 50, None), (PK - 20, HAND_UP), (PK + 70, HAND_UP), (WD["halluc"] + 10, (-0.05, -0.23, 1.24))):
+for f, w_ in ((PK - 50, None), (PK - 38, (-0.06, -0.30, 1.05)), (PK - 20, HAND_UP), (PK + 70, HAND_UP), (WD["halluc"] + 10, (-0.05, -0.23, 1.24))):
     M = lying(f, LIE_BED, twist=-3 if w_ else 0, head=(-12, -14) if w_ else (-6, -8), dk=0.05)
     if w_ is None:
         belly_hands(f, M)
@@ -262,7 +262,7 @@ c_.inverse_matrix = (NORA.matrix_world @ NORA.pose.bones["wrist.R"].matrix).inve
 PILL.matrix_basis = Matrix.Identity(4)
 vis(PILL, 1, False); vis(PILL, PK - 19, False); vis(PILL, PK - 18, True); vis(PILL, X5, False)
 MP = PILL.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-for f, v in ((1, 0.0), (WD["halluc"] - 40, 0.0), (WD["halluc"] - 10, 8.0), (X5, 14.0)):
+for f, v in ((1, 0.0), (WD["halluc"] - 40, 0.0), (WD["halluc"] - 10, 1.5), (X5 - 12, 3.0), (X5, 14.0)):
     MP.default_value = v; MP.keyframe_insert("default_value", frame=f)
 key_face(NORA, PK - 20, smile=-0.2, jaw=0.05, brow=-0.3, squint=0.2)
 key_face(NORA, PK + 40, smile=-0.1, jaw=0.05, brow=0.2, squint=0.0)
@@ -291,7 +291,7 @@ for f in range(WALK0, STOP - 3):
     if (f - WALK0) % 4: continue
     ph = 2 * math.pi * _d / (2 * 0.72)
     for s_, sg in (("L", 1), ("R", -1)):
-        hang_hand(NC, s_, f, swing=-0.10 * math.sin(ph) * sg, bend=0.12, out=0.065)
+        hang_hand(NC, s_, f, swing=-0.17 * math.sin(ph) * sg, bend=0.28, out=0.065)
 for f in range(WALK0, STOP, 12):
     key_spine(NC, f, flex=2.0, twist=3 * math.sin(f * 0.17)); key_head(NC, f, 3 * math.sin(f * 0.05), -2)
 key_face(NORA, X6, smile=0.8, jaw=0.08, brow=0.3, squint=0.2)
@@ -384,8 +384,9 @@ def key_fear(rig, f, amt):
 for f, amt in ((STOP - 2, 0.0), (STOP + 8, 1.0), (END - 30, 1.0), (END - 8, 0.5)):
     key_fear(NORA, f, amt)
 # comic hold: tiny trembles, eyes darting, a held breath; a tiny relieved exhale at the end
-for i, f in enumerate(range(FING_UP + 6, END - 20, 8)):
-    key_head(NC, f, 2.0 * math.sin(i * 1.7), -8 + 1.4 * math.sin(i * 2.3))
+key_head(NC, STOP + 2, 0, -2); key_head(NC, STOP + 12, 0, -16); key_head(NC, STOP + 26, 0, -10)
+for i, f in enumerate(range(FING_UP + 6, END - 20, 7)):
+    key_head(NC, f, 7.0 * math.sin(i * 1.3) * (1 if (f - FING_UP) < 70 else 0.35), -10 + 1.5 * math.sin(i * 2.3))
 saccades(NC, FING_UP, END - 30, every=26, amp=(4, 9), seed=3)
 key_face(NORA, FING_UP, smile=-0.5, jaw=0.12, brow=1.0, squint=0.0)
 key_face(NORA, END - 40, smile=-0.3, jaw=0.0, brow=1.0, squint=0.0)

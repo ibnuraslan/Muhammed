@@ -611,7 +611,7 @@ glass = cyl("BED_Glass", 0.03, 0.11, (BX - 2.10, -0.25, nsz + 0.055), mat("M_Gla
 to_col(glass, C_BED)
 # the pill on her palm (stage B parents it to her hand)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=24, ring_count=12)
-PILL = bpy.context.active_object; PILL.name = "BED_PillHero"; PILL.scale = (0.0075, 0.0042, 0.0042); bpy.ops.object.transform_apply(scale=True)
+PILL = bpy.context.active_object; PILL.name = "BED_PillHero"; PILL.scale = (0.012, 0.0068, 0.0068); bpy.ops.object.transform_apply(scale=True)
 M_PILL = mat("M_PillHero", (0.98, 0.98, 0.98), rough=0.3, coat=0.5, emit=((1.0, 0.55, 0.9), 0.0))
 PILL.data.materials.append(M_PILL); to_col(PILL, C_BED)
 for p in PILL.data.polygons: p.use_smooth = True

@@ -145,12 +145,12 @@ vis(HERN, 1, True); vis(HERN, WD["cage"] + 70, False)
 M_NUC = bpy.data.materials["M_Nucleus"]
 FRAGS = []
 rr = random.Random(5)
-for i in range(9):
+for i in range(4):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=16, ring_count=8); o = bpy.context.active_object
     o.name = "SP_Frag%d" % i; o.data.materials.append(M_NUC)
     for p in o.data.polygons: p.use_smooth = True
     d_ = (PO45 * rr.uniform(0.6, 1.0) + LA45 * rr.uniform(-0.6, 0.9) + N45 * rr.uniform(-0.4, 0.4)).normalized()
-    r_ = rr.uniform(0.0025, 0.005) * S3c if False else rr.uniform(0.007, 0.014)
+    r_ = rr.uniform(0.005, 0.009)
     start = hl_ + PO45 * SP["ep"] * 0.05
     for f, u in ((RUP - 1, 0.0), (RUP + 3, 0.55), (RUP + 10, 0.85), (RUP + 40, 1.0), (X2, 1.06)):
         o.location = start + d_ * u * rr.uniform(0.05, 0.10) if u > 0 else start
@@ -181,8 +181,8 @@ CAGE.data.transform(Matrix.Diagonal((1, 1, (2 * SP["en"] * 0.93) / (SP["en"] * 1
 Rc = Matrix((LA45, PO45, N45)).transposed().to_4x4()
 CAGE.matrix_world = Matrix.Identity(4); CAGE.rotation_mode = 'QUATERNION'; CAGE.rotation_quaternion = Rc.to_quaternion()
 CG = WD["cage"]
-for f, u in ((X5, 1.0), (CG - 30, 1.0), (CG + 40, 0.0), (CG + 60, 0.0)):
-    CAGE.location = C45 + PO45 * SP["ep"] * 0.05 + (LA45 * 2.4 - PO45 * 1.2) * SP["el"] * u; CAGE.keyframe_insert("location", frame=f)
+for f, u in ((X5, 1.0), (X5 + 12, 1.0), (CG + 40, 0.0), (CG + 60, 0.0)):
+    CAGE.location = C45 - PO45 * SP["ep"] * 0.15 + (LA45 * 2.4 - PO45 * 1.2) * SP["el"] * u; CAGE.keyframe_insert("location", frame=f)
 vis(CAGE, 1, False); vis(CAGE, X5, True); vis(CAGE, X6, False)
 # the damaged disc shrinks away ahead of the cage (from the cage side)
 dc_ = sum((v.co for v in D45.data.vertices), Vector()) / len(D45.data.vertices)
@@ -205,16 +205,19 @@ for k, o in (("L04", O["SP_Screw_L04"]), ("L05", O["SP_Screw_L05"])):
     o.rotation_mode = 'QUATERNION'
     t0 = WD["damaged"] + (0 if k == "L04" else 18)
     for f, u, spin in ((X5, -1.6, 0), (t0, -1.6, 0), (t0 + 40, 0.0, 6 * math.pi)):
-        o.location = entry - axis * u * 0.045 * 3 * (-1) * -1 if False else entry + axis * (-u) * -0.045 * 3 * -1 * -1
-        o.location = entry - axis * (abs(u) * 0.06)
+        o.location = entry - axis * (0.035 + abs(u) * 0.06)
         o.rotation_quaternion = q @ Quaternion((0, 0, 1), spin)
         o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_quaternion", frame=f)
     vis(o, 1, False); vis(o, X5, True); vis(o, X6, False)
     SCR.append((entry, axis))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.011 * 3 / 3 * 1.0, segments=20, ring_count=10); th = bpy.context.active_object
+    th.name = "SP_ScrewHead_" + k; th.data.materials.append(bpy.data.materials["M_Titanium"]); th.scale = (1, 1, 0.8)
+    for p_ in th.data.polygons: p_.use_smooth = True
+    th.parent = o; th.location = (0, 0, 0.004); to_col(th, bpy.data.collections["SPINE"])
 ROD = O["SP_Rod"]
-h4, h5 = SCR[0][0] - SCR[0][1] * 0.004, SCR[1][0] - SCR[1][1] * 0.004
+h4, h5 = SCR[0][0] - SCR[0][1] * 0.039, SCR[1][0] - SCR[1][1] * 0.039
 mid = (h4 + h5) / 2; ax_r = (h4 - h5).normalized()
-ROD.data.transform(Matrix.Scale(((h4 - h5).length + 0.03) / (0.055 * 3), 4))
+ROD.data.transform(Matrix.Diagonal((1.6, 1.6, ((h4 - h5).length + 0.05) / (0.055 * 3), 1)))
 ROD.rotation_mode = 'QUATERNION'; ROD.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(ax_r)
 tr0 = WD["damaged"] + 66
 for f, u in ((X5, 1.0), (tr0, 1.0), (tr0 + 22, 0.0)):
@@ -321,7 +324,7 @@ fs(X3 + 40)
 neck_or = Wh(NORA, "neck01"); feet_or = Wh(NORA, "foot.L")
 def or_top(x, y):
     if abs(y) <= 0.28: return OR_TOP
-    return OR_TOP - min(0.40, (abs(y) - 0.28) * 3.0)
+    return OR_TOP - min(0.12, (abs(y) - 0.28) * 1.2)
 M_DRAPE = fabric("M_Drape", (0.0, 0.38, 0.52), scale=700, bump=0.15)
 DR = drape("OR_Drape", X3 + 40, [NB, SUIT, O["Nora.shoes01"]], neck_or.x - 0.01, feet_or.x + 0.30, -0.42, 0.42, or_top, 0.035, M_DRAPE)
 to_col(DR, bpy.data.collections["OR"])
@@ -367,6 +370,18 @@ for i in range(7):
     SKYE.inputs["Color"].default_value = (*st[2], 1); SKYE.inputs["Color"].keyframe_insert("default_value", frame=f)
     SKYE.inputs["Strength"].default_value = st[3]; SKYE.inputs["Strength"].keyframe_insert("default_value", frame=f)
     bfl = O["BED_Fill"].data; bfl.energy = 300 if i % 2 == 0 else 110; bfl.keyframe_insert("energy", frame=f)
+spd = bpy.data.lights.new("BED_SunPatch", 'SPOT'); spd.spot_size = math.radians(16); spd.spot_blend = 0.25; spd.shadow_soft_size = 0.05
+spd.color = (1.0, 0.85, 0.55)
+SPO = bpy.data.objects.new("BED_SunPatch", spd); sc.collection.objects.link(SPO); SPO.location = (BX - 0.4, 2.4, 2.2)
+for i in range(7):
+    f0 = X4 + int(i * span / 6); f1 = X4 + int((i + 1) * span / 6)
+    day = i % 2 == 0
+    for f, u in ((f0, 0.0), (f1, 1.0)):
+        tgt = Vector((BX - 2.55, -0.6 + 2.6 * u, 1.9 - 0.9 * u))
+        SPO.rotation_euler = (tgt - SPO.location).to_track_quat('-Z', 'Y').to_euler(); SPO.keyframe_insert("rotation_euler", frame=f)
+    for f, e_ in ((f0, 0.0), (f0 + 6, 2500.0 if day else 0.0), (f1 - 6, 2500.0 if day else 0.0), (f1, 0.0)):
+        spd.energy = e_; spd.keyframe_insert("energy", frame=f)
+spd.energy = 0.0; spd.keyframe_insert("energy", frame=WD["in_bed"] + 5)
 LEAF = bpy.data.materials.get("M_MapleLeaf")
 if LEAF and "SEASON" in LEAF.node_tree.nodes:
     hs = LEAF.node_tree.nodes["SEASON"]
@@ -392,7 +407,17 @@ for mn in ("M_Headboard",):
 lm_ = O["BED_PrintLogo"].data.materials[0]; ntl = lm_.node_tree; prl = ntl.nodes["Principled BSDF"]
 al_src = prl.inputs["Alpha"].links[0].from_socket
 mfade = ntl.nodes.new("ShaderNodeMath"); mfade.operation = 'MULTIPLY'; ntl.links.new(al_src, mfade.inputs[0]); ntl.links.new(mfade.outputs[0], prl.inputs["Alpha"])
-for f, v in ((1, 1.0), (WD["in_bed"] - 110, 1.0), (WD["in_bed"] - 80, 0.0)): key_val(mfade.inputs[1], f, v)
+for f, v in ((1, 1.0), (WD["in_bed"] - 22, 1.0), (WD["in_bed"] - 20, 0.0)): key_val(mfade.inputs[1], f, v)
+# while the camera is on her face (the print is out of frame) the print becomes an abstract art piece, so it is never
+# seen cropped or melting with the logo on it (logo 2 reads in full before this, f X4+30 .. in_bed-90)
+mpp = O["BED_Print"].data.materials[0]; ntp = mpp.node_tree; prp = ntp.nodes["Principled BSDF"]
+tcp = ntp.nodes.new("ShaderNodeTexCoord"); wvp = ntp.nodes.new("ShaderNodeTexWave"); wvp.inputs["Scale"].default_value = 3.0; wvp.inputs["Distortion"].default_value = 3.0
+crp = ntp.nodes.new("ShaderNodeValToRGB"); crp.color_ramp.elements[0].color = (0.95, 0.35, 0.10, 1); crp.color_ramp.elements[1].color = (0.10, 0.55, 0.85, 1)
+crp.color_ramp.elements.new(0.5).color = (0.98, 0.80, 0.15, 1)
+ntp.links.new(tcp.outputs["Object"], wvp.inputs["Vector"]); ntp.links.new(wvp.outputs["Fac"], crp.inputs["Fac"])
+mxp = ntp.nodes.new("ShaderNodeMix"); mxp.data_type = 'RGBA'; mxp.inputs["A"].default_value = prp.inputs["Base Color"].default_value[:]
+ntp.links.new(crp.outputs["Color"], mxp.inputs["B"]); ntp.links.new(mxp.outputs["Result"], prp.inputs["Base Color"])
+for f, v in ((1, 0.0), (WD["in_bed"] - 22, 0.0), (WD["in_bed"] - 20, 1.0)): key_val(mxp.inputs["Factor"], f, v)
 hbm = O["BED_Headboard"].modifiers.new("sub", 'SUBSURF'); hbm.subdivision_type = 'SIMPLE'; hbm.levels = 0; hbm.render_levels = 4
 BW = bpy.data.materials["M_BedWall"].node_tree.nodes
 for f, mixv, hue in ((1, 0.0, 0.5), (HL0, 0.0, 0.5), (HL0 + 30, 0.75, 0.62), (HL0 + 60, 0.9, 0.85), (X5, 0.95, 1.0)):
@@ -435,9 +460,9 @@ for i, o in enumerate(O[n] for n in sorted(x.name for x in O if x.name.startswit
 
 # ================================================================== 7. the logo printed on the sofa cushion
 CUSH = O["LIV_LogoCushion"]
-hb = ray_obj(SOFA, (0.85, 1.2, SEAT_Z + 0.30), Vector((0, 1, 0)))
+hb = ray_obj(SOFA, (1.02, 1.2, SEAT_Z + 0.30), Vector((0, 1, 0)))
 back_y = hb[0].y if hb[0] is not None else SEAT_FRONT + 0.60
-CUSH.location = (0.78, back_y - 0.10, SEAT_Z + 0.235)
+CUSH.location = (1.02, back_y - 0.10, SEAT_Z + 0.235)
 CUSH.rotation_euler = (math.radians(-14), 0, math.radians(-8))
 lg = bpy.data.images.get("DaKrasFilms_logo_dark.png") or bpy.data.images.load("/home/user/Muhammed/blender/assets/brand/DaKrasFilms_logo_dark.png")
 mcu = CUSH.data.materials[0]; nt = mcu.node_tree; p_ = nt.nodes["Principled BSDF"]

@@ -28,8 +28,8 @@ SEGS = [
     (JOLT,       lambda: face(JOLT) + fdir(1) * 0.80 + P(-0.42, 0, -0.10), lambda: face(JOLT).lerp(GLOWP(JOLT), 0.15), 28),
     (JOLT + 12,  lambda: orbit(C0, 1.05, 270, 1.30), lambda: face(JOLT + 12).lerp(GLOWP(JOLT + 12), 0.45), 26),
     (JOLT + 24,  lambda: orbit(C0, 1.00, 215, 1.20), lambda: GLOWP(JOLT + 24).lerp(face(JOLT + 24), 0.30), 26),
-    (X1 - 30,    lambda: GLOWP(X1 - 30) + P(0.02, 0.62, 0.24), lambda: GLOWP(X1 - 30) + P(0, 0, 0.12), 28),
-    (X1,         lambda: GLOWP(X1) + P(0.0, 0.26, 0.04), lambda: GLOWP(X1), 30),
+    (X1 - 30,    lambda: GLOWP(X1 - 30) + P(0.02, 0.75, 0.40), lambda: GLOWP(X1 - 30) + P(0, 0, 0.24), 28),
+    (X1,         lambda: GLOWP(X1) + P(0.0, 0.40, 0.10), lambda: GLOWP(X1) + P(0, 0, 0.04), 30),
   ],
   [  # B: the spine island: down the column from behind-left, the rupture (lateral), the trapped nerve (push in) -> red
     (X1 + 1,     lambda: C45 + LA45 * 0.95 + PO45 * 0.14 + N45 * 0.12, lambda: C45 - N45 * 0.06, 30),
@@ -45,33 +45,33 @@ SEGS = [
     (SIT,        lambda: P(-0.30, 0.55, 1.02), lambda: face(SIT).lerp(Vector(sc["LOGO_CUSH"]), 0.40), 26),
     (SIT + 110,  lambda: P(-0.05, 0.75, 1.05), lambda: face(SIT + 110).lerp(Vector(sc["LOGO_CUSH"]), 0.42), 28),
     (WD["extreme_pain"], lambda: face(WD["extreme_pain"]) + P(-0.28, -0.55, 0.04), lambda: face(WD["extreme_pain"]), 34),
-    (X3 - 28,    lambda: face(X3 - 28) + P(-0.22, -0.48, 0.10), lambda: face(X3 - 28), 34),
-    (X3 - 7,     lambda: BULB + P(0.0, -0.20, -0.30), lambda: BULB, 30),
+    (X3 - 12,    lambda: face(X3 - 12) + P(-0.22, -0.45, 0.14), lambda: face(X3 - 12), 34),
+    (X3 - 4,     lambda: BULB + P(0.0, -0.18, -0.24), lambda: BULB, 30),
     (X3,         lambda: BULB + P(0.0, -0.08, -0.10), lambda: BULB, 30),
   ],
   [  # D: the OR: down out of the lamp, the three flashes (stepping round the table), her wince
-    (X3 + 1,     lambda: LAMP1 + P(-0.05, -0.04, -0.10), lambda: face(X3 + 1), 30),
-    (X3 + 22,    lambda: face(X3 + 22) + P(0.05, -0.30, 0.55), lambda: face(X3 + 22), 30),
+    (X3 + 1,     lambda: LAMP1 + P(0.05, -0.10, -0.10), lambda: face(X3 + 1) + P(0.20, 0, 0), 30),
+    (X3 + 22,    lambda: face(X3 + 22) + P(0.25, -0.65, 0.40), lambda: face(X3 + 22) + P(0.12, 0, 0), 30),
     (WD["three"], lambda: P(OX - 1.25, -1.00, 1.60), lambda: P(OX - 0.45, 0.25, 1.15), 22),
     (WD["separate"], lambda: P(OX - 0.90, -1.25, 1.70), lambda: P(OX - 0.45, 0.25, 1.15), 22),
     (WD["times"], lambda: P(OX - 0.50, -1.35, 1.75), lambda: P(OX - 0.45, 0.25, 1.15), 22),
     (WD["nothing"], lambda: face(WD["nothing"]) + P(0.15, -0.50, 0.32), lambda: face(WD["nothing"]), 30),
-    (X4 - 16,    lambda: face(X4 - 16) + P(0.05, -0.32, 0.30), lambda: face(X4 - 16), 34),
+    (X4 - 10,    lambda: face(X4 - 10) + P(0.05, -0.30, 0.32), lambda: face(X4 - 10), 34),
     (X4,         lambda: LAMP1 + P(-0.03, -0.03, -0.12), lambda: LAMP1, 30),
   ],
   [  # E: the bedroom: out of the bedside lamp, the time-lapse arc, the pill on her palm, the melting room (orbit) -> the pill glow
     (X4 + 1,     lambda: BLAMPP + P(0.10, -0.10, 0.02), lambda: BLAMPP, 28),
-    (X4 + 34,    lambda: FACE_BED + P(0.95, -0.95, 0.55), lambda: FACE_BED.lerp(LOGOB, 0.45), 24),
-    (WD["two_years"], lambda: FACE_BED + P(1.10, -0.55, 0.70), lambda: FACE_BED.lerp(LOGOB, 0.45), 24),
-    (WD["in_bed"] - 90, lambda: FACE_BED + P(0.95, -0.25, 0.65), lambda: FACE_BED.lerp(LOGOB, 0.40), 24),
-    (WD["in_bed"] - 30, lambda: face(WD["in_bed"] - 30) + P(0.75, -0.45, 0.45), lambda: face(WD["in_bed"] - 30), 26),
+    (X4 + 34,    lambda: FACE_BED + P(0.45, -1.55, 0.85), lambda: FACE_BED.lerp(LOGOB, 0.50) + P(0.05, 0, 0), 21),
+    (WD["two_years"], lambda: FACE_BED + P(0.80, -1.45, 0.95), lambda: FACE_BED.lerp(LOGOB, 0.50) + P(0.08, 0, 0), 21),
+    (WD["in_bed"] - 90, lambda: FACE_BED + P(1.05, -1.25, 1.00), lambda: FACE_BED.lerp(LOGOB, 0.48) + P(0.10, 0, 0), 21),
+    (WD["in_bed"] - 30, lambda: face(WD["in_bed"] - 30) + P(0.35, -0.70, 0.50), lambda: face(WD["in_bed"] - 30), 26),
     (WD["in_bed"] + 20, lambda: face(WD["in_bed"] + 20) + P(0.55, -0.55, 0.45), lambda: face(WD["in_bed"] + 20), 28),
-    (PK,         lambda: P(BX - 1.40, 0.05, 1.70), lambda: face(PK).lerp(PILLP(PK), 0.45), 30),
+    (PK,         lambda: P(BX - 1.45, 0.05, 2.05), lambda: face(PK).lerp(PILLP(PK), 0.45), 28),
     (WD["halluc"] - 40, lambda: face(WD["halluc"] - 40) + P(0.75, -0.60, 0.30), lambda: face(WD["halluc"] - 40).lerp(PILLP(WD["halluc"] - 40), 0.35), 30),
-    (WD["halluc"], lambda: face(WD["halluc"]) + P(1.05, 0.10, 0.25), lambda: face(WD["halluc"]).lerp(P(BX - 2.6, 1.6, 1.6), 0.25), 24),
+    (WD["halluc"], lambda: face(WD["halluc"]) + P(1.05, 0.10, 0.25), lambda: face(WD["halluc"]).lerp(P(BX - 0.4, 2.6, 1.5), 0.25), 24),
     (X5 - 30,    lambda: face(X5 - 30) + P(0.55, 0.55, 0.55), lambda: face(X5 - 30).lerp(PILLP(X5 - 30), 0.3), 26),
-    (X5 - 10,    lambda: PILLP(X5 - 10) + P(0.30, 0.18, 0.22), lambda: PILLP(X5 - 10).lerp(face(X5 - 10), 0.25), 30),
-    (X5,         lambda: PILLP(X5) + P(0.22, 0.12, 0.16), lambda: PILLP(X5), 30),
+    (X5 - 10,    lambda: PILLP(X5 - 10) + P(0.42, 0.24, 0.30), lambda: PILLP(X5 - 10).lerp(face(X5 - 10), 0.35), 30),
+    (X5,         lambda: PILLP(X5) + P(0.30, 0.16, 0.22), lambda: PILLP(X5), 30),
   ],
   [  # F: the spine island again: the cage slides in, the screws and rod, the nerve turns blue -> the blue glow
     (X5 + 1,     lambda: HP + LA45 * 0.26 + PO45 * 0.24 + N45 * 0.14, lambda: HP, 32),
@@ -88,9 +88,9 @@ SEGS = [
     (X6 + 90,    lambda: wpath(X6 + 90) + P(0.35, -1.45, 1.40), lambda: face(X6 + 90) + P(0, 0, -0.06), 32),
     (WD["sneeze_caused"], lambda: wpath(WD["sneeze_caused"]) + P(1.15, -1.05, 1.45), lambda: face(WD["sneeze_caused"]), 30),
     (TW,         lambda: face(TW) + P(0.80, -0.70, 0.02), lambda: face(TW), 32),
-    (STOP,       lambda: face(STOP) + P(0.55, -0.72, 0.03), lambda: face(STOP) + P(0, 0, -0.02), 34),
-    (FING_UP + 20, lambda: face(FING_UP + 20) + P(0.50, -0.60, 0.04), lambda: face(FING_UP + 20) + P(0, 0, -0.02), 36),
-    (END,        lambda: face(END) + P(0.40, -0.46, 0.03), lambda: face(END) + P(0, 0, -0.02), 40),
+    (STOP,       lambda: face(STOP) + P(0.45, -0.72, 0.03), lambda: face(STOP) + P(0, 0, -0.02), 34),
+    (FING_UP + 20, lambda: face(FING_UP + 20) + P(0.22, -0.62, 0.03), lambda: face(FING_UP + 20) + P(0, 0, -0.02), 38),
+    (END,        lambda: face(END) + P(0.06, -0.42, 0.02), lambda: face(END) + P(0, 0, -0.02), 44),
   ],
 ]
 FLASH = [(X1, (1.0, 0.25, 0.12)), (X2, (1.0, 0.20, 0.10)), (X3, (1.0, 0.92, 0.75)), (X4, (1.0, 0.97, 0.92)), (X5, (1.0, 0.75, 0.95)),
@@ -140,7 +140,7 @@ nt_.links.new(ftr.outputs[0], fmx.inputs[1]); nt_.links.new(fe.outputs[0], fmx.i
 FC.data.materials.append(mf)
 fmx.inputs["Fac"].default_value = 0.0; fmx.inputs["Fac"].keyframe_insert("default_value", frame=1)
 for tf_, colr in FLASH:
-    for f, v in ((tf_ - 3, 0.0), (tf_ - 1, 1.0), (tf_ + 1, 1.0), (tf_ + 3, 0.0)):
+    for f, v in ((tf_ - 3, 0.0), (tf_ - 1, 1.0), (tf_ + 1, 1.0), (tf_ + 2, 0.0)):
         fmx.inputs["Fac"].default_value = v; fmx.inputs["Fac"].keyframe_insert("default_value", frame=f)
     for f in (tf_ - 3, tf_ + 3):
         fe.inputs["Color"].default_value = (*colr, 1); fe.inputs["Color"].keyframe_insert("default_value", frame=f)
