@@ -892,15 +892,15 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (962,  "W", W_(nest(0.60, -3.60, 2.20)), "RUN", (0.0, 0.0, -0.4), 24),
     (992,  "W", W_(nest(0.40, -5.40, 1.85)), "W", W_(nest(0.30, -10.0, 0.6)), 26),   # he dives out of sight behind the stack
     (1014, "W", W_(nest(-1.40, -7.40, 2.10)), "RUN", (0.0, 0.0, -0.2), 26),
-    (1042, "W", W_(nest(-1.60, -9.70, 1.45)), "DR", (0.0, 0.0, 0.25), 32),  # round the west end: his surrendering face, the dog guarding
-    (1064, "W", W_(nest(-1.50, -9.90, 1.45)), "DR", (0.0, 0.0, 0.25), 32),
+    (1042, "W", W_(nest(-1.80, -9.60, 1.50)), "DR", (0.0, 0.0, 0.25), 25),  # round the west end: his surrendering face, the dog guarding
+    (1064, "W", W_(nest(-1.70, -9.80, 1.50)), "DR", (0.0, 0.0, 0.25), 25),
     (1084, "W", W_(nest(-2.40, -11.0, 2.40)), "DR", (0.0, 0.0, 0.0), 26),   # back off to the south-west as he gets up
     (1114, "W", W_(nest(0.00, -12.6, 3.40)), "DR", (0.0, 0.0, 0.0), 24),   # B9: wide from behind and above, the walk back
     (1152, "W", W_(nest(-0.60, -11.8, 3.50)), "DR", (0.0, 0.0, 0.0), 24),
     (1206, "W", W_(nest(-0.50, -9.9, 3.20)), "DR", (0.0, 0.0, 0.0), 24),
     (1240, "W", W_(nest(-2.10, -8.4, 2.10)), "DOG", (0.0, 0.0, 0.4), 28),
-    (1270, "DOGL", (1.75, 0.55, 0.55), "W", W_(K + KL_ * 0.70 + UP * 0.55), 30),   # B10: the graze, the prisoner beside him
-    (1306, "DOGL", (1.65, 0.75, 0.65), "W", W_(K + KL_ * 0.60 + UP * 0.65), 30),
+    (1270, "DOGL", (1.85, 0.75, 0.60), "W", W_(K + KL_ * 0.55 + UP * 0.70), 24),   # B10: the graze, the prisoner beside him
+    (1306, "DOGL", (1.75, 0.95, 0.70), "W", W_(K + KL_ * 0.45 + UP * 0.80), 24),
     (1336, "W", W_(K + KF_ * 3.20 + KL_ * 0.50 + UP * 1.15), "MIDK", (0.0, 0.0, -0.20), 26),   # B11: steady push, both faces
     (1440, "W", W_(K + KF_ * 2.00 + KL_ * 0.95 + UP * 1.00), "MIDK", (0.0, 0.0, -0.10), 32),
     (1470, "DOGL", (1.10, -0.10, 0.40), "HEAD", (0.0, 0.0, 0.0), 36),     # round to the dog's left side, away from him
