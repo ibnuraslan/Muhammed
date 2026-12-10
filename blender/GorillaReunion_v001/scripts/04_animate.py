@@ -81,7 +81,17 @@ def tw_open(f):   # story-time: full speed, ramp to slow-mo at 80
     return f if f < 80 else 80 + (f - 80) * 0.25
 po = lambda f: V((0.0, 11.6 - 4.6 * (tw_open(f) - 1) / 60.0, 0))
 gpose(SO, 1, {**NEUT, "head": [("X", -12)], "jaw": [("X", 5)]})
-SO.locomote(po, lambda f: 0.0, 1, 135, stride=1.6, gait="gallop", lift=0.22, step=1, bob=0.06)
+def rock(A, path, f0, f1, stride, amp=1.0, head=0.0, jaw=0.0, step=2):
+    """gallop spine wave keyed from distance travelled: hips/chest pitch in opposition, head counter-rotates to stay level"""
+    d, prev = 0.0, path(f0)
+    for f in range(f0, f1 + 1):
+        p_ = path(f); d += (p_ - prev).to_2d().length; prev = p_
+        if (f - f0) % step: continue
+        c = 2 * math.pi * d / stride
+        gpose(A, f, {"hips": [("X", -9 * amp * math.sin(c + 0.8))], "spine": [("X", 7 * amp * math.sin(c))], "chest": [("X", 11 * amp * math.sin(c - 0.5))],
+                     "neck": [("X", -6 * amp * math.sin(c - 0.5))], "head": [("X", head - 9 * amp * math.sin(c - 0.6))], "jaw": [("X", jaw)]})
+SO.locomote(po, lambda f: 0.0, 1, 135, stride=1.6, gait="gallop", lift=0.30, step=1, bob=0.10)
+rock(SO, po, 1, 135, 1.6, amp=1.2)
 vis("SilverbackOpen", [(1, 134)])
 # ================================================================== PORCH 120-560: young keeper bottle-feeds the newborn on his lap
 SEAT = V((PX + 1.45, PY, 0.31))
@@ -197,7 +207,9 @@ sc.frame_set(1150)
 headp = OB["Old"].matrix_world @ OB["Old"].pose.bones["head"].head
 # calling: no hand at the face (simplify rule) - he leans forward, chin up, mouth wide, arms relaxed
 for f in (1140, 1219): arms_down(HO, OB["Old"], f, 180.0, ORIG + V((0, 0, -0.01)))
-face(OB["Old"], 1100, jaw=0); face(OB["Old"], 1140, jaw=16, brows=0.8); face(OB["Old"], 1210, jaw=14, brows=0.8)
+face(OB["Old"], 1100, jaw=0)
+for f, j in ((1130, 2), (1142, 10), (1160, 3), (1172, 11), (1192, 3), (1204, 10), (1219, 4)): face(OB["Old"], f, jaw=j, brows=0.8)
+hold(HO, 900, pw(940) + V((0, 0, 0.94)), 180.0, head=(0, 22)); hold(HO, 925, pw(940) + V((0, 0, 0.94)), 180.0, head=(0, -15))
 vis("Old", [(860, 3180)])
 # ================================================================== B4/B5 1219-1969: the burst and the slow-motion charge
 def tw(f):   # story time of the charge (slow motion 1380-1900)
@@ -208,8 +220,9 @@ c0 = 1300
 pc = lambda f: V((0.0, 11.8 - min(10.3, max(0.0, (tw(f) - c0)) * 4.6 / 60.0), 0))
 gpose(SB, 1219, {**NEUT, "head": [("X", -12)], "jaw": [("X", 5)]})
 SB.stand(1219, pc(1219), 0.0)
-SB.locomote(pc, lambda f: 0.0, c0, 1900, stride=1.6, gait="gallop", lift=0.22, step=1, bob=0.06)
+SB.locomote(pc, lambda f: 0.0, c0, 1900, stride=1.6, gait="gallop", lift=0.30, step=1, bob=0.10)
 gpose(SB, 1700, {**NEUT, "head": [("X", -12)], "jaw": [("X", 5)]})
+rock(SB, pc, c0, 1900, 1.6, amp=1.0, head=-12, jaw=5)
 vis("Silverback", [(1219, 3180)])
 # man: hears it (1290), turns, then fear (slow motion): hands rise, half step back
 face(OB["Old"], 1260, jaw=2, brows=0.2)
@@ -260,14 +273,16 @@ for n, d in (("foot.L", V((0.24, 0.16, 0.09))), ("foot.R", V((-0.24, 0.16, 0.09)
 SB.body(1940, pc(1900), 0.0)
 MAN = V((0, -0.06, 0))
 def man_hold_shoulders(f, man, gbase):
-    """his palms on the outside of the gorilla's upper arms (well away from its face)"""
+    """his arms go AROUND the gorilla: palms on its upper back (shoulder-blade height), elbows out; the hand on the side
+    where the gorilla's head rests drops to mid-back so his arm passes under its head (no arm across its chest or face)"""
     sc.frame_set(f); R = OB["Silverback"]; mw = R.matrix_world
+    C = mw @ R.pose.bones["chest"].head; Hd = mw @ R.pose.bones["head"].head
+    a = V((C.x - man.x, C.y - man.y, 0)).normalized(); left = V((-a.y, a.x, 0))
     for s_ in "LR":
-        # facing +Y, his left hand is on -X: use the gorilla upper arm on the same world side (no arm across its face)
-        sx = -1 if s_ == "L" else 1; g = "uparm.R" if s_ == "L" else "uparm.L"
-        pb = R.pose.bones[g]; mid = mw @ (pb.head.lerp(pb.tail, 0.35))
-        W = mid + V((sx * 0.16, -0.02, 0.0))
-        HO.key_hand(s_, f, W, V((0, 0.3, -1)), V((-sx, 0, 0)), pole=man + V((sx * 0.8, -0.2, 0.9)))
+        side = left if s_ == "L" else -left
+        low = 0.16 if (Hd - C).dot(side) > 0.04 else 0.0
+        W = V((C.x, C.y, 0)) + a * 0.20 + side * 0.15 + V((0, 0, C.z + 0.10 - low))
+        HO.key_hand(s_, f, W, (-side * 0.6 + V((0, 0, -1))).normalized(), -a, pole=man + side * 0.8 + a * 0.25 + V((0, 0, 1.25)))
         apply_pose(OB["Old"], s_, "relaxed", f)
 def fit_hug(f, base, man, fd, sw, gap=0.025):
     """key the hug, then slide the gorilla so its torso front sits `gap` from the man's clothes (no interpenetration)"""

@@ -2,7 +2,7 @@
 # 1. Silver saddle reads grey (direct neutral colour; melanin read tan/brown) under the warm sun key.
 # 2. Dust puffs: soft spherical falloff x noise instead of a uniform-density sphere (read as hard tan discs).
 import bpy, sys
-from mathutils import Vector as V
+from mathutils import Vector as V, Matrix as M
 out = sys.argv[sys.argv.index("--") + 1]
 h = [n for n in bpy.data.materials["M_FurSilver"].node_tree.nodes if n.type == 'BSDF_HAIR_PRINCIPLED'][0]
 h.parametrization = 'COLOR'; h.inputs["Color"].default_value = (0.20, 0.205, 0.22, 1)
@@ -37,5 +37,21 @@ for on in ("Silverback.mesh", "SilverbackOpen.mesh"):
         if m.type == 'PARTICLE_SYSTEM':
             st = m.particle_system.settings; n_ = st.count; st.count = n_ + 1; st.count = n_
             if "fur_len" in st: st.hair_length = st["fur_len"]
+# 3. Mouth interior reads when he calls: ivory teeth, pink tongue, a tiny warm light inside each man's mouth
+for who in ("Old", "Young"):
+    for part, col, rough in (("teeth_base", (0.80, 0.74, 0.62, 1), 0.3), ("tongue01", (0.62, 0.26, 0.26, 1), 0.45)):
+        o = bpy.data.objects.get(who + "." + part)
+        if not o: continue
+        m = bpy.data.materials.new(who + "_" + part + "_look"); m.use_nodes = True; pb = m.node_tree.nodes["Principled BSDF"]
+        pb.inputs["Base Color"].default_value = col; pb.inputs["Roughness"].default_value = rough
+        pb.inputs["Subsurface Weight"].default_value = 0.15
+        o.data.materials.clear(); o.data.materials.append(m)
+    rig = bpy.data.objects[who]; tb = bpy.data.objects[who + ".teeth_base"]
+    bb = [tb.matrix_world @ V(c) for c in tb.bound_box]; ctr = sum(bb, V()) / 8
+    hb = rig.pose.bones["head"]; ml = bpy.data.lights.new(who + "_MouthLight", 'POINT'); ml.energy = 0.08; ml.shadow_soft_size = 0.004
+    ml.color = (1.0, 0.82, 0.7); lo = bpy.data.objects.new(who + "_MouthLight", ml); bpy.context.scene.collection.objects.link(lo)
+    lo.parent = rig; lo.parent_type = 'BONE'; lo.parent_bone = "head"
+    lo.matrix_world = M.Translation(ctr + V((0, 0, -0.005)))
+    print("MOUTHLIGHT", who, ctr)
 print("LOOKFIX ok")
 bpy.ops.wm.save_as_mainfile(filepath=out)
