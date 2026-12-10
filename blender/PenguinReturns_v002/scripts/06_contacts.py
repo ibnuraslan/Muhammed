@@ -147,37 +147,27 @@ def ramp_w(f, a, b, r):
     elif f > b: x = ((b + r) - f) / r
     else: return 1.0
     return x * x * (3 - 2 * x)
-# the right hand rests against the basin's left wall for ~200 frames and its path sweeps through the 3 mm shell;
-# instead of fighting the animation, shift the basin (with its water, foam and splash emitter) a few cm: smallest shift
-# that leaves both hands and the penguin clear of the wall on every sampled frame
-GROUP = [n for n in ("Basin", "TubWater", "TubFoam", "Spl_Tub") if n in O]
-def peng_in_wall(f):
-    fs(f); dg = bpy.context.evaluated_depsgraph_get(); e = O["Peng.body"].evaluated_get(dg); m = e.to_mesh()
-    P = [e.matrix_world @ v.co for v in m.vertices[::7]]; e.to_mesh_clear(); t = bvh_of(O["Basin"])
-    for p in P:
-        co, nrm, idx, d = t.find_nearest(p, 0.02)
-        if co is None or (p - co).dot(nrm) >= 0: continue
-        ins = 0
-        for dv in (Vector((0, 0, 1)), Vector((1, 0, 0)), Vector((0, -1, 0))):
-            o_, hits = p.copy(), 0
-            for _ in range(12):
-                loc, nn, ii, dd = t.ray_cast(o_, dv, 3.0)
-                if loc is None: break
-                hits += 1; o_ = loc + dv * 1e-5
-            ins += hits % 2
-        if ins >= 2: return True
-    return False
-cands = sorted({(dx, dy) for dx in (0, .015, .03, .045, -.015, -.03) for dy in (0, .015, .03, -.015, -.03)}, key=lambda v: v[0] ** 2 + v[1] ** 2)
-base_dl = {n: O[n].delta_location.copy() for n in GROUP}
-chosen = None
-for dx, dy in cands:
-    for n in GROUP: O[n].delta_location = base_dl[n] + Vector((dx, dy, 0))
-    ok = True
-    for f in range(200, 541, 3):
-        if basin_depth(f, "L") <= -0.0005 or basin_depth(f, "R") <= -0.0005: ok = False; break
-    if ok and not any(peng_in_wall(f) for f in range(200, 541, 10)): chosen = (dx, dy); break
-if chosen is None:
-    for n in GROUP: O[n].delta_location = base_dl[n]
-print("CONTACT basin shift", chosen, "applied to", GROUP)
+# smooth both hand paths over the table scenes (kills the source pop at 337 and the push jitter), then a final
+# table-only up-push so no smoothed fingertip dips into the tabletop
+def smooth_hands(a, b, k=4):
+    for s in "LR":
+        F = list(range(a - k, b + k + 1)); base = {}
+        for f in F:
+            fs(f); W = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head; T = MAN.matrix_world @ MAN.pose.bones["IK_hand." + s].head
+            base[f] = W if (W - T).length > 0.002 else T
+        for f in range(a, b + 1):
+            w = [base[g] for g in range(f - k, f + k + 1)]
+            set_target(f, s, sum(w, Vector()) / len(w))
+smooth_hands(328, 540)
+for it in range(3):
+    moved = 0
+    for f in range(330, 541):
+        r = deepest(f)
+        for s in "LR":
+            sd, nrm, n = r[s]
+            if nrm is None or sd >= 0 or n != "Table": continue
+            push(f, s, Vector((0, 0, -sd + GAP))); moved += 1
+    print("CONTACT final table pass", it, "pushed", moved)
+    if moved == 0: break
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("CONTACTS_DONE", OUT)
