@@ -1,6 +1,6 @@
 # InsuranceLegs_v001 (batch 3, C14 "He Destroyed His Own Legs For Insurance Money")
 
-**Status: READY.** Signed off by the director at commit ff3cf09 (blend md5 `f66e63022ed654dc8af2852633a0100e`). Retimed to the client VO; render check PASS.
+**Status: SUPERSEDED by `InsuranceLegs_v002`** (finger/contact scan fixes; v002 md5 `6e2c32b48352f49abab2a52a8d0e45ec`). Do not render this version. It was signed off at commit ff3cf09 (blend md5 `f66e63022ed654dc8af2852633a0100e`).
 - Retimed to `InsuranceLegs_v001_VO.mp3` (38.6 s). Frames **1–2371** at 60 fps. Retime map: `vo_anchors.json`.
 - `review/preview.mp4` is the moving preview of the exact packed file, every 5th frame, with the VO and the SFX bed. The self-QC notes are `review/selfqc_round1.md` to `review/selfqc_round7.md`.
 

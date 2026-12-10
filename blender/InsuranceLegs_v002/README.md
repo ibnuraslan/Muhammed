@@ -1,6 +1,6 @@
 # InsuranceLegs_v002 (batch 3, C14 "He Destroyed His Own Legs For Insurance Money")
 
-**Status: v002 FOR REVIEW** (finger-scan fixes on top of the signed-off v001, md5 `f66e63022ed654dc8af2852633a0100e`; v001 untouched). Render check PASS, finger/contact scan clean on screen: see `review/selfqc_v002_fingerscan.md`.
+**Status: READY.** Signed off by the director (blend md5 `6e2c32b48352f49abab2a52a8d0e45ec`, preview watched). Finger-scan fixes on top of v001 (md5 `f66e63022ed654dc8af2852633a0100e`, now superseded). Render check PASS; finger/contact scan clean on screen: see `review/selfqc_v002_fingerscan.md`.
 
 **What changed from v001:**
 - Grips fitted to the bars (gurney bar, bike grips, stamp knob), with the bike levers removed.
