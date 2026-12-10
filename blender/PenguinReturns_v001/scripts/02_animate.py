@@ -272,7 +272,7 @@ for f in (158, 164, 170, 176):
     m_crouch(f, M1, -90, depth=0.40, flex=26, stance=0.15)
     hold_world(f)
 # lift: the penguin rises in his hands to chest height as he stands (176 -> 236), then turns with him
-lift = [(176, P_PERCH), (196, P_PERCH + Vector((0.05, 0.0, 0.18))), (222, P_PERCH + Vector((0.32, 0.02, 0.48))), (240, P_PERCH + Vector((0.40, 0.03, 0.54)))]
+lift = [(176, P_PERCH), (196, P_PERCH + Vector((0.05, 0.0, 0.18))), (222, P_PERCH + Vector((0.40, 0.02, 0.44))), (240, P_PERCH + Vector((0.50, 0.03, 0.48)))]
 lp = lambda f: interp_mats([(k, Matrix.Translation(v)) for k, v in lift], f).translation
 for f in range(176, 245, 4):
     u = smooth((f - 176) / 60.0)
@@ -605,7 +605,7 @@ for f in range(F10 + 200, END + 1, 6):
 # the man (grey now: AGE_MIX), kneeling on one knee, arms open, then his right hand on its back
 for m_ in sc["GREY"]:
     n = bpy.data.materials[m_].node_tree.nodes["AGE_MIX"]
-    for f, v in ((1, 0.0), (F10 - 40, 0.0), (F10 - 39, 0.38)):
+    for f, v in ((1, 0.0), (F10 - 40, 0.0), (F10 - 39, 0.25)):
         n.inputs["Factor"].default_value = v; n.inputs["Factor"].keyframe_insert("default_value", frame=f)
         for fc in iter_fcurves(bpy.data.materials[m_].node_tree.animation_data.action):
             for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
@@ -627,14 +627,16 @@ for f in (F10 + 150, F10 + 190):
 for f in range(F10 + 210, END + 1, 8):
     m_kneel(f, M10, 0.0, flex=26)
     # right hand on its back (palm down on the nape/back), left hand rests on his knee
-    pL, pR, fwd, up, lft = peng_flank_points(f, side_off=0.0, z=0.62, back=0.10)
-    hit, nrm = flank_dist(pL + Vector((0, 0, 0.0)), Vector((0, 0, -1)))
+    pL, pR, fwd, up, lft = peng_flank_points(f, side_off=0.0, z=0.95, back=0.06)
+    hit, nrm = flank_dist(pL, Vector((0, 0, -1)))
+    if hit is not None and hit.z - (PENG.matrix_world @ PENG.pose.bones['root'].head).z < 0.4: log('BACK_LOW', f); hit = None
     if hit is not None:
         apply_pose(MAN, "R", "cup_hold", f)
         place_hand(MAN, "R", f, hit, Vector((0, 0, -1)), Vector((0, -1, -0.3)).normalized(), skin=0.008)
+        man_pole(f, "R")
     m_hang(f, s="L", bend=0.35)
 look_at(MC, F10 + 60, Vector((2.1, -1.0, 0.3))); look_at(MC, F10 + 200, Vector((M10.x, M10.y - 0.66, 0.5)))
-look_at(MC, END, Vector((M10.x, M10.y - 0.66, 0.45)))
+look_at(MC, F10 + 260, Vector((M10.x, M10.y - 0.66, 0.6)), limit=(70, 18)); look_at(MC, END, Vector((M10.x + 0.4, M10.y - 1.2, 0.9)), limit=(70, 12))
 m_face(F10, brow=0.5); m_face(F10 + 60, smile=0.8, brow=0.8, jaw=0.25); m_face(F10 + 200, smile=1.0, brow=0.5, squint=0.3); m_face(END, smile=0.9, squint=0.3)
 blinks(MAN, [F10 + 100, F10 + 250])
 
