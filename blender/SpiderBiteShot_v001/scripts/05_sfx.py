@@ -61,10 +61,10 @@ add(patter(1.6, 16), 690, 0.05)
 add(whoosh(0.7, 300, 2500, rise=0.5), 870, 0.08)
 add(whoosh(0.5, 600, 6000, rise=0.7), 905, 0.12)
 # ---- B4: four foot plants on the aluminium ladder, a small creak with each
-for f in (955, 981, 1007, 1033):
+for f in (985, 1011, 1037, 1063):
     add(clank(), f, 0.12, pan=-0.1)
     add(bandnoise(0.25, 150, 500) * env(int(0.25 * SR), 0.05, 0.08), f + 4, 0.04)
-add(whoosh(0.8, 200, 1200, rise=0.5), 1080, 0.06)         # the reach out (cloth)
+add(whoosh(0.8, 200, 1200, rise=0.5), 1100, 0.06)         # the reach out (cloth)
 # ---- B5: three taps on the brush handle, the drop down the silk, the landing, the crawl
 for f in (1304, 1342, 1380):
     add(tick(1700, 0.08, 0.012), f, 0.16)

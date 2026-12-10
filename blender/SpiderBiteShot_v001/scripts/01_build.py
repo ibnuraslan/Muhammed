@@ -221,7 +221,7 @@ dv = DOW_B - DOW_A
 bpy.ops.mesh.primitive_cylinder_add(radius=0.0035, depth=dv.length, location=(DOW_A + DOW_B) / 2, vertices=16)
 dow = bpy.context.active_object; dow.name = "BENCH_Dowel"; dow.data.materials.append(M_WOOD)
 dow.rotation_mode = 'QUATERNION'; dow.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(dv.normalized())
-for o in (base_, rod_, clmp, dow): to_col(o, C_BENCH)
+for o in (base_, rod_, clmp, dow): bpy.data.objects.remove(o, do_unlink=True)
 sc["DOWEL_TIP"] = DOW_B
 # paint pots (red, blue) with lids off, a jar of brushes, a magnifier-free lamp
 for k, (dx, dy, m) in enumerate(((-0.34, 0.08, M_RED), (-0.27, 0.13, M_BLUE))):
@@ -235,6 +235,10 @@ lz = min((LAMP.matrix_world @ v.co).z for v in LAMP.data.vertices)
 BULB = Vector((BX - 0.02, BY - 0.12, lz + 0.05)); sc["BULB"] = BULB
 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=BULB); bulb = bpy.context.active_object; bulb.name = "BENCH_Bulb"
 bulb.data.materials.append(mat("M_Bulb", (1, 0.9, 0.7), emit=((1.0, 0.86, 0.62), 60.0))); bpy.ops.object.shade_smooth(); to_col(bulb, C_BENCH)
+# a frosted diffuser across the shade mouth: the camera rises into a warm glowing disc, not a dark shade
+bpy.ops.mesh.primitive_circle_add(radius=0.20, location=(BULB.x, BULB.y, lz + 0.01), fill_type='NGON', vertices=48)
+dfz = bpy.context.active_object; dfz.name = "BENCH_LampDiffuser"; dfz.visible_shadow = False
+dfz.data.materials.append(mat("M_LampDiffuser", (1, 0.9, 0.75), emit=((1.0, 0.85, 0.6), 9.0))); to_col(dfz, C_BENCH)
 lt = bpy.data.lights.new("BENCH_LampLight", 'SPOT'); lt.energy = 160; lt.spot_size = math.radians(110); lt.shadow_soft_size = 0.08
 lt.color = (1.0, 0.86, 0.66)
 LO = bpy.data.objects.new("BENCH_LampLight", lt); sc.collection.objects.link(LO); LO.location = BULB - Vector((0, 0, 0.05)); to_col(LO, C_BENCH)
@@ -336,8 +340,8 @@ from mathutils.bvhtree import BVHTree
 _mb = BVHTree.FromPolygons([MON.matrix_world @ v.co for v in MON.data.vertices], [p.vertices[:] for p in MON.data.polygons])
 zc = mzn + (mzx - mzn) * 0.62
 hit_ = _mb.ray_cast(Vector((VX, -5.0, zc)), Vector((0, 1, 0)), 10.0)
-SCR_W, SCR_H = 0.57, 0.31
-SCR_C = Vector((VX, (hit_[0].y if hit_[0] is not None else -2.62) - 0.003, zc))
+SCR_W, SCR_H = 0.50, 0.28
+SCR_C = Vector((VX, (hit_[0].y if hit_[0] is not None else -2.62) - 0.006, zc))
 print("SCREEN front", SCR_C)
 bpy.ops.mesh.primitive_plane_add(size=1, location=SCR_C, rotation=(math.radians(90), 0, 0))
 scr = bpy.context.active_object; scr.name = "VV_Screen"; scr.scale = (SCR_W, SCR_H, 1); to_col(scr, C_VV)
@@ -428,7 +432,9 @@ for o in (S_ARM, S_ME, S_EYE):
     mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
 for n_ in EMPTIES:
     if n_ in bpy.data.objects: bpy.data.objects.remove(bpy.data.objects[n_], do_unlink=True)
-S_ARM.parent = SPIDER; S_ARM.matrix_parent_inverse = Matrix.Identity(4)
+S_ARM.parent = SPIDER
+# the glTF root correction is lost when the import's empties go: stand the spider up (legs down, head -y, feet at z 0)
+S_ARM.matrix_parent_inverse = Matrix.Translation((0, 0, 0.26)) @ Matrix.Rotation(math.radians(90), 4, 'X')
 for o in (S_ME, S_EYE):
     mw = o.matrix_world.copy(); o.parent = S_ARM; o.matrix_world = mw
 for o in (S_ARM, S_ME, S_EYE): to_col(o, C_PROP)
@@ -474,10 +480,16 @@ pc = nt.nodes.new("ShaderNodeMix"); pc.data_type = 'RGBA'; pc.inputs["A"].defaul
 nt.links.new(st.outputs[0], pc.inputs["Factor"])
 fin = nt.nodes.new("ShaderNodeMix"); fin.data_type = 'RGBA'
 nt.links.new(m2.outputs[0], fin.inputs["Factor"]); nt.links.new(tex.outputs["Color"], fin.inputs["A"]); nt.links.new(pc.outputs["Result"], fin.inputs["B"])
+lum_ = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(tex.outputs["Color"], lum_.inputs[0])
+mod_ = nt.nodes.new("ShaderNodeMath"); mod_.operation = 'MULTIPLY_ADD'; mod_.inputs[1].default_value = 1.6; mod_.inputs[2].default_value = 0.45
+nt.links.new(lum_.outputs[0], mod_.inputs[0])
+pcm = nt.nodes.new("ShaderNodeMix"); pcm.data_type = 'RGBA'; pcm.blend_type = 'MULTIPLY'; pcm.inputs["Factor"].default_value = 1.0
+nt.links.new(pc.outputs["Result"], pcm.inputs["A"]); nt.links.new(mod_.outputs[0], pcm.inputs["B"])
+nt.links.new(pcm.outputs["Result"], fin.inputs["B"])
 nt.links.new(fin.outputs["Result"], p_.inputs["Base Color"])
-rg = nt.nodes.new("ShaderNodeMix"); rg.inputs["A"].default_value = 0.5; rg.inputs["B"].default_value = 0.22
+rg = nt.nodes.new("ShaderNodeMix"); rg.inputs["A"].default_value = 0.5; rg.inputs["B"].default_value = 0.42
 nt.links.new(m2.outputs[0], rg.inputs["Factor"]); nt.links.new(rg.outputs["Result"], p_.inputs["Roughness"])
-p_.inputs["Coat Weight"].default_value = 0.25
+p_.inputs["Coat Weight"].default_value = 0.08
 for n in nt.nodes:
     if n.type == 'NORMAL_MAP': n.inputs["Strength"].default_value = 0.4
 # the silk thread: a hair-thin glowing strand that stretches from its anchor (an empty) to the spinneret

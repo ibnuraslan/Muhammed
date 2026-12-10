@@ -99,8 +99,7 @@ def sp_key(f, loc, yaw=0.0, pitch=0.0, roll=0.0):
 # lays the brush tip in front of it, it walks up onto the ferrule, he lifts the brush (B3).
 WP = Vector((sc["TRAY_C"][0] + 0.03, -1.04, 0.0)); W_YAW = 180.0
 SP0 = Vector((TRAY_C.x, TRAY_C.y + 0.015, TRAY_TOP))       # the spider's spot on the tray (facing -y, toward him)
-TIP0 = Vector(sc["DOWEL_TIP"])
-ANCH.location = TIP0
+TIP0 = Vector((sc["TRAY_C"][0], sc["TRAY_C"][1] + 0.015, sc["TRAY_TOP"] + 0.30))   # the brush tip over the tray (B1)
 def wr_bench(f, flex, side=0.0, twist=0.0):
     stand(HW, WRc, f, WP, W_YAW, flex=flex * 0.4)
     key_spine(WRc, f, flex=flex * 0.6, twist=twist, side=side)
@@ -115,7 +114,7 @@ for f in (1, 300, 600, 918):
     surface_hand(WRc, "L", f, LH_P, (0.15, 1, 0), pose="relaxed", skin=0.013)
 # spider: B1 descends head-down on the silk from the dowel tip, flips onto its feet as it lands (f165-185)
 SPIDER.location = TIP0
-drop = pchip([(1, 0.07), (60, 0.12), (120, 0.20), (160, 0.255), (175, 0.27)])
+drop = pchip([(1, 0.07), (60, 0.13), (120, 0.22), (160, 0.28), (175, 0.296)])
 for f in range(1, 176, 3):
     d_ = drop(f); p = TIP0 - Vector((0, 0, d_))
     sp_key(f, p + Vector((0, 0, -0.012)), yaw=20 * math.sin(f / 30.0), pitch=90.0)
@@ -153,7 +152,9 @@ c_ = BRUSH.constraints.new('CHILD_OF'); c_.name = "own_hand"; c_.target = WR; c_
 c_.inverse_matrix = Matrix.Identity(4)
 key_basis(BRUSH, 1, R_PINCH); key_basis(BRUSH, 918, R_PINCH); key_basis(BRUSH, 919, R_WRAP)
 set_interp(BRUSH, 'CONSTANT')
-HOLD0 = brush_at(Vector((WP.x + 0.20, -0.66, 1.08)), Vector((0.2, 0.6, 0.75)))
+HOLD0 = brush_at(TIP0, Vector((0.05, 0.55, -0.83)))
+# the B1 silk hangs from the brush tip (an anchor parented to the brush)
+ANCH.parent = BRUSH; ANCH.location = Vector(sc["BRUSH_TIP"])
 for f in (1, 120, 200):
     bk(f, HOLD0)
 bk(250, brush_at(abd(250, 0.10, 0.85), XD_PAINT))
@@ -172,7 +173,7 @@ XD_LAY = Vector((0.0, 0.82, -0.57)).normalized()
 LAY_TIP = Vector((SP0.x, SP0.y - 0.040, TRAY_TOP + 0.0015))
 LAY = brush_at(LAY_TIP, XD_LAY)
 bk(680, LAY); bk(812, LAY)
-def on_brush(u, up=0.0036):
+def on_brush(u, up=0.0072):
     """world point on the top of the laid brush, u metres back from the tip, and the brush axis (toward the tip)"""
     p = LAY_TIP - XD_LAY * u
     n = Vector((0, 0, 1)) - XD_LAY * XD_LAY.z; n.normalize()
@@ -221,7 +222,7 @@ SEQ = [(919, 0, 0), (930, 0, 0)]
 fz = lambda k: STEPS[k].z
 def climb():
     cur = {"L": 0, "R": 0}
-    t = 935
+    t = 965
     keys = []
     for k in (1, 2):
         for s in ("R", "L"):
@@ -241,10 +242,10 @@ t_end = climb()
 for s in "LR":
     for f in (t_end, 2749): foot_key(s, f, step_feet(2)[s])
 log("climb ends", t_end)
-rz = pchip([(919, fz(0)), (935, fz(0)), (961, fz(0) + 0.12), (987, fz(1)), (1013, fz(1) + 0.12), (1039, fz(2)), (2749, fz(2))])
-ry = pchip([(919, STEPS[0].y + 0.10), (987, STEPS[1].y + 0.10), (1039, STEPS[2].y + 0.10), (2749, STEPS[2].y + 0.10)])
+rz = pchip([(919, fz(0)), (965, fz(0)), (991, fz(0) + 0.12), (1017, fz(1)), (1043, fz(1) + 0.12), (1069, fz(2)), (2749, fz(2))])
+ry = pchip([(919, STEPS[0].y + 0.10), (1017, STEPS[1].y + 0.10), (1069, STEPS[2].y + 0.10), (2749, STEPS[2].y + 0.10)])
 for f in list(range(919, 1060, 4)) + list(range(1060, 2750, 12)) + [2749]:
-    reach = pchip([(919, 0.0), (1060, 0.0), (1150, 1.0), (2749, 1.0)])(f)
+    reach = pchip([(919, 0.0), (1090, 0.0), (1160, 1.0), (2749, 1.0)])(f)
     br = 1.0 * math.sin(2 * math.pi * f / 210.0)
     lad_root(f, rz(f), ry(f), flex=8.0 + 6 * reach + br, side=-9.0 * reach, twist=8.0 * reach)
 # left hand: slides up the +x rail while climbing, then rests on the top cap
@@ -255,18 +256,18 @@ def rail_pt(z):
         if z0 <= z <= z1: return Vector((0.255, y0 + (y1 - y0) * (z - z0) / max(1e-6, z1 - z0), z))
     return Vector((0.255, -0.55, z))
 TOPCAP = Vector((0.13, -0.50, 1.835))
-for f, z in ((919, 1.25), (987, 1.50), (1039, 1.70)):
+for f, z in ((919, 1.25), (965, 1.25), (1017, 1.50), (1069, 1.70)):
     p = rail_pt(z)
     surface_hand(WRc, "L", f, p + Vector((0.0, 0.0, 0.0)), (0, -1, 0.2), pose="wrap_grip", skin=0.02, normal=(0.0, -0.35, -1.0))
-for f in (1070, 2749):
+for f in (1095, 2749):
     surface_hand(WRc, "L", f, TOPCAP, (0.2, -1.0, 0.0), pose="relaxed", skin=0.013)
 # right hand: the brush (spider on the ferrule) near his chest while climbing, then out over the actor's hand
 HOLD_L = lambda f: brush_at(Vector((-0.10, ry(f) - 0.30, rz(f) + 1.15)), Vector((-0.1, -0.7, 0.7)))
-for f in (919, 960, 1000, 1039, 1070):
+for f in (919, 965, 1017, 1069, 1095):
     bk(f, HOLD_L(f))
 TIP_OVER = Vector((D.x, D.y, 1.98))
 XD_OUT = Vector((-0.80, -0.25, -0.30)).normalized()
-for f in (1150, 1240, 1290):
+for f in (1165, 1240, 1290):
     bk(f, brush_at(TIP_OVER, XD_OUT))
 # B5: three taps on the handle (quick dips of the hand), the spider lets go at 1405
 for t0 in (1300, 1338, 1376):
@@ -382,7 +383,7 @@ for H, ctrl, rig, P_, Y_, F_, ph in ((HD, DIc, DI, DP, DY, DF, 0.0), (HS, ASc, A
         dd_ = Vector((0, 0.55, 0.85)).normalized()
         for s_ in "LR":
             sh = Wh(rig, "upperarm01." + s_); out = Vector((1 if sh.x > P_.x else -1, 0, 0))
-            gap = 0.013 if i % 2 == 0 else 0.075
+            gap = 0.017 if i % 2 == 0 else 0.11
             pc = chest + out * gap
             apply_pose(rig, s_, "flat_palm", f)
             HUM[rig.name].key_hand(s_, f, pc - dd_ * 0.075, dd_, -out, pole=sh + Vector((0, 0.1, -0.35)) + out * 0.35)
@@ -404,6 +405,8 @@ log("quat flips fixed")
 bpy.context.scene["LOG_ANIM"] = "\n".join(LOG[-200:])
 if not NOCAM:
     exec(open(HERE + "/02b_cg.py").read())
+    for o_ in (O["Actor.body"], O["Spider.body"], O["Spider.eyes"]):
+        vis(o_, 1, True); vis(o_, 1806, False); vis(o_, 2005, True)
     exec(open(HERE + "/02c_camera.py").read())
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("ANIM_DONE", OUT)

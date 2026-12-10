@@ -43,8 +43,9 @@ for v in HW_.data.vertices:
     if best[1] and best[1].endswith(".L") and best[1].startswith(("wrist", "finger", "metacarpal")): sel.append(v.index)
 vg.add(sel, 1.0, 'REPLACE')
 mk = HW_.modifiers.new("mask", 'MASK'); mk.vertex_group = "cgwire"
+us_ = HW_.modifiers.new("unsub", 'DECIMATE'); us_.decimate_type = 'UNSUBDIV'; us_.iterations = 1
 dp = HW_.modifiers.new("push", 'DISPLACE'); dp.strength = 0.0008; dp.mid_level = 0.0
-wf = HW_.modifiers.new("wire", 'WIREFRAME'); wf.thickness = 0.0006; wf.use_even_offset = True; wf.use_replace = True
+wf = HW_.modifiers.new("wire", 'WIREFRAME'); wf.thickness = 0.0007; wf.use_even_offset = True; wf.use_replace = True
 HW_.data.materials.clear(); HW_.data.materials.append(M_WH)
 HW_.visible_shadow = False
 # the spider wireframe: a decimated copy of its mesh on the same armature
