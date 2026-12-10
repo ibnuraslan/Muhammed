@@ -1,31 +1,78 @@
 # RaisedByDogs_v001: "The Girl Who Lived With Dogs" (batch 3, C05)
 
-**Status: IN REVIEW, not a deliverable yet.** The `.blend` is pushed only after a self-QC PASS and the retime to the
-client's VO. Until then `review/preview.mp4` (every 5th frame, 270×480) is the reference for review.
+**Status: delivered for render after the cleanup round.** Independent review: PASS, no must-fix. Render check: PASS (below).
+The deliverable is `RaisedByDogs_v001_60fps.blend`, and its render sheet is `SETTINGS.md`.
 
-One continuous camera, 1080×1920, 60 fps, Cycles, AgX Punchy. Provisional timing is 2.4 words/s from 0.3 s
-(`scripts/vo_words.json`, `beats.json`): frames 1–2902 (48.4 s). The plan is in `review/scene_plan.md`.
+## The film
+One continuous camera, 1080×1920, 60 fps, Cycles, AgX Punchy. It is timed to the client's voiceover (`RaisedByDogs_v001_VO.mp3`, 39.2 s):
+- word timings are in `scripts/vo_words.json`
+- the film ends 0.5 s after the last word, at frame 2357
+- `beats.json` holds the end frame for the farm
+
+The voiceover is packed into the file as a sound strip on channel 1. A subtle synthesised SFX bed is packed on channel 2; it is also `review/sfx_mix.wav`.
 
 ## Cast
-- **The girl**: one MPFB model. She is a small child (rig scaled 0.8) in the flashback and grows to 1.0 in the time-lapse. She wears a green jacket and jeans (real CC0 MakeHuman garment, fading over the years), with her hair in a ponytail. In the room she wears a striped blouse and skirt.
-- **The pack**: four dogs from one rigged PitBull model (CC-BY), recoloured black, fawn, brindle and white. Its own clips (bark, run, walk, eat, idle, sit) play on the NLA at real speed. The teeth were refitted into the mouth.
-- **Two rescuers** in hi-vis orange jackets with reflective stripes.
-
-## Scripts (`scripts/`)
-- `00_dogprep.py` prepares the dog library (refits the teeth, tongue and claws).
-- `01_build.py` builds the sets, characters, pack, props and look.
-- `02_animate.py`, with `lib_girl.py` (the all-fours crawl), `lib_story.py`, `lib_anim.py` and `02c_camera.py` (the ONE camera), keys the staging, acting, light eras and camera.
-- `03_package.py` and `render_check.py` handle packing and the delivery check.
-- `frames.py` renders review stills.
+- **The girl**: one MPFB model with a ponytail and a real CC0 MakeHuman jacket and jeans that fade and dirty over the years.
+  - In the flashback she is a small child (rig scale 0.7), and she grows to full size during the time-lapse.
+  - In the room she wears a striped blouse.
+- **The pack**: four dogs from one rigged PitBull model (CC-BY, see `CREDITS.md`).
+  - They are recoloured black, tan, chocolate and slate grey, so none disappears against the snow.
+  - Their own clips play at real speed. The black dog's jaw opens on every bark.
+- **Two rescuers** wear generic saturated orange hi-vis jackets with grey reflective bands and no emission.
 
 ## Scene changes
 The camera is one continuous move. Scene changes happen at the peak of a white flash from a light that fills the frame:
-- the rescuers' flashlight at T1 (f361, into the flashback)
-- the van headlights at T2 (f2486, into the room)
+- the flashlight at f369, into the flashback
+- the headlights at f2039, into the room
 
-These are the only two camera jumps, and each is hidden under 5 frames of full white.
+These are the only two camera jumps, and each is hidden under full white.
 
 ## Logo
-DA KRAS FILMS appears on:
-- the van's driver door (B6, reads about f1855–1965)
-- the red mug in the room (B8)
+DA KRAS FILMS is on the van's driver door. It is large and sharp from about f1556 to f1660 (1.7 s).
+
+## Known, accepted (should-fix from the last review)
+- At about f1726–1736 the camera swoops fast from overhead to eye level. It is a motion-blurred whip.
+- At about f461–466 there is a fast orbit at the kennel door.
+- At about f1066–1096 the tan dog eats close beside her. There is no contact, but from this angle they overlap.
+
+## Render check: PASS
+`render_check.py` ran on the exact delivered file in factory-startup Blender 5.2.2 headless, on 4 CPU threads:
+
+| Check | Result |
+|---|---|
+| Libraries | 0 |
+| Unpacked images | none |
+| Sounds | VO and SFX, both packed |
+| VO strip | channel 1 from frame 1 |
+| Drivers / texts | 0 / none |
+| Camera | `Cam` only, no markers |
+| Resolution | 1080×1920 at 100% |
+| Frame rate | 60 fps |
+| Frames | 1–2357 |
+| Output | PNG `//render/RaisedByDogs_v001_####.png` |
+| Engine | Cycles, 12 spp adaptive (0.1), OIDN, AgX Punchy, persistent data |
+
+Full-resolution test frames (images in `review/render_check/`):
+
+| Frame | Scene | Time |
+|---|---|---|
+| f640 | kennel at night | 74 s |
+| f1240 | eating, day | 53 s |
+| f1990 | the kneel at night | 71 s |
+
+The budget is 120 s per frame.
+
+## Scripts (`scripts/`)
+| Script | What it does |
+|---|---|
+| `00_dogprep.py` | Builds the dog library |
+| `01_build.py` | Builds the sets, characters and look |
+| `02_animate.py` (+ `lib_girl.py`, `lib_story.py`, `lib_anim.py`) | Staging and acting |
+| `02c_camera.py` | The one camera |
+| `03_package.py` | Packs the file, the VO and SFX strips and the render settings |
+| `render_check.py` | Checks the delivered file |
+| `cam_check.py`, `proximity_check.py` | Camera continuity and dog/girl/bowl/camera clearance |
+| `sfx.py` | Synthesises the SFX bed |
+| `frames.py` | Renders review stills |
+
+Review history: `review/qc_report.md`.

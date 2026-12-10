@@ -84,3 +84,11 @@ Preview: `review/preview.mp4` (VO + SFX). Every page was watched, then reviewed 
 **Should-fix:** about 0.5 s of empty snow and sky at f1661–1686; the black dog lies far across the kennel at f561–706; the f1716–1731 top-down move is chaotic; at f1926–1936 he is caught mid-drop, half out of the left edge.
 
 No `.blend` is pushed, and the package is not marked READY.
+
+---
+# Cleanup round: PASS
+
+- **Review 5:** A, C, D, E and F passed. B was unverified: the meat came within 0.56 m of rescuer 1, so it was raised to clearly clear his head.
+- **Review 6:** B, T, H and S passed. It failed on a reframe at f1951–1956 that read as a cut. That was re-timed, along with the hut push-in at f631.
+- **Review 7 (fresh reviewer): PASS, no must-fix.** The two re-timed moves are smooth; three should-fix items are listed in the README.
+- **Render check:** PASS on the delivered file, at 74 / 53 / 71 s per full-res frame.
