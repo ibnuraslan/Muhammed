@@ -28,6 +28,16 @@ cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 sc.render.use_persistent_data = True
+# maple leaf cut-out: the GLB's leaf colour map has NO alpha (white card around each leaf) -> leaves rendered as square cards.
+# Its ORM map paints the background magenta (R=1) and the leaves cyan (R~0): alpha = R < 0.5 gives a crisp leaf cut-out.
+if "M_MapleLeaf" in bpy.data.materials:
+    lm = bpy.data.materials["M_MapleLeaf"]; lnt = lm.node_tree; lp = lnt.nodes["Principled BSDF"]
+    orm = [n for n in lnt.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.name == "Image_7"][0]
+    sep = lnt.nodes.new("ShaderNodeSeparateColor"); lnt.links.new(orm.outputs["Color"], sep.inputs["Color"])
+    lt = lnt.nodes.new("ShaderNodeMath"); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 0.5
+    lnt.links.new(sep.outputs["Red"], lt.inputs[0]); lnt.links.new(lt.outputs[0], lp.inputs["Alpha"])
+    try: lm.surface_render_method = 'DITHERED'
+    except Exception: pass
 # render budget: random-walk SSS on the maple leaves (seen through the bedroom window and in the park) doubled the frame time
 if "M_Leaf" in bpy.data.materials:
     for n in bpy.data.materials["M_Leaf"].node_tree.nodes:
