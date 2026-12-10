@@ -220,7 +220,7 @@ face(OB["Old"], 1470, jaw=6, lids=-6, brows=1.0); face(OB["Old"], 1900, jaw=8, l
 # ================================================================== B6 1969-2394: the hug
 HUGP = V((0, 0.44, 0))
 LIFT = 0.24
-STANDUP = {"hips": [("X", -46)], "spine": [("X", -8)], "chest": [("X", -2)], "neck": [("X", 26)], "head": [("X", 22)], "jaw": []}
+STANDUP = {"hips": [("X", -34)], "spine": [("X", 4)], "chest": [("X", 10)], "neck": [("X", 14)], "head": [("X", 12)], "jaw": []}
 def hug(A, f, base, man, face_dir=0.0, sway=0.0, lean=0.0, back=None):
     """gorilla `base` ground point (facing -Y), man at ground point `man` (facing +Y)"""
     A.body(f, base + V((0, 0.0, LIFT + 0.006 * math.sin(f * 0.05))), 0.0, roll=sway, poles={"elbow": V((1.1, -0.55, 0.95))})
@@ -270,8 +270,8 @@ def fit_hug(f, base, man, fd, sw, gap=0.025):
         hug(SB, f, base, man, face_dir=fd, sway=sw, back=bk); sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
         eg = gm_.evaluated_get(dg); ev_ = [eg.matrix_world @ v.co for v in eg.data.vertices if any(g.group in tor and g.weight > 0.5 for g in gm_.data.vertices[v.index].groups)]
         sm = OB["Old.male_casualsuit01"].evaluated_get(dg); mv = [sm.matrix_world @ v.co for v in sm.data.vertices]
-        gfront = min(p.y for p in ev_ if 0.95 < p.z < 1.3 and abs(p.x - man.x) < 0.2)
-        mfront = max(p.y for p in mv if 0.95 < p.z < 1.3 and abs(p.x - man.x) < 0.12)
+        gfront = min(p.y for p in ev_ if 1.15 < p.z < 1.45 and abs(p.x - man.x) < 0.2)
+        mfront = max(p.y for p in mv if 1.15 < p.z < 1.45 and abs(p.x - man.x) < 0.12)
         base = base + V((0, (mfront + gap) - gfront, 0))
         print("FIT", f, it, round(gfront, 3), round(mfront, 3), "-> base", tuple(round(x, 3) for x in base))
     hug(SB, f, base, man, face_dir=fd, sway=sw, back=bk)
