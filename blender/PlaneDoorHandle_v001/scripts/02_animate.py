@@ -362,9 +362,10 @@ for f in keyrange(F_SP0, F_REW0, 4):
         fs(f); kn = HERO.wh("lowerleg01." + s_); HERO.pole(s_, f, kn + UP * 0.6 + Vector((-0.2, 0, 0)), kind="knee")
 fs(F_SP0 + 14)
 relJA = grip_rel(HERO, "L", F_SP0 + 14, JA, Vector((0, -1.0, -0.1)).normalized(), point=jamb_pt(JA, 1.30))
-relJF = grip_rel(HERO, "R", F_SP0 + 18, JF, Vector((0, 1.0, -0.1)).normalized(), point=jamb_pt(JF, 1.32))
+relJF = grip_rel(HERO, "R", F_SP0 + 10, JF, Vector((0, 1.0, -0.1)).normalized(), point=jamb_pt(JF, 1.32))
 hold(HERO, "L", JA, relJA, F_SP0 + 14, F_REW0, step=2)
-hold(HERO, "R", JF, relJF, F_SP0 + 18, F_REW0, step=2)
+hold(HERO, "R", JF, relJF, F_SP0 + 10, F_REW0, step=2)
+apply_pose(HERO.rig, "R", "wrap_grip", F_SP0 + 6)
 for f in keyrange(F_SP0 + 14, F_REW0, 20):
     for s_, sg in (("L", -1), ("R", 1)):
         fs(f); sh = HERO.wh("upperarm01." + s_); HERO.pole(s_, f, sh + Vector((0.35, sg * 0.15, -0.35)))
@@ -492,7 +493,12 @@ for f in keyrange(R0, F_REL, 30):
     apply_pose(HERO.rig, "R", "wrap_grip", f)
 for f in keyrange(R0, F_REL, 20): brace(f, lift=0.0)
 for f in (F_REL + 14, F_REL + 40, END):
-    fw_ = yaw_vec(yh(f)); hang_hand(HERO, "R", f, fw_, swing=0.10, out=0.12); hang_hand(HERO, "L", f, fw_, swing=0.04, out=0.10)
+    fw_ = yaw_vec(yh(f)); hang_hand(HERO, "L", f, fw_, swing=0.04, out=0.10)
+# right forearm raised at his waist as he turns to her: she wraps it there, in the shot (it would hang out of frame)
+for f in (F_REL + 14, F_REL + 40, F_LEAVE + 20):
+    chest_hand(HERO, "R", f, yaw_vec(yh(f)), height=-0.10, ahead=0.34, out=0.16, pose="relaxed")
+for f in (F_LEAVE + 50, END):
+    hang_hand(HERO, "R", f, yaw_vec(yh(f)), swing=0.08, out=0.12)
 for f in keyrange(R0, F_REL, 6):
     h = heave_u(f)
     key_face(HERO.rig, f, brow=-0.4 - 0.6 * h, squint=0.2 + 0.7 * h, jaw=0.02 + 0.04 * (1 - h))
@@ -529,7 +535,9 @@ def sleeve_at(f):
     SLV.location = c_; SLV.rotation_quaternion = q; SLV.keyframe_insert("location", frame=f); SLV.keyframe_insert("rotation_quaternion", frame=f)
 for f in keyrange(F_GRAB - 20, END, 2): sleeve_at(f)
 fs(F_GRAB)
-relFA = grip_rel(FA, "R", F_GRAB, SLV, (SLV.matrix_world.translation - FA.wh("upperarm01.R")).normalized())
+_sd = (SLV.matrix_world.translation - FA.wh("upperarm01.R")).normalized()
+_cd = (SLV.matrix_world.translation - Vector((-1.52, 1.86, 1.42))).normalized()   # from the B5 camera: her hand wraps on the visible side
+relFA = grip_rel(FA, "R", F_GRAB, SLV, (_sd * 0.45 + _cd * 0.55).normalized())
 fs(F_GRAB - 14); FA.ikw("R", F_GRAB - 14, Matrix.Translation(Vector((0.10, 0.12, 0.05))) @ (SLV.matrix_world @ relFA)); apply_pose(FA.rig, "R", "shield", F_GRAB - 14)
 hold(FA, "R", SLV, relFA, F_GRAB, F_LEAVE + 20, step=2)
 for f in keyrange(F_GRAB - 14, F_LEAVE + 20, 20):
@@ -703,6 +711,17 @@ for o in list(bpy.data.collections["RUNWAY"].objects):
     cen = sum((v.co for v in o.data.vertices), Vector()) / len(o.data.vertices)
     if o.location.length > 50 and (cen - o.location).length < 1e-3 * o.location.length:
         o.data.transform(Matrix.Translation(-cen)); log("runway re-centred", o.name)
+# the airfield grass: brighter (it read near-black at dusk) and only shown from the approach (from cruise it was a hard green slab)
+_g = bpy.data.materials["M_AirfieldGrass"].node_tree.nodes
+for nd in _g:
+    if nd.type == 'VALTORGB':
+        nd.color_ramp.elements[0].color = (0.20, 0.42, 0.10, 1); nd.color_ramp.elements[1].color = (0.34, 0.58, 0.16, 1)
+_gp = bpy.data.materials["M_AirfieldGrass"].node_tree.nodes["Principled BSDF"]   # grazing low sun left the grass black: a soft self-glow
+_gp.inputs["Emission Color"].default_value = (0.26, 0.50, 0.14, 1); _gp.inputs["Emission Strength"].default_value = 0.35
+for o in [o for o in bpy.data.collections["RUNWAY"].objects if o.name.startswith("RWY_L") and o.type == 'MESH']:
+    if o.location.x < 0 and TD_LOCAL - 120 < o.location.y < TD_LOCAL + 160: o.hide_render = True   # beside the low touchdown camera
+for nd in bpy.data.materials["M_EdgeLight"].node_tree.nodes:      # edge lights flared into glare balls beside the low camera
+    if nd.type == 'EMISSION': nd.inputs["Strength"].default_value = 4.0
 # speed profile (m/s along -Y for the world): cruise 220, the descent 380 (speed ramp through the clouds), approach 75, rollout
 def wspeed(f):
     if f < F_OUT: return 220.0
@@ -712,6 +731,9 @@ def wspeed(f):
 dist = {}; acc = 0.0
 for f in range(1, END + 1): acc += wspeed(f) / 60.0; dist[f] = acc
 # world z (W_POS.z): cruise -1300; F_OUT..F_LOW dive through the cloud layer to 120 m; then the approach to the gear on the runway at F_TD
+_gr = O["RWY_Grass"]; _gr.scale.x = 160.0 / 700.0          # an airfield strip around the runway, farmland beyond
+for f_, h_ in ((1, True), (F_LOW - 90, True), (F_LOW - 89, False)):
+    _gr.hide_render = h_; _gr.hide_viewport = h_; _gr.keyframe_insert("hide_render", frame=f_); _gr.keyframe_insert("hide_viewport", frame=f_)
 z_keys = [(1, -1300.0), (F_OUT, -1300.0), (F_CLOUD, -900.0), (F_LOW, -120.0), (F_TD - 40, gear_z - 4.0), (F_TD, gear_z - 0.10), (END, gear_z - 0.10)]
 zf = pchip(z_keys)
 # y: the touchdown point (TD_LOCAL in world-pos space) passes under the main gear (plane y ~ -6) at F_TD
@@ -839,8 +861,8 @@ def KG(f, loc, lens): EXTG.append((int(f), Vector(loc), lens))
 KG(F_TD - 90, Vector((-34.0, -90.0, 2.0)), 35)
 KG(F_TD - 30, Vector((-31.0, -18.0, 0.9)), 45)
 KG(F_TD + 10, Vector((-30.0, 3.0, 0.6)), 55)
-KG(F_TD + 40, Vector((-27.0, 28.0, 0.6)), 40)
-KG(END, Vector((-27.0, 60.0, 0.7)), 34)
+KG(F_TD + 40, Vector((-30.0, 28.0, 0.6)), 40)
+KG(END, Vector((-30.0, 60.0, 0.7)), 34)
 def plane_M(f):
     fs(f); return EXT_ROOT.matrix_world.copy()
 def ground_M(f):
@@ -869,6 +891,9 @@ for f in range(1, END + 1):
         Mg = ground_M(f); M = plane_M(f); p, n = Mg @ gl(f), gln(f)
         u_ = smooth((f - (F_TD - 90)) / 60.0); t = (M @ Vector((0, 0.0, 1.0))).lerp(M @ (GEAR_L + Vector((0, 0, 1.2))), u_)
         t = t.lerp(M @ (GEAR_L + Vector((0, -9.0, 6.0))), smooth((f - F_TD) / 30.0))   # after the hit: frame the smoke streaming off the wheels   # after the hit the frame holds on the smoke
+    if F_OUT + 10 < f <= F_OUT + 40:                       # ease the interior path into the plane-frame path (no hop at the hand-over)
+        pr, tr, nr = cam_raw(f); w_ = smooth((f - F_OUT - 10) / 30.0)
+        p, t, n = pr.lerp(p, w_), tr.lerp(t, w_), nr + (n - nr) * w_
     POS[f] = p; TGT[f] = t; LENS[f] = n
 CAM.constraints.clear() if hasattr(CAM.constraints, "clear") else None
 for c_ in list(CAM.constraints): CAM.constraints.remove(c_)
