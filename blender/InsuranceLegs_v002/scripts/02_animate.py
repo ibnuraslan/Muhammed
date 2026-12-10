@@ -383,6 +383,16 @@ fs(SNAPF); sp = MOTO.matrix_world @ Vector((0, -0.30, 0.79))
 RK_SEAT.z = snap_z(SNAPF, rider_set, RK_MESH, sp.to_2d(), sp.z, RK_SEAT.z)
 log("rider seat z", round(RK_SEAT.z, 3))
 GRIPS = {"L": O["Moto_gripL"], "R": O["Moto_gripR"]}
+# v002 (finger scan): the model's brake/clutch levers run 3.7 cm off the grip surface, right in the path of the curling
+# fingers, so any real wrap put the index finger 3-15 mm into a lever. Remove the lever faces (chrome, fully inside a
+# 2.2-10 cm shell round each grip axis, within 10 cm along it); unreadable at film distance, and the fingers can wrap.
+_bm = bmesh.new(); _bm.from_mesh(MOTO.data); _kill = set()
+for s_ in "LR":
+    G_ = GRIPS[s_].matrix_world.inverted() @ MOTO.matrix_world
+    for fa in _bm.faces:
+        if all(abs((G_ @ v.co).z) <= 0.10 and 0.022 <= (G_ @ v.co).to_2d().length <= 0.10 for v in fa.verts): _kill.add(fa)
+bmesh.ops.delete(_bm, geom=list(_kill), context='FACES'); _bm.to_mesh(MOTO.data); _bm.free(); MOTO.data.update()
+log("moto levers removed: faces", len(_kill))
 rnd = random.Random(2)
 for f in range(RIDE0, RIDE1 + 1, 2):
     rider_set(f, RK_SEAT.z)
