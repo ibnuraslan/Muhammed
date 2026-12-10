@@ -122,8 +122,8 @@ place(thud(0.3, 40, 250), wf("away") + 4, 0.5)                           # haule
 place(whoosh(0.5, 200, 2500, 0.2), 3044, 0.35)                            # shock push-in
 place(rustle(0.7), 3150, 0.35, 0.2)                                       # the guards tighten their grip
 place(step(), 3168, 0.35, -0.3)                                           # a shuffled half step
-rev = ignite(3.6)[::-1]; place(rev, 3335, 0.45, -0.4)                     # embers re-form WED (reversed fire)
-place(stamp(), wf("surprising") + 2, 1.0)
+rev = ignite(3.5)[::-1]; place(rev, 3540, 0.45, -0.4)                     # embers re-form WED (reversed fire)
+place(stamp(), wf("again") + 26, 1.0)
 
 # ---- master: normalise to -15 dBFS peak, gentle fades
 mx = max(np.abs(L).max(), np.abs(R).max()); g = 10 ** (-15 / 20) / mx

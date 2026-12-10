@@ -80,7 +80,7 @@ for f, fl in ((1, 12), (40, 10), (150, 8), (210, 16), (330, 12), (400, 18), (470
     HJ.key_root(f, JPOS + Vector((0, -0.02 * fl / 10, 0)), yaw=0, flex=fl * 0.4)
     pts = {s: Vector((JFEET[s][0], JFEET[s][1], 0.45 + JC.BN["foot." + s].head_local.z)) for s in "LR"}
     plant_feet(JC, f, pts, 0)
-    key_spine(JC, f, flex=fl * 0.6)
+    key_spine(JC, f, flex=fl * 0.4)                 # less lean: his chest stays off the desk top
 # gavel: origin = grip point; local -Y = toward the head; local X = head axis. Rest: head on the block, handle toward +Y
 GAVEL = O["Gavel"]; BLOCK = O["SoundBlock"]
 DESK_Z = 1.225
@@ -107,7 +107,7 @@ set_interp(GAVEL, 'BEZIER')
 for f in (1, 60, 200, 400, 609):
     fs(f)
     surface_hand(JC, "L", f, Vector((X0 + 0.28, 1.32, DESK_Z + 0.0)), Vector((-0.15, -1, 0)).normalized(), pose="flat_palm",
-                 pole=Vector((X0 + 0.75, 1.80, 0.95)), skin=0.012, normal=(0, 0, -1))
+                 pole=Vector((X0 + 0.75, 1.80, 0.95)), skin=0.017, normal=(0, 0, -1))
 # judge face: stern, speaking on his beats
 for f in range(1, 610, 30): look_at(JC, f, P_HEAD_CT + Vector((0.03 * math.sin(f / 40), 0, 0)), blend=0.9)
 key_face(JUDGE, 1, brow=-0.7, squint=0.3); key_face(JUDGE, 609, brow=-0.7, squint=0.3)
@@ -134,7 +134,7 @@ blinks(PRIS, [60, 230, 380, 560])
 
 # ================================================================== CELL (609.5 .. END)
 COT_SEAT = 0.495
-P_SEAT = Vector((-0.35, 1.22, COT_SEAT + 0.095))
+P_SEAT = Vector((-0.35, 1.22, COT_SEAT + 0.112))   # seated ON the mattress, not into it
 P_FEET = {"L": (-0.22, 0.80), "R": (-0.48, 0.80)}
 CAL_CARD = {d: O["CCAL_" + d] for d in ("MON", "TUE", "WED", "THU", "FRI")}
 def card_c(d): return Vector(CAL_CARD[d]["rest"][0][3:4] + CAL_CARD[d]["rest"][1][3:4] + CAL_CARD[d]["rest"][2][3:4]) if False else \
@@ -417,10 +417,10 @@ for d, (b0, dur) in BURN.items():
     vis(c, 1, True); vis(c, b0 + dur + 2, False)
     for ch in c.children: vis(ch, 1, True); vis(ch, b0 + dur * 0.4, False)
 # WED re-forms (3420-3600) and the stamp slams at "surprising"
-RE0, RE1 = 3335, 3560
+RE0, RE1 = 3540, 3745             # WED re-forms in the two-shot
 cw = CC["WED"]; kprop(cw, "burn", RE0, 1.0); kprop(cw, "burn", RE1, 0.0); kprop(cw, "burn", END, 0.0)
 vis(cw, RE0 - 1, True)
-STAMP = O["StampSurprise"]; ST = wf("surprising") + 2
+STAMP = O["StampSurprise"]; ST = wf("again") + 26          # slams right after the last word
 vis(STAMP, 1, False); vis(STAMP, ST, True)
 for f, s_ in ((ST, 2.7), (ST + 4, 1.06), (ST + 7, 1.19), (ST + 10, 1.15), (END, 1.15)):
     STAMP.scale = (s_, s_, s_); STAMP.keyframe_insert("scale", frame=f)
