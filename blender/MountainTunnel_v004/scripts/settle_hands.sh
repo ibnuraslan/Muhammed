@@ -1,17 +1,19 @@
 #!/bin/bash
-# settle.sh IN.blend OUT.blend : 04c, then up to 4 x (scan 450-1830 -> push) until no fingertip is inside
+# settle_hands.sh IN.blend OUT.blend [WORKDIR]
+# 04c_clear_hands, then up to 4 x (finger_scan 450-1830 -> 04_fix_hands push) until no fingertip is inside.
+# OUT is always a file that was SCANNED: the loop keeps the best scanned file and stops when a round gets worse.
 set -e
-W=/tmp/claude-0/s/778647959496/scratchpad/work; B=/opt/blender/blender-5.2.2-linux-x64/blender; S=/home/user/Muhammed/blender/MountainTunnel_v004/scripts
+W=${3:-$(pwd)}; B=/opt/blender/blender-5.2.2-linux-x64/blender; S=$(cd "$(dirname "$0")" && pwd)
 cd $W
 $B -b --factory-startup $1 --python $S/04c_clear_hands.py -- st_0.blend 2>&1 | grep -E "CLEAR|Error|Trace"
-cur=st_0.blend
+cur=st_0.blend; best=""; bestn=999999
 for i in 1 2 3 4; do
   $B -b --factory-startup $cur --python $S/finger_scan.py -- st_$i.json 1 450 1830 > st_$i.log 2>&1
   n=$(python3 -c "import json;print(json.load(open('st_$i.json'))['summary']['inside'])")
-  echo "ROUND $i inside=$n"
+  echo "ROUND $i $cur inside=$n"
+  if [ "$n" -lt "$bestn" ]; then best=$cur; bestn=$n; else break; fi
   if [ "$n" = "0" ]; then break; fi
   $B -b --factory-startup $cur --python $S/04_fix_hands.py -- st_$i.json st_f$i.blend > st_f$i.log 2>&1
-  grep -E "pushed" st_f$i.log | cut -c1-120
   cur=st_f$i.blend
 done
-cp $cur $2; echo "SETTLED -> $2 from $cur"
+cp $best $2; echo "SETTLED -> $2 from $best (inside $bestn)"
