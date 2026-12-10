@@ -189,7 +189,7 @@ for rn, car in PAIRS:
 def score(rig, Wr, wheel, side, f):
     sc.frame_set(f)
     n = crossings(rig, Wr, wheel)[side]
-    return n + (1000 if gap(rig, Wr, wheel, side) > 0.004 else 0)
+    return n + max(0.0, gap(rig, Wr, wheel, side) - 0.004) * 1000     # graded, so the walk has a direction
 DIRS = [Vector(v) * 0.005 for v in ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1))]
 for rn, car in PAIRS:
     rig = O[rn]; Wr = wear(rig); wheel = O[car + "_Steering_wheel_GEN4DR_INTERIOR_0"]
@@ -198,7 +198,7 @@ for rn, car in PAIRS:
         base = [L[i].keyframe_points[0].co.y for i in range(3)]
         nk = len(L[0].keyframe_points)
         d = Vector(); bad = []
-        for j in range(nk):
+        for j in reversed(range(nk)):          # from the end (clean in the hold) back to the entry
             f = round(L[0].keyframe_points[j].co.x)
             def put(dd):
                 for i in range(3):
@@ -206,16 +206,16 @@ for rn, car in PAIRS:
                     kp.co.y = v; kp.handle_left.y += dy; kp.handle_right.y += dy
                     L[i].update()
             put(d); sc_ = score(rig, Wr, wheel, side, f); it = 0
-            while sc_ > 0 and it < 8:
+            while sc_ > 0 and it < 14:
                 cands = []
                 for st in DIRS:
-                    if (d + st).length > 0.03: continue
+                    if (d + st).length > 0.05: continue
                     put(d + st); cands.append((score(rig, Wr, wheel, side, f), (d + st).length, d + st))
                 cands.sort(key=lambda c: (c[0], c[1]))
                 if not cands or cands[0][0] >= sc_: break
                 sc_, _, d = cands[0]; d = d.copy(); it += 1
             put(d)
-            if sc_ > 0: bad.append((f, sc_))
+            if sc_ > 0: bad.append((f, round(sc_, 1)))
         print("DRVGRIP", rn, side, "per-key pass: keys", nk, "not clean", bad, flush=True)
 
 # 4. the road wheels: 01_set took the rolling radius from the first "wheel_" object, the steering wheel
