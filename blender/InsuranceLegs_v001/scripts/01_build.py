@@ -406,7 +406,8 @@ WHEELS = []
 bm = bmesh.new(); bm.from_mesh(MOTO.data); bm.faces.ensure_lookup_table()
 for nm, yy in (("Moto_wheelF", 0.74), ("Moto_wheelR", -0.62)):
     ax = Vector((0, yy, 0.33))
-    sel = [f_ for f_ in bm.faces if abs(f_.calc_center_median().x) < 0.07 and (f_.calc_center_median() - ax).yz.length < 0.345
+    paint = {i for i, m_ in enumerate(MOTO.data.materials) if m_ and m_.name.startswith('Main')}
+    sel = [f_ for f_ in bm.faces if f_.material_index not in paint and abs(f_.calc_center_median().x) < 0.07 and (f_.calc_center_median() - ax).yz.length < 0.345
            and all(abs(v.co.x) < 0.09 and (v.co - ax).yz.length < 0.36 for v in f_.verts)]
     me2 = bpy.data.meshes.new(nm); bm2 = bmesh.new(); vmap = {}
     for f_ in sel:

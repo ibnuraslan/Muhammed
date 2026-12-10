@@ -28,7 +28,7 @@ def T(x, y, z=0.0): return Vector((x - 17.0, y + 70.0, z))     # old town coordi
 B = dict(B1=1, B1b=270, B2=519, B3=819, B4=994, B4b=1215, B5=1444, B5b=1700, B6=1969, B7=2269, B8=2494, END=END)
 # relocation flashes (camera inside a light): (frame of the jump, what)
 # hidden relocations (the camera is elsewhere, no cut): Rick gurney->bike 476, Doc ER->scan 600, Rick bike->garage 830, Rick garage->office 2003
-JUMP_RIDE, JUMP_DOC, JUMP_GAR, JUMP_DREAM = 476, 600, 830, 1966
+JUMP_RIDE, JUMP_DOC, JUMP_GAR, JUMP_DREAM = 476, 600, 830, 1980
 
 # ================================================================== rigs
 CTRL = {}
@@ -114,7 +114,7 @@ for nm, sgn in (("DoorB_L", 1), ("DoorB_R", -1)):
     door_keys(O[nm], sgn, [(1, 0), (296, 0), (308, 70), (318, 95), (432, 95), (446, 45), (458, -12), (470, 7), (482, -3), (494, 0)])
 # the red surgery lamp snaps on at 'amputate'
 LAMPM = bpy.data.materials["or_lamp"]; P_ = LAMPM.node_tree.nodes["Principled BSDF"]
-for f, e in ((1, 0.0), (468, 0.0), (472, 0.45), (END, 0.45)):
+for f, e in ((1, 0.0), (468, 0.0), (472, 1.0), (END, 1.0)):
     P_.inputs["Emission Strength"].default_value = e; P_.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
 L_ = O["L_ORlamp"].data
 for f, e in ((1, 0.0), (468, 0.0), (472, 60.0), (END, 60.0)):
@@ -400,7 +400,7 @@ LB_C = T(19.6, 2.80, 1.62)
 idle_stand(HD, CD, JUMP_DOC, 1215, P1, DYAW1, flex=2.0, step=10, seed=1.0)
 for f in range(JUMP_DOC, 1216, 10):
     for s in "LR":
-        if s == "R" and 992 <= f <= 1192: continue          # the pointing arm stays up (no pumping)
+        if s == "R" and 932 <= f <= 1192: continue          # the pointing arm stays up (no pumping)
         hang_hand(CD, s, f, swing=0.0, bend=0.35, out=0.03)
 for f in (JUMP_DOC, 870, 930, 990, 1100, 1200):
     look_at(CD, f, LB_C + Vector((0, 0, -0.1)), limit=(75, 45))
@@ -413,8 +413,8 @@ def point_at(ctrl, s, f, target, reach=0.46):
     d = (Vector(target) - sh).normalized(); Wp = sh + d * reach
     apply_pose(rig, s, "point", f)
     HUM[rig.name].key_hand(s, f, Wp, d, Vector((0, 0, -1)), pole=sh + Vector((0, 0, -0.35)) + d * 0.1)
-for f in range(1000, 1181, 15):
-    point_at(CD, "R", f, LB_C + Vector((0.18 * math.sin(f / 30.0), 0, -0.07)))
+for f in range(940, 1181, 12):
+    point_at(CD, "R", f, LB_C + Vector((0.2 * math.sin(f / 25.0), 0, -0.07)), reach=0.40)
 hang_hand(CD, "R", 1200, bend=0.35, out=0.03)
 LEVEL = O["Scan_levelline"]
 for f, z in ((1, 2.02), (1000, 2.02), (1045, 1.53), (1055, 1.565), (1063, 1.55), (END, 1.55)):
@@ -465,31 +465,33 @@ for f in list(range(G0, JUMP_DREAM, 4)):
     seat_root(HR, CR, f, (SEAT_XY.x + 0.02, SEAT_XY.y, gz + 0.002 * sh * math.sin(f * 2.3)), GY)
     garage_feet(f, tremble=0.004 * sh * math.sin(f * 1.7))
     flex = 12 if f < 1520 else 10 + 5 * sh
-    key_spine(CR, f, flex=flex + sh * 1.2 * math.sin(f * 2.1), twist=sh * 1.5 * math.sin(f * 1.3), side=sh * rnd.uniform(-1, 1))
+    rock = 3.0 * math.sin(f / 23.0) if f > 1560 else 0.0
+    key_spine(CR, f, flex=flex + rock + sh * 2.0 * math.sin(f * 2.1), twist=sh * 3.0 * math.sin(f * 1.3) + 2 * math.sin(f / 31.0), side=sh * rnd.uniform(-2, 2))
 def thigh_hand(f, s, grip=0.0):
     fs(f); k = Wh(RK, "lowerleg01." + s); h = Wh(RK, "upperleg01." + s)
     fd = (k - h); fd.z = 0; fd.normalize()
     side_ = Vector((-fd.y, fd.x, 0)) * (1 if s == "L" else -1)
-    P = k - fd * 0.04 + side_ * 0.015 + Vector((0, 0, 0.065))
+    rub = 0.05 * math.sin(f / 7.0) if f > 1560 else 0.0
+    P = k - fd * (0.06 + rub) + side_ * 0.02 + Vector((0, 0, 0.065))
     apply_pose(RK, s, "relaxed", f)
     if grip > 0: apply_pose(RK, s, "wrap_grip", f, amount=grip)
     place_hand(RK, s, f, P, Vector((0, 0, -1)), fd, skin=0.012)
     side = Vector((-fd.y, fd.x, 0)) * (1 if s == "L" else -1)
     key_pole(CR, s, f, Wh(RK, "upperarm01." + s) + side * 0.4 + Vector((0, 0, -0.3)) - fd * 0.2)
-for f in list(range(G0, JUMP_DREAM, 8)):
+for f in list(range(G0, JUMP_DREAM, 4)):
     g_ = 0.0 if f < 1700 else min(0.55, (f - 1700) / 150.0)
     for s in "LR": thigh_hand(f, s, g_)
 DOOR_C = T(36.0, 0.0, 1.4); COOL_C = Vector((CCX.x - 1.6, CCX.y, 0.95))
 for f, tgt, base in ((G0, COOL_C, (0, 0)), (1440, COOL_C, (0, 0)), (1468, DOOR_C, (-20, -8)), (1520, DOOR_C, (-10, 0)),
                      (1580, COOL_C, (0, 0)), (1650, COOL_C, (8, 0)), (1720, COOL_C, (-8, 0)), (1800, COOL_C, (6, 0)), (1880, COOL_C, (-6, 0)),
-                     (1940, COOL_C + Vector((-0.5, 0, 1.0)), (0, 0)), (1965, COOL_C + Vector((-0.5, 0, 1.4)), (0, -10))):
+                     (1940, COOL_C + Vector((-0.5, 0, 1.0)), (0, 0)), (1979, COOL_C + Vector((-0.5, 0, 1.4)), (0, -10))):
     look_at(CR, f, tgt, limit=(70, 45), base=base)
 for f, sm, jw, br, sq in ((G0, 0.1, 0.0, -0.3, 0.0), (1460, -0.2, 0.05, -0.6, 0.9), (1500, -0.2, 0.0, -0.6, 0.7), (1540, 0.15, 0.0, -0.4, 0.2),
                           (1650, 0.2, 0.0, -0.3, 0.1), (1720, -0.6, 0.0, -1.0, 0.7), (1800, -0.8, 0.06, -1.0, 0.9), (1880, -0.7, 0.0, -1.0, 0.8),
-                          (1940, -0.3, 0.0, -0.4, 0.3), (1958, 0.6, 0.0, 0.3, 0.0), (1965, 0.9, 0.0, 0.5, 0.0)):
+                          (1940, -0.3, 0.0, -0.4, 0.3), (1958, 0.6, 0.0, 0.3, 0.0), (1979, 0.9, 0.0, 0.5, 0.0)):
     key_face(RK, f, smile=sm, jaw=jw, brow=br, squint=sq)
 blinks(RK, [1530, 1610, 1690, 1760, 1850, 1920])
-eyes_closed(RK, 1945, 1965, ramp=6)
+eyes_closed(RK, 1945, 1979, ramp=6)
 RD = O["Gar_rolldoor"]
 for f, z in ((1, 1.25), (1452, 1.25), (1458, 1.32), (1512, 3.6), (END, 3.6)):
     RD.location.z = z; RD.keyframe_insert("location", frame=f)
@@ -539,7 +541,7 @@ pv = nt.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Color"].default_valu
 pv.inputs["Emission Strength"].default_value = 0.0
 nt.links.new(m3.outputs[0], pv.inputs["Density"]); nt.links.new(pv.outputs[0], outn.inputs["Volume"])
 FOGV.data.materials.append(M_FOG)
-key_val(amt.outputs[0], ((1, 0.0), (JUMP_GAR, 0.0), (JUMP_GAR + 1, 40.0), (END, 40.0)))
+key_val(amt.outputs[0], ((1, 0.0), (JUMP_GAR, 0.0), (JUMP_GAR + 1, 90.0), (END, 90.0)))
 for f, off in ((JUMP_GAR, 0.0), (JUMP_DREAM, 5.0)):
     mp.inputs["Location"].default_value = (off * 0.35, off * 0.2, -off * 0.3); mp.inputs["Location"].keyframe_insert("default_value", frame=f)
 for fc in iter_fcurves(M_FOG.node_tree.animation_data.action):
@@ -685,13 +687,13 @@ for f in range(2496, 2616):
 STS_W = STAMP_PATH[SLAM]
 d_ = Vector((0.45, -0.89, 0.0)).normalized(); n_ = Vector((0.89, 0.45, 0.0)).normalized()
 C_ = STS_W + Vector((0, 0, 0.085))
-apply_pose(AG, "R", "power_fist", SLAM)
+apply_pose(AG, "R", "wrap_grip", SLAM)
 HA.key_hand("R", SLAM, C_ - d_ * 0.07 - n_ * 0.03, d_, n_, pole=C_ + Vector((-0.5, 0.35, -0.25)))
 fs(SLAM); M_SLAM = CA.PB["IK_hand.R"].matrix.copy()
 for f in range(2508, 2605, 2):
     CA.key_world("IK_hand.R", f, Matrix.Translation(STAMP_PATH[f] - STS_W) @ M_SLAM)
     key_pole(CA, "R", f, STAMP_PATH[f] + Vector((0, 0, 0.085)) + Vector((-0.5, 0.35, -0.25)))
-for f in (2508, 2604): apply_pose(AG, "R", "power_fist", f)
+for f in (2508, 2604): apply_pose(AG, "R", "wrap_grip", f)
 apply_pose(AG, "R", "relaxed", 2496); apply_pose(AG, "R", "relaxed", 2614)
 fs(SLAM); R_ST = W(AG, "wrist.R").inverted() @ Matrix.Translation(STS_W)
 log("stamp grip: wrist to handle at the slam (m)", round((W(AG, 'wrist.R').translation - C_).length, 3), "target was", round((d_ * 0.07 + n_ * 0.03).length, 3))
@@ -719,10 +721,10 @@ for f, tgt, base in ((DREAM1, EYE_AG, (0, 0)), (2340, CQ1, (0, 0)), (2420, CQ1, 
     look_at(CR, f, Vector(tgt), limit=(60, 45), base=base)
 for f, sm, jw, br, sq in ((DREAM1 + 10, 0.8, 0.1, 0.5, 0.1), (2350, 0.9, 0.1, 0.7, 0.0), (2420, 0.6, 0.0, 0.3, 0.0), (2460, -0.4, 0.1, -0.5, 0.0),
                           (2494, -0.6, 0.0, -0.8, 0.1), (2545, -0.4, 0.25, 0.9, 0.0), (2570, -0.7, 0.05, -0.6, 0.2), (2700, -0.8, 0.0, -0.9, 0.3),
-                          (2780, -0.7, 0.1, -0.8, 0.4), (END, -0.8, 0.0, -0.9, 0.4)):
+                          (2780, -0.7, 0.05, -0.4, 0.5), (END, -0.75, 0.0, -0.4, 0.55)):
     key_face(RK, f, smile=sm, jaw=jw, brow=br, squint=sq)
 blinks(RK, [2330, 2430, 2546, 2620, 2690])
-eyes_closed(RK, 2800, 2848, ramp=10)
+blinks(RK, [2790, 2840])
 # dream light -> office light; the gold drapes sink as reality returns
 GOLD = (1.0, 0.68, 0.3); NEUT = (1.0, 0.96, 0.9)
 for nm in ("L_off_key", "L_off_fill", "L_off_top"):
