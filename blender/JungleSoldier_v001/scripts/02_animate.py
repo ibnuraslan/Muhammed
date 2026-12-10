@@ -212,7 +212,7 @@ for f_, s_ in ((414, 1.0), (427, 0.30)):
 fs(432); wr, d, n, a = hand_frame_world(SOL, "R"); ball_c = Wh(SOL, "wrist.R").lerp(Wh(SOL, "finger3-1.R"), 1.05) + n * 0.035
 REL["ball"] = W(SOL, "wrist.R").inverted() @ Matrix.Translation(ball_c)
 key_basis(BALL, 425, W(SOL, "wrist.R") @ REL["ball"])
-HS_.key_hand("R", 440, read_pt + fw1 * 0.08 + Vector((0, 0, -0.10)) - lf1 * 0.08, fw1 * 0.2 + Vector((0, 0, 1)), -fw1, pole=sh - lf1 * 0.4 + Vector((0, 0, -0.45)))
+HS_.key_hand("R", 440, read_pt + fw1 * 0.02 + Vector((0, 0, -0.06)) - lf1 * 0.04, fw1 * 1.0 + Vector((0, 0, 0.45)), -fw1 * 0.4 + Vector((0, 0, 1)) * -0.9, pole=sh - lf1 * 0.4 + Vector((0, 0, -0.45)))
 # fling down to his right (f455-470)
 fs(440); sh = Wh(SOL, "upperarm01.R")
 HS_.key_hand("R", 462, sh + fw1 * 0.38 - lf1 * 0.30 + Vector((0, 0, -0.42)), fw1 * 0.5 + Vector((0, 0, -1)) - lf1 * 0.4, -lf1, pole=sh - lf1 * 0.5 + Vector((0, 0, -0.3)))
@@ -291,6 +291,7 @@ Mh0 = ball_hand(HS_, SOL, "R", 1244, hold0, fw5 + Vector((0, 0, 0.5)), (fw5 + Ve
 fs(1244); key_basis(COCO, 1, W(SOL, "wrist.R") @ REL["S_R_ball"]); key_basis(COCO, 1243, W(SOL, "wrist.R") @ REL["S_R_ball"])
 vis(COCO, 1, False); vis(COCO, 1243, False); vis(COCO, 1244, True)
 BAKE = [(COCO, SOL, "wrist.R", REL["S_R_ball"], 1244, 1318), BAKE_BALL]
+BAKE_RIFLE = True
 coco_ground = hold
 crouch(1290, S5, Y5, depth=0.26, flex=6)
 fs(1290); sh = Wh(SOL, "upperarm01.R")
@@ -361,17 +362,19 @@ log("trunk front y", round(TY, 3))
 S6 = Vector((0.0, TY - 0.20, 0)); Y6 = 0.0
 stand(HS_, SC_, 1575, S5 + fw5 * -0.15, Y5 - 10, flex=8)
 for s in "LR": hang_hand(SC_, s, 1575, bend=0.3)
-RUN = [(1585, (S5.x, S5.y + 0.05)), (1615, (-1.0, 2.2)), (1650, (-0.5, 4.2)), (1690, (S6.x + 0.15, S6.y - 0.95))]
+RUN = [(1585, (S5.x, S5.y + 0.05)), (1615, (-1.0, 2.2)), (1650, (-0.5, 4.2)), (1690, (S6.x + 0.35, S6.y - 1.25))]
 path_walk(HS_, SC_, RUN, 1585, 1690, end_yaw=-170.0, stride=0.95, lift=0.10, crouch_=0.12, lean=16)
 # he spins round and presses his back to the trunk
-stand(HS_, SC_, 1712, S6 + Vector((0.08, -0.50, 0)), -90.0, flex=-2)
-stand(HS_, SC_, 1728, S6 + Vector((0.04, -0.25, 0)), -40.0, flex=-4)
-stand(HS_, SC_, 1742, S6, Y6, flex=-6)
-for f in range(1740, 1969, 38):
+stand(HS_, SC_, 1700, S6 + Vector((0.35, -1.25, 0)), -150.0, flex=-2)
+stand(HS_, SC_, 1718, S6 + Vector((0.30, -1.20, 0)), -90.0, flex=-2)
+stand(HS_, SC_, 1732, S6 + Vector((0.20, -0.95, 0)), -30.0, flex=-3)
+stand(HS_, SC_, 1750, S6 + Vector((0.08, -0.45, 0)), -5.0, flex=-4)
+stand(HS_, SC_, 1766, S6, Y6, flex=-6)
+for f in range(1782, 1969, 38):
     dz_ = -0.20 if 1780 <= f <= 1860 else 0.0          # he slides down the trunk, pressed flat, then back up (feet stay planted)
     stand(HS_, SC_, f, S6 + Vector((0.01 * math.sin(f / 23), 0, 0)), Y6 + 6 * math.sin(f / 41), flex=-6 + 1.5 * math.sin(f / 17), dz=dz_)
-for f in (1712, 1720, 1728, 1735, 1742) + tuple(range(1760, 1969, 20)):
-    for s in "LR": hang_hand(SC_, s, f, bend=0.15, out=0.0 if f <= 1742 else 0.06, swing=0.05 if f <= 1742 else -0.08, pose="flat_palm" if f > 1742 else "relaxed")
+for f in (1700, 1709, 1718, 1725, 1732, 1741, 1750, 1758, 1766) + tuple(range(1782, 1969, 20)):
+    for s in "LR": hang_hand(SC_, s, f, bend=0.15, out=0.0 if f <= 1766 else 0.06, swing=0.05 if f <= 1766 else -0.08, pose="flat_palm" if f > 1766 else "relaxed")
 for f, t in ((1600, (8, 12, 26)), (1650, (14, 2, 26)), (1720, (2, -6, 14)), (1745, (-10, -4, 16)), (1770, (8, -6, 18)), (1795, (-6, -8, 12)), (1820, (10, -5, 20)), (1850, (-8, -6, 18)), (1880, (4, -8, 24)), (1920, (2, -8, 30)), (1968, (0, -6, 30))):
     head_to(SC_, f, t)
 face(SOL, 1600, brow=0.9, jaw=0.4); face(SOL, 1720, brow=-0.3, squint=0.7, jaw=0.1); face(SOL, 1860, brow=-0.8, squint=0.8); face(SOL, 1968, brow=-0.6, squint=0.6)
@@ -394,7 +397,8 @@ cut(SOL, 1969)     # the camera is up in the sky (B7): he is seated against the 
 def sit_hands(f, pos, yaw):
     fw = yaw_dir(yaw); lf = lat_of(yaw)
     for s_, sg in (("L", 1), ("R", -1)):
-        surface_hand(SC_, s_, f, Vector(pos) + lf * sg * 0.30 + fw * 0.06 + Vector((0, 0, 0.0)), fw * 0.3 + lf * sg * 0.2, pose="relaxed", normal=(0, 0, -1), skin=0.012)
+        fs(f); k_ = Wh(SOL, "lowerleg01." + s_)
+        surface_hand(SC_, s_, f, k_ + Vector((0, 0, 0.075)) + fw * 0.02, fw * 0.8 + Vector((0, 0, -0.5)), pose="relaxed", normal=(0, 0, -1), skin=0.012)
 for f in range(1970, 2320, 30):
     sit(f, S8, Y8 + 5 * math.sin(f / 60), lean=-14 + 2 * math.sin(f / 33))
     sit_hands(f, S8, Y8)
@@ -450,7 +454,7 @@ RIF_hand = rod_hand(HS_, SOL, "L", 2420, P_g, -lfg, REL["S_L_fore"], G_FORE, pol
 RIF0 = RIF_hand
 log("rifle at trunk", tuple(round(x, 3) for x in RIF0.translation), "trunk y", round(TY, 3), "butt z", round((RIF0 @ Vector((BUTT * 0.555, 0, 0))).z, 3))
 key_basis(RIFLE, 1, RIF0)
-owner_switch(RIFLE, 2420, SOL, "wrist.L", log=log)
+# the rifle follows his left hand from the grab (baked per frame at the end; the Child Of switch misplaced it)
 hang_hand(SC_, "R", 2420, bend=0.25)
 def carry(f, rig, ctrl, H, s, rel, grip_local, yaw, fwd=0.30, drop=0.36, side=0.12):
     """the rifle carried upright in front of the hip (forearm forward, thumb up, muzzle up)"""
@@ -518,12 +522,12 @@ hang_hand(SC_, "R", 3040, bend=0.15)
 stand(HC_, CC_, 3040, C9, Y10C, flex=4)
 stand(HC_, CC_, 3075, C9 + Vector((-0.06, 0, 0)), Y10C, flex=10)
 hang_hand(CC_, "R", 3045, bend=0.35, lift=0.10, swing=0.12); apply_pose(COM, "R", "open_alarm", 3058)
-fs(3075); Mr_ = RIFLE.matrix_world.copy(); P_c = Mr_ @ G_C1; shc = Wh(COM, "upperarm01.R")
+fs(3075); Mr_ = (W(SOL, "wrist.L") @ REL["S_L_fore"]); P_c = Mr_ @ G_C1; shc = Wh(COM, "upperarm01.R")
 rod_hand(HC_, COM, "R", 3075, P_c, -lfc * -1 * -1 if False else lat_of(Y10C), REL["C_R_up"], G_C1, pole=shc - lfc * 0.4 + Vector((0, 0, -0.4)))
-fs(3092); P_c = RIFLE.matrix_world @ G_C1
+fs(3092); P_c = (W(SOL, "wrist.L") @ REL["S_L_fore"]) @ G_C1
 rod_hand(HC_, COM, "R", 3092, P_c, lat_of(Y10C), REL["C_R_up"], G_C1, pole=shc - lfc * 0.4 + Vector((0, 0, -0.4)))
-fs(3092); log("handover gap mm", round(((W(COM, "wrist.R") @ REL["C_R_up"]) @ G_C1 - RIFLE.matrix_world @ G_C1).length * 1000, 1))
-owner_switch(RIFLE, 3093, COM, "wrist.R", log=log)
+fs(3092); log("handover gap mm", round(((W(COM, "wrist.R") @ REL["C_R_up"]) @ G_C1 - (W(SOL, "wrist.L") @ REL["S_L_fore"]) @ G_C1).length * 1000, 1))
+# from here the rifle follows the commander's right hand (baked)
 apply_pose(SOL, "L", "open_alarm", 3104)
 fs(3104); sh = Wh(SOL, "upperarm01.L")
 HS_.key_hand("L", 3104, W(SOL, "wrist.L").translation - fwS * 0.06, fwS, -lfS, pole=sh + lfS * 0.4 + Vector((0, 0, -0.4)))
@@ -595,9 +599,21 @@ for i in range(7):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=1, location=cb + Vector((random.uniform(-3, 3), random.uniform(-3, 3), random.uniform(-2, 2))))
     c = bpy.context.active_object; c.name = "CloudBank_%d" % i
     for v in c.data.vertices: v.co *= 1 + 0.35 * math.sin(v.co.x * 3 + i) * math.cos(v.co.y * 2)
-    c.scale = (7, 6, 4.5); c.data.materials.append(bpy.data.materials["M_Cloud"]); bpy.ops.object.shade_smooth()
+    c.scale = (12, 10, 7.5); c.data.materials.append(bpy.data.materials["M_Cloud"]); bpy.ops.object.shade_smooth()
     for cc in list(c.users_collection): cc.objects.unlink(c)
     bpy.data.collections["SKY"].objects.link(c)
+# sky clouds that the fighter or jet would graze are removed (geometry clipping through the aircraft)
+path_pts = []
+for f in range(1490, 2300, 4):
+    fs(f)
+    for o_ in (FTR, JET):
+        if (o_.hide_render is False) and o_.matrix_world.translation.z > 40: path_pts.append(o_.matrix_world.translation.copy())
+gone = 0
+for c in [o_ for o_ in bpy.data.objects if o_.name.startswith("Cloud_")]:
+    rad = max(c.scale) * 1.5 + 18
+    if any((c.location - q).length < rad for q in path_pts):
+        bpy.data.objects.remove(c); gone += 1
+log("clouds removed near aircraft path", gone)
 # the leaflet clock (seconds since frame 1)
 CLK = O["RainClock"]
 CLK.location.x = 0.0; CLK.keyframe_insert("location", index=0, frame=1)
@@ -617,6 +633,7 @@ for fc in iter_fcurves(O["Island"].animation_data.action):
     for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 for r in (SOL, COM):
     n = quat_continuity(r)
+BAKE += [(RIFLE, SOL, "wrist.L", REL["S_L_fore"], 2420, 3092), (RIFLE, COM, "wrist.R", REL["C_R_up"], 3093, END)]
 for obj, rig, bone, rel, f0, f1 in BAKE:
     obj.constraints.clear() if False else None
     for f in range(f0, f1 + 1):

@@ -197,7 +197,7 @@ M_SAND = noise_mat("M_Sand", (0.85, 0.70, 0.45), (0.95, 0.82, 0.55), scale=0.2, 
 M_SEA = mat("M_Sea", (0.0, 0.42, 0.55), rough=0.08); M_SEA.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.25
 M_BAMBOO = noise_mat("M_Bamboo", (0.55, 0.42, 0.16), (0.68, 0.55, 0.22), scale=30, rough=0.5, bump=0.15)
 M_THATCH = mat("M_Thatch", (0.55, 0.42, 0.18), rough=0.8)
-M_CLOUD = mat("M_Cloud", (1.0, 1.0, 1.0), rough=1.0, emit=((1.0, 1.0, 1.0), 0.9))
+M_CLOUD = mat("M_Cloud", (1.0, 1.0, 1.0), rough=1.0, emit=((1.0, 0.99, 0.97), 1.25))
 M_METAL = mat("M_RifleMetal", (0.08, 0.08, 0.09), rough=0.35, metal=0.8)
 
 # ================================================================== terrain: the clearing ground + the island + the sea
@@ -424,7 +424,7 @@ def half(src, name, sign):
     if edges:
         f = bmesh.ops.contextual_create(bm, geom=edges)
     bm.to_mesh(h.data); bm.free()
-    mw_ = mat("M_CocoFlesh", (0.97, 0.95, 0.88), rough=0.4); h.data.materials.append(mw_)
+    mw_ = mat("M_CocoFlesh", (0.86, 0.80, 0.64), rough=0.5); h.data.materials.append(mw_)
     for p in h.data.polygons:
         if abs(p.normal.z) > 0.95 and abs(p.center.z - cz) < 0.004: p.material_index = len(h.data.materials) - 1
     return h
