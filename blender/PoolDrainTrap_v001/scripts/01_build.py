@@ -132,7 +132,7 @@ bpy.ops.mesh.primitive_grid_add(x_subdivisions=360, y_subdivisions=36, size=1, l
 FLOOR = bpy.context.active_object; FLOOR.name = "PoolFloor"; FLOOR.scale = (X1 - X0, 2 * HW, 1)
 bpy.ops.object.transform_apply(scale=True)
 bm = bmesh.new(); bm.from_mesh(FLOOR.data)
-bmesh.ops.delete(bm, geom=[f for f in bm.faces if (f.calc_center_median() + FLOOR.location).to_2d().length < 0.20], context='FACES')
+bmesh.ops.delete(bm, geom=[f for f in bm.faces if min((v.co + FLOOR.location).to_2d().length for v in f.verts) < 0.18], context='FACES')   # no tile pokes into the opening
 bm.to_mesh(FLOOR.data); bm.free()
 FLOOR.data.materials.append(M_TILE_F); to_col(FLOOR, C_POOL)
 # round the hole: a collar ring between r 0.175 and r 0.23
@@ -140,7 +140,7 @@ bpy.ops.mesh.primitive_circle_add(vertices=48, radius=0.175, fill_type='NOTHING'
 ring_in = bpy.context.active_object
 bm = bmesh.new(); bm.from_mesh(ring_in.data)
 inner = list(bm.verts)
-outer = [bm.verts.new((v.co.x / 0.175 * 0.30, v.co.y / 0.175 * 0.30, 0.0)) for v in inner]
+outer = [bm.verts.new((v.co.x / 0.175 * 0.34, v.co.y / 0.175 * 0.34, 0.0)) for v in inner]
 for i in range(48):
     bm.faces.new((inner[i], inner[(i + 1) % 48], outer[(i + 1) % 48], outer[i]))
 bm.to_mesh(ring_in.data); bm.free(); ring_in.name = "DrainCollar"; ring_in.location.z = FZ + 0.001
@@ -434,7 +434,7 @@ for dx in (-3.7, 3.7):
 M_LOBBY = mat("M_Lobby", (0.45, 0.78, 0.80), rough=0.5, emit=((1, 1, 1), 0.05))
 for nm, sz, lc in (("LobbyFloor", (8, 6, 0.1), (HX, 10, -0.05)), ("LobbyBack", (8, 0.2, 3.4), (HX, 13, 1.7)), ("LobbyCeil", (8, 6, 0.2), (HX, 10, 3.0)),
                    ("LobbyWallW", (0.2, 6, 3.4), (HX - 4, 10, 1.7)), ("LobbyWallE", (0.2, 6, 3.4), (HX + 4, 10, 1.7))):
-    lo_ = box(nm, sz, lc, M_LOBBY if nm != "LobbyFloor" else mat("M_LobbyFloor", (0.80, 0.70, 0.55), rough=0.6, emit=((1, 1, 1), 0.1)), bevel=0); to_col(lo_, C_HOSP)
+    lo_ = box(nm, sz, lc, M_LOBBY if nm != "LobbyFloor" else mat("M_LobbyFloor", (0.92, 0.80, 0.72), rough=0.6, emit=((1, 0.95, 0.9), 0.6)), bevel=0); to_col(lo_, C_HOSP)
 bpy.ops.object.light_add(type='AREA', location=(HX, 10, 2.85)); la_ = bpy.context.active_object; la_.name = "LobbyLight"
 la_.data.energy = 1500; la_.data.size = 4; to_col(la_, C_HOSP)
 dfr = box("DoorFrame", (4.6, 0.2, 0.25), (HX, 5.95, 2.85), M_STEEL, bevel=0.01); to_col(dfr, C_HOSP)

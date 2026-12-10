@@ -35,8 +35,8 @@ SEGS = [
     (530,  lambda: P(0.25, -0.45, -1.32), lambda: face(BOY, 530), 22),
     (578,  lambda: P(0.20, -0.40, -1.28), lambda: face(BOY, 578), 24),
     (606,  lambda: P(0.62, -0.95, -1.06), lambda: face(BOY, 606), 22),
-    (645,  lambda: P(0.55, -0.92, -1.12), lambda: face(BOY, 645).lerp(grate_grab(645), 0.5), 22),
-    (690,  lambda: P(0.30, -1.10, -1.15), lambda: grate_grab(690).lerp(face(BOY, 690), 0.6), 20),
+    (645,  lambda: P(-0.15, -1.15, -1.05), lambda: face(BOY, 645), 22),
+    (690,  lambda: P(0.05, -1.20, -1.12), lambda: grate_grab(690).lerp(face(BOY, 690), 0.75), 20),
     (735,  lambda: P(0.20, -1.15, -1.05), lambda: grate_grab(735).lerp(face(BOY, 735), 0.6), 20),
     (762,  lambda: P(0.35, -0.95, -1.05), lambda: face(BOY, 762).lerp(P(0.45, 0.0, FZ), 0.3), 21),
     (812,  lambda: P(0.10, -0.60, -1.33), lambda: face(BOY, 812).lerp(HOLE, 0.2), 24),
@@ -81,8 +81,9 @@ SEGS = [
     (2333, lambda: P(HX + 1.5, -11.0, 1.2), lambda: P(HX, 6.0, 7.5), 20),
     (2412, lambda: P(HX + 0.8, -3.5, 1.3), lambda: P(HX, 6.0, 3.2), 22),
     (2450, lambda: P(HX + 0.4, 3.6, 1.40), lambda: fam(2450), 22),
-    (2530, lambda: P(HX + 0.2, 2.2, 1.36), lambda: fam(2530), 22),
-    (2600, lambda: P(HX + 0.1, 0.5, 1.32), lambda: fam(2600).lerp(face(BOY, 2600), 0.25), 22),
+    (2530, lambda: P(HX + 0.2, 1.6, 1.36), lambda: fam(2530), 22),
+    (2560, lambda: P(HX + 0.15, 1.3, 1.32), lambda: fam(2560), 24),
+    (2600, lambda: P(HX + 0.05, 1.95, 1.20), lambda: face(BOY, 2600).lerp(fam(2600), 0.15), 30),
   ],
 ]
 FLASH = [(2332, (1.0, 0.15, 0.10))]

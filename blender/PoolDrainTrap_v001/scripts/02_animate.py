@@ -352,8 +352,8 @@ burst(500, mouth(BOY, 500), count=8, spread=0.02, rise=0.5, life=0.8, size=0.006
 
 # ---------------------------------------------------------------- B4: the dive, the grate lifted (right hand), kick down to the hole
 b0, b1 = BEAT["B4"]
-DIVE = [(600, (-0.60, 0.10, -0.47), 70, 30, 0.0), (618, (-0.58, 0.10, -0.62), 110, 20, 0.0), (636, (-0.70, 0.08, -0.88), 125, 10, 0.0),
-        (656, (-0.86, 0.06, -1.10), 118, 0, 0.0), (676, (-0.92, 0.04, -1.20), 105, -5, 0.0)]
+DIVE = [(600, (-0.60, 0.10, -0.47), 70, 30, 0.0), (618, (-0.62, 0.10, -0.62), 108, 20, 0.0), (636, (-0.80, 0.08, -0.80), 112, 10, 0.0),
+        (656, (-0.98, 0.06, -0.95), 104, 0, 0.0)]     # the head stays above the floor (it dipped through at 646-681)
 for f, pos, flex, look, _ in DIVE:
     Rw = RW(90, flex)
     key_body(HB, f, pos, yaw=90, flex=flex, spine=(8, 0, 0), head=(look - 10, 0))
@@ -376,7 +376,7 @@ for f in (676, 684, 691, 698, 705, 712, 719, 726, 734):
     G = grate_grab(f); u = smoothstep((f - 676) / 58.0)
     flex = 105 - 45 * u
     Rw = RW(90, flex)
-    sh_t = G + Vector((-0.33, -0.15, -0.22 + 0.04 * u))        # the right shoulder stays within reach of the grab spot
+    sh_t = G + Vector((-0.33, -0.15, 0.20 - 0.40 * u))          # above the grab while the grate is low, below it as it rises        # the right shoulder stays within reach of the grab spot
     pos = sh_t - Rw @ SH_REL
     key_body(HB, f, pos, yaw=90, flex=flex, spine=(10, 0, 0), head=(-30, 0))
     for s, sg in (("L", 1), ("R", -1)):
@@ -385,7 +385,7 @@ for f in (676, 684, 691, 698, 705, 712, 719, 726, 734):
     Rg = GRATE.matrix_world.to_3x3().normalized()
     palm_on(HB, "R", f, G, Rg @ Vector((1, 0, 0)), normal=tuple(Rg @ Vector((0, 0, -1))), pose="wrap_grip",
             pole=G + Vector((-0.35, -0.45, 0.25)), skin=0.022)
-    hand_body(HB, "L", f, Rw, (0.22, -0.20, -0.05), (0.2, -1, 0), (0, 0, -1), pose="relaxed", pole_loc=(0.1, 0.4, -0.3))
+    hand_body(HB, "L", f, Rw, (0.24, 0.02, -0.05), (0.2, -1, 0), (0, 0, -1), pose="relaxed", pole_loc=(0.1, 0.4, -0.3))
     key_face(BOY, f, jaw=0.05, brow=-0.3, squint=0.4)
 burst(752, (0.62, 0.0, FZ + 0.02), count=60, spread=0.20, rise=0.15, life=1.4, size=0.010, delay=0.15, push=0.6, wobble=0.03)
 # kick down beside the hole, prone, head over the opening, peering in (f750-865)
@@ -407,17 +407,17 @@ for f in (750, 780, 810, 840, 865):
 
 # ---------------------------------------------------------------- B5: reaching in, the push-up, the leg sucked in, the struggle
 for f in (880, 910, 940):
-    pos = Vector((-0.86, -0.06, -1.14)); Rw = RW(90, 92)
+    pos = Vector((-0.74, -0.06, -1.12)); Rw = RW(90, 92)
     key_body(HB, f, pos, yaw=90, flex=92, spine=(8, 0, 0), head=(-28, 0))
     for s, sg in (("L", 1), ("R", -1)):
         k = math.sin(f / 8.0 + (0 if s == "L" else math.pi))
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.04, 0.06 * k, 0.08), pitch=-40, knee=(0, 0.6, 0))
     palm_on(HB, "L", f, (-0.36, 0.20, FZ), (1, 0.2, 0), pose="relaxed", pole=(-0.6, 0.55, FZ + 0.35))
-    hand_world(HB, "R", f, (-0.09, -0.03, FZ - 0.03 - 0.03 * math.sin(f / 9.0)), (0.35, 0.0, -1), (0, 1, 0), pose="relaxed", pole=(-0.6, -0.6, FZ + 0.4))
+    hand_world(HB, "R", f, (-0.11, -0.03, FZ + 0.01 - 0.02 * math.sin(f / 9.0)), (0.45, 0.0, -1), (0, 1, 0), pose="relaxed", pole=(-0.6, -0.6, FZ + 0.4))
     key_face(BOY, f, jaw=0.05, brow=0.6, squint=0.3)
 # arm out, both palms on the floor (f955-975), push up and swing the hips forward over the hole (975-1015)
 for f in (958, 975):
-    pos = Vector((-0.80, -0.04, -1.13)); Rw = RW(90, 88)
+    pos = Vector((-0.74, -0.05, -1.12)); Rw = RW(90, 88)
     key_body(HB, f, pos, yaw=90, flex=88, spine=(4, 0, 0), head=(-30, 0))
     for s, sg in (("L", 1), ("R", -1)):
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.04, 0.0, 0.08), pitch=-40, knee=(0, 0.6, 0))
@@ -673,7 +673,7 @@ for f in range(TP2, 2341, 2):
         lat = str_M(f).to_3x3() @ Vector((0, 1, 0))
         P = bar_pt(f, sg)
         palm_on(HM, s, f, P + Vector((0, 0, 0.02)), fwd * 0.5 + Vector((0, 0, -0.2)), normal=(0, 0, -1), pose="wrap_grip",
-                pole=P - fwd * 0.4 + lat * sg * 0.35 - Vector((0, 0, 0.3)), skin=0.020)
+                pole=P - fwd * 0.4 + lat * sg * 0.35 - Vector((0, 0, 0.3)), skin=0.010)
 key_face(MEDIC, TP2, brow=-0.4, jaw=0.1); key_face(MEDIC, 2340, brow=-0.4, jaw=0.1)
 # Dad runs alongside (no contact), on the stretcher's left, looking at his son
 dpath = lambda f: str_M(f) @ Vector((0.35, -0.85, 0))
@@ -752,6 +752,8 @@ for rig in (BOY, DAD, GUARD, MEDIC, MOM):
     for fc in id_fcurves(rig):
         for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'
 apply_cuts()
+# the kiosk logo never shows in the tragic beats (client rule): hidden from 1900 (the camera is underwater on the trio)
+vis(O["LogoKiosk"], 1, True); vis(O["LogoKiosk"], 1900, False)
 log("acting done")
 exec(open(HERE + "/02c_camera.py").read())
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
