@@ -1,0 +1,45 @@
+{
+ "beats": {
+  "b1": 19,
+  "b2": 469,
+  "b3": 844,
+  "b4": 1069,
+  "b5": 1594,
+  "b6": 2094,
+  "b7": 2269
+ },
+ "words": {
+  "sneeze_snap": 46,
+  "sneeze_end": 100,
+  "jolt": 149,
+  "ruptured": 269,
+  "trapped": 319,
+  "lost_move": 644,
+  "extreme_pain": 794,
+  "three": 894,
+  "separate": 919,
+  "times": 944,
+  "nothing": 994,
+  "two_years": 1169,
+  "in_bed": 1394,
+  "painkillers": 1444,
+  "halluc": 1514,
+  "cage": 1719,
+  "damaged": 1794,
+  "relieve": 1944,
+  "walking": 2219,
+  "sneeze_caused": 2394,
+  "terrified": 2494,
+  "powerful": 1494
+ },
+ "X": [
+  214,
+  469,
+  844,
+  1069,
+  1594,
+  2094
+ ],
+ "END": 2654,
+ "source": "blocking at 2.4 words/s from 0.3 s"
+}

@@ -1,0 +1,47 @@
+{
+ "spineCol": {
+  "uid": "bcd9eee09ce044ef98a69c315aa792e2",
+  "title": "The human spinal column",
+  "author": "3D",
+  "author_profile": "https://sketchfab.com/scratchi",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/bcd9eee09ce044ef98a69c315aa792e2",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "sofa": {
+  "uid": "03550a3529c24611a12aa158747374e0",
+  "title": "Sofa",
+  "author": "katjagricishina",
+  "author_profile": "https://sketchfab.com/katjagricishina",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/03550a3529c24611a12aa158747374e0",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "nightstand": {
+  "uid": "65bf302726be4dbdb31fc9394cd83746",
+  "title": "Modern Nightstand",
+  "author": "Bla\u017e Mraz",
+  "author_profile": "https://sketchfab.com/Mraz3D",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/65bf302726be4dbdb31fc9394cd83746",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "bench": {
+  "uid": "01a5b64427984632bb44242da3813bb1",
+  "title": "Classic Park Bench (Low Poly)",
+  "author": "Berk Gedik",
+  "author_profile": "https://sketchfab.com/berkgedik",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/01a5b64427984632bb44242da3813bb1",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "tree": {
+  "uid": "4b27adcf92f644bdabf8ecc6c5bef399",
+  "title": "Maple tree",
+  "author": "atrodler",
+  "author_profile": "https://sketchfab.com/atrodler",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/4b27adcf92f644bdabf8ecc6c5bef399",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ }
+}
