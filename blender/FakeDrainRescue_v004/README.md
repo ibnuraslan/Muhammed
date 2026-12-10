@@ -1,6 +1,8 @@
 # FakeDrainRescue v004 (B29): the animated-style rebuild
 
-**Status: AWAITING DIRECTOR REVIEW.** Nothing here has been sent to the client and no paid render has been submitted. The client never rendered v003.
+**Status: READY.** The director approved the picture from the full preview, accepted the hand-landing call, and signed off after the texture check (2026-12-10) on this exact file: md5 `664fac0f31d29050cb9b28a256dc3a7f`. No paid render has been submitted. The client never rendered v003.
+
+**Texture check: CLEAN.** The packager does no image de-duplication by name. f300, f1336 and f1600 were rendered at full resolution from this exact file, with 0 pink samples and no wrong textures by eye.
 
 She faked a child-in-the-drain emergency so the city would finally clear a storm drain choked with trash.
 v004 rebuilds v003 in the new look (`../STYLE_ANIMATED.md`: bright, clean CGI, not photoreal and not cartoon). It is one continuous camera, on the client's VO with its timing unchanged. `../FakeDrainRescue_v003/` is untouched.
