@@ -63,7 +63,7 @@ def wpos(rig, bone, tail=False):
 # 1: 8a/8b: in v003 her right arm reached 0.5 m out to the side, at shoulder height, under the man's knee (her
 #    fingertips came out through his trouser leg). Her right hand now lies flat beside her hip on the stretcher deck,
 #    just inside the bamboo pole (pole at y -70.58, her hip at -70.77, deck top z 0.072): palm down, fingers toward her
-#    feet, relaxed preset (hand_poses.place_hand + apply_pose). 8a and 8b both begin and end inside a camera whip.
+#    feet, flat_palm preset (hand_poses.place_hand + apply_pose). 8a and 8b both begin and end inside a camera whip.
 W = bpy.data.objects["Wife"]
 F0, F1 = 1379, 1501
 for fc in fcurves(W):        # her old right-hand keys inside 8a/8b (incl. the 8a/8b boundary keys) go first
@@ -74,9 +74,9 @@ for fc in fcurves(W):        # her old right-hand keys inside 8a/8b (incl. the 8
         fc.update()
 for f in list(range(F0, F1 + 1, 4)) + [F1]:
     sc.frame_set(f)
-    # palm 28 mm above the deck top (0.072 + 0.016 + 12 mm skin): the relaxed finger curl then ends on the deck
-    HP["place_hand"](W, "R", f, V((42.12, -70.645, 0.088)), V((0, 0, -1)), V((-1, 0, -0.04)))
-    HP["apply_pose"](W, "R", "relaxed", f)
+    # palm_point on the deck cloth top (z 0.075); place_hand keeps the palm 12 mm (skin) above it
+    HP["place_hand"](W, "R", f, V((42.12, -70.645, 0.075)), V((0, 0, -1)), V((-1, 0, -0.04)))
+    HP["apply_pose"](W, "R", "flat_palm", f)      # straight fingers: nothing curls down into the slats
 LOG.append("wife R hand flat beside her hip on the stretcher deck, 1379-1501")
 
 # 2: the man's walks, hands 3.5 cm further out
