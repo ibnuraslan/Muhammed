@@ -10,6 +10,7 @@ from mathutils import Vector, Matrix
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "finger_common.py")).read())
 a = sys.argv[sys.argv.index("--") + 1:]
 scan = json.load(open(a[0])); out = a[1]; PAD = int(a[2]) if len(a) > 2 else 10
+KEEP = "keep_contact" in a      # a hand touching a prop must stay touching it (>= 1 fingertip at 0-3 mm on that prop)
 CAP = 0.08          # never move a hand more than 8 cm; residual faults are re-staged instead
 T = 0.0015
 rigs = RIGS
@@ -21,15 +22,23 @@ def solve(res, lam=0.15):
     for i in range(3): A[i][i] += lam
     return A.inverted() @ bvec
 
-def ok_state(rn, side):
+def ok_state(rn, side, need=None):
     dg = bpy.context.evaluated_depsgraph_get(); res = measure(rn, side, dg, {})
     worst = min([v[0] for v in res.values()] or [1.0])
     bad = sum(1 for v in res.values() if v[0] < 0 or 0.003 < v[0] <= CONTACT)
+    if need and not any(v[2] == need and 0 <= v[0] <= 0.003 for v in res.values()): bad += 10
     return bad, worst
+def prop_target(rn, side):
+    dg = bpy.context.evaluated_depsgraph_get(); res = measure(rn, side, dg, {})
+    for v in sorted(res.values()):
+        o = bpy.data.objects[v[2]]; orr = owner_rig(o)
+        if orr is None: return v[2]
+    return None
 
 def search(rn, side, rig, pb, L0, R_arm):
     """smallest wrist offset (world) leaving no finger inside and none hovering (3-6 mm). Directions in the character frame."""
-    bad, worst = ok_state(rn, side)
+    need = prop_target(rn, side) if KEEP else None
+    bad, worst = ok_state(rn, side, need)
     if bad == 0: return Vector((0, 0, 0))
     M = rig.matrix_world.to_3x3()
     wr = rig.matrix_world @ rig.pose.bones["wrist." + side].head
@@ -38,14 +47,14 @@ def search(rn, side, rig, pb, L0, R_arm):
     out = out.normalized() if out.length > 1e-4 else (M @ Vector((1 if side == "L" else -1, 0, 0))).normalized()
     fwd = (M @ Vector((0, -1, 0))); fwd.z = 0; fwd.normalize()
     dn = Vector((0, 0, -1))
-    dirs = [out, (out + dn * 0.6).normalized(), (out + fwd * 0.7).normalized(), (out - fwd * 0.7).normalized(), fwd, -fwd, (fwd + dn).normalized(), dn]
+    dirs = [out, (out + dn * 0.6).normalized(), (out + fwd * 0.7).normalized(), (out - fwd * 0.7).normalized(), fwd, -fwd, (fwd + dn).normalized(), dn, -out, -dn]
     best = (bad, -worst, Vector((0, 0, 0)))
     R_rest = rig.data.bones["IK_hand." + side].matrix_local.to_3x3().inverted()
-    for mag in [0.005, 0.01, 0.015, 0.02, 0.03, 0.04, 0.05, 0.065, 0.08, 0.10]:
+    for mag in ([0.002, 0.004, 0.006, 0.009, 0.012, 0.016, 0.02] if need else [0.005, 0.01, 0.015, 0.02, 0.03, 0.04, 0.05, 0.065, 0.08, 0.10]):
         for d in dirs:
             dw = d * mag
             pb.location = L0 + R_rest @ (R_arm @ dw); bpy.context.view_layer.update()
-            b_, w_ = ok_state(rn, side)
+            b_, w_ = ok_state(rn, side, need)
             if b_ == 0:
                 pb.location = L0; bpy.context.view_layer.update(); return dw
             if (b_, -w_) < best[:2]: best = (b_, -w_, dw)
