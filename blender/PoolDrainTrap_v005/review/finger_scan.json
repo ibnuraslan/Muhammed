@@ -1,0 +1,32 @@
+{
+"step": 1,
+"checked": 30301,
+"hits": [],
+"worst": {
+"Boy|PoolFloor": [
+0.0011354684829711914,
+540,
+"finger3-3.R:tail"
+],
+"Boy|Grate": [
+0.0010180994868278503,
+481,
+"finger2-1.R:head"
+],
+"Boy|DrainCollar": [
+0.0011154413223266602,
+655,
+"finger3-3.R:tail"
+],
+"Boy|Stretcher": [
+0.013689755462110043,
+1698,
+"finger3-3.R:tail"
+],
+"Medic|Stretcher": [
+0.0013857882004231215,
+1699,
+"finger1-3.L:tail"
+]
+}
+}
