@@ -657,6 +657,7 @@ glb('S4_Plant', 'plant.glb', (X4 + 1.2, 0.9, 0.0), 1.0, 'z')
 glb('S4_DeskLamp', 'desklamp.glb', (X4 - 0.5, -0.62, DESK_Z), 0.45, 'z', rot=(0, 0, R_(-30)))
 light('S4_ScreenLight', 'AREA', (X4, -0.6, DESK_Z + 0.16), (X4, 0.05, 1.2), 22, (0.55, 0.72, 1.0), 0.3)
 light('S4_Key', 'AREA', (X4 - 1.0, -1.2, 1.8), (X4, 0.05, 1.1), 16, (1.0, 0.68, 0.45), 0.8)
+light('S4_FaceWarm', 'AREA', (X4 - 0.35, -0.75, 1.25), (X4, 0.05, 1.15), 10, (1.0, 0.62, 0.42), 0.5)
 light('S4_DeskLampL', 'POINT', (X4 - 0.45, -0.55, DESK_Z + 0.38), (X4, -0.5, DESK_Z), 18, (1.0, 0.7, 0.4), 0.05)
 light('S4_Rim', 'AREA', (X4 + 0.8, 0.9, 1.7), (X4, 0.05, 1.1), 70, (0.8, 0.5, 1.0), 0.6)
 light('S4_Fill', 'AREA', (X4 + 1.0, -1.0, 0.9), (X4, 0.05, 1.0), 4, (0.3, 0.5, 1.0), 1.0)
@@ -1004,14 +1005,14 @@ k2r = Rig(k2); k2r.key_rot('neck01', b8, [('Z', 0)]); k2r.key_rot('neck01', b8 +
 k3r = Rig(k3); k3r.key_rot('neck01', b8, [('Z', 0)]); k3r.key_rot('neck01', b8 + 70, [('Z', 15), ('Y', 10)])
 
 # --- bedroom: Mia19 reads, hearts and comment bubbles stream up from the screen, she smiles
-lids(g19, 1, 0.08); brow(g19, 1, 0); mouth(g19, 1, 0.15, 0)
+lids(g19, 1, -0.05); brow(g19, 1, 0); mouth(g19, 1, 0.15, 0)
 breathe(g19, b9 - 20, END, amp=1.0, period=170)
-head_turn(g19, b9, 0, 4, 0); head_turn(g19, b9 + 40, 0, 10, 0); head_turn(g19, b9 + 120, 0, 6, 0); head_turn(g19, b9 + 260, 4, -2, 3); head_turn(g19, END - 70, 2, -6, 2); head_turn(g19, END, 2, -7, 2)
+head_turn(g19, b9, 0, 2, 0); head_turn(g19, b9 + 40, 0, 5, 0); head_turn(g19, b9 + 120, 0, 3, 0); head_turn(g19, b9 + 260, 4, -2, 3); head_turn(g19, END - 70, 2, -6, 2); head_turn(g19, END, 2, -7, 2)
 brow_blink(g19, b9 + 140, up=6, hold=10, ramp=12)
 brow_blink(g19, b9 + 300, up=6, hold=10, ramp=12)
 lids(g19, b9 + 330, 0.1); lids(g19, END - 60, 0.05)
 mouth(g19, b9 + 160, 0.2, 0); mouth(g19, b9 + 230, 1.6, 2.0); mouth(g19, END, 1.6, 2.0)
-heartm = mat('HeartPink', (1.0, 0.15, 0.4), 0.3, emit=(1.0, 0.15, 0.4), estr=3, coat=0.6)
+heartm = mat('HeartPink', (1.0, 0.3, 0.5), 0.75, emit=(1.0, 0.35, 0.55), estr=0.6, sss=0.3)
 bubm = mat('Bubble', (0.95, 0.97, 1.0), 0.3, emit=(0.8, 0.9, 1.0), estr=1.2)
 linem = mat('BubbleLine', (0.35, 0.45, 0.65), 0.5)
 def heart_mesh(name):
@@ -1027,6 +1028,7 @@ def heart_mesh(name):
     bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join()
     h = bpy.context.active_object; h.name = name
     h.data.materials.clear(); h.data.materials.append(heartm)
+    rm = h.modifiers.new('rm', 'REMESH'); rm.mode = 'VOXEL'; rm.voxel_size = 0.05; rm.use_smooth_shade = True
     sm = h.modifiers.new('ss', 'SUBSURF'); sm.levels = 2; sm.render_levels = 3
     for pg in h.data.polygons: pg.use_smooth = True
     return h
