@@ -1,4 +1,4 @@
-# CantBlink_v001: farm render sheet (DRAFT — blocking timing, not yet synced to the client VO)
+# CantBlink_v001: farm render sheet (DRAFT: blocking timing, not yet synced to the client VO; .blend not delivered yet)
 
 | Item | Value |
 |---|---|
@@ -8,9 +8,9 @@
 | Frame rate | 60 fps |
 | Frame range | **1–2984** at blocking timing (2.4 words/s from 0.3 s); changes when retimed to the VO |
 | Camera | One camera (`Cam`); location changes only inside full-frame wipes (ceiling light → OR lamp, anatomy macro, iris push-ins) |
-| Motion blur | On, shutter 0.35 (quality bar) |
+| Motion blur | On, shutter 0.2 (quality bar) |
 | Colour | AgX, look "Punchy" |
 | Output | PNG sequence to `//render/CantBlink_####.png` |
 
 ## Logo frames
-DA KRAS FILMS on the back of the laptop lid and on the mug, beat 9 (≈ frames 2700–2984).
+DA KRAS FILMS on the back of the laptop lid (readable in full 2681–2846) and on the mug.

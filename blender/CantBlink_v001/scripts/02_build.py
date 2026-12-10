@@ -1024,6 +1024,23 @@ cl = obj('CatchLight', bpy.ops.mesh.primitive_plane_add, loc=(0, 0, 0), size=1, 
 cl.parent = cam; cl.location = (0.10, 0.12, 0.05); cl.scale = (0.05, 0.05, 1); cl.rotation_euler = (0, 0, 0)
 cl.visible_camera = False; cl.visible_diffuse = False; cl.visible_shadow = False; cl.visible_transmission = False; cl.visible_volume_scatter = False
 
+# drop any heart/bubble that would pass in front of her face from the camera
+from bpy_extras.object_utils import world_to_camera_view
+dropped = []
+for o in fx:
+    bad = False
+    for f in range(b9, END + 1, 4):
+        sc.frame_set(f)
+        if o.scale[0] < 0.005: continue
+        hp = world_to_camera_view(sc, cam, o.matrix_world.translation)
+        fp = world_to_camera_view(sc, cam, g19.matrix_world @ g19.pose.bones['head'].tail)
+        nk = world_to_camera_view(sc, cam, g19.matrix_world @ g19.pose.bones['neck01'].head)
+        if 0 < hp.z < fp.z + 0.1 and abs(hp.x - fp.x) < 0.17 and (nk.y - 0.05) < hp.y < (fp.y + 0.12):
+            bad = True; break
+    if bad:
+        dropped.append(o.name); o.hide_render = True; o.hide_viewport = True
+        for c in o.children: c.hide_render = True; c.hide_viewport = True
+print('HEARTS_DROPPED', dropped)
 # ================================================================= RENDER SETTINGS
 w = bpy.data.worlds.new('World'); sc.world = w; w.use_nodes = True
 bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = (0.35, 0.6, 0.85, 1); bg.inputs[1].default_value = 0.25
