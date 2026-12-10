@@ -10,10 +10,13 @@ from mathutils import Vector
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "finger_common.py")).read())
 a = sys.argv[sys.argv.index("--") + 1:]
 out = a[0]; step = int(a[1]) if len(a) > 1 else 2
-f0 = int(a[2]) if len(a) > 2 else sc.frame_start
-f1 = int(a[3]) if len(a) > 3 else sc.frame_end
+f0 = int(a[2]) if len(a) > 2 and a[2].isdigit() else sc.frame_start
+f1 = int(a[3]) if len(a) > 3 and a[3].isdigit() else sc.frame_end
+FR = None
+for x in a:
+    if x.startswith("frames="): FR = json.load(open(x[7:]))
 cam = sc.camera; recs = []; summary = {}
-for f in range(f0, f1 + 1, step):
+for f in (FR if FR is not None else range(f0, f1 + 1, step)):
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); cache = {}
     for rn, r in RIGS.items():
         if parked(r): continue

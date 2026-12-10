@@ -33,7 +33,7 @@ for (rn, side, k), frames in sorted(groups.items()):
         if f - pv > 3 * step: ranges.append((s0, pv)); s0 = f
         pv = f
     ranges.append((s0, pv))
-    rig = RIGS[rn]; bones = [f"finger{k}-2.{side}", f"finger{k}-3.{side}"]
+    rig = RIGS[rn]; bones = [f"finger{k}-1.{side}", f"finger{k}-2.{side}", f"finger{k}-3.{side}"]; W = [0.5, 1.0, 1.0]
     pbs = [rig.pose.bones[b] for b in bones]
     fmap = {}
     for fc in fcs(rig):
@@ -51,8 +51,7 @@ for (rn, side, k), frames in sorted(groups.items()):
             if LO <= sd0 <= HI or sd0 > CLEAR: sol[f] = 0.0; continue
             fallback = None
             for ang in ANG:
-                q = Quaternion((1, 0, 0), math.radians(ang))
-                for pb, b0 in zip(pbs, base[f]): pb.rotation_quaternion = b0 @ q
+                for pb, b0, w in zip(pbs, base[f], W): pb.rotation_quaternion = b0 @ Quaternion((1, 0, 0), math.radians(ang * w))
                 bpy.context.view_layer.update()
                 sd = tip_sd(rn, side, k)
                 if LO <= sd <= HI: best = ang; break
@@ -66,9 +65,8 @@ for (rn, side, k), frames in sorted(groups.items()):
             if f in med: ang = med[f]
             elif f < ks[0]: ang = med[ks[0]] * (1 - (ks[0] - f) / (RAMP + 1))
             else: ang = med[ks[-1]] * (1 - (f - ks[-1]) / (RAMP + 1))
-            q = Quaternion((1, 0, 0), math.radians(ang))
-            for b, b0 in zip(bones, base[f]):
-                v = b0 @ q
+            for b, b0, w in zip(bones, base[f], W):
+                v = b0 @ Quaternion((1, 0, 0), math.radians(ang * w))
                 for i in range(4):
                     fc = fmap.get((b, i))
                     if fc is None: continue
