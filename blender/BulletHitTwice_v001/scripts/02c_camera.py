@@ -25,8 +25,8 @@ def chase2(f, back=0.16, lat=0.08, up=0.03):
 BDIR = (HEAD2 - EXIT); BDIR.z = 0; BDIR.normalize(); BSIDE = Vector((-BDIR.y, BDIR.x, 0))
 SEG = [
     # b1: bullet time, orbit round his head from front-right to his right side, the bullet beside the temple
-    (1, lambda: orbit(28, r=0.30), lambda: bp(1).lerp(hd(1), 0.40), 32),
-    (60, lambda: orbit(46, r=0.29), lambda: bp(60).lerp(hd(60), 0.35), 32),
+    (1, lambda: orbit(34, r=0.36), lambda: bp(1).lerp(hd(1), 0.36), 30),
+    (60, lambda: orbit(50, r=0.34), lambda: bp(60).lerp(hd(60), 0.45), 30),
     (E["GRAZE"], lambda: orbit(70, r=0.28), lambda: bp(E["GRAZE"]).lerp(hd(E["GRAZE"]), 0.25), 32),
     (160, lambda: orbit(86, r=0.28), lambda: bp(160), 34),
     (194, lambda: chase(194, back=0.18, lat=0.12), lambda: bp(194) + LINE * 0.03, 30),
