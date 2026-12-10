@@ -117,7 +117,7 @@ M_SAND = texmat("Sand", ph_tex("coast_sand_01", "diff"), ph_tex("coast_sand_01",
 # wet sand: darker + glossier below z 0.18 (the wash line)
 nt = M_SAND.node_tree; p = nt.nodes["Principled BSDF"]
 geo = nt.nodes.new("ShaderNodeNewGeometry"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Position"], sp.inputs[0])
-wet = nt.nodes.new("ShaderNodeMapRange"); wet.inputs["From Min"].default_value = 0.22; wet.inputs["From Max"].default_value = 0.05
+wet = nt.nodes.new("ShaderNodeMapRange"); wet.inputs["From Min"].default_value = 0.06; wet.inputs["From Max"].default_value = -0.08
 nt.links.new(sp.outputs["Z"], wet.inputs["Value"])
 dry_ = nt.nodes.new("ShaderNodeMapRange"); dry_.inputs["From Min"].default_value = -0.05; dry_.inputs["From Max"].default_value = -0.3
 dry_.inputs["To Min"].default_value = 1.0; dry_.inputs["To Max"].default_value = 0.0; nt.links.new(sp.outputs["Z"], dry_.inputs["Value"])
@@ -125,7 +125,7 @@ wetm = nt.nodes.new("ShaderNodeMath"); wetm.operation = 'MULTIPLY'; nt.links.new
 dk = nt.nodes.new("ShaderNodeMix"); dk.data_type = 'RGBA'; dk.blend_type = 'MULTIPLY'; dk.inputs["B"].default_value = (0.62, 0.55, 0.45, 1)
 mu = [n for n in nt.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY' and n != dk][0]
 nt.links.new(mu.outputs["Result"], dk.inputs["A"]); nt.links.new(wetm.outputs[0], dk.inputs["Factor"]); nt.links.new(dk.outputs["Result"], p.inputs["Base Color"])
-rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = 0.75; rr.inputs["To Max"].default_value = 0.35
+rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = 0.78; rr.inputs["To Max"].default_value = 0.55
 nt.links.new(wetm.outputs[0], rr.inputs["Value"]); nt.links.new(rr.outputs[0], p.inputs["Roughness"])
 cv = nt.nodes.new("ShaderNodeTexVoronoi"); cv.voronoi_dimensions = '4D'; cv.feature = 'DISTANCE_TO_EDGE'; cv.inputs["Scale"].default_value = 0.9
 cv.name = "CAUSTIC"; tcs = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tcs.outputs["Object"], cv.inputs["Vector"])
@@ -182,7 +182,7 @@ nt.links.new(fcol.outputs["Result"], p.inputs["Base Color"])
 rip = nt.nodes.new("ShaderNodeTexNoise"); rip.noise_dimensions = '4D'; rip.inputs["Scale"].default_value = 3.5; rip.inputs["Detail"].default_value = 8
 nt.links.new(tc.outputs["Object"], rip.inputs["Vector"])
 rip.inputs["W"].default_value = 0.0; rip.inputs["W"].keyframe_insert("default_value", frame=1); rip.inputs["W"].default_value = END / 60.0 * 0.6; rip.inputs["W"].keyframe_insert("default_value", frame=END)
-rbp = nt.nodes.new("ShaderNodeBump"); rbp.inputs["Strength"].default_value = 0.35; rbp.inputs["Distance"].default_value = 0.05
+rbp = nt.nodes.new("ShaderNodeBump"); rbp.inputs["Strength"].default_value = 0.6; rbp.inputs["Distance"].default_value = 0.08
 nt.links.new(rip.outputs["Fac"], rbp.inputs["Height"]); nt.links.new(rbp.outputs["Normal"], p.inputs["Normal"])
 rmix = nt.nodes.new("ShaderNodeMapRange"); rmix.inputs["To Min"].default_value = 0.06; rmix.inputs["To Max"].default_value = 0.6
 nt.links.new(fsum.outputs[0], rmix.inputs["Value"]); nt.links.new(rmix.outputs[0], p.inputs["Roughness"])
@@ -198,6 +198,27 @@ out = nt.nodes["Material Output"]; nt.links.new(p.outputs["BSDF"], mxs.inputs[1]
 nt.links.new(mxs.outputs[0], out.inputs["Surface"])
 SEA.data.materials.append(M_SEA); to_col(SEA, C_SET)
 SEA.visible_shadow = False
+SEA.location.z = -0.12
+# calm the waves toward the shore so the water never climbs onto the sand the characters stand on
+sg = bpy.data.node_groups.new("ShoreCalm", 'GeometryNodeTree')
+sg.interface.new_socket("Geometry", in_out='INPUT', socket_type='NodeSocketGeometry')
+sg.interface.new_socket("Geometry", in_out='OUTPUT', socket_type='NodeSocketGeometry')
+N_ = sg.nodes; L_ = sg.links
+gi_ = N_.new("NodeGroupInput"); go_ = N_.new("NodeGroupOutput"); ps_ = N_.new("GeometryNodeInputPosition")
+se_ = N_.new("ShaderNodeSeparateXYZ"); L_.new(ps_.outputs[0], se_.inputs[0])
+wy = N_.new("ShaderNodeMath"); wy.operation = 'ADD'; wy.inputs[1].default_value = -112.0; L_.new(se_.outputs["Y"], wy.inputs[0])
+kk = N_.new("ShaderNodeMapRange"); kk.inputs["From Min"].default_value = -1.5; kk.inputs["From Max"].default_value = -7.0
+kk.inputs["To Min"].default_value = 0.1; kk.inputs["To Max"].default_value = 1.0; L_.new(wy.outputs[0], kk.inputs["Value"])
+km = N_.new("ShaderNodeMath"); km.operation = 'SUBTRACT'; L_.new(kk.outputs[0], km.inputs[0]); km.inputs[1].default_value = 1.0
+oz = N_.new("ShaderNodeMath"); oz.operation = 'MULTIPLY'; L_.new(se_.outputs["Z"], oz.inputs[0]); L_.new(km.outputs[0], oz.inputs[1])
+nz_ = N_.new("ShaderNodeMath"); nz_.operation = 'ADD'; L_.new(se_.outputs["Z"], nz_.inputs[0]); L_.new(oz.outputs[0], nz_.inputs[1])
+lim = N_.new("ShaderNodeMath"); lim.operation = 'MULTIPLY_ADD'; L_.new(wy.outputs[0], lim.inputs[0]); lim.inputs[1].default_value = 0.13; lim.inputs[2].default_value = 0.12 - 0.04
+cl_ = N_.new("ShaderNodeMath"); cl_.operation = 'MINIMUM'; L_.new(nz_.outputs[0], cl_.inputs[0]); L_.new(lim.outputs[0], cl_.inputs[1])
+dz_ = N_.new("ShaderNodeMath"); dz_.operation = 'SUBTRACT'; L_.new(cl_.outputs[0], dz_.inputs[0]); L_.new(se_.outputs["Z"], dz_.inputs[1])
+cz_ = N_.new("ShaderNodeCombineXYZ"); L_.new(dz_.outputs[0], cz_.inputs["Z"])
+sp_ = N_.new("GeometryNodeSetPosition"); L_.new(gi_.outputs[0], sp_.inputs["Geometry"]); L_.new(cz_.outputs[0], sp_.inputs["Offset"])
+L_.new(sp_.outputs[0], go_.inputs[0])
+SEA.modifiers.new("ShoreCalm", 'NODES').node_group = sg
 
 # ================================================================== underwater dome (camera only), light shafts, rocks
 bpy.ops.mesh.primitive_cylinder_add(radius=150, depth=60, location=(0, -60, -30.06), vertices=64)

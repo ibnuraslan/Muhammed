@@ -394,7 +394,7 @@ fs(F3 + 141); M0 = SARD.matrix_world.copy()
 key_world_while_owned(SARD, F3 + 152, M0 @ Matrix.Scale(0.55, 4))
 vis(SARD, F3 + 153, False)
 m_hang(F3 + 150, s="L", bend=0.25); m_hang(F3 + 200, s="LR", bend=0.15)
-look_at(MC, F3 + 60, cool_c); look_at(MC, F3 + 110, P2 + Vector((0, 0, 0.6))); look_at(MC, F3 + 200, P2 + Vector((0, 0, 0.5)))
+look_at(MC, F3 + 60, cool_c); look_at(MC, F3 + 110, P2 + Vector((0, 0, 0.6))); look_at(MC, F3 + 200, P2 + Vector((0.4, -1.2, 0.9)), limit=(60, 10)); look_at(MC, F3 + 250, P2 + Vector((0.3, -1.4, 0.8)), limit=(60, 10))
 m_face(F3 + 100, smile=0.3, brow=0.3); m_face(F3 + 150, smile=0.9, brow=0.5); m_face(F3 + 260, smile=0.7)
 blinks(MAN, [F3 + 30, F3 + 175, F3 + 280])
 
@@ -432,7 +432,7 @@ for f in (F4 + 290, F4 + 298):
     m_stand(f, MEND, -25.0, flex=24)
 for f in (F4 + 262, F4 + 272, F4 + 282, F4 + 290, F4 + 298):
     m_hang(f, bend=0.3 if f >= F4 + 290 else 0.12)
-look_at(MC, F4 + 282, Vector((M4.x + 0.9, M4.y + 1.6, 0.6))); look_at(MC, F4 + 298, Vector((M4.x + 1.0, M4.y + 1.9, 0.5)))
+look_at(MC, F4 + 282, Vector((M4.x + 0.9, M4.y + 1.6, 0.6)), limit=(70, 16)); look_at(MC, F4 + 298, Vector((M4.x + 1.0, M4.y + 1.9, 0.5)), limit=(70, 14))
 m_face(F4 + 262, smile=0.4, brow=0.6); m_face(F4 + 282, smile=1.0, brow=0.8, jaw=0.35); m_face(F4 + 296, smile=1.0, jaw=0.5, squint=0.4)
 blinks(MAN, [F4 + 60, F4 + 200])
 # penguin: looks to the sea, turns (F4+150..175) and waddles after him to stop 0.6 m short
