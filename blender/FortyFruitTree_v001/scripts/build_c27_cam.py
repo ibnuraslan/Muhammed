@@ -117,8 +117,8 @@ def ck(f, loc, tgt, lens=35, fs=8.0): CAMK.append((int(f), Vector(loc), Vector(t
 FACE1 = Vector((MAN_POS.x, MAN_POS.y + 0.1, 1.6))
 ck(1, GP + GN * 0.10 + GT * 0.10 + GS * 0.03, GP - GS * 0.03 + GN * 0.01, 32, 11)
 ck(F(1.3), GP + GN * 0.085 + GT * 0.06 + GS * 0.02, NOTCHC - GS * 0.012, 38, 11)
-ck(F(2.6), GP + GN * 0.07 - GT * 0.035 + GS * 0.03, NOTCHC, 42, 12)
-ck(F(4.2), GP + GN * 0.055 + GT * 0.03 + GS * 0.06, NOTCHC, 40, 12)
+ck(F(2.6), GP + GN * 0.075 + GT * 0.03 + GS * 0.02, NOTCHC, 42, 12)
+ck(F(4.2), GP + GN * 0.05 + GT * 0.06 + GS * 0.06, NOTCHC, 40, 12)
 # B2: rise to his right side: the fingers seat the bud chip, his face above, looking down at it
 ck(fb("B2", 0.0), GP + GN * 0.10 + GT * 0.05 - GS * 0.02, NOTCHC, 40, 11)
 ck(fb("B2", 0.5), GP + GT * 0.17 + GN * 0.07 - GS * 0.04, NOTCHC + GS * 0.01, 34, 9)

@@ -73,12 +73,6 @@ for f, Mk in KN_KEYS:
     key_obj_matrix(KNIFE, f, Mk)
     pb = RIG.pose.bones["IK_hand.R"]; R.key_world("IK_hand.R", f, Mk @ OFF_R)
 
-POLE_R = Vector((MAN_POS.x + 0.6, MAN_POS.y + 0.05, 0.55))
-pbp = RIG.pose.bones["Pole_elbow.R"]
-pbp.location = RIG.data.bones["Pole_elbow.R"].matrix_local.to_3x3().inverted() @ (POLE_R - RIG.data.bones["Pole_elbow.R"].head_local)
-pbp.keyframe_insert("location", frame=1); pbp.keyframe_insert("location", frame=F(3.4))
-sc.frame_set(1)
-print("FOREARM clearance", min(_dist_to(S1, RIG.pose.bones[b].head.lerp(RIG.pose.bones[b].tail, u)) for b in ("lowerarm01.R", "lowerarm02.R") for u in (0, 0.5, 1)))
 # chip: rides on the blade, springs off the lip and tumbles to the ground
 CH0 = CHIP.matrix_world.copy()
 key_obj_matrix(CHIP, 1, CH0); key_obj_matrix(CHIP, S_END - 10, CH0)
