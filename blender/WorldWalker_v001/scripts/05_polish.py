@@ -30,7 +30,8 @@ for f in range(1, END + 1, 4):
 for o in (SUN, RIM): set_interp(o, 'LINEAR')
 # night-ish dip of the sky during the time-lapse (stays readable)
 sky = sc.world.node_tree.nodes["SkyBG"]
-for f, s_ in ((0, 1.0), (TL0, 1.0), (TL0 + 50, 0.45), (TL0 + 100, 1.0), (TL0 + 150, 0.45), (TL1, 1.0)):
+TLL_ = TL1 - TL0   # r3: keys as fractions so they stay inside the (shorter) time-lapse
+for f, s_ in ((0, 1.0), (TL0, 1.0), (TL0 + int(0.25 * TLL_), 0.45), (TL0 + int(0.5 * TLL_), 1.0), (TL0 + int(0.75 * TLL_), 0.45), (TL1, 1.0)):
     sky.inputs["Strength"].default_value = s_; sky.inputs["Strength"].keyframe_insert("default_value", frame=f)
 # ---- DOF: focus on the look-at target every frame; shallow on macros, moderate elsewhere
 cd = CAM.data; cd.dof.use_dof = True
