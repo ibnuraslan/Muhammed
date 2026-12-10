@@ -87,7 +87,7 @@ for f in range(1, B[1] + 80, 2):
 CAB = O["Cable"]; pts = CAB.data.splines[0].points
 pts[1].co = (CT.x, CT.y, CT.z, 1)
 for f in list(range(1, B[1] + 80, 2)) + [DET]:
-    z_ = bomb_z(min(f, B[1] + 79)) + 2.45
+    z_ = bomb_z(min(f, B[1] + 79)) + 1.86
     pts[0].co = (CT.x, CT.y, z_, 1); pts[0].keyframe_insert("co", frame=f)
 pts[1].keyframe_insert("co", frame=1)
 # bubbles stream up from the falling caisson (each released at a time, rising and wobbling; above the surface they are hidden)
@@ -223,16 +223,16 @@ node_val(M_W, "SLICK_A", [(1, 0.0), (DET, 0.0), (DET + 3, 0.9), (DET + 70, 0.5),
 node_val(M_W, "FOAM_R", [(1, 0.0), (DET + 30, 0.0), (DET + 160, 160.0), (B[5], 420.0), (B[6], 560.0), (B[7], 300.0), (B[8] - 40, 40.0), (B[8] + 40, 0.0)])
 FL = O["FX_FlashCore"]
 key_series(FL, "scale", [(1, Vector((0.001,) * 3)), (DET - 1, Vector((0.001,) * 3)), (DET + 2, Vector((6.0,) * 3)), (DET + 18, Vector((18.0,) * 3)), (DET + 40, Vector((0.001,) * 3))])
-DOME_K = [(1, (0.001, 0.001)), (DET + 6, (0.001, 0.001)), (DET + 40, (45.0, 22.0)), (B[4] + 120, (95.0, 62.0)), (LSMW + 20, (125.0, 95.0)),
-          (PULV, (150.0, 70.0)), (PULV + 60, (170.0, 30.0)), (PULV + 140, (175.0, 0.0))]
+DOME_K = [(1, (0.001, 0.001)), (DET + 6, (0.001, 0.001)), (DET + 30, (55.0, 30.0)), (DET + 62, (105.0, 52.0)), (DET + 110, (140.0, 34.0)),
+          (DET + 170, (165.0, 12.0)), (DET + 240, (175.0, 0.0))]
 for f, (r_, h_) in DOME_K:
     O["FX_Dome"].scale = (r_, r_, h_); O["FX_Dome"].keyframe_insert("scale", frame=f)
 dome = O["FX_DomeMesh"]
-vis(dome, 1, False); vis(dome, DET + 6, True); vis(dome, PULV + 140, False)
+vis(dome, 1, False); vis(dome, DET + 6, True); vis(dome, DET + 240, False)
 vis(FL, 1, False); vis(FL, DET - 1, True); vis(FL, DET + 40, False)
 
 # ================================================================== B5: the column, LSM-60 lifted and torn apart
-COLK = [(1, (0.001, 0.001)), (LSMW - 12, (0.001, 0.001)), (LSMW + 30, (30.0, 230.0)), (LSMW + 80, (70.0, 480.0)), (PULV, (125.0, 760.0)), (B[5], (130.0, 980.0)),
+COLK = [(1, (0.001, 0.001)), (DET + 50, (0.001, 0.001)), (DET + 90, (38.0, 120.0)), (B[4] + 60, (50.0, 185.0)), (LSMW, (62.0, 250.0)), (LSMW + 80, (85.0, 480.0)), (PULV, (125.0, 760.0)), (B[5], (130.0, 980.0)),
         (B[6], (140.0, 1150.0)), (B[7], (150.0, 1250.0)), (END, (160.0, 1300.0))]
 for f, (r_, h_) in COLK:
     O["FX_Column"].scale = (r_, r_, h_); O["FX_Column"].keyframe_insert("scale", frame=f)
@@ -256,7 +256,7 @@ for f, v in RINGK:
     O["FX_Ring"].location = v; O["FX_Ring"].keyframe_insert("location", frame=f)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], 1, False)
-vis(O["FX_ColumnCloud"], LSMW - 12, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[6] - 30, False)       # the surge is the continuous mist ring only (no ball puffs)
+vis(O["FX_ColumnCloud"], DET + 50, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[6] - 30, False)       # the surge is the continuous mist ring only (no ball puffs)
 vis(O["FX_SurgeBody"], 1, False); vis(O["FX_SurgeBody"], B[6] - 30, True); vis(O["FX_SurgeBody"], B[7] + 62, False)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], B[7] + 194, False)        # fully dissipated (every puff has shrunk to nothing) before it is hidden
@@ -270,7 +270,10 @@ for mn in ("M_Spray", "M_CapCloud", "M_Surge"):
 LSM = O["LSM60"]
 def dome_h(f):
     ks = [(k[0], k[1][1]) for k in DOME_K]; return pchip(ks)(f)
-LSMK = [(1, 0.0, 0, 0), (DET + 6, 0.0, 0, 0)] + [(f, max(0.0, dome_h(f) + 1.5), 10 * (f - DET) / (LSMW - DET), -16 * (f - DET) / (LSMW - DET)) for f in range(DET + 12, LSMW + 1, 6)]
+def col_h(f):
+    ks = [(k[0], k[1][1]) for k in COLK]; return pchip(ks)(f)
+def lsm_h(f): return max(dome_h(f), col_h(f) + 12.0 if col_h(f) > 2 else 0.0) + 1.5        # riding the dome, then on top of the column
+LSMK = [(1, 0.0, 0, 0), (DET + 6, 0.0, 0, 0)] + [(f, max(0.0, lsm_h(f)), 10 * (f - DET) / (LSMW - DET), -16 * (f - DET) / (LSMW - DET)) for f in range(DET + 12, LSMW + 1, 6)]
 for f, z_, rx, ry in LSMK:
     LSM.location = (0, 0, z_); LSM.rotation_euler = (R_(rx), R_(ry), 0)
     LSM.keyframe_insert("location", frame=f); LSM.keyframe_insert("rotation_euler", frame=f)
@@ -381,8 +384,8 @@ so = FRAG.modifiers.new("t", 'SOLIDIFY'); so.thickness = 0.06
 cu = bpy.data.curves.new("FragNum", 'FONT'); cu.body = "60"; cu.size = 3.0; cu.extrude = 0.02; cu.align_x = 'CENTER'
 FN = bpy.data.objects.new("LSM_FragmentNum", cu); bpy.data.collections["FX"].objects.link(FN); cu.materials.append(bpy.data.materials["M_HullNumber"])
 FN.parent = FRAG; FN.location = (0.6, -1.0, 0.35)
-for f, z_, rx in ((1, 0.1, 0.0), (B[8] + 40, 0.1, 3.0), (ERASE - 40, 0.0, 8.0), (ERASE, -1.2, 25.0), (ERASE + 40, -4.0, 40.0)):
-    FRAG.location = (38.0, -22.0, z_); FRAG.rotation_euler = (R_(rx), R_(4), R_(20))
+for f, z_, rx in ((1, 0.15, 0.0), (B[8] + 40, 0.15, 3.0), (ERASE - 40, 0.05, 8.0), (ERASE, -1.6, 25.0), (ERASE + 40, -5.0, 40.0)):
+    FRAG.location = (24.0, -14.0, z_); FRAG.rotation_euler = (R_(rx), R_(4), R_(20))
     FRAG.keyframe_insert("location", frame=f); FRAG.keyframe_insert("rotation_euler", frame=f)
 vis(FRAG, 1, False); vis(FRAG, B[7] + 100, True); vis(FRAG, ERASE + 40, False)
 vis(FN, 1, False); vis(FN, B[7] + 100, True); vis(FN, ERASE + 40, False)

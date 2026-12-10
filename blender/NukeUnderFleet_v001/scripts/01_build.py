@@ -196,7 +196,7 @@ def gn_water():
     rip = M('MULTIPLY', M('MULTIPLY', env2, M('SINE', M('MULTIPLY', d2, 0.3))), sL.outputs["Y"])
     # under the dome base the water rises with the dome (keeps the dome seated, no gap)
     dr = M('MAXIMUM', dS.outputs["X"], 0.001)
-    under = M('MULTIPLY', M('MAXIMUM', M('SUBTRACT', 1.0, M('DIVIDE', r, M('MULTIPLY', dr, 1.25))), 0.0), M('MULTIPLY', dS.outputs["Z"], 0.25))
+    under = M('MULTIPLY', M('MAXIMUM', M('SUBTRACT', 1.0, M('DIVIDE', r, M('MULTIPLY', dr, 1.25))), 0.0), M('MULTIPLY', dS.outputs["Z"], 0.0))
     zt = M('ADD', M('ADD', M('ADD', z, ring), rip), under)
     off = N.new("ShaderNodeCombineXYZ"); L.new(zt, off.inputs["Z"])
     sp = N.new("GeometryNodeSetPosition"); L.new(gi.outputs[0], sp.inputs["Geometry"]); L.new(off.outputs[0], sp.inputs["Offset"])
@@ -211,7 +211,7 @@ def water_mat():
     m = bpy.data.materials.new("M_Water"); m.use_nodes = True
     nt, out = nodes_clear(m); N, L = nt.nodes, nt.links
     p = N.new("ShaderNodeBsdfPrincipled")
-    p.inputs["Roughness"].default_value = 0.13; p.inputs["IOR"].default_value = 1.33
+    p.inputs["Roughness"].default_value = 0.2; p.inputs["IOR"].default_value = 1.33
     p.inputs["Coat Weight"].default_value = 0.0
     tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
     vl = N.new("ShaderNodeVectorMath"); vl.operation = 'LENGTH'
@@ -232,7 +232,7 @@ def water_mat():
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.35; nz.inputs["Detail"].default_value = 6.0
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.22; bp.inputs["Distance"].default_value = 0.4
     L.new(tc.outputs["Object"], nz.inputs["Vector"]); L.new(nz.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs[0], p.inputs["Normal"])
-    p.inputs["Specular IOR Level"].default_value = 0.5
+    p.inputs["Specular IOR Level"].default_value = 0.22
     # the shock "slick": a dark ring racing out at detonation (radius keyed on node SLICK_R, strength on SLICK_A)
     sr = N.new("ShaderNodeValue"); sr.name = "SLICK_R"; sr.outputs[0].default_value = 0.0
     sa = N.new("ShaderNodeValue"); sa.name = "SLICK_A"; sa.outputs[0].default_value = 0.0
@@ -557,7 +557,7 @@ DAVP.location = (0, 1.3, -2.1)
 CABLE_TOP = Vector((1.5, -7.5, DECK_Z + 4.0))
 
 # ================================================================== THE BOMB (watertight caisson) + cable
-M_BOMB = mat("M_Caisson", (0.16, 0.22, 0.14), rough=0.4, metal=0.55); add_fog(M_BOMB)
+M_BOMB = mat("M_Caisson", (0.22, 0.25, 0.20), rough=0.38, metal=0.6); add_fog(M_BOMB)
 M_BAND = mat("M_CaissonBand", (0.95, 0.70, 0.04), rough=0.35, metal=0.2); add_fog(M_BAND)
 M_STEEL = mat("M_Steel", (0.45, 0.46, 0.48), rough=0.3, metal=0.9); add_fog(M_STEEL)
 BOMB = empty("Bomb", (CABLE_TOP.x, CABLE_TOP.y, -27.0), C_PROP, 'SPHERE', 1.0)
@@ -572,16 +572,25 @@ def lathe(name, prof, m, seg=48, parent=None):
     o = mesh_obj(name, bm, C_PROP, m, smooth=True)
     if parent: o.parent = parent
     return o
-prof = [(0.0, -2.2)] + [(1.05 * math.sin(R_(a_)), -1.45 - 0.75 * math.cos(R_(a_))) for a_ in range(10, 90, 10)] + \
-       [(1.05, -1.45), (1.05, 1.45)] + [(1.05 * math.sin(R_(a_)), 1.45 + 0.75 * math.cos(R_(a_))) for a_ in range(80, 0, -10)] + [(0.0, 2.2)]
-CAIS = lathe("Caisson", prof, M_BOMB, parent=BOMB)
-for z_ in (-1.2, -0.4, 0.4, 1.2):
-    ring = lathe("CaissonRib", [(1.04, z_ - 0.09), (1.12, z_ - 0.07), (1.12, z_ + 0.07), (1.04, z_ + 0.09)], M_STEEL, parent=BOMB)
-for z_ in (-0.8, 0.8):
-    lathe("CaissonBand", [(1.052, z_ - 0.16), (1.056, z_ - 0.15), (1.056, z_ + 0.15), (1.052, z_ + 0.16)], M_BAND, parent=BOMB)
+# the bomb hangs nose-down: a rounded Fat-Man-type body (axis Z), a box-fin tail on top, lifting lugs, one yellow band
+prof = [(0.0, -1.35)] + [(0.76 * math.sin(R_(a_)), -0.55 - 0.80 * math.cos(R_(a_))) for a_ in range(8, 90, 8)] + \
+       [(0.76, -0.55), (0.76, 0.25)] + [(0.76 * math.cos(R_(a_)) + 0.0, 0.25 + 0.55 * math.sin(R_(a_))) for a_ in range(10, 80, 10)] + \
+       [(0.30, 0.95), (0.22, 1.05), (0.22, 1.55), (0.0, 1.58)]
+CAIS = lathe("BombBody", prof, M_BOMB, parent=BOMB)
+lathe("BombBand", [(0.763, -0.25), (0.768, -0.22), (0.768, -0.02), (0.763, 0.0)], M_BAND, parent=BOMB)
+lathe("BombSeam", [(0.762, 0.24), (0.785, 0.25), (0.785, 0.29), (0.762, 0.30)], M_STEEL, parent=BOMB)
+# box-fin tail: four plates forming a square box round the tail cone, with diagonal struts
+for k in range(4):
+    ang = k * math.pi / 2; cx_, cy_ = 0.52 * math.cos(ang), 0.52 * math.sin(ang)
+    fin = box("BombFin%d" % k, 0, 0, 0, 0.04 if k % 2 == 0 else 1.08, 1.08 if k % 2 == 0 else 0.04, 0.7, M_BOMB, None, bevel=0.01)
+    to_col(fin, C_PROP); fin.parent = BOMB; fin.location = (cx_, cy_, 1.25)
+    st = box("BombStrut%d" % k, 0, 0, 0, 0.05, 0.62, 0.05, M_STEEL, None, bevel=0.0)
+    to_col(st, C_PROP); st.parent = BOMB; st.location = (0.26 * math.cos(ang), 0.26 * math.sin(ang), 1.25); st.rotation_euler = (0, 0, ang + math.pi / 2)
+for z_ in (-0.9, -0.5, 0.0, 0.5):
+    lathe("BombRivets", [(0.762, z_ - 0.012), (0.772, z_ - 0.006), (0.772, z_ + 0.006), (0.762, z_ + 0.012)], M_STEEL, parent=BOMB)
 # lifting eye + shackle on top
 eye = bpy.data.objects.new("CaissonEye", None)
-bpy.ops.mesh.primitive_torus_add(major_radius=0.22, minor_radius=0.06, location=(0, 0, 2.38), rotation=(R_(90), 0, 0))
+bpy.ops.mesh.primitive_torus_add(major_radius=0.16, minor_radius=0.045, location=(0, 0, 1.74), rotation=(R_(90), 0, 0))
 ey = bpy.context.active_object; ey.name = "CaissonEye"; to_col(ey, C_PROP); ey.parent = BOMB; ey.data.materials.append(M_STEEL)
 # cable: a single straight steel wire from the eye to the davit tip (hooked to the bomb in stage B)
 cu = bpy.data.curves.new("Cable", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.045; cu.bevel_resolution = 3
@@ -815,7 +824,7 @@ def gn_surge_body():
     wf = N.new("ShaderNodeMath"); wf.operation = 'DIVIDE'; L.new(ss.outputs["X"], wf.inputs[0]); L.new(pr.outputs[0], wf.inputs[1])
     wf2 = N.new("ShaderNodeMath"); wf2.operation = 'MULTIPLY'; wf2.inputs[1].default_value = 0.16; L.new(wf.outputs[0], wf2.inputs[0])
     wf3 = N.new("ShaderNodeMath"); wf3.operation = 'MINIMUM'; wf3.inputs[1].default_value = 12.0; L.new(wf2.outputs[0], wf3.inputs[0])
-    sv = N.new("ShaderNodeCombineXYZ"); L.new(wf3.outputs[0], sv.inputs["X"]); sv.inputs["Y"].default_value = 1.0; sv.inputs["Z"].default_value = 1.0
+    sv = N.new("ShaderNodeCombineXYZ"); L.new(wf3.outputs[0], sv.inputs["Y"]); sv.inputs["X"].default_value = 1.0; sv.inputs["Z"].default_value = 1.0
     tg = N.new("GeometryNodeTransform"); L.new(pc.outputs[0], tg.inputs["Geometry"]); L.new(sv.outputs[0], tg.inputs["Scale"])
     cm = N.new("GeometryNodeCurveToMesh"); L.new(cc.outputs[0], cm.inputs["Curve"]); L.new(tg.outputs[0], cm.inputs["Profile Curve"])
     pos = N.new("GeometryNodeInputPosition"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.012; nz.inputs["Detail"].default_value = 8

@@ -21,23 +21,24 @@ CAMK = [
     # B3: the crate (logo) and the sailors walking toward the camera; Sailor2 looks up; crane up to the boat; the fleet
     (B[2] + 70, lambda: P(11.0, -0.4, 3.9),   lambda: P(1.8, 1.6, 1.9),      30),
     (B[2] + 140, lambda: P(10.6, 0.2, 3.9),   lambda: head_of(S2R, B[2] + 140), 34),
-    (B[2] + 165, lambda: P(10.6, -0.2, 4.8),  lambda: P(40.0, 18.0, 8.0),    32),
-    (B[2] + 195, lambda: P(10.4, -0.4, 6.4),  lambda: P(120.0, 70.0, 25.0),  30),
+    (B[2] + 170, lambda: P(10.6, -0.2, 5.0),  lambda: P(28.0, 8.0, 6.0),     32),
+    (B[2] + 205, lambda: P(10.4, -0.4, 6.8),  lambda: P(120.0, 70.0, 25.0),  30),
     (B[2] + 240, lambda: P(14.0, -2.0, 16.0), lambda: P(52.0, 0.0, 0.0),     28),
     (B[3],     lambda: P(-40.0, -120.0, 70.0), lambda: P(60.0, 30.0, 0.0),   26),
     # B4: the dive to the water line, 300 m out on a long lens; "detonated it": the flash
     (B[3] + 76, lambda: P(-260.0, -90.0, 60.0), lambda: P(0.0, 0.0, 10.0),   35),
     (B[3] + 136, lambda: P(-300.0, -40.0, 8.0), lambda: P(0.0, 0.0, 8.0),    85),
     # B5: the dome lifts LSM-60 (slow orbit), the column bursts, LSM-60 is torn apart; pull far back and up
-    (B[4],     lambda: P(-305.0, -20.0, 9.0),  lambda: P(0.0, 0.0, 14.0),     80),
-    (B[4] + 116, lambda: P(-315.0, 20.0, 12.0), lambda: P(0.0, 0.0, 48.0),   58),
-    (LSMW - 20, lambda: P(-350.0, 65.0, 20.0), lambda: P(0.0, 0.0, 92.0),    46),
-    (LSMW + 30, lambda: P(-420.0, 90.0, 26.0), lambda: P(0.0, 0.0, 130.0),   30),
+    (B[4],     lambda: P(-300.0, -30.0, 12.0), lambda: P(0.0, 0.0, lsm_h(B[4]) + 4.0), 80),
+    (B[4] + 60, lambda: P(-320.0, 30.0, 18.0), lambda: P(0.0, 0.0, lsm_h(B[4] + 60) + 4.0), 70),
+    (B[4] + 116, lambda: P(-340.0, 80.0, 24.0), lambda: P(0.0, 0.0, lsm_h(B[4] + 116) + 4.0), 62),
+    (LSMW - 20, lambda: P(-360.0, 65.0, 26.0), lambda: P(0.0, 0.0, lsm_h(LSMW - 20) + 4.0), 58),
+    (LSMW + 30, lambda: P(-430.0, 90.0, 30.0), lambda: P(0.0, 0.0, 290.0),   30),
     (PULV - 54, lambda: P(-820.0, 300.0, 70.0), lambda: P(0.0, 0.0, 260.0),   24),
     (B[5],     lambda: P(-900.0, 1000.0, 220.0), lambda: P(0.0, 0.0, 520.0),  24),
     # B6: from the north, the destroyer rolling and going under, the column behind it (no ship between, surge not yet out)
     (B[5] + 81, lambda: P(-300.0, 750.0, 120.0), lambda: P(-170.0, 195.0, 15.0), 35),
-    (B[6],     lambda: P(-190.0, 520.0, 28.0), lambda: P(-170.0, 195.0, 5.0),   50),
+    (B[6],     lambda: P(-190.0, 520.0, 28.0), lambda: P(-170.0, 195.0, 5.0),   85),
     # B7: rising above the low base surge as it rolls out over the carrier; wide over the survivors
     (B[6] + 91, lambda: P(-350.0, 700.0, 160.0), lambda: P(-560.0, 330.0, 10.0), 35),
     (B[6] + 181, lambda: P(-330.0, 690.0, 150.0), lambda: P(-600.0, 330.0, 10.0), 35),
@@ -47,9 +48,10 @@ CAMK = [
     (B[7] + 96, lambda: P(-450.0, 520.0, 120.0), lambda: P(-560.0, 330.0, 5.0), 32),
     (B[7] + 176, lambda: P(-430.0, 270.0, 45.0), lambda: P(-600.0, 345.0, 5.0), 35),
     (B[8],     lambda: P(-380.0, 180.0, 60.0), lambda: P(-560.0, 330.0, 5.0),  32),
-    # B9: the push toward the empty water where LSM-60 was
-    (B[8] + 131, lambda: P(-300.0, 60.0, 90.0), lambda: P(20.0, -10.0, 0.0),  38),
-    (END,      lambda: P(-60.0, 10.0, 32.0),   lambda: P(38.0, -22.0, 0.0),   45),
+    (B[8] + 45, lambda: P(-330.0, 150.0, 62.0), lambda: P(-560.0, 320.0, 5.0), 32),
+    (B[8] + 95, lambda: P(-150.0, 70.0, 45.0), lambda: P(10.0, -6.0, 0.0),  36),
+    (ERASE - 20, lambda: P(-14.0, 6.0, 16.0), lambda: P(24.0, -14.0, 0.0),  40),
+    (END,      lambda: P(4.0, -3.0, 13.0),     lambda: P(26.0, -15.0, -1.0), 40),
 ]
 KF = [(k[0], k[1](), k[2](), k[3]) for k in CAMK]
 CAMK_F = [k[0] for k in KF]
