@@ -1,0 +1,742 @@
+{
+ "frames": {
+  "1": [
+   [
+    "BACKHEAD",
+    "CopB"
+   ]
+  ],
+  "61": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "103": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "115": [
+   [
+    "CLAW",
+    "Mom.R curl 29"
+   ],
+   [
+    "FAN",
+    "Mom.R fingers fanned 37 deg (index vs little)"
+   ]
+  ],
+  "145": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "235": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "313": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "CAMJUMP",
+    "cut: 4.52 m, 144 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "319": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "325": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "331": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "337": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "343": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "349": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "355": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "361": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ]
+  ],
+  "367": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ]
+  ],
+  "373": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 3%"
+   ]
+  ],
+  "379": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ]
+  ],
+  "385": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ]
+  ],
+  "391": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ]
+  ],
+  "397": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ]
+  ],
+  "403": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "409": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "415": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "421": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ]
+  ],
+  "427": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ]
+  ],
+  "433": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ]
+  ],
+  "439": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "445": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ]
+  ],
+  "451": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 12%"
+   ]
+  ],
+  "457": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ]
+  ],
+  "463": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 14%"
+   ]
+  ],
+  "493": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "535": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "541": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "547": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "553": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "559": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ]
+  ],
+  "565": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ]
+  ],
+  "571": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "577": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ]
+  ],
+  "583": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "589": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ]
+  ],
+  "595": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 10%"
+   ]
+  ],
+  "607": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "649": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "727": [
+   [
+    "EMPTY",
+    "no character in view"
+   ],
+   [
+    "CAMJUMP",
+    "cut: 5.50 m, 162 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "799": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "859": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1057": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ]
+  ],
+  "1063": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ]
+  ],
+  "1069": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 5%"
+   ]
+  ],
+  "1075": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 0%"
+   ],
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1081": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 6%"
+   ]
+  ],
+  "1087": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1093": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 7%"
+   ]
+  ],
+  "1099": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1105": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1111": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 9%"
+   ]
+  ],
+  "1117": [
+   [
+    "EMPTY",
+    "wall/prop fills the frame, character only 11%"
+   ]
+  ],
+  "1225": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1273": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1303": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1369": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1447": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1531": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1663": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1669": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "1675": [
+   [
+    "EMPTY",
+    "no character in view"
+   ]
+  ],
+  "63": [
+   [
+    "CAMJUMP",
+    "cut: 6.03 m, 71 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "105": [
+   [
+    "CAMJUMP",
+    "cut: 2.21 m, 125 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "147": [
+   [
+    "CAMJUMP",
+    "cut: 10.45 m, 158 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "233": [
+   [
+    "CAMJUMP",
+    "cut: 26.15 m, 53 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "441": [
+   [
+    "CAMJUMP",
+    "cut: 35.41 m, 58 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "494": [
+   [
+    "CAMJUMP",
+    "cut: 1.86 m, 129 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "605": [
+   [
+    "CAMJUMP",
+    "cut: 1.83 m, 180 deg in one frame (neighbours 0.01 m, 19 deg)"
+   ]
+  ],
+  "651": [
+   [
+    "CAMJUMP",
+    "cut: 15.50 m, 42 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "801": [
+   [
+    "CAMJUMP",
+    "cut: 1.53 m, 144 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "861": [
+   [
+    "CAMJUMP",
+    "cut: 18.65 m, 51 deg in one frame (neighbours 0.01 m, 19 deg)"
+   ]
+  ],
+  "1023": [
+   [
+    "CAMJUMP",
+    "cut: 81.02 m, 172 deg in one frame (neighbours 0.01 m, 0 deg)"
+   ]
+  ],
+  "1074": [
+   [
+    "CAMJUMP",
+    "cut: 1.40 m, 111 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "1122": [
+   [
+    "CAMJUMP",
+    "cut: 81.12 m, 124 deg in one frame (neighbours 0.01 m, 0 deg)"
+   ]
+  ],
+  "1227": [
+   [
+    "CAMJUMP",
+    "cut: 16.39 m, 26 deg in one frame (neighbours 0.01 m, 19 deg)"
+   ]
+  ],
+  "1271": [
+   [
+    "CAMJUMP",
+    "cut: 0.61 m, 149 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "1305": [
+   [
+    "CAMJUMP",
+    "cut: 0.73 m, 120 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "1367": [
+   [
+    "CAMJUMP",
+    "cut: 4.72 m, 85 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "1445": [
+   [
+    "CAMJUMP",
+    "cut: 13.05 m, 137 deg in one frame (neighbours 0.00 m, 19 deg)"
+   ]
+  ],
+  "1530": [
+   [
+    "CAMJUMP",
+    "cut: 25.18 m, 86 deg in one frame (neighbours 0.01 m, 19 deg)"
+   ]
+  ],
+  "13": [
+   [
+    "PROPMOVE",
+    "CopA_CapPeak moves 0.5 cm with no hand on it (nearest finger 68 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CopB_CapPeak moves 1.0 cm with no hand on it (nearest finger 72 cm)"
+   ]
+  ],
+  "19": [
+   [
+    "PROPMOVE",
+    "CopA_Cap moves 0.6 cm with no hand on it (nearest finger 71 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CopA_CapPeak moves 0.7 cm with no hand on it (nearest finger 70 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CopB_CapPeak moves 1.2 cm with no hand on it (nearest finger 71 cm)"
+   ]
+  ],
+  "25": [
+   [
+    "PROPMOVE",
+    "CopA_Cap moves 0.5 cm with no hand on it (nearest finger 74 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CopA_CapPeak moves 0.6 cm with no hand on it (nearest finger 75 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CopB_CapPeak moves 1.1 cm with no hand on it (nearest finger 65 cm)"
+   ]
+  ],
+  "31": [
+   [
+    "PROPMOVE",
+    "CopB_CapPeak moves 0.7 cm with no hand on it (nearest finger 61 cm)"
+   ]
+  ],
+  "43": [
+   [
+    "PROPMOVE",
+    "CopA_CapPeak moves 0.5 cm with no hand on it (nearest finger 68 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CopB_CapPeak moves 0.9 cm with no hand on it (nearest finger 60 cm)"
+   ]
+  ],
+  "49": [
+   [
+    "PROPMOVE",
+    "CopA_Cap moves 0.6 cm with no hand on it (nearest finger 67 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CopA_CapPeak moves 0.8 cm with no hand on it (nearest finger 65 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CopB_CapPeak moves 1.3 cm with no hand on it (nearest finger 65 cm)"
+   ]
+  ],
+  "55": [
+   [
+    "PROPMOVE",
+    "CopA_Cap moves 0.6 cm with no hand on it (nearest finger 64 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CopA_CapPeak moves 0.7 cm with no hand on it (nearest finger 62 cm)"
+   ],
+   [
+    "PROPMOVE",
+    "CopB_CapPeak moves 1.3 cm with no hand on it (nearest finger 72 cm)"
+   ]
+  ],
+  "121": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 59 deg (index vs little)"
+   ]
+  ],
+  "127": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 81 deg (index vs little)"
+   ]
+  ],
+  "133": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 94 deg (index vs little)"
+   ]
+  ],
+  "139": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 82 deg (index vs little)"
+   ]
+  ],
+  "1279": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1285": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1291": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1297": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1309": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1315": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1321": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1327": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1333": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 32 deg (index vs little)"
+   ]
+  ],
+  "1339": [
+   [
+    "FAN",
+    "Mom.R fingers fanned 32 deg (index vs little)"
+   ]
+  ]
+ },
+ "counts": {
+  "BACKHEAD": 1,
+  "EMPTY": 73,
+  "CLAW": 1,
+  "CAMJUMP": 21,
+  "PROPMOVE": 17,
+  "FAN": 15
+ }
+}

@@ -1,0 +1,4922 @@
+{
+ "frames": {
+  "1": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "3": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "5": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "7": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "9": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "11": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "13": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "15": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "17": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "19": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "21": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "23": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "25": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "27": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "29": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "31": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "33": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "35": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "37": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "39": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "41": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "43": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "45": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "47": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Mom arm.L inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "49": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Mom arm.L inside own torso (3 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "51": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Mom arm.L inside own torso (3 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "53": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Mom arm.L inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "55": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "57": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopB arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_Cap inside CopB's head/face (36 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopB_CapPeak inside CopB's head/face (53 pts)"
+   ]
+  ],
+  "59": [
+   [
+    "ARMBODY",
+    "CopA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "CopA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_Cap inside CopA's head/face (39 pts)"
+   ],
+   [
+    "PROPHEAD",
+    "CopA_CapPeak inside CopA's head/face (57 pts)"
+   ]
+  ],
+  "117": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "119": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "121": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "123": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "125": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "127": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "129": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "131": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "133": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "135": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "137": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "139": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "141": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "143": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "237": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "239": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "241": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "243": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "245": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "247": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "249": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "251": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "253": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "255": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "257": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "259": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "261": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "263": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "265": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "267": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "269": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "271": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "273": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "275": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "277": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "279": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "281": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "283": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "285": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "287": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "289": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "291": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "293": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "295": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "297": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "299": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "301": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "303": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "305": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "307": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "309": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "317": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "319": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "321": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "323": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "325": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "327": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "329": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "331": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "333": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "335": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "337": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "339": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "341": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "343": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "345": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "347": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "349": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "351": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "353": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "355": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "357": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "359": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "361": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "363": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "365": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "367": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "369": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "371": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "373": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "375": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "377": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "379": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "381": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "383": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "385": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "387": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "389": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "391": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "393": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "395": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "397": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "399": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "401": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "403": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "405": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "407": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "409": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "411": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "413": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "415": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "417": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "419": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "421": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "423": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "425": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "427": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "429": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "431": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "433": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "435": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "437": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "445": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "447": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "449": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "451": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "453": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "455": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "457": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "459": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "461": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "463": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "465": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "467": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "469": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "471": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "473": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "475": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "477": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "479": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "481": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "483": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "485": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "487": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "489": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "499": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "501": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "503": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "505": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "507": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "509": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "511": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "513": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "515": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "517": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "519": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "521": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "523": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "525": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "527": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "529": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "531": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "533": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "535": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "537": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "539": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "541": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "543": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "545": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "547": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "549": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "551": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "553": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "555": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "557": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "559": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "561": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "563": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "565": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "567": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "569": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "571": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "573": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "575": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "577": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "579": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "581": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "583": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "585": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "587": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "589": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "591": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "593": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "595": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "597": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "599": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "601": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "609": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "611": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "613": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "615": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "617": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "619": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "621": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "623": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "625": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "627": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "629": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "631": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "633": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "635": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "637": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "639": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "641": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "643": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "645": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "647": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "657": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "659": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "661": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "663": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "665": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "667": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "669": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "671": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "673": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "675": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "677": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "679": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "681": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "683": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "685": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "687": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "689": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "691": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "693": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "695": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "697": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "699": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "701": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "703": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "705": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "707": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "709": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "711": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "713": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "715": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "717": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "719": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "721": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "723": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1023": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1025": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1027": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1029": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1031": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1033": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1035": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1037": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1039": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1041": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1043": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1045": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1047": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1049": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1051": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1053": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1055": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1057": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1059": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1061": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1063": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1065": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1067": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1069": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1077": [
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1079": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1081": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1083": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1085": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1087": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1089": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1091": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1093": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1095": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1097": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1099": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1101": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1103": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1105": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1107": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1109": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1111": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1113": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1115": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1117": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1119": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1121": [
+   [
+    "ARMBODY",
+    "Clerk arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "Clerk arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1275": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1277": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1279": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1281": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1283": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1285": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1287": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1289": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1291": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1293": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1295": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1297": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1299": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1309": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1311": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1313": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1315": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1317": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1319": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1321": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1323": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1325": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1327": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1329": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1331": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1333": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1335": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1337": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1339": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1341": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1343": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1345": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1347": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1349": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1351": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1353": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1355": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1357": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1359": [
+   [
+    "ARMBODY",
+    "Mom arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1367": [
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1371": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1373": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1375": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1377": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1379": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1381": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1383": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1385": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1387": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1389": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1391": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1393": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1395": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1397": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1403": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1405": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1407": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1409": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1411": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1413": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1415": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1417": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1419": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1421": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1423": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1425": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1427": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1429": [
+   [
+    "ARMBODY",
+    "ResB arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1437": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1439": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1441": [
+   [
+    "ARMBODY",
+    "ResB arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1449": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1451": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1453": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1455": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1457": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1459": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1461": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1463": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1465": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1467": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1469": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1471": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1473": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1475": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1477": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1479": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1481": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1483": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1485": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1487": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1489": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1491": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1493": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1495": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1497": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1499": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1501": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1503": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1505": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1507": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1509": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1511": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1513": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1515": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1517": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1519": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1521": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1523": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1525": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1679": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1681": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1683": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1685": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1687": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1689": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1691": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1693": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1695": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1697": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1699": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1701": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1703": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1705": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1707": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1709": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1711": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1713": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1715": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1717": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1719": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1721": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1723": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1725": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1727": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1729": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1731": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1733": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1735": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1737": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1739": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1741": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1743": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1745": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1747": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1749": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1751": [
+   [
+    "ARMBODY",
+    "ResA arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "ResA arm.R inside own torso (2 pts)"
+   ]
+  ]
+ },
+ "counts": {
+  "ARMBODY": 878,
+  "PROPHEAD": 118
+ }
+}

@@ -1,0 +1,10 @@
+00:00.645  blend            | Read blend: "/home/user/Muhammed/blender/FakeDrainRescue_v004/FakeDrainRescue_v004_60fps.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+FINGER_SCAN {"frames": [1, 1752, 1], "contacts_measured": 598, "ok": 470, "fails": 0, "approach_frames": 128, "inside": 0, "near_settled": 0, "ok_range_mm": [0.0, 2.97], "by_contact": {"Clerk/Form_Slide": 190, "Clerk/metal_office_desk": 120, "Mom/Phone": 288}}
+FINGER_FAILS []
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit

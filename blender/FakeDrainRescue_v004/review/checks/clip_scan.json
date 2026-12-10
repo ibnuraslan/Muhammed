@@ -1,0 +1,41 @@
+{
+ "frames": {
+  "7": {
+   "Mom": {
+    "self": 4,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "13": {
+   "Mom": {
+    "self": 41,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "19": {
+   "Mom": {
+    "self": 49,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "25": {
+   "Mom": {
+    "self": 15,
+    "clothes": 0,
+    "other": 0
+   }
+  }
+ },
+ "step": 6,
+ "depth_cm": 2.0,
+ "bad_ranges": [
+  [
+   13,
+   19
+  ]
+ ],
+ "fps": 60
+}

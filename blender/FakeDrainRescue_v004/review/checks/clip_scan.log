@@ -1,0 +1,31 @@
+00:00.596  blend            | Read blend: "/home/user/Muhammed/blender/FakeDrainRescue_v004/FakeDrainRescue_v004_60fps.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+CHARACTERS 7 ['Clerk', 'CopA', 'CopB', 'Kid', 'Mom', 'ResA', 'ResB']
+CLASS Clerk.body probes 3075 self-targets 8774
+CLASS CopA.body probes 3075 self-targets 8774
+CLASS CopB.body probes 3075 self-targets 8774
+CLASS Kid.body probes 3075 self-targets 8774
+CLASS Mom.body probes 3075 self-targets 8774
+CLASS ResA.body probes 3075 self-targets 8774
+CLASS ResB.body probes 3075 self-targets 8774
+FRAME 1 {}
+FRAME 121 {}
+FRAME 241 {}
+FRAME 361 {}
+FRAME 481 {}
+FRAME 601 {}
+FRAME 721 {}
+FRAME 841 {}
+FRAME 961 {}
+FRAME 1081 {}
+FRAME 1201 {}
+FRAME 1321 {}
+FRAME 1441 {}
+FRAME 1561 {}
+BAD_RANGES [(13, 19, '0.2-0.3s')]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit

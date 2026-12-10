@@ -1,0 +1,24 @@
+00:00.780  blend            | Read blend: "/home/user/Muhammed/blender/FakeDrainRescue_v004/FakeDrainRescue_v004_60fps.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+LC 1 {'ARMBODY': 4, 'PROPHEAD': 4}
+LC 121 {'ARMBODY': 124, 'PROPHEAD': 118}
+LC 241 {'ARMBODY': 147, 'PROPHEAD': 118}
+LC 361 {'ARMBODY': 327, 'PROPHEAD': 118}
+LC 481 {'ARMBODY': 421, 'PROPHEAD': 118}
+LC 601 {'ARMBODY': 477, 'PROPHEAD': 118}
+LC 721 {'ARMBODY': 560, 'PROPHEAD': 118}
+LC 841 {'ARMBODY': 562, 'PROPHEAD': 118}
+LC 961 {'ARMBODY': 562, 'PROPHEAD': 118}
+LC 1081 {'ARMBODY': 615, 'PROPHEAD': 118}
+LC 1201 {'ARMBODY': 655, 'PROPHEAD': 118}
+LC 1321 {'ARMBODY': 675, 'PROPHEAD': 118}
+LC 1441 {'ARMBODY': 726, 'PROPHEAD': 118}
+LC 1561 {'ARMBODY': 804, 'PROPHEAD': 118}
+LC 1681 {'ARMBODY': 808, 'PROPHEAD': 118}
+LC_COUNTS {'ARMBODY': 878, 'PROPHEAD': 118}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit

@@ -1,0 +1,26 @@
+00:00.512  blend            | Read blend: "/home/user/Muhammed/blender/FakeDrainRescue_v004/FakeDrainRescue_v004_60fps.blend"
+/home/user/Muhammed/blender/pipeline/qa_check.py:67: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+QA 1 [['BACKHEAD', 'CopB']]
+QA 121 None
+QA 241 None
+QA 361 [['EMPTY', 'wall/prop fills the frame, character only 5%']]
+QA 481 None
+QA 601 None
+QA 721 None
+QA 841 None
+QA 961 None
+QA 1081 [['EMPTY', 'wall/prop fills the frame, character only 6%']]
+QA 1201 None
+QA 1321 None
+QA 1441 None
+QA 1561 None
+QA 1681 None
+QA_COUNTS {'BACKHEAD': 1, 'EMPTY': 73, 'CLAW': 1, 'CAMJUMP': 21, 'PROPMOVE': 17, 'FAN': 15}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit

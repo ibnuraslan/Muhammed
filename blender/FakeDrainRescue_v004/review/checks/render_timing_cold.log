@@ -1,0 +1,57 @@
+00:00.969  cycles           | WARNING CUEW initialization failed: Error opening the library
+FACTS {"libraries": [], "unpacked_images": [], "unpacked_sounds": [], "fonts_unpacked": [], "drivers": 0, "texts": [], "camera": "CAM_Film", "cameras": ["CAM_Film"], "markers_with_camera": [], "resolution": [1080, 1920, 100], "fps": 60.0, "frame_range": [1, 1752], "output": "//render/FakeDrainRescue_v004_", "format": "PNG", "engine": "CYCLES", "samples": 24, "adaptive_threshold": 0.05, "denoiser": "OPENIMAGEDENOISE", "view": ["AgX", "AgX - Punchy"], "motion_blur": false, "persistent_data": true, "vo_strips": [["VO", "SOUND", 1.0, "FakeDrainRescue_v004_VO"]]}
+FRAME 1 71.3s mean_rgb 0.584 0.607 0.583 pink_samples 0
+FRAME 876 48.0s mean_rgb 0.612 0.577 0.533 pink_samples 0
+FRAME 1752 58.7s mean_rgb 0.500 0.584 0.517 pink_samples 0
+TIMES {"1": 71.3, "876": 48.0, "1752": 58.7} WORST (1, 71.3)
+FRAME 1336 98.3s mean_rgb 0.679 0.650 0.642 pink_samples 0
+PROCESS 1336 100.668390119
+FRAME 1249 80.1s mean_rgb 0.662 0.637 0.650 pink_samples 0
+PROCESS 1249 82.319235365
+FRAME 1288 64.5s mean_rgb 0.568 0.615 0.676 pink_samples 0
+PROCESS 1288 67.085882350
+FRAME 467 81.8s mean_rgb 0.593 0.583 0.454 pink_samples 0
+PROCESS 467 83.763494198
+FRAME 1098 70.4s mean_rgb 0.636 0.704 0.702 pink_samples 0
+PROCESS 1098 72.743492736
+FRAME 549 76.3s mean_rgb 0.548 0.556 0.452 pink_samples 0
+PROCESS 549 78.639245611
+FRAME 1048 68.9s mean_rgb 0.515 0.610 0.591 pink_samples 0
+PROCESS 1048 71.007246538
+FRAME 32 69.5s mean_rgb 0.566 0.590 0.566 pink_samples 0
+PROCESS 32 71.598665705
+FRAME 628 76.4s mean_rgb 0.496 0.500 0.381 pink_samples 0
+PROCESS 628 78.461734367
+FRAME 1406 46.5s mean_rgb 0.579 0.600 0.615 pink_samples 0
+PROCESS 1406 48.626029575
+FRAME 689 65.4s mean_rgb 0.352 0.443 0.452 pink_samples 0
+PROCESS 689 67.683469157
+FRAME 190 58.2s mean_rgb 0.620 0.612 0.543 pink_samples 0
+PROCESS 190 60.314722291
+FRAME 1487 54.3s mean_rgb 0.421 0.547 0.552 pink_samples 0
+PROCESS 1487 56.388161507
+FRAME 1572 45.7s mean_rgb 0.238 0.375 0.380 pink_samples 0
+PROCESS 1572 47.865181986
+FRAME 1684 55.6s mean_rgb 0.469 0.515 0.517 pink_samples 0
+PROCESS 1684 57.741066483
+FRAME 1174 51.4s mean_rgb 0.451 0.479 0.494 pink_samples 0
+PROCESS 1174 53.817554953
+FRAME 942 51.7s mean_rgb 0.592 0.559 0.522 pink_samples 0
+PROCESS 942 54.419970529
+FRAME 831 50.9s mean_rgb 0.489 0.551 0.661 pink_samples 0
+PROCESS 831 52.972483778
+FRAME 764 40.2s mean_rgb 0.602 0.629 0.652 pink_samples 0
+PROCESS 764 42.295933360
+FRAME 377 62.5s mean_rgb 0.516 0.543 0.470 pink_samples 0
+PROCESS 377 64.435482298
+FRAME 273 64.2s mean_rgb 0.518 0.520 0.438 pink_samples 0
+PROCESS 273 66.681842472
+FRAME 126 56.9s mean_rgb 0.413 0.522 0.603 pink_samples 0
+PROCESS 126 59.050422855
+FRAME 84 61.5s mean_rgb 0.626 0.600 0.586 pink_samples 0
+PROCESS 84 63.755674221
+FRAME 1022 9.8s mean_rgb 0.764 0.764 0.764 pink_samples 0
+PROCESS 1022 12.411005624
+FRAME 1270 9.5s mean_rgb 0.764 0.764 0.764 pink_samples 0
+PROCESS 1270 12.325328898
+ALLDONE
