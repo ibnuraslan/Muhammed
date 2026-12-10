@@ -71,9 +71,8 @@ for f0, f1, br in ((700, 1012, 0.7), (2038, 2205, 1.0)):          # hammer on th
 put(t_of(1000), whoosh(0.4, 0.15), 0.15); put(t_of(1225), whoosh(0.4, 0.15), 0.15)   # blade match moves
 put(t_of(1262), beep(1320), 0.5); put(t_of(1262), sweep(t_of(1420) - t_of(1262), 300, 900), 0.6)   # scanner
 put(t_of(1425), beep(1760, 0.25), 0.5)                            # the pattern appears
-put(t_of(1690), rumble(t_of(1771) - t_of(1690)), 0.5)             # atmospheric entry
-put(t_of(1762), whoosh(0.5, 0.12), 0.5)
-put(t_of(1771), whoosh(t_of(1935) - t_of(1771), 0.04), 0.7)       # the streak over the desert
+put(t_of(1641), rumble(t_of(1935) - t_of(1641)), 0.45)            # the meteor roars in over the desert
+put(t_of(1645), whoosh(t_of(1935) - t_of(1645), 0.04), 0.7)       # the streak over the desert
 put(t_of(1932), boom(), 0.9)                                      # IMPACT
 put(t_of(2038), crackle(t_of(2205) - t_of(2038), 30), 0.3)        # forge fire
 put(t_of(2201), crackle(t_of(2318) - t_of(2201)), 0.2)            # back in the tomb

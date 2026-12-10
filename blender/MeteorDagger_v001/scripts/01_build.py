@@ -387,7 +387,7 @@ instance(SCARAB, "W_Scarab", (WX - 1.35, WY + 1.45, TZ + 0.012), (R_(90), 0, 0),
 for i in range(3):
     o = B("W_Ingot%d" % i, (0.22, 0.14, 0.03), (WX - 2.05 + 0.24 * i, WY + 1.75, TZ + 0.015 + 0.0), M_COPPER, W, bevel=0.012, rot=(0, 0, R_(rnd.uniform(-15, 15))))
 C("W_GoldBowl", 0.09, 0.05, (WX - 1.25, WY + 1.8, TZ + 0.025), M_GOLD, W, bevel=0.02)
-B("W_Cloth", (0.5, 0.26, 0.006), (WX - 1.75, WY + 1.45, TZ + 0.003), M_LINEN, W, bevel=0.002)
+B("W_Cloth", (0.5, 0.26, 0.006), (WX - 1.75, WY + 1.45, TZ + 0.003), mat("WorkCloth", (0.80, 0.70, 0.55), rough=0.9), W, bevel=0.002)
 DAG_W = instance(DAG, "Dagger_Workshop", (WX - 1.75, WY + 1.45, TZ + 0.022), (0, 0, R_(8)), c=W)
 light("W_Fill", 'AREA', (WX - 1, WY - 3, GZ + 2.4), 300, (1.0, 0.85, 0.65), W, size=3.0, rot=(R_(60), 0, 0))
 
@@ -559,6 +559,11 @@ SMITH, SMITH_B = human("Smith", 1.0, 0.42, {"caucasian": 0.45, "african": 0.5, "
                        "young_african_male/young_african_male.mhmat", "eyebrow003/eyebrow003.mhclo", height=0.55, weight=0.5,
                        muscle=0.65, clothes=["male_casualsuit06/male_casualsuit06.mhclo", "shoes03/shoes03.mhclo"])
 setup(SMITH, SMITH_B); dress_tex(SMITH, "casualsuit06", "smith_suit_diffuse.png")
+# the same smith, years earlier, standing in the open desert: he watches the meteorite fall (own rig, no hammer or tongs)
+SMITH2, SMITH2_B = human("Smith2", 1.0, 0.42, {"caucasian": 0.45, "african": 0.5, "asian": 0.05}, "short01/short01.mhclo",
+                         "young_african_male/young_african_male.mhmat", "eyebrow003/eyebrow003.mhclo", height=0.55, weight=0.5,
+                         muscle=0.65, clothes=["male_casualsuit06/male_casualsuit06.mhclo", "shoes03/shoes03.mhclo"])
+setup(SMITH2, SMITH2_B); dress_tex(SMITH2, "casualsuit06", "smith_suit_diffuse.png")
 SCI, SCI_B = human("Sci", 0.0, 0.62, {"asian": 0.8, "caucasian": 0.2, "african": 0.0}, "ponytail01/ponytail01.mhclo",
                    "young_asian_female/young_asian_female.mhmat", "eyebrow010/eyebrow010.mhclo", height=0.45, weight=0.45,
                    muscle=0.45, clothes=["female_casualsuit01/female_casualsuit01.mhclo", "shoes01/shoes01.mhclo"])
@@ -571,7 +576,7 @@ for c in list(MUM.children):
 MUM_B.data.materials.clear(); MUM_B.data.materials.append(M_BANDAGE)
 eye_group_fix()
 for _m in list(bpy.data.materials) + list(bpy.data.textures) + list(bpy.data.images): _m.use_fake_user = False
-for o in (ARCH, SMITH, SCI, MUM):
+for o in (ARCH, SMITH, SMITH2, SCI, MUM):
     to_col(o, "Chars")
     for c in o.children: to_col(c, "Chars")
 
