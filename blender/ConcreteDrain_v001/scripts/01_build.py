@@ -393,9 +393,6 @@ vnt.links.new(band.outputs[0], vmix.inputs["Factor"]); vnt.links.new(vmix.output
 vem = vnt.nodes.new("ShaderNodeMath"); vem.operation = 'MULTIPLY_ADD'; vem.inputs[1].default_value = -0.12; vem.inputs[2].default_value = 0.12
 vnt.links.new(band.outputs[0], vem.inputs[0]); vnt.links.new(vem.outputs[0], vp.inputs["Emission Strength"])
 vest_m.use_fake_user = True
-VEST, _cov = garment(OF, OF_B, "Official.vest", lambda co, bn: in_region(bn, ("spine", "clavicle", "breast", "pectoral")) and co.z > 0.98,
-                     [], 0.042, vest_m, thick=0.005)
-to_col(VEST, C_CHAR)
 # official: the whole work suit desaturated, then multiplied to hi-vis orange (reads as a city crew coverall)
 for c in OF.children:
     if c.type == 'MESH' and "worksuit" in c.name.lower():
@@ -407,6 +404,19 @@ for c in OF.children:
                     mx_ = nt_.nodes.new("ShaderNodeMix"); mx_.data_type = 'RGBA'; mx_.blend_type = 'MULTIPLY'; mx_.inputs["Factor"].default_value = 1.0
                     mx_.inputs["B"].default_value = (1.0, 0.33, 0.02, 1)
                     nt_.links.new(nd.outputs['Color'], hs_.inputs['Color']); nt_.links.new(hs_.outputs['Color'], mx_.inputs['A']); nt_.links.new(mx_.outputs['Result'], lk.to_socket)
+            pb_ = nt_.nodes.get("Principled BSDF")
+            if pb_ and pb_.inputs["Base Color"].is_linked:
+                src_ = pb_.inputs["Base Color"].links[0].from_socket
+                tc_ = nt_.nodes.new("ShaderNodeTexCoord"); sx_ = nt_.nodes.new("ShaderNodeSeparateXYZ"); nt_.links.new(tc_.outputs["Object"], sx_.inputs[0])
+                bd_ = None
+                for zc in (0.45, 1.06, 1.27):
+                    c_ = nt_.nodes.new("ShaderNodeMath"); c_.operation = 'COMPARE'; c_.inputs[1].default_value = zc; c_.inputs[2].default_value = 0.024
+                    nt_.links.new(sx_.outputs["Z"], c_.inputs[0])
+                    if bd_ is None: bd_ = c_
+                    else:
+                        m2 = nt_.nodes.new("ShaderNodeMath"); m2.operation = 'MAXIMUM'; nt_.links.new(bd_.outputs[0], m2.inputs[0]); nt_.links.new(c_.outputs[0], m2.inputs[1]); bd_ = m2
+                sm_ = nt_.nodes.new("ShaderNodeMix"); sm_.data_type = 'RGBA'; sm_.inputs["B"].default_value = (0.9, 0.9, 0.93, 1)
+                nt_.links.new(src_, sm_.inputs["A"]); nt_.links.new(bd_.outputs[0], sm_.inputs["Factor"]); nt_.links.new(sm_.outputs["Result"], pb_.inputs["Base Color"])
 for b, t in ((SHE_B, (1.0, 0.86, 0.76)), (NB_B, (1.0, 0.9, 0.82)), (OF_B, (1.0, 0.86, 0.76))):
     for m in b.data.materials: tint(m, t)
 # her yellow rubber gloves: the hand faces of her body get the latex material (a real MPFB hand, no sausage glove)

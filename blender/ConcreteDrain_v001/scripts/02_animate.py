@@ -52,9 +52,9 @@ outn = nt.nodes.new("ShaderNodeOutputWorld"); nt.links.new(mix.outputs["Result"]
 def kv(sock, f, v): sock.default_value = v; sock.keyframe_insert("default_value", frame=f)
 STORM0, STORM1 = B[5][1] - 260, B[6][0] + 60     # the sky darkens while the camera is underground
 CLEAR0, CLEAR1 = B[7][0] - 30, B[7][0] + 120
-for f, v in ((1, 0.0), (STORM0, 0.0), (STORM1, 1.0), (CLEAR0, 1.0), (CLEAR1, 0.55)):
+for f, v in ((1, 0.0), (STORM0, 0.0), (STORM1, 1.0)):
     kv(mix.inputs["Factor"], f, v * 0.92)
-for f, v in ((1, 1.0), (STORM0, 1.0), (STORM1, 1.5), (CLEAR0, 1.5), (CLEAR1, 1.2)):
+for f, v in ((1, 1.0), (STORM0, 1.0), (STORM1, 1.6)):
     kv(bgn.inputs["Strength"], f, v)
 
 # ------------------------------------------------------------------ lights: warm sun key, cool rim, coloured fills
@@ -68,14 +68,14 @@ def light(name, kind, loc, energy, col, size=1.0, rot=None, target=None):
     return o
 SUN = light("SunKey", 'SUN', (0, 0, 30), 3.2, (1.0, 0.86, 0.68), rot=(R_(52), 0, R_(-35)))
 RIM = light("SunRim", 'SUN', (0, 0, 30), 1.4, (0.55, 0.75, 1.0), rot=(R_(70), 0, R_(165)))
-for f, a_, b_ in ((1, 3.2, 1.4), (STORM0, 3.2, 1.4), (STORM1, 0.6, 1.2), (CLEAR0, 0.6, 1.2), (CLEAR1, 1.6, 1.2)):
+for f, a_, b_ in ((1, 3.2, 1.4), (STORM0, 3.2, 1.4), (STORM1, 0.7, 1.2)):
     SUN.data.energy = a_; SUN.data.keyframe_insert("energy", frame=f); RIM.data.energy = b_; RIM.data.keyframe_insert("energy", frame=f)
 # cross-section fill: a long soft warm area light in front of the cut face + a cool one from below-left
 CUTF = light("CutFill", 'AREA', (8, -9, -0.5), 260, (1.0, 0.9, 0.8), size=14, target=(8, 0, -1.8))
 CUTF2 = light("CutFill2", 'AREA', (-14, -6, -3.8), 110, (0.6, 0.75, 1.0), size=8, target=(-6, 0, -1.5))
 # her shaft: warm light from the mouth + a small one riding with the camera in the pipe (motivated by daylight from the mouth)
 SHAFT = light("ShaftLight", 'POINT', (0.28, 8.95, -0.7), 25, (1.0, 0.75, 0.45)); SHAFT.data.shadow_soft_size = 0.15
-SHAFT2 = light("ShaftLight2", 'POINT', (-0.28, 8.5, -1.25), 14, (1.0, 0.8, 0.55)); SHAFT2.data.shadow_soft_size = 0.1
+SHAFT2 = light("ShaftLight2", 'POINT', (0.3, 9.0, -1.0), 14, (1.0, 0.8, 0.55)); SHAFT2.data.shadow_soft_size = 0.1
 PIPEL = light("PipeLight", 'POINT', (0, 8.4, LZ), 6, (1.0, 0.8, 0.55)); PIPEL.data.shadow_soft_size = 0.05
 # porch warm practical for the storm and beat 7
 PORCH = light("PorchLight", 'POINT', (0.0, 20.9, 3.0), 35, (1.0, 0.7, 0.4)); PORCH.data.shadow_soft_size = 0.3
@@ -191,7 +191,7 @@ print("BAG front", front_y, "logo at", LG.location)
 
 # ================================================================== concrete fills + hardening
 def grow(o, f0, f1, axis=2, ease=True):
-    s0 = list(o.scale); s1 = list(o.scale); s0[axis] = 0.001
+    s0 = list(o.scale); s1 = list(o.scale); s0[axis] = 0.18 if o.name.startswith("ConcTrunk") else 0.001
     ks(o, f0 - 1, s0); vis(o, f0 - 1, False); vis(o, f0, True); ks(o, f0, s0); ks(o, f1, s1)
     if not ease: set_interp(o, 'LINEAR', "scale")
 cm_ = bpy.data.materials["concrete_wet"]; cnt = cm_.node_tree
@@ -238,7 +238,7 @@ for f, v in ((G0, 0.0), (G0 + 20, 4.0), (G0 + 45, 1.5), (G0 + 70, 4.0), (G0 + 95
 # ================================================================== water network (beats 3-5)
 WM = bpy.data.materials["water_pipe"]; flow = WM.node_tree.nodes["FLOW"]
 for n_ in WM.node_tree.nodes:
-    if n_.type == 'MATH' and n_.operation == 'MULTIPLY_ADD': n_.inputs[1].default_value = 0.6; n_.inputs[2].default_value = 0.12
+    if n_.type == 'MATH' and n_.operation == 'MULTIPLY_ADD': n_.inputs[1].default_value = 0.0; n_.inputs[2].default_value = 0.08
 WM.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.03; WM.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.55; WM.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.33; WM.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.02, 0.22, 0.6, 1); WM.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.6
 for f, x in ((1, 0.0), (FEND, -FEND * 0.035)): kv(flow.inputs["Location"], f, (x, 0, 0))
 for fc in iter_fcurves(WM.node_tree.animation_data.action): [setattr(k, "interpolation", 'LINEAR') for k in fc.keyframe_points]
@@ -314,17 +314,17 @@ for i, x in enumerate([x for x in L["RISERS"] if x < 0]):
     ks(o, 1, (1, 1, 0.01)); ks(o, f0, (1, 1, 0.01))
     for k in range(10): ks(o, f0 + 12 + k * 14, (1, 1, 1.0 + 0.35 * ((k % 2) * 2 - 1)))
     ks(o, f0 + 200, (1, 1, 0.3)); ks(o, f0 + 260, (1, 1, 0.01))
-    GEY.append(o)
+    vis(o, 1, False); GEY.append(o)
 
 # ================================================================== rain (beat 6) and mosquitoes
 def emitter(name, size, loc):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); e = bpy.context.active_object; e.name = name; e.scale = size
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); e.location = loc; e.show_instancer_for_render = False; e.show_instancer_for_viewport = False; return e
-bpy.ops.mesh.primitive_cylinder_add(radius=0.005, depth=0.36, vertices=6, location=(0, 0, -50))
+bpy.ops.mesh.primitive_cylinder_add(radius=0.008, depth=0.42, vertices=6, location=(0, 0, -50))
 DROP = bpy.context.active_object; DROP.name = "RainDrop"
 DROP.data.materials.append(bpy.data.materials.new("rain")); rm = DROP.data.materials[0]; rm.use_nodes = True
 rp = rm.node_tree.nodes["Principled BSDF"]; rp.inputs["Base Color"].default_value = (0.75, 0.82, 0.95, 1); rp.inputs["Roughness"].default_value = 0.1
-rp.inputs["Alpha"].default_value = 0.45
+rp.inputs["Alpha"].default_value = 0.75; rp.inputs["Emission Color"].default_value = (0.8, 0.85, 0.95, 1); rp.inputs["Emission Strength"].default_value = 0.6
 RE = emitter("RainEmitter", (40, 30, 1), (-6.0, 14.0, 13.0))
 ps = RE.modifiers.new("rain", 'PARTICLE_SYSTEM').particle_system; pst = ps.settings
 pst.count = 90000; pst.frame_start = B[5][1] - 40; pst.frame_end = B[7][0] + 40; pst.lifetime = 60
@@ -372,15 +372,15 @@ vis(MQ, 1, False); vis(MQ, FM0 - 70, True); vis(MQ, FM0 + 96, False)
 for f in range(FM0 - 70, FM0 - 8, 2):
     MQ.rotation_euler = (R_(random.uniform(-6, 6)), R_(random.uniform(-6, 6)), R_(30 + random.uniform(-8, 8))); MQ.keyframe_insert("rotation_euler", frame=f)
 # the swarm: particles off the water surface, brownian, rising toward the neighbour
-SE = emitter("SwarmEmitter", (1.3, 1.3, 1), (-7.6, 4.25, 0.9))
+SE = emitter("SwarmEmitter", (0.7, 0.7, 1), (-8.0, 4.35, 1.45))
 ps2 = SE.modifiers.new("swarm", 'PARTICLE_SYSTEM').particle_system; s2 = ps2.settings
 s2.count = 300; s2.frame_start = FM0 + 30; s2.frame_end = FM0 + 90; s2.lifetime = 400
-s2.normal_factor = 0.25; s2.effector_weights.gravity = 0.0; s2.brownian_factor = 1.6; s2.damping = 0.08
+s2.normal_factor = 0.05; s2.effector_weights.gravity = 0.0; s2.brownian_factor = 0.7; s2.damping = 0.35
 s2.render_type = 'OBJECT'; s2.instance_object = SW; s2.particle_size = 1.0; s2.size_random = 0.4
 s2.use_rotations = True; s2.rotation_mode = 'VEL'; ps2.seed = 3
 SE.location.z = 0.2
 for f in (FM0 + 30,):
-    kl(SE, f - 1, (-7.6, 4.25, 0.9))
+    kl(SE, f - 1, (-8.0, 4.35, 1.45))
 
 # ================================================================== the sinkhole on her lawn (beat 2)
 SH = Vector((1.75, 11.95, 0.0))
@@ -429,7 +429,7 @@ def rest_arms(Hm, f, pos, yaw, spread=0.0, fwd=0.0, side=("L", "R")):
     Rz = Matrix.Rotation(R_(yaw), 3, 'Z')
     for s in side:
         sx = 1 if s == "L" else -1
-        W = Vector(pos) + Rz @ Vector((sx * (0.165 + spread), -0.07 - fwd, 0.0)); W.z = pos[2] + 0.80
+        W = Vector(pos) + Rz @ Vector((sx * (0.165 + spread), -0.12 - fwd, 0.0)); W.z = pos[2] + 0.86
         d = Rz @ Vector((0.0, -0.25, -1.0)); n = Rz @ Vector((-sx * 1.0, 0.0, 0.0))
         Hm.key_hand(s, f, W, d, n, pole=Vector(pos) + Rz @ Vector((sx * 0.5, 0.5, 1.0)))
         apply_pose(Hm.r.o, s, "relaxed", f)
@@ -457,7 +457,9 @@ for f in (1, 120, 200, 260, 330, 400, 470, 505):
 for f in range(1, 506, 6):
     for s in "LR":
         hw = handle_world(s, f)
-        rep = grip_object(O["Ruth"], s, f, WB, hw + Vector((0, 0.0, 0.012)), (0, 0.15, -1.0))
+        sx_ = 1 if s == "L" else -1
+        place_hand(O["Ruth"], s, f, hw + Vector((0, 0.0, 0.016)), (0, 0.1, -1.0), (-sx_ * 0.85, 0.15, -0.5), skin=0.02)
+        apply_pose(O["Ruth"], s, "wrap_grip", f)
 release = 512
 for s in "LR": apply_pose(O["Ruth"], s, "relaxed", release)
 stand(RU, release, RPOS, 0.0, crouch=0.2, flex=26, head=(-14, 0))
@@ -492,54 +494,24 @@ for f in (F7 - 60, F7, F7 + 70, F7 + 100, F7 + 160, F7 + 260):
     stand(OFh, f, OPOS, 180.0, flex=4, head=(-6, 0))
 for f in (F7 + 330, FEND):
     stand(OFh, f, OPOS + Vector((-1.6, -0.9, 0)), 210.0, flex=4, head=(-6, 0)); rest_arms(OFh, f, OPOS + Vector((-1.6, -0.9, 0)), 210.0)
-# his right hand (world -x side when facing +y... facing +y his right is +x)
-NOTE_OUT = Vector((-2.05, 12.28, 1.12))
+# SIMPLIFIED (final round): the official PRESENTS the order to her, held up in his right hand's pinch; no hand-over,
+# so there is one hand contact only. The sheet is static while he holds still, then rides his wrist (Child Of) when he steps aside.
+NOTE_OUT = Vector((-2.02, 12.3, 1.36))
 def notice_at(f, c, tilt=0.0):
     NT.rotation_euler = (R_(90 - tilt), 0, R_(180)); NT.location = c
     NT.keyframe_insert("location", frame=f); NT.keyframe_insert("rotation_euler", frame=f)
-notice_at(1, NOTE_OUT); notice_at(F7 + 70, NOTE_OUT)
-OS = "R"
-for f in (F7 - 60, F7, F7 + 70):
+notice_at(1, NOTE_OUT)
+PINCH = NOTE_OUT + Vector((0.106, 0.0, 0.09))
+for f in (F7 - 60, F7, F7 + 100, F7 + 160, F7 + 261):
     rest_arms(OFh, f, OPOS, 180.0, side=("L",))
-    place_hand(O["Official"], OS, f, NOTE_OUT + Vector((0.09, 0.0, 0.10)), (0, 0, -1), (-0.3, 1.0, 0))
-    apply_pose(O["Official"], OS, "pinch", f)
-# Ruth reaches with both hands and takes the bottom corners
-rest_arms(RU, F7, R7, 0.0)
-for s, sx in (("L", 1), ("R", -1)):
-    RU.key_hand(s, F7 + 30, R7 + Vector((sx * 0.2, -0.25, 1.02)), Vector((0, -1, -0.2)), Vector((-sx, 0, 0)), pole=R7 + Vector((sx * 0.5, 0.5, 1.0)))
-for s, sx in (("L", 1), ("R", -1)):
-    for f in (F7 + 60, F7 + 70):
-        place_hand(O["Ruth"], s, f, NOTE_OUT + Vector((sx * 0.085, 0.004, -0.11)), (0, -1, 0), (-sx * 0.4, 0, 1.0))
-        apply_pose(O["Ruth"], s, "pinch", f)
-# hand-over: from F7+71 she owns it; he lets go and drops his arm
-NOTE_READ = Vector((-2.0, 12.47, 1.3))
-notice_at(F7 + 110, NOTE_READ, tilt=-12)
-NOTE_LOW = NOTE_READ + Vector((0, 0.06, -0.3))
-notice_at(F7 + 230, NOTE_READ, tilt=-12); notice_at(F7 + 262, NOTE_LOW, tilt=-40)
-for f in (F7 + 262, FEND):
-    for s, sx in (("L", 1), ("R", -1)):
-        place_hand(O["Ruth"], s, f, NOTE_LOW + Vector((sx * 0.112, 0.01, 0.02)), (-sx * 1.0, -0.3, 0.0), (0, -0.2, 1.0))
-        apply_pose(O["Ruth"], s, "pinch", f)
-for f in (F7 + 110, F7 + 160, F7 + 230):
-    for s, sx in (("L", 1), ("R", -1)):
-        place_hand(O["Ruth"], s, f, NOTE_READ + Vector((sx * 0.112, 0.006, 0.02)), (-sx * 1.0, -0.3, 0.0), (0, -0.2, 1.0))
-        apply_pose(O["Ruth"], s, "pinch", f)
-for f in (F7 + 100, F7 + 160): rest_arms(OFh, f, OPOS, 180.0)
+    grip_object(O["Official"], "R", f, NT, PINCH, (-1.0, 0.0, 0.0), finger_dir=(0.0, 0.0, 1.0))
+set_interp(NT, 'CONSTANT')
+owner_switch(NT, F7 + 262, O["Official"], "wrist.R")
+for f in (F7 + 330, FEND): apply_pose(O["Official"], "R", "pinch", f)
+for f in (F7, F7 + 110, F7 + 230, F7 + 300, FEND): rest_arms(RU, f, R7, 0.0)
 for f, hd, sm, br, jw in ((F7, (-2, 0), 0.0, 0.0, 0.0), (F7 + 110, (-14, 0), 0.0, 0.0, 0.0), (F7 + 200, (-16, 0), -0.2, 0.9, 0.0),
                           (F7 + 230, (-12, 0), -0.3, 1.0, 0.55), (F7 + 300, (-6, 0), -0.3, 1.0, 0.6), (FEND, (-8, 4), -0.3, 0.9, 0.45)):
     stand(RU, f, R7, 0.0, flex=2, head=hd); key_face(O["Ruth"], f, smile=sm, brow=br, jaw=jw)
-cbm = bpy.data.materials.new("clipboard"); cbm.use_nodes = True; cbm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.35, 0.2, 0.08, 1)
-CB = box("Clipboard", (0.23, 0.012, 0.32), (0, 0, 0), cbm, bevel=0.003)
-pap = box("ClipPaper", (0.20, 0.002, 0.26), (0, -0.0075, -0.015), bpy.data.materials.get("bag_kraft") or cbm, bevel=0.0); pap.data.materials[0] = bpy.data.materials.new("clip_paper")
-pap.data.materials[0].diffuse_color = (0.95, 0.95, 0.92, 1); pap.data.materials[0].use_nodes = True; pap.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.95, 0.95, 0.92, 1)
-pap.parent = CB
-for f_ in (F7 - 60, F7, F7 + 70, F7 + 100, F7 + 160, F7 + 330, FEND): apply_pose(O["Official"], "L", "pinch", f_)
-sc.frame_set(F7); Wm = O["Official"].matrix_world @ O["Official"].pose.bones["wrist.L"].matrix
-hdn = (Wm.to_3x3() @ Vector((0, 1, 0))).normalized()
-CB.matrix_world = Matrix.Translation(Wm.translation + hdn * 0.2) @ Wm.to_3x3().to_4x4()
-cc_ = CB.constraints.new('CHILD_OF'); cc_.target = O["Official"]; cc_.subtarget = "wrist.L"
-cc_.inverse_matrix = (O["Official"].matrix_world @ O["Official"].pose.bones["wrist.L"].matrix).inverted()
-for o_ in (CB, pap): vis(o_, 1, False); vis(o_, B[5][0] + 170, True)
 vis(O["Official"], 1, False); vis(O["Official"], B[5][0] + 170, True)
 for c in O["Official"].children: vis(c, 1, False); vis(c, B[5][0] + 170, True)
 vis(NT, 1, False); vis(NT, B[5][0], True)
@@ -569,6 +541,8 @@ blinks(O["Neighbour"], [B[6][0] + 120, SW0 + 30])
 for o in [O["Neighbour"]] + list(O["Neighbour"].children): vis(o, 1, False); vis(o, B[5][0], True)
 
 NBF = light("NeighbourFill", 'AREA', (-6.2, 2.6, 2.2), 60, (1.0, 0.88, 0.75), size=1.5, target=(-8.0, 4.35, 1.5))
+ENDF = light("EndFaceFill", 'AREA', (-2.6, 11.0, 2.2), 0, (1.0, 0.9, 0.8), size=1.2, target=(-2.0, 12.85, 1.55))
+for f_, e_ in ((1, 0), (B[7][0], 0), (B[7][0] + 20, 45)): ENDF.data.energy = e_; ENDF.data.keyframe_insert("energy", frame=f_)
 # ================================================================== the one camera (framings per beat, PCHIP between them)
 b1, b2, b3, b4, b5, b6, b7 = (B[i] for i in range(1, 8))
 FACE_R = lambda f: O["Ruth"].matrix_world @ O["Ruth"].pose.bones["head"].head
@@ -580,16 +554,17 @@ ck(70, (-1.15, 7.5, 1.0), (0.0, 9.3, 0.4), 24, 4.0, (0.0, 8.85, 0.25))
 ck(120, (-0.3, 8.15, 0.8), (0.0, 8.8, -0.3), 24, 5.6)
 ck(150, (-0.02, 8.42, 0.50), (0.0, 8.95, -1.0), 22, 5.6)
 ck(200, (0.0, 8.42, -0.55), (0.0, 8.98, -2.0), 20, 5.6)
-ck(236, (0.0, 8.36, -1.40), (0.0, 9.40, -1.05), 18, 5.6)
-ck(262, (0.0, 7.10, -1.45), (0.0, 9.0, -1.45), 18, 5.6)
-ck(286, (0.0, 0.45, -1.45), (0.0, 3.0, -1.45), 18, 5.6)
-ck(314, (0.0, -0.95, -1.55), (0.0, 2.0, -1.55), 20, 4.0)
+ck(236, (0.0, 8.36, -1.40), (0.0, 6.5, -1.45), 18, 5.6)
+ck(262, (0.0, 7.10, -1.45), (0.0, 0.0, -1.45), 18, 5.6)
+ck(286, (0.0, 0.45, -1.45), (0.0, -5.0, -1.45), 18, 5.6)
+ck(314, (-0.3, -1.4, -1.55), (-3.0, -0.6, -1.7), 22, 5.6)
+ck(350, (-1.5, -2.9, -1.45), (0.0, 0.2, -1.9), 28, 4.0)
 ck(444, (-1.6, -3.4, -1.3), (0.0, 0.2, -1.9), 30, 4.0)
 # beat 2: rise over the kerb, skim the street, the sinkhole macro, her satisfied face
 ck(520, (-1.2, -2.6, 0.65), (0.0, 4.0, 0.2), 26, 5.6)
 ck(585, (0.3, 2.5, 0.55), (1.7, 11.9, 0.0), 30, 5.6)
 ck(660, (1.45, 10.55, 0.80), (1.75, 11.9, -0.15), 32, 2.4, (1.75, 11.85, -0.05))
-ck(735, (2.25, 10.95, 0.55), (1.75, 11.95, -0.2), 32, 2.4, (1.75, 11.95, -0.1))
+ck(735, (2.25, 10.95, 0.55), (1.75, 11.95, -0.2), 32, 4.0, (1.75, 11.95, -0.1))
 hp = head_at('Ruth', 810); ck(755, (2.1, 10.6, 0.8), (0.25, 10.95, 0.75), 30, 4.0, (0.1, 10.9, 0.9))
 ck(778, (1.9, 10.2, 1.15), (0.2, 10.85, 1.25), 40, 4.0, (0.1, 10.8, 1.3))
 ck(810, hp + Vector((1.2, -1.0, -0.08)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
@@ -603,10 +578,12 @@ ck(1219, (2.0, -5.5, -1.5), (4.0, 0.0, -1.8), 26, 6.0)
 # beat 4: dolly right along the network to the pond, then a wide
 ck(1300, (9.0, -5.2, -1.4), (11.0, 0.0, -1.6), 26, 6.0)
 ck(1380, (17.0, -5.6, -1.0), (19.0, 0.0, -1.6), 26, 6.0)
-ck(1500, (31.0, -7.0, -1.4), (33.5, 0.0, -2.0), 26, 5.6)
-ck(1594, (22.0, -15.0, 0.8), (18.0, 0.0, -0.6), 22, 8.0)
+ck(1470, (31.0, -7.0, -1.4), (33.5, 0.0, -2.0), 26, 5.6)
+ck(1530, (37.5, -9.5, -1.0), (39.0, 0.0, -1.9), 24, 6.0)
+ck(1594, (36.5, -10.5, -0.8), (38.0, 0.0, -1.8), 24, 6.0)
+ck(1612, (8.0, -5.0, -1.4), (6.0, 0.0, -1.9), 26, 5.6)
 # beat 5: whip back to the plug, push in, rise with the water in the riser beside it
-ck(1645, (-1.0, -3.0, -1.6), (-0.8, 0.0, -2.0), 30, 4.0)
+ck(1630, (-1.0, -3.0, -1.6), (-0.8, 0.0, -2.0), 30, 4.0)
 ck(1705, (-2.6, -2.2, -1.9), (-1.6, 0.0, -2.0), 35, 2.8, (-1.62, 0.1, -2.0))
 ck(1765, (-4.9, -2.4, -1.6), (-5.0, 0.0, -1.4), 30, 4.0)
 ck(1844, (-3.7, -2.2, 0.35), (-5.0, 0.5, 0.0), 28, 5.6)
@@ -623,12 +600,12 @@ ck(b6[1] - 30, (-4.6, 5.0, 2.2), (-2.2, 12.6, 1.3), 28, 5.6)
 ck(b6[1], (-3.8, 7.2, 2.3), (-2.0, 12.6, 1.3), 28, 5.6)
 # beat 7: the notice hand-over, the notice macro, her face, then the LED fine sign ticking up
 ck(b7[0] + 70, (0.35, 12.25, 1.6), (-2.0, 12.25, 1.35), 28, 4.0, (-2.02, 12.28, 1.2))
-ck(b7[0] + 140, (-1.75, 13.35, 1.85), (-2.05, 12.47, 1.3), 28, 2.8, (-2.0, 12.47, 1.3))
-ck(b7[0] + 215, (-1.8, 13.25, 1.82), (-2.05, 12.47, 1.28), 30, 2.8, (-2.0, 12.47, 1.3))
+ck(b7[0] + 140, (-1.7, 13.4, 1.9), (-2.02, 12.3, 1.45), 26, 4.0, (-2.02, 12.3, 1.4))
+ck(b7[0] + 215, (-1.78, 13.25, 1.86), (-2.02, 12.3, 1.42), 28, 4.0, (-2.02, 12.3, 1.4))
 ck(b7[0] + 258, (-0.9, 12.95, 1.62), (-2.0, 12.75, 1.45), 40, 2.8, (-2.0, 12.75, 1.5))
 hp = head_at('Ruth', b7[0] + 300); ck(b7[0] + 300, hp + Vector((0.55, -0.95, 0.05)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
 ck(b7[0] + 380, (-2.5, 10.75, 1.8), (-1.15, 15.0, 1.8), 26, 5.6, (-2.0, 12.8, 1.55))
-ck(FEND, (-2.45, 10.95, 1.75), (-1.15, 15.0, 1.75), 26, 5.6, (-2.0, 12.8, 1.55))
+ck(FEND, (-2.3, 11.55, 1.7), (-1.25, 15.0, 1.85), 30, 5.6, (-2.0, 12.8, 1.55))
 SIGN.location = (-0.4, 16.2, 0.0); SIGN.rotation_euler = (0, 0, 0)
 bake_camera()
 
