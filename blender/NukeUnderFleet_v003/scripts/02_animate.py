@@ -375,13 +375,16 @@ for i_, r in enumerate(SAILORS):
     rest_hp = seat + fw * HAND_FW + sideR * 0.13 * HAND_SIDE + Vector((0, 0, HAND_Z))
     rest_pole = seat + sideR * 0.13 * 3.0 - fw * 0.4 + Vector((0, 0, 0.7))
     sc.frame_set(SHADE0 + 10); pb = r.pose.bones["head"]; hc = (pb.head + pb.tail) / 2
-    W = hc + fw * 0.21 + Vector((0, 0, 0.06)) + sideR * 0.09      # in front of the brow, clear of the hat brim
+    W = hc + fw * 0.23 + Vector((0, 0, 0.06)) + sideR * 0.09      # in front of the brow, clear of the hat brim (finger scan: +2 cm)
     d_ = (sideL + fw * 0.35).normalized(); n_ = Vector((0, 0, -1.0))
     pole = hc + sideR * 0.55 - Vector((0, 0, 0.30)) + fw * 0.10
     o_ = (i_ - 1) * 4
     W_mid = hc + fw * 0.34 + Vector((0, 0, -0.10)) + sideR * 0.12      # the hand arcs up in front of the chin (clear of hair, face, brim)
-    for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 - 5 + o_, "mid"), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True), (SHADE1 + 15 + o_, "mid"), (SHADE1 + 30 + o_, False)):
-        if up_ == "mid": H.key_hand("R", f, W_mid, d_, n_, pole=pole)
+    W_lift = rest_hp + fw * 0.06 + Vector((0, 0, 0.22))      # straight up off the thigh first, palm still down (clears gunwale and thwart)
+    for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 - 10 + o_, "lift"), (SHADE0 - 5 + o_, "mid"), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True),
+                   (SHADE1 + 15 + o_, "mid"), (SHADE1 + 23 + o_, "lift"), (SHADE1 + 30 + o_, False)):
+        if up_ == "lift": H.key_hand("R", f, W_lift, fw, Vector((0, 0, -1.0)), pole=rest_pole)
+        elif up_ == "mid": H.key_hand("R", f, W_mid, d_, n_, pole=pole)
         elif up_: H.key_hand("R", f, W, d_, n_, pole=pole)
         else:
             H.key_hand("R", f, rest_hp, fw, Vector((0, 0, -1.0)), pole=rest_pole)    # keys the elbow pole back to rest
