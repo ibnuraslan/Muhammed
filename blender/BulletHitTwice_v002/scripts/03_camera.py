@@ -442,8 +442,11 @@ appear_unseen([O["Match"]], nf(1426), nf(1452), "match in hand")
 _sf = next((f for f in range(740, 972) if not in_view([STRAP], f)), None)
 def geo_in_view(o, f, every=6):
     """points ON the object's evaluated geometry (a curve's bound box has corners hanging in the air)"""
+    o.hide_viewport = False; o.hide_render = False
     fs(f); dg_ = bpy.context.evaluated_depsgraph_get(); cp = CAM.matrix_world.translation
-    ev = o.evaluated_get(dg_); me = ev.to_mesh(); pts = [o.matrix_world @ v.co for v in me.vertices][::every]; ev.to_mesh_clear()
+    ev = o.evaluated_get(dg_); me = ev.to_mesh()
+    if me is None: return True
+    pts = [o.matrix_world @ v.co for v in me.vertices][::every]; ev.to_mesh_clear()
     for q in pts:
         v = world_to_camera_view(sc, CAM, q)
         if v.z > 0 and 0 <= v.x <= 1 and 0 <= v.y <= 1:
