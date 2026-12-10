@@ -121,7 +121,7 @@ for f, z in ((522, 0), (530, 22), (538, -22), (546, 18), (554, -12), (562, 0)):
 pose("perch_look", 594, {"head": (20, 0, -12)})
 # --- B3..B8: on the exam table (teleport while the camera flies to the window), lying in the towel, head toward -X
 F_TP = 655
-TBL = Vector((0.22, 7.0, TZ + 0.012 + 0.062))
+TBL = Vector((0.22, 7.18, TZ + 0.012 + 0.062))
 key_loc_rot(rig, F_TP - 1, PL, R(0, 0, YAW)); key_loc_rot(rig, F_TP, TBL, R(0, 0, -90))
 pose("perch_look", F_TP - 1, {"head": (20, 0, -12)}); pose("table", F_TP)
 # breathing / small head moves on the table; head steadies for the work
@@ -133,7 +133,7 @@ ST = TBL.copy();
 def table_stand_pos():
     sc.frame_set(1); EP.apply(rig, "perch_look"); rig.location = (0, 0, 0); rig.rotation_euler = R(0, 0, -90); bpy.context.view_layer.update()
     feet = [rig.matrix_world @ rig.pose.bones["foot." + s].tail for s in "LR"]
-    return Vector((0.12, 7.0, TZ + 0.012 + 0.01 - min(p.z for p in feet)))
+    return Vector((0.12, 7.18, TZ + 0.012 + 0.01 - min(p.z for p in feet)))
 PST = table_stand_pos()
 key_loc_rot(rig, 1880, TBL, R(0, 0, -90)); pose("table", 1880)
 key_loc_rot(rig, 1910, PST, R(0, 0, -90)); pose("perch_look", 1910)
@@ -152,10 +152,10 @@ for f, pn, loc in ((2160, "perch_dip", PD), (2178, "perch_dip", PD), (2200, "per
     pose(pn, f); key_loc_rot(rig, f, loc, R(0, 0, YAW))
 jaw(2150, 0); jaw(2160, 22); jaw(2176, 5); jaw(2400, 5)
 # turn slightly to the camera and spread the wings (mantle) 2260-2300, breathe to the end
-key_loc_rot(rig, 2262, PL, R(0, 0, YAW)); key_loc_rot(rig, 2300, PM, R(0, 0, YAW - 35))
+key_loc_rot(rig, 2262, PL, R(0, 0, YAW)); key_loc_rot(rig, 2300, PM, R(0, 0, YAW + 38))
 pose("perch_look", 2262, {"head": (20, 0, -20)}); pose("mantle", 2298, {"head": (20, 0, -25)})
 pose("mantle", 2350, {"head": (22, 0, -30), "upperwing.L": (-18, -28, -5)}); pose("mantle", 2400, {"head": (20, 0, -25)})
-key_loc_rot(rig, 2400, PM + Vector((0, 0, 0.01)), R(0, 0, YAW - 38))
+key_loc_rot(rig, 2400, PM + Vector((0, 0, 0.01)), R(0, 0, YAW + 44))
 
 # ------------------------------------------------------------------ beak states (one instance visible at a time)
 intact, stump, tip = D["Beak_intact"], D["Beak_stump"], D["Beak_tip"]
@@ -342,7 +342,7 @@ bpy.ops.object.shade_smooth(); tw.data.materials.append(bpy.data.materials["PH_t
 import bpy as _b
 _b.context.view_layer.objects.active = tw
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.sphere_project(); bpy.ops.object.mode_set(mode='OBJECT')
-TW0 = Vector((0.38, 7.0, TZ + 0.012))
+TW0 = Vector((0.38, 7.18, TZ + 0.012))
 key_vis(tw, 1, False); key_vis(tw, F_TP, True)
 key_loc_rot(tw, F_TP, TW0, R(0, 0, 0)); key_loc_rot(tw, 1880, TW0, R(0, 0, 0))
 key_loc_rot(tw, 1912, TW0 + Vector((0.22, 0.12, -0.07)), R(0, 18, 25)); key_loc_rot(tw, 2400, TW0 + Vector((0.22, 0.12, -0.07)), R(0, 18, 25))
@@ -352,7 +352,7 @@ pr = D.get("Printing_beak")
 if pr:
     pr.data = tip.data.copy(); pr.data.name = "Print_tip_mesh"
     pla = bpy.data.materials.new("PLA_ivory"); pla.use_nodes = True; pp = pla.node_tree.nodes["Principled BSDF"]
-    pp.inputs["Base Color"].default_value = (0.93, 0.88, 0.74, 1); pp.inputs["Roughness"].default_value = 0.35
+    pp.inputs["Base Color"].default_value = (0.96, 0.96, 0.93, 1); pp.inputs["Roughness"].default_value = 0.35
     pp.inputs["Subsurface Weight"].default_value = 0.25; pp.inputs["Subsurface Radius"].default_value = (0.004, 0.004, 0.003)
     wv = pla.node_tree.nodes.new("ShaderNodeTexWave"); wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'; wv.inputs["Scale"].default_value = 900
     bpn = pla.node_tree.nodes.new("ShaderNodeBump"); bpn.inputs["Strength"].default_value = 0.2; bpn.inputs["Distance"].default_value = 0.0003

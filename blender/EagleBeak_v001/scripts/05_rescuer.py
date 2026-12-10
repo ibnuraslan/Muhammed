@@ -59,7 +59,7 @@ def reach_pinch(f, target, palm_n, finger_d, pose="pinch", s_="R"):
     place_hand(RR, s_, f, target - Vector(finger_d).normalized() * 0.07, Vector(palm_n), Vector(finger_d))
     apply_pose(RR, s_, pose, f)
     pb = RR.pose.bones["IK_hand." + s_]; Rl = RR.data.bones["IK_hand." + s_].matrix_local.to_3x3().inverted()
-    for _ in range(3):
+    for _ in range(10):
         e = target - pinch_pt(f, s_)
         pb.location = pb.location + Rl @ (RR.matrix_world.inverted().to_3x3() @ e)
         pb.keyframe_insert("location", frame=f, group=pb.name)
@@ -135,15 +135,21 @@ F_PEEL = B4 + 36
 follow(pu, headM, F_TP, F_PEEL - 6, PU_OFF, step=4)
 # pin hidden until B6; tweezers lie on the table, picked during B5 (off camera)
 key_vis(pin, 1, False); key_vis(twz, 1, False); key_vis(twz, F_TP, True)
-TW_TABLE = Matrix.Translation(Vector((-0.50, 7.20, TZ + 0.0035))) @ Euler((0, 0, math.radians(-150))).to_matrix().to_4x4()
+def tw_rot(d):
+    y_ = Vector(d).normalized(); x_ = y_.cross(Vector((0, 0, 1))).normalized(); z_ = x_.cross(y_)
+    return Matrix((x_, y_, z_)).transposed().to_4x4()
+sc.frame_set(1330); _Hm = rig.matrix_world @ rig.pose.bones["head"].matrix @ HBR
+AXW0 = (_Hm.to_3x3() @ Vector((0, -1, -0.35)).normalized()).normalized()      # beak axis (forward) in world at the pin beat
+TW_DIR0 = Vector((-AXW0.x, -AXW0.y, 0)).normalized()                           # tweezers point back into the stump
+TW_TABLE = Matrix.Translation(Vector((-0.58, 7.22, TZ + 0.0035))) @ tw_rot(TW_DIR0)
 keyM(twz, F_TP, TW_TABLE)
 key_vis(tip, 1, False)
 
 # ---------------- body: standing behind the table, leaning in to work
 for f, kw in ((F_TP, dict(lean=10, head=(16, -8))), (700, dict(lean=16, head=(22, -10))), (790, dict(lean=18, head=(24, -12))),
               (860, dict(lean=12, head=(10, -16), twist=-6)), (980, dict(lean=12, head=(12, -10), twist=-4)),
-              (1040, dict(lean=10, head=(14, -6))), (1150, dict(lean=8, head=(10, 4))), (1269, dict(lean=16, head=(22, -10))),
-              (1400, dict(lean=18, head=(24, -12))), (1518, dict(lean=17, head=(24, -10))), (1640, dict(lean=18, head=(24, -10))), (1675, dict(lean=30, head=(30, -14), dx=-0.18, dy=-0.05)), (1770, dict(lean=30, head=(30, -14), dx=-0.18, dy=-0.05)), (1805, dict(lean=18, head=(24, -12))),
+              (1040, dict(lean=10, head=(14, -6))), (1150, dict(lean=8, head=(10, 4))), (1262, dict(lean=12, head=(14, -6))), (1290, dict(lean=30, head=(10, -12), dx=-0.18, dy=-0.05)),
+              (1400, dict(lean=30, head=(10, -12), dx=-0.18, dy=-0.05)), (1518, dict(lean=30, head=(10, -12), dx=-0.18, dy=-0.05)), (1640, dict(lean=30, head=(10, -12), dx=-0.18, dy=-0.05)), (1675, dict(lean=30, head=(8, -14), dx=-0.18, dy=-0.05)), (1770, dict(lean=30, head=(8, -14), dx=-0.18, dy=-0.05)), (1805, dict(lean=18, head=(24, -12))),
               (1843, dict(lean=14, head=(18, -6))), (1900, dict(lean=4, head=(6, 0), dy=0.12)), (1960, dict(lean=2, head=(-2, 6), dy=0.18)),
               (2010, dict(lean=0, head=(-8, 10), dy=0.2)), (2060, dict(lean=0, head=(-4, 4), dy=0.2)), (2400, dict(lean=0, head=(-2, 2), dy=0.2))):
     stand(f, **kw)
@@ -151,7 +157,7 @@ stand(1, lean=10, head=(16, -8))
 
 # ---------------- left hand: flat on the towelled back, palm down, fingers toward the camera side (-Y)
 def left_on_towel(f, dx=0.0):
-    x, y = 0.30 + dx, 7.10
+    x, y = 0.30 + dx, 7.26
     hand("L", f, (x, y, TZ + 0.012 + 0.137 + 0.016), (0, 0, -1), (0, -1, 0.0), "flat_palm")
 sc.frame_set(F_TP)
 for f in (1, F_TP, 760, 900, 1044, 1269, 1600, 1843):
@@ -209,21 +215,29 @@ apply_pose(RR, "R", "pinch", 1150)
 def tip_target(f, along):
     Hm = headM(f); return Hm @ (PIN_SEAT + AX * along)
 # wrist keys: move the wrist so the tweezer tip (local +Y 0.11 m) reaches the target, keeping the hand orientation of the grab
-def wrist_for_tip(f, target, extra_rot=(0, 0, 0)):
-    Wg = wr(1150); tipL = OFFT @ Vector((0, 0.108, 0))
-    Rm = Euler([math.radians(r) for r in extra_rot]).to_matrix().to_4x4() @ Wg.to_3x3().to_4x4()
-    M = Rm.copy(); M.translation = target - (Rm.to_3x3() @ tipL)
+def wrist_for_tip(f, target, extra_rot=(0, 0, 0), dirw=None):
+    Hm_ = headM(f); axw_ = (Hm_.to_3x3() @ AX).normalized()
+    Mtw = tw_rot(dirw if dirw is not None else (-axw_ + Vector((0, 0, -0.15))))
+    Mtw.translation = target - Mtw.to_3x3() @ Vector((0, 0.108, 0))
+    M = Mtw @ OFFT.inverted()
     Rg.key_world("IK_hand.R", f, RR.matrix_world.inverted() @ M)
+    pb_ = RR.pose.bones["IK_hand.R"]; Rl_ = RR.data.bones["IK_hand.R"].matrix_local.to_3x3().inverted()
+    for _ in range(10):
+        e = target - (wr(f) @ OFFT) @ Vector((0, 0.108, 0))
+        pb_.location = pb_.location + Rl_ @ (RR.matrix_world.inverted().to_3x3() @ e); pb_.keyframe_insert("location", frame=f, group=pb_.name)
+    print("TWZ", f, round((target - (wr(f) @ OFFT) @ Vector((0, 0.108, 0))).length * 1000, 1), "mm")
 OFFT = wr(1150).inverted() @ TW_TABLE
 ROT_T = (0, 0, 40)
-wrist_for_tip(1200, tip_target(1200, 0.06) + Vector((0, 0.10, 0.03)), ROT_T)
-wrist_for_tip(1280, tip_target(1280, 0.030), ROT_T)
-wrist_for_tip(1330, tip_target(1330, 0.018), ROT_T)
-wrist_for_tip(1385, tip_target(1385, 0.003), ROT_T)
-wrist_for_tip(1395, tip_target(1395, 0.003), ROT_T)
-wrist_for_tip(1440, tip_target(1440, 0.04) + Vector((0, 0.03, 0.04)), ROT_T)
+Rg.key_world("IK_hand.R", 1200, RR.matrix_world.inverted() @ (Matrix.Translation(Vector((0, 0, 0.06))) @ TW_TABLE @ OFFT.inverted()))
+wrist_for_tip(1300, tip_target(1300, 0.070), ROT_T)
+wrist_for_tip(1330, tip_target(1330, 0.040), ROT_T)
+wrist_for_tip(1360, tip_target(1360, 0.030), ROT_T)
+wrist_for_tip(1385, tip_target(1385, 0.020), ROT_T)
+wrist_for_tip(1395, tip_target(1395, 0.020), ROT_T)
+DISH = Vector((-0.44, 7.04, TZ + 0.012))
+wrist_for_tip(1430, tip_target(1430, 0.05), ROT_T)
 apply_pose(RR, "R", "pinch", 1200); apply_pose(RR, "R", "pinch", 1440)
-twz_on_hand(1150, 1470)
+twz_on_hand(1150, 1658)
 # pin: in the tweezer tips until 1390, then seated in the stump (follows the head)
 sc.frame_set(1270)
 key_vis(pin, 1269, True)
@@ -233,54 +247,62 @@ def pin_in_tweezers(f):
 for f in list(range(1269, 1391, 2)):
     tw_tip = (wr(f) @ OFFT) @ Vector((0, 0.108, 0))
     Hm = headM(f); axw = (Hm.to_3x3() @ AX).normalized()
-    M = Matrix.Translation(tw_tip + axw * 0.009) @ axw.to_track_quat('Y', 'Z').to_matrix().to_4x4()
+    M = Matrix.Translation(tw_tip - axw * 0.009) @ axw.to_track_quat('Y', 'Z').to_matrix().to_4x4()
     keyM(pin, f, M)
-follow(pin, headM, 1392, 1612, pin_rest(PIN_SEAT), step=6)
+follow(pin, headM, 1392, 1612, pin_rest(PIN_SEAT + AX * 0.002), step=6)
 key_vis(pin, 1613, False)   # covered by the seated tip from here
-# lay the tweezers back on the table 1470-1500
-wrist_for_tip(1480, Vector((-0.55, 7.15, TZ + 0.04)), ROT_T)
-sc.frame_set(1490)
-TW_DOWN = Matrix.Translation(Vector((-0.55, 7.25, TZ + 0.0035))) @ Euler((0, 0, math.radians(-160))).to_matrix().to_4x4()
-keyM(twz, 1494, TW_DOWN); keyM(twz, 2400, TW_DOWN)
-apply_pose(RR, "R", "relaxed", 1500); rest_R(1510)
-
 # B7: pinch the printed tip from a tray on the table, slide it onto the pin, release; syringe glue bead; UV cure
 tray = D.get("Exam_mat")
-TIP_TRAY = Matrix.Translation(Vector((-0.40, 7.18, TZ + 0.020))) @ Euler((math.radians(-90), 0, math.radians(-90))).to_matrix().to_4x4()
-key_vis(tip, 1500, True)
+sc.frame_set(1560); _Hs = rig.matrix_world @ rig.pose.bones["head"].matrix @ HBR
+TIP_TRAY = Matrix.Translation(Vector((-0.50, 7.02, TZ + 0.012))) @ _Hs.to_3x3().to_4x4()
+key_vis(tip, 1400, True)
 SEATED = pin_rest(PIN_SEAT) @ Matrix.Identity(4)   # the tip mesh is in head-rest space already: seated == identity offset
 # tip mesh vertices are in rest space -> world = headM(f) @ I when seated; on the tray we move its centre
 tipc = Vector(np.mean([v.co[:] for v in tip.data.vertices], 0))
 def tip_world_from_centre(Mc):  # Mc: world matrix of the tip centre -> object matrix (mesh offset by -tipc)
     return Mc @ Matrix.Translation(-tipc)
-keyM(tip, 1500, tip_world_from_centre(TIP_TRAY))
+
 sc.frame_set(1530)
 tipobj_eval = tip
-reach_pinch(1530, TIP_TRAY.translation + Vector((0, 0, 0.014)), (0, 0, -1), (-0.3, -1, 0))
-apply_pose(RR, "R", "pinch", 1530)
-OFFP = wr(1530).inverted() @ tip.matrix_world.copy()
-# slide: approach 1560 (tip 2 cm in front of the seat along the axis), seated 1610
+# the tweezers (still in the right hand) pick the printed tip off the tray and slide it onto the pin
+GRIP = Vector((0.014, -0.508, 0.072))                   # camera-side face of the printed tip (head-rest space)
+def tipobj_on_tray(): return tip_world_from_centre(TIP_TRAY)
+twf = lambda f: wr(f) @ OFFT @ Matrix.Translation(Vector((0, 0.108, 0)))
 def seat_frame(f, along):
     return headM(f) @ Matrix.Translation(AX * along)
-def wrist_for_tipobj(f, Mtip):
-    M = Mtip @ OFFP.inverted(); Rg.key_world("IK_hand.R", f, RR.matrix_world.inverted() @ M)
-wrist_for_tipobj(1565, seat_frame(1565, 0.025)); wrist_for_tipobj(1585, seat_frame(1585, 0.016)); wrist_for_tipobj(1612, seat_frame(1612, 0.0))
-wrist_for_tipobj(1620, seat_frame(1620, 0.0))
-apply_pose(RR, "R", "pinch", 1620); apply_pose(RR, "R", "relaxed", 1632)
-follow(tip, wr, 1530, 1560, OFFP)
-# blend the carried pose into the exact head-locked seat: bake through the seat frames
-for f in range(1560, 1621, 2):
-    u = (f - 1560) / 60.0; along = 0.025 * (1 - u)
-    keyM(tip, f, seat_frame(f, along))
-follow(tip, headM, 1622, 2400, Matrix.Identity(4), step=4)
-rest_R(1640, y=7.25)
+wrist_for_tip(1470, DISH + Vector((0, 0, 0.004)), ROT_T, dirw=Vector((0.25, -0.2, -1.0)))
+wrist_for_tip(1478, DISH + Vector((0, 0, 0.004)), ROT_T, dirw=Vector((0.25, -0.2, -1.0)))
+wrist_for_tip(1500, DISH + Vector((0, 0, 0.03)), ROT_T, dirw=Vector((0.25, -0.2, -1.0)))
+# the tip is picked up off camera at the top of the retract (1470): from then on it sits in the tweezer tips
+_Rh = headM(1560).to_3x3()
+M_pick = Matrix.Translation(DISH) @ _Rh.to_4x4() @ Matrix.Translation(-GRIP)
+keyM(tip, 1400, M_pick); keyM(tip, 1474, M_pick)
+sc.frame_set(1474); OFFX = twf(1474).inverted() @ M_pick
+print('PICK_GAP', round((twf(1474).translation - DISH).length * 1000, 1), 'mm')
+def seat_frame(f, along):
+    return headM(f) @ Matrix.Translation(AX * along)
+for f, al in ((1580, 0.035), (1592, 0.02), (1604, 0.008), (1612, 0.0)):
+    wrist_for_tip(f, seat_frame(f, al) @ GRIP, ROT_T)
+follow(tip, twf, 1475, 1579, OFFX)
+for f in range(1580, 1613, 2):
+    u = (f - 1580) / 32.0; keyM(tip, f, seat_frame(f, 0.035 * (1 - u)))
+follow(tip, headM, 1613, 2400, Matrix.Identity(4), step=4)
+# release, retract and lay the tweezers down (1612-1650), hand free for the syringe at 1660
+wrist_for_tip(1626, seat_frame(1626, 0.035) @ GRIP, ROT_T)
+TW_DOWN = Matrix.Translation(Vector((-0.58, 7.22, TZ + 0.0035))) @ tw_rot(TW_DIR0)
+Rg.key_world("IK_hand.R", 1646, RR.matrix_world.inverted() @ (TW_DOWN @ OFFT.inverted()))
+sc.frame_set(1646); keyM(twz, 1660, TW_DOWN); keyM(twz, 2400, TW_DOWN)
 # syringe: lies on the table; wrap grip at 1660, glue along the seam 1690-1770, put back 1790
 sc.frame_set(1650); bpy.context.view_layer.update(); SY0 = syr.matrix_world.copy(); print('SY0', SY0.translation)
 grip_object(RR, "R", 1660, syr, SY0 @ Vector((0, 0, -0.03)), (0, 0, -1))
 apply_pose(RR, "R", "wrap_grip", 1660)
 OFFS = wr(1660).inverted() @ SY0
 # seam points (head-rest space) around the joint on the camera side
-SEAM = [Vector((0.021, -0.486, 0.090)), Vector((0.024, -0.489, 0.074)), Vector((0.021, -0.493, 0.058)), Vector((0.014, -0.497, 0.044))]
+CUT_CO_, CUT_NO_ = Vector((0, -0.488, 0.07)), Vector((0, 1, 0.35)).normalized()
+edge = sorted([v.co.copy() for v in D["Beak_stump"].data.vertices if abs((v.co - CUT_CO_).dot(CUT_NO_)) < 0.0008 and v.co.x > 0.004],
+              key=lambda c: -c.z)
+SEAM = [edge[int(i * (len(edge) - 1) / 3)] + Vector((0.0012, 0, 0)) for i in range(4)] if len(edge) >= 4 else [Vector((0.02, -0.49, 0.08 - 0.01 * i)) for i in range(4)]
+print("SEAM", [tuple(round(x, 4) for x in s_) for s_ in SEAM])
 def wrist_for_nozzle(f, target):
     nozL = Vector((0, 0, 0.060))    # syringe needle tip in its local space (along +Z, 12 cm long, origin centred)
     Ms = Matrix.Translation(target) @ (Vector((0.15, -0.45, -0.88)).normalized().to_track_quat('Z', 'Y').to_matrix().to_4x4()) @ Matrix.Translation(-nozL)
@@ -294,11 +316,18 @@ def wrist_for_nozzle(f, target):
 for i, f in enumerate((1690, 1716, 1742, 1768)):
     wrist_for_nozzle(f, headM(f) @ SEAM[i])
 wrist_for_nozzle(1780, headM(1780) @ (SEAM[-1] + Vector((-0.02, 0.01, 0.03))))
-follow(syr, wr, 1660, 1790, OFFS)
-keyM(syr, 1800, SY0); keyM(syr, 2400, SY0)
-apply_pose(RR, "R", "relaxed", 1800); rest_R(1810, y=7.28)
+# put the syringe back down: the hand carries it to its table spot, then lets go
+pbh = RR.pose.bones["IK_hand.R"]; Rlh = RR.data.bones["IK_hand.R"].matrix_local.to_3x3().inverted()
+Rg.key_world("IK_hand.R", 1796, RR.matrix_world.inverted() @ (SY0 @ OFFS.inverted()))
+for _ in range(10):
+    e = SY0.translation - (wr(1796) @ OFFS).translation
+    pbh.location = pbh.location + Rlh @ (RR.matrix_world.inverted().to_3x3() @ e); pbh.keyframe_insert("location", frame=1796, group=pbh.name)
+print("SYRINGE_DOWN_ERR", round((SY0.translation - (wr(1796) @ OFFS).translation).length * 1000, 1), "mm")
+follow(syr, wr, 1660, 1796, OFFS)
+keyM(syr, 1798, SY0); keyM(syr, 2400, SY0)
+apply_pose(RR, "R", "wrap_grip", 1796); apply_pose(RR, "R", "relaxed", 1806); rest_R(1818, y=7.28)
 # glue bead: a curve along the seam (head-rest space), growing with the nozzle, then baked to the head
-cu = bpy.data.curves.new("Glue_bead", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.0012; cu.bevel_resolution = 3
+cu = bpy.data.curves.new("Glue_bead", 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.0016; cu.bevel_resolution = 3
 spl = cu.splines.new('POLY'); spl.points.add(len(SEAM) - 1)
 for i, p in enumerate(SEAM): spl.points[i].co = (p.x, p.y, p.z, 1)
 gb = bpy.data.objects.new("Glue_bead", cu); link(gb, "Props")
@@ -381,7 +410,7 @@ prt.data.materials.clear(); prt.data.materials.append(pm)
 for poly in prt.data.polygons: poly.material_index = 0
 # lie it on its side (local X up): rotate -90 about Y, sit on the bed under the nozzle
 co = np.array([v.co[:] for v in prt.data.vertices]); cc = Vector((co.min(0) + co.max(0)) / 2)
-prt.data.transform(Matrix.Translation(-cc)); prt.data.transform(Euler((0, math.radians(-90), 0)).to_matrix().to_4x4())
+prt.data.transform(Matrix.Translation(-cc)); prt.data.transform(Vector((0, 1, 0.35)).normalized().rotation_difference(Vector((0, 0, -1))).to_matrix().to_4x4())
 co = np.array([v.co[:] for v in prt.data.vertices]); zmin = float(co[:, 2].min())
 nz_ = D["Nozzle"]; bpy.context.view_layer.update(); NZ0 = nz_.matrix_world.copy()
 dg_ = bpy.context.evaluated_depsgraph_get()
@@ -416,5 +445,37 @@ ng = bpy.data.lights.new("Nozzle_glow", 'POINT'); ng.energy = 0.0; ng.color = (1
 ngo = bpy.data.objects.new("Nozzle_glow", ng); link(ngo, "Lights"); ngo.parent = hn; ngo.location = (0, 0.0, -0.004)
 for f, e in ((1, 0), (1145, 0), (1152, 1.2), (1262, 1.2), (1268, 0)):
     ng.energy = e; ng.keyframe_insert("energy", frame=f)
+# ---- DA KRAS FILMS logo: chest print on the scrub top (follows the chest bone) + CAD software wallpaper corner
+LOGO_W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../assets/brand/DaKrasFilms_logo_white.png"))
+def logo_mat(name, path, emit=0.0):
+    img = bpy.data.images.load(path); m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; p = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; nt.links.new(t.outputs["Color"], p.inputs["Base Color"]); nt.links.new(t.outputs["Alpha"], p.inputs["Alpha"])
+    p.inputs["Roughness"].default_value = 0.6
+    if emit: nt.links.new(t.outputs["Color"], p.inputs["Emission Color"]); p.inputs["Emission Strength"].default_value = emit
+    return m, img.size[1] / img.size[0]
+mL, asp = logo_mat("Logo_chest_mat", LOGO_W)
+sc.frame_set(1); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+shirt = next(o for o in RR.children if "casualsuit" in o.name)
+chest_b = next(n for n in ("spine02", "spine03", "spine01") if n in RR.pose.bones)
+sb = RR.matrix_world @ RR.pose.bones[chest_b].head
+orig = Vector((sb.x + 0.085, sb.y - 0.5, sb.z + 0.10))
+se = shirt.evaluated_get(dg); inv = shirt.matrix_world.inverted()
+ok, loc, nrm, _ = se.ray_cast(inv @ orig, (inv.to_3x3() @ Vector((0, 1, 0))).normalized())
+hitw = shirt.matrix_world @ loc; nw = (shirt.matrix_world.to_3x3() @ nrm).normalized()
+print("CHEST_LOGO", ok, hitw, nw)
+bpy.ops.mesh.primitive_plane_add(size=1); lg = bpy.context.object; lg.name = "Logo_chest"; lg.scale = (0.10, 0.10 * asp, 1)
+bpy.ops.object.transform_apply(scale=True)
+lg.data.materials.append(mL)
+lg.matrix_world = Matrix.Translation(hitw + nw * 0.004) @ nw.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+mw = lg.matrix_world.copy(); lg.parent = RR; lg.parent_type = 'BONE'; lg.parent_bone = chest_b
+bpy.context.view_layer.update(); lg.matrix_world = mw
+link(lg, "Rescuer")
+# CAD wallpaper logo (top-left of the screen content)
+mS, asp2 = logo_mat("Logo_screen_mat", LOGO_W, emit=1.2)
+bpy.ops.mesh.primitive_plane_add(size=1); ls_ = bpy.context.object; ls_.name = "Logo_screen"
+ls_.scale = (SW * 0.30, SW * 0.30 * asp2, 1); bpy.ops.object.transform_apply(scale=True); ls_.data.materials.append(mS)
+right = Vector((0, 0, 1)).cross(SN).normalized()
+ls_.matrix_world = Matrix.Translation(SC + SN * 0.004 - right * SW * 0.30 + Vector((0, 0, SH * 0.33))) @ SN.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+link(ls_, "Clinic")
 print("RESCUER_DONE")
 bpy.ops.wm.save_as_mainfile(filepath=OUT)

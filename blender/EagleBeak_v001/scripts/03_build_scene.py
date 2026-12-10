@@ -49,7 +49,7 @@ def mat(name, color, rough=0.5, metal=0.0, emit=None, ew=0.0, sss=0.0, coat=0.0,
     return m
 
 M_ROCK = ph_mat("aerial_rocks_02", tint=(1.05, 0.95, 0.85, 1))
-M_CLIFF = ph_mat("aerial_rocks_02", tint=(0.9, 0.95, 0.9, 1), scale=0.08)
+M_CLIFF = ph_mat("aerial_rocks_02", tint=(0.9, 0.95, 0.9, 1), scale=0.025)
 M_WOOD = ph_mat("wood_table_001")
 M_WALL = ph_mat("plastered_wall_02", tint=(0.25, 0.75, 0.72, 1))
 M_FLOOR = ph_mat("brushed_concrete", tint=(0.75, 0.6, 0.5, 1))
@@ -120,7 +120,7 @@ bank.data.materials.append(M_GRASS); link(bank, "River")
 # near bank (camera side, y<-6) so the river reads as a river
 nb = bank.copy(); nb.data = bank.data.copy(); nb.name = "Bank_near"; nb.scale.y = -1; nb.location.y = -4.0; link(nb, "River")
 # gorge cliffs far behind both banks
-for nm, y, h in (("Cliff_far", 48, 26), ("Cliff_near", -75, 12)):
+for nm, y, h in (("Cliff_far", 48, 26), ("Cliff_near", -62, 14)):
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=160, y_subdivisions=40, size=1); c = bpy.context.object; c.name = nm
     c.scale = (220, h, 1); bpy.ops.object.transform_apply(scale=True)
     c.rotation_euler.x = math.radians(80 if y > 0 else -80); c.location = (0, y, h * 0.45)
@@ -134,6 +134,10 @@ X0, X1, Y0, Y1, H = -3.2, 3.2, 5.0, 11.0, 3.0
 T = 0.15
 M_FRAME = mat("Window_frame", (0.92, 0.92, 0.88, 1), 0.4)
 M_ROOF = mat("Roof_metal", (0.18, 0.22, 0.26, 1), 0.45, 0.6)
+_rn = M_ROOF.node_tree; _wv = _rn.nodes.new("ShaderNodeTexWave"); _wv.bands_direction = 'X'; _wv.inputs["Scale"].default_value = 18
+_tc = _rn.nodes.new("ShaderNodeTexCoord"); _rn.links.new(_tc.outputs["Object"], _wv.inputs["Vector"])
+_bp = _rn.nodes.new("ShaderNodeBump"); _bp.inputs["Strength"].default_value = 0.6; _rn.links.new(_wv.outputs["Fac"], _bp.inputs["Height"])
+_rn.links.new(_bp.outputs["Normal"], _rn.nodes["Principled BSDF"].inputs["Normal"])
 box("Floor", (X1 - X0, Y1 - Y0, 0.1), (0, (Y0 + Y1) / 2, FZ - 0.05), M_FLOOR, "Clinic")
 box("Ceiling", (X1 - X0 + 0.6, Y1 - Y0 + 0.6, 0.15), (0, (Y0 + Y1) / 2, FZ + H + 0.07), M_ROOF, "Clinic")
 WX0, WX1, WZ0, WZ1 = -0.8, 0.8, FZ + 1.0, FZ + 2.25
