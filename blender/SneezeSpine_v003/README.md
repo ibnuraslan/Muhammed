@@ -1,7 +1,7 @@
-# SneezeSpine_v002: C12 "One Sneeze Left Her Unable To Move" (batch 3, built from scratch)
+# SneezeSpine_v003: C12 "One Sneeze Left Her Unable To Move" (batch 3, built from scratch)
 
-**Status: READY** (signed off by the director on v002 211ec53, md5 7a7f87b157900e19526d6e263264e022; render check PASS below).
-- Deliverable: `SneezeSpine_v002_60fps.blend` (31 MB, everything packed, client VO packed as the "VO" strip at frame 1).
+**Status: IN REVIEW** (v003 = v002 with the packager texture de-dup fixed; render check PASS below; awaiting the director).
+- Deliverable: `SneezeSpine_v003_60fps.blend` (35 MB, everything packed, client VO packed as the "VO" strip at frame 1).
 - Preview (the packed file, 270x480 every 5th frame, VO + SFX bed): `review/preview.mp4`.
 
 ## Spec
@@ -85,19 +85,22 @@
 - Sofa cushion: readable f481–576 (1.6 s). Bedroom print: readable f921–1021 (1.7 s), then it is swapped for wave art off-screen. Neither is mirrored.
 
 ## Render check: PASS
-Run on the exact delivered file: `blender --factory-startup -b SneezeSpine_v002_60fps.blend --python scripts/render_check.py -- out 1,250,1230,1500,1860`, on a 4-core CPU at 1080x1920.
+Run on the exact delivered file: `blender --factory-startup -b SneezeSpine_v003_60fps.blend --python scripts/render_check.py -- out 1,1101,1230,1500,1860`, on a 4-core CPU at 1080x1920.
 | Check | Result |
 |---|---|
 | Libraries / unpacked images / drivers / texts | 0 / none / 0 / none |
 | Sound | C12_VO.mp3 packed, strip "VO" at frame 1 |
 | Camera | one camera (CAM_Film), no markers |
-| Output | 1080x1920, 60 fps, frames 1–2174, `//render/SneezeSpine_v002_####.png`, Cycles 9 spp adaptive 0.06 + OIDN, 5 transparent bounces, AgX Punchy |
-| f1 (sneeze) | 63 s |
-| f250 (rupture x-ray) | 86 s |
-| f1230 (hallucination) | 75 s |
-| f1500 (surgery x-ray) | 76 s |
+| Output | 1080x1920, 60 fps, frames 1–2174, `//render/SneezeSpine_v003_####.png`, Cycles 9 spp adaptive 0.06 + OIDN, 5 transparent bounces, AgX Punchy |
+| f1 (sneeze) | 58 s |
+| f1101 (bedroom, nightstand) | 63 s |
+| f1230 (hallucination) | 78 s |
+| f1500 (surgery x-ray) | 77 s |
 | f1860 (park) | 53 s |
-Budget: 120 s per frame. The full-res frames were inspected (clean, all real images).
+Budget: 120 s per frame. The full-res frames were inspected: no pink or wrong textures.
+
+## v003: texture de-dup fix (director's texture check)
+The v002 packager merged images by base name + size, which joined 6 DIFFERENT GLB textures: the nightstand wood (material framelegs: Image_0/1/2.002) and the park bench metal (material Metal: Image_0/1/2.004) were swapped for an unused pale-beige texture (Image_0/1/2.001, left over from the discarded bed GLB). `scripts/03_package.py` now merges only pixel-identical images (size + pixel MD5). Everything else is identical to the signed-off v002 (same unpacked source).
 
 ## v002 (director notes on v001 3aa0683)
 - Surgery x-ray made contrasty: the gown (the haze) opens a wider glass window in the OR only; the table pad under her goes near-black (the x-ray backdrop); the drape loses its milky rim; bones/cage/screws glow brighter. The rupture x-ray (approved) is unchanged.
