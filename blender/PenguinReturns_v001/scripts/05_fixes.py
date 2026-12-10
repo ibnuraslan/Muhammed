@@ -123,27 +123,28 @@ for f, s_, j in ((740, 0.0, 0.0), (746, 1.0, 0.45), (752, 1.0, 0.25), (758, 1.0,
     fs(f); key_face(MAN, f, smile=s_, jaw=j, brow=0.4 if s_ else 0.0, squint=0.5 if s_ else 0.0)
 for f, s_ in ((418, 0.2), (424, 0.8), (446, 0.8)):
     fs(f); key_face(MAN, f, smile=s_, jaw=0.1, brow=0.3)
-log("face keys: laugh 746-764, smile 424-446")
+for b_, d_ in (("neck02", 6.0), ("head", 9.0)): add_rot(MAN, b_, 748, 762, 5, (1, 0, 0), d_ * SGN_BACK)
+log("face keys: laugh 746-764 (head thrown back), smile 424-446")
 
 # ======================================================================= 4. silver hair (was a flat mid grey that read as a cap)
 for m_ in sc.get("GREY", []):
     n = bpy.data.materials[m_].node_tree.nodes.get("AGE_MIX")
     if not n: continue
     nt = bpy.data.materials[m_].node_tree
-    tc = nt.nodes.new('ShaderNodeTexCoord'); wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'
-    wv.inputs['Scale'].default_value = 18; wv.inputs['Distortion'].default_value = 7; wv.inputs['Detail'].default_value = 4; wv.inputs['Detail Scale'].default_value = 2.5
+    tc = nt.nodes.new('ShaderNodeTexCoord'); wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.wave_profile = 'SIN'
+    wv.inputs['Scale'].default_value = 160; wv.inputs['Distortion'].default_value = 1.2; wv.inputs['Detail'].default_value = 2; wv.inputs['Detail Scale'].default_value = 1.0
     nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 140; nz.inputs['Detail'].default_value = 6
     mx = nt.nodes.new('ShaderNodeMath'); mx.operation = 'MULTIPLY'
     rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = 0.25; rp.color_ramp.elements[1].position = 0.75
-    rp.color_ramp.elements[0].color = (0.14, 0.135, 0.13, 1); rp.color_ramp.elements[1].color = (0.82, 0.81, 0.79, 1)
-    nt.links.new(tc.outputs['UV'], wv.inputs['Vector']); nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    rp.color_ramp.elements[0].color = (0.30, 0.29, 0.28, 1); rp.color_ramp.elements[1].color = (0.84, 0.83, 0.81, 1)
+    nt.links.new(tc.outputs['Object'], wv.inputs['Vector']); nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
     nt.links.new(wv.outputs['Fac'], mx.inputs[0]); nt.links.new(nz.outputs['Fac'], mx.inputs[1])
     m2 = nt.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; m2.inputs[1].default_value = 1.6
     nt.links.new(mx.outputs[0], m2.inputs[0]); nt.links.new(m2.outputs[0], rp.inputs['Fac'])
     nt.links.new(rp.outputs['Color'], n.inputs['B'])
     bs = [x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED']
     if bs and not bs[0].inputs['Normal'].is_linked:
-        bm = nt.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = 0.6; bm.inputs['Distance'].default_value = 0.002
+        bm = nt.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = 0.3; bm.inputs['Distance'].default_value = 0.002
         nt.links.new(mx.outputs[0], bm.inputs['Height']); nt.links.new(bm.outputs['Normal'], bs[0].inputs['Normal'])
 log("hair AGE_MIX colour -> streaky silver strands (wave x noise) + strand bump")
 
@@ -169,6 +170,27 @@ def arm_pull(s, min_bend=20.0, target_bend=27.0):
     return n
 for s in "LR":
     log("arm pull", s, "keys moved", arm_pull(s))
+def arm_in(s, lim=0.24):
+    """hanging hands (well below the shoulder, not on the penguin) come in toward the thighs: no A-pose"""
+    pb = MAN.pose.bones["IK_hand." + s]; n = 0
+    fx = fc_find(MAN, f'pose.bones["IK_hand.{s}"].location', 0)
+    frames = sorted(({k.co.x for k in fx.keyframe_points} if fx else set()) | set(float(x) for x in range(1, END + 1, 2)))
+    for f in frames:
+        fs(f)
+        SL, SR = wb(MAN, "upperarm01.L"), wb(MAN, "upperarm01.R"); S = SL if s == "L" else SR
+        T = wb(MAN, "IK_hand." + s)
+        if T.z > S.z - 0.30: continue
+        Pb = bvh(O["Peng.body"]); hit = Pb.find_nearest(wb(MAN, "wrist." + s))
+        if hit[0] is not None and hit[3] < 0.15: continue
+        X = SL - SR; X.z = 0; X.normalize(); C = (SL + SR) / 2
+        o = (T - C).dot(X); want = lim if s == "L" else -lim
+        if (s == "L" and o <= lim) or (s == "R" and o >= -lim): continue
+        dW = X * (want - o)
+        M = pb.matrix.copy(); M.translation += MAN.matrix_world.inverted().to_3x3() @ dW; pb.matrix = M
+        pb.keyframe_insert("location", frame=f); n += 1
+    return n
+for s in "LR":
+    log("arm in (no A-pose)", s, "keys moved", arm_in(s))
 
 # ======================================================================= 6. rocks that pass in front of the lens: removed
 def near_rocks():
@@ -289,14 +311,14 @@ reaim(330, 366, 8, lambda f: sum(logo_pts(f), Vector()) / 3, logo_pts)
 # --- B3 the snap (419-447): his warm smile, tight on the face (the fish leaves the frame below)
 face_shot(419, 447, dist=0.95, side=0.35, dz=0.06, lens=55, push=0.10)
 # --- B3->B4 whip: hold the table, hard cut on the relocation (534) to the shore pose
-hold(524, 533, 523); hold(534, 546, 546)
+hold(524, 533, 523); hold(534, 556, 557)
 # --- B4 laugh with the penguin beside him (738-764), then hard cut to the shore (penguin relocates at 765)
 yw, pt = yaw_pitch_of(752)
 fit_shot(738, 764, lambda f: (fs(f), [wb(MAN, "head", True) + UP * 0.06, wb(MAN, "head"), wb(PENG, "head", True) + UP * 0.03, wb(PENG, "chest")])[1],
          yw, -4, lens=38, margin=0.82, dmin=1.4)
 hold(765, 770, 771)
 # --- B5: the penguin enters the surf (816-879) -> on the man watching (his standing shot), continuous from 880
-hold(810, 879, 880)
+hold(796, 879, 880)
 # --- B6: he walks off frame right (990-1031) -> keep him framed, head in
 reaim(990, 1031, 10, lambda f: (fs(f), wb(MAN, "root").lerp(wb(MAN, "head", True), 0.55))[1], man_pts)
 # --- B7: the burst out of the water (1032-1067) -> stay on him walking home, cut to the penguin on the sand
@@ -307,8 +329,47 @@ fit_shot(1234, 1290, man_peng_pts, yw, -12, lens=32, margin=0.80, dmin=2.0)
 # --- B8: the penguin walks back into the sea (1291-1365) -> his face watching it go; cut under water at 1366
 face_shot(1291, 1365, dist=1.35, side=0.5, dz=0.04, lens=42, push=0.25)
 # --- B10: the breach (1662-1691) -> on him kneeling, waiting; cut to the penguin on the sand at 1692
-face_shot(1662, 1691, dist=1.3, side=0.5, dz=0.08, lens=42, push=0.15)
+face_shot(1662, 1691, dist=1.3, side=0.5, dz=0.08, lens=42, push=0.15, prefer=-1)
 
+def raise_cam(a, b, r, dz_max=1.6):
+    """per frame the smallest lift (aim point kept) that puts the penguin's head below his crotch on screen; smoothed"""
+    need = {}
+    for f in range(a, b + 1):
+        fs(f); p = L2[f]; fw = R2[f].to_matrix() @ Vector((0, 0, -1)); crotch = wb(MAN, "root") - UP * 0.12
+        A = p + fw * max(1.0, (wb(MAN, "root") - p).dot(fw)); ph = wb(PENG, "head", True) + UP * 0.02
+        best = dz_max
+        for i in range(0, 17):
+            dz = i * 0.1; p2 = p + UP * dz; q2 = look(p2, A); Rt = q2.to_matrix().transposed()
+            c1 = Rt @ (ph - p2); c2 = Rt @ (crotch - p2)
+            if c1.z >= -0.05 or c2.z >= -0.05: continue
+            y1, y2 = c1.y / -c1.z, c2.y / -c2.z; x1, x2 = c1.x / -c1.z, c2.x / -c2.z
+            if y1 < y2 - 0.10 or abs(x1 - x2) > 0.25: best = dz; break
+        need[f] = best
+    for f in range(a - r, b + r + 1):
+        w = ramp_w(f, a, b, r); fc_ = min(b, max(a, f)); dz = max(need[g] for g in range(max(a, fc_ - 8), min(b, fc_ + 8) + 1)) * w
+        if dz <= 0: continue
+        fs(f); p = L2[f]; fw = R2[f].to_matrix() @ Vector((0, 0, -1))
+        A = p + fw * max(1.0, (wb(MAN, "root") - p).dot(fw)); p2 = p + UP * dz
+        L2[f] = p2; R2[f] = look(p2, A)
+    log("raise cam", a, b, "max lift", round(max(need.values()), 2))
+raise_cam(645, 662, 6); raise_cam(1165, 1262, 10); raise_cam(1762, 1800, 10)
+# finale: keep both whole in frame (the penguin was cut by the left edge)
+for f in range(1830, END + 1):
+    pass
+T_end = smooth([(fs(f), (wb(MAN, "head") + wb(PENG, "head")) / 2)[1] for f in range(1820, END + 1)], 8)
+for i, f in enumerate(range(1820, END + 1)):
+    w = ramp_w(f, 1838, END + 20, 18); p = L2[f]; q = R2[f].slerp(look(p, T_end[i]), w); R2[f] = q
+    fs(f); pts = [wb(MAN, "head", True) + UP * 0.05, wb(PENG, "head", True) + UP * 0.03, wb(PENG, "root"), wb(PENG, "chest") + (wb(PENG, "chest") - wb(MAN, "root")).normalized() * 0.15]
+    N2[f] = N2[f] * (1 - w) + fit_lens(p, q, pts, N2[f], 0.86) * w
+log("finale reframed on both heads, lens fit")
+# underwater chase: shorter shutter (less streak blur), and at the fast move after the release
+def shutter(f, v):
+    sc.render.motion_blur_shutter = v; sc.keyframe_insert("render.motion_blur_shutter", frame=f)
+try:
+    for f, v in ((1, 0.5), (1594, 0.5), (1600, 0.18), (1660, 0.18), (1663, 0.5)): shutter(f, v)
+    log("shutter 0.18 over 1600-1660")
+except Exception as e:
+    log("shutter keying failed", e)
 # ---- rewrite the camera keys
 cam.animation_data_clear(); cd.animation_data_clear(); cam.rotation_mode = 'QUATERNION'
 prevq = None
