@@ -331,6 +331,7 @@ for i in range(90):
     if math.hypot(x - (-1.3), y - 1.2) < 1.6 or math.hypot(x + 3.6, y - 4.6) < 2.2 or (abs(x) < 1.8 and y < 6.5) or (x > 0.5 and y < 2.5):
         continue
     if math.hypot(x + 1.2, y - 2.0) < 1.8 or math.hypot(x - 0.5, y - 0.5) < 1.6 or math.hypot(x + 2.2, y - 1.5) < 1.6: continue
+    if 1.5 < x < 6 and -3 < y < 3.5: continue          # the commander's way in and the two-shot background
     place(L_MON if i % 2 else L_TP2, "Floor_%d" % i, (x, y), s=random.uniform(0.6, 1.0))
 # rocks
 ROCK = place(L_ROCK, "CoconutRock", (-1.3, 1.25), s=0.95, rz=0.3, c=C_SET, sink=0.04); ROCK.scale.z = 0.95 * 1.7
@@ -405,7 +406,14 @@ RIFLE = imp(os.path.join(GLB, "rifle.glb"), "Rifle", target_dim=1.11, axis=0, ke
 mn = Vector([min(v.co[i] for v in RIFLE.data.vertices) for i in range(3)]); mx_ = Vector([max(v.co[i] for v in RIFLE.data.vertices) for i in range(3)])
 RIFLE.data.transform(Matrix.Translation(Vector((0, 0, -(mn.z + mx_.z) / 2))))
 print("RIFLE bbox", tuple(round(x, 3) for x in mn), tuple(round(x, 3) for x in mx_))
-COCO = imp(os.path.join(GLB, "coconut.glb"), "Coconut", target_dim=0.16); soften(COCO, rough_min=0.5); to_col(COCO, C_PROP)
+bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=1.0)
+COCO = bpy.context.active_object; COCO.name = "Coconut"
+for v in COCO.data.vertices:
+    v.co.x *= 0.072; v.co.y *= 0.072; v.co.z *= 0.084
+    v.co *= 1 + 0.04 * pnoise(v.co * 40)
+for p_ in COCO.data.polygons: p_.use_smooth = True
+COCO.data.materials.append(noise_mat("M_CocoHusk", (0.22, 0.11, 0.04), (0.42, 0.24, 0.10), scale=60, rough=0.8, bump=0.45, detail=8))
+to_col(COCO, C_PROP)
 # coconut halves for the crack (one instance at a time; the whole nut hides on the strike frame)
 def half(src, name, sign):
     h = src.copy(); h.data = src.data.copy(); h.name = name; C_PROP.objects.link(h)

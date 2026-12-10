@@ -43,10 +43,10 @@ SHD = O["LeafShield"]; cs_ = SHD.constraints.new('CHILD_OF'); cs_.target = SOL; 
 def lat_of(yaw): f_ = yaw_dir(yaw); return Vector((-f_.y, f_.x, 0))     # the rig's left
 
 # ---- grips (prop relative to the wrist)
-def wrap_axis_rel(rig, s, grip_local, axis_local=Vector((1, 0, 0)), fwd_local=None):
+def wrap_axis_rel(rig, s, grip_local, axis_local=Vector((1, 0, 0)), fwd_local=None, noff=0.022):
     Ww = calib(rig, s, "wrap_grip")
     wr, d, n, a = hand_frame_world(rig, s)
-    pc = wr.lerp(Wh(rig, "finger3-1." + s), 0.85) + n * 0.022
+    pc = wr.lerp(Wh(rig, "finger3-1." + s), 0.85) + n * noff
     A = a.normalized(); D = (d - A * d.dot(A)).normalized()
     al = Vector(axis_local).normalized()
     fl = Vector(fwd_local).normalized() if fwd_local is not None else (Vector((0, 1, 0)) if abs(al.y) < 0.9 else Vector((1, 0, 0)))
@@ -70,7 +70,7 @@ G_C1 = Vector((X_C1, 0, rifle_mid_z(X_C1))); G_C2 = Vector((X_C2, 0, rifle_mid_z
 log("rifle butt sign", BUTT, "grips", G_FORE, G_WRIST, G_C1, G_C2)
 REL = {}
 REL["S_L_fore"] = wrap_axis_rel(SOL, "L", G_FORE, axis_local=Vector((-BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)))
-REL["C_R_up"] = wrap_axis_rel(COM, "R", G_C1, axis_local=Vector((-BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)))
+REL["C_R_up"] = wrap_axis_rel(COM, "R", G_C1, axis_local=Vector((-BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)), noff=0.012)
 REL["S_R_wrist"] = wrap_axis_rel(SOL, "R", G_WRIST, axis_local=Vector((BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)))
 REL["C_R"] = wrap_axis_rel(COM, "R", G_C2, axis_local=Vector((BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)))
 REL["C_L"] = wrap_axis_rel(COM, "L", G_C1, axis_local=Vector((-BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)))
@@ -137,11 +137,17 @@ def crouch(f, pos, yaw, depth=0.30, flex=22.0, stance=0.17, side=0.0):
 def knees_hands(f, yaw, rig=SOL, ctrl=None):
     """both hands resting on the knees"""
     ctrl = ctrl or CTRL[rig.name]; fs(f)
-    fw = yaw_dir(yaw)
-    for s in "LR":
+    lv = Wh(rig, "upperleg01.L") - Wh(rig, "upperleg01.R"); lv.z = 0; lv.normalize(); fw = lv.cross(Vector((0, 0, 1))).normalized()
+    for s in "LR":                       # forearms over the knees, hands hanging just in front of them (clear of the thighs)
+        sg = 1 if s == "L" else -1
         k = Wh(rig, "lowerleg01." + s)
-        surface_hand(ctrl, s, f, k + Vector((0, 0, 0.095)) + fw * 0.03, fw * 0.6 + Vector((0, 0, -0.8)), pose="relaxed",
-                     normal=(0, 0, -1), skin=0.012)
+        surface_hand(ctrl, s, f, k + fw * 0.13 + Vector((0, 0, 0.02)) + lv * sg * 0.02, (Vector((0, 0, -1)) + fw * 0.4).normalized(),
+                     pose="relaxed", normal=-lv * sg, skin=0.012)
+def knee_hand(f, side, rig=SOL, ctrl=None):
+    ctrl = ctrl or CTRL[rig.name]; fs(f)
+    lv = Wh(rig, "upperleg01.L") - Wh(rig, "upperleg01.R"); lv.z = 0; lv.normalize(); fw = lv.cross(Vector((0, 0, 1))).normalized()
+    sg = 1 if side == "L" else -1; k = Wh(rig, "lowerleg01." + side)
+    surface_hand(ctrl, side, f, k + fw * 0.13 + Vector((0, 0, 0.02)) + lv * sg * 0.02, (Vector((0, 0, -1)) + fw * 0.4).normalized(), pose="relaxed", normal=-lv * sg, skin=0.012)
 def path_walk(H, ctrl, pts, f0, f1, end_yaw=None, stride=0.62, lift=0.07, crouch_=0.03, lean=6.0, arms=True):
     p = path_fn(pts); yf = yaw_from_path(p, f0, f1, end_yaw=end_yaw)
     H.walk(p, yf, f0, f1, stride=stride, lift=lift, crouch=crouch_, lean=lean)
@@ -199,7 +205,9 @@ head_to(SC_, 400, read_pt + Vector((0, 0, 0.1))); head_to(SC_, 440, read_pt + fw
 face(SOL, 400, brow=-0.8, squint=0.85); face(SOL, 440, brow=-1.0, squint=0.9, jaw=0.1)
 apply_pose(SOL, "R", "pinch", 418); apply_pose(SOL, "R", "power_fist", 432)
 fs(426); BALL.location = W(SOL, "wrist.R").translation
-vis(BALL, 1, False); vis(BALL, 425, False); vis(BALL, 426, True); vis(LEAF, 426, False)
+vis(BALL, 1, False); vis(BALL, 431, False); vis(BALL, 432, True); vis(LEAF, 432, False)
+for f_, s_ in ((416, 1.0), (431, 0.22)):
+    LEAF.scale = (s_, s_, s_); LEAF.keyframe_insert('scale', frame=f_)       # the sheet balls up inside the closing fist
 # the ball rides the fist (calibrated inside the curled fingers)
 fs(432); wr, d, n, a = hand_frame_world(SOL, "R"); ball_c = Wh(SOL, "wrist.R").lerp(Wh(SOL, "finger3-1.R"), 1.05) + n * 0.035
 REL["ball"] = W(SOL, "wrist.R").inverted() @ Matrix.Translation(ball_c)
@@ -210,7 +218,7 @@ fs(440); sh = Wh(SOL, "upperarm01.R")
 HS_.key_hand("R", 462, sh + fw1 * 0.38 - lf1 * 0.30 + Vector((0, 0, -0.42)), fw1 * 0.5 + Vector((0, 0, -1)) - lf1 * 0.4, -lf1, pole=sh - lf1 * 0.5 + Vector((0, 0, -0.3)))
 apply_pose(SOL, "R", "power_fist", 458); apply_pose(SOL, "R", "open_alarm", 466)
 fs(464); Mrel = W(SOL, "wrist.R") @ REL["ball"]
-BAKE_BALL = (BALL, SOL, "wrist.R", REL["ball"], 426, 464)
+BAKE_BALL = (BALL, SOL, "wrist.R", REL["ball"], 432, 464)
 land = Mrel.translation + fw1 * 0.55 - lf1 * 0.45; land.z = 0.035
 for i, f in enumerate(range(465, 487, 3)):
     u = (f - 465) / 21.0
@@ -241,11 +249,11 @@ face(SOL, 700, brow=-0.6, squint=0.5); face(SOL, 860, brow=-0.4, squint=0.4)
 
 # ================================================================== B4: hidden at his hideout, watching (the logo crate beside him)
 H4 = Vector((-2.3, 3.05, 0)); Y4 = -15.0          # faces out of the hideout toward the clearing / camera
-crouch(900, H4, -40.0, depth=0.30, flex=16)
-crouch(930, H4, Y4, depth=0.36, flex=20)
+crouch(900, H4, -40.0, depth=0.30, flex=8)
+crouch(930, H4, Y4, depth=0.32, flex=8)
 knees_hands(930, Y4)
 for f in range(960, 1244, 48):
-    crouch(f, H4 + Vector((0.01 * math.sin(f / 40), 0, 0)), Y4 + 10 * math.sin(f / 70), depth=0.36 + 0.02 * math.sin(f / 31), flex=20)
+    crouch(f, H4 + Vector((0.01 * math.sin(f / 40), 0, 0)), Y4 + 10 * math.sin(f / 70), depth=0.32 + 0.02 * math.sin(f / 31), flex=8 + 3 * math.sin(f / 45))
     knees_hands(f, Y4)
 for f, t in ((930, (2, -3, 1.4)), (990, (-1, -4, 3)), (1050, (4, -2, 8)), (1110, (0, -5, 2)), (1170, (-3, -3, 10)), (1230, (1, -2, 1.5))):
     head_to(SC_, f, t)
@@ -262,9 +270,9 @@ def rock_top(x, y, r=None):
 log("rock world box", tuple(round(min(v[i] for v in RV), 2) for i in range(3)), tuple(round(max(v[i] for v in RV), 2) for i in range(3)))
 S5 = Vector((-1.35, 0.36, 0)); Y5 = 180.0           # faces +Y, toward the rock (the camera beyond the rock sees his face)
 # relocation while the camera is up above the canopy (B4 crane, f1150-1250): hold, then jump
-crouch(1243, H4, Y4, depth=0.36, flex=20); knees_hands(1243, Y4)
+crouch(1243, H4, Y4, depth=0.32, flex=8); knees_hands(1243, Y4)
 cut(SOL, 1243)
-crouch(1244, S5, Y5, depth=0.34, flex=24); knees_hands(1244, Y5)
+crouch(1244, S5, Y5, depth=0.34, flex=12); knees_hands(1244, Y5)
 vtop = max(RV, key=lambda v: v.z - 0.6 * max(0.0, ((v.x + 1.3) ** 2 + (v.y - 1.0) ** 2) ** 0.5 - 0.25))
 top = vtop.z; STRIKE = Vector((vtop.x, vtop.y, top + 0.075)); log('strike point', tuple(round(x, 3) for x in STRIKE))
 log("rock top", round(top, 3))
@@ -272,8 +280,8 @@ log("rock top", round(top, 3))
 fs(1244); fw5 = yaw_dir(Y5); lf5 = lat_of(Y5)
 COCO.rotation_mode = 'QUATERNION'
 knees_hands(1244, Y5)
-crouch(1262, S5, Y5 - 8, depth=0.36, flex=30, side=-4)
-fs(1262); sh = Wh(SOL, "upperarm01.L"); surface_hand(SC_, "L", 1262, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.095)), fw5 * 0.6 + Vector((0, 0, -0.8)))
+crouch(1262, S5, Y5 - 8, depth=0.36, flex=16, side=-4)
+fs(1262); sh = Wh(SOL, "upperarm01.L"); knee_hand(1262, "L")
 fs(1262); sh = Wh(SOL, "upperarm01.R")
 # he arrives with the coconut already in his hand (relocated while the camera is in the sky; it is not seen before f1244)
 fs(1262); hold = Wh(SOL, "upperarm01.R") + fw5 * 0.34 + Vector((0, 0, -0.30)) - lf5 * 0.02
@@ -288,14 +296,14 @@ crouch(1290, S5, Y5, depth=0.26, flex=6)
 fs(1290); sh = Wh(SOL, "upperarm01.R")
 up_pt = sh + fw5 * 0.34 + Vector((0, 0, 0.0)) - lf5 * 0.12
 ball_hand(HS_, SOL, "R", 1290, up_pt, Vector((0, 0, 1)) + fw5 * 0.3, fw5 + Vector((0, 0, 0.4)), REL["S_R_ball"], pole=sh - lf5 * 0.6)
-crouch(1306, S5, Y5, depth=0.30, flex=20)
+crouch(1306, S5, Y5, depth=0.30, flex=10)
 fs(1306); mid_pt = up_pt.lerp(STRIKE, 0.5) + Vector((0, 0, 0.05))
 ball_hand(HS_, SOL, "R", 1306, mid_pt, fw5 + Vector((0, 0, 0.3)), (fw5 + Vector((0, 0, -1))).normalized(), REL["S_R_ball"], pole=Wh(SOL, "upperarm01.R") - lf5 * 0.6)
 crouch(1318, S5, Y5, depth=0.36, flex=20)
 fs(1318)
 ball_hand(HS_, SOL, "R", 1318, STRIKE, fw5, Vector((0, 0, -1)), REL["S_R_ball"], pole=Wh(SOL, "upperarm01.R") - lf5 * 0.6)
-fs(1290); surface_hand(SC_, "L", 1290, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.095)), fw5 * 0.6 + Vector((0, 0, -0.8)))
-fs(1318); surface_hand(SC_, "L", 1318, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.095)), fw5 * 0.6 + Vector((0, 0, -0.8)))
+fs(1290); knee_hand(1290, "L")
+fs(1318); knee_hand(1318, "L")
 # crack: the whole nut hides, the two halves fall apart, white flesh up, a splash of water
 fs(1318); Mstrike = COCO.matrix_world.copy()
 vis(COCO, 1318, True); vis(COCO, 1319, False)
@@ -328,7 +336,7 @@ HS_.key_hand("R", 1330, STRIKE + Vector((0, 0, 0.16)) - fw5 * 0.1, fw5 * 0.6 + V
 apply_pose(SOL, "R", "open_alarm", 1322)
 face(SOL, 1290, brow=0.0, squint=0.6, jaw=0.2); face(SOL, 1318, brow=-0.6, squint=0.9, jaw=0.45); face(SOL, 1340, brow=0.4, squint=0.2, jaw=0.15, smile=0.35)
 for f, t in ((1262, coco_ground), (1290, up_pt), (1318, STRIKE), (1345, STRIKE)): head_to(SC_, f, t)
-fs(1345); surface_hand(SC_, "L", 1345, Wh(SOL, "lowerleg01.L") + Vector((0, 0, 0.095)), fw5 * 0.6 + Vector((0, 0, -0.8)))
+fs(1345); knee_hand(1345, "L")
 # the stolen rice: the camera whips to the rice pile at his hideout (f1360-1420); he stays crouched at the rock
 vis(SACK, 1, False)
 crouch(1380, S5, Y5 + 10, depth=0.34, flex=20); knees_hands(1380, Y5 + 10)
@@ -469,11 +477,11 @@ for f in range(2560, 2919, 30):
 for f in range(2560, 2919, 40): head_to(SC_, f, (C9.x, C9.y, 1.52)); head_to(CC_, f, (S10.x, S10.y, 1.56))
 fs(2640); shc = Wh(COM, "upperarm01.R"); fwc = yaw_dir(Y10C); lfc = lat_of(Y10C)
 apply_pose(COM, "R", "relaxed", 2625); hang_hand(CC_, "R", 2625, bend=0.2)
-for f in (2650, 2700, 2730):
-    HC_.key_hand("R", f, shc + fwc * 0.40 + Vector((0, 0, -0.14 + 0.03 * math.sin(f / 8))) - lfc * 0.06, fwc + Vector((0, 0, 0.05)), Vector((0, 0, -1)), pole=shc - lfc * 0.4 + Vector((0, 0, -0.4)))
+for f, fwd_ in ((2650, 0.26), (2675, 0.34), (2700, 0.27), (2725, 0.34), (2745, 0.28)):      # a jabbing point at his face, elbow bent
+    HC_.key_hand("R", f, shc + fwc * fwd_ + Vector((0, 0, 0.03)) - lfc * 0.05, fwc + Vector((0, 0, 0.30)), Vector((0, 0, -1)), pole=shc - lfc * 0.35 + Vector((0, 0, -0.45)))
     apply_pose(COM, "R", "point", f)
-for f, dx in ((2770, 0.14), (2795, -0.10), (2820, 0.12), (2845, -0.06)):
-    HC_.key_hand("R", f, shc + fwc * 0.38 + Vector((0, 0, -0.22 + (0.05 if f in (2770, 2820) else -0.03))) - lfc * dx, fwc + Vector((0, 0, -0.05)), Vector((0, 0, -1)), pole=shc - lfc * 0.4 + Vector((0, 0, -0.4)))
+for f, fwd_ in ((2775, 0.24), (2800, 0.30), (2825, 0.25), (2850, 0.30)):                     # then the raised palm: stop
+    HC_.key_hand("R", f, shc + fwc * fwd_ + Vector((0, 0, -0.02)) - lfc * 0.06, Vector((0, 0, 1)) + fwc * 0.25, fwc, pole=shc - lfc * 0.35 + Vector((0, 0, -0.45)))
     apply_pose(COM, "R", "flat_palm", f)
 hang_hand(CC_, "R", 2890, bend=0.2); apply_pose(COM, "R", "relaxed", 2890)
 for f in (2600, 2918): hang_hand(CC_, "L", f, bend=0.15)
@@ -487,7 +495,7 @@ stand(HS_, SC_, 2930, S10, Y10, flex=-2, stance=0.07)
 carry(2930, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, Y10)
 fs(2945); shr = Wh(SOL, "upperarm01.R")
 up_ = Vector((0, 0, 1)); rgt = -lfS
-tip = Wh(SOL, "eye.R") + rgt * 0.035 + up_ * 0.035 + fwS * 0.02
+tip = Wh(SOL, "eye.R") + rgt * 0.06 + up_ * 0.02 + fwS * 0.03
 dsal = (lfS * 0.55 + up_ * 0.30 + fwS * 0.15).normalized()
 palm_c = tip - dsal * 0.095 + rgt * 0.015
 for f in (2948, 2978):
