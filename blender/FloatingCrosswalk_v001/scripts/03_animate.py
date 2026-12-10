@@ -239,7 +239,27 @@ def best_finger_dir(rig, s, f, C, axis, ref, pole):
 def finger_dir(rig, s, axis, ref):
     a0 = (ref - axis * ref.dot(axis)).normalized(); b0 = axis.cross(a0); ang = BEST_N[(rig.name, s)] * math.pi / 4
     return a0 * math.cos(ang) + b0 * math.sin(ang)
-def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, amp=0.22, side_off=0.0, handle_z=1.30):
+def palm_centre(rig, s):
+    wr, d, n, a = hand_frame_world(rig, s)
+    return wr.lerp(Wh(rig, "finger3-1." + s), 0.85) + n * 0.022
+PALM_LOG = []
+def pole_through_palms(rig, f, fw, M_plan):
+    fs(f)
+    A = palm_centre(rig, "R"); B = palm_centre(rig, "L")
+    d = (B - A)
+    if d.length < 0.08 or d.normalized().z > -0.25:
+        PALM_LOG.append((rig.name, f, "fallback")); return M_plan
+    d.normalize()
+    side = d.cross(Vector((0, 0, 1))).normalized(); zv = side.cross(d).normalized()
+    if zv.z < 0: zv = -zv; side = -side
+    R = Matrix((side, d, zv)).transposed()
+    off = R @ SLEEVE
+    t = (0.035 - A.z - off.z) / d.z          # handle end = A + d*t ; t<0 means the handle end is above/behind the right palm
+    h = A + d * t
+    if not (-0.45 < t < 0.02): PALM_LOG.append((rig.name, f, round(t, 3)))
+    M = R.to_4x4(); M.translation = h
+    return M
+def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, amp=0.24, side_off=0.0, handle_z=1.08):
     """walks slowly backward along the shape's axis while rolling the sleeve back and forth on it; the paint frontier is the
     point nearest the painter the sleeve has reached"""
     H = HUM[rig.name]; ctrl = CTRL[rig.name]
@@ -248,7 +268,7 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
     fw = -ax                                           # the painter faces back along the shape toward pa
     yaw = math.degrees(math.atan2(fw.x, -fw.y))
     lf = Vector((-fw.y, fw.x, 0))
-    reach0 = 1.16
+    reach0 = 1.45
     # where the frontier is at the start: u0 -> point on the axis
     p_front0 = pa + ax * (L * u0)
     foot0 = p_front0 - fw * (reach0 - amp) ; foot0 = foot0 + lf * side_off * 0
@@ -258,27 +278,31 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
     path = path_fn([(f0, foot0.to_2d()), (f1, foot1.to_2d())])
     path3 = lambda f: Vector((path(f).x, path(f).y, 0.0))
     stand(H, ctrl, f0 - 1, foot0, yaw, flex=14.0)
-    H.walk(lambda f: path3(f), lambda f: yaw, f0, f1, stride=0.42, lift=0.05, bob=0.008, crouch=0.04, lean=8.0)
+    H.walk(lambda f: path3(f), lambda f: yaw, f0, f1, stride=0.42, lift=0.05, bob=0.008, crouch=0.07, lean=16.0)
     prog = u0
     shape["prog"] = u0; shape.keyframe_insert('["prog"]', frame=1)
     for f in range(f0, f1 + 1, 2):
         t = (f - f0) / FPS
         ph = math.sin(2 * math.pi * strokes_per_s * t)
         foot = path3(f)
-        key_spine(ctrl, f, flex=6.0 + 3.0 * ph, twist=-5.0)
+        key_spine(ctrl, f, flex=12.0 + 5.0 * ph, twist=-5.0)
         sleeve = foot + fw * (reach0 + amp * ph) + lf * 0.0
         sleeve.z = 0.035
         M = pole_matrix(sleeve, fw, handle_z + 0.03 * ph)
         key_basis(roller, f, M)
         axis = (M.to_3x3() @ Vector((0, 1, 0))).normalized()
         down = (M.to_3x3() @ Vector((0, 0, -1))).normalized()
-        cR = M @ Vector((0, 0.10, 0)); cL = M @ Vector((0, 0.42, 0))
+        cR = M @ Vector((0, 0.12, 0)); cL = M @ Vector((0, 0.40, 0))
         hip = foot + Vector((0, 0, 0.95))
         poR = cR - lf * 0.30 + Vector((0, 0, -0.35)) - fw * 0.25; poL = cL + lf * 0.30 + Vector((0, 0, -0.45)) - fw * 0.15
         if f == f0:
             best_finger_dir(rig, "R", f, cR, axis, lf, poR); best_finger_dir(rig, "L", f, cL, axis, lf, poL)
         grip_axis(rig, "R", f, cR, axis, finger_dir(rig, "R", axis, lf), pole=poR, search=(f - f0) % 8 == 0)
         grip_axis(rig, "L", f, cL, axis, finger_dir(rig, "L", axis, lf), pole=poL, search=(f - f0) % 8 == 0)
+        # exact contact: the pole runs through both actual palm centres, extended to the road
+        M = pole_through_palms(rig, f, fw, M)
+        key_basis(roller, f, M)
+        sleeve = M @ SLEEVE
         near = sleeve - fw * 0.035
         u = (near - pa).dot(ax) / L
         if u > prog:
@@ -287,6 +311,7 @@ def painter(rig, roller, shape, reveal, u0, f0, f1, back, strokes_per_s=0.85, am
         if f % 8 == 1 or f == f0:
             look_at(ctrl, f, sleeve + Vector((0, 0, 0.15)), limit=(60, 26), blend=0.7)
     if prog < 1.0: log("PAINT_INCOMPLETE", shape.name, round(prog, 3))
+    bad = [x for x in PALM_LOG if x[0] == rig.name]; log("PALM_POLE", rig.name, "flagged", len(bad), bad[:6])
     set_interp(roller, 'LINEAR')
     return foot1, yaw, M
 
