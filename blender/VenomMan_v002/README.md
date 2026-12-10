@@ -7,6 +7,11 @@ What changed from v001:
 - The yard: no snake head is ever in frame except the rattlesnake's strike.
   - The mamba (olive, scaled) and the cobra (brown, banded) are a montage: their bodies slide past his feet, then two puncture dots appear on his forearm for each, then his face reacts.
   - The rattlesnake gets the full beat: body glide, a visible blurred dart onto the forearm, two dots, a wince of about 0.5 s, then a grin.
+- No-person rule (director, round after 4fa707a5): no stretch without the man or the researcher lasts longer than 40 frames (0.67 s).
+  - The blood-vessel story is told in five cuts of 32 frames each: three in the room, two in the yard. His face is shown between them (reacting, watching his arm, grinning).
+  - Each cut sits inside a 9-frame flash, with at most 3 frames of full white.
+  - The lab flashes straight into the map two-shot; there is no person-free map card.
+  - He is in frame from frame 1, behind the open-mouthed cobra.
 - Slow, held camera moves (each at least 25 frames). The per-frame camera keys are now linear, so motion blur no longer ghosts.
 - His right hand rests on his hip with the elbow out. The tee reads as tucked into the jeans with a belt (no leotard look when seated).
 - The counter reaches 700 after the third dose, with him whole in frame beside it.
@@ -14,7 +19,7 @@ What changed from v001:
 - Every injection shot frames his face, the forearm and the whole logo.
 - The lab shows the microscope. The map entry starts over southern Africa, and the film ends on a two-shot of both of them looking up.
 
-Director check: the full moving preview (`review/preview.mp4`, every 5th frame, with the VO and SFX) was watched start to finish. An independent harsh review passed it (`review/selfqc_v002_r3.md`); the earlier review rounds are in `review/`.
+Director check: the full moving preview (`review/preview.mp4`, every 5th frame, with the VO and SFX) was watched start to finish. Independent harsh reviews passed it (`review/selfqc_v002_r3.md` for the content, `review/selfqc_v002_r5.md` for the no-person rule); the earlier review rounds are in `review/`.
 
 ## Render check: PASS
 Run on the exact delivered file in factory-startup Blender 5.2.2 (`scripts/render_check.py`):
@@ -22,7 +27,8 @@ Run on the exact delivered file in factory-startup Blender 5.2.2 (`scripts/rende
 - one camera `CAM_Film`, no camera markers
 - 1080 × 1920 at 100 %, 60 fps, frames 1–2300, PNG to `//render/VenomMan_v002_####.png`
 - Cycles, 14 adaptive samples, OIDN, AgX Punchy, persistent data on
-- test frames 20, 1420, 1636 and 2290 rendered at full resolution in 53–59 s each on a 4-core CPU (`review/render_check_frames.jpg`)
+- test frames 20, 500, 1636 and 2290 rendered at full resolution on a 4-core CPU: 56, 191, 60 and 62 s (`review/render_check_frames.jpg`). Frame 500 is a flash over a blood cut; the blood frames (about 160 in all) are the slowest.
+- md5 of `VenomMan_v002_60fps.blend`: `35c14558bbf7cec8b5caee5e60646f6e`
 
 Render:
 - Frames **1–2300** at 60 fps (38.3 s). Join the frames into a video at **60 fps** and add the VO mp3 at frame 1.

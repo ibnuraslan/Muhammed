@@ -7,7 +7,7 @@
 | Resolution | 1080 × 1920 at 100 % |
 | Frame rate | 60 fps |
 | Frame range | **1–2300**, step 1 (38.3 s; built to the client voiceover) |
-| Camera | One camera (`CAM_Film`), scene changes inside bright flash cards, no markers |
+| Camera | One camera (`CAM_Film`). The 13 scene changes sit inside short flash cards (9 frames each, 3 of them fully white); no markers |
 | Motion blur | On (shutter 0.15; 0.5 on the rattlesnake's strike only) |
 | Colour | AgX, look "Punchy" |
 | Output | PNG sequence, written to `//render/VenomMan_v002_####.png` |
@@ -15,6 +15,7 @@
 
 ## Test frames before the full job
 - **20**: the cobra, mouth open, at the lens
+- **500**: a flash over a blood cut (the slowest frames: about 190 s on a 4-core CPU)
 - **1420**: the mamba and cobra bodies at his feet
 - **1636**: the rattlesnake's strike on the forearm
 - **2290**: the ending at the map
