@@ -439,7 +439,7 @@ appear_unseen([O["Crate"], O["Crate2"], O["CrateLid"], O["Matchbox"], O["Logo_Cr
 for o in (DYN, STRAP, FUSE): o.hide_viewport = False; o.hide_render = False
 appear_unseen([O["Match"]], nf(1426), nf(1452), "match in hand")
 # the strap ring and the sticks each appear on a frame the camera cannot see them (no common frame exists)
-_sf = next((f for f in range(740, 972) if not in_view([STRAP], f)), None)
+_sf = None
 def geo_in_view(o, f, every=6):
     """points ON the object's evaluated geometry (a curve's bound box has corners hanging in the air)"""
     o.hide_viewport = False; o.hide_render = False
@@ -457,6 +457,7 @@ def geo_in_view(o, f, every=6):
             hit, loc, n_, i_, ob, *_ = sc.ray_cast(dg_, o0, d.normalized(), distance=d.length - 0.01)
             if not hit or ob in (o,): return True
     return False
+_sf = next((f for f in range(740, 972) if not geo_in_view(STRAP, f, every=3)), None)       # a ring: its bound box hides its front
 _bf = next((f for f in range(max(_sf or 740, 776), 972) if not geo_in_view(DYN, f) and not geo_in_view(FUSE, f)), None)
 if _sf is None: _sf = 972; log("APPEAR_SEEN strap", _sf)
 if _bf is None: _bf = 972; log("APPEAR_SEEN bundle", _bf)
