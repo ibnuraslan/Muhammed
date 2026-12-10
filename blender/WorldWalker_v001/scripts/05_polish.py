@@ -116,6 +116,7 @@ far_objs = [o for o in bpy.data.objects if o.name.startswith(("Ground_", "Sea_Be
 near_objs = [bpy.data.objects["HolePatch"]]
 prev_far = None
 CASP = [o for o in far_objs if o.name.startswith(("Sea_Caspian", "Basin"))]
+SWIMSET = [bpy.data.objects[n] for n in ("SupportBoat", "Logo_Boat", "Goggle.L", "Goggle.R", "GoggleBridge")] + [bpy.data.objects["WalkS"]] + list(bpy.data.objects["WalkS"].children)
 far_objs = [o for o in far_objs if o not in CASP]
 prev_c = None
 for f in range(1, END + 1):
@@ -123,6 +124,8 @@ for f in range(1, END + 1):
     if fc != prev_c:
         for o in CASP: vis(o, f, not fc)
         for o in near_objs: vis(o, f, fc)
+        if fc and S0 < f < S_END:
+            for o in SWIMSET: vis(o, f, False)
         prev_c = fc
 for f in range(1, END + 1):
     far = (F_rad(f) - R) > 35.0

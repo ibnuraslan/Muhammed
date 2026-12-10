@@ -23,7 +23,12 @@ Watched on all pages, and every round-1 fault was re-checked.
 
 `clip_scan` was not completed (the worker restarted during it). It is re-run on the VO build.
 
+## Final round-2 preview (this push)
+- The sky ramp is now saturated blue, with no grey void behind the globe.
+- On the pull-back out of the Caspian, the boat, the swimmer and the sea patch are hidden once the camera is about 9 m up, so no giant boat sits on dry land. f2551–2701 were re-rendered from the exact build and spliced in.
+
 ## Known minor issues
+- **f2586:** the swimmer, the boat and the sea patch switch to the globe patch in one frame during the fast pull-back. It is small in frame and motion-blurred, but it is a visible swap.
 - **f606–611:** foliage passes near the lens with motion blur as the camera leaves the jungle (about 0.1 s).
 - **f1451 and f1501–1546:** the barrier post sits at the frame edge.
 - **f2891–2896:** the route line makes a Z where it enters the Europe site.
