@@ -1,6 +1,6 @@
 # FloodedRestaurant_v002 (batch 3, C16): "He Flooded His Own Restaurant To Save It"
 
-**Status: v002 = the signed-off v001 (5da69b0) + the finger-penetration fix below. Waiting for the director's sign-off.**
+**Status: READY — v002 signed off by the director on commit d7b9100 (.blend md5 224e34cc0a66f6c651cfd37bec3a23c6). Synced to the client VO, packaged and render-checked: frames 1–2170 (36.2 s).**
 The `.blend` is pushed only after the VO retime, the moving preview with the VO, and the render check (batch 3 brief).
 `review/preview.mp4` is the moving preview rendered from the exact package (every 5th frame, 270×480) with the client VO + the SFX bed (`review/sfx_mix.wav`).
 
