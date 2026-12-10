@@ -6,7 +6,7 @@ blender -b --factory-startup in.blend --python 04c_clear_hands.py -- out.blend
 2b. The same walks: fingers 2-5 a little straighter, so the fingertips lift off the trouser side at the bottom of the swing.
 2. The man's three walks (4a 463-574, 9a turn 1502-1561, 11c 1747-1824): the v003 arm swing carried the hands across
    the front of his trousers (a hand at the crotch at 526) and through the trouser sides. Each hand is now kept at least
-   24 cm out to its own side of his centre line for the whole walk
+   28 cm out to its own side of his centre line for the whole walk
    (eased over 6 frames at each end), so the fingertips pass beside the trousers, never through them.
 3. 1150-1158: the wife's right fingertips touched her own skirt for one frame on the stretcher: 2 cm further out.
 """
@@ -74,8 +74,8 @@ for fc in fcurves(W):        # her old right-hand keys inside 8a/8b (incl. the 8
         fc.update()
 for f in list(range(F0, F1 + 1, 4)) + [F1]:
     sc.frame_set(f)
-    # palm_point on the deck cloth top (z 0.075); place_hand keeps the palm 12 mm (skin) above it
-    HP["place_hand"](W, "R", f, V((42.12, -70.645, 0.075)), V((0, 0, -1)), V((-1, 0, -0.04)))
+    # palm_point 8 mm above the deck cloth top (z 0.075); place_hand keeps the palm 12 mm (skin) above that
+    HP["place_hand"](W, "R", f, V((42.12, -70.645, 0.083)), V((0, 0, -1)), V((-1, 0, -0.04)))
     HP["apply_pose"](W, "R", "flat_palm", f)      # straight fingers: nothing curls down into the slats
 LOG.append("wife R hand flat beside her hip on the stretcher deck, 1379-1501")
 
@@ -94,11 +94,11 @@ for a, b in ((463, 574), (1502, 1561), (1747, 1824)):
             side.normalize()
             lat = (hand - root).dot(side)
             # the v003 swing carried the hand across the FRONT of his trousers (a hand at the crotch, frame 526);
-            # keep each hand at least 24 cm out to its own side of his centre line (it still swings fore and aft)
-            need = max(0.0, 0.24 - lat)
+            # keep each hand at least 28 cm out to its own side of his centre line (it still swings fore and aft)
+            need = max(0.0, 0.28 - lat)
             return hand + side * need * max(0.0, ease)
         n2 = bake(M, s, range(a, b + 1), out_fn)
-    LOG.append(f"man walk {a}-{b}: hands kept >= 24 cm to the side")
+    LOG.append(f"man walk {a}-{b}: hands kept >= 28 cm to the side")
 
 # 2b: at the bottom of the swing his arm is straight, so the target cannot move the hand further out; there the
 #     fingertips (palm toward the thigh) touched the trouser side. Fingers 2-5 are a little straighter during the walks
