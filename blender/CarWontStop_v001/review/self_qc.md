@@ -1,3 +1,6 @@
+# Fix round 1 result: PASS (minor known issues listed in README.md)
+The faults below are from the pre-fix preview; all major ones are fixed (see README "Fix round 1").
+
 # C01 CarWontStop v001: self-QC of the current preview (review/preview.mp4)
 
 Build: retimed to the client VO (frames 1–2281; black f2261–2281). The beat frames are in `scripts/vo_beats.json`; the frame numbers in `scene_plan.md` are from the blocking timeline (2815 frames).

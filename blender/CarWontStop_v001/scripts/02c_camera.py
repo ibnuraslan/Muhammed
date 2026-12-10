@@ -86,8 +86,9 @@ WP = [
     (T("B7", 190), lambda f: P(0.0, 0.9, 1.72), lambda f: P(0.0, 40.0, 0.5), 24),
     (E7,       lambda f: P(0.0, 1.0, 1.70), lambda f: P(0.0, 60.0, 0.5), 26),
     # ---- B8: turn and drop back through the windshield; the brother-in-law shouting; then forward over the heads
-    (T("B8", 25), lambda f: P(0.2, 1.7, 1.85), lambda f: P(0.2, 0.1, 1.30), 24),
-    (T("B8", 50), lambda f: P(0.0, 1.1, 1.36), lambda f: P(0.0, -0.4, 1.14), 22),
+    (T("B8", 20), lambda f: P(0.3, 1.4, 1.85), lambda f: P(1.6, 1.6, 1.2), 24),
+    (T("B8", 40), lambda f: P(0.2, 1.7, 1.85), lambda f: P(0.2, 0.1, 1.30), 24),
+    (T("B8", 62), lambda f: P(0.0, 1.1, 1.36), lambda f: P(0.0, -0.4, 1.14), 22),
     (T("B8", 70), lambda f: P(0.0, 0.40, 1.34), lambda f: face(BRO, f).lerp(face(DAUG, f), 0.5), 24),
     (T("B8", 100), lambda f: P(0.05, -0.18, 1.41), lambda f: face(BRO, f), 26),
     (T("B8", 240), lambda f: P(0.10, -0.30, 1.39), lambda f: face(BRO, f), 28),
