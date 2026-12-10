@@ -24,8 +24,8 @@ for o in O:
     for m in getattr(o, "modifiers", []):
         if m.type == 'SUBSURF': m.show_viewport = False
 T = {b[0]: b[1] for b in BEATS}
-def FT(name, d=0.0): return F(T[name] + d)
-F_DARK_ALL = F(6.3)    # all other dark shapes appear (camera looks away from the crosswalk; checked in preview)
+def FT(name, d=0.0): return FW(T_BLOCK[name] + d)
+F_DARK_ALL = FW(6.3)    # all other dark shapes appear (camera looks away from the crosswalk; checked in preview)
 
 # ================================================================== cars: 1-D motion along +Y from a speed profile
 def integrate(profile, y_end, f0, f1):
@@ -79,7 +79,7 @@ def pitch1(f):
     if t < TSTOP1: return -3.2 * smooth(min(1.0, t / 0.18))                      # nose dives under braking
     u = (t - TSTOP1)
     return -3.2 * math.exp(-u * 4.0) * math.cos(u * 11.0)                     # rocks back and settles
-key_car(CAR1, CAR1B, CAR1W, ys1, 1.75, 1, F(4.0), pitch1)
+key_car(CAR1, CAR1B, CAR1W, ys1, 1.75, 1, FW(4.0), pitch1)
 
 # ---- Car2: speeds in, hard brake on "suddenly think", creeps, stops with its eye 1.3 m behind E_B; drives over at the end
 F2_IN = FT("B5_drivers", 0.0)
@@ -440,7 +440,7 @@ DRV.parent = CAR2B; DRV.matrix_parent_inverse = Matrix.Translation(-PIV)
 # ---- the blue car's driver: only his arms and hands are seen (the opening POV is his eyes); his head is masked out
 D1 = O["Driver1"]
 pose1 = seat_driver(D1, CAR1, CAR1B, "Car1")
-for f in range(1, F(4.0) + 1, 4):
+for f in range(1, FW(4.0) + 1, 4):
     t = (f - 1) / FPS
     lean = 7.0 * smooth(t / 0.2) if t < TSTOP1 else 7.0 * math.exp(-(t - TSTOP1) * 3.0)
     pose1(f, lean, (0.0, -3.0))

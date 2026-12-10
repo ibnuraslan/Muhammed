@@ -2,10 +2,15 @@
 python3 sfx.py out.wav [beats.json]
 Aligned to frame 1 (t = (frame - 1) / 60). Peaks normalised to -16 dBFS so the bed sits about 12 dB under a VO peaking near -4 dBFS;
 when the client VO arrives, sfx.py --duck vo.mp3 ducks the bed a further 6 dB under speech."""
-import sys, json, numpy as np
+import sys, os, json, subprocess, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+_d = open(os.path.join(HERE, "design.py")).read().replace("from mathutils import Vector", "Vector = lambda t: t")
+_g = {}
+exec(_d.split("# ---- crosswalks")[0], _g)          # timing only
+warp, END_S = _g["warp"], _g["END_S"]
 from scipy.signal import butter, sosfilt
 SR = 48000
-DUR = 45.55
+DUR = END_S
 N = int(DUR * SR)
 rng = np.random.default_rng(15)
 out = np.zeros((N, 2))
@@ -21,6 +26,13 @@ def env(n, a, r):
     if r: e[-r:] *= np.linspace(1, 0, r)
     return e
 def place(sig, t0, gain=1.0, pan=0.0):
+    """t0 on the blocking timeline (warped to the VO timeline); the sound is squeezed to the warped length"""
+    t1 = t0 + len(sig) / SR
+    a, b = warp(t0), warp(t1)
+    n_new = max(1, int((b - a) * SR))
+    if abs(n_new - len(sig)) > 4:
+        sig = np.interp(np.linspace(0, len(sig) - 1, n_new), np.arange(len(sig)), sig)
+    t0 = a
     i = int(t0 * SR); j = min(N, i + len(sig))
     if j <= i: return
     s = sig[: j - i] * gain
@@ -44,7 +56,7 @@ def whoosh(d, f0, f1):
 
 # city ambience bed (distant traffic hum + air), very low, whole film
 amb = lp(noise(DUR), 400) * 0.25 + bp(noise(DUR), 1500, 5000) * 0.03
-place(amb[:N], 0.0, 0.35)
+out[:len(amb[:N]), 0] += amb[:N] * 0.35; out[:len(amb[:N]), 1] += amb[:N] * 0.35
 # 0.0-1.2 the blue car: engine braking down + tyre screech + skid end thump
 place(engine(1.4, 95, 40) * env(int(1.4 * SR), 0.0, 0.4), 0.0, 0.5)
 place(screech(1.15) * env(int(1.15 * SR), 0.02, 0.25), 0.03, 0.55, pan=-0.1)
@@ -77,10 +89,25 @@ place(whoosh(1.6, 300, 700), 37.9, 0.25)
 place(engine(3.0, 40, 75) * env(int(3.0 * SR), 0.2, 0.1), 42.5, 0.4)
 place(lp(noise(2.6), 700) * env(int(2.6 * SR), 0.4, 0.2), 42.9, 0.35)
 
-pk = np.max(np.abs(out)); out *= 10 ** (-16 / 20) / pk
+# level: SFX peaks 12 dB under the VO peak, and a further 6 dB duck while the voice speaks
+vo = sys.argv[2] if len(sys.argv) > 2 else None
+target_pk = 10 ** (-16 / 20)
+if vo:
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", vo, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"])
+    v = np.frombuffer(raw, np.float32)[:N]
+    vpk = float(np.max(np.abs(v))); target_pk = vpk * 10 ** (-12 / 20)
+    win = int(0.05 * SR); env_ = np.convolve(np.abs(v), np.ones(win) / win, mode="same")
+    speech = np.zeros(N); speech[:len(env_)] = (env_ > 0.02 * vpk).astype(float)
+    k = int(0.15 * SR); speech = np.convolve(speech, np.ones(k) / k, mode="same")
+    duck = 1.0 - 0.5 * np.clip(speech, 0, 1)          # -6 dB under speech
+    print("VO peak dBFS %.1f" % (20 * np.log10(vpk)))
+else:
+    duck = np.ones(N)
+pk = np.max(np.abs(out)); out *= target_pk / pk
+out[:, 0] *= duck; out[:, 1] *= duck
 o = sys.argv[1]
 import wave
 with wave.open(o, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes())
-print("SFX", o, "dur", DUR, "peak -16 dBFS")
+print("SFX", o, "dur", round(DUR, 2), "peak dBFS %.1f" % (20 * np.log10(np.max(np.abs(out)) + 1e-9)))

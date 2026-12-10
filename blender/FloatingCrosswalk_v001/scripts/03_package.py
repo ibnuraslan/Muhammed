@@ -1,16 +1,17 @@
-"""EscapeArtist v011 stage C: pack everything into the delivered .blend (factory-startup safe).
+"""FloatingCrosswalk v001 stage D: pack everything into the delivered .blend (factory-startup safe).
 blender -b b.blend --python 03_package.py -- <pkg_dir>"""
 import bpy, sys, os, re
 pkg = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene
-name = "EscapeArtist_v011"
+name = "FloatingCrosswalk_v001"
 vo = os.path.join(pkg, name + "_VO.mp3")
-se = sc.sequence_editor; strips = se.strips if hasattr(se, "strips") else se.sequences
-for s_ in list(strips):
-    if s_.type == 'SOUND': s_.sound.filepath = vo
+se = sc.sequence_editor or sc.sequence_editor_create(); strips = se.strips if hasattr(se, "strips") else se.sequences
+for s_ in list(strips): strips.remove(s_)
+snd = strips.new_sound("VO", vo, 1, 1)
 # grip proxies and helper objects that never render
 for o in list(bpy.data.objects):
-    if o.name.startswith(("GP_", "SOL_SlotFrame")): bpy.data.objects.remove(o, do_unlink=True)
+    if o.name in ("TREE", "LAMP", "PEDLIGHT") or (o.parent and o.parent.name in ("TREE", "LAMP", "PEDLIGHT")):
+        bpy.data.objects.remove(o, do_unlink=True)        # instancing prototypes parked under the ground
 for o in bpy.data.objects:
     for m in getattr(o, "modifiers", []):
         if m.type == 'SUBSURF': m.show_viewport = False
@@ -18,11 +19,11 @@ sc.render.filepath = "//render/" + name + "_####.png"; sc.render.image_settings.
 sc.render.image_settings.color_mode = 'RGB'
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
 sc.render.fps, sc.render.fps_base = 60, 1.0
-sc.frame_start, sc.frame_end = 1, 2815
+sc.frame_start, sc.frame_end = 1, 2146
 # render-time budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 14 samples with OIDN, short light paths
 cy = sc.cycles
 cy.samples = 14; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4
-cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 3; cy.transparent_max_bounces = 6
+cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 3; cy.transparent_max_bounces = 12
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
@@ -33,7 +34,7 @@ for im in list(bpy.data.images):
         im.user_remap(first[key]); bpy.data.images.remove(im)
     else:
         first.setdefault(key, im)
-KEEP2K = ("young_caucasian_male_diffuse", "pris_tee_diffuse", "short02", "DaKrasFilms")
+KEEP2K = ("DaKrasFilms", "diffuse")
 for im in bpy.data.images:
     if im.size[0] == 0: continue
     big = max(im.size)

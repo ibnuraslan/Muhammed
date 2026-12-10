@@ -11,7 +11,7 @@ exec(open(HERE + "/design.py").read())
 OUT = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene; O = bpy.data.objects
 T = {b[0]: b[1] for b in BEATS}
-def FT(name, d=0.0): return F(T[name] + d)
+def FT(name, d=0.0): return FW(T_BLOCK[name] + d)
 def smooth(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 
 def fcv(obj, path, idx):
@@ -61,9 +61,9 @@ def look_quat(pos, tgt, roll=0.0):
 def lock1(f):
     """the opening: the driver's POV in Car1, then out through the (removed) windshield and over the hood"""
     M = car_matrix(CAR1, CAR1B, f)
-    fA, fB = F(0.70), F(1.75)
-    pts = [(fA, EYE1), (F(1.05), Vector((-0.31, 0.45, 1.10))), (F(1.30), Vector((-0.27, 0.95, 1.10))),
-           (F(1.55), Vector((-0.18, 1.85, 1.14))), (fB, Vector((-0.05, 3.10, 1.26)))]
+    fA, fB = FW(0.70), FW(1.75)
+    pts = [(fA, EYE1), (FW(1.05), Vector((-0.31, 0.45, 1.10))), (FW(1.30), Vector((-0.27, 0.95, 1.10))),
+           (FW(1.55), Vector((-0.18, 1.85, 1.14))), (fB, Vector((-0.05, 3.10, 1.26)))]
     if f <= fA: p_l = pts[0][1]
     else:
         fx = pchip([(a, b.x) for a, b in pts]); fy = pchip([(a, b.y) for a, b in pts]); fz = pchip([(a, b.z) for a, b in pts])
@@ -76,7 +76,7 @@ def lock2(f):
     over the hood to the design eye"""
     M = car_matrix(CAR2, CAR2B, f, with_pitch=False)
     head = Vector(sc["EYE2_L"]) + Vector((0, 0.0, -0.03))
-    k = [(F(28.60), Vector((-1.40, 0.70, 1.20)), head, 40.0),
+    k = [(FW(28.60), Vector((-1.40, 0.70, 1.20)), head, 40.0),
          (FT("B5c_slow", 0.0), Vector((-1.30, 0.40, 1.22)), head, 40.0),
          (FT("B5c_slow", 1.2), Vector((-1.55, 1.30, 1.35)), Vector((-0.30, 0.2, 1.05)), 32.0),
          (FT("B6_barrier", 0.0), Vector((-1.70, 3.30, 1.95)), Vector((0.0, 8.0, 0.4)), 24.0),
@@ -119,31 +119,31 @@ def w2roll(f, up=0.0):
 
 # ---------------------------------------------------------------- free framings (frame, position, target, lens)
 fs_ = lambda n, d=0.0: FT(n, d)
-p0, t0 = lock1(F(1.75))
+p0, t0 = lock1(FW(1.75))
 FREE = [
-    (F(1.75), p0, t0, 20.0),
-    (F(2.15), Vector((1.10, XW_A + 1.8, 1.55)), Vector((0.8, XW_A + 16, 0.5)), 21.0),
-    (F(2.75), Vector((0.70, -52.0, 3.0)), Vector((0.8, -30.0, 0.8)), 22.0),
-    (F(3.35), Vector((0.60, -24.0, 3.2)), Vector((2.0, -4.0, 0.8)), 23.0),
-    (F(4.00), *w1cam(F(4.00), 3.6, 2.0, 30), 24.0),
-    (F(5.00), *w1cam(F(5.00), 2.6, 1.6, 15), 28.0),
-    (F(5.90), *w1cam(F(5.90), 2.4, 1.5, -5), 30.0),
-    (F(6.35), Vector((-0.9, -0.4, 3.3)), Vector((0.6, -2.8, 0.0)), 22.0),
-    (F(6.90), *w2cam(F(6.90), 2.7, 1.45, 10), 28.0),
-    (F(7.60), *w2roll(F(7.60)), 26.0),
-    (F(8.22), *w2cam(F(8.22), 3.2, 1.7, 15), 24.0),
-    (F(9.30), Vector((-0.20, -3.00, 6.50)), Vector((0.0, -2.2, 0.0)), 24.0),
-    (F(10.50), Vector((0.00, -1.70, 13.5)), Vector((0.0, -1.60, 0.0)), 24.0),
-    (F(12.30), Vector((0.10, -1.85, 12.8)), Vector((0.1, -1.75, 0.0)), 24.0),
-    (F(14.00), Vector((0.70, -9.0, 7.6)), Vector((0.4, -1.2, 0.0)), 22.0),
-    (F(15.60), Vector((1.25, -14.2, 3.0)), Vector((0.5, -1.0, 0.0)), 20.0),
-    (F(17.20), Vector((1.38, -12.0, 1.45)), Vector((0.5, -0.5, 0.05)), 18.5),
-    (F(18.60), Vector(E_B), Vector((0.5, 0.0, 0.05)), 18.0),
-    (F(21.00), E_B + Vector((0, 0.10, 0)), Vector((0.5, 0.0, -0.45)), 26.0),
-    (F(23.60), E_B + Vector((0, 0.25, 0.0)), Vector((0.5, 0.0, -0.40)), 34.0),
-    (F(25.00), E_B + Vector((-0.10, -1.2, 0.02)), Vector((0.5, 0.0, 0.0)), 30.0),
-    (F(26.30), Vector((0.40, -17.0, 1.30)), Vector((1.6, -60.0, 0.8)), 26.0),
-    (F(27.70), Vector((0.10, -26.0, 1.30)), Vector((1.7, -46.0, 0.9)), 24.0),
+    (FW(1.75), p0, t0, 20.0),
+    (FW(2.15), Vector((1.10, XW_A + 1.8, 1.55)), Vector((0.8, XW_A + 16, 0.5)), 21.0),
+    (FW(2.75), Vector((0.70, -52.0, 3.0)), Vector((0.8, -30.0, 0.8)), 22.0),
+    (FW(3.35), Vector((0.60, -24.0, 3.2)), Vector((2.0, -4.0, 0.8)), 23.0),
+    (FW(4.00), *w1cam(FW(4.00), 3.6, 2.0, 30), 24.0),
+    (FW(5.00), *w1cam(FW(5.00), 2.6, 1.6, 15), 28.0),
+    (FW(5.90), *w1cam(FW(5.90), 2.4, 1.5, -5), 30.0),
+    (FW(6.35), Vector((-0.9, -0.4, 3.3)), Vector((0.6, -2.8, 0.0)), 22.0),
+    (FW(6.90), *w2cam(FW(6.90), 2.7, 1.45, 10), 28.0),
+    (FW(7.60), *w2roll(FW(7.60)), 26.0),
+    (FW(8.22), *w2cam(FW(8.22), 3.2, 1.7, 15), 24.0),
+    (FW(9.30), Vector((-0.20, -3.00, 6.50)), Vector((0.0, -2.2, 0.0)), 24.0),
+    (FW(10.50), Vector((0.00, -1.70, 13.5)), Vector((0.0, -1.60, 0.0)), 24.0),
+    (FW(12.30), Vector((0.10, -1.85, 12.8)), Vector((0.1, -1.75, 0.0)), 24.0),
+    (FW(14.00), Vector((0.70, -9.0, 7.6)), Vector((0.4, -1.2, 0.0)), 22.0),
+    (FW(15.60), Vector((1.25, -14.2, 3.0)), Vector((0.5, -1.0, 0.0)), 20.0),
+    (FW(17.20), Vector((1.38, -12.0, 1.45)), Vector((0.5, -0.5, 0.05)), 18.5),
+    (FW(18.60), Vector(E_B), Vector((0.5, 0.0, 0.05)), 18.0),
+    (FW(21.00), E_B + Vector((0, 0.10, 0)), Vector((0.5, 0.0, -0.45)), 26.0),
+    (FW(23.60), E_B + Vector((0, 0.25, 0.0)), Vector((0.5, 0.0, -0.40)), 34.0),
+    (FW(25.00), E_B + Vector((-0.10, -1.2, 0.02)), Vector((0.5, 0.0, 0.0)), 30.0),
+    (FW(26.30), Vector((0.40, -17.0, 1.30)), Vector((1.6, -60.0, 0.8)), 26.0),
+    (FW(27.70), Vector((0.10, -26.0, 1.30)), Vector((1.7, -46.0, 0.9)), 24.0),
 ]
 # after the hood view the camera slides right, off the design axis; then a low side view while the car drives over
 FREE2 = [
@@ -161,14 +161,14 @@ def spline(keys):
     return lambda f: (Vector((fx[0](f), fx[1](f), fx[2](f))), Vector((fx[3](f), fx[4](f), fx[5](f))), fl(f))
 free1 = spline(FREE)
 
-f_l2_in0, f_l2_in1 = F(27.85), F(28.60)
+f_l2_in0, f_l2_in1 = FW(27.85), FW(28.60)
 f_l2_out = FT("B6_barrier", 1.1)
 pE, tE, lE = lock2(f_l2_out)
 FREE2[0] = (f_l2_out, pE, tE, lE)
 free2 = spline(FREE2)
 
 def camera(f):
-    if f <= F(1.75):
+    if f <= FW(1.75):
         p, t = lock1(f); return p, t, 20.0
     if f < f_l2_in0:
         return free1(f)
@@ -198,7 +198,7 @@ for ad_owner in (cam, cd):
 # ---------------------------------------------------------------- depth of field (quality bar): shallow on the close-ups only;
 # the illusion, overhead and POV shots stay deep so the trick and geography read
 cd.dof.use_dof = True
-CLOSE = [(F(4.3), F(5.9), 2.8), (F(6.9), F(8.1), 2.4), (f_l2_in1, FT("B5c_slow", 1.0), 2.8), (FT("B6c_seat", 1.0), FRAME_END + 1, 3.2)]
+CLOSE = [(FW(4.3), FW(5.9), 2.8), (FW(6.9), FW(8.1), 2.4), (f_l2_in1, FT("B5c_slow", 1.0), 2.8), (FT("B6c_seat", 1.0), FRAME_END + 1, 3.2)]
 for f in range(1, FRAME_END + 1):
     p, t, L = camera(f)
     fst = 16.0
