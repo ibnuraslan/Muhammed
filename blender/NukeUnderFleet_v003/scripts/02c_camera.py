@@ -22,6 +22,17 @@ def OTS(ev, back=5.0, side=0.6, up=1.2):
     cam = C - d * back + sv * side + P(0, 0, up)
     b = ((C - cam).normalized() + (ev - cam).normalized()).normalized()
     return cam, cam + b * 100.0
+WBO = O["Whaleboat"]
+def boat_local(f, x, y, z):      # a point fixed to the (moving) whaleboat: +x is its bow, the way the crew faces
+    sc.frame_set(f); return WBO.matrix_world @ P(x, y, z)
+SN = P(-165.0, -58.3, 0.0); UN = (-SN).normalized(); PSN = P(-UN.y, UN.x, 0.0)
+def SBP(au, ap, z): return SN + UN * au + PSN * ap + P(0, 0, z)
+def SOTS(ev, back=5.0, side=0.6, up=1.2):
+    C = SN + UN * (-0.2) + P(0, 0, 1.25); d = P(ev.x - C.x, ev.y - C.y, 0).normalized(); sv = P(-d.y, d.x, 0)
+    cam = C - d * back + sv * side + P(0, 0, up)
+    b = ((C - cam).normalized() + (ev - cam).normalized()).normalized()
+    return cam, cam + b * 100.0
+GZ_LSM = P(0.0, 0.0, 6.0); GZ_DOME = P(0.0, 0.0, 40.0)
 SHIPS_SINK = P(30.0, 172.0, 12.0); CARRIER = P(-560.0, 330.0, 15.0); RIPPLES = P(12.0, -8.0, 0.0)
 CAMK = [
     # B1 under water: the caisson drops past the lens into the blue, then the camera looks up the cable at the hull
@@ -33,23 +44,36 @@ CAMK = [
     (190,      lambda: P(5.6, -12.6, -2.2),   lambda: P(10.0, -5.2, 1.2),    21),
     (205,      lambda: P(6.2, -13.0, 1.7),    lambda: P(19.0, -4.6, 3.0),    26),
     (B[1] + 60, lambda: P(7.4, -14.8, 3.4),   lambda: P(22.8, -4.1, 4.1), 45),      # the deck hands at the bow rail watching the cable
+    (B[1] + 100, lambda: P(11.4, -11.6, 5.4), lambda: P(22.4, -4.1, 3.9), 34),   # over the rail, still on the deck hands
+    (B[1] + 120, lambda: P(11.0, -9.6, 7.0),  lambda: P(19.0, -3.0, 3.5), 26),
     (B[1] + 130, lambda: P(10.6, -8.2, 7.6),  lambda: P(8.0, 0.0, 2.4),      24),
     (B[2],     lambda: P(12.6, -1.6, 5.0),    lambda: P(0.0, 0.8, 1.8),      26),
     # B3: the crate (logo) and the sailors walking toward the camera; Sailor2 looks up; crane up to the boat; the fleet
     (B[2] + 70, lambda: P(11.2, 1.6, 3.7),    lambda: P(1.8, 1.0, 1.9),      30),
     (B[2] + 140, lambda: P(10.6, 0.2, 3.9),   lambda: head_of(S2R, B[2] + 140), 34),
-    (B[2] + 155, lambda: P(10.7, 0.0, 5.4),   lambda: P(14.0, 6.0, 4.6),     32),
-    (B[2] + 172, lambda: P(10.6, -0.2, 6.6),  lambda: P(60.0, 30.0, 4.0),    32),
+    # "a nuclear explosion": stay on the crew walking to the side; the camera turns away to the destroyer while they board
+    (B[2] + 155, lambda: P(10.7, -0.2, 4.8),  lambda: head_of(S2R, B[2] + 155), 32),
+    (B[2] + 185, lambda: P(10.8, -0.6, 5.2),  lambda: head_of(S2R, B[2] + 185), 30),
     (B[2] + 205, lambda: P(10.4, -0.4, 6.8),  lambda: P(120.0, 70.0, 25.0),  30),
-    (B[2] + 236, lambda: P(30.0, -30.0, 7.0), lambda: P(41.0, -13.0, 1.0),    40),
-    (B[3] + 10, lambda: P(-10.0, -100.0, 60.0), lambda: P(60.0, 20.0, 0.0),  26),
-    # B4: the dive to the water line, 300 m out on a long lens; "detonated it": the flash
-    (B[3] + 76, lambda: P(-260.0, -90.0, 60.0), lambda: P(0.0, 0.0, 10.0),   35),
-    (B[3] + 136, lambda: P(-300.0, -40.0, 8.0), lambda: P(0.0, 0.0, 8.0),    85),
-    # B5: the dome lifts LSM-60 (slow orbit), the column bursts, LSM-60 is torn apart; pull far back and up
-    (B[4],     lambda: P(-300.0, -30.0, 12.0), lambda: P(0.0, 0.0, lsm_h(B[4]) - 10.0), 40),
-    # dome -> a 0.67 s whip out to the crew's boat 1.2 km away: their faces (1 s reaction), round behind them, the column rising over
-    # their heads ("LSM" bursts small in the distance), then a crane up into the wide
+    # "at sea": racing alongside the whaleboat, ahead of the crew, LSM-60 falling away behind them; it swings round to face it
+    (BOARD + 17, lambda: boat_local(BOARD + 17, 6.0, 2.4, 1.9), lambda: faces_of(BOARD + 17), 30),
+    (BOARD + 32, lambda: boat_local(BOARD + 32, 6.0, 2.4, 1.9), lambda: faces_of(BOARD + 32), 34),
+    (BOARD + 47, lambda: boat_local(BOARD + 47, 6.0, 2.4, 1.9), lambda: faces_of(BOARD + 47), 34),
+    (BOARD + 62, lambda: boat_local(BOARD + 62, 6.0, 2.4, 1.9), lambda: faces_of(BOARD + 62), 34),
+    (BOARD + 77, lambda: boat_local(BOARD + 77, 6.0, 2.4, 1.9), lambda: faces_of(BOARD + 77), 34),
+    (BOARD + 92, lambda: boat_local(BOARD + 92, 6.0, 2.4, 1.9), lambda: faces_of(BOARD + 92), 34),
+    (BOARD + 107, lambda: boat_local(BOARD + 107, 6.0, 2.4, 1.9), lambda: faces_of(BOARD + 107), 34),
+    (BOARD + 122, lambda: boat_local(BOARD + 122, 6.0, 2.4, 1.9), lambda: faces_of(BOARD + 122), 34),
+    (BOARD + 137, lambda: boat_local(BOARD + 137, 6.0, 2.4, 1.9), lambda: faces_of(BOARD + 137), 34),
+    (BOARD + 152, lambda: boat_local(BOARD + 152, 6.0, 2.4, 1.9), lambda: faces_of(BOARD + 152), 34),
+    # "they detonated it": round behind them, the flash over their shoulders, then their faces, then the dome rising beyond them
+    (B[3] + 112, lambda: SBP(4.0, 2.6, 1.6), lambda: faces_of(B[3] + 112), 50),
+    (B[3] + 125, lambda: SOTS(GZ_LSM)[0], lambda: SOTS(GZ_LSM)[1], 30),
+    (DET + 12, lambda: SOTS(GZ_DOME, back=4.6)[0], lambda: SOTS(GZ_DOME, back=4.6)[1], 30),
+    (DET + 26, lambda: SBP(-1.0, 5.0, 2.0), lambda: faces_of(DET + 26), 40),
+    (DET + 40, lambda: SBP(4.0, 2.6, 1.6), lambda: faces_of(DET + 40), 58),
+    (DET + 58, lambda: SBP(3.9, 2.5, 1.6), lambda: faces_of(DET + 58), 60),
+    (B[4],     lambda: SOTS(GZ_DOME, back=5.2)[0], lambda: SOTS(GZ_DOME, back=5.2)[1], 28),
     (B[4] + 14, lambda: P(-640.0, 200.0, 140.0), lambda: P(0.0, 0.0, 180.0), 28),
     (B[4] + 40, lambda: TB(-635.65, 1001.0, 1.9), lambda: head_of(S2R, B[4] + 40), 40),
     (B[4] + 95, lambda: TB(-636.26, 1001.21, 1.85), lambda: head_of(S2R, B[4] + 95), 42),

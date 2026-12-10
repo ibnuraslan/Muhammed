@@ -217,31 +217,44 @@ for i_, r in enumerate(DECKS):
 # into the whaleboat (while the camera looks away): Child Of the boat, seated on the thwarts
 WB = O["Whaleboat"]
 BOARD = B[2] + 210
-BOAT_PATH = [(1, Vector((12.0, -14.5, 0.0))), (BOARD, Vector((12.0, -14.5, 0.0))), (BOARD + 30, Vector((40.0, -13.0, 0.0))),
-             (BOARD + 65, Vector((56.0, 6.0, 0.0))), (B[3] + 60, Vector((60.0, 110.0, 0.0))), (B[4] - 40, Vector((-1000.0, 350.0, 0.0))),
-             (B[4] - 10, Vector((-1090.6, 364.9, 0.0))), (END, Vector((-1091.5, 365.2, 0.0)))]
-# off-screen the boat runs north-west 1.2 km (outside the surge's reach), stops and turns to face ground zero: the crew watches
+# the boat pulls away from LSM-60 and runs 175 m south-west, swings round to face ground zero and waits there with the crew
+# watching (the detonation, the flash and the dome happen in front of them); while the camera whips out over the column at B4
+# the boat jumps (off screen) to its far stop 1.15 km out, where it stays for the aftermath
+STOP_NEAR = Vector((-165.0, -58.3, 0.0)); T_JUMP = B[4] + 8; TURN0 = B[3] + 62
+BOAT_PATH = [(1, Vector((12.0, -14.5, 0.0))), (BOARD, Vector((12.0, -14.5, 0.0))), (BOARD + 25, Vector((2.0, -28.0, 0.0))),
+             (BOARD + 60, Vector((-50.0, -48.0, 0.0))), (B[3] + 40, Vector((-125.0, -58.0, 0.0))), (B[3] + 70, Vector((-162.0, -58.0, 0.0))),
+             (T_JUMP - 1, STOP_NEAR)]
 BOAT_STOP = Vector((-1090.6, 364.9, 0.0));     # 1.15 km out (outside the surge), 500 m beyond the carrier: every event happens behind the crew
-YAW_GZ = math.atan2(-BOAT_STOP.y, -BOAT_STOP.x)
-prev_yaw = None
-for f in range(1, END + 1, 6):
-    pv = Vector([pchip([(k[0], k[1][i]) for k in BOAT_PATH])(f) for i in range(3)])
-    nx = Vector([pchip([(k[0], k[1][i]) for k in BOAT_PATH])(f + 6) for i in range(3)])
-    WB.location = pv + Vector((0, 0, 0.08 * math.sin(f / 23.0)))
-    hd_ = (nx - pv); yaw_ = math.atan2(hd_.y, hd_.x) if hd_.length > 0.05 else R_(40)
-    if f >= B[4] - 40:
-        k_ = min(1.0, (f - (B[4] - 40)) / 30.0); k_ = k_ * k_ * (3 - 2 * k_)
-        a0 = prev_yaw if prev_yaw is not None else yaw_
-        d_ = (YAW_GZ - a0 + math.pi) % (2 * math.pi) - math.pi
-        yaw_ = a0 + d_ * k_
+YAW_GZ = math.atan2(-BOAT_STOP.y, -BOAT_STOP.x); YAW_NEAR = math.atan2(-STOP_NEAR.y, -STOP_NEAR.x)
+_bp = [pchip([(k[0], k[1][i]) for k in BOAT_PATH]) for i in range(3)]
+def boat_pos(f):
+    if f >= T_JUMP: return BOAT_STOP + (Vector((-1091.5, 365.2, 0.0)) - BOAT_STOP) * ((f - T_JUMP) / max(1, END - T_JUMP))
+    return Vector([_bp[i](min(f, T_JUMP - 1)) for i in range(3)])
+prev_yaw = None; last_yaw = None
+for f in sorted(set(range(1, END + 1, 2)) | {T_JUMP - 1, T_JUMP, END}):
+    pv = boat_pos(f)
+    if f < TURN0:
+        hd_ = boat_pos(f + 4) - pv; yaw_ = math.atan2(hd_.y, hd_.x) if hd_.length > 0.05 else R_(40); prev_yaw = yaw_
+    elif f < T_JUMP:
+        k_ = min(1.0, (f - TURN0) / 45.0); k_ = k_ * k_ * (3 - 2 * k_)
+        d_ = (YAW_NEAR - prev_yaw + math.pi) % (2 * math.pi) - math.pi
+        yaw_ = prev_yaw + d_ * k_
     else:
-        prev_yaw = yaw_
+        yaw_ = YAW_GZ
+    if last_yaw is not None:      # unwrap so the rotation keys never spin through 2 pi
+        yaw_ = last_yaw + ((yaw_ - last_yaw + math.pi) % (2 * math.pi) - math.pi)
+    last_yaw = yaw_
+    WB.location = pv + Vector((0, 0, 0.08 * math.sin(f / 23.0)))
     WB.rotation_euler = (R_(1.2 * math.sin(f / 31.0)), R_(-2.0 if f > BOARD else 0.0), yaw_)
     WB.keyframe_insert("location", frame=f); WB.keyframe_insert("rotation_euler", frame=f)
-# the wake grows in as the boat pulls away (hidden while it waits)
+for fc in iter_fcurves(WB.animation_data.action):
+    if fc.data_path in ("location", "rotation_euler"):
+        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT' if abs(kp.co[0] - (T_JUMP - 1)) < 0.5 else 'LINEAR'
+log("BOAT near stop", tuple(round(v, 1) for v in STOP_NEAR), "jump to far stop at", T_JUMP)
+# the wake grows in as the boat pulls away and dies as it stops
 WK = O["WB_Wake"]
 for f_, sc_, hd in ((1, 0.02, True), (BOARD - 1, 0.02, True), (BOARD, 0.02, False), (BOARD + 30, 1.0, False),
-                     (B[4] - 40, 1.0, False), (B[4] - 12, 0.02, False), (B[4] - 11, 0.02, True)):
+                     (B[3] + 55, 1.0, False), (B[3] + 85, 0.02, False), (B[3] + 86, 0.02, True)):
     WK.scale = (sc_, sc_ ** 0.5, 1.0); WK.hide_render = hd; WK.hide_viewport = hd
     WK.keyframe_insert("scale", frame=f_); WK.keyframe_insert("hide_render", frame=f_); WK.keyframe_insert("hide_viewport", frame=f_)
 HAND_FW, HAND_SIDE, HAND_Z = 0.30, 1.25, 0.52      # first guess (keyed below, then replaced by the surface-placed palms)
@@ -286,9 +299,11 @@ for r in SAILORS:
 
 # the crew's reaction in the boat: wide eyes (brows up), jaws dropping, as the column goes up
 for r in SAILORS:
-    key_face(r, B[4] - 60, brow=0.0, jaw=0.0)
+    key_face(r, DET - 8, brow=0.0, jaw=0.0)
+    key_face(r, DET + 14, brow=0.95, jaw=0.45)     # the flash in front of them
     key_face(r, B[4] + 30, brow=0.95, jaw=0.45)
     key_face(r, B[4] + 100, brow=0.85, jaw=0.35)
+    key_face(r, PULV + 12, brow=1.0, jaw=0.5)      # "pulverized"
     key_face(r, B[5], brow=0.6, jaw=0.2)
     key_face(r, B[5] + 70, brow=0.75, jaw=0.3)
     key_face(r, B[6] + 10, brow=1.0, jaw=0.5)      # the ships going down

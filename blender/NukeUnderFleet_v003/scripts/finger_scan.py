@@ -37,23 +37,29 @@ def classify(r, body, dg):
         if any(k in n for k in ARMG): arm.add(v.index)
     ev.to_mesh_clear()
     return probe, arm
-dg0 = bpy.context.evaluated_depsgraph_get()
+def visible_frame(r, body):
+    """classify on a frame where this rig is shown: a hidden body evaluates without its mask/subsurf (other topology)"""
+    for f in [sc.frame_start] + list(range(100, sc.frame_end + 1, 100)) + [sc.frame_end]:
+        sc.frame_set(f)
+        if not r.hide_render and not body.hide_render: return f
+    raise SystemExit("SCAN_ERROR %s never visible" % r.name)
 SLEEVE = {}      # outfit faces dominated by arm bones (a cuff covering the wrist is cloth over the hand, not a surface contact)
 for r in rigs:
+    ms = meshes_of(r)
+    body = next(m for m in ms if m.name.endswith(".body"))
+    vf = visible_frame(r, body); dg0 = bpy.context.evaluated_depsgraph_get()
     bones = set(b.name for b in r.data.bones)
-    for c in [m for m in meshes_of(r) if "casualsuit" in m.name or "shirt" in m.name.lower()]:
+    for c in [m for m in ms if "casualsuit" in m.name or "shirt" in m.name.lower()]:
         gname = {i: g.name for i, g in enumerate(c.vertex_groups) if g.name in bones}
         ev = c.evaluated_get(dg0); me = ev.to_mesh(); drop = set()
         for v in me.vertices:
             ws = [(g.weight, gname[g.group]) for g in v.groups if g.group in gname]
             if ws and any(k in max(ws)[1].lower() for k in ARMG): drop.add(v.index)
         ev.to_mesh_clear(); SLEEVE[c.name] = drop
-for r in rigs:
-    ms = meshes_of(r)
-    body = next(m for m in ms if m.name.endswith(".body"))
     probe_idx, arm_idx = classify(r, body, dg0)
     clothes = [m for m in ms if m != body and not any(k in m.name.lower() for k in ("eye", "brow", "lash", "teeth", "tongue", "hair", "high-poly"))]
     bodies[r.name] = (r, body, probe_idx, arm_idx, clothes)
+    print("SCAN classified", r.name, "at frame", vf, "probes", len(probe_idx))
 hats = [o for o in bpy.data.objects if o.type == 'MESH' and "hat" in o.name.lower()]
 props = [o for o in bpy.data.objects if o.type == 'MESH' and (o.name.startswith("Whaleboat") or o.name.startswith("LSM") or o.name.startswith("Crate"))]
 print("SCAN probes", {k: len(v[2]) for k, v in bodies.items()}, "clothes", {k: [c.name for c in v[4]] for k, v in bodies.items()})
@@ -72,11 +78,13 @@ for f in range(F0, F1 + 1):
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
     cp = cam.matrix_world.translation
     for name, (r, body, pidx, aidx, clothes) in bodies.items():
-        if r.hide_render: continue
+        if r.hide_render or body.hide_render: continue   # deck hands are hidden after the opening
         hand_c = r.matrix_world @ r.pose.bones["wrist.R"].head
         if (hand_c - cp).length > CAMR: continue
         res["frames_scanned"].append(f) if not res["frames_scanned"] or res["frames_scanned"][-1] != f else None
         ev = body.evaluated_get(dg); me = ev.to_mesh(); mw = body.matrix_world
+        if pidx and max(pidx) >= len(me.vertices):
+            raise SystemExit("SCAN_ERROR %s f%d evaluated mesh has %d verts, probe index %d" % (name, f, len(me.vertices), max(pidx)))
         probes = [mw @ me.vertices[i].co for i in pidx]
         ev.to_mesh_clear()
         targets = [("self_body", bvh_world(body, dg, drop=aidx))]
