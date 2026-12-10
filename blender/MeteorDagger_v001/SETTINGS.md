@@ -17,5 +17,6 @@
 ## Test frames before the full job
 - **61**: the tomb (shroud, gold mask)
 - **1001**: the logo hold in the lab
-- **1600**: the impact plume (heaviest shot, about 112 s on 4 CPU cores)
-- **1781**: the gold-mask hero shot
+- **1440**: the smith watching the meteorite fall
+- **1604**: the zoom into the impact fireball (heaviest shot, about 95 s on 4 CPU cores)
+- **1940**: the night ending with a shooting star
