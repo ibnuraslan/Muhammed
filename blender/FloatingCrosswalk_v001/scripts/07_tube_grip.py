@@ -212,15 +212,24 @@ def rim_frame_arm(rig, obj):
     return cw, nw
 
 def main():
+    # speed: mesh modifiers (subdiv, armature skinning) are not needed to solve bones; restored before saving
+    MODS = [(m, m.show_viewport) for o in bpy.data.objects if o.type == 'MESH' for m in o.modifiers]
+    for m, _ in MODS: m.show_viewport = False
+    RANGE, HELD = {}, {}
     for rn, kind, on in JOBS:
-        rig = O[rn]; obj = O[on]; add_hand_limits(rig)
-        f0, f1 = ik_range(rig); f0 = max(f0, F0); f1 = min(f1, F1)
-        if kind == "pole": f0, f1 = F0, F1
+        add_hand_limits(O[rn])
+        f0, f1 = ik_range(O[rn]); f0 = max(f0, F0); f1 = min(f1, F1)
+        RANGE[rn] = (F0, F1) if kind == "pole" else (f0, f1)
+    for f in range(F0, F1 + 1):                          # one pass over the film for every hand
+        sc.frame_set(f)
+        for rn, kind, on in JOBS:
+            if RANGE[rn][0] <= f <= RANGE[rn][1]:
+                for s in "LR":
+                    if holds(O[rn], kind, O[on], s): HELD.setdefault((rn, s), []).append(f)
+    for rn, kind, on in JOBS:
+        rig = O[rn]; obj = O[on]
         for s in "LR":
-            fr = []
-            for f in range(f0, f1 + 1):
-                sc.frame_set(f)
-                if holds(rig, kind, obj, s): fr.append(f)
+            fr = HELD.get((rn, s), [])
             runs = []
             gap = 41 if kind == "pole" else 21
             for f in fr:                                  # gaps up to 40 (pole) / 20 frames are filled, runs under 10 dropped
@@ -280,5 +289,6 @@ def main():
         for fc in fcurves(O[rn]):
             if "IK_hand" in fc.data_path:
                 for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    for m, v in MODS: m.show_viewport = v
 main()
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
