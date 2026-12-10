@@ -1,6 +1,6 @@
 # CarWontStop_v001: C01 "His Car Wouldn't Slow Down" (batch 3)
 
-**Status: READY.** The director signed it off after fix round 2.
+**Status: SUPERSEDED: textures swapped, do not render.** The packager's name-based image de-dup swapped 26 texture slots on the traffic. Use `../CarWontStop_v002` (READY, md5 `9342c0ab68353e758b298e984d7b59c1`).
 - **Package:** `CarWontStop_v001_60fps.blend`, 46,562,649 bytes, md5 `17033f5acdde5aba2157d7e2183ce792` (verified on origin).
 - **Render check:** PASS on this exact file. The full-res test frames on a 4-core CPU took f300 39 s, f1080 98 s and f2040 74 s, all under 120 s per frame.
 - **Preview:** `review/preview.mp4` is the preview of exactly this build: every 5th frame at 270×480, with the client VO and the SFX bed, watched start to finish.

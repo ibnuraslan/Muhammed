@@ -1,6 +1,6 @@
 # CarWontStop_v002: C01 "His Car Wouldn't Slow Down" (batch 3)
 
-**Status: texture-fix re-package of the signed-off v001, for the director to check.** The animation, camera, lighting and sound are the same as the signed-off build: it is re-packaged from the same source file. Only the packager changed.
+**Status: READY.** The director signed off v002 (commit e71b8a8, md5 `9342c0ab68353e758b298e984d7b59c1`). It is the texture-fix re-package of the signed-off v001. The animation, camera, lighting and sound are the same as the signed-off build: it is re-packaged from the same source file. Only the packager changed.
 - **Why v002:** the v001 packager merged different GLB textures that share a base name (`Image_5` / `Image_5.001`, …). This swapped 26 texture slots on the oncoming traffic and the queue box truck. v002 merges only byte-identical images, keyed on size, channels and pixel md5. All 59 image-texture slots now match the source, against 26 wrong in v001.
 - **Package:** `CarWontStop_v002_60fps.blend`, 46,991,381 bytes, md5 `9342c0ab68353e758b298e984d7b59c1`.
 - **Render check:** PASS on this exact file, opened with `--factory-startup`. The full-res test frames on a 4-core CPU took f1021 101 s, f1781 75 s and f2250 32 s, all under 120 s per frame. None is pink or missing a texture.
