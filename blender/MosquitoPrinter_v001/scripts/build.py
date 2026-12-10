@@ -984,12 +984,13 @@ wings_rest(P_LIVE, 1); wings_rest(P_LIVE, 92); wings_flap(P_LIVE, 94, 142)
 antennae(P_LIVE, 1, 140)
 for o in [M_LIVE] + list(M_LIVE.children_recursive):
     if o.type in ('MESH',):
-        vis(o, 1, True); vis(o, 141, False); vis(o, b11s, True)
+        vis(o, 1, True); vis(o, 141, False); vis(o, b10e - 26, True)
 for o in list(SKIN.objects):
     vis(o, 1, True); vis(o, 160, False)
 # B11: flies in and lands on the slide beside the nozzle, facing the needle
 LAND = V(-6.0, 49.0, ZS + FEET_Z + 0.02)
-key(M_LIVE, b11s, loc=LAND + V(-10, 6, 11.5), rot=(math.radians(12), 0, face_x + 0.6))
+MQ_IN = V(TWR[0].x + 2.5, TWR[0].y + 4.0, ZS + 5.0)
+key(M_LIVE, b10e - 25, loc=MQ_IN, rot=(math.radians(10), 0, face_x + 2.6))
 key(M_LIVE, b11s + 15, loc=LAND + V(-8.0, 5.0, 10.0), rot=(math.radians(12), 0, face_x + 0.5))
 key(M_LIVE, b11s + 35, loc=LAND + V(-5.5, 3.5, 6.5), rot=(math.radians(10), 0, face_x + 0.35))
 key(M_LIVE, b11s + 70, loc=LAND + V(-2.0, 0.6, 2.2), rot=(math.radians(6), 0, face_x + 0.15))
@@ -998,7 +999,7 @@ key(M_LIVE, b11s + 105, loc=LAND, rot=(0, 0, face_x))
 key(M_LIVE, b12s + 105, loc=LAND, rot=(0, 0, face_x))
 key(M_LIVE, b12s + 122, loc=LAND + V(-0.5, -1.0, 5.0), rot=(math.radians(12), 0, face_x - 0.2))
 key(M_LIVE, b12s + 175, loc=LAND + V(-25, -40, 60), rot=(math.radians(16), 0, face_x - 0.8))
-wings_flap(P_LIVE, b11s, b11s + 96); wings_rest(P_LIVE, b11s + 100); wings_rest(P_LIVE, b12s + 100)
+wings_flap(P_LIVE, b10e - 26, b11s + 96); wings_rest(P_LIVE, b11s + 100); wings_rest(P_LIVE, b12s + 100)
 wings_flap(P_LIVE, b12s + 104, b12s + 178)
 antennae(P_LIVE, b11s, b12s + 180, 0.1, 15)
 for f_ in range(b11s + 100, b12s + 100, 16):
@@ -1134,6 +1135,8 @@ for k, f in enumerate(range(b10s + 30, b10s + 200, 30)):
 ck(b10s + 270, T0 + V(-0.7, -2.3, ZS + 0.9), T0 + V(0.9, 0.3, ZS + 0.4), 35, 5.6)
 ck(b10e - 20, T0 + V(-1.4, -3.4, ZS + 1.5), T0 + V(1.1, 0.3, ZS + 0.65), 35, 5.6)
 # --- B11: arc around the landing mosquito and the nozzle
+MQ_MID = (MQ_IN + LAND + V(-8.0, 5.0, 10.0)) / 2
+ck(b11s - 4, MQ_MID + V(1.0, -9.0, 1.0), MQ_MID, 40, 5.6)
 ck(b11s + 15, LAND + V(-7.0, -7.5, 10.0), LAND + V(-8.0, 5.0, 10.0), 40, 5.6)
 ck(b11s + 35, LAND + V(-4.0, -8.0, 7.0), LAND + V(-5.5, 3.5, 6.5), 40, 5.6)
 ck(b11s + 70, LAND + V(1.0, -8.0, 3.0), LAND + V(-1.5, 0.6, 2.0), 40, 5.6)
