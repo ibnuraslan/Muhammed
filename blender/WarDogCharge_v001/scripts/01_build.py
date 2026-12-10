@@ -290,6 +290,27 @@ for m in CR.data.materials: recolor(m, (0.16, 0.30, 0.12), 0.8)
 CR.location = CRATE_POS; CR.rotation_euler.z = 0.0; to_col(CR, C_SET)
 bpy.context.view_layer.update()
 cd = CR.dimensions
+# the supply-crate stack the runner dives behind (B8): 3 + 3 + 2 wooden crates, 1.44 m tall, long axis along X
+M_CRATEW = mat("M_CrateWood", (0.46, 0.30, 0.14), rough=0.75); M_CRATEB = mat("M_CrateBand", (0.22, 0.14, 0.07), rough=0.8)
+CW, CDp, CH = 0.92, 0.58, 0.48
+def crate_mesh(name, sx, sy, sz, material):
+    me_ = bpy.data.meshes.new(name); bm_ = bmesh.new(); bmesh.ops.create_cube(bm_, size=1.0)
+    for v_ in bm_.verts: v_.co = Vector((v_.co.x * sx, v_.co.y * sy, v_.co.z * sz + sz / 2))
+    bmesh.ops.bevel(bm_, geom=list(bm_.edges), offset=0.012, segments=2, affect='EDGES')
+    bm_.to_mesh(me_); bm_.free(); me_.materials.append(material)
+    for p_ in me_.polygons: p_.use_smooth = True
+    return me_
+ME_CR = crate_mesh("StackCrateMesh", CW, CDp, CH - 0.01, M_CRATEW)
+ME_BD = crate_mesh("StackBandMesh", 0.05, CDp + 0.012, CH + 0.002, M_CRATEB)
+for r_, row in enumerate(((-1, 0, 1), (-1, 0, 1), (-0.5, 0.5))):
+    for k_, ix in enumerate(row):
+        cx = STACK[0] + ix * (CW + 0.03) + random.uniform(-0.04, 0.04); cy = STACK[1] + random.uniform(-0.05, 0.05); rz = random.uniform(-0.05, 0.05)
+        o = bpy.data.objects.new("StackCrate_%d_%d" % (r_, k_), ME_CR); C_SET.objects.link(o)
+        o.location = (cx, cy, r_ * CH); o.rotation_euler.z = rz
+        for j_, bx in enumerate((-0.36, 0.36)):       # two dark straps round each crate (children, crate-local)
+            b_ = bpy.data.objects.new("StackBand_%d_%d_%d" % (r_, k_, j_), ME_BD); C_SET.objects.link(b_)
+            b_.parent = o; b_.location = (bx, 0, -0.001)
+print("STACK height", round(3 * CH, 2))
 bpy.ops.mesh.primitive_plane_add(size=1, location=(CRATE_POS[0], CRATE_POS[1] - cd.y / 2 - 0.004, CRATE_POS[2] + cd.z * 0.5),
                                  rotation=(math.pi / 2, 0, 0))
 lg = bpy.context.active_object; lg.name = "Logo_crate"; lg.scale = (cd.x * 0.8, cd.x * 0.8 * 414 / 967, 1)
@@ -447,14 +468,14 @@ for o, bn_ in ((H1, "spine.007_32"), (H2, "spine.009_18"), (H3, "spine.008_31"),
     bpy.context.view_layer.update(); Wm = o.matrix_world.copy(); o.parent = DRIG; o.parent_type = 'BONE'; o.parent_bone = bn_
     bpy.context.view_layer.update(); o.matrix_world = Wm; to_col(o, C_CHR)
 print("HARNESS ok, chest point", tuple(round(x, 3) for x in CHEST_PT))
-# the wound: a small clean red graze on the right foreleg, hidden until the fight (animation stage keys it)
+# the wound: a small clean red graze on the left foreleg, hidden until the fight (animation stage keys it)
 bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.022)
 gz = bpy.context.active_object; gz.name = "Dog_graze"; gz.scale = (0.38, 0.70, 1.15)
 gz.data.materials.append(mat("M_Graze", (0.42, 0.03, 0.02), rough=0.55))
-shin = "front_shin.R_26"
+shin = "front_shin.L_21"           # the left foreleg: the side the camera sees in B10/B11
 gp = bone_w(shin).lerp(bone_w(shin, "tail"), 0.35)
-hit = BV.ray_cast(gp + Vector((-0.3, 0, 0)), Vector((1, 0, 0)), 0.4)
-gz.location = (hit[0] if hit[0] is not None else gp) + Vector((0.005, 0, 0))     # half sunk into the fur: a graze, not a bead
+hit = BV.ray_cast(gp + Vector((0.3, 0, 0)), Vector((-1, 0, 0)), 0.4)
+gz.location = (hit[0] if hit[0] is not None else gp) + Vector((-0.005, 0, 0))     # half sunk into the fur: a graze, not a bead
 bpy.context.view_layer.update(); Wm = gz.matrix_world.copy()
 print("GRAZE at", tuple(round(x, 3) for x in gz.location), "hit", hit[0] is not None); gz.parent = DRIG; gz.parent_type = 'BONE'; gz.parent_bone = shin
 bpy.context.view_layer.update(); gz.matrix_world = Wm; to_col(gz, C_CHR)

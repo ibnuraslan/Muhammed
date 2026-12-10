@@ -1,0 +1,100 @@
+{
+ "fps": 60,
+ "frame_start": 1,
+ "frame_end": 1760,
+ "vo": "WarDogCharge_v001_VO.mp3",
+ "vo_seconds": 28.6,
+ "beats": [
+  {
+   "beat": "B1_breakfree",
+   "frame": 1,
+   "seconds": 0.0,
+   "words": "The dog broke free from his handler"
+  },
+  {
+   "beat": "B2_run",
+   "frame": 86,
+   "seconds": 1.42,
+   "words": "and ran directly toward an enemy machine gun position"
+  },
+  {
+   "beat": "B3_firing",
+   "frame": 260,
+   "seconds": 4.32,
+   "words": "that was firing at his unit."
+  },
+  {
+   "beat": "B4_jump",
+   "frame": 377,
+   "seconds": 6.27,
+   "words": "When he reached it, he jumped inside"
+  },
+  {
+   "beat": "B5_attack",
+   "frame": 499,
+   "seconds": 8.3,
+   "words": "and began attacking the soldiers with his teeth and claws."
+  },
+  {
+   "beat": "B6_surrender",
+   "frame": 692,
+   "seconds": 11.52,
+   "words": "The soldiers panicked, and several of them surrendered."
+  },
+  {
+   "beat": "B7_flee",
+   "frame": 872,
+   "seconds": 14.52,
+   "words": "One tried to run away,"
+  },
+  {
+   "beat": "B8_chase",
+   "frame": 949,
+   "seconds": 15.8,
+   "words": "but the dog chased him down, grabbed him,"
+  },
+  {
+   "beat": "B9_drag",
+   "frame": 1079,
+   "seconds": 17.97,
+   "words": "and dragged him back toward the others."
+  },
+  {
+   "beat": "B10_injured",
+   "frame": 1226,
+   "seconds": 20.42,
+   "words": "He was injured during the fight,"
+  },
+  {
+   "beat": "B11_guard",
+   "frame": 1322,
+   "seconds": 22.02,
+   "words": "but he kept attacking until the threat to his unit was gone."
+  },
+  {
+   "beat": "B12_medals",
+   "frame": 1519,
+   "seconds": 25.3,
+   "words": "Afterward, he was awarded multiple medals for what he had done."
+  }
+ ],
+ "words": {
+  "broke": 24,
+  "free": 35,
+  "handler": 65,
+  "jumped": 453,
+  "inside": 476,
+  "teeth": 626,
+  "surrendered": 808,
+  "run": 907,
+  "chased": 984,
+  "grabbed": 1037,
+  "dragged": 1091,
+  "others": 1173,
+  "injured": 1246,
+  "gone": 1472,
+  "awarded": 1574,
+  "medals": 1634,
+  "done": 1693
+ }
+}
