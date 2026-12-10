@@ -9,7 +9,7 @@ One character (the owner, MPFB, one model), one continuous camera (`CAM_Film`), 
 Assets: `CREDITS.md` (one CC-BY model: the motor pump).
 
 ## VO sync
-The film was built on a 2.4 words/s blocking (`beats_blocking_2.4wps.json`, 1–2700) and then warped per beat onto the client VO with `pipeline/retime_to_vo.py` and `anchors.json` (first-word frames from faster-whisper, `review/vo_words.json`). `beats.json` holds the VO frames: b1 1, b2 278, b3 458, b4 577, b5 690, b6 947, b7 1193, b8 1672, b9 1898, b10 1966. The SFX cues follow the same warp (`scripts/04_sfx.py ... anchors.json`). Every animated value (water levels and fronts, lights, visibility, camera, acting) is keyframed, so it all follows the warp; there is no Scene Time and there are no particles. Note: compressing the blocking to the VO speeds the slow idle acting up to ~1.4× in b1/b5 (no walks or foot plants are affected).
+The film was built on a 2.4 words/s blocking (`beats_blocking_2.4wps.json`, 1–2700) and then warped per beat onto the client VO with `pipeline/retime_to_vo.py` and `anchors.json` (first-word frames from faster-whisper, `review/vo_words.json`). `beats.json` holds the VO frames: b1 1, b2 278, b3 458, b4 577, b5 645, b6 947, b7 1193, b8 1672, b9 1898, b10 1966. The SFX cues follow the same warp (`scripts/04_sfx.py ... anchors.json`). Every animated value (water levels and fronts, lights, visibility, camera, acting) is keyframed, so it all follows the warp; there is no Scene Time and there are no particles. Note: compressing the blocking to the VO speeds the slow idle acting up to ~1.4× in b1/b5 (no walks or foot plants are affected).
 
 ## The film (frame numbers below are on the 2.4 w/s blocking timeline; map them through anchors.json)
 1. **b1 f1–393** OPEN in motion: clear water gushing from a hose into the dining room, chairs floating, the owner calm with the red pistol nozzle (one wrap grip, nozzle Child Of `wrist.R`); teal water volume, rippled surface, animated caustics on the tiles; his jeans darken below the waterline.
@@ -22,6 +22,18 @@ The film was built on a 2.4 words/s blocking (`beats_blocking_2.4wps.json`, 1–
 8. **b8 f2119–2393** the river drops into its bed; the motor pump on the patio drains the room (suction hose through the window, discharge into the river).
 9. **b9 f2394–2468** through-object move #2: in through the doorway; floor dries, lamps flicker back on.
 10. **b10 f2469–2660** welcome gesture with a smile, then pull back out through the doorway to the facade and the full sign (f2596–2700, 1.7 s, him visible inside) over a sunny wet street with puddle reflections.
+
+## Fix round 2: flood exterior (director notes on 5498507; VO-timeline frames)
+- The old exterior (window exit → river → logo → empty floodwater → memory facade with a log → him as a speck inside, ~4.5 s) is replaced:
+  - The camera pulls back from his face, out through the front window (he stays visible through the glass to ~f515).
+  - It tilts up to the **DA KRAS FILMS** sign and holds it (~f526–636, 1.8 s), with the flooded street below.
+  - It plunges straight into the street flood.
+  - No person in frame outside the logo hold: ~0.5 s (the window pass ~f505–525 and the dive ~f636–645).
+- The memory hand-off moved to f645 ("whenever the river overflowed"; anchors.json b5 844→645). The memory now opens framed on his face in the kitchen doorway, readable from ~f651, within 0.1 s of the plunge. The surge rushes past the lens toward him. The memory acting now plays nearer real speed (×1.16 instead of ×1.36).
+- **"Orange wall" at ~f941–946**: that was the mud veil over the b6 hand-off. The scene lights lit it flat tan. It is now a self-lit, dark swirling mud (both hand-offs) and shorter (b6: 10 blocking frames).
+- The front-window glass pane is hidden for the ~0.3 s the lens crosses it (it bent the image into a dark ring).
+- `review/sfx_mix.wav` was regenerated through the new anchors so the old bed stays in sync in the preview (still the synthesised placeholder; the director replaces it).
+- Step 3 of "The film" below (window exit, river, sign) and the start of step 5 (memory facade) are superseded by this.
 
 ## Fix round: no-person stretches (director notes on 3ba8f0a; VO-timeline frames)
 - **Memory doorway** (VO ~800–940): camera pushed in on the kitchen doorway (32 mm at ~2 m), so his shocked face reads for the whole shot (~f811–931) instead of a tiny figure in the opening.
@@ -57,13 +69,13 @@ Run on the exact delivered file, `FloodedRestaurant_v001_60fps.blend` (48 MB), o
 
 | Frame | Time | Content |
 |---|---|---|
-| 870 | 59 s (includes first-frame scene sync) | the memory push-in: his shocked face in the kitchen doorway |
-| 1760 | 38 s | the new pump beat: the pump on the patio, hoses, the river just receded |
-| 2100 | 33 s | the end: the facade and the full DA KRAS FILMS sign |
+| 650 | 64 s (includes first-frame scene sync) | the memory opening right after the plunge: his shocked face in the kitchen doorway |
+| 1760 | 45 s | the pump beat: the pump on the patio, hoses, the river just receded |
+| 2100 | 35 s | the end: the facade and the full DA KRAS FILMS sign |
 
-(Previous package: f150 94 s, f1300 87 s. Those beats are unchanged.)
+(Earlier packages: f150 94 s, f1300 87 s, f870 59 s. Those beats are unchanged apart from the camera.)
 
-- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, client VO + SFX bed) rendered from this exact package and watched start to finish (`review/pages/`). The fix-round ranges (f756–955 and f1351–1910) were re-rendered from this exact package and spliced in; the earlier whip-fix range f466–660 is also from the final package.
+- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, client VO + SFX bed) rendered from this exact package and watched start to finish (`review/pages/`). The fix-round ranges (f431–965, then f1351–1910 from the previous identical-after-f947 package) were re-rendered and spliced in; the earlier whip-fix range f466–660 is also from the final package.
 
 ## Checks on this build (before packaging)
 - **Moving preview**: `review/preview.mp4` (with the SFX bed) + `review/pages/` — the full film was rendered from this build and watched page by page; the section return path (f1846–1975, chair cleared from the lens) was re-rendered from the fixed build and spliced in.

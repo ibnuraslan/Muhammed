@@ -5,16 +5,13 @@ S1 = [  # A: the dining room filling with clean water, out through the open east
     (1, (2.6, 0.35, 0.82), (-0.6, 2.9, 0.95)), (60, (1.9, 0.75, 0.95), (-0.4, 2.9, 1.1)), (130, (1.15, 1.2, 1.3), (0.1, 2.9, 1.4)),
     (210, (0.55, 1.55, 1.5), (0.25, 2.9, 1.52)), (290, (-0.35, 1.45, 1.4), (-0.15, 2.8, 1.25)), (b["b2"], (0.0, 1.0, 1.4), (-0.4, 2.8, 1.2)),
     (440, (-0.45, 0.0, 1.45), (-0.75, 2.85, 1.1)), (490, (-0.75, 0.15, 1.4), (-1.05, 2.85, 1.0)), (525, (-0.6, 0.9, 1.5), (0.6, 2.6, 1.6)),
-    (560, (1.4, 2.6, 2.6), (5.2, 3.9, 2.3)), (588, (3.6, 3.6, 2.55), (8.0, 4.1, 2.2)), (604, (5.15, 4.1, 2.4), (9.5, 3.7, 1.8)),
-    (626, (9.6, 2.0, 3.0), (13.0, -6.0, 1.2)), (650, (11.0, -0.8, 3.6), (6.0, -9.0, 2.8)), (672, (11.2, -2.6, 3.9), (5.5, 1.2, 2.4)),
-    (700, (7.0, -8.2, 4.4), (3.2, 0.5, 3.0)), (712, (3.6, -10.4, 4.6), (2.6, 0.0, 3.6)),
-    (775, (4.3, -9.6, 4.2), (3.0, 0.5, 3.0)), (805, (7.6, -5.4, 2.0), (8.4, 4.0, 1.0)), (832, (8.5, -2.7, 1.2), (9.0, 3.0, 0.6)),
-    (b["b5"] - 1, (8.8, -1.7, 0.55), (9.0, 2.5, 0.2))]
+    (562, (1.6, 0.9, 1.85), (0.3, 2.9, 1.45)), (600, (2.6, -0.15, 2.05), (0.4, 2.8, 1.4)),
+    (630, (2.9, -3.0, 2.0), (1.2, 2.5, 2.0)), (670, (2.9, -5.4, 2.4), (2.4, 0.0, 3.4)), (720, (2.85, -5.7, 2.4), (2.4, 0.0, 3.45)),
+    (780, (2.85, -5.95, 2.4), (2.4, 0.0, 3.5)), (805, (2.8, -6.2, 1.85), (2.6, -2.0, 1.2)),
+    (b["b5"] - 1, (2.8, -6.3, 1.15), (2.7, -3.0, 1.0))]
 S2 = [  # B: the memory, the surge bursts the doors and wrecks the room; the water rises over the lens
-    (b["b5"], (100.4, -7.0, 0.40), (100.0, -2.0, 0.8)), (b["b5"] + 9, (100.35, -6.6, 1.35), (100.0, -1.0, 0.7)),
-    (b["b5"] + 31, (100.2, -4.6, 1.75), (100.0, 0.5, 0.6)), (b["b5"] + 62, (100.0, -1.8, 1.75), (100.0, 2.5, 0.5)),
-    (b["b5"] + 86, (100.0, -0.2, 1.7), (101.4, 4.5, 0.9)),
-    (b["b5"] + 130, (99.6, 2.3, 1.9), (102.2, 6.2, 1.25)), (b["b5"] + 190, (101.3, 4.4, 1.85), (103.0, 7.4, 1.55)),
+    (b["b5"], (101.85, 4.75, 1.8), (103.0, 7.4, 1.5)), (b["b5"] + 60, (101.9, 4.9, 1.82), (103.0, 7.4, 1.55)),
+    (b["b5"] + 130, (101.2, 4.0, 1.9), (102.7, 7.0, 1.35)), (b["b5"] + 190, (101.3, 4.4, 1.85), (103.0, 7.4, 1.55)),
     (b["b5"] + 250, (102.15, 5.6, 1.8), (103.05, 7.45, 1.58)), (b["b5"] + 300, (101.95, 5.3, 1.75), (102.9, 7.3, 1.4)),
     (b["b6"] - 22, (101.85, 5.1, 1.6), (102.8, 7.1, 1.2)), (b["b6"] - 1, (101.85, 5.1, 1.0), (102.8, 7.1, 0.9))]
 S3 = [  # A again: he fills it first; the cross-section; the river drops; the pump; the room dries; open again
@@ -51,7 +48,7 @@ for o in (cam, tgt):
         for kp in fc.keyframe_points:
             if int(round(kp.co.x)) in (b["b5"] - 1, b["b6"] - 1): kp.interpolation = 'CONSTANT'
 # lens: 24 mm, a little longer on the sign and on the faces
-for f, l in ((1, 22), (130, 26), (300, 24), (b["b2"], 24), (440, 18), (500, 18), (b["b3"], 20), (700, 26), (790, 22), (b["b5"], 20), (b["b5"] + 150, 26), (b["b5"] + 250, 32), (b["b5"] + 300, 26),
+for f, l in ((1, 22), (130, 26), (300, 24), (b["b2"], 24), (440, 18), (500, 18), (b["b3"], 22), (562, 26), (600, 22), (670, 24), (780, 24), (b["b5"] - 1, 22), (b["b5"], 32), (b["b5"] + 150, 30), (b["b5"] + 250, 32), (b["b5"] + 300, 28),
              (b["b6"], 24), (b["b6"] + 146, 28), (b["b7"] + 40, 24), (b["b7"] + 100, 26), (b["b7"] + 150, 30), (b["b7"] + 215, 34), (b["b7"] + 240, 34), (b["b7"] + 274, 30), (b["b7"] + 316, 30),
              (b["b7"] + 378, 34), (b["b7"] + 520, 34), (b["b8"] + 40, 34), (b["b8"] + 78, 24), (b["b8"] + 124, 24), (b["b8"] + 178, 32), (b["b8"] + 222, 28), (b["b9"] + 40, 26), (b["b10"] + 35, 32), (b["b10"] + 70, 32), (b["b10"] + 100, 22), (F_END, 24)):
     cd.lens = l; cd.keyframe_insert("lens", frame=f)
@@ -72,11 +69,15 @@ for o in O:
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, -0.12)); veil = bpy.context.active_object; veil.name = "FX_MudVeil"
 veil.parent = cam; veil.matrix_parent_inverse = Matrix.Identity(4); veil.location = (0, 0, -0.12); veil.scale = (0.4, 0.4, 1)
 mv = bpy.data.materials.new("M_MudVeil"); mv.use_nodes = True; _n = mv.node_tree.nodes; _p = _n["Principled BSDF"]
-_t = _n.new("ShaderNodeTexNoise"); _t.inputs["Scale"].default_value = 6.0; _r = _n.new("ShaderNodeValToRGB")
-_r.color_ramp.elements[0].color = (0.16, 0.07, 0.02, 1); _r.color_ramp.elements[1].color = (0.45, 0.25, 0.10, 1)
-mv.node_tree.links.new(_t.outputs["Fac"], _r.inputs["Fac"]); mv.node_tree.links.new(_r.outputs["Color"], _p.inputs["Base Color"])
-_p.inputs["Emission Color"].default_value = (0.3, 0.15, 0.05, 1); _p.inputs["Emission Strength"].default_value = 0.6
+_t = _n.new("ShaderNodeTexNoise"); _t.inputs["Scale"].default_value = 3.0; _t.inputs["Distortion"].default_value = 4.0; _r = _n.new("ShaderNodeValToRGB")
+_r.color_ramp.elements[0].color = (0.035, 0.016, 0.005, 1); _r.color_ramp.elements[1].color = (0.24, 0.13, 0.05, 1)
+mv.node_tree.links.new(_t.outputs["Fac"], _r.inputs["Fac"]); _e = _n.new("ShaderNodeEmission"); _e.inputs["Strength"].default_value = 1.0; mv.node_tree.links.new(_r.outputs["Color"], _e.inputs["Color"]); mv.node_tree.links.new(_e.outputs["Emission"], _n["Material Output"].inputs["Surface"])
+_p.inputs["Emission Color"].default_value = (0.3, 0.15, 0.05, 1); _p.inputs["Emission Strength"].default_value = 0.15
 veil.data.materials.append(mv); veil.cycles.use_motion_blur = False
-for f0, f1 in ((b["b5"] - 12, b["b5"] + 5), (b["b6"] - 14, b["b6"] + 2)):
+for f0, f1 in ((b["b5"] - 10, b["b5"] + 3), (b["b6"] - 8, b["b6"] + 2)):
     vis(veil, 1, False); vis(veil, f0, True); vis(veil, f1, False)
     veil.rotation_euler = (0, 0, 0); veil.keyframe_insert("rotation_euler", frame=f0); veil.rotation_euler = (0, 0, 1.2); veil.keyframe_insert("rotation_euler", frame=f1)
+
+# the pull-back through the front window: hide that pane while the lens crosses it (glass refraction ring otherwise)
+_g = bpy.data.objects.get("A_WinF2_Glass")
+if _g: vis(_g, 1, True); vis(_g, 588, False); vis(_g, 616, True)
