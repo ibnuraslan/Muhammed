@@ -142,8 +142,9 @@ for ks in seg_data:
         CAM.location = p; CAM.rotation_quaternion = q; cam_d.lens = fl(f)
         CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_quaternion", frame=f); cam_d.keyframe_insert("lens", frame=f)
         dist = (t - p).length
+        xr_close = in_window(f) and (t - LUMB(f)).length < 0.15      # (LUMB changes the frame: evaluate BEFORE setting the keyed values)
+        CAM.location = p; CAM.rotation_quaternion = q; cam_d.lens = fl(f)
         cam_d.dof.focus_distance = dist
-        xr_close = in_window(f) and (t - LUMB(f)).length < 0.15
         cam_d.dof.aperture_fstop = 8.0 if xr_close else (2.8 if dist < 1.3 else 5.6)
         cam_d.dof.keyframe_insert("focus_distance", frame=f); cam_d.dof.keyframe_insert("aperture_fstop", frame=f)
 set_interp(CAM, 'CONSTANT'); set_interp(cam_d, 'CONSTANT')
