@@ -222,6 +222,14 @@ node_val(M_W, "SLICK_R", [(1, 0.0), (DET, 0.0), (DET + 40, 320.0), (DET + 90, 70
 node_val(M_W, "SLICK_A", [(1, 0.0), (DET, 0.0), (DET + 3, 0.9), (DET + 70, 0.5), (DET + 110, 0.0)])
 node_val(M_W, "FOAM_R", [(1, 0.0), (DET + 30, 0.0), (DET + 160, 160.0), (B[5], 420.0), (B[6], 560.0), (B[7], 300.0), (B[8] - 40, 40.0), (B[8] + 40, 0.0)])
 FL = O["FX_FlashCore"]
+# the detonation flash seen from the surface: a white-orange bloom at ground zero for a few frames (keyed, no pop)
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0, location=(0, 0, 0))
+SF = bpy.context.active_object; SF.name = "FX_SurfaceFlash"; bpy.data.collections["FX"].objects.link(SF) if SF.name not in bpy.data.collections["FX"].objects else None
+msf = bpy.data.materials.new("M_SurfaceFlash"); msf.use_nodes = True
+pf = msf.node_tree.nodes["Principled BSDF"]; pf.inputs["Emission Color"].default_value = (1.0, 0.88, 0.65, 1); pf.inputs["Emission Strength"].default_value = 25.0
+pf.inputs["Base Color"].default_value = (1, 1, 1, 1); SF.data.materials.append(msf); SF.visible_shadow = False
+key_series(SF, "scale", [(1, Vector((0.001,) * 3)), (DET - 1, Vector((0.001,) * 3)), (DET + 2, Vector((30.0, 30.0, 18.0))), (DET + 7, Vector((55.0, 55.0, 30.0))), (DET + 16, Vector((0.001,) * 3))])
+vis(SF, 1, False); vis(SF, DET - 1, True); vis(SF, DET + 17, False)
 key_series(FL, "scale", [(1, Vector((0.001,) * 3)), (DET - 1, Vector((0.001,) * 3)), (DET + 2, Vector((6.0,) * 3)), (DET + 18, Vector((18.0,) * 3)), (DET + 40, Vector((0.001,) * 3))])
 DOME_K = [(1, (0.001, 0.001)), (DET + 6, (0.001, 0.001)), (DET + 30, (55.0, 30.0)), (DET + 62, (105.0, 52.0)), (DET + 110, (140.0, 34.0)),
           (DET + 170, (165.0, 12.0)), (DET + 240, (175.0, 0.0))]
@@ -346,7 +354,7 @@ def rock(name, f0, f1, amp):
 def ARR(rad): return int(PULV + (rad - 380.0) / (820.0 - 380.0) * (B[6] - PULV)) if rad > 380 else int(LSMW + (rad / 380.0) * (PULV - LSMW))
 # DD_A (closest destroyer): heaves, rolls hard and goes down stern-first
 fa = ARR(260)
-ship_keys("DD_A", [(1, 0, 0, 0, 0), (fa, 0, 0, 0, 0), (fa + 25, 1.5, -18, 3, 4), (B[6], -2.0, -28, 9, 8), (B[6] + 120, -9.0, -35, 16, 10), (B[7], -40.0, -40, 22, 12)])
+ship_keys("DD_A", [(1, 0, 0, 0, 0), (fa, 0, 0, 0, 0), (fa + 20, 1.5, -25, 4, 4), (B[5] + 60, -1.0, -55, 10, 8), (B[6], -4.0, -80, 18, 10), (B[6] + 120, -14.0, -95, 26, 12), (B[7], -40.0, -100, 30, 12)])
 # BB_A: lifted, slammed, rolls over and sinks (capsizes)
 fb = ARR(280)
 ship_keys("BB_A", [(1, 0, 0, 0, 0), (fb, 0, 0, 0, 0), (fb + 30, 3.0, 12, -2, 0), (B[6], -1.0, 45, -3, 2), (B[6] + 150, -6.0, 120, -4, 4), (B[7] - 30, -14.0, 170, -5, 5), (B[7] + 60, -45.0, 178, -6, 5)])
@@ -387,7 +395,7 @@ cu = bpy.data.curves.new("FragNum", 'FONT'); cu.body = "60"; cu.size = 3.0; cu.e
 FN = bpy.data.objects.new("LSM_FragmentNum", cu); bpy.data.collections["FX"].objects.link(FN); cu.materials.append(bpy.data.materials["M_HullNumber"])
 FN.parent = FRAG; FN.location = (0.6, -1.0, 0.35)
 for f, z_, rx in ((1, 0.15, 0.0), (B[8] + 40, 0.15, 3.0), (ERASE - 40, 0.05, 8.0), (ERASE, -1.6, 25.0), (ERASE + 40, -5.0, 40.0)):
-    FRAG.location = (24.0, -14.0, z_); FRAG.rotation_euler = (R_(rx), R_(4), R_(20))
+    FRAG.location = (24.0, -14.0, z_ + 1.2); FRAG.rotation_euler = (R_(62 + rx), R_(0), R_(-120))     # tilted up, its painted 60 toward the camera
     FRAG.keyframe_insert("location", frame=f); FRAG.keyframe_insert("rotation_euler", frame=f)
 vis(FRAG, 1, False); vis(FRAG, B[7] + 100, True); vis(FRAG, ERASE + 40, False)
 vis(FN, 1, False); vis(FN, B[7] + 100, True); vis(FN, ERASE + 40, False)

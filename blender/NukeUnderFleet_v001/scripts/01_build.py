@@ -192,7 +192,7 @@ def gn_water():
     ring = M('MULTIPLY', M('MULTIPLY', env_, cs), rL.outputs["Y"])
     # ending: settling concentric ripples (radius sL.x, amp sL.y), a train of 4 rings behind the front
     d2 = M('SUBTRACT', r, sL.outputs["X"])
-    env2 = M('MULTIPLY', M('LESS_THAN', d2, 0.0), M('EXPONENT', M('MULTIPLY', M('MINIMUM', d2, 0.0), 0.009)))
+    env2 = M('MULTIPLY', M('LESS_THAN', d2, 0.0), M('EXPONENT', M('MULTIPLY', M('MINIMUM', d2, 0.0), 0.0035)))
     rip = M('MULTIPLY', M('MULTIPLY', env2, M('SINE', M('MULTIPLY', d2, 0.3))), sL.outputs["Y"])
     # under the dome base the water rises with the dome (keeps the dome seated, no gap)
     dr = M('MAXIMUM', dS.outputs["X"], 0.001)
@@ -881,6 +881,7 @@ for i in range(14):
     s_.location = (CABLE_TOP.x + random.uniform(-16, 16), CABLE_TOP.y + random.uniform(-16, 16), -15.5)
     s_.data.materials.append(M_SHAFT); s_.visible_shadow = False
     s_.visible_diffuse = False; s_.visible_glossy = False
+    s_.hide_render = True; s_.hide_viewport = True     # removed: the flat shaft cards read as glass panels
 
 # bubbles stream behind the sinking bomb (instanced spheres, keyed in stage B)
 M_BUB = mat("M_Bubble", (0.85, 0.95, 1.0), rough=0.05, emit=((0.6, 0.9, 1.0), 0.6)); add_fog(M_BUB)
