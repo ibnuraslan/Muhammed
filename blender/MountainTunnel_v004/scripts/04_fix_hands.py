@@ -252,12 +252,25 @@ for (n, side), frames in push_runs.items():
         sc.frame_set(f)
         base = pb.location.copy(); M0 = pb.matrix.copy()
         tot = V((0, 0, 0))
-        for it in range(6):
-            sd, nrm = hand_worst(n, side, objs)
+        sd, nrm = hand_worst(n, side, objs)
+        for it in range(10):
             if sd >= 0.0008:
                 break
-            tot += nrm * (0.0015 - sd)
-            M = M0.copy(); M.translation = M0.translation + Rinv @ tot      # armature space; Blender maps to local
+            # a fingertip caught between the two shells of a solidified cloth sees the INNER shell's normal, which
+            # points into the body: if a step makes it worse, take the opposite direction instead
+            best = None
+            for sgn in (1.0, -1.0):
+                trial = tot + nrm * sgn * (0.0015 - sd)
+                M = M0.copy(); M.translation = M0.translation + Rinv @ trial
+                pb.matrix = M
+                bpy.context.view_layer.update()
+                sd2, nrm2 = hand_worst(n, side, objs)
+                if best is None or sd2 > best[0]:
+                    best = (sd2, nrm2, trial)
+                if sd2 > sd:
+                    break
+            sd, nrm, tot = best
+            M = M0.copy(); M.translation = M0.translation + Rinv @ tot
             pb.matrix = M
             bpy.context.view_layer.update()
         offs[f] = pb.location - base          # local-space delta of the IK target
