@@ -5,9 +5,14 @@ pkg = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene
 name = "RaisedByDogs_v001"
 vo = os.path.join(pkg, name + "_VO.mp3")
-se = sc.sequence_editor; strips = se.strips if hasattr(se, "strips") else se.sequences
+se = sc.sequence_editor or sc.sequence_editor_create(); strips = se.strips if hasattr(se, "strips") else se.sequences
+# the VO strip (channel 1, from frame 1) and the subtle synthesised SFX bed (channel 2), both packed
+if not any(s_.type == 'SOUND' for s_ in strips):
+    v = strips.new_sound("VO", vo, 1, 1)
+    sfx = os.path.join(pkg, "review", "sfx_mix.wav")
+    if os.path.exists(sfx): strips.new_sound("SFX", sfx, 2, 1)
 for s_ in list(strips):
-    if s_.type == 'SOUND': s_.sound.filepath = vo
+    if s_.type == 'SOUND' and s_.name == 'VO': s_.sound.filepath = vo
 # grip proxies and helper objects that never render
 for o in list(bpy.data.objects):
     if o.name.startswith(("GP_",)): bpy.data.objects.remove(o, do_unlink=True)
