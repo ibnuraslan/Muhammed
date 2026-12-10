@@ -462,10 +462,16 @@ def _axis_for(bone, probe, want, ang):
     pb.rotation_quaternion = q0; upd()
     return best[1], best[2]
 FKAX = {}
+_cons = [c_ for s_ in "LR" for c_ in (OWR.pose.bones["lowerarm02." + s_].constraints[0],) + tuple(c for c in OWR.pose.bones["wrist." + s_].constraints if c.type == 'COPY_ROTATION')]
+_old = [(c_, c_.influence, c_.mute) for c_ in _cons]
+for c_ in _cons: c_.mute = True
+upd()
 for s_ in "LR":
     FKAX["sh" + s_] = _axis_for("shoulder01." + s_, "wrist." + s_, (0, 0, -1), 8)
     FKAX["ua" + s_] = _axis_for("upperarm01." + s_, "wrist." + s_, (0, 0, -1), 38)
     FKAX["fl" + s_] = _axis_for("lowerarm01." + s_, "wrist." + s_, (0, -1, 0), 20)
+for c_, inf, mu in _old: c_.mute = mu
+upd(); log("FKAX", FKAX)
 def fk_hang(s_, f, swing=0.0, bend=16.0):
     for key, bone, ang in (("sh", "shoulder01.", 7.0), ("ua", "upperarm01.", 39.0), ("fl", "lowerarm01.", bend)):
         ax, d = FKAX[key + s_]; pb = OWR.pose.bones[bone + s_]; pb.rotation_mode = 'QUATERNION'
