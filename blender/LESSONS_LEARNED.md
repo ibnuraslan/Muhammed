@@ -234,3 +234,7 @@ and was caught only by watching. New films start from `pipeline/CONNECT_BRIEF_v2
 - Sleeves follow the arm (no balloons), and hands have clearly defined fingers.
 - HANDS (repeated client rejection): never ship a hand you haven't seen in a full-resolution 1080x1920 crop. Pose fingers by setting each bone's rotation directly (no IK-solved fingers in close shots). If a hand can't look clean, frame it out of shot.
 - Held signs, poles and tools must visibly connect to the hand. Nothing floats above heads.
+
+## Client feedback: B KidHacker (old style) did very badly
+Called "the worst video I have ever seen". It got ~50 views in a day against a channel average of ~5,000. The TV and everything else in it looked bad.
+Never deliver anything at that level again: every screen, prop and TV must read as clean, styled and believable (STYLE_ANIMATED.md), or it's out.
