@@ -71,14 +71,14 @@ for mn, col, st in (("M_Bone", (0.80, 0.90, 1.0), 0.35), ("M_Annulus", (0.70, 0.
 # the x-ray shader: inside a soft sphere round the lumbar spine the surface turns to glass with a cool fresnel rim
 XR_KEYS = [(1, 0.0)]
 for a, b, c, d in XW: XR_KEYS += [(a, 0.0), (b, 0.94), (c, 0.94), (d, 0.0)]
-def xray_material(m):
+def xray_material(m, r0=0.13, r1=0.24):
     if not m or not m.use_nodes or m.get("xray"): return
     nt = m.node_tree; outs = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL']
     if not outs or not outs[0].inputs["Surface"].is_linked: return
     out = outs[0]; src = out.inputs["Surface"].links[0].from_socket
     tc = nt.nodes.new("ShaderNodeTexCoord"); tc.object = XC
     ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; nt.links.new(tc.outputs["Object"], ln.inputs[0])
-    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.13; mr.inputs["From Max"].default_value = 0.24
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = r0; mr.inputs["From Max"].default_value = r1
     mr.inputs["To Min"].default_value = 1.0; mr.inputs["To Max"].default_value = 0.0; mr.clamp = True
     nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
     vv = nt.nodes.new("ShaderNodeValue"); vv.name = "XRAY_ON"; vv.outputs[0].default_value = 0.0
@@ -97,5 +97,7 @@ for ob in O:
     if ob.type == 'MESH' and (ob.parent == NORA or ob.name.startswith("Nora")) or ob.name in ("OR_Drape", "OR_Table", "OR_Pillow"):
         for sl in ob.material_slots:
             if sl.material: XR_MATS.add(sl.material)
-for m in XR_MATS: xray_material(m)
+for m in XR_MATS:
+    if m.name in ("M_Drape", "M_ORPad", "M_ORPillow", "M_Steel"): xray_material(m, 0.24, 0.34)   # the drape lies ~20 cm off the spine
+    else: xray_material(m)
 log("xray", len(XR_OBJS), "anatomy objects inside Nora;", len(XR_MATS), "x-ray materials:", sorted(m.name for m in XR_MATS))
