@@ -88,8 +88,8 @@ add(splash(1.0), t(bf(5, 106)), 0.7)
 # ---- beat 6: his slow steps away
 for f in range(bf(6, 140), bf(6, 205), 26): add(step(), t(f), 0.25, 0.2)
 # ---- beat 7: the burst out of the surf, the waddle up the beach
-add(splash(1.3), t(bf(7, 14)), 0.8)
-for f in range(bf(7, 30), bf(7, 196), 9): add(step() * 0.5, t(f), 0.2)
+add(splash(1.3), t(bf(7, 6)), 0.8)
+for f in range(bf(7, 22), bf(7, 196), 9): add(step() * 0.5, t(f), 0.2)
 add(flutter(0.5, 22), t(bf(7, 200)), 0.25)
 # ---- beat 8: back into the sea, the dive, through the surface
 for f in range(bf(8, 6), bf(8, 100), 9): add(step() * 0.5, t(f), 0.2)

@@ -384,8 +384,7 @@ side = Matrix.Rotation(math.radians(28), 3, 'Z') @ Vector((0, -1, 0))
 org = BOAT.matrix_world.translation + Vector((0, 0, 0.42)) + side * 4.0
 hit, loc, nrm, idx, ob_, mw_ = sc.ray_cast(dg, org, -side)
 print("BOAT hull hit", hit, loc, nrm, ob_.name if ob_ else None)
-if hit:
-    LOGO2 = decal("Logo_Boat", BOAT, LOGO_W, loc + nrm * 0.012, nrm, (0, 0, 1), 1.25)
+# (no hull logo: the curved hull cropped it to 'DA FI'; the cooler carries the logo)
 
 # ================================================================== fish (feeding sardine + school), splash/bubble/drip systems
 SARD = imp(os.path.join(GLB, "sardine.glb"), "Sardine", target_dim=0.17, axis=None); to_col(SARD, C_CHAR)

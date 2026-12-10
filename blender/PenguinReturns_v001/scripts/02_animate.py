@@ -95,7 +95,7 @@ def p_swim_pose(f, beat_ph, flapamp=38, head=(0, 0, 0)):
     """body horizontal (root pitched 90), flippers out and beating, feet trailing"""
     b = flapamp * math.sin(beat_ph)
     p_bone("body", f, [("X", 0)]); p_bone("chest", f, [("Z", 0)])
-    p_bone("neck", f, [("X", head[0] * 0.5), ("Z", head[2] * 0.5)]); p_bone("head", f, [("X", head[0] * 0.5), ("Z", head[2] * 0.5)])
+    p_bone("neck", f, [("X", -38 + head[0] * 0.5), ("Z", head[2] * 0.5)]); p_bone("head", f, [("X", -42 + head[0] * 0.5), ("Z", head[2] * 0.5)])
     p_bone("flip1.L", f, [("Z", b), ("Y", -62)]); p_bone("flip1.R", f, [("Z", -b), ("Y", 62)])
     p_bone("flip2.L", f, [("Z", b * 0.4)]); p_bone("flip2.R", f, [("Z", -b * 0.4)])
     p_bone("tail", f, [("X", -10 + 6 * math.sin(beat_ph + 1))])
@@ -182,7 +182,7 @@ def m_kneel(f, pos, yaw, depth=0.50, flex=10.0, kneel_side="R"):
         key_pole(MC, s_, f, Vector((xy.x, xy.y, p.z + 0.5)) + fw * 0.9)
 def m_spine(f, flex=0.0, twist=0.0, side=0.0): key_spine(MC, f, flex=flex, twist=twist, side=side)
 def m_face(f, smile=0.0, jaw=0.0, brow=0.0, squint=0.0): key_face(MAN, f, smile=smile, jaw=jaw, brow=brow, squint=squint)
-def m_hang(f, s="LR", swing=0.0, bend=0.1, out=0.0):
+def m_hang(f, s="LR", swing=0.0, bend=0.28, out=0.0):
     for s_ in s: hang_hand(MC, s_, f, swing=swing, bend=bend, out=out)
 def m_vis(f, show):
     for o in [MAN] + list(MAN.children): vis(o, f, show)
@@ -245,7 +245,7 @@ walk_arms(MC, path1, 1, 108)
 for f, d in ((112, 0.0), (128, 0.30), (150, 0.40)):
     m_crouch(f, M1, -90, depth=d, flex=14 + 30 * d, stance=0.15)
 m_face(1, brow=0.6); m_face(110, brow=0.8, squint=0.0); m_face(150, brow=0.9)
-look_at(MC, 60, P_PERCH + Vector((0, 0, 0.3))); look_at(MC, 112, P_PERCH + Vector((0, 0, 0.3))); look_at(MC, 150, P_PERCH + Vector((0, 0, 0.25)))
+look_at(MC, 60, P_PERCH + Vector((0, 0, 0.3))); look_at(MC, 112, P_PERCH + Vector((0, 0, 0.3))); look_at(MC, 150, P_PERCH + Vector((0, 0, 0.25)), limit=(70, 22))
 # reach (hands come from his sides to the flanks), contact 158; the penguin faces +Y, its left is -X... flanks are -/+X sides
 m_hang(112, bend=0.25); m_hang(128, bend=0.35)
 p_root(176, P_PERCH, yaw=180); p_pose(176, body=(4, 0, 0), head=(-8, 0, 10), flip=(10, 10))
@@ -265,8 +265,8 @@ def hold_world(f, back_pt_off=0.30):
         hit, nrm = flank_dist(start, toward)
         if hit is None: log("HOLD_MISS", f, man_s); continue
         fd = Vector((-0.75, 0, -0.65)).normalized()
-        apply_pose(MAN, man_s, "cup_hold", f)
-        place_hand(MAN, man_s, f, hit, toward, fd, skin=0.006)
+        apply_pose(MAN, man_s, "relaxed", f)
+        place_hand(MAN, man_s, f, hit, toward, fd, skin=0.016)
         man_pole(f, man_s)
 for f in (158, 164, 170, 176):
     m_crouch(f, M1, -90, depth=0.40, flex=26, stance=0.15)
@@ -304,7 +304,7 @@ for f in range(TC + 2, bf(3) + 1, 4):
     # scrubbing: both palms on the penguin's flanks, moving in circles over its sides
     zz = 0.20 + 0.09 * (0.5 + 0.5 * math.sin(k * 7.0))
     bk = 0.035 * math.cos(k * 7.0)
-    hands_on_penguin(f, {"L": "L", "R": "R"}, z=zz, back=bk, finger="fwd", pose="cup_hold")
+    hands_on_penguin(f, {"L": "L", "R": "R"}, z=zz, back=bk, finger="fwd", pose="relaxed", skin=0.016)
     look_at(MC, f, P2 + Vector((0, 0, 0.35)))
 m_face(TC + 6, brow=0.5); m_face(TC + 120, brow=0.2, smile=0.25); m_face(bf(3), smile=0.4)
 blinks(MAN, [TC + 70, TC + 160])
@@ -391,8 +391,7 @@ for f in (F3 + 128, F3 + 140):
 fs(F3 + 141)
 owner_switch(SARD, F3 + 141, PENG, "head")
 fs(F3 + 141); M0 = SARD.matrix_world.copy()
-key_world_while_owned(SARD, F3 + 152, M0 @ Matrix.Scale(0.55, 4))
-vis(SARD, F3 + 153, False)
+vis(SARD, F3 + 143, False)
 m_hang(F3 + 150, s="L", bend=0.25); m_hang(F3 + 200, s="LR", bend=0.15)
 look_at(MC, F3 + 60, cool_c); look_at(MC, F3 + 110, P2 + Vector((0, 0, 0.6))); look_at(MC, F3 + 200, P2 + Vector((0.4, -1.2, 0.9)), limit=(60, 10)); look_at(MC, F3 + 250, P2 + Vector((0.3, -1.4, 0.8)), limit=(60, 10))
 m_face(F3 + 100, smile=0.3, brow=0.3); m_face(F3 + 150, smile=0.9, brow=0.5); m_face(F3 + 260, smile=0.7)
@@ -405,7 +404,7 @@ for f in range(F4 - 30, F4 + 50, 4):
     m_crouch(f, M4, 0.0, depth=0.42, flex=30, stance=0.16)
     p_stand(f, R4, 0, head=(-6, 0, 12 * math.sin(f / 23.0)), flip=(8, 8))
     if f < F4 + 18:
-        hands_on_penguin(f, {"L": "L", "R": "R"}, z=0.28, finger="fwd", pose="cup_hold")
+        hands_on_penguin(f, {"L": "L", "R": "R"}, z=0.28, finger="fwd", pose="relaxed", skin=0.016)
 # hands slide off and open (release), he rises, gestures to the sea, turns home
 apply_pose(MAN, "L", "open_alarm", F4 + 34); apply_pose(MAN, "R", "open_alarm", F4 + 34)
 m_hang(F4 + 50, bend=0.3)
@@ -416,7 +415,7 @@ m_stand(F4 + 96, M4, 0.0, flex=4)
 apply_pose(MAN, "R", "flat_palm", F4 + 100)
 HM.key_hand("R", F4 + 112, Vector((M4.x - 0.20, M4.y - 0.40, ground_z(M4.x, M4.y) + 1.00)), Vector((0, -1, -0.2)), Vector((0, 0, -1))); man_pole(F4 + 112, "R")
 HM.key_hand("R", F4 + 132, Vector((M4.x - 0.30, M4.y - 0.42, ground_z(M4.x, M4.y) + 0.95)), Vector((-0.3, -1, -0.25)), Vector((0, 0, -1))); man_pole(F4 + 132, "R")
-m_hang(F4 + 150, s="R", bend=0.1); m_hang(F4 + 110, s="L", bend=0.12)
+m_hang(F4 + 150, s="R", bend=0.28); m_hang(F4 + 110, s="L", bend=0.28)
 m_stand(F4 + 140, M4, 0.0, flex=3)
 look_at(MC, F4 + 20, R4.to_3d() + Vector((0, 0, 0.3))); look_at(MC, F4 + 110, Vector((0, -12, 0.8))); look_at(MC, F4 + 140, R4.to_3d())
 m_face(F4 + 20, smile=0.5); m_face(F4 + 110, smile=0.3, brow=0.4)
@@ -461,7 +460,7 @@ for f in range(F5 + 12, bf(6) - 43, 6):
 apply_pose(MAN, "R", "open_alarm", F5 + 30)
 for i, f in enumerate(range(F5 + 40, F5 + 130, 12)):
     HM.key_hand("R", f, Vector((M5.x - 0.25 + 0.08 * (i % 2), M5.y - 0.10, ground_z(M5.x, M5.y) + 1.78)), Vector((0.15 * (1 - 2 * (i % 2)), 0, 1)), Vector((0, 1, 0)))
-m_hang(F5 + 104, s="R", bend=0.12); m_hang(F5 + 12, s="L", bend=0.1)
+m_hang(F5 + 104, s="R", bend=0.28); m_hang(F5 + 12, s="L", bend=0.28)
 look_at(MC, F5 + 30, P5dive.to_3d() + Vector((0, 0, 0.2))); look_at(MC, F5 + 120, Vector((0.1, -3.5, 0.0)))
 m_face(F5 + 30, smile=0.6, brow=0.4); m_face(F5 + 140, smile=0.2, brow=0.6)
 
@@ -474,7 +473,7 @@ walk_arms(MC, path6a, F6 - 40, F6 + 6)
 for f in range(F6 + 10, F6 + 130, 8):
     u = smooth((f - F6 - 40) / 60.0)
     m_stand(f, M6, 0.0, flex=4 + 12 * u)
-    m_hang(f, bend=0.08 + 0.05 * u)
+    m_hang(f, bend=0.26 + 0.05 * u)
 look_at(MC, F6 + 20, Vector((0.6, -12, 0.6))); look_at(MC, F6 + 80, Vector((0.6, -8, 0.1))); look_at(MC, F6 + 120, Vector((0.3, -3, -0.3)))
 m_face(F6 + 10, brow=0.5, smile=0.0); m_face(F6 + 70, brow=-0.5, smile=-0.35); m_face(F6 + 120, brow=-0.6, smile=-0.3)
 blinks(MAN, [F6 + 50, F6 + 150])
@@ -490,18 +489,18 @@ F7 = bf(7)
 M7 = Vector((2.2, 3.3))
 for f in range(F7 - 10, F7 + 120, 8):
     m_stand(f, M7, 6 * math.sin(f / 30.0), flex=3)
-    m_hang(f, bend=0.1)
+    m_hang(f, bend=0.28)
 look_at(MC, F7 + 40, Vector((2.0, -6, 0.5)))
 P7 = Vector((2.0, -1.35))
-pvis(F7 + 6, True)
-for f in range(F7 + 6, F7 + 30, 2):
-    u = (f - F7 - 6) / 24.0
+pvis(F7 - 2, True)
+for f in range(F7 - 2, F7 + 22, 2):
+    u = (f - F7 + 2) / 24.0
     z = -0.4 + 0.75 * math.sin(math.pi * 0.5 * min(1.0, u * 1.2)) + ground_z(P7.x, P7.y) * 0
     p_root(f, Vector((P7.x, P7.y - 0.3 + 0.3 * u, z)), yaw=180, pitch=60 * (1 - u), pivot=0.28)
     p_pose(f, flip=(40, 40), head=(-10, 0, 0))
-burst(O["Spl_Burst"], F7 + 14, pos=(P7.x, P7.y, 0.0), dur=1.4)
-ppath7 = path_fn([(F7 + 30, (P7.x, P7.y)), (F7 + 46, (P7.x, P7.y + 0.4)), (F7 + 185, (M7.x - 0.05, M7.y - 0.75)), (F7 + 196, (M7.x - 0.05, M7.y - 0.68))])
-p_walk(ppath7, F7 + 30, F7 + 196, yaw_from_path(ppath7, F7 + 30, F7 + 196), stride=0.14, roll=11, head_fn=lambda f: (-8, 0, 0), flip=(22, 22))
+burst(O["Spl_Burst"], F7 + 6, pos=(P7.x, P7.y, 0.0), dur=1.4)
+ppath7 = path_fn([(F7 + 22, (P7.x, P7.y)), (F7 + 38, (P7.x, P7.y + 0.4)), (F7 + 185, (M7.x - 0.05, M7.y - 0.92)), (F7 + 196, (M7.x - 0.05, M7.y - 0.86))])
+p_walk(ppath7, F7 + 22, F7 + 196, yaw_from_path(ppath7, F7 + 22, F7 + 196), stride=0.14, roll=11, head_fn=lambda f: (-8, 0, 0), flip=(22, 22))
 # the man sees it: surprise, joy, crouches with open arms
 m_face(F7 + 60, brow=1.0, jaw=0.45); m_face(F7 + 90, smile=1.0, brow=0.9, jaw=0.3); m_face(F7 + 170, smile=1.0, brow=0.6)
 look_at(MC, F7 + 70, P7.to_3d() + Vector((0, 0, 0.3))); look_at(MC, F7 + 150, Vector((M7.x, M7.y - 1.2, 0.5)))
@@ -511,11 +510,11 @@ apply_pose(MAN, "L", "open_alarm", F7 + 150); apply_pose(MAN, "R", "open_alarm",
 for f in (F7 + 160, F7 + 195, F7 + 224):
     fs(f); sh = {s_: Wh(MAN, "upperarm01." + s_) for s_ in "LR"}
     for s_, sg in (("L", 1), ("R", -1)):
-        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.20, -0.36, -0.52)), Vector((sg * 0.3, -1, -0.35)), Vector((0, 0, 1)))
+        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.24, -0.30, -0.36)), Vector((sg * 0.3, -1, -0.2)), Vector((0, 0, 1)))
         man_pole(f, s_)
 blinks(MAN, [F7 + 100, F7 + 200])
 for f in range(F7 + 196, F7 + 226, 6):
-    p_stand(f, (M7.x - 0.05, M7.y - 0.68), 180, head=(-18, 0, 10 * math.sin(f / 8.0)), flip=(25 + 15 * math.sin(f / 4.0), 25 + 15 * math.sin(f / 4.0)))
+    p_stand(f, (M7.x - 0.05, M7.y - 0.86), 180, head=(-18, 0, 10 * math.sin(f / 8.0)), flip=(25 + 15 * math.sin(f / 4.0), 25 + 15 * math.sin(f / 4.0)))
 
 # ================================================================ BEAT 8  (1669-1869) year after year: back into the sea (camera dives with it)
 F8 = bf(8)
@@ -523,16 +522,16 @@ for f, d in ((F8 + 10, 0.40), (F8 + 40, 0.1), (F8 + 60, 0.0)):
     m_crouch(f, M7, 0.0, depth=d, flex=8 + 30 * d, stance=0.16)
 m_hang(F8 + 40, bend=0.15)
 for f in range(F8 + 60, F8 + 200, 10):
-    m_stand(f, M7, 0.0, flex=3); m_hang(f, bend=0.1)
+    m_stand(f, M7, 0.0, flex=3); m_hang(f, bend=0.28)
 apply_pose(MAN, "R", "open_alarm", F8 + 70)
 HM.key_hand("R", F8 + 90, Vector((M7.x - 0.28, M7.y - 0.12, ground_z(M7.x, M7.y) + 1.78)), Vector((0.1, 0, 1)), Vector((0, 1, 0)))
 HM.key_hand("R", F8 + 104, Vector((M7.x - 0.20, M7.y - 0.12, ground_z(M7.x, M7.y) + 1.78)), Vector((-0.1, 0, 1)), Vector((0, 1, 0)))
-m_hang(F8 + 125, s="R", bend=0.1)
+m_hang(F8 + 125, s="R", bend=0.28)
 m_face(F8 + 60, smile=0.8, brow=0.4)
 look_at(MC, F8 + 80, Vector((2.0, -1.5, 0.2)))
-ppath8 = path_fn([(F8 + 6, (M7.x - 0.05, M7.y - 0.68)), (F8 + 30, (M7.x - 0.15, M7.y - 0.95)), (F8 + 100, (2.05, -1.0))])
+ppath8 = path_fn([(F8 + 6, (M7.x - 0.05, M7.y - 0.86)), (F8 + 30, (M7.x - 0.15, M7.y - 0.95)), (F8 + 100, (2.05, -1.0))])
 for f in range(F8, F8 + 8, 4):
-    p_stand(f, (M7.x - 0.05, M7.y - 0.68), 180, head=(-10, 0, 0))
+    p_stand(f, (M7.x - 0.05, M7.y - 0.86), 180, head=(-10, 0, 0))
 p_walk(ppath8, F8 + 6, F8 + 100, yaw_from_path(ppath8, F8 + 6, F8 + 100), stride=0.14, roll=10)
 P8d = Vector((2.05, -1.0))
 for f in range(F8 + 100, F8 + 136, 2):
@@ -622,7 +621,7 @@ for f in (F10 + 150, F10 + 190):
     m_kneel(f, M10, 0.0, flex=18)
     fs(f); sh = {s_: Wh(MAN, "upperarm01." + s_) for s_ in "LR"}
     for s_, sg in (("L", 1), ("R", -1)):
-        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.20, -0.36, -0.52)), Vector((sg * 0.3, -1, -0.35)), Vector((0, 0, 1)))
+        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.24, -0.30, -0.36)), Vector((sg * 0.3, -1, -0.2)), Vector((0, 0, 1)))
         man_pole(f, s_)
 for f in range(F10 + 210, END + 1, 8):
     m_kneel(f, M10, 0.0, flex=26)
@@ -631,8 +630,8 @@ for f in range(F10 + 210, END + 1, 8):
     hit, nrm = flank_dist(pL, Vector((0, 0, -1)))
     if hit is not None and hit.z - (PENG.matrix_world @ PENG.pose.bones['root'].head).z < 0.4: log('BACK_LOW', f); hit = None
     if hit is not None:
-        apply_pose(MAN, "R", "cup_hold", f)
-        place_hand(MAN, "R", f, hit, Vector((0, 0, -1)), Vector((0, -1, -0.3)).normalized(), skin=0.008)
+        apply_pose(MAN, "R", "relaxed", f)
+        place_hand(MAN, "R", f, hit, Vector((0, 0, -1)), Vector((0, -1, -0.3)).normalized(), skin=0.016)
         man_pole(f, "R")
     m_hang(f, s="L", bend=0.35)
 look_at(MC, F10 + 60, Vector((2.1, -1.0, 0.3))); look_at(MC, F10 + 200, Vector((M10.x, M10.y - 0.66, 0.5)))
