@@ -159,6 +159,44 @@ for c in SOL.children:
                     for lk in out: m.node_tree.links.new(mx.outputs['Result'], lk.to_socket)
                     mx.name = "AGE_MIX"
 
+# the MakeHuman jeans have ripped-knee holes in the mesh: fill every small boundary loop with plain wool
+def fill_small_holes(ob, rgb, max_len=0.35):
+    bm = bmesh.new(); bm.from_mesh(ob.data); bnd = [e for e in bm.edges if e.is_boundary]
+    seen = set(); loops = []
+    for e in bnd:
+        if e in seen: continue
+        stack = [e]; comp = []; seen.add(e)
+        while stack:
+            x = stack.pop(); comp.append(x)
+            for v in x.verts:
+                for y in v.link_edges:
+                    if y.is_boundary and y not in seen: seen.add(y); stack.append(y)
+        L = sum(x.calc_length() for x in comp)
+        if L < max_len: loops.append(comp)
+    ob.data.materials.append(fabric(ob.name + "_patch", rgb, scale=600, bump=0.2)); mi = len(ob.data.materials) - 1
+    nf = 0
+    for comp in loops:
+        r = bmesh.ops.holes_fill(bm, edges=comp, sides=1000)
+        for f in r["faces"]: f.material_index = mi; f.smooth = True; nf += 1
+    bm.to_mesh(ob.data); bm.free(); print("HOLES filled", ob.name, len(loops), "loops", nf, "faces")
+fill_small_holes(S_JK, (0.42, 0.56, 0.76))
+if S_OLD: fill_small_holes(S_OLD, (0.26, 0.16, 0.09))
+# the bent knees push body skin through the trouser cloth: hide the leg skin under the trousers (feet stay)
+_i2n = {vg.index: vg.name for vg in SB.vertex_groups if vg.name in bone_names(SOL)}
+legs = set()
+for v in SB.data.vertices:
+    bn = dom_bone(((g.group, g.weight) for g in v.groups), _i2n)
+    if bn and (bn.startswith("upperleg") or bn.startswith("lowerleg")) and v.co.z > 0.14: legs.add(v.index)
+hide_under(SB, legs, name="hide_legs", rings=1)
+print("LEG skin hidden", len(legs))
+# the garment normal/AO maps carry denim seams, worn knees and fading: flatten them on the soldier's and old man's outfits
+for g_ in [o for o in (S_JK, S_OLD) if o]:
+    for m in g_.data.materials:
+        for nd in list(m.node_tree.nodes):
+            if nd.type == 'NORMAL_MAP': nd.inputs["Strength"].default_value = 0.12
+            if nd.type == 'TEX_IMAGE' and nd.image and ("_ao" in nd.image.name.lower() or "normal" in nd.image.name.lower()):
+                if "_ao" in nd.image.name.lower():
+                    for lk in list(nd.outputs["Color"].links): m.node_tree.links.remove(lk)
 # ---- the kepi (generic 1860s forage cap, no insignia), fitted to his hair, Child Of the head bone
 hair_ = [c for c in SOL.children if c.type == 'MESH' and "short02" in c.name.lower()][0]
 hv = [hair_.matrix_world @ v.co for v in hair_.data.vertices]
