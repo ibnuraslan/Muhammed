@@ -360,7 +360,7 @@ for pl in me.polygons: pl.use_smooth = True
 me.transform(Matrix.Translation((0, 0, -0.0125)))      # origin at its middle, nose +Z
 # cannelure band (two dark grooves) so it reads as a bullet, not a pill
 GRV = []
-for zz in (-0.0075, -0.0045):
+for zz in (-0.0045,):
     bpy.ops.mesh.primitive_torus_add(major_radius=0.00502, minor_radius=0.00035, major_segments=32, minor_segments=6, location=(0, 0, zz))
     t_ = bpy.context.active_object; t_.data.materials.append(mat("M_BulletGroove", (0.25, 0.12, 0.06), rough=0.4, metal=1.0))
     t_.matrix_world = BULLET.matrix_world @ t_.matrix_world; GRV.append(t_)

@@ -16,7 +16,7 @@ a_axe = math.degrees(math.atan2(axe_dir.y, axe_dir.x))
 def ang_of(v): return math.degrees(math.atan2(v.y, v.x))
 def tl_pos(a, r=10.5, z=3.6): t = math.radians(a); return P(r * math.cos(t), r * math.sin(t), z)
 SIDEX = Vector((-HD2.y, HD2.x, 0))
-def chase(f, back=0.09, lat=0.045, up=0.018):
+def chase(f, back=0.07, lat=0.06, up=0.018):
     b = bp(f); d = (bp(f + 1) - bp(f - 1)); d = d.normalized() if d.length > 1e-6 else LINE
     return b - d * back + PERP * lat + UP * up
 def borb(f, theta, r):
@@ -99,12 +99,12 @@ SEG = [
     (E["OUT"], lambda: bp(E["OUT"]) - LINE * 0.16 + PERP * 0.11 + UP * 0.03, lambda: bp(E["OUT"]), 30),
     (1815, lambda: bp(1815) + PERP * 0.12 + UP * 0.02, lambda: bp(1815), 30),
     # b8: chasing it at his face (nothing passes through him); the brief's smash to black before contact
-    (1840, lambda: chase2(1840, back=0.085, lat=0.035, up=0.015), lambda: bp(1840) + (HEAD2 - bp(1840)).normalized() * 0.15, 28),
-    (1880, lambda: chase2(1880, back=0.085, lat=0.035, up=0.015), lambda: bp(1880) + (HEAD2 - bp(1880)).normalized() * 0.15, 28),
-    (1920, lambda: chase2(1920, back=0.085, lat=0.035, up=0.015), lambda: bp(1920) + (HEAD2 - bp(1920)).normalized() * 0.15, 28),
-    (1960, lambda: chase2(1960, back=0.085, lat=0.035, up=0.015), lambda: bp(1960) + (HEAD2 - bp(1960)).normalized() * 0.15, 28),
-    (2000, lambda: chase2(2000, back=0.085, lat=0.035, up=0.015), lambda: bp(2000) + (HEAD2 - bp(2000)).normalized() * 0.15, 28),
-    (2040, lambda: chase2(2040, back=0.085, lat=0.035, up=0.015), lambda: bp(2040) + (HEAD2 - bp(2040)).normalized() * 0.15, 28),
+    (1840, lambda: chase2(1840, back=0.08, lat=0.045, up=0.012), lambda: bp(1840) + (HEAD2 - bp(1840)).normalized() * 0.07, 26),
+    (1880, lambda: chase2(1880, back=0.08, lat=0.045, up=0.012), lambda: bp(1880) + (HEAD2 - bp(1880)).normalized() * 0.07, 26),
+    (1920, lambda: chase2(1920, back=0.08, lat=0.045, up=0.012), lambda: bp(1920) + (HEAD2 - bp(1920)).normalized() * 0.07, 26),
+    (1960, lambda: chase2(1960, back=0.08, lat=0.045, up=0.012), lambda: bp(1960) + (HEAD2 - bp(1960)).normalized() * 0.07, 26),
+    (2000, lambda: chase2(2000, back=0.08, lat=0.045, up=0.012), lambda: bp(2000) + (HEAD2 - bp(2000)).normalized() * 0.07, 26),
+    (2040, lambda: chase2(2040, back=0.08, lat=0.045, up=0.012), lambda: bp(2040) + (HEAD2 - bp(2040)).normalized() * 0.07, 26),
     (2066, lambda: hd(2066) + BSIDE * 1.3 - BDIR * 0.9 + UP * 0.05, lambda: hd(2066) - BDIR * 0.2, 24),
     (2090, lambda: hd(2090) + BSIDE * 0.75 - BDIR * 0.25 + UP * 0.03, lambda: hd(2090) - BDIR * 0.20, 22),
     (E["BLACK"], lambda: hd(E["BLACK"]) + BSIDE * 0.70 - BDIR * 0.25 + UP * 0.03, lambda: hd(E["BLACK"]) - BDIR * 0.20, 22),
