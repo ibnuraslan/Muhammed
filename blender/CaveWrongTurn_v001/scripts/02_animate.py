@@ -230,24 +230,32 @@ for f in list(range(F_SLIDE, F_STUCK + 1, 6)) + list(range(F_STUCK + 6, B["END"]
 for f, kw in ((1, dict(brow=-0.7, jaw=0.18, squint=0.45, smile=-0.4)), (150, dict(brow=-0.2, jaw=0.15, squint=0.2)), (B["B2"], dict(brow=-0.6, jaw=0.3, squint=0.5)),
               (B["B3"], dict(brow=0.1, jaw=0.1, smile=0.15)), (B["B6"], dict(brow=-0.7, jaw=0.35, squint=0.6)), (B["B6"] + 140, dict(brow=-0.8, jaw=0.45, squint=0.7)),
               (B["B7"], dict(brow=0.9, jaw=0.55)), (F_STUCK, dict(brow=0.8, jaw=0.6, squint=0.2)), (B["B8"] + 60, dict(brow=0.6, jaw=0.35)),
-              (B["B10"] - 10, dict(brow=0.2, jaw=0.2)), (B["B10"] + 50, dict(brow=0.0, jaw=0.06, squint=0.0)), (B["END"], dict(brow=0.0, jaw=0.06))):
+              (B["B10"] - 45, dict(brow=0.3, jaw=0.25)), (B["B10"] + 5, dict(brow=0.0, jaw=0.06, squint=0.0)), (B["END"], dict(brow=0.0, jaw=0.06))):
     key_face(CAV, f, **kw)
+# eyelid close direction must be solved in the REST pose (else it is solved in whatever pose the rig is in and the lid slides sideways)
+sc.frame_set(1)
+_hd = (CAV.matrix_world @ CAV.pose.bones["head"].matrix).to_3x3() @ Vector((0, 1, 0))
+for s_ in "LR":
+    _NUDGE.pop((CAV.name, "orbicularis03." + s_, (0.0, 0.0, -1.0)), None)
+    nudge_q(CAV, "orbicularis03." + s_, -_hd.normalized(), 26)          # "down" in the head's own frame
+    _NUDGE[(CAV.name, "orbicularis03." + s_, (0.0, 0.0, -1.0))] = _NUDGE[(CAV.name, "orbicularis03." + s_, tuple(round(x, 2) for x in -_hd.normalized()))]
 blinks(CAV, [60, 200, 420, 560, 760, 990, 1200, 1500, 1640])
-eyes_closed(CAV, B["B10"] - 10, B["END"] + 90, ramp=60)        # eyes close slowly as he dies
+eyes_closed(CAV, B["B10"] - 45, B["END"] + 90, ramp=55)        # eyes close slowly as he dies
 
 # lamp flicker in the squeeze (B6) and dimming at the end
 beam = O["Caver_Beam"].data; lens_m = bpy.data.materials["M_LampLens"]
 def key_beam(f, e):
     beam.energy = 45.0 * e; beam.keyframe_insert("energy", frame=f)
 for f, e in ((1, 1), (B["B6"] + 60, 1), (B["B6"] + 64, 0.25), (B["B6"] + 68, 1), (B["B6"] + 130, 1), (B["B6"] + 133, 0.15), (B["B6"] + 140, 0.9),
-             (B["B6"] + 146, 0.3), (B["B6"] + 152, 1), (B["B10"] + 25, 1), (B["B10"] + 30, 0.4), (B["B10"] + 36, 0.9), (B["B10"] + 44, 0.2),
-             (B["B10"] + 50, 0.6), (B["B10"] + 62, 0.0), (B["END"], 0.0)):
+             (B["B6"] + 146, 0.3), (B["B6"] + 152, 1), (B["B10"] - 10, 1), (B["B10"] - 5, 0.4), (B["B10"] + 1, 0.9), (B["B10"] + 9, 0.2),
+             (B["B10"] + 15, 0.6), (B["B10"] + 27, 0.0), (B["END"], 0.0)):
     key_beam(f, e)
 # his own lens material, so only his lamp dies; the face bounce light goes with it
 lens_c = bpy.data.materials["M_LampLens"].copy(); lens_c.name = "M_LampLensCaver"; O["Caver_LampLens"].data.materials[0] = lens_c
+[n for n in lens_c.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0].inputs["Base Color"].default_value = (0.12, 0.12, 0.11, 1)   # dead lamp = dark glass
 le = [n for n in lens_c.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0].inputs["Emission Strength"]
 fl_l = O["Caver_Face"].data
-for f, e in ((1, 1.0), (B["B10"] + 25, 1.0), (B["B10"] + 30, 0.4), (B["B10"] + 36, 0.9), (B["B10"] + 44, 0.2), (B["B10"] + 50, 0.6), (B["B10"] + 62, 0.0)):
+for f, e in ((1, 1.0), (B["B10"] - 10, 1.0), (B["B10"] - 5, 0.4), (B["B10"] + 1, 0.9), (B["B10"] + 9, 0.2), (B["B10"] + 15, 0.6), (B["B10"] + 27, 0.0)):
     le.default_value = 0.8 * e; le.keyframe_insert("default_value", frame=f)
     fl_l.energy = 3.0 * max(e, 0.35); fl_l.keyframe_insert("energy", frame=f)
 
@@ -487,7 +495,8 @@ K(B["B8"] + 172, Vector((5.85, -2.7, -4.6)), Vector((5.9, 0.3, -4.75)), 24)     
 K(B["B9"] - 20, Vector((6.0, -2.6, -4.6)), Vector((6.05, 0.3, -4.75)), 24)
 K(B["B9"] + 60, Vector((6.1, -2.7, -4.8)), Vector((6.2, 0.3, -4.95)), 24)                          # bolt gone, rescuers fallen, his boots slip
 hs2 = head_w(B["B10"] + 20)
-K(B["B10"] + 20, Vector((hs2.x - 0.08, -0.72, hs2.z + 0.02)), Vector((hs2.x, 0.3, hs2.z + 0.06)), 30)      # his face, lamp still on
+K(B["B10"] + 5, Vector((hs2.x - 0.08, -0.74, hs2.z + 0.02)), Vector((hs2.x, 0.3, hs2.z + 0.06)), 30)
+K(B["B10"] + 38, Vector((hs2.x - 0.05, -0.66, hs2.z + 0.03)), Vector((hs2.x, 0.3, hs2.z + 0.06)), 30)      # hold on his face while the lamp dies      # his face, lamp still on
 K(B["B10"] + 95, Vector((4.4, -10.5, -3.4)), Vector((4.4, 0.3, -3.7)), 26)                        # pull back: the whole cave, the pour at the top, him far below
 K(B["B11"] - 60, Vector((0.55, -3.5, 0.7)), Vector((0.5, 0.6, 0.15)), 24)                          # chute edge, the pour, the memorial stone                         # mixer, chute, pour into the shaft, memorial stone
 K(B["B11"] + 15, Vector((1.25, -1.3, 0.55)), Vector((1.4, 0.65, 0.32)), 24)                        # the plaque
