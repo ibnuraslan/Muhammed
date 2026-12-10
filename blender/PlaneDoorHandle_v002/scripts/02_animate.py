@@ -173,11 +173,11 @@ def chest_hand(ch, s, f, fwd_v, height=-0.05, ahead=0.30, out=0.16, pose="open_a
     ch.H.key_hand(s, f, wrist, d, n, pole=sh + rt * sg * 0.35 - UP * 0.45)
     apply_pose(ch.rig, s, pose, f, amount=amount)
 GRIP_BACK = 0.0
-def grip_rel(ch, s, f, grip_obj, approach, finger_dir=None, point=None):
+def grip_rel(ch, s, f, grip_obj, approach, finger_dir=None, point=None, back=None):
     fs(f)
     rep = grip_object(ch.rig, s, f, grip_obj, point if point is not None else grip_obj.matrix_world.translation, approach, finger_dir=finger_dir)
     fs(f)
-    back = Matrix.Translation(-Vector(approach).normalized() * GRIP_BACK) if grip_obj.name != "FX_ForearmGripHelper" else Matrix()
+    back = Matrix.Translation(-Vector(approach).normalized() * (GRIP_BACK if back is None else back)) if grip_obj.name != "FX_ForearmGripHelper" else Matrix()
     Mik = ch.rig.matrix_world @ ch.ik_world(s)                       # the IK target in world
     Mik = back @ Mik                                                  # backed off along the approach: the closed fist sat ~1-2 cm deep
     rel = grip_obj.matrix_world.inverted() @ (ch.rig.matrix_world.inverted() @ Mik)
@@ -193,10 +193,88 @@ def grab_fingers(ch, s, f):
     instead of the fixed wrap_grip curl, which drove the fingers into thin bars and grips"""
     fs(f); return {b: ch.rig.pose.bones[b].rotation_quaternion.copy() for b in FINGERS(s) if b in ch.rig.pose.bones}
 GRIP_OPEN = 0.45
+# ---- contact-fitted fist (director's finger rule: no fingertip below a surface). Every finger curls from straight toward
+# the wrap_grip fist and stops at the deepest curl where none of its phalanges (bone axis inside the finger, + tip pad)
+# crosses or lies inside a nearby surface: a full fist where the grip allows it, never through the bar/yoke/jamb.
+_FS_SKIP = ("FX_", "FOG_", "ARW_", "CUT_Cap", "MASK_tube", "RWY_", "GROUND", "CLOUD", "SKY", "EXT_", "WORLD")
+_FIT_PAD = 0.009                                       # 6 mm tip pad (as the scan) + 3 mm margin for IK drift between keys
+_FIT_RAYS = [Vector((0.267, 0.535, 0.802)).normalized(), Vector((-0.71, 0.12, 0.69)).normalized(), Vector((0.31, -0.88, -0.36)).normalized()]
+_CHAR_RIGS = None
+FIT_LOG = []
+def _is_char_mesh(o):
+    p = o
+    while p is not None:
+        if p.type == 'ARMATURE': return True
+        p = p.parent
+    return any(m.type == 'ARMATURE' for m in getattr(o, "modifiers", []))
+def _near_bvhs(lo, hi):
+    dg = bpy.context.evaluated_depsgraph_get(); out = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.hide_render or o.name.startswith(_FS_SKIP) or _is_char_mesh(o): continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        if max(c.x for c in bb) < lo.x or min(c.x for c in bb) > hi.x or max(c.y for c in bb) < lo.y or min(c.y for c in bb) > hi.y \
+           or max(c.z for c in bb) < lo.z or min(c.z for c in bb) > hi.z: continue
+        ev = o.evaluated_get(dg); me = ev.to_mesh(); M = o.matrix_world
+        vs = [M @ v.co for v in me.vertices]; ps = [tuple(pp.vertices) for pp in me.polygons]; ev.to_mesh_clear()
+        if ps: out.append((o.name, BVHTree.FromPolygons(vs, ps, all_triangles=False)))
+    return out
+def _finger_hits(rig, s, i, bvhs):
+    M = rig.matrix_world; pb = rig.pose.bones
+    for j in (1, 2, 3):
+        b = pb.get("finger%d-%d.%s" % (i, j, s))
+        if b is None: continue
+        h = M @ b.head; t_ = M @ b.tail
+        if j == 3: t_ = t_ + (t_ - h).normalized() * _FIT_PAD
+        d = t_ - h; L = d.length
+        if L < 1e-6: continue
+        for nm, t in bvhs:
+            if t.ray_cast(h, d / L, L)[0] is not None: return nm
+            for q_ in (h.lerp(t_, 0.5), t_):
+                nl = t.find_nearest(q_, 0.04)
+                if nl[0] is None: continue
+                odd = 0
+                for dv in _FIT_RAYS:
+                    c_ = 0; o_ = q_.copy()
+                    for _ in range(30):
+                        hh = t.ray_cast(o_, dv)
+                        if hh[0] is None: break
+                        c_ += 1; o_ = hh[0] + dv * 1e-4
+                    odd += c_ % 2
+                if odd >= 3: return nm
+    return None
 def key_fingers(ch, s, f, rots, open_extra=()):
-    """closed wrap fist on bars/handles (the v001 look, verified in full-res crops: a fist around the bar). The contact-closed
-    rotations from grip_object (`rots`) left hands open/floating on the lever, so they are not used for the look."""
-    apply_pose(ch.rig, s, "wrap_grip", f, amount=0.85 if ch is CAPT else 1.0)
+    fs(f)
+    apply_pose(ch.rig, s, "wrap_grip", f, amount=1.0)
+    pb = ch.rig.pose.bones
+    names = {i: [n for n in ("finger%d-%d.%s" % (i, j, s) for j in (1, 2, 3)) if n in pb] for i in range(1, 6)}
+    Q1 = {n: pb[n].rotation_quaternion.copy() for i in names for n in names[i]}
+    Q0 = {n: Quaternion() for n in Q1}
+    upd()
+    Mw = ch.rig.matrix_world; pts = [Mw @ pb[n].tail for n in Q1] + [Mw @ pb[n].head for n in Q1]
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts))) - Vector((0.06, 0.06, 0.06))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts))) + Vector((0.06, 0.06, 0.06))
+    bvhs = _near_bvhs(lo, hi)
+    def setp(ts):
+        for i, t in ts.items():
+            for n in names[i]: pb[n].rotation_quaternion = Q0[n].slerp(Q1[n], t)
+        upd()
+    full = {i: 1.0 for i in names}; setp(full)
+    hit1 = {i: _finger_hits(ch.rig, s, i, bvhs) for i in names}
+    ok = {i: (1.0 if hit1[i] is None else 0.0) for i in names}; bad = {i: 1.0 for i in names if hit1[i] is not None}
+    if bad:                                            # a finger that touches even straight: placement problem, keep the fist (logged)
+        setp({**ok, **{i: 0.0 for i in bad}})
+        for i in list(bad):
+            if _finger_hits(ch.rig, s, i, bvhs) is not None: ok[i] = 1.0; del bad[i]; hit1[i] = "UNFIXED:" + hit1[i]
+    if bad:
+        for _ in range(8):
+            mid = {i: 0.5 * (ok[i] + bad[i]) for i in bad}; setp({**ok, **mid})
+            for i in list(bad):
+                if _finger_hits(ch.rig, s, i, bvhs) is None: ok[i] = mid[i]
+                else: bad[i] = mid[i]
+    setp(ok)
+    for i in names:
+        for n in names[i]: pb[n].keyframe_insert("rotation_quaternion", frame=f)
+    FIT_LOG.append((ch.n, s, int(f), {i: round(ok[i], 2) for i in names}, sorted({v for v in hit1.values() if v})))
 
 # ================================================================== PASSENGERS (one model each), awake; react in the myth and at the alarm
 PAX = [  # name, row, seat, base head (yaw, pitch, roll), side
@@ -320,7 +398,8 @@ handle(REW_TO, 0)        # temp key so grip_rel sees the lever at rest
 for f in (1, REW_TO):
     hero_stance(f); hero_feet(f, fwd_l=-0.06, fwd_r=0.06)
 fs(REW_TO)
-relH = grip_rel(HERO, "R", REW_TO, HGRIP, Vector((0, 0.15, 1.0)).normalized(), finger_dir=Vector((0, 1, 0))); GF_H = grab_fingers(HERO, "R", REW_TO)
+fs(REW_TO); _hax = (HGRIP.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()   # the grip axis: slide the fist off the lever arm
+relH = grip_rel(HERO, "R", REW_TO, HGRIP, Vector((0, 0.15, 1.0)).normalized(), finger_dir=Vector((0, 1, 0)), point=HGRIP.matrix_world.translation + _hax * 0.045); GF_H = grab_fingers(HERO, "R", REW_TO)
 # remove the temp handle key at REW_TO (myth keys own that frame range)
 for fc in iter_fcurves(HPIV.animation_data.action):
     for kp in list(fc.keyframe_points):
@@ -371,7 +450,7 @@ HANG = Vector((-1.40, 0.70, 0.0)); HANG_YAW = -100.0
 for f, fl, sfl, side, cr, tw in ((F_BLOW + 4, 30, 14, -8, 0.10, 10), (F_BLOW + 10, 36, 18, -14, 0.16, 20), (F_BLOW + 22, 30, 14, -12, 0.20, 26)):
     hero_stance(f, flex=fl, crouch=cr, lean_side=side, twist=0, sflex=sfl, pos=HPOS.lerp(HANG, min(1, (f - F_BLOW) / 20)), yaw=HYAW + (HANG_YAW - HYAW) * min(1, (f - F_BLOW) / 20))
 hero_feet(F_BLOW + 6, fwd_l=0.10, fwd_r=0.14, base=HPOS.lerp(HANG, 0.4), yaw=-108)
-relB = grip_rel(HERO, "L", F_BLOW + 14, BAR, Vector((-1.0, -0.25, 0.0)).normalized(), point=BAR.matrix_world.translation + Vector((0, 0, 0.06))); GF_B = grab_fingers(HERO, "L", F_BLOW + 14)
+relB = grip_rel(HERO, "L", F_BLOW + 14, BAR, Vector((-1.0, -0.25, 0.0)).normalized(), point=BAR.matrix_world.translation + Vector((0, 0, 0.06)), back=0.03); GF_B = grab_fingers(HERO, "L", F_BLOW + 14)
 fs(F_BLOW + 4); HERO.ikw("L", F_BLOW + 6, Matrix.Translation(Vector((0.08, 0.10, 0.02))) @ (BAR.matrix_world @ relB)); apply_pose(HERO.rig, "L", "open_alarm", F_BLOW + 6)
 # the hang (BLOW+22 .. SUCK): buffeted, feet sliding to the sill, looking back at the cabin, right arm flailing
 for f in keyrange(F_BLOW + 22, F_SP0, 6):
@@ -408,15 +487,16 @@ for f in keyrange(F_SP0, F_REW0, 4):
         HERO.foot(s_, f, xy, -90, lift=max(0.0, (0.86 - HERO.H.ankle[s_].z) * u + 0.06 * w2 * u), pitch=-40 * u)
         fs(f); kn = HERO.wh("lowerleg01." + s_); HERO.pole(s_, f, kn + UP * 0.6 + Vector((-0.2, 0, 0)), kind="knee")
 fs(F_SP0 + 14)
-relJA = grip_rel(HERO, "L", F_SP0 + 14, JA, Vector((0, -1.0, -0.1)).normalized(), point=jamb_pt(JA, 1.30)); GF_JA = grab_fingers(HERO, "L", F_SP0 + 14)
-relJF = grip_rel(HERO, "R", F_SP0 + 10, JF, Vector((0, 1.0, -0.1)).normalized(), point=jamb_pt(JF, 1.32)); GF_JF = grab_fingers(HERO, "R", F_SP0 + 10)
-hold(HERO, "L", JA, relJA, F_SP0 + 14, F_REW0, step=2)
+# (v002) his LEFT hand keeps its grip on the aft assist bar through the spread: on the aft jamb the wrist limit turned the
+# hand into the jamb as his body was pulled out (fingers inside the frame). The bar is right beside the jamb.
+relJF = grip_rel(HERO, "R", F_SP0 + 10, JF, Vector((0, 1.0, -0.1)).normalized(), point=jamb_pt(JF, 1.32), back=0.02); GF_JF = grab_fingers(HERO, "R", F_SP0 + 10)
+hold(HERO, "L", BAR, relB, F_SP0, F_REW0, step=2)
 hold(HERO, "R", JF, relJF, F_SP0 + 10, F_REW0, step=2)
 key_fingers(HERO, "R", F_SP0 + 6, GF_JF)
 for f in keyrange(F_SP0 + 14, F_REW0, 20):
     for s_, sg in (("L", -1), ("R", 1)):
         fs(f); sh = HERO.wh("upperarm01." + s_); HERO.pole(s_, f, sh + Vector((0.35, sg * 0.15, -0.35)))
-        key_fingers(HERO, s_, f, GF_JA if s_ == "L" else GF_JF)
+        key_fingers(HERO, s_, f, GF_B if s_ == "L" else GF_JF)
 log("IK err mm HERO jambs", ik_err(HERO, "L", [F_SP0 + 20, F_SUCK, F_REW0]) if 'ik_err' in globals() else None)
 key_face(HERO.rig, 1, brow=-0.6, squint=0.5, jaw=0.0)
 key_face(HERO.rig, 30, brow=-0.9, squint=0.7, jaw=0.08)
@@ -889,6 +969,8 @@ key_face(HERO.rig, END, brow=0.05, jaw=0.0)
 eyes_closed(HERO.rig, F_IN2 + 38, F_IN2 + 92, ramp=10)
 blinks(HERO.rig, [F_IN2 + 18, F_IN2 + 140])
 for fc in _hmute: fc.mute = False
+log("finger fit", len(FIT_LOG), "unfixed", [(c, s_, f_, o_) for c, s_, f_, t_, o_ in FIT_LOG if any(str(x).startswith("UNFIXED") for x in o_)])
+log("finger fit low", [(c, s_, f_, t_) for c, s_, f_, t_, o_ in FIT_LOG if min(t_.values()) < 0.6])
 log("hero seat", [round(v, 2) for v in HP], "eyes END", [round(v, 2) for v in (fs(END), HERO.eyes())[1]])
 # ================================================================== the GRADE: imagination (myth), rewind, reality
 NG = bpy.data.node_groups["C07_Grade"]
