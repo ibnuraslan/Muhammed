@@ -398,7 +398,7 @@ leaves(1, 0.0, (0.9, 1.25, 0.5)); leaves(TL0, 0.0, (0.9, 1.25, 0.5))
 snow_cover(TL0, 1.0)
 for u, sname in seasons:
     f = round(TL0 + u * (TL1 - TL0)); sn, lv, lc = SEAS[sname]
-    snow_cover(f, sn); leaves(f, lv, lc); grass(f, sname)
+    snow_cover(f, 1.0)   # director: the snow stays white in every frame (the time-lapse reads through the sun, the growth and the jacket)
 snow_cover(TL1 + 10, 1.0); leaves(TL1 + 10, 0.0, (0.9, 1.25, 0.5))
 era(TL0, "day")
 for i, f in enumerate(range(TL0, TL1 + 1, 12)):

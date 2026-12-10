@@ -152,7 +152,7 @@ FLASH.visible_diffuse = FLASH.visible_glossy = FLASH.visible_shadow = FLASH.visi
 fi = mx.inputs["Fac"]
 fi.default_value = 0.0; fi.keyframe_insert("default_value", frame=1)
 for T in CUTS:
-    for f, v in ((T - 9, 0.0), (T - 3, 1.0), (T + 2, 1.0), (T + 10, 0.0)):
+    for f, v in ((T - 6, 0.0), (T - 2, 1.0), (T + 1, 1.0), (T + 7, 0.0)):   # all white <= 0.22 s
         fi.default_value = v; fi.keyframe_insert("default_value", frame=f)
 
 # ---- a soft face key that rides with the camera on the night beats (keeps faces readable)
