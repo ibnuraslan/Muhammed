@@ -235,7 +235,7 @@ def bare(co):   # face, palms/fingers, soles, chest are near-bare on a gorilla
     return False
 def saddle(co):
     x, y, z = co
-    return max(0.0, min(1.0, (y + 0.06) / 0.1)) * max(0.0, min(1.0, (z - 0.5) / 0.1)) * max(0.0, min(1.0, (1.18 - z) / 0.1))
+    return max(0.0, min(1.0, (y + 0.06) / 0.1)) * max(0.0, min(1.0, (z - 0.5) / 0.1)) * max(0.0, min(1.0, (1.18 - z) / 0.1))  # narrowed in 04b_look_fixes
 md = gm.data
 for nm, fn in (("fur_dark", lambda c: 0.0 if bare(c) else 1.0 - saddle(c)), ("fur_silver", lambda c: 0.0 if bare(c) else saddle(c)), ("fur_all", lambda c: 0.0 if bare(c) else 1.0)):
     vg_from(gm, nm, fn)
