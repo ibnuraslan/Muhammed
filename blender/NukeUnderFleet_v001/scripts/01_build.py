@@ -675,8 +675,13 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     a1 = N.new("ShaderNodeMixShader"); a1.inputs[0].default_value = 0.25; L.new(df.outputs[0], a1.inputs[1]); L.new(tl.outputs[0], a1.inputs[2])
     a2 = N.new("ShaderNodeAddShader"); L.new(a1.outputs[0], a2.inputs[0]); L.new(em.outputs[0], a2.inputs[1])
     lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
-    sr = N.new("ShaderNodeMapRange"); sr.inputs["From Min"].default_value = 0.55 if soft else 5.0; sr.inputs["From Max"].default_value = 0.92 if soft else 6.0
+    sr = N.new("ShaderNodeMapRange"); sr.inputs["From Min"].default_value = 0.05 if soft else 5.0; sr.inputs["From Max"].default_value = 0.95 if soft else 6.0
     sr.inputs["To Min"].default_value = 0.0; sr.inputs["To Max"].default_value = 1.0; L.new(lw.outputs["Facing"], sr.inputs["Value"])
+    if soft:     # wispy edges: noise breaks up each puff's silhouette so neighbouring puffs blend
+        wnz = N.new("ShaderNodeTexNoise"); wnz.inputs["Scale"].default_value = 0.15; wnz.inputs["Detail"].default_value = 6
+        wml = N.new("ShaderNodeMath"); wml.operation = 'MULTIPLY'; wml.inputs[1].default_value = 0.35; L.new(wnz.outputs["Fac"], wml.inputs[0])
+        wad = N.new("ShaderNodeMath"); wad.operation = 'ADD'; L.new(lw.outputs["Facing"], wad.inputs[0]); L.new(wml.outputs[0], wad.inputs[1])
+        L.new(wad.outputs[0], sr.inputs["Value"])
     trn = N.new("ShaderNodeBsdfTransparent"); a3 = N.new("ShaderNodeMixShader")
     L.new(sr.outputs[0], a3.inputs[0]); L.new(a2.outputs[0], a3.inputs[1]); L.new(trn.outputs[0], a3.inputs[2])
     L.new(a3.outputs[0], out.inputs["Surface"])

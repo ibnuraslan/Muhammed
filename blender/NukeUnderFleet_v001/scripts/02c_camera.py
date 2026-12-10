@@ -10,8 +10,8 @@ CAMK = [
     # B1 under water: the caisson drops past the lens into the blue, then the camera looks up the cable at the hull
     (1,        lambda: P(4.0, -10.4, -8.6),   lambda: bomb_at(1) + P(0, 0, 0.4),  24),
     (60,       lambda: P(4.5, -11.1, -11.2),  lambda: bomb_at(60),               24),
-    (150,      lambda: P(5.0, -11.8, -14.8),  lambda: bomb_at(150),              27),
-    (B[1] - 15, lambda: P(5.2, -12.2, -16.6), lambda: bomb_at(B[1] - 15) + P(0, 0, 1.5), 27),
+    (150,      lambda: P(4.2, -12.6, -15.6),  lambda: bomb_at(150),              30),
+    (B[1] - 15, lambda: P(0.2, -12.4, -20.5), lambda: bomb_at(B[1] - 15) + P(0, 0, 1.5), 32),
     # B2: up the cable, through the surface beside LSM-60's hull number, over the rail, looking aft along the well
     (B[1] + 25, lambda: P(5.0, -12.0, -15.0), lambda: P(1.4, -5.2, -1.0),    20),
     (B[1] + 72, lambda: P(5.6, -12.6, -2.2),  lambda: P(10.0, -5.2, 1.2),    21),
@@ -21,7 +21,8 @@ CAMK = [
     # B3: the crate (logo) and the sailors walking toward the camera; Sailor2 looks up; crane up to the boat; the fleet
     (B[2] + 70, lambda: P(11.0, -0.4, 3.9),   lambda: P(1.8, 1.6, 1.9),      30),
     (B[2] + 140, lambda: P(10.6, 0.2, 3.9),   lambda: head_of(S2R, B[2] + 140), 34),
-    (B[2] + 170, lambda: P(10.6, -0.2, 5.0),  lambda: P(28.0, 8.0, 6.0),     32),
+    (B[2] + 155, lambda: P(10.7, 0.0, 5.4),   lambda: P(14.0, 6.0, 4.6),     32),
+    (B[2] + 172, lambda: P(10.6, -0.2, 6.6),  lambda: P(60.0, 30.0, 4.0),    32),
     (B[2] + 205, lambda: P(10.4, -0.4, 6.8),  lambda: P(120.0, 70.0, 25.0),  30),
     (B[2] + 240, lambda: P(14.0, -2.0, 16.0), lambda: P(52.0, 0.0, 0.0),     28),
     (B[3],     lambda: P(-40.0, -120.0, 70.0), lambda: P(60.0, 30.0, 0.0),   26),
@@ -29,11 +30,11 @@ CAMK = [
     (B[3] + 76, lambda: P(-260.0, -90.0, 60.0), lambda: P(0.0, 0.0, 10.0),   35),
     (B[3] + 136, lambda: P(-300.0, -40.0, 8.0), lambda: P(0.0, 0.0, 8.0),    85),
     # B5: the dome lifts LSM-60 (slow orbit), the column bursts, LSM-60 is torn apart; pull far back and up
-    (B[4],     lambda: P(-300.0, -30.0, 12.0), lambda: P(0.0, 0.0, lsm_h(B[4]) + 4.0), 80),
-    (B[4] + 60, lambda: P(-320.0, 30.0, 18.0), lambda: P(0.0, 0.0, lsm_h(B[4] + 60) + 4.0), 70),
-    (B[4] + 116, lambda: P(-340.0, 80.0, 24.0), lambda: P(0.0, 0.0, lsm_h(B[4] + 116) + 4.0), 62),
-    (LSMW - 20, lambda: P(-360.0, 65.0, 26.0), lambda: P(0.0, 0.0, lsm_h(LSMW - 20) + 4.0), 58),
-    (LSMW + 30, lambda: P(-430.0, 90.0, 30.0), lambda: P(0.0, 0.0, 290.0),   30),
+    (B[4],     lambda: P(-300.0, -30.0, 12.0), lambda: P(0.0, 0.0, lsm_h(B[4]) - 10.0), 55),
+    (B[4] + 60, lambda: P(-320.0, 30.0, lsm_h(B[4] + 60) * 0.8), lambda: P(0.0, 0.0, lsm_h(B[4] + 60) - 6.0), 85),
+    (B[4] + 116, lambda: P(-340.0, 80.0, lsm_h(B[4] + 116) * 0.85), lambda: P(0.0, 0.0, lsm_h(B[4] + 116) - 6.0), 95),
+    (LSMW - 20, lambda: P(-360.0, 65.0, lsm_h(LSMW - 20) * 0.9), lambda: P(0.0, 0.0, lsm_h(LSMW - 20) - 6.0), 85),
+    (LSMW + 30, lambda: P(-470.0, 100.0, 200.0), lambda: P(0.0, 0.0, 260.0),  30),
     (PULV - 54, lambda: P(-820.0, 300.0, 70.0), lambda: P(0.0, 0.0, 260.0),   24),
     (B[5],     lambda: P(-900.0, 1000.0, 220.0), lambda: P(0.0, 0.0, 520.0),  24),
     # B6: from the north, the destroyer rolling and going under, the column behind it (no ship between, surge not yet out)
@@ -64,7 +65,7 @@ cam_data = bpy.data.cameras.new("CAM_Film"); cam = bpy.data.objects.new("CAM_Fil
 bpy.data.collections["ENV"].objects.link(cam); sc.camera = cam
 cam_data.sensor_fit = 'AUTO'; cam_data.sensor_width = 36.0; cam_data.clip_start = 0.05; cam_data.clip_end = 20000.0
 cam_data.dof.use_dof = True
-FST = pchip([(1, 4.0), (B[1] - 20, 4.0), (B[1] + 20, 22.0), (B[2] + 50, 22.0), (B[2] + 80, 4.0), (B[2] + 128, 4.0), (B[2] + 150, 22.0)])
+FST = pchip([(1, 4.0), (B[1] - 20, 4.0), (B[1] + 20, 22.0), (B[2] + 50, 22.0), (B[2] + 80, 4.0), (B[2] + 128, 4.0), (B[2] + 136, 22.0)])
 cam.rotation_mode = 'QUATERNION'
 prev_q = None
 for f in range(1, END + 1):

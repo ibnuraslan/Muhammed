@@ -272,7 +272,9 @@ def dome_h(f):
     ks = [(k[0], k[1][1]) for k in DOME_K]; return pchip(ks)(f)
 def col_h(f):
     ks = [(k[0], k[1][1]) for k in COLK]; return pchip(ks)(f)
-def lsm_h(f): return max(dome_h(f), col_h(f) + 12.0 if col_h(f) > 2 else 0.0) + 1.5        # riding the dome, then on top of the column
+def col_r(f):
+    ks = [(k[0], k[1][0]) for k in COLK]; return pchip(ks)(f)
+def lsm_h(f): return max(dome_h(f), col_h(f) + 0.30 * col_r(f) + 2.0 if col_h(f) > 2 else 0.0) + 1.5        # riding the dome, then on top of the column
 LSMK = [(1, 0.0, 0, 0), (DET + 6, 0.0, 0, 0)] + [(f, max(0.0, lsm_h(f)), 10 * (f - DET) / (LSMW - DET), -16 * (f - DET) / (LSMW - DET)) for f in range(DET + 12, LSMW + 1, 6)]
 for f, z_, rx, ry in LSMK:
     LSM.location = (0, 0, z_); LSM.rotation_euler = (R_(rx), R_(ry), 0)
