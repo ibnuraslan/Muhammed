@@ -41,8 +41,9 @@ def to_col(o, c):
 # ================================================================== terrain (analytic, shared with 02_animate)
 def sand_h(x, y):
     if y >= 0: z = 0.055 * y - 0.0006 * y * y if y < 30 else 0.0
-    elif y > -14: z = 0.13 * y
-    else: z = -1.82 + 0.085 * (y + 14)
+    elif y > -2: z = 0.13 * y
+    elif y > -12: z = -0.26 + 0.5 * (y + 2)
+    else: z = -5.26 + 0.03 * (y + 12)
     z = max(z, -6.5) if y < 0 else min(z, 1.25)
     z += 0.025 * math.sin(x * 1.7 + y * 0.6) * math.sin(y * 2.3 - x * 0.4)
     return z
@@ -118,11 +119,14 @@ nt = M_SAND.node_tree; p = nt.nodes["Principled BSDF"]
 geo = nt.nodes.new("ShaderNodeNewGeometry"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Position"], sp.inputs[0])
 wet = nt.nodes.new("ShaderNodeMapRange"); wet.inputs["From Min"].default_value = 0.22; wet.inputs["From Max"].default_value = 0.05
 nt.links.new(sp.outputs["Z"], wet.inputs["Value"])
+dry_ = nt.nodes.new("ShaderNodeMapRange"); dry_.inputs["From Min"].default_value = -0.05; dry_.inputs["From Max"].default_value = -0.3
+dry_.inputs["To Min"].default_value = 1.0; dry_.inputs["To Max"].default_value = 0.0; nt.links.new(sp.outputs["Z"], dry_.inputs["Value"])
+wetm = nt.nodes.new("ShaderNodeMath"); wetm.operation = 'MULTIPLY'; nt.links.new(wet.outputs[0], wetm.inputs[0]); nt.links.new(dry_.outputs[0], wetm.inputs[1])
 dk = nt.nodes.new("ShaderNodeMix"); dk.data_type = 'RGBA'; dk.blend_type = 'MULTIPLY'; dk.inputs["B"].default_value = (0.62, 0.55, 0.45, 1)
 mu = [n for n in nt.nodes if n.type == 'MIX' and n.blend_type == 'MULTIPLY' and n != dk][0]
-nt.links.new(mu.outputs["Result"], dk.inputs["A"]); nt.links.new(wet.outputs[0], dk.inputs["Factor"]); nt.links.new(dk.outputs["Result"], p.inputs["Base Color"])
+nt.links.new(mu.outputs["Result"], dk.inputs["A"]); nt.links.new(wetm.outputs[0], dk.inputs["Factor"]); nt.links.new(dk.outputs["Result"], p.inputs["Base Color"])
 rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = 0.75; rr.inputs["To Max"].default_value = 0.35
-nt.links.new(wet.outputs[0], rr.inputs["Value"]); nt.links.new(rr.outputs[0], p.inputs["Roughness"])
+nt.links.new(wetm.outputs[0], rr.inputs["Value"]); nt.links.new(rr.outputs[0], p.inputs["Roughness"])
 cv = nt.nodes.new("ShaderNodeTexVoronoi"); cv.voronoi_dimensions = '4D'; cv.feature = 'DISTANCE_TO_EDGE'; cv.inputs["Scale"].default_value = 0.9
 cv.name = "CAUSTIC"; tcs = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tcs.outputs["Object"], cv.inputs["Vector"])
 cv.inputs["W"].default_value = 0.0; cv.inputs["W"].keyframe_insert("default_value", frame=1); cv.inputs["W"].default_value = END / 60.0 * 0.4; cv.inputs["W"].keyframe_insert("default_value", frame=END)
@@ -175,6 +179,11 @@ fsum = nt.nodes.new("ShaderNodeMath"); fsum.operation = 'MAXIMUM'; nt.links.new(
 fcol = nt.nodes.new("ShaderNodeMix"); fcol.data_type = 'RGBA'; fcol.inputs["B"].default_value = (0.92, 0.97, 1.0, 1)
 nt.links.new(cm.outputs["Result"], fcol.inputs["A"]); nt.links.new(fsum.outputs[0], fcol.inputs["Factor"])
 nt.links.new(fcol.outputs["Result"], p.inputs["Base Color"])
+rip = nt.nodes.new("ShaderNodeTexNoise"); rip.noise_dimensions = '4D'; rip.inputs["Scale"].default_value = 3.5; rip.inputs["Detail"].default_value = 8
+nt.links.new(tc.outputs["Object"], rip.inputs["Vector"])
+rip.inputs["W"].default_value = 0.0; rip.inputs["W"].keyframe_insert("default_value", frame=1); rip.inputs["W"].default_value = END / 60.0 * 0.6; rip.inputs["W"].keyframe_insert("default_value", frame=END)
+rbp = nt.nodes.new("ShaderNodeBump"); rbp.inputs["Strength"].default_value = 0.35; rbp.inputs["Distance"].default_value = 0.05
+nt.links.new(rip.outputs["Fac"], rbp.inputs["Height"]); nt.links.new(rbp.outputs["Normal"], p.inputs["Normal"])
 rmix = nt.nodes.new("ShaderNodeMapRange"); rmix.inputs["To Min"].default_value = 0.06; rmix.inputs["To Max"].default_value = 0.6
 nt.links.new(fsum.outputs[0], rmix.inputs["Value"]); nt.links.new(rmix.outputs[0], p.inputs["Roughness"])
 # underside (seen from below): bright rippled surface light
@@ -215,7 +224,7 @@ sc["DOME_DRIVE"] = "UW.UWCOL -> dome emission colour (driver-free: keyed in both
 M_SHAFT = bpy.data.materials.new("Shaft"); M_SHAFT.use_nodes = True; nt = M_SHAFT.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
 tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["UV"], sp.inputs[0])
 gr = nt.nodes.new("ShaderNodeMapRange"); gr.inputs["From Min"].default_value = 0.0; gr.inputs["From Max"].default_value = 1.0
-gr.inputs["To Min"].default_value = 0.0; gr.inputs["To Max"].default_value = 0.22; nt.links.new(sp.outputs["Y"], gr.inputs["Value"])
+gr.inputs["To Min"].default_value = 0.0; gr.inputs["To Max"].default_value = 0.34; nt.links.new(sp.outputs["Y"], gr.inputs["Value"])
 ed = nt.nodes.new("ShaderNodeMapRange"); ed.inputs["From Min"].default_value = 0.0; ed.inputs["From Max"].default_value = 0.5
 nt.links.new(sp.outputs["X"], ed.inputs["Value"]); ed.clamp = True
 pp = nt.nodes.new("ShaderNodeMath"); pp.operation = 'PINGPONG'; pp.inputs[1].default_value = 0.5; nt.links.new(sp.outputs["X"], pp.inputs[0])
@@ -227,11 +236,13 @@ nt.links.new(ml2.outputs[0], mxs.inputs[0]); nt.links.new(tr.outputs[0], mxs.inp
 nt.links.new(mxs.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
 M_SHAFT.blend_method = 'BLEND' if hasattr(M_SHAFT, "blend_method") else None
 rs = random.Random(3)
-for i in range(26):
+for i in range(0):   # light-shaft quads removed (read as pale rectangles); caustics carry the light
+    pass
+for i in range(0):
     x = rs.uniform(-14, 14); y = rs.uniform(-70, -8); z0 = -0.15
     bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, z0 - 7))
     sh_ = bpy.context.active_object; sh_.name = "Shaft.%02d" % i
-    sh_.scale = (rs.uniform(1.2, 3.0), 1, 14); sh_.rotation_euler = (math.radians(90), math.radians(rs.uniform(-12, 12)), math.radians(rs.uniform(0, 180)))
+    sh_.scale = (rs.uniform(0.35, 0.9), 1, 14); sh_.rotation_euler = (math.radians(90), math.radians(rs.uniform(-12, 12)), math.radians(rs.uniform(0, 180)))
     sh_.data.materials.append(M_SHAFT); to_col(sh_, C_UW)
     for attr in ("visible_diffuse", "visible_glossy", "visible_transmission", "visible_shadow"): setattr(sh_, attr, False)
 
@@ -271,7 +282,7 @@ def place_rock(src, loc, size, rotz, h=None, name=None):
     if name: o.name = name
     to_col(o, C_SET); return o
 # the surf outcrop + the perch rock (flat top about 0.45 m above the wet sand)
-P_ROCK = Vector((-6.2, -0.7, 0.0))
+P_ROCK = Vector((-6.2, 0.15, 0.0))
 PERCH = place_rock(RK["PH_coast_land_rocks_03"], (P_ROCK.x, P_ROCK.y), 1.4, 20, h=0.52, name="PerchRock")
 place_rock(RK["PH_boulder_01"], (-7.6, -1.6), 2.4, 60, h=1.4, name="Rock_A")
 place_rock(RK["PH_coast_land_rocks_03"], (-8.6, 0.2), 3.0, 10, h=1.0, name="Rock_B")
@@ -463,12 +474,12 @@ def emitter(name, n, center, spread, vmin, vmax, delay=0.25, rmin=0.6, rmax=1.4,
     o["T_ID"] = ids["T"]
     return o
 # splashes (keyed T in stage B)
-SPL_ROCK = emitter("Spl_Rock", 520, (-6.9, -1.7, 0.2), 0.9, (-0.6, -0.4, 2.5), (0.6, 1.6, 5.5), delay=0.3, size=0.011, seed=2)
-SPL_ROCK2 = emitter("Spl_Rock2", 520, (-5.6, -1.9, 0.15), 0.7, (-0.8, -0.2, 2.0), (0.8, 1.8, 4.8), delay=0.3, size=0.010, seed=7)
-SPL_DIVE = emitter("Spl_Dive", 420, (0.0, 0.0, 0.0), 0.25, (-0.8, -0.8, 1.5), (0.8, 0.8, 3.8), delay=0.12, size=0.009, seed=3)
-SPL_DIVE2 = emitter("Spl_Dive2", 420, (0.0, 0.0, 0.0), 0.25, (-0.8, -0.8, 1.5), (0.8, 0.8, 3.8), delay=0.12, size=0.009, seed=31)
-SPL_BURST = emitter("Spl_Burst", 520, (0.0, 0.0, 0.0), 0.3, (-1.2, -0.8, 2.0), (1.2, 1.4, 4.5), delay=0.1, size=0.010, seed=4)
-SPL_BREACH = emitter("Spl_Breach", 520, (0.0, 0.0, 0.0), 0.3, (-1.2, -0.8, 2.0), (1.2, 1.4, 4.5), delay=0.1, size=0.010, seed=5)
+SPL_ROCK = emitter("Spl_Rock", 520, (-6.9, -1.7, 0.2), 0.9, (-0.6, -0.4, 2.5), (0.6, 1.6, 5.5), delay=0.3, size=0.0065, seed=2)
+SPL_ROCK2 = emitter("Spl_Rock2", 520, (-5.6, -1.9, 0.15), 0.7, (-0.8, -0.2, 2.0), (0.8, 1.8, 4.8), delay=0.3, size=0.0065, seed=7)
+SPL_DIVE = emitter("Spl_Dive", 420, (0.0, 0.0, 0.0), 0.25, (-0.8, -0.8, 1.5), (0.8, 0.8, 3.8), delay=0.12, size=0.006, seed=3)
+SPL_DIVE2 = emitter("Spl_Dive2", 420, (0.0, 0.0, 0.0), 0.25, (-0.8, -0.8, 1.5), (0.8, 0.8, 3.8), delay=0.12, size=0.006, seed=31)
+SPL_BURST = emitter("Spl_Burst", 520, (0.0, 0.0, 0.0), 0.3, (-1.2, -0.8, 2.0), (1.2, 1.4, 4.5), delay=0.1, size=0.0065, seed=4)
+SPL_BREACH = emitter("Spl_Breach", 520, (0.0, 0.0, 0.0), 0.3, (-1.2, -0.8, 2.0), (1.2, 1.4, 4.5), delay=0.1, size=0.0065, seed=5)
 SPL_TUB = emitter("Spl_Tub", 160, (0.0, 0.0, 0.0), 0.18, (-0.5, -0.5, 0.8), (0.5, 0.5, 1.8), delay=1.2, size=0.006, life=0.7, seed=6, material=M_FOAM)
 BUB_DIVE = emitter("Bub_Dive", 220, (0.0, 0.0, 0.0), 0.25, (-0.3, -0.3, 0.2), (0.3, 0.3, 0.9), delay=0.8, size=0.007, gravity=2.0, life=1.4, seed=8, material=M_BUBBLE, disc=False)
 for o in (SPL_ROCK, SPL_ROCK2, SPL_DIVE, SPL_DIVE2, SPL_BURST, SPL_BREACH, SPL_TUB, BUB_DIVE):
@@ -552,13 +563,31 @@ mask = nt.nodes.new("ShaderNodeMapRange"); mask.inputs["From Min"].default_value
 nt.links.new(thr.outputs[0], mask.inputs["Value"])
 oc_ = nt.nodes.new("ShaderNodeMix"); oc_.data_type = 'RGBA'; oc_.inputs["B"].default_value = (0.012, 0.010, 0.008, 1)
 nt.links.new(hs.outputs["Color"], oc_.inputs["A"]); nt.links.new(mask.outputs[0], oc_.inputs["Factor"]); nt.links.new(oc_.outputs["Result"], p.inputs["Base Color"])
-ro = nt.nodes.new("ShaderNodeMapRange"); ro.inputs["To Min"].default_value = 0.55; ro.inputs["To Max"].default_value = 0.07
+ro = nt.nodes.new("ShaderNodeMapRange"); ro.inputs["To Min"].default_value = 0.55; ro.inputs["To Max"].default_value = 0.16
 nt.links.new(mask.outputs[0], ro.inputs["Value"]); nt.links.new(ro.outputs[0], p.inputs["Roughness"])
-cw = nt.nodes.new("ShaderNodeMapRange"); cw.inputs["To Min"].default_value = 0.0; cw.inputs["To Max"].default_value = 1.0
+cw = nt.nodes.new("ShaderNodeMapRange"); cw.inputs["To Min"].default_value = 0.0; cw.inputs["To Max"].default_value = 0.55
 nt.links.new(mask.outputs[0], cw.inputs["Value"]); nt.links.new(cw.outputs[0], p.inputs["Coat Weight"])
 for n in nt.nodes:
     if n.type == 'NORMAL_MAP': n.inputs["Strength"].default_value = 0.35
+# stylized feather streaks (low bump) on top of the scan normal
+fnz = nt.nodes.new("ShaderNodeTexNoise"); fnz.inputs["Scale"].default_value = 60.0; fnz.inputs["Detail"].default_value = 3
+fmp = nt.nodes.new("ShaderNodeMapping"); fmp.inputs["Scale"].default_value = (1.0, 1.0, 0.25)
+nt.links.new(tc.outputs["Vector"], fmp.inputs[0]); nt.links.new(fmp.outputs[0], fnz.inputs["Vector"])
+fbp = nt.nodes.new("ShaderNodeBump"); fbp.inputs["Strength"].default_value = 0.18; fbp.inputs["Distance"].default_value = 0.002
+nt.links.new(fnz.outputs["Fac"], fbp.inputs["Height"])
+if p.inputs["Normal"].is_linked: nt.links.new(p.inputs["Normal"].links[0].from_socket, fbp.inputs["Normal"])
+nt.links.new(fbp.outputs["Normal"], p.inputs["Normal"])
+p.inputs["Sheen Weight"].default_value = 0.25; p.inputs["Sheen Roughness"].default_value = 0.4
 fog(pm)
+# wet eyes: small glossy domes over the painted eyes (catchlights), riding the head bone
+M_EYE = mat("PengEye", (0.01, 0.008, 0.006), rough=0.03, coat=1.0)
+for sx in (1, -1):
+    ok, loc, nrm, idx = PENG_B.closest_point_on_mesh(Vector((0.033 * sx, -0.048, 0.526)))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0075, segments=16, ring_count=8, location=loc + nrm * 0.001)
+    e_ = bpy.context.active_object; e_.name = "PengEye." + ("L" if sx > 0 else "R"); e_.scale = (1, 1, 0.8)
+    bpy.ops.object.shade_smooth(); e_.data.materials.append(M_EYE)
+    mw = e_.matrix_world.copy(); e_.parent = PENG; e_.parent_type = 'BONE'; e_.parent_bone = "head"; e_.matrix_world = mw
+    to_col(e_, C_CHAR)
 # eye catchlight helper (camera-only small sphere is not needed: the beak/eye read in daylight)
 
 # man skin/clothes fog (underwater never sees him, cheap anyway) - skip
@@ -596,6 +625,8 @@ nt.links.new(gm_.outputs["Result"], cmx.inputs["A"]); nt.links.new(CC.outputs[0]
 nt.links.new(cmx.outputs["Result"], bg.inputs["Color"])
 SKYS = nt.nodes.new("ShaderNodeValue"); SKYS.name = "SKYSTR"; SKYS.outputs[0].default_value = 1.0
 nt.links.new(SKYS.outputs[0], bg.inputs["Strength"])
+rl = bpy.data.lights.new("Rim", 'SUN'); rl.energy = 2.2; rl.angle = math.radians(4); rl.color = (0.72, 0.86, 1.0)
+RIM = bpy.data.objects.new("Rim", rl); sc.collection.objects.link(RIM); RIM.rotation_euler = (math.radians(68), 0, math.radians(20))
 sl = bpy.data.lights.new("Sun", 'SUN'); sl.energy = 4.2; sl.angle = math.radians(2.5); sl.color = (1.0, 0.95, 0.86)
 SUN = bpy.data.objects.new("Sun", sl); sc.collection.objects.link(SUN); SUN.rotation_euler = (math.radians(42), 0, math.radians(-150))
 # the sun disc in the sky (camera-only emissive sphere far away, keyed with the sun in stage B)
@@ -609,6 +640,7 @@ cy.samples = 24; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; 
 cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 12
 cy.caustics_reflective = False; cy.caustics_refractive = False
 sc.render.use_persistent_data = True
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 2
 sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Punchy'

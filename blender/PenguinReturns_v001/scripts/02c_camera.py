@@ -27,14 +27,14 @@ V = Vector
 # (frame, position, aim, lens)
 K = [
     # 1 the oiled penguin on the rock: tight, already pushing in; orbit to reveal the man; crane up with the lift
-    (1, V((-6.12, 0.22, 0.66)), V((-6.2, -0.7, 0.74)), 42),
-    (60, V((-6.16, -0.06, 0.74)), V((-6.2, -0.7, 0.76)), 45),
-    (110, V((-6.75, 0.75, 0.95)), V((-5.95, -0.62, 0.70)), 32),
-    (165, V((-6.95, 0.45, 0.92)), V((-5.85, -0.66, 0.72)), 32),
-    (215, V((-6.95, 0.15, 1.45)), V((-5.78, -0.66, 1.25)), 34),
-    (236, V((-6.75, 0.25, 1.65)), V((-5.6, -0.4, 1.5)), 34),
+    (1, V((-6.12, 1.07, 0.66)), V((-6.2, 0.15, 0.74)), 42),
+    (60, V((-6.16, 0.79, 0.74)), V((-6.2, 0.15, 0.76)), 45),
+    (110, V((-6.75, 1.6, 0.95)), V((-5.95, 0.23, 0.70)), 32),
+    (165, V((-6.95, 1.3, 0.92)), V((-5.85, 0.19, 0.72)), 32),
+    (215, V((-6.55, 1.35, 1.45)), V((-5.55, 0.25, 1.30)), 34),
+    (236, V((-6.6, 1.3, 1.6)), V((-5.55, 0.15, 1.38)), 32),
     # whip up into the sky and down onto the yard table
-    (246, V((-4.6, 1.8, 3.0)), V((2.0, 6.0, 12.0)), 28),
+    (246, V((-4.6, 2.6, 3.0)), V((2.0, 6.8, 12.0)), 28),
     (252, V((-1.0, 4.6, 3.8)), V((4.0, 9.5, 6.5)), 28),
     (262, V((1.6, 6.8, 3.0)), V((4.2, 10.4, 1.9)), 30),
     # 2 washing
@@ -44,23 +44,26 @@ K = [
     (bf(2, 196), V((4.95, 9.55, 1.66)), V((4.55, 10.35, 1.52)), 36),
     # 3 the cooler (logo), the fish, the snap, the flapping, then up and round to the ocean
     (bf(3, 30), V((4.95, 9.48, 1.62)), V((4.72, 10.32, 1.52)), 34),
-    (bf(3, 90), V((4.80, 9.42, 1.80)), V((4.5, 10.35, 1.72)), 34),
-    (bf(3, 135), V((4.45, 9.62, 1.92)), V((4.22, 10.40, 1.86)), 40),
-    (bf(3, 175), V((4.40, 9.55, 1.90)), V((4.2, 10.40, 1.78)), 38),
+    (bf(3, 90), V((4.85, 9.45, 2.30)), V((4.45, 10.35, 1.85)), 34),
+    (bf(3, 135), V((4.55, 9.6, 2.45)), V((4.3, 10.40, 1.88)), 40),
+    (bf(3, 175), V((4.5, 9.55, 2.35)), V((4.25, 10.40, 1.80)), 38),
     (bf(3, 230), V((3.95, 9.05, 1.95)), V((4.2, 10.40, 1.65)), 30),
-    (bf(3, 262), V((3.6, 8.7, 2.4)), V((2.5, 0.0, 2.2)), 28),
-    (bf(3, 290), V((2.7, 5.8, 2.5)), V((0.6, -20.0, 9.5)), 28),
-    (bf(4, -6), V((1.95, 0.2, 1.3)), V((0.6, -6.0, 0.9)), 28),
+    (bf(3, 262), V((3.8, 8.9, 2.1)), V((4.2, 10.4, 1.6)), 30),
+    (bf(3, 278), V((3.6, 8.6, 2.3)), V((4.15, 10.4, 1.75)), 30),
+    (bf(3, 290), V((3.4, 7.9, 3.2)), V((1.5, -25.0, 14.0)), 28),
+    (bf(4, -26), V((3.0, 6.0, 3.0)), V((1.2, -25.0, 12.0)), 28),
+    (bf(4, -14), V((2.6, 3.6, 2.2)), V((0.7, -6.0, 0.4)), 28),
+    (bf(4, 0), V((2.2, 0.9, 0.9)), V((0.6, 0.85, 0.5)), 30),
     # 4 release at the water line (camera over the surf, looking back up the beach), the penguin follows him
     (bf(4, 14), V((1.7, -0.55, 0.85)), V((0.6, 0.95, 0.55)), 30),
     (bf(4, 70), V((1.45, -0.95, 1.25)), V((0.6, 1.05, 1.0)), 30),
     (bf(4, 130), V((1.0, -0.85, 1.05)), V((0.75, 1.3, 1.05)), 30),
     (bf(4, 170), V((0.35, -0.45, 0.42)), V((0.9, 1.5, 0.45)), 28),
     (bf(4, 230), V((0.85, 0.95, 0.42)), V((1.55, 3.0, 0.75)), 30),
-    (bf(4, 275), V((1.15, 2.05, 0.95)), V((1.9, 3.8, 1.45)), 32),
-    (bf(4, 300), V((1.35, 2.55, 1.30)), V((1.9, 3.8, 1.55)), 38),
+    (bf(4, 275), V((1.25, 2.25, 0.95)), V((1.9, 3.8, 1.45)), 32),
+    (bf(4, 300), V((1.45, 2.75, 1.05)), V((1.9, 3.8, 1.5)), 38),
     # 5 whip round to the sea; it waddles past into the surf and dives
-    (bf(5, 12), V((1.05, 1.95, 0.95)), V((0.4, -6.0, 0.5)), 30),
+    (bf(5, 12), V((1.0, 2.6, 1.05)), V((0.4, -2.0, 0.0)), 30),
     (bf(5, 50), V((0.85, 1.05, 0.80)), V((0.2, -1.0, 0.3)), 30),
     (bf(5, 90), V((0.95, -0.45, 0.75)), V((0.15, -1.2, 0.3)), 30),
     (bf(5, 125), V((1.35, -0.35, 0.95)), V((0.1, -2.0, 0.25)), 30),
@@ -71,13 +74,15 @@ K = [
     (bf(6, 185), V((2.6, 0.9, 1.3)), V((1.6, 2.4, 1.4)), 30),
     (bf(6, 212), V((1.8, 0.4, 1.5)), V((1.6, -6.0, 1.6)), 28),
     # 7 months later: it bursts out of the surf, waddles to him
-    (bf(7, 10), V((1.85, 0.25, 0.70)), V((2.0, -6.0, 0.6)), 28),
-    (bf(7, 40), V((1.95, 0.05, 0.62)), V((2.0, -1.3, 0.45)), 32),
-    (bf(7, 90), V((2.1, 0.95, 0.50)), V((2.0, -0.6, 0.40)), 30),
-    (bf(7, 150), V((1.55, 0.95, 1.0)), V((2.15, 3.0, 1.25)), 30),
-    (bf(7, 210), V((1.4, 1.55, 0.85)), V((2.15, 2.9, 0.85)), 30),
+    (bf(7, 4), V((1.95, 0.05, 0.65)), V((2.0, -1.4, 0.35)), 32),
+    (bf(7, 40), V((2.05, 0.15, 0.62)), V((2.0, -1.0, 0.45)), 32),
+    (bf(7, 90), V((2.45, -1.0, 0.62)), V((2.1, 1.5, 0.75)), 30),
+    (bf(7, 150), V((2.6, 0.55, 0.85)), V((2.15, 2.6, 0.95)), 30),
+    (bf(7, 210), V((1.55, 1.4, 0.85)), V((2.15, 2.8, 0.85)), 30),
     # 8 back into the sea: the camera follows it through the surface
-    (bf(8, 40), V((1.1, 2.0, 0.85)), V((2.15, 2.6, 0.6)), 30),
+    (bf(8, 10), V((1.5, 1.5, 0.85)), V((2.15, 2.6, 0.6)), 30),
+    (bf(8, 25), V((2.9, 2.9, 1.0)), V((2.1, 2.2, 0.35)), 30),
+    (bf(8, 45), V((2.8, 2.6, 0.8)), V((2.1, 1.0, 0.35)), 30),
     (bf(8, 85), V((2.55, 0.45, 0.75)), V((2.05, -1.2, 0.3)), 30),
     (bf(8, 118), V((2.2, -0.55, 0.7)), V((2.05, -2.0, 0.0)), 30),
     (bf(8, 136), V((2.1, -1.55, 0.18)), V((2.05, -3.0, -0.6)), 28),
@@ -92,9 +97,9 @@ K10 = [
     (bf(10, 36), V((2.3, -3.45, 0.55)), V((2.1, -1.85, 0.35)), 28),
     (bf(10, 90), V((2.45, -2.4, 0.65)), V((2.15, 0.2, 0.6)), 28),
     (bf(10, 160), V((2.0, -0.95, 0.70)), V((2.2, 1.2, 0.80)), 30),
-    (bf(10, 215), V((3.25, 0.1, 0.85)), V((2.2, 1.35, 0.80)), 32),
-    (bf(10, 265), V((2.3, -0.25, 0.80)), V((2.2, 1.35, 0.82)), 34),
-    (END, V((1.15, 0.35, 0.85)), V((2.2, 1.35, 0.82)), 34),
+    (bf(10, 215), V((2.9, -0.2, 0.85)), V((2.2, 1.3, 0.85)), 32),
+    (bf(10, 265), V((3.4, 0.6, 0.85)), V((2.2, 1.3, 0.88)), 36),
+    (END, V((3.45, 1.35, 0.90)), V((2.15, 1.3, 0.90)), 38),
 ]
 def uw_cam(f):
     def comp(i): return pchip([(k[0], k[1][i]) for k in UWO])(f)
@@ -135,6 +140,29 @@ for f in range(1, END + 1):
     cam.location = p; cam.rotation_quaternion = q; cd.lens = ln(f)
     cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_quaternion", frame=f); cd.keyframe_insert("lens", frame=f)
 print("CAM max turn per frame (deg)", round(maxturn, 1))
+# ---------------------------------------------------------------- focus pull: the subject nearest the frame centre (penguin eye or man's face)
+cd.dof.use_dof = True
+MAN_, PENG_ = O["Man"], O["Peng"]
+raw = []
+for f in range(1, END + 1):
+    sc.frame_set(f)
+    cm = cam.matrix_world; axis = -(cm.to_3x3() @ Vector((0, 0, 1))); cp = cm.translation
+    cands = [(PENG_.matrix_world @ PENG_.pose.bones["head"].head).lerp(PENG_.matrix_world @ PENG_.pose.bones["head"].tail, 0.4),
+             (MAN_.matrix_world @ MAN_.pose.bones["head"].head).lerp(MAN_.matrix_world @ MAN_.pose.bones["head"].tail, 0.5)]
+    best = None
+    for i_, c in enumerate(cands):
+        d = c - cp
+        if d.length < 0.05 or d.normalized().dot(axis) < 0.3: continue
+        if i_ == 1 and cp.z < 0.0: continue                      # under water: always the penguin
+        ang = d.normalized().angle(axis) * (0.5 if i_ == 0 else 1.0)
+        if best is None or ang < best[0]: best = (ang, d.dot(axis))
+    raw.append(best[1] if best else 6.0)
+for f in range(1, END + 1):
+    w = raw[max(0, f - 1 - 6): f + 6]; dist = sorted(w)[len(w) // 2]
+    cd.dof.focus_distance = max(0.25, dist); cd.dof.keyframe_insert("focus_distance", frame=f)
+    lens = ln(f); cd.dof.aperture_fstop = 2.8 if lens >= 36 else (3.5 if lens >= 31 else 4.5)
+    cd.dof.keyframe_insert("aperture_fstop", frame=f)
+print("FOCUS keyed")
 
 # ---------------------------------------------------------------- frustum check for hidden relocations
 def visible(pt, f, margin=0.08):
@@ -150,8 +178,8 @@ for nm, fa_, fb_ in REL:
     for f in range(fa_ + 1, fb_ + 2):
         p = rootpos(rig, f)
         if (p - prevp).length > 0.25:
-            hits = [(q_, ff) for q_ in (prevp, p) for ff in (f - 1, f) for z in ((0.1, 0.9, 1.6) if nm == "Man" else (0.1, 0.4)) if visible(q_ + Vector((0, 0, z)), ff)]
-            print("JUMP", nm, f, "from", tuple(round(x, 2) for x in prevp), "to", tuple(round(x, 2) for x in p), "visible" if hits else "hidden")
+            hits = [(q_, ff) for q_, ff in ((prevp, f - 1), (prevp, f), (p, f)) for z in ((0.1, 0.9, 1.6) if nm == "Man" else (0.1, 0.4)) if visible(q_ + Vector((0, 0, z)), ff)]
+            print("JUMP", nm, f, "from", tuple(round(x, 2) for x in prevp), "to", tuple(round(x, 2) for x in p), "visible" if hits else "hidden", [(tuple(round(c, 1) for c in q_), ff) for q_, ff in hits][:4])
             if hits: bad += 1
         prevp = p
 print("FRUSTUM relocations checked, visible hits:", bad)

@@ -27,13 +27,7 @@ cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmissi
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
-first = {}
-for im in list(bpy.data.images):
-    key = re.sub(r"\.\d{3}$", "", im.name)
-    if key in first and im.size[:] == first[key].size[:]:
-        im.user_remap(first[key]); bpy.data.images.remove(im)
-    else:
-        first.setdefault(key, im)
+# (no name-based image dedupe: the Sketchfab GLBs all name their textures Image_0..N, merging them swapped textures)
 KEEP2K = ("young_caucasian_male_diffuse", "man_tee_diffuse", "short02", "DaKrasFilms")
 for im in bpy.data.images:
     if im.size[0] == 0: continue
