@@ -394,7 +394,7 @@ vem = vnt.nodes.new("ShaderNodeMath"); vem.operation = 'MULTIPLY_ADD'; vem.input
 vnt.links.new(band.outputs[0], vem.inputs[0]); vnt.links.new(vem.outputs[0], vp.inputs["Emission Strength"])
 vest_m.use_fake_user = True
 VEST, _cov = garment(OF, OF_B, "Official.vest", lambda co, bn: in_region(bn, ("spine", "clavicle", "breast", "pectoral")) and co.z > 0.98,
-                     [], 0.024, vest_m, thick=0.004)
+                     [], 0.042, vest_m, thick=0.005)
 to_col(VEST, C_CHAR)
 # official: the whole work suit desaturated, then multiplied to hi-vis orange (reads as a city crew coverall)
 for c in OF.children:

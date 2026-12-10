@@ -415,13 +415,13 @@ for i_, o in enumerate(tot):
     on = T0 + i_ * 36; vis(o, 1, False); vis(o, on, True)
     if i_ < len(tot) - 1: vis(o, on + 36, False)
 
-def key_face_strong(rig, f, smile=0.0, brow=0.0, squint=0.0, k=2.3):
+def key_face_strong(rig, f, smile=0.0, brow=0.0, squint=0.0, k=1.6):
     up = Vector((0, 0, 1))
     for s_, sx in (("L", 1), ("R", -1)):
         out = Vector((sx, 0, 0))
         for b_, amt in (("risorius03." + s_, 14), ("oris04." + s_, 8)):
             if b_ in rig.pose.bones:
-                q = nudge_q(rig, b_, up + out * 0.9, amt * k * (1.25 if s_ == "L" else 0.75)); pb = rig.pose.bones[b_]
+                q = nudge_q(rig, b_, up + out * 0.9, amt * k * (1.1 if s_ == "L" else 0.9)); pb = rig.pose.bones[b_]
                 pb.rotation_quaternion = Quaternion().slerp(q, smile); pb.keyframe_insert("rotation_quaternion", frame=f)
 # ================================================================== characters
 def rest_arms(Hm, f, pos, yaw, spread=0.0, fwd=0.0, side=("L", "R")):
