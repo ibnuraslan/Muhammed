@@ -263,6 +263,7 @@ for v in G.data.vertices:
     dx = max(0.0, abs(x) - 5.4); dy = max(0.0, y - 1.0, -5.6 - y)
     d = math.hypot(dx, dy)
     if -10.6 < y < -6.2 and -3 < x < 16: d = 0.0          # the van track stays flat
+    if -1.9 < x < 1.9 and 0.4 < y < 3.7: d = 0.0           # flat under the kennel: the straw floor shows
     w = min(1.0, d / 3.0)
     v.co.z = w * (0.35 * math.sin(x * 0.45 + 1.3) * math.cos(y * 0.37) + 0.25 + 0.12 * math.sin(x * 1.3 + y * 0.9))
 for p in G.data.polygons: p.use_smooth = True

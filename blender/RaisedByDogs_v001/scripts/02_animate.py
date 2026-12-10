@@ -382,8 +382,8 @@ seasons = [(0.0, "winter"), (0.12, "spring"), (0.25, "summer"), (0.38, "autumn")
 SEAS = {"winter": (1.0, 0.0, (0.9, 1.25, 0.5)), "spring": (0.25, 0.7, (0.9, 1.3, 0.45)), "summer": (0.0, 1.0, (0.75, 1.25, 0.35)),
         "autumn": (0.0, 0.85, (1.6, 0.7, 0.15))}
 GRASS = GM.nodes["GRASS"]
-GRASSC = {"winter": ((0.10, 0.42, 0.06), (0.20, 0.55, 0.08)), "spring": ((0.08, 0.33, 0.05), (0.18, 0.45, 0.07)),
-          "summer": ((0.05, 0.25, 0.04), (0.12, 0.36, 0.06)), "autumn": ((0.45, 0.20, 0.05), (0.62, 0.33, 0.08))}
+GRASSC = {"winter": ((0.10, 0.42, 0.06), (0.20, 0.55, 0.08)), "spring": ((0.12, 0.24, 0.08), (0.20, 0.33, 0.10)),
+          "summer": ((0.10, 0.20, 0.07), (0.16, 0.28, 0.09)), "autumn": ((0.30, 0.17, 0.07), (0.42, 0.26, 0.10))}
 def grass(f, sname):
     a_, b_ = GRASSC[sname]
     GRASS.inputs["A"].default_value = (*a_, 1); GRASS.inputs["A"].keyframe_insert("default_value", frame=f)
@@ -699,8 +699,7 @@ for nm, xy in (("Plate", (RX, 0.20)), ("Milk", (RX + 0.24, 0.10)), ("Glass", (RX
 for i in range(3):
     o = O["Food%d" % i]; o.location.y += 0.20
 CHA = sc["ChairA_BB"]
-O["ChairA"].location.y -= 0.15         # chair tucked in so her elbows bend on the table
-SEAT = Vector(((CHA[0] + CHA[1]) / 2, (CHA[2] + CHA[3]) / 2 - 0.03 - 0.15, 0.50))
+SEAT = Vector(((CHA[0] + CHA[1]) / 2, (CHA[2] + CHA[3]) / 2 - 0.02, 0.50))   # hips on the seat centre, back near the chair back, 12 cm clear of the table edge
 def sit(f, lean=0.0, head_pitch=4.0, head_yaw=0.0, head_roll=0.0, sniff=0.0):
     HG.key_root(f, LOC(Vector((SEAT.x, SEAT.y, 0)), f) + Vector((0, 0, SEAT.z + 0.07)), yaw=0.0, flex=-2 + lean * 0.4)
     key_spine(GC, f, flex=lean, twist=0)
@@ -715,7 +714,7 @@ def sit(f, lean=0.0, head_pitch=4.0, head_yaw=0.0, head_roll=0.0, sniff=0.0):
         GC.key_world("IK_foot." + s, f, M)
         key_pole(GC, s, f, LOC(Vector((kn.x, kn.y - 0.6, 0.5))), kind="knee")
         sh = Wh(GIRL, "upperarm01." + s)
-        Hp = Vector((SEAT.x + sg * (0.19 - lean * 0.002), 0.35 - lean * 0.003, TT))
+        Hp = Vector((SEAT.x + sg * (0.19 - lean * 0.002), 0.38 - lean * 0.003, TT))
         surface_hand(GC, s, f, Hp, Vector((-sg * 0.35, -1, 0)).normalized(), pose="relaxed", skin=0.012, normal=(0, 0, -1))
         key_pole(GC, s, f, LOC(sh + Vector((sg * 0.35, 0.2, -0.3))), kind="elbow")
 F8 = T2
