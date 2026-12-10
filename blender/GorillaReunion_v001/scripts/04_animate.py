@@ -359,8 +359,9 @@ for f in (2885, 2930):
     sc.frame_set(f); pw_ = OB["Old"].pose.bones["wrist.L"]; ho = OB["Old"].matrix_world
     mh = (ho @ pw_.head) * 0.4 + (ho @ pw_.tail) * 0.6          # middle of his hand
     SB.limb("hand.L", f, mh + V((0.0, 0.05, 0.085)), 0.0, dirw=V((0.05, -0.45, -1.0)))     # starts above his hand; 04c closes the gap
-for f in (2885, 2930):
-    hold(HO, f, STOP + V((0, 0, 0.94)), 0.0 if f == 2885 else 30.0, spine=2, head=(0, -30 if f == 2885 else -60))
+for f in (2885, 2930):      # he stands still while it holds his hand (looking back over his shoulder), then turns back
+    hold(HO, f, STOP + V((0, 0, 0.94)), 0.0, spine=2, head=(0, -30 if f == 2885 else -55))
+hold(HO, 2952, STOP + V((0, 0, 0.94)), 30.0, spine=2, head=(0, -60))
 gpose(SB, 2885, {**NEUT, "head": [("X", 14)]})
 # he turns back and they embrace again
 H2 = STOP + V((0.0, 0.50, 0))
