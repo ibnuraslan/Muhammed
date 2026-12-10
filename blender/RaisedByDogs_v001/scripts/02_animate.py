@@ -341,7 +341,7 @@ F_OUT0 = WF(31) + 6; F_OUT1 = WF(33) + 24
 quad_pose(F_OUT0, Vector((0.62, 1.60, 0)), 0.0, hip_h=0.34, pitch=76, head_pitch=-45)
 dog_hold(DB, "Sit", ACT["Sit"].frame_range[1], WF(28) + 40, F_OUT0 + 20)
 for d in (DF, DW, DBr): dog_vis(d, F_OUT1, True)
-p_b3 = [(F_OUT0 + 2, (0.66, 1.55)), (F_OUT1, (0.72, -0.60)), (WF(38), (1.9, -2.0)), (WF(40), (1.0, -4.0)), (WF(40) + 36, (-1.4, -3.7)),
+p_b3 = [(F_OUT0 + 2, (0.66, 1.55)), (F_OUT1, (0.72, -0.60)), (WF(38), (1.9, -2.0)), (WF(40), (1.0, -4.0)), (WF(40) + 36, (-1.9, -3.4)),
         (WF(41) - 6, (-1.2, -2.4))]
 g3x = pchip([(f, p[0]) for f, p in p_b3]); g3y = pchip([(f, p[1]) for f, p in p_b3])
 path_b3 = lambda f: Vector((g3x(f), g3y(f), 0))
@@ -655,7 +655,7 @@ for i, (n, d) in enumerate(DOGS.items()):
 quad_pose(F_LAND, G5, Y5, head_pitch=-55, head_yaw=60)
 quad_pose(F_LAND + 40, G5, Y5, head_pitch=-55, head_yaw=40)
 F_KN = WF(93) - 10
-R1K = G5 + (r1b - G5).normalized() * 1.55
+R1K = G5 + (Matrix.Rotation(math.radians(38), 3, 'Z') @ (r1b - G5).normalized()) * 1.55   # off the bowl line, so she never crawls through the bowl
 kyaw = yaw_to(R1K, G5)
 def kneel(H, ctrl, f, pos, yaw, amt):
     """one knee down (right), left foot planted forward"""
@@ -714,9 +714,9 @@ def sit(f, lean=0.0, head_pitch=4.0, head_yaw=0.0, head_roll=0.0, sniff=0.0):
         GC.key_world("IK_foot." + s, f, M)
         key_pole(GC, s, f, LOC(Vector((kn.x, kn.y - 0.6, 0.5))), kind="knee")
         sh = Wh(GIRL, "upperarm01." + s)
-        Hp = Vector((SEAT.x + sg * (0.19 - lean * 0.002), 0.38 - lean * 0.003, TT))
-        surface_hand(GC, s, f, Hp, Vector((-sg * 0.35, -1, 0)).normalized(), pose="relaxed", skin=0.012, normal=(0, 0, -1))
-        key_pole(GC, s, f, LOC(sh + Vector((sg * 0.35, 0.2, -0.3))), kind="elbow")
+        Hp = Vector((SEAT.x + sg * (0.16 - lean * 0.002), 0.43 - lean * 0.002, TT + 0.006))
+        surface_hand(GC, s, f, Hp, Vector((-sg * 0.35, -1, 0)).normalized(), pose="flat_palm", skin=0.033, normal=(0, 0, -1))
+        key_pole(GC, s, f, LOC(sh + Vector((sg * 0.25, 0.45, -0.35))), kind="elbow")
 F8 = T2
 sit(F8, 0, 4); sit(WF(101), 0, 2, head_yaw=-15); sit(WF(103), 0, 4, head_yaw=-25); sit(WF(105) - 6, 0, 4, head_yaw=0)
 face(F8, smile=0.25, brow=0.2); face(WF(103), smile=0.15, brow=0.1)

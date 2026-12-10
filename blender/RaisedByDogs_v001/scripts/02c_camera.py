@@ -78,7 +78,7 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (WF(82) + 6, (-1.9, -4.6, 0.95), PT((-0.5, -2.6, 0.30)), 24),
     (WF(83), (-1.65, -4.05, 0.45), MIX(PT((-0.5, -2.7, 0.3)), DOGHEAD(DOGS["DogBlack"]), 0.5), 24),
     (WF(84), (-1.55, -3.75, 0.55), MIX(HEAD(0.0), DOGHEAD(DOGS["DogBlack"]), 0.4), 24),
-    (WF(85) + 4, (0.4, -3.9, 2.3), PT((0.2, -3.0, 0.4)), 22),
+    (WF(85) + 4, (-0.6, -2.0, 2.4), PT((0.6, -4.0, 0.9)), 22),
     # B7: the throw, the arc, the pack runs; back to the girl and the offered hand
     (WF(87), (2.25, -3.35, 1.45), MIX(HEAD(-0.30, rig=R2), OBJ(MEAT), 0.4), 30),
     (F_REL, (2.35, -3.0, 1.5), MIX(OBJ(MEAT), HEAD(-0.15, rig=R2), 0.5), 26),
@@ -89,10 +89,10 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (T2 - 1, (1.30, -2.95, 0.62), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.45), 28),
     # B8: the room: pull back to reveal, then a slow push-in on her face
     (T2, (RX + 0.05, -0.30, 1.10), HEAD(0.0), 32),
-    (WF(103), (RX + 0.18, -1.30, 1.15), HEAD(-0.1), 40),
-    (WF(106), (RX - 0.05, -1.05, 1.06), HEAD(0.0), 46),
-    (WF(110), (RX + 0.22, -0.78, 0.94), HEAD(0.0), 46),
-    (END, (RX + 0.04, -0.60, 1.03), HEAD(0.0), 50),
+    (WF(103), (RX + 0.15, -0.60, 1.14), HEAD(-0.1), 40),
+    (WF(106), (RX - 0.05, -0.42, 1.06), HEAD(0.0), 44),
+    (WF(110), (RX + 0.22, -0.40, 0.98), HEAD(0.0), 44),
+    (END, (RX + 0.04, -0.30, 1.03), HEAD(0.0), 50),
 ]
 KEYS.sort(key=lambda k: k[0])
 CUTS = [T1, T2]          # hidden jumps (inside the flashes)
