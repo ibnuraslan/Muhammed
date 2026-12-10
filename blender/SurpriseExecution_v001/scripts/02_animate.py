@@ -84,12 +84,14 @@ for f, fl in ((1, 12), (40, 10), (150, 8), (210, 16), (330, 12), (400, 18), (470
 # gavel: origin = grip point; local -Y = toward the head; local X = head axis. Rest: head on the block, handle toward +Y
 GAVEL = O["Gavel"]; BLOCK = O["SoundBlock"]
 DESK_Z = 1.225
-G_REST = Vector((X0 - 0.42, 1.10 + 0.20, DESK_Z + 0.035 + 0.066))
-R_BASE = Matrix.Rotation(math.radians(12), 4, 'Z') @ Matrix.Rotation(math.radians(-90), 4, 'Y')
+G_YAW = 55.0                                                    # handle turned toward his right hand: the gavel reads as a T from the front
+G_HEAD = Vector((X0 - 0.36, 1.25, DESK_Z + 0.035 + 0.066))
+G_REST = G_HEAD + Matrix.Rotation(math.radians(G_YAW), 3, 'Z') @ Vector((0, 0.20, 0))
+R_BASE = Matrix.Rotation(math.radians(-90), 4, 'Y')
 def gavel_M(lift, ang):
     """lift: grip height above rest (m); ang: head raised about the grip (deg)"""
     p = G_REST + Vector((0.0, 0.0, lift))
-    return Matrix.Translation(p) @ Matrix.Rotation(math.radians(-ang), 4, 'X') @ R_BASE
+    return Matrix.Translation(p) @ Matrix.Rotation(math.radians(G_YAW), 4, 'Z') @ Matrix.Rotation(math.radians(-ang), 4, 'X') @ R_BASE
 GKEYS = [(-10, 0.07, 36), (-6, 0.05, 26), (-2, 0.012, 4), (-1, 0.0, 0), (3, 0.008, 6), (7, 0.0, 0), (60, 0.0, 0),
          (180, 0.0, 0), (200, 0.05, 20), (215, 0.0, 0), (230, 0.0, 0), (609, 0.0, 0)]
 # grip relation: gavel handle across the palm (wrap), head on the index side
@@ -200,16 +202,12 @@ for f in (RECL1, 2640, 2719, 2800, 2840):
     p_recline(f)
 def hands_relaxed_recline(f):
     fs(f)
-    sp = Wh(PRIS, "spine02"); hd = Wh(PRIS, "head")
-    fwd = eyes_mid(PRIS) - hd; fwd.z = 0; fwd.normalize()
-    P = sp + fwd * 0.135 + Vector((0.03, 0, 0.02))
-    apply_pose(PRIS, "L", "relaxed", f)
-    place_hand(PRIS, "L", f, P, -fwd, Vector((-1, 0, -0.2)).normalized(), skin=0.014)
-    key_pole(PC, "L", f, sp + Vector((0.45, 0.2, -0.2)))
-    k = Wh(PRIS, "lowerleg01.R"); th = Wh(PRIS, "upperleg01.R").lerp(k, 0.6) + Vector((0, 0, 0.075))
-    apply_pose(PRIS, "R", "relaxed", f)
-    place_hand(PRIS, "R", f, th, Vector((0, 0, -1)), Vector((0.0, -1, -0.2)).normalized(), skin=0.012)
-    key_pole(PC, "R", f, th + Vector((-0.45, 0.35, 0.15)))
+    for s in "LR":                                     # both hands resting on his thighs, elbows out to the sides
+        sg = 1 if s == "L" else -1
+        k = Wh(PRIS, "lowerleg01." + s); th = Wh(PRIS, "upperleg01." + s).lerp(k, 0.62) + Vector((0, 0, 0.075))
+        apply_pose(PRIS, s, "relaxed", f)
+        place_hand(PRIS, s, f, th, Vector((0, 0, -1)), Vector((0.0, -1, -0.15)).normalized(), skin=0.012)
+        key_pole(PC, s, f, th + Vector((0.45 * sg, -0.05, 0.25)))
 def hands_behind_head(f):
     fs(f)
     hd = Wh(PRIS, "head"); up = (Wt(PRIS, "head") - hd).normalized()
@@ -286,9 +284,7 @@ for H, C_, rig, pts, stop_yaw, start in ((HA, AC, GA, A_PTS, A_STOP_YAW, GA0), (
 RISE0, RISE1 = wf("took") + 8, wf("away") + 6
 P_STAND = Vector((-0.35, 0.92, 0.0))
 p_seated(RISE0, flex=-2)
-for f in (RISE0, RISE0 + 14):
-    fs(f)
-    for s in "LR": hang_hand(PC, s, f, swing=0.10, out=0.04, bend=0.35)
+hands_on_knees(RISE0)                                  # hands stay on his knees until he is up (never at the crotch)
 HP.key_root(RISE0 + 14, P_SEAT + Vector((0, -0.12, 0.10)), yaw=0, flex=22)
 key_spine(PC, RISE0 + 14, flex=20)
 stand(HP, PC, RISE1, P_STAND, 0, flex=-2)
@@ -320,13 +316,10 @@ for which in "AB":
     ctrl = AC if which == "A" else BC; rig = GA if which == "A" else GB
     g_side = "R" if which == "A" else "L"; o_side = "L" if which == "A" else "R"
     fs(GRIP0 - 10); hang_hand(ctrl, g_side, GRIP0 - 10, bend=0.2)
-    for f in range(GRIP0, (3398 if which == "B" else 3154), 4):   # 3150 = LEAD0 (defined below)
+    for f in range(GRIP0, 3138, 4):
         guard_grip(f, which)
-    if which == "A":
-        for f in range(3166, 3420, 16):
-            fs(f); hang_hand(ctrl, g_side, f, swing=0.05 * math.sin(f / 7.0), bend=0.15)
-    for f in range(ARR, 3420, 20):
-        fs(f); hang_hand(ctrl, o_side, f, bend=0.15)
+    for f in range(ARR, 3150, 16):
+        fs(f); hang_hand(ctrl, o_side, f, swing=0.05 * math.sin(f / 7.0 + 1.5), bend=0.15)
 # guards' bodies during the rise: a small pull back + lean; stand planted
 for H, C_, rig, stop, yw in ((HA, AC, GA, GA_STOP, A_STOP_YAW), (HB, BC, GB, GB_STOP, B_STOP_YAW)):
     for f, fl in ((ARR + 1, 6), (RISE0, 12), (RISE0 + 14, 18), (RISE1, 4), (3140, 4)):
@@ -359,6 +352,9 @@ for H, C_, off, yw0 in ((HA, AC, Vector((0.10, -0.62, 0)), A_STOP_YAW), (HB, BC,
         while t - yw0 < -180: t += 360
         return yw0 + (t - yw0) * u
     H.walk(gp, gy, LEAD0, LEAD1, stride=0.62, lean=4.0)
+    for s in "LR":                                     # hands keyed AFTER the walk so they follow the body (no stretched arms)
+        for f in range(LEAD0, 3420, 12):
+            fs(f); hang_hand(C_, s, f, swing=0.06 * math.sin(f / 6.0) * (1 if s == "L" else -1), bend=0.15)
 # out of the room once off camera (3400): parked in the corridor
 for H, C_, rig, p in ((HP, PC, PRIS, Vector((3.6, -0.9, 0))), (HA, AC, GA, Vector((3.7, 0.3, 0))), (HB, BC, GB, Vector((3.0, 0.4, 0)))):
     stand(H, C_, 3400, p, 90)
