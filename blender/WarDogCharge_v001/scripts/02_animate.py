@@ -339,7 +339,9 @@ face("Gunner", 1100, jaw=0.5, brow=1.0)
 body("Loader", 1, LOADER0, 180, z=0.60, flex=24, head=(-10, -15), feet="kneel")
 body("Loader", 745, LOADER0, 180, z=0.60, flex=10, head=(6, 30), feet="kneel")
 L_STAND = nest(-1.42, 0.98)
-body("Loader", 790, LOADER0.lerp(L_STAND, 0.6), yaw_to(L_STAND, BITE_AT), z=0.76, flex=10, head=(-8, 0), feet="crouch")
+L_HIDE = nest(-1.70, -0.30)
+body("Loader", 790, L_HIDE, yaw_to(L_HIDE, BITE_AT), z=0.76, flex=10, head=(-8, 0), feet="crouch")
+body("Loader", 990, L_HIDE, yaw_to(L_HIDE, BITE_AT), z=0.78, flex=8, head=(-8, 10), feet="crouch")
 body("Loader", 1040, L_STAND, yaw_to(L_STAND, GUARD6), z=None, flex=-6, head=(-6, 0), feet="stand")
 body("Loader", 2143, L_STAND, yaw_to(L_STAND, GUARD6), z=None, flex=-4, head=(4, 0), feet="stand")
 for s_ in "LR":
@@ -442,7 +444,7 @@ def hand_spec(nm, f, s_, kind, kw):
     elif kind == "pt":
         palm_key(nm, f, s_, pt, kw["n"], kw["d"], kw.get("pole", pole_dn), kw.get("pose", "relaxed"))
     elif kind == "trail":          # the grabbed arm pulled back and out at his side
-        palm_key(nm, f, s_, hip + OUTW * 0.55 - F_ * 0.22 - UP * 0.18, -OUTW, (-F_ * 0.7 - UP * 0.3).normalized(), sh + OUTW * 0.4 + UP * 0.1, "relaxed")
+        palm_key(nm, f, s_, hip + OUTW * 0.65 - F_ * 0.22 - UP * 0.18, -OUTW, (-F_ * 0.7 - UP * 0.3).normalized(), sh + OUTW * 0.4 + UP * 0.1, "relaxed")
     elif kind == "led":            # walked back by the sleeve: the right arm held out to the side, at the dog's mouth height
         palm_key(nm, f, s_, hip + OUTW * 0.48 + F_ * 0.10 - UP * 0.22, -UP, (OUTW + F_ * 0.3).normalized(), sh + OUTW * 0.3 - F_ * 0.4 + UP * 0.1, "relaxed")
     elif kind == "overhead":       # lying runner: the grabbed arm stretched above his head toward the dog
@@ -471,8 +473,8 @@ def run_arm(nm, f, s_, sw):
     palm_key(nm, f, s_, sh - UP * 0.42 + F_ * (0.12 + 0.30 * sw) + R_ * sx * 0.12, -R_ * sx, (F_ * 0.8 + UP * 0.2).normalized(),
              sh + R_ * sx * 0.3 - F_ * 0.5, "relaxed", 0.6)
 
-KNEEL_YAW = Y_N + 200                          # he turns back toward the dog and kneels
-key_body("Runner", DRAG_F1 + 25, dict(pos=DRAG_END, yaw=KNEEL_YAW, z=0.62, flex=10, twist=0, side=0, head=(-6, 0), feet="kneel", fspec=None))
+KNEEL_YAW = Y_N                                # he drops to his knees where he stands, hands up
+key_body("Runner", DRAG_F1 + 40, dict(pos=DRAG_END, yaw=KNEEL_YAW, z=0.62, flex=10, twist=0, side=0, head=(-6, 0), feet="kneel", fspec=None))
 key_body("Runner", 2143, dict(pos=DRAG_END, yaw=KNEEL_YAW, z=0.62, flex=8, twist=0, side=0, head=(-4, 0), feet="kneel", fspec=None))
 HANDS["Runner"] += [(GRAB_F - 10, "R", "trail", {}), (GRAB_F + 10, "R", "trail", {}), (DRAG_F0, "R", "led", {}), (DRAG_F1, "R", "led", {}),
                     (DRAG_F1 + 30, "R", "up", {}), (2143, "R", "up", {}),
@@ -531,7 +533,7 @@ for f in range(TP + 6, 2456, 6):
 
 # ================================================================== late people: the unit arrives (B11), the ceremony (B12)
 ARR = {"Handler": GUARD11 + SIDE * 0.7 + DRAG_DIR * 0.1, "Ally1": GUARD11 - DRAG_DIR * 1.6 + SIDE * 2.0, "Ally2": GUARD11 + SIDE * 2.4 + DRAG_DIR * 1.2}
-FROM = {k_: v + V((0, 14.0, 0)) for k_, v in ARR.items()}
+FROM = {k_: v + SIDE * 12.0 + DRAG_DIR * 2.0 for k_, v in ARR.items()}   # they come in on the far side, never past the camera
 for nm, f_tp, f_arr in (("Handler", 1700, 2040), ("Ally1", 1700, 2060), ("Ally2", 1700, 2075)):
     rig, ct, hu = PPL[nm]
     # teleport (off camera) from the parapet to 14 m behind the arrival spot, then run in
@@ -680,6 +682,25 @@ for k in FEET:
         c.influence = 0.0; c.keyframe_insert("influence", frame=seg[-1] + 1)
     set_interp(c.id_data, 'LINEAR', 'constraints')
 log("PAW IK frames", len(run_frames), "foot heights", {k: round(v, 3) for k, v in HFOOT.items()})
+
+sc.frame_set(1)
+GR_ = PPL["Gunner"][0]
+fa_ = GR_.matrix_world @ GR_.pose.bones["lowerarm01.R"].head; fb_ = GR_.matrix_world @ GR_.pose.bones["lowerarm02.R"].tail
+cen_ = fa_.lerp(fb_, 0.6); dir_ = (fb_ - fa_).normalized()
+bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.058, depth=0.24, location=cen_)
+SLV = bpy.context.active_object; SLV.name = "Gunner.padded_sleeve"
+SLV.rotation_mode = 'QUATERNION'; SLV.rotation_quaternion = dir_.to_track_quat('Z', 'Y')
+bv_ = SLV.modifiers.new("bev", 'BEVEL'); bv_.width = 0.02; bv_.segments = 4
+sd_ = SLV.modifiers.new("sd", 'SUBSURF'); sd_.levels = 1; sd_.render_levels = 2
+ms_ = bpy.data.materials.new("M_PaddedSleeve"); ms_.use_nodes = True
+ms_.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.36, 0.30, 0.20, 1)
+ms_.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.85
+SLV.data.materials.append(ms_); bpy.ops.object.shade_smooth()
+upd(); cs_ = SLV.constraints.new('CHILD_OF'); cs_.target = GR_; cs_.subtarget = "lowerarm02.R"
+cs_.inverse_matrix = (GR_.matrix_world @ GR_.pose.bones["lowerarm02.R"].matrix).inverted()
+for c_ in list(SLV.users_collection): c_.objects.unlink(SLV)
+bpy.data.collections["CHARACTERS"].objects.link(SLV)
+log("SLEEVE at", tuple(round(x, 3) for x in cen_))
 
 # ---- teleport keys at TP-1 / TP: flat handles so nothing overshoots around the jump
 def flat_around(obj, frames):
@@ -875,6 +896,7 @@ for f in range(1, END + 1):
                     LEG=DRIG.matrix_world @ DRIG.pose.bones["front_shin.R_26"].head,
                     GUN=PPL["Gunner"][0].matrix_world @ PPL["Gunner"][0].pose.bones["head"].head)
     CACHE[f]["MID"] = CACHE[f]["HEAD"].lerp(CACHE[f]["GUN"], 0.5)
+    CACHE[f]["DR"] = (CACHE[f]["DOG"] + UP * 0.45).lerp(CACHE[f]["RUNP"] + UP * 0.25, 0.5)
     CACHE[f]["MOUTH"] = dog_mouth_world()
     Fh_ = CACHE[f]["FWD"]; Lh_ = V((-Fh_.y, Fh_.x, 0)); 
     if (NC - CACHE[f]["MOUTH"]).dot(Lh_) < 0: Lh_ = -Lh_
@@ -904,33 +926,34 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (410,  "DOGL", (0.85, 2.1, 0.45), "DOGL", (0.0, 0.0, 0.55), 26),
     (452,  "DOGL", (1.10, 0.9, 1.60), "DOGL", (0.0, 6.0, 0.60), 24),
     (500,  "W", (0.40, -55.0, 0.95), "W", (0.10, -63.0, 0.70), 24),
-    (528,  "W", (0.55, -58.9, 0.68), "W", (-0.5, -61.3, 1.05), 22),       # the crew's faces through the slot
-    (541,  "W", (0.62, -60.5, 0.74), "W", (-0.4, -61.8, 1.00), 22),      # through: still at slot height, past the wall
+    (528,  "W", (0.45, -58.9, 0.60), "W", (-0.5, -61.3, 0.85), 22),       # the crew's faces through the slot (under the lintel)
+    (541,  "W", (0.70, -60.5, 0.66), "W", (1.6, -62.6, 0.80), 22),       # through: still at slot height, past the wall, clear of the crew
     (566,  "W", (1.30, -61.7, 2.15), "W", (0.2, -55.0, 0.6), 24),         # up and turn: look back out at the charging dog
     (610,  "W", (1.45, -62.3, 2.00), "DOG", (0.0, 0.0, 0.5), 55),         # telephoto: the dog charging straight at us
     (650,  "W", (3.30, -61.4, 1.95), "DOG", (0.0, 0.0, 0.5), 40),         # out over the east wall for the leap profile
     (700,  "W", (4.20, -61.3, 1.00), "HEAD", (0.0, 0.0, 0.0), 24),
     (735,  "W", (4.00, -61.6, 1.15), "HEAD", (0.0, 0.0, 0.0), 24),
     (768,  "W", (2.70, -61.8, 1.95), "HEAD", (0.0, 0.0, 0.0), 24),
+    (790,  "BITEC", (0.0, 0.0, 0.05), "MOUTH", (0.0, 0.0, 0.08), 28),
     (812,  "BITEC", (0.0, 0.0, 0.05), "MOUTH", (0.0, 0.0, 0.08), 28),     # side-on: the jaws on his forearm, his face above
     (900,  "BITEC", (0.0, 0.0, 0.10), "MOUTH", (0.0, 0.0, 0.12), 30),
     (975,  "BITEC", (0.0, 0.0, 0.15), "MOUTH", (0.0, 0.0, 0.14), 30),
-    (1040, "W", (1.45, -62.75, 0.70), "W", (-0.45, -61.05, 0.95), 22),
-    (1150, "W", (1.60, -62.20, 0.85), "W", (-0.65, -60.95, 1.10), 22),
+    (1040, "W", (1.90, -63.30, 0.95), "W", (-0.45, -61.05, 0.95), 22),
+    (1150, "W", (2.00, -62.60, 1.05), "W", (-0.65, -60.95, 1.10), 22),
     (1230, "W", (1.60, -63.20, 1.60), "RUN", (0.0, 0.0, -0.2), 22),
     (1290, "RUN", (1.4, -2.6, 0.15), "RUN", (0.0, 0.0, -0.15), 24),       # ahead of the runner: his face, the dog behind
     (1360, "RUN", (1.3, -2.0, 0.05), "RUN", (0.0, 1.5, -0.35), 24),
-    (1430, "RUN", (1.0, -1.3, 0.00), "RUN", (0.0, 1.2, -0.45), 26),
+    (1440, "RUN", W_(CS * 2.4 + UP * 0.05), "RUN", (0.0, 0.0, -0.45), 26),     # side-on: the dog alongside him before the grab
     (1475, "W", W_(RUN_END_V + CS * 2.4 + fwd(RY) * 0.6 + UP * 0.75), "W", W_(RUN_END_V + UP * 0.6), 24),
-    (1510, "W", W_(P0 + fwd(RY) * 2.4 + CS * 1.2 + UP * 0.7), "MOUTH", (0.0, 0.0, 0.25), 26),
+    (1510, "W", W_(P0 + fwd(RY) * 3.2 + CS * 2.0 + UP * 0.9), "MOUTH", (0.0, 0.0, 0.25), 26),
     (1560, "RUNP", W_(right_of(Y_N) * 2.7 + DRAG_DIR * 0.9 + UP * 0.15), "MOUTH", W_(UP * 0.25 - right_of(Y_N) * 0.1), 26),
     (1640, "RUNP", W_(right_of(Y_N) * 2.6 + DRAG_DIR * 1.3 + UP * 0.10), "MOUTH", W_(UP * 0.25 - right_of(Y_N) * 0.1), 26),
-    (1700, "RUNP", W_(right_of(Y_N) * 2.5 + DRAG_DIR * 1.8 + UP * 0.20), "DOG", W_(UP * 0.45), 26),
-    (1745, "DOGL", (-1.6, 1.3, 0.50), "LEG", (0.0, 0.0, 0.05), 30),
-    (1800, "DOGL", (-1.05, 1.05, 0.60), "HEAD", (0.0, 0.0, -0.05), 32),
-    (1880, "DOGL", (-1.0, 1.0, 0.25), "HEAD", (0.0, 0.0, -0.15), 24),
-    (1980, "DOGL", (0.6, 1.5, 0.20), "HEAD", (0.0, 0.0, -0.10), 24),
-    (2060, "DOGL", (1.3, 0.5, 0.45), "HEAD", (0.0, 0.0, -0.05), 26),
+    (1700, "RUNP", W_(right_of(Y_N) * 2.8 + DRAG_DIR * 1.4 + UP * 0.25), "DR", (0.0, 0.0, 0.0), 26),
+    (1745, "RUNP", W_(right_of(Y_N) * 3.0 + DRAG_DIR * 1.2 + UP * 0.35), "DR", (0.0, 0.0, 0.0), 26),
+    (1800, "RUNP", W_(right_of(Y_N) * 2.8 + DRAG_DIR * 1.7 + UP * 0.40), "DR", (0.0, 0.0, 0.0), 26),
+    (1880, "DOGL", (1.7, 0.9, 0.30), "HEAD", (0.0, 0.0, -0.15), 24),
+    (1980, "DOGL", (1.9, 0.3, 0.25), "HEAD", (0.0, 0.0, -0.10), 24),
+    (2060, "DOGL", (1.4, 0.5, 0.45), "HEAD", (0.0, 0.0, -0.05), 26),
     (2115, "EYEL", (0.34, 0.20, 0.04), "EYE", (0.0, 0.0, 0.0), 40),
     (2143, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
     (2144, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
