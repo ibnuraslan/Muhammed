@@ -61,7 +61,7 @@ for o in XR_OBJS + [o for o in O if o.name.startswith("SP_ScrewHead_")]:
             vis(o, f, show); prev = show
 
 # the bones and discs read as an x-ray: a faint cool self-glow (they sit inside a lit room now, not on the island)
-for mn, col, st in (("M_Bone", (0.80, 0.90, 1.0), 0.35), ("M_Annulus", (0.70, 0.85, 1.0), 0.30), ("M_Nucleus", (0.95, 0.85, 0.45), 0.25)):
+for mn, col, st in (("M_Bone", (0.85, 0.93, 1.0), 0.9), ("M_Annulus", (0.70, 0.85, 1.0), 0.6), ("M_Nucleus", (0.95, 0.85, 0.45), 0.5), ("M_PEEK", (0.0, 0.85, 0.75), 0.8), ("M_Titanium", (0.85, 0.92, 1.0), 0.5)):
     if mn in bpy.data.materials:
         pb_ = [n for n in bpy.data.materials[mn].node_tree.nodes if n.type == 'BSDF_PRINCIPLED']
         for p_ in pb_:
@@ -84,8 +84,8 @@ def xray_material(m, r0=0.13, r1=0.24):
     vv = nt.nodes.new("ShaderNodeValue"); vv.name = "XRAY_ON"; vv.outputs[0].default_value = 0.0
     mu = nt.nodes.new("ShaderNodeMath"); mu.operation = 'MULTIPLY'; nt.links.new(mr.outputs["Result"], mu.inputs[0]); nt.links.new(vv.outputs[0], mu.inputs[1])
     lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.35
-    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
-    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.35, 0.75, 1.0, 1); em.inputs["Strength"].default_value = 2.2
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs["Color"].default_value = (0.55, 0.66, 0.82, 1)   # each layer darkens what is behind it: the bones pop
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.35, 0.75, 1.0, 1); em.inputs["Strength"].default_value = 1.2
     rim = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(lw.outputs["Facing"], rim.inputs["Fac"])
     nt.links.new(tr.outputs[0], rim.inputs[1]); nt.links.new(em.outputs[0], rim.inputs[2])
     fin = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(mu.outputs[0], fin.inputs["Fac"])

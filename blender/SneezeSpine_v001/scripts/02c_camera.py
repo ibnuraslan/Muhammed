@@ -98,7 +98,7 @@ SEGS = [
     (X5 + 280,   lambda: XVF(X5 + 280, 0.64, -0.32, 0.02), lambda: HPW(X5 + 280), 64),
     (X5 + 310,   lambda: XVF(X5 + 310, 0.58, -0.30, 0.00), lambda: HPW(X5 + 310), 72),
     (X5 + 320,   lambda: face(X5 + 320) + P(0.05, -0.45, 0.20), lambda: face(X5 + 320), 34),
-    (X6,         lambda: face(X6) + P(0.02, -0.30, 0.12), lambda: face(X6), 38),
+    (X6,         lambda: face(X6 - 1) + P(0.02, -0.30, 0.12), lambda: face(X6 - 1), 38),   # she is in the park from X6
   ],
   [  # G: the park: low dolly in front of her walk, rising; side track; the freeze; push in to the panicked face
     (X6 + 1,     lambda: wpath(X6 + 1) + P(0.15, -1.70, 0.85), lambda: face(X6 + 1) + P(0, 0, -0.18), 30),
