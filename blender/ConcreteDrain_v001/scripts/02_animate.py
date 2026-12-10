@@ -364,12 +364,12 @@ FM0 = B[6][0] + 330                              # hero mosquito lands on the st
 def flood_z(f):
     sc.frame_set(f); return FL.location.z + 0.002
 MQ.rotation_euler = (0, 0, R_(30))
-for f, p in ((FM0 - 40, MQ_SPOT + Vector((0.45, 0.2, 0.32))), (FM0 - 10, MQ_SPOT + Vector((0.05, 0.02, 0.04))), (FM0, MQ_SPOT),
+for f, p in ((FM0 - 70, MQ_SPOT + Vector((0.14, 0.05, 0.2))), (FM0 - 40, MQ_SPOT + Vector((0.08, -0.03, 0.14))), (FM0 - 10, MQ_SPOT + Vector((0.05, 0.02, 0.04))), (FM0, MQ_SPOT),
              (FM0 + 70, MQ_SPOT), (FM0 + 95, MQ_SPOT + Vector((0.45, 0.35, 0.5)))):
     kl(MQ, f, (p.x, p.y, p.z + (flood_z(f) if p.z < 0.05 else flood_z(FM0))))
-vis(MQ, 1, False); vis(MQ, FM0 - 40, True); vis(MQ, FM0 + 96, False)
+vis(MQ, 1, False); vis(MQ, FM0 - 70, True); vis(MQ, FM0 + 96, False)
 # the hovering buzz: a tiny fast jitter while airborne
-for f in range(FM0 - 40, FM0 - 8, 2):
+for f in range(FM0 - 70, FM0 - 8, 2):
     MQ.rotation_euler = (R_(random.uniform(-6, 6)), R_(random.uniform(-6, 6)), R_(30 + random.uniform(-8, 8))); MQ.keyframe_insert("rotation_euler", frame=f)
 # the swarm: particles off the water surface, brownian, rising toward the neighbour
 SE = emitter("SwarmEmitter", (1.3, 1.3, 1), (-7.6, 4.25, 0.9))
@@ -545,7 +545,7 @@ for c in O["Official"].children: vis(c, 1, False); vis(c, B[5][0] + 170, True)
 vis(NT, 1, False); vis(NT, B[5][0], True)
 vis(SIGN, 1, False); vis(SIGN, B[5][0] + 170, True)
 for c in SIGN.children:
-    if not c.name.startswith("SignTotal"): vis(c, 1, False); vis(c, B[5][0] + 170, True)
+    if not c.name.startswith(("SignTotal", "SignLine")): vis(c, 1, False); vis(c, B[5][0] + 170, True)
 
 # ---- Neighbour, beat 6: wades knee-deep, then swats at the swarm
 NB0 = Vector((-12.4, 4.7, -0.15)); NB1 = Vector((-8.0, 4.35, -0.15))
@@ -590,7 +590,7 @@ ck(520, (-1.2, -2.6, 0.65), (0.0, 4.0, 0.2), 26, 5.6)
 ck(585, (0.3, 2.5, 0.55), (1.7, 11.9, 0.0), 30, 5.6)
 ck(660, (1.45, 10.55, 0.80), (1.75, 11.9, -0.15), 32, 2.4, (1.75, 11.85, -0.05))
 ck(735, (2.25, 10.95, 0.55), (1.75, 11.95, -0.2), 32, 2.4, (1.75, 11.95, -0.1))
-hp = head_at('Ruth', 810); ck(755, (2.1, 10.6, 0.8), (0.9, 11.2, 0.6), 34, 4.0, (0.4, 10.9, 0.9))
+hp = head_at('Ruth', 810); ck(755, (2.1, 10.6, 0.8), (0.25, 10.95, 0.75), 30, 4.0, (0.1, 10.9, 0.9))
 ck(778, (1.9, 10.2, 1.15), (0.2, 10.85, 1.25), 40, 4.0, (0.1, 10.8, 1.3))
 ck(810, hp + Vector((1.2, -1.0, -0.08)), hp, 50, 2.8, hp + Vector((0, -0.08, 0.02)))
 hp = head_at('Ruth', 944); ck(944, hp + Vector((0.42, -0.95, 0.0)), hp, 70, 2.8, hp + Vector((0, -0.08, 0.02)))
