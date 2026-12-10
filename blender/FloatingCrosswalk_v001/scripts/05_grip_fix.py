@@ -6,7 +6,8 @@ body_prop_cross on the v1 package found the painters' fingers and palms crossing
 wrap_grip closes the fist tighter than the pole and pole_through_palms ran the pole axis through flesh.
 1. Open the painters' finger curl (each finger quaternion slerped 40 % back toward rest).
 2. Thin the pole to 1.3 cm radius (2.6 cm, a real extension pole).
-3. Every frame where a hand holds the pole, re-aim it: tilt about the sleeve centre and slide it level
+3. Every frame where a hand holds the pole, re-aim it clear of the whole body and work suit (the v1 pole also ran
+   through the right forearm, upper arm and suit): tilt about the sleeve centre and slide it level
    (sleeve height unchanged, so it still rolls on the road) to the nearest line that clears both hands.
    The search is coarse-to-fine over 4 small parameters, then smoothed in time and re-checked.
 """
@@ -70,7 +71,7 @@ for rn in ("Roller1", "Roller2"):
         me.update(); O[rn]["pole_thinned"] = 1
 
 # hand / forearm vertices of each painter ---------------------------------------------
-HANDY = ("wrist", "finger", "metacarpal", "lowerarm")
+HANDY = ("wrist", "finger", "metacarpal")
 def wear(rig):
     out = []
     bones = {b.name for b in rig.data.bones}
@@ -78,11 +79,11 @@ def wear(rig):
         if c.type != 'MESH' or c.hide_render: continue
         gi = {g.index: g.name for g in c.vertex_groups}
         idx = []; side = []
-        for v in c.data.vertices:
+        for v in c.data.vertices:          # every body / garment vertex is an obstacle; hands also carry their side
             gs = [g for g in v.groups if gi.get(g.group) in bones]
-            if gs:
-                b = gi[max(gs, key=lambda g: g.weight).group]
-                if b.startswith(HANDY): idx.append(v.index); side.append(b.endswith(".L"))
+            b = gi[max(gs, key=lambda g: g.weight).group] if gs else ""
+            idx.append(v.index)
+            side.append("L" if (b.startswith(HANDY) and b.endswith(".L")) else "R" if (b.startswith(HANDY) and b.endswith(".R")) else "N")
         if idx: out.append((c, np.array(idx), np.array(side)))
     return out
 OWN = {"Roller1": "W1", "Roller2": "W2"}
@@ -98,7 +99,14 @@ def hand_pts(rig, dg):
         co = co[idx]
         Mw = np.array(c.matrix_world)
         P.append(co @ Mw[:3, :3].T + Mw[:3, 3]); SL.append(side)
-    return (np.concatenate(P), np.concatenate(SL)) if P else (np.zeros((0, 3)), np.zeros(0, bool))
+    return (np.concatenate(P), np.concatenate(SL)) if P else (np.zeros((0, 3)), np.zeros(0, "<U1"))
+
+def near_pole(PS, M, pad=0.25):
+    """only the points within pad of the pole segment matter for the search"""
+    P, SL = PS; base = np.array(M.translation); d = np.array(M.to_3x3())[:, 1]
+    v = P - base; t = v @ d; r = np.linalg.norm(v - np.outer(t, d), axis=1)
+    k = (t > -pad) & (t < POLE_END + pad) & (r < pad)
+    return P[k], SL[k]
 
 TOUCH = CLEAR + 0.006    # a holding hand's nearest skin must be this close to the axis (no gap)
 def line_cost(PS, base, d, hands=("L", "R")):
@@ -110,7 +118,7 @@ def line_cost(PS, base, d, hands=("L", "R")):
     r = np.linalg.norm(v - np.outer(t, d), axis=1)
     c = int(np.count_nonzero(on & (r < CLEAR)))
     for h in hands:
-        m = on & (SL == (h == "L"))
+        m = on & (SL == h)
         if not m.any() or r[m].min() > TOUCH: c += 1000
     return c
 
@@ -131,12 +139,12 @@ def search(M, P, hands):
     best = (line_cost(P, np.array(M.translation), np.array(M.to_3x3())[:, 1], hands), 0.0, (0, 0, 0, 0))
     if best[0] == 0: return best
     p = np.zeros(4)
-    for step_a, step_t in ((0.016, 0.012), (0.006, 0.005), (0.002, 0.002)):
+    for step_a, step_t in ((0.03, 0.015), (0.012, 0.008), (0.006, 0.005), (0.002, 0.002)):
         grid = [(i, j, k, l) for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2) for k in (-2, -1, 0, 1, 2) for l in (-2, -1, 0, 1, 2)]
         cands = []
         for g in grid:
             q = p + np.array((g[0] * step_a, g[1] * step_a, g[2] * step_t, g[3] * step_t))
-            if abs(q[0]) > 0.06 or abs(q[1]) > 0.06 or abs(q[2]) > 0.045 or abs(q[3]) > 0.045: continue
+            if abs(q[0]) > 0.10 or abs(q[1]) > 0.10 or abs(q[2]) > 0.045 or abs(q[3]) > 0.045: continue
             R1, h1 = candidate(M, q)
             c = line_cost(P, h1, R1[:, 1], hands)
             cands.append((c, float(np.abs(q[:2]).sum() * 0.5 + np.abs(q[2:]).sum()), tuple(q)))
@@ -163,7 +171,7 @@ for f in range(F0, F1 + 1):
         hands = held(rig, M)
         if not hands:
             REC[rn][f] = (M, None, 0, 0); continue
-        P = hand_pts(rig, dg)
+        P = near_pole(hand_pts(rig, dg), M)
         c0 = line_cost(P, np.array(M.translation), np.array(M.to_3x3())[:, 1], hands)
         c, _, q = search(M, P, hands)
         REC[rn][f] = (M, np.array(q), c0, c, P, hands)
