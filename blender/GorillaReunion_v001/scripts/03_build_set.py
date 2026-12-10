@@ -235,7 +235,7 @@ def bare(co):   # face, palms/fingers, soles, chest are near-bare on a gorilla
     return False
 def saddle(co):
     x, y, z = co
-    return max(0.0, min(1.0, (y - 0.02) / 0.1)) * max(0.0, min(1.0, (z - 0.55) / 0.1)) * max(0.0, min(1.0, (1.12 - z) / 0.1))
+    return max(0.0, min(1.0, (y + 0.06) / 0.1)) * max(0.0, min(1.0, (z - 0.5) / 0.1)) * max(0.0, min(1.0, (1.18 - z) / 0.1))
 md = gm.data
 for nm, fn in (("fur_dark", lambda c: 0.0 if bare(c) else 1.0 - 0.85 * saddle(c)), ("fur_silver", lambda c: 0.0 if bare(c) else saddle(c)), ("fur_all", lambda c: 0.0 if bare(c) else 1.0)):
     vg_from(gm, nm, fn)
@@ -245,18 +245,20 @@ def hairmat(name, melanin, redness, rough=0.42, color=None):
     h.parametrization = 'MELANIN'; h.inputs["Melanin"].default_value = melanin; h.inputs["Melanin Redness"].default_value = redness
     h.inputs["Roughness"].default_value = rough; h.inputs["Radial Roughness"].default_value = 0.6; h.inputs["Coat"].default_value = 0.1
     m.node_tree.links.new(h.outputs[0], n["Material Output"].inputs[0]); return m
-M_DARK = hairmat("M_FurDark", 0.86, 0.18); M_SILV = hairmat("M_FurSilver", 0.35, 0.05, rough=0.38); M_BABY = hairmat("M_FurBaby", 0.85, 0.45)
+M_DARK = hairmat("M_FurDark", 0.9, 0.04, rough=0.36); M_SILV = hairmat("M_FurSilver", 0.12, 0.0, rough=0.32); M_BABY = hairmat("M_FurBaby", 0.88, 0.12, rough=0.38)
 for mt in (M_DARK, M_SILV, M_BABY): md.materials.append(mt)
 skin = md.materials[0]
 if skin.use_nodes:
     for nd in skin.node_tree.nodes:
         if nd.type == 'BSDF_PRINCIPLED':
             nd.inputs["Subsurface Weight"].default_value = 0.08; nd.inputs["Subsurface Radius"].default_value = (0.6, 0.25, 0.15)
-            nd.inputs["Subsurface Scale"].default_value = 0.01; nd.inputs["Roughness"].default_value = 0.55
+            nd.inputs["Subsurface Scale"].default_value = 0.01; nd.inputs["Roughness"].default_value = 0.72; nd.inputs["Specular IOR Level"].default_value = 0.3
+            for l_ in list(nd.inputs["Roughness"].links): skin.node_tree.links.remove(l_)
+            nd.inputs["Roughness"].default_value = 0.72
             lk = nd.inputs["Base Color"].links
             if lk:   # gorilla skin is near-black: darken the grey/white texture patches on chest and face
                 mul = skin.node_tree.nodes.new("ShaderNodeMix"); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1.0
-                mul.inputs[7].default_value = (0.32, 0.29, 0.27, 1); skin.node_tree.links.new(lk[0].from_socket, mul.inputs[6])
+                mul.inputs[7].default_value = (0.26, 0.24, 0.23, 1); skin.node_tree.links.new(lk[0].from_socket, mul.inputs[6])
                 skin.node_tree.links.new(mul.outputs[2], nd.inputs["Base Color"])
 def fur_settings(name, count, length, mat_index, children=8, clump=0.35):
     ps = bpy.data.particles.new(name); ps.type = 'HAIR'; ps.count = count; ps.hair_length = length
@@ -268,7 +270,7 @@ def fur_settings(name, count, length, mat_index, children=8, clump=0.35):
     ps.factor_random = 0.0; ps.normal_factor = 1.0; ps.brownian_factor = 0.0
     ps.hair_length = length; ps["fur_len"] = length
     return ps
-PS_DARK = fur_settings("Fur_dark", 22000, 0.05, 1); PS_SILV = fur_settings("Fur_silver", 9000, 0.035, 2, clump=0.2)
+PS_DARK = fur_settings("Fur_dark", 26000, 0.045, 1, clump=0.55); PS_SILV = fur_settings("Fur_silver", 14000, 0.03, 2, clump=0.35)
 PS_BABY = fur_settings("Fur_baby", 22000, 0.05, 3, clump=0.15)
 def add_fur(obj, systems):
     for ps, vg in systems:
@@ -283,6 +285,25 @@ for n in ("Silverback.mesh", "SilverbackOpen.mesh"):
 for n in ("Female.mesh", "Kid.mesh", "Juvenile.mesh"):
     add_fur(bpy.data.objects[n], [(PS_DARK, "fur_all")])
 add_fur(bpy.data.objects["Baby.mesh"], [(PS_BABY, "fur_all")])
+bpy.ops.mesh.primitive_cube_add(size=1, location=(-1.0, 3.0, 4.0)); vb = bpy.context.object; vb.name = "GodRayVolume"; vb.scale = (24, 26, 8)
+vm = bpy.data.materials.new("M_GodRays"); vm.use_nodes = True; vn = vm.node_tree.nodes; vn.remove(vn["Principled BSDF"])
+pv = vn.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.0025; pv.inputs["Anisotropy"].default_value = 0.55
+pv.inputs["Color"].default_value = (1.0, 0.95, 0.85, 1); vm.node_tree.links.new(pv.outputs[0], vn["Material Output"].inputs["Volume"])
+vb.data.materials.append(vm); vb.visible_shadow = False
+for c in vb.users_collection: c.objects.unlink(vb)
+SET.objects.link(vb)
+# dirt clods + dust puffs for the knuckle plants (keyed in 04_animate)
+clm = bpy.data.materials.new("M_Clod"); clm.use_nodes = True; clm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.22, 0.12, 0.06, 1)
+dm = bpy.data.materials.new("M_Dust"); dm.use_nodes = True; dn = dm.node_tree.nodes; dn.remove(dn["Principled BSDF"])
+dv = dn.new("ShaderNodeVolumePrincipled"); dv.inputs["Color"].default_value = (0.55, 0.38, 0.24, 1); dv.inputs["Density"].default_value = 3.0
+dm.node_tree.links.new(dv.outputs[0], dn["Material Output"].inputs["Volume"])
+DUST = coll("DUST", SET)
+for i in range(160):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rnd.uniform(0.008, 0.02)); o = bpy.context.object; o.name = "Clod_%03d" % i
+    o.data.materials.append(clm); [c.objects.unlink(o) for c in o.users_collection]; DUST.objects.link(o)
+for i in range(40):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.12); o = bpy.context.object; o.name = "Puff_%02d" % i
+    o.data.materials.append(dm); [c.objects.unlink(o) for c in o.users_collection]; DUST.objects.link(o)
 # ---------------- leaf-burst debris cards (keyed in 04_animate)
 leafm = bpy.data.materials.new("M_LeafCard"); leafm.use_nodes = True
 bl = leafm.node_tree.nodes["Principled BSDF"]; bl.inputs["Base Color"].default_value = (0.08, 0.32, 0.05, 1); bl.inputs["Roughness"].default_value = 0.5

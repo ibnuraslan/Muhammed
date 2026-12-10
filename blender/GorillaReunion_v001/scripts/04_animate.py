@@ -359,6 +359,41 @@ for o in [x for x in OB if x.name.startswith("ReleaseWall_")]:
     for i, f in enumerate(range(800, 900, 5)):
         a = 0.18 * math.exp(-i * 0.2) * math.sin(i * 1.5) if i > 0 else 0.0
         o.rotation_euler = (r0.x + a, r0.y - a * 0.5, r0.z); o.keyframe_insert("rotation_euler", frame=f)
+# ---- dirt clods + dust puffs at every knuckle plant of the two galloping silverbacks
+clods = sorted([o for o in OB if o.name.startswith("Clod_")], key=lambda o: o.name); puffs = sorted([o for o in OB if o.name.startswith("Puff_")], key=lambda o: o.name)
+def plants(rig, f0, f1):
+    out_ = []; prev = None
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f); z = {s_: (rig.matrix_world @ rig.pose.bones["hand." + s_].head).z for s_ in "LR"}
+        if prev:
+            for s_ in "LR":
+                if prev[s_] > 0.24 and z[s_] <= 0.24: out_.append((f, rig.matrix_world @ rig.pose.bones["hand." + s_].head))
+        prev = z
+    return out_
+ev_ = [(f, p, tw_open) for f, p in plants(OB["SilverbackOpen"], 2, 120)] + [(f, p, tw) for f, p in plants(OB["Silverback"], 1305, 1890)]
+print("DUST plants", len(ev_))
+ci = 0
+for k, (f0, p0, tf) in enumerate(ev_[:len(puffs)]):
+    pu = puffs[k]; pu.location = p0 + V((0, 0, 0.04))
+    for f, sc_, on in ((f0 - 1, 0.01, False), (f0, 0.3, True)):
+        pu.scale = (sc_,) * 3; pu.keyframe_insert("scale", frame=f); pu.hide_render = pu.hide_viewport = not on
+        pu.keyframe_insert("hide_render", frame=f); pu.keyframe_insert("hide_viewport", frame=f)
+    life = 40 if tf is tw_open else int(40 / 0.12)
+    pu.scale = (2.6,) * 3; pu.keyframe_insert("scale", frame=f0 + life)
+    pu.hide_render = pu.hide_viewport = True; pu.keyframe_insert("hide_render", frame=f0 + life + 1); pu.keyframe_insert("hide_viewport", frame=f0 + life + 1)
+    for j in range(4):
+        if ci >= len(clods): break
+        o = clods[ci]; ci += 1; v = V((rr.uniform(-0.8, 0.8), rr.uniform(0.2, 1.4), rr.uniform(0.8, 2.0)))
+        o.hide_render = o.hide_viewport = True; o.keyframe_insert("hide_render", frame=1); o.keyframe_insert("hide_viewport", frame=1)
+        o.hide_render = o.hide_viewport = False; o.keyframe_insert("hide_render", frame=f0); o.keyframe_insert("hide_viewport", frame=f0)
+        for f in range(f0, f0 + life + 1, max(2, life // 10)):
+            t = (tf(f) - tf(f0)) / 60.0; p = p0 + v * t + V((0, 0, -4.9 * t * t))
+            p.z = max(0.01, p.z); o.location = p; o.keyframe_insert("location", frame=f)
+        o.hide_render = o.hide_viewport = True; o.keyframe_insert("hide_render", frame=f0 + life + 1); o.keyframe_insert("hide_viewport", frame=f0 + life + 1)
+for o in clods[ci:] + puffs[len(ev_):]:
+    o.hide_render = o.hide_viewport = True
+# dust density fades as the puff grows
+dmat = bpy.data.materials["M_Dust"]; dvn = [n for n in dmat.node_tree.nodes if n.type == 'PRINCIPLED_VOLUME'][0]
 const_vis()
 bpy.ops.wm.save_as_mainfile(filepath=out)
 print("ANIM_SAVED", out)

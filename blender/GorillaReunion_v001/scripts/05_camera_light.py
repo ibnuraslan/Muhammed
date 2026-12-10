@@ -3,6 +3,7 @@ blender -b anim.blend --python 05_camera_light.py -- out.blend"""
 import bpy, sys, math
 from mathutils import Vector as V
 sys.path.insert(0, "/home/user/Muhammed/blender/pipeline"); from anim_lib import pchip
+OB = bpy.data.objects
 out = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene; OB = bpy.data.objects
 # (frame, cam, target, lens, fstop)
@@ -10,27 +11,27 @@ FR = [
  (1, (0.25, 8.9, 0.45), (0, 11.4, 0.9), 24, 5.6), (60, (0.3, 5.2, 0.4), (0, 7.1, 0.8), 24, 5.6),
  (100, (0.35, 3.9, 0.45), (0, 5.2, 0.95), 24, 4.0), (112, (0.35, 3.75, 0.5), (0, 5.0, 1.0), 26, 4.0),
  (135, (-2.6, -1.2, 1.05), (-5.3, -2.0, 0.85), 35, 4.0),
- (175, (-4.95, -2.95, 0.72), (-5.41, -2.42, 0.62), 50, 2.8), (255, (-4.85, -2.85, 0.98), (-5.45, -2.3, 0.82), 45, 2.8),
+ (175, (-4.95, -2.95, 0.72), (-5.41, -2.42, 0.62), 50, 2.8), (255, (-4.85, -2.85, 0.98), (-5.45, -2.3, 0.82), 45, 2.8), (292, (-3.6, -3.7, 1.7), (-5.0, -2.6, 0.8), 32, 5.6),
  (330, (-2.35, -4.0, 1.1), (-4.5, -2.95, 0.55), 26, 8.0), (420, (-2.25, -3.65, 1.25), (-4.65, -2.6, 0.6), 26, 8.0),
- (445, (-2.3, -3.4, 1.3), (-4.6, -2.5, 0.65), 28, 8.0), (462, (-1.6, -1.2, 1.5), (1.5, -3.0, 1.2), 28, 8.0), (478, (0.6, 0.6, 1.5), (-1.2, 2.4, 1.2), 30, 5.6), (520, (1.6, 1.4, 1.5), (-0.2, 3.2, 1.2), 32, 5.6),
+ (445, (-2.3, -3.4, 1.3), (-4.6, -2.5, 0.65), 28, 8.0), (458, (-1.6, -1.2, 1.5), (1.5, -3.0, 1.2), 28, 8.0), (470, (0.6, 0.6, 1.5), (-1.2, 2.4, 1.2), 30, 5.6), (520, (1.6, 1.4, 1.5), (-0.2, 3.2, 1.2), 32, 5.6),
  (560, (3.5, 2.4, 1.5), (1.6, 4.3, 1.2), 35, 5.6), (600, (4.9, 3.4, 1.45), (3.0, 5.4, 1.2), 35, 5.6),
  (640, (6.3, 4.6, 1.35), (4.4, 6.4, 1.15), 35, 5.6), (700, (6.2, 8.3, 0.7), (4.6, 6.6, 0.8), 32, 5.6),
  (760, (6.6, 9.1, 0.75), (5.0, 6.9, 0.8), 32, 5.6), (800, (6.5, 8.7, 0.8), (7.5, 10.6, 0.6), 28, 8.0),
- (850, (7.5, 10.4, 2.4), (7.6, 14.0, 2.6), 24, 8.0), (880, (7.4, 11.6, 4.2), (4.0, 6.0, 1.0), 24, 8.0),
+ (850, (7.5, 10.2, 3.2), (7.6, 14.0, 3.0), 24, 8.0), (880, (7.4, 11.6, 4.2), (4.0, 6.0, 1.0), 24, 8.0),
  (940, (5.0, 8.0, 9.0), (0.0, 0.0, 0.5), 24, 8.0), (1000, (3.0, 5.0, 6.0), (-0.5, -1.5, 1.0), 28, 8.0),
- (1100, (1.6, 2.0, 1.6), (0.0, 0.0, 1.4), 35, 5.6), (1150, (0.35, 0.9, 1.68), (0.0, 0.0, 1.62), 50, 2.8), (1219, (0.5, 0.8, 1.65), (0.0, 0.0, 1.6), 50, 2.8),
+ (1100, (1.6, 2.0, 1.6), (0.0, 0.0, 1.4), 35, 5.6), (1150, (0.35, 0.9, 1.68), (0.0, 0.09, 1.665), 50, 2.8), (1219, (0.5, 0.8, 1.65), (0.0, 0.09, 1.66), 50, 2.8),
  (1262, (0.42, -0.95, 1.78), (-0.15, 9.0, 1.15), 40, 5.6), (1300, (0.5, -0.8, 1.58), (0.0, 10.6, 0.9), 75, 5.6),
  (1340, (1.2, 3.5, 0.6), (0.0, 9.0, 0.8), 28, 5.6), (1380, (0.5, 3.6, 0.4), (0.0, 5.7, 0.8), 24, 4.0), (1405, (1.3, 2.1, 1.3), (0.0, 0.0, 1.3), 30, 5.6), (1440, (0.6, 1.2, 1.6), (0.0, 0.0, 1.6), 45, 4.0),
- (1469, (0.3, 0.75, 1.66), (0.0, 0.0, 1.64), 60, 2.8), (1560, (0.42, 0.82, 1.62), (0.0, 0.0, 1.62), 60, 2.8), (1582, (1.35, 1.7, 1.0), (0.6, 2.9, 0.5), 35, 4.0),
+ (1469, (0.3, 0.75, 1.66), (0.0, 0.03, 1.665), 60, 2.8), (1560, (0.42, 0.82, 1.62), (0.0, 0.0, 1.66), 60, 2.8), (1582, (1.35, 1.7, 1.0), (0.6, 2.9, 0.5), 35, 4.0),
  (1600, (1.35, 2.15, 0.32), (0.3, 3.4, 0.15), 40, 2.8), (1700, (0.5, 1.2, 1.15), (0.0, 2.45, 1.1), 50, 2.8),
  (1800, (3.1, 0.9, 1.35), (0.0, 1.1, 1.0), 30, 5.6), (1900, (2.9, 0.6, 1.4), (0.0, 0.6, 1.15), 30, 5.6),
- (1990, (2.0, 0.3, 1.5), (0.0, 0.35, 1.35), 40, 4.0), (2100, (1.2, -1.6, 1.6), (0.0, 0.3, 1.4), 40, 4.0),
- (2200, (-1.0, -1.6, 1.6), (0.0, 0.3, 1.45), 40, 4.0), (2300, (-1.9, 0.6, 1.5), (0.0, 0.3, 1.45), 45, 4.0),
+ (1990, (2.0, 0.3, 1.5), (0.0, 0.35, 1.35), 40, 4.0), (2100, (-1.35, 0.95, 1.62), (0.0, 0.1, 1.5), 40, 4.0),
+ (2200, (-1.55, 0.45, 1.6), (0.0, 0.1, 1.5), 42, 4.0), (2300, (-1.7, 0.5, 1.7), (0.0, 0.0, 1.6), 45, 4.0),
  (2394, (-1.6, 1.6, 1.5), (0.0, 0.3, 1.4), 40, 4.0), (2470, (-2.0, -2.6, 2.1), (0.0, 3.0, 0.8), 28, 8.0),
  (2600, (0.4, -3.4, 2.4), (0.0, 2.8, 0.6), 30, 8.0), (2700, (2.2, -2.8, 1.9), (0.0, 1.8, 0.8), 30, 8.0),
  (2780, (2.4, -2.6, 1.5), (0.0, -0.5, 1.1), 35, 5.6), (2880, (1.8, -2.8, 1.3), (0.0, -0.6, 1.1), 35, 5.6),
- (2960, (1.4, -2.4, 1.5), (0.0, -0.7, 1.3), 40, 4.0), (3060, (0.8, -1.9, 1.6), (0.0, -0.8, 1.45), 45, 4.0),
- (3180, (0.55, -1.6, 1.62), (0.1, -0.6, 1.5), 50, 2.8)]
+ (2960, (1.4, -2.4, 1.5), (0.0, -0.7, 1.3), 40, 4.0), (3060, (1.6, -0.9, 1.65), (0.0, -0.8, 1.55), 40, 4.0),
+ (3180, (1.15, -0.85, 1.62), (0.0, -0.8, 1.58), 50, 2.8)]
 cd = bpy.data.cameras.new("Cam"); cam = bpy.data.objects.new("Cam", cd); sc.collection.objects.link(cam); sc.camera = cam
 tg = bpy.data.objects.new("CamTarget", None); sc.collection.objects.link(tg)
 tt = cam.constraints.new('TRACK_TO'); tt.target = tg; tt.track_axis = 'TRACK_NEGATIVE_Z'; tt.up_axis = 'UP_Y'
@@ -43,6 +44,17 @@ for f in range(sc.frame_start, sc.frame_end + 1):
     cam.location = [c(f) for c in cp]; tg.location = [t(f) for t in tp]; cd.lens = lp(f); cd.dof.aperture_fstop = ap(f)
     cam.keyframe_insert("location", frame=f); tg.keyframe_insert("location", frame=f)
     cd.keyframe_insert("lens", frame=f); cd.dof.keyframe_insert("aperture_fstop", frame=f)
+cd.dof.focus_object = None
+def eye(rig, bone):
+    return lambda: rig.matrix_world @ rig.pose.bones[bone].head
+EYES = [(150, 275, eye(OB["Baby"], "head"), V((0.06, 0, 0.03))), (1120, 1235, eye(OB["Old"], "eye.R"), V()), (1440, 1585, eye(OB["Old"], "eye.R"), V()),
+        (1680, 1745, eye(OB["Silverback"], "head"), V((0, -0.14, 0.04)))]
+for f in range(sc.frame_start, sc.frame_end + 1):
+    c = V([p(f) for p in cp]); t = V([p(f) for p in tp]); d = (t - c).length
+    for a_, b_, fn, off in EYES:
+        if a_ <= f <= b_:
+            sc.frame_set(f); d = (fn() + off - c).length
+    cd.dof.focus_distance = d; cd.dof.keyframe_insert("focus_distance", frame=f)
 # ---------------- keep the lens clear: remove background plant instances that come within reach of the camera path
 camp = [V([c(f) for c in cp]) for f in range(1, sc.frame_end + 1, 3)]
 gone = 0
@@ -63,7 +75,7 @@ def sunkey(f, z):
 for f, z in ((1, 60), (468, 60), (562, 420), (563, 60), (878, 60), (1000, 780), (1001, 60), (3180, 60)):
     sunkey(f, z)
 rim = bpy.data.objects.new("Rim", bpy.data.lights.new("Rim", 'AREA')); sc.collection.objects.link(rim)
-rim.data.energy = 160; rim.data.size = 2.0; rim.data.color = (1.0, 0.92, 0.8)
+rim.data.energy = 260; rim.data.size = 2.0; rim.data.color = (1.0, 0.92, 0.8)
 rc = rim.constraints.new('TRACK_TO'); rc.target = tg; rc.track_axis = 'TRACK_NEGATIVE_Z'; rc.up_axis = 'UP_Y'
 for f in range(1, sc.frame_end + 1, 4):
     c = V([p(f) for p in cp]); t = V([p(f) for p in tp]); d = (t - c); d.z = 0
@@ -73,6 +85,10 @@ fill = bpy.data.objects.new("Fill", bpy.data.lights.new("Fill", 'AREA')); sc.col
 fill.data.energy = 70; fill.data.size = 3.0; fill.data.color = (0.55, 0.75, 1.0)
 fc = fill.constraints.new('TRACK_TO'); fc.target = tg; fc.track_axis = 'TRACK_NEGATIVE_Z'; fc.up_axis = 'UP_Y'
 fill.parent = cam; fill.location = (-1.2, 0.4, 0.3)
+# small catchlight beside the lens so every eye (human and gorilla) gets a specular highlight
+catch = bpy.data.objects.new("Catchlight", bpy.data.lights.new("Catchlight", 'AREA')); sc.collection.objects.link(catch)
+catch.data.energy = 6; catch.data.size = 0.25; catch.parent = cam; catch.location = (0.12, 0.1, 0.05)
+catch.visible_diffuse = False
 porch = bpy.data.objects.new("PorchKey", bpy.data.lights.new("PorchKey", 'AREA')); sc.collection.objects.link(porch)
 porch.data.size = 1.2; porch.data.color = (1.0, 0.82, 0.62); porch.location = (-4.2, -3.2, 1.6)
 pc_ = porch.constraints.new('TRACK_TO'); pc_.target = tg; pc_.track_axis = 'TRACK_NEGATIVE_Z'; pc_.up_axis = 'UP_Y'
