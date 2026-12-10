@@ -329,7 +329,7 @@ fit_shot(1234, 1290, man_peng_pts, yw, -12, lens=32, margin=0.80, dmin=2.0)
 # --- B8: the penguin walks back into the sea (1291-1365) -> his face watching it go; cut under water at 1366
 face_shot(1291, 1365, dist=1.35, side=0.5, dz=0.04, lens=42, push=0.25)
 # --- B10: the breach (1662-1691) -> on him kneeling, waiting; cut to the penguin on the sand at 1692
-face_shot(1662, 1691, dist=1.3, side=0.5, dz=0.08, lens=42, push=0.15, prefer=-1)
+face_shot(1662, 1691, dist=1.0, side=0.35, dz=0.06, lens=55, push=0.10, prefer=-1)
 
 def raise_cam(a, b, r, dz_max=1.6):
     """per frame the smallest lift (aim point kept) that puts the penguin's head below his crotch on screen; smoothed"""
@@ -352,7 +352,17 @@ def raise_cam(a, b, r, dz_max=1.6):
         A = p + fw * max(1.0, (wb(MAN, "root") - p).dot(fw)); p2 = p + UP * dz
         L2[f] = p2; R2[f] = look(p2, A)
     log("raise cam", a, b, "max lift", round(max(need.values()), 2))
-raise_cam(645, 662, 6); raise_cam(1165, 1262, 10); raise_cam(1762, 1800, 10)
+raise_cam(1165, 1262, 10)
+def side_shot(a, b, pitch=-8, lens=34, margin=0.80, dmin=1.6):
+    """side-on two-shot: the penguin beside his legs in profile (no crotch read), camera on his face side"""
+    m = (a + b) // 2; fs(m); ax = wb(PENG, "root") - wb(MAN, "root"); ax.z = 0; ax.normalize(); F = face_dir(m)
+    best = None
+    for sgn in (1, -1):
+        fw = Matrix.Rotation(math.radians(90 * sgn), 3, 'Z') @ ax
+        if best is None or fw.dot(F) < best[1]: best = (fw, fw.dot(F))
+    fw = best[0]
+    fit_shot(a, b, man_peng_pts, math.degrees(math.atan2(fw.x, fw.y)), pitch, lens=lens, margin=margin, dmin=dmin)
+side_shot(640, 665); side_shot(1762, 1800, pitch=-6)
 # finale: keep both whole in frame (the penguin was cut by the left edge)
 for f in range(1830, END + 1):
     pass
