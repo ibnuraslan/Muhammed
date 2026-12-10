@@ -1,0 +1,3 @@
+WHIP 22-32 11 frames ok
+MAXROLL 0.00 deg ok
+CAMERA PASS

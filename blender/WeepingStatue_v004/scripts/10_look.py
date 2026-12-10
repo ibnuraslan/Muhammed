@@ -74,7 +74,7 @@ for mn in ("M_StatueMarble", "M_StatueMarbleCards", "M_StatueMarbleCards.001"):
     m = bpy.data.materials[mn]; p = principled(m)
     for l in list(p.inputs['Base Color'].links): m.node_tree.links.remove(l)
     p.inputs['Base Color'].default_value = lin("#F6F3EC"); p.inputs['Roughness'].default_value = 0.3
-    p.inputs['Subsurface Weight'].default_value = 0.15; p.inputs['Subsurface Radius'].default_value = (0.02, 0.02, 0.02)
+    p.inputs['Subsurface Weight'].default_value = 0.0        # no SSS: it cost ~40 % render time on the statue macros
 # the wet streak down the cross / pool on the plinth: a clean, darker, glossy wet sheen of the same stone
 solid("M_WetStreak", "#9A6A2E", 0.05, coat=0.6)
 # the streak decal sat 2 mm in front of the stone; 0.8 mm keeps it visible and lets the S08 fingertip touch both

@@ -22,3 +22,9 @@ for (rig, side, surf), fr in todo:
     if (rig, side, surf, fr[0]) in done: continue
     fix_contact(rig, side, surf, sorted(set(fr)), target=tgt)
     done.add((rig, side, surf, fr[0]))
+# Story contacts that must touch whatever the scan window says (the scan only lists tips already within 10 mm):
+# S08 "and touching the statue": the man's fingertip ON the wet stone beside the statue's foot.
+FORCED = [("CrowdM4", "R", "S1_CrossBeam", list(range(676, 693)))]
+for rig, side, surf, fr in FORCED:
+    if not any(k[0] == rig and k[1] == side and SURF_ALIAS.get(k[2], k[2]) == surf and k[3] <= fr[-1] and k[3] >= fr[0] - 20 for k in done):
+        fix_contact(rig, side, surf, fr, target=TARGET)

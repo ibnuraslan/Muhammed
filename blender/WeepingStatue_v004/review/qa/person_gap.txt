@@ -1,0 +1,2 @@
+PERSONGAP 1-28 len 28 frames (0.47 s)
+PERSONGAP_WORST 28 frames (0.47 s) PASS

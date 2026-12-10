@@ -1,0 +1,21 @@
+TOUCH   CrowdM1      hand.R on CrowdM1.male_elegantsuit01   frames 1-350 (2 hits) skin 1.9..1.9 mm (worst finger4-3.R f1)
+TOUCH   CrowdW2      hand.L on CrowdW2.female_elegantsuit01 frames 111-349 (431 hits) skin 0.9..9.7 mm (worst finger5-3.L f123)
+TOUCH   CrowdW2      hand.R on CrowdW2.female_elegantsuit01 frames 111-349 (559 hits) skin 0.4..10.0 mm (worst finger4-3.R f120)
+FINGERSCAN frames 1-431 step 1: 0 tip-frames inside, 677 touching 0-3 mm, 315 hovering 3-10 mm -> PASS
+TOUCH   CrowdW2      hand.L on CrowdW2.female_elegantsuit01 frames 460-626 (355 hits) skin 0.6..9.7 mm (worst finger5-3.L f565)
+TOUCH   CrowdW2      hand.R on CrowdW2.female_elegantsuit01 frames 460-626 (488 hits) skin 0.4..10.0 mm (worst finger4-3.R f469)
+TOUCH   CrowdM4      hand.R on S1_WetStreak                 frames 669-698 (30 hits) skin 0.0..9.8 mm (worst finger2-3.R f676)
+TOUCH   CrowdM4      hand.R on S1_CrossBeam                 frames 670-698 (29 hits) skin 0.8..8.6 mm (worst finger2-3.R f676)
+TOUCH   Investigator hand.L on Investigator.male_elegantsuit01 frames 809-862 (162 hits) skin 0.6..9.5 mm (worst finger3-3.L f809)
+TOUCH   Investigator hand.R on Investigator.male_elegantsuit01 frames 809-862 (108 hits) skin 1.9..4.5 mm (worst finger3-3.R f857)
+FINGERSCAN frames 432-862 step 1: 0 tip-frames inside, 758 touching 0-3 mm, 414 hovering 3-10 mm -> PASS
+TOUCH   Investigator hand.L on Investigator.male_elegantsuit01 frames 863-1212 (936 hits) skin 0.0..10.0 mm (worst finger3-3.L f913)
+TOUCH   Investigator hand.R on Investigator.male_elegantsuit01 frames 863-1203 (537 hits) skin 1.3..10.0 mm (worst finger3-3.R f1183)
+TOUCH   CrowdM1      hand.R on CrowdM1.male_elegantsuit01   frames 1213-1213 (1 hits) skin 1.9..1.9 mm (worst finger4-3.R f1213)
+FINGERSCAN frames 863-1293 step 1: 0 tip-frames inside, 619 touching 0-3 mm, 855 hovering 3-10 mm -> PASS
+TOUCH   CrowdW2      hand.L on CrowdW2.female_elegantsuit01 frames 1323-1350 (63 hits) skin 0.9..9.7 mm (worst finger5-3.L f1335)
+TOUCH   CrowdW2      hand.R on CrowdW2.female_elegantsuit01 frames 1323-1350 (67 hits) skin 0.4..9.6 mm (worst finger4-3.R f1332)
+TOUCH   Investigator hand.L on Investigator.male_elegantsuit01 frames 1351-1612 (292 hits) skin 0.6..10.0 mm (worst finger3-3.L f1529)
+TOUCH   Investigator hand.R on Investigator.male_elegantsuit01 frames 1351-1717 (471 hits) skin 0.3..10.0 mm (worst finger3-3.R f1613)
+TOUCH   Investigator hand.L on PR_Trolley                   frames 1613-1724 (194 hits) skin 0.1..9.2 mm (worst finger3-3.L f1624)
+FINGERSCAN frames 1294-1724 step 1: 0 tip-frames inside, 477 touching 0-3 mm, 610 hovering 3-10 mm -> PASS
