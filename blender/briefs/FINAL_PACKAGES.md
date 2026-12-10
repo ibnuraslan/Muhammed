@@ -148,5 +148,6 @@ Batch 1 status: 35/35 READY.
 ## Batch 3 (33 films, C01–C33, client's rewritten scripts + client VO + SFX bed)
 | # | Film | Package | Frames |
 |---|------|---------|--------|
+| C01 | CarWontStop | claude/batch3-c01-car-wont-stop: blender/CarWontStop_v001/CarWontStop_v001_60fps.blend (md5 17033f5acdde5aba2157d7e2183ce792; director-approved from the full moving preview, Render check PASS, worst frame 98 s/4-core; 3 CC-BY car models in CREDITS.md; mix review/sfx_mix.wav into the final video) | 1–2281 |
 | C03 | CaveWrongTurn | claude/batch3-c03-cave-wrong-turn: blender/CaveWrongTurn_v001/CaveWrongTurn_v001_60fps.blend (md5 fc650fd25420597c22ebcaa92dae8e6d; director-approved from the full moving preview, Render check PASS, worst frame 79 s/4-core; CC-BY mixer credit in CREDITS.md; mix review/sfx_mix.wav into the final video) | 1–2173 |
-Batch 3 status: 1/33 READY.
+Batch 3 status: 2/33 READY.
