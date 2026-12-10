@@ -229,7 +229,8 @@ def appear_unseen(objs, f0, f1, label):
     log("APPEAR_SEEN", label, f1); return f1
 appear_unseen([AXH, O["AxeHead"]] + [o for o in O if o.name.startswith("AxeChip")], 800, 990, "axe")
 appear_unseen([O["Crate"], O["Crate2"], O["CrateLid"], O["Matchbox"], O["Logo_Crate"]] + [o for o in O if o.name.startswith("SpareDyn")], 1046, 1280, "crates")
-appear_unseen([DYN, STRAP, FUSE, O["StrapBand"]], 1230, 1380, "bundle")
+appear_unseen([DYN, STRAP, FUSE], 1230, 1380, "bundle")
+for _o in (O["StrapBand"],): vis(_o, 1, False)
 for o in [O["Matchbox"]] + [o for o in O if o.name.startswith("SpareDyn")]: vis(o, E["BLAST"], False)
 for o in (DYN, STRAP, FUSE): vis(o, E["BLAST"], False)
 _prev = None; worst = []

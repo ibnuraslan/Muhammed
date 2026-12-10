@@ -460,7 +460,7 @@ me = bpy.data.meshes.new("Strap"); bm.to_mesh(me); bm.free()
 STRAP = bpy.data.objects.new("Strap", me); bpy.context.collection.objects.link(STRAP)
 bpy.context.view_layer.objects.active = STRAP
 SBAND = box("StrapBand", (0.16, 0.012, 0.045), (0, 0, 0), mat("M_StrapB", (0.35, 0.16, 0.05), rough=0.55, coat=0.2), bevel=0.003)
-SBAND.matrix_world = Matrix.Translation(p_dyn + X_ * (dd.y + 0.008) + Vector((0, 0, 0.0))) @ Mdyn; to_col(SBAND, C_PROP)
+SBAND.matrix_world = Matrix.Translation(p_dyn + X_ * (dd.y + 0.008) + Vector((0, 0, 0.055))) @ Mdyn; to_col(SBAND, C_PROP)
 so = STRAP.modifiers.new("s", 'SOLIDIFY'); so.thickness = 0.005
 STRAP.data.materials.append(mat("M_Strap", (0.35, 0.16, 0.05), rough=0.55, coat=0.2)); bpy.ops.object.shade_smooth(); to_col(STRAP, C_PROP)
 # ---- the crate (Poly Haven CC0) with the DA KRAS FILMS stencil, out on the man's line at the fuse end

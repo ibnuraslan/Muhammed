@@ -239,9 +239,9 @@ key_face(MAN, 960, smile=0.0, jaw=0.0, brow=-0.3, squint=0.3)
 stand(H, ctrl, 1040, SCAR_STAND, YAW2, flex=2.0); hands_hang(1040)
 # ================================================================== b5: palm on the scar, the stuck axe, too thick
 look_at(ctrl, 1050, BARK, limit=(60, 40)); key_face(MAN, 1050, smile=0.0, jaw=0.05, brow=-0.5, squint=0.4)
-surface_hand(ctrl, "R", 1058, BARK + BN_ * 0.004 + UP * 0.03, UP * 0.3 + PERP * 0.4, pose="flat_palm", skin=0.012, normal=-BN_)
+hang_hand(ctrl, "R", 1058); hang_hand(ctrl, "L", 1058)
 hang_hand(ctrl, "R", 1044)
-surface_hand(ctrl, "R", 1092, BARK + BN_ * 0.004 + UP * 0.03, UP * 0.3 + PERP * 0.4, pose="flat_palm", skin=0.012, normal=-BN_)
+hang_hand(ctrl, "R", 1092); hang_hand(ctrl, "L", 1092)
 stand(H, ctrl, 1092, SCAR_STAND, YAW2, flex=4.0)
 hang_hand(ctrl, "R", 1108)
 # the axe
@@ -258,6 +258,7 @@ for f, lean in ((1126, 6.0), (1140, 14.0), (1152, 5.0), (1168, 17.0), (1184, 6.0
     if f in (1126,):
         grip_object(MAN, "R", f, proxy, G1, Vector((0, 0, -1)))
         grip_object(MAN, "L", f, proxy, G2, Vector((0, 0, -1)))
+        for s_ in "LR": apply_pose(MAN, s_, "wrap_grip", f)
     key_head(ctrl, f, 0.0, 15.0 - lean * 0.3)
     key_face(MAN, f, smile=-0.3 if lean > 10 else 0.0, jaw=0.25 if lean > 10 else 0.0, brow=-0.8 if lean > 10 else -0.3, squint=0.9 if lean > 10 else 0.3)
 for s_ in "LR":
@@ -403,7 +404,7 @@ BL = E["BLAST"]
 SPK_S, SPK_T = O["StumpSpikes"], O["CrownSpikes"]
 vis(BAND, BL, False)
 for o in (SPK_S, SPK_T): vis(o, 1, False); vis(o, BL, True)
-for o in (DYN, STRAP, FUSE, HOLE, CALL, O["StrapBand"]): vis(o, BL, False)
+for o in (DYN, STRAP, FUSE, HOLE, CALL): vis(o, BL, False)
 # slow motion: time runs at 1x until BL+6, then the blast is shown at ~1/6 speed until the bullet is out, ~1/12 after
 def tblast(f):
     return pchip([(BL, 0.0), (BL + 6, 6.0), (BL + 60, 16.0), (E["OUT"], 30.0), (E["BLACK"], 45.0), (E["BLACK"] + 1, 45.2)])(f)
