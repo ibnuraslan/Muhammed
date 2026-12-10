@@ -218,7 +218,7 @@ for s_ in "LR":
     if not chosen:
         for f in frames: pbn.rotation_quaternion = base[f]; pbn.keyframe_insert("rotation_quaternion", frame=f, group="finger1-1." + s_)
     log("thumb", s_, "was mm", round(d0 * 1000, 1), "open deg", chosen)
-for _pass in (1, 2, 3):
+for _pass in (1, 2, 3, 4, 5):
     clear_fingers(MAN, 1, E["BLACK"], "man%d" % _pass)
     clear_fingers(READER, E["NEWS"], END, "reader%d" % _pass)
 RD = lambda f: (Wh(READER, "eye.L") + Wh(READER, "eye.R")) / 2 if (fs(f) or True) else None
@@ -444,9 +444,12 @@ def geo_in_view(o, f, every=6):
     """points ON the object's evaluated geometry (a curve's bound box has corners hanging in the air)"""
     o.hide_viewport = False; o.hide_render = False
     fs(f); dg_ = bpy.context.evaluated_depsgraph_get(); cp = CAM.matrix_world.translation
-    ev = o.evaluated_get(dg_); me = ev.to_mesh()
-    if me is None: return True
-    pts = [o.matrix_world @ v.co for v in me.vertices][::every]; ev.to_mesh_clear()
+    if o.type == 'CURVE':                  # a bare curve has no mesh: its spline points
+        pts = [o.matrix_world @ Vector(bp_.co[:3]) for sp in o.data.splines for bp_ in (list(sp.bezier_points) + list(sp.points))]
+    else:
+        ev = o.evaluated_get(dg_); me = ev.to_mesh()
+        if me is None: return True
+        pts = [o.matrix_world @ v.co for v in me.vertices][::every]; ev.to_mesh_clear()
     for q in pts:
         v = world_to_camera_view(sc, CAM, q)
         if v.z > 0 and 0 <= v.x <= 1 and 0 <= v.y <= 1:

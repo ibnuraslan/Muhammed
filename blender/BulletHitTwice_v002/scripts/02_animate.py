@@ -350,7 +350,7 @@ def dirs_around(base, tilts, step=20):
     return out
 for f, fl_ in ((1446, 14.0), (1452, 22.0), (1470, 18.0)):
     stand(H, ctrl, f, CR_STAND, yaw_of(cdir), flex=fl_); hang_hand(ctrl, "L", f, out=0.08)      # clear of the crate side
-hang_hand(ctrl, "R", 1440); hang_hand(ctrl, "R", 1446, out=0.12, swing=0.10)      # out from the crate side before he raises the match
+hang_hand(ctrl, "R", 1440); hang_hand(ctrl, "R", 1446, out=0.12, swing=-0.05)      # out from the crate side before he raises the match
 PRH = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.45)) + cdir * 0.1 - cside * 0.35
 # v002 (director's finger check, simplify rule): no pinch off the box (the thumb went under the match into the box and
 # the knuckles into the lid). The match is already in his right hand from the walk to the crate (it appears unseen,
