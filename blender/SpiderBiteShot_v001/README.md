@@ -99,13 +99,18 @@
 - **Not run:** `pipeline/fix_scene_time.py`. The film uses no Scene Time nodes, particles, or Build or Wave modifiers.
 - **Preview:** `review/preview.mp4` was rendered from the exact packed file (`--factory-startup`), every 5th frame, with the VO and SFX mixed. I watched every page (`review/pages/p01–p09`). The SFX peaks at -18 dBFS against the VO's -1.6 dBFS, about 16 dB under.
 
+## Director fix after the VO pass
+- **Face cut-ins in the CG view:** the CG view now cuts in the actor's face twice, about 0.8 s each, as he looks down at the spider. The widened CG dome holds his head and shoulders. No hand-only stretch runs over about 1.4 s (preview frames f1381–1611).
+- **White flashes measured frame by frame:** lamp f648–657 (0.17 s), monitor in f1375–1379 (0.08 s), monitor out f1614–1618 (0.07 s). All are within 0.25 s.
+
 ## Render check: PASS
 Run on the exact delivered file, `SpiderBiteShot_v001_60fps.blend` (81 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
 - **Opening:** no errors or warnings from the file. The only console line is Cycles' "no CUDA library" notice on this GPU-less machine.
 - **Packing:** no linked libraries, no unpacked images, and the VO is packed. The VO strip starts at frame 1.
 - **No code:** no drivers and no Python text blocks.
-- **Settings:** one camera (`CAM_Film`) with no markers, 1080×1920 at 100 %, 60 fps, frames 1–2083, PNG to `//render/SpiderBiteShot_v001_####.png`, AgX Punchy, Cycles 14 adaptive samples with OIDN.
-- **Test frames:** f250 took 99 s, f1100 96 s and f1950 107 s, all within the 120 s budget. None is black, empty or pink.
+- **Settings:** one camera (`CAM_Film`) with no markers, 1080×1920 at 100 %, 60 fps, frames 1–2083, PNG to `//render/SpiderBiteShot_v001_####.png`, AgX Punchy, Cycles 12 adaptive samples (threshold 0.10) with OIDN.
+- **Test frames:** f250 took 105 s, f1440 81 s and f1950 83 s, all within the 120 s budget. None is black, empty or pink.
+- **Samples lowered:** at 14 samples f250 measured 122–125 s, over the budget, so samples went down to 12 and the threshold to 0.10.
 - **A packaging fault found and fixed:** the image dedupe merged the spider's texture into another model's identically named `Image_0`, and the spider rendered black. Generic glTF image names are now never merged. The test frames above come from the fixed file.
 
 ## Rebuild

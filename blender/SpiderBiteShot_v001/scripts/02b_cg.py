@@ -6,7 +6,8 @@ DOME, GF = O["CG_Dome"], O["CG_GridFloor"]
 for o in (DOME, GF):
     vis(o, 1, False); vis(o, CG_ON, True); vis(o, CG_OFF, False)
 DOME.visible_shadow = False; GF.visible_shadow = False
-DOME.scale = (0.82, 0.82, 0.82)
+DOME.scale = (1.6, 1.6, 1.6)          # wide enough to hold his head and shoulders (the face cut-in)
+GF.scale = (1.35, 1.35, 1.0)
 # the wipe: wires show where world x > PEEL (a keyed scene property drives every wire material through one value node)
 def wire_mat(name, col, strength):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree

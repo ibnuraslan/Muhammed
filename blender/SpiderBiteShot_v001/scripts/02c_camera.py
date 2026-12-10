@@ -73,10 +73,14 @@ SEGS = [
   ],
   [  # C: B7 the CGI view (inside the shot): wireframe hand and spider, the bite is animated, the CG layer peels off
     (1809, lambda: C_CG0[0], lambda: C_CG0[1], 60),
-    (1880, lambda: D + P(0.16, -0.12, 0.13), lambda: D + P(0.0, -0.035, 0.012), 42),
-    (1950, lambda: D + P(0.04, -0.15, 0.07), lambda: D + P(0.0, -0.040, 0.010), 50),
+    (1838, lambda: D + P(0.10, -0.17, 0.11), lambda: D + P(0.0, -0.035, 0.012), 46),
+    (1858, lambda: D + P(-0.02, -0.44, 0.30), lambda: FA(1858), 38),       # face cut-in 1: he watches it
+    (1893, lambda: D + P(0.02, -0.42, 0.32), lambda: FA(1893), 40),
+    (1915, lambda: D + P(0.07, -0.18, 0.10), lambda: D + P(0.0, -0.040, 0.010), 46),   # the strike on the hand
     (1990, lambda: D + P(-0.10, -0.19, 0.11), lambda: D + P(0.0, -0.035, 0.012), 42),
-    (2040, lambda: SPW(2040) + P(-0.06, -0.11, 0.06), lambda: SPC(2040), 48),
+    (2008, lambda: SPW(2008) + P(-0.06, -0.12, 0.06), lambda: SPC(2008), 46),
+    (2028, lambda: D + P(-0.02, -0.44, 0.30), lambda: FA(2028), 38),       # face cut-in 2: the reaction
+    (2054, lambda: D + P(0.03, -0.42, 0.33), lambda: FA(2054), 40),
     (2089, lambda: C_CG1[0], lambda: C_CG1[1], 60),
   ],
   [  # D: B8 video village: out of the monitor -> behind the director's chair (logo) -> round to their faces clapping ->

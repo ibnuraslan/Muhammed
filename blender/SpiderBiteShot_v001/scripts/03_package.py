@@ -22,7 +22,7 @@ sc.render.fps, sc.render.fps_base = 60, 1.0
 sc.frame_start, sc.frame_end = 1, 2083
 # render-time budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 14 samples with OIDN, short light paths
 cy = sc.cycles
-cy.samples = 14; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4
+cy.samples = 12; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.10; cy.adaptive_min_samples = 4
 cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 3; cy.transparent_max_bounces = 6
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'

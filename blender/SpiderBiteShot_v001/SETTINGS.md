@@ -8,7 +8,7 @@
 | Frame rate | 60 fps (fps_base 1.0) |
 | **Frame range** | **1–2083** (34.7 s, timed to the client's C19 VO; the VO strip starts at frame 1) |
 | Output | PNG, `//render/SpiderBiteShot_v001_####.png` |
-| Engine | Cycles with 14 adaptive samples (threshold 0.08) and OIDN; motion blur on (shutter 0.5) |
+| Engine | Cycles with 12 adaptive samples (threshold 0.10) and OIDN; motion blur on (shutter 0.5) |
 | Look | AgX Punchy, persistent data on |
 
 ## Test frames
@@ -16,9 +16,9 @@ Full resolution, rendered with the file's own settings on a 4-core CPU with no G
 
 | Frame | Time | Content |
 |---|---|---|
-| 250 | 99 s | the brush on the spider (macro) |
-| 1100 | 96 s | the spider on the actor's hand |
-| 1950 | 107 s | the director and the assistant clapping |
+| 250 | 105 s | the brush on the spider (macro) |
+| 1440 | 81 s | the face cut-in in the CG view |
+| 1950 | 83 s | the director and the assistant clapping |
 
 ## Logo frames
 The DA KRAS FILMS logo reads at about f710–790 (the flight case in the ladder wide) and f1680–1765 (the director’s chair back).
