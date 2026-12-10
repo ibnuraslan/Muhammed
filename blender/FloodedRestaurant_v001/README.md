@@ -37,8 +37,25 @@ hum + discharge, lamp clicks, and the street (distant traffic, drips, birds). No
 VO peaking near -6 dBFS) and the bed is ducked 4 dB more under the speech span.
 
 ## Known limits (honest)
-- f651–656: the turn over the river is fast (motion blur on the whip).
+- The VO is ~22 % shorter than the blocking, so slow idle acting in b1/b5 plays up to ~1.4× (no walks or foot plants affected).
 - He is small in the section wides (the close beats carry his face).
+## Render check: PASS
+Run on the exact delivered file, `FloodedRestaurant_v001_60fps.blend` (48 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
+- **Opens cleanly**: no errors from the file; the only console lines are Cycles' "no CUDA library" notice (no GPU here) and a deprecation notice from the check script itself.
+- **Packing**: no linked libraries, no unpacked or missing images, the VO sound is packed, the VO strip starts at frame 1.
+- **No code**: no drivers and no Python text blocks.
+- **Camera and output**: one camera, `CAM_Film`, no camera markers; 1080 × 1920 at 100 %, 60 fps (fps_base 1.0), frames **1–2170**; PNG to `//render/FloodedRestaurant_v001_####.png`.
+- **Look**: AgX Punchy; Cycles 14 adaptive samples (threshold 0.08), OIDN, short light paths, persistent data, motion blur shutter 0.1.
+- **Test frames** at full resolution with the file's own settings on a 4-core CPU, no GPU (all within the 120 s budget; none black, empty or pink; `review/render_check_frames.jpg`):
+
+| Frame | Time | Content |
+|---|---|---|
+| 150 | 94 s (includes first-frame scene sync) | the owner with the hose, clean water rising |
+| 1300 | 87 s | the cross-section close beat, him pointing at the wall |
+| 2100 | 33 s | the end: the facade and the full DA KRAS FILMS sign |
+
+- **Moving preview**: `review/preview.mp4` (every 5th frame, 270 × 480, client VO + SFX bed) rendered from this exact package and watched start to finish (`review/pages/`). The river-whip fix range (f466–660) was re-rendered from the final package and spliced in.
+
 ## Checks on this build (before packaging)
 - **Moving preview**: `review/preview.mp4` (with the SFX bed) + `review/pages/` — the full film was rendered from this build and watched page by page; the section return path (f1846–1975, chair cleared from the lens) was re-rendered from the fixed build and spliced in.
 - **clip_scan** (step 12): 0 bad ranges.
