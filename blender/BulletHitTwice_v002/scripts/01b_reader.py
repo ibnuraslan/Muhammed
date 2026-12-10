@@ -47,6 +47,15 @@ NP = bpy.data.objects["NEWS_Paper1905"]
 NPOS = at((-0.10, -0.10, 0.777))
 NP.matrix_world = Matrix.Translation(NPOS) @ Matrix.Rotation(math.radians(-86), 4, 'Z')
 sc["NEWS_PAPER"] = tuple(NPOS)
+# director's finger check: the 16 mm matchbox put his knuckles into the crate lid when he picked and struck the match;
+# a kitchen-size box (x2) sits ON the lid, so the pinch and the strike stay ~3 cm higher. sc["MBOX"] = 8 mm under its top
+MB = bpy.data.objects["Matchbox"]; lid = bpy.data.objects["CrateLid"]
+lid_top = max((lid.matrix_world @ Vector(c)).z for c in lid.bound_box)
+MB.scale = MB.scale * 2.0; bpy.context.view_layer.update()
+bot = min((MB.matrix_world @ Vector(c)).z for c in MB.bound_box); MB.location.z += (lid_top + 0.001) - bot; bpy.context.view_layer.update()
+top = max((MB.matrix_world @ Vector(c)).z for c in MB.bound_box)
+sc["MBOX"] = (MB.matrix_world.translation.x, MB.matrix_world.translation.y, top - 0.008)
+print("MATCHBOX", tuple(round(x, 3) for x in MB.dimensions), "top", round(top, 3))
 # her marks (room-local): reading at the desk's left end facing +x; then beside the board, turned to the "?"
 sc["READ_POS"] = tuple(at((-0.72, -0.10, 0.0))); sc["BOARD_POS"] = tuple(at((-0.68, 0.49, 0.0)))
 sc["QMARK"] = tuple(at((0.0, 0.715, 1.58)))

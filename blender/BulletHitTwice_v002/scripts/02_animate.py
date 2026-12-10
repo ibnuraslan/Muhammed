@@ -262,6 +262,11 @@ for f, lean in ((1126, 6.0), (1140, 14.0), (1152, 5.0), (1168, 17.0), (1184, 6.0
         grip_object(MAN, "R", f, proxy, G1, Vector((0, 0, -1)))
         grip_object(MAN, "L", f, proxy, G2, Vector((0, 0, -1)))
         for s_ in "LR": apply_pose(MAN, s_, "wrap_grip", f)
+        # v002 (finger check): the open hands arrive 7 cm out from the handle (toward him) and close onto it
+        for s_ in "LR":
+            fs(1126); Mg = MAN.matrix_world @ MAN.pose.bones["IK_hand." + s_].matrix
+            Ma = Mg.copy(); Ma.translation = Mg.translation + HD2 * 0.07 + Vector((0, 0, 0.02))
+            ctrl.key_world("IK_hand." + s_, 1123, Ma, rot=True); apply_pose(MAN, s_, "relaxed", 1123)
     key_head(ctrl, f, 0.0, 15.0 - lean * 0.3)
     key_face(MAN, f, smile=-0.3 if lean > 10 else 0.0, jaw=0.25 if lean > 10 else 0.0, brow=-0.8 if lean > 10 else -0.3, squint=0.9 if lean > 10 else 0.3)
 for s_ in "LR":
@@ -350,7 +355,7 @@ owner_switch(MATCH, 1453, MAN, "wrist.R", log=log)
 # strike: the head scrapes 6 cm along the box side toward him (orientation as held)
 for f, u in ((1457, 0.0), (1465, 1.0)):
     fs(f - 1); Mcur = W(MAN, "wrist.R") @ R_PINCH
-    head = MBOX + cside * 0.028 + Vector((0, 0, 0.004)) - cdir * (0.02 + 0.06 * u)
+    head = MBOX + cside * 0.045 + Vector((0, 0, 0.000)) - cdir * (0.02 + 0.06 * u)      # v002: the x2 box's side face
     Kw = Mcur.copy(); Kw.translation = head - (Mcur.to_3x3() @ Vector((0, 0, 0.026)))
     e, a_ = key_prop_hand(ctrl, "R", f, Kw, R_PINCH, pose="pinch", pole=PRH(), search=True, tol_deg=12)
     log("STRIKE", f, round(e * 1000, 1), round(a_, 1))
