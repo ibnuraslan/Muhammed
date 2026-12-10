@@ -433,7 +433,7 @@ def hand_spec(nm, f, s_, kind, kw):
     elif kind == "pt":
         palm_key(nm, f, s_, pt, kw["n"], kw["d"], kw.get("pole", pole_dn), kw.get("pose", "relaxed"))
     elif kind == "trail":          # the grabbed arm pulled back and out at his side
-        palm_key(nm, f, s_, hip + OUTW * 0.42 - F_ * 0.22 + UP * 0.05, -OUTW, (-F_ * 0.7 - UP * 0.3).normalized(), sh + OUTW * 0.4 + UP * 0.1, "relaxed")
+        palm_key(nm, f, s_, hip + OUTW * 0.42 - F_ * 0.22 - UP * 0.18, -OUTW, (-F_ * 0.7 - UP * 0.3).normalized(), sh + OUTW * 0.4 + UP * 0.1, "relaxed")
     elif kind == "overhead":       # lying runner: the grabbed arm stretched above his head toward the dog
         hd = Wb(rig, "head"); sp = (hd - hip); sp.z = 0; sp.normalize()
         palm_key(nm, f, s_, hd + sp * 0.36 + OUTW * 0.08 + UP * 0.36, -UP, (sp + UP * 0.6).normalized(), sh - UP * 0.3 + OUTW * 0.3, "relaxed")
@@ -942,7 +942,7 @@ CAM.data.dof.use_dof = True; CAM.data.dof.focus_object = TGT; CAM.data.dof.apert
 CAM.data.clip_start = 0.02; CAM.data.clip_end = 900
 FILL = bpy.data.objects.new("CAM_Fill", bpy.data.lights.new("CAM_Fill", 'AREA')); sc.collection.objects.link(FILL)
 FILL.data.size = 1.2; FILL.data.energy = 35.0; FILL.data.color = (1.0, 0.86, 0.72)
-FILL.data.visible_glossy = True; FILL.parent = CAM; FILL.location = (0.35, 0.30, 0.15)          # camera space: right, up, slightly behind
+FILL.parent = CAM; FILL.location = (0.35, 0.30, 0.15)          # camera space: right, up, slightly behind
 FILL.data.use_shadow = True
 try: FILL.visible_camera = False
 except Exception: pass
