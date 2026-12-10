@@ -6,7 +6,8 @@ blender -b film.blend --python finger_scan.py -- out.json [tol_mm=3] [cam_radius
 probes  = evaluated body vertices whose dominant vertex group is a hand / finger / thumb / metacarpal bone
 targets = props and set surfaces near the hands (boat, LSM-60 parts, crate, hats, every other mesh within 3 m of the hand)
           + the same sailor's clothes + the same sailor's body away from the arms (thighs, head, torso)
-inside  = nearest-point + normal test on a BVH of each target: (probe - nearest) . normal < -TOL
+inside  = nearest-point + normal test on a BVH of each target: (probe - nearest) . normal < -TOL, with the nearest point
+          straight along the normal (|d| >= 0.9 |probe - nearest|; an edge point far off to the side is not a contact)
 """
 import bpy, sys, json
 from mathutils.bvhtree import BVHTree
@@ -98,10 +99,14 @@ for f in range(F0, F1 + 1):
             for pi_, p in zip(pidx, probes):
                 loc, nrm, _, dist = bvh.find_nearest(p, 0.25)
                 if loc is None: continue
-                d = (p - loc).dot(nrm); mind = min(mind, d)
+                d = (p - loc).dot(nrm)
+                # a true penetration has its nearest surface point straight along the normal; when the nearest point lies on
+                # an edge far off to the side, the half-space sign says nothing (a finger behind a plank, below its top plane)
+                if d < 0 and abs(d) < 0.9 * (p - loc).length: continue
+                mind = min(mind, d)
                 if d < -TOL:
                     n += 1
-                    if d < worst: worst = d; wv = (PGRP.get((name, pi_), "?"), [round(x, 3) for x in p])
+                    if d < worst: worst = d; wv = (PGRP.get((name, pi_), "?"), [round(x, 3) for x in p], [round(x, 3) for x in loc], [round(x, 2) for x in nrm], round((p - loc).length * 1000, 1))
             if mind < 9.0:
                 k = name + "|" + tname.split(":")[0] + ":" + tname.split(":")[-1][:24]
                 c = res["closest"].setdefault(k, [9.0, 0, 0]); c[2] += 1

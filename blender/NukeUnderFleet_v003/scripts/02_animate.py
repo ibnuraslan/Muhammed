@@ -393,7 +393,7 @@ for i_, r in enumerate(SAILORS):
     W_mid = hc + fw * 0.34 + Vector((0, 0, -0.10)) + sideR * 0.12      # the hand arcs up in front of the chin (clear of hair, face, brim)
     for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 - 11 + o_, "lift"), (SHADE0 - 5 + o_, "mid"), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True),
                    (SHADE1 + 15 + o_, "mid"), (SHADE1 + 24 + o_, "lift"), (SHADE1 + 30 + o_, False)):
-        if up_ == "lift": key_rest_up(r, "R", f, 0.14, 0.08, fw)
+        if up_ == "lift": key_rest_up(r, "R", f, 0.14, 0.0, fw)
         elif up_ == "mid": H.key_hand("R", f, W_mid, d_, n_, pole=pole)
         elif up_: H.key_hand("R", f, W, d_, n_, pole=pole)
         else:
