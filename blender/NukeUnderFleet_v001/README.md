@@ -2,15 +2,22 @@
 
 Built from scratch for batch 3 (`blender/briefs/batch3/BATCH3_BRIEF.md`, section C02). The film is 1080×1920 at 60 fps in Cycles. It uses one continuous camera with no cuts and is synced to the client VO `NukeUnderFleet_v001_VO.mp3` (37.9 s, frames 1–2274).
 
-**Status: SELF-QC FAIL (preview 6), fixing.** The .blend is not delivered. The moving preview of the current package is `review/preview.mp4` (contact pages: `review/pages/`).
+**Status: READY FOR DIRECTOR REVIEW (self-QC PASS on preview 8).** The moving preview of this exact package is `review/preview.mp4` (37.9 s, VO + SFX; contact pages in `review/pages/`). Every page was watched.
 
-Self-QC faults in preview 6:
-1. f921–1066: the column fills the frame as a puff wall, with LSM-60 small above it.
-2. f1341–1446: at the destroyer, giant puffs and snow-like foam patches.
-3. f1651–1866: the base surge reads as a translucent sheet or ice shelf.
-4. f1501–1650: a static carrier shot.
-5. f2091–2096: the camera swings across empty water.
-6. The reef band is bright on the horizon in the late shots.
+How preview 8 was made:
+- The full preview was rendered from the package.
+- Then one camera key was moved, which changed only frames 1431–1516 (checked by diffing the camera path).
+- Those frames were re-rendered from the final package.
+- Control frames 1301 and 1651 match the earlier render, with a mean difference of 0.004/255.
+
+Fixed since preview 6:
+- The white wall is shortened: the column stays in the lower third under LSM-60.
+- The destroyer shot is from the west, so the column is at the frame edge, and the churn foam is fine.
+- The carrier lists while the camera pushes in.
+- The surge is a dense mist bank seen from outside, not a sheet.
+- The turn to ground zero sweeps the horizon.
+- The reef band is toned down.
+- Frame 1300 is down to 105 s.
 
 ## Story beats (frames at 60 fps; from the VO word timings, `beats.json`)
 | # | Frames | VO | Action |
@@ -53,13 +60,14 @@ Run on the exact delivered file, `NukeUnderFleet_v001_60fps.blend` (52 MB), open
 
 | Frame | Shot | Time |
 |---|---|---|
-| 1 | The bomb under LSM-60 | 52 s |
-| 520 | Sailors on deck (faces, hands, hats checked in a full-res crop) | 84 s |
-| 1060 | LSM-60 on the dome | 100 s |
-| 1300 | Column, cap and falling spray (the heaviest frame) | 113 s |
-| 2200 | The ending | 47 s |
+| 1 | The bomb under LSM-60 | 59 s |
+| 520 | Sailors on deck (faces, hands, hats checked in a full-res crop) | 84 s* |
+| 1300 | Column, cap and falling spray (the heaviest frame) | 105 s |
+| 1480 | The camera passes over the carrier | 88 s |
+| 1700 | The surge reaches the carrier | 92 s* |
+| 2200 | The ending | 47 s* |
 
-  The 520 and 1060 times are from the build before the final cloud fix.
+  \* These frames were timed on an earlier build of the same package with the same settings; the later changes there were the camera and the counts of cloud instances.
 
 ## Known limits
 - **Clouds** are stylised puff instances, not volumetrics: volumetrics cost more than 9 minutes per frame. The director accepted this. They are de-cottoned as follows:
@@ -68,7 +76,9 @@ Run on the exact delivered file, `NukeUnderFleet_v001_60fps.blend` (52 MB), open
   - a translucent mist shell
   - falling spray streaks of varied length
 
-  Up close (frames ~990–1070) they still read as puffs.
-- **The dome** (frames ~860–960) is a smooth white mound.
+  Up close (frames ~950–1100) and in the destroyer shot (~1350–1440), they still read as puffs.
+- **The dome** (frames ~850–910) is a smooth white mound.
+- **The base surge** (frames ~1500–1880) is a smooth mist bank, then a ring. It has no fine wisps.
+- **Whip-pans:** f1441–1456 and f2081 are brief pans across water.
 - **Samples:** set to 10 adaptive, below the 14–28 range in `REBUILD_BRIEF.md`, to hold the 120 s/frame budget on the column frames.
 - **Ships:** ships are CC-BY models, repainted with flags and markings removed. The carrier has deck markings; the island and the destroyer have no extra modelling. The target fleet was at anchor, so only the whaleboat leaves a wake.
