@@ -91,6 +91,13 @@ def xray_material(m, r0=0.13, r1=0.24, tint=(0.55, 0.66, 0.82), rim=1.2):
     fin = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(mu.outputs[0], fin.inputs["Fac"])
     nt.links.new(src, fin.inputs[1]); nt.links.new(rim.outputs[0], fin.inputs[2]); nt.links.new(fin.outputs[0], out.inputs["Surface"])
     for f, v in XR_KEYS: key_val(vv.outputs[0], f, v)
+    if m.name == "Nora.female_casualsuit01":
+        # v002: the OR gown wraps her lower back 10-20 cm off the spine -> a wider glass window in the OR only (the tee window is approved)
+        for f, a_, b_ in ((1, r0, r1), (X5 - 1, r0, r1), (X5, 0.26, 0.36), (X6 - 1, 0.26, 0.36), (X6, r0, r1)):
+            key_val(mr.inputs["From Min"], f, a_); key_val(mr.inputs["From Max"], f, b_)
+        for fc in iter_fcurves(nt.animation_data.action):
+            if "From M" in fc.data_path or fc.data_path.endswith('inputs[1].default_value') or fc.data_path.endswith('inputs[2].default_value'):
+                for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
     m["xray"] = 1
 XR_MATS = set()
 for ob in O:
