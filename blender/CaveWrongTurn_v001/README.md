@@ -1,6 +1,6 @@
 # CaveWrongTurn_v001: C03 "He Thought He Knew Where the Tunnel Went" (batch 3)
 
-**Status: IN REVIEW. Do not render yet.** This is the fix round 3 package, which the director approved after round 2.
+**Status: IN REVIEW. Do not render yet.** This is the fix round 4 package (final round, approved by the director after round 3).
 The full moving preview of this exact file (`review/preview.mp4`, 270×480, every 5th frame, with the VO and SFX) is
 being watched and reviewed now. This line will change only after that watch.
 
@@ -28,7 +28,7 @@ Rebuild:
 - **B11:** the whole sealed cave, with him still inside.
 
 ## Render check: PASS
-This was run on the exact file `CaveWrongTurn_v001_60fps.blend` (md5 `63695bfa9509f8914939d5eb3a820971`) with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
+This was run on the exact file `CaveWrongTurn_v001_60fps.blend` (md5 `eadad193375b1394712f920d200d946c`) with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
 - It opens with no errors. It has 0 linked libraries, 0 unpacked images, 0 drivers and 0 text blocks. The VO sound is packed as strip `VO` at frame 1.
 - Camera `CAM_Film` is the only camera, with no camera markers. 1080×1920 at 100 %, 60 fps, frames 1–2173. Output is `//render/CaveWrongTurn_v001_####.png` (PNG).
 - Cycles at 16 samples, adaptive threshold 0.08, OpenImageDenoise. AgX Punchy, Persistent Data on, motion blur on (shutter 0.3).
@@ -36,13 +36,15 @@ This was run on the exact file `CaveWrongTurn_v001_60fps.blend` (md5 `63695bfa95
 
 | Frame | Shot | Render time |
 |---|---|---|
-| 1 | the opening face in the tunnel | 104 s |
-| 300 | tunnel crawl (the slowest stretch) | 105 s |
+| 1 | the opening face in the tunnel | 115 s (125 s in a run that shared the CPU with another job) |
+| 300 | tunnel crawl (the slowest stretch) | 109 s |
 | 760 | the cross-section map | 33 s |
-| 1640 | rescuers hauling, logo case | 57 s |
-| 2173 | the final wide | 25 s |
+| 1640 | rescuers hauling, logo case | 59 s |
+| 2173 | the final wide | 26 s |
 
-`review/preview.mp4` was rendered from this exact file. Frames 1–500 were re-rendered after the beam haze was removed and spliced in; a per-frame RMSE diff confirms that frames 501–2173 are identical.
+`review/preview.mp4` was rendered in full (every 5th frame, 435 frames) from this exact file, with no splicing. The round-4 changes also moved frames outside the planned ranges (f1201, f1501), so the whole preview was re-rendered.
+
+Note: f1 and f300 have the least headroom (115 s and 109 s against the 120 s limit on a 4-core CPU with no GPU). Timings vary by about 10 s between runs on this machine.
 
 ## Sound
 `review/sfx_mix.wav` is SFX only, full length and aligned to frame 1. It is synthesised in `scripts/05_sfx.py`, with no samples and no third-party sources. The cues:
