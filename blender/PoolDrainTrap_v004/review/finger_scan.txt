@@ -1,0 +1,6 @@
+SCAN checked 30301 hits 0
+WORST ('Boy', 'DrainCollar') 1.12 mm frame 655 finger3-3.R:tail near-points 1494
+WORST ('Boy', 'Grate') 1.02 mm frame 481 finger2-1.R:head near-points 2231
+WORST ('Boy', 'PoolFloor') 1.14 mm frame 540 finger3-3.R:tail near-points 7085
+WORST ('Boy', 'Stretcher') 13.69 mm frame 1698 finger3-3.R:tail near-points 5392
+WORST ('Medic', 'Stretcher') 1.39 mm frame 1699 finger1-3.L:tail near-points 11004
