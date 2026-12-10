@@ -11,19 +11,31 @@ def W(rig, bone): return rig.matrix_world @ rig.pose.bones[bone].matrix
 def Wh(rig, bone): return rig.matrix_world @ rig.pose.bones[bone].head
 def Wt(rig, bone): return rig.matrix_world @ rig.pose.bones[bone].tail
 
-def iter_fcurves(action):
+def iter_fcurves(action, slot=None):
+    """Blender 5 layered actions: one action can hold the channels of several IDs (slots). With `slot`, only that ID's
+    channelbag is visited (PoolDrainTrap v001: walking every slot stepped the whole boy rig when only the lights were meant)."""
     try:
         for fc in action.fcurves: yield fc
     except AttributeError:
         for layer in action.layers:
             for strip in layer.strips:
+                if slot is not None:
+                    cb = strip.channelbag(slot)
+                    if cb:
+                        for fc in cb.fcurves: yield fc
+                    continue
                 for cb in strip.channelbags:
                     for fc in cb.fcurves: yield fc
+
+def id_fcurves(idb):
+    ad = idb.animation_data
+    if not ad or not ad.action: return []
+    return list(iter_fcurves(ad.action, getattr(ad, "action_slot", None)))
 
 def set_interp(obj_or_data, kind='CONSTANT', path_contains=None):
     ad = obj_or_data.animation_data
     if not ad or not ad.action: return
-    for fc in iter_fcurves(ad.action):
+    for fc in iter_fcurves(ad.action, getattr(ad, "action_slot", None)):
         if path_contains and path_contains not in fc.data_path: continue
         for kp in fc.keyframe_points: kp.interpolation = kind
 
@@ -85,7 +97,7 @@ def key_basis(obj, f, M):
     for k in ("location", "rotation_quaternion", "scale"): obj.keyframe_insert(k, frame=f)
     ad = obj.animation_data
     if ad and ad.action:
-        for fc in iter_fcurves(ad.action):
+        for fc in iter_fcurves(ad.action, getattr(ad, "action_slot", None)):
             for kp in fc.keyframe_points:
                 if abs(kp.co.x - f) < 0.5 and not fc.data_path.startswith("constraints"): kp.interpolation = 'LINEAR'
 
@@ -137,7 +149,7 @@ def vis(obj, f, show):
 def quat_continuity(obj):
     if not obj.animation_data or not obj.animation_data.action: return 0
     groups = {}
-    for fc in iter_fcurves(obj.animation_data.action):
+    for fc in id_fcurves(obj):
         if fc.data_path.endswith("rotation_quaternion"): groups.setdefault(fc.data_path, {})[fc.array_index] = fc
     nfix = 0
     for dp, ch in groups.items():

@@ -141,7 +141,7 @@ def surface_hand(ctrl, s, f, P, fdir, pose="relaxed", pole=None, skin=0.012, nor
 def clear_keys_at(rig, f):
     ad = rig.animation_data
     if not ad or not ad.action: return
-    for fc in iter_fcurves(ad.action):
+    for fc in iter_fcurves(ad.action, getattr(ad, "action_slot", None)):
         for kp in [k for k in fc.keyframe_points if abs(k.co.x - f) < 0.5]:
             fc.keyframe_points.remove(kp)
 
@@ -220,10 +220,17 @@ def yaw_from_path(path, f0, f1, end_yaw=None, look=6):
             return end_yaw if end_yaw is not None else 0.0
         return math.degrees(math.atan2(d.x, -d.y))
     return yf
+PENDING_CUTS = []
 def cut(rig, f):
+    """deferred (PoolDrainTrap v001): keys inserted after a CONSTANT key inherit CONSTANT, so the cuts are applied
+    at the very end by apply_cuts(), once every key exists"""
+    PENDING_CUTS.append((rig, f))
+def apply_cuts():
+    for rig, f in PENDING_CUTS: _cut_now(rig, f)
+def _cut_now(rig, f):
     """a hidden relocation between f and f+1: hold f, no overshoot from f+1 on"""
     ad = rig.animation_data
-    for fc in iter_fcurves(ad.action):
+    for fc in iter_fcurves(ad.action, getattr(ad, "action_slot", None)):
         for kp in fc.keyframe_points:
             if abs(kp.co.x - f) < 0.5: kp.interpolation = 'CONSTANT'
             if abs(kp.co.x - (f + 1)) < 0.5: kp.handle_left_type = kp.handle_right_type = 'VECTOR'

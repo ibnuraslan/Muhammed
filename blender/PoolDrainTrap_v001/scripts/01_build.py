@@ -140,7 +140,7 @@ bpy.ops.mesh.primitive_circle_add(vertices=48, radius=0.175, fill_type='NOTHING'
 ring_in = bpy.context.active_object
 bm = bmesh.new(); bm.from_mesh(ring_in.data)
 inner = list(bm.verts)
-outer = [bm.verts.new((v.co.x / 0.175 * 0.24, v.co.y / 0.175 * 0.24, 0.0)) for v in inner]
+outer = [bm.verts.new((v.co.x / 0.175 * 0.30, v.co.y / 0.175 * 0.30, 0.0)) for v in inner]
 for i in range(48):
     bm.faces.new((inner[i], inner[(i + 1) % 48], outer[(i + 1) % 48], outer[i]))
 bm.to_mesh(ring_in.data); bm.free(); ring_in.name = "DrainCollar"; ring_in.location.z = FZ + 0.001
@@ -394,6 +394,7 @@ for nm, c_, dx in (("FlashRed", (1, 0.08, 0.05), -0.5), ("FlashBlue", (0.1, 0.3,
 sp = []
 SL, SW, SH = 1.95, 0.58, 0.82
 sp.append(box("s_mat", (SL, SW, 0.10), (0, 0, SH), mat("M_Mattress", (0.05, 0.30, 0.75), rough=0.6), bevel=0.04, segs=4))
+sp.append(box("s_pillow", (0.26, 0.40, 0.12), (-0.38, 0, SH + 0.105), mat("M_Pillow", (0.95, 0.96, 0.97), rough=0.8), bevel=0.035, segs=5))
 sp.append(box("s_frame", (SL + 0.06, SW + 0.06, 0.04), (0, 0, SH - 0.07), M_STEEL, bevel=0.01))
 for sx_ in (-1, 1):
     sp.append(cyl("s_rail%d" % sx_, 0.014, SL - 0.1, (0, sx_ * (SW / 2 + 0.05), SH + 0.06), M_STEEL, rot=(0, math.radians(90), 0), verts=12))

@@ -115,7 +115,7 @@ def burst(f0, pos, count=40, spread=0.06, rise=0.5, life=1.6, size=0.012, delay=
         ages = [(f0 - 1, -0.01), (f0, 0.0), (f0 + int((life + delay) * 60) + 2, (life + delay) / 1.0 + 2 / 60.0), (f0 + int((life + delay) * 60) + 3, 99.0)]
     for f, v in ages:
         mset(md, aid, v, f)
-    for fc in iter_fcurves(o.animation_data.action):
+    for fc in id_fcurves(o):
         for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
         kp_last = fc.keyframe_points[-1]; kp_last.interpolation = 'CONSTANT'
         if len(fc.keyframe_points) >= 2: fc.keyframe_points[-2].interpolation = 'CONSTANT'
@@ -127,7 +127,7 @@ def flow_key(f, strength, interp='LINEAR'):
 md = FLOW.modifiers["flow"]
 for k_, v_ in (("Count", 70), ("Radius", 1.0), ("Height", 0.8), ("Speed", 0.55)): mset(md, FID[k_], v_)
 mset(md, FID["Age"], 0.0, 1); mset(md, FID["Age"], END / 60.0, END)
-for fc in iter_fcurves(FLOW.animation_data.action): 
+for fc in id_fcurves(FLOW):
     for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 
 
@@ -292,7 +292,7 @@ for f in range(TP, 226, 8):
     ring_pose(f, lean=5 + 3 * math.sin(f / 17.0), look=-6 + 4 * math.sin(f / 13.0), kick=1.0, head_yaw=8 * math.sin(f / 21.0))
     key_face(BOY, f, smile=0.85, jaw=0.20 + 0.12 * math.sin(f / 7.0), brow=0.35)
 for f in range(TP, 600, 8):
-    c = ring_center(f) + Vector((0.5, 0.95, 0.0)); key_ring(f, c, tilt=(2.0 * math.sin(f / 19.0), 2.5 * math.sin(f / 15.0)))
+    c = ring_center(f) + Vector((0.8, 1.35, 0.0)); key_ring(f, c, tilt=(2.0 * math.sin(f / 19.0), 2.5 * math.sin(f / 15.0)))
 # the dunk: lean far forward over the ring, the face into the water (f226-262), back up (f262-300)
 for f, lean, look, dz in ((232, 30, 10, -0.02), (242, 58, 22, -0.05), (252, 62, 26, -0.06), (262, 55, 18, -0.05), (276, 20, 0, -0.02), (290, 8, -8, 0.0)):
     ring_pose(f, lean=lean * 0.6, look=look, kick=0.6, dz=dz * 6.0)
@@ -376,9 +376,9 @@ for f in (676, 684, 691, 698, 705, 712, 719, 726, 734):
     G = grate_grab(f); u = smoothstep((f - 676) / 58.0)
     flex = 105 - 45 * u
     Rw = RW(90, flex)
-    sh_t = G + Vector((-0.30 + 0.08 * u, -0.10, -0.12 + 0.10 * u))        # the right shoulder stays within reach of the grab spot
+    sh_t = G + Vector((-0.33, -0.15, -0.22 + 0.04 * u))        # the right shoulder stays within reach of the grab spot
     pos = sh_t - Rw @ SH_REL
-    key_body(HB, f, pos, yaw=90, flex=flex, spine=(10, 0, 0), head=(-10 - 10 * u, 0))
+    key_body(HB, f, pos, yaw=90, flex=flex, spine=(10, 0, 0), head=(-30, 0))
     for s, sg in (("L", 1), ("R", -1)):
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.03, 0.05 * math.sin(f / 7.0 + sg), 0.05), pitch=-45, knee=(0, 0.6, 0))
     G = grate_grab(f)
@@ -393,7 +393,7 @@ for f in (750, 780, 810, 840, 865):
     u = smoothstep((f - 750) / 115.0)
     pos = Vector((-0.90 + 0.02 * u, -0.06, -1.10 - 0.04 * u))
     flex = 92
-    key_body(HB, f, pos, yaw=90, flex=flex, spine=(8, 0, 0), head=(18, 0))
+    key_body(HB, f, pos, yaw=90, flex=flex, spine=(8, 0, 0), head=(-32, 0))
     Rw = RW(90, flex)
     for s, sg in (("L", 1), ("R", -1)):
         k = math.sin(f / 8.0 + (0 if s == "L" else math.pi))
@@ -408,7 +408,7 @@ for f in (750, 780, 810, 840, 865):
 # ---------------------------------------------------------------- B5: reaching in, the push-up, the leg sucked in, the struggle
 for f in (880, 910, 940):
     pos = Vector((-0.86, -0.06, -1.14)); Rw = RW(90, 92)
-    key_body(HB, f, pos, yaw=90, flex=92, spine=(8, 0, 0), head=(24, 0))
+    key_body(HB, f, pos, yaw=90, flex=92, spine=(8, 0, 0), head=(-28, 0))
     for s, sg in (("L", 1), ("R", -1)):
         k = math.sin(f / 8.0 + (0 if s == "L" else math.pi))
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.04, 0.06 * k, 0.08), pitch=-40, knee=(0, 0.6, 0))
@@ -418,7 +418,7 @@ for f in (880, 910, 940):
 # arm out, both palms on the floor (f955-975), push up and swing the hips forward over the hole (975-1015)
 for f in (958, 975):
     pos = Vector((-0.80, -0.04, -1.13)); Rw = RW(90, 88)
-    key_body(HB, f, pos, yaw=90, flex=88, spine=(4, 0, 0), head=(5, 0))
+    key_body(HB, f, pos, yaw=90, flex=88, spine=(4, 0, 0), head=(-30, 0))
     for s, sg in (("L", 1), ("R", -1)):
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.04, 0.0, 0.08), pitch=-40, knee=(0, 0.6, 0))
         palm_on(HB, s, f, (-0.30, sg * 0.20, FZ), (1, sg * 0.2, 0), pose="relaxed", pole=(-0.55, sg * 0.6, FZ + 0.35))
@@ -461,12 +461,13 @@ def trap_arms_up(f, u=1.0, pose="open_alarm", wave=0.0):
         tgt = sh + Vector((0.16 * u + 0.05, sg * (0.00 + 0.02 * wave), 0.36 * u - 0.05))
         d = (tgt - sh).normalized()
         hand_world(HB, s, f, tgt, d, Vector((0, -sg, -0.3)).normalized(), pose=pose, pole=sh + Vector((-0.2, sg * 0.5, -0.4)))
+BASE_UP = 0.20
 for f in range(1190, 1256, 6):
     trap_pose(f, lift=0.03 * math.sin(f / 5.0), lean=10, look=-35, phase=f / 6.0, arms_up=1.0)
     trap_arms_up(f, u=smoothstep((f - 1190) / 40.0), wave=math.sin(f / 4.0))
     key_face(BOY, f, jaw=0.5, brow=1.0)
 GRAB = 1256
-trap_pose(GRAB, lift=0.0, lean=8, look=-35, arms_up=1.0); trap_arms_up(GRAB, u=1.0)
+trap_pose(GRAB, lift=BASE_UP, lean=8, look=-35, arms_up=1.0); trap_arms_up(GRAB, u=1.0)
 CLOTH = O["Boy.clothes"]
 def grip_side(H, s_adult, bone, f, side_sign, up=0.0, fdir=(0, 0, 1), xoff=0.0):
     """a flat palm on the boy's side (side_sign +1 = his left, +y), found by a ray cast onto his rash guard.
@@ -541,7 +542,7 @@ def adults_heave(f, h, extra_up=0.0, stand=0.0):
         adult_stand(H_, f, base, yaw, lean=LN[nm] - 40 * h, knee=kn, look=(18 - 60 * h, 0))
 for f in range(GRAB, 1641, 4):
     h = heave(f); ko = smoothstep((f - KO0) / (KO1 - KO0))
-    trap_pose(f, lift=h, lean=8, look=-35 + 15 * ko, arms_up=1.0, twist=0)
+    trap_pose(f, lift=BASE_UP * smoothstep((f - GRAB + 20) / 20.0) + h, lean=8, look=-35 + 15 * ko, arms_up=1.0, twist=0)
     boy_arms_follow(f); adults_heave(f, h); follow_hands(f)
     if f < KO0: key_face(BOY, f, jaw=0.55, brow=1.0)
     else: key_face(BOY, f, jaw=0.15, brow=0.2 * (1 - ko))
@@ -564,13 +565,13 @@ for hnd, a0, a1 in ((MINUTE, -50 * 6, -59 * 6), (HOUR, -(2 + 50 / 60) * 30, -(2 
 FREE = 1915
 for f in range(1644, FREE + 1, 4):
     h = 0.06 * math.sin((f - 1641) / 18.0) ** 2 if f < 1880 else 0.13 * smoothstep((f - 1880) / 35.0)
-    trap_pose(f, lift=h, lean=4, look=-20, arms_up=1.0)
+    trap_pose(f, lift=BASE_UP + h, lean=4, look=-20, arms_up=1.0)
     boy_arms_follow(f); adults_heave(f, h); follow_hands(f)
     key_face(BOY, f, jaw=0.15, brow=0.0)
     key_face(DAD, f, jaw=0.05, brow=-0.9, squint=0.8)
     key_face(GUARD, f, jaw=0.05, brow=-0.8, squint=0.7)
 # freed: the adults stand up, lifting him; heads and shoulders break the surface together (f1915-1975)
-LIFT2 = [(FREE, 0.13), (1925, 0.28), (1940, 0.50), (1955, 0.63), (1975, 0.68), (1999, 0.70)]
+LIFT2 = [(FREE, 0.33), (1925, 0.43), (1940, 0.56), (1955, 0.65), (1975, 0.69), (1999, 0.70)]
 lf2 = pchip(LIFT2)
 for f in range(FREE, 2000, 3):
     h = lf2(f); u = smoothstep((f - FREE) / 60.0)
@@ -619,7 +620,7 @@ def boy_lie(f):
     key_body(HB, f, loc, yaw=yaw, flex=-90, spine=(0, 0, 0), head=(-8, 10))
     Rw = RW(yaw, -90)
     for s, sg in (("L", 1), ("R", -1)):
-        key_foot_body(HB, s, f, loc, Rw, off=(sg * 0.01, 0, 0), pitch=-15, knee=(0, -0.6, 0.0))
+        key_foot_body(HB, s, f, loc, Rw, off=(sg * 0.01, 0.11, 0), pitch=-15, knee=(0, -0.6, 0.0))
         sh = shoulder(BOY, s, f)
         fwd_local = Ms.to_3x3() @ Vector((1, 0, 0)); lat = Ms.to_3x3() @ Vector((0, 1, 0))
         side_ = (sh - loc); side_ = lat * (1 if side_.dot(lat) > 0 else -1)
@@ -746,6 +747,11 @@ blinks(BOY, [2508, 2570]); blinks(MOM, [2490, 2556]); blinks(DAD, [2300, 2520, 2
 cut(MOM, WALK0 - 1)
 for rig in (BOY, DAD, GUARD, MEDIC, MOM): quat_continuity(rig)
 for nm, (fp, p) in PARK.items(): cut(O[nm], fp)
+# every key from earlier runs' inheritance: reset the rigs to Bezier, then apply the hidden-relocation cuts
+for rig in (BOY, DAD, GUARD, MEDIC, MOM):
+    for fc in id_fcurves(rig):
+        for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'
+apply_cuts()
 log("acting done")
 exec(open(HERE + "/02c_camera.py").read())
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
