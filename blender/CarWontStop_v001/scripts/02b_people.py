@@ -125,7 +125,7 @@ def rim_pt(phi):
 def wheel_grip(f, s, phi):
     a = math.radians(phi); rad = (WEX * math.cos(a) + WUP * math.sin(a)).normalized()
     tng = (-WEX * math.sin(a) + WUP * math.cos(a)).normalized()
-    appr = ((-WN * 0.55 - rad * 0.85) if s == "L" else (-WN * 0.80 - rad * 0.60)).normalized()   # palm from the outside-back of the rim
+    appr = (-WN * 0.55 - rad * 0.85).normalized()   # palm from the outside-back of the rim
     fd = tng.cross(appr).normalized()
     sh = Wh(MARK, "upperarm01." + s)
     if fd.dot(rim_pt(phi) - sh) < 0: fd = -fd
@@ -168,7 +168,7 @@ body_track("Mark", 1, END, pchip([(1, 4.0), (A3, 4.0), (T("B3", 30), 9.0), (E3, 
            twistf=lambda f: 0.0, step=8, ph=0.3)
 GRIP_FR = sorted(set(list(range(1, END, 40)) + [END]))
 for f in GRIP_FR:
-    wheel_grip(f, "L", 152.0); wheel_grip(f, "R", 22.0)
+    wheel_grip(f, "L", 152.0); wheel_grip(f, "R", 2.0)
 # head: eyes on the road, a glance at the speedometer, at his feet when the pedal sinks, then the road
 for f, yw, pt in ((1, 0, 2), (T("B2", 60), 0, 2), (T("B2", 140), 6, 10), (T("B2", 200), 0, 2), (T("B3", 20), -2, 16), (T("B3", 60), -2, 22),
                   (TE("B3", 30), 0, 8), (T("B4", 40), 0, 0), (T("B4", 200), 8, 0), (T("B4", 260), 0, 0), (A5, -4, 4), (E5, 0, -2), (END, 0, -4)):
