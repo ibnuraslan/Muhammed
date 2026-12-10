@@ -183,7 +183,7 @@ Jm = ride_place(540); inv = Jm.inverted(); Rm3 = M.Rotation(R_(yawW(540)), 3, 'Z
 for f in (458, 644):
     JU.body(f, V((0, 0, 0)), 0.0, pitch=RIDE_P); gpose(JU, f, {"hips": [("X", -55)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced at his hips
-for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.04, 0.13, 0.02))), ("hand.R", "shoulder01.R", V((0.04, 0.13, 0.02))),
+for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", "shoulder01.R", V((0.10, 0.13, 0.0))),   # medial: clear of his swinging arms
                   ("foot.L", "pelvis.L", V((0.12, 0.10, -0.04))), ("foot.R", "pelvis.R", V((-0.12, 0.10, -0.04)))):
     sc.frame_set(540); w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_
     for f in (458, 644):
@@ -352,7 +352,7 @@ SB.stand(2800, HUGP + V((0, 0.1, 0)), 0.0); gpose(SB, 2800, NEUT)
 pg = vp([(2805, HUGP + V((0, 0.1, 0))), (2870, V((0.15, -0.30, 0)))])
 SB.locomote(pg, lambda f: 0.0, 2805, 2870, stride=0.9, step=2)
 # the gorilla's left hand closes over his left hand (held back behind him at hip height)
-GRIP = STOP + V((0.26, 0.32, 0.86))
+GRIP = STOP + V((0.36, 0.44, 0.92))      # his arm stretched back, hand clear of his hip
 for f in (2885, 2930):
     HO.key_hand("L", f, GRIP + V((0, 0.0, -0.02)), V((0, 0.5, -1)), V((1, 0, 0)), pole=STOP + V((0.7, 0.2, 1.0)))
     apply_pose(OB["Old"], "L", "relaxed", f)
