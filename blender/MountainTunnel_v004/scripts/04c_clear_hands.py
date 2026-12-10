@@ -74,8 +74,8 @@ for fc in fcurves(W):        # her old right-hand keys inside 8a/8b (incl. the 8
         fc.update()
 for f in list(range(F0, F1 + 1, 4)) + [F1]:
     sc.frame_set(f)
-    # palm_point 8 mm above the deck cloth top (z 0.075); place_hand keeps the palm 12 mm (skin) above that
-    HP["place_hand"](W, "R", f, V((42.12, -70.645, 0.083)), V((0, 0, -1)), V((-1, 0, -0.04)))
+    # palm_point 15 mm above the deck cloth top (z 0.075); place_hand keeps the palm 12 mm (skin) above that
+    HP["place_hand"](W, "R", f, V((42.12, -70.645, 0.090)), V((0, 0, -1)), V((-1, 0, -0.04)))
     HP["apply_pose"](W, "R", "flat_palm", f)      # straight fingers: nothing curls down into the slats
 LOG.append("wife R hand flat beside her hip on the stretcher deck, 1379-1501")
 
