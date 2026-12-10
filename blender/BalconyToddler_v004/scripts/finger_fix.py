@@ -1,5 +1,5 @@
 """FINGER FIX: bring every touching fingertip to 0.5-2.5 mm above its surface (never inside).
-blender -b film.blend --python finger_fix.py -- scan.json out.blend
+blender -b film.blend --python finger_fix.py -- scan.json out.blend [--inside-only]
 For each flagged fingertip (INSIDE, or NEAR 3-8 mm) the two distal joints (fingerN-2, fingerN-3) are flexed or
 opened about their own flex axis (local X) by the smallest angle that puts the pad at ~1.5 mm. The distal skin
 moves rigidly with the bones, so the solve is exact for the pad; the result is keyed on that frame, smoothed over
@@ -12,6 +12,7 @@ from mathutils.bvhtree import BVHTree
 from bpy_extras.anim_utils import action_get_channelbag_for_slot
 A = sys.argv[sys.argv.index("--") + 1:]
 recs = json.load(open(A[0])); OUT = A[1]
+if "--inside-only" in A: recs = [r for r in recs if r["d_mm"] < 0]
 sc = bpy.context.scene
 for o in bpy.data.objects:
     if o.type == 'MESH':
