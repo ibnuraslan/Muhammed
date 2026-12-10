@@ -31,8 +31,8 @@ CAMK = [
     # B2 (from f140): up the cable, through the surface beside LSM-60's hull number, a look across at the ships, over the rail
     (140,      lambda: P(5.0, -12.0, -15.0),  lambda: P(1.4, -5.2, -1.0),    20),
     (190,      lambda: P(5.6, -12.6, -2.2),   lambda: P(10.0, -5.2, 1.2),    21),
-    (205,      lambda: P(6.2, -13.0, 1.7),    lambda: P(17.0, -5.2, 1.9),    23),
-    (B[1] + 60, lambda: P(7.4, -14.8, 3.4),   lambda: P(230.0, 150.0, 10.0), 26),
+    (205,      lambda: P(6.2, -13.0, 1.7),    lambda: P(19.0, -4.6, 3.0),    26),
+    (B[1] + 60, lambda: P(7.4, -14.8, 3.4),   lambda: P(22.8, -4.1, 4.1), 45),      # the deck hands at the bow rail watching the cable
     (B[1] + 130, lambda: P(10.6, -8.2, 7.6),  lambda: P(8.0, 0.0, 2.4),      24),
     (B[2],     lambda: P(12.6, -1.6, 5.0),    lambda: P(0.0, 0.8, 1.8),      26),
     # B3: the crate (logo) and the sailors walking toward the camera; Sailor2 looks up; crane up to the boat; the fleet
