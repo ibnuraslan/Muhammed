@@ -46,7 +46,7 @@ ck(CHOP2 - 30, "JUNGLE", (2.0, 1.4, 1.6), (0.0, 0.2, 1.3))
 ck(CHOP2 - 4, "JUNGLE", (1.65, 2.3, 1.5), (0.0, 0.5, 1.35))
 ck(CHOP2 + 14, "JUNGLE", (1.7, 2.6, 1.55), (0.0, 0.8, 1.3))
 ck(J1 - 20, "JUNGLE", (1.6, 4.4, 2.0), (0.0, 1.3, 1.1))     # r3: he walks out of the jungle toward us
-ck(J1 - 2, "JUNGLE", (1.2, 5.4, 3.2), (0.2, 12.0, 4.0))    # tilt up and away as the flight starts
+ck(J1 - 2, "JUNGLE", (1.2, 5.4, 3.2), (0.2, 12.0, 0.5))    # r4: lift away along the ground ahead (no empty-sky frames)
 chase(J1 + 8, BER0 - 6, 22.0, 3.0, back=8.0)
 # ---- B3/B4 Bering: low on the ice beside the run, around the jump, round to his face for the arrest
 ck(BER0 + 22, "BERING", (2.6, -10.6, 1.35), (0.0, -8.0, 1.0))
@@ -71,8 +71,11 @@ ck(C_STEP - 50, "BERING", (0.85, 1.55, 1.35), (0.9, 0.15, 1.2))
 ck(C_STEP - 6, "BERING", (0.55, 1.08, 0.46), (0.10, 0.45, 0.10))
 ck(C_STEP + 26, "BERING", (1.0, 1.6, 1.35), (0.0, 0.3, 1.5))
 ck(C_OFF + 40, "BERING", (1.6, 1.0, 1.5), (0.0, 2.2, 1.2))
-ck(B[7][0] - 30, "BERING", (1.8, 2.4, 1.8), (0.0, 4.6, 1.0))
-chase(B[7][0] + 6, S0 + 26, 30.0, 2.5, back=8.0)
+# r4: stay on him as he walks off, a short (~0.5 s) high chase over the route, then straight down onto the swimmer
+ck(B[7][0] - 30, "BERING", (1.3, 0.6, 1.7), (0.0, 3.2, 1.1))
+ck(B[7][0] + 2, "BERING", (0.8, 1.4, 3.0), (0.0, 4.4, 0.6))
+chase(B[7][0] + 12, S0 - 10, 24.0, 6.0, back=8.0)
+ck(S0 - 1, "CASPIAN", (1.2, sy(S0 - 1) + 2.6, 3.2), (0.0, sy(S0 - 1) - 0.3, 0.0))
 # ---- B7 the swim: beside him, then THROUGH the water surface, under him, and back up between him and the boat
 def swim_y(f): return sy(f)
 ck(S0 + 40, "CASPIAN", (1.6, swim_y(S0 + 40) + 1.7, 0.9), (0.0, swim_y(S0 + 40) - 0.2, 0.0))
