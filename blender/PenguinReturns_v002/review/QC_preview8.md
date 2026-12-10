@@ -66,3 +66,10 @@ The per-frame data is in `finger_scan_v002.json`.
 - **Hands:** the cooler and table contacts are fixed.
 - **Logo:** reads at 331–396.
 - **Ending:** a side-on two-shot with his hand on the penguin.
+
+## Render check (v002 package, factory startup, full 1080×1920, idle 4-core CPU): PASS
+- Times: frame 1 72 s, frame 350 73 s, frame 940 78 s, frame 1873 99 s (budget 120 s).
+- Libraries 0, unpacked images 0.
+- One camera (`CAM_Film`), no markers.
+- The VO sound strip is packed at frame 1 (its datablock is still named `..._v001_VO.mp3`; it is the same client VO file).
+- Frames 1–1873 at 60 fps.
