@@ -1,6 +1,6 @@
 # PoolDrainTrap_v004: C10 "His Leg Got Trapped In A Pool Drain" (batch 3)
 
-**Status: READY (signed off by the director on ec9b96d; .blend md5 bb83b3dc5c39fbf922bf6120ca2cc0c7). The director's finger-scan fix. Built to the client VO, finger scan 0 hits, render check PASS, preview with VO + SFX watched.** v004 is v003 (signed off, kept unchanged) plus the contact fix below.
+**Status: SUPERSEDED: textures swapped, do not render (replaced by PoolDrainTrap_v005, signed off on 8cce7ac). Was signed off on ec9b96d (.blend md5 bb83b3dc5c39fbf922bf6120ca2cc0c7). The director's finger-scan fix. Built to the client VO, finger scan 0 hits, render check PASS, preview with VO + SFX watched.** v004 is v003 (signed off, kept unchanged) plus the contact fix below.
 
 ## Finger scan (director's mandatory check): 0 hits
 - **What the scan does** (`scripts/finger_scan.py`, run on the delivered file with --factory-startup):

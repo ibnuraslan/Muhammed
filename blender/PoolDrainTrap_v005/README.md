@@ -1,6 +1,6 @@
 # PoolDrainTrap_v005: C10 "His Leg Got Trapped In A Pool Drain" (batch 3)
 
-**Status: v005, the director's texture check fix. Built to the client VO, finger scan 0 hits, render check PASS, preview with VO + SFX watched.** v005 is v004 (signed off, kept unchanged) repackaged with a corrected packager. The animation and the scene are identical.
+**Status: READY (signed off by the director on 8cce7ac; .blend md5 f261bae6293410607d4c8f74568a5cd2). The director's texture check fix. Built to the client VO, finger scan 0 hits, render check PASS, preview with VO + SFX watched.** v005 is v004 (signed off, kept unchanged) repackaged with a corrected packager. The animation and the scene are identical.
 
 ## Texture check (director's urgent check): v004 had 2 wrong textures, fixed here
 - **The bug:** the packager's image de-dup keyed on the name without its ".00N" suffix, plus the size. It merged different GLB textures that share a base name.
