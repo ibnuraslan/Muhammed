@@ -47,11 +47,13 @@ for who in ("Old", "Young"):
         pb.inputs["Subsurface Weight"].default_value = 0.15
         o.data.materials.clear(); o.data.materials.append(m)
     rig = bpy.data.objects[who]; tb = bpy.data.objects[who + ".teeth_base"]
+    rig.data.pose_position = 'REST'; bpy.context.view_layer.update()     # teeth bound box is rest-space: place the light in rest
     bb = [tb.matrix_world @ V(c) for c in tb.bound_box]; ctr = sum(bb, V()) / 8
     hb = rig.pose.bones["head"]; ml = bpy.data.lights.new(who + "_MouthLight", 'POINT'); ml.energy = 0.08; ml.shadow_soft_size = 0.004
     ml.color = (1.0, 0.82, 0.7); lo = bpy.data.objects.new(who + "_MouthLight", ml); bpy.context.scene.collection.objects.link(lo)
     lo.parent = rig; lo.parent_type = 'BONE'; lo.parent_bone = "head"
     lo.matrix_world = M.Translation(ctr + V((0, 0, -0.005)))
+    rig.data.pose_position = 'POSE'; bpy.context.view_layer.update()
     print("MOUTHLIGHT", who, ctr)
 print("LOOKFIX ok")
 bpy.ops.wm.save_as_mainfile(filepath=out)
