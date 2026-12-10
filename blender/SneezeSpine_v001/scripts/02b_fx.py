@@ -135,7 +135,11 @@ GK = [(1, 0.0), (JOLT - 2, 0.0), (JOLT + 6, 6.0)]
 f_, hi = JOLT + 6, True
 while f_ + 16 < X1 - 24:
     f_ += 16 if hi else 12; hi = not hi; GK.append((f_, 6.5 if hi else 2.0))
-GK += [(X1 - 4, 18.0), (X1 + 6, 0.0), (X2 - 6, 18.0), (X2 + 6, 6.0)]
+GK += [(X1 - 4, 9.0)]
+f_, hi = X1 - 4, False                      # during the x-ray the glow keeps throbbing round the window's edge
+while f_ + 16 < X2 - 6:
+    f_ += 16 if hi else 12; hi = not hi; GK.append((f_, 7.0 if hi else 3.0))
+GK += [(X2 + 6, 6.0)]
 f_, hi = X2 + 6, True
 while f_ + 16 < SIT - 6:
     f_ += 16 if hi else 12; hi = not hi; GK.append((f_, 5.0 if hi else 1.5))
@@ -179,11 +183,11 @@ key_val(es, 1, 0.0); key_val(es, WD["trapped"] - 6, 0.0)
 f = WD["trapped"]; k = 0
 while f < X2:
     key_val(es, f, 14.0 if k % 2 == 0 else 2.5); f += 14; k += 1
-key_val(es, X2 - 14, 6.0); key_val(es, X2, 22.0); key_val(es, X2 + 1, 4.0); key_val(es, X5, 4.0)
+key_val(es, X2 - 14, 6.0); key_val(es, X2, 8.0); key_val(es, X2 + 1, 4.0); key_val(es, X5, 4.0)
 f = X5 + 4; k = 0
 while f < WD["relieve"]:
     key_val(es, f, 14.0 if k % 2 == 0 else 2.5); f += 16; k += 1
-key_val(es, WD["relieve"] + 50, 6.0); key_val(es, X6 - 16, 7.0); key_val(es, X6, 22.0)
+key_val(es, WD["relieve"] + 50, 6.0); key_val(es, X6 - 16, 7.0); key_val(es, X6, 7.0)
 for f, c_ in ((1, (1.0, 0.05, 0.02)), (WD["relieve"], (1.0, 0.05, 0.02)), (WD["relieve"] + 50, (0.05, 0.45, 1.0))):
     ec.default_value = (*c_, 1); ec.keyframe_insert("default_value", frame=f)
 for f, c_ in ((1, (1.0, 0.82, 0.12)), (WD["trapped"], (1.0, 0.82, 0.12)), (WD["trapped"] + 14, (0.95, 0.06, 0.03)), (WD["relieve"], (0.95, 0.06, 0.03)),
@@ -250,7 +254,7 @@ for m in SUIT.data.materials:
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.name = "GOWN_MIX"
     nt.links.new(src, mx.inputs["A"]); nt.links.new(ck.outputs["Color"], mx.inputs["B"]); nt.links.new(mx.outputs["Result"], pr.inputs["Base Color"])
     fsk = mx.inputs["Factor"]
-    for f, v in ((1, 0.0), (X3 - 1, 0.0), (X3, 1.0), (X4 - 1, 1.0), (X4, 0.0)):
+    for f, v in ((1, 0.0), (X3 - 1, 0.0), (X3, 1.0), (X4 - 1, 1.0), (X4, 0.0), (X5 - 1, 0.0), (X5, 1.0), (X6 - 1, 1.0), (X6, 0.0)):
         fsk.default_value = v; fsk.keyframe_insert("default_value", frame=f)
     for fc in iter_fcurves(nt.animation_data.action):
         if "GOWN_MIX" in fc.data_path:
@@ -497,7 +501,7 @@ nt.links.new(mul.outputs[0], mx.inputs["Factor"]); nt.links.new(ti.outputs["Colo
 sc["LOGO_CUSH"] = tuple(CUSH.location)
 
 # ================================================================== hard switches where Nora relocates (inside a flash)
-set_hard_switch([NORA], [X3, X4, X6 - 40])
+set_hard_switch([NORA], [X3, X4, X5, X6])
 log("fx done")
 
 # ================================================================== the pill glow floods the frame before the jump to the spine

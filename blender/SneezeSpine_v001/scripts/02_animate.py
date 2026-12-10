@@ -138,6 +138,10 @@ for f in range(JOLT + 24, X2 + 34, 12):
     Mf = rigid(HN, (P0.x, P0.y - 0.02, HN.root_head.z - 0.02 - 0.003 * k), flex=-0.5 + 0.6 * k, side=-2)
     back_hand(f, Mf); hang_local("L", f, Mf, out=0.05, pose="open_alarm")
 key_face(NORA, X2, smile=-0.7, jaw=0.25, brow=-1.0, squint=0.9)
+# x-ray rupture (director round 3): the camera cuts between her spine and her face, so she acts through it
+for f, sm, jw, br, sq in ((X1, -0.5, 0.12, -0.6, 0.6), (WD["ruptured"] + 14, -0.9, 0.35, -1.0, 1.0), (WD["trapped"] + 10, -0.6, 0.15, -0.9, 0.8),
+                          (WD["trapped"] + 60, -0.95, 0.40, -1.0, 1.0), (WD["trapped"] + 110, -0.7, 0.20, -1.0, 0.9)):
+    key_face(NORA, f, smile=sm, jaw=jw, brow=br, squint=sq)
 blinks(NORA, [JOLT + 60, X2 + 50])
 
 # --- B2: the knees buckle, one step back, she drops onto the sofa (seat at the front edge), rocks in pain
@@ -214,6 +218,16 @@ key_face(NORA, WD["nothing"], smile=0.0, jaw=0.0, brow=0.0, squint=0.0)
 key_face(NORA, WD["nothing"] + 20, smile=-0.5, jaw=0.08, brow=-1.0, squint=0.6)       # winces in her sleep
 key_head(NC, WD["nothing"] + 10, 0, 4); key_head(NC, WD["nothing"] + 30, 10, 6)
 
+# ================================================================== NORA: OR again (X5..X6): the cage surgery, seen as an x-ray through the drape
+for f in list(range(X5, X6 - 1, 30)) + [X6 - 1]:
+    M = lying(f, LIE_OR, head=(0, -6))
+    arms_lying_sides(f, M)
+key_face(NORA, X5, smile=0.0, jaw=0.0, brow=-0.2, squint=0.0)
+key_face(NORA, WD["damaged"], smile=-0.3, jaw=0.05, brow=-0.6, squint=0.3)
+key_face(NORA, WD["relieve"] + 10, smile=0.0, jaw=0.0, brow=0.0, squint=0.0)
+key_face(NORA, WD["relieve"] + 60, smile=0.45, jaw=0.02, brow=0.2, squint=0.1)    # the pressure is off: a calm half-smile
+eyes_closed(NORA, X5 - 2, X6 + 2, ramp=2)
+
 # ================================================================== NORA: BED (X4..X5)
 BED = O["BED_Bed"]
 hitb = ray_obj(BED, (BX - 1.35, 0.75, 2.0)); BED_Z = hitb[0].z if hitb[0] is not None else 0.55
@@ -274,7 +288,7 @@ for f, hy, hp, br in ((HL - 40, -12, -14, 0.3), (HL, 14, -10, 1.0), (HL + 40, -1
     key_face(NORA, f, smile=0.1, jaw=0.35, brow=br, squint=0.0)
 
 # ================================================================== NORA: PARK (X6..END)
-WALK0, STOP = X6 - 40, WD["terrified"]
+WALK0, STOP = X6, WD["terrified"]
 PATH0 = Vector((0.0, PY + 4.6, 0)); PATH1 = Vector((0.05, PY + 4.6 - 1.08 * (STOP - WALK0) / 60.0 + 0.35, 0))
 def ease_walk(f):
     u = (f - WALK0) / (STOP - WALK0); u = max(0.0, min(1.0, u))
@@ -418,12 +432,21 @@ for f, fl, hp in ((X3 - 1, 4, 18), (WD["three"], 16, 30), (WD["separate"], 10, 2
 key_face(SURG, X3, smile=0.0, jaw=0.0, brow=-0.3, squint=0.2)
 key_face(SURG, WD["nothing"] + 10, smile=0.0, jaw=0.0, brow=-0.8, squint=0.4)
 blinks(SURG, [X3 + 50, WD["nothing"] + 25])
-rig_vis(SURG, 1, False); rig_vis(SURG, X3, True); rig_vis(SURG, X4, False)
+for f, fl, hp in ((X5, 14, 30), (WD["cage"] - 20, 20, 36), (WD["cage"] + 30, 16, 32), (WD["damaged"], 22, 38), (WD["relieve"], 12, 24), (X6 - 1, 8, 18)):
+    HS.key_root(f, Vector((SP0.x, SP0.y, HS.root_head.z - 0.02)), yaw=0.0, flex=fl * 0.4)
+    key_spine(SC_, f, flex=fl); key_head(SC_, f, 0, hp)
+    plant_feet(SC_, f, {"L": SP0 + Vector((0.12, 0, rest_pt(SURG, "foot.L").z)), "R": SP0 + Vector((-0.12, 0, rest_pt(SURG, "foot.R").z))}, 0.0)
+    sterile_hands(f, rigid(HS, (SP0.x, SP0.y, HS.root_head.z - 0.02), flex=fl * 0.4))
+key_face(SURG, X5, smile=0.0, jaw=0.0, brow=-0.6, squint=0.4)
+key_face(SURG, WD["relieve"] + 20, smile=0.5, jaw=0.0, brow=0.3, squint=0.3)      # behind the mask: the eyes smile
+blinks(SURG, [X5 + 60, WD["damaged"] + 40])
+rig_vis(SURG, 1, False); rig_vis(SURG, X3, True); rig_vis(SURG, X4, False); rig_vis(SURG, X5, True); rig_vis(SURG, X6, False)
 
 # ================================================================== Nora visibility (one instance on screen)
 rig_vis(NORA, 1, True)
 
 exec(open(HERE + "/02b_fx.py").read())
+exec(open(HERE + "/02d_xray.py").read())
 exec(open(HERE + "/02c_camera.py").read())
 for r in (NORA, SURG): quat_continuity(r); quat_continuity(r) if False else None
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
