@@ -1,6 +1,6 @@
 # WeepingStatue v004: B03 "The Weeping Jesus Statue", animated-look rebuild
 
-**Status: AWAITING DIRECTOR REVIEW** (not yet approved; do not send to the client or the farm before the director's OK).
+**Status: READY** (director sign-off 2026-12-10: md5 091df1b93c47454867bd2c46d58506ea verified, preview watched; keyed-cut camera structure and 16 spp accepted).
 
 Vertical true-story short, 1080 × 1920, 60 fps, Cycles, timed to the client VO (`WeepingStatue_v004_VO.mp3`, the same
 recording as v003, md5 97ffb2a4b819d59c386f0e6cbc6ed55a). The client never rendered v003. This version restyles every
