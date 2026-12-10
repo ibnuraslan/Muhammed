@@ -183,7 +183,7 @@ def brow(rig, f, mm, side=('L', 'R')):
     sd = sad_at(rig, f)
     for s in side:
         sg = 1 if s == 'L' else -1
-        mm_ = mm * 1.6
+        mm_ = mm * 1.3
         for b, v in (('oculi01.', Vector((-sg * sd * 0.001, 0, mm_ / 1000.0 + sd * 0.005))), ('oculi02.', Vector((0, 0, mm_ / 1000.0 - sd * 0.001)))):
             bn = rig.data.bones[b + s]
             loc = bn.matrix_local.to_3x3().inverted() @ v
@@ -238,7 +238,8 @@ def strand_hair(objs, part):
             if not pr.inputs['Normal'].is_linked: nt.links.new(bmp.outputs['Normal'], pr.inputs['Normal'])
             tg = nt.nodes.new('ShaderNodeTangent'); tg.direction_type = 'UV_MAP'
             if 'Specular Tangent' in pr.inputs: nt.links.new(tg.outputs['Tangent'], pr.inputs['Specular Tangent'])
-            if 'Anisotropic' in pr.inputs: pr.inputs['Anisotropic'].default_value = 0.8
+            if 'Anisotropic' in pr.inputs: pr.inputs['Anisotropic'].default_value = 0.4
+            if 'Specular IOR Level' in pr.inputs: pr.inputs['Specular IOR Level'].default_value = 0.25
             if not pr.inputs['Roughness'].is_linked: pr.inputs['Roughness'].default_value = 0.35
             pr.inputs['Coat Weight'].default_value = 0.0
 
@@ -331,7 +332,7 @@ def add_cutaway(rig, objs, side='L'):
             w2.inputs['Scale'].default_value = 520; w2.inputs['Distortion'].default_value = 6; w2.inputs['Detail'].default_value = 4; w2.inputs['Detail Scale'].default_value = 3
             for w in (w1, w2): nt.links.new(t2.outputs['Object'], w.inputs['Vector'])
             sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(t2.outputs['Object'], sep.inputs[0])
-            zr = nt.nodes.new('ShaderNodeMapRange'); zr.inputs['From Min'].default_value = 0.012; zr.inputs['From Max'].default_value = 0.017
+            zr = nt.nodes.new('ShaderNodeMapRange'); zr.inputs['From Min'].default_value = 0.008; zr.inputs['From Max'].default_value = 0.022
             nt.links.new(sep.outputs['Z'], zr.inputs['Value'])
             mixf = nt.nodes.new('ShaderNodeMix'); mixf.data_type = 'FLOAT'
             nt.links.new(zr.outputs[0], mixf.inputs[0]); nt.links.new(w1.outputs['Fac'], mixf.inputs[2]); nt.links.new(w2.outputs['Fac'], mixf.inputs[3])
@@ -667,11 +668,13 @@ gA, oA = make_girl('MiaA', 0.15, TOP_A, loc=(0, 0, 0))
 gB, oB = make_girl('MiaB', 0.15, TOP_A, loc=(X2, 0, 0))
 g13, o13 = make_girl('Mia13', 0.26, (0.05, 0.55, 0.6), clothes=('female_casualsuit01',), loc=(X3, 0.15, 0))
 g19, o19 = make_girl('Mia19', 0.38, (0.95, 0.7, 0.1), clothes=('female_casualsuit02',), loc=(X4, -0.06, 0))
+warm_skin(o19, col=(0.95, 0.55, 0.42), k=0.35)
 k1, ok1 = make_kid('KidA', 0.27, 1.0, (0.1, 0.6, 0.15), 'short02', (0.12, 0.07, 0.04), 'young_african_male', {'african': 0.9, 'caucasian': 0.1, 'asian': 0.0}, (X3 + 1.0, 0.3, 0), -62, ('male_casualsuit02',))
 k2, ok2 = make_kid('KidB', 0.26, 0.0, (0.08, 0.2, 0.8), 'bob01', (0.1, 0.06, 0.03), 'young_asian_female', {'asian': 0.9, 'caucasian': 0.1, 'african': 0.0}, (X3 + 1.45, 0.05, 0), -55, ('female_casualsuit01',))
-mom, omom = make_adult('Mom', 0.0, (0.1, 0.18, 0.5), 'ponytail01', (0.25, 0.14, 0.07), 'middleage_caucasian_female', (0.35, 0.55, 0), -22, ('female_elegantsuit01',))
+mom, omom = make_adult('Mom', 0.0, (0.1, 0.18, 0.5), 'ponytail01', (0.25, 0.14, 0.07), 'middleage_caucasian_female', (0.8, 0.85, 0), -38, ('female_elegantsuit01',))
 surg, osurg = make_adult('Surgeon', 1.0, (0.1, 0.45, 0.55), 'short02', (0.1, 0.06, 0.03), 'middleage_african_male', (X2 + 0.05, 1.55, 0), 0, ('male_worksuit01',), race={'african': 0.8, 'caucasian': 0.2, 'asian': 0.0})
 gloves(osurg)
+for o_ in [k2] + ok2: o_.hide_render = True; o_.hide_viewport = True
 k3, ok3 = make_kid('KidC', 0.28, 1.0, (0.8, 0.08, 0.12), 'short04', (0.5, 0.3, 0.12), 'young_caucasian_male', None, (X3 + 1.7, 0.25, 0), -50, ('male_casualsuit04',))
 
 # OR girl lies on her back on the table: head toward +y, face up
@@ -711,7 +714,7 @@ mw_ = cap.matrix_world.copy(); cap.parent = surg; cap.parent_type = 'BONE'; cap.
 bpy.context.view_layer.update(); cap.matrix_world = mw_
 hair_s.hide_render = True; hair_s.hide_viewport = True
 for s_, sg_ in (('L', 1), ('R', -1)):
-    aim(g13, 'upperarm01.' + s_, 1, (sg_ * 0.1, -0.05, -1.0)); aim(g13, 'lowerarm01.' + s_, 1, (-sg_ * 0.08, -0.22, -0.97))
+    aim(g13, 'upperarm01.' + s_, 1, (sg_ * 0.17, 0.04, -1.0)); aim(g13, 'lowerarm01.' + s_, 1, (sg_ * 0.04, -0.2, -0.98))
     apply_pose(g13, s_, 'relaxed', 1)
 for s_, sg_ in (('L', 1), ('R', -1)):
     aim(gB, 'upperarm01.' + s_, 1, (sg_ * 0.18, 0.06, -1.0)); aim(gB, 'lowerarm01.' + s_, 1, (sg_ * 0.08, -0.12, -1.0))
@@ -857,7 +860,7 @@ def brow_blink(rig, f, up=7.0, hold=20, ramp=14, mat_=None, rest=None):
 # beat 5: one big slow raise -> lid opens wide
 brow(gA, b5 + 40, 0); lids(gA, b5 + 40, DROOP)
 brow(gA, b5 + 110, 8); lids(gA, b5 + 110, -0.18)
-node_key(cutA['shellmat'], 'FrontGlow', b5 + 40, 0); node_key(cutA['shellmat'], 'FrontGlow', b5 + 110, 3.0)
+node_key(cutA['shellmat'], 'FrontGlow', b5 + 40, 0); node_key(cutA['shellmat'], 'FrontGlow', b5 + 110, 0.8)
 # beat 6: relax -> lid closes; repeat once faster
 brow(gA, b5 + 150, 8); lids(gA, b5 + 150, -0.18)
 brow(gA, b5 + 190, 0); lids(gA, b5 + 190, 1.0); node_key(cutA['shellmat'], 'FrontGlow', b5 + 190, 0)
@@ -889,7 +892,7 @@ for i, (dx, dz) in enumerate([(-0.003, -0.0105), (-0.0033, -0.0118), (-0.0038, -
     path_.append(p_ or (gA.matrix_world @ (elA + Vector((dx, -0.012, dz)))))
 hb = gA.pose.bones['head']
 tear.parent = gA; tear.parent_type = 'BONE'; tear.parent_bone = 'head'
-fr_ = [1, 12, 30, 60, 105, 165]
+fr_ = [1, 10, 25, 45, 70, 100]
 sz_ = [0.0016, 0.0026, 0.0027, 0.0026, 0.0025, 0.0024]
 tear.rotation_mode = 'QUATERNION'
 def _interp(keys, f):
@@ -906,9 +909,9 @@ for f_ in list(range(1, 166, 6)) + [165]:
     n_ = (bodyA.matrix_world.to_3x3() @ nrm_).normalized(); w_ = bodyA.matrix_world @ loc_
     z_ = _interp(list(zip(fr_, sz_)), f_)
     q_ = n_.to_track_quat('Z', 'Y')
-    tear.matrix_world = Matrix.Translation(w_ + n_ * z_ * 0.5) @ q_.to_matrix().to_4x4() @ Matrix.Diagonal((z_, z_ * 1.3, z_ * 0.55, 1))
+    tear.matrix_world = Matrix.Translation(w_ + n_ * z_ * 0.5) @ q_.to_matrix().to_4x4() @ Matrix.Diagonal((z_ * 0.85, z_ * 1.9, z_ * 0.5, 1))
     tear.keyframe_insert('location', frame=f_); tear.keyframe_insert('rotation_quaternion', frame=f_); tear.keyframe_insert('scale', frame=f_)
-vis(tear, ((1, True), (170, False)))
+vis(tear, ((1, True), (108, False)))
 
 # --- Mia B (OR, asleep): breathing, ECG, lamp burst, sling threading
 lids(gB, 1, 1.0); brow(gB, 1, 0)
@@ -917,7 +920,7 @@ lamp_bulbm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].defaul
 es = lamp_bulbm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
 for f, v in ((1, 0.6), (b3 + 112, 0.6), (b3 + 118, 7), (b3 + 136, 4)):
     es.default_value = v; es.keyframe_insert('default_value', frame=f)
-for f, v in ((1, 0), (b3 + 112, 0), (b3 + 118, 600), (b3 + 150, 450)):
+for f, v in ((1, 0), (b3 + 112, 0), (b3 + 118, 260), (b3 + 150, 200)):
     or_spot.data.energy = v; or_spot.data.keyframe_insert('energy', frame=f)
 cut_open(cutB, 1, 1e-4); cut_open(cutB, b4 + 120, 1e-4); cut_open(cutB, b4 + 170, 0.031); cut_open(cutB, b5 + 10, 0.031)
 slingB.data.bevel_factor_mapping_end = 'SPLINE'
@@ -955,6 +958,8 @@ for o in (cutB['slot'], cutB['outline']):
 node_key(cutB['shellmat'], 'FrontGlow', b5 - 70, 0); node_key(cutB['shellmat'], 'FrontGlow', b5 - 50, 4); node_key(cutB['shellmat'], 'FrontGlow', b5 - 20, 1.5)
 
 # mom: watches Mia, a smile builds, small nods
+for o_ in [mom] + [o for o in omom if o.type == 'MESH']:
+    vis(o_, ((1, True), (b7 + 10, False)))
 breathe(mom, 1, b8, amp=1.0, period=190, phase=0.5)
 head_turn(mom, 1, -18, 14, 0); head_turn(mom, b6, -18, 14, 0)
 for k_, f_ in enumerate(range(b6 + 40, b7 + 200, 22)):
@@ -963,7 +968,7 @@ mouth(mom, 1, 0.8, 0.5); mouth(mom, b6 + 20, 1.0, 0.6); mouth(mom, b6 + 150, 1.5
 brow(mom, b6 + 20, 0); brow(mom, b6 + 120, 4); brow(mom, b7 + 100, 2)
 # surgeon: breathes, leans in a little, looks at her face
 breathe(surg, 1, b5, amp=0.8, period=220)
-head_turn(surg, b3, 0, 0, 0); head_turn(surg, b3 + 200, 6, 6, 0); head_turn(surg, b4 + 100, 2, 10, 0)
+head_turn(surg, b3, 0, 28, 0); head_turn(surg, b3 + 200, 6, 32, 0); head_turn(surg, b4 + 100, 2, 30, 0)
 
 # --- corridor: Mia13 at her locker, classmates point and whisper
 lids(g13, 1, 0.3); brow(g13, 1, 0)
@@ -1091,8 +1096,8 @@ SEG.append([
     irisKey(gB, b3 + 8, 0.11),
     (b3 + 45, eB + V((-0.02, -0.2, 0.2)), fB + V((0, -0.06, 0)), 45),
     (b3 + 62, eB + V((-0.02, -0.26, 0.2)), fB + V((0, -0.06, 0)), 45),
-    (b3 + 80, V((X2 + 0.4, fB.y - 1.35, 1.55)), V((X2 + 0.02, fB.y + 0.35, 1.35)), 26),
-    (b3 + 205, V((X2 - 0.3, fB.y - 1.05, 1.5)), V((X2 + 0.03, fB.y + 0.3, 1.3)), 28),
+    (b3 + 80, V((X2 + 1.0, fB.y - 0.35, 1.45)), V((X2, fB.y + 0.3, 1.3)), 28),
+    (b3 + 205, V((X2 + 0.85, fB.y - 0.05, 1.5)), V((X2, fB.y + 0.35, 1.28)), 30),
     (b3 + 226, fB + V((-0.1, -0.3, 0.25)), fB + V((0, -0.06, 0)), 50),
     (b4 + 20, fB + V((-0.08, -0.28, 0.25)), fB + V((0, -0.06, 0)), 50),
     (b4 + 120, eB + V((0.03, -0.14, 0.2)), eB + V((0, 0, 0.004)), 60),
@@ -1106,8 +1111,11 @@ SEG.append([
     (b5 + 60, eA + V((0.03, -0.12, 0.014)), eA + V((0, 0, 0.008)), 60),
     (b5 + 140, fA + V((0.05, -0.24, 0.03)), fA + V((0.012, 0, 0.012)), 50),
     (b5 + 230, fA + V((-0.06, -0.30, 0.02)), fA, 50),
-    (b6 + 50, TW + V((-0.3, -1.35, 0.1)), TW + V((0, 0, 0.12)), 30),
-    (b6 + 160, TW + V((0.25, -1.3, 0.08)), TW + V((0, 0, 0.12)), 30),
+    (b6 + 15, fA + V((-0.04, -0.29, 0.015)), fA, 50),
+    (b6 + 50, TW + V((-0.3, -1.45, 0.1)), TW + V((0, 0, 0.12)), 26),
+    (b6 + 120, fM + V((-0.1, -0.75, 0.02)), fM + V((0, 0, -0.03)), 45),
+    (b6 + 175, TW + V((0.2, -1.4, 0.08)), TW + V((0, 0, 0.12)), 26),
+    (b7 - 28, TW + V((0.15, -1.35, 0.08)), TW + V((0, 0, 0.12)), 26),
     (b7, fA + V((0.06, -0.34, 0.0)), fA, 50),
     (b7 + 120, fA + V((-0.08, -0.32, 0.01)), fA, 50),
     (b7 + 260, fA + V((0.04, -0.30, 0.0)), fA, 50),
@@ -1119,7 +1127,7 @@ SEG.append([
     irisKey(g13, b8, 0.045, s='R'),
     irisKey(g13, b8 + 12, 0.11, s='R'),
     (b8 + 60, e13 + V((0.1, -0.6, -0.02)), e13 + V((0.05, 0, -0.05)), 40),
-    (b8 + 170, e13 + V((-0.2, -1.7, -0.4)), e13 + V((0.55, 0.15, -0.25)), 30),
+    (b8 + 170, e13 + V((-0.1, -1.8, -0.2)), e13 + V((0.35, 0.15, -0.12)), 34),
     (b8 + 300, e13 + V((-0.25, -0.75, -0.1)), e13 + V((0.05, 0, -0.03)), 45),
     irisKey(g13, b9 - 8, 0.10, s='R'),
     irisKey(g13, b9 - 1, 0.055, s='R'),
