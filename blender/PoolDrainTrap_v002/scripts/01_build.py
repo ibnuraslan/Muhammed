@@ -455,6 +455,16 @@ for i, dx in enumerate((-5.5, 5.5, -9.0, 9.0)):
     pl = box("HospPlanter%d" % i, (1.6, 1.6, 0.7), (HX + dx, 2.0, 0.35), M_TERRA, bevel=0.03); to_col(pl, C_HOSP)
     o = PALM_SRC.copy(); o.data = PALM_SRC.data; bpy.context.collection.objects.link(o); o.name = "HospPalm%d" % i
     o.scale = (0.55, 0.55, 0.55); place(o, (HX + dx, 2.0, 0.7), random.uniform(0, 360), C_HOSP)
+# the lobby is not a bare room (director fix 4): a reception counter, two potted palms, warm wall art (no text)
+cnt = box("LobbyCounter", (3.2, 0.8, 1.05), (HX + 1.2, 11.6, 0.52), M_WOOD, bevel=0.03); to_col(cnt, C_HOSP)
+ctop = box("LobbyCounterTop", (3.4, 0.95, 0.06), (HX + 1.2, 11.6, 1.08), M_WHITE, bevel=0.01); to_col(ctop, C_HOSP)
+for i, (dx, rz) in enumerate(((-3.0, 40.0), (3.1, 160.0))):
+    pt = cyl("LobbyPot%d" % i, 0.35, 0.6, (HX + dx, 12.2, 0.3), M_TERRA, verts=32); to_col(pt, C_HOSP)
+    o = PALM_SRC.copy(); o.data = PALM_SRC.data; bpy.context.collection.objects.link(o); o.name = "LobbyPalm%d" % i
+    o.scale = (0.33, 0.33, 0.33); place(o, (HX + dx, 12.2, 0.6), rz, C_HOSP)
+for i, (dx, col) in enumerate(((-1.6, (0.95, 0.65, 0.20)), (-0.4, (0.20, 0.60, 0.75)), (2.2, (0.90, 0.40, 0.35)))):
+    fr_ = box("LobbyArtFrame%d" % i, (0.95, 0.05, 0.75), (HX + dx, 12.88, 1.85), M_WHITE, bevel=0.01); to_col(fr_, C_HOSP)
+    art = box("LobbyArt%d" % i, (0.80, 0.05, 0.60), (HX + dx, 12.85, 1.85), mat("M_LobbyArt%d" % i, col, rough=0.6), bevel=0.0); to_col(art, C_HOSP)
 
 def rsock(r, lo, hi):
     want = 'VECTOR' if r.data_type == 'FLOAT_VECTOR' else 'VALUE'
@@ -690,6 +700,13 @@ for nm, g, ag, rc, hr, sk_, eb, ht, wt, mu, cl, texn, hcol, stint in SPEC:
             if n.type == 'GROUP' and "IrisMajorColor" in n.inputs:
                 n.inputs["IrisMajorColor"].default_value = (0.13, 0.07, 0.03, 1); n.inputs["IrisMinorColor"].default_value = (0.05, 0.03, 0.01, 1)
 eye_group_fix()
+# smiles: the bone-driven smile barely reads on this rig, so the MPFB expression units go on as animatable shape keys
+from bl_ext.user_default.mpfb.services.targetservice import TargetService
+XU = "/root/.config/blender/5.2/extensions/user_default/mpfb/data/targets/expression/units/caucasian/"
+for nm in ("Boy", "Mom", "Dad"):
+    bd = [c for c in RIGS[nm].children if c.type == 'MESH' and c.name.endswith(".body")][0]
+    for un in ("mouth-corner-puller", "mouth-upward-retraction", "eye-left-slit", "eye-right-slit", "mouth-open"):
+        TargetService.load_target(bd, XU + un + ".target.gz", weight=0.0, name="x_" + un)
 EG = bpy.data.node_groups.get("EnhancedEye")
 for n in (EG.nodes if EG else []):
     if n.type == 'MATH' and abs(n.inputs[1].default_value - 0.92) < 1e-4: n.inputs[1].default_value = 0.96

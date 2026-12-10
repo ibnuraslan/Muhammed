@@ -2,7 +2,7 @@
 python3 00_textures.py <out_dir>
   boy_suit      female_casualsuit02 -> cyan rash-guard top (orange trims kept as accents), red-orange swim shorts
   guard_suit    female_casualsuit02 -> lifeguard red tee, navy shorts
-  mom_suit      female_casualsuit01 -> plain magenta tee (director fix: no print / no text on the tee), jeans kept
+  mom_suit      female_casualsuit01 -> magenta tee with a larger, clean DA KRAS FILMS logo (white) on the chest, jeans kept
   dad_suit      male_casualsuit04   -> teal tee (print removed), jeans kept
   medic_suit    male_casualsuit01   -> navy shirt and trousers"""
 import sys, os
@@ -42,18 +42,18 @@ for name, tee_c, trim_c, bot_c in (("boy_suit", (0.02, 0.55, 0.85), (1.0, 0.45, 
     tee, trim, bot = regions(a)
     a = recolor(a, tee, tee_c, 0.7); a = recolor(a, trim, trim_c, 0.7); a = recolor(a, bot, bot_c, 0.85)
     save(a, name)
-# ---- mom: female_casualsuit01, plain magenta tee (the logo lives on the towel-kiosk sign; MOM_LOGO=1 restores the tee logo)
+# ---- mom: female_casualsuit01, magenta tee + our logo, larger (director: keep it, readable >= 1.5 s in the ending)
 a = load("female_casualsuit01"); tee, trim, bot = regions(a)
 a = paint_disc(a, 1605, 565, 250, np.median(a[tee], axis=0), rng)
 tee, trim, bot = regions(a)
 a = recolor(a, tee, (0.80, 0.05, 0.45), 0.7); a = recolor(a, trim, (1.0, 0.85, 0.2), 0.7)
-if os.environ.get("MOM_LOGO") == "1":
+if os.environ.get("MOM_LOGO", "1") == "1":
   lg = Image.open(LOGO_W).convert("RGBA")
   H, W, _ = a.shape
-  lw = 400; lh = int(lg.size[1] * lw / lg.size[0])
+  lw = int(os.environ.get("MOM_LOGO_W", "420")); lh = int(lg.size[1] * lw / lg.size[0])
   lg = lg.resize((lw, lh), Image.LANCZOS).rotate(-90, expand=True)   # the chest panel's UV runs sideways (print orientation)
   la = np.array(lg).astype(np.float32) / 255.0
-  cx, cy = 1605, 565; h2, w2 = la.shape[0] // 2, la.shape[1] // 2
+  cx, cy = int(os.environ.get("MOM_LOGO_CX", "1605")), int(os.environ.get("MOM_LOGO_CY", "485")); h2, w2 = la.shape[0] // 2, la.shape[1] // 2
   sub = a[cy - h2:cy - h2 + la.shape[0], cx - w2:cx - w2 + la.shape[1]]
   al = la[..., 3:4]; sub[:] = sub * (1 - al) + la[..., :3] * al
 save(a, "mom_suit")

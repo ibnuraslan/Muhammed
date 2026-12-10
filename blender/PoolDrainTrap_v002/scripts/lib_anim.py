@@ -197,8 +197,9 @@ def key_face(rig, f, smile=0.0, jaw=0.0, brow=0.0, squint=0.0, pucker=0.0):
         out = Vector((sx, 0, 0))
         for b, amt in (("risorius03." + s, 14), ("levator05." + s, 10), ("oris04." + s, 8)):
             if b in rig.pose.bones:
-                q = nudge_q(rig, b, up + out * 0.7, amt) if smile >= 0 else nudge_q(rig, b, -up + out * 0.2, amt)
-                pb = rig.pose.bones[b]; pb.rotation_quaternion = Quaternion().slerp(q, abs(smile)); pb.keyframe_insert("rotation_quaternion", frame=f)
+                g = max(1.0, abs(smile))       # smile > 1: a bigger grin (the angle scales, the slerp factor stays <= 1)
+                q = nudge_q(rig, b, up + out * 0.7, amt * g) if smile >= 0 else nudge_q(rig, b, -up + out * 0.2, amt * g)
+                pb = rig.pose.bones[b]; pb.rotation_quaternion = Quaternion().slerp(q, min(1.0, abs(smile))); pb.keyframe_insert("rotation_quaternion", frame=f)
         for b in ("oculi01." + s, "oculi02." + s):
             if b in rig.pose.bones:
                 q = nudge_q(rig, b, up, 10) if brow >= 0 else nudge_q(rig, b, -up - out * 0.5, 10)

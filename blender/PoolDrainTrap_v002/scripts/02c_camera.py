@@ -44,9 +44,9 @@ SEGS = [
     (690,  lambda: P(0.05, -1.20, -1.12), lambda: grate_grab(690).lerp(face(BOY, 690), 0.75), 20),
     (735,  lambda: P(0.20, -1.15, -1.05), lambda: grate_grab(735).lerp(face(BOY, 735), 0.6), 20),
     (762,  lambda: P(0.35, -0.95, -1.05), lambda: face(BOY, 762).lerp(P(0.45, 0.0, FZ), 0.3), 21),
-    (812,  lambda: P(0.10, -0.60, -1.33), lambda: face(BOY, 812).lerp(HOLE, 0.2), 24),
-    (862,  lambda: P(0.12, -0.55, -1.34), lambda: face(BOY, 862).lerp(HOLE, 0.2), 26),
-    (905,  lambda: P(0.14, -0.52, -1.34), lambda: face(BOY, 905).lerp(HOLE, 0.2), 26),
+    (812,  lambda: P(0.44, -0.32, -1.395), lambda: face(BOY, 812) + P(0, 0, -0.02), 24),   # floor level across the drain: his face, not his hair
+    (862,  lambda: P(0.42, -0.28, -1.395), lambda: face(BOY, 862) + P(0, 0, -0.02), 25),
+    (905,  lambda: P(0.40, -0.24, -1.39), lambda: face(BOY, 905) + P(0, 0, -0.02), 25),
     (955,  lambda: P(0.62, -0.40, -1.12), lambda: face(BOY, 955), 24),
     (995,  lambda: P(0.78, -0.56, -1.05), lambda: face(BOY, 995), 24),
     (1014, lambda: P(0.95, -0.55, -1.15), lambda: HOLE.lerp(face(BOY, 1014), 0.55), 20),
@@ -92,7 +92,7 @@ SEGS = [
     (2420, lambda: P(HX - 0.6, -3.6, 1.25), lambda: fam(2420), 26),
     (2470, lambda: P(HX - 0.9, -2.0, 1.25), lambda: fam(2470), 28),
     (2500, lambda: P(HX - 1.05, -1.75, 0.80), lambda: fam(2500) + P(0, 0, 0.45), 26),
-    (2600, lambda: P(HX - 0.70, -0.70, 0.95), lambda: face(BOY, 2600).lerp(face(MOM, 2600), 0.35) + P(0, 0, 0.05), 30),
+    (2600, lambda: P(HX - 0.80, -0.85, 1.00), lambda: face(BOY, 2600).lerp(Wh(MOM, "spine03"), 0.45), 28),   # Mom's tee logo stays in frame
   ],
 ]
 FLASH = [(2332, (1.0, 0.15, 0.10))]

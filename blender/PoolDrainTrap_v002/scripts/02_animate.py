@@ -39,6 +39,12 @@ exec(open(HERE + "/lib_story.py").read())
 CB, CD, CG, CM, CMo = CTRL["Boy"], CTRL["Dad"], CTRL["Guard"], CTRL["Medic"], CTRL["Mom"]
 HB, HD, HG, HM, HMo = HUM["Boy"], HUM["Dad"], HUM["Guard"], HUM["Medic"], HUM["Mom"]
 
+def key_smile(rig, f, v):
+    """shape-key smile (MPFB expression units): v 0..1 warm smile, the corners up, a little cheek squint"""
+    bd = [c for c in rig.children if c.type == 'MESH' and c.name.endswith(".body")][0]
+    kb = bd.data.shape_keys.key_blocks
+    for k, w in (("x_mouth-corner-puller", 1.0), ("x_mouth-upward-retraction", 0.25), ("x_eye-left-slit", 0.2), ("x_eye-right-slit", 0.2), ("x_mouth-open", 0.05)):
+        kb[k].value = v * w; kb[k].keyframe_insert("value", frame=f)
 def rig_vis(rig, f, show):
     for o in [rig] + [c for c in rig.children]:
         vis(o, f, show)
@@ -293,6 +299,7 @@ for f in range(TP, 226, 8):
     key_face(BOY, f, smile=0.85, jaw=0.20 + 0.12 * math.sin(f / 7.0), brow=0.35)
 for f in range(TP, 600, 8):
     c = ring_center(f) + Vector((0.8, 1.35, 0.0)); key_ring(f, c, tilt=(2.0 * math.sin(f / 19.0), 2.5 * math.sin(f / 15.0)))
+key_smile(BOY, TP - 1, 0.0); key_smile(BOY, TP, 0.9); key_smile(BOY, 226, 0.9); key_smile(BOY, 240, 0.0)      # laughing in the ring (shape-key smile)
 # the dunk: lean far forward over the ring, the face into the water (f226-262), back up (f262-300)
 for f, lean, look, dz in ((232, 30, 10, -0.02), (242, 58, 22, -0.05), (252, 62, 26, -0.06), (262, 55, 18, -0.05), (276, 20, 0, -0.02), (290, 8, -8, 0.0)):
     ring_pose(f, lean=lean * 0.6, look=look, kick=0.6, dz=dz * 6.0)
@@ -393,7 +400,7 @@ for f in (750, 780, 810, 840, 865):
     u = smoothstep((f - 750) / 115.0)
     pos = Vector((-0.90 + 0.02 * u, -0.06, -1.10 - 0.04 * u))
     flex = 92
-    key_body(HB, f, pos, yaw=90, flex=flex, spine=(8, 0, 0), head=(-32, 0))
+    key_body(HB, f, pos, yaw=90, flex=flex, spine=(8, 0, 0), head=(-32 - 18 * smoothstep((f - 750) / 60.0), 0))   # lift the face toward the drain (director: his face must read)
     Rw = RW(90, flex)
     for s, sg in (("L", 1), ("R", -1)):
         k = math.sin(f / 8.0 + (0 if s == "L" else math.pi))
@@ -408,7 +415,7 @@ for f in (750, 780, 810, 840, 865):
 # ---------------------------------------------------------------- B5: reaching in, the push-up, the leg sucked in, the struggle
 for f in (880, 910, 940):
     pos = Vector((-0.74, -0.06, -1.12)); Rw = RW(90, 92)
-    key_body(HB, f, pos, yaw=90, flex=92, spine=(8, 0, 0), head=(-28, 0))
+    key_body(HB, f, pos, yaw=90, flex=92, spine=(8, 0, 0), head=(-50, 0))
     for s, sg in (("L", 1), ("R", -1)):
         k = math.sin(f / 8.0 + (0 if s == "L" else math.pi))
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.04, 0.06 * k, 0.08), pitch=-40, knee=(0, 0.6, 0))
@@ -418,7 +425,7 @@ for f in (880, 910, 940):
 # arm out, both palms on the floor (f955-975), push up and swing the hips forward over the hole (975-1015)
 for f in (958, 975):
     pos = Vector((-0.74, -0.05, -1.12)); Rw = RW(90, 88)
-    key_body(HB, f, pos, yaw=90, flex=88, spine=(4, 0, 0), head=(-30, 0))
+    key_body(HB, f, pos, yaw=90, flex=88, spine=(4, 0, 0), head=(-45, 0))
     for s, sg in (("L", 1), ("R", -1)):
         key_foot_body(HB, s, f, pos, Rw, off=(sg * 0.04, 0.0, 0.08), pitch=-40, knee=(0, 0.6, 0))
         palm_on(HB, s, f, (-0.30, sg * 0.20, FZ), (1, sg * 0.2, 0), pose="relaxed", pole=(-0.55, sg * 0.6, FZ + 0.35))
@@ -784,16 +791,16 @@ for f in range(HUG - 8, END + 1, 4):
         fs(f); bsh = Wh(BOY, "upperarm01." + sb)
         palm_on(HB, sb, f, Pw, (-side_ * 0.8 + Vector((0, 0, -0.2))).normalized(), normal=tuple(fw_), pose="relaxed",
                 pole=bsh + Vector((0, 0.35, -0.30)) + side_ * 0.15, skin=0.014)
-    # the free hands: Mom's on her heart, Dad's relaxed with a bent elbow
+    # the free hands relaxed with a bent elbow (Mom's stays off her chest: the logo on her tee must read)
     fm = "R" if sM == "L" else "L"; fd = "R" if sD == "L" else "L"
-    e, fw_m, up_m = face_axes(MOM, f); ch = Wh(MOM, "spine03") + fw_m * 0.13 + Vector((0, 0, 0.02))
-    hand_world(HMo, fm, f, ch, (Vector((0, 0, 1)) * 0.6 + (Wh(BOY, "spine01") - ch).normalized() * 0.4).normalized(), -fw_m, pose="relaxed",
-               pole=Wh(MOM, "upperarm01." + fm) + Vector((0, 0, -0.35)) - (Wh(BOY, "spine01") - Wh(MOM, "spine01")).normalized() * 0.3)
+    hang_hand(CMo, fm, f, swing=0.03, out=0.03, bend=0.30)
     hang_hand(CD, fd, f, swing=0.02, bend=0.35)
 for f in range(WALK0, END + 1, 15):
-    key_face(BOY, f, smile=1.0, jaw=0.10, brow=0.6, squint=0.35)
-    key_face(MOM, f, smile=1.0, jaw=0.12, brow=0.5, squint=0.3)
-    key_face(DAD, f, smile=0.9, jaw=0.08, brow=0.4, squint=0.3)
+    key_face(BOY, f, smile=0.6, jaw=0.04, brow=0.05, squint=0.3)      # raised brows read as worry: neutral brows
+    key_face(MOM, f, smile=0.5, jaw=0.05, brow=0.1, squint=0.3)
+    key_face(DAD, f, smile=0.5, jaw=0.04, brow=0.1, squint=0.3)
+for rig, v in ((BOY, 1.0), (MOM, 0.9), (DAD, 0.85)):
+    key_smile(rig, 1, 0.0); key_smile(rig, WALK0 - 1, 0.0) if rig is not BOY else key_smile(rig, 260, 0.0); key_smile(rig, WALK0 - 1, 0.0); key_smile(rig, WALK0 + 10, v * 0.8); key_smile(rig, HUG, v); key_smile(rig, END, v)
 for f in range(WALK0, END + 1, 12):
     look_at(CMo, f, eyes_mid(BOY, f), limit=(60, 40), blend=0.8)
     look_at(CD, f, eyes_mid(BOY, f), limit=(60, 40), blend=0.7)
