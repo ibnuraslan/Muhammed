@@ -211,6 +211,45 @@ def rim_frame_arm(rig, obj):
     if nw.dot(rig.pose.bones["head"].head - cw) < 0: nw = -nw
     return cw, nw
 
+# 3b. painter reach: where a held pole is beyond the arms, tilt the roller about its sleeve (which stays on the
+# ground) until both grip points are within reach; the tilt is smoothed over +-8 frames and keyed every frame
+SLEEVE_Y = 1.45; REACH = 0.86
+def roller_reach(rn, on):
+    rig = O[rn]; obj = O[on]; PB = rig.pose.bones; Mw = rig.matrix_world
+    DQ = {}
+    for f in range(F0, F1 + 1):
+        hands = [s for s in "LR" if any(r0 <= f <= r1 for r0, r1 in RUNS.get((rn, s), []))]
+        if not hands: continue
+        sc.frame_set(f); M = obj.matrix_world.copy(); S = M @ Vector((0, SLEEVE_Y, 0)); q = Quaternion()
+        for _ in range(6):
+            R = q.to_matrix().to_4x4(); Mn = Matrix.Translation(S) @ R @ Matrix.Translation(-S) @ M
+            d = (Mn.to_3x3() @ Vector((0, 1, 0))).normalized(); h = Mn.translation; worst = None
+            for s in hands:
+                tgt = Mw @ PB["IK_hand." + s].matrix.translation; sh = Mw @ PB["upperarm01." + s].head
+                L = arm_len(rig, s) * REACH * Mw.to_scale().x
+                t = max(0.0, min(POLE_END, (tgt - h).dot(d))); G = h + d * t
+                m = (G - sh).length - L
+                if m > 0.002 and (worst is None or m > worst[0]): worst = (m, G, sh)
+            if worst is None: break
+            m, G, sh = worst; Gt = G - (G - sh).normalized() * m
+            q = (G - S).rotation_difference(Gt - S) @ q
+        if q.angle > 1e-4: DQ[f] = q
+    if not DQ: return 0, 0.0
+    a, b = max(F0, min(DQ) - 10), min(F1, max(DQ) + 10); ident = Quaternion()
+    raw = {f: DQ.get(f, ident) for f in range(a, b + 1)}; mx = 0.0
+    for f in range(a, b + 1):
+        acc = Vector((0, 0, 0, 0))
+        for g in range(f - 8, f + 9):
+            qq = raw.get(g, ident); v = Vector(qq)
+            if v.dot(Vector(ident)) < 0: v = -v
+            acc += v * (9 - abs(g - f))
+        raw_s = Quaternion(acc.normalized()); mx = max(mx, math.degrees(raw_s.angle))
+        sc.frame_set(f); M = obj.matrix_world.copy(); S = M @ Vector((0, SLEEVE_Y, 0))
+        Mn = Matrix.Translation(S) @ raw_s.to_matrix().to_4x4() @ Matrix.Translation(-S) @ M
+        loc, rot, _ = Mn.decompose(); obj.location = loc; obj.rotation_quaternion = rot
+        obj.keyframe_insert("location", frame=f); obj.keyframe_insert("rotation_quaternion", frame=f)
+    return len(DQ), mx
+
 def main():
     # speed: mesh modifiers (subdiv, armature skinning) are not needed to solve bones; restored before saving
     MODS = [(m, m.show_viewport) for o in bpy.data.objects if o.type == 'MESH' for m in o.modifiers]
@@ -231,8 +270,8 @@ def main():
         for s in "LR":
             fr = HELD.get((rn, s), [])
             runs = []
-            gap = 41 if kind == "pole" else 21
-            for f in fr:                                  # gaps up to 40 (pole) / 20 frames are filled, runs under 10 dropped
+            gap = 61 if kind == "pole" else 21
+            for f in fr:                                  # gaps up to 60 (pole) / 20 frames are filled, runs under 10 dropped
                 if runs and f <= runs[-1][1] + gap: runs[-1][1] = f
                 else: runs.append([f, f])
             runs = [r for r in runs if r[1] - r[0] >= 9]
@@ -243,6 +282,9 @@ def main():
             print("TUBE", rn, s, "runs", runs[:6], "fist contact", FIST[(rn, s)][3], flush=True)
         if rn == "Driver" and (rn, "L") in FIST and (rn, "R") in FIST:
             print("TUBE", rn, "reach worst residual mm", round(reach(rn, kind, on) * 1000, 1), flush=True)
+    for rn, kind, on in JOBS:
+        if kind == "pole":
+            n, mx = roller_reach(rn, on); print("TUBE", rn, on, "reach-tilted frames", n, "max tilt deg", round(mx, 1), flush=True)
     # per frame: all hands of all rigs together (one depsgraph pass per iteration)
     worst = {}
     for f in range(F0, F1 + 1):
