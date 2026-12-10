@@ -78,7 +78,7 @@ for f in (440, 540):
 key_face(MAN, 440, smile=-0.3, jaw=0.15, brow=-0.5, squint=0.4)
 TB = MAN1 - PERP * 0.18 + LINE * 0.05
 for f, yw in ((548, YAW1 - 60), (566, YAW2 + 35), (596, YAW2 + 30)):
-    stand(H, ctrl, f, TB, yw, flex=4.0); hands_hang(f)
+    stand(H, ctrl, f, TB, yw, flex=4.0)          # hands keyed below, every 3 frames
     look_at(ctrl, f, Vector(sc["HIT"]), limit=(70, 30))
 # the hands follow the 95-degree turn every 3 frames, 3 cm out from the thighs (clip_scan: keyed only at the ends,
 # they slid in a straight line through the left thigh)
