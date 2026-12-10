@@ -1,6 +1,6 @@
 # BulletInBrain_v002 — C11 "The Bullet Stayed In His Brain For 30 Years" (batch 3)
 
-**Status: v002 = the signed-off v001 film, repackaged with a fixed packager. Awaiting director check; not yet READY.**
+**Status: READY. Signed off by the director (commit 458c586; packed .blend md5 starts 22ce25b2). It is the signed-off v001 film, repackaged with a fixed packager.**
 
 **Why v002:** the v001 packager de-duplicated images by base name + size. That merged two *different* GLB textures that share a name. The lantern model's `Image_3.002` (Body) and `Image_4.002` (Glow) were remapped to the pine's `Image_3.001` / `Image_4.001`, so the tent lanterns and the home oil lamp rendered with pine-tree textures. v002's `scripts/03_package.py` de-duplicates only byte-identical pixels (sha1 of the pixel buffer); on this file that merges nothing. Animation, camera, timing and VO are unchanged from the signed-off v001 (same source file, d.blend from `04_recut.py`).
 

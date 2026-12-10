@@ -1,6 +1,6 @@
 # BulletInBrain_v001 — C11 "The Bullet Stayed In His Brain For 30 Years" (batch 3)
 
-**Status: READY. Signed off by the director (round 3, commit 69a4aa2). Packed .blend md5 starts 4bfa4895. The timing notes were applied by `scripts/04_recut.py`. VO + SFX preview done, render check PASS.**
+**Status: SUPERSEDED: textures swapped, do not render. Use BulletInBrain_v002. The v001 packager put the pine textures on the lanterns.**
 
 1080×1920, 60 fps, Cycles, one camera. Timed to the client VO: frames **1–1940** (32.3 s). Word timestamps are from faster-whisper (`scripts/vo_words.json`). The blocking was retimed beat by beat with `pipeline/retime_to_vo.py` and `scripts/anchors.json`; `beats.json` lists the beat frames. All frame numbers below are final (retimed) frames.
 
