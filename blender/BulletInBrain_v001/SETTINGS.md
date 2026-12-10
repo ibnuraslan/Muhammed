@@ -11,5 +11,5 @@
 | Persistent data | on; Simplify: subdivision 1, textures 2048 |
 | Output | `//render/BulletInBrain_v001_####.png` (PNG RGB) |
 | Camera | `CAM_Film` (the only camera, no markers) |
-| Logo | DA KRAS FILMS on the green supply crate in the tent, readable about f840–920 |
+| Logo | DA KRAS FILMS on the green supply crate in the tent, readable f838–935 (1.6 s), with the soldier and doctor 1 in shot |
 | Audio | VO strip `BulletInBrain_v001_VO.mp3` at frame 1 (packed); the SFX bed is delivered separately as review/sfx_mix.wav |

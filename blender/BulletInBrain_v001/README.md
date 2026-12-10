@@ -1,6 +1,6 @@
 # BulletInBrain_v001 — C11 "The Bullet Stayed In His Brain For 30 Years" (batch 3)
 
-**Status: retimed to the client VO (`C11_VO.mp3`, 31.95 s). VO + SFX preview done, package built, render check PASS. The packed .blend (49 MB) is built locally and ready; it is pushed when the director gives the go.**
+**Status: retimed to the client VO (`C11_VO.mp3`, 31.95 s), with the director's timing notes (round 3) applied by `scripts/04_recut.py`. VO + SFX preview done, package built, render check PASS.**
 
 1080×1920, 60 fps, Cycles, one camera. Timed to the client VO: frames **1–1940** (32.3 s). Word timestamps are from faster-whisper (`scripts/vo_words.json`). The blocking was retimed beat by beat with `pipeline/retime_to_vo.py` and `scripts/anchors.json`; `beats.json` lists the beat frames. All frame numbers below are final (retimed) frames.
 
@@ -8,22 +8,26 @@
 1. **f1–452, x-ray (stylised anatomy, solid, no see-through):**
    - Frame 1 is already moving: a spinning Minié bullet in bullet-time beside the skull's right cheekbone.
    - It snaps into the bone: bone chips burst, glowing cracks spread and the skull whips back.
+   - **Cut-in, f97–170:** at the hit, his face in the night forest snaps back, with an orange impact flash on the right cheek and a camera shake.
    - The right eyeball is punched out of its orbit and tumbles away. It is clean, with no blood.
    - The camera cranes over the open cranium (a clean horizontal anatomy cutaway) as the bullet ploughs a red channel across the brain and lodges.
+   - **Cut-in, f331–390:** on "deep inside his brain", his face reels and sways.
    - An explosion flash leads into the forest.
+   - Each cut-in sits behind a 7-frame light flash. The longest x-ray stretch is now 2.7 s (f171–330).
 2. **f453–832, night forest:**
    - His face, close: the lost right eye is shut and bruised, and the swollen left eye sags shut.
    - His left fingertip lifts the lid and the eye opens.
    - He staggers on, one hand holding the eye open. Explosions, flares, tracers and dirt fly behind him.
    - The camera orbits behind him, rises, and flies **through the open door** of the glowing field-hospital tent.
 3. **f832–1281, field hospital (1860s, no x-ray):**
-   - The DA KRAS FILMS supply crate is read once, about f839–913.
+   - The empty door pass lasts about 0.35 s (f815–837). Then the DA KRAS FILMS crate is held in the foreground from f838 to f935 (1.6 s), with the seated soldier and doctor 1 in shot.
    - He sits on a crate. Doctor 1 holds a brass candle beside his face to look at the wound, while doctor 2 stands at the open surgical kit.
    - They exchange looks and shake their heads.
    - A shell lands outside: the lanterns swing and dust falls.
    - The camera cranes over his shoulder to the doctors, then back to his face: a relieved exhale.
    - A lantern flare leads into the next scene.
 4. **f1283–1639, x-ray time-lapse (his later years):** the light cycles day and night, metal flakes drift from the bullet up to the forehead, and the bullet shrinks.
+   - **Cut-in, f1431–1495:** on "thirty years", his ageing face at home, in the armchair, with the scar forming. The x-ray stretches on either side are 2.5 s and 2.4 s.
 5. **f1640–1940, his home about 30 years later (1890s):**
    - He sits in a red armchair while the window light cycles. His hair is grey and his face has aged.
    - He touches the healed, bullet-shaped scar in the middle of his forehead, and the camera pushes in.
@@ -76,6 +80,7 @@ Peaks are at −18 dBFS, about 12 dB under a voice mixed at −6 dBFS. There is 
 | `00_xray_film.py` | x-ray film still (no longer used in the tent) |
 | `01_build.py` | sets, characters, props, look |
 | `02_animate.py` + `02c_camera.py` | acting and the one camera |
+| `04_recut.py` | director timing notes, in final frames: face cut-ins, flashes, the logo shot (runs on the retimed file) |
 | `03_package.py` | packs the .blend |
 | `sfx_synth.py` | builds the SFX bed |
 | `render_frames.py` | renders single frames for review |
@@ -84,7 +89,7 @@ Peaks are at −18 dBFS, about 12 dB under a voice mixed at −6 dBFS. There is 
 Asset credits are in `CREDITS.md`.
 
 ## Self-QC (round 1, fresh-subagent harsh review + my own watch of every page)
-`review/preview.mp4` is the preview of the retimed package (every 5th frame, 270×480) with the client VO and the SFX bed mixed in. I watched all 8 contact pages in `review/pages/`.
+`review/preview.mp4` is the preview of the retimed package (every 5th frame, 270×480) with the client VO and the SFX bed mixed in. I watched all 8 contact pages in `review/pages/` (round 3).
 
 The review returned FAIL. Fixed since then:
 - the candle mesh was lying sideways in his hand
@@ -105,19 +110,20 @@ The review returned FAIL. Fixed since then:
 - **Brain section.** It is stylised: a clean cut with a swirled grey/white-matter pattern.
 
 ## Render check (packed file, `--factory-startup`)
-**Render check: PASS** (VO package):
+**Render check: PASS** (round-3 package, after `04_recut.py`):
 - No libraries, all images packed, no drivers or texts.
 - VO packed: strip `VO` (`BulletInBrain_v001_VO.mp3`) starts at frame 1.
 - One camera, `CAM_Film`, with no markers.
 - 1080×1920 at 100 %, 60 fps, frames 1–1940.
 - Output to PNG.
 - Cycles: 12 samples, adaptive threshold 0.08, OIDN, AgX Punchy, persistent data on.
-- Full-resolution test frames on 4 CPU cores:
+- Full-resolution test frames on 4 CPU cores (stills in `review/rendercheck_round3.jpg`):
 
 | Frame | Time |
 |---|---|
-| f1 | 16 s |
-| f970 | 76 s |
-| f1900 | 55 s |
+| f1 | 17 s |
+| f100 (forest face cut-in) | 61 s |
+| f880 (logo crate with people) | 79 s |
+| f1460 (home face cut-in) | 64 s |
 
-All three are within the 120 s budget.
+All four are within the 120 s budget.
