@@ -573,8 +573,8 @@ SPEC = [  # name, gender, age, race, hair, skin, eyebrow, height, weight, muscle
      "eyebrow011/eyebrow011.mhclo", 0.40, 0.45, 0.45, ["female_casualsuit02/female_casualsuit02.mhclo", "shoes01/shoes01.mhclo"], (1.35, 0.35, 0.80), (0.03, 0.02, 0.02), (1.0, 0.88, 0.78)),
     ("Daughter", 0.0, 0.235, {"asian": 0.6, "caucasian": 0.4, "african": 0.0}, "ponytail01/ponytail01.mhclo", "young_asian_female/young_asian_female.mhmat",
      "eyebrow011/eyebrow011.mhclo", 0.42, 0.42, 0.40, ["female_casualsuit01/female_casualsuit01.mhclo", "shoes06/shoes06.mhclo"], (1.45, 1.20, 0.30), (0.06, 0.035, 0.02), (1.0, 0.88, 0.78)),
-    ("Bro", 1.0, 0.80, {"asian": 0.65, "caucasian": 0.35, "african": 0.0}, "short03/short03.mhclo", "middleage_asian_male/middleage_asian_male.mhmat",
-     "eyebrow002/eyebrow002.mhclo", 0.62, 0.74, 0.62, ["male_casualsuit04/male_casualsuit04.mhclo", "shoes02/shoes02.mhclo"], (0.45, 1.25, 0.65), (0.03, 0.02, 0.02), (1.0, 0.88, 0.78)),
+    ("Bro", 1.0, 0.92, {"asian": 0.65, "caucasian": 0.35, "african": 0.0}, "short02/short02.mhclo", "old_asian_male/old_asian_male.mhmat",
+     "eyebrow002/eyebrow002.mhclo", 0.62, 0.86, 0.55, ["male_casualsuit04/male_casualsuit04.mhclo", "shoes02/shoes02.mhclo"], (0.45, 1.25, 0.65), (0.50, 0.48, 0.46), (1.0, 0.90, 0.82)),
 ]
 for nm, g, ag, rc, hr, sk_, eb, ht, wt, mu, cl, ctint, hcol, stint in SPEC:
     r_, b_ = human(nm, g, ag, rc, hr, sk_, eb, height=ht, weight=wt, muscle=mu, clothes=cl)
