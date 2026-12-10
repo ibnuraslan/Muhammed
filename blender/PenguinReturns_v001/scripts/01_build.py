@@ -74,7 +74,7 @@ gi = UW.nodes.new("NodeGroupInput"); go = UW.nodes.new("NodeGroupOutput")
 ucol = UW.nodes.new("ShaderNodeRGB"); ucol.name = "UWCOL"; ucol.outputs[0].default_value = (0.03, 0.42, 0.55, 1)
 cd = UW.nodes.new("ShaderNodeCameraData"); geo = UW.nodes.new("ShaderNodeNewGeometry")
 sep = UW.nodes.new("ShaderNodeSeparateXYZ"); UW.links.new(geo.outputs["Position"], sep.inputs[0])
-d1 = UW.nodes.new("ShaderNodeMath"); d1.operation = 'MULTIPLY'; d1.inputs[1].default_value = -1 / 7.5
+d1 = UW.nodes.new("ShaderNodeMath"); d1.operation = 'MULTIPLY'; d1.inputs[1].default_value = -1 / 13.0
 UW.links.new(cd.outputs["View Distance"], d1.inputs[0])
 ex = UW.nodes.new("ShaderNodeMath"); ex.operation = 'EXPONENT'; UW.links.new(d1.outputs[0], ex.inputs[0])
 inv = UW.nodes.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; UW.links.new(ex.outputs[0], inv.inputs[1])
@@ -82,7 +82,7 @@ under = UW.nodes.new("ShaderNodeMapRange"); under.inputs["From Min"].default_val
 UW.links.new(sep.outputs["Z"], under.inputs["Value"])
 fac = UW.nodes.new("ShaderNodeMath"); fac.operation = 'MULTIPLY'; UW.links.new(inv.outputs[0], fac.inputs[0]); UW.links.new(under.outputs[0], fac.inputs[1])
 fac2 = UW.nodes.new("ShaderNodeMapRange"); fac2.inputs["To Min"].default_value = 0.0; fac2.inputs["To Max"].default_value = 0.94; UW.links.new(fac.outputs[0], fac2.inputs["Value"])
-flo = UW.nodes.new("ShaderNodeMath"); flo.operation = 'MULTIPLY_ADD'; flo.inputs[1].default_value = 0.32; flo.inputs[2].default_value = 0.0; UW.links.new(under.outputs[0], flo.inputs[0])
+flo = UW.nodes.new("ShaderNodeMath"); flo.operation = 'MULTIPLY_ADD'; flo.inputs[1].default_value = 0.14; flo.inputs[2].default_value = 0.0; UW.links.new(under.outputs[0], flo.inputs[0])
 fmx = UW.nodes.new("ShaderNodeMath"); fmx.operation = 'MAXIMUM'; UW.links.new(fac2.outputs[0], fmx.inputs[0]); UW.links.new(flo.outputs[0], fmx.inputs[1])
 em = UW.nodes.new("ShaderNodeEmission"); UW.links.new(ucol.outputs[0], em.inputs["Color"]); em.inputs["Strength"].default_value = 1.0
 mx_ = UW.nodes.new("ShaderNodeMixShader"); UW.links.new(fmx.outputs[0], mx_.inputs[0]); UW.links.new(gi.outputs[0], mx_.inputs[1]); UW.links.new(em.outputs[0], mx_.inputs[2])
@@ -315,6 +315,9 @@ for i in range(34):
     y = rs.uniform(-95, -6); x = rs.uniform(-16, 16)
     if abs(x) < 2.5 and y > -20: x += 5
     src = RK[rs.choice(["PH_boulder_01", "PH_coast_land_rocks_03"])]
+    SWP = [(2.05, -2.6), (1.6, -5.5), (0.8, -10.0), (-1.2, -18.0), (-0.5, -27.0), (2.6, -31.0), (5.6, -26.5), (5.0, -16.0), (3.2, -7.0), (2.2, -2.8)]
+    dmin = min(((x - a_) ** 2 + (y - b_) ** 2) ** 0.5 for a_, b_ in SWP)
+    if dmin < 4.5: x += (4.5 - dmin + 1.0) * (1 if x >= 0 else -1)
     o = place_rock(src, (x, y), rs.uniform(1.5, 5.5), rs.uniform(0, 360), h=rs.uniform(0.8, 3.2), name="UWRock.%02d" % i)
     to_col(o, C_UW)
 for o in ROCKS: bpy.data.objects.remove(o, do_unlink=True)
@@ -583,9 +586,9 @@ mask = nt.nodes.new("ShaderNodeMapRange"); mask.inputs["From Min"].default_value
 nt.links.new(thr.outputs[0], mask.inputs["Value"])
 oc_ = nt.nodes.new("ShaderNodeMix"); oc_.data_type = 'RGBA'; oc_.inputs["B"].default_value = (0.012, 0.010, 0.008, 1)
 nt.links.new(hs.outputs["Color"], oc_.inputs["A"]); nt.links.new(mask.outputs[0], oc_.inputs["Factor"]); nt.links.new(oc_.outputs["Result"], p.inputs["Base Color"])
-ro = nt.nodes.new("ShaderNodeMapRange"); ro.inputs["To Min"].default_value = 0.55; ro.inputs["To Max"].default_value = 0.16
+ro = nt.nodes.new("ShaderNodeMapRange"); ro.inputs["To Min"].default_value = 0.55; ro.inputs["To Max"].default_value = 0.30
 nt.links.new(mask.outputs[0], ro.inputs["Value"]); nt.links.new(ro.outputs[0], p.inputs["Roughness"])
-cw = nt.nodes.new("ShaderNodeMapRange"); cw.inputs["To Min"].default_value = 0.0; cw.inputs["To Max"].default_value = 0.55
+cw = nt.nodes.new("ShaderNodeMapRange"); cw.inputs["To Min"].default_value = 0.0; cw.inputs["To Max"].default_value = 0.2
 nt.links.new(mask.outputs[0], cw.inputs["Value"]); nt.links.new(cw.outputs[0], p.inputs["Coat Weight"])
 for n in nt.nodes:
     if n.type == 'NORMAL_MAP': n.inputs["Strength"].default_value = 0.35
@@ -594,7 +597,12 @@ fnz = nt.nodes.new("ShaderNodeTexNoise"); fnz.inputs["Scale"].default_value = 60
 fmp = nt.nodes.new("ShaderNodeMapping"); fmp.inputs["Scale"].default_value = (1.0, 1.0, 0.25)
 nt.links.new(tc.outputs["Vector"], fmp.inputs[0]); nt.links.new(fmp.outputs[0], fnz.inputs["Vector"])
 fbp = nt.nodes.new("ShaderNodeBump"); fbp.inputs["Strength"].default_value = 0.18; fbp.inputs["Distance"].default_value = 0.002
-nt.links.new(fnz.outputs["Fac"], fbp.inputs["Height"])
+# oil strings: stretched streak noise, only where the oil mask is on
+osn = nt.nodes.new("ShaderNodeTexNoise"); osn.inputs["Scale"].default_value = 30.0; osn.inputs["Detail"].default_value = 4
+osm = nt.nodes.new("ShaderNodeMapping"); osm.inputs["Scale"].default_value = (1.0, 1.0, 0.12); nt.links.new(tc.outputs["Vector"], osm.inputs[0]); nt.links.new(osm.outputs[0], osn.inputs["Vector"])
+osh = nt.nodes.new("ShaderNodeMath"); osh.operation = 'MULTIPLY'; nt.links.new(osn.outputs["Fac"], osh.inputs[0]); nt.links.new(mask.outputs[0], osh.inputs[1])
+ofb = nt.nodes.new("ShaderNodeMath"); ofb.operation = 'ADD'; nt.links.new(fnz.outputs["Fac"], ofb.inputs[0]); nt.links.new(osh.outputs[0], ofb.inputs[1])
+nt.links.new(ofb.outputs[0], fbp.inputs["Height"]); fbp.inputs["Strength"].default_value = 0.3
 if p.inputs["Normal"].is_linked: nt.links.new(p.inputs["Normal"].links[0].from_socket, fbp.inputs["Normal"])
 nt.links.new(fbp.outputs["Normal"], p.inputs["Normal"])
 p.inputs["Sheen Weight"].default_value = 0.25; p.inputs["Sheen Roughness"].default_value = 0.4

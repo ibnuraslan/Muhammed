@@ -59,8 +59,13 @@ def top_near(obj, x, y, r=0.16):
     upd(); dg = bpy.context.evaluated_depsgraph_get(); e = obj.evaluated_get(dg); me = e.to_mesh()
     zs = [(obj.matrix_world @ v.co) for v in me.vertices]; e.to_mesh_clear()
     zs = [p.z for p in zs if (p.x - x) ** 2 + (p.y - y) ** 2 < r * r]
-    return max(zs) if zs else None
-PERCH_Z = top_near(PERCH, -6.2, 0.15) or 0.3
+    return sorted(zs)[int(len(zs) * 0.7)] if zs else None
+def feet_top(obj, x, y):
+    """rock surface under the penguin's feet: ray casts on a small grid, median of the hits"""
+    hs = [ray_top(obj, x + dx, y + dy) for dx in (-0.07, 0.0, 0.07) for dy in (-0.05, 0.0, 0.05)]
+    hs = sorted(h for h in hs if h is not None)
+    return hs[len(hs) // 2] if hs else None
+PERCH_Z = feet_top(PERCH, -6.2, 0.15) or 0.3
 import collections
 log("perch top", PERCH_Z)
 log("perch top", PERCH_Z)
@@ -182,8 +187,15 @@ def m_kneel(f, pos, yaw, depth=0.50, flex=10.0, kneel_side="R"):
         key_pole(MC, s_, f, Vector((xy.x, xy.y, p.z + 0.5)) + fw * 0.9)
 def m_spine(f, flex=0.0, twist=0.0, side=0.0): key_spine(MC, f, flex=flex, twist=twist, side=side)
 def m_face(f, smile=0.0, jaw=0.0, brow=0.0, squint=0.0): key_face(MAN, f, smile=smile, jaw=jaw, brow=brow, squint=squint)
-def m_hang(f, s="LR", swing=0.0, bend=0.28, out=0.0):
-    for s_ in s: hang_hand(MC, s_, f, swing=swing, bend=bend, out=out)
+def m_hang(f, s="LR", swing=0.0, bend=0.45, out=0.0):
+    for s_ in s: hang_hand(MC, s_, f, swing=swing, bend=max(bend, 0.4), out=out, lift=0.06)
+def hands_knees(f):
+    """both hands resting on his knees (elbows bent)"""
+    fs(f); hd = Wh(MAN, "head"); fwd = (Wh(MAN, "eye.L") + Wh(MAN, "eye.R")) / 2 - hd; fwd.z = 0; fwd.normalize()
+    for s_ in "LR":
+        k = Wh(MAN, "lowerleg01." + s_) + fwd * 0.07 + Vector((0, 0, 0.04))
+        apply_pose(MAN, s_, "relaxed", f)
+        HM.key_hand(s_, f, k, (fwd * 0.4 + Vector((0, 0, -1))).normalized(), Vector((0, 0, -1))); man_pole(f, s_)
 def m_vis(f, show):
     for o in [MAN] + list(MAN.children): vis(o, f, show)
 
@@ -429,9 +441,11 @@ for f, yw in ((F4 + 262, yaw_from_path(path4, F4 + 150, F4 + 262)(F4 + 262)), (F
     m_stand(f, MEND, yw, flex=8)
 for f in (F4 + 290, F4 + 298):
     m_stand(f, MEND, -25.0, flex=24)
-for f in (F4 + 262, F4 + 272, F4 + 282, F4 + 290, F4 + 298):
-    m_hang(f, bend=0.3 if f >= F4 + 290 else 0.12)
-look_at(MC, F4 + 282, Vector((M4.x + 0.9, M4.y + 1.6, 0.6)), limit=(70, 16)); look_at(MC, F4 + 298, Vector((M4.x + 1.0, M4.y + 1.9, 0.5)), limit=(70, 14))
+for f in (F4 + 262, F4 + 272, F4 + 282):
+    m_hang(f)
+for f in (F4 + 290, F4 + 298):
+    hands_knees(f)
+look_at(MC, F4 + 282, Vector((M4.x + 0.9, M4.y + 1.6, 0.9)), limit=(70, 10)); look_at(MC, F4 + 298, Vector((M4.x + 0.8, M4.y + 1.4, 1.2)), limit=(70, 6))
 m_face(F4 + 262, smile=0.4, brow=0.6); m_face(F4 + 282, smile=1.0, brow=0.8, jaw=0.35); m_face(F4 + 296, smile=1.0, jaw=0.5, squint=0.4)
 blinks(MAN, [F4 + 60, F4 + 200])
 # penguin: looks to the sea, turns (F4+150..175) and waddles after him to stop 0.6 m short
@@ -443,15 +457,15 @@ p_walk(ppath4, F4 + 160, F4 + 300, yaw_from_path(ppath4, F4 + 160, F4 + 300), st
 # ================================================================ BEAT 5  (1069-1219) into the sea
 F5 = bf(5)
 P5a = Vector((0.45, 1.25)); P5dive = Vector((0.15, -1.55))
-ppath5 = path_fn([(F5 + 4, (P5a.x, P5a.y)), (F5 + 72, (0.18, -0.4)), (F5 + 92, (P5dive.x, P5dive.y + 0.5))])
+ppath5 = path_fn([(F5 + 4, (P5a.x, P5a.y)), (F5 + 72, (0.18, -0.3)), (F5 + 92, (0.15, -0.7))])
 p_walk(ppath5, F5 + 4, F5 + 92, lambda f: 0.0, stride=0.13, roll=10, head_fn=lambda f: (-4, 0, 0))
 # the dive: a hop forward, belly down into the surf, gone under
 for f in range(F5 + 92, F5 + 126, 2):
     u = (f - F5 - 92) / 34.0
-    y = P5dive.y + 0.5 - 0.5 * u - 0.6 * u * u; z = ground_z(0.15, y) + 0.18 * math.sin(math.pi * min(1, u * 1.4)) - 0.35 * u
+    y = -0.7 - 1.0 * u - 0.6 * u * u; z = (1 - u) * ground_z(0.15, -0.7) + u * (-0.45) + 0.22 * math.sin(math.pi * min(1.0, u * 1.3))
     p_root(f, Vector((0.15, y, z)), yaw=0, pitch=85 * smooth(u * 1.6), pivot=0.28)
     p_pose(f, flip=(30 + 30 * u, 30 + 30 * u))
-burst(O["Spl_Dive"], F5 + 106, pos=(0.15, -1.75, 0.0), dur=1.4)
+burst(O["Spl_Dive"], F5 + 110, pos=(0.15, -1.6, -0.1), dur=1.4)
 pvis(1, True); pvis(F5 + 128, False)
 # the man watches from the beach, waving
 M5 = Vector((1.55, 2.3))
@@ -470,7 +484,7 @@ M6 = Vector((1.1, 1.0))
 path6a = path_fn([(F6 - 40, (M5.x, M5.y)), (F6 + 10, (M6.x, M6.y))])
 HM.walk(path6a, lambda f: -15.0 + 0 * f, F6 - 40, F6 + 10, stride=0.6)
 walk_arms(MC, path6a, F6 - 40, F6 + 6)
-for f in range(F6 + 10, F6 + 130, 8):
+for f in range(F6 + 10, F6 + 118, 8):
     u = smooth((f - F6 - 40) / 60.0)
     m_stand(f, M6, 0.0, flex=4 + 12 * u)
     m_hang(f, bend=0.26 + 0.05 * u)
@@ -478,9 +492,9 @@ look_at(MC, F6 + 20, Vector((0.6, -12, 0.6))); look_at(MC, F6 + 80, Vector((0.6,
 m_face(F6 + 10, brow=0.5, smile=0.0); m_face(F6 + 70, brow=-0.5, smile=-0.35); m_face(F6 + 120, brow=-0.6, smile=-0.3)
 blinks(MAN, [F6 + 50, F6 + 150])
 # he turns and walks home slowly, one look back
-path6 = path_fn([(F6 + 140, (M6.x, M6.y)), (F6 + 160, (M6.x + 0.1, M6.y + 0.3)), (F6 + 205, (M6.x + 0.6, M6.y + 1.45))])
-HM.walk(path6, yaw_from_path(path6, F6 + 140, F6 + 205), F6 + 140, F6 + 205, stride=0.55)
-walk_arms(MC, path6, F6 + 140, F6 + 204, amp=0.06)
+path6 = path_fn([(F6 + 120, (M6.x, M6.y)), (F6 + 140, (M6.x + 0.1, M6.y + 0.3)), (F6 + 205, (2.2, 3.3))])
+HM.walk(path6, yaw_from_path(path6, F6 + 120, F6 + 205), F6 + 120, F6 + 205, stride=0.62)
+walk_arms(MC, path6, F6 + 120, F6 + 204, amp=0.06)
 look_at(MC, F6 + 185, Vector((0.5, -6, 0.4)), limit=(75, 30))
 m_face(F6 + 190, brow=-0.4, smile=-0.2)
 
@@ -488,29 +502,29 @@ m_face(F6 + 190, brow=-0.4, smile=-0.2)
 F7 = bf(7)
 M7 = Vector((2.2, 3.3))
 for f in range(F7 - 10, F7 + 120, 8):
-    m_stand(f, M7, 6 * math.sin(f / 30.0), flex=3)
+    m_stand(f, M7, 150 * (1 - smooth((f - F7 + 10) / 40.0)) + 6 * math.sin(f / 30.0), flex=3)
     m_hang(f, bend=0.28)
 look_at(MC, F7 + 40, Vector((2.0, -6, 0.5)))
 P7 = Vector((2.0, -1.35))
 pvis(F7 - 2, True)
 for f in range(F7 - 2, F7 + 22, 2):
     u = (f - F7 + 2) / 24.0
-    z = -0.4 + 0.75 * math.sin(math.pi * 0.5 * min(1.0, u * 1.2)) + ground_z(P7.x, P7.y) * 0
-    p_root(f, Vector((P7.x, P7.y - 0.3 + 0.3 * u, z)), yaw=180, pitch=60 * (1 - u), pivot=0.28)
+    y = -2.0 + 1.4 * u; z = (1 - u) * (-0.4) + u * ground_z(P7.x, -0.6) + 0.5 * math.sin(math.pi * u)
+    p_root(f, Vector((P7.x, y, z)), yaw=180, pitch=50 * (1 - u), pivot=0.28)
     p_pose(f, flip=(40, 40), head=(-10, 0, 0))
-burst(O["Spl_Burst"], F7 + 6, pos=(P7.x, P7.y, 0.0), dur=1.4)
-ppath7 = path_fn([(F7 + 22, (P7.x, P7.y)), (F7 + 38, (P7.x, P7.y + 0.4)), (F7 + 185, (M7.x - 0.05, M7.y - 0.92)), (F7 + 196, (M7.x - 0.05, M7.y - 0.86))])
+burst(O["Spl_Burst"], F7 + 2, pos=(P7.x, -1.9, -0.1), dur=1.4)
+ppath7 = path_fn([(F7 + 22, (P7.x, -0.6)), (F7 + 38, (P7.x, -0.25)), (F7 + 185, (M7.x - 0.05, M7.y - 0.92)), (F7 + 196, (M7.x - 0.05, M7.y - 0.86))])
 p_walk(ppath7, F7 + 22, F7 + 196, yaw_from_path(ppath7, F7 + 22, F7 + 196), stride=0.14, roll=11, head_fn=lambda f: (-8, 0, 0), flip=(22, 22))
 # the man sees it: surprise, joy, crouches with open arms
 m_face(F7 + 60, brow=1.0, jaw=0.45); m_face(F7 + 90, smile=1.0, brow=0.9, jaw=0.3); m_face(F7 + 170, smile=1.0, brow=0.6)
-look_at(MC, F7 + 70, P7.to_3d() + Vector((0, 0, 0.3))); look_at(MC, F7 + 150, Vector((M7.x, M7.y - 1.2, 0.5)))
+look_at(MC, F7 + 70, P7.to_3d() + Vector((0, 0, 0.3))); look_at(MC, F7 + 150, Vector((M7.x, M7.y - 1.6, 0.9)), limit=(70, 14))
 for f, d in ((F7 + 130, 0.0), (F7 + 160, 0.34), (F7 + 190, 0.40), (F7 + 224, 0.40)):
     m_crouch(f, M7, 0.0, depth=d, flex=8 + 30 * d, stance=0.17)
 apply_pose(MAN, "L", "open_alarm", F7 + 150); apply_pose(MAN, "R", "open_alarm", F7 + 150)
 for f in (F7 + 160, F7 + 195, F7 + 224):
     fs(f); sh = {s_: Wh(MAN, "upperarm01." + s_) for s_ in "LR"}
     for s_, sg in (("L", 1), ("R", -1)):
-        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.24, -0.30, -0.36)), Vector((sg * 0.3, -1, -0.2)), Vector((0, 0, 1)))
+        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.10, -0.36, -0.46)), Vector((0, -1, -0.6)), Vector((-sg, 0, 0.2)))
         man_pole(f, s_)
 blinks(MAN, [F7 + 100, F7 + 200])
 for f in range(F7 + 196, F7 + 226, 6):
@@ -529,17 +543,17 @@ HM.key_hand("R", F8 + 104, Vector((M7.x - 0.20, M7.y - 0.12, ground_z(M7.x, M7.y
 m_hang(F8 + 125, s="R", bend=0.28)
 m_face(F8 + 60, smile=0.8, brow=0.4)
 look_at(MC, F8 + 80, Vector((2.0, -1.5, 0.2)))
-ppath8 = path_fn([(F8 + 6, (M7.x - 0.05, M7.y - 0.86)), (F8 + 30, (M7.x - 0.15, M7.y - 0.95)), (F8 + 100, (2.05, -1.0))])
+ppath8 = path_fn([(F8 + 6, (M7.x - 0.05, M7.y - 0.86)), (F8 + 30, (M7.x - 0.15, M7.y - 0.95)), (F8 + 100, (2.05, -0.7))])
 for f in range(F8, F8 + 8, 4):
     p_stand(f, (M7.x - 0.05, M7.y - 0.86), 180, head=(-10, 0, 0))
 p_walk(ppath8, F8 + 6, F8 + 100, yaw_from_path(ppath8, F8 + 6, F8 + 100), stride=0.14, roll=10)
-P8d = Vector((2.05, -1.0))
+P8d = Vector((2.05, -0.7))
 for f in range(F8 + 100, F8 + 136, 2):
     u = (f - F8 - 100) / 36.0
-    y = P8d.y - 0.9 * u - 0.5 * u * u; z = ground_z(2.05, y) + 0.12 * math.sin(math.pi * min(1, u * 1.5)) - 0.55 * u
+    y = P8d.y - 1.2 * u - 0.7 * u * u; z = (1 - u) * ground_z(2.05, P8d.y) + u * (-0.32) + 0.2 * math.sin(math.pi * min(1.0, u * 1.3))
     p_root(f, Vector((2.05, y, z)), yaw=0, pitch=88 * smooth(u * 1.5), pivot=0.28)
     p_pose(f, flip=(40, 40))
-burst(O["Spl_Dive2"], F8 + 112, pos=(2.05, -1.7, 0.0), dur=1.4)
+burst(O["Spl_Dive2"], F8 + 118, pos=(2.05, -1.6, -0.1), dur=1.4)
 
 # ================================================================ BEAT 9  (1869-2219) the ocean: years of swimming (underwater oner)
 F9 = bf(9)
@@ -575,8 +589,8 @@ for f, c in SEASONS:
         s_.default_value = (*c, 1); s_.keyframe_insert("default_value", frame=f)
 # fish schools on the path (they part around the penguin), the turtle crossing
 SCH = [O["School.%d" % i] for i in range(4)]
-for o, (fa, fb, off, yaw) in zip(SCH, ((F9 + 30, F9 + 110, (2.4, 0, 0.4), 15), (F9 + 120, F9 + 200, (-2.6, 0, 0.6), -30),
-                                       (F9 + 230, F9 + 300, (2.0, 0, -0.3), 40), (F9 + 300, F9 + 360, (-1.8, 0, 0.5), -10))):
+for o, (fa, fb, off, yaw) in zip(SCH, ((F9 + 30, F9 + 110, (3.8, 0, 1.0), 15), (F9 + 120, F9 + 200, (-3.8, 0, 1.1), -30),
+                                       (F9 + 230, F9 + 300, (3.6, 0, 1.0), 40), (F9 + 300, F9 + 360, (-3.6, 0, 1.0), -10))):
     mid = swim_pos((fa + fb) / 2)
     for f, k in ((fa - 60, -1.0), (fa, -0.4), ((fa + fb) // 2, 0.0), (fb, 0.4), (fb + 60, 1.0)):
         o.location = mid + Vector(off) + Vector((math.sin(math.radians(yaw)), math.cos(math.radians(yaw)), 0)) * 4.0 * k
@@ -593,9 +607,9 @@ M10 = Vector((2.25, 1.75))
 burst(O["Spl_Breach"], F10 + 30, pos=(2.1, -1.85, 0.0), dur=1.4)
 for f in range(F10 + 36, F10 + 56, 2):
     u = (f - F10 - 36) / 20.0
-    p_root(f, Vector((2.1, -1.85 + 0.55 * u, -0.05 + 0.45 * math.sin(math.pi * 0.5 * u) - 0.25 * u)), yaw=180, pitch=70 * (1 - u), pivot=0.28)
+    p_root(f, Vector((2.1, -1.9 + 1.3 * u, (1 - u) * (-0.05) + u * ground_z(2.1, -0.6) + 0.45 * math.sin(math.pi * u))), yaw=180, pitch=50 * (1 - u), pivot=0.28)
     p_pose(f, flip=(35, 35), head=(-10, 0, 0))
-ppath10 = path_fn([(F10 + 56, (2.1, -1.3)), (F10 + 72, (2.12, -0.9)), (F10 + 190, (M10.x - 0.02, M10.y - 0.72)), (F10 + 200, (M10.x - 0.02, M10.y - 0.66))])
+ppath10 = path_fn([(F10 + 56, (2.1, -0.6)), (F10 + 72, (2.12, -0.3)), (F10 + 190, (M10.x - 0.02, M10.y - 0.72)), (F10 + 200, (M10.x - 0.02, M10.y - 0.66))])
 p_walk(ppath10, F10 + 56, F10 + 200, yaw_from_path(ppath10, F10 + 56, F10 + 200), stride=0.13, roll=10, head_fn=lambda f: (-12, 0, 0), flip=(18, 18))
 for f in range(F10 + 200, END + 1, 6):
     k = (f - F10) / 60.0
@@ -621,7 +635,7 @@ for f in (F10 + 150, F10 + 190):
     m_kneel(f, M10, 0.0, flex=18)
     fs(f); sh = {s_: Wh(MAN, "upperarm01." + s_) for s_ in "LR"}
     for s_, sg in (("L", 1), ("R", -1)):
-        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.24, -0.30, -0.36)), Vector((sg * 0.3, -1, -0.2)), Vector((0, 0, 1)))
+        HM.key_hand(s_, f, sh[s_] + Vector((sg * 0.10, -0.36, -0.46)), Vector((0, -1, -0.6)), Vector((-sg, 0, 0.2)))
         man_pole(f, s_)
 for f in range(F10 + 210, END + 1, 8):
     m_kneel(f, M10, 0.0, flex=26)
@@ -676,7 +690,7 @@ def hold_cut(rig, f):
         if nxt:
             k0 = min(nxt, key=lambda k: k.co.x); k0.handle_left_type = 'VECTOR'
         fc.update()
-for rig_, f_ in ((MAN, 244), (PENG, 244), (MAN, bf(4) - 34), (PENG, bf(4) - 34), (PENG, bf(5)), (MAN, bf(4) + 298), (MAN, bf(6) + 205)):
+for rig_, f_ in ((MAN, 244), (PENG, 244), (MAN, bf(4) - 34), (PENG, bf(4) - 34), (PENG, bf(5)), (MAN, bf(4) + 298)):
     hold_cut(rig_, f_)
 sc["BEATS"] = BEAT
 json.dump(LOG, open(os.path.join(os.path.dirname(OUT), "anim_log.json"), "w"), indent=0)
