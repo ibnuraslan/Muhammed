@@ -464,7 +464,7 @@ dog_clip(DF, "Walkl", WF(55), WF(58) - 10); dog_clip(DF, "Eat", WF(58) - 10, WF(
 F_EAT0, F_EAT1 = WF(58), WF(61) - 8
 HW = {"L": Vector((B2P.x + 0.20, B2P.y + 0.12, 0)), "R": Vector((B2P.x - 0.20, B2P.y + 0.12, 0))}
 for i, f in enumerate(range(F_EAT0, F_EAT1, 8)):
-    quad_pose(f, G5 + Vector((0, 0.06, 0)), Y5, hip_h=0.39, pitch=82 + (3 if i % 2 else 0), arch=6, head_pitch=-30 + (8 if i % 2 else 0), hands=HW)
+    quad_pose(f, G5 + Vector((0, 0.06, 0)), Y5, hip_h=0.37 + (0.015 if i % 2 else 0), pitch=80 + (2 if i % 2 else 0), arch=6, head_pitch=-44 + (4 if i % 2 else 0), hands=HW)
     face(f, jaw=0.25 if i % 2 else 0.05, smile=-0.2, squint=0.5)
 # kibble scatter
 kib = sorted([o for o in O if o.name.startswith("Kib_Bowl2")], key=lambda o: o.name)
@@ -658,12 +658,12 @@ stand(H2, C2, F_REL - 18, r2b, yf2(FR1 + 14), flex=-6); stand(H2, C2, F_REL + 2,
 fs(FR0 - 22); key_basis(MEAT, FR0 - 22, W(R2, "wrist.R") @ R_MEAT)
 owner_switch(MEAT, FR0 - 21, R2, "wrist.R")
 # release and the arc (keyed per frame), landing on the snow with a puff
-LAND = Vector((-4.3, -0.9, 0.04)); F_LAND = F_REL + 40
+LAND = Vector((-4.3, -2.0, 0.04)); F_LAND = F_REL + 40
 owner_switch(MEAT, F_REL + 1, None)
 fs(F_REL + 1); P0 = MEAT.matrix_world.translation.copy(); R0 = MEAT.matrix_world.to_quaternion()
 for k_ in range(0, F_LAND - F_REL):
     u = k_ / (F_LAND - F_REL - 1)
-    p = P0.lerp(LAND, u) + Vector((0, 0, 0.7 * math.sin(math.pi * u) * (1 - 0.3 * u)))
+    p = P0.lerp(LAND, u) + Vector((0, 0, 1.0 * math.sin(math.pi * u) * (1 - 0.3 * u)))
     M = Matrix.Translation(p) @ (R0 @ Quaternion((1, 0, 0), u * 6.0)).to_matrix().to_4x4()
     key_basis(MEAT, F_REL + 1 + k_, M)
 key_basis(MEAT, F_LAND + 1, Matrix.Translation(LAND) @ Matrix.Rotation(0.3, 4, 'Z'))
@@ -682,9 +682,9 @@ for i in range(10):
 # the pack sprints after it and crowds round it
 for i, (n, d) in enumerate(DOGS.items()):
     ro = RING[n]; tgt = (G5.x + ro[0], G5.y + ro[1]); end = (LAND.x + 0.45 * math.cos(i * 1.57 + 0.4), LAND.y + 0.45 * math.sin(i * 1.57 + 0.4))
-    f0 = F_REL + 8 + {"DogBlack": 0, "DogBrindle": 4, "DogWhite": 8, "DogFawn": 12}[n]
+    f0 = F_REL + 8 + {"DogBrindle": 0, "DogWhite": 5, "DogFawn": 10, "DogBlack": 18}[n]
     WAY = {"DogFawn": (-2.0, -1.6), "DogBrindle": (-1.6, -1.05), "DogWhite": (-0.6, -0.65)}.get(n)
-    if n == "DogBlack": dog_path(d, [(WF(85) + 10, tgt), (f0, tgt), (f0 + 16, (-0.12, -3.55)), (f0 + 32, (-1.6, -3.7)), (f0 + 62, end)])
+    if n == "DogBlack": dog_path(d, [(WF(85) + 10, tgt), (f0, tgt), (f0 + 16, (-0.1, -1.55)), (f0 + 32, (-1.5, -1.05)), (f0 + 62, end)])
     else: dog_path(d, [(WF(85) + 10, tgt), (f0, tgt), (f0 + 22, WAY), (f0 + 50, end)])
     fe = f0 + (62 if n == "DogBlack" else 50)
     dog_clip(d, "Run", f0, fe + 2)
@@ -726,7 +726,7 @@ kyf = yaw_from_path(kpath, F_KW0, F_KW1, end_yaw=kyaw)
 stand(H1, C1, F_KW0 - 6, R1W, kyf(F_KW0))
 H1.walk(kpath, kyf, F_KW0, F_KW1, stride=0.5)
 walk_arms(C1, kpath, F_KW0, F_KW1, sides="L")
-kneel(H1, C1, F_KN - 30, R1K, kyaw, 0.0, down="R"); kneel(H1, C1, F_KN + 16, R1K, kyaw, 1.0, down="R"); kneel(H1, C1, T2, R1K, kyaw, 1.0, down="R")
+kneel(H1, C1, F_KN - 30, R1K, kyaw, 0.0, down="L"); kneel(H1, C1, F_KN + 16, R1K, kyaw, 1.0, down="L"); kneel(H1, C1, T2, R1K, kyaw, 1.0, down="L")
 for f in range(F_KN + 16, T2, 40): look_at(C1, f, G5 + Vector((0, 0, 0.35)))
 # his right hand keeps the flashlight low at his side, follows him down into the kneel, then sets it on the snow by his knee
 fwK = yaw_dir(kyaw); lfK = Vector((-fwK.y, fwK.x, 0))
@@ -743,22 +743,24 @@ fs(F_TD + 1); MT = FL1.matrix_world.copy()
 owner_switch(FL1, F_TD + 2, None)
 zmin = min((MT @ Vector(c)).z for c in FL1.bound_box); MT.translation.z += 0.012 - zmin
 key_basis(FL1, F_TD + 2, MT); key_basis(FL1, T2, MT)
-# his right arm: relaxed, elbow bent, the open palm held low at her nose height, fingers toward her
-HANDK = R1K + fwK * 0.52 - lfK * 0.17 + Vector((0, 0, 0.40))
+# cleanup round: the torch on the snow is close to her face, so its beam drops to a soft glow
+FLB.data.energy = 150; FLB.data.keyframe_insert("energy", frame=F_TD); FLB.data.energy = 12; FLB.data.keyframe_insert("energy", frame=F_TD + 12)
+# his left arm: relaxed, elbow bent, the open palm held low at her nose height, fingers toward her
+HANDK = R1K + fwK * 0.52 + lfK * 0.17 + Vector((0, 0, 0.40))
 for f, amt in ((F_TD + 6, 0.0), (F_TD + 26, 0.6), (F_TD + 44, 1.0), (T2, 1.0)):
-    fs(f); sh = Wh(R1, "upperarm01.R")
-    P = (PG + Vector((0, 0, 0.12))).lerp(HANDK, amt)
-    apply_pose(R1, "R", "relaxed", f)
-    nrm = (Vector((0, 0, 1)) + fwK * 0.5).normalized()
-    fdir = (fwK + Vector((0, 0, -0.15))).normalized()
-    place_hand(R1, "R", f, P, -nrm if amt < 0.3 else nrm, fdir, skin=0.0)
-    key_pole(C1, "R", f, sh + Vector((0, 0, -0.45)) - lfK * 0.35 - fwK * 0.15, kind="elbow")
-# his left hand rests on his raised left knee
-for f in (F_KN + 16, T2):
-    fs(f); kn = Wh(R1, "lowerleg01.L"); sh = Wh(R1, "upperarm01.L")
+    fs(f); sh = Wh(R1, "upperarm01.L")
+    P = (sh + Vector((0, 0, -0.42)) + fwK * 0.10).lerp(HANDK, amt)
     apply_pose(R1, "L", "relaxed", f)
-    place_hand(R1, "L", f, kn + Vector((0, 0, 0.06)) + fwK * 0.02, Vector((0, 0, -1)), fwK, skin=0.01)
-    key_pole(C1, "L", f, sh + Vector((0, 0, -0.3)) + lfK * 0.4, kind="elbow")
+    nrm = Vector((0, 0, -1)).lerp((Vector((0, 0, 1)) + fwK * 0.5).normalized(), amt).normalized()
+    fdir = Vector((0, 0, -1)).lerp((fwK + Vector((0, 0, -0.15))).normalized(), amt).normalized()
+    place_hand(R1, "L", f, P, -nrm if amt < 0.5 else nrm, fdir, skin=0.0)
+    key_pole(C1, "L", f, sh + Vector((0, 0, -0.45)) + lfK * 0.35 - fwK * 0.15, kind="elbow")
+# after setting the torch down, his right hand rests on his raised right knee
+for f in (F_TD + 12, T2):
+    fs(f); kn = Wh(R1, "lowerleg01.R"); sh = Wh(R1, "upperarm01.R")
+    apply_pose(R1, "R", "relaxed", f)
+    place_hand(R1, "R", f, kn + Vector((0, 0, 0.06)) + fwK * 0.02, Vector((0, 0, -1)), fwK, skin=0.01)
+    key_pole(C1, "R", f, sh + Vector((0, 0, -0.3)) - lfK * 0.4, kind="elbow")
 # the girl creeps to him and leans her face into his palm (her nose ~6 cm past the palm centre, above it)
 y7 = yaw_to(R1K, G5) + 180.0
 G7 = HANDK + fwK * 0.68; G7 = Vector((G7.x, G7.y, 0)); Y7 = yaw_to(G7, R1K)
@@ -772,6 +774,7 @@ for i, f in enumerate(range(WF(96) + 16, T2, 6)):
     face(f, brow=0.5, squint=0.3 if i % 2 else 0.1, jaw=0.05)
 blinks(GIRL, [WF(86), WF(92)])
 # Rescuer 2 straightens after the throw and watches
+MOON.data.angle = math.radians(12.0)   # cleanup round: soft moon shadows in the night rescue (no hard light/shadow bars on the snow)
 KF.data.energy = 30.0; KF.data.keyframe_insert("energy", frame=WF(72) + 30); KF.data.energy = 0.0; KF.data.keyframe_insert("energy", frame=WF(72) + 60)
 # Rescuer 2 straightens after the throw, then backs off toward the gate to give the girl room (and leaves the two-shot clear)
 stand(H2, C2, F_REL + 40, r2b, yf2(FR1 + 14))

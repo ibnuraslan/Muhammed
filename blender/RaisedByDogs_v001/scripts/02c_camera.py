@@ -80,7 +80,7 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (WF(72) + 52, (4.2, -3.5, 2.3), PT((LOGO.x, LOGO.y, LOGO.z)), 42),
     (WF(72) + 77, (4.5, -3.9, 2.35), PT((LOGO.x, LOGO.y, LOGO.z)), 45),
     (WF(72) + 138, (4.6, -4.1, 2.3), PT((LOGO.x, LOGO.y, LOGO.z)), 48),
-    (WF(72) + 160, (4.0, -3.3, 3.3), PT((-9.5, -17.9, 3.0)), 24),
+    (WF(72) + 156, (4.5, -3.7, 3.0), PT((9.0, 6.0, 2.0)), 24),
     (WF(80) + 16, (3.2, -2.6, 3.4), MIX(PT((-0.4, -2.6, 0.3)), HEAD(0.1, rig=R1), 0.4), 24),
     (WF(82) + 14, (-0.3, -1.5, 2.8), PT((-0.4, -2.6, 0.2)), 24),
     # the lunge and "protected her" from the south-west: the black dog beside her, Rescuer 1 to the right
@@ -89,15 +89,16 @@ KEYS = [  # frame, camera position, aim (callable), lens
     # B7: crane up over the scene to the east side; the throw seen past Rescuer 2 (Rescuer 1 in the background)
     (WF(84) + 14, (-0.9, -2.9, 2.0), MIX(HEAD(-0.2, rig=R1), HEAD(-0.3, rig=R2), 0.5), 22),
     (WF(85) - 15, (0.9, -2.7, 2.0), MIX(HEAD(-0.2, rig=R1), HEAD(-0.3, rig=R2), 0.5), 24),
-    (WF(85) + 15, (3.3, -4.35, 1.6), MIX(HEAD(-0.3, rig=R2), HEAD(-0.2, rig=R1), 0.5), 20),
-    (WF(87), (3.3, -4.35, 1.6), MIX(HEAD(-0.30, rig=R2), HEAD(-0.2, rig=R1), 0.5), 20),
-    (F_REL, (3.2, -4.25, 1.6), MIX(MIX(OBJ(MEAT), HEAD(-0.15, rig=R2), 0.5), HEAD(-0.2, rig=R1), 0.35), 20),
-    (F_LAND, (2.9, -3.6, 1.9), MIX(PT(LAND), DOGHEAD(DOGS["DogFawn"]), 0.5), 24),
-    # round 4: the kneel two-shot from the north-east: he is already down, torch on the snow, right palm low; her face 3/4
-    (F_LAND + 30, (2.3, -1.6, 1.05), MIX(HEAD(0.0), HEAD(-0.35, rig=R1), 0.5), 26),
-    (WF(95), (2.15, -1.62, 0.88), MIX(HEAD(0.0), HEAD(-0.35, rig=R1), 0.5), 26),
-    (WF(97), (1.95, -1.72, 0.78), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.5), 26),
-    (T2 - 1, (1.9, -1.78, 0.74), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.5), 26),
+    # cleanup round: round the north side to the west, so neither rescuer stands between the lens and her
+    (WF(85), (-1.2, -2.1, 2.2), MIX(HEAD(0.0), HEAD(-0.3, rig=R2), 0.5), 24),
+    (WF(87), (-1.6, -4.6, 1.5), MIX(HEAD(-0.30, rig=R2), HEAD(0.0), 0.35), 24),
+    (F_REL, (-1.6, -4.6, 1.5), MIX(OBJ(MEAT), HEAD(-0.15, rig=R2), 0.5), 24),
+    (F_REL + 14, (-1.6, -4.55, 1.6), OBJ(MEAT), 24),
+    (F_LAND, (-1.5, -4.5, 1.6), MIX(PT((LAND.x, LAND.y, 0.3)), HEAD(0.0), 0.3), 24),
+    (F_LAND + 37, (-0.9, -4.8, 1.2), MIX(PT((LAND.x, LAND.y, 0.3)), MIX(HEAD(0.0), HEAD(-0.40, rig=R1), 0.5), 0.85), 26),
+    (WF(95), (-0.45, -4.6, 0.85), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.5), 26),
+    (WF(97), (-0.40, -4.62, 0.74), MIX(HEAD(0.0), HEAD(-0.05, rig=R1), 0.45), 26),
+    (T2 - 1, (-0.36, -4.56, 0.70), MIX(HEAD(0.0), HEAD(-0.05, rig=R1), 0.42), 26),
     # B8: the room: pull back to reveal, then a slow push-in on her face
     (T2, (RX + 0.05, -0.30, 1.10), HEAD(0.0), 32),
     (WF(103), (RX + 0.15, -0.60, 1.14), HEAD(-0.1), 40),
