@@ -1,6 +1,19 @@
-# PoolDrainTrap_v004: C10 "His Leg Got Trapped In A Pool Drain" (batch 3)
+# PoolDrainTrap_v005: C10 "His Leg Got Trapped In A Pool Drain" (batch 3)
 
-**Status: READY (signed off by the director on ec9b96d; .blend md5 bb83b3dc5c39fbf922bf6120ca2cc0c7). The director's finger-scan fix. Built to the client VO, finger scan 0 hits, render check PASS, preview with VO + SFX watched.** v004 is v003 (signed off, kept unchanged) plus the contact fix below.
+**Status: v005, the director's texture check fix. Built to the client VO, finger scan 0 hits, render check PASS, preview with VO + SFX watched.** v005 is v004 (signed off, kept unchanged) repackaged with a corrected packager. The animation and the scene are identical.
+
+## Texture check (director's urgent check): v004 had 2 wrong textures, fixed here
+- **The bug:** the packager's image de-dup keyed on the name without its ".00N" suffix, plus the size. It merged different GLB textures that share a base name.
+- **Merges in v004** (checked by pixel hash on the source):
+  - `Image_0.004` into `Image_0.003`: same pixels (the clock's own pair), harmless.
+  - `Image_1.002` into `Image_1`: **different**. The clock-face material `Clock` showed the palm model's map.
+  - `Image_1.003` into `Image_1`: **different**. The ambulance material `UCB_BOTTOM` showed the palm model's map.
+- **Fix** (`scripts/03_package.py`): de-dup only images with identical pixels (an md5 of the pixel buffer). In v005 every material slot's texture matches its source image; the only merge is the identical clock pair.
+- **Visual check:** full-res renders of v004 vs v005 at f1270 (clock), f1600 (ambulance) and f1960 (ending) are in `review/texture_check_v004_vs_v005_f1270_1600_1960.jpg`.
+  - The ending is pixel-identical.
+  - The clock differs in 16 pixels and the ambulance in a small region.
+  - No pink or missing texture in any render-check frame.
+
 
 ## Finger scan (director's mandatory check): 0 hits
 - **What the scan does** (`scripts/finger_scan.py`, run on the delivered file with --factory-startup):
@@ -20,7 +33,7 @@
 - **Hospital exterior:** a closer, 0.55 s time-lapse ends as the doors open on the family. The empty facade plus the flash is about 0.65 s, and the family reads by f1736.
 - Both are trimmed in the camera keys, not sped up by the warp.
 
-One boy (about 10), his mom and dad, a lifeguard and a paramedic, one continuous camera, built to the client's VO (`PoolDrainTrap_v004_VO.mp3`, 31.8 s, starting at 0.5 s), frames **1–1975** at 60 fps (32.9 s).
+One boy (about 10), his mom and dad, a lifeguard and a paramedic, one continuous camera, built to the client's VO (`PoolDrainTrap_v005_VO.mp3`, 31.8 s, starting at 0.5 s), frames **1–1975** at 60 fps (32.9 s).
 - **Render sheet:** `SETTINGS.md`
 - **Attribution** (ready-to-paste CC BY lines): `CREDITS.md`
 - **Preview:** `review/preview.mp4`, every 5th frame of exactly this build, with the VO and the SFX bed. Contact pages are in `review/pages/`.
@@ -70,14 +83,14 @@ Scripts are in `scripts/`:
   - the clock running long after the retime
 
 ## Render check: PASS
-Run on the exact delivered file, `PoolDrainTrap_v004_60fps.blend` (56 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
+Run on the exact delivered file, `PoolDrainTrap_v005_60fps.blend` (56 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
 - **Opens cleanly:** no errors from the file. The only console lines are Cycles' "no CUDA library" notice on this GPU-less machine and a deprecation notice from the check script itself.
 - **Packing:** no linked libraries, no unpacked or missing images, and the VO sound is packed. The VO strip starts at frame 31 (0.5 s).
 - **No code:** no drivers and no Python text blocks.
 - **Camera and output:**
   - one camera, `CAM_Film`, with no camera markers
   - 1080 × 1920 at 100 %, 60 fps (fps_base 1.0), frames 1–1975
-  - PNG to `//render/PoolDrainTrap_v004_####.png`
+  - PNG to `//render/PoolDrainTrap_v005_####.png`
 - **Look:** AgX Punchy. Cycles 8 adaptive samples (threshold 0.1), OIDN, short light paths. Persistent data off (animated visibility).
   - The first check at 20 samples took 126–240 s, which is over budget.
   - At 8 samples the full-res crops are visually identical (skin, hair, logo, water).
@@ -85,12 +98,12 @@ Run on the exact delivered file, `PoolDrainTrap_v004_60fps.blend` (56 MB), opene
 
 | Frame | Render time | Content |
 |---|---|---|
-| 200 | 100 s | underwater, the goggles slipping off (the first frame of the job, including scene sync) |
-| 440 | 103 s | lifting the grate (hand contact) |
-| 600 | 70 s | reaching into the drain (hand contacts) |
-| 1050 | 75 s | the adults holding him under water |
-| 1270 | 41 s | the clock |
-| 1600 | 43 s | the stretcher at the ambulance (the medic's hands on the bar) |
-| 1960 | 58 s | the ending, Mom's tee logo |
+| 200 | 105 s | underwater, the goggles slipping off (the first frame of the job, including scene sync) |
+| 440 | 101 s | lifting the grate (hand contact) |
+| 600 | 71 s | reaching into the drain (hand contacts) |
+| 1050 | 78 s | the adults holding him under water |
+| 1270 | 44 s | the clock |
+| 1600 | 46 s | the stretcher at the ambulance |
+| 1960 | 60 s | the ending, Mom's tee logo |
 
 - **Moving preview:** `review/preview.mp4` (every 5th frame, 270 × 480, with the VO and the SFX bed), rendered from this build and watched start to finish.

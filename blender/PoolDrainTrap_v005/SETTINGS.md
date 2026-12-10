@@ -1,8 +1,8 @@
-# PoolDrainTrap_v004: farm render sheet
+# PoolDrainTrap_v005: farm render sheet
 
 | Item | Value |
 |---|---|
-| File | `PoolDrainTrap_v004_60fps.blend` (56 MB): compressed, every image and the VO packed; opens in factory-startup Blender 5.2.2 with no add-ons |
+| File | `PoolDrainTrap_v005_60fps.blend` (56 MB): compressed, every image and the VO packed; opens in factory-startup Blender 5.2.2 with no add-ons |
 | Engine | Cycles, CPU or GPU |
 | Samples | 8 max, adaptive (threshold 0.1, min 6), OpenImageDenoise |
 | Light paths | max 4, diffuse 2, glossy 1, transmission 4, transparent 8; **persistent data OFF** (needed: characters, the oxygen mask and the kiosk logo switch visibility per frame) |
@@ -12,8 +12,8 @@
 | Camera | One camera, `CAM_Film`, no markers, no cuts |
 | Motion blur | On, shutter 0.25 |
 | Colour | AgX, look "Punchy"; an underwater grade in the compositor (keyed, CPU compositor) |
-| Output | PNG sequence, written to `//render/PoolDrainTrap_v004_####.png` |
-| Audio | `PoolDrainTrap_v004_VO.mp3` (the client's C10 VO) is packed as a sound strip **starting at frame 31** (0.5 s of the open before the first word). When you encode, put the mp3 at 0.5 s. The optional SFX bed `review/sfx_mix.wav` starts at frame 1 (`review/vo_sfx_mix.wav` = VO + SFX, already aligned). |
+| Output | PNG sequence, written to `//render/PoolDrainTrap_v005_####.png` |
+| Audio | `PoolDrainTrap_v005_VO.mp3` (the client's C10 VO) is packed as a sound strip **starting at frame 31** (0.5 s of the open before the first word). When you encode, put the mp3 at 0.5 s. The optional SFX bed `review/sfx_mix.wav` starts at frame 1 (`review/vo_sfx_mix.wav` = VO + SFX, already aligned). |
 
 ## Logo
 DA KRAS FILMS:
