@@ -794,6 +794,12 @@ for m_ in bpy.data.materials:
             r_, g_, b_, a_ = n_.inputs["Base Color"].default_value
             h_, l_, s__ = colorsys.rgb_to_hls(r_, g_, b_)
             if s__ > 0.05: n_.inputs["Base Color"].default_value = (*colorsys.hls_to_rgb(h_, l_, min(1.0, s__ * 1.2)), a_)
+# render budget (<= 120 s a frame): the blood-vessel frames are full of SSS + clearcoat surfaces; neither shows at this scale
+for _mn in ("M_RBC", "M_VesselWall", "M_BCell", "M_Antibody", "M_AB2", "M_Nuc") + tuple("M_VenomMol%02d" % k for k in range(10)):
+    _m = bpy.data.materials.get(_mn)
+    if not _m or not _m.node_tree: continue
+    for _p in [n for n in _m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED']:
+        _p.inputs["Subsurface Weight"].default_value = 0.0; _p.inputs["Coat Weight"].default_value = 0.0
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print("BUILD_OK", OUT)
 for r in (MAN, RES):

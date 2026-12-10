@@ -1,6 +1,13 @@
 """VenomMan v001 stage C: pack everything into the delivered .blend (factory-startup safe).
 blender -b b.blend --python 03_package.py -- <pkg_dir>"""
 import bpy, sys, os, re
+def iter_fc(act):
+    if hasattr(act, 'fcurves') and len(act.fcurves): return list(act.fcurves)
+    out = []
+    for l_ in getattr(act, 'layers', []):
+        for st in l_.strips:
+            for cb in st.channelbags: out += list(cb.fcurves)
+    return out
 pkg = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene
 name = "VenomMan_v002"
@@ -25,6 +32,18 @@ cy = sc.cycles
 cy.samples = 14; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4
 cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 3; cy.transparent_max_bounces = 6
 cy.use_denoising = True
+# the blood-vessel shots (and their flashes) are the slowest frames: 10 samples there (no visible difference), 14 elsewhere
+_sp = list(sc.get("VES_SPANS", []))
+if _sp:
+    sc.keyframe_insert("cycles.samples", frame=1)
+    for _a, _b in zip(_sp[0::2], _sp[1::2]):
+        for _f, _v in ((_a - 5, 10), (_b + 5, 14)):
+            cy.samples = _v; sc.keyframe_insert("cycles.samples", frame=_f)
+    for _fc in iter_fc(sc.animation_data.action):
+        if _fc.data_path == "cycles.samples":
+            for _k in _fc.keyframe_points: _k.interpolation = 'CONSTANT'
+    cy.samples = 14; sc.frame_set(1)
+    print("VES_SAMPLES", _sp)
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 first = {}

@@ -21,4 +21,4 @@ os.makedirs(out, exist_ok=True)
 for f in frames:
     sc.frame_set(f); r.filepath = os.path.join(out, "test_%04d" % f); t = time.time()
     bpy.ops.render.render(write_still=True)
-    print("TIME frame", f, "%.0f s" % (time.time() - t))
+    print("TIME frame", f, "%.0f s" % (time.time() - t), "samples", sc.cycles.samples)

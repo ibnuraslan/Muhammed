@@ -145,6 +145,7 @@ SEGS = [
 # the blood cuts: <= 0.6 s each, inside the room (B) and the yard (E) segments, with his face between them
 VWIN = {1: [(TA, TA + 32), (B[4] + 3, B[4] + 35), (B[4] + 93, B[4] + 125)],
         4: [(TD, TD + 32), (TD + 100, TD + 132)]}
+sc["VES_SPANS"] = [x for _w in VWIN.values() for ab in _w for x in ab]       # read by 03_package (render budget)
 VES_FRAMES = set()
 for _w in VWIN.values():
     for _a, _b in _w: VES_FRAMES.update(range(_a, _b))
