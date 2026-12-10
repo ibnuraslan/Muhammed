@@ -1,8 +1,8 @@
-# InsuranceLegs_v001: farm render sheet (retimed to the client VO `InsuranceLegs_v001_VO.mp3`)
+# InsuranceLegs_v002: farm render sheet (retimed to the client VO `InsuranceLegs_v002_VO.mp3`)
 
 | Item | Value |
 |---|---|
-| File | `InsuranceLegs_v001_60fps.blend`: compressed, every image packed (md5 `f66e63022ed654dc8af2852633a0100e`). VO packed as a sound strip at frame 1. Retime map: `vo_anchors.json` (also `blender/briefs/sync/C14.anchors.json`). |
+| File | `InsuranceLegs_v002_60fps.blend`: compressed, every image packed (md5 `6e2c32b48352f49abab2a52a8d0e45ec`). VO packed as a sound strip at frame 1. Retime map: `vo_anchors.json` (also `blender/briefs/sync/C14.anchors.json`). |
 | Engine | Cycles |
 | Samples | 20 max, adaptive (threshold 0.06, min 6), OpenImageDenoise |
 | Light paths | max 4, diffuse 2, glossy 2, transmission 4, transparent 8, caustics off; persistent data on; volume step rate 4 |
@@ -12,7 +12,7 @@
 | Camera | One camera, `CAM_Film`, no markers, no cuts, continuous travel between all sets |
 | Motion blur | On for the camera and props (shutter 0.15), off on character meshes |
 | Colour | AgX, look "Punchy" |
-| Output | PNG sequence to `//render/InsuranceLegs_v001_####.png` |
+| Output | PNG sequence to `//render/InsuranceLegs_v002_####.png` |
 
 ## Logo
 DA KRAS FILMS on the motorcycle's red top case: the back face at about f419–466, then the side with the rider at about f500–569 (2.5 s in all). Also on the agent's mug in the office (about f1951–2057).
