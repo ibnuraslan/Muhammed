@@ -70,7 +70,7 @@ for d in (0, 3, 7): put(norm(cr), RUP + d, -16, 0.3)
 def throb(f0, f1, period):
     n = t2s(f1) - t2s(f0); tt = np.arange(n) / SR
     lfo = 0.5 + 0.5 * np.cos(2 * np.pi * tt / (period / 60.0)) ** 3
-    x = np.sin(2 * np.pi * 52 * tt) * 0.8 + band(noise(n / SR), 40, 120) * 0.6
+    x = np.sin(2 * np.pi * 52 * tt) * 0.8 + band(noise((n + 0.5) / SR), 40, 120)[:n] * 0.6
     fade = np.minimum(1, tt / 0.3) * np.minimum(1, (tt[-1] - tt + 1e-3) / 0.3)
     return norm(x * lfo * fade)
 put(throb(W["trapped"], X2, 14), W["trapped"], -20)
@@ -132,7 +132,7 @@ if VO:
     vo = np.frombuffer(raw, np.int16).astype(float) / 32768.0
     vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
     vpk = np.max(np.abs(vo)) + 1e-9
-    k = int(0.05 * SR); en = np.sqrt(np.convolve(vo ** 2, np.ones(k) / k, mode="same")); en = en / (en.max() + 1e-9)
+    k = int(0.05 * SR) | 1; en = np.sqrt(np.convolve(vo ** 2, np.ones(k) / k, mode="same")); en = en / (en.max() + 1e-9)
     duck = 1.0 - 0.5 * np.clip(en * 3, 0, 1)
     mix *= duck[:, None]
     peak_target_db = 20 * math.log10(vpk) - 12.0
