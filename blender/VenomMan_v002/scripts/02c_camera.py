@@ -120,8 +120,8 @@ SEGS = [
     (B[12] + 12, lambda: P(0.0, MAPC.y - 0.95, 1.66), lambda: P(0.0, GAP, 1.50), 24),
     (B[12] + 120, lambda: P(-0.05, MAPC.y - 1.10, 1.78), lambda: P(0.0, GAP - 0.1, 1.45), 24),
     (END - 110, lambda: P(0.05, MAPC.y - 1.10, 1.78), lambda: P(0.0, GAP - 0.1, 1.48), 24),
-    (END - 50, lambda: P(0.0, MAPC.y - 0.70, 1.66), lambda: P(0.0, GAP, 1.52), 26),       # both faces, looking up
-    (END, lambda: P(0.0, MAPC.y - 0.50, 1.64), lambda: P(0.0, GAP, 1.54), 28),
+    (END - 50, lambda: P(0.0, MAPC.y - 0.95, 1.62), lambda: P(0.0, GAP, 1.40), 24),       # both of them, faces up, centred
+    (END, lambda: P(0.0, MAPC.y - 0.80, 1.62), lambda: P(0.0, GAP, 1.42), 25),
   ],
 ]
 FLASH = [(TA, (1.0, 0.95, 0.35)), (TB, (1.0, 0.95, 0.35)), (TC, (1.0, 0.75, 0.35)), (TD, (1.0, 0.55, 0.45)), (TE, (0.6, 0.85, 1.0))]
