@@ -1,0 +1,62 @@
+[
+ {
+  "beat": "B1_open_brake",
+  "frame": 19,
+  "first_words": "They paint ordinary white crosswalk stripes onto the road,"
+ },
+ {
+  "beat": "B1b_dark_shapes",
+  "frame": 244,
+  "first_words": "then add carefully placed dark shapes underneath and beside them."
+ },
+ {
+  "beat": "B2_above",
+  "frame": 494,
+  "first_words": "From above, it looks like nothing more than a strange pattern."
+ },
+ {
+  "beat": "B3_driver_angle",
+  "frame": 769,
+  "first_words": "But when a driver approaches from the correct angle,"
+ },
+ {
+  "beat": "B3b_rise",
+  "frame": 994,
+  "first_words": "the shadows make the white stripes appear to rise off the road like solid blocks."
+ },
+ {
+  "beat": "B4_point",
+  "frame": 1369,
+  "first_words": "And that's exactly the point."
+ },
+ {
+  "beat": "B5_drivers",
+  "frame": 1494,
+  "first_words": "Drivers who might normally speed through a crosswalk"
+ },
+ {
+  "beat": "B5b_think",
+  "frame": 1694,
+  "first_words": "suddenly think there's something directly in front of them"
+ },
+ {
+  "beat": "B5c_slow",
+  "frame": 1919,
+  "first_words": "and instinctively slow down."
+ },
+ {
+  "beat": "B6_barrier",
+  "frame": 2019,
+  "first_words": "So instead of installing an actual barrier across the road,"
+ },
+ {
+  "beat": "B6b_disappears",
+  "frame": 2269,
+  "first_words": "they created one that disappears the moment you look at it"
+ },
+ {
+  "beat": "B6c_seat",
+  "frame": 2544,
+  "first_words": "from anywhere except the driver's seat."
+ }
+]
