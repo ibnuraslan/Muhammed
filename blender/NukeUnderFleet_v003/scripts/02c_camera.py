@@ -25,8 +25,8 @@ def OTS(ev, back=5.0, side=0.6, up=1.2):
 WBO = O["Whaleboat"]
 def boat_local(f, x, y, z):      # a point fixed to the (moving) whaleboat: +x is its bow, the way the crew faces
     sc.frame_set(f); return WBO.matrix_world @ P(x, y, z)
-SN = P(-165.0, -58.3, 0.0); UN = (-SN).normalized(); PSN = P(-UN.y, UN.x, 0.0)
-def SBP(au, ap, z): return SN + UN * au + PSN * ap + P(0, 0, z)
+SN = P(-165.0, -58.3, 0.0)
+def SBP(au, ap, z): return SN + U_ * au + PS_ * ap + P(0, 0, z)      # the boat sits at the same heading as at PB: same framing
 def SOTS(ev, back=5.0, side=0.6, up=1.2):
     C = SN + UN * (-0.2) + P(0, 0, 1.25); d = P(ev.x - C.x, ev.y - C.y, 0).normalized(); sv = P(-d.y, d.x, 0)
     cam = C - d * back + sv * side + P(0, 0, up)
@@ -77,12 +77,16 @@ CAMK = [
     (B[4] + 14, lambda: P(-640.0, 200.0, 140.0), lambda: P(0.0, 0.0, 180.0), 28),
     (B[4] + 40, lambda: TB(-635.65, 1001.0, 1.9), lambda: head_of(S2R, B[4] + 40), 40),
     (B[4] + 95, lambda: TB(-636.26, 1001.21, 1.85), lambda: head_of(S2R, B[4] + 95), 42),
-    (B[4] + 125, lambda: TB(-634.1, 1003.8, 2.2), lambda: P(0.0, 0.0, 250.0), 30),
-    (B[4] + 150, lambda: TB(-641.8, 1008.4, 2.6), lambda: P(0.0, 0.0, 230.0), 30),
-    (PULV - 40, lambda: TB(-641.4, 1006.2, 2.4), lambda: P(0.0, 0.0, 330.0), 28),
-    (B[5],     lambda: TB(-900.0, 1000.0, 220.0), lambda: P(0.0, 0.0, 520.0),  24),
-    # B6 "other ships began sinking": down to the crew, the destroyer and the battleship going down beyond them; their faces
-    (B[5] + 40, lambda: BP(-25.0, 8.0, 30.0), lambda: P(0.0, 0.0, 300.0), 26),
+    # the column climbing over their shoulders (crew always in frame), "pulverized" on their faces, then over them again
+    (B[4] + 125, lambda: OTS(COLUMN)[0], lambda: OTS(COLUMN)[1], 28),
+    (B[4] + 150, lambda: OTS(COLUMN, back=4.6, side=0.6)[0], lambda: OTS(COLUMN, back=4.6, side=0.6)[1], 28),
+    (PULV - 40, lambda: OTS(P(0.0, 0.0, 330.0), back=5.4)[0], lambda: OTS(P(0.0, 0.0, 330.0), back=5.4)[1], 26),
+    (PULV - 5, lambda: BP(-1.0, 5.0, 2.0), lambda: faces_of(PULV - 5), 40),
+    (PULV + 15, lambda: BP(4.0, 2.6, 1.6), lambda: faces_of(PULV + 15), 58),
+    (PULV + 50, lambda: BP(3.9, 2.5, 1.6), lambda: faces_of(PULV + 50), 60),
+    (B[5] - 5, lambda: BP(-1.0, 5.0, 2.0), lambda: faces_of(B[5] - 5), 40),
+    (B[5] + 15, lambda: OTS(P(0.0, 0.0, 500.0), back=6.0, up=1.5)[0], lambda: OTS(P(0.0, 0.0, 500.0), back=6.0, up=1.5)[1], 24),
+    (B[5] + 40, lambda: OTS(P(0.0, 0.0, 420.0), back=5.6, up=1.4)[0], lambda: OTS(P(0.0, 0.0, 420.0), back=5.6, up=1.4)[1], 26),
     (B[5] + 72, lambda: OTS(SHIPS_SINK)[0], lambda: OTS(SHIPS_SINK)[1], 30),
     (B[5] + 132, lambda: OTS(SHIPS_SINK, back=4.4)[0], lambda: OTS(SHIPS_SINK, back=4.4)[1], 34),
     (B[6] - 10, lambda: BP(-1.0, 5.0, 2.0), lambda: faces_of(B[6] - 10), 40),

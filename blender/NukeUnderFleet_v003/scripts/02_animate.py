@@ -225,7 +225,10 @@ BOAT_PATH = [(1, Vector((12.0, -14.5, 0.0))), (BOARD, Vector((12.0, -14.5, 0.0))
              (BOARD + 60, Vector((-50.0, -48.0, 0.0))), (B[3] + 40, Vector((-125.0, -58.0, 0.0))), (B[3] + 70, Vector((-162.0, -58.0, 0.0))),
              (T_JUMP - 1, STOP_NEAR)]
 BOAT_STOP = Vector((-1090.6, 364.9, 0.0));     # 1.15 km out (outside the surge), 500 m beyond the carrier: every event happens behind the crew
-YAW_GZ = math.atan2(-BOAT_STOP.y, -BOAT_STOP.x); YAW_NEAR = math.atan2(-STOP_NEAR.y, -STOP_NEAR.x)
+# at both stops the bow (the way the crew faces) points along +x: ground zero lies within 20 degrees of it, and the aftermath
+# framing was built round that heading. (The boat was in QUATERNION mode before, so its yaw keys never applied.)
+WB.rotation_mode = 'XYZ'
+YAW_GZ = 0.0; YAW_NEAR = 0.0
 _bp = [pchip([(k[0], k[1][i]) for k in BOAT_PATH]) for i in range(3)]
 def boat_pos(f):
     if f >= T_JUMP: return BOAT_STOP + (Vector((-1091.5, 365.2, 0.0)) - BOAT_STOP) * ((f - T_JUMP) / max(1, END - T_JUMP))
