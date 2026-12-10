@@ -42,7 +42,7 @@ def P(*v): return Vector(v)
 HIT = Vector(sc["HIT"])
 LOGO = Vector(sc["LOGO_PT"]); LOGO_N = Vector(sc["LOGO_N"])
 NEWS = Vector((300.0, 0.0, 0.0)); def_room = lambda *v: NEWS + Vector(v)
-NP = Vector(sc["NEWS_PAPER"]); RP = Vector(sc["READ_POS"]); BPOS = Vector(sc["BOARD_POS"]); QM = Vector(sc["QMARK"])
+NP = Vector(sc["NEWS_PAPER"]); RP = Vector(sc["READ_POS"]) - Vector((0.08, 0, 0)); BPOS = Vector(sc["BOARD_POS"]); QM = Vector(sc["QMARK"])
 SIDEX = Vector((-HD2.y, HD2.x, 0))
 R_A = SCAR_STAND - LINE * 3.4 - PERP * 2.6
 def chase2(f, back=0.16, lat=0.08, up=0.03):
@@ -82,7 +82,7 @@ YR = yaw_of(Vector((1, 0, 0)))                         # reading: facing +x alon
 YB = yaw_of((QM - BPOS) * Vector((1, 1, 0)))           # at the board: facing the "?"
 N0 = E["NEWS"]
 for f in (N0 - 2, N0 + 60, N0 + 120, N0 + 180):
-    stand(HR, CTRL_R, f, RP, YR, flex=14.0 + 2.0 * math.sin(f / 25.0)); hang_hand(CTRL_R, "L", f, bend=0.15, out=0.04); hang_hand(CTRL_R, "R", f, bend=0.15, out=0.04)
+    stand(HR, CTRL_R, f, RP, YR, flex=8.0 + 2.0 * math.sin(f / 25.0)); hang_hand(CTRL_R, "L", f, bend=0.15, out=0.04); hang_hand(CTRL_R, "R", f, bend=0.15, out=0.04)
 for k, f in enumerate(range(N0 - 2, N0 + 181, 30)):     # her eyes run along the lines of the page
     look_at(CTRL_R, f, NP + Vector((0.10 * (-1) ** k, 0.06 * (-1) ** k, 0)), limit=(50, 60))
 key_face(READER, N0, smile=0.0, jaw=0.05, brow=0.1, squint=0.1)
@@ -102,6 +102,28 @@ key_face(READER, STEP1 + 150, smile=-0.35, jaw=0.25, brow=-0.8, squint=0.6)
 key_face(READER, END, smile=-0.2, jaw=0.2, brow=0.7, squint=0.0)
 blinks(READER, [N0 + 70, N0 + 150, LIFT + 40, STEP1 + 60, STEP1 + 170])
 quat_continuity(READER)
+# ------------------------------------------------------------------ the bark hit reads behind his head (3 m away): big chips + a dust puff
+src = O["BarkChip00"] if "BarkChip00" in O else None
+DUSTSRC = [o for o in O if o.name.startswith("SmokeW")][0]
+IMP = E["IMPACT"]
+if src:
+    for i in range(18):
+        o = src.copy(); o.data = src.data.copy(); o.data.transform(Matrix.Scale(6.0, 4)); sc.collection.objects.link(o); o.name = "BarkChipBig%02d" % i
+        o.animation_data_clear(); o.rotation_mode = 'QUATERNION'
+        vis(o, 1, False); vis(o, IMP, True); vis(o, IMP + 70, False)
+        dv = (BN_ + PERP * random.uniform(-0.9, 0.9) + UP * random.uniform(-0.2, 1.0)).normalized() * random.uniform(1.2, 2.6)
+        ax = Vector((random.random(), random.random(), random.random())).normalized()
+        for f in list(range(IMP, IMP + 70, 2)) + [IMP + 70]:
+            t = (f - IMP) / 60.0; p = BARK + BN_ * 0.01 + dv * t - Vector((0, 0, 0.5 * 6.0 * t * t))
+            p.z = max(p.z, 0.02); o.location = p; o.rotation_quaternion = Quaternion(ax, 14.0 * t)
+            o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_quaternion", frame=f)
+for i in range(0):
+    o = DUSTSRC.copy(); sc.collection.objects.link(o); o.name = "BarkDust%d" % i; o.animation_data_clear()
+    vis(o, 1, False); vis(o, IMP, True); vis(o, IMP + 75, False)
+    for f, k, d in ((IMP, 0.02, 0.0), (IMP + 18, 0.16, 0.12), (IMP + 74, 0.05, 0.35)):
+        o.location = BARK + BN_ * (0.06 + d) + PERP * (0.08 * (i - 0.5)) + UP * (0.05 * i + d * 0.3); o.scale = (k, k, k * 0.8)
+        o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
+log("bark burst at", IMP)
 # ------------------------------------------------------------------ the camera: keys on the VO timeline
 RD = lambda f: (Wh(READER, "eye.L") + Wh(READER, "eye.R")) / 2 if (fs(f) or True) else None
 SEG = [
@@ -132,7 +154,8 @@ SEG = [
     (nf(1044), lambda: SCAR_STAND + PERP * 1.35 - LINE * 0.25 + UP * 1.6, lambda: hd(nf(1044)).lerp(BARK, 0.5), 30),
     # b5: the palm on the scar (side), the stuck axe from low beside him, then he looks up the trunk
     (nf(1092), lambda: SCAR_STAND + PERP * 1.15 - LINE * 0.10 + UP * 1.55, lambda: hd(nf(1092)).lerp(BARK, 0.5), 32),
-    (nf(1108), lambda: SCAR_STAND + PERP * 1.9 - LINE * 0.9 + UP * 1.7, lambda: hd(nf(1108)), 28),
+    (nf(1108), lambda: SCAR_STAND + PERP * 2.4 - LINE * 1.4 + UP * 1.75, lambda: hd(nf(1108)), 26),
+    (788, lambda: Vector((-2.95, -0.75, 1.45)), lambda: hd(788), 26),
     (nf(1126), lambda: AX_STAND - HD2 * 0.45 + SIDEX * 1.25 + UP * 1.05, lambda: hd(nf(1126)).lerp(G1, 0.45), 26),
     (nf(1190), lambda: AX_STAND - HD2 * 0.55 + SIDEX * 1.15 + UP * 0.95, lambda: hd(nf(1190)).lerp(G1, 0.45), 26),
     (nf(1240), lambda: AX_BACK - HD2 * 1.1 + SIDEX * 0.9 + UP * 1.15, lambda: hd(nf(1240)), 24),
@@ -152,7 +175,7 @@ SEG = [
     # the line toward the tree, looking at him, until the old bullet comes past the lens and flies at him
     (nf(1565), lambda: root_w(nf(1565)) - PERP * 2.1 + LINE * 0.4 + UP * 0.35, lambda: root_w(nf(1565)) + UP * 0.5, 28),
     (nf(1612), lambda: root_w(nf(1612)) - PERP * 2.0 - LINE * 0.6 + UP * 0.45, lambda: root_w(nf(1612)) + UP * 0.55, 28),
-    (E["BLAST"] - 4, lambda: hd(E["BLAST"] - 4) - LINE * 1.05 + PERP * 0.32 + UP * 0.16, lambda: P(0, 0, 1.75), 26),
+    (E["BLAST"] - 4, lambda: hd(E["BLAST"] - 4) - LINE * 1.80 + PERP * 0.55 + UP * 0.25, lambda: P(0, 0, 1.75), 26),
     (E["BLAST"] + 26, lambda: hd(E["BLAST"] + 26) - LINE * 0.95 + PERP * 0.45 + UP * 0.12, lambda: hd(E["BLAST"] + 26).lerp(P(0, 0, 1.7), 0.6), 26),
     (E["OUT"] + 28, lambda: hd(E["OUT"] + 28) + PERP * 1.1 + LINE * 0.55 + UP * 0.02, lambda: hd(E["OUT"] + 28), 30),
     (E["OUT"] + 52, lambda: hd(E["OUT"] + 52) + LINE * 1.15 + PERP * 0.35 + UP * 0.03, lambda: hd(E["OUT"] + 52), 30),
@@ -176,8 +199,8 @@ SEG = [
     (E["NEWS"] + 120, lambda: RP + Vector((-0.38, -0.44, 1.72)), lambda: NP + Vector((0.08, 0.0, 0.03)), 32),
     (LIFT + 4, lambda: RP + Vector((-0.30, -0.62, 1.70)), lambda: RP + Vector((0.40, 0.20, 1.42)), 28),
     (STEP1, lambda: NEWS + Vector((0.45, -1.75, 1.62)), lambda: NEWS + Vector((-0.30, 0.45, 1.55)), 24),
-    (B["b11"], lambda: NEWS + Vector((0.55, -1.90, 1.62)), lambda: NEWS + Vector((-0.30, 0.50, 1.57)), 24),
-    (END, lambda: NEWS + Vector((0.15, -1.05, 1.60)), lambda: NEWS + Vector((-0.30, 0.55, 1.57)), 26),
+    (B["b11"], lambda: NEWS + Vector((0.30, -1.25, 1.62)), lambda: NEWS + Vector((-0.33, 0.60, 1.57)), 24),
+    (END, lambda: NEWS + Vector((-0.20, -0.48, 1.58)), lambda: NEWS + Vector((-0.27, 0.60, 1.57)), 23),
 ]
 SEG.sort(key=lambda k: k[0])
 cam_d = bpy.data.cameras.new("CAM_Film"); CAM = bpy.data.objects.new("CAM_Film", cam_d); sc.collection.objects.link(CAM); sc.camera = CAM
@@ -317,7 +340,15 @@ def appear_unseen(objs, f0, f1, label):
 AXH = O["AxeHandle"]; DYN = O["Dynamite"]; STRAP = O["Strap"]; FUSE = O["Fuse"]
 appear_unseen([AXH, O["AxeHead"]] + [o for o in O if o.name.startswith("AxeChip")], nf(800), nf(990), "axe")
 appear_unseen([O["Crate"], O["Crate2"], O["CrateLid"], O["Matchbox"], O["Logo_Crate"]] + [o for o in O if o.name.startswith("SpareDyn")], nf(1046), nf(1262), "crates")
-appear_unseen([DYN, STRAP, FUSE], nf(1100), 972, "bundle")
+for o in (DYN, STRAP, FUSE): o.hide_viewport = False; o.hide_render = False
+# the strap ring and the sticks each appear on a frame the camera cannot see them (no common frame exists)
+_sf = next((f for f in range(740, 972) if not in_view([STRAP], f)), None)
+_bf = next((f for f in range(max(_sf or 740, 776), 972) if not in_view([DYN, FUSE], f)), None)
+if _sf is None: _sf = 972; log("APPEAR_SEEN strap", _sf)
+if _bf is None: _bf = 972; log("APPEAR_SEEN bundle", _bf)
+vis(STRAP, 1, False); vis(STRAP, _sf, True)
+for o in (DYN, FUSE): vis(o, 1, False); vis(o, _bf, True)
+log("appear strap", _sf, "bundle", _bf)
 for _o in (O["StrapBand"],): vis(_o, 1, False)
 for o in [O["Matchbox"]] + [o for o in O if o.name.startswith("SpareDyn")]: vis(o, E["BLAST"], False)
 for o in (DYN, STRAP, FUSE): vis(o, E["BLAST"], False)
