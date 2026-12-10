@@ -1,0 +1,19 @@
+{
+"frames": {},
+"surfaces": [
+"Oak_Band",
+"Oak_Stump",
+"Crate",
+"Crate2",
+"CrateLid",
+"Matchbox",
+"Dynamite",
+"Strap",
+"NEWS_Desk",
+"AxeHandle",
+"AxeHead",
+"Logo_Crate"
+],
+"tol_mm": 3,
+"worst": {}
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "beat": "b1",
+  "frame": 1,
+  "first_words": "A man was shot",
+  "seconds": 0.0
+ },
+ {
+  "beat": "b2",
+  "frame": 114,
+  "first_words": "but the bullet only grazed",
+  "seconds": 1.88
+ },
+ {
+  "beat": "b3",
+  "frame": 389,
+  "first_words": "He survived the shooting",
+  "seconds": 6.47
+ },
+ {
+  "beat": "b4",
+  "frame": 564,
+  "first_words": "More than ten years later",
+  "seconds": 9.38
+ },
+ {
+  "beat": "b5",
+  "frame": 827,
+  "first_words": "The trunk was too thick",
+  "seconds": 13.77
+ },
+ {
+  "beat": "b6",
+  "frame": 968,
+  "first_words": "so he strapped dynamite",
+  "seconds": 16.12
+ },
+ {
+  "beat": "b7",
+  "frame": 1195,
+  "first_words": "According to the story",
+  "seconds": 19.9
+ },
+ {
+  "beat": "b8",
+  "frame": 1494,
+  "first_words": "It struck the same man",
+  "seconds": 24.88
+ },
+ {
+  "beat": "b9",
+  "frame": 1630,
+  "first_words": "Only this time, he died",
+  "seconds": 27.15
+ },
+ {
+  "beat": "b10",
+  "frame": 1790,
+  "first_words": "The story first appeared",
+  "seconds": 29.82
+ },
+ {
+  "beat": "b11",
+  "frame": 2081,
+  "first_words": "although there has never been",
+  "seconds": 34.67
+ }
+]
