@@ -392,6 +392,7 @@ for f in range(RIDE0, RIDE1 + 1, 2):
         fs(f); C = GRIPS[s].matrix_world.translation.copy()
         sx = -1 if s == "L" else 1
         axis = MOTO.matrix_world.to_3x3() @ Vector((-sx, 0, 0))
+        C = C - axis.normalized() * 0.015      # v002: 15 mm outboard (the index finger met the bar clamp at the inner end)
         nW = MOTO.matrix_world.to_3x3() @ Vector((0.0, 1.0, -0.45))
         pose_grip(RK, s, f, C, axis, nW, 0.017, L=0.06, avoid=[MOTO], pole=MOTO.matrix_world @ Vector((0.55 * sx, -0.2, 0.9)))
 for f in range(RIDE0, RIDE1 + 1, 6):
@@ -791,6 +792,16 @@ for f in range(2508, 2605, 2):
     key_pole(CA, "R", f, STAMP_PATH[f] + Vector((0, 0, 0.085)) + Vector((-0.5, 0.35, -0.25)))
 fs(SLAM); _SQ = {pb.name: pb.rotation_quaternion.copy() for pb in AG.pose.bones if pb.name.startswith("finger") and pb.name.endswith(".R")}
 for f in (2508, 2604): _key(AG, "R", _SQ, f, 1.0)           # the fingers refitted on the knob at the slam
+# v002 (finger scan): the fingers closed from the desk pose straight into the grip while the hand arrived, sweeping
+# through the knob (pick-up and put-down). Now the hand arrives / leaves OPEN, 5 cm off the knob on its palm side.
+_op_, _oa_ = _RT[("Agent", "R")][0], _RT[("Agent", "R")][1]
+_OPN = dict(_op_); _OPN.update({b: _oa_[b] for b in _oa_ if b.startswith("finger1-")})
+fs(SLAM); _out = W(AG, "wrist.R").translation - C_; _out.z = 0; _out.normalize()
+for f, fp in ((2502, 2508), (2610, 2604)):
+    off = STAMP_PATH[fp] - STS_W + _out * 0.05 + Vector((0, 0, 0.02))
+    CA.key_world("IK_hand.R", f, Matrix.Translation(off) @ M_SLAM)
+    key_pole(CA, "R", f, STAMP_PATH[fp] + Vector((0, 0, 0.085)) + Vector((-0.5, 0.35, -0.25)))
+for f in (2502, 2504, 2608, 2610): _key(AG, "R", _OPN, f, 1.0)
 apply_pose(AG, "R", "desk_rest", 2496); apply_pose(AG, "R", "desk_rest", 2614)
 fs(SLAM); R_ST = W(AG, "wrist.R").inverted() @ Matrix.Translation(STS_W)
 log("stamp grip: wrist to handle at the slam (m)", round((W(AG, 'wrist.R').translation - C_).length, 3), "target was", round((d_ * 0.07 + n_ * 0.03).length, 3))

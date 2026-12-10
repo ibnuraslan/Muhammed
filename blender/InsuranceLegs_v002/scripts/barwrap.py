@@ -144,7 +144,7 @@ def refit_grip(rig, s, f, C, A, R, L, gap=0.0005, avoid=()):
         _key(rig, s, mix(u), f, 1.0); fs(f); dd = _axis_dist_L(body, {k: ids[k] for k in lo}, C, A, L)
         hit = _inside_any(body, {k: ids[k] for k in lo}, avoid)
         for k in lo:
-            if dd[k][0] >= R + 0.0002 and not hit[k]: lo[k] = u[k]
+            if dd[k][0] >= R + 0.0008 and not hit[k]: lo[k] = u[k]      # 0.8 mm: margin for the in-between frames
             else: hi[k] = u[k]
     _key(rig, s, mix(lo), f, 1.0); fs(f)
     dd = _axis_dist_L(body, ids, C, A, L)
