@@ -34,7 +34,7 @@ for im in list(bpy.data.images):
         im.user_remap(first[key]); bpy.data.images.remove(im)
     else:
         first.setdefault(key, im)
-KEEP2K = ("DaKrasFilms", "diffuse")
+KEEP2K = ("DaKrasFilms", "skinned_male_diffuse")
 for im in bpy.data.images:
     if im.size[0] == 0: continue
     big = max(im.size)
