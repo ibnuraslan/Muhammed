@@ -296,7 +296,7 @@ F_IN1 = WF(25) - 10
 crawl(path_b2, lambda f: 2.0, F_IN0 + 2, F_IN1, stride=0.36, hip_h=0.35, pitch=76, head_pitch=-40, step=2)
 # the black dog lies in the straw (the end pose of its Die clip), she curls up against its belly
 dog_vis(DB, T1, True)
-dog_path(DB, [(T1, (0.15, 2.25)), (WF(31) + 36, (0.15, 2.25))], yaw_override=lambda f: 150.0)
+dog_path(DB, [(T1, (0.04, 2.40)), (WF(31) + 36, (0.04, 2.40))], yaw_override=lambda f: 150.0)
 dog_hold(DB, "Die", ACT["Die"].frame_range[1], T1, WF(31) + 50)
 # lying curled on her side (left side down), facing the camera side (+x / -y), knees drawn up
 def lie(f, P, yaw, curl=1.0, head_lift=0.0):
@@ -362,7 +362,7 @@ def follow(dog, off_back, off_side, f0, f1, clip="Run", speed=1.0, lead=None):
     return pts[-1]
 F_FE = WF(40) + 30     # round 3: three dogs peel off east at the end of the time-lapse (out of shot) and walk to their B4 spots
 FE = {}
-FE["DogBlack"] = follow(DB, 1.2, 0.8, F_OUT0 + 40, F_FE, clip="Walkl", speed=1.6, lead=(WF(31) + 36, (0.15, 2.25)))
+FE["DogBlack"] = follow(DB, 1.2, 0.8, F_OUT0 + 40, F_FE, clip="Walkl", speed=1.6, lead=(WF(31) + 36, (0.04, 2.40)))
 FE["DogFawn"] = follow(DF, 0.8, 0.95, F_OUT1, F_FE, clip="Walkl", speed=1.6)
 FE["DogBrindle"] = follow(DBr, 1.6, -0.1, F_OUT1, F_FE, clip="Walkl", speed=1.6)
 FE["DogWhite"] = follow(DW, 1.4, 1.1, F_OUT1, F_FE, clip="Walkl", speed=1.6)
@@ -409,7 +409,7 @@ sun_dir(TL1 + 20, 42, -35)
 era(WF(41), "day")
 G4 = Vector((-1.2, -2.4, 0)); Y4 = -25.0
 F4 = WF(41)
-D4 = Vector((-2.0, -2.15, 0))
+D4 = Vector((-2.2, -2.05, 0))
 # round 3: the fawn comes round BEHIND her (far side from the lens), through the gap between the bowls, then to its spot
 dog_path(DF, [FE["DogFawn"], (WF(40) + 44, (-0.1, -3.3)), (WF(40) + 58, (-0.25, -2.3)), (WF(40) + 76, (-0.9, -1.5)), (F4 + 24, (-1.95, -1.95))])
 dog_clip(DF, "Walkl", FE["DogFawn"][0], F4 + 28, speed=1.3)
@@ -537,7 +537,7 @@ face(WF(72) + 8, brow=0.9, jaw=0.2, squint=0.0)
 for r in (R1, R2): rig_vis(r, 1, False); rig_vis(r, WF(72) - 30, True); rig_vis(r, T2, False)   # visible (and evaluated) before their props are attached
 FR0 = WF(72) + 14; FR1 = WF(80) - 8
 r1a, r1b = Vector((3.9, -6.7, 0)), Vector((-0.05, -4.1, 0))
-r2a, r2b = Vector((4.6, -6.95, 0)), Vector((1.0, -4.55, 0))
+r2a, r2b = Vector((4.6, -6.95, 0)), Vector((1.4, -4.8, 0))
 def walk_line(H, ctrl, a, b, f0, f1, end_yaw=None):
     gate = Vector((2.3, -5.7, 0))
     pts = [(f0, a), ((f0 + f1) // 2, gate + Vector((0.0, -0.1, 0))), (f1, b)]
@@ -586,7 +586,7 @@ for f, amt in ((F_RE0, 0.0), (F_RE0 + 16, 0.7), (F_RE0 + 28, 1.0), (WF(83) - 8, 
     reach(f, amt)
 # the ring of dogs: they rush in and face out, barking, teeth bared; the black dog lunges at Rescuer 1
 F_D0 = WF(80); F_D1 = WF(82)
-RING = {"DogBlack": (0.62, 0.10), "DogFawn": (-0.85, 0.30), "DogBrindle": (0.05, 1.10), "DogWhite": (1.0, 0.75)}
+RING = {"DogBlack": (0.62, 0.10), "DogFawn": (-0.85, 0.30), "DogBrindle": (0.05, 1.10), "DogWhite": (1.25, 1.0)}
 STARTS = {"DogBlack": (1.8, -2.2), "DogFawn": (B1P.x, B1P.y + 0.64), "DogBrindle": (-2.7, -1.2), "DogWhite": (1.1, -1.3)}
 for n, d in DOGS.items():
     dog_vis(d, WF(72) - 10, True)
@@ -682,9 +682,9 @@ for i in range(10):
 # the pack sprints after it and crowds round it
 for i, (n, d) in enumerate(DOGS.items()):
     ro = RING[n]; tgt = (G5.x + ro[0], G5.y + ro[1]); end = (LAND.x + 0.45 * math.cos(i * 1.57 + 0.4), LAND.y + 0.45 * math.sin(i * 1.57 + 0.4))
-    f0 = F_LAND - 8 + {"DogBrindle": 0, "DogWhite": 5, "DogFawn": 10, "DogBlack": 20}[n]
+    f0 = F_LAND - 8 + {"DogBlack": 0, "DogBrindle": 4, "DogWhite": 8, "DogFawn": 12}[n]
     WAY = {"DogFawn": (-2.0, -1.6), "DogBrindle": (-1.6, -1.05), "DogWhite": (-0.6, -0.65)}.get(n)
-    if n == "DogBlack": dog_path(d, [(WF(85) + 10, tgt), (f0, tgt), (f0 + 16, (-0.2, -1.6)), (f0 + 32, (-1.4, -1.15)), (f0 + 62, end)])
+    if n == "DogBlack": dog_path(d, [(WF(85) + 10, tgt), (f0, tgt), (f0 + 16, (-0.12, -3.55)), (f0 + 32, (-1.6, -3.7)), (f0 + 62, end)])
     else: dog_path(d, [(WF(85) + 10, tgt), (f0, tgt), (f0 + 22, WAY), (f0 + 50, end)])
     fe = f0 + (62 if n == "DogBlack" else 50)
     dog_clip(d, "Run", f0, fe + 2)
@@ -693,7 +693,7 @@ for i, (n, d) in enumerate(DOGS.items()):
 # the girl watches them go, then the kneeling rescuer offers his open hand; she creeps forward and sniffs it
 quad_pose(F_LAND, G5, Y5, head_pitch=-55, head_yaw=60)
 quad_pose(F_LAND + 18, G5, Y5, head_pitch=-55, head_yaw=40)
-F_KN = WF(93) - 10
+F_KN = WF(93) - 30
 R1K = G5 + (Matrix.Rotation(math.radians(38), 3, 'Z') @ (r1b - G5).normalized()) * 1.55   # off the bowl line, so she never crawls through the bowl
 kyaw = yaw_to(R1K, G5)
 def kneel(H, ctrl, f, pos, yaw, amt, down="L"):
@@ -726,24 +726,39 @@ kyf = yaw_from_path(kpath, F_KW0, F_KW1, end_yaw=kyaw)
 stand(H1, C1, F_KW0 - 6, R1W, kyf(F_KW0))
 H1.walk(kpath, kyf, F_KW0, F_KW1, stride=0.5)
 walk_arms(C1, kpath, F_KW0, F_KW1, sides="L")
-kneel(H1, C1, F_KN - 30, R1K, kyaw, 0.0); kneel(H1, C1, F_KN + 16, R1K, kyaw, 1.0); kneel(H1, C1, T2, R1K, kyaw, 1.0)
+kneel(H1, C1, F_KN - 30, R1K, kyaw, 0.0, down="R"); kneel(H1, C1, F_KN + 16, R1K, kyaw, 1.0, down="R"); kneel(H1, C1, T2, R1K, kyaw, 1.0, down="R")
 for f in range(F_KN + 16, T2, 40): look_at(C1, f, G5 + Vector((0, 0, 0.35)))
-# his right hand keeps the flashlight low at his side (aimed by the beam constraint), following his body down into the kneel
-for f in range(WF(83) + 6, T2 + 1, 6):
+# his right hand keeps the flashlight low at his side, follows him down into the kneel, then sets it on the snow by his knee
+fwK = yaw_dir(kyaw); lfK = Vector((-fwK.y, fwK.x, 0))
+for f in range(WF(83) + 6, F_KN + 15, 6):
     yw_ = yf1(FR1) if f < F_KW0 else (kyf(min(f, F_KW1)) if f <= F_KW1 else kyaw)
     kn_ = 0.0 if f < F_KN - 30 else min(1.0, (f - F_KN + 30) / 46.0)
     carry(C1, H1, R1, "R", f, yw_, swing=0.10 + 0.10 * kn_, out=0.08, lift=0.12 * kn_, fwd_extra=0.08)
-# his left arm: relaxed, elbow bent, the open palm held low (about her face height), fingers toward her
-fwK = yaw_dir(kyaw); lfK = Vector((-fwK.y, fwK.x, 0))
-HANDK = R1K + fwK * 0.52 + lfK * 0.17 + Vector((0, 0, 0.40))
-for f, amt in ((F_KN + 10, 0.0), (F_KN + 40, 0.6), (F_KN + 64, 1.0), (T2, 1.0)):
-    fs(f); sh = Wh(R1, "upperarm01.L")
-    P = (sh + Vector((0, 0, -0.42)) + fwK * 0.10).lerp(HANDK, amt)
+F_TD = F_KN + 24
+PG = R1K - lfK * 0.36 + fwK * 0.22
+fs(F_TD); sh = Wh(R1, "upperarm01.R")
+apply_pose(R1, "R", "wrap_grip", F_TD)
+H1.key_hand("R", F_TD, PG + Vector((0, 0, 0.09)), (fwK + Vector((0, 0, -0.4))).normalized(), lfK, pole=sh - lfK * 0.4 + Vector((0, 0, -0.2)) - fwK * 0.2)
+fs(F_TD + 1); MT = FL1.matrix_world.copy()
+owner_switch(FL1, F_TD + 2, None)
+zmin = min((MT @ Vector(c)).z for c in FL1.bound_box); MT.translation.z += 0.012 - zmin
+key_basis(FL1, F_TD + 2, MT); key_basis(FL1, T2, MT)
+# his right arm: relaxed, elbow bent, the open palm held low at her nose height, fingers toward her
+HANDK = R1K + fwK * 0.52 - lfK * 0.17 + Vector((0, 0, 0.40))
+for f, amt in ((F_TD + 6, 0.0), (F_TD + 26, 0.6), (F_TD + 44, 1.0), (T2, 1.0)):
+    fs(f); sh = Wh(R1, "upperarm01.R")
+    P = (PG + Vector((0, 0, 0.12))).lerp(HANDK, amt)
+    apply_pose(R1, "R", "relaxed", f)
+    nrm = (Vector((0, 0, 1)) + fwK * 0.5).normalized()
+    fdir = (fwK + Vector((0, 0, -0.15))).normalized()
+    place_hand(R1, "R", f, P, -nrm if amt < 0.3 else nrm, fdir, skin=0.0)
+    key_pole(C1, "R", f, sh + Vector((0, 0, -0.45)) - lfK * 0.35 - fwK * 0.15, kind="elbow")
+# his left hand rests on his raised left knee
+for f in (F_KN + 16, T2):
+    fs(f); kn = Wh(R1, "lowerleg01.L"); sh = Wh(R1, "upperarm01.L")
     apply_pose(R1, "L", "relaxed", f)
-    nrm = Vector((0, 0, -1)).lerp((Vector((0, 0, 1)) + fwK * 0.5).normalized(), amt).normalized()
-    fdir = Vector((0, 0, -1)).lerp((fwK + Vector((0, 0, -0.15))).normalized(), amt).normalized()
-    place_hand(R1, "L", f, P, -nrm if amt < 0.5 else nrm, fdir, skin=0.0)
-    key_pole(C1, "L", f, sh + Vector((0, 0, -0.45)) + lfK * 0.35 - fwK * 0.15, kind="elbow")
+    place_hand(R1, "L", f, kn + Vector((0, 0, 0.06)) + fwK * 0.02, Vector((0, 0, -1)), fwK, skin=0.01)
+    key_pole(C1, "L", f, sh + Vector((0, 0, -0.3)) + lfK * 0.4, kind="elbow")
 # the girl creeps to him and leans her face into his palm (her nose ~6 cm past the palm centre, above it)
 y7 = yaw_to(R1K, G5) + 180.0
 G7 = HANDK + fwK * 0.68; G7 = Vector((G7.x, G7.y, 0)); Y7 = yaw_to(G7, R1K)
@@ -757,6 +772,7 @@ for i, f in enumerate(range(WF(96) + 16, T2, 6)):
     face(f, brow=0.5, squint=0.3 if i % 2 else 0.1, jaw=0.05)
 blinks(GIRL, [WF(86), WF(92)])
 # Rescuer 2 straightens after the throw and watches
+KF.data.energy = 30.0; KF.data.keyframe_insert("energy", frame=WF(72) + 30); KF.data.energy = 0.0; KF.data.keyframe_insert("energy", frame=WF(72) + 60)
 # Rescuer 2 straightens after the throw, then backs off toward the gate to give the girl room (and leaves the two-shot clear)
 stand(H2, C2, F_REL + 40, r2b, yf2(FR1 + 14))
 R2E = Vector((1.9, -5.6, 0))

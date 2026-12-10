@@ -239,7 +239,7 @@ for o in C_DOG.objects:
         if o.name == "DogBody":
             sd = o.modifiers.new("subd", 'SUBSURF'); sd.levels = 0; sd.render_levels = 1
 print("DOG scale", D_ARM.scale[:], "loc", D_ARM.location[:])
-DOG_COATS = {"DogBlack": (0.05, 0.05, 0.055), "DogFawn": (0.62, 0.38, 0.17), "DogBrindle": (0.30, 0.17, 0.08), "DogWhite": (0.80, 0.76, 0.70)}
+DOG_COATS = {"DogBlack": (0.05, 0.05, 0.055), "DogFawn": (0.46, 0.25, 0.10), "DogBrindle": (0.19, 0.10, 0.05), "DogWhite": (0.24, 0.25, 0.28)}   # round 4: no pale coats against the snow
 def coat_material(base_m, coat, name):
     m = base_m.copy(); m.name = name; nt = m.node_tree
     p = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
