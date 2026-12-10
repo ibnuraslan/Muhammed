@@ -127,7 +127,7 @@ rim.data.energy = 1.6; rim.data.angle = R_(3); rim.data.color = (0.75, 0.88, 1.0
 rim.data.use_shadow = True
 
 # ================================================================== WATER (radial mesh, dense at GZ; GN waves + ring)
-def radial_water(name, r0=0.35, ratio=1.026, rmax=9000.0, seg=1024):
+def radial_water(name, r0=0.35, ratio=1.026, rmax=40000.0, seg=1024):
     bm = bmesh.new()
     c = bm.verts.new((0, 0, 0)); rings = []; r = r0
     while r < rmax:
@@ -221,7 +221,8 @@ def water_mat():
     E[0].position = 0.0; E[0].color = (0.002, 0.07, 0.26, 1)
     E[1].position = 0.30; E[1].color = (0.004, 0.12, 0.33, 1)
     e = E.new(0.42); e.color = (0.03, 0.55, 0.62, 1)
-    e = E.new(0.55); e.color = (0.10, 0.75, 0.72, 1)
+    e = E.new(0.50); e.color = (0.10, 0.75, 0.72, 1)
+    e = E.new(0.62); e.color = (0.004, 0.10, 0.30, 1)   # past the reef: open ocean, deep blue to the horizon
     mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.0; mr.inputs["From Max"].default_value = 6000.0
     L.new(vl.outputs["Value"], mr.inputs["Value"]); L.new(mr.outputs[0], cr.inputs[0])
     # contamination tint (sickly green), keyed in stage B through this node's factor
@@ -261,8 +262,13 @@ def water_mat():
     fmask0 = N.new("ShaderNodeMath"); fmask0.operation = 'MULTIPLY'; L.new(fstep.outputs[0], fmask0.inputs[0]); L.new(fpos.outputs[0], fmask0.inputs[1])
     at = N.new("ShaderNodeAttribute"); at.attribute_name = "crest"
     cm = N.new("ShaderNodeMapRange"); cm.inputs["From Min"].default_value = 0.55; cm.inputs["From Max"].default_value = 0.95; L.new(at.outputs["Fac"], cm.inputs["Value"])
-    cn2 = N.new("ShaderNodeMath"); cn2.operation = 'MULTIPLY'; L.new(cm.outputs[0], cn2.inputs[0]); L.new(fnz.outputs["Fac"], cn2.inputs[1])
-    cn3 = N.new("ShaderNodeMath"); cn3.operation = 'MULTIPLY'; cn3.inputs[1].default_value = 1.6; L.new(cn2.outputs[0], cn3.inputs[0])
+    # break the crest foam into streaks and patches (no clean white hoops)
+    cnz = N.new("ShaderNodeTexNoise"); cnz.inputs["Scale"].default_value = 0.5; cnz.inputs["Detail"].default_value = 5
+    cnz.inputs["Roughness"].default_value = 0.65; L.new(tc.outputs["Object"], cnz.inputs["Vector"])
+    cnr = N.new("ShaderNodeMapRange"); cnr.inputs["From Min"].default_value = 0.42; cnr.inputs["From Max"].default_value = 0.62
+    L.new(cnz.outputs["Fac"], cnr.inputs["Value"])
+    cn2 = N.new("ShaderNodeMath"); cn2.operation = 'MULTIPLY'; L.new(cm.outputs[0], cn2.inputs[0]); L.new(cnr.outputs[0], cn2.inputs[1])
+    cn3 = N.new("ShaderNodeMath"); cn3.operation = 'MULTIPLY'; cn3.inputs[1].default_value = 0.8; L.new(cn2.outputs[0], cn3.inputs[0])
     fmask = N.new("ShaderNodeMath"); fmask.operation = 'MAXIMUM'; fmask.use_clamp = True; L.new(fmask0.outputs[0], fmask.inputs[0]); L.new(cn3.outputs[0], fmask.inputs[1])
     foam = N.new("ShaderNodeBsdfDiffuse"); foam.inputs["Color"].default_value = (0.85, 0.92, 0.95, 1)
     dark = N.new("ShaderNodeBsdfDiffuse"); dark.inputs["Color"].default_value = (0.02, 0.06, 0.08, 1)
@@ -708,7 +714,7 @@ def cloud_mat(m, col=(0.93, 0.95, 0.97), shadow=(0.55, 0.62, 0.70), emit=0.25, n
     L.new(sr.outputs[0], a3.inputs[0]); L.new(a2.outputs[0], a3.inputs[1]); L.new(trn.outputs[0], a3.inputs[2])
     L.new(a3.outputs[0], out.inputs["Surface"])
     return m
-cloud_mat(M_SPRAY, low=(0.50, 0.46, 0.42), hrange=520.0, under=(0.45, 0.43, 0.42), under_amt=0.55, soft=False)
+cloud_mat(M_SPRAY, low=(0.36, 0.32, 0.28), hrange=520.0, under=(0.40, 0.37, 0.34), under_amt=0.55, soft=False)
 M_CAPMAT = cloud_mat(bpy.data.materials.new("M_CapCloud"), col=(0.97, 0.95, 0.93), shadow=(0.55, 0.5, 0.55), emit=0.3, low=(0.90, 0.88, 0.86),
                      under=(0.42, 0.36, 0.33), under_amt=0.85, soft=False)
 M_SURGE = cloud_mat(bpy.data.materials.new("M_Surge"), col=(0.90, 0.93, 0.95), shadow=(0.50, 0.58, 0.62), emit=0.3)
@@ -803,7 +809,8 @@ def gn_cloud(name, kind, m, count, seed):
         rr = M('MULTIPLY', CR, M('ADD', 0.55, M('MULTIPLY', u3, 0.45)))
         x = M('MULTIPLY', M('COSINE', ang), rr); y = M('MULTIPLY', M('SINE', ang), rr)
         z = M('MULTIPLY', CZ, M('SUBTRACT', 0.9, M('MULTIPLY', M('POWER', u2, 1.4), 0.55)))
-        size = M('MULTIPLY', CR, M('ADD', 0.0025, M('MULTIPLY', u4, 0.004)))
+        size = M('MULTIPLY', CR, M('ADD', 0.0012, M('MULTIPLY', M('POWER', u4, 1.5), 0.0032)))
+        flen = M('ADD', 4.0, M('MULTIPLY', rnd(seed + 7), 12.0))         # streak length varies 4..16x
     else:  # spray jets
         sl, ss = oinfo(FX_SPRAY); SL = ss.outputs["X"]
         _, cs = oinfo(FX_COL); R0 = cs.outputs["X"]
@@ -824,7 +831,7 @@ def gn_cloud(name, kind, m, count, seed):
     oi = N.new("GeometryNodeObjectInfo"); oi.inputs["Object"].default_value = PUFF
     inst = N.new("GeometryNodeInstanceOnPoints"); L.new(sp_.outputs[0], inst.inputs["Points"]); L.new(oi.outputs["Geometry"], inst.inputs["Instance"])
     if kind == 'fall':
-        scv = N.new("ShaderNodeCombineXYZ"); L.new(size, scv.inputs["X"]); L.new(size, scv.inputs["Y"]); L.new(M('MULTIPLY', size, 7.0), scv.inputs["Z"])
+        scv = N.new("ShaderNodeCombineXYZ"); L.new(size, scv.inputs["X"]); L.new(size, scv.inputs["Y"]); L.new(M('MULTIPLY', size, flen), scv.inputs["Z"])
         L.new(scv.outputs[0], inst.inputs["Scale"])
     elif kind == 'spray':
         dvx = N.new("ShaderNodeCombineXYZ"); L.new(M('MULTIPLY', M('COSINE', ang), M('COSINE', el)), dvx.inputs["X"])
@@ -877,14 +884,18 @@ def gn_surge_body():
     o.modifiers.new("GN", 'NODES').node_group = g
     return o
 SURGE_BODY = gn_surge_body()
-FALLSPRAY = gn_cloud("FX_FallSpray", 'fall', M_SPRAY, 1400, 51)
+FALLSPRAY = gn_cloud("FX_FallSpray", 'fall', M_SPRAY, 1100, 51)
 # translucent mist shells: a soft single-scatter look round the column and the cap (emission + transparency by facing)
 M_SHELL = bpy.data.materials.new("M_MistShell"); M_SHELL.use_nodes = True
 nts_, outs_ = nodes_clear(M_SHELL)
-lw_ = nts_.nodes.new("ShaderNodeLayerWeight"); lw_.inputs["Blend"].default_value = 0.35
-mr_ = nts_.nodes.new("ShaderNodeMapRange"); mr_.inputs["From Min"].default_value = 0.15; mr_.inputs["From Max"].default_value = 0.95
-mr_.inputs["To Min"].default_value = 0.58; mr_.inputs["To Max"].default_value = 0.0
-nts_.links.new(lw_.outputs["Facing"], mr_.inputs["Value"])
+lw_ = nts_.nodes.new("ShaderNodeLayerWeight"); lw_.inputs["Blend"].default_value = 0.5
+# opacity = 0.6 * (1 - facing)^2.2: thickest face-on, fading smoothly to 0 at the silhouette (no hard glass edge)
+f1_ = nts_.nodes.new("ShaderNodeMath"); f1_.operation = 'SUBTRACT'; f1_.inputs[0].default_value = 1.0
+nts_.links.new(lw_.outputs["Facing"], f1_.inputs[1])
+f2_ = nts_.nodes.new("ShaderNodeMath"); f2_.operation = 'POWER'; f2_.inputs[1].default_value = 2.2; f2_.use_clamp = True
+nts_.links.new(f1_.outputs[0], f2_.inputs[0])
+mr_ = nts_.nodes.new("ShaderNodeMath"); mr_.operation = 'MULTIPLY'; mr_.inputs[1].default_value = 0.6
+nts_.links.new(f2_.outputs[0], mr_.inputs[0])
 nzs = nts_.nodes.new("ShaderNodeTexNoise"); nzs.inputs["Scale"].default_value = 0.02; nzs.inputs["Detail"].default_value = 5
 mls = nts_.nodes.new("ShaderNodeMath"); mls.operation = 'MULTIPLY'; nts_.links.new(mr_.outputs[0], mls.inputs[0]); nts_.links.new(nzs.outputs["Fac"], mls.inputs[1])
 ems_ = nts_.nodes.new("ShaderNodeEmission"); ems_.inputs["Color"].default_value = (0.86, 0.90, 0.94, 1); ems_.inputs["Strength"].default_value = 0.9
