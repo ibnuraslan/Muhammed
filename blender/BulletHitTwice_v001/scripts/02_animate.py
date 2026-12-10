@@ -82,7 +82,7 @@ for f, yw in ((548, YAW1 - 60), (566, YAW2 + 35), (596, YAW2 + 30)):
     look_at(ctrl, f, Vector(sc["HIT"]), limit=(70, 30))
 # the hands follow the 95-degree turn every 3 frames, 3 cm out from the thighs (clip_scan: keyed only at the ends,
 # they slid in a straight line through the left thigh)
-for f in range(548, 597, 3): hands_hang(f, out=0.03)
+for f in range(540, 597, 3): hands_hang(f, out=0.07 if f <= 572 else 0.07 - 0.04 * min(1.0, (f - 572) / 15.0), swing=0.03)
 key_face(MAN, 570, smile=-0.2, jaw=0.25, brow=0.7, squint=0.0); key_face(MAN, 596, smile=-0.3, jaw=0.1, brow=-0.4, squint=0.3)
 key_head(ctrl, 612, 0.0, 6.0)
 W_DIR = (-LINE * 0.55 - PERP * 0.85).normalized()
