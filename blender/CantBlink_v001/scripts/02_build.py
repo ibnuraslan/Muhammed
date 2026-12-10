@@ -914,8 +914,8 @@ for i in range(14):
     f0 = b9 + 150 + i * 8
     dur = 150
     ang = random.choice((-1, 1)) * random.uniform(0.45, 1.0)
-    end = spawn + Vector((ang * random.uniform(0.7, 1.0), random.uniform(-0.15, -0.05), random.uniform(0.55, 0.95)))
-    start = spawn + Vector((ang * 0.2, -0.05, 0.03))
+    end = spawn + Vector((ang * random.uniform(0.75, 1.0), random.uniform(-0.3, -0.15), random.uniform(0.55, 0.95)))
+    start = spawn + Vector((ang * 0.42, -0.12, 0.03))
     o.rotation_euler = (0, 0, 0)
     for f, s, p in ((f0 - 1, 0.0001, start), (f0, 0.0001, start), (f0 + 20, sz * 1.15, start.lerp(end, 0.15)), (f0 + 30, sz, start.lerp(end, 0.22)), (f0 + dur, sz, end)):
         o.scale = (s, s, s); o.keyframe_insert('scale', frame=f); o.location = p; o.keyframe_insert('location', frame=f)
