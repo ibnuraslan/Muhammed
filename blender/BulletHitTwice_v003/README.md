@@ -1,6 +1,6 @@
 # BulletHitTwice_v003: C09 "The Bullet That Hit Him Twice" (batch 3, director round 2: the aftermath smoke)
 
-**Status: READY FOR DIRECTOR REVIEW (round 2 fix): packaged, timed to the client VO.** Source version `BulletHitTwice_v002` is unchanged.
+**Status: READY: signed off by the director (round 2, md5 verified, preview watched).** Source version `BulletHitTwice_v002` is unchanged.
 `BulletHitTwice_v003_60fps.blend` (45 MB, md5 `9356973e32306f99e046eb78b603dc91`) plus `BulletHitTwice_v003_VO.mp3`; farm settings in `SETTINGS.md`.
 `review/preview.mp4` is the moving preview of this exact build (every 5th frame, 270×480, Cycles 4 samples + OIDN, frame numbers burned in)
 with the client VO and the SFX bed (`review/sfx_mix.wav`, a placeholder; the client's real recordings will replace it).
