@@ -153,4 +153,5 @@ Batch 1 status: 35/35 READY.
 | C04 | MeteorDagger | claude/batch3-c04-meteor-dagger: blender/MeteorDagger_v001/MeteorDagger_v001_60fps.blend (md5 e6f05796d0a57995029fa8d3d6349658; director-approved from the full moving preview, Render check PASS, worst frame 95 s/4-core; VO packed; mix review/sfx_mix.wav into the final video) | 1–2010 |
 | C11 | BulletInBrain | claude/batch3-c11-bullet-in-brain: blender/BulletInBrain_v001/BulletInBrain_v001_60fps.blend (md5 4bfa489511c2b4e4dcf63cf308250644; director-approved from the full moving preview, Render check PASS, worst frame 79 s/4-core; VO packed; mix review/sfx_mix.wav into the final video) | 1–1940 |
 | C19 | SpiderBiteShot | claude/batch3-c19-spider-bite: blender/SpiderBiteShot_v001/SpiderBiteShot_v001_60fps.blend (md5 3fd2d40cbb04270f4c1e19598e79025b; director-approved from the full moving preview, Render check PASS, worst frame 105 s/4-core; VO packed; mix review/sfx_mix.wav into the final video) | 1–2083 |
-Batch 3 status: 5/33 READY.
+| C05 | RaisedByDogs | claude/batch3-c05-raised-by-dogs: blender/RaisedByDogs_v001/RaisedByDogs_v001_60fps.blend (md5 89990f0460c05ed337c316dde47b74c4; director-approved from the full moving preview, Render check PASS, worst frame 79 s/4-core; VO packed; SFX to be replaced with real recordings in the final video) | 1–2357 |
+Batch 3 status: 6/33 READY.
