@@ -132,11 +132,20 @@ def hang_hand(ctrl, s, f, swing=0.0, out=0.0, lift=0.0, pose="relaxed", bend=0.0
     apply_pose(rig, s, pose, f)
     HUM[rig.name].key_hand(s, f, Wp, d, n, pole=sh + Vector((0, 0, -0.3)) - fwd * 0.5 + lat * 0.25)
 
+def auto_pole(rig, s, f):
+    """SpiderBiteShot: an elbow pole for this rig at frame f, out to the side of and behind its own shoulder
+    (the default poles stay near the world origin when the rig moves by its root bone)"""
+    fs(f); sh = Wh(rig, "upperarm01." + s)
+    fwd = (Wh(rig, "eye.L") + Wh(rig, "eye.R")) / 2 - Wh(rig, "head"); fwd.z = 0
+    fwd = fwd.normalized() if fwd.length > 1e-5 else Vector((0, -1, 0))
+    other = Wh(rig, "upperarm01." + ("R" if s == "L" else "L")); lat = sh - other; lat.z = 0; lat.normalize()
+    return sh + lat * 0.45 - fwd * 0.30 + Vector((0, 0, -0.35))
 def surface_hand(ctrl, s, f, P, fdir, pose="relaxed", pole=None, skin=0.012, normal=(0, 0, -1)):
     rig = ctrl.o
+    if pole is None: pole = auto_pole(rig, s, f)
+    key_pole(ctrl, s, f, pole)
     apply_pose(rig, s, pose, f)
     place_hand(rig, s, f, P, Vector(normal), Vector(fdir), skin=skin)
-    if pole is not None: key_pole(ctrl, s, f, pole)
 
 def clear_keys_at(rig, f):
     ad = rig.animation_data

@@ -72,6 +72,16 @@ BRUSH.rotation_mode = 'QUATERNION'
 
 # ================================================================== spider helpers
 SA = S_ARM.animation_data or S_ARM.animation_data_create()
+# the painted-pattern coordinates (spider space, idle pose) captured here, on the re-loaded file, so they match the render
+SA.action = bpy.data.actions["Armature|idle"]
+sc.frame_set(1); bpy.context.view_layer.update()
+_dg = bpy.context.evaluated_depsgraph_get(); _ev = O["Spider.body"].evaluated_get(_dg); _m = _ev.to_mesh()
+_inv = SPIDER.matrix_world.inverted()
+_P0 = [_inv @ (O["Spider.body"].matrix_world @ v.co) for v in _m.vertices]; _ev.to_mesh_clear()
+_at = O["Spider.body"].data.attributes["pose0"]
+for _i, _p in enumerate(_P0): _at.data[_i].vector = _p
+log("pose0 z", round(min(p.z for p in _P0), 2), round(max(p.z for p in _P0), 2), "y", round(min(p.y for p in _P0), 2), round(max(p.y for p in _P0), 2))
+SA.action = None
 ACT = {k: bpy.data.actions["Armature|" + k] for k in ("idle", "walk tight", "walk", "attack")}
 TRK = [SA.nla_tracks.new(), SA.nla_tracks.new()]
 _ti = [0]
@@ -114,7 +124,7 @@ for f in (1, 300, 600, 918):
     surface_hand(WRc, "L", f, LH_P, (0.15, 1, 0), pose="relaxed", skin=0.013)
 # spider: B1 descends head-down on the silk from the dowel tip, flips onto its feet as it lands (f165-185)
 SPIDER.location = TIP0
-drop = pchip([(1, 0.07), (60, 0.13), (120, 0.22), (160, 0.28), (175, 0.296)])
+drop = pchip([(1, 0.07), (60, 0.13), (120, 0.21), (160, 0.245), (175, 0.252)])   # head-down: the head stays above the tray
 for f in range(1, 176, 3):
     d_ = drop(f); p = TIP0 - Vector((0, 0, d_))
     sp_key(f, p + Vector((0, 0, -0.012)), yaw=20 * math.sin(f / 30.0), pitch=90.0)
@@ -173,7 +183,7 @@ XD_LAY = Vector((0.0, 0.82, -0.57)).normalized()
 LAY_TIP = Vector((SP0.x, SP0.y - 0.040, TRAY_TOP + 0.0015))
 LAY = brush_at(LAY_TIP, XD_LAY)
 bk(680, LAY); bk(812, LAY)
-def on_brush(u, up=0.0072):
+def on_brush(u, up=0.0100):
     """world point on the top of the laid brush, u metres back from the tip, and the brush axis (toward the tip)"""
     p = LAY_TIP - XD_LAY * u
     n = Vector((0, 0, 1)) - XD_LAY * XD_LAY.z; n.normalize()
@@ -262,7 +272,7 @@ for f, z in ((919, 1.25), (965, 1.25), (1017, 1.50), (1069, 1.70)):
 for f in (1095, 2749):
     surface_hand(WRc, "L", f, TOPCAP, (0.2, -1.0, 0.0), pose="relaxed", skin=0.013)
 # right hand: the brush (spider on the ferrule) near his chest while climbing, then out over the actor's hand
-HOLD_L = lambda f: brush_at(Vector((-0.10, ry(f) - 0.30, rz(f) + 1.15)), Vector((-0.1, -0.7, 0.7)))
+HOLD_L = lambda f: brush_at(Vector((-0.30, ry(f) - 0.42, rz(f) + 1.28)), Vector((-0.45, -0.6, 0.65)))
 for f in (919, 965, 1017, 1069, 1095):
     bk(f, HOLD_L(f))
 TIP_OVER = Vector((D.x, D.y, 1.98))
@@ -304,7 +314,7 @@ for f in (1, 1600, 1625, 1640, 2749):
     apply_pose(AC, "L", "relaxed", f, spread=7)
 for f in list(range(1, 2750, 200)) + [2749]:
     fs(f); th = Wh(AC, "upperleg02.R").lerp(Wh(AC, "lowerleg01.R"), 0.55)
-    surface_hand(ACc, "R", f, th + Vector((0, 0, 0.065)), (0.1, -1, -0.15), pose="relaxed", skin=0.012)
+    surface_hand(ACc, "R", f, th + Vector((0, 0, 0.085)), (0.1, -1, -0.15), pose="relaxed", skin=0.016)
 # head: up at the brush, follows the spider down, onto his hand; the fake flinch; looks to video village later
 for f, tgt in ((1, TIP_OVER), (1060, TIP_OVER), (1300, TIP_OVER), (1405, TIP_OVER), (1440, D + Vector((0, 0, 0.6))), (1480, D),
                (1600, D), (1628, D + Vector((0, 0.1, 0.3))), (1700, D), (2150, Vector((-0.4, -2.6, 1.2))), (2400, Vector((0.0, -0.4, 2.4))), (2749, D)):

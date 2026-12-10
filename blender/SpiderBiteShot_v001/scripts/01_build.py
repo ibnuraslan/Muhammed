@@ -458,10 +458,15 @@ ad.action = None
 SM = S_ME.data.materials[0]; SM.name = "M_Spider"; nt = SM.node_tree; p_ = nt.nodes["Principled BSDF"]
 tex = [n for n in nt.nodes if n.type == 'TEX_IMAGE'][0]
 attr = nt.nodes.new("ShaderNodeAttribute"); attr.attribute_name = "pose0"; attr.attribute_type = 'GEOMETRY'
-sx = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(attr.outputs["Vector"], sx.inputs[0])
+# pose0 is captured in the stood-up rig frame (02_animate); map it back to the model's own frame: (x, y, z) -> (x, z, -y)
+_s0 = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(attr.outputs["Vector"], _s0.inputs[0])
+_ny = nt.nodes.new("ShaderNodeMath"); _ny.operation = 'MULTIPLY'; _ny.inputs[1].default_value = -1.0; nt.links.new(_s0.outputs["Y"], _ny.inputs[0])
+_c0 = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(_s0.outputs["X"], _c0.inputs["X"]); nt.links.new(_s0.outputs["Z"], _c0.inputs["Y"]); nt.links.new(_ny.outputs[0], _c0.inputs["Z"])
+PV0 = _c0.outputs[0]
+sx = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(PV0, sx.inputs[0])
 # abdomen sphere test: centre (0, 0.32, 0.40) r 0.40, only the upper half (z > 0.22)
 vm = nt.nodes.new("ShaderNodeVectorMath"); vm.operation = 'DISTANCE'; vm.inputs[1].default_value = (0.0, 0.33, 0.38)
-nt.links.new(attr.outputs["Vector"], vm.inputs[0])
+nt.links.new(PV0, vm.inputs[0])
 ab = nt.nodes.new("ShaderNodeMath"); ab.operation = 'LESS_THAN'; ab.inputs[1].default_value = 0.42; nt.links.new(vm.outputs["Value"], ab.inputs[0])
 up = nt.nodes.new("ShaderNodeMath"); up.operation = 'GREATER_THAN'; up.inputs[1].default_value = 0.24; nt.links.new(sx.outputs["Z"], up.inputs[0])
 m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = 'MULTIPLY'; nt.links.new(ab.outputs[0], m1.inputs[0]); nt.links.new(up.outputs[0], m1.inputs[1])
