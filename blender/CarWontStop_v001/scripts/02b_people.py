@@ -211,7 +211,7 @@ for f in sorted(set(list(range(1, END, 40)) + [END])):
         if f > A9: continue
         surface_hand(CTRL["Daughter"], s, f, thigh_point(DAUG, s, f, 0.7), Vector((0, 1, -0.2)), pose="relaxed", normal=(0, 0, -1),
                      pole=Wh(DAUG, "upperarm01." + s) + Vector((0.25 * (1 if s == "L" else -1) * -1, -0.2, -0.3)))
-for f, yw, pt in ((1, 10, 0), (A3, 0, 10), (A4, 35, 0), (A6, 0, -2), (A8, 30, 0), (A9, 0, -6), (T("B9", 20), 0, -14), (END, 0, -12)):
+for f, yw, pt in ((1, 10, 0), (A3, 0, 10), (A4, 35, 0), (A6, 0, -2), (A8, 30, 0), (A9, 0, -18), (T("B9", 20), 0, -30), (END, 0, -28)):
     key_head(CTRL["Daughter"], f, yw, pt)
 for f, kw in ((1, dict(brow=0.8, jaw=0.1)), (A4, dict(brow=1.0, jaw=0.25)), (A9, dict(brow=1.0, jaw=0.35)), (END, dict(brow=1.0, jaw=0.3))):
     key_face(DAUG, f, **kw)
