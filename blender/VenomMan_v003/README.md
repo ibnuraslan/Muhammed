@@ -1,6 +1,13 @@
 # VenomMan_v003: C13 "He Injected Himself With Snake Venom For 20 Years" (READY TO RENDER)
 
-**Status: READY**: signed off by the director on commit 78da1284 (md5 `eb917ca29c9a05a7d64db27c0c635166`).
+**Status: READY (finger-rule fix of the signed-off v002 78da1284, waiting for the director's confirmation).**
+
+v003 changes only the hands on surfaces (the director's finger rule):
+- Every resting hand (his on the room table and the map rim, hers on the lab bench and the map rim) now rests flat. After placement, its lowest vertex is measured against the surface under it (the rim, the raised land and the ocean) and lifted to 1-2 mm above it.
+- Lift-off keys stop the hands dipping into the surface on the way to or from a pose.
+- The shield dome is lower and stays inside the map, so it never takes in their hands.
+- Scan (`scripts/fingerscan_inside.py`): every frame 1-2300, every hand vertex (fingers, metacarpals, wrist) of both characters, tested against the room table, the lab bench, the map table, land, ocean and shield. A vertex counts as penetrating if an upward ray from it crosses the surface an odd number of times (it is inside the mesh). Result: 0 vertices inside on any frame (v002 had up to 50-60 mm).
+- Full-resolution contact crops: `review/finger_contacts_fullres.jpg` (frames 1, 120, 1965, 2060, 2290).
 
 The last combined pass agreed with the director, built from VenomMan_v001 (kept untouched) and timed to the client voiceover `VenomMan_v003_VO.mp3` (38.0 s).
 
@@ -31,16 +38,13 @@ Run on the exact delivered file in factory-startup Blender 5.2.2 (`scripts/rende
 - Cycles, 14 adaptive samples, OIDN, AgX Punchy, persistent data on
 - render budget: the blood-vessel materials have no SSS or clearcoat, and the blood cuts (and their flashes) are keyed to 10 samples (14 elsewhere; no visible difference at full resolution)
 - test frames at full resolution on a 4-core CPU (`review/render_check_frames.jpg`), every frame <= 120 s:
-  - 20 (opening): 54 s, 14 samples
-  - 340 (blood): 73 s, 10 samples
-  - 500 (blood + flash): 65 s, 10 samples
-  - 1636 (strike): 57 s, 14 samples
-  - 1692 (flash into blood): 35 s, 10 samples
-  - 1700 (blood, the slowest): 78 s, 10 samples
-  - 1800 (blood): 79 s, 10 samples
-  - 1871 (flash into the lab): 8 s, 14 samples
-  - 2290 (ending): 62 s, 14 samples
-- md5 of `VenomMan_v003_60fps.blend`: `eb917ca29c9a05a7d64db27c0c635166`
+  - 1 (his hand on the table): 54 s
+  - 120 (hand on the table): 53 s
+  - 1800 (blood, 10 samples): 76 s
+  - 1965 (her hands on the bench): 52 s
+  - 2060 (both at the map rim): 55 s
+  - 2290 (ending): 59 s
+- md5 of `VenomMan_v003_60fps.blend`: `4db75f1d346f82f2192e28f7a5272882`
 
 Render:
 - Frames **1–2300** at 60 fps (38.3 s). Join the frames into a video at **60 fps** and add the VO mp3 at frame 1.
