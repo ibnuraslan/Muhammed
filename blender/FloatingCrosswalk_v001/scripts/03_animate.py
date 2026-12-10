@@ -167,7 +167,9 @@ for r in (W1, W2, DRV, O["Driver1"]):
 for _rn in ("Roller1", "Roller2"):
     _me = O[_rn].data
     if not O[_rn].get("origin_fixed"):
-        _me.transform(Matrix.Translation((0, 1.55 / 2, 0)))
+        # the join kept the pole cylinder's 90-degree X rotation in the object: bake it so local +Y runs along the pole
+        _me.transform(Matrix.Translation((0, 1.55 / 2, 0)) @ O[_rn].matrix_world.to_3x3().normalized().to_4x4())
+        O[_rn].rotation_euler = (0, 0, 0); O[_rn].rotation_mode = 'QUATERNION'; O[_rn].rotation_quaternion = (1, 0, 0, 0)
         for _v in _me.vertices:
             if _v.co.y > 0.40: _v.co.y -= 0.30
         _me.update(); O[_rn]["origin_fixed"] = 1
@@ -240,8 +242,7 @@ def finger_dir(rig, s, axis, ref):
     a0 = (ref - axis * ref.dot(axis)).normalized(); b0 = axis.cross(a0); ang = BEST_N[(rig.name, s)] * math.pi / 4
     return a0 * math.cos(ang) + b0 * math.sin(ang)
 def palm_centre(rig, s):
-    wr, d, n, a = hand_frame_world(rig, s)
-    return wr.lerp(Wh(rig, "finger3-1." + s), 0.85) + n * 0.022
+    return (W(rig, "wrist." + s) @ RG[(rig.name, s)]).translation      # the calibrated point inside the curled fingers
 PALM_LOG = []
 def pole_through_palms(rig, f, fw, M_plan):
     fs(f)
