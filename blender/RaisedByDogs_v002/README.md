@@ -1,6 +1,6 @@
 # RaisedByDogs_v002: "The Girl Who Lived With Dogs" (batch 3, C05)
 
-**Status: v002 delivered, awaiting director sign-off.** It is the finger-scan fix of the signed-off v001 (v001 untouched). Package md5 `016aed1eb96afe7f1998556cd114de88`. Render check: PASS (below).
+**Status: READY. Signed off by the director at 3a78606** (package md5 `016aed1eb96afe7f1998556cd114de88`). Finger-scan fix of v001 (now superseded). Render check: PASS (below).
 The deliverable is `RaisedByDogs_v002_60fps.blend`, and its render sheet is `SETTINGS.md`.
 
 ## The film
