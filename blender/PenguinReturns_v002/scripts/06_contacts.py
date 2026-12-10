@@ -55,6 +55,9 @@ def deepest(f):
                 if co is None: continue
                 sd = d if (p - co).dot(nrm) >= 0 else -d
                 if nrm.z > 0.5: nrm = Vector((0, 0, 1))
+                if n == "Basin" and sd < 0:
+                    rad = p - O["Basin"].matrix_world.translation; rad.z = 0
+                    nrm = rad.normalized()                      # thin solidified wall: out is radially outward
                 if sd < best[0]: best = (sd, nrm.copy(), n)
         res[s] = best
     return res
