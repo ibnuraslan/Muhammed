@@ -593,7 +593,7 @@ SEG.append([
     (2200, STRIKE + P(-0.25, 0.45, 0.28), STRIKE, 34, 2.8)])
 SEG.append([
     (2201, DG + P(0.10, 0.17, 0.11), DG + P(0.04, 0, 0), 30, 2.8),
-    (2270, P(-0.3, 0.75, 1.45), P(-0.85, 0.0, 0.95), 30),                    # the gold mask, the dagger beside the pharaoh
+    (2262, P(-1.30, 0.32, 1.48), P(-0.86, 0.0, 0.98), 35, 4.0),             # the gold mask gleaming again, the pharaoh with his dagger
     (2290, P(-0.3, 0.3, 3.25), P(-0.3, 0.4, 7.0), 24),                       # rising to the ceiling
     (2294, P(-0.3, 0.3, 4.05), P(-0.3, 2.0, 7.0), 24),                       # through it (4 frames)
     (2304, P(-0.2, 0.0, GZ + 1.0), P(0, 40, GZ + 16), 22),
