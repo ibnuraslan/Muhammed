@@ -218,7 +218,8 @@ for j, (u, sc_, fwd, dz) in enumerate(((0.0, 1.00, 0.0, 0.0), (0.25, 1.00, 0.0, 
 for j in range(len(rings) - 1):
     for i in range(N):
         bmk.faces.new((rings[j][i], rings[j][(i + 1) % N], rings[j + 1][(i + 1) % N], rings[j + 1][i]))
-top = bmk.faces.new(rings[-1])
+ctr_ = bmk.verts.new(sum((v.co for v in rings[-1]), Vector()) / len(rings[-1]) + Vector((0, 0, 0.004)))
+for i in range(N): bmk.faces.new((rings[-1][i], rings[-1][(i + 1) % N], ctr_))       # a closed crown (fan), no open n-gon
 mek = bpy.data.meshes.new("Sol.kepi"); bmk.to_mesh(mek); bmk.free()
 KEPI = bpy.data.objects.new("Sol.kepi", mek); sc.collection.objects.link(KEPI)
 mek.materials.append(fabric("K_Kepi", (0.012, 0.018, 0.075), scale=700, bump=0.2))
