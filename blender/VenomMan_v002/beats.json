@@ -1,0 +1,78 @@
+{
+ "timing": "client VO C13_VO.mp3 (38.03 s): beat starts from the VO's pauses (silencedetect) and syllable interpolation; B1-B8 and B10 sit on pause ends, B9/B11/B12 interpolated (+-0.25 s)",
+ "beats": [
+  {
+   "beat": 1,
+   "frame": 6,
+   "t": 0.09,
+   "first_words": "He collected venom from"
+  },
+  {
+   "beat": 2,
+   "frame": 117,
+   "t": 1.94,
+   "first_words": "and injected a tiny"
+  },
+  {
+   "beat": 3,
+   "frame": 328,
+   "t": 5.45,
+   "first_words": "The dose was small"
+  },
+  {
+   "beat": 4,
+   "frame": 467,
+   "t": 7.76,
+   "first_words": "but it forced his"
+  },
+  {
+   "beat": 5,
+   "frame": 735,
+   "t": 12.24,
+   "first_words": "So he kept doing"
+  },
+  {
+   "beat": 6,
+   "frame": 827,
+   "t": 13.76,
+   "first_words": "Over the next 20"
+  },
+  {
+   "beat": 7,
+   "frame": 1128,
+   "t": 18.78,
+   "first_words": "gradually increasing the amount"
+  },
+  {
+   "beat": 8,
+   "frame": 1356,
+   "t": 22.59,
+   "first_words": "Eventually, he survived more"
+  },
+  {
+   "beat": 9,
+   "frame": 1540,
+   "t": 25.65,
+   "first_words": "from some of the"
+  },
+  {
+   "beat": 10,
+   "frame": 1695,
+   "t": 28.24,
+   "first_words": "And the antibodies in"
+  },
+  {
+   "beat": 11,
+   "frame": 1876,
+   "t": 31.25,
+   "first_words": "that researchers began studying"
+  },
+  {
+   "beat": 12,
+   "frame": 2047,
+   "t": 34.1,
+   "first_words": "capable of protecting people"
+  }
+ ],
+ "end": 2300
+}
