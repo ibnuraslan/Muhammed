@@ -926,8 +926,8 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (410,  "DOGL", (0.85, 2.1, 0.45), "DOGL", (0.0, 0.0, 0.55), 26),
     (452,  "DOGL", (1.10, 0.9, 1.60), "DOGL", (0.0, 6.0, 0.60), 24),
     (500,  "W", (0.40, -55.0, 0.95), "W", (0.10, -63.0, 0.70), 24),
-    (528,  "W", (0.15, -58.9, 0.62), "W", (-0.5, -61.3, 0.85), 22),       # the crew's faces through the slot (under the lintel)
-    (541,  "W", (0.30, -60.5, 0.68), "W", (1.6, -62.6, 0.80), 22),       # through: still at slot height, past the wall, clear of the crew
+    (528,  "W", (0.15, -58.9, 0.76), "W", (-0.5, -61.3, 0.90), 22),       # the crew's faces through the slot (under the lintel)
+    (541,  "W", (0.30, -60.5, 0.80), "W", (1.6, -62.6, 0.80), 22),       # through: still at slot height, past the wall, clear of the crew
     (566,  "W", (1.30, -61.7, 2.15), "W", (0.2, -55.0, 0.6), 24),         # up and turn: look back out at the charging dog
     (610,  "W", (1.45, -62.3, 2.00), "DOG", (0.0, 0.0, 0.5), 55),         # telephoto: the dog charging straight at us
     (650,  "W", (3.30, -61.4, 1.95), "DOG", (0.0, 0.0, 0.5), 40),         # out over the east wall for the leap profile
