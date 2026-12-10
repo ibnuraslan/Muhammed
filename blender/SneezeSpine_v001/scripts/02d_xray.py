@@ -17,7 +17,7 @@ up_n = (Wh(NORA, "spine02") - Wh(NORA, "spine05")).normalized()
 po_n = -fwdb; po_n = (po_n - up_n * po_n.dot(up_n)).normalized(); la_n = po_n.cross(up_n)
 Bi = Matrix((la_i, po_i, up_i)).transposed(); Bn = Matrix((la_n, po_n, up_n)).transposed()
 R3 = Bn @ Bi.transposed()
-LUMB0 = BACKP + fwdb * 0.072                       # the L4-L5 disc: about 7 cm in from the skin of her lower back
+LUMB0 = BACKP + fwdb * 0.095                       # the L4-L5 disc: about 7 cm in from the skin of her lower back
 XS = 1.0 / 3.0
 Mdes = Matrix.Translation(LUMB0) @ R3.to_4x4() @ Matrix.Diagonal((XS, XS, XS, 1.0)) @ Matrix.Translation(-C45)
 bw = NORA.matrix_world @ NORA.pose.bones["spine04"].matrix
@@ -38,6 +38,9 @@ def XPT(p, f): fs(f); return XROOT.matrix_world @ Vector(p)
 # x-ray windows: the rupture (living room) and the cage surgery (OR)
 XW = [(X1 - 6, X1 + 2, X2 - 16, X2 - 4), (X5, X5 + 6, X6 - 8, X6)]
 def in_window(f): return any(a <= f <= d for a, b, c, d in XW)
+# only L3..sacrum tell the story; the upper column would leave her body above the lumbar curve -> never shown
+UPPER = ("SP_T11", "SP_T12", "SP_L01", "SP_L02", "SP_Disc_T11_T12", "SP_Disc_T12_L01", "SP_Disc_L01_L02", "SP_Disc_L02_L03",
+         "SP_Root_T11_L", "SP_Root_T11_R", "SP_Root_T12_L", "SP_Root_T12_R", "SP_Root_L01_L", "SP_Root_L01_R", "SP_Root_L02_L", "SP_Root_L02_R")
 
 # anatomy visible only while an x-ray window is open (merged with the props' own visibility keys)
 for o in XR_OBJS + [o for o in O if o.name.startswith("SP_ScrewHead_")]:
@@ -53,7 +56,7 @@ for o in XR_OBJS + [o for o in O if o.name.startswith("SP_ScrewHead_")]:
             if fc.data_path in ("hide_render", "hide_viewport"): fc.keyframe_points.clear()
     prev = None
     for f in range(1, END + 1):
-        show = (not own[f - 1]) and in_window(f)
+        show = (not own[f - 1]) and in_window(f) and o.name not in UPPER
         if show != prev:
             vis(o, f, show); prev = show
 
@@ -75,7 +78,7 @@ def xray_material(m):
     out = outs[0]; src = out.inputs["Surface"].links[0].from_socket
     tc = nt.nodes.new("ShaderNodeTexCoord"); tc.object = XC
     ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; nt.links.new(tc.outputs["Object"], ln.inputs[0])
-    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.10; mr.inputs["From Max"].default_value = 0.17
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.13; mr.inputs["From Max"].default_value = 0.24
     mr.inputs["To Min"].default_value = 1.0; mr.inputs["To Max"].default_value = 0.0; mr.clamp = True
     nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
     vv = nt.nodes.new("ShaderNodeValue"); vv.name = "XRAY_ON"; vv.outputs[0].default_value = 0.0
