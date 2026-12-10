@@ -27,11 +27,21 @@ cy.samples = 20; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; 
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 8
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 sc.render.use_persistent_data = True
+# v002: de-dup only TRUE duplicates - same base name, same size AND the same pixels (md5 of the pixel buffer). The old
+# name+size key could merge different GLB textures that share a base name ("Image_0") and swap textures.
+import hashlib, numpy as np
+def _pxhash(im):
+    try:
+        px = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(px); return hashlib.md5(px.tobytes()).hexdigest()
+    except Exception:
+        return None
 first = {}
 for im in list(bpy.data.images):
-    key = re.sub(r"\.\d{3}$", "", im.name)
-    if key in first and im.size[:] == first[key].size[:]:
-        im.user_remap(first[key]); bpy.data.images.remove(im)
+    if im.size[0] == 0: continue
+    hp = _pxhash(im)
+    key = (re.sub(r"\.\d{3}$", "", im.name), tuple(im.size), hp)
+    if hp is not None and key in first:
+        print("DEDUP", im.name, "->", first[key].name); im.user_remap(first[key]); bpy.data.images.remove(im)
     else:
         first.setdefault(key, im)
 KEEP2K = ("young_caucasian_male_diffuse", "male_casualsuit05_diffuse", "doc_scrubs", "DaKrasFilms", "cheque", "fraud", "thermo")
