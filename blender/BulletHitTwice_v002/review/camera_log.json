@@ -3,11 +3,11 @@
 "thumb L was mm 4.0 open deg None",
 "thumb R clear 0.0",
 "finger clear man1 L frames 791 - 1125 max push mm 14.7",
-"finger clear man1 R frames 868 - 1127 max push mm 12.6",
+"finger clear man1 R frames 868 - 1127 max push mm 30.0",
 "finger clear man2 L frames 791 - 1124 max push mm 14.2",
-"finger clear man2 R frames 873 - 1127 max push mm 11.3",
+"finger clear man2 R frames 873 - 1125 max push mm 19.5",
 "finger clear man3 L frames 791 - 1123 max push mm 13.3",
-"finger clear man3 R frames 873 - 1127 max push mm 12.2",
+"finger clear man3 R frames 873 - 1122 max push mm 19.7",
 "KEY 1 cam (-3.71, -1.02, 1.67) dir (0.68, -0.73, -0.1) turn 0 head_dist 0.3",
 "KEY 43 cam (-3.59, -0.97, 1.67) dir (0.4, -0.91, -0.09) turn 19.3 head_dist 0.3",
 "KEY 86 cam (-3.49, -0.95, 1.67) dir (0.11, -0.99, -0.1) turn 17.1 head_dist 0.34",
@@ -76,5 +76,5 @@
 "appear strap 740 bundle 972",
 "man leaves 514 returns 550",
 "camera worst turns [(24.7, 1617), (20.5, 1616), (20.2, 1618), (13.0, 1619), (12.7, 1615), (12.0, 376), (11.9, 377), (10.8, 531)]",
-"no-person stretches [(122, 131, 0.17), (513, 549, 0.62), (1127, 1138, 0.2), (1292, 1321, 0.5), (1431, 1449, 0.32), (1498, 1505, 0.13)]"
+"no-person stretches [(122, 131, 0.17), (513, 549, 0.62), (1127, 1139, 0.22), (1292, 1321, 0.5), (1431, 1449, 0.32), (1498, 1505, 0.13)]"
 ]

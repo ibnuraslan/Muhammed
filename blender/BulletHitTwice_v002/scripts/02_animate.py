@@ -252,7 +252,7 @@ AXH = O["AxeHandle"]; AXE_PARTS = [AXH, O["AxeHead"]]
 G1, G2 = Vector(sc["AXE_GRIP"]), Vector(sc["AXE_GRIP2"])
 HD = (G1 - G2).normalized()                       # along the handle, out toward the knob
 HD2 = Vector((HD.x, HD.y, 0)).normalized()
-AX_STAND = Vector((G1.x, G1.y, 0)) + HD2 * 0.42 + Vector((-HD2.y, HD2.x, 0)) * 0.05
+AX_STAND = Vector((G1.x, G1.y, 0)) + HD2 * 0.36 + Vector((-HD2.y, HD2.x, 0)) * 0.05      # v002: 6 cm closer, the left hand reaches its grip
 stand(H, ctrl, 1100, SCAR_STAND, YAW2, flex=3.0)
 H.walk(path_fn([(1100, (SCAR_STAND.x, SCAR_STAND.y)), (1122, (AX_STAND.x, AX_STAND.y))]), lambda f: YAW2 + (yaw_of(-HD2) - YAW2) * smoothstep((f - 1100) / 22.0), 1100, 1122, stride=0.5)
 proxy = bpy.data.objects.new("AxeGripProxy", AXH.data); sc.collection.objects.link(proxy); proxy.matrix_world = AXH.matrix_world.copy(); proxy.hide_render = True
@@ -318,7 +318,7 @@ key_face(MAN, 1392, smile=-0.2, jaw=0.1, brow=-0.6, squint=0.5)
 # to the crates; pick a match from the box; strike it on the box side; back to the fuse end
 CT = Vector(sc["CRATE_TOP"]); MBOX = Vector(sc["MBOX"])
 _to = (Vector((DYN_STAND.x, DYN_STAND.y, 0)) - Vector((MBOX.x, MBOX.y, 0))).normalized()
-CR_STAND = Vector((MBOX.x, MBOX.y, 0)) + _to * 0.40
+CR_STAND = Vector((MBOX.x, MBOX.y, 0)) + _to * 0.60          # v002: no reach to the box any more; hands clear of the crates
 cpath = path_fn([(1426, (DYN_STAND.x, DYN_STAND.y)), (1446, (CR_STAND.x, CR_STAND.y))])
 cdir = -_to
 H.walk(cpath, lambda f: yaw_of(-DN) + (yaw_of(cdir) - yaw_of(-DN)) * smoothstep((f - 1426) / 20.0), 1426, 1446, stride=0.55)
@@ -345,22 +345,21 @@ def dirs_around(base, tilts, step=20):
     return out
 for f, fl_ in ((1446, 14.0), (1452, 22.0), (1470, 18.0)):
     stand(H, ctrl, f, CR_STAND, yaw_of(cdir), flex=fl_); hang_hand(ctrl, "L", f, out=0.08)      # clear of the crate side
-look_at(ctrl, 1448, MBOX, limit=(50, 45))
 hang_hand(ctrl, "R", 1440)
 PRH = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.45)) + cdir * 0.1 - cside * 0.35
-# the match leans on the matchbox (its tail on the lid, head up on the box) at the angle the pinch reaches
-on_box = lambda d: MBOX + Vector((0, 0, 0.010)) + d * 0.0          # v002: 6 mm higher, the fingertips stay off the box and lid
-D0 = best_match(1452, on_box, dirs_around(cdir, (4, 8, 12, 16, 20, 25, 30), step=10), PRH)
-K0 = KMATCH(on_box(D0), D0); fs(1452)
-MATCH.matrix_world = K0; MATCH.keyframe_insert("location", frame=1); MATCH.keyframe_insert("rotation_quaternion", frame=1)
-owner_switch(MATCH, 1453, MAN, "wrist.R", log=log)
-# strike: the head scrapes 6 cm along the box side toward him (orientation as held)
-for f, u in ((1457, 0.0), (1465, 1.0)):
-    fs(f - 1); Mcur = W(MAN, "wrist.R") @ R_PINCH
-    head = MBOX + cside * 0.045 + Vector((0, 0, 0.000)) - cdir * (0.02 + 0.06 * u)      # v002: the x2 box's side face
-    Kw = Mcur.copy(); Kw.translation = head - (Mcur.to_3x3() @ Vector((0, 0, 0.026)))
+# v002 (director's finger check, simplify rule): no pinch off the box (the thumb went under the match into the box and
+# the knuckles into the lid). The match is already in his right hand from the walk to the crate (it appears unseen,
+# 03_camera.py); at the crate he raises it and lights it with a thumbnail flick in the air: no surface contact at all.
+fs(1430); MATCH.matrix_world = W(MAN, "wrist.R") @ R_PINCH; MATCH.keyframe_insert("location", frame=1); MATCH.keyframe_insert("rotation_quaternion", frame=1)
+owner_switch(MATCH, 1431, MAN, "wrist.R", log=log)
+apply_pose(MAN, "R", "pinch", 1431)
+HOLD = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.24)) + cdir * 0.30 - cside * 0.04
+SDIR = (cdir * 0.55 + UP * 0.83).normalized()
+for f, lift in ((1452, 0.0), (1457, 0.035), (1461, 0.0), (1468, 0.01)):
+    fs(f - 1); Kw = KMATCH(HOLD() + UP * lift, SDIR)
     e, a_ = key_prop_hand(ctrl, "R", f, Kw, R_PINCH, pose="pinch", pole=PRH(), search=True, tol_deg=12)
-    log("STRIKE", f, round(e * 1000, 1), round(a_, 1))
+    log("MATCHHOLD", f, round(e * 1000, 1), round(a_, 1))
+look_at(ctrl, 1452, HOLD(), limit=(50, 45))
 FL = O["MatchFlame"]; FL.scale = (0.01, 0.01, 0.02); FL.keyframe_insert("scale", frame=1462); FL.scale = (1.6, 1.6, 3.2); FL.keyframe_insert("scale", frame=1467); FL.scale = (1, 1, 2); FL.keyframe_insert("scale", frame=1473)
 key_face(MAN, 1465, smile=0.0, jaw=0.0, brow=-0.4, squint=0.6)
 # back to the fuse end (hangs from the bundle to ~0.9 m); the head touches it

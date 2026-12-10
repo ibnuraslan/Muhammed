@@ -437,6 +437,7 @@ AXH = O["AxeHandle"]; DYN = O["Dynamite"]; STRAP = O["Strap"]; FUSE = O["Fuse"]
 appear_unseen([AXH, O["AxeHead"]] + [o for o in O if o.name.startswith("AxeChip")], nf(800), nf(990), "axe")
 appear_unseen([O["Crate"], O["Crate2"], O["CrateLid"], O["Matchbox"], O["Logo_Crate"]] + [o for o in O if o.name.startswith("SpareDyn")], nf(1046), nf(1262), "crates")
 for o in (DYN, STRAP, FUSE): o.hide_viewport = False; o.hide_render = False
+appear_unseen([O["Match"]], nf(1426), nf(1452), "match in hand")
 # the strap ring and the sticks each appear on a frame the camera cannot see them (no common frame exists)
 _sf = next((f for f in range(740, 972) if not in_view([STRAP], f)), None)
 _bf = next((f for f in range(max(_sf or 740, 776), 972) if not in_view([DYN, FUSE], f, margin=0.0)), None)
