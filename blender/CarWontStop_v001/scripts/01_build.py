@@ -596,6 +596,6 @@ for o in bpy.data.objects:          # no subdivision in the viewport (speed); re
     for m in getattr(o, "modifiers", []):
         if m.type == 'SUBSURF': m.show_viewport = False
 for o in bpy.data.objects:            # car lights light the scene but are never seen as glowing panels by the camera
-    if o.type == 'LIGHT' and o.parent is not None and o.parent.name in ("HERO", "Phone"): o.visible_camera = False
+    if o.type == 'LIGHT' and o.parent is not None and o.parent.name in ("HERO", "Phone"): o.visible_camera = False; o.visible_glossy = False if o.data.type == "AREA" else o.visible_glossy
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("SAVED", OUT)
