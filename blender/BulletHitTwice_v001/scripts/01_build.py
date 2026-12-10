@@ -263,12 +263,12 @@ geo = nt.nodes.new("ShaderNodeNewGeometry"); sxy = nt.nodes.new("ShaderNodeSepar
 nt.links.new(geo.outputs["Position"], sxy.inputs[0]); nt.links.new(sxy.outputs["X"], cmb.inputs["X"]); nt.links.new(sxy.outputs["Y"], cmb.inputs["Y"])
 ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; nt.links.new(cmb.outputs[0], ln.inputs[0])
 nz2 = nt.nodes.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 3.0
-addn = nt.nodes.new("ShaderNodeMath"); addn.operation = 'MULTIPLY_ADD'; addn.inputs[1].default_value = 0.012
+addn = nt.nodes.new("ShaderNodeMath"); addn.operation = 'MULTIPLY_ADD'; addn.inputs[1].default_value = 0.006
 nt.links.new(nz2.outputs["Fac"], addn.inputs[0]); nt.links.new(ln.outputs["Value"], addn.inputs[2]); nt.links.new(geo.outputs["Position"], nz2.inputs["Vector"])
-sinn = nt.nodes.new("ShaderNodeMath"); sinn.operation = 'MULTIPLY'; sinn.inputs[1].default_value = 2 * math.pi / 0.022
+sinn = nt.nodes.new("ShaderNodeMath"); sinn.operation = 'MULTIPLY'; sinn.inputs[1].default_value = 2 * math.pi / 0.0085
 nt.links.new(addn.outputs[0], sinn.inputs[0]); sn = nt.nodes.new("ShaderNodeMath"); sn.operation = 'SINE'; nt.links.new(sinn.outputs[0], sn.inputs[0])
 rr = nt.nodes.new("ShaderNodeValToRGB"); rr.color_ramp.elements[0].color = (0.55, 0.28, 0.08, 1); rr.color_ramp.elements[1].color = (0.92, 0.66, 0.34, 1)
-rr.color_ramp.elements[0].position = 0.35; rr.color_ramp.elements[1].position = 0.75
+rr.color_ramp.elements[0].position = 0.62; rr.color_ramp.elements[1].position = 0.92
 nt.links.new(sn.outputs[0], rr.inputs["Fac"])
 # bark rim: beyond r_bark the cut face shows dark bark
 rim = nt.nodes.new("ShaderNodeMath"); rim.operation = 'GREATER_THAN'; rim.inputs[1].default_value = r16 * 0.93
@@ -294,26 +294,28 @@ MAN1 = Vector((-3.30, -1.10, 0.0))
 LINE = (Vector((0, 0, 0)) - MAN1).normalized(); LINE.z = 0; LINE.normalize()      # from the man toward the tree
 PERP = Vector((-LINE.y, LINE.x, 0))
 sc["LINE"] = tuple(LINE); sc["MAN1"] = tuple(MAN1)
+ZC = 1.663                                   # the bullet's height: the end-grain slice runs through it
+sc["ZC"] = ZC
 CUT = BAND.copy(); CUT.data = BAND.data.copy(); CUT.name = "Oak_Cutaway"; C_TREE.objects.link(CUT)
 bm = bmesh.new(); bm.from_mesh(CUT.data)
-res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=tuple(-PERP), clear_outer=True)
+bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, ZC), plane_no=(0, 0, 1), clear_outer=True)
 bm.to_mesh(CUT.data); bm.free()
 for pl in CUT.data.polygons: pl.material_index = 0
-# the face: rows every 2.5 cm from Z1 to Z2, each spanning the bark-to-bark width along LINE (rays from outside, on the plane)
+# the end-grain face: a fan from the pith to the bark edge measured by rays at ZC (growth rings + bark rim from M_Rings)
 binv = BAND.matrix_world.inverted()
-def edge_x(z, sgn):
-    org = LINE * (3.0 * sgn) + Vector((0, 0, z)) - PERP * 0.0005
-    ok, loc, nrm, idx = BAND.ray_cast(binv @ org, binv.to_3x3() @ (-LINE * sgn))
-    return (BAND.matrix_world @ loc).dot(LINE) if ok else sgn * r16
-bm = bmesh.new(); rows = []
-zs = [Z1 + (Z2 - Z1) * i / 44 for i in range(45)]
-for z in zs:
-    xa, xb = edge_x(z, -1) + 0.004, edge_x(z, 1) - 0.004
-    rows.append([bm.verts.new(LINE * (xa + (xb - xa) * k / 24) + Vector((0, 0, z)) + PERP * 0.0005) for k in range(25)])
-for ra, rb in zip(rows, rows[1:]):
-    for k in range(24): bm.faces.new((ra[k], ra[k + 1], rb[k + 1], rb[k]))
+bm = bmesh.new(); cen = bm.verts.new((0, 0, ZC)); rim = []
+for i in range(120):
+    a_ = 2 * math.pi * i / 120; dv = Vector((math.cos(a_), math.sin(a_), 0))
+    ok, loc, nrm, idx = BAND.ray_cast(binv @ (dv * 3.0 + Vector((0, 0, ZC))), binv.to_3x3() @ (-dv))
+    q = (BAND.matrix_world @ loc) if ok else dv * r16 + Vector((0, 0, ZC))
+    q = Vector((q.x, q.y, ZC)) - dv * 0.003; rim.append([bm.verts.new(q * (k / 6.0) + Vector((0, 0, ZC)) * (1 - k / 6.0)) for k in range(1, 7)])
+for i in range(120):
+    A, B_ = rim[i], rim[(i + 1) % 120]
+    bm.faces.new((cen, A[0], B_[0]))
+    for k in range(5): bm.faces.new((A[k], A[k + 1], B_[k + 1], B_[k]))
 me = bpy.data.meshes.new("CutFace"); bm.to_mesh(me); bm.free()
 CUTF = bpy.data.objects.new("Oak_CutFace", me); C_TREE.objects.link(CUTF); me.materials.append(M_RINGS)
+for pl in me.polygons: pl.use_smooth = False
 CUTF.parent = CUT; CUTF.matrix_parent_inverse = CUT.matrix_world.inverted()
 CUTF.hide_render = True; CUTF.hide_viewport = True
 CUT.hide_render = True; CUT.hide_viewport = True
@@ -341,9 +343,9 @@ bpy.ops.object.shade_smooth(); to_col(CAL, C_TREE); CAL.scale = (0.001, 0.001, 0
 # ================================================================== props
 M_STEEL = mat("M_Steel", (0.70, 0.72, 0.76), rough=0.28, metal=1.0)
 M_HANDLE = mat("M_AxeHandle", (0.62, 0.36, 0.14), rough=0.45, coat=0.25)
-M_COPPER = mat("M_Bullet", (0.85, 0.50, 0.26), rough=0.38, metal=1.0)
+M_COPPER = mat("M_Bullet", (0.72, 0.56, 0.36), rough=0.32, metal=1.0)
 # ---- the bullet: a round-nose slug (lathe), 1.6x real size so it reads in the macros
-prof = [(0.0, 0.0), (0.0055, 0.0), (0.0058, 0.003), (0.0058, 0.010), (0.0054, 0.0135), (0.0044, 0.0160), (0.0028, 0.0178), (0.0, 0.0186)]
+prof = [(0.0, 0.0), (0.0049, 0.0), (0.0050, 0.002), (0.0050, 0.012), (0.0048, 0.015), (0.0042, 0.018), (0.0032, 0.021), (0.0018, 0.0235), (0.0, 0.025)]
 bm = bmesh.new(); segs = 32; rings = []
 for r_, z_ in prof:
     rings.append([bm.verts.new((r_ * math.cos(2 * math.pi * i / segs), r_ * math.sin(2 * math.pi * i / segs), z_)) for i in range(segs)])
@@ -353,11 +355,13 @@ for a_, b_ in zip(rings, rings[1:]):
 bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
 me = bpy.data.meshes.new("Bullet"); bm.to_mesh(me); bm.free()
 BULLET = bpy.data.objects.new("Bullet", me); C_PROP.objects.link(BULLET); me.materials.append(M_COPPER); BULLET.visible_shadow = False
+try: BULLET.cycles.use_motion_blur = False
+except Exception: pass
 for pl in me.polygons: pl.use_smooth = True
-me.transform(Matrix.Translation((0, 0, -0.009))); me.transform(Matrix.Scale(2.2, 4))      # origin at its middle, nose +Z
+me.transform(Matrix.Translation((0, 0, -0.0125)))      # origin at its middle, nose +Z
 # cannelure band (two dark grooves) so it reads as a bullet, not a pill
-for zz in (-0.0055, 0.0):
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.0058 * 2.2, minor_radius=0.0006, major_segments=32, minor_segments=6, location=(0, 0, zz))
+for zz in (-0.0075, -0.0045):
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.00502, minor_radius=0.00035, major_segments=32, minor_segments=6, location=(0, 0, zz))
     t_ = bpy.context.active_object; t_.data.materials.append(mat("M_BulletGroove", (0.25, 0.12, 0.06), rough=0.4, metal=1.0))
     t_.parent = BULLET; to_col(t_, C_PROP); t_.name = "BulletGroove"
 # shock rings + trail (stylised air disturbance in bullet time)

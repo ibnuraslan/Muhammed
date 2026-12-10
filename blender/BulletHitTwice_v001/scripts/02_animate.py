@@ -109,7 +109,7 @@ vis(GRZ, 1, False); vis(GRZ, E["GRAZE"] - 8, True)
 
 # ================================================================== the bullet: graze -> tree (b1, b2)
 BUL = O["Bullet"]; BUL.rotation_mode = 'QUATERNION'
-fs(E["GRAZE"]); TPATH0 = Vector((TEMPLE.x, TEMPLE.y, TEMPLE.z)) + PERP * 0.08
+fs(E["GRAZE"]); TPATH0 = Vector((TEMPLE.x, TEMPLE.y, sc["ZC"])) + PERP * 0.08
 # where the line meets the bark (ray onto the band)
 band = O["Oak_Band"]; inv = band.matrix_world.inverted()
 ok, loc, nrm, _ = band.ray_cast(inv @ TPATH0, inv.to_3x3() @ LINE)
@@ -177,7 +177,7 @@ vis(BAND, 1, True); vis(BAND, E["CUT_ON"], False); vis(BAND, E["CUT_OFF"], True)
 # the bullet's channel through the wood, drawn on the cut face
 bpy.ops.mesh.primitive_cube_add(size=1)
 CH = bpy.context.active_object; CH.name = "BulletChannel"; CH.data.materials.append(bpy.data.materials["M_Hole"])
-CH.scale = ((LODGE - BARK).length - 0.02, 0.002, 0.011); CH.matrix_world = Matrix.Translation((BARK + LINE * 0.02 + LODGE) / 2 - PERP * 0.0012) @ Matrix((LINE, -PERP, UP)).transposed().to_4x4() @ Matrix.Diagonal((*CH.scale, 1))
+CH.scale = ((LODGE - BARK).length - 0.012, 0.008, 0.0015); CH.matrix_world = Matrix.Translation((BARK + LINE * 0.012 + LODGE) / 2 + UP * 0.0006) @ Matrix((LINE, PERP, UP)).transposed().to_4x4() @ Matrix.Diagonal((*CH.scale, 1))
 vis(CH, 1, False); vis(CH, E["CUT_ON"], True); vis(CH, E["CUT_OFF"], False)
 # the man leaves (b3) and is hidden while he ages (b4)
 rig_vis(1, True); rig_vis(728, False); rig_vis(E["BACK"], True)
@@ -336,7 +336,7 @@ hang_hand(ctrl, "R", 1440)
 PRH = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.45)) + cdir * 0.1 - cside * 0.35
 # the match leans on the matchbox (its tail on the lid, head up on the box) at the angle the pinch reaches
 on_box = lambda d: MBOX + Vector((0, 0, 0.004)) + d * 0.0
-D0 = best_match(1452, on_box, dirs_around(cdir, (12, 20)), PRH)
+D0 = best_match(1452, on_box, dirs_around(cdir, (4, 8, 12, 16, 20, 25, 30), step=10), PRH)
 K0 = KMATCH(on_box(D0), D0); fs(1452)
 MATCH.matrix_world = K0; MATCH.keyframe_insert("location", frame=1); MATCH.keyframe_insert("rotation_quaternion", frame=1)
 owner_switch(MATCH, 1453, MAN, "wrist.R", log=log)
