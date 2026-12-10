@@ -1,5 +1,5 @@
 """MountainTunnel v004, step 4: fingertip contacts to 0-3 mm (never inside), from a finger_scan.py report.
-blender -b --factory-startup s3.blend --python 04_fix_hands.py -- scan.json out.blend
+blender -b --factory-startup s3.blend --python 04_fix_hands.py -- scan.json out.blend [Rig:Side:f0:f1,...]  (skip list)
 
 1. Held props (hammer, chisel, stretcher poles/slats/cloth): for every contact run that is INSIDE or GAP, the distal
    phalanx of that finger gets a small extra flex (about its local X, the flex axis the HandLimit constraints assume),
@@ -229,8 +229,10 @@ def ik_fcurves(rig, side):
     return sorted([fc for fc in fcurves(rig) if fc.data_path == path], key=lambda fc: fc.array_index)
 
 push_runs = {}
-# 8a/8b: the wife's right hand keeps its original lying pose; 04c moves the kneeling man away from it instead
-SKIP = [("Wife", "R", 1370, 1510)]
+# Skip list for contacts a later step re-stages by hand. Used for the wife's right hand in 8a/8b while 04c re-placed
+# it; after 04c the final pass (run on 04c's output with a fresh scan) settles it like any other hand, so it is empty.
+SKIP = [tuple(x.split(":")[:1]) + tuple(x.split(":")[1:2]) + tuple(int(v) for v in x.split(":")[2:4])
+        for x in (a[2].split(",") if len(a) > 2 and a[2] else [])]
 def skipped(g):
     return any(g["rig"] == r and g["tip"].endswith("." + s_) and g["f0"] <= b_ and g["f1"] >= a_ for r, s_, a_, b_ in SKIP)
 for g in R["groups"]:
