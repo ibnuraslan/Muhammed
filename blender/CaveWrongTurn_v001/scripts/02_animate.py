@@ -126,7 +126,7 @@ def caver_prone_keys(f):
     ph = (f % CYC) / CYC
     # spine: undulates a little with the pulls; head lifted to look ahead, turned to his right (toward the open side)
     turn = -38.0 if f < B["B3"] + 80 else -30.0
-    pitch = -60.0 if f < B["B2"] else (-70.0 if B["B6"] - 40 <= f else -50.0)
+    pitch = -60.0 if f < B["B2"] else (-70.0 if B["B6"] - 40 <= f else (-70.0 if f < B["B3"] + 20 else -50.0))   # B2: chin up so the face clears the helmet
     if B["B6"] - 40 <= f: turn = -48.0
     HC.key_spine(f, flex=-6 + 4 * math.sin(2 * math.pi * ph), twist=5 * math.sin(2 * math.pi * ph), side=3 * math.sin(2 * math.pi * ph),
                  head=(pitch, turn))
@@ -191,8 +191,8 @@ for f in range(F_SLIDE, F_STUCK + 1, 2):
         u = (f - F_TIP) / (F_STUCK - F_TIP); u2 = 1 - (1 - u) ** 2.2          # accelerates in, wedges hard
         p = P_MID.lerp(P_END, u2) + Vector((0, 0, 0.06 * math.sin(math.pi * u))); q = R_mid.slerp(R_down, ss(u))
     key_root_M(HC, RC, f, p, q.to_matrix())
-    w = ramp(f, F_SLIDE, F_STUCK)
-    HC.key_spine(f, flex=lerp(-6, 4, w), head=(lerp(-40, -10, w), lerp(-30, 0, w)))
+    w = ramp(f, F_SLIDE, F_STUCK); wh = ramp(f, F_SLIDE - 10, F_SLIDE + 40)    # head comes round to us early
+    HC.key_spine(f, flex=lerp(-6, 4, w), head=(lerp(-66, -10, ss(wh)), lerp(-42, 0, ss(wh))))   # chin up and turned to us while he tips in
     for s_ in "LR":
         leg_fk(RC, s_, f, hip_flex=lerp(-14, -25, w), hip_abd=lerp(18, 8, w), knee=lerp(30, 55, w))
 # after: stuck. Kicks B7 end, weak kicks in B8, slip down in B9, still from B10
@@ -212,19 +212,20 @@ for f in range(F_STUCK + 2, B["END"] + 1, 4):
     HC.key_spine(f, flex=4 + 3 * math.sin(f / 30.0) * (1 if f < B["B10"] else 0), side=4 * math.sin(f / 23.0) * (1 if f < B["B10"] else 0),
                  head=(-12, 6 * math.sin(f / 40.0) * (1 if f < B["B10"] else 0)))
 # arms during/after the slide: reaching down the crack past the head, palms toward the crack walls (2 cm off)
-for f in list(range(F_SLIDE, F_STUCK + 1, 6)) + list(range(F_STUCK + 6, B["END"] + 1, 30)):
+for f in list(range(F_SLIDE - 34, F_STUCK + 1, 6)) + list(range(F_STUCK + 6, B["END"] + 1, 30)):   # reach starts right after the last crawl plant
     sc.frame_set(f)
     hd = CAV.matrix_world @ CAV.pose.bones["head"].head; sh = {s_: CAV.matrix_world @ CAV.pose.bones["upperarm01." + s_].head for s_ in "LR"}
     down = (hd - (CAV.matrix_world @ CAV.pose.bones["spine03"].head)).normalized()
     for s_ in "LR":
         side = (sh[s_] - hd); side = (side - down * side.dot(down)).normalized()
-        P = hd + down * 0.36 + side * 0.13
+        wide = 0.13 + 0.17 * (1 - ss(min(1.0, max(0.0, (f - (F_STUCK - 30)) / 30.0))))   # arms spread wide while he tips in, so they frame his face
+        P = hd + down * (0.36 - 0.06 * (wide - 0.13) / 0.17) + side * wide   # = round-3 pose once he is wedged
         if f >= F_STUCK - 20:
             P = P + Vector((0, -0.04, 0))
         palm_n = side
         place_hand(CAV, s_, f, P, palm_n, down, skin=0.015)
         apply_pose(CAV, s_, "relaxed", f)
-        key_pole(RC, "Pole_elbow." + s_, f, sh[s_] + side * 0.4 + Vector((0, 0.3, 0)) - down * 0.1)
+        key_pole(RC, "Pole_elbow." + s_, f, sh[s_] + side * (0.4 + 2 * (wide - 0.13)) + Vector((0, 0.3, 0)) - down * 0.1)
 
 # face acting + blinks
 for f, kw in ((1, dict(brow=-0.7, jaw=0.18, squint=0.45, smile=-0.4)), (150, dict(brow=-0.2, jaw=0.15, squint=0.2)), (B["B2"], dict(brow=-0.6, jaw=0.3, squint=0.5)),
@@ -471,8 +472,8 @@ def tk(f):
 h, t, n = tk(1);   K(1, h + t * 0.62 + n * 0.07 + Vector((0, -0.14, 0)), h + n * 0.02, 22)
 h, t, n = tk(110); K(110, h + t * 0.66 + n * 0.11 + Vector((0, -0.04, 0)), h, 22)
 h, t, n = tk(220); K(220, h + t * 0.64 + n * 0.12 + Vector((0, 0.08, 0)), h, 22)
-h, t, n = tk(B["B2"] + 20);  K(B["B2"] + 20, h + t * 0.50 + n * 0.22 + Vector((0, -0.10, 0)), h + n * 0.05, 34)       # "extremely tight": push in
-h, t, n = tk(B["B2"] + 105); K(B["B2"] + 105, h + t * 0.46 + n * 0.20 + Vector((0, -0.14, 0)), h + n * 0.05, 34)
+h, t, n = tk(B["B2"] + 20);  K(B["B2"] + 20, h + t * 0.56 + n * 0.18 + Vector((0, -0.10, 0)), h + n * 0.03, 30)       # "extremely tight": push in
+h, t, n = tk(B["B2"] + 105); K(B["B2"] + 105, h + t * 0.50 + n * 0.14 + Vector((0, -0.14, 0)), h + n * 0.03, 30)
 h, t, n = tk(F_OPEN); K(F_OPEN, h + t * 0.46 + n * 0.16 + Vector((0, -0.04, 0)), h, 22)     # tight on his face while the front rock slides away
 K(F_OPEN + 60, Vector((h.x, -2.2, h.z + 0.1)), Vector((h.x, 0.3, h.z - 0.05)), 24)
 K(B["B3"] + 220, Vector((3.2, -12.4, -2.3)), Vector((3.1, 0.3, -2.6)), 36)                      # the map: whole cave, centred
@@ -485,7 +486,8 @@ K(B["B6"] + 20, h + t * 0.45 + n * 0.26 + Vector((0, -0.52, 0)), h + Vector((0, 
 h, t, n = tk(B["B7"] - 10)
 K(B["B7"] - 10, h + t * 0.66 + n * 0.30 + Vector((0, -0.38, 0)), h + Vector((0, 0.05, 0)), 24)
 hs = head_w(F_STUCK)
-K(F_TIP, Vector((6.3, -1.9, -5.0)), Vector((6.6, 0.3, -5.4)), 24)
+hh = head_w(F_SLIDE + 15); K(F_SLIDE + 15, hh + t_l * 0.62 + Vector((0, -0.45, 0.0)), hh, 24)        # low and to the side: his face stays visible over the lip
+hh = head_w(F_TIP); K(F_TIP, hh + Vector((-0.3, -1.3, -0.3)), hh, 24)
 K(F_STUCK + 10, Vector((hs.x - 0.05, -0.72, hs.z + 0.02)), Vector((hs.x, 0.3, hs.z + 0.06)), 30)  # his upside-down face
 K(B["B8"] - 5, Vector((6.1, -1.7, -5.45)), Vector((6.7, 0.3, -5.55)), 24)                         # side crane: whole body in the crack + the pocket above
 K(B["B8"] + 25, Vector((5.05, -1.55, -4.74)), Vector((5.3, 0.3, -4.88)), 26)                       # logo case large; slow orbit while they haul                       # logo case large, rescuers hauling beside it
@@ -497,10 +499,11 @@ K(B["B9"] + 60, Vector((6.1, -2.7, -4.8)), Vector((6.2, 0.3, -4.95)), 24)       
 hs2 = head_w(B["B10"] + 20)
 K(B["B10"] + 5, Vector((hs2.x - 0.08, -0.74, hs2.z + 0.02)), Vector((hs2.x, 0.3, hs2.z + 0.06)), 30)
 K(B["B10"] + 38, Vector((hs2.x - 0.05, -0.66, hs2.z + 0.03)), Vector((hs2.x, 0.3, hs2.z + 0.06)), 30)      # hold on his face while the lamp dies      # his face, lamp still on
-K(B["B10"] + 95, Vector((4.4, -10.5, -3.4)), Vector((4.4, 0.3, -3.7)), 26)                        # pull back: the whole cave, the pour at the top, him far below
-K(B["B11"] - 60, Vector((0.55, -3.5, 0.7)), Vector((0.5, 0.6, 0.15)), 24)                          # chute edge, the pour, the memorial stone                         # mixer, chute, pour into the shaft, memorial stone
+K(B["B10"] + 70, Vector((6.35, -2.8, -5.7)), Vector((6.5, 0.3, -5.8)), 26)                         # ease out of the face close-up (no pop)
+K(B["B10"] + 110, Vector((4.4, -10.5, -3.4)), Vector((4.4, 0.3, -3.7)), 26)                        # pull back: the whole cave, the pour at the top, him far below
+K(B["B11"] - 45, Vector((0.55, -3.5, 0.7)), Vector((0.5, 0.6, 0.15)), 24)                          # chute edge, the pour, the memorial stone                         # mixer, chute, pour into the shaft, memorial stone
 K(B["B11"] + 15, Vector((1.25, -1.3, 0.55)), Vector((1.4, 0.65, 0.32)), 24)                        # the plaque
-K(B["B11"] + 50, Vector((1.7, -9.0, 0.3)), Vector((1.8, 0.3, -1.0)), 28)                          # back out first, then down
+K(B["B11"] + 50, Vector((1.1, -6.5, 0.35)), Vector((0.9, 0.3, -0.25)), 28)                       # back out with the sealed shaft + plaque in frame                          # back out first, then down
 K(B["END"], Vector((3.2, -15.5, -2.9)), Vector((3.2, 0.3, -3.1)), 30)                               # the whole sealed cave, him still inside
 CK.sort(key=lambda k: k[0])
 fx = pchip([(k[0], k[1].x) for k in CK]); fy = pchip([(k[0], k[1].y) for k in CK]); fz = pchip([(k[0], k[1].z) for k in CK])
