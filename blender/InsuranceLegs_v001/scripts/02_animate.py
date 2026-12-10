@@ -490,7 +490,7 @@ for f in list(range(G0, JUMP_DREAM, 4)):
     g_ = 0.0 if f < 1700 else min(0.55, (f - 1700) / 150.0)
     for s in "LR": thigh_hand(f, s, g_)
 DOOR_C = T(36.0, 0.0, 1.4); COOL_C = Vector((CCX.x - 1.6, CCX.y, 0.95))
-for f, tgt, base in ((G0, COOL_C, (0, 0)), (1440, COOL_C, (0, 0)), (1468, DOOR_C, (-20, -8)), (1520, DOOR_C, (-10, 0)),
+for f, tgt, base in ((G0, COOL_C, (0, 0)), (1404, COOL_C, (0, 0)), (1428, DOOR_C, (-20, -8)), (1500, DOOR_C, (-10, 0)),
                      (1580, COOL_C, (0, 0)), (1650, COOL_C, (8, 0)), (1720, COOL_C, (-8, 0)), (1800, COOL_C, (6, 0)), (1880, COOL_C, (-6, 0)),
                      (1940, COOL_C + Vector((-0.5, 0, 1.0)), (0, 0)), (1979, COOL_C + Vector((-0.5, 0, 1.4)), (0, -10))):
     look_at(CR, f, tgt, limit=(70, 45), base=base)
@@ -501,10 +501,10 @@ for f, sm, jw, br, sq in ((G0, 0.1, 0.0, -0.3, 0.0), (1460, -0.2, 0.05, -0.6, 0.
 blinks(RK, [1530, 1610, 1690, 1760, 1850, 1920])
 eyes_closed(RK, 1945, 1979, ramp=6)
 RD = O["Gar_rolldoor"]
-for f, z in ((1, 1.25), (1452, 1.25), (1458, 1.32), (1512, 3.6), (END, 3.6)):
+for f, z in ((1, 1.25), (1396, 1.25), (1402, 1.32), (1440, 3.6), (END, 3.6)):
     RD.location.z = z; RD.keyframe_insert("location", frame=f)
 LD = O["L_gar_doorlight"].data
-for f, e in ((1, 0.0), (1452, 0.0), (1512, 650.0), (END, 650.0)):
+for f, e in ((1, 0.0), (1396, 0.0), (1440, 650.0), (END, 650.0)):
     LD.energy = e; LD.keyframe_insert("energy", frame=f)
 HANDS = {n: O["Clock_%s_pivot" % n] for n in ("hour", "min")}
 for f, turns in ((1, 0.0), (1705, 0.0), (1905, 10.0), (END, 10.0)):
