@@ -28,7 +28,7 @@ def T(x, y, z=0.0): return Vector((x - 17.0, y + 70.0, z))     # old town coordi
 B = dict(B1=1, B1b=270, B2=519, B3=819, B4=994, B4b=1215, B5=1444, B5b=1700, B6=1969, B7=2269, B8=2494, END=END)
 # relocation flashes (camera inside a light): (frame of the jump, what)
 # hidden relocations (the camera is elsewhere, no cut): Rick gurney->bike 476, Doc ER->scan 600, Rick bike->garage 830, Rick garage->office 2003
-JUMP_RIDE, JUMP_DOC, JUMP_GAR, JUMP_DREAM = 476, 600, 830, 1982
+JUMP_RIDE, JUMP_DOC, JUMP_GAR, JUMP_DREAM = 476, 600, 830, 1966
 
 # ================================================================== rigs
 CTRL = {}
@@ -399,7 +399,9 @@ P1 = T(20.55, 2.38); DYAW1 = -45.0
 LB_C = T(19.6, 2.80, 1.62)
 idle_stand(HD, CD, JUMP_DOC, 1215, P1, DYAW1, flex=2.0, step=10, seed=1.0)
 for f in range(JUMP_DOC, 1216, 10):
-    for s in "LR": hang_hand(CD, s, f, swing=0.0, bend=0.35, out=0.03)
+    for s in "LR":
+        if s == "R" and 992 <= f <= 1192: continue          # the pointing arm stays up (no pumping)
+        hang_hand(CD, s, f, swing=0.0, bend=0.35, out=0.03)
 for f in (JUMP_DOC, 870, 930, 990, 1100, 1200):
     look_at(CD, f, LB_C + Vector((0, 0, -0.1)), limit=(75, 45))
 for f, sm, jw, br, sq in ((JUMP_DOC, 0.0, 0.0, 0.2, 0.0), (850, -0.3, 0.0, -0.9, 0.35), (920, -0.4, 0.08, -1.0, 0.45), (1000, -0.2, 0.05, -0.6, 0.2),
@@ -411,7 +413,7 @@ def point_at(ctrl, s, f, target, reach=0.46):
     d = (Vector(target) - sh).normalized(); Wp = sh + d * reach
     apply_pose(rig, s, "point", f)
     HUM[rig.name].key_hand(s, f, Wp, d, Vector((0, 0, -1)), pole=sh + Vector((0, 0, -0.35)) + d * 0.1)
-for f in (1000, 1030, 1060, 1090, 1120, 1150, 1180):
+for f in range(1000, 1181, 15):
     point_at(CD, "R", f, LB_C + Vector((0.18 * math.sin(f / 30.0), 0, -0.07)))
 hang_hand(CD, "R", 1200, bend=0.35, out=0.03)
 LEVEL = O["Scan_levelline"]
@@ -480,14 +482,14 @@ for f in list(range(G0, JUMP_DREAM, 8)):
 DOOR_C = T(36.0, 0.0, 1.4); COOL_C = Vector((CCX.x - 1.6, CCX.y, 0.95))
 for f, tgt, base in ((G0, COOL_C, (0, 0)), (1440, COOL_C, (0, 0)), (1468, DOOR_C, (-20, -8)), (1520, DOOR_C, (-10, 0)),
                      (1580, COOL_C, (0, 0)), (1650, COOL_C, (8, 0)), (1720, COOL_C, (-8, 0)), (1800, COOL_C, (6, 0)), (1880, COOL_C, (-6, 0)),
-                     (1940, COOL_C + Vector((-0.5, 0, 1.0)), (0, 0)), (1981, COOL_C + Vector((-0.5, 0, 1.4)), (0, -10))):
+                     (1940, COOL_C + Vector((-0.5, 0, 1.0)), (0, 0)), (1965, COOL_C + Vector((-0.5, 0, 1.4)), (0, -10))):
     look_at(CR, f, tgt, limit=(70, 45), base=base)
 for f, sm, jw, br, sq in ((G0, 0.1, 0.0, -0.3, 0.0), (1460, -0.2, 0.05, -0.6, 0.9), (1500, -0.2, 0.0, -0.6, 0.7), (1540, 0.15, 0.0, -0.4, 0.2),
                           (1650, 0.2, 0.0, -0.3, 0.1), (1720, -0.6, 0.0, -1.0, 0.7), (1800, -0.8, 0.06, -1.0, 0.9), (1880, -0.7, 0.0, -1.0, 0.8),
-                          (1940, -0.3, 0.0, -0.4, 0.3), (1970, 0.6, 0.0, 0.3, 0.0), (1981, 0.9, 0.0, 0.5, 0.0)):
+                          (1940, -0.3, 0.0, -0.4, 0.3), (1958, 0.6, 0.0, 0.3, 0.0), (1965, 0.9, 0.0, 0.5, 0.0)):
     key_face(RK, f, smile=sm, jaw=jw, brow=br, squint=sq)
 blinks(RK, [1530, 1610, 1690, 1760, 1850, 1920])
-eyes_closed(RK, 1950, 1981, ramp=8)
+eyes_closed(RK, 1945, 1965, ramp=6)
 RD = O["Gar_rolldoor"]
 for f, z in ((1, 1.25), (1452, 1.25), (1458, 1.32), (1512, 3.6), (END, 3.6)):
     RD.location.z = z; RD.keyframe_insert("location", frame=f)
