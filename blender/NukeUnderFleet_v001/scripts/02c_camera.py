@@ -34,8 +34,8 @@ CAMK = [
     # dome -> a 0.67 s whip out to the crew's boat 1.2 km away: their faces (1 s reaction), round behind them, the column rising over
     # their heads ("LSM" bursts small in the distance), then a crane up into the wide
     (B[4] + 14, lambda: P(-420.0, 420.0, 140.0), lambda: P(0.0, 0.0, 180.0), 28),
-    (B[4] + 40, lambda: P(-632.7, 998.75, 1.7), lambda: head_of(S2R, B[4] + 40), 35),
-    (B[4] + 95, lambda: P(-633.4, 999.2, 1.65), lambda: head_of(S2R, B[4] + 95), 38),
+    (B[4] + 40, lambda: P(-635.65, 1001.0, 1.9), lambda: head_of(S2R, B[4] + 40), 40),
+    (B[4] + 95, lambda: P(-636.26, 1001.21, 1.85), lambda: head_of(S2R, B[4] + 95), 42),
     (B[4] + 125, lambda: P(-634.1, 1003.8, 2.2), lambda: P(0.0, 0.0, 250.0), 30),
     (B[4] + 150, lambda: P(-641.8, 1008.4, 2.6), lambda: P(0.0, 0.0, 230.0), 30),
     (PULV - 40, lambda: P(-641.4, 1006.2, 2.4), lambda: P(0.0, 0.0, 330.0), 28),
