@@ -1,0 +1,72 @@
+{
+ "timing": "client VO C11_VO.mp3 (31.95 s), word timestamps from faster-whisper (scripts/vo_words.json); blocking retimed per beat with scripts/anchors.json",
+ "end_frame": 1940,
+ "beats": [
+  {
+   "beat": "b1_face",
+   "frame": 1,
+   "seconds": 0.0,
+   "first_words": "The bullet struck him in"
+  },
+  {
+   "beat": "b2_bone",
+   "frame": 121,
+   "seconds": 2.0,
+   "first_words": "hit the bone hard enough"
+  },
+  {
+   "beat": "b3_brain",
+   "frame": 288,
+   "seconds": 4.78,
+   "first_words": "then buried itself deep inside"
+  },
+  {
+   "beat": "b4_swelling",
+   "frame": 461,
+   "seconds": 7.66,
+   "first_words": "With his remaining eye swelling"
+  },
+  {
+   "beat": "b5_hold",
+   "frame": 599,
+   "seconds": 9.96,
+   "first_words": "he had to hold it"
+  },
+  {
+   "beat": "b6_hospital",
+   "frame": 835,
+   "seconds": 13.9,
+   "first_words": "When he finally reached a"
+  },
+  {
+   "beat": "b6b_doctors",
+   "frame": 945,
+   "seconds": 15.74,
+   "first_words": "doctors decided not to operate"
+  },
+  {
+   "beat": "b7_survived",
+   "frame": 1206,
+   "seconds": 20.08,
+   "first_words": "But he survived with it"
+  },
+  {
+   "beat": "b8_30years",
+   "frame": 1391,
+   "seconds": 23.16,
+   "first_words": "And over the next thirty"
+  },
+  {
+   "beat": "b8b_pieces",
+   "frame": 1512,
+   "seconds": 25.18,
+   "first_words": "tiny pieces of metal slowly"
+  },
+  {
+   "beat": "b10_forehead",
+   "frame": 1765,
+   "seconds": 29.4,
+   "first_words": "eventually leaving a bullet -shaped"
+  }
+ ]
+}

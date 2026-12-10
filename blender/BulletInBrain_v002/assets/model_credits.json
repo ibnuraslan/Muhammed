@@ -1,0 +1,47 @@
+{
+ "skull": {
+  "uid": "f1eaaef50e5845c796d6834fd1b702e5",
+  "title": "Human Male Skull",
+  "author": "Ruslan Gadzhiev",
+  "author_profile": "https://sketchfab.com/ruslangadzhiev",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/f1eaaef50e5845c796d6834fd1b702e5",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "brain": {
+  "uid": "c9c9d4d671b94345952d012cc2ea7a24",
+  "title": "Human Brain",
+  "author": "AH",
+  "author_profile": "https://sketchfab.com/agher",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/c9c9d4d671b94345952d012cc2ea7a24",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "pine": {
+  "uid": "d45218a3fab349e5b1de040f29e7b6f9",
+  "title": "Pine Tree",
+  "author": "evolveduk",
+  "author_profile": "https://sketchfab.com/evolveduk",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/d45218a3fab349e5b1de040f29e7b6f9",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "pine2": {
+  "uid": "9dfbe65769c840a0ab366c67d8e6762d",
+  "title": "Pine Tree",
+  "author": "Em Marshall",
+  "author_profile": "https://sketchfab.com/emarshall",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/9dfbe65769c840a0ab366c67d8e6762d",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "lantern": {
+  "uid": "3eb64ba0592e45b6b441f29226f91c21",
+  "title": "Oil Lantern",
+  "author": "JanoschR",
+  "author_profile": "https://sketchfab.com/JanoschR",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/3eb64ba0592e45b6b441f29226f91c21",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ }
+}
