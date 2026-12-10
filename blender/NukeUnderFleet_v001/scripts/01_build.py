@@ -898,7 +898,7 @@ def gn_cloud(name, kind, m, count, seed):
     o = bpy.data.objects.new(name, bpy.data.meshes.new(name)); C_FX.objects.link(o)
     md = o.modifiers.new("GN", 'NODES'); md.node_group = g
     return o
-COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 8500, 11)
+COLUMN = gn_cloud("FX_ColumnCloud", 'column', M_SPRAY, 7500, 11)
 CAP = gn_cloud("FX_CapCloud", 'cap', M_CAPMAT, 4000, 21)
 SURGE = gn_cloud("FX_SurgeCloud", 'surge', M_SURGEP, 3000, 31)
 def gn_surge_body():
@@ -932,7 +932,7 @@ def gn_surge_body():
     o.modifiers.new("GN", 'NODES').node_group = g
     return o
 SURGE_BODY = gn_surge_body()
-FALLSPRAY = gn_cloud("FX_FallSpray", 'fall', M_SPRAY, 1100, 51)
+FALLSPRAY = gn_cloud("FX_FallSpray", 'fall', M_SPRAY, 900, 51)
 # translucent mist shells: a soft single-scatter look round the column and the cap (emission + transparency by facing)
 M_SHELL = bpy.data.materials.new("M_MistShell"); M_SHELL.use_nodes = True
 nts_, outs_ = nodes_clear(M_SHELL)

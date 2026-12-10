@@ -373,7 +373,7 @@ ship_keys("BB_A", [(1, 0, 0, 0, 0), (fb, 0, 0, 0, 0), (fb + 30, 3.0, 12, -2, 0),
 for nm in ("CA_A", "BB_B", "DD_B", "CA_B"):
     ob = O[nm]; rad = ob.location.to_2d().length; ship_keys(nm, rock(nm, ARR(rad), END, 7.0))
 fc_ = ARR(650)
-ship_keys("CV_A", rock("CV_A", fc_, RAD - 60, 6.0) + [(RAD - 30, 0.0, 2.0, 0.5, 0), (RAD, -1.5, 5.0, 2.5, 0), (DESTR, -4.0, 8.0, 5.0, 1),
+ship_keys("CV_A", rock("CV_A", fc_, B[6] + 40, 9.0) + [(B[6] + 70, -0.3, 2.5, 0.8, 0), (RAD - 30, -1.2, 5.0, 2.0, 0), (RAD, -2.0, 6.5, 3.0, 0), (DESTR, -4.0, 8.0, 5.0, 1),
                                                        (B[7] + 150, -7.0, 12.0, 8.0, 2), (END, -9.0, 14.0, 9.0, 3)])
 # contamination: the survivors' paint picks up a glowing green stain as the base surge rolls over them
 SURGE_AT = lambda rad: int(B[6] - 30 + (rad / 820.0) * 330)

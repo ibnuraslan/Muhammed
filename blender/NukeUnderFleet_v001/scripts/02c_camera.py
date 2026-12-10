@@ -42,7 +42,7 @@ CAMK = [
     (B[6],     lambda: P(-200.0, 600.0, 36.0), lambda: P(-170.0, 195.0, 8.0),   50),
     # B7: rising above the low base surge as it rolls out over the carrier; wide over the survivors
     (B[6] + 91, lambda: P(-350.0, 700.0, 160.0), lambda: P(-560.0, 330.0, 10.0), 35),
-    (B[6] + 181, lambda: P(-470.0, 560.0, 110.0), lambda: P(-600.0, 330.0, 10.0), 45),
+    (B[6] + 181, lambda: P(-505.0, 540.0, 80.0), lambda: P(-600.0, 330.0, 8.0), 50),
     (B[6] + 291, lambda: P(-420.0, 820.0, 190.0), lambda: P(-560.0, 330.0, 5.0), 32),
     (B[7],     lambda: P(-500.0, 1000.0, 260.0), lambda: P(-300.0, 0.0, 20.0),  26),
     # B8: down to the battered, listing carrier, looking out to sea (the dissipating cloud stays behind the camera)
