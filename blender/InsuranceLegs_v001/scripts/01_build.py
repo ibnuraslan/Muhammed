@@ -239,7 +239,7 @@ M_DOOR = mat("er_door", (0.05, 0.25, 0.85), rough=0.35, coat=0.3)
 M_KICK = mat("er_kick", (0.75, 0.78, 0.8), rough=0.25, metal=1.0)
 M_RAIL = mat("er_rail", (0.9, 0.9, 0.92), rough=0.3)
 M_PORT = mat("er_porthole", (0.6, 0.8, 0.9), rough=0.05)
-M_RED = mat("or_lamp", (0.8, 0.01, 0.01), emit=((1.0, 0.0, 0.0), 0.0))
+M_RED = mat("or_lamp", (0.12, 0.004, 0.004), emit=((1.0, 0.0, 0.0), 0.0))
 M_ORROOM = mat("or_room", (0.1, 0.55, 0.45), rough=0.6)
 M_BAY = mat("bay_wall", (0.85, 0.9, 1.0), emit=((0.85, 0.92, 1.0), 2.5))
 o = box("ER_floor", (3.4, 22, 0.1), (0, -3.5, -0.05), M_ERFLOOR, bevel=0); to_col(o, C_ER)
@@ -311,9 +311,6 @@ for sx in (-1, 1):
     o = cyl("Gurney_barpost%d" % sx, 0.012, 0.1, (0.3 * sx, 1.02, GUR_TOP + 0.01), BAR.data.materials[0]); o.parent = GUR; to_col(o, C_PROP)
     o = box("Gurney_barlink%d" % sx, (0.02, 0.06, 0.02), (0.3 * sx, 1.04, 1.02), BAR.data.materials[0], bevel=0.003); o.parent = GUR; to_col(o, C_PROP)
 BAR.parent = GUR; to_col(BAR, C_PROP)
-bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(0, 0.80, GUR_TOP + 0.025)); PIL_ = bpy.context.active_object; PIL_.name = "Gurney_pillow"
-PIL_.scale = (0.24, 0.15, 0.035); PIL_.data.materials.append(mat("pillow", (0.95, 0.96, 1.0), rough=0.8)); bpy.ops.object.shade_smooth()
-PIL_.parent = GUR; to_col(PIL_, C_PROP)
 
 # ================================================================== snowy road (x=RX)
 M_SNOW = noise_mat("snow", (0.86, 0.92, 1.0), (1.0, 1.0, 1.0), scale=3.0, rough=0.45, bump=0.25)
@@ -425,6 +422,14 @@ for nm, yy in (("Moto_wheelF", 0.74), ("Moto_wheelR", -0.62)):
     bmesh.ops.delete(bm, geom=sel, context='FACES')
     print("WHEEL split", nm, len(sel), "faces")
 bm.to_mesh(MOTO.data); bm.free()
+pl = [MOTO.matrix_world @ v.co for v in MOTO.data.vertices if v.co.y < -0.85 and 0.35 < v.co.z < 0.85 and abs(v.co.x) < 0.14]
+pl_back = [v for v in pl if v.y < min(p.y for p in pl) + 0.03]
+if pl_back:
+    mn = Vector([min(v[i] for v in pl_back) for i in range(3)]); mx = Vector([max(v[i] for v in pl_back) for i in range(3)])
+    PLATE = box("Moto_plate_blank", (mx.x - mn.x + 0.02, 0.006, mx.z - mn.z + 0.02), ((mn.x + mx.x) / 2, mn.y - 0.006, (mn.z + mx.z) / 2),
+                mat("plate_blank", (0.08, 0.09, 0.1), rough=0.5), bevel=0.003)
+    to_col(PLATE, C_PROP); PLATE.parent = MOTO
+    print("PLATE cover", tuple(round(x, 3) for x in mn), tuple(round(x, 3) for x in mx))
 MOTO.location = (RX + 1.6, 0, 0)
 print("MOTO bb", [round(min(v[i] for v in mv), 3) for i in range(3)], [round(max(v[i] for v in mv), 3) for i in range(3)])
 
@@ -478,13 +483,13 @@ for k in range(14):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(random.uniform(27.5, 34.5), random.uniform(-10, 25), 0.0))
     o = bpy.context.active_object; o.name = "Slush%d" % k; o.scale = (random.uniform(0.4, 1.2), random.uniform(0.6, 2.0), 0.05)
     o.data.materials.append(M_SLUSH); bpy.ops.object.shade_smooth(); to_col(o, C_SCAN)
-o = box("Scan_outerwall", (0.3, 60, 9.0), (WX0 + 0.25, 0, 4.5), mat("hosp_ext", (0.85, 0.8, 0.72), rough=0.6), bevel=0)
+o = box("Scan_outerwall", (0.3, 60, 9.0), (WX0 + 0.25, 0, 4.5), mat("hosp_ext", (0.85, 0.45, 0.25), rough=0.6), bevel=0)
 bm = bmesh.new(); bm.from_mesh(o.data); bm.free()
 # cut the window hole through the outer wall: rebuild it as 4 pieces instead
 bpy.data.objects.remove(o)
 for nm, sz, lc in (("S", (0.3, 29.3, 9.0), (WX0 + 0.25, 0.7 - 14.65, 4.5)), ("N", (0.3, 27.7, 9.0), (WX0 + 0.25, 2.3 + 13.85, 4.5)),
                    ("Lo", (0.3, 1.6, 0.95), (WX0 + 0.25, 1.5, 0.475)), ("Hi", (0.3, 1.6, 6.75), (WX0 + 0.25, 1.5, 2.25 + 3.375))):
-    o = box("Hosp_ext" + nm, sz, lc, mat("hosp_ext", (0.85, 0.8, 0.72), rough=0.6), bevel=0); to_col(o, C_SCAN)
+    o = box("Hosp_ext" + nm, sz, lc, mat("hosp_ext", (0.85, 0.45, 0.25), rough=0.6), bevel=0); to_col(o, C_SCAN)
 light("L_street_sun", 'SUN', (30, 0, 20), 0.0, (1.0, 0.93, 0.82), rot=(math.radians(50), 0, math.radians(-70)), coll=C_SCAN)
 # thermometer on a post at (27, 1.0): dial faces -x (toward the window)
 THX, THY, THZ = 26.0, 1.0, 2.05
@@ -559,11 +564,11 @@ for k in range(26):
     to_col(o, C_GAR)
 BENCH = box("Gar_bench", (0.7, 2.4, 0.9), (42.6, -1.4, 0.45), M_WOOD, bevel=0.01); to_col(BENCH, C_GAR)
 CLOCK = imp(os.path.join(GLB, "clock.glb"), "Clock_body", 0.42); to_col(CLOCK, C_GAR)
-CLOCK.rotation_euler = (0, 0, math.radians(90)); CLOCK.location = (42.98, -1.4, 1.85)
+CLOCK.rotation_euler = (0, 0, math.radians(90)); CLOCK.location = (42.98, 0.0, 2.05)
 bpy.context.view_layer.update()
-cf = plane("Clock_face", 0.33, 0.33, (42.93, -1.4, 1.85 + CLOCK.dimensions.z / 2), img_mat("clock_face", os.path.join(TEX, "clock_face.png"), rough=0.5),
+cf = plane("Clock_face", 0.33, 0.33, (42.93, 0.0, 2.05 + CLOCK.dimensions.z / 2), img_mat("clock_face", os.path.join(TEX, "clock_face.png"), rough=0.5),
            rot=(math.radians(90), 0, math.radians(-90))); to_col(cf, C_GAR)
-CLOCK_C = Vector((42.915, -1.4, 1.85 + CLOCK.dimensions.z / 2))
+CLOCK_C = Vector((42.915, 0.0, 2.05 + CLOCK.dimensions.z / 2))
 HANDS = {}
 for nm, L_, w_ in (("hour", 0.09, 0.014), ("min", 0.14, 0.009)):
     pv = bpy.data.objects.new("Clock_%s_pivot" % nm, None); C_GAR.objects.link(pv); pv.location = CLOCK_C + Vector((-0.004 if nm == "min" else 0, 0, 0))
@@ -601,6 +606,7 @@ M_OWALL = mat("office_wall", (0.03, 0.38, 0.42), rough=0.6)
 M_OFLOOR = noise_mat("office_floor", (0.4, 0.2, 0.1), (0.5, 0.27, 0.14), scale=10, rough=0.35, bump=0.08)
 o = box("Off_floor", (8, 8, 0.1), (OX, 0, -0.05), M_OFLOOR, bevel=0); to_col(o, C_OFF)
 o = box("Off_back", (8, 0.15, 3.2), (OX, 2.9, 1.6), M_OWALL, bevel=0); to_col(o, C_OFF)
+o = box("Off_south", (8, 0.15, 3.2), (OX, -3.3, 1.6), M_OWALL, bevel=0); to_col(o, C_OFF)
 for nm, sz, lc in (("a", (0.15, 3.2, 3.2), (OX - 3.3, -2.4, 1.6)), ("b", (0.15, 3.2, 3.2), (OX - 3.3, 2.4, 1.6)),
                    ("c", (0.15, 1.6, 1.0), (OX - 3.3, 0, 0.5)), ("d", (0.15, 1.6, 0.8), (OX - 3.3, 0, 2.8))):
     o = box("Off_west" + nm, sz, lc, M_OWALL, bevel=0); to_col(o, C_OFF)        # window opening y -0.8..0.8, z 1.0..2.4
@@ -631,8 +637,8 @@ FRAUD = plane("Cheque_fraud", 0.16, 0.075, (OX + 0.07, 0.74, DESK_TOP + 0.0062),
 to_col(FRAUD, C_PROP); mw = FRAUD.matrix_world.copy(); FRAUD.parent = CHEQUE; FRAUD.matrix_world = mw
 FRAUD_MAT = FRAUD.data.materials[0]
 STAMP = imp(os.path.join(GLB, "stamp.glb"), "Stamp", 0.12, 2); to_col(STAMP, C_PROP); soften(STAMP)
-STAMP.location = (OX - 0.30, 0.80, DESK_TOP)
-INKPAD = box("Desk_inkpad", (0.12, 0.08, 0.015), (OX - 0.30, 0.96, DESK_TOP + 0.0075), mat("inkpad", (0.75, 0.05, 0.05), rough=0.5), bevel=0.003); to_col(INKPAD, C_OFF)
+STAMP.location = (OX - 0.10, 0.73, DESK_TOP)
+INKPAD = box("Desk_inkpad", (0.12, 0.08, 0.015), (OX - 0.26, 0.90, DESK_TOP + 0.0075), mat("inkpad", (0.75, 0.05, 0.05), rough=0.5), bevel=0.003); to_col(INKPAD, C_OFF)
 # mug with the logo (white mug, dark logo) on the agent's side, logo facing -y (toward Rick and the camera)
 MUG = cyl("Mug", 0.045, 0.1, (OX + 0.45, 0.62, DESK_TOP + 0.05), mat("mug", (0.96, 0.96, 0.97), rough=0.2), verts=48, bevel=0.004); to_col(MUG, C_OFF)
 bpy.ops.mesh.primitive_torus_add(major_radius=0.03, minor_radius=0.008, location=(OX + 0.45 + 0.05, 0.62, DESK_TOP + 0.05), rotation=(math.radians(90), 0, 0))

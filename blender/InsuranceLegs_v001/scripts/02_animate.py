@@ -28,7 +28,7 @@ def T(x, y, z=0.0): return Vector((x - 17.0, y + 70.0, z))     # old town coordi
 B = dict(B1=1, B1b=270, B2=519, B3=819, B4=994, B4b=1215, B5=1444, B5b=1700, B6=1969, B7=2269, B8=2494, END=END)
 # relocation flashes (camera inside a light): (frame of the jump, what)
 # hidden relocations (the camera is elsewhere, no cut): Rick gurney->bike 476, Doc ER->scan 600, Rick bike->garage 830, Rick garage->office 2003
-JUMP_RIDE, JUMP_DOC, JUMP_GAR, JUMP_DREAM = 476, 600, 830, 2003
+JUMP_RIDE, JUMP_DOC, JUMP_GAR, JUMP_DREAM = 476, 600, 830, 1982
 
 # ================================================================== rigs
 CTRL = {}
@@ -114,7 +114,7 @@ for nm, sgn in (("DoorB_L", 1), ("DoorB_R", -1)):
     door_keys(O[nm], sgn, [(1, 0), (296, 0), (308, 70), (318, 95), (432, 95), (446, 45), (458, -12), (470, 7), (482, -3), (494, 0)])
 # the red surgery lamp snaps on at 'amputate'
 LAMPM = bpy.data.materials["or_lamp"]; P_ = LAMPM.node_tree.nodes["Principled BSDF"]
-for f, e in ((1, 0.0), (468, 0.0), (472, 0.9), (END, 0.9)):
+for f, e in ((1, 0.0), (468, 0.0), (472, 0.45), (END, 0.45)):
     P_.inputs["Emission Strength"].default_value = e; P_.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
 L_ = O["L_ORlamp"].data
 for f, e in ((1, 0.0), (468, 0.0), (472, 60.0), (END, 60.0)):
@@ -130,13 +130,23 @@ _low = min(p_[1].z for o_ in [c for c in RK.children if c.type == 'MESH' and (c.
            for p_ in eval_points(o_) if abs(p_[1].x) < 0.25)
 RK_LIE_DZ += (GTOP + 0.012) - _low
 log("rick lie dz", round(RK_LIE_DZ, 3), "low was", round(_low, 3), "gtop", round(GTOP, 3))
+def lie_feet(f, Mb, sgn):
+    for s_ in "LR":
+        a = CR.BN["foot." + s_].head_local
+        CR.key_world("IK_foot." + s_, f, Mb @ Matrix.Translation(a) @ Matrix.Rotation(math.radians(55 * sgn), 4, 'X') @ Matrix.Translation(-a) @ CR.rest("IK_foot." + s_))
+best_sgn = None
+for sg in (1, -1):
+    key_rigid(CR, 1, rick_lie_M(1), feet=True); lie_feet(1, rick_lie_M(1), sg); fs(1)
+    toe = max(Wt(RK, "toe1-1.L").z if "toe1-1.L" in RK.pose.bones else Wt(RK, "foot.L").z, Wt(RK, "foot.L").z)
+    if best_sgn is None or toe < best_sgn[1]: best_sgn = (sg, toe)
+log("lying feet pitch sign", best_sgn)
 for f in list(range(1, 471, 2)) + [470]:
     Mb = rick_lie_M(f)
-    key_rigid(CR, f, Mb, feet=True)
+    key_rigid(CR, f, Mb, feet=True); lie_feet(f, Mb, best_sgn[0])
     br = math.sin(2 * math.pi * f / 70.0)
     key_spine(CR, f, flex=-2 + 2.5 * br, twist=3 * math.sin(f / 23.0))
 # head: rolls in pain, lifts toward his legs at the start
-for f, yaw, pitch in ((1, 15, 24), (40, -25, 14), (90, 20, 20), (140, -15, 12), (200, 25, 16), (260, -10, 22), (330, 15, 12), (400, 0, 14), (470, 0, 14)):
+for f, yaw, pitch in ((1, 15, 14), (40, -25, 8), (90, 20, 12), (140, -15, 6), (200, 25, 10), (260, -10, 12), (330, 15, 6), (400, 0, 8), (470, 0, 8)):
     key_head(CR, f, yaw, pitch)
 for f, sm, jw, brw, sq in ((1, -0.6, 0.25, -1.0, 0.6), (60, -0.8, 0.1, -1.0, 0.8), (130, -0.5, 0.35, -0.8, 0.5), (220, -0.8, 0.05, -1.0, 0.9),
                            (300, -0.6, 0.3, -1.0, 0.6), (400, -0.7, 0.15, -1.0, 0.7)):
@@ -162,6 +172,7 @@ def make_blanket(name, body_objs, x0, x1, y0, y1, ztop_min, hang, M_parent, step
             grid[i, j] = z
     # fill misses (off the body) with the min, then smooth
     zs = [z for z in grid.values() if z is not None]; zmin = ztop_min
+
     for k in grid:
         if grid[k] is None: grid[k] = zmin
     for _ in range(16):
@@ -201,8 +212,14 @@ def make_blanket(name, body_objs, x0, x1, y0, y1, ztop_min, hang, M_parent, step
     if M_parent is not None:
         me.transform(M_parent.matrix_world.inverted()); o.parent = M_parent; o.matrix_parent_inverse = Matrix.Identity(4)
     return o
-legs = [c for c in RK.children if c.type == 'MESH' and (c.name.endswith(".body") or "casualsuit05" in c.name or "shoes03" in c.name)]
-BLK = make_blanket("Blanket", legs, -0.36, 0.36, gy(1) - 1.07, gy(1) + 0.02, GTOP + 0.06, 0.16, GUR)
+legs = [c for c in RK.children if c.type == 'MESH' and (c.name.endswith(".body") or "casualsuit05" in c.name)]
+# his boots are hidden while he lies under the blanket (never seen; they tented it into peaks); back on from the ride
+for c in RK.children:
+    if c.type == 'MESH' and "shoes03" in c.name:
+        vis(c, 1, False); vis(c, JUMP_RIDE, True); c.hide_viewport = True; c.hide_render = True
+bpy.context.view_layer.update()
+RK_MESH0 = [c for c in RK.children if c.type == 'MESH' and (c.name.endswith(".body") or "casualsuit05" in c.name)]
+BLK = make_blanket("Blanket", legs, -0.36, 0.36, gy(1) - 1.07, gy(1) - 0.04, GTOP + 0.06, 0.16, GUR)
 BLK_M = mat("blanket_frost", (0.08, 0.3, 0.8), rough=0.85, sheen=0.3)
 nt = BLK_M.node_tree; p = nt.nodes["Principled BSDF"]
 v_ = nt.nodes.new("ShaderNodeValue"); v_.name = "FrostAmt"
@@ -236,15 +253,19 @@ from mathutils.bvhtree import BVHTree
 def blanket_z(x, y):
     t = world_bvh(BLK); h = t.ray_cast(Vector((x, y, 3.0)), Vector((0, 0, -1)), 6.0)
     return h[0].z if h[0] is not None else GTOP + 0.2
+RKT = [world_bvh(o_) for o_ in RK_MESH0]
+def body_top(x, y):
+    zs_ = [t.ray_cast(Vector((x, y, 3.0)), Vector((0, 0, -1)), 6.0)[0] for t in RKT]
+    zs_ = [h.z for h in zs_ if h is not None]; return max(zs_) if zs_ else GTOP + 0.25
 HAND_LOCAL = {}
-for s, sx in (("L", 1), ("R", -1)):
-    hx, hy = 0.19 * sx, gy(1) - 0.22
-    HAND_LOCAL[s] = (hx, hy - gy(1), blanket_z(hx, hy) - 0.0)
+for s_, sx in (("L", 1), ("R", -1)):
+    hx, hy = 0.07 * sx, gy(1) + 0.16 + 0.06 * (sx > 0)
+    HAND_LOCAL[s_] = (hx, hy - gy(1), body_top(hx, hy))
 for f in list(range(1, 471, 4)) + [470]:
-    for s, sx in (("L", 1), ("R", -1)):
-        lx, ly, lz = HAND_LOCAL[s]; P = Vector((lx, gy(f) + ly, lz))
-        surface_hand(CR, s, f, P, Vector((0, -1, -0.15)), pose="relaxed" if (f // 60) % 2 else "wrap_grip",
-                     pole=P + Vector((0.35 * sx, 0.35, 0.25)), skin=0.012)
+    for s_, sx in (("L", 1), ("R", -1)):
+        lx, ly, lz = HAND_LOCAL[s_]; P = Vector((lx, gy(f) + ly, lz))
+        surface_hand(CR, s_, f, P, Vector((-sx, 0.3, 0)), pose="relaxed" if (f // 60) % 2 else "wrap_grip",
+                     pole=P + Vector((0.45 * sx, -0.1, 0.1)), skin=0.012)
 # Dr. Hale pushes the head bar (wrap grips, palms down), jogging behind
 fs(1)
 BAR = O["Gurney_pushbar"]
@@ -291,7 +312,7 @@ def key_val(sock, keys):
         sock.default_value = v; sock.keyframe_insert("default_value", frame=f)
 
 RK_MESH = [c for c in RK.children if c.type == 'MESH' and (c.name.endswith(".body") or "casualsuit05" in c.name)]
-AG_MESH = [c for c in AG.children if c.type == 'MESH' and (c.name.endswith(".body") or "elegantsuit" in c.name)]
+AG_MESH = [c for c in AG.children if c.type == 'MESH' and c.name.endswith(".body")]      # body only: the skirt hangs below the seat line
 
 # ================================================================== B2: the ride (476..830): night, snow, the bike rides +y toward town
 RIDE0, RIDE1 = JUMP_RIDE, JUMP_GAR
@@ -378,7 +399,7 @@ P1 = T(20.55, 2.38); DYAW1 = -45.0
 LB_C = T(19.6, 2.80, 1.62)
 idle_stand(HD, CD, JUMP_DOC, 1215, P1, DYAW1, flex=2.0, step=10, seed=1.0)
 for f in range(JUMP_DOC, 1216, 10):
-    for s in "LR": hang_hand(CD, s, f, swing=0.0, bend=0.15)
+    for s in "LR": hang_hand(CD, s, f, swing=0.0, bend=0.35, out=0.03)
 for f in (JUMP_DOC, 870, 930, 990, 1100, 1200):
     look_at(CD, f, LB_C + Vector((0, 0, -0.1)), limit=(75, 45))
 for f, sm, jw, br, sq in ((JUMP_DOC, 0.0, 0.0, 0.2, 0.0), (850, -0.3, 0.0, -0.9, 0.35), (920, -0.4, 0.08, -1.0, 0.45), (1000, -0.2, 0.05, -0.6, 0.2),
@@ -392,7 +413,7 @@ def point_at(ctrl, s, f, target, reach=0.46):
     HUM[rig.name].key_hand(s, f, Wp, d, Vector((0, 0, -1)), pole=sh + Vector((0, 0, -0.35)) + d * 0.1)
 for f in (1000, 1030, 1060, 1090, 1120, 1150, 1180):
     point_at(CD, "R", f, LB_C + Vector((0.18 * math.sin(f / 30.0), 0, -0.07)))
-hang_hand(CD, "R", 1200, bend=0.15)
+hang_hand(CD, "R", 1200, bend=0.35, out=0.03)
 LEVEL = O["Scan_levelline"]
 for f, z in ((1, 2.02), (1000, 2.02), (1045, 1.53), (1055, 1.565), (1063, 1.55), (END, 1.55)):
     LEVEL.location.z = z; LEVEL.keyframe_insert("location", frame=f)
@@ -406,18 +427,18 @@ HD.walk(wpath, wyaw, 1215, 1290, stride=0.55, lift=0.07, bob=0.012, crouch=0.02,
 walk_arms(CD, wpath, 1215, 1290, stride=0.55, amp=0.08)
 idle_stand(HD, CD, 1292, 1444, P2, DYAW2, flex=2.0, step=10, seed=2.0)
 for f in range(1292, 1445, 12):
-    for s in "LR": hang_hand(CD, s, f, bend=0.15)
+    for s in "LR": hang_hand(CD, s, f, bend=0.35, out=0.03)
 TH = T(26.0, 1.0, 2.05)
 for f in list(range(1215, 1291, 2)) + [1292]:
     look_at(CD, f, TH, limit=(75, 40), blend=smoothstep((f - 1215) / 40.0))
-for f, dy in ((1320, 0), (1335, 12), (1350, -12), (1365, 10), (1380, -8), (1395, 0), (1444, 0)):
+for f, dy in ((1294, 0), (1302, 12), (1312, -12), (1322, 10), (1332, -8), (1342, 0), (1444, 0)):
     look_at(CD, f, TH, limit=(75, 40), base=(dy, 0))
 for f, sm, br in ((1300, -0.3, -0.5), (1340, -0.5, -0.9), (1444, -0.4, -0.8)):
     key_face(DR, f, smile=sm, jaw=0.0, brow=br, squint=0.3)
 blinks(DR, [1250, 1330, 1410])
 NEED = O["Thermo_needle_rot"]; NEED.rotation_mode = 'XYZ'
 for f, a_ in ((1, 300), (1300, 300), (1345, 212), (1356, 226), (1366, 217), (1378, 223), (1395, 220), (END, 220)):
-    NEED.rotation_euler = (0, 0, math.radians(-a_)); NEED.keyframe_insert("rotation_euler", frame=f)
+    NEED.rotation_euler = (0, 0, math.radians(a_ - 180)); NEED.keyframe_insert("rotation_euler", frame=f)
 light("L_scan_rim", 'AREA', T(21.5, 2.7, 2.6), 160, (0.7, 0.85, 1.0), size=1.0, rot=(math.radians(-50), 0, math.radians(200)))
 
 # ================================================================== B5: the garage (Rick on the stool from JUMP_GAR; seen from 1450)
@@ -441,12 +462,13 @@ for f in list(range(G0, JUMP_DREAM, 4)):
     sh = 0.0 if f < 1700 else min(1.0, (f - 1700) / 120.0)
     seat_root(HR, CR, f, (SEAT_XY.x + 0.02, SEAT_XY.y, gz + 0.002 * sh * math.sin(f * 2.3)), GY)
     garage_feet(f, tremble=0.004 * sh * math.sin(f * 1.7))
-    flex = 18 if f < 1520 else 14 + 10 * sh
+    flex = 12 if f < 1520 else 10 + 5 * sh
     key_spine(CR, f, flex=flex + sh * 1.2 * math.sin(f * 2.1), twist=sh * 1.5 * math.sin(f * 1.3), side=sh * rnd.uniform(-1, 1))
 def thigh_hand(f, s, grip=0.0):
     fs(f); k = Wh(RK, "lowerleg01." + s); h = Wh(RK, "upperleg01." + s)
-    P = h.lerp(k, 0.72) + Vector((0, 0, 0.075))
     fd = (k - h); fd.z = 0; fd.normalize()
+    side_ = Vector((-fd.y, fd.x, 0)) * (1 if s == "L" else -1)
+    P = k - fd * 0.04 + side_ * 0.015 + Vector((0, 0, 0.065))
     apply_pose(RK, s, "relaxed", f)
     if grip > 0: apply_pose(RK, s, "wrap_grip", f, amount=grip)
     place_hand(RK, s, f, P, Vector((0, 0, -1)), fd, skin=0.012)
@@ -455,17 +477,17 @@ def thigh_hand(f, s, grip=0.0):
 for f in list(range(G0, JUMP_DREAM, 8)):
     g_ = 0.0 if f < 1700 else min(0.55, (f - 1700) / 150.0)
     for s in "LR": thigh_hand(f, s, g_)
-DOOR_C = T(36.0, 0.0, 1.4); COOL_C = Vector((CCX.x, CCX.y, 0.3))
+DOOR_C = T(36.0, 0.0, 1.4); COOL_C = Vector((CCX.x - 1.6, CCX.y, 0.95))
 for f, tgt, base in ((G0, COOL_C, (0, 0)), (1440, COOL_C, (0, 0)), (1468, DOOR_C, (-20, -8)), (1520, DOOR_C, (-10, 0)),
-                     (1580, COOL_C, (0, 0)), (1650, COOL_C, (8, 0)), (1720, COOL_C, (-8, 5)), (1800, COOL_C, (6, 8)), (1880, COOL_C, (-6, 10)),
-                     (1940, COOL_C + Vector((-1.2, 0, 1.3)), (0, 0)), (2000, COOL_C + Vector((-1, 0, 1.6)), (0, -10))):
+                     (1580, COOL_C, (0, 0)), (1650, COOL_C, (8, 0)), (1720, COOL_C, (-8, 0)), (1800, COOL_C, (6, 0)), (1880, COOL_C, (-6, 0)),
+                     (1940, COOL_C + Vector((-0.5, 0, 1.0)), (0, 0)), (1981, COOL_C + Vector((-0.5, 0, 1.4)), (0, -10))):
     look_at(CR, f, tgt, limit=(70, 45), base=base)
 for f, sm, jw, br, sq in ((G0, 0.1, 0.0, -0.3, 0.0), (1460, -0.2, 0.05, -0.6, 0.9), (1500, -0.2, 0.0, -0.6, 0.7), (1540, 0.15, 0.0, -0.4, 0.2),
                           (1650, 0.2, 0.0, -0.3, 0.1), (1720, -0.6, 0.0, -1.0, 0.7), (1800, -0.8, 0.06, -1.0, 0.9), (1880, -0.7, 0.0, -1.0, 0.8),
-                          (1940, -0.3, 0.0, -0.4, 0.3), (1975, 0.6, 0.0, 0.3, 0.0), (2000, 0.9, 0.0, 0.5, 0.0)):
+                          (1940, -0.3, 0.0, -0.4, 0.3), (1970, 0.6, 0.0, 0.3, 0.0), (1981, 0.9, 0.0, 0.5, 0.0)):
     key_face(RK, f, smile=sm, jaw=jw, brow=br, squint=sq)
 blinks(RK, [1530, 1610, 1690, 1760, 1850, 1920])
-eyes_closed(RK, 1950, 2010, ramp=8)
+eyes_closed(RK, 1950, 1981, ramp=8)
 RD = O["Gar_rolldoor"]
 for f, z in ((1, 1.25), (1452, 1.25), (1458, 1.32), (1512, 3.6), (END, 3.6)):
     RD.location.z = z; RD.keyframe_insert("location", frame=f)
@@ -550,7 +572,7 @@ for f in list(range(JUMP_DREAM, END + 1, 6)) + [END]:
         key_spine(CR, f, flex=-6 + 3 * math.sin(f / 9.0), twist=6 * math.sin(f / 23.0))
     else:
         sl = smoothstep((f - 2700) / 90.0)
-        key_spine(CR, f, flex=6 + 6 * sl + 1.0 * math.sin(f / 40.0), twist=2 * math.sin(f / 31.0))
+        key_spine(CR, f, flex=6 + 3 * sl + 1.0 * math.sin(f / 40.0), twist=2 * math.sin(f / 31.0))
 # dream: arms up, laughing (no contact); from DREAM1 the arms come down to the lap blanket
 for f in range(JUMP_DREAM, DREAM1 + 1, 6):
     for s, sx in (("L", -1), ("R", 1)):
@@ -563,7 +585,7 @@ for f in range(JUMP_DREAM, DREAM1 + 1, 6):
                     pole=sh + Vector((0.5 * sx, -0.1, -0.3)))
 for f, pitch in ((JUMP_DREAM, 0), (2060, -22), (2120, -15), (2180, -25), (2240, -18), (DREAM1, -10)):
     key_head(CR, f, 10 * math.sin(f / 20.0), pitch)
-for f, sm, jw in ((JUMP_DREAM, 0.9, 0.05), (2060, 1.0, 0.35), (2120, 1.0, 0.25), (2180, 1.0, 0.4), (2250, 1.0, 0.3)):
+for f, sm, jw in ((JUMP_DREAM, 0.9, 0.05), (2060, 1.0, 0.18), (2120, 1.0, 0.12), (2180, 1.0, 0.2), (2250, 1.0, 0.15)):
     key_face(RK, f, smile=sm, jaw=jw, brow=0.8, squint=0.3)
 blinks(RK, [2100, 2200])
 # the lap blanket: built on the seated pose (thighs to the knees), rides the wheelchair
@@ -585,29 +607,30 @@ def lap_hand(f, s):
 for f in list(range(DREAM1 + 24, END + 1, 12)) + [END]:
     for s in "LR": lap_hand(f, s)
 # the agent: seated behind the desk the whole film
-AGC = Vector((OX, OY + 1.12, 0))
+AGC = Vector((OX, OY + 1.04, 0))
 CHAIR_TOP = O["Off_chair_seat"].location.z + 0.04
 def agent_set(f, z, lean_=0.0):
     seat_root(HA, CA, f, (AGC.x, AGC.y, z), 0.0)
     pts = {s: Vector((AGC.x + (0.12 if s == "L" else -0.12), AGC.y - 0.42, CA.BN["foot." + s].head_local.z * 0.55)) for s in "LR"}
     plant_feet(CA, f, pts, 0.0, pole_fwd=0.9)
     key_spine(CA, f, flex=8 + lean_, twist=0.0)
-az = snap_z(1, agent_set, AG_MESH, AGC.to_2d(), CHAIR_TOP, CHAIR_TOP + 0.1)
+az = CHAIR_TOP + 0.13      # hip joint above the seat (Rick's snapped stool offset is 0.145; the agent is smaller)
+agent_set(1, az)
 log("agent root z", round(az, 3))
 def lean_at(f):
     return 14 * smoothstep((f - 2325) / 20.0) * (1 - smoothstep((f - 2395) / 25.0)) + \
-           16 * smoothstep((f - 2500) / 18.0) * (1 - smoothstep((f - 2585) / 25.0)) + \
+           12 * smoothstep((f - 2500) / 18.0) * (1 - smoothstep((f - 2585) / 25.0)) + \
            14 * smoothstep((f - 2615) / 15.0) * (1 - smoothstep((f - 2695) / 25.0))
 for f in [1] + list(range(JUMP_DREAM - 30, END + 1, 4)) + [END]:
     agent_set(f, az, lean_at(f))
 CHEQUE.rotation_mode = 'XYZ'
-CQ0 = Vector(CHEQUE.location); CQ1 = Vector((OX + 0.02, OY + 0.50, CQ0.z)); CQ2 = Vector((OX + 0.16, OY + 0.86, CQ0.z))
+CQ0 = Vector(CHEQUE.location); CQ1 = Vector((OX + 0.02, OY + 0.60, CQ0.z)); CQ2 = Vector((OX + 0.16, OY + 0.86, CQ0.z))
 for f, p_ in ((1, CQ0), (2340, CQ0), (2385, CQ1), (2625, CQ1), (2685, CQ2), (END, CQ2)):
     CHEQUE.location = p_; CHEQUE.keyframe_insert("location", frame=f)
 ST0 = Vector(STAMP.location); STS = Vector((CQ1.x - 0.01, CQ1.y, DTOP + 0.0055))
 STAMP.rotation_mode = 'XYZ'
-for f, p_ in ((1, ST0), (2508, ST0), (2520, ST0 + Vector((0, 0, 0.06))), (2534, STS + Vector((0.02, 0.06, 0.24))), (2537, STS + Vector((0.02, 0.06, 0.25))),
-              (2545, STS), (2556, STS), (2572, STS + Vector((0, 0.05, 0.15))), (2596, ST0 + Vector((0, 0, 0.02))), (2604, ST0), (END, ST0)):
+for f, p_ in ((1, ST0), (2508, ST0), (2520, ST0 + Vector((0, -0.03, 0.05))), (2534, STS + Vector((0.05, -0.08, 0.09))), (2537, STS + Vector((0.05, -0.08, 0.1))),
+              (2545, STS), (2556, STS), (2572, STS + Vector((0.03, -0.05, 0.08))), (2596, ST0 + Vector((0, 0, 0.02))), (2604, ST0), (END, ST0)):
     STAMP.location = p_; STAMP.keyframe_insert("location", frame=f)
 for fc in iter_fcurves(STAMP.animation_data.action):
     for kp in fc.keyframe_points:
@@ -631,6 +654,7 @@ def desk_hand(f, s, P, fd=(0, -1, 0), pose="relaxed"):
     surface_hand(CA, s, f, Vector(P), Vector(fd), pose=pose, pole=Vector(P) + Vector((0.45 * (1 if s == "L" else -1), 0.45, -0.1)), skin=0.012)
 def cheque_palm(f):
     fs(f); return CHEQUE.matrix_world.translation + Vector((0.01, 0.0, 0.0))
+STAMP_HELD = []
 REST_L = Vector((OX + 0.22, OY + 0.86, DTOP)); REST_R = Vector((OX - 0.22, OY + 0.86, DTOP))
 for f in [1] + list(range(JUMP_DREAM - 30, END + 1, 2)) + [END]:
     if 2334 <= f <= 2392 or 2618 <= f <= 2690:
@@ -643,15 +667,44 @@ for f in [1] + list(range(JUMP_DREAM - 30, END + 1, 2)) + [END]:
         desk_hand(f, "L", P)
     elif f % 8 == 0 or f in (1, END):
         desk_hand(f, "L", REST_L + Vector((0.01 * math.sin(f / 50.0), 0, 0)))
-    if 2496 <= f <= 2612:
-        fs(f); C = STAMP.matrix_world @ Vector((0, 0, 0.085))
-        u = smoothstep((f - 2496) / 12.0) if f < 2508 else (1 - smoothstep((f - 2604) / 8.0) if f > 2604 else 1.0)
-        if u >= 0.999:
-            pose_grip(AG, "R", f, C, (0, 0, 1), (1.0, -0.5, 0.0), pole=C + Vector((-0.45, 0.35, -0.2)))
-        else:
-            desk_hand(f, "R", REST_R.lerp(C + Vector((0, 0.06, -0.02)), u))
+    if f in (2496, 2614):
+        desk_hand(f, "R", REST_R)
+    elif 2497 <= f <= 2613:
+        pass                                        # the stamp grip is keyed below
     elif f % 8 == 0 or f in (1, END):
         desk_hand(f, "R", REST_R + Vector((0.01 * math.sin(f / 47.0), 0, 0)))
+# ---- the stamp: one natural hammer-fist orientation (neutral wrist); the hand only translates (pick up, raise, slam,
+# lift, put back); the stamp is attached to the fist by the relation measured at the slam frame, so it stays upright,
+# stays in the hand, and lands exactly on the cheque
+SLAM = 2545
+STAMP_PATH = {}
+for f in range(2496, 2616):
+    fs(f); STAMP_PATH[f] = Vector(STAMP.matrix_world.translation)
+STS_W = STAMP_PATH[SLAM]
+d_ = Vector((0.45, -0.89, 0.0)).normalized(); n_ = Vector((0.89, 0.45, 0.0)).normalized()
+C_ = STS_W + Vector((0, 0, 0.085))
+apply_pose(AG, "R", "power_fist", SLAM)
+HA.key_hand("R", SLAM, C_ - d_ * 0.07 - n_ * 0.03, d_, n_, pole=C_ + Vector((-0.5, 0.35, -0.25)))
+fs(SLAM); M_SLAM = CA.PB["IK_hand.R"].matrix.copy()
+for f in range(2508, 2605, 2):
+    CA.key_world("IK_hand.R", f, Matrix.Translation(STAMP_PATH[f] - STS_W) @ M_SLAM)
+    key_pole(CA, "R", f, STAMP_PATH[f] + Vector((0, 0, 0.085)) + Vector((-0.5, 0.35, -0.25)))
+for f in (2508, 2604): apply_pose(AG, "R", "power_fist", f)
+apply_pose(AG, "R", "relaxed", 2496); apply_pose(AG, "R", "relaxed", 2614)
+fs(SLAM); R_ST = W(AG, "wrist.R").inverted() @ Matrix.Translation(STS_W)
+log("stamp grip: wrist to handle at the slam (m)", round((W(AG, 'wrist.R').translation - C_).length, 3), "target was", round((d_ * 0.07 + n_ * 0.03).length, 3))
+GAPS = []
+STAMP.rotation_mode = 'QUATERNION'
+for f in range(2508, 2605):
+    fs(f); M = W(AG, "wrist.R") @ R_ST
+    loc_, q_, _ = M.decompose()
+    STAMP.location = loc_; STAMP.rotation_quaternion = q_
+    STAMP.keyframe_insert("location", frame=f); STAMP.keyframe_insert("rotation_quaternion", frame=f)
+    GAPS.append((f, round((loc_ - STAMP_PATH[f]).length * 1000, 1)))
+STAMP.rotation_quaternion = (1, 0, 0, 0); STAMP.location = ST0
+for f in (1, 2507, 2605, END):
+    STAMP.keyframe_insert("rotation_quaternion", frame=f); STAMP.keyframe_insert("location", frame=f)
+log("stamp deviation from plan (mm), worst", max(GAPS, key=lambda g: g[1]), "slam", [g for g in GAPS if g[0] == SLAM])
 RK_FACE = WO + Vector((0, 0, 1.2))
 for f, tgt in ((1, RK_FACE), (2320, RK_FACE), (2340, CQ1), (2400, RK_FACE), (2500, STAMP.location), (2530, CQ1), (2560, RK_FACE), (2610, CQ1), (2700, RK_FACE), (END, RK_FACE)):
     look_at(CA, f, Vector(tgt), limit=(60, 40))
@@ -660,14 +713,14 @@ for f, sm, br in ((1, 0.6, 0.4), (2250, 0.7, 0.4), (2300, 0.1, 0.0), (2400, 0.1,
 blinks(AG, [2080, 2190, 2350, 2450, 2580, 2660, 2760])
 EYE_AG = AGC + Vector((0, 0, 1.25))
 for f, tgt, base in ((DREAM1, EYE_AG, (0, 0)), (2340, CQ1, (0, 0)), (2420, CQ1, (0, 0)), (2470, EYE_AG, (0, 0)), (2530, STS + Vector((0, 0, 0.2)), (0, 0)),
-                     (2560, CQ1, (0, 0)), (2650, CQ2, (0, 0)), (2700, CQ1, (0, 5)), (2760, CQ1, (8, 0)), (2790, CQ1, (-8, 0)), (2820, CQ1, (6, 0)), (END, CQ1, (0, 0))):
+                     (2560, CQ1, (0, 0)), (2650, CQ2, (0, 0)), (2700, EYE_AG, (0, 0)), (2760, Vector((OX, OY + 0.3, 1.0)), (8, 0)), (2790, Vector((OX, OY + 0.3, 1.0)), (-8, 0)), (2820, Vector((OX, OY + 0.3, 1.0)), (6, 0)), (END, Vector((OX, OY + 0.3, 1.0)), (0, 0))):
     look_at(CR, f, Vector(tgt), limit=(60, 45), base=base)
 for f, sm, jw, br, sq in ((DREAM1 + 10, 0.8, 0.1, 0.5, 0.1), (2350, 0.9, 0.1, 0.7, 0.0), (2420, 0.6, 0.0, 0.3, 0.0), (2460, -0.4, 0.1, -0.5, 0.0),
                           (2494, -0.6, 0.0, -0.8, 0.1), (2545, -0.4, 0.25, 0.9, 0.0), (2570, -0.7, 0.05, -0.6, 0.2), (2700, -0.8, 0.0, -0.9, 0.3),
                           (2780, -0.7, 0.1, -0.8, 0.4), (END, -0.8, 0.0, -0.9, 0.4)):
     key_face(RK, f, smile=sm, jaw=jw, brow=br, squint=sq)
 blinks(RK, [2330, 2430, 2546, 2620, 2690])
-eyes_closed(RK, 2770, 2840, ramp=10)
+eyes_closed(RK, 2800, 2848, ramp=10)
 # dream light -> office light; the gold drapes sink as reality returns
 GOLD = (1.0, 0.68, 0.3); NEUT = (1.0, 0.96, 0.9)
 for nm in ("L_off_key", "L_off_fill", "L_off_top"):
@@ -704,6 +757,7 @@ for k in range(200):
     z0 = 3.6; o.rotation_mode = 'XYZ'
     spin = (rnd.uniform(-6, 6), rnd.uniform(-6, 6), rnd.uniform(-3, 3))
     o.location = (x1, y1, z0); o.keyframe_insert("location", frame=1)     # waits above the ceiling, rains down through it
+    vis(o, 1, True)
     last = None
     for i in range(6):
         u = i / 5.0; f = f0 + int(dur * u)
