@@ -89,7 +89,7 @@ for s_ in "LR":
 # crate appears while the camera is down in the soil cutaway
 for o in [CRATE] + list(CRATE.children) + [LOGO, CF]:
     if o.type == 'MESH': key_vis(o, 1, False); key_vis(o, fb("B7", 0.5), True)
-CRATE.location = Vector((1.3, -1.45, 0.0))
+CRATE.location = Vector((1.08, -1.32, 0.0))
 _d = (CAMEND - CRATE.location).to_2d().normalized(); CRATE.rotation_euler = (0, 0, math.atan2(_d.x, -_d.y))
 
 # ================================================================== camera path (location + target + lens + fstop, PCHIP-smooth, keyed per frame)
@@ -117,14 +117,14 @@ def ck(f, loc, tgt, lens=35, fs=8.0): CAMK.append((int(f), Vector(loc), Vector(t
 FACE1 = Vector((MAN_POS.x, MAN_POS.y + 0.1, 1.6))
 ck(1, GP + GN * 0.10 + GT * 0.10 + GS * 0.03, GP - GS * 0.03 + GN * 0.01, 32, 11)
 ck(F(1.3), GP + GN * 0.085 + GT * 0.06 + GS * 0.02, NOTCHC - GS * 0.012, 38, 11)
-ck(F(2.6), GP + GN * 0.075 + GT * 0.03 + GS * 0.02, NOTCHC, 42, 12)
-ck(F(4.2), GP + GN * 0.066 + GT * 0.01 + GS * 0.035, NOTCHC, 44, 12)
+ck(F(2.6), GP + GN * 0.07 - GT * 0.035 + GS * 0.03, NOTCHC, 42, 12)
+ck(F(4.2), GP + GN * 0.055 + GT * 0.03 + GS * 0.06, NOTCHC, 40, 12)
 # B2: rise to his right side: the fingers seat the bud chip, his face above, looking down at it
-ck(fb("B2", 0.0), GP + GN * 0.09 - GT * 0.08 + GS * 0.04, NOTCHC, 40, 11)
-ck(fb("B2", 0.5), Vector((0.22, -0.42, 1.34)), NOTCHC.lerp(FACE1, 0.3), 26, 8)
-ck(fb("B2", 0.95), Vector((0.30, -0.47, 1.40)), NOTCHC.lerp(FACE1, 0.42), 24, 8)
+ck(fb("B2", 0.0), GP + GN * 0.10 + GT * 0.05 - GS * 0.02, NOTCHC, 40, 11)
+ck(fb("B2", 0.5), GP + GT * 0.17 + GN * 0.07 - GS * 0.04, NOTCHC + GS * 0.01, 34, 9)
+ck(fb("B2", 0.95), GP + GT * 0.16 + GN * 0.06 - GS * 0.02, NOTCHC, 36, 11)
 # B3: dive at the bud -> section face (camera on the cut side), slow orbit
-ck(fb("B3", 0.25), GP + GN * 0.11 - GT * 0.08 + GS * 0.07, NOTCHC, 38, 11)
+ck(fb("B3", 0.25), GP + GN * 0.10 + GT * 0.11 + GS * 0.06, NOTCHC, 38, 11)
 ck(fb("B3", 0.5), GP + GS * 0.12 + GN * 0.03 - GT * 0.03, G_(0.0, 0.0, GR * 0.6), 38, 14)
 ck(fb("B3", 0.95), GP + GS * 0.11 + GN * 0.02 + GT * 0.045, G_(0.0, 0.0, GR * 0.6), 38, 14)
 # B4: ride the shoot upward, then pull back to the whole tree
@@ -133,35 +133,62 @@ ck(fb("B4", 0.15), bud_base + GS * 0.12 + GN * 0.05 + Vector((0, 0, 0.03)), bud_
 ck(fb("B4", 0.45), bud_base + GS * 0.22 + GN * 0.12 + Vector((0, 0, 0.25)), bud_base + Vector((0, 0, 0.25)), 32, 8)
 ck(fb("B4", 0.75), bud_base + GS * 0.45 + GN * 0.35 + Vector((0, 0, 0.5)), bud_base + Vector((0, 0, 0.4)), 30, 8)
 ck(fb("B4", 1.0), Vector((-1.0, -2.9, 1.55)), Vector((-0.1, 0.0, 1.35)), 30, 8)
-# B5: arc to the man at S3 (3/4 front mid-shot) and over his shoulder
+# B5: swing round his left side (never through him) to a 3/4 front on his face, then rise away to the canopy
 FACE5 = Vector((POS5.x, POS5.y, 1.6)) + fw5 * 0.08
-mid5 = FACE5.lerp(P3, 0.5)
-ck(fb("B5", 0.45), FACE5 + fw5 * 0.85 + lf5 * 0.45 + Vector((0, 0, -0.2)), FACE5.lerp(P3, 0.38), 30, 8)
-ck(fb("B5", 0.95), FACE5 - fw5 * 0.5 - lf5 * 0.5 + Vector((0, 0, 0.35)), P3 + Vector((0, 0, 0.35)), 30, 8)
-# B6: orbit close past each graft as it bursts (one per fruit word), speed-ramped between them
-b6 = [GRAFTS[i] for i in range(1, 7)]
-for i, (ob, fol, kind) in enumerate(b6):
-    base = ob.matrix_world.translation.copy(); c = base + Vector((0, 0, 0.28)); out = Vector((c.x, c.y, 0)).normalized()
-    f = fb("B6", 0.14 + 0.15 * i)
-    ck(f, c + out * 1.1 + Vector((0, 0, 0.15)), c, 32, 8)
+ck(fb("B5", 0.15), FACE5 - lf5 * 1.2 - fw5 * 0.1 + Vector((0, 0, -0.05)), FACE5.lerp(P3, 0.3), 32, 8)
+ck(fb("B5", 0.55), FACE5 + fw5 * 0.75 - lf5 * 0.75 + Vector((0, 0, -0.15)), FACE5.lerp(P3, 0.35), 32, 8)
+ck(fb("B5", 0.95), FACE5 - lf5 * 1.3 + fw5 * 0.6 + Vector((0, 0, 0.5)), FACE5.lerp(P3, 0.5) + Vector((0, 0, 0.3)), 30, 8)
+def az_of(v): return math.degrees(math.atan2(v.y, v.x))
+def arc_keys(f0, a0, f1, a1, r, z0, z1, tgt0, tgt1, lens, fs, step=22.0):
+    n = max(1, int(abs(a1 - a0) / step))
+    for k in range(1, n):
+        u = k / n; a = math.radians(a0 + (a1 - a0) * u)
+        ck(int(f0 + (f1 - f0) * u), Vector((math.cos(a) * r, math.sin(a) * r, z0 + (z1 - z0) * u)), tgt0.lerp(tgt1, u), lens, fs)
+# B6: orbit outside the canopy (r 1.9 m) stopping on each graft as it bursts (one per fruit word); arc keys keep it outside
+prev = None
+for i, (ob, fol, kind) in enumerate([GRAFTS[i] for i in range(1, 6)]):
+    base = ob.matrix_world.translation.copy(); c = base + Vector((0, 0, 0.3)); a = az_of(c)
+    if prev is not None:
+        while a < prev[1]: a += 360
+    f = fb("B6", 0.12 + 0.17 * i); z = c.z + 0.3
+    if prev is not None: arc_keys(prev[0], prev[1], f, a, 1.9, prev[2], z, prev[3], c, 45, 8)
+    ck(f, Vector((math.cos(math.radians(a)) * 1.9, math.sin(math.radians(a)) * 1.9, z)), c, 45, 8)
+    prev = (f, a, z, c)
 # B7: dive down the trunk, into the soil cutaway, follow the pulses back up
 ck(fb("B7", 0.15), Vector((0.25, -1.3, 1.2)), Vector((0.0, 0.0, 0.8)), 32, 8)
 ck(fb("B7", 0.38), Vector((0.1, -1.1, 0.15)), Vector((0.0, -0.09, -0.15)), 26, 8)
 ck(fb("B7", 0.62), Vector((0.05, -0.85, -0.35)), Vector((0.0, -0.09, -0.35)), 24, 8)
 ck(fb("B7", 0.82), Vector((0.1, -0.95, 0.2)), Vector((0.0, -0.05, 0.6)), 24, 8)
 ck(fb("B7", 1.0), Vector((0.2, -1.5, 1.0)), Vector((0.0, 0.0, 1.5)), 26, 8)
-# B8: through the canopy past fruit clusters, then down to his face
-order = [k for k in ("cherry", "peach", "apricot", "yplum", "nectarine", "almond") if k in CL][:4]
-for i, k in enumerate(order):
-    c = CL[k]; out = Vector((c.x, c.y, 0)).normalized()
-    ck(fb("B8", 0.1 + 0.15 * i), c + out * 0.45 + Vector((0, 0, -0.05)), c, 45, 11)
+# B8: from outside the canopy, push to 4 fruit clusters in turn (arc between them), then down to his face
+cl = sorted([(az_of(CL[k]), k) for k in ("cherry", "peach", "apricot", "yplum", "nectarine", "almond", "gplum") if k in CL])
+a_face = az_of(FACE8)
+pick = [k for a, k in cl if a < a_face + 360][:7]
+# go round from the B7 end (front, az ~ -82) increasing; take 4 clusters in increasing azimuth after -82
+seq = []
+for a, k in cl:
+    aa = a
+    while aa < -82: aa += 360
+    seq.append((aa, k))
+seq = sorted(seq)[:4]
+prev = (fb("B7", 1.0), az_of(Vector((0.2, -1.5, 0))), 1.0, Vector((0.0, 0.0, 1.5)))
+for i, (aa, k) in enumerate(seq):
+    c = CL[k]; out = Vector((math.cos(math.radians(aa)), math.sin(math.radians(aa)), 0))
+    f = fb("B8", 0.08 + 0.15 * i); rc = Vector((c.x, c.y, 0)).length
+    arc_keys(prev[0], prev[1], f - 18, aa, 1.9, prev[2], c.z + 0.1, prev[3], c, 40, 9)
+    ck(f - 18, out * 1.9 + Vector((0, 0, c.z + 0.1)), c, 40, 9)
+    ck(f + 12, out * (rc + 0.5) + Vector((0, 0, c.z + 0.02)), c, 45, 11)
+    prev = (f + 14, aa, c.z + 0.1, c)
+af = a_face
+while af < prev[1]: af += 360
+arc_keys(prev[0], prev[1], fb("B8", 0.8), af, 1.9, prev[2], 1.3, prev[3], FACE8, 36, 8)
 ck(fb("B8", 0.85), FACE8 + fw8 * 0.6 + lf8 * 0.2 + Vector((0, 0, -0.32)), FACE8 + Vector((0, 0, 0.05)), 32, 6)
 # B9: pull back + 360 orbit of the tree at sunset, end low near the crate
 ck(fb("B9", 0.05), FACE8 + fw8 * 0.9 + lf8 * 0.4 + Vector((0, 0, -0.1)), FACE8.lerp(TREE_C, 0.4), 32, 8)
 for i, ang in enumerate((-60, 30, 120, 210, 300)):
     a = math.radians(ang); ck(fb("B9", 0.2 + 0.13 * i), Vector((math.cos(a) * 3.6, math.sin(a) * 3.6, 2.3 - 0.2 * i)), TREE_C, 28, 8)
-ck(fb("B9", 0.92), CAMEND + Vector((0.08, -0.1, 0.05)), Vector((0.95, -0.95, 0.8)), 22, 8)
-ck(END, CAMEND, Vector((0.93, -0.93, 0.82)), 22, 8)
+ck(fb("B9", 0.92), CAMEND + Vector((0.08, -0.1, 0.05)), Vector((0.9, -1.0, 0.62)), 24, 8)
+ck(END, CAMEND, Vector((0.9, -1.0, 0.64)), 24, 8)
 CAMK.sort(key=lambda k: k[0])
 xs = [k[0] for k in CAMK]
 def vpchip(keys):
@@ -184,6 +211,7 @@ RIM = link(bpy.data.objects.new("Rim", rim_d), COLL["Env"])
 fill_d = bpy.data.lights.new("Fill", 'AREA'); fill_d.energy = 25; fill_d.size = 1.0; fill_d.color = (0.55, 0.7, 1.0)
 FILL = link(bpy.data.objects.new("Fill", fill_d), COLL["Env"])
 for ob in (RIM, FILL):
+    ob.visible_camera = False; ob.visible_glossy = False
     c = ob.constraints.new('TRACK_TO'); c.target = TGT; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
 for f in range(1, END + 1, 10):
     cl, tg = fl(f), ft(f); d = (tg - cl); dist = max(0.08, d.length); dn = d.normalized()

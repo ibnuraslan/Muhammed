@@ -73,6 +73,12 @@ for f, Mk in KN_KEYS:
     key_obj_matrix(KNIFE, f, Mk)
     pb = RIG.pose.bones["IK_hand.R"]; R.key_world("IK_hand.R", f, Mk @ OFF_R)
 
+POLE_R = Vector((MAN_POS.x + 0.6, MAN_POS.y + 0.05, 0.55))
+pbp = RIG.pose.bones["Pole_elbow.R"]
+pbp.location = RIG.data.bones["Pole_elbow.R"].matrix_local.to_3x3().inverted() @ (POLE_R - RIG.data.bones["Pole_elbow.R"].head_local)
+pbp.keyframe_insert("location", frame=1); pbp.keyframe_insert("location", frame=F(3.4))
+sc.frame_set(1)
+print("FOREARM clearance", min(_dist_to(S1, RIG.pose.bones[b].head.lerp(RIG.pose.bones[b].tail, u)) for b in ("lowerarm01.R", "lowerarm02.R") for u in (0, 0.5, 1)))
 # chip: rides on the blade, springs off the lip and tumbles to the ground
 CH0 = CHIP.matrix_world.copy()
 key_obj_matrix(CHIP, 1, CH0); key_obj_matrix(CHIP, S_END - 10, CH0)
@@ -98,19 +104,40 @@ BC_SEAT = [(fb("B2", 0.45), Matrix.Translation(GN * 0.03 - GT * 0.015) @ BC_HOME
 sc.frame_set(BC_SEAT[-1][0]); KEY_SEATED = BC_SEAT[-1][0]
 key_obj_matrix(BUDCHIP, KEY_SEATED, BC_HOME)
 stub_mid = (STUB.matrix_world @ (sum((v.co for v in STUB.data.vertices), Vector()) / 8))
-GRIP_L = grip_object(RIG, "L", KEY_SEATED, STUB, stub_mid + sd * 0.003, -(GN * 0.6 + GS * -0.3 - GT * 0.4).normalized())
-print("GRIP_L", GRIP_L)
+def pinch_at(frame, C, fdir, pnorm):
+    fdir = fdir.normalized(); place_hand(RIG, "L", frame, C - fdir * 0.075, pnorm, fdir); apply_pose(RIG, "L", "pinch", frame)
+    pb = RIG.pose.bones["IK_hand.L"]; rest3 = RIG.data.bones["IK_hand.L"].matrix_local.to_3x3().inverted()
+    for _ in range(5):
+        sc.frame_set(frame)
+        pp = (RIG.pose.bones["finger1-3.L"].tail + RIG.pose.bones["finger2-3.L"].tail) / 2
+        d = C - pp; pb.location = pb.location + rest3 @ d; pb.keyframe_insert("location", frame=frame, group=pb.name)
+    sc.frame_set(frame); pp = (RIG.pose.bones["finger1-3.L"].tail + RIG.pose.bones["finger2-3.L"].tail) / 2
+    return (C - pp).length
+best = None
+nth = sd.cross(GS).normalized()
+for fd in (Vector((0.3, 0.5, -1)), Vector((0.5, 0.3, -1)), Vector((0.2, 0.7, -0.8)), Vector((0.6, 0.6, -0.6)), Vector((0.0, 0.8, -0.6)), Vector((0.4, 0.9, -0.2)), Vector((-0.2, 0.6, -0.8))):
+    for pn in (nth, -nth, Vector((0, 0, -1)), Vector((0, 1, 0)), Vector((1, 0, 0)), Vector((-1, 0, 0))):
+        e = pinch_at(KEY_SEATED, stub_mid + sd * 0.003, fd, pn)
+        sc.frame_set(KEY_SEATED); wr = RIG.pose.bones["wrist.L"].head; ik = RIG.pose.bones["IK_hand.L"].head
+        clear = min(_dist_to(S1, RIG.pose.bones[b].head.lerp(RIG.pose.bones[b].tail, u)) for b in
+                    ["finger%d-%d.L" % (k, j) for k in (2, 3, 4, 5) for j in (1, 2, 3)] + ["wrist.L", "lowerarm02.L"] for u in (0.0, 0.5, 1.0))
+        err = e + (wr - ik).length + max(0.0, 0.012 - clear) * 10
+        if best is None or err < best[0]: best = (err, fd, pn)
+GRIP_L = pinch_at(KEY_SEATED, stub_mid + sd * 0.003, best[1], best[2])
+print("GRIP_L pinch error m", round(GRIP_L, 4), best)
+sc.frame_set(KEY_SEATED); print("GRIP_L clearance", min(_dist_to(S1, RIG.pose.bones["finger%d-%d.L" % (k, j)].tail) for k in (2, 3, 4, 5) for j in (1, 2, 3)))
 sc.frame_set(KEY_SEATED); HL0 = RIG.pose.bones["IK_hand.L"].matrix.copy(); OFF_L = BC_HOME.inverted() @ HL0
 LHIP = Vector((MAN_POS.x - 0.24, MAN_POS.y + 0.12, 0.95))
 H_HIP = Matrix.Translation(LHIP - HL0.translation) @ HL0
-H_RISE = Matrix.Translation(GN * 0.16 - GT * 0.10 - Vector((0, 0, 0.10))) @ HL0
+H_RISE = Matrix.Translation(GN * 0.08 + Vector((0, 0, 0.12))) @ HL0
 BC_PATH = [(1, H_HIP @ OFF_L.inverted()), (fb("B1", 0.75), H_HIP @ OFF_L.inverted()), (fb("B2", 0.05), H_RISE @ OFF_L.inverted())] + BC_SEAT
 for f, Mw in BC_PATH: key_obj_matrix(BUDCHIP, f, Mw)
 for f in list(range(1, KEY_SEATED + 1, 3)) + [KEY_SEATED]:
     sc.frame_set(f); R.key_world("IK_hand.L", f, BUDCHIP.matrix_world @ OFF_L)
 R.key_world("IK_hand.L", fb("B3", 0.12), BC_HOME @ OFF_L)
-fr = fb("B3", 0.16); apply_pose(RIG, "L", "relaxed", fr)
-R.key_world("IK_hand.L", fb("B3", 0.3), Matrix.Translation(GN * 0.12 - Vector((0, 0, 0.12))) @ BC_HOME @ OFF_L)
+R.key_world("IK_hand.L", fb("B3", 0.17), Matrix.Translation(sd * 0.06 + GN * 0.02) @ BC_HOME @ OFF_L)
+apply_pose(RIG, "L", "pinch", fb("B3", 0.17)); apply_pose(RIG, "L", "relaxed", fb("B3", 0.26))
+R.key_world("IK_hand.L", fb("B3", 0.3), Matrix.Translation(sd * 0.10 + GN * 0.16 - GT * 0.16 + Vector((0, 0, 0.04))) @ BC_HOME @ OFF_L)
 R.key_world("IK_hand.L", fb("B3", 0.5), H_HIP)
 
 # ================================================================== B3 longitudinal section (cutaway) on the graft
@@ -137,13 +164,13 @@ for k in range(9):
     p0 = gmat(u, 0.0012, GR - notch_depth(u) + 0.0008); p1 = gmat(u + 0.002 * math.sin(k), 0.0012, GR * 0.83)
     mid = p0.lerp(p1, 0.5) + GT * 0.002 * math.cos(k * 1.7)
     pts = bez(p0, p0.lerp(mid, 0.6), mid.lerp(p1, 0.4), p1, 8)
-    V, Fc = tube(pts, [0.00035] * 8, sides=6)
+    V, Fc = tube(pts, [0.0007] * 8, sides=6)
     gb.add((V, Fc), Matrix.Identity(4), tuple(p0), 0.05 * k, 99.0)
 # a long thread along the cambium line itself (the two cambiums "lock")
 for sgn in (-1, 1):
     pts = [gmat(-0.026 + 0.052 * i / 11, 0.0012, GR * 0.83 + 0.0002) for i in range(12)]
     if sgn > 0: pts.reverse()
-    V, Fc = tube(pts, [0.0004] * 12, sides=6); gb.add((V, Fc), Matrix.Identity(4), tuple(pts[0]), 0.5, 99.0)
+    V, Fc = tube(pts, [0.0007] * 12, sides=6); gb.add((V, Fc), Matrix.Identity(4), tuple(pts[0]), 0.5, 99.0)
 THREADS = gb.build([M["glow"]], COLL["Section"])
 add_grow(THREADS, [(1, 0.0), (fb("B3", 0.45), 0.0), (fb("B3", 0.9), 1.25), (fb("B4", 0.08), 1.25), (fb("B4", 0.1), 0.0)], ramp=0.35)
 key_vis(THREADS, 1, False); key_vis(THREADS, fb("B3", 0.44), True); key_vis(THREADS, fb("B4", 0.11), False)
@@ -151,7 +178,7 @@ key_vis(THREADS, 1, False); key_vis(THREADS, fb("B3", 0.44), True); key_vis(THRE
 # ================================================================== grafted branches
 GRAFTS = []
 LEAF_OF = {"peach": "peach", "apricot": "peach", "nectarine": "peach", "cherry": "cherry", "almond": "almond", "plum": "plum", "yplum": "plum", "gplum": "plum"}
-BLOSSOM_COL = {"peach": [(0.95, 0.25, 0.45), (0.9, 0.35, 0.55)], "apricot": [(1.0, 0.75, 0.8), (0.98, 0.85, 0.85)], "nectarine": [(0.9, 0.2, 0.5)],
+BLOSSOM_COL = {"peach": [(0.95, 0.12, 0.40), (0.9, 0.2, 0.5)], "apricot": [(1.0, 0.55, 0.45), (1.0, 0.65, 0.55)], "nectarine": [(0.75, 0.05, 0.45)],
                "cherry": [(1.0, 1.0, 1.0), (0.98, 0.95, 0.96)], "almond": [(1.0, 0.85, 0.9), (1.0, 0.92, 0.94)], "plum": [(1.0, 1.0, 1.0)],
                "yplum": [(1.0, 1.0, 0.98)], "gplum": [(0.98, 1.0, 0.98)]}
 FRUIT_COLS = {"peach": [(0.95, 0.35, 0.08), (0.85, 0.15, 0.06)], "apricot": [(1.0, 0.5, 0.05), (0.95, 0.42, 0.04)], "nectarine": [(0.75, 0.06, 0.05), (0.9, 0.25, 0.05)],
@@ -175,7 +202,7 @@ def make_graft(name, host, base, out_dir, kind, length, f0, f1, fruit_f0, fruit_
     ob.parent = host; ob.matrix_parent_inverse = host.matrix_world.inverted()
     cols = FRUIT_COLS[kind]
     fol = foliage(name, paths, LEAF_OF[kind], base, ob, leaf_birth=(0.15, 0.85), per_node=2, leaf_step=0.03,
-                  blossom={"every": 1, "cols": BLOSSOM_COL[kind], "birth": (0.25, 0.75), "life": 0.45, "n": 3, "scale": 1.9},
+                  blossom={"every": 1, "cols": BLOSSOM_COL[kind], "birth": (0.25, 0.75), "life": 0.5, "n": 4, "scale": 2.4},
                   fruit={"every": 2, "kinds": [(kind, c) for c in cols], "birth": (0.0, 0.6), "scale": 1.15}, coll=COLL["Grafts"])
     # growth: the shoot scales out of the bud, leaves and blossoms follow along its length, blossoms fall, fruit later
     ob.scale = (0.02, 0.02, 0.02); ob.keyframe_insert("scale", frame=1); ob.keyframe_insert("scale", frame=f0)
@@ -192,7 +219,7 @@ def make_graft(name, host, base, out_dir, kind, length, f0, f1, fruit_f0, fruit_
 G0 = make_graft("G0_peach", S1, bud_base, (budaxis * 0.3 + Vector((0, 0, 1))), "peach", 0.62, fb("B4", 0.08), fb("B4", 0.9),
                 fb("B8", 0.05), fb("B8", 0.55), n_twigs=2, r0=0.006)
 # bud shrinks into the new shoot
-BUD.scale = (1, 1, 1); BUD.keyframe_insert("scale", frame=fb("B4", 0.05)); BUD.scale = (0.4, 0.4, 0.4); BUD.keyframe_insert("scale", frame=fb("B4", 0.3))
+
 
 def host_point(nm, t, side=1.0):
     pts, radii, lats = SCAF_PTS[nm]; i = int(t * (len(pts) - 1)); p = pts[i]; tg = (pts[i + 1] - pts[i]).normalized()
@@ -200,8 +227,8 @@ def host_point(nm, t, side=1.0):
     return p + sd_ * radii[i] * 0.8, sd_
 B6_WORDS = ["He", "added", "buds", "and", "branches", "from", "cherries", "almonds", "peaches", "plums", "and", "other", "related", "fruits"]
 def word_f(i): a, b = B["B6"]; return int(round(a + (b - a) * i / len(B6_WORDS)))
-GRAFT_SPEC = [("S3", 0.30, 1, "apricot", 2), ("S2", 0.45, -1, "cherry", 6), ("S5", 0.45, 1, "almond", 7), ("S4", 0.5, -1, "peach", 8),
-              ("S6", 0.40, 1, "yplum", 9), ("S2", 0.70, 1, "nectarine", 11), ("S3", 0.62, -1, "gplum", 11.5), ("S5", 0.72, -1, "cherry", 12),
+GRAFT_SPEC = [("S5", 0.45, 1, "apricot", 2), ("S2", 0.45, -1, "cherry", 6), ("S6", 0.40, 1, "almond", 7), ("S3", 0.30, 1, "peach", 8),
+              ("S4", 0.5, -1, "yplum", 9), ("S2", 0.70, 1, "nectarine", 11), ("S3", 0.62, -1, "gplum", 11.5), ("S5", 0.72, -1, "cherry", 12),
               ("S6", 0.68, -1, "apricot", 12.5), ("S4", 0.75, 1, "almond", 13), ("S1", 0.78, 1, "plum", 13.3), ("S3", 0.85, 1, "nectarine", 13.6)]
 for gi_, (nm, t, side, kind, wi) in enumerate(GRAFT_SPEC):
     bp, od = host_point(nm, t, side)
@@ -252,7 +279,7 @@ for ob in (SOIL, LAWN, MULCH):
     if ob is MULCH:
         sm = ob.modifiers.new("Solid", 'SOLIDIFY'); sm.thickness = 0.01
     md = ob.modifiers.new("SoilCut", 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = SOILCUT; md.solver = 'EXACT'
-SC_OUT = Vector((-3.0, 0, 0)); SC_IN = Vector((0, 0, 0))
+SC_OUT = Vector((0, 0, -1.6)); SC_IN = Vector((0, 0, 0))
 for f, v in ((1, SC_OUT), (fb("B7", 0.18), SC_OUT), (fb("B7", 0.4), SC_IN), (fb("B8", 0.12), SC_IN), (fb("B8", 0.3), SC_OUT)):
     SOILCUT.location = v; SOILCUT.keyframe_insert("location", frame=f)
 # grass: delete blades inside the cutter (object-space box test)
@@ -267,7 +294,8 @@ def rng_test(sock, lo, hi):
     b = N_.new("ShaderNodeMath"); b.operation = 'LESS_THAN'; b.inputs[1].default_value = hi; L_.new(sock, b.inputs[0])
     m = N_.new("ShaderNodeMath"); m.operation = 'MULTIPLY'; L_.new(a.outputs[0], m.inputs[0]); L_.new(b.outputs[0], m.inputs[1]); return m.outputs[0]
 mx_ = N_.new("ShaderNodeMath"); mx_.operation = 'MULTIPLY'; L_.new(rng_test(sep.outputs[0], -1.15, 1.15), mx_.inputs[0]); L_.new(rng_test(sep.outputs[1], -1.25, -0.09), mx_.inputs[1])
-dg_ = N_.new("GeometryNodeDeleteGeometry"); dg_.domain = 'INSTANCE'; L_.new(last, dg_.inputs["Geometry"]); L_.new(mx_.outputs[0], dg_.inputs["Selection"])
+mz_ = N_.new("ShaderNodeMath"); mz_.operation = 'MULTIPLY'; L_.new(mx_.outputs[0], mz_.inputs[0]); L_.new(rng_test(sep.outputs[2], -0.6, 0.6), mz_.inputs[1])
+dg_ = N_.new("GeometryNodeDeleteGeometry"); dg_.domain = 'INSTANCE'; L_.new(last, dg_.inputs["Geometry"]); L_.new(mz_.outputs[0], dg_.inputs["Selection"])
 L_.new(dg_.outputs[0], go.inputs[0])
 # roots: a fan lying in the cut plane (y ~ -0.09), half embedded in the soil face; hidden behind the face elsewhere
 rb_V, rb_F = [], []
@@ -346,16 +374,16 @@ LL.new(lt.outputs["Color"], lb.inputs["Base Color"]); setin(lb, "Roughness", 0.6
 mxs = LN.new("ShaderNodeMixShader"); trn = LN.new("ShaderNodeBsdfTransparent")
 LL.new(lt.outputs["Alpha"], mxs.inputs[0]); LL.new(trn.outputs[0], mxs.inputs[1]); LL.new(lb.outputs[0], mxs.inputs[2])
 LL.new(mxs.outputs[0], LN["Material Output"].inputs["Surface"])
-V = [Vector((-lw / 2, -D_ / 2 - 0.0015, 0.135 - lh / 2)), Vector((lw / 2, -D_ / 2 - 0.0015, 0.135 - lh / 2)), Vector((lw / 2, -D_ / 2 - 0.0015, 0.135 + lh / 2)), Vector((-lw / 2, -D_ / 2 - 0.0015, 0.135 + lh / 2))]
+V = [Vector((-lw / 2, -D_ / 2 - 0.0015, 0.17 - lh / 2)), Vector((lw / 2, -D_ / 2 - 0.0015, 0.17 - lh / 2)), Vector((lw / 2, -D_ / 2 - 0.0015, 0.17 + lh / 2)), Vector((-lw / 2, -D_ / 2 - 0.0015, 0.17 + lh / 2))]
 LOGO = new_mesh_obj("Logo", V, [(0, 1, 2, 3)], COLL["Props"], smooth=False); LOGO.data.materials.append(lm)
 uvl = LOGO.data.uv_layers.new(name="UVMap")
 for i, (u, v) in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): uvl.data[i].uv = (u, v)
 LOGO.parent = CRATE
 # crate filled with mixed fruit
 fbt = Batch("CrateFruit"); kinds = list(FRUIT_COLS.keys())
-for i in range(34):
+for i in range(26):
     kind = kinds[i % len(kinds)]; c = FRUIT_COLS[kind][i % len(FRUIT_COLS[kind])]
-    p = Vector((rng.uniform(-0.18, 0.18), rng.uniform(-0.11, 0.11), 0.2 + rng.uniform(0, 0.06)))
+    p = Vector((-0.17 + 0.34 * ((i * 7) % 34) / 33, rng.uniform(-0.1, 0.1), 0.17 + 0.03 * (i % 3)))
     Mf = Matrix.Translation(p + Vector((0, 0, 0.04))) @ Matrix.Rotation(rng.uniform(0, 6.28), 4, 'Z') @ Matrix.Rotation(rng.uniform(1.2, 1.9), 4, 'X')
     fbt.add(FRUIT_T[kind], Mf, tuple(p), 0.0, 99.0, c, FRUIT_MAT[kind])
 CF = fbt.build([M["fruit_fuzzy"], M["fruit_gloss"], M["fruit_bloom"]], COLL["Props"]); CF.parent = CRATE

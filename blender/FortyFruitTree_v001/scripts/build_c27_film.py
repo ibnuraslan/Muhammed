@@ -21,9 +21,9 @@ S1.data.materials[0] = M["bark_s1"]
 M["freshcut"] = simple_mat("FreshCut", (0.62, 0.78, 0.38), rough=0.08, sss=0.3, sss_r=(0.3, 0.5, 0.1), coat=1.0)   # wet, glistening
 M["phloem"] = simple_mat("Phloem", (0.35, 0.62, 0.12), rough=0.3, coat=0.5)
 M["cambium"] = simple_mat("Cambium", (0.3, 0.9, 0.15), rough=0.3, emit=(0.4, 1.0, 0.2), emit_s=1.2)
-M["wood"] = simple_mat("Sapwood", (0.62, 0.48, 0.22), rough=0.45)
+M["wood"] = simple_mat("Sapwood", (0.42, 0.24, 0.06), rough=0.6)
 M["barkcap"] = simple_mat("BarkCap", (0.35, 0.16, 0.08), rough=0.5)
-M["glow"] = simple_mat("GlowThread", (0.5, 1.0, 0.3), rough=0.3, emit=(0.45, 1.0, 0.25), emit_s=12.0)
+M["glow"] = simple_mat("GlowThread", (0.2, 1.0, 0.1), rough=0.3, emit=(0.2, 1.0, 0.05), emit_s=25.0)
 
 # --- inner layers (closed tubes) along S1 around the graft, for the notch and the B3 longitudinal section
 seg = list(range(GI - 2, GI + 4))
