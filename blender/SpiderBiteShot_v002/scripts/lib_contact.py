@@ -254,5 +254,28 @@ def repair(rig, s, f0, f1, surfs, U=(0, 0, 1), step=2, floor=0.0003, margin=0.00
                 for j in (1, 2, 3):
                     b = rig.pose.bones["finger%d-%d.%s" % (k, j, s)]; b.keyframe_insert("rotation_quaternion", frame=f, group=b.name)
         log("REPAIR", tag, rig.name, s, "pass", p, "keys", [(f, round(m * 1000, 1)) for m, f in bad])
+    if low and low[0] < floor:
+        # single-frame lifts kept chasing neighbouring dips: raise every IK key of this hand in the range uniformly
+        dz = floor + margin - low[0]; uniform_lift(rig, s, f0, f1, U * dz)
+        log("REPAIR", tag, rig.name, s, "uniform lift %.2f mm over f%d-%d" % (dz * 1000, f0, f1))
+        _subsurf_on(body, True); low = None
+        for f in range(f0, f1 + 1, step):
+            sc.frame_set(f); r = measure(rig, s, surfs, U, keep_subsurf=True)
+            v = [x for x in [r["palm"]] + [r["f"][k] for k in range(1, 6)] if x is not None]
+            if v and (low is None or min(v) < low[0]): low = (min(v), f)
+        _subsurf_on(body, False)
     log("REPAIR", tag, rig.name, s, "lowest %.2f mm at f%d" % (low[0] * 1000, low[1]) if low else "no contact")
     return low
+
+def uniform_lift(rig, s, f0, f1, dv):
+    """move the IK target of this hand by the world vector dv at every one of its keys in f0..f1"""
+    pb = rig.pose.bones["IK_hand." + s]
+    fcs = [fc for fc in iter_fcurves(rig.animation_data.action) if fc.data_path == 'pose.bones["IK_hand.%s"].location' % s]
+    frames = sorted({round(k.co.x) for fc in fcs for k in fc.keyframe_points if f0 <= k.co.x <= f1})
+    new = {}
+    for f in frames:
+        bpy.context.scene.frame_set(f)
+        M = rig.matrix_world @ pb.matrix; new[f] = rig.matrix_world.inverted() @ (Matrix.Translation(dv) @ M)
+    for f in frames:
+        bpy.context.scene.frame_set(f); pb.matrix = new[f]; bpy.context.view_layer.update()
+        pb.keyframe_insert("location", frame=f, group=pb.name)

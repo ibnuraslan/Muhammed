@@ -322,6 +322,9 @@ def job_ladder():
     # from the floor and the first steps the cap is out of reach: the free arm hangs inside the rails until he reaches up
     for f in (919, 965, 1017):
         hang_hand(WRc, "L", f, swing=0.10, out=-0.04, lift=0.05)
+    if not PRE:   # he brings the hand down onto the cap from above (it went through the cap's edge on the way up)
+        copy_hand_keys(WR, "L", 1069, (1050,))
+        settle(WR, "L", 1050, CS_LAD_TOP, log=log, tag="wrangler-cap-approach", orient=False, it=0, x0=(60.0, 0.0, 0.0))
 job_ladder(); POST.append(job_ladder)
 # right hand: the brush (spider on the ferrule) near his chest while climbing, then out over the actor's hand
 HOLD_L = lambda f: brush_at(Vector((-0.30, ry(f) - 0.42, rz(f) + 1.28)), Vector((-0.45, -0.6, 0.65)))
@@ -504,7 +507,8 @@ for H, ctrl, rig, P_, Y_, F_, ph in ((HD, DIc, DI, DP, DY, DF, 0.0), (HS, ASc, A
     job_armrest(); POST.append(job_armrest)
     for i, f0_ in enumerate(CLAP):
         f = f0_ + (0 if rig is DI else 9)
-        fs(f); chest = (Wh(rig, "upperarm01.L") + Wh(rig, "upperarm01.R")) / 2 + Vector((0, 0.32, -0.20))
+        # v002: 20 cm out, 4 cm under the shoulders (v001's 32 cm out / 20 cm under put their hands inside the monitor cart)
+        fs(f); chest = (Wh(rig, "upperarm01.L") + Wh(rig, "upperarm01.R")) / 2 + Vector((0, 0.20, -0.04))
         dd_ = Vector((0, 0.55, 0.85)).normalized()
         for s_ in "LR":
             sh = Wh(rig, "upperarm01." + s_); out = Vector((1 if sh.x > P_.x else -1, 0, 0))
