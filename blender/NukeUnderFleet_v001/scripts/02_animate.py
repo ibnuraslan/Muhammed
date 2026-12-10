@@ -39,6 +39,7 @@ PULV = WF("pulverized")
 RAD = WF("radiation")
 DESTR = WF("destroyed")
 ERASE = WF("erased")
+FE = WF("was", wi("closest")) + 2      # the "60" fragment is gone on "bomb was"; "practically erased" plays on the crew's faces
 WORDS = [BEAT_W[i + 1] - BEAT_W[i] for i in range(len(BEAT_W) - 1)] + [len(VOW) - BEAT_W[-1]]; WPS = None
 log("EVENTS det", DET, "lsm", LSMW, "pulv", PULV, "rad", RAD, "destr", DESTR, "erase", ERASE)
 
@@ -241,6 +242,29 @@ for r in SAILORS:
     key_face(r, B[4] + 100, brow=0.85, jaw=0.35)
     key_face(r, B[5], brow=0.6, jaw=0.2)
 
+SHADE0, SHADE1 = B[6] + 205, B[6] + 285          # around the surge reaching the carrier
+for i_, r in enumerate(SAILORS):
+    H = HUM[r.name]; sx, sy, yw = SEATS[r.name]
+    seat = Vector((sx, sy, 0.0)); fw = Vector((math.cos(R_(yw - 90)), math.sin(R_(yw - 90)), 0))
+    sideL = Vector((-fw.y, fw.x, 0)); sideR = -sideL
+    rest_hp = seat + fw * 0.30 + sideR * 0.13 * 1.25 + Vector((0, 0, 0.52))
+    rest_pole = seat + sideR * 0.13 * 3.0 - fw * 0.4 + Vector((0, 0, 0.7))
+    sc.frame_set(SHADE0 + 10); pb = r.pose.bones["head"]; hc = (pb.head + pb.tail) / 2
+    W = hc + fw * 0.17 + Vector((0, 0, 0.09)) + sideR * 0.09
+    d_ = (sideL + fw * 0.35).normalized(); n_ = Vector((0, 0, -1.0))
+    pole = hc + sideR * 0.55 - Vector((0, 0, 0.30)) + fw * 0.10
+    o_ = (i_ - 1) * 4
+    for f, up_ in ((SHADE0 - 15 + o_, False), (SHADE0 + 5 + o_, True), (SHADE1 + o_, True), (SHADE1 + 30 + o_, False)):
+        if up_: H.key_hand("R", f, W, d_, n_, pole=pole)
+        else: H.key_hand("R", f, rest_hp, fw, Vector((0, 0, -1.0)), pole=rest_pole)
+    key_face(r, SHADE0 - 10, brow=0.6, jaw=0.2)
+    key_face(r, SHADE0 + 8, brow=-0.5, jaw=0.15, squint=0.7)
+    key_face(r, SHADE1, brow=-0.4, jaw=0.15, squint=0.6)
+    key_face(r, SHADE1 + 40, brow=0.5, jaw=0.2)
+    key_face(r, END - 110, brow=0.6, jaw=0.2)
+    key_face(r, END - 70, brow=0.95, jaw=0.4)
+    key_face(r, END, brow=0.85, jaw=0.35)
+
 # ================================================================== B4: detonation (flash, slick, dome)
 M_W = bpy.data.materials["M_Water"]
 node_val(M_W, "FLASH", [(1, 0.0), (DET - 1, 0.0), (DET + 2, 30.0), (DET + 14, 6.0), (DET + 60, 0.0)])
@@ -423,11 +447,11 @@ so = FRAG.modifiers.new("t", 'SOLIDIFY'); so.thickness = 0.06
 cu = bpy.data.curves.new("FragNum", 'FONT'); cu.body = "60"; cu.size = 3.0; cu.extrude = 0.02; cu.align_x = 'CENTER'
 FN = bpy.data.objects.new("LSM_FragmentNum", cu); bpy.data.collections["FX"].objects.link(FN); cu.materials.append(bpy.data.materials["M_HullNumber"])
 FN.parent = FRAG; FN.location = (0.6, -1.0, 0.35)
-for f, z_, rx in ((1, 0.15, 0.0), (B[8] + 40, 0.15, 3.0), (ERASE - 40, 0.05, 8.0), (ERASE, -1.6, 25.0), (ERASE + 40, -5.0, 40.0)):
+for f, z_, rx in ((1, 0.15, 0.0), (B[8] + 40, 0.15, 3.0), (FE - 35, 0.05, 8.0), (FE, -1.6, 25.0), (FE + 40, -5.0, 40.0)):
     FRAG.location = (24.0, -14.0, z_ + 1.2); FRAG.rotation_euler = (R_(62 + rx), R_(0), R_(-120))     # tilted up, its painted 60 toward the camera
     FRAG.keyframe_insert("location", frame=f); FRAG.keyframe_insert("rotation_euler", frame=f)
-vis(FRAG, 1, False); vis(FRAG, B[7] + 100, True); vis(FRAG, ERASE + 40, False)
-vis(FN, 1, False); vis(FN, B[7] + 100, True); vis(FN, ERASE + 40, False)
+vis(FRAG, 1, False); vis(FRAG, B[7] + 100, True); vis(FRAG, FE + 40, False)
+vis(FN, 1, False); vis(FN, B[7] + 100, True); vis(FN, FE + 40, False)
 
 # ================================================================== THE CAMERA (one camera, one continuous move)
 exec(open(HERE + "/02c_camera.py").read())

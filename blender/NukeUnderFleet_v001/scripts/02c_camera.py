@@ -47,7 +47,9 @@ CAMK = [
     (B[6] + 45, lambda: P(-780.0, 180.0, 150.0), lambda: P(-560.0, 330.0, 8.0), 40),
     (B[6] + 91, lambda: P(-560.0, 760.0, 150.0), lambda: P(-560.0, 330.0, 10.0), 35),
     (B[6] + 181, lambda: P(-580.0, 640.0, 95.0), lambda: P(-590.0, 330.0, 8.0), 50),
-    (B[6] + 291, lambda: P(-560.0, 1180.0, 260.0), lambda: P(-560.0, 330.0, 5.0), 32),
+    (B[6] + 203, lambda: P(-627.4, 1008.1, 8.0), lambda: P(-415.0, 444.0, 40.0), 26),
+    (B[6] + 217, lambda: P(-641.2, 1006.5, 2.4), lambda: P(-495.0, 418.0, 70.0), 20),
+    (B[6] + 280, lambda: P(-640.6, 1005.6, 2.3), lambda: P(-495.0, 418.0, 80.0), 22),
     (B[7],     lambda: P(-640.0, 1380.0, 330.0), lambda: P(-300.0, 0.0, 20.0),  26),
     # B8: down to the battered, listing carrier, looking out to sea (the dissipating cloud stays behind the camera)
     (B[7] + 96, lambda: P(-450.0, 520.0, 120.0), lambda: P(-560.0, 330.0, 5.0), 32),
@@ -56,8 +58,9 @@ CAMK = [
     (B[8] + 45, lambda: P(-330.0, 150.0, 62.0), lambda: P(-560.0, 320.0, 5.0), 32),
     (B[8] + 65, lambda: P(-260.0, 120.0, 58.0), lambda: P(230.0, 150.0, 8.0), 34),
     (B[8] + 85, lambda: P(-190.0, 90.0, 50.0), lambda: P(10.0, -6.0, 0.0),  36),
-    (ERASE - 20, lambda: P(-40.0, 22.0, 26.0), lambda: P(18.0, -10.0, 0.0),  40),
-    (END,      lambda: P(-30.0, 16.0, 24.0),   lambda: P(40.0, -24.0, 10.0),  32),
+    (FE - 4,   lambda: P(-40.0, 22.0, 26.0),  lambda: P(18.0, -10.0, 0.0),  40),
+    (FE + 22,  lambda: P(-635.65, 1001.0, 1.9), lambda: head_of(S2R, FE + 22), 40),
+    (END,      lambda: P(-636.4, 1001.3, 1.85), lambda: head_of(S2R, END), 44),
 ]
 KF = [(k[0], k[1](), k[2](), k[3]) for k in CAMK]
 CAMK_F = [k[0] for k in KF]
