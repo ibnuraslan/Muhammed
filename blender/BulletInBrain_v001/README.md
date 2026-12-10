@@ -1,30 +1,30 @@
 # BulletInBrain_v001 — C11 "The Bullet Stayed In His Brain For 30 Years" (batch 3)
 
-**Status: first full build, self-QC preview done. ON HOLD until the client VO arrives (`blender/briefs/batch3/vo/C11_VO.mp3`) and the film is retimed to it. The .blend is not pushed yet (brief: push the .blend only on PASS and after the VO retime).**
+**Status: retimed to the client VO (`C11_VO.mp3`, 31.95 s). VO + SFX preview done, package built, render check PASS. The packed .blend (49 MB) is built locally and ready; it is pushed when the director gives the go.**
 
-1080×1920, 60 fps, Cycles, one camera. Placeholder timing: 2.4 words/s from 0.3 s, frames **1–2550**. Every beat is keyed in its own frame block (see `beats.json`), so each beat can be retimed when the VO arrives.
+1080×1920, 60 fps, Cycles, one camera. Timed to the client VO: frames **1–1940** (32.3 s). Word timestamps are from faster-whisper (`scripts/vo_words.json`). The blocking was retimed beat by beat with `pipeline/retime_to_vo.py` and `scripts/anchors.json`; `beats.json` lists the beat frames. All frame numbers below are final (retimed) frames.
 
 ## The film
-1. **f1–668, x-ray (stylised anatomy, solid, no see-through):**
+1. **f1–452, x-ray (stylised anatomy, solid, no see-through):**
    - Frame 1 is already moving: a spinning Minié bullet in bullet-time beside the skull's right cheekbone.
    - It snaps into the bone: bone chips burst, glowing cracks spread and the skull whips back.
    - The right eyeball is punched out of its orbit and tumbles away. It is clean, with no blood.
    - The camera cranes over the open cranium (a clean horizontal anatomy cutaway) as the bullet ploughs a red channel across the brain and lodges.
    - An explosion flash leads into the forest.
-2. **f669–1140, night forest:**
+2. **f453–832, night forest:**
    - His face, close: the lost right eye is shut and bruised, and the swollen left eye sags shut.
    - His left fingertip lifts the lid and the eye opens.
    - He staggers on, one hand holding the eye open. Explosions, flares, tracers and dirt fly behind him.
    - The camera orbits behind him, rises, and flies **through the open door** of the glowing field-hospital tent.
-3. **f1140–1780, field hospital (1860s, no x-ray):**
-   - The DA KRAS FILMS supply crate is read once, about f1150–1250.
+3. **f832–1281, field hospital (1860s, no x-ray):**
+   - The DA KRAS FILMS supply crate is read once, about f839–913.
    - He sits on a crate. Doctor 1 holds a brass candle beside his face to look at the wound, while doctor 2 stands at the open surgical kit.
    - They exchange looks and shake their heads.
    - A shell lands outside: the lanterns swing and dust falls.
    - The camera cranes over his shoulder to the doctors, then back to his face: a relieved exhale.
    - A lantern flare leads into the next scene.
-4. **f1781–2130, x-ray time-lapse (his later years):** the light cycles day and night, metal flakes drift from the bullet up to the forehead, and the bullet shrinks.
-5. **f2131–2550, his home about 30 years later (1890s):**
+4. **f1283–1639, x-ray time-lapse (his later years):** the light cycles day and night, metal flakes drift from the bullet up to the forehead, and the bullet shrinks.
+5. **f1640–1940, his home about 30 years later (1890s):**
    - He sits in a red armchair while the window light cycles. His hair is grey and his face has aged.
    - He touches the healed, bullet-shaped scar in the middle of his forehead, and the camera pushes in.
 
@@ -46,26 +46,26 @@
   - Rim and key lights follow his face in the forest.
 
 ## Hands (only three contacts)
-- **Eye hold, f826–1138:** left index fingertip on the upper lid. The audit gives 0.1 mm contact error.
-- **Candle, f1150–1800:** wrap grip on the chamberstick stem, Child Of the wrist. The error is 0.0 mm.
-- **Scar touch, f2366–2446:** right index fingertip on the scar. The error is 0.3 mm.
+- **Eye hold, f604–831:** left index fingertip on the upper lid. The audit gives 0.1 mm contact error.
+- **Candle, f839–1279:** wrap grip on the chamberstick stem, Child Of the wrist. The error is 0.0 mm.
+- **Scar touch, f1801–1861:** right index fingertip on the scar. The error is 0.3 mm.
 
 ## SFX
 `review/sfx_mix.wav` is the SFX bed only, full length and aligned to frame 1, made by `scripts/sfx_synth.py`. Every sound is synthesised from noise and tones, so there are no third-party samples and nothing to license (CC0).
 
 | Frames | Sounds |
 |---|---|
-| f1–170 | bullet whine, then the bone crack and thud |
-| f172–260 | chips tinkling |
-| f344–372 | eye pop and whoosh |
-| f538–600 | channel sizzle |
-| f660–672 | flash whoosh |
-| f669–1140 | forest: wind, crickets, distant booms, the near blast with falling dirt, footsteps, breaths |
-| f1118 | tent-flap whoosh |
-| f1140–1780 | tent: room tone, the shell boom, chain rattle, dust |
-| f1700–1760 | exhale |
-| f1870–2125 | x-ray: a clock that speeds up, metal flakes |
-| f2124 onwards | home: clock, birds, chair creak |
+| f1–106 | bullet whine, then the bone crack and thud |
+| f107–154 | chips tinkling |
+| f195–212 | eye pop and whoosh |
+| f329–388 | channel sizzle |
+| f444–456 | flash whoosh |
+| f453–832 | forest: wind, crickets, distant booms, the near blast with falling dirt, footsteps, breaths |
+| f816 | tent-flap whoosh |
+| f832–1281 | tent: room tone, the shell boom, chain rattle, dust |
+| f1237–1269 | exhale |
+| f1392–1635 | x-ray: a clock that speeds up, metal flakes |
+| f1633 onwards | home: clock, birds, chair creak |
 
 Peaks are at −18 dBFS, about 12 dB under a voice mixed at −6 dBFS. There is no music.
 
@@ -84,7 +84,7 @@ Peaks are at −18 dBFS, about 12 dB under a voice mixed at −6 dBFS. There is 
 Asset credits are in `CREDITS.md`.
 
 ## Self-QC (round 1, fresh-subagent harsh review + my own watch of every page)
-`review/preview.mp4` is the preview of the packed file, made from every 5th frame with the SFX bed. f2301–2546 were re-rendered from the final package and spliced in. `review/pages/` holds all 11 contact pages.
+`review/preview.mp4` is the preview of the retimed package (every 5th frame, 270×480) with the client VO and the SFX bed mixed in. I watched all 8 contact pages in `review/pages/`.
 
 The review returned FAIL. Fixed since then:
 - the candle mesh was lying sideways in his hand
@@ -97,25 +97,27 @@ The review returned FAIL. Fixed since then:
 - moiré on the floor
 
 **Still open:**
-- **f2381–2396 (about 0.3 s).** During the reach to the scar, the old man's index finger flips to point up above his head before it settles on the scar. Three re-stages did not remove it.
-- **f1126–1146.** The fly-through passes close to the door post.
-- **f1401–1546.** During the doctors' head-shakes, the soldier is seen from behind his kepi.
+- **f1812–1823 (about 0.3 s).** During the reach to the scar, the old man's index finger flips to point up above his head before it settles on the scar. Three re-stages did not remove it; it is framed tight so only a sliver shows at the top-left.
+- **Retime compression.** The walk and the tent action play about 1.3× faster than blocked, to fit the VO. They read as hurried but not broken.
+- **Ghost head.** In the x-ray it reads as a thin blue hoop rather than a full head outline.
+- **f822–836.** The fly-through passes close to the door post.
+- **f1025–1133.** During the doctors' head-shakes, the soldier is seen from behind his kepi.
 - **Brain section.** It is stylised: a clean cut with a swirled grey/white-matter pattern.
 
 ## Render check (packed file, `--factory-startup`)
-**Render check: PASS** (VO strip still to come):
+**Render check: PASS** (VO package):
 - No libraries, all images packed, no drivers or texts.
+- VO packed: strip `VO` (`BulletInBrain_v001_VO.mp3`) starts at frame 1.
 - One camera, `CAM_Film`, with no markers.
-- 1080×1920 at 100 %, 60 fps, frames 1–2550.
+- 1080×1920 at 100 %, 60 fps, frames 1–1940.
 - Output to PNG.
 - Cycles: 12 samples, adaptive threshold 0.08, OIDN, AgX Punchy, persistent data on.
 - Full-resolution test frames on 4 CPU cores:
 
 | Frame | Time |
 |---|---|
-| f1 | 25 s |
-| f900 | 83 s |
-| f1300 | 99 s |
-| f2420 | 65 s |
+| f1 | 16 s |
+| f970 | 76 s |
+| f1900 | 55 s |
 
-All four are within the 120 s budget, and none is black or pink.
+All three are within the 120 s budget.
