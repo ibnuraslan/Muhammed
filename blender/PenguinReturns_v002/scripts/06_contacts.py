@@ -112,6 +112,8 @@ fixed = 0; left = []
 for f in list(range(330, 372)) + list(range(452, 475)):
     for s in "LR":
         if basin_depth(f, s) > -0.0005: continue
+        fs(f); Wr_ = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head; Tg_ = MAN.matrix_world @ MAN.pose.bones["IK_hand." + s].head
+        if (Wr_ - Tg_).length > 0.002: push(f, s, Wr_ - Tg_)     # target beyond reach: snap it onto the wrist first
         fs(f); wr = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head - c_; wr.z = 0; wr.normalize()
         ok = False
         for v in ((0, 0, .003), (0, 0, .006), "in4", "out4", "in4up3", "out4up3", (0, 0, .010), "in8", "out8"):
