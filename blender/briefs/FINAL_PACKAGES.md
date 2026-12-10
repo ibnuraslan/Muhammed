@@ -152,4 +152,5 @@ Batch 1 status: 35/35 READY.
 | C03 | CaveWrongTurn | claude/batch3-c03-cave-wrong-turn: blender/CaveWrongTurn_v001/CaveWrongTurn_v001_60fps.blend (md5 fc650fd25420597c22ebcaa92dae8e6d; director-approved from the full moving preview, Render check PASS, worst frame 79 s/4-core; CC-BY mixer credit in CREDITS.md; mix review/sfx_mix.wav into the final video) | 1–2173 |
 | C04 | MeteorDagger | claude/batch3-c04-meteor-dagger: blender/MeteorDagger_v001/MeteorDagger_v001_60fps.blend (md5 e6f05796d0a57995029fa8d3d6349658; director-approved from the full moving preview, Render check PASS, worst frame 95 s/4-core; VO packed; mix review/sfx_mix.wav into the final video) | 1–2010 |
 | C11 | BulletInBrain | claude/batch3-c11-bullet-in-brain: blender/BulletInBrain_v001/BulletInBrain_v001_60fps.blend (md5 4bfa489511c2b4e4dcf63cf308250644; director-approved from the full moving preview, Render check PASS, worst frame 79 s/4-core; VO packed; mix review/sfx_mix.wav into the final video) | 1–1940 |
-Batch 3 status: 4/33 READY.
+| C19 | SpiderBiteShot | claude/batch3-c19-spider-bite: blender/SpiderBiteShot_v001/SpiderBiteShot_v001_60fps.blend (md5 3fd2d40cbb04270f4c1e19598e79025b; director-approved from the full moving preview, Render check PASS, worst frame 105 s/4-core; VO packed; mix review/sfx_mix.wav into the final video) | 1–2083 |
+Batch 3 status: 5/33 READY.
