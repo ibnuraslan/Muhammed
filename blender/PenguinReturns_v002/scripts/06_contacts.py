@@ -116,7 +116,8 @@ for f in list(range(330, 372)) + list(range(452, 475)):
         if (Wr_ - Tg_).length > 0.002: push(f, s, Wr_ - Tg_)     # target beyond reach: snap it onto the wrist first
         fs(f); wr = MAN.matrix_world @ MAN.pose.bones["wrist." + s].head - c_; wr.z = 0; wr.normalize()
         ok = False
-        for v in ((0, 0, .003), (0, 0, .006), "in4", "out4", "in4up3", "out4up3", (0, 0, .010), "in8", "out8"):
+        for v in ((0, 0, .003), (0, 0, .006), "in4", "out4", "in4up3", "out4up3", (0, 0, .010), "in8", "out8",
+                  "in20", "out20", "in35", "out35", (0, 0, .05), "in50", (0, 0, .09), "out50", (0, 0, .13), "in70", (0, 0, .16)):
             if isinstance(v, str):
                 k = float(v[v.find("n") + 1 if v.startswith("in") else 3:].split("up")[0]) / 1000
                 vec = (-wr if v.startswith("in") else wr) * k + (Vector((0, 0, .003)) if "up" in v else Vector())
