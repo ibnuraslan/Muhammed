@@ -15,8 +15,8 @@ def _smooth(x):
 class SnakeSpec:
     def __init__(self, name, L, R, kind):
         self.name, self.L, self.R, self.kind = name, L, R, kind
-        self.hl = {"cobra": 0.052, "mamba": 0.050, "rattle": 0.060}[kind] * L     # head length
-        self.hw = {"cobra": 1.05, "mamba": 0.95, "rattle": 1.45}[kind]              # head half-width / R
+        self.hl = {"cobra": 0.060, "mamba": 0.056, "rattle": 0.070}[kind] * L     # head length
+        self.hw = {"cobra": 1.20, "mamba": 1.05, "rattle": 1.60}[kind]              # head half-width / R
 
 def _width(sp, s):
     """half-width and half-height of the body at arclength s (from the snout tip)"""
@@ -24,15 +24,16 @@ def _width(sp, s):
     if s <= hl:
         u = s / hl
         hw = sp.hw * R
+        # a clear wedge: narrow rounded snout widening straight back to the jaw hinge, then a pinched neck
         if sp.kind == "rattle":          # broad triangular viper head
-            w = hw * (0.42 + 0.58 * _smooth(u / 0.85)) if u < 0.85 else hw * (1.0 - 0.45 * _smooth((u - 0.85) / 0.15))
+            w = hw * (0.22 + 0.78 * (u / 0.82) ** 0.9) if u < 0.82 else hw * (1.0 - 0.50 * _smooth((u - 0.82) / 0.18))
         elif sp.kind == "mamba":         # long coffin-shaped head
-            w = hw * (0.50 + 0.50 * _smooth(u / 0.7)) if u < 0.85 else hw * (1.0 - 0.18 * _smooth((u - 0.85) / 0.15))
+            w = hw * (0.38 + 0.62 * (u / 0.75)) if u < 0.75 else hw * (1.0 - 0.22 * _smooth((u - 0.75) / 0.25))
         else:
-            w = hw * (0.48 + 0.52 * _smooth(u / 0.75)) if u < 0.85 else hw * (1.0 - 0.15 * _smooth((u - 0.85) / 0.15))
-        w *= (0.30 + 0.70 * math.sqrt(min(1.0, u / 0.10)))        # rounded snout
-        h = w * (0.62 if sp.kind != "rattle" else 0.55)
-        h *= (0.80 + 0.20 * _smooth(u / 0.6))
+            w = hw * (0.32 + 0.68 * (u / 0.78)) if u < 0.78 else hw * (1.0 - 0.28 * _smooth((u - 0.78) / 0.22))
+        w *= (0.45 + 0.55 * math.sqrt(min(1.0, u / 0.08)))        # rounded snout tip
+        h = w * (0.66 if sp.kind != "rattle" else 0.52)
+        h *= (0.72 + 0.28 * _smooth(u / 0.7))
         return w, h
     neck = 0.72 * R if sp.kind != "rattle" else 0.62 * R
     s2 = s - hl
@@ -211,7 +212,7 @@ def build_snake(sp, mats, coll):
                 hk.data[v.index].co.z = v.co.z * (1 - 0.35 * g)
     # ---- eyes, fangs, tongue
     w_e, h_e = _width(sp, hl * 0.42)
-    er = 0.17 * sp.hw * sp.R if sp.kind != "rattle" else 0.13 * sp.hw * sp.R
+    er = 0.21 * sp.hw * sp.R if sp.kind != "rattle" else 0.16 * sp.hw * sp.R
     parts = []
     for sx in (1, -1):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=er, segments=20, ring_count=12, location=(sx * (w_e * 0.80), hl * 0.40, h_e * 0.38))
@@ -219,7 +220,7 @@ def build_snake(sp, mats, coll):
         e.rotation_euler = (0, 0, math.radians(90 * sx)); bpy.ops.object.shade_smooth(); parts.append((e, "sp00"))
     fangs = []
     w_f, h_f = _width(sp, hl * 0.16)
-    fl = (0.36 if sp.kind == "rattle" else 0.20) * hl
+    fl = (0.40 if sp.kind == "rattle" else 0.27) * hl
     for sx in (1, -1):
         fang = _fang(sp.name + "_fang" + ("L" if sx > 0 else "R"), fl, 0.055 * fl * 3.0, mats["fang"])
         fang.location = (sx * w_f * 0.55, hl * 0.16, -0.18 * h_f)
@@ -313,7 +314,7 @@ def _rattle(name, r, m):
     return o
 
 # ------------------------------------------------------------------ materials
-def snake_material(name, kind):
+def snake_material(name, kind, hl_frac=0.06):
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; N = nt.nodes; Lk = nt.links
     p = N["Principled BSDF"]
@@ -392,10 +393,22 @@ def snake_material(name, kind):
     inv = N.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; Lk.new(edge.outputs["Result"], inv.inputs[1])
     sc_ = N.new("ShaderNodeMath"); sc_.operation = 'MULTIPLY'; sc_.inputs[1].default_value = 0.35; Lk.new(inv.outputs[0], sc_.inputs[0])
     Lk.new(sc_.outputs[0], ed.inputs["Factor"]); Lk.new(mx.outputs["Result"], ed.inputs["A"]); ed.inputs["B"].default_value = (0.35, 0.3, 0.25, 1)
+    # the head: a dark lip line along the mouth and a pale chin/lower jaw, so the head reads as a head
+    hm = N.new("ShaderNodeMath"); hm.operation = 'LESS_THAN'; hm.inputs[1].default_value = hl_frac * 0.98; Lk.new(sep.outputs[1], hm.inputs[0])
+    lp = N.new("ShaderNodeMath"); lp.operation = 'SUBTRACT'; lp.inputs[1].default_value = 0.285; Lk.new(m2.outputs[0], lp.inputs[0])
+    la = N.new("ShaderNodeMath"); la.operation = 'ABSOLUTE'; Lk.new(lp.outputs[0], la.inputs[0])
+    ll = N.new("ShaderNodeMath"); ll.operation = 'LESS_THAN'; ll.inputs[1].default_value = 0.012; Lk.new(la.outputs[0], ll.inputs[0])
+    lh = N.new("ShaderNodeMath"); lh.operation = 'MULTIPLY'; Lk.new(ll.outputs[0], lh.inputs[0]); Lk.new(hm.outputs[0], lh.inputs[1])
+    ch = N.new("ShaderNodeMath"); ch.operation = 'GREATER_THAN'; ch.inputs[1].default_value = 0.297; Lk.new(m2.outputs[0], ch.inputs[0])
+    chh = N.new("ShaderNodeMath"); chh.operation = 'MULTIPLY'; Lk.new(ch.outputs[0], chh.inputs[0]); Lk.new(hm.outputs[0], chh.inputs[1])
+    cmix = N.new("ShaderNodeMix"); cmix.data_type = 'RGBA'; cmix.inputs["B"].default_value = (*bel, 1)
+    Lk.new(chh.outputs[0], cmix.inputs["Factor"]); Lk.new(ed.outputs["Result"], cmix.inputs["A"])
+    lmix = N.new("ShaderNodeMix"); lmix.data_type = 'RGBA'; lmix.inputs["B"].default_value = (0.02, 0.015, 0.012, 1)
+    Lk.new(lh.outputs[0], lmix.inputs["Factor"]); Lk.new(cmix.outputs["Result"], lmix.inputs["A"])
     # mouth inside (backfaces): pink, the black mamba's famous inky black
     geo = N.new("ShaderNodeNewGeometry")
     mo = N.new("ShaderNodeMix"); mo.data_type = 'RGBA'
-    Lk.new(geo.outputs["Backfacing"], mo.inputs["Factor"]); Lk.new(ed.outputs["Result"], mo.inputs["A"])
+    Lk.new(geo.outputs["Backfacing"], mo.inputs["Factor"]); Lk.new(lmix.outputs["Result"], mo.inputs["A"])
     mo.inputs["B"].default_value = (0.02, 0.02, 0.025, 1) if kind == "mamba" else (0.85, 0.38, 0.42, 1)
     Lk.new(mo.outputs["Result"], p.inputs["Base Color"])
     Lk.new(bump.outputs["Normal"], p.inputs["Normal"])

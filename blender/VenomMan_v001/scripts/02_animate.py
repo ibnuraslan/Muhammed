@@ -194,9 +194,9 @@ def syr_at(depth):
     tip = INJ + NDIR * depth
     return KM(tip - NDIR * NEEDLE_TIP.x, NDIR)
 syr_key(B[2] + 35, KM(INJ - NDIR * 0.16 + P(0, 0, 0.06), NDIR), "inj", P(-0.75, 0.7, 1.0))
-syr_key(B[2] + 70, syr_at(-0.004), "inj", P(-0.75, 0.7, 1.0))
-syr_key(B[2] + 95, syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
-syr_key(B[3] + 20, syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+syr_key(B[2] + 70, syr_at(0.004), "inj", P(-0.75, 0.7, 1.0))
+syr_key(B[2] + 95, syr_at(0.018), "inj", P(-0.75, 0.7, 1.0))
+syr_key(B[3] + 20, syr_at(0.018), "inj", P(-0.75, 0.7, 1.0))
 fill(B[2] + 95, 0.30); fill(B[2] + 175, 0.04)
 fill(1, 0.30)                   # (the syringe is loaded from the start)
 # face: watching the strike, then the arm
@@ -294,7 +294,7 @@ def ven_pos(o, f):
     return vpt(t, o["a"] + 0.2 * math.sin(f / 37.0), o["r"] * ease(u))
 CATCH = {}
 for i, o in enumerate(VENOMS):
-    CATCH[o.name] = B[4] + 70 + 22 * i
+    CATCH[o.name] = B[4] - 20 + 20 * i
 for o in VENOMS:
     for f in list(range(S_B0, S_B1, 4)) + [S_B1]:
         o.location = ven_pos(o, f); o.keyframe_insert("location", frame=f)
@@ -313,7 +313,7 @@ for i in range(36):
     o = inst(AB0, "VES_AB%02d" % i); ABS.append(o)
 AB0.hide_render = True; AB0.hide_viewport = True
 for i, o in enumerate(ABS):
-    tgt = VENOMS[i % NV_]; f_rel = B[4] + 10 + 6 * i
+    tgt = VENOMS[i % NV_]; f_rel = B[4] - 110 + 5 * i
     f_hit = CATCH[tgt.name] + (i // NV_) * 6
     start = BC.location.copy()
     ang = 2 * math.pi * i / 7.0
@@ -367,7 +367,7 @@ LIFT = KM(VB_TOP + P(0.02, 0.06, 0.20), P(0.2, -0.5, -0.8), P(0, 1, 0))
 # montage starts with the needle in the arm (matching the exit from the blood stream)
 CYC = []
 cy0 = M0
-syr_key(M0, syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+syr_key(M0, syr_at(0.018), "inj", P(-0.75, 0.7, 1.0))
 fill(M0, 0.25); fill(M0 + 40, 0.04)
 syr_key(M0 + 45, syr_at(-0.03), "inj", P(-0.75, 0.7, 1.0))
 f = M0 + 70
@@ -381,10 +381,10 @@ for k, dose in enumerate(doses):
     syr_key(f + cf(70), DRAW, "draw", P(-0.8, 0.6, 1.0))
     syr_key(f + cf(95), LIFT, "lift", P(-0.8, 0.6, 1.0))
     syr_key(f + cf(115), KM(INJ - NDIR * 0.16 + P(0, 0, 0.06), NDIR), "inj", P(-0.75, 0.7, 1.0))
-    syr_key(f + cf(130), syr_at(-0.004), "inj", P(-0.75, 0.7, 1.0))
-    syr_key(f + cf(145), syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+    syr_key(f + cf(130), syr_at(0.004), "inj", P(-0.75, 0.7, 1.0))
+    syr_key(f + cf(145), syr_at(0.018), "inj", P(-0.75, 0.7, 1.0))
     fill(f + cf(145), dose); fill(f + cf(195), 0.04)
-    syr_key(f + cf(200), syr_at(0.010), "inj", P(-0.75, 0.7, 1.0))
+    syr_key(f + cf(200), syr_at(0.018), "inj", P(-0.75, 0.7, 1.0))
     syr_key(f + cf(220), syr_at(-0.03), "inj", P(-0.75, 0.7, 1.0))
     CYC.append(f); f += CL
 C_END = f
@@ -723,18 +723,6 @@ for i, (lo, la) in enumerate(CITIES):
     fon = G0 + int(min(1.0, dist) * (G1 - G0) * 0.95)
     for f_, s_ in ((1, 0.01), (fon, 0.01), (fon + 8, 1.6), (fon + 20, 1.0)):
         pt.scale = (s_, s_, s_); pt.keyframe_insert("scale", frame=f_)
-# antibody sparkles rain over the continents
-for i in range(40):
-    o = inst(AB0, "LAB_ABRain%02d" % i); to_col(o, bpy.data.collections["LAB"])
-    lon = rr.uniform(-150, 150); lat = rr.uniform(-45, 65); p0 = ll(lon, lat)
-    fd = G0 + int(((lon + 81) % 360) / 360.0 * (G1 - G0) * 0.9) + rr.randint(0, 20)
-    o.scale = (0.25, 0.25, 0.25); o.rotation_mode = 'QUATERNION'
-    vis(o, 1, False); vis(o, fd - 20, True)
-    for f_, z in ((fd - 20, 0.35), (fd, 0.012)):
-        o.location = p0 + P(0, 0, z); o.keyframe_insert("location", frame=f_)
-        o.rotation_quaternion = Quaternion((0, 0, 1), f_ * 0.05); o.keyframe_insert("rotation_quaternion", frame=f_)
-    set_interp(o, 'LINEAR')
-
 # ================================================================== hand-limit continuity, interpolation
 for r in (MAN, RES):
     n = quat_continuity(r); log("quat continuity", r.name, n)

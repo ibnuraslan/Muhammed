@@ -429,7 +429,7 @@ bulb = cyl("ROOM_LampBulb", 0.03, 0.01, (0.72, 0.16, TT + 0.42), emis("M_Bulb", 
 SNK = {}
 for nm, L_, R_s, k in (("Cobra", 1.9, 0.030, "cobra"), ("Mamba", 2.3, 0.024, "mamba"), ("Rattle", 1.35, 0.036, "rattle")):
     sp = SnakeSpec(nm, L_, R_s, k)
-    S = build_snake(sp, {"body": snake_material("M_Snake" + nm, k), "eye": eye_material("M_SnakeEye" + nm, k),
+    S = build_snake(sp, {"body": snake_material("M_Snake" + nm, k, sp.hl / sp.L), "eye": eye_material("M_SnakeEye" + nm, k),
                          "fang": M_FANG, "tongue": M_TONGUE, "rattle": M_RATTLE}, C_SNK)
     SNK[nm] = S
 # small map snakes for the lab ending (one of each kind)
