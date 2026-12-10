@@ -13,26 +13,25 @@ GUN_T = V((10.60, -1.37, 3.00))           # between the muzzle and the top hat (
 ACT = V((4.3, -0.7, 1.37))               # the two actors' faces (S05A)
 SEGS = [
   [  # ---------------- theatre: box -> out over the rail to the actors -> back to the gun -> swoop to the stage
-    (1,   lambda: V((12.34, -1.80, 3.12)), lambda: V((7.82, 0.01, 2.37)), 24),
-    (40,  lambda: V((12.26, -1.70, 3.13)), lambda: V((8.90, -0.50, 2.60)), 24),
-    (90,  lambda: V((12.13, -1.50, 3.15)), lambda: V((10.87, -1.51, 2.96)), 24),
-    (106, lambda: V((12.02, -0.80, 3.32)), lambda: V((11.05, -1.65, 2.92)), 22),
+    (1,   lambda: V((12.34, -1.80, 3.57)), lambda: V((7.82, 0.01, 2.27)), 24),      # raised: the top hat sits below the playbill banner
+    (40,  lambda: V((12.26, -1.70, 3.58)), lambda: V((8.90, -0.50, 2.50)), 24),
+    (90,  lambda: V((12.13, -1.50, 3.55)), lambda: V((10.87, -1.51, 2.90)), 24),
+    (106, lambda: V((12.02, -0.80, 3.40)), lambda: V((11.05, -1.65, 2.92)), 22),
     (122, lambda: V((11.63, 0.06, 3.08)), lambda: V((11.04, -1.83, 2.88)), 20),
     (160, lambda: V((11.61, -0.04, 3.09)), lambda: V((11.02, -1.82, 2.89)), 20),
-    (190, lambda: V((12.36, -1.50, 3.30)), lambda: V((10.37, -1.26, 2.88)), 24),
-    (258, lambda: V((12.30, -1.49, 3.29)), lambda: V((10.37, -1.26, 2.88)), 24),
-    (274, lambda: V((12.25, -2.45, 4.05)), lambda: V((10.60, -1.40, 2.95)), 26),     # high over his shoulder: gun and hat
-    (292, lambda: V((11.60, -3.20, 3.75)), lambda: V((11.53, -2.06, 3.10)), 30),
-    (310, lambda: V((10.52, -2.30, 3.11)), lambda: V((11.53, -2.06, 3.14)), 40),
+    (180, lambda: V((11.20, 0.15, 3.45)), lambda: V((10.55, -1.55, 3.00)), 18),    # high on his right: the gun aimed at the back of the hat
+    (262, lambda: V((11.00, 0.10, 3.40)), lambda: V((10.55, -1.55, 3.00)), 18),
+    (282, lambda: V((10.75, -1.20, 3.85)), lambda: V((11.53, -2.06, 3.14)), 28),    # over the gun arm ...
+    (305, lambda: V((10.55, -2.35, 3.12)), lambda: V((11.53, -2.06, 3.14)), 40),    # ... "Then, he waited": his face
     (352, lambda: V((10.64, -2.24, 3.12)), lambda: V((11.53, -2.06, 3.14)), 40),
     (380, lambda: V((8.45, -2.45, 3.25)), lambda: V((11.20, -1.70, 3.00)), 30),     # backs out of the box: gunman behind the president
     (405, lambda: V((5.45, -3.15, 1.55)), lambda: ACT, 55),
     (420, lambda: V((5.30, -3.10, 1.50)), lambda: ACT, 62),
     (438, lambda: V((5.22, -3.05, 1.50)), lambda: ACT, 62),
-    (456, lambda: V((8.15, -2.70, 2.95)), lambda: GUN_T, 28),                        # back up to the box for the trigger
-    (471, lambda: V((10.60, -3.28, 3.20)), lambda: GUN_T, 22),
-    (525, lambda: V((10.70, -3.25, 3.18)), lambda: GUN_T, 23),
-    (552, lambda: V((9.75, -2.80, 3.20)), lambda: gh(552, (0, 0, -0.25)), 28),
+    (456, lambda: V((8.30, -2.55, 2.95)), lambda: GUN_T, 26),                        # back up into the box for the trigger
+    (471, lambda: V((10.20, -3.15, 3.30)), lambda: V((10.95, -1.30, 3.00)), 16),     # front-left corner: his face, the gun, the hat
+    (525, lambda: V((10.25, -3.10, 3.30)), lambda: V((10.95, -1.30, 3.00)), 16),
+    (556, lambda: V((9.75, -2.80, 3.20)), lambda: gh(556, (0, 0, -0.25)), 28),
     (574, lambda: V((8.75, -2.78, 3.05)), lambda: gh(574, (0, 0, -0.25)), 26),
     (589, lambda: V((7.00, -3.00, 2.20)), lambda: V((5.50, 1.00, 1.40)), 24),     # swoop out over the stage (the actors)
     (634, lambda: V((5.40, -0.60, 1.30)), lambda: V((9.00, -1.60, 3.20)), 26),     # ... and round: he is on the ledge
@@ -62,12 +61,13 @@ SEGS = [
   [  # ---------------- barn: hiding behind the bales -> over his shoulder as they come in -> round to his raised hands
     (1131, lambda: V((199.60, 1.25, 0.55)), lambda: V((201.25, 2.50, 0.62)), 35),
     (1200, lambda: V((199.58, 1.15, 0.60)), lambda: V((201.29, 2.52, 0.65)), 35),
-    (1252, lambda: V((199.50, 1.55, 0.90)), lambda: gh(1252), 32),
-    (1292, lambda: V((202.40, 3.90, 1.75)), lambda: V((200.30, -4.00, 1.10)), 22),
-    (1312, lambda: V((202.30, 3.80, 1.72)), lambda: V((200.30, -4.00, 1.15)), 22),
-    (1336, lambda: V((201.20, 4.60, 2.30)), lambda: V((199.80, -3.00, 1.20)), 22),   # up over his head, not round the back of it
-    (1364, lambda: V((199.75, 2.40, 1.60)), lambda: gh(1364), 26),
-    (1388, lambda: V((200.55, 0.65, 1.17)), lambda: V((201.25, 2.30, 1.60)), 30),
+    (1250, lambda: V((199.45, 1.45, 0.95)), lambda: gh(1250), 32),
+    (1270, lambda: V((199.60, 3.70, 1.95)), lambda: V((200.30, -4.00, 1.10)), 24),    # up behind his left shoulder (clear of his head)
+    (1290, lambda: V((202.40, 3.90, 1.75)), lambda: V((200.30, -4.00, 1.10)), 22),    # over his shoulder: the soldiers come in
+    (1306, lambda: V((202.30, 3.80, 1.72)), lambda: V((200.30, -4.00, 1.15)), 22),
+    (1324, lambda: V((201.20, 4.60, 2.30)), lambda: V((199.80, -3.00, 1.20)), 22),    # up over his head, not round the back of it
+    (1345, lambda: V((199.75, 2.40, 1.60)), lambda: gh(1345), 26),                    # "found him": his face
+    (1370, lambda: V((200.55, 0.65, 1.17)), lambda: V((201.25, 2.30, 1.60)), 30),
     (1503, lambda: V((200.55, 0.80, 1.20)), lambda: V((201.25, 2.30, 1.75)), 30),
   ],
 ]

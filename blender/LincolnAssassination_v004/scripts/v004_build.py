@@ -33,6 +33,13 @@ rim.location = rim.location + OFF + V((2.0, -4.0, 0.0))
 rim.rotation_euler = (V((102.0, 14.0, 1.8)) - rim.location).to_track_quat('-Z', 'Y').to_euler()
 print("S11 offset", tuple(round(x, 3) for x in OFF))
 
+# ------------------------------------------------------------------ barn doorway: soldiers come in THROUGH the door (v003: Soldier3 walked through the wall)
+for n, dx in (("Soldier3", -1.10), ("Soldier1", 0.15)):
+    o = bpy.data.objects[n]
+    for f, v in ((1130, V()), (1131, V((dx, 0, 0)))):
+        o.location = v; o.keyframe_insert("location", frame=f)
+    set_interp(o, 'CONSTANT', "location")
+
 # ------------------------------------------------------------------ playbill banner (logo #1), theatre stage-left wall
 def dup(src, name, M):
     o = bpy.data.objects[src].copy(); o.data = o.data.copy(); o.name = name
