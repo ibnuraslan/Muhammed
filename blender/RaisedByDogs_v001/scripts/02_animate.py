@@ -642,7 +642,7 @@ YW2 = None
 def meat_hand(f, back):
     """back 0: carried at her side; 1: wound back behind the hip; -1: released forward at shoulder height"""
     yw = yf2(min(max(f, FR0 + 12), FR1 + 14))
-    if back == 0: carry(C2, H2, R2, "R", f, yw, swing=0.05, out=0.04); return
+    if back == 0: carry(C2, H2, R2, "R", f, yw, swing=0.08, out=0.13); return
     fs(f); sh = Wh(R2, "upperarm01.R"); fw = yaw_dir(yw); lat = Vector((-fw.y, fw.x, 0)) * -1
     if back > 0:
         P = sh + Vector((0, 0, -0.42)) - fw * 0.30 + lat * 0.14; d = (Vector((0, 0, -1)) - fw * 0.6).normalized()
@@ -727,6 +727,11 @@ H1.walk(kpath, kyf, F_KW0, F_KW1, stride=0.5)
 walk_arms(C1, kpath, F_KW0, F_KW1, sides="L")
 kneel(H1, C1, F_KN - 30, R1K, kyaw, 0.0); kneel(H1, C1, F_KN + 16, R1K, kyaw, 1.0); kneel(H1, C1, T2, R1K, kyaw, 1.0)
 for f in range(F_KN + 16, T2, 40): look_at(C1, f, G5 + Vector((0, 0, 0.35)))
+# his right hand keeps the flashlight low at his side (aimed by the beam constraint), following his body down into the kneel
+for f in range(WF(83) + 6, T2 + 1, 6):
+    yw_ = yf1(FR1) if f < F_KW0 else (kyf(min(f, F_KW1)) if f <= F_KW1 else kyaw)
+    kn_ = 0.0 if f < F_KN - 30 else min(1.0, (f - F_KN + 30) / 46.0)
+    carry(C1, H1, R1, "R", f, yw_, swing=0.10 + 0.10 * kn_, out=0.08, lift=0.12 * kn_, fwd_extra=0.08)
 # his left arm: relaxed, elbow bent, the open palm held low (about her face height), fingers toward her
 fwK = yaw_dir(kyaw); lfK = Vector((-fwK.y, fwK.x, 0))
 HANDK = R1K + fwK * 0.52 + lfK * 0.17 + Vector((0, 0, 0.40))
@@ -740,14 +745,14 @@ for f, amt in ((F_KN + 10, 0.0), (F_KN + 40, 0.6), (F_KN + 64, 1.0), (T2, 1.0)):
     key_pole(C1, "L", f, sh + Vector((0, 0, -0.45)) + lfK * 0.35 - fwK * 0.15, kind="elbow")
 # the girl creeps to him and leans her face into his palm (her nose ~6 cm past the palm centre, above it)
 y7 = yaw_to(R1K, G5) + 180.0
-G7 = HANDK + fwK * 0.60; G7 = Vector((G7.x, G7.y, 0)); Y7 = yaw_to(G7, R1K)
+G7 = HANDK + fwK * 0.68; G7 = Vector((G7.x, G7.y, 0)); Y7 = yaw_to(G7, R1K)
 quad_pose(WF(94), G5, Y5 + (Y7 - Y5) * 0.6, head_pitch=-55, head_yaw=0)
 p7 = [(WF(94) + 6, G5), (WF(96) + 10, G7)]
 p7x = pchip([(f, p.x) for f, p in p7]); p7y = pchip([(f, p.y) for f, p in p7])
 crawl(lambda f: Vector((p7x(f), p7y(f), 0)), lambda f: Y7, WF(94) + 6, WF(96) + 10, stride=0.30, hip_h=0.35, pitch=76, head_pitch=-55, step=2)
 for i, f in enumerate(range(WF(96) + 16, T2, 6)):
     lean = min(1.0, (f - WF(96) - 16) / 40.0)
-    quad_pose(f, G7 - fwK * 0.06 * lean, Y7, head_pitch=-46 + (4 if i % 2 else 0) - 6 * lean, hip_h=0.34, pitch=78 + 6 * lean)
+    quad_pose(f, G7 - fwK * 0.02 * lean, Y7, head_pitch=-46 + (4 if i % 2 else 0) - 6 * lean, hip_h=0.34, pitch=78 + 6 * lean)
     face(f, brow=0.5, squint=0.3 if i % 2 else 0.1, jaw=0.05)
 blinks(GIRL, [WF(86), WF(92)])
 # Rescuer 2 straightens after the throw and watches

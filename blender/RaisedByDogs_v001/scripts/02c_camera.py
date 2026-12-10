@@ -84,7 +84,7 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (WF(82) + 26, (-1.3, -3.2, 1.8), MIX(PT((-0.4, -2.6, 0.2)), HEAD(0.1, rig=R1), 0.3), 24),
     # the lunge and "protected her" from the south-west: the black dog beside her, Rescuer 1 to the right
     (WF(83), (-1.5, -4.3, 0.8), MIX(DOGHEAD(DOGS["DogBlack"]), HEAD(0.1, rig=R1), 0.55), 22),
-    (WF(84), (-1.45, -4.2, 0.7), MIX(HEAD(0.0), DOGHEAD(DOGS["DogBlack"]), 0.3), 28),
+    (WF(84), (-1.45, -4.2, 0.7), MIX(HEAD(0.0), DOGHEAD(DOGS["DogBlack"]), 0.12), 26),
     # B7: the throw (seen from the west), the arc, the pack runs to the meat; then the kneel from the south
     (WF(85) + 4, (-1.2, -4.95, 1.5), HEAD(-0.3, rig=R2), 28),
     (WF(87), (-1.3, -4.9, 1.45), MIX(HEAD(-0.30, rig=R2), OBJ(MEAT), 0.4), 30),
