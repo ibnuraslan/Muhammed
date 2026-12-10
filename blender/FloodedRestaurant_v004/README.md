@@ -1,6 +1,6 @@
 # FloodedRestaurant_v004 (batch 3, C16): "He Flooded His Own Restaurant To Save It"
 
-**Status: v004 — v003 + the river reveal fixed (he walks out to his door, the camera cranes up with him in view, the river wide holds 1.5 s). Frames 1–2260. Waiting for the director's watch.**
+**Status: READY — v004 signed off by the director on commit 457afc2 (.blend md5 90b6e8262512c8def3ead276e4d991af). Frames 1–2260 (37.7 s), synced to the client VO, packaged and render-checked.**
 The `.blend` is pushed only after the VO retime, the moving preview with the VO, and the render check (batch 3 brief).
 `review/preview.mp4` is the moving preview rendered from the exact package (every 5th frame, 270×480) with the client VO + the SFX bed (`review/sfx_mix.wav`).
 

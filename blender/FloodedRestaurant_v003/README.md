@@ -1,6 +1,6 @@
 # FloodedRestaurant_v003 (batch 3, C16): "He Flooded His Own Restaurant To Save It"
 
-**Status: v003 — client pull-back fix (memory restaged on the VO phrases; the ending pulls out to the river). Render check PASS, finger scan 0 hits. Waiting for the director's watch.**
+**Status: SUPERSEDED by FloodedRestaurant_v004 (the river reveal fix). v003 itself is otherwise unchanged (c4a0241, md5 6534629497f3a43f2c59f9a3c8ae41fd).**
 The `.blend` is pushed only after the VO retime, the moving preview with the VO, and the render check (batch 3 brief).
 `review/preview.mp4` is the moving preview rendered from the exact package (every 5th frame, 270×480) with the client VO + the SFX bed (`review/sfx_mix.wav`).
 
