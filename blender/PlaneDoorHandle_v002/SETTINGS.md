@@ -1,0 +1,11 @@
+# PlaneDoorHandle_v002: render settings
+- File: `PlaneDoorHandle_v002_60fps.blend` (all textures, fonts and the VO packed; opens with factory startup)
+- Camera: `CAM_Film` (the only camera)
+- Frame range: **1–2169** at 60 fps (36.15 s); the VO strip starts at frame 1
+- Resolution: 1080 × 1920, 100 %
+- Engine: Cycles, 10 samples, adaptive threshold 0.12, OpenImageDenoise
+- Bounces: 3 total, 1 diffuse, 1 glossy, 3 transmission, 8 transparent
+- Motion blur on (shutter keyed: 0.35, 0.08 through the windscreen pass); depth of field on
+- Compositor: on, CPU device (the C07 grade node group)
+- Output: PNG RGB to `//render/PlaneDoorHandle_v002_####.png`
+- Measured: ≤ 120 s per frame on a 4-core CPU (see README, "Render check")
