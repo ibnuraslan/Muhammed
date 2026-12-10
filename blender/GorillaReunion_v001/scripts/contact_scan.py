@@ -28,7 +28,7 @@ for name, src, groups, side, skins, cloths, frames in CONTACTS:
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
         pts = group_verts(OB[src], dg, groups, side)
         d, n = measure(pts, [tree(OB[t], dg) for t in skins], [tree(OB[t], dg) for t in cloths])
-        ok = 0.0 <= d <= 0.003
+        ok = (d >= 0.0) if "no overlap" in name else (0.0 <= d <= 0.003)
         res["contacts"].append(dict(name=name, frame=f, mm=round(d * 1000, 1), ok=ok))
         print("CONTACT", "OK  " if ok else "FAIL", name, f, round(d * 1000, 1), "mm")
 gt = tree(OB["Ground"], bpy.context.evaluated_depsgraph_get())
