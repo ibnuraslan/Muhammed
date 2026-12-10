@@ -183,7 +183,8 @@ def brow(rig, f, mm, side=('L', 'R')):
     sd = sad_at(rig, f)
     for s in side:
         sg = 1 if s == 'L' else -1
-        for b, v in (('oculi01.', Vector((-sg * sd * 0.001, 0, mm / 1000.0 + sd * 0.005))), ('oculi02.', Vector((0, 0, mm / 1000.0 - sd * 0.001)))):
+        mm_ = mm * 1.6
+        for b, v in (('oculi01.', Vector((-sg * sd * 0.001, 0, mm_ / 1000.0 + sd * 0.005))), ('oculi02.', Vector((0, 0, mm_ / 1000.0 - sd * 0.001)))):
             bn = rig.data.bones[b + s]
             loc = bn.matrix_local.to_3x3().inverted() @ v
             C.key_bone(rig, b + s, f, loc=tuple(loc))
@@ -198,7 +199,7 @@ def mouth(rig, f, smile=0.0, open_=0.0):
             bn = rig.data.bones[b + s]
             loc = bn.matrix_local.to_3x3().inverted() @ (Vector(v) * smile)
             C.key_bone(rig, b + s, f, loc=tuple(loc))
-        R.key_rot('orbicularis04.' + s, f, [('X', max(0.0, smile) * 7)])
+        R.key_rot('orbicularis04.' + s, f, [('X', max(0.0, smile) * 4)])
 
 def warm_skin(objs, col=(0.95, 0.6, 0.45), k=0.22):
     for o in objs:
@@ -489,7 +490,7 @@ for grp in ([v for v in low if v.x < mid], [v for v in low if v.x >= mid]):
     c = sum(grp, Vector()) / len(grp)
     allg = [v for v in vs if abs(v.x - c.x) < 0.2 and abs(v.y - c.y) < 0.2 and v.z < zmin + 0.06]
     rad = max(((v - c).to_2d().length for v in allg), default=0.1) * 0.85
-    d = obj('S2_LampGlow%d' % len(DOMES), bpy.ops.mesh.primitive_cylinder_add, loc=(c.x, c.y, zmin - 0.004), radius=max(rad, 0.08), depth=0.006, m=lamp_bulbm)
+    d = obj('S2_LampGlow%d' % len(DOMES), bpy.ops.mesh.primitive_cylinder_add, loc=(c.x, c.y, zmin - 0.004), radius=max(rad * 0.7, 0.06), depth=0.006, m=lamp_bulbm)
     DOMES.append(Vector((c.x, c.y, zmin - 0.008)))
 lampc0 = DOMES[0]
 or_spot = light('S2_LampSpot', 'SPOT', (lampc0.x, lampc0.y, lampc0.z - 0.02), (X2, 0.85, 0.95), 0, (1, 0.97, 0.9), 0.3, spot=55)
@@ -572,7 +573,7 @@ glb('S4_Shelf', 'bookshelf.glb', (X4 - 1.05, 1.0, 0.0), 1.75, 'z')
 glb('S4_Plant', 'plant.glb', (X4 + 1.2, 0.9, 0.0), 1.0, 'z')
 glb('S4_DeskLamp', 'desklamp.glb', (X4 - 0.5, -0.62, DESK_Z), 0.45, 'z', rot=(0, 0, R_(-30)))
 light('S4_ScreenLight', 'AREA', (X4, -0.6, DESK_Z + 0.16), (X4, 0.05, 1.2), 14, (0.6, 0.78, 1.0), 0.3)
-light('S4_Key', 'AREA', (X4 - 1.0, -1.2, 1.8), (X4, 0.05, 1.1), 22, (1.0, 0.75, 0.55), 0.8)
+light('S4_Key', 'AREA', (X4 - 1.0, -1.2, 1.8), (X4, 0.05, 1.1), 36, (1.0, 0.72, 0.5), 0.8)
 light('S4_DeskLampL', 'POINT', (X4 - 0.45, -0.55, DESK_Z + 0.38), (X4, -0.5, DESK_Z), 18, (1.0, 0.7, 0.4), 0.05)
 light('S4_Rim', 'AREA', (X4 + 0.8, 0.9, 1.7), (X4, 0.05, 1.1), 70, (0.8, 0.5, 1.0), 0.6)
 light('S4_Fill', 'AREA', (X4 + 1.0, -1.0, 0.9), (X4, 0.05, 1.0), 8, (0.3, 0.5, 1.0), 1.0)
@@ -585,8 +586,8 @@ gB, oB = make_girl('MiaB', 0.15, TOP_A, loc=(X2, 0, 0))
 g13, o13 = make_girl('Mia13', 0.26, (0.05, 0.55, 0.6), clothes=('female_casualsuit02',), loc=(X3, 0.15, 0))
 g19, o19 = make_girl('Mia19', 0.38, (0.95, 0.7, 0.1), clothes=('female_casualsuit02',), loc=(X4, -0.06, 0))
 k1, ok1 = make_kid('KidA', 0.27, 1.0, (0.1, 0.6, 0.15), 'short02', (0.12, 0.07, 0.04), 'young_african_male', {'african': 0.9, 'caucasian': 0.1, 'asian': 0.0}, (X3 + 1.0, 0.3, 0), -62, ('male_casualsuit02',))
-k2, ok2 = make_kid('KidB', 0.26, 0.0, (0.9, 0.45, 0.05), 'bob01', (0.1, 0.06, 0.03), 'young_asian_female', {'asian': 0.9, 'caucasian': 0.1, 'african': 0.0}, (X3 + 1.35, 0.4, 0), -40, ('female_casualsuit01',))
-k3, ok3 = make_kid('KidC', 0.28, 1.0, (0.25, 0.25, 0.8), 'short04', (0.5, 0.3, 0.12), 'young_caucasian_male', None, (X3 + 1.7, 0.25, 0), -50, ('male_casualsuit04',))
+k2, ok2 = make_kid('KidB', 0.26, 0.0, (0.08, 0.2, 0.8), 'bob01', (0.1, 0.06, 0.03), 'young_asian_female', {'asian': 0.9, 'caucasian': 0.1, 'african': 0.0}, (X3 + 1.35, 0.4, 0), -40, ('female_casualsuit01',))
+k3, ok3 = make_kid('KidC', 0.28, 1.0, (0.8, 0.08, 0.12), 'short04', (0.5, 0.3, 0.12), 'young_caucasian_male', None, (X3 + 1.7, 0.25, 0), -50, ('male_casualsuit04',))
 
 # OR girl lies on her back on the table: head toward +y, face up
 gB.rotation_euler = (R_(-90), 0, 0)
@@ -732,7 +733,7 @@ for f in (b2 + 15, b2 + 50, b2 + 85):
     brow(gA, f, 0); brow(gA, f + 8, -1.5); brow(gA, f + 16, 0)
 # beats 5-7: sling demo
 lids(gA, b5 - 1, DROOP); brow(gA, b5 - 1, 0)
-cut_open(cutA, b5 - 1, 0.024); cut_open(cutA, b7 + 60, 0.024); cut_open(cutA, b7 + 100, 1e-4)
+cut_open(cutA, b5 - 1, 0.029); cut_open(cutA, b7 + 60, 0.029); cut_open(cutA, b7 + 100, 1e-4)
 head_turn(gA, b5 - 1, 0, 0, 0)
 def brow_blink(rig, f, up=7.0, hold=20, ramp=14, mat_=None):
     brow(rig, f, 0); lids(rig, f, DROOP)
@@ -757,12 +758,18 @@ lids(gA, b3 - 40, DROOP); lids(gA, b3 - 22, 1.0); lids(gA, b5 - 2, 1.0)
 for f in (b7 + 40, b7 + 120, b7 + 190):
     brow_blink(gA, f, up=6, hold=10, ramp=12)
 lids(gA, b7 + 240, 0.25); brow(gA, b7 + 240, 4)
-mouth(gA, 1, -0.7, 0); mouth(gA, b3, -0.7, 0); mouth(gA, b5 - 1, -0.2, 0); mouth(gA, b7 + 190, -0.1, 0); mouth(gA, b7 + 250, 1.1, 0.8)
+mouth(gA, 1, -0.7, 0); mouth(gA, b3, -0.7, 0); mouth(gA, b5 - 1, -0.2, 0); mouth(gA, b7 + 190, -0.1, 0); mouth(gA, b7 + 250, 1.6, 1.2)
 head_turn(gA, b7 + 200, 0, 0, 0); head_turn(gA, b7 + 280, 4, 3, 3)
 
 # opening shock image: a tear wells on the lower lid and rolls down her cheek
-tearm = mat('Tear', (0.8, 0.9, 1.0), 0.02, coat=1.0, alpha=0.35)
-tearm.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = 0.0
+tearm = mat('Tear', (0.8, 0.9, 1.0), 0.02)
+_tn = tearm.node_tree; _tp = _tn.nodes['Principled BSDF']; _tp.inputs['Alpha'].default_value = 1.0
+_tr = _tn.nodes.new('ShaderNodeBsdfTransparent'); _gl = _tn.nodes.new('ShaderNodeBsdfGlossy'); _gl.inputs['Roughness'].default_value = 0.02
+_fr = _tn.nodes.new('ShaderNodeFresnel'); _fr.inputs['IOR'].default_value = 1.8
+_mx = _tn.nodes.new('ShaderNodeMixShader'); _tn.links.new(_fr.outputs[0], _mx.inputs[0]); _tn.links.new(_tr.outputs[0], _mx.inputs[1]); _tn.links.new(_gl.outputs[0], _mx.inputs[2])
+_em = _tn.nodes.new('ShaderNodeEmission'); _em.inputs['Color'].default_value = (0.85, 0.93, 1.0, 1); _em.inputs['Strength'].default_value = 0.25
+_ad = _tn.nodes.new('ShaderNodeAddShader'); _tn.links.new(_mx.outputs[0], _ad.inputs[0]); _tn.links.new(_em.outputs[0], _ad.inputs[1])
+_tn.links.new(_ad.outputs[0], _tn.nodes['Material Output'].inputs['Surface'])
 tearm.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value = 1.33
 tear = obj('S1_Tear', bpy.ops.mesh.primitive_uv_sphere_add, loc=(0, 0, 0), radius=1, m=tearm, segments=24, ring_count=12)
 tear.data.polygons.foreach_set('use_smooth', [True] * len(tear.data.polygons))
@@ -787,7 +794,7 @@ lids(gB, 1, 1.0); brow(gB, 1, 0)
 breathe(gB, b3, b5 + 20, amp=1.0, period=180)
 lamp_bulbm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0.5
 es = lamp_bulbm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
-for f, v in ((1, 0.6), (b3 + 112, 0.6), (b3 + 118, 25), (b3 + 136, 12)):
+for f, v in ((1, 0.6), (b3 + 112, 0.6), (b3 + 118, 7), (b3 + 136, 4)):
     es.default_value = v; es.keyframe_insert('default_value', frame=f)
 for f, v in ((1, 0), (b3 + 112, 0), (b3 + 118, 600), (b3 + 150, 450)):
     or_spot.data.energy = v; or_spot.data.keyframe_insert('energy', frame=f)
@@ -807,15 +814,15 @@ def along(u):
             w_ = (L_ - seglen[k - 1]) / max(1e-9, seglen[k] - seglen[k - 1])
             return line[k - 1].lerp(line[k], w_), (line[k] - line[k - 1]).normalized()
     return line[-1], (line[-1] - line[-2]).normalized()
-needlem = mat('NeedleGlow', (0.85, 0.9, 0.95), 0.15, metal=1.0, emit=(0.3, 1, 0.3), estr=0.6)
-needle = obj('S2_Needle', bpy.ops.mesh.primitive_cone_add, loc=(0, 0, 0), radius1=0.0009, depth=0.011, m=needlem)
+needlem = mat('NeedleGlow', (0.6, 1, 0.6), 0.3, emit=(0.4, 1, 0.4), estr=12)
+needle = obj('S2_ThreadSpark', bpy.ops.mesh.primitive_uv_sphere_add, loc=(0, 0, 0), radius=0.0011, m=needlem)
 T0, T1 = b4 + 110, b5 - 60
 NEEDLE = {}
 for f in range(T0, T1 + 1, 3):
     u = (f - T0) / (T1 - T0); u = u * u * (3 - 2 * u) * 0.7 + u * 0.3
     slingB.data.bevel_factor_end = max(0.002, u); slingB.data.keyframe_insert('bevel_factor_end', frame=f)
     p_, d_ = along(u)
-    needle.location = p_ + d_ * 0.0035; needle.rotation_euler = d_.to_track_quat('Z', 'Y').to_euler()
+    needle.location = p_
     needle.keyframe_insert('location', frame=f); needle.keyframe_insert('rotation_euler', frame=f)
     NEEDLE[f] = p_.copy()
 slingB.data.bevel_factor_end = 0.002; slingB.data.keyframe_insert('bevel_factor_end', frame=1)
@@ -828,6 +835,10 @@ node_key(cutB['shellmat'], 'FrontGlow', b5 - 70, 0); node_key(cutB['shellmat'], 
 
 # --- corridor: Mia13 at her locker, classmates point and whisper
 lids(g13, 1, 0.3); brow(g13, 1, 0)
+R13 = Rig(g13)
+for f_, a_ in ((b8, 2), (b8 + 150, 3), (b8 + 200, 10), (b9, 12)):
+    R13.key_rot('spine03', f_, [('X', a_)])
+head_turn(k1, b8, 0, 0, 0); head_turn(k1, b8 + 150, -22, 4, 0); head_turn(k1, b8 + 250, -18, 2, 0)
 breathe(g13, b8 - 20, b9 + 20, amp=1.4, period=150)
 head_turn(g13, b8, 0, 0, 0); head_turn(g13, b8 + 90, -20, 4, 0); head_turn(g13, b8 + 150, -26, 6, 0)
 head_turn(g13, b8 + 230, -5, 18, 0); head_turn(g13, b9, 0, 20, 0)
@@ -857,10 +868,10 @@ k3r = Rig(k3); k3r.key_rot('neck01', b8, [('Z', 0)]); k3r.key_rot('neck01', b8 +
 # --- bedroom: Mia19 reads, hearts and comment bubbles stream up from the screen, she smiles
 lids(g19, 1, 0.15); brow(g19, 1, 0); mouth(g19, 1, 0.15, 0)
 breathe(g19, b9 - 20, END, amp=1.0, period=170)
-head_turn(g19, b9, 0, 4, 0); head_turn(g19, b9 + 40, 0, 10, 0); head_turn(g19, b9 + 120, 0, 6, 0); head_turn(g19, b9 + 260, 4, -2, 3)
+head_turn(g19, b9, 0, 4, 0); head_turn(g19, b9 + 40, 0, 10, 0); head_turn(g19, b9 + 120, 0, 6, 0); head_turn(g19, b9 + 260, 4, -2, 3); head_turn(g19, END - 70, 2, -6, 2); head_turn(g19, END, 2, -7, 2)
 brow_blink(g19, b9 + 140, up=6, hold=10, ramp=12)
 brow_blink(g19, b9 + 300, up=6, hold=10, ramp=12)
-lids(g19, b9 + 330, 0.2)
+lids(g19, b9 + 330, 0.1); lids(g19, END - 60, 0.05)
 mouth(g19, b9 + 160, 0.2, 0); mouth(g19, b9 + 230, 1.6, 2.0); mouth(g19, END, 1.6, 2.0)
 heartm = mat('HeartPink', (1.0, 0.15, 0.4), 0.3, emit=(1.0, 0.15, 0.4), estr=3, coat=0.6)
 bubm = mat('Bubble', (0.95, 0.97, 1.0), 0.3, emit=(0.8, 0.9, 1.0), estr=1.2)
@@ -878,7 +889,8 @@ def heart_mesh(name):
     bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join()
     h = bpy.context.active_object; h.name = name
     h.data.materials.clear(); h.data.materials.append(heartm)
-    sm = h.modifiers.new('ss', 'SUBSURF'); sm.levels = 1; sm.render_levels = 2
+    sm = h.modifiers.new('ss', 'SUBSURF'); sm.levels = 2; sm.render_levels = 3
+    for pg in h.data.polygons: pg.use_smooth = True
     return h
 heart_proto = heart_mesh('S4_HeartProto')
 def bubble_mesh(name):
@@ -901,7 +913,7 @@ for i in range(18):
     f0 = b9 + 150 + i * 8
     dur = 150
     ang = random.choice((-1, 1)) * random.uniform(0.45, 1.0)
-    end = spawn + Vector((ang * 0.75, random.uniform(0.15, 0.35), random.uniform(0.35, 0.75)))
+    end = spawn + Vector((ang * random.uniform(0.55, 0.85), random.uniform(-0.2, -0.05), random.uniform(0.35, 0.75)))
     start = spawn + Vector((ang * 0.12, 0, 0))
     o.rotation_euler = (0, 0, 0)
     for f, s, p in ((f0 - 1, 0.0001, start), (f0, 0.0001, start), (f0 + 20, sz * 1.15, start.lerp(end, 0.15)), (f0 + 30, sz, start.lerp(end, 0.22)), (f0 + dur, sz, end)):
@@ -921,8 +933,8 @@ eA = eyeP(gA); fA = faceP(gA); eB = eyeP(gB); fB = faceP(gB); e13 = faceP(g13); 
 def eyeAt(rig, f, s='L'):
     sc.frame_set(int(f)); bpy.context.view_layer.update()
     pb = rig.pose.bones['eye.' + s]; return rig.matrix_world @ pb.head, (rig.matrix_world.to_3x3() @ (pb.tail - pb.head)).normalized()
-def irisKey(rig, f, dist=0.03, lens=60):
-    e, d = eyeAt(rig, f); return (f, e + d * dist, e, lens)
+def irisKey(rig, f, dist=0.03, lens=60, s='L'):
+    e, d = eyeAt(rig, f, s); return (f, e + d * dist, e, lens)
 eA_L13 = eyeP(g13, 'L'); eA_L19 = eyeP(g19, 'L')
 V = Vector
 # segments: list of keys (frame, cam_pos, target, lens)
@@ -935,19 +947,21 @@ SEG.append([
     (b1 + 300, fA + V((0.13, -0.30, 0.03)), fA + V((0.02, 0, 0.0)), 50),
     (b2 + 50, fA + V((0.06, -0.34, -0.01)), fA + V((0, 0, -0.01)), 50),
     (b3 - 45, fA + V((-0.03, -0.30, -0.01)), fA + V((0, 0, 0.0)), 50),
-    irisKey(gA, b3 - 1, 0.028),
+    irisKey(gA, b3 - 12, 0.09),
+    irisKey(gA, b3 - 1, 0.04),
 ])
 # S2 beat 3-4: from the lamp disc, crane down to her face, macro to the eye, ride the sling
 lampc = lampc0
 SEG.append([
-    irisKey(gB, b3, 0.028),
+    irisKey(gB, b3, 0.04),
+    irisKey(gB, b3 + 12, 0.10),
     (b3 + 45, eB + V((0.04, -0.06, 0.22)), fB, 45),
-    (b3 + 110, V((X2 + 0.9, fB.y - 0.9, 1.45)), V((X2, fB.y, 1.45)), 24),
-    (b3 + 200, V((X2 + 0.6, fB.y - 0.55, 1.45)), fB + V((0, 0, 0.12)), 30),
+    (b3 + 110, V((X2 + 0.55, fB.y - 1.2, 1.55)), V((X2, fB.y + 0.05, 1.5)), 24),
+    (b3 + 200, V((X2 + 0.35, fB.y - 0.95, 1.6)), V((X2, fB.y + 0.05, 1.35)), 26),
     (b4 - 40, fB + V((0.25, -0.45, 0.35)), fB, 50),
     (b4 + 60, eB + V((0.05, -0.09, 0.15)), eB + V((0, 0, 0.004)), 60),
 ] + [(f, (NEEDLE[f] + eB) / 2 + V((0.03 * math.cos(k * 0.9), -0.05, 0.085)), (NEEDLE[f] + eB) / 2, 60) for k, f in enumerate(sorted(NEEDLE)[::12])] + [
-    (b5 - 30, eB + V((-0.01, -0.03, 0.07)), eB + V((0, 0.006, 0.02)), 60),
+    (b5 - 14, eB + V((-0.01, -0.03, 0.07)), eB + V((0, 0.006, 0.02)), 60),
     (b5 - 1, eB + V((0.0, -0.02, 0.05)), eB + V((0, 0.010, 0.02)), 60),
 ])
 # S1 beats 5-7: same anatomy view on awake Mia, pull back, orbit, push into iris
@@ -962,22 +976,23 @@ SEG.append([
     (b7, eA + V((-0.05, -0.12, 0.01)), eA + V((0, 0, 0.006)), 55),
     (b7 + 120, fA + V((-0.08, -0.32, 0.01)), fA, 50),
     (b7 + 260, fA + V((0.04, -0.30, 0.0)), fA, 50),
-    irisKey(gA, b8 - 22, 0.07),
-    irisKey(gA, b8 - 1),
+    irisKey(gA, b8 - 14, 0.10),
+    irisKey(gA, b8 - 1, 0.045),
 ])
 # S3 beat 8: out of Mia13's iris, pull back + low arc showing the kids, back into her iris
 SEG.append([
-    irisKey(g13, b8),
+    irisKey(g13, b8, 0.045, s='R'),
+    irisKey(g13, b8 + 12, 0.11, s='R'),
     (b8 + 60, e13 + V((0.1, -0.6, -0.02)), e13 + V((0.05, 0, -0.05)), 40),
-    (b8 + 170, e13 + V((-0.3, -2.3, -0.55)), e13 + V((0.6, 0.15, -0.3)), 30),
+    (b8 + 170, e13 + V((-0.2, -1.7, -0.4)), e13 + V((0.55, 0.15, -0.25)), 30),
     (b8 + 300, e13 + V((-0.25, -0.75, -0.1)), e13 + V((0.05, 0, -0.03)), 45),
-    irisKey(g13, b9 - 22, 0.07),
-    irisKey(g13, b9 - 1),
+    irisKey(g13, b9 - 14, 0.10, s='R'),
+    irisKey(g13, b9 - 1, 0.045, s='R'),
 ])
 # S4 beat 9: out of Mia19's iris, pull back over the laptop, rising orbit through hearts
 SEG.append([
-    irisKey(g19, b9),
-    irisKey(g19, b9 + 18, 0.09),
+    irisKey(g19, b9, 0.045, s='R'),
+    irisKey(g19, b9 + 12, 0.11, s='R'),
     (b9 + 60, e19 + V((0.0, -0.42, 0.02)), e19 + V((0, 0, -0.03)), 45),
     (b9 + 150, e19 + V((0.05, -1.15, 0.0)), e19 + V((0, 0, -0.18)), 35),
     (b9 + 280, e19 + V((0.55, -1.0, 0.12)), e19 + V((0, -0.2, -0.12)), 35),
