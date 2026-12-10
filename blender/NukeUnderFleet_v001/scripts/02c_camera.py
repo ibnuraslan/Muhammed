@@ -38,8 +38,8 @@ CAMK = [
     (PULV - 54, lambda: P(-820.0, 300.0, 70.0), lambda: P(0.0, 0.0, 260.0),   24),
     (B[5],     lambda: P(-900.0, 1000.0, 220.0), lambda: P(0.0, 0.0, 520.0),  24),
     # B6: from the north, the destroyer rolling and going under, the column behind it (no ship between, surge not yet out)
-    (B[5] + 81, lambda: P(-300.0, 750.0, 120.0), lambda: P(-170.0, 195.0, 15.0), 35),
-    (B[6],     lambda: P(-200.0, 600.0, 36.0), lambda: P(-170.0, 195.0, 8.0),   50),
+    (B[5] + 81, lambda: P(-700.0, 380.0, 120.0), lambda: P(-170.0, 195.0, 15.0), 35),
+    (B[6],     lambda: P(-520.0, 80.0, 32.0), lambda: P(-170.0, 195.0, 6.0),   50),
     # B7: rising above the low base surge as it rolls out over the carrier; wide over the survivors
     (B[6] + 91, lambda: P(-350.0, 700.0, 160.0), lambda: P(-560.0, 330.0, 10.0), 35),
     (B[6] + 181, lambda: P(-505.0, 540.0, 80.0), lambda: P(-600.0, 330.0, 8.0), 50),

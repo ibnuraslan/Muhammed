@@ -272,7 +272,7 @@ for f, v in RINGK:
     O["FX_Ring"].location = v; O["FX_Ring"].keyframe_insert("location", frame=f)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], 1, False)
-vis(O["FX_ColumnCloud"], DET + 50, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[6] - 30, True)       # opaque crest puffs break the surge body's silhouette
+vis(O["FX_ColumnCloud"], DET + 50, True); vis(O["FX_SprayJets"], DET + 10, True); vis(O["FX_CapCloud"], PULV - 40, True); vis(O["FX_SurgeCloud"], B[6] - 30, False)       # the surge is the continuous mist bank only (crest puffs read as beads)
 vis(O["FX_SurgeBody"], 1, False); vis(O["FX_SurgeBody"], B[6] - 30, True); vis(O["FX_SurgeBody"], B[7] + 62, False); vis(O["FX_SurgeCloud"], B[7] + 62, False)
 for nm in ("FX_ColumnCloud", "FX_CapCloud", "FX_SprayJets", "FX_SurgeCloud"):
     vis(O[nm], B[7] + 194, False)
