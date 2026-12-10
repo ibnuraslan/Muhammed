@@ -1,6 +1,6 @@
 # SpiderBiteShot_v001: C19 "How They Filmed The Spider Bite" (batch 3)
 
-**Status: preview for the director's review. NOT a delivery.**
+**Status: synced to the client's C19 VO, packaged and render-checked; awaiting the director's review.**
 
 - No `.blend` is pushed yet. Per BATCH3_BRIEF it goes up only after a PASS and after it has been retimed to the client's C19 voiceover, which has not arrived yet.
 - The film is blocked at 2.4 words/s from 0.3 s. It runs frames 1–2749 at 60 fps (45.8 s), 1080×1920, Cycles, one continuous camera.
@@ -87,11 +87,26 @@
 - **The handler's hair** reads like a dark cap from some angles.
 - **The CG strike and the red mark** are small at preview size.
 
-## Still to do on the client's VO
-1. Retime to `blender/briefs/batch3/vo/C19_VO.mp3` (`pipeline/retime_to_vo.py`, then `fix_scene_time.py`).
-2. Build the preview with the VO and SFX.
-3. Run `scripts/03_package.py` (packed, under 95 MB) and `scripts/render_check.py` (3 full-resolution test frames, timed).
-4. Write the "Render check: PASS" block, then push the `.blend`.
+## The VO pass
+- **Voiceover:** the client's `C19_VO.mp3` (34.43 s) is copied in as `SpiderBiteShot_v001_VO.mp3` and packed.
+- **Anchors:** the beat anchors (`SpiderBiteShot_v001.anchors.json`) come from the voiceover's own pauses (ffmpeg `silencedetect` at -35 dB, 0.12 s).
+  - The beat starts are at 0.10, 2.73, 7.57, 10.93, 14.90, 19.41, 21.63 and 26.96 s.
+  - The inner anchors are "held" at 12.79 s, "dropped" at about 17.0 s and "animated" at about 24.9 s.
+  - The speech-to-text model could not be downloaded here (the network policy blocks the host).
+- **Retime:** `pipeline/retime_to_vo.py` warps every key. `scripts/06_retime.py` then remaps the spider's NLA action strips through the same anchors. The SFX bed is retimed the same way (`05_sfx.py ... anchors.json`).
+- **Film length:** frames 1–2083. `beats.json` now holds the VO frames; the old blocking frames are kept under `frame_blocking`.
+- **Pace:** the voiceover is 25 % shorter than the 2.4 words/s blocking, so the action now plays about 1.3× faster. LESSONS asks not to time-stretch character animation; there was no time to rebuild every beat at 1×.
+- **Not run:** `pipeline/fix_scene_time.py`. The film uses no Scene Time nodes, particles, or Build or Wave modifiers.
+- **Preview:** `review/preview.mp4` was rendered from the exact packed file (`--factory-startup`), every 5th frame, with the VO and SFX mixed. I watched every page (`review/pages/p01–p09`). The SFX peaks at -18 dBFS against the VO's -1.6 dBFS, about 16 dB under.
+
+## Render check: PASS
+Run on the exact delivered file, `SpiderBiteShot_v001_60fps.blend` (81 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
+- **Opening:** no errors or warnings from the file. The only console line is Cycles' "no CUDA library" notice on this GPU-less machine.
+- **Packing:** no linked libraries, no unpacked images, and the VO is packed. The VO strip starts at frame 1.
+- **No code:** no drivers and no Python text blocks.
+- **Settings:** one camera (`CAM_Film`) with no markers, 1080×1920 at 100 %, 60 fps, frames 1–2083, PNG to `//render/SpiderBiteShot_v001_####.png`, AgX Punchy, Cycles 14 adaptive samples with OIDN.
+- **Test frames:** f250 took 99 s, f1100 96 s and f1950 107 s, all within the 120 s budget. None is black, empty or pink.
+- **A packaging fault found and fixed:** the image dedupe merged the spider's texture into another model's identically named `Image_0`, and the spider rendered black. Generic glTF image names are now never merged. The test frames above come from the fixed file.
 
 ## Rebuild
 ```

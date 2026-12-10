@@ -6,10 +6,21 @@ import sys, wave
 import numpy as np
 SR = 48000
 END = int(sys.argv[2]) if len(sys.argv) > 2 else 2749
+# optional 3rd arg: the VO anchors.json -> every event frame goes through the same piecewise-linear warp as the film
+import json
+AN = None
+if len(sys.argv) > 3:
+    cfg = json.load(open(sys.argv[3])); AN = [(o, n if n is not None else 1 + round(t * cfg.get("fps", 60))) for o, n, t in cfg["anchors"]]
+def warp(x):
+    if AN is None: return x
+    if x <= AN[0][0]: return AN[0][1] + (x - AN[0][0])
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
 N = int((END / 60.0 + 0.5) * SR)
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(19)
-def t_of(f): return (f - 1) / 60.0
+def t_of(f): return (warp(f) - 1) / 60.0
 def add(sig, f, gain=1.0, pan=0.0):
     i = int(t_of(f) * SR); j = min(N, i + len(sig))
     if j <= i: return

@@ -1,0 +1,72 @@
+{
+ "fps": 60,
+ "end": 2083,
+ "anchors": [
+  [
+   1,
+   1,
+   null
+  ],
+  [
+   19,
+   null,
+   0.1
+  ],
+  [
+   219,
+   null,
+   2.73
+  ],
+  [
+   644,
+   null,
+   7.57
+  ],
+  [
+   919,
+   null,
+   10.93
+  ],
+  [
+   1069,
+   null,
+   12.79
+  ],
+  [
+   1244,
+   null,
+   14.9
+  ],
+  [
+   1419,
+   null,
+   17.0
+  ],
+  [
+   1569,
+   null,
+   19.41
+  ],
+  [
+   1719,
+   null,
+   21.63
+  ],
+  [
+   1944,
+   null,
+   24.9
+  ],
+  [
+   2094,
+   null,
+   26.96
+  ],
+  [
+   2749,
+   null,
+   34.7
+  ]
+ ],
+ "source": "C19_VO.mp3 34.43 s; beat starts from the VO's pauses (ffmpeg silencedetect -35 dB/0.12 s); inner anchors 'held' 12.79, 'dropped' 17.0 (est.), 'animated' 24.9 (est.); ASR model download blocked by the network policy"
+}

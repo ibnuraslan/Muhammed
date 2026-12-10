@@ -19,7 +19,7 @@ sc.render.filepath = "//render/" + name + "_####.png"; sc.render.image_settings.
 sc.render.image_settings.color_mode = 'RGB'
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
 sc.render.fps, sc.render.fps_base = 60, 1.0
-sc.frame_start, sc.frame_end = 1, 2749
+sc.frame_start, sc.frame_end = 1, 2083
 # render-time budget (<= 120 s per 1080x1920 frame on a 4-core CPU): adaptive 14 samples with OIDN, short light paths
 cy = sc.cycles
 cy.samples = 14; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4
@@ -30,6 +30,8 @@ except Exception: pass
 first = {}
 for im in list(bpy.data.images):
     key = re.sub(r"\.\d{3}$", "", im.name)
+    if key.startswith(("Image_", "Untitled")):          # generic glTF names: different models share them, never merge
+        continue
     if key in first and im.size[:] == first[key].size[:]:
         im.user_remap(first[key]); bpy.data.images.remove(im)
     else:
