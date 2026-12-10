@@ -189,7 +189,7 @@ M_WALL = cave_wall_mat(); M_STRATA = strata_mat()
 # ================================================================== rock: carve, then split by construction (two boxes)
 cutters = []
 for i, (nm, pts) in enumerate(PASS.items()):
-    t = tube_mesh("CUT_" + nm, pts, seed=i * 3.1, rough=0.06 if nm in ("WRONG", "CRACK") else 0.08)
+    t = tube_mesh("CUT_" + nm, pts, seed=i * 3.1, rough=0.03 if nm == "WRONG" else (0.06 if nm == "CRACK" else 0.08))
     t.data.materials.append(M_WALL); cutters.append(t)
 for i, (nm, (c, r)) in enumerate(CHAMBERS.items()):
     b = blob("CUT_" + nm, c, r, seed=7 + i); b.data.materials.append(M_WALL); cutters.append(b)
@@ -236,12 +236,19 @@ _nt.links.new(_d.outputs["Color"], _hs.inputs["Color"]); _nt.links.new(_hs.outpu
 _p.inputs["Roughness"].default_value = 0.85
 
 # ================================================================== entrance: concrete plug (grows in 02), chute, plaque on a boulder
-M_CONC = mat("M_Concrete", (0.24, 0.23, 0.22), rough=0.6)
+M_CONC = mat("M_Concrete", (0.24, 0.23, 0.22), rough=0.18, coat=0.7)
 _nt = M_CONC.node_tree; _p = _nt.nodes["Principled BSDF"]
 _nz = _nt.nodes.new("ShaderNodeTexNoise"); _nz.inputs["Scale"].default_value = 18.0; _nz.inputs["Detail"].default_value = 6.0
 _bp = _nt.nodes.new("ShaderNodeBump"); _bp.inputs["Strength"].default_value = 0.6
 _cv = _nt.nodes.new("ShaderNodeValToRGB"); _cv.color_ramp.elements[0].color = (0.16, 0.155, 0.15, 1); _cv.color_ramp.elements[1].color = (0.34, 0.33, 0.31, 1)
-_nt.links.new(_nz.outputs["Fac"], _cv.inputs["Fac"]); _nt.links.new(_cv.outputs["Color"], _p.inputs["Base Color"])
+_nt.links.new(_nz.outputs["Fac"], _cv.inputs["Fac"])
+_vo = _nt.nodes.new("ShaderNodeTexVoronoi"); _vo.inputs["Scale"].default_value = 90.0
+_vr = _nt.nodes.new("ShaderNodeValToRGB"); _vr.color_ramp.elements[0].position = 0.0; _vr.color_ramp.elements[0].color = (0.62, 0.58, 0.52, 1)
+_vr.color_ramp.elements[1].position = 0.12; _vr.color_ramp.elements[1].color = (0, 0, 0, 1)
+_nt.links.new(_vo.outputs["Distance"], _vr.inputs["Fac"])
+_ag = _nt.nodes.new("ShaderNodeMix"); _ag.data_type = 'RGBA'; _ag.blend_type = 'ADD'; _ag.inputs["Factor"].default_value = 1.0
+_nt.links.new(_cv.outputs["Color"], _ag.inputs["A"]); _nt.links.new(_vr.outputs["Color"], _ag.inputs["B"])
+_nt.links.new(_ag.outputs["Result"], _p.inputs["Base Color"])
 _nt.links.new(_nz.outputs["Fac"], _bp.inputs["Height"]); _nt.links.new(_bp.outputs["Normal"], _p.inputs["Normal"])
 # plug: the shaft cutter re-used as a positive solid, trimmed to y>=0 (the open cross-section) and z in [-1.7, 0]
 plug = bpy.data.objects["CUT_SHAFT"].copy(); plug.data = plug.data.copy(); plug.name = "CONCRETE_Plug"; C_SET.objects.link(plug)
@@ -261,7 +268,7 @@ _pt = bpy.data.textures.new("conc_lumps", 'CLOUDS'); _pt.noise_scale = 0.12
 _pm = plug.modifiers.new("sub", 'SUBSURF'); _pm.levels = 2; _pm.render_levels = 2
 _pd = plug.modifiers.new("lumps", 'DISPLACE'); _pd.texture = _pt; _pd.strength = 0.012; _pd.mid_level = 0.5
 # concrete stream (a slightly wobbly column) and the chute it comes from
-bpy.ops.mesh.primitive_cylinder_add(radius=0.085, depth=1.0, location=(0, 0.25, 0.5), vertices=20)
+bpy.ops.mesh.primitive_cylinder_add(radius=0.12, depth=1.0, location=(0, 0.25, 0.5), vertices=24)
 STREAM = bpy.context.active_object; STREAM.name = "CONCRETE_Stream"; STREAM.data.materials.append(M_CONC); to_col(STREAM, C_FX)
 for v in STREAM.data.vertices: v.co.x += 0.015 * math.sin(v.co.z * 9); v.co.y += 0.012 * math.cos(v.co.z * 7)
 STREAM.data.transform(Matrix.Translation((0, 0, -0.5)))              # origin at the top
@@ -418,7 +425,7 @@ def verts_world(objs, filt=None):
 def bbox(pts):
     return Vector([min(p[i] for p in pts) for i in range(3)]), Vector([max(p[i] for p in pts) for i in range(3)])
 M_BLACK = mat("M_BlackRubber", (0.015, 0.015, 0.018), rough=0.55)
-M_LENS = mat("M_LampLens", (1, 1, 0.95), emit=((1.0, 0.93, 0.78), 1.6))
+M_LENS = mat("M_LampLens", (1, 1, 0.95), emit=((1.0, 0.93, 0.78), 0.8))
 M_HELM = {"Caver": mat("M_HelmCaver", (1.0, 0.72, 0.0), rough=0.28, coat=0.6),
           "Rescuer1": mat("M_HelmR1", (0.95, 0.95, 0.93), rough=0.28, coat=0.6),
           "Rescuer2": mat("M_HelmR2", (0.95, 0.30, 0.02), rough=0.28, coat=0.6)}
@@ -665,7 +672,7 @@ cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 12
 cy.caustics_reflective = False; cy.caustics_refractive = False
 sc.render.use_persistent_data = True
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.3
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 2
 try:
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
