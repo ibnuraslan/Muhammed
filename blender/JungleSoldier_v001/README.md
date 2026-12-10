@@ -2,10 +2,33 @@
 
 **Film:** He Kept Fighting A War That Had Ended 30 Years Earlier
 
-**Status: in self-QC, not delivered.**
-- The preview is blocked at 2.4 words/s from 0.3 s, giving frames 1–3392 (56.5 s).
-- It will be retimed to the client VO before packaging.
-- No .blend has been pushed yet. It is pushed only on PASS and after the VO retime.
+**Status: ON HOLD (director rule: the final fix round still failed self-QC). Not delivered; no .blend pushed.**
+- The film is retimed to the client VO (`JungleSoldier_v001_VO.mp3`, 43.0 s): frames 1–2700. The retime anchors are in `JungleSoldier_v001.anchors.json`; every character beat runs at 1.30× or slower.
+- Latest preview: `review/preview.mp4` (preview 8, VO + SFX, every 5th frame at 270×480).
+- SFX bed: `review/sfx_mix.wav`. It is synthesised in-house by `scripts/sfx.py` (numpy, so no third-party samples) and peaks about 12 dB under the VO.
+
+### Final-round result (preview 8)
+- **Independent review: FAIL.**
+  - After the hand-over the rifle stands upright with no hand on it, f2446–2505 (about 1 s). The commander's grip offset doesn't put his hand on the baked rifle.
+  - The full DA KRAS FILMS logo reads for only about 1.3 s (f706–783); the brief requires 1.5 s.
+- **Finger scan (`pipeline/clip_scan.py`, step 6, depth 2 cm)** flagged hands inside the body at:
+  - f1519, the sit-down, 206 points;
+  - f1891, the crouch before the rifle grab, 643 points;
+  - f2335, the salute touching the forehead, 64 points;
+  - f2401, the commander against the soldier at the hand-over, 24 points.
+- **Fixed this round:**
+  - the soldier stays on screen in the opening, the crane and the aircraft stretch (the camera stays with him at the tree, with no sky and no cloud fly-through);
+  - he walks to the rock on camera, so there is no hidden cut;
+  - the jet climbs away;
+  - the salute is at the brow;
+  - his hands rest on his knees while seated;
+  - the film ends on a close-up of his face;
+  - the packager no longer merges different models' textures that share a name (this bug had put palm bark on the big tree and pink/white missing textures on the moss in the packaged file).
+- **Render check on the packaged file** (factory-startup, 4-core CPU, nothing else running):
+  - The file checks pass: VO strip at frame 1, everything packed, 1080×1920, 60 fps, 1–2700, one camera, 114 MB.
+  - Times: f1 = 79 s, f1350 = 113 s, f2700 = 125 s. f2700 is slightly over the 120 s limit.
+  - Render settings: 12 adaptive samples (0.08) with OIDN, bounces 3/1/1/2/8, sun-shaft volume off.
+  - The packaged file (local, not pushed) has md5 584302e33870e8e3e6b3c0c8f99cc389.
 
 **Format**
 - 1080×1920, 60 fps, Cycles, AgX Punchy.
