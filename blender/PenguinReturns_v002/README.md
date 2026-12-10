@@ -1,10 +1,21 @@
-# PenguinReturns_v001: C06 "The Penguin That Kept Coming Back" (batch 3, built from scratch)
+# PenguinReturns_v002: C06 "The Penguin That Kept Coming Back" (batch 3)
 
-**Status: FAIL at the final round (preview 5, with VO + SFX). Not delivered, and the `.blend` is not pushed.** The film is retimed to the client VO (`PenguinReturns_v001_VO.mp3`, 29.7 s). It now runs frames 1–1873 (31.2 s, including a 1 s end hold); the warp anchors are in `scripts/C06.anchors.json`.
-- `review/preview.mp4` is the moving preview of the packed file (every 5th frame, 270×480, with the VO and SFX).
-- `review/sfx_mix.wav` is the SFX bed on its own (31.3 s, aligned to frame 1).
-- `review/QC_preview5.md` lists the frames still open.
-- The frame numbers in "The film" below are the pre-VO blocking frames; `beats.json` has the VO frames.
+**Status: ON HOLD.** The director's last approved pass failed the independent review. The film is not delivered and the `.blend` is not pushed.
+- **Package:** `PenguinReturns_v002_60fps.blend`, 94 MB, md5 `bbb3db794ef42fd85bd2e510ca520e2b` (kept local).
+- **Source:** v001 is untouched. v002 = v001 + `scripts/05_fixes.py` (cuts, reframes, arms, feed, hair) + `scripts/06_contacts.py` (hand/surface contacts), applied to the VO-timed file.
+- **`review/preview.mp4`:** preview 9 of the exact package (every 5th frame, 270×480, VO + SFX, 31.25 s). Pages are in `review/pages`.
+- **`review/QC_preview9.md`:** the verdict and the frames still open.
+
+**Render check: PASS.**
+- Times: frame 1 66 s, frame 430 94 s, frame 940 81 s, frame 1873 109 s (budget 120 s).
+- Libraries 0, unpacked images 0, one camera, no markers. The VO is packed at frame 1.
+
+**Texture check: CLEAN.** I checked four full-res frames of the packed file (`review/texture_check_fullres_f1_430_940_1873.jpg`). The packager has no name-based image de-duplication.
+
+**Finger scan** (`scripts/finger_scan.py`: hand skin vs every surface, every frame, with ray-parity confirmation):
+- **Table:** clean (no penetration).
+- **Cooler:** clean (+1.0 mm).
+- **Basin:** −0.9 mm contact remains at 337–533, where his right hand rests against the inner wall while washing. The director accepted it only because the hand is fully hidden behind the penguin and the basin wall (`review/basin_contact_fullres_crops_345_352_463_373.jpg`).
 
 One man, one penguin, one beach, and one continuous camera that dives under the water and comes back up with the penguin. The film is blocked at 2.4 words/s from 0.3 s (frames 1–2525, 42.1 s at 60 fps). Each beat is keyed in its own block (`beats.json`), ready to retime to the VO.
 
