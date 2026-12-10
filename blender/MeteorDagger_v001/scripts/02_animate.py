@@ -224,7 +224,7 @@ def hang_hands(rig, Hm, f, yaw):
         th = rig.matrix_world @ rig.pose.bones["upperleg01." + s_].head
         side = Matrix.Rotation(R_(yaw), 3, 'Z') @ Vector((sx, 0, 0))
         fwd = Matrix.Rotation(R_(yaw), 3, 'Z') @ Vector((0, -1, 0))
-        place_hand(rig, s_, f, th + side * 0.20 + fwd * 0.03 + Vector((0, 0, -0.12)), -side, Vector((0, 0, -1)) + fwd * 0.15, skin=0.03)
+        place_hand(rig, s_, f, th + side * 0.15 + fwd * 0.02 + Vector((0, 0, -0.14)), -side, Vector((0, 0, -1)) + fwd * 0.15, skin=0.025)
         apply_pose(rig, s_, "relaxed", f)
         key_pole(rig, s_, f, th + side * 0.5 - fwd * 0.5 + Vector((0, 0, 0.35)))
 for f in (493, 700, 2280, F_END):
@@ -597,13 +597,13 @@ def scr_c(): sc.frame_set(1500); return SCR.matrix_world.translation.copy(), (SC
 SCC, SCN = scr_c()
 SEG.append([
     (1238, macro(DL)[0], macro(DL)[1], 30, 2.8),
-    (1268, P(LX - 0.15, -1.45, 1.22), P(LX - 0.2, -0.27, 1.08), 30),                  # the scanner case: the logo reads in full
-    (1352, P(LX - 0.25, -1.30, 1.20), P(LX - 0.2, -0.27, 1.10), 30),
+    (1262, P(LX - 0.15, -1.50, 1.22), P(LX - 0.2, -0.27, 1.08), 30),                  # the scanner case: the logo reads in full
+    (1372, P(LX - 0.25, -1.38, 1.20), P(LX - 0.2, -0.27, 1.10), 30),
     (1300, DL.location + P(-0.30, -0.85, 0.95), DL.location + P(0.05, 0.1, 0.0), 26),
-    (1395, SCH + P(0.20, -0.95, -0.10), SCH + P(0, 0, -0.10), 45, 2.8),      # close on her face over the scanner
-    (1445, SCH + P(0.35, -0.85, -0.12), SCH + P(0, 0, -0.10), 50, 2.8),      # her eyes widen
-    (1490, SCC + SCN * 1.1 + P(0, 0, 0.30), SCC, 30),
-    (1537, SCC + SCN * 0.75 + P(-0.25, 0, 0.12), SCC.lerp(SCH, 0.25), 30)])     # monitor + her, the pattern on screen
+    (1412, SCH + P(0.20, -0.95, -0.10), SCH + P(0, 0, -0.10), 45, 2.8),      # close on her face over the scanner
+    (1455, SCH + P(0.35, -0.85, -0.12), SCH + P(0, 0, -0.10), 50, 2.8),      # her eyes widen
+    (1495, SCC + SCN * 1.3 + P(0.1, -0.2, 0.30), SCC.lerp(SCH, 0.35), 26),
+    (1537, SCC + SCN * 1.0 + P(0.2, -0.35, 0.15), SCC.lerp(SCH, 0.3), 26)])     # monitor + her, the pattern on screen
 WIN = Vector(O["Meteorite"]["window"]) + Vector((SX, 0, 0)) if "window" in O["Meteorite"] else Vector((SX, -0.3, 0))
 SEG.append([
     (1538, WIN + P(0.0, -0.45, 0.05), WIN, 35, 4.0),              # the same pattern, now a polished window in a pitted meteorite

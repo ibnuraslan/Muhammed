@@ -464,15 +464,13 @@ METEOR.location = (SX, 0, 0)
 bm = bmesh.new(); bm.from_mesh(METEOR.data)
 bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4)
 ymin_ = min(v.co.y for v in bm.verts)
-res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, ymin_ + 0.03, 0)), plane_no=Vector((0, -1, 0)), clear_outer=True)
-bnd = [e for e in bm.edges if e.is_boundary]
-ff = bmesh.ops.holes_fill(bm, edges=bnd, sides=0)
-print("METEOR cut faces", len(ff.get("faces", [])), "boundary edges", len(bnd))
-METEOR.data.materials.append(M_WIDMAN)
-for f_ in ff.get("faces", []): f_.material_index = len(METEOR.data.materials) - 1; f_.smooth = False
-if ff.get("faces"):
-    c_ = sum((f_.calc_center_median() for f_ in ff["faces"]), Vector()) / len(ff["faces"]); METEOR["window"] = list(c_)
-    print("METEOR window centre", tuple(round(x, 3) for x in c_), "area", round(sum(f_.calc_area() for f_ in ff["faces"]), 3))
+# no cut (a cut left see-through holes): the polished, etched window is the material on the faces of the -Y side nearest the surface
+METEOR.data.materials.append(M_WIDMAN); wi_ = len(METEOR.data.materials) - 1
+win_f = [f_ for f_ in bm.faces if f_.calc_center_median().y < ymin_ + 0.05 and f_.normal.y < -0.5]
+for f_ in win_f: f_.material_index = wi_
+if win_f:
+    c_ = sum((f_.calc_center_median() for f_ in win_f), Vector()) / len(win_f); METEOR["window"] = list(c_)
+    print("METEOR window faces", len(win_f), "centre", tuple(round(x, 3) for x in c_))
 bm.to_mesh(METEOR.data); bm.free()
 EARTH = bpy.data.objects.new("S_Earth", bpy.data.meshes.new("Earth")); col(S).objects.link(EARTH)
 bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=48, radius=300); bm.to_mesh(EARTH.data); bm.free()
