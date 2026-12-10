@@ -580,7 +580,7 @@ light('S4_Fill', 'AREA', (X4 + 1.0, -1.0, 0.9), (X4, 0.05, 1.0), 8, (0.3, 0.5, 1
 
 # ================================================================= CHARACTERS
 TOP_A = (0.85, 0.12, 0.55)
-C.PTOSIS.update({'MiaA', 'MiaB', 'Mia13', 'Mia19'})
+C.PTOSIS.update({'MiaA', 'MiaB', 'Mia13'})
 gA, oA = make_girl('MiaA', 0.15, TOP_A, loc=(0, 0, 0))
 gB, oB = make_girl('MiaB', 0.15, TOP_A, loc=(X2, 0, 0))
 g13, o13 = make_girl('Mia13', 0.26, (0.05, 0.55, 0.6), clothes=('female_casualsuit02',), loc=(X3, 0.15, 0))
@@ -733,7 +733,7 @@ for f in (b2 + 15, b2 + 50, b2 + 85):
     brow(gA, f, 0); brow(gA, f + 8, -1.5); brow(gA, f + 16, 0)
 # beats 5-7: sling demo
 lids(gA, b5 - 1, DROOP); brow(gA, b5 - 1, 0)
-cut_open(cutA, b5 - 1, 0.029); cut_open(cutA, b7 + 60, 0.029); cut_open(cutA, b7 + 100, 1e-4)
+cut_open(cutA, b5 - 1, 0.031); cut_open(cutA, b5 + 60, 0.035); cut_open(cutA, b7 + 60, 0.035); cut_open(cutA, b7 + 100, 1e-4)
 head_turn(gA, b5 - 1, 0, 0, 0)
 def brow_blink(rig, f, up=7.0, hold=20, ramp=14, mat_=None):
     brow(rig, f, 0); lids(rig, f, DROOP)
@@ -787,7 +787,7 @@ for f_, p_, z_ in zip(fr_, path_, sz_):
     sc.frame_set(f_); bpy.context.view_layer.update()
     tear.matrix_world = Matrix.Translation(p_) @ Matrix.Diagonal((z_, z_ * 0.8, z_ * 1.25, 1))
     tear.keyframe_insert('location', frame=f_); tear.keyframe_insert('scale', frame=f_)
-vis(tear, ((1, True), (b2 - 20, False)))
+vis(tear, ((1, True), (b1 + 230, False)))
 
 # --- Mia B (OR, asleep): breathing, ECG, lamp burst, sling threading
 lids(gB, 1, 1.0); brow(gB, 1, 0)
@@ -798,7 +798,7 @@ for f, v in ((1, 0.6), (b3 + 112, 0.6), (b3 + 118, 7), (b3 + 136, 4)):
     es.default_value = v; es.keyframe_insert('default_value', frame=f)
 for f, v in ((1, 0), (b3 + 112, 0), (b3 + 118, 600), (b3 + 150, 450)):
     or_spot.data.energy = v; or_spot.data.keyframe_insert('energy', frame=f)
-cut_open(cutB, 1, 1e-4); cut_open(cutB, b4 + 20, 1e-4); cut_open(cutB, b4 + 90, 0.024); cut_open(cutB, b5 + 10, 0.024)
+cut_open(cutB, 1, 1e-4); cut_open(cutB, b4 + 20, 1e-4); cut_open(cutB, b4 + 90, 0.031); cut_open(cutB, b5 + 10, 0.031)
 slingB.data.bevel_factor_mapping_end = 'SPLINE'
 sc.frame_set(b4 + 110); bpy.context.view_layer.update()
 bd = slingB.data.bevel_depth; slingB.data.bevel_depth = 0.0; bpy.context.view_layer.update()
@@ -866,7 +866,7 @@ k2r = Rig(k2); k2r.key_rot('neck01', b8, [('Z', 0)]); k2r.key_rot('neck01', b8 +
 k3r = Rig(k3); k3r.key_rot('neck01', b8, [('Z', 0)]); k3r.key_rot('neck01', b8 + 70, [('Z', 15), ('Y', 10)])
 
 # --- bedroom: Mia19 reads, hearts and comment bubbles stream up from the screen, she smiles
-lids(g19, 1, 0.15); brow(g19, 1, 0); mouth(g19, 1, 0.15, 0)
+lids(g19, 1, 0.08); brow(g19, 1, 0); mouth(g19, 1, 0.15, 0)
 breathe(g19, b9 - 20, END, amp=1.0, period=170)
 head_turn(g19, b9, 0, 4, 0); head_turn(g19, b9 + 40, 0, 10, 0); head_turn(g19, b9 + 120, 0, 6, 0); head_turn(g19, b9 + 260, 4, -2, 3); head_turn(g19, END - 70, 2, -6, 2); head_turn(g19, END, 2, -7, 2)
 brow_blink(g19, b9 + 140, up=6, hold=10, ramp=12)
@@ -904,7 +904,7 @@ def bubble_mesh(name):
     return b
 spawn = Vector((X4, -0.6, LID_TOP - 0.02))
 fx = []
-for i in range(18):
+for i in range(14):
     isheart = i % 3 != 2
     if isheart:
         o = heart_proto.copy(); o.data = heart_proto.data; sc.collection.objects.link(o); o.name = 'S4_Heart%02d' % i; sz = random.uniform(0.022, 0.04)
@@ -913,8 +913,8 @@ for i in range(18):
     f0 = b9 + 150 + i * 8
     dur = 150
     ang = random.choice((-1, 1)) * random.uniform(0.45, 1.0)
-    end = spawn + Vector((ang * random.uniform(0.55, 0.85), random.uniform(-0.2, -0.05), random.uniform(0.35, 0.75)))
-    start = spawn + Vector((ang * 0.12, 0, 0))
+    end = spawn + Vector((ang * random.uniform(0.7, 1.0), random.uniform(-0.15, -0.05), random.uniform(0.55, 0.95)))
+    start = spawn + Vector((ang * 0.2, -0.05, 0.03))
     o.rotation_euler = (0, 0, 0)
     for f, s, p in ((f0 - 1, 0.0001, start), (f0, 0.0001, start), (f0 + 20, sz * 1.15, start.lerp(end, 0.15)), (f0 + 30, sz, start.lerp(end, 0.22)), (f0 + dur, sz, end)):
         o.scale = (s, s, s); o.keyframe_insert('scale', frame=f); o.location = p; o.keyframe_insert('location', frame=f)
