@@ -52,7 +52,8 @@ Run on the delivered file: `blender --factory-startup -b WorldWalker_v001_60fps.
 - libraries 0, unpacked images none, drivers 0, texts none; VO packed, VO strip at frame 1.
 - Camera CAM_Film (the only one), no markers; 1080×1920 at 100%, 60 fps, frames 1–2641.
 - Output `//render/WorldWalker_v001_####.png`, Cycles 20 samples, adaptive 0.06, OIDN, AgX Punchy, persistent data.
-- Full-res test frames on a 4-core CPU: f14 107 s, f852 82 s, f1740 103 s, f2620 70 s (all ≤120 s). No black, pink or empty frames.
+- Full-res test frames on a 4-core CPU: f14 100 s, f416 116 s, f852 85 s, f1740 98 s, f2620 60 s (all ≤120 s). No black, pink or empty frames.
+- Finger scan (every 2nd frame, 7 rigs): no fingertip below the ground (lowest 0.57 m, swimmer excluded) and no fingertip inside any of 38 prop meshes; contacts checked at full res (f416 machete grip, f852 guards' grab).
 - Moving preview from this exact file, watched start to finish: `review/preview.mp4` (VO + SFX).
 
 ## QC
@@ -63,4 +64,5 @@ Round 3 (director): the stretches with no person in frame were cut.
 - Opening globe: about 0.9 s without him (f250–300), and the dive lands on him in the jungle.
 - Jungle to Bering flight: about 0.8 s (f520–566).
 - Hourglass: the guards lead him off along the route in frame, then the hourglass rises and the time-lapse runs. About 1 s later he walks back in behind it (f1082–1145).
+- Ice to swim: he stays in shot to about f1556, then a 0.4 s route flight, and the camera drops onto the swimmer (visible from about f1581).
 - End globe: about 1.3 s (f2100–2178). He then lands in Europe early and walks the last stretch of the line to the village.
