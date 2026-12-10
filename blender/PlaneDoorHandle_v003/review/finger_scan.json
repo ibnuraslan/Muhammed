@@ -1,0 +1,233 @@
+{
+ "step": 3,
+ "tol_mm": 3.0,
+ "frames": {
+  "25": {
+   "HERO.R|DOOR_HandleGrip": [
+    1,
+    24.0,
+    true,
+    [
+     "f2-1"
+    ]
+   ]
+  },
+  "34": {
+   "HERO.R|DOOR_HandleGrip": [
+    1,
+    32.4,
+    true,
+    [
+     "f3-1"
+    ]
+   ]
+  },
+  "46": {
+   "HERO.L|DOOR_AssistBar": [
+    4,
+    20.7,
+    true,
+    [
+     "f1-2",
+     "f1-3",
+     "f5-2",
+     "f5-3"
+    ]
+   ]
+  },
+  "88": {
+   "PAX7.L|DEB_pillow17": [
+    2,
+    14.3,
+    false,
+    [
+     "f1-1*",
+     "f1-2"
+    ]
+   ]
+  },
+  "484": {
+   "HERO.L|DOOR_AssistBar": [
+    1,
+    7.2,
+    true,
+    [
+     "f5-3"
+    ]
+   ],
+   "HERO.R|DOOR_HandleGrip": [
+    2,
+    19.4,
+    true,
+    [
+     "f2-1*",
+     "f2-2"
+    ]
+   ]
+  },
+  "508": {
+   "HERO.L|DOOR_AssistBar": [
+    2,
+    38.5,
+    true,
+    [
+     "f1-1",
+     "f1-2"
+    ]
+   ]
+  },
+  "556": {
+   "HERO.L|DOOR_AssistBar": [
+    1,
+    6.1,
+    true,
+    [
+     "f1-1"
+    ]
+   ]
+  },
+  "598": {
+   "HERO.L|DOOR_AssistBar": [
+    2,
+    37.8,
+    true,
+    [
+     "f1-1",
+     "f1-2"
+    ]
+   ]
+  },
+  "682": {
+   "HERO.L|DOOR_AssistBar": [
+    1,
+    4.7,
+    true,
+    [
+     "f1-1"
+    ]
+   ]
+  },
+  "1198": {
+   "HERO.R|DOOR_HandleGrip": [
+    1,
+    29.2,
+    true,
+    [
+     "f4-1"
+    ]
+   ]
+  },
+  "1201": {
+   "HERO.R|DOOR_HandleGrip": [
+    2,
+    9.8,
+    true,
+    [
+     "f1-1*",
+     "f1-2"
+    ]
+   ]
+  },
+  "1204": {
+   "HERO.R|DOOR_HandleArm": [
+    1,
+    10.5,
+    true,
+    [
+     "f3-3"
+    ]
+   ]
+  },
+  "1456": {
+   "CAPT.L|YOKE_gripLL": [
+    1,
+    14.6,
+    true,
+    [
+     "f1-1"
+    ]
+   ]
+  },
+  "1459": {
+   "CAPT.R|YOKE_gripLR": [
+    1,
+    14.5,
+    true,
+    [
+     "f1-1"
+    ]
+   ]
+  },
+  "1474": {
+   "CAPT.R|YOKE_gripLR": [
+    1,
+    12.5,
+    true,
+    [
+     "f1-1"
+    ]
+   ]
+  },
+  "1879": {
+   "CAPT.R|YOKE_gripLR": [
+    1,
+    13.5,
+    true,
+    [
+     "f1-1"
+    ]
+   ]
+  },
+  "2107": {
+   "CAPT.L|YOKE_gripLL": [
+    1,
+    14.7,
+    false,
+    [
+     "f1-1"
+    ]
+   ]
+  },
+  "2116": {
+   "CAPT.R|YOKE_gripLR": [
+    1,
+    14.3,
+    false,
+    [
+     "f1-1"
+    ]
+   ]
+  },
+  "2119": {
+   "CAPT.L|YOKE_gripLL": [
+    1,
+    14.6,
+    false,
+    [
+     "f1-1"
+    ]
+   ]
+  }
+ },
+ "bad_frames": [
+  25,
+  34,
+  46,
+  88,
+  484,
+  508,
+  556,
+  598,
+  682,
+  1198,
+  1201,
+  1204,
+  1456,
+  1459,
+  1474,
+  1879,
+  2107,
+  2116,
+  2119
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "beats": [
+  {
+   "beat": "B1",
+   "start": 1,
+   "words": 10,
+   "text": "If someone pulls the emergency door handle during a flight,",
+   "end": 198
+  },
+  {
+   "beat": "B2",
+   "start": 199,
+   "words": 15,
+   "text": "most people think the door would suddenly fly open and passengers would be sucked outside.",
+   "end": 479
+  },
+  {
+   "beat": "B3",
+   "start": 480,
+   "words": 27,
+   "text": "But at cruising altitude, the pressure inside the cabin pushes the door so tightly into place that a person usually wouldn't be strong enough to open it.",
+   "end": 973
+  },
+  {
+   "beat": "B4",
+   "start": 974,
+   "words": 8,
+   "text": "That doesn't mean pulling the handle is harmless.",
+   "end": 1130
+  },
+  {
+   "beat": "B5",
+   "start": 1131,
+   "words": 10,
+   "text": "The crew can be alerted immediately, flight attendants will intervene,",
+   "end": 1342
+  },
+  {
+   "beat": "B6",
+   "start": 1343,
+   "words": 18,
+   "text": "and if the situation becomes dangerous enough, the pilots may divert the aircraft and make an emergency landing.",
+   "end": 1667
+  },
+  {
+   "beat": "B7",
+   "start": 1668,
+   "words": 14,
+   "text": "So trying to open the door probably won't throw everyone out of the plane.",
+   "end": 1955
+  },
+  {
+   "beat": "B8",
+   "start": 1956,
+   "words": 10,
+   "text": "But it could still bring the entire plane back down.",
+   "end": 2169
+  }
+ ],
+ "pulls": [
+  [
+   507,
+   557
+  ],
+  [
+   597,
+   652
+  ],
+  [
+   682,
+   726
+  ],
+  [
+   770,
+   809
+  ],
+  [
+   840,
+   875
+  ],
+  [
+   983,
+   1049
+  ]
+ ],
+ "events": {
+  "BLOW": 46,
+  "SP0": 366,
+  "SUCK": 406,
+  "REW0": 444,
+  "REW1": 487,
+  "RISE": 563,
+  "TOP": 612,
+  "DOWN": 673,
+  "ALARM": 1002,
+  "ALARM_END": 1312,
+  "FA0": 1131,
+  "GRAB": 1210,
+  "REL": 1196,
+  "DOORWAY": 1386,
+  "CK": 1406,
+  "TALK0": 1369,
+  "TALK1": 1542,
+  "WS": 1551,
+  "OUT": 1568,
+  "IN1": 1630,
+  "OUT2": 1900,
+  "LOW": 1870,
+  "TD": 1960,
+  "IN2": 1998,
+  "END": 2169
+ }
+}
