@@ -21,7 +21,7 @@ sc.frame_start, sc.frame_end = 1, FRAME_END
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
 sc.render.engine = 'CYCLES'
 cy = sc.cycles
-cy.samples = 24; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 4
+cy.samples = 16; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 4
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 12
 cy.caustics_reflective = False; cy.caustics_refractive = False
@@ -446,7 +446,7 @@ for yy in (2.5, 30.0):
 bpy.ops.object.light_add(type='POINT', location=(0, 0, 0)); L = bpy.context.active_object; L.name = "L_SignalRedGlow"
 L.data.energy = 1500; L.data.color = (1.0, 0.05, 0.02); L.data.shadow_soft_size = 1.5; L.parent = INTX; L.location = (0, 1.5, 5.6); to_col(L, C_WORLD)
 # corner buildings (a lit forecourt canopy and two low shops), simple shapes in the deep background
-M_BLD = mat("M_Building", (0.10, 0.06, 0.16), rough=0.7); M_WIN = emis("M_ShopWindow", (1.0, 0.80, 0.50), 4.0)
+M_BLD = mat("M_Building", (0.10, 0.06, 0.16), rough=0.7); M_WIN = emis("M_ShopWindow", (1.0, 0.62, 0.30), 1.4)
 M_CANOPY = emis("M_CanopyGlow", (0.9, 0.95, 1.0), 6.0)
 for (x, yy, sx, sy, sz) in ((-26, 48, 22, 16, 7), (28, 52, 24, 18, 9), (-30, -24, 18, 20, 6)):
     b_ = box("Building", (sx, sy, sz), (0, 0, 0), M_BLD, bevel=0.1); b_.parent = INTX; b_.location = (x, yy, sz / 2); to_col(b_, C_WORLD)
@@ -573,8 +573,8 @@ SPEC = [  # name, gender, age, race, hair, skin, eyebrow, height, weight, muscle
      "eyebrow011/eyebrow011.mhclo", 0.40, 0.45, 0.45, ["female_casualsuit02/female_casualsuit02.mhclo", "shoes01/shoes01.mhclo"], (1.35, 0.35, 0.80), (0.03, 0.02, 0.02), (1.0, 0.88, 0.78)),
     ("Daughter", 0.0, 0.235, {"asian": 0.6, "caucasian": 0.4, "african": 0.0}, "ponytail01/ponytail01.mhclo", "young_asian_female/young_asian_female.mhmat",
      "eyebrow011/eyebrow011.mhclo", 0.42, 0.42, 0.40, ["female_casualsuit01/female_casualsuit01.mhclo", "shoes06/shoes06.mhclo"], (1.45, 1.20, 0.30), (0.06, 0.035, 0.02), (1.0, 0.88, 0.78)),
-    ("Bro", 1.0, 0.50, {"asian": 0.85, "caucasian": 0.15, "african": 0.0}, "short01/short01.mhclo", "young_asian_male/young_asian_male.mhmat",
-     "eyebrow002/eyebrow002.mhclo", 0.52, 0.5, 0.55, ["male_casualsuit04/male_casualsuit04.mhclo", "shoes02/shoes02.mhclo"], (0.45, 1.25, 0.65), (0.03, 0.02, 0.02), (1.0, 0.88, 0.78)),
+    ("Bro", 1.0, 0.80, {"asian": 0.65, "caucasian": 0.35, "african": 0.0}, "short03/short03.mhclo", "middleage_asian_male/middleage_asian_male.mhmat",
+     "eyebrow002/eyebrow002.mhclo", 0.62, 0.74, 0.62, ["male_casualsuit04/male_casualsuit04.mhclo", "shoes02/shoes02.mhclo"], (0.45, 1.25, 0.65), (0.03, 0.02, 0.02), (1.0, 0.88, 0.78)),
 ]
 for nm, g, ag, rc, hr, sk_, eb, ht, wt, mu, cl, ctint, hcol, stint in SPEC:
     r_, b_ = human(nm, g, ag, rc, hr, sk_, eb, height=ht, weight=wt, muscle=mu, clothes=cl)

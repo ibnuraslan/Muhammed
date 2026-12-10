@@ -62,13 +62,14 @@ def body_track(n, f0, f1, flexf, twistf=lambda f: 0.0, sidef=lambda f: 0.0, step
 # ---------------------------------------------------------------- Mark: the brake pedal (pumping), hands locked on the wheel
 BRK = O["Brake_Pivot"]; PAD = O["Brake_Pad"]
 def pedal_angle_fn():
+    """the brake pedal: lightly held, then stamped all the way to the floor (34 deg) three times in B3 and twice in B5"""
     k = [(1, 12.0)]
     a3, e3 = B["B3"]
-    k += [(a3 - 30, 12.0), (a3, 14.0), (T("B3", 18), 6.0), (T("B3", 30), 27.0), (T("B3", 58), 27.0), (T("B3", 74), 8.0), (T("B3", 86), 28.0),
-          (T("B3", 118), 28.0), (T("B3", 132), 10.0), (T("B3", 144), 28.5), (e3, 28.5)]
+    k += [(a3 - 30, 12.0), (T("B3", 60), 4.0), (T("B3", 74), 34.0), (T("B3", 92), 34.0), (T("B3", 104), 3.0), (T("B3", 116), 34.0),
+          (T("B3", 134), 34.0), (T("B3", 146), 3.0), (T("B3", 158), 34.0), (e3, 34.0)]
     a5, e5 = B["B5"]
-    k += [(a5, 28.0), (T("B5", 20), 9.0), (T("B5", 32), 28.5), (T("B5", 60), 28.5), (T("B5", 74), 10.0), (T("B5", 86), 28.5), (e5, 28.5)]
-    k += [(B["B9"][0], 28.5), (FRAME_END, 28.5)]
+    k += [(a5, 33.0), (T("B5", 20), 6.0), (T("B5", 32), 34.0), (T("B5", 60), 34.0), (T("B5", 74), 6.0), (T("B5", 86), 34.0), (e5, 34.0)]
+    k += [(B["B9"][0], 34.0), (FRAME_END, 34.0)]
     return pchip(k)
 PEDAL = pedal_angle_fn()
 BRK.rotation_mode = 'XYZ'
@@ -99,7 +100,7 @@ def snap_foot(f):
         off += d - 0.004
     FOOT_FIX["off"] = off
     return off
-for f in list(range(1, FRAME_END + 1, 6)) + [FRAME_END]:
+for f in sorted(set(list(range(1, FRAME_END + 1, 6)) + list(range(int(B['B3'][0]), int(B['B3'][1]), 2)) + [FRAME_END])):
     snap_foot(f)
 log("brake foot offset", round(FOOT_FIX.get("off", 0), 4))
 
@@ -124,7 +125,7 @@ def rim_pt(phi):
 def wheel_grip(f, s, phi):
     a = math.radians(phi); rad = (WEX * math.cos(a) + WUP * math.sin(a)).normalized()
     tng = (-WEX * math.sin(a) + WUP * math.cos(a)).normalized()
-    appr = (-WN * 0.55 - rad * 0.85).normalized()          # palm comes from the outside-back of the rim
+    appr = ((-WN * 0.55 - rad * 0.85) if s == "L" else (-WN * 0.80 - rad * 0.60)).normalized()   # palm from the outside-back of the rim
     fd = tng.cross(appr).normalized()
     sh = Wh(MARK, "upperarm01." + s)
     if fd.dot(rim_pt(phi) - sh) < 0: fd = -fd
@@ -167,7 +168,7 @@ body_track("Mark", 1, END, pchip([(1, 4.0), (A3, 4.0), (T("B3", 30), 9.0), (E3, 
            twistf=lambda f: 0.0, step=8, ph=0.3)
 GRIP_FR = sorted(set(list(range(1, END, 40)) + [END]))
 for f in GRIP_FR:
-    wheel_grip(f, "L", 152.0); wheel_grip(f, "R", 28.0)
+    wheel_grip(f, "L", 152.0); wheel_grip(f, "R", 22.0)
 # head: eyes on the road, a glance at the speedometer, at his feet when the pedal sinks, then the road
 for f, yw, pt in ((1, 0, 2), (T("B2", 60), 0, 2), (T("B2", 140), 6, 10), (T("B2", 200), 0, 2), (T("B3", 20), -2, 16), (T("B3", 60), -2, 22),
                   (TE("B3", 30), 0, 8), (T("B4", 40), 0, 0), (T("B4", 200), 8, 0), (T("B4", 260), 0, 0), (A5, -4, 4), (E5, 0, -2), (END, 0, -4)):
