@@ -84,7 +84,7 @@ Same format as above: one packed `.blend` per folder on `claude/beautiful-ptolem
 | B05 | LoveCanal | `blender/LoveCanal_v003/` | **READY TO RENDER (frames 1–1966)**, watched moving |
 | B32 | KidHacker | `blender/KidHacker_v003/` | **READY TO RENDER (frames 1–2234)**, watched moving |
 | B28 | CrocodileFriend | `blender/CrocodileFriend_v003/` | **READY TO RENDER (frames 1–1895)**, watched moving |
-| B36 | PaperclipHouse | `blender/PaperclipHouse_v003/` | **READY TO RENDER (frames 1–2000)**, watched moving |
+| B36 | PaperclipHouse | `blender/PaperclipHouse_v004/` on claude/b2v4-paperclip-house (md5 6ba82b0fdb4985adee14bf2b538f9949; new animated style, finger scan 0, texture check CLEAN, worst 104.5 s) | **READY TO RENDER (frames 1–2000)**, watched moving; v003 superseded |
 | B23 | HandlessWarrior | `blender/HandlessWarrior_v003/` | **READY TO RENDER (frames 1–1615)**, watched moving |
 | B17 | PilotSuckedOut | `blender/PilotSuckedOut_v003/` | **READY TO RENDER (frames 1–1887)**, watched moving |
 | B01 | DogShootsOwner | `blender/DogShootsOwner_v003/` | **READY TO RENDER (frames 1–1592)**, watched moving |
