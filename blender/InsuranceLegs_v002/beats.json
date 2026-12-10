@@ -1,0 +1,67 @@
+{
+ "fps": 60,
+ "end": 2371,
+ "beats": [
+  {
+   "beat": "B1",
+   "frame": 1,
+   "blocking_frame": 1
+  },
+  {
+   "beat": "B1b",
+   "frame": 201,
+   "blocking_frame": 270
+  },
+  {
+   "beat": "B2",
+   "frame": 397,
+   "blocking_frame": 519
+  },
+  {
+   "beat": "B3",
+   "frame": 653,
+   "blocking_frame": 819
+  },
+  {
+   "beat": "B4",
+   "frame": 815,
+   "blocking_frame": 994
+  },
+  {
+   "beat": "B4b",
+   "frame": 949,
+   "blocking_frame": 1215
+  },
+  {
+   "beat": "B5",
+   "frame": 1209,
+   "blocking_frame": 1444
+  },
+  {
+   "beat": "B5b",
+   "frame": 1405,
+   "blocking_frame": 1700
+  },
+  {
+   "beat": "B6",
+   "frame": 1687,
+   "blocking_frame": 1969
+  },
+  {
+   "beat": "B7",
+   "frame": 1923,
+   "blocking_frame": 2269
+  },
+  {
+   "beat": "B8",
+   "frame": 2123,
+   "blocking_frame": 2494
+  },
+  {
+   "beat": "END",
+   "frame": 2371,
+   "blocking_frame": 2855
+  }
+ ],
+ "timeline": "retimed to C14_VO.mp3 (vo_anchors.json)"
+}

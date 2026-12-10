@@ -1,0 +1,11 @@
+rick lie dz 1.043 low was 1.004 gtop 0.96
+lying feet pitch sign (1, 1.1841659545898438)
+rider seat z 0.933
+stool root z 0.665
+wheelchair front -1 seat 0.5 footrest y 0.41
+wheelchair root z 0.604
+agent root z 0.65
+stamp grip: wrist to handle at the slam (m) 0.076 target was 0.076
+stamp deviation from plan (mm), worst (2523, 8.7) slam [(2545, 0.0)]
+notes ok
+blanket f200 y -6.75 -5.66 z 0.86 1.31 rick knee (0.15, -6.08, 1.14)
