@@ -296,8 +296,8 @@ DYN_STAND = Vector((DP.x, DP.y, 0)) + DN * 0.62
 H.walk(path_fn([(1272, (AX_BACK.x, AX_BACK.y)), (1300, (DYN_STAND.x, DYN_STAND.y))]), lambda f: yaw_of(-HD2) + (yaw_of(-DN) - yaw_of(-HD2)) * smoothstep((f - 1272) / 28.0), 1272, 1300, stride=0.6)
 walk_arms(ctrl, path_fn([(1272, (AX_BACK.x, AX_BACK.y)), (1300, (DYN_STAND.x, DYN_STAND.y))]), 1272, 1300, amp=0.06)
 SIDE = Vector((-DN.y, DN.x, 0))
-# v002 (director's finger check): the palms sit flat ON the bark either side of the bundle (ray-cast), clear of the sticks;
-# no pressing in (v001 put them on the sticks' face with the fingers 59 mm into the band above); 03_camera.py clears the rest
+# v002 (director's finger check): v001's palms on the bundle put the fingers 59 mm into the band; after two re-stagings the
+# simplify rule applies: he stands at the strapped bundle and checks it by eye (lean, look), hands free
 _dg = bpy.context.evaluated_depsgraph_get()
 def dyn_front(off):
     o_ = DP + off + DN * 0.30
@@ -305,13 +305,7 @@ def dyn_front(off):
     return (loc_ if hit_ and ob_ is not None and ob_.name.startswith(("Dynamite", "Strap")) else DP + off + DN * 0.035), ob_.name if hit_ and ob_ else None
 for f, push in ((1300, 0.0), (1380, 0.0), (1392, 1.0), (1404, 0.4), (1414, 1.0), (1424, 0.0)):
     stand(H, ctrl, f, DYN_STAND + DN * 0.02 * (1 - push), yaw_of(-DN), flex=6.0 + 6.0 * push)
-    if f >= 1380 and f < 1424:
-        for s_, sg in (("L", 1), ("R", -1)):
-            fp_, hn_ = dyn_front(SIDE * sg * 0.075 - UP * 0.02)      # flat on the bark either side of the 7 cm bundle
-            if f == 1380: log("bundle palm", s_, hn_, tuple(round(x, 3) for x in fp_))
-            surface_hand(ctrl, s_, f, fp_ + DN * 0.002, UP, pose="flat_palm", skin=0.012, normal=-DN)
-    else:
-        hands_hang(f)
+    hands_hang(f, out=0.05)       # v002 simplify rule: he checks the strapped bundle by eye; no hand contact, nothing sinks in
     look_at(ctrl, f, DP, limit=(50, 45))
 key_face(MAN, 1392, smile=-0.2, jaw=0.1, brow=-0.6, squint=0.5)
 # to the crates; pick a match from the box; strike it on the box side; back to the fuse end
@@ -343,12 +337,12 @@ def dirs_around(base, tilts, step=20):
             out.append((h * math.cos(math.radians(t)) + UP * math.sin(math.radians(t))).normalized())
     return out
 for f, fl_ in ((1446, 14.0), (1452, 22.0), (1470, 18.0)):
-    stand(H, ctrl, f, CR_STAND, yaw_of(cdir), flex=fl_); hang_hand(ctrl, "L", f)
+    stand(H, ctrl, f, CR_STAND, yaw_of(cdir), flex=fl_); hang_hand(ctrl, "L", f, out=0.08)      # clear of the crate side
 look_at(ctrl, 1448, MBOX, limit=(50, 45))
 hang_hand(ctrl, "R", 1440)
 PRH = lambda: Wh(MAN, "upperarm01.R") + Vector((0, 0, -0.45)) + cdir * 0.1 - cside * 0.35
 # the match leans on the matchbox (its tail on the lid, head up on the box) at the angle the pinch reaches
-on_box = lambda d: MBOX + Vector((0, 0, 0.004)) + d * 0.0
+on_box = lambda d: MBOX + Vector((0, 0, 0.010)) + d * 0.0          # v002: 6 mm higher, the fingertips stay off the box and lid
 D0 = best_match(1452, on_box, dirs_around(cdir, (4, 8, 12, 16, 20, 25, 30), step=10), PRH)
 K0 = KMATCH(on_box(D0), D0); fs(1452)
 MATCH.matrix_world = K0; MATCH.keyframe_insert("location", frame=1); MATCH.keyframe_insert("rotation_quaternion", frame=1)

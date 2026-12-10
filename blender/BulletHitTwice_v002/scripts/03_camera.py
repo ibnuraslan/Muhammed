@@ -175,7 +175,43 @@ def clear_fingers(rig, f0, f1, label):
             fs(f); pb.matrix = Matrix.Translation(inv3 @ sm[f]) @ orig[f]; pb.keyframe_insert("location", frame=f, group="IK_hand." + s_)
         log("finger clear", label, s_, "frames", min(raw), "-", max(raw), "max push mm", round(max(v.length for v in raw.values()) * 1000, 1))
 for o in CONTACT: o.hide_viewport = False             # an object hidden in the viewport has no evaluated mesh
-for _pass in (1, 2):
+# the axe grip: open the thumbs (keys in the yank range) just enough that no thumb joint is inside the handle
+def thumb_depth(rig, s_, f):
+    fs(f); dg_ = bpy.context.evaluated_depsgraph_get(); best = 0.0
+    for o in (O["AxeHandle"], O["AxeHead"]):
+        ev = o.evaluated_get(dg_); inv = o.matrix_world.inverted(); M3 = o.matrix_world.to_3x3()
+        for n_ in ("finger1-1.", "finger1-2.", "finger1-3.", "metacarpal1."):
+            pb_ = rig.pose.bones[n_ + s_]
+            for q in (pb_.head, pb_.tail):
+                p = rig.matrix_world @ q
+                ok, loc, nrm, _ = ev.closest_point_on_mesh(inv @ p, distance=0.06)
+                if ok: best = max(best, -(p - o.matrix_world @ loc).dot((M3 @ nrm).normalized()))
+    return best
+AXR = (nf(1126) - 2, nf(1198) + 2)
+for s_ in "LR":
+    pbn = MAN.pose.bones["finger1-1." + s_]
+    fc_keys = []
+    for fc in iter_fcurves(MAN.animation_data.action):
+        if fc.data_path == 'pose.bones["finger1-1.%s"].rotation_quaternion' % s_:
+            fc_keys.append(fc)
+    samp = [f for f in range(AXR[0] + 4, AXR[1] - 2, 12)]
+    d0 = max(thumb_depth(MAN, s_, f) for f in samp)
+    if d0 < 0.002: log("thumb", s_, "clear", round(d0 * 1000, 1)); continue
+    frames = sorted({round(kp.co.x) for fc in fc_keys for kp in fc.keyframe_points if AXR[0] <= kp.co.x <= AXR[1]})
+    base = {}
+    for f in frames: fs(f); base[f] = pbn.rotation_quaternion.copy()
+    chosen = None
+    for ang in range(5, 61, 5):
+        for sgn in (1, -1):
+            for f in frames:
+                pbn.rotation_quaternion = base[f] @ Quaternion(Vector((0, 0, 1)), math.radians(ang * sgn)); pbn.keyframe_insert("rotation_quaternion", frame=f, group="finger1-1." + s_)
+            d = max(thumb_depth(MAN, s_, f) for f in samp)
+            if d < 0.002: chosen = (ang * sgn, d); break
+        if chosen: break
+    if not chosen:
+        for f in frames: pbn.rotation_quaternion = base[f]; pbn.keyframe_insert("rotation_quaternion", frame=f, group="finger1-1." + s_)
+    log("thumb", s_, "was mm", round(d0 * 1000, 1), "open deg", chosen)
+for _pass in (1, 2, 3):
     clear_fingers(MAN, 1, E["BLACK"], "man%d" % _pass)
     clear_fingers(READER, E["NEWS"], END, "reader%d" % _pass)
 RD = lambda f: (Wh(READER, "eye.L") + Wh(READER, "eye.R")) / 2 if (fs(f) or True) else None
