@@ -1,0 +1,71 @@
+{
+ "provisional": false,
+ "source": "C05_VO.mp3 (client)",
+ "end": 2357,
+ "beats": [
+  {
+   "beat": "B1_found",
+   "text": "When rescuers finally found her... she barked, growled, and moved around on all fours.",
+   "t0": 0.0,
+   "t1": 5.82,
+   "f0": 1,
+   "f1": 350
+  },
+  {
+   "beat": "B2_cold",
+   "text": "Years earlier, she had crawled into a dog kennel trying to escape the cold.",
+   "t0": 6.26,
+   "t1": 10.1,
+   "f0": 377,
+   "f1": 607
+  },
+  {
+   "beat": "B3_stayed",
+   "text": "But instead of leaving... she stayed with the dogs for around five years.",
+   "t0": 10.48,
+   "t1": 14.5,
+   "f0": 630,
+   "f1": 871
+  },
+  {
+   "beat": "B4_copy",
+   "text": "She began copying the animals around her until she stopped behaving like a normal child.",
+   "t0": 15.1,
+   "t1": 19.5,
+   "f0": 907,
+   "f1": 1171
+  },
+  {
+   "beat": "B5_eat",
+   "text": "She would eat like them, pant, lick herself, and had lost the ability to properly speak.",
+   "t0": 20.06,
+   "t1": 25.2,
+   "f0": 1205,
+   "f1": 1513
+  },
+  {
+   "beat": "B6_protect",
+   "text": "And when authorities tried to take her away... the dogs aggressively protected her.",
+   "t0": 25.2,
+   "t1": 29.9,
+   "f0": 1513,
+   "f1": 1795
+  },
+  {
+   "beat": "B7_lure",
+   "text": "They eventually had to lure the pack away with food just to reach her.",
+   "t0": 30.32,
+   "t1": 33.6,
+   "f0": 1820,
+   "f1": 2017
+  },
+  {
+   "beat": "B8_society",
+   "text": "She was brought back into society... but some of those behaviours never completely disappeared.",
+   "t0": 34.1,
+   "t1": 38.76,
+   "f0": 2047,
+   "f1": 2327
+  }
+ ]
+}

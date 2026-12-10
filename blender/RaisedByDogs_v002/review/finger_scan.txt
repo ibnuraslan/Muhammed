@@ -1,0 +1,11 @@
+00:00.601  blend            | Read blend: "/tmp/claude-0/s/611481415034/scratchpad/work/B2.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+TABLE 0.7399 59.18 60.82 -0.48 0.48
+TABLE frames 319 min mm (2.2, 2039, 'Girl', 'table') below0 0
+GROUND frames 3150 min [(-0.5, 1943, 'Girl', 'ground'), (-0.3, 299, 'Girl', 'ground'), (-0.2, 111, 'Girl', 'ground'), (-0.1, 7, 'Girl', 'ground'), (-0.1, 35, 'Girl', 'ground'), (-0.1, 182, 'Girl', 'ground'), (-0.1, 1170, 'Girl', 'ground'), (-0.0, 286, 'Girl', 'ground')] below -3mm 0
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit
