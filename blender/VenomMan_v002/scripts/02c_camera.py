@@ -58,8 +58,8 @@ def VK(f, t, a, r, look, la, lr, lens):
 SEGS = [
   [  # A: the snake room. Frame 1: the cobra lunging at the lens over the jar -> fangs through the membrane, venom drips
      #    -> up to him (face) with the cobra reared -> his forearm, the needle goes in -> push to the needle tip (glow)
-    (1,  lambda: P(-0.50, -0.36, TT + 0.20), lambda: P(0.02, -0.15, TT + 0.26), 32),
-    (26, lambda: P(-0.46, -0.33, TT + 0.21), lambda: P(0.03, -0.15, TT + 0.27), 33),
+    (1,  lambda: P(-0.56, -0.42, TT + 0.24), lambda: P(0.06, 0.05, TT + 0.34), 28),     # the cobra, mouth open, with him behind it
+    (26, lambda: P(-0.52, -0.39, TT + 0.24), lambda: P(0.06, 0.04, TT + 0.33), 29),
     (58, lambda: P(-0.62, -0.44, TT + 0.26), lambda: MEM_TOP + P(0.04, 0, 0.06), 36),
     (84, lambda: P(-0.58, -0.42, TT + 0.22), lambda: MEM_TOP + P(0.02, 0, -0.01), 42),
     (100, lambda: P(-0.45, -0.46, TT + 0.27), lambda: MEM_TOP.lerp(COBH(100), 0.5), 36),
@@ -143,8 +143,8 @@ SEGS = [
   ],
 ]
 # the blood cuts: <= 0.6 s each, inside the room (B) and the yard (E) segments, with his face between them
-VWIN = {1: [(TA, TA + 36), (B[4] + 3, B[4] + 39), (B[4] + 93, B[4] + 129)],
-        4: [(TD, TD + 36), (TD + 100, TD + 136)]}
+VWIN = {1: [(TA, TA + 32), (B[4] + 3, B[4] + 35), (B[4] + 93, B[4] + 125)],
+        4: [(TD, TD + 32), (TD + 100, TD + 132)]}
 VES_FRAMES = set()
 for _w in VWIN.values():
     for _a, _b in _w: VES_FRAMES.update(range(_a, _b))
