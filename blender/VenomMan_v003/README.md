@@ -1,6 +1,6 @@
 # VenomMan_v003: C13 "He Injected Himself With Snake Venom For 20 Years" (READY TO RENDER)
 
-**Status: READY (finger-rule fix of the signed-off v002 78da1284, waiting for the director's confirmation).**
+**Status: READY**: signed off by the director on commit 8f065e3c (md5 `4db75f1d346f82f2192e28f7a5272882`). This is the finger-rule fix of v002 78da1284.
 
 v003 changes only the hands on surfaces (the director's finger rule):
 - Every resting hand (his on the room table and the map rim, hers on the lab bench and the map rim) now rests flat. After placement, its lowest vertex is measured against the surface under it (the rim, the raised land and the ocean) and lifted to 1-2 mm above it.
