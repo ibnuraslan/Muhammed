@@ -43,7 +43,7 @@ F_SP0 = F_SUCK - 40
 F_REW0 = S("B2", 5.45)             # rewind starts
 F_REW1 = S("B3", 0.15)             # reality from here (= the myth state of frame REW_TO)
 REW_TO = 20
-F_RISE0 = S("B3", 1.9); F_TOP = S("B3", 3.6); F_ORB = S("B3", 6.4); F_DOWN = S("B3", 9.4)
+F_RISE0 = S("B3", 1.9); F_TOP = S("B3", 3.0); F_ORB = S("B3", 3.8); F_DOWN = S("B3", 4.4)   # overhead <= ~1.5 s (director)
 F_ALARM = S("B4", 0.6)
 F_FA0 = S("B5", 0.0); F_GRAB = S("B5", 1.55); F_LEAVE = S("B5", 2.6)
 F_DOORWAY = S("B6", 0.85); F_CK = S("B6", 1.35); F_WS = S("B6", 4.8); F_OUT = S("B6", 5.2)
@@ -375,6 +375,8 @@ log("IK err mm HERO jambs", ik_err(HERO, "L", [F_SP0 + 20, F_SUCK, F_REW0]) if '
 key_face(HERO.rig, 1, brow=-0.6, squint=0.5, jaw=0.0)
 key_face(HERO.rig, 30, brow=-0.9, squint=0.7, jaw=0.08)
 key_face(HERO.rig, F_BLOW + 6, brow=1.0, squint=0.0, jaw=0.55)
+for f in keyrange(F_BLOW + 20, F_SP0, 10):                          # the hang: screaming, gasping against the wind
+    key_face(HERO.rig, f, brow=0.9 + 0.1 * math.sin(f * 0.3), squint=0.25 + 0.2 * math.sin(f * 0.17), jaw=0.45 + 0.25 * abs(math.sin(f * 0.11)))
 key_face(HERO.rig, F_SP0, brow=1.0, jaw=0.5); key_face(HERO.rig, F_SUCK, brow=1.0, jaw=0.7)
 key_face(HERO.rig, F_REW0, brow=1.0, jaw=0.7)
 
@@ -661,9 +663,10 @@ ARW = [o for o in O if o.name.startswith("ARW_")]
 for o in ARW:
     base = Vector(o["base"]); d = Vector(o["dir"]); kind = o["kind"]
     t_in = F_TOP - 40 + (0 if kind == "wall" else 50 if kind == "door" else 90) + int(random.uniform(0, 30))
-    t_out = F_DOWN - 24 + int(random.uniform(0, 10))
-    sc_ = 1.0 if kind != "door" else 1.0
-    for f, s_ in ((1, 0.001), (t_in, 0.001), (t_in + 14, sc_), (t_out, sc_), (t_out + 14, 0.001)):
+    t_out = F_DOWN - 24 + (30 if kind == "door" else 0) + int(random.uniform(0, 10))
+    sc_ = 1.0
+    keys_ = [(1, 0.001), (t_in, 0.001), (t_in + 14, sc_), (t_out, sc_), (t_out + 14, 0.001)]
+    for f, s_ in keys_:
         o.scale = (s_, s_, s_); o.keyframe_insert("scale", frame=f)
     for f in keyrange(t_in, t_out + 14, 6):
         amp = 0.05 if kind == "door" else 0.03
@@ -692,6 +695,17 @@ for o in [O[n] for n in ("ENGINE_L", "ENGINE_R", "PYLON_L", "PYLON_R")] + [o for
     o.animation_data_clear(); o.hide_render = True; o.hide_viewport = True
 # the windscreen pane the camera flies through
 WSG = O["CK_WSGlass1"]; vis(WSG, 1, True); vis(WSG, F_WS - 6, False)
+for o in [o for o in O if o.name.startswith("CK_WSGlass")]:      # the panes mirrored the sun as a white blob on the way out
+    vis(o, 1, True); vis(o, F_WS - 40, False)
+for n_ in ("L_CockCeil", "L_CockFront", "L_PanelGlow"):     # their reflection in the windscreen read as a white blob
+    if n_ in O: O[n_].visible_glossy = False
+# the door's status lamps are separate objects: they hung in mid-air in the hole after the blow-out -> gone with the door
+for n_ in ("DOOR_LampRed", "DOOR_LampGreen"):
+    vis(O[n_], F_BLOW + 1, False); vis(O[n_], F_REW1, True)
+for o in [o for o in O if o.name.startswith("CK_WSGlass") and o.type == 'MESH']:
+    for ms in o.data.materials:
+        if ms and ms.use_nodes and "Principled BSDF" in ms.node_tree.nodes:
+            ms.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = max(0.35, ms.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value)
 O["CK_Door"].animation_data_clear(); O["CK_Door"].hide_render = True; O["CK_Door"].hide_viewport = True
 
 # ================================================================== the WORLD: cruise (the ground scrolls under the hole), then the descent and the landing
@@ -785,6 +799,13 @@ for i in range(64):
         sm.location = lp + Vector((0, dy, 0.42 * s_)); sm.scale = (s_, s_, s_)
         sm.keyframe_insert("location", frame=f); sm.keyframe_insert("scale", frame=f)
 
+_fs = bpy.data.lights.new("L_ExtFill", 'SUN'); _fs.energy = 2.2; _fs.color = (1.0, 0.93, 0.86)
+_fo = bpy.data.objects.new("L_ExtFill", _fs); bpy.data.collections["EXTERIOR"].objects.link(_fo)
+_fo.rotation_mode = 'QUATERNION'; _fo.rotation_quaternion = Vector((0.8, -0.9, -0.5)).normalized().to_track_quat('-Z', 'Y')
+try:
+    _lk = bpy.data.collections.new("EXT_FillRecv"); [_lk.objects.link(o) for o in bpy.data.collections["EXTERIOR"].all_objects if o.type == 'MESH']
+    _fo.light_linking.receiver_collection = _lk
+except Exception as e_: log("light linking failed", e_)
 # ================================================================== the GRADE: imagination (myth), rewind, reality
 NG = bpy.data.node_groups["C07_Grade"]
 IMF = [NG.nodes["IMAG_CB"].inputs["Factor"], NG.nodes["IMAG_HS"].inputs["Factor"]]; RWF = NG.nodes["REW_HS"].inputs["Factor"]
@@ -802,6 +823,7 @@ def K(f, loc, tgt, lens): CAMK.append((int(f), Vector(loc), Vector(tgt), lens))
 def mid(a, b, u=0.5): return a.lerp(b, u)
 HND = lambda f: (fs(f), HGRIP.matrix_world.translation.copy())[1]
 # --- B1 myth: frame 1 already on the yank (3/4 front: his face + the red lever), the blow-out, pull back through the storm
+DOORC = Vector((-1.70, 1.07, 1.10))
 CORNER = Vector((-1.52, 1.86, 1.42))          # forward door corner (galley side): looks aft across his face
 eh = face_of(HERO, 1); K(1, CORNER + Vector((0.02, 0.0, 0.0)), mid(eh, HND(1), 0.35), 23)
 eh = face_of(HERO, REW_TO); CAM20 = (CORNER + Vector((0.03, -0.02, 0.02)), mid(eh, HND(REW_TO), 0.33), 23); K(REW_TO, *CAM20)
@@ -810,7 +832,8 @@ eh = face_of(HERO, 30); K(30, CORNER + Vector((0.05, -0.04, 0.04)), mid(eh, HND(
 K(F_BLOW + 4, Vector((-1.25, 1.92, 1.42)), Vector((-1.70, 0.80, 1.10)), 19)
 K(F_BLOW + 40, Vector((-0.35, 1.85, 1.42)), Vector((-1.55, 0.75, 1.10)), 17)
 eh = face_of(HERO, F_BLOW + 110); K(F_BLOW + 110, Vector((-0.15, 1.70, 1.40)), mid(eh, HOLE, 0.45), 18)
-eh = face_of(HERO, E("B1") - 10); K(E("B1") - 10, Vector((-0.50, 1.85, 1.44)), mid(eh, HOLE, 0.30), 20)
+eh = face_of(HERO, E("B1") - 90); K(E("B1") - 90, eh + Vector((0.95, 0.55, 0.06)), mid(eh, HOLE, 0.18), 22)        # push in on his face
+eh = face_of(HERO, E("B1") - 10); K(E("B1") - 10, eh + Vector((0.55, 0.32, 0.02)), mid(eh, HOLE, 0.08), 26)
 # --- B2: round to the row-5/6 passengers (their faces, the hole behind), the hero clinging, then he's sucked out
 e5 = face_of(C["PAX5"], S("B2", 1.6)); K(S("B2", 1.6), Vector((-0.10, 1.35, 1.36)), mid(e5, HOLE, 0.40), 18)
 e10 = face_of(C["PAX10"], S("B2", 3.0)); eh = face_of(HERO, S("B2", 3.0)); K(S("B2", 3.0), Vector((-0.45, 1.80, 1.42)), mid(eh, e10, 0.40), 20)
@@ -825,12 +848,12 @@ eh = face_of(HERO, F_RISE0 - 30); K(F_RISE0 - 30, CORNER + Vector((0.06, -0.02, 
 K(F_RISE0 + 12, Vector((-1.40, 1.75, 1.40)), Vector((-1.45, 1.05, 0.70)), 22)       # tilted down (no ceiling in view) when it hides
 K(F_RISE0 + 50, Vector((-1.25, 1.50, 2.60)), Vector((-1.40, 0.95, 0.70)), 20)
 K(F_TOP, Vector((-0.85, 1.00, 4.90)), Vector((-1.15, 0.95, 0.75)), 21)
-K(F_TOP + 120, Vector((-0.45, 0.60, 5.00)), Vector((-1.20, 0.90, 0.75)), 20)
 K(F_ORB, Vector((-2.05, 0.25, 6.40)), Vector((-1.25, 0.85, 1.30)), 26)            # outside, high above: over the wall top to his face
-K(F_ORB + 100, Vector((-2.00, 1.55, 6.20)), Vector((-1.25, 0.85, 1.40)), 28)
 K(F_DOWN, Vector((-1.60, 1.80, 3.20)), Vector((-1.40, 1.00, 1.10)), 22)
 K(F_DOWN + 40, Vector((-1.05, 1.80, 2.40)), Vector((-1.40, 1.15, 0.85)), 22)
 K(F_DOWN + 62, Vector((-1.25, 1.82, 1.52)), Vector((-1.45, 1.15, 0.80)), 22)       # looking steeply down when the ceiling returns
+eh = face_of(HERO, F_DOWN + 110); K(F_DOWN + 110, CORNER + Vector((0.02, -0.04, 0.04)), mid(eh, DOORC, 0.30), 21)   # his strained face, the arrows still pressing the door
+eh = face_of(HERO, F_DOWN + 220); K(F_DOWN + 220, CORNER + Vector((0.08, -0.12, 0.02)), mid(eh, DOORC, 0.20), 24)       # slow push-in
 eh = face_of(HERO, E("B3") - 10); K(E("B3") - 10, CORNER, eh + Vector((0, 0, -0.10)), 23)
 # --- B4 + B5: from the forward door corner: his face, the passengers turning, the FA arriving; he turns to her (frontal)
 eh = face_of(HERO, S("B4", 1.2)); K(S("B4", 1.2), CORNER + Vector((0.0, 0.0, 0.03)), mid(eh, face_of(C["PAX5"], S("B4", 1.2)), 0.22), 19)
@@ -944,6 +967,8 @@ for f, st in ((1, 4.0), (F_RISE0, 4.0), (F_RISE0 + 30, 11.0), (F_DOWN + 60, 11.0
               (F_DOORWAY - 10, 8.0), (F_CK + 10, 4.5), (F_WS - 20, 4.5), (F_WS, 11.0), (F_TD - 120, 11.0), (F_TD - 40, 5.6), (END, 5.6)):
     dof.aperture_fstop = st; dof.keyframe_insert("aperture_fstop", frame=f)
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.35
+for f, sh_ in ((1, 0.35), (F_WS - 14, 0.35), (F_WS - 6, 0.08), (F_OUT + 16, 0.08), (F_OUT + 30, 0.35), (END, 0.35)):
+    sc.render.motion_blur_shutter = sh_; sc.render.keyframe_insert("motion_blur_shutter", frame=f)
 log("camera keyed", len(CAMK), len(EXTK), len(EXTG))
 
 # ================================================================== tidy + VO + save
