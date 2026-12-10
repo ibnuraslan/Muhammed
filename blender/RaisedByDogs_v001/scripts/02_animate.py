@@ -56,7 +56,7 @@ T2 = WF(99) - 8          # the headlight flash into the room, just before "She w
 GROW0, GROW1 = WF(33), WF(39)    # "stayed" .. "five"
 def key_scale(f, s, const=False):
     GIRL.scale = (s, s, s); GIRL.keyframe_insert("scale", frame=f)
-key_scale(1, 1.0); key_scale(T1 - 1, 1.0); key_scale(T1, 0.8); key_scale(GROW0, 0.8); key_scale(GROW1, 1.0)
+key_scale(1, 1.0); key_scale(T1 - 1, 1.0); key_scale(T1, 0.7); key_scale(GROW0, 0.7); key_scale(GROW1, 1.0)
 for fc in iter_fcurves(GIRL.animation_data.action):
     if fc.data_path == "scale":
         for kp in fc.keyframe_points:
@@ -90,9 +90,9 @@ if P_.inputs["Base Color"].is_linked:
     nt_.links.new(nz_.outputs["Fac"], cr_.inputs["Fac"])
     rag = nt_.nodes.new("ShaderNodeMath"); rag.operation = 'MULTIPLY'; rag.name = "RAG"; rag.inputs[1].default_value = 0.0
     nt_.links.new(cr_.outputs["Color"], rag.inputs[0])
-    mx_ = nt_.nodes.new("ShaderNodeMix"); mx_.data_type = 'RGBA'; mx_.inputs['B'].default_value = (0.42, 0.36, 0.26, 1)
+    mx_ = nt_.nodes.new("ShaderNodeMix"); mx_.data_type = 'RGBA'; mx_.inputs['B'].default_value = (0.30, 0.33, 0.22, 1)
     nt_.links.new(rag.outputs[0], mx_.inputs['Factor']); nt_.links.new(src_, mx_.inputs['A']); nt_.links.new(mx_.outputs['Result'], P_.inputs["Base Color"])
-    for f, v in ((1, 0.35), (T1 - 1, 0.35), (T1, 0.0), (GROW0, 0.0), (GROW1, 0.35)):
+    for f, v in ((1, 0.18), (T1 - 1, 0.18), (T1, 0.0), (GROW0, 0.0), (GROW1, 0.18)):
         rag.inputs[1].default_value = v; rag.inputs[1].keyframe_insert("default_value", frame=f)
     for fc in iter_fcurves(nt_.animation_data.action):
         for kp in fc.keyframe_points:
@@ -382,8 +382,8 @@ seasons = [(0.0, "winter"), (0.12, "spring"), (0.25, "summer"), (0.38, "autumn")
 SEAS = {"winter": (1.0, 0.0, (0.9, 1.25, 0.5)), "spring": (0.25, 0.7, (0.9, 1.3, 0.45)), "summer": (0.0, 1.0, (0.75, 1.25, 0.35)),
         "autumn": (0.0, 0.85, (1.6, 0.7, 0.15))}
 GRASS = GM.nodes["GRASS"]
-GRASSC = {"winter": ((0.10, 0.42, 0.06), (0.20, 0.55, 0.08)), "spring": ((0.08, 0.40, 0.05), (0.22, 0.55, 0.08)),
-          "summer": ((0.04, 0.30, 0.03), (0.10, 0.45, 0.05)), "autumn": ((0.75, 0.30, 0.04), (0.95, 0.55, 0.08))}
+GRASSC = {"winter": ((0.10, 0.42, 0.06), (0.20, 0.55, 0.08)), "spring": ((0.08, 0.33, 0.05), (0.18, 0.45, 0.07)),
+          "summer": ((0.05, 0.25, 0.04), (0.12, 0.36, 0.06)), "autumn": ((0.45, 0.20, 0.05), (0.62, 0.33, 0.08))}
 def grass(f, sname):
     a_, b_ = GRASSC[sname]
     GRASS.inputs["A"].default_value = (*a_, 1); GRASS.inputs["A"].keyframe_insert("default_value", frame=f)
@@ -517,7 +517,7 @@ quad_pose(WF(72) - 4, G5, Y5, head_pitch=-60, head_yaw=-8)
 quad_pose(WF(72) + 8, G5, Y5, head_pitch=-62, head_yaw=-45)
 face(WF(72) + 8, brow=0.9, jaw=0.2, squint=0.0)
 # rescuers: out by the van's side, through the gate, toward her
-for r in (R1, R2): rig_vis(r, 1, False); rig_vis(r, WF(72) + 6, True); rig_vis(r, T2, False)
+for r in (R1, R2): rig_vis(r, 1, False); rig_vis(r, WF(72) - 30, True); rig_vis(r, T2, False)   # visible (and evaluated) before their props are attached
 FR0 = WF(72) + 14; FR1 = WF(80) - 8
 r1a, r1b = Vector((3.9, -6.7, 0)), Vector((-0.05, -4.1, 0))
 r2a, r2b = Vector((4.6, -6.95, 0)), Vector((1.0, -4.55, 0))
@@ -616,6 +616,9 @@ def meat_hand(f, back):
     apply_pose(R2, "R", "wrap_grip", f)
     H2.key_hand("R", f, P, d, -lat, pole=sh + Vector((0, 0, -0.4)) + lat * 0.4 - fw * 0.2)
 for f in range(FR0 - 20, F_TH0, 6): meat_hand(f, 0.0)
+# the throw: wind-up behind the hip, release forward at shoulder height, follow-through, arm back down
+meat_hand(F_TH0, 0.0); meat_hand(F_REL - 18, 1.0); meat_hand(F_REL, -1.0); meat_hand(F_REL + 10, -1.0); meat_hand(F_REL + 34, 0.0)
+stand(H2, C2, F_REL - 18, r2b, yf2(FR1 + 14), flex=-6); stand(H2, C2, F_REL + 2, r2b + yaw_dir(yf2(FR1 + 14)) * 0.15, yf2(FR1 + 14), flex=14)
 fs(FR0 - 22); key_basis(MEAT, FR0 - 22, W(R2, "wrist.R") @ R_MEAT)
 owner_switch(MEAT, FR0 - 21, R2, "wrist.R")
 # release and the arc (keyed per frame), landing on the snow with a puff
@@ -696,7 +699,8 @@ for nm, xy in (("Plate", (RX, 0.20)), ("Milk", (RX + 0.24, 0.10)), ("Glass", (RX
 for i in range(3):
     o = O["Food%d" % i]; o.location.y += 0.20
 CHA = sc["ChairA_BB"]
-SEAT = Vector(((CHA[0] + CHA[1]) / 2, (CHA[2] + CHA[3]) / 2 - 0.03, 0.50))
+O["ChairA"].location.y -= 0.15         # chair tucked in so her elbows bend on the table
+SEAT = Vector(((CHA[0] + CHA[1]) / 2, (CHA[2] + CHA[3]) / 2 - 0.03 - 0.15, 0.50))
 def sit(f, lean=0.0, head_pitch=4.0, head_yaw=0.0, head_roll=0.0, sniff=0.0):
     HG.key_root(f, LOC(Vector((SEAT.x, SEAT.y, 0)), f) + Vector((0, 0, SEAT.z + 0.07)), yaw=0.0, flex=-2 + lean * 0.4)
     key_spine(GC, f, flex=lean, twist=0)
@@ -711,7 +715,7 @@ def sit(f, lean=0.0, head_pitch=4.0, head_yaw=0.0, head_roll=0.0, sniff=0.0):
         GC.key_world("IK_foot." + s, f, M)
         key_pole(GC, s, f, LOC(Vector((kn.x, kn.y - 0.6, 0.5))), kind="knee")
         sh = Wh(GIRL, "upperarm01." + s)
-        Hp = Vector((SEAT.x + sg * (0.20 - lean * 0.002), 0.27 - lean * 0.003, TT))
+        Hp = Vector((SEAT.x + sg * (0.19 - lean * 0.002), 0.35 - lean * 0.003, TT))
         surface_hand(GC, s, f, Hp, Vector((-sg * 0.35, -1, 0)).normalized(), pose="relaxed", skin=0.012, normal=(0, 0, -1))
         key_pole(GC, s, f, LOC(sh + Vector((sg * 0.35, 0.2, -0.3))), kind="elbow")
 F8 = T2
@@ -722,9 +726,9 @@ sit(WF(105) + 10, 0, 0, head_roll=22)
 for i, f in enumerate(range(WF(106), WF(109), 6)):
     sit(f, 2, -6 - (5 if i % 2 else 0), head_roll=22, head_yaw=5)
     face(f, squint=0.6 if i % 2 else 0.4, brow=-0.2, smile=-0.1)
-sit(WF(109) + 10, 22, 20, head_roll=10)
+sit(WF(109) + 10, 18, 16, head_roll=10)
 for i, f in enumerate(range(WF(109) + 20, WF(111) + 10, 6)):
-    sit(f, 30, 28 + (4 if i % 2 else 0), head_roll=6)
+    sit(f, 22, 20 + (4 if i % 2 else 0), head_roll=6)
 sit(WF(112) + 4, 8, 0, head_roll=14); sit(END, 6, -2, head_roll=16)
 face(WF(112) + 4, brow=0.4, squint=0.1, smile=0.0); face(END, brow=0.4, squint=0.2, smile=0.05)
 blinks(GIRL, [F8 + 40, WF(102), WF(110), END - 40])

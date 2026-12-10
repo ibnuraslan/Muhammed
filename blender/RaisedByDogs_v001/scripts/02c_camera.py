@@ -42,8 +42,8 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (F_WALK1 - 30, (-0.05, -1.85, 0.72), HEAD(0.0), 30),
     (F_IN0, (0.15, -1.45, 0.52), HEAD(0.0), 28),
     (WF(21), (0.50, -1.10, 0.46), HEAD(0.0), 26),
-    (WF(23) - 10, (0.71, 0.05, 0.46), HEAD(0.0), 24),
-    (WF(25) - 10, (0.80, 0.95, 0.46), HEAD(0.0), 24),
+    (WF(23) - 10, (0.95, 0.05, 0.30), HEAD(0.0), 24),
+    (WF(25) - 10, (0.95, 0.95, 0.32), HEAD(0.0), 24),
     (F_LIE, (1.05, 1.22, 0.30), MIX(HEAD(0.0), PT((0.3, 2.1, 0.2)), 0.3), 22),
     (WF(28), (1.02, 1.30, 0.26), MIX(HEAD(0.0), PT((0.3, 2.1, 0.2)), 0.25), 24),
     # B3: morning, she gets up; out through the door ahead of her, crane up into the time-lapse, land in the last winter
@@ -80,8 +80,8 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (WF(85), (-1.55, -3.75, 0.55), MIX(HEAD(0.0), DOGHEAD(DOGS["DogBlack"]), 0.4), 24),
     (WF(86), (2.6, -1.4, 1.6), MIX(HEAD(-0.15, rig=R2), HEAD(0.0), 0.4), 22),
     # B7: the throw, the arc, the pack runs; back to the girl and the offered hand
-    (WF(87), (2.6, -1.5, 1.6), MIX(HEAD(-0.15, rig=R2), HEAD(0.0), 0.4), 22),
-    (F_REL, (2.5, -1.5, 1.6), MIX(OBJ(MEAT), HEAD(-0.15, rig=R2), 0.4), 22),
+    (WF(87), (2.25, -3.35, 1.45), MIX(HEAD(-0.30, rig=R2), OBJ(MEAT), 0.4), 30),
+    (F_REL, (2.35, -3.0, 1.5), MIX(OBJ(MEAT), HEAD(-0.15, rig=R2), 0.5), 26),
     (F_LAND, (2.2, -1.8, 1.5), MIX(PT(LAND), HEAD(0.0), 0.4), 22),
     (F_LAND + 50, (1.3, -2.0, 1.2), MIX(PT((LAND.x + 0.3, LAND.y - 0.1, 0.3)), HEAD(0.0), 0.4), 24),
     (WF(95), (1.65, -3.10, 0.78), MIX(HEAD(0.0), HEAD(-0.25, rig=R1), 0.5), 26),

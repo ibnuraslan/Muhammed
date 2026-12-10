@@ -73,6 +73,9 @@ for r, b in ((GIRL, GB), (R1, R1B), (R2, R2B)):
     bake_keys(b); eye_fix(r)
 flatten_chest(R1, R1B)
 eye_group_fix()
+EG = bpy.data.node_groups.get("EnhancedEye")
+for n in (EG.nodes if EG else []):          # clearer cornea so the iris colour reads (EscapeArtist v011)
+    if n.type == 'MATH' and abs(n.inputs[1].default_value - 0.92) < 1e-4: n.inputs[1].default_value = 0.97
 
 def parts(rig, key):
     return [c for c in rig.children if c.type == 'MESH' and key in c.name.lower()]
@@ -533,7 +536,7 @@ for bw in (BOWL1, BOWL2):
         bpy.ops.mesh.primitive_ico_sphere_add(radius=0.009, subdivisions=1, location=(bw.location.x + r_ * math.cos(a_), bw.location.y + r_ * math.sin(a_), 0.032 + random.uniform(0, 0.02)))
         k_ = bpy.context.active_object; k_.scale = (1.2, 1.0, 0.7); k_.data.materials.append(kib_m); k_.name = "Kib_%s_%02d" % (bw.name, i)
         to_col(k_, C_PROP); KIB.append(k_)
-MEAT = imp_prop("Meat", "meat.glb", 0.17, axis=1); MEAT.location = (0, -40, 0)
+MEAT = imp_prop("Meat", "meat.glb", 0.26, axis=1); MEAT.location = (0, -40, 0)
 FL1 = imp_prop("Flashlight1", "flashlight.glb", 0.24, axis=0); FL2 = imp_prop("Flashlight2", "flashlight.glb", 0.24, axis=0)
 for fl in (FL1, FL2):
     fl.location = (0, -40, 0)
