@@ -285,7 +285,7 @@ def fit_hug(f, base, man, fd, sw, gap=0.025):
     return base
 for f in (1990, 2030, 2200, 2394):
     hold(HO, f, MAN + V((0, 0, 0.94)), 180.0, spine=-3, head=(-4, -18))
-for f, fd, sw in ((1985, 0.0, 0), (2030, 1.0, 0), (2200, 1.0, 2), (2394, 1.0, -2)):
+for f, fd, sw in ((1985, 0.0, 0), (2030, -0.45, 0), (2200, -0.45, 2), (2394, -0.45, -2)):
     HUGP = fit_hug(f, HUGP, MAN, fd, sw)
 for f in (1990, 2030, 2200, 2394):
     man_hold_shoulders(f, MAN, HUGP)
@@ -330,7 +330,7 @@ H2 = STOP + V((0.0, 0.50, 0))
 hold(HO, 2975, STOP + V((0, 0.02, 0.92)), 180.0, spine=-3, head=(-4, 18))
 for f in (2990, 3040, 3180):
     hold(HO, f, STOP + V((0, 0.02, 0.94)), 180.0, spine=-3, head=(-4, 18))
-for f, fd, sw in ((2985, 0.0, 0), (3040, -1.0, 0), (3180, -1.0, 2)):
+for f, fd, sw in ((2985, 0.0, 0), (3040, 0.45, 0), (3180, 0.45, 2)):
     H2 = fit_hug(f, H2, STOP + V((0, 0.02, 0)), fd, sw)
 for f in (2990, 3040, 3180):
     man_hold_shoulders(f, STOP + V((0, 0.02, 0)), H2)
