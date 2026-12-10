@@ -115,14 +115,14 @@ CAMK = []   # (frame, loc, target, lens, fstop)
 def ck(f, loc, tgt, lens=35, fs=8.0): CAMK.append((int(f), Vector(loc), Vector(tgt), lens, fs))
 # B1: blade mid-stroke (fist on the handle in frame), push + orbit onto the notch, chip pops, sap glistens
 FACE1 = Vector((MAN_POS.x, MAN_POS.y + 0.1, 1.6))
-ck(1, GP + GN * 0.10 + GT * 0.10 + GS * 0.03, GP - GS * 0.03 + GN * 0.01, 32, 11)
+ck(1, GP + GN * 0.085 + GT * 0.075 + GS * 0.02, NOTCHC - GS * 0.018, 36, 11)
 ck(F(1.3), GP + GN * 0.085 + GT * 0.06 + GS * 0.02, NOTCHC - GS * 0.012, 38, 11)
 ck(F(2.6), GP + GN * 0.075 + GT * 0.03 + GS * 0.02, NOTCHC, 42, 12)
 ck(F(4.2), GP + GN * 0.05 + GT * 0.06 + GS * 0.06, NOTCHC, 40, 12)
 # B2: rise to his right side: the fingers seat the bud chip, his face above, looking down at it
 ck(fb("B2", 0.0), GP + GN * 0.10 + GT * 0.05 - GS * 0.02, NOTCHC, 40, 11)
-ck(fb("B2", 0.5), GP + GT * 0.17 + GN * 0.07 - GS * 0.04, NOTCHC + GS * 0.01, 34, 9)
-ck(fb("B2", 0.95), GP + GT * 0.16 + GN * 0.06 - GS * 0.02, NOTCHC, 36, 11)
+ck(fb("B2", 0.5), GP + GT * 0.24 + GN * 0.09 - GS * 0.05, NOTCHC + GS * 0.01, 34, 9)
+ck(fb("B2", 0.95), GP + GT * 0.22 + GN * 0.08 - GS * 0.02, NOTCHC, 36, 11)
 # B3: dive at the bud -> section face (camera on the cut side), slow orbit
 ck(fb("B3", 0.25), GP + GN * 0.10 + GT * 0.11 + GS * 0.06, NOTCHC, 38, 11)
 ck(fb("B3", 0.5), GP + GS * 0.12 + GN * 0.03 - GT * 0.03, G_(0.0, 0.0, GR * 0.6), 38, 14)
@@ -130,7 +130,7 @@ ck(fb("B3", 0.95), GP + GS * 0.11 + GN * 0.02 + GT * 0.045, G_(0.0, 0.0, GR * 0.
 # B4: ride the shoot upward, then pull back to the whole tree
 TOPG0 = wpos(G0) + Vector((0, 0, 0.6))
 ck(fb("B4", 0.15), bud_base + GS * 0.12 + GN * 0.05 + Vector((0, 0, 0.03)), bud_base + Vector((0, 0, 0.02)), 35, 11)
-ck(fb("B4", 0.45), bud_base + GS * 0.22 + GN * 0.12 + Vector((0, 0, 0.25)), bud_base + Vector((0, 0, 0.25)), 32, 8)
+ck(fb("B4", 0.45), bud_base + GS * 0.35 + GN * 0.25 + Vector((0, 0, 0.25)), bud_base + Vector((0, 0, 0.25)), 32, 8)
 ck(fb("B4", 0.75), bud_base + GS * 0.45 + GN * 0.35 + Vector((0, 0, 0.5)), bud_base + Vector((0, 0, 0.4)), 30, 8)
 ck(fb("B4", 1.0), Vector((-1.0, -2.9, 1.55)), Vector((-0.1, 0.0, 1.35)), 30, 8)
 # B5: swing round his left side (never through him) to a 3/4 front on his face, then rise away to the canopy
@@ -157,8 +157,8 @@ for i, (ob, fol, kind) in enumerate([GRAFTS[i] for i in range(1, 6)]):
 # B7: dive down the trunk, into the soil cutaway, follow the pulses back up
 ck(fb("B7", 0.15), Vector((0.25, -1.3, 1.2)), Vector((0.0, 0.0, 0.8)), 32, 8)
 ck(fb("B7", 0.38), Vector((0.1, -1.1, 0.15)), Vector((0.0, -0.09, -0.15)), 26, 8)
-ck(fb("B7", 0.62), Vector((0.05, -0.85, -0.35)), Vector((0.0, -0.09, -0.35)), 24, 8)
-ck(fb("B7", 0.82), Vector((0.1, -0.95, 0.2)), Vector((0.0, -0.05, 0.6)), 24, 8)
+ck(fb("B7", 0.62), Vector((0.05, -1.3, 0.32)), Vector((0.0, -0.09, -0.38)), 24, 8)
+ck(fb("B7", 0.82), Vector((0.1, -1.4, 0.55)), Vector((0.0, -0.05, 0.5)), 24, 8)
 ck(fb("B7", 1.0), Vector((0.2, -1.5, 1.0)), Vector((0.0, 0.0, 1.5)), 26, 8)
 # B8: from outside the canopy, push to 4 fruit clusters in turn (arc between them), then down to his face
 cl = sorted([(az_of(CL[k]), k) for k in ("cherry", "peach", "apricot", "yplum", "nectarine", "almond", "gplum") if k in CL])
@@ -174,10 +174,10 @@ seq = sorted(seq)[:4]
 prev = (fb("B7", 1.0), az_of(Vector((0.2, -1.5, 0))), 1.0, Vector((0.0, 0.0, 1.5)))
 for i, (aa, k) in enumerate(seq):
     c = CL[k]; out = Vector((math.cos(math.radians(aa)), math.sin(math.radians(aa)), 0))
-    f = fb("B8", 0.08 + 0.15 * i); rc = Vector((c.x, c.y, 0)).length
+    f = fb("B8", 0.14 + 0.14 * i); rc = Vector((c.x, c.y, 0)).length
     arc_keys(prev[0], prev[1], f - 18, aa, 1.9, prev[2], c.z + 0.1, prev[3], c, 40, 9)
     ck(f - 18, out * 1.9 + Vector((0, 0, c.z + 0.1)), c, 40, 9)
-    ck(f + 12, out * (rc + 0.5) + Vector((0, 0, c.z + 0.02)), c, 45, 11)
+    ck(f + 12, out * (rc + 0.7) + Vector((0, 0, c.z + 0.02)), c, 50, 11)
     prev = (f + 14, aa, c.z + 0.1, c)
 af = a_face
 while af < prev[1]: af += 360

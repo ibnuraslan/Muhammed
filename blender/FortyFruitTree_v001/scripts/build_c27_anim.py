@@ -80,7 +80,7 @@ pop = [(S_END, Vector((0, 0, 0)), 0), (S_END + 8, GN * 0.012 + GT * 0.01, 25), (
        (S_END + 40, GN * 0.05 + GT * 0.05 - Vector((0, 0, 0.17)), 200), (S_END + 70, GN * 0.07 + GT * 0.06 - Vector((0, 0, 0.6)), 380)]
 for f, d, ang in pop:
     key_obj_matrix(CHIP, f, Matrix.Translation(d) @ CH0 @ Matrix.Rotation(math.radians(ang), 4, Vector((0.3, 1, 0.2)).normalized()))
-key_vis(CHIP, S_END + 71, False)
+key_vis(CHIP, 1, True); key_vis(CHIP, S_END + 71, False)
 
 # sap beads swell after the stroke passes
 for i, ob in enumerate(SAP):
@@ -266,28 +266,34 @@ def box_mesh(name, x0, x1, y0, y1, z0, z1, mat, coll):
 SOIL = box_mesh("SoilBlock", -1.6, 1.6, -1.6, 1.6, -1.1, -0.0005, M["soilside"], COLL["Roots"])
 # lawn becomes a thin solid so it can be cut cleanly
 bpy.data.objects.remove(LAWN, do_unlink=True)
-LAWN = box_mesh("Lawn", -40, 40, -40, 40, -0.02, 0.0, M["grassground"], COLL["Env"])
-SOILCUT = box_mesh("SoilCutter", -1.15, 1.15, -1.25, -0.09, -0.95, 0.4, M["soilside"], COLL["Roots"]); SOILCUT.hide_render = True; SOILCUT.display_type = 'WIRE'
+LAWN = box_mesh("Lawn", -300, 300, -300, 300, -0.02, 0.0, M["grassground"], COLL["Env"])
+SOILCUT = box_mesh("SoilCutter", -1.15, 1.15, 0.0, 1.16, -0.95, 0.4, M["soilside"], COLL["Roots"]); SOILCUT.hide_render = True; SOILCUT.display_type = 'WIRE'
 for vis in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter", "visible_shadow"): setattr(SOILCUT, vis, False)
 for ob in (SOIL, LAWN, MULCH):
     if ob is MULCH:
         sm = ob.modifiers.new("Solid", 'SOLIDIFY'); sm.thickness = 0.01
     md = ob.modifiers.new("SoilCut", 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = SOILCUT; md.solver = 'EXACT'
-SC_OUT = Vector((0, 0, -1.6)); SC_IN = Vector((0, 0, 0))
-for f, v in ((1, SC_OUT), (fb("B7", 0.18), SC_OUT), (fb("B7", 0.4), SC_IN), (fb("B8", 0.12), SC_IN), (fb("B8", 0.3), SC_OUT)):
-    SOILCUT.location = v; SOILCUT.keyframe_insert("location", frame=f)
+SC_PARK = Vector((0, -1.25, -1.6)); SC_UP = Vector((0, -1.25, 0.0))
+def key_sc(f, loc, sy):
+    SOILCUT.location = loc; SOILCUT.scale = (1, sy, 1); SOILCUT.keyframe_insert("location", frame=f); SOILCUT.keyframe_insert("scale", frame=f)
+key_sc(1, SC_PARK, 0.001); key_sc(fb("B7", 0.16), SC_PARK, 0.001); key_sc(fb("B7", 0.17), SC_UP, 0.001)
+key_sc(fb("B7", 0.45), SC_UP, 1.0); key_sc(fb("B8", 0.12), SC_UP, 1.0); key_sc(fb("B8", 0.3), SC_UP, 0.001); key_sc(fb("B8", 0.31), SC_PARK, 0.001)
+for fc in fcurves_of(SOILCUT):
+    if fc.data_path == "location":
+        for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 # grass: delete blades inside the cutter (object-space box test)
 g = GRASS.modifiers["Grass"].node_group; N_, L_ = g.nodes, g.links
 go = next(n for n in N_ if n.type == 'GROUP_OUTPUT'); last = go.inputs[0].links[0].from_socket
 oi2 = N_.new("GeometryNodeObjectInfo"); oi2.inputs["Object"].default_value = SOILCUT; oi2.transform_space = 'ORIGINAL'
 pos = N_.new("GeometryNodeInputPosition"); sub_ = N_.new("ShaderNodeVectorMath"); sub_.operation = 'SUBTRACT'
 L_.new(pos.outputs[0], sub_.inputs[0]); L_.new(oi2.outputs["Location"], sub_.inputs[1])
-sep = N_.new("ShaderNodeSeparateXYZ"); L_.new(sub_.outputs[0], sep.inputs[0])
+dv_ = N_.new("ShaderNodeVectorMath"); dv_.operation = 'DIVIDE'; L_.new(sub_.outputs[0], dv_.inputs[0]); L_.new(oi2.outputs["Scale"], dv_.inputs[1])
+sep = N_.new("ShaderNodeSeparateXYZ"); L_.new(dv_.outputs[0], sep.inputs[0])
 def rng_test(sock, lo, hi):
     a = N_.new("ShaderNodeMath"); a.operation = 'GREATER_THAN'; a.inputs[1].default_value = lo; L_.new(sock, a.inputs[0])
     b = N_.new("ShaderNodeMath"); b.operation = 'LESS_THAN'; b.inputs[1].default_value = hi; L_.new(sock, b.inputs[0])
     m = N_.new("ShaderNodeMath"); m.operation = 'MULTIPLY'; L_.new(a.outputs[0], m.inputs[0]); L_.new(b.outputs[0], m.inputs[1]); return m.outputs[0]
-mx_ = N_.new("ShaderNodeMath"); mx_.operation = 'MULTIPLY'; L_.new(rng_test(sep.outputs[0], -1.15, 1.15), mx_.inputs[0]); L_.new(rng_test(sep.outputs[1], -1.25, -0.09), mx_.inputs[1])
+mx_ = N_.new("ShaderNodeMath"); mx_.operation = 'MULTIPLY'; L_.new(rng_test(sep.outputs[0], -1.15, 1.15), mx_.inputs[0]); L_.new(rng_test(sep.outputs[1], 0.0, 1.16), mx_.inputs[1])
 mz_ = N_.new("ShaderNodeMath"); mz_.operation = 'MULTIPLY'; L_.new(mx_.outputs[0], mz_.inputs[0]); L_.new(rng_test(sep.outputs[2], -0.6, 0.6), mz_.inputs[1])
 dg_ = N_.new("GeometryNodeDeleteGeometry"); dg_.domain = 'INSTANCE'; L_.new(last, dg_.inputs["Geometry"]); L_.new(mz_.outputs[0], dg_.inputs["Selection"])
 L_.new(dg_.outputs[0], go.inputs[0])
