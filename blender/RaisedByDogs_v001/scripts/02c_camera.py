@@ -47,7 +47,7 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (F_LIE, (1.05, 1.22, 0.30), MIX(HEAD(0.0), PT((0.3, 2.1, 0.2)), 0.3), 22),
     (WF(28), (1.02, 1.30, 0.26), MIX(HEAD(0.0), PT((0.3, 2.1, 0.2)), 0.25), 24),
     # B3: morning, she gets up; out through the door ahead of her, crane up into the time-lapse, land in the last winter
-    (F_WAKE, (0.95, 1.42, 0.24), HEAD(0.0), 32),
+    (F_WAKE + 14, (0.95, 1.42, 0.24), HEAD(0.0), 28),
     (F_OUT0, (0.80, 0.98, 0.44), HEAD(0.0), 24),
     (F_OUT1 - 28, (0.73, -0.30, 0.50), HEAD(0.0), 22),
     (F_OUT1 + 14, (1.6, -2.6, 1.6), MIX(HEAD(0.0), PT((0.4, -2.2, 0.3)), 0.5), 22),
@@ -95,7 +95,6 @@ KEYS = [  # frame, camera position, aim (callable), lens
     (F_REL, (-1.6, -4.6, 1.5), MIX(OBJ(MEAT), HEAD(-0.15, rig=R2), 0.5), 24),
     (F_REL + 14, (-1.6, -4.55, 1.6), OBJ(MEAT), 24),
     (F_LAND, (-1.5, -4.5, 1.6), MIX(PT((LAND.x, LAND.y, 0.3)), HEAD(0.0), 0.3), 24),
-    (F_LAND + 37, (-0.9, -4.8, 1.2), MIX(PT((LAND.x, LAND.y, 0.3)), MIX(HEAD(0.0), HEAD(-0.40, rig=R1), 0.5), 0.85), 26),
     (WF(95), (-0.45, -4.6, 0.85), MIX(HEAD(0.0), HEAD(-0.30, rig=R1), 0.5), 26),
     (WF(97), (-0.40, -4.62, 0.74), MIX(HEAD(0.0), HEAD(-0.05, rig=R1), 0.45), 26),
     (T2 - 1, (-0.36, -4.56, 0.70), MIX(HEAD(0.0), HEAD(-0.05, rig=R1), 0.42), 26),
