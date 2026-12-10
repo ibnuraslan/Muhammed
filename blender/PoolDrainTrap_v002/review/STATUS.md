@@ -32,3 +32,15 @@
 
 ## Sound
 The SFX bed is retimed: clock ticks, underwater/air switches, the shorter time-lapse, the door slide, birds outside the hospital. `review/sfx_mix.wav` is full length and aligned to frame 1.
+
+## Director notes on v002 (done ahead of the VO pass)
+1. **Goggles:**
+   - He comes up from the dunk without them (f272).
+   - The camera stays just above the water on his face as he looks down for them (f272–410).
+   - It then drops to the grate: the goggles-only stretch is f421–476, about 0.9 s.
+2. **Ending:**
+   - A medium two-shot of Mom and the boy with Dad's arm in frame, pushing in from f2492.
+   - Smiles read, and "DA KRAS FILMS" on Mom's tee reads for about 1.6 s (f2505–2600).
+3. **Ambulance:** the high camera is lowered to 2.5 m, so there's no long overhead view around f2186.
+
+The SFX underwater/air switches follow the new camera heights.

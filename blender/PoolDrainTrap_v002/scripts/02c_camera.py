@@ -11,6 +11,9 @@ LOGO = Vector(sc["LOGO_PT"])
 def trio(f): return (face(DAD, f) + face(GUARD, f)) / 2 * 0.6 + face(BOY, f) * 0.4
 def sM(f, v): return str_M(f) @ Vector(v)
 def fam(f): return (face(BOY, f) + face(MOM, f) + face(DAD, f)) / 3 - P(0, 0, 0.30)
+def face_cam(f):
+    """just above the water, in front of his face (he is in the ring, looking down into the water)"""
+    e = face(BOY, f); p = e + P(0.62, -0.42, 0.04); p.z = max(p.z, WZ + 0.14); return p
 def q34(rig, f, dist=0.62, side=0.42, up=0.03):
     """a 3/4 close-up of an adult's face from the side away from the boy (his face stays out of the frame centre)"""
     e, fw, upv = face_axes(rig, f); lat = fw.cross(upv).normalized()
@@ -29,12 +32,11 @@ SEGS = [
     (190,  lambda: P(ring_center(190).x + 1.40, 1.05, 0.24), lambda: face(BOY, 190).lerp(LOGO, 0.10), 24),
     (225,  lambda: P(ring_center(225).x + 1.25, 0.98, 0.20), lambda: face(BOY, 225).lerp(LOGO, 0.08), 26),
     (252,  lambda: P(ring_center(252).x + 1.15, 0.90, 0.28), lambda: face(BOY, 252).lerp(LOGO, 0.06), 26),
-    (270,  lambda: gogp(270) + P(0.50, 0.42, 0.06), lambda: gogp(270), 30),
-    (300,  lambda: gogp(300) + P(0.45, 0.38, 0.06), lambda: gogp(300), 32),
-    (340,  lambda: gogp(340) + P(0.42, 0.36, 0.05), lambda: gogp(340), 32),
-    (380,  lambda: gogp(380) + P(0.40, 0.20, 0.05), lambda: gogp(380), 32),
-    (410,  lambda: P(0.22, -0.30, -1.16), lambda: gogp(410), 32),
-    (428,  lambda: P(0.10, -0.17, -1.20), lambda: P(0.0, 0.05, FZ), 32),
+    (272,  lambda: face_cam(272), lambda: face(BOY, 272), 28),       # he comes up from the dunk without his goggles
+    (300,  lambda: face_cam(300), lambda: face(BOY, 300), 30),      # director: his face as he looks down for the goggles
+    (350,  lambda: face_cam(350), lambda: face(BOY, 350), 32),
+    (410,  lambda: face_cam(410), lambda: face(BOY, 410) - P(0, 0, 0.05), 30),
+    (426,  lambda: P(0.12, -0.20, -1.19), lambda: gogp(426).lerp(P(0.0, 0.05, FZ), 0.3), 32),   # goggles on the grate: <= 1 s
     (452,  lambda: P(0.08, -0.12, -1.22), lambda: P(0.0, 0.05, FZ - 0.18), 32),
     (482,  lambda: P(0.40, -0.60, -1.28), lambda: P(0.0, 0.0, FZ).lerp(face(BOY, 482), 0.4), 24),
     (530,  lambda: P(0.25, -0.45, -1.32), lambda: face(BOY, 530), 22),
@@ -80,7 +82,7 @@ SEGS = [
     (2012, lambda: sM(2012, (-0.10, 1.65, 1.45)), lambda: face(BOY, 2012).lerp(face(MEDIC, 2012), 0.55), 22),
     (2070, lambda: sM(2070, (0.10, 1.75, 1.50)), lambda: face(BOY, 2070).lerp(face(MEDIC, 2070), 0.55), 22),
     (2130, lambda: sM(2130, (-0.40, 2.70, 2.20)), lambda: face(MEDIC, 2130).lerp(face(BOY, 2130), 0.4), 22),
-    (2200, lambda: P(4.70, -4.30, 4.60), lambda: str_xy(2200).lerp(RED, 0.4) + P(0, 0, 0.8), 22),
+    (2200, lambda: P(5.00, -4.50, 2.50), lambda: str_xy(2200).lerp(RED, 0.3) + P(0, 0, 0.7), 22),     # lower: no long overhead view
     (2262, lambda: P(6.20, -6.90, 1.75), lambda: str_xy(2262).lerp(face(DAD, 2262), 0.5) + P(0, 0, 0.55), 24),
     (2302, lambda: P(6.55, -7.30, 1.85), lambda: str_xy(2302).lerp(face(DAD, 2302), 0.5) + P(0, 0, 0.60), 26),
     (2332, lambda: P(7.95, REAR_Y + 0.35, AMB_TOP + 0.55), lambda: RED, 30),
@@ -90,8 +92,8 @@ SEGS = [
     (2372, lambda: P(HX + 0.9, -6.5, 1.3), lambda: P(HX, 6.0, 3.6), 22),
     (2420, lambda: P(HX - 0.6, -3.6, 1.25), lambda: fam(2420), 26),
     (2470, lambda: P(HX - 0.9, -2.0, 1.25), lambda: fam(2470), 28),
-    (2500, lambda: P(HX - 1.05, -1.75, 1.15), lambda: fam(2500) + P(0, 0, 0.25), 26),
-    (2600, lambda: P(HX - 0.80, -0.85, 1.20), lambda: face(BOY, 2600).lerp(Wh(MOM, "spine03"), 0.45), 28),   # Mom's tee logo stays in frame   # Mom's tee logo stays in frame
+    (2492, lambda: P(HX - 0.95, -0.85, 1.30), lambda: face(BOY, 2492).lerp(Wh(MOM, "spine03"), 0.5), 28),   # medium two-shot: smiles + Mom's logo
+    (2600, lambda: P(HX - 0.70, 0.05, 1.32), lambda: face(BOY, 2600).lerp(Wh(MOM, "spine03"), 0.45) + P(0, 0, 0.06), 30),   # Mom's tee logo stays in frame
   ],
 ]
 FLASH = [(2332, (1.0, 0.15, 0.10))]

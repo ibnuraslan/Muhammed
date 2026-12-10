@@ -110,9 +110,9 @@ def ambience(dur, kind):
     return x * fade
 
 # ------------------------------------------------------------------ the cue sheet (frames from the BEAT blocks in 02_animate.py)
-UW = [(1, 124), (300, 1300), (1395, 1640), (1712, 1948)]      # camera underwater ranges (from 02c_camera.py keys)
+UW = [(1, 126), (414, 1638), (1719, 1935)]      # camera underwater ranges (from 02c_camera.py keys)
 for a, b in UW: place(ambience(F(b) - F(a), "under"), F(a), 0.05)
-for a, b in ((124, 300), (1300, 1395), (1640, 1712), (1948, 2332)): place(ambience(F(b) - F(a), "pool"), F(a), 0.06)
+for a, b in ((126, 414), (1638, 1719), (1935, 2332)): place(ambience(F(b) - F(a), "pool"), F(a), 0.06)
 place(ambience(F(2600) - F(2372), "street"), F(2372), 0.06)
 # B1: leg yanked (thud + suction + bubble burst), panic bubbles, the rewind whoosh (reversed bubbles)
 place(thud(60, 0.5), F(1), 0.20); place(suction(1.6), F(1), 0.07); place(bubbles(1.2, 70, 0.08), F(1), 1.0, -0.2)
