@@ -103,6 +103,7 @@ SEG = [
     (1960, lambda: chase2(1960, back=0.085, lat=0.035, up=0.015), lambda: bp(1960) + (HEAD2 - bp(1960)).normalized() * 0.15, 28),
     (2000, lambda: chase2(2000, back=0.085, lat=0.035, up=0.015), lambda: bp(2000) + (HEAD2 - bp(2000)).normalized() * 0.15, 28),
     (2040, lambda: chase2(2040, back=0.085, lat=0.035, up=0.015), lambda: bp(2040) + (HEAD2 - bp(2040)).normalized() * 0.15, 28),
+    (2066, lambda: hd(2066) + BSIDE * 1.3 - BDIR * 0.9 + UP * 0.05, lambda: hd(2066) - BDIR * 0.2, 24),
     (2090, lambda: hd(2090) + BSIDE * 0.75 - BDIR * 0.25 + UP * 0.03, lambda: hd(2090) - BDIR * 0.20, 22),
     (E["BLACK"], lambda: hd(E["BLACK"]) + BSIDE * 0.70 - BDIR * 0.25 + UP * 0.03, lambda: hd(E["BLACK"]) - BDIR * 0.20, 22),
     # b9: the hat in the grass, crane up over him and the fallen crown, up into the smoke
