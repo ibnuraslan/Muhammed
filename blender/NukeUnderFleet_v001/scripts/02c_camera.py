@@ -10,12 +10,12 @@ CAMK = [
     # B1 under water: the caisson drops past the lens into the blue, then the camera looks up the cable at the hull
     (1,        lambda: P(4.0, -10.4, -8.6),   lambda: bomb_at(1) + P(0, 0, 0.4),  24),
     (60,       lambda: P(4.5, -11.1, -11.2),  lambda: bomb_at(60),               24),
-    (150,      lambda: P(4.2, -12.6, -15.6),  lambda: bomb_at(150),              30),
-    (B[1] - 15, lambda: P(0.2, -12.4, -20.5), lambda: bomb_at(B[1] - 15) + P(0, 0, 1.5), 32),
-    # B2: up the cable, through the surface beside LSM-60's hull number, over the rail, looking aft along the well
-    (B[1] + 25, lambda: P(5.0, -12.0, -15.0), lambda: P(1.4, -5.2, -1.0),    20),
-    (B[1] + 72, lambda: P(5.6, -12.6, -2.2),  lambda: P(10.0, -5.2, 1.2),    21),
-    (B[1] + 86, lambda: P(6.2, -13.0, 1.7),   lambda: P(17.0, -5.2, 1.9),    23),
+    (100,      lambda: P(2.4, -12.2, -14.2),  lambda: bomb_at(100) + P(0, 0, 2.5), 30),
+    # B2 (from f140): up the cable, through the surface beside LSM-60's hull number, a look across at the ships, over the rail
+    (140,      lambda: P(5.0, -12.0, -15.0),  lambda: P(1.4, -5.2, -1.0),    20),
+    (190,      lambda: P(5.6, -12.6, -2.2),   lambda: P(10.0, -5.2, 1.2),    21),
+    (205,      lambda: P(6.2, -13.0, 1.7),    lambda: P(17.0, -5.2, 1.9),    23),
+    (B[1] + 60, lambda: P(7.4, -14.8, 3.4),   lambda: P(230.0, 150.0, 10.0), 26),
     (B[1] + 130, lambda: P(10.6, -8.2, 7.6),  lambda: P(8.0, 0.0, 2.4),      24),
     (B[2],     lambda: P(12.6, -1.6, 5.0),    lambda: P(0.0, 0.8, 1.8),      26),
     # B3: the crate (logo) and the sailors walking toward the camera; Sailor2 looks up; crane up to the boat; the fleet
@@ -31,11 +31,14 @@ CAMK = [
     (B[3] + 136, lambda: P(-300.0, -40.0, 8.0), lambda: P(0.0, 0.0, 8.0),    85),
     # B5: the dome lifts LSM-60 (slow orbit), the column bursts, LSM-60 is torn apart; pull far back and up
     (B[4],     lambda: P(-300.0, -30.0, 12.0), lambda: P(0.0, 0.0, lsm_h(B[4]) - 10.0), 40),
-    (B[4] + 60, lambda: P(-320.0, 30.0, lsm_h(B[4] + 60) * 0.8), lambda: P(0.0, 0.0, lsm_h(B[4] + 60) + 30.0), 45),
-    (B[4] + 116, lambda: P(-340.0, 80.0, lsm_h(B[4] + 116) * 0.85), lambda: P(0.0, 0.0, lsm_h(B[4] + 116) + 34.0), 50),
-    (LSMW - 20, lambda: P(-360.0, 65.0, lsm_h(LSMW - 20) * 0.9), lambda: P(0.0, 0.0, lsm_h(LSMW - 20) + 30.0), 52),
-    (LSMW + 40, lambda: P(-450.0, 100.0, 200.0), lambda: P(-60.0, 0.0, 220.0), 34),
-    (PULV - 54, lambda: P(-820.0, 300.0, 70.0), lambda: P(0.0, 0.0, 260.0),   24),
+    # dome -> a 0.67 s whip out to the crew's boat 1.2 km away: their faces (1 s reaction), round behind them, the column rising over
+    # their heads ("LSM" bursts small in the distance), then a crane up into the wide
+    (B[4] + 14, lambda: P(-420.0, 420.0, 140.0), lambda: P(0.0, 0.0, 180.0), 28),
+    (B[4] + 40, lambda: P(-632.7, 998.75, 1.7), lambda: head_of(S2R, B[4] + 40), 35),
+    (B[4] + 95, lambda: P(-633.4, 999.2, 1.65), lambda: head_of(S2R, B[4] + 95), 38),
+    (B[4] + 125, lambda: P(-634.1, 1003.8, 2.2), lambda: P(0.0, 0.0, 250.0), 30),
+    (B[4] + 150, lambda: P(-641.8, 1008.4, 2.6), lambda: P(0.0, 0.0, 230.0), 30),
+    (PULV - 40, lambda: P(-641.4, 1006.2, 2.4), lambda: P(0.0, 0.0, 330.0), 28),
     (B[5],     lambda: P(-900.0, 1000.0, 220.0), lambda: P(0.0, 0.0, 520.0),  24),
     # B6: from the north, the destroyer rolling and going under, the column behind it (no ship between, surge not yet out)
     (B[5] + 81, lambda: P(-700.0, 380.0, 120.0), lambda: P(-170.0, 195.0, 15.0), 35),
@@ -67,7 +70,7 @@ cam_data = bpy.data.cameras.new("CAM_Film"); cam = bpy.data.objects.new("CAM_Fil
 bpy.data.collections["ENV"].objects.link(cam); sc.camera = cam
 cam_data.sensor_fit = 'AUTO'; cam_data.sensor_width = 36.0; cam_data.clip_start = 0.05; cam_data.clip_end = 20000.0
 cam_data.dof.use_dof = True
-FST = pchip([(1, 4.0), (B[1] - 20, 4.0), (B[1] + 20, 22.0), (B[2] + 50, 22.0), (B[2] + 80, 4.0), (B[2] + 128, 4.0), (B[2] + 136, 22.0)])
+FST = pchip([(1, 4.0), (110, 4.0), (150, 22.0), (B[2] + 50, 22.0), (B[2] + 80, 4.0), (B[2] + 128, 4.0), (B[2] + 136, 22.0)])
 cam.rotation_mode = 'QUATERNION'
 prev_q = None
 for f in range(1, END + 1):

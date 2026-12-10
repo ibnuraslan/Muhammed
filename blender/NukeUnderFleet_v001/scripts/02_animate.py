@@ -184,18 +184,29 @@ for r in SAILORS: seat_hat(r, O[r.name + "_Hat"])
 WB = O["Whaleboat"]
 BOARD = B[2] + 210
 BOAT_PATH = [(1, Vector((12.0, -14.5, 0.0))), (BOARD, Vector((12.0, -14.5, 0.0))), (BOARD + 30, Vector((40.0, -13.0, 0.0))),
-             (BOARD + 65, Vector((56.0, 6.0, 0.0))), (B[3] + 60, Vector((95.0, 70.0, 0.0))), (B[3] + 260, Vector((260.0, 260.0, 0.0))),
-             (END, Vector((420.0, 470.0, 0.0)))]
+             (BOARD + 65, Vector((56.0, 6.0, 0.0))), (B[3] + 60, Vector((60.0, 110.0, 0.0))), (B[4] - 40, Vector((-560.0, 930.0, 0.0))),
+             (B[4] - 10, Vector((-640.0, 1000.0, 0.0))), (END, Vector((-641.0, 1001.0, 0.0)))]
+# off-screen the boat runs north-west 1.2 km (outside the surge's reach), stops and turns to face ground zero: the crew watches
+BOAT_STOP = Vector((-640.0, 1000.0, 0.0)); YAW_GZ = math.atan2(-BOAT_STOP.y, -BOAT_STOP.x)
+prev_yaw = None
 for f in range(1, END + 1, 6):
     pv = Vector([pchip([(k[0], k[1][i]) for k in BOAT_PATH])(f) for i in range(3)])
     nx = Vector([pchip([(k[0], k[1][i]) for k in BOAT_PATH])(f + 6) for i in range(3)])
     WB.location = pv + Vector((0, 0, 0.08 * math.sin(f / 23.0)))
     hd_ = (nx - pv); yaw_ = math.atan2(hd_.y, hd_.x) if hd_.length > 0.05 else R_(40)
+    if f >= B[4] - 40:
+        k_ = min(1.0, (f - (B[4] - 40)) / 30.0); k_ = k_ * k_ * (3 - 2 * k_)
+        a0 = prev_yaw if prev_yaw is not None else yaw_
+        d_ = (YAW_GZ - a0 + math.pi) % (2 * math.pi) - math.pi
+        yaw_ = a0 + d_ * k_
+    else:
+        prev_yaw = yaw_
     WB.rotation_euler = (R_(1.2 * math.sin(f / 31.0)), R_(-2.0 if f > BOARD else 0.0), yaw_)
     WB.keyframe_insert("location", frame=f); WB.keyframe_insert("rotation_euler", frame=f)
 # the wake grows in as the boat pulls away (hidden while it waits)
 WK = O["WB_Wake"]
-for f_, sc_, hd in ((1, 0.02, True), (BOARD - 1, 0.02, True), (BOARD, 0.02, False), (BOARD + 30, 1.0, False)):
+for f_, sc_, hd in ((1, 0.02, True), (BOARD - 1, 0.02, True), (BOARD, 0.02, False), (BOARD + 30, 1.0, False),
+                     (B[4] - 40, 1.0, False), (B[4] - 12, 0.02, False), (B[4] - 11, 0.02, True)):
     WK.scale = (sc_, sc_ ** 0.5, 1.0); WK.hide_render = hd; WK.hide_viewport = hd
     WK.keyframe_insert("scale", frame=f_); WK.keyframe_insert("hide_render", frame=f_); WK.keyframe_insert("hide_viewport", frame=f_)
 SEATS = {"Sailor1": (1.4, 0.0, 100.0), "Sailor2": (-0.2, 0.0, 100.0), "Sailor3": (-1.8, 0.0, 100.0)}
@@ -222,6 +233,13 @@ for r in SAILORS:
             # seated: hands resting on the thighs, palms down, elbows soft and pointing back-out
             hp = seat + fw * 0.30 + side * 1.25 + Vector((0, 0, 0.52))
             H.key_hand(s, f, hp, fw, Vector((0, 0, -1.0)), pole=seat + side * 3.0 - fw * 0.4 + Vector((0, 0, 0.7)))
+
+# the crew's reaction in the boat: wide eyes (brows up), jaws dropping, as the column goes up
+for r in SAILORS:
+    key_face(r, B[4] - 60, brow=0.0, jaw=0.0)
+    key_face(r, B[4] + 30, brow=0.95, jaw=0.45)
+    key_face(r, B[4] + 100, brow=0.85, jaw=0.35)
+    key_face(r, B[5], brow=0.6, jaw=0.2)
 
 # ================================================================== B4: detonation (flash, slick, dome)
 M_W = bpy.data.materials["M_Water"]
