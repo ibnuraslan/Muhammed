@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | File | `VenomMan_v002_60fps.blend`: compressed, every image and the voiceover packed; opens in factory-startup Blender 5.2.2 with no add-ons |
-| Engine | Cycles, CPU or GPU (14 adaptive samples, OpenImageDenoise) |
+| Engine | Cycles, CPU or GPU (14 adaptive samples, 10 keyed on the blood cuts; OpenImageDenoise). Please keep the file's own sample keys |
 | Resolution | 1080 × 1920 at 100 % |
 | Frame rate | 60 fps |
 | Frame range | **1–2300**, step 1 (38.3 s; built to the client voiceover) |
@@ -15,7 +15,7 @@
 
 ## Test frames before the full job
 - **20**: the cobra, mouth open, at the lens
-- **500**: a flash over a blood cut (the slowest frames: about 190 s on a 4-core CPU)
+- **1800**: a blood cut (the slowest frames: about 80 s on a 4-core CPU)
 - **1420**: the mamba and cobra bodies at his feet
 - **1636**: the rattlesnake's strike on the forearm
 - **2290**: the ending at the map

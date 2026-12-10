@@ -27,8 +27,18 @@ Run on the exact delivered file in factory-startup Blender 5.2.2 (`scripts/rende
 - one camera `CAM_Film`, no camera markers
 - 1080 × 1920 at 100 %, 60 fps, frames 1–2300, PNG to `//render/VenomMan_v002_####.png`
 - Cycles, 14 adaptive samples, OIDN, AgX Punchy, persistent data on
-- test frames 20, 500, 1636 and 2290 rendered at full resolution on a 4-core CPU: 56, 191, 60 and 62 s (`review/render_check_frames.jpg`). Frame 500 is a flash over a blood cut; the blood frames (about 160 in all) are the slowest.
-- md5 of `VenomMan_v002_60fps.blend`: `35c14558bbf7cec8b5caee5e60646f6e`
+- render budget: the blood-vessel materials have no SSS or clearcoat, and the blood cuts (and their flashes) are keyed to 10 samples (14 elsewhere; no visible difference at full resolution)
+- test frames at full resolution on a 4-core CPU (`review/render_check_frames.jpg`), every frame <= 120 s:
+  - 20 (opening): 54 s, 14 samples
+  - 340 (blood): 73 s, 10 samples
+  - 500 (blood + flash): 65 s, 10 samples
+  - 1636 (strike): 57 s, 14 samples
+  - 1692 (flash into blood): 35 s, 10 samples
+  - 1700 (blood, the slowest): 78 s, 10 samples
+  - 1800 (blood): 79 s, 10 samples
+  - 1871 (flash into the lab): 8 s, 14 samples
+  - 2290 (ending): 62 s, 14 samples
+- md5 of `VenomMan_v002_60fps.blend`: `eb917ca29c9a05a7d64db27c0c635166`
 
 Render:
 - Frames **1–2300** at 60 fps (38.3 s). Join the frames into a video at **60 fps** and add the VO mp3 at frame 1.
