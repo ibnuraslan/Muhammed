@@ -1,11 +1,19 @@
 # CarWontStop_v001: C01 "His Car Wouldn't Slow Down" (batch 3)
 
-**Status: self-QC PASS after fix round 1, with the minor known issues listed below.** This is for the director to watch. `review/preview.mp4` is the preview of exactly this build: every 5th frame at 270×480, with the client VO and the SFX bed, watched start to finish.
+**Status: READY.** The director signed it off after fix round 2.
+- **Package:** `CarWontStop_v001_60fps.blend`, 46,562,649 bytes, md5 `17033f5acdde5aba2157d7e2183ce792` (verified on origin).
+- **Render check:** PASS on this exact file. The full-res test frames on a 4-core CPU took f300 39 s, f1080 98 s and f2040 74 s, all under 120 s per frame.
+- **Preview:** `review/preview.mp4` is the preview of exactly this build: every 5th frame at 270×480, with the client VO and the SFX bed, watched start to finish.
+
+**CC-BY credits** (also in `CREDITS.md`; paste these into the video description):
+- "Kiri '86 - Low poly model" by Daniel Zhabotinsky (https://sketchfab.com/3d-models/5c17c582ef9549798f694b660feea42a), CC BY 4.0
+- "Generic passenger car pack" by Comrade1280 (https://sketchfab.com/3d-models/20f9af9b8a404d5cb022ac6fe87f21f5), CC BY 4.0
+- "LCT 3000 '95 - Low poly model" by Daniel Zhabotinsky (https://sketchfab.com/3d-models/663a0953c038434a918cb85725c88ffa), CC BY 4.0
 
 The film is built from scratch: one continuous camera, a night freeway, a deep-red sedan whose brakes fail, and four passengers (one MPFB model each, in real MakeHuman garments). It is built to the client's VO: the word timings are in `scripts/vo_beats.json` and the beat frames in `beats.json`, frames **1–2281**. The ending is a hard cut to black at f2261, right after "hold on" (no crash is shown).
 
 ## Files
-- **`CarWontStop_v001_60fps.blend`:** the package, all packed, about 47 MB.
+- **`CarWontStop_v001_60fps.blend`:** the package, all packed, about 46.6 MB.
 - **`CarWontStop_v001_VO.mp3`:** the client VO.
 - **`review/sfx_mix.wav`:** the SFX only, full length, aligned to frame 1, with peaks 12 dB under the voice.
 - **`review/preview.mp4`:** the preview with VO + SFX.
