@@ -1,11 +1,22 @@
 rick lie dz 1.043 low was 1.004 gtop 0.96
 lying feet pitch sign (1, 1.1841659545898438)
+BARWRAP Doc L R mm 16.0 axis off palm mm 43.0 curl {'f2': 0.46, 'f3': 0.49, 'f4': 0.38, 'f5': 0.16, 'thumb': 0.03} skin gap mm {'f2': 0.4, 'f3': 0.3, 'palm': 1.5, 'f4': 0.3, 'f5': 0.3, 'thumb': 0.2}
+BARWRAP Doc R R mm 16.0 axis off palm mm 43.0 curl {'f2': 0.46, 'f3': 0.49, 'f4': 0.38, 'f5': 0.16, 'thumb': 0.03} skin gap mm {'f2': 0.4, 'f3': 0.3, 'palm': 1.5, 'f4': 0.3, 'f5': 0.3, 'thumb': 0.2}
 rider seat z 0.933
+BARWRAP Rick L R mm 17.0 axis off palm mm 44.0 curl {'f2': 0.43, 'f3': 0.45, 'f4': 0.35, 'f5': 0.14, 'thumb': 0.0} skin gap mm {'f2': 0.3, 'f3': 0.3, 'palm': 1.7, 'f4': 0.2, 'f5': 0.2, 'thumb': -0.4}
+BARWRAP Rick R R mm 17.0 axis off palm mm 44.0 curl {'f2': 0.43, 'f3': 0.45, 'f4': 0.35, 'f5': 0.14, 'thumb': 0.0} skin gap mm {'f2': 0.3, 'f3': 0.3, 'palm': 1.7, 'f4': 0.2, 'f5': 0.2, 'thumb': -0.4}
 stool root z 0.665
 wheelchair front -1 seat 0.5 footrest y 0.41
 wheelchair root z 0.604
+lap settle (frame, side, gap mm): worst (2440, 'R', 1.5) max (2824, 'R', 2.0) n 96
 agent root z 0.65
-stamp grip: wrist to handle at the slam (m) 0.076 target was 0.076
-stamp deviation from plan (mm), worst (2523, 8.7) slam [(2545, 0.0)]
+desk settle (frame, side, gap mm): worst (2400, 'L', -0.2) max (2666, 'L', 46.8) n 293
+BARWRAP Agent R R mm 24.0 axis off palm mm 45.0 curl {'f2': 0.28, 'f3': 0.3, 'f4': 0.24, 'f5': 0.07, 'thumb': 0.0} skin gap mm {'f2': 0.4, 'f3': 0.3, 'palm': 1.2, 'f4': 0.3, 'f5': 0.2, 'thumb': -7.6}
+stamp grip: wrist to handle at the slam (m) 0.086 target was 0.076
+stamp deviation from plan (mm), worst (2523, 11.1) slam [(2545, 0.0)]
+grip refit Doc n 472 min skin gap mm 0.2 max 0.2
+grip refit Rick n 356 min skin gap mm 0.2 max 0.4
+grip refit Agent n 1 min skin gap mm 0.3 max 0.3
 notes ok
+v002 interpolation: keys set back to BEZIER 132186 relocation keys kept CONSTANT [('Doc', 599), ('Moto', 830), ('Rick', 475), ('Rick', 830), ('Rick', 1979)]
 blanket f200 y -6.75 -5.66 z 0.86 1.31 rick knee (0.15, -6.08, 1.14)

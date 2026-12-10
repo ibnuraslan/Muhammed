@@ -42,6 +42,14 @@ CR, CD, CA = CTRL["Rick"], CTRL["Doc"], CTRL["Agent"]
 HR, HD, HA = Human(CR), Human(CD), Human(CA)
 HUM = {"Rick": HR, "Doc": HD, "Agent": HA}
 exec(open(HERE + "/lib_story.py").read())
+# v002: record the hidden relocations. Blender gives a new key the interpolation of the key before it, so once cut()
+# made a relocation key CONSTANT every later key of that rig came out CONSTANT too (Rick and Dr. Hale animated in
+# steps from their first relocation on; on the bike Rick slid up to 35 cm against the linearly moving bike between
+# keys). The keys are normalised to BEZIER at the end, except the recorded relocation keys.
+CUTS = []
+_cut0 = cut
+def cut(rig, f):
+    CUTS.append((rig.name, int(round(f)))); _cut0(rig, f)
 for r in (RK, DR, AG): head_signs(r)     # solved once on the standing rest pose
 # face/lid nudge directions are cached per rig: solve them all NOW on the standing rest pose (Rick's were first solved
 # while lying on the gurney, which mirrored his lids: his 'blinks' widened the eyes)
@@ -54,6 +62,8 @@ for r in (RK, DR, AG):
 
 # ---- calibrated wrap grips (from EscapeArtist v011, director-approved)
 exec(open(HERE + "/barwrap.py").read())          # v002: grips fitted to the bar radius (finger scan)
+# v002: a flatter resting hand for desk and lap contacts (the "relaxed" curl dropped the fingertips 1-6 cm below the palm)
+POSES["desk_rest"] = dict(curl={2: (6, 9, 5), 3: (7, 10, 5), 4: (8, 11, 6), 5: (10, 12, 6)}, spread=2.0, thumb=("beside_index", 0.012))
 def wrap_axis_rel(rig, s, grip_local, axis_local=Vector((1, 0, 0)), fwd_local=None, h=0.022):
     Ww = calib(rig, s, "wrap_grip")
     wr, d, n, a = hand_frame_world(rig, s)
@@ -68,7 +78,7 @@ def wrap_axis_rel(rig, s, grip_local, axis_local=Vector((1, 0, 0)), fwd_local=No
     M = R.to_4x4(); M.translation = pc - R @ Vector(grip_local)
     return Ww.inverted() @ M
 RBAR = {}
-def pose_grip(rig, s_, f, C, axis, n, R, pole=None):
+def pose_grip(rig, s_, f, C, axis, n, R, pole=None, L=0.06, avoid=()):
     """a wrap grip FITTED to a cylinder of radius R whose axis passes through C: the bar lies on the palm skin, the fingers
     close onto it (barwrap.py), the fingers pointing along n"""
     pose, h = bar_pose_name(rig, s_, R)
@@ -78,7 +88,9 @@ def pose_grip(rig, s_, f, C, axis, n, R, pole=None):
         clear_keys_at(rig, CAL)
     X = Vector(n); X = (X - Vector(axis) * X.dot(Vector(axis))).normalized()
     Kw = KM(Vector(C), X, Vector(axis))
-    return key_prop_hand(CTRL[rig.name], s_, f, Kw, RBAR[key], pose=pose, pole=pole, search=False, tol_deg=40)
+    r_ = key_prop_hand(CTRL[rig.name], s_, f, Kw, RBAR[key], pose=pose, pole=pole, search=True, tol_deg=40)
+    refit_grip(rig, s_, f, C, axis, R, L, avoid=avoid)  # v002: fingers fitted to the real bar on every keyed frame
+    return r_
 
 def rig_vis(rig, f, show):
     for o in [rig] + [c for c in rig.children]:
@@ -288,7 +300,7 @@ for f in list(range(1, 471, 2)) + [470]:
     for s, sx in (("L", 1), ("R", -1)):
         C = Vector((0.17 * sx, gy(f) + 1.06, 1.02))
         pose_grip_h = None
-        pose_grip(DR, s, f, C, (-sx, 0, 0), (0, -0.6, -1.0), 0.016, pole=C + Vector((0.45 * sx, 0.3, 0.1)))
+        pose_grip(DR, s, f, C, (-sx, 0, 0), (0, -0.6, -1.0), 0.016, L=0.1, pole=C + Vector((0.45 * sx, 0.3, 0.1)))
 _hy = pchip([(1, 0), (120, -15), (240, 10), (360, 0), (470, 0)]); _hp = pchip([(1, 10), (120, 18), (240, 12), (360, 8), (470, 8)])
 for f in list(range(1, 471, 2)) + [470]:
     key_head(CD, f, _hy(f), _hp(f))
@@ -381,7 +393,7 @@ for f in range(RIDE0, RIDE1 + 1, 2):
         sx = -1 if s == "L" else 1
         axis = MOTO.matrix_world.to_3x3() @ Vector((-sx, 0, 0))
         nW = MOTO.matrix_world.to_3x3() @ Vector((0.0, 1.0, -0.45))
-        pose_grip(RK, s, f, C, axis, nW, 0.017, pole=MOTO.matrix_world @ Vector((0.55 * sx, -0.2, 0.9)))
+        pose_grip(RK, s, f, C, axis, nW, 0.017, L=0.06, avoid=[MOTO], pole=MOTO.matrix_world @ Vector((0.55 * sx, -0.2, 0.9)))
 for f in range(RIDE0, RIDE1 + 1, 6):
     key_head(CR, f, 4 * math.sin(f / 31.0), -14 + 2 * math.sin(f * 1.3), roll=1.5 * math.sin(f * 2.1))
     key_face(RK, f, smile=-0.5, jaw=0.12 if (f // 6) % 2 else 0.0, brow=-0.7, squint=0.85)
@@ -432,7 +444,9 @@ def point_at(ctrl, s, f, target, reach=0.46):
     HUM[rig.name].key_hand(s, f, Wp, d, Vector((0, 0, -1)), pole=sh + Vector((0, 0, -0.35)) + d * 0.1)
 for f in range(940, 1181, 12):
     point_at(CD, "R", f, LB_C + Vector((0.2 * math.sin(f / 25.0), 0, -0.07)), reach=0.40)
-hang_hand(CD, "R", 1200, bend=0.35, out=0.03)
+# v002 (finger scan): the drop from the point straight to the hang swept the hand through the counter top; retract first
+point_at(CD, "R", 1190, LB_C + Vector((0, 0, -0.07)), reach=0.22)
+hang_hand(CD, "R", 1200, swing=-0.12, bend=0.35, out=0.03)     # v002: swung back (he faces the lightbox over the counter)
 LEVEL = O["Scan_levelline"]
 for f, z in ((1, 2.02), (1000, 2.02), (1045, 1.53), (1055, 1.565), (1063, 1.55), (END, 1.55)):
     LEVEL.location.z = z; LEVEL.keyframe_insert("location", frame=f)
@@ -467,6 +481,15 @@ STOOL_O = O["Stool_seat"]; ST_TOP = STOOL_O.location.z + 0.02
 SEAT_XY = Vector((STOOL_O.location.x, STOOL_O.location.y))
 CCX = O["Cooler"].location
 FEET = {"L": Vector((CCX.x + 0.08, CCX.y - 0.09, 0.0)), "R": Vector((CCX.x + 0.08, CCX.y + 0.09, 0.0))}
+# v002 (clip scan): his shins and trouser cuffs crossed the cooler's near wall below the rim (cuffs up to 29 mm into
+# it; legs + cuffs span -0.14..+0.29 m in x, wider than the 0.39 m inside). Widen the cooler in x (0.46 -> 0.54 m)
+# and slide it (and its ice) 7.6 cm toward the stool; the feet stay where they were.
+CCX = CCX.copy()
+for o_ in [O["Cooler"]] + [o for o in O if o.name.startswith("Cooler_ice")]:
+    o_.location.x += 0.076
+O["Cooler"].scale.x = 0.54 / 0.46
+for nm_ in ("Cooler_ice02", "Cooler_ice12"):          # these two cut through his shins
+    O[nm_].hide_render = True; O[nm_].hide_viewport = True
 ice_floor = 0.05
 def garage_feet(f, tremble=0.0):
     pts = {s: FEET[s] + Vector((0, 0, CR.BN["foot." + s].head_local.z * 0.55 + ice_floor + tremble * (1 if s == "L" else -1))) for s in "LR"}
@@ -617,16 +640,35 @@ LAP = make_blanket("LapBlanket", legs_only, WO.x - 0.22, WO.x + 0.22, hip_y + 0.
 LAP.data.materials.append(mat("lap_blanket", (0.65, 0.08, 0.12), rough=0.85, sheen=0.3))
 def lap_hand(f, s):
     fs(f); k = Wh(RK, "lowerleg01." + s); h = Wh(RK, "upperleg01." + s)
-    x, y = h.lerp(k, 0.6).x, h.lerp(k, 0.6).y
+    # v002: palm at 0.42 of the thigh (was 0.6: the curled fingertips went over the knee, under the blanket's slope)
+    x, y = h.lerp(k, 0.42).x, h.lerp(k, 0.42).y
     t = world_bvh(LAP); hit = t.ray_cast(Vector((x, y, 2.0)), Vector((0, 0, -1)), 3.0)
-    P = hit[0] if hit[0] is not None else h.lerp(k, 0.6) + Vector((0, 0, 0.09))
+    P = hit[0] if hit[0] is not None else h.lerp(k, 0.42) + Vector((0, 0, 0.09))
     fd = (k - h); fd.z = 0; fd.normalize()
-    apply_pose(RK, s, "relaxed", f)
-    place_hand(RK, s, f, P, Vector((0, 0, -1)), fd, skin=0.012)
+    apply_pose(RK, s, "desk_rest", f)
     sx = -1 if s == "L" else 1
     key_pole(CR, s, f, Wh(RK, "upperarm01." + s) + Vector((0.35 * sx, -0.3, -0.3)))
+    # v002 (finger scan): settle on the blanket - the lowest skin point of the hand ~1.8 mm above the blanket under it
+    skin = 0.012
+    for _ in range(7):
+        place_hand(RK, s, f, P, Vector((0, 0, -1)), fd, skin=skin)
+        m = lap_clear(f, s)
+        if m is None or 0.0012 <= m <= 0.0028: break
+        skin += 0.0018 - m
+    LAPSET.append((f, s, None if m is None else round(m * 1000, 1)))
+RK_BODY = O["Rick.body"]; RK_HV = {s_: sum(_hand_verts(RK_BODY, s_).values(), []) for s_ in "LR"}; LAPSET = []
+def lap_clear(f, s):
+    fs(f); t = world_bvh(LAP); dg = bpy.context.evaluated_depsgraph_get(); ev = RK_BODY.evaluated_get(dg); me = ev.to_mesh(); M = ev.matrix_world
+    m = None
+    for i in RK_HV[s]:
+        p = M @ me.vertices[i].co; h = t.ray_cast(Vector((p.x, p.y, p.z + 0.25)), Vector((0, 0, -1)), 0.5)
+        if h[0] is None: continue
+        d = p.z - h[0].z
+        if m is None or d < m: m = d
+    ev.to_mesh_clear(); return m
 for f in list(range(DREAM1 + 24, END + 1, 12)) + [END]:
     for s in "LR": lap_hand(f, s)
+log("lap settle (frame, side, gap mm): worst", min((x for x in LAPSET if x[2] is not None), key=lambda x: x[2]), "max", max((x for x in LAPSET if x[2] is not None), key=lambda x: x[2]), "n", len(LAPSET))
 # the agent: seated behind the desk the whole film
 AGC = Vector((OX, OY + 1.04, 0))
 CHAIR_TOP = O["Off_chair_seat"].location.z + 0.04
@@ -671,8 +713,42 @@ for k in range(3):
 MUGO = O["Mug"]; MUGO.rotation_mode = 'XYZ'
 for f, r_ in ((1, 0), (2545, 0), (2549, 3), (2554, -2), (2559, 1), (2564, 0)):
     MUGO.rotation_euler = (math.radians(r_), 0, 0); MUGO.keyframe_insert("rotation_euler", frame=f)
-def desk_hand(f, s, P, fd=(0, -1, 0), pose="relaxed"):
-    surface_hand(CA, s, f, Vector(P), Vector(fd), pose=pose, pole=Vector(P) + Vector((0.45 * (1 if s == "L" else -1), 0.45, -0.1)), skin=0.012)
+# v002 (finger scan): the desk itself had been offset twice in 01_build (OFFM via C_OFF and again by name) and stood
+# 72 m away, so the 4 mm blotter read as the desk top and the agent's curled "relaxed" fingers hung 1-6 cm below it.
+# Put the desk back under its props, rest the hands in a flatter pose, and SETTLE every desk-hand key: measure the
+# hand's lowest skin point against what lies under it (desk / blotter / cheque / ink pad) and raise the hand to a
+# ~1.8 mm contact gap (margin so the in-between frames stay inside the 0-3 mm band).
+DESK.location = (OX, OY + 0.55, 0.0)
+AG_BODY = O["Agent.body"]; AG_HV = {s_: sum(_hand_verts(AG_BODY, s_).values(), []) for s_ in "LR"}
+def _rect_top(o, p):
+    bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    if min(v.x for v in bb) <= p.x <= max(v.x for v in bb) and min(v.y for v in bb) <= p.y <= max(v.y for v in bb): return max(v.z for v in bb)
+    return None
+DESK_TOPS = [O["Desk_inkpad"], O["Desk_blotter"], CHEQUE]
+def desk_clear(f, s):
+    """lowest (skin z - surface top under it) over the hand's vertices that are above the desk footprint"""
+    fs(f); dg = bpy.context.evaluated_depsgraph_get(); ev = AG_BODY.evaluated_get(dg); me = ev.to_mesh(); M = ev.matrix_world
+    m = None
+    for i in AG_HV[s]:
+        p = M @ me.vertices[i].co
+        if not (OX - 0.75 <= p.x <= OX + 0.75 and OY + 0.229 <= p.y <= OY + 0.871): continue
+        z = DTOP
+        for o in DESK_TOPS:
+            t = _rect_top(o, p)
+            if t is not None: z = max(z, t)
+        d = p.z - z
+        if m is None or d < m: m = d
+    ev.to_mesh_clear(); return m
+SETTLE = []
+def desk_hand(f, s, P, fd=(0, -1, 0), pose="desk_rest"):
+    pole = Vector(P) + Vector((0.45 * (1 if s == "L" else -1), 0.45, -0.1)); skin = 0.012
+    surface_hand(CA, s, f, Vector(P), Vector(fd), pose=pose, pole=pole, skin=skin)
+    for _ in range(3):
+        m = desk_clear(f, s)
+        if m is None or 0.0012 <= m <= 0.0028: break
+        skin += 0.0018 - m
+        surface_hand(CA, s, f, Vector(P), Vector(fd), pose=pose, pole=pole, skin=skin)
+    m = desk_clear(f, s); SETTLE.append((f, s, None if m is None else round(m * 1000, 1)))
 def cheque_palm(f):
     fs(f); return CHEQUE.matrix_world.translation + Vector((0.01, 0.0, 0.0))
 STAMP_HELD = []
@@ -690,6 +766,7 @@ for f in [1] + list(range(JUMP_DREAM - 30, END + 1, 2)) + [END]:
         desk_hand(f, "L", REST_L + Vector((0.01 * math.sin(f / 50.0), 0, 0)))
     if f in (2496, 2614):
         desk_hand(f, "R", REST_R)
+    if f == END: log("desk settle (frame, side, gap mm): worst", min((x for x in SETTLE if x[2] is not None), key=lambda x: x[2]), "max", max((x for x in SETTLE if x[2] is not None), key=lambda x: x[2]), "n", len(SETTLE))
     elif 2497 <= f <= 2613:
         pass                                        # the stamp grip is keyed below
     elif f % 8 == 0 or f in (1, END):
@@ -703,15 +780,18 @@ for f in range(2496, 2616):
     fs(f); STAMP_PATH[f] = Vector(STAMP.matrix_world.translation)
 STS_W = STAMP_PATH[SLAM]
 d_ = Vector((0.45, -0.89, 0.0)).normalized(); n_ = Vector((0.89, 0.45, 0.0)).normalized()
-C_ = STS_W + Vector((0, 0, 0.085))
-apply_pose(AG, "R", "wrap_grip", SLAM)
-HA.key_hand("R", SLAM, C_ - d_ * 0.07 - n_ * 0.03, d_, n_, pole=C_ + Vector((-0.5, 0.35, -0.25)))
+C_ = STS_W + Vector((0, 0, 0.095))
+# v002 (finger scan): the closed "wrap_grip" fist put the fingers through the stamp's knob (r 24 mm, z 0.074-0.115).
+# A grip fitted to the knob instead (barwrap.py): vertical axis through the knob centre, index side up (hammer fist).
+STP_POSE = bar_pose_name(AG, "R", 0.024)[0]
+pose_grip(AG, "R", SLAM, C_, (0, 0, 1), d_, 0.024, L=0.021, avoid=[STAMP], pole=C_ + Vector((-0.5, 0.35, -0.25)))
 fs(SLAM); M_SLAM = CA.PB["IK_hand.R"].matrix.copy()
 for f in range(2508, 2605, 2):
     CA.key_world("IK_hand.R", f, Matrix.Translation(STAMP_PATH[f] - STS_W) @ M_SLAM)
     key_pole(CA, "R", f, STAMP_PATH[f] + Vector((0, 0, 0.085)) + Vector((-0.5, 0.35, -0.25)))
-for f in (2508, 2604): apply_pose(AG, "R", "wrap_grip", f)
-apply_pose(AG, "R", "relaxed", 2496); apply_pose(AG, "R", "relaxed", 2614)
+fs(SLAM); _SQ = {pb.name: pb.rotation_quaternion.copy() for pb in AG.pose.bones if pb.name.startswith("finger") and pb.name.endswith(".R")}
+for f in (2508, 2604): _key(AG, "R", _SQ, f, 1.0)           # the fingers refitted on the knob at the slam
+apply_pose(AG, "R", "desk_rest", 2496); apply_pose(AG, "R", "desk_rest", 2614)
 fs(SLAM); R_ST = W(AG, "wrist.R").inverted() @ Matrix.Translation(STS_W)
 log("stamp grip: wrist to handle at the slam (m)", round((W(AG, 'wrist.R').translation - C_).length, 3), "target was", round((d_ * 0.07 + n_ * 0.03).length, 3))
 GAPS = []
@@ -726,6 +806,9 @@ STAMP.rotation_quaternion = (1, 0, 0, 0); STAMP.location = ST0
 for f in (1, 2507, 2605, END):
     STAMP.keyframe_insert("rotation_quaternion", frame=f); STAMP.keyframe_insert("location", frame=f)
 log("stamp deviation from plan (mm), worst", max(GAPS, key=lambda g: g[1]), "slam", [g for g in GAPS if g[0] == SLAM])
+for nm_ in ("Doc", "Rick", "Agent"):
+    rf_ = [x for x in REFIT if x[0] == nm_]
+    if rf_: log("grip refit", nm_, "n", len(rf_), "min skin gap mm", round(min(x[3] for x in rf_) * 1000, 1), "max", round(max(x[3] for x in rf_) * 1000, 1))
 RK_FACE = WO + Vector((0, 0, 1.2))
 for f, tgt in ((1, RK_FACE), (2320, RK_FACE), (2340, CQ1), (2400, RK_FACE), (2500, STAMP.location), (2530, CQ1), (2560, RK_FACE), (2610, CQ1), (2700, RK_FACE), (END, RK_FACE)):
     look_at(CA, f, Vector(tgt), limit=(60, 40))
@@ -804,6 +887,16 @@ for r in (RK, DR, AG):
 # ================================================================== camera, checks, save
 exec(open(HERE + "/02c_camera.py").read())
 sc.frame_start, sc.frame_end = 1, END
+_nb = 0
+for r in (RK, DR, AG):
+    cf = {f_ for n_, f_ in CUTS if n_ == r.name}
+    for fc in iter_fcurves(r.animation_data.action):
+        if "hide" in fc.data_path: continue
+        for kp in fc.keyframe_points:
+            want = 'CONSTANT' if int(round(kp.co.x)) in cf else 'BEZIER'
+            if kp.interpolation != want: kp.interpolation = want; _nb += 1
+        fc.update()
+log("v002 interpolation: keys set back to BEZIER", _nb, "relocation keys kept CONSTANT", sorted(CUTS))
 for r in (RK, DR, AG):
     quat_continuity(r)
 fs(200); bb = [BLK.matrix_world @ Vector(c) for c in BLK.bound_box]

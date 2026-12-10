@@ -76,3 +76,76 @@ _pose_rots0 = _pose_rots
 def _pose_rots(rig, s, name, spread=None):
     if name.startswith("barwrap"): return dict(BARW[(rig.name, s, name)][0])
     return _pose_rots0(rig, s, name, spread)
+
+# ---- per-frame refit against the REAL bar (the wrist limits can leave the hand up to ~26 deg off the ideal frame, so the
+# calibrated curl alone can cross the bar): push the palm out to the bar skin, then close each finger (and the thumb)
+# only until it reaches the bar, counting only the skin that lies along the bar's real length (half-length L).
+_HV, _RT = {}, {}
+def _axis_dist_L(body, ids, c, a, L):
+    dg = bpy.context.evaluated_depsgraph_get(); ev = body.evaluated_get(dg); me = ev.to_mesh(); M = ev.matrix_world
+    r = {}
+    for k, vs in ids.items():
+        m = (9.0, None)
+        for i in vs:
+            p = M @ me.vertices[i].co - c; t = p.dot(a)
+            if abs(t) > L: continue
+            q = p - a * t; l = q.length
+            if l < m[0]: m = (l, q)
+        r[k] = m
+    ev.to_mesh_clear(); return r
+REFIT = []
+_AV = {}
+def _inside_any(body, ids, avoid):
+    """per group: True if any vertex lies inside one of the `avoid` meshes (parity of +z crossings, near verts only)"""
+    if not avoid: return {k: False for k in ids}
+    dg = bpy.context.evaluated_depsgraph_get(); ev = body.evaluated_get(dg); me = ev.to_mesh(); M = ev.matrix_world
+    out = {k: False for k in ids}
+    for o in avoid:
+        if o.name not in _AV:
+            eo = o.evaluated_get(dg); m_ = eo.to_mesh()
+            _AV[o.name] = BVHTree.FromPolygons([v.co.copy() for v in m_.vertices], [p.vertices[:] for p in m_.polygons]); eo.to_mesh_clear()
+        t = _AV[o.name]; Mi = o.matrix_world.inverted(); up = (Mi.to_3x3() @ Vector((0, 0, 1))).normalized()
+        for k, vs in ids.items():
+            if out[k]: continue
+            for i in vs:
+                lp = Mi @ (M @ me.vertices[i].co)
+                nr = t.find_nearest(lp, 0.03)
+                if nr[0] is None: continue
+                if nr[3] < 0.0004: out[k] = True; break
+                n_ = 0; q = lp.copy()
+                for _ in range(40):
+                    h = t.ray_cast(q, up, 5.0)
+                    if h[0] is None: break
+                    n_ += 1; q = h[0] + up * 1e-5
+                if n_ % 2: out[k] = True; break
+    ev.to_mesh_clear(); return out
+def refit_grip(rig, s, f, C, A, R, L, gap=0.0005, avoid=()):
+    body = bpy.data.objects[rig.name + ".body"]; key = (rig.name, s)
+    if key not in _HV:
+        _HV[key] = _hand_verts(body, s)
+        _RT[key] = (_pose_rots0(rig, s, "shield"), _pose_rots0(rig, s, "open_alarm"), _pose_rots0(rig, s, "power_fist"), _pose_rots0(rig, s, "wrap_grip"))
+    ids = _HV[key]; op, oa, cl, wg = _RT[key]; C = Vector(C); A = Vector(A).normalized(); ctrl = CTRL[rig.name]
+    def mix(u):
+        rot = dict(op)
+        for k in (2, 3, 4, 5):
+            for j in (1, 2, 3):
+                b = "finger%d-%d.%s" % (k, j, s); rot[b] = op[b].slerp(cl[b], u["f%d" % k])
+        for j in (1, 2, 3):
+            b = "finger1-%d.%s" % (j, s); rot[b] = oa[b].slerp(wg[b], u["thumb"])
+        return rot
+    lo = {k: 0.0 for k in ("f2", "f3", "f4", "f5", "thumb")}; hi = {k: 1.0 for k in lo}
+    _key(rig, s, mix(lo), f, 1.0)
+    for _ in range(3):                                   # palm onto the bar skin (open hand)
+        fs(f); d = _axis_dist_L(body, {"palm": ids["palm"]}, C, A, L)["palm"]
+        if d[1] is None or d[0] >= R + gap: break
+        M = W(rig, "IK_hand." + s).copy(); M.translation += d[1].normalized() * (R + gap + 0.0005 - d[0]); key_ik_world(ctrl, s, f, M)
+    for _ in range(8):
+        u = {k: (lo[k] + hi[k]) / 2 for k in lo}
+        _key(rig, s, mix(u), f, 1.0); fs(f); dd = _axis_dist_L(body, {k: ids[k] for k in lo}, C, A, L)
+        hit = _inside_any(body, {k: ids[k] for k in lo}, avoid)
+        for k in lo:
+            if dd[k][0] >= R + 0.0002 and not hit[k]: lo[k] = u[k]
+            else: hi[k] = u[k]
+    _key(rig, s, mix(lo), f, 1.0); fs(f)
+    dd = _axis_dist_L(body, ids, C, A, L)
+    REFIT.append((rig.name, s, f, min(v[0] for v in dd.values()) - R))
