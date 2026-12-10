@@ -65,7 +65,7 @@ def variants(asset, group_fn, exclude=()):
     cols = []
     for k, os_ in sorted(groups.items()):
         c = bpy.data.collections.new("V_" + k); LIB.children.link(c)
-        cx = sum((o.matrix_world.translation for o in os_), V()) / len(os_)
+        cx = sum((o.location for o in os_ if o.parent is None), V()) / max(1, len([o for o in os_ if o.parent is None]))
         for o in os_:
             c.objects.link(o); o.location -= V((cx.x, cx.y, 0)) if o.parent is None else V()
         cols.append(c)

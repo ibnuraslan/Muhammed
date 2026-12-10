@@ -183,16 +183,13 @@ for f in range(940, 1101, 10): arms_down(HO, OB["Old"], f, 180.0, pw(f) + V((0, 
 for f in (860, 939): hold(HO, f, pw(940) + V((0, 0, 0.94)), 180.0)
 arms_down(HO, OB["Old"], 860, 180.0, pw(940) + V((0, 0, 0.93)))
 ORIG = V((0, 0, 0.94))
-for f in (1110, 1150, 1219):
-    hold(HO, f, ORIG, 180.0, spine=-4.0, head=(-8.0, 0.0))
+for f, hd in ((1110, (-4.0, 0.0)), (1150, (-14.0, -6.0)), (1185, (-12.0, 8.0)), (1219, (-14.0, 0.0))):
+    hold(HO, f, ORIG, 180.0, spine=6.0, head=hd)
 # calling: right hand raised beside the mouth (5 cm off the face), left arm relaxed
 sc.frame_set(1150)
 headp = OB["Old"].matrix_world @ OB["Old"].pose.bones["head"].head
-# facing +Y his right hand is on +X: hand raised beside the right corner of his mouth, palm toward the mouth, 4-5 cm off the cheek
-CALL = headp + V((0.105, 0.075, -0.035))
-for f in (1140, 1180, 1219):
-    HO.key_hand("R", f, CALL + V((0, 0, 0.004 * (f % 2))), V((-0.1, 0.25, 1)), V((-1, 0.35, 0)), pole=headp + V((0.6, -0.2, -0.45)))
-apply_pose(OB["Old"], "R", "open_alarm", 1140)
+# calling: no hand at the face (simplify rule) - he leans forward, chin up, mouth wide, arms relaxed
+for f in (1140, 1219): arms_down(HO, OB["Old"], f, 180.0, ORIG + V((0, 0, -0.01)))
 face(OB["Old"], 1100, jaw=0); face(OB["Old"], 1140, jaw=16, brows=0.8); face(OB["Old"], 1210, jaw=14, brows=0.8)
 vis("Old", [(860, 3180)])
 # ================================================================== B4/B5 1219-1969: the burst and the slow-motion charge
@@ -256,9 +253,14 @@ for n, d in (("foot.L", V((0.24, 0.16, 0.09))), ("foot.R", V((-0.24, 0.16, 0.09)
 SB.body(1940, pc(1900), 0.0)
 MAN = V((0, -0.06, 0))
 def man_hold_shoulders(f, man, gbase):
-    st = shoulder_tops(f, gbase)
-    for s_, k in (("L", 1), ("R", -1)):
-        HO.key_hand(s_, f, st[s_] + V((0, 0, 0.012)), V((0, 1, -0.25)), V((0, 0, -1)), pole=man + V((k * 0.7, -0.3, 0.9)))
+    """his palms on the outside of the gorilla's upper arms (well away from its face)"""
+    sc.frame_set(f); R = OB["Silverback"]; mw = R.matrix_world
+    for s_ in "LR":
+        # facing +Y, his left hand is on -X: use the gorilla upper arm on the same world side (no arm across its face)
+        sx = -1 if s_ == "L" else 1; g = "uparm.R" if s_ == "L" else "uparm.L"
+        pb = R.pose.bones[g]; mid = mw @ (pb.head.lerp(pb.tail, 0.35))
+        W = mid + V((sx * 0.16, -0.02, 0.0))
+        HO.key_hand(s_, f, W, V((0, 0.3, -1)), V((-sx, 0, 0)), pole=man + V((sx * 0.8, -0.2, 0.9)))
         apply_pose(OB["Old"], s_, "relaxed", f)
 def fit_hug(f, base, man, fd, sw, gap=0.025):
     """key the hug, then slide the gorilla so its torso front sits `gap` from the man's clothes (no interpenetration)"""
