@@ -48,7 +48,7 @@ Values read back from `BalconyToddler_v004_60fps.blend` in factory-startup Blend
 | 26 | 1581 | the toddler escaped completely unharmed. |
 
 ## Logo (DA KRAS FILMS)
-- White logo on the green shop sign over the ground-floor shop: reads in full, sharp and unobstructed in the street wide, **f133–223 (1.52 s)**.
+- White logo on the green shop sign over the ground-floor shop: reads in full, sharp and unobstructed in the street wide, **f133–225 (1.55 s)**.
 - Dark logo on the café sign across the street (from v003): reads in full f651–677 (0.45 s).
 
 ## Suggested test frames
