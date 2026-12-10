@@ -202,14 +202,15 @@ fs(426); BALL.location = W(SOL, "wrist.R").translation
 vis(BALL, 1, False); vis(BALL, 425, False); vis(BALL, 426, True); vis(LEAF, 426, False)
 # the ball rides the fist (calibrated inside the curled fingers)
 fs(432); wr, d, n, a = hand_frame_world(SOL, "R"); ball_c = Wh(SOL, "wrist.R").lerp(Wh(SOL, "finger3-1.R"), 1.05) + n * 0.035
-M = Matrix.Translation(ball_c); key_basis(BALL, 425, M); owner_switch(BALL, 426, SOL, "wrist.R", log=log)
+REL["ball"] = W(SOL, "wrist.R").inverted() @ Matrix.Translation(ball_c)
+key_basis(BALL, 425, W(SOL, "wrist.R") @ REL["ball"])
 HS_.key_hand("R", 440, read_pt + fw1 * 0.08 + Vector((0, 0, -0.10)) - lf1 * 0.08, fw1 * 0.2 + Vector((0, 0, 1)), -fw1, pole=sh - lf1 * 0.4 + Vector((0, 0, -0.45)))
 # fling down to his right (f455-470)
 fs(440); sh = Wh(SOL, "upperarm01.R")
 HS_.key_hand("R", 462, sh + fw1 * 0.38 - lf1 * 0.30 + Vector((0, 0, -0.42)), fw1 * 0.5 + Vector((0, 0, -1)) - lf1 * 0.4, -lf1, pole=sh - lf1 * 0.5 + Vector((0, 0, -0.3)))
 apply_pose(SOL, "R", "power_fist", 458); apply_pose(SOL, "R", "open_alarm", 466)
-fs(464); Mrel = BALL.matrix_world.copy()
-owner_switch(BALL, 465, None, log=log)
+fs(464); Mrel = W(SOL, "wrist.R") @ REL["ball"]
+BAKE_BALL = (BALL, SOL, "wrist.R", REL["ball"], 426, 464)
 land = Mrel.translation + fw1 * 0.55 - lf1 * 0.45; land.z = 0.035
 for i, f in enumerate(range(465, 487, 3)):
     u = (f - 465) / 21.0
@@ -281,7 +282,7 @@ fs(1244); hold0 = Wh(SOL, "upperarm01.R") + fw5 * 0.30 + Vector((0, 0, -0.34))
 Mh0 = ball_hand(HS_, SOL, "R", 1244, hold0, fw5 + Vector((0, 0, 0.5)), (fw5 + Vector((0, 0, 0.6))).normalized(), REL["S_R_ball"], pole=sh - lf5 * 0.5 + Vector((0, 0, -0.2)))
 fs(1244); key_basis(COCO, 1, W(SOL, "wrist.R") @ REL["S_R_ball"]); key_basis(COCO, 1243, W(SOL, "wrist.R") @ REL["S_R_ball"])
 vis(COCO, 1, False); vis(COCO, 1243, False); vis(COCO, 1244, True)
-BAKE = [(COCO, SOL, "wrist.R", REL["S_R_ball"], 1244, 1318)]
+BAKE = [(COCO, SOL, "wrist.R", REL["S_R_ball"], 1244, 1318), BAKE_BALL]
 coco_ground = hold
 crouch(1290, S5, Y5, depth=0.26, flex=6)
 fs(1290); sh = Wh(SOL, "upperarm01.R")
@@ -304,10 +305,10 @@ for h_, sg in ((CA, 1), (CB, -1)):
     p0 = Mstrike.translation.copy()
     for f in range(1319, 1350, 3):
         u = (f - 1319) / 30.0
-        p = p0 + lf5 * sg * 0.18 * math.sqrt(u) + Vector((0, 0, 0.10 * math.sin(math.pi * min(1, u * 1.3)) - (p0.z - top - 0.03) * u))
+        p = p0 + lf5 * sg * 0.08 * math.sqrt(u) + Vector((0, 0, -(p0.z - top - 0.03) * min(1.0, u * 2.0) ** 2))
         R = Euler((0, sg * 1.9 * min(1, u * 1.4), 0)).to_matrix()
         M = R.to_4x4(); M.translation = p; key_basis(h_, f, M)
-    M = Euler((0, sg * 1.9, 0)).to_matrix().to_4x4(); M.translation = p0 + lf5 * sg * 0.18 + Vector((0, 0, -(p0.z - top - 0.03))); key_basis(h_, 1352, M)
+    M = Euler((0, sg * 1.9, 0)).to_matrix().to_4x4(); M.translation = p0 + lf5 * sg * 0.08 + Vector((0, 0, -(p0.z - top - 0.03))); key_basis(h_, 1352, M)
 # the splash: small water droplets thrown out from the strike (hand-keyed, then gone)
 M_WATER = bpy.data.materials.new("M_CocoWater"); M_WATER.use_nodes = True
 pw = M_WATER.node_tree.nodes["Principled BSDF"]; pw.inputs["Base Color"].default_value = (0.9, 0.95, 1.0, 1); pw.inputs["Roughness"].default_value = 0.05
@@ -361,8 +362,8 @@ stand(HS_, SC_, 1742, S6, Y6, flex=-6)
 for f in range(1740, 1969, 38):
     dz_ = -0.20 if 1780 <= f <= 1860 else 0.0          # he slides down the trunk, pressed flat, then back up (feet stay planted)
     stand(HS_, SC_, f, S6 + Vector((0.01 * math.sin(f / 23), 0, 0)), Y6 + 6 * math.sin(f / 41), flex=-6 + 1.5 * math.sin(f / 17), dz=dz_)
-for f in (1705, 1720, 1800, 1880, 1968):
-    for s in "LR": hang_hand(SC_, s, f, bend=0.15, out=0.06, swing=-0.08, pose="flat_palm" if f > 1705 else "relaxed")
+for f in (1712, 1728, 1742) + tuple(range(1760, 1969, 20)):
+    for s in "LR": hang_hand(SC_, s, f, bend=0.15, out=0.06, swing=-0.08, pose="flat_palm" if f > 1742 else "relaxed")
 for f, t in ((1600, (8, 12, 26)), (1650, (14, 2, 26)), (1720, (2, -6, 14)), (1745, (-10, -4, 16)), (1770, (8, -6, 18)), (1795, (-6, -8, 12)), (1820, (10, -5, 20)), (1850, (-8, -6, 18)), (1880, (4, -8, 24)), (1920, (2, -8, 30)), (1968, (0, -6, 30))):
     head_to(SC_, f, t)
 face(SOL, 1600, brow=0.9, jaw=0.4); face(SOL, 1720, brow=-0.3, squint=0.7, jaw=0.1); face(SOL, 1860, brow=-0.8, squint=0.8); face(SOL, 1968, brow=-0.6, squint=0.6)
@@ -426,11 +427,12 @@ sit(2330, S8, Y8, lean=-14)
 sit_hands(2330, S8, Y8)
 for f, t in ((2330, (6, -2, 1.6)), (2380, (4, -0.5, 1.6))): head_to(SC_, f, t)
 face(SOL, 2340, brow=0.9, jaw=0.35)
-crouch(2385, S6 + Vector((0.3, -0.25, 0)), 120.0, depth=0.40, flex=30)
-knees_hands(2385, 120.0)
+sit(2362, S8, Y8, lean=-10); sit_hands(2362, S8, Y8)
+crouch(2392, S8 + Vector((0.15, -0.25, 0)), 60.0, depth=0.42, flex=20)
+knees_hands(2392, 60.0)
 YG = 180.0
 AX_R = Vector((0, 0.21, 0.98)).normalized()           # the rifle leans back onto the bark
-P_g = Vector((0.52, 0, 0.67 * AX_R.z + 0.015)); P_g.y = trunk_y(0.52, 1.15) - 0.43 * AX_R.y - 0.02
+P_g = Vector((0.30, 0, 0.67 * AX_R.z + 0.015)); P_g.y = trunk_y(0.30, 1.10) - 0.43 * AX_R.y + 0.045; log('rifle top contact: trunk y at top', round(trunk_y(0.30, 1.10), 3))
 SG = Vector((P_g.x + 0.22, P_g.y - 0.52, 0))
 crouch(2420, SG, YG, depth=0.40, flex=8)
 fs(2420); sh = Wh(SOL, "upperarm01.L"); lfg = lat_of(YG); fwg = yaw_dir(YG)
@@ -459,7 +461,7 @@ face(SOL, 2450, brow=0.7, squint=0.0, jaw=0.2); face(SOL, 2560, brow=0.8, jaw=0.
 # ================================================================== B10: the order (commander points, then the flat-hand "stop"); the soldier at attention
 S10 = Vector((1.25, 1.0, 0)); Y10 = 90.0; Y10C = -90.0
 for f in range(2600, 2919, 30):
-    stand(HS_, SC_, f, S10, Y10, flex=-1 + 0.5 * math.sin(f / 21), stance=0.08)
+    stand(HS_, SC_, f, S10, Y10 + 4 * math.sin(f / 19), flex=-1 + 2.0 * math.sin(f / 21), stance=0.08)
     carry(f, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, Y10)
     hang_hand(SC_, "R", f, bend=0.08, out=-0.01)
 for f in range(2560, 2919, 30):
@@ -495,7 +497,7 @@ log("salute tip", tuple(round(x, 3) for x in tip))
 hang_hand(SC_, "R", 2995, bend=0.1)
 face(SOL, 2945, brow=0.2, squint=0.3, jaw=0.0); face(SOL, 2985, brow=0.4, squint=0.5)
 MID = (S10 + C9) / 2
-P_off = Vector((MID.x + 0.03, MID.y + 0.16, 0.98))
+P_off = Vector((MID.x + 0.03, MID.y + 0.16, 0.86))
 stand(HS_, SC_, 3000, S10, Y10, flex=4, stance=0.07)
 carry(3000, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, Y10)
 stand(HS_, SC_, 3040, S10, Y10, flex=10, stance=0.07)

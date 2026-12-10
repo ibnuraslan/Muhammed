@@ -523,7 +523,7 @@ def leaflet_rain():
     x0p = math_('ADD', doorx, rnd(-3, 3, 5)); y0p = rnd(-2.0, 8.0, 6); z0p = rnd(37.0, 40.0, 7)
     is_near = math_('GREATER_THAN', idx, 6999.5)
     x0r = math_('ADD', math_('MULTIPLY', rnd(-30, 30, 8), math_('SUBTRACT', 1.0, is_near)), math_('MULTIPLY', rnd(-2.5, 3.5, 30), is_near))
-    y0r = math_('ADD', math_('MULTIPLY', rnd(-14, 26, 9), math_('SUBTRACT', 1.0, is_near)), math_('MULTIPLY', rnd(-2.0, 4.5, 31), is_near))
+    y0r = math_('ADD', math_('MULTIPLY', rnd(-14, 26, 9), math_('SUBTRACT', 1.0, is_near)), math_('MULTIPLY', rnd(1.4, 4.5, 31), is_near))
     z0r = math_('ADD', math_('MULTIPLY', rnd(30.0, 40.0, 10), math_('SUBTRACT', 1.0, is_near)), math_('MULTIPLY', rnd(9.0, 16.0, 32), is_near))
     def sel(a_, b_):
         m = node("ShaderNodeMix", data_type='FLOAT'); Lk(is_plane, m.inputs[0]); Lk(b_, m.inputs[2]); Lk(a_, m.inputs[3]); return m.outputs[0]
@@ -574,7 +574,7 @@ def leaflet_rain():
     Lk(inst.outputs[0], go.inputs[0])
     md = o.modifiers.new("Rain", 'NODES'); md.node_group = ng
     return o
-RAIN = leaflet_rain()
+RAIN = leaflet_rain(); RAIN.cycles.use_motion_blur = False      # instance count changes per frame: no blur (it dropped the carpet on some frames)
 
 # ================================================================== look, light and fast render settings
 sc.view_settings.view_transform = 'AgX'
@@ -615,13 +615,13 @@ VOL.scale = (26, 26, 14); bpy.ops.object.transform_apply(scale=True)
 mv = bpy.data.materials.new("M_ShaftVolume"); mv.use_nodes = True; nt = mv.node_tree
 for n_ in list(nt.nodes):
     if n_.type == 'BSDF_PRINCIPLED': nt.nodes.remove(n_)
-pv = nt.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.0035; pv.inputs["Anisotropy"].default_value = 0.6
+pv = nt.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.002; pv.inputs["Anisotropy"].default_value = 0.6
 pv.inputs["Color"].default_value = (1.0, 0.95, 0.85, 1)
 nt.links.new(pv.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
 VOL.data.materials.append(mv); to_col(VOL, C_SET)
 VOL.visible_shadow = False
 sc.cycles.volume_bounces = 0; sc.cycles.volume_step_rate = 4.0
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.25
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.15
 # camera
 cd = bpy.data.cameras.new("CAM"); CAM = bpy.data.objects.new("CAM", cd); sc.collection.objects.link(CAM); sc.camera = CAM
 cd.lens = 32; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24 * 16 / 9 * 0 + 36; cd.clip_start = 0.05; cd.clip_end = 6000
