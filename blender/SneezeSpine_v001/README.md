@@ -85,17 +85,25 @@
 - Sofa cushion: readable f481–576 (1.6 s). Bedroom print: readable f921–1021 (1.7 s), then it is swapped for wave art off-screen. Neither is mirrored.
 
 ## Render check: PASS
-Run on the exact delivered file: `blender --factory-startup -b SneezeSpine_v001_60fps.blend --python scripts/render_check.py -- out 1,1230,1860`, on a 4-core CPU at 1080x1920.
+Run on the exact delivered file: `blender --factory-startup -b SneezeSpine_v001_60fps.blend --python scripts/render_check.py -- out 1,250,1230,1500,1860`, on a 4-core CPU at 1080x1920.
 | Check | Result |
 |---|---|
 | Libraries / unpacked images / drivers / texts | 0 / none / 0 / none |
 | Sound | C12_VO.mp3 packed, strip "VO" at frame 1 |
 | Camera | one camera (CAM_Film), no markers |
-| Output | 1080x1920, 60 fps, frames 1–2174, `//render/SneezeSpine_v001_####.png`, Cycles 12 spp adaptive 0.06 + OIDN, AgX Punchy, persistent data |
-| f1 (sneeze spray + mist) | 78 s |
-| f1230 (bedroom hallucination, the heaviest frame) | 102 s |
-| f1860 (park with trees) | 73 s |
-Budget: 120 s per frame. 20 spp measured 160 s on f1230, so the package uses 12 spp + OIDN; the full-res frames were inspected for noise and denoiser smearing (clean).
+| Output | 1080x1920, 60 fps, frames 1–2174, `//render/SneezeSpine_v001_####.png`, Cycles 9 spp adaptive 0.06 + OIDN, 5 transparent bounces, AgX Punchy, persistent data |
+| f1 (sneeze spray + mist) | 57 s |
+| f250 (rupture x-ray) | 85 s |
+| f1230 (bedroom hallucination) | 80 s |
+| f1500 (surgery x-ray through the drape) | 91 s |
+| f1860 (park with trees) | 54 s |
+Budget: 120 s per frame. The x-ray surgery frame measured 163 s at 12 spp / 10 transparent bounces; 5 bounces is the fewest that still shows the spine through drape + gown + skin (4 blacks it out). The full-res frames were inspected for noise and denoiser smearing (clean).
+
+## Director round 3: no spine macros without her
+- The anatomy (scripts/02d_xray.py) rides INSIDE Nora at real scale (L3–L5 + discs + roots; Child Of spine04) and a soft x-ray window opens in her skin and tee (and the OR drape, table pad and pillow) around it. One continuous camera, no cuts.
+- Rupture (living room): x-ray close-up -> her wincing face -> x-ray (the nerve turns red) -> face -> x-ray, each chunk about 0.65 s (about 2 s of spine).
+- Surgery: at the pill flash she is back on the OR table with the surgeon: OR wides, the surgeon, x-ray (cage in), her face, x-ray (screws + rod), the surgeon, x-ray (the nerve turns blue, 0.5 s), her relieved half-smile, the flash to the park.
+- The VO timing is unchanged (no warp); only the picture was restaged.
 
 ## Known accepted nits
 - The light-flash wipes show as 2–3 near-white frames at each scene change (the director-approved wipe).
