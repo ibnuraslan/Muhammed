@@ -24,7 +24,7 @@ for ob in list(bpy.data.objects):
     bpy.data.objects.remove(ob, do_unlink=True)
 sc = bpy.context.scene
 sc.render.fps = 60
-sc.frame_start, sc.frame_end = 1, 2660
+sc.frame_start, sc.frame_end = 1, 2700
 sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
 LOGO_W = "/home/user/Muhammed/blender/assets/brand/DaKrasFilms_logo_white.png"
 BX = 100.0              # restaurant B (the memory) offset in x
@@ -364,7 +364,12 @@ def restaurant(ox, tag, coll, dry):
     # kitchen door (back right), slightly open, dark kitchen beyond
     kd = box(tag + "_KitchenDoor", (1.05, 0.05, 2.25), (0, 0, 0), M_COUNTER, bevel=0.01)
     kd.data.transform(Matrix.Translation(Vector((0.525, 0, 1.125)))); kd.location = (ox + 2.52, 7.1, 0.0)
-    kd.rotation_euler = (0, 0, math.radians(-25)); to_col(kd, coll)
+    kd.rotation_euler = (0, 0, math.radians(-25 if tag == "A" else 100)); to_col(kd, coll)
+    if tag == "B":   # the kitchen behind the door: floor, side walls, ceiling (he watches from this doorway in the memory)
+        km = mat("M_Kitchen", (0.75, 0.70, 0.62), rough=0.5)
+        for nm_, sz_, loc_ in (("KFloor", (2.2, 1.3, 0.1), (ox + 3.05, 7.85, -0.05)), ("KWallL", (0.1, 1.3, 2.6), (ox + 2.0, 7.85, 1.3)),
+                               ("KWallR", (0.1, 1.3, 2.6), (ox + 4.1, 7.85, 1.3)), ("KCeil", (2.2, 1.3, 0.1), (ox + 3.05, 7.85, 2.6))):
+            to_col(box(tag + "_" + nm_, sz_, loc_, km if nm_ != "KFloor" else M_FLOOR, bevel=0), coll)
     kback = to_col(box(tag + "_KitchenBeyond", (2.0, 0.1, 2.6), (ox + 3.0, 8.4, 1.3), mat("M_Kitchen", (0.75, 0.70, 0.62), rough=0.5), bevel=0), coll)
     # bar counter (back wall, left of the kitchen door)
     ctr = [box(tag + "_Ctr", (5.0, 0.7, 1.05), (ox - 1.3, 6.45, 0.525), M_COUNTER, bevel=0.02),
@@ -518,9 +523,9 @@ VOL.data.transform(Matrix.Translation(Vector((0, 0, 0.5)))); VOL.location.z = 0.
 W_OUT = water_obj("OUT_Flood", (-3.0, 0.0, -0.2), (52.0, 120.0), 0.2, M_MUD, C_OUT, Level=1.2, Amp=0.10, Scale=0.3,
                   Flow=(0.0, -4.0, 0.0), AmpRiver=0.9, RiverX=10.5, HoleMin=(-2.31, -0.31, -9), HoleMax=(8.31, 7.31, 9))
 # B surge: from the street into the room
-W_B = water_obj("B_Surge", (BX, 0.0, 0.0), (10.0, 30.0), 0.08, M_MUD_B, C_B, Level=0.0, Front=-12.0, FrontWidth=1.4, Amp=0.30, Scale=0.9,
+W_B = water_obj("B_Surge", (BX, 0.0, 0.0), (10.0, 31.5), 0.08, M_MUD_B, C_B, Level=0.0, Front=-12.0, FrontWidth=1.4, Amp=0.30, Scale=0.9,
                 Flow=(0.0, 2.5, 0.0), Lip=0.0)
-W_B.location.y = -8.0          # grid spans y -23..7 (world)
+W_B.location.y = -7.25         # grid spans y -23..8.5 (world): the room and the kitchen doorway
 # B street in front
 STREET_B = ground("B_Street", BX - 12, BX + 12, -25, -0.3, -0.2, M_STREET, C_B)
 # section faces (shown only for the cross-section): clean water box front face, brown water faces, soil block
@@ -676,6 +681,8 @@ for ox, coll in ((0.0, C_A), (BX, C_B)):
     area("%s_FrontFill" % ("A" if ox == 0 else "B"), (ox - 2.0, -1.5, 2.2), 380, 4.0, (0.55, 0.80, 1.0), (ox, 3.0, 1.2), coll)
 area("A_Rim", (0.3, 4.9, 2.7), 320, 1.2, (0.75, 0.88, 1.0), (0.3, 2.9, 1.55), C_A)
 area("A_Key", (-1.6, 0.9, 2.6), 160, 1.0, (1.0, 0.85, 0.65), (0.3, 2.9, 1.5), C_A)
+area("B_OwnerKey", (BX + 1.6, 4.6, 2.7), 170, 1.0, (1.0, 0.85, 0.65), (BX + 3.05, 7.45, 1.55), C_B)
+area("B_KitchenRim", (BX + 3.05, 8.3, 2.4), 120, 0.8, (0.75, 0.88, 1.0), (BX + 3.05, 7.45, 1.5), C_B)
 area("OUT_PatioFill", (7.6, 3.0, 2.6), 350, 2.0, (1.0, 0.95, 0.85), (6.0, 4.1, 0.0), C_OUT)
 for R_, coll in ((RA, C_A), (RB, C_B)):
     for b in R_["bulbs"]:

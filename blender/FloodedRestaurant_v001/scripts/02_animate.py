@@ -38,7 +38,7 @@ SP = [(1, 6, (12, -18)), (150, 5, (6, -30)), (300, 4, (2, -10)), (BF["b2"], 5, (
       (BF["b6"], 5, (10, -25)), (BF["b6"] + 120, 3, (0, -5)), (BF["b6"] + 230, 4, (4, 8)), (1440, 6, (14, -10)), (1500, 4, (2, 0)),
       (BF["b7"] + 120, 2, (-2, 0)), (BF["b7"] + 170, 3, (0, 28)), (BF["b7"] + 330, 3, (0, -24)), (BF["b7"] + 470, 2, (-2, 5)),
       (BF["b8"] + 100, 4, (8, 25)), (BF["b8"] + 200, 4, (14, 10)), (BF["b9"] + 10, 1, (-18, 0)), (BF["b9"] + 70, 2, (-4, 10)),
-      (BF["b10"], 2, (0, 0)), (F_END, 2, (2, 0))]
+      (BF["b10"], 2, (0, 0)), (BF["b10"] + 25, 7, (2, 0)), (F_END, 6, (2, 0))]
 for f, fl, hd in SP:
     stand(f, flex=fl, head=hd)
 upd()
@@ -384,7 +384,7 @@ for f in range(SEC_ON, SEC_OFF + 1, 4):
 ARR = [o for o in O if o.name.startswith("SEC_Arr")]
 for o in ARR:
     isin = "ArrIn" in o.name; side = 1 if "_E" in o.name else -1; p0 = o.location.copy()
-    f_in = BF["b7"] + 150 if isin else BF["b7"] + 275
+    f_in = BF["b7"] + 225 if isin else BF["b7"] + 300
     d = Vector((side, 0, 0)) if isin else Vector((-side, 0, 0))
     o.scale = (0.01, 0.01, 0.01); o.keyframe_insert("scale", frame=1); o.keyframe_insert("scale", frame=f_in)
     o.scale = (1, 1, 1); o.keyframe_insert("scale", frame=f_in + 18)
@@ -433,7 +433,7 @@ for f in range(20, F_END, 40):   # breathing on the root (chest rise) between th
     pass
 # face: calm in the hose beats, satisfied smile at "filled the building first", relief at the lights, warm smile at the end
 for f, kw in ((1, dict(smile=0.4, brow=0.25)), (BF["b6"] + 240, dict(smile=0.4, brow=0.2)), (BF["b6"] + 280, dict(smile=0.85, brow=0.4)),
-              (BF["b7"] + 100, dict(smile=0.3)), (BF["b7"] + 300, dict(smile=0.0, brow=-0.3, squint=0.2)), (BF["b8"] + 120, dict(smile=0.2, brow=0.1)),
+              (BF["b7"] + 100, dict(smile=0.3)), (BF["b7"] + 200, dict(smile=0.55, brow=0.35)), (BF["b7"] + 420, dict(smile=0.7, brow=0.3)), (BF["b7"] + 300, dict(smile=0.0, brow=-0.3, squint=0.2)), (BF["b8"] + 120, dict(smile=0.2, brow=0.1)),
               (BF["b9"] + 45, dict(smile=0.7, brow=0.6)), (BF["b10"], dict(smile=0.95, brow=0.35)), (F_END, dict(smile=1.0, brow=0.35))):
     key_face(OWR, f, **kw)
 # left-hand gesture: points at the east wall in the section ("pushed outward against the walls")
@@ -448,8 +448,8 @@ EF = BF["b10"] + 25
 for s in "LR":
     sx = 1 if s == "L" else -1
     hang(s, BF["b10"] - 5, fwd=0.03)
-    place_hand(OWR, s, EF, Vector((OX + sx * 0.31, OY - 0.36, 1.14)), Vector((0, 0, 1)), Vector((sx * 0.45, -1, 0.1)), skin=0.02)
-    place_hand(OWR, s, F_END, Vector((OX + sx * 0.34, OY - 0.37, 1.16)), Vector((0, 0, 1)), Vector((sx * 0.5, -1, 0.1)), skin=0.02)
+    place_hand(OWR, s, EF, Vector((OX + sx * 0.27, OY - 0.42, 1.10)), Vector((0, 0, 1)), Vector((sx * 0.35, -1, 0.1)), skin=0.02)
+    place_hand(OWR, s, F_END, Vector((OX + sx * 0.29, OY - 0.43, 1.12)), Vector((0, 0, 1)), Vector((sx * 0.4, -1, 0.1)), skin=0.02)
     for f_ in (EF - 10, F_END): key_pole(s, f_, (OX + sx * 0.50, OY + 0.25, 0.85))
     apply_pose(OWR, s, "relaxed", BF["b10"]); apply_pose(OWR, s, "open_alarm", EF)
 for s in "LR":
@@ -514,6 +514,35 @@ ik_amount("R", 1, 1.0); ik_amount("R", RELEASE + 6, 1.0); ik_amount("R", RELEASE
 fk_span("R", RELEASE + 4, BF["b10"] + 5)
 for s_ in "LR":
     ik_amount(s_, BF["b10"] + 2, 0.0); ik_amount(s_, EF - 2, 1.0)
+
+# ------------------------------------------------------------------ the memory (b5): he watches from the kitchen doorway of B
+MB0, MB1 = BF["b5"], BF["b6"] - 1
+OFFB = Vector((100.0 + 2.75, 4.55, 0.0))           # A spot (0.3, 2.9) -> B kitchen doorway (102.75+0.3, 7.45)
+for f_, loc_ in ((1, Vector()), (MB0 - 1, Vector()), (MB0, OFFB), (MB1, OFFB), (MB1 + 1, Vector())):
+    OWR.location = loc_; OWR.keyframe_insert("location", frame=f_)
+for fc in iter_fcurves(OWR.animation_data.action):
+    if fc.data_path == "location":
+        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+for o_ in [NOZ, HOSE] + JETS + [FOAM] + DROPS + [O[n] for n in ("HK_Hose0", "HK_Hose1") if n in O]:
+    vis(o_, MB0, False); vis(o_, MB1 + 1, True)
+# hands: shock pose (FK, open hands at chest) in the memory; the grip is held right up to the jump and restored after it
+for s_ in "LR":
+    ik_amount(s_, MB0 - 1, 1.0 if s_ == "R" else 0.0); ik_amount(s_, MB0, 0.0); ik_amount(s_, MB1, 0.0); ik_amount(s_, MB1 + 1, 1.0 if s_ == "R" else 0.0)
+    for f_ in range(MB0, MB1 + 1, 40):
+        fk_hang(s_, f_, swing=3.0 * math.sin(f_ / 31.0), bend=72 + 6 * math.sin(f_ / 23.0 + (0 if s_ == "L" else 1.3)))
+    fk_hang(s_, MB1, bend=72)
+for f_ in (MB0 - 1, MB1 + 1):
+    for _n, _q in R_REL_POSE.items():
+        _pb = OWR.pose.bones[_n]; _pb.rotation_quaternion = _q; _pb.keyframe_insert("rotation_quaternion", frame=f_, group=_n)
+    apply_pose(OWR, "L", "relaxed", f_)
+for f_ in (MB0, MB0 + 150, MB1):
+    apply_pose(OWR, "R", "open_alarm", f_); apply_pose(OWR, "L", "open_alarm", f_)
+for f_, kw in ((MB0 - 1, dict(smile=0.4, brow=0.25)), (MB0, dict(smile=-0.35, brow=1.0, jaw=0.45)), (MB0 + 120, dict(smile=-0.4, brow=0.9, jaw=0.3)),
+               (MB0 + 240, dict(smile=-0.3, brow=1.0, jaw=0.5)), (MB1, dict(smile=-0.35, brow=0.9, jaw=0.35)), (MB1 + 1, dict(smile=0.4, brow=0.25))):
+    key_face(OWR, f_, **kw)
+for f_, fl, hd in ((MB0 - 1, 5, (10, -25)), (MB0, -3, (4, 0)), (MB0 + 60, -5, (10, -8)), (MB0 + 140, -4, (14, 12)), (MB0 + 230, -2, (6, -10)), (MB1, -3, (16, 0)), (MB1 + 1, 5, (10, -25))):
+    stand(f_, flex=fl, head=hd)
+blinks(OWR, [MB0 + 70, MB0 + 200, MB0 + 300])
 quat_continuity(OWR)
 
 # ------------------------------------------------------------------ the ONE camera
