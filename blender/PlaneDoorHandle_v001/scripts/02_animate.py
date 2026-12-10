@@ -176,7 +176,7 @@ def keyrange(f0, f1, step): return list(range(f0, f1 + 1, step)) + ([f1] if (f1 
 PAX = [  # name, row, seat, base head (yaw, pitch, roll), side
     ("PAX5", 6, 1, (5, 6, 0), 0), ("PAX10", 5, 0, (-10, 8, 0), 0), ("PAX6", 6, 3, (-20, 14, -6), -3),
     ("PAX1", 5, 2, (12, 10, 4), 2), ("PAX2", 5, 3, (-15, 18, -8), -4), ("PAX3", 4, 1, (8, 12, 0), 0),
-    ("PAX7", 4, 3, (-25, 20, -12), -5), ("PAX8", 4, 1, (20, 16, 8), 3), ("PAX9", 3, 2, (-10, 10, 0), 0)]
+    ("PAX7", 4, 3, (-25, 20, -12), -5), ("PAX8", 3, 3, (20, 16, 8), 3), ("PAX9", 3, 2, (-10, 10, 0), 0)]
 SEATED = {}
 for (nm, row, si, hd, sd) in PAX:
     ch = C[nm]; sx = SEAT_X[si]; sy = ROW_Y[row]; seat = SEAT(row, si)
