@@ -44,8 +44,8 @@ F_REW1 = S("B3", 0.15)             # reality from here (= the myth state of fram
 REW_TO = 20
 F_RISE0 = S("B3", 1.9); F_TOP = S("B3", 3.6); F_ORB = S("B3", 6.4); F_DOWN = S("B3", 9.4)
 F_ALARM = S("B4", 0.6)
-F_FA0 = S("B5", 0.0); F_GRAB = S("B5", 1.55); F_LEAVE = S("B5", 2.9)
-F_DOORWAY = S("B6", 0.55); F_CK = S("B6", 1.1); F_WS = S("B6", 5.0); F_OUT = S("B6", 5.35)
+F_FA0 = S("B5", 0.0); F_GRAB = S("B5", 1.55); F_LEAVE = S("B5", 2.6)
+F_DOORWAY = S("B6", 0.85); F_CK = S("B6", 1.35); F_WS = S("B6", 4.8); F_OUT = S("B6", 5.2)
 F_CLOUD = S("B7", 1.6); F_LOW = S("B7", 3.6); F_TD = S("B8", 3.55)
 log("events", dict(BLOW=F_BLOW, SUCK=F_SUCK, REW=(F_REW0, F_REW1), RISE=F_RISE0, TOP=F_TOP, ORB=F_ORB, DOWN=F_DOWN, ALARM=F_ALARM,
                    GRAB=F_GRAB, DOORWAY=F_DOORWAY, WS=F_WS, OUT=F_OUT, CLOUD=F_CLOUD, LOW=F_LOW, TD=F_TD, END=END))
@@ -81,7 +81,7 @@ class Char:
     def head(self, f, yaw, pitch, roll=0.0):
         sx, sz = self.hs
         for n, w in (("neck01", 0.25), ("neck02", 0.25), ("neck03", 0.2), ("head", 0.3)):
-            self.CT.key_rot(n, f, [("X", sx * pitch * w), ("Y", roll * w), ("Z", sz * yaw * w)])
+            self.CT.key_rot(n, f, [("X", sx * pitch * w), ("Y", roll * w), ("Z", -sz * yaw * w)])   # sign checked on this cast: + = his left
     def foot(self, s, f, xy, yaw=180.0, lift=0.0, pitch=0.0):
         self.H.key_foot(s, f, Vector((xy[0], xy[1])), yaw, lift, pitch)
     def pole(self, s, f, target, kind="elbow"):
@@ -273,8 +273,8 @@ for m_ in ("M_DoorLampRed", "M_DoorLampGreen", "M_MoodLight"):
     set_interp(bpy.data.materials[m_].node_tree, 'CONSTANT')
 
 # ================================================================== HERO: at the door. Facing the door = yaw -90 (faces -X); his right is +Y.
-HYAW = -90.0
-HPOS = Vector((-1.16, 0.93, 0.0))
+HYAW = -115.0
+HPOS = Vector((-1.22, 0.76, 0.0))
 STAND_Z = HERO.H.root_head.z - 0.015
 fwH = yaw_vec(HYAW); rtH = Vector((fwH.y, -fwH.x, 0))
 def hero_feet(f, spread=0.15, fwd_l=0.0, fwd_r=0.0, base=HPOS, yaw=HYAW, lift=(0.0, 0.0)):
@@ -298,7 +298,12 @@ for fc in iter_fcurves(HPIV.animation_data.action):
     for kp in list(fc.keyframe_points):
         if abs(kp.co.x - REW_TO) < 0.5: fc.keyframe_points.remove(kp)
 handle(REW_TO, 20)
-BRACE_P = Vector((-1.735, 0.71, 1.42))
+PROFZ = [(1.70, 0.0), (1.78, 0.45), (1.80, 0.85), (1.76, 1.25), (1.66, 1.55), (1.50, 1.80)]
+def prof_x(z):
+    for (x0, z0), (x1, z1) in zip(PROFZ[:-1], PROFZ[1:]):
+        if z0 <= z <= z1: return x0 + (x1 - x0) * (z - z0) / (z1 - z0)
+    return 1.5
+BRACE_P = Vector((-prof_x(1.40) + 0.002, 0.70, 1.40))
 def brace(f, lift=0.0):
     place_hand(HERO.rig, "L", f, BRACE_P + UP * lift, Vector((-1, 0, 0)), Vector((0, -0.25, 1.0)).normalized(), skin=0.012)
     fs(f); sh = HERO.wh("upperarm01.L"); HERO.pole("L", f, sh - rtH * 0.45 - UP * 0.35)
@@ -314,29 +319,29 @@ for f in (1, 20, F_BLOW - 2):
 # blow-out: the right hand is torn off the handle; he's thrown toward the hole and catches the aft assist bar (left hand)
 BAR = O["DOOR_AssistBar"]
 fs(F_BLOW + 10)
-HANG = Vector((-1.36, 0.86, 0.0))
+HANG = Vector((-1.40, 0.70, 0.0)); HANG_YAW = -100.0
 for f, fl, sfl, side, cr, tw in ((F_BLOW + 4, 30, 14, -8, 0.10, 10), (F_BLOW + 10, 36, 18, -14, 0.16, 20), (F_BLOW + 22, 30, 14, -12, 0.20, 26)):
-    hero_stance(f, flex=fl, crouch=cr, lean_side=side, twist=tw, sflex=sfl, pos=HPOS.lerp(HANG, min(1, (f - F_BLOW) / 20)))
-hero_feet(F_BLOW + 6, fwd_l=0.10, fwd_r=0.14, base=HPOS.lerp(HANG, 0.4))
-relB = grip_rel(HERO, "L", F_BLOW + 14, BAR, Vector((-0.3, -1.0, 0.0)).normalized(), point=BAR.matrix_world.translation + Vector((0, 0, 0.06)))
+    hero_stance(f, flex=fl, crouch=cr, lean_side=side, twist=0, sflex=sfl, pos=HPOS.lerp(HANG, min(1, (f - F_BLOW) / 20)), yaw=HYAW + (HANG_YAW - HYAW) * min(1, (f - F_BLOW) / 20))
+hero_feet(F_BLOW + 6, fwd_l=0.10, fwd_r=0.14, base=HPOS.lerp(HANG, 0.4), yaw=-108)
+relB = grip_rel(HERO, "L", F_BLOW + 14, BAR, Vector((-1.0, -0.25, 0.0)).normalized(), point=BAR.matrix_world.translation + Vector((0, 0, 0.06)))
 fs(F_BLOW + 4); HERO.ikw("L", F_BLOW + 6, Matrix.Translation(Vector((0.08, 0.10, 0.02))) @ (BAR.matrix_world @ relB)); apply_pose(HERO.rig, "L", "open_alarm", F_BLOW + 6)
 # the hang (BLOW+22 .. SUCK): buffeted, feet sliding to the sill, looking back at the cabin, right arm flailing
 for f in keyrange(F_BLOW + 22, F_SUCK, 6):
     k = (f - F_BLOW) / max(1, (F_SUCK - F_BLOW))
     wob = math.sin(f * 0.55) * 4 + math.sin(f * 1.3) * 2
-    hero_stance(f, flex=28 + 6 * k + wob * 0.5, crouch=0.20 + 0.06 * k, lean_side=-12 - 6 * k + wob, twist=26 + wob, sflex=12, pos=HANG + Vector((-0.10 * k, 0, 0)))
+    hero_stance(f, flex=28 + 6 * k + wob * 0.5, crouch=0.20 + 0.06 * k, lean_side=-10 - 5 * k + wob, twist=wob, sflex=12, pos=HANG + Vector((-0.10 * k, 0, 0)), yaw=HANG_YAW)
 for f in keyrange(F_BLOW + 30, F_SUCK, 30):
     k = (f - F_BLOW) / max(1, (F_SUCK - F_BLOW))
-    hero_feet(f, spread=0.16, fwd_l=0.12 + 0.12 * k, fwd_r=0.18 + 0.14 * k, base=HANG)
+    hero_feet(f, spread=0.16, fwd_l=0.12 + 0.12 * k, fwd_r=0.18 + 0.14 * k, base=HANG, yaw=HANG_YAW)
 hold(HERO, "L", BAR, relB, F_BLOW + 14, F_SUCK - 2, step=2)
 for f in keyrange(F_BLOW + 14, F_SUCK, 40):
     fs(f); sh = HERO.wh("upperarm01.L"); HERO.pole("L", f, sh - rtH * 0.45 - UP * 0.30 - fwH * 0.2)
     apply_pose(HERO.rig, "L", "wrap_grip", f)
-fwB = Vector((0.6, 0.2, 0)).normalized()                                   # flailing right arm, toward the cabin
+fwB = Vector((-0.25, 0.97, 0)).normalized()                                # flailing right arm: reaching forward along the cabin, to his right
 for i, f in enumerate(keyrange(F_BLOW, F_SUCK, 18)):
-    chest_hand(HERO, "R", f, fwB, height=0.15 + 0.12 * math.sin(i * 1.7), ahead=0.30 + 0.06 * math.sin(i * 2.3), out=0.30, pose="open_alarm")
+    chest_hand(HERO, "R", f, fwB, height=0.12 + 0.10 * math.sin(i * 1.7), ahead=0.34 + 0.06 * math.sin(i * 2.3), out=0.18, pose="open_alarm")
 for f in keyrange(F_BLOW + 4, F_SUCK, 8):
-    HERO.head(f, 55 + 10 * math.sin(f * 0.21), -8 + 6 * math.sin(f * 0.37), 0)
+    HERO.head(f, -62 + 8 * math.sin(f * 0.21), -8 + 6 * math.sin(f * 0.37), 0)
 # sucked out (SUCK .. SUCK+50): the grip slips, he flies out head first through the opening and tumbles away aft/down
 fs(F_SUCK)
 OUTP = [(F_SUCK, HANG + Vector((-0.12, 0, STAND_Z - 0.26)), (HYAW, 34, -16)),
@@ -374,7 +379,7 @@ for o in DEB:
     if o.name.startswith("DEB_pillow"):
         o.location = fix_spots["DEB_pillow"][k_p % 3]; o["rest"] = list(o.location); k_p += 1
     if o.name.startswith("DEB_blanket"):
-        o.location = (0.0, -0.4, 0.012); o["rest"] = list(o.location)
+        o.location = (0.25, -1.6, 0.012); o.scale = (0.65, 0.65, 0.65); o["rest"] = list(o.location)
     if o.name.startswith("DEB_mag"):
         o.location.z = 0.012; o.location.x = o.location.x * 0.0 + (-0.12 + 0.24 * random.random()); o["rest"] = list(o.location)
 random.seed(11)
@@ -412,7 +417,7 @@ for r in [o for o in O if o.name.startswith("MASK_root")]:
 FOG = sorted([o for o in O if o.name.startswith("FOG_")], key=lambda o: o.name)
 for i, o in enumerate(FOG):
     p0 = o.location.copy()
-    for f, s_, dp in ((1, 0.01, 0), (F_BLOW - 8 + i, 0.25, 0), (F_BLOW + 4 + i, 1.6, 0.2), (F_BLOW + 40 + 3 * i, 2.6, 0.6), (F_BLOW + 90 + 4 * i, 0.01, 1.0)):
+    for f, s_, dp in ((1, 0.01, 0), (F_BLOW - 8 + i, 0.20, 0), (F_BLOW + 4 + i, 0.8, 0.2), (F_BLOW + 30 + 3 * i, 1.2, 0.8), (F_BLOW + 70 + 4 * i, 0.01, 1.6)):
         o.scale = (s_, s_, s_); o.location = p0 + Vector((-dp * 1.5, 0, 0.1 * dp)); o.keyframe_insert("scale", frame=f); o.keyframe_insert("location", frame=f)
     vis(o, 1, True); vis(o, F_BLOW + 92 + 4 * i, False)
 
@@ -459,45 +464,41 @@ def heave_u(f):
         if a_ <= f <= b_:
             u = (f - a_) / (b_ - a_); return math.sin(math.pi * u) ** 0.7
     return 0.0
-for f in keyrange(R0, F_GRAB + 40, 4):
-    h = heave_u(f)
-    hero_stance(f, flex=16.0 - 10 * h, crouch=0.07 + 0.03 * h, lean_side=1.5 * math.sin(f * 0.11), twist=-4 * h, sflex=8.0 - 14 * h)
-    handle(f, 20 + 7 * h + 1.2 * math.sin(f * 2.1) * h)
-    HERO.head(f, 6 * h + 3 * math.sin(f / 50), -4 - 10 * h, 4 * h)
-for f in keyrange(R0, F_GRAB + 40, 40): hero_feet(f, fwd_l=-0.06, fwd_r=0.06)
-hold(HERO, "R", HGRIP, relH, R0, F_GRAB + 20, step=2)
-for f in keyrange(R0, F_GRAB + 20, 30):
+F_REL = F_GRAB - 14                       # he lets go of the lever as she arrives and turns to her
+def yh(f): return HYAW + (-165.0 - HYAW) * smooth((f - F_REL) / 45.0)
+for f in keyrange(R0, END, 4):
+    h = heave_u(f) if f < F_REL else 0.0
+    after = f > F_REL
+    hero_stance(f, flex=(16.0 - 10 * h) if not after else 6.0, crouch=(0.07 + 0.03 * h) if not after else 0.03,
+                lean_side=1.5 * math.sin(f * 0.11), twist=-4 * h, sflex=(8.0 - 14 * h) if not after else 3.0 + 1.2 * math.sin(f / 37.0), yaw=yh(f))
+    if f <= F_GRAB + 40: handle(f, 20 + 7 * h + 1.2 * math.sin(f * 2.1) * h)
+    if not after: HERO.head(f, 6 * h + 3 * math.sin(f / 50), -4 - 10 * h, 4 * h)
+    else: HERO.head(f, -22 + 4 * math.sin(f / 23.0), 8, 0)
+for f in keyrange(R0, F_REL, 40): hero_feet(f, fwd_l=-0.06, fwd_r=0.06)
+hero_feet(F_REL, fwd_l=-0.06, fwd_r=0.06)
+hero_feet(F_REL + 18, fwd_l=-0.04, fwd_r=0.04, yaw=yh(F_REL + 18), lift=(0.0, 0.05))
+hero_feet(F_REL + 36, fwd_l=-0.03, fwd_r=0.03, yaw=yh(F_REL + 36), lift=(0.05, 0.0))
+hero_feet(F_REL + 50, fwd_l=-0.02, fwd_r=0.02, yaw=yh(F_REL + 50)); hero_feet(END, fwd_l=-0.02, fwd_r=0.02, yaw=yh(END))
+hold(HERO, "R", HGRIP, relH, R0, F_REL, step=2)
+for f in keyrange(R0, F_REL, 30):
     fs(f); sh = HERO.wh("upperarm01.R"); HERO.pole("R", f, sh + rtH * 0.40 - UP * 0.35 + fwH * 0.1)
     apply_pose(HERO.rig, "R", "wrap_grip", f)
-for f in keyrange(R0, F_GRAB + 30, 20):
-    h = heave_u(f); brace(f, lift=0.0)
-FACE_R = []
-for f in keyrange(R0, F_GRAB, 6):
+for f in keyrange(R0, F_REL, 20): brace(f, lift=0.0)
+for f in (F_REL + 14, F_REL + 40, END):
+    fw_ = yaw_vec(yh(f)); hang_hand(HERO, "R", f, fw_, swing=0.10, out=0.12); hang_hand(HERO, "L", f, fw_, swing=0.04, out=0.10)
+for f in keyrange(R0, F_REL, 6):
     h = heave_u(f)
     key_face(HERO.rig, f, brow=-0.4 - 0.6 * h, squint=0.2 + 0.7 * h, jaw=0.02 + 0.04 * (1 - h))
+key_face(HERO.rig, F_REL + 10, brow=0.6, squint=0.0, jaw=0.10); key_face(HERO.rig, F_GRAB + 40, brow=0.4, squint=0.0, jaw=0.04)
+key_face(HERO.rig, F_LEAVE, brow=0.2, jaw=0.02); key_face(HERO.rig, END, brow=0.2, jaw=0.02)
 blinks(HERO.rig, [R0 + 90, S("B3", 3.2), S("B3", 6.0), S("B3", 9.5), S("B4", 2.4), S("B5", 1.0), S("B5", 3.2)])
-# the FA stops him: his right hand comes off the lever (F_GRAB+20), lowered with her hand on his forearm; he turns to her
-fwFA = Vector((0.55, 0.35, 0)).normalized()
-for f, fl, tw, sfl in ((F_GRAB + 40, 8, -14, 4), (F_GRAB + 80, 4, -30, 2), (E("B5"), 4, -34, 2), (END, 4, -34, 2)):
-    hero_stance(f, flex=fl, crouch=0.04, twist=tw, sflex=sfl)
-hero_feet(F_GRAB + 80, fwd_l=-0.04, fwd_r=0.04); hero_feet(END, fwd_l=-0.04, fwd_r=0.04)
-for f in keyrange(F_GRAB + 30, END, 10):
-    HERO.head(f, -35 if f > F_GRAB + 60 else -15, 4, 0)
-key_face(HERO.rig, F_GRAB + 10, brow=-0.6, squint=0.6, jaw=0.04); key_face(HERO.rig, F_GRAB + 50, brow=0.6, squint=0.0, jaw=0.08)
-key_face(HERO.rig, F_GRAB + 110, brow=0.3, squint=0.0, jaw=0.02); key_face(HERO.rig, END, brow=0.2, jaw=0.02)
-for f in (F_GRAB + 50, F_GRAB + 90):
-    hang_hand(HERO, "L", f, fwH, swing=0.06, out=0.10)
-chest_hand(HERO, "R", F_GRAB + 45, yaw_vec(HYAW - 40), height=-0.18, ahead=0.30, out=0.20, pose="relaxed")
-chest_hand(HERO, "R", F_LEAVE, yaw_vec(HYAW - 50), height=-0.24, ahead=0.26, out=0.20, pose="relaxed")
-hang_hand(HERO, "R", F_LEAVE + 50, fwH, swing=0.06, out=0.10); hang_hand(HERO, "R", END, fwH, swing=0.05, out=0.10)
-hang_hand(HERO, "L", END, fwH, swing=0.04, out=0.10)
 
 # ================================================================== FLIGHT ATTENDANT (PAX4): from the forward galley to his right side, grips his forearm
-FA_START = Vector((0.20, 1.72, 0.0)); FA_STAND = Vector((-0.70, 1.62, 0.0))
+FA_START = Vector((0.20, 1.72, 0.0)); FA_STAND = Vector((-0.88, 1.18, 0.0))
 FA_Z = FA.H.root_head.z - 0.015
 def fa_pos(f):
     u = smooth(max(0.0, min(1.0, (f - F_FA0) / (F_GRAB - 12 - F_FA0)))); p = FA_START.lerp(FA_STAND, u); return Vector((p.x, p.y, 0.0))
-FA_YAW0, FA_YAW1 = 70.0, 25.0          # facing -X-ish (toward the aisle/door) then toward him
+FA_YAW0, FA_YAW1 = -70.0, -39.0         # walking toward the door (-X, aft a little), then turned to him
 vis_fa = FA.rig
 for f in (1, F_FA0 - 1):
     FA.root(f, Vector((0.20, 1.72, FA_Z)), yaw=FA_YAW0, flex=2)
@@ -521,17 +522,17 @@ def sleeve_at(f):
     SLV.location = c_; SLV.rotation_quaternion = q; SLV.keyframe_insert("location", frame=f); SLV.keyframe_insert("rotation_quaternion", frame=f)
 for f in keyrange(F_GRAB - 20, END, 2): sleeve_at(f)
 fs(F_GRAB)
-relFA = grip_rel(FA, "L", F_GRAB, SLV, (SLV.matrix_world.translation - FA.wh("upperarm01.L")).normalized())
-fs(F_GRAB - 14); FA.ikw("L", F_GRAB - 14, Matrix.Translation(Vector((0.10, 0.12, 0.05))) @ (SLV.matrix_world @ relFA)); apply_pose(FA.rig, "L", "shield", F_GRAB - 14)
-hold(FA, "L", SLV, relFA, F_GRAB, F_LEAVE + 20, step=2)
+relFA = grip_rel(FA, "R", F_GRAB, SLV, (SLV.matrix_world.translation - FA.wh("upperarm01.R")).normalized())
+fs(F_GRAB - 14); FA.ikw("R", F_GRAB - 14, Matrix.Translation(Vector((0.10, 0.12, 0.05))) @ (SLV.matrix_world @ relFA)); apply_pose(FA.rig, "R", "shield", F_GRAB - 14)
+hold(FA, "R", SLV, relFA, F_GRAB, F_LEAVE + 20, step=2)
 for f in keyrange(F_GRAB - 14, F_LEAVE + 20, 20):
-    fs(f); sh = FA.wh("upperarm01.L"); FA.pole("L", f, sh + Vector((-0.1, 0.35, -0.35)))
-apply_pose(FA.rig, "L", "wrap_grip", F_GRAB + 2, amount=0.85)
-fs(F_LEAVE + 40); hang_hand(FA, "L", F_LEAVE + 40, yaw_vec(FA_YAW1), swing=0.10, out=0.08); hang_hand(FA, "L", END, yaw_vec(FA_YAW1), swing=0.06, out=0.08)
-# her right hand: palm up "calm down" at chest height, then down
-chest_hand(FA, "R", F_GRAB + 10, yaw_vec(FA_YAW1), height=0.02, ahead=0.26, out=0.20, pose="shield")
-chest_hand(FA, "R", F_LEAVE, yaw_vec(FA_YAW1), height=0.04, ahead=0.28, out=0.22, pose="shield")
-hang_hand(FA, "R", F_LEAVE + 40, yaw_vec(FA_YAW1)); hang_hand(FA, "R", END, yaw_vec(FA_YAW1))
+    fs(f); sh = FA.wh("upperarm01.R"); fwf = yaw_vec(FA_YAW1); rtf = Vector((fwf.y, -fwf.x, 0)); FA.pole("R", f, sh + rtf * 0.40 - UP * 0.35)
+apply_pose(FA.rig, "R", "wrap_grip", F_GRAB + 2, amount=0.85)
+fs(F_LEAVE + 40); hang_hand(FA, "R", F_LEAVE + 40, yaw_vec(FA_YAW1), swing=0.10, out=0.08); hang_hand(FA, "R", END, yaw_vec(FA_YAW1), swing=0.06, out=0.08)
+# her left hand: palm out "calm down" at chest height, then down
+chest_hand(FA, "L", F_GRAB + 10, yaw_vec(FA_YAW1), height=0.02, ahead=0.26, out=0.20, pose="shield")
+chest_hand(FA, "L", F_LEAVE, yaw_vec(FA_YAW1), height=0.04, ahead=0.28, out=0.22, pose="shield")
+hang_hand(FA, "L", F_LEAVE + 40, yaw_vec(FA_YAW1)); hang_hand(FA, "L", END, yaw_vec(FA_YAW1))
 for f in keyrange(1, END, 12):
     tgt = HERO.eyes() if f > F_GRAB - 30 else Vector((-1.2, 1.1, 1.5))
     fs(f); e = FA.eyes(); d = tgt - e
@@ -560,18 +561,15 @@ for ch, seat, x in ((CAPT, PS_L, -0.56), (FO, PS_R, 0.56)):
 GRIP = {"L": O["YOKE_gripLL"], "R": O["YOKE_gripLR"]}
 relC = grip_rel(CAPT, "L", 1, GRIP["L"], Vector((1, 0.15, 0)).normalized())
 hold(CAPT, "L", GRIP["L"], relC, 1, END, step=4)
-THK = O["THR_knob0"]
-relT = grip_rel(CAPT, "R", 1, THK, Vector((0.05, 1.0, -0.30)).normalized())
-for f, a in ((1, -12), (S("B6", 3.0), -12), (S("B6", 3.6), 6), (END, 6)):
-    for t in (O["THR_piv0"], O["THR_piv1"]):
-        t.rotation_euler = (math.radians(a), 0, 0); t.keyframe_insert("rotation_euler", frame=f)
-hold(CAPT, "R", THK, relT, 1, END, step=4)
+relT = grip_rel(CAPT, "R", 1, GRIP["R"], Vector((-1, 0.15, 0)).normalized())
+# (throttles stay put: no hand on them)
+hold(CAPT, "R", GRIP["R"], relT, 1, END, step=4)
 for s in "LR":
     for f in (1, END):
         fs(f); sh = CAPT.wh("upperarm01." + s); sg = -1 if s == "L" else 1
         CAPT.pole(s, f, sh + Vector((sg * 0.40, 0.05, -0.45)))
 for f in (1, END):
-    apply_pose(CAPT.rig, "L", "wrap_grip", f, amount=0.85); apply_pose(CAPT.rig, "R", "wrap_grip", f, amount=0.75)
+    apply_pose(CAPT.rig, "L", "wrap_grip", f, amount=0.85); apply_pose(CAPT.rig, "R", "wrap_grip", f, amount=0.85)
 # the yokes bank left for the diversion
 for f, r in ((1, 0), (S("B6", 2.6), 0), (S("B6", 3.4), -14), (S("B7", 2.0), -10), (END, 0)):
     for t in "LR":
@@ -626,12 +624,21 @@ bpy.data.collections["COCKPIT"].objects.link(HSET)
 cn = HSET.constraints.new('CHILD_OF'); cn.target = CAPT.rig; cn.subtarget = "head"
 fs(1); cn.inverse_matrix = (CAPT.rig.matrix_world @ CAPT.rig.pose.bones["head"].matrix).inverted()
 
+def ik_err(ch, s_, frames):
+    out = []
+    for f in frames:
+        fs(f); out.append(round((ch.wh("wrist." + s_) - (ch.rig.matrix_world @ ch.rig.pose.bones["IK_hand." + s_].head)).length * 1000))
+    return out
+log("IK err mm HERO R lever", ik_err(HERO, "R", [1, 20, 40, F_REW1 + 30, S("B3", 3), S("B3", 7), F_GRAB]))
+log("IK err mm HERO L bar", ik_err(HERO, "L", list(range(F_BLOW + 14, F_SUCK, 40))))
+log("IK err mm FA R forearm", ik_err(FA, "R", list(range(F_GRAB, F_LEAVE + 20, 20))))
+log("IK err mm CAPT", ik_err(CAPT, "L", [1, 1900, END]), ik_err(CAPT, "R", [1, 1900, END]))
 # ================================================================== the pressure arrows (B3 cutaway): grow, pulse outward, shrink
 ARW = [o for o in O if o.name.startswith("ARW_")]
 for o in ARW:
     base = Vector(o["base"]); d = Vector(o["dir"]); kind = o["kind"]
     t_in = F_TOP - 40 + (0 if kind == "wall" else 50 if kind == "door" else 90) + int(random.uniform(0, 30))
-    t_out = F_DOWN + 40 + int(random.uniform(0, 20))
+    t_out = F_DOWN - 24 + int(random.uniform(0, 10))
     sc_ = 1.0 if kind != "door" else 1.0
     for f, s_ in ((1, 0.001), (t_in, 0.001), (t_in + 14, sc_), (t_out, sc_), (t_out + 14, 0.001)):
         o.scale = (s_, s_, s_); o.keyframe_insert("scale", frame=f)
@@ -641,15 +648,15 @@ for o in ARW:
     vis(o, 1, False); vis(o, t_in, True); vis(o, t_out + 15, False)
 
 # ================================================================== visibility of the sets: cutaway top, interior vs exterior
-CUT = list(bpy.data.collections["CUTAWAY_TOP"].objects) + [O["CAB_MoodL"], O["CAB_MoodR"]]
+CUT = list(bpy.data.collections["CUTAWAY_TOP"].objects) + [O[n] for n in ("CAB_MoodL", "CAB_MoodR", "DOOR_FrameTop", "DOOR_LampRed", "DOOR_LampGreen")]
 CAPS_ = [O["CUT_CapL"], O["CUT_CapR"]]
-F_CUT_HIDE = F_RISE0 + 14; F_CUT_SHOW = F_DOWN + 70
+F_CUT_HIDE = F_RISE0 + 14; F_CUT_SHOW = F_DOWN + 64
 for o in CUT:
     vis(o, 1, True); vis(o, F_CUT_HIDE, False); vis(o, F_CUT_SHOW, True)
 for o in CAPS_:
     vis(o, 1, False); vis(o, F_CUT_HIDE, True); vis(o, F_CUT_SHOW, False)
 INTERIOR = [o for c in ("CABIN", "COCKPIT", "CHARACTERS", "DOOR", "FX", "CUTAWAY_TOP") for o in bpy.data.collections[c].all_objects]
-F_EXT = F_OUT
+F_EXT = F_WS + 3
 for o in INTERIOR:
     if o.animation_data and o.animation_data.action and any(fc.data_path == "hide_render" for fc in iter_fcurves(o.animation_data.action)):
         vis(o, F_EXT, False)
@@ -657,8 +664,12 @@ for o in INTERIOR:
         vis(o, 1, True); vis(o, F_EXT, False)
 for o in list(bpy.data.collections["EXTERIOR"].all_objects):
     vis(o, 1, False); vis(o, F_EXT, True)
+# the stand-in engines/pylons under the cabin windows read as plain tubes and sat right under the forward door: removed
+for o in [O[n] for n in ("ENGINE_L", "ENGINE_R", "PYLON_L", "PYLON_R")] + [o for o in O if o.name.startswith("ENGINE_lip")]:
+    o.animation_data_clear(); o.hide_render = True; o.hide_viewport = True
 # the windscreen pane the camera flies through
 WSG = O["CK_WSGlass1"]; vis(WSG, 1, True); vis(WSG, F_WS - 6, False)
+O["CK_Door"].animation_data_clear(); O["CK_Door"].hide_render = True; O["CK_Door"].hide_viewport = True
 
 # ================================================================== the WORLD: cruise (the ground scrolls under the hole), then the descent and the landing
 W_ROT, W_POS = O["WORLD_ROT"], O["WORLD_POS"]
@@ -722,6 +733,8 @@ for f, im, rw in ((1, 1.0, 0.0), (F_REW0 - 2, 1.0, 0.0), (F_REW0 + 4, 0.6, 1.0),
     for s_ in IMF: s_.default_value = im; s_.keyframe_insert("default_value", frame=f)
     RWF.default_value = rw; RWF.keyframe_insert("default_value", frame=f)
 
+for f, ev_ in ((1, -0.45), (F_OUT, -0.45), (F_OUT + 30, -0.15), (F_LOW, 0.05), (END, 0.15)):
+    sc.view_settings.exposure = ev_; sc.view_settings.keyframe_insert("exposure", frame=f)
 # ================================================================== the ONE camera
 meshes(False)
 def face_of(ch, f): fs(f); return ch.eyes()
@@ -730,76 +743,80 @@ def K(f, loc, tgt, lens): CAMK.append((int(f), Vector(loc), Vector(tgt), lens))
 def mid(a, b, u=0.5): return a.lerp(b, u)
 HND = lambda f: (fs(f), HGRIP.matrix_world.translation.copy())[1]
 # --- B1 myth: frame 1 already on the yank (3/4 front: his face + the red lever), the blow-out, pull back through the storm
-eh = face_of(HERO, 1); K(1, Vector((-1.50, 1.78, 1.42)), mid(eh, HND(1), 0.45), 24)
-eh = face_of(HERO, REW_TO); CAM20 = (Vector((-1.49, 1.76, 1.44)), mid(eh, HND(REW_TO), 0.43), 24); K(REW_TO, *CAM20)
+CORNER = Vector((-1.52, 1.86, 1.42))          # forward door corner (galley side): looks aft across his face
+eh = face_of(HERO, 1); K(1, CORNER + Vector((0.02, 0.0, 0.0)), mid(eh, HND(1), 0.35), 23)
+eh = face_of(HERO, REW_TO); CAM20 = (CORNER + Vector((0.03, -0.02, 0.02)), mid(eh, HND(REW_TO), 0.33), 23); K(REW_TO, *CAM20)
 K(F_REW1, *CAM20)
-eh = face_of(HERO, 30); K(30, Vector((-1.47, 1.72, 1.46)), mid(eh, HND(30), 0.40), 23)
-K(F_BLOW + 4, Vector((-1.25, 1.95, 1.55)), Vector((-1.75, 0.95, 1.05)), 20)
-K(F_BLOW + 40, Vector((-0.20, 1.75, 1.62)), Vector((-1.55, 0.85, 1.05)), 18)
-eh = face_of(HERO, F_BLOW + 110); K(F_BLOW + 110, Vector((0.05, 0.95, 1.58)), mid(eh, HOLE, 0.5), 18)
-eh = face_of(HERO, E("B1") - 10); K(E("B1") - 10, Vector((-0.35, 1.85, 1.55)), mid(eh, HOLE, 0.35), 21)
-# --- B2: round to the row-6 passengers (their faces, the hole behind), the hero clinging, then he's sucked out
-e5 = face_of(C["PAX5"], S("B2", 1.6)); K(S("B2", 1.6), Vector((-0.15, 1.30, 1.50)), mid(e5, HOLE, 0.45), 19)
-e10 = face_of(C["PAX10"], S("B2", 3.0)); eh = face_of(HERO, S("B2", 3.0)); K(S("B2", 3.0), Vector((-0.55, 1.75, 1.62)), mid(eh, e10, 0.5), 20)
-eh = face_of(HERO, F_SUCK - 4); K(F_SUCK - 4, Vector((-0.70, 1.70, 1.55)), mid(eh, HOLE, 0.3), 22)
-K(F_SUCK + 14, Vector((-1.22, 1.30, 1.30)), Vector((-3.8, 0.4, 0.4)), 22)
-K(F_SUCK + 32, Vector((-1.40, 1.18, 1.22)), Vector((-8.0, -2.2, -1.6)), 24)
-K(F_REW0, Vector((-1.42, 1.16, 1.20)), Vector((-12.0, -7.0, -4.2)), 26)
+eh = face_of(HERO, 30); K(30, CORNER + Vector((0.05, -0.04, 0.04)), mid(eh, HND(30), 0.30), 22)
+K(F_BLOW + 4, Vector((-1.25, 1.92, 1.42)), Vector((-1.70, 0.80, 1.10)), 19)
+K(F_BLOW + 40, Vector((-0.35, 1.85, 1.42)), Vector((-1.55, 0.75, 1.10)), 17)
+eh = face_of(HERO, F_BLOW + 110); K(F_BLOW + 110, Vector((-0.15, 1.70, 1.40)), mid(eh, HOLE, 0.45), 18)
+eh = face_of(HERO, E("B1") - 10); K(E("B1") - 10, Vector((-0.50, 1.85, 1.44)), mid(eh, HOLE, 0.30), 20)
+# --- B2: round to the row-5/6 passengers (their faces, the hole behind), the hero clinging, then he's sucked out
+e5 = face_of(C["PAX5"], S("B2", 1.6)); K(S("B2", 1.6), Vector((-0.10, 1.35, 1.36)), mid(e5, HOLE, 0.40), 18)
+e10 = face_of(C["PAX10"], S("B2", 3.0)); eh = face_of(HERO, S("B2", 3.0)); K(S("B2", 3.0), Vector((-0.45, 1.80, 1.42)), mid(eh, e10, 0.40), 20)
+eh = face_of(HERO, F_SUCK - 4); K(F_SUCK - 4, Vector((-0.80, 1.72, 1.42)), mid(eh, HOLE, 0.3), 21)
+HR = lambda f: (fs(f), HERO.wh("spine03"))[1]
+K(F_SUCK + 14, Vector((-0.95, 1.30, 1.30)), HR(F_SUCK + 14), 18)
+K(F_SUCK + 32, Vector((-1.15, 1.25, 1.22)), HR(F_SUCK + 32), 20)
+K(F_REW0, Vector((-1.25, 1.20, 1.15)), HR(F_REW0), 24)
 # --- the rewind: the camera runs its own myth path backwards (filled below), lands on the frame-REW_TO framing
 # --- B3 reality: the strain close-up, the rise through the (hidden) ceiling to the top-down cutaway, the orbit, back down
-eh = face_of(HERO, F_REW1 + 10); K(F_REW1 + 10, Vector((-1.47, 1.72, 1.46)), mid(eh, HND(F_REW1 + 10), 0.40), 24)
-eh = face_of(HERO, F_RISE0 - 30); K(F_RISE0 - 30, Vector((-1.40, 1.66, 1.50)), mid(eh, HND(F_RISE0 - 30), 0.45), 26)
-K(F_RISE0 + 12, Vector((-1.05, 1.45, 1.42)), Vector((-1.62, 1.00, 0.70)), 22)       # tilted down (no ceiling in view) when it hides
-K(F_RISE0 + 50, Vector((-0.95, 1.30, 2.60)), Vector((-1.40, 1.05, 0.70)), 20)
-K(F_TOP, Vector((-0.85, 1.00, 4.90)), Vector((-1.15, 1.00, 0.75)), 21)
-K(F_TOP + 120, Vector((-0.60, 0.80, 5.10)), Vector((-1.20, 0.95, 0.75)), 20)
-K(F_ORB, Vector((0.10, -0.40, 3.60)), Vector((-1.45, 1.05, 0.95)), 21)
-K(F_ORB + 100, Vector((0.25, 0.20, 3.20)), Vector((-1.50, 1.07, 1.00)), 22)
-K(F_DOWN, Vector((-0.40, 1.60, 2.70)), Vector((-1.45, 1.00, 0.95)), 22)
-K(F_DOWN + 50, Vector((-0.80, 1.55, 2.02)), Vector((-1.55, 0.98, 0.90)), 22)
-K(F_DOWN + 70, Vector((-0.95, 1.55, 1.82)), Vector((-1.55, 0.98, 0.95)), 22)
-eh = face_of(HERO, E("B3") - 10); K(E("B3") - 10, Vector((-1.42, 1.70, 1.55)), eh + Vector((0, 0, -0.08)), 24)
-# --- B4: from the forward galley: his face in profile, the row-6 passengers turning to him, the red lamp flashing
-eh = face_of(HERO, S("B4", 1.2)); K(S("B4", 1.2), Vector((-0.55, 1.95, 1.55)), mid(eh, face_of(C["PAX10"], S("B4", 1.2)), 0.35), 22)
-eh = face_of(HERO, E("B4") - 10); K(E("B4") - 10, Vector((-0.35, 1.90, 1.52)), mid(eh, face_of(C["PAX5"], E("B4") - 10), 0.4), 21)
-# --- B5: the FA arrives and grips his forearm (two-shot from just aft of the door, above the row-6 window seat)
-ef = face_of(FA, F_GRAB - 20); eh = face_of(HERO, F_GRAB - 20); K(F_GRAB - 20, Vector((-1.38, 0.62, 1.62)), mid(eh, ef, 0.45), 22)
-ef = face_of(FA, F_GRAB + 40); eh = face_of(HERO, F_GRAB + 40); K(F_GRAB + 40, Vector((-1.34, 0.58, 1.60)), mid(eh, ef, 0.5), 23)
-ef = face_of(FA, F_LEAVE); eh = face_of(HERO, F_LEAVE); K(F_LEAVE, Vector((-0.95, 0.55, 1.62)), mid(eh, ef, 0.5), 22)
-# --- B5 end -> B6: up the aisle under the logo panel, through the open cockpit doorway
-K(E("B5") - 20, Vector((-0.05, 0.75, 1.60)), Vector((0.0, 1.95, 1.85)), 22)
-K(F_DOORWAY - 30, Vector((0.0, 1.30, 1.58)), Vector((0.0, 1.95, 1.78)), 22)
+eh = face_of(HERO, F_REW1 + 10); K(F_REW1 + 10, CORNER + Vector((0.02, 0.06, 0.0)), mid(eh, HND(F_REW1 + 10), 0.25), 21)
+eh = face_of(HERO, F_RISE0 - 30); K(F_RISE0 - 30, CORNER + Vector((0.06, -0.02, 0.02)), mid(eh, HND(F_RISE0 - 30), 0.30), 22)
+K(F_RISE0 + 12, Vector((-1.40, 1.75, 1.40)), Vector((-1.45, 1.05, 0.70)), 22)       # tilted down (no ceiling in view) when it hides
+K(F_RISE0 + 50, Vector((-1.25, 1.50, 2.60)), Vector((-1.40, 0.95, 0.70)), 20)
+K(F_TOP, Vector((-0.85, 1.00, 4.90)), Vector((-1.15, 0.95, 0.75)), 21)
+K(F_TOP + 120, Vector((-0.45, 0.60, 5.00)), Vector((-1.20, 0.90, 0.75)), 20)
+K(F_ORB, Vector((-2.05, 0.25, 6.40)), Vector((-1.25, 0.85, 1.30)), 26)            # outside, high above: over the wall top to his face
+K(F_ORB + 100, Vector((-2.00, 1.55, 6.20)), Vector((-1.25, 0.85, 1.40)), 28)
+K(F_DOWN, Vector((-1.60, 1.80, 3.20)), Vector((-1.40, 1.00, 1.10)), 22)
+K(F_DOWN + 40, Vector((-1.05, 1.80, 2.40)), Vector((-1.40, 1.15, 0.85)), 22)
+K(F_DOWN + 62, Vector((-1.25, 1.82, 1.52)), Vector((-1.45, 1.15, 0.80)), 22)       # looking steeply down when the ceiling returns
+eh = face_of(HERO, E("B3") - 10); K(E("B3") - 10, CORNER, eh + Vector((0, 0, -0.10)), 23)
+# --- B4 + B5: from the forward door corner: his face, the passengers turning, the FA arriving; he turns to her (frontal)
+eh = face_of(HERO, S("B4", 1.2)); K(S("B4", 1.2), CORNER + Vector((0.0, 0.0, 0.03)), mid(eh, face_of(C["PAX5"], S("B4", 1.2)), 0.22), 19)
+eh = face_of(HERO, E("B4") - 40); K(E("B4") - 40, CORNER + Vector((0.04, 0.02, 0.0)), mid(eh, face_of(C["PAX10"], E("B4") - 40), 0.25), 19)
+eh = face_of(HERO, F_GRAB - 20); K(F_GRAB - 20, CORNER + Vector((0.06, 0.03, 0.02)), mid(eh, Vector((-1.0, 1.1, 1.35)), 0.35), 19)
+ef = face_of(FA, F_GRAB + 30); eh = face_of(HERO, F_GRAB + 30); K(F_GRAB + 30, CORNER + Vector((0.10, 0.02, 0.04)), mid(eh, ef, 0.40), 19)
+ef = face_of(FA, F_LEAVE); eh = face_of(HERO, F_LEAVE); K(F_LEAVE, CORNER + Vector((0.14, 0.0, 0.06)), mid(eh, ef, 0.45), 20)
+# --- B5 end -> B6: up over the FA's head and round to the DA KRAS FILMS panel (held ~1.6 s), through the open cockpit doorway
+K(F_LEAVE + 16, Vector((-1.10, 1.55, 1.95)), Vector((0.40, 1.30, 1.55)), 20)
+K(F_LEAVE + 34, Vector((-0.50, 1.00, 1.85)), Vector((0.90, 1.94, 1.50)), 22)
+K(F_LEAVE + 52, Vector((0.02, 0.80, 1.60)), Vector((0.85, 1.95, 1.48)), 24)
+K(F_DOORWAY - 28, Vector((0.05, 1.18, 1.56)), Vector((0.60, 1.95, 1.50)), 22)
 K(F_DOORWAY, Vector((0.0, 2.05, 1.52)), Vector((-0.2, 3.6, 1.35)), 20)
-# --- B6 cockpit: the captain radios (face), throttles back, the FO turns to him; then out through the windscreen
+# --- B6 cockpit: the captain radios (face), both hands on the yoke rolling it left, the FO turns to him; then out through the windscreen
 ec = face_of(CAPT, F_CK); K(F_CK, Vector((0.14, 3.40, 1.56)), ec, 22)
-ec = face_of(CAPT, S("B6", 2.0)); K(S("B6", 2.0), Vector((0.06, 4.55, 1.46)), ec, 24)
-ec = face_of(CAPT, S("B6", 3.2)); efo = face_of(FO, S("B6", 3.2)); K(S("B6", 3.2), Vector((0.02, 4.62, 1.48)), mid(ec, efo, 0.35), 22)
-ec = face_of(CAPT, S("B6", 4.2)); K(S("B6", 4.2), Vector((-0.10, 4.55, 1.52)), mid(ec, Vector((-0.27, 6.0, 1.55)), 0.5), 22)
-K(F_WS - 14, Vector((-0.25, 4.80, 1.58)), Vector((-0.27, 7.0, 1.60)), 20)
-K(F_WS + 4, Vector((-0.27, 5.45, 1.62)), Vector((-0.27, 8.0, 1.60)), 20)
-K(F_OUT + 10, Vector((-0.30, 13.0, 2.6)), Vector((-0.30, 25.0, 2.0)), 22)
+ec = face_of(CAPT, S("B6", 2.0)); K(S("B6", 2.0), Vector((0.12, 4.60, 1.46)), ec + Vector((0.08, 0, -0.06)), 20)
+ec = face_of(CAPT, S("B6", 3.2)); efo = face_of(FO, S("B6", 3.2)); K(S("B6", 3.2), Vector((0.05, 4.65, 1.48)), mid(ec, efo, 0.35), 19)
+ec = face_of(CAPT, S("B6", 4.0)); K(S("B6", 4.0), Vector((-0.10, 4.55, 1.55)), mid(ec, Vector((-0.27, 6.0, 1.75)), 0.5), 22)
+K(F_WS - 14, Vector((-0.25, 4.80, 1.62)), Vector((-0.27, 7.0, 1.70)), 20)
+K(F_WS, Vector((-0.27, 5.12, 1.64)), Vector((-0.27, 7.5, 1.68)), 20)
+K(F_WS + 2, Vector((-0.27, 5.40, 1.65)), Vector((-0.27, 8.0, 1.66)), 20)
+K(F_OUT + 10, Vector((-1.6, 9.8, 3.1)), Vector((0.0, 4.5, 0.9)), 20)
 # outside: the camera swings round ahead and to the left of the nose and pulls back: the plane banking (frame: the plane)
 EXTK = []
 def KE(f, loc, tgt, lens): EXTK.append((int(f), Vector(loc), Vector(tgt), lens))
-KE(F_OUT + 10, Vector((-0.30, 13.0, 2.6)), Vector((-0.30, 25.0, 2.0)), 22)
+KE(F_OUT + 10, Vector((-1.6, 9.8, 3.1)), Vector((0.0, 4.5, 0.9)), 20)
 KE(F_OUT + 60, Vector((-14.0, 22.0, 4.0)), Vector((0.0, 2.0, 0.5)), 22)
 KE(E("B6"), Vector((-26.0, 8.0, 6.0)), Vector((0.0, -2.0, 0.0)), 24)
 KE(S("B7", 1.0), Vector((-9.0, 4.0, 1.6)), Vector((-1.9, 1.0, 1.0)), 26)              # the closed door, from outside
 KE(S("B7", 2.6), Vector((-8.0, -1.0, 1.2)), Vector((-1.9, 1.2, 0.9)), 26)
-KE(F_LOW, Vector((-22.0, 26.0, 3.0)), Vector((0.0, -4.0, 0.0)), 22)
-EXTG = []      # ground-anchored keys (relative to the touchdown point on the runway)
+KE(F_LOW, Vector((-16.0, 50.0, 3.0)), Vector((0.0, 0.0, 0.0)), 28)
+EXTG = []      # ground-anchored keys (relative to the touchdown point on the runway): ahead on the centre line, looking back
 def KG(f, loc, lens): EXTG.append((int(f), Vector(loc), lens))
-KG(F_TD - 90, Vector((-38.0, 70.0, 7.0)), 24)
-KG(F_TD - 20, Vector((-34.0, 40.0, 3.2)), 26)
-KG(F_TD + 30, Vector((-34.0, 30.0, 2.6)), 26)
-KG(END, Vector((-26.0, 70.0, 2.2)), 26)
+KG(F_TD - 90, Vector((-9.0, -40.0, 8.0)), 30)
+KG(F_TD - 30, Vector((-8.0, 20.0, 4.5)), 32)
+KG(F_TD + 20, Vector((-7.0, 70.0, 3.4)), 32)
+KG(END, Vector((-6.0, 150.0, 3.0)), 32)
 def plane_M(f):
     fs(f); return EXT_ROOT.matrix_world.copy()
 def ground_M(f):
     fs(f); return W_POS.matrix_world @ Matrix.Translation((0, TD_LOCAL, 0))
 gk = EXTG[0]
-pw = ground_M(gk[0]) @ gk[1]; tw = plane_M(gk[0]) @ Vector((0, -4.0, 1.0))
-KE(gk[0], plane_M(gk[0]).inverted() @ pw, Vector((0, -4.0, 1.0)), gk[2])
+pw = ground_M(gk[0]) @ gk[1]
+KE(gk[0], plane_M(gk[0]).inverted() @ pw, Vector((0, 0.0, 1.0)), gk[2])
 CAMK.sort(key=lambda k: k[0])
 cl = vpchip([(f, l) for f, l, t, n in CAMK]); ctg = vpchip([(f, t) for f, l, t, n in CAMK]); cln = pchip(sorted({f: (f, n) for f, l, t, n in CAMK}.values()))
 el = vpchip([(f, l) for f, l, t, n in EXTK]); etg = vpchip([(f, t) for f, l, t, n in EXTK]); eln = pchip(sorted({f: (f, n) for f, l, t, n in EXTK}.values()))
@@ -818,7 +835,7 @@ for f in range(1, END + 1):
     elif f <= F_TD - 90:
         M = plane_M(f); p, t, n = M @ el(f), M @ etg(f), eln(f)
     else:
-        Mg = ground_M(f); M = plane_M(f); p, n = Mg @ gl(f), gln(f); t = M @ Vector((0, -4.0, 1.0))
+        Mg = ground_M(f); M = plane_M(f); p, n = Mg @ gl(f), gln(f); t = M @ Vector((0, 0.0, 1.0))
     POS[f] = p; TGT[f] = t; LENS[f] = n
 CAM.constraints.clear() if hasattr(CAM.constraints, "clear") else None
 for c_ in list(CAM.constraints): CAM.constraints.remove(c_)

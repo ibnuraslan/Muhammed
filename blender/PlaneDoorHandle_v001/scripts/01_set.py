@@ -165,12 +165,12 @@ def door_skin(name, y0, y1, z0, z1, inset, mats, thick, c, nz=24, ny=12, x_off=0
 DOOR_ROOT = bpy.data.objects.new("DOOR_ROOT", None); C_DOOR.objects.link(DOOR_ROOT)
 DOOR_ROOT.location = (-prof_x(0.95), DYC, 0.95)       # pivot for the myth blow-out (the whole door leaves)
 DOOR = door_skin("DOOR_Panel", DY0 + 0.015, DY1 - 0.015, DZ0 + 0.015, DZ1 - 0.02, 0.0, [M_DOORP, M_DOORSEAL], -0.10, C_DOOR)
-# solidify with negative thickness + offset 1 grows the door OUTWARD (toward -x): the inner face sits on the wall line
-DOOR.modifiers["solid"].thickness = 0.10; DOOR.modifiers["solid"].offset = -1.0
+# the grid normals point outward (-x): offset +1 grows the 10 cm door OUTWARD, so its inner face is flush with the wall line
+DOOR.modifiers["solid"].thickness = 0.10; DOOR.modifiers["solid"].offset = 1.0
 for p in DOOR.data.polygons: p.use_smooth = True
 # outer stops: the outer skin of the door overlaps the frame by 4 cm all round (this is what the pressure pushes INTO)
 OUTER = door_skin("DOOR_OuterSkin", DY0 - 0.04, DY1 + 0.04, DZ0 - 0.02, DZ1 + 0.04, -0.10, [M_EXTDOOR], 0.02, C_DOOR)
-OUTER.modifiers["solid"].offset = -1.0
+OUTER.modifiers["solid"].offset = 1.0
 # frame trim inside the cabin (white, with dark seal), left/right/top
 def frame_bar(name, y, z0, z1, w=0.07, depth=0.13):
     V = []; Fc = []; nz = 16
@@ -207,7 +207,7 @@ grip = cyl("DOOR_HandleGrip", 0.020, 0.17, (0, 0, 0), M_HANDLE, rot=(0, math.rad
 grip.parent = HPIV; grip.location = (0.115, 0.0, -0.29); to_col(grip, C_DOOR)
 HPIV.rotation_euler = (0, 0, 0)
 # hazard-striped cover plate behind the handle (yellow) and the red lamp + green lamp above the door (no text)
-plate = box("DOOR_HandlePlate", (0.012, 0.34, 0.40), (HX + 0.002, DYC - 0.02, HZ - 0.12), M_HCOVER, bevel=0.01)
+plate = box("DOOR_HandlePlate", (0.012, 0.34, 0.40), (-prof_x(HZ) + 0.008, DYC - 0.02, HZ - 0.12), M_HCOVER, bevel=0.01)
 to_col(plate, C_DOOR); plate.parent = DOOR_ROOT; plate.matrix_parent_inverse = DOOR_ROOT.matrix_world.inverted()
 M_LAMP_RED = emit_mat("M_DoorLampRed", (1.0, 0.04, 0.02), 0.3)
 M_LAMP_GRN = emit_mat("M_DoorLampGreen", (0.1, 1.0, 0.25), 3.0)
@@ -342,9 +342,9 @@ def fog_mat(name, colr=(1, 1, 1), alpha=0.6):
     mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(cl.outputs[0], mx.inputs["Fac"]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
     nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     return m
-M_FOG = fog_mat("M_Fog", (0.95, 0.97, 1.0), 0.7)
+M_FOG = fog_mat("M_Fog", (0.95, 0.97, 1.0), 0.45)
 for i in range(10):
-    bpy.ops.mesh.primitive_plane_add(size=1.0, location=(-1.4 + 0.12 * (i % 3), DYC + random.uniform(-0.6, 0.6), random.uniform(0.6, 1.7)))
+    bpy.ops.mesh.primitive_plane_add(size=1.0, location=(-1.66 + 0.05 * (i % 3), DYC + (DY1 - DY0) * 0.55 * (1 if i % 2 else -1), 0.2 + 0.17 * i))
     f_ = bpy.context.active_object; f_.name = "FOG_%02d" % i; f_.data.materials.append(M_FOG); to_col(f_, C_FX)
     f_.rotation_euler = (math.radians(90), 0, random.uniform(0, 6.28)); f_.scale = (0.01, 0.01, 0.01)
     f_.visible_shadow = False
@@ -362,16 +362,13 @@ def arrow_mat(name, colr, strength):
     p.inputs["Base Color"].default_value = (*colr, 1); p.inputs["Emission Color"].default_value = (*colr, 1)
     p.inputs["Emission Strength"].default_value = strength; p.inputs["Roughness"].default_value = 0.3
     return m
-M_ARROW = arrow_mat("M_ArrowHot", (1.0, 0.33, 0.02), 6.0)
-M_ARROW_DOOR = arrow_mat("M_ArrowDoor", (1.0, 0.12, 0.02), 9.0)
-M_ARROW_OUT = arrow_mat("M_ArrowThin", (0.15, 0.65, 1.0), 4.0)
+M_ARROW = arrow_mat("M_ArrowHot", (1.0, 0.30, 0.0), 1.6)
+M_ARROW_DOOR = arrow_mat("M_ArrowDoor", (1.0, 0.06, 0.0), 2.2)
+M_ARROW_OUT = arrow_mat("M_ArrowThin", (0.0, 0.55, 1.0), 1.6)
 ME_A = arrow_mesh("ARROW_me"); ME_AB = arrow_mesh("ARROW_big", L=0.42, r=0.04, head=0.13, hr=0.09); ME_AS = arrow_mesh("ARROW_small", L=0.18, r=0.012, head=0.06, hr=0.03)
 ARROWS = []
 def add_arrow(me, m_, p, d, tag):
     o = bpy.data.objects.new("ARW_%s_%03d" % (tag, len(ARROWS)), me); C_FX.objects.link(o)
-    o.data.materials.clear() if o.data.users == 1 and False else None
-    o.active_material = None
-    o.material_slots and None
     if not me.materials: me.materials.append(m_)
     o.location = p; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(d))
     o["base"] = list(p); o["dir"] = list(Vector(d).normalized()); o["kind"] = tag
@@ -380,20 +377,26 @@ ME_A.materials.append(M_ARROW); ME_AB.materials.append(M_ARROW_DOOR); ME_AS.mate
 for yy in [-1.6 + 0.45 * i for i in range(9)]:            # both walls, three heights
     for zz in (0.55, 1.05, 1.55):
         for sx_ in (-1, 1):
-            if sx_ < 0 and DY0 - 0.1 < yy < DY1 + 0.1: continue
+            if sx_ < 0 and 0.25 < yy < 1.75: continue
             x_ = sx_ * (prof_x(zz) - 0.42)
             add_arrow(ME_A, M_ARROW, (x_, yy, zz), (sx_, 0, 0), "wall")
-for yy in (DY0 + 0.18, DYC, DY1 - 0.18):                   # the door: big red-hot arrows
-    for zz in (0.40, 0.85, 1.30, 1.70):
-        add_arrow(ME_AB, M_ARROW_DOOR, (-(prof_x(zz) - 0.55), yy, zz), (-1, 0, 0), "door")
+for (yy, zz) in ((DY1 - 0.12, 0.40), (DY1 - 0.12, 0.85), (DY1 - 0.12, 1.30), (DY1 - 0.14, 1.70), (DYC + 0.10, 1.74),
+                 (DY0 + 0.20, 1.76), (DYC + 0.10, 0.32), (DY0 + 0.20, 0.30)):    # the door: big red-hot arrows round its edges
+    add_arrow(ME_AB, M_ARROW_DOOR, (-(prof_x(zz) - 0.46), yy, zz), (-1, 0, 0), "door")
 for yy in [DY0 - 0.3 + 0.35 * i for i in range(5)]:         # outside: thin blue arrows pushing IN (weak)
     for zz in (0.5, 1.1, 1.6):
         add_arrow(ME_AS, M_ARROW_OUT, (-(prof_x(zz) + 0.40), yy, zz), (1, 0, 0), "out")
 for o in ARROWS: o.scale = (0.001, 0.001, 0.001)
 print("ARROWS", len(ARROWS))
 
+# no overhead bin over the door: the left bin and its mood strip end 15 cm aft of the opening
+for nm in ("CAB_BinsL", "CAB_MoodL"):
+    o = O[nm]; o.data = o.data.copy(); me = o.data
+    for v in me.vertices:
+        w = o.matrix_world @ v.co
+        if w.y > DY0 - 0.15: v.co = o.matrix_world.inverted() @ Vector((w.x, DY0 - 0.15, w.z))
 # ================================================================== 8. the cutaway split: everything above z=1.90 can be hidden; coral cap on the cut
-ZCUT = 1.90
+ZCUT = 1.55
 M_CUTCAP = mat("M_CutCap", (1.0, 0.30, 0.22), rough=0.4, coat=0.3)
 def split_above(o, z):
     up = o.copy(); up.data = o.data.copy(); up.name = o.name + "_UP"; C_CUT.objects.link(up)
@@ -404,6 +407,15 @@ def split_above(o, z):
         bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(me); bm.free()
     return up
 for nm in ("CAB_SideL", "CAB_SideR"): split_above(O[nm], ZCUT)
+for nm in ("DOOR_FrameAft", "DOOR_FrameFwd"): split_above(O[nm], ZCUT)
+for nm in ("DOOR_Panel", "DOOR_OuterSkin"):          # parented to DOOR_ROOT: cut in its local frame
+    o = O[nm]; zl = (o.matrix_world.inverted() @ Vector((0, 0, ZCUT))).z
+    up = o.copy(); up.data = o.data.copy(); up.name = nm + "_UP"; C_CUT.objects.link(up)
+    for oo, keep_up in ((o, False), (up, True)):
+        bm = bmesh.new(); bm.from_mesh(oo.data)
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, 0, zl)), plane_no=Vector((0, 0, 1)), dist=1e-5)
+        kill = [f for f in bm.faces if (f.calc_center_median().z > zl) != keep_up]
+        bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(oo.data); bm.free()
 for nm in ("CAB_Ceil", "CAB_BinsL", "CAB_BinsR", "CAB_MoodCL", "CAB_MoodCR"):
     if nm in O: to_col(O[nm], C_CUT)
 for o in [o for o in bpy.data.objects if o.name.startswith("CAB_Bulkhead")]: o.data = o.data.copy()
@@ -413,6 +425,8 @@ for sx_ in (-1, 1):
     cap = box("CUT_Cap" + ("L" if sx_ < 0 else "R"), (0.085, 7.4, 0.012), (x_ + sx_ * 0.03, -1.7, ZCUT + 0.004), M_CUTCAP, bevel=0.0)
     to_col(cap, C_DOOR)
 
+for nm in ("WING_L", "WING_R"):
+    if nm in O: O[nm].location.y -= 6.0
 # ================================================================== 9. dusk sky + low warm sun
 wd = sc.world; nt = wd.node_tree
 cr = [n for n in nt.nodes if n.type == 'VALTORGB'][0].color_ramp
@@ -559,9 +573,9 @@ keep_names = {"Partwipers1Mtl": None, "Blades1Mtl": mat("M_ExtBlades", (0.25, 0.
               "LeftTail1Mtl": mat("M_ExtTail", (0.02, 0.10, 0.55), rough=0.25, coat=0.5), "RightTail1Mtl": None,
               "Winglets1Mtl": mat("M_ExtWinglet", (1.0, 0.32, 0.0), rough=0.25, coat=0.5),
               "WingbodyLights1Mtl": mat("M_ExtCockpitGlass", (0.01, 0.015, 0.03), rough=0.05, coat=1.0),
-              "Strobe1Mtl": emit_mat("M_NavRed", (1.0, 0.03, 0.02), 30.0), "Strobe3Mtl": emit_mat("M_NavGreen", (0.1, 1.0, 0.2), 30.0),
-              "Strobe5Mtl": emit_mat("M_Strobe", (1, 1, 1), 40.0), "Strobe8Mtl": emit_mat("M_Strobe2", (1, 1, 1), 40.0),
-              "Light1Mtl": emit_mat("M_Landing", (1, 0.95, 0.85), 60.0)}
+              "Strobe1Mtl": emit_mat("M_NavRed", (1.0, 0.03, 0.02), 4.0), "Strobe3Mtl": emit_mat("M_NavGreen", (0.1, 1.0, 0.2), 3.0),
+              "Strobe5Mtl": emit_mat("M_Strobe", (1, 1, 1), 5.0), "Strobe8Mtl": emit_mat("M_Strobe2", (1, 1, 1), 5.0),
+              "Light1Mtl": emit_mat("M_Landing", (1, 0.95, 0.85), 12.0)}
 keep_names["RightTail1Mtl"] = keep_names["LeftTail1Mtl"]
 for i, ms in enumerate(EXT.material_slots):
     nm = ms.material.name.split(".")[0] if ms.material else ""
@@ -581,10 +595,10 @@ ng.interface.new_socket("Image", in_out='OUTPUT', socket_type='NodeSocketColor')
 gi = ng.nodes.new("CompositorNodeRLayers"); go = ng.nodes.new("NodeGroupOutput")
 cb = ng.nodes.new("CompositorNodeColorBalance"); cb.name = "IMAG_CB"
 cb.inputs["Factor"].default_value = 0.0
-for nm_, val in (("Lift", (1.06, 0.96, 1.04, 1)), ("Gamma", (1.06, 0.97, 0.98, 1)), ("Gain", (1.18, 1.00, 0.92, 1))):
+for nm_, val in (("Lift", (1.03, 0.98, 1.03, 1)), ("Gamma", (1.03, 0.98, 0.99, 1)), ("Gain", (1.06, 0.97, 0.90, 1))):
     for s_ in cb.inputs:
         if s_.name == nm_ and s_.type == 'RGBA': s_.default_value = val
-hs = ng.nodes.new("CompositorNodeHueSat"); hs.name = "IMAG_HS"; hs.inputs["Saturation"].default_value = 1.35; hs.inputs["Value"].default_value = 1.03
+hs = ng.nodes.new("CompositorNodeHueSat"); hs.name = "IMAG_HS"; hs.inputs["Saturation"].default_value = 1.25; hs.inputs["Value"].default_value = 0.98
 hs.inputs["Factor"].default_value = 0.0
 rw = ng.nodes.new("CompositorNodeHueSat"); rw.name = "REW_HS"; rw.inputs["Hue"].default_value = 0.56; rw.inputs["Saturation"].default_value = 0.35
 rw.inputs["Value"].default_value = 1.12; rw.inputs["Factor"].default_value = 0.0
@@ -616,5 +630,26 @@ print("EXT door seam points", len(seam_pts))
 
 bpy.ops.outliner.orphans_purge(do_recursive=True) if False else None
 sc.render.filepath = "//render/PlaneDoorHandle_v001_####.png"
+if "CAB_LogoPanel" in O:      # moved off the doorway header (the ceiling edge cut its top) onto the bulkhead right of the doorway
+    LPn = O["CAB_LogoPanel"]; LPn.rotation_euler = (math.radians(90), 0, 0); LPn.location = (1.05, 1.944, 1.50); LPn.scale = (0.72, 0.72 * 414 / 967, 1)
+# clouds: drop every cloud cluster inside a 5 km corridor along the flight path (close up they read as plain spheres)
+CL = O.get("CLOUDS")
+if CL:
+    import bmesh as _bm
+    bmc = _bm.new(); bmc.from_mesh(CL.data); seen = set(); kill = []; ncomp = 0
+    for v in bmc.verts:
+        if v in seen: continue
+        st = [v]; comp = []; seen.add(v)
+        while st:
+            x_ = st.pop(); comp.append(x_)
+            for e_ in x_.link_edges:
+                y_ = e_.other_vert(x_)
+                if y_ not in seen: seen.add(y_); st.append(y_)
+        ncomp += 1
+        c_ = CL.matrix_world @ (sum((q.co for q in comp), Vector()) / len(comp))
+        if abs(c_.x) < 2500: kill += comp
+    _bm.ops.delete(bmc, geom=kill, context='VERTS'); bmc.to_mesh(CL.data); bmc.free()
+    print("CLOUDS clusters", ncomp, "verts removed", len(kill))
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print("SET_DONE", OUT)
+
