@@ -258,7 +258,7 @@ FRONT = [(1, -30.0), (fb0, -5.0), (fdoor, -0.3), (fdoor + 85, 7.3)]
 for f, yw in FRONT: wkey(W_B, f, Front=yw - YB)
 wkey(W_B, 1, Level=0.0); wkey(W_B, fb0 - 1, Level=0.0); wkey(W_B, fb0, Level=0.62); wkey(W_B, fdoor + 90, Level=0.60)
 wkey(W_B, BF["b6"] - 60, Level=0.85); wkey(W_B, BF["b6"] - 12, Level=1.25); wkey(W_B, BF["b6"] + 2, Level=1.75)
-wkey(W_B, fb0, Lip=0.85); wkey(W_B, fdoor + 85, Lip=0.75); wkey(W_B, fdoor + 110, Lip=0.0)
+wkey(W_B, fb0, Lip=0.45); wkey(W_B, fdoor + 85, Lip=0.4); wkey(W_B, fdoor + 110, Lip=0.0)
 for f in range(1, F_END + 1, 60): wkey(W_B, f, Time=f / 60.0)
 set_interp(W_B, 'LINEAR')
 def front_y(f):
@@ -273,8 +273,8 @@ M_SPB = bpy.data.materials.new("M_SurgeSpray"); M_SPB.use_nodes = True
 _p = M_SPB.node_tree.nodes["Principled BSDF"]; _p.inputs["Base Color"].default_value = (0.80, 0.70, 0.55, 1); _p.inputs["Roughness"].default_value = 0.2
 _p.inputs["Transmission Weight"].default_value = 0.3
 SPRAYB = []
-for i in range(70):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=random.uniform(0.02, 0.05), location=(BX, -20, -3))
+for i in range(45):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=random.uniform(0.012, 0.03), location=(BX, -20, -3))
     d = bpy.context.active_object; d.name = "FX_SurgeDrop%d" % i; d.data.materials.append(M_SPB); bpy.ops.object.shade_smooth()
     d.scale = (1.0, 1.0, random.uniform(1.2, 2.0)); O["B_Surge"].users_collection[0].objects.link(d); bpy.context.collection.objects.unlink(d)
     d.cycles.use_motion_blur = False; SPRAYB.append(d)
@@ -317,6 +317,12 @@ for c in [o for o in O if o.name.startswith("B_Chair")]:
         c.location = p0 + Vector((random.uniform(-0.2, 0.2) * u, dist * u, (0.5 + 0.35 * math.sin(u * 3)) * u))
         rr = [r0.x, r0.y, r0.z + math.radians(40 * sg * u)]; rr[ax] += math.radians(sg * 95 * u)
         c.rotation_euler = rr; c.keyframe_insert("location", frame=fh + df); c.keyframe_insert("rotation_euler", frame=fh + df)
+    pe = c.location.copy(); re_ = c.rotation_euler.copy(); ph2 = random.uniform(0, 6)
+    for f in range(fh + 100, BF["b6"] + 1, 12):
+        k = (f - fh - 90) / 60.0
+        c.location = pe + Vector((0.25 * math.sin(k * 0.9 + ph2), min(0.12 * k, max(0.0, 6.0 - pe.y)), 0.05 * math.sin(k * 3 + ph2)))
+        c.rotation_euler = (re_.x + 0.08 * math.sin(k * 2 + ph2), re_.y, re_.z + 0.15 * k * sg)
+        c.keyframe_insert("location", frame=f); c.keyframe_insert("rotation_euler", frame=f)
 # logs + branches ride the front from the street into the room
 for i, lg in enumerate([o for o in O if o.name.startswith("B_Log")] + [o for o in O if o.name.startswith("B_Branch")]):
     off = 0.8 + i * 0.55; xo = BX - 3.0 + (i * 1.37) % 6.0; ph = random.uniform(0, 6)
@@ -444,6 +450,42 @@ for s in "LR":
     apply_pose(OWR, s, "relaxed", BF["b10"]); apply_pose(OWR, s, "open_alarm", EF)
 for s in "LR":
     pb = OWR.pose.bones["Pole_elbow." + s]
+
+# ------------------------------------------------------------------ idle arms in FK (the IK solve twisted the upper arm and ballooned the sleeve)
+def _axis_for(bone, probe, want, ang):
+    pb = OWR.pose.bones[bone]; pb.rotation_mode = 'QUATERNION'; q0 = pb.rotation_quaternion.copy(); best = None
+    for ax in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
+        for d in (1, -1):
+            pb.rotation_quaternion = Quaternion(ax, math.radians(ang * d)); upd()
+            v = (OWR.matrix_world @ OWR.pose.bones[probe].head).dot(Vector(want))
+            if best is None or v > best[0]: best = (v, ax, d)
+    pb.rotation_quaternion = q0; upd()
+    return best[1], best[2]
+FKAX = {}
+for s_ in "LR":
+    FKAX["sh" + s_] = _axis_for("shoulder01." + s_, "wrist." + s_, (0, 0, -1), 8)
+    FKAX["ua" + s_] = _axis_for("upperarm01." + s_, "wrist." + s_, (0, 0, -1), 38)
+    FKAX["fl" + s_] = _axis_for("lowerarm01." + s_, "wrist." + s_, (0, -1, 0), 20)
+def fk_hang(s_, f, swing=0.0, bend=16.0):
+    for key, bone, ang in (("sh", "shoulder01.", 7.0), ("ua", "upperarm01.", 39.0), ("fl", "lowerarm01.", bend)):
+        ax, d = FKAX[key + s_]; pb = OWR.pose.bones[bone + s_]; pb.rotation_mode = 'QUATERNION'
+        q = Quaternion(ax, math.radians(ang * d))
+        if key == "ua" and swing:
+            q = q @ Quaternion(FKAX["fl" + s_][0], math.radians(swing * FKAX["fl" + s_][1]))
+        pb.rotation_quaternion = q; pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
+def ik_amount(s_, f, v):
+    for c_ in (OWR.pose.bones["lowerarm02." + s_].constraints[0], [c for c in OWR.pose.bones["wrist." + s_].constraints if c.type == 'COPY_ROTATION'][0]):
+        c_.influence = v; c_.keyframe_insert("influence", frame=f)
+def fk_span(s_, f0, f1):
+    for f in list(range(f0, f1, 40)) + [f1]:
+        fk_hang(s_, f, swing=2.0 * math.sin(f / 53.0 + (0 if s_ == "L" else 1.7)), bend=14 + 4 * math.sin(f / 71.0))
+ik_amount("L", 1, 0.0); fk_span("L", 1, GF - 5)
+ik_amount("L", GF - 30, 0.0); ik_amount("L", GF - 8, 1.0); ik_amount("L", GF + 122, 1.0); ik_amount("L", GF + 146, 0.0)
+fk_span("L", GF + 120, BF["b10"] + 5)
+ik_amount("R", 1, 1.0); ik_amount("R", RELEASE + 6, 1.0); ik_amount("R", RELEASE + 30, 0.0)
+fk_span("R", RELEASE + 4, BF["b10"] + 5)
+for s_ in "LR":
+    ik_amount(s_, BF["b10"] + 2, 0.0); ik_amount(s_, EF - 2, 1.0)
 quat_continuity(OWR)
 
 # ------------------------------------------------------------------ the ONE camera

@@ -42,7 +42,7 @@ def to_col(o, c):
 # ================================================================== owner (ONE model)
 OW, OB_ = human("Owner", 1.0, 0.55, {"asian": 0.05, "caucasian": 0.80, "african": 0.15}, "short02/short02.mhclo",
                 "middleage_caucasian_male/middleage_caucasian_male.mhmat", "eyebrow002/eyebrow002.mhclo", height=0.55, weight=0.55,
-                muscle=0.45, clothes=["%s/%s.mhclo" % ((os.environ.get("SUIT", "male_casualsuit01"),) * 2), "shoes03/shoes03.mhclo"])
+                muscle=0.45, clothes=["%s/%s.mhclo" % ((os.environ.get("SUIT", "male_casualsuit03"),) * 2), "shoes03/shoes03.mhclo"])
 bake_keys(OB_); eye_fix(OW)
 def flatten_chest(rig, body, keep=0.0):
     me = body.data
@@ -75,13 +75,13 @@ for c in OW.children:
         for m in c.data.materials: tint(m, (1.0, 0.86, 0.74))
     if "suit" in nl:
         c.name = "Owner.clothes"
-        for m in c.data.materials: tint(m, (1.25, 0.55, 0.45))       # warm brick-red shirt over dark trousers
+        pass                                                            # striped red/black long-sleeve shirt, jeans (untinted)
     if "suit" in nl or "shoes" in nl or "clothes" in nl:
         so = c.modifiers.new("solid", 'SOLIDIFY'); so.thickness = 0.003; so.offset = 1.0; so.use_rim = True
         i = c.modifiers.find("solid")
         while i > c.modifiers.find("Armature") + 1:
             c.modifiers.move(i, i - 1); i -= 1
-        if "shoes" not in nl and os.environ.get("CSMOOTH", "1") == "1":   # evens out the A-pose sleeve/shoulder bulge when the arms hang
+        if "shoes" not in nl and os.environ.get("CSMOOTH", "0") == "1":   # evens out the A-pose sleeve/shoulder bulge when the arms hang
             cs = c.modifiers.new("posefix", 'CORRECTIVE_SMOOTH'); cs.factor = 1.0; cs.iterations = 20; cs.rest_source = 'ORCO'; cs.smooth_type = 'LENGTH_WEIGHTED'
             i = c.modifiers.find("posefix")
             while i > c.modifiers.find("Armature") + 1:
@@ -192,10 +192,11 @@ M_CAP = mat("M_SectionCap", (0.95, 0.88, 0.70), rough=0.6)
 M_BULB = emis("M_Bulb", (1.0, 0.75, 0.40), 0.0)                      # keyed: on / off / back on
 M_WATER_A = water_mat("M_WaterClear", (0.40, 0.84, 0.95), clear=True, rough=0.04)
 M_MUD = water_mat("M_FloodBrown", (0.36, 0.17, 0.06), rough=0.18, foam_col=(0.80, 0.66, 0.48))
-M_MUD_B = water_mat("M_SurgeBrown", (0.20, 0.085, 0.025), rough=0.06, foam_col=(0.86, 0.78, 0.64), spec=0.5)
+M_MUD_B = water_mat("M_SurgeBrown", (0.20, 0.085, 0.025), rough=0.06, foam_col=(0.62, 0.48, 0.32), spec=0.5)
 M_SECW = mat("M_SectionWaterBlue", (0.05, 0.45, 0.95), rough=0.1)   # section faces of the clean water (diagram)
 M_SECW.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.0
-M_SECM = mat("M_SectionWaterBrown", (0.36, 0.17, 0.06), rough=0.2)
+for _m, _a in ((M_SECW, 0.42), (M_SECM := mat("M_SectionWaterBrown", (0.36, 0.17, 0.06), rough=0.2), 0.7)):
+    _m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = _a
 M_ARR_B = emis("M_ArrowBlue", (0.05, 0.45, 1.0), 2.2)
 M_ARR_O = emis("M_ArrowOrange", (1.0, 0.30, 0.03), 2.2)
 M_HOSE = mat("M_Hose", (0.95, 0.75, 0.02), rough=0.35)                # bright yellow hose
@@ -614,12 +615,12 @@ for k in range(3):
     jsp = jcu.splines.new('BEZIER'); jsp.bezier_points.add(2)
     JET = bpy.data.objects.new("FX_Jet%d" % k, jcu); C_PROP.objects.link(JET); jcu.materials.append(M_JET)
 M_FOAM = mat("M_Foam", (0.95, 0.98, 1.0), rough=0.3, emit=((0.8, 0.9, 1.0), 0.15))
-M_FOAM.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.45
-bpy.ops.mesh.primitive_circle_add(vertices=48, radius=0.28, fill_type='TRIFAN', location=(0, 0, -5))
+M_FOAM.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.7
+bpy.ops.mesh.primitive_circle_add(vertices=48, radius=0.17, fill_type='TRIFAN', location=(0, 0, -5))
 FOAM = bpy.context.active_object; FOAM.name = "FX_Foam"; FOAM.data.materials.append(M_FOAM)
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.subdivide(number_cuts=6); bpy.ops.object.mode_set(mode='OBJECT')
 for v in FOAM.data.vertices:
-    r_ = v.co.length; v.co.z = 0.06 * max(0, 1 - r_ / 0.28) * (0.6 + 0.4 * math.sin(v.co.x * 60) * math.cos(v.co.y * 57))
+    r_ = v.co.length; v.co.z = 0.06 * max(0, 1 - r_ / 0.17) * (0.6 + 0.4 * math.sin(v.co.x * 60) * math.cos(v.co.y * 57))
 tx_ = bpy.data.textures.new("FoamEdge", 'CLOUDS'); tx_.noise_scale = 0.08
 dm_ = FOAM.modifiers.new("ragged", 'DISPLACE'); dm_.texture = tx_; dm_.strength = 0.06; dm_.direction = 'Z'
 bpy.ops.object.shade_smooth(); to_col(FOAM, C_PROP)
