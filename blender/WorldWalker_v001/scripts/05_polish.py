@@ -122,7 +122,7 @@ far_objs = [o for o in far_objs if o not in CASP]
 prev_c = None
 prev_s = None
 for f in range(S0, S_END):
-    fs_ = (F_rad(f) - R) > 14.0
+    fs_ = (F_rad(f) - R) > 26.0
     if fs_ != prev_s:
         for o in SWIMSET: vis(o, f, not fs_)
         prev_s = fs_

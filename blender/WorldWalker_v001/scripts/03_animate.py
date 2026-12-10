@@ -160,30 +160,31 @@ key_basis(MACH, 0, R_MACH)
 F1 = {}
 # --- B1 Chile
 F1["stomp"] = 14
-WA_CH = [(1, (0.0, -0.32)), (14, (0.0, -0.05)), (60, (0.0, 0.55)), (330, (0.0, 6.3))]
+WA_CH = [(1, (0.0, -0.32)), (14, (0.0, -0.05)), (60, (0.0, 0.55)), (280, (0.0, 5.24))]   # r3: ends before the jungle keys start
 # --- B2 Jungle
-J0 = Fb(2, -0.55); J1 = B[3][0] - 10
+J0 = Fb(2, -1.3); J1 = B[3][0] - 10   # r3: on him sooner after the globe
 CHOP1 = Fb(2, 0.55); CHOP2 = Fb(2, 1.75)
 # --- B3/B4 Bering
 BER0 = B[3][0] + 40
 TAKEOFF = Fb(3, 2.25); LAND = TAKEOFF + 26
 GRAB = Fb(4, 2.15)
 BOOM_DOWN = (Fb(4, 1.25), Fb(4, 1.65))
-LEAD0, LEAD1 = Fb(5, 0.25), Fb(5, 2.6)
-HG_FALL = (Fb(5, 1.5), Fb(5, 1.95))
+LEAD0, LEAD1 = Fb(5, 0.25), Fb(5, 3.47)
+HG_FALL = (Fb(5, 2.97), Fb(5, 3.3))   # r3: rises as the camera leaves the guards
 # --- B6 return
-C_IN0 = Fb(6, 0.0); C_STEP = Fb(6, 2.6); C_OFF = Fb(6, 3.2)
+C_IN1 = Fb(6, 0.0); C_IN0 = Fb(5, 3.97); C_STEP = Fb(6, 2.6); C_OFF = Fb(6, 3.2)
 # --- B7 swim
 S0 = B[7][0] + 50
 # --- B9 Europe
 E0 = Fb(9, -1.1); E_STEP = Fb(9, 1.9)
+E_LAND = B[8][0] + 205   # r3: lands in Europe early, walks the line up to E0
 log("schedule", "J", J0, J1, "chops", CHOP1, CHOP2, "takeoff", TAKEOFF, LAND, "grab", GRAB, "lead", LEAD0, LEAD1, "C", C_IN0, C_STEP, C_OFF, "S0", S0, "E", E0, E_STEP)
 
 # ================================================================== WalkA: Chile (1..330) and the jungle (J0..J1)
 GZ_OFF["v"] = 0.0
 # frame 1 is already in motion: the right boot is coming down onto the line start (heel strike at f14)
 HA, CA = HUM["WalkA"], CTRL["WalkA"]
-path_ch, yaw_ch = walk_seg("WalkA", WA_CH[1:], 14, 330, stride=0.74, amp=0.11)
+path_ch, yaw_ch = walk_seg("WalkA", WA_CH[1:], 14, 280, stride=0.74, amp=0.11)
 # the stomp: frames 1..14, he stands on the left foot, the right boot descends hard onto the line start
 for f in (1, 4, 8, 11, 14):
     u = (f - 1) / 13.0
@@ -191,14 +192,14 @@ for f in (1, 4, 8, 11, 14):
     HA.key_foot("L", f, Vector((-0.10, -0.42)), 180, 0.0, 0.0)
     HA.key_foot("R", f, Vector((0.10, -0.05 - 0.12 * (1 - u))), 180, 0.22 * (1 - u) ** 1.6, -12 * (1 - u))
     hang_hand(CA, "L", f, swing=0.10, bend=0.25); hang_hand(CA, "R", f, swing=-0.10, bend=0.25)
-window("WalkA", 1, 255)
+window("WalkA", 1, 250)
 rig_vis("WalkA", J0 - 25, True); rig_vis("WalkA", J1, False)
 for o in RUCK["WalkA"]:
-    if o: vis(o, 0, True); vis(o, 255, False); vis(o, J0 - 25, True); vis(o, J1, False)
+    if o: vis(o, 0, True); vis(o, 250, False); vis(o, J0 - 25, True); vis(o, J1, False)
 for n in ("WalkB", "WalkC"):
     vis(RUCK[n][0], 0, False)
 # jungle walk: y -3.6 -> 3.8, pausing for the two chops
-JP = [(J0, (0.0, -3.6)), (CHOP1 - 24, (0.0, -2.15)), (CHOP1 + 14, (0.0, -1.95)), (CHOP2 - 24, (0.0, 0.45)), (CHOP2 + 14, (0.0, 0.65)), (J1, (0.0, 1.5))]
+JP = [(J0, (0.0, -4.2)), (CHOP1 - 24, (0.0, -2.15)), (CHOP1 + 14, (0.0, -1.95)), (CHOP2 - 24, (0.0, 0.45)), (CHOP2 + 14, (0.0, 0.65)), (J1, (0.0, 1.5))]
 jpath = path_fn(JP); jyaw = yaw_from_path(jpath, J0, J1, end_yaw=180)
 HA.walk(jpath, lambda f: 180.0, J0, J1, stride=0.62, duty=0.64, lift=0.07, bob=0.018, lean=7.0, step=2)
 walk_arms(CA, jpath, J0, J1, stride=0.62, sides="L", amp=0.09, step=4)
@@ -377,10 +378,10 @@ look_at(CB_, LEAD0, Vector((0.2, FPY + 1.4, 0.2)), blend=0.8)
 key_face(CB_.o, GRAB - 6, brow=0.0); key_face(CB_.o, GRAB + 6, brow=0.9, jaw=0.25); key_face(CB_.o, GRAB + 60, brow=0.4, jaw=0.05)
 # they lead him away toward the hut (+X, +Y): all three walk together, the guards' hands stay on his arms
 lead = lambda f, base: Vector(base) + (Vector((2.6, 1.7, 0)) * smoothstep((f - LEAD0) / (LEAD1 - LEAD0)))
-pw = path_fn([(LEAD0, (0.0, FPY - 0.15)), (LEAD1, (2.6, FPY + 1.55))]); yw = yaw_from_path(pw, LEAD0, LEAD1, end_yaw=235)
+pw = path_fn([(LEAD0, (0.0, FPY - 0.15)), (LEAD0 + 90, (0.25, FPY + 1.9)), (LEAD1, (0.6, FPY + 4.1))]); yw = yaw_from_path(pw, LEAD0, LEAD1)
 HB_.walk(pw, yw, LEAD0, LEAD1, stride=0.6, duty=0.62, lift=0.06, bob=0.015, lean=6.0, step=2)
 for n, (ox, oy) in (("Guard1", (0.66, 0.10)), ("Guard2", (-0.66, -0.05))):
-    gp = path_fn([(LEAD0, (ox, FPY - 0.15 + oy)), (LEAD1, (2.6 + ox * 0.8, FPY + 1.55 + oy - ox * 0.6))])
+    gp = path_fn([(LEAD0, (ox, FPY - 0.15 + oy)), (LEAD0 + 90, (0.25 + ox, FPY + 1.9 + oy)), (LEAD1, (0.6 + ox, FPY + 4.1 + oy))])
     HUM[n].walk(gp, yaw_from_path(gp, LEAD0, LEAD1), LEAD0, LEAD1, stride=0.6, duty=0.62, lift=0.06, bob=0.015, lean=5.0, step=2)
     walk_arms(CTRL[n], gp, LEAD0, LEAD1, stride=0.6, amp=0.08, step=4)
 for f in range(LEAD0, LEAD1 + 1, 4):
@@ -406,7 +407,7 @@ vis(HG, 0, False); vis(HG, HG_FALL[0], True)
 for f, h in ((HG_FALL[0], -1.45), (HG_FALL[1] + 20, 0.0)):
     HG.matrix_basis = hb @ Matrix.Translation((0, 0, h)); HG.keyframe_insert("location", frame=f)
 SNOWC = O["StopSnow"]; sb = SNOWC.matrix_basis.copy()
-TL0, TL1 = Fb(5, 2.2), B[6][0] - 10
+TL0, TL1 = Fb(5, 3.1), B[6][0] - 10
 SNOWC.scale = (0.0001, 0.0001, 0.0001)
 TLL = TL1 - TL0
 for f, sxy, sz in ((0, 0.001, 0.001), (TL0 + int(0.08 * TLL), 0.001, 0.001), (TL0 + int(0.25 * TLL), 0.5, 0.6), (TL0 + int(0.45 * TLL), 0.75, 1.2),
@@ -418,7 +419,7 @@ vis(SNOWC, 0, False); vis(SNOWC, TL0 + int(0.08 * TLL) - 2, True); vis(SNOWC, TL
 # ================================================================== WalkC: years later, back to the exact footprint
 HC_, CC_ = HUM["WalkC"], CTRL["WalkC"]
 GZ_OFF["v"] = 0.0
-cin = [(C_IN0, (2.7, -0.75)), (C_STEP - 60, (1.4, 0.05)), (C_STEP - 22, (0.45, 0.30))]
+cin = [(C_IN0, (4.26, -1.71)), (C_IN1, (2.7, -0.75)), (C_STEP - 60, (1.4, 0.05)), (C_STEP - 22, (0.45, 0.30))]
 pc = path_fn(cin); yc = yaw_from_path(pc, C_IN0, C_STEP - 22, end_yaw=150)
 HC_.walk(pc, yc, C_IN0, C_STEP - 22, stride=0.68, duty=0.62, lift=0.07, bob=0.02, lean=5.0, step=2)
 walk_arms(CC_, pc, C_IN0, C_STEP - 22, stride=0.68, amp=0.1, step=4)
@@ -453,7 +454,7 @@ for f, e in ((C_STEP, 5.0), (C_STEP + 5, 16.0), (C_STEP + 30, 3.0)):
 
 # ================================================================== WalkS: the Caspian swim (front crawl), the support boat
 HS_, CS_ = HUM["WalkS"], CTRL["WalkS"]; RS = O["WalkS"]
-S_END = B[8][0] + 280
+S_END = B[8][0] + 118
 SW_SPEED = 0.85 / 60.0
 SY0 = -3.2
 def sy(f): return SY0 + (f - S0) * SW_SPEED
@@ -566,7 +567,11 @@ set_interp(WS, 'LINEAR')
 
 # ================================================================== WalkC in Europe: the last stretch home
 GZ_OFF["v"] = 0.0
-rig_vis("WalkC", E0 - 40, True); vis(RUCK["WalkC"][0], E0 - 40, True)
+rig_vis("WalkC", E_LAND - 40, True); vis(RUCK["WalkC"][0], E_LAND - 40, True)
+pw_e = path_fn([(E_LAND - 40, (0.0, -5.6)), (E0 - 14, (0.0, -0.5))])
+HC_.walk(pw_e, lambda f: 180.0, E_LAND - 40, E0 - 14, stride=0.72, duty=0.62, lift=0.07, bob=0.02, lean=5.0, step=2)
+walk_arms(CC_, pw_e, E_LAND - 40, E0 - 14, stride=0.72, amp=0.1, step=4)
+look_at(CC_, E_LAND, Vector((0.3, 8.0, 1.4)), blend=0.5)
 for f in range(E0, E_STEP + 1, 10):
     br = math.sin(2 * math.pi * (f - E0) / 150.0)
     stand(HC_, CC_, f, Vector((0.0, -0.5, drop(0, -0.5))), 180, flex=3.0 + 1.5 * br)
@@ -632,9 +637,9 @@ def tip_key(f, arc): TIP[int(f)] = arc
 def foot_y(n, f):
     fs(f); r = O[n]; return max(Wh(r, "foot.L").y, Wh(r, "foot.R").y)
 # Chile: a 0.5 m stub under the falling boot, then it grows with his steps
-for f in range(1, 300, 6): tip_key(f, max(0.5, foot_y("WalkA", f) + 0.12) if f >= F1["stomp"] else 0.5)
+for f in range(1, 250, 6): tip_key(f, max(0.5, foot_y("WalkA", f) + 0.12) if f >= F1["stomp"] else 0.5)
 # B1d: the tip races north to the jungle, where he is
-JF = B[1][1] - 100; JT = J0
+JF = 254; JT = J0
 tip_key(JF, arc_site("CHILE", 6.3)); tip_key(JT, arc_site("JUNGLE", -3.4))
 for f in range(J0 + 2, J1, 6): tip_key(f, arc_site("JUNGLE", foot_y("WalkA", f) + 0.1))
 BF0 = J1 + 6; BF1 = BER0 + 10
@@ -645,8 +650,9 @@ for f in range(C_STEP + 20, B[7][0], 6): tip_key(f, arc_site("BERING", max(FPY +
 CF0 = B[7][0] + 20; CF1 = S0 + 20
 tip_key(CF0, arc_site("BERING", 9.0)); tip_key(CF1, arc_site("CASPIAN", sy(CF1) - 0.6))
 for f in range(CF1 + 6, S_END, 6): tip_key(f, arc_site("CASPIAN", sy(f) - 0.6))
-EF0 = B[8][0] + 300; EF1 = E0 - 10
-tip_key(EF0, arc_site("CASPIAN", sy(EF0) - 0.6)); tip_key(EF1, arc_site("EUROPE", -0.35))
+EF0 = S_END + 4; EF1 = E_LAND - 10
+tip_key(EF0, arc_site("CASPIAN", sy(EF0) - 0.6)); tip_key(EF1, arc_site("EUROPE", -5.35))
+for f in range(E_LAND, E_STEP, 6): tip_key(f, arc_site("EUROPE", min(0.0, foot_y("WalkC", f) - 0.35)))
 for f in range(E_STEP, END + 1, 6): tip_key(f, arc_site("EUROPE", min(0.0, foot_y("WalkC", f) - 0.35)))
 tip_fn = pchip(sorted(TIP.items()))
 for f in range(1, END + 1, 2):
@@ -654,7 +660,7 @@ for f in range(1, END + 1, 2):
     LINE.data.bevel_factor_end = max(0.0, min(1.0, a_ / RL)); LINE.data.keyframe_insert("bevel_factor_end", frame=f)
     GH.data.bevel_factor_start = max(0.0, min(1.0, a_ / GL)); GH.data.keyframe_insert("bevel_factor_start", frame=f)
 # the ghost (the planned route) races round the globe in B1c, then stays (dashed, ahead of the red tip)
-G0 = Fb(1, 3.4); G1 = Fb(1, 4.8)
+G0 = 228; G1 = 290
 for f, e in ((0, 0.003), (G0, 0.003), (G1, 1.0)):
     GH.data.bevel_factor_end = e; GH.data.keyframe_insert("bevel_factor_end", frame=f)
 sc["TIP_KEYS"] = {str(k): v for k, v in TIP.items()}
@@ -669,8 +675,8 @@ ROUTE_PTS, RARC_, _ = route_points(lift=0.035)
 
 # ================================================================== WORLD: which site sits at the Blender origin
 SEG = [("CHILE", 1), ("JUNGLE", None), ("BERING", None), ("CASPIAN", None), ("EUROPE", None)]
-TRANS = [("CHILE", "JUNGLE", Fb(1, 4.2), B[1][1] - 40), ("JUNGLE", "BERING", J1 + 8, BER0 - 12), ("BERING", "CASPIAN", B[7][0] + 14, S0 - 12),
-         ("CASPIAN", "EUROPE", S_END + 4, E0 - 42)]
+TRANS = [("CHILE", "JUNGLE", 252, J0 - 18), ("JUNGLE", "BERING", J1 + 8, BER0 - 12), ("BERING", "CASPIAN", B[7][0] + 14, S0 - 12),
+         ("CASPIAN", "EUROPE", S_END + 4, E_LAND - 40)]
 log("TRANS", TRANS)
 def world_mat(site): return FR[site].inverted()
 def key_world_rot(f, M):
