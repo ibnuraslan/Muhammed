@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| File | `InsuranceLegs_v001_60fps.blend`: compressed, every image packed. VO packed as a sound strip at frame 1. Retime map: `vo_anchors.json` (also `blender/briefs/sync/C14.anchors.json`). |
+| File | `InsuranceLegs_v001_60fps.blend`: compressed, every image packed (md5 `f66e63022ed654dc8af2852633a0100e`). VO packed as a sound strip at frame 1. Retime map: `vo_anchors.json` (also `blender/briefs/sync/C14.anchors.json`). |
 | Engine | Cycles |
 | Samples | 20 max, adaptive (threshold 0.06, min 6), OpenImageDenoise |
 | Light paths | max 4, diffuse 2, glossy 2, transmission 4, transparent 8, caustics off; persistent data on; volume step rate 4 |
@@ -19,6 +19,7 @@ DA KRAS FILMS on the motorcycle's red top case: the back face at about f419–46
 
 ## Test frames
 - **112**: the ER gurney
+- **371**: the swoop out of the ER window onto the bike
 - **534**: the ride, with the logo
 - **1100**: Dr. Hale over-the-shoulder on the thermometer
 - **1510**: the garage, the cooler and the clock

@@ -122,10 +122,10 @@ for nm, sgn in (("DoorB_L", 1), ("DoorB_R", -1)):
     door_keys(O[nm], sgn, [(1, 0), (296, 0), (308, 70), (318, 95), (432, 95), (446, 45), (458, -12), (470, 7), (482, -3), (494, 0)])
 # the red surgery lamp snaps on at 'amputate'
 LAMPM = bpy.data.materials["or_lamp"]; P_ = LAMPM.node_tree.nodes["Principled BSDF"]
-for f, e in ((1, 0.0), (468, 0.0), (472, 1.0), (END, 1.0)):
+for f, e in ((1, 0.0), (452, 0.0), (455, 1.0), (END, 1.0)):
     P_.inputs["Emission Strength"].default_value = e; P_.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
 L_ = O["L_ORlamp"].data
-for f, e in ((1, 0.0), (468, 0.0), (472, 60.0), (END, 60.0)):
+for f, e in ((1, 0.0), (452, 0.0), (455, 60.0), (END, 60.0)):
     L_.energy = e; L_.keyframe_insert("energy", frame=f)
 
 # Rick lying (head +y, face up): root follows the gurney
@@ -324,7 +324,7 @@ AG_MESH = [c for c in AG.children if c.type == 'MESH' and c.name.endswith(".body
 
 # ================================================================== B2: the ride (476..830): night, snow, the bike rides +y toward town
 RIDE0, RIDE1 = JUMP_RIDE, JUMP_GAR
-ry = lambda f: -7.0 + 0.2 * (f - 545)
+ry = lambda f: -7.0 + 0.2 * (f - 494)   # the bike passes right outside the ER window as the camera exits it
 lean = lambda f: 4.5 * math.sin(2 * math.pi * (f - 545) / 150.0)
 MOTO.rotation_mode = 'XYZ'
 PARK = T(40.2, 1.9, 0.0)
@@ -334,6 +334,8 @@ for f in [1] + list(range(RIDE0, RIDE1 + 1, 2)):
     MOTO.keyframe_insert("location", frame=f); MOTO.keyframe_insert("rotation_euler", frame=f)
 MOTO.location = PARK; MOTO.rotation_euler = (0, 0, math.radians(-90)); MOTO.keyframe_insert("location", frame=RIDE1 + 1); MOTO.keyframe_insert("rotation_euler", frame=RIDE1 + 1)
 set_interp(MOTO, 'LINEAR'); cut(MOTO, RIDE1)
+for o_ in [MOTO] + list(MOTO.children_recursive):   # no riderless bike on the road before the ride starts
+    vis(o_, 1, False); vis(o_, RIDE0, True)
 for w_ in (O["Moto_wheelF"], O["Moto_wheelR"]):
     w_.rotation_mode = 'XYZ'
     for f in (RIDE0, RIDE1):
