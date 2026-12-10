@@ -341,6 +341,8 @@ nt.links.new(am.outputs[0], p.inputs["Alpha"])
 M_SMOKE_D = M_SMOKE.copy(); M_SMOKE_D.name = "M_SmokeDark"
 M_SMOKE_D.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.32, 0.30, 0.29, 1)
 M_DUST = M_SMOKE.copy(); M_DUST.name = "M_Dust"; M_DUST.use_fake_user = True
+for n_ in M_DUST.node_tree.nodes:                     # dust is thinner than smoke (no solid balls)
+    if n_.type == 'MATH' and n_.operation == 'MULTIPLY': n_.inputs[1].default_value = 0.45
 M_DUST.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.62, 0.42, 0.22, 1)
 def puff_mesh(name, seed):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0)
@@ -362,7 +364,7 @@ for ci, (x, y, h) in enumerate(SMOKE_COLUMNS):
         o.rotation_euler = (random.uniform(0, 6.3), random.uniform(0, 6.3), random.uniform(0, 6.3))
         o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = M_SMOKE_D if (k < 3 and ci % 2 == 0) else M_SMOKE
 # tracer + muzzle + chunk meshes (instanced by the animation stage)
-M_TRACER = mat("M_Tracer", (1.0, 0.6, 0.1), emit=((1.0, 0.55, 0.08), 28.0))
+M_TRACER = mat("M_Tracer", (1.0, 0.45, 0.05), emit=((1.0, 0.42, 0.04), 9.0))
 bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.012, depth=1.4); tr = bpy.context.active_object
 tr.data.transform(Matrix.Rotation(math.pi / 2, 4, 'X')); tr.data.name = "TracerMesh"; tr.data.materials.append(M_TRACER)
 TRACER_MESH = tr.data; TRACER_MESH.use_fake_user = True; bpy.data.objects.remove(tr, do_unlink=True)
@@ -447,12 +449,12 @@ for o, bn_ in ((H1, "spine.007_32"), (H2, "spine.009_18"), (H3, "spine.008_31"),
 print("HARNESS ok, chest point", tuple(round(x, 3) for x in CHEST_PT))
 # the wound: a small clean red graze on the right foreleg, hidden until the fight (animation stage keys it)
 bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.022)
-gz = bpy.context.active_object; gz.name = "Dog_graze"; gz.scale = (0.5, 0.9, 1.4)
-gz.data.materials.append(mat("M_Graze", (0.65, 0.02, 0.02), rough=0.35))
+gz = bpy.context.active_object; gz.name = "Dog_graze"; gz.scale = (0.30, 0.55, 0.95)
+gz.data.materials.append(mat("M_Graze", (0.42, 0.03, 0.02), rough=0.55))
 shin = "front_shin.R_26"
 gp = bone_w(shin).lerp(bone_w(shin, "tail"), 0.35)
 hit = BV.ray_cast(gp + Vector((-0.3, 0, 0)), Vector((1, 0, 0)), 0.4)
-gz.location = (hit[0] if hit[0] is not None else gp) + Vector((-0.004, 0, 0))
+gz.location = (hit[0] if hit[0] is not None else gp) + Vector((0.005, 0, 0))     # half sunk into the fur: a graze, not a bead
 bpy.context.view_layer.update(); Wm = gz.matrix_world.copy()
 print("GRAZE at", tuple(round(x, 3) for x in gz.location), "hit", hit[0] is not None); gz.parent = DRIG; gz.parent_type = 'BONE'; gz.parent_bone = shin
 bpy.context.view_layer.update(); gz.matrix_world = Wm; to_col(gz, C_CHR)
@@ -552,7 +554,7 @@ cy = sc.cycles
 cy.samples = 28; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 12
 cy.caustics_reflective = cy.caustics_refractive = False
-sc.render.use_persistent_data = True
+sc.render.use_persistent_data = False      # long sequences rendered the dog's head black with it on
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.35      # QUALITY BAR: motion blur on
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 2
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'

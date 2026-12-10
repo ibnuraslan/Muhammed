@@ -146,12 +146,12 @@ for f in range(TAKEOFF_F, LAND_F + 1, 2):
     dk(f, pos, hd, P, pitch=lerp(22, -26, ss(u)))
 # landing squash, then he spins round to face the gunner (front, +Y)
 GUNNER0 = nest(-0.30, 0.78); LOADER0 = nest(-1.20, 0.95); RUNNER0 = nest(-0.25, -1.20)
-GUNNER1 = nest(-0.62, 1.12)        # backed against the gun/wall, crouched
+GUNNER1 = nest(-0.95, 0.95)        # backed toward the wall, clear of the tripod, crouched
 BITE_AT = nest(0.05, 0.10)
 P = stand_pose(); neck_pose(P, 15, 5, -15); ears(P, 0.9); jaw(P, 0.5)
 for leg in ("HL", "HR"): P[Dog.LEGS[leg][0]] = 25; P[Dog.LEGS[leg][1]] = -45; P[Dog.LEGS[leg][2]] = 40
 dk(LAND_F + 4, LAND + V((0, -0.08, -0.06)), DK[-1][2], P, pitch=-6)
-BITE_HEAD = yaw_to(BITE_AT, GUNNER1) if False else math.degrees(math.atan2((nest(-0.62, 1.12) - BITE_AT).x, -(nest(-0.62, 1.12) - BITE_AT).y))
+BITE_HEAD = yaw_to(BITE_AT, GUNNER1) if False else math.degrees(math.atan2((GUNNER1 - BITE_AT).x, -(GUNNER1 - BITE_AT).y))
 H_LAND = DK[-1][2]
 for f, hdg, pp in ((LAND_F + 14, lerp(H_LAND, BITE_HEAD + 360 if BITE_HEAD < H_LAND - 180 else BITE_HEAD, 0.45), 0.0), (LAND_F + 26, BITE_HEAD, 0.5)):
     P, bob = walk_pose(pp, 0.6); neck_pose(P, 18, 8, -10, yaw=20); ears(P, 1.0); jaw(P, 0.6); tail(P, up=-10)
@@ -313,6 +313,10 @@ body("Gunner", 700, GUNNER0, 180, z=0.60, flex=20, head=(-4, 0), feet="kneel")
 body("Gunner", 745, GUNNER0, 180, z=0.62, flex=10, head=(4, 20), feet="kneel")      # the dog lands behind him
 body("Gunner", 775, GUNNER1, yaw_to(GUNNER1, BITE_AT) , z=0.74, flex=10, head=(-10, 0), feet="crouch")
 body("Gunner", 990, GUNNER1, yaw_to(GUNNER1, BITE_AT), z=0.76, flex=8, head=(-8, -6), feet="crouch")
+for k_, f_ in enumerate(range(830, 990, 22)):
+    d_ = V((0.07 * math.sin(k_ * 1.7), 0.05 * math.cos(k_ * 1.3), 0))
+    body("Gunner", f_, GUNNER1 + d_, yaw_to(GUNNER1, BITE_AT) + 8 * math.sin(k_ * 1.1), z=0.74 + 0.03 * math.sin(k_), flex=10 + 6 * math.sin(k_ * 0.9),
+         twist=10 * math.sin(k_ * 1.4), head=(-10, 12 * math.sin(k_ * 1.2)), feet="crouch")
 G_STAND = nest(-0.72, 1.32)
 body("Gunner", 1030, G_STAND, yaw_to(G_STAND, GUARD6), z=None, flex=-6, head=(-6, 0), feet="stand")
 body("Gunner", 2143, G_STAND, yaw_to(G_STAND, GUARD6), z=None, flex=-4, head=(4, 0), feet="stand")
@@ -433,7 +437,7 @@ def hand_spec(nm, f, s_, kind, kw):
     elif kind == "pt":
         palm_key(nm, f, s_, pt, kw["n"], kw["d"], kw.get("pole", pole_dn), kw.get("pose", "relaxed"))
     elif kind == "trail":          # the grabbed arm pulled back and out at his side
-        palm_key(nm, f, s_, hip + OUTW * 0.42 - F_ * 0.22 - UP * 0.18, -OUTW, (-F_ * 0.7 - UP * 0.3).normalized(), sh + OUTW * 0.4 + UP * 0.1, "relaxed")
+        palm_key(nm, f, s_, hip + OUTW * 0.55 - F_ * 0.22 - UP * 0.18, -OUTW, (-F_ * 0.7 - UP * 0.3).normalized(), sh + OUTW * 0.4 + UP * 0.1, "relaxed")
     elif kind == "overhead":       # lying runner: the grabbed arm stretched above his head toward the dog
         hd = Wb(rig, "head"); sp = (hd - hip); sp.z = 0; sp.normalize()
         palm_key(nm, f, s_, hd + sp * 0.36 + OUTW * 0.08 + UP * 0.36, -UP, (sp + UP * 0.6).normalized(), sh - UP * 0.3 + OUTW * 0.3, "relaxed")
@@ -460,7 +464,7 @@ def run_arm(nm, f, s_, sw):
 
 # the runner on the ground: grabbed arm overhead from the grab; the other arm flails then rests; drag body keys
 DRAG_F0, DRAG_F1 = 1522, 1690
-DRAG_LEN = 3.2
+DRAG_LEN = 4.4
 def lie_pos(f):
     u = ss((f - DRAG_F0) / (DRAG_F1 - DRAG_F0)) if f > DRAG_F0 else 0.0
     return LIE0 + DRAG_DIR * DRAG_LEN * u
@@ -606,6 +610,11 @@ errs = []
 for f in sorted(DOG_BITE_KEYS):
     nm = "Gunner" if f < 1300 else "Runner"
     errs.append(solve_dog_root(f, forearm_point(nm, "R", 0.62)))
+fcs_ = {fc.array_index: fc for fc in iter_fcurves(DROOT.animation_data.action) if fc.data_path == "location"}
+G0 = GRAB_F - 6; tgt_ = V([fcs_[i].evaluate(G0) for i in range(3)])
+for f in range(G0 - 34, G0, 2):
+    cur_ = V([fcs_[i].evaluate(f) for i in range(3)]); u_ = ss((f - (G0 - 34)) / 34.0)
+    DROOT.location = cur_.lerp(tgt_, u_); DROOT.keyframe_insert("location", frame=f)
 eg = [e_ for f_, e_ in zip(sorted(DOG_BITE_KEYS), errs) if f_ < 1300]; er = [e_ for f_, e_ in zip(sorted(DOG_BITE_KEYS), errs) if f_ >= 1300]
 log("BITE gunner max/mean mm", round(max(eg) * 1000), round(sum(eg) / len(eg) * 1000), "runner max/mean mm", round(max(er) * 1000), round(sum(er) / len(er) * 1000))
 
@@ -823,7 +832,7 @@ def burst(f0, p, n=9, h=1.6, puff=0.6):
         vis(o, -100, False); vis(o, f0, True); vis(o, f0 + 70, False)
 # bullet strikes: around our parapet in B1, then chasing the running dog (always 0.8-2 m to his side / ahead)
 for f0 in (2, 20, 44, 58, 100, 131, 160):
-    burst(f0, V((random.choice((-1, 1)) * random.uniform(1.2, 3.5), random.uniform(-3.5, -1.2), 0)))
+    burst(f0, V((-random.uniform(1.2, 3.5), random.uniform(-3.0, -0.8), 0)), puff=0.35)
 def dog_root_at(f):
     fcs = {fc.array_index: fc for fc in iter_fcurves(DROOT.animation_data.action) if fc.data_path == "location"}
     return V([fcs[i].evaluate(f) for i in range(3)])
@@ -888,23 +897,23 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (410,  "DOGL", (0.85, 2.1, 0.45), "DOGL", (0.0, 0.0, 0.55), 26),
     (452,  "DOGL", (1.10, 0.9, 1.60), "DOGL", (0.0, 6.0, 0.60), 24),
     (500,  "W", (0.40, -55.0, 0.95), "W", (0.10, -63.0, 0.70), 24),
-    (528,  "W", (0.40, -58.9, 0.80), "W", (-0.5, -61.3, 1.05), 22),       # the crew's faces through the slot
-    (541,  "W", (0.38, -60.45, 0.80), "W", (-0.4, -62.0, 0.95), 22),      # through: still at slot height, past the wall
-    (566,  "W", (1.15, -61.6, 2.05), "W", (0.2, -55.0, 0.6), 22),         # up and turn: look back out at the charging dog
-    (610,  "W", (1.45, -62.3, 1.85), "DOG", (0.0, 0.0, 0.5), 22),
-    (650,  "W", (3.30, -61.4, 1.45), "DOG", (0.0, 0.0, 0.5), 24),         # out over the east wall for the leap profile
+    (528,  "W", (0.55, -58.9, 0.76), "W", (-0.5, -61.3, 1.05), 22),       # the crew's faces through the slot
+    (541,  "W", (0.58, -60.5, 0.80), "W", (1.4, -62.0, 1.70), 22),       # through: still at slot height, past the wall
+    (566,  "W", (1.30, -61.7, 2.15), "W", (0.2, -55.0, 0.6), 24),         # up and turn: look back out at the charging dog
+    (610,  "W", (1.45, -62.3, 2.00), "DOG", (0.0, 0.0, 0.5), 55),         # telephoto: the dog charging straight at us
+    (650,  "W", (3.30, -61.4, 1.95), "DOG", (0.0, 0.0, 0.5), 40),         # out over the east wall for the leap profile
     (700,  "W", (4.20, -61.3, 1.00), "HEAD", (0.0, 0.0, 0.0), 24),
     (735,  "W", (4.00, -61.6, 1.15), "HEAD", (0.0, 0.0, 0.0), 24),
-    (768,  "W", (2.70, -61.8, 1.65), "HEAD", (0.0, 0.0, 0.0), 24),
+    (768,  "W", (2.70, -61.8, 1.95), "HEAD", (0.0, 0.0, 0.0), 24),
     (812,  "W", W_(nest(1.40, 0.55, 0.75)), "MID", (0.0, 0.0, -0.05), 26), # low beside them: dog profile + gunner's face
     (900,  "W", W_(nest(1.32, 1.00, 0.66)), "MID", (0.0, 0.0, -0.05), 28),
     (975,  "W", W_(nest(1.12, 1.38, 0.72)), "MID", (0.0, 0.0, 0.0), 28),
     (1040, "W", (1.45, -62.75, 0.70), "W", (-0.45, -61.05, 0.95), 22),
     (1150, "W", (1.60, -62.20, 0.85), "W", (-0.65, -60.95, 1.10), 22),
-    (1230, "W", (1.25, -62.40, 1.30), "RUN", (0.0, 0.0, -0.2), 22),
+    (1230, "W", (1.60, -63.20, 1.60), "RUN", (0.0, 0.0, -0.2), 22),
     (1290, "RUN", (1.4, -2.6, 0.15), "RUN", (0.0, 0.0, -0.15), 24),       # ahead of the runner: his face, the dog behind
-    (1360, "RUN", (1.5, -2.5, 0.05), "RUN", (0.0, 1.5, -0.35), 24),
-    (1430, "RUN", (1.6, -2.2, 0.00), "RUN", (0.0, 1.2, -0.45), 24),
+    (1360, "RUN", (1.3, -2.0, 0.05), "RUN", (0.0, 1.5, -0.35), 24),
+    (1430, "RUN", (1.0, -1.3, 0.00), "RUN", (0.0, 1.2, -0.45), 26),
     (1475, "W", W_(RUN_END_V + CS * 2.4 + fwd(RY) * 0.6 + UP * 0.75), "W", W_(RUN_END_V + UP * 0.6), 24),
     (1520, "W", W_(LIE0 + CS * 2.6 + DRAG_DIR * 0.6 + UP * 0.60), "RUNP", W_(DRAG_DIR * 0.8 + UP * 0.25), 24),
     (1600, "W", W_(lie_pos(1600) + CS * 2.5 + DRAG_DIR * 0.9 + UP * 0.55), "RUNP", W_(DRAG_DIR * 0.8 + UP * 0.25), 24),
