@@ -225,7 +225,8 @@ if not SECOND:
                 mid = (Mw_ @ PBm["shoulder01.R"].head) + fw * 0.30 - Vector((0, 0, 0.12))      # hand before the chest,
                 D[f] = dict(mid=(rt, mid), ax=sh_frame(r), wo=r.matrix_world @ PB["wrist.R"].matrix, ikl=pb.location.copy(), ikq=pb.rotation_quaternion.copy(),
                             po=O[on].matrix_world.copy(), fi={b: PB[b].rotation_quaternion.copy() for b in FB},
-                            Mw=r.matrix_world.copy(), it=r.matrix_world @ pb.matrix)
+                            Mw=r.matrix_world.copy(), it=r.matrix_world @ pb.matrix,
+                            C=r.matrix_world @ PB["spine01"].matrix)
             m = D[(c0 + c1) // 2] if (c0 + c1) // 2 in D else D[win[len(win) // 2]]
             best = min(range(0, 360, 10), key=lambda g: (pole_matrix(*m["ax"], math.radians(g), yg) @ Rel).to_quaternion()
                        .rotation_difference(m["wo"].to_quaternion()).angle)
@@ -237,7 +238,8 @@ if not SECOND:
                 rt, hm = d_["mid"]; up = Vector((0, 0, 1)); x0 = (rt - up * rt.dot(up)).normalized()  # pole upright
                 x = Matrix.Rotation(roll, 3, up) @ x0; Rm = Matrix((x, up, x.cross(up).normalized())).transposed().to_4x4()
                 Rm.translation = hm - up * yg; Wm = Rm @ Rel                   # waypoint: pole upright, roller high
-                ol, oq, _ = d_["it"].decompose(); tl, tq, _ = Wt.decompose(); ml, mq, _ = Wm.decompose()
+                st = d_["C"] @ (D[win[0]]["C"].inverted() @ D[win[0]]["it"])   # lift-off grip, carried by the chest
+                ol, oq, _ = st.decompose(); tl, tq, _ = Wt.decompose(); ml, mq, _ = Wm.decompose()     # (the animated hand swung behind her)
                 bump = rt * (SWING * math.sin(math.pi * min(1.0, w * 2)))        # hand swings out: the pole rises clear of the thigh
                 if w < 0.5: u = w * 2; Wc = Matrix.Translation(ol.lerp(ml, u) + bump) @ oq.slerp(mq, u).to_matrix().to_4x4()
                 else: u = w * 2 - 1; Wc = Matrix.Translation(ml.lerp(tl, u)) @ mq.slerp(tq, u).to_matrix().to_4x4()
