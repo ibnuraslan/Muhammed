@@ -19,7 +19,7 @@ Every value is solved in memory first; all original values are read before any k
 """
 import bpy, bmesh, sys, os, math
 import numpy as np
-from mathutils import Vector, Quaternion
+from mathutils import Vector, Quaternion, Matrix
 from mathutils.bvhtree import BVHTree
 
 a = sys.argv[sys.argv.index("--") + 1:]
@@ -117,13 +117,14 @@ for rn, on in PAINT:
 HANDISH = ("finger", "metacarpal", "wrist", "lowerarm")
 FP = [f for f in F if f <= P1_END]
 for it in range(3 if FP else 0):
-    RAW = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; HELD = {(rn, s): np.zeros(len(FP)) for rn, _ in PAINT for s in "LR"}
+    RAW = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; ROT = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}
+    PIV = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; MW = {}; HELD = {(rn, s): np.zeros(len(FP)) for rn, _ in PAINT for s in "LR"}
     ORIG = {}
     for i, f in enumerate(FP):
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
         for rn, on in PAINT:
             rig = O[rn]; ob = O[on]; M = ob.matrix_world.copy(); Mw = rig.matrix_world
-            ORIG[(on, f)] = ob.location.copy()
+            ORIG[(on, f)] = ob.location.copy(); MW[(on, f)] = M.copy()
             for s in "LR": ORIG[(rn, s, f)] = rig.pose.bones["IK_hand." + s].location.copy()
             held = {}
             for s in "LR":
@@ -136,7 +137,7 @@ for it in range(3 if FP else 0):
                 hand = np.array([l.startswith(HANDISH[:3]) for l in lab]) if len(lab) == len(co) else np.zeros(len(co), bool)
                 P.append(co[~(bad | hand)])
             P = np.concatenate(P); Mi = np.array(M.inverted()); L = P @ Mi[:3, :3].T + Mi[:3, 3]
-            L = L[(L[:, 1] > -0.03) & (L[:, 1] < POLE_END + 0.03)]
+            L = L[(L[:, 1] > -0.03) & (L[:, 1] < POLE_END + 0.03)]; Lc = L
             off = np.zeros(2); need = POLE_R + CLEAR
             ground = (M @ Vector((0, 1.45, 0))).z < 1.0
             if ground and len(L):                     # painting: the hand rests on the belly -> push straight out
@@ -156,13 +157,36 @@ for it in range(3 if FP else 0):
                 if not m.any(): break
                 dirs = -xz[m] / np.maximum(r[m], 1e-6)[:, None]; w = need - r[m]
                 d = (dirs * w[:, None]).sum(0); d /= max(np.linalg.norm(d), 1e-9); off = off + d * w.max()
-            if np.linalg.norm(off) > 0: RAW[rn][i] = np.array(M.to_3x3() @ Vector((off[0], 0.0, off[1])))
+            if np.linalg.norm(off) > 0:
+                if ground: RAW[rn][i] = np.array(M.to_3x3() @ Vector((off[0], 0.0, off[1])))
+                else:                                   # carried: moving the hand drags the arm along, so the pole
+                    hit = Lc[np.hypot(Lc[:, 0], Lc[:, 2]) < need]   # tilts about the right hand's grip instead
+                    yc = float(hit[:, 1].mean()) if len(hit) else POLE_END / 2
+                    wR = M.inverted() @ (Mw @ rig.pose.bones["IK_hand.R"].matrix.translation)
+                    yp = min(max(wR.y, 0.0), POLE_END); lev = yc - yp
+                    if abs(lev) < 0.15: lev = 0.15 if lev >= 0 else -0.15
+                    ax = (M.to_3x3() @ Vector((0, 1, 0))).normalized(); dw = (M.to_3x3() @ Vector((off[0], 0.0, off[1])))
+                    ROT[rn][i] = np.array(ax.cross(dw.normalized()) * (dw.length / lev))
+                    PIV[rn][i] = np.array((M @ Vector((0, yp, 0)))[:])
     moved = 0
     for rn, on in PAINT:
-        raw = RAW[rn]; npush = int((np.linalg.norm(raw, axis=1) > 0).sum())
-        print("UNCLIP pass", it, rn, "t", int(time.time() - T0), "frames pushed", npush, "max mm", round(float(np.linalg.norm(raw, axis=1).max()) * 1000, 1), flush=True)
-        if not npush: continue
+        raw = RAW[rn]; npush = int((np.linalg.norm(raw, axis=1) > 0).sum()); nrot = int((np.linalg.norm(ROT[rn], axis=1) > 0).sum())
+        print("UNCLIP pass", it, rn, "t", int(time.time() - T0), "frames pushed", npush, "max mm", round(float(np.linalg.norm(raw, axis=1).max()) * 1000, 1),
+              "frames tilted", nrot, "max deg", round(math.degrees(float(np.linalg.norm(ROT[rn], axis=1).max())), 1), flush=True)
+        if not npush and not nrot: continue
         moved += 1; sm = smooth_vec(raw); rig = O[rn]; ob = O[on]
+        if nrot:
+            rs = smooth_vec(ROT[rn]); pv = PIV[rn].copy(); have = np.linalg.norm(ROT[rn], axis=1) > 0
+            for i in range(len(FP)):                     # pivot of frames without a tilt: nearest tilted frame's
+                if not have[i]:
+                    j = np.nonzero(have)[0]; pv[i] = PIV[rn][j[np.argmin(np.abs(j - i))]]
+            for i, f in enumerate(FP):
+                if np.linalg.norm(rs[i]) < math.radians(0.05): continue
+                rv = Vector(rs[i]); R = Quaternion(rv.normalized(), rv.length).to_matrix().to_4x4(); p = Vector(pv[i])
+                Mn = Matrix.Translation(p) @ R @ Matrix.Translation(-p) @ MW[(on, f)]
+                lo, ro, _ = Mn.decompose(); ob.location = lo; ob.rotation_quaternion = ro
+                ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_quaternion", frame=f)
+                ORIG[(on, f)] = lo.copy()
         Ai = rig.matrix_world.inverted().to_3x3()
         HW = {}
         for s in "LR":
@@ -177,6 +201,10 @@ for it in range(3 if FP else 0):
                 key_ik(rig, s, f, ORIG[(rn, s, f)] + dl)
     if not moved: break
 
+# 2. fingers and palms off the props (off by default: opening fingers / pushing palms broke the grips) ----
+if os.environ.get("UNCLIP_HANDS", "0") != "1":
+    for m, v in MODS: m.show_viewport = v
+    bpy.ops.wm.save_as_mainfile(filepath=OUT); sys.exit(0) if bpy.app.background else None
 # 2. fingers and palms off the props --------------------------------------------------------------------
 BODY = {rn: body_of(rn) for rn, _, _ in JOBS}   # (children only: scanning every object of the city took minutes)
 CH = {}                                   # (rn, s, chain) -> (vertex idx, edge array)
@@ -212,8 +240,8 @@ def chain_bad(t, co, idx, E, margin=MARGIN):
         if L > 1e-7 and t.ray_cast(p, d / L, L)[0] is not None: return True
     return False
 
-OPEN = (0.2, 0.4, 0.65, 0.9)
-PUSH = (0.003, 0.006, 0.012)
+OPEN = (0.1, 0.2, 0.3)
+PUSH = (0.002, 0.004)
 FIX = {}            # (rn, s, k) -> {frame: open fraction}; (rn, s, "palm") -> {frame: world push vector}
 ORIGR = {}; ORIGL = {}
 nbad = 0
