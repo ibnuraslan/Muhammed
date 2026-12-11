@@ -271,7 +271,7 @@ for _n in O["FX_SprayJets"].modifiers["GN"].node_group.nodes:      # longer, thi
     if _n.bl_idname == "ShaderNodeMath" and _n.operation == 'MULTIPLY' and abs(_n.inputs[1].default_value - 1.9) < 1e-6:
         _n.inputs[1].default_value = 4.5
 smoke_shader(_jm, feat=40.0, trans=0.3, edge_lo=0.25, edge_hi=1.05, wisp=0.9, streak=0.2)
-smoke_shader(bpy.data.materials["M_Spray"], feat=70.0, trans=0.45, edge_lo=0.03, edge_hi=0.62, wisp=0.85, streak=0.08, emit_k=0.9, bump=0.2)
+smoke_shader(bpy.data.materials["M_Spray"], feat=55.0, trans=0.45, edge_lo=0.12, edge_hi=0.95, wisp=1.25, streak=0.08, emit_k=0.9, bump=0.2)
 smoke_shader(bpy.data.materials["M_CapCloud"], feat=160.0, trans=0.1, edge_hi=0.38, wisp=0.5)
 smoke_shader(bpy.data.materials["M_SurgePuff"], feat=14.0)
 smoke_shader(bpy.data.materials["M_Surge"], feat=22.0, edge_lo=0.05, edge_hi=0.55, wisp=0.7)
@@ -286,9 +286,9 @@ lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
 nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 4
 tc = N.new("ShaderNodeTexCoord"); L.new(tc.outputs["Object"], nz.inputs["Vector"])
 fa = M('POWER', M('MINIMUM', M('MAXIMUM', M('ADD', M('SUBTRACT', 1.0, lw.outputs["Facing"]), M('MULTIPLY', M('SUBTRACT', nz.outputs["Fac"], 0.5), 0.5)), 0.0), 1.0), 2.2)
-em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.85, 0.97, 1.0, 1); L.new(M('MULTIPLY', fa, 40.0), em.inputs["Strength"])
+em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.85, 0.97, 1.0, 1); L.new(M('MULTIPLY', fa, 8.0), em.inputs["Strength"])
 tr = N.new("ShaderNodeBsdfTransparent"); ad = N.new("ShaderNodeAddShader"); L.new(tr.outputs[0], ad.inputs[0]); L.new(em.outputs[0], ad.inputs[1])
-mx = N.new("ShaderNodeMixShader"); L.new(M('MINIMUM', M('MULTIPLY', fa, 1.6), 1.0), mx.inputs[0]); L.new(ad.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2])
+mx = N.new("ShaderNodeMixShader"); L.new(M('MULTIPLY', fa, 0.55), mx.inputs[0]); L.new(ad.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2])
 L.new(mx.outputs[0], out.inputs["Surface"])
 fc = O["FX_FlashCore"]
 for p_ in fc.data.polygons: p_.use_smooth = True
