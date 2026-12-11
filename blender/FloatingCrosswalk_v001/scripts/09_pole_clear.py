@@ -34,7 +34,7 @@ def wear(rn):
 MODS = []
 for o in O:
     for m in getattr(o, "modifiers", []):
-        if m.type in ("SUBSURF", "MULTIRES"): MODS.append((m, m.show_viewport)); m.show_viewport = False
+        if m.type in ("SUBSURF", "MULTIRES", "MASK"): MODS.append((m, m.show_viewport)); m.show_viewport = False
 W = {rn: wear(rn) for rn, _ in PAIRS}
 F = list(range(sc.frame_start, sc.frame_end + 1))
 ORIG = {on: {} for _, on in PAIRS}; OFF = {on: {} for _, on in PAIRS}
