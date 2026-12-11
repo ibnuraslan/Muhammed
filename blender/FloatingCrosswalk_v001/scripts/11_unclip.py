@@ -164,9 +164,9 @@ print("UNCLIP wrist limits off", flush=True)
 #     and copying W1's carry onto W2 all left crossings. While a roller is up (sleeve above 1 m) it now rests on the
 #     painter's right shoulder: fixed to the chest frame, SH_UP above the shoulder joint, rising SH_ANG deg toward the
 #     back, with the right hand gripping it SH_FRONT before the shoulder using that painter's own clean painting
-#     grip (wrist-to-pole relation and fingers from frame REF). Probe: >= 30 mm axis clearance on every carry frame
+#     grip (wrist-to-pole relation and fingers from W1's clean frame 200, for both). Probe: >= 30 mm axis clearance on every carry frame
 #     of both painters. Eased in and out over CEASE frames.
-CEASE = 15; SH_UP = 0.12; SH_ANG = 30.0; SH_FRONT = 0.40; REF = {"W1": 200, "W2": 420}
+CEASE = 15; SH_UP = 0.12; SH_ANG = 30.0; SH_FRONT = 0.40; REF = {"W1": ("W1", "Roller1", 200), "W2": ("W1", "Roller1", 200)}   # W2's own grips sat off the pole: both use W1's clean one
 FB = ["finger%d-%d.R" % (k, j) for k in range(1, 6) for j in (1, 2, 3)]
 def sh_frame(r):
     PB = r.pose.bones; Mw = r.matrix_world
@@ -189,9 +189,9 @@ for rn, on in PAINT:
         else: runs.append([f, f])
     runs = [x for x in runs if x[1] - x[0] >= 10]
     if not runs: continue
-    sc.frame_set(REF[rn])
-    Rel = O[on].matrix_world.inverted() @ (r.matrix_world @ PB["wrist.R"].matrix); yg = Rel.translation.y
-    FI = {b: PB[b].rotation_quaternion.copy() for b in FB}
+    rr, ro, rf = REF[rn]; sc.frame_set(rf); RP = O[rr].pose.bones
+    Rel = O[ro].matrix_world.inverted() @ (O[rr].matrix_world @ RP["wrist.R"].matrix); yg = Rel.translation.y
+    FI = {b: RP[b].rotation_quaternion.copy() for b in FB}
     for c0, c1 in runs:
         win = [f for f in F if c0 - CEASE <= f <= c1 + CEASE]
         def wgt(f):
