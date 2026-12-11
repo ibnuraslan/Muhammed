@@ -123,6 +123,53 @@ def smooth_vec(raw, sig=SMOOTH):
     k = np.exp(-0.5 * (np.arange(-3 * sig, 3 * sig + 1) / sig) ** 2); k /= k.sum()
     return np.stack([np.convolve(np.pad(dil[:, j], 3 * sig, mode="edge"), k, mode="valid") for j in range(raw.shape[1])], 1)
 
+# 0a. wrist rotation limits off on every gripping hand: they held the fist 16-33 deg off the tube that
+#     07_tube_grip had aligned it to, so poles / rims ran diagonally through palms and thumbs.
+for rn in ("W1", "W2", "Driver1", "Driver"):
+    for s_ in "LR":
+        for c_ in O[rn].pose.bones["wrist." + s_].constraints:
+            if c_.type == 'LIMIT_ROTATION': c_.influence = 0.0
+print("UNCLIP wrist limits off", flush=True)
+
+# 0b. W2's carry pose held the pole along her own arm and thigh (no push or tilt cleared it). While she carries
+#     it, her right-hand target, the roller and her right fingers copy W1's carry relative to the chest (W1
+#     carries the same roller cleanly; overhead shot, painters ~60 px), eased in and out over CEASE frames.
+CEASE = 15
+def carried(on):
+    return (O[on].matrix_world @ Vector((0, 1.45, 0))).z > 1.0
+cf = []
+for f in F:
+    sc.frame_set(f)
+    if carried("Roller2") and carried("Roller1"): cf.append(f)
+if cf:
+    c0, c1 = cf[0], cf[-1]
+    win = [f for f in F if c0 - CEASE <= f <= c1 + CEASE]
+    def wgt(f):
+        d = min(f - (c0 - CEASE), (c1 + CEASE) - f) / float(CEASE); d = max(0.0, min(1.0, d)); return d * d * (3 - 2 * d)
+    R1, R2 = O["W1"], O["W2"]; FB = ["finger%d-%d.R" % (k, j) for k in range(1, 6) for j in (1, 2, 3)]
+    D = {}
+    for f in win:                                   # read everything first
+        sc.frame_set(f)
+        C1 = R1.matrix_world @ R1.pose.bones["spine01"].matrix; C2 = R2.matrix_world @ R2.pose.bones["spine01"].matrix
+        T = C2 @ C1.inverted()
+        D[f] = dict(T=T, ik1=R1.matrix_world @ R1.pose.bones["IK_hand.R"].matrix, ro1=O["Roller1"].matrix_world.copy(),
+                    fi1={b: R1.pose.bones[b].rotation_quaternion.copy() for b in FB},
+                    fi2={b: R2.pose.bones[b].rotation_quaternion.copy() for b in FB},
+                    ikl=R2.pose.bones["IK_hand.R"].location.copy(), ikq=R2.pose.bones["IK_hand.R"].rotation_quaternion.copy(),
+                    rl=O["Roller2"].location.copy(), rq=O["Roller2"].rotation_quaternion.copy())
+    pb = R2.pose.bones["IK_hand.R"]; ML = pb.bone.matrix_local
+    for f in win:
+        d = D[f]; w = wgt(f)
+        B = ML.inverted() @ R2.matrix_world.inverted() @ d["T"] @ d["ik1"]; bl, bq, _ = B.decompose()
+        pb.location = d["ikl"].lerp(bl, w); pb.rotation_quaternion = d["ikq"].slerp(bq, w)
+        pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
+        rl, rq, _ = (d["T"] @ d["ro1"]).decompose(); ob = O["Roller2"]
+        ob.location = d["rl"].lerp(rl, w); ob.rotation_quaternion = d["rq"].slerp(rq, w)
+        ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_quaternion", frame=f)
+        for b in FB:
+            q = R2.pose.bones[b]; q.rotation_quaternion = d["fi2"][b].slerp(d["fi1"][b], w); q.keyframe_insert("rotation_quaternion", frame=f, group=b)
+    print("UNCLIP W2 carry copied from W1", c0, c1, "keyed", len(win), flush=True)
+
 # 1. painters: roller + holding hands off the body ----------------------------------------------------
 WEAR = {}
 for rn, on in PAINT:
