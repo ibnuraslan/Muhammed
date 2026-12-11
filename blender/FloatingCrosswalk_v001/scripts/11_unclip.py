@@ -18,6 +18,9 @@ Runs after 07_tube_grip / 08_merge_halves. body_prop_cross still found three kin
    from every character body that has the "body" Mask.
 4. The painters' right hands hold the pole 6 cm below its top, so thumbs crossed the end cap: the pole mesh is
    extended 7 cm upward at the top.
+5. Snap turns in the walk keys (W1 at 555, W2 at 495 and 619: 84-133 deg in two frames) are eased over 24 frames.
+6. Wrist rotation limits are off on gripping hands; the red car's wheel mesh turns 60 deg (spokes off the hands);
+   W2's carry copies W1's relative to the chest; a palm / thumb / forearm on a pole moves the pole instead.
 Every value is solved in memory first; all original values are read before any key is written.
 """
 import bpy, bmesh, sys, os, math
@@ -133,6 +136,22 @@ def smooth_vec(raw, sig=SMOOTH):
     k = np.exp(-0.5 * (np.arange(-3 * sig, 3 * sig + 1) / sig) ** 2); k /= k.sum()
     return np.stack([np.convolve(np.pad(dil[:, j], 3 * sig, mode="edge"), k, mode="valid") for j in range(raw.shape[1])], 1)
 
+# 0c. snap turns in the 03_animate walk keys (painter turns 84-133 deg in 2 frames: a visible twitch, and the pole
+#     swings through the body): root, hand targets and the roller lose their keys within SNAP_HALF frames of the
+#     snap, so the turn eases between the surrounding keys (feet keep their keys).
+SNAP_HALF = 12
+SNAPS = [("W2", 495, "Roller2"), ("W1", 555, "Roller1"), ("W2", 619, "Roller2")]
+for rn, fs_, on in SNAPS:
+    n = 0
+    for ob_, test in ((O[rn], lambda dp: '"root"' in dp or "IK_hand" in dp), (O[on], lambda dp: True)):
+        for fc in fcurves(ob_):
+            if not test(fc.data_path): continue
+            for kp in [k for k in fc.keyframe_points if abs(k.co.x - fs_) < SNAP_HALF][::-1]: fc.keyframe_points.remove(kp); n += 1
+            for kp in fc.keyframe_points:
+                if abs(kp.co.x - fs_) < SNAP_HALF + 4: kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
+            fc.update()
+    print("UNCLIP snap turn eased", rn, fs_, "keys removed", n, flush=True)
+
 # 0a. wrist rotation limits off on every gripping hand: they held the fist 16-33 deg off the tube that
 #     07_tube_grip had aligned it to, so poles / rims ran diagonally through palms and thumbs.
 for rn in ("W1", "W2", "Driver1", "Driver"):
@@ -213,8 +232,10 @@ for it in range(5 if FP else 0):
             P = np.concatenate(P); Mi = np.array(M.inverted()); L = P @ Mi[:3, :3].T + Mi[:3, 3]
             L = L[(L[:, 1] > -TOP_EXT - 0.03) & (L[:, 1] < POLE_END + 0.03)]; Lc = L
             off = np.zeros(2); need = POLE_R + CLEAR
-            ground = (M @ Vector((0, 1.45, 0))).z < 1.0
-            if ground and len(L):                     # painting: the hand rests on the belly -> push straight out
+            sz = (M @ Vector((0, 1.45, 0))).z
+            ground = sz < 1.0                          # hands move with the pole (painting and lifting)
+            paint = sz < 0.3                           # roller on the road: belly push from the spine
+            if paint and len(L):                     # painting: the hand rests on the belly -> push straight out
                 L = L[L[:, 1] < 0.35]                      # only the belly at the top end (clearing the legs too
                 hit = L[np.hypot(L[:, 0], L[:, 2]) < need]   # pushed 18 cm, out of the arms' reach); straight out
                                                              # from the spine (a contact-based push slides along it)
@@ -301,8 +322,9 @@ CH = {}                                   # (rn, s, chain) -> (vertex idx, edge 
 for rn, kind, on in JOBS:
     b = BODY[rn]; lab = labels(b, O[rn]); E = np.array([e.vertices[:] for e in b.data.edges])
     for s in "LR":
-        for k in ("1", "2", "3", "4", "5", "palm"):
-            if k == "palm": m = np.array([l.startswith(("metacarpal", "wrist")) and l.endswith("." + s) for l in lab])
+        for k in ("1", "2", "3", "4", "5", "palm", "arm"):
+            if k == "arm": m = np.array([l.startswith("lowerarm") and l.endswith("." + s) for l in lab])
+            elif k == "palm": m = np.array([l.startswith(("metacarpal", "wrist")) and l.endswith("." + s) for l in lab])
             else: m = np.array([l.startswith("finger%s-" % k) and l.endswith("." + s) for l in lab])
             idx = np.nonzero(m)[0]; em = m[E[:, 0]] | m[E[:, 1]]
             CH[(rn, s, k)] = (idx, E[em])
@@ -353,12 +375,13 @@ for f in F:
         t = prop_tree(on, dg); co = world_co(BODY[rn], dg)
         if len(co) != len(BODY[rn].data.vertices): continue
         for s in sides:
-            for k in ("palm", "1", "2", "3", "4", "5"):
+            for k in ("arm", "palm", "1", "2", "3", "4", "5"):
+                if k == "arm" and kind != "pole": continue
                 idx, E = CH[(rn, s, k)]
-                mg = 0.0 if k == "palm" else MARGIN
+                mg = 0.0 if k in ("palm", "arm") else MARGIN
                 if not len(idx) or not chain_bad(t, co, idx, E, mg): continue
                 nbad += 1; ok = None
-                if k in ("palm", "1") and kind == "pole":   # (an opening thumb swings INTO the pole)     # the arm can't reach further (07 reach residual 24-35 mm):
+                if k in ("arm", "palm", "1") and kind == "pole":   # (an opening thumb swings INTO the pole)     # the arm can't reach further (07 reach residual 24-35 mm):
                     pc = Vector(co[idx].mean(0)); nrm = (pc - centre(kind, on, pc)).normalized()   # pole moves instead,
                     ob = O[on]; l0 = ob.location.copy()   # the other holding hand with it
                     oth = [s2 for s2 in sides if s2 != s]; L0 = {s2: PB["IK_hand." + s2].location.copy() for s2 in oth}
