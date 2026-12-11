@@ -273,7 +273,10 @@ def roller_aim(rn, on):
     fr = [f for f in range(F0, F1 + 1) if wgt(f) > 0]
     ORIG = {}
     for f in fr:
-        sc.frame_set(f); ORIG[f] = (obj.matrix_world.copy(), Mw @ PB["IK_hand.R"].matrix.translation)
+        sc.frame_set(f)
+        P = PB["IK_hand.R"].matrix.translation; sh = PB["upperarm01.R"].head; L = arm_len(rig, "R") * 0.9
+        if (P - sh).length > L: P = sh + (P - sh).normalized() * L      # aim at a point the arm can reach
+        ORIG[f] = (obj.matrix_world.copy(), Mw @ P)
     up = Vector((0, 0, 1))
     for f in fr:
         M, P = ORIG[f]; S = M @ Vector((0, SLEEVE_Y, 0)); o_off = M.inverted() @ S   # local sleeve point
