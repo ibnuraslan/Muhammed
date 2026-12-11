@@ -189,7 +189,7 @@ for rn, on in PAINT:
         WEAR[rn].append((c, labels(c, O[rn])))
 HANDISH = ("finger", "metacarpal", "wrist", "lowerarm")
 FP = [f for f in F if f <= P1_END]
-for it in range(3 if FP else 0):
+for it in range(5 if FP else 0):
     RAW = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; ROT = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}
     PIV = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; MW = {}; REACH = {}; CARRY = {rn: np.zeros(len(FP)) for rn, _ in PAINT}; HELD = {(rn, s): np.zeros(len(FP)) for rn, _ in PAINT for s in "LR"}
     ORIG = {}
@@ -331,6 +331,7 @@ def chain_bad(t, co, idx, E, margin=MARGIN):
     return False
 
 OPEN = (0.08, 0.16, 0.25)
+OPEN_THUMB = (0.1, 0.2, 0.3, 0.45, 0.6, 0.75)   # a thumb may open further than the fingers
 PUSH = (0.002, 0.004, 0.006, 0.008, 0.010, 0.012, 0.014)
 FIX = {}            # (rn, s, k) -> {frame: open fraction}; (rn, s, "palm") -> {frame: world push vector}
 ORIGR = {}; ORIGL = {}; ORIGO = {}; FIXP = {}
@@ -388,11 +389,11 @@ for f in F:
                     co = world_co(BODY[rn], dg); FIX.setdefault((rn, s, k), {})[f] = np.array(ok[:])
                 else:
                     bns = ["finger%s-%d.%s" % (k, j, s) for j in (1, 2, 3)]; q0 = {bn: PB[bn].rotation_quaternion.copy() for bn in bns}
-                    for u in OPEN:
+                    for u in (OPEN_THUMB if k == "1" else OPEN):
                         for bn in bns: PB[bn].rotation_quaternion = q0[bn].slerp(Quaternion(), u)
                         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); co2 = world_co(BODY[rn], dg)
                         if not chain_bad(t, co2, idx, E, MARGIN): ok = u; break
-                    if ok is None: ok = OPEN[-1]
+                    if ok is None: ok = (OPEN_THUMB if k == "1" else OPEN)[-1]
                     for bn in bns: PB[bn].rotation_quaternion = q0[bn].slerp(Quaternion(), ok)
                     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); co = world_co(BODY[rn], dg)
                     FIX.setdefault((rn, s, k), {})[f] = ok
