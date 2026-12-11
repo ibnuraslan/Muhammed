@@ -6,8 +6,9 @@ Runs after 07_tube_grip / 08_merge_halves. body_prop_cross still found three kin
 1. Painters: the pole's top end, beside the gripping right hand, sank ~8 mm into the belly while painting, and
    while carrying, the 07 re-grip pulled the right upper arm back into the pole that 09 had cleared.
    -> the roller AND the IK targets of the hands holding it move together, sideways off the body (the grip is
-   untouched). Offsets are measured on the evaluated body + clothes (hands and forearms of holding hands
-   excluded), dilated and smoothed over time, and re-measured twice.
+   untouched); painting poles go straight out from the spine. While carried (overhead shot, painters ~60 px)
+   only the pole moves (moving the hand dragged the arm back into it). Offsets are measured on the evaluated
+   body + clothes (hands and forearms of holding hands excluded), dilated, smoothed, re-measured twice.
 2. Fingertips ~1 mm inside a pole / rim on in-between frames (fists are keyed every few frames).
    -> per frame, a finger whose edges cross the prop surface or whose skin is within MARGIN of it is opened
    (rotation slerped toward the flat rest pose) until it clears; a palm that touches it moves its IK target
@@ -15,6 +16,8 @@ Runs after 07_tube_grip / 08_merge_halves. body_prop_cross still found three kin
 3. MPFB helper geometry (tights/skirt helpers) that each body's Mask modifier removes at render still crossed props
    in the checker (it turns Mask off): the POV driver's thighs. The never-rendered helper vertices are deleted
    from every character body that has the "body" Mask.
+4. The painters' right hands hold the pole 6 cm below its top, so thumbs crossed the end cap: the pole mesh is
+   extended 7 cm upward at the top.
 Every value is solved in memory first; all original values are read before any key is written.
 """
 import bpy, bmesh, sys, os, math
@@ -53,6 +56,19 @@ for rn in ("W1", "W2", "Driver1", "Driver"):
         bmesh.ops.delete(bm, geom=dead, context='VERTS'); bm.to_mesh(b.data); bm.free(); b.data.update()
         print("UNCLIP helper verts deleted", rn, n, flush=True)
 
+# 4. the painters' right hands grip 6 cm below the pole's top, so thumbs crossed its end cap: the pole's top
+#    end is extended upward (the hand now wraps round tube, not the cap) -----------------------------------
+TOP_EXT = 0.07
+for on in ("Roller1", "Roller2"):
+    me = O[on].data
+    if O[on].get("top_ext"): continue
+    for v in me.vertices:
+        if v.co.y < 0.01: v.co.y -= TOP_EXT
+    me.update()
+    for o2 in O:
+        if o2.type == 'MESH' and o2.data == me: o2["top_ext"] = TOP_EXT
+    print("UNCLIP pole top extended", on, me.name, flush=True)
+
 MODS = []
 for o in O:
     for m in getattr(o, "modifiers", []):
@@ -80,7 +96,7 @@ def centre(kind, on, p):
     M = O[on].matrix_world
     if kind == "pole":
         d = (M.to_3x3() @ Vector((0, 1, 0))).normalized(); h = M.translation
-        return h + d * max(0.0, min(POLE_END, (p - h).dot(d)))
+        return h + d * max(-O[on].get("top_ext", 0.0), min(POLE_END, (p - h).dot(d)))
     c, n, R = RIM[on]; Mi = M.inverted(); q = np.array((Mi @ p)[:]); v = q - c; v = v - n * (v @ n)
     if np.linalg.norm(v) < 1e-9: return M @ Vector(c.tolist())
     return M @ Vector((c + v / np.linalg.norm(v) * R).tolist())
@@ -118,7 +134,7 @@ HANDISH = ("finger", "metacarpal", "wrist", "lowerarm")
 FP = [f for f in F if f <= P1_END]
 for it in range(3 if FP else 0):
     RAW = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; ROT = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}
-    PIV = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; MW = {}; HELD = {(rn, s): np.zeros(len(FP)) for rn, _ in PAINT for s in "LR"}
+    PIV = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; MW = {}; CARRY = {rn: np.zeros(len(FP)) for rn, _ in PAINT}; HELD = {(rn, s): np.zeros(len(FP)) for rn, _ in PAINT for s in "LR"}
     ORIG = {}
     for i, f in enumerate(FP):
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
@@ -137,7 +153,7 @@ for it in range(3 if FP else 0):
                 hand = np.array([l.startswith(HANDISH[:3]) for l in lab]) if len(lab) == len(co) else np.zeros(len(co), bool)
                 P.append(co[~(bad | hand)])
             P = np.concatenate(P); Mi = np.array(M.inverted()); L = P @ Mi[:3, :3].T + Mi[:3, 3]
-            L = L[(L[:, 1] > -0.03) & (L[:, 1] < POLE_END + 0.03)]; Lc = L
+            L = L[(L[:, 1] > -TOP_EXT - 0.03) & (L[:, 1] < POLE_END + 0.03)]; Lc = L
             off = np.zeros(2); need = POLE_R + CLEAR
             ground = (M @ Vector((0, 1.45, 0))).z < 1.0
             if ground and len(L):                     # painting: the hand rests on the belly -> push straight out
@@ -158,16 +174,9 @@ for it in range(3 if FP else 0):
                 dirs = -xz[m] / np.maximum(r[m], 1e-6)[:, None]; w = need - r[m]
                 d = (dirs * w[:, None]).sum(0); d /= max(np.linalg.norm(d), 1e-9); off = off + d * w.max()
             if np.linalg.norm(off) > 0:
-                if ground: RAW[rn][i] = np.array(M.to_3x3() @ Vector((off[0], 0.0, off[1])))
-                else:                                   # carried: moving the hand drags the arm along, so the pole
-                    hit = Lc[np.hypot(Lc[:, 0], Lc[:, 2]) < need]   # tilts about the right hand's grip instead
-                    yc = float(hit[:, 1].mean()) if len(hit) else POLE_END / 2
-                    wR = M.inverted() @ (Mw @ rig.pose.bones["IK_hand.R"].matrix.translation)
-                    yp = min(max(wR.y, 0.0), POLE_END); lev = yc - yp
-                    if abs(lev) < 0.15: lev = 0.15 if lev >= 0 else -0.15
-                    ax = (M.to_3x3() @ Vector((0, 1, 0))).normalized(); dw = (M.to_3x3() @ Vector((off[0], 0.0, off[1])))
-                    ROT[rn][i] = np.array(ax.cross(dw.normalized()) * (dw.length / lev))
-                    PIV[rn][i] = np.array((M @ Vector((0, yp, 0)))[:])
+                RAW[rn][i] = np.array(M.to_3x3() @ Vector((off[0], 0.0, off[1])))
+                CARRY[rn][i] = 0.0 if ground else 1.0     # carried (overhead shot, painters ~60 px): only the pole
+                                                          # moves; moving the hand drags the arm back into it
     moved = 0
     for rn, on in PAINT:
         raw = RAW[rn]; npush = int((np.linalg.norm(raw, axis=1) > 0).sum()); nrot = int((np.linalg.norm(ROT[rn], axis=1) > 0).sum())
@@ -190,7 +199,7 @@ for it in range(3 if FP else 0):
         Ai = rig.matrix_world.inverted().to_3x3()
         HW = {}
         for s in "LR":
-            HW[s] = np.convolve(np.pad(HELD[(rn, s)], 9, mode="edge"), np.ones(19) / 19, mode="valid")
+            HW[s] = np.convolve(np.pad(HELD[(rn, s)] * (1 - CARRY[rn]), 9, mode="edge"), np.ones(19) / 19, mode="valid")
         for i, f in enumerate(FP):
             if np.linalg.norm(sm[i]) < 1e-4: continue
             ob.location = ORIG[(on, f)] + Vector(sm[i]); ob.keyframe_insert("location", frame=f)
@@ -201,8 +210,8 @@ for it in range(3 if FP else 0):
                 key_ik(rig, s, f, ORIG[(rn, s, f)] + dl)
     if not moved: break
 
-# 2. fingers and palms off the props (off by default: opening fingers / pushing palms broke the grips) ----
-if os.environ.get("UNCLIP_HANDS", "0") != "1":
+# 2. fingers and palms off the props (gently: opening fingers far / pushing palms 12 mm broke the grips) ---
+if os.environ.get("UNCLIP_HANDS", "1") != "1":
     for m, v in MODS: m.show_viewport = v
     bpy.ops.wm.save_as_mainfile(filepath=OUT); sys.exit(0) if bpy.app.background else None
 # 2. fingers and palms off the props --------------------------------------------------------------------
@@ -240,8 +249,8 @@ def chain_bad(t, co, idx, E, margin=MARGIN):
         if L > 1e-7 and t.ray_cast(p, d / L, L)[0] is not None: return True
     return False
 
-OPEN = (0.1, 0.2, 0.3)
-PUSH = (0.002, 0.004)
+OPEN = (0.08, 0.16, 0.25)
+PUSH = (0.002, 0.004, 0.006, 0.008, 0.010, 0.012, 0.014)
 FIX = {}            # (rn, s, k) -> {frame: open fraction}; (rn, s, "palm") -> {frame: world push vector}
 ORIGR = {}; ORIGL = {}
 nbad = 0
