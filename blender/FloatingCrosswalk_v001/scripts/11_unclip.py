@@ -20,7 +20,7 @@ Runs after 07_tube_grip / 08_merge_halves. body_prop_cross still found three kin
    extended 7 cm upward at the top.
 5. Snap turns in the walk keys (W1 at 555, W2 at 495 and 619: 84-133 deg in two frames) are eased over 24 frames.
 6. Wrist rotation limits are off on gripping hands; the red car's wheel mesh turns 60 deg (spokes off the hands);
-   W2's carry copies W1's relative to the chest; a palm / thumb / forearm on a pole moves the pole instead.
+   carried rollers rest on the right shoulder (step 0b); a palm / thumb / forearm on a pole moves the pole instead.
 Every value is solved in memory first; all original values are read before any key is written.
 """
 import bpy, bmesh, sys, os, math
@@ -143,7 +143,7 @@ SNAP_HALF = 12
 SNAPS = [("W2", 495, "Roller2"), ("W1", 555, "Roller1"), ("W2", 619, "Roller2")]
 for rn, fs_, on in SNAPS:
     n = 0
-    for ob_, test in ((O[rn], lambda dp: '"root"' in dp or "IK_hand" in dp), (O[on], lambda dp: True)):
+    for ob_, test in ((O[rn], lambda dp: '"root"' in dp or "IK_hand.L" in dp),):   # (right hand + roller: shoulder carry)
         for fc in fcurves(ob_):
             if not test(fc.data_path): continue
             for kp in [k for k in fc.keyframe_points if abs(k.co.x - fs_) < SNAP_HALF][::-1]: fc.keyframe_points.remove(kp); n += 1
@@ -160,44 +160,63 @@ for rn in ("W1", "W2", "Driver1", "Driver"):
             if c_.type == 'LIMIT_ROTATION': c_.influence = 0.0
 print("UNCLIP wrist limits off", flush=True)
 
-# 0b. W2's carry pose held the pole along her own arm and thigh (no push or tilt cleared it). While she carries
-#     it, her right-hand target, the roller and her right fingers copy W1's carry relative to the chest (W1
-#     carries the same roller cleanly; overhead shot, painters ~60 px), eased in and out over CEASE frames.
-CEASE = 15
-def carried(on):
-    return (O[on].matrix_world @ Vector((0, 1.45, 0))).z > 1.0
-cf = []
-for f in F:
-    sc.frame_set(f)
-    if carried("Roller2") and carried("Roller1"): cf.append(f)
-if cf:
-    c0, c1 = cf[0], cf[-1]
-    win = [f for f in F if c0 - CEASE <= f <= c1 + CEASE]
-    def wgt(f):
-        d = min(f - (c0 - CEASE), (c1 + CEASE) - f) / float(CEASE); d = max(0.0, min(1.0, d)); return d * d * (3 - 2 * d)
-    R1, R2 = O["W1"], O["W2"]; FB = ["finger%d-%d.R" % (k, j) for k in range(1, 6) for j in (1, 2, 3)]
-    D = {}
-    for f in win:                                   # read everything first
+# 0b. Shoulder carry. The animated carries held the pole along the painters' own arms and thighs; pushing, tilting
+#     and copying W1's carry onto W2 all left crossings. While a roller is up (sleeve above 1 m) it now rests on the
+#     painter's right shoulder: fixed to the chest frame, SH_UP above the shoulder joint, rising SH_ANG deg toward the
+#     back, with the right hand gripping it SH_FRONT before the shoulder using that painter's own clean painting
+#     grip (wrist-to-pole relation and fingers from frame REF). Probe: >= 30 mm axis clearance on every carry frame
+#     of both painters. Eased in and out over CEASE frames.
+CEASE = 15; SH_UP = 0.12; SH_ANG = 30.0; SH_FRONT = 0.40; REF = {"W1": 200, "W2": 420}
+FB = ["finger%d-%d.R" % (k, j) for k in range(1, 6) for j in (1, 2, 3)]
+def sh_frame(r):
+    PB = r.pose.bones; Mw = r.matrix_world
+    right = (Mw @ PB["shoulder01.R"].head) - (Mw @ PB["shoulder01.L"].head); right.z = 0; right.normalize()
+    up = Vector((0, 0, 1)); fwd = up.cross(right).normalized()
+    a = math.radians(SH_ANG); d = (-fwd * math.cos(a) + up * math.sin(a)).normalized()
+    return right, d, (Mw @ PB["shoulder01.R"].tail) + up * SH_UP
+def pole_matrix(right, d, S, roll, yg):
+    x0 = (right - d * right.dot(d)).normalized(); x = Matrix.Rotation(roll, 3, d) @ x0; z = x.cross(d).normalized()
+    R = Matrix((x, d, z)).transposed(); M = R.to_4x4(); M.translation = S - d * (SH_FRONT + yg); return M
+for rn, on in PAINT:
+    r = O[rn]; PB = r.pose.bones; pb = PB["IK_hand.R"]; ML = pb.bone.matrix_local
+    car = []
+    for f in F:
         sc.frame_set(f)
-        C1 = R1.matrix_world @ R1.pose.bones["spine01"].matrix; C2 = R2.matrix_world @ R2.pose.bones["spine01"].matrix
-        T = C2 @ C1.inverted()
-        D[f] = dict(T=T, ik1=R1.matrix_world @ R1.pose.bones["IK_hand.R"].matrix, ro1=O["Roller1"].matrix_world.copy(),
-                    fi1={b: R1.pose.bones[b].rotation_quaternion.copy() for b in FB},
-                    fi2={b: R2.pose.bones[b].rotation_quaternion.copy() for b in FB},
-                    ikl=R2.pose.bones["IK_hand.R"].location.copy(), ikq=R2.pose.bones["IK_hand.R"].rotation_quaternion.copy(),
-                    rl=O["Roller2"].location.copy(), rq=O["Roller2"].rotation_quaternion.copy())
-    pb = R2.pose.bones["IK_hand.R"]; ML = pb.bone.matrix_local
-    for f in win:
-        d = D[f]; w = wgt(f)
-        B = ML.inverted() @ R2.matrix_world.inverted() @ d["T"] @ d["ik1"]; bl, bq, _ = B.decompose()
-        pb.location = d["ikl"].lerp(bl, w); pb.rotation_quaternion = d["ikq"].slerp(bq, w)
-        pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
-        rl, rq, _ = (d["T"] @ d["ro1"]).decompose(); ob = O["Roller2"]
-        ob.location = d["rl"].lerp(rl, w); ob.rotation_quaternion = d["rq"].slerp(rq, w)
-        ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_quaternion", frame=f)
-        for b in FB:
-            q = R2.pose.bones[b]; q.rotation_quaternion = d["fi2"][b].slerp(d["fi1"][b], w); q.keyframe_insert("rotation_quaternion", frame=f, group=b)
-    print("UNCLIP W2 carry copied from W1", c0, c1, "keyed", len(win), flush=True)
+        if (O[on].matrix_world @ Vector((0, 1.45, 0))).z > 1.0: car.append(f)
+    runs = []
+    for f in car:
+        if runs and f <= runs[-1][1] + 3: runs[-1][1] = f
+        else: runs.append([f, f])
+    runs = [x for x in runs if x[1] - x[0] >= 10]
+    if not runs: continue
+    sc.frame_set(REF[rn])
+    Rel = O[on].matrix_world.inverted() @ (r.matrix_world @ PB["wrist.R"].matrix); yg = Rel.translation.y
+    FI = {b: PB[b].rotation_quaternion.copy() for b in FB}
+    for c0, c1 in runs:
+        win = [f for f in F if c0 - CEASE <= f <= c1 + CEASE]
+        def wgt(f):
+            d_ = min(f - (c0 - CEASE), (c1 + CEASE) - f) / float(CEASE); d_ = max(0.0, min(1.0, d_)); return d_ * d_ * (3 - 2 * d_)
+        D = {}
+        for f in win:                                    # read everything first
+            sc.frame_set(f)
+            D[f] = dict(ax=sh_frame(r), wo=r.matrix_world @ PB["wrist.R"].matrix, ikl=pb.location.copy(), ikq=pb.rotation_quaternion.copy(),
+                        rl=O[on].location.copy(), rq=O[on].rotation_quaternion.copy(), fi={b: PB[b].rotation_quaternion.copy() for b in FB},
+                        Mw=r.matrix_world.copy())
+        m = D[(c0 + c1) // 2] if (c0 + c1) // 2 in D else D[win[len(win) // 2]]
+        best = min(range(0, 360, 10), key=lambda g: (pole_matrix(*m["ax"], math.radians(g), yg) @ Rel).to_quaternion()
+                   .rotation_difference(m["wo"].to_quaternion()).angle)
+        roll = math.radians(best)
+        for f in win:
+            d_ = D[f]; w = wgt(f); P = pole_matrix(*d_["ax"], roll, yg)
+            B = ML.inverted() @ d_["Mw"].inverted() @ (P @ Rel); bl, bq, _ = B.decompose()
+            pb.location = d_["ikl"].lerp(bl, w); pb.rotation_quaternion = d_["ikq"].slerp(bq, w)
+            pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
+            pl, pq, _ = P.decompose(); ob = O[on]
+            ob.location = d_["rl"].lerp(pl, w); ob.rotation_quaternion = d_["rq"].slerp(pq, w)
+            ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_quaternion", frame=f)
+            for b in FB:
+                q = PB[b]; q.rotation_quaternion = d_["fi"][b].slerp(FI[b], w); q.keyframe_insert("rotation_quaternion", frame=f, group=b)
+        print("UNCLIP shoulder carry", rn, c0, c1, "roll deg", best, "keyed", len(win), flush=True)
 
 # 1. painters: roller + holding hands off the body ----------------------------------------------------
 WEAR = {}
