@@ -191,7 +191,7 @@ HANDISH = ("finger", "metacarpal", "wrist", "lowerarm")
 FP = [f for f in F if f <= P1_END]
 for it in range(3 if FP else 0):
     RAW = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; ROT = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}
-    PIV = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; MW = {}; CARRY = {rn: np.zeros(len(FP)) for rn, _ in PAINT}; HELD = {(rn, s): np.zeros(len(FP)) for rn, _ in PAINT for s in "LR"}
+    PIV = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; MW = {}; REACH = {}; CARRY = {rn: np.zeros(len(FP)) for rn, _ in PAINT}; HELD = {(rn, s): np.zeros(len(FP)) for rn, _ in PAINT for s in "LR"}
     ORIG = {}
     for i, f in enumerate(FP):
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
@@ -203,6 +203,7 @@ for it in range(3 if FP else 0):
             for s in "LR":
                 w = Mw @ rig.pose.bones["IK_hand." + s].matrix.translation
                 held[s] = (w - centre("pole", on, w)).length < HOLD; HELD[(rn, s)][i] = float(held[s])
+                REACH[(rn, s, i)] = (w, Mw @ rig.pose.bones["upperarm01." + s].head)
             P = []
             for c, lab in WEAR[rn]:
                 co = world_co(c, dg)
@@ -242,7 +243,28 @@ for it in range(3 if FP else 0):
         print("UNCLIP pass", it, rn, "t", int(time.time() - T0), "frames pushed", npush, "max mm", round(float(np.linalg.norm(raw, axis=1).max()) * 1000, 1),
               "frames tilted", nrot, "max deg", round(math.degrees(float(np.linalg.norm(ROT[rn], axis=1).max())), 1), flush=True)
         if not npush and not nrot: continue
-        moved += 1; sm = smooth_vec(raw); rig = O[rn]; ob = O[on]
+        moved += 1; rig = O[rn]; ob = O[on]
+        # painting: a short window (the belly is touched only while the roller is pulled back; the same push
+        # smeared into the push-out strokes overstretched the arms), carrying: the long one
+        sm = smooth_vec(raw * (1 - CARRY[rn])[:, None], 2) + smooth_vec(raw * CARRY[rn][:, None])
+        BL = rig.data.bones; AL = {s: sum(BL[n + s].length for n in ("upperarm01.", "upperarm02.", "lowerarm01.", "lowerarm02."))
+                                      * rig.matrix_world.to_scale().x for s in "LR"}
+        HW0 = {s: np.convolve(np.pad(HELD[(rn, s)] * (1 - CARRY[rn]), 9, mode="edge"), np.ones(19) / 19, mode="valid") for s in "LR"}
+        nclamp = 0
+        for i in range(len(FP)):                     # every holding hand keeps 15 mm of reach
+            v = Vector(sm[i]); k = 1.0
+            for s in "LR":
+                if HW0[s][i] < 1e-3 or (rn, s, i) not in REACH: continue
+                w, sh = REACH[(rn, s, i)]; lim = AL[s] - 0.015
+                if (w + v * HW0[s][i] - sh).length <= lim: continue
+                lo_, hi_ = 0.0, k
+                for _ in range(20):
+                    mid = (lo_ + hi_) / 2
+                    if (w + v * (mid * HW0[s][i]) - sh).length <= lim: lo_ = mid
+                    else: hi_ = mid
+                k = min(k, lo_)
+            if k < 1.0: sm[i] *= k; nclamp += 1
+        print("UNCLIP", rn, "pushes cut to keep reach", nclamp, flush=True)
         if nrot:
             rs = smooth_vec(ROT[rn]); pv = PIV[rn].copy(); have = np.linalg.norm(ROT[rn], axis=1) > 0
             for i in range(len(FP)):                     # pivot of frames without a tilt: nearest tilted frame's
