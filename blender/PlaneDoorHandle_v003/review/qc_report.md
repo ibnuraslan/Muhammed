@@ -1,4 +1,16 @@
-# C07 self-QC: v002 (preview #19)
+# C07 self-QC: v003 (preview #23)
+
+## v003: finger pass (director)
+- **Finger scan on the packed file:** 0 hits in 723 frames, down from 19 in v002.
+- **Grips:** fitted every frame, then a final re-check pass over the finished animation.
+- **Open hand on release:** at the blow-out and when he lets go of the lever.
+- **Full-res crops checked:** f34, f46, f300, f871, f1204 and f1700.
+- **Render check:** PASS, 67.3 / 58.3 / 60.1 s per frame.
+- **Texture check:** CLEAN.
+- **qa_check:** only ROLL f580/583 (the intended overhead look).
+- **clip_scan:** 0 hits between characters.
+
+# v002 notes (still valid)
 
 `review/preview.mp4` is the moving preview of the delivered build, with the client VO and the SFX bed mixed in:
 - every 5th frame, 270×480, played at real speed
