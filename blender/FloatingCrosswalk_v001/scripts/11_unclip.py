@@ -214,7 +214,9 @@ for it in range(3 if FP else 0):
             off = np.zeros(2); need = POLE_R + CLEAR
             ground = (M @ Vector((0, 1.45, 0))).z < 1.0
             if ground and len(L):                     # painting: the hand rests on the belly -> push straight out
-                hit = L[np.hypot(L[:, 0], L[:, 2]) < need]   # from the spine (a contact-based push slides along it)
+                L = L[L[:, 1] < 0.35]                      # only the belly at the top end (clearing the legs too
+                hit = L[np.hypot(L[:, 0], L[:, 2]) < need]   # pushed 18 cm, out of the arms' reach); straight out
+                                                             # from the spine (a contact-based push slides along it)
                 if len(hit):
                     sp = Mw @ rig.pose.bones["spine03"].head; yc = float(hit[:, 1].mean())
                     pc = M @ Vector((0, yc, 0)); v = pc - sp; v.z = 0
@@ -343,10 +345,10 @@ for f in F:
                         ob.location = l0 + v
                         for s2 in oth: PB["IK_hand." + s2].location = L0[s2] + Ai[s2] @ v
                         bpy.context.view_layer.update(); return bpy.context.evaluated_depsgraph_get()
-                    for d in PUSH + (0.017, 0.020):
+                    for d in PUSH + (0.017, 0.020, 0.025, 0.030, 0.035, 0.040):
                         dg = setp(-nrm * d); t2 = prop_tree(on, dg); co2 = world_co(BODY[rn], dg)
                         if not chain_bad(t2, co2, idx, E, 0.0): ok = -nrm * d; break
-                    if ok is None: ok = -nrm * 0.020
+                    if ok is None: ok = -nrm * 0.040
                     dg = setp(ok); t = prop_tree(on, dg); co = world_co(BODY[rn], dg)
                     FIXP.setdefault(on, {})[f] = np.array(ok[:])
                     for s2 in oth:
