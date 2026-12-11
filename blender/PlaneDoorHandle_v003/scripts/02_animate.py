@@ -1295,5 +1295,27 @@ sc.frame_start, sc.frame_end = 1, END
 fs(1)
 json.dump(dict(beats=TAB, pulls=PULLS, events=dict(BLOW=F_BLOW, SP0=F_SP0, SUCK=F_SUCK, REW0=F_REW0, REW1=F_REW1, RISE=F_RISE0, TOP=F_TOP, DOWN=F_DOWN, ALARM=F_ALARM, ALARM_END=E("B5") - 30, FA0=F_FA0, GRAB=F_GRAB, REL=F_REL, DOORWAY=F_DOORWAY, CK=F_CK, TALK0=S("B6", 0.6), TALK1=S("B6", 4.6), WS=F_WS, OUT=F_OUT, IN1=F_IN1, OUT2=F_OUT2, LOW=F_LOW, TD=F_TD, IN2=F_IN2, END=END)), open(os.path.join(os.path.dirname(OUT), "beats_used.json"), "w"), indent=1)
 json.dump(LOG, open(os.path.join(os.path.dirname(OUT), "animate_log.json"), "w"), indent=0)
+# ================================================================== (v003) final finger pass on the FINISHED animation
+# every grip frame was fitted when it was keyed, but later keys (arm moves, release, chest_hand) change the in-betweens.
+# Re-check every intended grip frame now and refit any whose fingers cross a surface (tip pad + margin).
+def _hand_hits(ch, s, f):
+    fs(f); pb = ch.rig.pose.bones; Mw = ch.rig.matrix_world
+    pts = [Mw @ pb["finger%d-%d.%s" % (i, j, s)].tail for i in range(1, 6) for j in (1, 2, 3)] + [Mw @ pb["finger%d-1.%s" % (i, s)].head for i in range(1, 6)]
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts))) - Vector((0.03, 0.03, 0.03))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts))) + Vector((0.03, 0.03, 0.03))
+    bv = _near_bvhs(lo, hi)
+    return bv and any(_finger_hits(ch.rig, s, i, bv) for i in range(1, 6))
+GRIP_SPANS = [(HERO, "R", 1, F_BLOW - 2), (HERO, "L", 1, F_BLOW), (HERO, "L", F_BLOW + 14, F_REW0), (HERO, "R", F_SP0 + 10, F_REW0),
+              (HERO, "R", R0, F_REL + 13), (HERO, "L", R0, F_REL), (CAPT, "L", 1, END), (CAPT, "R", 1, END)]
+FINAL_FIX = []
+for _pass in range(2):
+    n_fix = 0
+    for ch_, s_, f0_, f1_ in GRIP_SPANS:
+        for f_ in range(f0_, f1_ + 1):
+            if _hand_hits(ch_, s_, f_):
+                key_fingers(ch_, s_, f_); n_fix += 1; FINAL_FIX.append((ch_.n, s_, f_))
+    log("final finger pass", _pass, "refit", n_fix)
+    if not n_fix: break
+log("final finger refits", FINAL_FIX[:60])
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print("ANIM_DONE", OUT)
