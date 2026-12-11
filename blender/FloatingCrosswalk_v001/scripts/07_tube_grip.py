@@ -30,7 +30,7 @@ exec(open(os.path.join(PIPE, "hand_poses.py")).read())     # _Hand, _pose_rots, 
 
 POLE_END = 1.20; POLE_R = 0.013
 FINGER_R = 0.0085        # half-thickness of a finger round its bone
-SKIN = 0.012             # palm bone plane -> palm skin
+SKIN = 0.026             # palm bone plane -> palm skin
 
 def fcurves(obj):
     out = []; ad = obj.animation_data
