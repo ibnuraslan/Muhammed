@@ -208,7 +208,8 @@ if not SECOND:
                 sc.frame_set(f); wl = r.matrix_world @ PB["IK_hand.L"].matrix.translation
                 if (O[on].matrix_world @ Vector((0, 1.45, 0))).z < 0.3: ws = f + 1
                 if (wl - centre("pole", on, wl)).length < HOLD: lrel = f
-            ws = min(ws, c0); BLEND = 30; LBACK = 10
+            ws = min(ws, c0); BLEND = 30; LBACK = 12
+            if lrel is not None and lrel >= ws: lrel = max(lrel, ws + BLEND // 2)   # both hands raise it upright
             pl_ = PB["IK_hand.L"]; MLL = pl_.bone.matrix_local
             LD = {}
             if lrel is not None and lrel >= ws:
