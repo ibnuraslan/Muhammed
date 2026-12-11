@@ -149,6 +149,10 @@ if not SECOND:
         for ob_, test in ((O[rn], lambda dp: '"root"' in dp or "IK_hand.L" in dp),):   # (right hand + roller: shoulder carry)
             for fc in fcurves(ob_):
                 if not test(fc.data_path): continue
+                # pin the values at the window edges first: the snap key also set the hand's new resting target, and
+                # dropping it left W1's left-hand target behind while the body turned 108 deg (arm inside the torso)
+                for xe in (fs_ - SNAP_HALF, fs_ + SNAP_HALF):
+                    fc.keyframe_points.insert(xe, fc.evaluate(xe), options={'FAST'})
                 for kp in [k for k in fc.keyframe_points if abs(k.co.x - fs_) < SNAP_HALF][::-1]: fc.keyframe_points.remove(kp); n += 1
                 for kp in fc.keyframe_points:
                     if abs(kp.co.x - fs_) < SNAP_HALF + 4: kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
