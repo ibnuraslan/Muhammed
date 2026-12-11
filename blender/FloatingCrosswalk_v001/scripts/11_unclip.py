@@ -201,11 +201,20 @@ if not SECOND:
         for c0, c1 in runs:
             # the move to the shoulder starts once the left hand has let go (a linear blend of the pole swept it
             # through W2's head and her left hand) and is driven by the right hand: the pole rides in the fist
-            ws = c0 - CEASE
+            # the move starts as soon as the roller leaves the road (the animated lift swept the pole up past the
+            # thigh in 4 frames); a left hand still on the pole rides along until it lets go, then eases home
+            ws = c0 - CEASE; lrel = None
             for f in range(max(F0, c0 - 40), c0 + 1):
                 sc.frame_set(f); wl = r.matrix_world @ PB["IK_hand.L"].matrix.translation
-                if (wl - centre("pole", on, wl)).length < HOLD: ws = f + 1
-            ws = min(ws, c0); BLEND = 30
+                if (O[on].matrix_world @ Vector((0, 1.45, 0))).z < 0.3: ws = f + 1
+                if (wl - centre("pole", on, wl)).length < HOLD: lrel = f
+            ws = min(ws, c0); BLEND = 30; LBACK = 10
+            pl_ = PB["IK_hand.L"]; MLL = pl_.bone.matrix_local
+            LD = {}
+            if lrel is not None and lrel >= ws:
+                for f in range(ws, lrel + LBACK + 1):
+                    sc.frame_set(f); LD[f] = (pl_.location.copy(), pl_.rotation_quaternion.copy())
+                sc.frame_set(ws); RelL = O[on].matrix_world.inverted() @ (r.matrix_world @ pl_.matrix)
             win = [f for f in F if ws <= f <= c1 + CEASE]
             def wgt(f):
                 d_ = min((f - ws) / float(BLEND), ((c1 + CEASE) - f) / float(CEASE)); d_ = max(0.0, min(1.0, d_)); return d_ * d_ * (3 - 2 * d_)
@@ -239,6 +248,11 @@ if not SECOND:
                 B = ML.inverted() @ d_["Mw"].inverted() @ Wc; bl, bq, _ = B.decompose()
                 pb.location = bl; pb.rotation_quaternion = bq
                 pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
+                if f in LD:                                  # left hand rides on the pole, then eases back
+                    Lb = MLL.inverted() @ d_["Mw"].inverted() @ (Pc @ RelL); lb, lq, _ = Lb.decompose()
+                    k = 1.0 if f <= lrel else max(0.0, 1 - (f - lrel) / float(LBACK)); k = k * k * (3 - 2 * k)
+                    pl_.location = LD[f][0].lerp(lb, k); pl_.rotation_quaternion = LD[f][1].slerp(lq, k)
+                    pl_.keyframe_insert("location", frame=f, group=pl_.name); pl_.keyframe_insert("rotation_quaternion", frame=f, group=pl_.name)
                 pl, pq, _ = Pc.decompose(); ob = O[on]; ob.location = pl; ob.rotation_quaternion = pq
                 ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_quaternion", frame=f)
                 for b in FB:
