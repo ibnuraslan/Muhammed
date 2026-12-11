@@ -32,6 +32,7 @@ POLE_END = 1.20; POLE_R = 0.013
 FINGER_R = 0.0085        # half-thickness of a finger round its bone
 SKIN = 0.026             # palm bone plane -> palm skin
 FINGER_GAP = 0.006       # fingertips stop this far outside the tube surface (edges crossed the rim at +1 mm)
+FULL_GRIP = {"Driver1"}   # POV driver keeps both hands on the wheel all film (his resting hands sank into the rim)
 RIM_EXTRA = {4: 0.004, 5: 0.010}   # the rim curves away from a straight fist: ring and little fingers stop earlier
 
 def fcurves(obj):
@@ -306,7 +307,7 @@ def main():
     for rn, kind, on in JOBS:
         add_hand_limits(O[rn])
         f0, f1 = ik_range(O[rn]); f0 = max(f0, F0); f1 = min(f1, F1)
-        RANGE[rn] = (F0, F1) if kind == "pole" else (f0, f1)
+        RANGE[rn] = (F0, F1) if kind == "pole" or rn in FULL_GRIP else (f0, f1)
     for f in range(F0, F1 + 1):                          # one pass over the film for every hand
         sc.frame_set(f)
         for rn, kind, on in JOBS:
