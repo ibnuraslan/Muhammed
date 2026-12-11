@@ -193,30 +193,43 @@ for rn, on in PAINT:
     Rel = O[ro].matrix_world.inverted() @ (O[rr].matrix_world @ RP["wrist.R"].matrix); yg = Rel.translation.y
     FI = {b: RP[b].rotation_quaternion.copy() for b in FB}
     for c0, c1 in runs:
-        win = [f for f in F if c0 - CEASE <= f <= c1 + CEASE]
+        # the move to the shoulder starts once the left hand has let go (a linear blend of the pole swept it
+        # through W2's head and her left hand) and is driven by the right hand: the pole rides in the fist
+        ws = c0 - CEASE
+        for f in range(max(F0, c0 - 40), c0 + 1):
+            sc.frame_set(f); wl = r.matrix_world @ PB["IK_hand.L"].matrix.translation
+            if (wl - centre("pole", on, wl)).length < HOLD: ws = f + 1
+        ws = min(ws, c0); BLEND = 20
+        win = [f for f in F if ws <= f <= c1 + CEASE]
         def wgt(f):
-            d_ = min(f - (c0 - CEASE), (c1 + CEASE) - f) / float(CEASE); d_ = max(0.0, min(1.0, d_)); return d_ * d_ * (3 - 2 * d_)
+            d_ = min((f - ws) / float(BLEND), ((c1 + CEASE) - f) / float(CEASE)); d_ = max(0.0, min(1.0, d_)); return d_ * d_ * (3 - 2 * d_)
         D = {}
         for f in win:                                    # read everything first
             sc.frame_set(f)
             D[f] = dict(ax=sh_frame(r), wo=r.matrix_world @ PB["wrist.R"].matrix, ikl=pb.location.copy(), ikq=pb.rotation_quaternion.copy(),
-                        rl=O[on].location.copy(), rq=O[on].rotation_quaternion.copy(), fi={b: PB[b].rotation_quaternion.copy() for b in FB},
-                        Mw=r.matrix_world.copy())
+                        po=O[on].matrix_world.copy(), fi={b: PB[b].rotation_quaternion.copy() for b in FB},
+                        Mw=r.matrix_world.copy(), it=r.matrix_world @ pb.matrix)
         m = D[(c0 + c1) // 2] if (c0 + c1) // 2 in D else D[win[len(win) // 2]]
         best = min(range(0, 360, 10), key=lambda g: (pole_matrix(*m["ax"], math.radians(g), yg) @ Rel).to_quaternion()
                    .rotation_difference(m["wo"].to_quaternion()).angle)
-        roll = math.radians(best)
+        roll = math.radians(best); Ri = Rel.inverted()
+        d0 = D[win[0]]; Delta0 = (d0["it"] @ Ri).inverted() @ d0["po"]       # pole vs. the fist-carried pole at the start
+        dl0, dq0, _ = Delta0.decompose()
         for f in win:
-            d_ = D[f]; w = wgt(f); P = pole_matrix(*d_["ax"], roll, yg)
-            B = ML.inverted() @ d_["Mw"].inverted() @ (P @ Rel); bl, bq, _ = B.decompose()
-            pb.location = d_["ikl"].lerp(bl, w); pb.rotation_quaternion = d_["ikq"].slerp(bq, w)
+            d_ = D[f]; w = wgt(f); P = pole_matrix(*d_["ax"], roll, yg); Wt = P @ Rel      # final wrist target (world)
+            ol, oq, _ = d_["it"].decompose(); tl, tq, _ = Wt.decompose()
+            Wc = Matrix.Translation(ol.lerp(tl, w)) @ oq.slerp(tq, w).to_matrix().to_4x4()   # wrist target now
+            Dl = dl0.lerp(Vector(), w); Dq = dq0.slerp(Quaternion(), w)
+            Pc = Wc @ Ri @ (Matrix.Translation(Dl) @ Dq.to_matrix().to_4x4())             # pole rides in the fist
+            if w >= 1.0: Pc = P
+            B = ML.inverted() @ d_["Mw"].inverted() @ Wc; bl, bq, _ = B.decompose()
+            pb.location = bl; pb.rotation_quaternion = bq
             pb.keyframe_insert("location", frame=f, group=pb.name); pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
-            pl, pq, _ = P.decompose(); ob = O[on]
-            ob.location = d_["rl"].lerp(pl, w); ob.rotation_quaternion = d_["rq"].slerp(pq, w)
+            pl, pq, _ = Pc.decompose(); ob = O[on]; ob.location = pl; ob.rotation_quaternion = pq
             ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_quaternion", frame=f)
             for b in FB:
                 q = PB[b]; q.rotation_quaternion = d_["fi"][b].slerp(FI[b], w); q.keyframe_insert("rotation_quaternion", frame=f, group=b)
-        print("UNCLIP shoulder carry", rn, c0, c1, "roll deg", best, "keyed", len(win), flush=True)
+        print("UNCLIP shoulder carry", rn, "blend from", ws, "carry", c0, c1, "roll deg", best, "keyed", len(win), flush=True)
 
 # 1. painters: roller + holding hands off the body ----------------------------------------------------
 WEAR = {}
