@@ -171,7 +171,7 @@ if not SECOND:
     #     back, with the right hand gripping it SH_FRONT before the shoulder using that painter's own clean painting
     #     grip (wrist-to-pole relation and fingers from W1's clean frame 200, for both). Probe: >= 30 mm axis clearance on every carry frame
     #     of both painters. Eased in and out over CEASE frames.
-    CEASE = 15; SH_UP = 0.12; SH_ANG = 30.0; SH_FRONT = 0.40; REF = {"W1": ("W1", "Roller1", 200), "W2": ("W1", "Roller1", 200)}   # W2's own grips sat off the pole: both use W1's clean one
+    CEASE = 15; SWING = 0.10; SH_UP = 0.12; SH_ANG = 30.0; SH_FRONT = 0.40; REF = {"W1": ("W1", "Roller1", 200), "W2": ("W1", "Roller1", 200)}   # W2's own grips sat off the pole: both use W1's clean one
     FB = ["finger%d-%d.R" % (k, j) for k in range(1, 6) for j in (1, 2, 3)]
     def sh_frame(r):
         PB = r.pose.bones; Mw = r.matrix_world
@@ -229,7 +229,8 @@ if not SECOND:
                 x = Matrix.Rotation(roll, 3, up) @ x0; Rm = Matrix((x, up, x.cross(up).normalized())).transposed().to_4x4()
                 Rm.translation = hm - up * yg; Wm = Rm @ Rel                   # waypoint: pole upright, roller high
                 ol, oq, _ = d_["it"].decompose(); tl, tq, _ = Wt.decompose(); ml, mq, _ = Wm.decompose()
-                if w < 0.5: u = w * 2; Wc = Matrix.Translation(ol.lerp(ml, u)) @ oq.slerp(mq, u).to_matrix().to_4x4()
+                bump = rt * (SWING * math.sin(math.pi * min(1.0, w * 2)))        # hand swings out: the pole rises clear of the thigh
+                if w < 0.5: u = w * 2; Wc = Matrix.Translation(ol.lerp(ml, u) + bump) @ oq.slerp(mq, u).to_matrix().to_4x4()
                 else: u = w * 2 - 1; Wc = Matrix.Translation(ml.lerp(tl, u)) @ mq.slerp(tq, u).to_matrix().to_4x4()
                 wf = min(1.0, w * 4)                                           # grip + fingers settle early
                 Dl = dl0.lerp(Vector(), wf); Dq = dq0.slerp(Quaternion(), wf)
