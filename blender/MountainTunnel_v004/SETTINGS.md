@@ -22,6 +22,8 @@ These values were read back from `MountainTunnel_v004_60fps.blend`, opened in fa
 | Constraints | Hand IK and Limit Rotation constraints on the finger bones. They are evaluated live, so keep them on. |
 
 ## Measured cost
-MEASURED_BLOCK
+On the exact package, at full resolution with 4 CPU threads on this cloud container: **51–99 s per frame**. The worst is the gorge, f1600, at 98.7 s; the median is about 65 s. The heavy frames are the enclosed rock passage and gorge (1–148, 1562–1746). The farm's GPU nodes will be much faster.
+
+Suggested test frames before approving the whole job: **1** (passage close-up), **420** (villagers + logo), **875** (wife at the cliff), **1600** (gorge dive), **1900** (hospital + logo).
 
 Logo: DA KRAS FILMS on the village crate (frames 386–456) and the hospital crate (frames 1896–1991).

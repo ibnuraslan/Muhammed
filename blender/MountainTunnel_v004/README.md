@@ -15,7 +15,27 @@ It moves the film to the approved animated look (STYLE_ANIMATED.md; references H
 - Moving preview watched start to finish: `review/preview.mp4` (every 5th frame at real speed, with the VO)
 
 ## Render check: PASS
-RENDER_CHECK_BLOCK
+Measured on the exact package `MountainTunnel_v004_60fps.blend` (`scripts/render_check.py`): full 1080×1920, the file's own settings, **4 CPU threads**, nothing else running.
+
+| Frame | Shot | Time | Black | Pink |
+|---|---|---|---|---|
+| 1 | 1a passage close-up | 95.8 s | 0 | 0 |
+| 250 | 1b wide | 51.2 s | 0 | 0 |
+| 420 | 3a villagers + logo | 55.5 s | 0.002 | 0 |
+| 875 | 5b cliff edge | 80.7 s | 0.001 | 0 |
+| 996 | 5d / 6a start | 70.7 s | 0 | 0 |
+| 1050 | 6a crest | 64.2 s | 0 | 0 |
+| 1300 | 7b road | 64.3 s | 0 | 0 |
+| 1600 | 10a gorge dive | **98.7 s (worst)** | 0 | 0 |
+| 1700 | 10c bearded close | 98.1 s | 0 | 0 |
+| 1900 | 13c hospital + logo | 62.5 s | 0.011 | 0 |
+| 1991 | last frame | 65.4 s | 0.012 | 0 |
+
+- **Worst frame: 98.7 s (f1600), under the 120 s limit.**
+- No frame is black or empty.
+- Texture check CLEAN: no pink or missing textures, and all 11 frames were viewed (rock, grass, road, building, skin, clothes, both logo crates).
+- The file opens with `--factory-startup` with no missing files or libraries. It has one camera, 1080×1920, 60 fps, frames 1–1991, PNG output, and the VO strip at frame 1.
+- The first check at 48 samples and 6 bounces failed: 181 s at f1600. `07_render_budget.py` (20 samples, 4/2/2 bounces) gave the same image, side by side, at about 0.4× the time.
 
 ## What changed from v003
 - **One continuous camera** (`CAM_MAIN`) replaces the 22 shot cameras and hard cuts. Joins between shots are:
