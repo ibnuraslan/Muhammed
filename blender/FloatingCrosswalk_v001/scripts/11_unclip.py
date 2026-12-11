@@ -39,7 +39,7 @@ P1_END = 760             # painters hold the rollers only in the first part of t
 
 # 3. helper geometry ----------------------------------------------------------------------------------
 def body_of(rn):
-    return [o for o in O if o.type == 'MESH' and o.parent == O[rn] and any(m.type == 'ARMATURE' for m in o.modifiers)
+    return [o for o in O[rn].children if o.type == 'MESH' and any(m.type == 'ARMATURE' for m in o.modifiers)
             and len(o.data.vertices) > 5000][0]
 import time; T0 = time.time()
 for rn in ("W1", "W2", "Driver1", "Driver"):
@@ -178,7 +178,7 @@ for it in range(3 if FP else 0):
     if not moved: break
 
 # 2. fingers and palms off the props --------------------------------------------------------------------
-BODY = {rn: body_of(rn) for rn, _, _ in JOBS}
+BODY = {rn: body_of(rn) for rn, _, _ in JOBS}   # (children only: scanning every object of the city took minutes)
 CH = {}                                   # (rn, s, chain) -> (vertex idx, edge array)
 for rn, kind, on in JOBS:
     b = BODY[rn]; lab = labels(b, O[rn]); E = np.array([e.vertices[:] for e in b.data.edges])
