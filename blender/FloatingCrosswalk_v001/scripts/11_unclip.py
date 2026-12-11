@@ -69,6 +69,16 @@ for on in ("Roller1", "Roller2"):
         if o2.type == 'MESH' and o2.data == me: o2["top_ext"] = TOP_EXT
     print("UNCLIP pole top extended", on, me.name, flush=True)
 
+# 5. the red driver's left thumb and index lay over a spoke of his wheel (crossings 10-15 cm from the hub; the
+#    rim is at 17 cm): the wheel mesh turns 60 deg about its own axis (spokes clear of both hands; tested -90..90)
+WHEEL_TURN = 60.0
+w_ = O["Car2_Steering_wheel_GEN4DR_INTERIOR_0"]
+if not w_.get("spoke_turn"):
+    V_ = np.array([v.co[:] for v in w_.data.vertices]); c_ = V_.mean(0); _, _, vt_ = np.linalg.svd(V_ - c_, full_matrices=False)
+    Rm = np.array(Matrix.Rotation(math.radians(WHEEL_TURN), 3, Vector(vt_[2].tolist())))
+    w_.data.vertices.foreach_set("co", ((V_ - c_) @ Rm.T + c_).ravel()); w_.data.update(); w_["spoke_turn"] = WHEEL_TURN
+    print("UNCLIP red car wheel turned", WHEEL_TURN, flush=True)
+
 MODS = []
 for o in O:
     for m in getattr(o, "modifiers", []):
@@ -299,7 +309,7 @@ def chain_bad(t, co, idx, E, margin=MARGIN):
 OPEN = (0.08, 0.16, 0.25)
 PUSH = (0.002, 0.004, 0.006, 0.008, 0.010, 0.012, 0.014)
 FIX = {}            # (rn, s, k) -> {frame: open fraction}; (rn, s, "palm") -> {frame: world push vector}
-ORIGR = {}; ORIGL = {}
+ORIGR = {}; ORIGL = {}; ORIGO = {}; FIXP = {}
 nbad = 0
 for f in F:
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
@@ -310,6 +320,7 @@ for f in F:
             for k in "12345":
                 for j in (1, 2, 3):
                     bn = "finger%s-%d.%s" % (k, j, s); ORIGR[(bn, f)] = PB[bn].rotation_quaternion.copy()
+        ORIGO[(on, f)] = O[on].location.copy()
     for rn, kind, on in JOBS:
         rig = O[rn]; Mw = rig.matrix_world; PB = rig.pose.bones
         sides = [s for s in "LR" if ((Mw @ PB["IK_hand." + s].matrix.translation)
@@ -323,7 +334,24 @@ for f in F:
                 mg = 0.0 if k == "palm" else MARGIN
                 if not len(idx) or not chain_bad(t, co, idx, E, mg): continue
                 nbad += 1; ok = None
-                if k == "palm":
+                if k == "palm" and kind == "pole":     # the arm can't reach further (07 reach residual 24-35 mm):
+                    pc = Vector(co[idx].mean(0)); nrm = (pc - centre(kind, on, pc)).normalized()   # pole moves instead,
+                    ob = O[on]; l0 = ob.location.copy()   # the other holding hand with it
+                    oth = [s2 for s2 in sides if s2 != s]; L0 = {s2: PB["IK_hand." + s2].location.copy() for s2 in oth}
+                    Ai = {s2: PB["IK_hand." + s2].bone.matrix_local.to_3x3().inverted() @ Mw.inverted().to_3x3() for s2 in oth}
+                    def setp(v):
+                        ob.location = l0 + v
+                        for s2 in oth: PB["IK_hand." + s2].location = L0[s2] + Ai[s2] @ v
+                        bpy.context.view_layer.update(); return bpy.context.evaluated_depsgraph_get()
+                    for d in PUSH + (0.017, 0.020):
+                        dg = setp(-nrm * d); t2 = prop_tree(on, dg); co2 = world_co(BODY[rn], dg)
+                        if not chain_bad(t2, co2, idx, E, 0.0): ok = -nrm * d; break
+                    if ok is None: ok = -nrm * 0.020
+                    dg = setp(ok); t = prop_tree(on, dg); co = world_co(BODY[rn], dg)
+                    FIXP.setdefault(on, {})[f] = np.array(ok[:])
+                    for s2 in oth:
+                        dd = FIX.setdefault((rn, s2, "palm"), {}); dd[f] = dd.get(f, np.zeros(3)) + np.array(ok[:])
+                elif k == "palm":
                     pb = PB["IK_hand." + s]; w0 = Mw @ pb.matrix.translation; pc = Vector(co[idx].mean(0))
                     nrm = (pc - centre(kind, on, pc)).normalized(); l0 = pb.location.copy()
                     Ai = pb.bone.matrix_local.to_3x3().inverted() @ Mw.inverted().to_3x3()
@@ -365,6 +393,14 @@ for (rn, s, k), d in FIX.items():
                 pb.rotation_quaternion = ORIGR[(bn, g)].slerp(Quaternion(), u); pb.keyframe_insert("rotation_quaternion", frame=g, group=bn)
     print("UNCLIP fixed", rn, s, k, "frames", len(fs), "first/last", fs[0], fs[-1],
           "max", (round(max(np.linalg.norm(x) for x in d.values()) * 1000, 1) if k == "palm" else max(d.values())), flush=True)
+for on, d in FIXP.items():
+    ob = O[on]; fs = sorted(d)
+    for g in sorted({g for f in fs for g in range(f - DIL - 1, f + DIL + 2) if F0 <= g <= F1}):
+        near = [d[h] for h in range(g - DIL, g + DIL + 1) if h in d]
+        v = max(near, key=lambda x: np.linalg.norm(x)) if near else np.zeros(3)
+        v = v * (1.0 if any(abs(h - g) <= DIL - 1 for h in d) or not near else 0.5)
+        ob.location = ORIGO[(on, g)] + Vector(v); ob.keyframe_insert("location", frame=g)
+    print("UNCLIP pole moved to palm", on, "frames", len(fs), "max mm", round(max(np.linalg.norm(x) for x in d.values()) * 1000, 1), flush=True)
 print("UNCLIP bad chain-frames", nbad, flush=True)
 for m, v in MODS: m.show_viewport = v
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
