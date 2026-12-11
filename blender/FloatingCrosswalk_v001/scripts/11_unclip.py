@@ -138,6 +138,19 @@ for it in range(3 if FP else 0):
             P = np.concatenate(P); Mi = np.array(M.inverted()); L = P @ Mi[:3, :3].T + Mi[:3, 3]
             L = L[(L[:, 1] > -0.03) & (L[:, 1] < POLE_END + 0.03)]
             off = np.zeros(2); need = POLE_R + CLEAR
+            ground = (M @ Vector((0, 1.45, 0))).z < 1.0
+            if ground and len(L):                     # painting: the hand rests on the belly -> push straight out
+                hit = L[np.hypot(L[:, 0], L[:, 2]) < need]   # from the spine (a contact-based push slides along it)
+                if len(hit):
+                    sp = Mw @ rig.pose.bones["spine03"].head; yc = float(hit[:, 1].mean())
+                    pc = M @ Vector((0, yc, 0)); v = pc - sp; v.z = 0
+                    ax = (M.to_3x3() @ Vector((0, 1, 0))).normalized(); v = v - ax * v.dot(ax)
+                    vl = M.inverted().to_3x3() @ v.normalized(); dv = np.array([vl.x, vl.z]); dv /= max(np.linalg.norm(dv), 1e-9)
+                    for t in np.arange(0.005, 0.20, 0.005):
+                        xz = L[:, [0, 2]] - dv * t
+                        if (np.hypot(xz[:, 0], xz[:, 1]) >= need).all(): break
+                    off = dv * t
+                L = L[:0]
             for _ in range(8):
                 xz = L[:, [0, 2]] - off; r = np.hypot(xz[:, 0], xz[:, 1]); m = r < need
                 if not m.any(): break
@@ -176,6 +189,15 @@ for rn, kind, on in JOBS:
             idx = np.nonzero(m)[0]; em = m[E[:, 0]] | m[E[:, 1]]
             CH[(rn, s, k)] = (idx, E[em])
 
+from bpy_extras.object_utils import world_to_camera_view
+def in_view(on):
+    """only props the camera sees matter (the checker reports crossings in the frame)"""
+    o = O[on]; pts = [o.matrix_world @ Vector(c) for c in o.bound_box]; pts.append(sum(pts, Vector()) / 8)
+    for p in pts:
+        v = world_to_camera_view(sc, sc.camera, p)
+        if -0.05 <= v.x <= 1.05 and -0.05 <= v.y <= 1.05 and v.z > 0: return True
+    return False
+
 def prop_tree(on, dg):
     e = O[on].evaluated_get(dg); me = e.to_mesh(); mw = e.matrix_world
     t = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons]); e.to_mesh_clear()
@@ -190,8 +212,8 @@ def chain_bad(t, co, idx, E, margin=MARGIN):
         if L > 1e-7 and t.ray_cast(p, d / L, L)[0] is not None: return True
     return False
 
-OPEN = (0.15, 0.3, 0.45, 0.6, 0.75, 0.9)
-PUSH = (0.002, 0.004, 0.006, 0.009, 0.012)
+OPEN = (0.2, 0.4, 0.65, 0.9)
+PUSH = (0.003, 0.006, 0.012)
 FIX = {}            # (rn, s, k) -> {frame: open fraction}; (rn, s, "palm") -> {frame: world push vector}
 ORIGR = {}; ORIGL = {}
 nbad = 0
@@ -208,7 +230,7 @@ for f in F:
         rig = O[rn]; Mw = rig.matrix_world; PB = rig.pose.bones
         sides = [s for s in "LR" if ((Mw @ PB["IK_hand." + s].matrix.translation)
                                      - centre(kind, on, Mw @ PB["IK_hand." + s].matrix.translation)).length < HOLD]
-        if not sides: continue
+        if not sides or not in_view(on): continue
         t = prop_tree(on, dg); co = world_co(BODY[rn], dg)
         if len(co) != len(BODY[rn].data.vertices): continue
         for s in sides:
