@@ -1,0 +1,145 @@
+{
+ "file": {
+  "libraries": [],
+  "images_missing_or_unpacked": [],
+  "images_empty": [],
+  "fonts_unpacked": [],
+  "texts": [],
+  "drivers": [
+   [
+    "Key.001",
+    "key_blocks[\"Smile\"].value",
+    "SUM",
+    true,
+    [
+     "Key"
+    ]
+   ],
+   [
+    "Key.001",
+    "key_blocks[\"HalfSmile\"].value",
+    "SUM",
+    true,
+    [
+     "Key"
+    ]
+   ]
+  ],
+  "drivers_invalid": [],
+  "rig": "ARMATURE",
+  "rig_has_mpfb_default_bones": true,
+  "rig_action": null,
+  "hand_limits": 32,
+  "collection_DaKras": [
+   "DaKras",
+   "DaKras.beard",
+   "DaKras.body",
+   "DaKras.eyebrow001",
+   "DaKras.eyelashes01",
+   "DaKras.high-poly",
+   "DaKras.male_casualsuit06",
+   "DaKras.shoes05",
+   "DaKras.short02",
+   "DaKras.teeth_base",
+   "DaKras.tongue01"
+  ],
+  "parts_outside_collection": [],
+  "blend_mb": 24.6,
+  "scene": {
+   "camera": "Stage_cam",
+   "res": [
+    1080,
+    1920,
+    100
+   ],
+   "fps": 60,
+   "engine": "CYCLES",
+   "samples": 64,
+   "adaptive": 0.03999999910593033,
+   "denoise": "OPENIMAGEDENOISE",
+   "view": [
+    "AgX",
+    "AgX - Punchy"
+   ]
+  },
+  "shape_keys": {
+   "Basis": 1.0,
+   "Smile": 0.0,
+   "HalfSmile": 0.6
+  }
+ },
+ "self_finger_scan": {
+  "rest": {},
+  "idle": {},
+  "hands_front": {}
+ },
+ "texture": {
+  "images_per_object": {
+   "beard": [
+    "DaKras_beard"
+   ],
+   "body": [
+    "DaKras_beard",
+    "sss.png",
+    "young_lightskinned_male_diffuse.png"
+   ],
+   "eyebrow001": [
+    "eyebrow001.png"
+   ],
+   "eyelashes01": [
+    "eyelashes01.png"
+   ],
+   "high-poly": [],
+   "male_casualsuit06": [
+    "DaKras_print",
+    "DaKras_suit_diffuse",
+    "DaKras_suit_normal",
+    "male_casualsuit06_ao.png"
+   ],
+   "shoes05": [
+    "DaKras_shoes_diffuse"
+   ],
+   "short02": [
+    "short02_diffuse.png"
+   ],
+   "teeth_base": [
+    "teeth.png"
+   ],
+   "tongue01": [
+    "tongue01_diffuse.png"
+   ]
+  },
+  "image_on_wrong_object": [],
+  "empty_image_nodes": [],
+  "identical_pixel_groups": [],
+  "card_alpha": {
+   "DaKras_beard": {
+    "channels": 4,
+    "transparent_frac": 0.97
+   },
+   "DaKras_print": {
+    "channels": 4,
+    "transparent_frac": 0.653
+   },
+   "eyebrow001.png": {
+    "channels": 4,
+    "transparent_frac": 0.968
+   },
+   "eyelashes01.png": {
+    "channels": 4,
+    "transparent_frac": 0.905
+   },
+   "short02_diffuse.png": {
+    "channels": 4,
+    "transparent_frac": 0.599
+   }
+  },
+  "card_alpha_lost": [],
+  "thirdparty_logo_textures": []
+ },
+ "summary": {
+  "file": "PASS",
+  "self_finger_hits": 0,
+  "texture_structural": "CLEAN"
+ }
+}
