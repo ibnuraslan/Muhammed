@@ -49,6 +49,15 @@ for im in bpy.data.images:
     tgt = min(big, 2048) if any(k in im.name for k in KEEP2K) else min(big, 1024)
     if big > tgt:
         im.scale(int(im.size[0] * tgt / big), int(im.size[1] * tgt / big)); im.pack(); print("SHRUNK", im.name, tgt)
+# shrunk float images re-pack as raw float (8 MB for the 1k sky): store them as Radiance HDR instead
+import tempfile
+for im in list(bpy.data.images):
+    if im.is_float and im.packed_file and im.filepath.lower().endswith(".hdr"):
+        tmp = os.path.join(tempfile.mkdtemp(), bpy.path.clean_name(im.name) + ".hdr")
+        im.file_format = "HDR"; im.save(filepath=tmp)
+        nw = bpy.data.images.load(tmp); nw.colorspace_settings.name = im.colorspace_settings.name; nw.pack()
+        nm = im.name; im.user_remap(nw); bpy.data.images.remove(im); nw.name = nm
+        print("HDR_REPACK", nm, nw.packed_file.size // 1024, "KB")
 bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
 bpy.ops.file.pack_all()
 for snd in bpy.data.sounds:
