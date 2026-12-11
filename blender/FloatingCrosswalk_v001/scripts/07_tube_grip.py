@@ -31,6 +31,7 @@ exec(open(os.path.join(PIPE, "hand_poses.py")).read())     # _Hand, _pose_rots, 
 POLE_END = 1.20; POLE_R = 0.013
 FINGER_R = 0.0085        # half-thickness of a finger round its bone
 SKIN = 0.026             # palm bone plane -> palm skin
+FINGER_GAP = 0.006       # fingertips stop this far outside the tube surface (edges crossed the rim at +1 mm)
 
 def fcurves(obj):
     out = []; ad = obj.animation_data
@@ -262,7 +263,7 @@ def roller_reach(rn, on):
 
 # 3c. two-handed painting: while the left hand holds, the roller is aimed from its sleeve (on the ground, where the
 # paint goes) at the right wrist, axle level; the left hand grips LEFT_GAP further down the pole (see place())
-LEFT_GAP = 0.35; MAX_TOP = 1.38
+LEFT_GAP = 0.35; TOP_GRIP = 1.39       # sleeve -> right fist: the right hand holds the pole's top end
 def roller_aim(rn, on):
     rig = O[rn]; obj = O[on]; Mw = rig.matrix_world; PB = rig.pose.bones
     runsL = RUNS.get((rn, "L"), [])
@@ -280,12 +281,9 @@ def roller_aim(rn, on):
     up = Vector((0, 0, 1))
     for f in fr:
         M, P = ORIG[f]; S = M @ Vector((0, SLEEVE_Y, 0)); o_off = M.inverted() @ S   # local sleeve point
-        for _ in range(10):                              # sleeve slides on the ground toward the hand if too far
-            dv = S - P; dist = dv.length
-            if dist <= MAX_TOP: break
-            hz = Vector((dv.x, dv.y, 0))
-            if hz.length < 1e-6: break
-            S = S - hz.normalized() * min(0.05, dist - MAX_TOP)
+        dv = S - P; hz = Vector((dv.x, dv.y, 0)); dz = dv.z    # sleeve slides on the ground so that the pole
+        if hz.length > 1e-6 and abs(dz) < TOP_GRIP:             # from it reaches exactly the right hand's top grip
+            S = Vector((P.x, P.y, S.z)) + hz.normalized() * math.sqrt(TOP_GRIP ** 2 - dz ** 2)
         d = (S - P).normalized()
         x0 = M.to_3x3().col[0].normalized(); x = d.cross(up)
         if x.length < 1e-6: x = x0
@@ -303,7 +301,7 @@ def main():
     # speed: mesh modifiers (subdiv, armature skinning) are not needed to solve bones; restored before saving
     MODS = [(m, m.show_viewport) for o in bpy.data.objects if o.type == 'MESH' for m in o.modifiers]
     for m, _ in MODS: m.show_viewport = False
-    RANGE, HELD = {}, {}
+    RANGE, HELD, GROUND = {}, {}, {}
     for rn, kind, on in JOBS:
         add_hand_limits(O[rn])
         f0, f1 = ik_range(O[rn]); f0 = max(f0, F0); f1 = min(f1, F1)
@@ -314,6 +312,7 @@ def main():
             if RANGE[rn][0] <= f <= RANGE[rn][1]:
                 for s in "LR":
                     if holds(O[rn], kind, O[on], s): HELD.setdefault((rn, s), []).append(f)
+                if kind == "pole" and (O[on].matrix_world @ Vector((0, SLEEVE_Y, 0))).z < 0.3: GROUND.setdefault(rn, set()).add(f)
     for rn, kind, on in JOBS:
         rig = O[rn]; obj = O[on]
         for s in "LR":
@@ -324,10 +323,18 @@ def main():
                 if runs and f <= runs[-1][1] + gap: runs[-1][1] = f
                 else: runs.append([f, f])
             runs = [r for r in runs if r[1] - r[0] >= 9]
+            if kind == "pole" and s == "L":               # painting: both hands on the pole whenever the right
+                runs = []                                 # hand holds it and the roller is on the ground
+                for r0, r1 in RUNS.get((rn, "R"), []):
+                    for f in range(r0, r1 + 1):
+                        if f in GROUND.get(rn, ()):
+                            if runs and f == runs[-1][1] + 1: runs[-1][1] = f
+                            else: runs.append([f, f])
+                runs = [r for r in runs if r[1] - r[0] >= 9]
             RUNS[(rn, s)] = runs
             if not runs: continue
             sc.frame_set(runs[0][0])
-            FIST[(rn, s)] = solve_fist(rig, s, tube_r(kind, obj) + 0.001)
+            FIST[(rn, s)] = solve_fist(rig, s, tube_r(kind, obj) + FINGER_GAP)
             print("TUBE", rn, s, "runs", runs[:6], "fist contact", FIST[(rn, s)][3], flush=True)
         if rn == "Driver" and (rn, "L") in FIST and (rn, "R") in FIST:
             print("TUBE", rn, "reach worst residual mm", round(reach(rn, kind, on) * 1000, 1), flush=True)
