@@ -177,6 +177,7 @@ def sh_frame(r):
 def pole_matrix(right, d, S, roll, yg):
     x0 = (right - d * right.dot(d)).normalized(); x = Matrix.Rotation(roll, 3, d) @ x0; z = x.cross(d).normalized()
     R = Matrix((x, d, z)).transposed(); M = R.to_4x4(); M.translation = S - d * (SH_FRONT + yg); return M
+SHB = {}                                   # frames of the move to the shoulder (hands move with the pole there)
 for rn, on in PAINT:
     r = O[rn]; PB = r.pose.bones; pb = PB["IK_hand.R"]; ML = pb.bone.matrix_local
     car = []
@@ -236,6 +237,7 @@ for rn, on in PAINT:
             ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_quaternion", frame=f)
             for b in FB:
                 q = PB[b]; q.rotation_quaternion = d_["fi"][b].slerp(FI[b], min(1.0, w * 4)); q.keyframe_insert("rotation_quaternion", frame=f, group=b)
+        SHB.setdefault(rn, set()).update(f for f in win if f < ws + BLEND)
         print("UNCLIP shoulder carry", rn, "blend from", ws, "carry", c0, c1, "roll deg", best, "keyed", len(win), flush=True)
 
 # 1. painters: roller + holding hands off the body ----------------------------------------------------
@@ -295,7 +297,7 @@ for it in range(5 if FP else 0):
                 d = (dirs * w[:, None]).sum(0); d /= max(np.linalg.norm(d), 1e-9); off = off + d * w.max()
             if np.linalg.norm(off) > 0:
                 RAW[rn][i] = np.array(M.to_3x3() @ Vector((off[0], 0.0, off[1])))
-                CARRY[rn][i] = 0.0 if ground else 1.0     # carried (overhead shot, painters ~60 px): only the pole
+                CARRY[rn][i] = 0.0 if (ground or f in SHB.get(rn, ())) else 1.0     # carried (overhead shot, painters ~60 px): only the pole
                                                           # moves; moving the hand drags the arm back into it
     moved = 0
     for rn, on in PAINT:
