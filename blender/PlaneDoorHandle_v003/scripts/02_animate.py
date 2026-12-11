@@ -509,7 +509,7 @@ def brace(f, lift=0.0):
 for f in (1, F_BLOW):
     hero_stance(f, flex=14.0, sflex=6.0); hero_feet(f, fwd_l=-0.06, fwd_r=0.06)
 hero_stance(30, flex=4.0, crouch=0.02, sflex=-4.0)                        # the yank: rises up
-hold(HERO, "R", HGRIP, relH, 1, F_BLOW - 2, step=2)
+hold(HERO, "R", HGRIP, relH, 1, F_BLOW - 2, step=1)
 for f in keyrange(1, F_BLOW - 2, 1):
     fs(f); sh = HERO.wh("upperarm01.R"); HERO.pole("R", f, sh + rtH * 0.40 - UP * 0.35 + fwH * 0.1)
     key_fingers(HERO, "R", f, GF_H, open_extra=("finger5-",))
@@ -534,8 +534,8 @@ for f in keyrange(F_BLOW + 22, F_SP0, 6):
 for f in keyrange(F_BLOW + 30, F_SP0, 30):
     k = (f - F_BLOW) / max(1, (F_SUCK - F_BLOW))
     hero_feet(f, spread=0.16, fwd_l=0.12 + 0.12 * k, fwd_r=0.18 + 0.14 * k, base=HANG, yaw=HANG_YAW)
-hold(HERO, "L", BAR, relB, F_BLOW + 14, F_SP0, step=2)
-for f in keyrange(F_BLOW + 14, F_SP0, 2):
+hold(HERO, "L", BAR, relB, F_BLOW + 14, F_SP0, step=1)
+for f in keyrange(F_BLOW + 14, F_SP0, 1):
     fs(f); sh = HERO.wh("upperarm01.L"); HERO.pole("L", f, sh - rtH * 0.45 - UP * 0.30 - fwH * 0.2)
     key_fingers(HERO, "L", f, GF_B)
 fwB = Vector((-0.25, 0.97, 0)).normalized()                                # flailing right arm: reaching forward along the cabin, to his right
@@ -565,10 +565,10 @@ fs(F_SP0 + 14)
 # hand into the jamb as his body was pulled out (fingers inside the frame). The bar is right beside the jamb.
 _jfy = min((JF.matrix_world @ Vector(c)).y for c in JF.bound_box)   # the face toward the hole (its bbox centre is inside the wall)
 relJF = grip_rel(HERO, "R", F_SP0 + 10, JF, Vector((0, 1.0, -0.1)).normalized(), finger_dir=Vector((1, 0, 0)), point=Vector((-1.79, _jfy - 0.03, 1.32)), back=0.02); GF_JF = grab_fingers(HERO, "R", F_SP0 + 10)
-hold(HERO, "L", BAR, relB, F_SP0, F_REW0, step=2)
-hold(HERO, "R", JF, relJF, F_SP0 + 10, F_REW0, step=2)
+hold(HERO, "L", BAR, relB, F_SP0, F_REW0, step=1)
+hold(HERO, "R", JF, relJF, F_SP0 + 10, F_REW0, step=1)
 apply_pose(HERO.rig, "R", "relaxed", F_SP0 + 6)   # reaching for the jamb: open hand (a fitted fist in the air read as a claw)
-for f in keyrange(F_SP0 + 14, F_REW0, 2):
+for f in keyrange(F_SP0 + 14, F_REW0, 1):
     for s_, sg in (("L", -1), ("R", 1)):
         fs(f); sh = HERO.wh("upperarm01." + s_); HERO.pole(s_, f, sh + Vector((0.35, sg * 0.15, -0.35)))
         key_fingers(HERO, s_, f, GF_B if s_ == "L" else GF_JF)
@@ -649,7 +649,7 @@ for idb in REW_IDS:
     fcs = list(iter_fcurves(ad.action))
     samples = {}
     for fc in fcs:
-        samples[fc] = [(f, fc.evaluate(rew_src(f))) for f in range(F_REW0 + 1, F_REW1 + 1, 2)]
+        samples[fc] = [(f, fc.evaluate(rew_src(f))) for f in range(F_REW0 + 1, F_REW1 + 1, 1)]   # (v003) every frame: no blended in-between hand poses
     for fc, smp in samples.items():
         for kp in list(fc.keyframe_points):
             if F_REW0 < kp.co.x <= F_REW1 + 0.5: fc.keyframe_points.remove(kp)
@@ -691,7 +691,7 @@ hero_feet(F_REL, fwd_l=-0.06, fwd_r=0.06)
 hero_feet(F_REL + 18, fwd_l=-0.04, fwd_r=0.04, yaw=yh(F_REL + 18), lift=(0.0, 0.05))
 hero_feet(F_REL + 36, fwd_l=-0.03, fwd_r=0.03, yaw=yh(F_REL + 36), lift=(0.05, 0.0))
 hero_feet(F_REL + 50, fwd_l=-0.02, fwd_r=0.02, yaw=yh(F_REL + 50)); hero_feet(END, fwd_l=-0.02, fwd_r=0.02, yaw=yh(END))
-hold(HERO, "R", HGRIP, relH, R0, F_REL, step=2)
+hold(HERO, "R", HGRIP, relH, R0, F_REL, step=1)
 for f in keyrange(R0, F_REL, 1):
     fs(f); sh = HERO.wh("upperarm01.R"); HERO.pole("R", f, sh + rtH * 0.40 - UP * 0.35 + fwH * 0.1)
     key_fingers(HERO, "R", f, GF_H, open_extra=("finger5-",))
@@ -699,8 +699,7 @@ for f in keyrange(R0, F_REL, 1): brace(f, lift=0.0)
 fs(F_REL); _Mg = HERO.rig.matrix_world @ HERO.ik_world("R"); _gax = (HGRIP.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
 if _gax.x < 0: _gax = -_gax                                  # toward the free end (the lever arm is at -x, by the wall)
 HERO.ikw("R", F_REL + 5, Matrix.Translation(_gax * 0.13) @ _Mg)  # (v003) he lets go: the closed fist slides off the free end of the grip
-key_fingers(HERO, "R", F_REL + 5)
-apply_pose(HERO.rig, "R", "relaxed", F_REL + 10)             # ... and only then opens, clear of the lever
+for f in range(F_REL + 1, F_REL + 13): key_fingers(HERO, "R", f)   # fitted every frame while the fist leaves the grip; it opens on the way to her (F_REL+14)
 for f in (F_REL + 14, F_REL + 40, END):
     fw_ = yaw_vec(yh(f)); hang_hand(HERO, "L", f, fw_, swing=0.04, out=0.10)
 # right forearm raised at his waist as he turns to her: she wraps it there, in the shot (it would hang out of frame)
