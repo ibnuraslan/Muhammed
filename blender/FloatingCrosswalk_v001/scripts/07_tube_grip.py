@@ -32,6 +32,7 @@ POLE_END = 1.20; POLE_R = 0.013
 FINGER_R = 0.0085        # half-thickness of a finger round its bone
 SKIN = 0.026             # palm bone plane -> palm skin
 FINGER_GAP = 0.006       # fingertips stop this far outside the tube surface (edges crossed the rim at +1 mm)
+RIM_EXTRA = {4: 0.004, 5: 0.010}   # the rim curves away from a straight fist: ring and little fingers stop earlier
 
 def fcurves(obj):
     out = []; ad = obj.animation_data
@@ -77,7 +78,7 @@ def tube_r(kind, obj):
     return POLE_R if kind == "pole" else RIM[obj.name][3] * obj.matrix_world.to_scale().x
 
 # 2. fist around a cylinder -----------------------------------------------------------
-def solve_fist(rig, s, radius):
+def solve_fist(rig, s, radius, extra=None):
     """finger rotations + the cylinder axis (point, direction) in the wrist bone's space"""
     H = _Hand(rig, s); wr, d, n, acr = H.frame()
     PB = rig.pose.bones; BN = rig.data.bones
@@ -87,9 +88,9 @@ def solve_fist(rig, s, radius):
         v = q - p0; return (v - ax * v.dot(ax)).length - radius
     open_ = _pose_rots(rig, s, "shield"); closed = _pose_rots(rig, s, "power_fist")
     rot = dict(_pose_rots(rig, s, "relaxed")); rot.update(open_)
-    def touching(bones, R):
+    def touching(bones, R, gap=0.0):
         F = H.fk(R)
-        return any(dist(F[bn][0].lerp(F[bn][1], u)) < FINGER_R for bn in bones for u in (0.35, 0.7, 1.0))
+        return any(dist(F[bn][0].lerp(F[bn][1], u)) < FINGER_R + gap for bn in bones for u in (0.35, 0.7, 1.0))
     rep = {}
     th = [_b(1, j, s) for j in (1, 2, 3)]; best = None
     for i in range(41):
@@ -104,7 +105,7 @@ def solve_fist(rig, s, radius):
         for i in range(41):
             u = i / 40.0; trial = dict(rot)
             for bn in chain: trial[bn] = open_[bn].slerp(closed[bn], u)
-            if touching(probe, trial): hit = u; break
+            if touching(probe, trial, (extra or {}).get(k, 0.0)): hit = u; break
             rot = trial
         rep[k] = hit
     rot.update(thumb); rep[1] = (best[1], round(best[0] * 1000, 1))
@@ -315,7 +316,7 @@ def main():
                 if kind == "pole" and (O[on].matrix_world @ Vector((0, SLEEVE_Y, 0))).z < 0.3: GROUND.setdefault(rn, set()).add(f)
     for rn, kind, on in JOBS:
         rig = O[rn]; obj = O[on]
-        for s in "LR":
+        for s in "RL":                                  # right first: the left-hand pole runs copy it
             fr = HELD.get((rn, s), [])
             runs = []
             gap = 61 if kind == "pole" else 21
@@ -334,7 +335,7 @@ def main():
             RUNS[(rn, s)] = runs
             if not runs: continue
             sc.frame_set(runs[0][0])
-            FIST[(rn, s)] = solve_fist(rig, s, tube_r(kind, obj) + FINGER_GAP)
+            FIST[(rn, s)] = solve_fist(rig, s, tube_r(kind, obj) + FINGER_GAP, RIM_EXTRA if kind == "rim" else None)
             print("TUBE", rn, s, "runs", runs[:6], "fist contact", FIST[(rn, s)][3], flush=True)
         if rn == "Driver" and (rn, "L") in FIST and (rn, "R") in FIST:
             print("TUBE", rn, "reach worst residual mm", round(reach(rn, kind, on) * 1000, 1), flush=True)
