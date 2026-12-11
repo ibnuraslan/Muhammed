@@ -238,3 +238,9 @@ and was caught only by watching. New films start from `pipeline/CONNECT_BRIEF_v2
 ## Client feedback: B KidHacker (old style) did very badly
 Called "the worst video I have ever seen". It got ~50 views in a day against a channel average of ~5,000. The TV and everything else in it looked bad.
 Never deliver anything at that level again: every screen, prop and TV must read as clean, styled and believable (STYLE_ANIMATED.md), or it's out.
+
+## Client feedback: no "decorative" SFX in finals (Dec 2026)
+CarWontStop had a phone-ring "bell" during the 911 call and a ratchet during braking. The client called this nonsense.
+Rule: add an SFX only when its source is visible on screen at that moment (engine, car passing, cash falling).
+Never add sounds that only "illustrate" the narration: no phone rings, clocks, heartbeats, sirens or gasps.
+When in doubt, leave it out; the bed and the VO carry the film.
