@@ -115,7 +115,7 @@
   "card_alpha": {
    "DaKras_beard": {
     "channels": 4,
-    "transparent_frac": 0.97
+    "transparent_frac": 0.984
    },
    "DaKras_print": {
     "channels": 4,

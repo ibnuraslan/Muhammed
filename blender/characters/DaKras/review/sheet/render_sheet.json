@@ -1,0 +1,18 @@
+{
+ "samples": 16,
+ "scale": 0.5,
+ "pink_percent": {
+  "turn_front.png": 0.0,
+  "turn_34.png": 0.0,
+  "turn_side.png": 0.0,
+  "turn_back.png": 0.0,
+  "face_closeup.png": 0.0
+ },
+ "files": [
+  "turn_front.png",
+  "turn_34.png",
+  "turn_side.png",
+  "turn_back.png",
+  "face_closeup.png"
+ ]
+}

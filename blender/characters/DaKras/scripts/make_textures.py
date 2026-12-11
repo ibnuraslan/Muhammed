@@ -15,7 +15,7 @@ from PIL import Image, ImageFilter
 MP, BRAND, OUT = sys.argv[1:4]
 os.makedirs(OUT, exist_ok=True)
 SUIT = os.path.join(MP, "clothes/male_casualsuit06")
-RED_TROUSERS = np.array([196, 28, 30], np.float32)      # saturated studio red (sRGB), ~#C41C1E
+RED_TROUSERS = np.array([168, 16, 22], np.float32)      # saturated studio red (sRGB), ~#C41C1E
 PRINT_RED = (205, 22, 28)                               # the reference's red print
 TEE_WHITE = 238.0
 

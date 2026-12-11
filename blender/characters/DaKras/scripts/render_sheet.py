@@ -33,11 +33,11 @@ def shoot(name, loc, tgt, lens, rx, ry):
 # he faces -Y. Orbit angle 0 = front; the camera stays at chest height and level.
 shots = []
 D = 5.2
-for name, ang in (("turn_front", 0), ("turn_34", 35), ("turn_side", 90), ("turn_back", 180)):
-    th = math.radians(ang)
-    loc = Vector((D * math.sin(th), -D * math.cos(th), 1.0))
-    # the backdrop sweeps up behind +Y only: the back view looks at him from +Y with the floor/world behind
-    shots.append(shoot(name, loc, TGT_BODY, 50, int(1080 * SCALE), int(1920 * SCALE)))
+RIG = bpy.data.objects["DaKras"]
+for name, ang in (("turn_front", 0), ("turn_34", -35), ("turn_side", -90), ("turn_back", 180)):
+    RIG.rotation_euler = (0, 0, math.radians(ang))          # he turns; the camera stays in front of the cyclorama
+    shots.append(shoot(name, Vector((0, -D, 1.0)), TGT_BODY, 50, int(1080 * SCALE), int(1920 * SCALE)))
+RIG.rotation_euler = (0, 0, 0)
 th = math.radians(20)
 face = shoot("face_closeup", Vector((0.62 * math.sin(th), -0.09 - 0.62 * math.cos(th), 1.68)), TGT_FACE, 85,
              int(1080 * SCALE * 2), int(1080 * SCALE * 2))

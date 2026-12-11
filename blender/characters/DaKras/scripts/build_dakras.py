@@ -30,9 +30,9 @@ def lin(c):                                                     # sRGB 0..255 ->
 
 HAIR_RED = lin((196, 58, 30))        # the reference: bright copper-red
 BROW = lin((74, 44, 30))             # dark brown
-BEARD = lin((58, 36, 24))            # dark-brown trimmed beard and moustache
-SKIN_TINT = (0.99, 0.90, 0.76)       # young_caucasian_male -> warm light olive
-IRIS = ([0.30, 0.17, 0.07, 1.0], [0.12, 0.07, 0.03, 1.0])
+BEARD = lin((46, 28, 18))            # dark-brown trimmed beard and moustache
+SKIN_TINT = (0.96, 0.82, 0.64)       # young_caucasian_male -> warm light olive
+IRIS = ([0.34, 0.14, 0.04, 1.0], [0.13, 0.05, 0.015, 1.0])   # warm brown (reads through the cornea)
 
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
@@ -49,9 +49,11 @@ info["phenotype"] = {"gender": 1.0, "age": 0.52, "muscle": 0.5, "weight": 0.4, "
 info["rig"] = "default"
 info["eyes"] = "high-poly/high-poly.mhclo"; info["eyebrows"] = "eyebrow001/eyebrow001.mhclo"
 info["eyelashes"] = "eyelashes01/eyelashes01.mhclo"; info["teeth"] = "teeth_base/teeth_base.mhclo"
-info["tongue"] = "tongue01/tongue01.mhclo"; info["hair"] = "short02/short02.mhclo"
+info["tongue"] = "tongue01/tongue01.mhclo"; HAIR = os.environ.get("DAKRAS_HAIR", "short02")
+info["hair"] = "%s/%s.mhclo" % (HAIR, HAIR)
 info["clothes"] = ["male_casualsuit06/male_casualsuit06.mhclo", "shoes05/shoes05.mhclo"]
 es = dict(EYE); es["IrisMajorColor"], es["IrisMinorColor"] = IRIS
+es["IrisSection4Color"] = [0.06, 0.028, 0.012, 1.0]                  # the iris rim: dark brown, not the default blue
 info["eyes_material_settings"] = es
 info["skin_mhmat"] = "young_caucasian_male/young_caucasian_male.mhmat"
 info["skin_material_type"] = "ENHANCED_SSS"; info["eyes_material_type"] = "PROCEDURAL_EYES"
@@ -152,7 +154,9 @@ def load(name):
 SKIN = BODY.data.materials[0]
 tint(SKIN, SKIN_TINT)
 # hair, brows
-p = recolor(PART["short02"].data.materials[0], HAIR_RED, contrast=1.15); p.inputs["Roughness"].default_value = 0.45
+p = recolor(PART[HAIR].data.materials[0], HAIR_RED, contrast=0.75); p.inputs["Roughness"].default_value = 0.72
+if "Coat Weight" in p.inputs: p.inputs["Coat Weight"].default_value = 0.0
+p.inputs["Specular IOR Level"].default_value = 0.25
 p = recolor(PART["eyebrow001"].data.materials[0], BROW); p.inputs["Roughness"].default_value = 0.6
 for m in PART["eyelashes01"].data.materials: tint(m, (0.35, 0.3, 0.28))
 
@@ -219,12 +223,12 @@ def smile_key(name, sides):
     d = np.zeros_like(CO)
     for c, sx in sides:
         r = np.linalg.norm(CO - c, axis=1)
-        w = np.clip(1.0 - r / 0.032, 0, 1) ** 2 * (3 - 2 * np.clip(1.0 - r / 0.032, 0, 1))   # smooth falloff
+        w = np.clip(1.0 - r / 0.036, 0, 1) ** 2 * (3 - 2 * np.clip(1.0 - r / 0.036, 0, 1))   # smooth falloff
         w[helper] = 0
-        d += w[:, None] * np.array([0.0016 * sx, 0.0012, 0.0032], np.float32)
+        d += w[:, None] * np.array([0.0024 * sx, 0.0016, 0.0050], np.float32)
         ch = c + np.array([0.012 * sx, 0.012, 0.024], np.float32)                         # the cheek above lifts a little
         r2 = np.linalg.norm(CO - ch, axis=1); w2 = np.clip(1.0 - r2 / 0.025, 0, 1) ** 2; w2[helper] = 0
-        d += w2[:, None] * np.array([0.0, -0.0006, 0.0014], np.float32)
+        d += w2[:, None] * np.array([0.0, -0.0008, 0.0022], np.float32)
     flat = (CO + d).ravel(); k.data.foreach_set("co", flat); k.value = 0.0
     return k
 smile_key("Smile", [(corner_L, 1.0), (corner_R, -1.0)])
@@ -238,10 +242,12 @@ def ss(x, w):                                                   # smoothstep ram
 t = np.clip((-y - 0.06) / 0.075, 0, 1)                         # 0 at the ear front (sideburn) .. 1 at the mouth front
 zmax = 1.672 - 0.045 * t                                        # cheek line: sideburn down to the mouth corners
 zmax = np.where((ax < 0.033) & (y < -0.125), 1.632, zmax)       # moustache up to the nose base
-zmin = 1.62 - 0.08 * np.clip((-y - 0.03) / 0.045, 0, 1)         # neckline: under the ear -> throat
-mask = ss(zmax - z, 0.007) * ss(z - zmin, 0.010) * ss(-y - 0.035, 0.012) * (ax < 0.1) * (z > 1.50)
+zmin = 1.635 - 0.07 * np.clip((-y - 0.04) / 0.06, 0, 1)         # neckline: under the ear -> just under the jaw at the throat
+mask = ss(zmax - z, 0.007) * ss(z - zmin, 0.010) * ss(-y - 0.058, 0.010) * (ax < 0.1) * (z > 1.50)
 lips_w = np.array([wgt(v, "lips") for v in me.vertices], np.float32)
 mask *= 1.0 - np.clip(lips_w * 2.0, 0, 1)
+ears_w = np.array([wgt(v, "ears") for v in me.vertices], np.float32)
+mask *= 1.0 - np.clip(ears_w * 3.0, 0, 1)
 mask[helper] = 0
 print("BEARD verts", int((mask > 0.05).sum()))
 
@@ -274,10 +280,10 @@ n1 = rng.random((RES, RES)).astype(np.float32)
 k = 3; n2 = sum(np.roll(n1, s, axis=0) for s in range(-k, k + 1)) / (2 * k + 1)     # short vertical streaks
 strand = np.clip(0.55 + 0.9 * (n2 - 0.5) * 2.2 + 0.25 * (n1 - 0.5), 0, 1)
 alpha = np.clip(mimg * 1.25, 0, 1)
-alpha = alpha * (0.70 + 0.30 * strand)
+alpha = alpha * (0.50 + 0.45 * strand)
 alpha = np.where(mimg < 0.35, alpha * (0.4 + 0.6 * (n1 > 1.0 - mimg * 2.2)), alpha)  # sparse hairs at the edges
 rgba = np.zeros((RES, RES, 4), np.float32)
-shade = 0.75 + 0.5 * strand
+shade = 0.6 + 0.7 * strand
 for ci in range(3): rgba[..., ci] = BEARD[ci] * shade          # linear values; the image is saved as sRGB below
 rgba[..., 3] = alpha
 bim = bpy.data.images.new("DaKras_beard", RES, RES, alpha=True, float_buffer=False)
@@ -296,7 +302,7 @@ for nt_ in list(trees(SKIN.node_tree)):
         bt = nt_.nodes.new("ShaderNodeTexImage"); bt.image = bim; bt.label = "DaKras_beard_skin"
         uvm = nt_.nodes.new("ShaderNodeUVMap"); uvm.uv_map = me.uv_layers[0].name
         nt_.links.new(uvm.outputs["UV"], bt.inputs["Vector"])
-        fm = nt_.nodes.new("ShaderNodeMath"); fm.operation = 'MULTIPLY'; fm.inputs[1].default_value = 0.85
+        fm = nt_.nodes.new("ShaderNodeMath"); fm.operation = 'MULTIPLY'; fm.inputs[1].default_value = 0.55
         nt_.links.new(bt.outputs["Alpha"], fm.inputs[0])
         dm = nt_.nodes.new("ShaderNodeMix"); dm.data_type = 'RGBA'; dm.blend_type = 'MIX'; dm.label = "DaKras_beard_mix"
         nt_.links.new(mx.outputs['Result'], dm.inputs['A']); nt_.links.new(bt.outputs['Color'], dm.inputs['B'])
@@ -325,8 +331,8 @@ btx = bnt.nodes.new("ShaderNodeTexImage"); btx.image = bim
 buv = bnt.nodes.new("ShaderNodeUVMap"); buv.uv_map = sh.data.uv_layers[0].name
 bnt.links.new(buv.outputs["UV"], btx.inputs["Vector"])
 bnt.links.new(btx.outputs["Color"], bp.inputs["Base Color"]); bnt.links.new(btx.outputs["Alpha"], bp.inputs["Alpha"])
-bp.inputs["Roughness"].default_value = 0.55
-if "Sheen Weight" in bp.inputs: bp.inputs["Sheen Weight"].default_value = 0.3
+bp.inputs["Roughness"].default_value = 0.8
+bp.inputs["Specular IOR Level"].default_value = 0.2
 try: bmat.surface_render_method = 'DITHERED'
 except Exception: bmat.blend_method = 'HASHED'
 sh.data.materials.append(bmat)
