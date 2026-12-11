@@ -10,7 +10,7 @@ This is a restyle of `MountainTunnel_v003`. The client never rendered v003, and 
 
 It moves the film to the approved animated look (STYLE_ANIMATED.md; references HeadsetBullet v004 and PrisonKeyCake v004): bright, clean CGI with a cyan-to-white sky, AgX Punchy and clean materials. It is neither photoreal nor cartoon.
 
-- File: `MountainTunnel_v004_60fps.blend` (78 MB, everything packed, opens with `--factory-startup`)
+- File: `MountainTunnel_v004_60fps.blend` (78 MB, md5 `be396a59b256cadbcced3badc1dfe3cc`, everything packed, opens with `--factory-startup`)
 - Settings: `SETTINGS.md`. Credits: `CREDITS.md`.
 - Moving preview watched start to finish: `review/preview.mp4` (every 5th frame at real speed, with the VO)
 
@@ -76,7 +76,7 @@ Measured on the exact package `MountainTunnel_v004_60fps.blend` (`scripts/render
   - never inside geometry;
   - no lens blockers;
   - longest run without a visible person is 36 frames.
-- **Preview** (`pipeline/preview.py` + `watch_pages.sh`): all 8 pages were watched. `review/preview.mp4` is from the final package.
+- **Preview** (`pipeline/preview.py` + `watch_pages.sh`): all 8 pages (399 frames) of the preview rendered from this exact package were watched start to finish. The skirt fault was found this way and fixed, and the preview was re-rendered and re-watched. It is in `review/preview.mp4` (33.0 s, with the VO).
 
 ## Shots (VO windows unchanged from v003)
 | Shot | Frames | VO words | v004 staging |
