@@ -1,0 +1,260 @@
+"""Final unclip pass (render-check round 3): no body part may cross a roller pole or a steering-wheel rim.
+
+blender -b in.blend --python 11_unclip.py -- out.blend [F0 F1]
+
+Runs after 07_tube_grip / 08_merge_halves. body_prop_cross still found three kinds of crossing:
+1. Painters: the pole's top end, beside the gripping right hand, sank ~8 mm into the belly while painting, and
+   while carrying, the 07 re-grip pulled the right upper arm back into the pole that 09 had cleared.
+   -> the roller AND the IK targets of the hands holding it move together, sideways off the body (the grip is
+   untouched). Offsets are measured on the evaluated body + clothes (hands and forearms of holding hands
+   excluded), dilated and smoothed over time, and re-measured twice.
+2. Fingertips ~1 mm inside a pole / rim on in-between frames (fists are keyed every few frames).
+   -> per frame, a finger whose edges cross the prop surface or whose skin is within MARGIN of it is opened
+   (rotation slerped toward the flat rest pose) until it clears; a palm that touches it moves its IK target
+   away from the tube's centre line. Results are dilated over neighbouring frames and keyed every frame.
+3. The POV driver's thighs crossed his rim only through MPFB helper geometry that the body's Mask modifier
+   removes at render (the checker turns Mask off): the never-rendered helper vertices are deleted from his body.
+Every value is solved in memory first; all original values are read before any key is written.
+"""
+import bpy, bmesh, sys, os, math
+import numpy as np
+from mathutils import Vector, Quaternion
+from mathutils.bvhtree import BVHTree
+
+a = sys.argv[sys.argv.index("--") + 1:]
+OUT = a[0]
+sc = bpy.context.scene; O = bpy.data.objects
+F0, F1 = (int(a[1]), int(a[2])) if len(a) > 2 else (sc.frame_start, sc.frame_end)
+POLE_END = 1.20; POLE_R = 0.013
+CLEAR = 0.008            # pole surface -> skin / cloth
+MARGIN = 0.0012          # finger skin -> prop surface
+SMOOTH = 5
+HOLD = 0.10              # IK target within this of the tube centre line = that hand holds it
+PAINT = [("W1", "Roller1"), ("W2", "Roller2")]
+JOBS = [("W1", "pole", "Roller1"), ("W2", "pole", "Roller2"),
+        ("Driver1", "rim", "Car1_Steering_wheel_GEN4DR_INTERIOR_0"), ("Driver", "rim", "Car2_Steering_wheel_GEN4DR_INTERIOR_0")]
+F = list(range(F0, F1 + 1))
+P1_END = 760             # painters hold the rollers only in the first part of the film
+
+# 3. helper geometry ----------------------------------------------------------------------------------
+def body_of(rn):
+    return [o for o in O if o.type == 'MESH' and o.parent == O[rn] and any(m.type == 'ARMATURE' for m in o.modifiers)
+            and len(o.data.vertices) > 5000][0]
+for rn in ("Driver1",):
+    b = body_of(rn); g = b.vertex_groups.get("body")
+    if g is None: continue
+    keep = set(v.index for v in b.data.vertices if any(x.group == g.index and x.weight > 0 for x in v.groups))
+    if len(keep) < len(b.data.vertices):
+        bm = bmesh.new(); bm.from_mesh(b.data); bm.verts.ensure_lookup_table()
+        dead = [v for v in bm.verts if v.index not in keep]; n = len(dead)
+        bmesh.ops.delete(bm, geom=dead, context='VERTS'); bm.to_mesh(b.data); bm.free(); b.data.update()
+        print("UNCLIP helper verts deleted", rn, n, flush=True)
+
+MODS = []
+for o in O:
+    for m in getattr(o, "modifiers", []):
+        if m.type in ("SUBSURF", "MULTIRES", "MASK"): MODS.append((m, m.show_viewport)); m.show_viewport = False
+
+def fcurves(obj):
+    out = []; ad = obj.animation_data
+    if not (ad and ad.action): return out
+    for l in ad.action.layers:
+        for s in l.strips:
+            for cb in s.channelbags: out += list(cb.fcurves)
+    return out
+
+def rim_circle(wheel):
+    V = np.array([v.co[:] for v in wheel.data.vertices]); c = V.mean(0)
+    _, _, vt = np.linalg.svd(V - c, full_matrices=False); n = vt[2]
+    r = np.linalg.norm((V - c) - np.outer((V - c) @ n, n), axis=1)
+    rim = V[r > r.max() * 0.80]; h = (rim - c) @ n; c = c + n * float(np.median(h))
+    rr = np.linalg.norm((rim - c) - np.outer((rim - c) @ n, n), axis=1)
+    return c, n / np.linalg.norm(n), float((rr.max() + rr.min()) / 2)
+RIM = {on: rim_circle(O[on]) for _, k, on in JOBS if k == "rim"}
+
+def centre(kind, on, p):
+    """nearest tube centre-line point (world) to world point p"""
+    M = O[on].matrix_world
+    if kind == "pole":
+        d = (M.to_3x3() @ Vector((0, 1, 0))).normalized(); h = M.translation
+        return h + d * max(0.0, min(POLE_END, (p - h).dot(d)))
+    c, n, R = RIM[on]; Mi = M.inverted(); q = np.array((Mi @ p)[:]); v = q - c; v = v - n * (v @ n)
+    if np.linalg.norm(v) < 1e-9: return M @ Vector(c.tolist())
+    return M @ Vector((c + v / np.linalg.norm(v) * R).tolist())
+
+def world_co(c, dg):
+    e = c.evaluated_get(dg); me = e.to_mesh(); co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", co)
+    mw = np.array(e.matrix_world); e.to_mesh_clear(); co = co.reshape(-1, 3)
+    return co @ mw[:3, :3].T + mw[:3, 3]
+
+def labels(c, rig):
+    bones = {b.name for b in rig.data.bones}; gi = {g.index: g.name for g in c.vertex_groups}; lab = []
+    for v in c.data.vertices:
+        gs = [g for g in v.groups if gi.get(g.group) in bones]
+        lab.append(gi[max(gs, key=lambda g: g.weight).group] if gs else "")
+    return np.array(lab)
+
+def key_ik(rig, s, f, loc):
+    pb = rig.pose.bones["IK_hand." + s]; pb.location = loc; pb.keyframe_insert("location", frame=f, group=pb.name)
+
+def smooth_vec(raw, sig=SMOOTH):
+    n = len(raw); dil = np.zeros_like(raw)
+    for i in range(n):
+        seg = raw[max(0, i - 2 * sig):i + 2 * sig + 1]; dil[i] = seg[np.argmax(np.linalg.norm(seg, axis=1))]
+    k = np.exp(-0.5 * (np.arange(-3 * sig, 3 * sig + 1) / sig) ** 2); k /= k.sum()
+    return np.stack([np.convolve(np.pad(dil[:, j], 3 * sig, mode="edge"), k, mode="valid") for j in range(raw.shape[1])], 1)
+
+# 1. painters: roller + holding hands off the body ----------------------------------------------------
+WEAR = {}
+for rn, on in PAINT:
+    WEAR[rn] = []
+    for c in O[rn].children_recursive:
+        if c.type != 'MESH' or c.hide_render or not any(m.type == 'ARMATURE' for m in c.modifiers): continue
+        WEAR[rn].append((c, labels(c, O[rn])))
+HANDISH = ("finger", "metacarpal", "wrist", "lowerarm")
+FP = [f for f in F if f <= P1_END]
+for it in range(3 if FP else 0):
+    RAW = {rn: np.zeros((len(FP), 3)) for rn, _ in PAINT}; HELD = {(rn, s): np.zeros(len(FP)) for rn, _ in PAINT for s in "LR"}
+    ORIG = {}
+    for i, f in enumerate(FP):
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
+        for rn, on in PAINT:
+            rig = O[rn]; ob = O[on]; M = ob.matrix_world.copy(); Mw = rig.matrix_world
+            ORIG[(on, f)] = ob.location.copy()
+            for s in "LR": ORIG[(rn, s, f)] = rig.pose.bones["IK_hand." + s].location.copy()
+            held = {}
+            for s in "LR":
+                w = Mw @ rig.pose.bones["IK_hand." + s].matrix.translation
+                held[s] = (w - centre("pole", on, w)).length < HOLD; HELD[(rn, s)][i] = float(held[s])
+            P = []
+            for c, lab in WEAR[rn]:
+                co = world_co(c, dg)
+                bad = np.array([l.startswith(HANDISH) and held.get(l[-1], False) for l in lab]) if len(lab) == len(co) else np.zeros(len(co), bool)
+                hand = np.array([l.startswith(HANDISH[:3]) for l in lab]) if len(lab) == len(co) else np.zeros(len(co), bool)
+                P.append(co[~(bad | hand)])
+            P = np.concatenate(P); Mi = np.array(M.inverted()); L = P @ Mi[:3, :3].T + Mi[:3, 3]
+            L = L[(L[:, 1] > -0.03) & (L[:, 1] < POLE_END + 0.03)]
+            off = np.zeros(2); need = POLE_R + CLEAR
+            for _ in range(8):
+                xz = L[:, [0, 2]] - off; r = np.hypot(xz[:, 0], xz[:, 1]); m = r < need
+                if not m.any(): break
+                dirs = -xz[m] / np.maximum(r[m], 1e-6)[:, None]; w = need - r[m]
+                d = (dirs * w[:, None]).sum(0); d /= max(np.linalg.norm(d), 1e-9); off = off + d * w.max()
+            if np.linalg.norm(off) > 0: RAW[rn][i] = np.array(M.to_3x3() @ Vector((off[0], 0.0, off[1])))
+    moved = 0
+    for rn, on in PAINT:
+        raw = RAW[rn]; npush = int((np.linalg.norm(raw, axis=1) > 0).sum())
+        print("UNCLIP pass", it, rn, "frames pushed", npush, "max mm", round(float(np.linalg.norm(raw, axis=1).max()) * 1000, 1), flush=True)
+        if not npush: continue
+        moved += 1; sm = smooth_vec(raw); rig = O[rn]; ob = O[on]
+        Ai = rig.matrix_world.inverted().to_3x3()
+        HW = {}
+        for s in "LR":
+            HW[s] = np.convolve(np.pad(HELD[(rn, s)], 9, mode="edge"), np.ones(19) / 19, mode="valid")
+        for i, f in enumerate(FP):
+            if np.linalg.norm(sm[i]) < 1e-4: continue
+            ob.location = ORIG[(on, f)] + Vector(sm[i]); ob.keyframe_insert("location", frame=f)
+            for s in "LR":
+                if HW[s][i] < 1e-3: continue
+                pb = rig.pose.bones["IK_hand." + s]
+                dl = pb.bone.matrix_local.to_3x3().inverted() @ (Ai @ Vector(sm[i] * HW[s][i]))
+                key_ik(rig, s, f, ORIG[(rn, s, f)] + dl)
+    if not moved: break
+
+# 2. fingers and palms off the props --------------------------------------------------------------------
+BODY = {rn: body_of(rn) for rn, _, _ in JOBS}
+CH = {}                                   # (rn, s, chain) -> (vertex idx, edge array)
+for rn, kind, on in JOBS:
+    b = BODY[rn]; lab = labels(b, O[rn]); E = np.array([e.vertices[:] for e in b.data.edges])
+    for s in "LR":
+        for k in ("1", "2", "3", "4", "5", "palm"):
+            if k == "palm": m = np.array([l.startswith(("metacarpal", "wrist")) and l.endswith("." + s) for l in lab])
+            else: m = np.array([l.startswith("finger%s-" % k) and l.endswith("." + s) for l in lab])
+            idx = np.nonzero(m)[0]; em = m[E[:, 0]] | m[E[:, 1]]
+            CH[(rn, s, k)] = (idx, E[em])
+
+def prop_tree(on, dg):
+    e = O[on].evaluated_get(dg); me = e.to_mesh(); mw = e.matrix_world
+    t = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons]); e.to_mesh_clear()
+    return t
+
+def chain_bad(t, co, idx, E):
+    for i in idx:
+        hit = t.find_nearest(Vector(co[i]))
+        if hit[0] is not None and hit[3] < MARGIN: return True
+    for i, j in E:
+        p = Vector(co[i]); d = Vector(co[j]) - p; L = d.length
+        if L > 1e-7 and t.ray_cast(p, d / L, L)[0] is not None: return True
+    return False
+
+OPEN = (0.15, 0.3, 0.45, 0.6, 0.75, 0.9)
+PUSH = (0.002, 0.004, 0.006, 0.009, 0.012)
+FIX = {}            # (rn, s, k) -> {frame: open fraction}; (rn, s, "palm") -> {frame: world push vector}
+ORIGR = {}; ORIGL = {}
+nbad = 0
+for f in F:
+    sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
+    for rn, kind, on in JOBS:
+        rig = O[rn]; Mw = rig.matrix_world; PB = rig.pose.bones
+        for s in "LR":
+            ORIGL[(rn, s, f)] = PB["IK_hand." + s].location.copy()
+            for k in "12345":
+                for j in (1, 2, 3):
+                    bn = "finger%s-%d.%s" % (k, j, s); ORIGR[(bn, f)] = PB[bn].rotation_quaternion.copy()
+    for rn, kind, on in JOBS:
+        rig = O[rn]; Mw = rig.matrix_world; PB = rig.pose.bones
+        sides = [s for s in "LR" if ((Mw @ PB["IK_hand." + s].matrix.translation)
+                                     - centre(kind, on, Mw @ PB["IK_hand." + s].matrix.translation)).length < HOLD]
+        if not sides: continue
+        t = prop_tree(on, dg); co = world_co(BODY[rn], dg)
+        if len(co) != len(BODY[rn].data.vertices): continue
+        for s in sides:
+            for k in ("palm", "1", "2", "3", "4", "5"):
+                idx, E = CH[(rn, s, k)]
+                if not len(idx) or not chain_bad(t, co, idx, E): continue
+                nbad += 1; ok = None
+                if k == "palm":
+                    pb = PB["IK_hand." + s]; w0 = Mw @ pb.matrix.translation; pc = Vector(co[idx].mean(0))
+                    nrm = (pc - centre(kind, on, pc)).normalized(); l0 = pb.location.copy()
+                    Ai = pb.bone.matrix_local.to_3x3().inverted() @ Mw.inverted().to_3x3()
+                    for d in PUSH:
+                        pb.location = l0 + Ai @ (nrm * d); bpy.context.view_layer.update()
+                        dg = bpy.context.evaluated_depsgraph_get(); co2 = world_co(BODY[rn], dg)
+                        if not chain_bad(t, co2, idx, E): ok = nrm * d; break
+                    if ok is None: ok = nrm * PUSH[-1]
+                    pb.location = l0 + Ai @ ok; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+                    co = world_co(BODY[rn], dg); FIX.setdefault((rn, s, k), {})[f] = np.array(ok[:])
+                else:
+                    bns = ["finger%s-%d.%s" % (k, j, s) for j in (1, 2, 3)]; q0 = {bn: PB[bn].rotation_quaternion.copy() for bn in bns}
+                    for u in OPEN:
+                        for bn in bns: PB[bn].rotation_quaternion = q0[bn].slerp(Quaternion(), u)
+                        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); co2 = world_co(BODY[rn], dg)
+                        if not chain_bad(t, co2, idx, E): ok = u; break
+                    if ok is None: ok = OPEN[-1]
+                    for bn in bns: PB[bn].rotation_quaternion = q0[bn].slerp(Quaternion(), ok)
+                    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); co = world_co(BODY[rn], dg)
+                    FIX.setdefault((rn, s, k), {})[f] = ok
+    if f % 100 == 0: print("UNCLIP hands frame", f, "bad chains so far", nbad, flush=True)
+
+DIL = 3
+for (rn, s, k), d in FIX.items():
+    rig = O[rn]; PB = rig.pose.bones; fs = sorted(d)
+    span = sorted({g for f in fs for g in range(f - DIL - 1, f + DIL + 2) if F0 <= g <= F1})
+    for g in span:
+        near = [d[h] for h in range(g - DIL, g + DIL + 1) if h in d]
+        if k == "palm":
+            v = max(near, key=lambda x: np.linalg.norm(x)) if near else np.zeros(3)
+            v = v * (1.0 if any(abs(h - g) <= DIL - 1 for h in d) or not near else 0.5)
+            pb = PB["IK_hand." + s]; Ai = pb.bone.matrix_local.to_3x3().inverted() @ rig.matrix_world.inverted().to_3x3()
+            key_ik(rig, s, g, ORIGL[(rn, s, g)] + Ai @ Vector(v))
+        else:
+            u = max(near) if near else 0.0
+            if near and not any(abs(h - g) <= DIL - 1 for h in d): u *= 0.5
+            for j in (1, 2, 3):
+                bn = "finger%s-%d.%s" % (k, j, s); pb = PB[bn]
+                pb.rotation_quaternion = ORIGR[(bn, g)].slerp(Quaternion(), u); pb.keyframe_insert("rotation_quaternion", frame=g, group=bn)
+    print("UNCLIP fixed", rn, s, k, "frames", len(fs), "first/last", fs[0], fs[-1],
+          "max", (round(max(np.linalg.norm(x) for x in d.values()) * 1000, 1) if k == "palm" else max(d.values())), flush=True)
+print("UNCLIP bad chain-frames", nbad, flush=True)
+for m, v in MODS: m.show_viewport = v
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
