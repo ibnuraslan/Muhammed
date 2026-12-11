@@ -12,8 +12,9 @@ Runs after 07_tube_grip / 08_merge_halves. body_prop_cross still found three kin
    -> per frame, a finger whose edges cross the prop surface or whose skin is within MARGIN of it is opened
    (rotation slerped toward the flat rest pose) until it clears; a palm that touches it moves its IK target
    away from the tube's centre line. Results are dilated over neighbouring frames and keyed every frame.
-3. The POV driver's thighs crossed his rim only through MPFB helper geometry that the body's Mask modifier
-   removes at render (the checker turns Mask off): the never-rendered helper vertices are deleted from his body.
+3. MPFB helper geometry (tights/skirt helpers) that each body's Mask modifier removes at render still crossed props
+   in the checker (it turns Mask off): the POV driver's thighs. The never-rendered helper vertices are deleted
+   from every character body that has the "body" Mask.
 Every value is solved in memory first; all original values are read before any key is written.
 """
 import bpy, bmesh, sys, os, math
@@ -27,7 +28,7 @@ sc = bpy.context.scene; O = bpy.data.objects
 F0, F1 = (int(a[1]), int(a[2])) if len(a) > 2 else (sc.frame_start, sc.frame_end)
 POLE_END = 1.20; POLE_R = 0.013
 CLEAR = 0.008            # pole surface -> skin / cloth
-MARGIN = 0.0012          # finger skin -> prop surface
+MARGIN = 0.0004          # finger skin -> prop surface (palms: crossing edges only; a palm may rest on a rim)
 SMOOTH = 5
 HOLD = 0.10              # IK target within this of the tube centre line = that hand holds it
 PAINT = [("W1", "Roller1"), ("W2", "Roller2")]
@@ -40,8 +41,10 @@ P1_END = 760             # painters hold the rollers only in the first part of t
 def body_of(rn):
     return [o for o in O if o.type == 'MESH' and o.parent == O[rn] and any(m.type == 'ARMATURE' for m in o.modifiers)
             and len(o.data.vertices) > 5000][0]
-for rn in ("Driver1",):
+import time; T0 = time.time()
+for rn in ("W1", "W2", "Driver1", "Driver"):
     b = body_of(rn); g = b.vertex_groups.get("body")
+    if not any(m.type == 'MASK' and m.vertex_group == "body" and not m.invert_vertex_group for m in b.modifiers): continue
     if g is None: continue
     keep = set(v.index for v in b.data.vertices if any(x.group == g.index and x.weight > 0 for x in v.groups))
     if len(keep) < len(b.data.vertices):
@@ -144,7 +147,7 @@ for it in range(3 if FP else 0):
     moved = 0
     for rn, on in PAINT:
         raw = RAW[rn]; npush = int((np.linalg.norm(raw, axis=1) > 0).sum())
-        print("UNCLIP pass", it, rn, "frames pushed", npush, "max mm", round(float(np.linalg.norm(raw, axis=1).max()) * 1000, 1), flush=True)
+        print("UNCLIP pass", it, rn, "t", int(time.time() - T0), "frames pushed", npush, "max mm", round(float(np.linalg.norm(raw, axis=1).max()) * 1000, 1), flush=True)
         if not npush: continue
         moved += 1; sm = smooth_vec(raw); rig = O[rn]; ob = O[on]
         Ai = rig.matrix_world.inverted().to_3x3()
@@ -178,10 +181,10 @@ def prop_tree(on, dg):
     t = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons]); e.to_mesh_clear()
     return t
 
-def chain_bad(t, co, idx, E):
-    for i in idx:
+def chain_bad(t, co, idx, E, margin=MARGIN):
+    for i in (idx if margin > 0 else ()):
         hit = t.find_nearest(Vector(co[i]))
-        if hit[0] is not None and hit[3] < MARGIN: return True
+        if hit[0] is not None and hit[3] < margin: return True
     for i, j in E:
         p = Vector(co[i]); d = Vector(co[j]) - p; L = d.length
         if L > 1e-7 and t.ray_cast(p, d / L, L)[0] is not None: return True
@@ -211,7 +214,8 @@ for f in F:
         for s in sides:
             for k in ("palm", "1", "2", "3", "4", "5"):
                 idx, E = CH[(rn, s, k)]
-                if not len(idx) or not chain_bad(t, co, idx, E): continue
+                mg = 0.0 if k == "palm" else MARGIN
+                if not len(idx) or not chain_bad(t, co, idx, E, mg): continue
                 nbad += 1; ok = None
                 if k == "palm":
                     pb = PB["IK_hand." + s]; w0 = Mw @ pb.matrix.translation; pc = Vector(co[idx].mean(0))
@@ -220,7 +224,7 @@ for f in F:
                     for d in PUSH:
                         pb.location = l0 + Ai @ (nrm * d); bpy.context.view_layer.update()
                         dg = bpy.context.evaluated_depsgraph_get(); co2 = world_co(BODY[rn], dg)
-                        if not chain_bad(t, co2, idx, E): ok = nrm * d; break
+                        if not chain_bad(t, co2, idx, E, 0.0): ok = nrm * d; break
                     if ok is None: ok = nrm * PUSH[-1]
                     pb.location = l0 + Ai @ ok; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
                     co = world_co(BODY[rn], dg); FIX.setdefault((rn, s, k), {})[f] = np.array(ok[:])
@@ -229,12 +233,12 @@ for f in F:
                     for u in OPEN:
                         for bn in bns: PB[bn].rotation_quaternion = q0[bn].slerp(Quaternion(), u)
                         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); co2 = world_co(BODY[rn], dg)
-                        if not chain_bad(t, co2, idx, E): ok = u; break
+                        if not chain_bad(t, co2, idx, E, MARGIN): ok = u; break
                     if ok is None: ok = OPEN[-1]
                     for bn in bns: PB[bn].rotation_quaternion = q0[bn].slerp(Quaternion(), ok)
                     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); co = world_co(BODY[rn], dg)
                     FIX.setdefault((rn, s, k), {})[f] = ok
-    if f % 100 == 0: print("UNCLIP hands frame", f, "bad chains so far", nbad, flush=True)
+    if f % 25 == 0: print("UNCLIP hands frame", f, "t", int(time.time() - T0), "bad chains so far", nbad, flush=True)
 
 DIL = 3
 for (rn, s, k), d in FIX.items():
