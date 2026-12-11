@@ -199,14 +199,16 @@ for rn, on in PAINT:
         for f in range(max(F0, c0 - 40), c0 + 1):
             sc.frame_set(f); wl = r.matrix_world @ PB["IK_hand.L"].matrix.translation
             if (wl - centre("pole", on, wl)).length < HOLD: ws = f + 1
-        ws = min(ws, c0); BLEND = 20
+        ws = min(ws, c0); BLEND = 30
         win = [f for f in F if ws <= f <= c1 + CEASE]
         def wgt(f):
             d_ = min((f - ws) / float(BLEND), ((c1 + CEASE) - f) / float(CEASE)); d_ = max(0.0, min(1.0, d_)); return d_ * d_ * (3 - 2 * d_)
         D = {}
         for f in win:                                    # read everything first
             sc.frame_set(f)
-            D[f] = dict(ax=sh_frame(r), wo=r.matrix_world @ PB["wrist.R"].matrix, ikl=pb.location.copy(), ikq=pb.rotation_quaternion.copy(),
+            PBm = r.pose.bones; Mw_ = r.matrix_world; rt, dd, S_ = sh_frame(r); fw = Vector((0, 0, 1)).cross(rt).normalized()
+            mid = (Mw_ @ PBm["shoulder01.R"].head) + fw * 0.30 - Vector((0, 0, 0.12))      # hand before the chest,
+            D[f] = dict(mid=(rt, mid), ax=sh_frame(r), wo=r.matrix_world @ PB["wrist.R"].matrix, ikl=pb.location.copy(), ikq=pb.rotation_quaternion.copy(),
                         po=O[on].matrix_world.copy(), fi={b: PB[b].rotation_quaternion.copy() for b in FB},
                         Mw=r.matrix_world.copy(), it=r.matrix_world @ pb.matrix)
         m = D[(c0 + c1) // 2] if (c0 + c1) // 2 in D else D[win[len(win) // 2]]
@@ -217,9 +219,14 @@ for rn, on in PAINT:
         dl0, dq0, _ = Delta0.decompose()
         for f in win:
             d_ = D[f]; w = wgt(f); P = pole_matrix(*d_["ax"], roll, yg); Wt = P @ Rel      # final wrist target (world)
-            ol, oq, _ = d_["it"].decompose(); tl, tq, _ = Wt.decompose()
-            Wc = Matrix.Translation(ol.lerp(tl, w)) @ oq.slerp(tq, w).to_matrix().to_4x4()   # wrist target now
-            Dl = dl0.lerp(Vector(), w); Dq = dq0.slerp(Quaternion(), w)
+            rt, hm = d_["mid"]; up = Vector((0, 0, 1)); x0 = (rt - up * rt.dot(up)).normalized()  # pole upright
+            x = Matrix.Rotation(roll, 3, up) @ x0; Rm = Matrix((x, up, x.cross(up).normalized())).transposed().to_4x4()
+            Rm.translation = hm - up * yg; Wm = Rm @ Rel                   # waypoint: pole upright, roller high
+            ol, oq, _ = d_["it"].decompose(); tl, tq, _ = Wt.decompose(); ml, mq, _ = Wm.decompose()
+            if w < 0.5: u = w * 2; Wc = Matrix.Translation(ol.lerp(ml, u)) @ oq.slerp(mq, u).to_matrix().to_4x4()
+            else: u = w * 2 - 1; Wc = Matrix.Translation(ml.lerp(tl, u)) @ mq.slerp(tq, u).to_matrix().to_4x4()
+            wf = min(1.0, w * 4)                                           # grip + fingers settle early
+            Dl = dl0.lerp(Vector(), wf); Dq = dq0.slerp(Quaternion(), wf)
             Pc = Wc @ Ri @ (Matrix.Translation(Dl) @ Dq.to_matrix().to_4x4())             # pole rides in the fist
             if w >= 1.0: Pc = P
             B = ML.inverted() @ d_["Mw"].inverted() @ Wc; bl, bq, _ = B.decompose()
@@ -228,7 +235,7 @@ for rn, on in PAINT:
             pl, pq, _ = Pc.decompose(); ob = O[on]; ob.location = pl; ob.rotation_quaternion = pq
             ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_quaternion", frame=f)
             for b in FB:
-                q = PB[b]; q.rotation_quaternion = d_["fi"][b].slerp(FI[b], w); q.keyframe_insert("rotation_quaternion", frame=f, group=b)
+                q = PB[b]; q.rotation_quaternion = d_["fi"][b].slerp(FI[b], min(1.0, w * 4)); q.keyframe_insert("rotation_quaternion", frame=f, group=b)
         print("UNCLIP shoulder carry", rn, "blend from", ws, "carry", c0, c1, "roll deg", best, "keyed", len(win), flush=True)
 
 # 1. painters: roller + holding hands off the body ----------------------------------------------------
