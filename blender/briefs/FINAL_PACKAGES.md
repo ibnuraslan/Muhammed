@@ -90,7 +90,7 @@ Same format as above: one packed `.blend` per folder on `claude/beautiful-ptolem
 | B01 | DogShootsOwner | `blender/DogShootsOwner_v003/` | **READY TO RENDER (frames 1–1592)**, watched moving |
 | B06 | AshaDegree | `blender/AshaDegree_v003/` | **READY TO RENDER (frames 1–2009)**, watched moving |
 | B27 | ChicagoRaised | `blender/ChicagoRaised_v003/` | **READY TO RENDER (frames 1–1923)**, watched moving |
-| B30 | MountainTunnel | `blender/MountainTunnel_v003/` | **READY TO RENDER (frames 1–1991)**, watched moving |
+| B30 | MountainTunnel | `blender/MountainTunnel_v004/` on claude/b2v4-mountain-tunnel (md5 be396a59b256cadbcced3badc1dfe3cc; new animated style, finger scan 0, texture check CLEAN, worst 98.7 s) | **READY TO RENDER (frames 1–1991)**, watched moving; v003 superseded |
 | B21 | DogBuriedAlive | `blender/DogBuriedAlive_v003/` | **READY TO RENDER (frames 1–1641)**, watched moving |
 | B02 | WhaleSwallow | `blender/WhaleSwallow_v005/` | **READY TO RENDER (frames 1–1715)**, watched moving |
 | B08 | BatBite | `blender/BatBite_v003/` | **READY TO RENDER (frames 1–1362)**, watched moving |
