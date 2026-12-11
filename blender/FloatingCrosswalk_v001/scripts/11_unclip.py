@@ -331,7 +331,6 @@ def chain_bad(t, co, idx, E, margin=MARGIN):
     return False
 
 OPEN = (0.08, 0.16, 0.25)
-OPEN_THUMB = (0.1, 0.2, 0.3, 0.45, 0.6, 0.75)   # a thumb may open further than the fingers
 PUSH = (0.002, 0.004, 0.006, 0.008, 0.010, 0.012, 0.014)
 FIX = {}            # (rn, s, k) -> {frame: open fraction}; (rn, s, "palm") -> {frame: world push vector}
 ORIGR = {}; ORIGL = {}; ORIGO = {}; FIXP = {}
@@ -359,7 +358,7 @@ for f in F:
                 mg = 0.0 if k == "palm" else MARGIN
                 if not len(idx) or not chain_bad(t, co, idx, E, mg): continue
                 nbad += 1; ok = None
-                if k == "palm" and kind == "pole":     # the arm can't reach further (07 reach residual 24-35 mm):
+                if k in ("palm", "1") and kind == "pole":   # (an opening thumb swings INTO the pole)     # the arm can't reach further (07 reach residual 24-35 mm):
                     pc = Vector(co[idx].mean(0)); nrm = (pc - centre(kind, on, pc)).normalized()   # pole moves instead,
                     ob = O[on]; l0 = ob.location.copy()   # the other holding hand with it
                     oth = [s2 for s2 in sides if s2 != s]; L0 = {s2: PB["IK_hand." + s2].location.copy() for s2 in oth}
@@ -389,11 +388,11 @@ for f in F:
                     co = world_co(BODY[rn], dg); FIX.setdefault((rn, s, k), {})[f] = np.array(ok[:])
                 else:
                     bns = ["finger%s-%d.%s" % (k, j, s) for j in (1, 2, 3)]; q0 = {bn: PB[bn].rotation_quaternion.copy() for bn in bns}
-                    for u in (OPEN_THUMB if k == "1" else OPEN):
+                    for u in OPEN:
                         for bn in bns: PB[bn].rotation_quaternion = q0[bn].slerp(Quaternion(), u)
                         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); co2 = world_co(BODY[rn], dg)
                         if not chain_bad(t, co2, idx, E, MARGIN): ok = u; break
-                    if ok is None: ok = (OPEN_THUMB if k == "1" else OPEN)[-1]
+                    if ok is None: ok = OPEN[-1]
                     for bn in bns: PB[bn].rotation_quaternion = q0[bn].slerp(Quaternion(), ok)
                     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); co = world_co(BODY[rn], dg)
                     FIX.setdefault((rn, s, k), {})[f] = ok
