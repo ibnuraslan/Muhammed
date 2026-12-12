@@ -71,13 +71,14 @@ def fist_center(rig, s, wr, d, a):
     P2 = [((p - wr).dot(U), (p - wr).dot(V_)) for p in pts if lo <= (p - wr).dot(A) <= hi]
     cu = sum(p[0] for p in P2) / len(P2); cv = sum(p[1] for p in P2) / len(P2)
     best = None
-    for i in range(-35, 36):
-        for j in range(-35, 36):
+    for i in range(-6, 7):
+        for j in range(-6, 7):
             u = cu + i * 0.002; v = cv + j * 0.002
             ds = [math.hypot(x - u, y - v) for x, y in P2]; clr = min(ds)
             ang = sorted(math.atan2(y - v, x - u) for (x, y), dd in zip(P2, ds) if dd < 0.06)
-            if len(ang) < 8: continue
+            if len(ang) < 8: ang = [0.0]
             gap = max([b_ - a_ for a_, b_ in zip(ang, ang[1:])] + [ang[0] + 2 * math.pi - ang[-1]])
+            if math.hypot(u - cu, v - cv) > 0.012: continue           # stay inside the ring (the tunnel), not at the open edge
             sc_ = clr - 0.03 * max(0.0, gap - math.radians(140))
             if best is None or sc_ > best[0]: best = (sc_, u, v, clr, math.degrees(gap))
     pc = wr + U * best[1] + V_ * best[2] + A * ((lo + hi) / 2)
