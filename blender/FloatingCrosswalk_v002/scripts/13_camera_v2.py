@@ -147,24 +147,23 @@ if turn < 0:                                       # it turned through the left 
 
 # ---------------------------------------------------------------- quaternion signs: every run of new keys follows its
 # neighbours (motion blur interpolates between keys, so a sign flip would spin the camera inside a frame)
-f = 1
-while f <= N:
-    if f not in new: f += 1; continue
-    a = f
-    while f + 1 in new: f += 1
-    b = f
-    for g in range(a, b + 1):
-        ref = new[g - 1][1] if g - 1 in new else (old[g - 1][1] if g > 1 else None)
-        if ref is not None and ref.dot(new[g][1]) < 0: new[g] = (new[g][0], -new[g][1], new[g][2])
-    if b + 1 <= N and new[b][1].dot(old[b + 1][1]) < 0: print("CAM2 WARNING sign mismatch at run end", b)
-    f += 1
+# Done over the WHOLE film: the reversed whip turns the long way round, which flips the quaternion sign relative to the
+# v001 keys after it, so every later rotation key is re-signed too (same orientation, continuous sign).
+qfinal = {}; prev = None; flips = 0
+for f in range(1, N + 1):
+    q = (new[f][1] if f in new else old[f][1]).copy()
+    if prev is not None and prev.dot(q) < 0: q = -q
+    if f not in new and q.dot(old[f][1]) < 0: flips += 1
+    qfinal[f] = q; prev = q
+print("CAM2 v001 rotation keys re-signed", flips)
 
 # ---------------------------------------------------------------- write the keys back (location, rotation, lens, DOF)
 for f in range(1, N + 1):
+    cam.rotation_quaternion = qfinal[f]; cam.keyframe_insert("rotation_quaternion", frame=f)
     if f in new:
         p, q, L = new[f]
-        cam.location = p; cam.rotation_quaternion = q; cd.lens = L
-        cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_quaternion", frame=f)
+        cam.location = p; cd.lens = L
+        cam.keyframe_insert("location", frame=f)
         cd.keyframe_insert("lens", frame=f)
         # focus on what the camera looks at: the road straight below in the overhead, else the v001 distance
         if O_IN - 30 <= f <= O_OUT:
