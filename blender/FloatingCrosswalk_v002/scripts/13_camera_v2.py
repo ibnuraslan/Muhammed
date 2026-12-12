@@ -85,20 +85,21 @@ for f in range(531, O_IN):
     p, t, L = rise(f); put(f, p, look_quat(p, t), L)
 
 # ---- 3. down and back onto the axis, then the drive-in to the design eye
-ARR, HANDOFF = 1107, 1215                      # B4_point frame; the v001 back-off/whip from here on
+ARR, HANDOFF = 1107, 1240                      # B4_point frame; the v001 back-off/whip from here on
 p700, t700, _ = overhead(O_OUT)
 DRIVE = [
     (O_OUT - 10, *overhead(O_OUT - 10)[:2], lensf(O_OUT - 10)),
     (O_OUT, p700, t700, 50.0),
     (730, Vector((0.6, -9.0, 14.0)), Vector((0.4, -1.6, 0.0)), 40.0),
-    (770, Vector((1.20, -18.0, 4.5)), Vector((0.6, -1.0, 0.3)), 40.0),
-    # the drive-in: level camera (crosswalk below centre, street and van above), lens long while far so the crosswalk
-    # never shrinks to a line; the blocks resolve as the eye converges on the design point
-    (820, Vector((1.38, -21.0, 1.40)), Vector((0.6, 0.0, 0.9)), 42.0),
-    (920, Vector((1.38, -14.0, 1.22)), Vector((0.55, 0.0, 1.0)), 30.0),
-    (1000, Vector(E_B), Vector((0.5, 0.0, 1.05)), 21.0),
-    (ARR, E_B + Vector((0, 0.12, 0)), Vector((0.5, 0.0, 1.0)), 26.0),
-    (1165, E_B + Vector((0, 0.20, 0)), Vector((0.5, 0.0, 0.95)), 30.0),
+    (770, Vector((1.20, -20.0, 4.0)), Vector((0.6, -1.0, 0.3)), 34.0),
+    # the drive-in: a FIXED 24-26 mm lens, so the crosswalk visibly grows as the camera drives toward it (v002 first cut
+    # zoomed out while it advanced and the crosswalk kept its size: it read as a hold). Level camera: the crosswalk sits
+    # below centre with the street and the van above. Decelerating like a braking car, still creeping after the eye point.
+    (810, Vector((1.38, -24.0, 1.35)), Vector((0.6, 0.0, 0.95)), 26.0),
+    (900, Vector((1.38, -18.5, 1.24)), Vector((0.55, 0.0, 1.0)), 25.0),
+    (1000, Vector((1.38, -13.0, 1.21)), Vector((0.55, 0.0, 1.0)), 24.0),
+    (ARR, Vector(E_B), Vector((0.5, 0.0, 1.0)), 24.0),
+    (1200, E_B + Vector((0, 0.90, 0)), Vector((0.5, 0.0, 0.95)), 27.0),
     oldkey(HANDOFF), oldkey(HANDOFF + 10),
 ]
 drive = spline(DRIVE)
@@ -112,7 +113,7 @@ RH_IN0, RH_IN1, RH_OUT0, RH_OUT1 = 1650, 1680, 1850, 1880
 RH_D = Vector((0.0, 0.05, 0.16))
 # the move from the driver's window round the car's front (v001: the front corner filled 60 % of f1611-1616):
 # routed 0.9 m wider (away from the car, -x) and 0.5 m higher
-FP_IN0, FP_IN1, FP_OUT0, FP_OUT1 = 1580, 1602, 1636, 1668
+FP_IN0, FP_IN1, FP_OUT0, FP_OUT1 = 1565, 1592, 1636, 1668
 FP_D = Vector((-2.2, -0.6, 1.3))
 def win(f, a0, a1, b0, b1): return smooth((f - a0) / (a1 - a0)) * (1.0 - smooth((f - b0) / (b1 - b0)))
 for f in range(FP_IN0, RH_OUT1 + 1):
