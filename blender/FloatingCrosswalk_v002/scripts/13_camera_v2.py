@@ -91,12 +91,14 @@ DRIVE = [
     (O_OUT - 10, *overhead(O_OUT - 10)[:2], lensf(O_OUT - 10)),
     (O_OUT, p700, t700, 50.0),
     (730, Vector((0.6, -9.0, 14.0)), Vector((0.4, -1.6, 0.0)), 40.0),
-    (760, Vector((1.00, -20.0, 6.0)), Vector((0.6, -1.5, 0.0)), 28.0),
-    (820, Vector((1.38, -34.0, 1.35)), Vector((0.6, -1.0, 0.30)), 34.0),
-    (900, Vector((1.38, -24.0, 1.22)), Vector((0.55, -0.5, 0.20)), 30.0),
-    (1000, Vector((1.38, -14.0, 1.20)), Vector((0.5, -0.2, 0.10)), 24.0),
-    (ARR, Vector(E_B), Vector((0.5, 0.0, 0.05)), 20.0),
-    (1165, E_B + Vector((0, 0.15, 0)), Vector((0.5, 0.0, -0.30)), 28.0),
+    (770, Vector((1.20, -18.0, 4.5)), Vector((0.6, -1.0, 0.3)), 40.0),
+    # the drive-in: level camera (crosswalk below centre, street and van above), lens long while far so the crosswalk
+    # never shrinks to a line; the blocks resolve as the eye converges on the design point
+    (820, Vector((1.38, -21.0, 1.40)), Vector((0.6, 0.0, 0.9)), 42.0),
+    (920, Vector((1.38, -14.0, 1.22)), Vector((0.55, 0.0, 1.0)), 30.0),
+    (1000, Vector(E_B), Vector((0.5, 0.0, 1.05)), 21.0),
+    (ARR, E_B + Vector((0, 0.12, 0)), Vector((0.5, 0.0, 1.0)), 26.0),
+    (1165, E_B + Vector((0, 0.20, 0)), Vector((0.5, 0.0, 0.95)), 30.0),
     oldkey(HANDOFF), oldkey(HANDOFF + 10),
 ]
 drive = spline(DRIVE)
@@ -108,10 +110,40 @@ for f in range(O_OUT + 1, HANDOFF):
 # with the aim kept on the same point 10 m ahead.
 RH_IN0, RH_IN1, RH_OUT0, RH_OUT1 = 1650, 1680, 1850, 1880
 RH_D = Vector((0.0, 0.05, 0.16))
-for f in range(RH_IN0, RH_OUT1 + 1):
-    w = smooth((f - RH_IN0) / (RH_IN1 - RH_IN0)) * (1.0 - smooth((f - RH_OUT0) / (RH_OUT1 - RH_OUT0)))
-    p = old[f][0] + RH_D * w
+# the move from the driver's window round the car's front (v001: the front corner filled 60 % of f1611-1616):
+# routed 0.9 m wider (away from the car, -x) and 0.5 m higher
+FP_IN0, FP_IN1, FP_OUT0, FP_OUT1 = 1580, 1602, 1636, 1668
+FP_D = Vector((-2.2, -0.6, 1.3))
+def win(f, a0, a1, b0, b1): return smooth((f - a0) / (a1 - a0)) * (1.0 - smooth((f - b0) / (b1 - b0)))
+for f in range(FP_IN0, RH_OUT1 + 1):
+    p = old[f][0] + RH_D * win(f, RH_IN0, RH_IN1, RH_OUT0, RH_OUT1) + FP_D * win(f, FP_IN0, FP_IN1, FP_OUT0, FP_OUT1)
     put(f, p, look_quat(p, target_of(f)), old[f][2])
+
+# ---- 5. the whip from the design eye round to the oncoming red car (v001 f1240-1295) turns through the LEFT side,
+# where a gap in the buildings shows the bare ground to the horizon (f1266-1271). Turn the other way, through the
+# right-hand buildings: same start and end view, the yaw mapped linearly onto the longer arc.
+def yaw_pitch(q):
+    d = q.to_matrix() @ Vector((0, 0, -1)); return math.atan2(d.x, d.y), math.asin(max(-1.0, min(1.0, d.z)))
+def cur(f): return new[f] if f in new else old[f][:3]
+yaws = {}; prev_y = None; acc = 0.0
+for f in range(1200, 1341):
+    y, _ = yaw_pitch(cur(f)[1])
+    if prev_y is not None:
+        dy = (y - prev_y + math.pi) % (2 * math.pi) - math.pi; acc += dy
+    yaws[f] = acc; prev_y = y
+rate = {f: abs(yaws[f] - yaws[f - 1]) for f in range(1201, 1341)}
+moving = [f for f in rate if rate[f] > math.radians(0.3)]
+W0, W1 = min(moving) - 1, max(moving)
+turn = yaws[W1] - yaws[W0]
+if turn < 0:                                       # it turned through the left (negative yaw in this frame)
+    k = (turn + 2 * math.pi) / turn
+    for f in range(W0, W1 + 1):
+        p, q, L = cur(f)
+        y0, _ = yaw_pitch(cur(W0)[1]); _, pit = yaw_pitch(q)
+        y = y0 + (yaws[f] - yaws[W0]) * k
+        d = Vector((math.sin(y) * math.cos(pit), math.cos(y) * math.cos(pit), math.sin(pit)))
+        put(f, p, look_quat(p, p + d * 10.0), L)
+    print("CAM2 whip reversed", W0, W1, "turn deg", round(math.degrees(turn), 1), "->", round(math.degrees(turn * k), 1))
 
 # ---------------------------------------------------------------- quaternion signs: every run of new keys follows its
 # neighbours (motion blur interpolates between keys, so a sign flip would spin the camera inside a frame)
