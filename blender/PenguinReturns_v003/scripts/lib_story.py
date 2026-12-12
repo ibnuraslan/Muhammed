@@ -128,7 +128,7 @@ def hang_hand(ctrl, s, f, swing=0.0, out=0.0, lift=0.0, pose="relaxed", bend=0.0
     lat = Vector((-fwd.y, fwd.x, 0)) * sg          # outward for this side
     # natural relaxed arm: the hand ~0.48 m from the shoulder (full reach 0.515 m) -> elbow bent ~35-40 deg,
     # hand a little forward of the thigh, palm toward the leg (was 0.50 m straight down: a locked, mannequin arm)
-    Wp = sh + Vector((0, 0, -0.465 + lift)) + lat * (0.075 + out) + fwd * (0.11 + swing + bend * 0.3)   # clear of the thigh
+    Wp = sh + Vector((0, 0, -0.465 + lift)) + lat * (0.095 + out) + fwd * (0.11 + swing + bend * 0.3)   # clear of the thigh
     d = (Vector((0, 0, -1)) + fwd * (0.25 + swing * 1.5 + bend)).normalized()
     n = -lat
     apply_pose(rig, s, pose, f)
