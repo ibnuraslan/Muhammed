@@ -2,13 +2,23 @@
 
 **Film:** He Kept Fighting A War That Had Ended 30 Years Earlier
 
-**Status: v002 fix round in progress (director decision 2026-12-12). Not delivered; no .blend pushed.**
-- This version is copied from `JungleSoldier_v001`, which is left untouched as the ON HOLD source.
-- Fixes in this round:
-  1. **Rifle hand-over.** The commander's fist is on the rifle axis on every frame (within 6 mm, measured on the bones). The v001 fault was staging: the push-in cropped him while the rifle stayed in frame. In v002 he steps back half a pace with the rifle held at his chest, and they leave the frame together.
-  2. **Logo.** The crate is now held in frame from about old frame 880 to 1035, i.e. at least 1.5 s.
-  3. **Render budget.** 10 adaptive samples (threshold 0.10) with OIDN.
-  4. **Packaging texture bug.** Fixed: there is no name-based image merge any more.
+**Status: v002 self-QC FAIL (rifle grip). Not delivered; no .blend pushed.**
+- This version is copied from `JungleSoldier_v001`, which is left untouched.
+- Preview: `review/preview.mp4` (v002, VO + SFX).
+
+### v002 results
+- **Logo: PASS.** "DA KRAS FILMS" is fully readable at about f681–801 (2 s).
+- **Render budget: PASS.** The packaged file was checked with factory-startup on a 4-core CPU with nothing else running:
+  - Times: f1 = 63 s, f1350 = 94 s, f2700 = 102 s.
+  - Settings: 10 adaptive samples (0.10) with OIDN.
+  - File checks: everything packed, VO strip at frame 1, 1080×1920, 60 fps, 1–2700, one camera, 114 MB.
+  - The local package (not pushed) has md5 ca3d330bd51ca3bff24209ef6215db84.
+- **Packaging texture bug: fixed.** There is no name-based image merge; the packaged frames show the right bark and moss.
+- **Rifle hand-over: FAIL.** The full-res crops (f2410, 2425, 2440) show the commander's wrap-grip fist closed beside the barrel, not round it; at f2440 there is a visible gap. The bone-space check (finger hole on the rifle axis) passed, so it doesn't match the rendered mesh. The independent review also flags:
+  - the soldier's carry (f2036–2286): the rifle is pressed to his side with an open hand;
+  - the hand-over start hidden behind the commander's back (f2371–2386);
+  - a soft, blotchy final close-up.
+- **Finger scan (clip_scan):** the same frames as v001 (f1519, 1861, 1891, 2335).
 - The film is retimed to the client VO (`JungleSoldier_v002_VO.mp3`, 43.0 s): frames 1–2700. The anchors are in `JungleSoldier_v002.anchors.json`.
 
 ## v001 history
