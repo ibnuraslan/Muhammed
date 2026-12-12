@@ -91,13 +91,14 @@ DRIVE = [
     (O_OUT - 10, *overhead(O_OUT - 10)[:2], lensf(O_OUT - 10)),
     (O_OUT, p700, t700, 50.0),
     (730, Vector((0.6, -9.0, 14.0)), Vector((0.4, -1.6, 0.0)), 40.0),
-    (770, Vector((1.20, -20.0, 4.0)), Vector((0.6, -1.0, 0.3)), 34.0),
+    (770, Vector((1.20, -20.0, 4.4)), Vector((0.6, -1.0, 0.3)), 32.0),
     # the drive-in: a FIXED 24-26 mm lens, so the crosswalk visibly grows as the camera drives toward it (v002 first cut
     # zoomed out while it advanced and the crosswalk kept its size: it read as a hold). Level camera: the crosswalk sits
-    # below centre with the street and the van above. Decelerating like a braking car, still creeping after the eye point.
-    (810, Vector((1.38, -24.0, 1.35)), Vector((0.6, 0.0, 0.95)), 26.0),
-    (900, Vector((1.38, -18.5, 1.24)), Vector((0.55, 0.0, 1.0)), 25.0),
-    (1000, Vector((1.38, -13.0, 1.21)), Vector((0.55, 0.0, 1.0)), 24.0),
+    # below centre with the street and the van above. It also comes DOWN from 3 m to the design eye height (1.2 m), so the
+    # paint visibly rises into blocks on \"rise\"; decelerating like a braking car, still creeping after the eye point.
+    (810, Vector((1.38, -19.0, 3.10)), Vector((0.6, 0.0, 0.40)), 30.0),
+    (900, Vector((1.38, -15.5, 2.30)), Vector((0.55, 0.0, 0.70)), 28.0),
+    (1000, Vector((1.38, -12.0, 1.55)), Vector((0.55, 0.0, 0.95)), 26.0),
     (ARR, Vector(E_B), Vector((0.5, 0.0, 1.0)), 24.0),
     (1200, E_B + Vector((0, 0.90, 0)), Vector((0.5, 0.0, 0.95)), 27.0),
     oldkey(HANDOFF), oldkey(HANDOFF + 10),
@@ -110,10 +111,10 @@ for f in range(O_OUT + 1, HANDOFF):
 # v001 measured 32-39 cm from the hood at f1681-1841 (body 8-28 % of the frame). Move forward and up off the hood,
 # with the aim kept on the same point 10 m ahead.
 RH_IN0, RH_IN1, RH_OUT0, RH_OUT1 = 1650, 1680, 1850, 1880
-RH_D = Vector((0.0, 0.05, 0.16))
+RH_D = Vector((0.0, 0.30, 0.12))      # fully off the hood (a blurred red strip read as a blob)
 # the move from the driver's window round the car's front (v001: the front corner filled 60 % of f1611-1616):
 # routed 0.9 m wider (away from the car, -x) and 0.5 m higher
-FP_IN0, FP_IN1, FP_OUT0, FP_OUT1 = 1565, 1592, 1636, 1668
+FP_IN0, FP_IN1, FP_OUT0, FP_OUT1 = 1548, 1582, 1636, 1668
 FP_D = Vector((-2.2, -0.6, 1.3))
 def win(f, a0, a1, b0, b1): return smooth((f - a0) / (a1 - a0)) * (1.0 - smooth((f - b0) / (b1 - b0)))
 for f in range(FP_IN0, RH_OUT1 + 1):
