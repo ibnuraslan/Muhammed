@@ -1,0 +1,137 @@
+{
+ "prop": {
+  "uid": "ef00da0c2d934da88ab4a62e597ad1b8",
+  "title": "Messerschmitt Bf.109",
+  "author": "HummeL",
+  "author_profile": "https://sketchfab.com/HummeL_AL",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/ef00da0c2d934da88ab4a62e597ad1b8",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "jet": {
+  "uid": "9204188bf7114b90904c35f64a110ed3",
+  "title": "Mikoyan-Gurevich MiG-19",
+  "author": "Tom Zimmermann",
+  "author_profile": "https://sketchfab.com/tomm8",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/9204188bf7114b90904c35f64a110ed3",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "rifle": {
+  "uid": "d2e0c38707c742d88ed4bd85df4ec8bf",
+  "title": "Kar98k (Mauser Karabiner 98k) bolt action rifle",
+  "author": "rivetech",
+  "author_profile": "https://sketchfab.com/rivetech",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/d2e0c38707c742d88ed4bd85df4ec8bf",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "coconut": {
+  "uid": "afe3221922ef4bdbb0cb25a2656e1afb",
+  "title": "Coconut",
+  "author": "matousekfoto",
+  "author_profile": "https://sketchfab.com/matousekfoto",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/afe3221922ef4bdbb0cb25a2656e1afb",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "palm": {
+  "uid": "26e787f2ff2e4c0fb004c3b0210805a3",
+  "title": "Coconut Palm",
+  "author": "evolveduk",
+  "author_profile": "https://sketchfab.com/evolveduk",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/26e787f2ff2e4c0fb004c3b0210805a3",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "palm2": {
+  "uid": "b9922dd105ee4536b9ca983c26f58e66",
+  "title": "Palm Tree",
+  "author": "Surya",
+  "author_profile": "https://sketchfab.com/Swanoff",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/b9922dd105ee4536b9ca983c26f58e66",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "monstera": {
+  "uid": "3ee280726f1f496e9b2377d43b4cbb2d",
+  "title": "Tropical Plant",
+  "author": "alint",
+  "author_profile": "https://sketchfab.com/alint",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/3ee280726f1f496e9b2377d43b4cbb2d",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "banana": {
+  "uid": "85695b82c7ba4b3497a663616cc3bf25",
+  "title": "Banana Plant",
+  "author": "evolveduk",
+  "author_profile": "https://sketchfab.com/evolveduk",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/85695b82c7ba4b3497a663616cc3bf25",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "fern": {
+  "uid": "f4b18e56a58945e7ac5b293086c4c3b8",
+  "title": "Fern Pack",
+  "author": "Dreyx",
+  "author_profile": "https://sketchfab.com/Dreyx",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/f4b18e56a58945e7ac5b293086c4c3b8",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "c47": {
+  "uid": "c4fb0f24d55f4866a9669aa952dceaf3",
+  "title": "C47",
+  "author": "manilov.ap",
+  "author_profile": "https://sketchfab.com/manilov.ap",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/c4fb0f24d55f4866a9669aa952dceaf3",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "ricebag": {
+  "uid": "5cbb0d4e46b444908aa6851fb257b311",
+  "title": "Rice Bag Pile",
+  "author": "jessica.novita",
+  "author_profile": "https://sketchfab.com/jessica.novita",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/5cbb0d4e46b444908aa6851fb257b311",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "sack": {
+  "uid": "68f62af4c787445583f995f8e46cd2f5",
+  "title": "Burlap sack 2",
+  "author": "MissLumos",
+  "author_profile": "https://sketchfab.com/misslumos",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/68f62af4c787445583f995f8e46cd2f5",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "rock": {
+  "uid": "30bc3e883739403a9fde8c97b1d63471",
+  "title": "Mossy rock pack",
+  "author": "BigAngrySkyGames",
+  "author_profile": "https://sketchfab.com/gamesastoater",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/30bc3e883739403a9fde8c97b1d63471",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "jtree": {
+  "uid": "46f83ec5f6c04abf9d509c1070f67d1e",
+  "title": "Jungle Tree",
+  "author": "kobaltsecond6c7d6150917a4267",
+  "author_profile": "https://sketchfab.com/kobaltsecond6c7d6150917a4267",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/46f83ec5f6c04abf9d509c1070f67d1e",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "tplant2": {
+  "uid": "e5afe9e21dde4b11a951b7c8a286e56c",
+  "title": "Tropical Plant 2",
+  "author": "evolveduk",
+  "author_profile": "https://sketchfab.com/evolveduk",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/e5afe9e21dde4b11a951b7c8a286e56c",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ }
+}
