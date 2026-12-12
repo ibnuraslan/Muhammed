@@ -71,14 +71,13 @@ def fist_center(rig, s, wr, d, a):
     P2 = [((p - wr).dot(U), (p - wr).dot(V_)) for p in pts if lo <= (p - wr).dot(A) <= hi]
     cu = sum(p[0] for p in P2) / len(P2); cv = sum(p[1] for p in P2) / len(P2)
     best = None
-    for i in range(-6, 7):
-        for j in range(-6, 7):
+    for i in range(-35, 36):
+        for j in range(-35, 36):
             u = cu + i * 0.002; v = cv + j * 0.002
             ds = [math.hypot(x - u, y - v) for x, y in P2]; clr = min(ds)
             ang = sorted(math.atan2(y - v, x - u) for (x, y), dd in zip(P2, ds) if dd < 0.06)
-            if len(ang) < 8: ang = [0.0]
+            if len(ang) < 8: continue
             gap = max([b_ - a_ for a_, b_ in zip(ang, ang[1:])] + [ang[0] + 2 * math.pi - ang[-1]])
-            if math.hypot(u - cu, v - cv) > 0.012: continue           # stay inside the ring (the tunnel), not at the open edge
             sc_ = clr - 0.03 * max(0.0, gap - math.radians(140))
             if best is None or sc_ > best[0]: best = (sc_, u, v, clr, math.degrees(gap))
     pc = wr + U * best[1] + V_ * best[2] + A * ((lo + hi) / 2)
@@ -107,7 +106,18 @@ def zspan(sel):
     z = [v.co.z for v in vs if sel(v.co.x)]; return (max(z) - min(z)) if z else 0
 BUTT = -1.0 if zspan(lambda x: x < -0.4) > zspan(lambda x: x > 0.4) else 1.0     # sign of x at the butt end
 def rifle_mid_z(x, r=0.03):
-    z = [v.co.z for v in vs if abs(v.co.x - x) < r]; return ((max(z) + min(z)) / 2) if z else 0.0
+    """v003: the centre of the rifle's cross-section at x from the EDGES crossing the plane x (the barrel has long faces
+    with no vertices near the commander's grip, and the old vertex window returned 0 = 7-8 cm off the barrel)"""
+    me_ = RIFLE.data; zs = []
+    for e in me_.edges:
+        a_, b_ = vs[e.vertices[0]].co, vs[e.vertices[1]].co
+        if (a_.x - x) * (b_.x - x) <= 0 and abs(a_.x - b_.x) > 1e-9:
+            t = (x - a_.x) / (b_.x - a_.x); zs.append(a_.z + (b_.z - a_.z) * t)
+    if not zs:
+        zs = [v.co.z for v in vs if abs(v.co.x - x) < r]
+    z = ((max(zs) + min(zs)) / 2) if zs else 0.0
+    log("rifle section", round(x, 3), "z", round(min(zs), 3) if zs else None, round(max(zs), 3) if zs else None, "mid", round(z, 3))
+    return z
 X_FORE = -BUTT * 0.12; X_WRIST = BUTT * 0.20; X_C1 = -BUTT * 0.34; X_C2 = BUTT * 0.40
 G_FORE = Vector((X_FORE, 0, rifle_mid_z(X_FORE))); G_WRIST = Vector((X_WRIST, 0, rifle_mid_z(X_WRIST)))
 G_C1 = Vector((X_C1, 0, rifle_mid_z(X_C1))); G_C2 = Vector((X_C2, 0, rifle_mid_z(X_C2)))
