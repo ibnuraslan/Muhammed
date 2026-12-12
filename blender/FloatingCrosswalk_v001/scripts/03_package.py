@@ -9,9 +9,17 @@ se = sc.sequence_editor or sc.sequence_editor_create(); strips = se.strips if ha
 for s_ in list(strips): strips.remove(s_)
 snd = strips.new_sound("VO", vo, 1, 1)
 # grip proxies and helper objects that never render
-for o in list(bpy.data.objects):
-    if o.name in ("TREE", "LAMP", "PEDLIGHT") or (o.parent and o.parent.name in ("TREE", "LAMP", "PEDLIGHT")):
-        bpy.data.objects.remove(o, do_unlink=True)        # instancing prototypes parked under the ground
+# instancing prototypes parked under the ground: collect the whole hierarchy FIRST. Removing the parent first
+# un-parents its children, which then no longer match and drop to the world origin (a full tree on crosswalk B).
+PROTO = ("TREE", "LAMP", "PEDLIGHT")
+doomed = [o for o in bpy.data.objects if o.name in PROTO]
+doomed += [c for p in list(doomed) for c in p.children_recursive]
+for o in doomed:
+    bpy.data.objects.remove(o, do_unlink=True)
+left = [o.name for o in bpy.data.objects if o.parent is None and o.type == 'MESH' and o.matrix_world.translation.length < 1e-4
+        and o.name.startswith(("TREE_", "LAMP_", "PEDLIGHT_"))]
+print("PROTO removed", len(doomed), "stray at origin", len(left), flush=True)
+assert not left, left
 for o in bpy.data.objects:
     for m in getattr(o, "modifiers", []):
         if m.type == 'SUBSURF': m.show_viewport = False
