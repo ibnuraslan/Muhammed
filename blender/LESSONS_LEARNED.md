@@ -244,3 +244,8 @@ CarWontStop had a phone-ring "bell" during the 911 call and a ratchet during bra
 Rule: add an SFX only when its source is visible on screen at that moment (engine, car passing, cash falling).
 Never add sounds that only "illustrate" the narration: no phone rings, clocks, heartbeats, sirens or gasps.
 When in doubt, leave it out; the bed and the VO carry the film.
+
+## Client feedback: CC-BY credit line timing (Dec 2026)
+- Never burn the credit line over the whole video, and never as a long multi-line block that distracts.
+- Show it for 5 seconds only, from (end - 10 s) to (end - 5 s). Leave the last 5 seconds clean.
+- Small text, centred near the bottom, under the captions.
