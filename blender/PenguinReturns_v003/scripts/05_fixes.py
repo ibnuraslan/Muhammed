@@ -133,8 +133,8 @@ for m_ in sc.get("GREY", []):
     nt = bpy.data.materials[m_].node_tree
     tx = [x for x in nt.nodes if x.type == 'TEX_IMAGE'][0]
     bw = nt.nodes.new('ShaderNodeRGBToBW'); rp = nt.nodes.new('ShaderNodeValToRGB')
-    rp.color_ramp.elements[0].position = 0.02; rp.color_ramp.elements[1].position = 0.30
-    rp.color_ramp.elements[0].color = (0.22, 0.215, 0.21, 1); rp.color_ramp.elements[1].color = (0.86, 0.85, 0.83, 1)
+    rp.color_ramp.elements[0].position = 0.0; rp.color_ramp.elements[1].position = 0.15   # short01's texture is dark: map it up to silver
+    rp.color_ramp.elements[0].color = (0.46, 0.45, 0.44, 1); rp.color_ramp.elements[1].color = (0.90, 0.89, 0.87, 1)
     nt.links.new(tx.outputs['Color'], bw.inputs['Color']); nt.links.new(bw.outputs['Val'], rp.inputs['Fac'])
     nt.links.new(rp.outputs['Color'], n.inputs['B'])
 log("hair AGE_MIX colour -> salt-and-pepper silver from the hair texture strands")
