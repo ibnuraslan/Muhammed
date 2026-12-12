@@ -55,5 +55,25 @@ for who in ("Old", "Young"):
     lo.matrix_world = M.Translation(ctr + V((0, 0, -0.005)))
     rig.data.pose_position = 'POSE'; bpy.context.view_layer.update()
     print("MOUTHLIGHT", who, ctr)
+# 4. Leaf-burst cards read as leaves (not flat green discs): two greens + per-leaf variation, midrib and veins, translucency
+lm = bpy.data.materials["M_LeafCard"]; nt = lm.node_tree; N = nt.nodes; L = nt.links
+for n in list(N):
+    if n.type != 'OUTPUT_MATERIAL': N.remove(n)
+oi = N.new("ShaderNodeObjectInfo"); tc = N.new("ShaderNodeTexCoord")
+ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = (0.05, 0.20, 0.03, 1); ramp.color_ramp.elements[1].color = (0.22, 0.42, 0.07, 1)
+L.new(oi.outputs["Random"], ramp.inputs[0])
+sx = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sx.inputs[0])
+rib = N.new("ShaderNodeMath"); rib.operation = 'ABSOLUTE'; L.new(sx.outputs["X"], rib.inputs[0])
+ribm = N.new("ShaderNodeMapRange"); ribm.inputs["From Min"].default_value = 0.0; ribm.inputs["From Max"].default_value = 0.004
+ribm.inputs["To Min"].default_value = 1.0; ribm.inputs["To Max"].default_value = 0.0; L.new(rib.outputs[0], ribm.inputs["Value"])
+wv = N.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 60.0; wv.inputs["Distortion"].default_value = 2.0; L.new(tc.outputs["Object"], wv.inputs["Vector"])
+vein = N.new("ShaderNodeMath"); vein.operation = 'MAXIMUM'; L.new(ribm.outputs[0], vein.inputs[0])
+vw = N.new("ShaderNodeMath"); vw.operation = 'MULTIPLY'; vw.inputs[1].default_value = 0.35; L.new(wv.outputs["Fac"], vw.inputs[0]); L.new(vw.outputs[0], vein.inputs[1])
+mix = N.new("ShaderNodeMix"); mix.data_type = 'RGBA'; mix.blend_type = 'MIX'
+L.new(vein.outputs[0], mix.inputs["Factor"]); L.new(ramp.outputs["Color"], mix.inputs["A"]); mix.inputs["B"].default_value = (0.55, 0.65, 0.25, 1)
+pb = N.new("ShaderNodeBsdfPrincipled"); pb.inputs["Roughness"].default_value = 0.45; L.new(mix.outputs["Result"], pb.inputs["Base Color"])
+tr = N.new("ShaderNodeBsdfTranslucent"); L.new(ramp.outputs["Color"], tr.inputs["Color"])
+ms = N.new("ShaderNodeMixShader"); ms.inputs["Fac"].default_value = 0.3; L.new(pb.outputs[0], ms.inputs[1]); L.new(tr.outputs[0], ms.inputs[2])
+L.new(ms.outputs[0], [n for n in N if n.type == 'OUTPUT_MATERIAL'][0].inputs["Surface"])
 print("LOOKFIX ok")
 bpy.ops.wm.save_as_mainfile(filepath=out)

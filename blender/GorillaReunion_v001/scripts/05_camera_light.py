@@ -116,5 +116,11 @@ sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Punchy'
 except Exception: sc.view_settings.look = 'Punchy'
 r.image_settings.file_format = 'PNG'; r.filepath = "//render/GorillaReunion_"
+# ---------------- render budget (<=120 s/frame on a 4-core CPU, timed on the heaviest frames: 1, 120, 1235):
+# 12 adaptive samples (thr 0.1) + OIDN, bounces capped at 4, fur as ribbons, scene-wide god-ray volume off (it cost ~2x)
+cy = sc.cycles; cy.samples = 12; cy.adaptive_threshold = 0.1; cy.adaptive_min_samples = 0
+cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces, cy.volume_bounces, cy.transparent_max_bounces = 4, 2, 2, 4, 0, 8
+sc.cycles_curves.shape = 'RIBBONS'
+if "GodRayVolume" in bpy.data.objects: bpy.data.objects["GodRayVolume"].hide_render = True
 bpy.ops.wm.save_as_mainfile(filepath=out)
 print("CAM_SAVED", out)
