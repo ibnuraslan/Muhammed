@@ -31,7 +31,7 @@
 The fixes from v001 all carry over: hands and grips, van logos on the body, no stray tree, and an image de-dup by pixels.
 
 ## Self-QC on this exact file
-- **clip_scan:** see the report below.
+- **clip_scan:** no bad ranges.
 - **body_prop_cross:** the same as v001. The 3 frames at 475–481 are painter 2's fingertips just inside the pole in a closed fist, which is grip contact. The rigs are unchanged from v001.
 - **qa_check:** the POV frames 1–43 flag "inside the head". The pulled-back camera sits inside the driver's head, but his head and hair are masked in render; the rendered frames show a clean POV.
 - **Moving preview:** watched page by page with the VO.
