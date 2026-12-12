@@ -71,7 +71,7 @@ for f in range(1, POV_OUT + 1):
 # ---- 2. overhead dolly-zoom (framing fixed: height above the road = H * lens / 36)
 O_IN, O_TOP0, O_TOP1, O_OUT = 560, 625, 655, 700
 H = 13.5 * 36.0 / 24.0                         # the v001 overhead's visible height (20.25 m) at z 13.5, 24 mm
-lensf = pchip([(O_IN, 24.0), (600, 100.0), (O_TOP0, 135.0), (O_TOP1, 135.0), (O_OUT, 24.0)])
+lensf = pchip([(O_IN, 24.0), (600, 100.0), (O_TOP0, 135.0), (O_TOP1, 135.0), (O_OUT, 50.0)])   # stays long into the descent
 xyf = [pchip([(O_IN, a), (O_OUT, b)]) for a, b in ((0.0, 0.10), (-1.70, -1.85))]
 def overhead(f):
     L = lensf(f); xy = Vector((xyf[0](f), xyf[1](f), 0.0))
@@ -89,7 +89,8 @@ ARR, HANDOFF = 1107, 1215                      # B4_point frame; the v001 back-o
 p700, t700, _ = overhead(O_OUT)
 DRIVE = [
     (O_OUT - 10, *overhead(O_OUT - 10)[:2], lensf(O_OUT - 10)),
-    (O_OUT, p700, t700, 24.0),
+    (O_OUT, p700, t700, 50.0),
+    (730, Vector((0.6, -9.0, 14.0)), Vector((0.4, -1.6, 0.0)), 40.0),
     (760, Vector((1.00, -20.0, 6.0)), Vector((0.6, -1.5, 0.0)), 28.0),
     (820, Vector((1.38, -34.0, 1.35)), Vector((0.6, -1.0, 0.30)), 34.0),
     (900, Vector((1.38, -24.0, 1.22)), Vector((0.55, -0.5, 0.20)), 30.0),
@@ -103,9 +104,14 @@ for f in range(O_OUT + 1, HANDOFF):
     p, t, L = drive(f); put(f, p, look_quat(p, t), L)
 
 # ---- 4. red-car hood view: filled in from the measurements (see RED_HOOD)
-RED_HOOD = None
-if RED_HOOD:
-    exec(RED_HOOD)
+# v001 measured 32-39 cm from the hood at f1681-1841 (body 8-28 % of the frame). Move forward and up off the hood,
+# with the aim kept on the same point 10 m ahead.
+RH_IN0, RH_IN1, RH_OUT0, RH_OUT1 = 1650, 1680, 1850, 1880
+RH_D = Vector((0.0, 0.05, 0.16))
+for f in range(RH_IN0, RH_OUT1 + 1):
+    w = smooth((f - RH_IN0) / (RH_IN1 - RH_IN0)) * (1.0 - smooth((f - RH_OUT0) / (RH_OUT1 - RH_OUT0)))
+    p = old[f][0] + RH_D * w
+    put(f, p, look_quat(p, target_of(f)), old[f][2])
 
 # ---------------------------------------------------------------- quaternion signs: every run of new keys follows its
 # neighbours (motion blur interpolates between keys, so a sign flip would spin the camera inside a frame)
