@@ -47,15 +47,24 @@ def fist_center(rig, s, wr, d, a):
     """v003: the tunnel through the RENDERED fist (evaluated body mesh in the wrap pose), not a bone estimate.
     Hand vertices (dominant group = finger2..5 / metacarpal of this side) are projected on the plane across the fist axis;
     the rod centre is the point of largest clearance that the fingers and palm surround."""
-    body = O[rig.name + ".body"]; dg = bpy.context.evaluated_depsgraph_get(); ev = body.evaluated_get(dg); me = ev.to_mesh()
+    body = O[rig.name + ".body"]
+    off = [m for m in body.modifiers if m.type != 'ARMATURE' and m.show_viewport]
+    for m in off: m.show_viewport = False                  # evaluate the deformed base mesh 1:1 (no masks, no subdivision)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get(); ev = body.evaluated_get(dg); me = ev.to_mesh()
     names = {g.index: g.name for g in body.vertex_groups}; pts = []
+    helper = {g.index for g in body.vertex_groups if g.name in ("HelperGeometry", "JointCubes") or g.name.startswith("joint-")}
     if len(me.vertices) == len(body.data.vertices):
         for v, v0 in zip(me.vertices, body.data.vertices):
-            if not v0.groups: continue
-            nm = names[max(v0.groups, key=lambda g: g.weight).group]
+            if not v0.groups or any(g.group in helper and g.weight > 0.5 for g in v0.groups): continue
+            bg = [g for g in v0.groups if g.group not in helper and names[g.group] in rig.data.bones]
+            if not bg: continue
+            nm = names[max(bg, key=lambda g: g.weight).group]
             if nm.endswith("." + s) and (nm.startswith("metacarpal") or (nm.startswith("finger") and not nm.startswith("finger1"))):
                 pts.append(ev.matrix_world @ v.co)
     ev.to_mesh_clear()
+    for m in off: m.show_viewport = True
+    bpy.context.view_layer.update()
     if len(pts) < 50: log("FIST mesh points missing", rig.name, s, len(pts)); return None
     A = a.normalized(); U = (d - A * d.dot(A)).normalized(); V_ = A.cross(U)
     ta = sorted((p - wr).dot(A) for p in pts); lo, hi = ta[int(len(ta) * 0.2)], ta[int(len(ta) * 0.8)]
