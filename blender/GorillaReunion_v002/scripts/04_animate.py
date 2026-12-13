@@ -185,20 +185,31 @@ Jm = ride_place(540); inv = Jm.inverted(); Rm3 = M.Rotation(R_(yawW(540)), 3, 'Z
 for f in (458, 644):
     JU.body(f, V((0, 0, 0)), 0.0, pitch=RIDE_P, poles={"knee": V((1.1, 0.5, 0.05))})     # knees splay out round his waist, never forward into his back
     gpose(JU, f, {"hips": [("X", -25)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
-# hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced at his hips
-for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", "shoulder01.R", V((0.10, 0.13, 0.0))),   # medial: clear of his swinging arms
-                  ("foot.L", "pelvis.L", V((0.11, -0.03, 0.07))), ("foot.R", "pelvis.R", V((-0.11, -0.03, 0.07)))):   # feet at the front of his hips, outside his body
-    sc.frame_set(540); w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_
+from mathutils.bvhtree import BVHTree as _BV
+def hip_point(f, s_):
+    """a point 4 cm OUTSIDE his body at the side of his hip (measured on the evaluated body: the bone offsets put the feet inside)"""
+    sc.frame_set(f); dg_ = bpy.context.evaluated_depsgraph_get(); eb_ = OB["Young.body"].evaluated_get(dg_)
+    bt_ = _BV.FromPolygons([eb_.matrix_world @ v.co for v in eb_.data.vertices], [tuple(p_.vertices) for p_ in eb_.data.polygons])
+    pl = yr.matrix_world @ yr.pose.bones["pelvis.L"].head; pr = yr.matrix_world @ yr.pose.bones["pelvis.R"].head
+    c = (pl + pr) / 2 + V((0, 0, 0.07)); side = (pl - pr); side.z = 0; side.normalize()
+    if s_ == "R": side = -side
+    back = M.Rotation(R_(yawW(f)), 3, 'Z') @ V((0, 1, 0))
+    o = c + back * 0.03 + side * 0.6; h = bt_.ray_cast(o, -side, 1.0)
+    return (h[0] if h[0] is not None else c + side * 0.2) + side * 0.04, side
+# hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced outside his hips
+for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", "shoulder01.R", V((0.10, 0.13, 0.0))), ("foot.L", None, None), ("foot.R", None, None)):
+    sc.frame_set(540)
+    w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_ if bn else hip_point(540, n[-1])[0]
     for f in (458, 644):
         if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.35, 1)))      # palms on his shoulder blades, fingers up
         else: JU.limb(n, f, (inv @ w) * J.scale.x, 0.0)
 # piggyback: both his hands reach back and hold the juvenile's feet at his hips (palms up under its feet, elbows bent back)
 for f in list(range(470, 641, 10)) + [458, 644]:
-    sc.frame_set(f); RzW = M.Rotation(R_(yawW(f)), 3, 'Z')
-    for s_, k, bn, o_ in (("L", 1, "pelvis.L", V((0.11, -0.03, 0.07))), ("R", -1, "pelvis.R", V((-0.11, -0.03, 0.07)))):
-        fw = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + RzW @ o_
-        W = fw + RzW @ V((k * 0.07, 0.03, -0.10))       # his hands hold its feet at his hip sides (starts off; 04c closes the gap)
-        HY.key_hand(s_, f, W, RzW @ V((0, -1.0, -0.15)), RzW @ V((-k * 0.5, 0, 0.85)), pole=fw + RzW @ V((k * 0.6, 0.35, 0.2)))
+    RzW = M.Rotation(R_(yawW(f)), 3, 'Z')
+    for s_, k in (("L", 1), ("R", -1)):
+        fw, side = hip_point(f, s_)
+        W = fw + side * 0.06 + V((0, 0, -0.09))       # his hand just outside and under its foot (starts off; 04c closes the gap)
+        HY.key_hand(s_, f, W, RzW @ V((0, -1.0, -0.15)), (-side * 0.5 + V((0, 0, 0.85))).normalized(), pole=fw + side * 0.6 + RzW @ V((0, 0.35, 0.2)))
         apply_pose(OB["Young"], s_, "cup_hold", f)
 # release: it climbs down off his LEFT side (never through his body) and lands beside him
 jg = stop + M.Rotation(R_(yawW(640)), 3, 'Z') @ V((0.62, 0.05, 0))
