@@ -289,11 +289,15 @@ log("arms keyed every frame on", len(FR), "frames")
 # tee, IK_hand is pushed out along the clothes normal by the smallest step that clears it (max 7 cm), dilated and
 # smoothed inside the shot. Contacts (props, penguin) and kneeling hands-on-knees are left alone.
 gnames = {g.index: g.name.lower() for g in BODY.vertex_groups}
-def hand_vset(side):
-    return {v.index for v in BODY.data.vertices if any(g.weight > 0.3 and gnames.get(g.group, "").endswith("." + side.lower())
-            and any(k in gnames.get(g.group, "") for k in ("finger", "metacarpal", "wrist", "thumb")) for g in v.groups)}
-HV = {s: hand_vset(s) for s in "LR"}
-HFACE = {s: [tuple(p.vertices) for p in BODY.data.polygons if all(i in HV[s] for i in p.vertices)] for s in "LR"}
+def hand_sets(m):        # from the evaluated mesh (its topology differs from the base mesh)
+    hv = {}
+    for side in "LR":
+        hv[side] = {v.index for v in m.vertices if any(g.weight > 0.3 and gnames.get(g.group, "").endswith("." + side.lower())
+                    and any(k in gnames.get(g.group, "") for k in ("finger", "metacarpal", "wrist", "thumb")) for g in v.groups)}
+    hf = {side: [tuple(p.vertices) for p in m.polygons if all(i in hv[side] for i in p.vertices)] for side in "LR"}
+    return hv, hf
+fs(1); _e = BODY.evaluated_get(bpy.context.evaluated_depsgraph_get()); _m = _e.to_mesh(); HV, HFACE = hand_sets(_m); _e.to_mesh_clear()
+log("hand faces", {k: len(v) for k, v in HFACE.items()})
 def clothes_bvh():
     dg = bpy.context.evaluated_depsgraph_get(); c = CLOTH.evaluated_get(dg); cm = c.to_mesh()
     t = BVHTree.FromPolygons([c.matrix_world @ v.co for v in cm.vertices], [tuple(p.vertices) for p in cm.polygons]); c.to_mesh_clear(); return t
