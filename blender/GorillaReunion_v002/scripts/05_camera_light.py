@@ -115,7 +115,7 @@ catch.visible_diffuse = False
 # gorilla fill (r2: fur read as black silhouettes when backlit): soft area light beside the lens, light-linked so it lights
 # ONLY the gorillas (and their fur); the humans and set keep the existing exposure
 apef = bpy.data.objects.new("ApeFill", bpy.data.lights.new("ApeFill", 'AREA')); sc.collection.objects.link(apef)
-apef.data.energy = 140; apef.data.size = 1.6; apef.data.color = (1.0, 0.93, 0.85)
+apef.data.energy = 110; apef.data.size = 1.6; apef.data.color = (1.0, 0.93, 0.85)
 apef.parent = cam; apef.location = (0.55, 0.35, 0.15); apef.visible_glossy = True
 apef.data.use_shadow = False
 rc_ = bpy.data.collections.new("ApeFill_receivers")

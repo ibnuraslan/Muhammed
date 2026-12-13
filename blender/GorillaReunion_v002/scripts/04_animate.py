@@ -170,8 +170,8 @@ for i, f in enumerate((805, 815, 825, 835, 844)):     # small wave with the righ
 face(OB["Young"], 470, smile=0.6); face(OB["Young"], 700, smile=0.0, brows=0.6, lids=8); face(OB["Young"], 800, smile=0.3, brows=0.6, lids=4)
 # juvenile: object follows his chest bone while riding (baked), then drops to the ground and knuckle-walks into the leaf wall
 J = OB["Juvenile"]; yr = OB["Young"]
-RIDE_P, RIDE_D, RIDE_H = 10.0, 0.30, 0.22      # piggyback: high on his back (its legs are too short to wrap his waist: they hang behind)
-gpose(JU, 470, {"hips": [("X", -25)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
+RIDE_P, RIDE_D, RIDE_H = 0.0, 0.26, 0.30      # piggyback: high on his back (its legs are too short to wrap his waist: they hang behind)
+gpose(JU, 470, {"hips": [("X", -6)], "spine": [("X", -4)], "neck": [("X", 12)], "head": [("X", 10)]})
 J.rotation_mode = 'QUATERNION'
 def ride_place(f):
     sc.frame_set(f)
@@ -184,7 +184,7 @@ for f in range(458, 645, 2): ride_place(f)
 Jm = ride_place(540); inv = Jm.inverted(); Rm3 = M.Rotation(R_(yawW(540)), 3, 'Z')
 for f in (458, 644):
     JU.body(f, V((0, 0, 0)), 0.0, pitch=RIDE_P, poles={"knee": V((1.1, 0.5, 0.05))})     # knees splay out round his waist, never forward into his back
-    gpose(JU, f, {"hips": [("X", -25)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
+    gpose(JU, f, {"hips": [("X", -6)], "spine": [("X", -4)], "neck": [("X", 12)], "head": [("X", 10)]})
 from mathutils.bvhtree import BVHTree as _BV
 def hip_point(f, s_):
     """a point 4 cm OUTSIDE his body at the side of his hip (measured on the evaluated body: the bone offsets put the feet inside)"""
@@ -199,12 +199,12 @@ def hip_point(f, s_):
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced outside his hips
 sc.frame_set(540); jh = J.matrix_world @ JU.P["hips"].head; _, sideL = hip_point(540, "L"); sc.frame_set(540)
 backW = Rm3 @ V((0, 1, 0))
-for n, bn, o_ in (("hand.L", "upperarm01.L", V((0.0, -0.05, 0.07))), ("hand.R", "upperarm01.R", V((0.0, -0.05, 0.07))), ("foot.L", None, None), ("foot.R", None, None)):
+for n, bn, o_ in (("hand.L", "upperarm01.L", V((-0.02, -0.09, -0.02))), ("hand.R", "upperarm01.R", V((0.02, -0.09, -0.02))), ("foot.L", None, None), ("foot.R", None, None)):
     sc.frame_set(540)
     w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_ if bn else \
         jh + sideL * (0.11 if n.endswith("L") else -0.11) + backW * 0.10 + V((0, 0, -0.26))     # feet hang behind, clear of his legs
     for f in (458, 644):
-        if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -1.0, -0.6)))     # arms over his shoulders, hands draped down his collarbones
+        if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.3, -1.0)))     # arms over his shoulders, hands hanging down the front of his shoulders
         else: JU.limb(n, f, (inv @ w) * J.scale.x, 0.0)
 # piggyback: he holds its wrists where its arms come over his shoulders (palm on top of its wrist, elbows bent down/forward)
 for f in list(range(470, 641, 10)) + [458, 644]:
@@ -218,9 +218,9 @@ for f in list(range(470, 641, 10)) + [458, 644]:
         hv = [ej.matrix_world @ ej.data.vertices[v.index].co for v in OB["Juvenile.mesh"].data.vertices if any(g.group == gi and g.weight > 0.5 for g in v.groups)]
         hv = [p for p in hv if (p - S).dot(side) > -0.12] or hv
         top = max(hv, key=lambda p: p.z); ctr = sum(hv, V()) / len(hv)
-        d = (RzW @ V((-k * 0.35, 0.6, -0.5))).normalized()   # fingers over its wrist toward his neck/back
-        W = V((ctr.x, ctr.y, top.z + 0.03)) - d * 0.075                                     # palm centre on top of its hand/wrist (04c brings it to touch)
-        HY.key_hand(s_, f, W, d, V((0, 0, -1)), pole=S + side * 0.35 + RzW @ V((0, -0.45, -0.55)))
+        d = (RzW @ V((-k * 0.25, 0.15, 1.0))).normalized()                                  # fingers up over its wrist, like holding a strap
+        W = ctr + RzW @ V((0, -0.045, 0)) - d * 0.06                                       # palm on the front of its wrist, pressing it to his shoulder
+        HY.key_hand(s_, f, W, d, (RzW @ V((0, 1, 0))).normalized(), pole=S + side * 0.15 + RzW @ V((0, -0.5, -0.6)))   # elbow down and forward
         apply_pose(OB["Young"], s_, "cup_hold", f)
 # release: it climbs down off his LEFT side (never through his body) and lands beside him
 jg = stop + M.Rotation(R_(yawW(640)), 3, 'Z') @ V((0.62, 0.05, 0))

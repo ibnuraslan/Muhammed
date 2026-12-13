@@ -5,7 +5,7 @@ import bpy, sys
 from mathutils import Vector as V, Matrix as M
 out = sys.argv[sys.argv.index("--") + 1]
 h = [n for n in bpy.data.materials["M_FurSilver"].node_tree.nodes if n.type == 'BSDF_HAIR_PRINCIPLED'][0]
-h.parametrization = 'COLOR'; h.inputs["Color"].default_value = (0.07, 0.072, 0.078, 1)     # was blowing out white in the sun
+h.parametrization = 'COLOR'; h.inputs["Color"].default_value = (0.032, 0.033, 0.036, 1)     # was blowing out white in the sun
 # 1b. Gorilla fur read pure black (melanin 0.9): lift to a deep brown-black so strands, sheen and shape read
 for mn, mel, red in (("M_FurDark", 0.82, 0.05), ("M_FurBaby", 0.80, 0.08)):
     hb = [n for n in bpy.data.materials[mn].node_tree.nodes if n.type == 'BSDF_HAIR_PRINCIPLED'][0]
