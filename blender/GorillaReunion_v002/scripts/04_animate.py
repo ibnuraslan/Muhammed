@@ -196,7 +196,7 @@ for f in list(range(470, 641, 10)) + [458, 644]:
     sc.frame_set(f); RzW = M.Rotation(R_(yawW(f)), 3, 'Z')
     for s_, k, bn, o_ in (("L", 1, "pelvis.L", V((0.12, 0.15, 0.05))), ("R", -1, "pelvis.R", V((-0.12, 0.15, 0.05)))):
         fw = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + RzW @ o_
-        W = fw + RzW @ V((k * 0.03, -0.02, -0.11))
+        W = fw + RzW @ V((k * 0.03, -0.02, -0.20))       # starts below its foot; 04c raises the palm up to it
         HY.key_hand(s_, f, W, RzW @ V((-k * 0.25, 1.0, 0.1)), V((0, 0, 1)), pole=fw + RzW @ V((k * 0.55, 0.25, 0.25)))
         apply_pose(OB["Young"], s_, "cup_hold", f)
 # release: it climbs down off his LEFT side (never through his body) and lands beside him
@@ -319,12 +319,12 @@ def man_hold_shoulders(f, man, gbase, pat={}):
         side = left if s_ == "L" else -left
         top = tops["R" if s_ == "L" else "L"]                 # same world side of the gorilla
         S = OB["Old"].matrix_world @ OB["Old"].pose.bones["upperarm01." + s_].head
-        W = top + a * (0.06 + pat.get(s_, 0.0) * 0.5)
-        for _ in range(12):                                   # slide toward its neck until his elbow is bent (wrist <= 0.42 m away)
-            if (W - S).length <= 0.42: break
-            W = W.lerp(V((nk.x, nk.y, W.z)) + a * 0.04, 0.12)
-        h = gt_.ray_cast(W + V((0, 0, 0.35)), V((0, 0, -1)), 1.0)
-        if h[0] is not None: W = h[0] + V((0, 0, 0.035 + pat.get(s_, 0.0)))
+        # aim from his shoulder toward the back of its neck/shoulder on his side; take the nearest gorilla surface point
+        # 0.36 m out, so his elbow stays clearly bent (full reach is 0.50 m)
+        aim = (top.lerp(V((nk.x, nk.y, top.z)), 0.45) + a * 0.10) - S
+        P = S + aim.normalized() * 0.36
+        loc, nrm, _, _ = gt_.find_nearest(P)
+        W = (loc if loc is not None else P) + (nrm if nrm is not None else V((0, 0, 1))) * (0.035 + pat.get(s_, 0.0))
         HO.key_hand(s_, f, W, (a * 0.8 + V((0, 0, -0.6))).normalized(), V((0, 0, -1)),
                     pole=man + side * 0.75 - a * 0.15 + V((0, 0, 1.0)))
         apply_pose(OB["Old"], s_, "cup_hold", f)

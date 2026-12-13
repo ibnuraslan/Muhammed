@@ -5,7 +5,7 @@ import bpy, sys
 from mathutils import Vector as V, Matrix as M
 out = sys.argv[sys.argv.index("--") + 1]
 h = [n for n in bpy.data.materials["M_FurSilver"].node_tree.nodes if n.type == 'BSDF_HAIR_PRINCIPLED'][0]
-h.parametrization = 'COLOR'; h.inputs["Color"].default_value = (0.13, 0.135, 0.145, 1)     # was blowing out white in the sun
+h.parametrization = 'COLOR'; h.inputs["Color"].default_value = (0.07, 0.072, 0.078, 1)     # was blowing out white in the sun
 # 1b. Gorilla fur read pure black (melanin 0.9): lift to a deep brown-black so strands, sheen and shape read
 for mn, mel, red in (("M_FurDark", 0.82, 0.05), ("M_FurBaby", 0.80, 0.08)):
     hb = [n for n in bpy.data.materials[mn].node_tree.nodes if n.type == 'BSDF_HAIR_PRINCIPLED'][0]
@@ -44,7 +44,7 @@ for on in ("Silverback.mesh", "SilverbackOpen.mesh"):
             if "fur_len" in st: st.hair_length = st["fur_len"]
 # 3. Mouth interior reads when he calls: ivory teeth, pink tongue, a tiny warm light inside each man's mouth
 for who in ("Old", "Young"):
-    for part, col, rough in (("teeth_base", (0.80, 0.74, 0.62, 1), 0.3), ("tongue01", (0.62, 0.26, 0.26, 1), 0.45)):
+    for part, col, rough in (("teeth_base", (0.80, 0.74, 0.62, 1), 0.3), ("tongue01", (0.42, 0.14, 0.14, 1), 0.45)):
         o = bpy.data.objects.get(who + "." + part)
         if not o: continue
         m = bpy.data.materials.new(who + "_" + part + "_look"); m.use_nodes = True; pb = m.node_tree.nodes["Principled BSDF"]
