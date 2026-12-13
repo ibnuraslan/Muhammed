@@ -21,7 +21,8 @@ class Ape:
         self._kw("root", f, Mw)
         for s, k in (("L", 1), ("R", -1)):
             pe = (poles or {}).get("elbow", V((0.75, 0.35, 0.7))); pe = V((k * pe.x, pe.y, pe.z))
-            for pole, loc in (("Pole_elbow." + s, pe), ("Pole_knee." + s, V((k * 0.55, -0.7, 0.5)))):
+            pk = (poles or {}).get("knee", V((0.55, -0.7, 0.5))); pk = V((k * pk.x, pk.y, pk.z))
+            for pole, loc in (("Pole_elbow." + s, pe), ("Pole_knee." + s, pk)):
                 w = M.Translation(p) @ M.Rotation(R_(yaw), 4, 'Z') @ M.Translation(loc - self.B[pole].head_local) @ self.B[pole].matrix_local
                 self._kw(pole, f, w, rot=False)
     def limb(self, n, f, wpos, yaw=0.0, pitch=0.0, dirw=None):
@@ -36,7 +37,7 @@ class Ape:
         Mw = M.Translation(V(wpos) / self.s) @ Rm @ M.Translation(-h) @ self.B[ik].matrix_local
         self._kw(ik, f, Mw)
     def home(self, n, pos, yaw):
-        o = M.Rotation(R_(yaw), 3, 'Z') @ (HOME[n] * self.s); return V((pos[0] + o.x, pos[1] + o.y, self.gz(pos[0] + o.x, pos[1] + o.y) + HOME[n].z * self.s))
+        o = M.Rotation(R_(yaw), 3, 'Z') @ (HOME[n] * self.s); return V((pos[0] + o.x, pos[1] + o.y, self.gz(pos[0] + o.x, pos[1] + o.y) + HOME[n].z * self.s + 0.0015))   # +1.5 mm: stances read -0.2..-1.3 mm (just inside the ground)
     def stand(self, f, pos, yaw):
         self.body(f, pos, yaw)
         for n in HOME: self.limb(n, f, self.home(n, pos, yaw), yaw)

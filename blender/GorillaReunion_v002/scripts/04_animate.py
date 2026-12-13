@@ -171,7 +171,7 @@ face(OB["Young"], 470, smile=0.6); face(OB["Young"], 700, smile=0.0, brows=0.6, 
 # juvenile: object follows his chest bone while riding (baked), then drops to the ground and knuckle-walks into the leaf wall
 J = OB["Juvenile"]; yr = OB["Young"]
 RIDE_P, RIDE_D, RIDE_H = 15.0, 0.26, 0.45      # pitch (deg), behind his spine03 (m), below spine03 (m) - tested side-on
-gpose(JU, 470, {"hips": [("X", -55)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
+gpose(JU, 470, {"hips": [("X", -25)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
 J.rotation_mode = 'QUATERNION'
 def ride_place(f):
     sc.frame_set(f)
@@ -183,7 +183,8 @@ def ride_place(f):
 for f in range(458, 645, 2): ride_place(f)
 Jm = ride_place(540); inv = Jm.inverted(); Rm3 = M.Rotation(R_(yawW(540)), 3, 'Z')
 for f in (458, 644):
-    JU.body(f, V((0, 0, 0)), 0.0, pitch=RIDE_P); gpose(JU, f, {"hips": [("X", -55)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
+    JU.body(f, V((0, 0, 0)), 0.0, pitch=RIDE_P, poles={"knee": V((1.1, 0.5, 0.05))})     # knees splay out round his waist, never forward into his back
+    gpose(JU, f, {"hips": [("X", -25)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced at his hips
 for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", "shoulder01.R", V((0.10, 0.13, 0.0))),   # medial: clear of his swinging arms
                   ("foot.L", "pelvis.L", V((0.12, 0.15, 0.05))), ("foot.R", "pelvis.R", V((-0.12, 0.15, 0.05)))):   # waist height, clear of his thigh swing
@@ -397,7 +398,7 @@ for f in (2885, 2930):      # it half-rears and lays its left palm on top of his
     for n in ("foot.L", "foot.R"): SB.limb(n, f, SB.home(n, GB, 0.0), 0.0)
     SB.limb("hand.R", f, SB.home("hand.R", GB, 0.0), 0.0)
     sc.frame_set(f); sh = OB["Old"].matrix_world @ OB["Old"].pose.bones["shoulder01.L"].tail
-    SB.limb("hand.L", f, V((sh.x + 0.02, sh.y + 0.17, sh.z - 0.14)), 0.0, dirw=V((0.0, -0.35, 1.0)))     # palm on his left shoulder blade, fingers up; 04c closes the gap
+    SB.limb("hand.L", f, V((sh.x + 0.02, sh.y + 0.20, sh.z - 0.14)), 0.0, dirw=V((0.0, -0.35, 1.0)))     # palm on his left shoulder blade, fingers up; 04c closes the gap
 hold(HO, 2952, STOP + V((0, 0, 0.94)), 30.0, spine=2, head=(0, -60)); arms_down(HO, OB["Old"], 2952, 30.0, STOP + V((0, 0, 0.93)))
 SB.limb("hand.L", 2950, GB + V((0.42, -0.25, 0.75)), 0.0)        # lifts the hand off before he turns
 # he turns back and they embrace again

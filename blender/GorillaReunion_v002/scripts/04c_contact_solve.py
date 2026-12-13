@@ -40,7 +40,7 @@ SPECS = [x for x in SPECS if x] + [("gorilla palm on his shoulder", "Silverback"
 for label, rig, bone, src, groups, side, (skins, cloths), frames in SPECS + SPECS:     # two passes: later solves move shared limbs
     R = OB[rig]; pb = R.pose.bones[bone]
     for f in frames:
-        hist, best = [], None
+        hist, best, gain, prev = [], None, 1.0, None
         for it in range(12):
             sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
             pts = group_verts(OB[src], dg, groups, side)
@@ -49,7 +49,9 @@ for label, rig, bone, src, groups, side, (skins, cloths), frames in SPECS + SPEC
             err = 0.0 if 0.0 <= d <= 0.003 else abs(d - GAP)
             if best is None or err < best[0]: best = (err, pb.location.copy())
             if n is None or err == 0.0 or it == 11: break
-            mv = n * (GAP - d) * (1.0 if it == 0 else 0.5)        # damped after the first step (it oscillated)
+            if prev is not None and (prev - GAP) * (d - GAP) < 0: gain *= 0.4      # overshot: shrink the step (adaptive damping)
+            prev = d
+            mv = n * (GAP - d) * gain
             if mv.length > 0.04: mv = mv.normalized() * 0.04          # small steps: the IK chain is not linear
             nudge(R, bone, f, mv)
         pb.location = best[1]; pb.keyframe_insert("location", frame=f, group=bone)
