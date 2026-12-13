@@ -27,15 +27,22 @@ cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmissi
 cy.use_denoising = True
 try: cy.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
-first = {}
+# v002 (director's packager rule): merge only images whose PIXELS are identical (hash of the pixel data), never by name.
+# A name match merged different textures that share a glTF name (Image_0, Image_1...) and swapped them.
+import hashlib, numpy as np
+first = {}; merged = 0
 for im in list(bpy.data.images):
-    key = re.sub(r"\.\d{3}$", "", im.name)
-    if key.startswith(("Image_", "Untitled")):          # generic glTF names: different models share them, never merge
+    if im.size[0] == 0 or im.type != 'IMAGE': continue
+    try:
+        px = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(px)
+    except Exception:
         continue
-    if key in first and im.size[:] == first[key].size[:]:
-        im.user_remap(first[key]); bpy.data.images.remove(im)
+    key = (tuple(im.size), im.colorspace_settings.name, hashlib.sha1(px.tobytes()).hexdigest())
+    if key in first:
+        im.user_remap(first[key]); bpy.data.images.remove(im); merged += 1
     else:
-        first.setdefault(key, im)
+        first[key] = im
+print("DEDUP by pixel hash: merged", merged)
 KEEP2K = ("young_caucasian_male_diffuse", "young_african_male_diffuse", "tee_", "short0", "DaKrasFilms", "monitor_", "Image_0")
 for im in bpy.data.images:
     if im.size[0] == 0: continue

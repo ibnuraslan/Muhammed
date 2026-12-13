@@ -391,6 +391,19 @@ for f in (1, 1614, 1625, 1640, 1700, 2749):
 for s_, keys_ in (("L", (1, 1600, 1625, 1640, 1700, 2749)), ("R", (1, 1600, 1614, 1625, 1640, 1700, 2749))):
     for f in keys_:
         settle(AC, s_, f, CS_TABLE, log=log, tag="actor-breath-margin", orient=False, it=0, x0=(1.0, 0.0, 0.0))
+# dense resting keys: one resting key can't hold the hand on the table all film (his posture changes the forearm angle and
+# the wrist limit pitches the hand), so: keep the solved 1600 key and the flinch keys, full settle every 60 frames
+KEEP_ = {1600, 1614, 1625, 1640, 1700}
+for s_ in "LR":
+    names_ = ["IK_hand." + s_, "Pole_elbow." + s_] + ["finger%d-%d.%s" % (k, j, s_) for k in range(1, 6) for j in (1, 2, 3)]
+    for fc in iter_fcurves(AC.animation_data.action):
+        if any('pose.bones["%s"]' % n in fc.data_path for n in names_):
+            for i in reversed([i for i, k in enumerate(fc.keyframe_points) if round(k.co.x) not in KEEP_]):
+                fc.keyframe_points.remove(fc.keyframe_points[i])
+            fc.update()
+    for f in sorted(set(list(range(1, 1600, 60)) + [1580] + list(range(1760, 2750, 60)) + [2749])):
+        settle(AC, s_, f, CS_TABLE, log=log, tag="actor-dense", x0=(0.0, 0.0, 0.0))
+    repair(AC, s_, 1, 2749, CS_TABLE, step=2, log=log, tag="actor-dense-repair")
 # head: up at the brush, follows the spider down, onto his hand; the fake flinch; looks to video village later
 for f, tgt in ((1, TIP_OVER), (1060, TIP_OVER), (1300, TIP_OVER), (1405, TIP_OVER), (1440, D + Vector((0, 0, 0.6))), (1480, D),
                (1600, D), (1628, D + Vector((0, 0.1, 0.3))), (1700, D), (2150, Vector((-0.4, -2.6, 1.2))), (2400, Vector((0.0, -0.4, 2.4))), (2749, D)):
@@ -532,7 +545,9 @@ PRE = False
 for job in POST: job()
 # v002 repair pass: every frame of every resting hand checked against its surface; a lift-only key wherever any part
 # dips below 0.3 mm (the wrist limit pitches the fingers down between keys when the forearm angle changes)
-for rig_, s_, f0_, f1_, surf_ in ((AC, "L", 1, 2749, CS_TABLE), (AC, "R", 1, 2749, CS_TABLE), (WR, "L", 1, 918, CS_BENCH),
+# (the actor's hands are not in this list: they were solved densely and repaired BEFORE the spider was keyed onto the
+# left one; moving them here would leave the spider's world-keyed crawl off the hand)
+for rig_, s_, f0_, f1_, surf_ in ((WR, "L", 1, 918, CS_BENCH),
                                   (WR, "L", 1069, 2749, CS_LAD_TOP), (DI, "L", 1, 2135, None), (DI, "R", 1, 2135, None),
                                   (AS, "L", 1, 2144, None), (AS, "R", 1, 2144, None)):
     if surf_ is None:

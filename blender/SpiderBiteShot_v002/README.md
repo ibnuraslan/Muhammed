@@ -1,23 +1,62 @@
-# SpiderBiteShot_v001: C19 "How They Filmed The Spider Bite" (batch 3)
+# SpiderBiteShot_v002: C19 "How They Filmed The Spider Bite" (batch 3)
 
-**Status: READY. The director signed off on commit e010e5d (`SpiderBiteShot_v001_60fps.blend`, md5 3fd2d40c…), after watching it at 2 and 3 fps.**
+**Status: fixed version, for the director's review.** v001 (signed off, then pulled back by the client) is untouched.
 
-- **Delivered file:** `SpiderBiteShot_v001_60fps.blend`, 81 MB, everything packed.
-- **Timing:** synced to the client's C19 VO (`SpiderBiteShot_v001_VO.mp3`, packed). Frames 1–2083 at 60 fps (34.7 s), 1080×1920, Cycles, one continuous camera.
-- **Beats:** `beats.json` holds the beat frames on the VO timeline. The old blocking frames are kept under `frame_blocking`.
-- **Render settings and test frames:** `SETTINGS.md`. The render check is below.
+- **Delivered file:** `SpiderBiteShot_v002_60fps.blend`, 81 MB, everything packed, md5 `276913ae52ade329427969473c37d89d`.
+- **Timing:** synced to the client's C19 VO (`SpiderBiteShot_v002_VO.mp3`, packed). Frames 1–2083 at 60 fps (34.7 s), 1080×1920, Cycles, one continuous camera.
+- **Render settings and test frames:** `SETTINGS.md`.
+
+## What v002 fixes: hands sinking into surfaces
+The client caught the actor's fingers inside the CG grid table in the wireframe view (about f1421–1611). The cause was wider than that beat:
+- **The CG grid floor sat about 10 mm above the table surface the hands rest on.** The table's top is inset (0.751 m) inside a 0.760 m rim, and the grid had been placed at rim height + 1.2 mm. It now lies 1.2 mm over the real top under the hand, measured by ray cast, and the real table is hidden while the grid shows, so the rim can't poke through.
+- **Every resting hand in v001 was sunk into its surface:**
+  - the actor's fingers 33–66 mm through the tabletop all film (the "relaxed" curl dropped them about 45° from the knuckles);
+  - his right hand about 77 mm into his thigh;
+  - the crew's hands 25–54 mm into the armrest bars;
+  - the wrangler's left hand about 40 mm into the bench;
+  - and the crew's claps inside the monitor cart.
+- **The fix, in `scripts/lib_contact.py`:** every resting hand is solved against the rendered (subdivided) skin. The solver lifts, pitches and rolls the IK hand, then bends each finger, so that the palm and fingers sit just above the surface and never inside it. Dense keys plus a frame-by-frame repair pass, run before and after the voiceover retime, catch the in-between frames where the wrist limit pitches the hand down.
+- **Restaged where a hand couldn't rest naturally:**
+  - The actor's right hand now lies flat on the table beside his left (it was in his thigh).
+  - The wrangler leans on his left fist at the bench. Standing, his forearm is near vertical, and a flat palm would need more wrist bend than the rig allows.
+  - On the ladder his left arm hangs free on the first steps, then his hand rests on the top cap. v001's rail grip was 5 cm off the tapering rail.
+  - The crew's hands lie on the armrest tops, and their claps are 10 cm clear of the cart.
+- **Packager (director's rule):** images are merged only when their pixels are identical (a hash of the pixel data), never by name.
+
+## Checks on the exact delivered file (md5 276913ae…)
+- **Per-frame contact scan** (`scripts/contact_scan.py`, report and data in `review/contact_scan_report.md` and `review/contact_scan.csv`): every hand of every character, all 2083 frames, at render subdivision, against every surface near it. **Zero frames with any part of any hand below any surface.**
+  - Actor, f1421–1611 on the CG grid: lowest finger 1.6 mm (left hand) and 0.4 mm (right hand) above the grid, median 2.1 and 1.4 mm.
+  - Whole film: the actor's lowest finger has a median of 3.9 mm (left) and 2.3 mm (right).
+  - The lowest gap for any hand is 0.31 mm (the wrangler on the ladder cap).
+- **Full-resolution crops** at the contact frames: f1150 and f1220 (hands on the table, spider on the hand), f1500 (finger on the CG grid). See `review/texture_check_fullres_f230_f1220_f1500_f1800.jpg`.
+- **Texture check: CLEAN.** Four full-resolution frames rendered from the packed file (f230, f1220, f1500, f1800): spider paint, skin, clothes, the logo and the monitor picture are all correct, with no pink or swapped textures.
+- **Render check: PASS** (`--factory-startup`):
+  - no libraries, no unpacked images, VO packed with its strip at frame 1;
+  - no drivers or Python texts;
+  - one camera (`CAM_Film`), no markers;
+  - 1080×1920 at 100 %, 60 fps, frames 1–2083;
+  - PNG to `//render/SpiderBiteShot_v002_####.png`, Cycles 12 samples;
+  - f250 took 61 s, f1440 45 s and f1950 53 s.
+- **Preview:** `review/preview.mp4` was rendered from the exact package, every 5th frame, with the VO and SFX. I watched all 9 pages (`review/pages/p01–p09`), frames 1–2083. The spider stays on the actor's hand through the crawl, the flinch and the CG beat.
 
 ## Review files
-- `review/preview.mp4`: every 5th frame, 270×480, with the VO and SFX mixed. Rendered from the packed file; the director watched it before signing off.
-- `review/pages/p01–p09.jpg`: the contact pages, 50 preview frames each, with frame numbers burned in.
-- `review/hands_fullres_f330_f1290_f1540_f2470.jpg`: full-resolution 1080×1920 renders of the hand moments:
-  - f330: the brush tip on the abdomen
-  - f1290: his fist grip on the brush, with the spider on the ferrule
-  - f1540: the spider on the actor's hand
-  - f2470: the claps
-- `review/sfx_mix.wav`: the SFX only, full length, aligned to frame 1.
-- `review/scene_plan.md` and `review/board_blocking.jpg`: the approved plan.
+- `review/preview.mp4` and `review/pages/p01–p09.jpg`: the moving preview and its contact pages.
+- `review/contact_scan_report.md` and `review/contact_scan.csv`: the per-frame hand-versus-surface scan.
+- `review/texture_check_fullres_f230_f1220_f1500_f1800.jpg`: the full-resolution frames.
+- `review/v001_fault_actor_hand_in_table.jpg` and `review/v001_fault_closeups.jpg`: the v001 faults (fingers through the table, the crew's hands through the armrests).
+- `review/sfx_mix.wav`: the SFX only. It is unchanged from v001.
 
+## Rebuild
+`scripts/run_all.sh <work_dir> none` (01 build, 02 animate, 04 monitor), then `scripts/finish_v002.sh`:
+- 04 monitor;
+- `pipeline/retime_to_vo.py` with the anchors;
+- `06_retime.py`;
+- `07_repair.py` (the contact repair on the retimed curves);
+- `03_package.py`.
+
+The asset paths in the scripts point to this session's scratch folders.
+
+# Notes carried over from v001 (the film itself is unchanged apart from the hands)
 ## The film
 1. **B1, 0–3.6 s.** A big wolf spider lowers itself head-first on its silk from the handler's brush tip, straight at the lens, then flips onto its feet on a white enamel tray.
 2. **B2, 3.6–10.7 s.** The handler paints red and blue markings on its abdomen with the brush. The pattern grows stroke by stroke, shown in a macro and on his concentrating face.
@@ -89,8 +128,8 @@
 - **The CG strike and the red mark** are small at preview size.
 
 ## The VO pass
-- **Voiceover:** the client's `C19_VO.mp3` (34.43 s) is copied in as `SpiderBiteShot_v001_VO.mp3` and packed.
-- **Anchors:** the beat anchors (`SpiderBiteShot_v001.anchors.json`) come from the voiceover's own pauses (ffmpeg `silencedetect` at -35 dB, 0.12 s).
+- **Voiceover:** the client's `C19_VO.mp3` (34.43 s) is copied in as `SpiderBiteShot_v002_VO.mp3` and packed.
+- **Anchors:** the beat anchors (`SpiderBiteShot_v002.anchors.json`) come from the voiceover's own pauses (ffmpeg `silencedetect` at -35 dB, 0.12 s).
   - The beat starts are at 0.10, 2.73, 7.57, 10.93, 14.90, 19.41, 21.63 and 26.96 s.
   - The inner anchors are "held" at 12.79 s, "dropped" at about 17.0 s and "animated" at about 24.9 s.
   - The speech-to-text model could not be downloaded here (the network policy blocks the host).
@@ -104,18 +143,3 @@
 - **Face cut-ins in the CG view:** the CG view now cuts in the actor's face twice, about 0.8 s each, as he looks down at the spider. The widened CG dome holds his head and shoulders. No hand-only stretch runs over about 1.4 s (preview frames f1381–1611).
 - **White flashes measured frame by frame:** lamp f648–657 (0.17 s), monitor in f1375–1379 (0.08 s), monitor out f1614–1618 (0.07 s). All are within 0.25 s.
 
-## Render check: PASS
-Run on the exact delivered file, `SpiderBiteShot_v001_60fps.blend` (81 MB), opened with `blender --factory-startup -b` (Blender 5.2.2, no add-ons):
-- **Opening:** no errors or warnings from the file. The only console line is Cycles' "no CUDA library" notice on this GPU-less machine.
-- **Packing:** no linked libraries, no unpacked images, and the VO is packed. The VO strip starts at frame 1.
-- **No code:** no drivers and no Python text blocks.
-- **Settings:** one camera (`CAM_Film`) with no markers, 1080×1920 at 100 %, 60 fps, frames 1–2083, PNG to `//render/SpiderBiteShot_v001_####.png`, AgX Punchy, Cycles 12 adaptive samples (threshold 0.10) with OIDN.
-- **Test frames:** f250 took 105 s, f1440 81 s and f1950 83 s, all within the 120 s budget. None is black, empty or pink.
-- **Samples lowered:** at 14 samples f250 measured 122–125 s, over the budget, so samples went down to 12 and the threshold to 0.10.
-- **A packaging fault found and fixed:** the image dedupe merged the spider's texture into another model's identically named `Image_0`, and the spider rendered black. Generic glTF image names are now never merged. The test frames above come from the fixed file.
-
-## Rebuild
-```
-scripts/run_all.sh <work_dir> <vo.mp3|none>
-```
-This runs `01_build`, `02_animate` (which includes `02b_cg` and `02c_camera`) and `04_monitor`. Then run `03_package`. The assets come from `pipeline/find_models.py` and `fetch_polyhaven.py`; the IDs are in `CREDITS.md`.
