@@ -7,7 +7,7 @@ out = sys.argv[sys.argv.index("--") + 1]
 h = [n for n in bpy.data.materials["M_FurSilver"].node_tree.nodes if n.type == 'BSDF_HAIR_PRINCIPLED'][0]
 h.parametrization = 'COLOR'; h.inputs["Color"].default_value = (0.13, 0.135, 0.145, 1)     # was blowing out white in the sun
 # 1b. Gorilla fur read pure black (melanin 0.9): lift to a deep brown-black so strands, sheen and shape read
-for mn, mel, red in (("M_FurDark", 0.74, 0.12), ("M_FurBaby", 0.72, 0.16)):
+for mn, mel, red in (("M_FurDark", 0.82, 0.05), ("M_FurBaby", 0.80, 0.08)):
     hb = [n for n in bpy.data.materials[mn].node_tree.nodes if n.type == 'BSDF_HAIR_PRINCIPLED'][0]
     hb.inputs["Melanin"].default_value = mel; hb.inputs["Melanin Redness"].default_value = red
     hb.inputs["Coat"].default_value = 0.25; hb.inputs["Roughness"].default_value = 0.40
@@ -54,7 +54,7 @@ for who in ("Old", "Young"):
     rig = bpy.data.objects[who]; tb = bpy.data.objects[who + ".teeth_base"]
     rig.data.pose_position = 'REST'; bpy.context.view_layer.update()     # teeth bound box is rest-space: place the light in rest
     bb = [tb.matrix_world @ V(c) for c in tb.bound_box]; ctr = sum(bb, V()) / 8
-    hb = rig.pose.bones["head"]; ml = bpy.data.lights.new(who + "_MouthLight", 'POINT'); ml.energy = 0.30; ml.shadow_soft_size = 0.004
+    hb = rig.pose.bones["head"]; ml = bpy.data.lights.new(who + "_MouthLight", 'POINT'); ml.energy = 0.05; ml.shadow_soft_size = 0.004
     ml.color = (1.0, 0.82, 0.7); lo = bpy.data.objects.new(who + "_MouthLight", ml); bpy.context.scene.collection.objects.link(lo)
     lo.parent = rig; lo.parent_type = 'BONE'; lo.parent_bone = "head"
     lo.matrix_world = M.Translation(ctr + V((0, 0, -0.005)))

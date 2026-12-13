@@ -196,7 +196,7 @@ for f in list(range(470, 641, 10)) + [458, 644]:
     sc.frame_set(f); RzW = M.Rotation(R_(yawW(f)), 3, 'Z')
     for s_, k, bn, o_ in (("L", 1, "pelvis.L", V((0.12, 0.15, 0.05))), ("R", -1, "pelvis.R", V((-0.12, 0.15, 0.05)))):
         fw = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + RzW @ o_
-        W = fw + RzW @ V((k * 0.03, -0.02, -0.075))
+        W = fw + RzW @ V((k * 0.03, -0.02, -0.11))
         HY.key_hand(s_, f, W, RzW @ V((-k * 0.25, 1.0, 0.1)), V((0, 0, 1)), pole=fw + RzW @ V((k * 0.55, 0.25, 0.25)))
         apply_pose(OB["Young"], s_, "cup_hold", f)
 # release: it climbs down off his LEFT side (never through his body) and lands beside him
@@ -397,7 +397,7 @@ for f in (2885, 2930):      # it half-rears and lays its left palm on top of his
     for n in ("foot.L", "foot.R"): SB.limb(n, f, SB.home(n, GB, 0.0), 0.0)
     SB.limb("hand.R", f, SB.home("hand.R", GB, 0.0), 0.0)
     sc.frame_set(f); sh = OB["Old"].matrix_world @ OB["Old"].pose.bones["shoulder01.L"].tail
-    SB.limb("hand.L", f, sh + V((0.02, 0.04, 0.10)), 0.0, dirw=V((0.0, -0.55, -1.0)))     # starts just above; 04c closes the gap
+    SB.limb("hand.L", f, V((sh.x + 0.02, sh.y + 0.17, sh.z - 0.14)), 0.0, dirw=V((0.0, -0.35, 1.0)))     # palm on his left shoulder blade, fingers up; 04c closes the gap
 hold(HO, 2952, STOP + V((0, 0, 0.94)), 30.0, spine=2, head=(0, -60)); arms_down(HO, OB["Old"], 2952, 30.0, STOP + V((0, 0, 0.93)))
 SB.limb("hand.L", 2950, GB + V((0.42, -0.25, 0.75)), 0.0)        # lifts the hand off before he turns
 # he turns back and they embrace again
