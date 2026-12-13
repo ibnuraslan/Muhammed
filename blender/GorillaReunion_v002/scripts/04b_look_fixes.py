@@ -99,5 +99,19 @@ pb = N.new("ShaderNodeBsdfPrincipled"); pb.inputs["Roughness"].default_value = 0
 tr = N.new("ShaderNodeBsdfTranslucent"); L.new(ramp.outputs["Color"], tr.inputs["Color"])
 ms = N.new("ShaderNodeMixShader"); ms.inputs["Fac"].default_value = 0.3; L.new(pb.outputs[0], ms.inputs[1]); L.new(tr.outputs[0], ms.inputs[2])
 L.new(ms.outputs[0], [n for n in N if n.type == 'OUTPUT_MATERIAL'][0].inputs["Surface"])
+# >>> SKINDARK (r3): bare torso skin read mid-grey between fur clumps at full res; darken chest/spine/hips skin (face untouched)
+def _skin_dark():
+    m = bpy.data.materials["Gorilla"]; nt = m.node_tree; b = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    src = b.inputs["Base Color"].links[0].from_socket
+    def att(n):
+        a = nt.nodes.new("ShaderNodeAttribute"); a.attribute_name = n; a.attribute_type = 'GEOMETRY'; return a.outputs["Fac"]
+    m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = 'MAXIMUM'; nt.links.new(att("chest"), m1.inputs[0]); nt.links.new(att("spine"), m1.inputs[1])
+    m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = 'MAXIMUM'; nt.links.new(m1.outputs[0], m2.inputs[0]); nt.links.new(att("hips"), m2.inputs[1])
+    cl = nt.nodes.new("ShaderNodeMath"); cl.operation = 'MULTIPLY'; cl.use_clamp = True; cl.inputs[1].default_value = 2.0; nt.links.new(m2.outputs[0], cl.inputs[0])
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs[7].default_value = (0.02, 0.016, 0.014, 1)
+    nt.links.new(cl.outputs[0], mx.inputs[0]); nt.links.new(src, mx.inputs[6]); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    print("SKINDARK ok")
+_skin_dark()
+# <<< SKINDARK
 print("LOOKFIX ok")
 bpy.ops.wm.save_as_mainfile(filepath=out)
