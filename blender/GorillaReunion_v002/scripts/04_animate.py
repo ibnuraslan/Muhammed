@@ -170,7 +170,7 @@ for i, f in enumerate((805, 815, 825, 835, 844)):     # small wave with the righ
 face(OB["Young"], 470, smile=0.6); face(OB["Young"], 700, smile=0.0, brows=0.6, lids=8); face(OB["Young"], 800, smile=0.3, brows=0.6, lids=4)
 # juvenile: object follows his chest bone while riding (baked), then drops to the ground and knuckle-walks into the leaf wall
 J = OB["Juvenile"]; yr = OB["Young"]
-RIDE_P, RIDE_D, RIDE_H = 15.0, 0.26, 0.45      # pitch (deg), behind his spine03 (m), below spine03 (m) - tested side-on
+RIDE_P, RIDE_D, RIDE_H = 10.0, 0.24, 0.30      # piggyback: high on his back, legs wrapped round his waist to the front
 gpose(JU, 470, {"hips": [("X", -25)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
 J.rotation_mode = 'QUATERNION'
 def ride_place(f):
@@ -187,7 +187,7 @@ for f in (458, 644):
     gpose(JU, f, {"hips": [("X", -25)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced at his hips
 for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", "shoulder01.R", V((0.10, 0.13, 0.0))),   # medial: clear of his swinging arms
-                  ("foot.L", "pelvis.L", V((0.12, 0.15, 0.05))), ("foot.R", "pelvis.R", V((-0.12, 0.15, 0.05)))):   # waist height, clear of his thigh swing
+                  ("foot.L", "pelvis.L", V((0.11, -0.03, 0.07))), ("foot.R", "pelvis.R", V((-0.11, -0.03, 0.07)))):   # feet at the front of his hips, outside his body
     sc.frame_set(540); w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_
     for f in (458, 644):
         if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.35, 1)))      # palms on his shoulder blades, fingers up
@@ -195,10 +195,10 @@ for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", 
 # piggyback: both his hands reach back and hold the juvenile's feet at his hips (palms up under its feet, elbows bent back)
 for f in list(range(470, 641, 10)) + [458, 644]:
     sc.frame_set(f); RzW = M.Rotation(R_(yawW(f)), 3, 'Z')
-    for s_, k, bn, o_ in (("L", 1, "pelvis.L", V((0.12, 0.15, 0.05))), ("R", -1, "pelvis.R", V((-0.12, 0.15, 0.05)))):
+    for s_, k, bn, o_ in (("L", 1, "pelvis.L", V((0.11, -0.03, 0.07))), ("R", -1, "pelvis.R", V((-0.11, -0.03, 0.07)))):
         fw = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + RzW @ o_
-        W = fw + RzW @ V((k * 0.03, -0.02, -0.20))       # starts below its foot; 04c raises the palm up to it
-        HY.key_hand(s_, f, W, RzW @ V((-k * 0.25, 1.0, 0.1)), V((0, 0, 1)), pole=fw + RzW @ V((k * 0.55, 0.25, 0.25)))
+        W = fw + RzW @ V((k * 0.07, 0.03, -0.10))       # his hands hold its feet at his hip sides (starts off; 04c closes the gap)
+        HY.key_hand(s_, f, W, RzW @ V((0, -1.0, -0.15)), RzW @ V((-k * 0.5, 0, 0.85)), pole=fw + RzW @ V((k * 0.6, 0.35, 0.2)))
         apply_pose(OB["Young"], s_, "cup_hold", f)
 # release: it climbs down off his LEFT side (never through his body) and lands beside him
 jg = stop + M.Rotation(R_(yawW(640)), 3, 'Z') @ V((0.62, 0.05, 0))
@@ -387,18 +387,25 @@ HO.walk(pa, lambda f: 0.0, 2800, 2870, stride=0.72, crouch=0.0, bob=0.014)
 for f in range(2800, 2871, 10): arms_down(HO, OB["Old"], f, 0.0, pa(f) + V((0, 0, 0.93)))
 STOP = pa(2870)
 SB.stand(2800, HUGP + V((0, 0.1, 0)), 0.0); gpose(SB, 2800, NEUT)
-GB = STOP + V((0.12, 0.62, 0))                 # gorilla ground point just behind his left shoulder
+GB = STOP + V((0.30, 0.78, 0))                 # gorilla ground point behind his left side
+GRIP = STOP + V((0.20, 0.17, 0.87))           # his left hand held back beside his hip, elbow bent
 pg = vp([(2805, HUGP + V((0, 0.1, 0))), (2870, GB)])
 SB.locomote(pg, lambda f: 0.0, 2805, 2870, stride=0.9, step=2)
 HALF = {"hips": [("X", -20)], "spine": [("X", 2)], "chest": [("X", 6)], "neck": [("X", 10)], "head": [("X", 14)], "jaw": []}
-for f in (2885, 2930):      # it half-rears and lays its left palm on top of his left shoulder; he stops and looks back
+for f in (2885, 2930):      # it reaches its left hand into his; his fingers close round it; he stops and looks back
     hold(HO, f, STOP + V((0, 0, 0.94)), 0.0, spine=2, head=(0, -30 if f == 2885 else -55))
     arms_down(HO, OB["Old"], f, 0.0, STOP + V((0, 0, 0.93)))
-    SB.body(f, GB + V((0, 0, 0.12)), 0.0); gpose(SB, f, HALF)
-    for n in ("foot.L", "foot.R"): SB.limb(n, f, SB.home(n, GB, 0.0), 0.0)
-    SB.limb("hand.R", f, SB.home("hand.R", GB, 0.0), 0.0)
-    sc.frame_set(f); sh = OB["Old"].matrix_world @ OB["Old"].pose.bones["shoulder01.L"].tail
-    SB.limb("hand.L", f, V((sh.x + 0.02, sh.y + 0.20, sh.z - 0.14)), 0.0, dirw=V((0.0, -0.35, 1.0)))     # palm on his left shoulder blade, fingers up; 04c closes the gap
+    SB.body(f, GB + V((0, 0, 0.06)), 0.0); gpose(SB, f, HALF)
+    for n in ("foot.L", "foot.R", "hand.R"): SB.limb(n, f, SB.home(n, GB, 0.0), 0.0)
+    SB.limb("hand.L", f, GRIP + V((0.0, 0.07, -0.01)), 0.0, dirw=V((-0.1, -1.0, -0.25)))      # its hand points forward into his
+    sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); eg = OB["Silverback.mesh"].evaluated_get(dg)
+    gi = OB["Silverback.mesh"].vertex_groups["hand.L"].index
+    hv = [eg.matrix_world @ eg.data.vertices[v.index].co for v in OB["Silverback.mesh"].data.vertices if any(g.group == gi and g.weight > 0.5 for g in v.groups)]
+    hv.sort(key=lambda p: p.y); front = sum(hv[:40], V()) / 40                     # its fingertips (nearest him)
+    prox = bpy.data.objects.new("GripProxy", bpy.data.meshes.new_from_object(eg)); prox.matrix_world = eg.matrix_world.copy()
+    sc.collection.objects.link(prox); bpy.context.view_layer.update()
+    print("HANDHOLD", f, grip_object(OB["Old"], "L", f, prox, front + V((0, 0.012, 0.0)), V((0, 1, 0)), finger_dir=V((0, 0, -1))))
+    bpy.data.objects.remove(prox)
 hold(HO, 2952, STOP + V((0, 0, 0.94)), 30.0, spine=2, head=(0, -60)); arms_down(HO, OB["Old"], 2952, 30.0, STOP + V((0, 0, 0.93)))
 SB.limb("hand.L", 2950, GB + V((0.42, -0.25, 0.75)), 0.0)        # lifts the hand off before he turns
 # he turns back and they embrace again

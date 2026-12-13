@@ -37,7 +37,7 @@ class Ape:
         Mw = M.Translation(V(wpos) / self.s) @ Rm @ M.Translation(-h) @ self.B[ik].matrix_local
         self._kw(ik, f, Mw)
     def home(self, n, pos, yaw):
-        o = M.Rotation(R_(yaw), 3, 'Z') @ (HOME[n] * self.s); return V((pos[0] + o.x, pos[1] + o.y, self.gz(pos[0] + o.x, pos[1] + o.y) + HOME[n].z * self.s + 0.0015))   # +1.5 mm: stances read -0.2..-1.3 mm (just inside the ground)
+        o = M.Rotation(R_(yaw), 3, 'Z') @ (HOME[n] * self.s); return V((pos[0] + o.x, pos[1] + o.y, self.gz(pos[0] + o.x, pos[1] + o.y) + HOME[n].z * self.s + (0.0006 if n.startswith("foot") else 0.0)))   # soles read -0.2..-1.3 mm: +0.6 mm
     def stand(self, f, pos, yaw):
         self.body(f, pos, yaw)
         for n in HOME: self.limb(n, f, self.home(n, pos, yaw), yaw)
