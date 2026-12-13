@@ -31,7 +31,7 @@ SPECS = []
 for s_ in "LR":
     SPECS += [("keeper hand on bottle", "Young", "IK_hand." + s_, "Young.body", ["finger", "metacarpal"], s_, (["Bottle"], []), (120, 180, 250, 300, 330, 370, 400, 420, 440, 450, 457)) if s_ == "R" else None,
               ("juvenile hand on keeper", "Juvenile", "IK_hand." + s_, "Juvenile.mesh", ["hand." + s_], None, (["Young.body"], ["Young.male_casualsuit03"]), (458, 480, 500, 520, 540, 560, 590, 620, 644)),
-              ("keeper hand under juvenile thigh", "Young", "IK_hand." + s_, "Young.body", ["finger", "metacarpal"], s_, (["Juvenile.mesh"], []), RIDE),
+              ("keeper hand holds juvenile wrist", "Young", "IK_hand." + s_, "Young.body", ["finger", "metacarpal"], s_, (["Juvenile.mesh"], []), RIDE),
               ("gorilla hand on his back 1", "Silverback", "IK_hand." + s_, "Silverback.mesh", ["hand." + s_], None, (["Old.body"], ["Old.male_casualsuit01"]), HUG1),
               ("gorilla hand on his back 2", "Silverback", "IK_hand." + s_, "Silverback.mesh", ["hand." + s_], None, (["Old.body"], ["Old.male_casualsuit01"]), HUG2),
               ("his hand on gorilla 1", "Old", "IK_hand." + s_, "Old.body", ["finger", "metacarpal"], s_, (["Silverback.mesh"], []), MANH1),

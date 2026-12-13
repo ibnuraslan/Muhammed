@@ -199,25 +199,28 @@ def hip_point(f, s_):
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced outside his hips
 sc.frame_set(540); jh = J.matrix_world @ JU.P["hips"].head; _, sideL = hip_point(540, "L"); sc.frame_set(540)
 backW = Rm3 @ V((0, 1, 0))
-for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", "shoulder01.R", V((0.10, 0.13, 0.0))), ("foot.L", None, None), ("foot.R", None, None)):
+for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.03, -0.06, 0.07))), ("hand.R", "shoulder01.R", V((0.03, -0.06, 0.07))), ("foot.L", None, None), ("foot.R", None, None)):
     sc.frame_set(540)
     w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_ if bn else \
         jh + sideL * (0.11 if n.endswith("L") else -0.11) + backW * 0.10 + V((0, 0, -0.26))     # feet hang behind, clear of his legs
     for f in (458, 644):
-        if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.35, 1)))      # palms on his shoulder blades, fingers up
+        if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -1.0, -0.6)))     # arms over his shoulders, hands draped down his collarbones
         else: JU.limb(n, f, (inv @ w) * J.scale.x, 0.0)
-# piggyback: both his hands reach back and hold the juvenile's feet at his hips (palms up under its feet, elbows bent back)
+# piggyback: he holds its wrists where its arms come over his shoulders (palm on top of its wrist, elbows bent down/forward)
 for f in list(range(470, 641, 10)) + [458, 644]:
     RzW = M.Rotation(R_(yawW(f)), 3, 'Z'); sc.frame_set(f); dgj = bpy.context.evaluated_depsgraph_get()
     pl = yr.matrix_world @ yr.pose.bones["pelvis.L"].head; pr = yr.matrix_world @ yr.pose.bones["pelvis.R"].head; sd = pl - pr; sd.z = 0; sd.normalize()
+    ej = OB["Juvenile.mesh"].evaluated_get(dgj)
     for s_, k in (("L", 1), ("R", -1)):
         side = sd * k
-        ej = OB["Juvenile.mesh"].evaluated_get(dgj); gis = {OB["Juvenile.mesh"].vertex_groups[g].index for g in ("thigh.L", "thigh.R")}
-        tv = [ej.matrix_world @ ej.data.vertices[v.index].co for v in OB["Juvenile.mesh"].data.vertices if any(g.group in gis and g.weight > 0.5 for g in v.groups)]
-        tv = [p for p in tv if (p - (pl + pr) / 2).dot(side) > 0.02] or tv
-        low = min(tv, key=lambda p: p.z)                      # underside of its thigh on his side
-        W = low + V((0, 0, -0.09))                            # palm up under its thigh (starts ~4 cm below; 04c raises it to touch)
-        HY.key_hand(s_, f, W, RzW @ V((0, 1.0, 0.1)), V((0, 0, 1)), pole=(pl + pr) / 2 + side * 0.6 + RzW @ V((0, 0.3, 0.4)))
+        S = yr.matrix_world @ yr.pose.bones["upperarm01." + s_].head
+        gi = OB["Juvenile.mesh"].vertex_groups["hand." + s_].index      # its hand that drapes over his shoulder on this side (same facing)
+        hv = [ej.matrix_world @ ej.data.vertices[v.index].co for v in OB["Juvenile.mesh"].data.vertices if any(g.group == gi and g.weight > 0.5 for g in v.groups)]
+        hv = [p for p in hv if (p - S).dot(side) > -0.12] or hv
+        top = max(hv, key=lambda p: p.z); ctr = sum(hv, V()) / len(hv)
+        d = (RzW @ V((-k * 0.35, 0.6, -0.5))).normalized()   # fingers over its wrist toward his neck/back
+        W = V((ctr.x, ctr.y, top.z + 0.03)) - d * 0.075                                     # palm centre on top of its hand/wrist (04c brings it to touch)
+        HY.key_hand(s_, f, W, d, V((0, 0, -1)), pole=S + side * 0.35 + RzW @ V((0, -0.45, -0.55)))
         apply_pose(OB["Young"], s_, "cup_hold", f)
 # release: it climbs down off his LEFT side (never through his body) and lands beside him
 jg = stop + M.Rotation(R_(yawW(640)), 3, 'Z') @ V((0.62, 0.05, 0))
@@ -299,7 +302,7 @@ def hug(A, f, base, man, face_dir=0.0, sway=0.0, lean=0.0, back=None):
     gpose(A, f, {**STANDUP, "neck": [("X", 24), ("Z", 10 * face_dir)], "head": [("X", 18), ("Z", 26 * face_dir), ("Y", 8 * face_dir)]})
     for s_, k in (("L", 1), ("R", -1)):
         bp = (back or {}).get(s_, man + V((k * 0.13, -0.19, 1.12)))
-        A.limb("hand." + s_, f, bp, dirw=V((-k * 0.75, -0.6, -0.15)))
+        A.limb("hand." + s_, f, bp, dirw=V((-k * 0.55, 0.12, -0.83)))      # fingers lie along his back (r2: -0.6 y stuck out 12 cm)
     for n, d in (("foot.L", V((0.24, 0.16, 0.09))), ("foot.R", V((-0.24, 0.16, 0.09)))): A.limb(n, f, base + d, 0.0)
 def man_back_points(f, man, facing=1.0):
     """gorilla palms on his UPPER back (shoulder-blade height, under his arms), one a little higher than the other so the
@@ -307,10 +310,10 @@ def man_back_points(f, man, facing=1.0):
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); sm = OB["Old.male_casualsuit01"].evaluated_get(dg)
     out_ = {}
     for s_, k, z in (("L", 1, 1.36), ("R", -1, 1.24)):
-        x = man.x + k * 0.12
+        x = man.x + k * 0.17
         ys = [(sm.matrix_world @ v.co).y for v in sm.data.vertices if abs((sm.matrix_world @ v.co).z - z) < 0.03 and abs((sm.matrix_world @ v.co).x - x) < 0.03]
         yb = (min(ys) if facing > 0 else max(ys)) if ys else man.y - facing * 0.12
-        out_[s_] = V((x, yb - facing * 0.01, z))
+        out_[s_] = V((x, yb - facing * 0.03, z))
     return out_
 def shoulder_tops(f, base):
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); g = OB["Silverback.mesh"]; ev_ = g.evaluated_get(dg)

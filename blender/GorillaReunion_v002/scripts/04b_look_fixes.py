@@ -42,9 +42,26 @@ for on in ("Silverback.mesh", "SilverbackOpen.mesh"):
         if m.type == 'PARTICLE_SYSTEM':
             st = m.particle_system.settings; n_ = st.count; st.count = n_ + 1; st.count = n_
             if "fur_len" in st: st.hair_length = st["fur_len"]
+# 2b. Bare chest patches read as blue-grey holes in the fur (preview r2): grow dark fur over chest/belly skin on every gorilla
+for on in ("Silverback.mesh", "SilverbackOpen.mesh", "Female.mesh", "Kid.mesh", "Juvenile.mesh"):
+    o = bpy.data.objects.get(on)
+    if not o or "fur_dark" not in o.vertex_groups: continue
+    vd = o.vertex_groups["fur_dark"]; idx = {o.vertex_groups[n].index for n in ("chest", "spine", "hips") if n in o.vertex_groups}
+    va = o.vertex_groups["fur_all"].index if "fur_all" in o.vertex_groups else -1
+    filled = []
+    for v in o.data.vertices:
+        wt = sum(g.weight for g in v.groups if g.group in idx)
+        wd = next((g.weight for g in v.groups if g.group == vd.index), 0.0)
+        if wt > 0.5 and wd < 0.7: filled.append(v.index)
+    vd.add(filled, 1.0, 'REPLACE')
+    if va >= 0: o.vertex_groups["fur_all"].add(filled, 1.0, 'REPLACE')
+    for m in o.modifiers:
+        if m.type == 'PARTICLE_SYSTEM':
+            st = m.particle_system.settings; n_ = st.count; st.count = n_ + 1; st.count = n_
+    print("CHESTFUR", on, len(filled))
 # 3. Mouth interior reads when he calls: ivory teeth, pink tongue, a tiny warm light inside each man's mouth
 for who in ("Old", "Young"):
-    for part, col, rough in (("teeth_base", (0.80, 0.74, 0.62, 1), 0.3), ("tongue01", (0.42, 0.14, 0.14, 1), 0.45)):
+    for part, col, rough in (("teeth_base", (0.62, 0.57, 0.48, 1), 0.35), ("tongue01", (0.22, 0.06, 0.06, 1), 0.5)):
         o = bpy.data.objects.get(who + "." + part)
         if not o: continue
         m = bpy.data.materials.new(who + "_" + part + "_look"); m.use_nodes = True; pb = m.node_tree.nodes["Principled BSDF"]
@@ -54,7 +71,8 @@ for who in ("Old", "Young"):
     rig = bpy.data.objects[who]; tb = bpy.data.objects[who + ".teeth_base"]
     rig.data.pose_position = 'REST'; bpy.context.view_layer.update()     # teeth bound box is rest-space: place the light in rest
     bb = [tb.matrix_world @ V(c) for c in tb.bound_box]; ctr = sum(bb, V()) / 8
-    hb = rig.pose.bones["head"]; ml = bpy.data.lights.new(who + "_MouthLight", 'POINT'); ml.energy = 0.05; ml.shadow_soft_size = 0.004
+    hb = rig.pose.bones["head"]; ml = bpy.data.lights.new(who + "_MouthLight", 'POINT'); ml.energy = 0.012;   # 0.05 made the open mouth glow pink (preview r2)
+    ml.shadow_soft_size = 0.004
     ml.color = (1.0, 0.82, 0.7); lo = bpy.data.objects.new(who + "_MouthLight", ml); bpy.context.scene.collection.objects.link(lo)
     lo.parent = rig; lo.parent_type = 'BONE'; lo.parent_bone = "head"
     lo.matrix_world = M.Translation(ctr + V((0, 0, -0.005)))

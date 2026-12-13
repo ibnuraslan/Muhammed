@@ -12,14 +12,14 @@ FR = [
  (100, (1.6, 3.5, 0.55), (0, 5.2, 0.95), 26, 4.0), (112, (1.5, 3.3, 0.6), (0, 5.0, 1.0), 28, 4.0),
  (135, (-2.6, -1.2, 1.05), (-5.3, -2.0, 0.85), 35, 4.0),
  (175, (-4.95, -2.95, 0.72), (-5.41, -2.42, 0.62), 50, 2.8), (255, (-4.85, -2.85, 0.98), (-5.45, -2.3, 0.82), 45, 2.8), (292, (-3.9, -4.6, 1.6), (-5.0, -2.6, 0.8), 32, 5.6),
- (330, (-1.95, -4.35, 1.15), (-4.45, -3.05, 0.55), 26, 8.0), (420, (-1.9, -4.05, 1.3), (-4.55, -2.8, 0.6), 26, 8.0),
+ (330, (-1.95, -4.35, 1.15), (-4.45, -3.05, 0.55), 26, 8.0), (420, (-2.55, -3.85, 1.22), (-4.55, -2.8, 0.62), 28, 8.0),   # slow arc in (r2: was a 2 s static hold)
  (445, (-2.3, -3.4, 1.3), (-4.6, -2.5, 0.65), 28, 8.0), (458, (-1.6, -1.2, 1.5), (1.5, -3.0, 1.2), 28, 8.0), (470, (0.6, 0.6, 1.5), (-1.2, 2.4, 1.2), 30, 5.6), (520, (1.6, 1.4, 1.5), (-0.2, 3.2, 1.2), 32, 5.6),
  (560, (3.5, 2.4, 1.5), (1.6, 4.3, 1.2), 35, 5.6), (600, (4.9, 3.4, 1.45), (3.0, 5.4, 1.2), 35, 5.6),
  (640, (6.3, 4.6, 1.35), (4.4, 6.4, 1.15), 35, 5.6), (700, (6.2, 8.3, 0.7), (4.6, 6.6, 0.8), 32, 5.6),
  (760, (6.6, 9.1, 0.75), (5.0, 6.9, 0.8), 32, 5.6), (782, (6.3, 5.5, 1.4), (5.8, 8.4, 0.6), 30, 8.0),
- (806, (3.6, 4.3, 1.65), (5.9, 8.6, 0.8), 30, 8.0), (846, (3.2, 4.0, 1.62), (4.6, 6.6, 1.25), 34, 8.0),
- (868, (3.0, 3.4, 1.8), (3.9, 6.0, 5.6), 30, 8.0), (896, (2.7, 1.7, 1.9), (2.6, 4.4, 6.6), 30, 8.0),
- (918, (2.5, 1.0, 1.75), (1.8, 3.4, 1.2), 32, 5.6), (1000, (1.9, -0.9, 1.65), (0.8, 1.4, 1.3), 34, 5.6),
+ (806, (3.6, 4.3, 1.65), (5.9, 8.6, 0.8), 30, 8.0), (850, (3.2, 4.0, 1.62), (4.6, 6.6, 1.25), 34, 8.0),
+ (866, (3.0, 3.4, 1.8), (3.6, 5.6, 5.8), 30, 8.0), (884, (2.75, 1.9, 1.85), (2.6, 4.4, 6.2), 30, 8.0),
+ (900, (2.55, 1.15, 1.75), (1.8, 3.4, 1.25), 32, 5.6), (918, (2.5, 1.0, 1.75), (1.8, 3.4, 1.2), 32, 5.6),   # r2: sky is only a fast whip (young->old swap at 872-880) (1000, (1.9, -0.9, 1.65), (0.8, 1.4, 1.3), 34, 5.6),
  (1078, (1.6, -1.7, 1.6), (0.05, 0.2, 1.4), 35, 5.6), (1112, (1.7, 0.5, 1.65), (0.0, 0.0, 1.5), 35, 5.6),
  (1150, (0.35, 0.9, 1.68), (0.0, 0.09, 1.665), 50, 2.8), (1219, (0.5, 0.8, 1.65), (0.0, 0.09, 1.66), 50, 2.8),
  (1240, (0.95, 0.15, 1.72), (0.5, 3.0, 1.5), 40, 5.6),
@@ -95,7 +95,7 @@ sun.data.energy = 4.5; sun.data.color = (1.0, 0.88, 0.7); sun.data.angle = math.
 def sunkey(f, z):
     sun.rotation_euler = (math.radians(48), 0, math.radians(z)); sun.keyframe_insert("rotation_euler", frame=f)
 # key light from +X / -Y (side-front for both faces in the clearing); time-lapse of five years at 470-560 and 880-1000
-for f, z in ((1, 60), (468, 60), (562, 420), (563, 60), (850, 60), (915, 780), (916, 60), (3180, 60)):
+for f, z in ((1, 60), (468, 60), (562, 420), (563, 60), (862, 60), (888, 600), (889, 60), (3180, 60)):
     sunkey(f, z)
 rim = bpy.data.objects.new("Rim", bpy.data.lights.new("Rim", 'AREA')); sc.collection.objects.link(rim)
 rim.data.energy = 260; rim.data.size = 2.0; rim.data.color = (1.0, 0.92, 0.8)
@@ -112,6 +112,16 @@ fill.parent = cam; fill.location = (-1.2, 0.4, 0.3)
 catch = bpy.data.objects.new("Catchlight", bpy.data.lights.new("Catchlight", 'AREA')); sc.collection.objects.link(catch)
 catch.data.energy = 2; catch.data.size = 0.25; catch.parent = cam; catch.location = (0.12, 0.1, 0.05)
 catch.visible_diffuse = False
+# gorilla fill (r2: fur read as black silhouettes when backlit): soft area light beside the lens, light-linked so it lights
+# ONLY the gorillas (and their fur); the humans and set keep the existing exposure
+apef = bpy.data.objects.new("ApeFill", bpy.data.lights.new("ApeFill", 'AREA')); sc.collection.objects.link(apef)
+apef.data.energy = 140; apef.data.size = 1.6; apef.data.color = (1.0, 0.93, 0.85)
+apef.parent = cam; apef.location = (0.55, 0.35, 0.15); apef.visible_glossy = True
+apef.data.use_shadow = False
+rc_ = bpy.data.collections.new("ApeFill_receivers")
+for n in ("Silverback.mesh", "SilverbackOpen.mesh", "Juvenile.mesh", "Female.mesh", "Kid.mesh"):
+    if n in OB: rc_.objects.link(OB[n])
+apef.light_linking.receiver_collection = rc_
 porch = bpy.data.objects.new("PorchKey", bpy.data.lights.new("PorchKey", 'AREA')); sc.collection.objects.link(porch)
 porch.data.size = 1.2; porch.data.color = (1.0, 0.82, 0.62); porch.location = (-4.2, -3.2, 1.6)
 pc_ = porch.constraints.new('TRACK_TO'); pc_.target = tg; pc_.track_axis = 'TRACK_NEGATIVE_Z'; pc_.up_axis = 'UP_Y'
