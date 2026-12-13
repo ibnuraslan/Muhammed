@@ -284,6 +284,59 @@ for nm in names:
         fc.update()
 log("arms keyed every frame on", len(FR), "frames")
 
+# ---------------------------------------------------------------- 3b. hands clear of his own clothes
+# Mesh test per hand (finger/metacarpal/wrist/thumb skin vs the clothes). Where a hanging hand sinks into the jeans or
+# tee, IK_hand is pushed out along the clothes normal by the smallest step that clears it (max 7 cm), dilated and
+# smoothed inside the shot. Contacts (props, penguin) and kneeling hands-on-knees are left alone.
+gnames = {g.index: g.name.lower() for g in BODY.vertex_groups}
+def hand_vset(side):
+    return {v.index for v in BODY.data.vertices if any(g.weight > 0.3 and gnames.get(g.group, "").endswith("." + side.lower())
+            and any(k in gnames.get(g.group, "") for k in ("finger", "metacarpal", "wrist", "thumb")) for g in v.groups)}
+HV = {s: hand_vset(s) for s in "LR"}
+HFACE = {s: [tuple(p.vertices) for p in BODY.data.polygons if all(i in HV[s] for i in p.vertices)] for s in "LR"}
+def clothes_bvh():
+    dg = bpy.context.evaluated_depsgraph_get(); c = CLOTH.evaluated_get(dg); cm = c.to_mesh()
+    t = BVHTree.FromPolygons([c.matrix_world @ v.co for v in cm.vertices], [tuple(p.vertices) for p in cm.polygons]); c.to_mesh_clear(); return t
+def hand_ov(s, C):
+    dg = bpy.context.evaluated_depsgraph_get(); e = BODY.evaluated_get(dg); m = e.to_mesh()
+    vs = [e.matrix_world @ v.co for v in m.vertices]; H = BVHTree.FromPolygons(vs, HFACE[s])
+    cen = sum((vs[i] for i in HV[s]), Vector()) / max(1, len(HV[s])); e.to_mesh_clear()
+    return len(H.overlap(C)), cen
+PUSH = {s: {} for s in "LR"}
+for f in range(1, END + 1, 2):
+    fs(f); C = clothes_bvh(); root = ROOT[f]
+    feet = (wb(MAN, "IK_foot.L") + wb(MAN, "IK_foot.R")) / 2
+    if root.z - feet.z < 0.80: continue
+    for s in "LR":
+        if f in KEEP[s] or f in RAISED[s]: continue
+        n0, cen = hand_ov(s, C)
+        if n0 < 6: continue
+        loc, nrm, idx, dist = C.find_nearest(cen)
+        d = cen - loc; d.z = 0
+        if d.length < 1e-4 or d.dot(nrm) < 0: d = Vector((nrm.x, nrm.y, 0))
+        d.normalize()
+        pb = MAN.pose.bones["IK_hand." + s]; M0 = pb.matrix.copy(); best = (n0, 0.0)
+        for step in (0.01, 0.02, 0.03, 0.045, 0.06, 0.07):
+            M = M0.copy(); M.translation = M0.translation + MAN.matrix_world.inverted().to_3x3() @ (d * step); pb.matrix = M
+            bpy.context.view_layer.update(); n_, _ = hand_ov(s, C)
+            if n_ < best[0]: best = (n_, step)
+            if n_ < 6: break
+        pb.matrix = M0; bpy.context.view_layer.update()
+        if best[1] > 0: PUSH[s][f] = d * best[1]
+npush = 0
+for s in "LR":
+    if not PUSH[s]: continue
+    raw = {f: PUSH[s].get(f, PUSH[s].get(f - 1, Vector())) for f in FR}
+    dil = {f: max([raw[g] for g in range(f - 4, f + 5) if 1 <= g <= END and seg(g) == seg(f)], key=lambda v: v.length) for f in FR}
+    sm = {f: (lambda nb: sum(nb, Vector()) / len(nb))([dil[g] for g in range(f - 3, f + 4) if 1 <= g <= END and seg(g) == seg(f)]) for f in FR}
+    frs = [f for f in FR if sm[f].length > 1e-4 and f not in KEEP[s]]
+    nm = "IK_hand." + s
+    for f in frs:
+        fs(f); pb = MAN.pose.bones[nm]; M = pb.matrix.copy()
+        M.translation = M.translation + MAN.matrix_world.inverted().to_3x3() @ sm[f]; pb.matrix = M
+        pb.keyframe_insert("location", frame=f); npush += 1
+    log("hand", s, "pushed clear of the clothes on", len(frs), "frames, max", round(max(sm[f].length for f in frs) * 100, 1), "cm")
+
 # ---------------------------------------------------------------- 4. flippers clear of his hands and arms
 # Mesh test, not bones: the penguin's flipper faces vs his body + clothes. Where they overlap, flip1 is turned
 # (smallest angle, preferring the tip away from the penguin) until clear; the turn is dilated, smoothed and keyed
