@@ -43,6 +43,8 @@ AGE = {}
 for f in range(1, END + 1, 10):
     fs(f); AGE[f] = float(age_node.inputs['Factor'].default_value) if age_node else (1.0 if f > 1640 else 0.0)
 fs(END); AGE[END] = float(age_node.inputs['Factor'].default_value) if age_node else 1.0
+amax = max(AGE.values()) or 1.0
+AGE = {f: min(1.0, v / amax) for f, v in AGE.items()}       # the AGE_MIX factor tops out below 1: normalise
 age_keys = sorted(AGE.items())
 log("age factor keys", [(f, round(v, 2)) for f, v in age_keys if 0.01 < v < 0.99][:6], "end", round(AGE[END], 2))
 
@@ -180,28 +182,34 @@ for f in range(1, END + 1, 2):
                 wl = ob.matrix_world @ loc
                 if best is None or (wl - o_).length < (best - o_).length: best = wl
         if best is None: continue
-        W = best + lat * sg * 0.035 + fw * 0.05
+        W = best + lat * sg * 0.05 + fw * 0.04
         W.z = hz
         # walk swing: the arm goes forward when the opposite foot is forward
         if vel > 0.25:
             other = "R" if s == "L" else "L"
             df = (wb(MAN, "IK_foot." + other) - wb(MAN, "IK_foot." + s)).dot(fw)
-            W += fw * max(-0.14, min(0.14, 0.45 * df))
+            W += fw * max(-0.12, min(0.12, 0.40 * df))
         if (W - S).length > 0.495: W = S + (W - S).normalized() * 0.495
         set_bone(f, "IK_hand." + s, W)
         set_bone(f, "Pole_elbow." + s, S - UP * 0.30 - fw * 0.40 + lat * sg * 0.12)
         n_set += 1
 # a real wave: side-to-side on the raised hand (about 2.5 waves per second)
-for s, frs in wave_frames.items():
-    if len(frs) < 6: continue
-    a, b = frs[0], frs[-1]
+def runs(frs, gap=4):
+    out = []
+    for f in frs:
+        if out and f - out[-1][1] <= gap: out[-1][1] = f
+        else: out.append([f, f])
+    return [r for r in out if r[1] - r[0] >= 12]
+wave_runs = {s: runs(frs) for s, frs in wave_frames.items()}
+for s, rr in wave_runs.items():
+  for a, b in rr:
     for f in range(a, b + 1):
         fs(f); fw, lat = body_frame(); pb = MAN.pose.bones["IK_hand." + s]
         w = ramp_w(f, a + 4, b - 4, 4)
         off = lat * (0.08 * math.sin(2 * math.pi * (f - a) / 24.0)) * w
         M = pb.matrix.copy(); M.translation += MAN.matrix_world.inverted().to_3x3() @ off; pb.matrix = M
         pb.keyframe_insert("location", frame=f); n_wave += 1
-log("natural arms keyed on", n_set, "hand-frames; wave keys", n_wave, {k: (v[0], v[-1]) if v else None for k, v in wave_frames.items()})
+log("natural arms keyed on", n_set, "hand-frames; wave keys", n_wave, "runs", wave_runs)
 
 # ---------------------------------------------------------------- 4. flippers away from his forearms
 def seg_dist(p, a, b):
