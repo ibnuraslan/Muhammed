@@ -199,7 +199,7 @@ def hip_point(f, s_):
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced outside his hips
 sc.frame_set(540); jh = J.matrix_world @ JU.P["hips"].head; _, sideL = hip_point(540, "L"); sc.frame_set(540)
 backW = Rm3 @ V((0, 1, 0))
-for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.04, -0.08, -0.05))), ("hand.R", "shoulder01.R", V((0.04, -0.08, -0.05))), ("foot.L", None, None), ("foot.R", None, None)):
+for n, bn, o_ in (("hand.L", "upperarm01.L", V((0.0, -0.05, 0.07))), ("hand.R", "upperarm01.R", V((0.0, -0.05, 0.07))), ("foot.L", None, None), ("foot.R", None, None)):
     sc.frame_set(540)
     w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_ if bn else \
         jh + sideL * (0.11 if n.endswith("L") else -0.11) + backW * 0.10 + V((0, 0, -0.26))     # feet hang behind, clear of his legs
