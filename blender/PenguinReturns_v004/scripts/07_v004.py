@@ -94,14 +94,14 @@ hob = bpy.data.objects.new("ManHair", cv); sc.collection.objects.link(hob)
 hmat = bpy.data.materials.new("ManHairStrands"); hmat.use_nodes = True; nt = hmat.node_tree
 for n_ in list(nt.nodes): nt.nodes.remove(n_)
 outn = nt.nodes.new('ShaderNodeOutputMaterial'); hb = nt.nodes.new('ShaderNodeBsdfHairPrincipled')
-hb.parametrization = 'MELANIN'
-hb.inputs['Melanin Redness'].default_value = 0.25
+hb.parametrization = 'COLOR'          # direct colouring: dark brown -> ash grey (melanin at low values reads blonde)
 hb.inputs['Roughness'].default_value = 0.35
-if 'Random Color' in hb.inputs: hb.inputs['Random Color'].default_value = 0.35
+if 'Random Roughness' in hb.inputs: hb.inputs['Random Roughness'].default_value = 0.3
 nt.links.new(hb.outputs[0], outn.inputs['Surface']); cv.materials.append(hmat)
+YOUNG, OLD = Vector((0.045, 0.030, 0.020)), Vector((0.40, 0.395, 0.385))
 for f, a in age_keys:
-    hb.inputs['Melanin'].default_value = 0.88 - 0.70 * a          # dark -> salt-and-pepper grey
-    hb.inputs['Melanin'].keyframe_insert("default_value", frame=f)
+    c = YOUNG.lerp(OLD, a); hb.inputs['Color'].default_value = (c.x, c.y, c.z, 1)
+    hb.inputs['Color'].keyframe_insert("default_value", frame=f)
 # parent to the head bone, keeping the groom where it was made (the shell moves rigidly with the head)
 fs(F0); hob.parent = MAN; hob.parent_type = 'BONE'; hob.parent_bone = "head"
 bpy.context.view_layer.update(); hob.matrix_world = Matrix.Identity(4)
@@ -169,6 +169,8 @@ for f in range(1, END + 1, 2):
             if h[0] is not None: continue                               # on or near the penguin
         if any(t.find_nearest(Wr, 0.10)[0] is not None for t in prop_bvh.values()): continue
         if (Wr - wb(MAN, "lowerleg01." + s)).length < 0.16: continue     # hands on the knees
+        feet = (wb(MAN, "IK_foot.L") + wb(MAN, "IK_foot.R")) / 2
+        if root.z - feet.z < 0.80: continue                              # crouching / kneeling: keep his own pose
         # thigh surface at hand height: ray from outside toward the leg
         hz = S.z - 0.47
         o_ = Vector((S.x, S.y, hz)) + lat * sg * 0.40
@@ -182,13 +184,13 @@ for f in range(1, END + 1, 2):
                 wl = ob.matrix_world @ loc
                 if best is None or (wl - o_).length < (best - o_).length: best = wl
         if best is None: continue
-        W = best + lat * sg * 0.05 + fw * 0.04
+        W = best + lat * sg * 0.07 + fw * 0.04
         W.z = hz
         # walk swing: the arm goes forward when the opposite foot is forward
         if vel > 0.25:
             other = "R" if s == "L" else "L"
             df = (wb(MAN, "IK_foot." + other) - wb(MAN, "IK_foot." + s)).dot(fw)
-            W += fw * max(-0.12, min(0.12, 0.40 * df))
+            W += fw * max(-0.06, min(0.12, 0.40 * df))   # less back-swing (the hip and seat are in the way)
         if (W - S).length > 0.495: W = S + (W - S).normalized() * 0.495
         set_bone(f, "IK_hand." + s, W)
         set_bone(f, "Pole_elbow." + s, S - UP * 0.30 - fw * 0.40 + lat * sg * 0.12)
