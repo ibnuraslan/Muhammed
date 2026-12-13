@@ -111,7 +111,7 @@ def _skin_dark():
         mm = nt.nodes.new("ShaderNodeMath"); mm.operation = 'MAXIMUM'; nt.links.new(k, mm.inputs[0]); nt.links.new(att(g), mm.inputs[1]); k = mm.outputs[0]
     k2 = nt.nodes.new("ShaderNodeMath"); k2.operation = 'MULTIPLY'; k2.use_clamp = True; k2.inputs[1].default_value = 2.0; nt.links.new(k, k2.inputs[0])
     cl = nt.nodes.new("ShaderNodeMath"); cl.operation = 'SUBTRACT'; cl.use_clamp = True; cl.inputs[0].default_value = 1.0; nt.links.new(k2.outputs[0], cl.inputs[1])
-    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs[7].default_value = (0.02, 0.016, 0.014, 1)
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs[7].default_value = (0.018, 0.010, 0.0055, 1)   # r4: warm dark brown; neutral 0.02 read blue-grey under sky light
     nt.links.new(cl.outputs[0], mx.inputs[0]); nt.links.new(src, mx.inputs[6]); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
     # r4: the leftover grey on body patches was metallic+specular sheen (base colour alone did not hide it); kill both on body masks, face keeps its look
     inv = nt.nodes.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; nt.links.new(cl.outputs[0], inv.inputs[1])
