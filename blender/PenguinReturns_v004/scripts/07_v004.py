@@ -197,7 +197,7 @@ for f in FR:
             if (W - S).length > 0.495: W = S + (W - S).normalized() * 0.495
             NAT[s][f] = W; NPOLE[s][f] = S - UP * 0.30 - fw * 0.40 + lat * sg * 0.12
         # touching or about to touch the penguin or a prop: never moved by the smoothing below
-        if (peng_t and peng_t.find_nearest(Wr, 0.08)[0] is not None) or any(t.find_nearest(Wr, 0.08)[0] is not None for t in prop_bvh.values()):
+        if (peng_t and peng_t.find_nearest(Wr, 0.20)[0] is not None) or any(t.find_nearest(Wr, 0.20)[0] is not None for t in prop_bvh.values()):
             KEEP[s].add(f)
         # where the natural pose may replace his own
         if best is None or f in RAISED[s] or T.z > S.z - 0.30: continue
