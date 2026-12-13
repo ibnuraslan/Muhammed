@@ -216,7 +216,7 @@ for f in list(range(470, 641, 10)) + [458, 644]:
         tv = [ej.matrix_world @ ej.data.vertices[v.index].co for v in OB["Juvenile.mesh"].data.vertices if any(g.group in gis and g.weight > 0.5 for g in v.groups)]
         tv = [p for p in tv if (p - (pl + pr) / 2).dot(side) > 0.02] or tv
         low = min(tv, key=lambda p: p.z)                      # underside of its thigh on his side
-        W = low + V((0, 0, -0.06))                            # palm up under its thigh (starts 1-2 cm off; 04c closes the gap)
+        W = low + V((0, 0, -0.09))                            # palm up under its thigh (starts ~4 cm below; 04c raises it to touch)
         HY.key_hand(s_, f, W, RzW @ V((0, 1.0, 0.1)), V((0, 0, 1)), pole=(pl + pr) / 2 + side * 0.6 + RzW @ V((0, 0.3, 0.4)))
         apply_pose(OB["Young"], s_, "cup_hold", f)
 # release: it climbs down off his LEFT side (never through his body) and lands beside him

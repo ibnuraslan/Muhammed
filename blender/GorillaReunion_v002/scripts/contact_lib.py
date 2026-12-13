@@ -52,7 +52,7 @@ def measure(pts, skins, cloths=()):
         if skins and ds > 0.06: cloths_ = ()      # clothes sit within ~6 cm of the skin: a point further out cannot be under them
         else: cloths_ = cloths
         for t in cloths_:
-            loc, n, i, d = t.find_nearest(p, 0.5)
+            loc, n, i, d = t.find_nearest(p, 0.08)          # the garment must itself be close (it hugs the body)
             if loc is None: continue
             if (p - loc).dot(n) < 0:
                 if -d < deep[0]: deep = (-d, n.copy())
