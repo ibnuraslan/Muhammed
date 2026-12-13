@@ -1,21 +1,18 @@
-# PenguinReturns_v002: C06 "The Penguin That Kept Coming Back" (batch 3)
+# PenguinReturns_v003: C06 "The Penguin That Kept Coming Back" (batch 3, rebuild)
 
-**Status: ON HOLD.** The director's last approved pass failed the independent review. The film is not delivered and the `.blend` is not pushed.
-- **Package:** `PenguinReturns_v002_60fps.blend`, 94 MB, md5 `bbb3db794ef42fd85bd2e510ca520e2b` (kept local).
-- **Source:** v001 is untouched. v002 = v001 + `scripts/05_fixes.py` (cuts, reframes, arms, feed, hair) + `scripts/06_contacts.py` (hand/surface contacts), applied to the VO-timed file.
-- **`review/preview.mp4`:** preview 9 of the exact package (every 5th frame, 270×480, VO + SFX, 31.25 s). Pages are in `review/pages`.
-- **`review/QC_preview9.md`:** the verdict and the frames still open.
-
-**Render check: PASS.**
-- Times: frame 1 66 s, frame 430 94 s, frame 940 81 s, frame 1873 109 s (budget 120 s).
-- Libraries 0, unpacked images 0, one camera, no markers. The VO is packed at frame 1.
-
-**Texture check: CLEAN.** I checked four full-res frames of the packed file (`review/texture_check_fullres_f1_430_940_1873.jpg`). The packager has no name-based image de-duplication.
-
-**Finger scan** (`scripts/finger_scan.py`: hand skin vs every surface, every frame, with ray-parity confirmation):
-- **Table:** clean (no penetration).
-- **Cooler:** clean (+1.0 mm).
-- **Basin:** −0.9 mm contact remains at 337–533, where his right hand rests against the inner wall while washing. The director accepted it only because the hand is fully hidden behind the penguin and the basin wall (`review/basin_contact_fullres_crops_345_352_463_373.jpg`).
+**Status: FAIL (independent review of the v003 preview). Not delivered; the `.blend` is not pushed.**
+- **Package:** `PenguinReturns_v003_60fps.blend`, 91 MB, md5 `19f1f184dc195ceb5db4302efe1655ce` (kept local).
+- **What changed from v002 (left untouched):**
+  - The man is rebuilt with the MPFB `short01` hair.
+  - Hanging arms are fixed at the source: `lib_story.hang_hand` placed the hand at full reach, which locked the elbow.
+  - The pull-to-body pass is off.
+  - A new hand self-clip scan (`scripts/hand_clip_scan.py`).
+- **Preview:** `review/preview.mp4` is the full preview of the exact package (VO + SFX, 31.25 s), with pages in `review/pages`. The verdict and open frames are in `review/QC_v003.md`.
+- **Render check: PASS.** 45–73 s per frame (budget 120 s). Libraries 0, unpacked images 0, one camera, VO at frame 1.
+- **Texture check: CLEAN** (5 full-res frames of the packed file).
+- **Finger scan:**
+  - Table and cooler: clean.
+  - Basin: the accepted −0.9 mm contact, hidden behind the penguin and basin wall at 337–533.
 
 One man, one penguin, one beach, and one continuous camera that dives under the water and comes back up with the penguin. The film is blocked at 2.4 words/s from 0.3 s (frames 1–2525, 42.1 s at 60 fps). Each beat is keyed in its own block (`beats.json`), ready to retime to the VO.
 
