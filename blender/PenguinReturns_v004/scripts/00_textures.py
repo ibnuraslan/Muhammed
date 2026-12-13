@@ -1,0 +1,35 @@
+"""PenguinReturns v001: the man's T-shirt texture from the CC0 MakeHuman male_casualsuit06 diffuse.
+The white T-shirt panels are recoloured to a saturated coral red (shading kept) and the MakeHuman prints are removed.
+The jeans are kept. python3 00_textures.py <out_dir>"""
+import sys, os
+import numpy as np
+from PIL import Image
+D = "/root/.config/blender/5.2/extensions/.user/user_default/mpfb/data/clothes/male_casualsuit06/male_casualsuit06_diffuse.png"
+out_dir = sys.argv[1]
+im = np.array(Image.open(D).convert("RGB")).astype(np.float32) / 255.0
+H, W, _ = im.shape
+yy, xx = np.mgrid[0:H, 0:W]
+r, g, b = im[..., 0], im[..., 1], im[..., 2]
+lum = 0.3 * r + 0.59 * g + 0.11 * b
+top = yy < int(0.43 * H)
+sat = im.max(-1) - im.min(-1)
+white = top & (sat < 0.10) & (lum > 0.55)
+prints = top & ~white & (lum > 0.08)
+ref = np.median(lum[white])
+OR = np.array([0.86, 0.16, 0.10])
+out = im.copy()
+shade = np.clip(lum / ref, 0.55, 1.15) ** 1.4
+out[white] = np.clip(OR[None] * shade[white][:, None], 0, 1)
+# prints: flat orange fabric with a little noise (no text, no logo)
+rng = np.random.default_rng(34)
+out[prints] = np.clip(OR[None] * (0.97 + 0.03 * rng.standard_normal((prints.sum(), 1))), 0, 1)
+# the print areas as boxes (front chest + the small back print): smooth fabric shade only
+for x0, x1, y0, y1 in ((0.40, 0.66, 0.09, 0.23), (0.17, 0.33, 0.10, 0.18), (0.70, 0.78, 0.14, 0.19)):
+    bx = (xx > x0 * W) & (xx < x1 * W) & (yy > y0 * H) & (yy < y1 * H)
+    out[bx] = np.clip(OR[None] * (np.median(shade[white]) + 0.01 * rng.standard_normal((bx.sum(), 1))), 0, 1)
+# the bottom-right copyright text -> background grey of the atlas
+txt = (yy > int(0.93 * H)) & (xx > int(0.8 * W))
+out[txt] = np.median(im[(yy > int(0.9 * H)) & (xx > int(0.8 * W)) & (lum > 0.7)], axis=0)
+Image.fromarray((out * 255).astype(np.uint8)).save(os.path.join(out_dir, "man_tee_diffuse.png"))
+print("TEX OK")
+

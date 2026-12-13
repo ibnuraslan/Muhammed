@@ -1,0 +1,72 @@
+[
+ {
+  "beat": "1",
+  "frame": 1,
+  "picture_frame": 1,
+  "first_words": "He found a penguin",
+  "vo_seconds": 0.0
+ },
+ {
+  "beat": "2",
+  "frame": 194,
+  "picture_frame": 194,
+  "first_words": "so he took it",
+  "vo_seconds": 3.22
+ },
+ {
+  "beat": "3",
+  "frame": 337,
+  "picture_frame": 337,
+  "first_words": "and fed it until",
+  "vo_seconds": 5.6
+ },
+ {
+  "beat": "4",
+  "frame": 529,
+  "picture_frame": 553,
+  "first_words": "But when he finally",
+  "vo_seconds": 8.8
+ },
+ {
+  "beat": "5",
+  "frame": 761,
+  "picture_frame": 761,
+  "first_words": "Eventually it disappeared into",
+  "vo_seconds": 12.66
+ },
+ {
+  "beat": "6",
+  "frame": 883,
+  "picture_frame": 883,
+  "first_words": "and he assumed that",
+  "vo_seconds": 14.7
+ },
+ {
+  "beat": "7",
+  "frame": 1015,
+  "picture_frame": 1040,
+  "first_words": "Then a few months",
+  "vo_seconds": 16.9
+ },
+ {
+  "beat": "8",
+  "frame": 1229,
+  "picture_frame": 1229,
+  "first_words": "And it kept coming",
+  "vo_seconds": 20.46
+ },
+ {
+  "beat": "9",
+  "frame": 1413,
+  "picture_frame": 1413,
+  "first_words": "For the next eight",
+  "vo_seconds": 23.54
+ },
+ {
+  "beat": "10",
+  "frame": 1640,
+  "picture_frame": 1640,
+  "first_words": "just to return to",
+  "vo_seconds": 27.32
+ }
+]
