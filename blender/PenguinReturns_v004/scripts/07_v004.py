@@ -202,7 +202,7 @@ for f in FR:
         # where the natural pose may replace his own
         if best is None or f in RAISED[s] or T.z > S.z - 0.30: continue
         if peng_t and peng_t.find_nearest(Wr, 0.25)[0] is not None: continue
-        if any(t.find_nearest(Wr, 0.10)[0] is not None for t in prop_bvh.values()): continue
+        if any(t.find_nearest(Wr, 0.22)[0] is not None for t in prop_bvh.values()): continue   # fingers reach ~18 cm past the wrist
         if (Wr - wb(MAN, "lowerleg01." + s)).length < 0.16: continue
         if root.z - feet.z < 0.80: continue
         NATF[s].add(f)
