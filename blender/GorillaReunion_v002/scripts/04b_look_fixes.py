@@ -1,0 +1,79 @@
+# C17 look fixes applied after 04_animate (build order: 03 -> 04 -> 04b -> 05).
+# 1. Silver saddle reads grey (direct neutral colour; melanin read tan/brown) under the warm sun key.
+# 2. Dust puffs: soft spherical falloff x noise instead of a uniform-density sphere (read as hard tan discs).
+import bpy, sys
+from mathutils import Vector as V, Matrix as M
+out = sys.argv[sys.argv.index("--") + 1]
+h = [n for n in bpy.data.materials["M_FurSilver"].node_tree.nodes if n.type == 'BSDF_HAIR_PRINCIPLED'][0]
+h.parametrization = 'COLOR'; h.inputs["Color"].default_value = (0.20, 0.205, 0.22, 1)
+dm = bpy.data.materials["M_Dust"]; nt = dm.node_tree; N = nt.nodes; L = nt.links
+for n in list(N):
+    if n.type != 'OUTPUT_MATERIAL': N.remove(n)
+tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / 0.12,) * 3
+gr = N.new("ShaderNodeTexGradient"); gr.gradient_type = 'SPHERICAL'
+pw = N.new("ShaderNodeMath"); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.0
+nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 30.0; nz.inputs["Detail"].default_value = 4.0
+ml = N.new("ShaderNodeMath"); ml.operation = 'MULTIPLY'
+dn = N.new("ShaderNodeMath"); dn.operation = 'MULTIPLY'; dn.inputs[1].default_value = 2.5
+vp = N.new("ShaderNodeVolumePrincipled"); vp.inputs["Color"].default_value = (0.55, 0.42, 0.30, 1)
+L.new(tc.outputs["Object"], mp.inputs[0]); L.new(mp.outputs[0], gr.inputs[0]); L.new(gr.outputs["Fac"], pw.inputs[0])
+L.new(tc.outputs["Object"], nz.inputs[0]); L.new(pw.outputs[0], ml.inputs[0]); L.new(nz.outputs["Fac"], ml.inputs[1])
+L.new(ml.outputs[0], dn.inputs[0]); L.new(dn.outputs[0], vp.inputs["Density"])
+L.new(vp.outputs[0], [n for n in N if n.type == 'OUTPUT_MATERIAL'][0].inputs["Volume"])
+# saddle confined to the lower back (rest pose faces -Y: back is +y), soft edges so silver mixes with black
+def saddle(co):
+    x, y, z = co
+    c = lambda t: max(0.0, min(1.0, t))
+    return c((y - 0.0) / 0.12) * c((z - 0.55) / 0.12) * c((1.0 - z) / 0.12) * c((0.30 - abs(x)) / 0.1)
+for on in ("Silverback.mesh", "SilverbackOpen.mesh"):
+    o = bpy.data.objects[on]; vd, vs = o.vertex_groups["fur_dark"], o.vertex_groups["fur_silver"]
+    va = o.vertex_groups["fur_all"].index
+    for v in o.data.vertices:
+        wa = next((g.weight for g in v.groups if g.group == va), 0.0)
+        if wa <= 0: continue
+        up = max(0.0, min(1.0, (v.normal.dot(V((0, 0.6, 0.8)).normalized()) - 0.15) / 0.35))   # only up/back-facing skin (no belly)
+        s_ = saddle(v.co) * up; vs.add([v.index], s_, 'REPLACE'); vd.add([v.index], 1.0 - s_, 'REPLACE')
+    for m in o.modifiers:
+        if m.type == 'PARTICLE_SYSTEM':
+            st = m.particle_system.settings; n_ = st.count; st.count = n_ + 1; st.count = n_
+            if "fur_len" in st: st.hair_length = st["fur_len"]
+# 3. Mouth interior reads when he calls: ivory teeth, pink tongue, a tiny warm light inside each man's mouth
+for who in ("Old", "Young"):
+    for part, col, rough in (("teeth_base", (0.80, 0.74, 0.62, 1), 0.3), ("tongue01", (0.62, 0.26, 0.26, 1), 0.45)):
+        o = bpy.data.objects.get(who + "." + part)
+        if not o: continue
+        m = bpy.data.materials.new(who + "_" + part + "_look"); m.use_nodes = True; pb = m.node_tree.nodes["Principled BSDF"]
+        pb.inputs["Base Color"].default_value = col; pb.inputs["Roughness"].default_value = rough
+        pb.inputs["Subsurface Weight"].default_value = 0.15
+        o.data.materials.clear(); o.data.materials.append(m)
+    rig = bpy.data.objects[who]; tb = bpy.data.objects[who + ".teeth_base"]
+    rig.data.pose_position = 'REST'; bpy.context.view_layer.update()     # teeth bound box is rest-space: place the light in rest
+    bb = [tb.matrix_world @ V(c) for c in tb.bound_box]; ctr = sum(bb, V()) / 8
+    hb = rig.pose.bones["head"]; ml = bpy.data.lights.new(who + "_MouthLight", 'POINT'); ml.energy = 0.08; ml.shadow_soft_size = 0.004
+    ml.color = (1.0, 0.82, 0.7); lo = bpy.data.objects.new(who + "_MouthLight", ml); bpy.context.scene.collection.objects.link(lo)
+    lo.parent = rig; lo.parent_type = 'BONE'; lo.parent_bone = "head"
+    lo.matrix_world = M.Translation(ctr + V((0, 0, -0.005)))
+    rig.data.pose_position = 'POSE'; bpy.context.view_layer.update()
+    print("MOUTHLIGHT", who, ctr)
+# 4. Leaf-burst cards read as leaves (not flat green discs): two greens + per-leaf variation, midrib and veins, translucency
+lm = bpy.data.materials["M_LeafCard"]; nt = lm.node_tree; N = nt.nodes; L = nt.links
+for n in list(N):
+    if n.type != 'OUTPUT_MATERIAL': N.remove(n)
+oi = N.new("ShaderNodeObjectInfo"); tc = N.new("ShaderNodeTexCoord")
+ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = (0.05, 0.20, 0.03, 1); ramp.color_ramp.elements[1].color = (0.22, 0.42, 0.07, 1)
+L.new(oi.outputs["Random"], ramp.inputs[0])
+sx = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sx.inputs[0])
+rib = N.new("ShaderNodeMath"); rib.operation = 'ABSOLUTE'; L.new(sx.outputs["X"], rib.inputs[0])
+ribm = N.new("ShaderNodeMapRange"); ribm.inputs["From Min"].default_value = 0.0; ribm.inputs["From Max"].default_value = 0.004
+ribm.inputs["To Min"].default_value = 1.0; ribm.inputs["To Max"].default_value = 0.0; L.new(rib.outputs[0], ribm.inputs["Value"])
+wv = N.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 60.0; wv.inputs["Distortion"].default_value = 2.0; L.new(tc.outputs["Object"], wv.inputs["Vector"])
+vein = N.new("ShaderNodeMath"); vein.operation = 'MAXIMUM'; L.new(ribm.outputs[0], vein.inputs[0])
+vw = N.new("ShaderNodeMath"); vw.operation = 'MULTIPLY'; vw.inputs[1].default_value = 0.35; L.new(wv.outputs["Fac"], vw.inputs[0]); L.new(vw.outputs[0], vein.inputs[1])
+mix = N.new("ShaderNodeMix"); mix.data_type = 'RGBA'; mix.blend_type = 'MIX'
+L.new(vein.outputs[0], mix.inputs["Factor"]); L.new(ramp.outputs["Color"], mix.inputs["A"]); mix.inputs["B"].default_value = (0.55, 0.65, 0.25, 1)
+pb = N.new("ShaderNodeBsdfPrincipled"); pb.inputs["Roughness"].default_value = 0.45; L.new(mix.outputs["Result"], pb.inputs["Base Color"])
+tr = N.new("ShaderNodeBsdfTranslucent"); L.new(ramp.outputs["Color"], tr.inputs["Color"])
+ms = N.new("ShaderNodeMixShader"); ms.inputs["Fac"].default_value = 0.3; L.new(pb.outputs[0], ms.inputs[1]); L.new(tr.outputs[0], ms.inputs[2])
+L.new(ms.outputs[0], [n for n in N if n.type == 'OUTPUT_MATERIAL'][0].inputs["Surface"])
+print("LOOKFIX ok")
+bpy.ops.wm.save_as_mainfile(filepath=out)
