@@ -117,20 +117,47 @@ for nm_ in ("AgeWrinkle", "AgeSkin"):
     if nm_ not in [i.name for i in g.interface.items_tree]: g.interface.new_socket(nm_, in_out='INPUT', socket_type='NodeSocketFloat')
 gi_ = [n_ for n_ in g.nodes if n_.type == 'GROUP_INPUT'][0]; bs = [n_ for n_ in g.nodes if n_.type == 'BSDF_PRINCIPLED'][0]
 tc = [n_ for n_ in g.nodes if n_.type == 'TEX_COORD'][0]
+# rest-pose (Generated) coordinates in metres, so the lines stay on the skin and never swim; forehead mask only
+me_ = BODY.data; cos_ = [v.co for v in me_.vertices]
+bmin = Vector([min(c[i] for c in cos_) for i in range(3)]); bmax = Vector([max(c[i] for c in cos_) for i in range(3)])
+def vg_mean(names, wmin=0.5):
+    ids = {BODY.vertex_groups[n_].index for n_ in names if n_ in BODY.vertex_groups}; pts = []
+    for v in me_.vertices:
+        if any(g_.group in ids and g_.weight > wmin for g_ in v.groups): pts.append(v.co)
+    return sum(pts, Vector()) / max(1, len(pts))
+eyeC = vg_mean(["helper-l-eye", "helper-r-eye"]); headC = vg_mean(["head"], 0.9)
+fsg = 1.0 if eyeC.y > headC.y else -1.0
+log("forehead mask: eye z", round(eyeC.z, 3), "front sign", fsg)
+ma = g.nodes.new('ShaderNodeVectorMath'); ma.operation = 'MULTIPLY_ADD'
+ma.inputs[1].default_value = bmax - bmin; ma.inputs[2].default_value = bmin
+g.links.new(tc.outputs['Generated'], ma.inputs[0])
+sx = g.nodes.new('ShaderNodeSeparateXYZ'); g.links.new(ma.outputs['Vector'], sx.inputs[0])
+def mrange(sock, a0, a1):
+    m_ = g.nodes.new('ShaderNodeMapRange'); m_.interpolation_type = 'SMOOTHSTEP'; m_.clamp = True
+    m_.inputs['From Min'].default_value = a0; m_.inputs['From Max'].default_value = a1; g.links.new(sock, m_.inputs['Value']); return m_.outputs['Result']
+def mul(x, y):
+    m_ = g.nodes.new('ShaderNodeMath'); m_.operation = 'MULTIPLY'; g.links.new(x, m_.inputs[0]); g.links.new(y, m_.inputs[1]); return m_.outputs[0]
+zlo = mrange(sx.outputs['Z'], eyeC.z + 0.022, eyeC.z + 0.034)
+zhi = mrange(sx.outputs['Z'], eyeC.z + 0.075, eyeC.z + 0.058)
+yfr = mrange(sx.outputs['Y'], eyeC.y - fsg * 0.03, eyeC.y)
+mask = mul(mul(zlo, zhi), yfr)
 wv = g.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'
-wv.inputs['Scale'].default_value = 60; wv.inputs['Distortion'].default_value = 6; wv.inputs['Detail'].default_value = 3
-nz = g.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 160
-mul = g.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
-g.links.new(tc.outputs['Object'], wv.inputs['Vector']); g.links.new(tc.outputs['Object'], nz.inputs['Vector'])
-g.links.new(wv.outputs['Fac'], mul.inputs[0]); g.links.new(nz.outputs['Fac'], mul.inputs[1])
-bm = g.nodes.new('ShaderNodeBump'); bm.name = "AGE_WRINKLE"; bm.inputs['Distance'].default_value = 0.002
+wv.inputs['Scale'].default_value = 32; wv.inputs['Distortion'].default_value = 1.5; wv.inputs['Detail'].default_value = 1
+g.links.new(ma.outputs['Vector'], wv.inputs['Vector'])
+nz = g.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 420; nz.inputs['Detail'].default_value = 4
+g.links.new(ma.outputs['Vector'], nz.inputs['Vector'])
+lines = mul(wv.outputs['Fac'], mask)
+crepe = g.nodes.new('ShaderNodeMath'); crepe.operation = 'MULTIPLY'; crepe.inputs[1].default_value = 0.25; g.links.new(nz.outputs['Fac'], crepe.inputs[0])
+add = g.nodes.new('ShaderNodeMath'); add.operation = 'ADD'; g.links.new(lines, add.inputs[0]); g.links.new(crepe.outputs[0], add.inputs[1])
+mul = add
+bm = g.nodes.new('ShaderNodeBump'); bm.name = "AGE_WRINKLE"; bm.inputs['Distance'].default_value = 0.0008
 g.links.new(mul.outputs[0], bm.inputs['Height']); g.links.new(gi_.outputs['AgeWrinkle'], bm.inputs['Strength'])
 prev = bs.inputs['Normal'].links[0].from_socket; g.links.new(prev, bm.inputs['Normal']); g.links.new(bm.outputs['Normal'], bs.inputs['Normal'])
 src = bs.inputs['Base Color'].links[0].from_socket
 mx = g.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.name = "AGE_SKIN"; mx.inputs['B'].default_value = (0.62, 0.50, 0.44, 1)
 g.links.new(src, mx.inputs['A']); g.links.new(gi_.outputs['AgeSkin'], mx.inputs['Factor']); g.links.new(mx.outputs['Result'], bs.inputs['Base Color'])
 for f, a in age_keys:
-    gnode.inputs['AgeWrinkle'].default_value = 0.6 * a; gnode.inputs['AgeWrinkle'].keyframe_insert("default_value", frame=f)
+    gnode.inputs['AgeWrinkle'].default_value = 0.35 * a; gnode.inputs['AgeWrinkle'].keyframe_insert("default_value", frame=f)
     gnode.inputs['AgeSkin'].default_value = 0.22 * a; gnode.inputs['AgeSkin'].keyframe_insert("default_value", frame=f)
 log("skin age cues in group", g.name, "(wrinkle bump + paler tone, keyed with age)")
 
@@ -236,7 +263,7 @@ fs(GW0); S0 = wb(MAN, "upperarm01." + gs); fs(GW1); S1 = wb(MAN, "upperarm01." +
 h0, h1 = P[gs][GW0] - S0, P[gs][GW1] - S1; q0, q1 = PP[gs][GW0] - S0, PP[gs][GW1] - S1
 for f in range(GW0 + 1, GW1):
     fs(f); fw, lat = FWL[f]; S = wb(MAN, "upperarm01." + gs); u = (f - GW0) / (GW1 - GW0)
-    w = ramp_w(f, GW0 + RISE, GW1 - RISE, RISE)
+    w = 0.0   # no raise in the tight face shot (the arm went out of frame); hands hang naturally
     wv = ramp_w(f, GW0 + RISE + 4, GW1 - RISE - 4, 6) * 0.07 * math.sin(2 * math.pi * (f - GW0 - RISE) / 28.0)
     up = UP * 0.20 + lat * gsg * (0.24 + wv) + fw * 0.10
     P[gs][f] = S + h0.lerp(h1, u).lerp(up, w); PP[gs][f] = S + q0.lerp(q1, u).lerp(-UP * 0.15 + lat * gsg * 0.40 - fw * 0.05, w)
