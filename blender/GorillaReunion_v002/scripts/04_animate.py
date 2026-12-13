@@ -195,14 +195,14 @@ def hip_point(f, s_):
     if s_ == "R": side = -side
     back = M.Rotation(R_(yawW(f)), 3, 'Z') @ V((0, 1, 0))
     o = c + back * 0.03 + side * 0.6; h = bt_.ray_cast(o, -side, 1.0)
-    return (h[0] if h[0] is not None else c + side * 0.2) + side * 0.04, side
+    return (h[0] if h[0] is not None else c + side * 0.2) + side * 0.07, side
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced outside his hips
 for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", "shoulder01.R", V((0.10, 0.13, 0.0))), ("foot.L", None, None), ("foot.R", None, None)):
     sc.frame_set(540)
     w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_ if bn else hip_point(540, n[-1])[0]
     for f in (458, 644):
         if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.35, 1)))      # palms on his shoulder blades, fingers up
-        else: JU.limb(n, f, (inv @ w) * J.scale.x, 0.0)
+        else: JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V(((1.0 if n.endswith("L") else -1.0), -0.25, -0.3)))   # toes point OUT round his hip, not into it
 # piggyback: both his hands reach back and hold the juvenile's feet at his hips (palms up under its feet, elbows bent back)
 for f in list(range(470, 641, 10)) + [458, 644]:
     RzW = M.Rotation(R_(yawW(f)), 3, 'Z')
