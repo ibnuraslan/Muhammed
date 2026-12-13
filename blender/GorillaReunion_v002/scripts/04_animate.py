@@ -170,7 +170,7 @@ for i, f in enumerate((805, 815, 825, 835, 844)):     # small wave with the righ
 face(OB["Young"], 470, smile=0.6); face(OB["Young"], 700, smile=0.0, brows=0.6, lids=8); face(OB["Young"], 800, smile=0.3, brows=0.6, lids=4)
 # juvenile: object follows his chest bone while riding (baked), then drops to the ground and knuckle-walks into the leaf wall
 J = OB["Juvenile"]; yr = OB["Young"]
-RIDE_P, RIDE_D, RIDE_H = 10.0, 0.24, 0.30      # piggyback: high on his back, legs wrapped round his waist to the front
+RIDE_P, RIDE_D, RIDE_H = 10.0, 0.24, 0.22      # piggyback: high on his back (its legs are too short to wrap his waist: they hang behind)
 gpose(JU, 470, {"hips": [("X", -25)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
 J.rotation_mode = 'QUATERNION'
 def ride_place(f):
@@ -197,19 +197,27 @@ def hip_point(f, s_):
     o = c + back * 0.03 + side * 0.6; h = bt_.ray_cast(o, -side, 1.0)
     return (h[0] if h[0] is not None else c + side * 0.2) + side * 0.07, side
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced outside his hips
+sc.frame_set(540); jh = J.matrix_world @ JU.P["hips"].head; _, sideL = hip_point(540, "L"); sc.frame_set(540)
+backW = Rm3 @ V((0, 1, 0))
 for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", "shoulder01.R", V((0.10, 0.13, 0.0))), ("foot.L", None, None), ("foot.R", None, None)):
     sc.frame_set(540)
-    w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_ if bn else hip_point(540, n[-1])[0]
+    w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_ if bn else \
+        jh + sideL * (0.11 if n.endswith("L") else -0.11) + backW * 0.10 + V((0, 0, -0.26))     # feet hang behind, clear of his legs
     for f in (458, 644):
         if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.35, 1)))      # palms on his shoulder blades, fingers up
-        else: JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V(((1.0 if n.endswith("L") else -1.0), -0.25, -0.3)))   # toes point OUT round his hip, not into it
+        else: JU.limb(n, f, (inv @ w) * J.scale.x, 0.0)
 # piggyback: both his hands reach back and hold the juvenile's feet at his hips (palms up under its feet, elbows bent back)
 for f in list(range(470, 641, 10)) + [458, 644]:
-    RzW = M.Rotation(R_(yawW(f)), 3, 'Z')
+    RzW = M.Rotation(R_(yawW(f)), 3, 'Z'); sc.frame_set(f); dgj = bpy.context.evaluated_depsgraph_get()
+    pl = yr.matrix_world @ yr.pose.bones["pelvis.L"].head; pr = yr.matrix_world @ yr.pose.bones["pelvis.R"].head; sd = pl - pr; sd.z = 0; sd.normalize()
     for s_, k in (("L", 1), ("R", -1)):
-        fw, side = hip_point(f, s_)
-        W = fw + side * 0.06 + V((0, 0, -0.09))       # his hand just outside and under its foot (starts off; 04c closes the gap)
-        HY.key_hand(s_, f, W, RzW @ V((0, -1.0, -0.15)), (-side * 0.5 + V((0, 0, 0.85))).normalized(), pole=fw + side * 0.6 + RzW @ V((0, 0.35, 0.2)))
+        side = sd * k
+        ej = OB["Juvenile.mesh"].evaluated_get(dgj); gis = {OB["Juvenile.mesh"].vertex_groups[g].index for g in ("thigh.L", "thigh.R")}
+        tv = [ej.matrix_world @ ej.data.vertices[v.index].co for v in OB["Juvenile.mesh"].data.vertices if any(g.group in gis and g.weight > 0.5 for g in v.groups)]
+        tv = [p for p in tv if (p - (pl + pr) / 2).dot(side) > 0.02] or tv
+        low = min(tv, key=lambda p: p.z)                      # underside of its thigh on his side
+        W = low + V((0, 0, -0.06))                            # palm up under its thigh (starts 1-2 cm off; 04c closes the gap)
+        HY.key_hand(s_, f, W, RzW @ V((0, 1.0, 0.1)), V((0, 0, 1)), pole=(pl + pr) / 2 + side * 0.6 + RzW @ V((0, 0.3, 0.4)))
         apply_pose(OB["Young"], s_, "cup_hold", f)
 # release: it climbs down off his LEFT side (never through his body) and lands beside him
 jg = stop + M.Rotation(R_(yawW(640)), 3, 'Z') @ V((0.62, 0.05, 0))
