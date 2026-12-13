@@ -1,6 +1,7 @@
 """Shared contact measurement for C17 (04c_contact_solve.py and contact_scan.py).
 signed distance of a set of points to a 'skin' (closed body mesh, inside/outside by ray parity) plus an optional
-'cloth' layer (open garment over that body): a point outside the body but under the garment counts as inside."""
+'cloth' layer (open garment over that body): a point outside the body but under the garment counts as inside
+(only for points within 6 cm of the skin: further out the nearest garment normal can face inward and give a false hit)."""
 import bpy
 from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
@@ -38,16 +39,19 @@ def measure(pts, skins, cloths=()):
     """(signed distance m, outward normal at the governing surface point); negative = inside (deepest), else closest gap"""
     deep, gap = (0.0, None), (9.0, None)
     for p in pts:
-        ins = False
+        ins = False; ds = 9.0
         for t in skins:
             loc, n, i, d = t.find_nearest(p, 0.5)
             if loc is None: continue
+            ds = min(ds, d)
             if is_inside(p, t):
                 ins = True
                 if -d < deep[0]: deep = (-d, (loc - p).normalized() if d > 1e-6 else n.copy())
-            elif not cloths and d < gap[0]: gap = (d, n.copy())
+            elif (not cloths or d > 0.06) and d < gap[0]: gap = (d, n.copy())
         if ins: continue
-        for t in cloths:
+        if skins and ds > 0.06: cloths_ = ()      # clothes sit within ~6 cm of the skin: a point further out cannot be under them
+        else: cloths_ = cloths
+        for t in cloths_:
             loc, n, i, d = t.find_nearest(p, 0.5)
             if loc is None: continue
             if (p - loc).dot(n) < 0:
