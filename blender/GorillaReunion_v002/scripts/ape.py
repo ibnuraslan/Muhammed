@@ -40,12 +40,15 @@ class Ape:
     def stand(self, f, pos, yaw):
         self.body(f, pos, yaw)
         for n in HOME: self.limb(n, f, self.home(n, pos, yaw), yaw)
-    def locomote(self, path, yaw_fn, f0, f1, stride=0.9, gait="walk", lift=0.12, step=1, bob=0.03, pitch=0.0):
-        """path(f)->Vector ground point; yaw_fn(f)->deg. Contacts planted during stance (no sliding)."""
+    def locomote(self, path, yaw_fn, f0, f1, stride=0.9, gait="walk", lift=0.12, step=1, bob=0.03, pitch=0.0, duty=None, phases=None):
+        """path(f)->Vector ground point; yaw_fn(f)->deg. Contacts planted during stance (no sliding).
+        duty/phases override the gait table (slow-motion gallop: longer stance, hands out of phase so one knuckle is always down)."""
         frames = list(range(f0, f1 + 1)); dist = [0.0]
         for a, b in zip(frames, frames[1:]): dist.append(dist[-1] + (path(b) - path(a)).to_2d().length)
-        if gait == "walk": ph = {"foot.L": 0.0, "hand.L": 0.25, "foot.R": 0.5, "hand.R": 0.75}; duty = 0.62
-        else: ph = {"foot.L": 0.0, "foot.R": 0.12, "hand.L": 0.5, "hand.R": 0.62}; duty = 0.38
+        if gait == "walk": ph = {"foot.L": 0.0, "hand.L": 0.25, "foot.R": 0.5, "hand.R": 0.75}; duty_ = 0.62
+        else: ph = {"foot.L": 0.0, "foot.R": 0.12, "hand.L": 0.5, "hand.R": 0.62}; duty_ = 0.38
+        if phases: ph = dict(phases)
+        duty = duty if duty is not None else duty_
         s = self.s; stride = stride * s / 1.0 if gait == "walk" else stride
         for n, p0 in ph.items():
             cyc = [d / stride + p0 for d in dist]; plant = {}

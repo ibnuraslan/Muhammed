@@ -13,14 +13,15 @@ sc = bpy.context.scene; OB = bpy.data.objects
 modifiers_off([o for o in OB if o.type == 'MESH'])
 CONTACTS = [
     ("keeper R hand on bottle", "Young.body", ["finger", "metacarpal"], "R", ["Bottle"], [], (130, 250, 400, 450)),
+    ("keeper hands under juvenile feet", "Young.body", ["finger", "metacarpal"], None, ["Juvenile.mesh"], [], (480, 540, 620)),
     ("juvenile hands on keeper", "Juvenile.mesh", ["hand."], None, ["Young.body"], ["Young.male_casualsuit03"], (480, 540, 620)),
     ("juvenile feet on keeper", "Juvenile.mesh", ["foot."], None, ["Young.body"], ["Young.male_casualsuit03"], (480, 540, 620)),
     ("juvenile body vs keeper (no overlap)", "Juvenile.mesh", ["hips", "spine", "chest", "neck", "head"], None, ["Young.body"], ["Young.male_casualsuit03"], (480, 540, 620)),
-    ("gorilla hands on his back (hug 1)", "Silverback.mesh", ["hand."], None, ["Old.body"], ["Old.male_casualsuit01"], (2030, 2120, 2200, 2394)),
-    ("his hands on gorilla (hug 1)", "Old.body", ["finger", "metacarpal"], None, ["Silverback.mesh"], [], (2030, 2120, 2200, 2394)),
-    ("gorilla hand on his hand (goodbye)", "Silverback.mesh", ["hand.L"], None, ["Old.body"], [], (2885, 2910, 2930)),
-    ("gorilla hands on his back (hug 2)", "Silverback.mesh", ["hand."], None, ["Old.body"], ["Old.male_casualsuit01"], (3040, 3120, 3180)),
-    ("his hands on gorilla (hug 2)", "Old.body", ["finger", "metacarpal"], None, ["Silverback.mesh"], [], (3040, 3120, 3180)),
+    ("gorilla hands on his back (hug 1)", "Silverback.mesh", ["hand."], None, ["Old.body"], ["Old.male_casualsuit01"], (2030, 2150, 2270, 2394)),
+    ("his hands on gorilla (hug 1)", "Old.body", ["finger", "metacarpal"], None, ["Silverback.mesh"], [], (2030, 2150, 2270, 2394)),
+    ("gorilla palm on his shoulder (goodbye)", "Silverback.mesh", ["hand.L"], None, ["Old.body"], ["Old.male_casualsuit01"], (2885, 2910, 2930)),
+    ("gorilla hands on his back (hug 2)", "Silverback.mesh", ["hand."], None, ["Old.body"], ["Old.male_casualsuit01"], (3040, 3090, 3135, 3180)),
+    ("his hands on gorilla (hug 2)", "Old.body", ["finger", "metacarpal"], None, ["Silverback.mesh"], [], (3040, 3090, 3135, 3180)),
 ]
 res = {"contacts": [], "knuckles": {}}
 for name, src, groups, side, skins, cloths, frames in CONTACTS:
@@ -36,7 +37,7 @@ def ground_gap(p):
     h = gt.ray_cast(V((p.x, p.y, p.z + 5.0)), V((0, 0, -1)), 20.0)
     return p.z - h[0].z if h[0] is not None else 9.0
 for rig, mesh, rng in (("SilverbackOpen", "SilverbackOpen.mesh", range(1, 136)), ("Silverback", "Silverback.mesh", range(1300, 1901, 2)),
-                       ("Juvenile", "Juvenile.mesh", range(715, 845)), ("Female", "Female.mesh", range(2470, 2661, 2)), ("Kid", "Kid.mesh", range(2470, 2661, 2))):
+                       ("Juvenile", "Juvenile.mesh", range(715, 845)), ("Female", "Female.mesh", range(2400, 2641, 2)), ("Kid", "Kid.mesh", range(2400, 2641, 2))):
     low = {l: [] for l in ("hand.L", "hand.R", "foot.L", "foot.R")}
     for f in rng:
         sc.frame_set(f)

@@ -24,18 +24,20 @@ def nudge(rig, bone, f, move):
     pb.keyframe_insert("location", frame=f, group=bone)
 
 # (label, rig, IK bone, source mesh, vertex-group prefixes, side filter, target meshes, frames)
-HUG1, HUG2 = (1985, 2030, 2120, 2200, 2300, 2394), (2985, 3040, 3120, 3180)
-MANH1, MANH2 = (1990, 2030, 2120, 2200, 2300, 2394), (2990, 3040, 3120, 3180)
+HUG1, HUG2 = (1985, 2030, 2090, 2150, 2210, 2270, 2330, 2394), (2985, 3040, 3090, 3135, 3180)
+MANH1, MANH2 = (2030, 2090, 2150, 2210, 2270, 2330, 2394), (3040, 3090, 3135, 3180)     # pat frames in between are lifted on purpose
+RIDE = (458, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 580, 590, 600, 610, 620, 630, 640, 644)
 SPECS = []
 for s_ in "LR":
     SPECS += [("keeper hand on bottle", "Young", "IK_hand." + s_, "Young.body", ["finger", "metacarpal"], s_, (["Bottle"], []), (120, 180, 250, 300, 330, 370, 400, 420, 440, 450, 457)) if s_ == "R" else None,
               ("juvenile hand on keeper", "Juvenile", "IK_hand." + s_, "Juvenile.mesh", ["hand." + s_], None, (["Young.body"], ["Young.male_casualsuit03"]), (458, 480, 500, 520, 540, 560, 590, 620, 644)),
+              ("keeper hand under juvenile foot", "Young", "IK_hand." + s_, "Young.body", ["finger", "metacarpal"], s_, (["Juvenile.mesh"], []), RIDE),
               ("juvenile foot on keeper", "Juvenile", "IK_foot." + s_, "Juvenile.mesh", ["foot." + s_], None, (["Young.body"], ["Young.male_casualsuit03"]), (458, 480, 500, 520, 540, 560, 590, 620, 644)),
               ("gorilla hand on his back 1", "Silverback", "IK_hand." + s_, "Silverback.mesh", ["hand." + s_], None, (["Old.body"], ["Old.male_casualsuit01"]), HUG1),
               ("gorilla hand on his back 2", "Silverback", "IK_hand." + s_, "Silverback.mesh", ["hand." + s_], None, (["Old.body"], ["Old.male_casualsuit01"]), HUG2),
               ("his hand on gorilla 1", "Old", "IK_hand." + s_, "Old.body", ["finger", "metacarpal"], s_, (["Silverback.mesh"], []), MANH1),
               ("his hand on gorilla 2", "Old", "IK_hand." + s_, "Old.body", ["finger", "metacarpal"], s_, (["Silverback.mesh"], []), MANH2)]
-SPECS = [x for x in SPECS if x] + [("gorilla hand on his hand", "Silverback", "IK_hand.L", "Silverback.mesh", ["hand.L"], None, (["Old.body"], []), (2885, 2930))]
+SPECS = [x for x in SPECS if x] + [("gorilla palm on his shoulder", "Silverback", "IK_hand.L", "Silverback.mesh", ["hand.L"], None, (["Old.body"], ["Old.male_casualsuit01"]), (2885, 2930))]
 for label, rig, bone, src, groups, side, (skins, cloths), frames in SPECS + SPECS:     # two passes: later solves move shared limbs
     R = OB[rig]; pb = R.pose.bones[bone]
     for f in frames:

@@ -97,8 +97,8 @@ def rock(A, path, f0, f1, stride, amp=1.0, head=0.0, jaw=0.0, step=2):
         c = 2 * math.pi * d / stride
         gpose(A, f, {"hips": [("X", -9 * amp * math.sin(c + 0.8))], "spine": [("X", 7 * amp * math.sin(c))], "chest": [("X", 11 * amp * math.sin(c - 0.5))],
                      "neck": [("X", -6 * amp * math.sin(c - 0.5))], "head": [("X", head - 9 * amp * math.sin(c - 0.6))], "jaw": [("X", jaw)]})
-SO.locomote(po, lambda f: 0.0, 1, 135, stride=1.6, gait="gallop", lift=0.30, step=1, bob=0.10)
-rock(SO, po, 1, 135, 1.6, amp=1.2)
+SO.locomote(po, lambda f: 0.0, 1, 135, stride=1.6, gait="gallop", lift=0.34, step=1, bob=0.13)
+rock(SO, po, 1, 135, 1.6, amp=1.5)
 vis("SilverbackOpen", [(1, 134)])
 # ================================================================== PORCH 120-560: young keeper bottle-feeds the newborn on his lap
 SEAT = V((PX + 1.45, PY, 0.31))
@@ -125,7 +125,7 @@ hv = [eb.matrix_world @ eb.data.vertices[v.index].co for v in bmo.data.vertices 
 hv.sort(key=lambda p: -p.x); ec = sum(hv[:12], V()) / 12          # muzzle front (baby faces +X)
 mouth = ec + V((0.004, 0, -0.012))
 print("BABY mouth", mouth, "eyes", ec)
-bot = OB["Bottle"]
+bot = OB["Bottle"]; bot.scale = bot.scale * 0.8
 axis = V((-0.05, -0.62, -0.42)).normalized()            # from his hand (above, his side) down toward the baby's mouth
 botc = mouth - axis * 0.085
 bot.rotation_mode = 'QUATERNION'; bot.rotation_quaternion = V((0, 0, 1)).rotation_difference(axis); bot.location = botc
@@ -139,7 +139,10 @@ for f in (120, 250, 330, 420, 457):
     HY.key_hand("L", f, pel + V((0.36, 0.13, -0.02)), V((1, 0, -0.3)), V((0, 0, -1)), pole=pel + V((0.1, 0.8, 0.2)))
 apply_pose(OB["Young"], "L", "relaxed", 120)
 face(OB["Young"], 120, jaw=2, smile=1.0, brows=0.3)
-vis("Baby", [(118, 457)]); vis("Bottle", [(1, 457)]); vis("Young", [(118, 868)])
+lc = OB["LogoCrate"]
+for f, on in ((1, True), (466, False)):
+    lc.hide_render = lc.hide_viewport = not on; lc.keyframe_insert("hide_render", frame=f); lc.keyframe_insert("hide_viewport", frame=f)
+vis("Baby", [(118, 457)]); vis("Bottle", [(1, 457)]); vis("Young", [(118, 872)])
 # ================================================================== WALK 480-640 with the juvenile on his back, RELEASE 640-844
 walk_p = vp([(470, V((-1.2, 2.2, 0))), (560, V((1.6, 4.3, 0))), (640, V((4.4, 6.4, 0)))])
 walk_p2 = lambda f: walk_p(f)
@@ -148,7 +151,6 @@ HY.key_root(458, walk_p(470) + V((0, 0, 0.94)), yaw=yawW(470), flex=0.0); HY.key
 for s_ in "LR": HY.key_foot(s_, 458, HY.foot_xy(s_, walk_p(470), yawW(470)), yawW(470))
 arms_down(HY, OB["Young"], 458, yawW(470), walk_p(470) + V((0, 0, 0.93)))
 HY.walk(walk_p2, yawW, 470, 640, stride=0.74, crouch=0.0, bob=0.015)
-for f in range(470, 641, 10): arms_down(HY, OB["Young"], f, yawW(f), walk_p(f) + V((0, 0, 0.93)))
 # stop facing the leaf wall, crouch to the juvenile's level, rise and give a small wave as it goes
 stop = walk_p(640); YS = yawW(640)
 for f, z, sp, hd in ((660, 0.94, 4, (8, 0)), (690, 0.94, 10, (14, 0)), (720, 0.66, 32, (16, 0)), (760, 0.64, 30, (10, 18)), (790, 0.66, 28, (6, 0)), (825, 0.94, 6, (2, 0)), (844, 0.94, 4, (0, 0))):
@@ -189,7 +191,21 @@ for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.10, 0.13, 0.0))), ("hand.R", 
     for f in (458, 644):
         if n.startswith("hand"): JU.limb(n, f, (inv @ w) * J.scale.x, dirw=V((0, -0.35, 1)))      # palms on his shoulder blades, fingers up
         else: JU.limb(n, f, (inv @ w) * J.scale.x, 0.0)
-jg = stop + M.Rotation(R_(yawW(640)), 3, 'Z') @ V((0.0, -0.75, 0))
+# piggyback: both his hands reach back and hold the juvenile's feet at his hips (palms up under its feet, elbows bent back)
+for f in list(range(470, 641, 10)) + [458, 644]:
+    sc.frame_set(f); RzW = M.Rotation(R_(yawW(f)), 3, 'Z')
+    for s_, k, bn, o_ in (("L", 1, "pelvis.L", V((0.12, 0.15, 0.05))), ("R", -1, "pelvis.R", V((-0.12, 0.15, 0.05)))):
+        fw = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + RzW @ o_
+        W = fw + RzW @ V((k * 0.03, -0.02, -0.075))
+        HY.key_hand(s_, f, W, RzW @ V((-k * 0.25, 1.0, 0.1)), V((0, 0, 1)), pole=fw + RzW @ V((k * 0.55, 0.25, 0.25)))
+        apply_pose(OB["Young"], s_, "cup_hold", f)
+# release: it climbs down off his LEFT side (never through his body) and lands beside him
+jg = stop + M.Rotation(R_(yawW(640)), 3, 'Z') @ V((0.62, 0.05, 0))
+RzS = M.Rotation(R_(yawW(640)), 3, 'Z')
+sc.frame_set(644); j644 = J.location.copy()
+for f, off, dz in ((652, V((0.38, 0.22, 0)), -0.05), (662, V((0.58, 0.12, 0)), -0.35)):
+    J.location = j644.lerp(jg, 0.0) + RzS @ off + V((0, 0, dz)); J.keyframe_insert("location", frame=f)
+    J.rotation_quaternion = M.Rotation(R_(yawW(640)), 4, 'Z').to_quaternion(); J.keyframe_insert("rotation_quaternion", frame=f)
 J.location = jg; J.rotation_quaternion = M.Rotation(R_(0), 4, 'Z').to_quaternion(); J.keyframe_insert("location", frame=672); J.keyframe_insert("rotation_quaternion", frame=672)
 for f in (672,):
     gpose(JU, f, NEUT); JU.stand(f, V((0, 0, 0)), 0.0)
@@ -205,13 +221,17 @@ gpose(JU, 690, {**NEUT, "neck": [("Z", 50), ("X", 10)], "head": [("Z", 60), ("X"
 gpose(JU, 755, NEUT); gpose(JU, 770, {**NEUT, "neck": [("Z", 45)], "head": [("Z", 55)]}); gpose(JU, 790, {**NEUT, "neck": [("Z", 45)], "head": [("Z", 55)]}); gpose(JU, 805, NEUT)
 vis("Juvenile", [(458, 844)])
 # ================================================================== B3 844-1219: five years later, the older keeper walks in and calls
-pw = vp([(940, V((-0.9, -3.6, 0))), (1100, V((0.0, 0.0, 0)))])
-HO.walk(pw, lambda f: 180.0, 940, 1100, stride=0.74, crouch=0.0, bob=0.015)
-for f in range(940, 1101, 10): arms_down(HO, OB["Old"], f, 180.0, pw(f) + V((0, 0, 0.93)))
-for f in (860, 939): hold(HO, f, pw(940) + V((0, 0, 0.94)), 180.0)
-arms_down(HO, OB["Old"], 860, 180.0, pw(940) + V((0, 0, 0.93)))
+OW0, OW1 = V((1.9, 3.5, 0)), V((0.0, 0.0, 0))
+pw = vp([(905, OW0), (1080, OW1)])
+YW = math.degrees(math.atan2(-(OW1 - OW0).x, (OW1 - OW0).y)) + 180.0
+HO.walk(pw, lambda f: YW, 905, 1080, stride=0.74, crouch=0.0, bob=0.015)
+for f in range(905, 1081, 10): arms_down(HO, OB["Old"], f, YW, pw(f) + V((0, 0, 0.93)))
+for f in (860, 904): hold(HO, f, pw(905) + V((0, 0, 0.94)), YW)
+arms_down(HO, OB["Old"], 860, YW, pw(905) + V((0, 0, 0.93)))
+# he stops and turns round to face the leaf wall where it went (yaw 180), then calls
+hold(HO, 1092, V((0, 0, 0.94)), YW - 75.0, head=(0, 10)); arms_down(HO, OB["Old"], 1092, YW - 75.0, V((0, 0, 0.93)))
 ORIG = V((0, 0, 0.94))
-for f, hd in ((1110, (-4.0, 0.0)), (1150, (-14.0, -6.0)), (1185, (-12.0, 8.0)), (1219, (-14.0, 0.0))):
+for f, hd in ((1108, (-4.0, 0.0)), (1150, (-14.0, -6.0)), (1185, (-12.0, 8.0)), (1219, (-14.0, 0.0))):
     hold(HO, f, ORIG, 180.0, spine=6.0, head=hd)
 # calling: right hand raised beside the mouth (5 cm off the face), left arm relaxed
 sc.frame_set(1150)
@@ -219,9 +239,8 @@ headp = OB["Old"].matrix_world @ OB["Old"].pose.bones["head"].head
 # calling: no hand at the face (simplify rule) - he leans forward, chin up, mouth wide, arms relaxed
 for f in (1140, 1219): arms_down(HO, OB["Old"], f, 180.0, ORIG + V((0, 0, -0.01)))
 face(OB["Old"], 1100, jaw=0)
-for f, j in ((1130, 2), (1142, 10), (1160, 3), (1172, 11), (1192, 3), (1204, 10), (1219, 4)): face(OB["Old"], f, jaw=j, brows=0.8)
-hold(HO, 900, pw(940) + V((0, 0, 0.94)), 180.0, head=(0, 22)); hold(HO, 925, pw(940) + V((0, 0, 0.94)), 180.0, head=(0, -15))
-vis("Old", [(846, 3180)])
+for f, j in ((1130, 3), (1142, 20), (1160, 5), (1172, 21), (1192, 5), (1204, 19), (1219, 6)): face(OB["Old"], f, jaw=j, brows=0.8)
+vis("Old", [(880, 3180)])
 # ================================================================== B4/B5 1219-1969: the burst and the slow-motion charge
 def tw(f):   # story time of the charge (slow motion 1380-1900)
     if f < 1380: return f
@@ -231,20 +250,22 @@ c0 = 1300
 pc = lambda f: V((0.0, 11.8 - min(10.3, max(0.0, (tw(f) - c0)) * 4.6 / 60.0), 0))
 gpose(SB, 1219, {**NEUT, "head": [("X", -12)], "jaw": [("X", 5)]})
 SB.stand(1219, pc(1219), 0.0)
-SB.locomote(pc, lambda f: 0.0, c0, 1900, stride=1.6, gait="gallop", lift=0.30, step=1, bob=0.10)
+SB.locomote(pc, lambda f: 0.0, c0, 1900, stride=1.6, gait="gallop", lift=0.20, step=1, bob=0.08, duty=0.56,
+            phases={"foot.L": 0.0, "foot.R": 0.14, "hand.L": 0.5, "hand.R": 0.78})
 gpose(SB, 1700, {**NEUT, "head": [("X", -12)], "jaw": [("X", 5)]})
 rock(SB, pc, c0, 1900, 1.6, amp=1.0, head=-12, jaw=5)
 vis("Silverback", [(1219, 3180)])
 # man: hears it (1290), turns, then fear (slow motion): hands rise, half step back
 face(OB["Old"], 1260, jaw=2, brows=0.2)
-for f, sp, hd in ((1290, -2, (-6, 25)), (1330, -2, (-4, 0)), (1460, 6, (0, 0)), (1700, 10, (6, 0)), (1900, 12, (8, 0))):
-    hold(HO, f, ORIG + V((0, -0.08 if f >= 1700 else 0, 0)), 180.0, spine=sp, head=hd)
+for f, sp, hd, dy in ((1290, -2, (-6, 25), 0), (1330, -2, (-4, 0), 0), (1460, 6, (0, 0), 0), (1580, 8, (3, -6), -0.03), (1700, 10, (6, 4), -0.07),
+                      (1780, 12, (4, -5), -0.10), (1850, 11, (8, 5), -0.12), (1900, 12, (8, 0), -0.13)):
+    hold(HO, f, ORIG + V((0, dy, 0)), 180.0, spine=sp, head=hd)
 arms_down(HO, OB["Old"], 1290, 180.0, ORIG)
 sc.frame_set(1460)
-for f, h in ((1460, 0.0), (1700, 1.0), (1900, 1.0)):
+for f, h in ((1460, 0.0), (1700, 1.0), (1780, 0.8), (1850, 1.1), (1900, 1.0)):
     Rz = M.Rotation(R_(180), 3, 'Z')
     for s, k in (("L", 1), ("R", -1)):
-        W = ORIG + Rz @ V((k * 0.26, -0.22 - 0.06 * h, 0.3 + 0.08 * h))
+        W = ORIG + V((0, -0.13 if f >= 1850 else (-0.1 if f >= 1780 else 0), 0)) + Rz @ V((k * 0.26, -0.22 - 0.06 * h, 0.3 + 0.08 * h))
         HO.key_hand(s, f, W, Rz @ V((0, -0.2, 1)), Rz @ V((0, -1, 0)), pole=ORIG + Rz @ V((k * 0.6, 0.4, 0.1)))
         apply_pose(OB["Old"], s, "shield", f)
 face(OB["Old"], 1470, jaw=6, lids=-6, brows=1.0); face(OB["Old"], 1900, jaw=8, lids=-8, brows=1.0)
@@ -260,15 +281,16 @@ def hug(A, f, base, man, face_dir=0.0, sway=0.0, lean=0.0, back=None):
         bp = (back or {}).get(s_, man + V((k * 0.13, -0.19, 1.12)))
         A.limb("hand." + s_, f, bp, dirw=V((-k * 0.75, -0.6, -0.15)))
     for n, d in (("foot.L", V((0.24, 0.16, 0.09))), ("foot.R", V((-0.24, 0.16, 0.09)))): A.limb(n, f, base + d, 0.0)
-def man_back_points(f, man):
-    """gorilla palms on his flanks, just behind the side seam at lower-rib height (never on the backside)"""
+def man_back_points(f, man, facing=1.0):
+    """gorilla palms on his UPPER back (shoulder-blade height, under his arms), one a little higher than the other so the
+    hands never meet; never at the waist or backside. facing=+1: he faces +Y (back is -Y), -1: he faces -Y."""
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); sm = OB["Old.male_casualsuit01"].evaluated_get(dg)
-    vs = [sm.matrix_world @ v.co for v in sm.data.vertices if 1.05 < (sm.matrix_world @ v.co).z < 1.15 and abs((sm.matrix_world @ v.co).y - (man.y - 0.02)) < 0.05]
     out_ = {}
-    for s_, k in (("L", 1), ("R", -1)):
-        xs = [p.x for p in vs if (p.x - man.x) * k > 0 and abs(p.x - man.x) < 0.3]
-        xe = max(xs) if k > 0 else min(xs)
-        out_[s_] = V((xe * 0.75 + man.x * 0.25 + k * 0.02, man.y - 0.11, 1.10))      # mid-back, below his arms
+    for s_, k, z in (("L", 1, 1.36), ("R", -1, 1.24)):
+        x = man.x + k * 0.12
+        ys = [(sm.matrix_world @ v.co).y for v in sm.data.vertices if abs((sm.matrix_world @ v.co).z - z) < 0.03 and abs((sm.matrix_world @ v.co).x - x) < 0.03]
+        yb = (min(ys) if facing > 0 else max(ys)) if ys else man.y - facing * 0.12
+        out_[s_] = V((x, yb - facing * 0.01, z))
     return out_
 def shoulder_tops(f, base):
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); g = OB["Silverback.mesh"]; ev_ = g.evaluated_get(dg)
@@ -283,24 +305,34 @@ for n, d in (("foot.L", V((0.24, 0.16, 0.09))), ("foot.R", V((-0.24, 0.16, 0.09)
     SB.limb(n, 1940, pc(1900) + d, 0.0)
 SB.body(1940, pc(1900), 0.0)
 MAN = V((0, -0.06, 0))
-def man_hold_shoulders(f, man, gbase):
+def man_hold_shoulders(f, man, gbase, pat={}):
     """his arms go around the gorilla's shoulders: palms resting on top/back of its shoulders (reachable), fingers down its
     back, elbows out; never across its chest or face. The side where its head rests: hand further back on the upper back."""
     tops = shoulder_tops(f, gbase); R = OB["Silverback"]; mw = R.matrix_world
     C = mw @ R.pose.bones["chest"].head; Hd = mw @ R.pose.bones["head"].head
     a = V((C.x - man.x, C.y - man.y, 0)).normalized(); left = V((-a.y, a.x, 0))
+    gm_ = OB["Silverback.mesh"].evaluated_get(bpy.context.evaluated_depsgraph_get())
+    from mathutils.bvhtree import BVHTree as _B
+    gt_ = _B.FromPolygons([gm_.matrix_world @ v.co for v in gm_.data.vertices], [tuple(p_.vertices) for p_ in gm_.data.polygons])
+    nk = mw @ R.pose.bones["neck"].head
     for s_ in "LR":
         side = left if s_ == "L" else -left
         top = tops["R" if s_ == "L" else "L"]                 # same world side of the gorilla
-        back = 0.12 if (Hd - C).dot(side) > 0.04 else 0.05
-        W = top + a * back + V((0, 0, 0.02 - (0.05 if back > 0.1 else 0.0)))
-        HO.key_hand(s_, f, W, (a * 0.7 + V((0, 0, -0.7))).normalized(), (-a * 0.4 + V((0, 0, -1))).normalized(),
-                    pole=man + side * 0.8 + a * 0.2 + V((0, 0, 1.2)))
-        apply_pose(OB["Old"], s_, "relaxed", f)
+        S = OB["Old"].matrix_world @ OB["Old"].pose.bones["upperarm01." + s_].head
+        W = top + a * (0.06 + pat.get(s_, 0.0) * 0.5)
+        for _ in range(12):                                   # slide toward its neck until his elbow is bent (wrist <= 0.42 m away)
+            if (W - S).length <= 0.42: break
+            W = W.lerp(V((nk.x, nk.y, W.z)) + a * 0.04, 0.12)
+        h = gt_.ray_cast(W + V((0, 0, 0.35)), V((0, 0, -1)), 1.0)
+        if h[0] is not None: W = h[0] + V((0, 0, 0.035 + pat.get(s_, 0.0)))
+        HO.key_hand(s_, f, W, (a * 0.8 + V((0, 0, -0.6))).normalized(), V((0, 0, -1)),
+                    pole=man + side * 0.75 - a * 0.15 + V((0, 0, 1.0)))
+        apply_pose(OB["Old"], s_, "cup_hold", f)
 def fit_hug(f, base, man, fd, sw, gap=0.025):
     """key the hug, then slide the gorilla so its torso front sits `gap` from the man's clothes (no interpenetration)"""
     gm_ = OB["Silverback.mesh"]; tor = {vg.index for vg in gm_.vertex_groups if not vg.name.split(".")[0] in ("uparm", "forearm", "hand", "clav") and not vg.name.startswith("fur")}
     bk = man_back_points(f, man)
+    bk = {k_: v_ + V((0, 0, 0.03 * math.sin(f * 0.07 + (0 if k_ == "L" else 2.0)))) for k_, v_ in bk.items()}    # slow rub on his back
     for it in range(3):
         hug(SB, f, base, man, face_dir=fd, sway=sw, back=bk); sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
         eg = gm_.evaluated_get(dg); ev_ = [eg.matrix_world @ v.co for v in eg.data.vertices if any(g.group in tor and g.weight > 0.5 for g in gm_.data.vertices[v.index].groups)]
@@ -318,12 +350,16 @@ def fit_hug(f, base, man, fd, sw, gap=0.025):
         print("FIT", f, it, round(gfront, 3), round(mfront, 3), "-> base", tuple(round(x, 3) for x in base))
     hug(SB, f, base, man, face_dir=fd, sway=sw, back=bk)
     return base
-for f in (1990, 2030, 2200, 2394):
-    hold(HO, f, MAN + V((0, 0, 0.94)), 180.0, spine=-3, head=(-4, -18))
-for f, fd, sw in ((1985, 0.0, 0), (2030, -0.45, 0), (2200, -0.45, 2), (2394, -0.45, -2)):
+HUG1K = ((1985, 0.0, 0, (-4, -18)), (2030, -0.45, 0, (-4, -18)), (2090, -0.35, 3, (-2, -24)), (2150, -0.5, -2, (-6, -14)),
+         (2210, -0.4, 3, (-3, -22)), (2270, -0.5, -3, (-5, -12)), (2330, -0.35, 2, (-2, -20)), (2394, -0.45, -2, (-4, -16)))
+for f, fd, sw, hd in HUG1K:
+    hold(HO, f, MAN + V((0, 0, 0.94)), 180.0, spine=-3, head=hd)
+for f, fd, sw, hd in HUG1K:
     HUGP = fit_hug(f, HUGP, MAN, fd, sw)
-for f in (1990, 2030, 2200, 2394):
+for f, fd, sw, hd in HUG1K:
     man_hold_shoulders(f, MAN, HUGP)
+for f, s_ in ((2060, "R"), (2120, "L"), (2180, "R"), (2240, "L"), (2300, "R"), (2362, "L")):      # pats: one hand lifts 4 cm between contacts
+    man_hold_shoulders(f, MAN, HUGP, pat={s_: 0.04})
 face(OB["Old"], 2030, jaw=2, lids=14, smile=1.0, brows=0.2); face(OB["Old"], 2394, jaw=2, lids=12, smile=1.0)
 # ================================================================== B7 2394-2744: he brings the others
 SB.stand(2440, HUGP + V((0, 0.35, 0)), 0.0)
@@ -331,9 +367,10 @@ gpose(SB, 2440, NEUT); gpose(SB, 2480, {**NEUT, "neck": [("Z", 25)], "head": [("
 SB.stand(2744, HUGP + V((0, 0.35, 0)), 0.0)
 for A, nm, a, b in ((FE, "Female", V((-2.6, 9.0, 0)), V((-1.05, 1.05, 0))), (KI, "Kid", V((2.5, 9.4, 0)), V((1.05, 0.85, 0)))):
     gpose(A, 2394, NEUT)
-    pth = vp([(2470, a), (2660, b)])
+    a = b + (a - b) * 0.62
+    pth = vp([(2400, a), (2640, b)])
     yw = math.degrees(math.atan2(-(b - a).x, (b - a).y)) + 180.0
-    A.stand(2394, a, yw); A.locomote(pth, lambda f, yw=yw: yw, 2470, 2660, stride=0.9, step=2)
+    A.stand(2394, a, yw); A.locomote(pth, lambda f, yw=yw: yw, 2400, 2640, stride=0.9, step=2)
     A.stand(3180, b, yw)
     vis(nm, [(2394, 3180)])
 for f in (2420, 2560, 2700): hold(HO, f, ORIG, 180.0, spine=6, head=(4, 10 if f > 2500 else 0))
@@ -344,34 +381,37 @@ hold(HO, 2750, MAN + V((0, 0, 0.94)), 180.0)
 arms_down(HO, OB["Old"], 2750, 180.0, MAN + V((0, 0, 0.93)))
 hold(HO, 2795, MAN + V((0, -0.05, 0.94)), 20.0)
 arms_down(HO, OB["Old"], 2795, 20.0, MAN + V((0, -0.05, 0.93)))
-pa = vp([(2800, MAN + V((0, -0.05, 0))), (2870, V((0.0, -1.0, 0)))])
-HO.walk(pa, lambda f: 0.0, 2800, 2870, stride=0.62, crouch=0.0, bob=0.012)
+pa = vp([(2800, MAN + V((0, -0.05, 0))), (2870, V((0.0, -1.5, 0)))])
+HO.walk(pa, lambda f: 0.0, 2800, 2870, stride=0.72, crouch=0.0, bob=0.014)
 for f in range(2800, 2871, 10): arms_down(HO, OB["Old"], f, 0.0, pa(f) + V((0, 0, 0.93)))
 STOP = pa(2870)
 SB.stand(2800, HUGP + V((0, 0.1, 0)), 0.0); gpose(SB, 2800, NEUT)
-pg = vp([(2805, HUGP + V((0, 0.1, 0))), (2870, V((0.30, -0.06, 0)))])     # ~0.6 m behind his held-back hand (arm clear of its face)
+GB = STOP + V((0.12, 0.62, 0))                 # gorilla ground point just behind his left shoulder
+pg = vp([(2805, HUGP + V((0, 0.1, 0))), (2870, GB)])
 SB.locomote(pg, lambda f: 0.0, 2805, 2870, stride=0.9, step=2)
-# the gorilla's left hand closes over his left hand (held back behind him at hip height)
-GRIP = STOP + V((0.30, 0.30, 0.88))      # within his reach (~0.65 m from the shoulder): arm back and down, clear of his hip
-for f in (2885, 2930):
-    HO.key_hand("L", f, GRIP + V((0, 0.0, -0.02)), V((0, 0.5, -1)), V((1, 0, 0)), pole=STOP + V((0.7, 0.2, 1.0)))
-    apply_pose(OB["Old"], "L", "relaxed", f)
-    sc.frame_set(f); pw_ = OB["Old"].pose.bones["wrist.L"]; ho = OB["Old"].matrix_world
-    mh = (ho @ pw_.head) * 0.4 + (ho @ pw_.tail) * 0.6          # middle of his hand
-    SB.limb("hand.L", f, mh + V((0.0, 0.05, 0.085)), 0.0, dirw=V((0.05, -0.45, -1.0)))     # starts above his hand; 04c closes the gap
-for f in (2885, 2930):      # he stands still while it holds his hand (looking back over his shoulder), then turns back
+HALF = {"hips": [("X", -20)], "spine": [("X", 2)], "chest": [("X", 6)], "neck": [("X", 10)], "head": [("X", 14)], "jaw": []}
+for f in (2885, 2930):      # it half-rears and lays its left palm on top of his left shoulder; he stops and looks back
     hold(HO, f, STOP + V((0, 0, 0.94)), 0.0, spine=2, head=(0, -30 if f == 2885 else -55))
-hold(HO, 2952, STOP + V((0, 0, 0.94)), 30.0, spine=2, head=(0, -60))
-gpose(SB, 2885, {**NEUT, "head": [("X", 14)]})
+    arms_down(HO, OB["Old"], f, 0.0, STOP + V((0, 0, 0.93)))
+    SB.body(f, GB + V((0, 0, 0.12)), 0.0); gpose(SB, f, HALF)
+    for n in ("foot.L", "foot.R"): SB.limb(n, f, SB.home(n, GB, 0.0), 0.0)
+    SB.limb("hand.R", f, SB.home("hand.R", GB, 0.0), 0.0)
+    sc.frame_set(f); sh = OB["Old"].matrix_world @ OB["Old"].pose.bones["shoulder01.L"].tail
+    SB.limb("hand.L", f, sh + V((0.02, 0.04, 0.10)), 0.0, dirw=V((0.0, -0.55, -1.0)))     # starts just above; 04c closes the gap
+hold(HO, 2952, STOP + V((0, 0, 0.94)), 30.0, spine=2, head=(0, -60)); arms_down(HO, OB["Old"], 2952, 30.0, STOP + V((0, 0, 0.93)))
+SB.limb("hand.L", 2950, GB + V((0.42, -0.25, 0.75)), 0.0)        # lifts the hand off before he turns
 # he turns back and they embrace again
 H2 = STOP + V((0.0, 0.50, 0))
 hold(HO, 2975, STOP + V((0, 0.02, 0.92)), 180.0, spine=-3, head=(-4, 18))
-for f in (2990, 3040, 3180):
-    hold(HO, f, STOP + V((0, 0.02, 0.94)), 180.0, spine=-3, head=(-4, 18))
-for f, fd, sw in ((2985, 0.0, 0), (3040, 0.45, 0), (3180, 0.45, 2)):
+HUG2K = ((2985, 0.0, 0, (-4, 18)), (3040, 0.45, 0, (-4, 18)), (3090, 0.35, 3, (-2, 24)), (3135, 0.5, -2, (-6, 14)), (3180, 0.4, 2, (-3, 20)))
+for f, fd, sw, hd in HUG2K:
+    hold(HO, f, STOP + V((0, 0.02, 0.94)), 180.0, spine=-3, head=hd)
+for f, fd, sw, hd in HUG2K:
     H2 = fit_hug(f, H2, STOP + V((0, 0.02, 0)), fd, sw)
-for f in (2990, 3040, 3180):
+for f, fd, sw, hd in HUG2K:
     man_hold_shoulders(f, STOP + V((0, 0.02, 0)), H2)
+for f, s_ in ((3065, "R"), (3112, "L"), (3158, "R")):
+    man_hold_shoulders(f, STOP + V((0, 0.02, 0)), H2, pat={s_: 0.04})
 face(OB["Old"], 2900, brows=0.6, jaw=4); face(OB["Old"], 3040, lids=12, smile=0.8, brows=0.4)
 import random as _r
 rr = _r.Random(3)
