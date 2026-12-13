@@ -110,68 +110,73 @@ bpy.context.view_layer.update()
 log("hair curves", N, "strands on the head (parented to the head bone), melanin keyed with age")
 
 # ---------------------------------------------------------------- 2. face age cues (skin)
-skin = None
-for mm in BODY.data.materials:
-    if mm and mm.node_tree and any(n_.type == 'BSDF_PRINCIPLED' for n_ in mm.node_tree.nodes): skin = mm; break
-if skin:
-    nt = skin.node_tree; bs = [n_ for n_ in nt.nodes if n_.type == 'BSDF_PRINCIPLED'][0]
-    tc = nt.nodes.new('ShaderNodeTexCoord'); wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'
-    wv.inputs['Scale'].default_value = 90; wv.inputs['Distortion'].default_value = 9; wv.inputs['Detail'].default_value = 3
-    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 300
-    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
-    nt.links.new(tc.outputs['Object'], wv.inputs['Vector']); nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
-    nt.links.new(wv.outputs['Fac'], mul.inputs[0]); nt.links.new(nz.outputs['Fac'], mul.inputs[1])
-    bm = nt.nodes.new('ShaderNodeBump'); bm.name = "AGE_WRINKLE"; bm.inputs['Distance'].default_value = 0.0015
-    nt.links.new(mul.outputs[0], bm.inputs['Height'])
-    if bs.inputs['Normal'].is_linked:
-        prev = bs.inputs['Normal'].links[0].from_socket; nt.links.new(prev, bm.inputs['Normal'])
-    nt.links.new(bm.outputs['Normal'], bs.inputs['Normal'])
-    src = bs.inputs['Base Color'].links[0].from_socket if bs.inputs['Base Color'].is_linked else None
-    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'; mx.name = "AGE_SKIN"
-    mx.inputs['B'].default_value = (0.62, 0.50, 0.44, 1)
-    if src: nt.links.new(src, mx.inputs['A'])
-    else: mx.inputs['A'].default_value = bs.inputs['Base Color'].default_value
-    nt.links.new(mx.outputs['Result'], bs.inputs['Base Color'])
-    for f, a in age_keys:
-        bm.inputs['Strength'].default_value = 0.42 * a; bm.inputs['Strength'].keyframe_insert("default_value", frame=f)
-        mx.inputs['Factor'].default_value = 0.20 * a; mx.inputs['Factor'].keyframe_insert("default_value", frame=f)
-    log("skin age cues on", skin.name, "(wrinkle bump + paler tone, keyed with age)")
+# The body material is one MPFB group node: two new group inputs (AgeWrinkle, AgeSkin) drive a fine wrinkle bump
+# chained after the pore bump and a mix of the skin colour toward an older, paler tone; keyed on the group node.
+skin_mat = BODY.data.materials[0]; gnode = [n_ for n_ in skin_mat.node_tree.nodes if n_.type == 'GROUP'][0]; g = gnode.node_tree
+for nm_ in ("AgeWrinkle", "AgeSkin"):
+    if nm_ not in [i.name for i in g.interface.items_tree]: g.interface.new_socket(nm_, in_out='INPUT', socket_type='NodeSocketFloat')
+gi_ = [n_ for n_ in g.nodes if n_.type == 'GROUP_INPUT'][0]; bs = [n_ for n_ in g.nodes if n_.type == 'BSDF_PRINCIPLED'][0]
+tc = [n_ for n_ in g.nodes if n_.type == 'TEX_COORD'][0]
+wv = g.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'
+wv.inputs['Scale'].default_value = 60; wv.inputs['Distortion'].default_value = 6; wv.inputs['Detail'].default_value = 3
+nz = g.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 160
+mul = g.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
+g.links.new(tc.outputs['Object'], wv.inputs['Vector']); g.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+g.links.new(wv.outputs['Fac'], mul.inputs[0]); g.links.new(nz.outputs['Fac'], mul.inputs[1])
+bm = g.nodes.new('ShaderNodeBump'); bm.name = "AGE_WRINKLE"; bm.inputs['Distance'].default_value = 0.002
+g.links.new(mul.outputs[0], bm.inputs['Height']); g.links.new(gi_.outputs['AgeWrinkle'], bm.inputs['Strength'])
+prev = bs.inputs['Normal'].links[0].from_socket; g.links.new(prev, bm.inputs['Normal']); g.links.new(bm.outputs['Normal'], bs.inputs['Normal'])
+src = bs.inputs['Base Color'].links[0].from_socket
+mx = g.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.name = "AGE_SKIN"; mx.inputs['B'].default_value = (0.62, 0.50, 0.44, 1)
+g.links.new(src, mx.inputs['A']); g.links.new(gi_.outputs['AgeSkin'], mx.inputs['Factor']); g.links.new(mx.outputs['Result'], bs.inputs['Base Color'])
+for f, a in age_keys:
+    gnode.inputs['AgeWrinkle'].default_value = 0.6 * a; gnode.inputs['AgeWrinkle'].keyframe_insert("default_value", frame=f)
+    gnode.inputs['AgeSkin'].default_value = 0.22 * a; gnode.inputs['AgeSkin'].keyframe_insert("default_value", frame=f)
+log("skin age cues in group", g.name, "(wrinkle bump + paler tone, keyed with age)")
 
 # ---------------------------------------------------------------- 3. arm acting
+# Every frame is decided and keyed (IK_hand + Pole_elbow location). Hanging-arm frames get a body-aware natural pose
+# (outside the real thigh surface, walk swing); it is blended in and out over 6 frames inside each run, never across a camera cut;
+# then any hand jump faster than 6 cm/frame inside a shot is smoothed out; raised-hand runs get a real wave.
 def bvh_of(o):
     d = bpy.context.evaluated_depsgraph_get(); ee = o.evaluated_get(d); mm_ = ee.to_mesh()
     t = BVHTree.FromPolygons([ee.matrix_world @ v.co for v in mm_.vertices], [tuple(p.vertices) for p in mm_.polygons]); ee.to_mesh_clear(); return t
 PROPS = [O[n] for n in ("Table", "Basin", "Cooler") if n in O]
-RELOC = (196, 534, 771)
+def cam_cuts():
+    out = set()
+    for fc in fcurves(sc.camera):
+        for k in fc.keyframe_points:
+            if k.interpolation == 'CONSTANT': out.add(int(round(k.co.x)) + 1)
+    return out
+CUTS = sorted(cam_cuts() | {196, 534, 771, 1068})     # 1068: made a hard camera cut in section 5
+log("segment boundaries", CUTS)
+def seg(f):
+    n = 0
+    for c in CUTS:
+        if f >= c: n += 1
+    return n
 def body_frame():
     f_ = (wb(MAN, "eye.L") + wb(MAN, "eye.R")) / 2 - wb(MAN, "head"); f_.z = 0; f_.normalize()
     lat = Vector((-f_.y, f_.x, 0))       # +lat = man's left
     return f_, lat
-def set_bone(f, name, Wpos):
-    pb = MAN.pose.bones[name]; fs(f)
-    M = pb.matrix.copy(); M.translation = MAN.matrix_world.inverted() @ Wpos; pb.matrix = M
-    pb.keyframe_insert("location", frame=f)
 prop_bvh = {o.name: bvh_of(o) for o in PROPS}
-n_set = 0; n_wave = 0; prevroot = None
-wave_frames = {"L": [], "R": []}
-for f in range(1, END + 1, 2):
-    if any(R - 10 <= f <= R + 9 for R in RELOC): continue
-    fs(f); root = wb(MAN, "root"); vel = 0.0 if prevroot is None else (root - prevroot).length * 30.0; prevroot = root.copy()
-    fw, lat = body_frame(); head = wb(MAN, "head")
+FR = list(range(1, END + 1))
+ORIG = {s: {} for s in "LR"}; OPOLE = {s: {} for s in "LR"}; NAT = {s: {} for s in "LR"}; NPOLE = {s: {} for s in "LR"}
+KEEP = {s: set() for s in "LR"}; NATF = {s: set() for s in "LR"}; RAISED = {s: set() for s in "LR"}; FWL = {}; ROOT = {}
+prevroot = None
+for f in FR:
+    fs(f); root = wb(MAN, "root")
+    vel = 0.0 if (prevroot is None or seg(f) != seg(f - 1)) else (root - prevroot).length * 60.0
+    prevroot = root.copy(); ROOT[f] = root.copy()
+    fw, lat = body_frame(); head = wb(MAN, "head"); FWL[f] = (fw, lat)
     peng_t = bvh_of(O["Peng.body"]) if (wb(PENG, "root") - root).length < 1.6 else None
+    feet = (wb(MAN, "IK_foot.L") + wb(MAN, "IK_foot.R")) / 2
     for s in "LR":
         sg = 1 if s == "L" else -1
         S = wb(MAN, "upperarm01." + s); T = wb(MAN, "IK_hand." + s); Wr = wb(MAN, "wrist." + s)
-        if T.z > head.z - 0.02: wave_frames[s].append(f); continue
-        if T.z > S.z - 0.30: continue                                   # gesturing / reaching / holding: keep
-        if peng_t:
-            h = peng_t.find_nearest(Wr, 0.25)
-            if h[0] is not None: continue                               # on or near the penguin
-        if any(t.find_nearest(Wr, 0.10)[0] is not None for t in prop_bvh.values()): continue
-        if (Wr - wb(MAN, "lowerleg01." + s)).length < 0.16: continue     # hands on the knees
-        feet = (wb(MAN, "IK_foot.L") + wb(MAN, "IK_foot.R")) / 2
-        if root.z - feet.z < 0.80: continue                              # crouching / kneeling: keep his own pose
-        # thigh surface at hand height: ray from outside toward the leg
+        ORIG[s][f] = T.copy(); OPOLE[s][f] = wb(MAN, "Pole_elbow." + s)
+        NAT[s][f] = T.copy(); NPOLE[s][f] = OPOLE[s][f].copy()
+        if T.z > head.z - 0.02: RAISED[s].add(f)
         hz = S.z - 0.47
         o_ = Vector((S.x, S.y, hz)) + lat * sg * 0.40
         legc = wb(MAN, "upperleg01." + s).lerp(wb(MAN, "lowerleg01." + s), 0.35); legc.z = hz
@@ -183,67 +188,166 @@ for f in range(1, END + 1, 2):
             if ok:
                 wl = ob.matrix_world @ loc
                 if best is None or (wl - o_).length < (best - o_).length: best = wl
-        if best is None: continue
-        W = best + lat * sg * 0.07 + fw * 0.04
-        W.z = hz
-        # walk swing: the arm goes forward when the opposite foot is forward
-        if vel > 0.25:
-            other = "R" if s == "L" else "L"
-            df = (wb(MAN, "IK_foot." + other) - wb(MAN, "IK_foot." + s)).dot(fw)
-            W += fw * max(-0.06, min(0.12, 0.40 * df))   # less back-swing (the hip and seat are in the way)
-        if (W - S).length > 0.495: W = S + (W - S).normalized() * 0.495
-        set_bone(f, "IK_hand." + s, W)
-        set_bone(f, "Pole_elbow." + s, S - UP * 0.30 - fw * 0.40 + lat * sg * 0.12)
-        n_set += 1
-# a real wave: side-to-side on the raised hand (about 2.5 waves per second)
-def runs(frs, gap=4):
+        if best is not None:
+            W = best + lat * sg * 0.07 + fw * 0.04; W.z = hz
+            if vel > 0.25:
+                other = "R" if s == "L" else "L"
+                df = (wb(MAN, "IK_foot." + other) - wb(MAN, "IK_foot." + s)).dot(fw)
+                W += fw * max(-0.06, min(0.12, 0.40 * df))
+            if (W - S).length > 0.495: W = S + (W - S).normalized() * 0.495
+            NAT[s][f] = W; NPOLE[s][f] = S - UP * 0.30 - fw * 0.40 + lat * sg * 0.12
+        # touching or about to touch the penguin or a prop: never moved by the smoothing below
+        if (peng_t and peng_t.find_nearest(Wr, 0.08)[0] is not None) or any(t.find_nearest(Wr, 0.08)[0] is not None for t in prop_bvh.values()):
+            KEEP[s].add(f)
+        # where the natural pose may replace his own
+        if best is None or f in RAISED[s] or T.z > S.z - 0.30: continue
+        if peng_t and peng_t.find_nearest(Wr, 0.25)[0] is not None: continue
+        if any(t.find_nearest(Wr, 0.10)[0] is not None for t in prop_bvh.values()): continue
+        if (Wr - wb(MAN, "lowerleg01." + s)).length < 0.16: continue
+        if root.z - feet.z < 0.80: continue
+        NATF[s].add(f)
+def runs(frs, gap=2, minlen=10):
     out = []
-    for f in frs:
+    for f in sorted(frs):
+        if out and f - out[-1][1] <= gap and seg(f) == seg(out[-1][1]): out[-1][1] = f
+        else: out.append([f, f])
+    return [r for r in out if r[1] - r[0] >= minlen]
+P = {s: {} for s in "LR"}; PP = {s: {} for s in "LR"}
+nat_runs = {}
+for s in "LR":
+    rr = runs(NATF[s]); nat_runs[s] = rr
+    for f in FR:
+        w = 0.0
+        for a, b in rr:
+            if a <= f <= b: w = max(w, ramp_w(f, a + 6, b - 6, 6))   # blend inside the run only (contacts stay)
+        P[s][f] = ORIG[s][f].lerp(NAT[s][f], w); PP[s][f] = OPOLE[s][f].lerp(NPOLE[s][f], w)
+log("natural-arm runs", {s: len(r) for s, r in nat_runs.items()}, "frames", {s: sum(b - a + 1 for a, b in r) for s, r in nat_runs.items()})
+# a real wave on raised-hand runs (about 2 waves per second at 60 fps)
+wave_runs = {s: runs(RAISED[s], gap=4, minlen=12) for s in "LR"}
+for s, rr in wave_runs.items():
+    for a, b in rr:
+        for f in range(a, b + 1):
+            fw, lat = FWL[f]; w = ramp_w(f, a + 4, b - 4, 4)
+            P[s][f] = P[s][f] + lat * (0.08 * math.sin(2 * math.pi * (f - a) / 28.0)) * w
+log("wave runs", wave_runs)
+# the goodbye wave as the penguin walks back into the sea (face shot 1278-1365): raise, wave side to side, lower
+GW0, GW1, RISE, gs, gsg = 1292, 1356, 20, "R", -1
+fs(GW0); S0 = wb(MAN, "upperarm01." + gs); fs(GW1); S1 = wb(MAN, "upperarm01." + gs)
+h0, h1 = P[gs][GW0] - S0, P[gs][GW1] - S1; q0, q1 = PP[gs][GW0] - S0, PP[gs][GW1] - S1
+for f in range(GW0 + 1, GW1):
+    fs(f); fw, lat = FWL[f]; S = wb(MAN, "upperarm01." + gs); u = (f - GW0) / (GW1 - GW0)
+    w = ramp_w(f, GW0 + RISE, GW1 - RISE, RISE)
+    wv = ramp_w(f, GW0 + RISE + 4, GW1 - RISE - 4, 6) * 0.07 * math.sin(2 * math.pi * (f - GW0 - RISE) / 28.0)
+    up = UP * 0.20 + lat * gsg * (0.24 + wv) + fw * 0.10
+    P[gs][f] = S + h0.lerp(h1, u).lerp(up, w); PP[gs][f] = S + q0.lerp(q1, u).lerp(-UP * 0.15 + lat * gsg * 0.40 - fw * 0.05, w)
+# no hand jumps inside a shot: local smoothing (relative to his root, so walking is not a "jump") wherever the hand
+# moves > 6 cm/frame against his body (wave peaks stay ~1.5 cm/frame)
+nsm = 0
+for s in "LR":
+    RP = {f: P[s][f] - ROOT[f] for f in FR}; RQ = {f: PP[s][f] - ROOT[f] for f in FR}
+    def fastl(): return [f for f in FR[1:] if seg(f) == seg(f - 1) and (RP[f] - RP[f - 1]).length > 0.06 and not (f in KEEP[s] and f - 1 in KEEP[s])]
+    for it in range(400):
+        fast = fastl()
+        if not fast: break
+        for f0 in fast:
+            idx = [g for g in range(f0 - 3, f0 + 3) if 1 <= g <= END and seg(g) == seg(f0)]
+            for D in (RP, RQ):
+                vals = {g: D[g].copy() for g in idx}
+                for g in idx:
+                    nb = [vals[h] for h in (g - 1, g, g + 1) if h in vals]
+                    D[g] = sum(nb, Vector()) / len(nb)
+            for g in idx:
+                if g in KEEP[s]: RP[g] = P[s][g] - ROOT[g]; RQ[g] = PP[s][g] - ROOT[g]
+            nsm += 1
+    for f in FR: P[s][f] = RP[f] + ROOT[f]; PP[s][f] = RQ[f] + ROOT[f]
+    log("hand", s, "jumps left >6cm/frame:", fastl()[:20])
+log("smoothing passes", nsm)
+# write: clear the four location curves, key every frame; at each cut a constant key at c-1 and the new pose at c-0.5
+LOCV = {}
+names = ["IK_hand.L", "IK_hand.R", "Pole_elbow.L", "Pole_elbow.R"]
+for f in FR:
+    fs(f)
+    for nm in names:
+        s = nm[-1]; W = (P if nm.startswith("IK") else PP)[s][f]
+        pb = MAN.pose.bones[nm]; M = pb.matrix.copy(); M.translation = MAN.matrix_world.inverted() @ W; pb.matrix = M
+        LOCV[(nm, f)] = pb.location.copy()
+        if nm == "IK_hand.R": bpy.context.view_layer.update()
+for nm in names:
+    fcs = {fc.array_index: fc for fc in fcurves(MAN) if fc.data_path == 'pose.bones["%s"].location' % nm}
+    for i in range(3):
+        fc = fcs[i]; fc.keyframe_points.clear()
+        pts = [(f, LOCV[(nm, f)][i]) for f in FR] + [(c - 0.5, LOCV[(nm, c)][i]) for c in CUTS if 1 < c <= END]
+        pts.sort(); fc.keyframe_points.add(len(pts))
+        for k, (x, v) in zip(fc.keyframe_points, pts):
+            k.co = (x, v); k.handle_left = (x - 0.2, v); k.handle_right = (x + 0.2, v)
+            k.interpolation = 'CONSTANT' if (int(round(x)) + 1 in CUTS and abs(x - round(x)) < 1e-6) else 'LINEAR'
+        fc.update()
+log("arms keyed every frame on", len(FR), "frames")
+
+# ---------------------------------------------------------------- 4. flippers clear of his hands and arms
+# Mesh test, not bones: the penguin's flipper faces vs his body + clothes. Where they overlap, flip1 is turned
+# (smallest angle, preferring the tip away from the penguin) until clear; the turn is dilated, smoothed and keyed
+# every frame so the flipper lifts and settles instead of snapping.
+PB = O["Peng.body"]
+def flip_faces(side):
+    gi = {g.index for g in PB.vertex_groups if g.name.startswith("flip") and g.name.endswith(side)}
+    fv = {v.index for v in PB.data.vertices if any(g.group in gi and g.weight > 0.5 for g in v.groups)}
+    return [p.index for p in PB.data.polygons if all(i in fv for i in p.vertices)]
+FF = {s_: flip_faces("." + s_) for s_ in "LR"}
+def man_bvh():
+    dg = bpy.context.evaluated_depsgraph_get(); vs, ps = [], []
+    for ob in (BODY, CLOTH):
+        e = ob.evaluated_get(dg); m = e.to_mesh(); o0 = len(vs)
+        vs += [e.matrix_world @ v.co for v in m.vertices]; ps += [tuple(i + o0 for i in p.vertices) for p in m.polygons]
+        e.to_mesh_clear()
+    return BVHTree.FromPolygons(vs, ps)
+def flip_ov(side, mb):
+    dg = bpy.context.evaluated_depsgraph_get(); e = PB.evaluated_get(dg); m = e.to_mesh()
+    t = BVHTree.FromPolygons([e.matrix_world @ v.co for v in m.vertices], [tuple(m.polygons[i].vertices) for i in FF[side]])
+    e.to_mesh_clear(); return len(t.overlap(mb))
+AXES = [Vector(v).normalized() for v in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (1, 0, 1), (1, 0, -1), (-1, 0, 1), (-1, 0, -1))]
+def scan_need():
+    need = {s_: set() for s_ in "LR"}
+    for f in range(1, END + 1, 2):
+        fs(f)
+        if (wb(PENG, "root") - wb(MAN, "root")).length > 1.4: continue
+        mb = man_bvh()
+        for s_ in "LR":
+            if flip_ov(s_, mb): need[s_].add(f)
+    return need
+def franges(frs, gap=8, pad=4):
+    out = []
+    for f in sorted(frs):
         if out and f - out[-1][1] <= gap: out[-1][1] = f
         else: out.append([f, f])
-    return [r for r in out if r[1] - r[0] >= 12]
-wave_runs = {s: runs(frs) for s, frs in wave_frames.items()}
-for s, rr in wave_runs.items():
-  for a, b in rr:
-    for f in range(a, b + 1):
-        fs(f); fw, lat = body_frame(); pb = MAN.pose.bones["IK_hand." + s]
-        w = ramp_w(f, a + 4, b - 4, 4)
-        off = lat * (0.08 * math.sin(2 * math.pi * (f - a) / 24.0)) * w
-        M = pb.matrix.copy(); M.translation += MAN.matrix_world.inverted().to_3x3() @ off; pb.matrix = M
-        pb.keyframe_insert("location", frame=f); n_wave += 1
-log("natural arms keyed on", n_set, "hand-frames; wave keys", n_wave, "runs", wave_runs)
-
-# ---------------------------------------------------------------- 4. flippers away from his forearms
-def seg_dist(p, a, b):
-    ab = b - a; t = max(0.0, min(1.0, (p - a).dot(ab) / max(1e-9, ab.dot(ab)))); return (p - (a + ab * t)).length
-def flip_clear(fr):
-    fs(fr); worst = 9
-    for s_ in "LR":
-        tip = wb(PENG, "flip2." + s_, True)
-        for ms in "LR":
-            worst = min(worst, seg_dist(tip, wb(MAN, "lowerarm01." + ms), wb(MAN, "wrist." + ms)))
-    return worst
-def add_rot(rig, bone, a, b, r, axis, deg):
-    pb = rig.pose.bones[bone]; vals = []
-    for f in range(a - r, b + r + 1, 2):
-        fs(f); vals.append((f, pb.rotation_quaternion.copy()))
-    for f, q in vals:
-        w = ramp_w(f, a, b, r); pb.rotation_quaternion = q @ Quaternion(Vector(axis), math.radians(deg * w))
-        pb.keyframe_insert("rotation_quaternion", frame=f)
-for a, b in ((158, 195), (285, 320)):
-    m_ = (a + b) // 2
-    for s_ in "LR":
-        bone = "flip1." + s_; pb = PENG.pose.bones[bone]
-        fs(m_); q0 = pb.rotation_quaternion.copy(); base = flip_clear(m_); best = (base, None)
-        for ax in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1)):
-            pb.rotation_quaternion = q0 @ Quaternion(Vector(ax), math.radians(28)); bpy.context.view_layer.update()
-            c = flip_clear(m_)
-            if c > best[0] + 0.01: best = (c, ax)
-            pb.rotation_quaternion = q0
-        bpy.context.view_layer.update()
-        if best[1]:
-            add_rot(PENG, bone, a, b, 6, best[1], 28)
-            log("flipper", bone, a, b, "turned", best[1], "clearance", round(base, 3), "->", round(best[0], 3))
+    return [(max(1, a - pad), min(END, b + pad)) for a, b in out]
+# one steady flipper pose per overlap stretch (no flapping), eased in and out over 8 frames
+need = scan_need(); log("flipper overlap frames", {s_: len(v) for s_, v in need.items()})
+for s_ in "LR":
+    pb = PENG.pose.bones["flip1." + s_]
+    for a, b in franges(need[s_]):
+        samp = list(range(a, b + 1, 2)); MB = {}; Q0 = {}
+        for f in samp: fs(f); MB[f] = man_bvh(); Q0[f] = pb.rotation_quaternion.copy()
+        def total(rot):
+            t = 0
+            for f in samp:
+                fs(f); pb.rotation_quaternion = Q0[f] @ rot; bpy.context.view_layer.update(); t += flip_ov(s_, MB[f])
+            return t
+        base_n = total(Quaternion()); best = (base_n, 0, None)
+        for ang in range(10, 151, 10):
+            for ax in AXES:
+                n_ = total(Quaternion(ax, math.radians(ang)))
+                if n_ < best[0]: best = (n_, ang, ax)
+            if best[0] == 0: break
+        if best[2] is None: log("flipper", s_, a, b, "no better pose", base_n); continue
+        ang = best[1] + 10; ax = best[2]           # a little margin
+        keyf = list(range(max(1, a - 8), min(END, b + 8) + 1)); base = {}
+        for f in keyf: fs(f); base[f] = pb.rotation_quaternion.copy()
+        for f in keyf:
+            w = ramp_w(f, a, b, 8); pb.rotation_quaternion = base[f] @ Quaternion(ax, math.radians(ang * w))
+            pb.keyframe_insert("rotation_quaternion", frame=f)
+        log("flipper", s_, a, b, "steady turn", ang, "deg about", tuple(round(x, 2) for x in ax), "overlap", base_n, "->", best[0])
+need2 = scan_need(); log("flipper overlap frames left", {s_: sorted(v) for s_, v in need2.items()})
 
 # ---------------------------------------------------------------- 5. sky change as a hard step on the cut at 1068
 CUT = 1068; A0, A1 = 1031, 1072
@@ -264,5 +368,14 @@ for idb in [c for c in cands if c is not None]:
             if abs(k.co.x - (CUT - 1)) < 1e-3: k.interpolation = 'CONSTANT'
         fc.update(); nfix += 1
 log("sky/light channels stepped on the cut", CUT, ":", nfix)
+# the camera itself jumped 2.2 m between 1067 and 1068 with linear keys (motion blur smeared both frames): hard cut
+ncam = 0
+for idb in (sc.camera, sc.camera.data):
+    for fc in fcurves(idb):
+        v1 = fc.evaluate(CUT)
+        for k in fc.keyframe_points:
+            if abs(k.co.x - (CUT - 1)) < 1e-3: k.interpolation = 'CONSTANT'
+        fc.keyframe_points.insert(CUT - 0.5, v1).interpolation = 'LINEAR'; fc.update(); ncam += 1
+log("camera hard cut at", CUT, "on", ncam, "channels")
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("V4_DONE", OUT)
