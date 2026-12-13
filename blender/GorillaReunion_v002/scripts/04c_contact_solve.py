@@ -41,14 +41,14 @@ for label, rig, bone, src, groups, side, (skins, cloths), frames in SPECS + SPEC
     R = OB[rig]; pb = R.pose.bones[bone]
     for f in frames:
         hist, best = [], None
-        for it in range(7):
+        for it in range(12):
             sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
             pts = group_verts(OB[src], dg, groups, side)
             d, n = measure(pts, [tree(OB[t], dg) for t in skins if t in OB], [tree(OB[t], dg) for t in cloths if t in OB])
             hist.append(round(d * 1000, 1))
             err = 0.0 if 0.0 <= d <= 0.003 else abs(d - GAP)
             if best is None or err < best[0]: best = (err, pb.location.copy())
-            if n is None or err == 0.0 or it == 6: break
+            if n is None or err == 0.0 or it == 11: break
             mv = n * (GAP - d) * (1.0 if it == 0 else 0.5)        # damped after the first step (it oscillated)
             if mv.length > 0.04: mv = mv.normalized() * 0.04          # small steps: the IK chain is not linear
             nudge(R, bone, f, mv)
