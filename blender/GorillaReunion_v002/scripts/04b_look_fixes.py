@@ -61,7 +61,7 @@ for on in ("Silverback.mesh", "SilverbackOpen.mesh", "Female.mesh", "Kid.mesh", 
     print("CHESTFUR", on, len(filled))
 # 3. Mouth interior reads when he calls: ivory teeth, pink tongue, a tiny warm light inside each man's mouth
 for who in ("Old", "Young"):
-    for part, col, rough in (("teeth_base", (0.62, 0.57, 0.48, 1), 0.35), ("tongue01", (0.22, 0.06, 0.06, 1), 0.5)):
+    for part, col, rough in (("teeth_base", (0.62, 0.57, 0.48, 1), 0.35), ("tongue01", (0.12, 0.035, 0.035, 1), 0.55)):
         o = bpy.data.objects.get(who + "." + part)
         if not o: continue
         m = bpy.data.materials.new(who + "_" + part + "_look"); m.use_nodes = True; pb = m.node_tree.nodes["Principled BSDF"]

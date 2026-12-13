@@ -199,7 +199,7 @@ def hip_point(f, s_):
 # hands hooked over the tops of his shoulders (fingers forward/down over the front), feet braced outside his hips
 sc.frame_set(540); jh = J.matrix_world @ JU.P["hips"].head; _, sideL = hip_point(540, "L"); sc.frame_set(540)
 backW = Rm3 @ V((0, 1, 0))
-for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.03, -0.06, 0.07))), ("hand.R", "shoulder01.R", V((0.03, -0.06, 0.07))), ("foot.L", None, None), ("foot.R", None, None)):
+for n, bn, o_ in (("hand.L", "shoulder01.L", V((-0.04, -0.08, -0.05))), ("hand.R", "shoulder01.R", V((0.04, -0.08, -0.05))), ("foot.L", None, None), ("foot.R", None, None)):
     sc.frame_set(540)
     w = (yr.matrix_world @ yr.pose.bones[bn].matrix).translation + Rm3 @ o_ if bn else \
         jh + sideL * (0.11 if n.endswith("L") else -0.11) + backW * 0.10 + V((0, 0, -0.26))     # feet hang behind, clear of his legs
@@ -262,7 +262,7 @@ headp = OB["Old"].matrix_world @ OB["Old"].pose.bones["head"].head
 # calling: no hand at the face (simplify rule) - he leans forward, chin up, mouth wide, arms relaxed
 for f in (1140, 1219): arms_down(HO, OB["Old"], f, 180.0, ORIG + V((0, 0, -0.01)))
 face(OB["Old"], 1100, jaw=0)
-for f, j in ((1130, 3), (1142, 20), (1160, 5), (1172, 21), (1192, 5), (1204, 19), (1219, 6)): face(OB["Old"], f, jaw=j, brows=0.8)
+for f, j in ((1130, 3), (1142, 13), (1160, 4), (1172, 14), (1192, 4), (1204, 12), (1219, 5)): face(OB["Old"], f, jaw=j, brows=0.8)
 vis("Old", [(880, 3180)])
 # ================================================================== B4/B5 1219-1969: the burst and the slow-motion charge
 def tw(f):   # story time of the charge (slow motion 1380-1900)
@@ -302,7 +302,7 @@ def hug(A, f, base, man, face_dir=0.0, sway=0.0, lean=0.0, back=None):
     gpose(A, f, {**STANDUP, "neck": [("X", 24), ("Z", 10 * face_dir)], "head": [("X", 18), ("Z", 26 * face_dir), ("Y", 8 * face_dir)]})
     for s_, k in (("L", 1), ("R", -1)):
         bp = (back or {}).get(s_, man + V((k * 0.13, -0.19, 1.12)))
-        A.limb("hand." + s_, f, bp, dirw=V((-k * 0.55, 0.12, -0.83)))      # fingers lie along his back (r2: -0.6 y stuck out 12 cm)
+        A.limb("hand." + s_, f, bp, dirw=V((-k * 0.3, 0.1, -0.95)))      # fists (no finger bones): knuckles against his back, hanging down (r2: -0.6 y stuck out 12 cm)
     for n, d in (("foot.L", V((0.24, 0.16, 0.09))), ("foot.R", V((-0.24, 0.16, 0.09)))): A.limb(n, f, base + d, 0.0)
 def man_back_points(f, man, facing=1.0):
     """gorilla palms on his UPPER back (shoulder-blade height, under his arms), one a little higher than the other so the
@@ -310,7 +310,7 @@ def man_back_points(f, man, facing=1.0):
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); sm = OB["Old.male_casualsuit01"].evaluated_get(dg)
     out_ = {}
     for s_, k, z in (("L", 1, 1.36), ("R", -1, 1.24)):
-        x = man.x + k * 0.17
+        x = man.x + k * 0.10
         ys = [(sm.matrix_world @ v.co).y for v in sm.data.vertices if abs((sm.matrix_world @ v.co).z - z) < 0.03 and abs((sm.matrix_world @ v.co).x - x) < 0.03]
         yb = (min(ys) if facing > 0 else max(ys)) if ys else man.y - facing * 0.12
         out_[s_] = V((x, yb - facing * 0.03, z))
