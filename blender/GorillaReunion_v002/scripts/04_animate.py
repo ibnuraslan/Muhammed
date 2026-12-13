@@ -170,7 +170,7 @@ for i, f in enumerate((805, 815, 825, 835, 844)):     # small wave with the righ
 face(OB["Young"], 470, smile=0.6); face(OB["Young"], 700, smile=0.0, brows=0.6, lids=8); face(OB["Young"], 800, smile=0.3, brows=0.6, lids=4)
 # juvenile: object follows his chest bone while riding (baked), then drops to the ground and knuckle-walks into the leaf wall
 J = OB["Juvenile"]; yr = OB["Young"]
-RIDE_P, RIDE_D, RIDE_H = 10.0, 0.285, 0.22     # piggyback: high on his back (its legs are too short to wrap his waist: they hang behind)
+RIDE_P, RIDE_D, RIDE_H = 10.0, 0.30, 0.22      # piggyback: high on his back (its legs are too short to wrap his waist: they hang behind)
 gpose(JU, 470, {"hips": [("X", -25)], "spine": [("X", -15)], "neck": [("X", 30)], "head": [("X", 20)]})
 J.rotation_mode = 'QUATERNION'
 def ride_place(f):
