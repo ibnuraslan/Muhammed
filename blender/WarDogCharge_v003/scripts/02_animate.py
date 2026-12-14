@@ -905,6 +905,7 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (418,  "W", (3.30, -61.4, 1.95), "DOG", (0.0, 0.0, 0.5), 40),         # out over the east wall for the leap profile
     (440,  "W", (4.20, -61.3, 1.00), "HEAD", (0.0, 0.0, 0.0), 24),
     (474,  "W", (4.00, -61.6, 1.15), "HEAD", (0.0, 0.0, 0.0), 24),
+    (483,  "W", W_(nest(3.00, 1.50, 2.30)), "DOG", (0.0, 0.0, 0.40), 26),   # v003: rise early so the landing dog sits below the gunner on screen
     # v003 B5: high over the north-east wall looking down into the nest (no low pass along the bags, no lintel in frame)
     (494,  "W", W_(nest(2.20, 2.60, 2.50)), "DOG", (0.0, 0.0, 0.40), 28),
     (520,  "W", W_(nest(1.90, 2.65, 2.45)), "GD", (0.0, 0.0, -0.10), 30),
@@ -915,7 +916,7 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (742,  "W", W_(nest(1.30, 0.60, 1.85)), "W", (-0.45, -61.05, 0.95), 22),
     (790,  "W", W_(nest(1.45, -0.80, 1.15)), "W", (-0.45, -61.05, 0.95), 22),
     (840,  "W", W_(nest(1.60, -0.30, 1.55)), "W", (-0.65, -60.95, 1.10), 22),
-    (880,  "W", W_(nest(1.60, -1.20, 1.60)), "RUN", (0.0, 0.0, -0.15), 34),   # his face as he bolts (upper body)   # B7: he bolts out of the back
+    (880,  "W", W_(nest(1.90, -0.60, 2.30)), "RUN", (0.0, 0.0, -0.15), 34),   # his face as he bolts (upper body)   # B7: he bolts out of the back
     (925,  "W", W_(nest(0.90, -1.40, 2.40)), "RUN", (0.0, 0.0, -0.3), 30),   # B8: wide from behind and above
     (962,  "W", W_(nest(0.60, -3.60, 2.20)), "RUN", (0.0, 0.0, -0.4), 24),
     (992,  "W", W_(nest(0.40, -5.40, 1.85)), "W", W_(nest(0.30, -10.0, 0.6)), 26),   # he dives out of sight behind the stack
@@ -926,7 +927,7 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (1124, "W", W_(nest(0.00, -12.6, 3.40)), "DR", (0.0, 0.0, 0.0), 24),   # B9: wide from behind and above, the walk back
     (1152, "W", W_(nest(-0.60, -11.8, 3.50)), "DR", (0.0, 0.0, 0.0), 24),
     (1206, "W", W_(nest(-0.50, -9.9, 3.20)), "DR", (0.0, 0.0, 0.0), 24),
-    (1240, "W", W_(nest(-2.70, -7.9, 3.20)), "DR", (0.0, 0.0, 0.0), 26),
+    (1240, "W", W_(nest(-0.60, -9.8, 3.00)), "DR", (0.0, 0.0, 0.0), 26),
     (1276, "DOGL", (1.85, 0.75, 0.60), "W", W_(K + KL_ * 0.55 + UP * 0.70), 26),   # B10: the graze, the prisoner beside him
     (1306, "DOGL", (1.75, 0.95, 0.70), "W", W_(K + KL_ * 0.45 + UP * 0.80), 24),
     (1336, "W", W_(K + KF_ * 3.20 + KL_ * 0.50 + UP * 1.15), "MIDK", (0.0, 0.0, -0.20), 26),   # B11: steady push, both faces
@@ -987,6 +988,12 @@ json.dump({"bursts": BURSTS, "snap": SNAP, "takeoff": TAKEOFF_F, "land": LAND_F,
 
 # ================================================================== scene, VO, save
 sc.frame_start, sc.frame_end = 1, END
+# v003 render budget: the eye macro (dense fur filling the frame) measured 123 s at 18 spp; 12 spp there only
+for f_, n_ in ((1, 18), (1476, 18), (1480, 12), (1528, 12), (1532, 18)):
+    sc.cycles.samples = n_; sc.cycles.keyframe_insert("samples", frame=f_)
+for fc in iter_fcurves(sc.animation_data.action):
+    for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+
 sc.render.filepath = "//render/WarDogCharge_v003_####"
 if VO and os.path.exists(VO):
     if not sc.sequence_editor: sc.sequence_editor_create()
