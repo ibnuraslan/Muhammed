@@ -18,7 +18,7 @@ Quotable line: "Coming back costs."
 | 10 | 20–23s | 50mm, front, tracking backward | Halfway. A gust hits; the bridge twists. Kaede stops dead. | SFX: rope shriek |
 | 11 | 23–25s | 100mm, insert | Her hand on the guide rope — white-knuckled, trembling. | SFX: heartbeat |
 | 12 | 25–27s | 85mm, ECU eyes | She isn't looking down. She's staring at the far post. Six frames of memory: darkness, a lantern swinging, a blade flash. Gone. | SFX: a woman's sharp breath — cut off |
-| 13 | 27–30s | 85mm, CU | Ichi frowns. The sword-woman is shaking. | ICHI (calling): "Wind's worse coming back!" |
+| 13 | 27–30s | 85mm, CU | Ichi frowns, lowering the hatchet an inch. The sword-woman is shaking. | SFX: wind gust |
 | 14 | 30–33s | 24mm, wide | Kaede forces a step. Another. She reaches the far post. | SFX: wind easing |
 | 15 | 33–36s | 50mm, medium, far side | A lit doorway beyond the post. An old woman's hand (ASA) reaches out of it. Kaede sets the sack in her arms and bows. No words. | SFX: door creak, a sob held back |
 | 16 | 36–38s | 100mm, insert | Kaede draws a line through "ASA". | SFX: brush stroke |

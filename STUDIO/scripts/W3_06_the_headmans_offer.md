@@ -26,15 +26,17 @@ Quotable line: "You paid me for a bridge. You never paid for what fell."
 | 18 | 44–47s | 100mm, insert | Kaede's thumb pushes the guard. The blade rises an inch. | SFX: blade whisper |
 | 19 | 47–49s | 35mm, wide | The two men at the door step forward. | SFX: steel half-drawn |
 | 20 | 49–51s | 50mm, medium | Daizo lifts one finger. They stop. He isn't afraid. | |
-| 21 | 51–56s | 85mm, CU, push to ECU | He leans in, almost kind. | DAIZO: "The old woman who runs this place. That girl was hers. Shall I tell her whose blade went through her daughter?" |
-| 22 | 56–58s | 85mm, CU | Kaede freezes. | SFX: silence |
-| 23 | 58–60s | 100mm, insert | Her blade slides back down — only as far as the split allows. | SFX: rasp |
-| 24 | 60–63s | 50mm, medium | Daizo stands, leaving the purse beside the second cup. | DAIZO: "Tomorrow night." |
-| 25 | 63–66s | 24mm, wide on door | Daizo and his men go out into the snow. The door bangs. | SFX: wind, door |
-| 26 | 66–69s | 50mm, medium | Kaede alone with two cups — one full, one refilled — and a purse. | SFX: kettle hiss rising |
-| 27 | 69–72s | 85mm, CU | She can't make herself look toward the kitchen. | |
-| 28 | 72–75s | 50mm, slow push toward the curtain | The kettle-crest curtain sways. There's no wind inside. | SFX: kettle hiss building |
-| 29 | 75–80s | 85mm, CU through the curtain gap | Behind it, in half-dark: Hisa, kettle in hand, steam rising past her face. She has heard every word. The kettle begins to scream. She doesn't take it off the fire. | SFX: kettle screaming; cut to black |
+| 21 | 51–53s | 85mm, CU, push | He leans in, almost kind. | DAIZO: "The old woman who runs this place. That girl was hers." |
+| 22 | 53–56s | 100mm, ECU | His eyes slide toward the kitchen curtain, then back. | DAIZO (cont.): "Shall I tell her whose blade went through her daughter?" |
+| 23 | 56–58s | 85mm, CU | Kaede freezes. | SFX: silence |
+| 24 | 58–60s | 100mm, insert | Her blade slides back down — only as far as the split allows. | SFX: rasp |
+| 25 | 60–63s | 50mm, medium | Daizo stands, leaving the purse beside the second cup. | DAIZO: "Tomorrow night." |
+| 26 | 63–66s | 24mm, wide on door | Daizo and his men go out into the snow. The door bangs. | SFX: wind, door |
+| 27 | 66–69s | 50mm, medium | Kaede alone with two cups — one full, one refilled — and a purse. | SFX: kettle hiss rising |
+| 28 | 69–72s | 85mm, CU | She can't make herself look toward the kitchen. | |
+| 29 | 72–75s | 50mm, slow push toward the curtain | The kettle-crest curtain sways. There's no wind inside. | SFX: kettle hiss building |
+| 30 | 75–77s | 85mm, CU through the curtain gap | Behind it, in half-dark: Hisa, kettle in hand, steam rising past her face. She has heard every word. | SFX: kettle hiss climbing |
+| 31 | 77–80s | 100mm, insert | The kettle in her hand begins to scream. She doesn't take it off the fire. Her eyes don't move from Kaede. | SFX: kettle screaming; cut to black |
 
 Final image: Hisa behind the curtain, motionless, steam rising past her face, letting the kettle scream.
 Assets needed: Characters: Kaede Rin (reused), Old Hisa (reused), Headman Daizo (new, recurring W3-07), 2 Kanamura men (background, low detail)  Props: coin purse, teacups + teapot (reused), sword + split scabbard (reused), kettle (reused)  Set pieces: teahouse interior + kitchen curtain (reused)

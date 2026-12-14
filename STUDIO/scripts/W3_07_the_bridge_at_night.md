@@ -38,7 +38,8 @@ Quotable line: "If you cut it, cut it with me on it."
 | 30 | 70–73s | 50mm, medium | The Hoshiro families step off the bridge onto Kanamura ground, past the kneeling woman. | SFX: many footsteps on snow |
 | 31 | 73–76s | 100mm, insert | Ichi picks up her sword and holds it out to her. No words. | |
 | 32 | 76–80s | 24mm, wide, dawn | Grey dawn. The empty bridge. Kaede alone at the post with her book, drawing lines through name after name. | SFX: brush strokes, wind |
-| 33 | 80–85s | 100mm, insert, slow push | The last name left, at the bottom of the last page, in the same neat hand: "MOTHER — tell her I'm not coming home for tea." | SFX: far down the valley, a kettle whistle |
+| 33 | 80–82s | 85mm, CU | Kaede's brush stops above the last line. It won't come down. | SFX: wind drops |
+| 34 | 82–85s | 100mm, insert, slow push | The last name left, at the bottom of the last page that will open, in the same neat hand: "MOTHER — tell her I'm not coming home for tea." | SFX: far down the valley, a kettle whistle |
 
 Final image: The only name left uncrossed in the debt book — "MOTHER — tell her I'm not coming home for tea."
 Assets needed: Characters: Kaede Rin (reused), Ichi (reused), Headman Daizo (reused), 2 Kanamura men + 10–12 Hoshiro families incl. small girl (background, silhouettes and lantern-lit faces)  Props: hatchets, lanterns, sword + split scabbard (reused), debt book (reused), old cut rope ends on post  Set pieces: rope bridge + notched post (reused, night and dawn lighting variants)

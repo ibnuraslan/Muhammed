@@ -546,6 +546,19 @@ def build_costume(body, rig, S, L, M):
         if co.z > boot_top - 0.035:
             co = co + n * 0.006 * smoothstep(boot_top - 0.035, boot_top - 0.01, co.z)
         return co
+    # tall worn boot shafts over the trousers (MPFB boots give the foot), rolled top cuff
+    shaft_top = L.boot_top + 0.13
+
+    def keep_shaft(i):
+        p = S.co[i]
+        return S.gsum(i, ("lowerleg",)) > 0.5 and L.ankle_z + 0.06 < p.z < shaft_top
+
+    def shaft_def(co, n, i):
+        k = smoothstep(shaft_top - 0.03, shaft_top - 0.005, co.z)
+        return co + n * 0.006 * k
+    if L.boots is not None:
+        objs.append(shell(S, "Aldric_bootshafts", keep_shaft, [M["leather_dk"]], rig, offset=0.016, thickness=0.005,
+                          smooth=3, clear=0.014, deform=shaft_def))
     if L.boots is None:
         objs.append(shell(S, "Aldric_boots", keep_boot, [M["leather_dk"]], rig, offset=0.013, thickness=0.005,
                           smooth=8, clear=0.011, deform=boot_def))
@@ -630,7 +643,7 @@ def build_costume(body, rig, S, L, M):
 
     def theta(s, z):
         a = smoothstep(z_arm - 0.1, z_top - 0.03, z)
-        tm = 1.3 + 0.95 * a
+        tm = 1.3 + 0.7 * a
         return (s - 0.5) * 2 * tm
 
     rnd = random.Random(3)
@@ -658,7 +671,7 @@ def build_costume(body, rig, S, L, M):
         ring.append(Vector((c0[0] + math.sin(a) * r, c0[1] + math.cos(a) * r, z_top + 0.012 - 0.03 * abs(a) / 2)))
     cowl = lock_mesh("Aldric_cowl", ring, 0.07, 0.055, [M["cloak"]], up=lambda t, c: (0, 0, 1), taper=0.35, n=30,
                      ring=10)
-    objs.append(bind_nearest(cowl, S, rig, only=("spine", "neck", "clavicle")))
+    bpy.data.objects.remove(cowl, do_unlink=True)      # hood bunch at the back reads better alone
     hood = blob("Aldric_hood", Vector((0, L.neck.y + 0.11, z_top - 0.07)), (0.13, 0.05, 0.1), [M["cloak"]],
                 rot=(math.radians(-12), 0, 0), bump=0.15, bump_scale=2.5, seed=8.0)
     objs.append(bind_nearest(hood, S, rig, only=("spine", "neck")))
