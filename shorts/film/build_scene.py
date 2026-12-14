@@ -15,7 +15,8 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chars import sculpt_head, nose, eye_with_lid, hair_strand, skin_body, robe  # noqa: E402
+from chars import (sculpt_head, nose, eye_with_lid, hair_strand, skin_body, robe, lower_lid,  # noqa: E402
+                   ellipsoid, mouth_rig, ink_line, hand, arm, hair_cap, lock)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 12
@@ -444,153 +445,191 @@ def white_mat(name):
 
 
 def build_ferryman():
-    """Old ferryman: weathered face, white beard and brows, broad flat straw hat."""
+    """Old ferryman (original design): weathered lined face, white beard and heavy brows,
+    broad flat straw hat, coarse brown coat with crossed collar, long pole."""
     root = empty("Ferryman", loc=(-0.7, 1.6, 0.06))
-    robe_m = toon("FRobe", (0.40, 0.23, 0.12), (0.10, 0.05, 0.05), paint=0.18)
-    under = toon("FUnder", (0.55, 0.48, 0.36), (0.14, 0.11, 0.10), paint=0.15)
-    sash = toon("FSash", (0.10, 0.24, 0.26), TEAL_SH)
-    skin = toon("FSkin", SKIN_F, SHADOW_SKIN, paint=0.08)
-    hairm = toon("FHair", (0.80, 0.78, 0.74), (0.28, 0.27, 0.30), paint=0.08)
-    straw = toon("Straw", (0.66, 0.47, 0.24), (0.15, 0.09, 0.05), paint=0.35)
-    # seated body skeleton: hips, spine, neck, shoulders, arms, legs over the edge
-    V = [(0, 0, 0.30), (0, 0.02, 0.62), (0, 0.0, 0.90),            # 0 hips 1 chest 2 neck base
-         (-0.24, 0, 0.84), (0.24, 0, 0.84),                         # 3,4 shoulders
-         (-0.34, -0.12, 0.58), (0.34, -0.12, 0.58),                 # 5,6 elbows
-         (-0.30, -0.36, 0.42), (0.36, -0.38, 0.52),                 # 7,8 wrists
-         (-0.15, -0.38, 0.26), (0.15, -0.38, 0.26),                 # 9,10 knees
-         (-0.15, -0.46, -0.12), (0.15, -0.46, -0.12)]               # 11,12 ankles
-    E = [(0, 1), (1, 2), (2, 3), (2, 4), (3, 5), (4, 6), (5, 7), (6, 8), (0, 9), (0, 10), (9, 11), (10, 12)]
-    R = [(0.28, 0.24), (0.26, 0.22), (0.1, 0.1), (0.11, 0.11), (0.11, 0.11), (0.09, 0.09), (0.09, 0.09),
-         (0.06, 0.06), (0.06, 0.06), (0.09, 0.09), (0.09, 0.09), (0.07, 0.07), (0.07, 0.07)]
+    robe_m = toon("FRobe", (0.36, 0.20, 0.10), (0.08, 0.04, 0.04), paint=0.22)
+    under = toon("FUnder", (0.52, 0.45, 0.33), (0.13, 0.10, 0.09), paint=0.18)
+    sash = toon("FSash", (0.09, 0.22, 0.24), TEAL_SH, paint=0.15)
+    skin = toon("FSkin", SKIN_F, SHADOW_SKIN, paint=0.1)
+    lip = toon("FLip", (0.55, 0.28, 0.22), (0.2, 0.08, 0.07), paint=0.05)
+    hairm = toon("FHair", (0.80, 0.78, 0.74), (0.30, 0.29, 0.32), paint=0.08)
+    straw = toon("Straw", (0.62, 0.44, 0.22), (0.14, 0.08, 0.05), paint=0.4)
+    inkm = flat("FInk", (0.16, 0.07, 0.05))
+    # seated torso + legs (arms are separate so they can move)
+    V = [(0, 0, 0.30), (0, 0.02, 0.62), (0, 0.0, 0.88), (-0.2, 0, 0.84), (0.2, 0, 0.84),
+         (-0.15, -0.38, 0.26), (0.15, -0.38, 0.26), (-0.15, -0.46, -0.12), (0.15, -0.46, -0.12)]
+    E = [(0, 1), (1, 2), (2, 3), (2, 4), (0, 5), (0, 6), (5, 7), (6, 8)]
+    R = [(0.27, 0.23), (0.25, 0.21), (0.11, 0.1), (0.12, 0.12), (0.12, 0.12),
+         (0.09, 0.09), (0.09, 0.09), (0.07, 0.07), (0.07, 0.07)]
     skin_body("f_body", robe_m, root, V, E, R)
-    robe("f_robe", robe_m, root, (0, -0.05, 0.55), 0.27, 0.42, 0.45, folds=11, fold_depth=0.02)
-    robe("f_collar", under, root, (0, -0.01, 0.92), 0.11, 0.2, 0.16, folds=5, fold_depth=0.01)
-    obj_add("torus", "f_sash", loc=(0, 0, 0.47), scale=(0.29, 0.25, 0.55), mat=sash, parent=root,
-            major_radius=1.0, minor_radius=0.13)
-    for s, (x, y, z) in ((-1, V[7]), (1, V[8])):
-        obj_add("sphere", f"f_hand{s}", loc=(x, y - 0.03, z - 0.03), scale=(0.055, 0.07, 0.065), mat=skin, parent=root)
-    for s, (x, y, z) in ((-1, V[11]), (1, V[12])):
-        obj_add("sphere", f"f_foot{s}", loc=(x, y - 0.06, z - 0.05), scale=(0.07, 0.12, 0.05), mat=wood_like(), parent=root)
-    obj_add("cyl", "f_pole", loc=(0.37, -0.4, 1.1), rot=(-8, 6, 0), scale=(0.025, 0.025, 1.9), mat=wood_like(dark=True), parent=root)
-    # head
-    head = empty("f_head", loc=(0, 0, 0.98), parent=root)
-    obj_add("cyl", "f_neck", loc=(0, 0.01, 0.02), scale=(0.075, 0.075, 0.09), mat=skin, parent=head)
-    sculpt_head("f_skull", skin, head, (0, 0, 0.25), size=(0.165, 0.18, 0.215), jaw=0.18, chin=0.05,
-                brow=0.09, cheek=0.12, socket=0.09)
-    nose("f_nose", skin, head, (0, -0.172, 0.3), length=0.085, width=0.03, bulb=1.25, hook=0.012)
-    eyes, lids = [], []
+    robe("f_robe", robe_m, root, (0, -0.05, 0.56), 0.26, 0.44, 0.48, folds=12, fold_depth=0.035)
+    # crossed collar bands (left over right)
     for s in (-1, 1):
-        obj_add("sphere", f"f_ear{s}", loc=(0.165 * s, 0.01, 0.25), scale=(0.025, 0.045, 0.06), mat=skin, parent=head)
-        p, lid = eye_with_lid(f"f_eye{s}", head, (0.058 * s, -0.142, 0.285), 0.024, (0.22, 0.16, 0.10), skin, white_mat(f"FW{s}"), flat)
-        eyes.append(p)
+        hair_strand(f"f_collar{s}", root, [(0.1 * s, -0.03, 0.92), (0.05 * s, -0.2, 0.74), (-0.03 * s, -0.25, 0.5 + 0.03 * s)],
+                    0.028, under, taper=False)
+    obj_add("torus", "f_sash", loc=(0, -0.01, 0.47), scale=(0.28, 0.25, 0.6), mat=sash, parent=root,
+            major_radius=1.0, minor_radius=0.13)
+    # arms: right hand on the pole, left resting on knee
+    fr_sh, fr_el = arm("f_armR", root, (0.24, 0, 0.82), (0.08, -0.1, -0.24), (0.04, -0.24, -0.04), 0.075, 0.085,
+                       robe_m, skin, hand_rot=(70, 0, 90), curl=0.9)
+    fl_sh, fl_el = arm("f_armL", root, (-0.24, 0, 0.82), (-0.06, -0.08, -0.26), (0.02, -0.22, -0.1), 0.075, 0.085,
+                       robe_m, skin, hand_rot=(40, 0, -10), curl=0.5)
+    for s, (x, y, z) in ((-1, V[7]), (1, V[8])):
+        obj_add("sphere", f"f_foot{s}", loc=(x, y - 0.06, z - 0.05), scale=(0.07, 0.12, 0.05), mat=wood_like(), parent=root)
+    pole = obj_add("cyl", "f_pole", loc=(0.36, -0.36, 0.95), rot=(-8, 6, 0), scale=(0.022, 0.022, 1.9), mat=wood_like(dark=True), parent=root)
+    # ---- head
+    head = empty("f_head", loc=(0, 0, 0.96), parent=root)
+    obj_add("cone", "f_neck", loc=(0, 0.01, 0.03), scale=(0.08, 0.075, 0.09), mat=skin, parent=head, radius1=1.0, radius2=0.8)
+    sculpt_head("f_skull", skin, head, (0, 0, 0.25), size=(0.16, 0.175, 0.21), jaw=0.16, chin=0.05,
+                brow=0.11, cheek=0.14, socket=0.1)
+    nose("f_nose", skin, head, (0, -0.168, 0.31), length=0.09, width=0.03, bulb=1.3, hook=0.014)
+    for s in (-1, 1):
+        ellipsoid(f"f_nostril{s}", head, (0.022 * s, -0.188, 0.222), (0.012, 0.01, 0.007), skin)
+    lids = []
+    for s in (-1, 1):
+        ear = ellipsoid(f"f_ear{s}", head, (0.158 * s, 0.015, 0.26), (0.02, 0.042, 0.062), skin, rot=(0, 0, -15 * s))
+        p, lid = eye_with_lid(f"f_eye{s}", head, (0.056 * s, -0.138, 0.288), 0.023, (0.24, 0.17, 0.10), skin, white_mat(f"FW{s}"), flat)
+        lid.rotation_euler = (math.radians(-22), 0, math.radians(8 * s))   # heavy, tired lids
+        lower_lid(f"f_llid{s}", p, 0.023, skin)
         lids.append(lid)
-        # heavy white brows: a few tapered strands
-        for k in range(4):
-            hair_strand(f"f_brow{s}{k}", head, [(0.03 * s, -0.175, 0.33 + k * 0.004), (0.065 * s, -0.172, 0.345),
-                                                 (0.10 * s, -0.155, 0.335 - k * 0.006)], 0.008, hairm)
+        # heavy brows: clumps sweeping outward and down at the ends
+        for k in range(6):
+            o = 0.006 * k
+            hair_strand(f"f_brow{s}{k}", head, [(0.022 * s, -0.172, 0.326 + o * 0.3), (0.06 * s, -0.172, 0.342 + o * 0.4),
+                                                 (0.105 * s, -0.15, 0.322 - o * 0.8)], 0.0075, hairm)
+        # painted wrinkles: crow's feet, under-eye bags, nasolabial folds, cheek lines
+        for k in range(3):
+            ink_line(f"f_crow{s}{k}", head, [(0.09 * s, -0.125, 0.29 + (k - 1) * 0.012), (0.115 * s, -0.11, 0.29 + (k - 1) * 0.02)], inkm, 0.0013)
+        ink_line(f"f_bag{s}", head, [(0.035 * s, -0.155, 0.258), (0.058 * s, -0.157, 0.25), (0.08 * s, -0.147, 0.258)], inkm, 0.0014)
+        ink_line(f"f_naso{s}", head, [(0.032 * s, -0.172, 0.235), (0.05 * s, -0.165, 0.19), (0.058 * s, -0.152, 0.15)], inkm, 0.0018)
+        ink_line(f"f_cheek{s}", head, [(0.095 * s, -0.125, 0.21), (0.1 * s, -0.115, 0.16)], inkm, 0.0012)
         # drooping moustache
-        hair_strand(f"f_mous{s}", head, [(0.005 * s, -0.19, 0.205), (0.045 * s, -0.19, 0.19), (0.07 * s, -0.17, 0.14),
-                                          (0.08 * s, -0.15, 0.08)], 0.014, hairm)
-    # beard: bundle of strands from the jaw line
-    for k in range(11):
-        a = (k - 5) / 5
-        x0 = a * 0.11
-        hair_strand(f"f_beard{k}", head, [(x0, -0.13 + abs(a) * 0.06, 0.17), (x0 * 0.9, -0.17, 0.09),
-                                           (x0 * 0.6, -0.16, 0.0), (x0 * 0.3, -0.12, -0.07 - (1 - abs(a)) * 0.05)], 0.026, hairm)
-    # wispy hair at the back of the head under the hat
+        hair_strand(f"f_mous{s}", head, [(0.004 * s, -0.192, 0.205), (0.04 * s, -0.19, 0.192), (0.064 * s, -0.172, 0.15),
+                                          (0.072 * s, -0.155, 0.095)], 0.013, hairm)
+    for k in range(3):   # forehead lines
+        ink_line(f"f_fore{k}", head, [(-0.07, -0.158 + k * 0.004, 0.37 + k * 0.016), (0, -0.165 + k * 0.004, 0.375 + k * 0.016),
+                                       (0.07, -0.158 + k * 0.004, 0.37 + k * 0.016)], inkm, 0.0012)
+    jaw, mouth = mouth_rig("f_mouth", head, (0, -0.164, 0.172), 0.03, lip, flat("FMouthIn", (0.08, 0.02, 0.02)), full=0.7)
+    # beard: layered clumps from the jaw line
+    for layer in range(2):
+        for k in range(9 + layer * 2):
+            n_ = 8 + layer * 2
+            a = (k - n_ / 2) / (n_ / 2)
+            x0 = a * (0.1 - layer * 0.015)
+            hair_strand(f"f_beard{layer}{k}", head, [(x0, -0.12 + abs(a) * 0.05 - layer * 0.02, 0.17), (x0 * 0.9, -0.165 - layer * 0.01, 0.09),
+                                                      (x0 * 0.55, -0.155, 0.0), (x0 * 0.25 + 0.004 * k, -0.115, -0.07 - (1 - abs(a)) * 0.06)],
+                        0.022 - layer * 0.004, hairm)
     for k in range(9):
         a = (k - 4) / 4
-        hair_strand(f"f_hair{k}", head, [(a * 0.12, 0.08, 0.36), (a * 0.13, 0.15, 0.26), (a * 0.12, 0.15, 0.15)], 0.02, hairm)
-    mouth = obj_add("sphere", "f_mouth", loc=(0, -0.17, 0.168), scale=(0.03, 0.008, 0.004),
-                    mat=flat("FMouth", (0.10, 0.03, 0.03)), parent=head)
-    # broad flat straw hat with a rounded crown
-    hat = empty("f_hat", loc=(0, 0.0, 0.41), parent=head)
+        hair_strand(f"f_hair{k}", head, [(a * 0.12, 0.08, 0.36), (a * 0.13, 0.15, 0.26), (a * 0.12, 0.15, 0.15)], 0.018, hairm)
+    # broad flat straw hat, woven rings painted as ink lines
+    hat = empty("f_hat", loc=(0, 0.0, 0.405), parent=head)
     brim = obj_add("cyl", "f_brim", loc=(0, 0, 0), scale=(0.5, 0.5, 0.012), mat=straw, parent=hat)
-    bv = brim.modifiers.new("bev", "BEVEL")
-    bv.width = 0.006
+    brim.modifiers.new("bev", "BEVEL").width = 0.006
     obj_add("sphere", "f_crown", loc=(0, 0, 0.01), scale=(0.19, 0.19, 0.12), mat=straw, parent=hat)
     obj_add("torus", "f_band", loc=(0, 0, 0.035), scale=(0.195, 0.195, 0.35), mat=sash, parent=hat, major_radius=1.0, minor_radius=0.08)
+    weave = flat("Weave", (0.25, 0.15, 0.07))
+    for k in range(5):
+        r = 0.24 + k * 0.05
+        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.0018, major_segments=64, minor_segments=4)
+        t = bpy.context.active_object
+        t.parent = hat
+        t.location = (0, 0, 0.0125)
+        t.data.materials.append(weave)
     hat.rotation_euler = (math.radians(-9), 0, 0)
-    return root, head, mouth, lids
+    return dict(root=root, head=head, jaw=jaw, mouth=mouth, lids=lids, armR=(fr_sh, fr_el), armL=(fl_sh, fl_el))
 
 
 def build_traveller():
-    """Young traveller in a deep red hooded cloak, scar on the cheek, wrapped bundle on her back."""
+    """Young traveller (original design): deep red hooded cloak, dark hair, amber eyes,
+    thin scar on the cheek, wrapped bundle on her back."""
     root = empty("Traveller", loc=(0.2, -3.6, 0.06))
     root.rotation_euler = (0, 0, math.pi)
-    cloak = toon("TCloak", (0.46, 0.07, 0.07), (0.09, 0.02, 0.04), hi=(0.75, 0.16, 0.11), paint=0.18)
-    inner = toon("TInner", (0.12, 0.10, 0.12), (0.03, 0.02, 0.04), paint=0.1)
-    skin = toon("TSkin", SKIN_T, SHADOW_SKIN, paint=0.05)
-    hairm = toon("THair", (0.035, 0.03, 0.035), (0.008, 0.006, 0.01), hi=(0.12, 0.08, 0.08), rim=(0.9, 0.45, 0.25), rim_amt=0.25, paint=0.05)
-    wrap = toon("TWrap", (0.78, 0.70, 0.56), (0.24, 0.19, 0.17), paint=0.3)
-    # standing body skeleton
-    V = [(0, 0, 0.95), (0, 0.0, 1.25), (0, 0, 1.52),
-         (-0.19, 0, 1.46), (0.19, 0, 1.46),
-         (-0.24, -0.04, 1.18), (0.26, -0.12, 1.2),
-         (-0.22, -0.06, 0.95), (0.2, -0.3, 1.08),
+    cloak = toon("TCloak", (0.44, 0.06, 0.06), (0.08, 0.02, 0.035), hi=(0.72, 0.15, 0.10), paint=0.22)
+    inner = toon("TInner", (0.12, 0.10, 0.12), (0.03, 0.02, 0.04), paint=0.12)
+    skin = toon("TSkin", SKIN_T, SHADOW_SKIN, paint=0.06)
+    lip = toon("TLip", (0.62, 0.26, 0.22), (0.22, 0.07, 0.07), paint=0.03)
+    hairm = toon("THair", (0.035, 0.03, 0.035), (0.008, 0.006, 0.01), hi=(0.14, 0.09, 0.09), rim=(0.9, 0.45, 0.25), rim_amt=0.3, paint=0.05)
+    wrap = toon("TWrap", (0.76, 0.68, 0.54), (0.23, 0.18, 0.16), paint=0.3)
+    inkm = flat("TInk", (0.22, 0.09, 0.07))
+    V = [(0, 0, 0.95), (0, 0.0, 1.25), (0, 0, 1.5), (-0.17, 0, 1.45), (0.17, 0, 1.45),
          (-0.1, 0, 0.5), (0.1, 0, 0.5), (-0.1, 0.02, 0.08), (0.1, 0.02, 0.08)]
-    E = [(0, 1), (1, 2), (2, 3), (2, 4), (3, 5), (4, 6), (5, 7), (6, 8), (0, 9), (0, 10), (9, 11), (10, 12)]
-    R = [(0.17, 0.13), (0.18, 0.13), (0.07, 0.07), (0.08, 0.08), (0.08, 0.08), (0.06, 0.06), (0.06, 0.06),
-         (0.045, 0.045), (0.045, 0.045), (0.08, 0.08), (0.08, 0.08), (0.06, 0.06), (0.06, 0.06)]
+    E = [(0, 1), (1, 2), (2, 3), (2, 4), (0, 5), (0, 6), (5, 7), (6, 8)]
+    R = [(0.17, 0.13), (0.17, 0.12), (0.065, 0.065), (0.075, 0.075), (0.075, 0.075),
+         (0.08, 0.08), (0.08, 0.08), (0.06, 0.06), (0.06, 0.06)]
     skin_body("t_body", inner, root, V, E, R)
-    robe("t_cloak", cloak, root, (0, 0.03, 1.5), 0.2, 0.5, 1.42, folds=13, fold_depth=0.035, flare=0.05)
-    hand = obj_add("sphere", "t_hand", loc=(0.24, -0.22, 0.98), scale=(0.045, 0.055, 0.06), mat=skin, parent=root)
+    robe("t_cloak", cloak, root, (0, 0.03, 1.48), 0.19, 0.52, 1.4, folds=15, fold_depth=0.045, flare=0.05)
+    # right arm can reach out (coin toss); left hidden under the cloak
+    tr_sh, tr_el = arm("t_armR", root, (0.2, 0, 1.43), (0.03, -0.03, -0.25), (0.0, -0.14, -0.15), 0.05, 0.045,
+                       cloak, skin, hand_rot=(20, 0, 0), hand_size=0.85, curl=0.7)
+    hand_obj = tr_el
     bundle = obj_add("cyl", "t_bundle", loc=(0.05, 0.28, 1.25), rot=(0, 28, 0), scale=(0.05, 0.05, 0.8), mat=wrap, parent=root)
     for i in range(5):
         obj_add("torus", f"t_tie{i}", loc=(0, 0, -0.7 + i * 0.35), scale=(1.1, 1.1, 1), mat=cloak, parent=bundle,
                 major_radius=1.0, minor_radius=0.15)
     coin = obj_add("cyl", "t_coin", loc=(0, 0, 0), rot=(90, 0, 0), scale=(0.05, 0.05, 0.008),
                    mat=toon("Gold", (1.0, 0.72, 0.20), (0.35, 0.18, 0.04), hi=(1, 0.95, 0.6), rim=(1, 0.9, 0.5), rim_amt=0.6, paint=0.0))
-    head = empty("t_head", loc=(0, 0, 1.58), parent=root)
-    obj_add("cyl", "t_neck", loc=(0, 0.01, 0.03), scale=(0.055, 0.055, 0.09), mat=skin, parent=head)
-    sculpt_head("t_face", skin, head, (0, 0, 0.24), size=(0.135, 0.15, 0.185), jaw=0.32, chin=0.04,
-                brow=0.04, cheek=0.06, socket=0.06)
-    nose("t_nose", skin, head, (0, -0.142, 0.27), length=0.06, width=0.02, bulb=0.95)
+    head = empty("t_head", loc=(0, 0, 1.56), parent=root)
+    obj_add("cone", "t_neck", loc=(0, 0.01, 0.03), scale=(0.058, 0.055, 0.09), mat=skin, parent=head, radius1=1.0, radius2=0.85)
+    sculpt_head("t_face", skin, head, (0, 0, 0.24), size=(0.132, 0.148, 0.18), jaw=0.34, chin=0.045,
+                brow=0.05, cheek=0.08, socket=0.07)
+    nose("t_nose", skin, head, (0, -0.14, 0.275), length=0.06, width=0.019, bulb=0.95)
     lids = []
     for s in (-1, 1):
-        p, lid = eye_with_lid(f"t_eye{s}", head, (0.05 * s, -0.118, 0.262), 0.021, (0.85, 0.50, 0.10), skin, white_mat(f"TW{s}"), flat)
-        lid.rotation_euler = (math.radians(-38), 0, 0)   # narrowed, intense look
+        p, lid = eye_with_lid(f"t_eye{s}", head, (0.049 * s, -0.115, 0.262), 0.021, (0.80, 0.46, 0.10), skin, white_mat(f"TW{s}"), flat)
+        lid.rotation_euler = (math.radians(-36), 0, math.radians(-10 * s))   # narrowed, determined
+        lower_lid(f"t_llid{s}", p, 0.021, skin)
         lids.append(lid)
-        hair_strand(f"t_brow{s}", head, [(0.025 * s, -0.142, 0.3), (0.055 * s, -0.145, 0.312), (0.085 * s, -0.128, 0.305)], 0.006, hairm)
-    obj_add("cube", "t_scar", loc=(-0.062, -0.121, 0.205), rot=(0, 50, 18), scale=(0.032, 0.0025, 0.0018),
-            mat=flat("Scar", (0.45, 0.10, 0.10)), parent=head)
-    mouth = obj_add("sphere", "t_mouth", loc=(0, -0.134, 0.152), scale=(0.022, 0.007, 0.0035),
-                    mat=flat("TMouth", (0.38, 0.12, 0.12)), parent=head)
-    # dark hair: fringe strands sweeping across the forehead + locks framing the face
-    for k in range(16):
-        a = (k - 7.5) / 7.5
-        hair_strand(f"t_fringe{k}", head, [(a * 0.1, -0.04, 0.42), (a * 0.11 - 0.02, -0.135, 0.37),
-                                            (a * 0.12 - 0.035, -0.15, 0.32 + abs(a) * 0.04 + (k % 3) * 0.008)], 0.011, hairm)
-    for s in (-1, 1):
         for k in range(3):
-            hair_strand(f"t_lock{s}{k}", head, [(0.11 * s, -0.08 + k * 0.03, 0.36), (0.13 * s, -0.09 + k * 0.03, 0.22),
-                                                 (0.12 * s, -0.06 + k * 0.03, 0.05)], 0.02, hairm)
-    obj_add("sphere", "t_hairtop", loc=(0, 0.02, 0.33), scale=(0.15, 0.16, 0.12), mat=hairm, parent=head)
-    # hood: open shell around the head
+            hair_strand(f"t_brow{s}{k}", head, [(0.022 * s, -0.142, 0.296 + k * 0.002), (0.052 * s, -0.146, 0.31 + k * 0.002),
+                                                 (0.084 * s, -0.128, 0.303 - k * 0.003)], 0.0045, hairm)
+        ink_line(f"t_lash{s}", head, [(0.032 * s, -0.135, 0.272), (0.05 * s, -0.139, 0.276), (0.072 * s, -0.128, 0.268)], inkm, 0.0018)
+    # thin scar across the left cheek
+    ink_line("t_scar", head, [(-0.05, -0.13, 0.235), (-0.068, -0.122, 0.205), (-0.082, -0.11, 0.178)], flat("Scar", (0.5, 0.14, 0.12)), 0.0022)
+    jaw, mouth = mouth_rig("t_mouth", head, (0, -0.132, 0.158), 0.022, lip, flat("TMouthIn", (0.12, 0.03, 0.03)), full=1.0)
+    # hair: cap + side-swept fringe clumps + locks framing the face
+    hair_cap("t_haircap", head, (0, 0.005, 0.255), (0.142, 0.158, 0.19), hairm, front_cut=0.35)
+    for k in range(9):
+        a = (k - 4) / 4
+        lock(f"t_fringe{k}", head, (a * 0.08 + 0.02, -0.07, 0.43), (a * 0.1 - 0.01, -0.14, 0.38),
+             (a * 0.11 - 0.05, -0.15, 0.31 + abs(a) * 0.04 + (k % 3) * 0.01), 0.018, hairm)
+    for s in (-1, 1):
+        for k in range(4):
+            lock(f"t_lock{s}{k}", head, (0.11 * s, -0.08 + k * 0.03, 0.37), (0.135 * s, -0.09 + k * 0.03, 0.22),
+                 (0.125 * s - 0.01 * k * s, -0.06 + k * 0.035, 0.04 + k * 0.02), 0.018, hairm)
+    # hood: soft fabric shell, wide face opening, falling onto the shoulders
     import bmesh as _bm
     me = bpy.data.meshes.new("t_hoodm")
     bm = _bm.new()
-    _bm.ops.create_uvsphere(bm, u_segments=40, v_segments=20, radius=1.0)
-    # remove the face opening (front, between chin and forehead)
-    kill = [v for v in bm.verts if v.co.y < -0.35 and -0.75 < v.co.z < 0.62 and abs(v.co.x) < 0.8]
+    _bm.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=1.0)
+    kill = [v for v in bm.verts if v.co.y < -0.2 and -0.9 < v.co.z < 0.55 and abs(v.co.x) < 0.86]
     _bm.ops.delete(bm, geom=kill, context="VERTS")
     for v in bm.verts:
-        v.co.x *= 0.21
-        v.co.y = v.co.y * 0.24 + 0.02
-        v.co.z = v.co.z * 0.27
+        x, y, z = v.co
+        sag = max(0.0, -z) ** 2 * 0.25            # fabric widens as it falls
+        peak = max(0.0, z - 0.6) * 0.35 * max(0.0, y)   # soft point at the back-top
+        v.co.x = x * (0.235 + sag)
+        v.co.y = y * (0.265 + sag) + 0.03 + peak
+        v.co.z = z * 0.3 + peak * 0.6
     bm.to_mesh(me)
     bm.free()
     hood = bpy.data.objects.new("t_hood", me)
     bpy.context.collection.objects.link(hood)
     hood.parent = head
-    hood.location = (0, 0.01, 0.27)
+    hood.location = (0, 0.012, 0.255)
     me.materials.append(cloak)
     for p in me.polygons:
         p.use_smooth = True
-    hood.modifiers.new("sol", "SOLIDIFY").thickness = 0.025
+    hood.modifiers.new("sol", "SOLIDIFY").thickness = 0.012
     sd = hood.modifiers.new("subd", "SUBSURF")
-    sd.levels = sd.render_levels = 1
-    return root, head, mouth, hand, coin, lids
+    sd.levels = sd.render_levels = 2
+    # drape from the hood down over the shoulders
+    robe("t_hoodfall", cloak, head, (0, 0.05, 0.02), 0.16, 0.3, 0.14, folds=9, fold_depth=0.02)
+    # fabric fold lines on the hood
+    for k, (x, y) in enumerate(((-0.12, 0.08), (0.12, 0.08), (0.0, 0.2))):
+        ink_line(f"t_hoodfold{k}", head, [(x * 0.8, y - 0.05, 0.5), (x, y, 0.38), (x * 1.2, y + 0.02, 0.18)], inkm, 0.0018)
+    return dict(root=root, head=head, jaw=jaw, mouth=mouth, lids=lids, hand=hand_obj, coin=coin, armR=(tr_sh, tr_el))
 
 
 # ---------------------------------------------------------------- animation
@@ -600,16 +639,6 @@ def blink(lids, frames, rest_deg):
             key(lid, "rotation_euler", fr - 1, (math.radians(rest_deg), 0, 0))
             key(lid, "rotation_euler", fr, (math.radians(-95), 0, 0))
             key(lid, "rotation_euler", fr + 1, (math.radians(rest_deg), 0, 0))
-
-
-def lipsync(mouth, line, start_s, open_amt):
-    env = envelope(os.path.join(HERE, "lines", line + ".wav"))
-    base = tuple(mouth.scale)
-    key(mouth, "scale", f(start_s) - 1, base, "CONSTANT")
-    for i, v in enumerate(env):
-        z = base[2] * (1 + v * open_amt)
-        key(mouth, "scale", f(start_s) + i, (base[0] * (1 - 0.25 * v), base[1], z), "CONSTANT")
-    key(mouth, "scale", f(start_s) + len(env), base, "CONSTANT")
 
 
 def camera(name, lens, loc, look, focus, fstop=2.0):
@@ -627,77 +656,135 @@ def camera(name, lens, loc, look, focus, fstop=2.0):
     return c, tgt
 
 
-def animate(ferry, trav, boat):
-    froot, fhead, fmouth, flids = ferry
-    troot, thead, tmouth, thand, coin, tlids = trav
-    sc = bpy.context.scene
+def lipsync(rig, line, start_s, amt):
+    """Jaw opens with the voice loudness; mouth interior grows with it."""
+    jaw, inner = rig
+    env = envelope(os.path.join(HERE, "lines", line + ".wav"))
+    base = tuple(inner.scale)
+    s0 = f(start_s)
+    key(jaw, "rotation_euler", s0 - 1, (0, 0, 0))
+    key(inner, "scale", s0 - 1, base)
+    for i, v in enumerate(env):
+        v = v ** 0.8
+        key(jaw, "rotation_euler", s0 + i, (math.radians(-amt * v), 0, 0))
+        key(inner, "scale", s0 + i, (base[0] * (1 - 0.2 * v), base[1], base[2] * (1 + 3.2 * v)))
+    key(jaw, "rotation_euler", s0 + len(env), (0, 0, 0))
+    key(inner, "scale", s0 + len(env), base)
 
-    # traveller walks in along the dock during the wide shot
+
+def idle(obj, path, base, amp, period, t0, t1, phase=0.0, axis=0):
+    """Gentle sine motion added on one axis (breathing / sway)."""
+    t = t0
+    while t <= t1:
+        v = list(base)
+        v[axis] += amp * math.sin(2 * math.pi * (t / period) + phase)
+        key(obj, path, f(t), tuple(v))
+        t += period / 4
+
+
+def eye_darts(eyes, times, seed=1):
+    import random
+    rnd = random.Random(seed)
+    for t in times:
+        dx, dz = rnd.uniform(-8, 8), rnd.uniform(-4, 4)
+        for e in eyes:
+            key(e, "rotation_euler", f(t), (math.radians(dz), 0, math.radians(dx)), "CONSTANT")
+
+
+def animate(ferry, trav, boat):
+    froot, fhead, flids = ferry["root"], ferry["head"], ferry["lids"]
+    troot, thead, tlids, coin = trav["root"], trav["head"], trav["lids"], trav["coin"]
+    t_sh, t_el = trav["armR"]
+    f_sh, f_el = ferry["armR"]
+    feyes = [bpy.data.objects["f_eye-1"], bpy.data.objects["f_eye1"]]
+    teyes = [bpy.data.objects["t_eye-1"], bpy.data.objects["t_eye1"]]
+
+    # ---- traveller walks in (with body bob), then stands still
     key(troot, "location", f(0.0), (0.2, -6.5, 0.06))
     key(troot, "location", f(3.2), (0.2, -1.2, 0.06))
-    for i in range(0, 8):  # walking bob
+    for i in range(0, 8):
         t = i * 0.4
-        key(troot, "rotation_euler", f(t), (0, math.radians(3 if i % 2 else -3), math.pi))
-    key(troot, "rotation_euler", f(3.3), (0, 0, math.pi))
-    # ferryman turns his head toward her when she speaks
-    key(fhead, "rotation_euler", f(0), (math.radians(4), 0, math.radians(55)))
-    key(fhead, "rotation_euler", f(3.0), (math.radians(4), 0, math.radians(55)))
-    key(fhead, "rotation_euler", f(4.6), (math.radians(-3), 0, math.radians(-30)))
-    key(fhead, "rotation_euler", f(12.5), (math.radians(-2), 0, math.radians(-35)))
-    key(fhead, "rotation_euler", f(14.2), (math.radians(14), 0, math.radians(-20)))   # looks down at the coin
-    key(fhead, "rotation_euler", f(16.0), (math.radians(-4), 0, math.radians(-35)))
-    key(fhead, "rotation_euler", f(23.3), (math.radians(-4), 0, math.radians(-35)))
-    key(fhead, "rotation_euler", f(24.0), (math.radians(12), 0, math.radians(-30)))  # nod
-    key(fhead, "rotation_euler", f(24.6), (math.radians(-3), 0, math.radians(-30)))
-    # face the ferryman's body toward her a bit later
-    key(froot, "rotation_euler", f(0), (0, 0, math.radians(35)))
-    # he stands up at "Get in the boat"
-    key(froot, "location", f(24.6), (-0.7, 1.6, 0.06))
-    key(froot, "location", f(25.6), (-0.7, 1.6, 0.36))
-    # traveller head: slight tilt/defiance
-    key(thead, "rotation_euler", f(3.5), (0, 0, 0))
-    key(thead, "rotation_euler", f(20.0), (math.radians(-6), 0, math.radians(6)))
-    key(thead, "rotation_euler", f(22.5), (math.radians(4), 0, math.radians(-4)))
+        key(troot, "rotation_euler", f(t), (0, math.radians(2.5 if i % 2 else -2.5), math.pi))
+    key(troot, "rotation_euler", f(3.4), (0, 0, math.pi))
+    key(troot, "rotation_euler", f(25.9), (0, 0, math.pi), "CONSTANT")
 
-    # coin: she flicks it, it lands and rolls on the planks
+    # ---- ferryman: looks out at the river, then turns to her
+    hk = [(0, 4, 55), (3.0, 4, 55), (4.4, -2, -25), (6.8, -4, -30), (8.9, 2, -34), (10.6, -3, -28),
+          (12.5, -2, -32), (14.1, 15, -18), (15.4, 12, -20), (16.2, -4, -32), (18.0, 3, -36), (19.6, -2, -30),
+          (23.3, -4, -32), (24.0, 13, -28), (24.6, -3, -30)]
+    for t, rx, rz in hk:
+        key(fhead, "rotation_euler", f(t), (math.radians(rx), 0, math.radians(rz)))
+    key(froot, "rotation_euler", f(0), (0, 0, math.radians(35)))
+    key(froot, "rotation_euler", f(25.9), (0, 0, math.radians(35)), "CONSTANT")
+    # breathing / body sway
+    idle(froot, "scale", (1, 1, 1), 0.006, 3.6, 0, 24.5, axis=2)
+    # ferryman's hand tightens on the pole when he refuses
+    key(f_sh, "rotation_euler", f(6.8), (0, 0, 0))
+    key(f_sh, "rotation_euler", f(7.4), (math.radians(-6), 0, math.radians(4)))
+    key(f_sh, "rotation_euler", f(19.6), (math.radians(-6), 0, math.radians(4)))
+    key(f_sh, "rotation_euler", f(20.4), (0, 0, 0))
+    # he gets up at "Get in the boat": lean forward, push, rise
+    key(froot, "location", f(24.4), (-0.7, 1.6, 0.06))
+    key(froot, "rotation_euler", f(24.4), (0, 0, math.radians(35)))
+    key(froot, "rotation_euler", f(24.9), (math.radians(-14), 0, math.radians(35)))
+    key(froot, "location", f(25.6), (-0.7, 1.55, 0.36))
+    key(froot, "rotation_euler", f(25.6), (0, 0, math.radians(35)))
+
+    # ---- traveller acting
+    key(thead, "rotation_euler", f(3.4), (math.radians(4), 0, math.radians(-6)))
+    key(thead, "rotation_euler", f(4.1), (math.radians(-3), 0, 0))
+    key(thead, "rotation_euler", f(6.4), (math.radians(-2), 0, math.radians(3)))
+    key(thead, "rotation_euler", f(12.6), (math.radians(-5), 0, math.radians(5)))
+    key(thead, "rotation_euler", f(14.0), (math.radians(3), 0, 0))
+    key(thead, "rotation_euler", f(20.2), (math.radians(-7), 0, math.radians(6)))
+    key(thead, "rotation_euler", f(21.4), (math.radians(2), 0, math.radians(-3)))
+    key(thead, "rotation_euler", f(23.8), (math.radians(5), 0, math.radians(-2)))
+    idle(troot, "scale", (1, 1, 1), 0.005, 3.2, 3.4, 25.8, phase=1.0, axis=2)
+    # coin toss: arm raises and flicks forward
+    key(t_sh, "rotation_euler", f(12.4), (0, 0, 0))
+    key(t_sh, "rotation_euler", f(12.9), (math.radians(55), 0, math.radians(-10)))
+    key(t_el, "rotation_euler", f(12.9), (math.radians(20), 0, 0))
+    key(t_sh, "rotation_euler", f(13.15), (math.radians(80), 0, math.radians(-8)))
+    key(t_el, "rotation_euler", f(13.15), (math.radians(-10), 0, 0))
+    key(t_sh, "rotation_euler", f(14.2), (math.radians(30), 0, 0))
+    key(t_sh, "rotation_euler", f(15.2), (0, 0, 0))
+    key(t_el, "rotation_euler", f(15.2), (0, 0, 0))
+
+    # coin flight: from her hand, spinning, lands and rolls between them
     coin.parent = None
-    key(coin, "location", f(13.0), (0.25, -0.9, 1.3))
-    key(coin, "location", f(13.4), (0.3, -0.3, 1.9))
+    key(coin, "location", f(0), (0.25, -0.9, -5), "CONSTANT")
+    key(coin, "location", f(13.1), (0.25, -0.9, -5), "CONSTANT")
+    key(coin, "location", f(13.15), (0.12, -0.85, 1.3))
+    key(coin, "location", f(13.5), (0.25, -0.3, 1.7))
     key(coin, "location", f(13.8), (0.35, 0.2, 0.08))
-    key(coin, "location", f(14.0), (0.36, 0.3, 0.22))
+    key(coin, "location", f(14.0), (0.36, 0.3, 0.2))
     key(coin, "location", f(14.2), (0.37, 0.4, 0.08))
     key(coin, "location", f(15.0), (0.40, 0.7, 0.08))
-    key(coin, "rotation_euler", f(13.0), (math.radians(90), 0, 0))
+    key(coin, "rotation_euler", f(13.15), (math.radians(90), 0, 0))
     key(coin, "rotation_euler", f(13.8), (math.radians(90 + 900), 0, 0))
     key(coin, "rotation_euler", f(14.2), (math.radians(1080), 0, math.radians(30)))
     key(coin, "rotation_euler", f(15.0), (math.radians(1080 - 85), 0, math.radians(60)))
-    coin.location = (0.25, -0.9, 1.3)
-    key(coin, "location", f(0), (0.25, -0.9, -5))  # hidden before the throw
-    key(coin, "location", f(12.9), (0.25, -0.9, -5), "CONSTANT")
 
-    # boat bobbing all the time, then leaves in the last shot
+    # ---- boat bobbing, then leaving
     for i in range(0, int(END_S * 2) + 1):
         t = i / 2
         key(boat, "rotation_euler", f(t), (math.radians(1.5 * math.sin(i * 1.3)), math.radians(2 * math.sin(i * 0.9)), 0))
     key(boat, "location", f(26.0), (2.9, -1.0, -0.45))
     key(boat, "location", f(31.0), (3.6, 12.0, -0.45))
-    # hold facing directions until the boat shot
-    key(troot, "rotation_euler", f(25.9), (0, 0, math.pi), "CONSTANT")
-    key(froot, "rotation_euler", f(25.9), (0, 0, math.radians(35)), "CONSTANT")
-    # put both characters in the boat for the last shot
     key(troot, "location", f(25.9), (0.2, -1.2, 0.06), "CONSTANT")
-    key(troot, "location", f(26.0), (0, 0, 0), "CONSTANT")
-    key(froot, "location", f(25.9), (-0.7, 1.6, 0.36), "CONSTANT")
-    key(froot, "location", f(26.0), (0, 0, 0), "CONSTANT")
+    key(froot, "location", f(25.9), (-0.7, 1.55, 0.36), "CONSTANT")
 
-    # blinks and lip sync
-    blink(flids, [f(t) for t in (2.0, 9.2, 13.6, 18.7, 25.0)], -28)
-    blink(tlids, [f(t) for t in (5.8, 11.0, 15.2, 21.9)], -38)
+    # ---- eyes: blinks, darts, lip sync
+    blink(flids, [f(t) for t in (2.0, 6.6, 9.2, 13.6, 18.7, 22.6, 25.0)], -22)
+    blink(tlids, [f(t) for t in (3.6, 5.8, 11.0, 15.2, 19.4, 21.9)], -36)
+    eye_darts(feyes, [0.5, 2.6, 4.5, 8.0, 10.2, 12.0, 14.1, 15.6, 17.2, 19.0, 21.0, 23.6], seed=3)
+    eye_darts(teyes, [3.5, 5.0, 7.5, 9.6, 11.8, 14.0, 16.4, 18.2, 20.6, 22.8], seed=7)
     for line, who, t in LINES:
-        lipsync(fmouth if who == "ferry" else tmouth, line, t, 2.6)
+        lipsync((ferry["jaw"], ferry["mouth"]) if who == "ferry" else (trav["jaw"], trav["mouth"]), line, t,
+                14 if who == "ferry" else 16)
 
-    # last shot: parent both into the boat via child-of constraints
-    for r, off in ((troot, (0, -1.1, 0.25)), (froot, (0, 1.0, 0.2))):
+    # ---- last shot: both ride in the boat
+    for r in (troot, froot):
         c = r.constraints.new("CHILD_OF")
         c.target = boat
         c.use_rotation_x = c.use_rotation_y = c.use_rotation_z = False
@@ -706,12 +793,10 @@ def animate(ferry, trav, boat):
         r.keyframe_insert('constraints["%s"].influence' % c.name, frame=f(25.9))
         c.influence = 1
         r.keyframe_insert('constraints["%s"].influence' % c.name, frame=f(26.0))
-        # local offset inside the boat
         for fc in _fcurves(r.animation_data):
             if fc.data_path == 'constraints["%s"].influence' % c.name:
                 for kp in fc.keyframe_points:
                     kp.interpolation = "CONSTANT"
-    # positions inside boat after 26s (relative to boat via constraint)
     key(troot, "location", f(26.0), (0, 1.1, 0.25), "CONSTANT")
     key(froot, "location", f(26.0), (0, -1.0, 0.3), "CONSTANT")
     key(froot, "rotation_euler", f(26.0), (0, 0, math.pi), "CONSTANT")

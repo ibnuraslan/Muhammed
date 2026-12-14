@@ -208,3 +208,124 @@ def robe(name, mat, parent, loc, top_r, bot_r, height, folds=9, fold_depth=0.03,
     sol = o.modifiers.new("sol", "SOLIDIFY")
     sol.thickness = 0.02
     return _smooth(o, 1)
+
+
+# ---------------------------------------------------------------- detail parts (v2)
+def lower_lid(name, piv, size, skin):
+    """Lower lid shell under the eyeball (gives the eye a real almond shape)."""
+    me = bpy.data.meshes.new(name + "m")
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=size * 1.1)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > size * 0.02], context="VERTS")
+    bm.to_mesh(me)
+    bm.free()
+    o = _link(bpy.data.objects.new(name, me), piv)
+    o.data.materials.append(skin)
+    for p in me.polygons:
+        p.use_smooth = True
+    o.modifiers.new("t", "SOLIDIFY").thickness = size * 0.12
+    o.rotation_euler = (math.radians(32), 0, 0)
+    return o
+
+
+def ellipsoid(name, parent, loc, scale, mat, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1.0)
+    o = bpy.context.active_object
+    o.name = name
+    o.parent = parent
+    o.location = loc
+    o.scale = scale
+    o.rotation_euler = [math.radians(a) for a in rot]
+    o.data.materials.append(mat)
+    bpy.ops.object.shade_smooth()
+    return o
+
+
+def mouth_rig(name, head, loc, width, lip_mat, inner_mat, full=1.0):
+    """Upper lip, lower lip on a jaw pivot, dark mouth interior.
+
+    Returns (jaw, interior): lipsync rotates jaw down and scales interior.
+    """
+    root = bpy.data.objects.new(name, None)
+    _link(root, head)
+    root.location = loc
+    ellipsoid(name + "_upper", root, (0, 0, 0.004), (width, width * 0.28, width * 0.16 * full), lip_mat)
+    inner = ellipsoid(name + "_inner", root, (0, 0.004, -0.002), (width * 0.85, width * 0.2, width * 0.06), inner_mat)
+    jaw = bpy.data.objects.new(name + "_jaw", None)
+    _link(jaw, root)
+    jaw.location = (0, 0.03, 0.0)
+    ellipsoid(name + "_lower", jaw, (0, -0.03, -0.006), (width * 0.85, width * 0.3, width * 0.2 * full), lip_mat)
+    return jaw, inner
+
+
+def ink_line(name, parent, pts, mat, radius=0.0016):
+    """A hand-drawn looking line (wrinkles, creases)."""
+    return hair_strand(name, parent, pts, radius, mat, taper=True)
+
+
+def hand(name, parent, loc, rot, skin, size=1.0, curl=0.6, spread=0.12):
+    """Palm + 4 curled fingers + thumb, built from tapered curve tubes."""
+    h = bpy.data.objects.new(name, None)
+    _link(h, parent)
+    h.location = loc
+    h.rotation_euler = [math.radians(a) for a in rot]
+    s = size
+    ellipsoid(name + "_palm", h, (0, 0, 0), (0.042 * s, 0.018 * s, 0.05 * s), skin)
+    for i in range(4):
+        x = (i - 1.5) * 0.019 * s
+        L = (0.045 + (0.008 if i in (1, 2) else 0)) * s
+        a = curl
+        pts = [(x, 0, -0.04 * s), (x + (i - 1.5) * spread * 0.02, -L * 0.45 * a, -0.04 * s - L * (1 - 0.5 * a)),
+               (x + (i - 1.5) * spread * 0.03, -L * 0.95 * a, -0.04 * s - L * (1 - 0.9 * a) * 1.1)]
+        f_ = hair_strand(f"{name}_f{i}", h, pts, 0.0085 * s, skin, taper=False)
+        f_.data.splines[0].bezier_points[-1].radius = 0.75
+    hair_strand(f"{name}_thumb", h, [(0.035 * s, -0.01, -0.0), (0.05 * s, -0.03 * s, -0.025 * s), (0.04 * s, -0.045 * s, -0.045 * s)],
+                0.01 * s, skin, taper=False)
+    return h
+
+
+def arm(name, parent, shoulder, upper, lower, r1, r2, sleeve_mat, skin, hand_rot=(0, 0, 0), hand_size=1.0, curl=0.6):
+    """Shoulder pivot -> upper arm -> elbow pivot -> forearm -> hand. Returns (shoulder, elbow)."""
+    sh = bpy.data.objects.new(name + "_sh", None)
+    _link(sh, parent)
+    sh.location = shoulder
+    skin_body(name + "_up", sleeve_mat, sh, [(0, 0, 0), upper], [(0, 1)], [(r1, r1), (r1 * 0.9, r1 * 0.9)], level=1)
+    el = bpy.data.objects.new(name + "_el", None)
+    _link(el, sh)
+    el.location = upper
+    skin_body(name + "_lo", sleeve_mat, el, [(0, 0, 0), lower], [(0, 1)], [(r1 * 0.9, r1 * 0.9), (r2, r2)], level=1)
+    ellipsoid(name + "_shj", sh, (0, 0, 0), (r1 * 1.15, r1 * 1.15, r1 * 1.1), sleeve_mat)   # shoulder joint
+    ellipsoid(name + "_elj", el, (0, 0, 0), (r1 * 0.98, r1 * 0.98, r1 * 0.98), sleeve_mat)  # elbow joint
+    hand(name + "_hand", el, (lower[0], lower[1], lower[2] - 0.03), hand_rot, skin, hand_size, curl)
+    return sh, el
+
+
+def hair_cap(name, parent, loc, size, mat, front_cut=0.25):
+    """Shell of hair over the skull (everything above the hairline)."""
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=1.0)
+    kill = [v for v in bm.verts if v.co.z < -0.1 or (v.co.y < -0.55 and v.co.z < front_cut)]
+    bmesh.ops.delete(bm, geom=kill, context="VERTS")
+    for v in bm.verts:
+        v.co = Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2]))
+    bm.to_mesh(me)
+    bm.free()
+    o = _link(bpy.data.objects.new(name, me), parent)
+    o.location = loc
+    o.data.materials.append(mat)
+    o.modifiers.new("t", "SOLIDIFY").thickness = 0.012
+    return _smooth(o, 1)
+
+
+def lock(name, parent, root, mid, tip, width, mat, twist=0.0):
+    """A flattened, tapered clump of hair (painted-lock look)."""
+    o = hair_strand(name, parent, [root, mid, tip], width, mat, taper=True)
+    o.data.bevel_resolution = 1
+    o.data.extrude = 0.0
+    o.scale = (1, 1, 1)
+    for bp in o.data.splines[0].bezier_points:
+        bp.tilt = twist
+    # flatten the tube into a ribbon-ish lock
+    o.data.bevel_mode = "ROUND"
+    return o
