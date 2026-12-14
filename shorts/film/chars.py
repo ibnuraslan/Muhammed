@@ -181,7 +181,7 @@ def skin_body(name, mat, parent, verts, edges, radii, level=2):
     return o
 
 
-def robe(name, mat, parent, loc, top_r, bot_r, height, folds=9, fold_depth=0.03, flare=0.0):
+def robe(name, mat, parent, loc, top_r, bot_r, height, folds=9, fold_depth=0.03, flare=0.0, gap=0.0):
     """Hanging cloth: a tube that widens downward with vertical folds."""
     me = bpy.data.meshes.new(name)
     bm = bmesh.new()
@@ -198,7 +198,12 @@ def robe(name, mat, parent, loc, top_r, bot_r, height, folds=9, fold_depth=0.03,
                                       -t * height)))
         rings.append(ring)
     for j in range(rows):
+        t = j / rows
         for i in range(seg):
+            a = 2 * math.pi * (i + 0.5) / seg
+            # front opening (faces toward -Y) that widens toward the hem
+            if gap and math.sin(a) < 0 and abs(math.cos(a)) < gap * (0.35 + 0.65 * t):
+                continue
             bm.faces.new((rings[j][i], rings[j][(i + 1) % seg], rings[j + 1][(i + 1) % seg], rings[j + 1][i]))
     bm.to_mesh(me)
     bm.free()
@@ -329,3 +334,18 @@ def lock(name, parent, root, mid, tip, width, mat, twist=0.0):
     # flatten the tube into a ribbon-ish lock
     o.data.bevel_mode = "ROUND"
     return o
+
+
+def leg(name, parent, hip, thigh, shin, r1, r2, mat, boot_mat):
+    """Hip pivot -> thigh -> knee pivot -> shin -> boot. Returns (hip, knee)."""
+    hp = bpy.data.objects.new(name + "_hip", None)
+    _link(hp, parent)
+    hp.location = hip
+    skin_body(name + "_th", mat, hp, [(0, 0, 0), (0, 0, -thigh)], [(0, 1)], [(r1, r1), (r1 * 0.85, r1 * 0.85)], level=1)
+    kn = bpy.data.objects.new(name + "_knee", None)
+    _link(kn, hp)
+    kn.location = (0, 0, -thigh)
+    ellipsoid(name + "_kj", kn, (0, 0, 0), (r1 * 0.85, r1 * 0.85, r1 * 0.85), mat)
+    skin_body(name + "_sh", mat, kn, [(0, 0, 0), (0, 0, -shin)], [(0, 1)], [(r1 * 0.85, r1 * 0.85), (r2, r2)], level=1)
+    ellipsoid(name + "_boot", kn, (0, -0.05, -shin - 0.02), (r2 * 1.15, r2 * 2.2, r2 * 0.85), boot_mat)
+    return hp, kn

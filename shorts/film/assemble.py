@@ -10,6 +10,7 @@ import make_short as ms  # caption engine (same style as the reference)
 ap = argparse.ArgumentParser()
 ap.add_argument("--frames", default=os.path.join(HERE, "render"))
 ap.add_argument("-o", "--out", default=os.path.join(HERE, "the_last_crossing.mp4"))
+ap.add_argument("--captions", action="store_true", help="burn in captions (off by default)")
 a = ap.parse_args()
 
 ass = ms.build_ass(ms.parse_script(os.path.join(HERE, "captions.txt")))
@@ -24,8 +25,8 @@ vf = (
     "eq=contrast=1.06:saturation=1.08,"
     "vignette=angle=0.55,"
     "noise=alls=4:allf=t,"
-    f"ass='{ass_path}':fontsdir='{fonts}',"
-    "fade=t=in:st=0:d=1.0,fade=t=out:st=29.6:d=1.4,format=yuv420p"
+    + (f"ass='{ass_path}':fontsdir='{fonts}'," if a.captions else "")
+    +     "fade=t=in:st=0:d=1.0,fade=t=out:st=33.4:d=1.6,format=yuv420p"
 )
 cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", "12", "-i", os.path.join(a.frames, "f_%04d.png"),
        "-i", os.path.join(HERE, "soundtrack.wav"), "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-maxrate", "8M", "-bufsize", "16M",

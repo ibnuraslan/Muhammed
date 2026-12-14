@@ -16,31 +16,29 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chars import (sculpt_head, nose, eye_with_lid, hair_strand, skin_body, robe, lower_lid,  # noqa: E402
-                   ellipsoid, mouth_rig, ink_line, hand, arm, hair_cap, lock)
+                   ellipsoid, mouth_rig, ink_line, hand, arm, hair_cap, lock, leg)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 12
 
 # ---------------------------------------------------------------- timeline
 # (shot, start_s, end_s)
-SHOTS = [
-    ("wide", 0.0, 3.5),
-    ("trav_mcu", 3.5, 6.5),
-    ("ferry_cu", 6.5, 13.0),
-    ("coin", 13.0, 15.5),
-    ("ferry_cu2", 15.5, 20.0),
-    ("trav_ecu", 20.0, 23.0),
-    ("ferry_ms", 23.0, 26.0),
-    ("boat_wide", 26.0, 31.0),
+SHOTS = [  # (name, start_s, end_s) - see STORYBOARD.md
+    ("s01_est", 0.0, 1.6), ("s02_rope", 1.6, 2.8), ("s03_boots", 2.8, 4.0), ("s04_trav", 4.0, 6.2),
+    ("s05_ferry_up", 6.2, 7.2), ("s06_ots", 7.2, 9.4), ("s07_sun", 9.4, 10.6), ("s08_ferry", 10.6, 13.0),
+    ("s09_eyes", 13.0, 13.7), ("s10_hand", 13.7, 14.4), ("s11_flick", 14.4, 15.4), ("s12_land", 15.4, 16.2),
+    ("s13_trav", 16.2, 17.9), ("s14_pov", 17.9, 18.7), ("s15_ferry", 18.7, 20.4), ("s16_profile", 20.4, 22.6),
+    ("s17_ecu", 22.6, 24.7), ("s18_react", 24.7, 25.6), ("s19_pickup", 25.6, 26.4), ("s20_toss", 26.4, 27.2),
+    ("s21_stand", 27.2, 29.6), ("s22_step", 29.6, 30.6), ("s23_push", 30.6, 31.5), ("s24_away", 31.5, 35.0),
 ]
 # dialogue: (file, speaker, start_s)
 LINES = [
-    ("l1", "trav", 4.0),
-    ("l2", "ferry", 7.0),
-    ("l3", "trav", 14.0),
-    ("l4", "ferry", 16.0),
-    ("l5", "trav", 20.4),
-    ("l6", "ferry", 23.8),
+    ("l1", "trav", 4.2),
+    ("l2", "ferry", 7.3),
+    ("l3", "trav", 16.4),
+    ("l4", "ferry", 18.9),
+    ("l5", "trav", 22.75),
+    ("l6", "ferry", 27.5),
 ]
 END_S = SHOTS[-1][2]
 
@@ -63,6 +61,7 @@ def toon(name, base, shadow, hi=None, rim=(1.0, 0.62, 0.35), rim_amt=0.35, paint
     warm rim is added where the key light grazes the form.
     """
     m = bpy.data.materials.new(name)
+    m.diffuse_color = (*base, 1)
     m.use_nodes = True
     nt = m.node_tree
     n, l = nt.nodes, nt.links
@@ -193,6 +192,7 @@ def toon(name, base, shadow, hi=None, rim=(1.0, 0.62, 0.35), rim_amt=0.35, paint
 
 def flat(name, color, strength=1.0, alpha=None):
     m = bpy.data.materials.new(name)
+    m.diffuse_color = (*color, 1)
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.clear()
@@ -218,8 +218,8 @@ def obj_add(kind, name, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1), mat=None,
         "sphere": lambda: bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, **kw),
         "ico": lambda: bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, **kw),
         "cube": lambda: bpy.ops.mesh.primitive_cube_add(**kw),
-        "cyl": lambda: bpy.ops.mesh.primitive_cylinder_add(vertices=32, **kw),
-        "cone": lambda: bpy.ops.mesh.primitive_cone_add(vertices=32, **kw),
+        "cyl": lambda: bpy.ops.mesh.primitive_cylinder_add(**({"vertices": 32} | kw)),
+        "cone": lambda: bpy.ops.mesh.primitive_cone_add(**({"vertices": 32} | kw)),
         "plane": lambda: bpy.ops.mesh.primitive_plane_add(**kw),
         "torus": lambda: bpy.ops.mesh.primitive_torus_add(**kw),
     }
@@ -302,86 +302,172 @@ TEAL_SH = (0.03, 0.10, 0.12)
 
 
 def build_world():
+    """Painted dusk sky: deep teal zenith -> rose -> amber horizon, with drifting clouds."""
     w = bpy.data.worlds.new("Dusk")
     bpy.context.scene.world = w
     w.use_nodes = True
     nt = w.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputWorld")
-    bg = nt.nodes.new("ShaderNodeBackground")
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    n, l = nt.nodes, nt.links
+    n.clear()
+    out = n.new("ShaderNodeOutputWorld")
+    bg = n.new("ShaderNodeBackground")
+    tc = n.new("ShaderNodeTexCoord")
+    sep = n.new("ShaderNodeSeparateXYZ")
+    l.new(tc.outputs["Generated"], sep.inputs[0])
+    mp = n.new("ShaderNodeMapRange")
+    mp.inputs["From Min"].default_value = 0.0
+    mp.inputs["From Max"].default_value = 0.6
+    l.new(sep.outputs["Z"], mp.inputs["Value"])
+    ramp = n.new("ShaderNodeValToRGB")
     cr = ramp.color_ramp
     cr.elements[0].position = 0.0
-    cr.elements[0].color = (0.95, 0.38, 0.12, 1)    # horizon glow
-    cr.elements[1].position = 0.35
-    cr.elements[1].color = (0.015, 0.045, 0.065, 1)   # deep teal dusk
-    e = cr.elements.new(0.12)
-    e.color = (0.40, 0.14, 0.10, 1)
-    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
-    mp = nt.nodes.new("ShaderNodeMapRange")
-    mp.inputs["From Min"].default_value = 0.0
-    mp.inputs["From Max"].default_value = 0.55
-    nt.links.new(sep.outputs["Z"], mp.inputs["Value"])
-    nt.links.new(mp.outputs["Result"], ramp.inputs[0])
-    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
+    cr.elements[0].color = (1.0, 0.45, 0.13, 1)      # amber horizon
+    cr.elements[1].position = 0.55
+    cr.elements[1].color = (0.008, 0.03, 0.05, 1)    # deep teal zenith
+    for pos, col in ((0.06, (0.85, 0.25, 0.12)), (0.16, (0.36, 0.10, 0.13)), (0.3, (0.05, 0.09, 0.13))):
+        e = cr.elements.new(pos)
+        e.color = (*col, 1)
+    l.new(mp.outputs["Result"], ramp.inputs[0])
+    # clouds: stretched noise bands, lit warm from below near the horizon
+    mapping = n.new("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (1.2, 1.2, 7.0)
+    l.new(tc.outputs["Generated"], mapping.inputs["Vector"])
+    cn = n.new("ShaderNodeTexNoise")
+    cn.inputs["Scale"].default_value = 3.0
+    cn.inputs["Detail"].default_value = 6.0
+    cn.inputs["Roughness"].default_value = 0.6
+    l.new(mapping.outputs["Vector"], cn.inputs["Vector"])
+    cramp = n.new("ShaderNodeValToRGB")
+    cramp.color_ramp.elements[0].position = 0.5
+    cramp.color_ramp.elements[1].position = 0.68
+    l.new(cn.outputs["Fac"], cramp.inputs[0])
+    band = n.new("ShaderNodeMapRange")          # clouds only in a band above the horizon
+    band.inputs["From Min"].default_value = 0.52
+    band.inputs["From Max"].default_value = 0.6
+    band.inputs["To Min"].default_value = 0.0
+    band.inputs["To Max"].default_value = 1.0
+    l.new(sep.outputs["Z"], band.inputs["Value"])
+    fade = n.new("ShaderNodeMapRange")
+    fade.inputs["From Min"].default_value = 0.68
+    fade.inputs["From Max"].default_value = 0.85
+    fade.inputs["To Min"].default_value = 1.0
+    fade.inputs["To Max"].default_value = 0.0
+    l.new(sep.outputs["Z"], fade.inputs["Value"])
+    m1 = n.new("ShaderNodeMath")
+    m1.operation = "MULTIPLY"
+    l.new(cramp.outputs["Color"], m1.inputs[0])
+    l.new(band.outputs["Result"], m1.inputs[1])
+    m2 = n.new("ShaderNodeMath")
+    m2.operation = "MULTIPLY"
+    l.new(m1.outputs[0], m2.inputs[0])
+    l.new(fade.outputs["Result"], m2.inputs[1])
+    ccol = n.new("ShaderNodeValToRGB")          # cloud colour by height: glowing underside -> dusky top
+    ccol.color_ramp.elements[0].color = (1.0, 0.5, 0.25, 1)
+    ccol.color_ramp.elements[1].color = (0.12, 0.07, 0.12, 1)
+    l.new(mp.outputs["Result"], ccol.inputs[0])
+    mix = n.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    l.new(m2.outputs[0], mix.inputs["Factor"])
+    l.new(ramp.outputs["Color"], mix.inputs["A"])
+    l.new(ccol.outputs["Color"], mix.inputs["B"])
+    l.new(mix.outputs["Result"], bg.inputs["Color"])
     bg.inputs["Strength"].default_value = 1.0
-    nt.links.new(bg.outputs[0], out.inputs[0])
+    l.new(bg.outputs[0], out.inputs[0])
 
 
 def build_environment():
-    water = toon("Water", (0.035, 0.12, 0.14), (0.01, 0.03, 0.045), hi=(0.85, 0.45, 0.22), rim=(1, 0.5, 0.2), rim_amt=0.0, paint=0.25)
-    obj_add("plane", "River", loc=(0, 30, -0.6), scale=(80, 80, 1), mat=water)
-    # sun-glitter streak on the water
-    glit = flat("Glitter", (1.0, 0.55, 0.22), 2.2)
-    for i in range(26):
-        y = 8 + i * 2.3
-        w_ = 0.3 + i * 0.12
-        obj_add("plane", f"glint{i}", loc=((i % 3 - 1) * 0.4 + 4, y, -0.58), scale=(w_, 0.05 + i * 0.004, 1), mat=glit)
-    # setting sun
-    obj_add("sphere", "Sun", loc=(18, 95, 4.5), scale=(5, 5, 5), mat=flat("SunM", (1.0, 0.62, 0.30), 6.0))
+    water = toon("Water", (0.03, 0.11, 0.13), (0.008, 0.025, 0.04), hi=(0.9, 0.48, 0.22), rim=(1, 0.5, 0.2), rim_amt=0.0, paint=0.3)
+    river = obj_add("plane", "River", loc=(0, 30, -0.6), scale=(80, 80, 1), mat=water)
+    # long sunset reflection on the water
+    glit = flat("Glitter", (1.0, 0.55, 0.22), 2.4)
+    for i in range(40):
+        y = 6 + i * 1.6
+        w_ = 0.25 + i * 0.09
+        obj_add("plane", f"glint{i}", loc=((i * 7 % 5 - 2) * 0.35 + 4 + i * 0.2, y, -0.585), scale=(w_, 0.04 + i * 0.003, 1), mat=glit)
+    obj_add("sphere", "Sun", loc=(18, 95, 4.5), scale=(5, 5, 5), mat=flat("SunM", (1.0, 0.66, 0.34), 7.0))
     # far bank: layered hills fading into haze
-    for layer, (y, col, n) in enumerate([(70, (0.20, 0.13, 0.15), 6), (52, (0.11, 0.10, 0.13), 7), (38, (0.05, 0.07, 0.09), 8)]):
+    layers = [(78, (0.30, 0.15, 0.15), 6), (60, (0.15, 0.09, 0.12), 7), (44, (0.06, 0.06, 0.09), 8)]
+    for layer, (y, col, n_) in enumerate(layers):
         hm = flat(f"Hill{layer}", col)
-        for i in range(n):
-            x = -40 + i * (80 / (n - 1)) + (i * 7 % 5)
-            obj_add("sphere", f"hill{layer}_{i}", loc=(x, y, -2), scale=(9 + (i * 3 % 5), 4, 3 + (i * 5 % 4) + layer), mat=hm)
-        # pines on the nearest layers
+        for i in range(n_):
+            x = -45 + i * (90 / (n_ - 1)) + (i * 7 % 5)
+            obj_add("sphere", f"hill{layer}_{i}", loc=(x, y, -2), scale=(10 + (i * 3 % 5), 4, 3 + (i * 5 % 4) + layer * 1.2), mat=hm)
         if layer >= 1:
-            for i in range(22):
-                x = -38 + i * 3.6 + (i * 13 % 3)
-                h = 2.5 + (i * 7 % 5) * 0.6
+            for i in range(30):
+                x = -45 + i * 3.1 + (i * 13 % 3)
+                h = 2.2 + (i * 7 % 5) * 0.6
                 obj_add("cone", f"pine{layer}_{i}", loc=(x, y - 4, -0.6 + h / 2 + (i % 4) * 0.4),
-                        scale=(0.9, 0.9, h / 2), mat=hm, smooth=False)
-    # mist banks (transparent emissive planes)
-    for i, (y, z, a) in enumerate([(24, 0.2, 0.25), (34, 0.6, 0.35), (46, 1.0, 0.45), (60, 1.6, 0.5)]):
-        o = obj_add("plane", f"mist{i}", loc=(0, y, z), rot=(90, 0, 0), scale=(60, 2.2, 1),
-                    mat=flat(f"MistM{i}", (0.75, 0.40, 0.28), 0.7, alpha=a))
-
-    # ---- dock
-    wood = toon("Wood", (0.38, 0.22, 0.12), (0.08, 0.05, 0.05), paint=0.18)
-    wood_dark = toon("WoodDark", (0.22, 0.13, 0.08), (0.05, 0.03, 0.03), paint=0.2)
+                        scale=(0.8, 0.8, h / 2), mat=hm, smooth=False)
+    # far village on the opposite bank: dark houses, warm windows, a little pagoda roof
+    house = flat("House", (0.035, 0.035, 0.05))
+    win = flat("Window", (1.0, 0.6, 0.25), 4.0)
+    for i in range(9):
+        x = -14 + i * 2.6 + (i * 5 % 3) * 0.4
+        y = 40 + (i % 3) * 0.8
+        hh = 0.9 + (i * 3 % 4) * 0.25
+        obj_add("cube", f"house{i}", loc=(x, y, -0.6 + hh / 2), scale=(0.9, 0.6, hh / 2), mat=house)
+        obj_add("cone", f"roof{i}", loc=(x, y, -0.6 + hh + 0.25), scale=(1.3, 0.9, 0.3), mat=house, vertices=4, smooth=False)
+        if i % 2 == 0 or i == 5:
+            obj_add("plane", f"win{i}", loc=(x + 0.2, y - 0.61, -0.6 + hh * 0.55), rot=(90, 0, 0), scale=(0.14, 0.12, 1), mat=win)
+    for k in range(3):
+        obj_add("cone", f"pagoda{k}", loc=(-2.0, 41.5, 0.6 + k * 0.7), scale=(1.4 - k * 0.3, 1.4 - k * 0.3, 0.25), mat=house, vertices=4, smooth=False)
+        obj_add("cube", f"pagodab{k}", loc=(-2.0, 41.5, 0.35 + k * 0.7), scale=(0.7 - k * 0.15, 0.7 - k * 0.15, 0.25), mat=house)
+    # village lights reflected on the water
+    for i in range(6):
+        obj_add("plane", f"vglint{i}", loc=(-13 + i * 4.3, 38.5 - i * 0.2, -0.585), scale=(0.08, 1.4, 1), mat=flat(f"VG{i}", (1, 0.55, 0.22), 1.2))
+    # mist layers
+    for i, (y, z, a) in enumerate([(14, 0.0, 0.18), (24, 0.3, 0.3), (34, 0.6, 0.38), (48, 1.0, 0.45), (66, 1.6, 0.5)]):
+        obj_add("plane", f"mist{i}", loc=(0, y, z), rot=(90, 0, 0), scale=(70, 1.6 + i * 0.3, 1),
+                mat=flat(f"MistM{i}", (0.80, 0.42, 0.28), 0.65, alpha=a))
+    # near shore: rocks and reeds left of the dock
+    rock = toon("Rock", (0.16, 0.14, 0.14), (0.03, 0.03, 0.04), paint=0.35)
+    reed = toon("Reed", (0.22, 0.24, 0.10), (0.03, 0.05, 0.03), paint=0.2)
+    import random
+    rnd = random.Random(4)
     for i in range(14):
-        obj_add("cube", f"plank{i}", loc=(0, -6 + i * 0.52, 0), rot=(0, 0, (i * 37 % 5 - 2) * 0.6),
-                scale=(1.6, 0.24, 0.06), mat=wood)
+        x, y = rnd.uniform(-7, -2.2), rnd.uniform(-7, 4)
+        s = rnd.uniform(0.25, 0.7)
+        o = obj_add("ico", f"rock{i}", loc=(x, y, -0.62 + s * 0.3), scale=(s, s * 0.8, s * 0.6), mat=rock, smooth=False)
+        o.rotation_euler = (rnd.random(), rnd.random(), rnd.random())
+    for i in range(70):
+        x, y = rnd.uniform(-6.5, -2.0), rnd.uniform(-7, 5)
+        h = rnd.uniform(0.6, 1.4)
+        hair_strand(f"reed{i}", None, [(x, y, -0.6), (x + rnd.uniform(-0.1, 0.1), y + rnd.uniform(-0.1, 0.1), -0.6 + h * 0.6),
+                                        (x + rnd.uniform(-0.25, 0.25), y + rnd.uniform(-0.2, 0.2), -0.6 + h)], 0.012, reed)
+    # birds crossing the sky
+    bird = flat("Bird", (0.03, 0.02, 0.03))
+    for i in range(5):
+        b = empty(f"bird{i}", loc=(-30 + i * 1.6, 70 + i, 14 + (i % 2) * 1.2))
+        for s in (-1, 1):
+            obj_add("cone", f"bwing{i}{s}", loc=(0.35 * s, 0, 0), rot=(0, 90 * s, 0), scale=(0.08, 0.02, 0.4), mat=bird, parent=b, smooth=False)
+
+    # ---- dock (longer), mooring post, crate, lantern
+    wood = toon("Wood", (0.36, 0.21, 0.11), (0.07, 0.045, 0.045), paint=0.25)
+    wood_dark = toon("WoodDark", (0.20, 0.12, 0.07), (0.045, 0.03, 0.03), paint=0.25)
+    for i in range(18):
+        obj_add("cube", f"plank{i}", loc=((i * 3 % 5 - 2) * 0.01, -6 + i * 0.52, 0), rot=(0, (i % 3 - 1) * 0.6, (i * 37 % 5 - 2) * 0.6),
+                scale=(1.6, 0.245, 0.06), mat=wood)
     for x in (-1.5, 1.5):
-        for y in (-5.5, -2, 1.2):
-            obj_add("cyl", f"post{x}{y}", loc=(x, y, -0.6), scale=(0.13, 0.13, 1.0), mat=wood_dark)
-    # mooring post + lantern
-    obj_add("cyl", "lantern_post", loc=(1.4, 0.9, 0.9), scale=(0.09, 0.09, 0.95), mat=wood_dark)
-    obj_add("cube", "lantern_arm", loc=(1.15, 0.9, 1.8), scale=(0.3, 0.04, 0.04), mat=wood_dark)
+        for y in (-5.5, -2, 1.2, 2.8):
+            obj_add("cyl", f"post{x}{y}", loc=(x, y, -0.5), scale=(0.13, 0.13, 1.0), mat=wood_dark)
+    obj_add("cyl", "moor_post", loc=(1.3, 0.9, 0.22), scale=(0.08, 0.08, 0.24), mat=wood_dark)
+    obj_add("torus", "moor_rope", loc=(1.3, 0.9, 0.32), scale=(0.1, 0.1, 0.25), mat=toon("Rope", (0.55, 0.45, 0.30), (0.15, 0.1, 0.07), paint=0.3),
+            major_radius=1.0, minor_radius=0.25)
+    obj_add("cube", "crate", loc=(0.7, 1.75, 0.27), rot=(0, 0, 8), scale=(0.3, 0.26, 0.21), mat=wood_dark)
+    obj_add("cyl", "lantern_post", loc=(1.45, 2.4, 0.95), scale=(0.08, 0.08, 1.0), mat=wood_dark)
+    obj_add("cube", "lantern_arm", loc=(1.2, 2.4, 1.9), scale=(0.28, 0.035, 0.035), mat=wood_dark)
+    lant = empty("lantern_piv", loc=(0.95, 2.4, 1.88))
     lant_glow = flat("LanternGlow", (1.0, 0.62, 0.25), 6.0)
-    obj_add("cyl", "lantern", loc=(0.9, 0.9, 1.55), scale=(0.14, 0.14, 0.2), mat=lant_glow)
-    obj_add("cone", "lantern_cap", loc=(0.9, 0.9, 1.8), scale=(0.2, 0.2, 0.08), mat=wood_dark)
-    bpy.ops.object.light_add(type="POINT", location=(0.9, 0.7, 1.5))
+    obj_add("cyl", "lantern", loc=(0, 0, -0.28), scale=(0.13, 0.13, 0.19), mat=lant_glow, parent=lant)
+    obj_add("cone", "lantern_cap", loc=(0, 0, -0.04), scale=(0.19, 0.19, 0.08), mat=wood_dark, parent=lant)
+    bpy.ops.object.light_add(type="POINT", location=(0.95, 2.25, 1.58))
     L = bpy.context.active_object
     L.name = "LanternLight"
-    L.data.energy = 420
+    L.data.energy = 450
     L.data.color = (1.0, 0.55, 0.22)
-    L.data.shadow_soft_size = 0.2
-
-    # ---- boat (lofted hull)
+    L.data.shadow_soft_size = 0.15
+    # the ferryman's pole leaning on the lantern post (he takes it later)
+    obj_add("cyl", "pole_dock", loc=(1.62, 2.2, 1.0), rot=(8, 4, 0), scale=(0.022, 0.022, 1.9), mat=wood_dark)
     boat = build_boat(wood, wood_dark)
     return boat
 
@@ -391,34 +477,42 @@ def build_boat(wood, wood_dark):
     me = bpy.data.meshes.new("Hull")
     bm = bmesh.new()
     rings = []
-    L, segs = 4.2, 14
+    L, segs = 4.2, 18
     for i in range(segs + 1):
         t = i / segs
         y = (t - 0.5) * L
-        w = math.sin(math.pi * t) ** 0.6 * 0.75 + 0.02
+        w = math.sin(math.pi * t) ** 0.6 * 0.72 + 0.02
         d = math.sin(math.pi * t) ** 0.5 * 0.45 + 0.05
-        lift = (abs(t - 0.5) * 2) ** 3 * 0.35
+        lift = (abs(t - 0.5) * 2) ** 3 * 0.4
         ring = []
-        for a in range(9):
-            ang = math.pi * a / 8
+        for a in range(11):
+            ang = math.pi * a / 10
             ring.append(bm.verts.new((math.cos(ang) * w, y, -math.sin(ang) * d + lift)))
         rings.append(ring)
     for i in range(segs):
-        for a in range(8):
+        for a in range(10):
             bm.faces.new((rings[i][a], rings[i + 1][a], rings[i + 1][a + 1], rings[i][a + 1]))
     bm.to_mesh(me)
     bm.free()
     boat = bpy.data.objects.new("Boat", me)
     bpy.context.collection.objects.link(boat)
     me.materials.append(wood)
-    sol = boat.modifiers.new("thick", "SOLIDIFY")
-    sol.thickness = 0.05
+    boat.modifiers.new("thick", "SOLIDIFY").thickness = 0.05
     for p in me.polygons:
         p.use_smooth = True
-    boat.location = (2.9, -1.0, -0.45)
-    seat = obj_add("cube", "seat", loc=(0, 0.4, 0.05), scale=(0.65, 0.12, 0.03), mat=wood_dark, parent=boat)
-    seat2 = obj_add("cube", "seat2", loc=(0, -0.9, 0.05), scale=(0.6, 0.12, 0.03), mat=wood_dark, parent=boat)
-    # bow lantern
+    boat.location = (2.55, 0.6, -0.45)
+    # hull planks painted as ink lines
+    ink = flat("HullInk", (0.08, 0.04, 0.03))
+    for k in range(3):
+        pts = []
+        for i in range(0, segs + 1, 3):
+            t = i / segs
+            y = (t - 0.5) * L
+            w = math.sin(math.pi * t) ** 0.6 * 0.72 + 0.03
+            pts.append((w * (0.98 - k * 0.12), y, -0.06 - k * 0.12 + (abs(t - 0.5) * 2) ** 3 * 0.4))
+        hair_strand(f"hullline{k}", boat, pts, 0.004, ink, taper=False)
+    obj_add("cube", "seat", loc=(0, 0.4, 0.05), scale=(0.62, 0.12, 0.03), mat=wood_dark, parent=boat)
+    obj_add("cube", "seat2", loc=(0, -0.9, 0.05), scale=(0.58, 0.12, 0.03), mat=wood_dark, parent=boat)
     obj_add("cyl", "bowpost", loc=(0, 2.0, 0.6), scale=(0.04, 0.04, 0.45), mat=wood_dark, parent=boat)
     obj_add("cyl", "bowlantern", loc=(0, 2.0, 1.05), scale=(0.09, 0.09, 0.12), mat=flat("BowGlow", (1, 0.6, 0.25), 6), parent=boat)
     bpy.ops.object.light_add(type="POINT", location=(0, 2.0, 1.0))
@@ -426,6 +520,7 @@ def build_boat(wood, wood_dark):
     bl.parent = boat
     bl.data.energy = 90
     bl.data.color = (1.0, 0.55, 0.22)
+    # ripple rings around the hull
     return boat
 
 
@@ -447,7 +542,7 @@ def white_mat(name):
 def build_ferryman():
     """Old ferryman (original design): weathered lined face, white beard and heavy brows,
     broad flat straw hat, coarse brown coat with crossed collar, long pole."""
-    root = empty("Ferryman", loc=(-0.7, 1.6, 0.06))
+    root = empty("Ferryman", loc=(0.7, 1.75, 0.18))
     robe_m = toon("FRobe", (0.36, 0.20, 0.10), (0.08, 0.04, 0.04), paint=0.22)
     under = toon("FUnder", (0.52, 0.45, 0.33), (0.13, 0.10, 0.09), paint=0.18)
     sash = toon("FSash", (0.09, 0.22, 0.24), TEAL_SH, paint=0.15)
@@ -457,11 +552,9 @@ def build_ferryman():
     straw = toon("Straw", (0.62, 0.44, 0.22), (0.14, 0.08, 0.05), paint=0.4)
     inkm = flat("FInk", (0.16, 0.07, 0.05))
     # seated torso + legs (arms are separate so they can move)
-    V = [(0, 0, 0.30), (0, 0.02, 0.62), (0, 0.0, 0.88), (-0.2, 0, 0.84), (0.2, 0, 0.84),
-         (-0.15, -0.38, 0.26), (0.15, -0.38, 0.26), (-0.15, -0.46, -0.12), (0.15, -0.46, -0.12)]
-    E = [(0, 1), (1, 2), (2, 3), (2, 4), (0, 5), (0, 6), (5, 7), (6, 8)]
-    R = [(0.27, 0.23), (0.25, 0.21), (0.11, 0.1), (0.12, 0.12), (0.12, 0.12),
-         (0.09, 0.09), (0.09, 0.09), (0.07, 0.07), (0.07, 0.07)]
+    V = [(0, 0, 0.30), (0, 0.02, 0.62), (0, 0.0, 0.88), (-0.2, 0, 0.84), (0.2, 0, 0.84)]
+    E = [(0, 1), (1, 2), (2, 3), (2, 4)]
+    R = [(0.27, 0.23), (0.25, 0.21), (0.11, 0.1), (0.12, 0.12), (0.12, 0.12)]
     skin_body("f_body", robe_m, root, V, E, R)
     robe("f_robe", robe_m, root, (0, -0.05, 0.56), 0.26, 0.44, 0.48, folds=12, fold_depth=0.035)
     # crossed collar bands (left over right)
@@ -475,9 +568,14 @@ def build_ferryman():
                        robe_m, skin, hand_rot=(70, 0, 90), curl=0.9)
     fl_sh, fl_el = arm("f_armL", root, (-0.24, 0, 0.82), (-0.06, -0.08, -0.26), (0.02, -0.22, -0.1), 0.075, 0.085,
                        robe_m, skin, hand_rot=(40, 0, -10), curl=0.5)
-    for s, (x, y, z) in ((-1, V[7]), (1, V[8])):
-        obj_add("sphere", f"f_foot{s}", loc=(x, y - 0.06, z - 0.05), scale=(0.07, 0.12, 0.05), mat=wood_like(), parent=root)
+    boot = toon("FBoot", (0.16, 0.10, 0.07), (0.04, 0.025, 0.02), paint=0.2)
+    trousers = toon("FTrousers", (0.22, 0.20, 0.17), (0.05, 0.045, 0.045), paint=0.2)
+    f_legs = [leg(f"f_leg{s}", root, (0.13 * s, 0, 0.3), 0.38, 0.4, 0.085, 0.06, trousers, boot) for s in (-1, 1)]
+    # rope coil he works in his lap
+    coil = obj_add("torus", "f_coil", loc=(0, -0.3, 0.44), rot=(20, 0, 0), scale=(0.14, 0.14, 0.45),
+                   mat=toon("RopeC", (0.55, 0.45, 0.30), (0.15, 0.1, 0.07), paint=0.3), parent=root, major_radius=1.0, minor_radius=0.18)
     pole = obj_add("cyl", "f_pole", loc=(0.36, -0.36, 0.95), rot=(-8, 6, 0), scale=(0.022, 0.022, 1.9), mat=wood_like(dark=True), parent=root)
+    pole.hide_render = True
     # ---- head
     head = empty("f_head", loc=(0, 0, 0.96), parent=root)
     obj_add("cone", "f_neck", loc=(0, 0.01, 0.03), scale=(0.08, 0.075, 0.09), mat=skin, parent=head, radius1=1.0, radius2=0.8)
@@ -538,7 +636,8 @@ def build_ferryman():
         t.location = (0, 0, 0.0125)
         t.data.materials.append(weave)
     hat.rotation_euler = (math.radians(-9), 0, 0)
-    return dict(root=root, head=head, jaw=jaw, mouth=mouth, lids=lids, armR=(fr_sh, fr_el), armL=(fl_sh, fl_el))
+    return dict(root=root, head=head, jaw=jaw, mouth=mouth, lids=lids, armR=(fr_sh, fr_el), armL=(fl_sh, fl_el),
+                legs=f_legs, coil=coil, pole=pole)
 
 
 def build_traveller():
@@ -553,13 +652,13 @@ def build_traveller():
     hairm = toon("THair", (0.035, 0.03, 0.035), (0.008, 0.006, 0.01), hi=(0.14, 0.09, 0.09), rim=(0.9, 0.45, 0.25), rim_amt=0.3, paint=0.05)
     wrap = toon("TWrap", (0.76, 0.68, 0.54), (0.23, 0.18, 0.16), paint=0.3)
     inkm = flat("TInk", (0.22, 0.09, 0.07))
-    V = [(0, 0, 0.95), (0, 0.0, 1.25), (0, 0, 1.5), (-0.17, 0, 1.45), (0.17, 0, 1.45),
-         (-0.1, 0, 0.5), (0.1, 0, 0.5), (-0.1, 0.02, 0.08), (0.1, 0.02, 0.08)]
-    E = [(0, 1), (1, 2), (2, 3), (2, 4), (0, 5), (0, 6), (5, 7), (6, 8)]
-    R = [(0.17, 0.13), (0.17, 0.12), (0.065, 0.065), (0.075, 0.075), (0.075, 0.075),
-         (0.08, 0.08), (0.08, 0.08), (0.06, 0.06), (0.06, 0.06)]
+    V = [(0, 0, 0.95), (0, 0.0, 1.25), (0, 0, 1.5), (-0.17, 0, 1.45), (0.17, 0, 1.45)]
+    E = [(0, 1), (1, 2), (2, 3), (2, 4)]
+    R = [(0.17, 0.13), (0.17, 0.12), (0.065, 0.065), (0.075, 0.075), (0.075, 0.075)]
+    tboot = toon("TBoot", (0.10, 0.07, 0.06), (0.02, 0.015, 0.015), hi=(0.3, 0.2, 0.15), paint=0.15)
+    t_legs = [leg(f"t_leg{s}", root, (0.09 * s, 0, 0.95), 0.44, 0.42, 0.07, 0.05, inner, tboot) for s in (-1, 1)]
     skin_body("t_body", inner, root, V, E, R)
-    robe("t_cloak", cloak, root, (0, 0.03, 1.48), 0.19, 0.52, 1.4, folds=15, fold_depth=0.045, flare=0.05)
+    robe("t_cloak", cloak, root, (0, 0.03, 1.48), 0.19, 0.5, 1.18, folds=15, fold_depth=0.045, flare=0.05, gap=0.42)
     # right arm can reach out (coin toss); left hidden under the cloak
     tr_sh, tr_el = arm("t_armR", root, (0.2, 0, 1.43), (0.03, -0.03, -0.25), (0.0, -0.14, -0.15), 0.05, 0.045,
                        cloak, skin, hand_rot=(20, 0, 0), hand_size=0.85, curl=0.7)
@@ -629,7 +728,8 @@ def build_traveller():
     # fabric fold lines on the hood
     for k, (x, y) in enumerate(((-0.12, 0.08), (0.12, 0.08), (0.0, 0.2))):
         ink_line(f"t_hoodfold{k}", head, [(x * 0.8, y - 0.05, 0.5), (x, y, 0.38), (x * 1.2, y + 0.02, 0.18)], inkm, 0.0018)
-    return dict(root=root, head=head, jaw=jaw, mouth=mouth, lids=lids, hand=hand_obj, coin=coin, armR=(tr_sh, tr_el))
+    return dict(root=root, head=head, jaw=jaw, mouth=mouth, lids=lids, hand=hand_obj, coin=coin, armR=(tr_sh, tr_el),
+                legs=t_legs, hood=hood)
 
 
 # ---------------------------------------------------------------- animation
@@ -691,160 +791,368 @@ def eye_darts(eyes, times, seed=1):
             key(e, "rotation_euler", f(t), (math.radians(dz), 0, math.radians(dx)), "CONSTANT")
 
 
+def R(*deg):
+    return tuple(math.radians(d) for d in deg)
+
+
+def keys(o, path, seq, interp="BEZIER"):
+    """seq: list of (time_s, value)."""
+    for t, v in seq:
+        key(o, path, f(t), v, interp)
+
+
+def walk(legs, t0, t1, step=0.55, swing=24, phase=0.0):
+    """Alternating hip/knee walk cycle between t0 and t1, ends standing straight."""
+    (hl, kl), (hr, kr) = legs
+    t = t0
+    i = 0
+    while t < t1:
+        a = swing if i % 2 == 0 else -swing
+        key(hl, "rotation_euler", f(t), R(a, 0, 0))
+        key(hr, "rotation_euler", f(t), R(-a, 0, 0))
+        key(kl, "rotation_euler", f(t + step / 2), R(-30 if a < 0 else -8, 0, 0))
+        key(kr, "rotation_euler", f(t + step / 2), R(-30 if a > 0 else -8, 0, 0))
+        t += step
+        i += 1
+    for o in (hl, hr, kl, kr):
+        key(o, "rotation_euler", f(t1), R(0, 0, 0))
+
+
+def pose_legs(legs, t, hip, knee, interp="BEZIER"):
+    for hp, kn in legs:
+        key(hp, "rotation_euler", f(t), R(hip, 0, 0), interp)
+        key(kn, "rotation_euler", f(t), R(knee, 0, 0), interp)
+
+
+def splash(at, t):
+    """Expanding rings + droplets where something hits the water."""
+    ringm = flat("SplashRing", (0.75, 0.55, 0.42), 1.2)
+    for k in range(3):
+        bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.03, major_segments=48, minor_segments=4)
+        r = bpy.context.active_object
+        r.name = f"ring{k}"
+        r.data.materials.append(ringm)
+        r.location = (at[0], at[1], -0.585)
+        keys(r, "scale", [(0, (0.001, 0.001, 0.001)), (t + k * 0.12 - 0.01, (0.001, 0.001, 0.001))], "CONSTANT")
+        keys(r, "scale", [(t + k * 0.12, (0.05, 0.05, 1)), (t + 1.6 + k * 0.2, (0.9 + k * 0.4, 0.9 + k * 0.4, 1))])
+    dropm = flat("Drop", (0.85, 0.7, 0.55), 1.5)
+    import random
+    rnd = random.Random(11)
+    for k in range(9):
+        d = obj_add("sphere", f"drop{k}", loc=at, scale=(0.012, 0.012, 0.02), mat=dropm)
+        ang = rnd.uniform(0, 2 * math.pi)
+        sp = rnd.uniform(0.15, 0.35)
+        h = rnd.uniform(0.25, 0.6)
+        keys(d, "location", [(0, (at[0], at[1], -3)), (t - 0.01, (at[0], at[1], -3))], "CONSTANT")
+        keys(d, "location", [(t, (at[0], at[1], -0.58)),
+                             (t + 0.25, (at[0] + math.cos(ang) * sp, at[1] + math.sin(ang) * sp, -0.58 + h)),
+                             (t + 0.55, (at[0] + math.cos(ang) * sp * 2, at[1] + math.sin(ang) * sp * 2, -0.7))])
+
+
 def animate(ferry, trav, boat):
-    froot, fhead, flids = ferry["root"], ferry["head"], ferry["lids"]
-    troot, thead, tlids, coin = trav["root"], trav["head"], trav["lids"], trav["coin"]
-    t_sh, t_el = trav["armR"]
-    f_sh, f_el = ferry["armR"]
+    F, T = ferry, trav
+    froot, fhead, flids = F["root"], F["head"], F["lids"]
+    troot, thead, tlids, coin = T["root"], T["head"], T["lids"], T["coin"]
+    fR_sh, fR_el = F["armR"]       # +x side arm (his left)
+    fL_sh, fL_el = F["armL"]
+    tR_sh, tR_el = T["armR"]
     feyes = [bpy.data.objects["f_eye-1"], bpy.data.objects["f_eye1"]]
     teyes = [bpy.data.objects["t_eye-1"], bpy.data.objects["t_eye1"]]
+    sc = bpy.context.scene
 
-    # ---- traveller walks in (with body bob), then stands still
-    key(troot, "location", f(0.0), (0.2, -6.5, 0.06))
-    key(troot, "location", f(3.2), (0.2, -1.2, 0.06))
-    for i in range(0, 8):
-        t = i * 0.4
-        key(troot, "rotation_euler", f(t), (0, math.radians(2.5 if i % 2 else -2.5), math.pi))
-    key(troot, "rotation_euler", f(3.4), (0, 0, math.pi))
-    key(troot, "rotation_euler", f(25.9), (0, 0, math.pi), "CONSTANT")
+    # ================= TRAVELLER =================
+    # walks the length of the dock and stops in front of him
+    keys(troot, "location", [(0.0, (0.0, -6.2, 0.06)), (0.4, (0.0, -6.2, 0.06)), (4.0, (0.0, 0.3, 0.06))])
+    key(troot, "rotation_euler", f(0), R(0, 0, 180))
+    for i in range(7):  # body sway while walking
+        key(troot, "rotation_euler", f(0.4 + i * 0.55), R(0, 2.5 if i % 2 else -2.5, 180))
+    key(troot, "rotation_euler", f(4.1), R(0, 0, 180))
+    walk(T["legs"], 0.4, 4.0)
+    # head acting
+    keys(thead, "rotation_euler", [(0, R(4, 0, 0)), (4.0, R(-2, 0, -4)), (4.6, R(-4, 0, 0)), (6.4, R(-2, 0, 3)),
+                                   (9.0, R(-3, 0, 5)), (12.8, R(-6, 0, 2)), (13.6, R(6, 0, -3)),
+                                   (15.4, R(10, 0, -8)), (16.3, R(-3, 0, 0)), (17.8, R(-1, 0, 4)),
+                                   (20.5, R(2, 0, -5)), (22.6, R(-8, 0, 5)), (23.8, R(-3, 0, -2)), (24.7, R(-6, 0, 0)),
+                                   (26.4, R(-2, 0, 12)), (27.5, R(-4, 0, -6))])
+    # breathing
+    t = 4.0
+    while t < 29.0:
+        key(troot, "scale", f(t), (1, 1, 1))
+        key(troot, "scale", f(t + 1.6), (1, 1, 1.006))
+        t += 3.2
+    # eyes narrow before the coin, relax after
+    for lid in tlids:
+        keys(lid, "rotation_euler", [(12.9, R(-36, 0, 0)), (13.3, R(-50, 0, 0)), (15.8, R(-50, 0, 0)), (16.4, R(-38, 0, 0))])
+    # reach into the cloak, take the coin, flick it
+    keys(tR_sh, "rotation_euler", [(13.6, R(0, 0, 0)), (13.85, R(-35, 0, -25)), (14.15, R(-35, 0, -25)),
+                                   (14.3, R(-45, 0, -10)), (14.5, R(-80, 0, 0)), (14.9, R(-60, 0, 0)), (15.6, R(0, 0, 0))])
+    keys(tR_el, "rotation_euler", [(13.6, R(0, 0, 0)), (13.85, R(-95, 0, 0)), (14.15, R(-95, 0, 0)),
+                                   (14.3, R(-115, 0, 0)), (14.5, R(-15, 0, 0)), (15.6, R(0, 0, 0))])
+    # pushes the hood back at the line about not coming back
+    hood = T["hood"]
+    keys(hood, "rotation_euler", [(23.4, R(0, 0, 0)), (24.0, R(-32, 0, 0))])
+    keys(hood, "location", [(23.4, tuple(hood.location)), (24.0, (hood.location[0], hood.location[1] + 0.07, hood.location[2] - 0.03))])
+    keys(tR_sh, "rotation_euler", [(23.2, R(0, 0, 0)), (23.55, R(-150, 0, -20)), (24.0, R(-150, 0, -5)), (24.5, R(0, 0, 0))])
+    keys(tR_el, "rotation_euler", [(23.2, R(0, 0, 0)), (23.55, R(-60, 0, 0)), (24.5, R(0, 0, 0))])
+    # walks to the edge of the dock and steps down into the boat
+    keys(troot, "location", [(28.0, (0.0, 0.3, 0.06)), (29.4, (1.2, 0.6, 0.06))])
+    keys(troot, "rotation_euler", [(28.0, R(0, 0, 180)), (28.4, R(0, 0, 100)), (29.4, R(0, 0, 95))])
+    walk(T["legs"], 28.0, 29.4)
+    pose_legs(T["legs"], 29.6, 0, 0)
+    pose_legs(T["legs"], 29.85, -35, -40)     # step down
+    pose_legs(T["legs"], 30.3, 0, 0)
+    keys(troot, "location", [(29.6, (1.2, 0.6, 0.06)), (30.0, (1.95, 0.85, 0.05)), (30.3, (2.5, 1.1, -0.28))])
 
-    # ---- ferryman: looks out at the river, then turns to her
-    hk = [(0, 4, 55), (3.0, 4, 55), (4.4, -2, -25), (6.8, -4, -30), (8.9, 2, -34), (10.6, -3, -28),
-          (12.5, -2, -32), (14.1, 15, -18), (15.4, 12, -20), (16.2, -4, -32), (18.0, 3, -36), (19.6, -2, -30),
-          (23.3, -4, -32), (24.0, 13, -28), (24.6, -3, -30)]
-    for t, rx, rz in hk:
-        key(fhead, "rotation_euler", f(t), (math.radians(rx), 0, math.radians(rz)))
-    key(froot, "rotation_euler", f(0), (0, 0, math.radians(35)))
-    key(froot, "rotation_euler", f(25.9), (0, 0, math.radians(35)), "CONSTANT")
-    # breathing / body sway
-    idle(froot, "scale", (1, 1, 1), 0.006, 3.6, 0, 24.5, axis=2)
-    # ferryman's hand tightens on the pole when he refuses
-    key(f_sh, "rotation_euler", f(6.8), (0, 0, 0))
-    key(f_sh, "rotation_euler", f(7.4), (math.radians(-6), 0, math.radians(4)))
-    key(f_sh, "rotation_euler", f(19.6), (math.radians(-6), 0, math.radians(4)))
-    key(f_sh, "rotation_euler", f(20.4), (0, 0, 0))
-    # he gets up at "Get in the boat": lean forward, push, rise
-    key(froot, "location", f(24.4), (-0.7, 1.6, 0.06))
-    key(froot, "rotation_euler", f(24.4), (0, 0, math.radians(35)))
-    key(froot, "rotation_euler", f(24.9), (math.radians(-14), 0, math.radians(35)))
-    key(froot, "location", f(25.6), (-0.7, 1.55, 0.36))
-    key(froot, "rotation_euler", f(25.6), (0, 0, math.radians(35)))
+    # ================= FERRYMAN =================
+    # seated on the crate, coiling rope, turned toward the mooring post
+    pose_legs(F["legs"], 0, -85, 85, "CONSTANT")
+    pose_legs(F["legs"], 27.2, -85, 85)
+    keys(froot, "rotation_euler", [(0, R(0, 0, 35)), (6.4, R(0, 0, 35)), (7.2, R(0, 0, 10)), (25.5, R(0, 0, 10))])
+    keys(fhead, "rotation_euler", [(0, R(22, 0, 0)), (6.3, R(22, 0, 0)), (7.0, R(-3, 0, -32)), (9.0, R(-1, 0, -36)),
+                                   (11.4, R(-4, 0, -30)), (12.4, R(16, 0, 0)), (15.2, R(16, 0, 0)),
+                                   (15.7, R(30, 0, -40)), (16.3, R(-2, 0, -32)), (17.9, R(-2, 0, -32)),
+                                   (18.3, R(28, 0, -40)), (18.8, R(-3, 0, -32)), (20.6, R(-2, 0, 25)),
+                                   (21.8, R(-4, 0, -28)), (24.7, R(-4, 0, -30)), (25.3, R(14, 0, -36))])
+    # coiling motion: both arms circle, coil turns
+    coil = F["coil"]
+    for t0_, t1_ in ((0.0, 6.6), (12.4, 15.2)):
+        t = t0_
+        k = 0
+        while t < t1_:
+            a = 8 if k % 2 == 0 else -6
+            key(fR_sh, "rotation_euler", f(t), R(-12 + a, 0, 10))
+            key(fL_sh, "rotation_euler", f(t), R(-12 - a, 0, -10))
+            key(fR_el, "rotation_euler", f(t), R(-62 + a, 0, 0))
+            key(fL_el, "rotation_euler", f(t), R(-62 - a, 0, 0))
+            t += 0.35
+            k += 1
+        keys(coil, "rotation_euler", [(t0_, R(20, 0, 0)), (t1_, R(20, 0, 200))])
+    for arm_ in (fR_sh, fL_sh, fR_el, fL_el):
+        key(arm_, "rotation_euler", f(7.0), R(-20, 0, 0) if arm_ in (fR_sh, fL_sh) else R(-45, 0, 0))
+        key(arm_, "rotation_euler", f(12.2), R(-20, 0, 0) if arm_ in (fR_sh, fL_sh) else R(-45, 0, 0))
+        key(arm_, "rotation_euler", f(15.4), R(-20, 0, 0) if arm_ in (fR_sh, fL_sh) else R(-45, 0, 0))
+    # points across the river
+    keys(fR_sh, "rotation_euler", [(20.4, R(-20, 0, 0)), (20.9, R(-70, -45, 0)), (21.9, R(-70, -45, 0)), (22.4, R(-20, 0, 0))])
+    keys(fR_el, "rotation_euler", [(20.4, R(-45, 0, 0)), (20.9, R(-10, 0, 0)), (22.4, R(-45, 0, 0))])
+    # exhale
+    keys(froot, "scale", [(24.7, (1, 1, 1)), (25.0, (1, 1, 1.02)), (25.5, (1, 1, 0.99)), (25.6, (1, 1, 1))])
+    # leans down, picks up the coin, flicks it into the river
+    keys(froot, "rotation_euler", [(25.6, R(0, 0, 10)), (25.95, R(64, 0, -22)), (26.15, R(64, 0, -22)), (26.4, R(0, 0, 10))])
+    keys(fL_sh, "rotation_euler", [(25.6, R(-20, 0, 0)), (25.95, R(-30, 0, 15)), (26.15, R(-30, 0, 15)),
+                                   (26.35, R(-120, 20, 0)), (26.5, R(-80, -10, 30)), (26.9, R(-20, 0, 0))])
+    keys(fL_el, "rotation_euler", [(25.6, R(-45, 0, 0)), (25.95, R(0, 0, 0)), (26.35, R(-70, 0, 0)), (26.5, R(-5, 0, 0)), (26.9, R(-45, 0, 0))])
+    # stands up, then gestures to the boat
+    keys(froot, "location", [(27.2, (0.7, 1.75, 0.18)), (27.5, (0.7, 1.62, 0.3)), (28.0, (0.7, 1.6, 0.55))])
+    keys(froot, "rotation_euler", [(27.2, R(0, 0, 10)), (27.5, R(25, 0, 10)), (28.0, R(0, 0, 10))])
+    pose_legs(F["legs"], 27.5, -50, 60)
+    pose_legs(F["legs"], 28.0, 0, 0)
+    keys(fR_sh, "rotation_euler", [(28.1, R(-20, 0, 0)), (28.5, R(-35, -65, 0)), (29.2, R(-35, -65, 0)), (29.5, R(-10, 0, 0))])
+    keys(fR_el, "rotation_euler", [(28.1, R(-45, 0, 0)), (28.5, R(-15, 0, 0)), (29.5, R(-10, 0, 0))])
+    keys(fhead, "rotation_euler", [(27.4, R(-4, 0, -30)), (28.4, R(-2, 0, 30)), (29.2, R(-4, 0, -20))])
+    # cut: he is in the boat at the stern with the pole
+    key(froot, "location", f(29.6) - 1, (0.7, 1.6, 0.55), "CONSTANT")
+    key(froot, "location", f(29.6), (2.55, -0.8, -0.26), "CONSTANT")
+    key(froot, "rotation_euler", f(29.6) - 1, R(0, 0, 10), "CONSTANT")
+    key(froot, "rotation_euler", f(29.6), R(0, 0, 160), "CONSTANT")
+    pole_dock = bpy.data.objects["pole_dock"]
+    keys(pole_dock, "hide_render", [(0, False), (29.5, False), (29.6, True)], "CONSTANT")
+    push = obj_add("cyl", "push_pole", loc=(0, 0, -5), scale=(0.022, 0.022, 1.9), mat=wood_like(dark=True))
+    keys(push, "location", [(0, (0, 0, -9)), (29.5, (0, 0, -9))], "CONSTANT")
+    keys(push, "location", [(29.6, (2.2, -1.0, 0.35)), (30.6, (2.2, -1.0, 0.35)), (31.0, (2.0, -0.9, 0.3)), (31.5, (2.3, -0.4, 0.35))])
+    keys(push, "rotation_euler", [(29.6, R(0, -25, 0)), (30.6, R(-10, -38, 0)), (31.0, R(-14, -44, 0)), (31.5, R(-5, -20, 0))])
+    keys(fR_sh, "rotation_euler", [(29.6, R(-60, -10, 0)), (31.0, R(-70, -25, 0)), (31.5, R(-50, 0, 0))])
+    keys(fL_sh, "rotation_euler", [(29.6, R(-50, 0, 0)), (31.0, R(-65, 0, 0))])
 
-    # ---- traveller acting
-    key(thead, "rotation_euler", f(3.4), (math.radians(4), 0, math.radians(-6)))
-    key(thead, "rotation_euler", f(4.1), (math.radians(-3), 0, 0))
-    key(thead, "rotation_euler", f(6.4), (math.radians(-2), 0, math.radians(3)))
-    key(thead, "rotation_euler", f(12.6), (math.radians(-5), 0, math.radians(5)))
-    key(thead, "rotation_euler", f(14.0), (math.radians(3), 0, 0))
-    key(thead, "rotation_euler", f(20.2), (math.radians(-7), 0, math.radians(6)))
-    key(thead, "rotation_euler", f(21.4), (math.radians(2), 0, math.radians(-3)))
-    key(thead, "rotation_euler", f(23.8), (math.radians(5), 0, math.radians(-2)))
-    idle(troot, "scale", (1, 1, 1), 0.005, 3.2, 3.4, 25.8, phase=1.0, axis=2)
-    # coin toss: arm raises and flicks forward
-    key(t_sh, "rotation_euler", f(12.4), (0, 0, 0))
-    key(t_sh, "rotation_euler", f(12.9), (math.radians(55), 0, math.radians(-10)))
-    key(t_el, "rotation_euler", f(12.9), (math.radians(20), 0, 0))
-    key(t_sh, "rotation_euler", f(13.15), (math.radians(80), 0, math.radians(-8)))
-    key(t_el, "rotation_euler", f(13.15), (math.radians(-10), 0, 0))
-    key(t_sh, "rotation_euler", f(14.2), (math.radians(30), 0, 0))
-    key(t_sh, "rotation_euler", f(15.2), (0, 0, 0))
-    key(t_el, "rotation_euler", f(15.2), (0, 0, 0))
-
-    # coin flight: from her hand, spinning, lands and rolls between them
+    # ================= COIN =================
     coin.parent = None
-    key(coin, "location", f(0), (0.25, -0.9, -5), "CONSTANT")
-    key(coin, "location", f(13.1), (0.25, -0.9, -5), "CONSTANT")
-    key(coin, "location", f(13.15), (0.12, -0.85, 1.3))
-    key(coin, "location", f(13.5), (0.25, -0.3, 1.7))
-    key(coin, "location", f(13.8), (0.35, 0.2, 0.08))
-    key(coin, "location", f(14.0), (0.36, 0.3, 0.2))
-    key(coin, "location", f(14.2), (0.37, 0.4, 0.08))
-    key(coin, "location", f(15.0), (0.40, 0.7, 0.08))
-    key(coin, "rotation_euler", f(13.15), (math.radians(90), 0, 0))
-    key(coin, "rotation_euler", f(13.8), (math.radians(90 + 900), 0, 0))
-    key(coin, "rotation_euler", f(14.2), (math.radians(1080), 0, math.radians(30)))
-    key(coin, "rotation_euler", f(15.0), (math.radians(1080 - 85), 0, math.radians(60)))
+    hid = (0.0, 0.0, -9.0)
 
-    # ---- boat bobbing, then leaving
-    for i in range(0, int(END_S * 2) + 1):
-        t = i / 2
-        key(boat, "rotation_euler", f(t), (math.radians(1.5 * math.sin(i * 1.3)), math.radians(2 * math.sin(i * 0.9)), 0))
-    key(boat, "location", f(26.0), (2.9, -1.0, -0.45))
-    key(boat, "location", f(31.0), (3.6, 12.0, -0.45))
-    key(troot, "location", f(25.9), (0.2, -1.2, 0.06), "CONSTANT")
-    key(froot, "location", f(25.9), (-0.7, 1.55, 0.36), "CONSTANT")
+    def attach(obj, hand_obj, t_on, t_off, local=(0, -0.03, -0.05)):
+        """Obj rides in the hand between t_on and t_off (Child Of constraint)."""
+        c = obj.constraints.new("CHILD_OF")
+        c.target = hand_obj
+        c.inverse_matrix.identity()
+        for fr_, v in ((f(t_on) - 1, 0.0), (f(t_on), 1.0), (f(t_off), 1.0), (f(t_off) + 1, 0.0)):
+            c.influence = v
+            obj.keyframe_insert('constraints["%s"].influence' % c.name, frame=fr_)
+        for fc in _fcurves(obj.animation_data):
+            if fc.data_path == 'constraints["%s"].influence' % c.name:
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "CONSTANT"
+        key(obj, "location", f(t_on), local, "CONSTANT")
+        key(obj, "location", f(t_off), local, "CONSTANT")
 
-    # ---- eyes: blinks, darts, lip sync
-    blink(flids, [f(t) for t in (2.0, 6.6, 9.2, 13.6, 18.7, 22.6, 25.0)], -22)
-    blink(tlids, [f(t) for t in (3.6, 5.8, 11.0, 15.2, 19.4, 21.9)], -36)
-    eye_darts(feyes, [0.5, 2.6, 4.5, 8.0, 10.2, 12.0, 14.1, 15.6, 17.2, 19.0, 21.0, 23.6], seed=3)
-    eye_darts(teyes, [3.5, 5.0, 7.5, 9.6, 11.8, 14.0, 16.4, 18.2, 20.6, 22.8], seed=7)
-    for line, who, t in LINES:
-        lipsync((ferry["jaw"], ferry["mouth"]) if who == "ferry" else (trav["jaw"], trav["mouth"]), line, t,
-                14 if who == "ferry" else 16)
+    def hand_pos(hand_obj, t):
+        sc.frame_set(f(t))
+        return tuple(hand_obj.matrix_world.translation)
 
-    # ---- last shot: both ride in the boat
-    for r in (troot, froot):
+    hand_t = bpy.data.objects["t_armR_hand"]
+    hand_f = bpy.data.objects["f_armL_hand"]
+    reach = hand_pos(hand_f, 26.05)
+    rest = (reach[0], reach[1], 0.07)
+    keys(coin, "location", [(0, hid), (13.9, hid)], "CONSTANT")
+    attach(coin, hand_t, 14.0, 14.45)
+    rel = hand_pos(hand_t, 14.5)
+    keys(coin, "location", [(14.5, rel), (14.85, ((rel[0] + rest[0]) / 2, (rel[1] + rest[1]) / 2, 1.95)),
+                            (15.3, (rest[0] - 0.06, rest[1] - 0.08, 0.07)), (15.45, (rest[0] - 0.04, rest[1] - 0.05, 0.18)),
+                            (15.6, (rest[0] - 0.02, rest[1] - 0.02, 0.07)), (16.6, rest), (25.95, rest)])
+    keys(coin, "rotation_euler", [(14.0, R(90, 0, 0)), (14.5, R(90, 0, 0)), (15.3, R(90 + 1080, 0, 0)),
+                                  (15.6, R(90 + 1170, 0, 30)), (16.2, R(90 + 1170, 20, 400)), (16.6, R(0, 0, 520)),
+                                  (25.95, R(0, 0, 520))])
+    # where his hand gets to when he reaches down: put the coin there
+    attach(coin, hand_f, 26.1, 26.45)
+    rel2 = hand_pos(hand_f, 26.5)
+    keys(coin, "location", [(26.5, rel2), (26.7, (-0.6, 2.2, 1.6)), (26.95, (-1.9, 2.6, -0.58))])
+    keys(coin, "location", [(26.97, hid)], "CONSTANT")
+    keys(coin, "rotation_euler", [(26.1, R(0, 0, 520)), (26.5, R(0, 0, 520)), (26.95, R(900, 0, 520))])
+    splash((-1.9, 2.6, -0.58), 26.97)
+    print("COIN REACH", [round(v, 2) for v in reach], "release", [round(v, 2) for v in rel], [round(v, 2) for v in rel2])
+
+    # ================= BOAT =================
+    t = 0.0
+    i = 0
+    while t <= END_S:
+        key(boat, "rotation_euler", f(t), R(1.4 * math.sin(i * 1.3), 1.8 * math.sin(i * 0.9), 0))
+        t += 0.5
+        i += 1
+    keys(boat, "rotation_euler", [(30.0, R(0, 0, 0)), (30.3, R(0, -7, 0)), (30.6, R(0, 4, 0)), (31.0, R(0, -2, 0))])
+    keys(boat, "location", [(0, (2.55, 0.6, -0.45)), (31.0, (2.55, 0.6, -0.45)), (35.0, (3.4, 9.5, -0.45))])
+    keys(boat, "rotation_euler", [(31.0, R(0, 0, 0)), (35.0, R(1, -1, -6))])
+    # both ride along with the boat after they board
+    for r, t_on, local_loc, local_rot in ((froot, 29.6, (0, -1.4, 0.19), R(0, 0, 180)), (troot, 30.45, (-0.05, 0.5, 0.17), R(0, 0, 175))):
         c = r.constraints.new("CHILD_OF")
         c.target = boat
-        c.use_rotation_x = c.use_rotation_y = c.use_rotation_z = False
         c.inverse_matrix.identity()
         c.influence = 0
-        r.keyframe_insert('constraints["%s"].influence' % c.name, frame=f(25.9))
+        r.keyframe_insert('constraints["%s"].influence' % c.name, frame=f(t_on) - 1)
         c.influence = 1
-        r.keyframe_insert('constraints["%s"].influence' % c.name, frame=f(26.0))
+        r.keyframe_insert('constraints["%s"].influence' % c.name, frame=f(t_on))
         for fc in _fcurves(r.animation_data):
             if fc.data_path == 'constraints["%s"].influence' % c.name:
                 for kp in fc.keyframe_points:
                     kp.interpolation = "CONSTANT"
-    key(troot, "location", f(26.0), (0, 1.1, 0.25), "CONSTANT")
-    key(froot, "location", f(26.0), (0, -1.0, 0.3), "CONSTANT")
-    key(froot, "rotation_euler", f(26.0), (0, 0, math.pi), "CONSTANT")
-    key(troot, "rotation_euler", f(26.0), (0, 0, 0), "CONSTANT")
+        key(r, "location", f(t_on), local_loc, "CONSTANT")
+        key(r, "rotation_euler", f(t_on), local_rot, "CONSTANT")
+    # pole in the boat follows the boat after the push
+    # ================= WORLD LIFE =================
+    sun = bpy.data.objects["Sun"]
+    keys(sun, "location", [(0, (18, 95, 5.5)), (35, (18, 95, 1.2))], "LINEAR")
+    L = bpy.data.objects["LanternLight"]
+    import random
+    rnd = random.Random(5)
+    t = 0.0
+    while t <= END_S:
+        L.data.energy = 450 * rnd.uniform(0.8, 1.15)
+        L.data.keyframe_insert("energy", frame=f(t))
+        t += 1 / FPS * 2
+    lp = bpy.data.objects["lantern_piv"]
+    t = 0.0
+    while t <= END_S:
+        key(lp, "rotation_euler", f(t), R(3 * math.sin(t * 1.7), 2 * math.sin(t * 1.1), 0))
+        t += 0.5
+    for i in range(5):
+        b = bpy.data.objects[f"bird{i}"]
+        x0 = -30 + i * 1.6
+        keys(b, "location", [(0, (x0, 70 + i, 14 + (i % 2) * 1.2)), (35, (x0 + 55, 70 + i, 15 + (i % 2) * 1.2))], "LINEAR")
+        for s_ in (-1, 1):
+            w = bpy.data.objects[f"bwing{i}{s_}"]
+            t = 0.0
+            k = 0
+            while t <= END_S:
+                key(w, "rotation_euler", f(t), R(0, 90 * s_ + (25 if k % 2 else -25) * s_, 0))
+                t += 0.25
+                k += 1
+
+    # ================= FACES =================
+    blink(flids, [f(t) for t in (3.0, 8.4, 10.9, 17.2, 19.9, 23.1, 28.9)], -22)
+    blink(tlids, [f(t) for t in (5.2, 7.9, 11.6, 19.5, 21.6, 26.0)], -36)
+    eye_darts(feyes, [7.2, 8.6, 10.0, 11.2, 16.4, 17.5, 19.2, 20.2, 22.0, 24.9, 28.5], seed=3)
+    eye_darts(teyes, [4.3, 5.6, 7.0, 8.8, 10.2, 11.9, 16.8, 18.0, 19.8, 21.2, 24.4, 27.0], seed=7)
+    for line, who, t in LINES:
+        lipsync((F["jaw"], F["mouth"]) if who == "ferry" else (T["jaw"], T["mouth"]), line, t, 14 if who == "ferry" else 16)
+
+
+def _anchor(spec, t):
+    """spec: ("w", (x,y,z)) world point, or (obj_name, frame_obj_name, (dx,dy,dz)) offset in the
+    frame object's orientation from the obj's world position, evaluated at time t."""
+    from mathutils import Vector
+    if spec[0] == "w":
+        return tuple(spec[1])
+    sc = bpy.context.scene
+    sc.frame_set(f(t))
+    o = bpy.data.objects[spec[0]]
+    fr = bpy.data.objects[spec[1]]
+    rot = fr.matrix_world.to_3x3().normalized()
+    p = o.matrix_world.translation + rot @ Vector(spec[2])
+    return tuple(p)
 
 
 def build_cameras():
-    ferry_head = bpy.data.objects["f_head"]
-    trav_head = bpy.data.objects["t_head"]
-    coin = bpy.data.objects["t_coin"]
-    boat = bpy.data.objects["Boat"]
-    cams = {}
-    c, t = camera("CamWide", 32, (-3.2, -9.5, 2.4), (0.6, 0.5, 0.6), bpy.data.objects["Ferryman"], 5.6)
-    key(c, "location", f(0), (-3.2, -9.5, 2.4))
-    key(c, "location", f(3.5), (-2.6, -8.3, 2.2))
-    cams["wide"] = c
-    c, t = camera("CamTrav", 85, (-1.1, 0.6, 1.95), (0.2, -1.2, 1.9), trav_head, 1.8)
-    key(c, "location", f(3.5), (-1.1, 0.6, 1.95))
-    key(c, "location", f(6.5), (-1.0, 0.35, 1.93))
-    cams["trav_mcu"] = c
-    c, t = camera("CamFerry", 85, (0.4, -1.0, 1.35), (-0.7, 1.6, 1.3), ferry_head, 1.6)
-    key(c, "location", f(6.5), (0.4, -1.0, 1.35))
-    key(c, "location", f(13.0), (0.3, -0.6, 1.32))
-    cams["ferry_cu"] = c
-    c, t = camera("CamCoin", 60, (0.9, -0.2, 0.45), (0.38, 0.5, 0.08), coin, 1.4)
-    cams["coin"] = c
-    c, t = camera("CamFerry2", 100, (0.3, -0.7, 1.4), (-0.7, 1.6, 1.32), ferry_head, 1.4)
-    key(c, "location", f(15.5), (0.3, -0.7, 1.4))
-    key(c, "location", f(20.0), (0.15, -0.35, 1.38))
-    cams["ferry_cu2"] = c
-    c, t = camera("CamTravECU", 105, (-0.5, 0.9, 1.92), (0.2, -1.2, 1.92), trav_head, 1.2)
-    key(c, "location", f(20.0), (-0.5, 0.9, 1.92))
-    key(c, "location", f(23.0), (-0.42, 0.55, 1.92))
-    cams["trav_ecu"] = c
-    c, t = camera("CamFerryMS", 50, (0.9, -1.8, 1.3), (-0.7, 1.6, 1.1), ferry_head, 2.8)
-    key(c, "location", f(23.0), (0.9, -1.8, 1.3))
-    key(c, "location", f(26.0), (0.6, -1.2, 1.4))
-    cams["ferry_ms"] = c
-    c, t = camera("CamBoat", 35, (-2.0, -8.0, 1.6), (3.0, 2.0, 0.4), boat, 8.0)
-    t.parent = None
-    key(t, "location", f(26.0), (3.0, 0.0, 0.4))
-    key(t, "location", f(31.0), (3.6, 12.0, 0.6))
-    cams["boat_wide"] = c
+    O = bpy.data.objects
+    FH, TH = O["f_head"], O["t_head"]
+    coin, boat = O["t_coin"], O["Boat"]
+    obj_add("cyl", "post_push", loc=(1.5, -0.6, -0.5), scale=(0.13, 0.13, 1.0), mat=wood_like(dark=True))
+    TE, FE = 0.27, 0.29          # eye height above the head pivot
+    FHd, THd = ("f_head", "Ferryman"), ("t_head", "Traveller")
+    # name: (lens, cam_start, cam_end, look_start, look_end, focus, fstop, track_obj)
+    S = {
+        "s01_est": (28, ("w", (-4.2, -8.6, 2.6)), ("w", (-3.8, -7.9, 2.4)), ("w", (0.4, 0.0, 0.9)), ("w", (0.4, 0.3, 0.9)), O["Ferryman"], 8.0, None),
+        "s02_rope": (45, ("f_coil", "Ferryman", (0.3, -0.75, 0.55)), ("f_coil", "Ferryman", (0.26, -0.7, 0.5)),
+                     ("f_coil", "Ferryman", (0, 0, 0.06)), ("f_coil", "Ferryman", (0, 0, 0.06)), O["f_coil"], 2.2, None),
+        "s03_boots": (28, ("w", (0.3, 1.25, 0.12)), ("w", (0.3, 1.25, 0.12)), ("Traveller", "Traveller", (0, 0, 0.3)),
+                      ("Traveller", "Traveller", (0, 0, 0.25)), O["Traveller"], 2.8, None),
+        "s04_trav": (70, (*THd, (0.22, -1.6, TE)), (*THd, (0.16, -1.3, TE)), (*THd, (0, 0, TE - 0.02)), (*THd, (0, 0, TE - 0.02)), TH, 1.8, None),
+        "s05_ferry_up": (60, ("f_head", "f_head", (-0.2, -1.2, 0.0)), ("f_head", "f_head", (-0.18, -1.1, 0.02)), (*FHd, (0, 0, FE)), (*FHd, (0, 0, FE)), FH, 1.8, None),
+        "s06_ots": (45, (*THd, (-0.24, 0.42, TE + 0.06)), (*THd, (-0.2, 0.36, TE + 0.05)), (*FHd, (0, 0, FE - 0.05)), (*FHd, (0, 0, FE - 0.05)), FH, 2.0, None),
+        "s07_sun": (135, ("w", (-1.0, -1.0, 1.2)), ("w", (-1.0, -0.9, 1.2)), ("w", (18, 95, 4.2)), ("w", (18, 95, 3.6)), O["Sun"], 8.0, None),
+        "s08_ferry": (80, ("f_head", "f_head", (0.22, -1.25, FE)), ("f_head", "f_head", (0.2, -1.1, FE)), (*FHd, (0, 0, FE - 0.03)), (*FHd, (0, 0, FE - 0.03)), FH, 1.6, None),
+        "s09_eyes": (135, (*THd, (0.0, -1.05, TE + 0.03)), (*THd, (0.0, -0.95, TE + 0.03)), (*THd, (0, -0.1, TE + 0.03)), (*THd, (0, -0.1, TE + 0.03)), TH, 1.4, None),
+        "s10_hand": (50, ("Traveller", "Traveller", (0.6, -0.85, 1.4)), ("Traveller", "Traveller", (0.55, -0.8, 1.42)),
+                     ("Traveller", "Traveller", (0.12, -0.22, 1.42)), ("Traveller", "Traveller", (0.12, -0.25, 1.5)), coin, 2.0, None),
+        "s11_flick": (35, ("w", (1.4, 0.35, 1.1)), ("w", (1.45, 0.9, 0.6)), None, None, coin, 2.8, coin),
+        "s12_land": (85, ("t_coin", "Traveller", (0.35, 0.45, 0.05)), ("t_coin", "Traveller", (0.33, 0.43, 0.05)), None, None, coin, 2.0, coin),
+        "s13_trav": (80, (*THd, (-0.25, -1.35, TE)), (*THd, (-0.2, -1.2, TE)), (*THd, (0, 0, TE - 0.02)), (*THd, (0, 0, TE - 0.02)), TH, 1.8, None),
+        "s14_pov": (45, ("w", (1.25, 1.05, 1.0)), ("w", (1.23, 1.03, 0.97)), None, None, coin, 2.5, None),
+        "s15_ferry": (85, ("f_head", "f_head", (-0.25, -1.2, FE)), ("f_head", "f_head", (-0.2, -1.02, FE)), (*FHd, (0, 0, FE - 0.03)), (*FHd, (0, 0, FE - 0.03)), FH, 1.6, None),
+        "s16_profile": (30, ("w", (-3.0, 2.7, 1.2)), ("w", (-2.8, 2.6, 1.25)), ("w", (0.35, 1.0, 1.3)), ("w", (0.4, 1.05, 1.3)), FH, 5.6, None),
+        "s17_ecu": (85, (*THd, (0.04, -0.95, TE)), (*THd, (0.03, -0.75, TE)), (*THd, (0, 0, TE - 0.01)), (*THd, (0, 0, TE - 0.01)), TH, 1.6, None),
+        "s18_react": (90, ("f_head", "f_head", (0.08, -1.05, FE)), ("f_head", "f_head", (0.08, -0.92, FE)), (*FHd, (0, 0, FE - 0.02)), (*FHd, (0, 0, FE - 0.02)), FH, 1.5, None),
+        "s19_pickup": (35, ("t_coin", "Traveller", (0.62, 0.25, 0.14)), ("t_coin", "Traveller", (0.6, 0.25, 0.2)), None, None, coin, 2.2, None),
+        "s20_toss": (30, ("w", (-2.6, 3.6, -0.35)), ("w", (-2.65, 3.7, -0.38)), ("w", (-1.6, 2.4, 0.3)), ("w", (-1.7, 2.5, 0.0)), O["drop0"], 4.0, None),
+        "s21_stand": (40, ("Ferryman", "Ferryman", (1.6, 0.1, 1.0)), ("Ferryman", "Ferryman", (1.45, 0.0, 1.15)),
+                      ("Ferryman", "Ferryman", (0, 0, 0.9)), ("Ferryman", "Ferryman", (0, 0, 1.2)), FH, 2.8, None),
+        "s22_step": (24, ("w", (1.5, -1.9, 0.2)), ("w", (1.52, -1.85, 0.2)), ("w", (2.3, 1.0, 0.0)), ("w", (2.4, 1.1, -0.05)), O["Traveller"], 3.0, None),
+        "s23_push": (40, ("w", (2.7, -1.5, 0.6)), ("w", (2.72, -1.45, 0.6)), ("w", (1.6, -0.65, 0.05)), ("w", (1.62, -0.6, 0.05)), O["post_push"], 2.8, None),
+        "s24_away": (38, ("w", (-1.8, -4.5, 0.9)), ("w", (-1.3, -5.5, 3.2)), None, None, boat, 8.0, boat),
+    }
     sc = bpy.context.scene
-    for name, s, e in SHOTS:
-        m = sc.timeline_markers.new(name, frame=f(s))
-        m.camera = cams[name]
-    sc.camera = cams["wide"]
+    made = {}
+    for name, t0, t1 in SHOTS:
+        lens, c0, c1, l0, l1, focus, fst, track = S[name]
+        t1e = t1 - 1.0 / FPS      # last frame of this shot
+        p0, p1 = _anchor(c0, t0), _anchor(c1, t1e)
+        cd = bpy.data.cameras.new(name)
+        cd.lens = lens
+        cd.dof.use_dof = True
+        cd.dof.focus_object = focus
+        cd.dof.aperture_fstop = fst
+        cam = bpy.data.objects.new(name, cd)
+        bpy.context.collection.objects.link(cam)
+        keys(cam, "location", [(t0, p0), (t1e, p1)], "LINEAR")
+        if name in ("s14_pov", "s19_pickup"):
+            track = coin
+        if track is None:
+            tgt = empty(name + "_tgt", loc=_anchor(l0, t0))
+            keys(tgt, "location", [(t0, _anchor(l0, t0)), (t1e, _anchor(l1, t1e))], "LINEAR")
+        else:
+            tgt = track
+        tc = cam.constraints.new("TRACK_TO")
+        tc.target = tgt
+        m = sc.timeline_markers.new(name, frame=f(t0))
+        m.camera = cam
+        made[name] = cam
+    sc.camera = made["s01_est"]
+    sc.frame_set(1)
 
 
 def setup_render(test):
@@ -953,6 +1261,8 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "render"))
     ap.add_argument("--save", help="save .blend here")
     ap.add_argument("--lowq", action="store_true", help="fast preview: half res, few samples")
+    ap.add_argument("--animatic", action="store_true", help="very fast blocking check (Workbench, flat colours)")
+    ap.add_argument("--probe", help="comma list of times: print key object positions and exit")
     ap.add_argument("--shots", help="comma list of shot names for --test")
     a = ap.parse_args(argv)
 
@@ -970,6 +1280,31 @@ def main():
     animate(ferry, trav, boat)
     build_cameras()
     setup_render(a.test)
+    if a.probe:
+        scp = bpy.context.scene
+        for tt in map(float, a.probe.split(",")):
+            scp.frame_set(f(tt))
+            for nm in ("Ferryman", "f_head", "Traveller", "t_head", "t_coin", "Boat", "t_armR_hand", "f_armL_hand", "f_armR_hand"):
+                o = bpy.data.objects[nm]
+                print("PROBE", tt, nm, tuple(round(v, 2) for v in o.matrix_world.translation))
+            print("PROBE", tt, "camera", scp.camera.name if scp.camera else None, tuple(round(v, 2) for v in scp.camera.matrix_world.translation))
+        return
+    if a.animatic:
+        sc0 = bpy.context.scene
+        sc0.render.engine = "BLENDER_WORKBENCH"
+        sc0.render.resolution_percentage = 40
+        sc0.render.use_freestyle = False
+        sh = sc0.display.shading
+        sh.light = "STUDIO"
+        sh.color_type = "MATERIAL"
+        sh.show_shadows = True
+        sh.show_cavity = False
+        sc0.display.render_aa = "FXAA"
+        sc0.view_settings.view_transform = "Standard"
+        if hasattr(sc0, "compositing_node_group"):
+            sc0.compositing_node_group = None
+        else:
+            sc0.use_nodes = False
     if a.lowq:
         sc0 = bpy.context.scene
         sc0.render.resolution_percentage = 50
