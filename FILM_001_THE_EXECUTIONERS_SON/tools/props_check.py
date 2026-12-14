@@ -7,12 +7,21 @@ import os, sys, math
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 sys.path.insert(0, os.path.join(ROOT, "04_Props"))
-import bpy
-from mathutils import Vector
-
 out = sys.argv[1]
 which = sys.argv[2:] or ["sheet", "closeup", "small"]
 os.makedirs(out, exist_ok=True)
+views = [v for v in which if v in ("sheet", "closeup", "small")]
+if len(views) > 1:
+    # one process per view (RAM on this shared machine is tight)
+    import subprocess
+    for v in views:
+        extra = ["only_axe"] if v == "closeup" else []
+        subprocess.run([sys.executable, os.path.abspath(__file__), out] + extra + [v], check=False)
+    sys.exit(0)
+if which == ["closeup"]:
+    which = ["only_axe", "closeup"]
+import bpy
+from mathutils import Vector
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 import props
@@ -101,24 +110,20 @@ else:
 
 if "sheet" in which:
     lr = light_rig()
-    cam.data.lens = 26
-    look_at(cam, (0.0, -5.0, 2.3), (0.15, 2.0, 1.05))
+    cam.data.lens = 28
+    look_at(cam, (0.3, -4.6, 2.9), (0.3, 1.9, 0.85))
     sc.render.filepath = os.path.join(out, "props_sheet.png")
     bpy.ops.render.render(write_still=True)
 
 if "small" in which:
     if "sheet" not in which:
         light_rig()
-    cam.data.lens = 40
-    look_at(cam, (0.08, -2.6, 1.05), (0.08, 0.0, 0.40))
+    cam.data.lens = 36
+    look_at(cam, (0.06, -2.9, 1.15), (0.06, 0.0, 0.42))
     sc.render.filepath = os.path.join(out, "props_small.png")
     bpy.ops.render.render(write_still=True)
 
-if "closeup" in which and "only_axe" not in which:
-    # separate process (only the axe in memory) - the machine is shared and RAM is tight
-    sys.stdout.flush()
-    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), out, "only_axe", "closeup"])
-elif "closeup" in which:
+if "closeup" in which:
     for o in list(sc.objects):
         if o.type == "LIGHT":
             bpy.data.objects.remove(o)

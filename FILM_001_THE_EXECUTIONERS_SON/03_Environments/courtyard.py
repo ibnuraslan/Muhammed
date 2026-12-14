@@ -321,8 +321,8 @@ def build_balcony(C, M):
     C.objects.link(king)
     # cloth: drapes hanging over the balustrade + tall banners either side + canopy valance
     for i, dx in enumerate((-3.3, 0.0, 3.3)):
-        et.cloth_banner(f"Balcony_Drape_{i}", C, M["drape"], (cx + dx, y1 - 0.05, BALCONY_Z + H + 0.02),
-                        1.7 if dx else 2.2, 2.4 if dx else 3.0, facing="-y", sway=0.02, seed=i + 3)
+        et.cloth_banner(f"Balcony_Drape_{i}", C, M["drape"], (cx + dx, y1 - 0.02, BALCONY_Z + H + 0.02),
+                        1.1 if dx else 1.5, 1.5 if dx else 2.1, facing="-y", sway=0.0, seed=i + 3)
     for s in (-1, 1):
         et.cloth_banner(f"Balcony_Banner_{'L' if s < 0 else 'R'}", C, M["banner"],
                         (cx + s * (W / 2 + 1.4), y0 - 0.25, H_NORTH - 0.4), 1.9, 8.5, facing="-y", sway=0.08, seed=s + 10)
@@ -487,7 +487,7 @@ def build_torches(C, Cl, M):
         wood.cyl((ox, oy, z - 0.25), 0.045, 0.7, rot=(ny * 12, -nx * 12, 0), seg=6)
         flame(ox, oy, z + 0.02)
         lights.append(et.flicker_light(f"TorchLight_{seed:02d}", Cl, (ox + nx * 0.15, oy + ny * 0.15, z + 0.35),
-                                       650, seed=seed))
+                                       650, seed=seed, shadow=False))
         seed += 1
 
     def brazier(x, y, h=1.1, s=1.0):
@@ -534,7 +534,7 @@ def build_background(C, Ca, M):
     b, r = Batch(), Batch()
     rnd = random.Random(11)
     blocks = [(AISLE_X + 1.0, Y_N + 9, 16, 9, 24), (AISLE_X + 12, Y_N + 14, 9, 8, 27), (AISLE_X - 8, Y_N + 16, 9, 7, 19),
-              (X_W - 9, -6, 8, 12, 15), (X_E + 9, -12, 9, 14, 17), (X_E + 7, 6, 7, 8, 21), (X_W - 8, -24, 9, 10, 13)]
+              (X_W - 9, -6, 8, 12, 15), (X_E + 9, -12, 9, 14, 17), (X_E + 16, 8, 7, 8, 21), (X_W - 8, -24, 9, 10, 13)]
     for (x, y, w, d, h) in blocks:
         b.box((x, y, h / 2), (w, d, h))
         # pitched roof
@@ -569,9 +569,12 @@ def build_proxies(Cp, M):
     guards, gmetal = Batch(), Batch()
 
     def person(b, x, y, h):
-        b.cyl((x, y, h * 0.42), 0.26, h * 0.84, r2=0.17, seg=8)
-        b.sphere((x, y, h * 0.86), 0.17, scale=(1.15, 1.0, 0.7), seg=8, rings=5)
-        heads.sphere((x, y - 0.02, h * 0.93), 0.12, scale=(0.9, 0.95, 1.1), seg=8, rings=5)
+        # hooded / cloaked stand-in: tapered cloak, shoulder mass, hood; small face patch
+        b.cyl((x, y, h * 0.4), 0.3, h * 0.8, r2=0.2, seg=8)
+        b.sphere((x, y, h * 0.8), 0.25, scale=(1.0, 0.75, 0.55), seg=8, rings=5)
+        b.sphere((x, y, h * 0.92), 0.13, scale=(1.0, 1.05, 1.25), seg=8, rings=5)
+        if rnd.random() < 0.5:
+            heads.sphere((x, y - 0.06, h * 0.91), 0.085, scale=(0.9, 0.7, 1.1), seg=6, rings=4)
 
     for s in (-1, 1):
         x0 = AISLE_X + s * (BARRIER_HALF + 0.6)
@@ -583,7 +586,7 @@ def build_proxies(Cp, M):
             y = rnd.uniform(-29.5, -4.3)
             person(bodies[i % 2], x, y, rnd.uniform(1.6, 1.82))
     # guards: along the aisle, at the stations, under the balcony
-    spots = [(AISLE_X + s * (BARRIER_HALF - 0.6), y) for s in (-1, 1) for y in (-8, -17, -26)]
+    spots = [(AISLE_X + s * (BARRIER_HALF - 0.4), y + (s > 0) * 4.5) for s in (-1, 1) for y in (-10, -19, -28)]
     spots += [(AISLE_X + s * 5.5, Y_N - 4.6) for s in (-1, 1)] + [(AISLE_X + s * 2.0, Y_N - 0.9) for s in (-1, 1)]
     for (x, y) in spots:
         guards.cyl((x, y, 0.9), 0.27, 1.8 * 0.95, r2=0.2, seg=8)
@@ -603,9 +606,9 @@ def build_proxies(Cp, M):
 def build_atmosphere(Ca, M):
     """Layered fog cards (thicker low, softer high), a dense outside fog behind the gate,
     a tall haze card between the walls and the background, and light rain streaks."""
-    fogc = (0.52, 0.58, 0.66)
+    fogc = (0.44, 0.50, 0.58)
     cards = [  # (y, z_bottom, width, height, alpha)
-        (11.5, -0.2, 60, 5.0, 0.22), (5.0, -0.2, 60, 3.5, 0.18), (-6.0, -0.2, 60, 4.5, 0.20),
+        (11.5, -0.2, 60, 5.0, 0.18), (5.0, -0.2, 60, 3.0, 0.10), (-6.0, -0.2, 60, 4.0, 0.12),
         (-14.0, -0.2, 60, 5.0, 0.22), (-22.0, -0.2, 60, 6.0, 0.25), (-30.0, -0.2, 60, 7.0, 0.30),
         (Y_N + 6.0, -1.0, 90, 30.0, 0.42), (Y_N + 20.0, -1.0, 120, 50.0, 0.55),
         (Y_S - 3.0, -0.5, 30, 20.0, 0.85),
@@ -706,7 +709,7 @@ def build_world(sc):
     l.new(mx.outputs["Result"], bg.inputs["Color"])
     lp = n.new("ShaderNodeLightPath")
     st = n.new("ShaderNodeMapRange")
-    st.inputs["To Min"].default_value = 0.35
+    st.inputs["To Min"].default_value = 0.22
     st.inputs["To Max"].default_value = 1.0
     l.new(lp.outputs["Is Camera Ray"], st.inputs["Value"])
     l.new(st.outputs["Result"], bg.inputs["Strength"])
@@ -717,14 +720,14 @@ def build_world(sc):
 def build_key(Cl):
     """Cold blue-grey overcast key (soft sun) + faint cool bounce from the opposite side."""
     sd = bpy.data.lights.new("Key_Overcast", "SUN")
-    sd.energy = 2.2
-    sd.color = (0.70, 0.78, 0.92)
+    sd.energy = 1.1
+    sd.color = (0.62, 0.72, 0.92)
     sd.angle = math.radians(25)
     k = bpy.data.objects.new("Key_Overcast", sd)
     Cl.objects.link(k)
     k.rotation_euler = (math.radians(48), 0, math.radians(-150))
     fd = bpy.data.lights.new("Fill_Bounce", "SUN")
-    fd.energy = 0.5
+    fd.energy = 0.3
     fd.color = (0.55, 0.62, 0.75)
     fd.angle = math.radians(40)
     try:
@@ -741,10 +744,10 @@ def build_cameras(Cc):
     cams = {}
     cams["CAM_Establish_24"] = et.camera("CAM_Establish_24", Cc, 24, (AISLE_X - 1.2, Y_S + 5.5, 4.4),
                                          (AISLE_X, Y_N, 7.2))
-    cams["CAM_Hero_50"] = et.camera("CAM_Hero_50", Cc, 50, (STATIONS_X[2] + 0.5, 0.9, 2.35),
-                                    (AISLE_X - 0.4, Y_S, 3.4))
-    cams["CAM_LowBalcony_35"] = et.camera("CAM_LowBalcony_35", Cc, 35, (AISLE_X + 2.6, 3.0, 0.55),
-                                          (AISLE_X - 0.3, Y_N - 1.5, 8.6))
+    cams["CAM_Hero_50"] = et.camera("CAM_Hero_50", Cc, 50, (STATIONS_X[2] + 0.5, 3.6, 2.15),
+                                    (AISLE_X - 1.0, Y_S, -4.1))
+    cams["CAM_LowBalcony_35"] = et.camera("CAM_LowBalcony_35", Cc, 35, (AISLE_X, -2.7, 0.5),
+                                          (AISLE_X - 0.6, Y_N - 1.5, 9.2))
     return cams
 
 

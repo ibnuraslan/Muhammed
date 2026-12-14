@@ -113,6 +113,10 @@ class Landmarks:
         Bt = lambda n: mw @ rig.data.bones[n].tail_local
         self.B, self.Bt = B, Bt
         self.eyeL, self.eyeR = B("eye.L"), B("eye.R")
+        bones = set(b.name for b in rig.data.bones)
+        body_pref = ("neck", "spine", "clavicle", "shoulder", "upperarm", "root", "breast")
+        self.facebones = set(b.name for b in rig.data.bones if b.name == "head" or any(pb.name == "head" for pb in b.parent_recursive))
+        self.headw = lambda i: sum(w for k, w in S.g[i].items() if k in self.facebones)
         self.eye_z = (self.eyeL.z + self.eyeR.z) / 2
         self.head_lo, self.head_hi = S.bbox(("head",))
         lo, hi = self.head_lo, self.head_hi
@@ -209,8 +213,8 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
         return 0.004 + 0.010 * smoothstep(h, h + 0.06, p.z)
 
     def hair_def(co, n, i):
-        r = abs(math.sin(phi(co) * 13))
-        return co + n * (0.0035 * r ** 0.6)
+        r = abs(math.sin(phi(co) * 12 + 0.6 * math.sin(phi(co) * 31)))
+        return co + n * (0.007 * r ** 0.35)
 
     def hair_mat(c, f):
         side = abs(c.x) / sx
@@ -229,7 +233,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
         return t
 
     hair = shell(S, "Aldric_hair", keep_hair, [M["hair"]], rig, offset=hair_off, thickness=0.006,
-                 smooth=2, clear=0.004, subd=1, only=("head",), deform=hair_def)
+                 smooth=2, clear=0.004, subd=1, only=("head",), deform=hair_def, smooth_edge=4)
     set_attr(hair, hair_tone)
     objs.append(hair)
 
@@ -253,15 +257,15 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
         set_attr(tuft, lambda c, k=k: 0.7 if k in (1, 3) else 0.1)
         objs.append(tuft)
     # loose strands over the forehead / temples (character's right = -x gets two, left gets one)
-    for k, (x0, x1, drop, w) in enumerate(((-0.035, -0.058, 0.075, 0.016), (-0.012, -0.03, 0.055, 0.012),
-                                           (0.05, 0.07, 0.07, 0.013))):
+    for k, (x0, x1, drop, w) in enumerate(((-0.048, -0.08, 0.09, 0.018), (-0.022, -0.052, 0.06, 0.014),
+                                           (0.052, 0.08, 0.08, 0.015))):
         p0 = Vector((x0, L.front + 0.02, front_hl + 0.02))
         pts = []
         for t in (0.0, 0.3, 0.6, 1.0):
             guess = Vector((x0 + (x1 - x0) * t, L.front + 0.01, front_hl + 0.015 - drop * t))
-            sp, n = S.surf(guess, 0.012 + 0.02 * math.sin(t * math.pi * 0.8))
+            sp, n = S.surf(guess, 0.014 + 0.024 * math.sin(t * math.pi * 0.8))
             pts.append(sp)
-        st = lock_mesh(f"Aldric_strand{k}", pts, w, 0.004, [M["hair"]],
+        st = lock_mesh(f"Aldric_strand{k}", pts, w, 0.006, [M["hair"]],
                        up=lambda t, c: (c - hc).normalized(), taper=0.9, twist=0.6)
         set_attr(st, lambda c, k=k: 0.75 if k == 2 else 0.15)
         objs.append(st)
@@ -278,7 +282,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     def keep_beard(i):
         g = S.g[i]
         p = S.co[i]
-        hd = g.get("head", 0) + g.get("jaw", 0)
+        hd = L.headw(i)
         nk = g.get("neck01", 0) + g.get("neck02", 0) + g.get("neck03", 0)
         if hd + nk < 0.5 or g.get("ears", 0) > 0.1 or g.get("lips", 0) > 0.5:
             return False
@@ -288,7 +292,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
             return False
         if hd < 0.5:   # neck: front half, just under the jaw
             return p.y < L.neck.y - 0.01 and p.z > L.chin.z - 0.075
-        if abs(p.x) < L.corner_x + 0.004 and p.z > L.mouth_z - 0.014:
+        if abs(p.x) < L.corner_x - 0.002 and p.z > L.lips_lo.z - 0.003:
             return False
         return p.z < beard_line(p)
 
@@ -317,9 +321,10 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
 
     def beard_tone(c):
         g = noise.noise(Vector((c.x * 70, c.y * 30, c.z * 12)))
-        t = smoothstep(L.mouth_z - 0.008, L.mouth_z - 0.04, c.z + 0.01 * g)
-        t = max(t, 0.6 * smoothstep(0.2, 0.5, g) * smoothstep(L.corner_x + 0.01, L.corner_x + 0.03, abs(c.x)))
-        return 0.9 * t
+        streak = smoothstep(-0.1, 0.45, noise.noise(Vector((c.x * 110, c.y * 40, c.z * 8))))
+        t = smoothstep(L.mouth_z - 0.01, L.mouth_z - 0.05, c.z) * (0.45 + 0.5 * streak)
+        t = max(t, 0.55 * smoothstep(0.3, 0.6, g) * smoothstep(L.corner_x + 0.015, L.corner_x + 0.04, abs(c.x)))
+        return t
 
     if os.environ.get("ALDRIC_PROBE"):
         ids = [i for i in L.head_ids if S.co[i].y < -0.03 and S.co[i].z < L.eye_z]
@@ -328,7 +333,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
             p = S.co[i]; g = S.g[i]
             print("BV", [round(x, 3) for x in p], round(beard_line(p), 3), {k: round(w, 2) for k, w in g.items() if w > 0.05}, keep_beard(i))
     beard = shell(S, "Aldric_beard", keep_beard, [M["hair"]], rig, offset=beard_off, thickness=0.008,
-                  smooth=3, clear=0.003, subd=1, only=("head", "jaw", "neck"), deform=beard_def)
+                  smooth=3, clear=0.003, subd=1, only=None, deform=beard_def)
     set_attr(beard, beard_tone)
     if os.environ.get("ALDRIC_PROBE"):
         lo_, hi_, pts_ = _eval_bbox(beard)
@@ -338,15 +343,20 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
         import collections
         hist = collections.Counter(round(q.z, 2) for q in beard.data.vertices for q in [q.co])
         print("BEARDZ", sorted(hist.items()))
-        for q in pts_[::15]:
+        dg = bpy.context.evaluated_depsgraph_get()
+        oe = beard.evaluated_get(dg)
+        fc = [f for f in oe.data.polygons if abs(f.center.x) < 0.03 and f.center.y < -0.14 and 1.64 < f.center.z < 1.70]
+        print("BFACES", len(oe.data.polygons), len(fc), [round(x, 3) for x in fc[0].normal] if fc else None)
+        print("BMODS", [(m.name, m.type) for m in beard.modifiers], beard.hide_render, beard.visible_get())
+        for q in []:
             loc, nrm, idx, d = S.bvh.find_nearest(q)
             print("BD", [round(x, 3) for x in q], round((q - loc).dot(nrm), 4), [round(x, 2) for x in nrm])
     objs.append(beard)
     # hanging squared beard mass under the chin
     bm_c = Vector((0, L.chin_front.y + 0.04, L.chin.z - 0.02))
-    mass = blob("Aldric_beardmass", bm_c, (0.062, 0.042, 0.045), [M["hair"]], bump=0.1, bump_scale=6,
+    mass = blob("Aldric_beardmass", bm_c, (0.058, 0.036, 0.04), [M["hair"]], bump=0.1, bump_scale=6,
                 grooves=0, flat_bottom=-0.55, seed=5.0)
-    set_attr(mass, lambda c: 0.95 - 0.5 * smoothstep(0.2, 0.5, noise.noise(Vector((c.x * 90, 0, c.z * 10)))))
+    set_attr(mass, lambda c: 0.85 * smoothstep(-0.15, 0.4, noise.noise(Vector((c.x * 110, c.y * 40, c.z * 8)))))
     objs.append(mass)
     # moustache: two heavy drooping locks joining the beard
     nose_base_z = L.nose_tip.z - 0.016
@@ -371,7 +381,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
 
     def keep_brow(i):
         p = S.co[i]
-        if S.g[i].get("head", 0) < 0.5 or p.y > L.eyeL.y:
+        if L.headw(i) < 0.5 or p.y > L.eyeL.y:
             return False
         co, k, d = kd.find(p)
         if d > 0.0065:
@@ -385,7 +395,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
         return 0.003 + 0.004 * (1 - smoothstep(0.02, 0.06, abs(p.x)))
 
     brows = shell(S, "Aldric_brows", keep_brow, [flat("Aldric_browcol", PAL["brow"])], rig, offset=brow_off,
-                  thickness=0.003, smooth=1, clear=0.002, subd=1, only=("head",), minisland=4)
+                  thickness=0.003, smooth=1, clear=0.002, subd=1, only=None, minisland=4)
     objs.append(brows)
     eb = parts.get("eyebrows")
     if eb:
@@ -417,16 +427,16 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
                 d = Vector((p.x - e.x, 0, (p.z - (e.z - 0.012)) * 1.6)).length
                 if p.z < e.z - 0.004 and d < 0.02:
                     k = 1 - smoothstep(0.006, 0.02, d)
-                    m = [m[0] * (1 - 0.32 * k), m[1] * (1 - 0.36 * k), m[2] * (1 - 0.22 * k)]
+                    m = [m[0] * (1 - 0.22 * k), m[1] * (1 - 0.26 * k), m[2] * (1 - 0.14 * k)]
                 d2 = Vector((p.x - e.x, 0, (p.z - e.z))).length
                 if d2 < 0.026 and p.z > e.z - 0.004:
                     k = 1 - smoothstep(0.012, 0.026, d2)
-                    m = [m[0] * (1 - 0.2 * k), m[1] * (1 - 0.24 * k), m[2] * (1 - 0.16 * k)]
+                    m = [m[0] * (1 - 0.1 * k), m[1] * (1 - 0.12 * k), m[2] * (1 - 0.08 * k)]
             q = Vector((p.x, 0, p.z))
             dl = min(poly_dist(q, ln) for ln in lines)
             if dl < 0.0025:
                 k = 1 - smoothstep(0.0008, 0.0025, dl)
-                m = [m[0] * (1 - 0.3 * k), m[1] * (1 - 0.35 * k), m[2] * (1 - 0.3 * k)]
+                m = [m[0] * (1 - 0.2 * k), m[1] * (1 - 0.24 * k), m[2] * (1 - 0.2 * k)]
             # weathered red nose and cheeks
             dn = (p - L.nose_tip).length
             if dn < 0.03:
@@ -528,17 +538,17 @@ def build_costume(body, rig, S, L, M):
         p = S.co[i]
         if S.gsum(i, armp) > 0.2 or S.gsum(i, ("head", "neck")) > 0.2 or p.z < L.belt_z:
             return False
-        return C.seg_dist(Vector((p.x, 0, p.z)), a2, b2) < 0.022
+        return C.seg_dist(Vector((p.x, 0, p.z)), a2, b2) < 0.028
     strap = shell(S, "Aldric_strap", keep_strap, [M["leather_dk"]], rig, offset=0.02, thickness=0.005, smooth=3,
                   clear=0.019)
     objs.append(strap)
     # buckles on belt and strap
     bc, bn = S.surf(Vector((0, L.torso_lo.y - 0.05, L.belt_z)), 0.04)
-    objs.append(box("Aldric_beltbuckle", bc, (0.03, 0.008, 0.026), [M["metal"]]))
+    objs.append(box("Aldric_beltbuckle", bc, (0.05, 0.01, 0.04), [M["metal"]]))
     sp = a2.lerp(b2, 0.42)
     sc, sn = S.surf(Vector((sp.x, L.torso_lo.y - 0.05, sp.z)), 0.03)
     ang = math.atan2(b2.z - a2.z, b2.x - a2.x)
-    objs.append(box("Aldric_strapbuckle", sc, (0.024, 0.007, 0.02), [M["metal"]], rot=Matrix.Rotation(ang, 3, "Y")))
+    objs.append(box("Aldric_strapbuckle", sc, (0.04, 0.01, 0.034), [M["metal"]], rot=Matrix.Rotation(ang, 3, "Y")))
     for o in objs[-2:]:
         bind_nearest(o, S, rig, only=("spine", "root"))
 
@@ -606,6 +616,26 @@ def build_costume(body, rig, S, L, M):
     return objs
 
 
+def pose_relaxed(rig, arms=34.0, elbow=14.0, stoop=5.0):
+    """Default 'tired giant' stance for stills: arms hanging from the A-pose, elbows soft, head a little
+    forward. Pose only (rest pose stays the MPFB A-pose); animation simply overrides these bones."""
+    def rot(bone, axis, deg):
+        pb = rig.pose.bones.get(bone)
+        if not pb:
+            return
+        bpy.context.view_layer.update()
+        h = pb.head.copy()
+        R = Matrix.Translation(h) @ Matrix.Rotation(math.radians(deg), 4, axis) @ Matrix.Translation(-h)
+        pb.matrix = R @ pb.matrix
+    rot("upperarm01.L", "Y", arms)
+    rot("upperarm01.R", "Y", -arms)
+    rot("lowerarm01.L", "X", -elbow)
+    rot("lowerarm01.R", "X", -elbow)
+    rot("spine01", "X", stoop)
+    rot("neck01", "X", -stoop * 0.6)
+    bpy.context.view_layer.update()
+
+
 def build():
     body, rig = build_human("Aldric", MACRO, FACE)
     if os.environ.get("ALDRIC_SHOTS"):
@@ -626,6 +656,11 @@ def build():
         boots.data.materials.clear()
         boots.data.materials.append(M["leather_dk"])
     S = Shaped(body)
+    if os.environ.get("ALDRIC_PROBE3"):
+        print("NV", len(S.co), len(body.data.vertices))
+        for i in range(0, len(S.co), 997):
+            print("VG", i, [round(x, 2) for x in S.co[i]], sorted(S.g[i].items(), key=lambda kv: -kv[1])[:2])
+        sys.exit(0)
     L = Landmarks(S, rig, parts)
     L.boots = boots
     L.boot_top = _eval_bbox(boots)[1].z if boots else L.ankle_z + 0.3
@@ -636,5 +671,28 @@ def build():
             bind_bone(o, rig, "head")
     costume = build_costume(body, rig, S, L, M)
     if os.environ.get("ALDRIC_PROBE"):
+        bpy.context.view_layer.update()
+        bd = bpy.data.objects["Aldric_beard"]
+        lo_, hi_, pts_ = _eval_bbox(bd)
+        front = [q for q in pts_ if abs(q.x) < 0.02 and 1.64 < q.z < 1.70]
+        print("END beard", [round(x, 3) for x in lo_], [round(x, 3) for x in hi_], "chinfront miny", round(min(q.y for q in front), 3) if front else None)
+        for nm in ("jaw", "head", "neck01"):
+            pb = rig.pose.bones[nm]
+            print("POSE", nm, [round(x, 3) for x in pb.matrix.to_translation()], [round(x, 3) for x in pb.matrix_basis.to_euler()])
+        cheek = [q for q in pts_ if 0.035 < abs(q.x) < 0.07 and 1.69 < q.z < 1.74]
+        print("CHEEK", len(cheek), sorted(set((round(q.x, 2), round(q.y, 2), round(q.z, 2)) for q in cheek))[:30])
+        ids = [i for i in L.head_ids if 0.035 < abs(S.co[i].x) < 0.07 and 1.69 < S.co[i].z < 1.74 and S.co[i].y < -0.09]
+        print("CHEEKSRC", len(ids), [(round(S.co[i].x, 3), round(S.co[i].y, 3), round(S.co[i].z, 3), S.helper[i]) for i in ids[:12]])
+        print("BODYMODS", [(m.name, m.type, m.show_render) for m in body.modifiers])
+        sys.exit(0)
+    if not os.environ.get("ALDRIC_REST"):
+        pose_relaxed(rig)
+    if os.environ.get("ALDRIC_PROBE2"):
+        bpy.context.view_layer.update()
+        for o in bpy.data.objects:
+            if o.type == "MESH":
+                lo_, hi_, _ = _eval_bbox(o)
+                if o.name == "Aldric_beard": print("BGROUPS", [g.name for g in o.vertex_groups])
+                print("OBJ", o.name, [round(x, 2) for x in lo_], [round(x, 2) for x in hi_], o.parent.name if o.parent else None)
         sys.exit(0)
     return body, rig

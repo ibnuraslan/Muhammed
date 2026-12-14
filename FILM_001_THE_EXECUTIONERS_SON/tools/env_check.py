@@ -32,6 +32,13 @@ sc.render.image_settings.file_format = "PNG"
 sc.eevee.taa_render_samples = samples
 sc.frame_set(1)
 os.makedirs(out, exist_ok=True)
+if not only:
+    # one process per camera: EEVEE on CPU keeps growing in memory between renders
+    import subprocess
+    for name in res["cams"]:
+        subprocess.run([sys.executable, os.path.abspath(__file__)] + sys.argv[1:], env=dict(os.environ, CAMS=name))
+    print("DONE")
+    sys.exit(0)
 for name, cam in res["cams"].items():
     if only and name not in only.split(","):
         continue

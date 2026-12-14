@@ -53,15 +53,15 @@ def _mat(key):
     elif key == "iron":
         m = toon("Prop_Iron", (0.085, 0.09, 0.105), (0.018, 0.02, 0.032), hi=(0.30, 0.32, 0.36),
                  rim=(0.7, 0.8, 1.0), rim_amt=0.35, paint=0.12)
-        pt.add_spec(m, color=(0.7, 0.75, 0.82), rough=0.3, lo=0.45, hi=0.6, amount=0.5)
+        pt.add_spec(m, color=(0.7, 0.75, 0.82), rough=0.5, lo=0.3, hi=0.55, amount=0.3)
     elif key == "handle":
         m = toon("Prop_AshHandle", (0.105, 0.07, 0.048), (0.03, 0.017, 0.02), hi=(0.22, 0.15, 0.10),
                  paint=0.10)
         pt.add_grain(m, scale=22, axis="Z", dark=0.4, stretch=14)
         pt.add_spec(m, color=(0.7, 0.62, 0.52), rough=0.35, lo=0.35, hi=0.55, amount=0.18, streak=0.7)
     elif key == "leather":
-        m = toon("Prop_Leather", (0.075, 0.038, 0.026), (0.02, 0.009, 0.011), hi=(0.17, 0.09, 0.055), paint=0.14)
-        pt.add_spec(m, color=(0.6, 0.48, 0.38), rough=0.4, lo=0.45, hi=0.6, amount=0.2)
+        m = toon("Prop_Leather", (0.075, 0.038, 0.026), (0.02, 0.009, 0.011), hi=(0.17, 0.09, 0.055), paint=0.14,
+                 rim_amt=0.12)
     elif key == "wood":
         m = toon("Prop_Wood", (0.30, 0.19, 0.105), (0.085, 0.045, 0.045), hi=(0.48, 0.33, 0.19), paint=0.12)
         pt.add_attr_tint(m)
@@ -111,9 +111,10 @@ def _mat(key):
     elif key == "flame_outer":
         m = flat("Prop_FlameOuter", (1.0, 0.36, 0.06), 4.0)
     elif key == "makers_mark":
-        m = toon("makers_mark", (0.14, 0.15, 0.17), (0.025, 0.03, 0.05), hi=(0.40, 0.43, 0.48), paint=0.06)
-        pt.add_uv_mark(m)
-        pt.add_spec(m, color=(0.85, 0.9, 1.0), rough=0.2, lo=0.2, hi=0.34, amount=0.7)
+        m = toon("makers_mark", (0.07, 0.075, 0.09), (0.015, 0.018, 0.03), hi=(0.20, 0.22, 0.26), paint=0.06,
+                 rim_amt=0.2)
+        pt.add_uv_mark(m, ink=(0.55, 0.58, 0.62), amount=1.0)
+        pt.add_spec(m, color=(0.85, 0.9, 1.0), rough=0.2, lo=0.3, hi=0.45, amount=0.25)
     else:
         raise KeyError(key)
     _M[key] = m
@@ -122,6 +123,24 @@ def _mat(key):
 
 def _root(name, loc=(0, 0, 0)):
     return pt.empty(name, loc, size=0.15)
+
+
+def _finish(root):
+    """Give every mesh without hand-painted wear a neutral 'paint' attribute (with slight value noise),
+    so attribute-tinted materials never read a missing attribute as black."""
+    for o in root.children_recursive:
+        if o.type == "MESH" and "paint" not in o.data.color_attributes:
+            pt.set_color_attr(o, lambda co, n: (0.92 + 0.1 * noise.noise(co * 7.0),) * 3)
+    return root
+
+
+def _finished(fn):
+    import functools
+
+    @functools.wraps(fn)
+    def wrap(*a, **k):
+        return _finish(fn(*a, **k))
+    return wrap
 
 
 # ------------------------------------------------------------------------------------------------ AXE
@@ -372,38 +391,44 @@ def _axe_eye(parent):
     return o
 
 
-def _axe_mark(blade, parent, centre=(0.075, -0.004), size=(0.030, 0.026)):
-    """Flat decal slot conforming to the blade's front face; UVs 0..1 across it."""
+def _axe_mark(blade, parent, centre=(0.078, -0.004), size=(0.032, 0.027)):
+    """Flat decal slot conforming to the blade's front face: a rounded (superellipse) plate with planar
+    UVs 0..1 across its bounding box, so a square logo image maps straight on."""
     bm = bmesh.new()
-    n = 12
     cx, cz = centre
-    vs = []
-    for j in range(n + 1):
-        row = []
-        for i in range(n + 1):
-            u, v = i / n, j / n
-            x = cx + (u - 0.5) * size[0]
-            z = cz + (v - 0.5) * size[1]
-            hit, loc, nor, idx = blade.ray_cast(Vector((x, -0.05, z)), Vector((0, 1, 0)))
-            y = (loc.y if hit else -0.009) - 0.00025
-            row.append(bm.verts.new((x, y, z)))
-        vs.append(row)
+    NR, NA = 8, 48
     uvl = bm.loops.layers.uv.new("UVMap")
-    for j in range(n):
-        for i in range(n):
-            f = bm.faces.new((vs[j][i], vs[j][i + 1], vs[j + 1][i + 1], vs[j + 1][i]))
-            for lp, (a, b) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
-                lp[uvl].uv = (a / n, b / n)
-    # trim the square to a rounded shield (keep the 0..1 UVs)
-    dead = []
-    for f in bm.faces:
-        c = f.calc_center_median()
-        u = (c.x - cx) / size[0]
-        v = (c.z - cz) / size[1]
-        if (abs(u) / 0.5) ** 3 + (abs(v) / 0.5) ** 3 > 1.0:
-            dead.append(f)
-    bmesh.ops.delete(bm, geom=dead, context="FACES")
+
+    def vert(x, z):
+        hit, loc, nor, idx = blade.ray_cast(Vector((x, -0.05, z)), Vector((0, 1, 0)))
+        y = (loc.y if hit else -0.009) - 0.00025
+        return bm.verts.new((x, y, z))
+
+    c = vert(cx, cz)
+    rings = []
+    for r in range(1, NR + 1):
+        t = r / NR
+        ring = []
+        for i in range(NA):
+            a = 2 * math.pi * i / NA
+            ca, sa = math.cos(a), math.sin(a)
+            k = (abs(ca) ** 4 + abs(sa) ** 4) ** -0.25          # superellipse (squircle) boundary
+            ring.append(vert(cx + ca * k * t * size[0] / 2, cz + sa * k * t * size[1] / 2))
+        rings.append(ring)
+    faces = []
+    for i in range(NA):
+        faces.append(bm.faces.new((c, rings[0][i], rings[0][(i + 1) % NA])))
+    for r in range(NR - 1):
+        for i in range(NA):
+            faces.append(bm.faces.new((rings[r][i], rings[r + 1][i], rings[r + 1][(i + 1) % NA], rings[r][(i + 1) % NA])))
+    for f in faces:
+        for lp in f.loops:
+            lp[uvl].uv = (0.5 + (lp.vert.co.x - cx) / size[0], 0.5 + (lp.vert.co.z - cz) / size[1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     o = pt.mesh_obj("makers_mark", bm, _mat("makers_mark"), parent)
+    if o.data.polygons[0].normal.y > 0:
+        for p in o.data.polygons:
+            p.flip()
     o["decal_slot"] = "studio logo goes into material 'makers_mark' (UVMap 0..1)"
     return o
 
@@ -475,6 +500,7 @@ def _axe_collar(parent):
     return c
 
 
+@_finished
 def make_axe(wet=True):
     """Executioner's axe. Origin at the butt of the handle (+Z up the handle, blade towards +X, the
     maker's-mark face towards -Y). Returns the root empty 'Axe'."""
@@ -551,6 +577,7 @@ def _drawstring(name, parent, centre_z, rx, ry, hang=0.16, seed=1, knot_a=-math.
     return knot
 
 
+@_finished
 def make_hood():
     """Prisoner hood: black sack cloth over an adult head, gathered at the neck by a drawstring.
     Origin at the neck gather (where it sits on the neck); head volume above, skirt below."""
@@ -573,12 +600,16 @@ def make_hood():
         f += 0.07 * math.exp(-(da / 0.35) ** 2) * math.exp(-((z - 0.15) / 0.035) ** 2)
         f -= 0.03 * math.exp(-((abs(da) - 0.45) / 0.18) ** 2) * math.exp(-((z - 0.19) / 0.025) ** 2)
         f += 0.03 * math.exp(-(da / 0.6) ** 2) * math.exp(-((z - 0.23) / 0.03) ** 2)
+        # sewn side seams of the sack (a sharp groove = an ink line) running up over the crown
+        if z > 0.02:
+            ds = min(abs(math.atan2(math.sin(a), math.cos(a))), abs(math.atan2(math.sin(a - math.pi), math.cos(a - math.pi))))
+            f -= 0.022 * math.exp(-(ds / 0.05) ** 2) * min(1, (z - 0.02) / 0.05)
         return f
 
     def seam(a, z):
         # sack seam across the top: the corners poke up a little ("ears")
         k = max(0.0, (z - 0.27) / 0.06)
-        return 0.026 * k * (abs(math.cos(a)) ** 4 - 0.35)
+        return 0.034 * k * (abs(math.cos(a)) ** 6 - 0.35)
 
     shell = _cloth_lathe("Hood_cloth", prof, _mat("cloth_black"), root, seg=72, folds=folds, crumple=0.035,
                          sxy=(1.0, 1.08), top_fn=seam, seed=2)
@@ -586,6 +617,7 @@ def make_hood():
     return root
 
 
+@_finished
 def make_hood_held():
     """The removed hood crumpled, hanging from a fist. Origin at the grip (the fist closes around z=0..0.06);
     cloth hangs down -Z, the loosened neck and drawstring at the bottom."""
@@ -628,6 +660,7 @@ def make_hood_held():
 
 
 # ------------------------------------------------------------------------------------------------ ROPE
+@_finished
 def make_rope_restraints():
     """Two-loop wrist binding (handcuff-knot style): a double loop round each wrist, cinch turns between
     them, a knot and two tails. Origin between the wrists; wrists run along Y, ~0.07 m apart."""
@@ -712,6 +745,7 @@ def _heightfield_box(name, sx, sy, h, nx, ny, top_fn, mat, parent=None, wobble=0
     return pt.mesh_obj(name, bm, mat, parent)
 
 
+@_finished
 def make_block():
     """Execution block: hewn oak block with a worn neck hollow across the top, chin notch and axe scars.
     Origin at the base centre; the neck lies along Y across the hollow."""
@@ -819,6 +853,7 @@ def _blob(name, centre, radius, height, mat, parent, seed=0, n=40):
     return o
 
 
+@_finished
 def make_platform(size=2.6, height=PLATFORM_H):
     """Low execution platform of rough planks on a beam frame, two steps at the front (-Y), sawdust
     patches around where the block stands (centre). Origin at the ground centre; top at PLATFORM_H."""
@@ -892,6 +927,7 @@ def _emblem_polys(kind):
     raise KeyError(kind)
 
 
+@_finished
 def make_banner(color=(0.14, 0.03, 0.04), emblem="cross", width=0.9, length=2.4):
     """Hanging cloth banner on an iron rod with gold trim, swallow-tailed hem and a gold emblem.
     color: linear RGB of the cloth. emblem: 'cross' | 'crown' | 'sun' | 'tower'.
@@ -901,7 +937,7 @@ def make_banner(color=(0.14, 0.03, 0.04), emblem="cross", width=0.9, length=2.4)
               paint=0.14)
     pt.add_weave(cm, scale=500, amount=0.12)
     gold = _mat("gold")
-    NX, NZ = 30, 72
+    NX, NZ = 26, 54
     tail = 0.28
 
     def fy(x, z):
@@ -974,6 +1010,7 @@ def make_banner(color=(0.14, 0.03, 0.04), emblem="cross", width=0.9, length=2.4)
 
 
 # ------------------------------------------------------------------------------------------------ TORCH
+@_finished
 def make_torch(light=True):
     """Wall torch: iron wall plate + bracket arm holding a pitch-wrapped torch, emissive flame and a warm
     point light. Origin at the back of the wall plate (wall is the XZ plane, torch sticks out to -Y)."""
@@ -1046,6 +1083,7 @@ def make_torch(light=True):
 
 
 # ------------------------------------------------------------------------------------------------ BELL
+@_finished
 def make_bell():
     """Bronze courtyard bell hanging from a timber yoke with iron straps; clapper inside.
     Origin at the top of the yoke (hang point)."""
@@ -1091,6 +1129,7 @@ def make_bell():
 
 
 # ------------------------------------------------------------------------------------------------ CROWN
+@_finished
 def make_crown():
     """King Varran's crown: gold band with five tall points ending in balls, red cabochons and a velvet cap.
     Origin at the bottom centre (sits on the head)."""
@@ -1168,6 +1207,7 @@ def make_crown():
 
 
 # ------------------------------------------------------------------------------------------------ SPEAR
+@_finished
 def make_spear(length=2.2):
     """Guard spear: ash shaft, iron butt ferrule, leather grip binding, socketed leaf blade with a midrib.
     Origin at the butt (ground contact), +Z up."""
@@ -1219,6 +1259,7 @@ def make_spear(length=2.2):
 
 
 # ------------------------------------------------------------------------------------------------ BARRIER
+@_finished
 def make_barrier(length=2.2, height=1.0):
     """Crowd barrier: two rough rails on X-legged trestles, rain-darkened and muddy near the ground.
     Origin at the ground centre; runs along X."""

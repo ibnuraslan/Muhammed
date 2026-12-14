@@ -270,8 +270,8 @@ def masonry(m, brick_w=0.62, row_h=0.32, mortar=0.022, mortar_col=(0.30, 0.33, 0
     br.inputs["Bias"].default_value = 0.0
     br.inputs["Brick Width"].default_value = brick_w
     br.inputs["Row Height"].default_value = row_h
-    br.inputs["Color1"].default_value = (1.0, 1.0, 1.0, 1)
-    br.inputs["Color2"].default_value = (1 - var, 1 - var * 0.9, 1 - var * 0.7, 1)
+    br.inputs["Color1"].default_value = (0.86, 0.87, 0.9, 1)
+    br.inputs["Color2"].default_value = (0.86 * (1 - var), 0.87 * (1 - var * 0.9), 0.9 * (1 - var * 0.7), 1)
     br.inputs["Mortar"].default_value = (*mortar_col, 1)
     nt.links.new(off.outputs[0], br.inputs["Vector"])
     out = _mix(nt, "MULTIPLY", col, br.outputs["Color"], 1.0)
@@ -341,8 +341,8 @@ def planks(m, width=0.22, axis="X", var=0.18, gap_col=(0.35, 0.3, 0.3), bump=0.2
     return m
 
 
-def cobbles(m, scale=3.2, gap_col=(0.18, 0.2, 0.25), puddle_col=(0.36, 0.42, 0.52), puddle_amt=0.5,
-            gloss=0.25, sky_col=(0.55, 0.62, 0.72)):
+def cobbles(m, scale=3.6, gap_col=(0.22, 0.24, 0.3), puddle_col=(0.10, 0.12, 0.16), puddle_amt=0.75,
+            gloss=0.12, sky_col=(0.22, 0.26, 0.32)):
     """Wet cobblestones: voronoi stones with dark wet joints, per-stone tone, painted puddles that
     reflect the sky (screen-space glossy added to the painted emission)."""
     nt, em, col = _emission_input(m)
@@ -366,7 +366,7 @@ def cobbles(m, scale=3.2, gap_col=(0.18, 0.2, 0.25), puddle_col=(0.36, 0.42, 0.5
     tone.color_ramp.elements[1].color = (1.12, 1.1, 1.08, 1)
     nt.links.new(vc.outputs["Color"], tone.inputs[0])
     out = _mix(nt, "MULTIPLY", col, tone.outputs["Color"], 1.0)
-    out = _mix(nt, "MIX", out, gap_col, edge)
+    out = _mix(nt, "MULTIPLY", out, gap_col, edge)
     # puddles: low-frequency noise threshold
     pn = nt.nodes.new("ShaderNodeTexNoise")
     pn.inputs["Scale"].default_value = 0.09
@@ -378,8 +378,8 @@ def cobbles(m, scale=3.2, gap_col=(0.18, 0.2, 0.25), puddle_col=(0.36, 0.42, 0.5
     nt.links.new(out, em.inputs["Color"])
     # bump stones into the painted lighting
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.6
-    bp.inputs["Distance"].default_value = 0.04
+    bp.inputs["Strength"].default_value = 0.3
+    bp.inputs["Distance"].default_value = 0.02
     nt.links.new(vo.outputs["Distance"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], _diffuse(m).inputs["Normal"])
     # wet gloss: glossy shader added on top (strong in puddles, weak on stones)
@@ -559,7 +559,7 @@ def cloth_banner(name, coll, mat, top_center, width, length, facing="-y", sway=0
             # swallow tail at the bottom
             if j == nv:
                 z += length * 0.08 * (1 - abs(u - 0.5) * 2)
-            fold = math.sin(u * math.pi * 3 + seed) * 0.05 * width + math.sin(v * 3.0 + seed) * sway * v
+            fold = math.sin(u * math.pi * max(3, round(width / 0.7)) + seed) * 0.05 * min(width, 1.8) + math.sin(v * 3.0 + seed) * sway * v
             verts.append((x, fold, z))
             uvs.append((u, 1 - v))
     for j in range(nv):
@@ -599,8 +599,9 @@ def fcurves_of(idblock):
     return out
 
 
-def flicker_light(name, coll, loc, energy, color=(1.0, 0.55, 0.22), radius=0.12, seed=0, amount=0.3):
+def flicker_light(name, coll, loc, energy, color=(1.0, 0.55, 0.22), radius=0.12, seed=0, amount=0.3, shadow=True):
     ld = bpy.data.lights.new(name, "POINT")
+    ld.use_shadow = shadow
     ld.energy = energy
     ld.color = color
     ld.shadow_soft_size = radius

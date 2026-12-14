@@ -214,7 +214,7 @@ def _islands(bm, minsize):
 
 
 def shell(S, name, keep, mats, rig, offset=0.005, thickness=0.004, smooth=2, clear=None, subd=1,
-          only=None, deform=None, matidx=None, post=None, minisland=30, solid_offset=1.0):
+          only=None, deform=None, matidx=None, post=None, minisland=30, solid_offset=1.0, smooth_edge=0):
     """Cut the part of the shaped body where keep(i) is true, push out by offset (float or f(i)),
     smooth (cloth bridges hollows), keep >= clear from the skin, optional deform(co, n, i) -> new co,
     copy the body's bone weights (restricted to bone-name prefixes in `only`)."""
@@ -240,6 +240,15 @@ def shell(S, name, keep, mats, rig, offset=0.005, thickness=0.004, smooth=2, cle
         bm.normal_update()
         if clear:
             _clear(bm, S.bvh, clear)
+    for _ in range(smooth_edge):
+        bnd = [v for v in bm.verts if v.is_boundary]
+        new = {}
+        for v in bnd:
+            nb = [e.other_vert(v) for e in v.link_edges if e.is_boundary]
+            if len(nb) == 2:
+                new[v] = v.co * 0.4 + (nb[0].co + nb[1].co) * 0.3
+        for v, c in new.items():
+            v.co = c
     if deform:
         bm.normal_update()
         for v in bm.verts:

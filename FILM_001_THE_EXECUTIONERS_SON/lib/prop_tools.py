@@ -513,8 +513,8 @@ def add_uv_mark(m, ink=(0.05, 0.05, 0.06), amount=0.85):
         l.new(b.outputs[0], c2.inputs[0])
         return c2.outputs[0]
 
-    r1 = band(0.42, 0.035)
-    r2 = band(0.26, 0.022)
+    r1 = band(0.40, 0.05)
+    r2 = band(0.24, 0.035)
     # vertical bar through the centre (simple anvil/hammer-like glyph)
     sep = n.new("ShaderNodeSeparateXYZ")
     l.new(sub.outputs[0], sep.inputs[0])
@@ -523,7 +523,7 @@ def add_uv_mark(m, ink=(0.05, 0.05, 0.06), amount=0.85):
     l.new(sep.outputs[0], ax.inputs[0])
     bx = n.new("ShaderNodeMath")
     bx.operation = "LESS_THAN"
-    bx.inputs[1].default_value = 0.035
+    bx.inputs[1].default_value = 0.05
     l.new(ax.outputs[0], bx.inputs[0])
     ay = n.new("ShaderNodeMath")
     ay.operation = "ABSOLUTE"

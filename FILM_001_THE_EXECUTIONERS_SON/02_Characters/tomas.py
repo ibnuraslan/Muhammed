@@ -127,7 +127,7 @@ def build(hooded=None, bound=True, seed=7):
 
     # ---------------------------------------------------------- hair
     hair_mat = toon("Tomas_hair", PAL["hair"], PAL["hair_sh"], hi=PAL["hair_hi"], rim=(0.9, 0.6, 0.4), rim_amt=0.35, paint=0.1)
-    hair_objs, hair_bvh = make_hair(S, hc, hlo, hhi, eye_z, ear_mid, elo, ehi, mouth_z, hair_mat, side_L)
+    hair_objs, hair_bvh = make_hair(S, hc, hlo, hhi, eye_z, ear_mid, elo, ehi, mouth_z, hair_mat, side_L, flyaways=not hooded)
     head_items += hair_objs
 
     # ---------------------------------------------------------- shirt
@@ -226,8 +226,8 @@ def build(hooded=None, bound=True, seed=7):
 
     # ---------------------------------------------------------- hood
     if hooded:
-        hood_mat = toon("Tomas_hood", PAL["hood"], PAL["hood_sh"], hi=(0.12, 0.11, 0.13), rim=(0.6, 0.6, 0.7), rim_amt=0.4, paint=0.15)
-        weave(hood_mat, (0.0, 0.0, 0.0), scale=220.0, amount=0.35)
+        hood_mat = toon("Tomas_hood", PAL["hood"], PAL["hood_sh"], hi=(0.06, 0.055, 0.065), rim=(0.5, 0.5, 0.6), rim_amt=0.25, paint=0.2)
+        weave(hood_mat, (0.0, 0.0, 0.0), scale=110.0, amount=0.55)
         overlay(hood_mat, (0.09, 0.08, 0.075), scale=5.0, lo=0.55, hi=0.7, amount=0.5, seed=8.0)
         make_hood(S, hc, hlo, hhi, eye_z, nlo, nhi, hair_bvh, hood_mat, rig)
 
@@ -261,7 +261,7 @@ def tube(name, pts, radius, mat, cyclic=False):
     return to_mesh(o)
 
 
-def make_hair(S, hc, hlo, hhi, eye_z, ear_mid, elo, ehi, mouth_z, mat, side_L):
+def make_hair(S, hc, hlo, hhi, eye_z, ear_mid, elo, ehi, mouth_z, mat, side_L, flyaways=True):
     """Base scalp shell + layered sculpted locks flowing from the crown over forehead, ears and nape."""
     cx = hc.x
     cc = Vector((hc.x, hc.y + 0.01, eye_z + 0.01))      # cranium centre for projection rays
@@ -359,7 +359,7 @@ def make_hair(S, hc, hlo, hhi, eye_z, ear_mid, elo, ehi, mouth_z, mat, side_L):
     for phi, dz, w in ((-20, 0.004, 0.026), (-4, -0.004, 0.028), (12, 0.006, 0.026), (26, -0.002, 0.024)):
         add_lock(phi * side_L, front_z + dz, w, 0.022, 0.03, 0.1, rnd.uniform(-0.025, 0.025), 0.005)
     # crown flyaways
-    for k in range(7):
+    for k in range(7 if flyaways else 0):
         phi = rnd.uniform(-180, 180)
         add_lock(phi, hhi.z - rnd.uniform(0.03, 0.07), rnd.uniform(0.008, 0.012), 0.026, 0.012, 0.0,
                  rnd.uniform(-0.02, 0.02), 0.01, steps=8, lift=0.012)
@@ -413,8 +413,8 @@ def make_hood(S, hc, hlo, hhi, eye_z, nlo, nhi, hair_bvh, mat, rig):
     cc = Vector((hc.x, hc.y + 0.005, eye_z + 0.005))
     chin_z = hlo.z
     zg = nlo.z + (nhi.z - nlo.z) * 0.35          # drawstring height
-    zb = zg - 0.09
-    off = 0.014
+    zb = zg - 0.13
+    off = 0.022
 
     def hit(o, d):
         best = None
@@ -489,7 +489,11 @@ def make_hood(S, hc, hlo, hhi, eye_z, nlo, nhi, hair_bvh, mat, rig):
     for k in range(len(P)):
         for j in range(NA):
             p = P[k][j]
-            P[k][j] = p + D[k][j] * (noise.noise(p * 22) * 0.004 + (math.sin(j * 1.3 + k * 0.4) * 0.003 if p.z < zg else 0))
+            corner = 0.0
+            if p.z > cc.z + 0.03:          # a sack has two top corners: square the silhouette off
+                corner = 0.034 * abs(D[k][j].x) ** 1.5 * _smooth01((p.z - cc.z - 0.03) / 0.07)
+            P[k][j] = p + D[k][j] * (corner + noise.noise(p * 7) * 0.011 + noise.noise(p * 20) * 0.004 +
+                                     (math.sin(j * 1.3 + k * 0.4) * 0.004 if p.z < zg else 0))
     bm = bmesh.new()
     V = [[bm.verts.new(p) for p in row] for row in P]
     top = bm.verts.new(cc + Vector((0, 0, max(0.1, (hit(cc + Vector((0, 0, 0.5)), Vector((0, 0, -1))) or cc + Vector((0, 0, 0.1))).z - cc.z) + off)))
