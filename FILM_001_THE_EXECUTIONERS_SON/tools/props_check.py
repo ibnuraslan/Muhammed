@@ -1,0 +1,132 @@
+"""Props test stills: builds every prop from 04_Props/props.py, lays them out as a prop sheet and renders
+ (a) props_sheet.png        - all props, 960x540
+ (b) axe_closeup.png        - extreme close-up of the axe blade with a raking light, 960x540
+ (c) props_small.png        - the hand props (axe, hoods, rope, crown, torch, bell) closer, 960x540
+Usage: python3 tools/props_check.py OUTDIR [sheet|closeup|small ...]"""
+import os, sys, math
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "lib"))
+sys.path.insert(0, os.path.join(ROOT, "04_Props"))
+import bpy
+from mathutils import Vector
+
+out = sys.argv[1]
+which = sys.argv[2:] or ["sheet", "closeup", "small"]
+os.makedirs(out, exist_ok=True)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+import props
+from look import toon, flat
+from style import setup_look
+
+setup_look(sc, test=True)
+sc.render.resolution_x, sc.render.resolution_y = 960, 540
+sc.render.resolution_percentage = 100
+try:
+    sc.eevee.taa_render_samples = 24
+except Exception:
+    pass
+w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
+bg = w.node_tree.nodes["Background"]
+bg.inputs[0].default_value = (0.035, 0.045, 0.06, 1)
+bg.inputs[1].default_value = 0.6
+
+
+def sun(rot, e, col, name):
+    l = bpy.data.objects.new(name, bpy.data.lights.new(name, "SUN"))
+    sc.collection.objects.link(l)
+    l.rotation_euler = [math.radians(a) for a in rot]
+    l.data.energy = e
+    l.data.color = col
+    l.data.angle = math.radians(2)
+    return l
+
+
+def look_at(cam, pos, tgt):
+    cam.location = pos
+    cam.rotation_euler = (Vector(tgt) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+
+
+cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
+ground_mat = toon("Check_Ground", (0.09, 0.10, 0.12), (0.025, 0.03, 0.045), paint=0.2)
+bpy.ops.mesh.primitive_plane_add(size=40)
+ground = bpy.context.active_object
+ground.data.materials.append(ground_mat)
+
+built = {}
+
+
+def place(o, loc, rz=0.0, rx=0.0, ry=0.0):
+    o.location = loc
+    o.rotation_euler = (math.radians(rx), math.radians(ry), math.radians(rz))
+    return o
+
+
+def build_all():
+    P = props
+    built["platform"] = place(P.make_platform(), (0.0, 2.2, 0))
+    built["block"] = place(P.make_block(), (0.2, 2.2, P.PLATFORM_H), rz=10)
+    built["barrier"] = place(P.make_barrier(), (-3.3, 2.6, 0), rz=8)
+    built["banner"] = place(P.make_banner((0.14, 0.03, 0.04), "cross"), (3.0, 3.2, 3.3))
+    built["banner2"] = place(P.make_banner((0.03, 0.05, 0.10), "crown"), (4.1, 3.3, 3.3))
+    built["spear"] = place(P.make_spear(), (2.2, 2.6, 0), ry=-4)
+    built["spear2"] = place(P.make_spear(), (2.45, 2.8, 0), ry=3, rz=40)
+    built["torch"] = place(P.make_torch(), (-1.8, 3.6, 1.9))
+    built["bell"] = place(P.make_bell(), (-1.0, 3.4, 2.4))
+    built["axe"] = place(P.make_axe(), (-1.25, 0.6, 0.0), rz=-25, ry=-12)
+    built["hood"] = place(P.make_hood(), (-0.45, 0.4, 0.0))
+    built["hood_held"] = place(P.make_hood_held(), (0.15, 0.5, 0.62))
+    built["rope"] = place(P.make_rope_restraints(), (0.7, 0.3, 0.04))
+    built["crown"] = place(P.make_crown(), (1.2, 0.3, 0.0), rz=20)
+
+
+def light_rig():
+    sun((52, 0, 38), 3.2, (1.0, 0.82, 0.62), "key")
+    sun((62, 0, -140), 1.6, (0.5, 0.65, 1.0), "fill")
+    sun((100, 0, 175), 2.5, (0.85, 0.9, 1.0), "rim")
+
+
+if "only_axe" in which:
+    built["axe"] = props.make_axe()
+else:
+    build_all()
+
+if "sheet" in which:
+    lr = light_rig()
+    cam.data.lens = 28
+    look_at(cam, (0.0, -5.2, 2.5), (0.2, 1.5, 0.95))
+    sc.render.filepath = os.path.join(out, "props_sheet.png")
+    bpy.ops.render.render(write_still=True)
+
+if "small" in which:
+    if "sheet" not in which:
+        light_rig()
+    cam.data.lens = 50
+    look_at(cam, (-0.1, -2.4, 1.25), (-0.05, 0.5, 0.35))
+    sc.render.filepath = os.path.join(out, "props_small.png")
+    bpy.ops.render.render(write_still=True)
+
+if "closeup" in which:
+    for o in list(sc.objects):
+        if o.type == "LIGHT":
+            bpy.data.objects.remove(o)
+    ax = built["axe"]
+    ax.location = (0, 0, 0.0)
+    ax.rotation_euler = (0, 0, 0)
+    for k, o in built.items():
+        if k != "axe":
+            o.location.z -= 50
+    ground.location.z = -0.5
+    bpy.context.view_layer.update()
+    head = bpy.data.objects["Axe_head"].matrix_world.translation
+    # raking light: grazes across the blade face from the upper right, warm torch-like; cool sky fill
+    sun((8, -78, 0), 4.0, (1.0, 0.78, 0.55), "rake")  # nearly parallel to the blade face
+    sun((60, 0, -150), 1.3, (0.45, 0.6, 1.0), "fill")
+    sun((115, 0, 20), 2.0, (0.75, 0.85, 1.0), "rim")
+    cam.data.lens = 100
+    tgt = head + Vector((0.10, 0, -0.07))
+    look_at(cam, tgt + Vector((-0.16, -0.95, 0.16)), tgt)
+    cam.data.dof.use_dof = False
+    sc.render.filepath = os.path.join(out, "axe_closeup.png")
+    bpy.ops.render.render(write_still=True)
+print("DONE")
