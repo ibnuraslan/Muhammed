@@ -128,3 +128,13 @@ The **DA KRAS FILMS** stencil is on the stolen-rice supply crate at the hideout.
   - the sack drag, which was cut
   - a sand wall on the hills
 - **Preview 2:** pending.
+
+## 540×960 / 30 fps final (Dec 14 2026)
+
+- File: `render540/JungleSoldier_540x960_30fps.mp4` (md5 `ad809d9188226e5bffa5f3a119cdee47`, 33.3 MB).
+- Rendered from the exact package (md5 `ecb1cce647f48616a22ac171d50bf41a`) with `scripts/render540.py`.
+  Settings: Cycles CPU, 12 spp + OIDN, every 2nd frame (1,3,…,2699), no stamp.
+  Muxed with `scripts/render540_mux.sh`: H.264 crf 18, VO-only AAC padded to the video length.
+- Verified: 1350 frames, 45.000 s video and audio, no black frames, VO mean −20.8 dB / peak −1.7 dB.
+- The render was resumed twice after container restarts (at f695 and f1661). Both seams were checked and are continuous.
+- Whole-film sheet, seams and hand-over watched on the final MP4; it matches watched preview 3.
