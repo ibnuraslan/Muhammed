@@ -5,3 +5,4 @@ film/soundtrack.wav
 film/render/
 *.blend
 film/*.mp4
+film/render_lowq/

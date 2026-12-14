@@ -743,6 +743,7 @@ def main():
     ap.add_argument("--frames", help="A-B frame range to render")
     ap.add_argument("--out", default=os.path.join(HERE, "render"))
     ap.add_argument("--save", help="save .blend here")
+    ap.add_argument("--lowq", action="store_true", help="fast preview: half res, few samples")
     ap.add_argument("--shots", help="comma list of shot names for --test")
     a = ap.parse_args(argv)
 
@@ -760,6 +761,11 @@ def main():
     animate(ferry, trav, boat)
     build_cameras()
     setup_render(a.test)
+    if a.lowq:
+        sc0 = bpy.context.scene
+        sc0.render.resolution_percentage = 50
+        sc0.eevee.taa_render_samples = 2
+        sc0.render.line_thickness = 1.0
     if a.save:
         bpy.ops.wm.save_as_mainfile(filepath=a.save)
     sc = bpy.context.scene
