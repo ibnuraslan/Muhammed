@@ -254,12 +254,12 @@ def mouth_rig(name, head, loc, width, lip_mat, inner_mat, full=1.0):
     root = bpy.data.objects.new(name, None)
     _link(root, head)
     root.location = loc
-    ellipsoid(name + "_upper", root, (0, 0, 0.004), (width, width * 0.28, width * 0.16 * full), lip_mat)
+    ellipsoid(name + "_upper", root, (0, 0.002, 0.004), (width * 0.95, width * 0.16, width * 0.13 * full), lip_mat)
     inner = ellipsoid(name + "_inner", root, (0, 0.004, -0.002), (width * 0.85, width * 0.2, width * 0.06), inner_mat)
     jaw = bpy.data.objects.new(name + "_jaw", None)
     _link(jaw, root)
     jaw.location = (0, 0.03, 0.0)
-    ellipsoid(name + "_lower", jaw, (0, -0.03, -0.006), (width * 0.85, width * 0.3, width * 0.2 * full), lip_mat)
+    ellipsoid(name + "_lower", jaw, (0, -0.029, -0.007), (width * 0.8, width * 0.2, width * 0.24 * full), lip_mat)
     return jaw, inner
 
 
@@ -269,23 +269,63 @@ def ink_line(name, parent, pts, mat, radius=0.0016):
 
 
 def hand(name, parent, loc, rot, skin, size=1.0, curl=0.6, spread=0.12):
-    """Palm + 4 curled fingers + thumb, built from tapered curve tubes."""
+    """One organic hand mesh (Skin modifier): wrist, palm, knuckles, 3-joint tapered fingers, thumb.
+
+    Hand-local: wrist at origin, fingers point down (-Z), palm faces -Y. curl 0..1 bends every joint.
+    """
     h = bpy.data.objects.new(name, None)
     _link(h, parent)
     h.location = loc
     h.rotation_euler = [math.radians(a) for a in rot]
     s = size
-    ellipsoid(name + "_palm", h, (0, 0, 0), (0.042 * s, 0.018 * s, 0.05 * s), skin)
-    for i in range(4):
-        x = (i - 1.5) * 0.019 * s
-        L = (0.045 + (0.008 if i in (1, 2) else 0)) * s
-        a = curl
-        pts = [(x, 0, -0.04 * s), (x + (i - 1.5) * spread * 0.02, -L * 0.45 * a, -0.04 * s - L * (1 - 0.5 * a)),
-               (x + (i - 1.5) * spread * 0.03, -L * 0.95 * a, -0.04 * s - L * (1 - 0.9 * a) * 1.1)]
-        f_ = hair_strand(f"{name}_f{i}", h, pts, 0.0085 * s, skin, taper=False)
-        f_.data.splines[0].bezier_points[-1].radius = 0.75
-    hair_strand(f"{name}_thumb", h, [(0.035 * s, -0.01, -0.0), (0.05 * s, -0.03 * s, -0.025 * s), (0.04 * s, -0.045 * s, -0.045 * s)],
-                0.01 * s, skin, taper=False)
+    V, E, Rr = [], [], []
+
+    def add(p, r, link_to=None):
+        V.append(p)
+        Rr.append((r * s, r * s * 0.8))
+        i = len(V) - 1
+        if link_to is not None:
+            E.append((link_to, i))
+        return i
+
+    wrist = add((0, 0, 0), 0.020)
+    palm = add((0, -0.004 * s, -0.04 * s), 0.026, wrist)
+    lengths = [(0.030, 0.020, 0.017), (0.034, 0.023, 0.018), (0.033, 0.022, 0.018), (0.026, 0.017, 0.015)]
+    radii = [(0.0085, 0.0075, 0.0065), (0.0092, 0.008, 0.0068), (0.009, 0.0078, 0.0066), (0.0078, 0.0068, 0.006)]
+    for k in range(4):
+        x = (k - 1.5) * 0.0175 * s
+        knuck = add((x, -0.002 * s, -0.075 * s + abs(k - 1.5) * 0.004 * s), radii[k][0] * 1.15, palm)
+        prev = knuck
+        pos = list(V[knuck])
+        ang = 0.0
+        for j in range(3):
+            ang += curl * (0.75 if j == 0 else 1.05)
+            L = lengths[k][j] * s
+            pos = [pos[0] + (k - 1.5) * spread * 0.004 * s, pos[1] - math.sin(ang) * L, pos[2] - math.cos(ang) * L]
+            prev = add(tuple(pos), radii[k][j], prev)
+    # thumb: from the base of the palm, out to the side and forward
+    tb = add((0.022 * s, -0.008 * s, -0.022 * s), 0.012, palm)
+    tpos = [0.022 * s, -0.008 * s, -0.022 * s]
+    tang = 0.6 + curl * 0.5
+    prev = tb
+    for j, (L, r) in enumerate(((0.026, 0.0105), (0.022, 0.0088))):
+        L *= s
+        tpos = [tpos[0] + 0.45 * L, tpos[1] - math.sin(tang) * L * 0.8, tpos[2] - math.cos(tang) * L * 0.7]
+        prev = add(tuple(tpos), r, prev)
+        tang += curl * 0.6
+    me = bpy.data.meshes.new(name + "_mesh")
+    me.from_pydata(V, E, [])
+    o = _link(bpy.data.objects.new(name + "_mesh", me), h)
+    o.modifiers.new("skin", "SKIN")
+    sv = me.skin_vertices[0].data
+    for i, r in enumerate(Rr):
+        sv[i].radius = r
+    sv[0].use_root = True
+    m = o.modifiers.new("subd", "SUBSURF")
+    m.levels = m.render_levels = 2
+    o.data.materials.append(skin)
+    for p in o.data.polygons:
+        p.use_smooth = True
     return h
 
 
@@ -349,3 +389,67 @@ def leg(name, parent, hip, thigh, shin, r1, r2, mat, boot_mat):
     skin_body(name + "_sh", mat, kn, [(0, 0, 0), (0, 0, -shin)], [(0, 1)], [(r1 * 0.85, r1 * 0.85), (r2, r2)], level=1)
     ellipsoid(name + "_boot", kn, (0, -0.05, -shin - 0.02), (r2 * 1.15, r2 * 2.2, r2 * 0.85), boot_mat)
     return hp, kn
+
+
+# ---------------------------------------------------------------- v4 parts: hair masses, ribbons, beard, lips
+def hair_shell(name, parent, loc, size, mat, drop=1.35, face_top=0.32, face_w=0.62, flare=0.15):
+    """Solid stylised hair mass: covers crown, sides and back down to the jaw, open over the face."""
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=20, radius=1.0)
+    kill = [v for v in bm.verts if v.co.y < -0.35 and v.co.z < face_top and abs(v.co.x) < face_w]
+    kill += [v for v in bm.verts if v.co.z < -0.78]
+    bmesh.ops.delete(bm, geom=list(set(kill)), context="VERTS")
+    for v in bm.verts:
+        x, y, z = v.co
+        if z < 0:
+            z *= drop                                  # hang lower than the skull
+            k = (-z) * flare
+            x *= 1 + k
+            y *= 1 + k * 0.6
+        v.co = Vector((x * size[0], y * size[1], z * size[2]))
+    bm.to_mesh(me)
+    bm.free()
+    o = _link(bpy.data.objects.new(name, me), parent)
+    o.location = loc
+    o.data.materials.append(mat)
+    o.modifiers.new("t", "SOLIDIFY").thickness = 0.014
+    return _smooth(o, 1)
+
+
+def ribbon(name, parent, pts, width, mat, tilt=0.0, thick=0.003):
+    """Flat tapered ribbon (a painted hair clump / fringe piece)."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    cu.extrude = width
+    cu.bevel_depth = thick
+    cu.bevel_resolution = 1
+    sp = cu.splines.new("BEZIER")
+    sp.bezier_points.add(len(pts) - 1)
+    n = len(pts)
+    for i, (bp, p) in enumerate(zip(sp.bezier_points, pts)):
+        bp.co = p
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+        bp.tilt = tilt
+        bp.radius = max(0.15, 1 - i / (n - 1) * 0.85)
+    o = _link(bpy.data.objects.new(name, cu), parent)
+    cu.materials.append(mat)
+    return o
+
+
+def beard_mass(name, parent, loc, w, depth, length, mat):
+    """Sculpted beard volume hanging from the jaw, tapering to a soft point."""
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=1.0)
+    for v in bm.verts:
+        x, y, z = v.co
+        t = (1 - z) / 2                      # 0 top .. 1 tip
+        taper = (1 - t) ** 0.7 * 0.85 + 0.15
+        v.co = Vector((x * w * taper, y * depth * taper - t * depth * 0.4, z * length * 0.5 - length * 0.5))
+    bm.to_mesh(me)
+    bm.free()
+    o = _link(bpy.data.objects.new(name, me), parent)
+    o.location = loc
+    o.data.materials.append(mat)
+    return _smooth(o, 2)

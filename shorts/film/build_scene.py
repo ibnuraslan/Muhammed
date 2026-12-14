@@ -16,7 +16,7 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chars import (sculpt_head, nose, eye_with_lid, hair_strand, skin_body, robe, lower_lid,  # noqa: E402
-                   ellipsoid, mouth_rig, ink_line, hand, arm, hair_cap, lock, leg)
+                   ellipsoid, mouth_rig, ink_line, hand, arm, hair_cap, lock, leg, hair_shell, ribbon, beard_mass)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 12
@@ -52,7 +52,7 @@ def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def toon(name, base, shadow, hi=None, rim=(1.0, 0.62, 0.35), rim_amt=0.35, paint=0.08, emit=0.0):
+def toon(name, base, shadow, hi=None, rim=(1.0, 0.62, 0.35), rim_amt=0.35, paint=0.08, emit=0.0, brush=None):
     """Painted-look material.
 
     Light amount (from real scene lights) is turned into a soft 2-tone painted
@@ -82,14 +82,15 @@ def toon(name, base, shadow, hi=None, rim=(1.0, 0.62, 0.35), rim_amt=0.35, paint
     noise.inputs["Detail"].default_value = 3.0
     noise.inputs["Distortion"].default_value = 2.5
     l.new(tc.outputs["Object"], noise.inputs["Vector"])
+    brush_amt = brush
     brush = n.new("ShaderNodeMath")
     brush.operation = "MULTIPLY_ADD"
-    brush.inputs[1].default_value = 0.18 + paint * 0.6
+    brush.inputs[1].default_value = (0.18 + paint * 0.6) if brush_amt is None else brush_amt
     l.new(noise.outputs["Fac"], brush.inputs[0])
     l.new(lum.outputs[0], brush.inputs[2])
     shift = n.new("ShaderNodeMath")
     shift.operation = "SUBTRACT"
-    shift.inputs[1].default_value = 0.09 + paint * 0.3
+    shift.inputs[1].default_value = (0.09 + paint * 0.3) if brush_amt is None else brush_amt / 2
     l.new(brush.outputs[0], shift.inputs[0])
 
     ramp = n.new("ShaderNodeValToRGB")
@@ -552,7 +553,7 @@ def build_ferryman():
     robe_m = toon("FRobe", (0.36, 0.20, 0.10), (0.08, 0.04, 0.04), paint=0.22)
     under = toon("FUnder", (0.52, 0.45, 0.33), (0.13, 0.10, 0.09), paint=0.18)
     sash = toon("FSash", (0.09, 0.22, 0.24), TEAL_SH, paint=0.15)
-    skin = toon("FSkin", SKIN_F, SHADOW_SKIN, paint=0.1)
+    skin = toon("FSkin", SKIN_F, SHADOW_SKIN, paint=0.1, brush=0.04)
     lip = toon("FLip", (0.55, 0.28, 0.22), (0.2, 0.08, 0.07), paint=0.05)
     hairm = toon("FHair", (0.80, 0.78, 0.74), (0.30, 0.29, 0.32), paint=0.08)
     straw = toon("Straw", (0.62, 0.44, 0.22), (0.14, 0.08, 0.05), paint=0.4)
@@ -574,6 +575,9 @@ def build_ferryman():
                        robe_m, skin, hand_rot=(70, 0, 90), curl=0.9)
     fl_sh, fl_el = arm("f_armL", root, (-0.24, 0, 0.82), (-0.06, -0.08, -0.26), (0.02, -0.22, -0.1), 0.075, 0.085,
                        robe_m, skin, hand_rot=(40, 0, -10), curl=0.5)
+    for nm_, (sh_, el_) in (("R", (fr_sh, fr_el)), ("L", (fl_sh, fl_el))):
+        robe(f"f_sleeve{nm_}", robe_m, sh_, (0, 0, 0.03), 0.085, 0.12, 0.3, folds=7, fold_depth=0.012)
+        robe(f"f_cuff{nm_}", robe_m, el_, (0, 0, 0.02), 0.1, 0.13, 0.17, folds=6, fold_depth=0.01)
     boot = toon("FBoot", (0.16, 0.10, 0.07), (0.04, 0.025, 0.02), paint=0.2)
     trousers = toon("FTrousers", (0.22, 0.20, 0.17), (0.05, 0.045, 0.045), paint=0.2)
     f_legs = [leg(f"f_leg{s}", root, (0.13 * s, 0, 0.3), 0.38, 0.4, 0.085, 0.06, trousers, boot) for s in (-1, 1)]
@@ -614,16 +618,20 @@ def build_ferryman():
     for k in range(3):   # forehead lines
         ink_line(f"f_fore{k}", head, [(-0.07, -0.158 + k * 0.004, 0.37 + k * 0.016), (0, -0.165 + k * 0.004, 0.375 + k * 0.016),
                                        (0.07, -0.158 + k * 0.004, 0.37 + k * 0.016)], inkm, 0.0012)
-    jaw, mouth = mouth_rig("f_mouth", head, (0, -0.164, 0.172), 0.03, lip, flat("FMouthIn", (0.08, 0.02, 0.02)), full=0.7)
-    # beard: layered clumps from the jaw line
-    for layer in range(2):
-        for k in range(9 + layer * 2):
-            n_ = 8 + layer * 2
-            a = (k - n_ / 2) / (n_ / 2)
-            x0 = a * (0.1 - layer * 0.015)
-            hair_strand(f"f_beard{layer}{k}", head, [(x0, -0.12 + abs(a) * 0.05 - layer * 0.02, 0.17), (x0 * 0.9, -0.165 - layer * 0.01, 0.09),
-                                                      (x0 * 0.55, -0.155, 0.0), (x0 * 0.25 + 0.004 * k, -0.115, -0.07 - (1 - abs(a)) * 0.06)],
-                        0.022 - layer * 0.004, hairm)
+    jaw, mouth = mouth_rig("f_mouth", head, (0, -0.157, 0.172), 0.027, lip, flat("FMouthIn", (0.08, 0.02, 0.02)), full=0.35)
+    ink_line("f_mouthline", head, [(-0.026, -0.165, 0.176), (0.0, -0.1685, 0.173), (0.026, -0.165, 0.176)], inkm, 0.0014)
+    # beard: sculpted mass + flowing, uneven tapered clumps on top
+    beard_mass("f_beardmass", head, (0, -0.105, 0.17), 0.105, 0.075, 0.3, hairm)
+    import random as _r
+    rr = _r.Random(9)
+    for k in range(16):
+        a = (k - 7.5) / 7.5
+        x0 = a * 0.085
+        wob = rr.uniform(-0.012, 0.012)
+        ln = 0.2 + (1 - abs(a)) * 0.12 + rr.uniform(-0.02, 0.03)
+        ribbon(f"f_beard{k}", head, [(x0, -0.12 + abs(a) * 0.04, 0.16), (x0 * 0.92 + wob, -0.175 + abs(a) * 0.03, 0.08),
+                                     (x0 * 0.6 - wob, -0.17, 0.16 - ln * 0.6), (x0 * 0.25 + wob, -0.13, 0.16 - ln)],
+               0.013 + rr.uniform(0, 0.006), hairm, tilt=math.radians(90 + a * 30))
     for k in range(9):
         a = (k - 4) / 4
         hair_strand(f"f_hair{k}", head, [(a * 0.12, 0.08, 0.36), (a * 0.13, 0.15, 0.26), (a * 0.12, 0.15, 0.15)], 0.018, hairm)
@@ -653,7 +661,7 @@ def build_traveller():
     root.rotation_euler = (0, 0, math.pi)
     cloak = toon("TCloak", (0.44, 0.06, 0.06), (0.08, 0.02, 0.035), hi=(0.72, 0.15, 0.10), paint=0.22)
     inner = toon("TInner", (0.12, 0.10, 0.12), (0.03, 0.02, 0.04), paint=0.12)
-    skin = toon("TSkin", SKIN_T, SHADOW_SKIN, paint=0.06)
+    skin = toon("TSkin", SKIN_T, SHADOW_SKIN, paint=0.04, brush=0.03)
     lip = toon("TLip", (0.62, 0.26, 0.22), (0.22, 0.07, 0.07), paint=0.03)
     hairm = toon("THair", (0.035, 0.03, 0.035), (0.008, 0.006, 0.01), hi=(0.14, 0.09, 0.09), rim=(0.9, 0.45, 0.25), rim_amt=0.3, paint=0.05)
     wrap = toon("TWrap", (0.76, 0.68, 0.54), (0.23, 0.18, 0.16), paint=0.3)
@@ -692,17 +700,19 @@ def build_traveller():
         ink_line(f"t_lash{s}", head, [(0.032 * s, -0.135, 0.272), (0.05 * s, -0.139, 0.276), (0.072 * s, -0.128, 0.268)], inkm, 0.0018)
     # thin scar across the left cheek
     ink_line("t_scar", head, [(-0.05, -0.13, 0.235), (-0.068, -0.122, 0.205), (-0.082, -0.11, 0.178)], flat("Scar", (0.5, 0.14, 0.12)), 0.0022)
-    jaw, mouth = mouth_rig("t_mouth", head, (0, -0.132, 0.158), 0.022, lip, flat("TMouthIn", (0.12, 0.03, 0.03)), full=1.0)
-    # hair: cap + side-swept fringe clumps + locks framing the face
-    hair_cap("t_haircap", head, (0, 0.005, 0.255), (0.142, 0.158, 0.19), hairm, front_cut=0.35)
-    for k in range(9):
-        a = (k - 4) / 4
-        lock(f"t_fringe{k}", head, (a * 0.08 + 0.02, -0.07, 0.43), (a * 0.1 - 0.01, -0.14, 0.38),
-             (a * 0.11 - 0.05, -0.15, 0.31 + abs(a) * 0.04 + (k % 3) * 0.01), 0.018, hairm)
-    for s in (-1, 1):
-        for k in range(4):
-            lock(f"t_lock{s}{k}", head, (0.11 * s, -0.08 + k * 0.03, 0.37), (0.135 * s, -0.09 + k * 0.03, 0.22),
-                 (0.125 * s - 0.01 * k * s, -0.06 + k * 0.035, 0.04 + k * 0.02), 0.018, hairm)
+    jaw, mouth = mouth_rig("t_mouth", head, (0, -0.1255, 0.158), 0.021, lip, flat("TMouthIn", (0.12, 0.03, 0.03)), full=0.4)
+    ink_line("t_mouthline", head, [(-0.02, -0.134, 0.161), (-0.006, -0.1365, 0.1585), (0.0, -0.1362, 0.16), (0.006, -0.1365, 0.1585), (0.02, -0.134, 0.161)], inkm, 0.0012)
+    # hair: one sculpted mass framing the face + flat painted fringe pieces (all above the cloak line)
+    hair_shell("t_hairmass", head, (0, 0.012, 0.255), (0.148, 0.163, 0.19), hairm, drop=1.05, face_top=0.38, face_w=0.66, flare=0.22)
+    for k in range(7):
+        a = (k - 3) / 3
+        ribbon(f"t_fringe{k}", head, [(a * 0.07 + 0.03, -0.09, 0.44), (a * 0.085 - 0.005, -0.15, 0.38),
+                                      (a * 0.095 - 0.04, -0.158, 0.32 + abs(a) * 0.03 + (k % 2) * 0.012)],
+               0.016, hairm, tilt=math.radians(80))
+    for s_ in (-1, 1):
+        for k in range(2):
+            ribbon(f"t_side{s_}{k}", head, [(0.118 * s_, -0.1 + k * 0.03, 0.34), (0.138 * s_, -0.11 + k * 0.03, 0.22),
+                                            (0.128 * s_, -0.085 + k * 0.035, 0.11)], 0.014, hairm, tilt=math.radians(10 * s_))
     # hood: soft fabric shell, wide face opening, falling onto the shoulders
     import bmesh as _bm
     me = bpy.data.meshes.new("t_hoodm")
@@ -730,7 +740,8 @@ def build_traveller():
     sd = hood.modifiers.new("subd", "SUBSURF")
     sd.levels = sd.render_levels = 2
     # drape from the hood down over the shoulders
-    robe("t_hoodfall", cloak, head, (0, 0.05, 0.02), 0.16, 0.3, 0.14, folds=9, fold_depth=0.02)
+    # hood drapes onto the shoulders as one soft piece of cloth
+    robe("t_hoodfall", cloak, head, (0, 0.06, 0.06), 0.2, 0.36, 0.2, folds=11, fold_depth=0.025, gap=0.3)
     # fabric fold lines on the hood
     for k, (x, y) in enumerate(((-0.12, 0.08), (0.12, 0.08), (0.0, 0.2))):
         ink_line(f"t_hoodfold{k}", head, [(x * 0.8, y - 0.05, 0.5), (x, y, 0.38), (x * 1.2, y + 0.02, 0.18)], inkm, 0.0018)
@@ -1104,8 +1115,7 @@ def build_cameras():
     # name: (lens, cam_start, cam_end, look_start, look_end, focus, fstop, track_obj)
     S = {
         "s01_est": (28, ("w", (-4.2, -8.6, 2.6)), ("w", (-3.8, -7.9, 2.4)), ("w", (0.4, 0.0, 0.9)), ("w", (0.4, 0.3, 0.9)), O["Ferryman"], 8.0, None),
-        "s02_rope": (45, ("f_coil", "Ferryman", (0.3, -0.75, 0.55)), ("f_coil", "Ferryman", (0.26, -0.7, 0.5)),
-                     ("f_coil", "Ferryman", (0, 0, 0.06)), ("f_coil", "Ferryman", (0, 0, 0.06)), O["f_coil"], 2.2, None),
+        "s02_rope": (55, ("w", (0.2, 3.5, 1.45)), ("w", (0.25, 3.45, 1.43)), ("w", (0.95, 2.4, 1.6)), ("w", (0.95, 2.4, 1.6)), O["lantern"], 2.0, None),
         "s03_boots": (28, ("w", (0.3, 1.25, 0.12)), ("w", (0.3, 1.25, 0.12)), ("Traveller", "Traveller", (0, 0, 0.3)),
                       ("Traveller", "Traveller", (0, 0, 0.25)), O["Traveller"], 2.8, None),
         "s04_trav": (70, (*THd, (0.22, -1.6, TE)), (*THd, (0.16, -1.3, TE)), (*THd, (0, 0, TE - 0.02)), (*THd, (0, 0, TE - 0.02)), TH, 1.8, None),
@@ -1234,6 +1244,7 @@ def add_life():
     for i in range(28):
         p = (0.95 + rnd.uniform(-1.2, 1.2), 2.2 + rnd.uniform(-1.4, 1.0), 1.0 + rnd.uniform(-0.6, 1.0))
         d = obj_add("sphere", f"mote{i}", loc=p, scale=(0.006, 0.006, 0.006), mat=mote)
+        d.visible_shadow = False
         keys(d, "location", [(0, p), (END_S, (p[0] + rnd.uniform(0.3, 0.9), p[1] + rnd.uniform(-0.3, 0.3), p[2] + rnd.uniform(0.2, 0.7)))], "LINEAR")
         for fc in _fcurves(d.animation_data):
             md = fc.modifiers.new("NOISE")
@@ -1370,6 +1381,17 @@ def main():
     setup_render(a.test)
     if a.probe:
         scp = bpy.context.scene
+        scp.frame_set(f(4.5))
+        hh = bpy.data.objects["t_head"]
+        for o in bpy.data.objects:
+            p_, chain = o.parent, []
+            while p_ is not None:
+                chain.append(p_.name)
+                p_ = p_.parent
+            if "t_head" in chain and o.type in ("MESH", "CURVE"):
+                lp = hh.matrix_world.inverted() @ o.matrix_world.translation
+                if lp.y < -0.08 and 0.0 < lp.z < 0.24:
+                    print("NEAR", o.name, tuple(round(v, 3) for v in lp))
         for tt in map(float, a.probe.split(",")):
             scp.frame_set(f(tt))
             for nm in ("Ferryman", "f_head", "Traveller", "t_head", "t_coin", "Boat", "t_armR_hand", "f_armL_hand", "f_armR_hand"):
