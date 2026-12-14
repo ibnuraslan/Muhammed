@@ -48,13 +48,12 @@ FACE = {   # exaggerated for a graphic, angular, long face
     "eyebrows/eyebrows-trans-down": 0.6,
     "eyebrows/eyebrows-trans-forward": 0.7,
     "eyebrows/eyebrows-angle-down": 0.4,
-    "forehead/forehead-nubian-incr": 0.4,
     "forehead/forehead-scale-vert-incr": 0.4,
     "nose/nose-width2-incr": 0.5,
     "nose/nose-hump-incr": 0.6,
     "mouth/mouth-angles-down": 0.5,
     "mouth/mouth-scale-horiz-incr": 0.2,
-    "eyes/l-eye-height2-decr": 0.4, "eyes/r-eye-height2-decr": 0.4,
+    "eyes/l-eye-height2-decr": 0.1, "eyes/r-eye-height2-decr": 0.1,
 }
 FACE.update(BODY)
 
@@ -210,11 +209,11 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     def hair_off(i):
         p = S.co[i]
         h = hairline(p)
-        return 0.004 + 0.010 * smoothstep(h, h + 0.06, p.z)
+        return 0.003 + 0.007 * smoothstep(h, h + 0.06, p.z)
 
     def hair_def(co, n, i):
         r = abs(math.sin(phi(co) * 12 + 0.6 * math.sin(phi(co) * 31)))
-        return co + n * (0.007 * r ** 0.35)
+        return co + n * (0.004 * r ** 0.35)
 
     def hair_mat(c, f):
         side = abs(c.x) / sx
@@ -229,7 +228,8 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
         side = abs(c.x) / sx
         t = smoothstep(0.5, 0.78, side) * smoothstep(front_hl + 0.075, front_hl + 0.02, c.z) * (1 - smoothstep(0.6, 0.85, fb(c)))
         ph = phi(c)
-        t = max(t, 0.75 * smoothstep(0.82, 0.97, math.sin(ph * 11 + 2 * math.sin(ph * 3))))
+        t = max(t, 0.75 * smoothstep(0.82, 0.97, math.sin(ph * 11 + 2 * math.sin(ph * 3))),
+                0.3 * smoothstep(0.55, 0.95, math.sin(ph * 26 + 1.5 * math.sin(ph * 7))))
         return t
 
     hair = shell(S, "Aldric_hair", keep_hair, [M["hair"]], rig, offset=hair_off, thickness=0.006,
@@ -291,7 +291,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
         if (p - Vector((0, L.hc.y, p.z))).dot(S.n[i]) < 0:     # mouth interior faces inward
             return False
         if hd < 0.5:   # neck: front half, just under the jaw
-            return p.y < L.neck.y - 0.01 and p.z > L.chin.z - 0.075
+            return p.y < L.neck.y - 0.01 and p.z > L.chin.z - 0.05 and abs(p.x) < 0.075
         if abs(p.x) < L.corner_x - 0.002 and p.z > L.lips_lo.z - 0.003:
             return False
         return p.z < beard_line(p)
@@ -333,7 +333,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
             p = S.co[i]; g = S.g[i]
             print("BV", [round(x, 3) for x in p], round(beard_line(p), 3), {k: round(w, 2) for k, w in g.items() if w > 0.05}, keep_beard(i))
     beard = shell(S, "Aldric_beard", keep_beard, [M["hair"]], rig, offset=beard_off, thickness=0.008,
-                  smooth=3, clear=0.003, subd=1, only=None, deform=beard_def)
+                  smooth=3, clear=0.003, subd=1, only=None, deform=beard_def, smooth_edge=4)
     set_attr(beard, beard_tone)
     if os.environ.get("ALDRIC_PROBE"):
         lo_, hi_, pts_ = _eval_bbox(beard)
@@ -363,7 +363,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     for s in (-1, 1):
         pts = []
         for (x, z) in ((0.002, nose_base_z - 0.002), (0.016, L.lips_hi.z + 0.0), (L.corner_x + 0.004, L.mouth_z - 0.002),
-                       (L.corner_x + 0.008, L.mouth_z - 0.024)):
+                       (L.corner_x + 0.009, L.mouth_z - 0.03)):
             sp, n = S.surf(Vector((s * x, L.lips_lo.y, z)), 0.007)
             pts.append(sp)
         mo = lock_mesh(f"Aldric_moustache{s}", pts, 0.024, 0.011, [M["hair"]],
@@ -379,24 +379,31 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     kd.balance()
     gap_x = L.eyeL.x + 0.006
 
-    def keep_brow(i):
-        p = S.co[i]
-        if L.headw(i) < 0.5 or p.y > L.eyeL.y:
-            return False
-        co, k, d = kd.find(p)
-        if d > 0.0065:
-            return False
-        if p.x > 0 and abs(p.x - gap_x) < 0.0045:
-            return False
-        return True
+    browmat = toon("Aldric_browmat", PAL["hair_sh"], (0.005, 0.004, 0.005), hi=PAL["hair"], rim_amt=0.1, paint=0.05)
 
-    def brow_off(i):
-        p = S.co[i]
-        return 0.003 + 0.004 * (1 - smoothstep(0.02, 0.06, abs(p.x)))
+    def brow_center(x):
+        side = [q for q in L.brow_pts if abs(q.x - x) < 0.005 and q.x * x > 0]
+        if not side:
+            side = sorted(L.brow_pts, key=lambda q: abs(q.x - x))[:6]
+        z = sum(q.z for q in side) / len(side)
+        return Vector((x, min(q.y for q in side), z))
 
-    brows = shell(S, "Aldric_brows", keep_brow, [flat("Aldric_browcol", PAL["brow"])], rig, offset=brow_off,
-                  thickness=0.003, smooth=1, clear=0.002, subd=1, only=None, minisland=4)
-    objs.append(brows)
+    xin, xout = 0.012, L.brow_hi.x - 0.004
+    segs = [(-1, xin, xout), (1, xin, gap_x - 0.0045), (1, gap_x + 0.0045, xout)]
+    for k, (sg, a, b) in enumerate(segs):
+        pts = []
+        for t in (0.0, 0.33, 0.66, 1.0):
+            x = a + (b - a) * t
+            c = brow_center(sg * x)
+            c.z += 0.002 * math.sin(t * math.pi)        # heavy arch, low at the ends
+            sp, n = S.surf(c, 0.0035)
+            pts.append(sp)
+        full = (a == xin and b == xout)
+        wid = 0.015
+        brow = lock_mesh(f"Aldric_brow{k}", pts, wid, 0.006, [browmat],
+                         up=lambda t, c: (c - hc).normalized(), taper=0.55 if (full or a > xin) else 0.15,
+                         root_taper=0.0, n=16, ring=8)
+        objs.append(brow)
     eb = parts.get("eyebrows")
     if eb:
         bpy.data.objects.remove(eb, do_unlink=True)
@@ -521,7 +528,7 @@ def build_costume(body, rig, S, L, M):
                       smooth=3, clear=0.010))
     # leather apron flap over the front of the skirt
     apron, _ = drape(S, "Aldric_apron", [M["leather"]], rig, hipc, L.belt_z + 0.0, L.knee_z - 0.06,
-                     lambda s, z: math.pi + (s - 0.5) * 1.9, rows=22, cols=24, margin=0.024, flare=0.09,
+                     lambda s, z: math.pi + (s - 0.5) * 1.9, rows=22, cols=24, margin=0.034, flare=0.09,
                      folds=lambda a, z, t: 0.005 * t * math.sin(a * 5), only=("root", "spine"), thickness=0.006)
     objs.append(apron)
     # belt
@@ -616,7 +623,7 @@ def build_costume(body, rig, S, L, M):
     return objs
 
 
-def pose_relaxed(rig, arms=34.0, elbow=14.0, stoop=5.0):
+def pose_relaxed(rig, arms=34.0, elbow=18.0, stoop=5.0):
     """Default 'tired giant' stance for stills: arms hanging from the A-pose, elbows soft, head a little
     forward. Pose only (rest pose stays the MPFB A-pose); animation simply overrides these bones."""
     def rot(bone, axis, deg):

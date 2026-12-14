@@ -33,7 +33,9 @@ FACE = {   # soft oval face, big eyes, straight brows, long neck, narrow shoulde
     "cheek/l-cheek-volume-decr": 0.3, "cheek/r-cheek-volume-decr": 0.3,
     "cheek/l-cheek-bones-incr": 0.3, "cheek/r-cheek-bones-incr": 0.3,
     "eyes/l-eye-scale-incr": 0.9, "eyes/r-eye-scale-incr": 0.9,
-    "eyes/l-eye-height2-incr": 0.5, "eyes/r-eye-height2-incr": 0.5,
+    "eyes/l-eye-height2-incr": 0.6, "eyes/r-eye-height2-incr": 0.6,
+    "eyes/l-eye-height1-incr": 0.4, "eyes/r-eye-height1-incr": 0.4,
+    "eyes/l-eye-height3-incr": 0.3, "eyes/r-eye-height3-incr": 0.3,
     "eyebrows/eyebrows-trans-up": 0.2,
     "nose/nose-scale-horiz-decr": 0.3,
     "nose/nose-point-width-decr": 0.4,
@@ -74,7 +76,7 @@ def build(hooded=None, bound=True, seed=7):
     D = "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data"
     if parts.get("eyelashes"):
         parts["eyelashes"].data.materials.clear()
-        parts["eyelashes"].data.materials.append(alpha_card_material("Tomas_lashes", PAL["lash"], D + "/eyelashes/eyelashes01/eyelashes01.png", 0.5))
+        parts["eyelashes"].data.materials.append(alpha_card_material("Tomas_lashes", PAL["lash"], D + "/eyelashes/eyelashes01/eyelashes01.png", 0.22))
     if parts.get("eyebrows"):
         parts["eyebrows"].data.materials.clear()
         parts["eyebrows"].data.materials.append(alpha_card_material("Tomas_brows", PAL["brow"], D + "/eyebrows/eyebrow001/eyebrow001.png", 0.25))
@@ -111,8 +113,10 @@ def build(hooded=None, bound=True, seed=7):
     cheek2 = S.bvh.ray_cast(Vector((eyeR.x - side_L * 0.01, fy - 0.3, eyeR.z - 0.04)), Vector((0, 1, 0)))[0]
     jaw = S.bvh.ray_cast(Vector((hc.x - side_L * 0.035, fy - 0.3, mouth_z - 0.03)), Vector((0, 1, 0)))[0]
     marks = [
-        {"c": cheek, "r": Vector((0.024, 0.03, 0.018)), "col": (0.25, 0.08, 0.13), "a": 0.9, "front": True},   # bruise
-        {"c": cheek + Vector((side_L * 0.006, 0, 0.004)), "r": Vector((0.014, 0.03, 0.006)), "col": (0.55, 0.10, 0.06), "a": 1.3, "front": True},  # graze
+        # bruise painted in layers: yellow-green fading edge -> blue-violet -> dark plum core
+        {"c": cheek + Vector((side_L * 0.004, 0, -0.002)), "r": Vector((0.033, 0.04, 0.025)), "col": (0.40, 0.36, 0.12), "a": 0.6, "front": True},
+        {"c": cheek, "r": Vector((0.022, 0.03, 0.017)), "col": (0.19, 0.08, 0.23), "a": 1.1, "front": True},
+        {"c": cheek + Vector((side_L * 0.003, 0, 0.002)), "r": Vector((0.013, 0.03, 0.01)), "col": (0.20, 0.03, 0.09), "a": 1.8, "front": True},
         {"c": forehead, "r": Vector((0.02, 0.03, 0.012)), "col": (0.28, 0.18, 0.10), "a": 0.7, "front": True},   # mud
         {"c": jaw, "r": Vector((0.025, 0.03, 0.012)), "col": (0.28, 0.18, 0.10), "a": 0.6, "front": True},
         {"c": cheek2, "r": Vector((0.018, 0.03, 0.01)), "col": (0.26, 0.17, 0.09), "a": 0.55, "front": True},
@@ -124,6 +128,19 @@ def build(hooded=None, bound=True, seed=7):
     chin_pt = S.bvh.ray_cast(Vector((hc.x + side_L * 0.01, hlo.y + 0.03, hlo.z - 0.2)), Vector((0, 0, 1)))[0]
 
     head_items = []
+    graze = flat("Tomas_graze", (0.40, 0.07, 0.05))
+    # a few short, uneven scratches across the cheekbone (not parallel stripes)
+    for k, (dz, dx0, dx1, rise, bend) in enumerate(((0.007, 0.0, 0.013, 0.004, 0.0015), (0.002, 0.003, 0.010, 0.006, -0.001),
+                                                    (-0.002, -0.002, 0.016, 0.002, 0.002), (-0.007, 0.006, 0.012, 0.007, 0.0))):
+        pts = []
+        for t in (0.0, 0.5, 1.0):
+            x = cheek.x + side_L * (dx0 + (dx1 - dx0) * t)
+            z = cheek.z + dz + rise * t + bend * math.sin(math.pi * t)
+            h = S.bvh.ray_cast(Vector((x, fy - 0.3, z)), Vector((0, 1, 0)))[0]
+            if h:
+                pts.append(h + Vector((0, -0.0012, 0)))
+        if len(pts) == 3:
+            head_items.append(tube("Tomas_graze%d" % k, pts, 0.00045 + 0.0001 * (k % 2), graze))
 
     # ---------------------------------------------------------- hair
     hair_mat = toon("Tomas_hair", PAL["hair"], PAL["hair_sh"], hi=PAL["hair_hi"], rim=(0.9, 0.6, 0.4), rim_amt=0.35, paint=0.1)
@@ -170,12 +187,15 @@ def build(hooded=None, bound=True, seed=7):
         a = math.atan2(co.x - cx, co.y)
         return n * (math.sin(a * 7 + noise.noise(co * 6) * 2) * 0.006 * k)
 
+    overlay(linen, (0.07, 0.05, 0.03), scale=8.0, lo=0.6, hi=0.66, amount=0.7, seed=3.3)     # grime spots
     shirt = shell(S, "Tomas_shirt", shirt_keep, shirt_off, linen, rig, thickness=0.005, smooth=4, clear=0.008,
                   folds=shirt_folds)
 
     # ---------------------------------------------------------- trousers
     trou = toon("Tomas_trousers", PAL["trousers"], PAL["trousers_sh"], rim_amt=0.25, paint=0.12)
-    overlay(trou, (0.17, 0.12, 0.07), scale=4.0, lo=0.55, hi=0.68, amount=0.6, seed=2.2)
+    overlay(trou, (0.17, 0.12, 0.07), scale=4.0, lo=0.52, hi=0.66, amount=0.7, seed=2.2)      # worn, faded patches
+    overlay(trou, (0.035, 0.025, 0.015), scale=7.0, lo=0.56, hi=0.64, amount=0.8, seed=5.5)    # dark mud / grime stains
+    overlay(trou, (0.24, 0.18, 0.11), scale=2.2, lo=0.62, hi=0.75, amount=0.5, seed=9.1, coord="Object")  # dusty knees
 
     def trou_keep(i):
         co = S.co[i]
@@ -266,7 +286,7 @@ def make_hair(S, hc, hlo, hhi, eye_z, ear_mid, elo, ehi, mouth_z, mat, side_L, f
     cx = hc.x
     cc = Vector((hc.x, hc.y + 0.01, eye_z + 0.01))      # cranium centre for projection rays
     front_z = eye_z + 0.05
-    side_z = ear_mid - 0.012
+    side_z = ear_mid - 0.024
     back_z = mouth_z - 0.005
 
     def tip_z(phi):

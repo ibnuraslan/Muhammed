@@ -26,7 +26,7 @@ if os.environ.get("NOINK"):
     sc.render.use_freestyle = False
 if os.environ.get("NORT"):
     sc.eevee.use_raytracing = False
-sc.render.resolution_x, sc.render.resolution_y = 960, 540
+sc.render.resolution_x, sc.render.resolution_y = 540, 960   # 9:16 reel
 sc.render.resolution_percentage = pct
 sc.render.image_settings.file_format = "PNG"
 sc.eevee.taa_render_samples = samples

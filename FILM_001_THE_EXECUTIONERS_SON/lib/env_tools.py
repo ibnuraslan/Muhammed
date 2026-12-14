@@ -342,7 +342,7 @@ def planks(m, width=0.22, axis="X", var=0.18, gap_col=(0.35, 0.3, 0.3), bump=0.2
 
 
 def cobbles(m, scale=3.6, gap_col=(0.22, 0.24, 0.3), puddle_col=(0.10, 0.12, 0.16), puddle_amt=0.75,
-            gloss=0.12, sky_col=(0.22, 0.26, 0.32)):
+            gloss=0.1, sky_col=(0.11, 0.13, 0.17)):
     """Wet cobblestones: voronoi stones with dark wet joints, per-stone tone, painted puddles that
     reflect the sky (screen-space glossy added to the painted emission)."""
     nt, em, col = _emission_input(m)
@@ -427,17 +427,20 @@ def banner_mask(nt, border=0.08, emblem=True):
     bord2 = _math(nt, "MULTIPLY", _math(nt, "GREATER_THAN", du, 0.5 - border * 2.2), inner)
     mask = _math(nt, "MAXIMUM", bord, bord2)
     if emblem:
-        # ring
-        dv = _math(nt, "SUBTRACT", v, 0.62)
-        r = _math(nt, "SQRT", _math(nt, "ADD", _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", u, 0.5), _math(nt, "SUBTRACT", u, 0.5)),
-                                    _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", dv, dv), 2.4)))
-        ring = _math(nt, "MULTIPLY", _math(nt, "GREATER_THAN", r, 0.13), _math(nt, "LESS_THAN", r, 0.19))
-        # vertical bar below and a crossbar (a stylised sword-and-sun device)
-        bar = _math(nt, "MULTIPLY", _math(nt, "LESS_THAN", du, 0.035),
-                    _math(nt, "MULTIPLY", _math(nt, "GREATER_THAN", v, 0.18), _math(nt, "LESS_THAN", v, 0.76)))
-        cross = _math(nt, "MULTIPLY", _math(nt, "LESS_THAN", du, 0.2),
-                      _math(nt, "MULTIPLY", _math(nt, "GREATER_THAN", v, 0.36), _math(nt, "LESS_THAN", v, 0.4)))
-        mask = _math(nt, "MAXIMUM", mask, _math(nt, "MAXIMUM", ring, _math(nt, "MAXIMUM", bar, cross)))
+        # original device: a three-pointed crown chevron over a lozenge
+        cu = _math(nt, "SUBTRACT", u, 0.5)
+        acu = _math(nt, "ABSOLUTE", cu)
+        # lozenge |u-0.5|*1.6 + |v-0.48| < 0.11, hollow
+        lz = _math(nt, "ADD", _math(nt, "MULTIPLY", acu, 1.6), _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", v, 0.48)))
+        loz = _math(nt, "MULTIPLY", _math(nt, "LESS_THAN", lz, 0.13), _math(nt, "GREATER_THAN", lz, 0.08))
+        # crown: band v in [0.62,0.66], |u-.5|<0.22, plus three teeth up to 0.74
+        band = _math(nt, "MULTIPLY", _math(nt, "LESS_THAN", acu, 0.22),
+                     _math(nt, "MULTIPLY", _math(nt, "GREATER_THAN", v, 0.62), _math(nt, "LESS_THAN", v, 0.66)))
+        tooth_u = _math(nt, "MINIMUM", acu, _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", acu, 0.19)))
+        th = _math(nt, "SUBTRACT", 0.76, _math(nt, "MULTIPLY", tooth_u, 2.2))
+        teeth = _math(nt, "MULTIPLY", _math(nt, "LESS_THAN", acu, 0.22),
+                      _math(nt, "MULTIPLY", _math(nt, "GREATER_THAN", v, 0.65), _math(nt, "LESS_THAN", v, th)))
+        mask = _math(nt, "MAXIMUM", mask, _math(nt, "MAXIMUM", loz, _math(nt, "MAXIMUM", band, teeth)))
     # bottom fringe band
     bottom = _math(nt, "MULTIPLY", _math(nt, "LESS_THAN", v, 0.11), _math(nt, "GREATER_THAN", v, 0.07))
     return _math(nt, "MAXIMUM", mask, bottom)

@@ -8,9 +8,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 sys.path.insert(0, os.path.join(ROOT, "04_Props"))
 out = sys.argv[1]
-which = sys.argv[2:] or ["sheet", "closeup", "small"]
+which = sys.argv[2:] or ["sheet", "closeup", "small", "wear"]
 os.makedirs(out, exist_ok=True)
-views = [v for v in which if v in ("sheet", "closeup", "small")]
+views = [v for v in which if v in ("sheet", "closeup", "small", "wear")]
 if len(views) > 1:
     # one process per view (RAM on this shared machine is tight)
     import subprocess
@@ -123,6 +123,16 @@ if "small" in which:
     sc.render.filepath = os.path.join(out, "props_small.png")
     bpy.ops.render.render(write_still=True)
 
+if "wear" in which:
+    light_rig()
+    h = built["hood"]
+    h.location = (-0.62, 3.05, props.PLATFORM_H + 0.09)
+    h.rotation_euler = (0, 0, math.radians(-30))
+    cam.data.lens = 50
+    look_at(cam, (0.35, 1.45, 1.45), (-0.2, 3.35, 0.55))
+    sc.render.filepath = os.path.join(out, "block_hood_wear.png")
+    bpy.ops.render.render(write_still=True)
+
 if "closeup" in which:
     for o in list(sc.objects):
         if o.type == "LIGHT":
@@ -146,9 +156,10 @@ if "closeup" in which:
     k.data.angle = math.radians(5)
     k.data.diffuse_factor = 0.0      # highlight only: the painted steel picks it up through its glossy layer
     k.data.volume_factor = 0.0
+    sc.render.resolution_x, sc.render.resolution_y = 540, 960     # vertical reel
     cam.data.lens = 100
-    tgt = head + Vector((0.10, 0, -0.07))
-    look_at(cam, tgt + Vector((-0.24, -1.42, 0.24)), tgt)
+    tgt = head + Vector((0.105, 0, -0.10))
+    look_at(cam, tgt + Vector((-0.2, -1.17, 0.18)), tgt)
     cam.data.dof.use_dof = False
     sc.render.filepath = os.path.join(out, "axe_closeup.png")
     bpy.ops.render.render(write_still=True)

@@ -322,7 +322,7 @@ def _splice(m):
 
 
 def add_spec(m, color=(1.0, 0.97, 0.9), rough=0.25, lo=0.25, hi=0.45, amount=1.0, streak=0.0,
-             streak_scale=(60, 4), aniso=0.0):
+             streak_scale=(60, 4), aniso=0.0, streak_cover=0.5):
     """Painted specular highlight: a glossy lobe from the real lights, thresholded into a hard-edged
     painted shape and screened over the toon colour. `streak` breaks it into vertical rain streaks."""
     n, l, src, dst = _splice(m)
@@ -364,8 +364,8 @@ def add_spec(m, color=(1.0, 0.97, 0.9), rough=0.25, lo=0.25, hi=0.45, amount=1.0
         st.inputs["Detail"].default_value = 1.0
         l.new(mp.outputs[0], st.inputs["Vector"])
         sr = n.new("ShaderNodeMapRange")
-        sr.inputs["From Min"].default_value = 0.42
-        sr.inputs["From Max"].default_value = 0.62
+        sr.inputs["From Min"].default_value = 0.62 - 0.2 * streak_cover
+        sr.inputs["From Max"].default_value = 0.70 - 0.2 * streak_cover
         sr.inputs["To Min"].default_value = 1 - streak
         l.new(st.outputs["Fac"], sr.inputs["Value"])
         mul = n.new("ShaderNodeMath")
@@ -644,6 +644,45 @@ def add_droplets(m, scale=55.0, keep=0.55, size=0.32, stretch=2.4, hi=(1.0, 1.0,
     dotk.operation = "MULTIPLY"
     l.new(dot.outputs[0], dotk.inputs[0])
     l.new(bodyk.outputs[0], dotk.inputs[1])
+    # rivulet: a thin wet trail running up from the drop (where it came from)
+    sp = n.new("ShaderNodeSeparateXYZ")
+    l.new(pos.outputs[0], sp.inputs[0])
+    ax = n.new("ShaderNodeMath")
+    ax.operation = "ABSOLUTE"
+    l.new(sp.outputs[0], ax.inputs[0])
+    tw = n.new("ShaderNodeMath")
+    tw.operation = "MULTIPLY"
+    tw.inputs[1].default_value = 0.16
+    l.new(sz.outputs[0], tw.inputs[0])
+    tx = n.new("ShaderNodeMath")
+    tx.operation = "LESS_THAN"
+    l.new(ax.outputs[0], tx.inputs[0])
+    l.new(tw.outputs[0], tx.inputs[1])
+    tz = n.new("ShaderNodeMath")
+    tz.operation = "COMPARE"                       # 0 < z < 0.4: a short tail above the drop
+    tz.inputs[1].default_value = 0.2
+    tz.inputs[2].default_value = 0.2
+    l.new(sp.outputs[2], tz.inputs[0])
+    trail = n.new("ShaderNodeMath")
+    trail.operation = "MULTIPLY"
+    l.new(tx.outputs[0], trail.inputs[0])
+    l.new(tz.outputs[0], trail.inputs[1])
+    trk = n.new("ShaderNodeMath")
+    trk.operation = "MULTIPLY"
+    l.new(trail.outputs[0], trk.inputs[0])
+    l.new(kp.outputs[0], trk.inputs[1])
+    tr2 = n.new("ShaderNodeMath")
+    tr2.operation = "SUBTRACT"
+    tr2.use_clamp = True
+    l.new(trk.outputs[0], tr2.inputs[0])
+    l.new(bodyk.outputs[0], tr2.inputs[1])
+    m0 = n.new("ShaderNodeMix")
+    m0.data_type = "RGBA"
+    m0.blend_type = "SCREEN"
+    l.new(tr2.outputs[0], m0.inputs["Factor"])
+    l.new(src, m0.inputs["A"])
+    m0.inputs["B"].default_value = (0.16, 0.19, 0.24, 1)
+    src = m0.outputs["Result"]
     # compose: drop body slightly darker+cooler, ring darker, catch-light white
     m1 = n.new("ShaderNodeMix")
     m1.data_type = "RGBA"
@@ -665,4 +704,73 @@ def add_droplets(m, scale=55.0, keep=0.55, size=0.32, stretch=2.4, hi=(1.0, 1.0,
     l.new(m2.outputs["Result"], m3.inputs["A"])
     m3.inputs["B"].default_value = (*hi, 1)
     l.new(m3.outputs["Result"], dst)
+    return m
+
+
+def add_scratches(m, scale=40.0, width=0.035, dark=0.55, light=1.35, stretch=(1.0, 1.0, 3.0), seed=0.0,
+                  stains=0.0, stain_col=(0.55, 0.32, 0.2)):
+    """Use and wear: a network of fine scratches (voronoi cell edges, stretched so they run mostly one way),
+    alternating dark gouges and bright scuffs, plus optional rusty/old-blood stains (low-frequency noise)."""
+    n, l, src, dst = _splice(m)
+    tc = n.new("ShaderNodeTexCoord")
+    mp = n.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale * stretch[0], scale * stretch[1], scale * stretch[2])
+    mp.inputs["Rotation"].default_value = (0.3, 0.5, 0.4)
+    mp.inputs["Location"].default_value = (seed, seed * 0.7, 0)
+    l.new(tc.outputs["Object"], mp.inputs["Vector"])
+    vo = n.new("ShaderNodeTexVoronoi")
+    vo.feature = "DISTANCE_TO_EDGE"
+    l.new(mp.outputs[0], vo.inputs["Vector"])
+    th = n.new("ShaderNodeMath")
+    th.operation = "LESS_THAN"
+    th.inputs[1].default_value = width
+    l.new(vo.outputs["Distance"], th.inputs[0])
+    # only some of the edges: break the network with noise
+    nz = n.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = scale * 0.25
+    l.new(tc.outputs["Object"], nz.inputs["Vector"])
+    gate = n.new("ShaderNodeMath")
+    gate.operation = "GREATER_THAN"
+    gate.inputs[1].default_value = 0.5
+    l.new(nz.outputs["Factor"], gate.inputs[0])
+    msk = n.new("ShaderNodeMath")
+    msk.operation = "MULTIPLY"
+    l.new(th.outputs[0], msk.inputs[0])
+    l.new(gate.outputs[0], msk.inputs[1])
+    # dark or light per cell
+    sep = n.new("ShaderNodeSeparateColor")
+    vo2 = n.new("ShaderNodeTexVoronoi")
+    l.new(mp.outputs[0], vo2.inputs["Vector"])
+    l.new(vo2.outputs["Color"], sep.inputs[0])
+    col = n.new("ShaderNodeMix")
+    col.data_type = "RGBA"
+    l.new(sep.outputs[0], col.inputs["Factor"])
+    col.inputs["A"].default_value = (dark, dark, dark, 1)
+    col.inputs["B"].default_value = (light, light, light, 1)
+    mix = n.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    l.new(msk.outputs[0], mix.inputs["Factor"])
+    l.new(src, mix.inputs["A"])
+    l.new(col.outputs["Result"], mix.inputs["B"])
+    out = mix.outputs["Result"]
+    if stains:
+        sn = n.new("ShaderNodeTexNoise")
+        sn.inputs["Scale"].default_value = scale * 0.12
+        sn.inputs["Detail"].default_value = 6
+        sn.inputs["Roughness"].default_value = 0.7
+        l.new(tc.outputs["Object"], sn.inputs["Vector"])
+        sr = n.new("ShaderNodeMapRange")
+        sr.inputs["From Min"].default_value = 0.56
+        sr.inputs["From Max"].default_value = 0.64
+        sr.inputs["To Max"].default_value = stains
+        l.new(sn.outputs["Factor"], sr.inputs["Value"])
+        sm = n.new("ShaderNodeMix")
+        sm.data_type = "RGBA"
+        sm.blend_type = "MULTIPLY"
+        l.new(sr.outputs["Result"], sm.inputs["Factor"])
+        l.new(out, sm.inputs["A"])
+        sm.inputs["B"].default_value = (*stain_col, 1)
+        out = sm.outputs["Result"]
+    l.new(out, dst)
     return m

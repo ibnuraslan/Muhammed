@@ -36,19 +36,23 @@ def _mat(key):
         m = toon("Prop_Steel", (0.21, 0.23, 0.26), (0.03, 0.04, 0.065), hi=(0.62, 0.67, 0.73),
                  rim=(0.75, 0.85, 1.0), rim_amt=0.45, paint=0.03, brush=0.05)
         pt.add_attr_tint(m)
-        pt.add_spec(m, color=(0.92, 0.96, 1.0), rough=0.12, lo=0.22, hi=0.34, amount=0.95, streak=0.6,
-                    streak_scale=(70, 3))
+        pt.add_scratches(m, scale=45, width=0.03, dark=0.45, light=1.6, stretch=(1, 1, 2.5), stains=0.8,
+                         stain_col=(0.42, 0.22, 0.14))
+        # wet steel: the glossy lobe is broken into vertical painted rain streaks (bright where water runs)
+        pt.add_spec(m, color=(0.92, 0.96, 1.0), rough=0.14, lo=0.18, hi=0.30, amount=0.95, streak=0.92,
+                    streak_scale=(55, 2.5), streak_cover=0.35)
     elif key == "steel_wet":
         m = _mat("steel").copy()
         m.name = "Prop_SteelWet"
-        pt.add_droplets(m, scale=70.0, keep=0.22)
+        pt.add_droplets(m, scale=75.0, keep=0.3, size=0.28)
     elif key == "steel_edge_wet":
         m = _mat("steel_edge").copy()
         m.name = "Prop_SteelEdgeWet"
-        pt.add_droplets(m, scale=70.0, keep=0.22)
+        pt.add_droplets(m, scale=75.0, keep=0.3, size=0.28)
     elif key == "steel_edge":
         m = toon("Prop_SteelEdge", (0.46, 0.49, 0.54), (0.11, 0.13, 0.17), hi=(0.92, 0.95, 1.0),
                  rim=(0.85, 0.92, 1.0), rim_amt=0.6, paint=0.05, brush=0.05)
+        pt.add_scratches(m, scale=70, width=0.04, dark=0.55, light=1.3, stretch=(1, 1, 0.4), seed=3.0)
         pt.add_spec(m, color=(1.0, 1.0, 1.0), rough=0.12, lo=0.12, hi=0.22, amount=1.0)
     elif key == "iron":
         m = toon("Prop_Iron", (0.085, 0.09, 0.105), (0.018, 0.02, 0.032), hi=(0.30, 0.32, 0.36),
@@ -62,6 +66,8 @@ def _mat(key):
     elif key == "leather":
         m = toon("Prop_Leather", (0.075, 0.038, 0.026), (0.02, 0.009, 0.011), hi=(0.17, 0.09, 0.055), paint=0.14,
                  rim_amt=0.12)
+        pt.add_scratches(m, scale=60, width=0.06, dark=0.6, light=2.2, stretch=(1, 1, 1), seed=1.5, stains=0.5,
+                         stain_col=(0.5, 0.45, 0.42))
     elif key == "wood":
         m = toon("Prop_Wood", (0.30, 0.19, 0.105), (0.085, 0.045, 0.045), hi=(0.48, 0.33, 0.19), paint=0.12)
         pt.add_attr_tint(m)
@@ -77,7 +83,8 @@ def _mat(key):
     elif key == "cloth_black":
         m = toon("Prop_SackBlack", (0.022, 0.021, 0.026), (0.004, 0.004, 0.008), hi=(0.07, 0.066, 0.075),
                  rim=(0.5, 0.55, 0.7), rim_amt=0.45, paint=0.16)
-        pt.add_weave(m, scale=700, amount=0.3)
+        pt.add_weave(m, scale=420, amount=0.45)
+        pt.add_scratches(m, scale=30, width=0.05, dark=0.7, light=1.9, stretch=(1, 1, 1), seed=2.0)
     elif key == "rope":
         m = toon("Prop_Rope", (0.28, 0.23, 0.15), (0.08, 0.06, 0.05), hi=(0.45, 0.39, 0.28), paint=0.14)
         pt.add_grain(m, scale=60, axis="Z", dark=0.75, stretch=3)
@@ -611,8 +618,8 @@ def make_hood():
         k = max(0.0, (z - 0.27) / 0.06)
         return 0.034 * k * (abs(math.cos(a)) ** 6 - 0.35)
 
-    shell = _cloth_lathe("Hood_cloth", prof, _mat("cloth_black"), root, seg=72, folds=folds, crumple=0.035,
-                         sxy=(1.0, 1.08), top_fn=seam, seed=2)
+    shell = _cloth_lathe("Hood_cloth", prof, _mat("cloth_black"), root, seg=96, folds=folds, crumple=0.05,
+                         sxy=(1.0, 1.08), top_fn=seam, seed=2, crumple_freq=1.7)
     _drawstring("Hood_cord", root, 0.0, 0.058, 0.064, hang=0.13)
     return root
 
@@ -753,12 +760,12 @@ def make_block():
     sx, sy, h = 0.64, 0.38, 0.40
     rnd = random.Random(11)
     scars = []
-    for i in range(16):
-        cx = rnd.gauss(0.0, 0.07)
-        cy = rnd.uniform(-0.14, 0.14)
-        ang = math.radians(rnd.gauss(90, 12))
-        L = rnd.uniform(0.07, 0.22)
-        scars.append((cx, cy, math.cos(ang), math.sin(ang), L, rnd.uniform(0.004, 0.009)))
+    for i in range(46):
+        cx = rnd.gauss(0.0, 0.09) if i < 34 else rnd.uniform(-0.28, 0.28)
+        cy = rnd.uniform(-0.16, 0.16)
+        ang = math.radians(rnd.gauss(90, 16))
+        L = rnd.uniform(0.05, 0.24)
+        scars.append((cx, cy, math.cos(ang), math.sin(ang), L, rnd.uniform(0.005, 0.016)))
 
     def scar_depth(x, y):
         d = 0.0
@@ -768,18 +775,21 @@ def make_block():
             if abs(along) > L / 2:
                 continue
             perp = abs(-px * dy + py * dx)
-            if perp < 0.004:
+            wdt = 0.0035 + dep * 0.35
+            if perp < wdt:
                 taper = 1 - (abs(along) / (L / 2)) ** 2
-                d = max(d, dep * taper * (1 - perp / 0.004))
+                d = max(d, dep * taper * (1 - perp / wdt))
         return d
 
     def top(x, y):
         hollow = -0.035 * math.exp(-(x / 0.10) ** 2) * (0.75 + 0.25 * math.cos(y * 4))
         chin = -0.03 * math.exp(-(x / 0.06) ** 2) * max(0, (-y - 0.1) / 0.09) ** 2   # notch on the front edge
         rough = 0.002 * noise.noise(Vector((x * 30, y * 30, 0)))
-        return hollow + chin + rough - scar_depth(x, y)
+        # chipped edge where swings bit into the corner
+        chip = -0.02 * max(0.0, abs(x) - 0.24) / 0.08 * max(0.0, noise.noise(Vector((y * 18, 0, 3))))
+        return hollow + chin + rough + chip - scar_depth(x, y)
 
-    o = _heightfield_box("Block_wood", sx, sy, h, 128, 76, top, _mat("block"), root, wobble=0.035, seed=3)
+    o = _heightfield_box("Block_wood", sx, sy, h, 192, 112, top, _mat("block"), root, wobble=0.035, seed=3)
     pt.bevel(o, 0.012, 2, 32)
 
     def paint(co, nrm):
@@ -788,7 +798,9 @@ def make_block():
         if nrm.z > 0.5 or z > h - 0.06:
             sd = scar_depth(x, y)
             if sd > 0.0005:
-                k *= 0.35
+                k *= 0.30 if sd > 0.004 else 0.5
+            elif sd == 0.0 and scar_depth(x + 0.004, y) > 0.0015:
+                k *= 1.35                                    # fresh pale splinters beside the cut
             # dark old stain soaked into the hollow
             st = math.exp(-(x / 0.12) ** 2) * (0.5 + 0.5 * noise.noise(Vector((x * 10, y * 10, 1))))
             k *= 1 - 0.45 * max(0, st)

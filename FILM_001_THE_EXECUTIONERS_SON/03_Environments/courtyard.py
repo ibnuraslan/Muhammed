@@ -41,9 +41,9 @@ X_E = AISLE_X + HALF_W                                      # east inner wall fa
 Y_N = 15.0                                                  # north inner wall face (balcony wall)
 Y_S = -36.0                                                 # south inner wall face (gates)
 WALL_T = 2.6
-H_SIDE = 10.0
-H_NORTH = 13.0
-H_SOUTH = 11.0
+H_SIDE = 12.0
+H_NORTH = 15.0
+H_SOUTH = 12.0
 BALCONY_Z = 6.6
 BALCONY_D = 3.2                                             # projection from the north wall
 BALCONY_W = 10.0
@@ -65,7 +65,7 @@ def _mats():
     M = {}
     sh = PAL["shadow"]
     M["stone"] = et.stone_mat("Stone_Wall", "#596673", "#202932", brick_w=1.05, row_h=0.48, var=0.28)
-    M["stone_trim"] = et.masonry(toon("Stone_Trim", srgb("#6A7682"), sh, rim=(0.75, 0.82, 0.95), rim_amt=0.12, paint=0.25),
+    M["stone_trim"] = et.masonry(toon("Stone_Trim", srgb("#5D6975"), sh, rim=(0.75, 0.82, 0.95), rim_amt=0.12, paint=0.25),
                                  brick_w=0.9, row_h=0.45, mortar=0.012, var=0.15, bump=0.15, streaks=False)
     M["stone_tower"] = et.stone_mat("Stone_Tower", "#56636F", "#202932", brick_w=0.95, row_h=0.46, var=0.28)
     M["opening"] = flat("Opening_Dark", (0.010, 0.013, 0.019))
@@ -91,6 +91,9 @@ def _mats():
     M["ember"] = flat("Embers", (0.9, 0.25, 0.05), 5.0)
     M["crowd"] = toon("Crowd_Cloth", srgb("#3A3A40"), (0.015, 0.016, 0.022), rim_amt=0.15, paint=0.3)
     M["crowd2"] = toon("Crowd_Cloth2", srgb("#4A4038"), (0.02, 0.016, 0.02), rim_amt=0.15, paint=0.3)
+    M["crowd3"] = toon("Crowd_Cloth3", srgb("#3F4A55"), (0.012, 0.016, 0.024), rim_amt=0.15, paint=0.3)
+    M["crowd4"] = toon("Crowd_Cloth4", srgb("#5A5040"), (0.025, 0.02, 0.02), rim_amt=0.15, paint=0.3)
+    M["hair"] = toon("Crowd_Hair", srgb("#2A221E"), (0.01, 0.008, 0.01), paint=0.2)
     M["skin"] = toon("Crowd_Skin", PAL["skin"], (0.08, 0.05, 0.05), paint=0.2)
     M["guard_cloak"] = toon("Guard_Cloak", srgb("#4D2830"), (0.03, 0.012, 0.02), paint=0.25)
     return M
@@ -203,15 +206,15 @@ def build_walls(C, M):
     for dx in (-10.5, -6.8, 6.8, 10.5):
         et.add_arch(trim, dark, (AISLE_X + dx, Y_N, 7.4), 1.1, 1.6, axis="y", facing=-1, depth=0.4, vous=0.3, n_vous=7, jamb=0.3)
     # big NW tower (with belfry + bell), lower NE tower
-    tx, ty, tw_ = X_W + 2.0, Y_N + 1.0, 7.0
-    tower(tw, trim, dark, tx, ty, tw_, 31.0)
+    tx, ty, tw_ = AISLE_X - 10.6, Y_N + 1.0, 7.0
+    tower(tw, trim, dark, tx, ty, tw_, 38.0)
     # belfry opening facing the courtyard (south face)
-    et.add_arch(trim, dark, (tx, ty - tw_ / 2, 24.0), 2.4, 2.4, axis="y", facing=-1, depth=0.5, vous=0.45, n_vous=9)
+    et.add_arch(trim, dark, (tx, ty - tw_ / 2, 31.0), 2.4, 2.4, axis="y", facing=-1, depth=0.5, vous=0.45, n_vous=9)
     ex, ey = X_E - 1.5, Y_N + 0.5
-    tower(tw, trim, dark, ex, ey, 6.0, 20.0)
+    tower(tw, trim, dark, ex, ey, 6.0, 24.0)
     # gatehouse: two towers flanking the gate + the gate arch
     for s in (-1, 1):
-        tower(tw, trim, dark, AISLE_X + s * (GATE_W / 2 + 2.6), Y_S - 0.3, 5.2, 17.0)
+        tower(tw, trim, dark, AISLE_X + s * (GATE_W / 2 + 2.6), Y_S - 0.3, 5.2, 20.0)
     gx0, gx1 = AISLE_X - GATE_W / 2 - 0.1, AISLE_X + GATE_W / 2 + 0.1
     st.box((AISLE_X, Y_S - WALL_T / 2, GATE_SPRING + GATE_W / 2 + 0.6 + (H_SOUTH + 2 - GATE_SPRING - GATE_W / 2) / 2),
            (gx1 - gx0, WALL_T, H_SOUTH + 2 - GATE_SPRING - GATE_W / 2 + 1.2))
@@ -235,7 +238,7 @@ def build_walls(C, M):
 
 def build_bell(C, M, tx, ty, tw_):
     b = Batch()
-    bz = 24.0 + 1.4
+    bz = 31.0 + 1.4
     by = ty - tw_ / 2 - 0.05
     b.cyl((tx, by, bz), 0.62, 1.1, r2=0.36, seg=16)
     b.cyl((tx, by, bz - 0.6), 0.7, 0.12, seg=16)
@@ -325,7 +328,7 @@ def build_balcony(C, M):
                         1.1 if dx else 1.5, 1.5 if dx else 2.1, facing="-y", sway=0.0, seed=i + 3)
     for s in (-1, 1):
         et.cloth_banner(f"Balcony_Banner_{'L' if s < 0 else 'R'}", C, M["banner"],
-                        (cx + s * (W / 2 + 1.4), y0 - 0.25, H_NORTH - 0.4), 1.9, 8.5, facing="-y", sway=0.08, seed=s + 10)
+                        (cx + s * (W / 2 + 1.05), y0 - 0.25, H_NORTH - 0.4), 1.55, 11.5, facing="-y", sway=0.08, seed=s + 10)
     et.cloth_banner("Balcony_Valance", C, M["drape"], (cx, y0 - 2.0, BALCONY_Z + 4.8), W + 0.4, 0.8,
                     facing="-y", sway=0.0, seed=1, subdiv=(30, 3))
     return king
@@ -337,10 +340,10 @@ def build_wall_banners(C, M):
     ys = (-22.0, -4.0)
     for side, x in (("W", X_W + 0.08), ("E", X_E - 0.08)):
         for i, y in enumerate(ys):
-            out.append(et.cloth_banner(f"Banner_{side}{i}", C, M["banner"], (x, y, H_SIDE - 0.2), 1.6, 6.2,
+            out.append(et.cloth_banner(f"Banner_{side}{i}", C, M["banner"], (x, y, H_SIDE - 0.2), 1.7, 8.6,
                                        facing="x" if side == "W" else "-x", seed=i * 3 + (side == "E")))
     # on the big tower and the gatehouse inner faces
-    out.append(et.cloth_banner("Banner_Tower", C, M["banner"], (X_W + 2.0, Y_N + 1.0 - 3.55, 21.0), 2.0, 9.0, seed=21))
+    out.append(et.cloth_banner("Banner_Tower", C, M["banner"], (AISLE_X - 10.6, Y_N + 1.0 - 3.55, 22.0), 2.0, 12.0, seed=21))
     out.append(et.cloth_banner("Banner_Gate", C, M["banner"], (AISLE_X, Y_S + 0.1, H_SOUTH + 1.2), 2.2, 3.2, facing="y", seed=5))
     return out
 
@@ -562,29 +565,46 @@ def build_background(C, Ca, M):
 
 
 def build_proxies(Cp, M):
-    """Scale stand-ins: crowd behind the barriers, guards along the aisle and under the balcony."""
+    """Scale stand-ins: crowd behind the barriers (varied hooded / bare-headed figures facing the
+    stations), guards along the aisle and under the balcony. Replace with real extras later."""
     rnd = random.Random(5)
-    bodies = [Batch(), Batch()]
-    heads = Batch()
+    bodies = [Batch() for _ in range(4)]
+    heads, hair = Batch(), Batch()
     guards, gmetal = Batch(), Batch()
 
-    def person(b, x, y, h):
-        # hooded / cloaked stand-in: tapered cloak, shoulder mass, hood; small face patch
-        b.cyl((x, y, h * 0.4), 0.3, h * 0.8, r2=0.2, seg=8)
-        b.sphere((x, y, h * 0.8), 0.25, scale=(1.0, 0.75, 0.55), seg=8, rings=5)
-        b.sphere((x, y, h * 0.92), 0.13, scale=(1.0, 1.05, 1.25), seg=8, rings=5)
-        if rnd.random() < 0.5:
-            heads.sphere((x, y - 0.06, h * 0.91), 0.085, scale=(0.9, 0.7, 1.1), seg=6, rings=4)
+    def person(x, y, h):
+        b = bodies[rnd.randrange(4)]
+        sw = rnd.uniform(0.85, 1.2)                      # build
+        yaw = rnd.uniform(-25, 25)
+        lean = (rnd.uniform(-4, 4), rnd.uniform(-4, 4), 0)
+        fy = math.cos(math.radians(yaw)) * 0.1           # faces north (towards the stations)
+        fx = -math.sin(math.radians(yaw)) * 0.1
+        # legs / skirt of the coat, torso, shoulders, neck
+        b.cyl((x, y, h * 0.25), 0.25 * sw, h * 0.5, r2=0.21 * sw, seg=8, rot=lean)
+        b.cyl((x, y, h * 0.6), 0.21 * sw, h * 0.32, r2=0.23 * sw, seg=8, rot=lean)
+        b.sphere((x, y, h * 0.79), 0.2, scale=(1.25 * sw, 0.75 * sw, 0.45), seg=10, rings=5)
+        kind = rnd.random()
+        hz = h * 0.9
+        if kind < 0.45:                                   # hood up
+            b.sphere((x, y - fy * 0.1, hz + 0.01), 0.14, scale=(1.0, 1.1, 1.2), seg=8, rings=5)
+            b.cyl((x - fx * 0.2, y - fy * 0.4, h * 0.72), 0.05, 0.3, r2=0.12, seg=6)   # hood drape down the back
+            heads.sphere((x + fx * 0.5, y + fy * 0.5, hz - 0.01), 0.075, scale=(0.9, 0.8, 1.1), seg=6, rings=4)
+        else:                                             # bare head with hair, some with caps
+            heads.sphere((x, y, hz), 0.105, scale=(0.9, 0.95, 1.15), seg=8, rings=5)
+            hair.sphere((x - fx * 0.15, y - fy * 0.15, hz + 0.035), 0.108, scale=(0.95, 1.0, 0.9), seg=8, rings=5)
+            if kind > 0.85:
+                b.cyl((x, y, hz + 0.1), 0.13, 0.08, seg=8)
+        if rnd.random() < 0.3:                            # a shawl / cape layer
+            b.cyl((x, y, h * 0.66), 0.27 * sw, h * 0.22, r2=0.2 * sw, seg=8, rot=lean)
 
     for s in (-1, 1):
-        x0 = AISLE_X + s * (BARRIER_HALF + 0.6)
+        x0 = AISLE_X + s * (BARRIER_HALF + 0.55)
         x1 = X_W + 1.6 if s < 0 else X_E - 1.6
-        for i in range(70):
-            x = rnd.uniform(min(x0, x1), max(x0, x1))
-            # denser near the aisle
-            x = x0 + (x - x0) * rnd.random() ** 0.6
+        for i in range(80):
+            x = x0 + (x1 - x0) * rnd.random() ** 1.4     # denser near the aisle
             y = rnd.uniform(-29.5, -4.3)
-            person(bodies[i % 2], x, y, rnd.uniform(1.6, 1.82))
+            h = rnd.uniform(1.25, 1.45) if rnd.random() < 0.12 else rnd.uniform(1.58, 1.86)
+            person(x, y, h)
     # guards: along the aisle, at the stations, under the balcony
     spots = [(AISLE_X + s * (BARRIER_HALF - 0.4), y + (s > 0) * 4.5) for s in (-1, 1) for y in (-10, -19, -28)]
     spots += [(AISLE_X + s * 5.5, Y_N - 4.6) for s in (-1, 1)] + [(AISLE_X + s * 2.0, Y_N - 0.9) for s in (-1, 1)]
@@ -596,9 +616,10 @@ def build_proxies(Cp, M):
         gmetal.cyl((x + 0.3, y, 1.3), 0.02, 2.6, seg=5)
         gmetal.cyl((x + 0.3, y, 2.7), 0.05, 0.3, r2=0.0, seg=5)
         gmetal.box((x, y - 0.02, 1.35), (0.5, 0.42, 0.5), bevel=0.05)
-    bodies[0].finish("Proxy_Crowd_A", M["crowd"], Cp)
-    bodies[1].finish("Proxy_Crowd_B", M["crowd2"], Cp)
+    for i, k in enumerate(("crowd", "crowd2", "crowd3", "crowd4")):
+        bodies[i].finish(f"Proxy_Crowd_{'ABCD'[i]}", M[k], Cp)
     heads.finish("Proxy_Heads", M["skin"], Cp, smooth=True)
+    hair.finish("Proxy_Hair", M["hair"], Cp, smooth=True)
     guards.finish("Proxy_Guards", M["guard_cloak"], Cp)
     gmetal.finish("Proxy_Guard_Steel", M["iron"], Cp)
 
@@ -610,7 +631,7 @@ def build_atmosphere(Ca, M):
     cards = [  # (y, z_bottom, width, height, alpha)
         (11.5, -0.2, 60, 5.0, 0.18), (5.0, -0.2, 60, 3.0, 0.10), (-6.0, -0.2, 60, 4.0, 0.12),
         (-14.0, -0.2, 60, 5.0, 0.22), (-22.0, -0.2, 60, 6.0, 0.25), (-30.0, -0.2, 60, 7.0, 0.30),
-        (Y_N + 6.0, -1.0, 90, 30.0, 0.42), (Y_N + 20.0, -1.0, 120, 50.0, 0.55),
+        (Y_N + 7.0, -1.0, 90, 46.0, 0.40), (Y_N + 20.0, -1.0, 120, 50.0, 0.55),
         (Y_S - 3.0, -0.5, 30, 20.0, 0.85),
     ]
     for i, (y, z0, w, h, a) in enumerate(cards):
@@ -635,12 +656,17 @@ def build_atmosphere(Ca, M):
 
     for _ in range(1400):
         streak(rnd.uniform(X_W, X_E), rnd.uniform(Y_S, Y_N), rnd.uniform(0.3, 14), rnd.uniform(0.4, 0.8), w=0.01)
-    for (cx, cy, cz, yd) in ((AISLE_X, -30.0, 4.0, +1), (0.0, 1.0, 2.2, -1), (AISLE_X + 2.5, 4.0, 1.0, +1)):
-        for _ in range(260):
+    from mathutils import Vector
+    for lens, loc, look in CAM_SPECS.values():
+        fwd = (Vector(look) - Vector(loc)).normalized()
+        side = fwd.cross(Vector((0, 0, 1))).normalized()
+        up = side.cross(fwd)
+        half = 18.0 / lens                                # tan(half vertical fov), portrait
+        for _ in range(220):
             d = rnd.uniform(3.0, 16)
-            streak(cx + rnd.uniform(-0.55, 0.55) * d, cy + yd * d, cz + rnd.uniform(-1.5, 4.0) + (d * 0.4 if yd > 0 and cz < 2 else 0),
-                   rnd.uniform(0.15, 0.35) * (0.6 + d / 14), w=0.0035 + d * 0.0005)
-    rain = b.finish("Rain_Streaks", et.alpha_flat("Rain", (0.70, 0.76, 0.84), 0.13, strength=1.0), Ca)
+            p = Vector(loc) + fwd * d + side * rnd.uniform(-0.6, 0.6) * half * d + up * rnd.uniform(-1, 1) * half * d
+            streak(p.x, p.y, max(0.2, p.z), rnd.uniform(0.15, 0.35) * (0.6 + d / 14), w=0.0035 + d * 0.0005)
+    rain = b.finish("Rain_Streaks", et.alpha_flat("Rain", (0.66, 0.72, 0.80), 0.08, strength=1.0), Ca)
     me = rain.data
     uv = me.uv_layers.new()
     for p in me.polygons:
@@ -740,15 +766,19 @@ def build_key(Cl):
     return k, f
 
 
+# Test cameras for the 9:16 reel (1080x1920). Sensor fit AUTO -> the 36 mm sensor spans the frame height.
+CAM_SPECS = {
+    # behind the crowd near the gates, looking north: crowd at the bottom, balcony mid, tower + sky on top
+    "CAM_Establish_24": (24, (AISLE_X - 1.0, Y_S + 5.0, 3.6), (AISLE_X - 2.6, Y_N, 11.5)),
+    # behind the hero block at a standing eye line, looking south: deck + block low, aisle, gatehouse above
+    "CAM_Hero_50": (50, (STATIONS_X[2] + 0.6, 6.0, 2.3), (AISLE_X - 0.6, Y_S, 4.2)),
+    # low in the aisle, looking up at the balcony with the great tower climbing out of frame top
+    "CAM_LowBalcony_35": (35, (AISLE_X - 1.2, -8.0, 0.4), (AISLE_X - 4.2, Y_N, 16.0)),
+}
+
+
 def build_cameras(Cc):
-    cams = {}
-    cams["CAM_Establish_24"] = et.camera("CAM_Establish_24", Cc, 24, (AISLE_X - 1.2, Y_S + 5.5, 4.4),
-                                         (AISLE_X, Y_N, 7.2))
-    cams["CAM_Hero_50"] = et.camera("CAM_Hero_50", Cc, 50, (STATIONS_X[2] + 0.5, 3.6, 2.15),
-                                    (AISLE_X - 1.0, Y_S, -4.1))
-    cams["CAM_LowBalcony_35"] = et.camera("CAM_LowBalcony_35", Cc, 35, (AISLE_X, -2.7, 0.5),
-                                          (AISLE_X - 0.6, Y_N - 1.5, 9.2))
-    return cams
+    return {n: et.camera(n, Cc, lens, loc, look) for n, (lens, loc, look) in CAM_SPECS.items()}
 
 
 def setup_eevee(sc):
