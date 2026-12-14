@@ -509,13 +509,13 @@ def run_hands_pass():
 # ================================================================== B9-B12 dog keys
 # B9: trotting at the runner's heel, half a body behind on his left; at the end he stands beside the kneeling man
 KL_ = -KR_
-DOG_G = K + KL_ * 1.15 + KF_ * 0.05                         # beside him on his left, facing him (no contact)
+DOG_G = K + KL_ * 1.60 + KF_ * 0.05                         # v003: 1.6 m (was 1.15): his head never reads at the man's knees
 H_GUARD = head_to(DOG_G, K)
 HEEL_LAG = 30
 def heel_pos(f):
     p_ = walk_path(f - HEEL_LAG); d_ = walk_path(f - HEEL_LAG + 4) - walk_path(f - HEEL_LAG - 4); d_.z = 0
     l_ = V((-d_.y, d_.x, 0)).normalized() if d_.length > 1e-4 else V((0, 0, 0))
-    return p_ + l_ * 0.85
+    return p_ + l_ * 1.10
 ph_ = 0.0; STRIDE_TROT = 0.95
 def heel_dog(f):
     u_in = ss((f - 1112) / 24.0); u_out = ss((f - 1222) / 30.0)
@@ -928,8 +928,8 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (1152, "W", W_(nest(-0.60, -11.8, 3.50)), "DR", (0.0, 0.0, 0.0), 24),
     (1206, "W", W_(nest(-0.50, -9.9, 3.20)), "DR", (0.0, 0.0, 0.0), 24),
     (1240, "W", W_(nest(-0.90, -9.8, 3.00)), "DR", (0.0, 0.0, 0.0), 26),
-    (1256, "W", W_(nest(-2.90, -8.2, 2.60)), "DOG", (0.0, 0.0, 0.40), 26),   # v003: round his west side (never over him)
-    (1266, "W", W_(nest(-2.60, -5.6, 1.70)), "DOG", (0.0, 0.0, 0.45), 26),
+    (1253, "W", W_(nest(-2.45, -7.2, 3.30)), "DOG", (0.0, 0.0, 0.40), 26),   # v003: round his west side, high (never over him,
+    (1265, "W", W_(nest(-2.00, -5.6, 2.50)), "DOG", (0.0, 0.0, 0.45), 26),   # never his head at the man's knees); down only in the NW
     (1276, "DOGL", (1.85, 0.75, 0.60), "W", W_(K + KL_ * 0.55 + UP * 0.70), 26),   # B10: the graze, the prisoner beside him
     (1306, "DOGL", (1.75, 0.95, 0.70), "W", W_(K + KL_ * 0.45 + UP * 0.80), 24),
     (1336, "W", W_(K + KF_ * 3.20 + KL_ * 0.50 + UP * 1.15), "MIDK", (0.0, 0.0, -0.20), 26),   # B11: steady push, both faces
