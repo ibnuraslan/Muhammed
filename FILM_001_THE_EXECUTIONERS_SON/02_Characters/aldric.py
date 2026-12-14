@@ -169,6 +169,31 @@ def arm_t(L, p, side):
 
 
 # ------------------------------------------------------------------ head: hair, beard, brows, scar, paint
+def beard_block(name, L, mats):
+    """Squared hanging beard under the chin: a tapered rounded block with combed grooves."""
+    import bmesh
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2.0)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
+    z0, z1 = L.chin.z + 0.022, L.chin.z - 0.058          # top hidden in the chin beard, squared bottom
+    yb = L.chin_front.y
+    for v in bm.verts:
+        x, y, z = v.co
+        t = (1 - z) / 2                                   # 0 top .. 1 bottom
+        hw = 0.064 - 0.02 * t
+        zz = z0 + (z1 - z0) * t
+        yf = yb - 0.018 - 0.012 * t                       # front juts forward toward the bottom
+        yy = yf + (y + 1) / 2 * (0.05 - 0.02 * t)
+        groove = 0.0025 * abs(math.sin(x * 9)) if y < 0 else 0
+        v.co = Vector((x * hw, yy + groove, zz + 0.006 * (1 - abs(x)) * t))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    return C.finish(o, mats, 0, 2)
+
+
 def build_head(body, rig, S, L, M, skin_mat, parts):
     objs = []
     hc = L.hc
@@ -291,15 +316,16 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
         if (p - Vector((0, L.hc.y, p.z))).dot(S.n[i]) < 0:     # mouth interior faces inward
             return False
         if hd < 0.5:   # neck: front half, just under the jaw
-            return p.y < L.neck.y - 0.01 and p.z > L.chin.z - 0.05 and abs(p.x) < 0.075
+            return p.y < L.neck.y - 0.02 and p.z > L.chin.z - 0.03 and abs(p.x) < 0.06
         if abs(p.x) < L.corner_x - 0.002 and p.z > L.lips_lo.z - 0.003:
             return False
         return p.z < beard_line(p)
 
     def beard_off(i):
         p = S.co[i]
-        t = smoothstep(L.mouth_z, L.chin.z - 0.01, p.z)
-        return 0.006 + 0.016 * t
+        t = smoothstep(L.mouth_z + 0.01, L.chin.z - 0.005, p.z)
+        side = smoothstep(0.03, 0.08, abs(p.x))
+        return 0.003 + 0.013 * t * (1 - 0.4 * side)
 
     def beard_def(co, n, i):
         # square it off: gather toward a flat bottom and a flat front
@@ -354,9 +380,9 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     objs.append(beard)
     # hanging squared beard mass under the chin
     bm_c = Vector((0, L.chin_front.y + 0.04, L.chin.z - 0.02))
-    mass = blob("Aldric_beardmass", bm_c, (0.058, 0.036, 0.04), [M["hair"]], bump=0.1, bump_scale=6,
-                grooves=0, flat_bottom=-0.55, seed=5.0)
-    set_attr(mass, lambda c: 0.85 * smoothstep(-0.15, 0.4, noise.noise(Vector((c.x * 110, c.y * 40, c.z * 8)))))
+    mass = beard_block("Aldric_beardmass", L, [M["hair"]])
+    set_attr(mass, lambda c: 0.45 + 0.45 * smoothstep(-0.2, 0.4, noise.noise(Vector((c.x * 120, c.y * 40, c.z * 6)))))
+    bind_bone(mass, rig, "jaw")
     objs.append(mass)
     # moustache: two heavy drooping locks joining the beard
     nose_base_z = L.nose_tip.z - 0.016
@@ -676,6 +702,8 @@ def build():
     for o in head_objs:
         if not o.modifiers.get("Armature"):
             bind_bone(o, rig, "head")
+        if o.name.startswith(("Aldric_strand", "Aldric_tuft", "Aldric_brow", "Aldric_moustache", "Aldric_scar")):
+            o.visible_shadow = False          # no painted-shadow streaks on the face
     costume = build_costume(body, rig, S, L, M)
     if os.environ.get("ALDRIC_PROBE"):
         bpy.context.view_layer.update()

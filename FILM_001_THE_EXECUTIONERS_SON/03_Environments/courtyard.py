@@ -769,11 +769,11 @@ def build_key(Cl):
 # Test cameras for the 9:16 reel (1080x1920). Sensor fit AUTO -> the 36 mm sensor spans the frame height.
 CAM_SPECS = {
     # behind the crowd near the gates, looking north: crowd at the bottom, balcony mid, tower + sky on top
-    "CAM_Establish_24": (24, (AISLE_X - 1.0, Y_S + 5.0, 3.6), (AISLE_X - 2.6, Y_N, 11.5)),
+    "CAM_Establish_24": (24, (AISLE_X - 3.6, Y_S + 5.4, 2.7), (AISLE_X - 2.4, Y_N, 12.5)),
     # behind the hero block at a standing eye line, looking south: deck + block low, aisle, gatehouse above
     "CAM_Hero_50": (50, (STATIONS_X[2] + 0.6, 6.0, 2.3), (AISLE_X - 0.6, Y_S, 4.2)),
     # low in the aisle, looking up at the balcony with the great tower climbing out of frame top
-    "CAM_LowBalcony_35": (35, (AISLE_X - 1.2, -8.0, 0.4), (AISLE_X - 4.2, Y_N, 16.0)),
+    "CAM_LowBalcony_35": (35, (AISLE_X + 2.2, -9.0, 0.4), (AISLE_X - 2.2, Y_N, 18.5)),
 }
 
 

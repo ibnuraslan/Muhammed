@@ -659,4 +659,29 @@ def ink_exclude_setup(sc, exclude_coll):
     ls.select_by_collection = True
     ls.collection = exclude_coll
     ls.collection_negation = "EXCLUSIVE"
+    if ls.linestyle is None:
+        ls.linestyle = bpy.data.linestyles.new("InkStyle")
+    st = ls.linestyle
+    # depth-aware ink: setup_look() only sets the base colour, these modifiers override it by distance:
+    # warm studio ink up close (characters), cool blue-black on mid-ground stone, fading into the fog far away.
+    if not any(m.name == "EnvInkDepth" for m in st.color_modifiers):
+        cm = st.color_modifiers.new("EnvInkDepth", "DISTANCE_FROM_CAMERA")
+        cm.blend = "MIX"
+        cm.influence = 1.0
+        cm.range_min, cm.range_max = 0.0, 70.0
+        cr = cm.color_ramp
+        cr.elements[0].position = 0.0
+        cr.elements[0].color = (0.10, 0.04, 0.03, 1)
+        cr.elements[1].position = 1.0
+        cr.elements[1].color = (0.30, 0.34, 0.40, 1)
+        e = cr.elements.new(0.08)
+        e.color = (0.05, 0.055, 0.075, 1)
+        e = cr.elements.new(0.35)
+        e.color = (0.10, 0.12, 0.16, 1)
+    if not any(m.name == "EnvInkThin" for m in st.thickness_modifiers):
+        tm = st.thickness_modifiers.new("EnvInkThin", "DISTANCE_FROM_CAMERA")
+        tm.blend = "MULTIPLY"
+        tm.range_min, tm.range_max = 5.0, 60.0
+        tm.value_min, tm.value_max = 1.0, 0.45
+        tm.mapping = "LINEAR"
     return ls
