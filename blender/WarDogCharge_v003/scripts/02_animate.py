@@ -897,9 +897,9 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (251,  "DOGL", (0.85, 2.1, 0.45), "DOGL", (0.0, 0.0, 0.55), 26),
     # v003 B2-B4: no slot push (plank/sandbag lens blockers, empty whip). A slow orbit round the running dog from his
     # front-left to behind him, the firing nest ahead over his shoulder, then ahead of him on the east side for the leap.
-    (290,  "DOGL", (1.80, 0.00, 1.10), "DOGL", (0.0, 1.5, 0.45), 28),
-    (326,  "DOGL", (1.10, -2.50, 1.60), "DOGL", (0.0, 5.0, 0.20), 36),    # B3: behind him, the nest firing ahead (aim stays on him)
-    (350,  "DOGL", (1.00, -2.60, 1.55), "DOGL", (0.0, 5.0, 0.20), 38),
+    (290,  "DOGL", (1.70, -0.40, 1.10), "DOGL", (0.0, 0.40, 0.45), 28),
+    (326,  "DOGL", (0.90, -2.80, 1.60), "DOGL", (0.0, 2.50, 0.25), 32),    # B3: behind him, the nest firing ahead (aim stays on him)
+    (350,  "DOGL", (0.90, -2.80, 1.55), "DOGL", (0.0, 3.20, 0.25), 34),
     (372,  "DOGL", (2.20, -0.60, 1.60), "DOG", (0.0, 0.0, 0.5), 32),       # round his left (east) side
     (396,  "W", (3.60, -56.30, 1.70), "DOG", (0.0, 0.0, 0.5), 30),         # ahead of him, outside the east wall
     (418,  "W", (3.30, -61.4, 1.95), "DOG", (0.0, 0.0, 0.5), 40),         # out over the east wall for the leap profile
