@@ -654,7 +654,8 @@ def build_costume(body, rig, S, L, M):
         return 0.06 * notches[k] ** 3 + 0.015 * math.sin(s * 37)
 
     def folds(a, z, t):
-        return 0.02 * t ** 0.8 * math.sin(a * 6 + 0.7) + 0.008 * t * math.sin(a * 13)
+        shoulder = 0.035 * smoothstep(z_arm - 0.12, z_arm + 0.02, z) * abs(math.sin(a))   # room for the deltoids when the arms move
+        return shoulder + 0.02 * t ** 0.8 * math.sin(a * 6 + 0.7) + 0.008 * t * math.sin(a * 13)
 
     def cloak_mat(c, f):
         return 0
