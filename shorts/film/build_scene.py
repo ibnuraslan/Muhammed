@@ -54,64 +54,138 @@ def reset():
 
 
 def toon(name, base, shadow, hi=None, rim=(1.0, 0.62, 0.35), rim_amt=0.35, paint=0.08, emit=0.0):
-    """Painterly cel material: 3 hard light bands + warm rim + paint noise."""
+    """Painted-look material.
+
+    Light amount (from real scene lights) is turned into a soft 2-tone painted
+    ramp whose shadow edge is broken up by brush-like noise; colours are tinted
+    by the light colour (warm key / cool fill), crevices darkened by AO, and a
+    warm rim is added where the key light grazes the form.
+    """
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     n, l = nt.nodes, nt.links
     n.clear()
     out = n.new("ShaderNodeOutputMaterial")
+    hi = hi or tuple(min(1, c * 1.22 + 0.04) for c in base)
+
     diff = n.new("ShaderNodeBsdfDiffuse")
     s2r = n.new("ShaderNodeShaderToRGB")
-    ramp = n.new("ShaderNodeValToRGB")
-    hi = hi or tuple(min(1, c * 1.25 + 0.05) for c in base)
-    cr = ramp.color_ramp
-    cr.interpolation = "CONSTANT"
-    cr.elements[0].position = 0.0
-    cr.elements[0].color = (*shadow, 1)
-    cr.elements[1].position = 0.38
-    cr.elements[1].color = (*base, 1)
-    e = cr.elements.new(0.78)
-    e.color = (*hi, 1)
     l.new(diff.outputs[0], s2r.inputs[0])
-    l.new(s2r.outputs["Color"], ramp.inputs[0])
-    # painterly breakup
+    lum = n.new("ShaderNodeRGBToBW")
+    l.new(s2r.outputs["Color"], lum.inputs[0])
+
+    # brush breakup of the terminator
+    tc = n.new("ShaderNodeTexCoord")
     noise = n.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 14.0
-    noise.inputs["Detail"].default_value = 6.0
+    noise.inputs["Scale"].default_value = 38.0
+    noise.inputs["Detail"].default_value = 3.0
+    noise.inputs["Distortion"].default_value = 2.5
+    l.new(tc.outputs["Object"], noise.inputs["Vector"])
+    brush = n.new("ShaderNodeMath")
+    brush.operation = "MULTIPLY_ADD"
+    brush.inputs[1].default_value = 0.18 + paint * 0.6
+    l.new(noise.outputs["Fac"], brush.inputs[0])
+    l.new(lum.outputs[0], brush.inputs[2])
+    shift = n.new("ShaderNodeMath")
+    shift.operation = "SUBTRACT"
+    shift.inputs[1].default_value = 0.09 + paint * 0.3
+    l.new(brush.outputs[0], shift.inputs[0])
+
+    ramp = n.new("ShaderNodeValToRGB")
+    cr = ramp.color_ramp
+    cr.interpolation = "EASE"
+    cr.elements[0].position = 0.10
+    cr.elements[0].color = (*shadow, 1)
+    cr.elements[1].position = 0.26
+    cr.elements[1].color = (*base, 1)
+    e = cr.elements.new(0.75)
+    e.color = (*base, 1)
+    e2 = cr.elements.new(0.95)
+    e2.color = (*hi, 1)
+    l.new(shift.outputs[0], ramp.inputs[0])
+
+    # tint by the colour of the light that hits it (normalised)
+    norm = n.new("ShaderNodeMix")
+    norm.data_type = "RGBA"
+    norm.blend_type = "DIVIDE"
+    norm.inputs["Factor"].default_value = 1.0
+    l.new(s2r.outputs["Color"], norm.inputs["A"])
+    mx = n.new("ShaderNodeMath")
+    mx.operation = "MAXIMUM"
+    mx.inputs[1].default_value = 0.05
+    l.new(lum.outputs[0], mx.inputs[0])
+    l.new(mx.outputs[0], norm.inputs["B"])
+    clampc = n.new("ShaderNodeMix")
+    clampc.data_type = "RGBA"
+    clampc.blend_type = "MIX"
+    clampc.clamp_result = True
+    clampc.inputs["Factor"].default_value = 0.0
+    l.new(norm.outputs["Result"], clampc.inputs["A"])
+    tint = n.new("ShaderNodeMix")
+    tint.data_type = "RGBA"
+    tint.blend_type = "MULTIPLY"
+    tint.inputs["Factor"].default_value = 0.45
+    l.new(ramp.outputs["Color"], tint.inputs["A"])
+    l.new(clampc.outputs["Result"], tint.inputs["B"])
+
+    # ambient occlusion in creases
+    ao = n.new("ShaderNodeAmbientOcclusion")
+    ao.inputs["Distance"].default_value = 0.25
+    aom = n.new("ShaderNodeMix")
+    aom.data_type = "RGBA"
+    aom.blend_type = "MULTIPLY"
+    l.new(ao.outputs["AO"], aom.inputs["Factor"])
+    aom.inputs["Factor"].default_value = 1.0
+    inv = n.new("ShaderNodeMath")
+    inv.operation = "SUBTRACT"
+    inv.inputs[0].default_value = 1.0
+    l.new(ao.outputs["AO"], inv.inputs[1])
+    aof = n.new("ShaderNodeMath")
+    aof.operation = "MULTIPLY"
+    aof.inputs[1].default_value = 0.6
+    l.new(inv.outputs[0], aof.inputs[0])
+    l.new(aof.outputs[0], aom.inputs["Factor"])
+    l.new(tint.outputs["Result"], aom.inputs["A"])
+    aom.inputs["B"].default_value = (*shadow, 1)
+
+    # paint texture over the surface (low-frequency colour variation)
+    pn = n.new("ShaderNodeTexNoise")
+    pn.inputs["Scale"].default_value = 6.0
+    pn.inputs["Detail"].default_value = 8.0
+    l.new(tc.outputs["Object"], pn.inputs["Vector"])
     mixp = n.new("ShaderNodeMix")
     mixp.data_type = "RGBA"
-    mixp.blend_type = "OVERLAY"
-    mixp.inputs["Factor"].default_value = paint
-    l.new(ramp.outputs["Color"], mixp.inputs["A"])
-    l.new(noise.outputs["Color"], mixp.inputs["B"])
-    # rim light
+    mixp.blend_type = "SOFT_LIGHT"
+    mixp.inputs["Factor"].default_value = paint * 1.6
+    l.new(aom.outputs["Result"], mixp.inputs["A"])
+    l.new(pn.outputs["Color"], mixp.inputs["B"])
+
+    # rim where lit and grazing
     lw = n.new("ShaderNodeLayerWeight")
-    lw.inputs["Blend"].default_value = 0.25
-    rr = n.new("ShaderNodeValToRGB")
-    rr.color_ramp.interpolation = "CONSTANT"
-    rr.color_ramp.elements[0].color = (0, 0, 0, 1)
-    rr.color_ramp.elements[1].position = 0.72
-    rr.color_ramp.elements[1].color = (*rim, 1)
-    l.new(lw.outputs["Facing"], rr.inputs[0])
-    # rim only where lit
-    mul = n.new("ShaderNodeMix")
-    mul.data_type = "RGBA"
-    mul.blend_type = "MULTIPLY"
-    mul.inputs["Factor"].default_value = 1.0
-    l.new(rr.outputs["Color"], mul.inputs["A"])
-    l.new(s2r.outputs["Color"], mul.inputs["B"])
-    add = n.new("ShaderNodeMix")
-    add.data_type = "RGBA"
-    add.blend_type = "ADD"
-    add.inputs["Factor"].default_value = rim_amt
-    l.new(mixp.outputs["Result"], add.inputs["A"])
-    l.new(mul.outputs["Result"], add.inputs["B"])
+    lw.inputs["Blend"].default_value = 0.3
+    rr = n.new("ShaderNodeMapRange")
+    rr.inputs["From Min"].default_value = 0.55
+    rr.inputs["From Max"].default_value = 0.75
+    l.new(lw.outputs["Facing"], rr.inputs["Value"])
+    rl = n.new("ShaderNodeMath")
+    rl.operation = "MULTIPLY"
+    l.new(rr.outputs["Result"], rl.inputs[0])
+    l.new(lum.outputs[0], rl.inputs[1])
+    rim_mix = n.new("ShaderNodeMix")
+    rim_mix.data_type = "RGBA"
+    rim_mix.blend_type = "SCREEN"
+    rim_amt_node = n.new("ShaderNodeMath")
+    rim_amt_node.operation = "MULTIPLY"
+    rim_amt_node.inputs[1].default_value = rim_amt * 1.6
+    l.new(rl.outputs[0], rim_amt_node.inputs[0])
+    l.new(rim_amt_node.outputs[0], rim_mix.inputs["Factor"])
+    l.new(mixp.outputs["Result"], rim_mix.inputs["A"])
+    rim_mix.inputs["B"].default_value = (*rim, 1)
+
     em = n.new("ShaderNodeEmission")
-    em.inputs["Strength"].default_value = 1.0
-    l.new(add.outputs["Result"], em.inputs["Color"])
-    if emit:
-        em.inputs["Strength"].default_value = emit
+    em.inputs["Strength"].default_value = emit or 1.0
+    l.new(rim_mix.outputs["Result"], em.inputs["Color"])
     l.new(em.outputs[0], out.inputs[0])
     return m
 
@@ -241,9 +315,9 @@ def build_world():
     cr.elements[0].position = 0.0
     cr.elements[0].color = (0.95, 0.38, 0.12, 1)    # horizon glow
     cr.elements[1].position = 0.35
-    cr.elements[1].color = (0.05, 0.13, 0.17, 1)   # teal dusk
+    cr.elements[1].color = (0.015, 0.045, 0.065, 1)   # deep teal dusk
     e = cr.elements.new(0.12)
-    e.color = (0.55, 0.22, 0.16, 1)
+    e.color = (0.40, 0.14, 0.10, 1)
     nt.links.new(tc.outputs["Generated"], sep.inputs[0])
     mp = nt.nodes.new("ShaderNodeMapRange")
     mp.inputs["From Min"].default_value = 0.0
@@ -256,7 +330,7 @@ def build_world():
 
 
 def build_environment():
-    water = toon("Water", (0.06, 0.20, 0.22), (0.02, 0.06, 0.08), hi=(0.85, 0.45, 0.22), rim=(1, 0.5, 0.2), rim_amt=0.0, paint=0.25)
+    water = toon("Water", (0.035, 0.12, 0.14), (0.01, 0.03, 0.045), hi=(0.85, 0.45, 0.22), rim=(1, 0.5, 0.2), rim_amt=0.0, paint=0.25)
     obj_add("plane", "River", loc=(0, 30, -0.6), scale=(80, 80, 1), mat=water)
     # sun-glitter streak on the water
     glit = flat("Glitter", (1.0, 0.55, 0.22), 2.2)
@@ -302,7 +376,7 @@ def build_environment():
     bpy.ops.object.light_add(type="POINT", location=(0.9, 0.7, 1.5))
     L = bpy.context.active_object
     L.name = "LanternLight"
-    L.data.energy = 260
+    L.data.energy = 420
     L.data.color = (1.0, 0.55, 0.22)
     L.data.shadow_soft_size = 0.2
 
@@ -702,7 +776,7 @@ def setup_render(test):
         if hasattr(ee, attr):
             setattr(ee, attr, v)
     sc.view_settings.view_transform = "AgX" if "AgX" in [i.identifier for i in sc.view_settings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
-    sc.view_settings.exposure = -0.5
+    sc.view_settings.exposure = -1.15
     try:
         sc.view_settings.look = "AgX - Punchy"
     except Exception:
@@ -720,20 +794,70 @@ def setup_render(test):
     ls.select_crease = True
     if ls.linestyle is None:
         ls.linestyle = bpy.data.linestyles.new("InkStyle")
-    ls.linestyle.color = (0.06, 0.03, 0.03)
-    ls.linestyle.thickness = 1.4
+    ls.linestyle.color = (0.10, 0.04, 0.03)
+    ls.linestyle.thickness = 1.1
     ls.linestyle.alpha = 0.85
     # key sun (low, warm, from behind-right for strong rims)
     bpy.ops.object.light_add(type="SUN", rotation=(math.radians(78), 0, math.radians(160)))
     s = bpy.context.active_object
-    s.data.energy = 4.5
+    s.data.energy = 3.6
     s.data.color = (1.0, 0.70, 0.45)
     s.data.angle = math.radians(2)
     # cool fill from front
     bpy.ops.object.light_add(type="SUN", rotation=(math.radians(60), 0, math.radians(-20)))
     s2 = bpy.context.active_object
-    s2.data.energy = 0.5
+    s2.data.energy = 0.35
     s2.data.color = (0.45, 0.75, 0.85)
+
+    # ---- painterly post: Kuwahara (paint strokes) + soft bloom glow
+    try:
+        if hasattr(sc, "compositing_node_group"):
+            tree = bpy.data.node_groups.new("Comp", "CompositorNodeTree")
+            sc.compositing_node_group = tree
+            gi = tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+            out = tree.nodes.new("NodeGroupOutput")
+            out_in = out.inputs[0]
+        else:
+            sc.use_nodes = True
+            tree = sc.node_tree
+            tree.nodes.clear()
+            out = tree.nodes.new("CompositorNodeComposite")
+            out_in = out.inputs[0]
+        rl = tree.nodes.new("CompositorNodeRLayers")
+        kuw = tree.nodes.new("CompositorNodeKuwahara")
+        for nm, v in (("variation", "ANISOTROPIC"),):
+            if hasattr(kuw, nm):
+                setattr(kuw, nm, v)
+        for sock_name, v in (("Size", 4 if not test else 2), ("Uniformity", 4), ("Sharpness", 0.6), ("Eccentricity", 1.0)):
+            if sock_name in kuw.inputs:
+                kuw.inputs[sock_name].default_value = v
+        if hasattr(kuw, "size"):
+            kuw.size = 4 if not test else 2
+        glare = tree.nodes.new("CompositorNodeGlare")
+        for nm, v in (("glare_type", "BLOOM"), ("quality", "MEDIUM"), ("threshold", 0.75), ("size", 8), ("mix", -0.75)):
+            if hasattr(glare, nm):
+                try:
+                    setattr(glare, nm, v)
+                except Exception:
+                    pass
+        for sock_name, v in (("Threshold", 0.75), ("Strength", 0.35), ("Size", 0.6)):
+            if sock_name in glare.inputs:
+                try:
+                    glare.inputs[sock_name].default_value = v
+                except Exception:
+                    pass
+        if "Type" in glare.inputs:
+            try:
+                glare.inputs["Type"].default_value = "Bloom"
+            except Exception as ex2:
+                print("glare type", ex2)
+        tree.links.new(rl.outputs["Image"], kuw.inputs[0])
+        tree.links.new(kuw.outputs[0], glare.inputs[0])
+        tree.links.new(glare.outputs[0], out_in)
+        print("COMPOSITOR OK", [i.name for i in kuw.inputs], [i.name for i in glare.inputs])
+    except Exception as ex:
+        print("COMPOSITOR FAILED", ex)
+
 
 
 def main():
