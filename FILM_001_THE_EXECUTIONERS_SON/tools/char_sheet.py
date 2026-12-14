@@ -21,12 +21,9 @@ if os.environ.get("PROBE"):
     print("RIG", rig.name if rig else None, len(rig.data.bones) if rig else 0)
     print("BONES", [bn.name for bn in rig.data.bones] if rig else None)
     sys.exit(0)
-skin = toon("Skin", (0.62, 0.40, 0.30), (0.22, 0.10, 0.09), paint=0.06, brush=0.04)
-if not os.environ.get("RAWMAT"):
-    body.data.materials.clear()
-    body.data.materials.append(skin)
 sc = bpy.context.scene
-sc.render.engine = "BLENDER_EEVEE"
+from style import setup_look
+setup_look(sc, test=True)
 sc.render.resolution_x, sc.render.resolution_y = 540, 960
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 w.node_tree.nodes["Background"].inputs[0].default_value = (0.05, 0.06, 0.08, 1)
@@ -36,6 +33,15 @@ for rot, e, col in (((55, 0, 35), 3.0, (1, 0.8, 0.6)), ((60, 0, -140), 2.0, (0.5
     l.data.energy = e; l.data.color = col
 dg = bpy.context.evaluated_depsgraph_get()
 be = body.evaluated_get(dg)
+if os.environ.get("PROBE2"):
+    for o in bpy.data.objects:
+        if o.name.startswith("Aldric") and o.type == "MESH":
+            oe = o.evaluated_get(dg)
+            zs_ = [(oe.matrix_world @ v.co).z for v in oe.data.vertices]
+            print("EVAL", o.name, "parent", o.parent.name if o.parent else None, "loc", tuple(round(x, 3) for x in o.matrix_world.translation), "z", round(min(zs_), 3), round(max(zs_), 3))
+    r_ = bpy.data.objects.get("Aldric_rig")
+    print("RIG", tuple(round(x, 3) for x in r_.matrix_world.translation), tuple(round(x, 3) for x in r_.scale), r_.data.pose_position)
+    sys.exit(0)
 zs = [ (be.matrix_world @ v.co).z for v in be.data.vertices ]
 top = max(zs); print("HEIGHT_M", round(top - min(zs), 3))
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
