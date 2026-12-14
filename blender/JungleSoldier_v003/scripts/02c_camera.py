@@ -9,6 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); exec(open(HERE + "/lib_anim.p
 OUT = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene; O = bpy.data.objects
 END = sc.frame_end
+# the strand hair is render-only while keying (every frame_set would rebuild ~180k strands); restored before saving
+STRANDS = [m for o in bpy.data.objects for m in o.modifiers if o.type == 'CURVES' and m.type == 'NODES']
+for m in STRANDS: m.show_viewport = False
 def at(obj, f): sc.frame_set(f); return obj.matrix_world.translation.copy()
 def hip(rig, f): sc.frame_set(f); A = bpy.data.objects[rig]; return A.matrix_world @ A.pose.bones["upperleg01.L"].head.lerp(A.pose.bones["upperleg01.R"].head, 0.5)
 FTR, JET = O["Fighter"], O["Jet"]
@@ -142,5 +145,6 @@ for o in (CAM, CAM.data, RIM, RIM.data):
     for fc in iter_fcurves(o.animation_data.action):
         for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 sc["CAM_KEYS"] = str([(f, tuple(round(x, 2) for x in p), tuple(round(x, 2) for x in t), l) for f, p, t, l in K])
+for m in STRANDS: m.show_viewport = True
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print("CAM_OK", OUT, len(K))

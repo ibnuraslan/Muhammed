@@ -170,7 +170,18 @@ nt.links.new(mu_.outputs[0], pb_.inputs["Alpha"])
 BRD.data.materials.append(M_BEARD)
 d_ = BRD.modifiers.new("out", 'DISPLACE'); d_.strength = 0.0025; d_.mid_level = 0.0; d_.direction = 'NORMAL'
 for pp in BRD.data.polygons: pp.use_smooth = True
-print("BEARD verts", len(BRD.data.vertices))
+# v003 round 2: the noise-alpha beard shell is dropped (its object-space stubble noise swam over the moving face and
+# read as a brown blotch on the chin in the full-res final close-up); the grey hair and the old skin carry the ageing
+bpy.data.objects.remove(BRD, do_unlink=True); bpy.data.materials.remove(M_BEARD)
+# v003 round 2: real strand hair over the short01 caps (the cap alone read as a helmet / beanie in every close-up)
+exec(open(os.path.join(HERE, "lib_hair.py")).read())
+M_HS = hair_strand_material("M_HairStrands_Soldier", (0.012, 0.010, 0.009), (0.60, 0.59, 0.57))           # greys via AGE_MIX_strands
+M_HC = hair_strand_material("M_HairStrands_Commander", (0.010, 0.008, 0.007), (0.64, 0.63, 0.61), grey_factor=0.92)
+HAIR_KW = dict(count=65000, length=(0.008, 0.015), lift=0.18, bend=0.32, r_root=0.00030, r_tip=0.00009)      # 65k: f2700 stays under the 120 s budget
+for r_, m_, sd_ in ((SOL, M_HS, 18), (COM, M_HC, 7)):
+    cap_ = [c for c in r_.children if c.type == 'MESH' and "short01" in c.name.lower()][0]
+    ho_ = add_strand_hair(cap_, m_, comb_anchor(r_, r_.name + ".comb"), seed=sd_, **HAIR_KW)
+    to_col(ho_, C_CHAR); print("HAIR strands", ho_.name, "on", cap_.name)
 print("AGE mats", AGE_MATS)
 sc["AGE_MATS"] = AGE_MATS
 

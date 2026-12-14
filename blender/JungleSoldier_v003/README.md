@@ -2,13 +2,45 @@
 
 **Film:** He Kept Fighting A War That Had Ended 30 Years Earlier
 
-**Status: v003 fix round in progress (director decision 2026-12-12). Not delivered; no .blend pushed.**
+**Status: v003 fix round DONE, self-watch PASS (2026-12-14). Waiting for the director's review. The .blend is not pushed (110 MB, local package).**
 - This version is copied from `JungleSoldier_v002`, which is left untouched.
-- Fixes in this round:
-  1. **Rifle grips are recalibrated from the rendered fist.** `fist_center()` in `02_animate.py` projects the evaluated body-mesh hand vertices (fingers 2–5 and palm) across the fist axis, then puts the barrel through the most enclosed clearance. The full-res crops are the gate.
-  2. **The soldier's carry (B10) is shot from his rifle-hand (+y) side,** so the rifle and his closed fist face the lens.
-  3. **The camera stays on the hand side for the whole hand-over:** the salute is seen over the commander's shoulder, and the camera never passes behind his back.
-  4. **The final close-up is focused on the eyes at f/5.6.** The hair is MPFB `short01` (a real short crop) for both men, greyed by scaling the strand texture's brightness, so it no longer reads as a flat helmet.
+- **Package:** `JungleSoldier_v003_60fps.blend`, md5 **ecb1cce647f48616a22ac171d50bf41a**, 110 MB, frames 1–2700, 60 fps, 1080×1920, VO strip at frame 1.
+  - Rebuild: `01_build.py` → `02_animate.py` → `02c_camera.py` → `pipeline/retime_to_vo.py` (anchors) → `03_package.py`.
+- **Preview:** `review/preview.mp4` (preview.py from that exact package, every 5th frame, VO padded to 45 s). All 11 contact pages were watched.
+- **540 review render:** `render540/JungleSoldier_540x960_30fps.mp4` (from the same file; `scripts/render540.py` + `render540_mux.sh`).
+
+### Fixes in this round (director's v003 list)
+1. **Rifle grips closed on the real rifle mesh.** The v003 mesh search (`fist_center`) still put the commander's barrel 4–5 cm off, through his cuff. A cross-section plot of the rendered hand showed a solid ball of fingers with no hole. `contact_rod_rel()` in `02_animate.py` now does this:
+   - It lays the rifle section across the palm at the knuckle crease. The palm skin is measured on the evaluated mesh: 23.6 / 21.6 mm.
+   - It curls each finger from open until its phalanges touch the rifle mesh, then closes the thumb over them.
+   - It checks the closed fist on the evaluated mesh. Soldier (fore-stock): 1137 vertices round the stock, 0 more than 2 mm inside. Commander (barrel): 1320 vertices, 0 inside.
+   - The grip rotations are keyed with every rod-hand key. The hand-over gap is 0 mm.
+   - **Gate:** full-res crops from the delivered file (`review/handover_carry_fullres_f2420_f2440_f2180.jpg`). The barrel passes through both closed fists at f2420. At f2440 the commander holds it and the soldier's hand opens away.
+2. **Closed carry grip, f2036–2286, rifle visible** (same contact grip, camera on his rifle-hand side). The walk-carry used to slide to the side-carry in a straight line, which swept the rifle through his hip at f2032–2041 (body_prop_cross). The rifle now swings out to his side first.
+3. **The camera stays on the hand side for the whole hand-over** (f2296–2450). The salute is seen over the commander's shoulder, and the camera never goes behind his back.
+4. **Sharp final close-up, real hair.**
+   - The close-up is focused on the eyes at f/5.6.
+   - **Real strand hair** (`scripts/lib_hair.py`): a Geometry Nodes hair-curves object per man grows 65k short strands from the deformed `short01` cap.
+     - The roots are fixed on the rest shape, so there is no flicker, and they ride the head.
+     - The hair is combed back from an anchor on the head bone.
+     - The soldier's dark strands grey with his ageing (`AGE_MIX_strands`). The shader is a matte Principled BSDF on the dark hair, blended into the Principled Hair BSDF for grey.
+     - The cap alone had read as a helmet or beanie in every close-up.
+   - **The beard shell is removed.** Its object-space stubble noise swam over the moving face and read as a brown blotch on the chin in the full-res close-up (the "blotchy" close-up).
+
+### Checks on the delivered package (ecb1cce6)
+- **Render check** (factory-startup, 4-core CPU): libraries 0, unpacked images none, VO packed at frame 1, one camera, 1080×1920 60 fps 1–2700.
+  - Times: f1 = 91 s, f1350 = 121 s, f2700 = 125 s. A previous run on the near-identical file measured 78 / 115 / 120 s.
+  - **f2700 is about 5 % over the 120 s budget.** It measures 115 s with the hair hidden, so the hair adds about 8 s. The DOF close-up is the heaviest frame.
+- **Texture check:** PASS. 85 images all packed, the material→image mapping is identical to the pre-pack scene, and the pixel signatures match (0 mismatches).
+- **clip_scan** (step 6, 2 cm): 4 single frames, the same as v001/v002: f1519 (sit-down), f1861 and f1891 (crouch), f2335 (the salute fingertips at the brow). Not in this round's scope.
+- **limb_check:**
+  - ARMBODY hits are 2–3-point shoulder hits (known false positive), plus 4–9 points on the sitting and crouch frames 1519–1561 and 1721–1733 (unchanged code). The arms read clean in the preview.
+  - ARMBACK f929–945: he reaches for the coconut while the camera dives from above. It is not visible as a bent-back arm.
+- **body_prop_cross:**
+  - Rifle: finger edges graze the stock in the closed grips (contact).
+  - The left shin brushes the lower stock on a few walk steps, f1896–1903 and 1928–2016. Crops show the stock against the leg, not through it.
+  - The hip/torso sweep at f2032–2041 is fixed.
+  - The rock contacts at f865–1081 (thigh and bracing hand) are from v002 and unchanged.
 
 ### v002 results (history)
 - **Logo: PASS.** "DA KRAS FILMS" is fully readable at about f681–801 (2 s).

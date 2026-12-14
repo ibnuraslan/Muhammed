@@ -18,6 +18,9 @@ LOG = []
 def log(*a):
     s = " ".join(str(x) for x in a); LOG.append(s); print("LOG", s)
 O = bpy.data.objects
+# the strand hair is render-only while keying (every frame_set would rebuild ~180k strands); restored before saving
+STRANDS = [m for o in bpy.data.objects for m in o.modifiers if o.type == 'CURVES' and m.type == 'NODES']
+for m in STRANDS: m.show_viewport = False
 SOL, COM = O["Soldier"], O["Commander"]
 for o in O:
     for m in getattr(o, "modifiers", []):
@@ -122,12 +125,98 @@ X_FORE = -BUTT * 0.12; X_WRIST = BUTT * 0.20; X_C1 = -BUTT * 0.34; X_C2 = BUTT *
 G_FORE = Vector((X_FORE, 0, rifle_mid_z(X_FORE))); G_WRIST = Vector((X_WRIST, 0, rifle_mid_z(X_WRIST)))
 G_C1 = Vector((X_C1, 0, rifle_mid_z(X_C1))); G_C2 = Vector((X_C2, 0, rifle_mid_z(X_C2)))
 log("rifle butt sign", BUTT, "grips", G_FORE, G_WRIST, G_C1, G_C2)
+GRIP_ROTS = {}       # id(rel matrix) -> finger/thumb rotations closed onto the rifle mesh (keyed with the grip)
+def rifle_section(x):
+    """(ymin, ymax, zmin, zmax) of the rifle cross-section at local x, from the edges crossing the plane"""
+    ys, zs = [], []
+    for e in RIFLE.data.edges:
+        a_, b_ = vs[e.vertices[0]].co, vs[e.vertices[1]].co
+        if (a_.x - x) * (b_.x - x) <= 0 and abs(a_.x - b_.x) > 1e-9:
+            t = (x - a_.x) / (b_.x - a_.x); ys.append(a_.y + (b_.y - a_.y) * t); zs.append(a_.z + (b_.z - a_.z) * t)
+    return min(ys), max(ys), min(zs), max(zs)
+def hand_mesh_pts(rig, s):
+    """evaluated base-mesh vertices of this hand (world), with their dominant bone (armature only, no masks/subdivision)"""
+    body = O[rig.name + ".body"]
+    off = [m for m in body.modifiers if m.type != 'ARMATURE' and m.show_viewport]
+    for m in off: m.show_viewport = False
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get(); ev = body.evaluated_get(dg); me = ev.to_mesh()
+    names = {g.index: g.name for g in body.vertex_groups}; out = []
+    if len(me.vertices) == len(body.data.vertices):
+        for v, v0 in zip(me.vertices, body.data.vertices):
+            bg = [g for g in v0.groups if names[g.group] in rig.data.bones]
+            if not bg: continue
+            nm = names[max(bg, key=lambda g: g.weight).group]
+            if nm.endswith("." + s) and (nm.startswith("finger") or nm.startswith("metacarpal")):
+                out.append((ev.matrix_world @ v.co, nm))
+    ev.to_mesh_clear()
+    for m in off: m.show_viewport = True
+    bpy.context.view_layer.update()
+    return out
+def contact_rod_rel(rig, s, x_g, axis_local, fwd_local, fr=0.0085, tag=""):
+    """v003 round 2: the rifle section at x_g is laid across the palm at the knuckle crease (palm skin measured on the
+    evaluated mesh), then every finger curls from open until its phalanges touch the RIFLE MESH and the thumb closes over
+    them; the closed fist is checked on the evaluated mesh (coverage round the stock, penetration). Returns rel (prop in wrist)."""
+    Ww = calib(rig, s, "shield"); fs(CAL)
+    H = _Hand(rig, s); wr, d, n, a = H.frame()
+    open_ = _pose_rots(rig, s, "shield"); closed = _pose_rots(rig, s, "power_fist")
+    rot = dict(_pose_rots(rig, s, "relaxed")); rot.update(open_)
+    F = H.fk(rot); k3 = F[_b(3, 1, s)][0]
+    A = a.normalized(); D = (d - A * d.dot(A)).normalized()
+    Pp = wr.lerp(k3, 0.80)
+    pal = []
+    for p, nm in hand_mesh_pts(rig, s):
+        q = p - Pp; qn = q.dot(n); qi = q - n * qn
+        if abs(qi.dot(A)) < 0.035 and abs(qi.dot(D)) < 0.012 and not nm.startswith("finger1"): pal.append(qn)
+    palm_off = max(pal) if pal else 0.012
+    y0, y1, z0, z1 = rifle_section(x_g); hw = (y1 - y0) / 2
+    gl = Vector((x_g, (y0 + y1) / 2, (z0 + z1) / 2))
+    al = Vector(axis_local).normalized(); fl = Vector(fwd_local).normalized(); fl = (fl - al * fl.dot(al)).normalized()
+    Lp = Matrix((al, fl, al.cross(fl))).transposed(); Lw = Matrix((A, D, A.cross(D))).transposed()
+    R = Lw @ Lp.inverted()
+    # the section half-depth along n (rifle local axis that maps to n)
+    nl = R.inverted() @ n; hn = abs(nl.y) * hw + abs(nl.z) * (z1 - z0) / 2
+    Pc = Pp + n * (palm_off + hn + 0.001)
+    M = R.to_4x4(); M.translation = Pc - R @ gl
+    RIFLE.matrix_world = M; bpy.context.view_layer.update()
+    rep = {}
+    for k in FING:
+        chain = [_b(k, j, s) for j in (1, 2, 3)]; hit = None
+        for i in range(0, 41):
+            u = i / 40.0; trial = dict(rot)
+            for bn in chain: trial[bn] = open_[bn].slerp(closed[bn], u)
+            Ft = H.fk(trial)
+            if any(_dist_to(RIFLE, Ft[bn][0].lerp(Ft[bn][1], uu)) < fr for bn in chain for uu in (0.35, 0.7, 1.0)): hit = u; break
+            rot = trial
+        rep[k] = hit
+    wr_, d_, n_, a_ = H.frame(); F = H.fk(rot)
+    side_ = (F[_b(2, 1, s)][0] - F[_b(3, 1, s)][0]).normalized()
+    guess = F[_b(2, 1, s)][0] + side_ * 0.02 + n_ * 0.035
+    ok, loc, nrm, idx = RIFLE.closest_point_on_mesh(RIFLE.matrix_world.inverted() @ guess)
+    tgt = RIFLE.matrix_world @ loc
+    rot.update(_solve_thumb(H, rot, ("point", fr + 0.002), wr_, d_, n_, a_, target=tgt, obj=RIFLE, radius=fr))
+    _key(rig, s, rot, CAL, 1.0); fs(CAL)
+    # check the closed fist on the evaluated mesh, in the rifle's local frame
+    Mi = RIFLE.matrix_world.inverted(); yc, zc = gl.y, gl.z; ang = []; pen = 0; worst = 0.0; near = 0
+    for p, nm in hand_mesh_pts(rig, s):
+        pl = Mi @ p
+        if abs(pl.x - x_g) > 0.045: continue
+        r_ = math.hypot(pl.y - yc, pl.z - zc)
+        if r_ < max(hw, (z1 - z0) / 2) + 0.022:
+            near += 1; ang.append(math.atan2(pl.z - zc, pl.y - yc))
+            dd = _dist_to(RIFLE, p)
+            if dd < -0.002: pen += 1; worst = min(worst, dd)
+    ang.sort(); gap = max([b_ - a_ for a_, b_ in zip(ang, ang[1:])] + [ang[0] + 2 * math.pi - ang[-1]]) if len(ang) > 2 else 7.0
+    log("GRIP", tag, rig.name, s, "x", x_g, "palm_off_mm", round(palm_off * 1000, 1), "curl_at_contact", rep,
+        "verts_round_stock", near, "open_gap_deg", round(math.degrees(gap)), "inside>2mm", pen, "worst_mm", round(worst * 1000, 1))
+    rel = Ww.inverted() @ M
+    GRIP_ROTS[id(rel)] = dict(rot)
+    return rel
 REL = {}
-REL["S_L_fore"] = wrap_axis_rel(SOL, "L", G_FORE, axis_local=Vector((-BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)))
-REL["C_R_up"] = wrap_axis_rel(COM, "R", G_C1, axis_local=Vector((-BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)), noff=0.012)
-REL["S_R_wrist"] = wrap_axis_rel(SOL, "R", G_WRIST, axis_local=Vector((BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)))
-REL["C_R"] = wrap_axis_rel(COM, "R", G_C2, axis_local=Vector((BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)))
-REL["C_L"] = wrap_axis_rel(COM, "L", G_C1, axis_local=Vector((-BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)))
+REL["S_L_fore"] = contact_rod_rel(SOL, "L", X_FORE, axis_local=Vector((-BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)), tag="S_L_fore")
+REL["C_R_up"] = contact_rod_rel(COM, "R", X_C1, axis_local=Vector((-BUTT, 0, 0)), fwd_local=Vector((0, 0, 1)), tag="C_R_up")
+def _sec_c(x): y0, y1, z0, z1 = rifle_section(x); return Vector((x, (y0 + y1) / 2, (z0 + z1) / 2))
+G_FORE = _sec_c(X_FORE); G_C1 = _sec_c(X_C1)      # the grip points = the section centres the fists closed on
 REL["S_R_pinch"] = pinch_rel(SOL, "R")
 REL["S_R_coco"] = wrap_axis_rel(SOL, "R", Vector((0, 0, 0.0)), axis_local=Vector((0, 0, 1)), fwd_local=Vector((1, 0, 0)), mesh=False)
 REL["S_L_sack"] = wrap_axis_rel(SOL, "L", Vector((0, 0, 0.0)), axis_local=Vector((0, 0, 1)), fwd_local=Vector((1, 0, 0)), mesh=False)
@@ -155,7 +244,8 @@ def rod_hand(H, rig, s, f, P, n_dir, rel, grip_local, pose="wrap_grip", pole=Non
     Wg = Vector(P) - n * 0.05 - d * 0.05
     for i in range(it):
         H.key_hand(s, f, Wg, d, n, pole=pole)
-        if i == 0 and pose: apply_pose(rig, s, pose, f)
+        if i == 0 and id(rel) in GRIP_ROTS: _key(rig, s, GRIP_ROTS[id(rel)], f, 1.0)
+        elif i == 0 and pose: apply_pose(rig, s, pose, f)
         fs(f); Mp = W(rig, "wrist." + s) @ rel; err = Vector(P) - Mp @ Vector(grip_local)
         Wg = Wg + err
         if err.length < 0.002: break
@@ -542,6 +632,10 @@ for f in list(range(2425, 2500, 3)) + list(range(2500, 2576, 6)):
 for f, t in ((2440, (2.45, 1.0, 1.55)), (2500, (2.45, 1.0, 1.55)), (2570, (2.45, 1.0, 1.55))): head_to(SC_, f, t)
 face(SOL, 2450, brow=0.7, squint=0.0, jaw=0.2); face(SOL, 2560, brow=0.8, jaw=0.15)
 
+# v003 round 2: from the walk-carry (in front of his hip) the rifle swings OUT to his side before it settles beside his leg
+# (the straight interpolation to the B10 side-carry swept it through his thigh and hip, f2032-2041 retimed)
+for f, fw_, sd_ in ((2583, 0.30, 0.27), (2591, 0.20, 0.31)):
+    carry(f, SOL, SC_, HS_, "L", REL["S_L_fore"], G_FORE, 90.0, fwd=fw_, side=sd_)
 # ================================================================== B10: the order (commander points, then the flat-hand "stop"); the soldier at attention
 S10 = Vector((1.25, 1.0, 0)); Y10 = 90.0; Y10C = -90.0
 for f in range(2600, 2919, 30):
@@ -751,5 +845,6 @@ if False:
 for o in (LEAF, BALL, COCO, RIFLE, SACK): quat_continuity(o)
 sc.frame_start, sc.frame_end = 1, END
 sc["LOG"] = "\n".join(LOG[-200:])
+for m in STRANDS: m.show_viewport = True
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print("ANIM_OK", OUT)
