@@ -371,7 +371,13 @@ def build_world():
     l.new(ramp.outputs["Color"], mix.inputs["A"])
     l.new(ccol.outputs["Color"], mix.inputs["B"])
     l.new(mix.outputs["Result"], bg.inputs["Color"])
-    bg.inputs["Strength"].default_value = 1.0
+    # full sky for the camera, but only a little sky light on the characters (so key lights shape faces)
+    lp = n.new("ShaderNodeLightPath")
+    st = n.new("ShaderNodeMapRange")
+    st.inputs["To Min"].default_value = 0.22
+    st.inputs["To Max"].default_value = 1.0
+    l.new(lp.outputs["Is Camera Ray"], st.inputs["Value"])
+    l.new(st.outputs["Result"], bg.inputs["Strength"])
     l.new(bg.outputs[0], out.inputs[0])
 
 
@@ -1089,7 +1095,8 @@ def _anchor(spec, t):
 
 def build_cameras():
     O = bpy.data.objects
-    FH, TH = O["f_head"], O["t_head"]
+    FH = empty("f_focus", loc=(0, -0.15, 0.29), parent=O["f_head"])   # eye-level focus points
+    TH = empty("t_focus", loc=(0, -0.12, 0.27), parent=O["t_head"])
     coin, boat = O["t_coin"], O["Boat"]
     obj_add("cyl", "post_push", loc=(1.5, -0.6, -0.5), scale=(0.13, 0.13, 1.0), mat=wood_like(dark=True))
     TE, FE = 0.27, 0.29          # eye height above the head pivot
@@ -1105,7 +1112,7 @@ def build_cameras():
         "s05_ferry_up": (60, ("f_head", "f_head", (-0.2, -1.2, 0.0)), ("f_head", "f_head", (-0.18, -1.1, 0.02)), (*FHd, (0, 0, FE)), (*FHd, (0, 0, FE)), FH, 1.8, None),
         "s06_ots": (45, (*THd, (-0.24, 0.42, TE + 0.06)), (*THd, (-0.2, 0.36, TE + 0.05)), (*FHd, (0, 0, FE - 0.05)), (*FHd, (0, 0, FE - 0.05)), FH, 2.0, None),
         "s07_sun": (135, ("w", (-1.0, -1.0, 1.2)), ("w", (-1.0, -0.9, 1.2)), ("w", (18, 95, 4.2)), ("w", (18, 95, 3.6)), O["Sun"], 8.0, None),
-        "s08_ferry": (80, ("f_head", "f_head", (0.22, -1.25, FE)), ("f_head", "f_head", (0.2, -1.1, FE)), (*FHd, (0, 0, FE - 0.03)), (*FHd, (0, 0, FE - 0.03)), FH, 1.6, None),
+        "s08_ferry": (70, ("f_head", "f_head", (0.3, -1.5, FE - 0.05)), ("f_head", "f_head", (0.26, -1.35, FE - 0.05)), (*FHd, (0, 0, FE - 0.03)), (*FHd, (0, 0, FE - 0.03)), FH, 1.6, None),
         "s09_eyes": (135, (*THd, (0.0, -1.05, TE + 0.03)), (*THd, (0.0, -0.95, TE + 0.03)), (*THd, (0, -0.1, TE + 0.03)), (*THd, (0, -0.1, TE + 0.03)), TH, 1.4, None),
         "s10_hand": (50, ("Traveller", "Traveller", (0.6, -0.85, 1.4)), ("Traveller", "Traveller", (0.55, -0.8, 1.42)),
                      ("Traveller", "Traveller", (0.12, -0.22, 1.42)), ("Traveller", "Traveller", (0.12, -0.25, 1.5)), coin, 2.0, None),
@@ -1113,7 +1120,7 @@ def build_cameras():
         "s12_land": (85, ("t_coin", "Traveller", (0.35, 0.45, 0.05)), ("t_coin", "Traveller", (0.33, 0.43, 0.05)), None, None, coin, 2.0, coin),
         "s13_trav": (80, (*THd, (-0.25, -1.35, TE)), (*THd, (-0.2, -1.2, TE)), (*THd, (0, 0, TE - 0.02)), (*THd, (0, 0, TE - 0.02)), TH, 1.8, None),
         "s14_pov": (45, ("w", (1.25, 1.05, 1.0)), ("w", (1.23, 1.03, 0.97)), None, None, coin, 2.5, None),
-        "s15_ferry": (85, ("f_head", "f_head", (-0.25, -1.2, FE)), ("f_head", "f_head", (-0.2, -1.02, FE)), (*FHd, (0, 0, FE - 0.03)), (*FHd, (0, 0, FE - 0.03)), FH, 1.6, None),
+        "s15_ferry": (75, ("f_head", "f_head", (-0.3, -1.6, FE)), ("f_head", "f_head", (-0.25, -1.4, FE)), (*FHd, (0, 0, FE - 0.03)), (*FHd, (0, 0, FE - 0.03)), FH, 1.6, None),
         "s16_profile": (30, ("w", (-3.0, 2.7, 1.2)), ("w", (-2.8, 2.6, 1.25)), ("w", (0.35, 1.0, 1.3)), ("w", (0.4, 1.05, 1.3)), FH, 5.6, None),
         "s17_ecu": (85, (*THd, (0.04, -0.95, TE)), (*THd, (0.03, -0.75, TE)), (*THd, (0, 0, TE - 0.01)), (*THd, (0, 0, TE - 0.01)), TH, 1.6, None),
         "s18_react": (90, ("f_head", "f_head", (0.08, -1.05, FE)), ("f_head", "f_head", (0.08, -0.92, FE)), (*FHd, (0, 0, FE - 0.02)), (*FHd, (0, 0, FE - 0.02)), FH, 1.5, None),
@@ -1153,6 +1160,86 @@ def build_cameras():
         made[name] = cam
     sc.camera = made["s01_est"]
     sc.frame_set(1)
+
+
+def add_life():
+    """Secondary motion everywhere: handheld cameras, wind in cloth/hair/reeds, moving water, drifting motes."""
+    O = bpy.data.objects
+    sc = bpy.context.scene
+    # wind: an empty drifting through space drives displacement textures
+    wind = empty("Wind", loc=(0, 0, 0))
+    keys(wind, "location", [(0, (0, 0, 0)), (END_S, (3.5, 1.2, 0.6))], "LINEAR")
+    tex = bpy.data.textures.new("WindTex", "CLOUDS")
+    tex.noise_scale = 0.35
+    tex.noise_depth = 2
+
+    def wind_mod(o, strength):
+        m = o.modifiers.new("wind", "DISPLACE")
+        if m is None:      # curves (hair, reeds) can't take a displace modifier
+            return
+        m.texture = tex
+        m.texture_coords = "OBJECT"
+        m.texture_coords_object = wind
+        m.strength = strength
+        m.mid_level = 0.5
+
+    for o in O:
+        n = o.name
+        if o.type not in ("MESH", "CURVE"):
+            continue
+        if n in ("t_cloak", "t_hoodfall", "f_robe"):
+            wind_mod(o, 0.03)
+        elif n.startswith(("t_fringe", "t_lock", "f_beard", "f_hair", "f_mous")):
+            wind_mod(o, 0.012)
+        elif n.startswith("reed"):
+            wind_mod(o, 0.12)
+        elif n.startswith(("mist",)):
+            wind_mod(o, 0.6)
+    # water: noise coordinates follow the wind empty -> the surface pattern flows
+    wm = bpy.data.materials.get("Water")
+    if wm:
+        for nd in wm.node_tree.nodes:
+            if nd.bl_idname == "ShaderNodeTexCoord":
+                nd.object = wind
+    # handheld feel on every camera
+    for o in O:
+        if o.type == "CAMERA" and o.animation_data and o.animation_data.action:
+            for fc in _fcurves(o.animation_data):
+                if fc.data_path == "location":
+                    md = fc.modifiers.new("NOISE")
+                    md.scale = 18 + fc.array_index * 4
+                    md.strength = 0.006 if o.data.lens < 60 else 0.004
+                    md.phase = fc.array_index * 7.0 + len(o.name)
+    # character lighting: warm side key + cool back rim on each head (follows the character)
+    for head_name, root_name in (("f_head", "Ferryman"), ("t_head", "Traveller")):
+        head = O[head_name]
+        for nm, loc, col, energy, size in (("key", (0.9, -0.7, 0.55), (1.0, 0.62, 0.32), 90, 35),
+                                           ("rim", (-0.5, 0.8, 0.45), (0.35, 0.7, 0.9), 40, 50)):
+            ld = bpy.data.lights.new(f"{head_name}_{nm}", "SPOT")
+            ld.energy = energy
+            ld.color = col
+            ld.spot_size = math.radians(size)
+            ld.spot_blend = 0.6
+            ld.shadow_soft_size = 0.1
+            lo = bpy.data.objects.new(f"{head_name}_{nm}", ld)
+            sc.collection.objects.link(lo)
+            lo.parent = head
+            lo.location = (loc[0], loc[1], loc[2] + 0.27)
+            tc = lo.constraints.new("TRACK_TO")
+            tc.target = head
+    # dust motes / embers drifting in the lantern light
+    mote = flat("Mote", (1.0, 0.75, 0.4), 4.0)
+    import random
+    rnd = random.Random(21)
+    for i in range(28):
+        p = (0.95 + rnd.uniform(-1.2, 1.2), 2.2 + rnd.uniform(-1.4, 1.0), 1.0 + rnd.uniform(-0.6, 1.0))
+        d = obj_add("sphere", f"mote{i}", loc=p, scale=(0.006, 0.006, 0.006), mat=mote)
+        keys(d, "location", [(0, p), (END_S, (p[0] + rnd.uniform(0.3, 0.9), p[1] + rnd.uniform(-0.3, 0.3), p[2] + rnd.uniform(0.2, 0.7)))], "LINEAR")
+        for fc in _fcurves(d.animation_data):
+            md = fc.modifiers.new("NOISE")
+            md.scale = 25
+            md.strength = 0.25
+            md.phase = i * 3.1 + fc.array_index
 
 
 def setup_render(test):
@@ -1279,6 +1366,7 @@ def main():
             ink.objects.link(o)
     animate(ferry, trav, boat)
     build_cameras()
+    add_life()
     setup_render(a.test)
     if a.probe:
         scp = bpy.context.scene
