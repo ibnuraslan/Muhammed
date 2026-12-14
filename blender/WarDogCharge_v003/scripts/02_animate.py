@@ -900,7 +900,7 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (290,  "DOGL", (1.70, -0.40, 1.10), "DOGL", (0.0, 0.40, 0.45), 28),
     (326,  "DOGL", (0.90, -2.80, 1.60), "DOGL", (0.0, 2.50, 0.25), 32),    # B3: behind him, the nest firing ahead (aim stays on him)
     (350,  "DOGL", (0.90, -2.80, 1.55), "DOGL", (0.0, 3.20, 0.25), 34),
-    (372,  "DOGL", (2.20, -0.60, 1.60), "DOG", (0.0, 0.0, 0.5), 32),       # round his left (east) side
+    (372,  "DOGL", (1.85, -1.30, 1.60), "DOG", (0.0, 0.0, 0.5), 32),       # round his left (east) side (v003: smaller swing, less smear)
     (396,  "W", (3.60, -56.30, 1.70), "DOG", (0.0, 0.0, 0.5), 30),         # ahead of him, outside the east wall
     (418,  "W", (3.30, -61.4, 1.95), "DOG", (0.0, 0.0, 0.5), 40),         # out over the east wall for the leap profile
     (440,  "W", (4.20, -61.3, 1.00), "HEAD", (0.0, 0.0, 0.0), 24),
@@ -927,10 +927,10 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (1124, "W", W_(nest(0.00, -12.6, 3.40)), "DR", (0.0, 0.0, 0.0), 24),   # B9: wide from behind and above, the walk back
     (1152, "W", W_(nest(-0.60, -11.8, 3.50)), "DR", (0.0, 0.0, 0.0), 24),
     (1206, "W", W_(nest(-0.50, -9.9, 3.20)), "DR", (0.0, 0.0, 0.0), 24),
-    (1240, "W", W_(nest(-0.90, -9.8, 3.00)), "DR", (0.0, 0.0, 0.0), 26),
-    (1253, "W", W_(nest(-3.60, -7.6, 3.30)), "DOG", (0.0, 0.0, 0.40), 26),   # v003: round his west side, high (never over him,
-    (1265, "W", W_(nest(-3.00, -5.2, 2.40)), "DOG", (0.0, 0.0, 0.45), 26),   # never his head at the man's knees); down only in the NW
-    (1276, "DOGL", (2.40, 1.10, 0.75), "W", W_(K + KL_ * 0.80 + UP * 0.70), 22),   # B10: the graze, the prisoner beside him
+    (1218, "W", W_(nest(-0.60, -9.9, 3.10)), "DR", (0.0, 0.0, 0.0), 24),
+    (1244, "W", W_(K + KL_ * 1.71 - KF_ * 1.97 + UP * 4.68), "W", W_(K + KL_ * 0.80 + UP * 0.50), 22),   # v003: crane up and over the dog's side
+    (1264, "W", W_(K + KL_ * 2.10 + UP * 5.20), "W", W_(K + KL_ * 0.80 + UP * 0.50), 22),                # (high: the dog and the kneeling man stay apart
+    (1284, "W", W_(K + KL_ * 1.71 + KF_ * 1.97 + UP * 3.90), "W", W_(K + KL_ * 0.80 + UP * 0.55), 22),   #  on screen; slow: <5 deg/frame), down to B10
     (1306, "DOGL", (2.30, 1.30, 0.85), "W", W_(K + KL_ * 0.80 + UP * 0.80), 22),
     (1336, "W", W_(K + KF_ * 3.20 + KL_ * 0.75 + UP * 1.15), "MIDK", (0.0, 0.0, -0.20), 26),   # B11: steady push, both faces
     (1440, "W", W_(K + KF_ * 2.40 + KL_ * 1.55 + UP * 1.00), "MIDK", W_(KL_ * 0.30 + V((0.0, 0.0, -0.10))), 30),
@@ -963,7 +963,7 @@ try: FILL.visible_camera = False
 except Exception: pass
 lens_f = pchip([(k[0], float(k[5])) for k in SH])
 # QUALITY BAR / director note 1: shallow depth of field on the close-ups (B5, B10, B11, the medal); f/8 on the wides
-fstop_f = pchip([(1, 8.0), (500, 8.0), (516, 5.6), (686, 5.6), (712, 8.0), (1238, 8.0), (1262, 3.5), (1308, 3.5), (1336, 4.0), (1440, 4.0), (1470, 4.0),
+fstop_f = pchip([(1, 8.0), (500, 8.0), (516, 5.6), (686, 5.6), (712, 8.0), (1238, 8.0), (1292, 3.5), (1308, 3.5), (1336, 4.0), (1440, 4.0), (1470, 4.0),
                  (1486, 11.0), (CF(2190), 11.0), (CF(2215), 8.0), (CF(2232), 2.8), (CF(2275), 2.8), (CF(2295), 8.0), (CF(2380), 8.0),
                  (END - 12, 5.6), (END, 5.6)])
 segs = [[]]
@@ -991,7 +991,7 @@ json.dump({"bursts": BURSTS, "snap": SNAP, "takeoff": TAKEOFF_F, "land": LAND_F,
 # ================================================================== scene, VO, save
 sc.frame_start, sc.frame_end = 1, END
 # v003 render budget: the eye macro (dense fur filling the frame) measured 123 s at 18 spp; 12 spp there only
-for f_, n_ in ((1, 18), (1476, 18), (1480, 12), (1528, 12), (1532, 18)):
+for f_, n_ in ((1, 18), (356, 18), (360, 14), (720, 14), (724, 18), (1476, 18), (1480, 12), (1528, 12), (1532, 18)):   # v003: 14 spp B4-B5, 12 the eye macro (<=120 s/frame)
     sc.cycles.samples = n_; sc.cycles.keyframe_insert("samples", frame=f_)
 for fc in iter_fcurves(sc.animation_data.action):
     for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
