@@ -1,18 +1,22 @@
-# PenguinReturns_v003: C06 "The Penguin That Kept Coming Back" (batch 3, rebuild)
+# PenguinReturns_v004: C06 "The Penguin That Kept Coming Back" (batch 3)
 
-**Status: FAIL (independent review of the v003 preview). Not delivered; the `.blend` is not pushed.**
-- **Package:** `PenguinReturns_v003_60fps.blend`, 91 MB, md5 `19f1f184dc195ceb5db4302efe1655ce` (kept local).
-- **What changed from v002 (left untouched):**
-  - The man is rebuilt with the MPFB `short01` hair.
-  - Hanging arms are fixed at the source: `lib_story.hang_hand` placed the hand at full reach, which locked the elbow.
-  - The pull-to-body pass is off.
-  - A new hand self-clip scan (`scripts/hand_clip_scan.py`).
-- **Preview:** `review/preview.mp4` is the full preview of the exact package (VO + SFX, 31.25 s), with pages in `review/pages`. The verdict and open frames are in `review/QC_v003.md`.
-- **Render check: PASS.** 45–73 s per frame (budget 120 s). Libraries 0, unpacked images 0, one camera, VO at frame 1.
-- **Texture check: CLEAN** (5 full-res frames of the packed file).
-- **Finger scan:**
-  - Table and cooler: clean.
-  - Basin: the accepted −0.9 mm contact, hidden behind the penguin and basin wall at 337–533.
+**Status: PASS (self-QC of the exact package, `review/QC_v004.md`).**
+- **Package:** `PenguinReturns_v004_60fps.blend`, 92 MB, md5 `6e2cce3972708ae5ac3c8e406e7732af`.
+- **Preview:** `review/preview.mp4` is the full moving preview of that exact file (VO + SFX, 31.25 s), with pages in `review/pages`.
+- **540×960 / 30 fps final:** `render540/PenguinReturns_540x960_30fps.mp4`, rendered from the exact package (Cycles 12 spp + OIDN, CPU, every 2nd frame, no stamp, VO-only audio padded to the video length).
+- **What changed from v003 (left untouched):**
+  - Hair-curves groom with a soft hairline, plus face age cues (`07_v004.py` §1–2).
+  - Arms keyed every frame: hanging hands close to the thighs, walk swing, and a goodbye wave beside the head (`07_v004.py` §3).
+  - Flippers clear of his hands and arms (`08_flippers.py` + `09_flipper_runs.py`; 07 §4 is disabled because its test used the wrong mesh faces).
+  - The sky steps on the 1068 cut, and the fish hides in the beak at the snap.
+  - Textures at 896 px, keeping the package under 95 MB.
+- **Build order:**
+  - `01_build` (needs the MPFB add-on, so no factory startup);
+  - `02_animate`, `02c_camera`;
+  - `retime_to_vo` (`C06.anchors.json`);
+  - `05_fixes`, `06_contacts`, `07_v004`, `08_flippers`, `09_flipper_runs`;
+  - `03_package`.
+- **Render check: PASS** (51–101 s per frame). **Texture check: CLEAN.**
 
 One man, one penguin, one beach, and one continuous camera that dives under the water and comes back up with the penguin. The film is blocked at 2.4 words/s from 0.3 s (frames 1–2525, 42.1 s at 60 fps). Each beat is keyed in its own block (`beats.json`), ready to retime to the VO.
 
