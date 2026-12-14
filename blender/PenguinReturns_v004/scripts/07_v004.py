@@ -216,7 +216,7 @@ for f in FR:
                 wl = ob.matrix_world @ loc
                 if best is None or (wl - o_).length < (best - o_).length: best = wl
         if best is not None:
-            W = best + lat * sg * 0.07 + fw * 0.04; W.z = hz
+            W = best + lat * sg * 0.035 + fw * 0.06; W.z = hz     # takeover: closer to the thigh, a little forward (no A-pose)
             if vel > 0.25:
                 other = "R" if s == "L" else "L"
                 df = (wb(MAN, "IK_foot." + other) - wb(MAN, "IK_foot." + s)).dot(fw)
@@ -251,11 +251,17 @@ for s in "LR":
 log("natural-arm runs", {s: len(r) for s, r in nat_runs.items()}, "frames", {s: sum(b - a + 1 for a, b in r) for s, r in nat_runs.items()})
 # a real wave on raised-hand runs (about 2 waves per second at 60 fps)
 wave_runs = {s: runs(RAISED[s], gap=4, minlen=12) for s in "LR"}
+# takeover: the raised hand was straight up with the forearm over/behind his head; a real wave holds the hand at head
+# height out to the side (elbow out and down) and swings it side to side
 for s, rr in wave_runs.items():
+    sg = 1 if s == "L" else -1
     for a, b in rr:
         for f in range(a, b + 1):
-            fw, lat = FWL[f]; w = ramp_w(f, a + 4, b - 4, 4)
-            P[s][f] = P[s][f] + lat * (0.08 * math.sin(2 * math.pi * (f - a) / 28.0)) * w
+            fs(f); fw, lat = FWL[f]; S = wb(MAN, "upperarm01." + s); w = ramp_w(f, a + 8, b - 8, 8)
+            wv = 0.07 * math.sin(2 * math.pi * (f - a) / 30.0) * ramp_w(f, a + 12, b - 12, 6)
+            tgt = S + UP * 0.16 + lat * sg * (0.30 + wv) + fw * 0.12
+            pole = S - UP * 0.30 + lat * sg * 0.45 - fw * 0.05
+            P[s][f] = P[s][f].lerp(tgt, w); PP[s][f] = PP[s][f].lerp(pole, w)
 log("wave runs", wave_runs)
 # the goodbye wave as the penguin walks back into the sea (face shot 1278-1365): raise, wave side to side, lower
 GW0, GW1, RISE, gs, gsg = 1292, 1356, 20, "R", -1
@@ -346,6 +352,8 @@ for f in range(1, END + 1, 2):
         d = cen - loc; d.z = 0
         if d.length < 1e-4 or d.dot(nrm) < 0: d = Vector((nrm.x, nrm.y, 0))
         d.normalize()
+        fw_, lat_ = FWL[f]
+        if d.dot(fw_) > -0.3: d = (d * 0.5 + fw_ * 0.87).normalized()   # takeover: clear the jeans forward-and-out, not straight out
         pb = MAN.pose.bones["IK_hand." + s]; M0 = pb.matrix.copy(); best = (n0, 0.0)
         for step in (0.01, 0.02, 0.03, 0.045, 0.06, 0.07):
             M = M0.copy(); M.translation = M0.translation + MAN.matrix_world.inverted().to_3x3() @ (d * step); pb.matrix = M
@@ -369,69 +377,72 @@ for s in "LR":
     log("hand", s, "pushed clear of the clothes on", len(frs), "frames, max", round(max(sm[f].length for f in frs) * 100, 1), "cm")
 
 # ---------------------------------------------------------------- 4. flippers clear of his hands and arms
-# Mesh test, not bones: the penguin's flipper faces vs his body + clothes. Where they overlap, flip1 is turned
-# (smallest angle, preferring the tip away from the penguin) until clear; the turn is dilated, smoothed and keyed
-# every frame so the flipper lifts and settles instead of snapping.
-PB = O["Peng.body"]
-def flip_faces(side):
-    gi = {g.index for g in PB.vertex_groups if g.name.startswith("flip") and g.name.endswith(side)}
-    fv = {v.index for v in PB.data.vertices if any(g.group in gi and g.weight > 0.5 for g in v.groups)}
-    return [p.index for p in PB.data.polygons if all(i in fv for i in p.vertices)]
-FF = {s_: flip_faces("." + s_) for s_ in "LR"}
-def man_bvh():
-    dg = bpy.context.evaluated_depsgraph_get(); vs, ps = [], []
-    for ob in (BODY, CLOTH):
-        e = ob.evaluated_get(dg); m = e.to_mesh(); o0 = len(vs)
-        vs += [e.matrix_world @ v.co for v in m.vertices]; ps += [tuple(i + o0 for i in p.vertices) for p in m.polygons]
-        e.to_mesh_clear()
-    return BVHTree.FromPolygons(vs, ps)
-def flip_ov(side, mb):
-    dg = bpy.context.evaluated_depsgraph_get(); e = PB.evaluated_get(dg); m = e.to_mesh()
-    t = BVHTree.FromPolygons([e.matrix_world @ v.co for v in m.vertices], [tuple(m.polygons[i].vertices) for i in FF[side]])
-    e.to_mesh_clear(); return len(t.overlap(mb))
-AXES = [Vector(v).normalized() for v in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (1, 0, 1), (1, 0, -1), (-1, 0, 1), (-1, 0, -1))]
-def scan_need():
-    need = {s_: set() for s_ in "LR"}
-    for f in range(1, END + 1, 2):
-        fs(f)
-        if (wb(PENG, "root") - wb(MAN, "root")).length > 1.4: continue
-        mb = man_bvh()
-        for s_ in "LR":
-            if flip_ov(s_, mb): need[s_].add(f)
-    return need
-def franges(frs, gap=8, pad=4):
-    out = []
-    for f in sorted(frs):
-        if out and f - out[-1][1] <= gap: out[-1][1] = f
-        else: out.append([f, f])
-    return [(max(1, a - pad), min(END, b + pad)) for a, b in out]
-# one steady flipper pose per overlap stretch (no flapping), eased in and out over 8 frames
-need = scan_need(); log("flipper overlap frames", {s_: len(v) for s_, v in need.items()})
-for s_ in "LR":
-    pb = PENG.pose.bones["flip1." + s_]
-    for a, b in franges(need[s_]):
-        samp = list(range(a, b + 1, 2)); MB = {}; Q0 = {}
-        for f in samp: fs(f); MB[f] = man_bvh(); Q0[f] = pb.rotation_quaternion.copy()
-        def total(rot):
-            t = 0
-            for f in samp:
-                fs(f); pb.rotation_quaternion = Q0[f] @ rot; bpy.context.view_layer.update(); t += flip_ov(s_, MB[f])
-            return t
-        base_n = total(Quaternion()); best = (base_n, 0, None)
-        for ang in range(10, 151, 10):
-            for ax in AXES:
-                n_ = total(Quaternion(ax, math.radians(ang)))
-                if n_ < best[0]: best = (n_, ang, ax)
-            if best[0] == 0: break
-        if best[2] is None: log("flipper", s_, a, b, "no better pose", base_n); continue
-        ang = best[1] + 10; ax = best[2]           # a little margin
-        keyf = list(range(max(1, a - 8), min(END, b + 8) + 1)); base = {}
-        for f in keyf: fs(f); base[f] = pb.rotation_quaternion.copy()
-        for f in keyf:
-            w = ramp_w(f, a, b, 8); pb.rotation_quaternion = base[f] @ Quaternion(ax, math.radians(ang * w))
-            pb.keyframe_insert("rotation_quaternion", frame=f)
-        log("flipper", s_, a, b, "steady turn", ang, "deg about", tuple(round(x, 2) for x in ax), "overlap", base_n, "->", best[0])
-need2 = scan_need(); log("flipper overlap frames left", {s_: sorted(v) for s_, v in need2.items()})
+# DISABLED (v004 takeover): this test indexed base-mesh faces on the subdivided evaluated mesh, so it measured the
+# wrong faces; the flipper pass is now 08_flippers.py (per frame, on the armature-only mesh).
+if False:
+    # Mesh test, not bones: the penguin's flipper faces vs his body + clothes. Where they overlap, flip1 is turned
+    # (smallest angle, preferring the tip away from the penguin) until clear; the turn is dilated, smoothed and keyed
+    # every frame so the flipper lifts and settles instead of snapping.
+    PB = O["Peng.body"]
+    def flip_faces(side):
+        gi = {g.index for g in PB.vertex_groups if g.name.startswith("flip") and g.name.endswith(side)}
+        fv = {v.index for v in PB.data.vertices if any(g.group in gi and g.weight > 0.5 for g in v.groups)}
+        return [p.index for p in PB.data.polygons if all(i in fv for i in p.vertices)]
+    FF = {s_: flip_faces("." + s_) for s_ in "LR"}
+    def man_bvh():
+        dg = bpy.context.evaluated_depsgraph_get(); vs, ps = [], []
+        for ob in (BODY, CLOTH):
+            e = ob.evaluated_get(dg); m = e.to_mesh(); o0 = len(vs)
+            vs += [e.matrix_world @ v.co for v in m.vertices]; ps += [tuple(i + o0 for i in p.vertices) for p in m.polygons]
+            e.to_mesh_clear()
+        return BVHTree.FromPolygons(vs, ps)
+    def flip_ov(side, mb):
+        dg = bpy.context.evaluated_depsgraph_get(); e = PB.evaluated_get(dg); m = e.to_mesh()
+        t = BVHTree.FromPolygons([e.matrix_world @ v.co for v in m.vertices], [tuple(m.polygons[i].vertices) for i in FF[side]])
+        e.to_mesh_clear(); return len(t.overlap(mb))
+    AXES = [Vector(v).normalized() for v in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (1, 0, 1), (1, 0, -1), (-1, 0, 1), (-1, 0, -1))]
+    def scan_need():
+        need = {s_: set() for s_ in "LR"}
+        for f in range(1, END + 1, 2):
+            fs(f)
+            if (wb(PENG, "root") - wb(MAN, "root")).length > 1.4: continue
+            mb = man_bvh()
+            for s_ in "LR":
+                if flip_ov(s_, mb): need[s_].add(f)
+        return need
+    def franges(frs, gap=8, pad=4):
+        out = []
+        for f in sorted(frs):
+            if out and f - out[-1][1] <= gap: out[-1][1] = f
+            else: out.append([f, f])
+        return [(max(1, a - pad), min(END, b + pad)) for a, b in out]
+    # one steady flipper pose per overlap stretch (no flapping), eased in and out over 8 frames
+    need = scan_need(); log("flipper overlap frames", {s_: len(v) for s_, v in need.items()})
+    for s_ in "LR":
+        pb = PENG.pose.bones["flip1." + s_]
+        for a, b in franges(need[s_]):
+            samp = list(range(a, b + 1, 2)); MB = {}; Q0 = {}
+            for f in samp: fs(f); MB[f] = man_bvh(); Q0[f] = pb.rotation_quaternion.copy()
+            def total(rot):
+                t = 0
+                for f in samp:
+                    fs(f); pb.rotation_quaternion = Q0[f] @ rot; bpy.context.view_layer.update(); t += flip_ov(s_, MB[f])
+                return t
+            base_n = total(Quaternion()); best = (base_n, 0, None)
+            for ang in range(10, 151, 10):
+                for ax in AXES:
+                    n_ = total(Quaternion(ax, math.radians(ang)))
+                    if n_ < best[0]: best = (n_, ang, ax)
+                if best[0] == 0: break
+            if best[2] is None: log("flipper", s_, a, b, "no better pose", base_n); continue
+            ang = best[1] + 10; ax = best[2]           # a little margin
+            keyf = list(range(max(1, a - 8), min(END, b + 8) + 1)); base = {}
+            for f in keyf: fs(f); base[f] = pb.rotation_quaternion.copy()
+            for f in keyf:
+                w = ramp_w(f, a, b, 8); pb.rotation_quaternion = base[f] @ Quaternion(ax, math.radians(ang * w))
+                pb.keyframe_insert("rotation_quaternion", frame=f)
+            log("flipper", s_, a, b, "steady turn", ang, "deg about", tuple(round(x, 2) for x in ax), "overlap", base_n, "->", best[0])
+    need2 = scan_need(); log("flipper overlap frames left", {s_: sorted(v) for s_, v in need2.items()})
 
 # ---------------------------------------------------------------- 5. sky change as a hard step on the cut at 1068
 CUT = 1068; A0, A1 = 1031, 1072
