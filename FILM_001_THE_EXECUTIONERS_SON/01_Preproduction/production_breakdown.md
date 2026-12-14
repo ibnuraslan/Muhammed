@@ -18,8 +18,10 @@ costume layering, contrast between the two). All characters are original to this
 - **Cloth:** layered, thick, with big simple folds and worn edges; every costume has at least 3 layers.
 - **Palette** (from plan): shadows #202932, stone #596673, skin #887968, royal gold #80633B,
   royal red #632E35, freedom #D5AE76. Cold world; warmth only in the king's clothes, torches, the ending.
-- **Format:** master 1920×1080 at 24 fps, plus a 9:16 version. Lenses: 24 establishing, 35 movement,
-  50 dialogue, 85 close-ups, 100 details.
+- **Format: vertical reel, 1080×1920 (9:16), 24 fps.** (Overrides the 1920×1080 master in the PDF.)
+  Compose for vertical: stack depth top-to-bottom (ground and characters low, walls/tower/balcony/sky
+  rising above), favour close-ups and tall framings, keep faces in the upper third.
+  Lenses: 24 establishing, 35 movement, 50 dialogue, 85 close-ups, 100 details.
 
 ## 1. Characters
 
