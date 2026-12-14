@@ -259,8 +259,8 @@ for s, rr in wave_runs.items():
         for f in range(a, b + 1):
             fs(f); fw, lat = FWL[f]; S = wb(MAN, "upperarm01." + s); w = ramp_w(f, a + 8, b - 8, 8)
             wv = 0.07 * math.sin(2 * math.pi * (f - a) / 30.0) * ramp_w(f, a + 12, b - 12, 6)
-            tgt = S + UP * 0.16 + lat * sg * (0.30 + wv) + fw * 0.12
-            pole = S - UP * 0.30 + lat * sg * 0.45 - fw * 0.05
+            tgt = S + UP * 0.22 + lat * sg * (0.14 + wv * 0.7) + fw * 0.20      # hand beside his head, in frame
+            pole = S - UP * 0.35 + lat * sg * 0.25 - fw * 0.05
             P[s][f] = P[s][f].lerp(tgt, w); PP[s][f] = PP[s][f].lerp(pole, w)
 log("wave runs", wave_runs)
 # the goodbye wave as the penguin walks back into the sea (face shot 1278-1365): raise, wave side to side, lower

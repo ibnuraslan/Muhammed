@@ -32,7 +32,7 @@ KEEP2K = ("young_caucasian_male_diffuse", "man_tee_diffuse", "short02", "DaKrasF
 for im in bpy.data.images:
     if im.size[0] == 0: continue
     big = max(im.size)
-    tgt = min(big, 2048) if any(k in im.name for k in KEEP2K) else min(big, 1024)
+    tgt = min(big, 2048) if any(k in im.name for k in KEEP2K) else min(big, 896)   # v004: 896 keeps the package under 95 MB (hair curves added)
     if big > tgt:
         im.scale(int(im.size[0] * tgt / big), int(im.size[1] * tgt / big)); im.pack(); print("SHRUNK", im.name, tgt)
 bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)

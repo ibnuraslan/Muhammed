@@ -5,7 +5,7 @@ For each stretch of frames where a flipper still overlaps his body or clothes (g
 one rotation about the flipper shoulder plus, if needed, a fold toward the shoulder (flip1 scale >= 0.45, e.g. where
 the flipper is pinned between the penguin and his chest during the lift) that clears EVERY frame of the stretch;
 eased in and out over 8 frames, keyed every frame, then verified on the real armature mesh. Repeats until clean
-(max 4 rounds). Every round re-solves each (merged) stretch from the ORIGINAL pose, so turns never stack.
+(max 4 rounds). "Touching" = intersecting or within 2.5 cm of his body/clothes. Every round re-solves each (merged) stretch from the ORIGINAL pose, so turns never stack.
 Step 0, the lift (150-195): the penguin is held pressed into his tee, so the flipper root sits inside the shirt and no
 turn can clear it; the penguin root and both of his hand targets move together, horizontally away from his chest, by
 the smallest offset that clears (eased in, held to the 196 camera cut)."""
@@ -49,6 +49,12 @@ def man_bvh():
         e.to_mesh_clear()
     return BVHTree.FromPolygons(vs, ps)
 def count(vs, faces, other): return len(BVHTree.FromPolygons(vs, faces).overlap(other))
+MARGIN = 0.025      # a flipper lying ON his forearm reads as passing through it: keep 2.5 cm of air
+WASH = (241, 330)   # the wash close-up: a flipper in front of his forearm reads as through it -> 8 cm of air
+def mg(f): return 0.08 if WASH[0] <= f <= WASH[1] else MARGIN
+def near(vs, faces, man, m=MARGIN):
+    n = len(BVHTree.FromPolygons(vs, faces).overlap(man))
+    return n + sum(1 for v in vs if man.find_nearest(v, m)[0] is not None)
 FR = []
 for f in range(1, END + 1):
     fs(f)
@@ -58,7 +64,7 @@ def scan(frames):
     for f in frames:
         fs(f); MB = man_bvh(); vs = peng_verts()
         for s in "LR":
-            if count([vs[i] for i in FV[s]], FF[s], MB): bad[s].append(f)
+            if near([vs[i] for i in FV[s]], FF[s], MB, mg(f)): bad[s].append(f)
     return bad
 def franges(frs, gap=8, pad=4):
     out = []
@@ -127,16 +133,16 @@ for rnd_ in range(1, 5):
             for f in samp:
                 fs(f); vs = peng_verts()
                 fv = [vs[i] for i in FV[s]]; H = wb(PENG, nm)
-                data.append((fv, H, man_bvh(), BVHTree.FromPolygons(vs, BF), count(fv, FF[s], BVHTree.FromPolygons(vs, BF))))
+                data.append((fv, H, man_bvh(), BVHTree.FromPolygons(vs, BF), count(fv, FF[s], BVHTree.FromPolygons(vs, BF)), mg(f)))
             best = None
             for sc_ in SCL:
                 for ang in ANG:
                     for ax in (AX if ang else AX[:1]):
                         M = Quaternion(ax, math.radians(ang)).to_matrix() * sc_
                         tot = 0; selfp = 0
-                        for fv, H, MB, PT, p0 in data:
+                        for fv, H, MB, PT, p0, m_ in data:
                             rv = [H + M @ (v - H) for v in fv]
-                            tot += count(rv, FF[s], MB)
+                            tot += near(rv, FF[s], MB, m_)
                             if tot > (best[1] if best else 1e9): break
                             selfp += max(0, count(rv, FF[s], PT) - p0)
                         score = tot * 100 + selfp * 2 + ang / 15.0 + (1 - sc_) * 40
