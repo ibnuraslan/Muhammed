@@ -1,0 +1,18 @@
+# Captions of the reference short, timed word by word (@ = when that word appears).
+# START END  text      *green*  [cyan]  / = line break
+0.00  1.25   I've@0.0 never@0.2 seen@0.3 a@0.45 gun@0.55 like@0.75 it.@0.95
+1.70  3.40   *A@1.7 European*@1.9 design,@2.3 isn't@2.6 it?@2.75
+3.45  5.90   [That@3.45 would]@3.95 make@4.45 it@4.7 illegal.@5.15
+6.20  7.70   I'd@6.2 love@6.45 a@6.7 gun@6.95 like@7.15 that.@7.25
+7.95  9.50   *You@7.95 can@8.05 tell@8.2 me@8.4 who@8.5 sold@8.65 it@8.75 to@8.95 you.*@9.15
+9.95  10.90  Fxxk@9.95 off.@10.35
+11.20 13.70  *You@11.2 will*@11.45 tell@11.7 me@11.9 / [who@12.45 sold@12.6 you@12.8 that@13.0 gun.]@13.2
+17.45 21.10  [You@17.45 put]@17.95 my@18.45 bullet@18.95 / *against@19.45 your@19.95 blade?*@20.45
+21.45 22.70  You@21.45 don't@21.7 deserve@21.95 my@22.15 blade.@22.35
+22.95 24.40  *You@22.95 don't@23.2 even@23.35 deserve*@23.5 / this@23.7 blade.@23.95
+33.20 33.60  No!
+35.70 37.20  *I@35.7 bought*@35.95 it@36.2 from@36.5 Heiji@36.6 Shindo!@36.7
+37.95 39.60  [Where@37.95 is]@38.2 Heiji@38.7 Shindo?@38.95
+39.70 41.40  I@39.7 don't@39.95 know!@40.2 I@40.6 swear.@40.75
+48.70 51.60  *You@48.7 dead-eyed,@49.2 half-blooded*@49.7 / demon@50.2 bastard.@50.95
+51.70 53.40  You@51.7 look@52.2 like@52.45 an@52.7 onryō.@52.95
