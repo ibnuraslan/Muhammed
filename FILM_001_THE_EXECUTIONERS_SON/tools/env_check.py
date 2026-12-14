@@ -22,6 +22,10 @@ t0 = time.time()
 res = courtyard.build(sc)
 print("BUILD_S", round(time.time() - t0, 1), "objects", len(bpy.data.objects))
 setup_look(sc, test=True)
+if os.environ.get("NOINK"):
+    sc.render.use_freestyle = False
+if os.environ.get("NORT"):
+    sc.eevee.use_raytracing = False
 sc.render.resolution_x, sc.render.resolution_y = 960, 540
 sc.render.resolution_percentage = pct
 sc.render.image_settings.file_format = "PNG"

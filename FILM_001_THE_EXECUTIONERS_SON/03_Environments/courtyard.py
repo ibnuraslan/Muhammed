@@ -64,10 +64,10 @@ PAL = {
 def _mats():
     M = {}
     sh = PAL["shadow"]
-    M["stone"] = et.stone_mat("Stone_Wall", "#596673", "#202932")
+    M["stone"] = et.stone_mat("Stone_Wall", "#596673", "#202932", brick_w=1.05, row_h=0.48, var=0.28)
     M["stone_trim"] = et.masonry(toon("Stone_Trim", srgb("#6A7682"), sh, rim=(0.75, 0.82, 0.95), rim_amt=0.12, paint=0.25),
                                  brick_w=0.9, row_h=0.45, mortar=0.012, var=0.15, bump=0.15, streaks=False)
-    M["stone_tower"] = et.stone_mat("Stone_Tower", "#56636F", "#202932", brick_w=0.7, row_h=0.36)
+    M["stone_tower"] = et.stone_mat("Stone_Tower", "#56636F", "#202932", brick_w=0.95, row_h=0.46, var=0.28)
     M["opening"] = flat("Opening_Dark", (0.010, 0.013, 0.019))
     M["opening_warm"] = flat("Opening_Warm", (0.06, 0.03, 0.02))
     M["wood"] = et.planks(toon("Wood_Worn", srgb("#5C4A38"), (0.03, 0.03, 0.04), rim=(0.9, 0.7, 0.5), rim_amt=0.15, paint=0.3))
@@ -176,8 +176,7 @@ def tower(b, b_trim, b_dark, cx, cy, w, h, slits=True, belfry_face=None):
                 sz = (0.22, 0.06, 1.3) if side % 2 == 0 else (0.06, 0.22, 1.3)
                 b_dark.box((pos[0], pos[1], zz), sz)
                 fr = (0.6, 0.14, 1.7) if side % 2 == 0 else (0.14, 0.6, 1.7)
-                b_trim.box((pos[0], pos[1], zz), fr, bevel=0.03) if False else None
-
+        
 
 def build_walls(C, M):
     st, trim, dark = Batch(), Batch(), Batch()
@@ -225,7 +224,7 @@ def build_walls(C, M):
             z0 = GATE_SPRING + r * math.sin(a)
             st.box((AISLE_X + s * (r - xw / 2 + 0.05), Y_S - WALL_T / 2, (z0 + GATE_SPRING + r + 0.6) / 2),
                    (xw + 0.1, WALL_T, GATE_SPRING + r + 0.6 - z0))
-    et.add_arch(trim, None and dark, (AISLE_X, Y_S, 0.0), GATE_W, GATE_SPRING, axis="y", facing=+1, depth=0.8,
+    et.add_arch(trim, None, (AISLE_X, Y_S, 0.0), GATE_W, GATE_SPRING, axis="y", facing=+1, depth=0.8,
                 vous=0.75, n_vous=15, jamb=0.6, recess=False)
     st.finish("Walls", M["stone"], C)
     tw.finish("Towers", M["stone_tower"], C)
@@ -357,7 +356,6 @@ def station(b_wood, b_dark, b_block, b_saw, x, y, hero=False, rnd=None):
     b_dark.box((x, y + d / 2 - 0.03, (h - 0.12) / 2 + 0.05), (w - 0.1, 0.06, h - 0.22))
     for sx in (-1, 1):
         b_dark.box((x + sx * (w / 2 - 0.03), y, (h - 0.12) / 2 + 0.05), (0.06, d - 0.1, h - 0.22))
-    b_wood.box((x, y, h + 0.01), (w + 0.12, d + 0.12, 0.04), bevel=0.0) if False else None
     # steps (south side, towards the crowd)
     for k in range(2):
         sh = h * (k + 1) / 3
@@ -366,7 +364,6 @@ def station(b_wood, b_dark, b_block, b_saw, x, y, hero=False, rnd=None):
     # the block (with a notch) slightly off centre
     bx, by = x - 0.15, y + 0.2
     b_block.box((bx, by, h + 0.22), (0.75, 0.5, 0.44), rot=(0, 0, rnd.uniform(-6, 6)), bevel=0.05)
-    b_block.box((bx, by - 0.02, h + 0.5), (0.75, 0.2, 0.14), rot=(0, 0, rnd.uniform(-6, 6)), bevel=0.03) if False else None
     # sawdust: irregular low mounds around the block
     for i in range(9):
         a = rnd.uniform(0, math.tau)
@@ -444,7 +441,6 @@ def build_gates(C, M):
             for k in range(7):
                 ib.sphere((-s * (0.25 + k * (r - 0.5) / 6), -0.19, z), 0.05, seg=6, rings=4)
         # diagonal brace (Z-brace look) on the courtyard face
-        ib.box((-s * r / 2, -0.13, 4.5), (0.24, 0.06, 2.6), rot=(0, s * 38, 0)) if False else None
         ib.box((-s * 0.12, -0.16, 3.0), (0.1, 0.08, 1.2), bevel=0.01)              # ring bolt plate
         o1 = wb.finish(f"Gate_Leaf_{'L' if s < 0 else 'R'}", M["wood_v"], C)
         o2 = ib.finish(f"Gate_Iron_{'L' if s < 0 else 'R'}", M["iron"], C)
@@ -491,7 +487,7 @@ def build_torches(C, Cl, M):
         wood.cyl((ox, oy, z - 0.25), 0.045, 0.7, rot=(ny * 12, -nx * 12, 0), seg=6)
         flame(ox, oy, z + 0.02)
         lights.append(et.flicker_light(f"TorchLight_{seed:02d}", Cl, (ox + nx * 0.15, oy + ny * 0.15, z + 0.35),
-                                       180, seed=seed))
+                                       650, seed=seed))
         seed += 1
 
     def brazier(x, y, h=1.1, s=1.0):
@@ -506,7 +502,7 @@ def build_torches(C, Cl, M):
         for k in range(4):
             a = k * 1.7
             flame(x + math.cos(a) * 0.15 * s, y + math.sin(a) * 0.15 * s, h + 0.25 * s, s=1.5 * s)
-        lights.append(et.flicker_light(f"BrazierLight_{seed:02d}", Cl, (x, y, h + 0.9 * s), 420 * s, seed=seed,
+        lights.append(et.flicker_light(f"BrazierLight_{seed:02d}", Cl, (x, y, h + 0.9 * s), 1400 * s, seed=seed,
                                        radius=0.3))
         seed += 1
 
@@ -525,10 +521,6 @@ def build_torches(C, Cl, M):
     for x in (STATIONS_X[0] - 2.6, (STATIONS_X[1] + STATIONS_X[2]) / 2, (STATIONS_X[3] + STATIONS_X[4]) / 2,
               STATIONS_X[-1] + 2.6):
         brazier(x, 1.6)
-    # on the balcony corners
-    for s in (-1, 1):
-        brazier(AISLE_X + s * (BALCONY_W / 2 - 0.2), Y_N - BALCONY_D + 0.2 - 0.0, h=BALCONY_Z + 1.05 + 0.15, s=0.55) \
-            if False else None
     iron.finish("Torch_Iron", M["iron"], C)
     wood.finish("Torch_Wood", M["wood_dark"], C)
     f1 = fl.finish("Torch_Flames", M["flame"], C)
@@ -638,14 +630,14 @@ def build_atmosphere(Ca, M):
             b.quad((bot[0] - dx, bot[1] - dy, bot[2]), (bot[0] + dx, bot[1] + dy, bot[2]),
                    (top[0] + dx, top[1] + dy, top[2]), (top[0] - dx, top[1] - dy, top[2]))
 
-    for _ in range(2600):
-        streak(rnd.uniform(X_W, X_E), rnd.uniform(Y_S, Y_N), rnd.uniform(0.3, 14), rnd.uniform(0.5, 1.0))
+    for _ in range(1400):
+        streak(rnd.uniform(X_W, X_E), rnd.uniform(Y_S, Y_N), rnd.uniform(0.3, 14), rnd.uniform(0.4, 0.8), w=0.01)
     for (cx, cy, cz, yd) in ((AISLE_X, -30.0, 4.0, +1), (0.0, 1.0, 2.2, -1), (AISLE_X + 2.5, 4.0, 1.0, +1)):
-        for _ in range(900):
-            d = rnd.uniform(1.5, 14)
+        for _ in range(260):
+            d = rnd.uniform(3.0, 16)
             streak(cx + rnd.uniform(-0.55, 0.55) * d, cy + yd * d, cz + rnd.uniform(-1.5, 4.0) + (d * 0.4 if yd > 0 and cz < 2 else 0),
-                   rnd.uniform(0.25, 0.6) * (0.6 + d / 14), w=0.006 + d * 0.0006)
-    rain = b.finish("Rain_Streaks", et.alpha_flat("Rain", (0.72, 0.78, 0.86), 0.32, strength=1.0), Ca)
+                   rnd.uniform(0.15, 0.35) * (0.6 + d / 14), w=0.0035 + d * 0.0005)
+    rain = b.finish("Rain_Streaks", et.alpha_flat("Rain", (0.70, 0.76, 0.84), 0.13, strength=1.0), Ca)
     me = rain.data
     uv = me.uv_layers.new()
     for p in me.polygons:

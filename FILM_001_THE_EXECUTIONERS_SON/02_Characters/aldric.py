@@ -16,7 +16,7 @@ from mpfb_tools import build_human, equip
 from stylize import restyle_materials
 from look import toon, flat
 import costume_aldric as C
-from costume_aldric import lin, Shaped, shell, drape, lock_mesh, blob, box, bind_bone, bind_nearest, paint_skin, poly_dist
+from costume_aldric import set_attr, two_tone, lin, Shaped, shell, drape, lock_mesh, blob, box, bind_bone, bind_nearest, paint_skin, poly_dist
 
 MACRO = {
     "gender": 1.0, "age": 0.68, "muscle": 0.85, "weight": 0.72, "height": 0.62, "proportions": 1.0,
@@ -77,6 +77,7 @@ def mats():
     P = PAL
     M = {}
     M["hair"] = toon("Aldric_hair", P["hair"], P["hair_sh"], hi=P["hair_hi"], rim_amt=0.25, paint=0.1)
+    two_tone(M["hair"], P["grey_sh"], P["grey"], P["grey_hi"])
     M["grey"] = toon("Aldric_grey", P["grey"], P["grey_sh"], hi=P["grey_hi"], rim_amt=0.25, paint=0.1)
     M["cloak"] = toon("Aldric_cloak", P["cloak"], P["cloak_sh"], hi=P["cloak_hi"], rim_amt=0.3, paint=0.14)
     M["leather"] = toon("Aldric_leather", P["leather"], P["leather_sh"], hi=P["leather_hi"], rim_amt=0.3, paint=0.14)
@@ -205,7 +206,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     def hair_off(i):
         p = S.co[i]
         h = hairline(p)
-        return 0.004 + 0.016 * smoothstep(h, h + 0.06, p.z)
+        return 0.004 + 0.010 * smoothstep(h, h + 0.06, p.z)
 
     def hair_def(co, n, i):
         r = abs(math.sin(phi(co) * 13))
@@ -220,27 +221,37 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
             return 1                                   # grey streaks combed back
         return 0
 
-    hair = shell(S, "Aldric_hair", keep_hair, [M["hair"], M["grey"]], rig, offset=hair_off, thickness=0.006,
-                 smooth=2, clear=0.004, subd=1, only=("head",), deform=hair_def, matidx=hair_mat)
+    def hair_tone(c):
+        side = abs(c.x) / sx
+        t = smoothstep(0.5, 0.78, side) * smoothstep(front_hl + 0.075, front_hl + 0.02, c.z) * (1 - smoothstep(0.6, 0.85, fb(c)))
+        ph = phi(c)
+        t = max(t, 0.75 * smoothstep(0.82, 0.97, math.sin(ph * 11 + 2 * math.sin(ph * 3))))
+        return t
+
+    hair = shell(S, "Aldric_hair", keep_hair, [M["hair"]], rig, offset=hair_off, thickness=0.006,
+                 smooth=2, clear=0.004, subd=1, only=("head",), deform=hair_def)
+    set_attr(hair, hair_tone)
     objs.append(hair)
 
     # topknot: lumpy twisted bun + tie + spiky tufts
-    knot = blob("Aldric_topknot", bun + Vector((0, 0.004, 0.018)), (0.046, 0.042, 0.04), [M["hair"], M["grey"]],
-                rot=(math.radians(-25), 0, 0), bump=0.14, grooves=9, groove_amt=0.18, seed=2.0,
-                matidx=lambda c, f: 1 if noise.noise(c * 60) > 0.35 else 0)
+    knot = blob("Aldric_topknot", bun + Vector((0, 0.004, 0.018)), (0.046, 0.042, 0.04), [M["hair"]],
+                rot=(math.radians(-25), 0, 0), bump=0.14, grooves=9, groove_amt=0.18, seed=2.0)
+    set_attr(knot, lambda c: 0.8 * smoothstep(0.25, 0.6, noise.noise(c * 45)))
     objs.append(knot)
     tie = blob("Aldric_hairtie", bun + Vector((0, 0.0, -0.006)), (0.03, 0.028, 0.011), [M["leather_dk"]],
                rot=(math.radians(-25), 0, 0), bump=0.05)
     objs.append(tie)
     rnd = random.Random(7)
     top = bun + Vector((0, 0.004, 0.05))
-    for k, (dx, dy, dz) in enumerate(((0.035, 0.03, 0.035), (-0.04, 0.02, 0.03), (0.0, 0.055, 0.02), (0.02, -0.01, 0.045),
-                                      (-0.02, 0.045, 0.04))):
-        root = bun + Vector((dx * 0.4, dy * 0.3, 0.035))
+    for k, (dx, dy, dz) in enumerate(((0.03, 0.04, 0.012), (-0.035, 0.035, 0.008), (0.0, 0.06, -0.01), (0.012, 0.02, 0.022),
+                                      (-0.014, 0.05, 0.018))):
+        root = bun + Vector((dx * 0.3, dy * 0.2 - 0.005, 0.04))
         tip = root + Vector((dx, dy, dz))
-        midp = (root + tip) / 2 + Vector((0, 0, 0.012))
-        objs.append(lock_mesh(f"Aldric_tuft{k}", [root, midp, tip], 0.022, 0.008, [M["hair"]],
-                              up=lambda t, c: (0, 1, 0.3), taper=0.95))
+        midp = (root + tip) / 2 + Vector((0, 0, 0.014))
+        tuft = lock_mesh(f"Aldric_tuft{k}", [root, midp, tip], 0.026, 0.009, [M["hair"]],
+                         up=lambda t, c: (0, -0.3, 1), taper=0.97)
+        set_attr(tuft, lambda c, k=k: 0.7 if k in (1, 3) else 0.1)
+        objs.append(tuft)
     # loose strands over the forehead / temples (character's right = -x gets two, left gets one)
     for k, (x0, x1, drop, w) in enumerate(((-0.035, -0.058, 0.075, 0.016), (-0.012, -0.03, 0.055, 0.012),
                                            (0.05, 0.07, 0.07, 0.013))):
@@ -248,10 +259,12 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
         pts = []
         for t in (0.0, 0.3, 0.6, 1.0):
             guess = Vector((x0 + (x1 - x0) * t, L.front + 0.01, front_hl + 0.015 - drop * t))
-            sp, n = S.surf(guess, 0.012 + 0.006 * math.sin(t * math.pi))
+            sp, n = S.surf(guess, 0.012 + 0.02 * math.sin(t * math.pi * 0.8))
             pts.append(sp)
-        objs.append(lock_mesh(f"Aldric_strand{k}", pts, w, 0.004, [M["hair"] if k != 2 else M["grey"]],
-                              up=lambda t, c: (c - hc).normalized(), taper=0.9, twist=0.6))
+        st = lock_mesh(f"Aldric_strand{k}", pts, w, 0.004, [M["hair"]],
+                       up=lambda t, c: (c - hc).normalized(), taper=0.9, twist=0.6)
+        set_attr(st, lambda c, k=k: 0.75 if k == 2 else 0.15)
+        objs.append(st)
 
     # ---- beard
     ear_fx = L.ears_lo.y        # front of the ear
@@ -259,17 +272,19 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
 
     def beard_line(p):
         ux = abs(p.x)
-        a = smoothstep(L.corner_x, L.ears_lo.x * 0.92, ux)
-        return L.mouth_z + 0.012 + (L.eye_z - 0.022 - L.mouth_z - 0.012) * a ** 0.8
+        a = smoothstep(L.corner_x + 0.004, L.ears_hi.x * 0.88, ux)
+        return L.mouth_z + 0.02 + (L.ears_hi.z - 0.002 - L.mouth_z - 0.02) * a
 
     def keep_beard(i):
         g = S.g[i]
         p = S.co[i]
         hd = g.get("head", 0) + g.get("jaw", 0)
         nk = g.get("neck01", 0) + g.get("neck02", 0) + g.get("neck03", 0)
-        if hd + nk < 0.5 or g.get("ears", 0) > 0.1 or g.get("lips", 0) > 0.05:
+        if hd + nk < 0.5 or g.get("ears", 0) > 0.1 or g.get("lips", 0) > 0.5:
             return False
         if p.y > jaw_back_y:
+            return False
+        if (p - Vector((0, L.hc.y, p.z))).dot(S.n[i]) < 0:     # mouth interior faces inward
             return False
         if hd < 0.5:   # neck: front half, just under the jaw
             return p.y < L.neck.y - 0.01 and p.z > L.chin.z - 0.075
@@ -280,7 +295,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     def beard_off(i):
         p = S.co[i]
         t = smoothstep(L.mouth_z, L.chin.z - 0.01, p.z)
-        return 0.004 + 0.016 * t
+        return 0.006 + 0.016 * t
 
     def beard_def(co, n, i):
         # square it off: gather toward a flat bottom and a flat front
@@ -300,14 +315,38 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
             return 1
         return 0
 
-    beard = shell(S, "Aldric_beard", keep_beard, [M["hair"], M["grey"]], rig, offset=beard_off, thickness=0.008,
-                  smooth=3, clear=0.003, subd=1, only=("head", "jaw", "neck"), deform=beard_def, matidx=beard_mat)
+    def beard_tone(c):
+        g = noise.noise(Vector((c.x * 70, c.y * 30, c.z * 12)))
+        t = smoothstep(L.mouth_z - 0.008, L.mouth_z - 0.04, c.z + 0.01 * g)
+        t = max(t, 0.6 * smoothstep(0.2, 0.5, g) * smoothstep(L.corner_x + 0.01, L.corner_x + 0.03, abs(c.x)))
+        return 0.9 * t
+
+    if os.environ.get("ALDRIC_PROBE"):
+        ids = [i for i in L.head_ids if S.co[i].y < -0.03 and S.co[i].z < L.eye_z]
+        print("BEARD cand", len(ids), "kept", sum(1 for i in ids if keep_beard(i)))
+        for i in ids[::40]:
+            p = S.co[i]; g = S.g[i]
+            print("BV", [round(x, 3) for x in p], round(beard_line(p), 3), {k: round(w, 2) for k, w in g.items() if w > 0.05}, keep_beard(i))
+    beard = shell(S, "Aldric_beard", keep_beard, [M["hair"]], rig, offset=beard_off, thickness=0.008,
+                  smooth=3, clear=0.003, subd=1, only=("head", "jaw", "neck"), deform=beard_def)
+    set_attr(beard, beard_tone)
+    if os.environ.get("ALDRIC_PROBE"):
+        lo_, hi_, pts_ = _eval_bbox(beard)
+        print("BEARDOBJ", len(beard.data.vertices), [round(x, 3) for x in lo_], [round(x, 3) for x in hi_])
+        for zz in range(16, 19):
+            band = [q for q in pts_ if zz / 10 + 0.0 <= q.z < zz / 10 + 0.1]
+        import collections
+        hist = collections.Counter(round(q.z, 2) for q in beard.data.vertices for q in [q.co])
+        print("BEARDZ", sorted(hist.items()))
+        for q in pts_[::15]:
+            loc, nrm, idx, d = S.bvh.find_nearest(q)
+            print("BD", [round(x, 3) for x in q], round((q - loc).dot(nrm), 4), [round(x, 2) for x in nrm])
     objs.append(beard)
     # hanging squared beard mass under the chin
     bm_c = Vector((0, L.chin_front.y + 0.04, L.chin.z - 0.02))
-    mass = blob("Aldric_beardmass", bm_c, (0.062, 0.042, 0.045), [M["grey"], M["hair"]], bump=0.1, bump_scale=6,
-                grooves=0, flat_bottom=-0.55, seed=5.0,
-                matidx=lambda c, f: 1 if noise.noise(Vector((c.x * 90, 0, c.z * 10))) > 0.3 else 0)
+    mass = blob("Aldric_beardmass", bm_c, (0.062, 0.042, 0.045), [M["hair"]], bump=0.1, bump_scale=6,
+                grooves=0, flat_bottom=-0.55, seed=5.0)
+    set_attr(mass, lambda c: 0.95 - 0.5 * smoothstep(0.2, 0.5, noise.noise(Vector((c.x * 90, 0, c.z * 10)))))
     objs.append(mass)
     # moustache: two heavy drooping locks joining the beard
     nose_base_z = L.nose_tip.z - 0.016
@@ -317,8 +356,10 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
                        (L.corner_x + 0.008, L.mouth_z - 0.024)):
             sp, n = S.surf(Vector((s * x, L.lips_lo.y, z)), 0.007)
             pts.append(sp)
-        objs.append(lock_mesh(f"Aldric_moustache{s}", pts, 0.02, 0.009, [M["hair"]],
-                              up=lambda t, c: (c - Vector((0, hc.y, c.z))).normalized(), taper=0.6, root_taper=0.2))
+        mo = lock_mesh(f"Aldric_moustache{s}", pts, 0.024, 0.011, [M["hair"]],
+                       up=lambda t, c: (c - Vector((0, hc.y, c.z))).normalized(), taper=0.45, root_taper=0.15)
+        set_attr(mo, lambda c: 0.35 * smoothstep(L.mouth_z, L.mouth_z - 0.025, c.z) + 0.1)
+        objs.append(mo)
 
     # ---- brows: sculpted heavy brows on the brow ridge; LEFT brow (+x) cut by the scar
     from mathutils.kdtree import KDTree
@@ -432,11 +473,11 @@ def build_costume(body, rig, S, L, M):
     # trousers
     def keep_trousers(i):
         p = S.co[i]
-        return S.gsum(i, legp) > 0.5 and S.gsum(i, ("foot", "toe")) < 0.3 and p.z < L.hip_z + 0.02
+        return S.gsum(i, legp) > 0.5 and S.gsum(i, ("foot", "toe")) < 0.3 and L.boot_top - 0.04 < p.z < L.hip_z + 0.02
     objs.append(shell(S, "Aldric_trousers", keep_trousers, [M["trousers"]], rig, offset=0.006, thickness=0.003,
                       smooth=2, clear=0.005))
     # boots (mid-calf, rolled top)
-    boot_top = L.ankle_z + 0.3
+    boot_top = L.boot_top
 
     def keep_boot(i):
         p = S.co[i]
@@ -446,8 +487,9 @@ def build_costume(body, rig, S, L, M):
         if co.z > boot_top - 0.035:
             co = co + n * 0.006 * smoothstep(boot_top - 0.035, boot_top - 0.01, co.z)
         return co
-    objs.append(shell(S, "Aldric_boots", keep_boot, [M["leather_dk"]], rig, offset=0.013, thickness=0.005,
-                      smooth=8, clear=0.011, deform=boot_def))
+    if L.boots is None:
+        objs.append(shell(S, "Aldric_boots", keep_boot, [M["leather_dk"]], rig, offset=0.013, thickness=0.005,
+                          smooth=8, clear=0.011, deform=boot_def))
 
     # leather jerkin: chest to hips, open V neck, sleeveless
     zV = L.torso_hi.z - 0.10
@@ -566,11 +608,27 @@ def build_costume(body, rig, S, L, M):
 
 def build():
     body, rig = build_human("Aldric", MACRO, FACE)
+    if os.environ.get("ALDRIC_SHOTS"):
+        C.only_shots(os.environ["ALDRIC_SHOTS"].split(","))
     parts = equip(body, skin=None, eyes="brown", eyebrows="eyebrow010", eyelashes="eyelashes02", hair=None)
     skin = restyle_materials(body, parts, PAL)
+    boots = None
+    try:   # CC0 MakeHuman boots, fitted and weighted by MPFB, repainted as worn leather
+        from mpfb_tools import _svc, data_dir
+        HS = _svc()[0]
+        boots = HS.add_mhclo_asset(os.path.join(data_dir(), "clothes", "shoes03", "shoes03.mhclo"), body,
+                                   asset_type="Clothes")
+        boots.name = "Aldric_boots"
+    except Exception as ex:
+        print("boots fallback:", ex)
     M = mats()
+    if boots:
+        boots.data.materials.clear()
+        boots.data.materials.append(M["leather_dk"])
     S = Shaped(body)
     L = Landmarks(S, rig, parts)
+    L.boots = boots
+    L.boot_top = _eval_bbox(boots)[1].z if boots else L.ankle_z + 0.3
     L.report()
     head_objs = build_head(body, rig, S, L, M, skin, parts)
     for o in head_objs:

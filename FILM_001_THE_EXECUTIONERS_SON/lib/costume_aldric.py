@@ -526,3 +526,58 @@ def drape(S, name, mats, rig, c, z_top, z_bot, theta, rows=40, cols=48, margin=0
     _set_weights(o, None, W)
     add_armature(o, rig)
     return finish(o, mats, thickness, subd, offset=0.0), pts
+
+
+# ------------------------------------------------------------------ two-tone painted materials
+def set_attr(obj, fn, name="tone"):
+    """Store fn(world_co) (0..1) per vertex as a point colour attribute (for two_tone materials)."""
+    me = obj.data
+    mw = obj.matrix_world
+    ca = me.color_attributes.new(name, "FLOAT_COLOR", "POINT")
+    for i, v in enumerate(me.vertices):
+        f = max(0.0, min(1.0, fn(mw @ v.co)))
+        ca.data[i].color = (f, f, f, 1.0)
+    return ca
+
+
+def two_tone(mat, shadow, base, hi, name="tone"):
+    """Second colour scheme for a look.toon material, blended by a point attribute (painted streaks
+    such as grey in hair and beard) - smooth across faces, deforms with the mesh."""
+    nt = mat.node_tree
+    ramp = [n for n in nt.nodes if n.type == "VALTORGB"][0]
+    r2 = nt.nodes.new("ShaderNodeValToRGB")
+    r2.color_ramp.interpolation = ramp.color_ramp.interpolation
+    els = ramp.color_ramp.elements
+    while len(r2.color_ramp.elements) < len(els):
+        r2.color_ramp.elements.new(0.5)
+    colsB = [shadow, base, base, hi]
+    for k, e in enumerate(els):
+        r2.color_ramp.elements[k].position = e.position
+        r2.color_ramp.elements[k].color = (*colsB[min(k, 3)], 1)
+    nt.links.new(ramp.inputs[0].links[0].from_socket, r2.inputs[0])
+    at = nt.nodes.new("ShaderNodeAttribute")
+    at.attribute_name = name
+    at.attribute_type = "GEOMETRY"
+    bw = nt.nodes.new("ShaderNodeRGBToBW")
+    nt.links.new(at.outputs["Color"], bw.inputs[0])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MIX"
+    nt.links.new(bw.outputs[0], mix.inputs["Factor"])
+    outs = [l.to_socket for l in ramp.outputs[0].links]
+    nt.links.new(ramp.outputs[0], mix.inputs["A"])
+    nt.links.new(r2.outputs[0], mix.inputs["B"])
+    for s in outs:
+        nt.links.new(mix.outputs["Result"], s)
+    return mat
+
+
+def only_shots(names):
+    """Debug speed-up for tools/char_sheet.py: shots whose output path doesn't contain one of `names`
+    render at 1% size."""
+    def pre(sc, *a):
+        fp = sc.render.filepath
+        on = any(n in fp for n in names)
+        sc.render.resolution_percentage = 100 if on else 1
+        sc.render.use_freestyle = on
+    bpy.app.handlers.render_init.append(pre)

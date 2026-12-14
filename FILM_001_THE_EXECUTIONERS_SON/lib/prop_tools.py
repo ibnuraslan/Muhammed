@@ -80,14 +80,12 @@ def empty(name, loc=(0, 0, 0), parent=None, size=0.1):
 
 
 def set_color_attr(o, fn, name="paint"):
-    """Per-corner colour attribute from fn(world-ish local co, normal) -> (r,g,b)."""
+    """Per-corner colour attribute from fn(local co, normal) -> (r,g,b), evaluated once per vertex."""
     me = o.data
     ca = me.color_attributes.get(name) or me.color_attributes.new(name, "FLOAT_COLOR", "CORNER")
-    for poly in me.polygons:
-        for li in poly.loop_indices:
-            v = me.vertices[me.loops[li].vertex_index]
-            c = fn(v.co, v.normal)
-            ca.data[li].color = (*c, 1.0)
+    cols = [(*fn(v.co, v.normal), 1.0) for v in me.vertices]
+    for lp in me.loops:
+        ca.data[lp.index].color = cols[lp.vertex_index]
     return ca
 
 
@@ -342,11 +340,15 @@ def add_spec(m, color=(1.0, 0.97, 0.9), rough=0.25, lo=0.25, hi=0.45, amount=1.0
     nz.inputs["Scale"].default_value = 90.0
     nz.inputs["Detail"].default_value = 2.0
     l.new(tc.outputs["Object"], nz.inputs["Vector"])
+    br = n.new("ShaderNodeMath")
+    br.operation = "MULTIPLY_ADD"
+    br.inputs[1].default_value = 0.35
+    br.inputs[2].default_value = 0.82
+    l.new(nz.outputs["Fac"], br.inputs[0])
     ad = n.new("ShaderNodeMath")
-    ad.operation = "MULTIPLY_ADD"
-    ad.inputs[1].default_value = 0.25 * (hi - lo) + 0.05
-    l.new(nz.outputs["Fac"], ad.inputs[0])
-    l.new(bw.outputs[0], ad.inputs[2])
+    ad.operation = "MULTIPLY"
+    l.new(br.outputs[0], ad.inputs[0])
+    l.new(bw.outputs[0], ad.inputs[1])
     mr = n.new("ShaderNodeMapRange")
     mr.inputs["From Min"].default_value = lo
     mr.inputs["From Max"].default_value = hi
@@ -567,3 +569,100 @@ def ellipsoid_mesh(name, loc, radii, mat, parent=None, seg=16, rings=10):
     for v in bm.verts:
         v.co = Vector((v.co.x * radii[0], v.co.y * radii[1], v.co.z * radii[2])) + Vector(loc)
     return mesh_obj(name, bm, mat, parent)
+
+
+def add_droplets(m, scale=55.0, keep=0.55, size=0.32, stretch=2.4, hi=(1.0, 1.0, 1.0)):
+    """Painted rain droplets (no geometry, so no ink outlines): sparse voronoi cells become small drops,
+    each with a darker meniscus ring and a bright painted catch-light. The Mapping node is named
+    'rain_offset': animate its Location Z (object space, metres*scale) to make the drops run down."""
+    n, l, src, dst = _splice(m)
+    tc = n.new("ShaderNodeTexCoord")
+    mp = n.new("ShaderNodeMapping")
+    mp.name = mp.label = "rain_offset"
+    mp.inputs["Scale"].default_value = (scale, scale, scale / stretch)
+    l.new(tc.outputs["Object"], mp.inputs["Vector"])
+    vo = n.new("ShaderNodeTexVoronoi")
+    vo.inputs["Scale"].default_value = 1.0
+    vo.inputs["Randomness"].default_value = 0.9
+    l.new(mp.outputs[0], vo.inputs["Vector"])
+    # keep only some cells
+    sep = n.new("ShaderNodeSeparateColor")
+    l.new(vo.outputs["Color"], sep.inputs[0])
+    kp = n.new("ShaderNodeMath")
+    kp.operation = "LESS_THAN"
+    kp.inputs[1].default_value = keep
+    l.new(sep.outputs[0], kp.inputs[0])
+    # per-cell size variation
+    sz = n.new("ShaderNodeMath")
+    sz.operation = "MULTIPLY_ADD"
+    sz.inputs[1].default_value = size * 0.8
+    sz.inputs[2].default_value = size * 0.45
+    l.new(sep.outputs[1], sz.inputs[0])
+    body = n.new("ShaderNodeMath")
+    body.operation = "LESS_THAN"
+    l.new(vo.outputs["Distance"], body.inputs[0])
+    l.new(sz.outputs[0], body.inputs[1])
+    bodyk = n.new("ShaderNodeMath")
+    bodyk.operation = "MULTIPLY"
+    l.new(body.outputs[0], bodyk.inputs[0])
+    l.new(kp.outputs[0], bodyk.inputs[1])
+    # ring = body minus inner
+    inner_r = n.new("ShaderNodeMath")
+    inner_r.operation = "MULTIPLY"
+    inner_r.inputs[1].default_value = 0.62
+    l.new(sz.outputs[0], inner_r.inputs[0])
+    inner = n.new("ShaderNodeMath")
+    inner.operation = "LESS_THAN"
+    l.new(vo.outputs["Distance"], inner.inputs[0])
+    l.new(inner_r.outputs[0], inner.inputs[1])
+    ring = n.new("ShaderNodeMath")
+    ring.operation = "SUBTRACT"
+    ring.use_clamp = True
+    l.new(bodyk.outputs[0], ring.inputs[0])
+    l.new(inner.outputs[0], ring.inputs[1])
+    # catch-light: a small dot offset up-left inside the drop
+    pos = n.new("ShaderNodeVectorMath")
+    pos.operation = "SUBTRACT"
+    l.new(mp.outputs[0], pos.inputs[0])
+    l.new(vo.outputs["Position"], pos.inputs[1])
+    off = n.new("ShaderNodeVectorMath")
+    off.operation = "ADD"
+    off.inputs[1].default_value = (0.12, 0.0, -0.10)
+    l.new(pos.outputs[0], off.inputs[0])
+    dl = n.new("ShaderNodeVectorMath")
+    dl.operation = "LENGTH"
+    l.new(off.outputs[0], dl.inputs[0])
+    dot_r = n.new("ShaderNodeMath")
+    dot_r.operation = "MULTIPLY"
+    dot_r.inputs[1].default_value = 0.30
+    l.new(sz.outputs[0], dot_r.inputs[0])
+    dot = n.new("ShaderNodeMath")
+    dot.operation = "LESS_THAN"
+    l.new(dl.outputs["Value"], dot.inputs[0])
+    l.new(dot_r.outputs[0], dot.inputs[1])
+    dotk = n.new("ShaderNodeMath")
+    dotk.operation = "MULTIPLY"
+    l.new(dot.outputs[0], dotk.inputs[0])
+    l.new(bodyk.outputs[0], dotk.inputs[1])
+    # compose: drop body slightly darker+cooler, ring darker, catch-light white
+    m1 = n.new("ShaderNodeMix")
+    m1.data_type = "RGBA"
+    m1.blend_type = "MULTIPLY"
+    l.new(bodyk.outputs[0], m1.inputs["Factor"])
+    l.new(src, m1.inputs["A"])
+    m1.blend_type = "SCREEN"
+    m1.inputs["B"].default_value = (0.10, 0.13, 0.17, 1)
+    m2 = n.new("ShaderNodeMix")
+    m2.data_type = "RGBA"
+    m2.blend_type = "MULTIPLY"
+    l.new(ring.outputs[0], m2.inputs["Factor"])
+    l.new(m1.outputs["Result"], m2.inputs["A"])
+    m2.inputs["B"].default_value = (0.7, 0.75, 0.85, 1)
+    m3 = n.new("ShaderNodeMix")
+    m3.data_type = "RGBA"
+    m3.blend_type = "MIX"
+    l.new(dotk.outputs[0], m3.inputs["Factor"])
+    l.new(m2.outputs["Result"], m3.inputs["A"])
+    m3.inputs["B"].default_value = (*hi, 1)
+    l.new(m3.outputs["Result"], dst)
+    return m

@@ -395,3 +395,35 @@ def cast_in(bvh, origin, target, maxd=1.0):
     dist = d.length
     hit, nrm, idx, dd = bvh.ray_cast(origin, d.normalized(), maxd if maxd else dist)
     return hit, nrm
+
+
+def alpha_card_material(name, color, image_path, cutoff=0.35):
+    """Flat painted colour, but shaped by the alpha of an MPFB card texture (lashes, brows), so the card
+    does not render as a solid strip."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    n, l = nt.nodes, nt.links
+    n.clear()
+    out = n.new("ShaderNodeOutputMaterial")
+    tex = n.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(image_path, check_existing=True)
+    gt = n.new("ShaderNodeMath")
+    gt.operation = "GREATER_THAN"
+    gt.inputs[1].default_value = cutoff
+    l.new(tex.outputs["Alpha"], gt.inputs[0])
+    em = n.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (*color, 1)
+    tr = n.new("ShaderNodeBsdfTransparent")
+    mx = n.new("ShaderNodeMixShader")
+    l.new(gt.outputs[0], mx.inputs[0])
+    l.new(tr.outputs[0], mx.inputs[1])
+    l.new(em.outputs[0], mx.inputs[2])
+    l.new(mx.outputs[0], out.inputs[0])
+    for attr, v in (("surface_render_method", "DITHERED"), ("blend_method", "HASHED")):
+        if hasattr(m, attr):
+            try:
+                setattr(m, attr, v)
+            except Exception:
+                pass
+    return m

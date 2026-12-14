@@ -16,15 +16,17 @@ from mpfb_tools import build_human, equip
 from stylize import restyle_materials, attach, extract_region
 from look import toon, flat
 from costume_tomas import (Shaped, shell, overlay, weave, paint_marks, lock_mesh, bind_nearest, bone_parent,
-                           to_mesh, add_armature)
+                           to_mesh, add_armature, alpha_card_material)
 
 MACRO = {
-    "gender": 1.0, "age": 0.43, "muscle": 0.38, "weight": 0.22, "height": 0.42, "proportions": 0.85,
+    "gender": 1.0, "age": 0.43, "muscle": 0.38, "weight": 0.22, "height": 0.5, "proportions": 0.85,
     "race": {"caucasian": 0.7, "asian": 0.1, "african": 0.2},
 }
 EXPR = "expression/units/caucasian/"
 FACE = {   # soft oval face, big eyes, straight brows, long neck, narrow shoulders
-    "head/head-oval": 0.8,
+    "head/head-oval": 0.6,
+    "chin/chin-height-decr": 0.3,
+    "head/head-scale-vert-decr": 0.15,
     "head/head-scale-horiz-decr": 0.15,
     "chin/chin-width-decr": 0.4,
     "chin/chin-prominent-decr": 0.2,
@@ -44,14 +46,13 @@ FACE = {   # soft oval face, big eyes, straight brows, long neck, narrow shoulde
     # fear: inner brows up, eyes wide, lips parted
     EXPR + "eyebrows-left-inner-up": 0.85, EXPR + "eyebrows-right-inner-up": 0.85,
     EXPR + "eye-left-opened-up": 0.35, EXPR + "eye-right-opened-up": 0.35,
-    EXPR + "mouth-open": 0.12,
-    EXPR + "mouth-depression-retraction": 0.25,
+    EXPR + "mouth-open": 0.05,
 }
 PAL = {
-    "skin": (0.60, 0.40, 0.29), "skin_shadow": (0.22, 0.09, 0.11), "rim": (1.0, 0.66, 0.45),
+    "skin": (0.42, 0.25, 0.15), "skin_shadow": (0.15, 0.065, 0.06), "rim": (1.0, 0.66, 0.45),
     "brow": (0.06, 0.035, 0.025), "lash": (0.03, 0.02, 0.02),
-    "hair": (0.085, 0.048, 0.03), "hair_sh": (0.018, 0.010, 0.012), "hair_hi": (0.26, 0.15, 0.085),
-    "linen": (0.48, 0.41, 0.31), "linen_sh": (0.13, 0.12, 0.15), "dirt": (0.20, 0.15, 0.09),
+    "hair": (0.021, 0.012, 0.008), "hair_sh": (0.004, 0.003, 0.004), "hair_hi": (0.075, 0.045, 0.03),
+    "linen": (0.27, 0.235, 0.175), "linen_sh": (0.075, 0.07, 0.085), "dirt": (0.10, 0.075, 0.045),
     "trousers": (0.10, 0.06, 0.035), "trousers_sh": (0.025, 0.018, 0.022),
     "rope": (0.36, 0.27, 0.15), "rope_sh": (0.09, 0.06, 0.05),
     "hood": (0.04, 0.037, 0.046), "hood_sh": (0.008, 0.008, 0.014),
@@ -68,8 +69,15 @@ def build(hooded=None, bound=True, seed=7):
         hooded = bool(os.environ.get("TOMAS_HOODED"))
     random.seed(seed)
     body, rig = build_human("Tomas", MACRO, FACE)
-    parts = equip(body, skin=None, eyes="brown", eyebrows="eyebrow006", eyelashes="eyelashes02", hair=None)
+    parts = equip(body, skin=None, eyes="brown", eyebrows="eyebrow001", eyelashes="eyelashes01", hair=None)
     skin = restyle_materials(body, parts, PAL)
+    D = "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data"
+    if parts.get("eyelashes"):
+        parts["eyelashes"].data.materials.clear()
+        parts["eyelashes"].data.materials.append(alpha_card_material("Tomas_lashes", PAL["lash"], D + "/eyelashes/eyelashes01/eyelashes01.png", 0.5))
+    if parts.get("eyebrows"):
+        parts["eyebrows"].data.materials.clear()
+        parts["eyebrows"].data.materials.append(alpha_card_material("Tomas_brows", PAL["brow"], D + "/eyebrows/eyebrow001/eyebrow001.png", 0.25))
     S = Shaped(body)
 
     # ---------------------------------------------------------- landmarks (shaped body)
@@ -100,12 +108,14 @@ def build(hooded=None, bound=True, seed=7):
     loc, nrm, _, _ = S.bvh.ray_cast(Vector((cheek.x, fy - 0.3, cheek.z)), Vector((0, 1, 0)))
     cheek = loc if loc else Vector((cheek.x, fy + 0.02, cheek.z))
     forehead = S.bvh.ray_cast(Vector((hc.x - side_L * 0.03, fy - 0.3, eye_z + 0.05)), Vector((0, 1, 0)))[0]
+    cheek2 = S.bvh.ray_cast(Vector((eyeR.x - side_L * 0.01, fy - 0.3, eyeR.z - 0.04)), Vector((0, 1, 0)))[0]
     jaw = S.bvh.ray_cast(Vector((hc.x - side_L * 0.035, fy - 0.3, mouth_z - 0.03)), Vector((0, 1, 0)))[0]
     marks = [
-        {"c": cheek, "r": Vector((0.024, 0.03, 0.018)), "col": (0.34, 0.10, 0.20), "a": 1.0, "front": True},   # bruise
-        {"c": cheek + Vector((side_L * 0.006, 0, 0.004)), "r": Vector((0.014, 0.03, 0.006)), "col": (0.62, 0.12, 0.08), "a": 1.4, "front": True},  # graze
+        {"c": cheek, "r": Vector((0.024, 0.03, 0.018)), "col": (0.25, 0.08, 0.13), "a": 0.9, "front": True},   # bruise
+        {"c": cheek + Vector((side_L * 0.006, 0, 0.004)), "r": Vector((0.014, 0.03, 0.006)), "col": (0.55, 0.10, 0.06), "a": 1.3, "front": True},  # graze
         {"c": forehead, "r": Vector((0.02, 0.03, 0.012)), "col": (0.28, 0.18, 0.10), "a": 0.7, "front": True},   # mud
         {"c": jaw, "r": Vector((0.025, 0.03, 0.012)), "col": (0.28, 0.18, 0.10), "a": 0.6, "front": True},
+        {"c": cheek2, "r": Vector((0.018, 0.03, 0.01)), "col": (0.26, 0.17, 0.09), "a": 0.55, "front": True},
         {"c": Vector((0, 0, 0.0)), "r": Vector((2.0, 2.0, 0.16)), "col": (0.22, 0.14, 0.08), "a": 0.9},          # muddy feet
     ]
     paint_marks(body, skin, S, marks)
@@ -122,7 +132,8 @@ def build(hooded=None, bound=True, seed=7):
 
     # ---------------------------------------------------------- shirt
     linen = toon("Tomas_linen", PAL["linen"], PAL["linen_sh"], rim_amt=0.25, paint=0.12)
-    overlay(linen, PAL["dirt"], scale=3.5, lo=0.52, hi=0.66, amount=0.75, seed=1.3)
+    overlay(linen, PAL["dirt"], scale=3.0, lo=0.47, hi=0.62, amount=0.8, seed=1.3)
+    overlay(linen, PAL["dirt"], scale=1.2, lo=0.3, hi=0.75, amount=0.45, seed=6.6, coord="Object")
     overlay(linen, (0.30, 0.25, 0.18), scale=9.0, lo=0.55, hi=0.62, amount=0.45, seed=4.1)
     neck_base = nlo.z
     cx = hc.x
@@ -131,7 +142,7 @@ def build(hooded=None, bound=True, seed=7):
         co, g = S.co[i], S.g[i]
         if S.gsum(i, ["neck", "head", "jaw"]) > 0.3:
             return False
-        if co.z < hipz + 0.02 + noise.noise(co * 14) * 0.035:
+        if co.z < hipz - 0.045 + noise.noise(co * 14) * 0.035:
             return False
         if S.gsum(i, ["lowerarm02", "wrist", "finger", "metacarpal"]) > 0.4 + noise.noise(co * 18 + Vector((3, 1, 2))) * 0.3:
             return False
@@ -139,8 +150,13 @@ def build(hooded=None, bound=True, seed=7):
         if dz > 0 and S.n[i].y < -0.1 and abs(co.x - cx) < dz * 0.45 + 0.008:
             return False                       # open V collar
         # tear: a ragged hole on the right side of the belly
-        hole = Vector((cx - side_L * 0.08, 0, hipz + 0.12))
-        if S.n[i].y < 0 and (Vector((co.x, 0, co.z)) - hole).length < 0.03 + noise.noise(co * 30) * 0.012:
+        # tear: a ragged diagonal rip on the right flank
+        hole = Vector((cx - side_L * 0.075, 0, hipz + 0.16))
+        dv = Vector((co.x, 0, co.z)) - hole
+        along = dv.x * 0.8 + dv.z * 0.6
+        across = -dv.x * 0.6 + dv.z * 0.8
+        wid = 0.009 * max(0.0, 1 - (along / 0.05) ** 2) + noise.noise(co * 40) * 0.004
+        if S.n[i].y < 0.1 and abs(along) < 0.05 and abs(across) < wid:
             return False
         return True
 
@@ -249,8 +265,8 @@ def make_hair(S, hc, hlo, hhi, eye_z, ear_mid, elo, ehi, mouth_z, mat, side_L):
     """Base scalp shell + layered sculpted locks flowing from the crown over forehead, ears and nape."""
     cx = hc.x
     cc = Vector((hc.x, hc.y + 0.01, eye_z + 0.01))      # cranium centre for projection rays
-    front_z = eye_z + 0.038
-    side_z = ear_mid + 0.004
+    front_z = eye_z + 0.05
+    side_z = ear_mid - 0.012
     back_z = mouth_z - 0.005
 
     def tip_z(phi):
@@ -295,12 +311,13 @@ def make_hair(S, hc, hlo, hhi, eye_z, ear_mid, elo, ehi, mouth_z, mat, side_L):
         if g.get("head", 0) < 0.4 or g.get("ears", 0) > 0.2:
             return False
         return co.z > cap_z(phi_of(co))
-    cap = extract_region_body(S, "Tomas_hair_cap", scalp, mat, offset=0.012, thickness=0.012)
+    cap = extract_region_body(S, "Tomas_hair_cap", scalp, mat, offset=0.016, thickness=0.014)
 
     crown = proj(Vector((cx, hc.y + 0.35 * (hhi.y - hlo.y) / 2, hhi.z + 0.02)), 0)[0]
     bm = bmesh.new()
 
     def add_lock(phi, tz, w0, base_off, vol, start, swirl, flick, steps=12, lift=0.0):
+        phi = phi + rnd.uniform(-14, 14)
         a = math.radians(phi)
         d = Vector((math.sin(a), -math.cos(a), 0))
         hit = S.bvh.ray_cast(Vector((cx, cc.y, tz)) + d * 0.4, -d)[0]
@@ -322,25 +339,25 @@ def make_hair(S, hc, hlo, hhi, eye_z, ear_mid, elo, ehi, mouth_z, mat, side_L):
             ups.append(n)
             u = k / (steps - 1)
             ws.append(w0 * (1 - 0.88 * u ** 1.4) * (0.75 + 0.25 * math.sin(math.pi * min(1, u * 2))))
-        lock_mesh(bm, pts, ups, ws, thick=0.5)
+        lock_mesh(bm, pts, ups, ws, thick=0.55)
 
     rnd = random.Random(11)
     # layer 1: full coverage, long locks to the hairline
-    n1 = 38
+    n1 = 24
     for i in range(n1):
         phi = -180 + 360 * (i + rnd.uniform(-0.3, 0.3)) / n1
-        add_lock(phi, tip_z(phi) + rnd.uniform(-0.01, 0.006), rnd.uniform(0.017, 0.024), 0.008, 0.02,
+        add_lock(phi, tip_z(phi) + rnd.uniform(-0.01, 0.006), rnd.uniform(0.027, 0.034), 0.010, 0.032,
                  rnd.uniform(0.0, 0.12), rnd.uniform(-0.02, 0.02), rnd.uniform(0.0, 0.004))
     # layer 2: shorter, messier locks on top for volume
-    n2 = 30
+    n2 = 16
     for i in range(n2):
         phi = -180 + 360 * (i + 0.5 + rnd.uniform(-0.4, 0.4)) / n2
-        tz = tip_z(phi) + rnd.uniform(0.0, 0.04)
-        add_lock(phi, tz, rnd.uniform(0.014, 0.02), 0.014, 0.022, rnd.uniform(0.05, 0.2),
+        tz = tip_z(phi) + rnd.uniform(0.0, 0.035)
+        add_lock(phi, tz, rnd.uniform(0.022, 0.03), 0.020, 0.034, rnd.uniform(0.05, 0.2),
                  rnd.uniform(-0.03, 0.03), rnd.uniform(0.002, 0.007), lift=rnd.uniform(0.0, 0.008))
     # fringe: a few heavy locks falling over the forehead (asymmetric, one over the left brow)
-    for phi, dz, w in ((-22, -0.012, 0.02), (-8, -0.02, 0.022), (6, -0.008, 0.02), (18, -0.026, 0.021), (30, -0.012, 0.018)):
-        add_lock(phi * side_L, front_z + dz, w, 0.018, 0.02, 0.1, rnd.uniform(-0.025, 0.025), 0.005)
+    for phi, dz, w in ((-20, 0.004, 0.026), (-4, -0.004, 0.028), (12, 0.006, 0.026), (26, -0.002, 0.024)):
+        add_lock(phi * side_L, front_z + dz, w, 0.022, 0.03, 0.1, rnd.uniform(-0.025, 0.025), 0.005)
     # crown flyaways
     for k in range(7):
         phi = rnd.uniform(-180, 180)

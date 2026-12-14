@@ -48,8 +48,8 @@ def look_at(cam, pos, tgt):
 
 
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
-ground_mat = toon("Check_Ground", (0.09, 0.10, 0.12), (0.025, 0.03, 0.045), paint=0.2)
-bpy.ops.mesh.primitive_plane_add(size=40)
+ground_mat = toon("Check_Ground", (0.045, 0.05, 0.06), (0.012, 0.015, 0.025), paint=0.2)
+bpy.ops.mesh.primitive_plane_add(size=14)
 ground = bpy.context.active_object
 ground.data.materials.append(ground_mat)
 
@@ -64,20 +64,28 @@ def place(o, loc, rz=0.0, rx=0.0, ry=0.0):
 
 def build_all():
     P = props
-    built["platform"] = place(P.make_platform(), (0.0, 2.2, 0))
-    built["block"] = place(P.make_block(), (0.2, 2.2, P.PLATFORM_H), rz=10)
-    built["barrier"] = place(P.make_barrier(), (-3.3, 2.6, 0), rz=8)
-    built["banner"] = place(P.make_banner((0.14, 0.03, 0.04), "cross"), (3.0, 3.2, 3.3))
-    built["banner2"] = place(P.make_banner((0.03, 0.05, 0.10), "crown"), (4.1, 3.3, 3.3))
-    built["spear"] = place(P.make_spear(), (2.2, 2.6, 0), ry=-4)
-    built["spear2"] = place(P.make_spear(), (2.45, 2.8, 0), ry=3, rz=40)
-    built["torch"] = place(P.make_torch(), (-1.8, 3.6, 1.9))
-    built["bell"] = place(P.make_bell(), (-1.0, 3.4, 2.4))
-    built["axe"] = place(P.make_axe(), (-1.25, 0.6, 0.0), rz=-25, ry=-12)
-    built["hood"] = place(P.make_hood(), (-0.45, 0.4, 0.0))
-    built["hood_held"] = place(P.make_hood_held(), (0.15, 0.5, 0.62))
-    built["rope"] = place(P.make_rope_restraints(), (0.7, 0.3, 0.04))
-    built["crown"] = place(P.make_crown(), (1.2, 0.3, 0.0), rz=20)
+    # back: big set pieces
+    built["platform"] = place(P.make_platform(), (-0.2, 3.4, 0))
+    built["block"] = place(P.make_block(), (0.0, 3.4, P.PLATFORM_H), rz=10)
+    built["barrier"] = place(P.make_barrier(), (-3.6, 3.0, 0), rz=8)
+    built["banner"] = place(P.make_banner((0.14, 0.03, 0.04), "cross"), (2.9, 4.6, 3.2))
+    built["banner2"] = place(P.make_banner((0.03, 0.05, 0.10), "crown"), (4.0, 4.7, 3.2))
+    built["spear"] = place(P.make_spear(), (2.0, 2.6, 0), ry=-4)
+    built["spear2"] = place(P.make_spear(), (2.3, 2.8, 0), ry=3, rz=40)
+    built["bell"] = place(P.make_bell(), (-2.2, 4.8, 2.5))
+    # front: hand props on a low display shelf
+    built["axe"] = place(P.make_axe(), (-1.0, 0.05, 0.02), rz=-8, ry=-10)
+    built["hood"] = place(P.make_hood(), (-0.45, 0.0, 0.09), rz=-10)
+    built["hood_held"] = place(P.make_hood_held(), (0.02, 0.0, 0.53), rz=15)
+    built["rope"] = place(P.make_rope_restraints(), (0.40, -0.05, 0.045), rz=-15)
+    built["crown"] = place(P.make_crown(), (0.74, 0.0, 0.0), rz=20)
+    built["torch"] = place(P.make_torch(), (1.12, 0.25, 0.55))
+    # a backing board for the torch to hang on
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(1.12, 0.27, 0.5))
+    wall = bpy.context.active_object
+    wall.scale = (0.4, 0.02, 1.0)
+    wall.data.materials.append(ground_mat)
+    built["wall"] = wall
 
 
 def light_rig():
@@ -93,20 +101,24 @@ else:
 
 if "sheet" in which:
     lr = light_rig()
-    cam.data.lens = 28
-    look_at(cam, (0.0, -5.2, 2.5), (0.2, 1.5, 0.95))
+    cam.data.lens = 26
+    look_at(cam, (0.0, -5.0, 2.3), (0.15, 2.0, 1.05))
     sc.render.filepath = os.path.join(out, "props_sheet.png")
     bpy.ops.render.render(write_still=True)
 
 if "small" in which:
     if "sheet" not in which:
         light_rig()
-    cam.data.lens = 50
-    look_at(cam, (-0.1, -2.4, 1.25), (-0.05, 0.5, 0.35))
+    cam.data.lens = 40
+    look_at(cam, (0.08, -2.6, 1.05), (0.08, 0.0, 0.40))
     sc.render.filepath = os.path.join(out, "props_small.png")
     bpy.ops.render.render(write_still=True)
 
-if "closeup" in which:
+if "closeup" in which and "only_axe" not in which:
+    # separate process (only the axe in memory) - the machine is shared and RAM is tight
+    sys.stdout.flush()
+    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), out, "only_axe", "closeup"])
+elif "closeup" in which:
     for o in list(sc.objects):
         if o.type == "LIGHT":
             bpy.data.objects.remove(o)
@@ -123,9 +135,15 @@ if "closeup" in which:
     sun((8, -78, 0), 4.0, (1.0, 0.78, 0.55), "rake")  # nearly parallel to the blade face
     sun((60, 0, -150), 1.3, (0.45, 0.6, 1.0), "fill")
     sun((115, 0, 20), 2.0, (0.75, 0.85, 1.0), "rim")
+    k = sun((0, 0, 0), 1.6, (0.85, 0.92, 1.0), "kicker")   # mirror-angle kicker so the wet steel catches a highlight
+    # aimed to mirror off the honed bevel (tilted ~10 deg toward the edge), so the face stays dark
+    k.rotation_euler = Vector((0.52, -0.84, -0.14)).to_track_quat("Z", "Y").to_euler()
+    k.data.angle = math.radians(5)
+    k.data.diffuse_factor = 0.0      # highlight only: the painted steel picks it up through its glossy layer
+    k.data.volume_factor = 0.0
     cam.data.lens = 100
     tgt = head + Vector((0.10, 0, -0.07))
-    look_at(cam, tgt + Vector((-0.16, -0.95, 0.16)), tgt)
+    look_at(cam, tgt + Vector((-0.24, -1.42, 0.24)), tgt)
     cam.data.dof.use_dof = False
     sc.render.filepath = os.path.join(out, "axe_closeup.png")
     bpy.ops.render.render(write_still=True)

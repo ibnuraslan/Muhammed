@@ -34,10 +34,18 @@ def _mat(key):
         return m
     if key == "steel":
         m = toon("Prop_Steel", (0.21, 0.23, 0.26), (0.03, 0.04, 0.065), hi=(0.62, 0.67, 0.73),
-                 rim=(0.75, 0.85, 1.0), rim_amt=0.45, paint=0.10, brush=0.06)
+                 rim=(0.75, 0.85, 1.0), rim_amt=0.45, paint=0.03, brush=0.05)
         pt.add_attr_tint(m)
-        pt.add_spec(m, color=(0.92, 0.96, 1.0), rough=0.16, lo=0.16, hi=0.30, amount=1.0, streak=0.55,
+        pt.add_spec(m, color=(0.92, 0.96, 1.0), rough=0.12, lo=0.22, hi=0.34, amount=0.95, streak=0.6,
                     streak_scale=(70, 3))
+    elif key == "steel_wet":
+        m = _mat("steel").copy()
+        m.name = "Prop_SteelWet"
+        pt.add_droplets(m, scale=70.0, keep=0.22)
+    elif key == "steel_edge_wet":
+        m = _mat("steel_edge").copy()
+        m.name = "Prop_SteelEdgeWet"
+        pt.add_droplets(m, scale=70.0, keep=0.22)
     elif key == "steel_edge":
         m = toon("Prop_SteelEdge", (0.46, 0.49, 0.54), (0.11, 0.13, 0.17), hi=(0.92, 0.95, 1.0),
                  rim=(0.85, 0.92, 1.0), rim_amt=0.6, paint=0.05, brush=0.05)
@@ -45,15 +53,15 @@ def _mat(key):
     elif key == "iron":
         m = toon("Prop_Iron", (0.085, 0.09, 0.105), (0.018, 0.02, 0.032), hi=(0.30, 0.32, 0.36),
                  rim=(0.7, 0.8, 1.0), rim_amt=0.35, paint=0.12)
-        pt.add_spec(m, color=(0.75, 0.8, 0.88), rough=0.3, lo=0.3, hi=0.45, amount=0.6)
+        pt.add_spec(m, color=(0.7, 0.75, 0.82), rough=0.3, lo=0.45, hi=0.6, amount=0.5)
     elif key == "handle":
-        m = toon("Prop_AshHandle", (0.13, 0.08, 0.05), (0.035, 0.018, 0.02), hi=(0.26, 0.17, 0.10),
+        m = toon("Prop_AshHandle", (0.105, 0.07, 0.048), (0.03, 0.017, 0.02), hi=(0.22, 0.15, 0.10),
                  paint=0.10)
         pt.add_grain(m, scale=22, axis="Z", dark=0.4, stretch=14)
-        pt.add_spec(m, color=(0.8, 0.72, 0.6), rough=0.3, lo=0.3, hi=0.45, amount=0.35, streak=0.6)
+        pt.add_spec(m, color=(0.7, 0.62, 0.52), rough=0.35, lo=0.35, hi=0.55, amount=0.18, streak=0.7)
     elif key == "leather":
-        m = toon("Prop_Leather", (0.115, 0.05, 0.03), (0.03, 0.011, 0.012), hi=(0.24, 0.12, 0.07), paint=0.14)
-        pt.add_spec(m, color=(0.8, 0.65, 0.5), rough=0.35, lo=0.25, hi=0.45, amount=0.35)
+        m = toon("Prop_Leather", (0.075, 0.038, 0.026), (0.02, 0.009, 0.011), hi=(0.17, 0.09, 0.055), paint=0.14)
+        pt.add_spec(m, color=(0.6, 0.48, 0.38), rough=0.4, lo=0.45, hi=0.6, amount=0.2)
     elif key == "wood":
         m = toon("Prop_Wood", (0.30, 0.19, 0.105), (0.085, 0.045, 0.045), hi=(0.48, 0.33, 0.19), paint=0.12)
         pt.add_attr_tint(m)
@@ -67,11 +75,11 @@ def _mat(key):
         pt.add_attr_tint(m)
         pt.add_grain(m, scale=9, axis="X", dark=0.55, stretch=8)
     elif key == "cloth_black":
-        m = toon("Prop_SackBlack", (0.040, 0.038, 0.045), (0.006, 0.006, 0.012), hi=(0.13, 0.12, 0.135),
-                 rim=(0.55, 0.6, 0.75), rim_amt=0.5, paint=0.16)
+        m = toon("Prop_SackBlack", (0.022, 0.021, 0.026), (0.004, 0.004, 0.008), hi=(0.07, 0.066, 0.075),
+                 rim=(0.5, 0.55, 0.7), rim_amt=0.45, paint=0.16)
         pt.add_weave(m, scale=700, amount=0.3)
     elif key == "rope":
-        m = toon("Prop_Rope", (0.40, 0.31, 0.19), (0.12, 0.07, 0.055), hi=(0.62, 0.52, 0.36), paint=0.14)
+        m = toon("Prop_Rope", (0.28, 0.23, 0.15), (0.08, 0.06, 0.05), hi=(0.45, 0.39, 0.28), paint=0.14)
         pt.add_grain(m, scale=60, axis="Z", dark=0.75, stretch=3)
     elif key == "cord":
         m = toon("Prop_Cord", (0.10, 0.085, 0.07), (0.025, 0.02, 0.02), hi=(0.22, 0.19, 0.16), paint=0.1)
@@ -90,7 +98,8 @@ def _mat(key):
         m = toon("Prop_Gem", (0.30, 0.02, 0.035), (0.06, 0.0, 0.02), hi=(0.8, 0.2, 0.2), paint=0.05)
         pt.add_spec(m, color=(1, 0.9, 0.9), rough=0.08, lo=0.12, hi=0.2, amount=1.0)
     elif key == "sawdust":
-        m = toon("Prop_Sawdust", (0.55, 0.42, 0.25), (0.20, 0.13, 0.09), hi=(0.75, 0.62, 0.42), paint=0.25)
+        m = toon("Prop_Sawdust", (0.36, 0.25, 0.12), (0.13, 0.08, 0.05), hi=(0.52, 0.40, 0.22), paint=0.3)
+        pt.add_weave(m, scale=160, amount=0.35)
     elif key == "water":
         m = toon("Prop_Water", (0.12, 0.15, 0.19), (0.02, 0.03, 0.05), hi=(0.4, 0.5, 0.6), rim=(0.8, 0.9, 1.0),
                  rim_amt=0.8, paint=0.0)
@@ -116,8 +125,8 @@ def _root(name, loc=(0, 0, 0)):
 
 
 # ------------------------------------------------------------------------------------------------ AXE
-HANDLE_LEN = 0.92
-HEAD_Z = 0.835          # eye centre height above the butt
+HANDLE_LEN = 0.905
+HEAD_Z = 0.855          # eye centre height above the butt
 
 
 def _handle_r(z):
@@ -218,7 +227,7 @@ def _blade_curves():
 NICKS = ((0.22, 0.0040, 0.008), (0.47, 0.0060, 0.011), (0.53, 0.0022, 0.005), (0.78, 0.0048, 0.009))
 
 
-def _axe_blade(parent):
+def _axe_blade(parent, wet=True):
     top, bot, left, edge_pts = _blade_curves()
     edge_f = pt.polyline_fn(edge_pts)
 
@@ -254,7 +263,7 @@ def _axe_blade(parent):
             # thickness: thick at the eye, hollow-ground cheeks, a crisp honed bevel to the edge
             if s <= 0.8:
                 q = s / 0.8
-                h = 0.0034 + 0.0115 * (1 - q) ** 1.7
+                h = 0.0034 + 0.0150 * (1 - q) ** 2.4
             else:
                 q = (s - 0.8) / 0.2
                 h = 0.0034 * (1 - q) + 0.00035 * q
@@ -263,7 +272,7 @@ def _axe_blade(parent):
             if edge_v < 1.5:
                 h *= 0.80 + 0.13 * edge_v
             # hammered unevenness on the cheeks
-            h *= 1 + 0.06 * noise.noise(Vector((p.x * 60, p.z * 60, 3.1))) * (1 - max(0, s - 0.75) * 4)
+            h *= 1 + 0.025 * noise.noise(Vector((p.x * 25, p.z * 25, 3.1))) * (1 - max(0, s - 0.75) * 4)
             row.append((p, h))
         grid.append(row)
 
@@ -301,7 +310,8 @@ def _axe_blade(parent):
     for f in bm.faces:
         if min(col[vv] for vv in f.verts) >= bevel_i:
             f.material_index = 1
-    o = pt.mesh_obj("Axe_blade", bm, [_mat("steel"), _mat("steel_edge")], parent)
+    mats = [_mat("steel_wet"), _mat("steel_edge_wet")] if wet else [_mat("steel"), _mat("steel_edge")]
+    o = pt.mesh_obj("Axe_blade", bm, mats, parent)
     o["bevel_index"] = bevel_i
 
     # painted wear: dark forge-scale on the cheeks near the eye, bright honed band, dark nick bites
@@ -313,7 +323,7 @@ def _axe_blade(parent):
         if dist_edge < 0.0205:
             k = 1.45 + 0.15 * n2                               # honed, bright bevel
         else:
-            k = 0.62 + 0.30 * min(1, max(0, (x - 0.03) / 0.15)) + 0.16 * n1 + 0.06 * n2
+            k = 0.62 + 0.30 * min(1, max(0, (x - 0.03) / 0.15)) + 0.14 * n1 + 0.02 * n2
             if abs(nrm.y) < 0.6:                               # spine faces darker
                 k *= 0.7
         # a cold, darker wet sheen running down the cheek
@@ -338,12 +348,13 @@ def _axe_eye(parent):
         for i in range(seg):
             a = 2 * math.pi * i / seg
             ca, sa = math.cos(a), math.sin(a)
-            rx = 0.031 + 0.004 * (1 if z > 0.03 else 0)
-            ry = 0.0205
+            waist = 1 - 0.10 * math.exp(-((z + 0.005) / 0.03) ** 2)        # pinched between top and lugs
+            rx = (0.030 + 0.003 * (1 if z > 0.03 else 0)) * (1 if ca > 0 else waist)
+            ry = 0.0195 * waist
             if z < -0.045:
                 # narrow lugs only at front/back
-                rx = 0.031 - 0.008 * lug * (0.4 + 0.6 * abs(sa))
-                ry = 0.0205 - 0.002 * lug
+                rx = 0.030 - 0.008 * lug * (0.4 + 0.6 * abs(sa))
+                ry = 0.0185 - 0.002 * lug
             poll = 0.010 * max(0, -ca) ** 6 if -0.045 < z < 0.04 else 0.0   # flat-backed poll
             x = ca * (rx + poll)
             if ca < -0.85 and -0.045 < z < 0.04:
@@ -472,19 +483,17 @@ def make_axe(wet=True):
     _axe_wrap("Axe_grip", root, 0.045, 0.305)
     _axe_wrap("Axe_grip_upper", root, 0.585, 0.665, pitch=0.02)
     head = pt.empty("Axe_head", (_handle_x(HEAD_Z), 0, HEAD_Z), root, 0.05)
-    blade = _axe_blade(head)
+    blade = _axe_blade(head, wet)
     _axe_eye(head)
     _axe_collar(root)
     bpy.context.view_layer.update()
     _axe_mark(blade, head)
-    if wet:
-        _axe_droplets(head, blade)
     return root
 
 
 # ------------------------------------------------------------------------------------------------ CLOTH
 def _cloth_lathe(name, prof, mat, parent=None, seg=64, folds=None, crumple=0.0, sxy=(1.0, 1.0), seed=0,
-                 top_fn=None, thick=0.004, lean=None, subd=1):
+                 top_fn=None, thick=0.004, lean=None, subd=1, crumple_freq=1.0):
     """Revolved cloth shell. prof: list of (r, z) from bottom to top. folds(t, a, z) -> radial scale.
     top_fn(a, z) -> extra z offset (e.g. a sack seam). lean(z) -> (dx, dy) offset per height."""
     bm = bmesh.new()
@@ -497,7 +506,9 @@ def _cloth_lathe(name, prof, mat, parent=None, seg=64, folds=None, crumple=0.0, 
             a = 2 * math.pi * i / seg
             k = folds(t, a, z) if folds else 1.0
             p = Vector((math.cos(a), math.sin(a), 0))
-            cr = crumple * noise.noise(Vector((math.cos(a) * 3 + seed, math.sin(a) * 3, z * 14)))
+            cf = crumple_freq
+            cr = crumple * (noise.noise(Vector((math.cos(a) * 3 * cf + seed, math.sin(a) * 3 * cf, z * 14 * cf)))
+                            + 0.5 * noise.noise(Vector((math.cos(a) * 7 * cf, math.sin(a) * 7 * cf + seed, z * 30 * cf))))
             rr = max(r * (k + cr), 0.001) if r > 0 else 0.0
             zz = z + (top_fn(a, z) if top_fn else 0.0) + crumple * 0.25 * noise.noise(Vector((a, z * 9, seed + 5.0)))
             dx, dy = lean(z) if lean else (0, 0)
@@ -552,13 +563,22 @@ def make_hood():
         g = math.exp(-(z / 0.045) ** 2)                 # strong bunching at the gather
         sk = max(0.0, -z / 0.085)                       # skirt: big loose waves
         hi = max(0.0, (z - 0.05) / 0.28)                # head: a few soft sagging folds
-        return (1 + 0.16 * g * math.sin(a * 15 + 0.7 * math.sin(a * 4)) + 0.12 * sk * math.sin(a * 7 + 1.3)
-                + 0.025 * hi * math.sin(a * 4 + 0.5) * (1 - hi))
+        f = (1 + 0.16 * g * math.sin(a * 15 + 0.7 * math.sin(a * 4)) + 0.14 * sk * math.sin(a * 7 + 1.3)
+             + 0.035 * hi * math.sin(a * 5 + 0.5 + z * 8) * (1 - hi))
+        if z > 0:
+            dr = math.exp(-z / 0.06)                    # drag folds pulled up from the drawstring
+            f += 0.09 * dr * (math.sin(a * 9 + 0.6 * math.sin(a * 2)) * 0.7 + 0.3 * math.sin(a * 13 + 1.0))
+        # the face underneath: brow/nose push the cloth forward (-Y), the cloth sags into the eye sockets
+        da = math.atan2(math.sin(a + math.pi / 2), math.cos(a + math.pi / 2))
+        f += 0.07 * math.exp(-(da / 0.35) ** 2) * math.exp(-((z - 0.15) / 0.035) ** 2)
+        f -= 0.03 * math.exp(-((abs(da) - 0.45) / 0.18) ** 2) * math.exp(-((z - 0.19) / 0.025) ** 2)
+        f += 0.03 * math.exp(-(da / 0.6) ** 2) * math.exp(-((z - 0.23) / 0.03) ** 2)
+        return f
 
     def seam(a, z):
         # sack seam across the top: the corners poke up a little ("ears")
         k = max(0.0, (z - 0.27) / 0.06)
-        return 0.018 * k * (abs(math.cos(a)) ** 4 - 0.3)
+        return 0.026 * k * (abs(math.cos(a)) ** 4 - 0.35)
 
     shell = _cloth_lathe("Hood_cloth", prof, _mat("cloth_black"), root, seg=72, folds=folds, crumple=0.035,
                          sxy=(1.0, 1.08), top_fn=seam, seed=2)
@@ -570,29 +590,40 @@ def make_hood_held():
     """The removed hood crumpled, hanging from a fist. Origin at the grip (the fist closes around z=0..0.06);
     cloth hangs down -Z, the loosened neck and drawstring at the bottom."""
     root = _root("HoodHeld")
-    prof = [(0.080, -0.47), (0.072, -0.44), (0.064, -0.41), (0.075, -0.38), (0.095, -0.34), (0.112, -0.29),
-            (0.118, -0.24), (0.110, -0.19), (0.092, -0.14), (0.068, -0.09), (0.042, -0.045), (0.024, -0.01),
-            (0.020, 0.010), (0.022, 0.030), (0.030, 0.045), (0.034, 0.062), (0.022, 0.078), (0.004, 0.085)]
+    prof = [(0.122, -0.47), (0.121, -0.45), (0.118, -0.42), (0.114, -0.38), (0.110, -0.33), (0.104, -0.27),
+            (0.094, -0.21), (0.080, -0.15), (0.062, -0.10), (0.044, -0.055), (0.030, -0.02), (0.024, 0.0),
+            (0.024, 0.02), (0.028, 0.045), (0.036, 0.062), (0.040, 0.075), (0.024, 0.088), (0.004, 0.094)]
 
     def folds(t, a, z):
         d = max(0.0, -z)
-        amp = 0.08 + 0.55 * min(1, d / 0.12)            # folds converge to the pinch
-        f = 1 + amp * (0.45 * math.sin(a * 5 + 1.1) + 0.35 * math.sin(a * 9 + z * 6) + 0.2 * math.sin(a * 3 - z * 9))
+        amp = 0.10 + 0.5 * min(1, d / 0.10)             # folds radiate from the pinch
+        tw = z * 4.0                                    # folds spiral a little as the cloth hangs
+        f = 1 + amp * (0.50 * math.sin(a * 4 + 1.1 + tw) + 0.32 * math.sin(a * 7 + z * 9 + tw)
+                       + 0.22 * math.sin(a * 11 - z * 13) + 0.18 * math.sin(a * 2 + 0.3))
         if z > 0.0:
-            f = 1 + 0.35 * math.sin(a * 6 + 0.4)       # bunched tuft above the fist
-        return max(0.25, f)
+            f = 1 + 0.45 * math.sin(a * 5 + 0.4) + 0.2 * math.sin(a * 3)   # bunched tuft above the fist
+        # one corner of the sack drags lower: hem not level
+        return max(0.18, f)
 
     def lean(z):
-        return (0.03 * math.sin(-z * 5.0), 0.012 * (-z))
+        return (0.035 * math.sin(-z * 5.0), 0.010 * (-z))
 
-    shell = _cloth_lathe("HoodHeld_cloth", prof, _mat("cloth_black"), root, seg=64, folds=folds, crumple=0.06,
-                         sxy=(1.0, 0.62), seed=7, lean=lean)
-    _drawstring("HoodHeld_cord", root, -0.41, 0.064 * 1.0 + 0.0, 0.064 * 0.62 + 0.004, hang=0.10, seed=4,
+    def hem(a, z):
+        if z < -0.30:
+            k = (-z - 0.30) / 0.17
+            # uneven hem: one corner drags low, a few points where folds end
+            return k * (-0.06 * max(0.0, math.cos(a - 0.6)) ** 3 - 0.025 * max(0.0, math.sin(a * 3 + 0.8)) ** 2
+                        + 0.02 * math.sin(a * 5))
+        return 0.0
+
+    shell = _cloth_lathe("HoodHeld_cloth", prof, _mat("cloth_black"), root, seg=72, folds=folds, crumple=0.10,
+                         sxy=(1.0, 0.45), seed=7, lean=lean, top_fn=hem, crumple_freq=2.0)
+    _drawstring("HoodHeld_cord", root, -0.40, 0.112, 0.112 * 0.45 + 0.006, hang=0.10, seed=4,
                 sway=(0.02, -0.01), crumple=0.15)
     for o in root.children_recursive:
         if o.name.startswith("HoodHeld_cord"):
-            o.location.x += 0.03 * math.sin(0.41 * 5.0)
-            o.location.y += 0.012 * 0.41
+            o.location.x += 0.035 * math.sin(0.40 * 5.0)
+            o.location.y += 0.010 * 0.40
     return root
 
 
@@ -632,8 +663,8 @@ def make_rope_restraints():
     pt.twisted_rope("Rope_knot", kpts, R, mat, root, twist_len=0.03)
     for k, (dx, dy) in enumerate(((-1, 0.4), (1, -0.3))):
         tail = pt.catmull([kc + Vector((dx * 0.01, 0, 0.004)), kc + Vector((dx * 0.04, dy * 0.03, 0.01)),
-                           kc + Vector((dx * 0.085, dy * 0.06, -0.03)), kc + Vector((dx * 0.10, dy * 0.08, -0.12 - 0.04 * k)),
-                           kc + Vector((dx * 0.105, dy * 0.10, -0.20 - 0.05 * k))], 8)
+                           kc + Vector((dx * 0.075, dy * 0.06, -0.025)), kc + Vector((dx * 0.10, dy * 0.08, -0.07 - 0.015 * k)),
+                           kc + Vector((dx * 0.12, dy * 0.12, -0.085 - 0.01 * k))], 8)
         pt.twisted_rope(f"Rope_tail{k}", tail, R, mat, root, twist_len=0.03)
         # frayed end: a few short splayed fibres
         end = tail[-1]
@@ -820,9 +851,9 @@ def make_platform(size=2.6, height=PLATFORM_H):
         _board(f"Platform_step{s}", (0.9, 0.28, 0.05), (0, -size / 2 - 0.28 * (2 - s) + 0.02, hh - 0.025), mat, root,
                seed=40 + s, paint=grime)
         _board(f"Platform_stepside{s}", (0.06, 0.28, hh), (0.42 * (1 if s else -1) * 0 - 0.42, -size / 2 - 0.28 * (2 - s) + 0.02,
-                                                            hh / 2), _mat("wood_dark"), root, seed=50 + s)
+                                                            hh / 2), mat, root, seed=50 + s)
         _board(f"Platform_stepside{s}b", (0.06, 0.28, hh), (0.42, -size / 2 - 0.28 * (2 - s) + 0.02, hh / 2),
-               _mat("wood_dark"), root, seed=60 + s)
+               mat, root, seed=60 + s)
     # nails: little dark heads at plank ends
     # sawdust: a patch around the block, a couple of spills
     sd = _mat("sawdust")
@@ -1053,7 +1084,7 @@ def make_bell():
     c = pt.ellipsoid_mesh("Bell_clapper", Vector((0, 0, 0.11)), (0.035, 0.035, 0.05), _mat("iron"), b)
     b.location = (0, 0, -0.80)
     # yoke beam
-    _board("Bell_yoke", (0.75, 0.16, 0.18), (0, 0, -0.09), _mat("wood_dark"), root, wobble=0.006, bev=0.012)
+    _board("Bell_yoke", (0.75, 0.16, 0.18), (0, 0, -0.09), _mat("wood"), root, wobble=0.006, bev=0.012)
     for sx in (-1, 1):
         _board("Bell_strap", (0.035, 0.17, 0.30), (sx * 0.05, 0, -0.17), _mat("iron"), root, wobble=0.001, bev=0.004)
     return root
