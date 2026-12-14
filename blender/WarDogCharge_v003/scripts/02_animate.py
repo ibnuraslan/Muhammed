@@ -1,4 +1,4 @@
-"""WarDogCharge v002 stage B: the dog, the six soldiers, the leash, the gun FX, the dirt bursts and the ONE camera.
+"""WarDogCharge v003 stage B: the dog, the six soldiers, the leash, the gun FX, the dirt bursts and the ONE camera.
 blender -b A.blend --python 02_animate.py -- <out.blend> [vo.mp3]
 Built to the client VO (layout.BEATS = the VO word frames, 60 fps). Nothing is time-stretched: every walk, run and
 gallop takes its cadence from its own stride length, and the ceremony is the approved 1x ceremony, shifted.
@@ -191,13 +191,13 @@ for f in range(SPR0 + 2, SPR1 + 1, 2):
     dk(f, pos, hlerp(H_G0, H_G1, ss(u)), P, pitch=lerp(18, -4, ss(u)))
 for f in range(SPR1 + 3, 692, 3):
     P, lunge = snarl_pose(f, SPR1 + 3)
-    rear = lunge if int((f - SPR1 - 3) / 38.0) % 2 == 0 else 0.0           # alternate lunges: he rears and snaps, paws off the ground
+    rear = lunge * (1.0 if int((f - SPR1 - 3) / 38.0) % 2 == 0 else 0.7)   # v003: every lunge rears           # alternate lunges: he rears and snaps, paws off the ground
     for leg in ("FL", "FR"):
         ch = Dog.LEGS[leg]; P[ch[1]] = lerp(22, 60, rear); P[ch[2]] = lerp(-22, -75, rear); P[ch[3]] = lerp(16, 40, rear)
     for leg in ("HL", "HR"):
         ch = Dog.LEGS[leg]; P[ch[0]] = lerp(18, 35, rear); P[ch[1]] = lerp(-32, -55, rear)
     F1 = V((math.sin(math.radians(H_G1)), -math.cos(math.radians(H_G1)), 0))
-    dk(f, LUNGE1 + F1 * 0.24 * lunge + V((0, 0, 0.10 * rear)), H_G1 + 10 * math.sin(f * 0.13), P, pitch=6 * lunge + 26 * rear)
+    dk(f, LUNGE1 + F1 * 0.34 * lunge + V((0, 0, 0.10 * rear)), H_G1 + 10 * math.sin(f * 0.13), P, pitch=6 * lunge + 26 * rear)
 # B6 (692-872): he backs off to the middle of the nest, snarling at the crew who stand with their hands up
 GUARD6 = nest(0.35, -0.25)
 CREW = nest(-1.07, 1.15)
@@ -859,8 +859,8 @@ for o in [o for o in O if o.name.startswith("SmokeCol_")]:
     o.keyframe_insert("location", frame=1); o.keyframe_insert("scale", frame=1)
     o.location = p0 + V((1.2, 0.4, 1.5)); o.scale = s0 * 1.25; o.keyframe_insert("location", frame=END); o.keyframe_insert("scale", frame=END)
     set_interp(o, 'LINEAR')
-gz = O["Dog_graze"]; vis(gz, 1, False); vis(gz, 700, True)      # the graze appears after the fight
-bdg = O["Dog_bandage"]; vis(bdg, 1, False); vis(bdg, 700, True)   # v002: the dressing on that leg, from the same moment
+gz = O["Dog_graze"]; vis(gz, 1, False); vis(gz, 700, True); vis(gz, TP, False)      # the graze: from the fight to B11
+bdg = O["Dog_bandage"]; vis(bdg, 1, False); vis(bdg, TP, True)   # v003: the plain dressing only "afterward" (the ceremony)
 
 # ================================================================== the ONE camera
 CACHE = {}
@@ -895,25 +895,26 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (147,  "DOGL", (1.45, -0.3, 0.30), "DOGL", (0.0, 0.5, 0.45), 26),
     (205,  "DOGL", (1.25, 1.4, 0.34), "DOGL", (0.0, 0.2, 0.50), 26),
     (251,  "DOGL", (0.85, 2.1, 0.45), "DOGL", (0.0, 0.0, 0.55), 26),
-    (278,  "DOGL", (1.10, 0.4, 1.50), "W", W_(nest(0.0, 2.3, 0.9)), 30),   # over the dog's shoulder: the nest and its guns ahead
-    (312,  "W", (0.40, -54.0, 1.00), "W", (0.10, -62.0, 0.80), 26),
-    (334,  "W", (0.15, -58.20, 0.82), "W", (-0.5, -61.3, 0.90), 30),      # B3: the crew firing, seen through the slot (well outside)
-    (350,  "W", (0.25, -58.25, 0.88), "W", (-0.5, -61.3, 0.92), 30),
-    (370,  "W", (1.10, -58.30, 1.50), "W", (4.5, -59.8, 1.1), 28),        # sliding east along the outside, turning slowly
-    (390,  "W", (1.70, -59.20, 2.30), "W", (2.5, -52.0, 0.8), 30),        # over the wall top: the charging dog
-    (404,  "W", (1.45, -62.0, 2.00), "DOG", (0.0, 0.0, 0.5), 55),         # telephoto: the dog charging straight at us
+    # v003 B2-B4: no slot push (plank/sandbag lens blockers, empty whip). A slow orbit round the running dog from his
+    # front-left to behind him, the firing nest ahead over his shoulder, then ahead of him on the east side for the leap.
+    (290,  "DOGL", (1.80, 0.00, 1.10), "DOGL", (0.0, 1.5, 0.45), 28),
+    (330,  "DOGL", (1.10, -2.50, 1.60), "W", W_(nest(0.0, 2.3, 0.9)), 36),   # B3: behind him, the nest firing at his unit
+    (356,  "DOGL", (1.00, -2.60, 1.55), "W", W_(nest(0.0, 2.3, 0.9)), 40),
+    (380,  "DOGL", (2.10, -1.00, 1.60), "DOG", (0.0, 0.0, 0.5), 32),       # round his right side
+    (398,  "W", (3.60, -56.60, 1.70), "DOG", (0.0, 0.0, 0.5), 30),         # ahead of him, outside the east wall
     (418,  "W", (3.30, -61.4, 1.95), "DOG", (0.0, 0.0, 0.5), 40),         # out over the east wall for the leap profile
     (440,  "W", (4.20, -61.3, 1.00), "HEAD", (0.0, 0.0, 0.0), 24),
     (474,  "W", (4.00, -61.6, 1.15), "HEAD", (0.0, 0.0, 0.0), 24),
-    (494,  "W", (2.20, -59.40, 2.50), "DOG", (0.0, 0.0, 0.40), 28),        # keep the dog in frame after the landing     # over the outside of the wall, then down to the slot
-    (516,  "W", (0.10, -57.00, 0.52), "GUN", (0.0, 0.0, -0.05), 44),      # B5: the gunner's face through the slot (outside, low)
-    (560,  "W", (-0.12, -57.20, 0.52), "GD", (0.0, 0.0, -0.05), 44),
-    (640,  "W", (-0.10, -57.75, 0.56), "GD", (0.0, 0.0, -0.05), 52),      # slow push in on the two of them
-    (688,  "W", (0.10, -57.40, 0.90), "W", (-0.45, -61.30, 0.90), 32),
+    # v003 B5: high over the north-east wall looking down into the nest (no low pass along the bags, no lintel in frame)
+    (494,  "W", W_(nest(2.20, 2.60, 2.50)), "DOG", (0.0, 0.0, 0.40), 28),
+    (520,  "W", W_(nest(1.90, 2.65, 2.45)), "GD", (0.0, 0.0, -0.10), 30),
+    (580,  "W", W_(nest(1.30, 2.80, 2.35)), "GD", (0.0, 0.0, -0.10), 33),
+    (640,  "W", W_(nest(0.70, 2.85, 2.30)), "GD", (0.0, 0.0, -0.10), 36),     # slow push and drift west: both faces
+    (688,  "W", W_(nest(0.60, 2.70, 2.45)), "W", (-0.45, -61.30, 0.90), 30),
     (712,  "W", (0.30, -58.90, 2.70), "W", (-0.50, -61.60, 0.90), 24),     # B6: up over the lintel, never through the slot
     (742,  "W", W_(nest(1.30, 0.60, 1.85)), "W", (-0.45, -61.05, 0.95), 22),
     (790,  "W", W_(nest(1.45, -0.80, 1.15)), "W", (-0.45, -61.05, 0.95), 22),
-    (840,  "W", W_(nest(1.60, -0.30, 1.15)), "W", (-0.65, -60.95, 1.10), 22),
+    (840,  "W", W_(nest(1.60, -0.30, 1.55)), "W", (-0.65, -60.95, 1.10), 22),
     (880,  "W", W_(nest(1.60, -1.20, 1.60)), "RUN", (0.0, 0.0, -0.15), 34),   # his face as he bolts (upper body)   # B7: he bolts out of the back
     (925,  "W", W_(nest(0.90, -1.40, 2.40)), "RUN", (0.0, 0.0, -0.3), 30),   # B8: wide from behind and above
     (962,  "W", W_(nest(0.60, -3.60, 2.20)), "RUN", (0.0, 0.0, -0.4), 24),
@@ -921,7 +922,7 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (1014, "W", W_(nest(-1.40, -7.40, 2.10)), "RUN", (0.0, 0.0, -0.2), 26),
     (1042, "W", W_(nest(-1.80, -9.60, 1.50)), "DR", (0.0, 0.0, 0.25), 25),  # round the west end: his surrendering face, the dog guarding
     (1064, "W", W_(nest(-1.70, -9.80, 1.50)), "DR", (0.0, 0.0, 0.25), 25),
-    (1084, "W", W_(nest(-2.40, -11.0, 2.40)), "DR", (0.0, 0.0, 0.0), 26),   # back off to the south-west as he gets up
+    (1084, "W", W_(nest(-2.40, -11.0, 2.90)), "DR", (0.0, 0.0, 0.0), 26),   # back off to the south-west as he gets up
     (1124, "W", W_(nest(0.00, -12.6, 3.40)), "DR", (0.0, 0.0, 0.0), 24),   # B9: wide from behind and above, the walk back
     (1152, "W", W_(nest(-0.60, -11.8, 3.50)), "DR", (0.0, 0.0, 0.0), 24),
     (1206, "W", W_(nest(-0.50, -9.9, 3.20)), "DR", (0.0, 0.0, 0.0), 24),
@@ -959,7 +960,7 @@ try: FILL.visible_camera = False
 except Exception: pass
 lens_f = pchip([(k[0], float(k[5])) for k in SH])
 # QUALITY BAR / director note 1: shallow depth of field on the close-ups (B5, B10, B11, the medal); f/8 on the wides
-fstop_f = pchip([(1, 8.0), (500, 8.0), (516, 2.8), (686, 2.8), (712, 8.0), (1238, 8.0), (1262, 3.5), (1308, 3.5), (1336, 4.0), (1440, 4.0), (1470, 4.0),
+fstop_f = pchip([(1, 8.0), (500, 8.0), (516, 5.6), (686, 5.6), (712, 8.0), (1238, 8.0), (1262, 3.5), (1308, 3.5), (1336, 4.0), (1440, 4.0), (1470, 4.0),
                  (1486, 11.0), (CF(2190), 11.0), (CF(2215), 8.0), (CF(2232), 2.8), (CF(2275), 2.8), (CF(2295), 8.0), (CF(2380), 8.0),
                  (END - 12, 5.6), (END, 5.6)])
 segs = [[]]
@@ -986,7 +987,7 @@ json.dump({"bursts": BURSTS, "snap": SNAP, "takeoff": TAKEOFF_F, "land": LAND_F,
 
 # ================================================================== scene, VO, save
 sc.frame_start, sc.frame_end = 1, END
-sc.render.filepath = "//render/WarDogCharge_v002_####"
+sc.render.filepath = "//render/WarDogCharge_v003_####"
 if VO and os.path.exists(VO):
     if not sc.sequence_editor: sc.sequence_editor_create()
     st = sc.sequence_editor.strips.new_sound("VO", VO, 1, 1) if hasattr(sc.sequence_editor, "strips") else sc.sequence_editor.sequences.new_sound("VO", VO, 1, 1)

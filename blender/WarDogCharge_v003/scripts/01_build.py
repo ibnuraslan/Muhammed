@@ -1,4 +1,4 @@
-"""WarDogCharge v002 stage A: the set, props, the dog (+ harness), six MPFB soldiers.
+"""WarDogCharge v003 stage A: the set, props, the dog (+ harness), six MPFB soldiers.
 blender -b --python 01_build.py -- <assets_dir> <polyhaven_dir> <out.blend>
 assets_dir holds the CC-BY GLBs (credits.jsonl) and dog_prep.blend (00_dog_prep.py)."""
 import bpy, bmesh, sys, math, random, os, json
@@ -497,7 +497,11 @@ bd.data.materials.append(mat("M_Bandage", (0.86, 0.84, 0.78), rough=0.9)); bpy.o
 bpy.context.view_layer.update(); Wb_ = bd.matrix_world.copy(); bd.parent = DRIG; bd.parent_type = 'BONE'; bd.parent_bone = shin
 bpy.context.view_layer.update(); bd.matrix_world = Wb_; to_col(bd, C_CHR)
 out_ = (gz.matrix_world.translation - gp); out_ = out_ - ax_ * out_.dot(ax_); out_.normalize()
-gz.matrix_world = Matrix.LocRotScale(gp + out_ * (R_BAND + 0.001), out_.to_track_quat('Z', 'Y'), Vector((1.3, 1.8, 0.35)))   # the stain on the dressing
+# v003: no stain on the dressing (a red disc on white read as a flag). The graze is a dark red streak ON THE FUR along the
+# shin (shown from the fight to B11); the plain dressing is only on at the ceremony, after he was treated.
+xax_ = ax_.cross(out_).normalized(); yax_ = out_.cross(xax_).normalized()
+gz.matrix_world = Matrix.Translation(gp + out_ * (R_BAND - 0.014)) @ Matrix((xax_, yax_, out_)).transposed().to_4x4() @ Matrix.Diagonal((0.55, 2.4, 0.35, 1.0))
+gz.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.30, 0.02, 0.015, 1)
 print("BANDAGE radius", round(R_BAND, 3), "rays", len(dists_))
 # medals: one bar with three star medals (CC-BY), hung by the handler at the ceremony
 MD = glb("MedalSrc", AS + "/medal.glb", 0.075, 2)
