@@ -61,7 +61,7 @@ FACE.update(BODY)
 PAL = {
     "skin": (0.33, 0.19, 0.12), "skin_shadow": (0.13, 0.05, 0.05), "rim": (1.0, 0.62, 0.38),
     "brow": (0.025, 0.02, 0.02),
-    "hair": lin("#1E1A1A"), "hair_sh": lin("#0B0A0C"), "hair_hi": lin("#4A4440"),
+    "hair": lin("#1E1A1A"), "hair_sh": lin("#0B0A0C"), "hair_hi": lin("#38322F"),
     "grey": lin("#7D7873"), "grey_sh": lin("#3A3A40"), "grey_hi": lin("#B0AAA3"),
     "cloak": lin("#632E35"), "cloak_sh": lin("#2A1820"), "cloak_hi": lin("#8A4448"),
     "leather": lin("#4A3326"), "leather_sh": lin("#1E1512"), "leather_hi": lin("#6E4E38"),
@@ -175,17 +175,19 @@ def beard_block(name, L, mats):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=2.0)
     bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
-    z0, z1 = L.chin.z + 0.02, L.chin.z - 0.04          # top hidden in the chin beard, squared bottom
+    z0, z1 = L.lips_lo.z - 0.006, L.chin.z - 0.042       # from under the lower lip to a squared tip
     yb = L.chin_front.y
     for v in bm.verts:
         x, y, z = v.co
         t = (1 - z) / 2                                   # 0 top .. 1 bottom
-        hw = 0.05 - 0.016 * t
+        hw = (L.corner_x + 0.016) * (1 - 0.35 * t ** 1.5)
         zz = z0 + (z1 - z0) * t
-        yf = yb - 0.018 - 0.012 * t                       # front juts forward toward the bottom
-        yy = yf + (y + 1) / 2 * (0.045 - 0.02 * t)
-        groove = 0.0025 * abs(math.sin(x * 9)) if y < 0 else 0
-        v.co = Vector((x * hw, yy + groove, zz + 0.006 * (1 - abs(x)) * t))
+        if t > 0.95:
+            zz -= 0.009 * abs(math.sin(x * 4.5)) + 0.004 * (1 - abs(x))
+        yf = yb - 0.02 - 0.01 * t                         # front juts forward toward the bottom
+        yy = yf + (y + 1) / 2 * 0.04
+        groove = 0.003 * abs(math.sin(x * 7)) if y < 0 else 0
+        v.co = Vector((x * hw, yy - groove, zz))
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
@@ -219,7 +221,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     def hairline(p):
         side = min(1.0, abs(p.x) / sx)
         f = front_hl - 0.028 * side ** 2              # lower at the temples
-        f = max(f, ear_top + 0.004) if 0.38 < fb(p) < 0.62 and side > 0.6 else f
+        f = max(f, ear_top - 0.01) if 0.38 < fb(p) < 0.62 and side > 0.6 else f
         return f + (nape_z - f) * smoothstep(0.5, 0.72, fb(p))
 
     def keep_hair(i):
@@ -263,7 +265,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     objs.append(hair)
 
     # combed-back locks: big sculpted clumps from the hairline sweeping up into the topknot
-    for k, ang in enumerate((-118, -92, -64, -36, -10, 14, 40, 66, 94, 120)):
+    for k, ang in enumerate(()):
         a = math.radians(ang)
         g = Vector((math.sin(a) * 0.1, hc.y - math.cos(a) * 0.13, front_hl + 0.012 - 0.03 * abs(math.sin(a))))
         p0, _ = S.surf(g, 0.0)
@@ -272,11 +274,11 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
         for t in (0.0, 0.25, 0.5, 0.75, 1.0):
             q = p0.lerp(bun + Vector((0, 0, -0.01)), t)
             q = hc + (q - hc) * 1.05
-            sp, n = S.surf(q, 0.009 + 0.006 * math.sin(t * math.pi) - 0.004 * t)
+            sp, n = S.surf(q, 0.008 + 0.004 * math.sin(t * math.pi) - 0.003 * t)
             pts.append(sp)
-        lk = lock_mesh(f"Aldric_lock{k}", pts, 0.042 - 0.008 * abs(math.sin(a)), 0.009, [M["hair"]],
-                       up=lambda t, c: (c - hc).normalized(), taper=0.6, root_taper=0.12, n=20, ring=8)
-        set_attr(lk, lambda c, k=k, a=a: 0.8 if abs(math.sin(a)) > 0.8 else (0.45 if k in (3, 6) else 0.08))
+        lk = lock_mesh(f"Aldric_lock{k}", pts, 0.03 - 0.006 * abs(math.sin(a)), 0.006, [M["hair"]],
+                       up=lambda t, c: (c - hc).normalized(), taper=0.7, root_taper=0.35, n=20, ring=8)
+        set_attr(lk, lambda c, k=k, a=a: 0.75 if abs(math.sin(a)) > 0.85 else 0.04)
         objs.append(lk)
     # topknot: lumpy twisted bun + tie + spiky tufts
     knot = blob("Aldric_topknot", bun + Vector((0, 0.004, 0.018)), (0.046, 0.042, 0.04), [M["hair"]],
@@ -345,12 +347,13 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
 
     def beard_def(co, n, i):
         # square it off: gather toward a flat bottom and a flat front
-        zb = L.chin.z - 0.045
-        if co.z < L.chin.z + 0.01 and co.y < L.neck.y:
-            k = smoothstep(L.chin.z + 0.01, L.chin.z - 0.04, co.z)
-            co = co + Vector((0, -0.01 * k, 0))
+        # the chin part of the beard hangs: pulled down and forward, then squared off at the bottom
+        k = smoothstep(L.mouth_z - 0.005, L.chin.z - 0.005, co.z)
+        cx = 1 - smoothstep(0.025, 0.08, abs(co.x))
+        co = co + Vector((0, -0.012 * k * cx, -0.032 * k * cx ** 0.7))
+        zb = L.chin.z - 0.042 + 0.006 * abs(math.sin(co.x * 120))
         if co.z < zb:
-            co.z = zb + (co.z - zb) * 0.3
+            co.z = zb + (co.z - zb) * 0.25
         return co
 
     def beard_mat(c, f):
@@ -364,7 +367,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     def beard_tone(c):
         g = noise.noise(Vector((c.x * 70, c.y * 30, c.z * 12)))
         streak = smoothstep(-0.1, 0.45, noise.noise(Vector((c.x * 110, c.y * 40, c.z * 8))))
-        low = smoothstep(L.mouth_z - 0.015, L.mouth_z - 0.05, c.z)
+        low = smoothstep(L.mouth_z - 0.02, L.mouth_z - 0.07, c.z)
         chin = 1 - smoothstep(0.03, 0.07, abs(c.x))
         return low * (0.25 + 0.65 * chin) * (0.35 + 0.65 * streak)
 
@@ -396,10 +399,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     objs.append(beard)
     # hanging squared beard mass under the chin
     bm_c = Vector((0, L.chin_front.y + 0.04, L.chin.z - 0.02))
-    mass = beard_block("Aldric_beardmass", L, [M["hair"]])
-    set_attr(mass, lambda c: 0.15 + 0.6 * smoothstep(0.0, 0.45, noise.noise(Vector((c.x * 120, c.y * 40, c.z * 6)))))
-    bind_bone(mass, rig, "jaw")
-    objs.append(mass)
+
     # moustache: two heavy drooping locks joining the beard
     nose_base_z = L.nose_tip.z - 0.016
     for s in (-1, 1):
@@ -408,9 +408,9 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
                        (L.corner_x + 0.009, L.mouth_z - 0.03)):
             sp, n = S.surf(Vector((s * x, L.lips_lo.y, z)), 0.007)
             pts.append(sp)
-        mo = lock_mesh(f"Aldric_moustache{s}", pts, 0.024, 0.011, [M["hair"]],
+        mo = lock_mesh(f"Aldric_moustache{s}", pts, 0.027, 0.012, [M["hair"]],
                        up=lambda t, c: (c - Vector((0, hc.y, c.z))).normalized(), taper=0.45, root_taper=0.15)
-        set_attr(mo, lambda c: 0.35 * smoothstep(L.mouth_z, L.mouth_z - 0.025, c.z) + 0.1)
+        set_attr(mo, lambda c: 0.2 * smoothstep(L.mouth_z, L.mouth_z - 0.03, c.z) + 0.02)
         objs.append(mo)
 
     # ---- brows: sculpted heavy brows on the brow ridge; LEFT brow (+x) cut by the scar
