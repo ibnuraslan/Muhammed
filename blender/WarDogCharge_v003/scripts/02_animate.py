@@ -898,10 +898,10 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     # v003 B2-B4: no slot push (plank/sandbag lens blockers, empty whip). A slow orbit round the running dog from his
     # front-left to behind him, the firing nest ahead over his shoulder, then ahead of him on the east side for the leap.
     (290,  "DOGL", (1.80, 0.00, 1.10), "DOGL", (0.0, 1.5, 0.45), 28),
-    (330,  "DOGL", (1.10, -2.50, 1.60), "W", W_(nest(0.0, 2.3, 0.9)), 36),   # B3: behind him, the nest firing at his unit
-    (356,  "DOGL", (1.00, -2.60, 1.55), "W", W_(nest(0.0, 2.3, 0.9)), 40),
-    (380,  "DOGL", (2.10, -1.00, 1.60), "DOG", (0.0, 0.0, 0.5), 32),       # round his right side
-    (398,  "W", (3.60, -56.60, 1.70), "DOG", (0.0, 0.0, 0.5), 30),         # ahead of him, outside the east wall
+    (326,  "DOGL", (1.10, -2.50, 1.60), "DOGL", (0.0, 5.0, 0.20), 36),    # B3: behind him, the nest firing ahead (aim stays on him)
+    (350,  "DOGL", (1.00, -2.60, 1.55), "DOGL", (0.0, 5.0, 0.20), 38),
+    (372,  "DOGL", (2.20, -0.60, 1.60), "DOG", (0.0, 0.0, 0.5), 32),       # round his left (east) side
+    (396,  "W", (3.60, -56.30, 1.70), "DOG", (0.0, 0.0, 0.5), 30),         # ahead of him, outside the east wall
     (418,  "W", (3.30, -61.4, 1.95), "DOG", (0.0, 0.0, 0.5), 40),         # out over the east wall for the leap profile
     (440,  "W", (4.20, -61.3, 1.00), "HEAD", (0.0, 0.0, 0.0), 24),
     (474,  "W", (4.00, -61.6, 1.15), "HEAD", (0.0, 0.0, 0.0), 24),

@@ -603,7 +603,7 @@ cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 8
 cy.caustics_reflective = cy.caustics_refractive = False
 sc.render.use_persistent_data = False      # long sequences rendered the dog's head black with it on
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.35      # QUALITY BAR: motion blur on
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.25   # v003: less smear on the fast moves      # QUALITY BAR: motion blur on
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 2
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
 sc.render.image_settings.file_format = 'PNG'
