@@ -125,12 +125,12 @@ class Landmarks:
         blo, bhi, bpts = _eval_bbox(parts["eyebrows"])
         self.brow_lo, self.brow_hi, self.brow_pts = blo, bhi, bpts
         self.brow_z = (blo.z + bhi.z) / 2
-        head_ids = [i for i in range(len(S.co)) if not S.helper[i] and S.g[i].get("head", 0) > 0.5]
+        head_ids = [i for i in range(len(S.co)) if not S.helper[i] and S.g[i].get("head", 0) + S.g[i].get("jaw", 0) > 0.5]
         self.head_ids = head_ids
         mid = [i for i in head_ids if abs(S.co[i].x) < 0.008]
         nose = min((i for i in mid if self.mouth_z < S.co[i].z < self.eye_z), key=lambda i: S.co[i].y)
         self.nose_tip = S.co[nose].copy()
-        chin = min((i for i in mid if S.co[i].y < self.hc.y), key=lambda i: S.co[i].z)
+        chin = min((i for i in mid if S.co[i].y < self.hc.y - 0.06), key=lambda i: S.co[i].z)
         self.chin = S.co[chin].copy()
         cf = min((i for i in mid if S.co[i].z < self.mouth_z - 0.015), key=lambda i: S.co[i].y)
         self.chin_front = S.co[cf].copy()
