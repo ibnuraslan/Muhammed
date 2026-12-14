@@ -175,15 +175,15 @@ def beard_block(name, L, mats):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=2.0)
     bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
-    z0, z1 = L.chin.z + 0.022, L.chin.z - 0.058          # top hidden in the chin beard, squared bottom
+    z0, z1 = L.chin.z + 0.02, L.chin.z - 0.04          # top hidden in the chin beard, squared bottom
     yb = L.chin_front.y
     for v in bm.verts:
         x, y, z = v.co
         t = (1 - z) / 2                                   # 0 top .. 1 bottom
-        hw = 0.064 - 0.02 * t
+        hw = 0.05 - 0.016 * t
         zz = z0 + (z1 - z0) * t
         yf = yb - 0.018 - 0.012 * t                       # front juts forward toward the bottom
-        yy = yf + (y + 1) / 2 * (0.05 - 0.02 * t)
+        yy = yf + (y + 1) / 2 * (0.045 - 0.02 * t)
         groove = 0.0025 * abs(math.sin(x * 9)) if y < 0 else 0
         v.co = Vector((x * hw, yy + groove, zz + 0.006 * (1 - abs(x)) * t))
     me = bpy.data.meshes.new(name)
@@ -364,9 +364,9 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     def beard_tone(c):
         g = noise.noise(Vector((c.x * 70, c.y * 30, c.z * 12)))
         streak = smoothstep(-0.1, 0.45, noise.noise(Vector((c.x * 110, c.y * 40, c.z * 8))))
-        t = smoothstep(L.mouth_z - 0.01, L.mouth_z - 0.05, c.z) * (0.45 + 0.5 * streak)
-        t = max(t, 0.55 * smoothstep(0.3, 0.6, g) * smoothstep(L.corner_x + 0.015, L.corner_x + 0.04, abs(c.x)))
-        return t
+        low = smoothstep(L.mouth_z - 0.015, L.mouth_z - 0.05, c.z)
+        chin = 1 - smoothstep(0.03, 0.07, abs(c.x))
+        return low * (0.25 + 0.65 * chin) * (0.35 + 0.65 * streak)
 
     if os.environ.get("ALDRIC_PROBE"):
         ids = [i for i in L.head_ids if S.co[i].y < -0.03 and S.co[i].z < L.eye_z]
@@ -375,7 +375,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
             p = S.co[i]; g = S.g[i]
             print("BV", [round(x, 3) for x in p], round(beard_line(p), 3), {k: round(w, 2) for k, w in g.items() if w > 0.05}, keep_beard(i))
     beard = shell(S, "Aldric_beard", keep_beard, [M["hair"]], rig, offset=beard_off, thickness=0.008,
-                  smooth=3, clear=0.003, subd=1, only=None, deform=beard_def, smooth_edge=4)
+                  smooth=1, clear=0.003, subd=1, only=None, deform=beard_def, smooth_edge=4)
     set_attr(beard, beard_tone)
     if os.environ.get("ALDRIC_PROBE"):
         lo_, hi_, pts_ = _eval_bbox(beard)
@@ -397,7 +397,7 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     # hanging squared beard mass under the chin
     bm_c = Vector((0, L.chin_front.y + 0.04, L.chin.z - 0.02))
     mass = beard_block("Aldric_beardmass", L, [M["hair"]])
-    set_attr(mass, lambda c: 0.45 + 0.45 * smoothstep(-0.2, 0.4, noise.noise(Vector((c.x * 120, c.y * 40, c.z * 6)))))
+    set_attr(mass, lambda c: 0.15 + 0.6 * smoothstep(0.0, 0.45, noise.noise(Vector((c.x * 120, c.y * 40, c.z * 6)))))
     bind_bone(mass, rig, "jaw")
     objs.append(mass)
     # moustache: two heavy drooping locks joining the beard
@@ -665,7 +665,7 @@ def build_costume(body, rig, S, L, M):
     return objs
 
 
-def pose_relaxed(rig, arms=34.0, elbow=42.0, stoop=5.0):
+def pose_relaxed(rig, arms=34.0, elbow=-20.0, stoop=5.0):
     """Default 'tired giant' stance for stills: arms hanging from the A-pose, elbows soft, head a little
     forward. Pose only (rest pose stays the MPFB A-pose); animation simply overrides these bones."""
     def rot(bone, axis, deg):

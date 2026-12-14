@@ -773,7 +773,7 @@ CAM_SPECS = {
     # behind the hero block at a standing eye line, looking south: deck + block low, aisle, gatehouse above
     "CAM_Hero_50": (50, (STATIONS_X[2] + 0.6, 6.0, 2.3), (AISLE_X - 0.6, Y_S, 4.2)),
     # low in the aisle, looking up at the balcony with the great tower climbing out of frame top
-    "CAM_LowBalcony_35": (35, (AISLE_X + 0.5, -7.0, 0.4), (AISLE_X - 2.6, Y_N, 18.5)),
+    "CAM_LowBalcony_35": (35, (AISLE_X + 0.5, -7.0, 0.4), (AISLE_X - 1.8, Y_N, 13.5)),
 }
 
 
