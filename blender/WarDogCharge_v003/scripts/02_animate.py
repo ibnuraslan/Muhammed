@@ -159,7 +159,7 @@ for f in range(TAKEOFF_F, LAND_F + 1, 2):
     hd = head_to(TAKEOFF, LAND)
     dk(f, pos, hd, P, pitch=lerp(22, -26, ss(u)))
 # landing squash
-GUNNER0 = nest(-0.30, 0.78); LOADER0 = nest(-1.20, 0.95); RUNNER0 = nest(0.35, -1.70)
+GUNNER0 = nest(-0.30, 0.78); LOADER0 = nest(-1.20, 0.95); RUNNER0 = nest(-0.55, -1.65)   # v003: out of the landing line (f476-486)
 GUNNER1 = nest(-0.95, 0.40)        # where the gunner throws himself: west side of the nest, clear of the slot wall
 P = stand_pose(); neck_pose(P, 15, 5, -15); ears(P, 0.9); jaw(P, 0.5)
 for leg in ("HL", "HR"): P[Dog.LEGS[leg][0]] = 25; P[Dog.LEGS[leg][1]] = -45; P[Dog.LEGS[leg][2]] = 40
@@ -927,7 +927,9 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (1124, "W", W_(nest(0.00, -12.6, 3.40)), "DR", (0.0, 0.0, 0.0), 24),   # B9: wide from behind and above, the walk back
     (1152, "W", W_(nest(-0.60, -11.8, 3.50)), "DR", (0.0, 0.0, 0.0), 24),
     (1206, "W", W_(nest(-0.50, -9.9, 3.20)), "DR", (0.0, 0.0, 0.0), 24),
-    (1240, "W", W_(nest(-0.60, -9.8, 3.00)), "DR", (0.0, 0.0, 0.0), 26),
+    (1240, "W", W_(nest(-0.90, -9.8, 3.00)), "DR", (0.0, 0.0, 0.0), 26),
+    (1256, "W", W_(nest(-2.90, -8.2, 2.60)), "DOG", (0.0, 0.0, 0.40), 26),   # v003: round his west side (never over him)
+    (1266, "W", W_(nest(-2.60, -5.6, 1.70)), "DOG", (0.0, 0.0, 0.45), 26),
     (1276, "DOGL", (1.85, 0.75, 0.60), "W", W_(K + KL_ * 0.55 + UP * 0.70), 26),   # B10: the graze, the prisoner beside him
     (1306, "DOGL", (1.75, 0.95, 0.70), "W", W_(K + KL_ * 0.45 + UP * 0.80), 24),
     (1336, "W", W_(K + KF_ * 3.20 + KL_ * 0.50 + UP * 1.15), "MIDK", (0.0, 0.0, -0.20), 26),   # B11: steady push, both faces
