@@ -202,7 +202,7 @@ def robe(name, mat, parent, loc, top_r, bot_r, height, folds=9, fold_depth=0.03,
         for i in range(seg):
             a = 2 * math.pi * (i + 0.5) / seg
             # front opening (faces toward -Y) that widens toward the hem
-            if gap and math.sin(a) < 0 and abs(math.cos(a)) < gap * (0.35 + 0.65 * t):
+            if gap and t > 0.38 and math.sin(a) < 0 and abs(math.cos(a)) < gap * ((t - 0.38) / 0.62) ** 0.7:
                 continue
             bm.faces.new((rings[j][i], rings[j][(i + 1) % seg], rings[j + 1][(i + 1) % seg], rings[j + 1][i]))
     bm.to_mesh(me)
@@ -289,12 +289,12 @@ def hand(name, parent, loc, rot, skin, size=1.0, curl=0.6, spread=0.12):
         return i
 
     wrist = add((0, 0, 0), 0.020)
-    palm = add((0, -0.004 * s, -0.04 * s), 0.026, wrist)
-    lengths = [(0.030, 0.020, 0.017), (0.034, 0.023, 0.018), (0.033, 0.022, 0.018), (0.026, 0.017, 0.015)]
-    radii = [(0.0085, 0.0075, 0.0065), (0.0092, 0.008, 0.0068), (0.009, 0.0078, 0.0066), (0.0078, 0.0068, 0.006)]
+    palm = add((0, -0.004 * s, -0.042 * s), 0.03, wrist)
+    lengths = [(0.036, 0.022, 0.018), (0.040, 0.025, 0.019), (0.038, 0.024, 0.019), (0.030, 0.019, 0.016)]
+    radii = [(0.0092, 0.0082, 0.0068), (0.0098, 0.0086, 0.0072), (0.0095, 0.0083, 0.007), (0.0084, 0.0074, 0.0062)]
     for k in range(4):
         x = (k - 1.5) * 0.0175 * s
-        knuck = add((x, -0.002 * s, -0.075 * s + abs(k - 1.5) * 0.004 * s), radii[k][0] * 1.15, palm)
+        knuck = add((x * 1.08, -0.003 * s, -0.082 * s + abs(k - 1.5) * 0.006 * s), radii[k][0] * 1.08, palm)
         prev = knuck
         pos = list(V[knuck])
         ang = 0.0

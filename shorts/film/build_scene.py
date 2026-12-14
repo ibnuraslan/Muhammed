@@ -660,7 +660,7 @@ def build_traveller():
     root = empty("Traveller", loc=(0.2, -3.6, 0.06))
     root.rotation_euler = (0, 0, math.pi)
     cloak = toon("TCloak", (0.44, 0.06, 0.06), (0.08, 0.02, 0.035), hi=(0.72, 0.15, 0.10), paint=0.22)
-    inner = toon("TInner", (0.12, 0.10, 0.12), (0.03, 0.02, 0.04), paint=0.12)
+    inner = toon("TInner", (0.20, 0.06, 0.07), (0.05, 0.015, 0.02), paint=0.15)
     skin = toon("TSkin", SKIN_T, SHADOW_SKIN, paint=0.04, brush=0.03)
     lip = toon("TLip", (0.62, 0.26, 0.22), (0.22, 0.07, 0.07), paint=0.03)
     hairm = toon("THair", (0.035, 0.03, 0.035), (0.008, 0.006, 0.01), hi=(0.14, 0.09, 0.09), rim=(0.9, 0.45, 0.25), rim_amt=0.3, paint=0.05)
@@ -670,9 +670,9 @@ def build_traveller():
     E = [(0, 1), (1, 2), (2, 3), (2, 4)]
     R = [(0.17, 0.13), (0.17, 0.12), (0.065, 0.065), (0.075, 0.075), (0.075, 0.075)]
     tboot = toon("TBoot", (0.10, 0.07, 0.06), (0.02, 0.015, 0.015), hi=(0.3, 0.2, 0.15), paint=0.15)
-    t_legs = [leg(f"t_leg{s}", root, (0.09 * s, 0, 0.95), 0.44, 0.42, 0.07, 0.05, inner, tboot) for s in (-1, 1)]
+    t_legs = [leg(f"t_leg{s}", root, (0.09 * s, 0, 0.95), 0.44, 0.42, 0.085, 0.062, inner, tboot) for s in (-1, 1)]
     skin_body("t_body", inner, root, V, E, R)
-    robe("t_cloak", cloak, root, (0, 0.03, 1.48), 0.19, 0.5, 1.18, folds=15, fold_depth=0.045, flare=0.05, gap=0.42)
+    robe("t_cloak", cloak, root, (0, 0.02, 1.5), 0.13, 0.5, 1.2, folds=15, fold_depth=0.04, flare=0.05, gap=0.2)
     # right arm can reach out (coin toss); left hidden under the cloak
     tr_sh, tr_el = arm("t_armR", root, (0.2, 0, 1.43), (0.03, -0.03, -0.25), (0.0, -0.14, -0.15), 0.05, 0.045,
                        cloak, skin, hand_rot=(20, 0, 0), hand_size=0.85, curl=0.7)
@@ -683,7 +683,7 @@ def build_traveller():
                 major_radius=1.0, minor_radius=0.15)
     coin = obj_add("cyl", "t_coin", loc=(0, 0, 0), rot=(90, 0, 0), scale=(0.05, 0.05, 0.008),
                    mat=toon("Gold", (1.0, 0.72, 0.20), (0.35, 0.18, 0.04), hi=(1, 0.95, 0.6), rim=(1, 0.9, 0.5), rim_amt=0.6, paint=0.0))
-    head = empty("t_head", loc=(0, 0, 1.56), parent=root)
+    head = empty("t_head", loc=(0, 0, 1.5), parent=root)
     obj_add("cone", "t_neck", loc=(0, 0.01, 0.03), scale=(0.058, 0.055, 0.09), mat=skin, parent=head, radius1=1.0, radius2=0.85)
     sculpt_head("t_face", skin, head, (0, 0, 0.24), size=(0.132, 0.148, 0.18), jaw=0.34, chin=0.045,
                 brow=0.05, cheek=0.08, socket=0.07)
@@ -702,31 +702,31 @@ def build_traveller():
     ink_line("t_scar", head, [(-0.05, -0.13, 0.235), (-0.068, -0.122, 0.205), (-0.082, -0.11, 0.178)], flat("Scar", (0.5, 0.14, 0.12)), 0.0022)
     jaw, mouth = mouth_rig("t_mouth", head, (0, -0.1255, 0.158), 0.021, lip, flat("TMouthIn", (0.12, 0.03, 0.03)), full=0.4)
     ink_line("t_mouthline", head, [(-0.02, -0.134, 0.161), (-0.006, -0.1365, 0.1585), (0.0, -0.1362, 0.16), (0.006, -0.1365, 0.1585), (0.02, -0.134, 0.161)], inkm, 0.0012)
-    # hair: one sculpted mass framing the face + flat painted fringe pieces (all above the cloak line)
-    hair_shell("t_hairmass", head, (0, 0.012, 0.255), (0.148, 0.163, 0.19), hairm, drop=1.05, face_top=0.38, face_w=0.66, flare=0.22)
-    for k in range(7):
-        a = (k - 3) / 3
-        ribbon(f"t_fringe{k}", head, [(a * 0.07 + 0.03, -0.09, 0.44), (a * 0.085 - 0.005, -0.15, 0.38),
-                                      (a * 0.095 - 0.04, -0.158, 0.32 + abs(a) * 0.03 + (k % 2) * 0.012)],
-               0.016, hairm, tilt=math.radians(80))
+    # hair: sleek, pulled back from a centre parting into a low bun; two thin strands frame the face
+    hair_shell("t_hairmass", head, (0, 0.014, 0.262), (0.143, 0.158, 0.186), hairm, drop=0.85, face_top=0.4, face_w=0.62, flare=0.05)
+    ink_line("t_parting", head, [(0, -0.1, 0.43), (0, -0.02, 0.45), (0, 0.06, 0.43)], flat("TPart", (0.15, 0.1, 0.1)), 0.0015)
+    for k in range(5):   # combed-back strand lines painted on the hair
+        x = (k - 2) * 0.028
+        ink_line(f"t_comb{k}", head, [(x * 0.6, -0.11, 0.42), (x, -0.02, 0.44), (x * 1.1, 0.08, 0.4), (x * 0.8, 0.14, 0.3)],
+                 flat(f"TComb{k}", (0.12, 0.08, 0.08)), 0.0012)
+    ellipsoid("t_bun", head, (0, 0.17, 0.2), (0.055, 0.045, 0.05), hairm)
     for s_ in (-1, 1):
-        for k in range(2):
-            ribbon(f"t_side{s_}{k}", head, [(0.118 * s_, -0.1 + k * 0.03, 0.34), (0.138 * s_, -0.11 + k * 0.03, 0.22),
-                                            (0.128 * s_, -0.085 + k * 0.035, 0.11)], 0.014, hairm, tilt=math.radians(10 * s_))
+        ribbon(f"t_strand{s_}", head, [(0.07 * s_, -0.12, 0.39), (0.11 * s_, -0.13, 0.3), (0.115 * s_, -0.11, 0.2),
+                                       (0.1 * s_, -0.1, 0.12)], 0.006, hairm, tilt=math.radians(80 * s_))
     # hood: soft fabric shell, wide face opening, falling onto the shoulders
     import bmesh as _bm
     me = bpy.data.meshes.new("t_hoodm")
     bm = _bm.new()
     _bm.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=1.0)
-    kill = [v for v in bm.verts if v.co.y < -0.2 and -0.9 < v.co.z < 0.55 and abs(v.co.x) < 0.86]
+    kill = [v for v in bm.verts if v.co.y < -0.2 and -0.55 < v.co.z < 0.55 and abs(v.co.x) < 0.8]
     _bm.ops.delete(bm, geom=kill, context="VERTS")
     for v in bm.verts:
         x, y, z = v.co
-        sag = max(0.0, -z) ** 2 * 0.25            # fabric widens as it falls
+        sag = max(0.0, -z) ** 2 * 0.12            # cowl widens a little as it falls onto the shoulders
         peak = max(0.0, z - 0.6) * 0.35 * max(0.0, y)   # soft point at the back-top
         v.co.x = x * (0.235 + sag)
         v.co.y = y * (0.265 + sag) + 0.03 + peak
-        v.co.z = z * 0.3 + peak * 0.6
+        v.co.z = (z * 0.3 if z > 0 else z * 0.42) + peak * 0.6
     bm.to_mesh(me)
     bm.free()
     hood = bpy.data.objects.new("t_hood", me)
@@ -741,7 +741,6 @@ def build_traveller():
     sd.levels = sd.render_levels = 2
     # drape from the hood down over the shoulders
     # hood drapes onto the shoulders as one soft piece of cloth
-    robe("t_hoodfall", cloak, head, (0, 0.06, 0.06), 0.2, 0.36, 0.2, folds=11, fold_depth=0.025, gap=0.3)
     # fabric fold lines on the hood
     for k, (x, y) in enumerate(((-0.12, 0.08), (0.12, 0.08), (0.0, 0.2))):
         ink_line(f"t_hoodfold{k}", head, [(x * 0.8, y - 0.05, 0.5), (x, y, 0.38), (x * 1.2, y + 0.02, 0.18)], inkm, 0.0018)
@@ -1168,6 +1167,18 @@ def build_cameras():
         m = sc.timeline_markers.new(name, frame=f(t0))
         m.camera = cam
         made[name] = cam
+    # check-only camera: close on the traveller's coin hand (not used in the film)
+    if "HANDCHECK" in os.environ:
+        hc = bpy.data.objects.new("handcheck", bpy.data.cameras.new("handcheck"))
+        bpy.context.collection.objects.link(hc)
+        hc.data.lens = 60
+        hc.location = _anchor(("t_armR_hand", "Traveller", (0.25, -0.35, -0.05)), 14.1)
+        tc = hc.constraints.new("TRACK_TO")
+        tc.target = O["t_armR_hand"]
+        for m_ in list(sc.timeline_markers):
+            sc.timeline_markers.remove(m_)
+        sc.camera = hc
+        return
     sc.camera = made["s01_est"]
     sc.frame_set(1)
 
@@ -1381,6 +1392,17 @@ def main():
     setup_render(a.test)
     if a.probe:
         scp = bpy.context.scene
+        scp.frame_set(f(14.1))
+        hp = bpy.data.objects["t_armR_hand"].matrix_world.translation
+        dg = bpy.context.evaluated_depsgraph_get()
+        for o in bpy.data.objects:
+            if o.type in ("MESH", "CURVE") and o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.startswith("TCloak"):
+                oe = o.evaluated_get(dg)
+                bb = [oe.matrix_world @ Vector(c) for c in oe.bound_box]
+                lo = [min(v[i] for v in bb) for i in range(3)]
+                hi = [max(v[i] for v in bb) for i in range(3)]
+                if all(lo[i] - 0.3 < hp[i] < hi[i] + 0.3 for i in range(3)):
+                    print("CLOAKNEAR", o.name, [round(x, 2) for x in lo], [round(x, 2) for x in hi])
         scp.frame_set(f(4.5))
         hh = bpy.data.objects["t_head"]
         for o in bpy.data.objects:
