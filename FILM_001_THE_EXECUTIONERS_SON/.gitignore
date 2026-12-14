@@ -1,3 +1,5 @@
 .cache/
 08_Renders/
 *.blend1
+__pycache__/
+*.pyc
