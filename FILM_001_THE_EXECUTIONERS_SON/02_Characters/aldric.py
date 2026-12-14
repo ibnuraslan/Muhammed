@@ -262,6 +262,22 @@ def build_head(body, rig, S, L, M, skin_mat, parts):
     set_attr(hair, hair_tone)
     objs.append(hair)
 
+    # combed-back locks: big sculpted clumps from the hairline sweeping up into the topknot
+    for k, ang in enumerate((-118, -92, -64, -36, -10, 14, 40, 66, 94, 120)):
+        a = math.radians(ang)
+        g = Vector((math.sin(a) * 0.1, hc.y - math.cos(a) * 0.13, front_hl + 0.012 - 0.03 * abs(math.sin(a))))
+        p0, _ = S.surf(g, 0.0)
+        p0.z = max(p0.z, hairline(p0) + 0.006)
+        pts = []
+        for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+            q = p0.lerp(bun + Vector((0, 0, -0.01)), t)
+            q = hc + (q - hc) * 1.05
+            sp, n = S.surf(q, 0.009 + 0.006 * math.sin(t * math.pi) - 0.004 * t)
+            pts.append(sp)
+        lk = lock_mesh(f"Aldric_lock{k}", pts, 0.042 - 0.008 * abs(math.sin(a)), 0.009, [M["hair"]],
+                       up=lambda t, c: (c - hc).normalized(), taper=0.6, root_taper=0.12, n=20, ring=8)
+        set_attr(lk, lambda c, k=k, a=a: 0.8 if abs(math.sin(a)) > 0.8 else (0.45 if k in (3, 6) else 0.08))
+        objs.append(lk)
     # topknot: lumpy twisted bun + tie + spiky tufts
     knot = blob("Aldric_topknot", bun + Vector((0, 0.004, 0.018)), (0.046, 0.042, 0.04), [M["hair"]],
                 rot=(math.radians(-25), 0, 0), bump=0.14, grooves=9, groove_amt=0.18, seed=2.0)
@@ -649,7 +665,7 @@ def build_costume(body, rig, S, L, M):
     return objs
 
 
-def pose_relaxed(rig, arms=34.0, elbow=18.0, stoop=5.0):
+def pose_relaxed(rig, arms=34.0, elbow=42.0, stoop=5.0):
     """Default 'tired giant' stance for stills: arms hanging from the A-pose, elbows soft, head a little
     forward. Pose only (rest pose stays the MPFB A-pose); animation simply overrides these bones."""
     def rot(bone, axis, deg):
@@ -702,7 +718,7 @@ def build():
     for o in head_objs:
         if not o.modifiers.get("Armature"):
             bind_bone(o, rig, "head")
-        if o.name.startswith(("Aldric_strand", "Aldric_tuft", "Aldric_brow", "Aldric_moustache", "Aldric_scar")):
+        if o.name.startswith(("Aldric_strand", "Aldric_lock", "Aldric_tuft", "Aldric_brow", "Aldric_moustache", "Aldric_scar")):
             o.visible_shadow = False          # no painted-shadow streaks on the face
     costume = build_costume(body, rig, S, L, M)
     if os.environ.get("ALDRIC_PROBE"):

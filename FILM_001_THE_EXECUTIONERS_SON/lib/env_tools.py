@@ -388,7 +388,7 @@ def cobbles(m, scale=3.6, gap_col=(0.22, 0.24, 0.3), puddle_col=(0.10, 0.12, 0.1
         gl = nt.nodes.new("ShaderNodeBsdfGlossy")
         gl.inputs["Roughness"].default_value = 0.08
         gl.inputs["Color"].default_value = (*sky_col, 1)
-        g_amt = _math(nt, "ADD", _math(nt, "MULTIPLY", pud, 1.6 / max(puddle_amt, 0.01)),
+        g_amt = _math(nt, "ADD", _math(nt, "MULTIPLY", pud, 0.7 / max(puddle_amt, 0.01)),
                       _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", 1.0, edge), gloss))
         g_amt = _math(nt, "MINIMUM", g_amt, 1.0)
         gb = nt.nodes.new("ShaderNodeBump")
@@ -673,11 +673,11 @@ def ink_exclude_setup(sc, exclude_coll):
         cr.elements[0].position = 0.0
         cr.elements[0].color = (0.10, 0.04, 0.03, 1)
         cr.elements[1].position = 1.0
-        cr.elements[1].color = (0.30, 0.34, 0.40, 1)
+        cr.elements[1].color = (0.16, 0.18, 0.22, 1)
         e = cr.elements.new(0.08)
         e.color = (0.05, 0.055, 0.075, 1)
         e = cr.elements.new(0.35)
-        e.color = (0.10, 0.12, 0.16, 1)
+        e.color = (0.07, 0.08, 0.11, 1)
     if not any(m.name == "EnvInkThin" for m in st.thickness_modifiers):
         tm = st.thickness_modifiers.new("EnvInkThin", "DISTANCE_FROM_CAMERA")
         tm.blend = "MULTIPLY"
