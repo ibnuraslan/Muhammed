@@ -23,12 +23,12 @@ vf = (
     "curves=r='0/0.02 0.5/0.52 1/1':g='0/0.04 0.5/0.49 1/0.96':b='0/0.07 0.5/0.47 1/0.88',"
     "eq=contrast=1.06:saturation=1.08,"
     "vignette=angle=0.55,"
-    "noise=alls=7:allf=t,"
+    "noise=alls=4:allf=t,"
     f"ass='{ass_path}':fontsdir='{fonts}',"
     "fade=t=in:st=0:d=1.0,fade=t=out:st=29.6:d=1.4,format=yuv420p"
 )
 cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", "12", "-i", os.path.join(a.frames, "f_%04d.png"),
-       "-i", os.path.join(HERE, "soundtrack.wav"), "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "18",
+       "-i", os.path.join(HERE, "soundtrack.wav"), "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-maxrate", "8M", "-bufsize", "16M",
        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", a.out]
 subprocess.run(cmd, check=True)
 print("wrote", a.out)
