@@ -930,10 +930,10 @@ SH = [  # frame, anchor, pos offset, target anchor, target offset, lens   (offse
     (1240, "W", W_(nest(-0.90, -9.8, 3.00)), "DR", (0.0, 0.0, 0.0), 26),
     (1253, "W", W_(nest(-3.60, -7.6, 3.30)), "DOG", (0.0, 0.0, 0.40), 26),   # v003: round his west side, high (never over him,
     (1265, "W", W_(nest(-3.00, -5.2, 2.40)), "DOG", (0.0, 0.0, 0.45), 26),   # never his head at the man's knees); down only in the NW
-    (1276, "DOGL", (1.85, 0.75, 0.60), "W", W_(K + KL_ * 0.95 + UP * 0.70), 26),   # B10: the graze, the prisoner beside him
-    (1306, "DOGL", (1.75, 0.95, 0.70), "W", W_(K + KL_ * 0.90 + UP * 0.80), 24),
+    (1276, "DOGL", (2.40, 1.10, 0.75), "W", W_(K + KL_ * 0.80 + UP * 0.70), 22),   # B10: the graze, the prisoner beside him
+    (1306, "DOGL", (2.30, 1.30, 0.85), "W", W_(K + KL_ * 0.80 + UP * 0.80), 22),
     (1336, "W", W_(K + KF_ * 3.20 + KL_ * 0.75 + UP * 1.15), "MIDK", (0.0, 0.0, -0.20), 26),   # B11: steady push, both faces
-    (1440, "W", W_(K + KF_ * 2.20 + KL_ * 1.25 + UP * 1.00), "MIDK", (0.0, 0.0, -0.10), 32),
+    (1440, "W", W_(K + KF_ * 2.40 + KL_ * 1.55 + UP * 1.00), "MIDK", W_(KL_ * 0.30 + V((0.0, 0.0, -0.10))), 30),
     (1470, "DOGL", (1.10, -0.10, 0.40), "HEAD", (0.0, 0.0, 0.0), 36),     # round to the dog's left side, away from him
     (1490, "EYEL", (0.42, 0.08, 0.05), "EYE", (0.0, 0.0, 0.0), 40),
     (1518, "EYEL", (0.17, 0.08, 0.02), "EYE", (0.0, 0.0, 0.0), 45),
