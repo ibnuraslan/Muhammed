@@ -220,8 +220,8 @@ def envelope(path):
 
 
 # ---------------------------------------------------------------- palette
-SKIN_F = (0.78, 0.52, 0.36)       # ferryman, weathered
-SKIN_T = (0.86, 0.66, 0.54)       # traveller
+SKIN_F = (0.74, 0.44, 0.28)       # ferryman, weathered
+SKIN_T = (0.70, 0.40, 0.27)       # traveller
 SHADOW_SKIN = (0.32, 0.16, 0.14)
 TEAL_SH = (0.03, 0.10, 0.12)
 
@@ -426,8 +426,8 @@ def build_ferryman():
     # wispy hair at the back of the head under the hat
     for k in range(9):
         a = (k - 4) / 4
-        hair_strand(f"f_hair{k}", head, [(a * 0.15, 0.05, 0.36), (a * 0.17, 0.12, 0.26), (a * 0.16, 0.13, 0.15)], 0.02, hairm)
-    mouth = obj_add("sphere", "f_mouth", loc=(0, -0.178, 0.165), scale=(0.032, 0.012, 0.006),
+        hair_strand(f"f_hair{k}", head, [(a * 0.12, 0.08, 0.36), (a * 0.13, 0.15, 0.26), (a * 0.12, 0.15, 0.15)], 0.02, hairm)
+    mouth = obj_add("sphere", "f_mouth", loc=(0, -0.17, 0.168), scale=(0.03, 0.008, 0.004),
                     mat=flat("FMouth", (0.10, 0.03, 0.03)), parent=head)
     # broad flat straw hat with a rounded crown
     hat = empty("f_hat", loc=(0, 0.0, 0.41), parent=head)
@@ -447,7 +447,7 @@ def build_traveller():
     cloak = toon("TCloak", (0.46, 0.07, 0.07), (0.09, 0.02, 0.04), hi=(0.75, 0.16, 0.11), paint=0.18)
     inner = toon("TInner", (0.12, 0.10, 0.12), (0.03, 0.02, 0.04), paint=0.1)
     skin = toon("TSkin", SKIN_T, SHADOW_SKIN, paint=0.05)
-    hairm = toon("THair", (0.06, 0.05, 0.06), (0.01, 0.01, 0.02), hi=(0.28, 0.22, 0.25), paint=0.05)
+    hairm = toon("THair", (0.035, 0.03, 0.035), (0.008, 0.006, 0.01), hi=(0.12, 0.08, 0.08), rim=(0.9, 0.45, 0.25), rim_amt=0.25, paint=0.05)
     wrap = toon("TWrap", (0.78, 0.70, 0.56), (0.24, 0.19, 0.17), paint=0.3)
     # standing body skeleton
     V = [(0, 0, 0.95), (0, 0.0, 1.25), (0, 0, 1.52),
@@ -460,7 +460,7 @@ def build_traveller():
          (0.045, 0.045), (0.045, 0.045), (0.08, 0.08), (0.08, 0.08), (0.06, 0.06), (0.06, 0.06)]
     skin_body("t_body", inner, root, V, E, R)
     robe("t_cloak", cloak, root, (0, 0.03, 1.5), 0.2, 0.5, 1.42, folds=13, fold_depth=0.035, flare=0.05)
-    hand = obj_add("sphere", "t_hand", loc=(0.2, -0.34, 1.06), scale=(0.045, 0.055, 0.06), mat=skin, parent=root)
+    hand = obj_add("sphere", "t_hand", loc=(0.24, -0.22, 0.98), scale=(0.045, 0.055, 0.06), mat=skin, parent=root)
     bundle = obj_add("cyl", "t_bundle", loc=(0.05, 0.28, 1.25), rot=(0, 28, 0), scale=(0.05, 0.05, 0.8), mat=wrap, parent=root)
     for i in range(5):
         obj_add("torus", f"t_tie{i}", loc=(0, 0, -0.7 + i * 0.35), scale=(1.1, 1.1, 1), mat=cloak, parent=bundle,
@@ -478,15 +478,15 @@ def build_traveller():
         lid.rotation_euler = (math.radians(-38), 0, 0)   # narrowed, intense look
         lids.append(lid)
         hair_strand(f"t_brow{s}", head, [(0.025 * s, -0.142, 0.3), (0.055 * s, -0.145, 0.312), (0.085 * s, -0.128, 0.305)], 0.006, hairm)
-    obj_add("cube", "t_scar", loc=(-0.07, -0.128, 0.19), rot=(0, 55, 20), scale=(0.05, 0.004, 0.004),
+    obj_add("cube", "t_scar", loc=(-0.062, -0.121, 0.205), rot=(0, 50, 18), scale=(0.032, 0.0025, 0.0018),
             mat=flat("Scar", (0.45, 0.10, 0.10)), parent=head)
-    mouth = obj_add("sphere", "t_mouth", loc=(0, -0.142, 0.15), scale=(0.024, 0.01, 0.005),
+    mouth = obj_add("sphere", "t_mouth", loc=(0, -0.134, 0.152), scale=(0.022, 0.007, 0.0035),
                     mat=flat("TMouth", (0.38, 0.12, 0.12)), parent=head)
     # dark hair: fringe strands sweeping across the forehead + locks framing the face
-    for k in range(8):
-        a = (k - 3.5) / 3.5
-        hair_strand(f"t_fringe{k}", head, [(a * 0.1, -0.05, 0.43), (a * 0.11 - 0.02, -0.14, 0.38),
-                                            (a * 0.12 - 0.04, -0.15, 0.31 + abs(a) * 0.03)], 0.022, hairm)
+    for k in range(16):
+        a = (k - 7.5) / 7.5
+        hair_strand(f"t_fringe{k}", head, [(a * 0.1, -0.04, 0.42), (a * 0.11 - 0.02, -0.135, 0.37),
+                                            (a * 0.12 - 0.035, -0.15, 0.32 + abs(a) * 0.04 + (k % 3) * 0.008)], 0.011, hairm)
     for s in (-1, 1):
         for k in range(3):
             hair_strand(f"t_lock{s}{k}", head, [(0.11 * s, -0.08 + k * 0.03, 0.36), (0.13 * s, -0.09 + k * 0.03, 0.22),
@@ -607,6 +607,9 @@ def animate(ferry, trav, boat):
         key(boat, "rotation_euler", f(t), (math.radians(1.5 * math.sin(i * 1.3)), math.radians(2 * math.sin(i * 0.9)), 0))
     key(boat, "location", f(26.0), (2.9, -1.0, -0.45))
     key(boat, "location", f(31.0), (3.6, 12.0, -0.45))
+    # hold facing directions until the boat shot
+    key(troot, "rotation_euler", f(25.9), (0, 0, math.pi), "CONSTANT")
+    key(froot, "rotation_euler", f(25.9), (0, 0, math.radians(35)), "CONSTANT")
     # put both characters in the boat for the last shot
     key(troot, "location", f(25.9), (0.2, -1.2, 0.06), "CONSTANT")
     key(troot, "location", f(26.0), (0, 0, 0), "CONSTANT")
@@ -617,7 +620,7 @@ def animate(ferry, trav, boat):
     blink(flids, [f(t) for t in (2.0, 9.2, 13.6, 18.7, 25.0)], -28)
     blink(tlids, [f(t) for t in (5.8, 11.0, 15.2, 21.9)], -38)
     for line, who, t in LINES:
-        lipsync(fmouth if who == "ferry" else tmouth, line, t, 5.0 if who == "ferry" else 6.0)
+        lipsync(fmouth if who == "ferry" else tmouth, line, t, 2.6)
 
     # last shot: parent both into the boat via child-of constraints
     for r, off in ((troot, (0, -1.1, 0.25)), (froot, (0, 1.0, 0.2))):
@@ -665,7 +668,7 @@ def build_cameras():
     key(c, "location", f(15.5), (0.3, -0.7, 1.4))
     key(c, "location", f(20.0), (0.15, -0.35, 1.38))
     cams["ferry_cu2"] = c
-    c, t = camera("CamTravECU", 135, (-0.5, 0.9, 1.92), (0.2, -1.2, 1.92), trav_head, 1.2)
+    c, t = camera("CamTravECU", 105, (-0.5, 0.9, 1.92), (0.2, -1.2, 1.92), trav_head, 1.2)
     key(c, "location", f(20.0), (-0.5, 0.9, 1.92))
     key(c, "location", f(23.0), (-0.42, 0.55, 1.92))
     cams["trav_ecu"] = c
@@ -695,16 +698,19 @@ def setup_render(test):
     sc.render.resolution_y = 1280
     sc.render.resolution_percentage = 50 if test else 100
     ee = sc.eevee
-    for attr, v in (("taa_render_samples", 16), ("use_shadows", True), ("use_gtao", True)):
+    for attr, v in (("taa_render_samples", 8), ("use_shadows", True), ("use_gtao", True)):
         if hasattr(ee, attr):
             setattr(ee, attr, v)
     sc.view_settings.view_transform = "AgX" if "AgX" in [i.identifier for i in sc.view_settings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
-    sc.view_settings.exposure = -0.6
-    sc.view_settings.look = "None"
+    sc.view_settings.exposure = -0.5
+    try:
+        sc.view_settings.look = "AgX - Punchy"
+    except Exception:
+        pass
     sc.render.image_settings.file_format = "PNG"
     sc.render.use_freestyle = True
     sc.render.line_thickness_mode = "ABSOLUTE"
-    sc.render.line_thickness = 1.1
+    sc.render.line_thickness = 1.6
     vl = sc.view_layers[0]
     vl.use_freestyle = True
     ls = vl.freestyle_settings.linesets[0] if vl.freestyle_settings.linesets else vl.freestyle_settings.linesets.new("Ink")

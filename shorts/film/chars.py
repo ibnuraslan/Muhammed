@@ -103,19 +103,19 @@ def eye_with_lid(name, parent, loc, size, iris_col, skin, white_mat, flat):
     iris = bpy.context.active_object
     iris.name = name + "_iris"
     iris.parent = piv
-    iris.location = (0, -size * 0.62, 0)
+    iris.location = (0, -size * 0.80, 0)
     iris.scale = (1, 0.45, 1)
     iris.data.materials.append(flat(name + "IM", iris_col))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=size * 0.28)
     pup = bpy.context.active_object
     pup.parent = piv
-    pup.location = (0, -size * 0.86, 0)
+    pup.location = (0, -size * 0.99, 0)
     pup.scale = (1, 0.35, 1)
     pup.data.materials.append(flat(name + "PM", (0.01, 0.01, 0.01)))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=8, ring_count=6, radius=size * 0.12)
     cl = bpy.context.active_object
     cl.parent = piv
-    cl.location = (size * 0.2, -size * 0.98, size * 0.22)
+    cl.location = (size * 0.2, -size * 1.04, size * 0.22)
     cl.data.materials.append(flat(name + "CL", (1, 0.92, 0.82), 2.5))
     # upper lid: hemisphere shell slightly bigger than the ball
     me = bpy.data.meshes.new(name + "_lidm")
