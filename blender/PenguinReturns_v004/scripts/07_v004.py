@@ -187,6 +187,10 @@ def body_frame():
     lat = Vector((-f_.y, f_.x, 0))       # +lat = man's left
     return f_, lat
 prop_bvh = {o.name: bvh_of(o) for o in PROPS}
+# takeover: the hang height came from a fixed 47 cm (clamp 49.5 cm), which kept the elbow at the MPFB rest bend (~46 deg),
+# so the elbows bowed out and the hanging arms read as an A-pose; hang at 93 % of the real arm length (~18 deg bend)
+ARM = {s_: sum(MAN.data.bones[b + "." + s_].length for b in ("upperarm01", "upperarm02", "lowerarm01", "lowerarm02")) for s_ in "LR"}
+log("arm length", {k: round(v, 3) for k, v in ARM.items()})
 FR = list(range(1, END + 1))
 ORIG = {s: {} for s in "LR"}; OPOLE = {s: {} for s in "LR"}; NAT = {s: {} for s in "LR"}; NPOLE = {s: {} for s in "LR"}
 KEEP = {s: set() for s in "LR"}; NATF = {s: set() for s in "LR"}; RAISED = {s: set() for s in "LR"}; FWL = {}; ROOT = {}
@@ -204,7 +208,7 @@ for f in FR:
         ORIG[s][f] = T.copy(); OPOLE[s][f] = wb(MAN, "Pole_elbow." + s)
         NAT[s][f] = T.copy(); NPOLE[s][f] = OPOLE[s][f].copy()
         if T.z > head.z - 0.02: RAISED[s].add(f)
-        hz = S.z - 0.47
+        hz = S.z - 0.93 * ARM[s] * 0.97
         o_ = Vector((S.x, S.y, hz)) + lat * sg * 0.40
         legc = wb(MAN, "upperleg01." + s).lerp(wb(MAN, "lowerleg01." + s), 0.35); legc.z = hz
         d = (legc - o_); d.z = 0; d.normalize()
@@ -221,8 +225,8 @@ for f in FR:
                 other = "R" if s == "L" else "L"
                 df = (wb(MAN, "IK_foot." + other) - wb(MAN, "IK_foot." + s)).dot(fw)
                 W += fw * max(-0.06, min(0.12, 0.40 * df))
-            if (W - S).length > 0.495: W = S + (W - S).normalized() * 0.495
-            NAT[s][f] = W; NPOLE[s][f] = S - UP * 0.30 - fw * 0.40 + lat * sg * 0.12
+            if (W - S).length > 0.93 * ARM[s]: W = S + (W - S).normalized() * 0.93 * ARM[s]
+            NAT[s][f] = W; NPOLE[s][f] = S - UP * 0.30 - fw * 0.40 + lat * sg * 0.02   # elbow behind, not out
         # touching or about to touch the penguin or a prop: never moved by the smoothing below
         if (peng_t and peng_t.find_nearest(Wr, 0.20)[0] is not None) or any(t.find_nearest(Wr, 0.20)[0] is not None for t in prop_bvh.values()):
             KEEP[s].add(f)
@@ -257,9 +261,9 @@ for s, rr in wave_runs.items():
     sg = 1 if s == "L" else -1
     for a, b in rr:
         for f in range(a, b + 1):
-            fs(f); fw, lat = FWL[f]; S = wb(MAN, "upperarm01." + s); w = ramp_w(f, a + 8, b - 8, 8)
+            fs(f); fw, lat = FWL[f]; S = wb(MAN, "upperarm01." + s); w = ramp_w(f, a, b - 8, 8)   # full from the cut it starts on
             wv = 0.07 * math.sin(2 * math.pi * (f - a) / 30.0) * ramp_w(f, a + 12, b - 12, 6)
-            tgt = S + UP * 0.22 + lat * sg * (0.14 + wv * 0.7) + fw * 0.20      # hand beside his head, in frame
+            tgt = S + UP * 0.18 + lat * sg * (0.08 + wv * 0.7) + fw * 0.24      # hand beside his head, in frame
             pole = S - UP * 0.35 + lat * sg * 0.25 - fw * 0.05
             P[s][f] = P[s][f].lerp(tgt, w); PP[s][f] = PP[s][f].lerp(pole, w)
 log("wave runs", wave_runs)
