@@ -1,4 +1,4 @@
-# WarDogCharge_v001: credits
+# WarDogCharge_v003: credits
 
 ## 3D models (Sketchfab, CC BY 4.0)
 
