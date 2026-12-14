@@ -21,7 +21,7 @@ Quotable line: "Every Sunday."
 | 13 | 30–33s | 100mm, insert, macro | In the locket, the woman's face blurs and wipes away to blank ivory. | SFX: a soft exhale |
 | 14 | 33–36s | 100mm, insert | The hourglass: half full. No more. | SFX: sand stops |
 | 15 | 36–38s | 85mm, CU Clockmaker | | CLOCKMAKER: "It isn't enough." |
-| 16 | 38–41s | 85mm, CU Ansel | | ANSEL: "Then what is?" |
+| 16 | 38–41s | 85mm, CU Ansel | He has nothing left to offer and knows it. He just looks at the Clockmaker. | SFX: ticking |
 | 17 | 41–44s | 50mm, OTS from Ansel | The Clockmaker's eyes move — to the sleeping girl. | CLOCKMAKER: "There's one memory that would pay for all of it." |
 | 18 | 44–46s | 85mm, CU Ansel | | ANSEL: "Which one?" |
 | 19 | 46–48s | 85mm, CU Clockmaker | | CLOCKMAKER: "Her." |
