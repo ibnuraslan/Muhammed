@@ -3,11 +3,13 @@
 Everything here is original. No existing franchises, characters, or real people.
 
 ## 1. Format
-- Vertical 1080×1920, 24 fps, **60–90 seconds** per reel (Film 001 is longer; most reels are short).
-- Stylised, painted 3D drama: real emotions, adult themes, no gore shown (violence happens off-screen
-  or in silhouette).
+- **Main product: long-form YouTube videos, landscape 1920×1080, 24 fps, 12–15 minutes each.**
+- **Reels:** 2–3 vertical (1080×1920) cut-downs per video, 45–60 s each, built from the same scenes and
+  assets with extra vertical cameras. Reel scripts are written by the user.
+- The 8 reel scripts per world (below) are the story material for that world's long-form episode:
+  joined and expanded into one 12–15 minute screenplay per episode.
+- Stylised, painted 3D drama: real emotions, adult themes, no gore shown (violence off-screen or in silhouette).
 - **No narrator.** Characters tell the story through action, faces and a few sharp lines of dialogue.
-- **3–6 lines of dialogue per character maximum.** Silence and looks do the heavy lifting.
 
 ## 2. Retention rules (every script must pass all of these)
 1. **0–2 s: a visual hook** — something wrong, strange or dangerous on screen in the first frame
