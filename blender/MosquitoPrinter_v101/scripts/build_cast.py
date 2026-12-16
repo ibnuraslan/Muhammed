@@ -211,19 +211,33 @@ def _cleanup_weights(arm, ob):
         fi, ti = gi[f"forearm.{side}"], gi[f"forearm_twist.{side}"]
         w = W[:, fi] + W[:, ti]
         W[:, ti] = w * t; W[:, fi] = w * (1 - t)
-    # 2. normalise, verts left without weight take their nearest bone
+    # 2. head: smooth neck->head blend (no tearing between face and hair), everything above the head joint = head
+    hz, nz_ = B["head"].head_local.z, B["neck"].head_local.z
+    t = np.clip((co[:, 2] - nz_) / (hz - nz_), 0, 1)
+    up = (co[:, 2] > nz_) & (np.abs(co[:, 0]) < 0.75 * abs(B["upperarm.L"].head_local.x))
+    rows = np.where(up)[0]
+    W[rows] = 0
+    W[rows, gi["head"]] = t[rows]; W[rows, gi["neck"]] = 1 - t[rows]
+    # 3. normalise; verts left without weight take the nearest bone they are allowed to follow
+    arm_bones = {f"{b}.{s_}" for s_ in "LR" for b in ("upperarm", "forearm", "forearm_twist", "hand", "fingers")}
     tot = W.sum(1)
     empty = np.where(tot < 1e-4)[0]
     if len(empty):
-        segs = [(gi[b.name], np.array(b.head_local), np.array(b.tail_local)) for b in B if b.name in gi]
-        for i in empty:
-            p = co[i]; best = None
-            for g, a, bb in segs:
-                ab = bb - a; t = np.clip(np.dot(p - a, ab) / np.dot(ab, ab), 0, 1)
-                d = np.linalg.norm(p - (a + t * ab))
-                if best is None or d < best[0]:
-                    best = (d, g)
-            W[i, best[1]] = 1.0
+        segs = [b for b in B if b.name in gi and not b.name.startswith("forearm_twist")]
+        P = co[empty]
+        D = np.empty((len(empty), len(segs)))
+        for j, b in enumerate(segs):
+            a0 = np.array(b.head_local); ab = np.array(b.tail_local) - a0
+            tt = np.clip(((P - a0) @ ab) / (ab @ ab), 0, 1)
+            D[:, j] = np.linalg.norm(P - (a0 + tt[:, None] * ab), axis=1)
+        for j, b in enumerate(segs):
+            for side in "LR":
+                own = b.name in arm_bones and b.name.endswith(side)
+                if not own:
+                    D[arm_vert[side][empty], j] = np.inf
+            if b.name in arm_bones:
+                D[rest[empty], j] = np.inf
+        W[empty, [gi[segs[j].name] for j in np.argmin(D, 1)]] = 1.0
         tot = W.sum(1)
     W = W / tot[:, None]
     # limit to 4 influences
@@ -287,14 +301,60 @@ def _w2a(arm, p):
     return arm.matrix_world.inverted() @ Vector(p)
 
 
-def _hand_target_matrix(arm, side, wrist_world, fwd_world, out_deg=10.0):
+def _group_verts(ob, names, thr=0.5):
+    sel = {ob.vertex_groups[n].index for n in names}
+    return np.array([v.index for v in ob.data.vertices if sum(g.weight for g in v.groups if g.group in sel) > thr])
+
+
+def _pca(p):
+    c = p.mean(0)
+    u, sv, vt = np.linalg.svd(p - c, full_matrices=False)
+    return Vector(vt[0]), Vector(vt[2])
+
+
+def _hand_axes(arm, ob):
+    """Palm frame from PCA of the palm verts (long axis, palm normal), stored on the rig; then the fingers bone is
+    rotated so the (slightly curled) fingers lie in the palm plane, leaving a natural 15 deg relaxed curl."""
+    me = ob.data
+    co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+    for side, sg in (("L", 1), ("R", -1)):
+        hb = arm.data.bones[f"hand.{side}"]
+        pv = co[_group_verts(ob, [f"hand.{side}"])]
+        d0, n0 = _pca(pv)
+        bd = (hb.tail_local - hb.head_local).normalized()
+        if d0.dot(bd) < 0:
+            d0 = -d0
+        if n0.x * sg > 0:
+            n0 = -n0                                     # palm faces the body centre in the rest pose
+        n0 = (n0 - d0 * n0.dot(d0)).normalized()
+        arm[f"hand_d0_{side}"] = tuple(d0); arm[f"hand_n0_{side}"] = tuple(n0)
+        fv = co[_group_verts(ob, [f"fingers.{side}"])]
+        fd, _ = _pca(fv)
+        if fd.dot(bd) < 0:
+            fd = -fd
+        lat = d0.cross(n0)
+        fd_p = (fd - lat * fd.dot(lat)).normalized()     # finger direction within the d0/n0 plane
+        curl = math.atan2(fd_p.dot(n0), fd_p.dot(d0))    # >0: fingers bend toward the palm side
+        uncurl = -(curl - math.radians(15)) if curl > math.radians(15) else 0.0
+        fb = arm.data.bones[f"fingers.{side}"]
+        ax = fb.matrix_local.to_3x3().inverted() @ lat
+        pb = arm.pose.bones[f"fingers.{side}"]
+        pb.rotation_quaternion = Quaternion(ax.normalized(), uncurl)
+        # check sign: the rotated finger axis must move away from the palm normal
+        test = Quaternion(lat, uncurl) @ fd_p
+        if uncurl and test.dot(n0) > fd_p.dot(n0):
+            pb.rotation_quaternion = Quaternion(ax.normalized(), -uncurl)
+        arm[f"finger_curl_{side}"] = math.degrees(curl)
+        pb.keyframe_insert("rotation_quaternion", frame=1, group=pb.name)
+
+
+def _hand_target_matrix(arm, side, wrist_world, fwd_world, out_deg=-8.0):
     """Palm-down hand: hand points along fwd_world (turned outward by out_deg), palm normal -Z world."""
     b = arm.data.bones[f"hand.{side}"]
     R0 = b.matrix_local.to_3x3()                         # rest orientation (armature space)
-    d0 = (b.tail_local - b.head_local).normalized()      # rest pointing
     sg = 1 if side == "L" else -1
-    n0 = Vector((-sg, 0, 0))                             # rest palm normal: medial (palms face the thighs)
-    n0 = (n0 - d0 * n0.dot(d0)).normalized()
+    d0 = Vector(arm[f"hand_d0_{side}"])                  # rest pointing of the whole hand (PCA long axis)
+    n0 = Vector(arm[f"hand_n0_{side}"])                  # rest palm normal (PCA thin axis, medial: palms face thighs)
     Ainv = arm.matrix_world.inverted().to_3x3()
     f = (Ainv @ Vector(fwd_world)).normalized()
     f = Matrix.Rotation(math.radians(out_deg) * sg, 3, 'Z') @ f
@@ -358,12 +418,13 @@ def _breath(f, phase=0.0):
 
 
 # ----------------------------------------------------------------------------------------------------------- Mia
-MIA = dict(loc=(-0.70, 1.26, 0.0), rotz=math.pi,
-           hands=((-0.905, 1.585, None), (-0.495, 1.585, None)),   # wrist targets (z solved from palm contact)
-           lean=dict(hips=10.0, s1=6.0, s2=6.0, s3=5.0, neck=8.0, head=22.0), hips_back=0.06, hips_drop=0.012)
-ADAM = dict(loc=(0.62, 1.20, 0.0), rotz=math.pi + math.radians(12),
-            hands=((0.30, 1.555, None), (0.92, 1.555, None)),
-            lean=dict(hips=4.0, s1=3.0, s2=3.0, s3=2.0, neck=6.0, head=16.0), hips_back=0.02, hips_drop=0.004)
+MIA = dict(loc=(-0.70, 1.35, 0.0), rotz=math.pi,
+           hands=((-0.905, 1.590, None), (-0.495, 1.590, None)),   # wrist targets (z solved from palm contact)
+           lean=dict(hips=3.0, s1=3.0, s2=3.0, s3=2.0, neck=3.0, head=8.0), k=1.0, hips_back=-0.06, hips_drop=0.004,
+           eye_target=(-0.70, 1.685, 1.505))     # ~3 cm behind and ~1.5 cm above the eyepieces
+ADAM = dict(loc=(0.62, 1.15, 0.0), rotz=math.pi + math.radians(12),
+            hands=((0.30, 1.550, None), (0.92, 1.550, None)),
+            lean=dict(hips=2.0, s1=2.0, s2=2.0, s3=1.5, neck=5.0, head=8.0), k=1.0, hips_back=0.0, hips_drop=0.006)
 
 
 def _mia_pose(arm, L):
@@ -378,13 +439,13 @@ def _mia_pose(arm, L):
         out = {}
         hb = arm.data.bones["hips"]
         off = Vector((0, L["hips_back"] * lean, -L["hips_drop"] * lean))
-        out["hips"] = ("loc", hb.matrix_local.to_3x3().inverted() @ off)
-        out["hips"] = out["hips"][1]
-        out["hips_rot"] = _q_arm(arm, "hips", X, math.radians(L["lean"]["hips"] * lean))
-        out["spine1"] = _q_arm(arm, "spine1", X, math.radians(L["lean"]["s1"] * lean))
-        out["spine2"] = _q_arm(arm, "spine2", X, math.radians(L["lean"]["s2"] * lean + 0.25 * br))
-        out["spine3"] = _q_arm(arm, "spine3", X, math.radians(L["lean"]["s3"] * lean + 0.5 * br))
-        out["neck"] = _qmul(_q_arm(arm, "neck", X, math.radians(L["lean"]["neck"] * lean)),
+        out["hips"] = hb.matrix_local.to_3x3().inverted() @ off
+        k = L["k"] * lean
+        out["hips_rot"] = _q_arm(arm, "hips", X, math.radians(L["lean"]["hips"] * k))
+        out["spine1"] = _q_arm(arm, "spine1", X, math.radians(L["lean"]["s1"] * k))
+        out["spine2"] = _q_arm(arm, "spine2", X, math.radians(L["lean"]["s2"] * k + 0.25 * br))
+        out["spine3"] = _q_arm(arm, "spine3", X, math.radians(L["lean"]["s3"] * k + 0.5 * br))
+        out["neck"] = _qmul(_q_arm(arm, "neck", X, math.radians(L["lean"]["neck"] * k)),
                             Quaternion((0, 1, 0), turn * 0.35))
         out["head"] = _qmul(_q_arm(arm, "head", X, math.radians(L["lean"]["head"] * lean + headadj - 6 * up)),
                             Quaternion((0, 1, 0), turn * 0.65))
@@ -515,6 +576,34 @@ def _key_static(arm):
         pb.keyframe_insert("rotation_quaternion", frame=1, group=n)
 
 
+def eye_world(arm):
+    hb = arm.pose.bones["head"]
+    return arm.matrix_world @ hb.matrix @ arm.data.bones["head"].matrix_local.inverted() @ Vector(arm["eye_rest"])
+
+
+def _solve_eye(arm, fn, L, target, frame):
+    """Newton solve on (lean multiplier k, hips fore/aft offset) so the eyes reach `target` (y, z) at `frame`."""
+    def ev(k, hb):
+        L["k"], L["hips_back"] = k, hb
+        _apply_pose_fn(arm, fn, frame); bpy.context.view_layer.update()
+        e = eye_world(arm)
+        return Vector((e.y - target.y, e.z - target.z))
+    k, hb = L["k"], L["hips_back"]
+    for it in range(6):
+        r = ev(k, hb)
+        if r.length < 0.002:
+            break
+        rk = (ev(k + 0.05, hb) - r) / 0.05
+        rh = (ev(k, hb + 0.01) - r) / 0.01
+        J = Matrix(((rk.x, rh.x), (rk.y, rh.y)))
+        try:
+            d = J.inverted() @ (-r)
+        except ValueError:
+            break
+        k = min(max(k + d.x, 0.3), 4.0); hb = min(max(hb + d.y, -0.10), 0.10)
+    L["k"], L["hips_back"] = k, hb
+
+
 def _build_character(name, cfg, coll, pose_fn_maker, keyframes, contact_frame, elbow_pole_world):
     t0 = time.time()
     ob = _import_decimated(name)
@@ -543,17 +632,20 @@ def _build_character(name, cfg, coll, pose_fn_maker, keyframes, contact_frame, e
         M = arm.pose.bones[f"elbow_pole.{side}"].matrix.copy(); M.translation = _w2a(arm, pw)
         _set_bone_arm_matrix(arm, f"elbow_pole.{side}", M)
     _setup_ik(arm)
-    fn = pose_fn_maker(arm, cfg["lean"] | {"hips_back": cfg["hips_back"], "hips_drop": cfg["hips_drop"]}
-                       if False else dict(lean=cfg["lean"], hips_back=cfg["hips_back"], hips_drop=cfg["hips_drop"]))
+    L = dict(lean=cfg["lean"], k=cfg["k"], hips_back=cfg["hips_back"], hips_drop=cfg["hips_drop"])
+    fn = pose_fn_maker(arm, L)
+    if cfg.get("eye_target"):
+        _solve_eye(arm, fn, L, Vector(cfg["eye_target"]), contact_frame)
     _apply_pose_fn(arm, fn, contact_frame)
+    _hand_axes(arm, ob)
     fwd = Matrix.Rotation(cfg["rotz"], 3, 'Z') @ Vector((0, -1, 0))
     fwd = Vector((0, 1, 0)) * 0.6 + fwd * 0.4
     _place_hands(arm, ob, cfg, fwd.normalized(), contact_frame)
     _key_static(arm)
     _keyframe(arm, fn, keyframes)
-    act = arm.animation_data.action if arm.animation_data else None
     from common import set_interp
     set_interp(arm, 'BEZIER', 'AUTO_CLAMPED')
+    arm["solved"] = (L["k"], L["hips_back"])
     ob["cast_build_s"] = time.time() - t0
     return arm, ob
 
@@ -575,7 +667,17 @@ def cast(collection_name="CAST"):
     c = _coll(collection_name)
     sc = bpy.context.scene
     f_save = sc.frame_current
-    mia_arm, mia = _build_character("mia_chen", MIA, c, _mia_pose, _key_frames_mia(), 250, _pole_mia)
+    # Mia is centred on the microscope wherever build_props puts it (layout moved it to x=-0.30)
+    try:
+        from build_props import MIC_LOC
+        mx = float(MIC_LOC.x)
+    except Exception:
+        mx = -0.70
+    dx = mx - MIA["loc"][0]
+    mia_cfg = dict(MIA, loc=(mx, MIA["loc"][1], 0.0),
+                   hands=tuple((h[0] + dx, h[1], h[2]) for h in MIA["hands"]),
+                   eye_target=(MIA["eye_target"][0] + dx,) + tuple(MIA["eye_target"][1:]))
+    mia_arm, mia = _build_character("mia_chen", mia_cfg, c, _mia_pose, _key_frames_mia(), 250, _pole_mia)
     adam_arm, adam = _build_character("adam_shah", ADAM, c, _adam_pose, _key_frames_adam(), 1520, _pole_adam)
     sc.frame_set(f_save)
     return dict(mia_rig=mia_arm, mia=mia, adam_rig=adam_arm, adam=adam, seconds=time.time() - t0)

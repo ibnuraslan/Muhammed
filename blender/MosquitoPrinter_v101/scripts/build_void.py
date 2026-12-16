@@ -91,8 +91,9 @@ def bite_island():
     root.keyframe_insert("location", frame=100)
     root.rotation_euler = (math.radians(14), 0, 0); root.keyframe_insert("rotation_euler", frame=120)
     root.location = V1 + Vector((0.05, 0.1, 0.55)); root.keyframe_insert("location", frame=122)
-    root.location = V1 + Vector((0.2, -0.6, 1.9)); root.keyframe_insert("location", frame=145)
-    root.rotation_euler = (math.radians(20), 0, math.radians(10)); root.keyframe_insert("rotation_euler", frame=145)
+    root.location = V1 + Vector((0.40, -0.38, 0.78)); root.keyframe_insert("location", frame=133)
+    root.rotation_euler = (math.radians(16), 0, math.radians(40)); root.keyframe_insert("rotation_euler", frame=133)
+    root.location = V1 + Vector((0.56, -0.62, 0.80)); root.keyframe_insert("location", frame=138)
     # wing flutter during take-off: wing objects rock fast (visible as blur)
     for o in PROPS.get("BiteMos_wings", []):
         if True:
@@ -133,7 +134,7 @@ def tube_island():
     PROPS["amber_bsdf"] = b
     # tweezer jaws (steel) pinching the tube at x=0.55 from below-front
     tw_root, tw = import_glb(os.path.join(ASSETS, "glb", "tweezers2.glb"), "VoidTweezers", c, size=3.2, axis=2)
-    steel = mat("Steel", (0.8, 0.82, 0.85, 1), rough=0.18, metal=1.0)
+    steel = mat("TweezerSteel", (0.55, 0.58, 0.62, 1), rough=0.32, metal=1.0)
     for o in tw:
         assign(o, steel)
     # model: tips at the bottom (z=0) and handle up; flip so tips point up to the tube, legs opening along X
@@ -141,7 +142,7 @@ def tube_island():
     PROPS["void_tweezers"] = tw_root
     # probe (rounded steel rod on a stand from above) for the fragility test
     bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.05, depth=3.0, location=(0, 0, 1.5))
-    pr = bpy.context.object; pr.name = "Probe"; assign(pr, mat("ProbeSteel", (0.85, 0.86, 0.9, 1), rough=0.15, metal=1.0)); link(pr, c)
+    pr = bpy.context.object; pr.name = "Probe"; assign(pr, mat("ProbeSteel", (0.6, 0.62, 0.66, 1), rough=0.3, metal=1.0)); link(pr, c)
     bpy.ops.object.shade_smooth()
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.05, location=(0, 0, 0), segments=48, ring_count=24)
     tip = bpy.context.object; tip.name = "ProbeTip"; assign(tip, pr.data.materials[0]); link(tip, c); bpy.ops.object.shade_smooth()
@@ -226,7 +227,7 @@ def animate_tube_island():
     nd = PROPS["void_needle"]
     for o in [nd] + list(nd.children):
         key_vis(o, [(1150, 1335)])
-    for f, x in ((1150, 6.0), (1170, 5.0), (1270, 1.92 + 0.08), (1290, 1.88)):
+    for f, x in ((1150, 3.4), (1170, 3.2), (1270, 1.92 + 0.08), (1290, 1.88)):
         nd.location = V2 + Vector((x, 0, 0)); nd.keyframe_insert("location", frame=f)
     jb = PROPS["void_bead"]; jb.location = V2 + Vector((1.86, 0, 0))
     for f, s in ((1290, 0.01), (1305, 1.0)):
@@ -270,7 +271,7 @@ def field_island():
     t.matrix_parent_inverse = Matrix.Identity(4)
     t.location = (-PINCH * L3, 0, 0); t.rotation_euler = (0, math.radians(90), 0)
     tw_root, tw = import_glb(os.path.join(ASSETS, "glb", "tweezers2.glb"), "FieldTweezers", c, size=3.2 * S3, axis=2)
-    steel = mat("Steel", (0.8, 0.82, 0.85, 1), rough=0.18, metal=1.0)
+    steel = mat("TweezerSteel", (0.55, 0.58, 0.62, 1), rough=0.32, metal=1.0)
     for o in tw:
         assign(o, steel)
     tw_root.parent = grip; tw_root.matrix_parent_inverse = Matrix.Identity(4)

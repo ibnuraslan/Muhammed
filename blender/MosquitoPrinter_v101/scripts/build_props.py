@@ -5,14 +5,14 @@ from mathutils import Vector, Matrix
 from common import *
 
 PROPS = {}
-MIC_LOC = Vector((-0.70, 1.85, 1.04))
+MIC_LOC = Vector((-0.30, 1.85, 1.04))
 PRN_LOC = Vector((0.50, 1.95, 1.04))
 BENCH_TOP = 1.04
 
 
 def clean_bench():
     """Remove the bench model's loose top props where our machines stand (keep shelves, bottles, pipettes)."""
-    kill = ("Cube_0", "Cube_1", "Cube_2", "Circle.004", "Circle.013", "BezierCurve_0", "Plane.000", "Plane.004", "Circle.005", "Circle.006")
+    kill = ("Cube_0", "Cube_1", "Cube_2", "Circle.004", "Circle.013", "BezierCurve_0", "Plane.000", "Plane.004", "Circle.005", "Circle.006", "Icosphere.002")
     for o in list(bpy.data.objects):
         if o.parent and o.parent.name == "Bench" and any(o.name.startswith(k) for k in kill):
             bpy.data.objects.remove(o)
@@ -194,8 +194,8 @@ def printer():
     # dispenser: syringe barrel (cartridge) + blue luer hub + steel blunt needle, hanging in front of the carriage
     cx, cy = hx.x, PRN_LOC.y + 0.05
     z_top, z_hub = PRN_LOC.z + 0.352, PRN_LOC.z + 0.215
-    barrel_m = mat("Barrel", (0.92, 0.97, 1.0, 1), rough=0.06, transmission=0.9, ior=1.45)
-    ink_m = mat("Ink", srgb("#FF6A10"), rough=0.15, spec=0.7, emit=srgb("#FF6A10"), emit_str=0.25, coat=0.5)
+    barrel_m = mat("Barrel", (0.95, 0.98, 1.0, 1), rough=0.02, transmission=1.0, ior=1.3)
+    ink_m = mat("Ink", srgb("#FF6A10"), rough=0.15, spec=0.7, emit=srgb("#FF6A10"), emit_str=0.6, coat=0.5)
     hub_m = mat("LuerHub", srgb("#1E6BFF"), rough=0.25, spec=0.6, transmission=0.3)
     disp = bpy.data.objects.new("Dispenser", None); c.objects.link(disp); disp.location = (cx, cy, z_hub)
     def cyl(name, r, z0, z1, m, verts=48):
