@@ -24,3 +24,7 @@ Tripo makes body + clothes as ONE fused mesh, so clothes cannot be swapped on a 
    ("same man, same face, same pose, now wearing X"), face-match check, then one Tripo image_to_model.
    Each outfit is built once, rigged once, stored here as <NN>_<NAME>_<outfit>, reused forever.
 3. Never cloth-simulate or fit separate clothes onto these meshes (clipping).
+
+## Tripo model ids (HD v3.5 detailed, textured; GLBs in models/)
+- Leo 01a28009-2b2d-78c2-82d0-6e4248812dac · Benny suit 01a28012-6f1f-727a-9917-32f868ef1ac0 · Benny base 01a28034-80df-71cd-a0a0-c54559b48cbd
+- Adam 01a28034-8335-7d88-b5df-b255c0552ab3 · Mia 01a28034-5b7f-7bc9-9296-9e547bdb854e · Harold 01a28034-f654-7698-b4a5-9af6b94f09c3
