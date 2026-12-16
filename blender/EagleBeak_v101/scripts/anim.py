@@ -849,7 +849,7 @@ def shot78():
     left = UP.cross(Vector((axis.x, axis.y, 0)).normalized()).normalized()
     rigA = ob("VetA"); rigB = ob("VetB"); bodyA = ob("VetA.body"); bodyB = ob("VetB.body")
     # ---- pin: 12 mm steel, pushed half into the stump along the axis
-    pin = lathe("Pin_steel", [(0.0, 0.0), (0.0011, 0.0), (0.0013, 0.0005), (0.0013, 0.0115), (0.0010, 0.012), (0.0, 0.012)], 20, STEEL)
+    pin = lathe("Pin_steel", [(0.0, 0.0), (0.0020, 0.0), (0.0024, 0.0008), (0.0024, 0.0155), (0.0018, 0.016), (0.0, 0.016)], 20, STEEL)   # enlarged so it reads on a phone
     q = Vector((0, 0, 1)).rotation_difference(axis)
     def pin_at(f, inside):                    # inside = how much of the pin is in the stump (m)
         base = SF - axis * inside             # pin's inner end
@@ -863,13 +863,13 @@ def shot78():
     for f, ins in path:
         pin_at(f, ins)
         sc.frame_set(f); bpy.context.view_layer.update()
-        outer = SF - axis * ins + axis * 0.012
+        outer = SF - axis * ins + axis * 0.016
         pinch_at(rigA, "R", f, outer + axis * 0.0015, -axis)
     pin_at(1915, 0.006)
     for f in range(1315, 1454, 2):          # pin rides the pinch until released
         sc.frame_set(f)
     # release + withdraw (hand only)
-    pinch_at(rigA, "R", 1465, SF + axis * 0.0215, -axis)
+    pinch_at(rigA, "R", 1465, SF + axis * 0.0255, -axis)
     apply_pose(rigA, "R", "relaxed", 1475)
     place_hand(rigA, "R", 1501, SF + axis * 0.16 + UP * 0.05, Vector((0, 0, -1)), -axis)
     place_hand(rigA, "R", 1560, SF + axis * 0.28 + UP * 0.10, Vector((0, 0, -1)), -axis)
@@ -922,7 +922,7 @@ def shot78():
     bead = bpy.context.active_object; bead.name = "Glue_bead_seam"
     bead.data.materials.append(mat("Dental_glue", (0.92, 0.95, 1.0, 1), 0.05, spec=0.8))
     bead.location = seam
-    for f, r in ((1777, 0.0003), (1850, 0.0028)):
+    for f, r in ((1777, 0.0005), (1850, 0.0050)):
         bead.scale = (r * 1.6, r * 1.6, r); bead.keyframe_insert("scale", frame=f)
     bead.rotation_mode = 'QUATERNION'; bead.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(UP)
     sc.frame_set(1777); bpy.context.view_layer.update()
@@ -952,80 +952,45 @@ def shot9():
     pose(2090, body=2, neck=-2, head=6, yaw=-6)
     pose(2179, body=4, neck=0, head=8, yaw=0)
     pose(2200, body=0, neck=-10, head=-4, yaw=0)            # anticipation: head rises
-    pose(2240, **DIP)
-    lip = stump_w(2240)
     BD_OUT = beak_dir(1950)
-    # feeding post (an upright log) in front of the perch, fish on top within reach of the beak
-    post_top = lip.z - 0.03
-    src = ob("Perch_enclosure")
-    post = bpy.data.objects.new("Feeding_post", src.data); sc.collection.objects.link(post)
-    post.rotation_euler = (0, math.pi / 2, R_(20))
-    post.location = Vector((lip.x, lip.y, post_top - 0.6))
-    bpy.context.view_layer.update()
-    bb = [post.matrix_world @ Vector(b) for b in post.bound_box]
-    top_now = max(p.z for p in bb)
-    cx = sum((p.x for p in bb)) / 8; cy = sum((p.y for p in bb)) / 8
-    post.location += Vector((lip.x - cx, lip.y - cy, post_top - top_now))
-    bpy.context.view_layer.update()
-    bb = [post.matrix_world @ Vector(b) for b in post.bound_box]
-    post_top = max(p.z for p in bb)
-    print("S9 lip", tuple(round(x, 3) for x in lip), "post top", round(post_top, 3))
-    key_windows(post, [(1915, 99999)])
-    fish = import_glb(os.path.join(ASSETS, "trout.glb"), "Trout", size=0.30)
+    lip = stump_w(1950)
+    # a small trout held crosswise in her beak (no post): she works it, tears, tilts back and swallows it
+    for nm in ("Ground", "fence", "fence.001"):      # clean perch against the sky gradient
+        if nm in bpy.data.objects: key_windows(ob(nm), [])
+    pose(2240, body=2, neck=-6, head=4, yaw=-4)
+    pose(2258, body=2, neck=-4, head=8, yaw=14, roll=8)       # tearing shakes
+    pose(2276, body=2, neck=-4, head=6, yaw=-12, roll=-8)
+    pose(2294, body=2, neck=-6, head=4, yaw=8)
+    pose(2330, body=0, neck=-16, head=-16, yaw=0)            # head back to swallow
+    pose(2380, body=0, neck=-10, head=-4, yaw=-4)
+    pose(2440, body=0, neck=-12, head=-8, yaw=4)              # proud head up
+    pose(2521, body=0, neck=-12, head=-8, yaw=6)
+    fish = import_glb(os.path.join(ASSETS, "trout.glb"), "Trout", size=0.24)
     fish.rotation_mode = 'XYZ'
-    # longest axis of the trout along the beak direction
     ax = max(range(3), key=lambda i: fish.dimensions[i])
-    fish.rotation_euler = (0, 0, math.atan2(BD_OUT.y, BD_OUT.x) - (0 if ax == 0 else math.pi / 2))
+    sc.frame_set(1915); bpy.context.view_layer.update()
+    tipw = stump_w(1915); Mt = head_tail_matrix(1915)
+    side_w = UP.cross(BD_OUT).normalized()
+    # long axis across the beak (side to side), centred just under the beak tip
+    yaw = math.atan2(side_w.y, side_w.x) - (0 if ax == 0 else math.pi / 2)
+    fish.rotation_euler = (0, 0, yaw)
+    fish.location = tipw - UP * 0.028 - BD_OUT * 0.010
     bpy.context.view_layer.update()
-    lowz = min((fish.matrix_world @ Vector(b)).z for b in fish.bound_box) - fish.location.z
-    fish.location = Vector((lip.x, lip.y, post_top - lowz)) - BD_OUT * 0.06
-    bpy.context.view_layer.update()
-    # the chunk she tears off: the head-end 30% of the fish (split in fish space along its long axis)
-    me = fish.data; co = [v.co[ax] for v in me.vertices]; lo, hi = min(co), max(co)
-    nrm = Vector([1.0 if i == ax else 0.0 for i in range(3)])
-    # which end faces the beak?
-    endp = fish.matrix_world @ (nrm * hi); endm = fish.matrix_world @ (nrm * lo)
-    if (endm - lip).length < (endp - lip).length:
-        nrm = -nrm; cut = nrm * (-(lo + 0.3 * (hi - lo)))
-        cutc = nrm * (-lo) * 0 + Vector([lo + 0.3 * (hi - lo) if i == ax else 0.0 for i in range(3)])
-    else:
-        cutc = Vector([hi - 0.3 * (hi - lo) if i == ax else 0.0 for i in range(3)])
-    chunk = bisect_split(fish, cutc, nrm, "Trout_chunk")
-    chunk.rotation_mode = 'XYZ'
-    cc = sum((v.co for v in chunk.data.vertices), Vector()) / len(chunk.data.vertices)
-    mw = fish.matrix_world.copy()
-    chunk.data.transform(Matrix.Translation(-cc)); chunk.matrix_world = mw @ Matrix.Translation(cc)
-    chunk.keyframe_insert("location", frame=1915); chunk.keyframe_insert("rotation_euler", frame=1915); chunk.keyframe_insert("scale", frame=1915)
-    # bite: tear the chunk off, lift, tilt the head back and swallow
-    pose(2258, body=DIP["body"] - 2, neck=DIP["neck"], head=DIP["head"] + 6)
-    pose(2300, body=4, neck=-10, head=-6, yaw=6)
-    pose(2330, body=2, neck=-16, head=-14, yaw=0)
-    pose(2360, body=2, neck=-8, head=0, yaw=-4)
-    f_g = 2252
-    sc.frame_set(f_g); bpy.context.view_layer.update()
-    M0 = head_matrix(f_g); off = M0.inverted() @ chunk.matrix_world
-    for f in range(f_g, 2341, 2):
-        W = head_matrix(f) @ off
-        if f > 2300:
-            t = (f - 2300) / 40
-            W = W @ Matrix.Scale(max(0.02, 1 - t), 4)
-        chunk.matrix_world = W
-        chunk.keyframe_insert("location", frame=f); chunk.keyframe_insert("rotation_euler", frame=f); chunk.keyframe_insert("scale", frame=f)
-    key_windows(chunk, [(1915, 2340)])
-    key_windows(fish, [(1915, 99999)])
-    pose(2385, **DIP)
-    pose(2405, body=DIP["body"] - 2, neck=DIP["neck"], head=DIP["head"] + 6)
-    pose(2440, body=2, neck=-8, head=0, yaw=-8)
-    pose(2480, body=0, neck=-12, head=-6, yaw=4)
-    pose(2521, body=0, neck=-12, head=-6, yaw=6)
-    hc = lip + UP * 0.08
+    parent_to_bone(fish, RIG, "head")
+    # swallow: the fish slides back into the mouth and disappears as the head tilts back (scale keys on the child)
+    fish.keyframe_insert("scale", frame=1915); fish.keyframe_insert("scale", frame=2300)
+    fish.scale = (0.05, 0.05, 0.05); fish.keyframe_insert("scale", frame=2345)
+    key_windows(fish, [(1915, 2346)])
+    chunk = fish; post = fish
+    lip = tipw
+    hc = tipw - BD_OUT * 0.05 + UP * 0.03          # her head
     side = UP.cross(BD_OUT).normalized()
     cam_cut(1915)
-    cam_key(1915, hc + side * 0.80 + BD_OUT * 0.30 + UP * 0.02, hc - UP * 0.04, 38, 9)
-    cam_key(2100, hc + side * 0.70 + BD_OUT * 0.50 - UP * 0.04, hc - UP * 0.06, 38, 9)
-    cam_key(2240, hc + side * 0.65 + BD_OUT * 0.55 - UP * 0.10, hc - UP * 0.08, 38, 9)
-    cam_key(2360, hc + side * 0.70 + BD_OUT * 0.50 - UP * 0.12, hc - UP * 0.02, 38, 9)
-    cam_key(2521, hc + side * 1.00 + BD_OUT * 0.80 - UP * 0.35, hc + UP * 0.08, 30, 9)
+    cam_key(1915, hc + side * 0.85 + BD_OUT * 0.25 + UP * 0.05, hc - UP * 0.13, 38, 9)
+    cam_key(2100, hc + side * 0.75 + BD_OUT * 0.35 + UP * 0.05, hc - UP * 0.11, 38, 9)
+    cam_key(2240, hc + side * 0.62 + BD_OUT * 0.40 + UP * 0.04, hc - UP * 0.07, 40, 9)
+    cam_key(2360, hc + side * 0.55 + BD_OUT * 0.40 + UP * 0.02, hc - UP * 0.03, 42, 9)
+    cam_key(2521, hc + side * 0.42 + BD_OUT * 0.32 + UP * 0.00, hc + UP * 0.01, 45, 9)
     return dict(fish=fish, chunk=chunk, post=post)
 
 if "all" in SHOTS or "9" in SHOTS:

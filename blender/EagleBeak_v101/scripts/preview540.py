@@ -9,7 +9,7 @@ r.engine = 'CYCLES'; sc.cycles.samples = int(__import__("os").environ.get("SPP",
 r.use_persistent_data = False; r.use_motion_blur = False   # persistent data turned the eagle black after keyed visibility changes
 r.use_simplify = True; r.simplify_subdivision_render = 1
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
-r.use_stamp = True
+r.use_stamp = False   # director: no frame stamp on the client preview
 for k in ("date", "time", "render_time", "camera", "lens", "scene", "filename", "memory", "hostname", "marker", "sequencer_strip", "note", "frame_range"):
     if hasattr(r, "use_stamp_" + k): setattr(r, "use_stamp_" + k, False)
 r.use_stamp_frame = True; r.stamp_font_size = 16

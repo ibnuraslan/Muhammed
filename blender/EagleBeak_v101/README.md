@@ -38,3 +38,12 @@ Status: **ON HOLD: preview only** (client: preview tonight, no full renders).
   second MPFB rig (VetA). clip_scan turns MASK modifiers off, so it tests geometry that is never rendered; nothing is visible in those frames.
 - Further S9 notes from the watch: the trout lies on a feeding-post top that is partly hidden behind the fish (can read as floating);
   the torn chunk reads as a thin sliver for ~0.5 s; the enclosure fence carries barbed wire.
+
+## Director fixes (Dec 16, 23:50 UTC)
+- Preview has no frame stamp (render stamp off; unchanged frames 1–963 cleaned by cropping the stamp band, 965–1735 re-rendered at 2 spp).
+- S9 rebuilt: no fence, no ground plane, no post. She stands on her perch against the sky gradient with a trout held in her beak,
+  shakes and tears at it, tilts back and swallows it, then a push-in on her head lifting proudly on "normally again"
+  (the scan's wings cannot spread, so this replaces the wing spread).
+- Pin enlarged to 16 mm × Ø4.8 mm and glue bead to ~1 cm. The pin is still hard to see in the side macro: it sits where the
+  missing tip was, partly behind the gloved fingers while it goes in.
+- style_check on the new preview: PASS 5/5.
