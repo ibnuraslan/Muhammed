@@ -12,6 +12,7 @@ Status: images approved. Tripo models: Leo Hartley = 01a28009-2b2d-78c2-82d0-6e4
 | 04 | **Benny Walsh** | Supporting (e.g. salesman / agent) | American, mid-30s, chubby, curly dirty-blond hair, glasses, big excited smile | maroon tee, grey jeans, black sneakers |
 | 05 | **Frank Doyle** | Supporting (neighbour, shop owner, dad/grandad roles) | American, early 60s, short and stocky, round belly, almost bald with white fringe, ruddy round face, wide nose, pale-blue eyes, warm grin | dark-green sweatshirt, light-blue jeans, grey sneakers |
 | 06 | **Harold Pickett** | Supporting (grandpa / old-timer roles) | American, early 70s, short and skinny, slightly hunched, balding wispy white hair, big bulbous nose, large ears, bushy white moustache, blue eyes, mischievous grin | light-blue short-sleeve shirt, brown belt, khaki trousers, white sneakers |
+| 07 | **Rusty McBride** | Supporting (tough guy, boxer, worker, soldier, bouncer) | American, early 50s, huge and heavy, ginger-red full beard greying at chin, messy ginger hair, broken nose, squinting green eyes, gruff grin | olive tee, brown work trousers, tan work boots |
 
 Prompts: the full prompts are in the chat log of session_01XfwPSmLbHQF2WV66wM8mt5. Common tail used for all:
 "semi-realistic real-time game-engine cinematic look ... neutral symmetrical pose, arms slightly away from body, five separated fingers,
