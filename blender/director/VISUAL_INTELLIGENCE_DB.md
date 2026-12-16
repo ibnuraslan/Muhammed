@@ -53,3 +53,7 @@ Status: seeded from general craft and our own 100+ films. Reference-video findin
 - **VI-121** · #secondary #mirror · An animal mirror: a small animal copies the hero's choices and emotions one beat later, and its final pose matches his. · A mute second track that adds comedy without competing with the fact, and lands the ending twice. · Keep it under the hero in scale and loudness; skip it on tragic subjects. · HighwayHouse plan
 
 - **VI-122** · #secondary #attention · REJECTED by the client: an independent animal side story (the C32 hen) splits attention from the VO. Secondary action must reinforce the current narrated beat. · client feedback
+
+- **VI-123** · #spine #camera #oner · A physical guide-line prop (a rope or fishing line) that carries each successive beat and that the camera rides along like a rail. · It makes a chain-reaction script ("each thing becomes the next") visible, and it motivates every camera move in a oner without side action. · It must always hold the CURRENTLY narrated object. · Raft133Days plan
+
+- **VI-124** · #accuracy #look · Check the time of day of historical events before you stage them. A daylight fact (the Benlomond torpedo, ~11:30 a.m.) avoids a dark beat and stays accurate. · Never open dark, and accuracy beats atmosphere. · Raft133Days plan
