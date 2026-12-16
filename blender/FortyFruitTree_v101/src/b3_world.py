@@ -274,7 +274,7 @@ e0 = L(0.26, 0.02, -0.07); v0 = Vector((e0.x - G.x, e0.y - G.y, 0)); r0 = v0.len
 for i, f in enumerate(range(350, 641, 15)):
     u = (f - 340) / 300; uu = u * u * (3 - 2 * u); a = a0 - 2 * math.pi * uu; r = r0 * (1 + 0.15 * math.sin(math.pi * u))
     w = max(0.0, min(1.0, (f - 430) / 35, (565 - f) / 40))
-    k(f, Vector((G.x + r * math.cos(a), G.y + r * math.sin(a), G.z - 0.02 + 0.03 * math.sin(math.pi * u))), G + Vector((0, 0, 0.005 + 0.32 * w)) + Gd * (0.10 * w), 35, 8)
+    k(f, Vector((G.x + r * math.cos(a), G.y + r * math.sin(a), G.z - 0.02 + 0.03 * math.sin(math.pi * u))), G + Vector((-0.28 * w, 0.95 * w, 0.005 + 0.40 * w)), 35, 8)
 # B2: push in on the living bud (f640-828)
 k(720, L(0.20, 0.01, -0.03), L(0, 0.0, 0.004), 40, 5.6)
 k(828, L(0.17, 0.0, 0.0), L(0, 0.0, 0.006), 40, 8)
