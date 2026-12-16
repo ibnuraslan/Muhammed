@@ -1,0 +1,57 @@
+{
+ "fps": 60,
+ "end": 3744,
+ "anchors": [
+  [
+   1,
+   null,
+   null
+  ],
+  [
+   367,
+   null,
+   null
+  ],
+  [
+   757,
+   null,
+   null
+  ],
+  [
+   1291,
+   null,
+   null
+  ],
+  [
+   1657,
+   null,
+   null
+  ],
+  [
+   2119,
+   null,
+   null
+  ],
+  [
+   2413,
+   null,
+   null
+  ],
+  [
+   2659,
+   null,
+   null
+  ],
+  [
+   3049,
+   null,
+   null
+  ],
+  [
+   3343,
+   null,
+   null
+  ]
+ ],
+ "note": "fill the 3rd value (seconds of first word) per shot when the VO exists"
+}
