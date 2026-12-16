@@ -1,0 +1,25 @@
+# Da Kras cast (client-approved Dec 16 2026)
+
+All images: ChatGPT from the studio's prompts. Style: semi-realistic game-cinematic 3D, sky-blue gradient backdrop.
+The FACE and BODY of each character are fixed. Clothes change per film (see Wardrobe).
+Status: images approved. No Tripo models built yet (the earlier red-shirt "DaKras" Tripo model is REJECTED: too cartoonish).
+
+| # | Name | Role | Look | Base outfit (image) |
+|---|------|------|------|------|
+| 01 | **Leo Hartley** | MAIN CHARACTER (all films) | American, mid-40s, tall and lean, long narrow face, hooked nose, hazel-green eyes, wavy light-brown hair greying at temples, stubble, sly lopsided grin | navy tee, beige chinos, brown leather sneakers |
+| 02 | **Adam Shah** | Supporting | Late 20s, slim, light-brown skin, tousled dark hair, stubble, curious half-smile | grey tee, blue jeans, white sneakers |
+| 03 | **Mia Chen** | Supporting | Early 30s, slim, shoulder-length black hair, bright smile | mustard tee, dark jeans, white sneakers |
+| 04 | **Benny Walsh** | Supporting (e.g. salesman / agent) | American, mid-30s, chubby, curly dirty-blond hair, glasses, big excited smile | maroon tee, grey jeans, black sneakers |
+| 05 | (pending) | | still generating | |
+
+Prompts: the full prompts are in the chat log of session_01XfwPSmLbHQF2WV66wM8mt5. Common tail used for all:
+"semi-realistic real-time game-engine cinematic look ... neutral symmetrical pose, arms slightly away from body, five separated fingers,
+soft bright studio lighting, crisp specular highlights, subtle bloom, vibrant clean colours, sky-blue gradient background, vertical 9:16".
+
+## Wardrobe (how clothes change)
+Tripo makes body + clothes as ONE fused mesh, so clothes cannot be swapped on a model.
+1. Colour/print changes (same garment shape): recolour the texture in Blender. Free.
+2. New garment shape (suit, uniform, jacket...): ChatGPT edit of the character's image
+   ("same man, same face, same pose, now wearing X"), face-match check, then one Tripo image_to_model.
+   Each outfit is built once, rigged once, stored here as <NN>_<NAME>_<outfit>, reused forever.
+3. Never cloth-simulate or fit separate clothes onto these meshes (clipping).
