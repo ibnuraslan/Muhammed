@@ -26,8 +26,8 @@ walk steps are re-timed but never faster than 14 frames per step.
 ## Key picture events (VO seconds)
 | t | frame | Event |
 |---|---|---|
-| 0.30 | 19 | Gavel strikes the block |
-| 0.60 | 37 | Whip pan to Leo at the dock rail |
+| 0.30 | 19 | Gavel strikes the block (judge medium shot) |
+| 0.64 | 39 | Whip pan to Leo at the dock rail |
 | 2.71 | 163 | MON–FRI cards pop in above the bench |
 | 4.36 | 263 | Judge taps the gavel |
 | 7.66 | 461 | Cards flicker, WED longest |
@@ -35,23 +35,27 @@ walk steps are re-timed but never faster than 14 frames per step.
 | 11.72 | 704 | Window night-blue, THU dims |
 | 13.64 | 820 | FRI glows |
 | 15.86 | 952 | Leo stands, walks to the calendar |
+| 17.96 | 1079 | Red X on FRI |
 | 18.29 | 1098 | FRI burns |
 | 20.25 | 1216 | Leo paces closer |
-| 24.05 | 1444 | THU glows |
+| 22.78 | 1368 | Leo turns to camera, reasoning with open hands |
+| 24.23 | 1455 | Turns back to the cards; THU glows |
+| 26.17 | 1571 | Red X on THU |
 | 26.56 | 1595 | THU burns |
 | 26.88 | 1614 | Leo nods |
-| 29.55 | 1774 | WED burns |
+| 27.27 | 1637 | Steps left toward WED/TUE/MON |
+| 29.55 | 1774 | WED burns (X first) |
 | 31.10 | 1867 | TUE burns |
 | 32.34 | 1941 | MON burns |
 | 33.42 | 2006 | Leo walks back to the bunk |
 | 35.34 | 2121 | Sits, lies back |
-| 38.35 | 2302 | Dawn; guard (Frank Doyle) walks up the corridor |
+| 38.35 | 2302 | Dawn; Frank Doyle walks up the corridor |
 | 40.35 | 2422 | Barred door bangs open |
-| 40.55 | 2434 | Guard walks in |
 | 40.59 | 2436 | Leo jolts upright |
-| 41.85 | 2512 | Leo stands |
-| 41.91 | 2516 | Guard's left hand takes Leo's right upper arm |
+| 41.91 | 2516 | Frank takes Leo's right upper arm |
+| 42.80 | 2569 | Second guard (Benny Walsh) walks in |
 | 43.34 | 2601 | Leo twists back toward the empty wall (shock) |
-| 45.48 | 2730 | Camera turns to the wall; WED re-forms |
-| 48.49 | 2910 | Red SURPRISE stamp |
+| 46.65 | 2800 | Frank leads Leo out; second guard follows |
+| 50.97 | 3059 | Camera turns to the wall; WED re-forms |
+| 52.85 | 3172 | Red SURPRISE stamp |
 | 54.06 | 3245 | DA KRAS FILMS logo |

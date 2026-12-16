@@ -120,6 +120,18 @@ def rest_world(rig, bone, loc, yaw, head=True):
     return Vector(loc) + Matrix.Rotation(R(yaw), 3, 'Z') @ p
 
 
+def turn_in_place(rig, E, f0, f1, loc, yaw0, yaw1):
+    """Turn on the spot: rig yaw keyed, each foot lifts and re-plants (left then right)."""
+    key_obj(rig, f0, loc=loc, rot=(0, 0, yaw0)); key_obj(rig, f1, loc=loc, rot=(0, 0, yaw1))
+    fm = (f0 + f1) // 2
+    for k, s in enumerate("LR"):
+        a = rest_world(rig, "foot." + s, loc, yaw0); b = rest_world(rig, "foot." + s, loc, yaw1)
+        fa, fb = (f0, fm + 2) if k == 0 else (fm - 2, f1)
+        key_obj(E["foot_" + s], fa, loc=a)
+        key_obj(E["foot_" + s], (fa + fb) // 2, loc=(a + b) / 2 + Vector((0, 0, 0.05)))
+        key_obj(E["foot_" + s], fb, loc=b)
+
+
 def pivot_keys(rig, f0, f1, loc0, rot0, loc1, rot1, n=6):
     """Rotate the whole rig between two root transforms while the hip joint travels in a straight line
     (people lie down / sit up around their hips, not around their feet)."""
@@ -144,6 +156,8 @@ def P(**kw):
     return d
 
 RELAX = P(upperarm_L=(0, 0, 0), upperarm_R=(0, 0, 0), forearm_L=(14, 0, 0), forearm_R=(14, 0, 0))
+# heavier-set guards: arms hang clear of the belly
+GWALK = P(upperarm_L=(0, 0, 22), upperarm_R=(0, 0, -22), forearm_L=(14, 0, 0), forearm_R=(14, 0, 0))
 
 def merge(*ds):
     o = {}
@@ -249,6 +263,8 @@ def animate(sc, A):
     key_obj(hR, F(5.4), loc=rest); key_obj(hR, F(5.65), loc=up - Vector((0, 0, 0.06))); key_obj(hR, F(5.8), loc=down); key_obj(hR, F(6.2), loc=rest)
     EJ["elbow_R"].location = (-0.5, 0.4, 1.0)
     key_pose(judge, 1, jp_lean)
+    key_pose(judge, F(0.2), merge(jp_lean, P(head=(-6, 5, 0))))
+    key_pose(judge, F(0.38), merge(jp_lean, P(head=(-16, 0, 0), spine=(14, 0, 0))))
     key_pose(judge, F(5.2), merge(jp_lean, P(spine=(10, 0, 0), head=(-12, -4, 0))))
     key_pose(judge, F(5.9), merge(jp_lean, P(spine=(18, 0, 0), chest=(8, 0, 0), head=(-18, 0, 0))))
     key_pose(judge, F(7.5), merge(jp_lean, P(spine=(12, 0, 0), head=(-14, 6, 0))))
@@ -340,20 +356,39 @@ def animate(sc, A):
         key_obj(EL["foot_" + s], fp + 2, loc=EL["foot_" + s].location.copy())
         key_obj(EL["foot_" + s], F(28.3), loc=rest_world(leo, "foot." + s, pace, pace_yaw))
     key_pose(leo, F(28.3), merge(WATCH, P(head=(-30, 4, 0))))
-    key_pose(leo, F(30.6), merge(WATCH, P(head=(-30, 0, 0))))     # THU glows
+    # 29.0-29.8 turns to the camera, reasoning it out with open hands; glances back at THU
+    face_yaw = pace_yaw + ((-38 - pace_yaw + 180) % 360 - 180)
+    key_pose(leo, F(29.0), merge(WATCH, P(head=(-24, 0, 0))))
+    turn_in_place(leo, EL, F(29.0), F(29.8), pace, pace_yaw, face_yaw)
+    THINK = merge(RELAX, P(head=(-8, 0, 0), upperarm_L=(14, 0, 10), upperarm_R=(14, 0, -10), forearm_L=(48, 0, 0), forearm_R=(48, 0, 0)))
+    key_pose(leo, F(29.8), THINK)
+    key_pose(leo, F(30.3), merge(THINK, P(head=(-16, -30, 0), chest=(0, -6, 0))))
+    turn_in_place(leo, EL, F(30.6), F(31.3), pace, face_yaw, pace_yaw)
+    key_pose(leo, F(31.3), merge(WATCH, P(head=(-30, 0, 0))))     # THU glows
     key_pose(leo, F(33.0), merge(WATCH, P(head=(-26, 2, 0))))
     key_pose(leo, F(33.6), merge(WATCH, P(head=(-12, 2, 0))))     # nod
-    key_pose(leo, F(34.2), merge(WATCH, P(head=(-26, 4, 0))))
+    # after THU burns he steps left along the wall toward WED/TUE/MON (34.1-35.9)
+    spot = Vector((14.05, 0.62, -0.012))
+    pf0 = {s: rest_world(leo, "foot." + s, pace, pace_yaw) for s in "LR"}
+    key_obj(leo, F(34.05), loc=pace, rot=(0, 0, pace_yaw))
+    fs_, ps_, ys_ = walk(leo, EL, F(34.1), [(pace.x, pace.y), (spot.x, spot.y)], step=0.4, frames_per_step=22,
+                         base_pose=WATCH, crouch=0.03, start_feet=pf0, start_yaw=pace_yaw)
+    spot_yaw = ys_ + ((-175 - ys_ + 180) % 360 - 180)
+    key_obj(leo, F(35.9), loc=spot, rot=(0, 0, spot_yaw))
+    for s in "LR":
+        key_obj(EL["foot_" + s], fs_ + 2, loc=EL["foot_" + s].location.copy())
+        key_obj(EL["foot_" + s], F(35.9), loc=rest_world(leo, "foot." + s, spot, spot_yaw))
+    key_pose(leo, F(35.9), merge(WATCH, P(head=(-28, -6, 0))))
     # cascade: gaze sweeps left across WED, TUE, MON
-    key_pose(leo, F(36.6), merge(WATCH, P(head=(-28, 10, 0))))
-    key_pose(leo, F(38.6), merge(WATCH, P(head=(-28, 20, 0), chest=(0, 6, 0))))
-    key_pose(leo, F(40.4), merge(WATCH, P(head=(-26, 30, 0), chest=(0, 10, 0))))
+    key_pose(leo, F(36.6), merge(WATCH, P(head=(-28, 0, 0))))
+    key_pose(leo, F(38.6), merge(WATCH, P(head=(-28, 12, 0), chest=(0, 4, 0))))
+    key_pose(leo, F(40.4), merge(WATCH, P(head=(-26, 22, 0), chest=(0, 8, 0))))
     key_pose(leo, F(41.8), merge(WATCH, P(head=(-10, 12, 0), spine=(-4, 0, 0))))  # satisfied, chin level
     # walks back to the bunk 42.0-43.6
-    key_obj(leo, F(41.9), loc=pace, rot=(0, 0, pace_yaw))
-    pf = {s: rest_world(leo, "foot." + s, pace, pace_yaw) for s in "LR"}
-    f2, p2, y2 = walk(leo, EL, F(42.0), [(pace.x, pace.y), (14.2, 0.1), (14.25, -0.62)], step=0.5, frames_per_step=19,
-                      base_pose=RELAX, crouch=0.03, start_feet=pf, start_yaw=pace_yaw)
+    key_obj(leo, F(41.9), loc=spot, rot=(0, 0, spot_yaw))
+    pf = {s: rest_world(leo, "foot." + s, spot, spot_yaw) for s in "LR"}
+    f2, p2, y2 = walk(leo, EL, F(42.0), [(spot.x, spot.y), (14.2, 0.1), (14.25, -0.62)], step=0.5, frames_per_step=19,
+                      base_pose=RELAX, crouch=0.03, start_feet=pf, start_yaw=spot_yaw)
     # turns his back to the bunk, sits 43.6-44.3, lies back 44.4-45.6 (head on the pillow at the front end)
     sit_yaw = y2 + ((-90 - y2 + 180) % 360 - 180)
     sit2 = Vector((14.62, -0.82, -0.345))
@@ -401,8 +436,13 @@ def animate(sc, A):
                                                 upperarm_L=(-6, 0, 10), forearm_L=(24, 0, 0))))
     key_pose(leo, F(54.6), merge(STAND_SHOCK, P(head=(-10, -40, 0), chest=(0, -12, 0), upperarm_L=(-4, 0, 6), forearm_L=(20, 0, 0))))
     key_obj(leo, F(54.6), loc=stand2, rot=(0, 0, sit_yaw))
-    # led away off camera (the camera has turned to the wall): both hidden from 56.6
-    key_vis(A["leo_body"], 1, True); key_vis(A["leo_body"], F(56.6), False)
+    key_pose(leo, F(56.3), merge(STAND_SHOCK, P(head=(-8, 6, 0))))
+    # led out (57.5-61): follows Frank through the door into the corridor
+    key_obj(leo, F(57.45), loc=stand2, rot=(0, 0, sit_yaw))
+    s2f = {s: rest_world(leo, "foot." + s, stand2, sit_yaw) for s in "LR"}
+    walk(leo, EL, F(57.5), [(stand2.x, stand2.y), (13.25, -0.2), (12.35, 0.15), (11.3, 0.5), (10.9, 1.2)], step=0.5, frames_per_step=26,
+         base_pose=merge(RELAX, P(head=(-8, 0, 0))), crouch=0.03, start_feet=s2f, start_yaw=sit_yaw)
+    key_vis(A["leo_body"], 1, True); key_vis(A["leo_body"], F(62.3), False)
 
     # ================= BENNY (corridor -> door bang -> walks in -> grips Leo's right upper arm with his left hand)
     BW = (11.55, 0.25, 0.0)
@@ -435,7 +475,7 @@ def animate(sc, A):
     for s in "LR":
         key_obj(EB["foot_" + s], fB + 2, loc=EB["foot_" + s].location.copy())
         key_obj(EB["foot_" + s], fB + 10, loc=rest_world(benny, "foot." + s, BG, by))
-    GUARD_IDLE = P(upperarm_L=(0, 0, 10))
+    GUARD_IDLE = merge(GWALK, P(upperarm_L=(0, 0, 10)))
     key_pose(benny, F(51.0), GUARD_IDLE)
     key_pose(benny, F(52.0), merge(GUARD_IDLE, P(spine=(4, 0, 0), head=(-4, 0, 0))))
     key_pose(benny, F(54.6), merge(GUARD_IDLE, P(spine=(2, 0, 0), head=(-6, 4, 0))))
@@ -447,14 +487,43 @@ def animate(sc, A):
     ua_tail = leo.matrix_world @ leo.pose.bones["upperarm.R"].tail
     leo_rot = leo.matrix_world.to_3x3().normalized()
     rightv = (leo_rot @ Vector((-1, 0, 0))).normalized(); frontv = (leo_rot @ Vector((0, -1, 0))).normalized()
-    p_grip = ua_head.lerp(ua_tail, 0.5) + rightv * 0.09 + frontv * 0.11
+    p_grip = ua_head.lerp(ua_tail, 0.5) + rightv * 0.115 + frontv * 0.11
     cg = grip.constraints.new('CHILD_OF'); cg.target = leo; cg.subtarget = "upperarm.R"
     cg.inverse_matrix = Matrix.Identity(4)
     grip.location = ua.inverted() @ p_grip
     ik2 = benny.pose.bones["forearm.L"].constraints.new('IK'); ik2.name = "IK2"; ik2.target = grip
     ik2.pole_target = EB["elbow_L"]; ik2.pole_angle = R(-90); ik2.chain_count = 2
     key_infl(benny, 1, "forearm.L", "IK2", 0.0); key_infl(benny, F(50.95), "forearm.L", "IK2", 0.0); key_infl(benny, F(51.3), "forearm.L", "IK2", 1.0)
-    key_vis(A["benny_body"], 1, False); key_vis(A["benny_body"], F(47.0), True); key_vis(A["benny_body"], F(56.6), False)
+    key_infl(benny, F(56.7), "forearm.L", "IK2", 1.0); key_infl(benny, F(57.0), "forearm.L", "IK2", 0.0)
+    key_pose(benny, F(56.2), merge(GUARD_IDLE, P(spine=(2, 0, 0), head=(4, 0, 0))))   # nod: let's go
+    key_obj(benny, F(56.95), loc=BG, rot=(0, 0, by))
+    bgf = {s: rest_world(benny, "foot." + s, BG, by) for s in "LR"}
+    walk(benny, EB, F(57.0), [(BG.x, BG.y), (12.95, -0.25), (12.25, 0.15), (11.2, 0.6), (10.7, 1.5)], step=0.5, frames_per_step=26,
+         base_pose=GWALK, crouch=0.03, start_feet=bgf, start_yaw=by)
+    key_vis(A["benny_body"], 1, False); key_vis(A["benny_body"], F(47.0), True); key_vis(A["benny_body"], F(62.3), False)
+
+    # ================= SECOND GUARD (Benny Walsh): enters to stand inside the door, follows them out
+    g2, E2 = A["guard2"], ik_to_empties(A["guard2"], "g2")
+    g2.rotation_mode = 'XYZ'
+    G0 = (10.5, 1.5, 0.0); GS = Vector((12.75, 0.85, -0.015))
+    key_obj(g2, 1, loc=G0, rot=(0, 0, 220))
+    for s in "LR":
+        key_obj(E2["foot_" + s], 1, loc=rest_world(g2, "foot." + s, G0, 220)); key_infl(g2, 1, "shin." + s, "IK", 1.0)
+    key_pose(g2, 1, GWALK)
+    g0f = {s: rest_world(g2, "foot." + s, G0, 220) for s in "LR"}
+    fg, pg, yg = walk(g2, E2, F(52.6), [(G0[0], G0[1]), (11.3, 0.7), (12.2, 0.45), (GS.x, GS.y)], step=0.55, frames_per_step=22,
+                      base_pose=GWALK, crouch=0.03, start_feet=g0f, start_yaw=220)
+    gy = yg + ((235 - yg + 180) % 360 - 180)      # faces into the cell, toward Leo and Frank
+    key_obj(g2, fg + 10, loc=GS, rot=(0, 0, gy))
+    for s in "LR":
+        key_obj(E2["foot_" + s], fg + 2, loc=E2["foot_" + s].location.copy())
+        key_obj(E2["foot_" + s], fg + 10, loc=rest_world(g2, "foot." + s, GS, gy))
+    key_pose(g2, fg + 10, merge(GWALK, P(head=(-4, 0, 0))))
+    key_obj(g2, F(60.25), loc=GS, rot=(0, 0, gy))
+    gsf = {s: rest_world(g2, "foot." + s, GS, gy) for s in "LR"}
+    walk(g2, E2, F(60.3), [(GS.x, GS.y), (12.2, 0.5), (11.3, 0.9), (10.8, 1.8)], step=0.5, frames_per_step=26,
+         base_pose=GWALK, crouch=0.03, start_feet=gsf, start_yaw=gy)
+    key_vis(A["guard2_body"], 1, False); key_vis(A["guard2_body"], F(52.5), True); key_vis(A["guard2_body"], F(62.3), False)
 
     # ================= DOOR
     door = cell["door"]
@@ -496,6 +565,13 @@ def animate(sc, A):
         a.default_value = 1.0; a.keyframe_insert("default_value", frame=F(t0 + dur * 0.3))
         a.default_value = 0.0; a.keyframe_insert("default_value", frame=F(t0 + dur * 0.55))
         key_vis(C[n][0], F(t0 + dur) + 2, False); key_vis(C[n][1], F(t0 + dur) + 2, False)
+        # red X stamped on the card as the day is ruled out
+        import scene as S_
+        xm = bpy.data.materials.get("cross_red") or S_.plain_mat("cross_red", "#E3141B", rough=0.35, emit="#FF1A1A", estr=1.5)
+        x = S_.text_obj("cross_" + n, "X", 0.42, xm, bpy.context.scene.collection, extrude=0.006)
+        x.parent = C[n][0]; x.location = (0, 0.0, 0.03)
+        key_vis(x, 1, False); key_vis(x, F(t0 - 0.45), True); key_vis(x, F(t0 + dur * 0.5), False)
+        key_obj(x, F(t0 - 0.45), scale=1.7); key_obj(x, F(t0 - 0.3), scale=0.9); key_obj(x, F(t0 - 0.2), scale=1.0)
         return m
     # Thursday night: THU dims (survived), FRI glows then burns
     key_node(C["THU"][2], "dim", F(14.4), 0.0); key_node(C["THU"][2], "dim", F(15.0), 0.85); key_node(C["THU"][2], "dim", F(26.4), 0.85); key_node(C["THU"][2], "dim", F(27.0), 0.0)
@@ -510,11 +586,11 @@ def animate(sc, A):
     burn("MON", 40.6, 40.1, 0.8)
     # WED re-forms 55.8-58.0 (burn reversed) and gets the SURPRISE stamp at 59.2
     wo, wt, _ = C["WED"]
-    key_vis(wo, F(55.55), True); key_vis(wt, F(56.8), True)
-    key_node(wm, "burn", F(55.6), 1.0); key_node(wm, "burn", F(56.4), 0.5); key_node(wm, "burn", F(57.6), 0.0)
-    key_node(wm, "glow", F(57.4), 0.0); key_node(wm, "glow", F(58.0), 1.0); key_node(wm, "glow", F(59.0), 0.5)
+    key_vis(wo, F(62.45), True); key_vis(wt, F(63.7), True)
+    key_node(wm, "burn", F(62.5), 1.0); key_node(wm, "burn", F(63.1), 0.5); key_node(wm, "burn", F(63.9), 0.0)
+    key_node(wm, "glow", F(63.8), 0.0); key_node(wm, "glow", F(64.2), 1.0); key_node(wm, "glow", F(65.3), 0.5)
     a = tmats["WED"].node_tree.nodes["alpha"].outputs[0]
-    a.default_value = 0.0; a.keyframe_insert("default_value", frame=F(57.0)); a.default_value = 1.0; a.keyframe_insert("default_value", frame=F(57.8))
+    a.default_value = 0.0; a.keyframe_insert("default_value", frame=F(63.3)); a.default_value = 1.0; a.keyframe_insert("default_value", frame=F(63.9))
     camera_and_fx(sc, A, C, wm)
     return EL, EB, EJ
 
@@ -522,12 +598,12 @@ def animate(sc, A):
 def camera_and_fx(sc, A, C, wm):
     cam, tgt = A["cam"], A["tgt"]
     K = [  # t, cam pos, target, lens
-        (0.00, (-1.55, 1.25, 1.78), (-0.12, 3.2, 1.52), 35),
-        (0.40, (-1.55, 1.25, 1.78), (-0.12, 3.2, 1.52), 35),
-        (0.47, (-1.55, 1.25, 1.77), (-0.12, 3.2, 1.46), 35),
-        (0.58, (-1.54, 1.24, 1.76), (-0.13, 3.2, 1.51), 35),
-        (0.78, (-1.50, 1.20, 1.74), (-0.16, 3.1, 1.50), 36),
-        (0.98, (-1.42, 1.15, 1.70), (-3.0, 0.2, 1.62), 40),
+        (0.00, (-0.95, 1.80, 1.70), (-0.22, 3.10, 1.55), 38),
+        (0.40, (-0.95, 1.80, 1.70), (-0.22, 3.10, 1.55), 38),
+        (0.47, (-0.95, 1.80, 1.69), (-0.22, 3.10, 1.49), 38),
+        (0.58, (-0.94, 1.79, 1.68), (-0.23, 3.10, 1.54), 38),
+        (0.78, (-0.98, 1.70, 1.68), (-0.26, 3.05, 1.53), 38),
+        (0.98, (-1.15, 1.45, 1.68), (-3.0, 0.2, 1.62), 40),
         (1.16, (-1.25, 1.05, 1.64), (0.0, -0.62, 1.64), 45),
         (3.30, (-0.95, 0.85, 1.63), (0.0, -0.62, 1.62), 52),
         (3.95, (-1.30, -0.35, 1.72), (0.0, 2.4, 1.95), 36),
@@ -544,10 +620,13 @@ def camera_and_fx(sc, A, C, wm):
         (23.00, (13.60, -0.70, 1.50), (15.06, 2.17, 1.85), 28),
         (25.60, (13.75, -0.45, 1.50), (15.00, 2.20, 1.85), 28),
         (27.80, (13.45, -0.65, 1.45), (14.50, 1.95, 1.85), 22),
-        (33.00, (13.50, -0.70, 1.45), (14.45, 1.95, 1.85), 22),
-        (35.40, (13.40, -0.90, 1.55), (14.20, 1.90, 1.85), 20),
+        (29.70, (13.30, -1.00, 1.50), (14.50, 0.80, 1.60), 24),
+        (31.10, (13.50, -0.75, 1.48), (14.45, 1.95, 1.85), 22),
+        (33.00, (13.60, -0.60, 1.48), (14.45, 1.95, 1.85), 22),
+        (35.40, (13.20, -0.95, 1.55), (14.00, 1.90, 1.85), 20),
         (37.00, (13.25, -1.30, 1.60), (13.77, 1.65, 1.80), 18),
-        (40.70, (13.45, -1.05, 1.66), (13.80, 1.65, 1.78), 18),
+        (39.40, (13.55, -1.25, 1.62), (13.80, 1.65, 1.79), 18),
+        (40.70, (13.80, -1.05, 1.66), (13.80, 1.65, 1.78), 18),
         (42.40, (13.30, -1.35, 1.65), (14.30, 0.20, 1.20), 22),
         (45.60, (13.55, -1.55, 2.20), (14.95, -1.15, 0.60), 26),
         (47.70, (13.60, -1.60, 2.15), (14.95, -1.15, 0.65), 28),
@@ -561,8 +640,12 @@ def camera_and_fx(sc, A, C, wm):
         (51.00, (14.50, 1.15, 1.62), (13.95, -0.75, 1.20), 26),
         (53.40, (14.45, 1.10, 1.62), (13.90, -0.80, 1.25), 28),
         (54.60, (14.45, 1.10, 1.62), (13.90, -0.75, 1.30), 28),
-        (56.20, (14.25, 1.00, 1.80), (13.54, 1.92, 1.95), 30),
-        (62.00, (13.90, 0.75, 1.92), (13.54, 1.92, 1.97), 36),
+        (56.00, (14.45, 1.10, 1.62), (13.50, -0.40, 1.25), 26),
+        (57.40, (14.40, 1.05, 1.64), (13.20, -0.30, 1.22), 24),
+        (59.50, (14.10, 0.90, 1.66), (12.20, 0.20, 1.20), 24),
+        (61.50, (13.90, 0.75, 1.70), (11.40, 0.60, 1.25), 24),
+        (62.40, (14.25, 1.00, 1.80), (13.54, 1.92, 1.95), 30),
+        (64.60, (13.90, 0.75, 1.92), (13.54, 1.92, 1.97), 36),
         (66.50, (13.65, 0.55, 1.95), (13.54, 1.92, 1.95), 40),
         (68.00, (13.62, 0.50, 1.96), (13.54, 1.92, 1.94), 40),
     ]
@@ -572,7 +655,7 @@ def camera_and_fx(sc, A, C, wm):
         cam.data.lens = lens; cam.data.keyframe_insert("lens", frame=f)
     # auto-aim: keep Leo's head at x≈0.72 of the frame on the calendar beats (cards fill the left side)
     leo = A["leo"]
-    for t in (23.0, 25.6, 27.8, 33.0, 35.4, 37.0, 39.4, 40.7):
+    for t in (23.0, 25.6, 27.8, 29.7, 31.1, 33.0, 35.4, 37.0, 39.4, 40.7):
         f = F(t); sc.frame_set(f); bpy.context.view_layer.update()
         cpos = cam.matrix_world.translation.copy(); tp = tgt.location.copy()
         head = leo.matrix_world @ leo.pose.bones["head"].head
@@ -600,8 +683,8 @@ def camera_and_fx(sc, A, C, wm):
     fr = bpy.data.objects.new("stamp_frame", me); bpy.context.scene.collection.objects.link(fr); me.materials.append(red)
     fr.parent = st; fr.location = (0, 0, 0.002)
     sl = fr.modifiers.new("s", 'SOLIDIFY'); sl.thickness = 0.004
-    key_vis(st, 1, False); key_vis(fr, 1, False); key_vis(st, F(59.15), True); key_vis(fr, F(59.15), True)
-    key_obj(st, F(59.15), scale=1.6); key_obj(st, F(59.32), scale=0.92); key_obj(st, F(59.45), scale=1.0)
+    key_vis(st, 1, False); key_vis(fr, 1, False); key_vis(st, F(64.9), True); key_vis(fr, F(64.9), True)
+    key_obj(st, F(64.9), scale=1.6); key_obj(st, F(65.07), scale=0.92); key_obj(st, F(65.2), scale=1.0)
 
     # end logo on the wall under the card (66.5-68.0)
     lm = S.plain_mat("logo_mat", "#FFFFFF", rough=0.3, emit="#FFFFFF", estr=2.5)

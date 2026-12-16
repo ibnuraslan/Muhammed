@@ -17,7 +17,7 @@ sc.cycles.use_fast_gi = True
 r.use_persistent_data = True
 r.use_motion_blur = False
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 92
-r.use_stamp = True
+r.use_stamp = False
 for k in ("date", "time", "render_time", "camera", "lens", "scene", "filename", "memory", "hostname", "marker", "sequencer_strip", "note", "frame_range"):
     if hasattr(r, "use_stamp_" + k):
         setattr(r, "use_stamp_" + k, False)
