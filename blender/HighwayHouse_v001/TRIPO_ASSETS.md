@@ -15,5 +15,8 @@ Style: photorealistic, AAA game-cinematic (client-approved Dec 16 2026, after re
 ## Rigs (mixamo convention, biped)
 | Rig of | Task id | Rigged model id |
 |---|---|---|
-| Old man | 01a27e77-647e-7b3f-a29a-63a38ae9faf4 | (pending) |
-| Official | 01a27e77-6714-75f9-977d-6c9d84f995cd | (pending) |
+| Old man | 01a27e77-647e-7b3f-a29a-63a38ae9faf4 | FAILED (mesh too dense), rig in Blender |
+| Official | 01a27e77-6714-75f9-977d-6c9d84f995cd | FAILED (mesh too dense), rig in Blender |
+
+All 7 exported as GLB 2K (EXT_meshopt) on 2026-12-16 and sent to build session session_01XfwPSkjh4mNmdzehKNPPvz.
+Re-export by model_id with tripo_export_model if needed (no new credits for the models).
