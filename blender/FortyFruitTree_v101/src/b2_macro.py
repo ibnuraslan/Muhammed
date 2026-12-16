@@ -200,9 +200,9 @@ for k in range(3):
 PB0 = CUT + CN * 0.004
 pdir = (UPN * 0.8 + CN * 0.35 + Gd * 0.45).normalized()
 ppts = [PB0 + pdir * (0.75 * j / 16) + Vector((0, 0, 0.06 * (j / 16) ** 2)) for j in range(17)]
-peach_branch = grow_branch("PeachBranch", ppts, 0.012, 0.0035, bpy.data.materials["PeachBark"], 1000, 1180)
-add_leaves(peach_branch, ppts, 1000, 1180, n=12, size=0.05, seed=1)
-add_blossoms("PeachBlossom", ppts, 1170, 1215, n=10, colour=(1.0, 0.35, 0.62, 1), size=0.035, seed=2, tag="peach")
+peach_branch = grow_branch("PeachBranch", ppts, 0.018, 0.005, bpy.data.materials["PeachBark"], 1000, 1180)
+add_leaves(peach_branch, ppts, 1000, 1180, n=14, size=0.085, seed=1)
+add_blossoms("PeachBlossom", ppts, 1150, 1215, n=10, colour=(1.0, 0.35, 0.62, 1), size=0.05, seed=2, tag="peach", cluster=3, spread=0.035)
 STORE = {"G": tuple(G), "Gd": tuple(Gd), "CN": tuple(CN), "SIDE": tuple(SIDE), "UPN": tuple(UPN), "CUT": tuple(CUT), "RG": RG,
          "PEACH_PTS": [tuple(p) for p in ppts], "TC": tuple(TC)}
 sc["c27"] = str(STORE)
