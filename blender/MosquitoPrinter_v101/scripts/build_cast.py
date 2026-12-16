@@ -18,7 +18,7 @@ import numpy as np
 
 MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "characters", "cast", "models")
 BENCH_TOP = 1.04
-DEC_RATIO = 0.055          # 2.54M -> ~170k verts
+DEC_RATIO = 0.070          # 2.49M welded -> ~174k verts
 FPS = 60
 FRAME_END = 2928
 
@@ -55,6 +55,12 @@ def _import_decimated(name):
         if o is not ob:
             bpy.data.objects.remove(o)
     mw = ob.matrix_world.copy(); ob.parent = None; ob.matrix_world = mw
+    # glTF splits vertices at UV seams: weld them BEFORE decimating so the surface stays closed
+    # (open seams make bone-heat weighting fail). UVs live on loops, so the texture is unaffected.
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bm.to_mesh(ob.data); bm.free()
     m = ob.modifiers.new("dec", 'DECIMATE'); m.ratio = DEC_RATIO
     with bpy.context.temp_override(object=ob, active_object=ob, selected_objects=[ob]):
         bpy.ops.object.modifier_apply(modifier=m.name)
@@ -63,8 +69,13 @@ def _import_decimated(name):
 
 def _normalise(ob, name):
     """Bake rotation (face -Y), scale to real height, feet centre at the origin. Returns scale factor."""
+    import bmesh
     me = ob.data
     me.transform(ob.matrix_world); ob.matrix_world = Matrix.Identity(4)
+    # glTF splits vertices at UV seams: weld them so bone-heat sees one closed surface (UVs live on loops)
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bm.to_mesh(me); bm.free()
     co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
     zmin, zmax = co[:, 2].min(), co[:, 2].max()
     s = HEIGHT[name] / (zmax - zmin)
@@ -143,7 +154,14 @@ def _skin(arm, ob):
         o.select_set(False)
     ob.select_set(True); arm.select_set(True)
     bpy.context.view_layer.objects.active = arm
+    twist = [b for b in arm.data.bones if b.name.startswith("forearm_twist")]
+    for b in twist:
+        b.use_deform = False                 # coincides with the forearm: bone heat would fail; split later
     bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+    for b in twist:
+        b.use_deform = True
+        if b.name not in ob.vertex_groups:
+            ob.vertex_groups.new(name=b.name)
     # cleanup: hard per-region rules on top of the heat weights
     _cleanup_weights(arm, ob)
 
@@ -333,15 +351,15 @@ def _hand_axes(arm, ob):
         lat = d0.cross(n0)
         fd_p = (fd - lat * fd.dot(lat)).normalized()     # finger direction within the d0/n0 plane
         curl = math.atan2(fd_p.dot(n0), fd_p.dot(d0))    # >0: fingers bend toward the palm side
-        uncurl = -(curl - math.radians(15)) if curl > math.radians(15) else 0.0
+        uncurl = -(curl - math.radians(5))              # lay the fingers ~flat (5 deg relaxed curl)
         fb = arm.data.bones[f"fingers.{side}"]
         ax = fb.matrix_local.to_3x3().inverted() @ lat
         pb = arm.pose.bones[f"fingers.{side}"]
-        pb.rotation_quaternion = Quaternion(ax.normalized(), uncurl)
-        # check sign: the rotated finger axis must move away from the palm normal
-        test = Quaternion(lat, uncurl) @ fd_p
-        if uncurl and test.dot(n0) > fd_p.dot(n0):
-            pb.rotation_quaternion = Quaternion(ax.normalized(), -uncurl)
+        def curl_after(a):
+            v = Quaternion(lat, a) @ fd_p
+            return math.atan2(v.dot(n0), v.dot(d0))
+        a = uncurl if abs(curl_after(uncurl) - math.radians(5)) <= abs(curl_after(-uncurl) - math.radians(5)) else -uncurl
+        pb.rotation_quaternion = Quaternion(ax.normalized(), a)
         arm[f"finger_curl_{side}"] = math.degrees(curl)
         pb.keyframe_insert("rotation_quaternion", frame=1, group=pb.name)
 
@@ -417,17 +435,24 @@ def _breath(f, phase=0.0):
 
 # ----------------------------------------------------------------------------------------------------------- Mia
 MIA = dict(loc=(-0.70, 1.35, 0.0), rotz=math.pi,
-           hands=((-0.905, 1.590, None), (-0.495, 1.590, None)),   # wrist targets (z solved from palm contact)
-           lean=dict(hips=3.0, s1=3.0, s2=3.0, s3=2.0, neck=3.0, head=8.0), k=1.0, hips_back=-0.06, hips_drop=0.004,
+           hands=((-0.905, 1.700, None), (-0.495, 1.700, None)),   # wrist targets (z solved from palm contact)
+           lean=dict(hips=5.0, s1=4.0, s2=3.0, s3=2.0, neck=1.0, head=2.0), k=1.0, hips_back=-0.06, hips_drop=0.002,
            eye_target=(-0.70, 1.685, 1.505))     # ~3 cm behind and ~1.5 cm above the eyepieces
-ADAM = dict(loc=(0.62, 1.15, 0.0), rotz=math.pi + math.radians(12),
+ADAM = dict(loc=(0.61, 1.21, 0.0), rotz=math.pi + math.radians(10),
             hands=((0.30, 1.550, None), (0.92, 1.550, None)),
             lean=dict(hips=2.0, s1=2.0, s2=2.0, s3=1.5, neck=5.0, head=8.0), k=1.0, hips_back=0.0, hips_drop=0.006)
 
 
+def _leg_comp(arm, horiz):
+    """Hip drop needed so straight-ish legs still reach the planted feet when the hips shift by `horiz`."""
+    b = arm.data.bones["thigh.L"]; sh = arm.data.bones["shin.L"]
+    lg = (b.head_local - sh.tail_local).length * 0.995
+    return lg - math.sqrt(max(lg * lg - horiz * horiz, 1e-6))
+
+
 def _mia_pose(arm, L):
     def fn(f):
-        # lean amount: 0.6 at f<=175, eases to 1.0 by 200; back to "upright" 0.25 at 2700-2780
+        # lean amount: 0.6 at f<=175, eases to 1.0 by 200; straightens to 0.22 over 2700-2780
         lean = 0.6 + 0.4 * _ramp(f, 175, 200)
         up = _ramp(f, 2700, 2780)
         lean = lean * (1 - up) + 0.22 * up
@@ -436,16 +461,18 @@ def _mia_pose(arm, L):
         turn = math.radians(-36) * up                                             # toward world +X = local -X
         out = {}
         hb = arm.data.bones["hips"]
-        off = Vector((0, L["hips_back"] * lean, -L["hips_drop"] * lean))
+        hy = L["hips_back"] * lean
+        off = Vector((0, hy, -L["hips_drop"] * lean - _leg_comp(arm, hy)))
         out["hips"] = hb.matrix_local.to_3x3().inverted() @ off
         k = L["k"] * lean
+        c = L["crane"] * lean
         out["hips_rot"] = _q_arm(arm, "hips", X, math.radians(L["lean"]["hips"] * k))
         out["spine1"] = _q_arm(arm, "spine1", X, math.radians(L["lean"]["s1"] * k))
         out["spine2"] = _q_arm(arm, "spine2", X, math.radians(L["lean"]["s2"] * k + 0.25 * br))
         out["spine3"] = _q_arm(arm, "spine3", X, math.radians(L["lean"]["s3"] * k + 0.5 * br))
-        out["neck"] = _qmul(_q_arm(arm, "neck", X, math.radians(L["lean"]["neck"] * k)),
+        out["neck"] = _qmul(_q_arm(arm, "neck", X, math.radians(L["lean"]["neck"] * k + c)),
                             Quaternion((0, 1, 0), turn * 0.35))
-        out["head"] = _qmul(_q_arm(arm, "head", X, math.radians(L["lean"]["head"] * lean + headadj - 6 * up)),
+        out["head"] = _qmul(_q_arm(arm, "head", X, math.radians(L["lean"]["head"] * lean - 0.5 * c + headadj - 6 * up)),
                             Quaternion((0, 1, 0), turn * 0.65))
         return out
     return fn
@@ -579,27 +606,46 @@ def eye_world(arm):
     return arm.matrix_world @ hb.matrix @ arm.data.bones["head"].matrix_local.inverted() @ Vector(arm["eye_rest"])
 
 
-def _solve_eye(arm, fn, L, target, frame):
-    """Newton solve on (lean multiplier k, hips fore/aft offset) so the eyes reach `target` (y, z) at `frame`."""
-    def ev(k, hb):
-        L["k"], L["hips_back"] = k, hb
+def _pelvis_to_bench(arm, ob, L, frame, front_y=1.515):
+    """Hips forward offset so the belly/pelvis front stops just short of the bench cabinets (y=1.55)."""
+    me = ob.data
+    co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+    hz = arm.data.bones["hips"].head_local.z
+    band = (co[:, 2] > hz - 0.10) & (co[:, 2] < BENCH_TOP - 0.01) & (np.abs(co[:, 0]) < 0.17)
+    depth = arm.data.bones["hips"].head_local.y - co[band, 1].min()      # local forward is -Y
+    rest = arm.matrix_world @ arm.data.bones["hips"].head_local
+    fwd_needed = (front_y - depth) - rest.y                              # world +Y = character forward
+    L["hips_back"] = -max(0.0, min(fwd_needed, 0.16))
+
+
+def _solve_eye(arm, ob, fn, L, target, frame):
+    """Grid + refine on (body lean k, neck crane) so the eyes reach `target` at `frame` (eyes never below z-1 cm)."""
+    mods = [m for m in ob.modifiers if m.type == 'ARMATURE']
+    for m in mods:
+        m.show_viewport = False                          # pose-only evaluation while solving
+    def ev(k, c):
+        L["k"], L["crane"] = k, c
         _apply_pose_fn(arm, fn, frame); bpy.context.view_layer.update()
         e = eye_world(arm)
-        return Vector((e.y - target.y, e.z - target.z))
-    k, hb = L["k"], L["hips_back"]
-    for it in range(6):
-        r = ev(k, hb)
-        if r.length < 0.002:
-            break
-        rk = (ev(k + 0.05, hb) - r) / 0.05
-        rh = (ev(k, hb + 0.01) - r) / 0.01
-        J = Matrix(((rk.x, rh.x), (rk.y, rh.y)))
-        try:
-            d = J.inverted() @ (-r)
-        except ValueError:
-            break
-        k = min(max(k + d.x, 0.3), 4.0); hb = min(max(hb + d.y, -0.10), 0.10)
-    L["k"], L["hips_back"] = k, hb
+        dy, dz = e.y - target.y, e.z - target.z
+        return math.hypot(dy, dz) + 4.0 * max(0.0, -(dz + 0.015))
+    best = None
+    for k in [i * 0.1 for i in range(0, 31)]:
+        for c in [i * 2.5 for i in range(0, 15)]:
+            e = ev(k, c)
+            if best is None or e < best[0]:
+                best = (e, k, c)
+    e0, k0, c0 = best
+    for k in [k0 + i * 0.02 for i in range(-5, 6)]:
+        for c in [c0 + i * 0.5 for i in range(-5, 6)]:
+            if k < 0 or c < 0:
+                continue
+            e = ev(k, c)
+            if e < best[0]:
+                best = (e, k, c)
+    L["k"], L["crane"] = best[1], best[2]
+    for m in mods:
+        m.show_viewport = True
 
 
 def _build_character(name, cfg, coll, pose_fn_maker, keyframes, contact_frame, elbow_pole_world):
@@ -630,10 +676,11 @@ def _build_character(name, cfg, coll, pose_fn_maker, keyframes, contact_frame, e
         M = arm.pose.bones[f"elbow_pole.{side}"].matrix.copy(); M.translation = _w2a(arm, pw)
         _set_bone_arm_matrix(arm, f"elbow_pole.{side}", M)
     _setup_ik(arm)
-    L = dict(lean=cfg["lean"], k=cfg["k"], hips_back=cfg["hips_back"], hips_drop=cfg["hips_drop"])
+    L = dict(lean=cfg["lean"], k=cfg["k"], crane=0.0, hips_back=cfg["hips_back"], hips_drop=cfg["hips_drop"])
     fn = pose_fn_maker(arm, L)
     if cfg.get("eye_target"):
-        _solve_eye(arm, fn, L, Vector(cfg["eye_target"]), contact_frame)
+        _pelvis_to_bench(arm, ob, L, contact_frame)
+        _solve_eye(arm, ob, fn, L, Vector(cfg["eye_target"]), contact_frame)
     _apply_pose_fn(arm, fn, contact_frame)
     _hand_axes(arm, ob)
     fwd = Matrix.Rotation(cfg["rotz"], 3, 'Z') @ Vector((0, -1, 0))
@@ -643,7 +690,7 @@ def _build_character(name, cfg, coll, pose_fn_maker, keyframes, contact_frame, e
     _keyframe(arm, fn, keyframes)
     from common import set_interp
     set_interp(arm, 'BEZIER', 'AUTO_CLAMPED')
-    arm["solved"] = (L["k"], L["hips_back"])
+    arm["solved"] = (L["k"], L["crane"], L["hips_back"])
     ob["cast_build_s"] = time.time() - t0
     return arm, ob
 
@@ -651,7 +698,7 @@ def _build_character(name, cfg, coll, pose_fn_maker, keyframes, contact_frame, e
 def _pole_mia(elbow_w, side, arm):
     # elbows down/back and a little outward (no wings)
     sg = -1 if (arm.matrix_world @ arm.data.bones[f"upperarm.{side}"].head_local).x < arm.location.x else 1
-    return elbow_w + Vector((0.06 * sg, -0.40, -0.35))
+    return elbow_w + Vector((0.40 * sg, 0.0, 0.12))
 
 
 def _pole_adam(elbow_w, side, arm):
@@ -666,15 +713,16 @@ def cast(collection_name="CAST"):
     sc = bpy.context.scene
     f_save = sc.frame_current
     # Mia is centred on the microscope wherever build_props puts it (layout moved it to x=-0.30)
+    # (eye target and hands follow the microscope in x and y; MIA values are written for base (-0.70, 1.85))
     try:
         from build_props import MIC_LOC
-        mx = float(MIC_LOC.x)
+        mx, my = float(MIC_LOC.x), float(MIC_LOC.y)
     except Exception:
-        mx = -0.70
-    dx = mx - MIA["loc"][0]
-    mia_cfg = dict(MIA, loc=(mx, MIA["loc"][1], 0.0),
-                   hands=tuple((h[0] + dx, h[1], h[2]) for h in MIA["hands"]),
-                   eye_target=(MIA["eye_target"][0] + dx,) + tuple(MIA["eye_target"][1:]))
+        mx, my = -0.70, 1.85
+    dx, dy = mx + 0.70, min(my - 1.85, 0.0)
+    mia_cfg = dict(MIA, loc=(MIA["loc"][0] + dx, MIA["loc"][1], 0.0),
+                   hands=tuple((h[0] + dx, h[1] + dy, h[2]) for h in MIA["hands"]),
+                   eye_target=(MIA["eye_target"][0] + dx, MIA["eye_target"][1] + dy, MIA["eye_target"][2]))
     mia_arm, mia = _build_character("mia_chen", mia_cfg, c, _mia_pose, _key_frames_mia(), 250, _pole_mia)
     adam_arm, adam = _build_character("adam_shah", ADAM, c, _adam_pose, _key_frames_adam(), 1520, _pole_adam)
     sc.frame_set(f_save)
