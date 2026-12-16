@@ -5,7 +5,7 @@ blender -b film.blend --python make_check_copy.py -- check.blend"""
 import bpy, sys
 from mathutils import Vector as V
 out = sys.argv[sys.argv.index('--') + 1]
-bpy.context.scene.frame_set(1500)   # every rig is visible here (Benny's visibility is keyed)
+bpy.context.scene.frame_set(int(sys.argv[sys.argv.index('--') + 2]) if len(sys.argv) > sys.argv.index('--') + 2 else 1500)   # a frame where every rig is visible (Frank's visibility is keyed)
 REN = {'hips': 'pelvis', 'spine': 'spine03', 'chest': 'spine05', 'neck': 'neck01'}
 for s in ('L', 'R'):
     REN.update({f'clav.{s}': f'clavicle.{s}', f'upperarm.{s}': f'upperarm01.{s}', f'forearm.{s}': f'lowerarm01.{s}',
