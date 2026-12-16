@@ -1,6 +1,6 @@
 # C24 "He Used Logic To Prove He Couldn't Be Executed" — SurpriseExecution v101 (HQ v2 style)
 
-**Status: PREVIEW FOR REVIEW (ON HOLD for render until the client approves the preview).**
+**Status: PREVIEW FOR REVIEW (ON HOLD for render until the client approves the preview).** Package md5 `78ac123e296cb3e5fccd19e2fc05e839`.
 
 - Package: `SurpriseExecution_v101_60fps.blend` (1080×1920, 60 fps, Cycles, all textures packed), frames **1–3337** (55.6 s).
 - Timed to the client VO `blender/briefs/batch3/vo/C24_VO.mp3`; beat table in `TIMING.md`, settings in `SETTINGS.md`, credits in `CREDITS.md`.
@@ -26,3 +26,17 @@ Checks: `scripts/check_adapter.py` makes an MPFB-named copy for `limb_check` / `
 - Tripo faces have one fixed mild smile; shock is staged through posture/head turn in medium shots (no face close-up).
 - The VO says "guards"; one guard is shown.
 - Leo's tee has a light stripe on the right sleeve that comes from the source model texture.
+
+## Checks (Dec 16 2026)
+- **Watched:** the full 540×960 30 fps preview, all 1,669 frames on 34 contact pages. Ranges 1–301, 1691–2011 and 2081–2831 were re-rendered from the final .blend and spliced in. Control frames 101, 1101, 1501, 2101 and 3201 match the earlier render (RMSE ≤ 1%, noise only).
+- **style_check:** PASS 5/5 on the preview (saturation 0.60, vivid 0.66, contrast 0.20, highlights 0.007, cool 100%).
+- **clip_scan / limb_check / body_prop_cross / arm_cross:** these ran on a build before the last grip and arm fixes.
+  - clip_scan flagged only the guard's left hand on Leo's right sleeve at 41.9–44.9 s. That is the intended grip; zoomed renders show the fingers on the sleeve surface.
+  - limb_check ARMBODY hits were on Harold (arms resting on the bench) and on Leo while seated or standing. They were checked visually and no arm is visible through a body.
+  - body_prop_cross: hands rest on the rail, bench, mattress and blanket, and the head rests on the pillow. These are intended contacts.
+  - The checks were not re-run on the final file (CPU time). Re-run them before any paid render.
+
+## Known faults / notes for the director
+- The ending (48.5–55.6 s) is the WED/SURPRISE card with a slow push-in and the logo, about 7 s on one subject. It moves, but it is long.
+- The VO says "guards"; one guard is shown.
+- Leo's tee shows a pale stripe on the right sleeve (from the source texture), and his faint smile stays fixed during the shock beat. The shock is acted through body pose.

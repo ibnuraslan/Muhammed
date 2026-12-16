@@ -24,4 +24,4 @@ Everything else (bench, panels, rail, walls, window, mattress, blanket, calendar
 ## Preview SFX (studio CC0 library, branch `claude/sfx-library`; no attribution required)
 tools_wood-hammer_001 (gavel), swish_qubodup-megaswosh_001 (whip pans), fire_ignition_001 (card burns),
 step_footsteps-shoe-on-concrete_001 (walks), gate_metal-barrier-closure_001 (barred door), thud_bfh-hit_001 (stamp).
-Mix: `scripts/sfx_mix.py` → `review/C24_preview_audio.wav` (VO + SFX).
+Mix: `scripts/sfx_mix.py` → `review/C24_preview_audio.mp3` (VO + SFX).
