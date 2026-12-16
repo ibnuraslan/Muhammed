@@ -12,7 +12,6 @@ Status: images approved. Tripo models: Leo Hartley = 01a28009-2b2d-78c2-82d0-6e4
 | 04 | **Benny Walsh** | Supporting (e.g. salesman / agent) | American, mid-30s, chubby, curly dirty-blond hair, glasses, big excited smile | maroon tee, grey jeans, black sneakers |
 | 05 | **Frank Doyle** | Supporting (neighbour, shop owner, dad/grandad roles) | American, early 60s, short and stocky, round belly, almost bald with white fringe, ruddy round face, wide nose, pale-blue eyes, warm grin | dark-green sweatshirt, light-blue jeans, grey sneakers |
 | 06 | **Harold Pickett** | Supporting (grandpa / old-timer roles) | American, early 70s, short and skinny, slightly hunched, balding wispy white hair, big bulbous nose, large ears, bushy white moustache, blue eyes, mischievous grin | light-blue short-sleeve shirt, brown belt, khaki trousers, white sneakers |
-| 07 | **Rusty McBride** | Supporting (tough guy, boxer, worker, soldier, bouncer) | American, early 50s, huge and heavy, ginger-red full beard greying at chin, messy ginger hair, broken nose, squinting green eyes, gruff grin | olive tee, brown work trousers, tan work boots |
 
 Prompts: the full prompts are in the chat log of session_01XfwPSmLbHQF2WV66wM8mt5. Common tail used for all:
 "semi-realistic real-time game-engine cinematic look ... neutral symmetrical pose, arms slightly away from body, five separated fingers,
@@ -29,3 +28,4 @@ Tripo makes body + clothes as ONE fused mesh, so clothes cannot be swapped on a 
 ## Tripo model ids (HD v3.5 detailed, textured; GLBs in models/)
 - Leo 01a28009-2b2d-78c2-82d0-6e4248812dac · Benny suit 01a28012-6f1f-727a-9917-32f868ef1ac0 · Benny base 01a28034-80df-71cd-a0a0-c54559b48cbd
 - Adam 01a28034-8335-7d88-b5df-b255c0552ab3 · Mia 01a28034-5b7f-7bc9-9296-9e547bdb854e · Harold 01a28034-f654-7698-b4a5-9af6b94f09c3
+- 07 (red-bearded big man) REJECTED by client: 'not creative'. Do not use.
