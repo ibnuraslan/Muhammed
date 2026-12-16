@@ -355,10 +355,11 @@ def harold_pose(f):
         t = seg(f, 1186, 1222) * (1 - seg(f, 1556, 1570))
         for side, sgn in (('L', 1), ('R', -1)):
             # palms face the glove from either side (world X), fingers along +Y over the glove
-            off = V((sgn * (0.098 - sq), -0.07, -0.005))
+            # side offset in Harold's own frame (his left hand on the glove's side nearest his left), wrist just behind
+            off = V(rotc((sgn * (0.098 - sq), 0.06, -0.005), rz))
             tgt_w = V(gc) + off
             if f >= 1556:
-                tgt_w = tgt_w + V((sgn * 0.08 * seg(f, 1556, 1570), -0.03, -0.05 * seg(f, 1570, 1610)))
+                tgt_w = tgt_w + V(rotc((sgn * 0.08 * seg(f, 1556, 1570), 0.03, -0.05 * seg(f, 1570, 1610)), rz))
             rest = V(c2w((sgn * 0.26, -0.04, 0.80), loc, rz))
             tgt = rest.lerp(tgt_w, t)
             sp['ik_hand.' + side] = (w2c(tgt, loc, rz), (sgn * 0.9, 0.2, -0.5))
