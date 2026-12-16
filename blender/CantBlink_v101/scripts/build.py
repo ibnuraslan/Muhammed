@@ -264,7 +264,7 @@ eye_catch_ref = None
 area("OR_key", (-1.6, -2.4, 2.8), (0.3, 0, 1.4), 450, 2.2, (1.0, 0.95, 0.88))
 area("OR_fill", (2.4, -2.2, 1.8), (0, 0, 1.3), 160, 2.5, (0.75, 0.9, 1.0))
 area("OR_top", (0, 0.2, 3.2), (0, 0.2, 0), 220, 2.5)
-area("OR_rim", (0.6, 2.6, 2.4), (0.6, 0, 1.5), 500, 1.5, (0.6, 0.9, 1.0))
+area("OR_rim", (0.6, 2.6, 2.4), (0.6, 0, 1.5), 300, 1.5, (0.95, 0.95, 1.0))
 # eye close-up lights (only matter near the Eye)
 eye_key = area("EYE_key", (0.95, -0.75, 2.15), tuple(EYE_C), 105, 0.4, (1.0, 0.95, 0.90))
 eye_catch = area("EYE_catch", (-0.35, -2.2, 2.05), tuple(EYE_C), 1200, 0.045, (1.0, 1.0, 1.0))
@@ -327,7 +327,7 @@ def pants_attr(body):
         wf = sum(g.weight for g in v.groups if gi[g.group].startswith("foot"))
         z = v.co.z
         wa = sum(g.weight for g in v.groups if gi[g.group].startswith(("upperarm", "lowerarm", "wrist", "clavicle")))
-        at.data[v.index].value = 1.0 if (wf < 0.3 and wa < 0.2 and 0.13 < z < 0.50 * 1.85 and (wl > 0.3 or z < 0.47 * 1.85)) else 0.0
+        at.data[v.index].value = 1.0 if (wf < 0.3 and wa < 0.2 and 0.13 < z < 0.565 * 1.85 and (wl > 0.3 or z < 0.565 * 1.85)) else 0.0
 
 
 pants_attr(leo_body)
@@ -470,7 +470,7 @@ area("Room_key", (MX + 1.3, -1.2, 2.2), (MX + 1.2, -0.55, 1.2), 150, 1.0, (1.0, 
 area("Room_fill", (MX + 2.0, 0.6, 1.6), (MX + 1.1, -0.5, 1.1), 60, 1.2, (0.75, 0.9, 1.0))
 area("Room_window", (MX + 2.6, -0.1, 1.5), (MX + 1.0, -0.4, 1.0), 220, 2.0, (0.85, 0.95, 1.0))
 area("Room_top", (MX + 0.5, 0, 2.5), (MX + 0.5, 0, 0), 150, 2.5, (1.0, 0.97, 0.92))
-area("Room_rim", (MX - 0.2, -1.4, 2.0), (MX + 1.1, -0.55, 1.2), 140, 1.0, (0.8, 0.9, 1.0))
+area("Room_rim", (MX - 0.2, -1.4, 2.0), (MX + 1.1, -0.55, 1.2), 60, 1.0, (1.0, 0.95, 0.9))
 
 mia_obs = link_from(os.path.join(ASSETS, "mia_rig.blend"), "mia")
 mia = next(o for o in mia_obs if o.type == "ARMATURE")
@@ -560,9 +560,9 @@ def kid_dir(root, v):
 def kid_rest(rig, root):
     P.restore(rig, KID_SNAP[rig.name])
     for sd, side in ((1, "L"), (-1, "R")):
-        ua = kid_dir(root, (0.13 * sd, 0.02, -1))
+        ua = kid_dir(root, ((0.46 if rig.name == "RIG_kid1" else 0.30) * sd, 0.04, -1))
         P.aim(rig, kb(rig, "CC_Base_%s_Upperarm" % side), ua)
-        P.aim(rig, kb(rig, "CC_Base_%s_Forearm" % side), kid_dir(root, (0.08 * sd, -0.15, -1)))
+        P.aim(rig, kb(rig, "CC_Base_%s_Forearm" % side), kid_dir(root, (0.24 * sd, -0.30, -1)))
 def kid_head(rig, pt, up=0.6):
     hb = kb(rig, "CC_Base_Head")
     root = rig.parent if rig.parent else rig
