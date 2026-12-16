@@ -12,7 +12,7 @@ r.engine = 'CYCLES'; sc.cycles.samples = 128; sc.cycles.use_adaptive_sampling = 
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 16; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
 r.film_transparent = False
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = 0.45
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = 0.33
 def hexc(h, a=1.0):
     h = h.lstrip('#'); c = [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
     return tuple(((x/12.92) if x <= 0.04045 else ((x+0.055)/1.055)**2.4) for x in c) + (a,)
@@ -113,14 +113,14 @@ gt.interface.new_socket("Image", in_out='INPUT', socket_type='NodeSocketColor')
 gi = gt.nodes.new("NodeGroupInput"); go = gt.nodes.new("NodeGroupOutput")
 rl = gt.nodes.new("CompositorNodeRLayers")
 hs = gt.nodes.new("CompositorNodeHueSat"); 
-for k, v in (("Saturation", 0.95), ("Value", 1.0)):
+for k, v in (("Saturation", 1.25), ("Value", 1.0)):
     if k in hs.inputs: hs.inputs[k].default_value = v
 cv = gt.nodes.new("CompositorNodeCurveRGB"); c = cv.mapping.curves[3]
-c.points[0].location = (0, 0); c.points[1].location = (1, 1); c.points.new(0.20, 0.10); c.points.new(0.62, 0.86); cv.mapping.update()   # style gate: contrast 0.22 (ref >= 0.185)
+c.points[0].location = (0, 0); c.points[1].location = (1, 1); c.points.new(0.20, 0.065); c.points.new(0.75, 0.87); cv.mapping.update()   # style gate: deeper shadows, sky and lawn colours kept
 gl = gt.nodes.new("CompositorNodeGlare"); 
 try: gl.inputs["Type"].default_value = 'Bloom'
 except Exception as e: print("GLARE", e)
-for k, v in (("Threshold", 1.0), ("Strength", 0.25), ("Size", 0.5)):
+for k, v in (("Threshold", 0.7), ("Strength", 0.6), ("Size", 0.5)):
     if k in gl.inputs: gl.inputs[k].default_value = v
 gt.links.new(rl.outputs["Image"], hs.inputs["Image"]); gt.links.new(hs.outputs["Image"], cv.inputs["Image"])
 gt.links.new(cv.outputs["Image"], gl.inputs["Image"]); gt.links.new(gl.outputs["Image"], go.inputs[0])
