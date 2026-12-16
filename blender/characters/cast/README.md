@@ -30,3 +30,4 @@ Tripo makes body + clothes as ONE fused mesh, so clothes cannot be swapped on a 
 - Leo 01a28009-2b2d-78c2-82d0-6e4248812dac · Benny suit 01a28012-6f1f-727a-9917-32f868ef1ac0 · Benny base 01a28034-80df-71cd-a0a0-c54559b48cbd
 - Adam 01a28034-8335-7d88-b5df-b255c0552ab3 · Mia 01a28034-5b7f-7bc9-9296-9e547bdb854e · Harold 01a28034-f654-7698-b4a5-9af6b94f09c3
 - 07 (red-bearded big man) REJECTED by client: 'not creative'. Do not use.
+- Frank 01a2804b-3eaa-7ac1-a29a-ab6faa579110 · Cole 01a2804a-f293-741a-8bc0-63359fc6f849
