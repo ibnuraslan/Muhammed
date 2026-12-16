@@ -41,7 +41,7 @@ Never restart from zero. Build on what these files already know, and write back 
   free equivalent. Reuse existing characters across films. List Tripo assets only for those; everything else goes in the
   TRIPO list's "free source" column with a named model or a procedural plan.
 - **Side and background action must reinforce the narrated beat, never compete with it** (client, Dec 16 2026: the C32 hen
-  gag "broke attention"). Side gags are wanted for retention, but they must tie into the story and never pull focus from the narration.
+  gag "broke attention"). NO side gags, secondary stories or recurring background characters at all (client, final word). Every frame shows the narrated story only. Skip layers 4–5 of the nine-layer plan.
 - Original creative identity only: learn principles from references, but never copy their characters, gags or shots.
 
 ## Workflow for a new script (all phases mandatory, in order)
