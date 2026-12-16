@@ -47,6 +47,7 @@ Clothes: recolour textures for colour changes (free). A different garment shape 
   Until then, stage emotion through head angle, posture and framing; avoid face close-ups where the fixed smile contradicts the beat.
 
 ## 5. Output
+**Tonight's deliverable = the FINAL PREVIEW (540x960 30 fps, complete film with VO, watched), by 07:00 Saudi. Do NOT render full-quality 1080p/60 fps frames tonight.**
 - New folder `blender/<FilmName>_v101/` (keep any old v00x untouched).
 - `.blend` set to 1080×1920, 60 fps, Cycles (final settings), plus the preview made with `blender/pipeline/preview.py`
   at 540×960 30 fps, WATCHED start to end with `watch_pages.sh`.
