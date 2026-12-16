@@ -1,0 +1,3992 @@
+{
+ "frames": {
+  "1": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "7": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "13": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "19": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "25": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "31": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "37": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "43": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "49": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "55": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "61": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "67": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "73": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "79": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "85": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "91": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "97": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "103": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "109": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "115": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "121": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "127": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "133": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "139": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "145": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "151": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "157": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "163": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "169": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "175": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "181": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "187": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "193": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "199": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "205": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBACK",
+    "leo_rig arm.R reaches 22 cm behind the body"
+   ]
+  ],
+  "211": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBACK",
+    "leo_rig arm.R reaches 24 cm behind the body"
+   ]
+  ],
+  "217": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBACK",
+    "leo_rig arm.R reaches 29 cm behind the body"
+   ]
+  ],
+  "223": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "229": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "235": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "241": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "247": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "253": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "259": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "265": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "271": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "277": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "283": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "289": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "295": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "301": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "307": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "313": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "319": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "325": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "331": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "337": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "343": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "349": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "355": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "361": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "367": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "373": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "379": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "385": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "391": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "397": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "403": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "409": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "415": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "421": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "427": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "433": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "439": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "445": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "451": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "457": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "463": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "469": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "475": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "481": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "487": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "493": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "499": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "505": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "511": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "517": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "523": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "529": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "535": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "541": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "547": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "553": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "559": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "565": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "571": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "577": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "583": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "589": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "595": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "601": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "607": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "613": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "619": [
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "625": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "631": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "637": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "643": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "649": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "655": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "661": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "667": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "679": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "685": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "691": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "697": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "703": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "709": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "715": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "721": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "727": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "733": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "739": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (5 pts)"
+   ]
+  ],
+  "745": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "751": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "757": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "763": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "769": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "775": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "781": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "787": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "793": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "799": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "805": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "811": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "817": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "823": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "829": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "835": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "841": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "847": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "853": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "859": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "865": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "871": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "877": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "883": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "889": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "895": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "901": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "907": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "913": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "919": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "925": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "931": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "937": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "943": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "949": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "955": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "961": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "967": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "973": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "979": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "985": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "991": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "997": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1003": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1009": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1015": [
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1021": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1027": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1033": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (4 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1039": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (7 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1045": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.R inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1051": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1057": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1063": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1069": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1075": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (3 pts)"
+   ]
+  ],
+  "1081": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1087": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1093": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1099": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1105": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1111": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1117": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1123": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1129": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1135": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1141": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1147": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1153": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1159": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1165": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1171": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1177": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1183": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1189": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (4 pts)"
+   ]
+  ],
+  "1195": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1201": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1207": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1213": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (2 pts)"
+   ]
+  ],
+  "1219": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ],
+   [
+    "ARMBODY",
+    "leo_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1225": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1231": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1237": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1243": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1249": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1255": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1261": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1267": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1273": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1279": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ],
+   [
+    "ARMBODY",
+    "benny_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1285": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1291": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (5 pts)"
+   ],
+   [
+    "ARMBODY",
+    "adam_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1297": [
+   [
+    "ARMBODY",
+    "adam_rig arm.L inside own torso (2 pts)"
+   ]
+  ],
+  "1705": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1711": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1717": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1723": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1729": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1735": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1741": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1747": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1753": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1759": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1765": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1771": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1777": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1783": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1789": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1795": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1801": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1807": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1813": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1819": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1825": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1831": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1837": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1843": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1849": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1855": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1861": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1867": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1873": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1879": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1885": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1891": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1897": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1903": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1909": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1915": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1921": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ],
+  "1927": [
+   [
+    "ARMBODY",
+    "leo_rig arm.R inside own torso (3 pts)"
+   ]
+  ]
+ },
+ "counts": {
+  "ARMBODY": 866,
+  "ARMBACK": 3
+ }
+}
