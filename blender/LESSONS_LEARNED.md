@@ -269,3 +269,9 @@ When in doubt, leave it out; the bed and the VO carry the film.
 - **Mandatory check on every film:** per frame, test left arm/hand against right arm/hand and against the torso, for every character.
   Any overlap fails. 0 hits are required before a preview is shown.
 - Prefer simple, readable poses with the hands apart, or hands clearly holding a prop.
+
+## Side gags must SUPPORT the main story, never compete with it (client, Dec 16 2026, about the C32 hen)
+- The hen side-story in C32 broke attention: a random animal doing its own thing pulls the eye away from the narrated story.
+- Secondary or background action is allowed only if it **reinforces the beat being narrated right now**
+  (for example, cups rattling as the VO says "shake", or traffic thickening as it says "traffic started").
+- No unrelated characters, animals or mini-plots. No "copycat" or mirror gags. When in doubt, leave it out.

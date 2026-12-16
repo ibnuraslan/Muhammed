@@ -40,6 +40,9 @@ Never restart from zero. Build on what these files already know, and write back 
 - **Asset sourcing:** free first (Poly Haven, Sketchfab CC0/CC-BY, Kenney, procedural). Use Tripo ONLY for characters with no
   free equivalent. Reuse existing characters across films. List Tripo assets only for those; everything else goes in the
   TRIPO list's "free source" column with a named model or a procedural plan.
+- **Side and background action must reinforce the narrated beat, never compete with it** (client, Dec 16 2026: the C32 hen
+  gag "broke attention"). No unrelated animals, characters or mini-plots, and no mirror or copycat gags. Layers 4–5 of the
+  nine-layer plan are optional, and must serve the main story.
 - Original creative identity only: learn principles from references, but never copy their characters, gags or shots.
 
 ## Workflow for a new script (all phases mandatory, in order)
