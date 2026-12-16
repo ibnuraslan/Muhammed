@@ -32,7 +32,9 @@ cards = S.build_cards(C_FX)
 
 # ---------------- cast
 leo, leo_body = S.append_char(SCR + "/leo_hartley_rig.blend", "leo_hartley_rig", "leo_hartley_body", C_CAST)
-benny, benny_body = S.append_char(SCR + "/benny_walsh_suit_rig.blend", "benny_walsh_suit_rig", "benny_walsh_suit_body", C_CAST)
+# guard = Frank Doyle (client cast change, Dec 16 2026); sweater recoloured to a navy guard uniform
+benny, benny_body = S.append_char(SCR + "/frank_doyle_rig.blend", "frank_doyle_rig", "frank_doyle_body", C_CAST)
+S.recolor_clothes(benny_body, "#2A4C8C", 'frank', hue=(0.22, 0.50))
 judge, judge_body = S.append_char(JUDGE_BLEND, JUDGE_NAME + "_rig", JUDGE_NAME + "_body", C_CAST)
 S.recolor_clothes(leo_body, "#FF8C1A", 'leo')
 if JUDGE_NAME == "harold_pickett":
@@ -76,7 +78,7 @@ cam = bpy.data.objects.new("CAM", cam_d); sc.collection.objects.link(cam); sc.ca
 tgt = bpy.data.objects.new("CAM_TARGET", None); sc.collection.objects.link(tgt)
 tc = cam.constraints.new('TRACK_TO'); tc.target = tgt; tc.track_axis = 'TRACK_NEGATIVE_Z'; tc.up_axis = 'UP_Y'
 
-sc.frame_start = 1; sc.frame_end = 4080
+sc.frame_start = 1; sc.frame_end = 3337   # 55.6 s at 60 fps: VO 0-54.06 s + logo tail
 
 import anim
 importlib.reload(anim)

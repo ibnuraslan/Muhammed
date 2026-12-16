@@ -17,6 +17,11 @@ Suggested description line: *3D models: "gavel" by rutesh sakpal, "Metal Bed Fra
 ## Cast (studio-owned Tripo models, `blender/characters/cast/models/`)
 - Leo Hartley (prisoner; base tee + chinos recoloured prison orange in the shader)
 - Harold Pickett (judge; shirt recoloured black)
-- Benny Walsh, navy suit (guard)
+- Frank Doyle (guard; green sweater recoloured to a navy guard uniform in the shader). Client cast change, Dec 16 2026.
 
 Everything else (bench, panels, rail, walls, window, mattress, blanket, calendar cards, stamp) is modelled in the build script.
+
+## Preview SFX (studio CC0 library, branch `claude/sfx-library`; no attribution required)
+tools_wood-hammer_001 (gavel), swish_qubodup-megaswosh_001 (whip pans), fire_ignition_001 (card burns),
+step_footsteps-shoe-on-concrete_001 (walks), gate_metal-barrier-closure_001 (barred door), thud_bfh-hit_001 (stamp).
+Mix: `scripts/sfx_mix.py` → `review/C24_preview_audio.wav` (VO + SFX).

@@ -231,7 +231,7 @@ def append_char(blend, rigname, bodyname, coll):
     return rig, body
 
 
-def recolor_clothes(body, target_hex, mode, strength=1.0):
+def recolor_clothes(body, target_hex, mode, strength=1.0, hue=(0.53, 0.72)):
     """Recolour the garment in the texture (free wardrobe change).
     mode 'leo': navy tee (blue hue) + chinos (vertex band) -> prison orange.
     mode 'harold': light-blue shirt (blue hue) -> black judge's robe tone."""
@@ -244,6 +244,8 @@ def recolor_clothes(body, target_hex, mode, strength=1.0):
         if mode == 'leo':
             if 0.105 < z < 1.0 and abs(x) < 0.205: val = 1.0
             if 0.9 < z < 1.575 and not (abs(x) > 0.2 and z < 1.2): zone = 1.0
+        elif mode == 'frank':
+            if 0.66 < z < 1.62: zone = 1.0
         else:
             if 0.75 < z < 1.37: zone = 1.0
         attr.data[i].color = (val, zone, 0.0, 1)
@@ -258,7 +260,7 @@ def recolor_clothes(body, target_hex, mode, strength=1.0):
         L.new(inp, a.inputs[0]); L.new(inp, b.inputs[0])
         mm = N.new("ShaderNodeMath"); mm.operation = 'MULTIPLY'; L.new(a.outputs[0], mm.inputs[0]); L.new(b.outputs[0], mm.inputs[1])
         return mm.outputs[0]
-    hue_m = rng(sep.outputs[0], 0.53, 0.72)
+    hue_m = rng(sep.outputs[0], hue[0], hue[1])
     sat_m = N.new("ShaderNodeMapRange"); sat_m.inputs[1].default_value = 0.10; sat_m.inputs[2].default_value = 0.22
     L.new(sep.outputs[1], sat_m.inputs[0])
     blue0 = N.new("ShaderNodeMath"); blue0.operation = 'MULTIPLY'; L.new(hue_m, blue0.inputs[0]); L.new(sat_m.outputs[0], blue0.inputs[1])
@@ -267,7 +269,9 @@ def recolor_clothes(body, target_hex, mode, strength=1.0):
     # dark fabric (navy tee back/shadow side) counts as garment too; skin is much brighter
     darkm = N.new("ShaderNodeMapRange"); L.new(sep.outputs[2], darkm.inputs[0])
     darkm.inputs[1].default_value = 0.36; darkm.inputs[2].default_value = 0.46; darkm.inputs[3].default_value = 1.0; darkm.inputs[4].default_value = 0.0
-    bd = N.new("ShaderNodeMath"); bd.operation = 'MAXIMUM'; L.new(blue0.outputs[0], bd.inputs[0]); L.new(darkm.outputs[0], bd.inputs[1])
+    bd = N.new("ShaderNodeMath"); bd.operation = 'MAXIMUM'; L.new(blue0.outputs[0], bd.inputs[0])
+    if mode == 'leo': L.new(darkm.outputs[0], bd.inputs[1])
+    else: bd.inputs[1].default_value = 0.0
     blue = N.new("ShaderNodeMath"); blue.operation = 'MULTIPLY'; L.new(bd.outputs[0], blue.inputs[0]); L.new(sepz.outputs[1], blue.inputs[1])
     mask = blue.outputs[0]
     if mode == 'leo':
@@ -275,7 +279,7 @@ def recolor_clothes(body, target_hex, mode, strength=1.0):
         mask = mx.outputs[0]
     # new colour keeps the fabric's light/shade: target * (value / ref)
     vmul = N.new("ShaderNodeMath"); vmul.operation = 'MULTIPLY'; L.new(sep.outputs[2], vmul.inputs[0])
-    vmul.inputs[1].default_value = 2.2 if mode == 'leo' else 1.0
+    vmul.inputs[1].default_value = 2.2 if mode == 'leo' else (2.0 if mode == 'frank' else 1.0)
     if mode == 'leo':
         cl = N.new("ShaderNodeMath"); cl.operation = 'MINIMUM'; L.new(vmul.outputs[0], cl.inputs[0]); cl.inputs[1].default_value = 1.15
         # pants are lighter (beige) -> separate gain via attribute
@@ -315,6 +319,8 @@ def build_courtroom(coll):
     box("court_frontwainscot", (-3.2, -2.7, 0.0), (3.2, -2.64, 1.25), panel, bevel=0.01, coll=coll)
     box("court_frontwainscot_cap", (-3.2, -2.74, 1.25), (3.2, -2.62, 1.31), wood, bevel=0.012, coll=coll)
     box("court_eastwall", (3.2, -0.9, 0.0), (3.4, 4.1, 4.2), wall, coll=coll)
+    box("court_westwall", (-3.4, -2.9, 0.0), (-3.2, 4.1, 4.2), wall, coll=coll)
+    box("court_westwainscot", (-3.2, -2.64, 0.0), (-3.14, 3.84, 1.25), panel, bevel=0.01, coll=coll)
     box("court_eastwainscot", (3.14, -0.9, 0.0), (3.2, 3.84, 1.25), panel, bevel=0.01, coll=coll)
     # judge's bench: panelled front, raised mouldings, top with overhang, side wings
     box("bench_body", (-1.45, 2.42, 0.0), (1.45, 3.10, 1.12), panel, bevel=0.01, coll=coll)

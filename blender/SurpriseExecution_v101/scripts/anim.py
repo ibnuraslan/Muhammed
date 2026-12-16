@@ -4,7 +4,23 @@ from mathutils import Vector, Matrix, Euler
 
 R = math.radians
 FPS = 60
-def F(t): return int(round(t * FPS)) + 1
+# Client VO (blender/briefs/batch3/vo/C24_VO.mp3) is the source of truth. The beats below were authored on the
+# script timeline (2.5 words/s); TMAP maps script seconds -> VO seconds at every sentence start (VO word timestamps).
+TMAP = [(0.0, 0.0), (5.8, 4.36), (7.3, 5.86), (11.0, 8.76), (13.5, 11.06), (23.2, 18.22), (26.1, 20.16), (33.0, 26.40),
+        (35.9, 28.70), (43.6, 34.66), (47.7, 38.64), (49.0, 40.35), (53.4, 43.34), (55.5, 45.40), (60.0, 49.16),
+        (66.5, 54.06), (68.0, 55.60)]
+def vo_time(t):
+    for (a0, b0), (a1, b1) in zip(TMAP, TMAP[1:]):
+        if t <= a1:
+            return b0 + (b1 - b0) * (t - a0) / (a1 - a0)
+    a0, b0 = TMAP[-1]; return b0 + (t - a0)
+def slope_at_frame(f):
+    tn = (f - 1) / FPS
+    for (a0, b0), (a1, b1) in zip(TMAP, TMAP[1:]):
+        if tn <= b1:
+            return (b1 - b0) / (a1 - a0)
+    return 1.0
+def F(t): return int(round(vo_time(t) * FPS)) + 1
 
 FK_BONES = ["pelvis", "spine", "chest", "neck", "head"] + [f"{b}.{s}" for s in "LR" for b in ("clav", "upperarm", "forearm", "hand", "thigh", "shin", "foot", "toe")]
 
@@ -104,6 +120,22 @@ def rest_world(rig, bone, loc, yaw, head=True):
     return Vector(loc) + Matrix.Rotation(R(yaw), 3, 'Z') @ p
 
 
+def pivot_keys(rig, f0, f1, loc0, rot0, loc1, rot1, n=6):
+    """Rotate the whole rig between two root transforms while the hip joint travels in a straight line
+    (people lie down / sit up around their hips, not around their feet)."""
+    hip_local = rig.data.bones["pelvis"].head_local.copy()
+    def hip_of(loc, rot):
+        return Vector(loc) + Euler([R(x) for x in rot]).to_matrix() @ hip_local
+    h0, h1 = hip_of(loc0, rot0), hip_of(loc1, rot1)
+    for k in range(n + 1):
+        u = k / n; u = u * u * (3 - 2 * u)
+        rot = [a + (b - a) * u for a, b in zip(rot0, rot1)]
+        hip = h0.lerp(h1, u)
+        loc = hip - Euler([R(x) for x in rot]).to_matrix() @ hip_local
+        f = int(round(f0 + (f1 - f0) * k / n))
+        key_obj(rig, f, loc=loc, rot=rot)
+
+
 # ------------------------------------------------------------------ poses (degrees). X+ = flex forward; upperarm.L Z+ = out, .R Z- = out
 def P(**kw):
     d = {}
@@ -111,7 +143,7 @@ def P(**kw):
         d[k.replace("_L", ".L").replace("_R", ".R")] = v
     return d
 
-RELAX = P(upperarm_L=(0, 0, -6), upperarm_R=(0, 0, 6), forearm_L=(14, 0, 0), forearm_R=(14, 0, 0))
+RELAX = P(upperarm_L=(0, 0, 0), upperarm_R=(0, 0, 0), forearm_L=(14, 0, 0), forearm_R=(14, 0, 0))
 
 def merge(*ds):
     o = {}
@@ -125,6 +157,8 @@ def walk(rig, E, f0, pts, step=0.62, frames_per_step=17, yaw_fn=None, lift=0.09,
     """Foot-locked walk along polyline pts (x,y) starting at frame f0. Rig object follows the path; feet are IK-planted.
     Returns (end_frame, end_pos, end_yaw)."""
     base_pose = base_pose or RELAX
+    # steps follow the VO retime, but never faster than a brisk real walk
+    frames_per_step = max(14, int(round(frames_per_step * slope_at_frame(f0))))
     P0 = [Vector((p[0], p[1], 0)) for p in pts]
     segs = [(P0[i], P0[i + 1]) for i in range(len(P0) - 1)]
     total = sum((b - a).length for a, b in segs)
@@ -207,12 +241,12 @@ def animate(sc, A):
     jp_lean = P(spine=(10, 0, 0), chest=(6, 0, 0), head=(-12, 0, 0), upperarm_L=(10, 0, -4), forearm_L=(70, 0, 0))
     key_infl(judge, 1, "forearm.R", "IK", 1.0)
     hR = EJ["hand_R"]
-    up = Vector((-0.42, 3.00, 1.60)); down = Vector((-0.31, 2.97, 1.33)); rest = Vector((-0.36, 2.98, 1.30))
+    up = Vector((-0.52, 2.92, 1.46)); down = Vector((-0.31, 2.97, 1.33)); rest = Vector((-0.36, 2.98, 1.30))
     key_obj(hR, 1, loc=up); key_obj(hR, F(0.32), loc=up + Vector((0, 0.02, 0.04)))
     key_obj(hR, F(0.40), loc=down); key_obj(hR, F(0.55), loc=down + Vector((0, 0, 0.03)))
     key_obj(hR, F(1.2), loc=rest)
     # "one condition" tap at 5.8 s
-    key_obj(hR, F(5.4), loc=rest); key_obj(hR, F(5.65), loc=up - Vector((0, 0, 0.12))); key_obj(hR, F(5.8), loc=down); key_obj(hR, F(6.2), loc=rest)
+    key_obj(hR, F(5.4), loc=rest); key_obj(hR, F(5.65), loc=up - Vector((0, 0, 0.06))); key_obj(hR, F(5.8), loc=down); key_obj(hR, F(6.2), loc=rest)
     EJ["elbow_R"].location = (-0.5, 0.4, 1.0)
     key_pose(judge, 1, jp_lean)
     key_pose(judge, F(5.2), merge(jp_lean, P(spine=(10, 0, 0), head=(-12, -4, 0))))
@@ -275,7 +309,7 @@ def animate(sc, A):
     key_obj(leo, F(21.0), loc=stand_loc, rot=(0, 0, stand_yaw))
     key_pose(leo, F(20.0), merge(SIT, P(spine=(24, 0, 0), chest=(8, 0, 0), head=(-20, -20, 0))))
     key_pose(leo, F(20.45), merge(SIT, P(spine=(30, 0, 0), thigh_L=(70, 0, -3), thigh_R=(70, 0, 3), shin_L=(-70, 0, 0), shin_R=(-70, 0, 0),
-                                        upperarm_L=(10, 0, -2), upperarm_R=(10, 0, 2), head=(-24, -14, 0))))
+                                        upperarm_L=(14, 0, 12), upperarm_R=(14, 0, -12), forearm_L=(30, 0, 0), forearm_R=(30, 0, 0), head=(-24, -14, 0))))
     STAND_LOOK = merge(RELAX, P(head=(-24, 0, 0), neck=(-6, 0, 0), spine=(-2, 0, 0)))
     key_pose(leo, F(21.0), merge(STAND_LOOK, P(head=(-20, -30, 0))))
     for s in "LR":
@@ -334,8 +368,7 @@ def animate(sc, A):
         key_infl(leo, F(43.7), "shin." + s, "IK", 1.0); key_infl(leo, F(44.1), "shin." + s, "IK", 0.0)
     lie_rot_z = sit_yaw - 90          # facing -X -> lying with the head toward -Y (pillow)
     lie_loc = Vector((14.95, 0.10, 0.62)); lie_rot = (-90, 0, lie_rot_z)
-    key_obj(leo, F(44.9), loc=Vector((14.75, -0.70, -0.22)), rot=(-35, 0, sit_yaw - 30))
-    key_obj(leo, F(45.6), loc=lie_loc, rot=lie_rot)
+    pivot_keys(leo, F(44.3), F(45.6), sit2, (0, 0, sit_yaw), lie_loc, lie_rot)
     key_pose(leo, F(44.9), merge(SIT, P(spine=(-8, 0, 0), head=(-4, 0, 0), thigh_L=(60, 0, 0), thigh_R=(60, 0, 0), shin_L=(-50, 0, 0), shin_R=(-50, 0, 0))))
     LIE = P(head=(22, 0, 0), neck=(8, 0, 0), thigh_L=(38, 0, 0), shin_L=(-70, 0, 0), foot_L=(30, 0, 0),
             upperarm_L=(4, 0, -2), upperarm_R=(4, 0, 2), forearm_L=(12, 0, 0), forearm_R=(12, 0, 0))
@@ -344,15 +377,14 @@ def animate(sc, A):
     key_pose(leo, F(48.9), merge(LIE, P(head=(22, -2, 0))))
     key_obj(leo, F(48.9), loc=lie_loc, rot=lie_rot)
     # BANG 49.0 -> jolts up to a long sit, hands lifted open and apart
-    LONG = P(pelvis=(78, 0, 0), thigh_L=(-74, 0, 0), thigh_R=(-74, 0, 0), spine=(4, 0, 0), head=(-6, 0, 0),
+    LONG = P(pelvis=(78, 0, 0), thigh_L=(74, 0, 0), thigh_R=(74, 0, 0), spine=(4, 0, 0), head=(-6, 0, 0),
              upperarm_L=(46, 0, 20), upperarm_R=(46, 0, -20), forearm_L=(70, 0, 0), forearm_R=(70, 0, 0))
     key_obj(leo, F(49.35), loc=lie_loc + Vector((0, 0, -0.04)), rot=lie_rot)
     key_pose(leo, F(49.05), merge(LIE, P(head=(14, 0, 0))))
     key_pose(leo, F(49.35), LONG)
     key_pose(leo, F(49.8), merge(LONG, P(head=(-10, -26, 0))))   # stares toward the door (his right)
     # swings to the bunk edge 49.9-50.5 and stands 50.6-51.2
-    key_obj(leo, F(49.9), loc=lie_loc + Vector((0, 0, -0.04)), rot=lie_rot)
-    key_obj(leo, F(50.5), loc=sit2, rot=(0, 0, sit_yaw))
+    pivot_keys(leo, F(49.9), F(50.5), lie_loc + Vector((0, 0, -0.04)), lie_rot, sit2, (0, 0, sit_yaw), n=4)
     key_pose(leo, F(50.5), merge(SIT, P(spine=(2, 0, 0), head=(-8, 0, 0), upperarm_L=(20, 0, 10), upperarm_R=(20, 0, -10), forearm_L=(50, 0, 0), forearm_R=(50, 0, 0))))
     stand2 = Vector((14.20, -0.82, -0.012))
     key_obj(leo, F(50.65), loc=sit2, rot=(0, 0, sit_yaw))
@@ -403,9 +435,10 @@ def animate(sc, A):
     for s in "LR":
         key_obj(EB["foot_" + s], fB + 2, loc=EB["foot_" + s].location.copy())
         key_obj(EB["foot_" + s], fB + 10, loc=rest_world(benny, "foot." + s, BG, by))
-    key_pose(benny, F(51.0), RELAX)
-    key_pose(benny, F(52.0), P(upperarm_R=(0, 0, 8), forearm_R=(16, 0, 0), spine=(4, 0, 0), head=(-4, 0, 0)))
-    key_pose(benny, F(54.6), P(upperarm_R=(0, 0, 8), forearm_R=(16, 0, 0), spine=(2, 0, 0), head=(-6, 4, 0)))
+    GUARD_IDLE = P(upperarm_L=(0, 0, 10))
+    key_pose(benny, F(51.0), GUARD_IDLE)
+    key_pose(benny, F(52.0), merge(GUARD_IDLE, P(spine=(4, 0, 0), head=(-4, 0, 0))))
+    key_pose(benny, F(54.6), merge(GUARD_IDLE, P(spine=(2, 0, 0), head=(-6, 4, 0))))
     # grip: second IK on Benny's LEFT forearm aims at an empty bound to Leo's RIGHT upper arm (camera side)
     sc.frame_set(F(51.3)); bpy.context.view_layer.update()
     grip = empty("benny_grip_target")
@@ -414,7 +447,7 @@ def animate(sc, A):
     ua_tail = leo.matrix_world @ leo.pose.bones["upperarm.R"].tail
     leo_rot = leo.matrix_world.to_3x3().normalized()
     rightv = (leo_rot @ Vector((-1, 0, 0))).normalized(); frontv = (leo_rot @ Vector((0, -1, 0))).normalized()
-    p_grip = ua_head.lerp(ua_tail, 0.5) + rightv * 0.07 + frontv * 0.02
+    p_grip = ua_head.lerp(ua_tail, 0.5) + rightv * 0.09 + frontv * 0.11
     cg = grip.constraints.new('CHILD_OF'); cg.target = leo; cg.subtarget = "upperarm.R"
     cg.inverse_matrix = Matrix.Identity(4)
     grip.location = ua.inverted() @ p_grip
@@ -494,10 +527,10 @@ def camera_and_fx(sc, A, C, wm):
         (0.47, (-1.55, 1.25, 1.77), (-0.12, 3.2, 1.46), 35),
         (0.58, (-1.54, 1.24, 1.76), (-0.13, 3.2, 1.51), 35),
         (0.78, (-1.50, 1.20, 1.74), (-0.16, 3.1, 1.50), 36),
-        (1.02, (-1.42, 1.15, 1.70), (-3.4, 0.9, 1.62), 40),
-        (1.30, (-1.25, 1.05, 1.64), (0.0, -0.62, 1.64), 45),
+        (0.98, (-1.42, 1.15, 1.70), (-3.0, 0.2, 1.62), 40),
+        (1.16, (-1.25, 1.05, 1.64), (0.0, -0.62, 1.64), 45),
         (3.30, (-0.95, 0.85, 1.63), (0.0, -0.62, 1.62), 52),
-        (4.30, (-1.30, -0.35, 1.72), (0.0, 2.4, 1.95), 36),
+        (3.95, (-1.30, -0.35, 1.72), (0.0, 2.4, 1.95), 36),
         (6.00, (-1.20, -2.40, 1.85), (-0.1, 2.5, 1.95), 36),
         (10.60, (-0.60, -2.40, 1.80), (0.05, 2.5, 2.0), 36),
         (10.80, (-0.45, -2.35, 1.82), (0.30, 2.5, 2.05), 36),
@@ -514,10 +547,12 @@ def camera_and_fx(sc, A, C, wm):
         (33.00, (13.50, -0.70, 1.45), (14.45, 1.95, 1.85), 22),
         (35.40, (13.40, -0.90, 1.55), (14.20, 1.90, 1.85), 20),
         (37.00, (13.25, -1.30, 1.60), (13.77, 1.65, 1.80), 18),
-        (40.70, (13.25, -1.30, 1.60), (13.70, 1.65, 1.78), 18),
+        (40.70, (13.45, -1.05, 1.66), (13.80, 1.65, 1.78), 18),
         (42.40, (13.30, -1.35, 1.65), (14.30, 0.20, 1.20), 22),
-        (45.60, (13.55, -1.55, 2.20), (14.95, -0.90, 0.60), 26),
-        (47.70, (13.60, -1.60, 2.15), (14.95, -0.90, 0.65), 28),
+        (45.60, (13.55, -1.55, 2.20), (14.95, -1.15, 0.60), 26),
+        (47.70, (13.60, -1.60, 2.15), (14.95, -1.15, 0.65), 28),
+        (48.50, (14.60, 1.30, 1.75), (14.95, -1.00, 0.70), 26),
+        (48.62, (14.60, 1.30, 1.72), (14.70, -1.00, 0.80), 26),
         (48.90, (14.60, 1.30, 1.65), (12.30, -0.10, 1.30), 24),
         (49.00, (14.60, 1.30, 1.65), (12.30, -0.10, 1.30), 24),
         (49.08, (14.55, 1.20, 1.64), (12.30, -0.10, 1.28), 24),
