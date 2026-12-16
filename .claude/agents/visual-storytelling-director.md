@@ -36,6 +36,9 @@ Never restart from zero. Build on what these files already know, and write back 
 - **No static holds over ~2 s.** No camera inside meshes. No black or blank frames.
 - **Render budget:** ≤120 s/frame at full resolution on CPU. Prefer clever staging over heavy simulation.
 - Facts must be accurate. Never trade accuracy for a gag. Keep secondary stories subdued on serious or tragic subjects.
+- **Asset sourcing:** free first (Poly Haven, Sketchfab CC0/CC-BY, Kenney, procedural). Use Tripo ONLY for characters with no
+  free equivalent. Reuse existing characters across films. List Tripo assets only for those; everything else goes in the
+  TRIPO list's "free source" column with a named model or a procedural plan.
 - Original creative identity only: learn principles from references, but never copy their characters, gags or shots.
 
 ## Workflow for a new script (all phases mandatory, in order)

@@ -27,3 +27,11 @@ Status: PLANNED, not started. Discuss details with the client before building.
   (walk -> stop -> pick up). Tested on Aldric.
 - On top: facial animation + lip-sync from the ElevenLabs VO, hand animation (CMU has no finger data),
   cloth simulation for capes, and hand-keyed polish on key acting moments.
+
+## Client rule on asset sourcing (Dec 16 2026, after the C32 pilot)
+- **Free first, always.** Animals, vehicles, buildings, furniture and props come from free sources: Poly Haven (CC0),
+  Sketchfab CC0/CC-BY via Objaverse, Kenney and similar, or procedural Blender. Credit CC-BY models.
+- **Tripo only for characters**, and only where no suitable free model exists.
+- **Reuse a main character across videos** where the story allows. Generate one only when a film truly needs a new person.
+- The C32 pilot broke this rule: the hen, house, truck, excavator and car were generated in Tripo when free versions
+  existed. Do not repeat it.
