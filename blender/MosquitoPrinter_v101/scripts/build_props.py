@@ -5,7 +5,7 @@ from mathutils import Vector, Matrix
 from common import *
 
 PROPS = {}
-MIC_LOC = Vector((-0.30, 1.85, 1.04))
+MIC_LOC = Vector((-0.30, 1.78, 1.04))
 PRN_LOC = Vector((0.50, 1.95, 1.04))
 BENCH_TOP = 1.04
 

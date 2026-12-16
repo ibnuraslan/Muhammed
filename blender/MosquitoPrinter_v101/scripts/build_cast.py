@@ -438,7 +438,7 @@ MIA = dict(loc=(-0.70, 1.35, 0.0), rotz=math.pi,
            hands=((-0.905, 1.700, None), (-0.495, 1.700, None)),   # wrist targets (z solved from palm contact)
            lean=dict(hips=5.0, s1=4.0, s2=3.0, s3=2.0, neck=1.0, head=2.0), k=1.0, hips_back=-0.06, hips_drop=0.002,
            eye_target=(-0.70, 1.685, 1.505))     # ~3 cm behind and ~1.5 cm above the eyepieces
-ADAM = dict(loc=(0.61, 1.21, 0.0), rotz=math.pi + math.radians(10),
+ADAM = dict(loc=(0.61, 1.17, 0.0), rotz=math.pi + math.radians(10),
             hands=((0.30, 1.550, None), (0.92, 1.550, None)),
             lean=dict(hips=2.0, s1=2.0, s2=2.0, s3=1.5, neck=5.0, head=8.0), k=1.0, hips_back=0.0, hips_drop=0.006)
 
