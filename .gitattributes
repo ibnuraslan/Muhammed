@@ -1,1 +1,2 @@
 blender/goat_rescue2_v002/*.blend filter=lfs diff=lfs merge=lfs -text
+blender/HighwayHouse_v001/render_slice/*.blend filter=lfs diff=lfs merge=lfs -text

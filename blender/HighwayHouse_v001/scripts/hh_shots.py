@@ -105,9 +105,9 @@ def animate_oldman(OM, pr, P, H):
         S.stand(f, pos, 90, FLOOR, lean=-4, head=(-8, 22 if k % 2 == 0 else -22, 0), arms=False)
     S.stand(468, pos, 90, FLOOR, lean=-3, head=(-6, 0, 0), arms=False)
     S.fold_arms(436, pos, 90, FLOOR)
-    S.hand(446, "Right", pos, 90, (-0.06, -0.42, FLOOR + 1.02), (0, -0.25, 1), (0, -1, 0), pole=(-0.6, 0.3, FLOOR + 0.9))
-    S.hand(460, "Right", pos, 90, (-0.06, -0.50, FLOOR + 1.03), (0, -0.25, 1), (0, -1, 0), pole=(-0.6, 0.3, FLOOR + 0.9))
-    S.hand(446, "Left", pos, 90, (0.21, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0), pole=(0.45, 0.5, FLOOR + 1.0))
+    S.hand(446, "Right", pos, 90, (-0.14, -0.48, FLOOR + 1.02), (0, -0.25, 1), (0, -1, 0), pole=(-0.6, 0.3, FLOOR + 0.9))
+    S.hand(460, "Right", pos, 90, (-0.14, -0.54, FLOOR + 1.03), (0, -0.25, 1), (0, -1, 0), pole=(-0.6, 0.3, FLOOR + 0.9))
+    S.hand(446, "Left", pos, 90, (0.29, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0), pole=(0.45, 0.5, FLOOR + 1.0))
     a.face(436, frown=0.9, brows_down=1.0, squint=0.4); a.face(470, frown=0.6, brows_down=0.7)
     # turn toward the door, see the envelope at his feet, pick it up
     S.stand(478, pos, 90, FLOOR, lean=8, head=(25, 0, 0))
@@ -115,43 +115,43 @@ def animate_oldman(OM, pr, P, H):
     # crouch pick (envelope lies on the step at (3.40, 1.70))
     S.stand(500, (3.12, 1.86), 135, FLOOR, lean=35, drop=0.42, head=(20, 0, 0), arms=False)
     S.hand(500, "Right", (3.12, 1.86), 135, (-0.02, -0.34, FLOOR + 0.06), (0.1, -1, -0.3), (0, 0, -1), pole=(-0.5, -0.2, FLOOR + 0.55))
-    S.hand(500, "Left", (3.12, 1.86), 135, (0.22, -0.15, FLOOR + 0.55), (0.1, -0.5, -1), (-1, 0, 0), pole=(0.6, 0.1, FLOOR + 0.6))
+    S.hand(500, "Left", (3.12, 1.86), 135, (0.33, -0.2, FLOOR + 0.55), (0.1, -0.5, -1), (-1, 0, 0), pole=(0.6, 0.1, FLOOR + 0.6))
     S.stand(507, (3.12, 1.86), 135, FLOOR, lean=37, drop=0.44, head=(22, 0, 0), arms=False)
     S.hand(507, "Right", (3.12, 1.86), 135, (-0.02, -0.34, FLOOR + 0.05), (0.1, -1, -0.3), (0, 0, -1), pole=(-0.5, -0.2, FLOOR + 0.55))
-    S.hand(507, "Left", (3.12, 1.86), 135, (0.22, -0.15, FLOOR + 0.55), (0.1, -0.5, -1), (-1, 0, 0), pole=(0.6, 0.1, FLOOR + 0.6))
+    S.hand(507, "Left", (3.12, 1.86), 135, (0.33, -0.2, FLOOR + 0.55), (0.1, -0.5, -1), (-1, 0, 0), pole=(0.6, 0.1, FLOOR + 0.6))
     S.stand(518, (3.05, 1.9), 200, FLOOR, lean=6, head=(15, 0, 0), arms=False)
-    S.hand(518, "Right", (3.05, 1.9), 200, (-0.15, -0.3, FLOOR + 1.0), (0.4, -1, 0.1), (0.2, 0, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
-    S.hand(518, "Left", (3.05, 1.9), 200, (0.21, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
+    S.hand(518, "Right", (3.05, 1.9), 200, (-0.24, -0.38, FLOOR + 1.0), (0.4, -1, 0.1), (0.2, 0, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
+    S.hand(518, "Left", (3.05, 1.9), 200, (0.29, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
     a.face(495, frown=0.5, brows_up=0.5); a.face(515, frown=0.7, brows_down=0.6)
     # ---------------- S4 (f522-660): walk in, the table wobbles, fold the envelope, jam it under the short leg
     path = lin_path([(520, 3.05, 1.9), (536, 2.65, 1.55), (537, 2.45, 0.15), (556, 2.0, -0.55)])
     a.walk(path, lambda f: 200 if f < 545 else 190, 520, 556, z_fn=zfloor, arms=False, lean=4)
     vis(a.body, 525, False); vis(a.body, 540, True)
     for f in range(520, 557, 6):
-        S.hand(f, "Right", path(f), 200, (-0.15, -0.3, FLOOR + 1.0), (0.4, -1, 0.1), (0.2, 0, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
-        S.hand(f, "Left", path(f), 200, (0.21, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
+        S.hand(f, "Right", path(f), 200, (-0.24, -0.38, FLOOR + 1.0), (0.4, -1, 0.1), (0.2, 0, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
+        S.hand(f, "Left", path(f), 200, (0.29, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
     tp = (2.0, -0.55)   # at the table's +X/+Y corner, facing it
     tyaw = yaw_to(tp, (1.55, -1.1))
     # left hand presses the table top -> wobble
     S.stand(562, tp, tyaw, FLOOR, lean=14, head=(20, 0, 0), arms=False)
-    S.hand(562, "Left", tp, tyaw, (0.12, -0.42, FLOOR + 0.86), (0.2, -1, -0.15), (0, 0, -1), pole=(0.6, 0.2, FLOOR + 0.9))
-    S.hand(562, "Right", tp, tyaw, (-0.15, -0.3, FLOOR + 1.0), (0.4, -1, 0.1), (0.2, 0, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
+    S.hand(562, "Left", tp, tyaw, (0.17, -0.46, FLOOR + 0.86), (0.2, -1, -0.15), (0, 0, -1), pole=(0.6, 0.2, FLOOR + 0.9))
+    S.hand(562, "Right", tp, tyaw, (-0.24, -0.38, FLOOR + 1.0), (0.4, -1, 0.1), (0.2, 0, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
     S.stand(575, tp, tyaw, FLOOR, lean=10, head=(30, 10, 0), arms=False)
-    S.hand(575, "Left", tp, tyaw, (0.12, -0.40, FLOOR + 0.86), (0.2, -1, -0.15), (0, 0, -1), pole=(0.6, 0.2, FLOOR + 0.9))
-    S.hand(575, "Right", tp, tyaw, (-0.15, -0.3, FLOOR + 1.0), (0.4, -1, 0.1), (0.2, 0, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
+    S.hand(575, "Left", tp, tyaw, (0.17, -0.45, FLOOR + 0.86), (0.2, -1, -0.15), (0, 0, -1), pole=(0.6, 0.2, FLOOR + 0.9))
+    S.hand(575, "Right", tp, tyaw, (-0.24, -0.38, FLOOR + 1.0), (0.4, -1, 0.1), (0.2, 0, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
     a.face(562, brows_up=0.8, jaw_open=0.2); a.face(578, brows_down=0.5, squint=0.4)
     # fold: both hands meet in front of the chest
     S.stand(588, tp, tyaw, FLOOR, lean=12, head=(28, 0, 0), arms=False)
     for f in (588, 596, 604):
-        S.hand(f, "Right", tp, tyaw, (-0.05, -0.33, FLOOR + 1.08 - 0.01 * ((f - 588) // 8)), (0.6, -0.8, 0.2), (0.4, 0.2, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
-        S.hand(f, "Left", tp, tyaw, (0.07, -0.33, FLOOR + 1.08), (-0.6, -0.8, 0.2), (-0.4, 0.2, -1), pole=(0.6, 0.2, FLOOR + 0.9))
+        S.hand(f, "Right", tp, tyaw, (-0.09, -0.51, FLOOR + 1.08 - 0.01 * ((f - 588) // 8)), (0.6, -0.8, 0.2), (0.4, 0.2, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
+        S.hand(f, "Left", tp, tyaw, (0.11, -0.51, FLOOR + 1.08), (-0.6, -0.8, 0.2), (-0.4, 0.2, -1), pole=(0.6, 0.2, FLOOR + 0.9))
     # crouch at the short leg (table leg at ~(1.70, -2.22)); he moves to (2.15, -2.45) facing the leg
     cp = (2.18, -2.5); cyaw = yaw_to(cp, (1.70, -2.22))
     path = seg_path([(604, 2.0, -0.55), (626, cp[0], cp[1])])
     a.walk(path, lambda f: 190 if f < 618 else cyaw, 604, 626, z_fn=zfloor, arms=False, lean=6)
     for f in range(604, 627, 6):
-        S.hand(f, "Right", path(f), 190, (-0.05, -0.33, FLOOR + 1.06), (0.6, -0.8, 0.2), (0.4, 0.2, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
-        S.hand(f, "Left", path(f), 190, (0.07, -0.33, FLOOR + 1.06), (-0.6, -0.8, 0.2), (-0.4, 0.2, -1), pole=(0.6, 0.2, FLOOR + 0.9))
+        S.hand(f, "Right", path(f), 190, (-0.09, -0.51, FLOOR + 1.06), (0.6, -0.8, 0.2), (0.4, 0.2, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
+        S.hand(f, "Left", path(f), 190, (0.11, -0.51, FLOOR + 1.06), (-0.6, -0.8, 0.2), (-0.4, 0.2, -1), pole=(0.6, 0.2, FLOOR + 0.9))
     S.stand(636, cp, cyaw, FLOOR, lean=38, drop=0.45, head=(10, 0, 0), arms=False)
     S.hand(636, "Right", cp, cyaw, (-0.04, -0.42, FLOOR + 0.05), (0.0, -1, -0.15), (0, 0, -1), pole=(-0.5, -0.3, FLOOR + 0.5))
     S.hand(636, "Left", cp, cyaw, (0.12, -0.36, FLOOR + 0.13), (0.0, -1, -0.3), (0, 0, -1), pole=(0.5, -0.3, FLOOR + 0.5))
@@ -184,7 +184,7 @@ def animate_oldman(OM, pr, P, H):
     # right hand carries the bag (overrides the walking right arm)
     for f in range(880, 1206, 4):
         p = path(f); yw = tyaw(f)
-        S.hand(f, "Right", (p.x, p.y), yw, (-0.29, -0.06, 0.78 - crouch(f)), (0.05, -0.2, -1), (1, 0, 0), pole=(-0.6, 0.5, 1.0))
+        S.hand(f, "Right", (p.x, p.y), yw, (-0.34, -0.06, 0.78 - crouch(f)), (0.05, -0.2, -1), (1, 0, 0), pole=(-0.6, 0.5, 1.0))
     # head bump + rub (left hand to the top of the head) f1009-1040
     for f, rub in ((1004, 0), (1012, 1), (1028, 1), (1040, 0)):
         p = path(f)
@@ -219,8 +219,11 @@ def animate_oldman(OM, pr, P, H):
     ryaw = 150   # S9: turns to the road, into the headlights
     S.stand(1384, rp, 60, ROOF, lean=0, head=(-4, 20, 0))
     # ---------------- S9 (f1371-1485): grin falls, squints into headlights, hand to brow, backs off
+    S.stand(1390, rp, 105, ROOF, lean=1, head=(-4, 10, 0))      # mid-turn key: hands follow the body (no hand through the chest)
     S.stand(1395, rp, ryaw, ROOF, lean=2, head=(-3, 0, 0), arms=False)
+    S.hand(1395, "Right", rp, ryaw, (-0.29, -0.03, ROOF + 0.88), (-0.05, -0.15, -1), (1, 0.1, 0))
     S.hand(1395, "Left", rp, ryaw, (0.33, -0.02, ROOF + 0.98), (-0.3, 0.6, -0.7), (-1, 0, 0), pole=(0.9, 0.25, ROOF + 1.15))
+    S.hand(1402, "Right", rp, ryaw, (-0.32, -0.38, ROOF + 1.25), (0.1, -0.5, 1), (1, 0, 0), pole=(-0.8, 0.2, ROOF + 1.1))   # hand rises in front, clear of the chest
     S.brow(1410, rp, ryaw, ROOF, "Right")
     S.stand(1410, rp, ryaw, ROOF, lean=4, head=(-2, 0, 0), arms=False)
     S.hand(1410, "Left", rp, ryaw, (0.29, -0.03, ROOF + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
@@ -302,8 +305,8 @@ def animate_oldman(OM, pr, P, H):
     S.hand(2204, "Left", kp, kyaw, (0.34, -0.2, FLOOR + 0.55), (0.1, -0.5, -1), (-1, 0, 0), pole=(0.85, 0.1, FLOOR + 0.6))
     for f in (2222, 2245):
         S.stand(f, kp, kyaw, FLOOR, lean=8, head=(25, 0, 0), arms=False)
-        S.hand(f, "Right", kp, kyaw, (-0.06, -0.33, FLOOR + 1.08), (0.4, -0.8, 0.3), (0.3, 0.3, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
-        S.hand(f, "Left", kp, kyaw, (0.29, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
+        S.hand(f, "Right", kp, kyaw, (-0.17, -0.44, FLOOR + 1.08), (0.4, -0.8, 0.3), (0.3, 0.3, -1), pole=(-0.75, 0.2, FLOOR + 0.9))
+        S.hand(f, "Left", kp, kyaw, (0.36, -0.10, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0), pole=(0.8, 0.4, FLOOR + 1.0))
     hold(pr["folded"], a, "mixamorig:RightHand", 2204, 2250)
     a.face(2178, brows_up=0.7); a.face(2222, frown=0.5, brows_up=0.6)
     # by the car on the service lane (teleport while the camera cranes over the road)
@@ -344,8 +347,8 @@ def animate_official(OF, pr, LS=None):
     MC.apply(a, "07_01-walk", 228, 330, 5, path, lambda f: yaw_to((7.6, 1.2), pos), z_fn=lambda x, y: YARD, chains=("legs", "spine"))
     # envelope held in both hands in front of the chest during the walk (polite offer)
     def offer(f, push=0.0, lift=0.0, card_up=0.0, p=pos, yw=yaw):
-        S.hand(f, "Left", p, yw, (0.09, -0.36 + push, 1.12 + lift), (-0.25, -0.9, 0.25), (-1, 0, 0.2), pole=(0.55, 0.1, 0.95))
-        S.hand(f, "Right", p, yw, (-0.09, -0.36 + push, 1.12 + lift + card_up), (0.25, -0.9, 0.25), (1, 0, 0.2), pole=(-0.55, 0.1, 0.95))
+        S.hand(f, "Left", p, yw, (0.12, -0.47 + push, 1.12 + lift), (-0.25, -0.9, 0.25), (-1, 0, 0.2), pole=(0.75, 0.1, 0.95))
+        S.hand(f, "Right", p, yw, (-0.12, -0.47 + push, 1.12 + lift + card_up), (0.25, -0.9, 0.25), (1, 0, 0.2), pole=(-0.75, 0.1, 0.95))
     for f in range(228, 331, 6):
         q = path(f); offer(f, 0.1, -0.05, 0.0, (q.x, q.y), yaw_to((7.6, 1.2), pos))
     S.stand(340, pos, yaw, YARD, lean=14, head=(8, 0, 0), arms=False); offer(340, -0.06, 0.04)        # slight bow, offer
@@ -356,7 +359,7 @@ def animate_official(OF, pr, LS=None):
     # puts the envelope down on the step at OM's feet, then leaves
     S.stand(478, (3.75, 1.75), yaw, YARD, lean=40, drop=0.25, head=(15, 0, 0), arms=False)
     S.hand(478, "Right", (3.75, 1.75), yaw, (-0.05, -0.38, 0.48), (0.1, -1, -0.4), (0, 0, -1), pole=(-0.5, 0.0, 0.8))
-    S.hand(478, "Left", (3.75, 1.75), yaw, (0.2, -0.1, 0.85), (0.1, -0.4, -1), (-1, 0, 0))
+    S.hand(478, "Left", (3.75, 1.75), yaw, (0.40, 0.02, 0.64), (0.1, -0.4, -1), (-1, 0, 0))
     S.stand(490, (3.85, 1.75), yaw, YARD, lean=6, head=(5, 0, 0))
     path2 = seg_path([(492, 3.85, 1.75), (620, 11.5, 3.2)])
     a.walk(path2, lambda f: yaw_to((3.85, 1.75), (11.5, 3.2)) if f > 500 else -90, 492, 620, z_fn=lambda x, y: YARD, lean=3)
@@ -373,7 +376,7 @@ def animate_livestreamer(LS, phone):
     for f, hd in ((1215, (0, 0, 0)), (1290, (-4, 8, 0)), (1371, (2, -6, 0)), (1485, (0, 0, 0))):
         S.stand(f, pos, yaw, z, lean=2, head=hd, arms=False)
         S.hand(f, "Right", pos, yaw, (-0.08, -0.42, z + 1.38), (0.1, -0.2, 1), (0, -1, 0.1), pole=(-0.6, 0.2, z + 1.1))
-        S.hand(f, "Left", pos, yaw, (0.21, -0.03, z + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
+        S.hand(f, "Left", pos, yaw, (0.31, -0.03, z + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
     a.face(1215, smile=0.6, brows_up=0.5)
     hold(phone, a, "mixamorig:RightHand", 1215, 1485, offset=Matrix.Translation((0, 0.09, 0.02)))
     vis_ranges(a.body, [(1215, 1485)])
@@ -455,8 +458,8 @@ def camera_route():
         # S2: whip to the window, watch the rewind; glide out of the door; two-shot
         (196, (1.75, -1.95, 1.85), (12.0, -2.2, 2.5), 22),
         (238, (1.45, -1.9, 1.8), (12.0, -2.0, 2.3), 24),
-        (243, (0.6, -0.9, 1.75), (3.2, 1.4, 1.5), 22),      # swing back into the room: no blank wall in the whip
-        (248, (1.4, 0.55, 1.65), (4.0, 1.94, 1.5), 22),
+        (243, (0.8, -1.25, 1.75), (3.2, 1.4, 1.5), 22),      # swing back into the room: no blank wall in the whip
+        (248, (1.25, 0.25, 1.65), (4.0, 1.94, 1.5), 22),
         (258, (1.75, 1.55, 1.6), (3.5, 1.94, 1.5), 22),
         (267, (2.35, DOOR_Y, 1.57), (5.0, 1.94, 1.5), 22),
         (276, (3.2, DOOR_Y, 1.55), (6.0, 1.7, 1.4), 22),
@@ -468,11 +471,11 @@ def camera_route():
         (448, (4.25, 2.95, 1.35), (3.2, 1.94, 1.95), 32),
         (480, (4.9, 3.2, 1.35), (3.4, 1.8, 1.2), 30),
         (505, (4.75, 3.0, 1.1), (3.3, 1.75, 0.75), 28),
-        (522, (5.0, 2.3, 1.05), (4.0, 0.9, 0.35), 26),
+        (522, (4.3, 3.25, 1.25), (3.4, 1.7, 0.5), 26),
         # S4: along the facade to the open window, in; he arrives at the table
         (538, (3.9, -1.75, 2.1), (2.0, -1.2, 1.4), 24),
         (552, (2.3, WIN_Y, 2.05), (2.0, -0.5, 1.3), 22),
-        (585, (1.05, 0.5, 1.5), (2.0, -0.7, 1.4), 26),
+        (585, (0.6, 0.9, 1.6), (2.0, -0.7, 1.4), 26),
         (604, (-0.8, -0.5, 1.7), (2.1, -1.6, 1.2), 26),
         (624, (-0.8, -2.45, 1.2), (2.1, -2.4, 0.8), 24),
         (642, (0.5, -3.0, 0.62), (1.75, -2.25, 0.5), 24),
@@ -548,12 +551,12 @@ def camera_route():
 
 # Director (reference match): subjects fill 50-80% of the frame. For these ranges the camera is dollied in along its
 # own line of sight (direction unchanged, so no new occluders) to the distance that frames H metres vertically.
-TIGHT = [  # (f0, f1, H frame height m, lens)
-    (276, 300, 2.2, 30), (300, 440, 2.0, 32), (440, 512, 1.2, 35),
-    (580, 600, 1.1, 32), (620, 670, 0.45, 40),
-    (955, 1105, 1.15, 35), (1215, 1380, 1.5, 32),
-    (1525, 1800, 0.85, 40), (1895, 1995, 1.3, 30), (2000, 2060, 0.4, 40), (2080, 2145, 0.95, 35),
-    (2170, 2235, 0.6, 40), (2320, 2460, 0.85, 40),
+TIGHT = [  # (f0, f1, H frame height m, lens)  -- camcheck-cleared (no camera inside bodies / furniture)
+    (276, 300, 2.2, 30), (300, 440, 2.0, 32), (440, 500, 1.2, 35),
+    (580, 600, 1.1, 32), (630, 670, 0.45, 40),
+    (1215, 1380, 2.0, 32),
+    (1525, 1800, 0.85, 40), (1895, 1995, 1.3, 30), (2012, 2060, 0.4, 40), (2080, 2140, 1.2, 35),
+    (2185, 2215, 1.0, 40), (2320, 2460, 0.85, 40),
 ]
 def tight_at(f):
     for f0, f1, H, L in TIGHT:

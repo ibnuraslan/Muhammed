@@ -4,8 +4,8 @@ Self-contained: the packed film blend (all textures, HDRIs, rigs and the VO pack
 Free in-container CPU renders only. Do not submit paid render jobs.
 
 ## Contents
-- `HighwayHouse_v001_60fps.blend`: 1080×1920, 60 fps, frames 1–2543, Cycles, one camera. Stored as `…blend.part_*`
-  chunks; `render_slice.sh` joins them and checks `blend.md5` on first run.
+- `HighwayHouse_v001_60fps.blend`: 1080×1920, 60 fps, frames 1–2543, Cycles, one camera. Stored in Git LFS
+  (`git lfs pull` if it is a pointer file); `blend.md5` holds its checksum.
 - `render_slice.py` / `render_slice.sh`: render slice K of N (default N=10, 48 spp adaptive, OIDN) into `frames/`.
   Restartable: finished frames are skipped, and zero-byte placeholders from a killed run are re-rendered.
 - `assemble.sh`: once all 2543 frames exist → `HighwayHouse_1080x1920_60fps.mp4` with the VO padded to 42.4 s, the +25%
