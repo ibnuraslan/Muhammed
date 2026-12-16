@@ -22,13 +22,16 @@ def smooth(e0, e1, x):
 
 
 def face_y(x, z):
-    """Depth of the face surface (negative = toward camera) away from the eye."""
+    """Depth of the face surface (negative = toward camera) away from the eye. Viewer's left (x<0) is the nose side."""
     y = -0.115
-    y += 0.55 * (x / 0.5) ** 2 * 0.25            # the face turns away to the sides
-    y += 0.10 * max(0.0, z - 0.25) ** 2 * 3       # forehead slopes back
-    y -= 0.035 * math.exp(-((z - 0.16) / 0.07) ** 2) * math.exp(-(x / 0.30) ** 2)   # brow ridge
-    y -= 0.03 * math.exp(-((z + 0.22) / 0.10) ** 2) * math.exp(-((x + 0.05) / 0.25) ** 2)  # cheek
-    y += 0.06 * math.exp(-((x + 0.30) / 0.08) ** 2) * math.exp(-((z + 0.02) / 0.2) ** 2) * 0  # (nose side unused)
+    y += 0.30 * max(0.0, x) ** 2 * 1.6                               # temple side turns away
+    y += 0.10 * max(0.0, z - 0.25) ** 2 * 3                          # forehead slopes back
+    y -= 0.045 * math.exp(-((z - 0.17) / 0.07) ** 2) * math.exp(-((x + 0.02) / 0.28) ** 2)   # brow ridge
+    y -= 0.035 * math.exp(-((z + 0.24) / 0.10) ** 2) * math.exp(-((x - 0.02) / 0.22) ** 2)   # cheekbone
+    # nose bridge: a ridge on the viewer's left rising toward the camera
+    nb = math.exp(-((x + 0.30) / 0.075) ** 2) * (1.0 / (1.0 + math.exp((z - 0.12) / 0.05)))
+    y -= 0.11 * nb
+    y += 0.03 * math.exp(-((x + 0.19) / 0.05) ** 2) * math.exp(-((z - 0.0) / 0.12) ** 2)     # inner corner hollow
     return y
 
 
@@ -61,7 +64,7 @@ def value_node(m, label, v=0.0):
 
 def skin_material():
     """Warm skin that can fade to a glassy teal 'x-ray' layer (value node XRAY), with soft fading edges."""
-    m = mat_principled("EyeSkin", (0.80, 0.52, 0.40), rough=0.42, spec=0.5, sss=0.25)
+    m = mat_principled("EyeSkin", (0.80, 0.52, 0.40), rough=0.5, spec=0.32, sss=0.15)
     nt = m.node_tree; N = nt.nodes; L = nt.links
     p = N["Principled BSDF"]; out = N["Material Output"]
     xr = value_node(m, "XRAY", 0.0)
@@ -80,14 +83,24 @@ def skin_material():
     mix = N.new("ShaderNodeMixShader")
     L.new(xr.outputs[0], mix.inputs[0]); L.new(p.outputs[0], mix.inputs[1]); L.new(glass.outputs[0], mix.inputs[2])
     # edge fade into a cyan glow then transparent
-    tr = N.new("ShaderNodeBsdfTransparent")
+    tr0 = N.new("ShaderNodeBsdfTransparent")
+    rim = N.new("ShaderNodeEmission"); rim.inputs[0].default_value = (0.15, 0.8, 1.0, 1); rim.inputs[1].default_value = 2.5
+    rimband = N.new("ShaderNodeMapRange"); rimband.inputs[1].default_value = 0.0; rimband.inputs[2].default_value = 0.35
+    rimband.inputs[3].default_value = 0.0; rimband.inputs[4].default_value = 1.0
+    L.new(at.outputs["Fac"], rimband.inputs[0])
+    pp_ = N.new("ShaderNodeMath"); pp_.operation = "PINGPONG"; pp_.inputs[1].default_value = 0.5
+    L.new(rimband.outputs[0], pp_.inputs[0])
+    tr = N.new("ShaderNodeMixShader")
+    pw = N.new("ShaderNodeMath"); pw.operation = "MULTIPLY"; pw.inputs[1].default_value = 1.4
+    L.new(pp_.outputs[0], pw.inputs[0])
+    L.new(pw.outputs[0], tr.inputs[0]); L.new(tr0.outputs[0], tr.inputs[1]); L.new(rim.outputs[0], tr.inputs[2])
     mix2 = N.new("ShaderNodeMixShader")
     L.new(at.outputs["Fac"], mix2.inputs[0]); L.new(tr.outputs[0], mix2.inputs[1]); L.new(mix.outputs[0], mix2.inputs[2])
     L.new(mix2.outputs[0], out.inputs["Surface"])
     # subtle skin variation
-    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 60
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 18
     ramp = N.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.62, 0.29, 0.18, 1); ramp.color_ramp.elements[1].color = (0.78, 0.40, 0.26, 1)
+    ramp.color_ramp.elements[0].color = (0.66, 0.33, 0.21, 1); ramp.color_ramp.elements[1].color = (0.76, 0.42, 0.28, 1)
     L.new(nz.outputs["Fac"], ramp.inputs[0]); L.new(ramp.outputs[0], p.inputs["Base Color"])
     bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.05
     nz2 = N.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 400
@@ -106,7 +119,7 @@ def rim(al):
     return x, z
 
 
-def build_skin(root, mat, extent=0.46, offset=0.0, name="EyeSkin", nang=192, nring=64, inner=0.0, zmin=-1, zmax=1, xmax=1):
+def build_skin(root, mat, extent=0.36, offset=0.0, name="EyeSkin", nang=192, nring=64, inner=0.0, zmin=-1, zmax=1, xmax=1):
     bm = bmesh.new()
     edge_layer = bm.verts.layers.float.new("edge")
     rows = []
@@ -122,13 +135,13 @@ def build_skin(root, mat, extent=0.46, offset=0.0, name="EyeSkin", nang=192, nri
             z = rz + dirv.y * d * (1.15 if dirv.y > 0 else 1.0)
             r = 1.0 + d / 0.09
             yf = face_y(x, z)
-            w = 1.0 - smooth(0.0, 0.11, d)
+            w = 1.0 - smooth(0.0, 0.16, d)
             d2 = x * x + z * z
             ys = -math.sqrt(max(RS * RS - d2, 0.0005))
-            fold = -0.006 * math.exp(-((d - 0.03) / 0.018) ** 2) * (1 if z > 0 else 0.3)
+            fold = -0.003 * math.exp(-((d - 0.035) / 0.02) ** 2) * (1 if z > 0 else 0.0)
             y = (1 - w) * yf + w * ys + fold + offset
             v = bm.verts.new((x, y, z))
-            v[edge_layer] = 1.0 - smooth(0.62, 1.0, t)
+            v[edge_layer] = 1.0 - smooth(0.50, 0.97, t)
             row.append(v)
         rows.append(row)
     for j in range(nring):
@@ -387,8 +400,11 @@ def muscle_material():
     L.new(sep.outputs["Z"], fz2.inputs[0])
     a1 = N.new("ShaderNodeMath"); a1.operation = "MULTIPLY"; L.new(fz.outputs[0], a1.inputs[0]); L.new(fx2.outputs[0], a1.inputs[1])
     a2 = N.new("ShaderNodeMath"); a2.operation = "MULTIPLY"; L.new(a1.outputs[0], a2.inputs[0]); L.new(fz2.outputs[0], a2.inputs[1])
-    L.new(a2.outputs[0], p.inputs["Alpha"])
     v = value_node(m, "MUSCLE", 0.0)
+    vis = N.new("ShaderNodeMath"); vis.operation = "MULTIPLY"; vis.inputs[1].default_value = 3.0; vis.use_clamp = True
+    L.new(v.outputs[0], vis.inputs[0])
+    a3 = N.new("ShaderNodeMath"); a3.operation = "MULTIPLY"; L.new(a2.outputs[0], a3.inputs[0]); L.new(vis.outputs[0], a3.inputs[1])
+    L.new(a3.outputs[0], p.inputs["Alpha"])
     mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 2.0
     L.new(v.outputs[0], mul.inputs[0]); L.new(mul.outputs[0], p.inputs["Emission Strength"])
     return m
@@ -470,7 +486,7 @@ def build(location=(0, 0, 1.5)):
     k = add_brow_key(skin); drive_key(k, ctl)
     # muscle sheet (deeper than the skin), deformed with the same key
     mm = muscle_material()
-    mus = build_skin(root, mm, extent=0.46, offset=0.016, name="Frontalis", nang=128, nring=40, zmin=0.105, zmax=0.42, xmax=0.30)
+    mus = build_skin(root, mm, extent=0.36, offset=0.016, name="Frontalis", nang=128, nring=40, zmin=0.105, zmax=0.42, xmax=0.30)
     mk = add_brow_key(mus); drive_key(mk, ctl)
     ball = eyeball(root)
     socket(root)

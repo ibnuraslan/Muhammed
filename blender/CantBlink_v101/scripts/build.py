@@ -151,7 +151,34 @@ sc.cycles.transparent_max_bounces = 16
 sc.render.use_motion_blur = True
 sc.render.motion_blur_shutter = 0.4
 vs = sc.view_settings
-vs.view_transform = "AgX"; vs.look = "AgX - Punchy"; vs.exposure = -0.2
+vs.view_transform = "Standard"; vs.look = "Medium High Contrast"; vs.exposure = -1.1
+
+# post grade (STYLE_BIBLE: saturation x1.4 and an S-curve)
+def comp_grade(sat=1.15):
+    ng = bpy.data.node_groups.new("Grade", "CompositorNodeTree")
+    sc.compositing_node_group = ng
+    gi = ng.nodes.new("NodeGroupInput"); go = ng.nodes.new("NodeGroupOutput")
+    ng.interface.new_socket("Image", in_out="INPUT", socket_type="NodeSocketColor")
+    ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    rl = ng.nodes.new("CompositorNodeRLayers")
+    hs = ng.nodes.new("CompositorNodeHueSat")
+    try:
+        hs.inputs["Saturation"].default_value = sat
+    except Exception:
+        hs.color_saturation = sat
+    cv = ng.nodes.new("CompositorNodeCurveRGB")
+    c = cv.mapping.curves[3]
+    c.points[0].location = (0, 0); c.points[1].location = (1, 1)
+    c.points.new(0.22, 0.09); c.points.new(0.78, 0.91)
+    cv.mapping.update()
+    ng.links.new(rl.outputs["Image"], hs.inputs["Image"])
+    ng.links.new(hs.outputs["Image"], cv.inputs["Image"])
+    ng.links.new(cv.outputs["Image"], go.inputs[0])
+try:
+    sc.render.compositor_device = "CPU"
+except Exception as e:
+    print("compositor_device", e)
+comp_grade()
 
 # world: the approved sky-blue gradient for camera rays, soft blue-white fill for lighting
 w = bpy.data.worlds.new("World"); sc.world = w; w.use_nodes = True
@@ -173,6 +200,7 @@ L.new(lp.outputs["Is Camera Ray"], mx.inputs[0]); L.new(bg.outputs[0], mx.inputs
 L.new(mx.outputs[0], N["World Output"].inputs[0])
 
 # ================================================================== SET 1: OR CLINIC (origin)
+_objs0 = set(bpy.data.objects)
 EYE_C = Vector((0, 0, 1.55))
 eyed = EYE.build(tuple(EYE_C))
 eroot = eyed["root"]
@@ -195,7 +223,7 @@ for i, (x, y) in enumerate(((-1.2, -0.8), (1.2, -0.8), (-1.2, 1.2), (1.2, 1.2)))
     plane("OR_ceil_light%d" % i, (1.1, 1.1), (x, y, 3.28), (math.pi, 0, 0), lightpanel)
 
 table, _ = import_glb(os.path.join(SF, "ortable/ortable.glb"), "OR_table", target=2.0, axis=0, loc=(0, 0.15, 0), rotz=0)
-lamps, _ = import_glb(os.path.join(SF, "orlamps/orlamps.glb"), "OR_lamps", target=1.3, axis=2, loc=(0.2, 0.9, 2.0))
+lamps, _ = import_glb(os.path.join(SF, "orlamps/orlamps.glb"), "OR_lamps", target=1.3, axis=2, loc=(0.6, 1.2, 2.5))
 mons, _ = import_glb(os.path.join(SF, "ormonitors/ormonitors.glb"), "OR_monitors", target=1.3, axis=2, loc=(-2.2, 1.6, 2.0))
 # hologram projector disc on the table, under the Eye
 holo_m = mat("Holo_ring", (0.2, 0.85, 1.0), emit=(0.2, 0.85, 1.0), es=8)
@@ -208,20 +236,46 @@ tr = bn.new("ShaderNodeBsdfTransparent"); ms = bn.new("ShaderNodeAddShader")
 bl.new(em.outputs[0], ms.inputs[0]); bl.new(tr.outputs[0], ms.inputs[1]); bl.new(ms.outputs[0], bn["Material Output"].inputs[0])
 bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.32, radius2=0.55, depth=0.32, location=(0, 0.1, 1.18), end_fill_type="NOTHING")
 beam = bpy.context.active_object; beam.name = "Holo_beam"; beam.data.materials.append(beam_m)
+# "nowhere" backdrop for the Eye close-ups: the approved sky-blue radial gradient, faded out for the OR reveal
+bd_m = bpy.data.materials.new("EyeBackdrop"); bd_m.use_nodes = True
+bnn = bd_m.node_tree.nodes; bll = bd_m.node_tree.links
+gtc = bnn.new("ShaderNodeTexCoord"); gr = bnn.new("ShaderNodeTexGradient"); gr.gradient_type = "SPHERICAL"
+gmp = bnn.new("ShaderNodeMapping"); gmp.inputs["Scale"].default_value = (0.42, 0.42, 0.42)
+bll.new(gtc.outputs["Object"], gmp.inputs[0]); bll.new(gmp.outputs[0], gr.inputs[0])
+grr = bnn.new("ShaderNodeValToRGB")
+grr.color_ramp.elements[0].color = (0.0044, 0.275, 0.624, 1); grr.color_ramp.elements[1].color = (0.107, 0.623, 0.913, 1)
+grr.color_ramp.elements[1].position = 0.85
+bll.new(gr.outputs["Fac"], grr.inputs[0])
+bem = bnn.new("ShaderNodeEmission"); bem.inputs[1].default_value = 1.0
+bll.new(grr.outputs[0], bem.inputs[0])
+btr = bnn.new("ShaderNodeBsdfTransparent"); bmx = bnn.new("ShaderNodeMixShader")
+bv = bnn.new("ShaderNodeValue"); bv.name = bv.label = "BACKDROP"; bv.outputs[0].default_value = 1.0
+bll.new(bv.outputs[0], bmx.inputs[0]); bll.new(btr.outputs[0], bmx.inputs[1]); bll.new(bem.outputs[0], bmx.inputs[2])
+bll.new(bmx.outputs[0], bnn["Material Output"].inputs[0])
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 1.6, 1.55), rotation=(math.pi / 2, 0, 0))
+backdrop = bpy.context.active_object; backdrop.name = "EyeBackdrop"; backdrop.scale = (5.5, 5.5, 1)
+backdrop.data.materials.append(bd_m)
+backdrop.visible_shadow = False
+backdrop.visible_diffuse = False; backdrop.visible_glossy = False
+# the catch light lights ONLY the eyeball (light linking): a strong cornea glint without shiny skin or white brows
+_rc = bpy.data.collections.new("CatchReceivers"); _rc.objects.link(eyed["ball"])
+eye_catch_ref = None
 # OR lights
 area("OR_key", (-1.6, -2.4, 2.8), (0.3, 0, 1.4), 450, 2.2, (1.0, 0.95, 0.88))
 area("OR_fill", (2.4, -2.2, 1.8), (0, 0, 1.3), 160, 2.5, (0.75, 0.9, 1.0))
 area("OR_top", (0, 0.2, 3.2), (0, 0.2, 0), 220, 2.5)
 area("OR_rim", (0.6, 2.6, 2.4), (0.6, 0, 1.5), 500, 1.5, (0.6, 0.9, 1.0))
 # eye close-up lights (only matter near the Eye)
-eye_key = area("EYE_key", (-0.55, -1.0, 2.25), tuple(EYE_C), 38, 0.6, (1.0, 0.92, 0.82))
-eye_fill = area("EYE_fill", (0.7, -0.9, 1.4), tuple(EYE_C), 14, 0.8, (0.7, 0.88, 1.0))
+eye_key = area("EYE_key", (0.95, -0.75, 2.15), tuple(EYE_C), 105, 0.4, (1.0, 0.95, 0.90))
+eye_catch = area("EYE_catch", (-0.35, -2.2, 2.05), tuple(EYE_C), 1200, 0.045, (1.0, 1.0, 1.0))
+eye_catch.light_linking.receiver_collection = bpy.data.collections['CatchReceivers']; eye_catch.visible_diffuse = False; eye_catch.visible_transmission = False; eye_catch.visible_volume_scatter = False
+eye_fill = area("EYE_fill", (-1.0, -0.7, 1.2), tuple(EYE_C), 10, 0.8, (0.25, 0.60, 1.0))
 
 # ---- Leo (doctor, teal scrubs by recolour)
 leo_obs = link_from(os.path.join(ASSETS, "leo_rig.blend"), "leo")
 leo = next(o for o in leo_obs if o.type == "ARMATURE")
 leo_body = next(o for o in leo_obs if o.type == "MESH")
-leo.location = (0.95, 0.05, 0)
+leo.location = (1.18, 0.05, 0)
 leo.rotation_euler = (0, 0, math.radians(-50))
 
 
@@ -279,6 +333,7 @@ def pants_attr(body):
 pants_attr(leo_body)
 recolour_scrubs(leo_body)
 
+SET_OR = set(bpy.data.objects) - _objs0
 # ================================================================== SET 2: CORRIDOR (x = +40), built from the locker asset
 CX = 40.0
 CW = 3.4          # corridor width
@@ -358,6 +413,7 @@ suno = bpy.data.objects.new("Sun", sun); bpy.context.collection.objects.link(sun
 suno.rotation_euler = (math.radians(55), 0, math.radians(200))
 
 # ---- kids (CC rigged free assets, scaled to ~1.38 m)
+KID_SNAP = {}
 def import_kid(name, path, loc, rotz, height=1.38):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=path)
@@ -375,6 +431,10 @@ def import_kid(name, path, loc, rotz, height=1.38):
     top.rotation_mode = "XYZ"
     top.rotation_euler.z = rotz
     rig.name = "RIG_" + name
+    sc.frame_set(0); bpy.context.view_layer.update()
+    for pb in rig.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+    KID_SNAP[rig.name] = P.snapshot(rig)
     for o in new:
         if o.type == "MESH":
             o.name = name + "_body" if len(o.data.vertices) > 8000 else name + "_face"
@@ -382,11 +442,12 @@ def import_kid(name, path, loc, rotz, height=1.38):
     return rig, new
 
 KIDS = {}
-for nm, f, loc, rz in (("kid1", "boy1", (CX - 1.05, 4.6, 0), math.radians(-55)),
-                       ("kid2", "boy2", (CX + 1.05, 5.9, 0), math.radians(100)),
-                       ("kid3", "boy3", (CX + 0.8, 6.65, 0), math.radians(160))):
+for nm, f, loc, rz in (("kid1", "boy1", (CX - 0.82, 4.6, 0), math.radians(-55)),
+                       ("kid2", "boy2", (CX + 0.92, 6.25, 0), math.radians(-60)),
+                       ("kid3", "boy3", (CX + 0.45, 5.95, 0), math.radians(-15))):
     KIDS[nm] = import_kid(nm, os.path.join(SF, f, f + ".glb"), loc, rz)
 
+SET_COR = set(bpy.data.objects) - _objs0 - SET_OR
 # ================================================================== SET 3: MIA'S ROOM (x = +80)
 MX = 80.0
 room, room_obs = import_glb(os.path.join(SF, "bedroom/bedroom.glb"), "Bedroom", target=2.7, axis=2, loc=(MX, 0, 0))
@@ -416,6 +477,7 @@ mia = next(o for o in mia_obs if o.type == "ARMATURE")
 mia_body = next(o for o in mia_obs if o.type == "MESH")
 
 
+SET_ROOM = set(bpy.data.objects) - _objs0 - SET_OR - SET_COR
 # ================================================================== ANIMATION
 bpy.context.view_layer.update()
 lid = eyed["lid"]; ctl = eyed["ctl"]; ball = eyed["ball"]
@@ -453,6 +515,7 @@ key_value_node(musm, "MUSCLE", [(1, 0), (150, 0.3), (380, 0.3), (400, 0), (860, 
                                 (1580, 1.0), (1680, 0.3), (1785, 1.2), (1835, 0.3), (1955, 1.4), (2012, 0.3), (2072, 1.4), (2132, 0.3), (2162, 1.0), (2246, 0.8)])
 key_value_node(slingm, "SLING", [(1, 0), (880, 0), (900, 1.0), (1290, 1.0), (1365, 1.8), (1580, 1.0), (1680, 0.6), (1785, 1.5), (1835, 0.6),
                                  (1955, 1.5), (2012, 0.6), (2072, 1.5), (2132, 0.6), (2246, 1.0)])
+key_value_node(bd_m, "BACKDROP", [(1, 1), (540, 1), (600, 0), (800, 0), (860, 1), (2246, 1)])
 for f, v in ((1, 0.0), (900, 0.0), (1180, 1.0)):
     sling_cu.bevel_factor_end = v; sling_cu.keyframe_insert("bevel_factor_end", frame=f)
 # hologram look in the OR wide: ring + beam glow only while wide
@@ -474,9 +537,7 @@ leo_idle(); P.key_all(leo, 1); P.key_all(leo, 590)
 # head turns to the hologram
 eye_pt = EYE_C + Vector((0.05, 0, 0.0))
 def head_to(pt, lean=0.0):
-    hd = P.world_head(leo, "head")
-    d = (Vector(pt) - hd).normalized(); d.z += 0.9; d.normalize()
-    P.aim(leo, "head", d)
+    P.look_at(leo, "head", leo_dir((0, -1, 0)), pt, neck="neck01")
 leo_idle(); head_to(eye_pt); P.key_all(leo, 625)
 # right forearm rises and the open hand gestures toward the lid
 def leo_gesture(lift):
@@ -497,16 +558,17 @@ def kb(rig, key):
 def kid_dir(root, v):
     return Matrix.Rotation(root.rotation_euler.z, 3, "Z") @ Vector(v)
 def kid_rest(rig, root):
-    P.reset(rig)
+    P.restore(rig, KID_SNAP[rig.name])
     for sd, side in ((1, "L"), (-1, "R")):
         ua = kid_dir(root, (0.13 * sd, 0.02, -1))
         P.aim(rig, kb(rig, "CC_Base_%s_Upperarm" % side), ua)
         P.aim(rig, kb(rig, "CC_Base_%s_Forearm" % side), kid_dir(root, (0.08 * sd, -0.15, -1)))
 def kid_head(rig, pt, up=0.6):
     hb = kb(rig, "CC_Base_Head")
-    hd = P.world_head(rig, hb)
-    d = (Vector(pt) - hd); d.z = 0; d.normalize(); d.z = up; d.normalize()
-    P.aim(rig, hb, d)
+    root = rig.parent if rig.parent else rig
+    while root.parent:
+        root = root.parent
+    P.look_at(rig, hb, kid_dir(root, (0, -1, 0)), pt, yaw_max=65, pitch_max=20)
 def kid_point(rig, root, pt):
     sh = P.world_head(rig, kb(rig, "CC_Base_R_Upperarm"))
     d = (Vector(pt) - sh).normalized()
@@ -517,7 +579,7 @@ def kid_point(rig, root, pt):
     # curl middle/ring/pinky, keep the index straight
     for b in rig.pose.bones:
         n = b.name
-        if "_R_" in n and any(k in n for k in ("Mid", "Ring", "Pinky")) and "scaleCompensation" not in n:
+        if "_R_" in n and any(k in n for k in ("Mid", "Ring", "Pinky")) and "scaleCompensation" not in n and "Toe" not in n:
             P.rot_local(rig, n, "Z", -75)
 CAMWALK = {}  # filled below; kids aim at the camera's position at their frame
 kid1, k1o = KIDS["kid1"]; kid2, k2o = KIDS["kid2"]; kid3, k3o = KIDS["kid3"]
@@ -567,8 +629,10 @@ def mia_pose(head_up=0.0, lean=0.0, tilt=0.0):
         P.aim(mia, "upperarm01." + side, mia_dir((0.16 * sd, -0.42, -0.9))); P.aim(mia, "upperarm02." + side, mia_dir((0.16 * sd, -0.42, -0.9)))
         P.aim(mia, "lowerarm01." + side, mia_dir((-0.22 * sd, -1, -0.02))); P.aim(mia, "lowerarm02." + side, mia_dir((-0.22 * sd, -1, -0.02)))
         P.aim(mia, "wrist." + side, mia_dir((-0.15 * sd, -1, -0.12)))
-    P.aim(mia, "neck01", mia_dir((0, -0.25 + 0.2 * head_up, 1)))
-    P.aim(mia, "head", mia_dir((tilt, -0.45 + 0.45 * head_up, 1)))
+    P.turn(mia, "neck01", mia_dir((1, 0, 0)), -(1 - head_up) * 12)
+    P.turn(mia, "head", mia_dir((1, 0, 0)), -(1 - head_up) * 16)
+    if tilt:
+        P.turn(mia, "head", mia_dir((0, -1, 0)), tilt * 60)
 mia_pose(0.0); P.key_all(mia, 1); P.key_all(mia, 2700)
 mia_pose(0.1); P.key_all(mia, 2790)
 mia_pose(0.85, -0.5, 0.0); P.key_all(mia, 2880)
@@ -593,7 +657,7 @@ def heart_mesh():
     sp.bezier_points[2].handle_left_type = sp.bezier_points[2].handle_right_type = "FREE"
     sp.bezier_points[2].handle_left = (0.012, 0.055, 0); sp.bezier_points[2].handle_right = (-0.012, 0.055, 0)
     return cu
-heart_m = mat("Heart", (1.0, 0.08, 0.22), rough=0.2, emit=(1.0, 0.1, 0.25), es=1.5)
+heart_m = mat("Heart", (0.85, 0.01, 0.06), rough=0.2, emit=(1.0, 0.02, 0.08), es=0.6)
 heart_m.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 1.0
 bub_m = mat("Bubble", (0.97, 0.98, 1.0), rough=0.25, emit=(1, 1, 1), es=0.35)
 txt_m = mat("BubbleText", (0.03, 0.05, 0.10), rough=0.5)
@@ -621,9 +685,9 @@ for i in range(26):
     o.data.materials.append(heart_m) if not hcu.materials else None
     o.rotation_euler = (math.pi / 2, 0, math.pi / 2)
     side = rnd.choice((-1, 1))
-    p0 = LAP + Vector((rnd.uniform(-0.05, 0.10), side * rnd.uniform(0.14, 0.26), rnd.uniform(0.0, 0.08)))
+    p0 = LAP + Vector((rnd.uniform(-0.40, -0.20), side * rnd.uniform(0.18, 0.28), rnd.uniform(0.0, 0.08)))
     p1 = p0 + Vector((rnd.uniform(-0.2, -0.05), side * rnd.uniform(0.0, 0.08), rnd.uniform(0.5, 0.75)))
-    rise(o, f0, min(f0 + 150, 3178), p0, p1, s=rnd.uniform(0.7, 1.25))
+    rise(o, f0, min(f0 + 150, 3178), p0, p1, s=rnd.uniform(0.45, 0.75))
 # comment bubbles
 COMMENTS = ["Thank you for sharing!", "You are so brave", "Beautiful eyes!", "This is inspiring", "Sending love", "So proud of you!"]
 font = None
@@ -643,8 +707,8 @@ def comment(i, text, f0):
     hb.parent = b; hb.location = (-w_ / 2 + 0.028, 0, 0.008); hb.scale = (0.26, 0.26, 0.26)
     b.rotation_euler = (math.pi / 2, 0, math.pi / 2)
     side = 1 if i % 2 else -1
-    p0 = LAP + Vector((-0.10, side * 0.20, 0.12))
-    p1 = p0 + Vector((-0.10, side * rnd.uniform(0.0, 0.05), 0.62))
+    p0 = LAP + Vector((-0.10, side * 0.13, 0.12))
+    p1 = p0 + Vector((-0.10, side * rnd.uniform(0.0, 0.03), 0.62))
     rise(b, f0, min(f0 + 200, 3178), p0, p1, s=1.0, wob=0.02)
     return b
 hcu.materials.append(heart_m)
@@ -665,7 +729,7 @@ bpy.ops.object.transform_apply(scale=True)
 lb.data.materials.append(lm_)
 bev = lb.modifiers.new("bev", "BEVEL"); bev.width = 0.03; bev.segments = 6; bev.affect = "VERTICES"
 lb.rotation_euler = (math.pi / 2, 0, math.pi / 2)
-rise(lb, F(49.3), F(51.6), LAP + Vector((-0.15, 0.22, 0.30)), LAP + Vector((-0.25, 0.22, 0.66)), s=0.6, wob=0.0)
+rise(lb, F(49.3), F(51.6), LAP + Vector((-0.30, 0.02, 0.30)), LAP + Vector((-0.40, 0.02, 0.52)), s=0.55, wob=0.0)
 
 # ================================================================== CAMERA (one continuous camera; whip transitions)
 cam_d = bpy.data.cameras.new("Camera"); cam = bpy.data.objects.new("Camera", cam_d); bpy.context.collection.objects.link(cam)
@@ -676,21 +740,21 @@ cam_d.dof.use_dof = False
 cam_d.clip_start = 0.02
 E_ = EYE_C
 CAM = [  # frame, cam pos, target, lens
-    (1, E_ + Vector((-0.155, -0.930, 0.050)), E_ + Vector((0, 0, 0.02)), 50),
-    (150, E_ + Vector((-0.186, -0.775, 0.080)), E_ + Vector((0, 0, 0.03)), 50),
-    (330, E_ + Vector((-0.558, -0.651, 0.240)), E_ + Vector((0, 0.02, 0.06)), 50),
-    (420, E_ + Vector((-0.062, -0.806, 0.050)), E_ + Vector((0, 0, 0.02)), 50),
-    (535, E_ + Vector((0.031, -0.961, 0.040)), E_ + Vector((0, 0, 0.02)), 50),
-    (650, Vector((0.55, -3.1, 1.55)), Vector((0.35, 0.15, 1.30)), 30),
-    (780, Vector((0.30, -2.9, 1.55)), Vector((0.30, 0.10, 1.35)), 30),
-    (870, E_ + Vector((-0.335, -0.580, 0.100)), E_ + Vector((0, 0, 0.02)), 50),
-    (1000, E_ + Vector((-0.246, -0.614, 0.100)), E_ + Vector((0, 0, 0.06)), 50),
-    (1200, E_ + Vector((-0.112, -0.692, 0.200)), E_ + Vector((0, 0, 0.16)), 50),
-    (1290, E_ + Vector((-0.056, -0.870, 0.120)), E_ + Vector((0, 0, 0.09)), 50),
-    (1600, E_ + Vector((0.201, -0.804, 0.120)), E_ + Vector((0, 0, 0.09)), 50),
-    (1880, E_ + Vector((-0.112, -0.826, 0.120)), E_ + Vector((0, 0, 0.09)), 50),
-    (2200, E_ + Vector((0.056, -1.172, 0.120)), E_ + Vector((0, 0, 0.08)), 50),
-    (2232, E_ + Vector((0.056, -1.205, 0.120)), E_ + Vector((0, 0, 0.08)), 50),
+    (1, E_ + Vector((-0.202, -1.209, 0.050)), E_ + Vector((0, 0, 0.02)), 50),
+    (150, E_ + Vector((-0.242, -1.008, 0.080)), E_ + Vector((0, 0, 0.03)), 50),
+    (330, E_ + Vector((-0.725, -0.846, 0.240)), E_ + Vector((0, 0.02, 0.06)), 50),
+    (420, E_ + Vector((-0.081, -1.048, 0.050)), E_ + Vector((0, 0, 0.02)), 50),
+    (535, E_ + Vector((0.040, -1.249, 0.040)), E_ + Vector((0, 0, 0.02)), 50),
+    (650, Vector((0.75, -3.2, 1.55)), Vector((0.55, 0.15, 1.30)), 30),
+    (780, Vector((0.55, -3.0, 1.55)), Vector((0.50, 0.10, 1.35)), 30),
+    (870, E_ + Vector((-0.436, -0.754, 0.100)), E_ + Vector((0, 0, 0.02)), 50),
+    (1000, E_ + Vector((-0.320, -0.798, 0.100)), E_ + Vector((0, 0, 0.06)), 50),
+    (1200, E_ + Vector((-0.146, -0.900, 0.200)), E_ + Vector((0, 0, 0.16)), 50),
+    (1290, E_ + Vector((-0.073, -1.131, 0.120)), E_ + Vector((0, 0, 0.09)), 50),
+    (1600, E_ + Vector((0.261, -1.045, 0.120)), E_ + Vector((0, 0, 0.09)), 50),
+    (1880, E_ + Vector((-0.146, -1.074, 0.120)), E_ + Vector((0, 0, 0.09)), 50),
+    (2200, E_ + Vector((0.073, -1.524, 0.120)), E_ + Vector((0, 0, 0.08)), 50),
+    (2232, E_ + Vector((0.073, -1.567, 0.120)), E_ + Vector((0, 0, 0.08)), 50),
 ]
 for f, cp, tp, lens in CAM:
     cam.location = cp; cam.keyframe_insert("location", frame=f)
@@ -698,7 +762,7 @@ for f, cp, tp, lens in CAM:
     cam_d.lens = lens; cam_d.keyframe_insert("lens", frame=f)
 # whip 1 (eye -> corridor): the target sweeps right fast, the camera jumps on the blurred frame
 tgt.location = E_ + Vector((1.6, -0.5, 0.0)); tgt.keyframe_insert("location", frame=2245)
-cam.location = E_ + Vector((0.056, -1.205, 0.12)); cam.keyframe_insert("location", frame=2245)
+cam.location = E_ + Vector((0.073, -1.567, 0.12)); cam.keyframe_insert("location", frame=2245)
 c0 = cam_corr(2246)
 cam.location = c0; cam.keyframe_insert("location", frame=2246)
 tgt.location = c0 + Vector((-3.0, 2.0, -0.1)); tgt.keyframe_insert("location", frame=2246)
@@ -723,6 +787,48 @@ cam.location = Vector((MX + 2.0, -0.18, 1.33)); cam.keyframe_insert("location", 
 cam_d.lens = 36; cam_d.keyframe_insert("lens", frame=3180)
 tgt.location = Vector((MX + 1.0, -0.48, 1.34)); tgt.keyframe_insert("location", frame=3180)
 
+# OR room lights and world go down while the camera is on the Eye close-up (they are off-screen), up for the OR wide
+CLOSE_DIM = [(1, 0.08), (530, 0.08), (590, 1.0), (810, 1.0), (870, 0.08), (2245, 0.08), (2246, 1.0)]
+for ln in ("OR_key", "OR_fill", "OR_top", "OR_rim"):
+    lo_ = bpy.data.objects[ln].data; e0 = lo_.energy
+    for f, k in CLOSE_DIM:
+        lo_.energy = e0 * k; lo_.keyframe_insert("energy", frame=f)
+pn = bpy.data.materials["OR_lightpanel"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+for f, k in CLOSE_DIM:
+    pn.default_value = 2.5 * max(k, 0.2); pn.keyframe_insert("default_value", frame=f)
+wb = sc.world.node_tree.nodes["Background"].inputs[1]
+for f, k in CLOSE_DIM:
+    wb.default_value = 0.6 * max(k, 0.1); wb.keyframe_insert("default_value", frame=f)
+for f, k in ((1, 1.0), (530, 1.0), (590, 0.0), (810, 0.0), (870, 1.0), (2245, 1.0), (2246, 0.0)):
+    for ln in ("EYE_key", "EYE_fill", "EYE_catch"):
+        lo_ = bpy.data.objects[ln].data
+        if f == 1:
+            lo_["e0"] = lo_.energy
+        lo_.energy = lo_["e0"] * k; lo_.keyframe_insert("energy", frame=f)
+# per-set visibility (faster renders, nothing from another set can leak into frame)
+RANGES = {"OR": (1, 2245), "COR": (2246, 2688), "ROOM": (2689, 3180)}
+for key, objs in (("OR", SET_OR), ("COR", SET_COR), ("ROOM", SET_ROOM)):
+    a_, b_ = RANGES[key]
+    for o in objs:
+        if o.type in ("LIGHT", "CAMERA") and key == "OR" and o.name.startswith("Sun"):
+            continue
+        ad = o.animation_data
+        if ad and ad.action and any(fc.data_path == "hide_render" for fc in P.fcurves_of(ad.action)):
+            continue
+        if o.hide_render:
+            continue
+        for f, h in ((1, a_ > 1), (a_, False), (b_ + 1, True)):
+            if f > 3181:
+                continue
+            o.hide_render = h; o.keyframe_insert("hide_render", frame=f)
+        o.hide_render = a_ > 1
+sc.render.use_persistent_data = True
+sc.cycles.max_bounces = 4
+sc.cycles.diffuse_bounces = 2
+sc.cycles.glossy_bounces = 2
+sc.cycles.transmission_bounces = 4
+sc.cycles.transparent_max_bounces = 10
+sc.cycles.volume_bounces = 0
 smooth_all()
 # hard jumps: constant interpolation on the camera at the cut frames
 for ob_ in (cam, tgt):
@@ -738,7 +844,7 @@ for ob_ in bpy.data.objects:
             if fc.data_path == "hide_render":
                 for kp in fc.keyframe_points:
                     kp.interpolation = "CONSTANT"
-for m_ in (skinm, slotm, musm, slingm):
+for m_ in (skinm, slotm, musm, slingm, bd_m):
     ad = m_.node_tree.animation_data
     if ad and ad.action:
         for fc in P.fcurves_of(ad.action):

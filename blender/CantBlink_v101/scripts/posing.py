@@ -97,3 +97,38 @@ def fcurves_of(action):
             for cb in getattr(strip, "channelbags", []):
                 out += list(cb.fcurves)
     return out
+
+
+def turn(rig, name, world_axis, deg):
+    """Rotate a bone (with its children) about a WORLD axis through its head."""
+    pb = rig.pose.bones[name]
+    pb.rotation_mode = "QUATERNION"
+    inv = rig.matrix_world.inverted().to_3x3()
+    ax = (inv @ Vector(world_axis)).normalized()
+    M = pb.matrix.copy()
+    R = Quaternion(ax, math.radians(deg)).to_matrix() @ M.to_3x3()
+    N = R.to_4x4(); N.translation = M.translation
+    pb.matrix = N
+    upd()
+
+
+def look_at(rig, bone, facing, target, yaw_max=70, pitch_max=25, neck=None):
+    """Turn the head toward a world point: yaw about world Z, then pitch about the lateral axis.
+    `facing` is the character's current world forward (horizontal)."""
+    hd = rig.matrix_world @ rig.pose.bones[bone].head
+    d = Vector(target) - hd
+    fh = Vector((facing[0], facing[1], 0)).normalized()
+    dh = Vector((d.x, d.y, 0))
+    if dh.length < 1e-6:
+        return
+    dh.normalize()
+    yaw = math.degrees(math.atan2(fh.x * dh.y - fh.y * dh.x, fh.dot(dh)))
+    yaw = max(-yaw_max, min(yaw_max, yaw))
+    pitch = math.degrees(math.atan2(d.z, Vector((d.x, d.y)).length))
+    pitch = max(-pitch_max, min(pitch_max, pitch))
+    parts = [(neck, 0.35), (bone, 0.65)] if neck else [(bone, 1.0)]
+    for b, w in parts:
+        turn(rig, b, (0, 0, 1), yaw * w)
+    lat = Vector((0, 0, 1)).cross(Matrix.Rotation(math.radians(yaw), 3, "Z") @ fh).normalized()
+    for b, w in parts:
+        turn(rig, b, lat, -pitch * w)
