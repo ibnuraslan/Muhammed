@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 540
+PlayResY: 960
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,22,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,2.5,1,2,24,24,250,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:08.70,Cap,,0,0,0,,He cut a small opening into the branch of a plum tree\Nand inserted a bud taken from a peach tree.
+Dialogue: 0,0:00:09.20,0:00:13.60,Cap,,0,0,0,,Because the trees were closely related,\Nthe peach bud didn't die.
+Dialogue: 0,0:00:14.10,0:00:20.50,Cap,,0,0,0,,Instead, it fused with the plum tree and began\Ngrowing as one of its own branches.
+Dialogue: 0,0:00:21.00,0:00:23.00,Cap,,0,0,0,,So he repeated the process.
+Dialogue: 0,0:00:23.50,0:00:29.10,Cap,,0,0,0,,He added buds and branches from cherries, almonds,\Npeaches, plums, and other related fruits.
+Dialogue: 0,0:00:29.60,0:00:36.00,Cap,,0,0,0,,Every new branch continued using the same trunk\Nand the same root system underneath the ground.
+Dialogue: 0,0:00:36.50,0:00:42.10,Cap,,0,0,0,,Eventually, one tree was growing dozens of\Ncompletely different varieties at the same time.
+Dialogue: 0,0:00:42.60,0:00:49.00,Cap,,0,0,0,,And after years of grafting... a single tree was\Nable to produce around 40 different fruits.
