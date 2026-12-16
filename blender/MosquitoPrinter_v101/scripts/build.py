@@ -19,6 +19,8 @@ if "nocast" not in argv:
     try:
         import build_cast
         build_cast.cast()
+        import cast_look
+        cast_look.apply()
     except ImportError as e:
         print("NO CAST YET", e)
 # ---- retime the whole build (old script timeline, frames 1-2928) onto the client VO

@@ -55,7 +55,7 @@ def world():
     ramp.color_ramp.interpolation = 'EASE'
     bg_cam = N.new("ShaderNodeBackground"); bg_cam.inputs[1].default_value = 1.0
     L.new(ramp.outputs[0], bg_cam.inputs[0])
-    bg_lit = N.new("ShaderNodeBackground"); bg_lit.inputs[0].default_value = srgb("#9ED8F0"); bg_lit.inputs[1].default_value = 0.8
+    bg_lit = N.new("ShaderNodeBackground"); bg_lit.inputs[0].default_value = srgb("#EEF2F2"); bg_lit.inputs[1].default_value = 0.7
     lp = N.new("ShaderNodeLightPath")
     mix = N.new("ShaderNodeMixShader")
     L.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
@@ -125,6 +125,10 @@ def lab():
         ld = bpy.data.lights.new(f"CeilArea{i}", 'AREA'); ld.energy = 260; ld.size = 1.2; ld.size_y = 0.5; ld.shape = 'RECTANGLE'
         ld.color = (1.0, 0.95, 0.88)
         lo = bpy.data.objects.new(f"CeilArea{i}", ld); lo.location = (x, 0.9, 3.15); c.objects.link(lo)
+    # face key from the wall side (characters face the bench), soft and warm-neutral
+    fk = bpy.data.lights.new("FaceKey", 'AREA'); fk.energy = 120; fk.size = 1.4; fk.color = (1.0, 0.95, 0.9)
+    fo = bpy.data.objects.new("FaceKey", fk); fo.location = (0.15, 2.30, 2.35); c.objects.link(fo)
+    fo.rotation_euler = (Vector((0.15, 1.20, 1.55)) - fo.location).to_track_quat('-Z', 'Y').to_euler()
     # bench
     bench, bm = import_glb(os.path.join(ASSETS, "glb", "labbench.glb"), "Bench", c, size=2.62, axis=0,
                            loc=(0, 1.95, 0), rotz=0.0)
