@@ -191,7 +191,7 @@ def flash_setup():
     fac = mix.inputs["Factor"]
     def pulse(peak, up=8, down=10, col=None):
         fac.default_value = 0.0; fac.keyframe_insert("default_value", frame=peak - up)
-        fac.default_value = 1.0; fac.keyframe_insert("default_value", frame=peak)
+        fac.default_value = 1.0; fac.keyframe_insert("default_value", frame=peak - 1)
         fac.default_value = 1.0; fac.keyframe_insert("default_value", frame=peak + 1)
         fac.default_value = 0.0; fac.keyframe_insert("default_value", frame=peak + 1 + down)
     pulse(228, 10, 12); pulse(1140, 6, 10); pulse(1320, 6, 12)
