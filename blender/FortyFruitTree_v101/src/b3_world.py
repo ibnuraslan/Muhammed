@@ -53,24 +53,34 @@ BURST_PTS = {}
 UANG = math.radians(120.0); CNANG = math.atan2(CN.y, CN.x)
 def b5_cam_angle(f):          # the B5 orbit (see camera section): from the CN side to the section side
     u = min(1, max(0, (f - 1392) / 366)); return CNANG + (UANG - CNANG) * u
+SCREEN = ((0.36, 0.66), (0.64, 0.72), (0.40, 0.78), (0.62, 0.62))   # where each burst blooms in the frame (x, y from bottom-left)
+def b5_cam(f):
+    a = b5_cam_angle(f); u = min(1, max(0, (f - 1392) / 366))
+    eye = TCz0 + Vector((math.cos(a), math.sin(a), 0)) * (7.2 - 0.4 * math.sin(math.pi * u)) + Vector((0, 0, 2.1 + 0.5 * u))
+    return eye, TCz0 + Vector((0, 0, 2.6))
 for i, (nm, ang, col, fw, kind) in enumerate(BURSTS):
-    ca = b5_cam_angle(fw) + math.radians((-22, 18, -14, 20)[i])
-    zt = (2.3, 2.6, 2.1, 2.4)[i]
+    eye, tgt = b5_cam(fw + 14); fwd = (tgt - eye).normalized(); right = fwd.cross(Vector((0, 0, 1))).normalized(); up = right.cross(fwd)
+    th = 18.0 / 22.0; tw = th * 9 / 16; sx, sy = SCREEN[i]
+    ray = (fwd + right * ((sx - 0.5) * 2 * tw) + up * ((sy - 0.5) * 2 * th)).normalized()
+    rel_ = LEAF - np.array(eye); t_ = rel_ @ np.array(ray); perp = np.linalg.norm(rel_ - t_[:, None] * np.array(ray), axis=1)
+    okr = (perp < 0.25) & (t_ > 1.0)
+    if okr.any():
+        j = np.argmin(np.where(okr, t_, 1e9)); P = Vector(LEAF[j]) + (Vector(eye) - Vector(LEAF[j])).normalized() * 0.15
+    else:
+        P = Vector(eye) + ray * 4.5
+    ca = math.atan2(P.y - TC.y, P.x - TC.x)
     want = np.array([math.cos(ca), math.sin(ca)])
-    rel_ = LEAF - np.array([TC.x, TC.y, 0]); hh = np.hypot(rel_[:, 0], rel_[:, 1])
-    ok = (np.abs(LEAF[:, 2] - zt) < 0.35) & (((rel_[:, :2] / np.maximum(hh, 1e-6)[:, None]) @ want) > 0.97)
-    cand = LEAF[ok]; hc = hh[ok]
-    P = Vector(cand[np.argmax(hc)]) - Vector((want[0], want[1], 0)) * 0.25     # just inside the outer leaf surface
     P0, ax, rad = limb_at(math.degrees(ca), 1.7, 3.2, 0.5, 2.0)
     out = Vector((want[0], want[1], 0))
     t = tape_mesh("Tape_" + nm, P0, ax, rad + 0.002, 0.06, 5.0, out)
-    d = (out * 0.8 + Vector((0, 0, 0.45))).normalized()
-    pts = [P + d * (1.45 * j / 14) + Vector((0, 0, -0.12 * math.sin(math.pi * j / 14))) for j in range(15)]
+    side = right * (1 if sx > 0.5 else -1)
+    d = (side * 0.3 + Vector((0, 0, 0.9)) - fwd * 0.15).normalized()
+    pts = [P + d * (1.0 * j / 14) + Vector((0, 0, -0.12 * math.sin(math.pi * j / 14))) for j in range(15)]
     br = grow_branch("Branch_" + nm, pts, 0.03, 0.008, bpy.data.materials["PeachBark"], fw - 30, fw + 4)
     add_leaves(br, pts, fw - 30, fw + 4, n=12, size=0.13, seed=10 + i)
     add_blossoms("Bl_" + nm, pts, fw - 8, fw + 12, n=18, colour=col, size=0.14, seed=20 + i, tag=kind, cluster=4, spread=0.08)
     BURST_PTS[nm] = (pts, kind, col)
-    print("BURST", nm, tuple(round(x, 2) for x in P), "graft", tuple(round(x, 2) for x in P0))
+    print("BURST", nm, tuple(round(x, 2) for x in P), "graft", tuple(round(x, 2) for x in P0), "eye", tuple(round(x, 2) for x in eye))
 
 # ------------------------------------------------------------------ canopy blossom patches (dozens of varieties), cascade f1640-1745
 COLS = [(0.95, 0.15, 0.32, 1), (1.0, 0.55, 0.42, 1), (0.95, 0.32, 0.85, 1), (0.72, 0.55, 1.0, 1), (1.0, 0.95, 0.72, 1), (1.0, 0.62, 0.70, 1),
@@ -290,7 +300,7 @@ k(1392, TCz0 + CNh * 6.6 + Vector((0, 0, 2.0)), TCz0 + Vector((0, 0, 2.3)), 22, 
 # B5: orbit from the CN side toward the section side while the named branches burst (f1393-1758)
 for f in range(1430, 1759, 30):
     a = b5_cam_angle(f); u = (f - 1392) / 366
-    k(f, TCz0 + Vector((math.cos(a), math.sin(a), 0)) * (6.0 - 1.4 * math.sin(math.pi * u)) + Vector((0, 0, 2.1 + 0.5 * u)), TCz0 + Vector((0, 0, 2.6)), 22, 16)
+    k(f, TCz0 + Vector((math.cos(a), math.sin(a), 0)) * (7.2 - 0.4 * math.sin(math.pi * u)) + Vector((0, 0, 2.1 + 0.5 * u)), TCz0 + Vector((0, 0, 2.6)), 22, 16)
 # B6: dive down the trunk into the soil section (f1759-2172)
 uu = U
 k(1830, TCz0 + uu * 3.6 + Vector((0, 0, 1.2)), TCz0 + Vector((0, 0, 0.3)), 24, 11)
