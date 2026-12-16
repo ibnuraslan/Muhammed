@@ -1,7 +1,7 @@
 # Batch 3 HQ v2: production brief for C21–C33 (client order, Dec 16 2026, 21:55 Saudi)
 
 GOAL: a watched moving PREVIEW of every remaining Batch 3 film (C21–C33) within 8 hours, in the NEW style with the NEW cast.
-Deadline for your preview: **02:30 UTC (05:30 Saudi)**. Hard stop. Report progress to the director every ~90 min.
+Deadline for your preview: **02:30 UTC (05:30 Saudi)**; absolute client deadline 04:00 UTC (07:00 Saudi). If a check FAILS, fix it and KEEP MOVING; never stop or wait for permission. The client: "no mistakes: facial expression, clothing, animation, movement, structures; never repeat a corrected mistake." Report progress to the director every ~90 min.
 Standing approval for free local CPU renders is in CLAUDE.md. Never submit paid renders. Never ask the client anything; decide.
 
 ## 0. Read first (in this order, skim fast)
@@ -10,7 +10,8 @@ Standing approval for free local CPU renders is in CLAUDE.md. Never submit paid 
 3. `blender/LESSONS_LEARNED.md`: faults the client rejected. Skim the headings and the last 6 lessons.
 4. `.claude/agents/visual-storytelling-director.md`: run that sub-agent for a FAST plan (cap 20 min), then build.
 
-## 1. No voiceover yet
+## 1. Voiceover
+ALL 13 client VOs are now in `blender/briefs/batch3/vo/CNN_VO.mp3` + `.words.json`. Time the film to the VO; the VO is the source of truth over the brief script. (Old fallback below only if a VO is missing.)
 The client's VO comes later. Time the film from the script: **2.5 words per second** of narration plus 0.5 s per sentence break.
 Keep a beat table `blender/<Film>_v101/TIMING.md` (sentence → start/end frame) so it can be retimed to the VO later
 (`blender/pipeline/retime_to_vo.py`). Preview has captions of the script text, no audio needed.
@@ -46,6 +47,7 @@ Clothes: recolour textures for colour changes (free). A different garment shape 
   Until then, stage emotion through head angle, posture and framing; avoid face close-ups where the fixed smile contradicts the beat.
 
 ## 5. Output
+**Tonight's deliverable = the FINAL PREVIEW (540x960 30 fps, complete film with VO, watched), by 07:00 Saudi. Do NOT render full-quality 1080p/60 fps frames tonight.**
 - New folder `blender/<FilmName>_v101/` (keep any old v00x untouched).
 - `.blend` set to 1080×1920, 60 fps, Cycles (final settings), plus the preview made with `blender/pipeline/preview.py`
   at 540×960 30 fps, WATCHED start to end with `watch_pages.sh`.
