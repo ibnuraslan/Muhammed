@@ -22,3 +22,11 @@ Measured from the 12 reference shorts (REFERENCE_BATCH_01): this is the target l
 ## Check before any preview is shown
 Compare 4 stills side by side with reference frames. Mean saturation and brightness must be in the same range.
 If ours looks duller, it is not ready.
+
+## Framing: the real gap (side-by-side, Dec 16 2026)
+Measured brightness and saturation are already in the reference range. The gap is **framing and detail**:
+- The subject fills 50–80% of the 9:16 frame: hands and props in macro, faces at medium close-up, POV close shots.
+- Shallow DOF on close shots, so the background is soft and busy, never empty. Wides are rare and still close.
+- One clear subject per frame. Rich surface texture on everything near the camera.
+- Hand-offs and gestures are staged to read in under 1 s (two hands, a polite lean, a clear "no" palm, and so on).
+Once C32 passes, this setup (grade, lights, camera rules) becomes the reusable template for every film.
