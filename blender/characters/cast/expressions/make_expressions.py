@@ -1,0 +1,817 @@
+"""Facial-expression shape keys for the Tripo cast (head region only).
+
+Usage (headless):
+  blender -b --python make_expressions.py -- --glb ../models/leo_hartley.glb --name leo [--out DIR] [--no-render]
+
+What it does
+  1. Imports the Tripo GLB (one fused, textured, unrigged mesh; Z up).
+  2. Finds the head: top of the mesh down to the narrowest cross-section (the neck). Tripo models have no
+     bones, so the "head bone" is a HEAD_PIVOT empty placed at the top of the neck; the edit mask is a smooth
+     function of height above that pivot (1 at the chin, 0 at the neck) and of distance from the head centre.
+     Nothing at or below the neck ever moves.
+  3. Splits the mesh at a ring below the neck into <name>_HEAD and <name>_BODY (same UVs, same material, custom
+     normals kept, so the seam is invisible). Shape keys then cost only the head's vertices.
+  4. Renders unlit views of the head, runs MediaPipe Face Landmarker (detect_face.py, system python3) to find
+     478 face landmarks, projects them back onto the mesh (eye corners and lids, mouth corners, inner lip line,
+     brows, cheeks).
+  5. Builds shape keys with smooth, local, sculpt-style displacement fields around those landmarks:
+     NEUTRAL, REGRET_SAD, SURPRISE, ANGRY, BIG_SMILE, BLINK. UVs are untouched (the paint travels with the
+     skin, it never swims). Every vertex move is capped at MAX_MM (real-world mm; the scale comes from the
+     distance between the pupils, taken as 63 mm).
+     NEUTRAL, REGRET_SAD, SURPRISE, ANGRY and BIG_SMILE each include the NEUTRAL correction (the sculpted
+     grin is relaxed first), so use ONE of them at a time. BLINK is separate and can be mixed with any of them.
+  6. SURPRISE opens the jaw. The lip line is a painted crease on a closed surface, so the gap is darkened in
+     the material by a 'mouth_gap' mask, driven by the SURPRISE value (no hole, no teeth).
+  7. Saves <name>_expressions.blend and (unless --no-render) renders every key front and 3/4 at 1080 px on a
+     sky-blue gradient, plus a labelled contact sheet.
+"""
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+
+import bpy
+import numpy as np
+from mathutils import Vector, kdtree
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MAX_MM = 6.0
+IPD_MM = 63.0
+KEYS = ["NEUTRAL", "REGRET_SAD", "SURPRISE", "ANGRY", "BIG_SMILE", "BLINK"]
+
+
+# ----------------------------------------------------------------------------------------------- utils
+def parse_args():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    p = argparse.ArgumentParser()
+    p.add_argument("--glb", required=True)
+    p.add_argument("--name", required=True)
+    p.add_argument("--out", default=HERE)
+    p.add_argument("--model", default=os.path.join(HERE, "face_landmarker.task"))
+    p.add_argument("--python", default="python3", help="python with mediapipe installed")
+    p.add_argument("--no-render", action="store_true")
+    p.add_argument("--samples", type=int, default=64)
+    p.add_argument("--res", type=int, default=1080)
+    p.add_argument("--strength", type=float, default=1.0, help="global multiplier on all expressions")
+    return p.parse_args(argv)
+
+
+def smoothstep(e0, e1, x):
+    t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def bump(t):
+    """1 at t=0, 0 for t>=1, C2-smooth."""
+    t = np.clip(t, 0.0, 1.0)
+    return (1 - t * t) ** 3
+
+
+def get_co(obj):
+    n = len(obj.data.vertices)
+    a = np.empty(n * 3, np.float32)
+    obj.data.vertices.foreach_get("co", a)
+    return a.reshape(-1, 3).astype(np.float64)
+
+
+def log(*a):
+    print("[expr]", *a, flush=True)
+
+
+# ------------------------------------------------------------------------------------------- import/split
+def import_glb(path, name):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=path)
+    meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+    if len(meshes) > 1:
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in meshes:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = meshes[0]
+        bpy.ops.object.join()
+    obj = [o for o in bpy.data.objects if o.type == "MESH"][0]
+    # bake transforms, drop empties
+    mw = obj.matrix_world.copy()
+    obj.parent = None
+    obj.data.transform(mw)
+    obj.matrix_world.identity()
+    for o in list(bpy.data.objects):
+        if o is not obj:
+            bpy.data.objects.remove(o)
+    obj.name = name
+    return obj
+
+
+def find_neck(co):
+    z = co[:, 2]
+    zmax, zmin = z.max(), z.min()
+    H = zmax - zmin
+    best = None
+    for f in np.arange(0.07, 0.21, 0.0025):
+        zi = zmax - f * H
+        s = co[np.abs(z - zi) < 0.002 * H]
+        if len(s) < 50:
+            continue
+        area = np.ptp(s[:, 0]) * np.ptp(s[:, 1])
+        if best is None or area < best[0]:
+            best = (area, zi)
+    return best[1], zmax, H
+
+
+def split_head(obj, split_z, name):
+    me = obj.data
+    sel = get_co(obj)[:, 2] > split_z
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_mode(type="VERT")
+    bpy.ops.mesh.select_all(action="DESELECT")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    me.vertices.foreach_set("select", sel)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_mode(type="FACE")  # only faces with all verts selected
+    bpy.ops.mesh.separate(type="SELECTED")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    head = [o for o in bpy.context.selected_objects if o is not obj][0]
+    head.name = name + "_HEAD"
+    obj.name = name + "_BODY"
+    # remove loose verts left on either side
+    for o in (head, obj):
+        bpy.ops.object.select_all(action="DESELECT")
+        bpy.context.view_layer.objects.active = o
+        o.select_set(True)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.delete_loose()
+        bpy.ops.object.mode_set(mode="OBJECT")
+    return head, obj
+
+
+# -------------------------------------------------------------------------------------------- rendering
+def unlit_material_override(objs):
+    """Temporarily make the textured material emission-only (for landmark detection)."""
+    saved = []
+    for o in objs:
+        for m in o.data.materials:
+            if m is None or m.get("_unlit_done"):
+                continue
+            nt = m.node_tree
+            tex = None
+            bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if bsdf and bsdf.inputs["Base Color"].links:
+                tex = bsdf.inputs["Base Color"].links[0].from_socket
+            out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+            old = out.inputs["Surface"].links[0].from_socket if out.inputs["Surface"].links else None
+            em = nt.nodes.new("ShaderNodeEmission")
+            if tex:
+                nt.links.new(tex, em.inputs["Color"])
+            nt.links.new(em.outputs[0], out.inputs["Surface"])
+            m["_unlit_done"] = 1
+            saved.append((m, em, old, out))
+    return saved
+
+
+def restore_material(saved):
+    for m, em, old, out in saved:
+        nt = m.node_tree
+        nt.nodes.remove(em)
+        if old:
+            nt.links.new(old, out.inputs["Surface"])
+        del m["_unlit_done"]
+
+
+def ortho_camera(scene, center, fwd, up, scale):
+    cam = bpy.data.objects.get("_detect_cam")
+    if cam is None:
+        cd = bpy.data.cameras.new("_detect_cam")
+        cam = bpy.data.objects.new("_detect_cam", cd)
+        scene.collection.objects.link(cam)
+    cam.data.type = "ORTHO"
+    cam.data.ortho_scale = scale
+    cam.data.clip_end = 10
+    loc = Vector(center) + Vector(fwd) * 1.0
+    cam.location = loc
+    cam.rotation_euler = (-Vector(fwd)).to_track_quat("-Z", "Y").to_euler()
+    # make sure camera "up" is world up
+    scene.camera = cam
+    return cam
+
+
+def render_unlit_views(head, center, scale, dirs, outdir, res=768):
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 4
+    scene.cycles.use_denoising = False
+    scene.render.resolution_x = scene.render.resolution_y = res
+    scene.render.resolution_percentage = 100
+    scene.render.film_transparent = False
+    scene.view_settings.view_transform = "Standard"
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("W")
+    scene.world.color = (0.5, 0.5, 0.5)
+    hidden = [o for o in scene.objects if o.type == "MESH" and o is not head and not o.hide_render]
+    for o in hidden:
+        o.hide_render = True
+    saved = unlit_material_override([head])
+    paths = []
+    for i, d in enumerate(dirs):
+        ortho_camera(scene, center, d, (0, 0, 1), scale)
+        p = os.path.join(outdir, f"_detect_{i}.png")
+        scene.render.filepath = p
+        bpy.ops.render.render(write_still=True)
+        paths.append(p)
+    restore_material(saved)
+    for o in hidden:
+        o.hide_render = False
+    return paths
+
+
+def run_detector(args, paths, outdir):
+    js = os.path.join(outdir, "_landmarks.json")
+    cmd = [args.python, os.path.join(HERE, "detect_face.py"), args.model, js] + paths
+    log("detector:", " ".join(cmd))
+    subprocess.run(cmd, check=True)
+    return json.load(open(js))
+
+
+# -------------------------------------------------------------------------------------- landmark helpers
+class Frame:
+    """Face frame: u = character's left (+), v = up, w = forward (out of the face)."""
+
+    def __init__(self, origin, fwd):
+        self.o = np.asarray(origin, float)
+        self.w = np.asarray(fwd, float) / np.linalg.norm(fwd)
+        self.v = np.array([0, 0, 1.0])
+        self.u = np.cross(self.v, self.w)  # left of the character when w points out of the face
+        self.u /= np.linalg.norm(self.u)
+        self.v = np.cross(self.w, self.u)
+
+    def to_local(self, p):
+        d = np.asarray(p) - self.o
+        return np.stack([d @ self.u, d @ self.v, d @ self.w], -1)
+
+    def to_world_vec(self, d):
+        d = np.asarray(d)
+        return d[..., :1] * self.u + d[..., 1:2] * self.v + d[..., 2:3] * self.w
+
+
+def project_points_local(L, scale, res):
+    """local coords -> pixel coords for the detection camera (camera right = +u, camera up = v)."""
+    x = (L[:, 0] / scale + 0.5) * res
+    y = (0.5 - L[:, 1] / scale) * res
+    return np.stack([x, y], -1)
+
+
+def landmarks_to_3d(lm_px, L, scale, res):
+    """For each landmark pixel pick the front-most head vertex within a small radius."""
+    pix = project_points_local(L, scale, res)
+    front = L[:, 2] > np.percentile(L[:, 2], 40)
+    idx = np.nonzero(front)[0]
+    kd = kdtree.KDTree(len(idx))
+    for j, i in enumerate(idx):
+        kd.insert((pix[i, 0], pix[i, 1], 0.0), j)
+    kd.balance()
+    out = np.zeros((len(lm_px), 3))
+    for k, (x, y, *_) in enumerate(lm_px):
+        for r in (1.5, 3, 6, 12):
+            hits = kd.find_range((x, y, 0.0), r)
+            if hits:
+                js = [idx[h[1]] for h in hits]
+                best = max(js, key=lambda i: L[i, 2])
+                out[k] = L[best]
+                # use exact landmark u,v (sub-vertex) and mesh depth
+                out[k, 0] = (x / res - 0.5) * scale
+                out[k, 1] = (0.5 - y / res) * scale
+                break
+    return out
+
+
+class HeightField:
+    """Front surface depth w(u,v) of the face, for sliding vertices along the skin."""
+
+    def __init__(self, L, cell):
+        self.cell = cell
+        self.u0, self.v0 = L[:, 0].min(), L[:, 1].min()
+        nu = int((L[:, 0].max() - self.u0) / cell) + 2
+        nv = int((L[:, 1].max() - self.v0) / cell) + 2
+        g = np.full((nv, nu), -np.inf)
+        iu = ((L[:, 0] - self.u0) / cell).astype(int)
+        iv = ((L[:, 1] - self.v0) / cell).astype(int)
+        np.maximum.at(g, (iv, iu), L[:, 2])
+        # fill holes by repeated max-dilation
+        for _ in range(6):
+            m = ~np.isfinite(g)
+            if not m.any():
+                break
+            p = np.pad(g, 1, constant_values=-np.inf)
+            nb = np.max(np.stack([p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]]), 0)
+            g[m] = nb[m]
+        g[~np.isfinite(g)] = np.nanmin(g[np.isfinite(g)])
+        # light blur
+        p = np.pad(g, 1, mode="edge")
+        g = (p[1:-1, 1:-1] * 4 + p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) / 8
+        self.g = g
+
+    def __call__(self, u, v):
+        fu = np.clip((u - self.u0) / self.cell, 0, self.g.shape[1] - 1.001)
+        fv = np.clip((v - self.v0) / self.cell, 0, self.g.shape[0] - 1.001)
+        i, j = fv.astype(int), fu.astype(int)
+        a, b = fv - i, fu - j
+        g = self.g
+        return (g[i, j] * (1 - a) * (1 - b) + g[i + 1, j] * a * (1 - b) + g[i, j + 1] * (1 - a) * b
+                + g[i + 1, j + 1] * a * b)
+
+
+# MediaPipe indices. "R" = the character's right side.
+R_EYE_UP = [33, 246, 161, 160, 159, 158, 157, 173, 133]
+R_EYE_LO = [33, 7, 163, 144, 145, 153, 154, 155, 133]
+L_EYE_UP = [263, 466, 388, 387, 386, 385, 384, 398, 362]
+L_EYE_LO = [263, 249, 390, 373, 374, 380, 381, 382, 362]
+R_BROW = [70, 63, 105, 66, 107]      # outer -> inner (upper edge)
+R_BROW_LO = [46, 53, 52, 65, 55]
+L_BROW = [300, 293, 334, 296, 336]
+L_BROW_LO = [276, 283, 282, 295, 285]
+LIP_IN_UP = [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308]
+LIP_IN_LO = [78, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308]
+MOUTH_R, MOUTH_L = 61, 291
+UPPER_LIP_TOP, LOWER_LIP_BOT = 0, 17
+CHIN = 152
+R_CHEEK, L_CHEEK = 50, 280
+R_IRIS, L_IRIS = 468, 473
+
+
+def curve_fn(P, idx):
+    """v(u) along a landmark polyline (sorted by u), clamped beyond its ends."""
+    pts = P[idx]
+    o = np.argsort(pts[:, 0])
+    uu, vv = pts[o, 0], pts[o, 1]
+    return lambda u: np.interp(u, uu, vv)
+
+
+# ------------------------------------------------------------------------------------- displacement fields
+class Builder:
+    def __init__(self, L, P, mm, hf, mask):
+        self.L, self.P, self.mm, self.hf, self.mask = L, P, mm, hf, mask
+
+    def handle(self, center, vec_mm, r_mm, down_squash=1.0, aniso=(1, 1, 1)):
+        """Gaussian-like local push of the skin around a landmark (displacement in mm, face frame)."""
+        d = (self.L - center) / (r_mm * self.mm)
+        d = d * np.array(aniso)
+        if down_squash != 1.0:
+            d[:, 1] = np.where(d[:, 1] < 0, d[:, 1] * down_squash, d[:, 1])
+        w = bump(np.sqrt((d ** 2).sum(1)))
+        return w[:, None] * (np.array(vec_mm) * self.mm)[None, :]
+
+    def slide(self, D, amount=1.0):
+        """Keep moved skin on the face surface: depth follows the height field at the new (u,v)."""
+        L = self.L
+        moved = np.abs(D[:, :2]).sum(1) > 1e-9
+        if amount and moved.any():
+            m = moved
+            dh = self.hf(L[m, 0] + D[m, 0], L[m, 1] + D[m, 1]) - self.hf(L[m, 0], L[m, 1])
+            # never follow cliffs (silhouette, lid folds, nostrils): small corrections only
+            dh = np.clip(dh, -0.8 * self.mm, 0.8 * self.mm)
+            D[m, 2] += amount * dh
+        return D
+
+    # --- eyes ---------------------------------------------------------------------------------------
+    def eyelids(self, side, upper=1.0, lower=1.0, close_frac=0.4):
+        """upper/lower = 1 -> lids meet (blink). Negative upper widens a little."""
+        P, L, mm = self.P, self.L, self.mm
+        up_i, lo_i = (R_EYE_UP, R_EYE_LO) if side == "R" else (L_EYE_UP, L_EYE_LO)
+        top, bot = curve_fn(P, up_i), curve_fn(P, lo_i)
+        ucs = P[up_i][:, 0]
+        u0, u1 = ucs.min(), ucs.max()
+        width = u1 - u0
+        u, v = L[:, 0], L[:, 1]
+        t, b = top(u), bot(u)
+        h = np.maximum(t - b, 0)
+        c = t - np.minimum((1 - close_frac) * h, 5.6 * mm)   # upper lid travels at most 5.6 mm
+        c = np.maximum(c, b)
+        squeeze = 0.04
+        brow_i = R_BROW_LO if side == "R" else L_BROW_LO
+        brow_v = P[brow_i][:, 1].mean()
+        Lup = max((brow_v - P[up_i][:, 1].max()) * 0.55, 3 * mm)  # keep the brow paint out of the lid
+        Ldn = 4.0 * mm
+        D = np.zeros_like(L)
+        # upper lid (everything above the closing line)
+        A = (t - c) * (1 - squeeze)
+        inside = (v >= c) & (v <= t)
+        above = v > t
+        dv_up = np.where(inside, (c + (v - c) * squeeze) - v, 0.0)
+        dv_up = np.where(above, -A * bump((v - t) / Lup), dv_up)
+        # lower lid
+        B = (c - b) * (1 - squeeze)
+        inside_l = (v < c) & (v >= b)
+        below = v < b
+        dv_lo = np.where(inside_l, (c + (v - c) * squeeze) - v, 0.0)
+        dv_lo = np.where(below, B * bump((b - v) / Ldn), dv_lo)
+        # lateral containment: fade outside the eye corners, stay off the nose bridge and temple
+        lat = 1 - smoothstep(0.5 * width, 0.5 * width + 5 * mm, np.abs(u - 0.5 * (u0 + u1)))
+        # stay near the eye surface (exclude back of head, ears etc)
+        eye_c = P[up_i + lo_i].mean(0)
+        near = 1 - smoothstep(18 * mm, 24 * mm, np.linalg.norm(L - eye_c, axis=1))
+        D[:, 1] = (upper * dv_up + lower * dv_lo) * lat * near
+        return D  # pure vertical: the lid slides over the eyeball in front of it, folds are never flattened
+
+    # --- brows --------------------------------------------------------------------------------------
+    def brows(self, inner, mid, outer, inward_mm=0.0, r=18.0):
+        """vertical moves in mm for inner/mid/outer brow points (both sides), inward pull toward the nose."""
+        P = self.P
+        D = np.zeros_like(self.L)
+        for side, up_i, lo_i, s in (("R", R_BROW, R_BROW_LO, -1), ("L", L_BROW, L_BROW_LO, 1)):
+            pts = 0.5 * (P[up_i] + P[lo_i])
+            for k, amt in ((4, inner), (2, mid), (0, outer)):
+                if amt == 0 and (k != 4 or inward_mm == 0):
+                    continue
+                inward = -s * inward_mm if k == 4 else 0.0  # toward the face centre
+                D += self.handle(pts[k], (inward, amt, 0.0), r, down_squash=2.2)
+        return self.slide(D, 0.5)
+
+    # --- mouth --------------------------------------------------------------------------------------
+    def mouth_geometry(self):
+        P = self.P
+        up, lo = curve_fn(P, LIP_IN_UP), curve_fn(P, LIP_IN_LO)
+        cR, cL = P[MOUTH_R], P[MOUTH_L]
+        uc = 0.5 * (cR[0] + cL[0])
+        half = 0.5 * abs(cL[0] - cR[0])
+        opening = P[13][1] - P[14][1]
+        if opening > 2.5 * self.mm:
+            # mouth sculpted/painted OPEN (teeth showing): split just above the lower lip, inside the dark
+            # mouth interior, so the jaw drop stretches the shadow, never the teeth
+            line = lambda u: lo(u) + 0.6 * self.mm
+        else:
+            line = lambda u: 0.5 * (up(u) + lo(u))
+        return line, uc, half, cR, cL
+
+    def corners(self, vec_R, vec_L, r=21.0):
+        """vec in mm (u toward character's left, v up, w forward) for each mouth corner."""
+        P = self.P
+        D = self.handle(P[MOUTH_R], vec_R, r, aniso=(1, 1.1, 1)) + self.handle(P[MOUTH_L], vec_L, r, aniso=(1, 1.1, 1))
+        return D
+
+    def neutralize(self):
+        """Relax the sculpted grin: both corners to a common, slightly lowered height and a common width."""
+        line, uc, half, cR, cL = self.mouth_geometry()
+        mid_v = 0.5 * (self.P[13][1] + self.P[14][1])
+        relR, relL = cR[1] - mid_v, cL[1] - mid_v
+        target = min(relR, relL, 0.0) - 0.4 * self.mm
+        hw = [uc - cR[0], cL[0] - uc]
+        hw_t = min(np.mean(hw), min(hw) * 1.04)
+        # Sculpted grins can be ~15 mm lopsided over deep folds; relax only part of it (folds flap otherwise)
+        dvR = np.clip(0.5 * (target - relR) / self.mm, -3.5, 1.0)
+        dvL = np.clip(0.5 * (target - relL) / self.mm, -3.5, 1.0)
+        duR = np.clip((hw[0] - hw_t) / self.mm, -2, 2)   # + moves the right corner toward the centre (+u)
+        duL = np.clip(-(hw[1] - hw_t) / self.mm, -2, 2)
+        log(f"neutral corners: R dv={dvR:.2f} du={duR:.2f}  L dv={dvL:.2f} du={duL:.2f} (mm)")
+        return self.corners((duR, dvR, -0.3 * abs(dvR)), (duL, dvL, -0.3 * abs(dvL)))
+
+    def lips_press(self, mm_each=0.8):
+        line, uc, half, cR, cL = self.mouth_geometry()
+        L, mm = self.L, self.mm
+        u, v = L[:, 0], L[:, 1]
+        lv = line(u)
+        lat = 1 - smoothstep(0.8 * half, 1.15 * half, np.abs(u - uc))
+        top_h = self.P[UPPER_LIP_TOP][1] - lv
+        bot_h = lv - self.P[LOWER_LIP_BOT][1]
+        ramp = smoothstep(0.0, 1.5 * mm, np.abs(v - lv))   # zero at the lip line: no tearing
+        w_up = np.where(v >= lv, bump((v - lv) / (top_h + 3 * mm)), 0) * ramp
+        w_lo = np.where(v < lv, bump((lv - v) / (bot_h + 3 * mm)), 0) * ramp
+        near = (np.abs(L[:, 2] - self.P[13][2]) < 12 * mm)
+        D = np.zeros_like(L)
+        D[:, 1] = (-w_up + w_lo) * lat * near * mm_each * mm
+        D[:, 2] = -(w_up + w_lo) * lat * near * 0.4 * mm_each * mm
+        return D
+
+    def jaw_open(self, open_mm=5.0):
+        """Rotate the lower face about a hinge under the ears; the lip line is the (soft) split."""
+        P, L, mm = self.P, self.L, self.mm
+        line, uc, half, cR, cL = self.mouth_geometry()
+        u, v, w = L[:, 0], L[:, 1], L[:, 2]
+        lv = line(u)
+        du = np.abs(u - uc)
+        # transition half-width: razor-thin inside the lips, wide on the cheeks past the corners
+        tw = (0.5 + 8.0 * smoothstep(0.85 * half, 1.6 * half, du)) * mm
+        below = 1 - smoothstep(lv - tw, lv + tw, v)
+        lat = 1 - smoothstep(1.3 * half, 2.6 * half, du)
+        # hinge: eye level minus a bit, ~75 mm behind the lips
+        hv = P[[33, 263]][:, 1].mean() - 25 * mm
+        hw = P[13][2] - 75 * mm
+        lip = np.array([P[14][1] - hv, P[14][2] - hw])
+        ang = open_mm * mm / np.linalg.norm(lip)
+        # fade out before the underside of the chin so the chin never slides over the neck/double chin
+        chin_v = P[CHIN][1]
+        wt = below * lat * smoothstep(chin_v - 1 * mm, chin_v + 14 * mm, v)
+        a = ang * wt
+        rv, rw = v - hv, w - hw
+        nv = rv * np.cos(a) - rw * np.sin(a)   # front-below points swing down and back
+        nw = rv * np.sin(a) + rw * np.cos(a)
+        D = np.zeros_like(L)
+        D[:, 1] = nv - rv
+        D[:, 2] = nw - rw
+        gap = (1 - smoothstep(0.5 * mm, 1.1 * mm, np.abs(v - lv))) * (1 - smoothstep(0.55 * half, 0.9 * half, du))
+        return D, gap
+
+    def finish(self, D):
+        """head mask + per-vertex cap."""
+        D = D * self.mask[:, None]
+        n = np.linalg.norm(D, axis=1)
+        cap = MAX_MM * self.mm
+        f = np.where(n > cap, cap / np.maximum(n, 1e-12), 1.0)
+        return D * f[:, None]
+
+
+# ------------------------------------------------------------------------------------------------ scene
+def build_render_scene(head, body, frame, P_world, args):
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = args.samples
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x = scene.render.resolution_y = args.res
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
+    scene.render.use_persistent_data = True
+
+    w = bpy.data.worlds.get("SkyGradient") or bpy.data.worlds.new("SkyGradient")
+    scene.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = (0.62, 0.82, 0.96, 1)
+    ramp.color_ramp.elements[1].color = (0.20, 0.52, 0.88, 1)
+    bg_cam = nt.nodes.new("ShaderNodeBackground")
+    bg_amb = nt.nodes.new("ShaderNodeBackground")
+    bg_amb.inputs["Color"].default_value = (0.85, 0.92, 1.0, 1)
+    bg_amb.inputs["Strength"].default_value = 0.25
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(tc.outputs["Window"], sep.inputs[0])
+    nt.links.new(sep.outputs["Y"], ramp.inputs[0])
+    nt.links.new(ramp.outputs[0], bg_cam.inputs["Color"])
+    nt.links.new(bg_amb.outputs[0], mix.inputs[1])
+    nt.links.new(bg_cam.outputs[0], mix.inputs[2])
+    nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+
+    c = Vector(frame.o)
+    U, V, W = Vector(frame.u), Vector(frame.v), Vector(frame.w)
+
+    def light(name, pos, energy, size, color=(1, 1, 1)):
+        ld = bpy.data.lights.get(name) or bpy.data.lights.new(name, "AREA")
+        ld.energy, ld.size, ld.color = energy, size, color
+        o = bpy.data.objects.get(name) or bpy.data.objects.new(name, ld)
+        if o.name not in scene.collection.objects:
+            scene.collection.objects.link(o)
+        o.location = pos
+        o.rotation_euler = (c - pos).to_track_quat("-Z", "Y").to_euler()
+        return o
+
+    light("Key", c + W * 0.6 - U * 0.35 + V * 0.35, 12, 0.45)
+    light("Fill", c + W * 0.6 + U * 0.45 + V * 0.05, 5, 0.6, (0.9, 0.95, 1.0))
+    light("Rim", c - W * 0.5 + U * 0.3 + V * 0.4, 8, 0.3)
+
+    cd = bpy.data.cameras.get("ExprCam") or bpy.data.cameras.new("ExprCam")
+    cd.lens = 85
+    cd.clip_start = 0.005
+    cam = bpy.data.objects.get("ExprCam") or bpy.data.objects.new("ExprCam", cd)
+    if cam.name not in scene.collection.objects:
+        scene.collection.objects.link(cam)
+    scene.camera = cam
+    return cam
+
+
+def place_camera(cam, frame, head_h, yaw_deg):
+    c = Vector(frame.o)
+    U, V, W = Vector(frame.u), Vector(frame.v), Vector(frame.w)
+    a = math.radians(yaw_deg)
+    d = W * math.cos(a) + U * math.sin(a)
+    dist = head_h * 1.2 / (2 * math.tan(cam.data.angle / 2))
+    cam.location = c + d * dist + V * head_h * 0.02
+    cam.rotation_euler = (c - cam.location).to_track_quat("-Z", "Y").to_euler()
+
+
+def add_mouth_gap_shading(head):
+    """Darken the stretched lip line when SURPRISE opens the jaw (driven by the key value)."""
+    for m in head.data.materials:
+        nt = m.node_tree
+        bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bsdf is None or not bsdf.inputs["Base Color"].links or "MouthGap" in nt.nodes:
+            continue
+        src = bsdf.inputs["Base Color"].links[0].from_socket
+        attr = nt.nodes.new("ShaderNodeAttribute")
+        attr.attribute_name = "mouth_gap"
+        attr.attribute_type = "GEOMETRY"
+        val = nt.nodes.new("ShaderNodeValue")
+        val.name = val.label = "MouthOpen"
+        mul = nt.nodes.new("ShaderNodeMath")
+        mul.operation = "MULTIPLY"
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.name = "MouthGap"
+        mix.data_type = "RGBA"
+        mix.blend_type = "MIX"
+        mix.inputs[7].default_value = (0.10, 0.03, 0.03, 1)   # colour B
+        nt.links.new(attr.outputs["Fac"], mul.inputs[0])
+        nt.links.new(val.outputs[0], mul.inputs[1])
+        nt.links.new(mul.outputs[0], mix.inputs[0])
+        nt.links.new(src, mix.inputs[6])                         # colour A
+        nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
+        fc = val.outputs[0].driver_add("default_value")
+        drv = fc.driver
+        drv.type = "SCRIPTED"
+        var = drv.variables.new()
+        var.name = "s"
+        var.targets[0].id_type = "KEY"
+        var.targets[0].id = head.data.shape_keys
+        var.targets[0].data_path = 'key_blocks["SURPRISE"].value'
+        drv.expression = "0.85*min(1.0, s)"
+
+
+# ------------------------------------------------------------------------------------------------- main
+def main():
+    args = parse_args()
+    os.makedirs(args.out, exist_ok=True)
+    work = os.path.join(args.out, f"_{args.name}_work")
+    os.makedirs(work, exist_ok=True)
+
+    bpy.context.preferences.filepaths.save_version = 0  # no .blend1 backups
+    obj = import_glb(args.glb, args.name)
+    co = get_co(obj)
+    neck_z, zmax, H = find_neck(co)
+    log(f"height {H:.3f}  narrowest slice z {neck_z:.3f}")
+    head_h = max(zmax - neck_z, 0.13 * H)   # chubby / collared necks can fool the slice test
+    hc = co[co[:, 2] > zmax - head_h]
+    center = 0.5 * (hc.min(0) + hc.max(0))
+    scale = head_h * 1.25
+    hco = co
+    head = obj
+
+    # 1) which way does the face look? try 4 horizontal views
+    dirs = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0)]
+    paths = render_unlit_views(head, center, scale, dirs, work, 640)
+    det = run_detector(args, paths, work)
+    best = None
+    for d, p in zip(dirs, paths):
+        lm = det.get(p)
+        if lm:
+            lm = np.array(lm)
+            eye = np.linalg.norm(lm[R_IRIS, :2] - lm[L_IRIS, :2])
+            if best is None or eye > best[0]:
+                best = (eye, d)
+    if best is None:
+        raise SystemExit("no face found in any view")
+    fwd = np.array(best[1], float)
+    log("face looks along", fwd)
+
+    # 2) refine yaw from the eye corners, then a high-res frontal pass
+    for it in range(2):
+        fr = Frame(center, fwd)
+        res = 1024
+        p = render_unlit_views(head, center, scale, [tuple(fr.w)], work, res)[0]
+        lm = run_detector(args, [p], work)[p]
+        if lm is None:
+            raise SystemExit("frontal detection failed")
+        lm = np.array(lm)
+        L = fr.to_local(hco)
+        P = landmarks_to_3d(lm, L, scale, res)
+        eR, eL = P[[33, 133]].mean(0), P[[263, 362]].mean(0)
+        axis = eL - eR  # should be +u
+        yaw = math.atan2(axis[2], axis[0])
+        log(f"pass {it}: residual yaw {math.degrees(yaw):.2f} deg")
+        if abs(math.degrees(yaw)) < 1.0:
+            break
+        # rotate fwd about z by -yaw
+        u_new = fr.u * math.cos(yaw) + fr.w * math.sin(yaw)
+        fwd = np.cross(u_new, [0, 0, 1.0])
+        fwd /= np.linalg.norm(fwd)
+
+    ipd = np.linalg.norm(P[R_IRIS] - P[L_IRIS])
+    mm = ipd / IPD_MM
+    log(f"ipd {ipd:.4f} model units -> 1 mm = {mm:.6f}")
+    # face-centred frame (origin between the eyes, on the surface)
+    origin = fr.o + fr.to_world_vec(0.5 * (P[R_IRIS] + P[L_IRIS]))
+    fr2 = Frame(origin, fr.w)
+    shift = fr.to_local(origin)
+    P = P - shift
+
+    # the neck pivot must sit below the chin; then split the head off
+    chin_z = (fr2.o + fr2.to_world_vec(P[CHIN]))[2]
+    neck_z = min(neck_z, chin_z - 12 * mm)
+    head_h = zmax - neck_z
+    split_z = neck_z - 0.025 * H
+    log(f"chin z {chin_z:.3f}  neck pivot z {neck_z:.3f}  split z {split_z:.3f}")
+    head, body = split_head(obj, split_z, args.name)
+    log("head verts", len(head.data.vertices), "body verts", len(body.data.vertices))
+    hco = get_co(head)
+    L = fr2.to_local(hco)
+
+    # head mask: 1 from the chin up, 0 at the neck pivot; also limited to the head sphere
+    chin_v = P[CHIN][1]
+    z_neck_local = (np.array([0, 0, neck_z]) - fr2.o)[2]
+    zl = L[:, 1]
+    mask = smoothstep(z_neck_local + 2 * mm, max(chin_v - 4 * mm, z_neck_local + 8 * mm), zl)
+    mask *= 1 - smoothstep(120 * mm, 140 * mm, np.linalg.norm(L - [0, -30 * mm, -40 * mm], axis=1))
+
+    hf = HeightField(L[L[:, 2] > -60 * mm], 0.5 * mm)
+    B = Builder(L, P, mm, hf, mask)
+    s = args.strength
+
+    neutral = B.neutralize()
+    blinkR, blinkL = B.eyelids("R"), B.eyelids("L")
+    blink = blinkR + blinkL
+    lowR, lowL = B.eyelids("R", upper=0.3, lower=0.0), B.eyelids("L", upper=0.3, lower=0.0)
+    squint = B.eyelids("R", upper=0.12, lower=0.45) + B.eyelids("L", upper=0.12, lower=0.45)
+    widen = B.eyelids("R", upper=-0.12, lower=0.0) + B.eyelids("L", upper=-0.12, lower=0.0)
+    jaw, gap = B.jaw_open(4.5 * s)
+
+    D = {}
+    D["NEUTRAL"] = neutral
+    D["REGRET_SAD"] = (neutral + s * (B.corners((0.5, -3.0, -0.5), (-0.5, -3.0, -0.5))
+                                      + B.brows(inner=4.5, mid=1.0, outer=-0.6, inward_mm=0.6)
+                                      + B.handle(P[LOWER_LIP_BOT], (0, 0.8, 0.4), 9.0))
+                       + s * (lowR + lowL))
+    D["SURPRISE"] = (neutral + s * (B.brows(inner=4.5, mid=4.5, outer=3.5) + widen
+                                    + B.corners((0.8, 0, 0), (-0.8, 0, 0))) + jaw)
+    D["ANGRY"] = (neutral + s * (B.brows(inner=-4.0, mid=-1.8, outer=0.5, inward_mm=0.6)
+                                 + B.lips_press(0.8) + B.corners((0.8, -0.8, 0), (-0.8, -0.8, 0))
+                                 + B.eyelids("R", upper=0.15, lower=0.25) + B.eyelids("L", upper=0.15, lower=0.25)))
+    D["BIG_SMILE"] = (0.5 * neutral + s * (B.corners((-2.0, 3.8, -1.0), (2.0, 3.8, -1.0))
+                                     + B.handle(P[R_CHEEK], (0, 2.2, 0.6), 17.0)
+                                     + B.handle(P[L_CHEEK], (0, 2.2, 0.6), 17.0)
+                                     + B.brows(inner=0.8, mid=0.8, outer=0.5) + squint))
+    D["BLINK"] = blink
+    for k in D:
+        D[k] = B.finish(D[k])
+        n = np.linalg.norm(D[k], axis=1)
+        log(f"{k:11s} max {n.max() / mm:.2f} mm, moved verts {(n > 0.05 * mm).sum()}")
+
+    # shape keys (local face frame -> world deltas)
+    head.shape_key_add(name="Basis", from_mix=False)
+    for k in KEYS:
+        kb = head.shape_key_add(name=k, from_mix=False)
+        new = hco + fr2.to_world_vec(D[k])
+        kb.data.foreach_set("co", new.astype(np.float32).ravel())
+        kb.slider_min, kb.slider_max = 0.0, 1.0
+    head.data.shape_keys.use_relative = True
+    a = head.data.attributes.get("mouth_gap") or head.data.attributes.new("mouth_gap", "FLOAT", "POINT")
+    a.data.foreach_set("value", (gap * mask).astype(np.float32))
+    add_mouth_gap_shading(head)
+
+    # pivot empty ("head bone") + parenting so the head follows the body
+    piv = bpy.data.objects.new("HEAD_PIVOT", None)
+    bpy.context.scene.collection.objects.link(piv)
+    piv.location = (center[0], center[1], neck_z)
+    piv.empty_display_size = 0.03
+    head.parent = body
+    for n_ in ("_detect_cam",):  # noqa
+        o = bpy.data.objects.get(n_)
+        if o:
+            bpy.data.objects.remove(o)
+
+    # landmark record
+    lm_world = [list(map(float, fr2.o + fr2.to_world_vec(p))) for p in P]
+    json.dump({"mm_per_model_unit": 1.0 / mm, "forward": list(map(float, fr2.w)), "neck_z": float(neck_z),
+               "landmarks_world": lm_world}, open(os.path.join(args.out, f"{args.name}_landmarks.json"), "w"))
+
+    cam = build_render_scene(head, body, fr2, P, args)
+    # frame on the face centre (between eyes and mouth)
+    fr_r = Frame(fr2.o + fr2.to_world_vec(np.array([0, -18 * mm, 0])), fr2.w)
+    place_camera(cam, fr_r, head_h * 1.0, 0)
+    blend = os.path.join(args.out, f"{args.name}_expressions.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True)
+    log("saved", blend)
+
+    if args.no_render:
+        return
+    kbs = head.data.shape_keys.key_blocks
+    shots = []
+    for view, yaw in (("front", 0), ("34", 35)):
+        place_camera(cam, fr_r, head_h, yaw)
+        for k in ["ORIGINAL"] + KEYS:
+            for kb in kbs[1:]:
+                kb.value = 1.0 if kb.name == k else 0.0
+            bpy.context.view_layer.update()
+            p = os.path.join(args.out, "renders", f"{args.name}_{k}_{view}.png")
+            bpy.context.scene.render.filepath = p
+            bpy.ops.render.render(write_still=True)
+            shots.append(p)
+            log("rendered", p)
+    for kb in kbs[1:]:
+        kb.value = 0.0
+    place_camera(cam, fr_r, head_h, 0)
+    bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True)
+    sheet = os.path.join(args.out, f"{args.name}_contact_sheet.png")
+    subprocess.run([args.python, os.path.join(HERE, "contact_sheet.py"), sheet, args.name,
+                    os.path.join(args.out, "renders")] + ["ORIGINAL"] + KEYS, check=True)
+    log("contact sheet", sheet)
+
+
+if __name__ == "__main__":
+    main()
