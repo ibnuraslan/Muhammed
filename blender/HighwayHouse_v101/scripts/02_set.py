@@ -140,7 +140,7 @@ bpy.ops.mesh.primitive_plane_add(size=1, location=(DX, -12.45, 0.015)); pth = bp
 pth.scale = (1.4, 10.4, 1); pth.data.materials.append(pbr('paving', 'paving', 0.6, tint='#E8DCC8', coords='Object')); link(pth, C_EXT)
 # service road outside the ring (S9/S10): straight along X at y=-53
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -53.0, 0.02)); srd = bpy.context.object; srd.name = 'ServiceRoad'
-srd.scale = (220, 7.0, 1); srd.data.materials.append(pbr('asphalt_s', 'asphalt', 0.35, tint='#9AA3AD', coords='Object')); link(srd, C_EXT)
+srd.scale = (220, 7.0, 1); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); srd.data.materials.append(pbr('asphalt_s', 'asphalt', 0.35, tint='#9AA3AD', coords='Object')); link(srd, C_EXT)
 bpy.ops.mesh.primitive_plane_add(size=1, location=(DX, -(RS+0.5+ (53-3.5-RS-0.5)/2), 0.012)); sp_ = bpy.context.object; sp_.name = 'ServicePath'
 sp_.scale = (1.4, 53-3.5-RS-0.5, 1); sp_.data.materials.append(bpy.data.materials['paving']); link(sp_, C_EXT)
 json.dump(dict(DX=DX, TL0=TL0, TL1=TL1, RI=RI, RO=RO, RS=RS, H=H, TR=TR, mid=mid), open(OUT.replace('.blend', '_dims.json'), 'w'))

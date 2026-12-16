@@ -389,7 +389,7 @@ cams['S5'] = camera('CAM_S5', [])
 cams['S6'] = camera('CAM_S6', [(1215, (DX+1.3, -15.75, 1.15), (DX-1.6, -3, 3.4), 24), (1370, (DX+1.2, -15.1, 1.2), (DX-1.6, -3, 3.5), 24)])
 cams['S7'] = camera('CAM_S7', [(1371, (-3.0, -7.9, 2.9), (-5.2, -20, 0.8), 24), (1646, (-3.8, -8.0, 2.85), (-6.2, -20, 0.8), 24)])
 cams['S8'] = camera('CAM_S8', [(1647, (KX-0.72, -2.75, 1.45), (KX-0.6, 1.6, 1.25), 19), (1889, (KX-0.66, -2.45, 1.43), (KX-0.55, 1.6, 1.25), 19)])
-cams['S9'] = camera('CAM_S9', [(1890, (DX+5.5, -58.5, 1.7), (DX-0.5, -46.5, 1.5), 28), (2162, (DX+4.6, -57.2, 1.7), (DX-0.5, -47.5, 1.4), 28)])
+cams['S9'] = camera('CAM_S9', [(1890, (DX+3.4, -55.2, 1.55), (DX-0.4, -47.6, 1.25), 30), (2162, (DX+3.0, -54.6, 1.55), (DX-0.6, -48.6, 1.25), 30)])
 cams['S10'] = camera('CAM_S10', [])
 # S5: track backward in front of Leo inside the pipe, then swing to his side at the mouth for the house reveal
 cs5 = cams['S5']; tg5 = bpy.data.objects['CAM_S5_tgt']
