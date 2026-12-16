@@ -222,9 +222,38 @@ class Actor:
                 kb[n].keyframe_insert("value", frame=f)
 
     def finalize(self):
-        """Bezier keys with auto-clamped handles everywhere (no overshoot)."""
+        """Quaternion continuity (no sign flips), then Bezier keys with auto-clamped handles (no overshoot)."""
+        quat_continuity(self.rig)
         for fc in fcurves(self.rig):
             for kp in fc.keyframe_points:
                 kp.interpolation = "BEZIER"
                 kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
+            fc.update()
+
+
+def quat_continuity(obj):
+    """Make successive quaternion keys lie in the same hemisphere (q and -q are the same rotation)."""
+    groups = {}
+    for fc in fcurves(obj):
+        if fc.data_path.endswith("rotation_quaternion"):
+            groups.setdefault(fc.data_path, {})[fc.array_index] = fc
+    for path, chans in groups.items():
+        if len(chans) != 4:
+            continue
+        frames = sorted({round(kp.co.x, 3) for fc in chans.values() for kp in fc.keyframe_points})
+        def kpmap(fc):
+            return {round(kp.co.x, 3): kp for kp in fc.keyframe_points}
+        maps = [kpmap(chans[i]) for i in range(4)]
+        prev = None
+        for f in frames:
+            if not all(f in m for m in maps):
+                continue
+            q = [maps[i][f].co.y for i in range(4)]
+            if prev is not None and sum(a * b for a, b in zip(q, prev)) < 0:
+                for i in range(4):
+                    kp = maps[i][f]; kp.co.y = -kp.co.y
+                    kp.handle_left.y = -kp.handle_left.y; kp.handle_right.y = -kp.handle_right.y
+                q = [-x for x in q]
+            prev = q
+        for fc in chans.values():
             fc.update()

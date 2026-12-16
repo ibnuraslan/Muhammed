@@ -196,6 +196,32 @@ bpy.ops.object.vertex_group_smooth(group_select_mode="ALL", factor=0.5, repeat=2
 bpy.ops.object.vertex_group_normalize_all(lock_active=False)
 bpy.ops.object.mode_set(mode="OBJECT")
 
+# ---- weight cleanup: a vertex may only follow bones that are near it (kills stretched strands)
+from mathutils.geometry import intersect_point_line
+segs = {}
+for bn in arm.bones:
+    if bn.use_deform:
+        segs[bn.name] = (bn.head_local.copy(), bn.tail_local.copy())
+def segd(p, ab):
+    q, t = intersect_point_line(p, ab[0], ab[1]); t = max(0.0, min(1.0, t))
+    return (p - ab[0].lerp(ab[1], t)).length
+gi = {g.index: g.name for g in body.vertex_groups}
+removed = 0
+for v in body.data.vertices:
+    ds = {gi[g.group]: segd(v.co, segs[gi[g.group]]) for g in v.groups if gi.get(g.group) in segs}
+    if not ds:
+        continue
+    near = min(ds.values())
+    for g in list(v.groups):
+        n = gi.get(g.group)
+        if n in ds and ds[n] > near + 0.06 * H / 1.7:
+            body.vertex_groups[n].remove([v.index]); removed += 1
+print("WEIGHT_CLEANUP removed", removed)
+bpy.context.view_layer.objects.active = body
+bpy.ops.object.mode_set(mode="WEIGHT_PAINT")
+bpy.ops.object.vertex_group_normalize_all(lock_active=False)
+bpy.ops.object.mode_set(mode="OBJECT")
+
 # ---- face shape keys (soft displacements around detected landmarks)
 head = [v for v in vs if v.z > J["Neck"].z + 0.03 * H]
 front = [v for v in head if v.z < J["Head"].z + 0.09 * H]

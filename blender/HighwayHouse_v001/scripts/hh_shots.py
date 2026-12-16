@@ -8,7 +8,8 @@ import hh_vehicles as VH
 import hh_anim as A
 from hh_story import pchip, lin, ease_pts, hold, FEND, place
 
-FLOOR = 0.42; ROOF = 7.71; YARD = 0.02
+FLOOR = 0.42; ROOF = 7.745; YARD = 0.02
+BED_TOP = 0.42 + 0.58      # mattress top (bed frame springs ~0.43 + mattress 0.15)
 DOOR_Y = 1.94; WIN_Y = -1.75
 STEP_X = 3.15
 
@@ -98,8 +99,8 @@ def animate_oldman(OM, pr, P, H):
         S.stand(f, pos, 90, FLOOR, lean=-4, head=(-8, 22 if k % 2 == 0 else -22, 0), arms=False)
     S.stand(468, pos, 90, FLOOR, lean=-3, head=(-6, 0, 0), arms=False)
     S.fold_arms(436, pos, 90, FLOOR)
-    S.hand(446, "Right", pos, 90, (-0.08, -0.40, FLOOR + 1.22), (0, -0.15, 1), (0, -1, 0), pole=(-0.6, 0.3, FLOOR + 1.0))
-    S.hand(460, "Right", pos, 90, (-0.08, -0.47, FLOOR + 1.24), (0, -0.15, 1), (0, -1, 0), pole=(-0.6, 0.3, FLOOR + 1.0))
+    S.hand(446, "Right", pos, 90, (-0.06, -0.42, FLOOR + 1.02), (0, -0.25, 1), (0, -1, 0), pole=(-0.6, 0.3, FLOOR + 0.9))
+    S.hand(460, "Right", pos, 90, (-0.06, -0.50, FLOOR + 1.03), (0, -0.25, 1), (0, -1, 0), pole=(-0.6, 0.3, FLOOR + 0.9))
     S.hand(446, "Left", pos, 90, (0.21, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0), pole=(0.45, 0.5, FLOOR + 1.0))
     a.face(436, frown=0.9, brows_down=1.0, squint=0.4); a.face(470, frown=0.6, brows_down=0.7)
     # turn toward the door, see the envelope at his feet, pick it up
@@ -117,13 +118,13 @@ def animate_oldman(OM, pr, P, H):
     S.hand(518, "Left", (3.05, 1.9), 200, (0.21, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
     a.face(495, frown=0.5, brows_up=0.5); a.face(515, frown=0.7, brows_down=0.6)
     # ---------------- S4 (f522-660): walk in, the table wobbles, fold the envelope, jam it under the short leg
-    path = seg_path([(520, 3.05, 1.9), (540, 2.5, 0.6), (556, 2.2, -0.75)])
+    path = seg_path([(520, 3.05, 1.9), (532, 2.3, 1.75), (545, 2.25, 0.5), (556, 2.0, -0.55)])
     a.walk(path, lambda f: 200 if f < 545 else 190, 520, 556, z_fn=zfloor, arms=False, lean=4)
     for f in range(520, 557, 6):
         S.hand(f, "Right", path(f), 200, (-0.15, -0.3, FLOOR + 1.0), (0.4, -1, 0.1), (0.2, 0, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
         S.hand(f, "Left", path(f), 200, (0.21, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
-    tp = (2.2, -0.75)   # at the table's +X/+Y corner, facing -Y along the table side
-    tyaw = 200
+    tp = (2.0, -0.55)   # at the table's +X/+Y corner, facing it
+    tyaw = yaw_to(tp, (1.55, -1.1))
     # left hand presses the table top -> wobble
     S.stand(562, tp, tyaw, FLOOR, lean=14, head=(20, 0, 0), arms=False)
     S.hand(562, "Left", tp, tyaw, (0.12, -0.42, FLOOR + 0.86), (0.2, -1, -0.15), (0, 0, -1), pole=(0.6, 0.2, FLOOR + 0.9))
@@ -139,7 +140,7 @@ def animate_oldman(OM, pr, P, H):
         S.hand(f, "Left", tp, tyaw, (0.07, -0.33, FLOOR + 1.08), (-0.6, -0.8, 0.2), (-0.4, 0.2, -1), pole=(0.6, 0.2, FLOOR + 0.9))
     # crouch at the short leg (table leg at ~(1.70, -2.22)); he moves to (2.15, -2.45) facing the leg
     cp = (2.18, -2.5); cyaw = yaw_to(cp, (1.70, -2.22))
-    path = seg_path([(604, 2.2, -0.75), (626, cp[0], cp[1])])
+    path = seg_path([(604, 2.0, -0.55), (626, cp[0], cp[1])])
     a.walk(path, lambda f: 190 if f < 618 else cyaw, 604, 626, z_fn=zfloor, arms=False, lean=6)
     for f in range(604, 627, 6):
         S.hand(f, "Right", path(f), 190, (-0.05, -0.33, FLOOR + 1.06), (0.6, -0.8, 0.2), (0.4, 0.2, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
@@ -198,9 +199,9 @@ def animate_oldman(OM, pr, P, H):
     S.stand(1292, rp, ryaw, ROOF, lean=-6, head=(-8, 0, 0), arms=False); S.fists_hips(1292, rp, ryaw, ROOF)
     S.stand(1300, rp, ryaw, ROOF, lean=-8, head=(-12, 0, 0), arms=False); S.fists_hips(1300, rp, ryaw, ROOF)
     # fist pump on "keep" (f1297): right fist up and down twice
-    S.hand(1306, "Right", rp, ryaw, (-0.25, -0.15, ROOF + 1.55), (0, 0, 1), (1, 0, 0), pole=(-0.6, 0.3, ROOF + 1.1))
-    S.hand(1316, "Right", rp, ryaw, (-0.24, -0.12, ROOF + 1.25), (0, 0, 1), (1, 0, 0), pole=(-0.6, 0.3, ROOF + 1.1))
-    S.hand(1326, "Right", rp, ryaw, (-0.25, -0.15, ROOF + 1.55), (0, 0, 1), (1, 0, 0), pole=(-0.6, 0.3, ROOF + 1.1))
+    S.hand(1306, "Right", rp, ryaw, (-0.24, -0.22, ROOF + 1.40), (0.1, -0.2, 1), (1, 0, 0), pole=(-0.55, 0.15, ROOF + 0.95))
+    S.hand(1316, "Right", rp, ryaw, (-0.23, -0.20, ROOF + 1.22), (0.1, -0.2, 1), (1, 0, 0), pole=(-0.55, 0.15, ROOF + 0.95))
+    S.hand(1326, "Right", rp, ryaw, (-0.24, -0.22, ROOF + 1.40), (0.1, -0.2, 1), (1, 0, 0), pole=(-0.55, 0.15, ROOF + 0.95))
     S.hand(1338, "Right", rp, ryaw, (-0.2, -0.02, ROOF + 0.98), (0.3, 0.6, -0.7), (1, 0, 0), pole=(-0.7, 0.25, ROOF + 1.15))
     S.stand(1338, rp, ryaw, ROOF, lean=-8, head=(-6, -15, 0), arms=False)
     S.hand(1338, "Left", rp, ryaw, (0.2, -0.02, ROOF + 0.98), (-0.3, 0.6, -0.7), (-1, 0, 0), pole=(0.7, 0.25, ROOF + 1.15))
@@ -222,7 +223,7 @@ def animate_oldman(OM, pr, P, H):
     a.face(1380, smile=0.3); a.face(1400, frown=0.6, squint=1.0, brows_down=0.7); a.face(1480, frown=0.8, squint=0.9)
     # ---------------- S10 (f1485-1890): seated on stool2 at the window side, eating rice; catch the egg; sigh
     sp2 = (2.12, -1.6); syaw2 = -90   # facing -X (camera side)
-    def sit2(f, lean=10, head=(0, 0, 0), bowl=(0.12, -0.32, FLOOR + 0.88), chop=(-0.1, -0.33, FLOOR + 1.02), catch=None, side=0.0):
+    def sit2(f, lean=10, head=(0, 0, 0), bowl=(0.14, -0.30, FLOOR + 0.86), chop=(-0.1, -0.33, FLOOR + 1.02), catch=None, side=0.0):
         a.key_root(f, sp2, syaw2, lean * 0.3, side, a.hips0.z - (FLOOR + 0.50))
         a.key_spine(f, lean, 0, 0, head)
         for s in ("Left", "Right"):
@@ -237,7 +238,7 @@ def animate_oldman(OM, pr, P, H):
     sit2(1453)
     for f in range(1485, 1650, 20):
         up = ((f - 1485) // 20) % 2
-        sit2(f, lean=12 if up else 8, head=(14 if up else 4, 0, 0), chop=(-0.12, -0.30 + 0.02 * up, FLOOR + 1.0 + 0.1 * up))
+        sit2(f, lean=12 if up else 8, head=(14 if up else 4, 0, 0), chop=(-0.14, -0.30 + 0.02 * up, FLOOR + 0.95 + 0.08 * up))
     sit2(1660, lean=6, head=(-4, -25, 0))                 # headlight in the window: he turns his head
     sit2(1672, lean=4, head=(-6, -35, 0))                 # frozen, chopsticks mid-air
     sit2(1690, lean=4, head=(-2, 10, 0))
@@ -254,13 +255,13 @@ def animate_oldman(OM, pr, P, H):
     bp = (-2.0, 2.5)
     def lie(f, head=(0, 0, 0), side=0.0):
         # lying on his back along the bed (+Y = head end at the wall). Root pitched back 90 deg.
-        a.key_root(f, bp, 180, -88, side, a.hips0.z - (FLOOR + 0.62))
+        a.key_root(f, bp, 0, 86, side, a.hips0.z - (BED_TOP + 0.11))
         a.key_spine(f, -4, 0, 0, head)
         for s in ("Left", "Right"):
             sx = 1 if s == "Left" else -1
-            a.key_foot(s, f, (bp[0] - sx * 0.13, bp[1] - 0.92), 180, z=FLOOR + 0.6 - 0.07, pitch=-75)
-        S.hand(f, "Left", bp, 180, (0.24, 0.55, FLOOR + 0.95), (0.0, 1.0, 0.3), (-1, 0, 0), pole=(0.6, 0.2, FLOOR + 0.6))
-        S.hand(f, "Right", bp, 180, (-0.24, 0.55, FLOOR + 0.95), (0.0, 1.0, 0.3), (1, 0, 0), pole=(-0.6, 0.2, FLOOR + 0.6))
+            a.key_foot(s, f, (bp[0] + sx * 0.12, bp[1] - 0.86), 0, z=BED_TOP - a.ankle[s].z + 0.07, pitch=80)
+        S.hand(f, "Left", bp, 0, (0.10, 0.22, BED_TOP + 0.24), (-1.0, 0.2, 0.0), (0, 0, -1), pole=(0.55, 0.1, BED_TOP + 0.3))
+        S.hand(f, "Right", bp, 0, (-0.10, 0.30, BED_TOP + 0.24), (1.0, 0.2, 0.0), (0, 0, -1), pole=(-0.55, 0.1, BED_TOP + 0.3))
     for f, hd in ((1872, (0, 0, 0)), (1930, (0, 10, 0)), (1970, (0, -10, 0)), (2010, (0, 0, 0)), (2040, (0, 15, 0))):
         lie(f, hd)
     a.face(1890, squint=0.2, frown=0.7, brows_up=0.6); a.face(1990, frown=1.0, brows_up=0.9); a.face(2040, frown=0.8, brows_down=0.5, squint=0.6)
@@ -301,8 +302,9 @@ def animate_oldman(OM, pr, P, H):
     gp = (18.9, -36.0); gyaw = 30   # faces south-east (toward the camera); the house is behind him
     S.stand(2300, gp, gyaw, YARD, lean=10, head=(25, 0, 0), arms=False)
     def env_hands(f, spread, lift=0.0):
-        S.hand(f, "Right", gp, gyaw, (-0.07 - spread, -0.34, YARD + 1.10 + lift), (0.3, -0.6, 0.6), (0.2, 1, 0), pole=(-0.6, 0.1, YARD + 0.95))
-        S.hand(f, "Left", gp, gyaw, (0.07 + spread, -0.34, YARD + 1.10 + lift), (-0.3, -0.6, 0.6), (-0.2, 1, 0), pole=(0.6, 0.1, YARD + 0.95))
+        # reads the card held in his right hand at chest height; left arm relaxed
+        S.hand(f, "Right", gp, gyaw, (-0.13, -0.33, YARD + 1.10 + lift), (1.0, -0.1, 0.05), (0.0, -0.6, 0.8), pole=(-0.6, 0.15, YARD + 0.9))
+        S.hand(f, "Left", gp, gyaw, (0.21, -0.03, YARD + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
     env_hands(2300, 0.0); env_hands(2375, 0.0); env_hands(2392, 0.05); env_hands(2410, 0.06, 0.02)
     S.stand(2410, gp, gyaw, YARD, lean=12, head=(28, 0, 0), arms=False)
     S.stand(2440, gp, gyaw, YARD, lean=10, head=(24, 0, 0), arms=False); env_hands(2440, 0.06, 0.02)
@@ -312,7 +314,8 @@ def animate_oldman(OM, pr, P, H):
     S.stand(2515, gp, gyaw, YARD, lean=6, head=(4, 20, 0), twist=10, arms=False); env_hands(2515, 0.04, -0.05)
     S.stand(2543, gp, gyaw, YARD, lean=8, head=(8, -5, 0), arms=False); env_hands(2543, 0.03, -0.1)
     hold(pr["folded2"], a, "mixamorig:RightHand", 2300, 2380, offset="copy:EnvelopeFolded")
-    hold(pr["card"], a, "mixamorig:RightHand", 2381, 2543, offset="copy:OfferCardObj")
+    hold(pr["card"], a, "mixamorig:RightHand", 2381, 2543,
+         offset=Matrix.Translation((0.05, 0.06, -0.045)) @ Matrix.Rotation(math.radians(90), 4, "X") @ Matrix.Rotation(math.radians(90), 4, "Y"))
     a.face(2300, frown=0.4); a.face(2400, brows_up=0.8, frown=0.3); a.face(2455, smile=0.35, frown=0.4, brows_up=0.7)
     a.face(2500, smile=0.45, brows_up=0.5, squint=0.3); a.face(2543, smile=0.3, frown=0.3)
     vis(a.body, 1, True)
@@ -430,12 +433,14 @@ def camera_route():
         (50, (10.0, -13.0, 46.0), (1.5, -1.8, 0.0), 24),
         (100, (14.0, -11.0, 22.0), (2.6, -2.0, 1.5), 24),
         (140, (9.5, -4.0, 6.5), (2.8, -1.9, 2.0), 26),
-        (163, (4.6, WIN_Y, 2.45), (1.0, WIN_Y, 1.9), 24),
-        (176, (2.15, WIN_Y, 2.25), (0.0, -1.5, 1.6), 22),
+        (163, (4.6, WIN_Y, 2.15), (1.0, WIN_Y, 1.7), 24),
+        (176, (2.15, WIN_Y, 2.0), (0.0, -1.5, 1.5), 22),
         # S2: whip to the window, watch the rewind; glide out of the door; two-shot
         (196, (1.75, -1.95, 1.85), (12.0, -2.2, 2.5), 22),
         (238, (1.45, -1.9, 1.8), (12.0, -2.0, 2.3), 24),
-        (258, (2.0, 0.9, 1.6), (3.5, 1.94, 1.5), 22),
+        (248, (1.4, 0.55, 1.65), (4.0, 1.94, 1.5), 22),
+        (258, (1.75, 1.55, 1.6), (3.5, 1.94, 1.5), 22),
+        (267, (2.35, DOOR_Y, 1.57), (5.0, 1.94, 1.5), 22),
         (276, (3.2, DOOR_Y, 1.55), (6.0, 1.7, 1.4), 22),
         (300, (5.0, 3.9, 1.55), (4.2, 1.6, 1.35), 24),
         (345, (4.35, 5.0, 1.45), (3.9, 1.85, 1.45), 32),
@@ -443,35 +448,38 @@ def camera_route():
         (430, (4.05, 3.9, 1.5), (3.4, 1.94, 1.75), 40),
         # S3 refusal: low MCU, follow him as he picks up the envelope and goes in
         (448, (4.25, 2.95, 1.35), (3.2, 1.94, 1.95), 32),
-        (480, (4.4, 2.7, 1.3), (3.4, 1.8, 1.3), 30),
-        (505, (4.2, 2.6, 1.0), (3.3, 1.75, 0.7), 28),
-        (522, (3.75, DOOR_Y, 1.55), (2.4, 1.2, 1.3), 24),
-        # S4 interior: follow to the table; low at the leg; rise; exit through the window
-        (536, (2.45, DOOR_Y, 1.5), (2.1, -0.6, 1.25), 22),
-        (552, (1.75, 0.9, 1.5), (2.1, -0.9, 1.25), 22),
-        (585, (1.05, 0.15, 1.45), (2.1, -0.85, 1.5), 26),
-        (604, (0.35, -0.55, 1.4), (2.2, -1.9, 1.2), 26),
-        (624, (-0.15, -2.1, 1.05), (2.1, -2.4, 0.8), 24),
+        (480, (4.9, 3.2, 1.35), (3.4, 1.8, 1.2), 30),
+        (505, (4.75, 3.0, 1.1), (3.3, 1.75, 0.75), 28),
+        (524, (4.7, 2.5, 1.5), (2.6, 1.3, 1.3), 26),
+        # S4 interior: follow to the table (through the door once he is well inside); low at the leg; rise; window
+        (544, (3.35, DOOR_Y, 1.55), (2.0, -0.4, 1.3), 24),
+        (560, (2.45, 1.75, 1.55), (1.8, -0.8, 1.25), 22),
+        (585, (1.05, 0.5, 1.5), (2.0, -0.7, 1.4), 26),
+        (604, (-0.8, -0.5, 1.7), (2.1, -1.6, 1.2), 26),
+        (624, (-0.8, -2.45, 1.2), (2.1, -2.4, 0.8), 24),
         (642, (0.5, -3.0, 0.62), (1.75, -2.25, 0.5), 24),
         (660, (0.75, -2.9, 1.15), (2.1, -2.45, 1.5), 24),
         (676, (1.75, WIN_Y, 2.25), (6.0, WIN_Y, 2.0), 22),
         # S5 through the window into the yard (excavator vs hen), then rise and orbit the build
-        (688, (3.7, WIN_Y, 2.4), (8.0, -1.8, 1.0), 22),
-        (705, (6.0, -0.6, 3.6), (8.5, -2.2, 0.8), 24),
-        (735, (13.0, -16.0, 20.0), (2.0, 0.0, 2.0), 24),
+        (688, (3.7, WIN_Y, 2.3), (8.0, -1.2, 0.9), 22),
+        (700, (5.2, 1.2, 2.0), (6.4, -1.1, 0.9), 26),
+        (712, (5.6, 1.5, 3.2), (7.5, -1.5, 1.2), 24),
+        (735, (9.0, -4.0, 19.0), (2.0, 0.0, 2.0), 24),
         (765, (-6.0, -32.0, 34.0), (0.0, 0.0, 2.0), 24),
         (789, (-21.0, -16.5, 10.0), (0.0, -2.0, 6.5), 24),
         # S6 along the south carriageway, curving round the house; over the island rail, down to the tunnel
         (830, (-7.0, -E.hw(-7.0) - 6.5, 9.0), (0.0, 0.0, 6.5), 24),
         (862, (5.0, -E.hw(5.0) - 6.5, 9.1), (1.5, -2.0, 6.0), 24),
-        (880, (11.0, -E.hw(11.0) - 3.0, 9.0), (14.0, -E.hw(14.0), 2.5), 24),
-        (890, (12.8, -E.hw(12.8) + 2.0, 7.0), (14.0, -E.hw(14.0) - 2.0, 1.4), 24),
-        (903, (14.0, -E.hw(14.0) + 2.6, 1.45), (14.0, -14.0, 1.2), 24),
-        # S7 lead him out of the tunnel (camera backs off ahead of him), wall towering, then crane up
-        (1000, (14.0, -E.hw(14.0) + 1.4, 1.4), (14.0, -12.0, 1.3), 26),
+        (878, (11.0, -E.hw(11.0) - 3.0, 9.0), (14.0, -E.hw(14.0), 2.5), 24),
+        (889, (13.6, -4.2, 6.0), (14.0, -E.hw(14.0) - 3.0, 1.0), 24),
+        (903, (14.0, -5.9, 1.45), (14.0, -14.0, 1.25), 24),
+        # S7 push into the tunnel toward him, then back off ahead of him; wall towering; crane up
+        (960, (14.0, -10.0, 1.35), (14.0, -14.0, 1.3), 28),
+        (1012, (14.0, -9.5, 1.38), (14.0, -12.0, 1.4), 32),
         (1100, (13.4, -4.3, 1.3), (14.0, -8.5, 1.4), 26),
-        (1150, (10.0, -2.8, 0.8), (12.6, -6.0, 3.8), 22),
-        (1190, (7.5, -6.5, 3.5), (3.0, -4.2, 6.5), 22),
+        (1140, (10.5, -2.8, 0.9), (12.8, -6.0, 3.2), 22),
+        (1170, (8.5, -6.0, 2.6), (2.5, -3.5, 5.5), 22),
+        (1192, (7.0, -6.6, 3.8), (2.8, -4.2, 6.6), 22),
         # S8 roof: behind him as he steps up, rising 3/4 side so road and roof read as one level
         (1218, (4.2, -6.4, 8.9), (2.3, -3.6, 8.6), 24),
         (1260, (3.4, -5.0, 9.3), (1.0, -1.0, 8.6), 24),
@@ -480,33 +488,39 @@ def camera_route():
         (1371, (-2.2, -3.0, 10.0), (0.9, 0.9, 8.7), 26),
         # S9 descend the facade to the kitchen window, push in
         (1420, (4.5, -4.6, 9.0), (1.0, -1.2, 8.6), 24),
-        (1455, (6.0, WIN_Y, 4.2), (2.84, WIN_Y, 2.4), 24),
-        (1478, (3.6, WIN_Y, 2.45), (1.0, WIN_Y, 1.9), 24),
-        (1490, (2.2, WIN_Y, 2.2), (0.0, -1.7, 1.6), 22),
+        (1455, (6.0, DOOR_Y, 3.4), (2.84, DOOR_Y, 1.6), 24),
+        (1478, (3.7, DOOR_Y, 1.65), (1.0, 1.0, 1.4), 24),
+        (1494, (2.3, DOOR_Y, 1.6), (0.5, -0.6, 1.4), 22),
         # S10 kitchen: arc round the table to face the window (he sits with the window behind him)
         (1530, (-0.35, -2.35, 1.7), (1.9, -1.6, 1.45), 28),
         (1640, (0.0, -2.25, 1.68), (1.9, -1.55, 1.45), 30),
         (1700, (0.15, -2.1, 1.65), (1.9, -1.4, 1.4), 30),
-        (1745, (0.3, -2.75, 0.8), (1.72, -2.2, 0.5), 28),
-        (1790, (0.2, -2.4, 1.6), (1.9, -1.6, 1.4), 30),
+        (1745, (0.35, -2.0, 1.75), (1.9, -1.4, 1.35), 32),
+        (1790, (0.3, -2.3, 1.7), (1.8, -1.5, 1.35), 32),
+        (1822, (-0.3, -0.9, 2.1), (-2.0, 2.3, 1.0), 24),
         (1855, (-1.2, 0.6, 2.4), (-2.0, 2.4, 1.0), 24),
         # S11 bed top-down rotation, floor dip for the envelope, then the packing on the table
         (1900, (-1.85, 1.9, 2.75), (-2.0, 2.55, 0.9), 24),
         (1990, (-2.45, 2.2, 2.7), (-2.0, 2.6, 0.9), 24),
-        (2005, (-0.6, -2.5, 1.6), (1.75, -2.2, 0.45), 24),
-        (2022, (0.55, -3.3, 0.9), (1.75, -2.2, 0.45), 24),
-        (2055, (0.9, -3.25, 0.6), (1.75, -2.2, 0.45), 26),
-        (2085, (0.15, -0.6, 1.55), (1.6, -1.25, 1.3), 26),
-        (2140, (0.25, -0.9, 1.6), (1.7, -1.3, 1.35), 30),
+        (2005, (-0.6, -2.6, 1.5), (1.75, -2.2, 0.45), 24),
+        (2020, (1.15, -2.95, 0.6), (1.85, -2.3, 0.43), 26),
+        (2052, (1.3, -2.9, 0.56), (1.9, -2.32, 0.43), 28),
+        (2068, (-0.2, -2.7, 1.2), (1.6, -1.3, 1.2), 26),
+        (2085, (0.6, 0.35, 1.65), (1.6, -1.25, 1.35), 26),
+        (2140, (0.7, 0.25, 1.65), (1.75, -1.3, 1.4), 30),
         # S12 the envelope pick at the leg; out of the window, crane over the road to the car; MCU; crane up
         (2175, (0.2, -2.5, 1.5), (2.0, -1.8, 1.0), 26),
-        (2205, (0.75, -2.55, 0.9), (2.0, -2.1, 0.75), 28),
-        (2232, (1.35, -2.2, 1.55), (2.6, -1.9, 1.6), 26),
-        (2250, (2.25, WIN_Y, 2.3), (6.0, WIN_Y, 2.6), 22),
-        (2268, (4.4, WIN_Y, 3.2), (9.0, -6.0, 4.0), 22),
+        (2205, (0.55, -2.7, 0.95), (2.0, -2.1, 0.75), 28),
+        (2230, (0.6, -2.6, 1.6), (2.2, -1.95, 1.5), 28),
+        (2244, (1.4, WIN_Y, 2.6), (6.0, WIN_Y, 2.7), 22),
+        (2252, (2.35, WIN_Y, 2.55), (6.0, WIN_Y, 2.8), 22),
+        (2268, (4.4, WIN_Y, 3.4), (9.0, -6.0, 4.0), 22),
         (2295, (11.0, -16.0, 13.0), (18.0, -34.0, 2.0), 24),
+        (2312, (19.5, -30.5, 7.0), (18.9, -36.0, 1.5), 24),
         (2325, (21.6, -39.6, 2.2), (18.9, -36.0, 1.4), 26),
         (2380, (20.8, -38.8, 1.7), (18.9, -36.0, 1.5), 34),
+        (2412, (19.85, -37.3, 1.68), (18.95, -36.2, 1.4), 40),
+        (2452, (19.75, -37.15, 1.66), (18.95, -36.2, 1.4), 44),
         (2440, (20.5, -38.5, 1.65), (18.9, -36.0, 1.5), 40),
         (2470, (21.5, -39.5, 3.0), (17.5, -34.5, 2.0), 30),
         (2505, (16.0, -26.0, 24.0), (5.0, -7.0, 0.0), 24),
@@ -515,6 +529,7 @@ def camera_route():
     return K
 
 def bake_camera(cam, K):
+    K = sorted(K, key=lambda k: k[0])
     fs = [k[0] for k in K]
     locs = [Vector(k[1]) for k in K]
     yaws, pits = [], []

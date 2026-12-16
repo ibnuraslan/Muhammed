@@ -23,9 +23,13 @@ def props_timeline(pr, OM, OF, P, H):
     # envelope: official (left hand) -> step -> OM right hand -> folded -> under the table leg
     hold(env, OF.a, "mixamorig:LeftHand", 228, 478, offset=hand_off((0.09, 0.08, -0.03), rx=90))
     hold(card, OF.a, "mixamorig:RightHand", 228, 462, offset=hand_off((-0.07, 0.07, -0.025), rx=90))
-    key_static(env, 479, (3.42, 1.72, FLOOR + 0.004), (0, 0, R_(20)))
-    key_static(env, 506, (3.42, 1.72, FLOOR + 0.004), (0, 0, R_(20)))
-    hold(env, OM.a, "mixamorig:RightHand", 507, 596)
+    sc0 = bpy.context.scene; sc0.frame_set(507)
+    pbr = OM.a.rig.pose.bones["mixamorig:RightHand"]
+    Mh = OM.a.rig.matrix_world @ pbr.matrix @ hand_off((0.0, 0.08, -0.03), rx=90)
+    ex, ey = Mh.translation.x, Mh.translation.y
+    key_static(env, 479, (ex, ey, FLOOR + 0.004), (0, 0, R_(20)))
+    key_static(env, 506, (ex, ey, FLOOR + 0.004), (0, 0, R_(20)))
+    hold(env, OM.a, "mixamorig:RightHand", 507, 596, offset=hand_off((0.0, 0.08, -0.03), rx=90))
     hold(folded, OM.a, "mixamorig:RightHand", 597, 648, offset="copy:Envelope")
     vis_ranges(env, [(228, 596)])
     vis_ranges(card, [(228, 470), (2381, FEND)])
@@ -41,7 +45,7 @@ def props_timeline(pr, OM, OF, P, H):
     vis_ranges(folded2, [(2300, 2380)])
     # glow on the money / vibration beats (card emission)
     cm = bpy.data.materials["OfferCard"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-    for f, v in ((1, 0), (262, 0), (275, 1.2), (340, 1.2), (360, 0.3), (2380, 0.3), (2440, 1.6), (2470, 1.6), (2500, 0.6)):
+    for f, v in ((1, 0), (262, 0), (275, 0.35), (340, 0.35), (360, 0.1), (2380, 0.05), (2440, 0.3), (2470, 0.3), (2500, 0.1)):
         cm.default_value = v; cm.keyframe_insert("default_value", frame=f)
     em = bpy.data.materials["EnvelopeRed"].node_tree.nodes["Principled BSDF"]
     em.inputs["Emission Color"].default_value = (1.0, 0.55, 0.1, 1)
@@ -145,8 +149,8 @@ def truck_passes(truck):
 
 def excavator_anim(ex_root, slew):
     ex_root.rotation_mode = "XYZ"; slew.rotation_mode = "XYZ"
-    key_static(ex_root, 600, (9.8, -1.6, YARD), (0, 0, math.pi))
-    key_static(ex_root, 760, (9.8, -1.6, YARD), (0, 0, math.pi))
+    key_static(ex_root, 600, (12.3, -1.6, YARD), (0, 0, math.pi))
+    key_static(ex_root, 760, (12.3, -1.6, YARD), (0, 0, math.pi))
     key_static(ex_root, 788, (16.0, -2.8, YARD), (0, 0, math.pi + 0.4))
     for f, a in ((600, 70), (648, 60), (662, -8), (664, -5), (690, -5), (704, 40), (718, 15), (732, 45), (746, 10), (760, 40)):
         slew.rotation_euler = (0, 0, R_(a)); slew.keyframe_insert("rotation_euler", frame=f)
@@ -157,8 +161,6 @@ def hero_car(car_root, car_boxes, CAR):
     car_root.rotation_mode = "XYZ"
     key_static(car_root, 1, (CAR[0], CAR[1], YARD + 0.01), (0, 0, 0))
     key_static(car_root, 2505, (CAR[0], CAR[1], YARD + 0.01), (0, 0, 0))
-    # pulls away along the service lane at the very end
-    key_static(car_root, FEND, (CAR[0] + 6.0, CAR[1], YARD + 0.01), (0, 0, 0))
     for b, dx, dy, dz in car_boxes:
         b.parent = car_root; b.location = (dx, dy, 1.55 + dz)
     for o in [car_root] + list(car_root.children_recursive):

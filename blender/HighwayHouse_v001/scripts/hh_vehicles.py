@@ -76,8 +76,6 @@ def build_truck(c, L):
     for sy in (-1, 1):
         v = [(-lw / 2, 0, -lh / 2), (lw / 2, 0, -lh / 2), (lw / 2, 0, lh / 2), (-lw / 2, 0, lh / 2)]
         uvs = [(0, 0), (1, 0), (1, 1), (0, 1)]
-        if sy > 0:   # far side: mirror so it reads correctly
-            uvs = [(1, 0), (0, 0), (0, 1), (1, 1)]
         d = mesh_obj(f"TrailerLogo_{sy}", v, [(0, 1, 2, 3)], c, lm, uvs)
         d.parent = root; d.location = (-2.6, sy * 1.285, 2.75)
         if sy > 0:

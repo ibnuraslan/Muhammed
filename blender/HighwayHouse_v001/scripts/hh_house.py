@@ -124,7 +124,7 @@ def build_house(c, ci):
     lw = (dyb - dya) / 2 - 0.02
     for side, yh in ((-1, dya + 0.02), (1, dyb - 0.02)):
         h = bpy.data.objects.new(f"DoorHinge_{side}", None); ci.objects.link(h)
-        h.location = (wall_x - 0.12, yh, dza)
+        h.location = (wall_x + 0.035, yh, dza)    # hinge on the outer face: opens flat against the facade
         lf = box(f"DoorLeaf_{side}", (0.05, lw, dzb - dza - 0.02), (0, -side * lw / 2, (dzb - dza) / 2), ci, red, bevel=0.005)
         lf.parent = h
         for k, zz in enumerate((0.55, 1.45)):
@@ -176,6 +176,25 @@ def build_outside_stair(c, H):
         o.rotation_euler = (0, -math.atan2(zb - za, xb2 - xa), 0)
     return dict(roof_z=roof_z, x0=x0, xl=xl, y_w=y_w, run=run, rise=rise, n1=n1)
 
+def build_roof(c):
+    """Textured roof slab inside the parapet + simple rooftop dressing (washing line, pots, bucket)."""
+    m = ph_material("concrete_floor_worn_001", 0.6, "RoofSlab")
+    ph_tint(m, (0.75, 0.73, 0.7))
+    x0, x1, y0, y1, z = -3.25, 2.55, -3.68, 3.45, 7.745
+    mesh_obj("RoofSlab", [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], [(0, 1, 2, 3)], c, m,
+             uvs=[(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+    pole_m = simple_mat("LinePole", (0.2, 0.2, 0.22), 0.5, 0.7)
+    for x in (-2.8, 1.9):
+        box("LinePole", (0.04, 0.04, 1.7), (x, 2.9, z + 0.85), c, pole_m)
+    box("Washline", (4.7, 0.006, 0.006), (-0.45, 2.9, z + 1.62), c, pole_m)
+    cols = [(0.6, 0.1, 0.1), (0.15, 0.3, 0.55), (0.85, 0.82, 0.7), (0.3, 0.45, 0.25)]
+    for k, x in enumerate((-2.2, -1.3, -0.4, 0.6)):
+        box(f"Laundry{k}", (0.5, 0.01, 0.6), (x, 2.9, z + 1.3), c, simple_mat(f"Cloth{k}", cols[k], 0.8))
+    append_ph_model("planter_pot_clay", c, "RoofPot1", loc=(-2.8, -3.2, z))
+    append_ph_model("planter_pot_clay", c, "RoofPot2", loc=(-2.3, -3.25, z))
+    append_ph_model("wooden_bucket_01", c, "RoofBucket", loc=(-2.9, -0.5, z))
+    append_ph_model("plastic_monobloc_chair_01", c, "RoofChair", loc=(-2.3, 1.2, z), rot=(0, 0, 0.8))
+
 def build_interior_props(ci, H):
     """Kitchen/living/bed room dressing. Returns dict of key props."""
     P = {}
@@ -191,7 +210,12 @@ def build_interior_props(ci, H):
     P["shelf"] = append_ph_model("painted_wooden_shelves", ci, "Shelf", loc=(xf - 2.6, yl + 0.22, fz), rot=(0, 0, 0))
     P["cabinet"] = append_ph_model("painted_wooden_cabinet", ci, "Cabinet", loc=(xb + 0.3, -1.2, fz), rot=(0, 0, -math.pi / 2))
     P["bed"] = append_ph_model("old_bed_frame", ci, "Bed", loc=(xb + 1.3, yr - 1.0, fz), rot=(0, 0, 0))
-    P["pillows"] = append_ph_model("throw_pillows_01", ci, "Pillows", loc=(xb + 0.5, yr - 1.0, fz + 0.55), rot=(0, 0, math.pi / 2), scale=0.8)
+    P["pillows"] = append_ph_model("throw_pillows_01", ci, "Pillows", loc=(xb + 0.45, yr - 1.3, fz), rot=(0, 0, math.pi / 2), scale=0.7)
+    # mattress, pillow and quilt on the bed frame (bed centre (-2.0, 2.52), springs ~0.43 m)
+    mat_m = simple_mat("Mattress", (0.78, 0.74, 0.66), 0.85)
+    box("Mattress", (0.86, 1.92, 0.15), (xb + 1.3, yr - 1.0, fz + 0.505), ci, mat_m, bevel=0.04)
+    box("BedPillow", (0.55, 0.32, 0.11), (xb + 1.3, yr - 0.22, fz + 0.635), ci, simple_mat("PillowCloth", (0.9, 0.88, 0.82), 0.8), bevel=0.04)
+
     P["kettle"] = append_ph_model("vintage_electric_kettle", ci, "Kettle", loc=(xb + 0.35, -0.6, fz + 0.9))
     P["pot"] = append_ph_model("pot_enamel_01", ci, "EnamelPot", loc=(xb + 0.35, -1.6, fz + 0.9))
     P["thermos"] = append_ph_model("plastic_thermos", ci, "Thermos", loc=(xf - 0.4, yl + 0.3, fz))

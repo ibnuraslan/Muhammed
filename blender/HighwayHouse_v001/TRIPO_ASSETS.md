@@ -17,3 +17,10 @@ Style: photorealistic, AAA game-cinematic (client-approved Dec 16 2026, after re
 |---|---|---|
 | Old man | 01a27e77-647e-7b3f-a29a-63a38ae9faf4 | (pending) |
 | Official | 01a27e77-6714-75f9-977d-6c9d84f995cd | (pending) |
+
+## Build-session notes (Dec 16 2026)
+- Both Tripo rig tasks ended with status "fail" (~11:05 UTC). Nothing was resubmitted.
+- The models were exported as GLB (2048 textures) and rigged in Blender instead:
+  - `scripts/rig_char.py`: decimates the mesh (old man to 150k faces, official to 110k), builds a mixamo-named armature from mesh slices, weights it through a voxel proxy and adds face shape keys.
+  - `scripts/rig_hen.py`: builds a 12-bone hen rig.
+- Export ids used: house 01a27e7d-6c15…, hen 01a27e7d-2e4e…, truck 01a27e7d-7b30…, excavator 01a27e7d-6f67…, hatchback 01a27e7d-8544…, old man 01a27e8b-d6ca…, official 01a27e8b-187c….

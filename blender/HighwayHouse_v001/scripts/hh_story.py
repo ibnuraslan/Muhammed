@@ -202,8 +202,9 @@ def build_construction(HWY, TUN, lamps):
         rv.default_value = smooth01((p - 0.72) / 0.18); rv.keyframe_insert("default_value", frame=f)
     set_interp(bpy.data.materials["DeckAsphalt"].node_tree, "LINEAR")
     # furniture (barriers, rails, lamps) only when the road is finished
-    for o in furn:
-        vis(o, 1, True); vis(o, 200, False); vis(o, 722, True)
+    for r in furn:
+        for o in [r] + list(r.children_recursive):
+            vis(o, 1, True); vis(o, 200, False); vis(o, 722, True)
     return grow, wallg
 
 # ------------------------------------------------------------------ props
@@ -218,10 +219,12 @@ def make_props(C, H, P):
     def card(name, w, h, mat, th=0.002):
         o = box(name, (w, th, h), (0, 0, 0), C, mat)
         me = o.data
-        for p in me.polygons:      # map the whole image onto the big faces
+        for p in me.polygons:      # map the whole image onto both big faces, readable from either side
+            back = p.normal.y > 0.5
             for li, vi in zip(p.loop_indices, p.vertices):
                 co = me.vertices[vi].co
-                me.uv_layers[0].data[li].uv = (co.x / w + 0.5, co.z / h + 0.5)
+                u = co.x / w + 0.5
+                me.uv_layers[0].data[li].uv = ((1.0 - u) if back else u, co.z / h + 0.5)
         return o
     pr["envelope"] = card("Envelope", 0.22, 0.12, env_m, 0.004)
     pr["card"] = card("OfferCardObj", 0.18, 0.105, card_m, 0.002)
@@ -245,7 +248,7 @@ def make_props(C, H, P):
     pr["eggshelf"] = box("EggShelf", (0.22, 0.5, 0.025), (H["xf"] - 0.11, -0.75, 1.62), C, sh_m)
     box("EggShelfBracket", (0.02, 0.02, 0.12), (H["xf"] - 0.03, -0.75, 1.55), C, sh_m)
     # bowl + chopsticks
-    pr["bowl"] = append_ph_model("wooden_bowl_01", C, "RiceBowl", scale=0.55)
+    pr["bowl"] = append_ph_model("wooden_bowl_01", C, "RiceBowl", scale=0.38)
     rice = box("Rice", (0.08, 0.08, 0.02), (0, 0, 0.035), C, simple_mat("Rice", (0.92, 0.9, 0.85), 0.7), bevel=0.01)
     rice.parent = pr["bowl"]
     chop_m = simple_mat("Chopstick", (0.55, 0.35, 0.18), 0.5)

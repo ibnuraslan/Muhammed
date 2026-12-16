@@ -32,6 +32,7 @@ for o in [lamp_src] + list(lamp_src.children_recursive):
     bpy.data.objects.remove(o)
 H = HH.build_house(C_HOUSE, C_INT)
 STR = HH.build_outside_stair(C_HOUSE, H)
+HH.build_roof(C_HOUSE)
 P = HH.build_interior_props(C_INT, H)
 lap("env+house")
 sun = bpy.data.lights.new("Sun", "SUN"); sun.energy = 3.0; sun.angle = math.radians(1.5)
@@ -57,10 +58,10 @@ def tau(f):
 def density(f):
     if f < 200:
         return 1.0
-    if f < 790:
+    if f < 640:
         return 0.0
     if f < 901:
-        return 0.04
+        return 0.3
     if f < 1371:
         return 0.18
     if f < 1485:
@@ -75,7 +76,7 @@ pr = ST.make_props(C_PROPS, H, P)
 EV.neighbours(C_ENV, H["house"])
 EV.interior_shake(P, pr)
 EV.headlight_sweeps(C_FX)
-for f, d in ((1, 0), (199, 0), (212, 100)):
+for f, d in ((1, 0), (199, 0), (212, 172)):
     HH.door_state(H, f, d)
 phone = box("Phone", (0.075, 0.008, 0.15), (0, 0, -30), C_PROPS, simple_mat("PhoneBlack", (0.02, 0.02, 0.025), 0.2), bevel=0.006)
 lap("props")
@@ -96,13 +97,15 @@ for ac in (OM, OF, LS):
     ac.a.finalize()
 box_top, car_boxes = EV.props_timeline(pr, OM, OF, P, H)
 SH.animate_hen(HEN, pr, box_top)
+A.quat_continuity(hen_rig)
 EV.hero_car(car_root, car_boxes, info["car"])
 lap("animation")
 ST.bake_holds(sc)
 lap("holds")
 cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera")); C_ENV.objects.link(cam); sc.camera = cam
 cam.data.clip_start = 0.03; cam.data.clip_end = 2000; cam.data.sensor_fit = "AUTO"
-SH.bake_camera(cam, SH.camera_route())
+K = SH.camera_route()
+SH.bake_camera(cam, K)
 lap("camera")
 
 # render settings (fast + clean)

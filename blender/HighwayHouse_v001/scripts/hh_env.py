@@ -55,7 +55,14 @@ def deck_material():
     m = ph_material("asphalt_02", 1.0, "DeckAsphalt")
     nt = m.node_tree; N = nt.nodes; L = nt.links
     bsdf = [n for n in N if n.type == "BSDF_PRINCIPLED"][0]
-    col_src = bsdf.inputs["Base Color"].links[0].from_socket
+    col_src0 = bsdf.inputs["Base Color"].links[0].from_socket
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 10
+    nz2 = N.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 0.05
+    cr = N.new("ShaderNodeValToRGB"); L.new(nz.outputs["Fac"], cr.inputs[0])
+    cr.color_ramp.elements[0].color = (0.05, 0.05, 0.055, 1); cr.color_ramp.elements[1].color = (0.13, 0.13, 0.135, 1)
+    soft = N.new("ShaderNodeMix"); soft.data_type = "RGBA"; soft.inputs["Factor"].default_value = 0.65
+    L.new(col_src0, soft.inputs["A"]); L.new(cr.outputs[0], soft.inputs["B"])
+    col_src = soft.outputs["Result"]
     mapping = [n for n in N if n.type == "MAPPING"][0]
     mapping.inputs["Scale"].default_value = (0.6, 0.6, 0.6)
     uv = N.new("ShaderNodeUVMap"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(uv.outputs[0], sep.inputs[0])
@@ -280,7 +287,7 @@ def build_tunnel(c):
     # island-side portal frame (a thicker lintel band on the retaining wall)
     parts.append(box("Portal_InLintel", (TW + 0.8, 0.25, 0.35), (TX, y_in + 0.12, TH + 0.17), c, conc))
     # strip light inside
-    lamp_m = emit_mat("TunnelLampEmit", (1.0, 0.92, 0.8), 30.0)
+    lamp_m = emit_mat("TunnelLampEmit", (1.0, 0.92, 0.8), 6.0)
     for k in range(3):
         yy = y_in - 2.5 - k * (L_ - 5) / 2
         box(f"Tunnel_Lamp{k}", (0.12, 1.2, 0.05), (TX, yy, TH - 0.03), c, lamp_m)
