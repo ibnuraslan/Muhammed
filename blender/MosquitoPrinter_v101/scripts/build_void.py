@@ -227,7 +227,7 @@ def animate_tube_island():
     nd = PROPS["void_needle"]
     for o in [nd] + list(nd.children):
         key_vis(o, [(1150, 1335)])
-    for f, x in ((1150, 3.4), (1170, 3.2), (1270, 1.92 + 0.08), (1290, 1.88)):
+    for f, x in ((1150, 2.75), (1170, 2.7), (1270, 1.92 + 0.08), (1290, 1.88)):
         nd.location = V2 + Vector((x, 0, 0)); nd.keyframe_insert("location", frame=f)
     jb = PROPS["void_bead"]; jb.location = V2 + Vector((1.86, 0, 0))
     for f, s in ((1290, 0.01), (1305, 1.0)):

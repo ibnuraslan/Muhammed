@@ -50,7 +50,8 @@ def axis_pts(rig, bone, n=5):
 PROPS = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and o.parent and o.parent.name in ("Bench", "Microscope", "Printer")]
 res = {"frames": {}, "summary": {}}
 tot = {}
-for f in range(sc.frame_start, sc.frame_end + 1, step):
+F0 = int(a[2]) if len(a) > 2 else sc.frame_start; F1 = int(a[3]) if len(a) > 3 else sc.frame_end
+for f in range(F0, F1 + 1, step):
     sc.frame_set(f)
     fl = []
     torso_t = {}; arm_t = {}; full_t = {}

@@ -228,9 +228,10 @@ def camera():
          (126, V1 + Vector((0.55, -0.62, 0.72)), V1 + Vector((0.17, -0.10, 0.66)), 35, 0.005),
          (134, V1 + Vector((0.62, -0.70, 0.84)), V1 + Vector((0.44, -0.42, 0.79)), 35, 0.005)],
         # SH1 lab: mid-whip arrival, Mia at the microscope, glide to the stage, extraction macro
-        [(135, Vector((0.30, 1.00, 1.70)), Vector((1.0, 1.9, 1.75)), 35, 0.01),
+        [(135, Vector((0.12, 0.88, 1.76)), Vector((-0.45, 1.95, 1.75)), 35, 0.01),
          (166, Vector((0.32, 0.95, 1.72)), Vector((-0.28, 1.68, 1.40)), 35, 0.01),
-         (200, Vector((0.05, 1.45, 1.45)), Vector((-0.30, 1.78, 1.25)), 40, 0.005),
+         (200, Vector((0.16, 1.42, 1.55)), Vector((-0.30, 1.80, 1.25)), 40, 0.005),
+         (214, Vector((-0.14, 1.60, 1.31)), Vector((-0.30, 1.79, 1.24)), 45, 0.003),
          (227, S + Vector((0.0, -0.085, 0.055)), S, 45, 0.002)],
         # SH1/SH2 microscope field V3: tweezers draw the tube out, lift it, camera pushes into the cut end
         [(229, V3 + Vector((0.75, -0.95, 0.55)), PROPS["field_pinch0"], 35, 0.003),
@@ -250,7 +251,7 @@ def camera():
          (980, V2 + Vector((-0.25, -0.60, 0.20)), V2 + Vector((0.05, 0, 0)), 35, 0.003),
          (1060, V2 + Vector((0.80, -0.60, 0.16)), V2 + Vector((1.05, 0, 0)), 35, 0.003),
          (1140, V2 + Vector((1.75, -0.60, 0.20)), V2 + Vector((2.0, 0, 0)), 35, 0.003),
-         (1180, V2 + Vector((2.55, -1.10, 0.40)), V2 + Vector((2.3, 0, 0)), 35, 0.003),
+         (1180, V2 + Vector((2.30, -0.62, 0.20)), V2 + Vector((2.25, 0, 0)), 35, 0.003),
          (1285, V2 + Vector((2.15, -0.62, 0.22)), V2 + Vector((1.95, 0, 0)), 35, 0.003),
          (1319, V2 + Vector((2.02, -0.42, 0.12)), V2 + Vector((1.92, 0, 0)), 35, 0.003)],
         # SH4 lab: nozzle macro -> pull up the needle -> over Adam's shoulder
@@ -258,8 +259,10 @@ def camera():
          (1365, tip + Vector((0.003, -0.016, 0.012)), ndl + Vector((0, 0, 0.012)), 50, 0.0003),
          (1410, tip + Vector((0.012, -0.07, 0.05)), hub + Vector((0, 0, 0.02)), 45, 0.001),
          (1455, Vector((cx + 0.10, cy - 0.34, 1.42)), Vector((cx, cy, 1.30)), 40, 0.005),
-         (1495, Vector((0.36, 0.70, 1.80)), Vector((0.52, 1.95, 1.30)), 35, 0.01),
-         (1584, Vector((0.42, 0.95, 1.70)), Vector((0.50, 1.95, 1.32)), 35, 0.01),
+         (1478, Vector((0.24, 1.36, 1.76)), Vector((0.50, 1.95, 1.32)), 35, 0.01),
+         (1500, Vector((0.30, 0.72, 1.82)), Vector((0.52, 1.95, 1.30)), 35, 0.01),
+         (1584, Vector((0.30, 0.94, 1.76)), Vector((0.50, 1.95, 1.32)), 35, 0.01),
+         (1612, Vector((0.24, 1.40, 1.66)), Vector((0.50, 1.98, 1.32)), 40, 0.005),
          # SH5 drop down the cartridge to the tip, track along the line past the grain
          (1640, Vector((cx + 0.05, cy - 0.13, 1.36)), Vector((cx, cy, 1.31)), 50, 0.002),
          (1700, tipx(HEAD_START) + Vector((0.0, -0.010, 0.0025)), tipx(HEAD_START) + Vector((0, 0, 0.0008)), 50, 0.0002),
@@ -273,9 +276,10 @@ def camera():
          # SH7 rise up the nozzle -> machine -> lab wide with both scientists + logo -> slow push to the logo
          (2500, Vector((cx + 0.012, cy - 0.022, st + 0.012)), Vector((cx + HC_X, cy, st + 0.008)), 50, 0.0005),
          (2580, Vector((cx + 0.06, cy - 0.20, 1.34)), Vector((cx, cy, 1.30)), 40, 0.003),
-         (2640, Vector((0.12, 1.58, 2.00)), Vector((0.40, 1.95, 1.30)), 30, 0.005),
-         (2720, Vector((0.16, 0.62, 2.02)), Vector((0.12, 1.80, 1.22)), 24, 0.01),
-         (2928, Vector((0.17, 0.70, 1.88)), Vector((0.30, 1.92, 1.34)), 28, 0.01)],
+         (2640, Vector((0.30, 1.42, 1.62)), Vector((0.45, 1.95, 1.36)), 30, 0.005),
+         (2720, Vector((0.15, 0.95, 1.70)), Vector((0.30, 1.92, 1.38)), 26, 0.01),
+         (2800, Vector((0.33, 1.38, 1.80)), Vector((0.48, 1.93, 1.40)), 28, 0.01),
+         (2928, Vector((0.55, 1.64, 1.50)), Vector((0.50, 1.94, 1.41)), 30, 0.005)],
     ]
     for si, seg in enumerate(segs):
         for (f, p, t, lens, clip) in seg:
