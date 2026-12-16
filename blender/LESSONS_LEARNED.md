@@ -263,3 +263,9 @@ When in doubt, leave it out; the bed and the VO carry the film.
 - **Walks must be real mocap with foot locking:** no sliding, natural arm swing, age-appropriate posture.
 - **Beds read as beds:** frame, mattress, pillow under the head, blanket.
 - Empty sets and dull lighting read as "poor quality", even with realistic characters.
+
+## Recurring fault: arms and hands passing through each other (client, Dec 16 2026, "happening since video one")
+- **No crossed-arm or clasped-hand poses** unless a per-frame self-intersection check proves zero overlap.
+- **Mandatory check on every film:** per frame, test left arm/hand against right arm/hand and against the torso, for every character.
+  Any overlap fails. 0 hits are required before a preview is shown.
+- Prefer simple, readable poses with the hands apart, or hands clearly holding a prop.
