@@ -177,7 +177,16 @@ for side in range(4):
         sb = s.modifiers['bev']; sb.width = 0.08; sb.segments = 3
         for o in (t, s):
             o.location.rotate(mathutils.Euler((0, 0, math.radians(rz)))); o.rotation_euler = (0, 0, math.radians(rz)); link(o, C_SET)
-M_WALL = mat('wall_teal', hexc('0C6E9E'), rough=0.6)
+# arena walls: the client's sky-blue gradient (light #5CCFF5 low -> deep #0E8FCF high), softly self-lit so no frame opens dark
+M_WALL = bpy.data.materials.new('wall_gradient'); M_WALL.use_nodes = True; M_WALL.cycles.emission_sampling = 'NONE'
+_n = M_WALL.node_tree.nodes; _L = M_WALL.node_tree.links; _n.clear()
+_tc = _n.new('ShaderNodeTexCoord'); _sx = _n.new('ShaderNodeSeparateXYZ'); _L.new(_tc.outputs['Object'], _sx.inputs[0])
+_mr = _n.new('ShaderNodeMapRange'); _mr.inputs['From Min'].default_value = -0.5; _mr.inputs['From Max'].default_value = 0.5; _L.new(_sx.outputs['Y'], _mr.inputs['Value'])
+_cr = _n.new('ShaderNodeValToRGB'); _cr.color_ramp.elements[0].color = (*SKY_C, 1); _cr.color_ramp.elements[1].color = (*SKY_E, 1); _L.new(_mr.outputs[0], _cr.inputs[0])
+_em = _n.new('ShaderNodeEmission'); _em.inputs['Strength'].default_value = 0.38; _L.new(_cr.outputs[0], _em.inputs[0])
+_df = _n.new('ShaderNodeBsdfDiffuse'); _L.new(_cr.outputs[0], _df.inputs[0])
+_ad = _n.new('ShaderNodeAddShader'); _L.new(_df.outputs[0], _ad.inputs[0]); _L.new(_em.outputs[0], _ad.inputs[1])
+_oo = _n.new('ShaderNodeOutputMaterial'); _L.new(_ad.outputs[0], _oo.inputs[0])
 for side in range(4):
     bpy.ops.mesh.primitive_plane_add(size=1); wl = bpy.context.object; wl.name = f'wall_{side}'
     wl.scale = (40, 14, 1); wl.rotation_euler = (math.radians(90), 0, math.radians(side * 90))

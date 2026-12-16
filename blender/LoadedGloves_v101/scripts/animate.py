@@ -157,20 +157,23 @@ wL.steps = (steps_line(L0, LP1, -92, 4, 108, 20, 'R', 0.12, 0.14) + steps_line(L
             + steps_line(LP2, LP3, -55, 4, 1586, 20, 'R', 0.11, 0.0))
 
 
+DROPPED = {'upperarm.L': (0.22, -0.22, -1), 'forearm.L': (-0.05, -0.85, 0.40), 'hand.L': (-0.02, -0.75, 0.55)}
+
+
 def leo_pose(f):
     if f >= 3700:   # loop: replay the opening (Leo in guard, about to be hit)
         return leo_pose(min(25, max(1, int(1 + (f - 3700) * 24 / 79))))
     loc, rz = wL.root(f)
     sp = feet_spec(wL, f, loc, rz)
-    if f <= 24:          # slow-motion: Adam's cross travels in, Leo in guard, head slightly turning
-        up = dict(pk.GUARD)
+    if f <= 24:          # slow-motion: Adam's cross travels in; Leo's lead hand has dropped (why it lands)
+        up = merge(pk.TIGHT, DROPPED)
     elif f <= 103:       # impact at 25: head snaps away (slow), body twists
         t = seg(f, 25, 70)
-        up = merge(pk.GUARD, {'head': ((0.18 * t, -0.05, 1), 28 * t), 'neck': ((0.08 * t, -0.1, 1), 10 * t),
+        up = merge(pk.TIGHT, DROPPED, {'head': ((0.18 * t, -0.05, 1), 28 * t), 'neck': ((0.08 * t, -0.1, 1), 10 * t),
                               'chest': ((0.06 * t, 0.03 * t, 1), 8 * t)})
     elif f <= 180:       # stagger back, guard loose
         t = seg(f, 104, 150)
-        up = merge(pk.GUARD, {'head': ((0.18 * (1 - t), 0.04 * t, 1), 28 * (1 - t)), 'chest': ((0.06 * (1 - t), 0.06, 1), 0)})
+        up = merge(pk.blend(pk.TIGHT, pk.GUARD, t), {'head': ((0.18 * (1 - t), 0.04 * t, 1), 28 * (1 - t)), 'chest': ((0.06 * (1 - t), 0.06, 1), 0)})
     elif f <= 600:       # covering up against the ropes, taking shots
         hit = [205, 235, 620]
         k = max([0] + [max(0, 1 - abs(f - (h + 7)) / 18) for h in hit])

@@ -154,6 +154,11 @@ GUARD = {
 }
 
 
+TIGHT = dict(GUARD)   # high, tight guard: gloves by the cheeks (no arm reaching across the opponent)
+TIGHT.update({'upperarm.L': (0.30, -0.30, -0.9), 'forearm.L': (-0.22, -0.42, 0.88), 'hand.L': (-0.1, -0.35, 0.93),
+              'upperarm.R': (-0.30, -0.30, -0.9), 'forearm.R': (0.22, -0.42, 0.88), 'hand.R': (0.1, -0.35, 0.93)})
+
+
 def with_(base, **kw):
     d = dict(base)
     for k, v in kw.items():
