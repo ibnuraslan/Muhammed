@@ -11,6 +11,7 @@ Status: images approved. Tripo models: Leo Hartley = 01a28009-2b2d-78c2-82d0-6e4
 | 03 | **Mia Chen** | Supporting | Early 30s, slim, shoulder-length black hair, bright smile | mustard tee, dark jeans, white sneakers |
 | 04 | **Benny Walsh** | Supporting (e.g. salesman / agent) | American, mid-30s, chubby, curly dirty-blond hair, glasses, big excited smile | maroon tee, grey jeans, black sneakers |
 | 05 | (pending) | | still generating | |
+| 06 | **Harold Pickett** | Supporting (grandpa / old-timer roles) | American, early 70s, short and skinny, slightly hunched, balding wispy white hair, big bulbous nose, large ears, bushy white moustache, blue eyes, mischievous grin | light-blue short-sleeve shirt, brown belt, khaki trousers, white sneakers |
 
 Prompts: the full prompts are in the chat log of session_01XfwPSmLbHQF2WV66wM8mt5. Common tail used for all:
 "semi-realistic real-time game-engine cinematic look ... neutral symmetrical pose, arms slightly away from body, five separated fingers,
