@@ -103,6 +103,9 @@ def tape_mat():
     m = bpy.data.materials.new("GraftTape"); m.use_nodes = True; bs = m.node_tree.nodes["Principled BSDF"]
     bs.inputs["Base Color"].default_value = (0.55, 0.95, 0.45, 1); bs.inputs["Roughness"].default_value = 0.15
     bs.inputs["Transmission Weight"].default_value = 0.35; bs.inputs["Coat Weight"].default_value = 0.6
+    nt = m.node_tree; out = nt.nodes["Material Output"]; tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mx = nt.nodes.new("ShaderNodeMixShader"); v = nt.nodes.new("ShaderNodeValue"); v.name = "TapeXray"; v.outputs[0].default_value = 0.0
+    nt.links.new(v.outputs[0], mx.inputs[0]); nt.links.new(bs.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
     return m
 
 # ------------------------------------------------------------------ geometry

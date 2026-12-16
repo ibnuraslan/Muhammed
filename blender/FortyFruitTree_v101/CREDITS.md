@@ -23,3 +23,7 @@ Pocket Knife by SFD.esign · Peach by Meerschaum Digital · Cherries by ¡Jacque
 - **Poly Haven** textures: Leafy Grass (Charlotte Baglioni), Bark Brown 02 (Rob Tuytel), Brown Mud 02 (Rob Tuytel).
 - **MPFB / MakeHuman** CC0 assets: the grafting hand and forearm (masked from a full MPFB body).
 - Cast: Leo Hartley (studio Tripo model, `blender/characters/cast/models/leo_hartley.glb`).
+
+## Sound (preview mix)
+- VO: client voiceover `C27_VO.mp3`.
+- SFX: CC0 clips from the studio library (`sfx_library` on branch `claude/sfx-library`), only for sources on screen: wind in the trees (the tree's leaves), knife peeling bark (`kitchen_peel-pumpkin_001`), the chip coming off (`cooking_raw-carrot-cut_001`), a cloth rustle as the hand enters, and soft pops as the blossom opens and the fruit swells (`pop_pops_001`, `pop_bomp_001`).

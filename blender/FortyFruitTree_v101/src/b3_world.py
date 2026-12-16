@@ -277,9 +277,9 @@ for i, f in enumerate(range(350, 641, 15)):
     k(f, Vector((G.x + r * math.cos(a), G.y + r * math.sin(a), G.z - 0.02 + 0.03 * math.sin(math.pi * u))), G + Vector((0, 0, 0.005 + 0.6 * w)), 35, 8)
 # B2: push in on the living bud (f640-828)
 k(720, L(0.20, 0.01, -0.03), L(0, 0.0, 0.004), 40, 5.6)
-k(828, L(0.13, 0.0, 0.0), L(0, 0.0, 0.006), 45, 5.6)
+k(828, L(0.17, 0.0, 0.0), L(0, 0.0, 0.006), 40, 8)
 # B3: x-ray fusion close (f830-1000), then follow the peach branch growing (f1000-1242)
-k(960, L(0.12, -0.01, 0.02), L(0, 0.0, 0.004), 45, 5.6)
+k(960, L(0.19, -0.01, 0.03), L(0, 0.0, 0.004), 38, 11)
 PM = PEACH_PTS[8]; PT = PEACH_PTS[16]
 CNh = Vector((CN.x, CN.y, 0)).normalized()
 k(1100, CUT + CNh * 1.6 + Vector((0, 0, 0.45)) + Gd * 0.05, PM, 30, 8)

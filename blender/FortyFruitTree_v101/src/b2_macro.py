@@ -164,6 +164,9 @@ hide_actor_outside(rig, body, [(1, 201), (204, 372)])
 
 # ------------------------------------------------------------------ grafting tape (wraps while the camera passes behind the branch)
 tape = tape_mesh("Tape", G, Gd, RG + 0.0012, 0.045, 5.2, CN, build=(472, 512))
+tx = tape.data.materials[0].node_tree.nodes["TapeXray"].outputs[0]
+for f, v in ((850, 0.0), (880, 0.85), (1000, 0.85), (1040, 0.0)):
+    tx.default_value = v; tx.keyframe_insert("default_value", frame=f)
 
 # ------------------------------------------------------------------ B2: bud swells and first leaves unfurl (f640-800)
 key_scale(bud, 600, (1, 1, 1)); key_scale(bud, 760, (1.35, 1.35, 1.6))
