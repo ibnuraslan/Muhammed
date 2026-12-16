@@ -224,7 +224,7 @@ for i, (x, y) in enumerate(((-1.2, -0.8), (1.2, -0.8), (-1.2, 1.2), (1.2, 1.2)))
 
 table, _ = import_glb(os.path.join(SF, "ortable/ortable.glb"), "OR_table", target=2.0, axis=0, loc=(0, 0.15, 0), rotz=0)
 lamps, _ = import_glb(os.path.join(SF, "orlamps/orlamps.glb"), "OR_lamps", target=1.3, axis=2, loc=(0.6, 1.2, 2.5))
-mons, _ = import_glb(os.path.join(SF, "ormonitors/ormonitors.glb"), "OR_monitors", target=1.3, axis=2, loc=(-2.2, 1.6, 2.0))
+mons = None  # ceiling monitors dropped: off-frame in the wide, and they showed in the whip
 # hologram projector disc on the table, under the Eye
 holo_m = mat("Holo_ring", (0.2, 0.85, 1.0), emit=(0.2, 0.85, 1.0), es=8)
 bpy.ops.mesh.primitive_torus_add(major_radius=0.32, minor_radius=0.012, location=(0, 0.1, 1.02))
@@ -253,7 +253,7 @@ bv = bnn.new("ShaderNodeValue"); bv.name = bv.label = "BACKDROP"; bv.outputs[0].
 bll.new(bv.outputs[0], bmx.inputs[0]); bll.new(btr.outputs[0], bmx.inputs[1]); bll.new(bem.outputs[0], bmx.inputs[2])
 bll.new(bmx.outputs[0], bnn["Material Output"].inputs[0])
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 1.6, 1.55), rotation=(math.pi / 2, 0, 0))
-backdrop = bpy.context.active_object; backdrop.name = "EyeBackdrop"; backdrop.scale = (5.5, 5.5, 1)
+backdrop = bpy.context.active_object; backdrop.name = "EyeBackdrop"; backdrop.scale = (14.0, 8.0, 1)
 backdrop.data.materials.append(bd_m)
 backdrop.visible_shadow = False
 backdrop.visible_diffuse = False; backdrop.visible_glossy = False
@@ -360,6 +360,10 @@ for nm, sz, lc in (("Cor_end_L", (0.7, 3.1), (CX - CW / 2 + 0.35, endy, 1.55)), 
 frame_m = mat("Cor_winframe", (0.95, 0.95, 0.95), rough=0.3)
 for nm, sz, lc in (("Cor_mull_V", (0.06, 1.8), (CX, endy - 0.02, 1.7)), ("Cor_mull_H", (2.0, 0.06), (CX, endy - 0.02, 1.7))):
     plane(nm, sz, lc, (math.pi / 2, 0, 0), frame_m)
+plane("Cor_end_cover", (CW, 0.62), (CX, endy - 0.04, 2.83), (math.pi / 2, 0, math.pi), cwall)
+# bright sky glow behind the end window (the transition pushes into this light)
+glow_m = mat("Cor_windowglow", (1, 1, 1), emit=(0.75, 0.92, 1.0), es=6.0)
+plane("Cor_windowglow", (CW + 1.0, 3.4), (CX, endy + 0.6, 1.6), (math.pi / 2, 0, 0), glow_m)
 cl_m = mat("Cor_light", (1, 1, 1), emit=(1.0, 0.98, 0.95), es=5)
 for i in range(7):
     plane("Cor_ceil_light%d" % i, (0.6, 1.4), (CX, -1 + i * 3.0, 3.08), (math.pi, 0, 0), cl_m)
@@ -443,8 +447,8 @@ def import_kid(name, path, loc, rotz, height=1.38):
 
 KIDS = {}
 for nm, f, loc, rz in (("kid1", "boy1", (CX - 0.82, 4.6, 0), math.radians(-55)),
-                       ("kid2", "boy2", (CX + 0.92, 6.25, 0), math.radians(-60)),
-                       ("kid3", "boy3", (CX + 0.45, 5.95, 0), math.radians(-15))):
+                       ("kid2", "boy2", (CX + 0.95, 6.35, 0), math.radians(-60)),
+                       ("kid3", "boy3", (CX + 0.62, 5.95, 0), math.radians(-15))):
     KIDS[nm] = import_kid(nm, os.path.join(SF, f, f + ".glb"), loc, rz)
 
 SET_COR = set(bpy.data.objects) - _objs0 - SET_OR
@@ -590,8 +594,8 @@ def cam_corr(f):
     """Camera position in the corridor at frame f (child eye height, slow walk)."""
     t = (f - 2246) / (2600 - 2246)
     t = max(0.0, min(1.0, t))
-    y = -1.6 + 4.0 * (t * t * (3 - 2 * t))
-    return Vector((CX + 0.1 * math.sin(t * 3), y, 1.22 + 0.012 * math.sin(t * 40)))
+    y = 0.2 + 3.0 * (t * t * (3 - 2 * t))
+    return Vector((CX - 0.12 + 0.05 * math.sin(t * 3), y, 1.22 + 0.012 * math.sin(t * 40)))
 
 for f in (1, 2246, 2300):
     kid_rest(kid1, roots["kid1"]); kid_head(kid1, cam_corr(f)); P.key_all(kid1, f)
@@ -761,12 +765,12 @@ for f, cp, tp, lens in CAM:
     tgt.location = tp; tgt.keyframe_insert("location", frame=f)
     cam_d.lens = lens; cam_d.keyframe_insert("lens", frame=f)
 # whip 1 (eye -> corridor): the target sweeps right fast, the camera jumps on the blurred frame
-tgt.location = E_ + Vector((1.6, -0.5, 0.0)); tgt.keyframe_insert("location", frame=2245)
+tgt.location = E_ + Vector((-0.75, 0.6, 0.05)); tgt.keyframe_insert("location", frame=2245)
 cam.location = E_ + Vector((0.073, -1.567, 0.12)); cam.keyframe_insert("location", frame=2245)
 c0 = cam_corr(2246)
 cam.location = c0; cam.keyframe_insert("location", frame=2246)
-tgt.location = c0 + Vector((-3.0, 2.0, -0.1)); tgt.keyframe_insert("location", frame=2246)
-cam_d.lens = 26; cam_d.keyframe_insert("lens", frame=2246)
+tgt.location = c0 + Vector((3.0, 2.0, -0.1)); tgt.keyframe_insert("location", frame=2246)
+cam_d.lens = 28; cam_d.keyframe_insert("lens", frame=2246)
 for f in range(2262, 2601, 24):
     cp = cam_corr(f); cam.location = cp; cam.keyframe_insert("location", frame=f)
     look = Vector((CX, cp.y + 6, 1.05))
@@ -774,7 +778,7 @@ for f in range(2262, 2601, 24):
         look = look.lerp(P.world_head(kid1, kb(kid1, "CC_Base_Head")), 0.35)
     tgt.location = look; tgt.keyframe_insert("location", frame=f)
 # rush to the bright window
-cam.location = Vector((CX, 15.5, 1.6)); cam.keyframe_insert("location", frame=2688)
+cam.location = Vector((CX - 0.12, 13.0, 1.6)); cam.keyframe_insert("location", frame=2688)
 tgt.location = Vector((CX, 25, 1.7)); tgt.keyframe_insert("location", frame=2688)
 # into Mia's room: start outside her window, push in
 cam.location = Vector((MX + 3.6, -0.45, 1.34)); cam.keyframe_insert("location", frame=2689)
