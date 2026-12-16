@@ -25,5 +25,8 @@ for ao in [o for o in bpy.data.objects if o.type == 'ARMATURE']:
     hd = eb['head']; j = eb.new('jaw'); j.head = hd.head + V((0, -0.03, 0.02)); j.tail = hd.head + V((0, -0.10, 0.0)); j.parent = hd; j.use_deform = False
     bpy.ops.object.mode_set(mode='OBJECT')
     ao.hide_viewport = hid
+for o in bpy.data.objects:   # the keyed hand mask changes vertex counts mid-film; the checks need stable topology
+    m = o.modifiers.get('HideHands') if o.type == 'MESH' else None
+    if m: o.modifiers.remove(m)
 bpy.ops.wm.save_as_mainfile(filepath=out)
 print('CHECK_COPY', out)
