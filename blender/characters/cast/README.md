@@ -2,7 +2,7 @@
 
 All images: ChatGPT from the studio's prompts. Style: semi-realistic game-cinematic 3D, sky-blue gradient backdrop.
 The FACE and BODY of each character are fixed. Clothes change per film (see Wardrobe).
-Status: images approved. No Tripo models built yet (the earlier red-shirt "DaKras" Tripo model is REJECTED: too cartoonish).
+Status: images approved. Tripo models: Leo Hartley = 01a28009-2b2d-78c2-82d0-6e4248812dac (HD v3.5 detailed, textured, not rigged/split yet). The earlier red-shirt "DaKras" Tripo model is REJECTED.
 
 | # | Name | Role | Look | Base outfit (image) |
 |---|------|------|------|------|
