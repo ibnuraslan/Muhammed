@@ -36,4 +36,4 @@ before any preview is shown to the client.** It is a mandatory check, like the h
 
 ## 4. Process
 Run `style_check.py` on the first lit test frames of every film, again on the preview, and again on the final.
-A FAIL means: do not show it to the client.
+A FAIL means: do not show it to the client. Calibration: 10 of 12 reference videos score 4–5/5 (Taxi 3, Chipotle 2: darker interiors). Our rejected C32 scored 0/5.
