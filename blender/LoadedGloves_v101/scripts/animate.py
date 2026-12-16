@@ -118,8 +118,8 @@ def walk_arms(wk, f, amp=0.18):
     sw = 0.0
     if sd:
         sw = (1 if sd == 'L' else -1) * math.sin(math.pi * t) * amp
-    return {'upperarm.L': (0.10, -sw, -1), 'forearm.L': (0.05, -0.15 - sw, -1), 'hand.L': (0.03, -0.12 - sw, -1),
-            'upperarm.R': (-0.10, sw, -1), 'forearm.R': (-0.05, -0.15 + sw, -1), 'hand.R': (-0.03, -0.12 + sw, -1)}
+    return {'upperarm.L': (0.17, -sw, -1), 'forearm.L': (0.10, -0.15 - sw, -1), 'hand.L': (0.06, -0.12 - sw, -1),
+            'upperarm.R': (-0.17, sw, -1), 'forearm.R': (-0.10, -0.15 + sw, -1), 'hand.R': (-0.06, -0.12 + sw, -1)}
 
 
 def merge(*ds):
@@ -157,7 +157,9 @@ wL.steps = (steps_line(L0, LP1, -92, 4, 108, 20, 'R', 0.12, 0.14) + steps_line(L
             + steps_line(LP2, LP3, -55, 4, 1586, 20, 'R', 0.11, 0.0))
 
 
-DROPPED = {'upperarm.L': (0.22, -0.22, -1), 'forearm.L': (-0.05, -0.85, 0.40), 'hand.L': (-0.02, -0.75, 0.55)}
+DROPPED = {'upperarm.L': (0.20, -0.05, -1), 'forearm.L': (0.02, -0.75, 0.10), 'hand.L': (0.0, -0.7, 0.25)}   # lead hand low by his own waist
+LEO_DOWN = {'upperarm.L': (0.24, 0.02, -1), 'forearm.L': (0.14, -0.12, -1), 'hand.L': (0.08, -0.12, -1),
+            'upperarm.R': (-0.24, 0.02, -1), 'forearm.R': (-0.14, -0.12, -1), 'hand.R': (-0.08, -0.12, -1)}   # gloved arms clear of the thighs
 
 
 def leo_pose(f):
@@ -178,15 +180,15 @@ def leo_pose(f):
     elif f <= 600:       # covering up against the ropes, taking shots
         hit = [205, 235, 291, 328, 620]
         k = max([0] + [max(0, 1 - abs(f - (h + 7)) / 18) for h in hit])
-        up = merge(pk.GUARD, {'head': ((0.10 * k, 0.05 * k - 0.04, 1), 18 * k), 'spine': (0, -0.12, 1)})
+        up = merge(pk.TIGHT, {'head': ((0.10 * k, 0.05 * k - 0.04, 1), 18 * k), 'spine': (0, -0.12, 1)})
     elif f <= 720:
-        up = merge(pk.GUARD, {'spine': (0, -0.12, 1), 'head': (0, -0.15, 1)})
+        up = merge(pk.TIGHT, {'spine': (0, -0.12, 1), 'head': (0, -0.15, 1)})
     elif f <= 1580:      # fight over: arms drop, head low, standing in his corner (gold gloves hanging)
         t = seg(f, 905, 960)
-        up = pk.blend(merge(pk.GUARD, {'head': (0, -0.15, 1)}),
-                      merge(pk.ARMS_DOWN, {'head': (0, -0.30, 1), 'neck': (0, -0.2, 1), 'chest': (0, -0.06, 1)}), t)
+        up = pk.blend(merge(pk.TIGHT, {'head': (0, -0.15, 1)}),
+                      merge(LEO_DOWN, {'head': (0, -0.30, 1), 'neck': (0, -0.2, 1), 'chest': (0, -0.06, 1)}), t)
     else:                # walks to the stool and sits (1655-1720), stays seated head bowed until 2480
-        up = merge(pk.ARMS_DOWN, {'head': (0, -0.30, 1), 'neck': (0, -0.2, 1), 'chest': (0, -0.06, 1)})
+        up = merge(LEO_DOWN, {'head': (0, -0.30, 1), 'neck': (0, -0.2, 1), 'chest': (0, -0.06, 1)})
     sp.update(up)
     if f >= 1652:
         # sit: hips back over the stool seat, feet planted in front
@@ -204,7 +206,7 @@ def leo_pose(f):
         if f >= 1900:   # gloves are off (set down beside the stool), hands rest on the thighs
             kn = (0.11, -0.30, 0.50 + 0.0)
             for side, sgn in (('L', 1), ('R', -1)):
-                tgt = (sgn * 0.13, -0.24 - 0.02 * bow, 0.62 - 0.30 * t + 0.33 * tu)
+                tgt = (sgn * 0.14, -0.24 - 0.02 * bow, 0.69 - 0.235 * t + 0.26 * tu)   # hands rest ON the thighs
                 sp['ik_hand.' + side] = (tgt, (sgn * 0.6, 0.4, -0.2))
                 sp['hand.' + side] = (sgn * 0.05, -0.8, -0.6)
         if f >= 2540:   # walks off with Harold toward the -X side
