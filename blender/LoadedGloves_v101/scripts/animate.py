@@ -502,10 +502,10 @@ def vis(obj, frame_states):
 # Benny is not in the fight (off-frame) until he walks in during S5; Harold is inside the ring after the teleport
 # characters not on camera are hidden from the render (also saves render time)
 for nm_, states in (('leo', [(1, True), (2780, False), (3695, True)]), ('harold', [(1, True), (2780, False)]),
-                    ('mia', [(1, False), (1640, True), (2345, False)]), ('adam', [(1, True), (1700, False), (2700, True)])):
+                    ('mia', [(1, False), (1640, True), (2345, False)]), ('adam', [(1, True), (1700, False), (2700, True), (3058, False), (3699, True)])):
     vis(O[nm_ + '_body'], states)
-vis(O['benny'], [(1, False), (1440, True), (1700, False), (2700, True), (3700, False)])
-vis(O['benny_body'], [(1, False), (1440, True), (1700, False), (2700, True), (3700, False)])
+vis(O['benny'], [(1, False), (1440, True), (1700, False), (2700, True), (3058, False)])
+vis(O['benny_body'], [(1, False), (1440, True), (1700, False), (2700, True), (3058, False)])
 # Leo's gloves come off at 1900 (gold pair set down by the stool); back on for the loop at 3700
 for k in ('leo.L', 'leo.R'):
     g = O['glove_' + k.replace('.', '_')]
@@ -595,7 +595,7 @@ for k, who in enumerate(('adam', 'benny')):
         ang = math.atan2(dvec.y, dvec.x)
         cf.location = mid; cf.rotation_euler = (math.radians(90), 0, ang + math.radians(90))
         cf.keyframe_insert('location', frame=f); cf.keyframe_insert('rotation_euler', frame=f)
-    vis(cf, [(1, False), (2700, True), (3700, False)])
+    vis(cf, [(1, False), (2700, True), (3058, False)])
 
 # evidence halves slide apart then close (S10)
 for nm in ('red', 'gold'):
@@ -672,10 +672,10 @@ CK = [
     # S10: track along the desk to the evidence tray; push in on the plaster core; whip back to frame 1
     (3090, (NOW.x - 0.40, NOW.y - 3.15, 1.42), (NOW.x - 0.40, NOW.y - 2.38, 0.76), 35, (NOW.x - 0.4, NOW.y - 2.38, 0.77), 10),
     (3180, (NOW.x + 0.45, NOW.y - 3.15, 1.30), (NOW.x + 0.50, NOW.y - 2.30, 0.78), 38, (NOW.x + 0.50, NOW.y - 2.30, 0.8), 11),
-    (3330, (NOW.x + 0.40, NOW.y - 2.95, 1.18), (NOW.x + 0.42, NOW.y - 2.30, 0.79), 42, (NOW.x + 0.30, NOW.y - 2.30, 0.8), 11),
-    (3500, (NOW.x + 0.30, NOW.y - 2.80, 1.10), (NOW.x + 0.30, NOW.y - 2.30, 0.80), 45, (NOW.x + 0.30, NOW.y - 2.30, 0.8), 11),
-    (3660, (NOW.x + 0.50, NOW.y - 3.00, 1.20), (NOW.x + 0.50, NOW.y - 2.30, 0.80), 40, (NOW.x + 0.50, NOW.y - 2.30, 0.8), 11),
-    (3690, (NOW.x + 0.30, NOW.y - 3.10, 1.40), (NOW.x - 3.0, NOW.y - 1.6, 1.6), 28, (NOW.x - 1.0, NOW.y - 1.0, 1.4), 11),
+    (3330, (NOW.x + 0.45, NOW.y - 3.10, 1.32), (NOW.x + 0.45, NOW.y - 2.30, 0.79), 36, (NOW.x + 0.30, NOW.y - 2.30, 0.8), 11),
+    (3500, (NOW.x + 0.38, NOW.y - 3.00, 1.28), (NOW.x + 0.38, NOW.y - 2.30, 0.80), 38, (NOW.x + 0.30, NOW.y - 2.30, 0.8), 11),
+    (3660, (NOW.x + 0.50, NOW.y - 3.10, 1.30), (NOW.x + 0.50, NOW.y - 2.30, 0.80), 36, (NOW.x + 0.50, NOW.y - 2.30, 0.8), 11),
+    (3698, (NOW.x + 0.30, NOW.y - 3.10, 1.40), (NOW.x - 3.0, NOW.y - 1.6, 1.6), 28, (NOW.x - 1.0, NOW.y - 1.0, 1.4), 11),
     (3700, (2.40, -2.20, 2.75), (0.10, -0.02, 2.42), 26, CHEEK, 8),
     (3712, (0.80, -1.05, 2.52), (0.10, 0.02, 2.40), 32, CHEEK, 8),
     (3780, (0.79, -1.02, 2.52), (0.14, 0.00, 2.42), 32, CHEEK, 8),
@@ -690,7 +690,7 @@ for (f, loc, t_, lens, fp, fs) in CK:
 for ob in (cam, tgt, foc):
     for fc in iter_fcurves(ob.animation_data.action):
         for kp in fc.keyframe_points:
-            if int(kp.co.x) in (2768, 3690):
+            if int(kp.co.x) in (2768, 3698):
                 kp.interpolation = 'CONSTANT'
             else:
                 kp.interpolation = 'BEZIER'; kp.handle_left_type = 'AUTO_CLAMPED'; kp.handle_right_type = 'AUTO_CLAMPED'
