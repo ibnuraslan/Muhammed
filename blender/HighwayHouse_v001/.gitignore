@@ -1,0 +1,8 @@
+assets/ph/
+assets/ph.*.log
+assets/tripo/*.glb
+assets/rigs/*.blend
+assets/rigs/*.blend1
+preview/
+render*/frames/
+*.blend1
