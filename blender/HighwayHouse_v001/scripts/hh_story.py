@@ -63,46 +63,51 @@ def ease_pts(pts):
 FEND = 2543
 
 # ------------------------------------------------------------------ time of day
-def build_time(sc, sun, LMP, lamps, P):
-    w = sc.world
-    # (frame, morning, day, dusk, night, strength, rot, sun_energy, sun_elev, sun_az)
-    S = [
-        (1, 0, 0, 0, 1, 0.10, 0.0, 0.25, 35, 200),
-        (180, 0, 0, 0, 1, 0.10, 0.0, 0.25, 35, 200),
-        (230, 0, 1, 0, 0, 1.0, 0.3, 2.6, 18, 110),      # rewind lands in morning
-        (637, 0, 1, 0, 0, 1.0, 0.3, 2.6, 18, 110),
-        # time-lapse: three quick sun arcs (sky rotates, sun sweeps)
-        (660, 0, 1, 0, 0, 1.0, 1.0, 3.2, 40, 150),
-        (685, 0, 1, 0.6, 0, 1.0, 2.6, 2.0, 12, 250),
-        (700, 0, 1, 0, 0, 1.0, 3.8, 3.2, 45, 140),
-        (725, 0, 1, 0.6, 0, 1.0, 5.4, 2.0, 12, 250),
-        (745, 0, 1, 0, 0, 1.0, 6.6, 3.4, 48, 150),
-        (790, 0, 1, 0, 0, 1.0, 7.0, 3.4, 42, 170),      # afternoon (S6, S7)
-        (1215, 0, 1, 0, 0, 1.0, 7.3, 3.0, 30, 210),
-        (1300, 0, 1, 0.85, 0, 1.0, 7.4, 2.6, 12, 235),  # golden late afternoon (S8)
-        (1380, 0, 1, 1, 0, 0.9, 7.4, 1.2, 4, 245),
-        (1450, 0, 1, 1, 1, 0.10, 7.4, 0.25, 35, 200),     # night (S9 end)
-        # S10 "all day and night": day / night / day / night
-        (1500, 0, 1, 1, 1, 0.10, 7.4, 0.25, 35, 200),
-        (1508, 0, 1, 0, 0, 1.0, 7.4, 3.0, 35, 160),
-        (1540, 0, 1, 0, 0, 1.0, 7.4, 3.0, 35, 160),
-        (1548, 0, 1, 1, 1, 0.10, 7.4, 0.25, 35, 200),
-        (1580, 0, 1, 1, 1, 0.10, 7.4, 0.25, 35, 200),
-        (1588, 0, 1, 0, 0, 1.0, 7.4, 3.0, 35, 160),
-        (1610, 0, 1, 0, 0, 1.0, 7.4, 3.0, 35, 160),
-        (1618, 0, 1, 1, 1, 0.10, 7.4, 0.25, 35, 200),
-        (2065, 0, 1, 1, 1, 0.10, 7.4, 0.25, 35, 200),     # S11 night -> morning (packing)
-        (2085, 0, 1, 0, 0, 1.0, 7.6, 2.4, 15, 110),
-        (2240, 0, 1, 0, 0, 1.0, 7.6, 2.4, 15, 110),
-        (2330, 0, 1, 1, 0, 0.9, 7.6, 1.0, 3, 250),      # S12 blue hour
-        (2440, 0, 1, 1, 1, 0.10, 7.6, 0.25, 35, 200),
-        (FEND, 0, 1, 1, 1, 0.10, 7.6, 0.25, 35, 200),
-    ]
+# (frame, morning, day, dusk, night, strength, rot, sun_energy, sun_elev, sun_az)
+SKY = [
+    # S1 golden-hour opener (sun low and orange), interior bulb on
+    (1, 0, 1, 0.3, 0, 1.0, 0.0, 6.0, 16, 255),
+    (180, 0, 1, 0.3, 0, 1.0, 0.0, 6.0, 16, 255),
+    (230, 0, 1, 0, 0, 1.3, 0.3, 4.6, 24, 110),       # rewind lands in a bright morning
+    (637, 0, 1, 0, 0, 1.3, 0.3, 4.6, 24, 110),
+    (660, 0, 1, 0, 0, 1.3, 1.0, 4.8, 40, 150),
+    (685, 0, 1, 0.5, 0, 1.3, 2.6, 3.6, 14, 250),
+    (700, 0, 1, 0, 0, 1.3, 3.8, 4.8, 45, 140),
+    (725, 0, 1, 0.5, 0, 1.3, 5.4, 3.6, 14, 250),
+    (745, 0, 1, 0, 0, 1.3, 6.6, 4.8, 48, 150),
+    (790, 0, 1, 0, 0, 1.3, 7.0, 4.8, 42, 170),
+    (1215, 0, 1, 0, 0, 1.3, 7.3, 4.6, 30, 210),
+    (1300, 0, 1, 0.3, 0, 1.0, 7.4, 5.5, 16, 235),
+    (1380, 0, 1, 0.6, 0, 1.0, 7.4, 4.0, 9, 245),
+    (1450, 0, 1, 1, 1, 0.35, 7.4, 0.4, 35, 200),
+    (1500, 0, 1, 1, 1, 0.35, 7.4, 0.4, 35, 200),
+    (1508, 0, 1, 0, 0, 1.3, 7.4, 4.6, 35, 160),
+    (1540, 0, 1, 0, 0, 1.3, 7.4, 4.6, 35, 160),
+    (1548, 0, 1, 1, 1, 0.35, 7.4, 0.4, 35, 200),
+    (1580, 0, 1, 1, 1, 0.35, 7.4, 0.4, 35, 200),
+    (1588, 0, 1, 0, 0, 1.3, 7.4, 4.6, 35, 160),
+    (1610, 0, 1, 0, 0, 1.3, 7.4, 4.6, 35, 160),
+    (1618, 0, 1, 1, 1, 0.35, 7.4, 0.4, 35, 200),
+    (2065, 0, 1, 1, 1, 0.35, 7.4, 0.4, 35, 200),
+    (2085, 0, 1, 0, 0, 1.3, 7.6, 4.6, 22, 110),      # S11 morning packing
+    (2240, 0, 1, 0, 0, 1.3, 7.6, 4.6, 22, 110),
+    (2330, 0, 1, 0.3, 0, 1.0, 7.6, 6.0, 16, 250),      # S12 golden hour (matches the opener)
+    (FEND, 0, 1, 0.3, 0, 1.0, 7.6, 6.0, 15, 255),
+]
+
+def key_sky(w, sun, S):
     for (f, mo, dy, du, ni, st, rot, se, el, az) in S:
         E.sky_state(w, f, morning=mo, day=dy, dusk=du, night=ni, strength=st, rotz=rot)
         sun.data.energy = se; sun.data.keyframe_insert("energy", frame=f)
         sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az)); sun.keyframe_insert("rotation_euler", frame=f)
+        warm = max(0.0, min(1.0, (28 - el) / 16.0)) if ni == 0 else 0.0   # golden rows (el 16) read clearly warm
+        sun.data.color = (1.0, 0.95 - 0.33 * warm, 0.88 - 0.55 * warm); sun.data.keyframe_insert("color", frame=f)
     set_interp(sun, "LINEAR"); set_interp(sun.data, "LINEAR"); set_interp(w.node_tree, "LINEAR")
+
+def build_time(sc, sun, LMP, lamps, P):
+    w = sc.world
+    S = SKY
+    key_sky(w, sun, S)
     # night level 0..1 per frame (for practicals)
     nf = lin([(s[0], s[4]) for s in S])
     # vehicle lamps follow the night level
@@ -143,13 +148,21 @@ def build_time(sc, sun, LMP, lamps, P):
         bl.energy = 60 * bulb_on; bl.keyframe_insert("energy", frame=f)
         fill.energy = fill_e; fill.keyframe_insert("energy", frame=f)
         spill.energy = spill_e; spill.keyframe_insert("energy", frame=f)
-    for f, b_, fi, sp in ((1, 1, 25, 0), (180, 1, 25, 0), (230, 0, 220, 90), (1380, 0, 220, 90), (1450, 1, 25, 0),
-                          (1500, 1, 25, 0), (1508, 0, 220, 90), (1547, 0, 220, 90), (1548, 1, 25, 0), (1587, 1, 25, 0), (1588, 0, 220, 90),
-                          (1617, 0, 220, 90), (1618, 1, 25, 0), (1870, 1, 25, 0), (1880, 0, 45, 0),   # S11 lights out in bed
-                          (2084, 0, 45, 0), (2085, 0, 220, 90), (2245, 0, 220, 90), (2250, 0, 0, 0)):
+    for f, b_, fi, sp in ((1, 1, 120, 60), (180, 1, 120, 60), (230, 0, 380, 320), (1380, 0, 380, 320), (1450, 1, 110, 0),
+                          (1500, 1, 110, 0), (1508, 0, 380, 320), (1547, 0, 380, 320), (1548, 1, 110, 0), (1587, 1, 110, 0), (1588, 0, 380, 320),
+                          (1617, 0, 380, 320), (1618, 1, 110, 0), (1870, 1, 110, 0), (1880, 0, 110, 0),   # S11 lights out in bed
+                          (2084, 0, 110, 0), (2085, 0, 380, 320), (2245, 0, 380, 320), (2250, 0, 0, 0)):
         keyp(f, b_, fi, sp)
     for idb in (bulb.node_tree, bl, fill, spill):
         set_interp(idb, "LINEAR")
+    # film exposure per stretch (bright, clean look; nights and interiors lifted)
+    vs = sc.view_settings
+    for f, ev in ((1, 0.35), (176, 0.35), (215, 0.4), (250, 0.15), (520, 0.15), (540, 0.4), (680, 0.4), (700, 0.15),
+                  (1370, 0.15), (1440, 0.6), (1480, 0.7), (1870, 0.7), (1890, 0.9), (2050, 0.9), (2085, 0.4), (2245, 0.4),
+                  (2275, 0.2), (2330, 0.3), (FEND, 0.35)):
+        vs.exposure = ev; vs.keyframe_insert("exposure", frame=f)
+    if sc.animation_data and sc.animation_data.action:
+        set_interp(sc, "LINEAR")
     return nf
 
 # ------------------------------------------------------------------ construction progress

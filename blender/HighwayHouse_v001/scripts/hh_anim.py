@@ -51,6 +51,21 @@ class Actor:
         self.H = rig.get("H", 1.7)
 
     def _calibrate_poles(self):
+        import json, os
+        from hh_common import ROOT
+        cache = os.path.join(ROOT, "assets", "rigs", "poles.json")
+        key = self.rig.name.replace("_LS", "")
+        data = json.load(open(cache)) if os.path.exists(cache) else {}
+        if key in data:
+            for s in ("Left", "Right"):
+                for end in (B + s + "Leg", B + s + "ForeArm"):
+                    self.PB[end].constraints["IK"].pole_angle = data[key][end]
+            return
+        self._calibrate_poles_slow()
+        data[key] = {end: self.PB[end].constraints["IK"].pole_angle for s in ("Left", "Right") for end in (B + s + "Leg", B + s + "ForeArm")}
+        json.dump(data, open(cache, "w"), indent=1)
+
+    def _calibrate_poles_slow(self):
         for s in ("Left", "Right"):
             for end, mid in ((B + s + "Leg", B + s + "Leg"), (B + s + "ForeArm", B + s + "ForeArm")):
                 c = self.PB[end].constraints["IK"]
@@ -214,7 +229,8 @@ class Actor:
             self.arms_relaxed(f, pos, yaw, drop=drop)
 
     def face(self, f, **vals):
-        """Key face shape keys: smile, frown, brows_up, brows_down, jaw_open, squint (0..1). Others go to 0."""
+        """Expressions are on hold (client, Dec 16): faces stay neutral and clean, no face keys are animated."""
+        return
         kb = self.body.data.shape_keys.key_blocks
         for n in ("smile", "frown", "brows_up", "brows_down", "jaw_open", "squint"):
             if n in kb:

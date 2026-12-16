@@ -1,0 +1,14 @@
+{
+ "OldMan_Rig": {
+  "mixamorig:LeftLeg": 1.5655603408813477,
+  "mixamorig:LeftForeArm": 2.8169615268707275,
+  "mixamorig:RightLeg": 1.5725417137145996,
+  "mixamorig:RightForeArm": 0.3193952441215515
+ },
+ "Official_Rig": {
+  "mixamorig:LeftLeg": 1.5673056840896606,
+  "mixamorig:LeftForeArm": 2.8448867797851562,
+  "mixamorig:RightLeg": 1.5917402505874634,
+  "mixamorig:RightForeArm": 0.3001966178417206
+ }
+}

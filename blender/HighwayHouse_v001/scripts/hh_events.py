@@ -32,7 +32,7 @@ def props_timeline(pr, OM, OF, P, H):
     hold(env, OM.a, "mixamorig:RightHand", 507, 596, offset=hand_off((0.0, 0.08, -0.03), rx=90))
     hold(folded, OM.a, "mixamorig:RightHand", 597, 648, offset="copy:Envelope")
     vis_ranges(env, [(228, 596)])
-    vis_ranges(card, [(228, 470), (2381, FEND)])
+    vis_ranges(card, [(228, 470), (2381, 2536)])
     # the card goes back into the envelope when he pushes it away (hidden), reappears in S12
     leg = (1.72, -2.20, FLOOR + 0.006)
     key_static(folded, 649, leg, (0, 0, R_(30)))
@@ -49,7 +49,7 @@ def props_timeline(pr, OM, OF, P, H):
         cm.default_value = v; cm.keyframe_insert("default_value", frame=f)
     em = bpy.data.materials["EnvelopeRed"].node_tree.nodes["Principled BSDF"]
     em.inputs["Emission Color"].default_value = (1.0, 0.55, 0.1, 1)
-    for f, v in ((1, 0), (2020, 0), (2032, 0.8), (2060, 0.8), (2080, 0.0), (1736, 0.0), (1690, 0.6), (1725, 0.6)):
+    for f, v in ((1, 0), (2020, 0), (2032, 0.8), (2060, 0.8), (2080, 0.0), (1736, 0.0), (1690, 0.6), (1725, 0.6), (1680, 0.0)):   # 1680: no glow drift through S10 (was interpolating up from f1)
         em.inputs["Emission Strength"].default_value = v; em.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
     # bowl + chopsticks (S10)
     hold(pr["bowl"], OM.a, "mixamorig:LeftHand", 1453, 1870, offset=hand_off((0, 0.07, -0.06), rx=180))
@@ -135,7 +135,7 @@ def truck_passes(truck):
     root = truck
     root.rotation_mode = "XYZ"
     passes = [
-        ((1, 176), -1, 1, lambda f: -42 + (f - 1) * 0.42),        # S1 south, +X, past the house
+        ((1, 176), -1, 1, lambda f: -22 + (f - 1) * 0.42),        # S1 south, +X, right under the opening camera
         ((1250, 1372), 1, 1, lambda f: 34 - (f - 1250) * 0.42),   # S8 north, -X, behind him on the roof
         ((1590, 1830), 1, 2, lambda f: 82 - (f - 1590) * 0.45),   # S10 north: headlight in the window, then the shake
         ((1975, 2062), 1, 2, lambda f: 22 - (f - 1975) * 0.45),   # S11 rumble at night
@@ -160,7 +160,10 @@ def excavator_anim(ex_root, slew):
 def hero_car(car_root, car_boxes, CAR):
     car_root.rotation_mode = "XYZ"
     key_static(car_root, 1, (CAR[0], CAR[1], YARD + 0.01), (0, 0, 0))
-    key_static(car_root, 2505, (CAR[0], CAR[1], YARD + 0.01), (0, 0, 0))
+    key_static(car_root, 2538, (CAR[0], CAR[1], YARD + 0.01), (0, 0, 0))
+    for f in range(2540, FEND + 1, 1):
+        t = (f - 2538) / 60.0
+        car_root.location = (CAR[0] + 0.5 * 4.0 * t * t, CAR[1], YARD + 0.01); car_root.keyframe_insert("location", frame=f)
     for b, dx, dy, dz in car_boxes:
         b.parent = car_root; b.location = (dx, dy, 1.55 + dz)
     for o in [car_root] + list(car_root.children_recursive):

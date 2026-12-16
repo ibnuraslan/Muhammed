@@ -64,8 +64,9 @@ def build_house(c, ci):
     # --- interior room (inset 0.25 m)
     xf = wall_x - 0.22
     plaster = ph_material("plastered_wall", 0.5, "InteriorPlaster")
-    ph_tint(plaster, (0.95, 0.92, 0.84))
+    ph_tint(plaster, (1.25, 1.2, 1.08))
     floor_m = ph_material("concrete_floor_worn_001", 0.5, "InteriorFloor")
+    ph_tint(floor_m, (1.05, 0.92, 0.75))
     ceil_m = ph_material("painted_plaster_wall", 0.5, "InteriorCeiling")
     holes = [(WIN["y"][0], WIN["y"][1], WIN["z"][0], WIN["z"][1]), (DOOR["y"][0], DOOR["y"][1], FLOOR_Z, DOOR["z"][1])]
     xb, yl, yr = -3.3, -3.75, 3.52
@@ -255,3 +256,81 @@ def build_interior_props(ci, H):
     wo.location = (xf - 0.05, sum(WIN["y"]) / 2, sum(WIN["z"]) / 2); wo.rotation_euler = (0, -math.pi / 2, 0)
     P["window_spill"] = wo
     return P
+
+def build_dressing(c, ci):
+    from hh_common import lighten_shared
+    """Dense, story-plausible set dressing (yard, slopes, landscape, interior clutter)."""
+    import random
+    import hh_env as E
+    rnd = random.Random(7)
+    src = {}
+    def get(asset):
+        if asset not in src:
+            src[asset] = append_ph_model(asset, c, asset + "_SRC", loc=(0, 0, -100))
+            lighten_shared(src[asset])
+        return src[asset]
+    def put(asset, name, loc, rot=0.0, scale=1.0, coll=None):
+        return instance_of(get(asset), name, coll or c, loc, (0, 0, rot), scale)
+    Y = 0.02
+    # yard along the house front and island edges (clear of the walk paths / excavator swing)
+    put("planter_pot_clay", "YardPot1", (3.15, 0.35, Y), 0.3, 1.3)
+    put("planter_pot_clay", "YardPot2", (3.2, 0.8, Y), 1.1, 1.1)
+    put("shrub_04", "PotShrub1", (3.15, 0.35, Y + 0.25), 0.0, 0.35)
+    put("metal_jerrycan", "Jerrycan1", (3.25, 3.35, Y), 0.4)
+    box("RedBasin", (0.5, 0.5, 0.16), (4.0, -3.0, 0.1), c, simple_mat("RedPlastic", (0.75, 0.05, 0.04), 0.35), bevel=0.05)
+    box("BlueBarrel", (0.5, 0.5, 0.8), (3.4, -3.8, 0.42), c, simple_mat("BluePlastic", (0.05, 0.2, 0.7), 0.35), bevel=0.08)
+    box("GreenHoseReel", (0.4, 0.15, 0.4), (3.0, 3.0, 0.25), c, simple_mat("GreenPlastic", (0.1, 0.55, 0.12), 0.4), bevel=0.06)
+    box("YellowBucket", (0.3, 0.3, 0.32), (5.9, 3.6, 0.17), c, simple_mat("YellowPlastic", (0.95, 0.7, 0.05), 0.35), bevel=0.05)
+    put("metal_jerrycan", "Jerrycan2", (3.55, 3.45, Y), 1.4)
+    put("plastic_crate_01", "YardCrate1", (4.3, 3.7, Y), 0.2)
+    put("plastic_crate_01", "YardCrate2", (4.3, 3.7, Y + 0.31), 0.5)
+    put("plastic_monobloc_chair_01", "YardChair", (5.3, 3.3, Y), 2.6)
+    put("old_tyre", "TyrePlanter", (6.4, -6.6, Y), 0.0)
+    put("shrub_02", "TyreShrub", (6.4, -6.6, Y + 0.15), 0.0, 0.4)
+    put("wooden_bucket_01", "YardBucket", (3.35, -3.35, Y), 0.0)
+    put("cement_bag", "CementBag1", (9.5, -7.2, Y), 0.3)
+    put("cement_bag", "CementBag2", (9.9, -7.1, Y + 0.14), 1.2)
+    put("wooden_crate_01", "YardCrateW", (-4.3, 3.4, Y), 0.6)
+    put("rusted_spade_01", "Spade", (-4.0, -4.3, Y + 0.45), 0.0)
+    put("wooden_ladder", "Ladder", (-3.75, 1.5, Y), 1.57)
+    # vegetable patch (rows of greens) beside the yard
+    for r in range(5):
+        for k in range(9):
+            put("grass_medium_01", f"Veg_{r}_{k}", (6.2 + k * 0.38 + rnd.uniform(-0.05, 0.05), 5.4 + r * 0.55, Y), rnd.uniform(0, 6.28), rnd.uniform(0.45, 0.6))
+    soil = ph_material("farm_soil", 0.5, "PatchSoil")
+    box("VegPatch", (3.8, 2.9, 0.05), (7.7, 6.5, 0.0), c, soil)
+    # shrubs along the retaining walls and behind the house
+    for k, (x, y, a) in enumerate(((12.0, 7.8, "shrub_01"), (16.5, -5.9, "shrub_02"), (-6.5, -8.6, "shrub_01"), (-9.5, 7.9, "shrub_04"),
+                                   (-12.0, -7.5, "shrub_02"), (-15.0, 6.5, "shrub_01"), (20.0, 5.6, "shrub_04"))):
+        put(a, f"WallShrub{k}", (x, y, Y), rnd.uniform(0, 6.28), rnd.uniform(0.8, 1.2))
+    put("shrub_01", "YardTree", (-9.0, 0.5, Y), 0.5, 2.2)
+    # shrubs on the outer slopes
+    k = 0
+    for x in range(-150, 151, 13):
+        for side in (1, -1):
+            y = E.edge_y(x, side, E.DW + E.SR * 0.55)
+            put(rnd.choice(["shrub_01", "shrub_02", "shrub_04"]), f"SlopeShrub{k}", (x + rnd.uniform(-3, 3), y, E.DZ * 0.45), rnd.uniform(0, 6.28), rnd.uniform(0.7, 1.3))
+            k += 1
+    # landscape: trees between the paddies, power poles along the service lane
+    for k in range(16):
+        ang = rnd.uniform(0, 6.28); r = rnd.uniform(55, 160)
+        x, y = r * math.cos(ang), r * math.sin(ang)
+        if abs(y) < E.hw(x) + E.DW + E.SR + 12:
+            continue
+        put("shrub_04", f"FieldTree{k}", (x, y, 0.0), rnd.uniform(0, 6.28), rnd.uniform(3.0, 4.5))
+    for k, x in enumerate(range(-120, 121, 30)):
+        y = -(E.hw(x) + E.DW + E.SR + 9.5)
+        put("modular_electricity_poles", f"Pole{k}", (x, y, 0.0), 0.0, 1.0)
+    # interior clutter on the cabinet / shelves
+    put("ceramic_pot", "IntPot", (-3.0, -1.0, 1.32), 0.0, 0.8, ci)
+    put("jug_01", "IntJug", (-3.05, -1.35, 1.32), 0.0, 1.0, ci)
+    put("food_pears_asian_01", "IntPears", (0.0, -3.6, 1.12), 0.0, 1.0, ci)
+    put("yellow_onion", "IntOnion", (0.12, -3.62, 1.12), 0.0, 1.0, ci)
+    put("wicker_basket_01", "IntBasket2", (-1.0, 3.25, 0.42), 0.5, 1.0, ci)
+    hook_m = simple_mat("HangCoat", (0.18, 0.2, 0.25), 0.85)
+    box("WallCoat", (0.05, 0.45, 0.8), (-3.27, 0.8, 2.0), ci, hook_m, bevel=0.02)
+    box("WallHat", (0.3, 0.3, 0.08), (-3.2, 1.4, 2.35), ci, simple_mat("StrawHat", (0.75, 0.62, 0.38), 0.8), bevel=0.03)
+    # hide the source hierarchies
+    for s_ in src.values():
+        for o in [s_] + list(s_.children_recursive):
+            o.hide_render = True; o.hide_viewport = True

@@ -2,8 +2,8 @@
 import bpy, sys, os, math, time, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importlib
-import hh_common, hh_env, hh_house, hh_vehicles, hh_anim, hh_story, hh_hen, hh_shots, hh_events
-for m in (hh_common, hh_env, hh_house, hh_vehicles, hh_anim, hh_story, hh_hen, hh_shots, hh_events):
+import hh_common, hh_env, hh_house, hh_vehicles, hh_anim, hh_story, hh_hen, hh_shots, hh_events, hh_look
+for m in (hh_common, hh_env, hh_house, hh_vehicles, hh_anim, hh_story, hh_hen, hh_shots, hh_events, hh_look):
     importlib.reload(m)
 from hh_common import *
 import hh_env as E, hh_house as HH, hh_vehicles as VH, hh_anim as A, hh_story as ST, hh_hen as HN, hh_shots as SH, hh_events as EV
@@ -33,6 +33,7 @@ for o in [lamp_src] + list(lamp_src.children_recursive):
 H = HH.build_house(C_HOUSE, C_INT)
 STR = HH.build_outside_stair(C_HOUSE, H)
 HH.build_roof(C_HOUSE)
+HH.build_dressing(C_HOUSE, C_INT)
 P = HH.build_interior_props(C_INT, H)
 lap("env+house")
 sun = bpy.data.lights.new("Sun", "SUN"); sun.energy = 3.0; sun.angle = math.radians(1.5)
@@ -87,6 +88,11 @@ of_rig, of_body = ST.load_rig(os.path.join(ST.RIGS, "official_rig.blend"), "Offi
 ls_rig, ls_body = ST.load_rig(os.path.join(ST.RIGS, "official_rig.blend"), "Official_Rig", "Official_Body", C_CHARS, suffix="_LS")
 hen_rig, hen_body = ST.load_rig(os.path.join(ST.RIGS, "hen_rig.blend"), "Hen_Rig", "Hen_Body", C_CHARS)
 ls_body.modifiers["Armature"].object = ls_rig
+for b_ in (om_body, of_body, ls_body):
+    for k_ in (b_.data.shape_keys.key_blocks if b_.data.shape_keys else []):
+        k_.value = 0.0
+hh_look.recolor_cardigan(om_body)
+hh_look.warm_skin(om_body); hh_look.warm_skin(of_body)
 OM = SH.Act(A.Actor(om_rig, om_body)); OF = SH.Act(A.Actor(of_rig, of_body)); LS = SH.Act(A.Actor(ls_rig, ls_body))
 HEN = HN.Hen(hen_rig)
 lap("rigs")
@@ -120,7 +126,8 @@ try:
     cy.texture_limit_render = "2048"
 except Exception:
     pass
-sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
+hh_look.grade(sc)
+hh_look.rim_lights(sc, [(om_rig, om_body), (of_rig, of_body), (ls_rig, ls_body)], C_FX)
 sc.render.image_settings.file_format = "PNG"
 sc.render.filepath = "//render/HighwayHouse_"
 # VO strip

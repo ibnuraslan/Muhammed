@@ -293,3 +293,24 @@ def bbox_world(objs):
             w = o.matrix_world @ V(cc)
             mn = V(map(min, mn, w)); mx = V(map(max, mx, w))
     return mn, mx
+
+
+def lighten_shared(root=None, cap=25000, objs=None):
+    """Memory: bake modifiers (geometry nodes, weighted normals) into ONE shared mesh and decimate heavy meshes, so
+    linked duplicates share a single light mesh in Cycles (the style build OOM'd at 14 GB without this).
+    Pass a hierarchy root, or objs= to process every user of each mesh at once."""
+    if objs is None:
+        objs = [o for o in [root] + list(root.children_recursive) if o.type == 'MESH']
+    by_mesh = {}
+    for o in objs:
+        if o.type == 'MESH' and (o.modifiers or len(o.data.polygons) > cap) and all(m.type in ('NODES', 'WEIGHTED_NORMAL', 'BEVEL', 'DECIMATE') for m in o.modifiers):
+            by_mesh.setdefault(o.data.name, []).append(o)
+    for name, users in by_mesh.items():
+        o = users[0]
+        n = len(o.data.polygons)
+        if n > cap:
+            d = o.modifiers.new("Lite", 'DECIMATE'); d.ratio = max(0.02, cap / n)
+        dg = bpy.context.evaluated_depsgraph_get()
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=False, depsgraph=dg)
+        for u in [x for x in bpy.data.objects if x.type == 'MESH' and x.data.name == name]:
+            u.modifiers.clear(); u.data = me

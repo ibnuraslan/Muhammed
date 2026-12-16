@@ -114,7 +114,7 @@ def paddy_material():
     fine = N.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 3.0; fine.inputs["Detail"].default_value = 8
     L.new(tc.outputs["Object"], fine.inputs["Vector"])
     rice = N.new("ShaderNodeMix"); rice.data_type = "RGBA"; L.new(fine.outputs["Fac"], rice.inputs["Factor"])
-    rice.inputs["A"].default_value = (0.10, 0.24, 0.03, 1); rice.inputs["B"].default_value = (0.24, 0.40, 0.07, 1)
+    rice.inputs["A"].default_value = (0.10, 0.36, 0.03, 1); rice.inputs["B"].default_value = (0.32, 0.62, 0.07, 1)
     water = N.new("ShaderNodeRGB"); water.outputs[0].default_value = (0.05, 0.07, 0.06, 1)
     c1 = N.new("ShaderNodeMix"); c1.data_type = "RGBA"; L.new(ramp.outputs[0], c1.inputs["Factor"])
     L.new(rice.outputs["Result"], c1.inputs["A"]); L.new(water.outputs[0], c1.inputs["B"])
@@ -301,6 +301,7 @@ def build_ground(c):
     g = mesh_obj("Ground", [(-S, -S, 0), (S, -S, 0), (S, S, 0), (-S, S, 0)], [(0, 1, 2, 3)], c, pm)
     # island floor (packed earth/gravel) slightly above
     yard_m = ph_material("gravel_ground_01", 0.35, "YardGravel")
+    ph_tint(yard_m, (1.25, 1.12, 0.95))
     xs = [x for x in xs_samples() if abs(x) < LTIP]
     verts, faces, uvs = [], [], []
     for x in xs:
@@ -339,6 +340,8 @@ def lane_path(name, side, lane, c, x0=-XR, x1=XR):
 
 def build_lamps(c):
     root = append_ph_model("street_lamp_02", c, "LampSrc", loc=(0, 0, -200))
+    from hh_common import lighten_shared
+    lighten_shared(root)
     lamps = []
     head_m = emit_mat("SodiumLamp", (1.0, 0.62, 0.25), 0.0)
     x = -150.0
