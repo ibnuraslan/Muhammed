@@ -168,10 +168,10 @@ class Actor:
         for s in ("Left", "Right"):
             sx = 1 if s == "Left" else -1
             sw = swing * (1 if s == "Right" else -1)
-            W = self.local(pos, yaw, (sx * 0.21 * H / 1.7, -0.03 - 0.10 * sw - lean * 0.004, 0), z=0.86 * H / 1.7 + 0.03 * abs(sw) - drop)
+            W = self.local(pos, yaw, (sx * getattr(self, 'arm_w', 0.27) * H / 1.7, -0.03 - 0.10 * sw - lean * 0.004, 0), z=0.86 * H / 1.7 + 0.03 * abs(sw) - drop)
             d = self.ldir(yaw, (sx * 0.05, -0.15 - 0.2 * sw, -1.0))
             n = self.ldir(yaw, (-sx * 1.0, 0.1, 0))
-            pole = self.local(pos, yaw, (sx * 0.45, 0.5, 0), z=1.0 * H / 1.7 - drop)
+            pole = self.local(pos, yaw, (sx * 0.6, 0.5, 0), z=1.0 * H / 1.7 - drop)
             self.key_hand(s, f, W, d, n, pole)
 
     def walk(self, path, yaw_fn, f0, f1, stride=0.62, duty=0.6, lift=0.07, bob=0.018, drop=0.02, lean=4.0, step=2,

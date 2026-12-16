@@ -334,3 +334,27 @@ def build_dressing(c, ci):
     for s_ in src.values():
         for o in [s_] + list(s_.children_recursive):
             o.hide_render = True; o.hide_viewport = True
+
+def fix_stretched_uvs(obj, k=25.0, img_px=2048):
+    """Tripo house: some big facade faces map a sliver of the atlas, so one texel row (grout / a red island edge)
+    is smeared into a long line across the wall. Faces whose world-area / UV-area is an outlier (k x median) get their
+    UVs collapsed onto the face's UV centroid: they read as plain wall colour instead of a stretched stripe."""
+    import numpy as np
+    me = obj.data; uv = me.uv_layers.active.data
+    ratios = []
+    for p in me.polygons:
+        us = [uv[li].uv.copy() for li in p.loop_indices]
+        a = 0.0
+        for i in range(1, len(us) - 1):
+            e1 = us[i] - us[0]; e2 = us[i + 1] - us[0]
+            a += abs(e1.x * e2.y - e1.y * e2.x) * 0.5
+        ratios.append(p.area / max(a * img_px * img_px, 1e-6))
+    r = np.array(ratios); med = float(np.median(r)); n = 0
+    for p, q in zip(me.polygons, r):
+        if q > k * med and p.area > 0.02:
+            c = sum((uv[li].uv for li in p.loop_indices), __import__("mathutils").Vector((0, 0))) / len(p.loop_indices)
+            for li in p.loop_indices:
+                uv[li].uv = c
+            n += 1
+    print("fix_stretched_uvs", obj.name, "faces", n, "median", round(med, 6))
+    return n

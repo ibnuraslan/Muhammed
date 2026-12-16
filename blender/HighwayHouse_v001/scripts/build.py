@@ -31,6 +31,7 @@ lamps, lamp_src = E.build_lamps(C_HWY)
 for o in [lamp_src] + list(lamp_src.children_recursive):
     bpy.data.objects.remove(o)
 H = HH.build_house(C_HOUSE, C_INT)
+HH.fix_stretched_uvs(bpy.data.objects["House"])   # stretched-texel stripe on the facade
 STR = HH.build_outside_stair(C_HOUSE, H)
 HH.build_roof(C_HOUSE)
 HH.build_dressing(C_HOUSE, C_INT)
@@ -87,6 +88,8 @@ om_rig, om_body = ST.load_rig(os.path.join(ST.RIGS, "oldman_rig.blend"), "OldMan
 of_rig, of_body = ST.load_rig(os.path.join(ST.RIGS, "official_rig.blend"), "Official_Rig", "Official_Body", C_CHARS)
 ls_rig, ls_body = ST.load_rig(os.path.join(ST.RIGS, "official_rig.blend"), "Official_Rig", "Official_Body", C_CHARS, suffix="_LS")
 hen_rig, hen_body = ST.load_rig(os.path.join(ST.RIGS, "hen_rig.blend"), "Hen_Rig", "Hen_Body", C_CHARS)
+for _b in (om_body, of_body, ls_body, hen_body):
+    hh_common.fix_unweighted(_b)
 ls_body.modifiers["Armature"].object = ls_rig
 for b_ in (om_body, of_body, ls_body):
     for k_ in (b_.data.shape_keys.key_blocks if b_.data.shape_keys else []):
@@ -94,6 +97,7 @@ for b_ in (om_body, of_body, ls_body):
 hh_look.recolor_cardigan(om_body)
 hh_look.warm_skin(om_body); hh_look.warm_skin(of_body)
 OM = SH.Act(A.Actor(om_rig, om_body)); OF = SH.Act(A.Actor(of_rig, of_body)); LS = SH.Act(A.Actor(ls_rig, ls_body))
+OF.a.arm_w = 0.33; OM.a.arm_w = 0.29   # bulky vest / jacket: hands hang further out (self-intersection check)
 HEN = HN.Hen(hen_rig)
 lap("rigs")
 SH.animate_official(OF, pr)

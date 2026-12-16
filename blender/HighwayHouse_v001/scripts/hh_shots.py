@@ -17,6 +17,8 @@ STEP_X = 3.15
 def zfloor(x, y):
     if x < 3.14 and -4.0 < y < 3.8 and x > -3.6:
         return FLOOR
+    if x < 3.42 and 0.95 < y < 2.92 and x > 2.7:     # the door step slab (top = FLOOR); feet sank into it before
+        return FLOOR
     return YARD
 
 def V2(x, y):
@@ -57,11 +59,11 @@ class Act:
         """Stubborn stance WITHOUT crossed arms (client fault): arms down at the sides, hands well apart
         and clear of the body (no forearm-on-forearm, no hands touching the torso)."""
         for s, sx in (("Left", 1), ("Right", -1)):
-            self.hand(f, s, pos, yaw, (sx * 0.25, -0.05, z + 0.86 + lift), (sx * 0.08, -0.15, -1), (-sx * 1.0, 0.1, 0), pole=(sx * 0.5, 0.45, z + 1.0))
+            self.hand(f, s, pos, yaw, (sx * 0.29, -0.05, z + 0.86 + lift), (sx * 0.08, -0.15, -1), (-sx * 1.0, 0.1, 0), pole=(sx * 0.5, 0.45, z + 1.0))
     def fists_hips(self, f, pos, yaw, z):
         # hands resting ON the hips from the outside (wrists 5 cm out from the body surface), elbows out
-        self.hand(f, "Left", pos, yaw, (0.25, -0.02, z + 0.99), (-0.25, 0.55, -0.75), (-1, 0, 0), pole=(0.75, 0.25, z + 1.15))
-        self.hand(f, "Right", pos, yaw, (-0.25, -0.02, z + 0.99), (0.25, 0.55, -0.75), (1, 0, 0), pole=(-0.75, 0.25, z + 1.15))
+        self.hand(f, "Left", pos, yaw, (0.34, -0.02, z + 0.99), (-0.25, 0.55, -0.75), (-1, 0, 0), pole=(0.9, 0.25, z + 1.15))
+        self.hand(f, "Right", pos, yaw, (-0.34, -0.02, z + 0.99), (0.25, 0.55, -0.75), (1, 0, 0), pole=(-0.9, 0.25, z + 1.15))
     def brow(self, f, pos, yaw, z, s="Right"):
         sx = 1 if s == "Left" else -1
         self.hand(f, s, pos, yaw, (sx * 0.05, -0.17, z + 1.58), (-sx, -0.1, 0.15), (0, 0, -1), pole=(sx * 0.55, -0.1, z + 1.35))
@@ -182,7 +184,7 @@ def animate_oldman(OM, pr, P, H):
     # right hand carries the bag (overrides the walking right arm)
     for f in range(880, 1206, 4):
         p = path(f); yw = tyaw(f)
-        S.hand(f, "Right", (p.x, p.y), yw, (-0.2, -0.06, 0.78 - crouch(f)), (0.05, -0.2, -1), (1, 0, 0), pole=(-0.45, 0.5, 1.0))
+        S.hand(f, "Right", (p.x, p.y), yw, (-0.29, -0.06, 0.78 - crouch(f)), (0.05, -0.2, -1), (1, 0, 0), pole=(-0.6, 0.5, 1.0))
     # head bump + rub (left hand to the top of the head) f1009-1040
     for f, rub in ((1004, 0), (1012, 1), (1028, 1), (1040, 0)):
         p = path(f)
@@ -208,9 +210,9 @@ def animate_oldman(OM, pr, P, H):
     S.hand(1306, "Right", rp, ryaw, (-0.24, -0.22, ROOF + 1.40), (0.1, -0.2, 1), (1, 0, 0), pole=(-0.55, 0.15, ROOF + 0.95))
     S.hand(1316, "Right", rp, ryaw, (-0.23, -0.20, ROOF + 1.22), (0.1, -0.2, 1), (1, 0, 0), pole=(-0.55, 0.15, ROOF + 0.95))
     S.hand(1326, "Right", rp, ryaw, (-0.24, -0.22, ROOF + 1.40), (0.1, -0.2, 1), (1, 0, 0), pole=(-0.55, 0.15, ROOF + 0.95))
-    S.hand(1338, "Right", rp, ryaw, (-0.2, -0.02, ROOF + 0.98), (0.3, 0.6, -0.7), (1, 0, 0), pole=(-0.7, 0.25, ROOF + 1.15))
+    S.hand(1338, "Right", rp, ryaw, (-0.33, -0.02, ROOF + 0.98), (0.3, 0.6, -0.7), (1, 0, 0), pole=(-0.9, 0.25, ROOF + 1.15))
     S.stand(1338, rp, ryaw, ROOF, lean=-8, head=(-6, -15, 0), arms=False)
-    S.hand(1338, "Left", rp, ryaw, (0.2, -0.02, ROOF + 0.98), (-0.3, 0.6, -0.7), (-1, 0, 0), pole=(0.7, 0.25, ROOF + 1.15))
+    S.hand(1338, "Left", rp, ryaw, (0.33, -0.02, ROOF + 0.98), (-0.3, 0.6, -0.7), (-1, 0, 0), pole=(0.9, 0.25, ROOF + 1.15))
     S.stand(1371, rp, ryaw, ROOF, lean=-7, head=(-4, 10, 0), arms=False); S.fists_hips(1371, rp, ryaw, ROOF)
     MC.apply(a, "137_32-old-man-wait", 1288, 1372, 1460, lambda f: Vector((rp[0], rp[1], 0)), lambda f: ryaw, z_fn=lambda x, y: ROOF, chains=("legs",))
     a.face(1240, smile=0.4); a.face(1292, smile=1.0, brows_up=0.6); a.face(1330, smile=1.0, brows_up=0.8, jaw_open=0.25); a.face(1371, smile=0.9)
@@ -218,15 +220,15 @@ def animate_oldman(OM, pr, P, H):
     S.stand(1384, rp, 60, ROOF, lean=0, head=(-4, 20, 0))
     # ---------------- S9 (f1371-1485): grin falls, squints into headlights, hand to brow, backs off
     S.stand(1395, rp, ryaw, ROOF, lean=2, head=(-3, 0, 0), arms=False)
-    S.hand(1395, "Left", rp, ryaw, (0.2, -0.02, ROOF + 0.98), (-0.3, 0.6, -0.7), (-1, 0, 0), pole=(0.7, 0.25, ROOF + 1.15))
+    S.hand(1395, "Left", rp, ryaw, (0.33, -0.02, ROOF + 0.98), (-0.3, 0.6, -0.7), (-1, 0, 0), pole=(0.9, 0.25, ROOF + 1.15))
     S.brow(1410, rp, ryaw, ROOF, "Right")
     S.stand(1410, rp, ryaw, ROOF, lean=4, head=(-2, 0, 0), arms=False)
-    S.hand(1410, "Left", rp, ryaw, (0.21, -0.03, ROOF + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
+    S.hand(1410, "Left", rp, ryaw, (0.29, -0.03, ROOF + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
     path = seg_path([(1425, rp[0], rp[1]), (1450, 0.9, -1.5)])
     a.walk(path, lambda f: ryaw, 1425, 1450, z_fn=lambda x, y: ROOF, arms=False, lean=-2, stride=0.45)
     for f in range(1425, 1451, 5):
         p = path(f); S.brow(f, (p.x, p.y), ryaw, ROOF, "Right")
-        S.hand(f, "Left", (p.x, p.y), ryaw, (0.21, -0.03, ROOF + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
+        S.hand(f, "Left", (p.x, p.y), ryaw, (0.29, -0.03, ROOF + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
     a.face(1380, smile=0.3); a.face(1400, frown=0.6, squint=1.0, brows_down=0.7); a.face(1480, frown=0.8, squint=0.9)
     # ---------------- S10 (f1485-1890): seated on stool2 at the window side, eating rice; catch the egg; sigh
     sp2 = (2.12, -1.6); syaw2 = -90   # facing -X (camera side)
@@ -294,14 +296,14 @@ def animate_oldman(OM, pr, P, H):
     kp = (2.15, -1.95); kyaw = yaw_to(kp, (1.78, -2.3))
     S.stand(2196, kp, kyaw, FLOOR, lean=38, drop=0.44, head=(18, 0, 0), arms=False)
     S.hand(2196, "Right", kp, kyaw, (-0.02, -0.36, FLOOR + 0.05), (0.1, -1, -0.3), (0, 0, -1), pole=(-0.5, -0.2, FLOOR + 0.55))
-    S.hand(2196, "Left", kp, kyaw, (0.22, -0.15, FLOOR + 0.55), (0.1, -0.5, -1), (-1, 0, 0), pole=(0.6, 0.1, FLOOR + 0.6))
+    S.hand(2196, "Left", kp, kyaw, (0.34, -0.2, FLOOR + 0.55), (0.1, -0.5, -1), (-1, 0, 0), pole=(0.85, 0.1, FLOOR + 0.6))
     S.stand(2204, kp, kyaw, FLOOR, lean=38, drop=0.44, head=(20, 0, 0), arms=False)
     S.hand(2204, "Right", kp, kyaw, (-0.02, -0.36, FLOOR + 0.05), (0.1, -1, -0.3), (0, 0, -1), pole=(-0.5, -0.2, FLOOR + 0.55))
-    S.hand(2204, "Left", kp, kyaw, (0.22, -0.15, FLOOR + 0.55), (0.1, -0.5, -1), (-1, 0, 0), pole=(0.6, 0.1, FLOOR + 0.6))
+    S.hand(2204, "Left", kp, kyaw, (0.34, -0.2, FLOOR + 0.55), (0.1, -0.5, -1), (-1, 0, 0), pole=(0.85, 0.1, FLOOR + 0.6))
     for f in (2222, 2245):
         S.stand(f, kp, kyaw, FLOOR, lean=8, head=(25, 0, 0), arms=False)
         S.hand(f, "Right", kp, kyaw, (-0.06, -0.33, FLOOR + 1.08), (0.4, -0.8, 0.3), (0.3, 0.3, -1), pole=(-0.6, 0.2, FLOOR + 0.9))
-        S.hand(f, "Left", kp, kyaw, (0.21, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
+        S.hand(f, "Left", kp, kyaw, (0.29, -0.03, FLOOR + 0.88), (0.05, -0.15, -1), (-1, 0.1, 0))
     hold(pr["folded"], a, "mixamorig:RightHand", 2204, 2250)
     a.face(2178, brows_up=0.7); a.face(2222, frown=0.5, brows_up=0.6)
     # by the car on the service lane (teleport while the camera cranes over the road)
@@ -444,15 +446,16 @@ def camera_route():
     """(frame, loc, look-at, lens). Interpolated in position + yaw/pitch (PCHIP), baked per frame."""
     K = [
         # S1 hook: top-down night drone -> dive to the lit window
-        (1, (2.5, -11.0, 27.0), (1.0, -1.6, 0.0), 24),
-        (50, (8.0, -13.0, 26.0), (1.5, -1.8, 0.0), 24),
-        (100, (14.0, -11.0, 22.0), (2.6, -2.0, 1.5), 24),
+        (1, (2.2, -8.8, 21.0), (1.0, -1.6, 0.0), 24),
+        (50, (6.0, -10.0, 20.0), (1.5, -1.8, 0.0), 24),
+        (100, (10.0, -8.0, 14.0), (2.6, -2.0, 1.5), 24),
         (140, (9.5, -4.0, 6.5), (2.8, -1.9, 2.0), 26),
         (163, (4.6, WIN_Y, 2.15), (1.0, WIN_Y, 1.7), 24),
         (176, (2.15, WIN_Y, 2.0), (0.0, -1.5, 1.5), 22),
         # S2: whip to the window, watch the rewind; glide out of the door; two-shot
         (196, (1.75, -1.95, 1.85), (12.0, -2.2, 2.5), 22),
         (238, (1.45, -1.9, 1.8), (12.0, -2.0, 2.3), 24),
+        (243, (0.6, -0.9, 1.75), (3.2, 1.4, 1.5), 22),      # swing back into the room: no blank wall in the whip
         (248, (1.4, 0.55, 1.65), (4.0, 1.94, 1.5), 22),
         (258, (1.75, 1.55, 1.6), (3.5, 1.94, 1.5), 22),
         (267, (2.35, DOOR_Y, 1.57), (5.0, 1.94, 1.5), 22),
@@ -538,10 +541,47 @@ def camera_route():
         (2452, (19.75, -37.15, 1.66), (18.95, -36.2, 1.4), 44),
         (2440, (20.5, -38.5, 1.65), (18.9, -36.0, 1.5), 40),
         (2470, (21.5, -39.5, 3.0), (17.5, -34.5, 2.0), 30),
-        (2505, (12.0, -24.0, 22.0), (5.0, -7.0, 0.0), 24),
-        (FEND, (2.5, -11.0, 27.0), (1.0, -1.6, 0.0), 24),
+        (2505, (12.0, -24.0, 20.0), (5.0, -7.0, 0.0), 24),
+        (FEND, (2.2, -8.8, 21.0), (1.0, -1.6, 0.0), 24),
     ]
-    return K
+    return tighten(K)
+
+# Director (reference match): subjects fill 50-80% of the frame. For these ranges the camera is dollied in along its
+# own line of sight (direction unchanged, so no new occluders) to the distance that frames H metres vertically.
+TIGHT = [  # (f0, f1, H frame height m, lens)
+    (276, 300, 2.2, 30), (300, 440, 2.0, 32), (440, 512, 1.2, 35),
+    (580, 600, 1.1, 32), (620, 670, 0.45, 40),
+    (955, 1105, 1.15, 35), (1215, 1380, 1.5, 32),
+    (1525, 1800, 0.85, 40), (1895, 1995, 1.3, 30), (2000, 2060, 0.4, 40), (2080, 2145, 0.95, 35),
+    (2170, 2235, 0.6, 40), (2320, 2460, 0.85, 40),
+]
+def tight_at(f):
+    for f0, f1, H, L in TIGHT:
+        if f0 <= f <= f1:
+            return H, L
+    return None
+
+def tight_w(f, ramp=14):
+    w = 0.0
+    for f0, f1, H, L in TIGHT:
+        if f0 - ramp <= f <= f1 + ramp:
+            w = max(w, min(1.0, (f - (f0 - ramp)) / ramp, ((f1 + ramp) - f) / ramp))
+    return w * w * (3 - 2 * w)
+
+def tighten(K):
+    out = []
+    for k in K:
+        f, loc, look, lens = k[:4]
+        t = tight_at(f)
+        if t:
+            H, L = t
+            lo, la = Vector(loc), Vector(look)
+            d = (lo - la).length; dn = H * L / 36.0
+            if dn < d:
+                lo = la + (lo - la).normalized() * dn
+            k = (f, tuple(lo), look, L)
+        out.append(k)
+    return out
 
 def bake_camera(cam, K):
     K = sorted(K, key=lambda k: k[0])
@@ -561,6 +601,7 @@ def bake_camera(cam, K):
         pits.append(math.atan2(d.z, d.to_2d().length))
     fx = pchip(fs, [l.x for l in locs]); fy = pchip(fs, [l.y for l in locs]); fz = pchip(fs, [l.z for l in locs])
     fyaw = pchip(fs, yaws); fpit = pchip(fs, pits); flens = pchip(fs, [k[3] for k in K])
+    flx = pchip(fs, [k[2][0] for k in K]); fly = pchip(fs, [k[2][1] for k in K]); flz = pchip(fs, [k[2][2] for k in K])
     cam.rotation_mode = "XYZ"
     out = []
     for f in range(1, FEND + 1):
@@ -571,6 +612,12 @@ def bake_camera(cam, K):
         cam.location = loc; cam.rotation_euler = rot
         cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
         cam.data.lens = flens(f); cam.data.keyframe_insert("lens", frame=f)
+        # shallow DOF on the tight shots, focus on the look-at point (interpolated)
+        cam.data.dof.use_dof = True
+        la = Vector((flx(f), fly(f), flz(f)))
+        cam.data.dof.focus_distance = max(0.2, (la - loc).length)
+        cam.data.dof.aperture_fstop = 11.0 - 8.6 * tight_w(f)
+        cam.data.dof.keyframe_insert("focus_distance", frame=f); cam.data.dof.keyframe_insert("aperture_fstop", frame=f)
         out.append((f, loc, yw, pt))
     set_interp(cam, "LINEAR"); set_interp(cam.data, "LINEAR")
     return out

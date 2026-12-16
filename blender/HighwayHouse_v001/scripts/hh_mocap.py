@@ -140,6 +140,8 @@ def clip(name):
         _CLIPS[name] = Clip(name)
     return _CLIPS[name]
 
+ARM_OUT = 14.0
+
 def _swing(a, b):
     return a.rotation_difference(b)
 
@@ -185,6 +187,12 @@ def apply(actor, name, dst_f0, dst_f1, src_f0, path, yaw_fn, z_fn=None, chains=(
         world = {}
         for s, t in MAP.items():
             world[t] = G @ rots[s] @ C.rest[s].inverted() @ Q_off[t] @ trest[t]
+        # our scanned bodies are bulkier than the mocap actor: swing the upper arms out (about the facing axis) so
+        # sleeves clear the jacket (client fault: arms through the body). Forearm/hand keep their world rotation.
+        Fw = G @ Vector((0, -1, 0))
+        for t, sg in (("LeftArm", 1), ("RightArm", -1)):
+            if t in world:
+                world[t] = Quaternion(Fw, math.radians(ARM_OUT) * sg) @ world[t]
         # hips position: our path + the clip's lateral sway/bob (scaled)
         o = G @ (off * hip_s)
         hp = Vector((p.x + o.x * 0.5, p.y + o.y * 0.5, zf(p.x, p.y) + o.z))

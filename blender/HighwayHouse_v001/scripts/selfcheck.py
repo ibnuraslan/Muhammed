@@ -59,6 +59,15 @@ for f in range(f0, f1 + 1, step):
         M = np.array(body.matrix_world)
         cw = co @ M[:3, :3].T + M[:3, 3]
         trees = {k: BVHTree.FromPolygons(cw[vids].tolist(), pk) for k, (vids, pk) in sub.items() if pk}
+        # inside test along bone axes (mesh normals of the scanned bodies are not reliable near the armpits):
+        # a probe is inside a target if it is closer to the target's bone axis than the nearest target surface point
+        P = lambda n: r.matrix_world @ r.pose.bones["mixamorig:" + n].head
+        T = lambda n: r.matrix_world @ r.pose.bones["mixamorig:" + n].tail
+        axes = {0: (P("Hips"), P("Neck")), 1: (P("Head"), T("Head")),
+                2: (P("LeftForeArm"), T("LeftHand")), 3: (P("RightForeArm"), T("RightHand"))}
+        def axd(q, ab):
+            a_, b_ = ab; d = b_ - a_; t = max(0.0, min(1.0, (q - a_).dot(d) / max(d.length_squared, 1e-9)))
+            return (q - (a_ + d * t)).length
         hits = []
         for probe, targets in ((2, (0, 1, 3)), (3, (0, 1, 2))):
             idx = np.nonzero(cls == probe)[0][::3]
@@ -70,7 +79,7 @@ for f in range(f0, f1 + 1, step):
                 for i in idx:
                     p = Vector(cw[i])
                     loc, nrm, fi, d = tr.find_nearest(p, 0.08)
-                    if loc is not None and (p - loc).dot(nrm) < -depth:
+                    if loc is not None and axd(p, axes[t]) < axd(loc, axes[t]) - depth:
                         n_in += 1
                 if n_in >= 3:
                     hits.append((("L" if probe == 2 else "R") + "->" + ("torso", "head", "Larm", "Rarm")[t], n_in))

@@ -314,3 +314,25 @@ def lighten_shared(root=None, cap=25000, objs=None):
         me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=False, depsgraph=dg)
         for u in [x for x in bpy.data.objects if x.type == 'MESH' and x.data.name == name]:
             u.modifiers.clear(); u.data = me
+
+def fix_unweighted(body):
+    """Vertices with no bone weights stay at the rest pose while the character moves, which stretches faces into a
+    long line across the frame (official, still 02). Copy weights from the nearest weighted vertex."""
+    from mathutils.kdtree import KDTree
+    vs = body.data.vertices
+    weighted = [v for v in vs if any(g.weight > 1e-4 for g in v.groups)]
+    bad = [v for v in vs if not any(g.weight > 1e-4 for g in v.groups)]
+    if not bad:
+        return 0
+    kd = KDTree(len(weighted))
+    for i, v in enumerate(weighted):
+        kd.insert(v.co, i)
+    kd.balance()
+    vg = body.vertex_groups
+    for v in bad:
+        _, j, _ = kd.find(v.co)
+        for g in weighted[j].groups:
+            if g.weight > 1e-4:
+                vg[g.group].add([v.index], g.weight, "REPLACE")
+    print("fix_unweighted", body.name, len(bad))
+    return len(bad)
