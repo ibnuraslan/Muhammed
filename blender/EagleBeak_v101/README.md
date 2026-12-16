@@ -29,3 +29,12 @@ Status: **ON HOLD: preview only** (client: preview tonight, no full renders).
   AgX cannot display #5CCFF5 itself.
 - The pin and the glue bead are small (macro at ~30 cm); they read best in the 1080p render.
 - Some beats were compressed to fit the VO (e.g. the two failed bites run ~1.4× faster than authored).
+
+## Checks on the packaged file (Dec 16, 23:15 UTC)
+- Preview `preview/EagleBeak_v101_preview.mp4` (540×960, 30 fps, 28.9 s, VO + CC0 SFX + captions), rendered from this exact .blend and watched on all 18 contact pages.
+- `style_check.py`: **PASS 5/5** (sat 0.386, vivid 0.325, contrast 0.229, highlights 0.051, cool-blue 100 %).
+- `limb_check.py` (step 4): 0 hits. `body_prop_cross.py` (step 4; putty, pin, prosthetic, syringe, exam top, eagle): **0 visible crossings**.
+- `clip_scan.py` (step 4): flags f533–761 (S4), all "other" hits of Adam's gloved forearm (VetB) against the *masked-out* torso of the
+  second MPFB rig (VetA). clip_scan turns MASK modifiers off, so it tests geometry that is never rendered; nothing is visible in those frames.
+- Further S9 notes from the watch: the trout lies on a feeding-post top that is partly hidden behind the fish (can read as floating);
+  the torn chunk reads as a thin sliver for ~0.5 s; the enclosure fence carries barbed wire.
