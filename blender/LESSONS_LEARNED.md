@@ -274,4 +274,5 @@ When in doubt, leave it out; the bed and the VO carry the film.
 - The hen side-story in C32 broke attention: a random animal doing its own thing pulls the eye away from the narrated story.
 - Secondary or background action is allowed only if it **reinforces the beat being narrated right now**
   (for example, cups rattling as the VO says "shake", or traffic thickening as it says "traffic started").
-- No unrelated characters, animals or mini-plots. No "copycat" or mirror gags. When in doubt, leave it out.
+- Side gags ARE wanted (their job is retention), but they must hook into the story and never pull focus from the narration.
+  A random animal or a mini-plot doing its own thing breaks attention.
