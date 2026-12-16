@@ -1,0 +1,12 @@
+# C24 SurpriseExecution v101: render settings
+
+- File: `SurpriseExecution_v101_60fps.blend` (all textures packed, compressed). Open with `--factory-startup` is fine.
+- Scene `C24`, camera `CAM` (one continuous camera, Track To `CAM_TARGET`, level horizon).
+- **Frame range 1–4080** (68.0 s at 60 fps). Timing is from the script (no VO yet): see `TIMING.md`; retime to the VO with
+  `blender/pipeline/retime_to_vo.py` using the sentence start frames in TIMING.md (camera, characters and card shader values are keyframes;
+  no Scene-Time nodes, particles or Build modifiers are used, so a keyframe retime moves everything).
+- 1080×1920, 60 fps, Cycles CPU/GPU, 64 samples, adaptive threshold 0.02, OpenImageDenoise, motion blur 0.5 shutter.
+- Bounces: max 6, diffuse 3, glossy 3, transmission 4, transparent 8. Caustics off.
+- Colour: AgX, look Punchy, exposure +0.35; compositor grade: Hue/Sat ×1.15, S-curve, soft bloom (Glare, threshold 1.0, strength 0.22).
+  Compositor device is set to CPU (a GPU compositor setting made the file fail to open headless).
+- Output: set the render path/format on the farm (PNG sequence recommended).
