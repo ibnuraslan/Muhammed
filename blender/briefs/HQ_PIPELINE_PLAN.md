@@ -35,3 +35,9 @@ Status: PLANNED, not started. Discuss details with the client before building.
 - **Reuse a main character across videos** where the story allows. Generate one only when a film truly needs a new person.
 - The C32 pilot broke this rule: the hen, house, truck, excavator and car were generated in Tripo when free versions
   existed. Do not repeat it.
+
+## Production pace (client, Dec 16 2026)
+- Finals: **1080×1920, 60 fps**.
+- Each final is split across **~10 parallel render sessions** by frame range, aiming for about 1 day per video.
+- Once the style is approved, run **about 5 videos in parallel** through the pipeline.
+- About one finished video a day is the target. The client has 90+ finished videos left to schedule, so quality comes before speed.
