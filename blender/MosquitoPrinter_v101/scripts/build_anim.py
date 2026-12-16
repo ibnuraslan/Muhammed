@@ -276,9 +276,9 @@ def camera():
          # SH7 rise up the nozzle -> machine -> lab wide with both scientists + logo -> slow push to the logo
          (2500, Vector((cx + 0.012, cy - 0.022, st + 0.012)), Vector((cx + HC_X, cy, st + 0.008)), 50, 0.0005),
          (2580, Vector((cx + 0.06, cy - 0.20, 1.34)), Vector((cx, cy, 1.30)), 40, 0.003),
-         (2640, Vector((0.30, 1.42, 1.62)), Vector((0.45, 1.95, 1.36)), 30, 0.005),
-         (2720, Vector((0.15, 0.95, 1.70)), Vector((0.30, 1.92, 1.38)), 26, 0.01),
-         (2800, Vector((0.33, 1.38, 1.80)), Vector((0.48, 1.93, 1.40)), 28, 0.01),
+         (2640, Vector((0.30, 1.42, 1.66)), Vector((0.45, 1.95, 1.46)), 30, 0.005),
+         (2720, Vector((0.15, 0.85, 1.76)), Vector((0.30, 1.92, 1.50)), 26, 0.01),
+         (2800, Vector((0.33, 1.38, 1.80)), Vector((0.48, 1.93, 1.46)), 28, 0.01),
          (2928, Vector((0.55, 1.64, 1.50)), Vector((0.50, 1.94, 1.41)), 30, 0.005)],
     ]
     for si, seg in enumerate(segs):

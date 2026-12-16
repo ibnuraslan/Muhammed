@@ -22,5 +22,18 @@ Plan: `blender/director/plans/MosquitoPrinter_PLAN.md` (audited PASS). Timing: `
 9. f1571–1872 A honeycomb rises layer by layer under the zig-zagging nozzle.
 10. f1873–2239 Rise up the nozzle, out to both scientists at the bench, push to the printer front: logo readable f2150–2239.
 
-## Checks
-See the report at the end of this file (filled after the watched preview).
+## Checks (Dec 16 2026, on the delivered preview / packed file)
+- **Watched** `review/preview_C26_v101.mp4` start to finish (every frame on contact pages) after the final splice. No black, empty
+  or blurred stretches; whip/flash/match-move swaps hold ≤ 0.2 s of white.
+- **style_check.py: PASS 4/5** (saturation 0.50, vivid 42 %, highlights 1.1 %, brightness 0.54, cool-blue frames 95 %; contrast 0.176 is just under 0.185).
+- **cast_check.py** (this rig; the pipeline's limb_check/clip_scan/body_prop_cross look for MPFB bone names and find no characters here):
+  ARMBODY 0, ARMARM 0, ARMBACK 0 over the whole film (every 8 frames) and every 2–3 frames on all re-staged ranges.
+  HANDPROP "Adam.L in Printer" is a false positive (nearest printer face 26–30 cm from the hand; open display plate). CAMIN: only intended
+  macro proximity (camera 1–4 mm above the print glass/nozzle); camera never inside a body or a prop. Hands 2–3 mm above the bench (rig session numeric check).
+- **Packed file**: opens with --factory-startup, 0 missing images, VO sound packed, renders. 56 MB.
+
+## Known faults / notes
+- After the UV flash (≈f945–1000) the tube end sits small in frame for ~1 s while the needle approaches (slow, not static).
+- Mia's resting fingers curl slightly (Tripo rest shape); her hands are only seen at medium distance.
+- Faces are seen from behind/profile only (fixed Tripo smile; no expression kit yet).
+- The ending passes over both scientists' resting forearms before the logo push (hands open, palms down, connected).

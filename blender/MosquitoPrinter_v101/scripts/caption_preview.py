@@ -14,7 +14,7 @@ for a, b, text in caps:
     cur = []
     for w in words:
         cur.append(w)
-        if len(cur) >= 4 or w.endswith((",", ".", "...")):
+        if len(" ".join(cur)) >= 15 or len(cur) >= 3 or w.endswith((",", ".", "...")):
             chunks.append(cur); cur = []
     if cur:
         chunks.append(cur)
@@ -26,7 +26,7 @@ for a, b, text in caps:
         p = os.path.join(tmp, f"c{n}.txt")
         open(p, "w").write(" ".join(c).upper())
         filters.append(
-            f"drawtext=fontfile={FONT}:textfile={p}:fontcolor=white:fontsize=h*0.034:borderw=h*0.004:bordercolor=black@0.85:"
+            f"drawtext=fontfile={FONT}:textfile={p}:fontcolor=white:fontsize=h*0.032:borderw=4:bordercolor=black@0.85:"
             f"x=(w-text_w)/2:y=h*0.62:enable='between(t,{t:.3f},{t + d:.3f})'")
         t += d
 vf = ",".join(filters)
