@@ -29,7 +29,7 @@ Clothes: recolour textures for colour changes (free). A different garment shape 
 
 ## 3. Look (client's words, all mandatory)
 - Bright, colourful, glossy: orange/teal, warm subjects on cool backgrounds, crisp specular highlights, soft bloom, AgX Punchy + grade.
-- **Sky = plain saturated blue gradient (#17B2E4–#31B7E8), NO CLOUDS.**
+- **Sky = THE client's approved sky-blue GRADIENT (light #5CCFF5 near the horizon/behind the subject → deep #0E8FCF at the top/edges), NO CLOUDS.** Same gradient as `blender/characters/cast/` backdrop images. Not a flat single blue.
 - No location (character "in nowhere"): sky-blue radial gradient backdrop (#5CCFF5 centre → #0E8FCF edge).
 - Interiors: walls in blue/teal tones, bright, practical lights.
 - **Skin must look like the cast images**: not darkened, not orange. Key light on faces. Grade must not shift skin.
