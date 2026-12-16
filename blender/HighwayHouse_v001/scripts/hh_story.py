@@ -66,8 +66,8 @@ FEND = 2543
 # (frame, morning, day, dusk, night, strength, rot, sun_energy, sun_elev, sun_az)
 SKY = [
     # S1 golden-hour opener (sun low and orange), interior bulb on
-    (1, 0, 1, 0.3, 0, 1.0, 0.0, 6.0, 16, 255),
-    (180, 0, 1, 0.3, 0, 1.0, 0.0, 6.0, 16, 255),
+    (1, 0, 1, 0.3, 0, 0.55, 0.0, 7.5, 16, 255),     # opener: strong low sun, weak sky fill = real contrast, no haze
+    (180, 0, 1, 0.3, 0, 0.55, 0.0, 7.5, 16, 255),
     (230, 0, 1, 0, 0, 1.3, 0.3, 4.6, 24, 110),       # rewind lands in a bright morning
     (637, 0, 1, 0, 0, 1.3, 0.3, 4.6, 24, 110),
     (660, 0, 1, 0, 0, 1.3, 1.0, 4.8, 40, 150),
@@ -91,8 +91,8 @@ SKY = [
     (2065, 0, 1, 1, 1, 0.35, 7.4, 0.4, 35, 200),
     (2085, 0, 1, 0, 0, 1.3, 7.6, 4.6, 22, 110),      # S11 morning packing
     (2240, 0, 1, 0, 0, 1.3, 7.6, 4.6, 22, 110),
-    (2330, 0, 1, 0.3, 0, 1.0, 7.6, 6.0, 16, 250),      # S12 golden hour (matches the opener)
-    (FEND, 0, 1, 0.3, 0, 1.0, 7.6, 6.0, 15, 255),
+    (2330, 0, 1, 0.3, 0, 0.55, 7.6, 7.5, 16, 250),      # S12 golden hour (matches the opener)
+    (FEND, 0, 1, 0.3, 0, 0.55, 7.6, 7.5, 15, 255),
 ]
 
 def key_sky(w, sun, S):
@@ -157,9 +157,9 @@ def build_time(sc, sun, LMP, lamps, P):
         set_interp(idb, "LINEAR")
     # film exposure per stretch (bright, clean look; nights and interiors lifted)
     vs = sc.view_settings
-    for f, ev in ((1, 0.35), (176, 0.35), (215, 0.4), (250, 0.15), (520, 0.15), (540, 0.4), (680, 0.4), (700, 0.15),
+    for f, ev in ((1, -0.1), (176, -0.1), (215, 0.4), (250, 0.15), (520, 0.15), (540, 0.4), (680, 0.4), (700, 0.15),
                   (1370, 0.15), (1440, 0.6), (1480, 0.7), (1870, 0.7), (1890, 0.9), (2050, 0.9), (2085, 0.4), (2245, 0.4),
-                  (2275, 0.2), (2330, 0.3), (FEND, 0.35)):
+                  (2275, 0.2), (2330, -0.05), (FEND, -0.1)):
         vs.exposure = ev; vs.keyframe_insert("exposure", frame=f)
     if sc.animation_data and sc.animation_data.action:
         set_interp(sc, "LINEAR")

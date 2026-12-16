@@ -32,6 +32,7 @@ for o in [lamp_src] + list(lamp_src.children_recursive):
     bpy.data.objects.remove(o)
 H = HH.build_house(C_HOUSE, C_INT)
 HH.fix_stretched_uvs(bpy.data.objects["House"])   # stretched-texel stripe on the facade
+hh_look.brighten_facade(bpy.data.objects["House"])
 STR = HH.build_outside_stair(C_HOUSE, H)
 HH.build_roof(C_HOUSE)
 HH.build_dressing(C_HOUSE, C_INT)

@@ -115,8 +115,8 @@ def build_excavator(c):
     upper.parent = slew; upper.location = (0.6, 0, -1.05)
     return root, slew
 
-PALETTE = [(0.75, 0.76, 0.78), (0.05, 0.05, 0.06), (0.55, 0.05, 0.04), (0.9, 0.9, 0.88), (0.12, 0.2, 0.38),
-           (0.35, 0.36, 0.37), (0.62, 0.58, 0.5), (0.08, 0.25, 0.15)]
+PALETTE = [(0.8, 0.04, 0.03), (0.95, 0.72, 0.02), (0.04, 0.22, 0.75), (0.92, 0.92, 0.9), (0.8, 0.04, 0.03),
+           (0.95, 0.72, 0.02), (0.04, 0.22, 0.75), (0.92, 0.92, 0.9)]   # client: red, yellow, blue, white
 
 def proxy_meshes(c, L):
     """Decimated hatchback copies tinted to several paints (+ a box truck) for traffic."""
@@ -161,7 +161,7 @@ def proxy_meshes(c, L):
 
 PATH_LEN = 2 * E.XR
 
-def build_traffic(c, L, rng, n_per_lane=11):
+def build_traffic(c, L, rng, n_per_lane=20):
     """Cars on 6 lane paths, offsets baked later from a traffic clock. Returns list of car dicts."""
     car_meshes, van_meshes = proxy_meshes(c, L)
     paths = {}

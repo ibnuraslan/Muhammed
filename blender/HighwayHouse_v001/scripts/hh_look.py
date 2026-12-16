@@ -6,6 +6,12 @@ from hh_common import fcurves, set_interp
 def grade(sc, sat=1.22):
     vs = sc.view_settings
     vs.view_transform = "AgX"; vs.look = "AgX - Punchy"
+    # client: 'faded' intro -> extra contrast (true blacks, bright highlights) via the view curve (no compositor needed)
+    vs.use_curve_mapping = True
+    cu = vs.curve_mapping.curves[3]
+    cu.points[0].location = (0.0, 0.0); cu.points[1].location = (1.0, 1.0)
+    cu.points.new(0.22, 0.16); cu.points.new(0.75, 0.82)
+    vs.curve_mapping.update()
     # NOTE: the 5.2 compositor needs a GPU/EGL context (aborts headless), so the +sat grade is applied in post
     # (ffmpeg eq=saturation / PIL) on the rendered frames. See post_grade.py.
     sc.render.use_compositing = False
@@ -83,3 +89,16 @@ def rim_lights(sc, chars, C, step=4, energy=90.0):
     for o, rig, body in rims:
         set_interp(o, "LINEAR"); set_interp(o.data, "CONSTANT")
     return rims
+
+
+def brighten_facade(obj, cream=(0.96, 0.9, 0.78), amount=0.45):
+    """Client: bright white/cream facade. Lighten the Tripo house albedo toward cream (keeps the texture detail)."""
+    m = obj.data.materials[0]; nt = m.node_tree
+    bsdf = [n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"][0]
+    if not bsdf.inputs["Base Color"].links:
+        return
+    src = bsdf.inputs["Base Color"].links[0].from_socket
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "SCREEN"
+    mix.inputs["Factor"].default_value = amount
+    nt.links.new(src, mix.inputs["A"]); mix.inputs["B"].default_value = (*cream, 1)
+    nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])

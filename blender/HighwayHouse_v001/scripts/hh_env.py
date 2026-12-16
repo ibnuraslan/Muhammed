@@ -59,7 +59,7 @@ def deck_material():
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 10
     nz2 = N.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 0.05
     cr = N.new("ShaderNodeValToRGB"); L.new(nz.outputs["Fac"], cr.inputs[0])
-    cr.color_ramp.elements[0].color = (0.05, 0.05, 0.055, 1); cr.color_ramp.elements[1].color = (0.13, 0.13, 0.135, 1)
+    cr.color_ramp.elements[0].color = (0.025, 0.025, 0.028, 1); cr.color_ramp.elements[1].color = (0.07, 0.07, 0.075, 1)   # dark asphalt
     soft = N.new("ShaderNodeMix"); soft.data_type = "RGBA"; soft.inputs["Factor"].default_value = 0.65
     L.new(col_src0, soft.inputs["A"]); L.new(cr.outputs[0], soft.inputs["B"])
     col_src = soft.outputs["Result"]
@@ -86,10 +86,13 @@ def deck_material():
     # dirt
     dirt_img = [n for n in bpy.data.materials["DirtGround"].node_tree.nodes if n.type == "TEX_IMAGE"] if "DirtGround" in bpy.data.materials else []
     dirt = N.new("ShaderNodeRGB"); dirt.outputs[0].default_value = (0.23, 0.17, 0.11, 1)
-    paint = N.new("ShaderNodeRGB"); paint.outputs[0].default_value = (0.85, 0.85, 0.8, 1)
+    paint = N.new("ShaderNodeRGB"); paint.outputs[0].default_value = (0.95, 0.95, 0.93, 1)
+    yel = N.new("ShaderNodeRGB"); yel.outputs[0].default_value = (0.95, 0.62, 0.02, 1)
+    yfac = band(1.45, 0.08)   # inner edge line is yellow
     mk = mul(marks, rv.outputs[0])
     mix1 = N.new("ShaderNodeMix"); mix1.data_type = "RGBA"
-    L.new(mk, mix1.inputs["Factor"]); L.new(col_src, mix1.inputs["A"]); L.new(paint.outputs[0], mix1.inputs["B"])
+    pmix = N.new("ShaderNodeMix"); pmix.data_type = "RGBA"; L.new(yfac, pmix.inputs["Factor"]); L.new(paint.outputs[0], pmix.inputs["A"]); L.new(yel.outputs[0], pmix.inputs["B"])
+    L.new(mk, mix1.inputs["Factor"]); L.new(col_src, mix1.inputs["A"]); L.new(pmix.outputs["Result"], mix1.inputs["B"])
     mix2 = N.new("ShaderNodeMix"); mix2.data_type = "RGBA"
     L.new(rv.outputs[0], mix2.inputs["Factor"]); L.new(dirt.outputs[0], mix2.inputs["A"]); L.new(mix1.outputs["Result"], mix2.inputs["B"])
     L.new(mix2.outputs["Result"], bsdf.inputs["Base Color"])
@@ -300,8 +303,8 @@ def build_ground(c):
     S = 700
     g = mesh_obj("Ground", [(-S, -S, 0), (S, -S, 0), (S, S, 0), (-S, S, 0)], [(0, 1, 2, 3)], c, pm)
     # island floor (packed earth/gravel) slightly above
-    yard_m = ph_material("gravel_ground_01", 0.35, "YardGravel")
-    ph_tint(yard_m, (1.25, 1.12, 0.95))
+    yard_m = ph_material("leafy_grass", 0.4, "YardLawn")      # client: vivid green lawn, not tan dirt
+    ph_tint(yard_m, (0.9, 1.35, 0.6))
     xs = [x for x in xs_samples() if abs(x) < LTIP]
     verts, faces, uvs = [], [], []
     for x in xs:
