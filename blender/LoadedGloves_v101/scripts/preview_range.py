@@ -4,10 +4,10 @@ Rendering in ranges lets changed shots be re-rendered and spliced (LESSONS_LEARN
 Motion blur is off in the preview only (render time); the .blend keeps it on for the final."""
 import bpy, sys, time
 a = sys.argv[sys.argv.index("--") + 1:]
-out, f0, f1 = a[0], int(a[1]), int(a[2]); step = int(a[3]) if len(a) > 3 else 2
+out, f0, f1 = a[0], int(a[1]), int(a[2]); step = int(a[3]) if len(a) > 3 else 2; SAMPLES = int(a[4]) if len(a) > 4 else 4
 sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
-r.engine = 'CYCLES'; sc.cycles.samples = 4; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+r.engine = 'CYCLES'; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 r.use_simplify = True; r.simplify_subdivision_render = 0
 r.use_motion_blur = False; r.use_persistent_data = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'JPEG'

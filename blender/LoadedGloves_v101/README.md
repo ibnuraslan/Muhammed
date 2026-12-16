@@ -2,9 +2,9 @@
 
 | File | What it is |
 |---|---|
-| `LoadedGloves_v101_60fps.blend` | Packed render file (git LFS): 1080×1920, 60 fps, Cycles, AgX Punchy, frames **1–3780** (63.0 s), camera `CAM_Main`. |
-| `preview/LoadedGloves_v101_preview_540x960_30fps.mp4` | The watched moving preview (Cycles 4 samples + OIDN, every 2nd frame), with the script as captions (no VO yet). |
-| `TIMING.md` | Beat table: sentence → start/end frame (2.5 words/s + 0.5 s per break). Use it to retime to the client VO. |
+| `LoadedGloves_v101_60fps.blend` | Packed render file (git LFS): 1080×1920, 60 fps, Cycles, AgX Punchy, frames **1–2857** (47.6 s), timed to the client VO (VO strip in the sequencer), camera `CAM_Main`. |
+| `preview/LoadedGloves_v101_preview_540x960_30fps.mp4` | The watched moving preview (Cycles 2 samples + OIDN, every 2nd frame), with the client VO, on-screen SFX (studio CC0 library) and captions. |
+| `TIMING.md` | Beat table on the client VO; `C33.anchors.json` = the warp used. |
 | `SETTINGS.md` | Render settings read back from the file. |
 | `CREDITS.md` | CC-BY credit block for the video description. |
 | `scripts/` | Rebuild scripts (see below). |
@@ -13,20 +13,20 @@
 Director plan: `blender/director/plans/LoadedGloves_PLAN.md`.
 
 ## Story staging (one continuous camera)
-1. **Hook (0–6 s):** slow-motion red glove into Leo's cheek, sweat spray, a capped cut-away of the glove flashes a white hard core (no x-ray, rule 13); Leo staggers, Adam lands jab–cross.
-2. **Father (6.5–14.5):** Harold at ringside, palms on the apron, leaning in, head tilting; the camera orbits round him to the fight.
-3. **Grab (15–21):** fight over, Adam celebrates, Harold walks into the ring and takes the red glove in both palms (flat palms on the sides: the cleanest real contact).
-4. **It felt wrong (21.5–22.7):** push in, the glove squeezes in far too easily (shape key).
-5. **Thinner (23.2–27.2):** arc round the grip, past to Leo's fat gold gloves; Benny walks in protesting (palms out, no contact); Adam pulls the glove free after Harold's hands open.
-6. **Officials (27.7–32.9):** the official (Mia) at the ringside table, palms flat; the slit glove with thin padding and pulled-out stuffing.
-7. **Too late (33.4–38.2):** rise toward Leo on his stool, head bowed, gloves off.
-8. **Vision (38.7–44.7):** over his shoulder, 1.1 s blurred double vision (compositor double image + defocus); he walks off with Harold; the gold gloves stay by the stool.
-9. **Prison + ban (45.2–50.8):** tilt into the light rig, into the sky-blue gradient set: Adam and Benny cuffed (heads bowed), bars slide shut, licences stamped BANNED, gavel at rest.
-10. **Confession (51.3–61.8):** evidence tray: both gloves split open: red = thin foam + white plaster-hardened wrap, gold = thick foam. Whip back to frame 1 (loop).
+1. **Hook (0–5.7 s):** slow-motion red glove into Leo's cheek, sweat spray, a capped cut-away of the glove flashes a white hard core (no x-ray, rule 13); Leo staggers, Cole lands jab–cross.
+2. **Father (5.7–13.1):** Harold at ringside, palms on the apron, leaning in, head tilting; the camera orbits round him to the fight.
+3. **Grab (13.1–17.6):** fight over, Cole celebrates, Harold walks into the ring and takes the red glove in both palms (flat palms on the sides: the cleanest real contact).
+4. **It felt wrong (17.6–19.1):** push in, the glove squeezes in far too easily (shape key).
+5. **Thinner (19.1–21.9):** arc round the grip, past to Leo's fat gold gloves; Frank walks in protesting (palms out, no contact); Cole pulls the glove free after Harold's hands open.
+6. **Officials (21.9–26.6):** the official (Mia) at the ringside table, palms flat; the slit glove with thin padding and pulled-out stuffing.
+7. **Too late (26.6–30.2):** rise toward Leo on his stool, head bowed, gloves off.
+8. **Vision (30.2–35.2):** over his shoulder, 1.1 s blurred double vision (compositor double image + defocus); he walks off with Harold; the gold gloves stay by the stool.
+9. **Prison + ban (35.2–39.6):** tilt into the light rig, into the sky-blue gradient set: Cole and Frank cuffed (heads bowed), bars slide shut, licences stamped BANNED, gavel at rest.
+10. **Confession (39.6–47.6):** evidence tray: both gloves split open: red = thin foam + white plaster-hardened wrap, gold = thick foam. Whip back to frame 1 (loop).
 
 ## Cast and wardrobe
-Leo Hartley = injured boxer (tee recoloured white, chinos recoloured to gold satin trunks, gold gloves). Adam Shah = winner (tee black, jeans red satin, red gloves 16 % thinner).
-Benny Walsh = Adam's trainer (maroon tee). Harold Pickett = Leo's father (the script's father; the referee is omitted, nothing in the script needs one). Mia Chen = the official.
+(Client-approved cast change, Dec 16.) Leo Hartley = injured boxer (tee recoloured white, chinos to gold satin trunks, gold gloves). Cole Maddox = the winner (black tee, jeans recoloured to red satin trunks, red gloves 16 % thinner).
+Frank Doyle = Cole's trainer (green sweatshirt). Harold Pickett = Leo's father (the script's father; the referee is omitted, nothing in the script needs one). Mia Chen = the official.
 Faces are the fixed Tripo expressions: emotion is staged with head angle/posture (bowed heads in cuffs, Leo's head down on the stool), no face close-ups on sad beats.
 
 ## Rebuild
@@ -35,8 +35,10 @@ blender -b --python scripts/prep (prep.py in the session scratch: decimate GLB t
 blender -b <name>_prep.blend --python scripts/rig_cast.py -- <name>_rig.blend joints_<name>.json <name> -90
 blender -b --python scripts/build_set.py -- <work_dir> set.blend
 blender -b set.blend --python scripts/animate.py -- anim.blend
+blender -b anim.blend --python ../../pipeline/retime_to_vo.py -- C33.anchors.json ../briefs/batch3/vo/C33_VO.mp3 ret.blend
+blender -b ret.blend --python scripts/finalize.py -- LoadedGloves_v101_60fps.blend   (renames the adam/benny rig slots to cole/frank)
 blender -b anim.blend --python scripts/preview_range.py -- OUT START END 2
-python3 scripts/captions.py preview.mp4 preview_captioned.mp4
+python3 scripts/captions.py preview.mp4 captioned.mp4 && python3 scripts/mix_audio.py captioned.mp4 C33_VO.mp3 <sfx_dir> final.mp4
 ```
 `work_dir` holds the rigs, `glove.blend` (the Sketchfab glove, both halves joined) and the downloaded assets (`dl/<sketchfab uid>/m.glb`, `ph/<polyhaven id>/`).
 The checks ran on a copy with MPFB bone names (`scripts/make_check_copy.py`).

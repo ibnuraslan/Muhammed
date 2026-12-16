@@ -237,7 +237,7 @@ CHEEK = c2w((0.055, -0.10, 1.70 - 0.03), L0, -90)
 def adam_pose(f):
     loc, rz = wA.root(f)
     sp = feet_spec(wA, f, loc, rz)
-    sh = V(c2w((-0.17, 0.0, 1.42 - 0.03), loc, rz))
+    sh = V(c2w((-0.20, 0.0, 1.49 - 0.03), loc, rz))
     if f <= 140:
         # slow-motion cross: wrist travels to the cheek by 25, follows through slightly, retracts from 104
         tgt_full = V(CHEEK) - (V(CHEEK) - sh).normalized() * (GLOVE_FRONT + 0.01)

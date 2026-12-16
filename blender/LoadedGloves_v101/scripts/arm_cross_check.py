@@ -14,11 +14,11 @@ sc = bpy.context.scene; cam = sc.camera
 for o in bpy.data.objects:
     if o.type == 'MESH': o.hide_viewport = True   # bones only: fast
 RIGS = [o for o in bpy.data.objects if o.type == 'ARMATURE' and 'forearm.L' in o.pose.bones]
-TORSO_R = {'benny': 0.19, 'harold': 0.12, 'mia': 0.12}
-GLOVED = {'leo': (1, 1899), 'adam': (1, 2699)}
+TORSO_R = {'frank': 0.20, 'harold': 0.12, 'mia': 0.12}
+GLOVED = {'leo': (1, 1440), 'cole': (1, 2060)}
 INTENDED = [  # (frame range, hand owner, other) contacts that are the story
-    ((15, 110), 'adam', 'leo'), ((200, 255), 'adam', 'leo'), ((610, 645), 'adam', 'leo'),
-    ((1180, 1600), 'harold', 'adam'), ((1180, 1600), 'adam', 'harold')]
+    ((13, 97), 'cole', 'leo'), ((175, 228), 'cole', 'leo'), ((530, 566), 'cole', 'leo'),
+    ((965, 1285), 'harold', 'cole'), ((965, 1285), 'cole', 'harold')]   # frames on the VO timeline
 def seg_dist(p1, q1, p2, q2):
     best = 1e9
     for i in range(9):

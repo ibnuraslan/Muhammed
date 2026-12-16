@@ -377,10 +377,9 @@ recolor(leo_b, [
     {'hue': (0.52, 0.75), 'sat': (0.2, 1.01), 'z': (0.47, 0.86), 'target': (0.86, 0.88, 0.9), 'gain': 2.6},
     {'z': (0.04, 0.53), 'xabs': (-0.1, 0.30), 'sat': (0.12, 0.75), 'hue': (0.04, 0.2), 'val': (0.25, 1.01), 'target': GOLD, 'gain': 1.35, 'rough': 0.22},
 ], bruise={'gen': gen_of(leo_b, (0.052, -0.095, 1.705)), 'r': 0.07})
-# Adam: grey tee -> black tee, jeans -> red satin trunks
+# Cole Maddox (in the 'adam' rig slot): black tee as is, dark jeans -> red satin trunks
 recolor(adam_b, [
-    {'notskin': True, 'z': (0.50, 0.85), 'xabs': (-0.1, 0.40), 'target': (0.05, 0.05, 0.06), 'gain': 0.9},
-    {'hue': (0.5, 0.72), 'sat': (0.15, 1.01), 'z': (0.04, 0.55), 'target': RED, 'gain': 2.0, 'rough': 0.22},
+    {'notskin': True, 'z': (0.04, 0.53), 'xabs': (-0.1, 0.40), 'target': RED, 'gain': 2.6, 'rough': 0.22},
 ])
 for nm, ao in (('leo', leo), ('adam', adam)):
     pass
