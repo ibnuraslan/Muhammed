@@ -33,6 +33,7 @@ Never restart from zero. Build on what these files already know, and write back 
   clear of the caption band.
 - **Hands and contacts** are the studio's most-rejected fault: plan grips, touches and hand-overs so they can be
   staged cleanly (visible fist round the object, camera on the hand side, no fingers through props or bodies).
+- **Never open dark.** Frame 1 must be bright, readable and striking. Avoid night scenes unless the story requires them, and light them well.
 - **No static holds over ~2 s.** No camera inside meshes. No black or blank frames.
 - **Render budget:** ≤120 s/frame at full resolution on CPU. Prefer clever staging over heavy simulation.
 - Facts must be accurate. Never trade accuracy for a gag. Keep secondary stories subdued on serious or tragic subjects.

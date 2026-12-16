@@ -255,3 +255,11 @@ When in doubt, leave it out; the bed and the VO carry the film.
 - SFX: the reference uses smooth, well-timed SFX for almost every on-screen action, and that boosts retention. Ours are too sparse.
   New rule: give every visible action its own synced, clean SFX, without overloading. The "visible source only" rule still applies.
 - Scene planning now goes through the Visual Storytelling & Retention Director (blender/director/) before any build.
+
+## Client feedback on the C32 HQ pilot preview (Dec 16 2026)
+- **Never open on a dark frame.** The first 1–2 s must be bright, readable and striking. Dark = instant swipe-away. Avoid dark night scenes generally.
+- **Prop handling must read naturally:** crouch with bent knees to pick things up, real finger grips, a two-hand open, the item shown to the camera.
+- **Animals and characters need visible entrances.** Nothing pops in from nowhere, and the hen is established early.
+- **Walks must be real mocap with foot locking:** no sliding, natural arm swing, age-appropriate posture.
+- **Beds read as beds:** frame, mattress, pillow under the head, blanket.
+- Empty sets and dull lighting read as "poor quality", even with realistic characters.
