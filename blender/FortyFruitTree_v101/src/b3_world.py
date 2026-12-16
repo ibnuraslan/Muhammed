@@ -334,9 +334,12 @@ def sample(f):
             return out[0], out[1], lens, fs
     return K[-1][1], K[-1][2], K[-1][3], K[-1][4]
 foc = bpy.data.objects.new("CamFocus", None); link(foc); cam.data.dof.focus_object = foc
+prev_e = None
 for f in range(1, 3091):
     eye, tgt, lens, fs = sample(f)
-    cam.location = eye; cam.rotation_euler = (tgt - eye).to_track_quat('-Z', 'Y').to_euler()
+    cam.location = eye
+    e_ = (tgt - eye).to_track_quat('-Z', 'Y').to_euler('XYZ', prev_e) if prev_e else (tgt - eye).to_track_quat('-Z', 'Y').to_euler()
+    cam.rotation_euler = e_; prev_e = e_.copy()   # continuous eulers: no 360-degree wrap (motion blur would smear a full spin)
     cam.data.lens = lens; cam.data.dof.aperture_fstop = fs; foc.location = tgt
     cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
     cam.data.keyframe_insert("lens", frame=f); cam.data.dof.keyframe_insert("aperture_fstop", frame=f); foc.keyframe_insert("location", frame=f)
