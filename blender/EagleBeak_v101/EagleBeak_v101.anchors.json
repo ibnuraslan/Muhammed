@@ -1,0 +1,77 @@
+{
+ "fps": 60,
+ "end": 1735,
+ "note": "Already timed to the client VO (C21_VO.mp3). Identity anchors (old=new); use them only if the VO is re-recorded.",
+ "anchors": [
+  [
+   1,
+   1,
+   null
+  ],
+  [
+   29,
+   29,
+   null
+  ],
+  [
+   170,
+   170,
+   null
+  ],
+  [
+   249,
+   249,
+   null
+  ],
+  [
+   425,
+   425,
+   null
+  ],
+  [
+   578,
+   578,
+   null
+  ],
+  [
+   764,
+   764,
+   null
+  ],
+  [
+   865,
+   865,
+   null
+  ],
+  [
+   965,
+   965,
+   null
+  ],
+  [
+   1160,
+   1160,
+   null
+  ],
+  [
+   1262,
+   1262,
+   null
+  ],
+  [
+   1389,
+   1389,
+   null
+  ],
+  [
+   1549,
+   1549,
+   null
+  ],
+  [
+   1735,
+   1735,
+   null
+  ]
+ ]
+}
