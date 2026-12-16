@@ -35,6 +35,7 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 | Film | Character | Moment | Gag / role | Payoff / open thread |
 |---|---|---|---|---|
 | HighwayHouse (C32, Batch 3 HQ pilot) | none | – | no DCU characters, on hold (client, Dec 16 2026) | – |
+| MimePolice (C31, HQ v2) | none | – | no DCU or recurring background characters (client rule) | – |
 
 ## Gag & mystery ledger (open threads to pay off later)
 | Opened in | Thread | Status |

@@ -53,3 +53,6 @@ Status: seeded from general craft and our own 100+ films. Reference-video findin
 - **VI-121** · #secondary #mirror · An animal mirror: a small animal copies the hero's choices and emotions one beat later, and its final pose matches his. · A mute second track that adds comedy without competing with the fact, and lands the ending twice. · Keep it under the hero in scale and loudness; skip it on tragic subjects. · HighwayHouse plan
 
 - **VI-122** · #secondary #attention · REJECTED by the client: an independent animal side story (the C32 hen) splits attention from the VO. Secondary action must reinforce the current narrated beat. · client feedback
+
+- **VI-123** · #callback #primary · The hook's culprit returns as the punished party: C31's briber in the red car is the speeder the thumbs-down cards stop. · Closes the story on the primary line, no side gag needed, and the same car rewards a rewatch. · Give the car or prop a unique colour so it reads instantly. · MimePolice plan
+- **VI-124** · #performance #fixedface · With fixed-smile Tripo faces, put "disapproval/shame" on the back or profile (head shake, slumped shoulders, head down) and keep fronts for beats where a smile fits (laughing crowd, mime bow). · Avoids a face that contradicts the beat without an expression kit. · MimePolice plan
