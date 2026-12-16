@@ -320,13 +320,11 @@ def _hand_axes(arm, ob):
     for side, sg in (("L", 1), ("R", -1)):
         hb = arm.data.bones[f"hand.{side}"]
         pv = co[_group_verts(ob, [f"hand.{side}"])]
-        d0, n0 = _pca(pv)
+        _, n0 = _pca(pv)                                 # thinnest axis = palm normal (robust)
         bd = (hb.tail_local - hb.head_local).normalized()
-        if d0.dot(bd) < 0:
-            d0 = -d0
         if n0.x * sg > 0:
             n0 = -n0                                     # palm faces the body centre in the rest pose
-        n0 = (n0 - d0 * n0.dot(d0)).normalized()
+        d0 = (bd - n0 * bd.dot(n0)).normalized()
         arm[f"hand_d0_{side}"] = tuple(d0); arm[f"hand_n0_{side}"] = tuple(n0)
         fv = co[_group_verts(ob, [f"fingers.{side}"])]
         fd, _ = _pca(fv)
