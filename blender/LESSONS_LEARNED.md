@@ -249,3 +249,9 @@ When in doubt, leave it out; the bed and the VO carry the film.
 - Never burn the credit line over the whole video, and never as a long multi-line block that distracts.
 - Show it for 5 seconds only, from (end - 10 s) to (end - 5 s). Leave the last 5 seconds clean.
 - Small text, centred near the bottom, under the captions.
+
+## Client feedback: the quality gap to the reference channel (Dec 16 2026)
+- The client rates our films at about 10% of the reference channel. The gaps are styling, detail, animation, SFX and scene planning.
+- SFX: the reference uses smooth, well-timed SFX for almost every on-screen action, and that boosts retention. Ours are too sparse.
+  New rule: give every visible action its own synced, clean SFX, without overloading. The "visible source only" rule still applies.
+- Scene planning now goes through the Visual Storytelling & Retention Director (blender/director/) before any build.

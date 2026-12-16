@@ -1,7 +1,7 @@
 # Da Kras Cinematic Universe (DCU)
 Recurring background characters, gags and mysteries that regulars learn to look for.
 Rules: never forced, unpredictable, a maximum of 1–2 per film, never on tragic subjects (use subtle continuity only),
-and always original. Status of the entries below: **PROPOSED**. They need client approval before first use.
+and always original. Status of the entries below: **ON HOLD** (client, Dec 16 2026). Do not use them in any film until the client reopens this.
 
 ## Main character
 ### DaKras (the host character)

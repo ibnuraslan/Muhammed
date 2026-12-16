@@ -24,8 +24,11 @@ Never restart from zero. Build on what these files already know, and write back 
 - **One continuous camera.** Do not cut. "Transitions" are motivated camera moves: whip, push-through, match-move,
   rack focus, an object wiping the lens, a pull-out revealing a new space.
 - **Style:** bright, clean, stylised-realistic CGI (STYLE_ANIMATED.md). No gore, no realistic wounds, no photo-real grime.
-- **Sound effects:** only for sources visible on screen. No bells, phone rings, clocks, heartbeats, sirens or gasps
-  used to illustrate narration.
+- **Sound design (client, Dec 16 2026: the benchmark is the reference channel):** give almost every visible action its own
+  smooth, well-timed SFX (footsteps, grabs, cloth, impacts, whooshes on camera moves, small object sounds). Sync them to the
+  exact frame, keep them clean and balanced under the VO, and never overload. Every SFX must come from something visible on
+  screen: no bells, phone rings, clocks, heartbeats, sirens or gasps used to illustrate narration. Field 14 of each shot
+  lists the SFX per action, with its frame.
 - **Captions** sit at mid-lower frame and the **DA KRAS FILMS logo** must read clearly for ≥1.5 s. Keep the key action
   clear of the caption band.
 - **Hands and contacts** are the studio's most-rejected fault: plan grips, touches and hand-overs so they can be
