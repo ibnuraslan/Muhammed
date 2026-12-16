@@ -275,3 +275,8 @@ When in doubt, leave it out; the bed and the VO carry the film.
 - Secondary or background action is allowed only if it **reinforces the beat being narrated right now**
   (for example, cups rattling as the VO says "shake", or traffic thickening as it says "traffic started").
 - **NO side gags at all** (client, final word). Every frame shows the narrated story only.
+
+## MANDATORY style gate (Dec 16 2026)
+- `python3 blender/style/style_check.py <frames or preview.mp4>` must PASS (≥4/5 metrics) before any client preview.
+  It measures saturation, vivid area, contrast, highlights and cool-blue presence against the 12 reference videos.
+  The rejected C32 scored 0/5. Read blender/style/STYLE_BIBLE.md before lighting any film.
