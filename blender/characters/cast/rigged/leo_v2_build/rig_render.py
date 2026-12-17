@@ -2,6 +2,7 @@
 Character faces +X, left = +Y, up = +Z (armature space == world, armature unrotated).
 """
 import bpy, sys, math, os
+import os as _os2
 from mathutils import Vector, Matrix, Quaternion
 
 argv = sys.argv[sys.argv.index('--') + 1:]
@@ -14,6 +15,7 @@ os.makedirs(OUT, exist_ok=True)
 if GLB.endswith('.blend'):
     bpy.ops.wm.open_mainfile(filepath=GLB)
     arm = bpy.data.objects['Leo_Rig']; body = bpy.data.objects['Leo_Body']
+    if _os2.environ.get('DQS'): body.modifiers['Armature'].use_deform_preserve_volume = True
     import os as _o
     if _o.environ.get('NONORM'): exec(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'nonorm_all.py')).read())
     for o in bpy.data.objects:
@@ -168,8 +170,18 @@ def pose_F():  # walking stride: left leg forward, right arm forward
     ground()
 
 
+def pose_G():  # arms 45 deg down from horizontal
+    for s, y in (('L', 1), ('R', -1)):
+        aim(f'{s}_Upperarm', (0, y * 0.7071, -0.7071)); aim(f'{s}_Forearm', (0, y * 0.7071, -0.7071)); aim(f'{s}_Hand', (0, y * 0.7071, -0.7071))
+
+
+def pose_H():  # arms straight forward
+    for s, y in (('L', 1), ('R', -1)):
+        aim(f'{s}_Upperarm', (1, 0.12 * y, 0)); aim(f'{s}_Forearm', (1, 0.05 * y, 0)); aim(f'{s}_Hand', (1, 0.03 * y, 0))
+
+
 POSES = [('A', 'T-pose', pose_A), ('B', 'Arms overhead', pose_B), ('C', 'Deep squat', pose_C),
-         ('D', '60deg torso+head turn', pose_D), ('E', 'Elbows 120 + fists', pose_E), ('F', 'Walk stride', pose_F), ('R', 'Rest', lambda: None)]
+         ('D', '60deg torso+head turn', pose_D), ('E', 'Elbows 120 + fists', pose_E), ('F', 'Walk stride', pose_F), ('R', 'Rest', lambda: None), ('G', 'Arms 45 down', pose_G), ('H', 'Arms forward', pose_H)]
 
 # ---------------- scene ----------------
 sc.render.engine = 'CYCLES'
@@ -223,7 +235,7 @@ def frame(view, close=None):
     upd()
     ev = body.evaluated_get(bpy.context.evaluated_depsgraph_get())
     bb = [body.matrix_world @ Vector(c) for c in ev.bound_box]
-    ang = 0 if view == 'front' else math.radians(40)
+    ang = {'front': 0, 'q34': math.radians(40), 'side': math.radians(70)}[view]
     dirv = Vector((math.cos(ang), math.sin(ang), 0))
     if close:
         c, half_h = close
@@ -240,6 +252,7 @@ def frame(view, close=None):
     cam.rotation_euler = (-dirv).to_track_quat('-Z', 'Y').to_euler()
 
 
+CLOSEUPS_SH = {k: [('sh_front', 'Spine02', 0.15, 'front'), ('sh_34', 'Spine02', 0.15, 'q34'), ('sh_side', 'L_Upperarm', 0.10, 'side')] for k in 'ABGH'}
 CLOSEUPS = {  # pose -> list of (tag, bone for centre, half-height, view)
     'A': [('shoulders', 'Spine02', 0.16, 'front')],
     'B': [('armpitL', 'L_Upperarm', 0.12, 'q34'), ('shoulders', 'Head', 0.2, 'front'), ('shoulders34', 'Head', 0.2, 'q34')],
@@ -255,7 +268,8 @@ for key, label, fn in POSES:
         continue
     reset(); fn(); upd()
     if CLOSE:
-        for tag, bn, hh, view in CLOSEUPS[key]:
+        lst = CLOSEUPS_SH.get(key, []) if _os2.environ.get('SHOULDERS') else CLOSEUPS.get(key, [])
+        for tag, bn, hh, view in lst:
             c = arm.matrix_world @ P[bn].head
             sc.render.resolution_x, sc.render.resolution_y = 720, 960
             frame(view, (c.copy(), hh))

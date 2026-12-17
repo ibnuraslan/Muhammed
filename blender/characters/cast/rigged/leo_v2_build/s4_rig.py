@@ -56,19 +56,6 @@ def smooth_cols(cols, region, iters, lam=0.5):
 def seg_t(p, a_, b_):
     d = b_ - a_; return np.clip(((p - a_) @ d) / (d @ d), -0.5, 1.5)
 
-# ---------- 1. shoulders / armpits ----------
-for s in ('L', 'R'):
-    sh = H(s + '_Upperarm')
-    dist = np.linalg.norm(co - sh, axis=1)
-    region = ss(0.075, 0.035, dist)
-    cols = [s + '_Clavicle', s + '_Upperarm', 'Spine02', 'Spine01']
-    tot0 = W[:, [gi[c] for c in cols]].sum(1)
-    smooth_cols(cols, region, 25)
-    tot1 = W[:, [gi[c] for c in cols]].sum(1)
-    sc_ = np.where(tot1 > 1e-6, tot0 / np.maximum(tot1, 1e-6), 1)   # keep the local total so other bones are untouched
-    for c in cols: W[:, gi[c]] *= np.where(region > 0, sc_, 1)
-log('shoulder weights smoothed')
-
 # ---------- 2. twist distribution ----------
 for s in ('L', 'R'):
     # upper arm: shoulder half -> UpperarmTwist01 (half twist), elbow half -> Upperarm (full twist)
@@ -84,6 +71,49 @@ for s in ('L', 'R'):
     W[:, gi[s + '_ForearmTwist01']] += wf * f
     W[:, gi[s + '_Forearm']] = wf * (1 - f)
 log('twist weights distributed')
+# ---------- 1b. arm ownership of the sleeve / upper-arm tube ----------
+VN = np.empty(n * 3); me.vertices.foreach_get('normal', VN); VN = VN.reshape(-1, 3)
+armchain = lambda s: [s + '_Upperarm', s + '_UpperarmTwist01', s + '_Forearm', s + '_ForearmTwist01']
+for s in ('L', 'R'):
+    S_, E_ = H(s + '_Upperarm'), H(s + '_Forearm')
+    d = E_ - S_; t = ((co - S_) @ d) / (d @ d)
+    r = np.linalg.norm((co - S_) - np.outer(t, d), axis=1)
+    ac = [gi[c] for c in armchain(s)]
+    aw = W[:, ac].sum(1)
+    sg = 1 if s == 'L' else -1
+    medial = (VN[:, 1] * sg < -0.25)          # arm surface facing the torso (sleeve underside / inner arm)
+    lateral_torso = (VN[:, 1] * sg > 0.25) & (aw < 0.5)
+    cand = (t > 0.2) & (t < 1.1) & (r < 0.040) & ((aw > 0.3) | medial) & ~lateral_torso
+    target = ss(0.22, 0.45, t)
+    newa = np.where(cand, np.maximum(aw, target), aw)
+    other = [j for j in range(len(names)) if j not in ac]
+    ow = W[:, other].sum(1)
+    sc_a = np.where(aw > 1e-6, newa / np.maximum(aw, 1e-6), 1.0)
+    sc_o = np.where(ow > 1e-6, np.clip(1 - newa, 0, 1) / np.maximum(ow, 1e-6), 1.0)
+    for j in ac: W[cand, j] *= sc_a[cand]
+    for j in other: W[cand, j] *= sc_o[cand]
+    log(s, 'sleeve/upper-arm verts given to the arm', int(cand.sum()))
+    # shirt side just under the armpit rides up a little with the arm (avoids a flat curtain when the arm is raised)
+    ap = S_ + np.array([-0.004, -sg * 0.012, -0.050])
+    dap = np.linalg.norm(co - ap, axis=1)
+    side = (VN[:, 1] * sg > 0.2) & (co[:, 2] < S_[2]) & ~cand
+    lift = 0.45 * ss(0.060, 0.010, dap) * side
+    jt = gi[s + '_UpperarmTwist01']
+    keep_ = 1 - lift
+    W[:, :] = W * keep_[:, None]; W[:, jt] += lift
+    log(s, 'torso-side lift verts', int((lift > 0.01).sum()))
+# ---------- 1. shoulders / armpits / deltoid (after twist split) ----------
+for s in ('L', 'R'):
+    sh = H(s + '_Upperarm')
+    dist = np.linalg.norm(co - sh, axis=1)
+    region = ss(0.085, 0.040, dist)
+    cols = [s + '_Clavicle', s + '_Upperarm', s + '_UpperarmTwist01', 'Spine02', 'Spine01']
+    tot0 = W[:, [gi[c] for c in cols]].sum(1)
+    smooth_cols(cols, region, 40)
+    tot1 = W[:, [gi[c] for c in cols]].sum(1)
+    sc_ = np.where(tot1 > 1e-6, tot0 / np.maximum(tot1, 1e-6), 1)
+    for c in cols: W[:, gi[c]] *= np.where(region > 0, sc_, 1)
+log('shoulder/deltoid weights smoothed')
 # ---------- forearm band smoothing (Tripo zipper ridge micro-relief) ----------
 fw = W[:, gi['L_Forearm']] + W[:, gi['L_ForearmTwist01']] + W[:, gi['R_Forearm']] + W[:, gi['R_ForearmTwist01']]
 band = ((fw > 0.5) & (co[:, 2] > 0.505) & (co[:, 2] < 0.632)).astype(float)
@@ -185,6 +215,24 @@ for s in ('L', 'R'):
     c = ft.constraints.new('COPY_ROTATION'); c.name = 'hand_roll'; c.target = arm; c.subtarget = s + '_Hand'
     c.target_space = 'LOCAL'; c.owner_space = 'LOCAL'; c.use_x = False; c.use_z = False; c.use_y = True
     c.mix_mode = 'ADD'; c.euler_order = 'YXZ'; c.influence = 0.55
+bpy.ops.object.mode_set(mode='EDIT')
+for s_ in ('L', 'R'):
+    cl = ebs[s_ + '_Clavicle']
+    hb = ebs.new(s_ + '_ClavicleRaise'); hb.head = cl.head; hb.tail = cl.tail; hb.roll = cl.roll; hb.parent = cl.parent; hb.use_deform = False
+bpy.ops.object.mode_set(mode='POSE')
+for s_, sg in (('L', 1), ('R', -1)):
+    hp = pbs[s_ + '_ClavicleRaise']; hp.rotation_mode = 'AXIS_ANGLE'
+    ax = arm.data.bones[s_ + '_ClavicleRaise'].matrix_local.to_3x3().inverted() @ Vector((sg * 1.0, 0, 0))
+    hp.rotation_axis_angle = (0.0, ax.x, ax.y, ax.z)
+    fc = hp.driver_add('rotation_axis_angle', 0); drv = fc.driver; drv.type = 'SCRIPTED'
+    for comp, idx in (('x', 1), ('z', 3)):
+        v = drv.variables.new(); v.name = comp; v.type = 'SINGLE_PROP'
+        v.targets[0].id_type = 'OBJECT'; v.targets[0].id = arm
+        v.targets[0].data_path = 'pose.bones["%s_Upperarm"].rotation_quaternion[%d]' % (s_, idx)
+    # lift = 1-cos(angle of the arm from rest) = 2(x^2+z^2); 60 deg -> 0.5, T-pose ~1, overhead ~2
+    drv.expression = 'min(0.349, 0.384*max(0.0, 2*(x*x+z*z) - 0.5))'
+    c = pbs[s_ + '_Clavicle'].constraints.new('COPY_ROTATION'); c.name = 'auto_raise'; c.target = arm; c.subtarget = s_ + '_ClavicleRaise'
+    c.target_space = 'LOCAL'; c.owner_space = 'LOCAL'; c.mix_mode = 'ADD'
 bpy.ops.object.mode_set(mode='OBJECT')
 # rest check: constraints must not move anything at rest
 bpy.context.view_layer.update()
@@ -195,6 +243,35 @@ for s in ('L', 'R'):
         mx = max(mx, max(abs(x) for row in dm for x in row))
 log('twist constraint rest drift', mx)
 
+# ---------- 4b. shoulder correctives driven by arm lift ----------
+co_r = np.empty(n * 3); me.shape_keys.key_blocks['Basis'].data.foreach_get('co', co_r); co_r = co_r.reshape(-1, 3)
+VNr = np.empty(n * 3); me.vertices.foreach_get('normal', VNr); VNr = VNr.reshape(-1, 3)
+fin_names = [g.name for g in lo.vertex_groups]; Wn = np.zeros((n, len(fin_names)))
+for v in me.vertices:
+    for g in v.groups: Wn[v.index, g.group] = g.weight
+for s_, sg in (('L', 1), ('R', -1)):
+    S_, E_ = H(s_ + '_Upperarm'), H(s_ + '_Forearm'); d = E_ - S_; L2 = d @ d
+    t = ((co_r - S_) @ d) / L2; foot = S_ + np.outer(t, d); rv = co_r - foot; r = np.linalg.norm(rv, axis=1)
+    aw = sum(Wn[:, fin_names.index(c)] for c in (s_ + '_Upperarm', s_ + '_UpperarmTwist01', s_ + '_Forearm', s_ + '_ForearmTwist01'))
+    R0 = 0.027
+    sleeve = (aw > 0.45) & (r > R0) & (r < 0.055)
+    ramp = ss(0.08, 0.30, t) * ss(1.10, 0.97, t)
+    newr = R0 + (r - R0) * 0.20
+    k = co_r.copy()
+    sel = sleeve & (ramp > 0)
+    k[sel] = foot[sel] + rv[sel] / r[sel][:, None] * (r[sel] + (newr[sel] - r[sel]) * ramp[sel])[:, None]
+    # deltoid: keep the shoulder cap round when the arm lifts
+    dS = np.linalg.norm(co_r - S_, axis=1)
+    cap = ss(0.055, 0.020, dS) * np.clip(VNr[:, 2], 0, 1) * ss(-0.35, -0.10, t) * ss(0.45, 0.25, t)
+    k += VNr * (0.0035 * cap)[:, None]
+    kb = lo.shape_key_add(name='shoulder_corr_' + s_, from_mix=False); kb.data.foreach_set('co', k.ravel()); kb.slider_max = 1.2
+    fc = kb.driver_add('value'); drv = fc.driver; drv.type = 'SCRIPTED'
+    for comp, idx in (('x', 1), ('z', 3)):
+        v = drv.variables.new(); v.name = comp; v.type = 'SINGLE_PROP'
+        v.targets[0].id_type = 'OBJECT'; v.targets[0].id = arm
+        v.targets[0].data_path = 'pose.bones["%s_Upperarm"].rotation_quaternion[%d]' % (s_, idx)
+    drv.expression = 'min(1.2, max(0.0, (2*(x*x+z*z) - 0.3)/0.7))'
+    log(s_, 'shoulder corrective verts: sleeve', int(sel.sum()), 'cap', int((cap > 0.01).sum()))
 for kb in me.shape_keys.key_blocks: kb.value = 0.0
 # ---------- 5. corrective smooth ----------
 csw = ss(0.845, 0.815, co[:, 2])          # off on the head/face
@@ -203,7 +280,7 @@ for val in np.unique(np.round(csw, 3)):
     if val <= 0: continue
     g.add(np.nonzero(np.round(csw, 3) == val)[0].tolist(), float(val), 'REPLACE')
 cs = lo.modifiers.get('CorrectiveSmooth') or lo.modifiers.new('CorrectiveSmooth', 'CORRECTIVE_SMOOTH')
-cs.smooth_type = 'LENGTH_WEIGHTED'; cs.iterations = 8; cs.factor = 0.5; cs.use_only_smooth = False
+cs.smooth_type = 'LENGTH_WEIGHTED'; cs.iterations = 14; cs.factor = 0.5; cs.use_only_smooth = False
 cs.vertex_group = 'CS_mask'; cs.use_pin_boundary = True; cs.rest_source = 'BIND'
 # order: Armature then CorrectiveSmooth
 bpy.ops.object.select_all(action='DESELECT'); lo.select_set(True); bpy.context.view_layer.objects.active = lo

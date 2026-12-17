@@ -80,3 +80,46 @@ This is the foundation rig for every film. The source `leo_hartley_rigged.glb` (
 - There is no tongue animation and there are no separate upper-lip or lower-lip keys beyond the visemes.
 - The 3/4 views of the hair show a small dark notch above the forehead: a fly-away Tripo curl, recoloured to hair.
 - Clothes are fused to the body, as on every Tripo model. Extreme overhead or crouched poses stretch the fabric texture.
+
+## v3 (`leo_rigged_v3.blend`): shoulder pass, after client feedback on `close_A_shoulders`
+- **X lines across the chest:** these were the v1 chunk seams, and they were already gone in v2 after the weld.
+  The chest shows no seam lines in any v2/v3 pose.
+- **Added in v3:**
+  - **Clavicle follow:** a driven helper `*_ClavicleRaise`, added to the Clavicle with Copy Rotation (ADD, local), so
+    Clavicle animation is kept. It raises the clavicle 0 → 20° as the upper arm lifts past 60°: about 9° at T-pose,
+    20° overhead. Lift is measured as `2(x²+z²)` of the Upperarm quaternion, a simple expression, so no Python auto-run
+    is needed.
+  - **Shoulder weights:** smoothed across Clavicle, Upperarm, UpperarmTwist01, Spine02 and Spine01.
+  - **Sleeve ownership:** the sleeve underside and inner arm are split from the torso side by surface normal, and the
+    sleeve tube is given fully to the arm chain. The shirt side just below the armpit rides up with the arm (≤45%).
+  - **Driven correctives:** `shoulder_corr_L/R` are driven by arm lift. They tighten the loose sleeve toward the arm and
+    push the deltoid cap outward.
+  - **Corrective Smooth:** 14 iterations.
+  - Volume-preserving (dual-quaternion) skinning was tested and rejected: it inflates the shoulders into balloons with
+    the arms forward.
+- **Shoulder sheet:** `leo_v3_shoulder_check.jpg` (T-pose, arms 45° down, overhead and forward; front, 3/4 and side).
+
+**Honest verdict:**
+
+| Pose | Verdict | Notes |
+|---|---|---|
+| Arms 45° down | **PASS** | Rounded shoulder, clean sleeve. |
+| T-pose | **WARN** | The shoulder line is continuous and the clavicles lift, but the sleeve reads as a stiff cuff with a dark inner rim, and there is a fold and a dark crease under the armpit. |
+| Arms forward | **WARN** | The back of the sleeve and deltoid look puffy. |
+| Overhead | **FAIL in close-up** | The loose sleeve and shirt side stretch into a flat sheet. |
+
+The v3 changes give only a small visible gain over v2.
+
+**Root cause:** the Tripo mesh was generated with the arms hanging at the sides, with a loose sleeve fused to the torso.
+Every lift above about 60° has to stretch fixed fabric geometry. Weights and procedural correctives cannot create the
+missing cloth.
+
+**Real fixes:**
+
+1. Regenerate Leo in Tripo from a T-pose or 45° A-pose image (arms out, fitted sleeves), then re-run this pipeline.
+   The pipeline is scripted, so this is about 1–2 h. Best option.
+2. Re-bind the current mesh in a 45° arm pose: re-pose the mesh and change the arm bones' rest pose. This halves the
+   stretch both ways, but raw Tripo clips then need retargeting rather than direct playback.
+3. Have an artist hand-sculpt corrective shapes for T-pose, overhead and forward.
+
+Until then, stage Leo with his arms below shoulder height in close shots.
