@@ -315,6 +315,9 @@ for nm_, mode in (('TeethUpper', 'head'), ('TeethLower', 'jaw'), ('Tongue', 'jaw
     elif mode == 'jaw': bind(ob, {nm('Jaw'): 1.0})
     else:
         wj_ = ss(lipz_real + 0.001 * S, lipz_real - 0.003 * S, zc); bind(ob, {nm('Jaw'): wj_, nm('Head'): 1 - wj_})
+if cfg.get('hide_teeth'):
+    for x in ('_TeethUpper', '_TeethLower', '_Tongue'):
+        o = bpy.data.objects[P + x]; o.hide_render = True; o.hide_viewport = True
 # ---------------- materials ----------------
 base = objs['Body'].data.materials[0]
 def clone_mat(name):
@@ -359,6 +362,14 @@ pat = nt.nodes.new('ShaderNodeTexImage'); pat.name = 'ShirtPattern'; pat.label =
 nt.links.new(pat.outputs['Color'], gn.inputs['Pattern'])
 gn.inputs['Shirt Colour'].default_value = tuple(cfg.get('shirt_default', [0.8, 0.5, 0.1])) + (1,)
 log('shirt swap group; mean shirt luminance', round(mean_l, 3))
+bo = objs['Body']
+if 'mouth_dark' in bo.data.attributes:
+    md_ = np.zeros(len(bo.data.polygons), np.int32); bo.data.attributes['mouth_dark'].data.foreach_get('value', md_)
+    dm = bpy.data.materials.new(P + '_MouthDark'); dm.use_nodes = True; dpr = dm.node_tree.nodes['Principled BSDF']
+    dpr.inputs['Base Color'].default_value = (0.06, 0.012, 0.012, 1); dpr.inputs['Roughness'].default_value = 0.6
+    bo.data.materials.append(dm); mi_ = len(bo.data.materials) - 1
+    bo.data.polygons.foreach_set('material_index', np.where(md_ > 0, mi_, 0).astype(np.int32))
+    log('mouth dark faces', int(md_.sum()))
 # glasses: simple frame material that can be recoloured too
 if 'Glasses' in objs:
     gm = objs['Glasses'].data.materials[0]; gp = gm.node_tree.nodes['Principled BSDF']; gp.inputs['Roughness'].default_value = 0.3

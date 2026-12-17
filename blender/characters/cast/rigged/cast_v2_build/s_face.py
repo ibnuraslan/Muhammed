@@ -336,6 +336,13 @@ taper = np.maximum(ss(CORN + 0.0008, CORN - 0.0065 * K, ady), 0.18)
 wj = wj * (1 - near * (1 - taper)); wj = np.where(labarr == 3, 0.12, wj); wj = np.where(labarr == 2, 0.0, wj)
 wj *= headv
 ja = me.attributes.new('jaw_w', 'FLOAT', 'POINT'); ja.data.foreach_set('value', wj.astype(np.float32))
+pvl = np.empty(len(me.loops), np.int64); me.loops.foreach_get('vertex_index', pvl)
+lpp = np.repeat(np.arange(len(me.polygons)), [p.loop_total for p in me.polygons])
+fmax = np.zeros(len(me.polygons)); fmin = np.ones(len(me.polygons)); np.maximum.at(fmax, lpp, wj[pvl]); np.minimum.at(fmin, lpp, wj[pvl])
+fmz = np.zeros(len(me.polygons)); np.maximum.at(fmz, lpp, (mouthzone_ := np.exp(-((co[:, 2] - lzv) / 0.0012) ** 2) * (ady < CORN + 0.002))[pvl])
+bridge = ((fmax - fmin) > 0.3) & (fmz > 0.5)
+fa_ = me.attributes.new('mouth_dark', 'INT', 'FACE'); fa_.data.foreach_set('value', bridge.astype(np.int32))
+log('mouth bridge faces (dark)', int(bridge.sum()))
 def corners(dz, dyo, dx=0.0, rad=0.0065):
     out = np.zeros_like(co)
     for s, yc in ((-1, YC0), (1, YC1)):
@@ -391,13 +398,17 @@ k = co.copy(); k[:, 2] += bb * BS * (0.0024 * inner - 0.0005 * outer); k[:, 1] -
 EZ = 0.5 * (EYE['L']['zc'] + EYE['R']['zc'])
 cheek_z = centre_z + 0.40 * (EZ - centre_z)
 cheek = np.exp(-((ady - (CORN + 0.007 * K)) / (0.008 * K)) ** 2) * np.exp(-((co[:, 2] - cheek_z) / 0.008) ** 2) * front * FREE
-def arc(az, ay, ax, p=2.0, zw=0.0085):
+def arc(az, ay, ax, p=2.0, zw=0.0085, flat=1.0):
     """Smooth mouth-line sculpt: same displacement for both lips (the slit stays sealed), |u|^p profile out to the corners, fading into the cheeks."""
     u = (co[:, 1] - Y0) / CORN; au = np.abs(u)
     prof = np.where(au <= 1, au ** p, 1.0) * ss(1.9, 1.0, au)
     zf = np.exp(-((co[:, 2] - lzv) / (zw * K)) ** 2) * front * (1 - rigid)
     out = np.zeros_like(co); w_ = prof * zf * K
     out[:, 2] = az * w_; out[:, 1] = ay * np.sign(u) * w_; out[:, 0] = ax * w_
+    if flat > 0:  # straighten the (wavy) source lip line to a straight corner-to-corner line first
+        tl = np.clip((co[:, 1] - YC0) / (YC1 - YC0), 0, 1); zlin = cz['R'] + (cz['L'] - cz['R']) * tl
+        inside_ = ss(1.15, 0.9, au)
+        out[:, 2] += flat * (zlin - lzv) * zf * inside_
     return out
 k = co + arc(0.0026, 0.0014, -0.0005, 1.6); k[:, 2] += 0.0012 * cheek; add_key('smile', k)
 for s, sg in (('L', 1), ('R', -1)):
@@ -419,12 +430,12 @@ chin = below * np.exp(-((co[:, 2] - (centre_z - 0.020)) / 0.010) ** 2) * ss(0.01
 def lid_delta(fu, fl_): return lid_keys(['L', 'R'], fu, fl_) - co
 S_ = fc_.get('expr_scale', 1.15)
 def big(name, d): add_key(name, co + d * S_)
-d = arc(0.0048, 0.0030, -0.0010, 1.6) + lid_delta(0.18, 0.40)
+d = arc(0.0048, fc_.get('smile_side', 0.0030), -0.0010, 1.8) + lid_delta(0.18, 0.40)
 d[:, 2] += 0.0030 * cheek2; d[:, 0] += 0.0010 * cheek2; d[:, 2] += 0.0012 * bb
 big('happy', d)
 d = arc(-0.0042, 0.0008, 0.0002, 1.3) + lid_delta(0.38, 0.0)
 d[:, 2] += bb * (0.0040 * inner - 0.0008 * outer); d[:, 1] -= np.sign(dy) * 0.0007 * bb * inner * mid_ok
-d[:, 0] += 0.0004 * llip * K; d[:, 2] -= 0.0004 * cheek2
+d[:, 2] -= 0.0004 * cheek2
 big('sad', d)
 d = arc(-0.0016, -0.0004, 0.0, 1.4) + lid_delta(0.22, 0.30)
 d[:, 2] += bb * (-0.0060 * inner - 0.0012 + 0.0004 * outer); d[:, 1] -= np.sign(dy) * 0.0017 * bb * inner * mid_ok; d[:, 0] += 0.0012 * bb * inner
@@ -452,8 +463,7 @@ big('annoyed', d)
 # regret: brows up in the middle (worried), eyes lowered, wide tight grimace with corners pulled out and down
 d = lid_delta(0.40, 0.06)
 d[:, 2] += bb * (0.0038 * inner - 0.0010 * outer); d[:, 1] -= np.sign(dy) * 0.0008 * bb * inner * mid_ok
-d += arc(-0.0030, 0.0024, -0.0006, 1.2)
-d[:, 0] -= 0.0010 * pressw * K; d[:, 2] -= 0.0006 * llip * K
+d += arc(-0.0034, 0.0022, -0.0006, 1.3)
 d[:, 2] += 0.0008 * chin
 big('regret', d)
 for kb in me.shape_keys.key_blocks: kb.value = 0.0

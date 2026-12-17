@@ -121,7 +121,8 @@
     0.8802,
     0.8955
    ]
-  ]
+  ],
+  "smile_side": 0.0012
  },
  "hand_template": "main_s3_joints.json",
  "feet_skin_split": false,
@@ -131,5 +132,6 @@
   0.35,
   0.04,
   0.05
- ]
+ ],
+ "hide_teeth": true
 }
