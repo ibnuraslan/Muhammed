@@ -30,7 +30,7 @@ if B.get('jacket'):
 VB = B['speed']
 x_arrive = 7.6; f_arrive = 250
 x0 = x_arrive + VB * (f_arrive - 1) / 60.0
-root_keys(broot, [(1, x0, -0.05, -90), (f_arrive, x_arrive, -0.05, -90), (256, x_arrive, -0.05, -90), (276, x_arrive - 0.35, -0.05, -90), (528, x_arrive - 0.35, -0.05, -90),
+root_keys(broot, [(1, x0, -0.05, -90), (f_arrive, x_arrive, -0.05, -90), (256, x_arrive, -0.05, -90), (276, x_arrive - 0.35, -0.05, -45), (528, x_arrive - 0.35, -0.05, -45),   # cheated 25 deg open to the porch-side camera
                   (556, x_arrive - 0.3, -0.05, 90), (566, x_arrive - 0.2, -0.05, 90),
                   (800, x_arrive - 0.2 + VB * (800 - 566) / 60.0, -0.05, 90)],
           interp={1: 'LINEAR', 566: 'LINEAR', 250: 'BEZIER'})
@@ -115,7 +115,8 @@ if H and os.path.exists(H['blend']):
     R = []          # root keys
     # S1-S2: inside -> out onto the porch (door at x=4.2), 1.14 m/s, stop at x=5.35 facing +X
     x_stop = 5.35; f_stop = 286; xa = x_stop - VH * (f_stop - 186) / 60.0
-    R += [(1, xa, 0.0, 90, FZ), (186, xa, 0.0, 90, FZ), (f_stop, x_stop, 0.0, 90, FZ), (1060, x_stop, 0.0, 90, FZ)]
+    R += [(1, xa, 0.0, 90, FZ), (186, xa, 0.0, 90, FZ), (f_stop, x_stop, 0.0, 90, FZ), (306, x_stop, 0.0, 65, FZ), (620, x_stop, 0.0, 65, FZ),
+          (640, x_stop, 0.0, 90, FZ), (1060, x_stop, 0.0, 90, FZ)]   # 286-620 cheated 25 deg open to the porch-side camera
     strip(th, ON + '_idle', 1, 192, blend_out=8)
     strip(nla_track(hrig, 'h2'), ON + '_walk', 186, f_stop + 6, blend_in=8, blend_out=10)
     strip(nla_track(hrig, 'h3'), ON + '_idle', f_stop - 4, 441, blend_in=10, blend_out=6)
@@ -177,7 +178,7 @@ if H and os.path.exists(H['blend']):
             kp.interpolation = 'CONSTANT' if f in (1060, 1189, 1646, 2200) else 'LINEAR'
     if hbody.data.shape_keys.animation_data: hbody.data.shape_keys.animation_data.action = None
     face_beats(hbody, [(10, 'content', 12), (205, 'neutral', 8), (210, 'surprise', 5), (266, 'surprise', 4), (300, 'neutral', 10),
-                       (378, 'suspicious', 10), (436, 'stubborn', 5), (498, 'stubborn', 6), (600, 'smug', 14), (850, 'proud', 12),
+                       (378, 'suspicious', 10), (398, 'surprise', 4), (414, 'suspicious', 8), (436, 'stubborn', 5), (498, 'stubborn', 6), (600, 'smug', 14), (850, 'proud', 12),
                        (1066, 'content', 12), (1095, 'proud', 10), (1226, 'content', 12), (1269, 'proud', 10), (1297, 'smug', 10),
                        (1340, 'proud', 14), (1371, 'surprise', 5), (1417, 'annoyed', 12), (1485, 'annoyed', 12), (1518, 'angry', 8),
                        (1560, 'annoyed', 10), (1608, 'tired', 20), (1660, 'tired', 10), (1738, 'surprise', 5), (1790, 'annoyed', 10),
