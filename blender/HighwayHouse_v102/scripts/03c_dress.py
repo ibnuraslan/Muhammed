@@ -126,7 +126,7 @@ if 'GRASS_TUFT' in have:
     bm = bmesh.new(); bm.from_mesh(me)
     def ok(v):
         wx, wy = v.co.x, v.co.y
-        return not (-8.5 < wx < 8.5 and -6.5 < wy < 15.5) and not (6 < wx < 46 and abs(wy) < 2.6) and not in_road(wx, wy, 13.0) and not (abs(wx) < 15.5 and abs(wy) > 60)
+        return not (-8.5 < wx < 8.5 and -6.5 < wy < 15.5) and not (6 < wx < 46 and abs(wy) < 2.6) and not (abs(wy) <= 60 and in_road(wx, wy, 13.0)) and not (abs(wx) < 9.0 and abs(wy) > 60)
     okv = {v.index: ok(v) for v in bm.verts}
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if not all(okv[v.index] for v in f.verts)], context='FACES')
     bm.to_mesh(me); bm.free()
@@ -152,5 +152,15 @@ if 'GRASS_TUFT' in have:
     L.new(sock(rs, 'Value', 'VALUE', 'outputs'), ip.inputs['Scale'])
     L.new(ip.outputs[0], go.inputs['Geometry'])
     md = tf.modifiers.new('GN', 'NODES'); md.node_group = ng
+    # opening-shot foreground: grass on the not-yet-built trunk corridor (bed front holds at y=-76 until ~f650)
+    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=8, y_segments=8, size=0.5)
+    bmesh.ops.scale(bm, vec=(17.0, 12.5, 1), verts=bm.verts); bmesh.ops.translate(bm, vec=(0, -67.5, 0), verts=bm.verts)
+    me2 = bpy.data.meshes.new('TuftPatch'); bm.to_mesh(me2); bm.free()
+    tp = bpy.data.objects.new('TuftPatch', me2); C.objects.link(tp); tp.location = (0, 0, 0.001)
+    vg2 = tp.vertex_groups.new(name='density'); vg2.add(list(range(len(me2.vertices))), 1.0, 'REPLACE')
+    tp.modifiers.new('GN', 'NODES').node_group = ng
+    key_hide(tp, 1, False); key_hide(tp, 640, True)
+    for fc in iter_fcurves(tp.animation_data.action):
+        for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 print('DRESS_OK', len(C.objects))
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
