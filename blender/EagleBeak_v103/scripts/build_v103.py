@@ -472,7 +472,8 @@ def shot1():
     W0 = BODYC.lerp(H0, 0.35)
     WG = W0 - UP * 0.30
     # wide 3/4 FRONT from below in the tree -> front-3/4 close-up on the hit -> arc round to the broken beak
-    orb(1, 35, 4.20, -0.70, 28, tg=WG); orb(20, 37, 3.90, -0.66, 28, tg=WG)
+    WG = W0 - UP * 0.60
+    orb(1, 38, 3.00, 1.00, 35, tg=WG); orb(20, 40, 2.85, 0.99, 35, tg=WG)      # a little above her: the land + tree line behind the tree
     orb(29, 33, 1.70, -0.30, 36, tg=W0.lerp(H0, 0.6))                           # the push-in starts with the hit
     orb(48, 28, 0.62, -0.06, 45); orb(70, 14, 0.55, -0.04, 45)                  # front 3/4 close-up, arcing to the front
     bk = DEF("head", 140) @ STUMP_FRONT

@@ -956,7 +956,7 @@ def shot9():
     # cameras: 1389-1548 medium on the head with the new beak (log and fish below frame); 1549+ close on the eating
     hc = DEF("head", 1420) @ HEAD_C; bd = beak_dir_w(1420)
     BC9 = DEF("body", 1389) @ Vector((HIP.x, HIP.y, 0.40))
-    cam_key(1389, BC9 + SIDE * 2.00 + bd * 1.40 + UP * 1.20, BC9 - UP * 0.10, 30, 9)    # high wide, looking down at the river
+    cam_key(1389, BC9 + SIDE * 1.50 + bd * 1.30 + UP * 0.75, BC9 - UP * 0.10, 30, 9)    # high wide, looking down at the river
     cam_key(1430, BC9 + SIDE * 1.30 + bd * 1.15 + UP * 0.70, BC9.lerp(hc, 0.4), 33, 9)
     cam_key(1490, hc + SIDE * 0.40 + bd * 0.62 - UP * 0.12, hc - UP * 0.04, 38, 9)        # arcs to a low front 3/4
     cam_key(1548, hc + SIDE * 0.28 + bd * 0.62 - UP * 0.16, hc - UP * 0.04, 40, 9)
@@ -1034,6 +1034,7 @@ if vo:
 sc.render.engine = 'CYCLES'; sc.cycles.samples = 128; sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+sc.render.motion_blur_position = 'START'        # the shutter never reaches back across a hard cut (no ghost of the previous shot)
 sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = "//render/EagleBeak_v103_####"
 sc.frame_set(1)
 for im in bpy.data.images:

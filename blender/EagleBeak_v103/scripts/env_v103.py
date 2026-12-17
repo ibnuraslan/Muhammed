@@ -331,7 +331,8 @@ def build_env(sky_rig_loc, out_rig_loc, clinic_rig_loc):
     # a window through the canopy from the camera side to the eagle (leaves around and behind her, none in front)
     bpy.context.view_layer.update()
     eye_pt = Vector((P_lo.x, P_lo.y, br_lo)) + d1 + Vector((0, 0, 0.45))
-    cdir = (cam_dir * 4.2 - UPV_ * 0.9).normalized()                    # toward the S1 wide camera (3/4 front, below)
+    cam_dir = (fwd * math.cos(math.radians(38)) + side * math.sin(math.radians(38))).normalized()
+    cdir = (cam_dir * 3.0 - UPV_ * 0.30).normalized()                   # toward the S1 wide camera (3/4 front, eye level)
     bm_ = bmesh.new(); bm_.from_mesh(trunk.data); Mw = trunk.matrix_world
     kill = []
     for f in bm_.faces:

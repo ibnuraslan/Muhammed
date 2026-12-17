@@ -166,7 +166,7 @@ def face_plumage(E, BF):
     t = bvt.BVHTree.FromPolygons([me.vertices[v].co.copy() for v in vi], [tuple(remap[v] for v in p.vertices) for p in bodyf])
     fv = {v for p in me.polygons if p.material_index in wi for v in p.vertices}
     face_c = HC + F_HEAD * -0.01 + Vector((0, 0, 0.012))
-    R0, R1 = float(os.environ.get("PLUME_R0", "0.06")), float(os.environ.get("PLUME_R1", "0.10"))
+    R0, R1 = float(os.environ.get("PLUME_R0", "0.30")), float(os.environ.get("PLUME_R1", "0.42"))      # head, neck, upper breast
     moved = 0
     for v in fv:
         co = me.vertices[v].co
@@ -175,9 +175,11 @@ def face_plumage(E, BF):
         w = 1.0 if d < R0 else 1.0 - (d - R0) / (R1 - R0)
         w = w * w * (3 - 2 * w) * 0.85
         loc, n, i, dist = t.find_nearest(co)
-        if loc is None or dist > 0.03: continue
-        tgt = loc + n * 0.0015
+        if loc is None or dist > 0.07: continue
+        tgt = loc + n * 0.002
         me.vertices[v].co = co.lerp(tgt, w); moved += 1
+    for p_ in me.polygons:
+        if p_.material_index in wi: p_.use_smooth = True
     if me.has_custom_normals: me.free_normals_split() if hasattr(me, "free_normals_split") else None
     return moved
 
