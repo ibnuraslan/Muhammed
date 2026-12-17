@@ -151,6 +151,65 @@ def clean_eyes(E):
     tex.image = new
     return nf
 EYE_SKIN_COL = []
+
+def plumage_no_shadow(E):
+    """the white feather cards cast no shadows on each other (stacked cards otherwise draw dark slit lines)"""
+    n = 0
+    for m in E.data.materials:
+        if not m or "White_feather" not in m.name or "noshadow" in m.node_tree.nodes: continue
+        nt = m.node_tree; out = [x for x in nt.nodes if x.type == 'OUTPUT_MATERIAL'][0]
+        src = out.inputs["Surface"].links[0].from_socket
+        lp = nt.nodes.new("ShaderNodeLightPath"); tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        mx = nt.nodes.new("ShaderNodeMixShader"); mx.name = "noshadow"
+        nt.links.new(lp.outputs["Is Shadow Ray"], mx.inputs[0]); nt.links.new(src, mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs["Surface"]); n += 1
+    return n
+
+def whiten_under_plumage(E, reach=0.02):
+    """the white feather cards use their texture's alpha: through the gaps between cards the body texture showed as dark
+    crack lines on the white head. The body texture under the whole white head/neck is painted head-white."""
+    import numpy as np, mathutils.kdtree as kdt
+    me = E.data
+    bi = [i for i, m in enumerate(me.materials) if "Body" in m.name][0]
+    wi = [i for i, m in enumerate(me.materials) if "White_feather" in m.name]
+    wv = list({v for p in me.polygons if p.material_index in wi for v in p.vertices})
+    kd = kdt.KDTree(len(wv))
+    for k, v in enumerate(wv): kd.insert(me.vertices[v].co, k)
+    kd.balance()
+    tex = [n for n in me.materials[bi].node_tree.nodes if n.type == 'TEX_IMAGE'][0]
+    img = tex.image; W, H = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(H, W, 4)
+    mask = np.zeros((H, W), dtype=bool); uvl = me.uv_layers.active.data; nf = 0
+    for p in me.polygons:
+        if p.material_index != bi: continue
+        if kd.find(p.center)[2] > reach: continue
+        nf += 1; uv = [uvl[li].uv for li in p.loop_indices]
+        for k in range(1, len(uv) - 1):
+            tri = np.array([[uv[0].x * W, uv[0].y * H], [uv[k].x * W, uv[k].y * H], [uv[k + 1].x * W, uv[k + 1].y * H]])
+            x0, y0 = np.floor(tri.min(0)).astype(int) - 1; x1, y1 = np.ceil(tri.max(0)).astype(int) + 1
+            x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, W - 1), min(y1, H - 1)
+            if x1 < x0 or y1 < y0: continue
+            yy, xx = np.mgrid[y0:y1 + 1, x0:x1 + 1] + 0.5
+            (ax, ay), (bx, by), (cx, cy) = tri
+            d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+            if abs(d) < 1e-9: continue
+            l1 = ((by - cy) * (xx - cx) + (cx - bx) * (yy - cy)) / d; l2 = ((cy - ay) * (xx - cx) + (ax - cx) * (yy - cy)) / d
+            mask[y0:y1 + 1, x0:x1 + 1] |= (l1 >= -0.02) & (l2 >= -0.02) & (1 - l1 - l2 >= -0.02)
+    if not mask.any(): return 0
+    # head white = the bright low-saturation pixels already in the mask region
+    reg = px[mask][:, :3]; sat = reg.max(1) - reg.min(1); lum = reg.mean(1)
+    sel = reg[(sat < 0.10) & (lum > np.percentile(lum, 60))]
+    white = np.median(sel, 0) if len(sel) > 50 else np.array([0.78, 0.79, 0.80], dtype=np.float32)
+    dist = np.zeros(mask.shape, dtype=np.float32); cur = mask.copy()
+    for k_ in range(1, 5):
+        er = cur.copy(); er[1:, :] &= cur[:-1, :]; er[:-1, :] &= cur[1:, :]; er[:, 1:] &= cur[:, :-1]; er[:, :-1] &= cur[:, 1:]
+        dist[er] = k_; cur = er
+    wgt = np.clip(dist / 4.0, 0, 1)[..., None]
+    rng = np.random.default_rng(5); noise_ = (rng.random((H, W, 1)) - 0.5) * 0.05
+    rgb = px[..., :3]
+    px[..., :3] = np.where(mask[..., None], rgb * (1 - wgt) + (white[None, None, :] + noise_) * wgt, rgb)
+    img.pixels.foreach_set(px.ravel()); img.update(); img.pack()
+    return nf
 EYE_SKIN_MAT = []
 
 def face_plumage(E, BF):
@@ -166,7 +225,23 @@ def face_plumage(E, BF):
     t = bvt.BVHTree.FromPolygons([me.vertices[v].co.copy() for v in vi], [tuple(remap[v] for v in p.vertices) for p in bodyf])
     fv = {v for p in me.polygons if p.material_index in wi for v in p.vertices}
     face_c = HC + F_HEAD * -0.01 + Vector((0, 0, 0.012))
-    R0, R1 = float(os.environ.get("PLUME_R0", "0.30")), float(os.environ.get("PLUME_R1", "0.42"))      # head, neck, upper breast
+    R0, R1 = float(os.environ.get("PLUME_R0", "0.45")), float(os.environ.get("PLUME_R1", "0.60"))      # head + the whole white neck      # head, neck, upper breast
+    # every card gets its own lift (1.5-4.5 mm): stacked cards never sit coplanar (no z-fighting / dark crack lines)
+    import random as _r
+    card = {}
+    bmc = bmesh.new(); bmc.from_mesh(me); bmc.verts.ensure_lookup_table()
+    seen = set()
+    for v0 in fv:
+        if v0 in seen: continue
+        st = [v0]; seen.add(v0); comp = []
+        while st:
+            x = st.pop(); comp.append(x)
+            for e in bmc.verts[x].link_edges:
+                y = e.other_vert(bmc.verts[x]).index
+                if y in fv and y not in seen: seen.add(y); st.append(y)
+        _r.seed(len(card) * 7919 + comp[0]); lift = _r.uniform(0.0015, 0.0045)
+        for x in comp: card[x] = lift
+    bmc.free()
     moved = 0
     for v in fv:
         co = me.vertices[v].co
@@ -176,7 +251,7 @@ def face_plumage(E, BF):
         w = w * w * (3 - 2 * w) * 0.85
         loc, n, i, dist = t.find_nearest(co)
         if loc is None or dist > 0.07: continue
-        tgt = loc + n * 0.002
+        tgt = loc + n * card.get(v, 0.002)
         me.vertices[v].co = co.lerp(tgt, w); moved += 1
     for p_ in me.polygons:
         if p_.material_index in wi: p_.use_smooth = True

@@ -820,6 +820,17 @@ def shot9():
     bpy.context.view_layer.update()
     # apply the transform: fish mesh in world space
     me.transform(fish.matrix_world); fish.matrix_world = Matrix.Identity(4)
+    for m_ in me.materials:                                          # matte fish skin (the model ships metallic chrome)
+        if not m_: continue
+        bb = [n for n in m_.node_tree.nodes if n.type == 'BSDF_PRINCIPLED']
+        if bb and bb[0].inputs["Metallic"].default_value > 0.5:
+            b0 = bb[0]; b0.inputs["Metallic"].default_value = 0.1; b0.inputs["Roughness"].default_value = 0.42
+            b0.inputs["Coat Weight"].default_value = 0.25; b0.inputs["Coat Roughness"].default_value = 0.2
+            bc = b0.inputs["Base Color"]
+            if bc.links:
+                mx = m_.node_tree.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs["Factor"].default_value = 1.0
+                m_.node_tree.links.new(bc.links[0].from_socket, mx.inputs[6]); mx.inputs[7].default_value = (0.85, 0.9, 0.7, 1)
+                m_.node_tree.links.new(mx.outputs[2], bc)
     FLESH = mat("Trout_flesh", lin("EDB9A6"), 0.5, spec=0.5, coat=0.2)
     me.materials.append(FLESH); fi = len(me.materials) - 1
     def cut(o, co, no, name):

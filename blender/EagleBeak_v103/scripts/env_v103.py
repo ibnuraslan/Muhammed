@@ -82,9 +82,9 @@ def water_material():
     b = N["Principled BSDF"]
     # a natural river: dark green-brown, partly clear (the bed shows in the shallows), sky reflections from the HDRI,
     # ripples stretched along the flow
-    b.inputs["Base Color"].default_value = lin("23301F"); b.inputs["Roughness"].default_value = 0.035
-    b.inputs["Transmission Weight"].default_value = 0.30; b.inputs["IOR"].default_value = 1.33
-    b.inputs["Specular IOR Level"].default_value = 0.5; b.inputs["Coat Weight"].default_value = 0.0
+    b.inputs["Base Color"].default_value = lin("4A6B4A"); b.inputs["Roughness"].default_value = 0.015
+    b.inputs["Transmission Weight"].default_value = 0.60; b.inputs["IOR"].default_value = 1.33
+    b.inputs["Specular IOR Level"].default_value = 1.0; b.inputs["Coat Weight"].default_value = 0.0
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); L.new(tc.outputs["Object"], mp.inputs["Vector"])
     mp.inputs["Scale"].default_value = (1.2, 4.5, 1.0)
     nz = N.new("ShaderNodeTexNoise"); nz.noise_dimensions = '4D'; nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 5
@@ -359,7 +359,7 @@ def build_env(sky_rig_loc, out_rig_loc, clinic_rig_loc):
     rk = ph_load("namaqualand_boulder_02", "S9_rock_perch")
     place_on(rk, (P_lo + d9).xy, br_lo + d9.z + 0.010, yaw=0.4, scale=0.55)
     ledge = ph_load("boulder_01", "S9_rock_ledge")
-    lbase = ph_load("rock_moss_set_01", "S9_rock_ledge_base", only="rock_moss_set_01_rock02")
+    lbase = ph_load("boulder_01", "S9_rock_ledge_base")                 # a rounded boulder (not a post)
     wat = bpy.data.meshes.new("River_water"); bm_ = bmesh.new()
     bmesh.ops.create_grid(bm_, x_segments=1, y_segments=1, size=60.0); bm_.to_mesh(wat); bm_.free()
     water = bpy.data.objects.new("River_water", wat); sc.collection.objects.link(water)
@@ -471,7 +471,7 @@ def seat_ledge(fish_bottom_pts, d9, scale=0.42, yaw=0.9, shift=None):
         want = (zb + 0.035) - (ENV["Wz"] - 0.25)
         k_ = want / hb
         Bx = [v.co.x for v in base.data.vertices]; By = [v.co.y for v in base.data.vertices]
-        kxy = 0.30 / max(max(Bx) - min(Bx), max(By) - min(By))       # a narrow rock column (clear of the eagle)
+        kxy = min(k_, 0.42 / max(max(Bx) - min(Bx), max(By) - min(By)))   # rounded, clear of the eagle
         base.matrix_world = Matrix.Translation((cx, cy, 0)) @ Matrix.Rotation(yaw + 1.3, 4, 'Z') @ Matrix.Diagonal((kxy, kxy, k_, 1.0))
         bpy.context.view_layer.update()
         top = surface_below([base], Vector((cx, cy, zb + 1.0)), 3.0) or max((base.matrix_world @ v.co).z for v in base.data.vertices)
