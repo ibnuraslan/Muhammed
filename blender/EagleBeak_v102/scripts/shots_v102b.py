@@ -115,6 +115,13 @@ def pinch_check(rig, s, f, C, tag):
         PINCH_ERR.append((tag + "_drop", f, round(e * 1000, 1), round(e2 * 1000, 1)))
         e = e2
     PINCH_ERR.append((tag, f, round(e * 1000, 1)))
+def lift_off(rig, s, f0, f1, C, rise, fwd):
+    """after letting go: the hand keeps its pinch shape and lifts straight up out of frame (same solver as the grip)"""
+    for f in range(f0, f1 + 1):
+        u = ease((f - f0) / max(1, f1 - f0))
+        Ct = C + UP * (0.004 + rise * u) + fwd * u
+        pinch_at(rig, s, f, Ct, -SIDE, pnorm=-UP); pinch_check(rig, s, f, Ct, "LIFT")
+
 def pinch_point(rig, s, f):
     sc.frame_set(f)
     pb1 = rig.pose.bones[_b(1, 3, s)]; pb2 = rig.pose.bones[_b(2, 3, s)]
@@ -259,11 +266,7 @@ def shot4():
         pinch_at(rigA, "R", f, C, -SIDE, pnorm=-UP); pinch_check(rigA, "R", f, C, "S4")
     # release, hand withdraws forward + up and out of frame
     sc.frame_set(660); C = mix_pt(660); bdf = beak_dir_w(660)
-    pinch_at(rigA, "R", 664, C + bdf * 0.015 + UP * 0.012, -SIDE, pnorm=-UP)
-    apply_pose(rigA, "R", "relaxed", 672)
-    place_hand(rigA, "R", 672, C + bdf * 0.04 + UP * 0.08, -UP, -SIDE)
-    place_hand(rigA, "R", 700, C + bdf * 0.08 + UP * 0.20, -UP, -SIDE)
-    place_hand(rigA, "R", 763, C + bdf * 0.10 + UP * 0.30, -UP, -SIDE)
+    lift_off(rigA, "R", 664, 710, C, -0.09, bdf * 0.13)
     # camera: 3/4 macro from the eagle's side, beak + mould centred, push in after the hand leaves
     bk = DEF("head", 600) @ STUMP_FRONT
     cam_key(515, bk + SIDE * 0.40 - bd * 0.03 + UP * 0.07, bk + bd * 0.03, 45, 11)
@@ -426,10 +429,7 @@ def shot78():
     for f in range(965, 1081, 2):
         pinch_at(rigA, "R", f, DEF("pin", f) @ pin_out_l, -SIDE, pnorm=-UP); pinch_check(rigA, "R", f, DEF("pin", f) @ pin_out_l, "S7")
     sc.frame_set(1080); C = DEF("pin", 1080) @ pin_out_l; bdf = beak_dir_w(1080)
-    pinch_at(rigA, "R", 1084, C + bdf * 0.015 + UP * 0.012, -SIDE, pnorm=-UP)
-    apply_pose(rigA, "R", "relaxed", 1092)
-    place_hand(rigA, "R", 1092, C + bdf * 0.04 + UP * 0.08, -UP, -SIDE)
-    place_hand(rigA, "R", 1125, C + bdf * 0.08 + UP * 0.28, -UP, -SIDE)
+    lift_off(rigA, "R", 1084, 1120, C, 0.12, bdf * 0.06)
     # ---- S8: the printed tip slides home on the pin (pros bone), held by its very point
     pro = BEAK["tip"]
     key_windows(pro, [(1160, END + 1)])
@@ -445,11 +445,8 @@ def shot78():
     for f in range(1160, 1251, 2):
         pinch_at(rigA, "R", f, DEF("pros", f) @ hook_l, -SIDE, pnorm=-UP); pinch_check(rigA, "R", f, DEF("pros", f) @ hook_l, "S8")
     sc.frame_set(1250); C = DEF("pros", 1250) @ hook_l; bdf = beak_dir_w(1250)
-    pinch_at(rigA, "R", 1254, C + bdf * 0.015 + UP * 0.012, -SIDE, pnorm=-UP)   # backs off the tip first, still pinched
-    apply_pose(rigA, "R", "relaxed", 1262)
-    place_hand(rigA, "R", 1262, C + bdf * 0.04 + UP * 0.08, -UP, -SIDE)
-    place_hand(rigA, "R", 1290, C + bdf * 0.08 + UP * 0.28, -UP, -SIDE)
-    key_windows(bodyA, [(515, 764), (965, 1135), (1160, 1296)])
+    lift_off(rigA, "R", 1254, 1290, C, 0.12, bdf * 0.06)
+    key_windows(bodyA, [(515, 764), (965, 1160), (1160, 1300)])
     if cuffA: key_windows(cuffA, [(515, 764), (965, 1135), (1160, 1296)])
     # ---- glue: Adam's left hand brings the dental-glue syringe; the needle traces the seam, a clear bead follows it
     # seam = the outer arch of the fracture line (eagle-local), offset 0.8 mm outward
@@ -517,7 +514,8 @@ def shot78():
     pc(965, 0.44, 0.02, 0.07, tg=SF + bd * 0.045); pc(1010, 0.34, 0.0, 0.06, tg=SF + bd * 0.025)
     pc(1076, 0.27, -0.02, 0.05); pc(1159, 0.28, -0.03, 0.06)
     SF8 = DEF("head", 1243) @ STUMP_FRONT
-    cam_key(1160, SF8 + SIDE * 0.30 - bd * 0.02 + UP * 0.05, SF8 + bd * 0.025, 45, 13)
+    cam_key(1160, SF8 + SIDE * 0.46 + bd * 0.02 + UP * 0.07, SF8 + bd * 0.05, 45, 13)
+    cam_key(1200, SF8 + SIDE * 0.34 - bd * 0.01 + UP * 0.06, SF8 + bd * 0.03, 45, 13)
     cam_key(1243, SF8 + SIDE * 0.27 - bd * 0.02 + UP * 0.05, SF8 + bd * 0.015, 45, 13)
     cam_key(1300, SF8 + SIDE * 0.22 + bd * 0.05 + UP * 0.07, SF8, 45, 13)
     cam_key(1388, SF8 + SIDE * 0.30 + bd * 0.10 + UP * 0.06, SF8 - bd * 0.02, 45, 13)
@@ -662,7 +660,7 @@ S5 = shot5(); print("S5 OK")
 S6 = shot6(); print("S6 OK")
 S78 = shot78(); print("S78 OK")
 S9 = shot9(); print("S9 OK")
-for tag in ("S4", "S7", "S8"):
+for tag in ("S4", "S7", "S8", "LIFT"):
     es = [x[2] for x in PINCH_ERR if x[0] == tag]
     if es: print("PINCH_ERR", tag, "max mm", max(es), "worst", sorted([x for x in PINCH_ERR if x[0] == tag], key=lambda x: -x[2])[:4],
                  "dropped", [x[1] for x in PINCH_ERR if x[0] == tag + "_drop"])
@@ -672,6 +670,27 @@ for o in ("Perch_enclosure",):
     pass
 # ------------------------------------------------------------------ finish: camera, sun, misc visibility, VO
 finish_cam()
+# keep every frame moving: a slow orbit around the target where the shot would otherwise be near-static
+# (mpdecimate must find no duplicate frames). (start, end, degrees, shape): ramp = 0 -> deg, down = deg -> 0, bump = 0 -> deg -> 0
+DRIFT = [(495, 514, 5.0, "ramp"), (608, 640, 4.0, "bump"), (940, 964, 6.0, "ramp"), (1160, 1178, 5.0, "down"), (1478, 1518, 5.0, "bump"), (1712, 1735, 5.0, "ramp")]
+# applied through delta_location (a separate channel), so the camera path outside these windows is untouched
+offs = {}
+for f0, f1, deg, shape in DRIFT:
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f); cl = CAM.location.copy(); tl = TGT.location.copy()
+        u = (f - f0) / (f1 - f0)
+        k = u * u * 0.5 + u * 0.5 if shape == "ramp" else (1 - ease(u) if shape == "down" else math.sin(math.pi * u))
+        offs[f] = Matrix.Rotation(R_(deg * k), 3, UP) @ (cl - tl) - (cl - tl)
+    offs.setdefault(f0 - 1, Vector()); offs.setdefault(f1 + 1, Vector())
+for f in sorted(offs):
+    if 1 <= f <= END:
+        CAM.delta_location = offs[f]; CAM.keyframe_insert("delta_location", frame=f)
+for fc in _fcurves(CAM.animation_data.action):
+    if fc.data_path == "delta_location":
+        ks = list(fc.keyframe_points)
+        for i, kp in enumerate(ks):
+            nxt = ks[i + 1].co.x if i + 1 < len(ks) else None
+            kp.interpolation = 'LINEAR' if (nxt is not None and nxt == kp.co.x + 1) else 'CONSTANT'
 for f in (1, 170, 425, 515, 764, 865, 965, 1160, 1389, 1549):
     sc.frame_set(f + 1)
     v = (TGT.matrix_world.translation - CAM.matrix_world.translation); v.z = 0; v.normalize()

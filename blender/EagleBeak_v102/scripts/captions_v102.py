@@ -5,19 +5,24 @@ import sys, glob, os, re, json
 from PIL import Image, ImageDraw, ImageFont
 d, wj = sys.argv[1], sys.argv[2]
 W = json.load(open(wj))
-groups, cur = [], []
-for s, e, w in W:
-    cur.append((s, e, w))
-    end_punct = w[-1] in ",.;:!?"
-    if len(cur) >= 5 or (end_punct and len(cur) >= 3) or (len(cur) == 4 and not end_punct):
-        groups.append(cur); cur = []
-if cur:
-    if len(cur) < 3 and groups and len(groups[-1]) + len(cur) <= 5: groups[-1] += cur
-    else: groups.append(cur)
-# fix any group shorter than 3 by borrowing from the previous one
-for i in range(1, len(groups)):
-    while len(groups[i]) < 3 and len(groups[i - 1]) > 3:
-        groups[i].insert(0, groups[i - 1].pop())
+# clauses end at punctuation; each clause is cut into 3-5 word groups (short clauses join their neighbour)
+clauses, cur = [], []
+for s_, e_, w_ in W:
+    cur.append((s_, e_, w_))
+    if w_[-1] in ",.;:!?": clauses.append(cur); cur = []
+if cur: clauses.append(cur)
+merged = []
+for c in clauses:
+    if merged and (len(c) < 3 or len(merged[-1]) < 3) and len(merged[-1]) + len(c) <= 5: merged[-1] += c
+    else: merged.append(c)
+groups = []
+for c in merged:
+    n = len(c); k = max(1, -(-n // 5))
+    while n / k < 3 and k > 1: k -= 1
+    size = -(-n // k); i = 0
+    for j in range(k):
+        m = n - i if j == k - 1 else min(size, n - i - 3 * (k - j - 1))
+        groups.append(c[i:i + m]); i += m
 rows = []
 for i, g in enumerate(groups):
     a = g[0][0]; b = g[-1][1]
