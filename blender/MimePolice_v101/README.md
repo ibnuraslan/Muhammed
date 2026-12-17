@@ -37,8 +37,7 @@ Jaywalker = Benny Walsh. Residents = Frank/Benny/Harold colour variants.
 ## Known faults (watched)
 - S03 (f374-549): high wide, a tree canopy fills the upper left; the three small bribes and gold glints barely read.
 - S05-S07 re-staged (director review 01:44): close front cameras, mimes ~60% of frame; the leap now comes ~1.3 s earlier (about 1.8 s of the cap-strewn plaza remains while the banner unrolls).
-- S07: now a front-on tracking shot, Adam copying behind Benny; the first ~1 s still starts in the sidewalk tree's shade.
-- S08: the bystander shot is in the north-side tree shade.
+- S07/S08 (26.0-33.6 s): tree shade lifted with two soft area fill lights mounted on those shots' cameras, keyed on only in S07/S08 (`scripts/addfill.py`).
 - Mia's jeans show small dark marks where her hands touched the thighs in the source model (rig hole fill).
 - Faces are the fixed Tripo expressions; no finger bones (note and paddles sit in relaxed hands).
 - Retime compressed character animation 0.73-1.0x in places (director's instruction to sync the 54 s build to the 44.4 s VO).
