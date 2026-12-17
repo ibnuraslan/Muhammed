@@ -118,6 +118,21 @@ def _gloss(m, amt=0.35, rough=0.12, col=(0.9, 0.85, 0.78), mask=None):
     return m
 
 
+def soft_ramp(m, mid=0.5, mix=0.3):
+    """Soften a toon material's light ramp above the shadow edge: base -> hi becomes one linear gradient
+    (no flat plateau + hard step into the highlight), so a pool of practical light on polished stone falls
+    off gently instead of printing a sharp-edged disc where it crosses the highlight threshold."""
+    rp = next(n for n in m.node_tree.nodes if n.type == "VALTORGB" and len(n.color_ramp.elements) == 4)
+    cr = rp.color_ramp
+    el = sorted(cr.elements, key=lambda e: e.position)
+    base, hi = tuple(el[1].color), tuple(el[3].color)
+    cr.interpolation = "LINEAR"
+    el[2].position = mid
+    el[2].color = tuple(b + (h - b) * mix for b, h in zip(base, hi))
+    el[3].position = 1.0
+    return m
+
+
 def wall_depth(m, z0, z1, top=0.55, mottle=0.18, warm=(1.0, 0.86, 0.7), cool=(0.72, 0.76, 0.86), scale=0.35):
     """Painted depth on big plain walls (world space): darker toward the top (z0 -> z1 fades to `top`),
     large soft mottled patches of warm / cool tint (old plaster, smoke, damp) so a wall never reads as one
@@ -475,6 +490,7 @@ def _mats():
                                          rim_amt=0.0, paint=0.15, brush=0.3)), amt=0.42, rough=0.06)
     M["steps"] = _gloss(floor_slabs(toon("TR_Steps_Polished", srgb("#4A4541"), srgb("#0E0E11"), hi=srgb("#A88C68"),
                                          rim_amt=0.05, paint=0.15, brush=0.3), size=(2.4, 0.52)), amt=0.2, rough=0.1)
+    soft_ramp(M["steps"])
     M["porphyry"] = _gloss(toon("TR_Porphyry", srgb(PAL["porphyry"]), srgb("#1A070A"), rim_amt=0.0, paint=0.3),
                            amt=0.4, rough=0.06)
     gold = toon("TR_Gold", srgb(PAL["gold"]), (0.05, 0.03, 0.015), hi=(0.85, 0.66, 0.32), rim=(1.0, 0.82, 0.5),
@@ -521,7 +537,6 @@ def _mats():
     M["glass"] = flat("TR_Window_Light", (1.0, 0.93, 0.80), 4.0)
     M["glass_cool"] = flat("TR_Window_Shade", (0.62, 0.68, 0.78), 1.6)
     M["outside"] = flat("TR_Outside_Day", (1.0, 0.92, 0.78), 3.0)
-    M["dark"] = flat("TR_Void", (0.006, 0.006, 0.008))
     M["shaft"] = shaft_mat("TR_Light_Shaft", (0.85, 0.7, 0.5), 0.2)
     M["dust"] = flat("TR_Dust", (1.0, 0.9, 0.72), 1.3)
     M["proxy"] = toon("TR_Proxy_Standin", srgb("#5E6B78"), (0.05, 0.06, 0.08), rim=(0.9, 0.9, 1.0), rim_amt=0.3,
@@ -902,6 +917,19 @@ def _candelabrum(ir, gd, wax, Ca, Cl, x, y, seed, energy=22.0):
                               radius=0.35, seed=seed, amount=0.15, shadow=False, jitter=0.0)
 
 
+def fire_spot(L, target, size_deg=170.0, blend=0.8, spec=0.3):
+    """Turn an fx_fire point light into a wide spot aimed at `target` (world): a hemisphere of fire light
+    that does not light the wall right behind the fire. Flicker / jitter animation is kept."""
+    L.data.type = "SPOT"
+    L.data.spot_size = math.radians(size_deg)
+    L.data.spot_blend = blend
+    L.data.specular_factor = spec
+    if hasattr(L.data, "show_cone"):
+        L.data.show_cone = False
+    L.rotation_euler = (Vector(target) - L.location).to_track_quat("-Z", "Y").to_euler()
+    return L
+
+
 def build_dressing(C, Ca, Cl, M):
     """Architectural richness for the aisles + practical warm light:
       * pilasters on the outer aisle walls, aligned with every column (base, shaft, capital)
@@ -981,10 +1009,31 @@ def build_dressing(C, Ca, Cl, M):
         top = PLAT_Z + 2.4
         for y0, y1, z0 in ((PIER_Y + 1.75, 51.0, 0.0), (52.0, PLAT_Y0 + 1.2, 0.0), (PLAT_Y0 + 1.2, 58.1, PLAT_Z),
                            (59.1, Y_N - 0.05, PLAT_Z)):
-            tgt = rv if y1 < 58.5 and y0 > 51.5 else rg
+            red = y1 < 58.5 and y0 > 51.5
+            tgt = rv if red else rg
             tgt.box((s * (NAVE_IN - 0.03), (y0 + y1) / 2, (z0 + top) / 2), (0.06, y1 - y0, top - z0))
             gd.box((s * (NAVE_IN - 0.065), (y0 + y1) / 2, top - 0.1), (0.02, y1 - y0, 0.03))
             tr.box((s * (NAVE_IN - 0.06), (y0 + y1) / 2, top + 0.05), (0.12, y1 - y0, 0.1), bevel=0.02)
+            if red:
+                # the big porphyry faces beside the platform read as flat dark-red wedges from the floor:
+                # break them into framed, book-matched panels over a dark plinth, with stone stiles between
+                # (relief that catches the sconce + brazier light) and gold fillets inside every frame
+                zb = PLAT_Z + 0.55
+                dd.box((s * (NAVE_IN - 0.05), (y0 + y1) / 2, (z0 + zb) / 2), (0.1, y1 - y0, zb - z0), bevel=0.01)
+                tr.box((s * (NAVE_IN - 0.07), (y0 + y1) / 2, zb + 0.03), (0.14, y1 - y0, 0.07), bevel=0.02)
+                n = max(1, round((y1 - y0) / 1.15))
+                pw = (y1 - y0) / n
+                for k in range(n + 1):
+                    tr.box((s * (NAVE_IN - 0.07), y0 + k * pw, (zb + top) / 2), (0.14, 0.16, top - zb - 0.02),
+                           bevel=0.02)
+                for k in range(n):
+                    yc = y0 + (k + 0.5) * pw
+                    for zz in (zb + 0.2, top - 0.3):
+                        gd.box((s * (NAVE_IN - 0.07), yc, zz), (0.02, pw - 0.42, 0.03))
+                    for yy in (yc - pw / 2 + 0.22, yc + pw / 2 - 0.22):
+                        gd.box((s * (NAVE_IN - 0.07), yy, (top + zb) / 2 - 0.05), (0.02, 0.03, top - zb - 0.47))
+                    # a small gold roundel in the middle of each panel
+                    gd.cyl((s * (NAVE_IN - 0.075), yc, (top + zb) / 2 - 0.05), 0.09, 0.025, rot=(0, 90, 0), seg=16)
         nx0, nx1 = 5.4 / 2 + 0.5, NAVE_IN
         rg.box((s * (nx0 + nx1) / 2, Y_N - 0.03, (PLAT_Z + top) / 2), (nx1 - nx0, 0.06, top - PLAT_Z))
         gd.box((s * (nx0 + nx1) / 2, Y_N - 0.065, top - 0.1), (nx1 - nx0, 0.02, 0.03))
@@ -1019,7 +1068,24 @@ def build_dressing(C, Ca, Cl, M):
                            seed=rnd.randint(1, 90), light=False, coll=Ca)
         L = fx_fire.fire_light(f"Brazier_{tag}", Cl, (bx, byy, bz + H + 0.75), e, color=(1.0, 0.55, 0.26),
                                radius=rad, seed=len(lights), amount=0.18, shadow=shad, jitter=0.02)
+        if tag.startswith("Steps"):
+            # a bare point light 1 m from the arcade threw a hard oval hotspot up the column / pier behind
+            # each brazier and hard near-white pools (mirrored glints) on the polished steps: aim it as a
+            # broad, fully feathered cone at the kneel mark: the roundel and the figures on it get the warm
+            # key, the stone behind the brazier and the near ends of the steps only its soft falloff
+            # (no specular: even a faint glint mirrors the whole 230 W sphere as a pale disc in the polished
+            # risers / treads; the brazier still reads in the floor through the screen-space reflections)
+            fire_spot(L, (KNEEL[0], KNEEL[1] + 0.6, 0.5), size_deg=150, blend=1.0, spec=0.0)
+        else:
+            L.data.specular_factor = 0.3
         lights.append(L)
+    for tag in ("W", "E"):
+        # soft, low, shadowless warm glow so the stone behind each step brazier is not dead black
+        s = -1 if tag == "W" else 1
+        lights.append(fx_fire.fire_light(f"Brazier_Steps_{tag}_Back", Cl, (s * 4.3, 44.0, 1.5), 5.0,
+                                         color=(1.0, 0.5, 0.22), radius=1.2, seed=31 + s, amount=0.15,
+                                         shadow=False, jitter=0.0))
+        lights[-1].data.specular_factor = 0.0
     tr.finish("Aisle_Pilasters", M["trim"], C)
     dd.finish("Aisle_Dado", M["dado"], C)
     gd.finish("Dressing_Gold", M["gold"], C, smooth=True)

@@ -6,7 +6,7 @@ build(sc) creates the room procedurally in the studio's painted look (lib/look +
 brown, soft amber, firelight":
   * a stone room, inner 8.4 m x 9.6 m, 4.8 m to a dark timber ceiling (beams on carved corbels), oak wainscot
     to 1.4 m, warm limestone above, oak plank floor
-  * west wall: a big stone fireplace (hood, mantel, hearth, andirons, logs, flames, embers) = the key light
+  * west wall: a big stone fireplace (hood, mantel, hearth, andirons, logs, painted lib/fx_fire hearth fire) = the key light
   * north wall: a deep round-headed leaded window (cold moonlight, lattice shadows on the desk and floor,
     a faint moon shaft) between two full-height bookcases; the writing desk under the window
   * centre: the heavy map table on a burgundy rug: painted campaign map, regiment markers (burgundy =
@@ -46,7 +46,8 @@ from look import toon, flat  # noqa: E402
 import env_tools as et  # noqa: E402
 from env_tools import Batch, srgb  # noqa: E402
 import prop_tools as pt  # noqa: E402
-import throne_room as tr  # noqa: E402  (shared house helpers: gloss, shafts, ink, eevee, emblem)
+import throne_room as tr  # noqa: E402
+import fx_fire  # noqa: E402  (shared house helpers: gloss, shafts, ink, eevee, emblem)
 
 # ----------------------------------------------------------------------------- layout constants
 X_W, X_E = -4.2, 4.2          # inner faces of the west / east walls
@@ -140,6 +141,190 @@ def map_mat(name):
     return m
 
 
+def damp_stone(name, base="#5E5B55", shadow="#0B0E12", scale=4.2, floor=False):
+    """Old, damp rubble masonry for the concealed passage (shared with corridors.py's service passage):
+    irregular stones (stretched voronoi cells, wobbled joints) with per-stone tone, thick pale grimy mortar
+    pressed back into the lighting (bump), soot / grime mottling, dark seep streaks running down from the
+    joints, a green-brown damp band at the foot, and a faint wet sheen in the seeps that catches the lantern.
+    floor=True: worn flagstones (bigger, flatter, mud in the joints, puddles)."""
+    m = toon(name, srgb(base), srgb(shadow), hi=srgb("#7E7262"), rim=(1.0, 0.7, 0.42), rim_amt=0.1, paint=0.28,
+             brush=0.12)
+    nt, em, col = et._emission_input(m)
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    if floor:
+        vec = geo.outputs["Position"]
+        z = None
+    else:
+        vec, z = et._wall_uv(nt)
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale, scale * (1.0 if floor else 1.75), scale)
+    nt.links.new(vec, mp.inputs["Vector"])
+    wn = nt.nodes.new("ShaderNodeTexNoise")
+    wn.inputs["Scale"].default_value = 1.3
+    wn.inputs["Detail"].default_value = 3.0
+    nt.links.new(mp.outputs[0], wn.inputs["Vector"])
+    wob = nt.nodes.new("ShaderNodeVectorMath")
+    wob.operation = "MULTIPLY_ADD"
+    nt.links.new(wn.outputs["Color"], wob.inputs[0])
+    wob.inputs[1].default_value = (0.22, 0.22, 0.0)
+    nt.links.new(mp.outputs[0], wob.inputs[2])
+    vo = nt.nodes.new("ShaderNodeTexVoronoi")
+    vo.feature = "DISTANCE_TO_EDGE"
+    vo.inputs["Scale"].default_value = 1.0
+    vo.inputs["Randomness"].default_value = 0.8
+    nt.links.new(wob.outputs[0], vo.inputs["Vector"])
+    vc = nt.nodes.new("ShaderNodeTexVoronoi")
+    vc.inputs["Scale"].default_value = 1.0
+    vc.inputs["Randomness"].default_value = 0.8
+    nt.links.new(wob.outputs[0], vc.inputs["Vector"])
+    joint = et._maprange(nt, vo.outputs["Distance"], 0.025, 0.06, 1.0, 0.0)        # 1 in the mortar
+    tone = nt.nodes.new("ShaderNodeValToRGB")
+    tone.color_ramp.elements[0].color = (0.62, 0.62, 0.64, 1)
+    tone.color_ramp.elements[1].color = (1.18, 1.12, 1.04, 1)
+    nt.links.new(vc.outputs["Color"], tone.inputs[0])
+    out = et._mix(nt, "MULTIPLY", col, tone.outputs["Color"], 1.0)
+    # pitted stone faces (small dark pocks)
+    gn_pre = nt.nodes.new("ShaderNodeTexNoise")
+    gn_pre.inputs["Scale"].default_value = 2.2
+    gn_pre.inputs["Detail"].default_value = 3.0
+    nt.links.new(geo.outputs["Position"], gn_pre.inputs["Vector"])
+    pk = nt.nodes.new("ShaderNodeTexNoise")
+    pk.inputs["Scale"].default_value = 26.0
+    pk.inputs["Detail"].default_value = 2.0
+    nt.links.new(geo.outputs["Position"], pk.inputs["Vector"])
+    out = et._mix(nt, "MULTIPLY", out, (0.6, 0.6, 0.62), et._maprange(nt, pk.outputs["Fac"], 0.6, 0.7, 0.0, 0.7))
+    # pillowed stones: each face darkens towards its edges (rounded, hand-dressed rubble), then deep, dirty
+    # mortar joints
+    pillow = et._maprange(nt, vo.outputs["Distance"], 0.02, 0.22, 0.0, 1.0)
+    out = et._mix(nt, "MULTIPLY", out, (0.66, 0.64, 0.62), et._math(nt, "SUBTRACT", 1.0, pillow))
+    # joints vary: some packed full of pale lime, most dark and dirty
+    jn = et._maprange(nt, gn_pre.outputs["Fac"], 0.35, 0.65, 0.0, 1.0)
+    jcol = et._mix(nt, "MIX", (0.42, 0.4, 0.37) if not floor else (0.36, 0.3, 0.24), (0.95, 0.92, 0.85), jn)
+    out = et._mix(nt, "MULTIPLY", out, jcol, joint)
+    # grime / soot mottling (big soft blotches)
+    gn = nt.nodes.new("ShaderNodeTexNoise")
+    gn.inputs["Scale"].default_value = 0.9
+    gn.inputs["Detail"].default_value = 5.0
+    gn.inputs["Roughness"].default_value = 0.65
+    nt.links.new(geo.outputs["Position"], gn.inputs["Vector"])
+    out = et._mix(nt, "MULTIPLY", out, (0.5, 0.48, 0.45), et._maprange(nt, gn.outputs["Fac"], 0.42, 0.68, 0.0, 0.85))
+    wet = None
+    if not floor:
+        # seep streaks: noise stretched along z, strongest under the joints' horizontal runs
+        sm = nt.nodes.new("ShaderNodeMapping")
+        sm.inputs["Scale"].default_value = (11.0, 11.0, 0.3)
+        nt.links.new(geo.outputs["Position"], sm.inputs["Vector"])
+        sn = nt.nodes.new("ShaderNodeTexNoise")
+        sn.inputs["Scale"].default_value = 3.0
+        sn.inputs["Detail"].default_value = 4.0
+        nt.links.new(sm.outputs[0], sn.inputs["Vector"])
+        wet = et._maprange(nt, sn.outputs["Fac"], 0.56, 0.7, 0.0, 1.0)
+        out = et._mix(nt, "MULTIPLY", out, (0.45, 0.47, 0.46), et._math(nt, "MULTIPLY", wet, 0.75))
+        # rising damp: green-brown tide line in the lowest 0.9 m, darkest at the floor
+        damp = et._maprange(nt, z, 0.9, 0.0, 0.0, 1.0)
+        dn = et._maprange(nt, wn.outputs["Fac"], 0.3, 0.7, 0.75, 1.0)
+        out = et._mix(nt, "MULTIPLY", out, (0.5, 0.52, 0.44), et._math(nt, "MULTIPLY", damp, dn))
+    else:
+        # puddles + mud in the low spots
+        pn = nt.nodes.new("ShaderNodeTexNoise")
+        pn.inputs["Scale"].default_value = 0.8
+        pn.inputs["Detail"].default_value = 4.0
+        nt.links.new(geo.outputs["Position"], pn.inputs["Vector"])
+        wet = et._maprange(nt, pn.outputs["Fac"], 0.56, 0.62, 0.0, 1.0)
+        out = et._mix(nt, "MULTIPLY", out, (0.45, 0.45, 0.48), wet)
+    nt.links.new(out, em.inputs["Color"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.55 if not floor else 0.4
+    bp.inputs["Distance"].default_value = 0.04
+    hgt = et._math(nt, "ADD", vo.outputs["Distance"], et._math(nt, "MULTIPLY", pk.outputs["Fac"], 0.04))
+    nt.links.new(hgt, bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], et._diffuse(m).inputs["Normal"])
+    if floor:       # (on the walls any sheen in the seeps printed bright vertical bars of mirrored light)
+        tr._gloss(m, amt=0.2, rough=0.2, col=(0.55, 0.52, 0.48), mask=wet)
+    return m
+
+
+def damp_timber(name, axis="Z"):
+    """Old propping timber: dark, split, water-stained oak (grain along `axis`, scuffs, rot stains)."""
+    m = toon(name, srgb("#3A2C21"), (0.008, 0.006, 0.006), hi=srgb("#9A7650"), rim=(1.0, 0.7, 0.45), rim_amt=0.22,
+             paint=0.32, brush=0.12)
+    pt.add_grain(m, scale=4.0, axis=axis, dark=0.4, distortion=8.0, stretch=14.0)
+    pt.add_scratches(m, scale=18.0, width=0.05, dark=0.45, light=1.25,
+                     stretch={"Z": (1.0, 1.0, 4.0), "Y": (1.0, 4.0, 1.0), "X": (4.0, 1.0, 1.0)}[axis], seed=3.0,
+                     stains=0.5, stain_col=(0.4, 0.42, 0.36))
+    return m
+
+
+def cobweb_mat(name):
+    """Dusty cobweb sheet (UV): fine radial + ring threads from the corner (u = v = 0), fading out; additive-
+    grey, blended, no shadow."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["UV"], sp.inputs[0])
+    u, v = sp.outputs["X"], sp.outputs["Y"]
+    r = et._math(nt, "SQRT", et._math(nt, "ADD", et._math(nt, "MULTIPLY", u, u), et._math(nt, "MULTIPLY", v, v)))
+    ang = et._math(nt, "ARCTAN2", v, u)
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 6.0
+    nt.links.new(tc.outputs["UV"], nz.inputs["Vector"])
+    radial = et._math(nt, "LESS_THAN", et._math(nt, "ABSOLUTE", et._math(nt, "SUBTRACT", et._math(
+        nt, "FRACT", et._math(nt, "ADD", et._math(nt, "MULTIPLY", ang, 9.0), et._math(nt, "MULTIPLY", nz.outputs["Fac"], 0.6))), 0.5)), 0.035)
+    rings = et._math(nt, "LESS_THAN", et._math(nt, "ABSOLUTE", et._math(nt, "SUBTRACT", et._math(
+        nt, "FRACT", et._math(nt, "ADD", et._math(nt, "MULTIPLY", r, 11.0), et._math(nt, "MULTIPLY", nz.outputs["Fac"], 0.8))), 0.5)), 0.05)
+    thr = et._math(nt, "MAXIMUM", radial, et._math(nt, "MULTIPLY", rings, 0.8))
+    dust = et._maprange(nt, nz.outputs["Fac"], 0.35, 0.7, 0.05, 0.22)          # dusty film between threads
+    a = et._math(nt, "MAXIMUM", et._math(nt, "MULTIPLY", thr, 0.6), dust)
+    a = et._math(nt, "MULTIPLY", a, et._maprange(nt, r, 1.0, 0.3, 0.0, 1.0))
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (0.5, 0.48, 0.44, 1)
+    em.inputs["Strength"].default_value = 0.35
+    trn = nt.nodes.new("ShaderNodeBsdfTransparent")
+    dif = nt.nodes.new("ShaderNodeBsdfDiffuse")
+    dif.inputs["Color"].default_value = (0.55, 0.53, 0.5, 1)
+    add = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(em.outputs[0], add.inputs[0])
+    nt.links.new(dif.outputs[0], add.inputs[1])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(a, mix.inputs[0])
+    nt.links.new(trn.outputs[0], mix.inputs[1])
+    nt.links.new(add.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+    et._blended(m)
+    return m
+
+
+def web_tri(corner, e1, e2, size):
+    """A triangular cobweb card in a corner: from `corner` along the unit vectors e1, e2."""
+    c, e1, e2 = Vector(corner), Vector(e1), Vector(e2)
+    return (c, c + e1 * size, c + e2 * size)
+
+
+def web_object(name, coll, mat, tris):
+    """One mesh from cobweb triangles [(corner, p1, p2), ...] with corner-anchored UVs."""
+    me = bpy.data.meshes.new(name)
+    vs, fs, uvs = [], [], []
+    for (c, p1, p2) in tris:
+        k = len(vs)
+        vs += [tuple(c), tuple(p1), tuple(p2)]
+        fs.append((k, k + 1, k + 2))
+        uvs.append(((0, 0), (1, 0), (0, 1)))
+    me.from_pydata(vs, [], fs)
+    uvl = me.uv_layers.new()
+    for p, u in zip(me.polygons, uvs):
+        for k, li in enumerate(p.loop_indices):
+            uvl.data[li].uv = u[k]
+    me.materials.append(mat)
+    o = bpy.data.objects.new(name, me)
+    coll.objects.link(o)
+    o.visible_shadow = False
+    return o
+
+
 def rug_mat(name):
     """Burgundy rug (UV space): ochre double border, a dark field band, a central lozenge medallion."""
     base = srgb(PAL["rug"])
@@ -192,7 +377,12 @@ def _mats():
                                 rim_amt=0.12, paint=0.2),
                            brick_w=1.4, row_h=0.6, mortar=0.006, mortar_col=(0.5, 0.46, 0.42), var=0.08,
                            damp_h=0.01, bump=0.1, streaks=False)
-    M["firebox"] = et.masonry(toon("ST_Firebox_Soot", srgb("#1E1310"), srgb(PAL["soot"]), hi=srgb("#7A3216"),
+    # fireplace surround: darker, warmer, smoke-stained carved stone (streaks = soot runs)
+    M["fp_stone"] = et.masonry(toon("ST_Fireplace_Stone", srgb("#5C4A3A"), srgb("#140D0C"), hi=srgb("#B07A50"),
+                                    rim=(1.0, 0.62, 0.35), rim_amt=0.25, paint=0.3, brush=0.15),
+                               brick_w=0.85, row_h=0.42, mortar=0.006, mortar_col=(0.42, 0.36, 0.32), var=0.22,
+                               damp_h=0.01, bump=0.3, streaks=True)
+    M["firebox"] = et.masonry(toon("ST_Firebox_Soot", srgb("#1E1310"), srgb(PAL["soot"]), hi=srgb("#4A2214"),
                                    rim_amt=0.0, paint=0.3),
                               brick_w=0.4, row_h=0.18, mortar=0.02, mortar_col=(0.12, 0.08, 0.07), var=0.3,
                               damp_h=0.01, bump=0.2, streaks=False)
@@ -245,19 +435,16 @@ def _mats():
     M["marker_enemy"] = pt.add_spec(toon("ST_Marker_Black", srgb("#1A1A1C"), (0.004, 0.004, 0.005),
                                          hi=(0.4, 0.38, 0.36), rim_amt=0.3, paint=0.1), rough=0.2, lo=0.2, hi=0.35)
     # emissive / atmos
-    M["flame"] = flat("ST_Flame_Core", (1.0, 0.62, 0.22), 5.0)
-    M["flame_out"] = flat("ST_Flame_Outer", (1.0, 0.25, 0.04), 2.6)
-    M["ember"] = flat("ST_Embers", (1.0, 0.28, 0.05), 4.0)
-    M["candle_flame"] = flat("ST_Candle_Flame", (1.0, 0.8, 0.45), 12.0)
     M["glass"] = flat("ST_Window_Moon", (0.42, 0.55, 0.85), 1.6)
     M["sky"] = flat("ST_Night_Sky", (0.06, 0.09, 0.18), 1.0)
     M["shaft"] = tr.shaft_mat("ST_Moon_Shaft", (0.5, 0.62, 0.95), 0.045)
     M["dark"] = flat("ST_Void", (0.004, 0.003, 0.003))
     # same damp stone as corridors.py's service passage (the two join seamlessly)
-    M["passage"] = et.masonry(toon("ST_Passage_Stone", srgb("#55585A"), srgb("#0D1014"), hi=srgb("#A08A70"),
-                                   rim=(1.0, 0.75, 0.45), rim_amt=0.08, paint=0.22, brush=0.1),
-                              brick_w=0.5, row_h=0.26, mortar=0.025, mortar_col=(0.3, 0.32, 0.35), var=0.22,
-                              damp_h=1.1, bump=0.2, streaks=True)
+    M["passage"] = damp_stone("ST_Passage_Stone")
+    M["passage_floor"] = damp_stone("ST_Passage_Flags", base="#4E4D49", scale=1.5, floor=True)
+    M["passage_wood"] = damp_timber("ST_Passage_Timber", "Z")
+    M["passage_wood_h"] = damp_timber("ST_Passage_Timber_Beam", "Y")
+    M["cobweb"] = cobweb_mat("ST_Cobweb")
     M["proxy"] = toon("ST_Proxy_Standin", srgb("#5E6B78"), (0.05, 0.06, 0.08), rim=(0.9, 0.9, 1.0), rim_amt=0.3,
                       paint=0.1)
     M["proxy_hero"] = toon("ST_Proxy_Kaelen", srgb("#5A2A30"), (0.04, 0.01, 0.015), rim=(0.9, 0.9, 1.0),
@@ -436,13 +623,26 @@ def build_architecture(C, Ca, M):
     st.box(((X_W + x_f) / 2, (y0 + o0) / 2, H / 2), (FP_D, o0 - y0, H))
     st.box(((X_W + x_f) / 2, (o1 + y1) / 2, H / 2), (FP_D, y1 - o1, H))
     st.box(((X_W + x_f) / 2, FP_Y, (FP_OH + H) / 2), (FP_D, FP_OW, H - FP_OH))
-    # jamb pilasters + lintel beam + mantel shelf (projecting) + corbels
+    # jamb pilasters + lintel beam + mantel shelf (projecting) + corbels: carved, smoke-darkened stone (own
+    # material), built up in stepped layers so it reads as a moulded surround, not one pale flat slab
+    fp = Batch()
     for s in (-1, 1):
-        trim.box((x_f + 0.07, FP_Y + s * (FP_OW / 2 + 0.16), FP_OH / 2), (0.16, 0.32, FP_OH), bevel=0.02)
-        trim.box((x_f + 0.12, FP_Y + s * (FP_OW / 2 + 0.16), FP_OH + 0.12), (0.26, 0.38, 0.24), bevel=0.03)
-    trim.box((x_f + 0.07, FP_Y, FP_OH + 0.2), (0.16, FP_OW + 0.7, 0.4), bevel=0.02)
-    trim.box((x_f + 0.17, FP_Y, FP_OH + 0.46), (0.36, FP_W + 0.2, 0.1), bevel=0.02)            # mantel shelf
-    trim.box((x_f + 0.04, FP_Y, FP_OH + 0.56), (0.12, FP_W - 0.1, 0.1), bevel=0.02)
+        yj = FP_Y + s * (FP_OW / 2 + 0.16)
+        fp.box((x_f + 0.07, yj, FP_OH / 2), (0.16, 0.32, FP_OH), bevel=0.02)                    # jamb
+        fp.box((x_f + 0.16, yj + s * 0.03, FP_OH / 2 - 0.05), (0.04, 0.16, FP_OH - 0.38), bevel=0.01)  # sunk face strip
+        fp.box((x_f + 0.1, yj, 0.09), (0.24, 0.38, 0.18), bevel=0.02)                          # plinth block
+        fp.box((x_f + 0.1, FP_Y + s * (FP_OW / 2 + 0.015), FP_OH / 2), (0.06, 0.04, FP_OH), bevel=0.008)  # inner roll
+        # carved console: three stepped blocks swelling out under the mantel
+        for k, (dz, dx, h) in enumerate(((0.0, 0.18, 0.1), (0.1, 0.24, 0.1), (0.2, 0.3, 0.12))):
+            fp.box((x_f + dx / 2 + 0.02, yj, FP_OH + dz + h / 2 - 0.02), (dx, 0.3 + k * 0.03, h), bevel=0.02)
+    fp.box((x_f + 0.07, FP_Y, FP_OH + 0.2), (0.16, FP_OW + 0.7, 0.4), bevel=0.02)            # lintel
+    fp.box((x_f + 0.12, FP_Y, FP_OH + 0.04), (0.06, FP_OW + 0.04, 0.06), bevel=0.01)          # lintel soffit roll
+    fp.box((x_f + 0.165, FP_Y, FP_OH + 0.21), (0.03, FP_OW - 0.1, 0.22), bevel=0.008)        # frieze panel (raised)
+    fp.box((x_f + 0.19, FP_Y, FP_OH + 0.21), (0.03, 0.26, 0.26), rot=(45, 0, 0), bevel=0.008)  # centre lozenge
+    fp.box((x_f + 0.12, FP_Y, FP_OH + 0.385), (0.26, FP_W, 0.05), bevel=0.015)              # bed moulding
+    fp.box((x_f + 0.17, FP_Y, FP_OH + 0.46), (0.36, FP_W + 0.2, 0.1), bevel=0.02)            # mantel shelf
+    fp.box((x_f + 0.04, FP_Y, FP_OH + 0.56), (0.12, FP_W - 0.1, 0.1), bevel=0.02)
+    fp.finish("Fireplace_Surround", M["fp_stone"], C)
     # hood: stepped string course and a plain tapering stack to the cornice
     trim.box((x_f + 0.03, FP_Y, 3.2), (0.1, FP_W, 0.14), bevel=0.02)
     # overmantel panel (dark wood) with a small gold device
@@ -483,10 +683,82 @@ def build_architecture(C, Ca, M):
     dark.finish("Doorway_Dark", M["dark"], C)
 
 
-def build_passage(C, M):
+def passage_dressing(C, Ca, M, rnd, x_range, y0, y1, floor_z, ceil_z, posts, beam_axis, tag, skip=()):
+    """Shared dressing for the old hidden passages (study stub + corridors service passage): rough projecting
+    stones on both walls, rubble, grit and a broken lath on the floor, cobwebs in the corners of every timber
+    frame and along the ceiling, iron spikes. The passage runs along y (x_range = wall faces), floor/ceil
+    are functions of y. posts = y stations of the timber frames. skip = y ranges kept clear (doors).
+    beam_axis: grain axis of the lintels."""
+    xa, xb = x_range
+    st, rb, wd = Batch(), Batch(), Batch()
+    tris = []
+    clear = lambda y: all(not (a - 0.35 <= y <= b + 0.35) for a, b in skip)
+    n = int(abs(y1 - y0) * 1.3)
+    for _ in range(n):
+        y = rnd.uniform(y0 + 0.3, y1 - 0.3)
+        if not clear(y):
+            continue
+        side = rnd.choice((-1, 1))
+        fz, cz = floor_z(y), ceil_z(y)
+        z = rnd.uniform(fz + 0.15, cz - 0.25)
+        x = (xa + 0.025) if side < 0 else (xb - 0.025)
+        st.box((x, y, z), (rnd.uniform(0.05, 0.11), rnd.uniform(0.22, 0.5), rnd.uniform(0.14, 0.28)),
+               rot=(rnd.uniform(-5, 5), rnd.uniform(-4, 4), rnd.uniform(-4, 4)), bevel=0.025)
+    # floor: rubble against the walls, grit in the middle, a few fallen lath / splinters
+    for _ in range(int(abs(y1 - y0) * 5)):
+        y = rnd.uniform(y0 + 0.2, y1 - 0.2)
+        if not clear(y):
+            continue
+        edge = rnd.random() < 0.75
+        x = (xa + rnd.uniform(0.04, 0.16)) if rnd.random() < 0.5 else (xb - rnd.uniform(0.04, 0.16))
+        if not edge:
+            x = rnd.uniform(xa + 0.15, xb - 0.15)
+        r = rnd.uniform(0.02, 0.07) if edge else rnd.uniform(0.008, 0.02)
+        rb.sphere((x, y, floor_z(y) + r * 0.45), r, scale=(rnd.uniform(0.8, 1.4), rnd.uniform(0.8, 1.4), 0.6),
+                  seg=6, rings=4)
+    for _ in range(max(2, int(abs(y1 - y0) / 4))):
+        y = rnd.uniform(y0 + 0.5, y1 - 0.5)
+        if not clear(y):
+            continue
+        wd.box((rnd.uniform(xa + 0.2, xb - 0.2), y, floor_z(y) + 0.012), (0.04, rnd.uniform(0.35, 0.8), 0.02),
+               rot=(0, rnd.uniform(-6, 6), rnd.uniform(-40, 40)))
+    # cobwebs: in the upper corners of every frame (between post, lintel and wall) + a few along the ceiling
+    for y in posts:
+        if not clear(y):
+            continue
+        cz = ceil_z(y)
+        for side in (-1, 1):
+            if rnd.random() < 0.3:
+                continue
+            x = (xa + 0.14) if side < 0 else (xb - 0.14)
+            for dy in (-1, 1):
+                if rnd.random() < 0.45:
+                    tris.append(web_tri((x, y + dy * 0.08, cz - 0.2), (0, dy * 0.7, 0.7 * 0.0 + 0.0),
+                                        (-side * 0.6, 0, 0.0), rnd.uniform(0.25, 0.45)))
+                    c = Vector((x, y + dy * 0.08, cz - 0.2))
+                    tris[-1] = (c, c + Vector((0, dy, 0)) * rnd.uniform(0.25, 0.4),
+                                c + Vector((-side * 0.25, dy * 0.15, -0.3)).normalized() * rnd.uniform(0.25, 0.4))
+    for _ in range(int(abs(y1 - y0) / 1.6)):
+        y = rnd.uniform(y0 + 0.4, y1 - 0.4)
+        if not clear(y):
+            continue
+        side = rnd.choice((-1, 1))
+        x = xa if side < 0 else xb
+        c = Vector((x + -side * 0.01, y, ceil_z(y) - 0.01))
+        tris.append((c, c + Vector((0, rnd.choice((-1, 1)), 0)) * rnd.uniform(0.3, 0.6),
+                     c + Vector((-side * 0.6, 0, -0.45)).normalized() * rnd.uniform(0.2, 0.4)))
+    st.finish(f"{tag}_Stones_Proud", M["passage"], C)
+    rb.finish(f"{tag}_Rubble", M["passage_floor"], C)
+    wd.finish(f"{tag}_Debris_Wood", M["passage_wood_h"], C)
+    if tris:
+        web_object(f"{tag}_Cobwebs", Ca, M["cobweb"], tris)
+
+
+def build_passage(C, M, Ca=None):
     """The concealed passage behind the wardrobe: through the east wall, four steps down, then straight on
-    into the dark to STUDY_PASSAGE_PORTAL (x = PASS_X1). Rough damp stone, low timber lintels."""
-    ps, wd = Batch(), Batch()
+    into the dark to STUDY_PASSAGE_PORTAL (x = PASS_X1). Old damp rubble stone, worn flags, sagging timber
+    props, cobwebs and debris (see passage_dressing / damp_stone)."""
+    ps, fl, wd, wh = Batch(), Batch(), Batch(), Batch()
     x0 = X_E + WALL_T
     y0, y1 = WR_Y - PASS_W / 2, WR_Y + PASS_W / 2
     t = 0.4
@@ -494,25 +766,43 @@ def build_passage(C, M):
         ps.box(((x0 + PASS_X1) / 2, yy + s * t / 2, (PASS_Z + PASS_H + 0.4) / 2 - 0.1),
                (PASS_X1 - x0 + 0.02, t, PASS_H - PASS_Z + 0.6))
     # floor: upper landing then steps then the lower run
-    ps.box(((X_E + PASS_STEP_X) / 2, WR_Y, -0.1), (PASS_STEP_X - X_E, PASS_W, 0.2))
+    fl.box(((X_E + PASS_STEP_X) / 2, WR_Y, -0.1), (PASS_STEP_X - X_E, PASS_W, 0.2))
     for i in range(STEP_N):
         xs = PASS_STEP_X + i * STEP_RUN
         top = -(i + 1) * STEP_RISE
-        ps.box(((xs + PASS_X1) / 2, WR_Y, top - 0.1), (PASS_X1 - xs, PASS_W, 0.2), bevel=0.02)
+        fl.box(((xs + PASS_X1) / 2, WR_Y, top - 0.1), (PASS_X1 - xs, PASS_W, 0.2), bevel=0.02)
     # ceiling: steps down with the floor
     ps.box(((x0 + PASS_STEP_X + 0.6) / 2, WR_Y, PASS_H + 0.15), (PASS_STEP_X + 0.6 - x0, PASS_W + 0.1, 0.3))
     ps.box(((PASS_STEP_X + 0.6 + PASS_X1) / 2, WR_Y, PASS_Z + PASS_H + 0.15),
            (PASS_X1 - PASS_STEP_X - 0.6, PASS_W + 0.1, 0.3))
     ps.box((PASS_STEP_X + 0.6, WR_Y, PASS_Z / 2 + PASS_H + 0.15), (0.3, PASS_W + 0.1, -PASS_Z + 0.3))
-    # timber lintels + posts every ~1.1 m
-    for x in (5.3, 6.6, 7.7):
+    # timber props: lintel on two posts, a packing wedge, slightly out of true (old work)
+    rnd = random.Random(5)
+    posts = (5.3, 6.6, 7.7)
+    for x in posts:
         zf = 0.0 if x < PASS_STEP_X else PASS_Z
         zc = PASS_H if x < PASS_STEP_X + 0.6 else PASS_Z + PASS_H
-        wd.box((x, WR_Y, zc - 0.08), (0.18, PASS_W + 0.05, 0.16), bevel=0.015)
+        wh.box((x, WR_Y, zc - 0.08), (0.18, PASS_W + 0.05, 0.16), bevel=0.015, rot=(rnd.uniform(-2, 2), 0, 0))
+        wh.box((x, WR_Y + 0.2, zc - 0.17), (0.15, 0.22, 0.03), rot=(4, 0, 0))                 # wedge
         for s in (-1, 1):
-            wd.box((x, WR_Y + s * (PASS_W / 2 - 0.06), (zf + zc) / 2), (0.14, 0.12, zc - zf), bevel=0.015)
+            wd.box((x, WR_Y + s * (PASS_W / 2 - 0.06), (zf + zc) / 2), (0.14, 0.12, zc - zf), bevel=0.015,
+                   rot=(rnd.uniform(-1.5, 1.5), rnd.uniform(-1.5, 1.5), 0))
     ps.finish("Passage_Stone", M["passage"], C)
-    wd.finish("Passage_Timber", M["wood"], C)
+    fl.finish("Passage_Floor", M["passage_floor"], C)
+    wd.finish("Passage_Timber", M["passage_wood"], C)
+    wh.finish("Passage_Timber_Beams", M["passage_wood_h"], C)
+    # rotate the shared (y-running) dressing into this x-running passage via a parent empty
+    if Ca is not None:
+        piv = bpy.data.objects.new("Passage_Dressing_Pivot", None)
+        C.objects.link(piv)
+        piv.matrix_world = Matrix.Translation((0, WR_Y, 0)) @ Matrix.Rotation(math.radians(-90), 4, "Z")
+        before = set(bpy.data.objects)
+        floor_z = lambda y: 0.0 if y < PASS_STEP_X else PASS_Z
+        ceil_z = lambda y: PASS_H if y < PASS_STEP_X + 0.6 else PASS_Z + PASS_H
+        passage_dressing(C, Ca, M, random.Random(9), (-PASS_W / 2, PASS_W / 2), x0 + 0.1, PASS_X1 - 0.1,
+                         floor_z, ceil_z, posts, "Y", "Passage", skip=((PASS_STEP_X - 0.1, PASS_STEP_X + STEP_N * STEP_RUN),))
+        for o in set(bpy.data.objects) - before:
+            o.parent = piv
     # far end: darkness (the passage continues in corridors.py)
     d = Batch()
     d.box((PASS_X1 + 1.5, WR_Y, PASS_Z + 1.0), (0.1, PASS_W + 0.5, 3))
@@ -685,7 +975,6 @@ def build_furniture(Cp, M):
     books = [Batch() for _ in M["books"]]
     gold_b = Batch()
     leather, cush, parch, wax = Batch(), Batch(), Batch(), Batch()
-    flames = Batch()
     # ---- bookcases: north wall both sides of the window, east wall south of the wardrobe
     build_bookcase(M, books, gold_b, wood, rnd, (-2.65, Y_N, 0), "-y", 2.9)
     build_bookcase(M, books, gold_b, wood, rnd, (2.65, Y_N, 0), "-y", 2.9)
@@ -830,6 +1119,7 @@ def build_furniture(Cp, M):
         ir.cyl((xm, yy, FP_OH + 0.53), 0.05, 0.04, seg=12)
         ir.cyl((xm, yy, FP_OH + 0.65), 0.014, 0.22, seg=8)
         wax.cyl((xm, yy, FP_OH + 0.84), 0.018, 0.16, seg=10)
+        candle_pts.append((xm, yy, FP_OH + 0.92 + 0.03))
     gd.box((xm, FP_Y + 0.4, FP_OH + 0.57), (0.14, 0.22, 0.12), bevel=0.01)
     books[3].box((xm, FP_Y - 0.4, FP_OH + 0.64), (0.2, 0.05, 0.26), rot=(0, 0, 0))
     books[1].box((xm, FP_Y - 0.46, FP_OH + 0.63), (0.2, 0.05, 0.24), rot=(10, 0, 0))
@@ -867,44 +1157,21 @@ def build_furniture(Cp, M):
     return candle_pts, cup_e
 
 
-def build_fire_fx(Ca, M, candle_pts):
-    """Flames (emissive teardrops, no ink) for the hearth and every candle; ember bed. Flames flutter by a
-    noise modifier on scale."""
-    fo, fc, em, cf = Batch(), Batch(), Batch(), Batch()
-    rnd = random.Random(8)
-    x0 = X_W + 0.3
-    for k in range(9):
-        y = FP_Y + rnd.uniform(-0.45, 0.45)
-        x = x0 + rnd.uniform(-0.12, 0.1)
-        h = rnd.uniform(0.3, 0.75)
-        r = rnd.uniform(0.06, 0.1)
-        tilt = (rnd.uniform(-10, 10), rnd.uniform(-8, 8), 0)
-        fo.sphere((x, y, 0.3), r, scale=(1, 1, 0.8), seg=8, rings=5)
-        fo.cyl((x, y, 0.3 + h / 2), r, h, r2=0.0, rot=tilt, seg=8)
-        if h > 0.45:
-            fc.sphere((x + 0.04, y, 0.28), r * 0.6, scale=(1, 1, 0.8), seg=8, rings=5)
-            fc.cyl((x + 0.04, y, 0.28 + h * 0.25), r * 0.6, h * 0.5, r2=0.0, rot=tilt, seg=8)
-    em.box((x0, FP_Y, 0.08), (0.55, 1.1, 0.06))
-    for _ in range(40):
-        em.sphere((x0 + rnd.uniform(-0.25, 0.25), FP_Y + rnd.uniform(-0.5, 0.5), 0.12), rnd.uniform(0.02, 0.04),
-                  seg=5, rings=3)
-    for (x, y, z) in candle_pts:
-        cf.sphere((x, y, z), 0.012, scale=(1, 1, 2.4), seg=8, rings=6)
-    objs = [fo.finish("Fire_Flames_Outer", M["flame_out"], Ca), fc.finish("Fire_Flames_Core", M["flame"], Ca),
-            em.finish("Fire_Embers", M["ember"], Ca), cf.finish("Candle_Flames", M["candle_flame"], Ca)]
-    for o in objs:
-        o.visible_shadow = False
-    for o in objs[:2]:
-        o.keyframe_insert("scale", frame=1)
-        for i, fcv in enumerate(et.fcurves_of(o)):
-            mod = fcv.modifiers.new("NOISE")
-            mod.scale = 3.0
-            mod.strength = 0.08 if fcv.array_index < 2 else 0.18
-            mod.phase = i * 2.3
-    # scale about the hearth floor, not the world origin
-    for o in objs[:3]:
-        o.data.transform(Matrix.Translation((-x0, -FP_Y, 0)))
-        o.location = (x0, FP_Y, 0)
+def build_fire_fx(Ca, M, candle_pts, Cl=None):
+    """Painted animated fire (lib/fx_fire, no ink: Ca is ink-excluded): a hearth fire on the logs (row along
+    the opening, coal bed, embers) and a candle flame on every candle. The room's fire / candle lights stay in
+    build_lights (one light per group); only the two mantel candles get their own faint flicker light."""
+    objs = []
+    r = fx_fire.make_flame("Fire_Hearth", (X_W + 0.3, FP_Y, 0.2), kind="hearth", size=0.62, width=1.05, seed=4,
+                           light=False, coll=Ca, embers=16)
+    r["flame"].rotation_euler.z = math.radians(90)          # the row of tongues runs along the opening (y)
+    objs.append(r["flame"])
+    for i, (x, y, z) in enumerate(candle_pts):
+        mantel = i >= 5
+        r = fx_fire.make_flame(f"Candle_Flame_{i}", (x, y, z - 0.028), kind="candle", seed=11 + i * 3,
+                               light=mantel and Cl is not None, coll=Ca, light_coll=Cl, energy=2.5,
+                               light_color=(1.0, 0.66, 0.34))
+        objs.append(r["flame"])
     return objs
 
 
@@ -1000,10 +1267,19 @@ def build_world(sc):
 def build_lights(Cl, candle_pts):
     L = {}
     # hearth: flickering key + a broad soft spill so the room reads warm
-    L["fire"] = et.flicker_light("Fire_Key", Cl, (X_W + 1.0, FP_Y, 0.75), 700, color=(1.0, 0.5, 0.2),
-                                 radius=0.35, seed=1, amount=0.22)
-    L["fire2"] = et.flicker_light("Fire_Spill", Cl, (X_W + 0.8, FP_Y - 0.1, 0.95), 90, color=(1.0, 0.58, 0.28),
-                                  radius=0.6, seed=3, amount=0.18, shadow=False)
+    # the key sits IN the firebox and is a wide spot aimed into the room: the opening frames the light (the
+    # surround's face stays in its own shadow instead of being washed flat and pale by a lamp in front of
+    # it), and a low specular factor keeps the polished floor from mirroring a hard hotspot
+    L["fire"] = et.flicker_light("Fire_Key", Cl, (X_W + 0.12, FP_Y, 0.62), 900, color=(1.0, 0.5, 0.2),
+                                 radius=0.3, seed=1, amount=0.22)
+    tr.fire_spot(L["fire"], (X_W + 3.0, FP_Y, 0.9), size_deg=172, blend=0.75, spec=0.2)
+    L["fire2"] = et.flicker_light("Fire_Spill", Cl, (X_W + FP_D + 0.35, FP_Y - 0.1, 0.45), 150,
+                                  color=(1.0, 0.58, 0.28), radius=0.6, seed=3, amount=0.18, shadow=False)
+    tr.fire_spot(L["fire2"], (X_W + 3.5, FP_Y - 0.4, 1.6), size_deg=175, blend=1.0, spec=0.0)
+    # the sooty firebox itself: a faint warm glow from the flames on its back and cheeks
+    L["firebox"] = et.flicker_light("Firebox_Glow", Cl, (X_W + 0.05, FP_Y, 0.55), 10, color=(1.0, 0.45, 0.16),
+                                    radius=0.3, seed=2, amount=0.25, shadow=False)
+    L["firebox"].data.specular_factor = 0.0
     # candelabrum (one light for three flames) + the desk candles
     cx = sum(p[0] for p in candle_pts[:3]) / 3
     cy = candle_pts[0][1]
@@ -1035,16 +1311,30 @@ def build_lights(Cl, candle_pts):
     bo.rotation_euler = (Vector((0.5, 4.0, 0.5)) - bo.location).to_track_quat("-Z", "Y").to_euler()
     L["bounce"] = bo
     pd = bpy.data.lights.new("Passage_Spill", "AREA")
-    pd.energy = 25
+    pd.energy = 22
     pd.color = (1.0, 0.6, 0.32)
     pd.size, pd.size_y = 0.8, 1.8
     pd.shape = "RECTANGLE"
     pd.use_shadow = False
+    pd.specular_factor = 0.2           # (its glint in the damp seeps printed bright vertical stripes)
     po = bpy.data.objects.new("Passage_Spill", pd)
     Cl.objects.link(po)
     po.location = (X_E + WALL_T + 0.05, WR_Y, 1.0)
     po.rotation_euler = (0, math.radians(-90), 0)          # area emits along local -Z -> +x
     L["passage_spill"] = po
+    # the passage itself: a whisper of cold air-light along the ceiling (no shadow) so the rubble walls,
+    # props and steps read in silhouette against the warm opening instead of sinking to black
+    cd = bpy.data.lights.new("Passage_Cool_Fill", "AREA")
+    cd.energy = 3
+    cd.color = (0.5, 0.6, 0.8)
+    cd.size, cd.size_y = PASS_X1 - X_E - WALL_T, 0.5
+    cd.shape = "RECTANGLE"
+    cd.use_shadow = False
+    cd.specular_factor = 0.4
+    co = bpy.data.objects.new("Passage_Cool_Fill", cd)
+    Cl.objects.link(co)
+    co.location = ((X_E + WALL_T + PASS_X1) / 2, WR_Y, PASS_Z + PASS_H - 0.08)      # under the low ceiling
+    L["passage_fill"] = co
     return L
 
 
@@ -1091,11 +1381,11 @@ def build(sc=None, proxies=True, atmos=True):
     M = _mats()
     build_world(sc)
     build_architecture(C, Ca, M)
-    build_passage(C, M)
+    build_passage(C, M, Ca)
     hinges = build_wardrobe(C, M)
     hinges["door"] = build_door(C, M)
     candle_pts, cup = build_furniture(Cp, M)
-    build_fire_fx(Ca, M, candle_pts)
+    build_fire_fx(Ca, M, candle_pts, Cl)
     if atmos:
         build_moon_shaft(Ca, M)
     marks = build_marks(Cm)

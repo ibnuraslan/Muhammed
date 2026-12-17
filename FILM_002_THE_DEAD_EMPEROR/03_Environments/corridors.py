@@ -55,7 +55,9 @@ import env_tools as et  # noqa: E402
 from env_tools import Batch, srgb  # noqa: E402
 import prop_tools as pt  # noqa: E402
 import throne_room as tr  # noqa: E402
+import fx_fire  # noqa: E402
 from study import _wall_holes, _round_head  # noqa: E402
+from study import damp_stone, damp_timber, cobweb_mat, passage_dressing  # noqa: E402
 
 # ----------------------------------------------------------------------------- layout constants
 X_IN = 2.6                    # inner faces of the corridor walls (x = +-2.6)
@@ -126,6 +128,41 @@ def runner_mat(name):
     return pt.add_weave(m, scale=400.0, amount=0.15) if hasattr(pt, "add_weave") else m
 
 
+def lantern_horn_mat(name):
+    """Horn / smoked-glass lantern panes: warm translucent glow, brightest in the middle (the candle behind),
+    darker towards the cage rims; additive, no shadow."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.35
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sp.inputs[0])
+    # object z: the pane runs from about -0.34 to -0.14 below the handle; hot band around the flame
+    hz = et._maprange(nt, et._math(nt, "ABSOLUTE", et._math(nt, "SUBTRACT", sp.outputs["Z"], -0.25)), 0.1, 0.0, 0.25, 1.0)
+    face = et._maprange(nt, lw.outputs["Facing"], 0.9, 0.2, 0.35, 1.0)
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 40.0
+    nz.inputs["Detail"].default_value = 3.0
+    nt.links.new(geo.outputs["Position"], nz.inputs["Vector"])
+    mottle = et._maprange(nt, nz.outputs["Fac"], 0.3, 0.7, 0.75, 1.15)
+    k = et._math(nt, "MULTIPLY", et._math(nt, "MULTIPLY", hz, face), mottle)
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    cr = ramp.color_ramp
+    cr.elements[0].position, cr.elements[0].color = 0.2, (0.35, 0.09, 0.02, 1)
+    cr.elements[1].position, cr.elements[1].color = 0.95, (1.0, 0.72, 0.36, 1)
+    nt.links.new(k, ramp.inputs[0])
+    em = nt.nodes.new("ShaderNodeEmission")
+    nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
+    em.inputs["Strength"].default_value = 4.0
+    nt.links.new(em.outputs[0], out.inputs[0])
+    return m
+
+
 def _mats(mood):
     P = MOODS[mood]
     M = {}
@@ -163,27 +200,24 @@ def _mats(mood):
     M["wood"] = pt.add_grain(toon("CR_Wood_Dark", srgb(PAL["wood"]), (0.012, 0.008, 0.008), hi=(0.4, 0.28, 0.18),
                                   rim=(0.9, 0.7, 0.5), rim_amt=0.2, paint=0.25), scale=6.0, dark=0.7)
     M["torch_head"] = toon("CR_Torch_Pitch", srgb("#1E1712"), (0.01, 0.008, 0.006), rim_amt=0.1, paint=0.3)
-    # service passage: damp grey, cold shadow
-    M["svc"] = et.masonry(toon("CR_Svc_Stone", srgb(PAL["svc"]), srgb(PAL["svc_sh"]), hi=srgb("#A08A70"),
-                               rim=(1.0, 0.75, 0.45), rim_amt=0.08, paint=0.22, brush=0.1),
-                          brick_w=0.5, row_h=0.26, mortar=0.025, mortar_col=(0.3, 0.32, 0.35), var=0.22,
-                          damp_h=1.1, bump=0.2, streaks=True)
-    M["svc_floor"] = tr._gloss(et.masonry(toon("CR_Svc_Flags", srgb(PAL["svc_floor"]), srgb("#0A0C0F"),
-                                               hi=srgb("#9A8A74"), rim_amt=0.0, paint=0.2, brush=0.1),
-                                          brick_w=0.7, row_h=0.45, mortar=0.03, mortar_col=(0.2, 0.22, 0.25),
-                                          var=0.3, damp_h=0.01, bump=0.3, streaks=False), amt=0.18, rough=0.15)
-    M["svc_wood"] = pt.add_grain(toon("CR_Svc_Timber", srgb("#34281F"), (0.01, 0.008, 0.008), hi=(0.55, 0.4, 0.26),
-                                      rim=(1.0, 0.7, 0.45), rim_amt=0.2, paint=0.3), scale=5.0, dark=0.65)
+    # service passage: old damp rubble stone, worn wet flags, water-stained timber (shared with study.py)
+    M["svc"] = damp_stone("CR_Svc_Stone")
+    M["svc_floor"] = damp_stone("CR_Svc_Flags", base="#4E4D49", scale=1.5, floor=True)
+    M["svc_wood"] = damp_timber("CR_Svc_Timber", "Z")
+    M["svc_wood_h"] = damp_timber("CR_Svc_Timber_Beam", "X")
+    M["cobweb"] = cobweb_mat("CR_Cobweb")
+    # names passage_dressing() expects
+    M["passage"], M["passage_floor"], M["passage_wood_h"] = M["svc"], M["svc_floor"], M["svc_wood_h"]
+    M["lantern_horn"] = lantern_horn_mat("CR_Lantern_Horn")
+    M["proxy_adrian"] = toon("CR_Proxy_Adrian", srgb("#2A2630"), (0.008, 0.006, 0.01), hi=srgb("#2E2A33"),
+                             rim=(1.0, 0.7, 0.45), rim_amt=0.05, paint=0.15)
     # emissive / atmos
     M["glass"] = flat("CR_Window_Glass", P["glass"], P["glass_e"])
     M["outside"] = flat("CR_Outside", P["out"], P["out_e"])
     M["hall"] = flat("CR_Cross_Hall", P["hall"], 1.0)
     M["shaft"] = tr.shaft_mat("CR_Light_Shaft", P["shaft"], P["shaft_a"])
     M["dust"] = flat("CR_Dust", (1.0, 0.9, 0.72), 1.2)
-    M["flame"] = flat("CR_Torch_Flame", (1.0, 0.32, 0.06), 3.0)
-    M["flame_core"] = flat("CR_Torch_Flame_Core", (1.0, 0.6, 0.22), 5.0)
     M["leak"] = flat("CR_Door_Leak", P["leak"], 6.0 if mood == "day" else 3.0)
-    M["lantern_glass"] = flat("CR_Lantern_Glow", (1.0, 0.62, 0.26), 6.0)
     M["dark"] = flat("CR_Void", (0.004, 0.004, 0.005))
     M["proxy"] = toon("CR_Proxy_Standin", srgb("#5E6B78"), (0.05, 0.06, 0.08), rim=(0.9, 0.9, 1.0), rim_amt=0.3,
                       paint=0.1)
@@ -326,9 +360,9 @@ def build_public(C, Ca, M):
 
 
 def build_torches(C, Ca, M, lit):
-    """Iron torch brackets on the east pilasters (k = 1..NB-1). Lit at night (flames + flicker lights on the
-    even torches), cold black pitch heads by day."""
-    ir, hd, fl, fc = Batch(), Batch(), Batch(), Batch()
+    """Iron torch brackets on the east pilasters (k = 1..NB-1). Lit at night: a painted, animated fire
+    (lib/fx_fire torch) on every pitch head + flicker lights on the even torches; cold black pitch by day."""
+    ir, hd = Batch(), Batch()
     lights = []
     x = X_IN - 0.24
     for k in range(1, NB):
@@ -340,24 +374,21 @@ def build_torches(C, Ca, M, lit):
         ir.cyl((x - 0.32, y, z - 0.2), 0.03, 0.55, rot=(0, -14, 0), seg=8)       # torch shaft
         hd.cyl((x - 0.28, y, z + 0.1), 0.06, 0.2, r2=0.075, seg=10)              # pitch head
         if lit:
-            fl.sphere((x - 0.28, y, z + 0.21), 0.065, scale=(1, 1, 0.8), seg=8, rings=5)
-            fl.cyl((x - 0.28, y, z + 0.36), 0.065, 0.28, r2=0.0, rot=(0, 6, 0), seg=8)
-            fl.cyl((x - 0.25, y + 0.03, z + 0.3), 0.04, 0.2, r2=0.0, rot=(8, -10, 0), seg=6)
-            fc.cyl((x - 0.27, y, z + 0.3), 0.035, 0.15, r2=0.0, seg=8)
+            fx_fire.make_flame(f"Torch_Flame_{k}", (x - 0.28, y, z + 0.19), kind="torch", size=0.36, seed=k * 13,
+                               light=False, coll=Ca, embers=5)
             if k % 2 == 0:          # k = 2, 4, 6: far enough from the doors that no hard pool lands on them
                 lights.append((x - 0.6, y, z + 0.45, k))
     ir.finish("Torch_Brackets", M["iron"], C)
     hd.finish("Torch_Heads", M["torch_head"], C)
-    if lit:
-        objs = [fl.finish("Torch_Flames", M["flame"], Ca), fc.finish("Torch_Flames_Core", M["flame_core"], Ca)]
-        for o in objs:
-            o.visible_shadow = False
     return lights
 
 
 def build_doors(C, M):
     """North double doors (bronze-clad, gold studs), each leaf on a hinge empty at its jamb; open into the
-    corridor (Corr_Door_Hinge_L +90, _R -90)."""
+    corridor (Corr_Door_Hinge_L +90, _R -90). Each leaf: a raised frame (stiles + rails), three moulded
+    panels (the middle one carries a gold roundel), studs, an iron strap hinge pair, a dark kick plate and a
+    gold ring pull; a bronze astragal on the meeting stile. Above the leaves the lunette is closed by a stone
+    tympanum carrying the house sun in gilt relief (so the doorway reads as a whole, not a slab under a void)."""
     out = {}
     lw = DOOR_W / 2
     for s, tag in ((-1, "L"), (1, "R")):
@@ -366,21 +397,71 @@ def build_doors(C, M):
         piv.location = (s * lw, Y1 + 0.25, 0.0)
         piv["open_deg"] = 90.0 * s
         C.objects.link(piv)
-        b, g = Batch(), Batch()
+        b, g, ir = Batch(), Batch(), Batch()
         d = -s
-        b.box((d * lw / 2, 0, DOOR_H / 2), (lw - 0.02, 0.16, DOOR_H))
-        for z0, z1 in ((0.4, 1.9), (2.2, 3.9)):
-            b.box((d * lw / 2, -0.1, (z0 + z1) / 2), (lw - 0.45, 0.05, z1 - z0), bevel=0.015)
-            for zz in (z0 + 0.12, z1 - 0.12):
-                for k in range(4):
-                    g.sphere((d * (0.32 + k * (lw - 0.64) / 3), -0.13, zz), 0.03, seg=6, rings=4)
-        g.box((d * (lw - 0.25), -0.12, 2.05), (0.05, 0.03, 0.6))
-        g.cyl((d * (lw - 0.32), -0.14, 1.95), 0.1, 0.03, rot=(90, 0, 0), seg=14)
+        cx = d * lw / 2
+        b.box((cx, 0, DOOR_H / 2), (lw - 0.02, 0.16, DOOR_H))                       # core leaf
+        # raised frame: outer stiles, rails
+        fw = 0.2
+        for yy in (d * 0.12, d * (lw - 0.12)):
+            b.box((yy, -0.095, DOOR_H / 2), (fw, 0.04, DOOR_H - 0.05), bevel=0.012)
+        rails = (0.12, 0.62, 2.35, 3.55, DOOR_H - 0.14)
+        for z in rails:
+            b.box((cx, -0.095, z), (lw - 0.1, 0.04, 0.2 if z not in (0.12,) else 0.24), bevel=0.012)
+        # three panels between the rails (bottom kick panel, tall middle, upper), each with a raised field
+        # inside a sunk moulding + a gold fillet
+        for (z0, z1) in ((0.72, 2.25), (2.45, 3.45), (3.65, DOOR_H - 0.24)):
+            zc, hh = (z0 + z1) / 2, z1 - z0
+            b.box((cx, -0.1, zc), (lw - 0.62, 0.03, hh - 0.18), bevel=0.02)          # raised field
+            for zz in (z0 + 0.03, z1 - 0.03):
+                g.box((cx, -0.088, zz), (lw - 0.46, 0.012, 0.022))
+            for yy in (cx - (lw - 0.46) / 2, cx + (lw - 0.46) / 2):
+                g.box((yy, -0.088, zc), (0.022, 0.012, hh - 0.04))
+            for k in range(4):                                                         # studs on the rails
+                yy = d * (0.32 + k * (lw - 0.64) / 3)
+                g.sphere((yy, -0.125, z0 - 0.1), 0.028, seg=6, rings=4)
+        g.cyl((cx, -0.125, 2.95), 0.2, 0.025, rot=(90, 0, 0), seg=20)                # roundel on the middle panel
+        g.cyl((cx, -0.14, 2.95), 0.09, 0.02, rot=(90, 0, 0), seg=16)
+        # dark bronze kick plate + iron strap hinges reaching across the leaf from the hinge side
+        ir.box((cx, -0.09, 0.3), (lw - 0.1, 0.03, 0.36), bevel=0.01)
+        for z in (0.95, DOOR_H - 0.9):
+            ir.box((d * (lw * 0.38), -0.125, z), (lw * 0.72, 0.02, 0.06), bevel=0.006)
+            ir.cyl((d * 0.04, -0.06, z), 0.05, 0.3, seg=10)                          # pintle knuckle
+            for k in range(3):
+                ir.sphere((d * (0.15 + k * 0.4), -0.14, z), 0.022, seg=6, rings=4)
+        # ring pull on a gold boss near the meeting stile
+        g.cyl((d * (lw - 0.32), -0.13, 1.95), 0.1, 0.03, rot=(90, 0, 0), seg=14)
+        ir.cyl((d * (lw - 0.32), -0.16, 1.82), 0.09, 0.018, rot=(90, 0, 0), seg=16, r2=0.09)
+        if s < 0:      # astragal (cover strip) on the left leaf's meeting edge
+            g.box((d * (lw - 0.01), -0.1, DOOR_H / 2), (0.07, 0.05, DOOR_H - 0.1), bevel=0.01)
         o1 = b.finish(f"Corr_Door_Leaf_{tag}", M["bronze"], C)
         o2 = g.finish(f"Corr_Door_Gold_{tag}", M["gold"], C)
-        for o in (o1, o2):
+        o3 = ir.finish(f"Corr_Door_Iron_{tag}", M["iron"], C)
+        for o in (o1, o2, o3):
             o.parent = piv
         out[f"door_{tag}"] = piv
+    # tympanum in the round head over the leaves: stone half-disc + gilt house sun (disc, ring, rays) + a
+    # moulded transom beam
+    ty, tm, tg = Batch(), Batch(), Batch()
+    r = DOOR_W / 2
+    yt = Y1 + 0.32
+    n = 24
+    for i in range(n):
+        a0, a1 = math.pi * i / n, math.pi * (i + 1) / n
+        ty.bm.faces.new([ty.bm.verts.new(v) for v in ((0, yt, DOOR_H), (r * math.cos(a0), yt, DOOR_H + r * math.sin(a0)),
+                                                       (r * math.cos(a1), yt, DOOR_H + r * math.sin(a1)))])
+    tm.box((0, Y1 + 0.2, DOOR_H + 0.07), (DOOR_W + 0.1, 0.3, 0.16), bevel=0.02)
+    zc = DOOR_H + 0.62
+    tg.cyl((0, yt - 0.03, zc), 0.34, 0.05, rot=(90, 0, 0), seg=28)
+    tg.cyl((0, yt - 0.05, zc), 0.2, 0.05, rot=(90, 0, 0), seg=24)
+    for i in range(11):
+        a = math.pi * (i + 0.5) / 11
+        rr = 0.62 if i % 2 == 0 else 0.5
+        tg.box((math.cos(a) * (0.36 + rr / 2), yt - 0.02, zc + math.sin(a) * (0.36 + rr / 2)), (rr, 0.03, 0.05),
+               rot=(0, -math.degrees(a), 0))
+    o = ty.finish("Door_Tympanum", M["trim"], C)
+    tm.finish("Door_Transom", M["trim"], C)
+    tg.finish("Door_Tympanum_Sun", M["gold"], C)
     # dark beyond the doors
     dk = Batch()
     dk.box((0, Y1 + 3.0, 3.0), (6, 0.1, 6))
@@ -462,14 +543,32 @@ def build_service(C, Ca, M):
                bevel=0.02)
     # flagstone floor
     fl.box(((SV_X0 + SV_X1) / 2, yc, -0.1), (SV_X1 - SV_X0 + 0.4, L + 0.6, 0.2))
-    # timber props: posts + lintel every ~2.6 m (not at the doors)
+    # timber props: two posts + a lintel every ~2.6 m (not at the doors), a little out of true, packing
+    # wedges over the lintels, every other frame braced with a diagonal strut; a crude plank ceiling run
+    # between some of them (old repair work)
+    wh = Batch()
+    posts = []
     y = yA + 1.2
+    k = 0
     while y < yB - 0.4:
         if abs(y - hid) > 0.8 and abs(y - END_DOOR_Y) > 0.7:
-            wd.box(((SV_X0 + SV_X1) / 2, y, SV_H - 0.1), (SV_X1 - SV_X0 + 0.04, 0.18, 0.2), bevel=0.015)
+            posts.append(y)
+            wh.box(((SV_X0 + SV_X1) / 2, y, SV_H - 0.1), (SV_X1 - SV_X0 + 0.04, 0.18, 0.2), bevel=0.015,
+                   rot=(0, rnd.uniform(-1.5, 1.5), 0))
+            wh.box(((SV_X0 + SV_X1) / 2 + rnd.uniform(-0.2, 0.2), y, SV_H - 0.01), (0.22, 0.15, 0.03),
+                   rot=(0, 3, 0))
             for s in (-1, 1):
                 wd.box(((SV_X0 + SV_X1) / 2 + s * (SV_X1 - SV_X0) / 2 - s * 0.07, y, (SV_H - 0.2) / 2),
-                       (0.13, 0.15, SV_H - 0.2), bevel=0.015)
+                       (0.13, 0.15, SV_H - 0.2), bevel=0.015, rot=(rnd.uniform(-1.2, 1.2), rnd.uniform(-1, 1), 0))
+            if k % 2 == 1:
+                s = rnd.choice((-1, 1))
+                xs = (SV_X0 + SV_X1) / 2 + s * ((SV_X1 - SV_X0) / 2 - 0.07)
+                wd.box((xs, y - 0.38, SV_H - 0.62), (0.08, 0.09, 1.0), rot=(-40, 0, 0), bevel=0.01)
+            if k % 3 == 0:
+                for j in range(4):
+                    wh.box(((SV_X0 + SV_X1) / 2, y + 0.3 + j * 0.42, SV_H - 0.04),
+                           (SV_X1 - SV_X0, 0.38, 0.04), rot=(rnd.uniform(-1, 1), 0, 0))
+            k += 1
         y += 2.6
     # an old bucket and a rope coil in a corner, iron hooks
     wd.cyl((SV_X1 - 0.18, hid - 2.4, 0.16), 0.14, 0.32, r2=0.12, seg=12)
@@ -477,10 +576,20 @@ def build_service(C, Ca, M):
     for yy in (hid - 5.0, hid + 6.0):
         ir.box((SV_X1 - 0.03, yy, 1.85), (0.06, 0.02, 0.02))
         ir.box((SV_X1 - 0.07, yy, 1.8), (0.02, 0.02, 0.1))
+    # an old broom against the wall + a few sacks of rubble (someone once meant to clear this)
+    wd.cyl((SV_X0 + 0.12, hid - 3.6, 0.75), 0.016, 1.5, rot=(8, 0, 0), seg=6)
+    wd.cyl((SV_X0 + 0.12, hid - 3.7, 0.12), 0.07, 0.24, r2=0.04, rot=(8, 0, 0), seg=8)
+    sk = Batch()
+    for j, yy in enumerate((yA + 2.6, yA + 2.9, END_DOOR_Y - 2.2)):
+        sk.sphere((SV_X1 - 0.2, yy, 0.16), 0.2, scale=(0.9, 1.0, 0.75), seg=10, rings=6)
+    sk.finish("Svc_Sacks", M["svc_wood_h"], C)
     sv.finish("Svc_Stone", M["svc"], C)
     fl.finish("Svc_Floor", M["svc_floor"], C)
     wd.finish("Svc_Timber", M["svc_wood"], C)
+    wh.finish("Svc_Timber_Beams", M["svc_wood_h"], C)
     ir.finish("Svc_Iron", M["iron"], C)
+    passage_dressing(C, Ca, M, random.Random(31), (SV_X0, SV_X1), yA, yB, lambda y: 0.0, lambda y: SV_H, posts,
+                     "X", "Svc", skip=((hid - HID_W / 2, hid + HID_W / 2), (END_DOOR_Y - 0.45, END_DOOR_Y + 0.45)))
     # end door (low, planked) into the bedchamber, opens outwards (+x): Svc_End_Door_Hinge
     piv = bpy.data.objects.new("Svc_End_Door_Hinge", None)
     piv.empty_display_type = "SINGLE_ARROW"
@@ -508,8 +617,10 @@ def build_service(C, Ca, M):
 
 
 def build_lantern(C, Ca, Cl, M, loc):
-    """Carried lantern: empty SVC_Lantern (animate / parent to a hand), iron cage + top ring + glowing panes
-    + a warm flickering point light, all children of the empty. loc = the handle's position."""
+    """Carried lantern: empty SVC_Lantern (animate / parent to a hand), iron cage (top cap, ring, four corner
+    bars, base) around glowing horn panes with a painted candle flame (lib/fx_fire) inside, and a warm
+    flickering, gently swaying point light with shadows (the cage bars and the props throw moving shadows,
+    the light falls off deep into the passage). All children of the empty. loc = the handle's position."""
     e = bpy.data.objects.new("SVC_Lantern", None)
     e.empty_display_type = "PLAIN_AXES"
     e.empty_display_size = 0.12
@@ -522,18 +633,35 @@ def build_lantern(C, Ca, Cl, M, loc):
     for a in range(4):
         ang = math.radians(45 + a * 90)
         ir.box((0.07 * math.cos(ang), 0.07 * math.sin(ang), -0.24), (0.012, 0.012, 0.22))
+    for z in (-0.19, -0.29):                                                     # thin cross straps
+        for a in range(4):
+            ang = math.radians(a * 90)
+            ir.box((0.064 * math.cos(ang), 0.064 * math.sin(ang), z), (0.006 + 0.09 * abs(math.sin(ang)),
+                                                                        0.006 + 0.09 * abs(math.cos(ang)), 0.008))
     ir.cyl((0, 0, -0.36), 0.08, 0.03, seg=8)
-    gl.cyl((0, 0, -0.24), 0.062, 0.2, seg=8)
+    ir.cyl((0, 0, -0.33), 0.018, 0.04, seg=8)                                    # candle cup
+    gl.cyl((0, 0, -0.24), 0.062, 0.2, seg=12)
     o1 = ir.finish("Lantern_Iron", M["iron"], C)
-    o2 = gl.finish("Lantern_Glow", M["lantern_glass"], Ca)
+    o2 = gl.finish("Lantern_Glow", M["lantern_horn"], Ca)
     o2.visible_shadow = False
     for o in (o1, o2):
         o.parent = e
         o.location = (0, 0, 0)
-    li = et.flicker_light("Lantern_Light", Cl, (0, 0, 0), 30, color=(1.0, 0.58, 0.26), radius=0.12, seed=9,
-                          amount=0.15)
+    fl = fx_fire.make_flame("Lantern_Flame", (0, 0, -0.31), kind="candle", size=0.07, seed=5, light=False,
+                            coll=Ca, embers=0)["flame"]
+    fl.parent = e
+    fl.location = (0, 0, -0.31)
+    li = fx_fire.fire_light("Lantern_Light", Cl, (0, 0, 0), 55, color=(1.0, 0.56, 0.24), radius=0.05, seed=9,
+                            amount=0.2, shadow=True, jitter=0.015)
     li.parent = e
-    li.location = (0, 0, -0.22)
+    # the jitter keyframes were written at the world origin: re-key the rest position under the empty
+    for fc in fx_fire._fcurves(li):
+        if fc.data_path == "location":
+            for kp in fc.keyframe_points:
+                kp.co.y = (0.0, 0.0, -0.25)[fc.array_index]
+                kp.handle_left.y = kp.handle_right.y = kp.co.y
+    li.location = (0, 0, -0.25)
+    li.data.specular_factor = 0.6
     return e
 
 
@@ -583,12 +711,51 @@ def build_shafts(Ca, M, wins, d, density=1.0):
     return o, du
 
 
+def smoke_mat(name, color, alpha, scale=0.45, strength=0.6):
+    """Smoke layer: blended emission whose alpha is torn into billows by world-space noise (each stacked
+    layer samples a different slice, so the stack reads as volume, not as a flat ceiling), soft at the
+    card's edges."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale, scale * 0.6, scale * 3.0)
+    nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Detail"].default_value = 2.5
+    nz.inputs["Roughness"].default_value = 0.5
+    nz.inputs["Distortion"].default_value = 0.5
+    nt.links.new(mp.outputs[0], nz.inputs["Vector"])
+    a = et._maprange(nt, nz.outputs["Fac"], 0.38, 0.72, 0.0, alpha)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["UV"], sp.inputs[0])
+    du = et._math(nt, "ABSOLUTE", et._math(nt, "SUBTRACT", sp.outputs["X"], 0.5))
+    a = et._math(nt, "MULTIPLY", a, et._maprange(nt, du, 0.5, 0.3, 0.0, 1.0))
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (*color, 1)
+    em.inputs["Strength"].default_value = strength
+    trn = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(a, mix.inputs[0])
+    nt.links.new(trn.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+    et._blended(m)
+    return m
+
+
 def build_smoke(Ca):
-    """Optional (scene 10): grey smoke hanging under the vault + low drifting haze."""
-    m = et.fog_mat("CR_Smoke", (0.42, 0.4, 0.38), 0.35, strength=0.6)
+    """Optional (scene 10): smoke banked up under the vault: five stacked layers of torn, billowing alpha (it
+    reads as a thick, uneven ceiling of smoke with depth). No floor layer: a horizontal card below head
+    height shows as a flat plane cutting the room from every camera."""
+    hi = smoke_mat("CR_Smoke", (0.62, 0.59, 0.55), 0.3, scale=0.16, strength=0.9)
     objs = []
-    for i, z in enumerate((7.6, 5.8, 1.2)):
-        o = et.uv_plane(f"Smoke_Layer_{i}", Ca, m, (0, (Y0 + Y1) / 2, z), (2 * X_IN, Y1 - Y0), rot=(0, 0, 0))
+    for i, z in enumerate((8.3, 7.8, 7.3, 6.8, 6.3)):
+        o = et.uv_plane(f"Smoke_Layer_{i}", Ca, hi, (0.0, (Y0 + Y1) / 2, z), (2 * X_IN, Y1 - Y0), rot=(0, 0, 0))
         o.visible_shadow = False
         objs.append(o)
     return objs
@@ -635,7 +802,9 @@ def build_proxies(Cp, M, marks, mood):
         tr._capsule(other, -1.75 + (y % 2) * 0.3, y, 0.0, 1.72, 0.2)
     # Adrian in the passage, lantern in front
     sx = (SV_X0 + SV_X1) / 2
-    tr._capsule(other, sx - 0.05, 15.55, 0.0, 1.78, 0.2)
+    adr = Batch()
+    tr._capsule(adr, sx - 0.05, 15.55, 0.0, 1.78, 0.2)
+    adr.finish("Standin_Adrian_178_Svc", M["proxy_adrian"], Cp, smooth=True)
     # two guards at the doors
     for nm in ("PUB_GUARD_L", "PUB_GUARD_R"):
         x, y, _ = marks[nm].location
@@ -646,7 +815,7 @@ def build_proxies(Cp, M, marks, mood):
         steel.cyl((x + sp, y, 1.3), 0.022, 2.6, seg=6)
         steel.cyl((x + sp, y, 2.7), 0.05, 0.32, r2=0.0, seg=6)
     hero.finish("Standin_Kaelen_183_Run", M["proxy_hero"], Cp, smooth=True)
-    other.finish("Standin_Servants_Adrian", M["proxy"], Cp, smooth=True)
+    other.finish("Standin_Servants", M["proxy"], Cp, smooth=True)
     cloak.finish("Standin_Guards_Cloak", M["guard_cloak"], Cp, smooth=True)
     steel.finish("Standin_Guards_Steel", M["guard_steel"], Cp, smooth=True)
 
@@ -697,11 +866,22 @@ def build_lights(Cl, mood, torch_pts):
     b.rotation_euler = (math.radians(180), 0, 0)
     L["bounce"] = b
     for (x, y, z, k) in torch_pts:
-        L[f"torch_{k}"] = et.flicker_light(f"Torch_Light_{k}", Cl, (x, y, z), 110, color=(1.0, 0.5, 0.2),
-                                           radius=0.15, seed=k, amount=0.25)
+        # a point light 0.6 m off the wall burnt a hard white hotspot into the gold niche frame beside every
+        # torch: a wide, fully feathered spot aimed across and down the corridor lights the floor, the runner
+        # and anyone passing; the wall around the bracket only gets the cone's soft edge + a faint glow
+        L[f"torch_{k}"] = et.flicker_light(f"Torch_Light_{k}", Cl, (x - 0.1, y, z), 150, color=(1.0, 0.5, 0.2),
+                                           radius=0.25, seed=k, amount=0.25)
+        tr.fire_spot(L[f"torch_{k}"], (-X_IN, y, 0.0), size_deg=150, blend=1.0, spec=0.25)
+        gl = fx_fire.fire_light(f"Torch_Wall_Glow_{k}", Cl, (x - 0.35, y, z + 0.1), 6.0, color=(1.0, 0.5, 0.2),
+                                radius=0.6, seed=k + 40, amount=0.2, shadow=False, jitter=0.0)
+        gl.data.specular_factor = 0.0
+        L[f"torch_glow_{k}"] = gl
     # soft warm key on the north doors (night: the glow of the apartments) so the run has a goal
     gd = bpy.data.lights.new("Doors_Key", "AREA")
-    gd.energy = 60 if mood == "day" else 70
+    # (by day the doors sat in a dead-flat dusk at the end of a sunlit corridor: a stronger warm key, as if
+    # bounced from the sun stripes on the pale floor, gives the bronze its relief and the gilt a glint)
+    gd.energy = 130 if mood == "day" else 70
+    gd.specular_factor = 0.15          # (its big soft sheen on the bronze washed the leaves out to cream)
     gd.color = (1.0, 0.72, 0.45) if mood == "day" else (1.0, 0.55, 0.25)
     gd.shape = "RECTANGLE"
     gd.size, gd.size_y = 6.0, 4.0
@@ -714,14 +894,14 @@ def build_lights(Cl, mood, torch_pts):
     # service passage: the lantern is the only motivated light; a whisper of cold ambient (no shadows)
     # keeps the damp stone from going pure black on the shadow side
     ad = bpy.data.lights.new("Svc_Ambient", "AREA")
-    ad.energy = 12.0
-    ad.color = (0.55, 0.62, 0.75)
+    ad.energy = 45.0
+    ad.color = (0.5, 0.6, 0.8)
     ad.shape = "RECTANGLE"
-    ad.size, ad.size_y = 0.8, SV_Y1 - SV_Y0
+    ad.size, ad.size_y = 0.3, SV_Y1 - SV_Y0
     ad.use_shadow = False
     a = bpy.data.objects.new("Svc_Ambient", ad)
     Cl.objects.link(a)
-    a.location = ((SV_X0 + SV_X1) / 2, (SV_Y0 + SV_Y1) / 2, SV_H - 0.05)
+    a.location = ((SV_X0 + SV_X1) / 2, (SV_Y0 + SV_Y1) / 2, SV_H - 0.22)      # just under the lintels
     L["svc_ambient"] = a
     return L
 
@@ -737,11 +917,12 @@ CAM_SPECS = {
     "CAM_Pub_Side_35": (35, (2.0, 14.2, 1.5), (-2.6, 24.5, 2.9)),
     # long lens from mid corridor to the doors: the guards, compression, the runner's lines
     "CAM_Pub_Doors_85": (85, (0.55, 13.5, 1.65), (0.0, Y1, 2.1)),
-    # inside the service passage behind Adrian (silhouette), the lantern lighting the walls ahead, the leak
-    # around the hidden door on the left
-    "CAM_Svc_Wide_21": (21, (SX + 0.12, 13.4, 1.62), (SX - 0.12, 21.5, 1.15)),
-    # from beside the hidden door back at him: the lantern-lit face, the cramped walls closing in
-    "CAM_Svc_Lantern_35": (35, (SX + 0.25, 19.3, 1.2), (SX - 0.1, 15.6, 1.45)),
+    # inside the service passage, low behind Adrian (a dark silhouette): his lantern throws warm light ahead
+    # along the props and rubble walls, the leak around the hidden door on the left
+    "CAM_Svc_Wide_21": (21, (SX + 0.04, 13.2, 1.4), (SX + 0.02, 21.0, 1.12)),
+    # from beside the hidden door back at him, low: the lantern is the hot focal point (right of centre),
+    # his face lit from below, the props and dripping walls closing in behind
+    "CAM_Svc_Lantern_35": (35, (SX + 0.02, 18.4, 1.0), (SX + 0.2, 16.0, 1.05)),
 }
 
 
