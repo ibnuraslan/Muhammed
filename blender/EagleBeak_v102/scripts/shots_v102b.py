@@ -514,7 +514,8 @@ def shot78():
     SF = DEF("head", 1076) @ STUMP_FRONT; bd = beak_dir_w(1076)
     def pc(f, dist, fw, up, lens=45, tg=None):
         cam_key(f, SF + SIDE * dist + bd * fw + UP * up, tg if tg is not None else SF + bd * 0.012, lens, 13)
-    pc(965, 0.30, -0.02, 0.05); pc(1076, 0.27, -0.02, 0.05); pc(1159, 0.28, -0.03, 0.06)
+    pc(965, 0.44, 0.02, 0.07, tg=SF + bd * 0.045); pc(1010, 0.34, 0.0, 0.06, tg=SF + bd * 0.025)
+    pc(1076, 0.27, -0.02, 0.05); pc(1159, 0.28, -0.03, 0.06)
     SF8 = DEF("head", 1243) @ STUMP_FRONT
     cam_key(1160, SF8 + SIDE * 0.30 - bd * 0.02 + UP * 0.05, SF8 + bd * 0.025, 45, 13)
     cam_key(1243, SF8 + SIDE * 0.27 - bd * 0.02 + UP * 0.05, SF8 + bd * 0.015, 45, 13)
