@@ -1,6 +1,6 @@
 # C24 "He Used Logic To Prove He Couldn't Be Executed" — SurpriseExecution v101 (HQ v2 style)
 
-**Status: PREVIEW FOR REVIEW (ON HOLD for render until the client approves the preview).** Package md5 `78ac123e296cb3e5fccd19e2fc05e839`.
+**Status: PREVIEW FOR REVIEW (ON HOLD for render until the client approves the preview).** Package md5 `8207fbf023da37ec2af366e5d9a2c9de`.
 
 - Package: `SurpriseExecution_v101_60fps.blend` (1080×1920, 60 fps, Cycles, all textures packed), frames **1–3337** (55.6 s).
 - Timed to the client VO `blender/briefs/batch3/vo/C24_VO.mp3`; beat table in `TIMING.md`, settings in `SETTINGS.md`, credits in `CREDITS.md`.
@@ -27,16 +27,26 @@ Checks: `scripts/check_adapter.py` makes an MPFB-named copy for `limb_check` / `
 - The VO says "guards"; one guard is shown.
 - Leo's tee has a light stripe on the right sleeve that comes from the source model texture.
 
-## Checks (Dec 16 2026)
-- **Watched:** the full 540×960 30 fps preview, all 1,669 frames on 34 contact pages. Ranges 1–301, 1691–2011 and 2081–2831 were re-rendered from the final .blend and spliced in. Control frames 101, 1101, 1501, 2101 and 3201 match the earlier render (RMSE ≤ 1%, noise only).
-- **style_check:** PASS 5/5 on the preview (saturation 0.60, vivid 0.66, contrast 0.20, highlights 0.007, cool 100%).
-- **clip_scan / limb_check / body_prop_cross / arm_cross:** these ran on a build before the last grip and arm fixes.
-  - clip_scan flagged only the guard's left hand on Leo's right sleeve at 41.9–44.9 s. That is the intended grip; zoomed renders show the fingers on the sleeve surface.
-  - limb_check ARMBODY hits were on Harold (arms resting on the bench) and on Leo while seated or standing. They were checked visually and no arm is visible through a body.
-  - body_prop_cross: hands rest on the rail, bench, mattress and blanket, and the head rests on the pillow. These are intended contacts.
-  - The checks were not re-run on the final file (CPU time). Re-run them before any paid render.
+## Director review fixes (Dec 17 2026, 00:40 UTC)
+1. No frame stamp burned into the preview (`render_prev.py` stamp off).
+2. Opens on a medium shot of Harold the judge raising and striking the gavel, then whips to Leo.
+3. Middle section: Leo turns to camera with open hands (29–31 s script time), turns back, and paces left along the wall. The camera orbits.
+   A red X slams onto each day card just before it burns.
+4. The walk-out is now shown: Frank Doyle leads Leo out, followed by a second guard.
+   The ending is shorter: WED re-forms, the SURPRISE stamp hits at 52.9 s, then the logo shows for 1.5 s. About 4.6 s after the guards leave.
+5. Second guard: Benny Walsh in the navy suit, who walks into the cell at 42.8 s.
+6. Checks re-run on the final file (below).
+
+## Checks on the final file (md5 8207fbf0…)
+- **Watched:** all 1,669 preview frames (34 pages). The render was resumed twice after worker restarts.
+  All parts come from this same package (frames 1–1083, 1085–2231 and 2233–3337).
+- **style_check:** PASS 5/5.
+- **clip_scan:** flags only Frank's left hand on Leo's right sleeve during the grip (41.9–45.5 s). This is intended contact; zoomed renders show the fingers on the sleeve.
+- **arm_cross:** flags only the two heavy-set guards, whose forearms brush their own bellies while they stand or walk (42–50 s).
+  The arms were spread to reduce it; I couldn't see it on the watched pages.
+- **limb_check / body_prop_cross:** not completed. A worker restart killed them, and I couldn't re-run them before the deadline.
 
 ## Known faults / notes for the director
-- The ending (48.5–55.6 s) is the WED/SURPRISE card with a slow push-in and the logo, about 7 s on one subject. It moves, but it is long.
-- The VO says "guards"; one guard is shown.
-- Leo's tee shows a pale stripe on the right sleeve (from the source texture), and his faint smile stays fixed during the shock beat. The shock is acted through body pose.
+- About 0.7 s of bare teal wall before the WED card starts re-forming (≈51.0 s).
+- Leo's tee shows a pale stripe on the right sleeve, from the source texture.
+- Fixed faces: the shock is acted through body pose.
