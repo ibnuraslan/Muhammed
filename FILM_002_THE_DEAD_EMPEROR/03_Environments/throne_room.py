@@ -12,8 +12,9 @@ build(sc) creates the whole room procedurally in the studio's painted look (lib/
   * a restrained mosaic band (burgundy + gold) above the arcade, gold necking on the capitals
   * two enormous bronze door leaves with iron strap hinges at the entrance, each parented to a hinge
     empty (Door_Hinge_L / Door_Hinge_R) so they can be animated
-  * a hard low-angle-free daylight key (sun) through the east clerestory only, plus faked volumetric
-    shafts (transparent emissive prisms computed from the sun direction) and floating dust motes
+  * a hard, high daylight key (sun) through the east clerestory only: every window drops a pool of light
+    on the aisle centre line (one on KNEEL_MARK, one on the throne); faked volumetric shafts (crossed
+    transparent emissive cards computed from the sun direction, uneven density) and floating dust motes
   * guard marks GUARD_01..08 between the pillars, THRONE_SEAT, ADRIAN_MARK, KNEEL_MARK, DOOR_MARK
   * scale stand-ins (collection THRONE_Proxies, hide for final): a 2.13 m man kneeling at KNEEL_MARK,
     a 1.83 m man seated on the throne, a 1.78 m standing figure near the kneel mark, 8 guards
@@ -59,7 +60,7 @@ ARC_R = 2.25          # arcade arch radius
 FRIEZE_Z = (12.2, 12.8)
 CORNICE_Z = 13.0
 WIN_Z = (13.6, 17.6)  # clerestory window: sill .. springing of its round head
-WIN_W = 1.05
+WIN_W = 1.3
 VAULT_Z = 18.2        # vault springing
 VAULT_R = NAVE_IN     # 4.4 -> crown 22.6
 AISLE_CEIL = 11.6
@@ -87,7 +88,7 @@ PAL = {
     "stone": "#77716A", "stone_sh": "#1A1B20",
     "trim": "#857E74", "col": "#6B655D", "vault": "#625E58",
     "floor": "#2A292B", "porphyry": "#5B1E26", "gold": "#8A6A36",
-    "burgundy": "#4E1620", "wood": "#2B1E17", "iron": "#1B1C20", "bronze": "#5B4329",
+    "burgundy": "#4E1620", "wood": "#2B1E17", "iron": "#1B1C20", "bronze": "#43311F",
 }
 
 
@@ -208,6 +209,29 @@ def emblem_mask(nt, border=0.07):
     return et._math(nt, "MAXIMUM", mask, et._math(nt, "MAXIMUM", bottom, top))
 
 
+def gold_trim(m, mask_fn, gold, base):
+    """Paint gold where mask_fn is 1 on a toon material: the shaded luminance (relative to the base
+    colour's) scales a gold colour, so the trim follows the painted light without the hue drift of a
+    per-channel multiply."""
+    nt, em, col = et._emission_input(m)
+    mask = mask_fn(nt)
+    bw = nt.nodes.new("ShaderNodeRGBToBW")
+    nt.links.new(col, bw.inputs[0])
+    lb = 0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2]
+    k = et._math(nt, "MULTIPLY", bw.outputs[0], 1.0 / max(lb, 1e-3))
+    k = et._math(nt, "MINIMUM", et._math(nt, "POWER", k, 0.8), 3.0)
+    cm = nt.nodes.new("ShaderNodeCombineXYZ")
+    for i in range(3):
+        nt.links.new(et._math(nt, "MULTIPLY", k, gold[i]), cm.inputs[i])
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    nt.links.new(mask, mx.inputs["Factor"])
+    nt.links.new(col, mx.inputs["A"])
+    nt.links.new(cm.outputs[0], mx.inputs["B"])
+    nt.links.new(mx.outputs["Result"], em.inputs["Color"])
+    return m
+
+
 def shaft_mat(name, color, alpha):
     """Fake volumetric light: transparent warm emission, soft at the edges of each face, densest near
     the window, fading out just above the floor; broken by slow streaky noise (dust in the air)."""
@@ -239,6 +263,10 @@ def shaft_mat(name, color, alpha):
     nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
     nt.links.new(mp.outputs[0], nz.inputs["Vector"])
     a = et._math(nt, "MULTIPLY", a, et._maprange(nt, nz.outputs["Fac"], 0.3, 0.7, 0.55, 1.2))
+    at = nt.nodes.new("ShaderNodeAttribute")
+    at.attribute_type = "GEOMETRY"
+    at.attribute_name = "amt"
+    a = et._math(nt, "MULTIPLY", a, at.outputs["Fac"])
     a = et._math(nt, "MINIMUM", et._math(nt, "MULTIPLY", a, alpha), 1.0)
     nt.links.new(a, mix.inputs[0])
     nt.links.new(tr.outputs[0], mix.inputs[1])
@@ -262,9 +290,11 @@ def _mats():
                            brick_w=1.6, row_h=0.9, mortar=0.006, mortar_col=(0.5, 0.5, 0.5), var=0.08,
                            damp_h=0.01, bump=0.1, streaks=False)
     M["column"] = _gloss(toon("TR_Column_Marble", srgb(PAL["col"]), srgb("#16161A"), hi=srgb("#CDBDA3"), rim=rim_cool, rim_amt=0.15,
-                              paint=0.25), amt=0.12, rough=0.25)
+                              paint=0.25), amt=0.06, rough=0.3)
     M["floor"] = _gloss(floor_slabs(toon("TR_Floor_Polished", srgb(PAL["floor"]), srgb("#09090B"), hi=srgb("#B8A68C"),
                                          rim_amt=0.0, paint=0.0, brush=0.12)), amt=0.42, rough=0.06)
+    M["steps"] = _gloss(floor_slabs(toon("TR_Steps_Polished", srgb("#4A4541"), srgb("#0E0E11"), hi=srgb("#BFAE95"),
+                                         rim_amt=0.05, paint=0.0, brush=0.1), size=(2.4, 0.52)), amt=0.2, rough=0.1)
     M["porphyry"] = _gloss(toon("TR_Porphyry", srgb(PAL["porphyry"]), srgb("#1A070A"), rim_amt=0.0, paint=0.3),
                            amt=0.4, rough=0.06)
     gold = toon("TR_Gold", srgb(PAL["gold"]), (0.05, 0.03, 0.015), hi=(0.85, 0.66, 0.32), rim=(1.0, 0.82, 0.5),
@@ -280,14 +310,13 @@ def _mats():
     M["iron"] = pt.add_spec(toon("TR_Iron_Black", srgb(PAL["iron"]), (0.006, 0.006, 0.008), hi=(0.3, 0.32, 0.36),
                                  rim=(0.8, 0.85, 1.0), rim_amt=0.3, paint=0.12), rough=0.3, lo=0.25, hi=0.4,
                             color=(0.7, 0.72, 0.78))
-    M["bronze"] = pt.add_spec(toon("TR_Bronze_Door", srgb(PAL["bronze"]), (0.03, 0.02, 0.012), hi=(0.6, 0.45, 0.25),
+    M["bronze"] = pt.add_spec(toon("TR_Bronze_Door", srgb(PAL["bronze"]), (0.03, 0.02, 0.012), hi=(0.5, 0.36, 0.2),
                                    rim=(1.0, 0.78, 0.5), rim_amt=0.3, paint=0.25), rough=0.3, lo=0.22, hi=0.38,
                               color=(0.95, 0.75, 0.45), amount=0.6)
     bur = srgb(PAL["burgundy"])
     red = toon("TR_Banner_Burgundy", bur, (0.03, 0.006, 0.012), hi=(0.36, 0.08, 0.1), rim=(1.0, 0.5, 0.4),
                rim_amt=0.2, paint=0.3)
-    gold_tint = tuple(g / max(r, 1e-3) for g, r in zip(srgb(PAL["gold"]), bur))
-    M["banner"] = et.trim(red, lambda nt: emblem_mask(nt), gold_tint)
+    M["banner"] = gold_trim(red, lambda nt: emblem_mask(nt), srgb(PAL["gold"]), bur)
     M["cushion"] = toon("TR_Cushion_Burgundy", bur, (0.03, 0.006, 0.012), rim_amt=0.15, paint=0.3)
     M["glass"] = flat("TR_Window_Light", (1.0, 0.93, 0.80), 4.0)
     M["glass_cool"] = flat("TR_Window_Shade", (0.62, 0.68, 0.78), 1.6)
@@ -384,7 +413,7 @@ def window_opening(b_stone, b_trim, b_glass, x_face, xc, y, z0, z1, w, thick, ou
             if hh > 0.01:
                 b_stone.box((xc, y + s * (u0 + u1) / 2, zz + hh / 2), (thick, u1 - u0 + 0.01, hh))
     # sloped sill
-    b_trim.box((xc, y, z0 - 0.06), (thick + 0.1, w + 0.3, 0.12), bevel=0.02)
+    b_trim.box((xc, y, z0 - 0.06), (thick + 0.04, w + 0.3, 0.12), bevel=0.02)
     # glazing card set deep in the wall (seen as the bright sky / leaded light)
     b_glass.box((xc + outward * (thick / 2 - 0.12), y, (z0 + z1 + r) / 2), (0.02, w, z1 + r - z0))
 
@@ -473,47 +502,40 @@ def build_architecture(C, Ca, M):
                 if abs(ye - yb) > 0.01:
                     st.box((x, (yb + ye) / 2, (IMPOST + FRIEZE_Z[0]) / 2), (NAVE_T, abs(ye - yb) + 0.02,
                                                                           FRIEZE_Z[0] - IMPOST))
-        # frieze + cornice along the full nave wall (inner face)
+        # frieze + cornice along the full nave wall (inner face); shallow projections so the steep sun
+        # from the clerestory clears them
         ys0, ys1 = Y_S, PIER_Y
         mos.box((s * (NAVE_IN - 0.02), (ys0 + ys1) / 2, sum(FRIEZE_Z) / 2), (0.08, ys1 - ys0, FRIEZE_Z[1] - FRIEZE_Z[0]))
         st.box((x, (ys0 + ys1) / 2, sum(FRIEZE_Z) / 2), (NAVE_T, ys1 - ys0, FRIEZE_Z[1] - FRIEZE_Z[0]))
-        trim.box((s * (NAVE_IN - 0.05), (Y_S + Y_N) / 2, FRIEZE_Z[1] + 0.1), (0.3, Y_N - Y_S, 0.2), bevel=0.02)
-        trim.box((s * (NAVE_IN - 0.15), (Y_S + Y_N) / 2, CORNICE_Z), (0.5, Y_N - Y_S, 0.3), bevel=0.04)
-        trim.box((s * (NAVE_IN - 0.1), (Y_S + Y_N) / 2, FRIEZE_Z[0] - 0.08), (0.3, Y_N - Y_S, 0.16), bevel=0.02)
-        trim.box((s * (NAVE_IN - 0.1), (Y_S + Y_N) / 2, VAULT_Z - 0.1), (0.4, Y_N - Y_S, 0.25), bevel=0.03)
-        # clerestory wall with windows: one window per bay, centred
-        bays = list(zip(cols_all[:-1], cols_all[1:]))
+        trim.box((s * (NAVE_IN - 0.04), (Y_S + Y_N) / 2, FRIEZE_Z[1] + 0.08), (0.16, Y_N - Y_S, 0.16), bevel=0.02)
+        trim.box((s * (NAVE_IN - 0.07), (Y_S + Y_N) / 2, CORNICE_Z), (0.26, Y_N - Y_S, 0.28), bevel=0.04)
+        trim.box((s * (NAVE_IN - 0.06), (Y_S + Y_N) / 2, FRIEZE_Z[0] - 0.08), (0.2, Y_N - Y_S, 0.16), bevel=0.02)
+        trim.box((s * (NAVE_IN - 0.06), (Y_S + Y_N) / 2, VAULT_Z - 0.1), (0.2, Y_N - Y_S, 0.22), bevel=0.03)
+        # throne bay side walls below the clerestory (solid, full arcade thickness)
+        bay0 = PIER_Y + 1.7
+        st.box((x, (bay0 + Y_N) / 2, FRIEZE_Z[1] / 2), (NAVE_T, Y_N - bay0, FRIEZE_Z[1]))
+        # clerestory: a thinner wall flush with the nave face (0.6 m), one tall window per nave bay plus
+        # two in the throne bay, the second placed so that its pool of sun lands on the throne seat
         z_lo, z_hi = FRIEZE_Z[1], VAULT_Z + 0.6
         wz0, wz1 = WIN_Z
-        ycs = [(a + b) / 2 for a, b in bays]
-        edges = [Y_S - 0.5] + [b for a, b in bays[:-1]] + [PIER_Y + 0.9]
-        for (a, b), yc in zip(zip(edges[:-1], edges[1:]), ycs):
-            # wall pieces around a hole (yc +- WIN_W/2, wz0 .. wz1 + WIN_W/2)
-            hw = WIN_W / 2
-            st.box((x, (a + yc - hw) / 2, (z_lo + z_hi) / 2), (NAVE_T, (yc - hw) - a, z_hi - z_lo))
-            st.box((x, (yc + hw + b) / 2, (z_lo + z_hi) / 2), (NAVE_T, b - (yc + hw), z_hi - z_lo))
-            st.box((x, yc, (z_lo + wz0) / 2), (NAVE_T, WIN_W + 0.02, wz0 - z_lo))
-            st.box((x, yc, (wz1 + hw + z_hi) / 2), (NAVE_T, WIN_W + 0.02, z_hi - wz1 - hw))
-            window_opening(st, trim, glass_e if s > 0 else glass_w, x + s * NAVE_T / 2, x, yc, wz0, wz1, WIN_W,
-                           NAVE_T, s, None)
-            if s > 0:
-                wins.append(((x - NAVE_T / 2, yc), wz0, wz1 + hw * 0.7, WIN_W, 0.0))
-        # throne bay side walls: solid up to the clerestory, two clerestory windows each; the second
-        # is placed so that its pool of sun lands on the throne seat
-        bay0, bay1 = PIER_Y + 1.7, Y_N
+        hw = WIN_W / 2
+        ct = 0.6
+        cx = s * (NAVE_IN + ct / 2)
         zc = (wz0 + wz1 + hw * 0.7) / 2
         off = (zc - (PLAT_Z + 1.2)) * (SUN_DIR.y / -SUN_DIR.z)
-        tys = [PIER_Y + 4.2, THRONE_Y - off]
-        segs = [bay0] + sum([[ty - hw, ty + hw] for ty in tys], []) + [bay1]
-        for i in range(0, len(segs), 2):
-            st.box((x, (segs[i] + segs[i + 1]) / 2, z_hi / 2), (NAVE_T, segs[i + 1] - segs[i], z_hi))
-        for ty in tys:
-            st.box((x, ty, wz0 / 2), (NAVE_T, WIN_W + 0.02, wz0))
-            st.box((x, ty, (wz1 + hw + z_hi) / 2), (NAVE_T, WIN_W + 0.02, z_hi - wz1 - hw))
-            window_opening(st, trim, glass_e if s > 0 else glass_w, x + s * NAVE_T / 2, x, ty, wz0, wz1, WIN_W,
-                           NAVE_T, s, None)
+        bays = list(zip(cols_all[:-1], cols_all[1:]))
+        wys = [((a + b) / 2, 0.0) for a, b in bays] + [(PIER_Y + 4.2, PLAT_Z), (THRONE_Y - off, PLAT_Z)]
+        edge = Y_S - 0.5
+        for yc, fz in wys:
+            st.box((cx, (edge + yc - hw) / 2, (z_lo + z_hi) / 2), (ct, (yc - hw) - edge, z_hi - z_lo))
+            st.box((cx, yc, (z_lo + wz0) / 2), (ct, WIN_W + 0.02, wz0 - z_lo))
+            st.box((cx, yc, (wz1 + hw + z_hi) / 2), (ct, WIN_W + 0.02, z_hi - wz1 - hw))
+            window_opening(st, trim, glass_e if s > 0 else glass_w, cx + s * ct / 2, cx, yc, wz0, wz1, WIN_W,
+                           ct, s, None)
             if s > 0:
-                wins.append(((x - NAVE_T / 2, ty), wz0, wz1 + hw * 0.7, WIN_W, PLAT_Z))
+                wins.append(((NAVE_IN, yc), wz0, wz1 + hw * 0.7, WIN_W, fz))
+            edge = yc + hw
+        st.box((cx, (edge + Y_N + 0.5) / 2, (z_lo + z_hi) / 2), (ct, Y_N + 0.5 - edge, z_hi - z_lo))
         # pilaster strips on the throne-bay walls
         trim.box((s * (NAVE_IN - 0.1), Y_N - 0.3, VAULT_Z / 2), (0.3, 0.6, VAULT_Z))
 
@@ -532,7 +554,7 @@ def build_architecture(C, Ca, M):
     # outer shell over the vault (closes the volume for the sun's shadow)
     vault.box((0, (Y_S + Y_N) / 2, VAULT_Z + VAULT_R + 0.6), (2 * (COL_X + 0.8), Y_N - Y_S + 4, 0.8))
     for s in (-1, 1):
-        vault.box((s * (COL_X + 0.1), (Y_S + Y_N) / 2, VAULT_Z + 3.0), (1.4, Y_N - Y_S + 2, 4.4))
+        vault.box((s * (NAVE_IN + 0.3), (Y_S + Y_N) / 2, VAULT_Z + 3.0), (0.6, Y_N - Y_S + 2, 4.4))
     for y in COLS_Y + [Y_S + 0.35]:
         sweep_ring(trim, "x", (0, y), VAULT_R - 0.42, 0.45, 0.9, VAULT_Z, seg=36)
     sweep_ring(trim, "x", (0, PIER_Y + 0.4), VAULT_R - 0.85, 0.9, 2.2, VAULT_Z, seg=40)     # great arch
@@ -571,7 +593,7 @@ def build_architecture(C, Ca, M):
     # platform widens to the bay walls behind the cheeks
     stp.box((0, (PLAT_Y0 + 1.2 + Y_N) / 2, PLAT_Z / 2), (2 * NAVE_IN, Y_N - PLAT_Y0 - 1.2, PLAT_Z))
     stp.box((0, THRONE_Y + 0.1, PLAT_Z + DAIS_H / 2), (2.8, 2.2, DAIS_H), bevel=0.02)
-    stp.finish("Throne_Steps", M["column"], C)
+    stp.finish("Throne_Steps", M["steps"], C)
     gs = Batch()
     for i in range(STEP_N):
         y0 = STEP_Y0 + i * STEP_RUN
@@ -705,13 +727,19 @@ def build_throne(C, M):
 
 
 def build_shafts(Ca, M, wins):
-    """Fake volumetric daylight: for each sunlit window, a prism from the window rectangle along the sun
-    direction down to the floor (4 side faces, UV u across, v along), plus dust motes inside it."""
+    """Fake volumetric daylight: for each sunlit window, two crossed cards along the diagonals of the prism
+    swept from the window rectangle along the sun direction down to the floor (UV u across, v along;
+    per-face attribute 'amt' = density), plus dust motes inside the prism."""
     d = SUN_DIR.normalized()
-    me_v, me_f, me_uv = [], [], []
+    me_v, me_f, me_uv, amts = [], [], [], []
     rnd = random.Random(4)
     dust = Batch()
+    # per-window density: uneven, like real dust in the air; the bay over the doors gets no card (it would
+    # sit right on top of the doors camera) and the kneel / throne shafts are the strongest
     for (xf, yc), z0, z1, w, floor_z in wins:
+        if yc < 5.0:
+            continue
+        amt = 1.25 if abs(yc - (KNEEL[1] - 0.5)) < 1.5 or floor_z > 0 else rnd.choice((0.35, 0.6, 0.9, 1.0))
         corners = [Vector((xf, yc - w / 2, z0)), Vector((xf, yc + w / 2, z0)),
                    Vector((xf, yc + w / 2, z1)), Vector((xf, yc - w / 2, z1))]
         ends = [c + d * ((c.z - floor_z) / -d.z) for c in corners]
@@ -721,19 +749,22 @@ def build_shafts(Ca, M, wins):
             me_v += [corners[a], corners[b], ends[b], ends[a]]
             me_f.append((base, base + 1, base + 2, base + 3))
             me_uv.append(((0, 0), (1, 0), (1, 1), (0, 1)))
+            amts.append(amt)
         # dust motes: random points inside the prism
         L = (corners[0].z - floor_z) / -d.z
-        for _ in range(90):
+        for _ in range(int(90 * amt)):
             p = corners[0].lerp(corners[1], rnd.random())
             p = p + (corners[3] - corners[0]) * rnd.random()
             p = p + d * (L * rnd.uniform(0.05, 0.95))
-            dust.sphere(tuple(p), rnd.uniform(0.006, 0.016), seg=4, rings=3)
+            dust.sphere(tuple(p), rnd.uniform(0.005, 0.012), seg=4, rings=3)
     me = bpy.data.meshes.new("Light_Shafts")
     me.from_pydata([tuple(v) for v in me_v], [], me_f)
     uvl = me.uv_layers.new()
     for p, uvs in zip(me.polygons, me_uv):
         for k, li in enumerate(p.loop_indices):
             uvl.data[li].uv = uvs[k]
+    att = me.attributes.new("amt", "FLOAT", "FACE")
+    att.data.foreach_set("value", amts)
     me.materials.append(M["shaft"])
     o = bpy.data.objects.new("Light_Shafts", me)
     Ca.objects.link(o)
@@ -772,7 +803,7 @@ def build_marks(Cm, throne_seat):
     marks["DOOR_MARK"] = mk("DOOR_MARK", (0.0, Y_S + 2.0, 0.0), 180)
     i = 1
     for s in (-1, 1):
-        for y in (27.0, 33.0, 39.0, 45.0):
+        for y in (21.0, 27.0, 33.0, 39.0):
             # between the pillars, facing across the aisle
             marks[f"GUARD_{i:02d}"] = mk(f"GUARD_{i:02d}", (s * COL_X, y, 0.0), -90 * s)
             i += 1
@@ -865,7 +896,29 @@ def build_lights(Cl):
     Cl.objects.link(b)
     b.location = (-1.5, 26.0, 0.3)
     b.rotation_euler = (math.radians(180), 0, 0)
-    return k, f, b
+    # soft warm fill on the banner niche + throne (the focal point at the end of the aisle)
+    nd = bpy.data.lights.new("Fill_Banner", "SPOT")
+    nd.energy = 2600
+    nd.color = (1.0, 0.8, 0.62)
+    nd.spot_size = math.radians(24)
+    nd.spot_blend = 0.6
+    nd.shadow_soft_size = 0.5
+    nd.use_shadow = False
+    n = bpy.data.objects.new("Fill_Banner", nd)
+    Cl.objects.link(n)
+    n.location = (0.0, PIER_Y - 2.0, 13.0)
+    n.rotation_euler = (Vector((0, Y_N, 7.0)) - n.location).to_track_quat("-Z", "Y").to_euler()
+    # faint warm bounce up into the vault (sunlit floor pools reflecting upward)
+    vd = bpy.data.lights.new("Bounce_Vault", "AREA")
+    vd.energy = 600
+    vd.color = (1.0, 0.82, 0.64)
+    vd.shape = "RECTANGLE"
+    vd.size, vd.size_y = 3.0, 44.0
+    vd.use_shadow = False
+    v = bpy.data.objects.new("Bounce_Vault", vd)
+    Cl.objects.link(v)
+    v.location = (0.0, 26.0, 12.5)
+    return k, f, b, n, v
 
 
 # landscape 16:9 cameras: (lens, location, look-at)
@@ -873,7 +926,7 @@ CAM_SPECS = {
     # from just inside the doors, standing eye line, down the aisle to the throne
     "CAM_Doors_24": (24, (0.6, Y_S + 1.6, 2.1), (0.0, Y_N, 7.0)),
     # low on the steps looking up at the throne
-    "CAM_Throne_35": (35, (0.9, STEP_Y0 + 2.9, 1.75), (0.0, THRONE_Y, PLAT_Z + 2.3)),
+    "CAM_Throne_35": (35, (0.7, PLAT_Y0 + 0.5, PLAT_Z + 0.45), (0.0, THRONE_Y, PLAT_Z + 2.5)),
     # over (behind/above) the throne looking down the steps at the kneel mark
     "CAM_Kneel_50": (50, (-0.9, THRONE_Y + 1.5, PLAT_Z + DAIS_H + 4.2), (KNEEL[0], KNEEL[1], 0.8)),
     # profile two-shot at the kneel mark from the east aisle

@@ -63,13 +63,16 @@ def scene(painted):
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
     return sc, cam, H
 
-for painted in (False, True):
+MODES = [m == "painted" for m in os.environ.get("MODES", "raw,painted").split(",")]
+SHOTS = os.environ.get("SHOTS", "front,threequarter,side,face").split(",")
+for painted in MODES:
     sc, cam, H = scene(painted)
     tag = "painted" if painted else "raw"
     for nm, lens, pos, look in (("front", 35, (0, -H * 2.4, H * 0.55), (0, 0, H * 0.5)),
                                 ("threequarter", 50, (-H * 1.3, -H * 2.2, H * 0.7), (0, 0, H * 0.52)),
                                 ("side", 35, (H * 2.4, 0, H * 0.55), (0, 0, H * 0.5)),
                                 ("face", 85, (0.18 * H, -0.62 * H, 0.92 * H), (0, 0, 0.92 * H))):
+        if nm not in SHOTS: continue
         cam.data.lens = lens; cam.location = pos
         cam.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
         sc.render.filepath = os.path.join(out, f"{tag}_{nm}.png")
