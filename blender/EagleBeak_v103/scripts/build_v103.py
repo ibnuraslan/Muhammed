@@ -123,12 +123,13 @@ RIG["beak_O"] = list(BF.O); RIG["beak_f"] = list(BF.f); RIG["beak_s"] = list(BF.
 EW = E.matrix_world.copy()                    # eagle object matrix at the clinic rest placement
 SKY = Vector((0.0, -60.0, 40.0))
 CLINIC = RIG.matrix_world.translation.copy()
-OUTD = Vector((-0.15, -3.75, 1.245))
+OUTD = Vector((-0.15, 250.0, 1.245))          # the river set, far from the v101 clinic building
 RIGLOC = [(1, SKY), (170, CLINIC), (1389, OUTD)]
 for f, p in RIGLOC:
     RIG.location = p; RIG.keyframe_insert("location", frame=f)
 set_interp(RIG, 'CONSTANT')
 exec(open(os.path.join(SCRIPTS, "env_v103.py")).read())
+hdri_world()
 build_env(SKY, OUTD, CLINIC)
 key_windows(PERCH_ROCK, []); key_windows(ENV["pad"], [(170, 1389)])
 for o in ENV["s1"]: key_windows(o, [(1, 170)])
@@ -342,12 +343,12 @@ fast(True)
 cam_keys = {}
 def cam_key(f, loc, tgt, lens=40, fstop=9.0):
     cam_keys[f] = (Vector(loc), Vector(tgt), lens, fstop)
-CUTS = [170, 425, 515, 764, 865, 965, 1160, 1389, 1549]
+CUTS = [170, 300, 425, 515, 764, 865, 965, 1160, 1389, 1549]
 def finish_cam():
     CAM.constraints.clear()
     tr = CAM.constraints.new('TRACK_TO'); tr.target = TGT; tr.track_axis = 'TRACK_NEGATIVE_Z'; tr.up_axis = 'UP_Y'
     CAM.data.dof.use_dof = True; CAM.data.dof.focus_object = TGT
-    CAM.data.sensor_width = 36; CAM.data.clip_start = 0.005; CAM.data.clip_end = 500
+    CAM.data.sensor_width = 36; CAM.data.clip_start = 0.005; CAM.data.clip_end = 3000
     for f in sorted(cam_keys):
         loc, tgt, lens, fs = cam_keys[f]
         CAM.location = loc; CAM.keyframe_insert("location", frame=f)
@@ -469,12 +470,13 @@ def shot1():
         cam_key(fr, t_ + dv * dist + UP * h, t_, lens, 9)
     BODYC = DEF("body", 1) @ Vector((HIP.x, HIP.y, 0.45))
     W0 = BODYC.lerp(H0, 0.35)
-    WG = W0 - UP * 0.85                                                          # frame the snag down to the ground
-    orb(1, 58, 3.60, 0.05, 28, tg=WG); orb(20, 56, 3.40, 0.08, 28, tg=WG)       # wide: eagle on the snag, hillside, trees, sky
-    orb(29, 54, 1.90, 0.15, 36, tg=W0.lerp(H0, 0.5))                            # the push-in starts with the hit
-    orb(48, 50, 0.62, 0.05, 50); orb(70, 42, 0.52, 0.04, 50)
+    WG = W0 - UP * 0.30
+    # wide 3/4 FRONT from below in the tree -> front-3/4 close-up on the hit -> arc round to the broken beak
+    orb(1, 35, 4.20, -0.70, 28, tg=WG); orb(20, 37, 3.90, -0.66, 28, tg=WG)
+    orb(29, 33, 1.70, -0.30, 36, tg=W0.lerp(H0, 0.6))                           # the push-in starts with the hit
+    orb(48, 28, 0.62, -0.06, 45); orb(70, 14, 0.55, -0.04, 45)                  # front 3/4 close-up, arcing to the front
     bk = DEF("head", 140) @ STUMP_FRONT
-    orb(110, 70, 0.36, 0.02, 50, tg=H0.lerp(bk, 0.6)); orb(169, 82, 0.27, 0.01, 50, tg=H0.lerp(bk, 0.75))
+    orb(110, 42, 0.40, 0.00, 50, tg=H0.lerp(bk, 0.6)); orb(169, 62, 0.30, 0.01, 50, tg=H0.lerp(bk, 0.75))
     return dict(hit=hitp)
 
 # ================================================================== S2: clinic, the food slips out (170-424)
@@ -540,11 +542,21 @@ def shot2():
     mid = hc(240).lerp(gl, 0.55)
     K2 = 1.35; L2 = UP * 0.04                                          # v103 eagle is bigger: pull back, lift (head in frame)
     def c2(f, off, tg): cam_key(f, tg + off * K2 + L2, tg + L2, 45, 10)
-    c2(170, SIDE * 0.46 + FWD * 0.22 + UP * 0.05, mid)
-    c2(240, SIDE * 0.34 + FWD * 0.20 + UP * 0.02, mid)
-    c2(300, SIDE * 0.34 + FWD * 0.22 + UP * 0.02, mid)
-    c2(350, SIDE * 0.30 + FWD * 0.20 + UP * 0.02, mid)
-    c2(424, SIDE * 0.42 + FWD * 0.30 + UP * 0.07 + (mid - hc(410)), hc(410))
+    adam = ob("Adam"); sc.frame_set(200)
+    AP = [adam.matrix_world @ v.co for v in list(adam.data.vertices)[::25]]
+    az = max(p.z for p in AP)
+    ac = Vector((sum(p.x for p in AP) / len(AP), sum(p.y for p in AP) / len(AP), az - 0.30))      # his shoulder line
+    tgt2 = hc(240).lerp(gl, 0.45)
+    toE = (tgt2 - ac); toE.z = 0; toE.normalize(); lat = UP.cross(toE).normalized()
+    if lat.dot(FWD) < 0: lat = -lat                                    # look past the shoulder on the eagle's front side
+    sh2 = ac + lat * 0.17
+    cam_key(170, sh2 - toE * 0.32 + UP * 0.10 + lat * 0.05, tgt2 + UP * 0.02, 40, 6)
+    cam_key(240, sh2 - toE * 0.26 + UP * 0.08 + lat * 0.07, tgt2, 45, 6)
+    cam_key(299, sh2 - toE * 0.22 + UP * 0.08 + lat * 0.10, tgt2, 45, 6)
+    bkf = DEF("head", 330) @ STUMP_FRONT
+    cam_key(300, bkf + FWD * 0.30 + SIDE * 0.12 - UP * 0.10, bkf - FWD * 0.02 + UP * 0.01, 40, 10)    # low front close-up, looking up
+    cam_key(360, bkf + FWD * 0.27 + SIDE * 0.04 - UP * 0.11, bkf - FWD * 0.02 + UP * 0.01, 40, 10)
+    cam_key(424, bkf + FWD * 0.30 - SIDE * 0.10 - UP * 0.08, hc(410), 40, 10)
     return dict(meat=meat, bowl=bowl, grip=gl)
 
 # ================================================================== S3: rescuers (425-514): v101 camera + cast kept
@@ -553,7 +565,7 @@ def shot3():
         if f in (425, 445, 465, 485, 505, 514):
             cam_key(f, loc, tgt, lens, fs)
     for n in ("Adam", "Mia"):
-        key_windows(ob(n), [(425, 515)])
+        key_windows(ob(n), [(170, 300), (425, 515)] if n == "Adam" else [(425, 515)])
 
 if "S" in os.environ.get("V102_SKIP", ""):
     pass

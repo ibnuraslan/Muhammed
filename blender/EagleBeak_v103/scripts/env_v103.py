@@ -80,11 +80,13 @@ def surface_below(objs, p, max_d=3.0):
 def water_material():
     m = bpy.data.materials.new("River_water"); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links
     b = N["Principled BSDF"]
-    b.inputs["Base Color"].default_value = lin("1E6E8C"); b.inputs["Roughness"].default_value = 0.06
-    b.inputs["Transmission Weight"].default_value = 0.0; b.inputs["Specular IOR Level"].default_value = 0.6
-    b.inputs["Coat Weight"].default_value = 0.6; b.inputs["Coat Roughness"].default_value = 0.03
+    # a natural river: dark green-brown, partly clear (the bed shows in the shallows), sky reflections from the HDRI,
+    # ripples stretched along the flow
+    b.inputs["Base Color"].default_value = lin("23301F"); b.inputs["Roughness"].default_value = 0.035
+    b.inputs["Transmission Weight"].default_value = 0.30; b.inputs["IOR"].default_value = 1.33
+    b.inputs["Specular IOR Level"].default_value = 0.5; b.inputs["Coat Weight"].default_value = 0.0
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); L.new(tc.outputs["Object"], mp.inputs["Vector"])
-    mp.inputs["Scale"].default_value = (1.0, 2.6, 1.0)
+    mp.inputs["Scale"].default_value = (1.2, 4.5, 1.0)
     nz = N.new("ShaderNodeTexNoise"); nz.noise_dimensions = '4D'; nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 5
     L.new(mp.outputs["Vector"], nz.inputs["Vector"])
     w = nz.inputs["W"]; w.default_value = 0.0; w.keyframe_insert("default_value", frame=1)
@@ -96,9 +98,82 @@ def water_material():
     loc.default_value = (1.6, 0, 0); loc.keyframe_insert("default_value", frame=1735)
     for fc in _fcurves(m.node_tree.animation_data.action):
         for k in fc.keyframe_points: k.interpolation = 'LINEAR'
-    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; bp.inputs["Distance"].default_value = 0.02
-    L.new(nz.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"]); L.new(bp.outputs["Normal"], b.inputs["Coat Normal"])
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.22; bp.inputs["Distance"].default_value = 0.02
+    L.new(nz.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
     return m
+
+def foam_ring(o, water_z, width=0.07, name=None):
+    """white water where a rock breaks the surface: the rock's real waterline (mesh cut at the water plane), a ribbon
+    fading outward"""
+    dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg); me = e.to_mesh()
+    bm_ = bmesh.new(); bm_.from_mesh(me); e.to_mesh_clear(); bm_.transform(o.matrix_world)
+    r = bmesh.ops.bisect_plane(bm_, geom=bm_.verts[:] + bm_.edges[:] + bm_.faces[:], dist=1e-6, plane_co=(0, 0, water_z), plane_no=(0, 0, 1))
+    cut = [g for g in r["geom_cut"] if isinstance(g, bmesh.types.BMEdge)]
+    if not cut: bm_.free(); return None
+    P = [v.co.copy() for g in cut for v in g.verts]
+    c = sum(P, Vector()) / len(P); c.z = water_z
+    out = bmesh.new(); fo = out.verts.layers.float.new("fo")
+    for g in cut:
+        a_, b_ = g.verts[0].co.copy(), g.verts[1].co.copy()
+        vs = []
+        for p, t in ((a_, 0.0), (b_, 0.0)):
+            q = Vector((p.x, p.y, water_z + 0.004)); vv = out.verts.new(q); vv[fo] = t; vs.append(vv)
+        for p in (b_, a_):
+            d = Vector((p.x - c.x, p.y - c.y, 0)); d = d.normalized() if d.length > 1e-6 else Vector((1, 0, 0))
+            q = Vector((p.x, p.y, water_z + 0.004)) + d * width; vv = out.verts.new(q); vv[fo] = 1.0; vs.append(vv)
+        try: out.faces.new(vs)
+        except ValueError: pass
+    bm_.free()
+    m_ = bpy.data.meshes.new(name or (o.name + "_foam")); out.to_mesh(m_); out.free()
+    f_ = bpy.data.objects.new(m_.name, m_); sc.collection.objects.link(f_)
+    m_.materials.append(foam_material())
+    return f_
+
+def foam_material():
+    m = bpy.data.materials.get("River_foam")
+    if m: return m
+    m = bpy.data.materials.new("River_foam"); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links
+    b = N["Principled BSDF"]; b.inputs["Base Color"].default_value = (0.9, 0.93, 0.92, 1); b.inputs["Roughness"].default_value = 0.6
+    at = N.new("ShaderNodeAttribute"); at.attribute_name = "fo"
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 60.0; nz.inputs["Detail"].default_value = 6
+    fl = nz.inputs["W"] if "W" in nz.inputs else None
+    mr = N.new("ShaderNodeMath"); mr.operation = 'SUBTRACT'; mr.inputs[0].default_value = 1.0; L.new(at.outputs["Fac"], mr.inputs[1])
+    mu = N.new("ShaderNodeMath"); mu.operation = 'MULTIPLY'; L.new(mr.outputs[0], mu.inputs[0]); L.new(nz.outputs["Fac"], mu.inputs[1])
+    gt = N.new("ShaderNodeMath"); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.28; L.new(mu.outputs[0], gt.inputs[0])
+    tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
+    L.new(gt.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(b.outputs[0], mx.inputs[2])
+    L.new(mx.outputs[0], N["Material Output"].inputs[0])
+    return m
+
+def reed_clump(name="Reed_clump"):
+    """a clump of reeds/rushes (procedural: 28 thin tapered bent blades), shared by every instance"""
+    if name in bpy.data.objects: return bpy.data.objects[name]
+    random.seed(77); bm_ = bmesh.new()
+    for k in range(28):
+        a0 = random.uniform(0, 6.283); r0 = random.uniform(0, 0.08)
+        base = Vector((r0 * math.cos(a0), r0 * math.sin(a0), 0)); h = random.uniform(0.55, 1.15); w = random.uniform(0.008, 0.014)
+        lean = Vector((math.cos(a0), math.sin(a0), 0)) * random.uniform(0.05, 0.25); side_ = Vector((-math.sin(a0), math.cos(a0), 0))
+        prev = None
+        for j in range(5):
+            t = j / 4.0; p = base + Vector((0, 0, h * t)) + lean * t * t; ww = w * (1 - t * 0.9)
+            pair = (bm_.verts.new(p - side_ * ww), bm_.verts.new(p + side_ * ww))
+            if prev: bm_.faces.new((prev[0], prev[1], pair[1], pair[0]))
+            prev = pair
+    me = bpy.data.meshes.new(name); bm_.to_mesh(me); bm_.free()
+    m = bpy.data.materials.new("Reed"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = lin("5E6B2E"); b.inputs["Roughness"].default_value = 0.6
+    b.inputs["Subsurface Weight"].default_value = 0.0
+    me.materials.append(m)
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); o.hide_render = True; o.hide_viewport = True
+    return o
+
+def instances(src, name, pts, srng=(0.8, 1.3), seed=8):
+    random.seed(seed); out = []
+    for k, p in enumerate(pts):
+        o = src.copy(); o.name = "%s_%d" % (name, k); sc.collection.objects.link(o); o.hide_render = False; o.hide_viewport = False
+        o.matrix_world = Matrix.Translation(p) @ Matrix.Rotation(random.uniform(0, 6.283), 4, 'Z') @ Matrix.Scale(random.uniform(*srng), 4)
+        out.append(o)
+    return out
 
 def ph_texmat(asset, name, scale=1.0, tint=None):
     """a Poly Haven texture set as a material (from its 1k .blend), box-mapped in object space"""
@@ -229,7 +304,7 @@ def build_env(sky_rig_loc, out_rig_loc, clinic_rig_loc):
     UPV_ = Vector((0, 0, 1))
     # ================= S1: a dead snag on a grassy hillside: trunk rooted in the ground, a thick limb from it, the
     # eagle's perch on that limb; live trees further down the slope and in the distance
-    cam_dir = (fwd * math.cos(math.radians(58)) + side * math.sin(math.radians(58))).normalized()
+    cam_dir = (fwd * math.cos(math.radians(35)) + side * math.sin(math.radians(35))).normalized()
     across = UPV_.cross(cam_dir).normalized()
     limb_ax = (-cam_dir * 0.85 + across * 0.55).normalized()            # the limb runs back from the eagle to the trunk
     yaw_l = math.atan2(limb_ax.y, limb_ax.x)
@@ -256,13 +331,15 @@ def build_env(sky_rig_loc, out_rig_loc, clinic_rig_loc):
     # a window through the canopy from the camera side to the eagle (leaves around and behind her, none in front)
     bpy.context.view_layer.update()
     eye_pt = Vector((P_lo.x, P_lo.y, br_lo)) + d1 + Vector((0, 0, 0.45))
+    cdir = (cam_dir * 4.2 - UPV_ * 0.9).normalized()                    # toward the S1 wide camera (3/4 front, below)
     bm_ = bmesh.new(); bm_.from_mesh(trunk.data); Mw = trunk.matrix_world
     kill = []
     for f in bm_.faces:
         c = Mw @ f.calc_center_median(); q = c - eye_pt
-        t = q.dot(cam_dir)
+        if q.length < 1.0: kill.append(f); continue                     # clear sphere for the close-up arcs
+        t = q.dot(cdir)
         if t < -0.35: continue
-        rad = (q - cam_dir * t).length
+        rad = (q - cdir * t).length
         if rad < 0.9 + 0.22 * max(0.0, t): kill.append(f)
     bmesh.ops.delete(bm_, geom=kill, context='FACES'); bm_.to_mesh(trunk.data); bm_.free()
     print("S1 canopy window faces removed", len(kill))
@@ -301,33 +378,49 @@ def build_env(sky_rig_loc, out_rig_loc, clinic_rig_loc):
     neargrass = terrain("S9_bank_near_grass", c9, across9, cam9, (-20, 20), (2.0, 9), 50, 14, hg, gr2)
     # far bank
     def hf(u, v):
-        t = max(0.0, -v - 6.0)
-        return min(2.2, -0.15 + 0.16 * t + 0.012 * t * t) + 0.18 * noise.noise(Vector((u * 0.12, v * 0.12, 6.0)))
+        t = max(0.0, -v - 5.6)
+        return min(2.2, -0.12 + 0.38 * t + 0.02 * t * t) + 0.14 * noise.noise(Vector((u * 0.12, v * 0.12, 6.0)))
     hfar = hills(near=150.0, ramp=450.0, amp=16.0)
     def hf2(u, v): return min(hf(u, v), 2.2) + hfar(u, v)
     far = terrain("S9_bank_far", c9, across9, cam9, (-900, 900), (-1100, -5.2), 150, 150, hf2, ph_texmat("leafy_grass", "Far_grass", 0.25, tint=(0.55, 1.0, 0.45, 1.0)))
     ftrees, fbase = forest("S9", c9, across9, cam9, hf2, [(40, (-60, 60), (-40, -9), (2.4, 3.6)), (200, (-500, 500), (-450, -40), (3.0, 4.5)),
                                                          (260, (-900, 900), (-1100, -450), (3.5, 5.0))], seed=41, z0=Wz)
-    farpeb = terrain("S9_bank_far_pebbles", c9, across9, cam9, (-30, 30), (-7.2, -5.0), 60, 4, lambda u, v: hf(u, v) + 0.01, ph_texmat("river_small_rocks", "Far_pebbles", 1.0))
+    farpeb = terrain("S9_bank_far_pebbles", c9, across9, cam9, (-30, 30), (-7.6, -6.2), 60, 6, lambda u, v: hf(u, v) + 0.012, ph_texmat("river_small_rocks", "Far_pebbles", 1.0))
+    farmud = terrain("S9_bank_far_mud", c9, across9, cam9, (-30, 30), (-6.4, -5.0), 60, 6, lambda u, v: hf(u, v) + 0.008, ph_texmat("brown_mud_rocks_01", "Far_mud", 0.9))
     rocks = []
     for k, (u, v, s_, a_) in enumerate(((-1.6, -1.8, 0.8, "rock_moss_set_01"), (2.2, -2.6, 1.0, "namaqualand_boulder_02"), (-3.8, -5.4, 1.3, "rock_moss_set_01"),
                                         (3.5, -5.6, 1.1, "boulder_01"), (2.9, 1.5, 0.35, "boulder_01"), (-3.1, 1.6, 0.45, "namaqualand_boulder_02"))):
         b = ph_load(a_, "S9_rock_%d" % k, only=("rock_moss_set_01_rock0%d" % (k % 6 + 1)) if a_ == "rock_moss_set_01" else None)
         p = c9 + across9 * u + cam9 * v
-        b.matrix_world = Matrix.Translation((p.x, p.y, Wz - 0.22 * s_)) @ Matrix.Rotation(random.uniform(0, 6.28), 4, 'Z') @ Matrix.Scale(s_, 4)
+        b.matrix_world = Matrix.Translation((p.x, p.y, 0)) @ Matrix.Rotation(random.uniform(0, 6.28), 4, 'Z') @ Matrix.Scale(s_, 4)
+        bpy.context.view_layer.update()
+        zz = [(b.matrix_world @ v.co).z for v in b.data.vertices]; hgt = max(zz) - min(zz)
+        b.location.z += (Wz - 0.35 * hgt) - min(zz)                   # a third of it under the water: it sits IN the river
         rocks.append(b)
     for o in [rk, ledge, lbase] + rocks: wet(o, Wz)
+    bpy.context.view_layer.update()
+    foams = [f for f in (foam_ring(o, Wz) for o in [rk] + rocks) if f]
+    # the far waterline: stones, rocks and reeds
+    random.seed(19)
+    wl = [(random.uniform(-14, 14), random.uniform(-6.3, -5.4)) for _ in range(22)]
+    stones2 = scatter("namaqualand_stones_01", "S9_stones_far", [c9 + across9 * u + cam9 * v + UPV_ * (hf(u, v) - 0.02) for u, v in wl], (2.0, 4.0), only="namaqualand_stones_01_b_LOD0", seed=10)
+    rc = reed_clump()
+    reeds = instances(rc, "S9_reeds", [c9 + across9 * u + cam9 * v + UPV_ * (hf(u, v) - 0.05) for u, v in
+                      [(random.uniform(-16, 16), random.uniform(-6.6, -5.5)) for _ in range(34)]], (0.8, 1.4), seed=11)
+    reeds += instances(rc, "S9_reeds_n", [c9 + across9 * u + cam9 * v + UPV_ * (hn(u, v) - 0.05) for u, v in ((-2.2, 1.05), (-1.6, 1.1), (2.4, 1.0), (3.1, 1.15), (-4.0, 1.2))], (0.7, 1.0), seed=12)
     stones = scatter("namaqualand_stones_01", "S9_stones", [c9 + across9 * u + cam9 * v + UPV_ * (hn(u, v) - 0.01) for u, v in
                      ((-0.8, 1.3), (0.4, 1.4), (1.6, 1.6), (-1.9, 1.5), (2.6, 1.3), (-0.2, 1.9))], (0.8, 1.4), only="namaqualand_stones_01_a_LOD0", seed=9)
-    shrubs = scatter("shrub_01", "S9_shrub", [c9 + across9 * u + cam9 * v + UPV_ * (hf(u, v) - 0.03) for u, v in ((-4, -7.5), (-1, -8.0), (3, -7.6), (6, -8.2), (-7, -8.4))], (1.4, 2.2), seed=4)
+    shrubs = scatter("shrub_01", "S9_shrub", [c9 + across9 * u + cam9 * v + UPV_ * (hf(u, v) - 0.03) for u, v in
+                     ((-4, -7.5), (-1, -8.0), (3, -7.6), (6, -8.2), (-7, -8.4), (-10, -7.8), (9, -7.9), (-13, -8.6), (12, -8.8), (0.5, -9.4), (-5.5, -9.8), (4.5, -10.2))], (1.4, 2.4), seed=4)
     shrubs += scatter("shrub_01", "S9_shrub_n", [c9 + across9 * u + cam9 * v + UPV_ * (hg(u, v) - 0.03) for u, v in ((-3.0, 2.6), (3.2, 2.8))], (1.0, 1.4), seed=6)
     trees9 = []
-    for k, (u, v, sc_) in enumerate(((-5.0, -10.0, 0.75), (1.5, -11.5, 0.9), (7.0, -10.5, 0.7), (-11.0, -12.5, 0.85), (12.0, -13.0, 0.8))):
+    for k, (u, v, sc_) in enumerate(((-5.0, -10.0, 0.75), (1.5, -11.5, 0.9), (7.0, -10.5, 0.7), (-11.0, -12.5, 0.85), (12.0, -13.0, 0.8),
+                                     (-8.0, -15.0, 0.9), (4.0, -16.0, 1.0), (10.0, -18.0, 0.9), (-15.0, -17.0, 0.95), (-2.0, -20.0, 1.0), (16.0, -15.5, 0.85))):
         t = ph_load("island_tree_02", "S9_tree%d" % k, only="island_tree_02_LOD0")
         p = c9 + across9 * u + cam9 * v; p.z = Wz + hf(u, v) - 0.1
         t.matrix_world = Matrix.Translation(p) @ Matrix.Rotation(0.9 * k, 4, 'Z') @ Matrix.Scale(sc_ * 2.2, 4)
         trees9.append(t)
-    ENV["s9"] = [rk, ledge, lbase, water, bed, near, neargrass, far, farpeb] + rocks + stones + shrubs + trees9 + ftrees
+    ENV["s9"] = [rk, ledge, lbase, water, bed, near, neargrass, far, farpeb, farmud] + rocks + stones + shrubs + trees9 + ftrees + foams + stones2 + reeds
     ENV["water"] = water; ENV["Wz"] = Wz
     ENV["rock_c"] = rock_c; ENV["fwd"] = fwd; ENV["side"] = side
     # ================= clinic: a padded perch block under the driftwood (instead of the model's rock disc)
@@ -376,7 +469,9 @@ def seat_ledge(fish_bottom_pts, d9, scale=0.42, yaw=0.9, shift=None):
         Bz = [v.co.z for v in base.data.vertices]; hb = max(Bz) - min(Bz)
         want = (zb + 0.035) - (ENV["Wz"] - 0.25)
         k_ = want / hb
-        base.matrix_world = Matrix.Translation((cx, cy, 0)) @ Matrix.Rotation(yaw + 1.3, 4, 'Z') @ Matrix.Scale(k_, 4)
+        Bx = [v.co.x for v in base.data.vertices]; By = [v.co.y for v in base.data.vertices]
+        kxy = 0.30 / max(max(Bx) - min(Bx), max(By) - min(By))       # a narrow rock column (clear of the eagle)
+        base.matrix_world = Matrix.Translation((cx, cy, 0)) @ Matrix.Rotation(yaw + 1.3, 4, 'Z') @ Matrix.Diagonal((kxy, kxy, k_, 1.0))
         bpy.context.view_layer.update()
         top = surface_below([base], Vector((cx, cy, zb + 1.0)), 3.0) or max((base.matrix_world @ v.co).z for v in base.data.vertices)
         base.location.z += (zb + 0.035) - top; bpy.context.view_layer.update()

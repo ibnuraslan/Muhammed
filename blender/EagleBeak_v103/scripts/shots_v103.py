@@ -531,7 +531,7 @@ def shot4():
     cam_key(515, BKc + SIDE * 0.95 + UP * 0.22 - bd * 0.02, BKc + bd * 0.06 + UP * 0.06, 35, 11)   # sleeved arm comes in
     cam_key(556, BKc + SIDE * 0.44 + UP * 0.10 - bd * 0.02, BKc + bd * 0.01 + UP * 0.01, 40, 11)
     cam_key(590, BKc + SIDE * 0.36 + UP * 0.08, BKc, 45, 11)                                     # beak big and centred
-    cam_key(640, BKc + SIDE * 0.35 + UP * 0.08 + bd * 0.02, BKc, 45, 11)
+    cam_key(640, BKc + SIDE * 0.30 + UP * 0.07 + bd * 0.18, BKc, 45, 11)            # arcs ~30 deg toward the front
     cam_key(700, BKc + SIDE * 0.32 + bd * 0.04 + UP * 0.06, BKc, 45, 11)
     cam_key(763, BKc + SIDE * 0.26 + bd * 0.04 + UP * 0.05, BKc, 45, 11)
     return dict(mold=mold)
@@ -773,16 +773,17 @@ def shot78():
     if cuffB: key_windows(cuffB, [(1262, 1352)])
     # cameras: S7 profile macro; S8 a lower 3/4 angle; both keep the whole beak + fingertips inside the frame
     SF = DEF("head", 1076) @ STUMP_FRONT; bd = beak_dir_w(1076)
+    S7D = (-SIDE * 0.72 + bd * 0.70).normalized()                       # S7 from the eagle's OTHER side, front 3/4
     def pc(f, dist, fw, up, lens=45, tg=None):
-        cam_key(f, SF + SIDE * dist + bd * fw + UP * up, tg if tg is not None else SF + bd * 0.012, lens, 13)
+        cam_key(f, SF + S7D * dist + bd * fw + UP * up, tg if tg is not None else SF + bd * 0.012, lens, 13)
     pc(965, 0.44, 0.02, 0.07, tg=SF + bd * 0.045); pc(1010, 0.34, 0.0, 0.06, tg=SF + bd * 0.025)
     pc(1076, 0.27, -0.02, 0.05); pc(1159, 0.28, -0.03, 0.06)
     SF8 = DEF("head", 1243) @ STUMP_FRONT
     cam_key(1160, SF8 + SIDE * 0.46 + bd * 0.02 + UP * 0.07, SF8 + bd * 0.05, 45, 13)
     cam_key(1200, SF8 + SIDE * 0.34 - bd * 0.01 + UP * 0.06, SF8 + bd * 0.03, 45, 13)
     cam_key(1243, SF8 + SIDE * 0.27 - bd * 0.02 + UP * 0.05, SF8 + bd * 0.015, 45, 13)
-    cam_key(1300, SF8 + SIDE * 0.22 + bd * 0.05 + UP * 0.07, SF8, 45, 13)
-    cam_key(1388, SF8 + SIDE * 0.30 + bd * 0.10 + UP * 0.06, SF8 - bd * 0.02, 45, 13)
+    cam_key(1300, SF8 + SIDE * 0.22 + bd * 0.08 + UP * 0.02, SF8, 45, 13)
+    cam_key(1388, SF8 + SIDE * 0.20 + bd * 0.22 - UP * 0.04, SF8 - bd * 0.02, 45, 13)      # low arc toward the front
     key_windows(rigA, []) if False else None
     return dict(pin=pin, bead=bead)
 
@@ -908,6 +909,9 @@ def shot9():
             if best[0] == 0: break
         if best[0] == 0: break
     ledge = seat_ledge(belly, None, scale=best[1], yaw=best[2], shift=bdl * best[3]); print("LEDGE_CHOSEN", best)
+    for ro in (bpy.data.objects["S9_rock_ledge_base"],):
+        fr_ = foam_ring(ro, ENV["Wz"])
+        if fr_: key_windows(fr_, [(1389, END + 1)])
     # chunk motion: rests in the fish -> gripped (between the mandibles) -> torn up -> slides into the mouth -> hidden inside
     for k, (ch, b) in enumerate(zip(chunks, BITES)):
         r0 = ch.location.copy(); q0 = Quaternion()
@@ -952,15 +956,15 @@ def shot9():
     # cameras: 1389-1548 medium on the head with the new beak (log and fish below frame); 1549+ close on the eating
     hc = DEF("head", 1420) @ HEAD_C; bd = beak_dir_w(1420)
     BC9 = DEF("body", 1389) @ Vector((HIP.x, HIP.y, 0.40))
-    cam_key(1389, BC9 + SIDE * 1.55 + bd * 0.85 + UP * 0.30, BC9 + UP * 0.02, 32, 9)    # wide: river, banks, trees, eagle
-    cam_key(1420, BC9 + SIDE * 1.15 + bd * 0.62 + UP * 0.24, BC9.lerp(hc, 0.45), 35, 9)
-    cam_key(1470, hc + SIDE * 0.62 + bd * 0.36 + UP * 0.04, hc - UP * 0.06, 40, 9)
-    cam_key(1548, hc + SIDE * 0.50 + bd * 0.38 + UP * 0.02, hc - UP * 0.05, 40, 9)
+    cam_key(1389, BC9 + SIDE * 2.00 + bd * 1.40 + UP * 1.20, BC9 - UP * 0.10, 30, 9)    # high wide, looking down at the river
+    cam_key(1430, BC9 + SIDE * 1.30 + bd * 1.15 + UP * 0.70, BC9.lerp(hc, 0.4), 33, 9)
+    cam_key(1490, hc + SIDE * 0.40 + bd * 0.62 - UP * 0.12, hc - UP * 0.04, 38, 9)        # arcs to a low front 3/4
+    cam_key(1548, hc + SIDE * 0.28 + bd * 0.62 - UP * 0.16, hc - UP * 0.04, 40, 9)
     hu = DEF("head", 1600) @ HEAD_C
     e0 = gmid.lerp(hu, 0.5)
-    cam_key(1549, e0 + bd * 0.34 + SIDE * 0.33 + UP * 0.10, e0, 40, 10)      # front-side, a little above the fish
-    cam_key(1640, e0 + bd * 0.32 + SIDE * 0.31 + UP * 0.10, e0, 40, 10)
-    cam_key(1735, e0 + bd * 0.30 + SIDE * 0.30 + UP * 0.10, e0 + UP * 0.02, 40, 10)
+    cam_key(1549, gmid + bd * 0.30 + SIDE * 0.18 - UP * 0.01, e0, 38, 10)    # from the fish's side, looking up at the beak
+    cam_key(1640, gmid + bd * 0.28 + SIDE * 0.06 - UP * 0.01, e0, 38, 10)
+    cam_key(1735, gmid + bd * 0.30 - SIDE * 0.06 + UP * 0.01, e0 + UP * 0.02, 38, 10)
     return dict(fish=fish, chunks=chunks, log=log)
 
 S4 = shot4(); print("S4 OK")
@@ -985,6 +989,7 @@ for o in ("Perch_enclosure",):
     pass
 # ------------------------------------------------------------------ finish: camera, sun, misc visibility, VO
 finish_cam()
+CAM.data.clip_end = 3000.0                                    # the landscapes run to the horizon
 # keep every frame moving: a slow orbit around the target where the shot would otherwise be near-static
 # (mpdecimate must find no duplicate frames). (start, end, degrees, shape): ramp = 0 -> deg, down = deg -> 0, bump = 0 -> deg -> 0
 DRIFT = [(495, 514, 5.0, "ramp"), (608, 640, 4.0, "bump"), (940, 964, 6.0, "ramp"), (1160, 1178, 5.0, "down"), (1478, 1518, 5.0, "bump"), (1712, 1735, 5.0, "ramp")]
