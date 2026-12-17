@@ -5,7 +5,7 @@ watched 540×960/30 fps preview; no full-quality render was made).
 
 | Item | Value |
 |---|---|
-| File | `ConcreteDrain_v101_60fps.blend`, ~95 MB, compressed. Not in git (GitHub 100 MB limit / LFS not used): rebuild with the commands in README.md, or ask for the file. All images packed (≤1K JPEG/PNG, cast 2K). |
+| File | `ConcreteDrain_v101_60fps.blend`, 91 MB, compressed, md5 `a8fd65157da25d0e4946376410d15089`, plain git (no LFS). All images packed (≤1K JPEG/PNG, cast 2K). The watched preview was rendered from this exact file (frames 757–1429 from a revision differing only in off-range keys). |
 | Engine | Cycles, CPU saved (GPU fine). 64 samples adaptive (0.05), OIDN, max bounces 8, caustics off, persistent data on |
 | Resolution / fps | 1080 × 1920, 60 fps |
 | Frame range | **1–2515** (41.9 s = client VO 40.9 s + 1 s tail) |

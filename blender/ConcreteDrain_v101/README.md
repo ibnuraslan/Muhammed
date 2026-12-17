@@ -3,6 +3,7 @@
 Vertical 1080×1920, 60 fps, Cycles, one camera (hard cuts at 197, 373 and 1500, swarm wipe at 2048), timed to the client VO
 `ConcreteDrain_v101_VO.mp3` (40.9 s). Film frames **1–2515**. Plan: `blender/director/plans/ConcreteDrain_PLAN.md`.
 Status: **PREVIEW ONLY** (client order: tonight's deliverable is the watched 540×960/30 fps preview, no final render).
+Preview: `preview/ConcreteDrain_v101_preview.mp4` (VO + on-screen SFX + captions), contact pages `preview/pages_p01–p26.jpg` (every preview frame, watched).
 
 ## Story (shots → TIMING.md)
 S1 Mia tips a wheelbarrow; wet concrete glugs into the curb drain → S2 inside the shaft the concrete chases the lens and sets →
