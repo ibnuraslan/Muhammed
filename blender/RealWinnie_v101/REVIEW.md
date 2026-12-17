@@ -1,6 +1,6 @@
 # C28 RealWinnie_v101 — review notes (preview 540x960 30 fps, VO-timed, f1-2762)
 
-Preview = the packed `RealWinnie_v101_60fps.blend` (md5 in the commit message), rendered with `scripts/preview_hq.py`
+Preview = `RealWinnie_v101_preview.mp4` (46.0 s), from the packed `RealWinnie_v101_60fps.blend` (md5 16e2486f5963cd816ab52d46f0606702), rendered with `scripts/preview_hq.py`
 (Cycles 4 samples + OIDN, every 2nd frame), audio = client VO + on-screen SFX (`SFX.md`), script captions burned in.
 Unchanged ranges were spot-checked against the final file (RMSE 0.0002 / 0.0013 = render noise).
 
@@ -12,12 +12,12 @@ Unchanged ranges were spot-checked against the final file (RMSE 0.0002 / 0.0013 
 - sh4: crane-up now reveals the liner (funnels, sky).
 - sh5: Leo and keeper face each other (no pivot-on-the-spot); rail beat re-staged closer, Winnie centred and larger.
 - sh9/10: page and loose pages were floating off the desk front: now on the desk, father seated closer, camera over his
-  left shoulder; desk teddy turned to face camera and moved back so it does not cover the final push.
+  left shoulder; desk teddy sits on the desk facing the father (glTF objects use quaternion rotation; Euler mode set).
 - Leo/keeper/father root transforms were interpolating between shots (slow spin): now held (CONSTANT).
 - 1-frame empty gap at the sh3 -> tag cut removed.
 
 ## Checks
-- style_check: see commit/report (run on the final preview MP4).
+- style_check on RealWinnie_v101_preview.mp4: PASS 5/5 (sat 0.403, vivid 0.394, contrast 0.222, highlights 0.023, brightness 0.391, cool-blue frames 87%).
 - body_prop_cross (desk, chair, papers, lamp, fence x8, bench): 0 visible crossings.
 - arm_check.py (bone-axis limb_check for these rigs; the pipeline limb_check only knows MPFB bone names):
   only the hunter, 1 axis point per arm near the chest in the rifle/carry poses, always from behind (occluded by his back).
@@ -30,3 +30,5 @@ Unchanged ranges were spot-checked against the final file (RMSE 0.0002 / 0.0013 
 - Leo's right upper arm shows a light texture stretch in the sh3 lick close-up (weights at the sleeve).
 - Bear clips are sped up ~1.4x by the VO retime (walk speed and travel stay matched).
 - Pen reads small (red cap) in the father's hand; no ink-line draw-on animation (static sketch on the page).
+- The last caption overlaps the logo end card for ~0.5 s (VO runs to 44.5 s, logo from 43.8 s).
+- One whip-pan moment in sh5 (~0.3 s) passes close behind a visitor's back.

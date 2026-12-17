@@ -113,7 +113,7 @@ c3(935, (0.06, -0.21, 1.2), 55); c3(1000, (0.06, -0.21, 1.2), 55); c3(1060, (0.0
 fl3 = bpy.data.lights.new("LeoFaceFill", 'AREA'); fl3.energy = 70; fl3.size = 1.2; fl3.color = (1.0, 0.95, 0.88)
 fl3o = bpy.data.objects.new("LeoFaceFill", fl3); C3.objects.link(fl3o); fl3o.location = (X3 + 0.6, -1.6, 1.9)
 ttf = fl3o.constraints.new('TRACK_TO'); ttf.target = empty("LeoFaceT", (X3, 0, 1.6), C3); ttf.track_axis = 'TRACK_NEGATIVE_Z'; ttf.up_axis = 'UP_Y'
-keyhold(cub3, [(757, 1079)])
+keyhold(cub3, [(757, 1083)])
 ck(757, (X3 + 0.3, -1.7, 1.45), (X3 + 0.0, 0, 1.4), 40)
 ck(1079, (X3 + 0.15, -1.2, 1.55), (X3 + 0.02, 0, 1.5), 42)
 
@@ -348,8 +348,8 @@ pen = imp("pen", 0.11, axis=2, c=C9, maxv=10000)
 pen.parent = father; pen.parent_type = 'BONE'; pen.parent_bone = "handR"
 pen.location = (0.0, -0.02, 0.0); pen.rotation_euler = (r(-60), 0, 0)
 keyhold(pen, [(3049, 3342)])
-teddy9 = inst(teddy, (X9 + 0.55, 1.02, 0.78), 100, 1.0, C9); teddy9.parent = None
-teddy9.location = (X9 + 0.55, 1.02, 0.78); teddy9.rotation_euler = (0, 0, r(110))
+teddy9 = inst(teddy, (X9 + 0.5, 0.86, 0.78), 90, 1.0, C9); teddy9.parent = None
+teddy9.location = (X9 + 0.5, 0.86, 0.78); teddy9.rotation_mode = "XYZ"; teddy9.rotation_euler = (0, 0, r(-135))
 # the page: ink sketch of the real bear + handwritten title
 sk = f"{D}/assets/sketch.png"
 M_PAGE = bpy.data.materials.new("Page"); nt = M_PAGE.node_tree; Nn = nt.nodes; bs = Nn["Principled BSDF"]
