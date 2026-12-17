@@ -70,10 +70,10 @@ For any other model, rebuild with `make_expressions.py` (about 2 min with `--no-
 
 | Model | Verdict | Notes |
 |---|---|---|
-| benny_walsh_suit | OK | Lips a bit full; small dark mouth-corner shadows |
+| benny_walsh_suit | NEEDS REGEN (director, Dec 16) | The closed mouth looks twisted/lumpy: the laugh was too big to close. Needs a neutral-face regeneration |
 | leo_hartley | OK | Faint ridge where the smirk fold was; small brow notch on SAD at close range |
-| benny_walsh | OK | Lips soft; faint crease at one corner on SAD |
-| mia_chen | OK | Soft bulge beside the left mouth corner (her deep dimple), most visible in 3/4 |
+| benny_walsh | NEEDS REGEN | Same open laugh as the suit version; the sheet is kept for reference only |
+| mia_chen | NEEDS REGEN (gate: asymmetric at 540 px) | The closed mouth leaves an asymmetric bulge at her left corner, visible in 3/4 |
 | harold_pickett | OK | Mouth under the moustache: SAD/SMILE carried by the moustache and brows; SURPRISE opening slightly blocky at its right end |
 | frank_doyle | OK, limited | Grin is sculpted deep into cheeks and jowls, so NEUTRAL still smiles; ANGRY/SMILE are mild |
 | cole_maddox | OK | Tiny dark speck under the chin in 3/4 SURPRISE |
