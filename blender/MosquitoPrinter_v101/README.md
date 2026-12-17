@@ -20,7 +20,7 @@ Plan: `blender/director/plans/MosquitoPrinter_PLAN.md` (audited PASS). Timing: `
 7. f1042–1231 Pull up the needle and cartridge to the printer (DA KRAS FILMS plate); over Adam Shah's shoulder.
 8. f1232–1570 Plunger pushes ink; the orange line is drawn past a sand grain (line ≈ 1/10 of the grain).
 9. f1571–1872 A honeycomb rises layer by layer under the zig-zagging nozzle.
-10. f1873–2239 Rise up the nozzle, out to both scientists at the bench, push to the printer front: logo readable f2150–2239.
+10. f1873–2239 Rise up the nozzle and cartridge, pull back to the printer front: DA KRAS FILMS logo readable ≈f2000–2239 (4 s).
 
 ## Checks (Dec 16 2026, on the delivered preview / packed file)
 - **Watched** `review/preview_C26_v101.mp4` start to finish (every frame on contact pages) after the final splice. No black, empty
@@ -36,4 +36,4 @@ Plan: `blender/director/plans/MosquitoPrinter_PLAN.md` (audited PASS). Timing: `
 - After the UV flash (≈f945–1000) the tube end sits small in frame for ~1 s while the needle approaches (slow, not static).
 - Mia's resting fingers curl slightly (Tripo rest shape); her hands are only seen at medium distance.
 - Faces are seen from behind/profile only (fixed Tripo smile; no expression kit yet).
-- The ending passes over both scientists' resting forearms before the logo push (hands open, palms down, connected).
+- Director review fixes (Dec 17 00:40 UTC): flash wipes softened (subject stays readable), ending is a clean pull-back from the cartridge into the front-on logo push (no forearm pass). Both scientists are seen earlier (lab beats), not in the final shot.
