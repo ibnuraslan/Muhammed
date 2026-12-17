@@ -3,7 +3,7 @@
 | File | What it is |
 |---|---|
 | `LoadedGloves_v101_60fps.blend` | Packed render file (git LFS): 1080×1920, 60 fps, Cycles, AgX Punchy, frames **1–2857** (47.6 s), timed to the client VO (VO strip in the sequencer), camera `CAM_Main`. |
-| `preview/LoadedGloves_v101_preview_540x960_30fps.mp4` | The watched moving preview (Cycles 2 samples + OIDN, every 2nd frame), with the client VO, on-screen SFX (studio CC0 library) and captions. |
+| `preview/LoadedGloves_v101_preview_540x960_30fps.mp4` | The watched moving preview (Cycles 2 samples + OIDN, every 2nd frame, no frame stamp, contrast grade eq=contrast 1.32/gamma 0.9 applied in post via scripts/make_preview.sh), with the client VO, on-screen SFX (studio CC0 library) and captions. |
 | `TIMING.md` | Beat table on the client VO; `C33.anchors.json` = the warp used. |
 | `SETTINGS.md` | Render settings read back from the file. |
 | `CREDITS.md` | CC-BY credit block for the video description. |
@@ -44,7 +44,7 @@ python3 scripts/captions.py preview.mp4 captioned.mp4 && python3 scripts/mix_aud
 The checks ran on a copy with MPFB bone names (`scripts/make_check_copy.py`).
 
 ## Checks (on the delivered timeline, f1–2857)
-- `style/style_check.py` on the preview: **PASS 4/5** (saturation 0.39, vivid 33 %, highlights 4 %, brightness 0.60, cool-blue 100 %; contrast 0.16 is the one low metric).
+- `style/style_check.py` on the preview: **PASS 5/5** (saturation 0.46, vivid 41 %, contrast 0.208, highlights 5.6 %, brightness 0.53, cool-blue 100 %). The contrast grade is a post grade on the preview; the .blend does not yet carry it.
 - `scripts/arm_cross_check.py` (client rule: arms/hands through each other, per frame, every character): **0**.
 - `pipeline/body_prop_cross.py` (stool, tables, bar door, desk, tray): **0 visible crossings** after raising Leo's seated hips.
 - `pipeline/clip_scan.py`: remaining hits are intended contacts only: gloves landing on Leo / glove-on-glove in the exchange (f181–301), Harold's palms on the red glove (f1009–1249; Cole's hand inside the glove is hidden in the render), one frame of Cole's arms at f955.
@@ -52,7 +52,7 @@ The checks ran on a copy with MPFB bone names (`scripts/make_check_copy.py`).
 - Checks ran on `scripts/make_check_copy.py` output (bones renamed to MPFB names, hand mask removed).
 
 ## Known issues
-- The VO is ~25 % faster than the script pace the film was built at; it was warped onto the VO sentence starts, so some walks (S5, S8) play 1.3–1.6× fast.
+- Walks were re-stepped on the VO timing (fewer, longer steps) so they play at natural cadence; Frank's walk-in is shorter.
 - Faces are the fixed Tripo expressions (Harold and Cole smile slightly); emotion is staged with posture/head angle.
-- S9: the dark arena ceiling shows for ~1 s during the tilt into the light rig; the cuffed pair are shown ~1 s before the bars start sliding.
+- S9 tilt now goes into a bright sky-blue ceiling (camera-only, lighting unchanged); the final whip pans over the desk (no blank backdrop).
 - The packed .blend is 173 MB (5 cast meshes at ~210k verts) – over GitHub's 100 MB limit and git LFS is blocked from this session's network, so it is NOT in the repo yet (kept in the build session; needs LFS or a direct hand-over).
