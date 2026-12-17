@@ -6,7 +6,6 @@ out = sys.argv[1]
 S = D + "sfx/"
 ev = []  # (file, start_s, vol, trim_dur or None, fade)
 ev.append(("bubbles_big-broth-in-a_001.mp3", 0.85, 0.40, 2.3, 0.3))          # concrete glugs out of the tray (S1)
-ev.append(("swish_boomerang-or-stick-passage_001.mp3", 3.15, 0.30, None, 0))  # camera dives down the shaft
 for t in (12.95, 13.3, 13.65):                                               # the street front sinks away (S4)
     ev.append(("stone_bfh-rock-falling_001.mp3", t, 0.35, None, 0))
 ev.append(("water_sfx-loop_001.mp3", 13.4, 0.10, 6.3, 0.8))                  # visible flow in the open pipes

@@ -141,7 +141,7 @@ def run(G):
         return base
 
     place(mia, 1, (0, 8.62, 0.15), 0)
-    for f in range(1, 241, 3):
+    for f in range(1, 401, 3):
         th = tilt(f)
         wbp.rotation_euler = (R(th), 0, 0)
         wbp.keyframe_insert("rotation_euler", frame=f)
@@ -154,7 +154,7 @@ def run(G):
         Rm = Matrix.Rotation(R(th), 3, 'X')
         return Vector((0, 6.95, 0.15)) + Rm @ loc
 
-    for f in list(range(1, 241, 3)) + [240]:
+    for f in list(range(1, 401, 3)) + [400]:
         sc.frame_set(f)
         cp.reset(mia)
         th = tilt(f)
@@ -183,12 +183,12 @@ def run(G):
     print("TRAY_LIP", tuple(round(x, 3) for x in lip))
 
     # --- S3: Mia satisfied beside the sealed drain (two slow nods). Teleport during S2 (interior cut).
-    place(mia, 241, (0.95, 9.45, 0.15), -28)
+    place(mia, 401, (0.95, 9.45, 0.15), -28)
     wbp.location = (2.25, 9.9, 0.15)
     wbp.rotation_euler = (0, 0, R(-62))
-    wbp.keyframe_insert("location", frame=241)
-    wbp.keyframe_insert("rotation_euler", frame=241)
-    for f in range(241, 1891, 12):
+    wbp.keyframe_insert("location", frame=401)
+    wbp.keyframe_insert("rotation_euler", frame=401)
+    for f in range(401, 1891, 12):
         sc.frame_set(f)
         cp.reset(mia)
         breathe(mia, f)
@@ -329,8 +329,8 @@ def run(G):
 
     # tray concrete empties during the pour; mouth fills
     tf = bpy.data.objects["tray_concrete"]
-    key_val(tf, "location", [(1, (0, -0.15, 0.45)), (90, (0, -0.15, 0.45)), (228, (0, -0.15, 0.30))])
-    visible_between(tf, 1, 240)
+    key_val(tf, "location", [(1, (0, -0.15, 0.45)), (90, (0, -0.15, 0.45)), (395, (0, -0.15, 0.28))])
+    visible_between(tf, 1, 400)
 
     # rain: on from 1640 to 2150 (sun-shower); the sky deepens a little
     RO = G["RAIN_ON"]
@@ -434,7 +434,7 @@ def run(G):
     for fc in fcurves_of(wbp):
         pts = list(fc.keyframe_points)
         for a, b in zip(pts, pts[1:]):
-            if int(b.co[0]) in (241, 2431):
+            if int(b.co[0]) in (401, 2431):
                 a.interpolation = 'CONSTANT'
 
     # logo decal on the tray front
@@ -461,7 +461,7 @@ def run(G):
     flo.location = (1.4, 5.2, 3.4)
     flo.rotation_mode = 'QUATERNION'
     flo.rotation_quaternion = (Vector((0.0, 8.0, 1.1)) - flo.location).to_track_quat('-Z', 'Y')
-    visible_between(flo, 1, 240)
+    visible_between(flo, 1, 400)
 
     # ------------------------------------------------------------ camera
     cam_d = bpy.data.cameras.new("CAM")
@@ -476,10 +476,10 @@ def run(G):
         # S1 pour, low in the gutter (hard cut at 241)
         (1, (0.95, 4.75, 0.85), (0.0, 7.45, 0.78), 26), (120, (0.78, 4.95, 0.75), (0.0, 7.3, 0.65), 26),
         (240, (0.55, 5.2, 0.62), (0.0, 7.0, 0.45), 26),
+        # S1 continues (client review): push down into the drain mouth while the concrete pools and seals it
         # S2 inside the shaft looking up
-        (241, (S2X + 0.03, 0.02, -1.0), (S2X, 0.0, 1.0), 20), (399, (S2X + 0.03, 0.02, -3.75), (S2X, 0.0, -1.0), 20),
-        # cut early back up to the street: the grate seen from above while the concrete rises in it
-        (400, (0.25, 5.62, 1.38), (0.0, 6.2, 0.0), 24),
+        # S2 (client review): no pipe interior; the street grate from above while the concrete rises in it and seals it
+        (320, (0.42, 5.35, 0.62), (0.0, 6.4, 0.12), 26), (400, (0.22, 5.62, 0.95), (0.0, 6.2, 0.0), 24),
         # S3 above the sealed mouth -> the dip -> Mia nods
         (457, (0.25, 5.55, 1.25), (0.0, 6.25, 0.0), 24), (560, (-0.55, 7.35, 1.15), (-1.6, 9.05, 0.1), 24),
         (660, (-2.25, 7.75, 0.9), (-1.6, 9.1, 0.12), 24), (740, (-0.65, 7.05, 1.45), (0.9, 9.45, 1.25), 35),
@@ -518,7 +518,7 @@ def run(G):
     for f, c in [(2370, 0.02), (2395, 0.33), (2430, 0.33), (2431, 0.02)]:
         cam_d.clip_start = c
         cam_d.keyframe_insert("clip_start", frame=f)
-    cuts = {240, 399, 1890, 2430}
+    cuts = {1890, 2430}
     for idb in (cam, cam_d):
         for fc in fcurves_of(idb):
             for k in fc.keyframe_points:

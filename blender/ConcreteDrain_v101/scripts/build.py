@@ -831,7 +831,7 @@ _bp = _n.nodes.new("ShaderNodeBump")
 _bp.inputs["Strength"].default_value = 0.6
 _n.links.new(_nz.outputs[0], _bp.inputs["Height"])
 _n.links.new(_bp.outputs[0], _b.inputs["Normal"])
-for _f, _z in [(40, 0.0), (240, 9.0)]:
+for _f, _z in [(40, 0.0), (400, 16.0)]:
     _mp.inputs["Location"].default_value = (0, 0, _z)
     _mp.inputs["Location"].keyframe_insert("default_value", frame=_f)
 pour.data.materials.append(M_POUR)
@@ -841,7 +841,7 @@ s2 = tpr.splines.new('POLY')
 NT = 13
 s2.points.add(NT - 1)
 # travelling glug bulges: keyed taper radii, a wave running from the tray lip (x=0) down to the drain (x=1)
-for f in range(40, 244, 4):
+for f in range(40, 404, 4):
     t = (f - 40) / 60.0
     for i, p in enumerate(s2.points):
         x = i / (NT - 1)
@@ -855,7 +855,7 @@ dtx.noise_scale = 0.12
 glug_ctl = link(bpy.data.objects.new("glug_ctl", None), C_FX)
 # pulses: three glugs, the rope grows from the lip down, then retracts from the top after each pulse
 gl = [(60, 0.0, 0.0), (75, 0.0, 1.0), (100, 0.25, 1.0), (110, 0.05, 1.0), (125, 0.0, 1.0), (160, 0.1, 1.0), (175, 0.0, 1.0),
-      (205, 0.15, 1.0), (215, 0.6, 1.0), (228, 1.0, 1.0)]
+      (220, 0.1, 1.0), (235, 0.0, 1.0), (290, 0.12, 1.0), (305, 0.0, 1.0), (380, 0.15, 1.0), (392, 0.6, 1.0), (400, 1.0, 1.0)]
 for f, s, e in gl:
     cu.bevel_factor_start = s
     cu.bevel_factor_end = e
@@ -864,12 +864,12 @@ for f, s, e in gl:
 for f, z in [(1, 0), (240, 2.0)]:
     glug_ctl.location = (0, 0, z)
     glug_ctl.keyframe_insert("location", frame=f)
-visible_between(pour, 58, 240)
+visible_between(pour, 58, 400)
 # concrete pooling inside the grate mouth (fills during the pour; seen sealed from above in S3)
 mouth = cyl("mouth_concrete", 0.27, 0.06, (0, YC, -0.06), mat=M_WET)
 mouth.scale = (1, 1, 0.2)
 key_val(mouth, "scale", [(60, (1, 1, 0.2)), (230, (1, 1, 1.0))])
-key_val(mouth, "location", [(230, (0, YC, -0.30)), (400, (0, YC, -0.30)), (470, (0, YC, -0.04))])
+key_val(mouth, "location", [(230, (0, YC, -0.30)), (245, (0, YC, -0.30)), (420, (0, YC, -0.03))])
 mouth_f = None
 
 # set / harden: one keyed value for all wet concrete

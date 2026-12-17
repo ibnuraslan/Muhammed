@@ -1,12 +1,12 @@
 # C22 "She Poured Concrete Into A Storm Drain": ConcreteDrain_v101 (Batch 3 HQ v2)
 
-Vertical 1080×1920, 60 fps, Cycles, one camera (hard cuts at 197, 373 and 1500, swarm wipe at 2048), timed to the client VO
+Vertical 1080×1920, 60 fps, Cycles, one camera (one hard cut at 1500, swarm wipe at 2048), timed to the client VO
 `ConcreteDrain_v101_VO.mp3` (40.9 s). Film frames **1–2515**. Plan: `blender/director/plans/ConcreteDrain_PLAN.md`.
 Status: **PREVIEW ONLY** (client order: tonight's deliverable is the watched 540×960/30 fps preview, no final render).
 Preview: `preview/ConcreteDrain_v101_preview.mp4` (VO + on-screen SFX + captions), contact pages `preview/pages_p01–p26.jpg` (every preview frame, watched).
 
 ## Story (shots → TIMING.md)
-S1 Mia tips a wheelbarrow; wet concrete glugs into the curb drain → S2 inside the shaft the concrete chases the lens and sets →
+S1 Mia tips a wheelbarrow; wet concrete glugs into the curb drain and the camera pushes into the drain as it seals →
 S3 the sealed mouth, the little "sinkhole" dip, Mia nods → S4 the front of the street sinks away: a clean soil cross-section with her
 plugged pipe → S5 the network: inlets → main pipe → pond, her plug glows red → S6 sun-shower, water stands on the plug and climbs to
 the gutter → S7 the street becomes a lake, Adam wades, mosquitoes rise and rush the lens → S8 Leo (code officer) holds out the order,

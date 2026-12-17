@@ -14,12 +14,11 @@ timeline and warped onto the VO with `pipeline/retime_to_vo.py` and `anchors.jso
 | 7 | Officials eventually ordered her to reopen the drain, | 34.12 | 36.60 | 2048 | 2197 |
 | 8 | or pay a $300 fine for every day it remained blocked. | 37.14 | 40.52 | 2229 | 2432 |
 
-## Shots (one camera; hard cuts at 197, 326, 1500; swarm wipe at 2048)
+## Shots (one camera; one hard cut at 1500; swarm wipe at 2048)
 | Shot | Frames | Content |
 |---|---|---|
-| S1 | 1–196 | Mia tips the wheelbarrow; wet concrete glugs into the curb drain |
-| S2 | 197–372 | inside the drain shaft: the concrete chases the camera down and hardens |
-| S3 | 373–755 | sealed mouth from above → the small sinkhole dip → Mia nods, satisfied |
+| S1 | 1–326 | Mia tips the wheelbarrow; wet concrete glugs into the curb drain, the camera pushes down into the drain mouth as it pools and seals |
+| S3 | 327–755 | sealed mouth from above → the small sinkhole dip → Mia nods, satisfied |
 | S4 | 756–1000 | the street front sinks away: clean soil cross-section, her plugged pipe |
 | S5 | 1001–1310 | pan along the section: inlets → main pipe → pond (cyan flow); her plug glows red |
 | S6 | 1311–1499 | sun-shower: water stands above her plug and rises to the gutter |
