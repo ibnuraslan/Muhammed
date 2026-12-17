@@ -191,6 +191,11 @@ for side in range(4):
     bpy.ops.mesh.primitive_plane_add(size=1); wl = bpy.context.object; wl.name = f'wall_{side}'
     wl.scale = (40, 14, 1); wl.rotation_euler = (math.radians(90), 0, math.radians(side * 90))
     wl.location = mathutils.Euler((0, 0, math.radians(side * 90))).to_matrix() @ V((0, -12.2, 7)); wl.data.materials.append(M_WALL); link(wl, C_SET)
+# bright sky-blue ceiling (the tilt into the light rig must never read dark)
+M_CEIL = mat('ceiling_sky', SKY_C, rough=0.8, emit=SKY_C, estr=0.9); M_CEIL.cycles.emission_sampling = 'NONE'
+bpy.ops.mesh.primitive_plane_add(size=1); ce = bpy.context.object; ce.name = 'ceiling'; ce.scale = (25, 25, 1); ce.location = (0, 0, 9.0)
+ce.data.materials.append(M_CEIL); link(ce, C_SET)
+for _k in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter', 'visible_shadow'): setattr(ce, _k, False)   # seen by the camera only: lighting unchanged
 # ceiling light rig: flood light fixtures (Poly Haven CC0) on a square truss line above the ring
 def append_ph(asset, c):
     d = f'{W}/ph/{asset}'

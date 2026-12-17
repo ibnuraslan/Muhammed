@@ -152,9 +152,9 @@ L0 = (0.45, 0.0, CZ)
 # stance: left foot forward (toward -X since he faces -X)
 LP1 = (1.20, 0.10, CZ); LP2 = (1.50, 1.00, CZ); LP3 = (1.50, 1.50, CZ)
 wL.feet0 = stance(L0, -90, 0.12, 0.14)
-wL.path = [(1, L0, -90), (106, L0, -90), (176, LP1, -95), (636, LP1, -95), (712, LP2, -70), (1582, LP2, -70), (1652, LP3, -45)]
+wL.path = [(1, L0, -90), (106, L0, -90), (176, LP1, -95), (636, LP1, -95), (712, LP2, -70), (1582, LP2, -70), (1665, LP3, -45)]
 wL.steps = (steps_line(L0, LP1, -92, 4, 108, 20, 'R', 0.12, 0.14) + steps_line(LP1, LP2, -80, 4, 640, 22, 'R', 0.12, 0.10)
-            + steps_line(LP2, LP3, -55, 4, 1586, 20, 'R', 0.11, 0.0))
+            + steps_line(LP2, LP3, -55, 2, 1586, 44, 'R', 0.11, 0.0))
 
 
 DROPPED = {'upperarm.L': (0.20, -0.05, -1), 'forearm.L': (0.02, -0.75, 0.10), 'hand.L': (0.0, -0.7, 0.25)}   # lead hand low by his own waist
@@ -193,9 +193,9 @@ def leo_pose(f):
     else:                # walks to the stool and sits (1655-1720), stays seated head bowed until 2480
         up = merge(LEO_DOWN, {'head': (0, -0.30, 1), 'neck': (0, -0.2, 1), 'chest': (0, -0.06, 1)})
     sp.update(up)
-    if f >= 1652:
+    if f >= 1665:
         # sit: hips back over the stool seat, feet planted in front
-        t = seg(f, 1655, 1725)
+        t = seg(f, 1668, 1735)
         tu = seg(f, 2480, 2540)  # stand up again
         t = t * (1 - tu)
         loc = (1.50 + (1.70 - 1.50) * t, 1.50 + (1.70 - 1.50) * t, CZ); rz = -45
@@ -223,8 +223,8 @@ def leo_pose(f):
 # Leo walking away (S8) from standing by the stool
 wL2 = Walker(leo, LA)
 wL2.feet0 = stance(LP3, -45, 0.11)
-wL2.path = [(2545, LP3, -45), (2585, (1.40, 1.42, CZ), -77), (2770, (-0.6, 0.95, CZ), -77)]
-wL2.steps = steps_line((1.40, 1.42, CZ), (-0.6, 0.95, CZ), -77, 10, 2560, 24, 'R', 0.11)
+wL2.path = [(2545, LP3, -45), (2585, (1.40, 1.42, CZ), -77), (2720, (-0.6, 0.95, CZ), -77)]
+wL2.steps = steps_line((1.40, 1.42, CZ), (-0.6, 0.95, CZ), -77, 5, 2560, 38, 'R', 0.11)
 
 # ================================================================ ADAM (cheater, red)
 adam = O['adam']
@@ -233,9 +233,9 @@ wA = Walker(adam, AA)
 A0 = (-0.33, 0.0, CZ)
 AP1 = (0.36, 0.05, CZ); AP2 = (0.75, 0.80, CZ); AP3 = (0.15, -0.35, CZ)
 wA.feet0 = stance(A0, 90, 0.12, 0.14)
-wA.path = [(1, A0, 90), (180, A0, 90), (204, AP1, 90), (636, AP1, 90), (712, AP2, 105), (1005, AP2, 105), (1110, AP3, 0)]
+wA.path = [(1, A0, 90), (180, A0, 90), (204, AP1, 90), (636, AP1, 90), (712, AP2, 105), (1005, AP2, 105), (1114, AP3, 0)]
 wA.steps = (steps_line(A0, AP1, 90, 3, 182, 14, 'L', 0.12, 0.14) + steps_line(AP1, AP2, 95, 4, 640, 22, 'L', 0.12, 0.12)
-            + steps_line(AP2, AP3, -150, 6, 1010, 22, 'R', 0.11, 0.0))
+            + steps_line(AP2, AP3, -150, 3, 1010, 40, 'R', 0.11, 0.0))
 # impact point on Leo's left cheek (world) and Harold's grip point
 CHEEK = c2w((0.055, -0.10, 1.70 - 0.03), L0, -90)
 
@@ -322,13 +322,13 @@ wH = Walker(harold, HA, hipdrop=-0.03)
 H0 = (0.95, -3.24, 0.0)
 HP1 = (2.40, -3.60, 0.0); HQ0 = (1.05, -2.0, CZ); HQ1 = (0.15, -1.22, CZ); HQ2 = (1.05, 0.70, CZ)
 wH.feet0 = stance(H0, 180, 0.10)
-wH.path = [(1, H0, 180), (908, H0, 180), (930, H0, 120), (1012, HP1, 80),
-           (1079, HP1, 80), (1080, HQ0, 225), (1160, (0.20, -1.27, CZ), 218), (1182, HQ1, 180),
-           (2320, HQ1, 180), (2340, HQ1, 160), (2450, HQ2, 152)]
-wH.steps = (steps_line(H0, HP1, 80, 6, 912, 20, 'R', 0.10)
+wH.path = [(1, H0, 180), (908, H0, 180), (930, H0, 120), (1027, HP1, 80),
+           (1079, HP1, 80), (1080, HQ0, 225), (1166, (0.20, -1.27, CZ), 218), (1190, HQ1, 180),
+           (2320, HQ1, 180), (2340, HQ1, 160), (2457, HQ2, 152)]
+wH.steps = (steps_line(H0, HP1, 80, 4, 912, 34, 'R', 0.10)
             + [('L', 1079, 1080, stance(HQ0, 225, 0.10)['L'][:2] + (CZ,)), ('R', 1079, 1080, stance(HQ0, 225, 0.10)['R'][:2] + (CZ,))]
-            + steps_line(HQ0, HQ1, 220, 5, 1086, 22, 'R', 0.10)
-            + steps_line(HQ1, HQ2, 155, 6, 2335, 22, 'R', 0.10))
+            + steps_line(HQ0, HQ1, 220, 3, 1086, 40, 'R', 0.10)
+            + steps_line(HQ1, HQ2, 155, 4, 2335, 36, 'R', 0.10))
 
 
 def harold_glove_targets(f):
@@ -362,7 +362,7 @@ def harold_pose(f):
         gl = O['glove_adam_R']
         gc = harold_grip_center
         sq = 0.025 * seg(f, 1298, 1318) + 0.015 * seg(f, 1338, 1352)
-        t = seg(f, 1186, 1222) * (1 - seg(f, 1556, 1570))
+        t = seg(f, 1192, 1226) * (1 - seg(f, 1556, 1570))
         for side, sgn in (('L', 1), ('R', -1)):
             # palms face the glove from either side (world X), fingers along +Y over the glove
             # side offset in Harold's own frame (his left hand on the glove's side nearest his left), wrist just behind
@@ -392,25 +392,25 @@ def harold_pose(f):
 
 wH2 = Walker(harold, HA, hipdrop=-0.03)
 wH2.feet0 = stance(HQ2, 152, 0.10)
-wH2.path = [(2540, HQ2, 152), (2575, (1.0, 0.60, CZ), -75), (2770, (-0.8, 0.10, CZ), -75)]
-wH2.steps = steps_line((1.0, 0.60, CZ), (-0.8, 0.10, CZ), -75, 10, 2555, 22, 'L', 0.10)
+wH2.path = [(2540, HQ2, 152), (2575, (1.0, 0.60, CZ), -75), (2715, (-0.8, 0.10, CZ), -75)]
+wH2.steps = steps_line((1.0, 0.60, CZ), (-0.8, 0.10, CZ), -75, 5, 2555, 38, 'L', 0.10)
 
 # ================================================================ BENNY (trainer)
 benny = O['benny']
 BA = 0.09
 wB = Walker(benny, BA)
 B_OFF = (-9.0, -9.0, 0.0)
-BP0 = (-1.6, 1.7, CZ); BP1 = (-0.35, 0.30, CZ)
+BP0 = (-1.0, 1.1, CZ); BP1 = (-0.35, 0.30, CZ)
 wB.feet0 = stance(BP0, 45, 0.12)
-wB.path = [(1, BP0, 45), (1472, BP0, 45), (1562, BP1, 30)]
-wB.steps = steps_line(BP0, BP1, 42, 5, 1475, 22, 'R', 0.12)
+wB.path = [(1, BP0, 45), (1472, BP0, 45), (1589, BP1, 30)]
+wB.steps = steps_line(BP0, BP1, 42, 3, 1475, 44, 'R', 0.12)
 
 
 def benny_pose(f):
     loc, rz = wB.root(f)
     sp = feet_spec(wB, f, loc, rz)
     sp.update(walk_arms(wB, f, 0.15))
-    t = seg(f, 1545, 1575)
+    t = seg(f, 1580, 1605)
     if t > 0:
         # palms out, protesting (arms apart, no contact)
         for side, sgn in (('L', 1), ('R', -1)):
@@ -687,7 +687,7 @@ CK = [
     (3510, (NOW.x + 0.95, NOW.y - 2.80, 1.24), (NOW.x + 0.66, NOW.y - 2.30, 0.80), 40, (NOW.x + 0.70, NOW.y - 2.30, 0.8), 11),
     (3600, (NOW.x + 0.05, NOW.y - 2.90, 1.26), (NOW.x + 0.30, NOW.y - 2.30, 0.80), 40, (NOW.x + 0.30, NOW.y - 2.30, 0.8), 11),
     (3660, (NOW.x + 0.50, NOW.y - 3.10, 1.30), (NOW.x + 0.50, NOW.y - 2.30, 0.80), 36, (NOW.x + 0.50, NOW.y - 2.30, 0.8), 11),
-    (3698, (NOW.x + 0.30, NOW.y - 3.10, 1.40), (NOW.x - 3.0, NOW.y - 1.6, 1.6), 28, (NOW.x - 1.0, NOW.y - 1.0, 1.4), 11),
+    (3698, (NOW.x + 0.30, NOW.y - 3.10, 1.40), (NOW.x - 0.70, NOW.y - 2.30, 0.85), 28, (NOW.x - 1.0, NOW.y - 1.0, 1.4), 11),
     (3700, (2.40, -2.20, 2.75), (0.10, -0.02, 2.42), 26, CHEEK, 8),
     (3712, (0.80, -1.05, 2.52), (0.10, 0.02, 2.40), 32, CHEEK, 8),
     (3780, (0.79, -1.02, 2.52), (0.14, 0.00, 2.42), 32, CHEEK, 8),
