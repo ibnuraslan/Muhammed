@@ -198,20 +198,19 @@ if H and os.path.exists(H['blend']):
         bx.location = (mid.x, mid.y, top); bx.rotation_euler = (0, 0, math.radians(90))
         key_hide(bx, 1, True); key_hide(bx, 1890, False); key_hide(bx, 2201, True)
         bpy.context.view_layer.update()
-        con = bx.constraints.new('CHILD_OF'); con.target = hrig; con.subtarget = H['box_bone']
-        con.use_scale_x = con.use_scale_y = con.use_scale_z = False
-        sc.frame_set(2048); bpy.context.view_layer.update()
-        hb = hrig.matrix_world @ hrig.pose.bones[H['box_bone']].matrix
-        con.inverse_matrix = hb.inverted()
-        con.influence = 0.0; con.keyframe_insert('influence', frame=2047)
-        con.influence = 1.0; con.keyframe_insert('influence', frame=2048)
-        # second Child Of on the left hand at 50%: the box follows the midpoint of both palms (no hand through the box)
-        cl = bx.constraints.new('CHILD_OF'); cl.target = hrig; cl.subtarget = H['box_bone'].replace('Right', 'Left')
-        cl.use_scale_x = cl.use_scale_y = cl.use_scale_z = False
-        hl = hrig.matrix_world @ hrig.pose.bones[cl.subtarget].matrix
-        cl.inverse_matrix = hl.inverted()
-        cl.influence = 0.0; cl.keyframe_insert('influence', frame=2047)
-        cl.influence = 0.5; cl.keyframe_insert('influence', frame=2048)
+        # carried between the palms: location = midpoint of both hands (two Copy Location, 1.0 then 0.5),
+        # lifted smoothly 2046-2054; world yaw keyed to follow his turn toward the door (2054-2062)
+        c1 = bx.constraints.new('COPY_LOCATION'); c1.target = hrig; c1.subtarget = 'mixamorig:RightHand'; c1.head_tail = 0.6
+        c2 = bx.constraints.new('COPY_LOCATION'); c2.target = hrig; c2.subtarget = 'mixamorig:LeftHand'; c2.head_tail = 0.6
+        for c_, full in ((c1, 1.0), (c2, 0.5)):
+            for f_, v_ in ((2045, 0.0), (2054, full)):
+                c_.influence = v_; c_.keyframe_insert('influence', frame=f_)
+        zt = top + 0.17 * 0.94
+        bx.location = (mid.x, mid.y, zt)
+        def yaw_at(f_):
+            sc.frame_set(f_); return hroot.rotation_euler.z
+        for f_ in (2054, 2058, 2062):
+            bx.rotation_euler = (0, 0, math.radians(90) + (yaw_at(f_) - yaw_at(2054))); bx.keyframe_insert('rotation_euler', frame=f_)
         bx.scale = (0.94, 0.94, 0.94)
         for o in [bx] + list(bx.children_recursive):
             if o is not bx: key_hide(o, 1, True); key_hide(o, 1890, False); key_hide(o, 2201, True)
