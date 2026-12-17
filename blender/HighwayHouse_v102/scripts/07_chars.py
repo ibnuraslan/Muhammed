@@ -30,7 +30,7 @@ if B.get('jacket'):
 VB = B['speed']
 x_arrive = 7.6; f_arrive = 250
 x0 = x_arrive + VB * (f_arrive - 1) / 60.0
-root_keys(broot, [(1, x0, -0.05, -90), (f_arrive, x_arrive, -0.05, -90), (256, x_arrive, -0.05, -90), (276, x_arrive - 0.35, -0.05, -45), (528, x_arrive - 0.35, -0.05, -45),   # cheated 25 deg open to the porch-side camera
+root_keys(broot, [(1, x0, -0.05, -90), (f_arrive, x_arrive, -0.05, -90), (256, x_arrive, -0.05, -90), (276, x_arrive - 0.35, -0.05, -80), (528, x_arrive - 0.35, -0.05, -80),   # cheated 25 deg open to the porch-side camera
                   (556, x_arrive - 0.3, -0.05, 90), (566, x_arrive - 0.2, -0.05, 90),
                   (800, x_arrive - 0.2 + VB * (800 - 566) / 60.0, -0.05, 90)],
           interp={1: 'LINEAR', 566: 'LINEAR', 250: 'BEZIER'})
@@ -115,13 +115,14 @@ if H and os.path.exists(H['blend']):
     R = []          # root keys
     # S1-S2: inside -> out onto the porch (door at x=4.2), 1.14 m/s, stop at x=5.35 facing +X
     x_stop = 5.35; f_stop = 286; xa = x_stop - VH * (f_stop - 186) / 60.0
-    R += [(1, xa, 0.0, 90, FZ), (186, xa, 0.0, 90, FZ), (f_stop, x_stop, 0.0, 90, FZ), (306, x_stop, 0.0, 65, FZ), (620, x_stop, 0.0, 65, FZ),
+    R += [(1, xa, 0.0, 90, FZ), (186, xa, 0.0, 90, FZ), (f_stop, x_stop, 0.0, 90, FZ), (306, x_stop, 0.0, 45, FZ), (620, x_stop, 0.0, 45, FZ),
           (640, x_stop, 0.0, 90, FZ), (1060, x_stop, 0.0, 90, FZ)]   # 286-620 cheated 25 deg open to the porch-side camera
     strip(th, ON + '_idle', 1, 192, blend_out=8)
     strip(nla_track(hrig, 'h2'), ON + '_walk', 186, f_stop + 6, blend_in=8, blend_out=10)
     strip(nla_track(hrig, 'h3'), ON + '_idle', f_stop - 4, 441, blend_in=10, blend_out=6)
-    strip(nla_track(hrig, 'h4'), ON + '_refuse', 428, None, repeat=1.0, blend_in=6, blend_out=12)   # 180 f -> 618
-    strip(nla_track(hrig, 'h5'), ON + '_idle', 606, 1061, blend_in=14)
+    strip(nla_track(hrig, 'h4'), ON + '_refuse', 428, None, repeat=1.0, blend_in=6, blend_out=12,
+          a0=bpy.data.actions[ON + '_refuse'].frame_range[0] + 40)   # skip its own shake (overlay does it): arms cross ~f508, ends 568
+    strip(nla_track(hrig, 'h5'), ON + '_idle', 556, 1061, blend_in=14)
     # clear head shake overlay (director): 3 shakes +-30 deg, ~6 f per swing, starting on "refused" (f444)
     sh = bpy.data.actions.new(ON + '_shake'); sh.use_fake_user = True
     hrig.animation_data.action = sh
