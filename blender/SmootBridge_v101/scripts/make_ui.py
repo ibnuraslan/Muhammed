@@ -7,12 +7,13 @@ F = "/usr/share/fonts/opentype/inter/"
 def font(w, s): return ImageFont.truetype(F + {"b": "Inter-Bold.otf", "x": "Inter-ExtraBold.otf", "m": "InterDisplay-Medium.otf"}[w], s)
 random.seed(7)
 N = 4096
-LAND = (238, 232, 214); WATER = (64, 190, 230); ROAD = (255, 255, 255); PARK = (150, 214, 140); BLOCK = (226, 219, 198)
+LAND = (244, 214, 160); WATER = (20, 150, 225); ROAD = (255, 255, 255); PARK = (70, 185, 80); BLOCK = (236, 170, 110)
+BLOCKS = [(236, 160, 100), (246, 196, 110), (222, 132, 100), (240, 186, 140), (200, 120, 90)]
 im = Image.new("RGB", (N, N), LAND); d = ImageDraw.Draw(im)
 # city blocks
 for i in range(2600):
     x, y = random.randrange(N), random.randrange(N); w, h = random.randrange(30, 120), random.randrange(30, 120)
-    d.rectangle([x, y, x + w, y + h], fill=BLOCK)
+    d.rectangle([x, y, x + w, y + h], fill=random.choice(BLOCKS))
 for i in range(60):
     x, y = random.randrange(N), random.randrange(N); r = random.randrange(60, 220)
     d.ellipse([x - r, y - r * .7, x + r, y + r * .7], fill=PARK)

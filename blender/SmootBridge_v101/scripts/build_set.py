@@ -26,7 +26,7 @@ r.use_motion_blur = True; r.motion_blur_shutter = 0.5
 sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Punchy'
 except Exception: sc.view_settings.look = 'Punchy'
-sc.view_settings.exposure = 0.35
+sc.view_settings.exposure = 0.1
 r.image_settings.file_format = 'PNG'
 r.filepath = "//render/SmootBridge_v101_"
 
@@ -65,10 +65,10 @@ try:
     rl = n.new("CompositorNodeRLayers")
     out = n.new("NodeGroupOutput"); ng.interface.new_socket("Image", in_out='OUTPUT', socket_type='NodeSocketColor')
     hs = n.new("CompositorNodeHueSat")
-    hs.inputs["Saturation"].default_value = 1.32
+    hs.inputs["Saturation"].default_value = 1.45
     cu = n.new("CompositorNodeCurveRGB"); c = cu.mapping.curves[3]
     c.points[0].location = (0, 0); c.points[1].location = (1, 1)
-    c.points.new(0.25, 0.22); c.points.new(0.75, 0.79); cu.mapping.update()
+    c.points.new(0.25, 0.17); c.points.new(0.75, 0.84); cu.mapping.update()
     gl = n.new("CompositorNodeGlare")
     try:
         gl.inputs["Type"].default_value = 'Bloom'
@@ -127,8 +127,8 @@ def texmat(name, folder, stem, scale=1.0, tint=None, rough_mul=1.0, light=0.0):
     if nr:
         t = img("_nor_gl_", True); nm = n.new("ShaderNodeNormalMap"); l.new(t.outputs[0], nm.inputs[1]); l.new(nm.outputs[0], b.inputs["Normal"])
     return m
-M_CONC = texmat("concrete", "concrete_floor_02", "concrete", 1.2, tint=(1.0, 0.97, 0.92), light=0.55)
-M_ASPH = texmat("asphalt", "asphalt_02", "asphalt", 0.25, tint=(0.95, 1.0, 1.1), rough_mul=0.8, light=0.25)
+M_CONC = texmat("concrete", "concrete_floor_02", "concrete", 1.2, tint=(1.0, 0.95, 0.88), light=0.3)
+M_ASPH = texmat("asphalt", "asphalt_02", "asphalt", 0.25, tint=(0.5, 0.52, 0.56), rough_mul=0.9)
 M_GRANITE = mat("granite_curb", (0.62, 0.62, 0.64), 0.35, 0.6)
 M_RAIL = mat("rail_teal_paint", (0.0, 0.34, 0.45), 0.28, 0.7, metal=0.3)
 M_LANE = mat("lane_white", (0.85, 0.85, 0.82), 0.4)
@@ -382,9 +382,10 @@ bpy.ops.mesh.primitive_plane_add(size=1); mp = bpy.context.object; mp.name = "ma
 mp.scale = (MAPW, MAPW, 1); mp.location = (X0, 0, 0)
 mm = bpy.data.materials.new("map_ground"); mm.use_nodes = True; nt = mm.node_tree
 ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = MAPIMG; ti.interpolation = 'Cubic'
-bb = nt.nodes["Principled BSDF"]; nt.links.new(ti.outputs[0], bb.inputs["Base Color"])
+bb = nt.nodes["Principled BSDF"]
+gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs[1].default_value = 1.25
+nt.links.new(ti.outputs[0], gm.inputs[0]); nt.links.new(gm.outputs[0], bb.inputs["Base Color"])
 bb.inputs["Roughness"].default_value = 0.55
-bb.inputs["Emission Strength"].default_value = 0.25; nt.links.new(ti.outputs[0], bb.inputs["Emission Color"])
 mp.data.materials.append(mm)
 crop = json.load(open(os.path.join(A, "ui", "screen_crop.json")))
 def px2w(px, py): return Vector((X0 + (px / 4096 - 0.5) * MAPW, (0.5 - py / 4096) * MAPW, 0))
@@ -417,10 +418,10 @@ sky.location = PINP + Vector((150, 140, 0)); sky.rotation_euler = (0, 0, math.ra
 # skyscraper skin: warm stone piers with a grid of glossy blue windows (procedural brick pattern)
 msk = bpy.data.materials.new("skyscraper_skin"); msk.use_nodes = True; nt = msk.node_tree; n = nt.nodes; l = nt.links
 bsk = n["Principled BSDF"]; tc = n.new("ShaderNodeTexCoord"); br = n.new("ShaderNodeTexBrick")
-br.offset = 0.0; br.inputs["Scale"].default_value = 0.25; br.inputs["Mortar Size"].default_value = 0.35
+br.offset = 0.0; br.inputs["Scale"].default_value = 0.9; br.inputs["Mortar Size"].default_value = 0.25
 br.inputs["Brick Width"].default_value = 1.0; br.inputs["Row Height"].default_value = 1.6
 br.inputs["Color1"].default_value = (0.02, 0.12, 0.25, 1); br.inputs["Color2"].default_value = (0.04, 0.2, 0.35, 1)
-br.inputs["Mortar"].default_value = (0.85, 0.72, 0.55, 1)
+br.inputs["Mortar"].default_value = (0.78, 0.62, 0.42, 1)
 l.new(tc.outputs["Object"], br.inputs["Vector"]); l.new(br.outputs["Color"], bsk.inputs["Base Color"])
 rr = n.new("ShaderNodeMapRange"); l.new(br.outputs["Fac"], rr.inputs[0]); rr.inputs[3].default_value = 0.08; rr.inputs[4].default_value = 0.5
 l.new(rr.outputs[0], bsk.inputs["Roughness"]); bsk.inputs["Specular IOR Level"].default_value = 0.8

@@ -11,16 +11,20 @@ Story in one camera: flop on the bridge → chalk mark → push-up/stand/walk/fl
 
 Source assets (models, Poly Haven textures) are not committed (`.gitignore`); the .blend has everything packed.
 
-## Preview (watched start to end, Dec 16 2026, 23:10 UTC)
-`SmootBridge_v101_preview_540x960_30fps.mp4`: 46.6 s, VO + 43 synced SFX (visible sources only) + script captions.
+## Preview (watched start to end, Dec 17 2026, 01:05 UTC; director fixes applied)
+`SmootBridge_v101_preview_540x960_30fps.mp4`: 46.6 s, VO + 43 synced SFX (visible sources only) + script captions, no frame stamp.
 Preview render: Cycles 4 spp + OIDN, motion blur off (final file has motion blur on).
 
-Checks: style_check PASS 4/5 (contrast 0.144 low). limb_check: no arm-through-body beyond each rig's rest-pose
-baseline except Leo's intended over-the-shoulder tape toss (f205–217). body_prop_cross: only hand-on-held-prop
-contact (chalk, brush, phone, tape). clip_scan: N/A on these rigs (no hand/finger bones to probe). Results in `checks/`.
+Director review fixes (Dec 16 23:12): stamp removed; darker textured asphalt, less pale sidewalk, grade sat x1.45 + stronger
+S-curve, lower exposure; warm saturated map; opening reframed (all three students readable); denser window grid on the generic
+Art-Deco tower; year changes are clean holds (no sliding in-between frames).
+
+Checks: style_check PASS 4/5 (contrast 0.165, still under 0.185). limb_check: nothing beyond each rig's rest-pose baseline except
+Leo's intended over-the-shoulder tape toss. body_prop_cross: only hand-on-held-prop contact. clip_scan: N/A (no hand/finger
+bones). Results in `checks/`.
 
 Known faults / limits:
-- Hands have no finger rig: props sit in the relaxed Tripo hands (mid-distance only, no hand close-ups).
-- Leo's kneeling legs in the year time-lapse (f1375–1705) look stiff; one-frame jumps at each year change.
-- Opening: Benny is half out of frame on the left for the first ~2 s.
-- Final ~2.5 s is a slow hold on the stack top beside the spire.
+- Contrast 0.165 overall (bridge shots 0.19-0.22; overhead sidewalk and tower shots are flatter).
+- No finger rig: props in relaxed Tripo hands (mid-distance only).
+- The tower is a generic Art-Deco model (no real landmark model, per the brief), skinned procedurally.
+- Final ~2.5 s is a slow hold on the stack top.

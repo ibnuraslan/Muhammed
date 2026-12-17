@@ -566,8 +566,8 @@ def ck(f, loc, tgt, lens, roll=0.0, interp='BEZIER'):
 def adam_head(f):
     sc.frame_set(f); return ctrl.matrix_world @ Vector((0, 0, 0))
 # S1: low behind Adam's feet looking up the sidewalk, then crane up to a high 3/4, then to overhead
-ck(1, (2.95, -0.75, 0.40), (0.9, 1.25, 0.62), 24)
-ck(150, (2.95, -0.55, 0.50), (0.8, 1.6, 0.62), 24)
+ck(1, (3.1, -1.9, 0.8), (0.75, 1.15, 0.6), 28)
+ck(150, (3.0, -1.6, 0.85), (0.75, 1.4, 0.65), 28)
 ck(300, (-0.6, -4.2, 3.2), (1.0, 2.5, 0.3), 24)
 ck(470, (-2.5, -7.5, 8.5), (1.0, 10.0, -0.5), 22)
 ck(560, (AX + 0.4, 0.9, 7.0), (AX + 0.4, 0.92, 0), 30)
@@ -597,7 +597,7 @@ ck(1819, (0.6, END - 12.0, 1.6), (0.9, END - 40.0, 0.0), 30)
 # S5: tracking along the curb (-Y), 3/4 low, past the marks; Leo at a different mark each year
 for i, mk in enumerate(S5_MARKS):
     f0 = Y_F0 + i * Y_LEN; ym = mk * SM
-    ck(f0 + 2, (3.0, ym + 3.4, 1.15), (1.0, ym - 0.2, 0.2), 30)
+    ck(f0, (3.0, ym + 3.4, 1.15), (1.0, ym - 0.2, 0.2), 30)
     ck(f0 + Y_LEN - 3, (2.8, ym + 2.6, 1.0), (1.0, ym - 0.4, 0.2), 30)
 # S6: over Leo's right shoulder onto the phone; push into the screen
 sc.frame_set(2400); bpy.context.view_layer.update()
@@ -677,6 +677,15 @@ for fc in fcurves(cam.animation_data.action):
     for kp in fc.keyframe_points:
         if int(round(kp.co[0])) == 2652: kp.interpolation = 'CONSTANT'
 
+HOLD_F = set()
+for i in range(len(YEARS) - 1):
+    HOLD_F.add(Y_F0 + i * Y_LEN + Y_LEN - 1); HOLD_F.add(Y_F0 + i * Y_LEN + Y_LEN - 3)
+for ob in (LEO, cam, brush2):
+    for ad in (ob.animation_data,):
+        if ad and ad.action:
+            for fc in fcurves(ad.action):
+                for kp in fc.keyframe_points:
+                    if int(round(kp.co[0])) in HOLD_F: kp.interpolation = 'CONSTANT'
 # ---------------- OVERLAYS (camera-parented, scaled with the lens so 1 unit = frame height) ----------------
 ov = bpy.data.objects.new("OV_root", None); C_OV.objects.link(ov); ov.parent = cam; ov.location = (0, 0, -1.0)
 drv = ov.driver_add("scale")
