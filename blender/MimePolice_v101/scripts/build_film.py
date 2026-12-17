@@ -465,8 +465,8 @@ def jump(c, f0, land, x0, x1, side):
     clib.hand(c, "L" if side == "L" else "R", (sg * 0.45, -0.15, 0.32), land + 14)
     clib.hand(c, "R" if side == "L" else "L", (-sg * 0.55, -0.12, -0.12), land + 14)
     clib.rot(c, "head", (0, 0, 0), land); clib.rot(c, "head", (-6, 0, -sg * 10), land + 14)
-jump(adam, 1240, 1290, -9.0, -1.4, "L")
-jump(mia, 1248, 1298, 9.0, 1.4, "R")
+jump(adam, 1165, 1215, -7.0, -1.4, "L")
+jump(mia, 1173, 1223, 7.0, 1.4, "R")
 for c, br in ((adam, berets[adam.name]), (mia, berets[mia.name])):
     hm = head_top_matrix(c, dz=0.055, fwd=0.01, tilt=-10)
     off = c.rig.pose.bones["head"].bone.matrix_local.inverted() @ hm
@@ -474,8 +474,8 @@ for c, br in ((adam, berets[adam.name]), (mia, berets[mia.name])):
     br.matrix_world = M
     con = br.constraints.new('CHILD_OF'); con.target = c.rig; con.subtarget = "head"
     con.inverse_matrix = (c.rig.matrix_world @ c.rig.pose.bones["head"].matrix).inverted()
-c5 = camera("S05", 26)
-ck(c5, 1057, (0.0, -8.0, 1.2), (0, 2, 2.0)); ck(c5, 1351, (0.0, -6.6, 1.35), (0, 4, 2.6))
+c5 = camera("S05", 24)
+ck(c5, 1057, (0.0, -8.0, 1.2), (0, 2, 2.0)); ck(c5, 1140, (0.0, -5.2, 1.3), (0, 1, 1.5)); ck(c5, 1351, (0.0, -4.3, 1.35), (0, 1, 1.35))
 bind("S05", 1057)
 
 # =================================================================== S06: instead of tickets (1351-1813)
@@ -518,10 +518,10 @@ clib.hand(adam, "L", (0.55, -0.15, -0.02), 1715, pole=(0.3, 0.3, 0))
 for k, f in enumerate(range(1715, 1813, 24)):
     clib.hand(adam, "R", (-0.40, -0.25, 0.0), f, pole=(-0.3, 0.3, 0)); clib.hand(adam, "R", (-0.12, -0.45, 0.02), f + 12)
 clib.rot(adam, "head", (0, 0, 35), 1715); clib.rot(adam, "head", (0, 0, -20), 1780)
-c6 = camera("S06", 30)
-ck(c6, 1351, (-3.2, -6.0, 1.35), (0.0, 0.5, 1.2)); ck(c6, 1520, (-2.0, -5.6, 1.35), (0.5, 0.8, 1.2))
-ck(c6, 1560, (-1.5, -4.0, 1.4), (4.5, 2.0, 1.0)); ck(c6, 1700, (-0.8, -3.8, 1.4), (4.6, 2.0, 1.0))
-ck(c6, 1813, (-0.4, -5.9, 1.5), (1.2, 1.0, 1.2))
+c6 = camera("S06", 26)
+ck(c6, 1351, (-0.4, -3.9, 1.45), (-1.0, -1.2, 1.2)); ck(c6, 1540, (-0.3, -3.6, 1.45), (-1.0, -1.2, 1.2))
+ck(c6, 1560, (4.9, -1.8, 1.35), (3.9, 2.0, 1.1)); ck(c6, 1690, (5.1, -1.6, 1.35), (4.2, 2.0, 1.1))
+ck(c6, 1700, (-0.4, -4.0, 1.45), (-1.0, -1.2, 1.25)); ck(c6, 1813, (-0.5, -3.7, 1.45), (-1.0, -1.2, 1.25))
 bind("S06", 1351)
 vis(rain, [(915, SH["S05"][1])])
 
@@ -529,7 +529,7 @@ vis(rain, [(915, SH["S05"][1])])
 # Benny jaywalks across the road at x=20 (north kerb -> south), eyes on his phone; Adam copies him 1 m behind
 JX = 20.0
 clib.place(benny, (JX, 6.4, 0.15), 0, 1813); clib.neutral(benny, 1813)
-clib.place(adam, (JX + 0.1, 7.6, 0.15), 0, 1813); clib.neutral(adam, 1813)
+clib.place(adam, (JX + 0.75, 7.6, 0.15), 0, 1813); clib.neutral(adam, 1813)
 clib.hand(benny, "R", (0.10, -0.30, -0.12), 1813, pole=(-0.3, 0.3, -0.2)); clib.rot(benny, "head", (28, 0, 0), 1813)
 clib.walk(benny, 1820, 1940, 0.0, -4.4, stride=0.55)
 clib.walk(adam, 1835, 1955, 0.0, -4.2, stride=0.6, big=2.2, lift=0.14)
@@ -539,14 +539,14 @@ clib.rot(adam, "head", (28, 0, 0), 1835)
 # Benny stops: Adam freezes on one leg; then both walk on to mid-road
 clib.place(benny, (JX, 6.4, 0.15), 0, 1852); clib.place(benny, (JX, 6.4, 0.0), 0, 1864)
 clib.walk(benny, 1995, 2070, -4.4, -6.8, stride=0.55)
-clib.place(adam, (JX + 0.1, 7.6, 0.15), 0, 1900); clib.place(adam, (JX + 0.1, 7.6, 0.0), 0, 1914)
+clib.place(adam, (JX + 0.75, 7.6, 0.15), 0, 1900); clib.place(adam, (JX + 0.75, 7.6, 0.0), 0, 1914)
 clib.foot(adam, "L", adam.lm["ankle.L"] + Vector((0, -4.2, 0.32)), 1960); clib.foot(adam, "L", adam.lm["ankle.L"] + Vector((0, -4.2, 0.32)), 2005)
 clib.walk(adam, 2008, 2080, -4.2, -6.4, stride=0.6, big=2.2, lift=0.14)
 for f in range(1995, 2080, 20): clib.hand(benny, "R", (0.10, -0.30, -0.12), f)
 bake(ph, [(1813, 2099, benny, "hand.R", grip_offset(benny, "R", 0.55) @ Euler((math.radians(-60), 0, 0)).to_matrix().to_4x4())], step=2)
 vis([ph], [(1813, 2100)])
 c7 = camera("S07", 26)
-ck(c7, 1813, (JX + 5.6, 3.6, 1.35), (JX, 6.4, 1.1)); ck(c7, 1940, (JX + 6.0, 2.4, 1.3), (JX, 3.0, 1.1)); ck(c7, 2010, (JX + 6.3, 2.7, 1.3), (JX, 2.7, 1.1)); ck(c7, 2077, (JX + 6.2, 0.9, 1.3), (JX, 0.8, 1.1))
+ck(c7, 1813, (JX - 0.3, 3.0, 1.5), (JX + 0.3, 7.0, 1.2)); ck(c7, 1940, (JX - 0.3, -1.3, 1.5), (JX + 0.3, 2.8, 1.15)); ck(c7, 1995, (JX - 0.3, -1.4, 1.5), (JX + 0.3, 2.7, 1.15)); ck(c7, 2077, (JX - 0.3, -3.7, 1.5), (JX + 0.3, 0.4, 1.15))
 bind("S07", 1813)
 # S08: bystanders on the south sidewalk point and laugh; Benny's shoulders drop, he turns back to the kerb
 crowd = [(frank, JX - 2.2, -6.9, 20), (harold2, JX - 0.9, -7.4, 5), (frank2, JX + 1.2, -7.2, -10), (benny2, JX + 2.6, -6.8, -25)]
