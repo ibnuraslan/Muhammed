@@ -280,3 +280,27 @@ When in doubt, leave it out; the bed and the VO carry the film.
 - `python3 blender/style/style_check.py <frames or preview.mp4>` must PASS (≥4/5 metrics) before any client preview.
   It measures saturation, vivid area, contrast, highlights and cool-blue presence against the 12 reference videos.
   The rejected C32 scored 0/5. Read blender/style/STYLE_BIBLE.md before lighting any film.
+
+## MANDATORY animation-motion check (Dec 17 2026, 60 fps reference study)
+Source: `blender/director/references/REFERENCE_BATCH_02_MOTION_60FPS.md` (rules AR-01…AR-17, VI-130…VI-143).
+Batch 3 failed most of these: faces on screen a median of ~8% of the time (reference 46%), 0.6–2.8 s stretches of a
+fully still image (reference max 0.27 s), no blinks visible in 66-frame strips, the same expression held across several
+VO beats, and "rushed" played as a slow walk. Before any client preview:
+1. **Automated:** `python3 -I blender/pipeline/motion_check.py preview.mp4 models/` must PASS:
+   longest static ≤0.25 s (AR-13), face on screen ≥35% (AR-17), close-up ≥5% (AR-17).
+   Its blink count is informational only; it is too noisy to pass or fail a film.
+2. **From the .blend keys (all frames at 60 fps):**
+   - **Blinks:** every visible face blinks at least every 4 s. Normal blinks are 8–12 f; sad ones 18–24 f.
+     There is a blink on every head turn >30° and on every big expression change (AR-01…03).
+   - **Eyes lead:** eye keys lead head keys by 4–8 f (AR-04).
+   - **Turns:** head turns are eased (no linear interpolation): 12–20 f for ≤45°, 18–36 f for 60–90°.
+     The shoulders start 4–8 f after the head (AR-05/06).
+   - **One expression key per VO beat**, within −6…+12 f of the phrase onset (AR-07).
+     Reaction order: eyes/brows, then hands +4–8 f, then mouth +4–16 f (AR-09).
+   - **Gestures:** each stroke is 6–10 f and starts 0–6 f before the stressed word (AR-10).
+   - **Grabs:** the hand is in its final grip shape ≥4 f before contact, and the prop moves only after the grip closes (AR-11).
+   - **Walk cadence:** 27–33 f per step; jog 13–15 f per step; 0 cm foot slide (AR-12).
+   - **Camera:** every camera move starts within 0–6 f of the action it follows (AR-16).
+3. **Watched:** make 60 fps strips (8–10 consecutive frames) of the first reaction, the first head turn, the first grab
+   and the first walk, and check them against the rules. A face that stays wide open, unchanged, for 66+ frames is an
+   automatic fail.
