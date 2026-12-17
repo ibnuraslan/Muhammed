@@ -1,0 +1,16 @@
+# The Dead Emperor — scene breakdown (from the user's screenplay; dialogue may still change)
+
+| # | Location / time | Runtime | Characters | Key beats and visuals |
+|---|---|---|---|---|
+| 01 | Throne room — afternoon | 0:00–1:50 | Aldric, Kaelen, Adrian, guards | Doors open; Aldric's walk down the aisle; Kaelen eyes closed, cheek on hand; Aldric made to kneel; Adrian's barbs; guard's trembling spear; spear point to Aldric's cheek; "only ever known one" seven-foot man |
+| 02 | Prince's study (6 weeks earlier, night) → corridor → Erwin's chamber → back to throne room | 1:50–3:25 | Kaelen, Adrian, Aldric, "Erwin" (body), guards | Map + markers, fire; Adrian's cup falls, fake collapse; Kaelen runs the empty corridor; meets Aldric leaving the chamber; body behind curtains; "Who else was here?"; back to throne room: spear draws blood, forged document, "remove yourself"; Adrian's cold look |
+| 03 | Lower Quarter → Aldric's residence — evening | 3:25–4:25 | Aldric, Tomas, Seraphine | Monument of Erwin + commander; children; residence (medal in cabinet, unused uniform); Tomas vs Aldric; Seraphine's documents (three copies, different dates) |
+| 04 | Lower Quarter market — morning | 4:25–5:30 | Kaelen, Adrian, veteran, soldiers, merchants | Veteran's speech; grain question; letter with Aldric's seal; dead courier; Adrian's glance to an officer |
+| 05 | Abandoned chamber beneath the palace — night | 5:30–6:35 | Adrian, Valtheris envoy | Lantern, map with regiments moved; "three signatures"; "horse carrying one's luggage" |
+| 06 | Prince's study (6 weeks earlier) — replay from Adrian's side | 6:35–7:40 | Adrian, "Erwin" (Garran), Kaelen | Fake illness stops; wardrobe → concealed passage → bedchamber; murder behind curtains; "Who else was here?" |
+| 07 | Iron Court → underground prison — day | 7:40–9:05 | Kaelen, Seraphine, Adrian, Aldric, councillors | Sentence; Seraphine's challenge and exit; prison: Adrian with lantern vs Aldric towering behind bars |
+| 08 | Imperial archives — before dawn | 9:05–10:10 | Seraphine, archivist, officer + men | Register of forged orders in Adrian's hand; document with Erwin's insignia; shadow under the door; escape via side door |
+| 09 | Execution square — morning | 10:10–11:30 | Aldric, Kaelen, Adrian, Tomas, executioner, messenger, crowd | Platform; Tomas restrained; Halvern speech; axe raised; emergency bells; smoke from the palace; "Stay the sentence" |
+| 10 | Corridors → throne room — morning | 11:30–12:35 | Kaelen, Adrian, Erwin, old-guard soldiers | Smoke, servants fleeing; old imperial guard at the doors; Erwin on the throne in Kaelen's opening pose; "You did indeed bury someone" |
+| 11 | Erwin's chamber + prison (7 weeks earlier) → throne room | 12:35–13:40 | Erwin, Aldric, Garran, Seraphine, captain, Adrian | Intercepted letters; recruiting Garran (lookalike reveal); training montage; Garran's last moment; evidence dropped at Adrian's feet; "He was supposed to be you!" |
+| 12 | Throne room — continuous | 13:40–14:55 | All | Aldric brought in bound; father/son confrontation; restraints removed; Adrian forced to kneel (mirrors opening); Erwin gives Kaelen the throne; Aldric at the emperor's right hand; pull out through closing doors |

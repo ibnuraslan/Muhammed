@@ -1,0 +1,4 @@
+08_Renders/
+__pycache__/
+*.pyc
+.cache/
