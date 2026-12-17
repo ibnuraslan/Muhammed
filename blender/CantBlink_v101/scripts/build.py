@@ -689,7 +689,7 @@ for i in range(26):
     o.data.materials.append(heart_m) if not hcu.materials else None
     o.rotation_euler = (math.pi / 2, 0, math.pi / 2)
     side = rnd.choice((-1, 1))
-    p0 = LAP + Vector((rnd.uniform(-0.40, -0.20), side * rnd.uniform(0.18, 0.28), rnd.uniform(0.0, 0.08)))
+    p0 = LAP + Vector((rnd.uniform(-0.60, -0.40), side * rnd.uniform(0.20, 0.32), rnd.uniform(0.0, 0.08)))
     p1 = p0 + Vector((rnd.uniform(-0.2, -0.05), side * rnd.uniform(0.0, 0.08), rnd.uniform(0.5, 0.75)))
     rise(o, f0, min(f0 + 150, 3178), p0, p1, s=rnd.uniform(0.45, 0.75))
 # comment bubbles
@@ -711,8 +711,8 @@ def comment(i, text, f0):
     hb.parent = b; hb.location = (-w_ / 2 + 0.028, 0, 0.008); hb.scale = (0.26, 0.26, 0.26)
     b.rotation_euler = (math.pi / 2, 0, math.pi / 2)
     side = 1 if i % 2 else -1
-    p0 = LAP + Vector((-0.10, side * 0.13, 0.12))
-    p1 = p0 + Vector((-0.10, side * rnd.uniform(0.0, 0.03), 0.62))
+    p0 = LAP + Vector((-0.55, side * 0.27, 0.12))
+    p1 = p0 + Vector((-0.05, side * rnd.uniform(0.0, 0.03), 0.60))
     rise(b, f0, min(f0 + 200, 3178), p0, p1, s=1.0, wob=0.02)
     return b
 hcu.materials.append(heart_m)
@@ -733,7 +733,7 @@ bpy.ops.object.transform_apply(scale=True)
 lb.data.materials.append(lm_)
 bev = lb.modifiers.new("bev", "BEVEL"); bev.width = 0.03; bev.segments = 6; bev.affect = "VERTICES"
 lb.rotation_euler = (math.pi / 2, 0, math.pi / 2)
-rise(lb, F(49.3), F(51.6), LAP + Vector((-0.30, 0.02, 0.30)), LAP + Vector((-0.40, 0.02, 0.52)), s=0.55, wob=0.0)
+rise(lb, F(49.3), F(51.6), LAP + Vector((-0.55, 0.02, 0.36)), LAP + Vector((-0.60, 0.02, 0.56)), s=0.55, wob=0.0)
 
 # ================================================================== CAMERA (one continuous camera; whip transitions)
 cam_d = bpy.data.cameras.new("Camera"); cam = bpy.data.objects.new("Camera", cam_d); bpy.context.collection.objects.link(cam)
