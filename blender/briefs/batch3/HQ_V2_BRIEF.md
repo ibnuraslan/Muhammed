@@ -57,3 +57,11 @@ Clothes: recolour textures for colour changes (free). A different garment shape 
 - Run style_check, clip_scan, limb_check, body_prop_cross on the preview. Fix before reporting.
 - Commit + push to your own branch `claude/b3v2-cNN-<slug>`. Reply to the director (`@parent`) with branch, preview path,
   duration, check results and known faults. No PRs. Don't fetch other film branches (disk).
+
+## CAPTION STYLE: FIXED, never change (client, Dec 17 2026; reference: client_notes/caption_reference.png)
+- Font: Montserrat ExtraBold (blender/assets/fonts/Montserrat-ExtraBold.ttf, OFL free).
+- all lowercase, as spoken, 2–4 words per chunk, ONE line only.
+- Size: font px = H*0.034 (33 px at 960 tall; 87 px at 2560).
+- White fill, thin dark stroke (1 px @960), soft drop shadow (offset +1,+3 px, blur 3, black 80%).
+- Centred horizontally, text top at y = H*0.765 (lower third, below the middle).
+- No boxes, no uppercase, no other font. At 2K, scale all values ×2.667.
