@@ -75,7 +75,7 @@ def load_char(CH, name, col):
                 hi = mnode('GREATER_THAN', sz.outputs[2], 1.20)
                 h1 = mnode('GREATER_THAN', hs.outputs[0], 0.45)
                 h2 = mnode('LESS_THAN', hs.outputs[0], 0.80)
-                lowsat = mnode('LESS_THAN', hs.outputs[1], 0.55)
+                lowsat = mnode('LESS_THAN', hs.outputs[1], 0.92)
                 notwhite = mnode('LESS_THAN', hs.outputs[2], 0.97)
                 mk = mnode('MULTIPLY', hi, bsock=h1)
                 mk = mnode('MULTIPLY', mk, bsock=h2)
@@ -163,9 +163,11 @@ def run(G):
         cp.rot_world(mia, "spine", (1, 0, 0), R(10 + 4 * lift))
         cp.rot_world(mia, "chest", (1, 0, 0), R(4))
         cp.rot_world(mia, "head", (1, 0, 0), R(14))
+        Rm = Matrix.Rotation(R(th), 3, 'X')
         for s, sd in (("L", 1), ("R", -1)):
-            g = grip(sd, th) + Vector((0, 0.03, 0.035))
-            cp.arm(mia, s, g, pole_offset=(sd * 0.35, 0.25, -0.5), hand_dir=Vector((0, -0.45, -1.0)))
+            # hand rests ON the handle end, pointing along the bar (no finger curl on these meshes -> never around it)
+            g = grip(sd, th) + Rm @ Vector((0, 0.06, 0.075))
+            cp.arm(mia, s, g, pole_offset=(sd * 0.35, 0.25, -0.5), hand_dir=Rm @ Vector((0, -1.0, -0.12)))
         for s, sd in (("L", 1), ("R", -1)):
             ank = Vector((sd * 0.13, 8.62 + (0.12 if s == "L" else -0.05), 0.15 + 0.09))
             cp.leg(mia, s, ank, pole_offset=(0, -0.6, 0))
@@ -303,8 +305,8 @@ def run(G):
                 ank.z = max(ank.z, 0.09)
                 cp.leg(rig, s, ank, pole_offset=tuple(fwd * 0.6))
                 sh = cp.head_w(rig, "upperarm." + s)
-                hand = sh + Vector((0, 0, -0.52)) - fwd * math.sin(p) * 0.16 + (side * (-sd)) * 0.10 + fwd * 0.05
-                cp.arm(rig, s, hand, pole_offset=tuple(-fwd * 0.4 + Vector((0, 0, -0.3)) + side * (-sd) * 0.2))
+                hand = sh + Vector((0, 0, -0.52)) - fwd * math.sin(p) * 0.16 + (side * sd) * 0.13 + fwd * 0.05
+                cp.arm(rig, s, hand, pole_offset=tuple(-fwd * 0.4 + Vector((0, 0, -0.3)) + side * sd * 0.2))
             cp.key(rig, f)
 
     walk(adam, 1891, 2431, (-7.6, 3.4, 0.0), (-3.7, 2.9, 0.0), 82)
@@ -317,6 +319,7 @@ def run(G):
         FM.inputs["Location"].default_value = (x, 0, 0)
         FM.inputs["Location"].keyframe_insert("default_value", frame=f)
     set_interp(bpy.data.materials["flow_ribbon"].node_tree, 'LINEAR')
+    set_interp(bpy.data.materials["concrete_pour_flow"].node_tree, 'LINEAR')
     for o in G["flows"]:
         visible_between(o, 990, 1890)
     red = bpy.data.materials["plug_glow"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
@@ -444,9 +447,21 @@ def run(G):
     # S2 interior: camera falls down the shaft, the concrete front chases and fills the bore
     S2X = G["S2X"]
     fr = bpy.data.objects["s2_concrete_front"]
-    key_val(fr, "location", [(241, (S2X, 0, 1.3)), (300, (S2X, 0, 0.6)), (380, (S2X, 0, -1.5)), (430, (S2X, 0, -2.55)), (456, (S2X, 0, -2.75))])
+    key_val(fr, "location", [(241, (S2X, 0, 0.55)), (300, (S2X, 0, -0.15)), (380, (S2X, 0, -2.25)), (430, (S2X, 0, -3.35)), (456, (S2X, 0, -3.6))])
     fill = bpy.data.objects["s2_fill"]
     key_val(fill, "location", [(241, (S2X, 0.1, -1.3)), (430, (S2X, 0.1, -4.35)), (456, (S2X, 0.1, -4.5))])
+
+    # S1 fill: soft area light from the lens side so the barrow, Mia and the pour read bright on the opening frames
+    fl = bpy.data.lights.new("S1_fill", 'AREA')
+    fl.energy = 380
+    fl.size = 3.0
+    fl.color = (1.0, 0.97, 0.92)
+    flo = bpy.data.objects.new("S1_fill", fl)
+    C_SET.objects.link(flo)
+    flo.location = (1.4, 5.2, 3.4)
+    flo.rotation_mode = 'QUATERNION'
+    flo.rotation_quaternion = (Vector((0.0, 8.0, 1.1)) - flo.location).to_track_quat('-Z', 'Y')
+    visible_between(flo, 1, 240)
 
     # ------------------------------------------------------------ camera
     cam_d = bpy.data.cameras.new("CAM")
@@ -465,8 +480,8 @@ def run(G):
         (241, (S2X + 0.03, 0.02, -1.0), (S2X, 0.0, 1.0), 20), (430, (S2X + 0.03, 0.02, -4.05), (S2X, 0.0, -1.0), 20),
         (456, (S2X + 0.03, 0.02, -4.2), (S2X, 0.0, -1.0), 20),
         # S3 above the sealed mouth -> the dip -> Mia nods
-        (457, (0.25, 5.55, 1.25), (0.0, 6.25, 0.0), 24), (560, (-1.05, 7.35, 1.05), (-1.6, 9.05, 0.1), 24),
-        (660, (-1.25, 7.55, 0.98), (-1.6, 9.1, 0.12), 24), (740, (-0.65, 7.05, 1.45), (0.9, 9.45, 1.25), 35),
+        (457, (0.25, 5.55, 1.25), (0.0, 6.25, 0.0), 24), (560, (-0.55, 7.35, 1.15), (-1.6, 9.05, 0.1), 24),
+        (660, (-2.25, 7.75, 0.9), (-1.6, 9.1, 0.12), 24), (740, (-0.65, 7.05, 1.45), (0.9, 9.45, 1.25), 35),
         (937, (-0.35, 7.40, 1.48), (0.9, 9.45, 1.28), 35),
         # S4 rise + look down at the street front as the slab sinks, then drop in front of the cut face
         (1000, (0.6, 0.8, 4.2), (0.2, 7.2, -0.4), 24), (1080, (0.7, 0.4, 1.0), (0.1, 6.15, -0.9), 24),
@@ -482,9 +497,10 @@ def run(G):
         (2200, (-2.45, 6.35, 0.62), (-3.0, 9.6, 0.45), 24), (2430, (-2.45, 6.55, 0.62), (-3.0, 9.6, 0.55), 24),
         # S8 over Mia's shoulder -> push to the notice -> whip to the counter -> crane down to the loop frame
         (2431, (2.75, 7.7, 1.62), (2.25, 10.8, 1.35), 35), (2540, (2.72, 7.85, 1.6), (2.25, 10.8, 1.33), 35),
-        (2630, tuple(CP + Vector((0.45, -1.05, 0.10))), tuple(CP), 35), (2653, tuple(CP + Vector((0.45, -1.0, 0.10))), tuple(CP), 35),
-        (2670, (2.6, 8.7, 1.6), (-1.5, 16.0, 2.3), 35), (2760, (1.9, 7.6, 1.5), (-1.5, 16.0, 2.2), 30),
-        (2917, (1.6, 7.0, 1.3), (-1.2, 15.0, 2.0), 28), (3000, (0.9, 5.4, 0.75), (-0.5, 10.5, 1.3), 20),
+        # push-in from BESIDE Mia (never through her hair), whip arcs in front of her and clear of Leo to the counter
+        (2630, tuple(CP + Vector((0.76, -0.70, 0.10))), tuple(CP), 35), (2653, tuple(CP + Vector((0.78, -0.68, 0.10))), tuple(CP), 35),
+        (2668, (2.0, 9.9, 1.95), (-1.5, 16.0, 2.3), 35), (2760, (1.0, 9.0, 1.9), (-1.5, 16.0, 2.2), 30),
+        (2917, (0.9, 7.6, 1.5), (-1.2, 15.0, 2.0), 28), (3000, (0.9, 5.4, 0.75), (-0.5, 10.5, 1.3), 20),
         (3060, (0.7, 4.7, 0.55), (-0.3, 9.5, 1.25), 18),
     ]
     prev = None
@@ -497,6 +513,10 @@ def run(G):
         cam.keyframe_insert("location", frame=f)
         cam.keyframe_insert("rotation_quaternion", frame=f)
         cam_d.keyframe_insert("lens", frame=f)
+    # swarm rush: keep every mosquito > 0.6 m from the lens (no body interiors / black discs at the wipe)
+    for f, c in [(2370, 0.02), (2395, 0.33), (2430, 0.33), (2431, 0.02)]:
+        cam_d.clip_start = c
+        cam_d.keyframe_insert("clip_start", frame=f)
     cuts = {240, 456, 1890, 2430}
     for idb in (cam, cam_d):
         for fc in fcurves_of(idb):

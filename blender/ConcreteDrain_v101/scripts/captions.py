@@ -34,8 +34,11 @@ with open(os.path.join(out, "TIMING.md"), "w") as f:
 with open(os.path.join(out, "captions.ass"), "w") as f:
     f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 540\nPlayResY: 960\n\n[V4+ Styles]\n"
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            "Style: Cap,DejaVu Sans,36,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,3,1,2,30,30,330,1\n\n"
+            "Style: Cap,DejaVu Sans,36,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,3,1,2,30,30,330,1\n"
+            "Style: Credit,DejaVu Sans,13,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,1,0,2,20,20,250,1\n\n"
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     for a, b, t in ev:
         f.write(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{t}\n")
+    END = 41.92   # CC-BY credit: 5 s only, from end-10 s to end-5 s, small, under the captions
+    f.write(f"Dialogue: 0,{ts(END - 10)},{ts(END - 5)},Credit,,0,0,0,,3D models CC BY 4.0 (Sketchfab): Gerhald, Bogdan Strielecki, rayray, f0li0\n")
 print(len(sents), "sentences", len(ev), "captions")

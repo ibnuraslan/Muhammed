@@ -47,7 +47,13 @@ try:
     sc.view_settings.look = 'AgX - Punchy'
 except Exception:
     sc.view_settings.look = 'Punchy'
-sc.view_settings.exposure = 0.15
+sc.view_settings.exposure = 0.60
+# grade (style gate): display-space S-curve on top of AgX Punchy; tested to pass style_check 4/5 (contrast 0.20, brightness 0.34)
+sc.view_settings.use_curve_mapping = True
+_cm = sc.view_settings.curve_mapping
+_cm.curves[3].points.new(0.25, 0.10)
+_cm.curves[3].points.new(0.75, 0.95)
+_cm.update()
 col_root = sc.collection
 
 
@@ -222,7 +228,7 @@ bs.inputs["Roughness"].default_value = 0.55
 
 M_WATER = flat("water", hexc("#19B8D8"), rough=0.04, trans=0.55, spec=0.5)
 M_WATER.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.33
-M_FLOOD = flat("flood_water", hexc("#2AB5C8"), rough=0.06, trans=0.85, spec=0.18)
+M_FLOOD = flat("flood_water", hexc("#36C6DA"), rough=0.06, trans=0.62, spec=0.3)
 M_FLOOD.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.2
 M_FLOW = flat("flow_ribbon", hexc("#2FD8FF"), rough=0.1, emit=hexc("#2FD8FF"), estr=1.3)
 M_RED = flat("plug_glow", hexc("#FF2A1A"), rough=0.3, emit=hexc("#FF2A1A"), estr=0.0)
@@ -431,7 +437,7 @@ lo.data.materials.append(M_LAWN)
 M_DIPDIRT = pbr('dip_dirt', 'brown_mud_02', scale=1.0, sat=1.2, val=0.9, proj_box=True)
 _dd = bpy.data.meshes.new("dip_dirt")
 _bm = bmesh.new()
-_c = _bm.verts.new((-1.6, 9.1, 0.15 - 0.24 + 0.006))
+_c = _bm.verts.new((-1.6, 9.1, 0.15 - 0.24 + 0.03))
 _ring = []
 for k in range(8):
     _ring.append([])
@@ -440,7 +446,7 @@ for k in range(8):
         rr = (k + 1) / 8 * (0.40 + 0.06 * math.sin(5 * ang) + 0.03 * math.sin(11 * ang))
         x, y = -1.6 + rr * math.cos(ang), 9.1 + rr * math.sin(ang)
         d = math.hypot(x + 1.6, y - 9.1)
-        z = 0.15 - (0.24 * (0.5 + 0.5 * math.cos(math.pi * d / 0.55)) if d < 0.55 else 0.0) + 0.006
+        z = 0.15 - (0.24 * (0.5 + 0.5 * math.cos(math.pi * d / 0.55)) if d < 0.55 else 0.0) + 0.03
         _ring[k].append(_bm.verts.new((x, y, z)))
 for j in range(40):
     _bm.faces.new((_c, _ring[0][j], _ring[0][(j + 1) % 40]))
@@ -448,8 +454,38 @@ for k in range(7):
     for j in range(40):
         _bm.faces.new((_ring[k][j], _ring[k + 1][j], _ring[k + 1][(j + 1) % 40], _ring[k][(j + 1) % 40]))
 _bm.to_mesh(_dd); _bm.free()
-_ddo = link(bpy.data.objects.new("dip_dirt", _dd)); _ddo.data.materials.append(M_DIPDIRT)
-for p_ in _ddo.data.polygons: p_.use_smooth = True
+# the dirt is painted into the lawn shader (radial noisy mask), no decal geometry
+M_LAWN_DIP = M_LAWN.copy()
+M_LAWN_DIP.name = "lawn_with_dip"
+_nt = M_LAWN_DIP.node_tree
+_bsd = _nt.nodes["Principled BSDF"]
+_lawn_col = _bsd.inputs["Base Color"].links[0].from_socket
+_mud = _nt.nodes.new("ShaderNodeTexImage")
+_mud.image = img(f"{AS}/ph/brown_mud_02/textures/brown_mud_02_diff_2k.jpg")
+_tcd = _nt.nodes.new("ShaderNodeTexCoord")
+_mpd = _nt.nodes.new("ShaderNodeMapping"); _mpd.inputs["Scale"].default_value = (1.2, 1.2, 1.2)
+_nt.links.new(_tcd.outputs["Object"], _mpd.inputs[0]); _nt.links.new(_mpd.outputs[0], _mud.inputs[0])
+_mud.projection = 'BOX'
+_sep = _nt.nodes.new("ShaderNodeSeparateXYZ"); _nt.links.new(_tcd.outputs["Object"], _sep.inputs[0])
+_cmb = _nt.nodes.new("ShaderNodeCombineXYZ")
+_nt.links.new(_sep.outputs[0], _cmb.inputs[0]); _nt.links.new(_sep.outputs[1], _cmb.inputs[1])
+_dist = _nt.nodes.new("ShaderNodeVectorMath"); _dist.operation = 'DISTANCE'
+_dist.inputs[1].default_value = (-1.6, 9.1, 0.0)
+_nt.links.new(_cmb.outputs[0], _dist.inputs[0])
+_nz2 = _nt.nodes.new("ShaderNodeTexNoise"); _nz2.inputs["Scale"].default_value = 6.0
+_nt.links.new(_tcd.outputs["Object"], _nz2.inputs["Vector"])
+_add = _nt.nodes.new("ShaderNodeMath"); _add.operation = 'MULTIPLY_ADD'
+_add.inputs[1].default_value = 0.18; _add.inputs[2].default_value = -0.09
+_nt.links.new(_nz2.outputs[0], _add.inputs[0])
+_dd2 = _nt.nodes.new("ShaderNodeMath"); _dd2.operation = 'ADD'
+_nt.links.new(_dist.outputs["Value"], _dd2.inputs[0]); _nt.links.new(_add.outputs[0], _dd2.inputs[1])
+_msk = _nt.nodes.new("ShaderNodeMapRange")
+_msk.inputs["From Min"].default_value = 0.46; _msk.inputs["From Max"].default_value = 0.36
+_nt.links.new(_dd2.outputs[0], _msk.inputs["Value"])
+_mx = _nt.nodes.new("ShaderNodeMix"); _mx.data_type = 'RGBA'
+_nt.links.new(_msk.outputs[0], _mx.inputs[0]); _nt.links.new(_lawn_col, _mx.inputs[6]); _nt.links.new(_mud.outputs[0], _mx.inputs[7])
+_nt.links.new(_mx.outputs[2], _bsd.inputs["Base Color"])
+lo.data.materials[0] = M_LAWN_DIP
 for p in lo.data.polygons:
     p.use_smooth = True
 # rivulet track from the dip toward the drain (a darker damp streak)
@@ -760,7 +796,7 @@ tray_fill.parent = wb_root
 # ---------------------------------------------------------------- concrete pour "rope" (curve with bevel, keyed growth)
 cu = bpy.data.curves.new("pour", 'CURVE')
 cu.dimensions = '3D'
-cu.bevel_depth = 0.075
+cu.bevel_depth = 0.085
 cu.bevel_resolution = 6
 cu.resolution_u = 24
 cu.use_fill_caps = True
@@ -771,13 +807,47 @@ for bp, p in zip(sp.bezier_points, P):
     bp.co = p
     bp.handle_left_type = bp.handle_right_type = 'AUTO'
 pour = link(bpy.data.objects.new("concrete_pour", cu), C_FX)
-pour.data.materials.append(M_WET)
+# flowing wet concrete: dark glossy grey with lumpy streaks that scroll DOWN the rope (keyed, retime-safe)
+M_POUR = bpy.data.materials.new("concrete_pour_flow")
+M_POUR.use_nodes = True
+_n = M_POUR.node_tree
+_b = _n.nodes["Principled BSDF"]
+_tc = _n.nodes.new("ShaderNodeTexCoord")
+_mp = _n.nodes.new("ShaderNodeMapping")
+_mp.inputs["Scale"].default_value = (5.0, 5.0, 1.2)
+_n.links.new(_tc.outputs["Object"], _mp.inputs[0])
+_nz = _n.nodes.new("ShaderNodeTexNoise")
+_nz.inputs["Scale"].default_value = 3.0
+_nz.inputs["Detail"].default_value = 6.0
+_n.links.new(_mp.outputs[0], _nz.inputs[0])
+_cr = _n.nodes.new("ShaderNodeValToRGB")
+_cr.color_ramp.elements[0].color = (0.08, 0.085, 0.09, 1)
+_cr.color_ramp.elements[1].color = (0.34, 0.345, 0.35, 1)
+_n.links.new(_nz.outputs[0], _cr.inputs[0])
+_n.links.new(_cr.outputs[0], _b.inputs["Base Color"])
+_b.inputs["Roughness"].default_value = 0.38
+_b.inputs["Specular IOR Level"].default_value = 0.5
+_bp = _n.nodes.new("ShaderNodeBump")
+_bp.inputs["Strength"].default_value = 0.6
+_n.links.new(_nz.outputs[0], _bp.inputs["Height"])
+_n.links.new(_bp.outputs[0], _b.inputs["Normal"])
+for _f, _z in [(40, 0.0), (240, 9.0)]:
+    _mp.inputs["Location"].default_value = (0, 0, _z)
+    _mp.inputs["Location"].keyframe_insert("default_value", frame=_f)
+pour.data.materials.append(M_POUR)
 tpr = bpy.data.curves.new("pour_taper", 'CURVE')
 tpr.dimensions = '2D'
 s2 = tpr.splines.new('POLY')
-s2.points.add(4)
-for p, (x, y) in zip(s2.points, [(0, 1.3), (0.25, 0.9), (0.5, 1.15), (0.75, 0.85), (1.0, 1.0)]):
-    p.co = (x, y, 0, 1)
+NT = 13
+s2.points.add(NT - 1)
+# travelling glug bulges: keyed taper radii, a wave running from the tray lip (x=0) down to the drain (x=1)
+for f in range(40, 244, 4):
+    t = (f - 40) / 60.0
+    for i, p in enumerate(s2.points):
+        x = i / (NT - 1)
+        y = 1.0 + 0.32 * math.sin(2 * math.pi * (1.6 * x - 1.3 * t)) + 0.12 * math.sin(2 * math.pi * (3.7 * x - 2.1 * t))
+        p.co = (x, y, 0, 1)
+        p.keyframe_insert("co", frame=f)
 tpo = link(bpy.data.objects.new("pour_taper", tpr), C_FX)
 cu.taper_object = tpo
 dtx = bpy.data.textures.new("glug_noise", 'CLOUDS')
@@ -828,11 +898,11 @@ for v in bm.verts:
 bm.to_mesh(front)
 bm.free()
 fr_o = link(bpy.data.objects.new("s2_concrete_front", front), C_S2)
-M_FRONT = flat("s2_front_concrete", (0.23, 0.235, 0.24), rough=0.35, spec=0.6)
+M_FRONT = flat("s2_front_concrete", (0.46, 0.47, 0.48), rough=0.32, spec=0.5)
 fr_o.data.materials.append(M_FRONT)
 for p in fr_o.data.polygons:
     p.use_smooth = True
-fr_o.scale = (0.98, 0.98, 4.0)
+fr_o.scale = (0.99, 0.99, 1.5)
 dfr = fr_o.modifiers.new("lumps", 'DISPLACE')
 dfr.texture = dtx
 dfr.strength = 0.04
@@ -958,8 +1028,7 @@ cb = append_ph(f"{AS}/ph/clipboard/clipboard_1k.blend")
 clip = cb[0]
 clip.name = "clipboard"
 NOTE = []
-for t, z, s, m in [("COUNTY ORDER", 0.075, 0.022, M_INK), ("REOPEN THE", 0.035, 0.026, M_INK), ("STORM DRAIN", 0.0, 0.026, M_INK),
-                   ("OR $300 / DAY", -0.055, 0.03, M_INKRED)]:
+for t, z, s, m in [("$300 / DAY", 0.0, 0.042, M_INKRED)]:
     td = bpy.data.curves.new("note_" + t, 'FONT')
     td.body = t
     td.align_x = 'CENTER'
@@ -967,6 +1036,7 @@ for t, z, s, m in [("COUNTY ORDER", 0.075, 0.022, M_INK), ("REOPEN THE", 0.035, 
     to = link(bpy.data.objects.new("note_" + t, td), C_FX)
     to.data.materials.append(m)
     to.location = (0, 0, z)
+    to.visible_shadow = False
     NOTE.append(to)
 
 bpy.context.view_layer.update()
