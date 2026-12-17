@@ -295,8 +295,8 @@ CNh = Vector((CN.x, CN.y, 0)).normalized()
 k(1100, CUT + CNh * 0.95 + Vector((0, 0, 0.35)) + Gd * 0.05, PM, 32, 8)
 k(1242, CUT + CNh * 1.5 + Vector((0, 0, 0.3)) - Gd * 0.05, PEACH_PTS[10], 30, 11)
 # B4: pull straight out along the cleared corridor under the canopy, then rise: Leo + the whole tree (f1243-1392)
-k(1320, TCz0 + CNh * 5.0 + Vector((0, 0, 1.6)), TCz0 + Vector((0, 0, 2.0)), 24, 16)
-k(1392, TCz0 + CNh * 6.6 + Vector((0, 0, 2.0)), TCz0 + Vector((0, 0, 2.3)), 22, 16)
+k(1320, LEO_POS + CNh * 2.8 + Vector((0, 0, 1.45)), (LEO_POS + TCz0) * 0.5 + Vector((0, 0, 1.45)), 26, 16)   # director: closer on Leo
+k(1392, TCz0 + CNh * 5.4 + Vector((0, 0, 1.8)), TCz0 + Vector((0, 0, 2.1)), 24, 16)
 # B5: orbit from the CN side toward the section side while the named branches burst (f1393-1758)
 for f in range(1430, 1759, 30):
     a = b5_cam_angle(f); u = (f - 1392) / 366
@@ -316,7 +316,8 @@ k(2538, TCz0 + Vector((math.cos(a7), math.sin(a7), 0)) * 6.2 + Vector((0, 0, 2.2
 e = K[-1][1]; vv = Vector((e.x - TC.x, e.y - TC.y, 0)); ra = math.atan2(vv.y, vv.x); rr = vv.length
 for f in range(2580, 2961, 30):
     u = (f - 2538) / 430; uu2 = u * u * (3 - 2 * u); a = ra + math.radians(320) * uu2
-    k(f, TCz0 + Vector((math.cos(a), math.sin(a), 0)) * (rr - 0.6 * math.sin(math.pi * u)) + Vector((0, 0, 2.2 - 0.5 * math.sin(math.pi * u))), TCz0 + Vector((0, 0, 2.4 - 0.3 * math.sin(math.pi * u))), 22, 16)
+    sm = u * u * (3 - 2 * u)
+    k(f, TCz0 + Vector((math.cos(a), math.sin(a), 0)) * (rr - 1.8 * sm) + Vector((0, 0, 2.2 - 0.6 * sm)), TCz0 + (LEO_POS - TCz0) * (0.35 * sm) + Vector((0, 0, 2.4 - 0.6 * sm)), 22 + 3 * sm, 16)   # director: closer on Leo for the payoff
 k(3030, CUT + CNh * 3.6 + Vector((0, 0, 0.45)), G + UPN * 0.25, 28, 11)
 k(3090, CUT + CNh * 2.7 + Vector((0, 0, 0.40)), G + UPN * 0.25, 30, 11)
 K.sort(key=lambda x: x[0])

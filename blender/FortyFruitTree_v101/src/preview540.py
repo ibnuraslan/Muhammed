@@ -17,7 +17,7 @@ sc = bpy.context.scene
 r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
 r.engine = 'CYCLES'
-sc.cycles.samples = 3; sc.cycles.use_adaptive_sampling = True
+sc.cycles.samples = 2; sc.cycles.use_adaptive_sampling = True
 sc.cycles.denoising_quality = 'FAST'; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.denoising_input_passes = 'RGB_ALBEDO'
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
 sc.cycles.texture_limit_render = '1024'; r.use_persistent_data = True
