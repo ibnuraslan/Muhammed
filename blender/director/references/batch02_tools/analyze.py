@@ -2,7 +2,7 @@
 python3 -I analyze.py vNN  (reads data/vNN.json, data/vNN_face.json, vids/vNN.words.json, vids/vNN.wav)"""
 import sys, json, numpy as np, subprocess
 v = sys.argv[1]
-D = "/tmp/claude-0/s/332575555829/scratchpad/"
+D = "./"
 R = json.load(open(D + f"data/{v}.json"))
 F2 = {int(k): x for k, x in json.load(open(D + f"data/{v}_face.json")).items()}
 try:

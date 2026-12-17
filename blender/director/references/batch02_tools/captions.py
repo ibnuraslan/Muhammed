@@ -2,7 +2,7 @@
 python3 -I captions.py vNN -> data/vNN_caps.json [frame60, ...]"""
 import sys, subprocess, numpy as np, json, cv2
 v = sys.argv[1]
-D = "/tmp/claude-0/s/332575555829/scratchpad/"
+D = "./"
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", D + f"vids/{v}.mp4", "-vf", "fps=60,scale=720:1280,crop=720:150:0:925,scale=360:75",
                       "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 masks = []

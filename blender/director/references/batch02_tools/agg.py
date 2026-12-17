@@ -1,5 +1,5 @@
 import json,sys,numpy as np
-D="/tmp/claude-0/s/332575555829/scratchpad/data/"
+D="./data/"
 vs=sys.argv[1:]
 P=lambda x:(len(x), *[round(float(np.percentile(x,q)),1) for q in (10,25,50,75,90)]) if len(x) else (0,)
 bd=[];bc=[];bo=[];br=[];tr=[];ta=[];tp=[];ex=[];exk={};gd=[];cs=[];ls=[];ftr=0;nb=0;ce=[];pan90=[];flow=[]

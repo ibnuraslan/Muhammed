@@ -1,5 +1,5 @@
 import sys, json, numpy as np
-D = "/tmp/claude-0/s/332575555829/scratchpad/data/"
+D = "./data/"
 def med(x): return round(float(np.median(x)), 1) if len(x) else None
 def pct(x, q): return round(float(np.percentile(x, q)), 1) if len(x) else None
 for v in sys.argv[1:]:
