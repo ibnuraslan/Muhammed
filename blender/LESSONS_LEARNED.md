@@ -280,3 +280,13 @@ When in doubt, leave it out; the bed and the VO carry the film.
 - `python3 blender/style/style_check.py <frames or preview.mp4>` must PASS (≥4/5 metrics) before any client preview.
   It measures saturation, vivid area, contrast, highlights and cool-blue presence against the 12 reference videos.
   The rejected C32 scored 0/5. Read blender/style/STYLE_BIBLE.md before lighting any film.
+
+## Asset sourcing rule (client, Dec 17 2026)
+- Characters: use our own cast only (blender/characters/cast/, Tripo-built and rigged). Don't generate new characters unless the client asks.
+- Everything else (props, sets, vehicles, buildings, plants, textures, skies) comes from FREE, commercially-safe libraries first, before anything is modelled or generated:
+  1. Sketchfab: downloadable models with the licence filter set to **CC0** or **CC Attribution** only. Never NonCommercial, NoDerivs or Standard. Record the creator name and licence for the description credits.
+  2. Poly Haven (polyhaven.com): models, textures and HDRIs, all CC0.
+  3. Quaternius (quaternius.com): CC0 packs.
+- Never use the Tripo gallery for assets: it mixes free and paid creators and you can't tell them apart.
+- If a model's style doesn't match, restyle it ourselves (materials, shading, colour) to STYLE_ANIMATED.md. No primitive boxes.
+- Keep a CREDITS.md in each film folder: asset, creator, licence, URL.
