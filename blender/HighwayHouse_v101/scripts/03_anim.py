@@ -13,8 +13,8 @@ D = json.load(open(bpy.data.filepath.replace('set3.blend', 'set_dims.json')))
 DX, RI, RO, RS, H, mid, TL1 = D['DX'], D['RI'], D['RO'], D['RS'], D['H'], D['mid'], D['TL1']
 KX = 600.0
 S = dict(S1=(1, 174), S2=(175, 434), S3=(435, 521), S4=(522, 916), S5=(917, 1214), S6=(1215, 1370),
-         S7=(1371, 1646), S8=(1647, 1889), S9=(1890, 2162), S10=(2163, 2543))
-sc.frame_start, sc.frame_end = 1, 2543; sc.render.fps = 60
+         S7=(1371, 1646), S8=(1647, 1889), S9=(1890, 2162), S10=(2163, 2574))
+sc.frame_start, sc.frame_end = 1, 2574; sc.render.fps = 60
 def const(obj):
     ad = obj.animation_data
     if ad and ad.action:
@@ -249,7 +249,7 @@ for rank, i in enumerate(order):
     fs = 1371 + int(rank*70/len(cars))
     fe_ = first_hidden_entry(t0, w, d, fs) if rank >= 2 else 1371
     if fe_: rng.append((fe_, 1646))
-    rng.append((S['S8'][0], 2543))
+    rng.append((S['S8'][0], 2574))
     vis_ranges(e, rng)
 # S7 convoy: extra cars on the two lanes nearest the yard, entering from beyond the frame edge after "traffic" (1400)
 conv = []
@@ -272,8 +272,8 @@ for rank, i in enumerate(order2):
 emb = bpy.data.objects['Embankment']
 road_objs = [o for o in bpy.data.collections['ROAD'].objects if o.name != 'TunnelHole']
 for o in road_objs:
-    if o.name.startswith(('Tunnel',)): vis_ranges(o, [S['S1'], (700, 2543)])
-    elif o is not emb: vis_ranges(o, [S['S1'], (560, 2543)])
+    if o.name.startswith(('Tunnel',)): vis_ranges(o, [S['S1'], (700, 2574)])
+    elif o is not emb: vis_ranges(o, [S['S1'], (560, 2574)])
 for f, s in ((1, 1.0), (174, 1.0), (175, 0.02), (640, 0.02), (730, 1.0)):
     emb.scale = (1, 1, s); emb.keyframe_insert('scale', index=2, frame=f)
 const_frames = [(174, 175)]

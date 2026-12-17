@@ -3,7 +3,7 @@ blender -b anim.blend --python 05_package.py -- MIX.mp3 OUT.blend [max_tex=2048]
 import bpy, sys, os
 a = sys.argv[sys.argv.index('--')+1:]; MIX, OUT = a[0], a[1]; MAXT = int(a[2]) if len(a) > 2 else 2048
 sc = bpy.context.scene; r = sc.render
-sc.frame_start, sc.frame_end, sc.frame_step = 1, 2543, 1
+sc.frame_start, sc.frame_end, sc.frame_step = 1, 2574, 1
 r.fps = 60; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
 r.engine = 'CYCLES'; sc.cycles.samples = 128; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'

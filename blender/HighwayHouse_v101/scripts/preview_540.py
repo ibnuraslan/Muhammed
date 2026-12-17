@@ -9,7 +9,7 @@ r.use_persistent_data = True; r.use_motion_blur = False
 r.use_simplify = True; r.simplify_subdivision_render = 0
 sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
-r.use_stamp = True
+r.use_stamp = False
 for k in ("date", "time", "render_time", "camera", "lens", "scene", "filename", "memory", "hostname", "marker", "sequencer_strip", "note", "frame_range"):
     if hasattr(r, "use_stamp_" + k): setattr(r, "use_stamp_" + k, False)
 r.use_stamp_frame = True; r.stamp_font_size = 14

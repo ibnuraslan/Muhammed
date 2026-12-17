@@ -37,5 +37,5 @@ American House by AleixoAlonso · Generic Toyama XR Sedan by mk2design · Generi
 - Cast: Leo Hartley and Benny Walsh (suit) are the studio's own Tripo models (blender/characters/cast/models/).
 - The cheque texture and the procedural road, embankment, culvert and kitchen walls were made for this film.
 - DA KRAS FILMS logo: studio brand asset (blender/assets/brand/).
-- Sound effects: synthesised for this film (original work, no third-party audio).
+- Sound effects: the studio CC0 SFX library (BigSoundBank and other CC0 sources listed in `sfx_library/INDEX.csv` on branch `claude/sfx-library`); no attribution needed. Clip list: `sfx/sfx_map.json`.
 - Credit line timing rule: show the CC-BY line only from (end - 10 s) to (end - 5 s), small, under the captions.

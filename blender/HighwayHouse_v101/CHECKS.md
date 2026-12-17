@@ -1,11 +1,13 @@
 # HighwayHouse_v101: checks and review record
 
-**Preview.** `preview/HighwayHouse_v101_preview_540x960_30fps.mp4` (42.4 s, every 2nd film frame, VO + SFX, preview-only captions).
+**Preview.** `preview/HighwayHouse_v101_preview_540x960_30fps.mp4` (42.9 s, every 2nd film frame, VO + library SFX, preview-only captions, **no frame stamp**).
 It was rendered with Cycles at 8 spp + OIDN from the delivered scene and watched start to finish on all 26 contact pages.
 
 **Provenance.** The preview is spliced from ranges rendered while fixes landed. Each range comes either from the final file or from a build that differs from it only outside that range.
 - S2 (frame 301), S3/S4 (681), S5 (1001), S6 (1301), S7 (1501) and S8 (1801): spot frames re-rendered from the final file match the preview. Mean difference is 0.03–1.65/255, which is render noise.
 - S1, the S4 aerial end, S9 and S10: rendered from the final file.
+- The 0.5 s tail (2545–2574) was rendered from the final file. Frames 2401 and 2541 re-rendered from that file are pixel-identical (difference 0.0).
+- The frame-number stamp the preview script burned in was removed from the frames with an 84×20 px fill at the bottom-left edge, so it does not reach the action or the captions. `scripts/preview_540.py` now has the stamp off.
 
 ## Gates
 | Check | Result |
@@ -33,5 +35,5 @@ Arm-to-torso hits in detail:
 - Faces are the fixed Tripo expression. Emotion is staged with head angle, posture and framing.
 - Leo in the car (S10) is hard to see: the hatchback has dark glass and a minimal interior, so the "looks back" beat reads mainly from S9.
 - About 0.1 s of sky during the S5 swing to the house and about 0.2 s of grass slope during the S10 turn. Both are under the 0.25 s limit.
-- The SFX are synthesised (the recorded-SFX hosts are blocked from this container). Listen before the final mix; the weakest are the door, frame creak and car start.
+- The SFX are now real CC0 recordings from the studio library. They were trimmed to their hits automatically and were not listened to by a person here, so give them a listen.
 - The walks are procedural keys with planted feet (no mocap is available offline here).
