@@ -1,0 +1,279 @@
+{
+ "frames": {
+  "1": {
+   "CopCole_rig": {
+    "self": 620,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1540,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "13": {
+   "CopCole_rig": {
+    "self": 590,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1512,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "25": {
+   "CopCole_rig": {
+    "self": 605,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1536,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "37": {
+   "CopCole_rig": {
+    "self": 528,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1539,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "49": {
+   "CopCole_rig": {
+    "self": 650,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1543,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "61": {
+   "CopCole_rig": {
+    "self": 602,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1553,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "73": {
+   "CopCole_rig": {
+    "self": 729,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1555,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "85": {
+   "CopCole_rig": {
+    "self": 630,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1555,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "97": {
+   "CopCole_rig": {
+    "self": 608,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1555,
+    "clothes": 0,
+    "other": 3
+   }
+  },
+  "109": {
+   "CopCole_rig": {
+    "self": 642,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1551,
+    "clothes": 0,
+    "other": 3
+   }
+  },
+  "121": {
+   "CopCole_rig": {
+    "self": 637,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1551,
+    "clothes": 0,
+    "other": 1
+   }
+  },
+  "133": {
+   "CopCole_rig": {
+    "self": 616,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1542,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "145": {
+   "CopCole_rig": {
+    "self": 629,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1577,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "157": {
+   "CopCole_rig": {
+    "self": 622,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1555,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "169": {
+   "CopCole_rig": {
+    "self": 615,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1622,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "181": {
+   "CopCole_rig": {
+    "self": 628,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1622,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "193": {
+   "CopCole_rig": {
+    "self": 702,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1622,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "205": {
+   "CopCole_rig": {
+    "self": 536,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1622,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "217": {
+   "CopCole_rig": {
+    "self": 500,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1622,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "229": {
+   "CopCole_rig": {
+    "self": 519,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1623,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "241": {
+   "CopCole_rig": {
+    "self": 162,
+    "clothes": 0,
+    "other": 0
+   },
+   "Harold_rig": {
+    "self": 1622,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "253": {
+   "Harold_rig": {
+    "self": 1535,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "265": {
+   "Harold_rig": {
+    "self": 1535,
+    "clothes": 0,
+    "other": 0
+   }
+  }
+ },
+ "step": 12,
+ "depth_cm": 2.0,
+ "bad_ranges": [
+  [
+   1,
+   265
+  ]
+ ],
+ "fps": 60
+}

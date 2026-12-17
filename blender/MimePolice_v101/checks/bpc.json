@@ -1,0 +1,35 @@
+{
+"visible_frames": [
+1,
+13,
+25,
+37,
+133,
+145
+],
+"frames": {
+"1": {
+"hand.L|Banknote|VIS": 99,
+"forearm.L|Banknote|VIS": 38
+},
+"13": {
+"hand.L|Banknote|VIS": 99,
+"forearm.L|Banknote|VIS": 38
+},
+"25": {
+"hand.L|Banknote|VIS": 76,
+"forearm.L|Banknote|VIS": 38
+},
+"37": {
+"hand.L|Banknote|VIS": 39,
+"forearm.L|Banknote|VIS": 16
+},
+"133": {
+"hand.L|Banknote|VIS": 40,
+"thigh.L|Banknote|VIS": 2
+},
+"145": {
+"hand.R|Banknote|VIS": 17
+}
+}
+}
