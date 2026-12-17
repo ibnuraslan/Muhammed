@@ -821,8 +821,8 @@ _nz.inputs["Scale"].default_value = 3.0
 _nz.inputs["Detail"].default_value = 6.0
 _n.links.new(_mp.outputs[0], _nz.inputs[0])
 _cr = _n.nodes.new("ShaderNodeValToRGB")
-_cr.color_ramp.elements[0].color = (0.08, 0.085, 0.09, 1)
-_cr.color_ramp.elements[1].color = (0.34, 0.345, 0.35, 1)
+_cr.color_ramp.elements[0].color = (0.04, 0.042, 0.045, 1)
+_cr.color_ramp.elements[1].color = (0.17, 0.175, 0.18, 1)
 _n.links.new(_nz.outputs[0], _cr.inputs[0])
 _n.links.new(_cr.outputs[0], _b.inputs["Base Color"])
 _b.inputs["Roughness"].default_value = 0.38
@@ -869,6 +869,7 @@ visible_between(pour, 58, 240)
 mouth = cyl("mouth_concrete", 0.27, 0.06, (0, YC, -0.06), mat=M_WET)
 mouth.scale = (1, 1, 0.2)
 key_val(mouth, "scale", [(60, (1, 1, 0.2)), (230, (1, 1, 1.0))])
+key_val(mouth, "location", [(230, (0, YC, -0.30)), (400, (0, YC, -0.30)), (470, (0, YC, -0.04))])
 mouth_f = None
 
 # set / harden: one keyed value for all wet concrete
@@ -1018,8 +1019,12 @@ ml2 = ml.copy()
 ml2.node_tree.nodes['Image Texture'].image = img(os.path.join(FILM, '..', 'assets', 'brand', 'DaKrasFilms_logo_white.png'))
 lgo.data.materials.append(ml2)
 lgo.parent = counter_root
-lgo.location = (0, 1.3, 0)
-lgo.scale = (2.2, 2.2 / 2.34, 1)
+lgo.location = (0, 1.75, 0)
+lgo.scale = (1.9, 1.9 / 2.34, 1)
+for _o in CNT + [pdo, lgo]:
+    _o.visible_glossy = False
+    _o.visible_transmission = False
+    _o.visible_shadow = False
 lgo.rotation_euler = (math.radians(0), 0, 0)
 lgo.rotation_euler = (0, 0, 0)
 

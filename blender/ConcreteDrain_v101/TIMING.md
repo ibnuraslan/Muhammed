@@ -14,7 +14,7 @@ timeline and warped onto the VO with `pipeline/retime_to_vo.py` and `anchors.jso
 | 7 | Officials eventually ordered her to reopen the drain, | 34.12 | 36.60 | 2048 | 2197 |
 | 8 | or pay a $300 fine for every day it remained blocked. | 37.14 | 40.52 | 2229 | 2432 |
 
-## Shots (one camera; hard cuts at 197, 373, 1500; swarm wipe at 2048)
+## Shots (one camera; hard cuts at 197, 326, 1500; swarm wipe at 2048)
 | Shot | Frames | Content |
 |---|---|---|
 | S1 | 1–196 | Mia tips the wheelbarrow; wet concrete glugs into the curb drain |
