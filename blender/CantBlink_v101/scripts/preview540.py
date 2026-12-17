@@ -11,11 +11,11 @@ r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
 sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"
 r.use_motion_blur = False
 r.image_settings.file_format = "JPEG"; r.image_settings.quality = 90
-r.use_stamp = True
+r.use_stamp = False
 for k in ("date", "time", "render_time", "camera", "lens", "scene", "filename", "memory", "hostname", "marker", "sequencer_strip", "note", "frame_range"):
     if hasattr(r, "use_stamp_" + k):
         setattr(r, "use_stamp_" + k, False)
-r.use_stamp_frame = True; r.stamp_font_size = 14
+r.use_stamp_frame = False; r.stamp_font_size = 14
 sc.frame_start, sc.frame_end, sc.frame_step = f0, f1, 2
 r.filepath = out.rstrip("/") + "/f_"
 t = time.time()

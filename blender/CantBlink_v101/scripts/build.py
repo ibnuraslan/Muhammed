@@ -481,6 +481,56 @@ mia = next(o for o in mia_obs if o.type == "ARMATURE")
 mia_body = next(o for o in mia_obs if o.type == "MESH")
 
 
+def region_attr(body, name, test):
+    """Per-vertex float attribute from a test on (rest position, {group: weight})."""
+    gi = {g.index: g.name for g in body.vertex_groups}
+    at = body.data.attributes.new(name, "FLOAT", "POINT")
+    for v in body.data.vertices:
+        w = {gi[g.group]: g.weight for g in v.groups}
+        at.data[v.index].value = 1.0 if test(v.co, w) else 0.0
+
+
+def recolour_masked(body, attr, sat_max, val_lo, val_hi, colour, rough=None, spec=None, keep_shading=0.35):
+    """Replace texture pixels inside the vertex mask whose HSV falls in range with `colour` (shaded by the texture value)."""
+    m = body.active_material
+    N = m.node_tree.nodes; L = m.node_tree.links
+    p = next(n for n in N if n.type == "BSDF_PRINCIPLED")
+    src = p.inputs["Base Color"].links[0].from_socket
+    hsv = N.new("ShaderNodeSeparateColor"); hsv.mode = "HSV"; L.new(src, hsv.inputs[0])
+    a = N.new("ShaderNodeAttribute"); a.attribute_name = attr
+    s_ok = N.new("ShaderNodeMath"); s_ok.operation = "LESS_THAN"; s_ok.inputs[1].default_value = sat_max; L.new(hsv.outputs[1], s_ok.inputs[0])
+    v_lo = N.new("ShaderNodeMath"); v_lo.operation = "GREATER_THAN"; v_lo.inputs[1].default_value = val_lo; L.new(hsv.outputs[2], v_lo.inputs[0])
+    v_hi = N.new("ShaderNodeMath"); v_hi.operation = "LESS_THAN"; v_hi.inputs[1].default_value = val_hi; L.new(hsv.outputs[2], v_hi.inputs[0])
+    m1 = N.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; L.new(s_ok.outputs[0], m1.inputs[0]); L.new(v_lo.outputs[0], m1.inputs[1])
+    m2 = N.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; L.new(m1.outputs[0], m2.inputs[0]); L.new(v_hi.outputs[0], m2.inputs[1])
+    m3 = N.new("ShaderNodeMath"); m3.operation = "MULTIPLY"; L.new(m2.outputs[0], m3.inputs[0]); L.new(a.outputs["Fac"], m3.inputs[1])
+    shade = N.new("ShaderNodeMapRange"); shade.inputs[3].default_value = 1 - keep_shading; shade.inputs[4].default_value = 1 + keep_shading
+    L.new(hsv.outputs[2], shade.inputs[0])
+    tint = N.new("ShaderNodeMix"); tint.data_type = "RGBA"; tint.blend_type = "MULTIPLY"; tint.inputs["Factor"].default_value = 1.0
+    tint.inputs["A"].default_value = (*colour, 1); L.new(shade.outputs[0], tint.inputs["B"])
+    mix = N.new("ShaderNodeMix"); mix.data_type = "RGBA"
+    L.new(m3.outputs[0], mix.inputs["Factor"]); L.new(src, mix.inputs["A"]); L.new(tint.outputs["Result"], mix.inputs["B"])
+    L.new(mix.outputs["Result"], p.inputs["Base Color"])
+    for inp, val in (("Roughness", rough), ("Specular IOR Level", spec)):
+        if val is None:
+            continue
+        old = p.inputs[inp].links[0].from_socket if p.inputs[inp].is_linked else None
+        mx = N.new("ShaderNodeMix"); mx.data_type = "FLOAT"
+        L.new(m3.outputs[0], mx.inputs["Factor"])
+        if old is not None:
+            L.new(old, mx.inputs["A"])
+        else:
+            mx.inputs["A"].default_value = p.inputs[inp].default_value
+        mx.inputs["B"].default_value = val
+        L.new(mx.outputs["Result"], p.inputs[inp])
+
+
+# Mia's hair is black in the cast image: tint the dark, low-saturation pixels of the head/hair area black-brown, less shine
+region_attr(mia_body, "hairmask", lambda co, w: co.z > 1.18 and sum(v for k, v in w.items() if k.startswith(("upperarm", "lowerarm", "wrist"))) < 0.3)
+recolour_masked(mia_body, "hairmask", sat_max=0.30, val_lo=0.0, val_hi=0.62, colour=(0.018, 0.012, 0.010), rough=0.55, spec=0.2, keep_shading=0.5)
+# kid2 hoodie print: tried a texture paint-out, the print is not in the masked texture region; left as is (known fault)
+
+
 SET_ROOM = set(bpy.data.objects) - _objs0 - SET_OR - SET_COR
 # ================================================================== ANIMATION
 bpy.context.view_layer.update()

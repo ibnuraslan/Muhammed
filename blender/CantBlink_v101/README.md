@@ -9,6 +9,7 @@
 - **Cast:** Leo Hartley (doctor, teal scrubs by texture recolour), Mia Chen (adult, final beat only). Her childhood is a POV
   shot (no child face of her). The kids are free CC-BY assets (CREDITS.md).
 - **Eye acting** is on a purpose-built anatomical eye-region model (`scripts/eye.py`), not on the cast faces.
+- **Mia hair:** dark low-saturation head pixels tinted black-brown, less specular (director review: it read grey).
 - **Grade:** Standard view, Medium High Contrast look, exposure -1.1, compositor saturation x1.15.
 
 ## Checks (preview)
@@ -24,6 +25,6 @@
 - The x-ray side-angle frames (about 3-6 s) look a little "plastic".
 - The S5 open-eye hold is long and fairly static (the eye glances only).
 - Whip pan eye -> corridor: 2 frames show a sliver of the OR table edge (motion blur in the final hides it).
-- Kid2's hoodie has a printed Russian slogan from the asset texture.
+- Kid2's hoodie has a printed Russian slogan from the asset texture (a texture paint-out did not reach it; left as is).
 - Comment bubbles at the far left/right edges are partly cropped in the final MCU.
 - SFX (CC0, visible source only): school walla under the kids, a chime per comment bubble.
