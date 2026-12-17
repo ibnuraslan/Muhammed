@@ -1,0 +1,174 @@
+# EagleBeak_v103: the beak is the Sketchfab model's OWN beak, split off the body at the face, upper/lower at the gape,
+# broken with a jagged fracture; the prosthetic is the exact complement (same boundary verts, same cap) -> zero gap.
+# Overrides BeakFrame + profile functions of rig_v103 (exec after it).
+import bpy, bmesh, math, os
+from mathutils import Vector, Matrix
+HC = Vector((-0.2057, 0.104, 0.8903)); GAPE_Z = 0.889
+P_FACE = 0.018; P_LOWER_END = 0.066
+EYE_R_SURF = HC + F_HEAD * -0.012 + S_HEAD * 0.044 + Vector((0, 0, 0.911 - HC.z)); EYE_R_N = (S_HEAD + F_HEAD * 0.45 - UPV * 0.08).normalized()
+EYE_L_SURF = HC + F_HEAD * -0.012 - S_HEAD * 0.044 + Vector((0, 0, 0.911 - HC.z)); EYE_L_N = (-S_HEAD + F_HEAD * 0.45 - UPV * 0.08).normalized()
+
+class BeakFrame:
+    def __init__(self, me):
+        self.f = F_HEAD.copy(); self.s = S_HEAD.copy(); self.u = UPV.copy()
+        self.O = HC + F_HEAD * P_FACE; self.O.z = GAPE_Z
+        self.M = Matrix((self.f, self.s, self.u)).transposed()
+        self.stub_idx = []; self.cen = self.O.copy()
+    def w(self, x, y, z): return self.O + self.M @ Vector((x, y, z))
+    def wd(self, d): return self.M @ Vector(d)
+    def loc(self, p): return self.M.transposed() @ (Vector(p) - self.O)
+
+def _region(E, BF):
+    me = E.data; bi = [i for i, m in enumerate(me.materials) if "Body" in m.name]
+    up, lo = [], []
+    for p in me.polygons:
+        if p.material_index not in bi: continue
+        q = [BF.loc(me.vertices[v].co) for v in p.vertices]
+        if all(v.x > 0.0 for v in q) and all(abs(v.y) < 0.045 and -0.035 < v.z < 0.055 for v in q):
+            cz = sum(v.z for v in q) / len(q); cx = sum(v.x for v in q) / len(q)
+            (lo if (cz < 0.0 and cx < P_LOWER_END - P_FACE) else up).append(p.index)
+    return up, lo
+
+def _split(E, idx, name):
+    bm = bmesh.new(); bm.from_mesh(E.data); bm.faces.ensure_lookup_table()
+    sel = set(idx); nb = bmesh.new(); vm = {}
+    uvl = bm.loops.layers.uv.active; uv2 = nb.loops.layers.uv.new("UVMap")
+    for fi in idx:
+        f = bm.faces[fi]; vs = []
+        for v in f.verts:
+            if v not in vm: vm[v] = nb.verts.new(v.co)
+            vs.append(vm[v])
+        try:
+            nf = nb.faces.new(vs); nf.smooth = True; nf.material_index = 0
+            for l1, l2 in zip(f.loops, nf.loops): l2[uv2].uv = l1[uvl].uv
+        except ValueError: pass
+    m2 = bpy.data.meshes.new(name); nb.to_mesh(m2); nb.free()
+    m2.materials.append(E.data.materials[E.data.polygons[idx[0]].material_index])
+    bm.free()
+    o = bpy.data.objects.new(name, m2); bpy.context.scene.collection.objects.link(o); o.matrix_world = E.matrix_world.copy()
+    return o
+
+def _delete_faces(E, idx):
+    bm = bmesh.new(); bm.from_mesh(E.data); bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.faces[i] for i in idx], context='FACES_ONLY')
+    bm.to_mesh(E.data); bm.free()
+
+PROF = {}
+def _profiles(up, lo, BF):
+    U = [BF.loc(v.co) for v in up.data.vertices]; L = [BF.loc(v.co) for v in lo.data.vertices]
+    xs = [i * 0.003 for i in range(0, 30)]
+    def prof(P, fn):
+        out = []
+        for x in xs:
+            b = [p for p in P if abs(p.x - x) < 0.003]
+            out.append(fn(b) if b else None)
+        return out
+    PROF["x"] = xs
+    PROF["top"] = prof(U, lambda b: max(p.z for p in b)); PROF["bot"] = prof(U, lambda b: min(p.z for p in b))
+    PROF["wid"] = prof(U, lambda b: max(abs(p.y) for p in b)); PROF["lbot"] = prof(L, lambda b: min(p.z for p in b))
+    PROF["L_UP"] = max(p.x for p in U); PROF["L_LO"] = max(p.x for p in L) if L else 0.04
+def _interp(key, x, default):
+    xs = PROF["x"]; vs = PROF[key]
+    pts = [(a, v) for a, v in zip(xs, vs) if v is not None]
+    if not pts: return default
+    if x <= pts[0][0]: return pts[0][1]
+    for (a0, v0), (a1, v1) in zip(pts, pts[1:]):
+        if a0 <= x <= a1: return v0 + (v1 - v0) * (x - a0) / (a1 - a0)
+    return pts[-1][1]
+def top_u(x): return _interp("top", x, 0.03)
+def bot_u(x): return min(_interp("bot", x, 0.0), 0.0) if x < PROF.get("L_LO", 0.04) else _interp("bot", x, 0.0)
+def wid_u(x): return _interp("wid", x, 0.012)
+def top_l(x): return -0.0005
+def bot_l(x): return _interp("lbot", x, -0.012)
+def wid_l(x): return max(0.001, wid_u(x) - 0.002)
+
+def jag_at(p_local, c_local):
+    ph = math.atan2(p_local.z - c_local.z, p_local.y - c_local.y)
+    return 0.0035 * math.sin(5 * ph + 0.4) + 0.0022 * math.sin(11 * ph + 1.3) + 0.0012 * math.sin(23 * ph)
+
+SEAM = []
+def clean_eyes(E):
+    """the model's eyes are blurry paint: the skin around the new eyeballs gets the clean white head colour"""
+    me = E.data
+    m = bpy.data.materials.new("v103_eye_skin"); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = lin("E9ECEF"); b.inputs["Roughness"].default_value = 0.7
+    me.materials.append(m); mi = len(me.materials) - 1
+    n = 0
+    for p in me.polygons:
+        c = p.center
+        if min((c - EYE_R_SURF).length, (c - EYE_L_SURF).length) < float(os.environ.get("EYE_SKIN_R", "0.030")) and "Body" in me.materials[p.material_index].name:
+            p.material_index = mi; n += 1
+    return n
+def build_beak(BF, E=None):
+    global L_UP, L_LO, X_BREAK
+    MT = beak_materials()
+    up_i, lo_i = _region(E, BF)
+    upper = _split(E, up_i, "Beak_upper_full"); lower = _split(E, lo_i, "Beak_lower")
+    _delete_faces(E, up_i + lo_i)
+    _profiles(upper, lower, BF)
+    L_UP = PROF["L_UP"]; L_LO = PROF["L_LO"]; X_BREAK = 0.47 * L_UP
+    # mouth: a pink floor on the lower mandible + a dark-pink palate under the upper (seen only when the jaw opens)
+    def slab(name, z0, z1, x0, x1, wf, mat_):
+        bm = bmesh.new(); n = 12; ring = []
+        for i in range(n + 1):
+            x = x0 + (x1 - x0) * i / n; w = max(0.0008, wid_u(x) * wf)
+            ring.append([bm.verts.new(BF.w(x, -w, z0)), bm.verts.new(BF.w(x, w, z0)), bm.verts.new(BF.w(x, w, z1)), bm.verts.new(BF.w(x, -w, z1))])
+        for a, b in zip(ring, ring[1:]):
+            for k in range(4):
+                try: bm.faces.new((a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]))
+                except ValueError: pass
+        for r in (ring[0], ring[-1]):
+            try: bm.faces.new(r)
+            except ValueError: pass
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(mat_)
+        o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+    floor = slab("Mouth_floor", -0.0045, -0.0012, -0.006, L_LO - 0.004, 0.62, MT["mouth"])
+    palate = slab("Mouth_palate", 0.0012, 0.0050, -0.006, X_BREAK - 0.004, 0.60, MT["mouth"])
+    # fracture: split the upper beak at X_BREAK, jag the shared boundary, poke both caps identically
+    full = upper
+    st_me = full.data.copy(); st_me.name = "Beak_stump"; stump = bpy.data.objects.new("Beak_stump", st_me); bpy.context.scene.collection.objects.link(stump)
+    tp_me = full.data.copy(); tp_me.name = "Beak_tip_piece"; tip = bpy.data.objects.new("Beak_tip_piece", tp_me); bpy.context.scene.collection.objects.link(tip)
+    for o in (stump, tip): o.matrix_world = E.matrix_world.copy()
+    nrm = BF.f; co = BF.w(X_BREAK, 0, 0)
+    cen_l = Vector((X_BREAK, 0.0, (top_u(X_BREAK) + bot_u(X_BREAK)) / 2))
+    for o, keep_pos in ((stump, False), (tip, True)):
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        r = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-7, plane_co=co, plane_no=nrm)
+        cut = [e for e in r["geom_cut"] if isinstance(e, bmesh.types.BMVert)]
+        cutset = set(cut)
+        def side(f):
+            c = sum((v.co for v in f.verts), Vector()) / len(f.verts); return (c - co).dot(nrm)
+        dele = [f for f in bm.faces if (side(f) < 0) == keep_pos]
+        bmesh.ops.delete(bm, geom=dele, context='FACES')
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+        cut = [v for v in cut if v.is_valid]
+        for v in cut:
+            pl = BF.loc(v.co); v.co = v.co + nrm * jag_at(pl, cen_l)
+        seam_pts = [BF.loc(v.co) for v in cut]
+        # the upper beak is an open arch (open at the gape): close the fracture section with one n-gon through the cut verts
+        ordered = sorted([v for v in cut if v.is_valid and v.link_edges], key=lambda v: math.atan2(BF.loc(v.co).z - cen_l.z, BF.loc(v.co).y - cen_l.y))
+        caps = []
+        try:
+            fc = bm.faces.new(ordered); caps = [fc]
+        except ValueError:
+            pass
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        if caps:
+            tri = bmesh.ops.triangulate(bm, faces=caps, quad_method='BEAUTY', ngon_method='BEAUTY')
+            capf = tri["faces"]
+            sub = bmesh.ops.subdivide_edges(bm, edges=list({e for f in capf for e in f.edges if not e.is_boundary}), cuts=1)
+            capf = [f for f in bm.faces if abs(BF.loc(f.calc_center_median()).x - X_BREAK) < 0.007 and all(abs(BF.loc(v.co).x - X_BREAK) < 0.009 for v in f.verts)]
+            inner = {v for f in capf for v in f.verts if not v.is_boundary}
+            for v in inner:
+                q = BF.loc(v.co); v.co = v.co - nrm * (0.0022 + 0.0012 * math.sin(q.y * 900) * math.cos(q.z * 700))
+            pk = {"faces": capf}
+            for f in pk["faces"]: f.material_index = 1; f.smooth = False
+        bm.to_mesh(o.data); bm.free()
+        o.data.materials.append(MT["frac"])
+        if o is stump and not SEAM:
+            SEAM.extend(sorted(seam_pts, key=lambda q: math.atan2(q.z - cen_l.z, q.y - cen_l.y)))
+    tip.data.materials[0] = MT["pla"]
+    for o in (full, stump, lower):
+        o.data.materials[0].node_tree  # model texture kept (keratin look of the model)
+    return dict(full=full, stump=stump, tip=tip, lower=lower, floor=floor, palate=palate, mats=MT)
