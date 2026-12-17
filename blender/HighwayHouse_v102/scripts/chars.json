@@ -3,10 +3,10 @@
   "name": "Sales",
   "blend": "/home/user/Muhammed/blender/characters/cast/rigged/cast_v2/salesperson_rigged_v1.blend",
   "rest_yaw": -90.0,
-  "jacket": true,
+  "jacket": false,
   "speed": 1.514,
-  "offer_start": 232,
-  "drop_start": 450,
+  "offer_start": 248,
+  "drop_start": 474,
   "hand_bone": "mixamorig:RightHand",
   "cheque_on": 236,
   "bones": {
@@ -15,7 +15,8 @@
    "index2": "mixamorig:RightHandIndex2",
    "index3": "mixamorig:RightHandIndex3"
   },
-  "actions": "/tmp/claude-0/s/267479545901/scratchpad/gest/sales_actions.blend"
+  "actions": "/tmp/claude-0/s/267479545901/scratchpad/gest/sales_actions.blend",
+  "briefcase": true
  },
  "owner": {
   "name": "Main",

@@ -30,9 +30,9 @@ if B.get('jacket'):
 VB = B['speed']
 x_arrive = 7.6; f_arrive = 250
 x0 = x_arrive + VB * (f_arrive - 1) / 60.0
-root_keys(broot, [(1, x0, -0.05, -90), (f_arrive, x_arrive, -0.05, -90), (528, x_arrive, -0.05, -90),
-                  (556, x_arrive + 0.05, -0.05, 90), (566, x_arrive + 0.15, -0.05, 90),
-                  (800, x_arrive + 0.15 + VB * (800 - 566) / 60.0, -0.05, 90)],
+root_keys(broot, [(1, x0, -0.05, -90), (f_arrive, x_arrive, -0.05, -90), (256, x_arrive, -0.05, -90), (276, x_arrive - 0.35, -0.05, -90), (528, x_arrive - 0.35, -0.05, -90),
+                  (556, x_arrive - 0.3, -0.05, 90), (566, x_arrive - 0.2, -0.05, 90),
+                  (800, x_arrive - 0.2 + VB * (800 - 566) / 60.0, -0.05, 90)],
           interp={1: 'LINEAR', 566: 'LINEAR', 250: 'BEZIER'})
 for fc in iter_fcurves(broot.animation_data.action):   # constant walk speed segments
     for kp in fc.keyframe_points:
@@ -41,6 +41,7 @@ tb = nla_track(brig, 'base')
 strip(tb, DN + '_walk', 1, f_arrive + 6, blend_out=10)
 o0 = B['offer_start']
 strip(nla_track(brig, 'b2'), DN + '_idle', f_arrive - 4, o0 + 2, blend_in=10, blend_out=8)
+strip(nla_track(brig, 'b2s'), DN + '_walk', 254, 280, blend_in=4, blend_out=6)   # the step toward the owner
 strip(nla_track(brig, 'b3'), DN + '_offer', o0, None, repeat=1.0, blend_in=8, hold='HOLD_FORWARD')
 sd0 = B['drop_start']
 strip(nla_track(brig, 'b4'), DN + '_offer_drop', sd0, None, repeat=1.0, blend_in=6, hold='HOLD_FORWARD')
@@ -53,6 +54,17 @@ for o in [broot] + list(broot.children_recursive):
     for fc in iter_fcurves(o.animation_data.action):
         if 'hide' in fc.data_path:
             for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+if B.get('briefcase'):
+    bc, bobjs = copy_asset('BRIEFCASE', 'DevBriefcase', C_CH)
+    if bc:
+        cl = bc.constraints.new('COPY_LOCATION'); cl.target = brig; cl.subtarget = 'mixamorig:LeftHand'; cl.head_tail = 1.0
+        cl.use_offset = True; bc.location = (0, 0, -0.40)
+        cr = bc.constraints.new('COPY_ROTATION'); cr.target = broot; cr.use_x = False; cr.use_y = False; cr.mix_mode = 'ADD'
+        bc.rotation_euler = (0, 0, math.radians(-90))
+        for o in [bc] + list(bobjs.values()):
+            key_hide(o, 1, False); key_hide(o, 640, True)
+            for fc in iter_fcurves(o.animation_data.action):
+                for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 # remove the face actions the rig carries; we key our own beats
 if bbody.data.shape_keys.animation_data: bbody.data.shape_keys.animation_data.action = None
 face_beats(bbody, [(10, 'content', 10), (186, 'friendly', 10), (204, 'sell', 8), (264, 'sell', 6), (300, 'friendly', 12),
@@ -109,6 +121,18 @@ if H and os.path.exists(H['blend']):
     strip(nla_track(hrig, 'h3'), ON + '_idle', f_stop - 4, 441, blend_in=10, blend_out=6)
     strip(nla_track(hrig, 'h4'), ON + '_refuse', 428, None, repeat=1.0, blend_in=6, blend_out=12)   # 180 f -> 618
     strip(nla_track(hrig, 'h5'), ON + '_idle', 606, 1061, blend_in=14)
+    # clear head shake overlay (director): 3 shakes +-30 deg, ~6 f per swing, starting on "refused" (f444)
+    sh = bpy.data.actions.new(ON + '_shake'); sh.use_fake_user = True
+    hrig.animation_data.action = sh
+    yaws = [(0, 0), (5, 28), (11, -30), (17, 30), (23, -26), (29, 14), (35, 0)]
+    for bn, share in (('mixamorig:Head', 0.6), ('mixamorig:Neck', 0.4)):
+        pbn = hrig.pose.bones[bn]; pbn.rotation_mode = 'QUATERNION'
+        for f, yv in yaws:
+            from mathutils import Quaternion
+            pbn.rotation_quaternion = Quaternion((0, 1, 0), math.radians(yv * share))
+            pbn.keyframe_insert('rotation_quaternion', frame=f + 1)
+    hrig.animation_data.action = None
+    st_ = strip(nla_track(hrig, 'h4s'), sh, 440, None, repeat=1.0, blend='COMBINE')
     # S7: walking through the tunnel (x 31.2 -> 29.0 by 1170 ...), floor z=0.25, facing -X (yaw -90)
     ft0, ft1 = 1060, 1189
     R += [(ft0 + 1, 31.4, 0.25, -90, 0.25), (ft1, 31.4 - VH * (ft1 - ft0 - 1) / 60.0, 0.25, -90, 0.25)]
@@ -153,14 +177,14 @@ if H and os.path.exists(H['blend']):
             kp.interpolation = 'CONSTANT' if f in (1060, 1189, 1646, 2200) else 'LINEAR'
     if hbody.data.shape_keys.animation_data: hbody.data.shape_keys.animation_data.action = None
     face_beats(hbody, [(10, 'content', 12), (205, 'neutral', 8), (210, 'surprise', 5), (266, 'surprise', 4), (300, 'neutral', 10),
-                       (378, 'suspicious', 10), (440, 'stubborn', 6), (498, 'stubborn', 6), (600, 'smug', 14), (850, 'proud', 12),
+                       (378, 'suspicious', 10), (436, 'stubborn', 5), (498, 'stubborn', 6), (600, 'smug', 14), (850, 'proud', 12),
                        (1066, 'content', 12), (1095, 'proud', 10), (1226, 'content', 12), (1269, 'proud', 10), (1297, 'smug', 10),
                        (1340, 'proud', 14), (1371, 'surprise', 5), (1417, 'annoyed', 12), (1485, 'annoyed', 12), (1518, 'angry', 8),
                        (1560, 'annoyed', 10), (1608, 'tired', 20), (1660, 'tired', 10), (1738, 'surprise', 5), (1790, 'annoyed', 10),
                        (1819, 'angry', 6), (1850, 'annoyed', 12), (1890, 'sad', 30), (2015, 'sigh', 14), (2060, 'sad', 20),
                        (2174, 'sad', 20), (2270, 'sad', 14), (2313, 'regret', 20), (2382, 'regret', 30), (2455, 'regret', 10),
                        (2501, 'sad', 24)], 2574)
-    blinks(hbody, auto_blinks([230, 330, 400, 446, 500, 540, 610, 1080, 1130, 1230, 1305, 1398, 1440, 1500, 1560, (1608, 's'),
+    blinks(hbody, auto_blinks([230, 330, 400, 441, 500, 540, 610, 1080, 1130, 1230, 1305, 1398, 1440, 1500, 1560, (1608, 's'),
                                1660, 1740, 1830, 1900, 1990, (2099, 's'), 2180, 2268, (2340, 's'), 2385, 2440, (2501, 's')],
                               1, 2574, seed=5))
     # box: on the table under his palms; child of the right hand from the lift (2048) to the walk-out end

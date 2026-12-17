@@ -8,6 +8,8 @@ sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
 sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = False
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+try: sc.cycles.denoising_quality = 'FAST'
+except Exception: pass
 try: sc.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
 r.use_persistent_data = True; r.use_motion_blur = False
