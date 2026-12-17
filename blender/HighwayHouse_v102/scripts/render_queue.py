@@ -13,11 +13,11 @@ for k, v in (('denoising_quality', 'FAST'), ('denoising_input_passes', 'RGB_ALBE
 r.use_persistent_data = True; r.use_motion_blur = False
 r.use_simplify = True; r.simplify_subdivision_render = 0
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
-r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93; r.use_stamp = False
+r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.image_settings.color_depth = '8'; r.image_settings.compression = 15; r.use_stamp = False
 frames = list(range(f0, f1 + 1)); k = int(len(frames) * off); frames = frames[k:] + frames[:k]
 T = time.time(); n = 0
 for f in frames:
-    p = f'{out}/f_{f:04d}.jpg'; lock = p + '.lock'
+    p = f'{out}/f_{f:04d}.png'; lock = p + '.lock'
     if os.path.exists(p): continue
     try: fd = os.open(lock, os.O_CREAT | os.O_EXCL); os.close(fd)
     except FileExistsError: continue
