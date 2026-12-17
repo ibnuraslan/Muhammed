@@ -1,9 +1,10 @@
-# v102 colour pipeline: AgX Punchy done in the compositor for the 3D render; the approved sky gradient composited
-# in display-exact (#5CCFF5 top -> #0E8FCF bottom) behind it. View transform = Standard (identity on the gradient).
+# v103 colour pipeline: AgX Punchy done in the compositor for the 3D render; the client's sky (measured from their reference:
+# aqua-turquoise #2CD3D9 high up -> pale aqua #B8D8E0 toward the horizon / behind the eagle) composited display-exact behind
+# it; distant land fades into the horizon colour through the mist pass (atmospheric haze).
 import bpy
 def srgb2lin(x): return ((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92
 def hexlin(h): return tuple(srgb2lin(int(h[i:i+2], 16) / 255) for i in (0, 2, 4))
-def setup_grade(sc, top="5CCFF5", bottom="0E8FCF"):
+def setup_grade(sc, top="2CD3D9", bottom="B8D8E0", knee=0.40):
     # gradient image (linear float), 8 x 512, row 0 = bottom
     img = bpy.data.images.get("Sky_gradient_v102")
     if img: bpy.data.images.remove(img)
@@ -15,7 +16,7 @@ def setup_grade(sc, top="5CCFF5", bottom="0E8FCF"):
     tt = [int(top[i:i+2], 16) / 255 for i in (0, 2, 4)]; bb = [int(bottom[i:i+2], 16) / 255 for i in (0, 2, 4)]
     px = []
     for y in range(H):
-        u = y / (H - 1)
+        u = max(0.0, (y / (H - 1) - knee) / (1 - knee))      # pale from the bottom to the horizon band, aqua above
         c = [srgb2lin(bb[k] + (tt[k] - bb[k]) * u) for k in range(3)]
         for x in range(W): px += c + [1.0]
     img.pixels = px; img.pack()
@@ -80,7 +81,20 @@ def wire_grade(sc, power=1.0912, curve=((0.0, 0.0), (0.22, 0.18), (0.5, 0.5), (0
         except Exception: pass
     L.new(d["gi"].outputs["Image"], sca.inputs["Image"])
     ao = d["ao"]
-    L.new(sca.outputs[0], ao.inputs["Background"]); L.new(d["c3"].outputs[0], ao.inputs["Foreground"])
+    fg = d["c3"].outputs[0]
+    vl = sc.view_layers[0]; vl.use_pass_mist = True
+    w = sc.world
+    if w:
+        w.mist_settings.start = 18.0; w.mist_settings.depth = 420.0; w.mist_settings.falloff = 'QUADRATIC'
+    mf = ng.nodes.new("ShaderNodeMath"); mf.operation = 'MULTIPLY'; mf.inputs[1].default_value = 0.88
+    L.new(d["rl"].outputs["Mist"], mf.inputs[0])
+    hz = ng.nodes.new("ShaderNodeMix"); hz.data_type = 'RGBA'
+    L.new(mf.outputs[0], hz.inputs["Factor"]); L.new(fg, hz.inputs[6]); hz.inputs[7].default_value = tuple(hexlin("B8D8E0")) + (1.0,)
+    out_ = hz.outputs[2]
+    sa = ng.nodes.new("CompositorNodeSetAlpha") if hasattr(bpy.types, "CompositorNodeSetAlpha") else None
+    if sa is not None:
+        L.new(out_, sa.inputs["Image"]); L.new(d["rl"].outputs["Alpha"], sa.inputs["Alpha"]); out_ = sa.outputs[0]
+    L.new(sca.outputs[0], ao.inputs["Background"]); L.new(out_, ao.inputs["Foreground"])
     L.new(ao.outputs[0], d["go"].inputs[0])
     sc.render.use_compositing = True
     try: sc.render.compositor_device = 'CPU'

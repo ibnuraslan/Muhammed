@@ -110,7 +110,7 @@ for o in sc.objects:
 exec(open(os.path.join(SCRIPTS, "eagle_setup.py")).read())
 S3CAM = [(f, l + SEAT_DELTA, t + SEAT_DELTA, ln, fs) for f, l, t, ln, fs in S3CAM]
 print("BEAK_DIMS L_UP", round(L_UP, 4), "L_LO", round(L_LO, 4), "X_BREAK", round(X_BREAK, 4))
-exec(open(os.path.join(SCRIPTS, "grade_v102.py")).read())
+exec(open(os.path.join(SCRIPTS, "grade_v103.py")).read())
 wire_grade(sc)
 sc.render.use_stamp = False
 for k in [a for a in dir(sc.render) if a.startswith("use_stamp_")]:
@@ -130,7 +130,7 @@ for f, p in RIGLOC:
 set_interp(RIG, 'CONSTANT')
 exec(open(os.path.join(SCRIPTS, "env_v103.py")).read())
 build_env(SKY, OUTD, CLINIC)
-key_windows(PERCH_ROCK, [(170, 1389)])
+key_windows(PERCH_ROCK, []); key_windows(ENV["pad"], [(170, 1389)])
 for o in ENV["s1"]: key_windows(o, [(1, 170)])
 for o in ENV["s9"]: key_windows(o, [(1389, END + 1)])
 if "Towel" in bpy.data.objects: key_windows(ob("Towel"), [])
@@ -469,8 +469,9 @@ def shot1():
         cam_key(fr, t_ + dv * dist + UP * h, t_, lens, 9)
     BODYC = DEF("body", 1) @ Vector((HIP.x, HIP.y, 0.45))
     W0 = BODYC.lerp(H0, 0.35)
-    orb(1, 58, 2.45, 0.30, 35, tg=W0); orb(20, 56, 2.30, 0.28, 35, tg=W0)       # wide: eagle on the branch, tree, sky
-    orb(29, 54, 1.70, 0.20, 40, tg=W0.lerp(H0, 0.6))                            # the push-in starts with the hit
+    WG = W0 - UP * 0.85                                                          # frame the snag down to the ground
+    orb(1, 58, 3.60, 0.05, 28, tg=WG); orb(20, 56, 3.40, 0.08, 28, tg=WG)       # wide: eagle on the snag, hillside, trees, sky
+    orb(29, 54, 1.90, 0.15, 36, tg=W0.lerp(H0, 0.5))                            # the push-in starts with the hit
     orb(48, 50, 0.62, 0.05, 50); orb(70, 42, 0.52, 0.04, 50)
     bk = DEF("head", 140) @ STUMP_FRONT
     orb(110, 70, 0.36, 0.02, 50, tg=H0.lerp(bk, 0.6)); orb(169, 82, 0.27, 0.01, 50, tg=H0.lerp(bk, 0.75))
@@ -499,7 +500,7 @@ def shot2():
     yaw1 = math.atan2(FWD.y, FWD.x); flat_q = Quaternion((0, 0, 1), yaw1)
     sc.frame_set(200)
     bc0 = gl - FWD * 0.012
-    base_z = surface_below([PERCH_ROCK, ob("Exam_top")], Vector((bc0.x, bc0.y, floor_z - 0.03)), 1.0) or 0.8865
+    base_z = surface_below([ENV["pad"], ob("Exam_top")], Vector((bc0.x, bc0.y, floor_z - 0.03)), 1.0) or 0.8865
     print("BOWL base_z", round(base_z, 4))
     stand_h = floor_z - 0.004 - base_z
     stand = lathe("Bowl_stand", [(0.0, 0.0), (0.075, 0.0), (0.078, 0.006), (0.07, 0.012), (0.014, 0.018), (0.011, 0.03),
@@ -537,11 +538,13 @@ def shot2():
     key_windows(meat, [(170, 425)]); key_windows(bowl, [(170, 425)]); key_windows(stand, [(170, 425)])
     def hc(f): return DEF("head", f) @ HEAD_C
     mid = hc(240).lerp(gl, 0.55)
-    cam_key(170, mid + SIDE * 0.46 + FWD * 0.22 + UP * 0.05, mid, 45, 10)
-    cam_key(240, mid + SIDE * 0.34 + FWD * 0.20 + UP * 0.02, mid, 45, 10)
-    cam_key(300, mid + SIDE * 0.34 + FWD * 0.22 + UP * 0.02, mid, 45, 10)
-    cam_key(350, mid + SIDE * 0.30 + FWD * 0.20 + UP * 0.02, mid, 45, 10)
-    cam_key(424, mid + SIDE * 0.42 + FWD * 0.30 + UP * 0.07, hc(410), 45, 10)
+    K2 = 1.35; L2 = UP * 0.04                                          # v103 eagle is bigger: pull back, lift (head in frame)
+    def c2(f, off, tg): cam_key(f, tg + off * K2 + L2, tg + L2, 45, 10)
+    c2(170, SIDE * 0.46 + FWD * 0.22 + UP * 0.05, mid)
+    c2(240, SIDE * 0.34 + FWD * 0.20 + UP * 0.02, mid)
+    c2(300, SIDE * 0.34 + FWD * 0.22 + UP * 0.02, mid)
+    c2(350, SIDE * 0.30 + FWD * 0.20 + UP * 0.02, mid)
+    c2(424, SIDE * 0.42 + FWD * 0.30 + UP * 0.07 + (mid - hc(410)), hc(410))
     return dict(meat=meat, bowl=bowl, grip=gl)
 
 # ================================================================== S3: rescuers (425-514): v101 camera + cast kept

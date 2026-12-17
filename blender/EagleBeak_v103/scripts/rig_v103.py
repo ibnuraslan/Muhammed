@@ -1,7 +1,7 @@
 # EagleBeak_v102: full eagle rig on the CC0 scan + a new modelled beak (upper/lower mandible, broken stump with a
 # jagged fracture, prosthetic tip that shares the exact fracture line), eyeballs and blinking lids.
 # Everything is in the eagle's object space (armature space == eagle space); exec() this file inside Blender.
-import bpy, bmesh, math, random
+import bpy, bmesh, math, random, os
 from mathutils import Vector, Matrix, Quaternion, Euler, noise
 
 def _sm(a, b, x):
@@ -153,7 +153,10 @@ def beak_materials():
         b.inputs["Specular IOR Level"].default_value = spec
         b.inputs["Coat Weight"].default_value = coat
         return m
-    ker = pm("v102_keratin", lin("F6C437"), 0.34, 0.6, 0.25)
+    ker = pm("v102_keratin", lin("F2B320"), 0.30, 0.6, 0.45)
+    _kb = ker.node_tree.nodes["Principled BSDF"]
+    _kb.inputs["Subsurface Weight"].default_value = 0.12; _kb.inputs["Subsurface Radius"].default_value = (1.0, 0.6, 0.2)
+    _kb.inputs["Subsurface Scale"].default_value = 0.003; _kb.inputs["Coat Roughness"].default_value = 0.12
     # subtle darker tip / base gradient + fine keratin streaks (low bump: STYLE_ANIMATED)
     nt = ker.node_tree; N = nt.nodes; L = nt.links; b = N["Principled BSDF"]
     if "kn" not in N:
@@ -230,15 +233,16 @@ def build_eyes(BF):
     e = cr.color_ramp.elements; e[0].position = 0.0; e[0].color = (0.004, 0.003, 0.003, 1)
     e[1].position = 1.0; e[1].color = lin("2A1A0C")
     e.new(0.30).color = (0.004, 0.003, 0.003, 1)
-    e.new(0.34).color = lin("E7B92E"); e.new(0.62).color = lin("F2D36A"); e.new(0.78).color = lin("C8962A")
-    e.new(0.84).color = lin("2A1A0C")
+    e.new(0.34).color = lin("E7B92E"); e.new(0.62).color = lin("F2D36A"); e.new(0.86).color = lin("D9A83A")
+    e.new(0.93).color = lin("6B4A1A")
     L.new(cr.outputs[0], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = 0.08
     b.inputs["Coat Weight"].default_value = 1.0; b.inputs["Coat Roughness"].default_value = 0.02
     lidm = bpy.data.materials.new("v102_lid"); lidm.use_nodes = True
     lb = lidm.node_tree.nodes["Principled BSDF"]; lb.inputs["Base Color"].default_value = lin("C9CDD2"); lb.inputs["Roughness"].default_value = 0.75
+    if EYE_SKIN_COL: lb.inputs["Base Color"].default_value = EYE_SKIN_COL[0]      # lids = the head white around the eye (no grey ring)
     for side, surf, nrm in (("R", EYE_R_SURF, EYE_R_N), ("L", EYE_L_SURF, EYE_L_N)):
         R = 0.0165
-        ctr = surf - nrm * 0.0090
+        ctr = surf - nrm * float(os.environ.get("EYE_INSET", "0.0105"))
         bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=R)
         eye = bpy.context.active_object; eye.name = "Eye_" + side
         for p in eye.data.polygons: p.use_smooth = True

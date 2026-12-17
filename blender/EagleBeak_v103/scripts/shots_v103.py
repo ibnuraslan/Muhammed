@@ -10,8 +10,9 @@ def setup_forearm(vet, side):
     if rig.animation_data: rig.animation_data_clear()
     for pb in rig.pose.bones:
         pb.location = (0, 0, 0); pb.rotation_quaternion = (1, 0, 0, 0); pb.rotation_euler = (0, 0, 0); pb.scale = (1, 1, 1)
-    if "forearm_vis" not in body.vertex_groups:
-        keep = ("lowerarm", "wrist", "finger", "metacarpal", "palm")
+    if "forearm_vis" in body.vertex_groups: body.vertex_groups.remove(body.vertex_groups["forearm_vis"])
+    if True:
+        keep = ("upperarm", "lowerarm", "wrist", "finger", "metacarpal", "palm")       # v103: the sleeved upper arm shows too
         vg = body.vertex_groups.new(name="forearm_vis")
         names = {g.index: g.name for g in body.vertex_groups}
         for v in body.data.vertices:
@@ -146,6 +147,27 @@ def long_cuff(body, side):
             p.material_index = gi; n += 1
     return n
 print("LONG_CUFF", long_cuff(bodyA, "R"), long_cuff(bodyB, "L"))
+def scrub_sleeve(body, side):
+    """the vet's scrub top: the upper arm is covered by a teal cotton sleeve (the arm reads as a person, not a floating glove)"""
+    me = body.data
+    m = bpy.data.materials.get("Scrubs_teal")
+    if m is None:
+        m = bpy.data.materials.new("Scrubs_teal"); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
+        b = N["Principled BSDF"]; b.inputs["Base Color"].default_value = lin("1C7C86"); b.inputs["Roughness"].default_value = 0.85
+        b.inputs["Sheen Weight"].default_value = 0.4
+        wv = N.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 900; wv.inputs["Distortion"].default_value = 2
+        bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.15; bp.inputs["Distance"].default_value = 0.0004
+        L.new(wv.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
+    me.materials.append(m); mi = len(me.materials) - 1
+    gi = me.materials.find("Nitrile_glove")
+    names = {g.index: g.name for g in body.vertex_groups}
+    def w(v): return sum(g.weight for g in me.vertices[v].groups if names[g.group].endswith("." + side) and names[g.group].startswith(("upperarm", "clavicle", "shoulder")))
+    n = 0
+    for p in me.polygons:
+        if p.material_index != gi and any(w(v) > 0.4 for v in p.vertices):
+            p.material_index = mi; n += 1
+    return n
+print("SCRUB_SLEEVE", scrub_sleeve(bodyA, "R"), scrub_sleeve(bodyB, "L"))
 cuffA = cuffB = None
 
 # ================================================================== S4: the mould (515-763)
@@ -505,11 +527,13 @@ def shot4():
             tip_at_robust(rg, s_, f, C, fd, pn, NS[(T_S1, s_)]); tip_check(rg, s_, f, C, tag + "U")
     # camera: 3/4 macro from the eagle's side and a little above (both hands + the whole mould readable)
     bk = DEF("head", 600) @ STUMP_FRONT
-    S4D = float(os.environ.get("S4_CAMD", "0.56"))
-    cam_key(515, bk + SIDE * S4D - bd * 0.02 + UP * 0.12, bk + bd * 0.06, 40, 11)          # wide enough for both forearms
-    cam_key(612, bk + SIDE * (S4D - 0.04) + UP * 0.12, bk + bd * 0.05 + UP * 0.01, 40, 11)
-    cam_key(700, bk + SIDE * 0.36 + bd * 0.05 + UP * 0.07, bk + bd * 0.01, 45, 11)
-    cam_key(763, bk + SIDE * 0.25 + bd * 0.04 + UP * 0.05, bk, 45, 11)
+    BKc = bk - bd * 0.012                                                     # the beak's middle: frame centre
+    cam_key(515, BKc + SIDE * 0.95 + UP * 0.22 - bd * 0.02, BKc + bd * 0.06 + UP * 0.06, 35, 11)   # sleeved arm comes in
+    cam_key(556, BKc + SIDE * 0.44 + UP * 0.10 - bd * 0.02, BKc + bd * 0.01 + UP * 0.01, 40, 11)
+    cam_key(590, BKc + SIDE * 0.36 + UP * 0.08, BKc, 45, 11)                                     # beak big and centred
+    cam_key(640, BKc + SIDE * 0.35 + UP * 0.08 + bd * 0.02, BKc, 45, 11)
+    cam_key(700, BKc + SIDE * 0.32 + bd * 0.04 + UP * 0.06, BKc, 45, 11)
+    cam_key(763, BKc + SIDE * 0.26 + bd * 0.04 + UP * 0.05, BKc, 45, 11)
     return dict(mold=mold)
 
 # ================================================================== S5: CAD (764-864), model centred on the screen
@@ -877,7 +901,7 @@ def shot9():
         for sc_ in (0.27, 0.22, 0.18):
             for yw in (0.9, 2.4, 4.0, 5.5):
                 ledge = seat_ledge(belly, None, scale=sc_, yaw=yw, shift=bdl * sh)
-                n_in = eagle_in_rock(ledge)
+                n_in = eagle_in_rock(ledge) + eagle_in_rock(bpy.data.objects["S9_rock_ledge_base"])
                 print("LEDGE_TRY shift", sh, "scale", sc_, "yaw", yw, "eagle verts inside", n_in)
                 if best is None or n_in < best[0]: best = (n_in, sc_, yw, sh)
                 if n_in == 0: break
@@ -928,8 +952,8 @@ def shot9():
     # cameras: 1389-1548 medium on the head with the new beak (log and fish below frame); 1549+ close on the eating
     hc = DEF("head", 1420) @ HEAD_C; bd = beak_dir_w(1420)
     BC9 = DEF("body", 1389) @ Vector((HIP.x, HIP.y, 0.40))
-    cam_key(1389, BC9 + SIDE * 2.10 + bd * 1.10 + UP * 0.45, BC9 - UP * 0.05, 32, 9)    # wide: river, rocks, tree, eagle
-    cam_key(1420, BC9 + SIDE * 1.55 + bd * 0.85 + UP * 0.32, BC9.lerp(hc, 0.4), 35, 9)
+    cam_key(1389, BC9 + SIDE * 1.55 + bd * 0.85 + UP * 0.30, BC9 + UP * 0.02, 32, 9)    # wide: river, banks, trees, eagle
+    cam_key(1420, BC9 + SIDE * 1.15 + bd * 0.62 + UP * 0.24, BC9.lerp(hc, 0.45), 35, 9)
     cam_key(1470, hc + SIDE * 0.62 + bd * 0.36 + UP * 0.04, hc - UP * 0.06, 40, 9)
     cam_key(1548, hc + SIDE * 0.50 + bd * 0.38 + UP * 0.02, hc - UP * 0.05, 40, 9)
     hu = DEF("head", 1600) @ HEAD_C

@@ -88,17 +88,122 @@ def jag_at(p_local, c_local):
 
 SEAM = []
 def clean_eyes(E):
-    """the model's eyes are blurry paint: the skin around the new eyeballs gets the clean white head colour"""
+    """the model's eyes are blurry paint in its body texture: they are painted out (inpainted with the surrounding head
+    white, in UV space) so only the new 3D eyeballs show; no extra material, no patch edge, no ring"""
+    import numpy as np
     me = E.data
-    m = bpy.data.materials.new("v103_eye_skin"); m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = lin("E9ECEF"); b.inputs["Roughness"].default_value = 0.7
-    me.materials.append(m); mi = len(me.materials) - 1
-    n = 0
+    bi = [i for i, m in enumerate(me.materials) if "Body" in m.name][0]
+    mat_ = me.materials[bi]
+    tex = [n for n in mat_.node_tree.nodes if n.type == 'TEX_IMAGE'][0]
+    img = tex.image; W, H = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(H, W, 4)
+    mask = np.zeros((H, W), dtype=bool)
+    uvl = me.uv_layers.active.data
+    R = float(os.environ.get("EYE_PAINT_R", "0.036"))
+    nf = 0
     for p in me.polygons:
-        c = p.center
-        if min((c - EYE_R_SURF).length, (c - EYE_L_SURF).length) < float(os.environ.get("EYE_SKIN_R", "0.030")) and "Body" in me.materials[p.material_index].name:
-            p.material_index = mi; n += 1
-    return n
+        if p.material_index != bi: continue
+        if min((p.center - EYE_R_SURF).length, (p.center - EYE_L_SURF).length) > R: continue
+        nf += 1
+        uv = [uvl[li].uv for li in p.loop_indices]
+        for k in range(1, len(uv) - 1):
+            tri = np.array([[uv[0].x * W, uv[0].y * H], [uv[k].x * W, uv[k].y * H], [uv[k + 1].x * W, uv[k + 1].y * H]])
+            x0, y0 = np.floor(tri.min(0)).astype(int) - 1; x1, y1 = np.ceil(tri.max(0)).astype(int) + 1
+            x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, W - 1), min(y1, H - 1)
+            if x1 < x0 or y1 < y0: continue
+            yy, xx = np.mgrid[y0:y1 + 1, x0:x1 + 1] + 0.5
+            (ax, ay), (bx, by), (cx, cy) = tri
+            d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+            if abs(d) < 1e-9: continue
+            l1 = ((by - cy) * (xx - cx) + (cx - bx) * (yy - cy)) / d
+            l2 = ((cy - ay) * (xx - cx) + (ax - cx) * (yy - cy)) / d
+            ins = (l1 >= -0.02) & (l2 >= -0.02) & (1 - l1 - l2 >= -0.02)
+            mask[y0:y1 + 1, x0:x1 + 1] |= ins
+    # grow the mask 2 px, then diffuse the surrounding colour in (Jacobi), only inside the mask
+    m2 = mask.copy()
+    for _ in range(2):
+        m2[1:, :] |= m2[:-1, :]; m2[:-1, :] |= m2[1:, :]; m2[:, 1:] |= m2[:, :-1]; m2[:, :-1] |= m2[:, 1:]
+    ys, xs = np.nonzero(m2)
+    if len(ys):
+        y0, y1 = max(ys.min() - 4, 0), min(ys.max() + 5, H); x0, x1 = max(xs.min() - 4, 0), min(xs.max() + 5, W)
+        sub = px[y0:y1, x0:x1, :3].copy(); mk = m2[y0:y1, x0:x1]
+        known = sub[~mk].mean(0); sub[mk] = known
+        for _ in range(int(os.environ.get("EYE_PAINT_IT", "600"))):
+            av = (np.roll(sub, 1, 0) + np.roll(sub, -1, 0) + np.roll(sub, 1, 1) + np.roll(sub, -1, 1)) / 4.0
+            sub[mk] = av[mk]
+        # the fill takes the crown's white (low-saturation, bright known pixels), faded in from the mask border over 6 px
+        kn = sub[~mk]; sat = kn.max(1) - kn.min(1); lum = kn.mean(1)
+        wh = kn[(sat < 0.12) & (lum > np.percentile(lum, 50))]
+        white = np.median(wh, 0) if len(wh) > 20 else known
+        dist = np.zeros(mk.shape, dtype=np.float32); cur = mk.copy()
+        for k_ in range(1, 7):
+            er = cur.copy(); er[1:, :] &= cur[:-1, :]; er[:-1, :] &= cur[1:, :]; er[:, 1:] &= cur[:, :-1]; er[:, :-1] &= cur[:, 1:]
+            dist[er] = k_; cur = er
+        wgt = np.clip(dist / 6.0, 0, 1)[..., None]
+        sub = np.where(mk[..., None], sub * (1 - wgt) + white[None, None, :] * wgt, sub)
+        # a little feather-grain noise so the painted area is not flat
+        rng = np.random.default_rng(3)
+        sub[mk] += (rng.random((mk.sum(), 1)) - 0.5) * 0.04
+        px[y0:y1, x0:x1, :3] = sub
+        EYE_SKIN_COL.append(tuple(float(c) for c in sub[mk].mean(0)) + (1.0,))
+    new = img.copy(); new.name = img.name + "_v103_eyes_painted_out"
+    new.pixels.foreach_set(px.ravel()); new.update(); new.pack()
+    tex.image = new
+    return nf
+EYE_SKIN_COL = []
+EYE_SKIN_MAT = []
+
+def face_plumage(E, BF):
+    """the white feather cards around the eyes and the base of the beak are laid down onto the head surface (they read as
+    loose paper cards in close-ups): within 7 cm of the face, each card vertex is pulled toward the nearest head-skin
+    (Body) point, keeping 1.5 mm of lift, fading out to the original cards further back"""
+    import mathutils.bvhtree as bvt
+    me = E.data
+    bi = [i for i, m in enumerate(me.materials) if "Body" in m.name][0]
+    wi = [i for i, m in enumerate(me.materials) if "White_feather" in m.name]
+    bodyf = [p for p in me.polygons if p.material_index == bi]
+    vi = sorted({v for p in bodyf for v in p.vertices}); remap = {v: i for i, v in enumerate(vi)}
+    t = bvt.BVHTree.FromPolygons([me.vertices[v].co.copy() for v in vi], [tuple(remap[v] for v in p.vertices) for p in bodyf])
+    fv = {v for p in me.polygons if p.material_index in wi for v in p.vertices}
+    face_c = HC + F_HEAD * -0.01 + Vector((0, 0, 0.012))
+    R0, R1 = float(os.environ.get("PLUME_R0", "0.06")), float(os.environ.get("PLUME_R1", "0.10"))
+    moved = 0
+    for v in fv:
+        co = me.vertices[v].co
+        d = (co - face_c).length
+        if d > R1: continue
+        w = 1.0 if d < R0 else 1.0 - (d - R0) / (R1 - R0)
+        w = w * w * (3 - 2 * w) * 0.85
+        loc, n, i, dist = t.find_nearest(co)
+        if loc is None or dist > 0.03: continue
+        tgt = loc + n * 0.0015
+        me.vertices[v].co = co.lerp(tgt, w); moved += 1
+    if me.has_custom_normals: me.free_normals_split() if hasattr(me, "free_normals_split") else None
+    return moved
+
+def smooth_beak(BEAK, BF):
+    """close-ups: every beak piece gets Catmull-Clark (2 levels) with the fracture ring, the shell borders and the gape
+    edge creased, so the stump and the prosthetic subdivide to the same seam (0 gap) and the beak still meets the face;
+    the model's blurry beak texture is replaced by keratin"""
+    ker = BEAK["mats"]["ker"]
+    for k in ("full", "stump", "tip", "lower"):
+        o = BEAK[k]; me = o.data
+        bm = bmesh.new(); bm.from_mesh(me)
+        cl = bm.edges.layers.float.get("crease_edge") or bm.edges.layers.float.new("crease_edge")
+        n = 0
+        for e in bm.edges:
+            mats = {f.material_index for f in e.link_faces}
+            if e.is_boundary or len(mats) > 1:
+                e[cl] = 1.0; n += 1
+        for f in bm.faces: f.smooth = True
+        bm.to_mesh(me); bm.free()
+        if k != "tip": me.materials[0] = ker
+        ss = o.modifiers.new("smooth_keratin", 'SUBSURF'); ss.levels = 2; ss.render_levels = 2; ss.use_creases = True
+        ss.boundary_smooth = 'PRESERVE_CORNERS'
+        # subdivision before the armature
+        o.modifiers.move(o.modifiers.find("smooth_keratin"), 0)
+    return True
+
 def build_beak(BF, E=None):
     global L_UP, L_LO, X_BREAK
     MT = beak_materials()

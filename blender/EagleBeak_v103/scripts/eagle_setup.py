@@ -67,6 +67,7 @@ bpy.context.view_layer.update()
 BF = BeakFrame(E.data)
 BEAK = build_beak(BF, E)
 print("EYE_SKIN faces", clean_eyes(E))
+print("FACE_PLUMAGE verts", face_plumage(E, BF))
 RIG = build_rig(E, BF)
 for _o in (PERCH_BRANCH, PERCH_ROCK):
     _mw = _o.matrix_world.copy(); _o.parent = RIG; _o.matrix_parent_inverse = RIG.matrix_world.inverted(); _o.matrix_world = _mw
@@ -85,6 +86,7 @@ for k, bn in (("full", "head"), ("stump", "head"), ("tip", "pros"), ("palate", "
 for k in ("lower", "floor"):
     o = BEAK[k]; o.matrix_world = E.matrix_world.copy(); skin_to(o, RIG, "jaw")
 EYES = build_eyes(BF)
+smooth_beak(BEAK, BF)
 def bone_parent(obj, rig, bone):
     bpy.context.view_layer.update()
     mw = obj.matrix_world.copy()
