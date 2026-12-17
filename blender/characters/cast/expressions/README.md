@@ -63,3 +63,18 @@ A full run with renders takes about 17 min on 4 CPU cores (2 min build, 14 rende
   - SURPRISE's opening shows stretched, darkened lip texture, not teeth or tongue.
 - **BLINK** squeezes the painted eye into a lash line. It reads as closed but is not a modelled eyelid.
 - The texture edits live in a copied image, packed in the .blend. The GLB and its textures are untouched.
+
+## Cast status (all models, neutral-first v2, reviewed at 540 px and in 1080 px close-ups)
+Sheets: `<name>_contact_sheet_small.jpg` (full: `<name>_contact_sheet.png`). Only Benny (suit) and Leo have their .blend in the repo (as parts).
+For any other model, rebuild with `make_expressions.py` (about 2 min with `--no-render`). GLBs are on branch `claude/beautiful-ptolemy-c5vrcq`.
+
+| Model | Verdict | Notes |
+|---|---|---|
+| benny_walsh_suit | OK | Lips a bit full; small dark mouth-corner shadows |
+| leo_hartley | OK | Faint ridge where the smirk fold was; small brow notch on SAD at close range |
+| benny_walsh | OK | Lips soft; faint crease at one corner on SAD |
+| mia_chen | OK | Soft bulge beside the left mouth corner (her deep dimple), most visible in 3/4 |
+| harold_pickett | OK | Mouth under the moustache: SAD/SMILE carried by the moustache and brows; SURPRISE opening slightly blocky at its right end |
+| frank_doyle | OK, limited | Grin is sculpted deep into cheeks and jowls, so NEUTRAL still smiles; ANGRY/SMILE are mild |
+| cole_maddox | OK | Tiny dark speck under the chin in 3/4 SURPRISE |
+| adam_shah | NOT close-up ready | A hair lock lies on his right brow and deforms with SAD/SURPRISE/ANGRY; the right brow bends into an "M" on SURPRISE. Fine at wide/phone size only |
