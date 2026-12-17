@@ -98,10 +98,11 @@ def look_euler(loc, tgt, roll=0.0):
 def camera_from_keys(cam, keys, f0=1, f1=2574):
     """keys: list of (frame, (x,y,z), (tx,ty,tz), lens). Monotone cubic per channel, keyed every frame (level horizon)."""
     keys = sorted(keys, key=lambda k: k[0])
-    fr = [k[0] for k in keys]
-    ch = [pchip(fr, [k[1][i] for k in keys]) for i in range(3)]
-    ct = [pchip(fr, [k[2][i] for k in keys]) for i in range(3)]
-    cl = pchip(fr, [k[3] for k in keys])
+    kl = [k for k in keys if k[1] is not None]          # target-only keys (loc None) steer the aim, e.g. a level pan
+    fr = [k[0] for k in kl]; frt = [k[0] for k in keys]
+    ch = [pchip(fr, [k[1][i] for k in kl]) for i in range(3)]
+    ct = [pchip(frt, [k[2][i] for k in keys]) for i in range(3)]
+    cl = pchip(fr, [k[3] for k in kl])
     prev = None
     for f in range(f0, f1 + 1):
         loc = Vector([c(f) for c in ch]); tgt = Vector([c(f) for c in ct])
