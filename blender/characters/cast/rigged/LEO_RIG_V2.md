@@ -123,3 +123,49 @@ missing cloth.
 3. Have an artist hand-sculpt corrective shapes for T-pose, overhead and forward.
 
 Until then, stage Leo with his arms below shoulder height in close shots.
+
+## v4 (`leo_rigged_v4.blend`): review fixes (armpit hem, right fist, face)
+Builds on v3 (clavicle follow and shoulder correctives are kept). v2 and v3 stay in the folder untouched.
+Sheets: `leo_v4_rig_check_sheet.jpg`, `leo_v4_rig_check_closeups.jpg`, `leo_v4_face_sheet.jpg`, `leo_v4_shoulder_check.jpg`.
+
+1. **Sleeve hem.**
+   - The shirt is now cut from the arm along a straight ring at the hem, perpendicular to the upper arm.
+   - A navy fabric lip (1.3 mm) folds inside the sleeve, and a skin skirt continues the arm 12 mm up under the sleeve,
+     so no gap can show.
+   - Stray skin/navy faces on the wrong side of the hem were recoloured.
+   - Sleeve vertices are weighted to Upperarm, UpperarmTwist01 and Clavicle only, fading back to the smooth seam
+     weights near the shoulder (`s3_surgery.sleeve_hem_cut`).
+   - **Overhead, the hem is now a clean edge** with no tears or slits.
+2. **Right fist.**
+   - The fused right hand was replaced by the clean left hand, mirrored and aligned to the right wrist frame.
+   - It is stitched to the forearm with a triangle zipper; there are no open edges.
+   - Its weights were remapped L→R and re-solved with bone-heat (`s3_surgery.mirror_left_hand_to_right`).
+   - **Both fists are now clean.** A faint skin-tone line remains at the right wrist, where the mirrored hand's texture
+     meets the right forearm. It is visible only in close-up.
+3. **Face.**
+   - **Neutral:** the mouth corners are lowered to level and the baked smile creases are smoothed. The lip line is now
+     level. The painted cheek-crease shading in the texture still gives a slightly friendly read; a texture repaint
+     would remove it.
+   - **New composite keys that read at 1.0:**
+     - `happy`: broad smile, cheeks up, eyes squinted, upper lip lifted.
+     - `sad`: brows inner-up, mouth corners down, upper lids lowered, lower lip out.
+     - `angry`: brows hard down-in, lips pressed, nostrils flared, lids narrowed.
+   - All component keys are kept.
+   - **Real jaw bone `Jaw`:**
+     - It is a child of Head, pivots at the jaw hinge, and the lower face, lower teeth, tongue and lower mouth bag are
+       weighted to it.
+     - It can be animated directly.
+     - `vis_A`, `vis_E`, `vis_O` and `happy` add their opening through a driven helper, `Jaw_viseme`, via Copy Rotation
+       (ADD), so animators can still key the jaw freely.
+     - The old `jaw_open` key is removed (use the bone).
+
+**Honest verdict (v4):**
+| Area | Verdict |
+|---|---|
+| Overhead armpit / sleeve hem | **PASS**. The hem is clean. The shirt side under the arm still shows soft fabric folds overhead. |
+| Right fist | **PASS**. A faint wrist tone line shows in close-up only. |
+| Left fist | PASS |
+| Face: happy, sad, angry, surprised, blink, A/E/O/M | **PASS**, all distinct |
+| Jaw bone | PASS |
+| Neutral | **PASS with note**: the mouth line is level; the painted crease shading leaves a slight friendly look |
+| Shoulders (see `leo_v4_shoulder_check.jpg`) | Unchanged from v3: 45° down PASS, T-pose and forward WARN, overhead fabric stretch. The root cause is the Tripo arms-down mesh. |

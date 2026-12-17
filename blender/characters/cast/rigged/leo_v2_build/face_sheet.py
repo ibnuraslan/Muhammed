@@ -36,10 +36,10 @@ d = Vector((math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0))
 cam.location = C + d * 0.62; cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
 cd.dof.use_dof = False
 keys = lo.data.shape_keys.key_blocks
-EXPR = [('neutral', {}), ('happy', {'smile': 1, 'brows_up': 0.25, 'vis_E': 0.25}), ('sad', {'frown': 1, 'brows_sad': 1}),
-        ('angry', {'brows_angry': 1, 'frown': 0.35}), ('surprised', {'brows_up': 1, 'eyes_wide': 1, 'jaw_open': 0.45}),
+EXPR = [('neutral', {}), ('happy', {'happy': 1}), ('sad', {'sad': 1}),
+        ('angry', {'angry': 1}), ('surprised', {'brows_up': 1, 'eyes_wide': 1, 'vis_A': 0.6}),
         ('blink', {'blink_L': 1, 'blink_R': 1}), ('A', {'vis_A': 1}), ('E', {'vis_E': 1}), ('O', {'vis_O': 1}),
-        ('M', {'vis_M': 1}), ('sly_grin', {'smile_L': 1, 'brows_up': 0.2}), ('look_left', {})]
+        ('M', {'vis_M': 1}), ('sly_grin', {'smile_L': 1, 'brows_up': 0.2}), ('look_left', {}), ('jaw_bone', {})]
 only = a[3].split(',') if len(a) > 3 and a[3] else None
 for name, vals in EXPR:
     if only and name not in only: continue
@@ -51,6 +51,10 @@ for name, vals in EXPR:
         if name == 'look_left':
             pb.rotation_euler = (0, 0, 0)
             from mathutils import Matrix; M3 = arm.data.bones[side + '_Eye'].matrix_local.to_3x3(); pb.rotation_mode = 'QUATERNION'; pb.rotation_quaternion = (M3.inverted() @ Matrix.Rotation(math.radians(25), 3, 'Z') @ M3).to_quaternion()
+    jp = arm.pose.bones['Jaw']; jp.rotation_mode = 'QUATERNION'; jp.rotation_quaternion = (1, 0, 0, 0)
+    if name == 'jaw_bone':
+        from mathutils import Matrix; M3 = arm.data.bones['Jaw'].matrix_local.to_3x3()
+        jp.rotation_quaternion = (M3.inverted() @ Matrix.Rotation(math.radians(14), 3, 'Y') @ M3).to_quaternion()
     bpy.context.view_layer.update()
     sc.render.filepath = os.path.join(OUT, 'face_%s_%s.png' % (name, VIEW)); bpy.ops.render.render(write_still=True)
     print('FACE', name, flush=True)

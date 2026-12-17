@@ -114,6 +114,21 @@ for s in ('L', 'R'):
     sc_ = np.where(tot1 > 1e-6, tot0 / np.maximum(tot1, 1e-6), 1)
     for c in cols: W[:, gi[c]] *= np.where(region > 0, sc_, 1)
 log('shoulder/deltoid weights smoothed')
+# ---------- sleeve: Upperarm + Clavicle only (fades back to the smooth seam weights near the shoulder) ----------
+if 'sleeve' in me.attributes:
+    slv = np.zeros(n, np.float32); me.attributes['sleeve'].data.foreach_get('value', slv)
+    for s_ in ('L', 'R'):
+        S_, E_ = H(s_ + '_Upperarm'), H(s_ + '_Forearm'); d_ = E_ - S_
+        t_ = ((co - S_) @ d_) / (d_ @ d_)
+        sel = (slv > 0.5) & ((co[:, 1] > 0) == (s_ == 'L'))
+        strength = ss(0.28, 0.42, t_) * sel
+        allowed = [gi[s_ + '_Upperarm'], gi[s_ + '_UpperarmTwist01'], gi[s_ + '_Clavicle']]
+        tot = W.sum(1)
+        keepW = W[:, allowed].copy(); ks = keepW.sum(1)
+        tgt = np.zeros_like(W)
+        tgt[:, allowed] = np.where(ks[:, None] > 1e-6, keepW / np.maximum(ks, 1e-6)[:, None], np.array([1.0, 0, 0])[None, :]) * tot[:, None]
+        W[:] = W * (1 - strength[:, None]) + tgt * strength[:, None]
+        log(s_, 'sleeve verts restricted to Upperarm/Clavicle', int((strength > 0.5).sum()))
 # ---------- forearm band smoothing (Tripo zipper ridge micro-relief) ----------
 fw = W[:, gi['L_Forearm']] + W[:, gi['L_ForearmTwist01']] + W[:, gi['R_Forearm']] + W[:, gi['R_ForearmTwist01']]
 band = ((fw > 0.5) & (co[:, 2] > 0.505) & (co[:, 2] < 0.632)).astype(float)
