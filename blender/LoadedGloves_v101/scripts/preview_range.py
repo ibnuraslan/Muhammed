@@ -11,10 +11,10 @@ r.engine = 'CYCLES'; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
 r.use_simplify = True; r.simplify_subdivision_render = 0
 r.use_motion_blur = False; r.use_persistent_data = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'JPEG'
-r.use_stamp = True
+r.use_stamp = False   # no frame-number stamp in anything the client sees
 for k in ("date", "time", "render_time", "camera", "lens", "scene", "filename", "memory", "hostname", "marker", "sequencer_strip", "note", "frame_range"):
     if hasattr(r, "use_stamp_" + k): setattr(r, "use_stamp_" + k, False)
-r.use_stamp_frame = True; r.stamp_font_size = 18
+r.use_stamp_frame = False
 t = time.time()
 for f in range(f0, f1 + 1, step):
     sc.frame_set(f); r.filepath = f"{out.rstrip('/')}/f_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
