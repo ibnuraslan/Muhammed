@@ -128,17 +128,10 @@
 },
 {
 "sound": "step_concrete_tunnel_1.wav",
-"frame": 937,
+"frame": 939,
 "gain_db": -19,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
-},
-{
-"sound": "step_concrete_tunnel_2.wav",
-"frame": 959,
-"gain_db": -18,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
+"sync": 0.04,
+"note": "S5 crouch step (foot plant)"
 },
 {
 "sound": "car_overhead_rumble.wav",
@@ -149,25 +142,32 @@
 "note": "S5 car overhead"
 },
 {
+"sound": "step_concrete_tunnel_2.wav",
+"frame": 963,
+"gain_db": -18,
+"sync": 0.04,
+"note": "S5 crouch step (foot plant)"
+},
+{
 "sound": "step_concrete_tunnel_3.wav",
-"frame": 981,
+"frame": 987,
 "gain_db": -19,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
+"sync": 0.04,
+"note": "S5 crouch step (foot plant)"
 },
 {
 "sound": "step_concrete_tunnel_1.wav",
-"frame": 1003,
+"frame": 1011,
 "gain_db": -18,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
+"sync": 0.04,
+"note": "S5 crouch step (foot plant)"
 },
 {
 "sound": "step_concrete_tunnel_2.wav",
-"frame": 1025,
+"frame": 1035,
 "gain_db": -19,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
+"sync": 0.04,
+"note": "S5 crouch step (foot plant)"
 },
 {
 "sound": "car_overhead_rumble.wav",
@@ -178,38 +178,31 @@
 },
 {
 "sound": "step_concrete_tunnel_3.wav",
-"frame": 1047,
+"frame": 1059,
 "gain_db": -18,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
+"sync": 0.04,
+"note": "S5 crouch step (foot plant)"
 },
 {
 "sound": "step_concrete_tunnel_1.wav",
-"frame": 1069,
+"frame": 1083,
 "gain_db": -19,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
+"sync": 0.04,
+"note": "S5 crouch step (foot plant)"
 },
 {
 "sound": "step_concrete_tunnel_2.wav",
-"frame": 1091,
+"frame": 1107,
 "gain_db": -18,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
+"sync": 0.04,
+"note": "S5 crouch step (foot plant)"
 },
 {
 "sound": "step_concrete_tunnel_3.wav",
-"frame": 1113,
+"frame": 1131,
 "gain_db": -19,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
-},
-{
-"sound": "step_concrete_tunnel_1.wav",
-"frame": 1135,
-"gain_db": -18,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
+"sync": 0.04,
+"note": "S5 crouch step (foot plant)"
 },
 {
 "sound": "traffic_bed_loop.wav",
@@ -229,18 +222,11 @@
 "note": "S5 swing-around"
 },
 {
-"sound": "step_concrete_tunnel_2.wav",
-"frame": 1157,
-"gain_db": -19,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
-},
-{
-"sound": "step_concrete_tunnel_3.wav",
-"frame": 1179,
+"sound": "step_concrete_tunnel_1.wav",
+"frame": 1155,
 "gain_db": -18,
-"note": "S5 crouch step (foot plant)",
-"sync": 0.04
+"sync": 0.04,
+"note": "S5 crouch step (foot plant)"
 },
 {
 "sound": "car_passby_distant.wav",

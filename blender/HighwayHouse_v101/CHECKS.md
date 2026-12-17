@@ -31,9 +31,14 @@ Arm-to-torso hits in detail:
 - **S9:** the service-road asphalt was stretched, and Leo was too small in frame.
 - **S10:** the crane-up passed through empty grass. It now swings straight onto the ring.
 
+## Director review fixes (Dec 17, 00:25 review)
+- **S5 tunnel walk:** shallower crouch with a longer planted stride and relaxed arm swing, framed waist-up from the front (45 mm), so the knees are out of frame. A camera bake bug (the camera drifted ahead of Leo) is fixed. The tunnel point lights sat at head height and made his head glow; during S5 only they move to the side wall, so S9 is unchanged. Footstep SFX are re-synced to the new foot plants.
+- **S8 kitchen:** Leo sits in front of the window, so the DA KRAS FILMS truck passes behind him, the picture frame is on the wall beside him (his head turns to it as it falls) and the floor is real wood planks (Poly Haven `wood_floor`, CC0). Tighter framing, less ceiling.
+- Only S5 (917–1213) and S8 (1647–1889) were re-rendered, from the final file. The final file differs from the earlier builds only inside those two ranges.
+
 ## Known limits (not faults the checks flag)
 - Faces are the fixed Tripo expression. Emotion is staged with head angle, posture and framing.
 - Leo in the car (S10) is hard to see: the hatchback has dark glass and a minimal interior, so the "looks back" beat reads mainly from S9.
 - About 0.1 s of sky during the S5 swing to the house and about 0.2 s of grass slope during the S10 turn. Both are under the 0.25 s limit.
 - The SFX are now real CC0 recordings from the studio library. They were trimmed to their hits automatically and were not listened to by a person here, so give them a listen.
-- The walks are procedural keys with planted feet (no mocap is available offline here).
+- The walks are procedural keys with planted feet (no mocap is available offline here). In S5 Leo is backlit and darker as he nears the bright pipe exit.

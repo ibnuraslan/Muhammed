@@ -31,7 +31,7 @@ American House by AleixoAlonso · Generic Toyama XR Sedan by mk2design · Generi
 | tex_concrete | tex_concrete | Rob Tuytel | CC0 (Poly Haven) | https://polyhaven.com/a/concrete_floor_01 |
 | tex_grass | tex_grass | Charlotte Baglioni | CC0 (Poly Haven) | https://polyhaven.com/a/leafy_grass |
 | tex_plaster | tex_plaster | Rob Tuytel | CC0 (Poly Haven) | https://polyhaven.com/a/white_plaster_02 |
-| Laminate Floor 02 | kitchen floor texture | Dario Barresi, Charlotte Baglioni | CC0 (Poly Haven) | https://polyhaven.com/a/laminate_floor_02 |
+| Wood Floor | kitchen floor texture | Dimitrios Savva | CC0 (Poly Haven) | https://polyhaven.com/a/wood_floor |
 
 ## Other
 - Cast: Leo Hartley and Benny Walsh (suit) are the studio's own Tripo models (blender/characters/cast/models/).
