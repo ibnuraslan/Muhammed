@@ -1,0 +1,8 @@
+/tmp/claude-0/s/727027776475/scratchpad/prev3/C27_FortyFruitTree_v101_preview.mp4
+  pass mean saturation: 0.809 (reference ≥ 0.3)
+  pass share of vivid pixels (sat>0.5): 0.921 (reference ≥ 0.15)
+  pass contrast (luma std): 0.200 (reference ≥ 0.185)
+  low  share of bright highlights (luma>0.85): 0.002 (reference ≥ 0.003)
+  pass mean brightness: 0.343 (reference ≥ 0.3)
+  pass frames with cool sky/teal-blue present: 92% (reference ≥ 25%, median 59%)
+  => PASS (4/5 style metrics; 10/12 reference videos score 4-5/5, our rejected C32 scored 0/5)
