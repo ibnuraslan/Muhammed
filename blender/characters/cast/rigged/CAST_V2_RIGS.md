@@ -94,3 +94,11 @@ Scripts and configs are in `cast_v2_build/` (s1_mesh → s2_bake → [s2c_split,
 ## Not done / known limits
 - No walk *cycle* or mocap clip was run through the rigs; only FK test poses were checked. The skeleton names are Mixamo, so retarget with a rest-pose-aware tool.
 - Overhead arm poses in close-up, tight fists, and the trouser crotch in a deep squat are limited by the arms-down, fused Tripo geometry. The real fix is regenerating the model in a T/A-pose with fitted sleeves.
+
+## Face v2 (Dec 17, 19:30 UTC, after review): same files, object, bone and key names
+- **happy, sad, regret, smile, frown, stubborn, surprised:** the mouth is now sculpted as one smooth arc (a |u|^p profile across the mouth width) that moves both lips identically. The lines are smooth, symmetric and sealed, with no "~" waves.
+- **happy:** a closed-mouth friendly smile with cheeks up and a lower-lid squint. The jaw no longer opens on happy.
+- **angry:** much stronger. Brows hard down and pinched (crease between them), nostrils flared, lips pressed. Reads at 1.0. Checked at 1.0 and 1.4.
+- **Teeth:** the arc is narrower (±52°) so it stays inside the corners. The salesperson still shows a few small tooth fragments in A at close range (WARN).
+- **Salesperson brows:** brow motion fades out next to the glasses frame. In surprised, a small mark remains at the top-right frame corner (WARN, close-up only).
+- **Main shirt in the squat:** the corrective smooth on the shirt went from 10 to 30 iterations. Fewer specks, but a few dark fold marks remain on the chest in macro (WARN).
