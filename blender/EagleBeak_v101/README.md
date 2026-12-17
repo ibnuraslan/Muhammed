@@ -40,7 +40,7 @@ Status: **ON HOLD: preview only** (client: preview tonight, no full renders).
   the torn chunk reads as a thin sliver for ~0.5 s; the enclosure fence carries barbed wire.
 
 ## Director fixes (Dec 16, 23:50 UTC)
-- Preview has no frame stamp (render stamp off; unchanged frames 1–963 cleaned by cropping the stamp band, 965–1735 re-rendered at 2 spp).
+- Preview has no frame stamp: every frame re-rendered with the render stamp off (2 spp + OIDN), no cropping.
 - S9 rebuilt: no fence, no ground plane, no post. She stands on her perch against the sky gradient with a trout held in her beak,
   shakes and tears at it, tilts back and swallows it, then a push-in on her head lifting proudly on "normally again"
   (the scan's wings cannot spread, so this replaces the wing spread).
