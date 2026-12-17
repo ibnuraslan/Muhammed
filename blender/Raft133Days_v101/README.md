@@ -38,9 +38,12 @@ $B -b set.blend --python scripts/03_anim.py -- Raft133Days_v101_60fps.blend
 ## Preview (watched start to finish, Dec 17 2026)
 `preview/Raft133Days_v101_preview.mp4`: 540×960, 30 fps, 39.33 s, client VO + on-screen SFX (`vo/Raft133Days_v101_VO_SFX.mp3`).
 - Rendered with `scripts/preview540.py` (Cycles 4 samples + OIDN) from this package in the AgX Punchy look, then graded in post for the
-  director's deadline (no full re-render): `ffmpeg eq=contrast=1.32:brightness=0.02:saturation=0.85, curves all 0/0 0.5/0.54 0.78/0.94 1/1`.
+  director's deadline (no full re-render), after the director's review: 4 % top-anchored crop-zoom (removes the frame-number stamp),
+  `eq=contrast=1.18:brightness=0.02:saturation=0.80, curves all 0/0.04 0.5/0.53 0.8/0.93 1/1` (eased: lifted shadows, less orange skin).
+  Re-cut ending: the last 1.33 s (preview frames 1101–1180) hold the hand clasp in slow motion (frames 1101–1127 stretched) instead of the tilt to the tin;
+  the .blend still has the tilt to the torch (frames 2200–2360), so trim or re-time it for the final if the client prefers the preview ending.
   The .blend carries AgX High Contrast for the final render (it passed the gate 4/5 on a 24-frame test); the preview grade is close but not identical.
-- `style/style_check.py` on the preview MP4: **PASS 5/5** (sat 0.666, vivid 0.733, contrast 0.204, highlights 4.1 %, brightness 0.407, cool blue 95 %).
+- `style/style_check.py` on the preview MP4: **PASS 4/5** (sat 0.553, vivid 0.584, contrast 0.182 (low), highlights 0.5 %, brightness 0.433, cool blue 95 %).
 - Checks on the package: limb_check: no limb through a body. The remaining ARMBODY hits are 2–6 points of the upper arm next to the
   shoulder/torso, checked by eye as adjacency, not penetration. clip_scan "self" hits are hands resting on the thighs (kneeling, standing).
   body_prop_cross: the right hand around the tin handle is intended contact; the drying line was raised clear of his head and chest.
@@ -50,5 +53,4 @@ $B -b set.blend --python scripts/03_anim.py -- Raft133Days_v101_60fps.blend
 - The camera passes close to a pole in two transitions (film ~3.8 s and ~16.8 s); a pole briefly crosses in front of Leo.
 - Leo holds still ~1.3 s at "dried the meat in the sun" and ~1.5 s after the shark lands.
 - Sky-only frames at the flashback transition last ~0.33 s (rule: 0.25 s).
-- The final tilt ends on the tin and Leo's feet; the torch reads small.
 - Tripo arm textures show a pale seam on the inner forearm in close-ups.
