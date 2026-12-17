@@ -582,7 +582,7 @@ for f in range(2089, 2791, 12):
 for f in range(1117, 2791, 6):
     place_rig(LEO, f, 0.0 + 0.15 * math.sin(f / 90), LY[f], yaw=0.04 * math.cos(f / 90))
 # blast: thrown up and back, lands lying on his back (face up) f2790-2840
-LIE = {'pelvis': [('X', 0)], 'uarm.L': [('Y', -35), ('X', -10)], 'farm.L': [('X', -35)], 'uarm.R': [('Y', 25), ('X', -15)], 'farm.R': [('X', -60)],
+LIE = {'pelvis': [('X', 0)], 'uarm.L': [('Y', -10), ('X', -8)], 'farm.L': [('X', -25)], 'uarm.R': [('Y', 8), ('X', -12)], 'farm.R': [('X', -40)],
        'thigh.L': [('X', -12)], 'shin.L': [('X', 20)], 'thigh.R': [('X', -35), ('Y', 6)], 'shin.R': [('X', 55)], 'neck': [('X', 8)], 'head': [('X', 4)]}
 set_pose(LEO, poselib.TUCK, 2790)
 set_pose(LEO, {'uarm.L': [('Y', -60)], 'uarm.R': [('Y', 60)], 'thigh.L': [('X', -40)], 'thigh.R': [('X', -20)], 'shin.L': [('X', 40)], 'shin.R': [('X', 30)]}, 2805)
@@ -908,7 +908,7 @@ EYE.rotation_mode = 'XYZ'
 for f, rx, rz in ((1070, 0, 0), (1092, 0.03, -0.05), (1110, 0, 0), (3097, 0, 0), (3130, 0.04, 0.06), (3160, -0.02, -0.04), (3195, 0.03, 0.02), (3230, 0, -0.06), (3270, 0.04, 0.04), (3310, -0.02, 0.0), (3350, 0.02, 0.05)):
     EYE.rotation_euler = (rx, 0, rz); EYE.keyframe_insert('rotation_euler', frame=f)
 
-key_vis(EYE, [(1066, 1118), (3092, 3384)]); key_vis(pup, [(1066, 1118), (3092, 3384)])
+key_vis(EYE, [(1066, 1110), (3092, 3212)]); key_vis(pup, [(1066, 1110), (3092, 3212)])
 for m in EYE.data.materials:
     if m and 'aiStandard' in m.name:
         nt = m.node_tree
@@ -923,11 +923,11 @@ for m in EYE.data.materials:
 EYEL = bpy.data.objects.new("EyeFill", bpy.data.lights.new("EyeFill", 'AREA')); link(EYEL)
 EYEL.data.energy = 0.9; EYEL.data.size = 0.04; EYEL.data.shape = 'DISK'; EYEL.data.color = (1.0, 0.93, 0.85)
 EYEL.location = ES + Vector((0.05, -0.12, 0.08)); EYEL.rotation_euler = (math.radians(-60), 0, math.radians(20))
-key_vis(EYEL, [(1066, 1118), (3092, 3384)])
+key_vis(EYEL, [(1066, 1110), (3092, 3212)])
 EYEL2 = bpy.data.objects.new("EyeFill2", bpy.data.lights.new("EyeFill2", 'AREA')); link(EYEL2)
 EYEL2.data.energy = 0.35; EYEL2.data.size = 0.05; EYEL2.data.shape = 'DISK'; EYEL2.data.color = (0.85, 0.93, 1.0)
 EYEL2.location = ES + Vector((-0.1, -0.1, -0.03)); EYEL2.rotation_euler = (math.radians(-95), 0, math.radians(-45))
-key_vis(EYEL2, [(1066, 1118), (3092, 3384)])
+key_vis(EYEL2, [(1066, 1110), (3092, 3212)])
 for _l in (EYEL, EYEL2):
     _c = _l.constraints.new('TRACK_TO'); _c.target = EYE; _c.track_axis = 'TRACK_NEGATIVE_Z'; _c.up_axis = 'UP_Y'
 _pb = pup.data.materials[0].node_tree.nodes['Principled BSDF']; _pb.inputs['Roughness'].default_value = 0.5; _pb.inputs['Specular IOR Level'].default_value = 0.05; _pb.inputs['Base Color'].default_value = (0, 0, 0, 1)
@@ -948,12 +948,25 @@ cr = bpy.context.active_object; cr.name = "Crater"; cr.scale = (1.3, 1.1, 0.12)
 cr.data.materials.append(mat("CraterSnow", (0.6, 0.66, 0.75, 1), rough=0.6))
 for c in list(cr.users_collection): c.objects.unlink(cr)
 cProps.objects.link(cr); key_vis(cr, [])   # crater read as a floating disc in the top-down shot: not shown
-burst((0.1, YM, terrain_h(0.1, YM) + 0.1), 2790, 900, 4, 17, 1.0, 0.022, life=120, spread=0.3, name="geyser")
-burst((0.1, YM, terrain_h(0.1, YM) + 0.1), 2791, 300, 3, 8, 0.7, 0.025, life=110, spread=1.0, name="spray")
+burst((0.1, YM, terrain_h(0.1, YM) + 0.1), 2790, 900, 4, 17, 1.0, 0.045, life=120, spread=0.35, name="geyser")
+burst((0.1, YM, terrain_h(0.1, YM) + 0.1), 2791, 300, 3, 9, 0.7, 0.04, life=110, spread=1.0, name="spray")
+_dirtm = mat("Dirt", (0.16, 0.09, 0.05, 1), rough=0.8)
+_before = set(bpy.data.objects)
+burst((0.1, YM, terrain_h(0.1, YM) + 0.1), 2790, 160, 4, 12, 1.0, 0.04, life=100, spread=0.5, name="dirt")
+for _o in set(bpy.data.objects) - _before:
+    _o.data = _o.data.copy() if False else _o.data
+    _o.material_slots[0].link = 'OBJECT'; _o.material_slots[0].material = _dirtm
+bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1.0, location=(0.1, YM, terrain_h(0.1, YM) + 0.4))
+_core = bpy.context.active_object; _core.name = "BlastCore"; _core.data.materials.append(mat("BlastCore", (1, 0.7, 0.35, 1), emit=((1, 0.55, 0.2, 1), 6)))
+for c in list(_core.users_collection): c.objects.unlink(_core)
+cFX.objects.link(_core)
+for f, sc_ in ((2789, 0.01), (2790, 0.25), (2792, 0.45), (2795, 0.2), (2797, 0.01)):
+    _core.scale = (sc_, sc_, sc_ * 1.6); _core.keyframe_insert('scale', frame=f)
+key_vis(_core, [(2790, 2796)])
 # blast flash: a short warm core light
 fl = bpy.data.objects.new("BlastLight", bpy.data.lights.new("BlastLight", 'POINT')); cFX.objects.link(fl)
 fl.location = (0.1, YM, 1.0); fl.data.color = (1, 0.7, 0.4); fl.data.shadow_soft_size = 0.5
-for f, e in ((2789, 0), (2790, 12000), (2793, 5000), (2797, 0)):
+for f, e in ((2789, 0), (2790, 30000), (2793, 12000), (2799, 0)):
     fl.data.energy = e; fl.data.keyframe_insert('energy', frame=f)
 # snapped ski half lying near Leo
 sk = make_ski("BrokenSki"); sk.scale = (1, 0.5, 1); sk.location = (2.3, YL + 1.2, terrain_h(2.3, YL + 1.2) + 0.01); sk.rotation_euler = (0, 0.05, 1.1)
@@ -998,12 +1011,10 @@ HEAD_MY = math.pi / 2   # local -X -> world -Y
 pkey(3300, (-40, YL + 160, 60), HEAD_MY + 0.25)
 pkey(3420, (-14, YL + 40, 32), HEAD_MY + 0.2, bank=math.radians(-25))
 pkey(3470, (-2, YL - 5, 22), HEAD_MY, bank=math.radians(-35))
-pkey(3505, (3, YL - 30, 7), HEAD_MY - 0.05, bank=math.radians(-8), pitch=math.radians(-4))
-pkey(3535, (4, YL - 48, 1.4 + terrain_h(4, YL - 48)), HEAD_MY, pitch=math.radians(3))
-pkey(3570, (5, YL - 58, 1.4 + terrain_h(5, YL - 58)), HEAD_MY + 0.9)
-pkey(3610, (5.0, YL - 30, 1.4 + terrain_h(5.0, YL - 30)), HEAD_MY + 2.6)
-pkey(3650, (3.6, YL - 13, 1.4 + terrain_h(3.6, YL - 13)), HEAD_MY + 1.75)
-pkey(3708, (3.4, YL - 12, 1.4 + terrain_h(3.4, YL - 12)), HEAD_MY + 1.6)
+pkey(3500, (3, YL - 40, 7), HEAD_MY + 0.1, bank=math.radians(-8), pitch=math.radians(-4))
+pkey(3530, (3.5, YL - 22, 1.4 + terrain_h(3.5, YL - 22)), HEAD_MY + 0.4, pitch=math.radians(3))
+pkey(3565, (3.4, YL - 12, 1.4 + terrain_h(3.4, YL - 12)), HEAD_MY + 1.57)
+pkey(3708, (3.4, YL - 11.8, 1.4 + terrain_h(3.4, YL - 11.8)), HEAD_MY + 1.57)
 key_vis(PLANE, [(3300, 3708)])
 for o in pl: key_vis(o, [(3300, 3708)])
 if PROP:
@@ -1011,7 +1022,7 @@ if PROP:
     PROP.keyframe_insert('rotation_euler', frame=3300); PROP.rotation_euler.x += 380 * 2 * math.pi / 60 * 0 + 900; PROP.keyframe_insert('rotation_euler', frame=3708)
     interp(PROP, 'LINEAR', 'rotation')
 # landing spray
-burst((4, YL - 48, terrain_h(4, YL - 48)), 3535, 90, 2, 6, 0.6, 0.05, life=60, spread=1.0, name="landspray")
+burst((3.5, YL - 22, terrain_h(3.5, YL - 22)), 3530, 90, 2, 6, 0.6, 0.05, life=60, spread=1.0, name="landspray")
 # rescuer glove (second copy of the glove, brown leather) reaching toward the lens at the end
 RG = GLOVE.copy(); RG.data = GLOVE.data; RG.name = "RescuerGlove"; cProps.objects.link(RG); RG.parent = None; RG.animation_data_clear()
 key_vis(RG, [(3640, 3708)])
@@ -1078,10 +1089,10 @@ ck(1070, Vector((0.34, 0.52, 1.92)), Vector((3.2, -0.6, 1.5)), 45)             #
 ck(1071, ES + Vector((0.0, -0.06, 0.01)), ES + Vector((-0.09, 0.0, 0.0)), 85)  # (jump) whip lands on the eye
 for f, dist in ((1078, 0.052), (1104, 0.036)):
     ck(f, ('EYE', dist), ('EYE', 0), 85)
-ck(1114, ES + Vector((0.0, -0.04, 0.0)), ES + Vector((0.0, 0.25, 0.75)), 85)   # tilt up into the sky
-ck(1115, Lp(1115, 0.9, -2.2, 0.9), Lp(1115, 0, -3.0, 7.0), 30)                 # (jump) sky match: down to Leo launching
-ck(1145, Lp(1145, 1.4, -2.6, 1.3), Lp(1145, 0, 0, 1.0), 28)
-JUMPS = [1070, 1114, 3096, 3380]
+ck(1110, ES + Vector((0.0, -0.04, 0.0)), ES + Vector((0.0, 0.12, 0.3)), 85)   # quick tilt up
+ck(1111, Lp(1111, 0.9, -2.2, 0.9), Lp(1111, 0, -3.0, 1.9), 30)                 # (jump) sky+trees: down to Leo launching
+ck(1135, Lp(1135, 1.4, -2.6, 1.3), Lp(1135, 0, 0, 1.0), 28)
+JUMPS = [1070, 1110, 3096, 3212]
 # B3 chase
 ck(1180, Lp(1180, 1.6, -5.0, 1.0), Lp(1180, 0, 3, 1.1), 28)
 ck(1260, Lp(1260, 0.6, -1.5, 5.5), Lp(1260, 0, 1.5, 0.8), 24)
@@ -1110,18 +1121,21 @@ ck(2930, Vector((LIE_LOC[0] + 0.8, YL - 1.5, 3.5)), Vector((LIE_LOC[0], YL - 0.4
 ck(3000, Vector((LIE_LOC[0] + 0.3, YL - 0.6, 2.6)), Vector((LIE_LOC[0], YL - 0.5, 0.2)), 32)
 ck(3060, Vector((LIE_LOC[0] + 0.1, YL - 0.9, 1.2)), Vector((LIE_LOC[0], YL - 0.8, 0.2)), 40)
 HEADW = Vector((LIE_LOC[0] - 1.72 * math.sin(0.5), YL + 1.72 * math.cos(0.5), LIE_LOC[2] + 0.05))
-ck(3090, HEADW + Vector((0.15, -0.35, 0.55)), HEADW, 40)
-ck(3096, HEADW + Vector((0.13, -0.3, 0.48)), HEADW + Vector((2.8, -0.4, 0.0)), 45)  # whip
+ck(3096, Vector((LIE_LOC[0] + 0.15, YL - 0.9, 1.15)), Vector((LIE_LOC[0] + 3.0, YL - 1.0, 0.3)), 45)  # whip (away from his face)
 ck(3097, ES + Vector((0.0, -0.06, 0.01)), ES + Vector((-0.09, 0, 0)), 85)          # (jump)
-for f, dist in ((3106, 0.05), (3250, 0.045), (3354, 0.042)):
+for f, dist in ((3106, 0.055), (3200, 0.042)):
     ck(f, ('EYE', dist), ('EYE', 0), 85)
-ck(3380, ES + Vector((0.0, -0.04, 0.0)), ES + Vector((0.0, 0.25, 0.75)), 85)
-ck(3381, Vector((LIE_LOC[0] + 0.2, YL - 0.6, 1.5)), Vector((-8, YL + 40, 34)), 30)  # (jump) sky match, plane appears
+ck(3212, ES + Vector((0.0, -0.04, 0.0)), ES + Vector((0.0, 0.2, 0.5)), 85)          # quick tilt up
+ck(3213, Vector((LIE_LOC[0] + 0.25, YL - 0.7, 2.2)), Vector((LIE_LOC[0] - 0.4, YL + 2.5, 3.2)), 30)  # (jump) sky+trees
+_mid = (Vector(LIE_LOC) + HEADW) / 2
+ck(3245, _mid + Vector((0.3, -0.5, 3.0)), _mid + Vector((0, 0, -0.1)), 30)  # down to him lying, waiting
+ck(3340, _mid + Vector((0.25, -0.4, 2.6)), _mid + Vector((0, 0, -0.1)), 32)
+ck(3381, Vector((LIE_LOC[0] + 0.2, YL - 0.6, 1.5)), Vector((-8, YL + 40, 34)), 30)  # tilt up: plane appears
 ck(3400, Vector((LIE_LOC[0] + 0.2, YL - 0.6, 1.6)), Vector((-6, YL + 30, 30)), 30)
 ck(3470, Vector((LIE_LOC[0] + 0.2, YL - 0.6, 1.4)), Vector((-2, YL - 5, 22)), 26)
-ck(3530, Vector((LIE_LOC[0] + 0.5, YL - 1.5, 0.9)), Vector((4, YL - 42, 3)), 30)
-ck(3580, Vector((LIE_LOC[0] + 0.4, YL - 1.2, 0.5)), Vector((5, YL - 55, 1.6)), 32)
-ck(3640, Vector((LIE_LOC[0] + 0.3, YL - 1.0, 0.45)), Vector((4.0, YL - 16, 1.4)), 30)
+ck(3530, Vector((LIE_LOC[0] + 0.5, YL - 1.5, 0.9)), Vector((3.5, YL - 22, 2.0)), 30)
+ck(3570, Vector((LIE_LOC[0] + 0.35, YL - 1.1, 0.5)), Vector((3.4, YL - 12, 1.35)), 30)
+ck(3640, Vector((LIE_LOC[0] + 0.3, YL - 1.0, 0.45)), Vector((3.4, YL - 12, 1.3)), 30)
 ck(3708, Vector((LIE_LOC[0] + 0.3, YL - 1.05, 0.47)), Vector((3.4, YL - 12, 1.3)), 30)
 # follow-cam: dense keys as offsets from Leo, so the camera keeps pace with him between framings
 for (f0, c0, t0, l0), (f1, c1, t1, l1) in zip(RELK, RELK[1:]):
@@ -1146,7 +1160,7 @@ camE = Vector((LIE_LOC[0] + 0.3, YL - 1.0, 0.45))
 RG.rotation_mode = 'XYZ'
 _fw = (Vector((3.4, YL - 12, 1.3)) - camE).normalized(); _rt = _fw.cross(Vector((0, 0, 1))).normalized(); _up = _rt.cross(_fw)
 for f, d, up in ((3640, 0.95, 0.28), (3680, 0.6, 0.1), (3708, 0.5, 0.06)):
-    RG.location = camE + _fw * d - _rt * 0.13 + _up * (up - 0.16); RG.rotation_euler = (math.radians(-90), 0, math.radians(180)); RG.keyframe_insert('location', frame=f); RG.keyframe_insert('rotation_euler', frame=f)
+    RG.location = camE + _fw * d - _rt * 0.2 + _up * (up - 0.24); RG.rotation_euler = (math.radians(-90), 0, math.radians(180)); RG.keyframe_insert('location', frame=f); RG.keyframe_insert('rotation_euler', frame=f)
 
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("BUILD_OK", OUT, "YM", YM, "YL", YL)
