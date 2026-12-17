@@ -67,6 +67,17 @@ mx2 = N.new('ShaderNodeMix'); mx2.data_type = 'RGBA'; L.new(yellow, mx2.inputs[0
 L.new(mx2.outputs[2], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.55
 # edge faces of the deck / embankment cut faces read as soil (material index 1 set in GN by normal)
 M_DECK = m
+m, N, L, p = mat_nodes('MAT_embank')
+tc = N.new('ShaderNodeTexCoord'); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.6; nz.inputs['Detail'].default_value = 6
+L.new(tc.outputs['Object'], nz.inputs['Vector'])
+r1 = N.new('ShaderNodeValToRGB'); r1.color_ramp.elements[0].color = (*srgb('B87A45'), 1); r1.color_ramp.elements[1].color = (*srgb('D69A5E'), 1)
+r2 = N.new('ShaderNodeValToRGB'); r2.color_ramp.elements[0].color = (*srgb('4E7F38'), 1); r2.color_ramp.elements[1].color = (*srgb('6E9A4A'), 1)
+L.new(nz.outputs['Fac'], r1.inputs[0]); L.new(nz.outputs['Fac'], r2.inputs[0])
+gv = N.new('ShaderNodeValue'); gv.name = 'GRASS'; gv.outputs[0].default_value = 0.0
+mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(gv.outputs[0], mx.inputs[0]); L.new(r1.outputs[0], mx.inputs[6]); L.new(r2.outputs[0], mx.inputs[7])
+L.new(mx.outputs[2], p.inputs['Base Color']); p.inputs['Roughness'].default_value = 0.85
+bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.25; L.new(nz.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
+M_EMBANK = m
 
 # ---------------- road profiles (closed polys in XY plane; Curve to Mesh uses profile X across, Y up)
 def poly_profile(name, pts):
@@ -154,7 +165,7 @@ def catmull(ctrl, step=1.0):
 def poly_curve(name, pts, coll_=C_ROAD):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'
     sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
-    for i, p in enumerate(pts): sp.points[i].co = (p.x, p.y, 0, 1)
+    for i, p in enumerate(pts): sp.points[i].co = (p.x, p.y, p.z, 1)
     o = bpy.data.objects.new(name, cu); coll_.objects.link(o); return o
 XB = 28.0
 BR_ctrl = [(0, -74), (6, -62), (17, -46), (26, -24), (XB, -6), (XB, 6), (26, 24), (17, 46), (6, 62), (0, 74)]
@@ -169,12 +180,16 @@ centre = {
 # dense resample of straight trunks so trim is smooth
 for k in ('TS', 'TN'):
     a_, b_ = centre[k]; n = int((b_ - a_).length / 2)
-    centre[k] = [a_.lerp(b_, i / n) for i in range(n + 1)]
+    centre[k] = [Vector((a_.x, a_.y, 0)).lerp(Vector((b_.x, b_.y, 0)), i / n) for i in range(n + 1)]
+def hfac(x, y):
+    d = math.hypot(x, y - 4.0); t = max(0.0, min(1.0, (72.0 - d) / 30.0)); return t * t * (3 - 2 * t)
+for k in list(centre):
+    centre[k] = [Vector((p.x, p.y, H * (hfac(p.x, p.y) - 1.0) + 0.03)) for p in centre[k]]
 ROAD = {}
 zoff = {'TS': 0.0, 'BL': 0.004, 'BR1': 0.008, 'BRG': 0.008, 'BR2': 0.008, 'TN': 0.0}
 for k, pts in centre.items():
     cl = poly_curve('CL_' + k, pts); cl.hide_render = True
-    for part, prof, mat in (('EMB', P_EMB, M_SOIL), ('DECK', P_DECK, M_DECK)):
+    for part, prof, mat in (('EMB', P_EMB, M_EMBANK), ('DECK', P_DECK, M_DECK)):
         o = poly_curve(f'RD_{k}_{part}', pts); o.location.z = zoff[k] + (0.0 if part == 'EMB' else 0.0)
         md = o.modifiers.new('GN', 'NODES'); md.node_group = GN
         gn_set(o, 'Profile', prof); gn_set(o, 'Progress', 1.0); gn_set(o, 'Start', 0.0)
@@ -246,6 +261,25 @@ for nm, x0, x1 in (('TUN_ramp_in', 12.2, 15.2), ('TUN_ramp_out', 40.4, 43.4)):
     bm.faces.new(top)
     me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(nm, me); C_TUN.objects.link(o)
     me.materials.append(M_CONC)
+def headwall(name, x, face):
+    bm = bmesh.new()
+    def box(cx, cy, cz, sx, sy, sz):
+        vv = bmesh.ops.create_cube(bm, size=1.0)['verts']; bmesh.ops.scale(bm, vec=(sx, sy, sz), verts=vv); bmesh.ops.translate(bm, vec=(cx, cy, cz), verts=vv)
+    T = 0.35
+    box(x, -2.55, 1.6, T, 2.1, 3.2); box(x, 2.55, 1.6, T, 2.1, 3.2)       # side piers
+    box(x, 0.0, 2.95, T, 3.0, 0.7)                                         # lintel above the opening
+    box(x + face * 0.05, 0.0, 3.36, T + 0.2, 7.4, 0.16)                    # coping
+    for sgn in (-1, 1):                                                    # wing walls splayed outward
+        vv = bmesh.ops.create_cube(bm, size=1.0)['verts']; bmesh.ops.scale(bm, vec=(2.6, 0.3, 2.2), verts=vv)
+        bmesh.ops.rotate(bm, verts=vv, cent=(0, 0, 0), matrix=__import__('mathutils').Matrix.Rotation(sgn * face * math.radians(-30), 3, 'Z'))
+        bmesh.ops.translate(bm, vec=(x + face * 1.1, sgn * 4.35, 1.1), verts=vv)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); C_TUN.objects.link(o); me.materials.append(M_CONC)
+    bv = o.modifiers.new('bevel', 'BEVEL'); bv.width = 0.03; bv.segments = 2
+    return o
+HW_IN = headwall('TUN_head_in', 15.2 - 0.18, -1); HW_OUT = headwall('TUN_head_out', 40.4 + 0.18, 1)
+for hw in (HW_IN, HW_OUT):
+    cm = hw.modifiers.new('cut', 'BOOLEAN'); cm.object = cut; cm.operation = 'DIFFERENCE'; cm.solver = 'EXACT'
 # tunnel lights (warm strips on the ceiling) so the walk inside reads
 for i, x in enumerate(TUN_X):
     bpy.ops.object.light_add(type='AREA', location=(x, 0.0, 2.3)); l = bpy.context.object; l.name = f'TUN_light_{i}'

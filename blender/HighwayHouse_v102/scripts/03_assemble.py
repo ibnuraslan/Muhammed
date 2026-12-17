@@ -176,7 +176,8 @@ WORKERS = [  # asset, x, y, z, yaw, visible from, to, phase
 for i, (asset, x, y, z, yaw, f0, f1, ph) in enumerate(WORKERS):
     root, objs = copy_asset(asset, f'WK{i}_{asset}', C_MACH)
     if root is None: continue
-    root.location = (x, y, z); root.rotation_euler = (0, 0, math.radians(yaw))
+    dd = math.hypot(x, y - 4.0); hh = max(0.0, min(1.0, (72.0 - dd) / 30.0)); hh = hh * hh * (3 - 2 * hh)
+    root.location = (x, y, z + 2.9 * (hh - 1.0) + 0.03); root.rotation_euler = (0, 0, math.radians(yaw))
     for o in objs.values():
         if o.type == 'ARMATURE' and o.animation_data and o.animation_data.action:
             act = o.animation_data.action; o.animation_data.action = None
@@ -280,7 +281,7 @@ for i in range(6):
     o = bpy.data.objects[f'TUN_{i}']
     key_hide(o, 1, True)
     if i != 2: key_hide(o, 720, False)
-for nm in ('TUN_ramp_in', 'TUN_ramp_out'):
+for nm in ('TUN_ramp_in', 'TUN_ramp_out', 'TUN_head_in', 'TUN_head_out'):
     key_hide(bpy.data.objects[nm], 1, True); key_hide(bpy.data.objects[nm], 720, False)
 # textured grass from the library (v101 Poly Haven leafy_grass), toned to the style
 mc = None   # boxes have no UVs: keep the procedural concrete (01_set), toned darker there

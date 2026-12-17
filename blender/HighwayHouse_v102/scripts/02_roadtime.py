@@ -64,6 +64,10 @@ for ob in R.values():
             if 'Socket' in fc.data_path:
                 pass
 
+# embankment slopes grass over during the S5-S6 time-lapse (landscaping)
+em = bpy.data.materials['MAT_embank']; gv = em.node_tree.nodes['GRASS']
+for f, v in ((1, 0.0), (790, 0.0), (900, 1.0)):
+    gv.outputs[0].default_value = v; gv.outputs[0].keyframe_insert('default_value', frame=f)
 # day/night: NIGHT value in world 1578->1630 up, 1890->1935 down
 w = sc.world; nv = w.node_tree.nodes['NIGHT']
 def nk(f, v):

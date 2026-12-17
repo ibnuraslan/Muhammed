@@ -65,19 +65,35 @@ for i in range(6):
 for x, y in ((-12.5, -12.0), (12.0, 16.0), (-12.0, 19.5)):
     inst(rnd.choice(['TREE_C', 'TREE_D']), (x, y, 0), rnd.uniform(0, 360), rnd.uniform(0.55, 0.7))
 
+for i in range(0, 9):
+    y = Y0 + 1.5 + i * 3.2
+    if abs(y) > 2.2: inst(rnd.choice(['BUSH_A', 'BUSH_B']), (X1 - 1.0, y, 0), rnd.uniform(0, 360), rnd.uniform(0.7, 1.0))
+for x in (-6.0, -1.0, 4.0):
+    inst('FLOWERBED', (x, Y0 + 0.9, 0), 0, 1.0)
+for x in (-9.5, -4.5, 0.5, 5.5):
+    inst(rnd.choice(['BUSH_A', 'BUSH_B']), (x, Y1 - 2.4, 0), rnd.uniform(0, 360), 0.9)
+import bmesh as _bm
+M_TRACK = bpy.data.materials.get('MAT_soil')
+def track(name, p0, p1, w=2.2):
+    p0, p1 = Vector((p0[0], p0[1], 0)), Vector((p1[0], p1[1], 0)); d = (p1 - p0); L_ = d.length; d.normalize(); n = Vector((-d.y, d.x, 0))
+    bm = _bm.new(); vs = [bm.verts.new(p0 + n * w / 2), bm.verts.new(p1 + n * w / 2), bm.verts.new(p1 - n * w / 2), bm.verts.new(p0 - n * w / 2)]
+    bm.faces.new(vs); me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); C.objects.link(o); o.location.z = 0.012; me.materials.append(M_TRACK)
+track('Track_lot', (44, -2), (120, 20)); track('Track_farm', (-45, -30), (-150, -40)); track('Track_n', (40, 60), (90, 160))
 # ---------------- countryside: trees, bushes, rocks outside the road corridors
 species = [s for s in ('TREE_A', 'TREE_B', 'TREE_C', 'TREE_D') if s in have]
 n_t = 0
-while n_t < 70:
+while n_t < 150:
     x = rnd.uniform(-160, 160); y = rnd.uniform(-260, 220)
     r = math.hypot(x, y - 4)
-    if r < 48 or in_road(x, y, 16): continue
+    if r < 46 or in_road(x, y, 17): continue
     if 40 < x < 60 and -14 < y < 8: continue          # outer lot (S13)
-    inst(rnd.choice(species), (x, y, 0), rnd.uniform(0, 360), rnd.uniform(0.8, 1.25)); n_t += 1
+    inst(rnd.choice(species), (x, y, 0), rnd.uniform(0, 360), rnd.uniform(1.05, 1.6)); n_t += 1
     for _ in range(rnd.randint(0, 2)):
         bx, by = x + rnd.uniform(-6, 6), y + rnd.uniform(-6, 6)
         if not in_road(bx, by, 15): inst(rnd.choice(['BUSH_A', 'BUSH_B', 'ROCK']), (bx, by, 0), rnd.uniform(0, 360), rnd.uniform(0.7, 1.3))
-for (x, y, rz, k) in ((-95, 45, 30, 'A'), (115, -35, -60, 'B'), (-80, -160, 10, 'B'), (100, 130, 200, 'A'), (-130, 120, 120, 'A'), (140, -170, 80, 'B')):
+for (x, y, rz, k) in ((-62, 34, 75, 'B'), (64, -30, -100, 'A'), (-60, -42, 100, 'A'), (66, 46, -80, 'B'), (-48, -110, 10, 'B'), (52, 120, 200, 'A'),
+                      (-95, 45, 30, 'A'), (115, -35, -60, 'B'), (-80, -160, 10, 'B'), (100, 130, 200, 'A'), (-130, 120, 120, 'A'), (140, -170, 80, 'B')):
     inst('NEIGHBOR_HOUSE_' + k, (x, y, 0), rz, 1.0)
 inst('BARN', (-150, -40, 0), 70, 1.0)
 

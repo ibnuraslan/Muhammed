@@ -79,10 +79,10 @@ def lane_path(name, pts, offset, z, coll_):
         a = pts[max(i - 1, 0)]; b = pts[min(i + 1, len(pts) - 1)]
         t = (b - a); t.z = 0; t.normalize()
         right = Vector((t.y, -t.x, 0.0))
-        out.append(Vector((p.x, p.y, 0)) + right * offset)
+        out.append(Vector((p.x, p.y, p.z)) + right * offset)
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'
     sp = cu.splines.new('POLY'); sp.points.add(len(out) - 1)
-    for i, p in enumerate(out): sp.points[i].co = (p.x, p.y, z, 1)
+    for i, p in enumerate(out): sp.points[i].co = (p.x, p.y, z + p.z, 1)
     o = bpy.data.objects.new(name, cu); coll_.objects.link(o); o.hide_render = True
     cu.use_path = True; cu.path_duration = 1
     return o

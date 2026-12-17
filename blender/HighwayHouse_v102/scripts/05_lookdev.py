@@ -20,8 +20,22 @@ if g:
     L.new(nz.outputs['Fac'], rp.inputs[0])
     mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 0.85
     L.new(src, mx.inputs[6]); L.new(rp.outputs[0], mx.inputs[7])
-    lum = N.new('ShaderNodeHueSaturation'); lum.inputs['Value'].default_value = 1.3; lum.inputs['Saturation'].default_value = 0.9
-    L.new(mx.outputs[2], lum.inputs['Color'])
+    lum0 = N.new('ShaderNodeHueSaturation'); lum0.inputs['Value'].default_value = 0.92; lum0.inputs['Saturation'].default_value = 0.72
+    L.new(mx.outputs[2], lum0.inputs['Color'])
+    # mow stripes inside the yard (within ~24 m of the house): alternating 2.5 m light/dark bands
+    pos = N.new('ShaderNodeTexCoord'); sxyz = N.new('ShaderNodeSeparateXYZ'); L.new(pos.outputs['Object'], sxyz.inputs[0])
+    wv = N.new('ShaderNodeMath'); wv.operation = 'SINE'
+    mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 1.2566
+    L.new(sxyz.outputs['X'], mul.inputs[0]); L.new(mul.outputs[0], wv.inputs[0])
+    dx = N.new('ShaderNodeMath'); dx.operation = 'MULTIPLY'; L.new(sxyz.outputs['X'], dx.inputs[0]); L.new(sxyz.outputs['X'], dx.inputs[1])
+    dyo = N.new('ShaderNodeMath'); dyo.operation = 'SUBTRACT'; L.new(sxyz.outputs['Y'], dyo.inputs[0]); dyo.inputs[1].default_value = 4.0
+    dy = N.new('ShaderNodeMath'); dy.operation = 'MULTIPLY'; L.new(dyo.outputs[0], dy.inputs[0]); L.new(dyo.outputs[0], dy.inputs[1])
+    r2_ = N.new('ShaderNodeMath'); r2_.operation = 'ADD'; L.new(dx.outputs[0], r2_.inputs[0]); L.new(dy.outputs[0], r2_.inputs[1])
+    msk = N.new('ShaderNodeMath'); msk.operation = 'LESS_THAN'; msk.inputs[1].default_value = 22.0 * 22.0; L.new(r2_.outputs[0], msk.inputs[0])
+    amp = N.new('ShaderNodeMath'); amp.operation = 'MULTIPLY'; L.new(wv.outputs[0], amp.inputs[0]); L.new(msk.outputs[0], amp.inputs[1])
+    amp2 = N.new('ShaderNodeMath'); amp2.operation = 'MULTIPLY_ADD'; L.new(amp.outputs[0], amp2.inputs[0]); amp2.inputs[1].default_value = 0.07; amp2.inputs[2].default_value = 1.0
+    lum = N.new('ShaderNodeHueSaturation'); lum.inputs['Saturation'].default_value = 1.0
+    L.new(amp2.outputs[0], lum.inputs['Value']); L.new(lum0.outputs[0], lum.inputs['Color'])
     # neutral bounce: indirect rays see a desaturated grass (kills the green cast on walls and skin)
     lp = N.new('ShaderNodeLightPath'); grey = N.new('ShaderNodeHueSaturation'); grey.inputs['Saturation'].default_value = 0.15
     L.new(lum.outputs[0], grey.inputs['Color'])
