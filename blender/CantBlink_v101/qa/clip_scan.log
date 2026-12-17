@@ -1,0 +1,34 @@
+00:00.665  blend            | Read blend: "/home/user/Muhammed/blender/CantBlink_v101/CantBlink_v101.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+CHARACTERS 5 ['RIG_kid1', 'RIG_kid2', 'RIG_kid3', 'RIG_leo', 'RIG_mia']
+CLASS kid1_body probes 579 self-targets 16028
+CLASS kid2_body probes 754 self-targets 15322
+CLASS kid3_body probes 605 self-targets 11562
+CLASS leo_body probes 0 self-targets 162277
+CLASS mia_body probes 0 self-targets 170010
+FRAME 1 {}
+FRAME 121 {}
+FRAME 241 {}
+FRAME 361 {}
+FRAME 481 {}
+FRAME 601 {}
+FRAME 721 {}
+FRAME 841 {}
+FRAME 961 {}
+FRAME 1081 {}
+FRAME 1201 {}
+FRAME 1321 {}
+FRAME 1441 {}
+FRAME 1561 {}
+FRAME 1681 {'RIG_kid1': {'self': 255, 'clothes': 0, 'other': 0}, 'RIG_kid3': {'self': 160, 'clothes': 0, 'other': 0}}
+FRAME 1801 {'RIG_kid1': {'self': 221, 'clothes': 0, 'other': 0}, 'RIG_kid2': {'self': 173, 'clothes': 0, 'other': 0}, 'RIG_kid3': {'self': 164, 'clothes': 0, 'other': 0}}
+FRAME 2041 {}
+FRAME 2161 {}
+FRAME 2281 {}
+BAD_RANGES [(1615, 1885, '26.9-31.4s')]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit

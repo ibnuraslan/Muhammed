@@ -1,0 +1,30 @@
+00:00.702  blend            | Read blend: "/home/user/Muhammed/blender/CantBlink_v101/CantBlink_v101.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+LC 1 {}
+LC 121 {}
+LC 241 {}
+LC 361 {}
+LC 481 {'ARMBODY': 9}
+LC 601 {'ARMBODY': 46}
+LC 721 {'ARMBODY': 46}
+LC 841 {'ARMBODY': 46}
+LC 961 {'ARMBODY': 46}
+LC 1081 {'ARMBODY': 46}
+LC 1201 {'ARMBODY': 46}
+LC 1321 {'ARMBODY': 46}
+LC 1441 {'ARMBODY': 46}
+LC 1561 {'ARMBODY': 46}
+LC 1681 {'ARMBODY': 46}
+LC 1801 {'ARMBODY': 46}
+LC 1921 {'ARMBODY': 46}
+LC 2041 {'ARMBODY': 84}
+LC 2161 {'ARMBODY': 124}
+LC 2281 {'ARMBODY': 164}
+LC_COUNTS {'ARMBODY': 174}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit
+QA_DONE
