@@ -651,7 +651,8 @@ def build_lantern(C, Ca, Cl, M, loc):
                             coll=Ca, embers=0)["flame"]
     fl.parent = e
     fl.location = (0, 0, -0.31)
-    li = fx_fire.fire_light("Lantern_Light", Cl, (0, 0, 0), 55, color=(1.0, 0.56, 0.24), radius=0.05, seed=9,
+    # (radius ~ the horn pane: a softer source than a bare 5 cm point)
+    li = fx_fire.fire_light("Lantern_Light", Cl, (0, 0, 0), 75, color=(1.0, 0.56, 0.24), radius=0.13, seed=9,
                             amount=0.2, shadow=True, jitter=0.015)
     li.parent = e
     # the jitter keyframes were written at the world origin: re-key the rest position under the empty
@@ -894,7 +895,7 @@ def build_lights(Cl, mood, torch_pts):
     # service passage: the lantern is the only motivated light; a whisper of cold ambient (no shadows)
     # keeps the damp stone from going pure black on the shadow side
     ad = bpy.data.lights.new("Svc_Ambient", "AREA")
-    ad.energy = 45.0
+    ad.energy = 95.0
     ad.color = (0.5, 0.6, 0.8)
     ad.shape = "RECTANGLE"
     ad.size, ad.size_y = 0.3, SV_Y1 - SV_Y0
@@ -974,7 +975,9 @@ def build(sc=None, mood="day", proxies=True, atmos=True, smoke=False, lantern_lo
     hinges["hidden"] = build_hidden_door(Cs, Ca, M, mood)
     hinges["end"] = build_service(Cs, Ca, M)
     sx = (SV_X0 + SV_X1) / 2
-    lantern = build_lantern(Cs, Ca, Cl, M, lantern_loc or (sx + 0.22, 16.0, 1.05))
+    # default: held out to the side and ahead (0.75 m in front of Adrian's stand-in); 0.3 m in front of his chest
+    # the inverse-square hotspot printed a hard lit oval on him through the toon ramp
+    lantern = build_lantern(Cs, Ca, Cl, M, lantern_loc or (sx + 0.32, 16.3, 1.0))
     if atmos:
         build_shafts(Ca, M, wins, sun_dir(MOODS[mood]["sun_el"]), 1.0 if mood == "day" else 0.6)
     if smoke:

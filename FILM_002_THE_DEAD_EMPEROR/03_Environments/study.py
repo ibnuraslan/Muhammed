@@ -141,102 +141,165 @@ def map_mat(name):
     return m
 
 
-def damp_stone(name, base="#5E5B55", shadow="#0B0E12", scale=4.2, floor=False):
-    """Old, damp rubble masonry for the concealed passage (shared with corridors.py's service passage):
-    irregular stones (stretched voronoi cells, wobbled joints) with per-stone tone, thick pale grimy mortar
-    pressed back into the lighting (bump), soot / grime mottling, dark seep streaks running down from the
-    joints, a green-brown damp band at the foot, and a faint wet sheen in the seeps that catches the lantern.
-    floor=True: worn flagstones (bigger, flatter, mud in the joints, puddles)."""
-    m = toon(name, srgb(base), srgb(shadow), hi=srgb("#7E7262"), rim=(1.0, 0.7, 0.42), rim_amt=0.1, paint=0.28,
-             brush=0.12)
+def damp_stone(name, base="#46443F", shadow="#0A0C10", scale=4.2, floor=False):
+    """Old, damp masonry for the concealed passages (shared with corridors.py's service passage), painted in
+    the same family as the palace stone (toon + env_tools.masonry), only older, darker and dirtier.
+    Walls: roughly coursed rubble / rough ashlar (stones ~25-45 cm wide, ~18-30 cm courses; scale = stones per
+    metre-ish) whose courses wander and whose widths vary; low per-stone tone variation, faint softened stone
+    edges, thin dark recessed mortar, broad soot / grime mottling, dark seep streaks and a green-brown rising-
+    damp band at the foot. Kept low-contrast so the lantern light and its falloff are what reads.
+    floor=True: worn flagstones (bigger, flatter, mud in the joints, puddles with a faint wet sheen)."""
+    m = toon(name, srgb(base), srgb(shadow), hi=srgb("#6E6558"), rim=(1.0, 0.7, 0.42), rim_amt=0.08, paint=0.28,
+             brush=0.05)               # (a stronger brush broke the dim, half-lit walls into squiggles)
     nt, em, col = et._emission_input(m)
     geo = nt.nodes.new("ShaderNodeNewGeometry")
-    if floor:
-        vec = geo.outputs["Position"]
-        z = None
-    else:
-        vec, z = et._wall_uv(nt)
-    mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (scale, scale * (1.0 if floor else 1.75), scale)
-    nt.links.new(vec, mp.inputs["Vector"])
-    wn = nt.nodes.new("ShaderNodeTexNoise")
-    wn.inputs["Scale"].default_value = 1.3
-    wn.inputs["Detail"].default_value = 3.0
-    nt.links.new(mp.outputs[0], wn.inputs["Vector"])
-    wob = nt.nodes.new("ShaderNodeVectorMath")
-    wob.operation = "MULTIPLY_ADD"
-    nt.links.new(wn.outputs["Color"], wob.inputs[0])
-    wob.inputs[1].default_value = (0.22, 0.22, 0.0)
-    nt.links.new(mp.outputs[0], wob.inputs[2])
-    vo = nt.nodes.new("ShaderNodeTexVoronoi")
-    vo.feature = "DISTANCE_TO_EDGE"
-    vo.inputs["Scale"].default_value = 1.0
-    vo.inputs["Randomness"].default_value = 0.8
-    nt.links.new(wob.outputs[0], vo.inputs["Vector"])
-    vc = nt.nodes.new("ShaderNodeTexVoronoi")
-    vc.inputs["Scale"].default_value = 1.0
-    vc.inputs["Randomness"].default_value = 0.8
-    nt.links.new(wob.outputs[0], vc.inputs["Vector"])
-    joint = et._maprange(nt, vo.outputs["Distance"], 0.025, 0.06, 1.0, 0.0)        # 1 in the mortar
-    tone = nt.nodes.new("ShaderNodeValToRGB")
-    tone.color_ramp.elements[0].color = (0.62, 0.62, 0.64, 1)
-    tone.color_ramp.elements[1].color = (1.18, 1.12, 1.04, 1)
-    nt.links.new(vc.outputs["Color"], tone.inputs[0])
-    out = et._mix(nt, "MULTIPLY", col, tone.outputs["Color"], 1.0)
-    # pitted stone faces (small dark pocks)
-    gn_pre = nt.nodes.new("ShaderNodeTexNoise")
-    gn_pre.inputs["Scale"].default_value = 2.2
-    gn_pre.inputs["Detail"].default_value = 3.0
-    nt.links.new(geo.outputs["Position"], gn_pre.inputs["Vector"])
-    pk = nt.nodes.new("ShaderNodeTexNoise")
-    pk.inputs["Scale"].default_value = 26.0
-    pk.inputs["Detail"].default_value = 2.0
-    nt.links.new(geo.outputs["Position"], pk.inputs["Vector"])
-    out = et._mix(nt, "MULTIPLY", out, (0.6, 0.6, 0.62), et._maprange(nt, pk.outputs["Fac"], 0.6, 0.7, 0.0, 0.7))
-    # pillowed stones: each face darkens towards its edges (rounded, hand-dressed rubble), then deep, dirty
-    # mortar joints
-    pillow = et._maprange(nt, vo.outputs["Distance"], 0.02, 0.22, 0.0, 1.0)
-    out = et._mix(nt, "MULTIPLY", out, (0.66, 0.64, 0.62), et._math(nt, "SUBTRACT", 1.0, pillow))
-    # joints vary: some packed full of pale lime, most dark and dirty
-    jn = et._maprange(nt, gn_pre.outputs["Fac"], 0.35, 0.65, 0.0, 1.0)
-    jcol = et._mix(nt, "MIX", (0.42, 0.4, 0.37) if not floor else (0.36, 0.3, 0.24), (0.95, 0.92, 0.85), jn)
-    out = et._mix(nt, "MULTIPLY", out, jcol, joint)
-    # grime / soot mottling (big soft blotches)
+    # broad grime / soot mottling + fine pocks (world space, shared by walls and floor)
     gn = nt.nodes.new("ShaderNodeTexNoise")
     gn.inputs["Scale"].default_value = 0.9
     gn.inputs["Detail"].default_value = 5.0
-    gn.inputs["Roughness"].default_value = 0.65
+    gn.inputs["Roughness"].default_value = 0.6
     nt.links.new(geo.outputs["Position"], gn.inputs["Vector"])
-    out = et._mix(nt, "MULTIPLY", out, (0.5, 0.48, 0.45), et._maprange(nt, gn.outputs["Fac"], 0.42, 0.68, 0.0, 0.85))
+    pk = nt.nodes.new("ShaderNodeTexNoise")
+    pk.inputs["Scale"].default_value = 24.0
+    pk.inputs["Detail"].default_value = 1.0
+    nt.links.new(geo.outputs["Position"], pk.inputs["Vector"])
+    if floor:
+        vec = geo.outputs["Position"]
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (scale, scale, scale)
+        nt.links.new(vec, mp.inputs["Vector"])
+        wn = nt.nodes.new("ShaderNodeTexNoise")
+        wn.inputs["Scale"].default_value = 1.3
+        wn.inputs["Detail"].default_value = 3.0
+        nt.links.new(mp.outputs[0], wn.inputs["Vector"])
+        wob = nt.nodes.new("ShaderNodeVectorMath")
+        wob.operation = "MULTIPLY_ADD"
+        nt.links.new(wn.outputs["Color"], wob.inputs[0])
+        wob.inputs[1].default_value = (0.18, 0.18, 0.0)
+        nt.links.new(mp.outputs[0], wob.inputs[2])
+        vo = nt.nodes.new("ShaderNodeTexVoronoi")
+        vo.feature = "DISTANCE_TO_EDGE"
+        vo.inputs["Randomness"].default_value = 0.7
+        nt.links.new(wob.outputs[0], vo.inputs["Vector"])
+        vc = nt.nodes.new("ShaderNodeTexVoronoi")
+        vc.inputs["Randomness"].default_value = 0.7
+        nt.links.new(wob.outputs[0], vc.inputs["Vector"])
+        tone = nt.nodes.new("ShaderNodeValToRGB")
+        tone.color_ramp.elements[0].color = (0.8, 0.8, 0.8, 1)
+        tone.color_ramp.elements[1].color = (1.0, 0.98, 0.95, 1)
+        nt.links.new(vc.outputs["Color"], tone.inputs[0])
+        out = et._mix(nt, "MULTIPLY", col, tone.outputs["Color"], 1.0)
+        joint = et._maprange(nt, vo.outputs["Distance"], 0.015, 0.045, 1.0, 0.0)
+        out = et._mix(nt, "MULTIPLY", out, (0.4, 0.36, 0.32), joint)                    # mud in the joints
+        hgt_src = vo.outputs["Distance"]
+    else:
+        vec, z = et._wall_uv(nt)                         # metres: (along wall, up)
+        bw, rh = 1.55 / scale, 1.05 / scale              # scale 4.2 -> ~37 cm stones, ~25 cm courses
+        sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(vec, sp.inputs[0])
+        u, v = sp.outputs["X"], sp.outputs["Y"]
+        # courses wander gently up and down along the wall (1D noise in u: the beds stay parallel-ish)
+        cw = nt.nodes.new("ShaderNodeTexNoise")
+        cw.noise_dimensions = "1D"
+        cw.inputs["Scale"].default_value = 0.7
+        cw.inputs["Detail"].default_value = 1.0
+        nt.links.new(u, cw.inputs["W"])
+        v = et._math(nt, "ADD", v, et._math(nt, "MULTIPLY", et._math(nt, "SUBTRACT", cw.outputs["Fac"], 0.5), 0.12))
+        # per course, stones of varying length: stretch u with noise that depends on (u, course) only, so the
+        # rising joints stay upright inside a course while widths vary along it and from course to course
+        row = et._math(nt, "FLOOR", et._math(nt, "DIVIDE", v, rh))
+        rv = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(et._math(nt, "MULTIPLY", u, 1.6), rv.inputs[0])
+        nt.links.new(et._math(nt, "MULTIPLY", row, 3.17), rv.inputs[1])
+        wn = nt.nodes.new("ShaderNodeTexNoise")
+        wn.inputs["Scale"].default_value = 1.0
+        wn.inputs["Detail"].default_value = 1.0
+        nt.links.new(rv.outputs[0], wn.inputs["Vector"])
+        u = et._math(nt, "ADD", u, et._math(nt, "MULTIPLY", et._math(nt, "SUBTRACT", wn.outputs["Fac"], 0.5), 0.55))
+        cv = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(u, cv.inputs[0])
+        nt.links.new(v, cv.inputs[1])
+        jn = nt.nodes.new("ShaderNodeTexNoise")                       # small hand-drawn jitter on the joints
+        jn.inputs["Scale"].default_value = 7.0
+        jn.inputs["Detail"].default_value = 2.0
+        nt.links.new(vec, jn.inputs["Vector"])
+        wob2 = nt.nodes.new("ShaderNodeVectorMath")
+        wob2.operation = "MULTIPLY_ADD"
+        nt.links.new(jn.outputs["Color"], wob2.inputs[0])
+        wob2.inputs[1].default_value = (0.018, 0.012, 0.0)
+        nt.links.new(cv.outputs[0], wob2.inputs[2])
+        uvw = wob2.outputs[0]
+
+        def brick(mortar, smooth, c1, c2, mcol, width=None, height=None):
+            br = nt.nodes.new("ShaderNodeTexBrick")
+            br.offset = 0.42
+            br.offset_frequency = 1
+            br.squash = 0.72                         # every other course a little shorter (rough coursing)
+            br.squash_frequency = 3
+            br.inputs["Scale"].default_value = 1.0
+            br.inputs["Mortar Size"].default_value = mortar
+            br.inputs["Mortar Smooth"].default_value = smooth
+            br.inputs["Bias"].default_value = 0.0
+            br.inputs["Brick Width"].default_value = width or bw
+            br.inputs["Row Height"].default_value = height or rh
+            br.inputs["Color1"].default_value = (*c1, 1)
+            br.inputs["Color2"].default_value = (*c2, 1)
+            br.inputs["Mortar"].default_value = (*mcol, 1)
+            nt.links.new(uvw, br.inputs["Vector"])
+            return br
+        # per-stone tone (low contrast, slightly warm / cool) + thin dark recessed mortar
+        br = brick(0.012, 0.6, (0.97, 0.95, 0.92), (0.8, 0.8, 0.8), (0.6, 0.58, 0.55))
+        out = et._mix(nt, "MULTIPLY", col, br.outputs["Color"], 1.0)
+        # rubble, not ashlar: about a third of the stones are two thin slabs packed into one course (an extra
+        # bed joint through the middle of that stone)
+        rs = brick(0.0, 0.0, (0.0, 0.0, 0.0), (1.0, 1.0, 1.0), (0.0, 0.0, 0.0))
+        rsv = nt.nodes.new("ShaderNodeRGBToBW")
+        nt.links.new(rs.outputs["Color"], rsv.inputs[0])
+        half = brick(0.012, 0.6, (1, 1, 1), (1, 1, 1), (0.6, 0.58, 0.55), width=100.0, height=rh / 2)
+        split = et._math(nt, "MULTIPLY", half.outputs["Fac"], et._math(nt, "GREATER_THAN", rsv.outputs["Val"], 0.62))
+        out = et._mix(nt, "MULTIPLY", out, (0.62, 0.6, 0.57), split)
+        # dressed faces: soft darkening towards each stone's edges (no outline, just a rounded read)
+        pl = brick(0.06, 1.0, (1.0, 1.0, 1.0), (1.0, 1.0, 1.0), (0.86, 0.85, 0.84))
+        out = et._mix(nt, "MULTIPLY", out, pl.outputs["Color"], 1.0)
+        # painterly variation within a stone (broad strokes)
+        sv = nt.nodes.new("ShaderNodeTexNoise")
+        sv.inputs["Scale"].default_value = 5.0
+        sv.inputs["Detail"].default_value = 3.0
+        nt.links.new(vec, sv.inputs["Vector"])
+        out = et._mix(nt, "MULTIPLY", out, (0.84, 0.83, 0.82), et._maprange(nt, sv.outputs["Fac"], 0.4, 0.65, 0.0, 1.0))
+        hgt_src = et._math(nt, "SUBTRACT", 1.0, et._math(nt, "MAXIMUM", br.outputs["Fac"], split))
+    # pitted faces (small dark pocks)
+    out = et._mix(nt, "MULTIPLY", out, (0.8, 0.8, 0.82), et._maprange(nt, pk.outputs["Fac"], 0.5, 0.78, 0.0, 0.6))
+    # grime / soot mottling (big soft blotches)
+    out = et._mix(nt, "MULTIPLY", out, (0.58, 0.56, 0.53), et._maprange(nt, gn.outputs["Fac"], 0.42, 0.68, 0.0, 0.8))
     wet = None
     if not floor:
-        # seep streaks: noise stretched along z, strongest under the joints' horizontal runs
+        # seep streaks: noise stretched along z (thin, dark, soft)
         sm = nt.nodes.new("ShaderNodeMapping")
-        sm.inputs["Scale"].default_value = (11.0, 11.0, 0.3)
+        sm.inputs["Scale"].default_value = (9.0, 9.0, 0.35)
         nt.links.new(geo.outputs["Position"], sm.inputs["Vector"])
         sn = nt.nodes.new("ShaderNodeTexNoise")
         sn.inputs["Scale"].default_value = 3.0
         sn.inputs["Detail"].default_value = 4.0
         nt.links.new(sm.outputs[0], sn.inputs["Vector"])
-        wet = et._maprange(nt, sn.outputs["Fac"], 0.56, 0.7, 0.0, 1.0)
-        out = et._mix(nt, "MULTIPLY", out, (0.45, 0.47, 0.46), et._math(nt, "MULTIPLY", wet, 0.75))
-        # rising damp: green-brown tide line in the lowest 0.9 m, darkest at the floor
+        wet = et._maprange(nt, sn.outputs["Fac"], 0.55, 0.7, 0.0, 1.0)
+        out = et._mix(nt, "MULTIPLY", out, (0.58, 0.6, 0.6), et._math(nt, "MULTIPLY", wet, 0.6))
+        # rising damp: green-brown tide line in the lowest ~0.9 m, darkest at the floor
         damp = et._maprange(nt, z, 0.9, 0.0, 0.0, 1.0)
-        dn = et._maprange(nt, wn.outputs["Fac"], 0.3, 0.7, 0.75, 1.0)
-        out = et._mix(nt, "MULTIPLY", out, (0.5, 0.52, 0.44), et._math(nt, "MULTIPLY", damp, dn))
+        dn = et._maprange(nt, gn.outputs["Fac"], 0.3, 0.7, 0.7, 1.0)
+        out = et._mix(nt, "MULTIPLY", out, (0.56, 0.58, 0.48), et._math(nt, "MULTIPLY", damp, dn))
     else:
-        # puddles + mud in the low spots
         pn = nt.nodes.new("ShaderNodeTexNoise")
         pn.inputs["Scale"].default_value = 0.8
         pn.inputs["Detail"].default_value = 4.0
         nt.links.new(geo.outputs["Position"], pn.inputs["Vector"])
         wet = et._maprange(nt, pn.outputs["Fac"], 0.56, 0.62, 0.0, 1.0)
-        out = et._mix(nt, "MULTIPLY", out, (0.45, 0.45, 0.48), wet)
+        out = et._mix(nt, "MULTIPLY", out, (0.5, 0.5, 0.53), wet)
     nt.links.new(out, em.inputs["Color"])
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.55 if not floor else 0.4
-    bp.inputs["Distance"].default_value = 0.04
-    hgt = et._math(nt, "ADD", vo.outputs["Distance"], et._math(nt, "MULTIPLY", pk.outputs["Fac"], 0.04))
+    bp.inputs["Strength"].default_value = 0.18
+    bp.inputs["Distance"].default_value = 0.03
+    hgt = et._math(nt, "ADD", hgt_src, et._math(nt, "MULTIPLY", pk.outputs["Fac"], 0.05))
     nt.links.new(hgt, bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], et._diffuse(m).inputs["Normal"])
     if floor:       # (on the walls any sheen in the seeps printed bright vertical bars of mirrored light)
