@@ -102,12 +102,12 @@ def leo_s2_s3():
     walk(leo, 484, 4, stride=1.3, steps_per_s=2.3)
 leo_s2_s3()
 def leo_s5():
-    f0, f1 = S['S5']; reset(leo, f0); base = (DX, -21.2, 0.0); place(leo, f0, base, 180)
-    lkey(leo, 'root', f0, (0, 0, -0.30))
-    fe, fl = walk(leo, f0, 12, stride=0.8, steps_per_s=60/22, crouch=1.0)
+    f0, f1 = S['S5']; reset(leo, f0); base = (DX, -20.7, 0.0); place(leo, f0, base, 180)
+    lkey(leo, 'root', f0, (0, 0, -0.225))
+    fe, fl = walk(leo, f0, 10, stride=1.0, steps_per_s=60/24, crouch=0.75, lean=14, swing=22)
     fe = int(fe)+1
-    nl = rebase(leo, fe, base, 180, fl, dz=-0.30)
-    idle(leo, fe, {'chest': [('X', 22)], 'head': [('X', -14)]})
+    nl = rebase(leo, fe, base, 180, fl, dz=-0.225)
+    idle(leo, fe, {'chest': [('X', 27)], 'head': [('X', -8)]})
     idle(leo, fe+22, {'head': [('X', -12)], 'neck': [('X', -3)]})
     lkey(leo, 'root', fe+22, (0, 0, 0))
     idle(leo, 1214, {'head': [('X', -14)], 'neck': [('X', -4)]})
@@ -134,7 +134,7 @@ def leo_sit(rig, f, seat_drop=0.44, feet_fwd=0.44, hands='lap'):
     lkey(rig, 'foot_ik.L', f, (0, -feet_fwd, 0)); lkey(rig, 'foot_ik.R', f, (0, -feet_fwd, 0))
     qkey(rig, 'foot_ik.L', f, []); qkey(rig, 'foot_ik.R', f, [])
 def leo_s8():
-    f0, f1 = S['S8']; reset(leo, f0); place(leo, f0, (KX+0.70, 1.18, 0.0), 0)
+    f0, f1 = S['S8']; reset(leo, f0); place(leo, f0, (KX-1.25, 1.18, 0.0), 0)
     for f in (f0, 1700, 1760, 1800, 1812):
         leo_sit(leo, f)
     base = {'hips': [('X', -4)], 'spine': [('X', 8)], 'chest': [('X', 10)], 'upperarm.L': [('Y', -8), ('X', -24)], 'upperarm.R': [('Y', 8), ('X', -24)],
@@ -213,6 +213,13 @@ if g:
         for l in list(pg.inputs['Alpha'].links): g.node_tree.links.remove(l)
         pg.inputs['Alpha'].default_value = 0.06; pg.inputs['Roughness'].default_value = 0.05
         pg.inputs['Base Color'].default_value = (0.75, 0.85, 0.9, 1)
+# S5 only: tunnel point lights move up onto the side wall so Leo's head never passes through a light (S9 keeps them as they were)
+for lt in [o for o in bpy.data.objects if o.name.startswith('TunnelLight')]:
+    p0 = lt.location.copy(); p1 = p0 + Vector((0.62, 0, -0.05))
+    for f, p in ((1, p0), (917, p1), (1215, p0)):
+        lt.location = p; lt.keyframe_insert('location', frame=f)
+    for fc in all_fcurves(lt.animation_data.action):
+        for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 # =====================================================================================  traffic on the ring
 C_T = bpy.data.collections['TRAFFIC']
 lanes = [(RI+0.7+1.725+3.45*k, -1) for k in range(3)] + [(mid+0.3+1.725+3.45*k, +1) for k in range(3)]
@@ -315,7 +322,7 @@ ktr = inst('truck', 'K_truck', coll=C_K)
 for f, x in ((1647, -26), (1790, 6)):
     ktr.location = (KX+x, 17.6, 1.2); ktr.rotation_euler = (0, 0, R_(90)); ktr.keyframe_insert('location', frame=f)
 ktr.keyframe_insert('rotation_euler', frame=1647)
-dishes = inst('dishes', 'K_dishes', (KX+0.55, 0.40, 0.76), 0, C_K, scale=0.55)
+dishes = inst('dishes', 'K_dishes', (KX-1.40, 0.40, 0.76), 0, C_K, scale=0.55)
 rack = bpy.data.objects.get('K_rack')
 def rattle(obj, f0, f1, amp_loc=0.003, amp_rot=1.2, seed=1):
     rnd = random.Random(seed); base_l = obj.location.copy(); base_r = obj.rotation_euler.copy()
@@ -328,12 +335,12 @@ def rattle(obj, f0, f1, amp_loc=0.003, amp_rot=1.2, seed=1):
     obj.location = base_l; obj.rotation_euler = base_r; obj.keyframe_insert('location', frame=f1); obj.keyframe_insert('rotation_euler', frame=f1)
 rattle(dishes, 1736, 1832, seed=3)
 if rack: rattle(rack, 1740, 1832, 0.004, 1.5, seed=5)
-pf = inst('picture_frame', 'K_frame', (KX+0.10, 1.985, 1.62), 0, C_K, scale=1.0)
+pf = inst('picture_frame', 'K_frame', (KX-0.25, 1.985, 1.62), 0, C_K, scale=1.0)
 pf.rotation_euler = (R_(90), 0, 0) if False else (0, 0, 0)
 # tilt on its nail (1790-1815), then drop and land face-down on the floor at 1822 (no glass break)
-for f, loc, rot in ((1647, (KX+0.10, 1.985, 1.62), (0, 0, 0)), (1780, (KX+0.10, 1.985, 1.62), (0, 0, 0)), (1796, (KX+0.10, 1.985, 1.62), (0, R_(4), 0)),
-                    (1806, (KX+0.10, 1.985, 1.62), (0, R_(-7), 0)), (1815, (KX+0.12, 1.975, 1.60), (0, R_(11), 0)), (1819, (KX+0.13, 1.93, 1.40), (R_(-25), R_(14), 0)),
-                    (1824, (KX+0.15, 1.80, 0.02), (R_(-90), R_(16), 0)), (1827, (KX+0.15, 1.78, 0.04), (R_(-86), R_(16), 0)), (1830, (KX+0.15, 1.78, 0.015), (R_(-90), R_(16), 0))):
+for f, loc, rot in ((1647, (KX-0.25, 1.985, 1.62), (0, 0, 0)), (1780, (KX-0.25, 1.985, 1.62), (0, 0, 0)), (1796, (KX-0.25, 1.985, 1.62), (0, R_(4), 0)),
+                    (1806, (KX-0.25, 1.985, 1.62), (0, R_(-7), 0)), (1815, (KX-0.23, 1.975, 1.60), (0, R_(11), 0)), (1819, (KX-0.22, 1.93, 1.40), (R_(-25), R_(14), 0)),
+                    (1824, (KX-0.20, 1.80, 0.02), (R_(-90), R_(16), 0)), (1827, (KX-0.20, 1.78, 0.04), (R_(-86), R_(16), 0)), (1830, (KX-0.20, 1.78, 0.015), (R_(-90), R_(16), 0))):
     pf.location = loc; pf.rotation_euler = rot; pf.keyframe_insert('location', frame=f); pf.keyframe_insert('rotation_euler', frame=f)
 # =====================================================================================  S9/S10 hatchback with boxes
 car = inst('hatchback', 'HeroCar', (DX-1.3, -51.6, 0.0), R_(-90), bpy.data.collections['EXT'])
@@ -388,21 +395,25 @@ cams['S4'] = camera('CAM_S4', [(522, (-6.8, -12.8, 2.0), (-12.8, -18.6, 2.4), 26
 cams['S5'] = camera('CAM_S5', [])
 cams['S6'] = camera('CAM_S6', [(1215, (DX+1.3, -15.75, 1.15), (DX-1.6, -3, 3.4), 24), (1370, (DX+1.2, -15.1, 1.2), (DX-1.6, -3, 3.5), 24)])
 cams['S7'] = camera('CAM_S7', [(1371, (-3.0, -7.9, 2.9), (-5.2, -20, 0.8), 24), (1646, (-3.8, -8.0, 2.85), (-6.2, -20, 0.8), 24)])
-cams['S8'] = camera('CAM_S8', [(1647, (KX-0.72, -2.75, 1.45), (KX-0.6, 1.6, 1.25), 19), (1889, (KX-0.66, -2.45, 1.43), (KX-0.55, 1.6, 1.25), 19)])
+cams['S8'] = camera('CAM_S8', [(1647, (KX-1.05, -1.25, 1.32), (KX-1.0, 1.6, 1.38), 22), (1889, (KX-1.02, -1.05, 1.32), (KX-1.0, 1.6, 1.38), 22)])
 cams['S9'] = camera('CAM_S9', [(1890, (DX+3.4, -55.2, 1.55), (DX-0.4, -47.6, 1.25), 30), (2162, (DX+3.0, -54.6, 1.55), (DX-0.6, -48.6, 1.25), 30)])
 cams['S10'] = camera('CAM_S10', [])
 # S5: track backward in front of Leo inside the pipe, then swing to his side at the mouth for the house reveal
-cs5 = cams['S5']; tg5 = bpy.data.objects['CAM_S5_tgt']
-for f in range(917, 1215, 6):
-    sc.frame_set(f); hp = leo.matrix_world @ leo.pose.bones['head'].head
-    if f < 1160:
-        loc = Vector((DX+0.15, hp.y+2.3, 1.05)); tgt = Vector((DX, hp.y, hp.z-0.25))
-    else:
-        u = min(1.0, (f-1160)/40); u = u*u*(3-2*u)
-        loc = Vector((DX+0.15, hp.y+2.3, 1.05)).lerp(Vector((DX-1.6, hp.y+0.5, 1.3)), u)
-        tgt = Vector((DX, hp.y, hp.z-0.25)).lerp(Vector((DX+0.5, -4.0, 3.2)), u)
-    cs5.location = loc; cs5.keyframe_insert('location', frame=f); tg5.location = tgt; tg5.keyframe_insert('location', frame=f)
-cs5.data.lens = 24
+def bake_s5_camera():
+    cs5 = cams['S5']; tg5 = bpy.data.objects['CAM_S5_tgt']
+    for ob in (cs5, tg5):
+        if ob.animation_data: ob.animation_data_clear()
+    for f in range(917, 1215, 6):
+        sc.frame_set(f); hp = leo.matrix_world @ leo.pose.bones['head'].head
+        if f < 1160:
+            loc = Vector((DX+0.1, hp.y+1.3, 1.36)); tgt = Vector((DX, hp.y, hp.z-0.2))
+        else:
+            u = min(1.0, (f-1160)/40); u = u*u*(3-2*u)
+            loc = Vector((DX+0.1, hp.y+1.3, 1.38)).lerp(Vector((DX-1.6, hp.y+0.5, 1.3)), u)
+            tgt = Vector((DX, hp.y, hp.z-0.25)).lerp(Vector((DX+0.5, -4.0, 3.2)), u)
+        cs5.location = loc; cs5.keyframe_insert('location', frame=f); tg5.location = tgt; tg5.keyframe_insert('location', frame=f)
+bake_s5_camera()
+cams['S5'].data.lens = 45
 cs10 = cams['S10']; tg10 = bpy.data.objects['CAM_S10_tgt']
 for f in range(2163, 2544, 6):
     sc.frame_set(f); c = car.matrix_world.translation.copy()
@@ -447,5 +458,6 @@ for o in (leo, ben):
             for k in fc.keyframe_points:
                 f = k.co[0]
                 k.interpolation = 'LINEAR' if (o is leo and ((474 <= f < 484 and fc.data_path == 'rotation_euler') or f >= 2163)) else 'CONSTANT'
+bake_s5_camera()   # re-bake after the final key passes (constant object keys) so the camera tracks Leo's final motion
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print('ANIM_OK')

@@ -12,7 +12,7 @@ def box(name, c, s, mat):
     for u in list(o.users_collection): u.objects.unlink(o)
     C.objects.link(o); return o
 M_WALL = pbr('k_wall', 'plaster', 0.6, tint='#38B6C6', coords='Object', sat=0.2)
-M_FLOOR = pbr('k_floor', 'floor', 0.5, coords='Object')
+M_FLOOR = pbr('k_floor', 'woodfloor', 0.6, coords='Object')
 for l in list(M_FLOOR.node_tree.links):
     if l.to_socket.name in ('Normal', 'Roughness'): M_FLOOR.node_tree.links.remove(l)
 M_FLOOR.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.35
@@ -24,7 +24,7 @@ box('K_ceil', (0, (Y0+Y1)/2, ZT+0.05), (X1-X0+0.4, Y1-Y0+0.4, 0.1), M_CEIL)
 box('K_wallL', (X0-0.1, (Y0+Y1)/2, ZT/2), (0.2, Y1-Y0, ZT), M_WALL)
 box('K_wallR', (X1+0.1, (Y0+Y1)/2, ZT/2), (0.2, Y1-Y0, ZT), M_WALL)
 # back wall with a window opening (x -2.1..-0.5, z 0.8..2.3)
-WX0, WX1, WZ0, WZ1 = -2.15, -0.45, 0.80, 2.30
+WX0, WX1, WZ0, WZ1 = -2.05, -0.75, 0.80, 2.30
 box('K_back_a', ((X0+WX0)/2, Y1+0.1, ZT/2), (WX0-X0, 0.2, ZT), M_WALL)
 box('K_back_b', ((WX1+X1)/2, Y1+0.1, ZT/2), (X1-WX1, 0.2, ZT), M_WALL)
 box('K_back_c', ((WX0+WX1)/2, Y1+0.1, WZ0/2), (WX1-WX0, 0.2, WZ0), M_WALL)
@@ -51,7 +51,7 @@ for L in (L1, L2):
 def inst(key, name, loc, rz=0, s=1.0):
     e = bpy.data.objects.new(name, None); e.instance_type = 'COLLECTION'; e.instance_collection = bpy.data.collections['P_'+key]
     e.location = (KX+loc[0], loc[1], loc[2]); e.rotation_euler = (0, 0, R_(rz)); e.scale = (s,)*3; C.objects.link(e); return e
-TBL = (0.55, 0.45)
+TBL = (-1.40, 0.45)
 t = inst('kitchen_table', 'K_table', (TBL[0], TBL[1], 0), 0, 0.76/0.85)
 inst('chair', 'K_chair', (TBL[0]+0.15, TBL[1]+0.80, 0), 0)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
