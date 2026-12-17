@@ -276,9 +276,9 @@ def teeth_b(zoff):
     def b(it):
         f = 0.96 ** it; bme = bmesh.new(); rows = []
         for i in range(17):
-            t = -1 + 2 * i / 16; ang = t * math.radians(70); rr = 0.0080 * f * K
+            t = -1 + 2 * i / 16; ang = t * math.radians(52); rr = 0.0080 * f * K
             x = lipx - (0.0055 + 0.0003 * it) * K - rr * (1 - math.cos(ang)); y = Y0 + rr * math.sin(ang)
-            rows.append([bme.verts.new((x, y, centre_z + (zoff + dz) * K)) for dz in (-0.0016, 0.0016)])
+            rows.append([bme.verts.new((x, y, centre_z + (zoff + dz) * K)) for dz in (-0.0019, 0.0019)])
         for i in range(16): bme.faces.new((rows[i][0], rows[i + 1][0], rows[i + 1][1], rows[i][1]))
         bmesh.ops.solidify(bme, geom=bme.faces[:], thickness=0.0011 * K); return bme
     return b
@@ -373,6 +373,11 @@ BZ = feat['brow_z']
 bzv = np.where(side_of > 0, BZ['L'], BZ['R'])
 ezt = np.where(side_of > 0, EYE['L']['zc'] + 0.5 * EYE['L']['h'], EYE['R']['zc'] + 0.5 * EYE['R']['h'])
 bb = ss(ezt + 0.0008, ezt + 0.0030, co[:, 2]) * ss(bzv + 0.012, bzv + 0.005, co[:, 2]) * front * ss(EYE['L']['y1'] - Y0 + 0.010, EYE['L']['y1'] - Y0 + 0.004, ady) * FREE
+if rigid.max() > 0:
+    nr = rigid.copy()
+    for _ in range(14):
+        a_ = np.zeros(n); np.maximum.at(a_, ed[:, 0], nr[ed[:, 1]]); np.maximum.at(a_, ed[:, 1], nr[ed[:, 0]]); nr = np.maximum(nr, 0.9 * a_)
+    bb = bb * (1 - np.clip(nr, 0, 1))
 EIN = min(abs(EYE['L']['y0'] - Y0), abs(EYE['R']['y1'] - Y0))   # inner corner distance
 EWID = 0.5 * (EYE['L']['w'] + EYE['R']['w'])
 mid_ok = ss(0.0015, 0.0065, ady)
@@ -386,11 +391,19 @@ k = co.copy(); k[:, 2] += bb * BS * (0.0024 * inner - 0.0005 * outer); k[:, 1] -
 EZ = 0.5 * (EYE['L']['zc'] + EYE['R']['zc'])
 cheek_z = centre_z + 0.40 * (EZ - centre_z)
 cheek = np.exp(-((ady - (CORN + 0.007 * K)) / (0.008 * K)) ** 2) * np.exp(-((co[:, 2] - cheek_z) / 0.008) ** 2) * front * FREE
-k = co + corners(0.0024, 0.0014, -0.0004); k[:, 2] += 0.0012 * cheek; add_key('smile', k)
+def arc(az, ay, ax, p=2.0, zw=0.0085):
+    """Smooth mouth-line sculpt: same displacement for both lips (the slit stays sealed), |u|^p profile out to the corners, fading into the cheeks."""
+    u = (co[:, 1] - Y0) / CORN; au = np.abs(u)
+    prof = np.where(au <= 1, au ** p, 1.0) * ss(1.9, 1.0, au)
+    zf = np.exp(-((co[:, 2] - lzv) / (zw * K)) ** 2) * front * (1 - rigid)
+    out = np.zeros_like(co); w_ = prof * zf * K
+    out[:, 2] = az * w_; out[:, 1] = ay * np.sign(u) * w_; out[:, 0] = ax * w_
+    return out
+k = co + arc(0.0026, 0.0014, -0.0005, 1.6); k[:, 2] += 0.0012 * cheek; add_key('smile', k)
 for s, sg in (('L', 1), ('R', -1)):
     msk = ss(-0.003 * sg, 0.003 * sg, dy) if sg > 0 else ss(0.003, -0.003, dy)
-    k = co + corners(0.0026, 0.0013, -0.0004) * msk[:, None]; k[:, 2] += 0.0013 * cheek * msk; add_key('smile_' + s, k)
-k = co + corners(-0.0022, 0.0004, 0.0); add_key('frown', k)
+    k = co + arc(0.0028, 0.0013, -0.0005, 1.6) * msk[:, None]; k[:, 2] += 0.0013 * cheek * msk; add_key('smile_' + s, k)
+k = co + arc(-0.0024, 0.0004, 0.0, 1.4); add_key('frown', k)
 upper_lip = (~below) & (mouthzone > 0.05) & (co[:, 2] > lzv - 0.0002)
 ulip = mouthzone * ss(lzv + 0.006 * K, lzv, co[:, 2]) * upper_lip
 llip = mouthzone * ss(lzv - 0.006 * K, lzv, co[:, 2]) * below
@@ -406,24 +419,24 @@ chin = below * np.exp(-((co[:, 2] - (centre_z - 0.020)) / 0.010) ** 2) * ss(0.01
 def lid_delta(fu, fl_): return lid_keys(['L', 'R'], fu, fl_) - co
 S_ = fc_.get('expr_scale', 1.15)
 def big(name, d): add_key(name, co + d * S_)
-d = corners(0.0050, 0.0028, -0.0008) + lid_delta(0.22, 0.42)
-d[:, 2] += 0.0030 * cheek2; d[:, 0] += 0.0009 * cheek2; d[:, 2] += 0.0018 * bb; d[:, 2] += 0.0008 * ulip * K
+d = arc(0.0048, 0.0030, -0.0010, 1.6) + lid_delta(0.18, 0.40)
+d[:, 2] += 0.0030 * cheek2; d[:, 0] += 0.0010 * cheek2; d[:, 2] += 0.0012 * bb
 big('happy', d)
-d = corners(-0.0040, 0.0008, 0.0002) + lid_delta(0.34, 0.0)
+d = arc(-0.0042, 0.0008, 0.0002, 1.3) + lid_delta(0.38, 0.0)
 d[:, 2] += bb * (0.0040 * inner - 0.0008 * outer); d[:, 1] -= np.sign(dy) * 0.0007 * bb * inner * mid_ok
-d[:, 0] += 0.0008 * llip * K; d[:, 2] -= 0.0004 * cheek2
+d[:, 0] += 0.0004 * llip * K; d[:, 2] -= 0.0004 * cheek2
 big('sad', d)
-d = corners(-0.0012, -0.0004) + lid_delta(0.16, 0.24)
-d[:, 2] += bb * (-0.0040 * inner + 0.0007 * outer); d[:, 1] -= np.sign(dy) * 0.0012 * bb * inner * mid_ok; d[:, 0] += 0.0009 * bb * inner
-d[:, 0] -= 0.0013 * pressw * K; d[:, 2] += np.where(below, 0.0006, -0.0004) * pressw * K
-d[:, 1] += np.sign(dy) * 0.0012 * nose_ala; d[:, 2] += 0.0004 * nose_ala
+d = arc(-0.0016, -0.0004, 0.0, 1.4) + lid_delta(0.22, 0.30)
+d[:, 2] += bb * (-0.0060 * inner - 0.0012 + 0.0004 * outer); d[:, 1] -= np.sign(dy) * 0.0017 * bb * inner * mid_ok; d[:, 0] += 0.0012 * bb * inner
+d[:, 0] -= 0.0016 * pressw * K; d[:, 2] += np.where(below, 0.0006, -0.0004) * pressw * K
+d[:, 1] += np.sign(dy) * 0.0020 * nose_ala; d[:, 2] += 0.0008 * nose_ala
 big('angry', d)
 # surprised: brows way up, lids wide, mouth drops open (jaw via driver) into a soft O
 d = lid_delta(-0.30, -0.14); d[:, 2] += 0.0034 * bb * (0.8 + 0.4 * inner)
-d += corners(-0.0004, -0.0012, 0.0004); d[:, 0] += 0.0006 * mouthzone * K
+d += arc(-0.0004, -0.0012, 0.0004, 1.5); d[:, 0] += 0.0006 * mouthzone * K
 big('surprised', d)
 # stubborn: lips pressed hard and pushed up by the chin, corners down, brows lowered and flat, lids narrowed
-d = corners(-0.0020, 0.0006) + lid_delta(0.20, 0.18)
+d = arc(-0.0022, 0.0006, 0.0, 1.3) + lid_delta(0.20, 0.18)
 d[:, 0] -= 0.0014 * pressw * K; d[:, 2] += np.where(below, 0.0010, -0.0004) * pressw * K
 d[:, 2] += 0.0016 * chin; d[:, 0] += 0.0008 * chin
 d[:, 2] -= 0.0020 * bb; d[:, 1] -= np.sign(dy) * 0.0006 * bb * inner * mid_ok
@@ -439,7 +452,7 @@ big('annoyed', d)
 # regret: brows up in the middle (worried), eyes lowered, wide tight grimace with corners pulled out and down
 d = lid_delta(0.40, 0.06)
 d[:, 2] += bb * (0.0038 * inner - 0.0010 * outer); d[:, 1] -= np.sign(dy) * 0.0008 * bb * inner * mid_ok
-d += corners(-0.0028, 0.0030, -0.0006)
+d += arc(-0.0030, 0.0024, -0.0006, 1.2)
 d[:, 0] -= 0.0010 * pressw * K; d[:, 2] -= 0.0006 * llip * K
 d[:, 2] += 0.0008 * chin
 big('regret', d)

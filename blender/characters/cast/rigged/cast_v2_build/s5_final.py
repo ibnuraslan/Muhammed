@@ -287,7 +287,7 @@ ax = B[nm('JawViseme')].matrix_local.to_3x3().inverted() @ Vector((0, 1, 0))
 hp.rotation_axis_angle = (0.0, ax.x, ax.y, ax.z)
 fc = hp.driver_add('rotation_axis_angle', 0); drv = fc.driver; drv.type = 'SCRIPTED'
 JAWMAX = math.radians(info['jaw_max_deg'])
-JAWF = {'vis_A': 0.80, 'vis_E': 0.30, 'vis_O': 0.55, 'happy': 0.12, 'surprised': 0.65, 'regret': 0.08}
+JAWF = {'vis_A': 0.80, 'vis_E': 0.30, 'vis_O': 0.55, 'surprised': 0.65}
 terms = []
 for i_, (kn, f_) in enumerate(JAWF.items()):
     v = drv.variables.new(); v.name = 'k%d' % i_; v.type = 'SINGLE_PROP'
@@ -372,7 +372,7 @@ for gname, ob in objs.items():
     g = ob.vertex_groups.get('CS_mask') or ob.vertex_groups.new(name='CS_mask')
     g.add(np.nonzero(csw > 0)[0].tolist(), 1.0, 'REPLACE')
     cs = ob.modifiers.new('CorrectiveSmooth', 'CORRECTIVE_SMOOTH')
-    cs.smooth_type = 'LENGTH_WEIGHTED'; cs.iterations = 10; cs.factor = 0.5; cs.use_only_smooth = False
+    cs.smooth_type = 'LENGTH_WEIGHTED'; cs.iterations = 30 if gname == 'Shirt' else 10; cs.factor = 0.5; cs.use_only_smooth = False
     cs.vertex_group = 'CS_mask'; cs.use_pin_boundary = True; cs.rest_source = 'BIND'
     for pb in arm.pose.bones: pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0)
     bpy.context.view_layer.update()

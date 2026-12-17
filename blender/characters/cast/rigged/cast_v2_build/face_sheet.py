@@ -61,7 +61,7 @@ for view in VIEWS:
     for name, vals in EXPR:
         if ONLY and name not in ONLY: continue
         for k in allkeys: setkey(k, 0)
-        for k, v in vals.items(): setkey(k, v)
+        for k, v in vals.items(): setkey(k, v * float(os.environ.get('FACEMULT', '1')))
         bpy.context.view_layer.update()
-        sc.render.filepath = os.path.join(OUT, 'face_%s_%s.png' % (name, view)); bpy.ops.render.render(write_still=True)
+        sc.render.filepath = os.path.join(OUT, 'face_%s_%s%s.png' % (name, view, os.environ.get('FACETAG', ''))); bpy.ops.render.render(write_still=True)
         print('FACE', name, view, flush=True)
