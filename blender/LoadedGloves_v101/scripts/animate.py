@@ -183,6 +183,9 @@ def leo_pose(f):
         up = merge(pk.TIGHT, {'head': ((0.10 * k, 0.05 * k - 0.04, 1), 18 * k), 'spine': (0, -0.12, 1)})
     elif f <= 720:
         up = merge(pk.TIGHT, {'spine': (0, -0.12, 1), 'head': (0, -0.15, 1)})
+    elif f <= 905:       # still covering up in his corner, rocked by the jab-cross
+        k = max([0] + [max(0, 1 - abs(f - (h + 7)) / 18) for h in (762, 822, 868)])
+        up = merge(pk.TIGHT, {'spine': (0, -0.12, 1), 'head': ((0.10 * k, 0.05 * k - 0.15, 1), 18 * k)})
     elif f <= 1580:      # fight over: arms drop, head low, standing in his corner (gold gloves hanging)
         t = seg(f, 905, 960)
         up = pk.blend(merge(pk.TIGHT, {'head': (0, -0.15, 1)}),
@@ -261,7 +264,10 @@ def adam_pose(f):
         bob = 0.015 * math.sin(f / 9.0)
         sp['hips_loc'] = (0, 0, sp['hips_loc'][2] + bob)
     elif f <= 905:
+        j2 = max(0, 1 - abs(f - 762) / 9); c2 = max(0, 1 - abs(f - 822) / 10); j3 = max(0, 1 - abs(f - 868) / 9)
         up = merge(pk.GUARD, {'head': (0, -0.06, 1)})
+        if j2 or j3: up = merge(pk.punch('L', max(j2, j3), (0, -1, 0.15)), {'head': (0, -0.06, 1)})
+        if c2: up = merge(pk.punch('R', c2, (0.05, -1, 0.15)), {'head': (0, -0.06, 1)})
         sp['hips_loc'] = (0, 0, sp['hips_loc'][2] + 0.015 * math.sin(f / 9.0))
     elif f <= 1005:   # bell: victory, both gloves up
         t = seg(f, 905, 945); d = seg(f, 985, 1005)
@@ -576,7 +582,7 @@ bpy.data.objects.remove(drop0)
 
 # bar door slides shut (S9)
 door = O['bar_door']
-for f, x in ((1, NOW.x - 3.2), (2880, NOW.x - 3.2), (2985, NOW.x - 0.62)):
+for f, x in ((1, NOW.x - 3.2), (2810, NOW.x - 3.2), (2960, NOW.x - 0.62)):
     door.location.x = x; door.keyframe_insert('location', index=0, frame=f)
 
 # handcuffs on the wrists in the nowhere set (positions from the baked wrists)
@@ -653,8 +659,10 @@ CK = [
     (1975, (3.82, -0.30, 1.28), (GLOVE_T.x, GLOVE_T.y + 0.02, 0.78), 38, tuple(GLOVE_T), 11),
     # S7: round the end of the table and rise toward Leo on his stool (glove foreground)
     (2005, (3.83, -0.31, 1.28), (GLOVE_T.x, GLOVE_T.y + 0.02, 0.78), 38, tuple(GLOVE_T), 11),
-    (2150, (4.00, -0.80, 1.55), (GLOVE_T.x, GLOVE_T.y, 0.85), 34, tuple(GLOVE_T), 9),
-    (2293, (4.30, -0.45, 1.95), (1.75, 1.75, 1.90), 32, (1.72, 1.72, 1.85), 8),
+    (2070, (4.05, -0.75, 1.70), (2.60, 1.10, 1.50), 32, tuple(GLOVE_T), 9),
+    (2150, (4.30, -0.45, 1.95), (1.75, 1.75, 1.90), 32, (1.72, 1.72, 1.85), 8),
+    (2270, (3.40, 0.35, 2.20), (1.75, 1.75, 1.90), 38, (1.72, 1.72, 1.85), 8),
+    (2310, (2.05, 1.00, 2.65), (1.40, 1.40, 1.90), 32, (1.70, 1.70, 2.0), 8),
     # S8: over Leo's right shoulder, POV blur on Harold, pull back as they walk away, settle on the gold gloves
     (2330, (1.50, 2.12, 2.32), (1.05, 0.70, 2.15), 30, (1.05, 0.70, 2.15), 8),
     (2400, (1.49, 2.11, 2.30), (0.95, 0.65, 2.20), 30, (1.00, 0.70, 2.20), 8),

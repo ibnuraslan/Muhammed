@@ -12,12 +12,12 @@ def warp(x):
     return AN[-1][1] + (x - AN[-1][0])
 # (old frame, clip, volume)  -- every sound has a visible source on screen at that moment
 EV = [(1, 'swish_qubodup-slomo_001.mp3', 0.6), (25, 'punch_clip_005.mp3', 1.0), (212, 'punch_clip_010.mp3', 0.7),
-      (242, 'punch_clip_008.mp3', 0.8), (298, 'punch_clip_010.mp3', 0.6), (335, 'punch_clip_005.mp3', 0.7), (628, 'punch_clip_008.mp3', 0.7),
+      (242, 'punch_clip_008.mp3', 0.8), (298, 'punch_clip_010.mp3', 0.6), (335, 'punch_clip_005.mp3', 0.7), (628, 'punch_clip_008.mp3', 0.7), (769, 'punch_clip_010.mp3', 0.6), (829, 'punch_clip_008.mp3', 0.6), (875, 'punch_clip_010.mp3', 0.5),
       (1205, 'cloth_ogg-handle-small-leather_001.mp3', 0.8), (1305, 'cloth_ogg-handle-small-leather_002.mp3', 1.0),
       (1345, 'cloth_ogg-handle-small-leather_001.mp3', 1.0), (1585, 'cloth_ogg-drop-leather_001.mp3', 0.8),
       (1665, 'designed_camera-move_002.mp3', 0.35), (2740, 'designed_camera-move_002.mp3', 0.45),
-      (2800, 'metal_small-chain_001.mp3', 0.5), (2900, 'accent_squeakyclick_002.mp3', 0.4),
-      (2985, 'metal_cast-iron-clangs-marker_001.mp3', 0.6), (3110, 'cloth_ogg-handle-small-leather_002.mp3', 0.7),
+      (2800, 'metal_small-chain_001.mp3', 0.5), (2830, 'accent_squeakyclick_002.mp3', 0.4),
+      (2960, 'metal_cast-iron-clangs-marker_001.mp3', 0.6), (3110, 'cloth_ogg-handle-small-leather_002.mp3', 0.7),
       (3545, 'cloth_ogg-handle-small-leather_001.mp3', 0.7), (3670, 'designed_camera-move_002.mp3', 0.45),
       (3712, 'swish_qubodup-slomo_001.mp3', 0.5)]
 inputs = ['-i', vid, '-i', vo]; filt = []; labels = ['[1:a]volume=1.0[vo]']; mixin = ['[vo]']
