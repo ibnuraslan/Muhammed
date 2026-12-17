@@ -1,40 +1,39 @@
 1
-00:00:00,000 --> 00:00:06,000
+00:00:00,000 --> 00:00:03,720
 A hunter shot a bear and then discovered she had left behind a cub.
 
 2
-00:00:06,100 --> 00:00:12,500
+00:00:04,040 --> 00:00:08,320
 Feeling guilty, he took the young bear back with him instead of leaving her alone.
 
 3
-00:00:12,600 --> 00:00:21,400
-The cub was eventually sold to a soldier, who named her Winnie and made her the mascot of his military unit.
+00:00:08,780 --> 00:00:14,660
+The cub was eventually sold to a soldier who named her Winnie and made her the mascot of his military unit.
 
 4
-00:00:21,500 --> 00:00:27,500
+00:00:14,940 --> 00:00:18,940
 But when the soldiers were sent overseas to fight, Winnie couldn't go with them.
 
 5
-00:00:27,600 --> 00:00:35,200
+00:00:19,200 --> 00:00:24,360
 So he left her at a zoo where she quickly became famous for being unusually friendly with visitors.
 
 6
-00:00:35,300 --> 00:00:40,100
+00:00:24,800 --> 00:00:27,520
 Children could even get close enough to climb onto her back.
 
 7
-00:00:40,200 --> 00:00:44,200
+00:00:27,840 --> 00:00:30,280
 One of those children was a boy named Christopher.
 
 8
-00:00:44,300 --> 00:00:50,700
+00:00:30,840 --> 00:00:35,720
 He became so fascinated by Winnie that he renamed his own teddy bear after her.
 
 9
-00:00:50,800 --> 00:00:55,600
+00:00:36,020 --> 00:00:39,540
 Then his father began writing stories about Christopher and his bear.
 
 10
-00:00:55,700 --> 00:01:01,300
+00:00:39,940 --> 00:00:44,580
 And that real zoo animal eventually became the inspiration for Winnie the Pooh.
-

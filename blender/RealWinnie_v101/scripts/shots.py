@@ -37,7 +37,7 @@ cub1_arm.animation_data.nla_tracks.remove(cub1_arm.animation_data.nla_tracks[0])
 nla(cub1_arm, [(CA1["Stand_Idle_01"], 1, 240), (ws1, 240, 330), (CA1["Stand_Idle_02"], 330, 400)])
 cub1.keyframe_insert("location", frame=240)
 cub1.location = (X1 + 2.15 + v1 * 90, 9.3, 0); cub1.keyframe_insert("location", frame=330)
-cub1.keyframe_insert("rotation_euler", frame=326); cub1.rotation_euler = (0, 0, r(150)); cub1.keyframe_insert("rotation_euler", frame=356)
+cub1.keyframe_insert("rotation_euler", frame=326); cub1.rotation_euler = (0, 0, r(25)); cub1.keyframe_insert("rotation_euler", frame=360)
 CUBX = X1 + 2.15 + v1 * 90
 hide_range([cub1] + list(cub1.children_recursive), [SH[1]])
 hide_range([mother] + list(mother.children_recursive), [SH[1]])
@@ -69,7 +69,7 @@ cub2, cub2_arm, CA2 = bear("Cub2", 0.2, (0, 0, 0), 0)
 nla(cub2_arm, [(CA2["StandHind_Idle_01"], 300, 800)])
 cub2.parent = hunter
 cub2.rotation_euler = (0, 0, r(180))
-cub2.location = (-0.04, -0.27, 1.0)
+cub2.location = (-0.02, -0.25, 1.12)
 hide_range([cub2] + list(cub2.children_recursive), [SH[2]])
 
 ck(367, (X1 + 5.3, 3.9, 1.3), (X1 + 6.05, 6.0, 1.45), 35)
@@ -99,20 +99,23 @@ plane("SignBoard", 2.6, 0.55, M_SIGN, (X3 - 4.2, 2.55, 2.35), rot=(90, 0, 0), c=
 text_obj("SignText", "WHITE RIVER", 0.32, M_SIGNTXT, (X3 - 4.2, 2.52, 2.35), font=FONT_SERIF_B, c=C3)
 
 STAND = P(upperarmL=(4, 0, -3), upperarmR=(4, 0, 3), forearmL=(10, 0, 0), forearmR=(10, 0, 0))
-LCARRY = P(upperarmR=(30, -20, 0), forearmR=(100, 0, 0), upperarmL=(34, 18, 0), forearmL=(104, 0, 0), head=(6, 0, -6))
-LLICK = P(upperarmR=(30, -20, 0), forearmR=(100, 0, 0), upperarmL=(34, 18, 0), forearmL=(104, 0, 0), head=(-8, -10, -14), chest=(-4, 0, 0))
+LCARRY = P(upperarmR=(28, -14, 0), forearmR=(95, 0, 0), upperarmL=(28, 14, 0), forearmL=(95, 0, 0), head=(10, 0, 0))
+LLICK = P(upperarmR=(28, -14, 0), forearmR=(98, 0, 0), upperarmL=(28, 14, 0), forearmL=(98, 0, 0), head=(-6, 12, 14), chest=(-4, 0, 0))
 pose(leo, 757, LCARRY, root=((X3, 0, 0), 0))
 pose(leo, 880, LCARRY); pose(leo, 935, LLICK); pose(leo, 1000, LLICK); pose(leo, 1079, LCARRY)
 cub3, cub3_arm, CA3 = bear("Cub3", 0.2, (0, 0, 0), 0)
 nla(cub3_arm, [(CA3["StandHind_Idle_01"], 700, 1100)])
-cub3.parent = leo; cub3.rotation_euler = (0, 0, r(90)); cub3.location = (-0.02, -0.25, 1.08)
-cub3.keyframe_insert("location", frame=880); cub3.keyframe_insert("rotation_euler", frame=880)
-cub3.location = (0.0, -0.22, 1.16); cub3.rotation_euler = (0, 0, r(70)); cub3.keyframe_insert("location", frame=935); cub3.keyframe_insert("rotation_euler", frame=935)
-cub3.keyframe_insert("location", frame=1000); cub3.keyframe_insert("rotation_euler", frame=1000)
-cub3.location = (-0.02, -0.25, 1.08); cub3.rotation_euler = (0, 0, r(90)); cub3.keyframe_insert("location", frame=1060); cub3.keyframe_insert("rotation_euler", frame=1060)
+cub3.parent = leo
+def c3(f, loc, rz):
+    cub3.location = loc; cub3.rotation_euler = (0, 0, r(rz)); cub3.keyframe_insert("location", frame=f); cub3.keyframe_insert("rotation_euler", frame=f)
+c3(757, (0.0, -0.25, 1.02), 0); c3(880, (0.0, -0.25, 1.02), 0)
+c3(935, (0.06, -0.21, 1.2), 55); c3(1000, (0.06, -0.21, 1.2), 55); c3(1060, (0.0, -0.25, 1.04), 10)
+fl3 = bpy.data.lights.new("LeoFaceFill", 'AREA'); fl3.energy = 70; fl3.size = 1.2; fl3.color = (1.0, 0.95, 0.88)
+fl3o = bpy.data.objects.new("LeoFaceFill", fl3); C3.objects.link(fl3o); fl3o.location = (X3 + 0.6, -1.6, 1.9)
+ttf = fl3o.constraints.new('TRACK_TO'); ttf.target = empty("LeoFaceT", (X3, 0, 1.6), C3); ttf.track_axis = 'TRACK_NEGATIVE_Z'; ttf.up_axis = 'UP_Y'
 keyhold(cub3, [(757, 1079)])
-ck(757, (X3 + 0.35, -2.6, 1.5), (X3 + 0.0, 0, 1.45), 40)
-ck(1079, (X3 + 0.2, -1.75, 1.6), (X3 + 0.0, 0, 1.55), 45)
+ck(757, (X3 + 0.3, -1.7, 1.45), (X3 + 0.0, 0, 1.4), 40)
+ck(1079, (X3 + 0.15, -1.2, 1.55), (X3 + 0.02, 0, 1.5), 42)
 
 # tag insert + rank track: cub4 sits, then trots along the rank of soldiers' legs
 RX0 = X3 + 3.0
@@ -133,17 +136,19 @@ keyhold(cub4, [(1080, 1290)])
 # collar + brass tag on the cub's neck
 sc.frame_set(1100); bpy.context.view_layer.update()
 nb = cub4_arm.pose.bones["RigNeck1_019"]; nmw = cub4_arm.matrix_world @ nb.matrix
-bpy.ops.mesh.primitive_torus_add(major_radius=0.062, minor_radius=0.011, location=(0, 0, 0)); collar = bpy.context.active_object; collar.name = "Collar"
+nb2 = cub4_arm.pose.bones["RigHead_021"]; hmw = cub4_arm.matrix_world @ nb2.matrix
+bpy.ops.mesh.primitive_torus_add(major_radius=0.066, minor_radius=0.006, location=(0, 0, 0)); collar = bpy.context.active_object; collar.name = "Collar"
 collar.data.materials.append(M_LEATHER); link(collar, C3)
-bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=0.006, location=(0, 0, 0)); tag = bpy.context.active_object; tag.name = "Tag"
+bpy.ops.mesh.primitive_cylinder_add(radius=0.032, depth=0.004, location=(0, 0, 0)); tag = bpy.context.active_object; tag.name = "Tag"
 tag.data.materials.append(M_BRASS); link(tag, C3)
-tt_ = text_obj("TagText", "WINNIE", 0.014, M_INK, (0, 0, 0.0035), rot=(0, 0, 0), font=FONT_SERIF_B, c=C3); tt_.parent = tag
+tt_ = text_obj("TagText", "WINNIE", 0.0135, M_INK, (0, 0, 0.0035), rot=(0, 0, 0), font=FONT_SERIF_B, c=C3); tt_.parent = tag
 for o in (collar, tag):
     o.parent = cub4_arm; o.parent_type = 'BONE'; o.parent_bone = "RigNeck1_019"
-head_w = nmw.translation
-collar.matrix_world = Matrix.Translation(head_w) @ Matrix.Rotation(r(-25), 4, 'X')
+head_w = nmw.translation.lerp(hmw.translation, 0.35)
+print('NECK', nmw.translation, hmw.translation)
+collar.matrix_world = Matrix.Translation(head_w) @ Matrix.Rotation(r(-35), 4, 'X')
 # tag hangs at the front-bottom of the collar, facing the camera (-Y world while sitting)
-tag.matrix_world = Matrix.Translation(head_w + Vector((0, -0.066, -0.035))) @ Matrix.Rotation(r(90), 4, 'X')
+tag.matrix_world = Matrix.Translation(head_w + Vector((0, -0.072, -0.06))) @ Matrix.Rotation(r(80), 4, 'X')
 keyhold(collar, [(1080, 1290)]); keyhold(tag, [(1080, 1290)])
 ck(1080, (RX0 + 0.25, -1.35, 0.42), (head_w.x, head_w.y - 0.05, head_w.z + 0.02), 50)
 ck(1139, (RX0 + 0.18, -1.05, 0.36), (head_w.x, head_w.y - 0.06, head_w.z - 0.02), 55)
@@ -154,7 +159,7 @@ for i in range(7):
 for o in rank: keyhold(o, [(1140, 1290)])
 for f in (1140, 1215, 1290):
     cx = RX0 + v4 * (f - 1140)
-    ck(f, (cx - 0.5, -1.9, 0.55), (cx + 0.3, 0.1, 0.45), 40)
+    ck(f, (cx - 0.4, -1.5, 0.4), (cx + 0.3, 0.1, 0.33), 50)
 
 # ================================================================ SHOT 4 (f1291-1656) dock: Winnie left behind
 C4 = coll("SET4")
@@ -186,7 +191,7 @@ nla(cub5_arm, [(CA5["Sitting_Idle_02"], 1200, 1700)])
 keyhold(cub5, [SH[4]])
 ck(1291, (X4 - 1.2, -4.8, 0.55), (X4 + 0.9, 1.5, 1.2), 28)
 ck(1450, (X4 - 1.0, -4.0, 0.9), (X4 + 0.9, 1.6, 1.4), 28)
-ck(1656, (X4 - 3.5, -8.5, 6.5), (X4 + 0.6, 1.0, 2.6), 24)
+ck(1656, (X4 - 6.0, -22.0, 6.0), (X4 + 8.0, 10.0, 12.0), 24)
 
 # ================================================================ SHOT 5-7 (f1657-2658) zoo
 C5 = coll("SET5")
@@ -197,39 +202,40 @@ for i in range(-1, 2): inst(fence, (X5 + 10.4, 3.5 + i * 6.95, 0), 90, 1.0, C5)
 forest(X5, 34, 45, 50, 14, c=C5, smin=0.9, smax=1.3)
 forest(X5, -30, 30, 50, 10, c=C5, smin=0.9, smax=1.3)
 M_GREEN = flat("SignGreen", "#2F7D4A", 0.5)
-plane("WinnieSign", 1.3, 0.4, M_GREEN, (X5 + 2.6, -0.08, 0.72), rot=(90, 0, 0), c=C5)
-text_obj("WinnieSignText", "WINNIE", 0.26, M_SIGNTXT, (X5 + 2.6, -0.1, 0.72), font=FONT_SERIF_B, c=C5)
+plane("WinnieSign", 1.3, 0.4, M_GREEN, (X5 + 1.75, -0.08, 0.72), rot=(90, 0, 0), c=C5)
+text_obj("WinnieSignText", "WINNIE", 0.26, M_SIGNTXT, (X5 + 1.75, -0.1, 0.72), font=FONT_SERIF_B, c=C5)
 # (a) hand-over outside the rail
-pose(leo, 1657, STAND, root=((X5 + 0.85, -1.55, 0), 65))
-pose(leo, 1730, STAND, root=((X5 + 0.85, -1.55, 0), 65))
-pose(leo, 1800, STAND, root=((X5 + 0.85, -1.55, 0), 150))
-pose(keeper, 1657, STAND, root=((X5 - 0.75, -1.45, 0), -70))
+LEO_LOOKW = P(upperarmL=(4, 0, -3), upperarmR=(4, 0, 3), forearmL=(10, 0, 0), forearmR=(10, 0, 0), head=(14, 20, 0), spine1=(4, 6, 0))
+pose(leo, 1657, STAND, root=((X5 + 0.62, -1.5, 0), -55))
+pose(leo, 1720, STAND, root=((X5 + 0.62, -1.5, 0), -55))
+pose(leo, 1790, LEO_LOOKW, root=((X5 + 0.62, -1.5, 0), -55))
+pose(keeper, 1657, STAND, root=((X5 - 0.58, -1.42, 0), 60))
 KEEP_PALM = P(upperarmR=(62, -12, 0), forearmR=(20, 0, 0), upperarmL=(4, 0, -3), forearmL=(10, 0, 0), head=(-8, 0, 0))
-pose(keeper, 1800, STAND, root=((X5 - 0.75, -1.45, 0), -70))
-pose(keeper, 1830, STAND, root=((X5 + 4.35, -0.62, 0), 160))
-pose(keeper, 1900, KEEP_PALM, root=((X5 + 4.35, -0.62, 0), 160)); pose(keeper, 2118, KEEP_PALM)
+pose(keeper, 1800, P(head=(10, -12, 0)), root=((X5 - 0.58, -1.42, 0), 60))
+pose(keeper, 1830, STAND, root=((X5 + 3.95, -0.5, 0), 160))
+pose(keeper, 1900, KEEP_PALM, root=((X5 + 3.95, -0.5, 0), 160)); pose(keeper, 2118, KEEP_PALM)
 for o in (leo, keeper):
     for fc in objcurves(o):
         if fc.data_path in ("location",):
             for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
-win5, win5_arm, WA5 = bear("Winnie5", 0.42, (X5 + 0.05, -1.0, 0), 0)
+win5, win5_arm, WA5 = bear("Winnie5", 0.5, (X5 + 0.05, -1.0, 0), 0)
 nla(win5_arm, [(WA5["Sitting_Idle_01"], 1600, 1830), (WA5["StandHind_Idle_01"], 1830, 2200)])
 win5.keyframe_insert("location", frame=1829)
-win5.location = (X5 + 3.3, 0.55, 0); win5.keyframe_insert("location", frame=1830)
+win5.location = (X5 + 3.3, 0.4, 0); win5.keyframe_insert("location", frame=1830)
 for fc in objcurves(win5):
     for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 keyhold(win5, [(1657, 2118)])
-visitors = [char_copy(father, "Visitor0", C5, (X5 + 2.65, -1.6, 0), 185), char_copy(father, "Visitor1", C5, (X5 + 5.0, -1.75, 0), 172)]
+visitors = [char_copy(father, "Visitor0", C5, (X5 + 2.5, -1.35, 0), 185), char_copy(father, "Visitor1", C5, (X5 + 4.5, -1.55, 0), 172)]
 for vi, o in enumerate(visitors):
     pose(o, 1, STAND); pose(o, 1900, P(head=(0, 8 * (1 - 2 * vi), 0))); pose(o, 2050, P(head=(-4, -6 * (1 - 2 * vi), 0)))
     keyhold(o, [(1830, 2118)])
 keyhold(keeper, [(1657, 2412)])
-ck(1657, (X5 + 0.1, -5.4, 1.35), (X5 + 0.05, -1.2, 1.0), 32)
-ck(1799, (X5 + 0.1, -4.6, 1.35), (X5 + 0.05, -1.2, 1.0), 32)
-ck(1800, (X5 + 0.1, -4.6, 1.35), (X5 + 0.05, -1.2, 1.0), 32)
-ck(1828, (X5 + 2.0, -4.1, 1.35), (X5 + 2.6, -0.1, 0.8), 32)
-ck(1870, (X5 + 3.7, -4.3, 1.55), (X5 + 3.6, 0.4, 1.3), 35)
-ck(2118, (X5 + 3.65, -3.0, 1.5), (X5 + 3.6, 0.5, 1.35), 35)
+ck(1657, (X5 + 0.05, -5.0, 1.3), (X5 + 0.02, -1.2, 0.95), 28)
+ck(1799, (X5 + 0.05, -4.3, 1.3), (X5 + 0.02, -1.2, 0.95), 28)
+ck(1800, (X5 + 0.05, -4.3, 1.3), (X5 + 0.02, -1.2, 0.95), 28)
+ck(1828, (X5 + 1.4, -3.6, 1.2), (X5 + 1.75, -0.1, 0.75), 32)
+ck(1870, (X5 + 3.25, -3.1, 1.35), (X5 + 3.3, 0.4, 1.1), 35)
+ck(2118, (X5 + 3.3, -2.25, 1.3), (X5 + 3.3, 0.4, 1.12), 35)
 
 # (b) the ride + Christopher's hug: one bear walks, then stands; the boy rides
 win6, win6_arm, WA6 = bear("Winnie6", 0.42, (X5 - 3.0, 5.0, 0), 90)
@@ -333,17 +339,17 @@ SITW = P(thighL=(88, 0, 0), thighR=(88, 0, 0), shinL=(-86, 0, 0), shinR=(-86, 0,
 SITW2 = dict(SITW); SITW2["forearmR"] = (58, 0, 0); SITW2["upperarmR"] = (40, -6, -6)
 SITLOOK = dict(SITW); SITLOOK["head"] = (10, -22, 0)
 hip_z = father.data.bones["hips"].head_local.z
-pose(father, 3049, SITW, root=((X9 + 0.02, -0.05, SEAT - hip_z + 0.06), 180))
+pose(father, 3049, SITW, root=((X9 + 0.02, 0.17, SEAT - hip_z + 0.06), 180))
 for f in range(3049, 3200, 25): pose(father, f, SITW if (f // 25) % 2 == 0 else SITW2)
 pose(father, 3215, SITLOOK); pose(father, 3250, SITLOOK); pose(father, 3275, SITW); pose(father, 3342, SITW)
 keyhold(father, [(3049, 3342)])
 # pen in the right hand (bone parented)
-pen = imp("pen", 0.14, axis=2, c=C9, maxv=10000)
+pen = imp("pen", 0.11, axis=2, c=C9, maxv=10000)
 pen.parent = father; pen.parent_type = 'BONE'; pen.parent_bone = "handR"
 pen.location = (0.0, -0.02, 0.0); pen.rotation_euler = (r(-60), 0, 0)
 keyhold(pen, [(3049, 3342)])
-teddy9 = inst(teddy, (X9 + 0.48, 0.66, 0.78), -80, 1.0, C9); teddy9.parent = None
-teddy9.location = (X9 + 0.48, 0.66, 0.78); teddy9.rotation_euler = (0, 0, r(-80))
+teddy9 = inst(teddy, (X9 + 0.55, 1.02, 0.78), 100, 1.0, C9); teddy9.parent = None
+teddy9.location = (X9 + 0.55, 1.02, 0.78); teddy9.rotation_euler = (0, 0, r(110))
 # the page: ink sketch of the real bear + handwritten title
 sk = f"{D}/assets/sketch.png"
 M_PAGE = bpy.data.materials.new("Page"); nt = M_PAGE.node_tree; Nn = nt.nodes; bs = Nn["Principled BSDF"]
@@ -358,17 +364,17 @@ if os.path.exists(sk):
     nt.links.new(ti.outputs["Alpha"], rr.inputs[0]); nt.links.new(rr.outputs[0], bs.inputs["Roughness"])
 else:
     nt.links.new(pc.outputs[0], bs.inputs["Base Color"])
-page = plane("Page", 0.21, 0.297, M_PAGE, (X9 + 0.02, 0.36, 0.785), rot=(0, 0, 0), c=C9)
+page = plane("Page", 0.21, 0.297, M_PAGE, (X9 + 0.02, 0.66, 0.785), rot=(0, 0, 0), c=C9)
 for l in page.data.uv_layers[0].data: l.uv = (l.uv[0] / 0.21, l.uv[1] / 0.297)
-title = text_obj("PageTitle", "Winnie", 0.026, M_INK, (X9 + 0.02, 0.278, 0.787), rot=(0, 0, 0), font=FONT_HAND, c=C9)
+title = text_obj("PageTitle", "Winnie", 0.026, M_INK, (X9 + 0.02, 0.578, 0.787), rot=(0, 0, 0), font=FONT_HAND, c=C9)
 # loose pages that flutter (f3280-3342)
 loose = []
 for i in range(3):
-    lp = plane(f"Loose{i}", 0.21, 0.297, M_PAPER, (X9 + 0.32 + i * 0.04, 0.3, 0.786 + i * 0.002), c=C9)
+    lp = plane(f"Loose{i}", 0.21, 0.297, M_PAPER, (X9 + 0.30 + i * 0.03, 0.72, 0.786 + i * 0.002), c=C9)
     lp.keyframe_insert("rotation_euler", frame=3275); lp.keyframe_insert("location", frame=3275)
-    lp.location = (X9 + 0.35 + i * 0.1, 0.25 - i * 0.05, 0.86 + i * 0.08); lp.rotation_euler = (r(30 + i * 15), r(-20 - 10 * i), r(30 * i))
+    lp.location = (X9 + 0.36 + i * 0.08, 0.70 - i * 0.03, 0.88 + i * 0.07); lp.rotation_euler = (r(30 + i * 15), r(-20 - 10 * i), r(30 * i))
     lp.keyframe_insert("rotation_euler", frame=3330); lp.keyframe_insert("location", frame=3330)
-    lp.location = (X9 + 0.40 + i * 0.12, 0.22 - i * 0.06, 0.80 + i * 0.01); lp.rotation_euler = (0, 0, r(20 * i))
+    lp.location = (X9 + 0.38 + i * 0.07, 0.74 - i * 0.02, 0.787 + i * 0.002); lp.rotation_euler = (0, 0, r(20 * i))
     lp.keyframe_insert("rotation_euler", frame=3380); lp.keyframe_insert("location", frame=3380)
     loose.append(lp)
 # logo stamp on the page (f3600+)
@@ -377,23 +383,28 @@ M_LOGO = bpy.data.materials.new("Logo"); nt = M_LOGO.node_tree; Nn = nt.nodes; b
 li = Nn.new("ShaderNodeTexImage"); li.image = bpy.data.images.load(logo)
 nt.links.new(li.outputs[0], bs.inputs["Base Color"]); nt.links.new(li.outputs["Alpha"], bs.inputs["Alpha"])
 iw, ih = li.image.size
-lg = plane("LogoStamp", 0.11, 0.11 * ih / max(iw, 1), M_LOGO, (X9 + 0.02, 0.238, 0.7875), c=C9)
+lg = plane("LogoStamp", 0.11, 0.11 * ih / max(iw, 1), M_LOGO, (X9 + 0.02, 0.538, 0.7875), c=C9)
 for l in lg.data.uv_layers[0].data: l.uv = (l.uv[0] / 0.11, l.uv[1] / (0.11 * ih / max(iw, 1)))
 lg.scale = (0.01, 0.01, 1); lg.keyframe_insert("scale", frame=3599)
 lg.scale = (1.15, 1.15, 1); lg.keyframe_insert("scale", frame=3608); lg.scale = (1, 1, 1); lg.keyframe_insert("scale", frame=3616)
 keyhold(lg, [(3600, 3744)])
-ck(3049, (X9 + 0.55, -0.85, 1.55), (X9 + 0.0, 0.4, 0.85), 35)
-ck(3200, (X9 + 0.75, -0.45, 1.45), (X9 + 0.05, 0.42, 0.83), 35)
-ck(3342, (X9 + 0.55, 0.05, 1.25), (X9 + 0.03, 0.38, 0.79), 40)
-ck(3343, (X9 + 0.55, 0.05, 1.25), (X9 + 0.03, 0.38, 0.79), 40)
-ck(3600, (X9 + 0.045, 0.26, 1.26), (X9 + 0.04, 0.325, 0.785), 45)
-ck(3744, (X9 + 0.045, 0.27, 1.22), (X9 + 0.04, 0.325, 0.785), 45)
+ck(3049, (X9 - 0.6, -0.55, 1.6), (X9 + 0.05, 0.7, 0.85), 35)
+ck(3200, (X9 - 0.72, -0.2, 1.5), (X9 + 0.08, 0.72, 0.84), 35)
+ck(3342, (X9 - 0.4, 0.35, 1.3), (X9 + 0.03, 0.66, 0.79), 40)
+ck(3343, (X9 - 0.4, 0.35, 1.3), (X9 + 0.03, 0.66, 0.79), 40)
+ck(3600, (X9 + 0.045, 0.56, 1.26), (X9 + 0.04, 0.625, 0.785), 45)
+ck(3744, (X9 + 0.045, 0.57, 1.22), (X9 + 0.04, 0.625, 0.785), 45)
 # hide the father during the final push (camera passes his head)
 # helmet: fit in world at a rest-pose frame, then bone-parent to the head (keeps the world fit)
 sc.frame_set(1291); bpy.context.view_layer.update()
 hb_ = leo.pose.bones["head"]; hw = leo.matrix_world @ hb_.head; tw = leo.matrix_world @ hb_.tail
 helmet.parent = leo; helmet.parent_type = 'BONE'; helmet.parent_bone = "head"
-helmet.matrix_world = Matrix.Translation((hw.x, hw.y, tw.z - 0.165)) @ Matrix.Rotation(leo.rotation_euler.z, 4, 'Z')
-keyhold(leo, [(757, 1079), (1291, 1800)])
+helmet.matrix_world = Matrix.Translation((hw.x, hw.y + 0.005, tw.z - 0.15)) @ Matrix.Rotation(leo.rotation_euler.z, 4, 'Z') @ Matrix.Scale(1.12, 4)
+keyhold(leo, [(757, 1083), (1291, 1800)])
 keyhold(hunter, [(1, 756)])
 for o in (cam, tgt): pass
+# character root moves happen only at cuts: hold them (no drift/spin between shots)
+for rr in (leo, keeper, father):
+    for fc in objcurves(rr):
+        if fc.data_path in ("location", "rotation_euler"):
+            for k in fc.keyframe_points: k.interpolation = 'CONSTANT'

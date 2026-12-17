@@ -11,6 +11,7 @@ from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
 a = sys.argv[sys.argv.index("--") + 1:]
 OUT = a[0]; STEP = int(a[1]) if len(a) > 1 else 6
+F0 = int(a[2]) if len(a) > 2 else None; F1 = int(a[3]) if len(a) > 3 else None
 sc = bpy.context.scene; cam = sc.camera
 MAP_CAST = dict(torso=("hips", "spine", "spine1", "chest"), armL=("upperarmL", "forearmL", "handL"), armR=("upperarmR", "forearmR", "handR"))
 MAP_ARP = dict(torso=("spine_01.x", "spine_02.x", "spine_03.x", "root.x"), armL=("arm_stretch.l", "forearm_stretch.l", "hand.l"), armR=("arm_stretch.r", "forearm_stretch.r", "hand.r"))
@@ -23,7 +24,13 @@ for r in bpy.data.objects:
     if not M: continue
     bodies = [c for c in r.children_recursive if c.type == 'MESH' and len(c.data.vertices) > 3000]
     if not bodies: continue
-    body = max(bodies, key=lambda c: (len(c.vertex_groups) > 0 and any(g.name.startswith(('upperarmL', 'arm_stretch')) for g in c.vertex_groups), len(c.data.vertices)))
+    def armcount(c):
+        gi_ = {g.index: g.name for g in c.vertex_groups}; n = 0
+        for v in c.data.vertices:
+            gs = [g for g in v.groups if g.weight > 0.3]
+            if gs and any(gi_.get(g.group, '').startswith(('upperarm', 'forearm', 'arm_stretch', 'forearm_stretch')) for g in gs): n += 1
+        return n
+    body = max(bodies, key=armcount)
     gi = {g.index: g.name for g in body.vertex_groups}
     def cls(v):
         gs = [g for g in v.groups if g.weight > 0.05]
@@ -59,10 +66,11 @@ def axis_pts(r, names):
         pb = rbone(r, n)
         if not pb: continue
         h, t = r.matrix_world @ pb.head, r.matrix_world @ pb.tail
-        for k in range(1, 6): pts.append(h.lerp(t, k / 6))
+        k0 = 3 if n in ("upperarmL", "upperarmR", "arm_stretch.l", "arm_stretch.r") else 1   # skip the shoulder half (joint sits in the torso skin)
+        for k in range(k0, 6): pts.append(h.lerp(t, k / 6))
     return pts
 res = {}; bad = []
-for f in range(sc.frame_start, sc.frame_end + 1, STEP):
+for f in range(F0 or sc.frame_start, (F1 or sc.frame_end) + 1, STEP):
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
     act = [c for c in CH if visible(c[1]) and (cam.matrix_world.translation - c[0].matrix_world.translation).length < 25 and seen(c[1].matrix_world.translation + Vector((0, 0, 0.8)))]
     for r, body, M, torso, armL, armR in act:
@@ -71,7 +79,6 @@ for f in range(sc.frame_start, sc.frame_end + 1, STEP):
         for side, names, oth in (("L", M["armL"], tR), ("R", M["armR"], tL)):
             pts = axis_pts(r, names)
             # skip the first point of the upper arm (shoulder joint sits at the torso surface)
-            pts = pts[2:]
             nb = sum(1 for p in pts if seen(p) and inside(tT, p, 0.03))
             nx = sum(1 for p in pts if seen(p) and inside(oth, p, 0.01))
             no = sum(1 for p in pts for t in others if seen(p) and inside(t, p, 0.01))

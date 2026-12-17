@@ -1,9 +1,9 @@
 # C28 "The Real Bear Behind Winnie The Pooh" — RealWinnie_v101 (Batch 3 HQ v2)
-Status: **PREVIEW (watched), not yet client-approved. No VO yet.**
+Status: **PREVIEW, timed to the client VO (C28_VO.mp3). Not yet client-approved.**
 
 | File | What |
 |---|---|
-| `RealWinnie_v101_60fps.blend` | the film, packed (1080x1920, 60 fps, Cycles, f1-3744) |
+| `RealWinnie_v101_60fps.blend` | the film, packed (1080x1920, 60 fps, Cycles, f1-2762, VO in sequencer) |
 | `TIMING.md`, `TIMING.anchors.json` | beat table (sentence -> frames) for the later VO retime |
 | `captions.srt` | script captions (preview only) |
 | `CREDITS.md` | Sketchfab CC-BY + Poly Haven CC0 credits |
@@ -12,7 +12,7 @@ Status: **PREVIEW (watched), not yet client-approved. No VO yet.**
 Plan: `blender/director/plans/RealWinnie_PLAN.md` (audited).
 
 Rebuild: `prep_char.py` + `rig_char.py` for Leo and Benny (landmarks in this README's history / build log), then
-`blender -b --factory-startup --python scripts/build.py -- out.blend` and `blender -b out.blend --python scripts/dedupe_pack.py -- RealWinnie_v101_60fps.blend`.
+`blender -b --factory-startup --python scripts/build.py -- out.blend`, then `blender -b out.blend --python scripts/warp_vo.py -- TIMING.anchors.json C28_VO.mp3 vo.blend` and `blender -b vo.blend --python scripts/dedupe_pack.py -- RealWinnie_v101_60fps.blend`.
 
 Cast: soldier = Leo Hartley (navy tee recoloured khaki, Brodie helmet prop). Hunter / zoo keeper / father / visitors = Benny Walsh (suit)
 recoloured brown / green / navy; hunter, keeper and visitors are staged from behind. Child = free CC-BY Sketchfab asset (cartoon style face,

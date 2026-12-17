@@ -1,57 +1,62 @@
 {
  "fps": 60,
- "end": 3744,
+ "end": 2762,
  "anchors": [
   [
    1,
-   null,
-   null
+   1,
+   0.0
   ],
   [
    367,
-   null,
-   null
+   243,
+   4.04
   ],
   [
    757,
-   null,
-   null
+   528,
+   8.78
   ],
   [
    1291,
-   null,
-   null
+   897,
+   14.94
   ],
   [
    1657,
-   null,
-   null
+   1153,
+   19.2
   ],
   [
    2119,
-   null,
-   null
+   1489,
+   24.8
   ],
   [
    2413,
-   null,
-   null
+   1671,
+   27.84
   ],
   [
    2659,
-   null,
-   null
+   1851,
+   30.84
   ],
   [
    3049,
-   null,
-   null
+   2162,
+   36.02
   ],
   [
    3343,
-   null,
+   2397,
+   39.94
+  ],
+  [
+   3744,
+   2762,
    null
   ]
  ],
- "note": "fill the 3rd value (seconds of first word) per shot when the VO exists"
+ "vo": "blender/briefs/batch3/vo/C28_VO.mp3"
 }
