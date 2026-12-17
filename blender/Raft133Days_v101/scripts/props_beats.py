@@ -76,14 +76,14 @@ def place_at(o, f, loc, rot=(0, 0, 0), scale=None):
     o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f); o.keyframe_insert("scale", frame=f)
 
 # ---------- drying line on two poles at the front edge (the spine prop) ----------
-DRY_X, DRY_Y, DRY_Z, DRY_SAG = 0.62, 0.72, D + 1.24, 0.06
+DRY_X, DRY_Y, DRY_Z, DRY_SAG = 0.80, 0.72, D + 1.40, 0.06
 def dry_z(y): t = (y + DRY_Y) / (2 * DRY_Y); return DRY_Z - DRY_SAG * 4 * t * (1 - t)
 raft_mat = None
 for o in bpy.data.objects["Raft"].children_recursive:
     if o.type == 'MESH' and o.data.materials: raft_mat = o.data.materials[0]; break
 for k, y in enumerate((-DRY_Y, DRY_Y)):
     cu = bpy.data.curves.new(f"Pole{k}", 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('POLY'); sp.points.add(2)
-    for i, z in enumerate((D - 0.06, D + 0.7, D + 1.30)): sp.points[i].co = (DRY_X + 0.01 * (i == 1), y, z, 1)
+    for i, z in enumerate((D - 0.06, D + 0.7, D + 1.46)): sp.points[i].co = (DRY_X + 0.01 * (i == 1), y, z, 1)
     cu.bevel_depth = 0.028; cu.bevel_resolution = 3; cu.use_fill_caps = True
     po = bpy.data.objects.new(f"Pole{k}", cu); PROPC.objects.link(po); cu.materials.append(raft_mat)
 rope_m = mat_simple("Rope", (0.78, 0.62, 0.40, 1), rough=0.8)
@@ -182,6 +182,8 @@ def bake_all(f):
             w = 0.25 * math.sin(f * 1.1) * max(0, (870 - f) / 40)
             place_animal("Tuna", f, TUNA_C, (0, -1, 0), (-1, 0, w))
     if f == 1: hide_key(gull, f, True)
+    if f == 1: hide_key(tuna, 1, True)
+    if f == 600: hide_key(tuna, f, False)
     if f == 1075: hide_key(tuna, f, True)
     if f == 1199: hide_key(gull, f, False)
     # ----- strips: cut from the tuna 870-970, draped one by one -----
@@ -267,7 +269,7 @@ def gull_bake(f):
     if f == 1309: hide_key(gull, f, True)
     gs_bake(f)
 
-SH_DECK = Vector((0.66, -0.05, D + 0.27))
+SH_DECK = Vector((0.80, -0.05, D + 0.27))
 def shark_bake(f):
     if f == 1: hide_key(shark, 1, True)
     if f == 1480: hide_key(shark, f, False)

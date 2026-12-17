@@ -20,3 +20,6 @@ Characters: Da Kras cast models (studio-owned Tripo models): Leo Hartley (the su
 
 Procedural (made in Blender for this film): sea and sky gradient, spring/hook wire, fishing line and coil, drying line and poles
 (raft wood material), fish strips, torpedo wake, fireball, DAY counter.
+
+Sound effects (preview mix): studio SFX library (branch `claude/sfx-library`), all CC0 1.0, no attribution required.
+Sources: BigSoundBank (Joseph Sardin) and OpenGameArt contributors, per `sfx_library/INDEX.csv`. Clips used are in `sfx/`.

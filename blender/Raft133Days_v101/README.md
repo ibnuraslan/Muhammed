@@ -1,6 +1,6 @@
 # C23 — He Survived 133 Days At Sea By Turning Everything Into Bait (v101, HQ v2 style)
 
-Vertical 1080×1920, 60 fps, Cycles, one continuous camera, 57.5 s (frames 1–3450). Cast: Leo Hartley (the survivor),
+Vertical 1080×1920, 60 fps, Cycles, one continuous camera, 39.3 s (frames 1–2360), timed to the client VO. Cast: Leo Hartley (the survivor),
 Adam Shah (the fisherman on the rescue boat). Plan: `blender/director/plans/Raft133Days_PLAN.md`. Beat table: `TIMING.md`.
 
 ## Files
@@ -32,4 +32,23 @@ $B -b set.blend --python scripts/03_anim.py -- Raft133Days_v101_60fps.blend
 
 ## Known limits
 - Faces are the cast's fixed expression (no shape keys yet); emotion is carried by posture and framing.
-- The sky is the approved gradient pushed as close as AgX Punchy allows (AgX cannot output #5CCFF5 exactly; see SETTINGS.md).
+- Look is AgX High Contrast instead of Punchy: Punchy failed the mandatory style gate on this film (see SETTINGS.md).
+- The sky is the approved gradient pushed as close as AgX allows (AgX cannot output #5CCFF5 exactly).
+
+## Preview (watched start to finish, Dec 17 2026)
+`preview/Raft133Days_v101_preview.mp4`: 540×960, 30 fps, 39.33 s, client VO + on-screen SFX (`vo/Raft133Days_v101_VO_SFX.mp3`).
+- Rendered with `scripts/preview540.py` (Cycles 4 samples + OIDN) from this package in the AgX Punchy look, then graded in post for the
+  director's deadline (no full re-render): `ffmpeg eq=contrast=1.32:brightness=0.02:saturation=0.85, curves all 0/0 0.5/0.54 0.78/0.94 1/1`.
+  The .blend carries AgX High Contrast for the final render (it passed the gate 4/5 on a 24-frame test); the preview grade is close but not identical.
+- `style/style_check.py` on the preview MP4: **PASS 5/5** (sat 0.666, vivid 0.733, contrast 0.204, highlights 4.1 %, brightness 0.407, cool blue 95 %).
+- Checks on the package: limb_check: no limb through a body. The remaining ARMBODY hits are 2–6 points of the upper arm next to the
+  shoulder/torso, checked by eye as adjacency, not penetration. clip_scan "self" hits are hands resting on the thighs (kneeling, standing).
+  body_prop_cross: the right hand around the tin handle is intended contact; the drying line was raised clear of his head and chest.
+
+## Known faults (preview)
+- Faces are the cast's fixed smile; no shape keys yet.
+- The camera passes close to a pole in two transitions (film ~3.8 s and ~16.8 s); a pole briefly crosses in front of Leo.
+- Leo holds still ~1.3 s at "dried the meat in the sun" and ~1.5 s after the shark lands.
+- Sky-only frames at the flashback transition last ~0.33 s (rule: 0.25 s).
+- The final tilt ends on the tin and Leo's feet; the torch reads small.
+- Tripo arm textures show a pale seam on the inner forearm in close-ups.

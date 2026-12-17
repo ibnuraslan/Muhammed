@@ -19,8 +19,8 @@ hide_key(wake, 1, True); hide_key(wake, 2420, False); hide_key(wake, 2560, True)
 # fireball: emissive noise spheres + an orange light
 fm = bpy.data.materials.new("Fireball"); fm.use_nodes = True; N = fm.node_tree.nodes; Lk = fm.node_tree.links
 N.remove(N["Principled BSDF"]); em = N.new("ShaderNodeEmission"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.5; nz.inputs["Detail"].default_value = 8
-cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (1.0, 0.10, 0.0, 1); cr.color_ramp.elements[1].color = (1.0, 0.55, 0.08, 1)
-Lk.new(nz.outputs["Fac"], cr.inputs[0]); Lk.new(cr.outputs[0], em.inputs[0]); em.inputs[1].default_value = 2.2
+cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.9, 0.04, 0.0, 1); cr.color_ramp.elements[1].color = (1.0, 0.35, 0.02, 1)
+Lk.new(nz.outputs["Fac"], cr.inputs[0]); Lk.new(cr.outputs[0], em.inputs[0]); em.inputs[1].default_value = 1.4
 Lk.new(em.outputs[0], N["Material Output"].inputs[0])
 balls = []
 for i, off in enumerate([(0, 0, 8), (-10, 3, 14), (9, -2, 12), (2, 2, 24), (-4, -3, 30)]):
@@ -47,12 +47,15 @@ for f, x in ((3230, 16.0), (3305, 5.75), (3330, 5.50), (3450, 5.45)):
 
 # ---------- sun: spins during the time-lapse (stays high: never night) ----------
 sun = bpy.data.objects["Sun"]
-sun.rotation_euler = (R(38), 0, R(125)); sun.keyframe_insert("rotation_euler", frame=1); sun.keyframe_insert("rotation_euler", frame=TL0)
-sun.rotation_euler = (R(42), 0, R(125 + 360 * 7)); sun.keyframe_insert("rotation_euler", frame=TL1)
-sun.rotation_euler = (R(38), 0, R(125 + 360 * 7)); sun.keyframe_insert("rotation_euler", frame=TL1 + 1)
+sun.rotation_euler = (R(38), 0, R(125)); sun.keyframe_insert("rotation_euler", frame=1); sun.keyframe_insert("rotation_euler", frame=2034)
+# B7-B8: the cameras look toward +X/+Y, so swap the key to the camera side (jump hidden in the fast camera move)
+sun.rotation_euler = (R(40), 0, R(-35)); sun.keyframe_insert("rotation_euler", frame=2035); sun.keyframe_insert("rotation_euler", frame=TL0 - 1)
+sun.rotation_euler = (R(38), 0, R(125)); sun.keyframe_insert("rotation_euler", frame=TL0)
+sun.rotation_euler = (R(42), 0, R(-35 + 360 * 7)); sun.keyframe_insert("rotation_euler", frame=TL1)   # rescue: key from the camera side
+sun.rotation_euler = (R(38), 0, R(-35 + 360 * 7)); sun.keyframe_insert("rotation_euler", frame=TL1 + 1)
 for cb in sun.animation_data.action.layers[0].strips[0].channelbags:
     for fc in cb.fcurves:
-        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT' if int(round(kp.co.x)) in (2034, TL0 - 1) else 'LINEAR'
 
 # ---------- camera (one continuous move) ----------
 cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera")); sc.collection.objects.link(cam); sc.camera = cam
@@ -68,20 +71,20 @@ CAMK = [  # frame, camera loc, target, lens
  (150,  H(0.92, -0.32, 1.38), H(0.44, -0.10, 0.86), 38),
  (230,  H(1.00, -0.42, 1.34), H(0.45, -0.16, 0.92), 36),
  (330,  H(1.10, -0.55, 1.32), H(0.47, -0.22, 0.96), 34),
- (372,  H(1.30, -1.20, 1.65), H(1.00, -0.10, 0.70), 30),
- (400,  H(0.60, -1.75, 1.95), H(1.20, -0.10, 0.55), 29),
- (420,  H(-0.45, -1.05, 1.75), H(1.25, -0.10, 0.45), 28),
- (545,  H(-0.30, -1.10, 1.70), H(1.00, -0.10, 0.50), 28),
- (578,  H(0.80, -1.95, 1.55), H(1.20, -0.05, -0.10), 27),
+ (372,  H(1.25, -1.40, 1.60), H(0.35, -0.05, 0.85), 30),
+ (400,  H(0.30, -1.45, 1.80), H(0.90, -0.05, 0.60), 29),
+ (420,  H(-0.35, -1.15, 1.75), H(1.20, -0.10, 0.50), 28),
+ (545,  H(-0.30, -1.10, 1.70), H(0.60, -0.05, 0.55), 28),
+ (578,  H(0.90, -1.70, 1.50), H(0.60, -0.05, 0.40), 28),
  (612,  H(1.60, -1.15, 1.05), H(0.95, -0.05, 0.15), 32),
  (660,  H(1.50, -0.70, 0.70), H(1.30, -0.02, -0.70), 34),
  (700,  H(1.65, -0.85, 0.80), H(1.45, 0.05, -0.75), 30),
  (760,  H(1.70, -1.05, 1.00), H(1.15, -0.02, -0.20), 26),
  (830,  H(1.40, -1.30, 1.25), H(0.45, 0.00, 0.30), 28),
  (960,  H(1.35, -0.85, 0.85), H(0.42, 0.00, 0.35), 30),
- (1060, H(1.95, 0.05, D + 0.55), H(0.62, 0.0, D + 1.10), 26),
- (1300, H(1.90, 0.15, D + 0.50), H(0.62, 0.08, D + 1.18), 26),
- (1470, H(1.88, 0.10, D + 0.50), H(0.62, 0.05, D + 1.05), 26),
+ (1060, H(1.95, 0.05, D + 0.55), H(0.80, 0.0, D + 1.30), 26),
+ (1300, H(1.90, 0.15, D + 0.50), H(0.80, 0.08, D + 1.38), 26),
+ (1470, H(1.88, 0.10, D + 0.50), H(0.80, 0.05, D + 1.25), 26),
  (1500, H(1.88, 0.10, D + 0.55), FIN(1500), 26),
  (1540, H(1.70, 0.60, 1.00), FIN(1540), 36),
  (1590, H(1.40, 1.30, 1.60), FIN(1590), 34),
@@ -94,10 +97,10 @@ CAMK = [  # frame, camera loc, target, lens
  (2070, H(-0.55, -2.25, D + 0.70), H(0.38, 0.0, D + 0.70), 26),
  (2250, H(-0.50, -2.20, D + 0.75), H(0.38, 0.0, D + 0.72), 26),
  (2330, H(0.20, -1.40, 1.50), H(0.20, 0.0, 1.25), 30),
- (2364, H(0.30, -1.35, 1.60), H(0.30, 0.0, 1.35), 30),
- (2378, H(0.20, -1.30, 1.70), H(1.5, -1.0, 9.0), 30),
- (2388, H(-0.40, -1.10, 1.70), H(1.5, -0.6, 9.5), 30),
- (2402, H(-1.30, 0.22, 1.12), H(430.0, 25.0, 18.0), 35),
+ (2372, H(0.30, -1.35, 1.62), H(0.50, 0.0, 2.00), 30),
+ (2386, H(0.20, -1.30, 1.70), H(1.5, -1.0, 9.0), 30),
+ (2392, H(-0.20, -1.00, 1.60), H(1.5, -0.6, 9.5), 30),
+ (2400, H(-1.30, 0.22, 1.12), H(430.0, 25.0, 18.0), 35),
  (2600, H(-1.00, 0.18, 1.05), H(430.0, 25.0, 10.0), 48),
  (2650, H(-1.05, 0.15, 2.30), H(0.20, 0.0, 0.25), 35),
  (2700, H(-0.25, -0.35, 4.30), H(0.15, 0.02, 0.0), 35),
@@ -177,7 +180,7 @@ Ln.new(js.outputs[0], s2c.inputs["String"])
 ri = Nn.new("GeometryNodeRealizeInstances"); Ln.new(s2c.outputs["Curve Instances"], ri.inputs[0])
 fc_ = Nn.new("GeometryNodeFillCurve"); Ln.new(ri.outputs[0], fc_.inputs[0])
 ex = Nn.new("GeometryNodeExtrudeMesh"); ex.mode = 'FACES'; ex.inputs["Offset Scale"].default_value = 0.008; Ln.new(fc_.outputs[0], ex.inputs[0])
-tm = mat_simple("DayText", (1.0, 0.82, 0.2, 1), rough=0.3, emit=((1.0, 0.80, 0.18, 1), 2.5))
+tm = mat_simple("DayText", (1.0, 0.82, 0.2, 1), rough=0.3, emit=((1.0, 0.9, 0.55, 1), 6.0))
 smat = Nn.new("GeometryNodeSetMaterial"); smat.inputs["Material"].default_value = tm; Ln.new(ex.outputs[0], smat.inputs[0])
 # dark outline plate: the same glyphs, slightly fattened, behind
 ol = Nn.new("GeometryNodeCurveToMesh"); prof = Nn.new("GeometryNodeCurvePrimitiveCircle"); prof.inputs["Radius"].default_value = 0.0035
@@ -199,7 +202,7 @@ hide_key(day, 1, True); hide_key(day, TL0, False); hide_key(day, 3255, True)
 
 # smoke: dark grey puffs rising after the blast (no simulation)
 sm = mat_simple("Smoke", (0.08, 0.08, 0.09, 1), rough=1.0, spec=0.0)
-for i in range(5):
+for i in range(0):   # smoke removed: it read as a black ball in the sky
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1)
     b = bpy.context.object; b.name = f"Smoke{i}"
     for c in b.users_collection: c.objects.unlink(b)
@@ -210,3 +213,12 @@ for i in range(5):
         b.location = c0 + Vector((0, 0, dz)); b.scale = (s_, s_, s_)
         b.keyframe_insert("location", frame=f); b.keyframe_insert("scale", frame=f)
     hide_key(b, 1, True); hide_key(b, 2512 + 4 * i, False); hide_key(b, 2749, True)
+
+# ---------- soft key on the hands for the opening ECU (he shades his own hands; never open dark) ----------
+hk = bpy.data.objects.new("HandKey", bpy.data.lights.new("HandKey", 'AREA')); sc.collection.objects.link(hk)
+hk.data.shape = 'DISK'; hk.data.size = 1.2; hk.data.color = (1.0, 0.93, 0.85)
+hk.location = (1.25, -0.55, 1.55)
+hk.rotation_euler = (Vector((0.45, -0.10, 0.85)) - hk.location).to_track_quat('-Z', 'Y').to_euler()
+for f, e in ((1, 55.0), (300, 55.0), (372, 0.0)):
+    hk.data.energy = e; hk.data.keyframe_insert("energy", frame=f)
+hk.visible_glossy = True

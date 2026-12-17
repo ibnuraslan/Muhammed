@@ -48,10 +48,10 @@ r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
 r.fps = 60; sc.frame_start = 1; sc.frame_end = 3450
 r.engine = 'CYCLES'; sc.cycles.samples = 128; sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 6; sc.cycles.transmission_bounces = 6; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - High Contrast'   # Punchy could not pass the style gate (no highlights); see SETTINGS.md
 sc.view_settings.exposure = 0.15
 # light S-curve grade (contrast; style gate) on top of AgX Punchy
-sc.view_settings.use_curve_mapping = True
+sc.view_settings.use_curve_mapping = False   # a scene-linear S-curve only darkened the mids
 _c = sc.view_settings.curve_mapping.curves[3]
 _c.points.new(0.25, 0.20); _c.points.new(0.75, 0.80); sc.view_settings.curve_mapping.update()
 r.use_motion_blur = True; r.motion_blur_shutter = 0.35
@@ -84,7 +84,7 @@ out = N.new("ShaderNodeOutputWorld"); L.new(mix.outputs[0], out.inputs[0])
 # ---------------- lights ----------------
 LC = coll("Lights")
 sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", 'SUN')); LC.objects.link(sun)
-sun.data.energy = 7.0; sun.data.angle = R(1.5); sun.data.color = hexcol("#FFF2DE")[:3]
+sun.data.energy = 8.0; sun.data.specular_factor = 1.0; sun.data.angle = R(1.5); sun.data.color = hexcol("#FFF2DE")[:3]
 sun.rotation_euler = (R(38), 0, R(125))   # key from Leo's front-left (he faces +X)
 
 # ---------------- sea ----------------
@@ -112,15 +112,15 @@ P.inputs["Transmission Weight"].default_value = 0.9
 tco = N.new("ShaderNodeTexCoord")
 mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (0.9, 1.3, 1.0)
 L.new(tco.outputs["Object"], mp.inputs[0])
-n1 = N.new("ShaderNodeTexNoise"); n1.noise_dimensions = '4D'; n1.inputs["Scale"].default_value = 1.6; n1.inputs["Detail"].default_value = 6
+n1 = N.new("ShaderNodeTexNoise"); n1.noise_dimensions = '4D'; n1.inputs["Scale"].default_value = 4.0; n1.inputs["Detail"].default_value = 6
 n1.inputs["Roughness"].default_value = 0.55
 L.new(mp.outputs[0], n1.inputs["Vector"])
 wv = N.new("ShaderNodeValue"); wv.name = "WaveTime"; wv.label = "WaveTime"
 L.new(wv.outputs[0], n1.inputs["W"])
-bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.35; bump.inputs["Distance"].default_value = 0.05
+bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.15; bump.inputs["Distance"].default_value = 0.05
 L.new(n1.outputs["Fac"], bump.inputs["Height"]); L.new(bump.outputs[0], P.inputs["Normal"])
 vol = N.new("ShaderNodeVolumeAbsorption"); vol.inputs["Color"].default_value = hexcol("#3FE0E8"); vol.inputs["Density"].default_value = 0.22
-vsc = N.new("ShaderNodeVolumeScatter"); vsc.inputs["Color"].default_value = hexcol("#22C8D8"); vsc.inputs["Density"].default_value = 0.06
+vsc = N.new("ShaderNodeVolumeScatter"); vsc.inputs["Color"].default_value = hexcol("#22C8D8"); vsc.inputs["Density"].default_value = 0.0
 vsc.inputs["Anisotropy"].default_value = 0.4
 va = N.new("ShaderNodeAddShader"); L.new(vol.outputs[0], va.inputs[0]); L.new(vsc.outputs[0], va.inputs[1])
 L.new(va.outputs[0], N["Material Output"].inputs["Volume"])
@@ -131,6 +131,14 @@ wv.outputs[0].keyframe_insert("default_value", frame=3450)
 for fc in m.node_tree.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
     for k in fc.keyframe_points: k.interpolation = 'LINEAR'
 sea.visible_shadow = False   # let the sun light the fish under water (no caustics)
+# opaque teal sea floor inside the slab: rays never leave through the slab bottom (that showed as a bright blob)
+bpy.ops.mesh.primitive_plane_add(size=6000, location=(0, 0, -6.0)); flo = bpy.context.object; flo.name = "SeaFloor"
+for c in flo.users_collection: c.objects.unlink(flo)
+SEA.objects.link(flo)
+fm_ = bpy.data.materials.new("SeaFloor"); fm_.use_nodes = True; pf = fm_.node_tree.nodes["Principled BSDF"]
+pf.inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1); pf.inputs["Roughness"].default_value = 1.0
+pf.inputs["Emission Color"].default_value = (0.02, 0.30, 0.36, 1); pf.inputs["Emission Strength"].default_value = 0.8   # unlit: no raft shadow on the floor
+flo.data.materials.append(fm_)
 
 # ---------------- raft ----------------
 RAFT = coll("Raft")

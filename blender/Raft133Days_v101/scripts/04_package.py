@@ -5,7 +5,7 @@ OUT = sys.argv[sys.argv.index("--") + 1]
 sc = bpy.context.scene
 sc.render.filepath = "//render/Raft133Days_v101_"
 sc.render.image_settings.file_format = 'PNG'
-sc.frame_start, sc.frame_end = 1, 3450
+# frame range kept from the (retimed) scene
 sc.frame_set(1)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
 bpy.ops.file.pack_all()

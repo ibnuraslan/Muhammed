@@ -1,18 +1,25 @@
-# C23 Raft133Days v101: beat table (no VO yet)
+# C23 Raft133Days v101: beat table, timed to the client VO
 
-Timing rule (HQ v2 brief): 2.5 words per second of narration + 0.5 s per sentence break. 60 fps, frames 1–3450 (57.5 s).
-Use these start frames as `anchors.json` for `blender/pipeline/retime_to_vo.py` when the client's VO arrives.
+Source of truth: `vo/Raft133Days_v101_VO.mp3` (client VO, 38.69 s; word times in `blender/briefs/batch3/vo/C23_VO.words.json`).
+The film was built on a 2.5 words/s draft (frames 1–3450) and then warped onto the VO with `scripts/05_retime.py` and `scripts/anchors.json`
+(25 anchors: each beat's key action lands on its VO word). Film: frames **1–2360** at 60 fps = 39.3 s (VO + ~0.6 s tail).
 
-| Beat | Script text | Start s | End s | Frames | Key action frames |
-|---|---|---|---|---|---|
-| B1 | He pulled the spring out of his flashlight, bent it into a fishing hook, | 0.00 | 5.60 | 1–337 | spring out 30–150, straight 150–200, hook bend 200–300 |
-| B2 | and used it to catch a small fish. | 5.60 | 9.30 | 337–559 | toss release 428, hook lands 445, bite 445, hand-over-hand 462–530, fish up 545 |
-| B3 | Then he used that fish as bait to catch a larger one, | 9.30 | 14.10 | 559–847 | bait lowered 600–660, tuna strikes 708, haul 715–800, lands on deck 830 |
-| B4 | cut the bigger fish into strips, and dried the meat in the sun. | 14.10 | 19.80 | 847–1189 | cuts 870–970, strips draped 990–1170 (4 × 45 f) |
-| B5 | The smell attracted a bird, which gave him another source of food. | 19.80 | 25.10 | 1189–1507 | gull glides in 1200, lands on the line 1309, grabbed 1360, whip pan 1480–1500 |
-| B6 | He even used bait to catch a shark, but when he dragged it onto the raft, the shark attacked him. | 25.10 | 33.60 | 1507–2017 | fin circling 1500–1740, toss 1712, strike 1770, haul 1775–1870, aboard 1895, lunge 1950–1980 |
-| B7 | So he grabbed his water container, beat it to death, and ate that too. | 33.60 | 39.70 | 2017–2383 | tin grabbed 2077, blows 2150 / 2190 / 2233, still 2257, strip to mouth 2338 |
-| B8 | His ship had been torpedoed, leaving him alone on a raft with almost nothing. | 39.70 | 45.80 | 2383–2749 | sky tilt 2372–2392 (flashback swap), wake 2420–2503, fireball 2503, sinking 2515–2745, crane to top-down 2610–2749 |
-| B9 | But by repeatedly turning one catch into bait for the next... he managed to survive 133 days at sea before he was finally rescued. | 45.80 | 55.90 (+tail to 57.50) | 2749–3450 | time-lapse 2749–3235 (day counter 1→133), boat 3230–3300, hands clasp 3352, tilt to the torch 3400–3450 |
+| Beat | VO text | Film frames | Seconds |
+|---|---|---|---|
+| B1 | He pulled the spring out of his flashlight, bent it into a fishing hook, | 1–213 | 0.00–3.53 |
+| B2 | and used it to catch a small fish. | 213–348 | 3.53–5.78 |
+| B3 | Then he used that fish as bait to catch a larger one, | 348–536 | 5.78–8.92 |
+| B4 | cut the bigger fish into strips, and dried the meat in the sun. | 536–751 | 8.92–12.50 |
+| B5 | The smell attracted a bird, which gave him another source of food. | 751–977 | 12.50–16.27 |
+| B6 | He even used bait to catch a shark, but when he dragged it onto the raft, the shark attacked him, | 977–1272 | 16.27–21.18 |
+| B7 | so he grabbed his water container, beat it to death, and ate that too. | 1272–1509 | 21.18–25.13 |
+| B8 | His ship had been torpedoed, leaving him alone on a raft with almost nothing. | 1509–1826 | 25.13–30.42 |
+| B9 | But by repeatedly turning one catch into bait for the next, he managed to survive 133 days at sea before he was finally rescued. | 1826–2360 | 30.42–39.32 |
 
-Anchors (old start frames): 1, 337, 559, 847, 1189, 1507, 2017, 2383, 2749, 3450.
+Key syncs: hook bend on "bent" (2.10 s), bite on "fish" (4.78), tuna strike on "larger" (8.08), knife on "cut" (8.92), drape on "dried" (10.70),
+gull lands on "bird" (13.80), grab on "gave him" (14.52), shark strike on "shark" (17.74), aboard on "raft" (19.58), lunge on "attacked" (20.48),
+tin grab on "grabbed" (21.82), first blow on "beat" (23.30), eating on "ate" (24.34), fireball on "torpedoed" (26.56), time-lapse from "But" (30.42),
+DAY 133 on "days" (35.42), hands clasp on "rescued" (37.90).
+
+Audio: `vo/Raft133Days_v101_VO.mp3` (VO only, also packed in the .blend as a sound strip) and `vo/Raft133Days_v101_VO_SFX.mp3` (VO + on-screen SFX + low sea bed,
+made by `scripts/sfx_mix.py`, cue list inside).
