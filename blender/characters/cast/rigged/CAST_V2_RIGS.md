@@ -102,3 +102,12 @@ Scripts and configs are in `cast_v2_build/` (s1_mesh → s2_bake → [s2c_split,
 - **Teeth:** the arc is narrower (±52°) so it stays inside the corners. The salesperson still shows a few small tooth fragments in A at close range (WARN).
 - **Salesperson brows:** brow motion fades out next to the glasses frame. In surprised, a small mark remains at the top-right frame corner (WARN, close-up only).
 - **Main shirt in the squat:** the corrective smooth on the shirt went from 10 to 30 iterations. Fewer specks, but a few dark fold marks remain on the chest in macro (WARN).
+
+## Face v3 (19:50 UTC, second review)
+- **Main regret and sad:** the source lip line is first flattened to a straight corner-to-corner line, then bent into one smooth downturned arc. No lower-lip bulge.
+- **Salesperson happy:** less sideways pull, plus the flattened lip line. Much more symmetric. His left corner still sits a touch higher because of his asymmetric source face (minor).
+- **Salesperson sad and regret:** smooth arcs.
+- **Salesperson mouth interior:**
+  - Teeth and tongue are hidden (`Sales_Teeth*` and `Sales_Tongue` have hide_render = True), so the open mouth reads as a clean dark interior.
+  - Faces that stretched across the lip cut get a dark `Sales_MouthDark` material.
+  - In close-up, one faint thin strip can still show on his right side in A/O/surprised (WARN).
