@@ -1,39 +1,147 @@
 1
-00:00:00,000 --> 00:00:03,720
-A hunter shot a bear and then discovered she had left behind a cub.
+00:00:00,000 --> 00:00:00,860
+A hunter shot a
 
 2
-00:00:04,040 --> 00:00:08,320
-Feeling guilty, he took the young bear back with him instead of leaving her alone.
+00:00:00,860 --> 00:00:02,040
+bear and then discovered
 
 3
-00:00:08,780 --> 00:00:14,660
-The cub was eventually sold to a soldier who named her Winnie and made her the mascot of his military unit.
+00:00:02,040 --> 00:00:02,960
+she had left behind
 
 4
-00:00:14,940 --> 00:00:18,940
-But when the soldiers were sent overseas to fight, Winnie couldn't go with them.
+00:00:02,960 --> 00:00:04,020
+a cub.
 
 5
-00:00:19,200 --> 00:00:24,360
-So he left her at a zoo where she quickly became famous for being unusually friendly with visitors.
+00:00:04,040 --> 00:00:05,280
+Feeling guilty,
 
 6
-00:00:24,800 --> 00:00:27,520
-Children could even get close enough to climb onto her back.
+00:00:05,280 --> 00:00:05,940
+he took the young
 
 7
-00:00:27,840 --> 00:00:30,280
-One of those children was a boy named Christopher.
+00:00:05,940 --> 00:00:06,840
+bear back with him
 
 8
-00:00:30,840 --> 00:00:35,720
-He became so fascinated by Winnie that he renamed his own teddy bear after her.
+00:00:06,840 --> 00:00:08,620
+instead of leaving her alone.
 
 9
-00:00:36,020 --> 00:00:39,540
-Then his father began writing stories about Christopher and his bear.
+00:00:08,780 --> 00:00:09,600
+The cub was eventually
 
 10
-00:00:39,940 --> 00:00:44,580
-And that real zoo animal eventually became the inspiration for Winnie the Pooh.
+00:00:09,600 --> 00:00:10,680
+sold to a soldier
+
+11
+00:00:10,680 --> 00:00:12,020
+who named her Winnie
+
+12
+00:00:12,020 --> 00:00:12,800
+and made her the
+
+13
+00:00:12,800 --> 00:00:14,940
+mascot of his military unit.
+
+14
+00:00:14,940 --> 00:00:15,620
+But when the soldiers
+
+15
+00:00:15,620 --> 00:00:16,740
+were sent overseas to
+
+16
+00:00:16,740 --> 00:00:18,240
+fight, Winnie couldn't go
+
+17
+00:00:18,240 --> 00:00:19,200
+with them.
+
+18
+00:00:19,200 --> 00:00:19,820
+So he left her
+
+19
+00:00:19,820 --> 00:00:20,700
+at a zoo where
+
+20
+00:00:20,700 --> 00:00:22,040
+she quickly became famous
+
+21
+00:00:22,040 --> 00:00:23,580
+for being unusually friendly
+
+22
+00:00:23,580 --> 00:00:24,660
+with visitors.
+
+23
+00:00:24,800 --> 00:00:25,620
+Children could even get
+
+24
+00:00:25,620 --> 00:00:26,500
+close enough to climb
+
+25
+00:00:26,500 --> 00:00:27,820
+onto her back.
+
+26
+00:00:27,840 --> 00:00:28,680
+One of those children
+
+27
+00:00:28,680 --> 00:00:30,580
+was a boy named Christopher.
+
+28
+00:00:30,840 --> 00:00:32,240
+He became so fascinated
+
+29
+00:00:32,240 --> 00:00:33,400
+by Winnie that he
+
+30
+00:00:33,400 --> 00:00:34,680
+renamed his own teddy
+
+31
+00:00:34,680 --> 00:00:36,020
+bear after her.
+
+32
+00:00:36,020 --> 00:00:37,160
+Then his father began
+
+33
+00:00:37,160 --> 00:00:38,660
+writing stories about Christopher
+
+34
+00:00:38,660 --> 00:00:39,840
+and his bear.
+
+35
+00:00:39,940 --> 00:00:40,800
+And that real zoo
+
+36
+00:00:40,800 --> 00:00:42,520
+animal eventually became the
+
+37
+00:00:42,520 --> 00:00:44,680
+inspiration for Winnie the Pooh.

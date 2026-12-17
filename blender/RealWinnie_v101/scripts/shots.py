@@ -164,8 +164,8 @@ for f in (1140, 1215, 1290):
 # ================================================================ SHOT 4 (f1291-1656) dock: Winnie left behind
 C4 = coll("SET4")
 plane("Water", 600, 600, M_WATER, (X4, 0, -1.3), c=C4)
-plane("Dock", 40, 16, M_DOCK, (X4, -5.0, 0), c=C4, uv=0.35)
-plane("DockEdge", 40, 1.3, M_DOCK, (X4, 3.0, -0.65), rot=(90, 0, 0), c=C4, uv=0.35)
+plane("Dock", 40, 16, M_DOCK, (X4, -5.0, 0), c=C4, uv=1.1)
+plane("DockEdge", 40, 1.3, M_DOCK, (X4, 3.0, -0.65), rot=(90, 0, 0), c=C4, uv=1.1)
 ship = imp("ship", 120.0, axis=0, c=C4, maxv=30000)
 M_HULL = bpy.data.materials.new("HullPaint"); nt = M_HULL.node_tree; Nn = nt.nodes; bsx = Nn["Principled BSDF"]
 tcx = Nn.new("ShaderNodeTexCoord"); spx = Nn.new("ShaderNodeSeparateXYZ"); nt.links.new(tcx.outputs["Object"], spx.inputs[0])
@@ -173,7 +173,20 @@ crx = Nn.new("ShaderNodeValToRGB"); mrx = Nn.new("ShaderNodeMapRange"); mrx.inpu
 nt.links.new(spx.outputs[2], mrx.inputs[0]); nt.links.new(mrx.outputs[0], crx.inputs[0]); crx.color_ramp.interpolation = 'CONSTANT'
 crx.color_ramp.elements[0].color = hexc("#A8301F"); crx.color_ramp.elements[1].position = 9.6 / 45; crx.color_ramp.elements[1].color = hexc("#2F5866")
 e3 = crx.color_ramp.elements.new(17.5 / 45); e3.color = hexc("#EFEDE4"); e4 = crx.color_ramp.elements.new(24.0 / 45); e4.color = hexc("#D99A3A")
-nt.links.new(crx.outputs[0], bsx.inputs["Base Color"]); bsx.inputs["Roughness"].default_value = 0.35
+# real plate texture over the paint: rusty_metal_02 (CC0) box-projected for colour variation, roughness and plate normals
+tx = f"{PH}/rusty_metal_02/textures/rusty_metal_02_"
+mpx = Nn.new("ShaderNodeMapping"); mpx.inputs["Scale"].default_value = (0.25, 0.25, 0.25); nt.links.new(tcx.outputs["Object"], mpx.inputs[0])
+def boxtex(fn, noncolor=False):
+    n = Nn.new("ShaderNodeTexImage"); n.image = bpy.data.images.load(tx + fn, check_existing=True); n.projection = 'BOX'; n.projection_blend = 0.2
+    if noncolor: n.image.colorspace_settings.name = 'Non-Color'
+    nt.links.new(mpx.outputs[0], n.inputs[0]); return n
+dif = boxtex("diff_1k.jpg"); nrm = boxtex("nor_gl_1k.exr", True); rgh = boxtex("rough_1k.jpg", True)
+bw = Nn.new("ShaderNodeRGBToBW"); nt.links.new(dif.outputs[0], bw.inputs[0])
+mr2 = Nn.new("ShaderNodeMapRange"); mr2.inputs[3].default_value = 0.72; mr2.inputs[4].default_value = 1.15; nt.links.new(bw.outputs[0], mr2.inputs[0])
+mul = Nn.new("ShaderNodeMix"); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1.0
+nt.links.new(crx.outputs[0], mul.inputs[6]); nt.links.new(mr2.outputs[0], mul.inputs[7]); nt.links.new(mul.outputs[2], bsx.inputs["Base Color"])
+rr2 = Nn.new("ShaderNodeMapRange"); rr2.inputs[3].default_value = 0.3; rr2.inputs[4].default_value = 0.6; nt.links.new(rgh.outputs[0], rr2.inputs[0]); nt.links.new(rr2.outputs[0], bsx.inputs["Roughness"])
+nmn = Nn.new("ShaderNodeNormalMap"); nmn.inputs["Strength"].default_value = 0.8; nt.links.new(nrm.outputs[0], nmn.inputs["Color"]); nt.links.new(nmn.outputs[0], bsx.inputs["Normal"])
 ship.data.materials.clear(); ship.data.materials.append(M_HULL)
 import bmesh
 bm = bmesh.new(); bm.from_mesh(ship.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.002)
@@ -195,7 +208,7 @@ ck(1656, (X4 - 6.0, -22.0, 6.0), (X4 + 8.0, 10.0, 12.0), 24)
 
 # ================================================================ SHOT 5-7 (f1657-2658) zoo
 C5 = coll("SET5")
-plane("ZooGrass", 120, 120, M_GRASS, (X5, 10, 0), c=C5, uv=0.12)
+plane("ZooGrass", 120, 120, M_GRASS, (X5, 10, 0), c=C5, uv=0.7)
 fence = imp("fence", 7.0, axis=0, c=C5)
 for i in range(-2, 3): inst(fence, (X5 + i * 6.95, 0, 0), 0, 1.0, C5) if i else place(fence, (X5, 0, 0))
 for i in range(-1, 2): inst(fence, (X5 + 10.4, 3.5 + i * 6.95, 0), 90, 1.0, C5)

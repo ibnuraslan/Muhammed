@@ -36,3 +36,4 @@
 Leo Hartley and Benny Walsh (suit): studio cast models (Tripo, studio account), `blender/characters/cast/models/`.
 
 Suggested description line: 3D models: Realistic Animated Bear by WildMesh 3D, teddy_bear by colinethille, cartoon Asian Boy by giyas3dartist, Snow Pine Tree and Bush Pack by sixonetwo, LowPoly Steam Locomotive by Azure Rod, old desk by deea_jo, Lee Enfield MKIII by Moony_State, Bird CROW by MAXDESIGN-3D, Basic Ocean Liner by LB&SCR E2, Brodie Helmet WW1 by Warloo, Wooden fence by Mehdi Shahsavan, Fountain Pen by gazgolder, Bench by YouniqueĪdeaStudio, Pine Snow by Esteban Dln, Snowy Fallen Tree by Martin3D (all CC BY 4.0, Sketchfab).
+| rusty_metal_02 | Rob Tuytel (CC0, ship hull plates) |

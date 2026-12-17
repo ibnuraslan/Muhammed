@@ -1,6 +1,6 @@
 # C28 RealWinnie_v101 — review notes (preview 540x960 30 fps, VO-timed, f1-2762)
 
-Preview = `RealWinnie_v101_preview.mp4` (46.0 s), from the packed `RealWinnie_v101_60fps.blend` (md5 16e2486f5963cd816ab52d46f0606702), rendered with `scripts/preview_hq.py`
+Preview = `RealWinnie_v101_preview.mp4` (46.0 s), from the packed `RealWinnie_v101_60fps.blend` (md5 0f78ac7c5dd68738e102cd4737c2c90d), rendered with `scripts/preview_hq.py`
 (Cycles 4 samples + OIDN, every 2nd frame), audio = client VO + on-screen SFX (`SFX.md`), script captions burned in.
 Unchanged ranges were spot-checked against the final file (RMSE 0.0002 / 0.0013 = render noise).
 
@@ -32,3 +32,9 @@ Unchanged ranges were spot-checked against the final file (RMSE 0.0002 / 0.0013 
 - Pen reads small (red cap) in the father's hand; no ink-line draw-on animation (static sketch on the page).
 - The last caption overlaps the logo end card for ~0.5 s (VO runs to 44.5 s, logo from 43.8 s).
 - One whip-pan moment in sh5 (~0.3 s) passes close behind a visitor's back.
+
+## Director review round (Dec 17, 00:49 UTC) — fixed in this preview
+- Frame-number stamp removed (preview_hq.py: stamp off); whole film re-rendered.
+- Captions re-chunked: 37 phrases of 2–5 words, timed to the VO word timings, lower third.
+- Zoo ground: aerial_grass_rock at real scale (was stretched flat green). Dock planks at real plank scale.
+- Liner hull: CC0 Poly Haven rusty_metal_02 plate texture (colour variation, roughness, normals) over the paint scheme.
