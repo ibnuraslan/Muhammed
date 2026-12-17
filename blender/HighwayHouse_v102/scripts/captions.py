@@ -1,49 +1,67 @@
-"""Captions in the client's approved style (MosquitoPrinter_v101 caption_preview.py): Inter-ExtraBold, UPPERCASE, white,
-fontsize h*0.032, black border 4 @0.85, centred, y = h*0.62, one 3-5 word chunk at a time, timed to the VO words.
-python3 captions.py WORDS.json OUT_DIR   -> OUT_DIR/captions.json + OUT_DIR/drawtext.txt (ffmpeg filter chain, text files beside)"""
-import json, sys, os
-from PIL import ImageFont
+"""Captions, client's FINAL fixed style (HQ_V2_BRIEF.md "CAPTION STYLE", ref client_notes/caption_reference.png):
+Montserrat ExtraBold, all lowercase as spoken, 2-4 words, ONE line, font px = H*0.034, white fill, 1 px dark stroke,
+soft drop shadow (+1,+3 px, blur 3, black 80%), centred, text top at y = H*0.765. 2K: all values x2.667.
+Each chunk is drawn once as a transparent overlay PNG per size; assemble_preview.sh composites them with ffmpeg.
+python3 captions.py WORDS.json OUT_DIR  -> OUT_DIR/captions.json, OUT_DIR/{540,1440}/c_NN.png, OUT_DIR/filter_{540,1440}.txt"""
+import json, sys, os, re
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 WJ, OUT = sys.argv[1], sys.argv[2]
-FONT = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
-W, H = 540, 960
-font = ImageFont.truetype(FONT, round(H * 0.032))
-MAXW = 0.90 * W   # 486 px of 540
-def width(ws): return font.getlength(" ".join(w[2] for w in ws).upper()) + 8
-
+FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
 words = json.load(open(WJ))
-# merge transcript splits like "$200" ",000"
 mw = []
-for w in words:
+for w in words:                                   # merge transcript splits like "$200" ",000"
     if mw and w[2].startswith(','): mw[-1] = [mw[-1][0], w[1], mw[-1][2] + w[2]]
     else: mw.append(list(w))
 words = mw
-# hand-phrased chunks (3-5 words, meaning-led breaks), each verified to fit 88% of the frame width
-PHRASES = """HIS HOUSE STOOD DIRECTLY|IN THE PATH|OF A NEW ROAD,|SO DEVELOPERS OFFERED HIM|MORE THAN $200,000|TO MOVE. HE REFUSED.|
-SO INSTEAD OF DEMOLISHING|THE HOUSE, THEY BUILT|THE HIGHWAY AROUND IT.|THE ROAD SURROUNDED|THE PROPERTY, AND|A CONCRETE TUNNEL|
-HAD TO BE INSTALLED|JUST SO HE COULD|STILL ENTER AND LEAVE|HIS OWN HOME.|AT FIRST, HE HAD MANAGED|TO KEEP THE HOUSE.|
-BUT THEN THE TRAFFIC|STARTED. CARS PASSED|BESIDE HIM ALL DAY|AND NIGHT, WHILE|HEAVY TRUCKS CREATED|ENOUGH VIBRATION TO|MAKE THE HOUSE SHAKE.|
-EVENTUALLY, LIVING THERE|BECAME SO MISERABLE THAT|HE MOVED OUT ANYWAY.|BY THEN, THE ROAD|WAS ALREADY FINISHED|AROUND THE PROPERTY,|
-AND HE REGRETTED|NOT ACCEPTING THE MONEY|WHEN HE HAD THE CHANCE."""
+def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
+    return re.sub(r"[.,;:!?]+$", "", t).lower()
+# hand-phrased chunks: 2-4 words, natural spoken groups, one line each
+CHUNKS = """his house stood|directly in the path|of a new road|so developers|offered him more than|$200,000 to move|he refused|
+so instead of|demolishing the house|they built the highway|around it|the road surrounded|the property|and a concrete tunnel|
+had to be installed|just so he could|still enter and leave|his own home|at first|he had managed|to keep the house|but then|
+the traffic started|cars passed beside him|all day and night|while heavy trucks|created enough|vibration to make|the house shake|
+eventually living there|became so miserable|that he moved|out anyway|by then|the road was|already finished|around the property|
+and he regretted|not accepting the money|when he had|the chance"""
 chunks, i = [], 0
-for ph in [x.strip() for x in PHRASES.replace("\n", "").split("|") if x.strip()]:
+for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
-    assert " ".join(w[2] for w in c).upper() == ph, (ph, [w[2] for w in c])
-    assert width(c) <= MAXW, (ph, width(c))
+    assert 2 <= n <= 4 and " ".join(spoken(w[2]) for w in c) == ph, (ph, [w[2] for w in c])
     chunks.append(c)
 assert i == len(words), (i, len(words))
 caps = []
 for k, c in enumerate(chunks):
-    a = c[0][0]
-    b = chunks[k + 1][0][0] if k + 1 < len(chunks) else c[-1][1] + 0.6
-    b = min(b, c[-1][1] + 0.7)       # don't hold a chunk through a long pause
-    caps.append([round(a, 3), round(b, 3), " ".join(w[2] for w in c).upper()])
+    a = c[0][0]; e = c[-1][1]
+    b = chunks[k + 1][0][0] if k + 1 < len(chunks) else e + 0.6
+    b = min(b, e + 0.6)
+    caps.append([round(a, 3), round(b, 3), " ".join(spoken(w[2]) for w in c)])
 os.makedirs(OUT, exist_ok=True)
-json.dump(caps, open(os.path.join(OUT, 'captions.json'), 'w'), indent=0)
-filters = []
-for n, (a, b, t) in enumerate(caps, 1):
-    p = os.path.abspath(os.path.join(OUT, f"c{n}.txt")); open(p, "w").write(t)
-    filters.append(f"drawtext=fontfile={FONT}:textfile={p}:fontcolor=white:fontsize=h*0.032:borderw=4:bordercolor=black@0.85:"
-                   f"x=(w-text_w)/2:y=h*0.62:enable='between(t,{a:.3f},{b:.3f})'")
-open(os.path.join(OUT, 'drawtext.txt'), 'w').write(",".join(filters))
-for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w {int(width([[0, 0, x] for x in t.split()]))}px  {t}")
-print('CAPTIONS', len(caps), 'min words', min(len(t.split()) for _, _, t in caps), 'max', max(len(t.split()) for _, _, t in caps))
+json.dump(caps, open(os.path.join(OUT, "captions.json"), "w"), indent=0)
+
+def draw(W, H, txt, path):
+    k = H / 960.0
+    font = ImageFont.truetype(FP, round(H * 0.034))
+    tmp = ImageDraw.Draw(Image.new("L", (1, 1)))
+    x0, y0, x1, y1 = tmp.textbbox((0, 0), txt, font=font)
+    x = (W - (x1 - x0)) / 2 - x0; y = H * 0.765 - y0          # text top at H*0.765, centred
+    sw = max(1, round(1 * k))
+    mask = Image.new("L", (W, H), 0); ImageDraw.Draw(mask).text((x, y), txt, font=font, fill=255, stroke_width=sw, stroke_fill=255)
+    sh = Image.new("L", (W, H), 0); sh.paste(mask, (round(1 * k), round(3 * k)))
+    sh = sh.filter(ImageFilter.GaussianBlur(3 * k)).point(lambda v: int(v * 0.8))
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); im.putalpha(sh)
+    ImageDraw.Draw(im).text((x, y), txt, font=font, fill=(255, 255, 255, 255), stroke_width=sw, stroke_fill=(20, 20, 20, 255))
+    im.save(path)
+    return x1 - x0 + 2 * sw
+
+for W, H in ((540, 960), (1440, 2560)):
+    d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
+    for f in os.listdir(d): os.remove(os.path.join(d, f))
+    ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
+    assert max(ws) <= 0.86 * W, max(ws)                        # one line, never touching the edges
+    pre = "scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "null"
+    g = [f"[0:v]{pre}[v0]"]
+    for n, (a, b, _) in enumerate(caps, 1):
+        g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
+    open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
+    if W == 540: wmax = max(ws)
+for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")
+print("CAPTIONS", len(caps), "words min/max", min(len(t.split()) for *_, t in caps), max(len(t.split()) for *_, t in caps), "widest px@540", wmax)
