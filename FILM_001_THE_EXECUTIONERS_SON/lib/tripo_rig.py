@@ -419,7 +419,7 @@ class Reproportion:
     The same mapping is applied to landmarks (call .point())."""
 
     def __init__(self, L, head_scale=1.0, leg_scale=1.0, height=None, pivot_f=0.5, blend_f=0.035,
-                 cranium_scale=1.0):
+                 cranium_scale=1.0, torso_scale=1.0, arm_scale=1.0):
         H = L["H"]
         self.H = H
         self.hs, self.ls = head_scale, leg_scale
@@ -429,6 +429,16 @@ class Reproportion:
         self.a = max(L["ankle.L"].z, L["ankle.R"].z) + 0.02 * H
         self.hip = L["hip.L"].z
         self.d = (self.hip - self.a) * (leg_scale - 1)
+        # torso stretch: hip .. lower chest (the ribcage/shoulders stay rigid)
+        self.chest = self.hip + 0.62 * (L["neck"].z - self.hip)
+        self.d2 = (self.chest - self.hip) * (torso_scale - 1)
+        # arm stretch along shoulder -> wrist (hand moves rigidly)
+        self.arm_s = arm_scale
+        self.arm = {}
+        for S, sg in (("L", 1), ("R", -1)):
+            sh, wr = np.array(L["shoulder." + S]), np.array(L["wrist." + S])
+            ln = np.linalg.norm(wr - sh)
+            self.arm[sg] = (sh, (wr - sh) / ln, ln)
         self.cs = cranium_scale
         self.brow_z = L.get("brow_z", None)
         self.target = height or H
@@ -436,6 +446,11 @@ class Reproportion:
 
     def _map(self, P, warm):
         P = np.array(P, dtype=np.float64)
+        if self.arm_s != 1.0:
+            for sg, (sh, ax, ln) in self.arm.items():
+                m = warm * (P[:, 0] * sg > 0)
+                t = np.clip((P - sh) @ ax, 0, ln)
+                P = P + (m * (self.arm_s - 1) * t)[:, None] * ax
         z = P[:, 2].copy()
         # head
         wh = _smoothstep(self.c[2] - self.b, self.c[2] + self.b, z)
@@ -451,7 +466,14 @@ class Reproportion:
         hi = t > 1 - e
         g[hi] = 1 - k * (1 - t[hi]) ** 2 / (2 * e)
         dz = self.d * g
-        dz = dz * (1 - warm) + self.d * warm
+        if self.d2:
+            t2 = np.clip((z - self.hip) / (self.chest - self.hip), 0, 1)
+            g2 = k * (t2 - e / 2)
+            lo2, hi2 = t2 < e, t2 > 1 - e
+            g2[lo2] = k * t2[lo2] ** 2 / (2 * e)
+            g2[hi2] = 1 - k * (1 - t2[hi2]) ** 2 / (2 * e)
+            dz = dz + self.d2 * g2
+        dz = dz * (1 - warm) + (self.d + self.d2) * warm
         Q[:, 2] += dz
         return Q
 
@@ -467,11 +489,11 @@ class Reproportion:
         return Q * self.post
 
 
-def reproportion(obj, L, head_scale=1.0, leg_scale=1.0, height=None, pivot_f=0.5):
+def reproportion(obj, L, head_scale=1.0, leg_scale=1.0, height=None, pivot_f=0.5, torso_scale=1.0, arm_scale=1.0):
     """Apply Reproportion to the mesh and return updated landmarks."""
     P = _co(obj)
     warm = arm_weight(P, L)
-    R = Reproportion(L, head_scale, leg_scale, height, pivot_f)
+    R = Reproportion(L, head_scale, leg_scale, height, pivot_f, torso_scale=torso_scale, arm_scale=arm_scale)
     _set_co(obj, R.fit(P, warm))
     L["_R"] = R
     L2 = {}
@@ -752,15 +774,17 @@ def build_character(name, glb, cfg, out_dir=None, stages=None, debug_dir=None):
     stages = stages or ["body", "face", "texture", "material", "rig", "facerig"]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ctx = {"name": name, "cfg": cfg}
-    obj = import_tripo(glb, cfg["height"], cfg.get("yaw", -90.0), name=name)
+    # landmark overrides are in metres at the import scale ('import_height', default = height); the final
+    # height is set by the reproportion step
+    obj = import_tripo(glb, cfg.get("import_height", cfg["height"]), cfg.get("yaw", -90.0), name=name)
     ctx["obj"] = obj
     L = landmarks(obj, cfg.get("over"))
     ctx["L0"] = L
     img = base_image(obj)
-    ctx["img"] = img
+    ctx["img"] = ctx["img0"] = img
     F0 = face_landmarks(obj, L, img, cfg.get("face_over"))
     L, R = reproportion(obj, L, cfg.get("head_scale", 1.0), cfg.get("leg_scale", 1.0), cfg["height"],
-                        cfg.get("pivot_f", 0.5))
+                        cfg.get("pivot_f", 0.5), cfg.get("torso_scale", 1.0), cfg.get("arm_scale", 1.0))
     ctx["L"] = L
     F = map_face(F0, R)
     F["chin"], F["top"] = L["chin"], L["top"]
@@ -785,9 +809,11 @@ def build_character(name, glb, cfg, out_dir=None, stages=None, debug_dir=None):
     if "material" in stages:
         ctx["mat"], ctx["looks"] = painted_material(obj, img, F, cfg.get("eyes"), **cfg.get("material", {}))
     if "rig" in stages:
-        rig = fit_rig(obj, L, F, name + "_rig")
+        rig = fit_rig(obj, L, F, name + "_rig", hands=cfg.get("hands"))
         ctx["rig"] = rig
         skin(obj, rig, L, cfg.get("voxel", 0.006), cfg.get("robe", False))
+        if cfg.get("hands"):
+            replace_hands(obj, rig, L, cfg.get("hands"))
         rig["head_h"] = F["top"].z - F["chin"].z
         rig["face_lm"] = {k: (list(v) if isinstance(v, Vector) else v) for k, v in F.items()
                           if isinstance(v, (Vector, float)) and not k.startswith("_")}
@@ -795,8 +821,17 @@ def build_character(name, glb, cfg, out_dir=None, stages=None, debug_dir=None):
         if "facerig" in stages:
             face_rig(obj, rig, F, cfg.get("eyes") or {}, ctx.get("looks"), cfg.get("jaw_deg", 20.0),
                      simple=not cfg.get("face_rig", True), teeth=cfg.get("teeth", True),
-                     mouth_depth=cfg.get("mouth_depth", 0.0))
+                     mouth_depth=cfg.get("mouth_depth", 0.0), beard=cfg.get("beard"), img=ctx.get("img0"))
         rig["hand_rest_curl"] = cfg.get("hand_rest_curl", 0.0)
+    if cfg.get("armour") and "rig" in stages:
+        cm = cloth_mask(obj, ctx["rig"], cfg.get("cloth"))[0] if cfg.get("cloth") else None
+        rigid_armour(obj, ctx["rig"], ctx.get("img0"), cfg.get("armour"), exclude=cm)
+    if cfg.get("cloth") and "rig" in stages:
+        ctx["cage"] = setup_cloth(obj, ctx["rig"], cfg.get("cloth"))
+    obj["ink_char"] = True
+    for o in bpy.data.objects:
+        if o.name.endswith("_mouth"):
+            o["ink_char"] = True
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
         for o in list(bpy.data.objects):
@@ -908,11 +943,15 @@ def paint_texture(obj, F, L, img, eyes_cfg=None, scars=None, stubble=None, out_n
     P = _co(obj)
     pos, rgb, nrm, (py, px) = face_texels(obj, L, img)
     skin = skin_tone(pos, rgb, F)
+    _SKIN["rgb"] = tuple(float(c) for c in skin)
     hh = F["top"].z - F["chin"].z
     paint = np.zeros(A.shape[:2], dtype=np.float32)        # mask of edited texels
     newc = np.zeros(A.shape[:2] + (3,), dtype=np.float32)
     rng = np.random.default_rng(1)
+    erase_m = None
     if eyes_cfg is not None and eyes_cfg.get("erase", True):
+        erase_m = np.zeros(A.shape[:2], np.float32)
+        erase_shade = np.ones(A.shape[:2], np.float32)
         ew, eh = F["eye_w"], F["eye_h"]
         er = eyes_cfg.get("erase_r", (1.55, 1.9))
         brow_z = F["brow.L"].z - eyes_cfg.get("brow_keep", 0.35) * (F["brow.L"].z - F["eye.L"].z)
@@ -931,6 +970,25 @@ def paint_texture(obj, F, L, img, eyes_cfg=None, scars=None, stubble=None, out_n
             upd = w > cur
             paint[py[upd], px[upd]] = w[upd]
             newc[py[upd], px[upd]] = col[upd]
+            erase_m[py[upd], px[upd]] = w[upd]
+            erase_shade[py[upd], px[upd]] = shade[upd]
+    # eye erase: fill with the surrounding texture (normalised convolution in UV space) instead of one flat
+    # skin colour - no grey/odd patches around the new eyes
+    if erase_m is not None and erase_m.any():
+        cov = np.zeros(A.shape[:2], np.float32)
+        cov[py, px] = 1.0                                    # face texels only (no UV gutter / other parts)
+        valid = cov * (erase_m < 0.02)
+        fill = np.zeros(A.shape[:2] + (3,), np.float32)
+        wsum = np.zeros(A.shape[:2], np.float32)
+        for sig in (res / 256, res / 128, res / 64):
+            wv = ndimage.gaussian_filter(valid, sig)
+            fc = np.stack([ndimage.gaussian_filter(A[..., c] * valid, sig) for c in range(3)], -1)
+            take = (wsum < 0.05) & (wv > 0.05)
+            fill[take] = fc[take] / wv[take][:, None]
+            wsum[take] = 1
+        sel = erase_m > 0
+        shade_t = erase_shade[sel]
+        newc[sel] = fill[sel] * shade_t[:, None]
     scars = list(scars or [])
     if mouth_line:
         mw = F["mouth_w"]
@@ -1095,6 +1153,20 @@ def _eye_layer(B, base_col, F, E):
     skew = B.m("ADD", 1.0, B.m("MULTIPLY", t, -E.get("skew", 0.18)))
     up = B.m("MULTIPLY", B.m("MULTIPLY", B.m("POWER", q, 0.75), bt), skew)
     lo = B.m("MULTIPLY", B.m("POWER", q, 0.9), -bb)
+    # animated lids (driven by the rig): per-side values picked by the sign of x
+    left = B.m("GREATER_THAN", x, 0.0)
+
+    def side_val(nm, lo_v=0.0):
+        vl, vr = B.value(lo_v, nm + "_L"), B.value(lo_v, nm + "_R")
+        return B.m("ADD", vr, B.m("MULTIPLY", B.m("SUBTRACT", vl, vr), left))
+    lu = side_val("lid_up")
+    ll = side_val("lid_lo")
+    slant = B.value(0.0, "lid_slant")
+    span = B.m("SUBTRACT", up, lo)
+    fu = B.m("ADD", lu, B.m("MULTIPLY", B.m("MULTIPLY", slant, t), -0.6))
+    fu = B.m("MINIMUM", B.m("MAXIMUM", fu, -0.45), 1.0)
+    up = B.m("SUBTRACT", up, B.m("MULTIPLY", span, fu))
+    lo = B.m("ADD", lo, B.m("MULTIPLY", B.m("MULTIPLY", span, B.m("MINIMUM", ll, 1.0)), B.m("POWER", q, 0.4)))
     aa = 0.0005
     inside = B.m("MULTIPLY", B.step(aa, -aa, B.m("SUBTRACT", v, up)), B.step(-aa, aa, B.m("SUBTRACT", v, lo)))
     # look offsets (u outward for each eye -> multiply by sign of x)
@@ -1131,22 +1203,26 @@ def _eye_layer(B, base_col, F, E):
     q2 = B.m("SUBTRACT", 1.0, B.m("MULTIPLY", tq, tq), clamp=True)
     lash_w = B.m("MULTIPLY", lw, B.m("ADD", 0.35, B.m("MULTIPLY", B.m("ADD", t, 1.0), 0.45)))
     up2 = B.m("MULTIPLY", B.m("MULTIPLY", B.m("POWER", q2, 0.75), bt), skew)
+    up2_o = up2
+    up2 = B.m("SUBTRACT", up2, B.m("MULTIPLY", B.m("SUBTRACT", up2, B.m("MULTIPLY", B.m("POWER", q2, 0.9), -bb)), fu))
     dl = B.m("SUBTRACT", v, up2)
     lash = B.m("MULTIPLY", B.m("MULTIPLY", B.step(-aa * 2, aa, dl), B.step(B.m("ADD", lash_w, aa), lash_w, dl)),
                B.step(0.0, 0.05, q2))
     col = B.mix(lash, col, (*E.get("lash_col", (0.06, 0.035, 0.03)), 1))
     cr_d = E.get("crease", 0.75) * bt
-    dc = B.m("ABSOLUTE", B.m("SUBTRACT", B.m("SUBTRACT", v, up2), B.m("ADD", cr_d, B.m("MULTIPLY", q2, cr_d * 0.4))))
+    dc = B.m("ABSOLUTE", B.m("SUBTRACT", B.m("SUBTRACT", v, up2_o), B.m("ADD", cr_d, B.m("MULTIPLY", q2, cr_d * 0.4))))
     crease = B.m("MULTIPLY", B.m("MULTIPLY", B.step(0.0012, 0.0, dc), B.step(0.1, 0.5, q2)), E.get("crease_amt", 0.45))
     col = B.mix(crease, col, (0.32, 0.17, 0.14, 1), "MULTIPLY")
     dlow = B.m("SUBTRACT", lo, v)
     lowl = B.m("MULTIPLY", B.m("MULTIPLY", B.step(-aa, aa, dlow), B.step(0.0012, 0.0004, dlow)), B.m("MULTIPLY", B.step(0.0, 0.3, q), 0.6))
     col = B.mix(lowl, col, (0.30, 0.15, 0.13, 1))
+    B.eye_inside = inside
     return col, (lx, lz)
 
 
 def painted_material(obj, img, F=None, eyes=None, name=None, shadow=(0.36, 0.27, 0.40), rim=(1.0, 0.72, 0.5),
-                     rim_amt=0.35, degloss=0.35, brush=0.22):
+                     rim_amt=0.35, degloss=0.35, brush=0.22, face_shadow=(0.50, 0.34, 0.37), face_bands=(0.13, 0.36),
+                     strokes=0.07, warmcool=0.06):
     """Tripo base texture through the studio painted cel treatment (cf. look.toon):
     light -> eased 3-band ramp with a brush-broken terminator, coloured (cool violet) shadows, light-colour
     tint, AO in creases, warm rim; baked texture highlights are compressed (de-gloss). Emission output so
@@ -1185,7 +1261,10 @@ def painted_material(obj, img, F=None, eyes=None, name=None, shadow=(0.36, 0.27,
     noise.inputs["Scale"].default_value = 45.0
     noise.inputs["Detail"].default_value = 3.0
     noise.inputs["Distortion"].default_value = 2.5
-    B.l.new(tc.outputs["Object"], noise.inputs["Vector"])
+    rest0 = B.n.new("ShaderNodeAttribute")
+    rest0.attribute_type = "GEOMETRY"
+    rest0.attribute_name = "rest"
+    B.l.new(rest0.outputs["Vector"], noise.inputs["Vector"])
     lit = B.m("SUBTRACT", B.m("MULTIPLY_ADD", noise.outputs["Fac"], brush, lum.outputs[0]), brush / 2)
     ramp = B.n.new("ShaderNodeValToRGB")
     cr = ramp.color_ramp
@@ -1201,7 +1280,86 @@ def painted_material(obj, img, F=None, eyes=None, name=None, shadow=(0.36, 0.27,
     e = cr.elements.new(0.97)
     e.color = (1.12, 1.08, 1.02, 1)
     B._in(ramp.inputs[0], lit)
-    shaded = B.mix(1.0, col, ramp.outputs[0], "MULTIPLY")
+    ramp_out = ramp.outputs[0]
+    face_m = None
+    if F is not None:
+        # head: hard painted planes (BES / Arcane) - shadow | half-tone | light with narrow, brush-broken
+        # transitions and a warm (not violet) skin shadow
+        attr = B.n.new("ShaderNodeAttribute")
+        attr.attribute_type = "GEOMETRY"
+        attr.attribute_name = "rest"
+        hh = F["top"].z - F["chin"].z
+        hc = Vector((0, F["eye.L"].y + 0.30 * hh, (F["top"].z + F["chin"].z) / 2 - 0.05 * hh))
+        rel = B.n.new("ShaderNodeVectorMath")
+        rel.operation = "DIVIDE"
+        sub = B.n.new("ShaderNodeVectorMath")
+        sub.operation = "SUBTRACT"
+        B.l.new(attr.outputs["Vector"], sub.inputs[0])
+        sub.inputs[1].default_value = tuple(hc)
+        B.l.new(sub.outputs[0], rel.inputs[0])
+        rel.inputs[1].default_value = (0.62 * hh, 0.75 * hh, 0.72 * hh)
+        ln = B.n.new("ShaderNodeVectorMath")
+        ln.operation = "LENGTH"
+        B.l.new(rel.outputs[0], ln.inputs[0])
+        face_m = B.step(1.0, 0.85, ln.outputs["Value"])
+        n2 = B.n.new("ShaderNodeTexNoise")
+        n2.inputs["Scale"].default_value = 140.0
+        n2.inputs["Detail"].default_value = 2.0
+        n2.inputs["Distortion"].default_value = 1.2
+        B.l.new(attr.outputs["Vector"], n2.inputs["Vector"])
+        lit_f = B.m("SUBTRACT", B.m("MULTIPLY_ADD", n2.outputs["Fac"], 0.08, lum.outputs[0]), 0.04)
+        fr = B.n.new("ShaderNodeValToRGB")
+        c2 = fr.color_ramp
+        c2.interpolation = "LINEAR"
+        t0, t1 = face_bands
+        c2.elements[0].position = t0 - 0.012
+        c2.elements[0].color = (*face_shadow, 1)
+        c2.elements[1].position = t0 + 0.012
+        c2.elements[1].color = (0.80, 0.70, 0.70, 1)
+        e = c2.elements.new(t1 - 0.015)
+        e.color = (0.82, 0.73, 0.72, 1)
+        e = c2.elements.new(t1 + 0.015)
+        e.color = (1, 1, 1, 1)
+        e = c2.elements.new(0.88)
+        e.color = (1, 1, 1, 1)
+        e = c2.elements.new(0.94)
+        e.color = (1.10, 1.06, 1.0, 1)
+        B._in(fr.inputs[0], lit_f)
+        ramp_out = B.mix(face_m, ramp_out, fr.outputs[0])
+        if getattr(B, "eye_inside", None) is not None:
+            # keep the eyes readable inside a shadowed socket
+            ramp_out = B.mix(B.m("MULTIPLY", B.eye_inside, 0.55), ramp_out, (0.92, 0.88, 0.88, 1))
+    shaded = B.mix(1.0, col, ramp_out, "MULTIPLY")
+    # painted surface: fine directional strokes (value) + broad warm/cool temperature drift
+    if strokes or warmcool:
+        ra = B.n.new("ShaderNodeAttribute")          # rest position: no texture swimming when deformed
+        ra.attribute_type = "GEOMETRY"
+        ra.attribute_name = "rest"
+        sv = B.n.new("ShaderNodeVectorMath")
+        sv.operation = "MULTIPLY"
+        B.l.new(ra.outputs["Vector"], sv.inputs[0])
+        sv.inputs[1].default_value = (1.0, 1.0, 0.25)          # strokes run roughly vertically
+        st = B.n.new("ShaderNodeTexNoise")
+        st.inputs["Scale"].default_value = 90.0
+        st.inputs["Detail"].default_value = 1.0
+        st.inputs["Distortion"].default_value = 0.6
+        B.l.new(sv.outputs[0], st.inputs["Vector"])
+        sval = B.m("ADD", 1.0, B.m("MULTIPLY", B.m("SUBTRACT", st.outputs["Fac"], 0.5), 2 * strokes))
+        cmb = B.n.new("ShaderNodeCombineColor")
+        for i in range(3):
+            B._in(cmb.inputs[i], sval)
+        shaded = B.mix(1.0, shaded, cmb.outputs[0], "MULTIPLY")
+        wc = B.n.new("ShaderNodeTexNoise")
+        wc.inputs["Scale"].default_value = 6.0
+        wc.inputs["Detail"].default_value = 2.0
+        B.l.new(ra.outputs["Vector"], wc.inputs["Vector"])
+        wtc = B.n.new("ShaderNodeValToRGB")
+        wtc.color_ramp.elements[0].position = 0.35
+        wtc.color_ramp.elements[0].color = (1 - warmcool, 1 - warmcool * 0.3, 1 + warmcool, 1)
+        wtc.color_ramp.elements[1].position = 0.65
+        wtc.color_ramp.elements[1].color = (1 + warmcool, 1, 1 - warmcool, 1)
+        B.l.new(wc.outputs["Fac"], wtc.inputs[0])
+        shaded = B.mix(1.0, shaded, wtc.outputs[0], "MULTIPLY")
     # light colour tint (normalised)
     mx = B.m("MAXIMUM", lum.outputs[0], 0.05)
     norm = B.n.new("ShaderNodeMix")
@@ -1215,13 +1373,21 @@ def painted_material(obj, img, F=None, eyes=None, name=None, shadow=(0.36, 0.27,
     ao = B.n.new("ShaderNodeAmbientOcclusion")
     ao.inputs["Distance"].default_value = 0.08
     aof = B.m("MULTIPLY", B.m("SUBTRACT", 1.0, ao.outputs["AO"]), 0.5)
-    aoc = B.mix(aof, tint, (*[c * 0.6 for c in shadow], 1), "MULTIPLY")
+    ao_col = (*[c * 0.6 for c in shadow], 1)
+    if face_m is not None:
+        aof = B.m("MULTIPLY", aof, B.m("SUBTRACT", 1.0, B.m("MULTIPLY", face_m, 0.5)))
+        ao_col = B.mix(face_m, ao_col, (*[c * 0.7 for c in face_shadow], 1))
+    aoc = B.mix(aof, tint, ao_col, "MULTIPLY")
     # rim
     lw = B.n.new("ShaderNodeLayerWeight")
     lw.inputs["Blend"].default_value = 0.3
     rr = B.step(0.55, 0.78, lw.outputs["Facing"])
     rl = B.m("MULTIPLY", B.m("MULTIPLY", rr, lum.outputs[0]), rim_amt * 1.4)
     rimc = B.mix(rl, aoc, (*rim, 1), "SCREEN")
+    if face_m is not None:
+        # inside of the lips (seen through the opened mouth rip) = inner-mouth colour, tidy and dark
+        geo = B.n.new("ShaderNodeNewGeometry")
+        rimc = B.mix(B.m("MULTIPLY", geo.outputs["Backfacing"], face_m), rimc, (0.045, 0.014, 0.013, 1))
     em = B.n.new("ShaderNodeEmission")
     B._in(em.inputs["Color"], rimc)
     B.l.new(em.outputs[0], out.inputs[0])
@@ -1262,11 +1428,56 @@ def test_stage(look=True, bg=(0.06, 0.065, 0.075)):
         lo = bpy.data.objects.new("sun", ld)
         sc.collection.objects.link(lo)
         lo.rotation_euler = [math.radians(a) for a in rot]
+    ink_characters(sc)
     cam = bpy.data.objects.get("cam") or bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     if cam.name not in sc.collection.objects:
         sc.collection.objects.link(cam)
     sc.camera = cam
     return sc, cam
+
+
+def ink_characters(sc, objs=None, min_len=8.0, crease=False):
+    """Character ink (Freestyle): dense, deformed Tripo meshes produce crease lines on every triangle fold,
+    so characters get their own line set - silhouettes, open borders (hems, lips) and the external contour
+    only, short fragments culled - and are excluded from the environment line set(s).
+    objs: character objects (default: every object tagged obj['ink_char'])."""
+    objs = objs or [o for o in sc.objects if o.get("ink_char")]
+    if not objs or not sc.render.use_freestyle:
+        return
+    coll = bpy.data.collections.get("INK_CHARACTERS") or bpy.data.collections.new("INK_CHARACTERS")
+    if coll.name not in sc.collection.children:
+        sc.collection.children.link(coll)
+    for o in objs:
+        if o.name not in coll.objects:
+            coll.objects.link(o)
+    vl = sc.view_layers[0]
+    fs = vl.freestyle_settings
+    for ls in fs.linesets:
+        if ls.name != "CharInk":
+            ls.select_by_collection = True
+            ls.collection = coll
+            ls.collection_negation = "EXCLUSIVE"
+    ls = fs.linesets.get("CharInk") or fs.linesets.new("CharInk")
+    ls.select_by_visibility = True
+    ls.select_by_edge_types = True
+    ls.select_by_collection = True
+    ls.collection = coll
+    ls.collection_negation = "INCLUSIVE"
+    ls.select_silhouette = True
+    ls.select_border = False          # Tripo meshes have open eye sockets / hems -> blotches; lips ink via silhouette
+    ls.select_external_contour = True
+    ls.select_crease = crease
+    ls.select_contour = False
+    ls.select_suggestive_contour = False
+    st = bpy.data.linestyles.get("CharInkStyle") or bpy.data.linestyles.new("CharInkStyle")
+    st.color = (0.10, 0.04, 0.03)
+    st.thickness = 1.0
+    st.alpha = 0.9
+    ls.linestyle = st
+    st.use_length_min = True
+    st.length_min = min_len
+    st.use_chaining = True
+    st.chaining = "PLAIN"
 
 
 def shoot(sc, cam, path, pos, look_at, lens=85, res=(480, 480)):
@@ -1359,10 +1570,63 @@ def hand_frame(P, wrist, tip, H, side):
     return dn, normal, thumb, hl
 
 
-def fit_rig(obj, L, F, name="rig"):
-    """Create the MPFB default rig (names/hierarchy for lib/mocap.py) and fit it to the landmarks."""
+_HANDS = {}          # fit_rig -> replace_hands hand-off (MPFB hand geometry mapped onto the character)
+_SKIN = {}           # face skin tone (texture value) from paint_texture, for the replacement hands
+
+
+def _mpfb_hands(body):
+    """Hand (+ forearm stub) geometry of an MPFB body in world space, with its bone weights.
+    Returns {S: (P (n,3), faces [(i..)], {group: weights (n,)}, uv (n,2) or None)}."""
+    for m in body.modifiers:
+        m.show_viewport = False
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    dg.update()
+    ev = body.evaluated_get(dg)
+    me = ev.to_mesh()
+    Pw = np.array([tuple(body.matrix_world @ v.co) for v in me.vertices])
+    ev.to_mesh_clear()
+    for m in body.modifiers:
+        m.show_viewport = True
+    me = body.data
+    names = [g.name for g in body.vertex_groups]
+    W = weights_array(body, names)
+    gi = {n: i for i, n in enumerate(names)}
+    out = {}
+    for S in ("L", "R"):
+        hand = [gi[n] for n in names if n.endswith("." + S) and n.startswith(("wrist", "finger", "metacarpal"))]
+        arm = gi["lowerarm02." + S]
+        isbody = W[:, gi["body"]] > 0.5
+        wh = W[:, hand].sum(1)
+        keep = isbody & ((wh > 0.02) | (W[:, arm] > 0.3))
+        # forearm stub: only the part near the wrist
+        wr = Pw[keep & (wh > 0.5)].mean(0) if (keep & (wh > 0.5)).any() else None
+        idx = np.where(keep)[0]
+        remap = -np.ones(len(Pw), dtype=np.int64)
+        remap[idx] = np.arange(len(idx))
+        faces = []
+        for poly in me.polygons:
+            vs = list(poly.vertices)
+            if all(remap[v] >= 0 for v in vs):
+                faces.append([int(remap[v]) for v in vs])
+        groups = {n: W[idx, gi[n]] for n in names if n in gi and (n.endswith("." + S) and n.startswith(
+            ("wrist", "finger", "metacarpal", "lowerarm")))}
+        out[S] = (Pw[idx], faces, groups)
+    return out
+
+
+def fit_rig(obj, L, F, name="rig", hands=None):
+    """Create the MPFB default rig (names/hierarchy for lib/mocap.py) and fit it to the landmarks.
+    hands: None (fit the rig into the Tripo hands) or an MPFB macro dict (gender/age/muscle/weight):
+    the clean MPFB hands are mapped onto the character's hand frame (see replace_hands)."""
     from mpfb_tools import build_human
-    body, rig = build_human(name + "_tmp", {"gender": 1.0, "age": 0.5, "muscle": 0.5, "weight": 0.5}, rig="default")
+    macro = {"gender": 1.0, "age": 0.5, "muscle": 0.5, "weight": 0.5}
+    if isinstance(hands, dict):
+        macro.update({k: v for k, v in hands.items() if k in ("gender", "age", "muscle", "weight", "proportions")})
+    body, rig = build_human(name + "_tmp", macro, rig="default")
+    _HANDS.clear()
+    if hands:
+        _HANDS["src"] = _mpfb_hands(body)
     # keep only the armature
     for o in list(bpy.data.objects):
         if o is not rig and o is not obj and o.type == "MESH" and (o.parent is rig or o is body or (o.parent and o.parent is body)):
@@ -1453,12 +1717,25 @@ def fit_rig(obj, L, F, name="rig"):
         o_thumb = old["finger2-1." + S][0] - old["finger5-1." + S][0]
         # map: hand dir -> hand dir; thumb side -> thumb side (secondary)
         o_dir = o_tip - o_w
-        tf, R = _similarity(o_w, o_dir, o_thumb, wr, dn * hl, thumb)
+        hsz = hands.get("size", 1.0) if isinstance(hands, dict) else 1.0
+        tf, R = _similarity(o_w, o_dir, o_thumb, wr, dn * hl * hsz, thumb)
+        gth = hands.get("girth", 1.12) if isinstance(hands, dict) else 1.0      # stylised: a bit chunkier than MPFB
+        if gth != 1.0:
+            tf0 = tf
+
+            def tf(p, tf0=tf0, wr=Vector(wr), dn=dn.normalized(), g=gth):
+                q = tf0(p) - wr
+                al = q.dot(dn)
+                return wr + dn * al + (q - dn * al) * g
         for b in old:
             if b.endswith("." + S) and (b.startswith("finger") or b.startswith("metacarpal") or b.startswith("wrist")):
                 new[b] = (tf(old[b][0]), tf(old[b][1]))
         new["wrist." + S] = (wr, tf(old["wrist." + S][1]))
-        _fit_fingers(P, H, S, wr, dn, normal, thumb, hl, old, new)
+        if hands:
+            Ph, fh, gh = _HANDS["src"][S]
+            _HANDS[S] = (np.array([tuple(tf(Vector(p))) for p in Ph]), fh, gh, dict(wr=wr, dn=dn, hl=hl))
+        else:
+            _fit_fingers(P, H, S, wr, dn, normal, thumb, hl, old, new)
     # ---------------- breast (non deform) ride the chest
     for S in ("L", "R"):
         b = "breast." + S
@@ -1636,6 +1913,33 @@ def _bone_segments(rig, names):
     return [(rig.data.bones[n].head_local.copy(), rig.data.bones[n].tail_local.copy()) for n in names]
 
 
+def hand_region(obj, P, wr, dn, hl, start=-0.25, reach=1.9, E=None):
+    """Vertices of the hand itself: mesh-connected component(s) grown from the hand axis, limited to the
+    part past `start` hand lengths from the wrist and within `reach` hand lengths of it. Garment pieces that
+    merely touch the hand (coat hems, capes) are not connected through edges, so they are excluded."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    E = edges_array(obj) if E is None else E
+    wr, dn = np.asarray(wr, float), np.asarray(dn, float)
+    rel = P - wr
+    al = rel @ dn
+    ok = (al > start * hl) & (np.linalg.norm(rel, axis=1) < reach * hl)
+    e = E[ok[E[:, 0]] & ok[E[:, 1]]]
+    n = len(P)
+    g = coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n))
+    _, lab = connected_components(g, directed=False)
+    seeds = set()
+    cand = np.where(ok)[0]
+    if len(cand) == 0:
+        return np.zeros(n, bool)
+    for f in (0.15, 0.35, 0.55, 0.75):
+        q = wr + dn * f * hl
+        i = cand[np.argmin(np.linalg.norm(P[cand] - q, axis=1))]
+        if np.linalg.norm(P[i] - q) < 0.5 * hl:
+            seeds.add(lab[i])
+    return ok & np.isin(lab, list(seeds))
+
+
 def skin(obj, rig, L, voxel=0.006, robe=False, hand_r=1.25):
     """Bone-heat weights on a voxel-remeshed (manifold) proxy -> Data Transfer -> smoothing. Hands get
     bone-segment-distance weights (fingers are often fused in the proxy). Optional robe/skirt blend."""
@@ -1694,11 +1998,31 @@ def skin(obj, rig, L, voxel=0.006, robe=False, hand_r=1.25):
         fore = np.array(L["elbow." + S] - wr).astype(float)
         fore /= np.linalg.norm(fore)
         along = (P - np.array(wr)) @ fore           # >0 toward the elbow
-        region = (dw < hand_r * hl) & (along < 0.25 * hl)
+        hdn = np.array((tip - wr).normalized())
+        region = hand_region(obj, P, wr, hdn, hl, E=E) & (dw < hand_r * 1.6 * hl)
         blend = _smoothstep(0.25 * hl, -0.05 * hl, along) * region
         Wh = np.zeros_like(W)
         Wh[:, hb] = _dist_weights(D[:, hb], power=5)
         W = W * (1 - blend[:, None]) + Wh * blend[:, None]
+        # anything that is not the hand/forearm (coat hems, capes touching the hand in the voxel proxy)
+        # loses hand/forearm weights
+        fa = [j for j, n in enumerate(names) if n.endswith("." + S) and n.startswith(("finger", "metacarpal", "wrist", "lowerarm"))]
+        el = np.array(L["elbow." + S])
+        dfa = _seg_dist(P, el, np.array(wr))
+        flen = np.linalg.norm(el - np.array(wr))
+        fm = (along > 0.3 * flen) & (along < 0.8 * flen) & (dfa < 0.08 * H)
+        rfa = np.percentile(dfa[fm], 20) if fm.sum() > 10 else 0.02 * H
+        near_arm = region | (dfa < max(2.2 * rfa, 0.035 * H))
+        strip = ~near_arm & (W[:, fa].sum(1) > 1e-4)
+        if strip.any():
+            Wsave = W[strip].copy()
+            W[np.ix_(strip, fa)] = 0
+            empty = W[strip].sum(1) < 1e-4
+            if empty.any():
+                rows = np.where(strip)[0][empty]
+                other = [j for j in range(len(names)) if j not in fa]
+                W[np.ix_(rows, other)] = _dist_weights(D[np.ix_(rows, other)], power=6)
+            print("hand/forearm weights stripped from", int(strip.sum()), "non-arm vertices", S)
         # forearm twist: share between lowerarm01/02 kept from heat
     # ---- robe / long skirt: below the crotch and away from the legs -> smooth L/R leg blend
     if robe:
@@ -1727,6 +2051,98 @@ def skin(obj, rig, L, voxel=0.006, robe=False, hand_r=1.25):
     mod.object = rig
     obj.parent = rig
     return W, names
+
+
+def replace_hands(obj, rig, L, cfg=None):
+    """Swap the Tripo hands for the clean MPFB hands mapped by fit_rig(hands=...): Tripo vertices past the
+    cut are deleted, the MPFB hand (with a short forearm stub, radially fitted to the Tripo wrist so bare
+    wrists close up) is subdivided once, coloured with the Tripo hand/glove colour (painted material) and
+    joined in with its own MPFB finger weights. cfg: dict(cut=0.08 (hand lengths past the wrist),
+    color=(r,g,b) override)."""
+    if "L" not in _HANDS:
+        return
+    cfg = cfg if isinstance(cfg, dict) else {}
+    img = base_image(obj)
+    P = _co(obj)
+    rgb = vertex_rgb(obj, img) if img is not None else None
+    me = obj.data
+    kill = np.zeros(len(P), bool)
+    parts = []
+    for S in ("L", "R"):
+        Ph, faces, groups, fr = _HANDS[S]
+        wr, dn, hl = np.array(fr["wr"]), np.array(fr["dn"]), fr["hl"]
+        cut = cfg.get("cut", -0.05) * hl
+        rel = P - wr
+        al = rel @ dn
+        rad = np.linalg.norm(rel - np.outer(al, dn), axis=1)
+        handv = hand_region(obj, P, wr, dn, hl, start=cut / hl)
+        col = cfg.get("color", "skin")
+        if col == "sample" and rgb is not None:            # gloves / gauntlets: the Tripo hand colour
+            sel = handv & (al > 0.2 * hl)
+            col = tuple(np.median(rgb[sel], 0)) if sel.sum() > 5 else (0.3, 0.3, 0.3)
+        elif col == "skin":
+            col = tuple(_SKIN.get("rgb", (0.75, 0.55, 0.45)))
+        kill |= handv
+        # radius of the Tripo arm at the cut (just inside it)
+        # opening of the sleeve / cuff / wrist at the cut (everything around the axis there)
+        ring = (np.abs(al - (cut - 0.03 * hl)) < 0.04 * hl) & (rad < 0.8 * hl)
+        r_t = float(np.percentile(rad[ring], 30)) if ring.sum() > 5 else None
+        relh = Ph - wr
+        alh = relh @ dn
+        perp = relh - np.outer(alh, dn)
+        radh = np.linalg.norm(perp, axis=1)
+        ringh = np.abs(alh - (cut - 0.04 * hl)) < 0.04 * hl
+        r_m = float(np.percentile(radh[ringh], 75)) if ringh.sum() > 5 else None
+        Q = Ph.copy()
+        if r_t and r_m:
+            f = float(np.clip(r_t / r_m - 1.0, -0.25, cfg.get("fill", 0.8)))
+            w = _smoothstep(cut + 0.40 * hl, cut + 0.05 * hl, alh)
+            Q = Ph + perp * (f * w)[:, None]
+        keepv = alh > cut - 0.30 * hl                 # forearm stub tucked into the sleeve / wrist
+        parts.append((S, Q, faces, groups, keepv, col))
+    cm = tuple(np.mean([p[5][:3] for p in parts], 0))
+    parts = [p[:5] + (cm,) for p in parts]
+    # delete the Tripo hands
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.where(kill)[0]], context="VERTS")
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    objs = []
+    for S, Q, faces, groups, keepv, col in parts:
+        idx = np.where(keepv)[0]
+        remap = -np.ones(len(Q), dtype=np.int64)
+        remap[idx] = np.arange(len(idx))
+        fl = [[int(remap[v]) for v in f] for f in faces if all(remap[v] >= 0 for v in f)]
+        hm = bpy.data.meshes.new(f"{obj.name}_hand.{S}")
+        hm.from_pydata([tuple(q) for q in Q[idx]], [], fl)
+        hm.update()
+        ho = bpy.data.objects.new(f"{obj.name}_hand.{S}", hm)
+        bpy.context.scene.collection.objects.link(ho)
+        for gname, wv in groups.items():
+            g = ho.vertex_groups.new(name=gname)
+            for j, i in enumerate(idx):
+                if wv[i] > 1e-3:
+                    g.add([j], float(wv[i]), "REPLACE")
+        for p in hm.polygons:
+            p.use_smooth = True
+        sd = ho.modifiers.new("sub", "SUBSURF")
+        sd.levels = 1
+        with bpy.context.temp_override(object=ho, active_object=ho):
+            bpy.ops.object.modifier_apply(modifier="sub")
+        hm.uv_layers.new(name=me.uv_layers.active.name if me.uv_layers.active else "UVMap")
+        im = bpy.data.images.new(f"{obj.name}_hand_col", 4, 4)
+        im.pixels.foreach_set(np.tile(np.array((*col[:3], 1.0), dtype=np.float32), 16))
+        im.pack()
+        hmat, _ = painted_material(ho, im, name=f"{obj.name}_hand")
+        objs.append(ho)
+    # join (vertex groups merge by name; the hands get material slot 1)
+    with bpy.context.temp_override(active_object=obj, selected_editable_objects=[obj] + objs):
+        bpy.ops.object.join()
+    store_rest(obj)
+    print("hands replaced (MPFB), colour", [tuple(round(c, 2) for c in p[5][:3]) for p in parts])
 
 
 def _bary(p, a, b, c):
@@ -1847,7 +2263,50 @@ def mouth_rip(obj, F):
     return lower
 
 
-def _jaw_weight(P, F, lower):
+def vertex_rgb(obj, img):
+    """Per-vertex texture colour (mean over the vertex's loops, nearest texel)."""
+    me = obj.data
+    A = image_array(img)
+    h, w = A.shape[:2]
+    uv = np.empty(len(me.loops) * 2)
+    me.uv_layers.active.data.foreach_get("uv", uv)
+    uv = uv.reshape(-1, 2)
+    lv = np.empty(len(me.loops), dtype=np.int64)
+    me.loops.foreach_get("vertex_index", lv)
+    px = np.clip((uv[:, 0] % 1.0) * w, 0, w - 1).astype(int)
+    py = np.clip((uv[:, 1] % 1.0) * h, 0, h - 1).astype(int)
+    c = A[py, px, :3]
+    n = len(me.vertices)
+    acc = np.zeros((n, 3))
+    np.add.at(acc, lv, c)
+    cnt = np.bincount(lv, minlength=n)[:, None]
+    return acc / np.maximum(cnt, 1)
+
+
+def beard_mask(obj, F, img, cfg=None):
+    """Soft 0..1 mask of facial hair (beard + moustache): hair-coloured vertices (far from the skin tone)
+    in the lower face, in front of the neck. cfg: dict(thr=0.16, x=0.55 (head heights), down=0.9)."""
+    cfg = cfg if isinstance(cfg, dict) else {}
+    P = _co(obj)
+    hh = F["top"].z - F["chin"].z
+    rgb = vertex_rgb(obj, img)
+    e = F["eye.L"]
+    # skin reference: cheeks under the eyes
+    sk = (np.abs(np.abs(P[:, 0]) - e.x) < 1.2 * F["eye_w"]) & (P[:, 2] < e.z - 2.0 * F["eye_h"]) \
+        & (P[:, 2] > e.z - 5.0 * F["eye_h"]) & (P[:, 1] < e.y + 0.05 * hh)
+    skin = np.median(rgb[sk], 0) if sk.sum() > 10 else np.array((0.8, 0.6, 0.5))
+    d = np.linalg.norm(rgb - skin, axis=1)
+    hair = _smoothstep(cfg.get("thr", 0.16) * 0.6, cfg.get("thr", 0.16), d)
+    reg = (P[:, 2] < F["nose"].z - 0.02 * hh) & (P[:, 2] > F["chin"].z - cfg.get("down", 0.9) * hh) \
+        & (np.abs(P[:, 0]) < cfg.get("x", 0.55) * hh) & (P[:, 1] < F["jaw"].y + 0.02 * hh)
+    m = hair * reg
+    # clean up: smooth over the mesh (fills specks, softens the border)
+    E = edges_array(obj)
+    m = smooth_weights(obj, m[:, None], 4, 0.5, None, E)[:, 0]
+    return np.clip(m * 1.3, 0, 1)
+
+
+def _jaw_weight(P, F, lower, beard=None):
     hh = F["top"].z - F["chin"].z
     mz = F["mouth"].z
     mw = F["mouth_w"]
@@ -1865,6 +2324,11 @@ def _jaw_weight(P, F, lower):
     c = np.array((0.0, F["mouth"].y + 0.16 * hh, F["chin"].z + 0.02 * hh))
     reg = ellip_w(P, c, np.array((0.52, 0.42, 0.34)) * hh, 0.6)
     behind = _smoothstep(F["jaw"].y + 0.05 * hh, F["jaw"].y - 0.12 * hh, P[:, 1])
+    if beard is not None:
+        # a beard hangs from the jaw: no vertical limit below the chin, lateral falloff toward the ears
+        lat = _smoothstep(0.50 * hh, 0.22 * hh, np.abs(P[:, 0]))
+        low = _smoothstep(F["mouth"].z - 0.02 * hh, F["mouth"].z - 0.10 * hh, P[:, 2])
+        reg = np.maximum(reg, beard * lat * np.maximum(low, side))
     return np.clip(side * reg * behind * 1.15, 0, 1)
 
 
@@ -1924,74 +2388,126 @@ def _move(P, c, r, mv, power=1.0):
 
 
 def face_shapes(obj, F, E, lower, simple=False):
-    """Compute the face shape-key deltas (rest space). Returns {name: delta (N,3)}."""
+    """Face shape-key deltas (rest space), built in face-feature coordinates so the shapes are clean
+    curves (animated-film style) rather than blobs. Returns {name: delta (N,3)}.
+    Brows: profile along the brow (inner -> outer) x vertical band (lid line .. forehead).
+    Mouth: X = x / mouth half width, dZ = height above the lip line; upper and lower lip get the SAME vertical
+    move in smile/frown so the seam stays closed and the lip line becomes a clean U / arch."""
     P = _co(obj)
     hh = F["top"].z - F["chin"].z
     k = hh  # unit
     D = {}
+    N = len(P)
     mid = F["_line_z"](P[:, 0])
-    upper_lip = (1 - lower) * _smoothstep(mid - 0.005 * k, mid + 0.005 * k, P[:, 2] + 0.0 * k)
     up_side = np.where(np.abs(P[:, 2] - mid) < 0.012 * k, 1 - lower, (P[:, 2] > mid).astype(float))
     lo_side = 1 - up_side
     front = _smoothstep(F["mouth"].y + 0.30 * k, F["mouth"].y + 0.10 * k, P[:, 1])
+    ffront = _smoothstep(F["eye.L"].y + 0.22 * k, F["eye.L"].y + 0.08 * k, P[:, 1])
+    mw = F["mouth_w"]
+    X = P[:, 0] / max(mw, 1e-6)
+    aX = np.abs(X)
+    dZ = P[:, 2] - mid
+    e = F["eye.L"]
+    ew, eh = F["eye_w"], F["eye_h"]
+    a_, bt, bb, cx, cz, tilt, skew = _eye_frame(F, E or {}, 1)
     for S, sg in (("L", 1), ("R", -1)):
+        side = _smoothstep(-0.004 * k, 0.004 * k, P[:, 0] * sg)
         D["blink_" + S] = blink_delta(P, F, E, sg) * (P[:, 0:1] * sg > -0.01 * k)
+        # ---------------- brows
         b = F["brow." + S]
-        bw = F.get("brow_w", 0.12 * k)
-        r = np.array((bw * 1.5, 0.14 * k, 0.09 * k))
-        side = (P[:, 0] * sg > 0)[:, None]
-        D["brow_up_" + S] = _move(P, b + Vector((0, 0, 0.02 * k)), r * np.array((1, 1, 1.4)), (0, -0.004 * k, 0.045 * k)) * side
-        inner = b + Vector((-sg * 0.7 * bw, 0, 0))
-        D["brow_furrow_" + S] = (_move(P, inner, r * np.array((0.9, 1, 1)), (-sg * 0.022 * k, -0.012 * k, -0.05 * k))
-                                + _move(P, b + Vector((sg * 0.8 * bw, 0, 0)), r * 0.7, (0, 0, 0.008 * k))) * side
-        D["brow_sad_" + S] = (_move(P, inner, r * np.array((0.8, 1, 1.2)), (sg * 0.004 * k, 0, 0.04 * k))
-                             + _move(P, b + Vector((sg * 0.9 * bw, 0, 0)), r * 0.7, (0, 0, -0.016 * k))) * side
-        c = F["mouth." + S]
-        rc = np.array((0.11, 0.12, 0.10)) * k
-        cheek = F["eye." + S] + Vector((sg * 0.02 * k, -0.01 * k, -0.13 * k))
-        D["smile_" + S] = (_move(P, c, rc, (sg * 0.03 * k, 0.035 * k, 0.055 * k))
-                           + _move(P, cheek, np.array((0.11, 0.12, 0.09)) * k, (sg * 0.006 * k, -0.012 * k, 0.03 * k))) * front[:, None]
-        D["frown_" + S] = _move(P, c, rc, (sg * 0.008 * k, 0.004 * k, -0.06 * k)) * front[:, None]
-        sn = Vector((sg * 0.45 * F["mouth_w"], F["mouth"].y, F["mouth"].z + 0.06 * k))
-        D["sneer_" + S] = (_move(P, sn, np.array((0.07, 0.1, 0.06)) * k, (sg * 0.004 * k, -0.003 * k, 0.03 * k)) * up_side[:, None]
+        bw = max(F.get("brow_w", 0.12 * k), 1.2 * ew)
+        u = (P[:, 0] * sg - abs(b.x)) / bw                       # -1 inner end .. +1 outer end
+        lid_top = cz + 1.1 * bt                                  # nothing below the upper lid moves
+        vb = np.where(P[:, 2] < b.z, _smoothstep(lid_top, b.z - 0.01 * k, P[:, 2]),
+                      _smoothstep(b.z + 0.20 * k, b.z + 0.02 * k, P[:, 2]))
+        hb = _smoothstep(1.9, 1.15, np.abs(u))
+        inner = _smoothstep(0.7, -0.9, u)
+        outer = _smoothstep(-0.2, 1.0, u)
+        wb = (vb * hb * ffront * side)
+        wg = np.zeros(N)          # the brow band already reaches the centre line (side masks blend)
+        inner_x = inner * _smoothstep(0.0, max(abs(b.x) - 0.5 * bw, 0.3 * bw), np.abs(P[:, 0]))   # no crossing at x=0
+        D["brow_up_" + S] = (wb * (1.0 - 0.15 * outer) + wg * 0.6)[:, None] * np.array((0, -0.004 * k, 0.065 * k))
+        dz = -0.075 * k * inner + 0.022 * k * outer
+        D["brow_furrow_" + S] = (wb[:, None] * np.stack([-sg * 0.026 * k * inner_x, -0.012 * k * inner, dz], 1)
+                                 + wg[:, None] * np.array((-sg * 0.012 * k, -0.008 * k, -0.045 * k)))
+        dz = 0.07 * k * inner - 0.028 * k * outer
+        D["brow_sad_" + S] = (wb[:, None] * np.stack([-sg * 0.012 * k * inner_x, -0.004 * k * inner, dz], 1)
+                              + wg[:, None] * np.array((-sg * 0.004 * k, 0, 0.035 * k)))
+        # ---------------- mouth corners (smile / frown) - parabola in X: centre 0, corner 1, beyond: cheek
+        Xs = np.clip(X * sg, 0, None)
+        prof = np.where(Xs < 1.0, Xs ** 2, 1.0 + 0.6 * (Xs - 1.0))
+        prof = prof * _smoothstep(3.2, 1.6, Xs)
+        vz = _smoothstep(0.24 * k, 0.0, np.abs(dZ)) ** 0.8
+        wm = prof * vz * front
+        cheek = Vector((sg * (abs(e.x) + 0.25 * ew), e.y - 0.0 * k, e.z - 0.15 * k))
+        wc = ellip_w(P, cheek, np.array((0.12, 0.16, 0.08)) * k) * ffront
+        under_lid = _smoothstep(cz - 0.4 * bb, cz - 1.6 * bb, P[:, 2])    # lid opening itself stays
+        D["smile_" + S] = (wm[:, None] * np.array((sg * 0.022 * k, 0.020 * k, 0.050 * k))
+                           + (wc * under_lid)[:, None] * np.array((sg * 0.004 * k, -0.014 * k, 0.026 * k)))
+        # frown: corners down, lower-lip centre pushed up a little (chin raise), outer jowl down
+        chin_up = (lo_side * _smoothstep(1.2, 0.0, aX) * _smoothstep(0.16 * k, 0.0, np.abs(dZ)) * front * side)
+        D["frown_" + S] = (wm[:, None] * np.array((-sg * 0.006 * k, 0.004 * k, -0.045 * k))
+                           + chin_up[:, None] * np.array((0, -0.006 * k, 0.010 * k)))
+        # sneer: upper lip lifted off-centre + nostril wing up
+        sn = Vector((sg * 0.5 * mw, F["mouth"].y, F["mouth"].z + 0.04 * k))
+        D["sneer_" + S] = (_move(P, sn, np.array((0.07, 0.1, 0.07)) * k, (sg * 0.004 * k, -0.004 * k, 0.034 * k)) * up_side[:, None]
                            + _move(P, F["nose"] + Vector((sg * 0.05 * k, 0.03 * k, -0.02 * k)), np.array((0.05, 0.07, 0.05)) * k,
-                                   (sg * 0.004 * k, 0, 0.016 * k))) * front[:, None]
-    lipc = Vector((0, F["mouth"].y, F["mouth"].z))
-    lr = np.array((F["mouth_w"] * 1.6, 0.16 * k, 0.12 * k))
-    wl = ellip_w(P, lipc, lr) * front
-    xs = P[:, 0] / max(F["mouth_w"], 1e-6)
-    # wide: corners out & back, lips thinned onto the teeth
-    D["mouth_wide"] = (wl * np.clip(np.abs(xs), 0, 1.2))[:, None] * np.stack([np.sign(xs) * 0.035 * k, np.full(len(P), 0.015 * k), np.zeros(len(P))], 1)
-    # narrow / pucker: corners in, lips forward
-    D["mouth_narrow"] = (wl[:, None] * np.stack([-np.clip(xs, -1.3, 1.3) * 0.035 * k, np.full(len(P), -0.03 * k) * _smoothstep(1.4, 0.0, np.abs(xs)), np.zeros(len(P))], 1))
+                                   (sg * 0.004 * k, 0, 0.02 * k))) * front[:, None]
+        # squint: cheek push under the lower lid (the lid itself is drawn by the eye shader)
+        D["squint_" + S] = (wc * under_lid)[:, None] * np.array((0, -0.008 * k, 0.018 * k))
+    # ---------------- visemes
+    wl = _smoothstep(2.4, 1.0, aX) * _smoothstep(0.22 * k, 0.0, np.abs(dZ)) * front
+    inner_l = _smoothstep(1.1, 0.0, aX)
+    sgnx = np.sign(X)
+    cprof = np.clip(aX, 0, 1.0) ** 1.5
+    # wide (E/I): corners out & back, lips stretched thin over the teeth
+    D["mouth_wide"] = wl[:, None] * np.stack([sgnx * 0.032 * k * cprof, 0.014 * k * cprof,
+                                              (up_side - lo_side) * 0.004 * k * inner_l], 1)
+    # narrow / pucker (O/U): corners in, lips forward and rounded (centre of both lips away from the seam)
+    D["mouth_narrow"] = wl[:, None] * np.stack([-np.clip(X, -1.4, 1.4) * 0.30 * mw, -0.034 * k * _smoothstep(1.5, 0.0, aX),
+                                                (up_side - lo_side) * 0.006 * k * inner_l], 1)
+    # open (A): upper lip lifts a little at the centre, corners in a touch
+    D["mouth_open"] = wl[:, None] * np.stack([-np.clip(X, -1.3, 1.3) * 0.08 * mw, np.zeros(N),
+                                              up_side * 0.012 * k * inner_l], 1)
     # press (M/B/P): lips rolled in and squeezed
-    D["lips_press"] = wl[:, None] * np.stack([np.zeros(len(P)), np.full(len(P), 0.012 * k), (lo_side - up_side) * 0.006 * k], 1)
+    D["lips_press"] = wl[:, None] * np.stack([-np.clip(X, -1.3, 1.3) * 0.05 * mw, np.full(N, 0.012 * k) * inner_l,
+                                              (lo_side - up_side) * 0.007 * k * inner_l], 1)
     # F/V: lower lip up and back under the upper teeth
     D["lip_fv"] = (wl * lo_side)[:, None] * np.array((0, 0.03 * k, 0.02 * k))
     return D
 
 
 VISEMES = {  # control -> (jaw amount, {shape: weight})
-    "vis_A": (0.75, {"mouth_wide": 0.25}),
-    "vis_E": (0.35, {"mouth_wide": 0.7}),
-    "vis_I": (0.15, {"mouth_wide": 0.9, "smile_L": 0.15, "smile_R": 0.15}),
-    "vis_O": (0.55, {"mouth_narrow": 0.75}),
+    "vis_A": (0.70, {"mouth_open": 1.0, "mouth_wide": 0.15}),
+    "vis_E": (0.30, {"mouth_wide": 0.8, "mouth_open": 0.3}),
+    "vis_I": (0.12, {"mouth_wide": 1.0, "smile_L": 0.15, "smile_R": 0.15}),
+    "vis_O": (0.50, {"mouth_narrow": 0.85, "mouth_open": 0.4}),
     "vis_U": (0.15, {"mouth_narrow": 1.0}),
     "vis_MBP": (0.0, {"lips_press": 1.0}),
-    "vis_FV": (0.08, {"lip_fv": 1.0}),
+    "vis_FV": (0.06, {"lip_fv": 1.0}),
 }
 EXPRESSIONS = {
     "neutral": {},
-    "angry": {"brow_furrow": 1.0, "frown": 0.45, "sneer": 0.35, "squint": 0.3},
-    "sad": {"brow_sad": 1.0, "frown": 0.8, "look_z": -0.35, "squint": 0.15},
-    "smile": {"smile": 1.0, "brow_up": 0.15, "squint": 0.25, "jaw": 0.08},
+    "angry": {"brow_furrow": 1.0, "frown": 0.35, "sneer": 0.3, "squint": 0.35},
+    "sad": {"brow_sad": 1.0, "frown": 0.8, "look_z": -0.3},
+    "smile": {"smile": 1.0, "brow_up": 0.1, "squint": 0.55, "jaw": 0.04},
     "blink": {"blink_L": 1.0, "blink_R": 1.0},
-    "surprise": {"brow_up": 1.0, "jaw": 0.35},
+    "surprise": {"brow_up": 1.0, "jaw": 0.35, "lid_wide": 0.6},
+    "contempt": {"sneer_L": 0.7, "smile_L": 0.35, "lid_up_L": 0.35, "lid_up_R": 0.35, "brow_furrow": 0.2},
     "A": {"vis_A": 1.0}, "E": {"vis_E": 1.0}, "I": {"vis_I": 1.0}, "O": {"vis_O": 1.0}, "U": {"vis_U": 1.0},
     "M": {"vis_MBP": 1.0}, "F": {"vis_FV": 1.0},
 }
 CONTROLS = ["jaw", "blink_L", "blink_R", "squint", "brow_up", "brow_furrow", "brow_sad", "smile", "frown", "sneer",
-            "sneer_L", "sneer_R", "smile_L", "smile_R"] + list(VISEMES)
+            "sneer_L", "sneer_R", "smile_L", "smile_R", "lid_up_L", "lid_up_R", "lid_lo_L", "lid_lo_R", "lid_wide"] + list(VISEMES)
+# eye-shader lid values: (control expression per side S) - upper lid lowering, lower lid raise, slant
+# (slant > 0: inner corner lower = anger; < 0: outer corner lower = sorrow)
+LID_EXPR = {
+    "lid_up": ("lid_up_{S} + blink_{S} + 0.30*brow_furrow + 0.30*brow_sad + 0.15*squint - 0.35*lid_wide",
+               ["lid_up_{S}", "blink_{S}", "brow_furrow", "brow_sad", "squint", "lid_wide"]),
+    "lid_lo": ("lid_lo_{S} + 0.32*squint + 0.10*smile + 0.10*smile_{S} + 0.06*brow_furrow",
+               ["lid_lo_{S}", "squint", "smile", "smile_{S}", "brow_furrow"]),
+    "lid_slant": ("0.55*brow_furrow - 0.55*brow_sad", ["brow_furrow", "brow_sad"]),
+}
 
 
 def _add_driver(target, path, expr, rig, props, index=-1):
@@ -2008,7 +2524,7 @@ def _add_driver(target, path, expr, rig, props, index=-1):
     return fc
 
 
-def face_rig(obj, rig, F, E, looks=None, jaw_deg=16.0, simple=False, teeth=True, mouth_depth=0.0):
+def face_rig(obj, rig, F, E, looks=None, jaw_deg=16.0, simple=False, teeth=True, mouth_depth=0.0, beard=None, img=None):
     """Mouth rip + jaw bone weights, mouth bag/teeth, shape keys and drivers from the 'face' control bone."""
     hh = F["top"].z - F["chin"].z
     # ---- control bones (non-deform): face (custom props), eye_target (look)
@@ -2054,12 +2570,23 @@ def face_rig(obj, rig, F, E, looks=None, jaw_deg=16.0, simple=False, teeth=True,
     obj.data.attributes["lower_lip"].data.foreach_get("value", lower)
     lower = lower.astype(np.float64)
     P = _co(obj)
-    wj = _jaw_weight(P, F, lower)
+    bm = beard_mask(obj, F, img, beard) if (beard and img is not None) else None
+    wj = _jaw_weight(P, F, lower, bm)
+    lz = ellip_w(P, F["mouth"], np.array((F["mouth_w"] * 2.5, 0.2 * hh, 0.12 * hh)))
+    wj = smooth_weights(obj, wj[:, None], 8, 0.5, lz)[:, 0]
     gH = obj.vertex_groups.get("head")
     gJ = obj.vertex_groups.get("jaw") or obj.vertex_groups.new(name="jaw")
     names = [g.name for g in obj.vertex_groups]
     W = weights_array(obj, names)
     j = names.index("jaw")
+    if bm is not None:
+        # facial hair rides the head (bone heat gave the hanging beard to the neck/chest)
+        h = names.index("head")
+        Wb = np.zeros_like(W)
+        Wb[:, h] = 1.0
+        W = W * (1 - bm[:, None]) + Wb * bm[:, None]
+        a = me_attr = obj.data.attributes.get("beard") or obj.data.attributes.new("beard", "FLOAT", "POINT")
+        a.data.foreach_set("value", bm.astype(np.float32))
     take = [names.index(n) for n in ("head", "neck03") if n in names]
     for t in take:
         moved = W[:, t] * wj
@@ -2091,17 +2618,28 @@ def face_rig(obj, rig, F, E, looks=None, jaw_deg=16.0, simple=False, teeth=True,
         drive("smile_" + S, f"smile + smile_{S} + {vis_sm}", ["smile", f"smile_{S}"] + [k for k, v in VISEMES.items() if f"smile_{S}" in v[1]])
         drive("frown_" + S, "frown", ["frown"])
         drive("sneer_" + S, f"sneer + sneer_{S}", ["sneer", f"sneer_{S}"])
-    for shape in ("mouth_wide", "mouth_narrow", "lips_press", "lip_fv"):
+        drive("squint_" + S, f"squint + 0.5*smile + 0.5*smile_{S}", ["squint", "smile", f"smile_{S}"])
+    for shape in ("mouth_wide", "mouth_narrow", "mouth_open", "lips_press", "lip_fv"):
         ks = [k for k, v in VISEMES.items() if shape in v[1]]
         drive(shape, " + ".join(f"{VISEMES[k][1][shape]}*{k}" for k in ks), ks)
-    # squint = partial blink (both eyes)
-    for S in ("L", "R"):
-        fcv = kb["blink_" + S].driver_add("value")
-        fcv.driver.expression = f"min(1.0, blink_{S} + 0.45*squint)"
-        v = fcv.driver.variables.new()
-        v.name = "squint"
-        v.targets[0].id = rig
-        v.targets[0].data_path = 'pose.bones["face"]["squint"]'
+    # ---- eyelids drawn by the eye shader (no mesh squash -> no squashed iris / bruised socket)
+    mat = obj.data.materials[0] if obj.data.materials else None
+    if mat and mat.node_tree and "lid_slant" in mat.node_tree.nodes:
+        nds = mat.node_tree.nodes
+        for key, (expr, props) in LID_EXPR.items():
+            for S in (("L", "R") if key != "lid_slant" else ("",)):
+                nd = nds[key + ("_" + S if S else "")]
+                pr = sorted({p.format(S=S) for p in props})
+                fcv = nd.outputs[0].driver_add("default_value")
+                d = fcv.driver
+                d.type = "SCRIPTED"
+                for pn in pr:
+                    v = d.variables.new()
+                    v.name = pn
+                    v.type = "SINGLE_PROP"
+                    v.targets[0].id = rig
+                    v.targets[0].data_path = f'pose.bones["face"]["{pn}"]'
+                d.expression = f"max(-0.6, min(1.0, {expr.format(S=S)}))"
     # ---- eye look: shader values from the eye_target bone (local x / z offsets)
     if looks:
         mat = obj.data.materials[0]
@@ -2152,7 +2690,7 @@ def _mouth_parts(obj, rig, F, teeth_on=True, depth=0.0):
     bag.use_nodes = True
     bag.node_tree.nodes.clear()
     em = bag.node_tree.nodes.new("ShaderNodeEmission")
-    em.inputs["Color"].default_value = (0.09, 0.025, 0.025, 1)
+    em.inputs["Color"].default_value = (0.035, 0.010, 0.010, 1)
     out = bag.node_tree.nodes.new("ShaderNodeOutputMaterial")
     bag.node_tree.links.new(em.outputs[0], out.inputs[0])
     teeth = bpy.data.materials.new(obj.name + "_teeth")
@@ -2246,3 +2784,449 @@ def _curl(rig, nm, ang, palm):
     moved = q @ tl - tl
     s = 1.0 if moved.dot(palm) > 0 else -1.0
     pb.rotation_quaternion = Quaternion(ax, s * ang)
+
+
+# ============================================================================================ rigid armour
+_PARTS = [("head", ("head", "neck", "jaw")), ("torso", ("spine", "pelvis", "root", "breast")),
+          ("shoulder", ("clavicle", "shoulder01", "upperarm")), ("forearm", ("lowerarm", "wrist")),
+          ("thigh", ("upperleg",)), ("shin", ("lowerleg", "foot", "toe"))]
+
+
+def _part_of(bone):
+    for p, pre in _PARTS:
+        if bone.startswith(pre):
+            side = bone[-2:] if bone.endswith((".L", ".R")) else ""
+            return p + side
+    return "other"
+
+
+def rigid_armour(obj, rig, img=None, cfg=None, exclude=None):
+    """Metal plates (low-saturation texture, optionally a vertex mask) are re-weighted so each plate follows
+    ONE bone: metal vertices are grouped by body part (torso, pauldron.L, vambrace.R, greave.L ...), split
+    into mesh-connected pieces, and each piece gets its dominant bone at weight 1 (soft 2-ring blend into
+    the surrounding cloth). cfg: dict(sat=0.22, val=(0.18, 0.95)). exclude: per-vertex 0..1 (e.g. the cloth
+    mask: a chainmail skirt is simulated, not rigid)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    cfg = cfg if isinstance(cfg, dict) else {}
+    img = img or base_image(obj)
+    P = _co(obj)
+    rgb = vertex_rgb(obj, img)
+    mx, sat = _hsv(rgb)
+    metal = (sat < cfg.get("sat", 0.22)) & (mx > cfg.get("val", (0.18, 0.95))[0]) & (mx < cfg.get("val", (0.18, 0.95))[1])
+    if exclude is not None:
+        metal &= exclude < 0.3
+    mi = np.empty(len(obj.data.polygons), dtype=np.int64)
+    obj.data.polygons.foreach_get("material_index", mi)
+    pv = np.empty(len(obj.data.loops), dtype=np.int64)
+    obj.data.loops.foreach_get("vertex_index", pv)
+    ls = np.empty(len(obj.data.polygons), dtype=np.int64)
+    obj.data.polygons.foreach_get("loop_total", ls)
+    other = np.zeros(len(P), bool)
+    other[pv[np.repeat(mi, ls) > 0]] = True                 # replacement hands etc. (other materials)
+    metal &= ~other
+    names = [g.name for g in obj.vertex_groups]
+    W = weights_array(obj, names)
+    parts = np.array([_part_of(n) for n in names])
+    upart = sorted(set(parts))
+    PW = np.stack([W[:, parts == p].sum(1) for p in upart], 1)
+    vpart = np.argmax(PW, 1)
+    E = edges_array(obj)
+    same = metal[E[:, 0]] & metal[E[:, 1]] & (vpart[E[:, 0]] == vpart[E[:, 1]])
+    e = E[same]
+    n = len(P)
+    _, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)
+    R = W.copy()
+    rigid = np.zeros(n)
+    pieces = 0
+    for l in np.unique(lab[metal]):
+        idx = np.where((lab == l) & metal)[0]
+        if len(idx) < 30:
+            continue
+        b = int(np.argmax(W[idx].sum(0)))
+        R[idx] = 0
+        R[idx, b] = 1.0
+        rigid[idx] = 1.0
+        pieces += 1
+    # soft border: blend over a couple of edge rings
+    rs = smooth_weights(obj, rigid[:, None], 2, 0.5, None, E)[:, 0]
+    blend = np.where(rigid > 0, 1.0, np.clip(rs * 2, 0, 1))
+    Wn = W * (1 - blend[:, None]) + R * blend[:, None]
+    # vertices in the blend ring take the neighbouring rigid weights (propagated) rather than R=W
+    set_weights(obj, names, Wn, limit=4)
+    obj["rigid_pieces"] = pieces
+    print("rigid armour:", pieces, "plates,", int(metal.sum()), "metal verts")
+    return rigid
+
+
+# ============================================================================================ cloth
+CLOTH_PRESETS = {
+    # stiff wool / leather coat skirts and capes
+    "coat": dict(mass=0.45, tension=40.0, compression=40.0, shear=20.0, bending=4.0, air=1.5, quality=6),
+    # heavy robes / gowns
+    "robe": dict(mass=0.35, tension=25.0, compression=25.0, shear=10.0, bending=1.2, air=1.2, quality=6),
+    # chainmail skirt: heavy, little stretch, almost no bending stiffness
+    "mail": dict(mass=1.2, tension=60.0, compression=60.0, shear=30.0, bending=0.3, air=0.5, quality=7),
+}
+
+
+def _leg_segments(rig):
+    out = []
+    for S in ("L", "R"):
+        for b in ("upperleg01", "upperleg02", "lowerleg01", "lowerleg02"):
+            bb = rig.data.bones[f"{b}.{S}"]
+            out.append((f"{b}.{S}", np.array(bb.head_local), np.array(bb.tail_local)))
+    return out
+
+
+def cloth_mask(obj, rig, cfg=None):
+    """0..1 'free garment' mask: below the hips and clearly away from the legs (coat skirts, robe skirts,
+    the lower part of capes). Returns (mask, leg radius per segment)."""
+    cfg = cfg if isinstance(cfg, dict) else {}
+    P = _co(obj)
+    H = P[:, 2].max()
+    segs = _leg_segments(rig)
+    D = np.stack([_seg_dist(P, a, b) for _, a, b in segs], 1)
+    dleg = D.min(1)
+    hip_z = rig.data.bones["upperleg01.L"].head_local.z
+    # leg radius: distance of the closest surface layer around the knees/shins (trousers, boots)
+    rr = []
+    for j, (n, a, b) in enumerate(segs):
+        m = (D[:, j] < 0.08 * H) & (np.argmin(D, 1) == j)
+        rr.append(float(np.percentile(D[m, j], 8)) if m.sum() > 30 else 0.035 * H)
+    rleg = float(np.median(rr))
+    r_in = cfg.get("r_in", 1.35) * rleg
+    r_out = cfg.get("r_out", 2.3) * rleg
+    top = hip_z + cfg.get("top", 0.0) * H
+    # feet / boots are never cloth
+    for S in ("L", "R"):
+        fb = rig.data.bones["foot." + S]
+        dleg = np.minimum(dleg, _seg_dist(P, np.array(fb.head_local), np.array(fb.tail_local) + (np.array(fb.tail_local) - np.array(fb.head_local)) * 0.6))
+    m = _smoothstep(r_in, r_out, dleg) * _smoothstep(top, top - 0.10 * H, P[:, 2]) * _smoothstep(0.03 * H, 0.07 * H, P[:, 2])
+    m = smooth_weights(obj, m[:, None], 6, 0.5)[:, 0]
+    return np.clip(m, 0, 1), rr, top
+
+
+def setup_cloth(obj, rig, cfg=None):
+    """Cloth for coat skirts / robes / cape tails, production style:
+      - a low-res sim CAGE (decimated copy of the free garment), skinned like the body, pinned along the
+        waist band and wherever the garment sits on the legs ('cloth_pin' group), Cloth modifier after the
+        Armature modifier;
+      - collision CAPSULES on the leg bones (hidden in renders);
+      - the character mesh follows the cage through a Surface Deform modifier masked by 'cloth' (soft
+        blend into the skinned result).
+    Cache per shot with cloth_reset(obj, f0, f1) / bake_cloth(obj, f0, f1, dir). cfg: dict(preset='coat',
+    faces=1800, r_in, r_out, top (head heights above the hip pivot, fraction of H)).
+    Returns the cage object."""
+    cfg = dict(cfg) if isinstance(cfg, dict) else {}
+    sc = bpy.context.scene
+    H = max(v.co.z for v in obj.data.vertices)
+    m, rr, top = cloth_mask(obj, rig, cfg)
+    if (m > 0.5).sum() < 50:
+        print("setup_cloth: no free garment found")
+        return None
+    vg = obj.vertex_groups.get("cloth") or obj.vertex_groups.new(name="cloth")
+    P = _co(obj)
+    z = P[:, 2]
+    # pin: waist band and the parts that sit on the legs stay with the skinning
+    free = m * _smoothstep(top - 0.03 * H, top - 0.12 * H, z)
+    pin = np.clip(1.0 - free, 0, 1)
+    vp = obj.vertex_groups.get("cloth_pin") or obj.vertex_groups.new(name="cloth_pin")
+    for i in np.where(m > 1e-3)[0]:
+        vg.add([int(i)], float(m[i]), "REPLACE")
+        vp.add([int(i)], float(pin[i]), "REPLACE")
+    # ---- cage
+    cage_me = obj.data.copy()
+    cage = bpy.data.objects.new(obj.name + "_clothcage", cage_me)
+    sc.collection.objects.link(cage)
+    for g in obj.vertex_groups:
+        cage.vertex_groups.new(name=g.name)
+    if cage_me.shape_keys:
+        cage.shape_key_clear()
+    bm = bmesh.new()
+    bm.from_mesh(cage_me)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.where(m < 0.04)[0]], context="VERTS")
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bm.to_mesh(cage_me)
+    bm.free()
+    cage_me.materials.clear()
+    nf = len(cage_me.polygons)
+    target = cfg.get("faces", 1800)
+    if nf > target:
+        dm = cage.modifiers.new("dec", "DECIMATE")
+        dm.ratio = target / nf
+        dm.use_collapse_triangulate = True
+        with bpy.context.temp_override(object=cage, active_object=cage):
+            bpy.ops.object.modifier_apply(modifier="dec")
+    # weld tiny pieces / remove loose bits
+    bm = bmesh.new()
+    bm.from_mesh(cage_me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.002 * H)
+    # Surface Deform needs a manifold-ish target: no edge with more than two faces, no degenerate faces
+    for _ in range(3):
+        bad = set()
+        for e in bm.edges:
+            lf = list(e.link_faces)
+            if len(lf) > 2:
+                bad.update(sorted(lf, key=lambda f: f.calc_area())[:len(lf) - 2])
+        bad.update(f for f in bm.faces if f.calc_area() < 1e-9)
+        if not bad:
+            break
+        bmesh.ops.delete(bm, geom=list(bad), context="FACES_ONLY")
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context="VERTS")
+    bm.to_mesh(cage_me)
+    bm.free()
+    # pieces of the cage without any pinned vertex would just fall: pin them fully (skinned only)
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    ce = edges_array(cage)
+    nv = len(cage_me.vertices)
+    _, lab = connected_components(coo_matrix((np.ones(len(ce)), (ce[:, 0], ce[:, 1])), shape=(nv, nv)), directed=False)
+    gpin = cage.vertex_groups["cloth_pin"]
+    pw = np.zeros(nv)
+    for v in cage_me.vertices:
+        for g in v.groups:
+            if g.group == gpin.index:
+                pw[v.index] = g.weight
+    nfix = 0
+    for l in np.unique(lab):
+        idx = np.where(lab == l)[0]
+        if pw[idx].max() < 0.8 or len(idx) < 12:
+            gpin.add([int(i) for i in idx], 1.0, "REPLACE")
+            nfix += 1
+    print("cloth cage pieces", len(np.unique(lab)), "fully pinned (no anchor)", nfix)
+    # follow-mask: only character vertices that lie ON the cage surface follow it (others would be bound to
+    # a far polygon and stretch into spikes)
+    Pc = _co(cage)
+    cage_me.calc_loop_triangles()
+    tri = np.empty(len(cage_me.loop_triangles) * 3, dtype=np.int64)
+    cage_me.loop_triangles.foreach_get("vertices", tri)
+    bvh = BVHTree.FromPolygons([tuple(p) for p in Pc], [tuple(t) for t in tri.reshape(-1, 3)])
+    sel = np.where(m > 1e-3)[0]
+    dist = np.array([bvh.find_nearest(Vector(P[i]))[3] or 9.0 for i in sel])
+    mm = m.copy()
+    mm[sel] *= _smoothstep(0.03 * H, 0.012 * H, dist)
+    mm = smooth_weights(obj, mm[:, None], 3, 0.5)[:, 0]
+    for i in np.where(m > 1e-3)[0]:
+        vg.add([int(i)], float(mm[i]), "REPLACE")
+    print("cloth follow: verts off the cage", int((dist > 0.03 * H).sum()), "of", len(sel))
+    cage.parent = rig
+    am = cage.modifiers.new("Armature", "ARMATURE")
+    am.object = rig
+    cl = cage.modifiers.new("Cloth", "CLOTH")
+    st = cl.settings
+    pr = CLOTH_PRESETS[cfg.get("preset", "coat")]
+    st.quality = pr["quality"]
+    st.mass = pr["mass"]
+    st.tension_stiffness = pr["tension"]
+    st.compression_stiffness = pr["compression"]
+    st.shear_stiffness = pr["shear"]
+    st.bending_stiffness = pr["bending"]
+    st.air_damping = pr["air"]
+    st.vertex_group_mass = "cloth_pin"
+    st.pin_stiffness = 2.0
+    cs = cl.collision_settings
+    cs.use_collision = True
+    cs.distance_min = 0.004 * H
+    cs.use_self_collision = False
+    cl.point_cache.frame_start = 1
+    cl.point_cache.frame_end = 250
+    cage.hide_render = True
+    cage.display_type = "WIRE"
+    cage.visible_camera = cage.visible_shadow = False
+    # ---- collision capsules on the legs
+    caps = []
+    for (n, a, b), r in zip(_leg_segments(rig), rr):
+        r = max(min(r, 0.06 * H), 0.025 * H) * 1.05
+        mesh = bpy.data.meshes.new("cap_" + n)
+        bmc = bmesh.new()
+        ln = float(np.linalg.norm(b - a))
+        ax = (b - a) / ln
+        q = Vector((0, 0, 1)).rotation_difference(Vector(ax))
+        bmesh.ops.create_uvsphere(bmc, u_segments=10, v_segments=8, radius=1.0)
+        for v in bmc.verts:
+            t = v.co.z                                    # sphere poles -> capsule ends along the bone
+            loc = Vector((v.co.x * r, v.co.y * r, (ln + t * r) if t > 0 else t * r))
+            v.co = Vector(a) + q @ loc
+        bmc.to_mesh(mesh)
+        bmc.free()
+        co = bpy.data.objects.new(f"{obj.name}_collide_{n}", mesh)
+        sc.collection.objects.link(co)
+        co.parent = rig
+        g = co.vertex_groups.new(name=n)
+        g.add(list(range(len(mesh.vertices))), 1.0, "REPLACE")
+        amc = co.modifiers.new("Armature", "ARMATURE")
+        amc.object = rig
+        cm = co.modifiers.new("Collision", "COLLISION")
+        co.collision.thickness_outer = 0.006 * H
+        co.collision.cloth_friction = 5.0
+        co.hide_render = True
+        co.display_type = "WIRE"
+        co.visible_camera = co.visible_shadow = False
+        caps.append(co)
+    # ---- character follows the cage: one-triangle binding (barycentric + offset in the triangle frame),
+    # evaluated by a small Geometry Nodes modifier - robust where Surface Deform spikes on decimated slivers
+    cloth_bind(obj, cage, "cloth")
+    print("cloth follow bound (GN)")
+    obj["cloth_cage"] = cage.name
+    print("cloth: cage", len(cage_me.vertices), "verts,", len(caps), "collision capsules, leg r",
+          round(float(np.median(rr)), 3))
+    return cage
+
+
+def _tri_frame(P0, P1, P2):
+    e1 = P1 - P0
+    n = np.cross(e1, P2 - P0)
+    e1 = e1 / np.maximum(np.linalg.norm(e1, axis=1, keepdims=True), 1e-12)
+    n = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    return e1, n, np.cross(n, e1)
+
+
+def cloth_bind(obj, cage, group="cloth"):
+    """Bind the masked vertices of obj to the (rest) cage: nearest cage triangle (slivers skipped), barycentric
+    weights and the offset in the triangle's frame -> point attributes cb_i0..2 / cb_w / cb_o; a Geometry
+    Nodes modifier 'ClothFollow' (after the Armature) rebuilds them from the evaluated cage and mixes by
+    the vertex-group weight."""
+    me = cage.data
+    me.calc_loop_triangles()
+    T3 = np.empty(len(me.loop_triangles) * 3, dtype=np.int64)
+    me.loop_triangles.foreach_get("vertices", T3)
+    T3 = T3.reshape(-1, 3)
+    Pc = _co(cage)
+    a, b, c = Pc[T3[:, 0]], Pc[T3[:, 1]], Pc[T3[:, 2]]
+    area = np.linalg.norm(np.cross(b - a, c - a), axis=1) / 2
+    el = np.max(np.stack([np.linalg.norm(b - a, axis=1), np.linalg.norm(c - b, axis=1), np.linalg.norm(a - c, axis=1)], 1), 1)
+    good = area / np.maximum(el ** 2, 1e-12) > 0.08                       # no slivers
+    ids = np.where(good)[0]
+    bvh = BVHTree.FromPolygons([tuple(p) for p in Pc], [tuple(t) for t in T3[ids]])
+    P = _co(obj)
+    gi = obj.vertex_groups[group].index
+    n = len(P)
+    w = np.zeros(n)
+    for v in obj.data.vertices:
+        for g in v.groups:
+            if g.group == gi:
+                w[v.index] = g.weight
+    I = np.zeros((n, 3), dtype=np.int64)
+    Bw = np.zeros((n, 3))
+    O = np.zeros((n, 3))
+    sel = np.where(w > 1e-4)[0]
+    for i in sel:
+        loc, nrm, fi, dist = bvh.find_nearest(Vector(P[i]))
+        if fi is None:
+            w[i] = 0
+            continue
+        t = T3[ids[fi]]
+        I[i] = t
+        Bw[i] = _bary(np.array(loc), Pc[t[0]], Pc[t[1]], Pc[t[2]])
+    Bw[sel] /= np.maximum(Bw[sel].sum(1, keepdims=True), 1e-9)
+    P0, P1, P2 = Pc[I[sel, 0]], Pc[I[sel, 1]], Pc[I[sel, 2]]
+    e1, nn, e2 = _tri_frame(P0, P1, P2)
+    q = P[sel] - (Bw[sel, 0:1] * P0 + Bw[sel, 1:2] * P1 + Bw[sel, 2:3] * P2)
+    O[sel] = np.stack([(q * e1).sum(1), (q * nn).sum(1), (q * e2).sum(1)], 1)
+    mesh = obj.data
+    for k in range(3):
+        at = mesh.attributes.get(f"cb_i{k}") or mesh.attributes.new(f"cb_i{k}", "INT", "POINT")
+        at.data.foreach_set("value", I[:, k].astype(np.int32))
+    for nm, arr in (("cb_w", Bw), ("cb_o", O)):
+        at = mesh.attributes.get(nm) or mesh.attributes.new(nm, "FLOAT_VECTOR", "POINT")
+        at.data.foreach_set("vector", arr.astype(np.float32).ravel())
+    at = mesh.attributes.get("cb_mix") or mesh.attributes.new("cb_mix", "FLOAT", "POINT")
+    at.data.foreach_set("value", w.astype(np.float32))
+    # ---- node group
+    ng = bpy.data.node_groups.new(obj.name + "_cloth_follow", "GeometryNodeTree")
+    ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    N, Lk = ng.nodes, ng.links
+    gin, gout = N.new("NodeGroupInput"), N.new("NodeGroupOutput")
+    oi = N.new("GeometryNodeObjectInfo")
+    oi.transform_space = "RELATIVE"
+    oi.inputs["Object"].default_value = cage
+    pos = N.new("GeometryNodeInputPosition")
+
+    def attr(name, dt):
+        nd = N.new("GeometryNodeInputNamedAttribute")
+        nd.data_type = dt
+        nd.inputs["Name"].default_value = name
+        return nd.outputs["Attribute"]
+
+    def vm(op, x, y=None, sc_=None):
+        nd = N.new("ShaderNodeVectorMath")
+        nd.operation = op
+        Lk.new(x, nd.inputs[0])
+        if y is not None:
+            Lk.new(y, nd.inputs[1])
+        if sc_ is not None:
+            Lk.new(sc_, nd.inputs["Scale"])
+        return nd.outputs["Vector"] if op != "DOT_PRODUCT" else nd.outputs["Value"]
+
+    Pk = []
+    for k in range(3):
+        si = N.new("GeometryNodeSampleIndex")
+        si.data_type = "FLOAT_VECTOR"
+        si.domain = "POINT"
+        Lk.new(oi.outputs["Geometry"], si.inputs["Geometry"])
+        Lk.new(pos.outputs["Position"], si.inputs["Value"])
+        Lk.new(attr(f"cb_i{k}", "INT"), si.inputs["Index"])
+        Pk.append(si.outputs["Value"])
+    wv = N.new("ShaderNodeSeparateXYZ")
+    Lk.new(attr("cb_w", "FLOAT_VECTOR"), wv.inputs[0])
+    ov = N.new("ShaderNodeSeparateXYZ")
+    Lk.new(attr("cb_o", "FLOAT_VECTOR"), ov.inputs[0])
+    base = vm("ADD", vm("ADD", vm("SCALE", Pk[0], sc_=wv.outputs[0]), vm("SCALE", Pk[1], sc_=wv.outputs[1])),
+              vm("SCALE", Pk[2], sc_=wv.outputs[2]))
+    d1 = vm("SUBTRACT", Pk[1], Pk[0])
+    e1 = vm("NORMALIZE", d1)
+    nn = vm("NORMALIZE", vm("CROSS_PRODUCT", d1, vm("SUBTRACT", Pk[2], Pk[0])))
+    e2 = vm("CROSS_PRODUCT", nn, e1)
+    off = vm("ADD", vm("ADD", vm("SCALE", e1, sc_=ov.outputs[0]), vm("SCALE", nn, sc_=ov.outputs[1])),
+             vm("SCALE", e2, sc_=ov.outputs[2]))
+    target = vm("ADD", base, off)
+    mix = N.new("ShaderNodeMix")
+    mix.data_type = "VECTOR"
+    ident = lambda socks, idn: next(x for x in socks if x.identifier == idn)
+    Lk.new(attr("cb_mix", "FLOAT"), ident(mix.inputs, "Factor_Float"))
+    Lk.new(pos.outputs["Position"], ident(mix.inputs, "A_Vector"))
+    Lk.new(target, ident(mix.inputs, "B_Vector"))
+    sp = N.new("GeometryNodeSetPosition")
+    Lk.new(gin.outputs[0], sp.inputs["Geometry"])
+    Lk.new(ident(mix.outputs, "Result_Vector"), sp.inputs["Position"])
+    Lk.new(sp.outputs["Geometry"], gout.inputs[0])
+    md = obj.modifiers.new("ClothFollow", "NODES")
+    md.node_group = ng
+    return md
+
+
+def cloth_cage(obj):
+    n = obj.get("cloth_cage") if obj else None
+    return bpy.data.objects.get(n) if n else None
+
+
+def cloth_reset(obj, f0, f1):
+    """Set the cloth cache range for a shot and clear the old cache (the sim restarts at f0)."""
+    cage = cloth_cage(obj)
+    if not cage:
+        return
+    pc = cage.modifiers["Cloth"].point_cache
+    pc.frame_start = f0
+    pc.frame_end = f1
+    cage.modifiers["Cloth"].settings.mass = cage.modifiers["Cloth"].settings.mass   # tag the cache outdated
+    bpy.context.scene.frame_set(f0)
+
+
+def bake_cloth(obj, f0, f1, disk=True):
+    """Bake the character's cloth for frames f0..f1. disk=True: the cache is written next to the saved
+    SHOT file (blendcache_<shot>/<char>_cloth_*.bphys), so every shot keeps its own cache - save the shot
+    .blend first."""
+    cage = cloth_cage(obj)
+    if not cage:
+        return
+    pc = cage.modifiers["Cloth"].point_cache
+    cloth_reset(obj, f0, f1)
+    if disk and bpy.data.filepath:
+        pc.use_disk_cache = True
+        pc.name = obj.name + "_cloth"
+    with bpy.context.temp_override(point_cache=pc, scene=bpy.context.scene):
+        bpy.ops.ptcache.bake(bake=True)
