@@ -1,8 +1,9 @@
 """Throne room check: build ENV-01, apply the studio look (test mode), render every camera at 960x540
 in its own subprocess (EEVEE on CPU keeps growing in memory between renders), then a contact sheet.
 
-Usage: python3 tools/env_check_throne.py OUTDIR [samples]
+Usage: python3 tools/env_check_throne.py OUTDIR [samples]   (every camera in CAM_ORDER, 2 per row)
 Env:   CAMS=CAM_A,CAM_B  render only these (in this process; used by the per-camera subprocesses)
+       ONLY=CAM_A,CAM_B  (parent) re-render just these, the sheet still uses every existing png
        NOINK=1 (no Freestyle)  NOPROXY=1 (hide stand-ins)  RES=960x540
 """
 import os
@@ -14,7 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 sys.path.insert(0, os.path.join(ROOT, "03_Environments"))
 
-CAM_ORDER = ["CAM_Doors_24", "CAM_Throne_35", "CAM_Kneel_50", "CAM_Side_85"]
+CAM_ORDER = ["CAM_Doors_24", "CAM_Throne_35", "CAM_Kneel_50", "CAM_Side_85",
+             "CAM_Low_21", "CAM_OTS_Throne_40", "CAM_Gallery_24", "CAM_Reverse_28"]
 
 
 def contact_sheet(out):
@@ -25,7 +27,8 @@ def contact_sheet(out):
         return None
     w, h = ims[0][1].size
     pad, lab = 8, 22
-    sheet = Image.new("RGB", (2 * w + 3 * pad, 2 * (h + lab) + 3 * pad), (18, 18, 20))
+    rows = (len(ims) + 1) // 2
+    sheet = Image.new("RGB", (2 * w + 3 * pad, rows * (h + lab + pad) + pad), (18, 18, 20))
     d = ImageDraw.Draw(sheet)
     for i, (n, im) in enumerate(ims):
         cx, cy = i % 2, i // 2
@@ -44,7 +47,7 @@ def main():
     only = os.environ.get("CAMS")
     os.makedirs(out, exist_ok=True)
     if not only:
-        for name in CAM_ORDER:
+        for name in [c for c in os.environ.get("ONLY", ",".join(CAM_ORDER)).split(",") if c]:
             t = time.time()
             subprocess.run([sys.executable, os.path.abspath(__file__)] + sys.argv[1:], env=dict(os.environ, CAMS=name))
             print("CAM", name, round(time.time() - t, 1), "s", flush=True)
