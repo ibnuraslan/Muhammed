@@ -6,8 +6,8 @@ Synced to the client VO `C31_VO.mp3` (44.4 s); film f1-2796 (46.6 s incl. bow/lo
 - Plan (audited): `blender/director/plans/MimePolice_PLAN.md`
 - Package: `MimePolice_v101_60fps.blend` (packed, 1080x1920, 60 fps, Cycles, f1-3240), `SETTINGS.md`, `CREDITS.md`, `TIMING.md`,
   `MimePolice_v101.anchors.json` (sentence anchors for retiming to the VO), `captions.ass` (preview captions).
-- Preview: `preview/MimePolice_v101_preview.mp4` (540x960, 30 fps, every 2nd film frame, VO + SFX + captions burned in).
-- Audio: `MimePolice_v101_VO_SFX.mp3` (VO + 21 synced visible-source SFX, synthesized; event list `scripts/sfx/events.json`).
+- Preview: `preview/MimePolice_v101_preview.mp4` (540x960, 30 fps, every 2nd film frame, 3% crop-zoom hides the frame stamp, VO + SFX + captions).
+- Audio: `MimePolice_v101_VO_SFX.mp3` (VO + 24 synced visible-source SFX from the CC0 library; event list `scripts/sfx/events.json`).
 - Build scripts (re-run to rebuild from the cast GLBs + free assets): `scripts/`
   - `char_rig.py`: Tripo GLB -> decimated (70k verts), scaled, armature + computed skin weights (arm/torso split by normals; hand/thigh contact split), IK hands/feet.
   - `set_build.py`: plaza street from Poly Haven modules/props, approved sky gradient (#5CCFF5 -> #0E8FCF, no clouds).
