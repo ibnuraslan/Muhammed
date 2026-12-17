@@ -19,3 +19,12 @@
 6. Props: real-world size, materials, wear, orientation; no characters in frame.
 7. Nothing ambiguous or contradictory; one subject per prompt.
 8. Export: reduce to 30–60k faces (characters) / 10–30k (props), GLB with textures.
+
+## Asset sourcing rules (studio-wide)
+- Volume: 20–30 videos produced per month (8–10 posted). Build a reusable library; reuse everything.
+- **Characters:** Tripo only, one generation each, no regenerations — fix small issues in Blender.
+  Prompts as close to the studio style as possible. After generation, extract everything: full body rig
+  (clean deformation, no twisting), face rig (jaw, lips, lids, eyes, brows), expression/viseme shapes, hand rigs.
+- **Non-character assets:** free first (Sketchfab CC0 / CC BY only, Poly Haven, Quaternius; record creator +
+  licence for credits) → built in Blender → Tripo only when nothing else works (specific creature, unique design).
+- Never use other users' public Tripo models in published videos (Tripo terms: personal, non-commercial only).
