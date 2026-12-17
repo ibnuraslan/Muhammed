@@ -29,9 +29,12 @@ Roles that need a child, an animal or a crowd: use FREE assets (Sketchfab CC0/CC
 Clothes: recolour textures for colour changes (free). A different garment shape is NOT possible on these meshes: keep the base outfit, and add a separate prop/overlay only if clean (hat, gloves, apron, helmet). Never cloth-sim.
 
 ## 3. Look (client's words, all mandatory)
+- **SKY / BACKDROP COLOUR (client reference, Dec 17 2026, measured from the client's screenshots; this OVERRIDES every earlier blue):**
+  - Edge / outer colour: aqua-turquoise **#2CD3D9** (range #33CAD3–#2CD3D9).
+  - Glow behind the subject: soft pale aqua **#B8D8E0** (range #8BCBD5–#BAD8E0), radial, centred behind the character's head and shoulders.
+  - "Nowhere" backdrop = radial glow #B8D8E0 centre → #2CD3D9 edges. Outdoor sky = #2CD3D9 high up → paler #B8D8E0 toward the horizon. NO clouds.
+  - Measure the sky pixels on every preview: edges within ±10 per channel of #2CD3D9.
 - Bright, colourful, glossy: orange/teal, warm subjects on cool backgrounds, crisp specular highlights, soft bloom, AgX Punchy + grade.
-- **Sky = THE client's approved sky-blue GRADIENT (light #5CCFF5 near the horizon/behind the subject → deep #0E8FCF at the top/edges), NO CLOUDS.** Same gradient as `blender/characters/cast/` backdrop images. Not a flat single blue.
-- No location (character "in nowhere"): sky-blue radial gradient backdrop (#5CCFF5 centre → #0E8FCF edge).
 - Interiors: walls in blue/teal tones, bright, practical lights.
 - **Skin must look like the cast images**: not darkened, not orange. Key light on faces. Grade must not shift skin.
 - **NO primitive boxes for real objects.** Houses, cars, trees, furniture, props come from free assets (Poly Haven models/textures,
