@@ -43,5 +43,16 @@ python3 scripts/captions.py preview.mp4 captioned.mp4 && python3 scripts/mix_aud
 `work_dir` holds the rigs, `glove.blend` (the Sketchfab glove, both halves joined) and the downloaded assets (`dl/<sketchfab uid>/m.glb`, `ph/<polyhaven id>/`).
 The checks ran on a copy with MPFB bone names (`scripts/make_check_copy.py`).
 
+## Checks (on the delivered timeline, f1–2857)
+- `style/style_check.py` on the preview: **PASS 4/5** (saturation 0.39, vivid 33 %, highlights 4 %, brightness 0.60, cool-blue 100 %; contrast 0.16 is the one low metric).
+- `scripts/arm_cross_check.py` (client rule: arms/hands through each other, per frame, every character): **0**.
+- `pipeline/body_prop_cross.py` (stool, tables, bar door, desk, tray): **0 visible crossings** after raising Leo's seated hips.
+- `pipeline/clip_scan.py`: remaining hits are intended contacts only: gloves landing on Leo / glove-on-glove in the exchange (f181–301), Harold's palms on the red glove (f1009–1249; Cole's hand inside the glove is hidden in the render), one frame of Cole's arms at f955.
+- `pipeline/limb_check.py`: ARMBODY hits are a false positive of running an MPFB-name check on Tripo meshes (sleeve vertices carry clavicle weights, so arms read as "inside the torso" on every idle frame); PROPHEAD = the sweat droplets spawning at Leo's cheek (intended).
+- Checks ran on `scripts/make_check_copy.py` output (bones renamed to MPFB names, hand mask removed).
+
 ## Known issues
-See the bottom of this file (updated after the watch).
+- The VO is ~25 % faster than the script pace the film was built at; it was warped onto the VO sentence starts, so some walks (S5, S8) play 1.3–1.6× fast.
+- Faces are the fixed Tripo expressions (Harold and Cole smile slightly); emotion is staged with posture/head angle.
+- S9: the dark arena ceiling shows for ~1 s during the tilt into the light rig; the cuffed pair are shown ~1 s before the bars start sliding.
+- The packed .blend is 173 MB (5 cast meshes at ~210k verts) – over GitHub's 100 MB limit and git LFS is blocked from this session's network, so it is NOT in the repo yet (kept in the build session; needs LFS or a direct hand-over).
