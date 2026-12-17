@@ -119,14 +119,18 @@ if 'GRASS_TUFT' in have:
     import bmesh
     bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=60, y_segments=60, size=0.5)
     bmesh.ops.scale(bm, vec=(240, 300, 1), verts=bm.verts)
+    bmesh.ops.translate(bm, vec=(0, -20, 0), verts=bm.verts)   # world coords baked in; object stays at origin
     me = bpy.data.meshes.new('TuftField'); bm.to_mesh(me); bm.free()
-    tf = bpy.data.objects.new('TuftField', me); C.objects.link(tf); tf.location = (0, -20, 0.001)
-    # mask by vertex weight: 0 inside excluded zones
-    vg = tf.vertex_groups.new(name='density')
-    for v in me.vertices:
-        wx, wy = v.co.x, v.co.y - 20
-        ok = not (-8.5 < wx < 8.5 and -6.5 < wy < 15.5) and not (6 < wx < 46 and abs(wy) < 2.6) and not in_road(wx, wy, 13.0)
-        vg.add([v.index], 1.0 if ok else 0.0, 'REPLACE')
+    tf = bpy.data.objects.new('TuftField', me); C.objects.link(tf); tf.location = (0, 0, 0.001)
+    # drop every face that touches an excluded zone (house, tunnel strip, path, road corridors) -> no tufts there
+    bm = bmesh.new(); bm.from_mesh(me)
+    def ok(v):
+        wx, wy = v.co.x, v.co.y
+        return not (-8.5 < wx < 8.5 and -6.5 < wy < 15.5) and not (6 < wx < 46 and abs(wy) < 2.6) and not in_road(wx, wy, 13.0) and not (abs(wx) < 15.5 and abs(wy) > 60)
+    okv = {v.index: ok(v) for v in bm.verts}
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not all(okv[v.index] for v in f.verts)], context='FACES')
+    bm.to_mesh(me); bm.free()
+    vg = tf.vertex_groups.new(name='density'); vg.add(list(range(len(me.vertices))), 1.0, 'REPLACE')
     ng = bpy.data.node_groups.new('TuftScatter', 'GeometryNodeTree')
     I = ng.interface; I.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); I.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
     N, L = ng.nodes, ng.links; gi = N.new('NodeGroupInput'); go = N.new('NodeGroupOutput')
@@ -135,7 +139,7 @@ if 'GRASS_TUFT' in have:
     L.new(gi.outputs['Geometry'], dp.inputs['Mesh'])
     gt = N.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.5
     L.new(na.outputs['Attribute'], gt.inputs[0]); L.new(gt.outputs[0], dp.inputs['Selection'])
-    ci = N.new('GeometryNodeCollectionInfo'); ci.inputs['Collection'].default_value = bpy.data.collections['GRASS_TUFT']; ci.transform_space = 'RELATIVE'
+    ci = N.new('GeometryNodeCollectionInfo'); ci.inputs['Collection'].default_value = bpy.data.collections['GRASS_TUFT']; ci.transform_space = 'ORIGINAL'
     ci.inputs['Separate Children'].default_value = False
     ip = N.new('GeometryNodeInstanceOnPoints'); L.new(dp.outputs['Points'], ip.inputs['Points']); L.new(ci.outputs[0], ip.inputs['Instance'])
     def sock(node, name, typ, io='inputs'):
