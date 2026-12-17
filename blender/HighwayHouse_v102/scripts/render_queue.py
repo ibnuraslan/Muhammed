@@ -11,6 +11,7 @@ for k, v in (('denoising_quality', 'FAST'), ('denoising_input_passes', 'RGB_ALBE
     try: setattr(sc.cycles, k, v)
     except Exception: pass
 r.use_persistent_data = True; r.use_motion_blur = False
+sc.cycles.use_light_tree = False   # measured 17% faster at equal quality (OIDN), Dec 17
 r.use_simplify = True; r.simplify_subdivision_render = 0
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
 r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.image_settings.color_depth = '8'; r.image_settings.compression = 15; r.use_stamp = False
