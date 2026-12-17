@@ -269,7 +269,10 @@ def project_points_local(L, scale, res):
 
 
 def landmarks_to_3d(lm_px, L, scale, res):
-    """For each landmark pixel pick the front-most head vertex within a small radius."""
+    """For each landmark pixel pick the head vertex whose depth best matches MediaPipe's predicted depth
+    (relative to the nose tip, which is always front-most skin). Picking the front-most vertex instead
+    snaps landmarks onto hair that hangs in front of the face."""
+    lm_px = np.asarray(lm_px)
     pix = project_points_local(L, scale, res)
     front = L[:, 2] > np.percentile(L[:, 2], 40)
     idx = np.nonzero(front)[0]
@@ -277,18 +280,26 @@ def landmarks_to_3d(lm_px, L, scale, res):
     for j, i in enumerate(idx):
         kd.insert((pix[i, 0], pix[i, 1], 0.0), j)
     kd.balance()
-    out = np.zeros((len(lm_px), 3))
-    for k, (x, y, *_) in enumerate(lm_px):
+
+    def candidates(x, y):
         for r in (1.5, 3, 6, 12):
             hits = kd.find_range((x, y, 0.0), r)
             if hits:
-                js = [idx[h[1]] for h in hits]
-                best = max(js, key=lambda i: L[i, 2])
-                out[k] = L[best]
-                # use exact landmark u,v (sub-vertex) and mesh depth
-                out[k, 0] = (x / res - 0.5) * scale
-                out[k, 1] = (0.5 - y / res) * scale
-                break
+                return [idx[h[1]] for h in hits]
+        return []
+    nose = candidates(*lm_px[1, :2])
+    w_nose = max(L[i, 2] for i in nose) if nose else L[:, 2].max()
+    z_nose = lm_px[1, 2]
+    out = np.zeros((len(lm_px), 3))
+    for k, (x, y, z) in enumerate(lm_px):
+        js = candidates(x, y)
+        if not js:
+            continue
+        w_exp = w_nose + (z_nose - z) * scale / res
+        best = min(js, key=lambda i: abs(L[i, 2] - w_exp))
+        out[k] = L[best]
+        out[k, 0] = (x / res - 0.5) * scale
+        out[k, 1] = (0.5 - y / res) * scale
     return out
 
 
@@ -356,8 +367,9 @@ def curve_fn(P, idx):
 
 # ------------------------------------------------------------------------------------- displacement fields
 class Builder:
-    def __init__(self, L, P, mm, hf, mask):
+    def __init__(self, L, P, mm, hf, mask, value=None):
         self.L, self.P, self.mm, self.hf, self.mask = L, P, mm, hf, mask
+        self.value = value   # per-vertex texture brightness (to keep hair locks out of brow moves)
 
     def handle(self, center, vec_mm, r_mm, down_squash=1.0, aniso=(1, 1, 1)):
         """Gaussian-like local push of the skin around a landmark (displacement in mm, face frame)."""
@@ -422,16 +434,52 @@ class Builder:
 
     # --- brows --------------------------------------------------------------------------------------
     def brows(self, inner, mid, outer, inward_mm=0.0, r=22.0):
-        """vertical moves in mm for inner/mid/outer brow points (both sides), inward pull toward the nose."""
-        P = self.P
-        D = np.zeros_like(self.L)
+        """vertical moves in mm for inner/mid/outer brow points (both sides), inward pull toward the nose.
+        Handle weights are normalised (no humps where handles overlap); hair locks above the brow stay put."""
+        P, L, mm = self.P, self.L, self.mm
+        D = np.zeros_like(L)
         for side, up_i, lo_i, s in (("R", R_BROW, R_BROW_LO, -1), ("L", L_BROW, L_BROW_LO, 1)):
             pts = 0.5 * (P[up_i] + P[lo_i])
+            acc = np.zeros_like(L)
+            wsum = np.zeros(len(L))
             for k, amt in ((4, inner), (2, mid), (0, outer)):
-                if amt == 0 and (k != 4 or inward_mm == 0):
-                    continue
-                inward = -s * inward_mm if k == 4 else 0.0  # toward the face centre
-                D += self.handle(pts[k], (inward, amt, 0.0), r, down_squash=2.2)
+                inward = -s * inward_mm if k == 4 else 0.0
+                d = (L - pts[k]) / (r * mm)
+                d[:, 1] = np.where(d[:, 1] < 0, d[:, 1] * 2.2, d[:, 1])
+                w = bump(np.sqrt((d ** 2).sum(1)))
+                acc += w[:, None] * (np.array([inward, amt, 0.0]) * mm)[None, :]
+                wsum += w
+            # normalise only where handles overlap; keep the falloff to zero outside
+            D += acc / np.maximum(wsum, 1.0)[:, None]
+        # hair locks lying over the brow/forehead: a front layer with skin a few mm behind it -> never moves
+        u, v, w = L[:, 0], L[:, 1], L[:, 2]
+        top_r, top_l = curve_fn(P, R_BROW), curve_fn(P, L_BROW)
+        top = np.where(u < 0.5 * (P[R_BROW[4]][0] + P[L_BROW[4]][0]), top_r(u), top_l(u))
+        reg = np.nonzero((np.abs(D).sum(1) > 0) & (v > top - 3 * mm))[0]
+        if len(reg):
+            cell = 1.0 * mm
+            cu = np.floor(u[reg] / cell).astype(np.int64)
+            cv = np.floor(v[reg] / cell).astype(np.int64)
+            key = (cu - cu.min()) * (cv.max() - cv.min() + 1) + (cv - cv.min())
+            _, ci = np.unique(key, return_inverse=True)
+            ci = ci.ravel()
+            nc = ci.max() + 1
+            cmax = np.full(nc, -np.inf)
+            np.maximum.at(cmax, ci, w[reg])
+            near = w[reg] > cmax[ci] - 10 * mm
+            cmin = np.full(nc, np.inf)
+            np.minimum.at(cmin, ci[near], w[reg][near])
+            layered = (cmax - cmin) > 2.5 * mm
+            lock = layered[ci] & (w[reg] > cmin[ci] + 1.5 * mm)
+            lw = np.zeros(len(L))
+            lw[reg[lock]] = 1.0
+            # grow a little so the lock's edges move with it
+            D *= (1 - lw)[:, None]
+        if self.value is not None:
+            u, v = L[:, 0], L[:, 1]
+            top = np.where(u < 0.5 * (P[R_BROW[4]][0] + P[L_BROW[4]][0]), top_r(u), top_l(u))
+            hair = smoothstep(0.36, 0.26, self.value) * smoothstep(top + 2 * mm, top + 5 * mm, v)
+            D *= (1 - hair)[:, None]
         return self.slide(D, 0.5)
 
     # --- mouth --------------------------------------------------------------------------------------
@@ -507,7 +555,7 @@ class Builder:
         ang = open_mm * mm / np.linalg.norm(lip)
         # fade out before the underside of the chin so the chin never slides over the neck/double chin
         chin_v = P[CHIN][1]
-        wt = below * lat * smoothstep(chin_v - 1 * mm, chin_v + 14 * mm, v)
+        wt = below * lat * smoothstep(chin_v - 12 * mm, chin_v + 10 * mm, v)   # soft fade over the jaw underside
         a = ang * wt
         rv, rw = v - hv, w - hw
         nv = rv * np.cos(a) - rw * np.sin(a)   # front-below points swing down and back
@@ -609,12 +657,35 @@ class Builder:
         n = np.linalg.norm(D, axis=1)
         cap = 25 * mm
         D *= np.where(n > cap, cap / np.maximum(n, 1e-12), 1.0)[:, None]
-        D *= self.mask[:, None]
+        D *= (self.mask * self.hair_protect())[:, None]
+        sw_geo = sw_geo * self.hair_protect()
+        if self.value is not None and getattr(vertex_value, "saturation", None) is not None \
+                and len(vertex_value.saturation) == len(L):
+            # facial hair (white/grey moustache or dark beard): never smooth or blur it
+            sat = vertex_value.saturation
+            fh = smoothstep(0.22, 0.12, sat) * np.maximum(smoothstep(0.50, 0.62, self.value),
+                                                           smoothstep(0.30, 0.18, self.value))
+            sw_geo = sw_geo * (1 - fh)
+            sw_tex = sw_tex * (1 - fh)
         return D, (sw_geo * self.mask, sw_tex * self.mask), w_in * self.mask, w_mid * self.mask
 
+    def hair_protect(self):
+        """1 = may move, 0 = dark hair away from eyes, brows and lips (never drag hair with the face)."""
+        if self.value is None:
+            return np.ones(len(self.L))
+        if getattr(self, "_hp", None) is None:
+            keep = R_EYE_UP + R_EYE_LO + L_EYE_UP + L_EYE_LO + R_BROW + L_BROW + R_BROW_LO + L_BROW_LO \
+                + LIP_IN_UP + LIP_IN_LO + [0, 17, 61, 291]
+            d = np.full(len(self.L), np.inf)
+            for i in keep:
+                d = np.minimum(d, np.linalg.norm(self.L - self.P[i], axis=1))
+            hair = smoothstep(0.30, 0.18, self.value) * smoothstep(7 * self.mm, 11 * self.mm, d)
+            self._hp = 1 - hair
+        return self._hp
+
     def finish(self, D):
-        """head mask + per-vertex cap."""
-        D = D * self.mask[:, None]
+        """head mask + hair protection + per-vertex cap."""
+        D = D * (self.mask * self.hair_protect())[:, None]
         n = np.linalg.norm(D, axis=1)
         cap = MAX_MM * self.mm
         f = np.where(n > cap, cap / np.maximum(n, 1e-12), 1.0)
@@ -779,9 +850,10 @@ def main():
         lm = np.array(lm)
         L = fr.to_local(hco)
         P = landmarks_to_3d(lm, L, scale, res)
-        eR, eL = P[[33, 133]].mean(0), P[[263, 362]].mean(0)
-        axis = eL - eR  # should be +u
-        yaw = math.atan2(axis[2], axis[0])
+        # yaw from MediaPipe's own depth of the eye corners (immune to hair over one eye)
+        eR, eL = lm[[33, 133]].mean(0), lm[[263, 362]].mean(0)
+        dx, dz = eL[0] - eR[0], eL[2] - eR[2]
+        yaw = math.atan2(-dz, dx)   # MediaPipe z is negative toward the camera
         log(f"pass {it}: residual yaw {math.degrees(yaw):.2f} deg")
         if abs(math.degrees(yaw)) < 1.0:
             break
@@ -845,7 +917,7 @@ def main():
 
     # ---------------------------------------------------------------- 1) TRUE NEUTRAL base
     hf = HeightField(L[L[:, 2] > -60 * mm], 0.5 * mm)
-    B0 = Builder(L, P, mm, hf, mask)
+    B0 = Builder(L, P, mm, hf, mask, vertex_value(head))
     Dn, (sw, sw_tex), w_in, w_mid = B0.true_neutral()
     Ln = L + Dn
     # relax sculpted smile folds: Laplacian smoothing weighted by sw
@@ -913,13 +985,13 @@ def main():
     L = Ln
 
     hf = HeightField(L[L[:, 2] > -60 * mm], 0.5 * mm)
-    B = Builder(L, P2, mm, hf, mask)
+    B = Builder(L, P2, mm, hf, mask, vertex_value(head))
     s = args.strength
     blink = B.eyelids("R") + B.eyelids("L")
     lower_lids = B.eyelids("R", upper=0.4, lower=0.0) + B.eyelids("L", upper=0.4, lower=0.0)
     squint = B.eyelids("R", upper=0.15, lower=0.6) + B.eyelids("L", upper=0.15, lower=0.6)
     widen = B.eyelids("R", upper=-0.15, lower=0.0) + B.eyelids("L", upper=-0.15, lower=0.0)
-    jaw, gap = B.jaw_open(9.0 * s)
+    jaw, gap = B.jaw_open(8.0 * s)
 
     D = {}
     D["NEUTRAL"] = np.zeros_like(L)
@@ -983,6 +1055,28 @@ def main():
     subprocess.run([args.python, os.path.join(HERE, "contact_sheet.py"), sheet, args.name, rdir]
                    + ["ORIGINAL"] + KEYS, check=True)
     log("contact sheet", sheet)
+
+
+def vertex_value(head):
+    """Brightness (max RGB) of the base-colour texture under each vertex."""
+    me = head.data
+    nl = len(me.loops)
+    uv = np.empty(nl * 2, np.float32)
+    me.uv_layers.active.data.foreach_get("uv", uv)
+    uv = uv.reshape(-1, 2)
+    vi = np.empty(nl, np.int64)
+    me.loops.foreach_get("vertex_index", vi)
+    vuv = np.zeros((len(me.vertices), 2), np.float32)
+    vuv[vi] = uv
+    bnode, _ = find_tex_nodes(me.materials[0])
+    px = image_np(bnode.image)
+    h, w = px.shape[:2]
+    x = np.clip((vuv[:, 0] % 1.0) * (w - 1), 0, w - 1).astype(int)
+    y = np.clip((vuv[:, 1] % 1.0) * (h - 1), 0, h - 1).astype(int)
+    rgb = px[y, x, :3]
+    mx, mn = rgb.max(1), rgb.min(1)
+    vertex_value.saturation = (mx - mn) / np.maximum(mx, 1e-4)
+    return mx
 
 
 def find_tex_nodes(mat):
