@@ -1,0 +1,41 @@
+{
+ "dev": {
+  "name": "Sales",
+  "blend": "/home/user/Muhammed/blender/characters/cast/rigged/cast_v2/salesperson_rigged_v1.blend",
+  "rest_yaw": -90.0,
+  "jacket": true,
+  "speed": 1.514,
+  "offer_start": 232,
+  "drop_start": 450,
+  "hand_bone": "mixamorig:RightHand",
+  "cheque_on": 236,
+  "bones": {
+   "thumb3": "mixamorig:RightHandThumb3",
+   "index1": "mixamorig:RightHandIndex1",
+   "index2": "mixamorig:RightHandIndex2",
+   "index3": "mixamorig:RightHandIndex3"
+  },
+  "actions": "/tmp/claude-0/s/267479545901/scratchpad/gest/sales_actions.blend"
+ },
+ "owner": {
+  "name": "Main",
+  "blend": "/home/user/Muhammed/blender/characters/cast/rigged/cast_v2/main_rigged_v1.blend",
+  "rest_yaw": -90.0,
+  "speed": 1.14,
+  "kitchen_pos": [
+   2.27,
+   2.15
+  ],
+  "box_pick_pos": [
+   2.55,
+   1.75
+  ],
+  "box_pick_yaw": 120,
+  "lot_pos": [
+   46.5,
+   -6.5
+  ],
+  "box_bone": "mixamorig:RightHand",
+  "actions": "/tmp/claude-0/s/267479545901/scratchpad/gest/main_actions.blend"
+ }
+}

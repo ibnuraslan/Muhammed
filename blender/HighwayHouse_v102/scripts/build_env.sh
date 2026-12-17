@@ -10,6 +10,7 @@ cd $D
 $B -b --factory-startup -t $T --python 01_set.py -- $W/set.blend 2>&1 | grep -E "_OK|Error|Traceback" 
 $B -b $W/set.blend -t $T --python 02_roadtime.py -- $W/rt.blend 2>&1 | grep -E "_OK|Error|Traceback"
 $B -b $W/rt.blend -t $T --python 03_assemble.py -- $A $W/asm.blend 2>&1 | grep -E "_OK|TRAFFIC|Error|Traceback|MISSING"
-$B -b $W/asm.blend -t $T --python 04_interior.py -- $W/int.blend 2>&1 | grep -E "_OK|Error|Traceback"
+$B -b $W/asm.blend -t $T --python 03c_dress.py -- $D/../assets/assets_dress.blend $W/dress.blend 2>&1 | grep -E "_OK|DRESS have|Error|Traceback"
+$B -b $W/dress.blend -t $T --python 04_interior.py -- $W/int.blend 2>&1 | grep -E "_OK|Error|Traceback"
 $B -b $W/int.blend -t $T --python 05_lookdev.py -- $W/look.blend 2>&1 | grep -E "_OK|Error|Traceback"
 $B -b $W/look.blend -t $T --python 06_camera.py -- $W/env.blend 2>&1 | grep -E "_OK|Error|Traceback"

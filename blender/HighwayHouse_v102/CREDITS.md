@@ -1,13 +1,13 @@
 # HighwayHouse_v102: credits
 
-All third-party models are from Sketchfab under CC Attribution 4.0 (CC BY 4.0), or from Poly Haven under CC0. Every licence was checked on the model page or through the API (license label "CC Attribution"). Nothing was taken from the Tripo gallery. Asset library: `blender/HighwayHouse_v102/assets/assets_v102.blend` (see `assets/ASSETS.md`).
+All third-party models are from Sketchfab under CC Attribution 4.0 (CC BY 4.0), or under CC0 (Poly Haven, or Sketchfab for the FLOWERS clump). Every licence was checked on the model page or through the API (license label "CC Attribution"). Nothing was taken from the Tripo gallery. Asset library: `blender/HighwayHouse_v102/assets/assets_v102.blend` (see `assets/ASSETS.md`).
 
 ## Required attribution (CC BY 4.0)
 Paste this block into the video description:
 
 ```
 3D models (CC BY 4.0, via Sketchfab):
-American House by AleixoAlonso · Generic Toyama XR Sedan by mk2design · Generic Coupe "Azura" by mk2design · Lowpoly Generic SUV by mk2design · Hatchback by MaG80 · Yellow semi-truck with trailer by Chenzoss · Bulldozer by doty_aecom · Motor Grader by doty_aecom · Mobile Hydraulic Truck Crane (Telescopic) by doty_aecom · Vogele 2100 Super by yarifmx · Road roller truck by Sidra · Shacman F3000 Dump Truck by benjamintang2012 · Excavator by MD.Jobair Hossain · Low-Poly Construction workers (animated) by Jungle Jim · Briefcase by Bryan · Plain Mug by LightSwitch · White Wooden Kitchen Table by ryandykesdesigns · Wooden Kitchen Chair by ryandykesdesigns · Ceramic Dishes by Lampi · Picket fence from Poly by Google by IronEqual · Deciduous Tree with Leaves (medium-Poly) by Sereib · Maple tree by SCADL & Co
+American House by AleixoAlonso · Generic Toyama XR Sedan by mk2design · Generic Coupe "Azura" by mk2design · Lowpoly Generic SUV by mk2design · Hatchback by MaG80 · Yellow semi-truck with trailer by Chenzoss · Bulldozer by doty_aecom · Motor Grader by doty_aecom · Mobile Hydraulic Truck Crane (Telescopic) by doty_aecom · Vogele 2100 Super by yarifmx · Road roller truck by Sidra · Shacman F3000 Dump Truck by benjamintang2012 · Excavator by MD.Jobair Hossain · Low-Poly Construction workers (animated) by Jungle Jim · Briefcase by Bryan · Plain Mug by LightSwitch · White Wooden Kitchen Table by ryandykesdesigns · Wooden Kitchen Chair by ryandykesdesigns · Ceramic Dishes by Lampi · Picket fence from Poly by Google by IronEqual · Deciduous Tree with Leaves (medium-Poly) by Sereib · Maple tree by SCADL & Co · Low Poly Stylized Bush/Shrub by Natural_Disbuster · Stylized Bush by Daniel · Stylized Hand-Painted 3D Grass Clump by Anton 3D · Pine Tree by evolveduk · Birch tree by evolveduk · Rock Boulder 2 (game ready asset) by Aparicio Silva 3D · Brick Planter box by Palmart Productions · Home US Mailbox by Glowbox 3D · Wooden Park Bench by TheMadraver · Simple House by Glowbox 3D · Countryside Home in USA by deerdesign.vn · Barn by patrakeevasveta · Orange street cone by SpatialNeglect · Simple Jersey Barrier by Blender3D · Photoscan Low-poly Construction Sand Pile by Martin Topolski · FMB_Building_001 by FreeMeshBase · Blue Plastic Portable Site Toilet by KABURA KURIA
 ```
 
 ## Asset table
@@ -43,8 +43,29 @@ American House by AleixoAlonso · Generic Toyama XR Sedan by mk2design · Generi
 | MAT_grass | leafy_grass | Charlotte Baglioni | CC0 (Poly Haven) | https://polyhaven.com/a/leafy_grass |
 | MAT_woodfloor | wood_floor | Dimitrios Savva | CC0 (Poly Haven) | https://polyhaven.com/a/wood_floor |
 | TUNNEL_SECTION | built for this film (precast box culvert + lifting lug) | studio | own | - |
+| BUSH_A | Low Poly Stylized Bush/Shrub | Natural_Disbuster | CC BY 4.0 | https://sketchfab.com/3d-models/d4ec3f99c6274465ab32f87ac05458e7 |
+| BUSH_B | Stylized Bush | Daniel | CC BY 4.0 | https://sketchfab.com/3d-models/9d9ce79d3ae040619e96d5b22c7de1a6 |
+| GRASS_TUFT | Stylized Hand-Painted 3D Grass Clump | Anton 3D | CC BY 4.0 | https://sketchfab.com/3d-models/c4dc827b54b04f158f476c2c52b71355 |
+| TREE_C | Pine Tree | evolveduk | CC BY 4.0 | https://sketchfab.com/3d-models/d45218a3fab349e5b1de040f29e7b6f9 |
+| TREE_D | Birch tree | evolveduk | CC BY 4.0 | https://sketchfab.com/3d-models/aa842dffd9654d33b8b91170ce83c172 |
+| ROCK | Rock Boulder 2 (game ready asset) | Aparicio Silva 3D | CC BY 4.0 | https://sketchfab.com/3d-models/70fd18ec2a4a4d378d9d8c1ba878dcbc |
+| FLOWERBED (planter) | Brick Planter box | Palmart Productions | CC BY 4.0 | https://sketchfab.com/3d-models/2b9819444f98491d932cc07022a26f8d |
+| FLOWERS, FLOWERBED (flowers) | Flowers - Low Poly Medieval | Avramania | CC0 (Sketchfab) | https://sketchfab.com/3d-models/28cbfa4fa9b0490ea70b2d9eb5867bb6 |
+| MAILBOX | Home US Mailbox | Glowbox 3D | CC BY 4.0 | https://sketchfab.com/3d-models/132c790ac74c42a0bb1a5fc7e3d43d7e |
+| BENCH | Wooden Park Bench | TheMadraver | CC BY 4.0 | https://sketchfab.com/3d-models/e53ad46c604c44e59a98bad27041cb19 |
+| NEIGHBOR_HOUSE_A | Simple House | Glowbox 3D | CC BY 4.0 | https://sketchfab.com/3d-models/b480ce383ac4425a9bf3694842d3937e |
+| NEIGHBOR_HOUSE_B | Countryside Home in USA | deerdesign.vn | CC BY 4.0 | https://sketchfab.com/3d-models/6b456f3c136a462ba1b4147dde93df2a |
+| BARN | Barn | patrakeevasveta | CC BY 4.0 | https://sketchfab.com/3d-models/ba6cf3f1d81d4103bceb770863264bd1 |
+| CONE | Orange street cone | SpatialNeglect | CC BY 4.0 | https://sketchfab.com/3d-models/77da362c4cb44295a838fd778f70f31b |
+| BARRIER | Simple Jersey Barrier | Blender3D | CC BY 4.0 | https://sketchfab.com/3d-models/3064d9fb498c459e8f94e621dc7e9936 |
+| DIRT_PILE | Photoscan Low-poly Construction Sand Pile | Martin Topolski | CC BY 4.0 | https://sketchfab.com/3d-models/7a7533e1ecab4b1d96da55cc3ad9ad98 |
+| SITE_TRAILER | FMB_Building_001 | FreeMeshBase | CC BY 4.0 | https://sketchfab.com/3d-models/1cc1906791c64df5816cede54cae8499 |
+| PORTABLE_TOILET | Blue Plastic Portable Site Toilet | KABURA KURIA | CC BY 4.0 | https://sketchfab.com/3d-models/dc16474b54474a468583f65822f2594f |
+| HEDGE, SIGN_ROADWORK | built for this film (procedural hedge; roadwork sign with pictogram only) | studio | own | - |
 
 The FRAME, BOX and MAT_* entries were brought over from v101, which downloaded them from Poly Haven; nothing was fetched from Poly Haven for v102.
+
+Set dressing kit (`assets/assets_dress.blend`, Dec 17 2026): all fetched through api.sketchfab.com, licence read from the API ("CC Attribution" / "CC0 Public Domain"). Mailbox "US Mail" emboss and the portable toilet's sponsor-logo panel were removed.
 
 ## Other
 - Cast: the studio's own Tripo-built characters (blender/characters/cast/).

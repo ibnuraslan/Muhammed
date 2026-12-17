@@ -1,119 +1,1030 @@
 {
-"_doc": "60 fps, frame 1 = t 0 (t=(frame-1)/60). One-shot: frame = the frame the hit lands on (sync point from kit/SYNC.json). Bed: loop from start to end. Re-time by editing frame/start/end, then: bash make_mix.sh",
-"fps": 60,
-"kit": "kit",
-"total_frames": 2574,
-"cues": [
-{"sound": "bed_construction", "loop": true, "start": 1, "end": 200, "gain_db": -17, "pan": 0, "note": "S1 construction bed (machines in shot)", "fade_in": 0.05, "fade_out": 0.6},
-{"sound": "eng_diesel", "loop": true, "start": 1, "end": 186, "gain_db": -16, "pan": -0.35, "note": "S1 grader diesel engine (grader leads the convoy, left)", "fade_in": 0.05, "fade_out": 0.4},
-{"sound": "eng_paver", "loop": true, "start": 1, "end": 186, "gain_db": -18, "pan": 0.3, "note": "S1 paver diesel engine (8 m behind, right)", "fade_in": 0.05, "fade_out": 0.4},
-{"frame": 20, "sound": "grader_scrape", "gain_db": -14, "pan": -0.3, "note": "S1 grader blade scrapes gravel"},
-{"frame": 60, "sound": "hopper_clank", "gain_db": -18, "pan": 0.3, "note": "S1 paver hopper clank"},
-{"sound": "eng_roller", "loop": true, "start": 90, "end": 186, "gain_db": -19, "pan": 0.1, "note": "S1 roller drum vibration hum (roller visible behind paver)", "fade_in": 0.4, "fade_out": 0.4},
-{"frame": 118, "sound": "grader_rev", "gain_db": -15, "pan": 0.0, "note": "S1 camera passes over the grader: its engine swells under the lens (replaces plan's air whoosh)", "dur": 1.4, "fade_out": 0.4},
-{"frame": 140, "sound": "step_gravel_1", "gain_db": -19, "pan": 0.4, "note": "S1 hi-vis worker boot plant on gravel"},
-{"frame": 155, "sound": "step_gravel_2", "gain_db": -19, "pan": 0.35, "note": "S1 hi-vis worker boot plant on gravel"},
-{"sound": "bed_birds", "loop": true, "start": 160, "end": 640, "gain_db": -18, "pan": 0, "note": "S2-S4 rural day bed (birdsong, open countryside)", "fade_in": 1.0, "fade_out": 0.8},
-{"sound": "eng_diesel", "loop": true, "start": 175, "end": 640, "gain_db": -28, "pan": -0.2, "note": "S2-S4 parked machines idling, far behind (visible, out of focus)", "fade_in": 0.5, "fade_out": 0.3, "lowpass": 700},
-{"frame": 180, "sound": "step_conc_1", "gain_db": -16, "pan": 0.0, "note": "S2 Benny foot plant, concrete path"},
-{"frame": 200, "sound": "door_creak", "gain_db": -19, "pan": 0.15, "note": "S2 screen door opens (Harold)", "dur": 0.6, "fade_out": 0.15},
-{"frame": 210, "sound": "step_conc_2", "gain_db": -16, "pan": 0.0, "note": "S2 Benny foot plant, concrete path"},
-{"frame": 215, "sound": "door_spring", "gain_db": -21, "pan": 0.15, "note": "S2 screen door spring settles"},
-{"frame": 222, "sound": "porch_creak", "gain_db": -19, "pan": 0.15, "note": "S2 porch board under Harold stepping out"},
-{"frame": 240, "sound": "step_conc_3", "gain_db": -16, "pan": 0.0, "note": "S2 Benny foot plant, concrete path"},
-{"frame": 255, "sound": "cloth_rustle", "gain_db": -20, "pan": -0.1, "note": "S2 Benny's suit rustle as the cheque comes out"},
-{"frame": 264, "sound": "paper_flick", "gain_db": -14, "pan": -0.1, "note": "S2 cheque flick on '$200'"},
-{"frame": 268, "sound": "step_conc_4", "gain_db": -17, "pan": 0.0, "note": "S2 Benny's last plant / weight shift at the bottom step"},
-{"frame": 446, "sound": "cloth_swish_1", "gain_db": -17, "pan": -0.1, "note": "S3 Harold head shake swing 1 (shirt)"},
-{"frame": 456, "sound": "cloth_swish_2", "gain_db": -17, "pan": 0.1, "note": "S3 head shake swing 2"},
-{"frame": 466, "sound": "cloth_swish_3", "gain_db": -17, "pan": -0.1, "note": "S3 head shake swing 3"},
-{"frame": 482, "sound": "cloth_rub", "gain_db": -18, "pan": 0.0, "note": "S3 arm-cross cloth rub"},
-{"frame": 484, "sound": "paper_flutter", "gain_db": -21, "pan": 0.5, "note": "S3 Benny's cheque lowers (frame right)"},
-{"frame": 505, "sound": "porch_creak_b", "gain_db": -19, "pan": 0.0, "note": "S3 porch board, Harold weight shift"},
-{"frame": 530, "sound": "step_conc_2", "gain_db": -17, "pan": 0.2, "note": "S4 Benny walks down the path"},
-{"frame": 560, "sound": "step_conc_4", "gain_db": -17, "pan": 0.2, "note": "S4 Benny stops / glance-back plant"},
-{"frame": 590, "sound": "step_conc_1", "gain_db": -18, "pan": 0.2, "note": "S4 Benny plant on the arm sweep"},
-{"frame": 592, "sound": "sleeve_whoosh", "gain_db": -18, "pan": 0.1, "note": "S4 Benny's big left-arm sweep"},
-{"sound": "eng_diesel", "loop": true, "start": 594, "end": 660, "gain_db": -21, "pan": -0.3, "note": "S4 grader engine up (grader visible, turning away)", "fade_in": 0.08, "fade_out": 0.4},
-{"frame": 598, "sound": "grader_rev", "gain_db": -17, "pan": -0.3, "note": "S4 grader engine revs"},
-{"frame": 604, "sound": "hyd_hiss", "gain_db": -18, "pan": -0.3, "note": "S4 grader blade lowers (hydraulic)"},
-{"frame": 610, "sound": "tyre_gravel", "gain_db": -20, "pan": -0.3, "note": "S4 grader tyres crunch gravel as it curves away", "fade_out": 0.4},
-{"sound": "bed_construction", "loop": true, "start": 620, "end": 1070, "gain_db": -18, "pan": 0, "note": "S5-S7 construction bed (crews working)", "fade_in": 0.6, "fade_out": 0.5},
-{"sound": "eng_diesel", "loop": true, "start": 637, "end": 800, "gain_db": -21, "pan": 0.3, "note": "S5 time-lapse engine bed, kept low under the VO", "fade_in": 0.4, "fade_out": 0.4},
-{"sound": "eng_paver", "loop": true, "start": 651, "end": 760, "gain_db": -19, "pan": -0.35, "note": "S5 paver auger churn, branch L", "fade_in": 0.08, "fade_out": 0.4},
-{"frame": 667, "sound": "gravel_rush", "gain_db": -14, "pan": 0.4, "note": "S5 dump truck tips gravel, branch R"},
-{"frame": 680, "sound": "grader_scrape_b", "gain_db": -15, "pan": -0.4, "note": "S5 grader cuts the base, branch L"},
-{"sound": "eng_roller", "loop": true, "start": 700, "end": 792, "gain_db": -18, "pan": -0.2, "note": "S5 roller hum (camera skims beside the L paver/roller)", "fade_in": 0.2, "fade_out": 0.4},
-{"frame": 720, "sound": "reverse_beeper", "gain_db": -26, "pan": 0.45, "note": "S5 visible dump truck reversing (one beep, f720-750)", "dur": 0.6, "fade_out": 0.08},
-{"sound": "eng_roller", "loop": true, "start": 789, "end": 880, "gain_db": -17, "pan": -0.4, "note": "S6 roller A passes (hum crossfade at the join)", "fade_in": 0.3, "fade_out": 0.6},
-{"sound": "eng_roller", "loop": true, "start": 805, "end": 900, "gain_db": -17, "pan": 0.4, "note": "S6 roller B passes the other way", "fade_in": 0.3, "fade_out": 0.4},
-{"frame": 815, "sound": "flag_flap", "gain_db": -18, "pan": 0.1, "note": "S6 worker's flag waves at the join"},
-{"frame": 830, "sound": "spray_hiss", "gain_db": -18, "pan": 0.2, "note": "S6 striping truck sprays lane paint"},
-{"frame": 917, "sound": "crane_winch", "gain_db": -18, "pan": 0.2, "note": "S7 crane winch lowers the box sections (f917-1030)", "dur": 1.9, "fade_out": 0.25},
-{"frame": 925, "sound": "sling_clink", "gain_db": -17, "pan": 0.15, "note": "S7 sling chains clink, taut"},
-{"frame": 958, "sound": "box_thud", "gain_db": -11, "pan": 0.0, "note": "S7 concrete box 1 touches down"},
-{"frame": 960, "sound": "dust_hiss", "gain_db": -21, "pan": 0.0, "note": "S7 dust puff at touchdown"},
-{"frame": 998, "sound": "box_thud", "gain_db": -12, "pan": 0.05, "note": "S7 concrete box 2 touches down"},
-{"frame": 1028, "sound": "box_thud", "gain_db": -12, "pan": 0.1, "note": "S7 concrete box 3 touches down"},
-{"frame": 1032, "sound": "soil_rush", "gain_db": -15, "pan": 0.0, "note": "S7 backfill soil slides in"},
-{"sound": "eng_paver", "loop": true, "start": 1044, "end": 1070, "gain_db": -17, "pan": 0.0, "note": "S7 paver re-paves over the top (f1045-1065)", "fade_in": 0.1, "fade_out": 0.2},
-{"sound": "bed_construction", "loop": true, "start": 1050, "end": 1220, "gain_db": -26, "pan": 0, "note": "S7 construction bed falls back as Harold walks", "fade_in": 0.3, "fade_out": 0.6},
-{"frame": 1073, "sound": "step_tunnel_1", "gain_db": -16, "pan": -0.2, "note": "S7 Harold foot plant in the box tunnel (echo)"},
-{"frame": 1103, "sound": "step_tunnel_2", "gain_db": -16, "pan": 0.0, "note": "S7 Harold foot plant in the tunnel (echo)"},
-{"frame": 1133, "sound": "step_conc_3", "gain_db": -17, "pan": 0.15, "note": "S7 Harold foot plant on the house-side concrete steps"},
-{"frame": 1170, "sound": "porch_creak", "gain_db": -19, "pan": 0.1, "note": "S7 porch board as Harold reaches his door"},
-{"sound": "bed_birds", "loop": true, "start": 1195, "end": 1440, "gain_db": -18, "pan": 0, "note": "S8 rural day bed returns (empty ring road)", "fade_in": 0.4, "fade_out": 1.0},
-{"frame": 1218, "sound": "step_wood_1", "gain_db": -18, "pan": 0.0, "note": "S8 Harold steps down the porch steps"},
-{"frame": 1248, "sound": "step_grass_1", "gain_db": -17, "pan": 0.0, "note": "S8 Harold foot plant on grass"},
-{"frame": 1278, "sound": "step_grass_2", "gain_db": -17, "pan": 0.0, "note": "S8 Harold foot plant on grass (turns to the house)"},
-{"frame": 1297, "sound": "cloth_rustle", "gain_db": -19, "pan": 0.1, "note": "S8 shirt rustle on the open-palm 'see?' gesture"},
-{"frame": 1340, "sound": "exhale_nose", "gain_db": -23, "pan": 0.0, "note": "S8 relaxed nose exhale (visible chest)", "dur": 1.6, "fade_out": 0.5},
-{"sound": "bed_traffic", "loop": true, "start": 1377, "end": 1652, "gain_db": -31, "pan": 0, "note": "S9-S10 highway traffic bed from the first car, growing", "gain_end_db": -24, "fade_in": 0.3, "fade_out": 0.1},
-{"frame": 1400, "sound": "car_pass_a", "gain_db": -18, "pan": 0.3, "note": "S9 car 1 passes behind Harold (whip pan)", "after": 1377},
-{"frame": 1432, "sound": "car_pass_b", "gain_db": -18, "pan": -0.2, "note": "S9 car 2 passes"},
-{"frame": 1467, "sound": "car_pass_c", "gain_db": -19, "pan": 0.2, "note": "S9 car 3 passes (he follows it with his eyes)"},
-{"frame": 1490, "sound": "car_pass_b", "gain_db": -18, "pan": -0.4, "note": "S10 car crosses frame centre L"},
-{"frame": 1515, "sound": "car_pass_a", "gain_db": -18, "pan": 0.4, "note": "S10 car crosses frame centre R"},
-{"frame": 1545, "sound": "car_pass_c", "gain_db": -18, "pan": -0.4, "note": "S10 car crosses frame centre L"},
-{"frame": 1570, "sound": "car_pass_b", "gain_db": -18, "pan": 0.4, "note": "S10 car crosses frame centre R"},
-{"frame": 1600, "sound": "car_pass_a", "gain_db": -18, "pan": -0.4, "note": "S10 car (headlights on) crosses L", "until": 1650},
-{"frame": 1610, "sound": "lamp_switch", "gain_db": -20, "pan": 0.3, "note": "S10 porch lamp switches on (visible bulb)"},
-{"frame": 1610, "sound": "lamp_buzz", "gain_db": -31, "pan": 0.3, "note": "S10 porch bulb buzz", "dur": 1.2, "fade_out": 0.4},
-{"frame": 1630, "sound": "car_pass_c", "gain_db": -18, "pan": 0.4, "note": "S10 car crosses frame centre R", "until": 1650},
-{"sound": "bed_traffic", "loop": true, "start": 1640, "end": 1895, "gain_db": -26, "pan": 0.2, "note": "S11 road heard through the open kitchen window", "fade_in": 0.1, "fade_out": 0.3, "lowpass": 600},
-{"sound": "bed_night", "loop": true, "start": 1640, "end": 1895, "gain_db": -27, "pan": 0.2, "note": "S11 quieter night bed through the window", "fade_in": 0.2, "fade_out": 0.3},
-{"sound": "bed_room", "loop": true, "start": 1647, "end": 2168, "gain_db": -31, "pan": 0, "note": "S11-S12 kitchen room tone", "fade_in": 0.1, "fade_out": 0.1},
-{"frame": 1720, "sound": "truck_window", "gain_db": -9, "pan": 0.2, "note": "S11 semi passes the window, rumble rising from f1652, peak f1720", "after": 1647},
-{"frame": 1725, "sound": "glass_buzz", "gain_db": -24, "pan": 0.25, "note": "S11 window pane buzzes"},
-{"frame": 1736, "sound": "cup_clink_1", "gain_db": -17, "pan": -0.1, "note": "S11 cup 1 rattles"},
-{"frame": 1741, "sound": "cup_clink_2", "gain_db": -18, "pan": 0.0, "note": "S11 cup 2 rattles"},
-{"frame": 1745, "sound": "lamp_chain", "gain_db": -22, "pan": 0.0, "note": "S11 pendant lamp chain creaks as it sways"},
-{"frame": 1747, "sound": "cup_table", "gain_db": -18, "pan": 0.1, "note": "S11 cup 3 rattles"},
-{"frame": 1760, "sound": "cup_rattle", "gain_db": -20, "pan": 0.0, "note": "S11 cups chatter"},
-{"frame": 1775, "sound": "cup_clink_1", "gain_db": -21, "pan": -0.1, "note": "S11 last cup clink"},
-{"frame": 1819, "sound": "frame_scrape", "gain_db": -15, "pan": 0.2, "note": "S11 picture frame scrapes the wall as it tilts"},
-{"sound": "bed_birds", "loop": true, "start": 1895, "end": 2170, "gain_db": -30, "pan": 0.2, "note": "S12 morning outside the window", "fade_in": 0.8, "fade_out": 0.1, "lowpass": 3000},
-{"frame": 1900, "sound": "chair_scrape", "gain_db": -16, "pan": 0.0, "note": "S12 chair scrapes as Harold stands"},
-{"frame": 2015, "sound": "exhale_mouth", "gain_db": -22, "pan": 0.0, "note": "S12 long sigh on 'miserable' (visible chest/shoulder drop)", "dur": 1.6, "fade_out": 0.5},
-{"frame": 2042, "sound": "box_creak", "gain_db": -18, "pan": 0.0, "note": "S12 cardboard creak as the palms press the box"},
-{"frame": 2050, "sound": "box_rustle", "gain_db": -18, "pan": 0.0, "note": "S12 box lifted off the table"},
-{"frame": 2076, "sound": "step_wood_2", "gain_db": -17, "pan": 0.0, "note": "S12 Harold foot plant on the floorboards"},
-{"frame": 2113, "sound": "step_wood_3", "gain_db": -17, "pan": 0.0, "note": "S12 foot plant on the floorboards"},
-{"frame": 2130, "sound": "door_spring", "gain_db": -19, "pan": 0.2, "note": "S12 screen door swings back on its spring (box brushed it)"},
-{"frame": 2150, "sound": "step_wood_4", "gain_db": -17, "pan": 0.0, "note": "S12 foot plant on the porch"},
-{"sound": "bed_traffic", "loop": true, "start": 2160, "end": 2470, "gain_db": -24, "pan": 0, "note": "S13 highway traffic bed (traffic streams both ways)", "fade_in": 0.15, "fade_out": 0.3},
-{"frame": 2165, "sound": "step_conc_3", "gain_db": -17, "pan": 0.0, "note": "S13 Harold on the concrete tunnel steps"},
-{"frame": 2180, "sound": "step_conc_1", "gain_db": -17, "pan": 0.0, "note": "S13 Harold on the concrete tunnel steps"},
-{"frame": 2195, "sound": "truck_pass", "gain_db": -15, "pan": 0.0, "note": "S13 DA KRAS truck crosses the lens", "after": 2163},
-{"frame": 2210, "sound": "step_gravel_3", "gain_db": -17, "pan": -0.2, "note": "S13 Harold on the gravel lot"},
-{"frame": 2240, "sound": "step_gravel_4", "gain_db": -17, "pan": -0.2, "note": "S13 Harold on the gravel lot"},
-{"frame": 2255, "sound": "box_trunk_thud", "gain_db": -15, "pan": -0.2, "note": "S13 box set into the trunk"},
-{"frame": 2280, "sound": "car_pass_b", "gain_db": -18, "pan": 0.4, "note": "S13 car passes between him and the house"},
-{"frame": 2310, "sound": "car_pass_c", "gain_db": -18, "pan": -0.4, "note": "S13 car passes"},
-{"frame": 2350, "sound": "car_pass_a", "gain_db": -21, "pan": 0.3, "note": "S13 car passes"},
-{"frame": 2382, "sound": "exhale_nose", "gain_db": -24, "pan": 0.0, "note": "S14 soft exhale (visible shoulder drop)", "dur": 1.6, "fade_out": 0.5},
-{"frame": 2449, "sound": "cloth_rustle", "gain_db": -20, "pan": 0.1, "note": "S14 shirt rustle as the empty palm lifts"},
-{"sound": "bed_traffic", "loop": true, "start": 2462, "end": 2574, "gain_db": -24, "pan": 0, "note": "S14 traffic bed swells as the camera cranes up", "gain_end_db": -16, "fade_in": 0.15, "fade_out": 0.05},
-{"frame": 2530, "sound": "car_pass_a", "gain_db": -15, "pan": 0.0, "note": "S14 car passes under the rising lens"}
-]
+ "_doc": "60 fps, frame 1 = t 0 (t=(frame-1)/60). One-shot: frame = the frame the hit lands on (sync point from kit/SYNC.json). Bed: loop from start to end. Re-time by editing frame/start/end, then: bash make_mix.sh",
+ "fps": 60,
+ "kit": "kit",
+ "total_frames": 2574,
+ "cues": [
+  {
+   "sound": "bed_construction",
+   "loop": true,
+   "start": 1,
+   "end": 200,
+   "gain_db": -17,
+   "pan": 0,
+   "note": "S1 construction bed (machines in shot)",
+   "fade_in": 0.05,
+   "fade_out": 0.6
+  },
+  {
+   "sound": "eng_diesel",
+   "loop": true,
+   "start": 1,
+   "end": 186,
+   "gain_db": -16,
+   "pan": -0.35,
+   "note": "S1 grader diesel engine (grader leads the convoy, left)",
+   "fade_in": 0.05,
+   "fade_out": 0.4
+  },
+  {
+   "sound": "eng_paver",
+   "loop": true,
+   "start": 1,
+   "end": 186,
+   "gain_db": -18,
+   "pan": 0.3,
+   "note": "S1 paver diesel engine (8 m behind, right)",
+   "fade_in": 0.05,
+   "fade_out": 0.4
+  },
+  {
+   "frame": 20,
+   "sound": "grader_scrape",
+   "gain_db": -14,
+   "pan": -0.3,
+   "note": "S1 grader blade scrapes gravel"
+  },
+  {
+   "frame": 31,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path)"
+  },
+  {
+   "frame": 60,
+   "sound": "hopper_clank",
+   "gain_db": -18,
+   "pan": 0.3,
+   "note": "S1 paver hopper clank"
+  },
+  {
+   "frame": 60,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path)"
+  },
+  {
+   "sound": "eng_roller",
+   "loop": true,
+   "start": 90,
+   "end": 186,
+   "gain_db": -19,
+   "pan": 0.1,
+   "note": "S1 roller drum vibration hum (roller visible behind paver)",
+   "fade_in": 0.4,
+   "fade_out": 0.4
+  },
+  {
+   "frame": 90,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path)"
+  },
+  {
+   "frame": 118,
+   "sound": "grader_rev",
+   "gain_db": -15,
+   "pan": 0.0,
+   "note": "S1 camera passes over the grader: its engine swells under the lens (replaces plan's air whoosh)",
+   "dur": 1.4,
+   "fade_out": 0.4
+  },
+  {
+   "frame": 119,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path)"
+  },
+  {
+   "frame": 140,
+   "sound": "step_gravel_1",
+   "gain_db": -19,
+   "pan": 0.4,
+   "note": "S1 hi-vis worker boot plant on gravel"
+  },
+  {
+   "frame": 149,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path)"
+  },
+  {
+   "frame": 155,
+   "sound": "step_gravel_2",
+   "gain_db": -19,
+   "pan": 0.35,
+   "note": "S1 hi-vis worker boot plant on gravel"
+  },
+  {
+   "sound": "bed_birds",
+   "loop": true,
+   "start": 160,
+   "end": 640,
+   "gain_db": -18,
+   "pan": 0,
+   "note": "S2-S4 rural day bed (birdsong, open countryside)",
+   "fade_in": 1.0,
+   "fade_out": 0.8
+  },
+  {
+   "sound": "eng_diesel",
+   "loop": true,
+   "start": 175,
+   "end": 640,
+   "gain_db": -28,
+   "pan": -0.2,
+   "note": "S2-S4 parked machines idling, far behind (visible, out of focus)",
+   "fade_in": 0.5,
+   "fade_out": 0.3,
+   "lowpass": 700
+  },
+  {
+   "frame": 178,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path)"
+  },
+  {
+   "frame": 196,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Owner foot plant, porch boards"
+  },
+  {
+   "frame": 200,
+   "sound": "door_creak",
+   "gain_db": -19,
+   "pan": 0.15,
+   "note": "S2 screen door opens (Harold)",
+   "dur": 0.6,
+   "fade_out": 0.15
+  },
+  {
+   "frame": 208,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path)"
+  },
+  {
+   "frame": 215,
+   "sound": "door_spring",
+   "gain_db": -21,
+   "pan": 0.15,
+   "note": "S2 screen door spring settles"
+  },
+  {
+   "frame": 222,
+   "sound": "porch_creak",
+   "gain_db": -19,
+   "pan": 0.15,
+   "note": "S2 porch board under Harold stepping out"
+  },
+  {
+   "frame": 227,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Owner foot plant, porch boards"
+  },
+  {
+   "frame": 250,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path)"
+  },
+  {
+   "frame": 255,
+   "sound": "cloth_rustle",
+   "gain_db": -20,
+   "pan": -0.1,
+   "note": "S2 Benny's suit rustle as the cheque comes out"
+  },
+  {
+   "frame": 258,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Owner foot plant, porch boards"
+  },
+  {
+   "frame": 264,
+   "sound": "paper_flick",
+   "gain_db": -14,
+   "pan": -0.1,
+   "note": "S2 cheque flick on '$200'"
+  },
+  {
+   "frame": 268,
+   "sound": "step_conc_4",
+   "gain_db": -17,
+   "pan": 0.0,
+   "note": "S2 Benny's last plant / weight shift at the bottom step"
+  },
+  {
+   "frame": 286,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Owner foot plant, porch boards"
+  },
+  {
+   "frame": 446,
+   "sound": "cloth_swish_1",
+   "gain_db": -17,
+   "pan": -0.1,
+   "note": "S3 Harold head shake swing 1 (shirt)"
+  },
+  {
+   "frame": 456,
+   "sound": "cloth_swish_2",
+   "gain_db": -17,
+   "pan": 0.1,
+   "note": "S3 head shake swing 2"
+  },
+  {
+   "frame": 466,
+   "sound": "cloth_swish_3",
+   "gain_db": -17,
+   "pan": -0.1,
+   "note": "S3 head shake swing 3"
+  },
+  {
+   "frame": 482,
+   "sound": "cloth_rub",
+   "gain_db": -18,
+   "pan": 0.0,
+   "note": "S3 arm-cross cloth rub"
+  },
+  {
+   "frame": 484,
+   "sound": "paper_flutter",
+   "gain_db": -21,
+   "pan": 0.5,
+   "note": "S3 Benny's cheque lowers (frame right)"
+  },
+  {
+   "frame": 505,
+   "sound": "porch_creak_b",
+   "gain_db": -19,
+   "pan": 0.0,
+   "note": "S3 porch board, Harold weight shift"
+  },
+  {
+   "frame": 530,
+   "sound": "step_conc_2",
+   "gain_db": -17,
+   "pan": 0.2,
+   "note": "S4 Benny walks down the path"
+  },
+  {
+   "frame": 560,
+   "sound": "step_conc_4",
+   "gain_db": -17,
+   "pan": 0.2,
+   "note": "S4 Benny stops / glance-back plant"
+  },
+  {
+   "frame": 566,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path) S4 walking away"
+  },
+  {
+   "frame": 590,
+   "sound": "step_conc_1",
+   "gain_db": -18,
+   "pan": 0.2,
+   "note": "S4 Benny plant on the arm sweep"
+  },
+  {
+   "frame": 592,
+   "sound": "sleeve_whoosh",
+   "gain_db": -18,
+   "pan": 0.1,
+   "note": "S4 Benny's big left-arm sweep"
+  },
+  {
+   "frame": 592,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path) S4 walking away"
+  },
+  {
+   "sound": "eng_diesel",
+   "loop": true,
+   "start": 594,
+   "end": 660,
+   "gain_db": -21,
+   "pan": -0.3,
+   "note": "S4 grader engine up (grader visible, turning away)",
+   "fade_in": 0.08,
+   "fade_out": 0.4
+  },
+  {
+   "frame": 598,
+   "sound": "grader_rev",
+   "gain_db": -17,
+   "pan": -0.3,
+   "note": "S4 grader engine revs"
+  },
+  {
+   "frame": 604,
+   "sound": "hyd_hiss",
+   "gain_db": -18,
+   "pan": -0.3,
+   "note": "S4 grader blade lowers (hydraulic)"
+  },
+  {
+   "frame": 610,
+   "sound": "tyre_gravel",
+   "gain_db": -20,
+   "pan": -0.3,
+   "note": "S4 grader tyres crunch gravel as it curves away",
+   "fade_out": 0.4
+  },
+  {
+   "sound": "bed_construction",
+   "loop": true,
+   "start": 620,
+   "end": 1070,
+   "gain_db": -18,
+   "pan": 0,
+   "note": "S5-S7 construction bed (crews working)",
+   "fade_in": 0.6,
+   "fade_out": 0.5
+  },
+  {
+   "frame": 621,
+   "sound": "step_conc_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Developer foot plant (path) S4 walking away"
+  },
+  {
+   "sound": "eng_diesel",
+   "loop": true,
+   "start": 637,
+   "end": 800,
+   "gain_db": -21,
+   "pan": 0.3,
+   "note": "S5 time-lapse engine bed, kept low under the VO",
+   "fade_in": 0.4,
+   "fade_out": 0.4
+  },
+  {
+   "sound": "eng_paver",
+   "loop": true,
+   "start": 651,
+   "end": 760,
+   "gain_db": -19,
+   "pan": -0.35,
+   "note": "S5 paver auger churn, branch L",
+   "fade_in": 0.08,
+   "fade_out": 0.4
+  },
+  {
+   "frame": 667,
+   "sound": "gravel_rush",
+   "gain_db": -14,
+   "pan": 0.4,
+   "note": "S5 dump truck tips gravel, branch R"
+  },
+  {
+   "frame": 680,
+   "sound": "grader_scrape_b",
+   "gain_db": -15,
+   "pan": -0.4,
+   "note": "S5 grader cuts the base, branch L"
+  },
+  {
+   "sound": "eng_roller",
+   "loop": true,
+   "start": 700,
+   "end": 792,
+   "gain_db": -18,
+   "pan": -0.2,
+   "note": "S5 roller hum (camera skims beside the L paver/roller)",
+   "fade_in": 0.2,
+   "fade_out": 0.4
+  },
+  {
+   "frame": 720,
+   "sound": "reverse_beeper",
+   "gain_db": -26,
+   "pan": 0.45,
+   "note": "S5 visible dump truck reversing (one beep, f720-750)",
+   "dur": 0.6,
+   "fade_out": 0.08
+  },
+  {
+   "sound": "eng_roller",
+   "loop": true,
+   "start": 789,
+   "end": 880,
+   "gain_db": -17,
+   "pan": -0.4,
+   "note": "S6 roller A passes (hum crossfade at the join)",
+   "fade_in": 0.3,
+   "fade_out": 0.6
+  },
+  {
+   "sound": "eng_roller",
+   "loop": true,
+   "start": 805,
+   "end": 900,
+   "gain_db": -17,
+   "pan": 0.4,
+   "note": "S6 roller B passes the other way",
+   "fade_in": 0.3,
+   "fade_out": 0.4
+  },
+  {
+   "frame": 815,
+   "sound": "flag_flap",
+   "gain_db": -18,
+   "pan": 0.1,
+   "note": "S6 worker's flag waves at the join"
+  },
+  {
+   "frame": 830,
+   "sound": "spray_hiss",
+   "gain_db": -18,
+   "pan": 0.2,
+   "note": "S6 striping truck sprays lane paint"
+  },
+  {
+   "frame": 917,
+   "sound": "crane_winch",
+   "gain_db": -18,
+   "pan": 0.2,
+   "note": "S7 crane winch lowers the box sections (f917-1030)",
+   "dur": 1.9,
+   "fade_out": 0.25
+  },
+  {
+   "frame": 925,
+   "sound": "sling_clink",
+   "gain_db": -17,
+   "pan": 0.15,
+   "note": "S7 sling chains clink, taut"
+  },
+  {
+   "frame": 958,
+   "sound": "box_thud",
+   "gain_db": -11,
+   "pan": 0.0,
+   "note": "S7 concrete box 1 touches down"
+  },
+  {
+   "frame": 960,
+   "sound": "dust_hiss",
+   "gain_db": -21,
+   "pan": 0.0,
+   "note": "S7 dust puff at touchdown"
+  },
+  {
+   "frame": 998,
+   "sound": "box_thud",
+   "gain_db": -12,
+   "pan": 0.05,
+   "note": "S7 concrete box 2 touches down"
+  },
+  {
+   "frame": 1028,
+   "sound": "box_thud",
+   "gain_db": -12,
+   "pan": 0.1,
+   "note": "S7 concrete box 3 touches down"
+  },
+  {
+   "frame": 1032,
+   "sound": "soil_rush",
+   "gain_db": -15,
+   "pan": 0.0,
+   "note": "S7 backfill soil slides in"
+  },
+  {
+   "sound": "eng_paver",
+   "loop": true,
+   "start": 1044,
+   "end": 1070,
+   "gain_db": -17,
+   "pan": 0.0,
+   "note": "S7 paver re-paves over the top (f1045-1065)",
+   "fade_in": 0.1,
+   "fade_out": 0.2
+  },
+  {
+   "sound": "bed_construction",
+   "loop": true,
+   "start": 1050,
+   "end": 1220,
+   "gain_db": -26,
+   "pan": 0,
+   "note": "S7 construction bed falls back as Harold walks",
+   "fade_in": 0.3,
+   "fade_out": 0.6
+  },
+  {
+   "frame": 1071,
+   "sound": "step_tunnel_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Owner foot plant in the tunnel (echo)"
+  },
+  {
+   "frame": 1108,
+   "sound": "step_tunnel_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Owner foot plant in the tunnel (echo)"
+  },
+  {
+   "frame": 1139,
+   "sound": "step_tunnel_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Owner foot plant in the tunnel (echo)"
+  },
+  {
+   "frame": 1170,
+   "sound": "porch_creak",
+   "gain_db": -19,
+   "pan": 0.1,
+   "note": "S7 porch board as Harold reaches his door"
+  },
+  {
+   "frame": 1170,
+   "sound": "step_tunnel_1",
+   "gain_db": -16,
+   "pan": 0,
+   "note": "Owner foot plant in the tunnel (echo)"
+  },
+  {
+   "sound": "bed_birds",
+   "loop": true,
+   "start": 1195,
+   "end": 1440,
+   "gain_db": -18,
+   "pan": 0,
+   "note": "S8 rural day bed returns (empty ring road)",
+   "fade_in": 0.4,
+   "fade_out": 1.0
+  },
+  {
+   "frame": 1207,
+   "sound": "step_grass_1",
+   "gain_db": -17,
+   "pan": 0,
+   "note": "Owner foot plant on the yard path/grass"
+  },
+  {
+   "frame": 1218,
+   "sound": "step_wood_1",
+   "gain_db": -18,
+   "pan": 0.0,
+   "note": "S8 Harold steps down the porch steps"
+  },
+  {
+   "frame": 1240,
+   "sound": "step_grass_1",
+   "gain_db": -17,
+   "pan": 0,
+   "note": "Owner foot plant on the yard path/grass"
+  },
+  {
+   "frame": 1269,
+   "sound": "step_grass_1",
+   "gain_db": -17,
+   "pan": 0,
+   "note": "Owner foot plant on the yard path/grass"
+  },
+  {
+   "frame": 1297,
+   "sound": "cloth_rustle",
+   "gain_db": -19,
+   "pan": 0.1,
+   "note": "S8 shirt rustle on the open-palm 'see?' gesture"
+  },
+  {
+   "frame": 1302,
+   "sound": "step_grass_1",
+   "gain_db": -17,
+   "pan": 0,
+   "note": "Owner foot plant on the yard path/grass"
+  },
+  {
+   "frame": 1331,
+   "sound": "step_grass_1",
+   "gain_db": -17,
+   "pan": 0,
+   "note": "Owner foot plant on the yard path/grass"
+  },
+  {
+   "frame": 1340,
+   "sound": "exhale_nose",
+   "gain_db": -23,
+   "pan": 0.0,
+   "note": "S8 relaxed nose exhale (visible chest)",
+   "dur": 1.6,
+   "fade_out": 0.5
+  },
+  {
+   "sound": "bed_traffic",
+   "loop": true,
+   "start": 1377,
+   "end": 1652,
+   "gain_db": -31,
+   "pan": 0,
+   "note": "S9-S10 highway traffic bed from the first car, growing",
+   "gain_end_db": -24,
+   "fade_in": 0.3,
+   "fade_out": 0.1
+  },
+  {
+   "frame": 1400,
+   "sound": "car_pass_a",
+   "gain_db": -18,
+   "pan": 0.3,
+   "note": "S9 car 1 passes behind Harold (whip pan)",
+   "after": 1377
+  },
+  {
+   "frame": 1432,
+   "sound": "car_pass_b",
+   "gain_db": -18,
+   "pan": -0.2,
+   "note": "S9 car 2 passes"
+  },
+  {
+   "frame": 1467,
+   "sound": "car_pass_c",
+   "gain_db": -19,
+   "pan": 0.2,
+   "note": "S9 car 3 passes (he follows it with his eyes)"
+  },
+  {
+   "frame": 1490,
+   "sound": "car_pass_b",
+   "gain_db": -18,
+   "pan": -0.4,
+   "note": "S10 car crosses frame centre L"
+  },
+  {
+   "frame": 1515,
+   "sound": "car_pass_a",
+   "gain_db": -18,
+   "pan": 0.4,
+   "note": "S10 car crosses frame centre R"
+  },
+  {
+   "frame": 1545,
+   "sound": "car_pass_c",
+   "gain_db": -18,
+   "pan": -0.4,
+   "note": "S10 car crosses frame centre L"
+  },
+  {
+   "frame": 1570,
+   "sound": "car_pass_b",
+   "gain_db": -18,
+   "pan": 0.4,
+   "note": "S10 car crosses frame centre R"
+  },
+  {
+   "frame": 1600,
+   "sound": "car_pass_a",
+   "gain_db": -18,
+   "pan": -0.4,
+   "note": "S10 car (headlights on) crosses L",
+   "until": 1650
+  },
+  {
+   "frame": 1610,
+   "sound": "lamp_switch",
+   "gain_db": -20,
+   "pan": 0.3,
+   "note": "S10 porch lamp switches on (visible bulb)"
+  },
+  {
+   "frame": 1610,
+   "sound": "lamp_buzz",
+   "gain_db": -31,
+   "pan": 0.3,
+   "note": "S10 porch bulb buzz",
+   "dur": 1.2,
+   "fade_out": 0.4
+  },
+  {
+   "frame": 1630,
+   "sound": "car_pass_c",
+   "gain_db": -18,
+   "pan": 0.4,
+   "note": "S10 car crosses frame centre R",
+   "until": 1650
+  },
+  {
+   "sound": "bed_traffic",
+   "loop": true,
+   "start": 1640,
+   "end": 1895,
+   "gain_db": -26,
+   "pan": 0.2,
+   "note": "S11 road heard through the open kitchen window",
+   "fade_in": 0.1,
+   "fade_out": 0.3,
+   "lowpass": 600
+  },
+  {
+   "sound": "bed_night",
+   "loop": true,
+   "start": 1640,
+   "end": 1895,
+   "gain_db": -27,
+   "pan": 0.2,
+   "note": "S11 quieter night bed through the window",
+   "fade_in": 0.2,
+   "fade_out": 0.3
+  },
+  {
+   "sound": "bed_room",
+   "loop": true,
+   "start": 1647,
+   "end": 2168,
+   "gain_db": -31,
+   "pan": 0,
+   "note": "S11-S12 kitchen room tone",
+   "fade_in": 0.1,
+   "fade_out": 0.1
+  },
+  {
+   "frame": 1720,
+   "sound": "truck_window",
+   "gain_db": -9,
+   "pan": 0.2,
+   "note": "S11 semi passes the window, rumble rising from f1652, peak f1720",
+   "after": 1647
+  },
+  {
+   "frame": 1725,
+   "sound": "glass_buzz",
+   "gain_db": -24,
+   "pan": 0.25,
+   "note": "S11 window pane buzzes"
+  },
+  {
+   "frame": 1736,
+   "sound": "cup_clink_1",
+   "gain_db": -17,
+   "pan": -0.1,
+   "note": "S11 cup 1 rattles"
+  },
+  {
+   "frame": 1741,
+   "sound": "cup_clink_2",
+   "gain_db": -18,
+   "pan": 0.0,
+   "note": "S11 cup 2 rattles"
+  },
+  {
+   "frame": 1745,
+   "sound": "lamp_chain",
+   "gain_db": -22,
+   "pan": 0.0,
+   "note": "S11 pendant lamp chain creaks as it sways"
+  },
+  {
+   "frame": 1747,
+   "sound": "cup_table",
+   "gain_db": -18,
+   "pan": 0.1,
+   "note": "S11 cup 3 rattles"
+  },
+  {
+   "frame": 1760,
+   "sound": "cup_rattle",
+   "gain_db": -20,
+   "pan": 0.0,
+   "note": "S11 cups chatter"
+  },
+  {
+   "frame": 1775,
+   "sound": "cup_clink_1",
+   "gain_db": -21,
+   "pan": -0.1,
+   "note": "S11 last cup clink"
+  },
+  {
+   "frame": 1819,
+   "sound": "frame_scrape",
+   "gain_db": -15,
+   "pan": 0.2,
+   "note": "S11 picture frame scrapes the wall as it tilts"
+  },
+  {
+   "sound": "bed_birds",
+   "loop": true,
+   "start": 1895,
+   "end": 2170,
+   "gain_db": -30,
+   "pan": 0.2,
+   "note": "S12 morning outside the window",
+   "fade_in": 0.8,
+   "fade_out": 0.1,
+   "lowpass": 3000
+  },
+  {
+   "frame": 1900,
+   "sound": "chair_scrape",
+   "gain_db": -16,
+   "pan": 0.0,
+   "note": "S12 chair scrapes as Harold stands"
+  },
+  {
+   "frame": 2015,
+   "sound": "exhale_mouth",
+   "gain_db": -22,
+   "pan": 0.0,
+   "note": "S12 long sigh on 'miserable' (visible chest/shoulder drop)",
+   "dur": 1.6,
+   "fade_out": 0.5
+  },
+  {
+   "frame": 2042,
+   "sound": "box_creak",
+   "gain_db": -18,
+   "pan": 0.0,
+   "note": "S12 cardboard creak as the palms press the box"
+  },
+  {
+   "frame": 2050,
+   "sound": "box_rustle",
+   "gain_db": -18,
+   "pan": 0.0,
+   "note": "S12 box lifted off the table"
+  },
+  {
+   "frame": 2062,
+   "sound": "step_wood_2",
+   "gain_db": -17,
+   "pan": 0,
+   "note": "Owner foot plant on the floorboards/porch"
+  },
+  {
+   "frame": 2105,
+   "sound": "step_wood_2",
+   "gain_db": -17,
+   "pan": 0,
+   "note": "Owner foot plant on the floorboards/porch"
+  },
+  {
+   "frame": 2130,
+   "sound": "door_spring",
+   "gain_db": -19,
+   "pan": 0.2,
+   "note": "S12 screen door swings back on its spring (box brushed it)"
+  },
+  {
+   "frame": 2136,
+   "sound": "step_wood_2",
+   "gain_db": -17,
+   "pan": 0,
+   "note": "Owner foot plant on the floorboards/porch"
+  },
+  {
+   "sound": "bed_traffic",
+   "loop": true,
+   "start": 2160,
+   "end": 2470,
+   "gain_db": -24,
+   "pan": 0,
+   "note": "S13 highway traffic bed (traffic streams both ways)",
+   "fade_in": 0.15,
+   "fade_out": 0.3
+  },
+  {
+   "frame": 2165,
+   "sound": "step_conc_3",
+   "gain_db": -17,
+   "pan": 0.0,
+   "note": "S13 Harold on the concrete tunnel steps"
+  },
+  {
+   "frame": 2167,
+   "sound": "step_wood_2",
+   "gain_db": -17,
+   "pan": 0,
+   "note": "Owner foot plant on the floorboards/porch"
+  },
+  {
+   "frame": 2180,
+   "sound": "step_conc_1",
+   "gain_db": -17,
+   "pan": 0.0,
+   "note": "S13 Harold on the concrete tunnel steps"
+  },
+  {
+   "frame": 2192,
+   "sound": "step_wood_2",
+   "gain_db": -17,
+   "pan": 0,
+   "note": "Owner foot plant on the floorboards/porch"
+  },
+  {
+   "frame": 2195,
+   "sound": "truck_pass",
+   "gain_db": -15,
+   "pan": 0.0,
+   "note": "S13 DA KRAS truck crosses the lens",
+   "after": 2163
+  },
+  {
+   "frame": 2210,
+   "sound": "step_gravel_3",
+   "gain_db": -17,
+   "pan": -0.2,
+   "note": "S13 Harold on the gravel lot"
+  },
+  {
+   "frame": 2240,
+   "sound": "step_gravel_4",
+   "gain_db": -17,
+   "pan": -0.2,
+   "note": "S13 Harold on the gravel lot"
+  },
+  {
+   "frame": 2255,
+   "sound": "box_trunk_thud",
+   "gain_db": -15,
+   "pan": -0.2,
+   "note": "S13 box set into the trunk"
+  },
+  {
+   "frame": 2280,
+   "sound": "car_pass_b",
+   "gain_db": -18,
+   "pan": 0.4,
+   "note": "S13 car passes between him and the house"
+  },
+  {
+   "frame": 2310,
+   "sound": "car_pass_c",
+   "gain_db": -18,
+   "pan": -0.4,
+   "note": "S13 car passes"
+  },
+  {
+   "frame": 2350,
+   "sound": "car_pass_a",
+   "gain_db": -21,
+   "pan": 0.3,
+   "note": "S13 car passes"
+  },
+  {
+   "frame": 2382,
+   "sound": "exhale_nose",
+   "gain_db": -24,
+   "pan": 0.0,
+   "note": "S14 soft exhale (visible shoulder drop)",
+   "dur": 1.6,
+   "fade_out": 0.5
+  },
+  {
+   "frame": 2449,
+   "sound": "cloth_rustle",
+   "gain_db": -20,
+   "pan": 0.1,
+   "note": "S14 shirt rustle as the empty palm lifts"
+  },
+  {
+   "sound": "bed_traffic",
+   "loop": true,
+   "start": 2462,
+   "end": 2574,
+   "gain_db": -24,
+   "pan": 0,
+   "note": "S14 traffic bed swells as the camera cranes up",
+   "gain_end_db": -16,
+   "fade_in": 0.15,
+   "fade_out": 0.05
+  },
+  {
+   "frame": 2530,
+   "sound": "car_pass_a",
+   "gain_db": -15,
+   "pan": 0.0,
+   "note": "S14 car passes under the rising lens"
+  }
+ ]
 }

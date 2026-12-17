@@ -30,6 +30,12 @@ def copy_asset(coll_name, new_name, target_coll, src_lib=None):
         else:
             c.parent = root; c.matrix_parent_inverse = Matrix.Identity(4)
             c.matrix_basis = o.matrix_world.copy()
+    # remap object references (armature modifiers, constraints) from the source objects to their copies
+    for o, c in mp.items():
+        for md in c.modifiers:
+            if hasattr(md, 'object') and md.object in mp: md.object = mp[md.object]
+        for cn in c.constraints:
+            if hasattr(cn, 'target') and cn.target in mp: cn.target = mp[cn.target]
     return root, {c.name.split('__', 1)[1]: c for c in mp.values()}
 
 def wheel_objects(objs, coll_name):

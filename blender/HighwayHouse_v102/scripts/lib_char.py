@@ -3,16 +3,20 @@ import bpy, math
 from mathutils import Vector, Euler, Quaternion
 from lib import *
 
-def append_char(blend, coll_name, target):
+def append_char(blend, coll_name, target, rest_yaw=0.0, actions_blend=None):
     with bpy.data.libraries.load(blend, link=False) as (src, dst):
         dst.collections = [c for c in src.collections if c == coll_name]
-        dst.actions = [a for a in src.actions]
+        if not actions_blend: dst.actions = [a for a in src.actions]
+    if actions_blend:
+        with bpy.data.libraries.load(actions_blend, link=False) as (src, dst):
+            dst.actions = [a for a in src.actions if a.startswith(coll_name + '_')]
     c = bpy.data.collections[coll_name]
     target.children.link(c)
     rig = [o for o in c.all_objects if o.type == 'ARMATURE'][0]
     body = [o for o in c.all_objects if o.type == 'MESH' and o.data.shape_keys][0]
     root = bpy.data.objects.new(coll_name + '_ROOT', None); c.objects.link(root); root.empty_display_size = 0.3
-    rig.parent = root
+    rig.parent = root; rig.rotation_euler = (0, 0, math.radians(rest_yaw))
+    body = bpy.data.objects.get(coll_name + '_Body') or body
     return root, rig, body
 
 # ---------------- root motion: list of (frame, x, y, yaw_deg[, z]); yaw 0 = facing -Y (Tripo rest), +90 = facing +X
@@ -57,23 +61,23 @@ def strip(track, action, start, end=None, repeat=None, blend_in=0, blend_out=0, 
 
 # ---------------- face: shape key beats
 FACE_KEYS = ['eyes_wide', 'brows_up', 'brows_down', 'brows_angry', 'brows_sad', 'smile', 'smile_L', 'smile_R', 'frown',
-             'vis_A', 'vis_E', 'vis_O', 'vis_M', 'happy', 'sad', 'angry']
+             'vis_A', 'vis_E', 'vis_O', 'vis_M', 'happy', 'sad', 'angry', 'surprised', 'stubborn', 'annoyed', 'regret']
 EXPR = {
     'neutral': {},
     'content': {'smile': 0.25, 'happy': 0.1},
-    'friendly': {'happy': 0.85, 'smile': 0.6, 'brows_up': 0.35},
-    'sell': {'happy': 0.9, 'smile': 0.7, 'brows_up': 0.8, 'eyes_wide': 0.3},
-    'surprise': {'eyes_wide': 1.0, 'brows_up': 1.0, 'vis_O': 0.45},
+    'friendly': {'happy': 0.75, 'brows_up': 0.25},
+    'sell': {'happy': 0.9, 'brows_up': 0.6, 'eyes_wide': 0.2},
+    'surprise': {'surprised': 1.0},
     'suspicious': {'brows_down': 0.5, 'brows_angry': 0.3, 'frown': 0.2},
-    'stubborn': {'brows_angry': 0.6, 'brows_down': 0.6, 'frown': 0.55, 'vis_M': 0.5, 'angry': 0.35},
+    'stubborn': {'stubborn': 1.0},
     'disappointed': {'brows_sad': 0.7, 'brows_up': 0.3, 'frown': 0.45},
-    'proud': {'happy': 0.7, 'smile': 0.55, 'brows_up': 0.3},
+    'proud': {'happy': 0.6, 'brows_up': 0.3},
     'smug': {'smile_L': 0.7, 'smile': 0.3, 'brows_up': 0.25},
-    'annoyed': {'brows_angry': 0.8, 'brows_down': 0.4, 'frown': 0.65, 'angry': 0.5, 'vis_M': 0.3},
-    'angry': {'angry': 0.9, 'brows_angry': 0.9, 'frown': 0.6},
+    'annoyed': {'annoyed': 1.0},
+    'angry': {'angry': 0.9},
     'tired': {'sad': 0.35, 'brows_sad': 0.4, 'frown': 0.3},
-    'sad': {'sad': 0.8, 'brows_sad': 0.7, 'frown': 0.35},
-    'regret': {'sad': 1.0, 'brows_sad': 0.95, 'frown': 0.4, 'vis_M': 0.25},
+    'sad': {'sad': 0.85},
+    'regret': {'regret': 1.0},
     'sigh': {'sad': 0.6, 'brows_sad': 0.6, 'vis_O': 0.25},
 }
 def face_beats(body, beats, f_end):
@@ -104,9 +108,10 @@ def blinks(body, frames, dur=None):
 
 def auto_blinks(explicit, f0, f1, gap=(130, 210), seed=1):
     import random
-    rnd = random.Random(seed); out = sorted(set(explicit)); allf = list(out)
+    rnd = random.Random(seed); allf = list(explicit)
+    fr = [e if isinstance(e, int) else e[0] for e in explicit]
     f = f0 + 40
     while f < f1:
-        if all(abs(f - e) > 70 for e in out): allf.append(f)
+        if all(abs(f - e) > 70 for e in fr): allf.append(f)
         f += rnd.randint(*gap)
     return sorted(allf, key=lambda x: x if isinstance(x, int) else x[0])

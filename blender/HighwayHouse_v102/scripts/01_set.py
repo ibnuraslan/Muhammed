@@ -269,13 +269,21 @@ w = bpy.data.worlds.new('Sky'); sc.world = w; w.use_nodes = True; nt = w.node_tr
 bg = Nw['Background']
 tcw = Nw.new('ShaderNodeTexCoord'); sepw = Nw.new('ShaderNodeSeparateXYZ'); Lw.new(tcw.outputs['Generated'], sepw.inputs[0])
 # elevation gradient (HQ_V2_BRIEF, confirmed Dec 17): #5CCFF5 at the horizon -> #0E8FCF at ~37 deg up and above
-mr = Nw.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = 0.6
+mr = Nw.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = 0.32
 Lw.new(sepw.outputs['Z'], mr.inputs['Value'])
+# camera rays: also ramp with the frame height (horizon-ish 0.5 -> top 1.0) so the top of every frame reaches #0E8FCF
+sepwin = Nw.new('ShaderNodeSeparateXYZ'); Lw.new(tcw.outputs['Window'], sepwin.inputs[0])
+mrw = Nw.new('ShaderNodeMapRange'); mrw.inputs['From Min'].default_value = 0.45; mrw.inputs['From Max'].default_value = 1.0
+Lw.new(sepwin.outputs['Y'], mrw.inputs['Value'])
+mxv = Nw.new('ShaderNodeMath'); mxv.operation = 'MAXIMUM'
+Lw.new(mr.outputs[0], mxv.inputs[0]); Lw.new(mrw.outputs[0], mxv.inputs[1])
+class _Out: pass
+mr_out = mxv.outputs[0]
 SKY_TOP, SKY_BOT = '0E8FCF', '5CCFF5'   # top (zenith side), bottom (horizon)
 def ramp(top, bot):
     r = Nw.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
     e[0].position = 0.0; e[0].color = (*srgb(bot), 1); e[1].position = 1.0; e[1].color = (*srgb(top), 1)
-    Lw.new(mr.outputs[0], r.inputs[0]); return r
+    Lw.new(mr_out, r.inputs[0]); return r
 day = ramp(SKY_TOP, SKY_BOT)
 night = ramp('0B4F86', '2E86BF')     # darker blue version of the same gradient
 nv = Nw.new('ShaderNodeValue'); nv.name = 'NIGHT'; nv.outputs[0].default_value = 0.0

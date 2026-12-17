@@ -79,3 +79,32 @@ Conventions: metres, transforms applied, origin of the main body at ground centr
 | Object_112 | (7.15, -6.4, 2.1) | (0.72, 0.02, 2.01) | 1.09 | -Y |
 
 Note: windows on the +Y front wall at y=4.20 are the four tall porch windows (sill 1.09 m above ground = 0.45 m above the porch floor). Glass objects are joined into HOUSE_body; the positions above are measured before joining.
+
+## Set dressing kit
+
+File: `blender/HighwayHouse_v102/assets/assets_dress.blend`. Every asset is its own collection under the parent collection `DRESS` (excluded from the view layer); each holds one mesh object `<COLL>_body`. Same conventions as above: metres, transforms applied (location 0, scale 1), origin at ground centre (z=0 = base), front faces +Y, textures packed, materials restyled (roughness >= 0.45 on textured inputs / >= 0.5 on constants, normal maps <= 0.25, base-colour textures saturation x1.2). No readable text or logos. Contact sheet: `assets/assets_dress_sheet.jpg` (camera front-right, from +Y/+X).
+
+| Collection | L x W x H (m) [Y x X x Z] | Tris | Notes |
+|---|---|---|---|
+| BUSH_A | 1.40 x 1.40 x 1.00 | 496 | Stylized dome shrub, layered light-green leaf cards. |
+| BUSH_B | 1.64 x 1.57 x 1.00 | 988 | Round leafy shrub, darker green (pairs with BUSH_A for variety). |
+| HEDGE | 0.85 x 2.54 x 1.23 | 3,072 | Built here (procedural): trimmed hedge segment 2.5 m long along X, rounded edges, lumpy displacement, MAT_hedge (procedural greens + light bump). Tile along X every ~2.45 m. |
+| FLOWERBED | 0.88 x 2.00 x 0.70 | 5,188 | Brick planter 2.0 x 0.8 x 0.35 m (long along X) with 8 flower clumps (red/yellow/orange/blue) on the soil at z=0.30. |
+| FLOWERS | 0.50 x 0.49 x 0.40 | 644 | Single flower clump to scatter (CC0). |
+| GRASS_TUFT | 0.30 x 0.24 x 0.30 | 756 | Stylized grass clump for scattering. |
+| TREE_C | 4.48 x 4.52 x 11.00 | 5,627 | Pine/conifer, tall clean trunk, fairly sparse crown (alpha leaf cards). |
+| TREE_D | 5.33 x 6.69 x 10.00 | 7,413 | Birch, white trunk, alpha leaf cards. |
+| ROCK | 1.20 x 1.20 x 0.98 | 11,318 | Grey boulder. Scale freely (0.5-2x). |
+| MAILBOX | 0.50 x 0.25 x 1.20 | 2,072 | Classic US mailbox on a wooden post; door faces +Y (put +Y towards the road), red flag on the +X side. Embossed "US Mail" on the door painted out (colour, roughness and normal map). |
+| BENCH | 0.50 x 1.60 x 0.72 | 714 | Wooden park/garden bench, 1.6 m along X, seat faces +Y. |
+| NEIGHBOR_HOUSE_A | 4.90 x 9.58 x 5.50 | 3,152 | Small single-storey house, grey-green siding, dark shingle roof, 9.6 m along X; front door + picture window face +Y. For 80-200 m distance. |
+| NEIGHBOR_HOUSE_B | 11.43 x 8.47 x 8.50 | 26,875 | Two-storey blue farmhouse, white trim, covered porch + steps facing +Y. For 80-200 m distance. |
+| BARN | 8.22 x 15.71 x 8.00 | 464 | Weathered wooden barn, 15.7 m along X, big doors on +Y and on the -X gable end. |
+| CONE | 0.44 x 0.39 x 0.71 | 266 | Orange/white traffic cone with black base (texture a little scuffed). |
+| BARRIER | 0.60 x 3.00 x 0.81 | 804 | Concrete jersey barrier, 3.0 m long along X. Line them up every 3.0 m. |
+| SIGN_ROADWORK | 0.10 x 1.27 x 2.29 | 204 | Built here: orange diamond (0.9 m sides, centre 1.65 m) with black border and a worker-with-shovel pictogram, NO text, on a galvanised post. Face is +Y. |
+| DIRT_PILE | 4.20 x 4.50 x 1.50 | 2,506 | Mound of earth (photoscan sand pile, tinted brown, roughness 0.9). |
+| SITE_TRAILER | 2.47 x 6.00 x 2.45 | 5,197 | Grey/white site office container, 6 m along X, door + steps and windows on +Y. No text. |
+| PORTABLE_TOILET | 1.22 x 1.22 x 2.30 | 216 | Blue portable site toilet, door faces +Y. Green sponsor-logo panel recoloured to the body blue. |
+
+Skipped: GARDEN_FENCE (the existing FENCE in assets_v102.blend is already a white picket panel), PIPES/GRAVEL_PILE (the only usable gravel scan came in as a broken sliver; use DIRT_PILE scaled down + MAT_concrete/grey tint if gravel is needed).
