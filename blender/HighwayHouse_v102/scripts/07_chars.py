@@ -220,5 +220,27 @@ if H and os.path.exists(H['blend']):
     # hatchback parked on the outer lot (S13), trunk side toward him
     hb_root, _ = copy_asset('CAR_HATCH', 'LotCar', C_CH)
     if hb_root: hb_root.location = (H['lot_pos'][0] + 3.2, H['lot_pos'][1] + 1.0, 0); hb_root.rotation_euler = (0, 0, math.radians(180))
+
+# hair: the rigs' hair is solid curl geometry; texture-driven metallic + full normal strength gave dark spiky streaks
+# at preview spp (director, act1 review). Dielectric, softer roughness, light sheen, gentler normals, lifted value.
+def soft_hair(name):
+    m = bpy.data.materials.get(name)
+    if not m or not m.use_nodes: return
+    nt = m.node_tree; P = nt.nodes.get('Principled BSDF')
+    if P is None: return
+    for sock, val in (('Metallic', 0.0), ('Roughness', 0.62)):
+        for l in list(P.inputs[sock].links): nt.links.remove(l)
+        P.inputs[sock].default_value = val
+    P.inputs['Sheen Weight'].default_value = 0.35; P.inputs['Sheen Roughness'].default_value = 0.5
+    P.inputs['Specular IOR Level'].default_value = 0.35
+    nm = next((n for n in nt.nodes if n.type == 'NORMAL_MAP'), None)
+    if nm:
+        for l in list(nm.inputs['Strength'].links): nt.links.remove(l)
+        nm.inputs['Strength'].default_value = 0.35
+    tex = nt.nodes.get('TEX_color')
+    if tex:
+        hsv = nt.nodes.new('ShaderNodeHueSaturation'); hsv.inputs['Value'].default_value = 1.18
+        nt.links.new(tex.outputs['Color'], hsv.inputs['Color']); nt.links.new(hsv.outputs['Color'], P.inputs['Base Color'])
+for _hn in (ON + '_Hair', DN + '_Hair'): soft_hair(_hn)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print('CHARS_OK')
