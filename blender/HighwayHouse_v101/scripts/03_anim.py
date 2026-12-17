@@ -408,7 +408,8 @@ for f in range(2163, 2544, 6):
     sc.frame_set(f); c = car.matrix_world.translation.copy()
     u = max(0.0, min(1.0, (f-2300)/(2490-2300))); u = u*u*(3-2*u)
     near = c + Vector((4.6, -1.7, 1.6)); far = Vector((0, -6, 125))
-    loc = near.lerp(far, u); tgt = (c + Vector((0, 0, 1.0))).lerp(Vector((0, -1.5, 0)), u)
+    sv = max(0.0, min(1.0, (f-2290)/(2370-2290))); sv = sv*sv*(3-2*sv)   # turn onto the ring early: no empty frames
+    loc = near.lerp(far, u); tgt = (c + Vector((0, 0, 1.0))).lerp(Vector((0, -1.5, 0)), sv)
     cs10.location = loc; cs10.keyframe_insert('location', frame=f); tg10.location = tgt; tg10.keyframe_insert('location', frame=f)
 cs10.data.lens = 28; cams['S10'].data.lens = 30
 cams['S1'].data.lens = 30
