@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 540
+PlayResY: 960
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,30,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,1,2,30,30,300,1
+Style: Cred,DejaVu Sans,11,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,1,0,2,20,20,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.90,Cap,,0,0,0,,A HOUSE IN THE PATH
+Dialogue: 0,0:00:02.90,0:00:04.38,Cap,,0,0,0,,DEVELOPERS OFFERED HIM
+Dialogue: 0,0:00:04.38,0:00:07.23,Cap,,0,0,0,,MORE THAN $200,000 TO MOVE
+Dialogue: 0,0:00:07.23,0:00:08.68,Cap,,0,0,0,,HE REFUSED.
+Dialogue: 0,0:00:08.68,0:00:10.60,Cap,,0,0,0,,INSTEAD OF DEMOLISHING IT
+Dialogue: 0,0:00:10.60,0:00:13.13,Cap,,0,0,0,,BUILT THE HIGHWAY AROUND IT
+Dialogue: 0,0:00:13.13,0:00:15.00,Cap,,0,0,0,,THE ROAD SURROUNDED IT
+Dialogue: 0,0:00:15.00,0:00:16.82,Cap,,0,0,0,,A CONCRETE TUNNEL INSTALLED
+Dialogue: 0,0:00:16.82,0:00:18.23,Cap,,0,0,0,,JUST SO HE COULD
+Dialogue: 0,0:00:18.23,0:00:20.23,Cap,,0,0,0,,ENTER AND LEAVE HOME
+Dialogue: 0,0:00:20.23,0:00:22.83,Cap,,0,0,0,,AT FIRST, HE KEPT IT
+Dialogue: 0,0:00:22.83,0:00:24.73,Cap,,0,0,0,,THEN THE TRAFFIC STARTED
+Dialogue: 0,0:00:24.73,0:00:27.43,Cap,,0,0,0,,CARS PASSED DAY AND NIGHT
+Dialogue: 0,0:00:27.43,0:00:29.82,Cap,,0,0,0,,HEAVY TRUCKS, ENOUGH VIBRATION
+Dialogue: 0,0:00:29.82,0:00:31.48,Cap,,0,0,0,,TO MAKE THE HOUSE SHAKE
+Dialogue: 0,0:00:31.48,0:00:34.48,Cap,,0,0,0,,LIVING THERE BECAME MISERABLE
+Dialogue: 0,0:00:34.48,0:00:36.03,Cap,,0,0,0,,HE MOVED OUT ANYWAY
+Dialogue: 0,0:00:36.03,0:00:39.43,Cap,,0,0,0,,THE ROAD WAS ALREADY FINISHED
+Dialogue: 0,0:00:39.43,0:00:41.12,Cap,,0,0,0,,REGRETTED NOT ACCEPTING THE MONEY
+Dialogue: 0,0:00:41.12,0:00:42.90,Cap,,0,0,0,,WHEN HE HAD THE CHANCE

@@ -87,3 +87,17 @@ def pchip(xs, ys):
         h01 = -2 * t ** 3 + 3 * t ** 2; h11 = t ** 3 - t ** 2
         return h00 * ys[i] + h10 * h[i] * m[i] + h01 * ys[i + 1] + h11 * h[i] * m[i + 1]
     return f
+
+def gn_ids(o, mod='GN'):
+    ng = o.modifiers[mod].node_group
+    return {s.name: s.identifier for s in ng.interface.items_tree if getattr(s, 'in_out', '') == 'INPUT'}
+
+def gn_set(o, name, val, mod='GN'):
+    sid = gn_ids(o, mod)[name]
+    getattr(o.modifiers[mod].properties.inputs, sid).value = val
+
+def gn_key(o, name, frame, val=None, mod='GN', interp=None):
+    sid = gn_ids(o, mod)[name]
+    if val is not None:
+        getattr(o.modifiers[mod].properties.inputs, sid).value = val
+    o.keyframe_insert(f'modifiers["{mod}"].properties.inputs.{sid}.value', frame=frame)
