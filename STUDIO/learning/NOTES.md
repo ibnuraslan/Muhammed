@@ -213,3 +213,33 @@ proportions that amplify personality, simplicity).
   following the eyes). Our MPFB deform rig + one "face" custom-prop bone cannot be animated like this.
   Option for us: MPFB "default" skeleton -> MPFB can add a Rigify metarig ("rigify" rig) for the body;
   face stays shape-key + bone driven (ours) but gets proper controls.
+
+## CG Boost - 8 cinematic fundamentals (C-sAcPM0B6Q)
+1 Values/contrast: the highest contrast must sit on the point of interest (check in greyscale).
+2 Colour: analogous (mood, monochrome) vs complementary (subject pops; orange/teal, don't overuse).
+3 Depth: atmospheric gradient separates planes (e.g. horse vs mountain).
+4 Composition: balance (flip the image to check), psychological placement: look-room = open/sympathetic,
+  framed against the edge = closed/mysterious; tilt up = loneliness, tilt down = dread; an object between two
+  speakers = blocked communication.
+5 Lighting: key/fill/rim/top - light what matters for the story, darkness where it doesn't.
+6 Aspect & film tools: 2.39/21:9 is not automatically right for intimate drama (16:9 or even 4:3 frames faces
+  better); DOF, grain, vignette, bloom as storytelling tools; DOF to force the eye.
+7 Camera moves: default ease-in/ease-out screams "3D camera" -> make the start almost instant (shrink the first
+  key's bezier handle), a long ease-out at the end, slower overall + subtle shake.
+8 The 180 line: never jump across between cuts; cross only deliberately (via a neutral/medium shot or a
+  move on camera).
+
+## Polyfjord - Cinematic lighting (si7UAgvBd4Y)
+- Mindset: don't add light because it's dark; place light to create SHADOWS that describe form.
+- One big soft area light above and slightly BEHIND the subject (on the "outside", between subject and background)
+  = the cinema look: shoulder highlight like a cape of light, soft form shadows, bounce from the floor.
+  Light from the outside = mysterious/silhouette; light from the camera side ("inside") = flat, everything
+  revealed (headlights on a deer). Kill world light for contrast; rotate area lights so their 180-degree edge
+  doesn't show on the backdrop.
+
+## David Kohlmann - Realistic camera animation (E2jnT7dUWAM)
+- Move types: path (dolly/drone; camera parented to an empty on a Follow Path for an arm), handheld "fake
+  cameraman" via walk navigation + auto-key then smooth (Key > Density/Sample/Smooth Gaussian), attached cam,
+  freestyle with few keys. Track-To with keyed influence. Long lens compresses, short lens widens/depth.
+- Shake: Camera Shakify add-on (free) presets, or Noise modifiers with offset per axis + restricted frame range.
+- DOF on the subject, motion blur for speed; comp: lens distortion, ellipse vignette, exposure, grain.
