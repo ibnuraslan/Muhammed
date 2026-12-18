@@ -1,0 +1,4 @@
+# Main character v3 (client approved), first look renders, Dec 18 2026
+- Model: Tripo text-to-model 01a28b31-efd3-79d6-b94d-4b79a4c9f52e (HD v3.5), GLB export 01a28b44-1174-7dd0-a5b8-c5f751073ca7 at 4096. It was split by `tripo_static.py` (skin / eyes / hair / shirt / trousers / footwear, checked with a colour-ID render) and shaded with `zack_look.py` skin v2. Tripo textures are used as is (no albedo tint). Cloth roughness is at least 0.72 (matte). Aqua glow only.
+- `v3_face_75mm_720x1280.png`: 75 mm, 0.85 m, 128 spp. `v3_hero_540x960.png`: 75 mm full body, 128 spp.
+- Self-check: the cloth is matte; the shirt's mottled light patches are in the Tripo albedo. The eyes have a catchlight, but the frame-right iris looks slightly milky (painted texture) and the lids are reddish (albedo). The HAIR still reads glossy and sculpted: that is the next fix. There are a few tiny hair-tip spikes (Tripo geometry). No other artefacts.

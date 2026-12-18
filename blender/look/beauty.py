@@ -48,8 +48,8 @@ elif shot == 'closeup':
     LS.compositor(True, res)
 elif shot == 'face':
     LS.world_soft()
-    tgt = E + Vector((0, 0, -0.035))
-    cam_at(22, E.z + 0.01, 0.62, tgt, 75)
+    tgt = E + Vector((-0.02, 0, -0.05))
+    cam_at(18, E.z + 0.0, 0.85, tgt, 75)
     LS.light_rig(E, key_az=30, key_el=24)
     LS.compositor(True, res)
 elif shot == 'env':
