@@ -24,11 +24,14 @@ Reused from ToucanBeak_v009 (same files, same credits):
 - **Modular Chain Link Fence Set** by FrodoUndead (CC BY 4.0), https://sketchfab.com/3d-models/bd85a8005ff0403cab2f1e9845016b8f. Not visible in v103 (enclosure fence removed).
 - **Wood Stick 03** by 3dhdscan (CC BY 4.0), https://sketchfab.com/3d-models/1c3f0b7635e342f2bf3789a6bae48b1d. Not visible in v103 (the outdoor log is replaced by the river rocks).
 
-## Poly Haven models (CC0), polyhaven.com
-- **Dead Tree Trunk 02** by Jenelle van Heerden, Rico Cilliers: the dead limb in S1; its bark (box-mapped) on the eagle's driftwood perch.
-- **Island Tree 02** by Rob Tuytel, Rico Cilliers: the tree behind the opening (S1) and on the far river bank (S9).
-- **Namaqualand Boulder 02** by Greg Zaal, Rico Cilliers: the river rock under the perch and far-bank rocks (S9).
-- **Boulder 01** by Rico Cilliers: the rock ledge the trout lies on and far-bank rocks (S9).
+## Poly Haven assets (CC0), polyhaven.com
+- **Island Tree 02** (Rob Tuytel, Rico Cilliers): the leafy tree the eagle perches in (S1), the trees on the hills and along the river (S1, S9).
+- **Dead Tree Trunk 02** (Jenelle van Heerden, Rico Cilliers): the thick limb under the perch (S1); its bark, box-mapped, on the eagle's driftwood perch.
+- **Namaqualand Boulder 02** (Greg Zaal, Rico Cilliers), **Boulder 01** (Rico Cilliers), **Rock Moss Set 01** (Kless Gyzen): river rocks, the eagle's rock, the fish ledge and its boulder (S9).
+- **Namaqualand Stones 01** (Greg Zaal, Jenelle van Heerden): stones along the waterlines (S9).
+- **Shrub 01** (Rico Cilliers), **Grass Bermuda 01** (Rico Cilliers): bushes and grass tufts (S1, S9).
+- Textures: **Leafy Grass** (Charlotte Baglioni) for the hills and banks, **River Small Rocks** (Rob Tuytel, Rico Cilliers) for the pebble banks, **Brown Mud Rocks 01** (Rob Tuytel) for the mud band and river bed.
+- HDRI: **Meadow 2** (Sergej Majboroda), lighting only (the camera sees the composited gradient sky).
 
 ## Textures and HDRI: Poly Haven, CC0
 - Forest Slope HDRI (Andreas Mischok, as the framed photo prints), Brown Mud Leaves 01, Forest Leaves 02, Metal Plate, Rough Wood (Rob Tuytel), Plastered Wall 02 (Charlotte Baglioni), Brushed Concrete (Dario Barresi, Dimitrios Savva). All from polyhaven.com.
@@ -38,7 +41,7 @@ Reused from ToucanBeak_v009 (same files, same credits):
 - Gloved forearms in the macros: MPFB2 / MakeHuman system assets (CC0), masked to forearm + hand, blue nitrile material.
 
 ## Procedural (made in the build scripts)
-Bullet, keratin shards, feathers, the fracture caps and mouth of the beak, eyeballs and lids, the putty mould and its press/smooth states, steel dish and stand, pin, print head nozzle and rails, CAD screen, glue bead, river water surface.
+Bullet, keratin shards, feathers, the fracture caps and mouth of the beak, eyeballs and lids, the putty mould and its press/smooth states, steel dish and stand, padded perch block, pin, print head nozzle and rails, CAD screen, glue bead, terrain/hills, river water, foam rings, reed clumps, scrub sleeves.
 
 ## Video description block (CC BY attribution)
 ```
@@ -61,7 +64,7 @@ Bullet, keratin shards, feathers, the fracture caps and mouth of the beak, eyeba
 "Modular Chain Link Fence Set" by FrodoUndead (https://sketchfab.com/3d-models/bd85a8005ff0403cab2f1e9845016b8f) is licensed under CC BY 4.0.
 "Wood Stick 03" by 3dhdscan (https://sketchfab.com/3d-models/1c3f0b7635e342f2bf3789a6bae48b1d) is licensed under CC BY 4.0.
 "Bald Eagle" by Alauddin_Rabbi (https://sketchfab.com/3d-models/bald-eagle-43402bac773e47a7803c5ce4f0aca878) is licensed under CC BY 4.0.
-Trees, rocks, textures: Poly Haven (CC0). Gloved forearms: MakeHuman/MPFB (CC0).
+Trees, rocks, plants, textures, HDRI: Poly Haven (CC0). Gloved forearms: MakeHuman/MPFB (CC0).
 ```
 
 ## Sound (preview only)

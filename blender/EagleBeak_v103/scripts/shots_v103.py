@@ -783,8 +783,8 @@ def shot78():
     cam_key(1160, SF8 + SIDE * 0.46 + bd * 0.02 + UP * 0.07, SF8 + bd * 0.05, 45, 13)
     cam_key(1200, SF8 + SIDE * 0.34 - bd * 0.01 + UP * 0.06, SF8 + bd * 0.03, 45, 13)
     cam_key(1243, SF8 + SIDE * 0.27 - bd * 0.02 + UP * 0.05, SF8 + bd * 0.015, 45, 13)
-    cam_key(1300, SF8 + SIDE * 0.22 + bd * 0.08 + UP * 0.02, SF8, 45, 13)
-    cam_key(1388, SF8 + SIDE * 0.20 + bd * 0.22 - UP * 0.04, SF8 - bd * 0.02, 45, 13)      # low arc toward the front
+    cam_key(1300, SF8 + SIDE * 0.22 + bd * 0.05 + UP * 0.07, SF8, 45, 13)       # (a lower key put the glue hand in silhouette)
+    cam_key(1388, SF8 + SIDE * 0.30 + bd * 0.10 + UP * 0.06, SF8 - bd * 0.02, 45, 13)
     key_windows(rigA, []) if False else None
     return dict(pin=pin, bead=bead)
 
