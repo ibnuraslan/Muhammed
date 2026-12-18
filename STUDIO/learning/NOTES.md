@@ -648,3 +648,28 @@ proportions that amplify personality, simplicity).
   - lead the audio by 1–2 frames
   - output an NLA strip per line
   - zero the eye and neck weights on the face; teeth and tongue weighted to head or jaw
+
+## Effects batch (Ryan King fire and fluid, Blender Guru glass, CG Boost weather, Aneesh cloth, LevelUp crowds)
+- **Fire:** Flow (Fire/Inflow) + a tight Domain (res 60 to preview, 250 final; Adaptive Domain). Shading: Volume Info Flame → ColorRamp → emission × 30, then Fog Glow (threshold about 0). **For us:** skip the volume sim on the CPU; use flame cards or Grease Pencil with the same ramp × emission and glow, and slow, linear noise-offset animation.
+- **Fluid:** liquid domain res 200 takes hours. Keyframe Use Flow for pours; viscosity 0.02 = honey. **For us:** Grease Pencil, displaced planes, or a low-res sim with toon shading; time splash sound effects in the animatic.
+- **Glass smash:** Cell Fracture driven by **hand-drawn Grease Pencil crack strokes**, no recursion, rigid bodies with breakable constraints, an animated bullet handing off velocity, debris particles and dust. Swap intact → broken at the impact frame. **For us:** 3D chunks plus drawn 2D debris and dust.
+- **Weather (EEVEE):**
+  - Snow: particle frame start −200, gravity weight 0.05, Wind + Turbulence fields (strength 6).
+  - Rain: drops aligned to velocity.
+  - Sandstorm: children particles + strong turbulence.
+  - **For us:** painted alpha cards, render as their own view layer.
+- **Cloth:** gap from the body, Solidify after the sim, rest-pose preroll, pin group ~0.5, simulate inside → out. **For us:** skin the clothes to the rig, then a light, heavily pinned cloth pass or corrective shape keys.
+- **Crowds:** bake an animated character in a GN Bake node, Instance on Points with Pick Instance, index = random(frame − offset), hue from Object Info Random (quantise it to our palette).
+
+## Grease Pencil basics (Micah Buzan, tuat555)
+- A Noise modifier (position ~0.1–0.15) gives automatic line boil; limit it to an FX layer.
+- Separate Grease Pencil objects at different depths give parallax.
+- Keys on twos at 12 fps; the Interpolate tool for inbetweens; Time Offset modifier (custom range) for looping FX.
+- Duplicate Empty Keyframes makes a fill layer; fills unlit (Use Lights off) so the colours stay exact.
+- Fill guides (Alt-drag) split cel-shade areas.
+
+## Krita — complete tutorial (sociamix)
+- Quick concept work: lasso + Backspace fill; Ctrl+T perspective/warp/liquify; assistants with snapping; H to mirror-check the view.
+- Painting: greyscale → Color-mode layers → **Gradient Map** for a mood palette; low-opacity Overlay colour noise; textured brushes sampled from the underlying colour; textured-eraser edges; Mean Removal grain.
+- Light rules: the light side is brighter than the reflected light; core shadow, contact (occlusion) shadow, cast shadow. Shape language: circle (cute), square (stable), triangle (aggressive).
+- For us: Krita for storyboards, value thumbnails and painted albedo; Grease Pencil, not Krita, for animation.
