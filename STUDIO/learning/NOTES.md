@@ -583,3 +583,23 @@ proportions that amplify personality, simplicity).
 - Minimum distance stops instances intersecting; a Transform offset corrects any shift.
 - Duplicate the frame for a second scatter set (rocks), then Join Geometry. Label and colour each frame.
 - For us: use this for the palace floor debris, banners and crowd placeholders.
+
+## SharpWind — full compositor course (summary)
+- Work order: glare (three outputs) → mist fog (Mist pass mixed with a fog colour, strength set by a Multiply) → grade (Color Balance LGG: lift blue, gain orange; Hue Correct; curves) → fake light bleed (big blurred ellipse, Add pink) → Lens Distortion with Fit and minimal dispersion → vignette → fake DOF (Defocus with Z → Map Range → ramp, Z-scale about 100).
+- Passes: Diffuse, Glossy and Transmission, each (Direct + Indirect) × Color. Cryptomatte to recolour without re-rendering; AO multiplied in; light groups to re-light in post.
+- Save Multilayer EXR (Half, DWAA) and composite later, so notes from review don't mean a re-render. Indirect-only layers and the denoise node are Cycles-only.
+- For us: render beauty + Mist/Z/Crypto/AO to EXR, comp as a second bpy pass; mist fog instead of volumes on CPU; Mix inputs always A = base, B = overlay.
+
+## FlippedNormals — intro to compositing
+- Render EXR (HDR values above 1 so Glare fires; 8-bit bands). Half float for most passes; Cryptomatte needs full float. Image sequences survive crashes. File Output paths must be separate.
+- Order: background (Alpha Over, check premultiplication) → selective glare through a Cryptomatte mask → tinted mist Added → glows composited with **Add** (keeps brightness) → curves/Hue Correct → vignette (blur about 500, Multiply) → gradient overlay at about 0.01 to lift pure black → lens dirt (Screen, edge-masked) → Lens Distortion (about 0.01) → grain (Color Dodge 0.5).
+- Rule: no pure black or pure white; colour the shadows. That suits the Arcane look.
+- Put node groups in labelled, coloured frames (Shift+P).
+
+## Blender Studio — editorial workflow
+- Folders: svn (the .blend files), shared (big media: playblasts, frames), local (Blender build and add-ons, the same for everyone).
+- The edit .blend (VSE) is the master. Metastrip per shot → Kitsu → Shot Builder makes anim files with linked/overridden characters, a camera rig, the previs and an "anim output" collection. The lighting file links only that output collection.
+- Playblasts go into versioned folders; the strip's up-arrow switches to the newest version. Final renders go into timestamped folders (EXR + JPEG + MP4) and are promoted into the edit through Render Review.
+- Shot numbers go up in 10s; shots start at frame 101 for handles; retimes are pushed back to the shot files. Grading is per shot in comp.
+- Delivery: a PNG sequence plus separate audio, muxed with ffmpeg, so a fix only re-renders the frames that changed.
+- For us: an edit .blend drives each shot file's frame range; one file per shot per task; versioned render folders; ffmpeg mux.
