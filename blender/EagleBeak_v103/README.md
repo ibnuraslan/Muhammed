@@ -2,7 +2,8 @@
 
 Built from the v102 package (branch `claude/c21-eagle-v102`, folder `blender/EagleBeak_v102/`, kept untouched) and the v101 set,
 timed directly to the client VO: **frames 1–1735, 60 fps (28.9 s)**. Beats: `TIMING.md`. Render sheet: `SETTINGS.md`. Credits: `CREDITS.md`.
-Preview: `preview/EagleBeak_v103_preview.mp4` (540×960, 60 fps, every frame rendered, VO + CC0 SFX + 3–5-word captions).
+Preview: `preview/EagleBeak_v103_preview.mp4` (540×960, 60 fps, every frame rendered, VO + CC0 SFX + client-style captions).
+2K: `preview/EagleBeak_v103_2K.mp4` (1440×2560 lanczos + unsharp upscale of the same frames, captions drawn after the scale, 87.5 MB).
 
 ## Client notes on v102 → what v103 does
 Later rounds on v103 (look sheets): sky colours measured from the client's reference (#2CD3D9 → #B8D8E0); S1 a full leafy tree
@@ -31,8 +32,13 @@ inpainted out; an opaque white feather coat (no specks); varied camera sides and
 
 ## Checks (final file, every frame)
 - **Watched** start to finish on contact pages of every 5th frame of the delivered preview (and moving clips of S9).
-- **Preview**: 1735 frames, 540×960, 60 fps CFR, 28.92 s, VO + 27 CC0 SFX cues (river bed in S9) + 3–5-word captions.
-  mpdecimate: **0** dropped/duplicate frames, both on the raw frames and on the delivered MP4. Frame stamp off.
+- **Preview**: 1735 frames, 540×960, 60 fps CFR, 28.92 s, VO + 27 CC0 SFX cues (river bed in S9) + captions in the client's fixed style
+  (`scripts/captions_v103.py`: Montserrat ExtraBold, all lowercase, 2–4 words on one line, px = H×0.034, white with a 1 px dark stroke and
+  a soft drop shadow, centred, top at y = H×0.765). **2K**: 1440×2560, same 1735 frames, 87.5 MB.
+  mpdecimate: **0** dropped/duplicate frames on the raw frames, the preview MP4 and the 2K MP4. Frame stamp off.
+- Late fixes: S2's low shot is now a front-3/4 at beak level with the white plumage dimmed for f300–424 only (`s2_plumage_dim`), so the
+  head no longer blows out against the ceiling light; S4 pulls back 15 % with a small arc so the near glove never covers the lens
+  (≥ 149 mm from it); S4's camera runs 590→700 as one move, with no near-stop at f640.
 - **Style check** (`blender/style/style_check.py`): PASS 5/5 (saturation 0.394, vivid 0.433, contrast 0.205, highlights 0.119, cool sky 90 %).
 - **Contact QA** (`scripts/contact_qa_v103.py`; the model's beak pieces are open shells, so they are capped before the ray-parity test):
   - prosthetic seat gap: **0 mm**; meat: 0.
@@ -46,7 +52,6 @@ inpainted out; an opaque white feather coat (no specks); varied camera sides and
 
 ## Known limits
 - In S9's high wide the water reads as a fairly dark green from above (ripples and reflections are subtle at that angle).
-- S2's low front close-up shows the eagle's face head-on, a less familiar view of a bald eagle.
 - The vets' gloved arms carry scrub sleeves to the frame edge; their bodies are never shown in the macros.
 
 ## Rebuild
@@ -57,5 +62,5 @@ EAGLE103=<eagle103.blend from scripts/prep_eagle103.py> PH_DIR=<folder of Poly H
 Poly Haven assets: `blender/pipeline/fetch_polyhaven.py <dir> 1k island_tree_02 dead_tree_trunk_02 boulder_01 namaqualand_boulder_02
 rock_moss_set_01 namaqualand_stones_01 shrub_01 grass_bermuda_01 leafy_grass river_small_rocks brown_mud_rocks_01 meadow_2`.
 The delivered file is that build plus the look-fix passes that are now functions in the scripts (`whiten_under_plumage`,
-`recolour_stray_cards`, `plumage_opaque`, `plumage_no_shadow`, `river_water_detail`, `trout_skin`, `glue_subtle`); a fresh build runs them
+`recolour_stray_cards`, `plumage_opaque`, `plumage_no_shadow`, `s2_plumage_dim`, `river_water_detail`, `trout_skin`, `glue_subtle`); a fresh build runs them
 directly. Budget about 60 min for a build on 4 CPU cores.

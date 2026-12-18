@@ -271,6 +271,28 @@ def plumage_no_shadow(E):
         nt.links.new(mx.outputs[0], out.inputs["Surface"]); n += 1
     return n
 
+def s2_plumage_dim(E, k=0.62, f0=300, f1=424):
+    """S2 low front-3/4 shot (f300-424): the white head plumage against the bright ceiling light read as a blown-out blob.
+    A keyed multiply (CONSTANT, only inside f0-f1) dims the white feather / body base colour there; every other frame is untouched."""
+    n = 0
+    for m in E.data.materials:
+        if not m or not any(t in m.name for t in ("White_feather", "Body")) or "s2_expo" in m.node_tree.nodes: continue
+        nt = m.node_tree; b = [x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'][0]; bc = b.inputs["Base Color"]
+        if not bc.links: continue
+        src = bc.links[0].from_socket
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.name = "s2_expo"
+        nt.links.new(src, mx.inputs[6]); mx.inputs[7].default_value = (k, k, k, 1); nt.links.new(mx.outputs[2], bc)
+        fac = mx.inputs["Factor"]
+        for f, v in ((1, 0.0), (f0 - 1, 0.0), (f0, 1.0), (f1, 1.0), (f1 + 1, 0.0)):
+            fac.default_value = v; fac.keyframe_insert("default_value", frame=f)
+        for l in nt.animation_data.action.layers:
+            for s_ in l.strips:
+                for cb in s_.channelbags:
+                    for fc in cb.fcurves:
+                        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+        n += 1
+    return n
+
 def whiten_under_plumage(E, reach=0.02):
     """the white feather cards use their texture's alpha: through the gaps between cards the body texture showed as dark
     crack lines on the white head. The body texture under the whole white head/neck is painted head-white."""

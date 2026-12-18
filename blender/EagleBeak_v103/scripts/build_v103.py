@@ -555,9 +555,10 @@ def shot2():
     cam_key(240, sh2 - toE * 0.26 + UP * 0.08 + lat * 0.07, tgt2, 45, 6)
     cam_key(299, sh2 - toE * 0.22 + UP * 0.08 + lat * 0.10, tgt2, 45, 6)
     bkf = DEF("head", 330) @ STUMP_FRONT
-    cam_key(300, bkf + FWD * 0.30 + SIDE * 0.12 - UP * 0.10, bkf - FWD * 0.02 + UP * 0.01, 40, 10)    # low front close-up, looking up
-    cam_key(360, bkf + FWD * 0.27 + SIDE * 0.04 - UP * 0.11, bkf - FWD * 0.02 + UP * 0.01, 40, 10)
-    cam_key(424, bkf + FWD * 0.30 - SIDE * 0.10 - UP * 0.08, hc(410), 40, 10)
+    BT2 = bkf - FWD * 0.035 + UP * 0.005                                # front-3/4 close-up at beak level (a head-on, looking-up
+    cam_key(300, bkf + FWD * 0.24 + SIDE * 0.20, BT2, 40, 10)           # view blew the white head out against the ceiling light)
+    cam_key(360, bkf + FWD * 0.22 + SIDE * 0.24 + UP * 0.01, BT2, 40, 10)
+    cam_key(424, bkf + FWD * 0.24 + SIDE * 0.28 + UP * 0.03, BT2, 40, 10)
     return dict(meat=meat, bowl=bowl, grip=gl)
 
 # ================================================================== S3: rescuers (425-514): v101 camera + cast kept

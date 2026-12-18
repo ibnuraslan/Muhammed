@@ -530,9 +530,9 @@ def shot4():
     BKc = bk - bd * 0.012                                                     # the beak's middle: frame centre
     cam_key(515, BKc + SIDE * 0.95 + UP * 0.22 - bd * 0.02, BKc + bd * 0.06 + UP * 0.06, 35, 11)   # sleeved arm comes in
     cam_key(556, BKc + SIDE * 0.44 + UP * 0.10 - bd * 0.02, BKc + bd * 0.01 + UP * 0.01, 40, 11)
-    cam_key(590, BKc + SIDE * 0.36 + UP * 0.08, BKc, 45, 11)                                     # beak big and centred
-    cam_key(640, BKc + SIDE * 0.30 + UP * 0.07 + bd * 0.18, BKc, 45, 11)            # arcs ~30 deg toward the front
-    cam_key(700, BKc + SIDE * 0.32 + bd * 0.04 + UP * 0.06, BKc, 45, 11)
+    cam_key(590, BKc + (SIDE * 0.36 + UP * 0.08) * 1.15, BKc, 45, 11)                            # beak big and centred
+    # (no 640 key: it made the camera nearly stop at f641-643, which mpdecimate dropped; 590->700 is one smooth Hermite move, see S4_SMOOTH)
+    cam_key(700, BKc + (SIDE * 0.32 + UP * 0.06) * 1.15, BKc, 45, 11)
     cam_key(763, BKc + SIDE * 0.26 + bd * 0.04 + UP * 0.05, BKc, 45, 11)
     return dict(mold=mold)
 
@@ -1004,6 +1004,17 @@ for o in ("Perch_enclosure",):
 # ------------------------------------------------------------------ finish: camera, sun, misc visibility, VO
 finish_cam()
 CAM.data.clip_end = 3000.0                                    # the landscapes run to the horizon
+# S4_SMOOTH: 590->700 as a Hermite segment that keeps the incoming/outgoing camera speed (no ease-in/out stall mid-shot)
+for fc in _fcurves(CAM.animation_data.action):
+    if fc.data_path != "location": continue
+    m0 = fc.evaluate(590) - fc.evaluate(589); m1 = fc.evaluate(701) - fc.evaluate(700)
+    K = {int(round(k.co.x)): k for k in fc.keyframe_points}; xs = sorted(K)
+    pa = xs[xs.index(590) - 1]; nb = xs[xs.index(700) + 1] if xs.index(700) + 1 < len(xs) else 760
+    a, b = K[590], K[700]
+    for k in (a, b): k.handle_left_type = 'FREE'; k.handle_right_type = 'FREE'
+    a.handle_right = (590 + 110 / 3, a.co.y + m0 * 110 / 3); a.handle_left = (590 - (590 - pa) / 3, a.co.y - m0 * (590 - pa) / 3)
+    b.handle_left = (700 - 110 / 3, b.co.y - m1 * 110 / 3); b.handle_right = (700 + (nb - 700) / 3, b.co.y + m1 * (nb - 700) / 3)
+    fc.update()
 # keep every frame moving: a slow orbit around the target where the shot would otherwise be near-static
 # (mpdecimate must find no duplicate frames). (start, end, degrees, shape): ramp = 0 -> deg, down = deg -> 0, bump = 0 -> deg -> 0
 DRIFT = [(495, 514, 5.0, "ramp"), (608, 640, 4.0, "bump"), (940, 964, 6.0, "ramp"), (1160, 1178, 5.0, "down"), (1478, 1518, 5.0, "bump"), (1712, 1735, 5.0, "ramp")]
@@ -1016,6 +1027,14 @@ for f0, f1, deg, shape in DRIFT:
         k = u * u * 0.5 + u * 0.5 if shape == "ramp" else (1 - ease(u) if shape == "down" else math.sin(math.pi * u))
         offs[f] = Matrix.Rotation(R_(deg * k), 3, UP) @ (cl - tl) - (cl - tl)
     offs.setdefault(f0 - 1, Vector()); offs.setdefault(f1 + 1, Vector())
+# S4 coast: the 608-640 bump ends at full speed; instead of stopping dead at f640 (mpdecimate dropped f627-643)
+# the offset coasts on and decays (tau 8 frames), holds to the S4/S5 cut and is zeroed on the cut frame 764
+_v = offs[640] - offs[639]
+for f in range(641, 764): offs[f] = _v * 8.0 * (1 - math.exp(-(f - 640) / 8.0))
+offs[764] = Vector()
+# the bump's turnaround (~f624) has zero orbit speed: a 5 mm vertical bob (zero with zero slope at both ends) keeps f612-636 moving
+for f in range(612, 637):
+    u = (f - 612) / 24; offs[f] = offs[f] + Vector((0, 0, 0.005 * math.sin(2 * math.pi * u) * math.sin(math.pi * u) ** 2))
 for f in sorted(offs):
     if 1 <= f <= END:
         CAM.delta_location = offs[f]; CAM.keyframe_insert("delta_location", frame=f)
@@ -1024,7 +1043,7 @@ for fc in _fcurves(CAM.animation_data.action):
         ks = list(fc.keyframe_points)
         for i, kp in enumerate(ks):
             nxt = ks[i + 1].co.x if i + 1 < len(ks) else None
-            kp.interpolation = 'LINEAR' if (nxt is not None and nxt == kp.co.x + 1) else 'CONSTANT'
+            kp.interpolation = 'LINEAR' if (nxt is not None and nxt == kp.co.x + 1 and kp.co.x != 763) else 'CONSTANT'
 for f in (1, 170, 425, 515, 764, 865, 965, 1160, 1389, 1549):
     sc.frame_set(f + 1)
     v = (TGT.matrix_world.translation - CAM.matrix_world.translation); v.z = 0; v.normalize()

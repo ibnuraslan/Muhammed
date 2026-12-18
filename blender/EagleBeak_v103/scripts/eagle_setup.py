@@ -72,6 +72,7 @@ print("WHITEN_UNDER_PLUMAGE faces", whiten_under_plumage(E, reach=0.035))
 print("STRAY_CARDS", recolour_stray_cards(E))
 print("PLUMAGE_OPAQUE", plumage_opaque(E))
 print("PLUMAGE_NO_SHADOW", plumage_no_shadow(E))
+print("S2_PLUMAGE_DIM", s2_plumage_dim(E))
 RIG = build_rig(E, BF)
 for _o in (PERCH_BRANCH, PERCH_ROCK):
     _mw = _o.matrix_world.copy(); _o.parent = RIG; _o.matrix_parent_inverse = RIG.matrix_world.inverted(); _o.matrix_world = _mw
