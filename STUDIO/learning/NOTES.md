@@ -435,3 +435,21 @@ proportions that amplify personality, simplicity).
   on screen; keys only the key poses first (Insert Keyframe > Whole Character), checks each pose against the
   sheet, then breakdowns; Individual Origins pivot to rotate several limbs; mirrored pose paste (Ctrl+Shift+V) for
   the opposite step.
+
+## Pierrick Picaut - Stylised 2D VFX with Grease Pencil (jJyP5pLJxqk)
+- Arcane / Riot cinematics mix hand-drawn 2D FX with 3D. GP setup: auto-key ON, MATERIAL colour mode (easy recolour
+  later), pressure off for solid shapes, draw in STROKE view with onion skin then check FILL (fill alpha 1),
+  AUTO-MERGE vertices ON (clean closed shapes), draw on a fixed front/side plane (reusable, survives camera
+  changes) except camera-parented FX; disable "Use Lights" on GP (pick solid colours from the environment).
+- Design rules: SHARP = fast, ROUND = slow; three detail sizes (big/medium/small, cut big shapes with smaller);
+  ODD numbers of branches (3, 5, 7); avoid twinning/symmetry; long confident strokes; warm up 30 min.
+- Animation: timing (when; e.g. delay the rock split after the hit) vs spacing (how fast); explosions on ONES
+  with big spacing along the direction, then slow down by smaller spacing AND holding longer (twos, threes,
+  fours...); fake wind by more spacing on one side.
+- Shadow layer masked by the main shape (layer masks; disable onion skin on the masking layer to see it), shadows
+  that describe volume inside the shape; HOLDOUT material layer to cut holes; NEGATIVE/FLASH frame (inverted
+  silhouette, held 2 frames) on impacts; glow filter in Colour mode with the exact material colour copied (Ctrl+C)
+  so it only affects that colour; keep filters subtle; cast shadow = duplicated GP rotated to the floor, black
+  colour filter, lattice deform.
+- For us: fire/torch flames, smoke, sparks, dust, blood/impact for Film 002 should move toward drawn 2D FX on 12s
+  layered over 3D (as in Arcane), with these design rules; our fx_fire is procedural 3D.
