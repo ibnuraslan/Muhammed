@@ -555,3 +555,24 @@ proportions that amplify personality, simplicity).
   camera moves keyed and set to LINEAR (he prefers uniform speed for camera); DOF focus-distance pull keyed from
   0.1 m to 10 m as a rack-focus opening.
 - (CG Boost's note above prefers asymmetric eases over linear/default for cameras - use per shot.)
+
+## 3D Tudor — Japanese Street (trailer only; full course paid)
+- Order of work: references → blockout → modular facades → UVs → stylised materials + decals → foliage → lighting, shaping shadows → compositing.
+- Lesson for us: build the antechamber/throne room as a modular kit (walls, pillars, doors) after a grey blockout checked through the shot camera.
+
+## Polygonartist — landscape course: fog, mist, compositing
+**Fog (volumetrics)**
+- Background fog: one big cube around the far set, displayed as wire. Principled Volume. Density = noise (scale 30, detail 15, roughness 0.5, distortion 1.3) → colour ramp → multiply by a tiny value (0.0003). Keep the fog thin so the set detail still shows.
+- Ground mist: a flat cube (300×300×20 m) just above the ground. Volume Scatter + Volume Absorption mixed, same warm colour. Two noise layers (large shapes plus fine detail, distortion 2 and 6) → ramps → density. Mapping Z scale 0.3 flattens the clouds into layers.
+- Animate the mist by keyframing the 4D noise W value with linear interpolation. Several duplicate cubes, each with its own material copy and scales, taper from large to fine.
+- Keep volumes tight around what the camera sees: volume size costs render time. Put them in a "volumetrics" collection.
+- For us (EEVEE): use volume fog for light shafts through the doors; never leave an empty white void.
+
+**Cinematic compositing (all in Blender)**
+- Glare node, fog glow (threshold 0.4, size 9) plus a second soft glare → blur 100 → Screen mix at factor about 0.2. Always toggle back to the original render so the effect stays subtle.
+- RGB Curves to lift the shadows slightly (haze). Lens Distortion with "Fit" on, distortion and dispersion about 0.01–0.02.
+- Light leaks: texture (Musgrave) → coloured ramp (yellow, orange, red) screened with a blurred ellipse mask. Flicker comes from a `noise.random()` driver on the texture offset plus a Noise F-modifier. Multiply at 0.3.
+- Grain: noise texture plus a stretched Stucci "dust" texture, inverted, driver `noise.random()` on the offset, Darken mix at 0.3. Keep it very subtle.
+- Vignette: ellipse mask (1 × 0.5) → blur 200 → Multiply at 0.5.
+- Put each node group in a labelled frame (Ctrl J).
+- To add to `lib/style.py`: subtle glare, lifted blacks, a vignette and grain, all as labelled groups.
