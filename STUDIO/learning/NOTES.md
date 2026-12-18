@@ -309,3 +309,16 @@ proportions that amplify personality, simplicity).
   a new asset version is made only on breaking rig changes so old shots keep working.
 - For us: one shot = one file that links character/set assets; the edit (VSE) is the source of shot frame ranges;
   contact sheets per sequence for look consistency.
+
+## Lightning Boy Studio - Arcane Part 1: stylized hair (FXuReln3XD0)
+- Arcane hair = a few large, nearly flat ribbon strands with a gradient + soft specular, plus a handful of
+  carefully placed fine strands. Build each strand as a hair particle system on a thin plane: ONE parent hair
+  (5 keys) + interpolated children, clump curve for a tapering triangle, B-spline, render as strips, path steps 5.
+  Copy-paste (not shift-D) for unique strands; roughness curve to break the tip.
+- Shader stack: Hair Info INTERCEPT -> ramp = root-to-tip gradient; UV noise -> ramp to break colour;
+  intercept -> alpha for a painted-stroke tip fade (alpha blend); diffuse via Shader-to-RGB with TANGENT NORMAL
+  (from Hair Info) so each clump shades as one painted stroke, not tubes; light shadow bias/softness to kill thin
+  black lines; soft specular (tangent normal, offset by the noise so it is broken, ADDed as a light colour);
+  TRANSLUCENT BSDF lit by a strong point light BEHIND the head (custom distance) = the cold Arcane rim through hair.
+- For us: our Tripo hair is a sculpted helmet; restyle it with tangent-normal-like ramp shading (one stroke per
+  lock), painted gradient root->tip, broken soft specular and a back-light translucency rim.
