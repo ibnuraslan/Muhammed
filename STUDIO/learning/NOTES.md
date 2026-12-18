@@ -158,3 +158,20 @@ that change how WE work.
 - Lesson: mocap is a STARTING layer; the real work is cleanup + offsets on a control rig with IK/FK. Our
   lib/mocap.py bakes straight onto deform bones (no editable control layer) - that is why walks could not be
   polished. Need a control rig (FK/IK) on top of the MPFB rig, and additive offset layers.
+
+## Alan Becker - 12 principles of animation (uDqjIdI4bF4)
+1 Squash & stretch (keep volume; faces too). 2 Anticipation (wind-up before every action; eyes/head lead the
+audience to where the action happens; multiple levels for big actions). 3 Staging (one clear main action, no
+upstaging, let one character finish before the other starts, insert pauses for the audience to process; wide for
+big actions, close for expressions; subject on a third with space in the look direction; push the IDEA with
+props/camera/acting). 4 Pose to pose (keys -> extremes -> breakdowns -> in-betweens; straight-ahead for
+physics like fire, hair, cloth after the body). 5 Follow-through / overlap / drag (elbow leads forearm leads hand;
+body overshoots on stops; offset upper/lower body when standing up). 6 Slow in / slow out (but not on impacts).
+7 Arcs (head turns dip in an arc; steps bob in arcs). 8 Secondary action supports, never dominates, the primary.
+9 Timing = number of frames between poses decides meaning (same head lean: 0 in-betweens = hit,
+4 = "move it", 10 = stretching); twos for most, ones for fast scrambles. 10 Exaggeration = make the essence
+clearer, not distorted; fast motions need bigger extremes; push until too much, then wind back.
+11 Solid drawing: weight & balance, avoid TWINNING (paired limbs doing the same thing). 12 Appeal (clear shape,
+proportions that amplify personality, simplicity).
+- Our preview failed 2 (no anticipation), 4 (no real key poses), 5 (no overlap), 7 (linear head turns),
+  9 (every move same timing), 11 (twinned stances, hands on hips from idle mocap).
