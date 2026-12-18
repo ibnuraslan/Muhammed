@@ -673,3 +673,29 @@ proportions that amplify personality, simplicity).
 - Painting: greyscale → Color-mode layers → **Gradient Map** for a mood palette; low-opacity Overlay colour noise; textured brushes sampled from the underlying colour; textured-eraser edges; Mean Removal grain.
 - Light rules: the light side is brighter than the reflected light; core shadow, contact (occlusion) shadow, cast shadow. Shape language: circle (cute), square (stable), triangle (aggressive).
 - For us: Krita for storyboards, value thumbnails and painted albedo; Grease Pencil, not Krita, for animation.
+
+## Kenny Praise — shading, lighting, clothing, retopology, rigging
+- **Shading.**
+  - Work in three passes: flat colour blockout → texture maps → combine in the shader.
+  - **Pointiness bake.** Bake a curvature mask in Cycles to a 4K Non-Color image; it drives painted edge wear and crease darkening. EEVEE has no Pointiness, so it must be baked.
+  - **Redness mask.** Paint it for nose, ears, cheeks and lips.
+  - **Eyes and teeth.** Radial-gradient iris with a dark limbal ring and a Coat highlight; teeth get Coat plus a hint of subsurface.
+  - Colour maps sRGB, data maps Non-Color.
+- **Lighting.** HDRI for ambient only (0.2–0.4). Large area key with the shadow on the far side of the face. Fill at 1/4–1/6 of the key, large. Warm rim at 2–4× the key, **light-linked to exclude the set**. Re-light after every camera change. Motion blur at shutter 0.5 (stops strobing). Subtle Noise F-modifier on the camera.
+- **Clothing.** Keep sculpted folds subtle on anything that deforms. Rigid parts and messy meshes follow a clean weighted **proxy through Surface Deform**.
+- **Retopology.** Loops at the eyes, mouth and nasolabial fold, plus the shoulders, elbows, knees and hips; keep poles away from bending zones. For us: QuadriFlow or a remeshed proxy instead of skinning raw Tripo topology.
+- **Rigging and posing.** Automatic weights are only a first guess. Corrective shape keys driven by bone rotation. Line of action → balance → asymmetry → exaggerate beyond the reference.
+
+## JB Module 4 + Crashsune — principles applied to our mocap
+- Anticipation needs at least 6–10 frames (shorter reads as a glitch). Arcs, slow in/out, follow-through, one focal action per shot.
+- Feet in IK (pinned contacts), arms in FK. Cycles modifier for loops (first key = last key). Stepped modifier for blocking.
+- **Walk fix plan, in order:**
+  1. Deformation proxy.
+  2. Motion blur.
+  3. Additive layer:
+     - overlap: head, chest and arms lag the hips by 2–4 frames
+     - hip bob on a smooth arc; jitter smoothed
+     - motion paths checked on the wrists and head
+     - eyes lead the head (2–4 frames), the head leads the body
+     - moving holds instead of dead stops
+     - key poses exaggerated 10–20% beyond the mocap
