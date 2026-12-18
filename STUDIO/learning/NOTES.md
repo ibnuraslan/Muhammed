@@ -507,3 +507,21 @@ proportions that amplify personality, simplicity).
   their own scalp strips.
 - For our stylized look, hair stays as sculpted/ribbon masses (Arcane uses ribbons, see Lightning Boy notes);
   curve grooming is for beards (Erwin, Garran, Aldric) and brows/lashes.
+
+## GarageFarm + CG Cookie - Linking assets / library overrides (DyDK7U8jl_I, r7G13NPvXuc)
+- Keep sets/props/characters in their own .blend files as COLLECTIONS near the origin; shot files LINK those
+  collections (instances); the asset file can be rebuilt (blockout -> final) and every shot updates on reload.
+  "Edit Linked Library" add-on jumps into the source file and back. Library Override (outliner) makes a linked
+  rig posable/animatable while still receiving upstream changes. Append = independent copy (bigger files).
+  Scenes in one file can share objects (Ctrl+L to scene) and be combined in the compositor (different engines).
+- For us: characters/rigged/*.blend and the 03_Environments sets should be linked into per-shot files with
+  overrides, not appended into one giant scene.
+
+## Dikko - Weight painting techniques (ljW9YJeA79E)
+- Automatic weights are very reliable on a single clean mesh; issues come with many separate objects.
+- Armature modifier at the TOP of the stack (before subdivision). Each vertex's weights should sum to ~1 (enable
+  Auto Normalize). Manual method: parent with Empty Groups, block in absolute 1.0 weights per bone first (leave
+  the joint spans empty), then blend across joints with smoothing tools; unweighted vertices stay behind.
+- For us: our voxel-proxy weights in tripo_rig are an automated version of this; joints (shoulder, elbow,
+  knee kneel) need the "block absolute, then smooth across the joint" pass and corrective checks in extreme
+  poses (Aldric's kneel, Kaelen's cheek-on-hand).
