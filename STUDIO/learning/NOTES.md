@@ -78,3 +78,30 @@ that change how WE work.
 - Kuwahara ANISOTROPIC (size ~ up to 30) = painterly simplification that respects shapes; blends values across
   neighbouring objects, which shaders cannot do. (We already use Kuwahara; the lesson is to drive it per pass /
   per depth instead of one global strength, and keep it off faces.)
+
+## Sir Wade Neistadt - The secret workflow for animating dialogue (5cIxEZwZmS4)
+- Write the line down in phrases first; mark LANDMARKS (sounds with hard rules) and emotional cues you can hear
+  (smile, stifled laugh, breath). Find "the moment" in the line (a pause, stutter, lip smack) and build on it.
+- Phoneme-shape libraries are only a starting block-in; plugging one shape per sound looks staggered and robotic.
+  Speech BLENDS (we plan phrases, not syllables).
+- Four components, animated as separate passes:
+  1. JAW open/close: groups sounds; no flapping per syllable; moves one direction until an inflection point;
+     sudden reversals are attention-grabbing (check each one). Can go past neutral (compress/squash).
+     Doesn't have to return to neutral between words. Biggest-stressed syllable = biggest open (contrast).
+  2. CORNERS in/out (mouth width): the most important for flow; decided by NEIGHBOURING sounds, not the current
+     letter (O/U/R/W/G narrow; E/S often wide but flexible); avoid in-out jitter inside a word.
+  3. LIP SHAPE: F/V = upper teeth on lower lip (rule); S = teeth visible, no tongue; R/CH = upper lip flex (sneer);
+     never leave the default "football" mouth; dialect/attitude lives here (e.g. talking out of one side).
+  4. TONGUE: L/T/D/N touch the ridge behind the upper teeth; the tongue is FAST (no easing, big spacing on the
+     release frame); R = tongue floating mid-mouth. No tongue animation = half the words don't read.
+- Timing rules: M = lips CLOSED (hold as long as wanted, can close early). B/P = closed BEFORE the sound frame and
+  POP OPEN on the sound (plosive). K = release with mouth open, often off-centre.
+- Don't build reference by speaking slowly in a mirror (over-articulated); speak at speed.
+- Polish: breath (in before lines, shows in neck/body/nose), connectivity/fleshiness (mouth moves cheeks, eyes,
+  neck; lips can lag/peel against the jaw on M), appealing graphic shapes with attitude, mouth flow (mouth can
+  shift around the face, cheat toward camera in 3/4).
+- Lesson for our pipeline: tools/temp_vo.py does exactly the weak thing (one viseme per phoneme, triangular blend).
+  Replace with a 4-channel solver: jaw curve from syllable stress (grouped, smoothed), width curve from
+  neighbouring-sound targets, lip rules (M/B/P closure timing incl. plosive pop, F/V), tongue flicks for L/T/D/N,
+  breath before phrases, then hand-tuned "moment" per line. Face rig needs separate jaw / corner width /
+  lip-curl / tongue controls, not only vis_A.. shapes.
