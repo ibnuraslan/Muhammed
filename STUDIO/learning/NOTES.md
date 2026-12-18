@@ -263,3 +263,30 @@ proportions that amplify personality, simplicity).
 - Lesson for us: Tripo meshes skip the whole retopo stage, which is why faces can't deform (no lid loops, no
   mouth loops). Our MakeHuman head graft is the right shortcut (it has animation topology); expression tests
   on it are the gate before rollout - matches what we did, but our texture/shading stage was missing.
+
+## SouthernShotty - Procedural painterly shader (UfSw6428bcc)
+- Voronoi texture driven by the NORMAL (texture-coordinate normal, roughened by mixing in object-space noise
+  ~0.15) into the BSDF normal = faceted painterly patches; brush-stroke normal map (box projection + blend,
+  non-colour) mixed in with Linear Light; Voronoi colour x brush diffuse -> ramp -> mix two hues (warm + cool
+  purple) as base colour; same ramp -> roughness variation; Displace modifier with Voronoi at ~0.045 for wobbly
+  hand-made silhouettes; inverted-hull outline (Solidify flip normals + material offset) with noise-driven alpha
+  for broken, hand-drawn lines.
+- For us: the broken-line outline and warm/cool hue split are worth testing on props/sets; the normal-voronoi
+  patches are what made our faces "blotchy" - keep them OFF faces.
+
+## Indratu - Hand-paint textures (ItLNOvpkGGY)
+- Start from a baked AO map: multiply layer + overlay copy (~70%) over flat base colours per material, then
+  hand-paint: brightest areas first, then darks; colour-pick a palette onto the model; LIGHT ALWAYS FROM ABOVE
+  (highlight the lower lip of a crack, shadow the upper); paint symmetric first, break symmetry at the end.
+
+## Bread For Today - Arcane look painterly texturing (qH54N1Di4Ak) [music only; learned from frames]
+- Sculpt -> UV unwrap each part separately -> paint in Blender with the free UCUPAINT add-on (layers), big
+  textured brush strokes in 2-3 values per part (dark / mid / light following form, light from above), then
+  HIGHLIGHT DOTS with a dotted stamp texture brush on the lit edges (cap brim, nose, cheekbones), painted lip
+  and lid shadows; rendered with a strong coloured rim (green) on a dark background.
+- This is exactly the painted-face look we lack: the shading lives in the albedo; lighting adds only rim/colour.
+
+## Exnioc - Stylized painterly environment (2-2fnzKUcwY / G_8WTtZKcc8) [no narration; frames]
+- Blockout a room from a single reference photo with simple primitives + edge loops/extrudes; then flat base
+  colours per object and painted light shapes (window light patches) with strong complementary lighting
+  (orange window light vs blue interior; or blue vs red), i.e. light designed as graphic shapes.
