@@ -466,3 +466,30 @@ proportions that amplify personality, simplicity).
   hammer needs the arm up first); 1 extra frame can fix a too-fast move; switch IK<->FK per action (kick in FK).
 - Lesson for us (Kaelen descending, taking the spear, Aldric kneeling): block clear extremes, then offset
   COG->feet->torso->arms->head, add anticipation and in-between explanation poses; never move all parts at once.
+
+## Crashsune Academy - Graph editor chapter (h-PcfaZVlI8)
+- G then X = retime only, G then Y = change values only; scale timing from the PLAYHEAD (pivot = 2D cursor);
+  handle types: Aligned (default), Free (bounces/impacts), Automatic (smooth secondary: hair, accessories),
+  Vector; interpolation T: Bezier (default ease), Linear (dollies/mechanical), CONSTANT (blocking, stepped);
+  "only selected channels" keying; Shift+H isolate a channel; "only selected curve keyframes" for box-select.
+
+## Kenny Praise masterclass - Session 3: face and head (qy-wwP-b9HY, 1:36-2:46)
+- Proportions (adjust for stylisation): EYE LINE halfway between top of head and bottom of jaw; hairline->jaw in
+  thirds = BROW line and NOSE bottom; ear between brow line and nose bottom; nose bottom->jaw halfway = bottom of
+  the lower lip; eyes ONE EYE-WIDTH apart (and one eye-width to the side of the head); mouth corners never past the
+  iris centres. Side profile: eye outer corner->front of eye = 1 unit, eye front->nose bridge = 1 unit,
+  bridge->nose tip = 1 unit (prevents flat faces).
+- Forms: head = cranium + jaw wedge; planes = forehead, temples, brow/eye line, sides of face, chin; eyes sit in
+  SOCKETS; lids WRAP the eyeball (three edges: contact edge with the ball, the lid fold, the transition into the
+  face); nose = rounded triangular block; lips WRAP the teeth (bulk the muzzle first, upper lip in front of the
+  lower, corners pulled back); ear = wedge + "?" rim + "Y" inner shape.
+- Workflow: primitives -> remesh (0.05 -> 0.012 -> 0.008) -> crease-polish marks for eye/brow lines -> scrape
+  planes -> add nose primitive, join, remesh, blend -> eyeballs (UV sphere) -> draw lids, define the 3 edges ->
+  mouth -> ears via lasso mask + grab; vertex-paint iris and dark-grey (not black) brows so forms stay readable;
+  eyebrows/lashes as placeholder strips snapped to the face. Compare with references constantly, take breaks.
+- Body: observe references rather than memorising anatomy; arms = interlocked chains; legs = straight vs curved
+  (thigh front curved/back straight, calf opposite) for rhythm; inner ankle higher than the outer; hands = palm
+  block + thumb wedge, palm curved, knuckles on a curve, finger joints halving; feet = right-angle triangles with
+  an arch, stepped toes; check the SILHOUETTE often.
+- For our MakeHuman-head faces: check these proportions on each character (eye spacing, mouth width vs iris,
+  side-profile depth) before painting; Seraphine's "flat" read is partly missing side-profile depth.
