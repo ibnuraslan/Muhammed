@@ -19,8 +19,8 @@ STAGE = dict(
     sat=1.2, bloom_threshold=0.9, bloom_size=0.5, bloom_strength=0.35,
     lens_distortion=0.015, lens_dispersion=0.02,
     bg_center='#B8D8E0', bg_edge='#2CD3D9',
-    key_w=40.0, key_size=1.0, key_dist=1.2, key_color=(1.0, 0.94, 0.86),
-    fill_ratio=0.30, fill_size=1.5, fill_color=(0.92, 0.97, 1.0),
+    key_w=40.0, key_size=1.6, key_dist=1.2, key_color=(1.0, 0.94, 0.86),  # v2: bigger, softer key (no harsh spec)
+    fill_ratio=0.40, fill_size=1.5, fill_color=(0.92, 0.97, 1.0),
     rim_w=55.0, rim_color=(0.95, 0.98, 1.0),
     world_color=(0.62, 0.80, 0.86), world_strength=0.35,
     samples=256, noise_threshold=0.01,

@@ -21,15 +21,19 @@ Character convention (cast v2 rigs): faces +X, `<P>_Body` skin, `<P>_Eye_L/R`, `
 armature deform the mesh. Face landmarks are measured from the rig (eye centres, IPD, nose
 tip, ears), so no per-character numbers are needed.
 
-## Skin (`<P>_Skin`, head + arms + hands + feet)
-Principled BSDF over the Tripo albedo:
-- **Subsurface:** Random Walk (Skin), weight **0.20**, radius **(1.0, 0.35, 0.2)**, scale **0.004 m** (4 mm), IOR 1.40.
-- **Roughness map** (face frame, in IPD units from the eye midpoint): T-zone (forehead ellipse, nose band, chin) **0.35**, cheeks **0.50**, rest **0.46**; then 25 % of the Tripo roughness mixed back in, plus ±0.04 micro-noise.
-- **Normal:** Tripo normal map (strength 0.9; arm skin keeps the rig's reduced strength) → pore bump (Voronoi distance-to-edge, scale **900**/m ≈ 1.1 mm cells, strength **0.18**, distance 0.25 mm) → micro bump (noise scale **2600**/m, strength **0.10**).
-- **Specular** IOR level **0.5**, IOR 1.4. **Coat** weight **0.07**, roughness 0.30, IOR 1.45, on the pore normal (subtle sheen).
-- **Redness:** multiply toward (0.80, 0.30, 0.26), nose tip **0.18**, cheeks **0.12**, ears **0.20**, followed by a screen lift (0.55 × mask) so redness never darkens the skin.
-- Albedo saturation ×1.06, value ×1.02. **No darkening.**
-- **De-lighting: OFF.** Flattening the baked light in UV space was tested (normalized convolution of skin texels on a 64-px grid). Neighbouring atlas islands belong to different body areas, so it printed light patches on the cheek, forehead and neck. The Tripo albedo is used as is. A real de-light needs a bake in 3D (light the mesh evenly, bake, divide), which is a later step.
+## Skin (`<P>_Skin`, head + arms + hands + feet): v2, Dec 18 2026
+Target, from the client: Zack D / Zohraiz skin, which is soft, clean and slightly stylised, with gentle SSS, a satin sheen (not glossy, not matte), fine pores on the cheek and temple, faint pink at the nose and ears, and short stubble. The **Tripo albedo is the base and is not tinted.** The v1 look (SSS 0.2, coat, cheek redness) was rejected as plastic, waxy and pinkish.
+- **Subsurface:** Random Walk (Skin), weight **0.13**, radius **(1.0, 0.42, 0.25)**, scale **0.003 m**, IOR 1.40 (warm red scatter, light).
+- **Tripo maps are wired (checked):**
+  - Normal: `TEX_normal` (Non-Color) → Normal Map at strength **0.9** (rig arm skin uses the rig's `armskin` reduction) → pore bump → micro bump → BSDF.
+  - Roughness: our map × 0.75 + Tripo `rm` G channel (Non-Color) × 0.25.
+- **Roughness map:** T-zone (forehead ellipse, nose band, chin) **0.42**, cheeks **0.52**, rest **0.50**, ±0.04 micro-noise. Satin range 0.42–0.55.
+- **Specular:** IOR level **0.45**, broken up ±30 % by noise (scale 300/m). **Coat: 0** (it caused the plastic look).
+- **Pores:** small round pits at Voronoi F1 cell centres (scale **1400**/m, about 0.7 mm spacing), bump strength **0.20** on the face and 0.08 on the hands/arms (×(0.4 + 0.6·face mask)), distance 0.25 mm. Micro noise bump at 2600/m, strength 0.05.
+- **Colour:** saturation and value ×1.0 (no tint). Faint redness at the nose tip **0.08** and ears **0.10**, none on the cheeks.
+- **Stubble:** in the lower face below the nose with the lips masked out: albedo multiplied toward (0.32, 0.26, 0.24) by **0.12**, plus fine dots (Voronoi 2600/m) **0.30**.
+- **Light for skin:** the key is **1.6 m** (softer), with fill at **40 %**, so there are no harsh highlights on hands.
+- **De-lighting: OFF.** Flattening the baked light in UV space printed light patches on the cheek, forehead and neck (atlas islands). The Tripo albedo is used as is.
 
 ## Eyes
 Rigged characters (`<P>_Eye_L/R` eyeballs):
@@ -51,8 +55,8 @@ Static Tripo meshes (painted eyes): the eye faces get `<P>_EyeSurface`: the text
 - The `ShirtSwap` group is untouched (colour swap still works).
 
 ## Lighting (`look_scene.light_rig`)
-- **Key:** area **1 m** square, **40 W** at **1.2 m** from the face, warm white (1.0, 0.94, 0.86), azimuth 28–40° to the camera side, elevation 24–28°. For wider shots the distance grows and power scales with distance² (full body: 3.2 m, size ×2.2).
-- **Fill:** 1.5 m area on the opposite side, low (8°), 30 % of the key, cool white (0.92, 0.97, 1.0).
+- **Key:** area **1.6 m** square (v2; v1 was 1 m), **40 W** at **1.2 m** from the face, warm white (1.0, 0.94, 0.86), azimuth 28–40° to the camera side, elevation 24–28°. For wider shots the distance grows and power scales with distance² (full body: 3.2 m, size ×2.2).
+- **Fill:** 1.5 m area on the opposite side, low (8°), 40 % of the key (v2; v1 30 %), cool white (0.92, 0.97, 1.0).
 - **Rim:** 0.5 × 1.4 m strip behind (azimuth −150°, elevation 30°), 55 W at the face distance, cool white.
 - **World** (camera-invisible thanks to Film Transparent): flat (0.62, 0.80, 0.86) at 0.35, a sky-tinted ambient.
 
@@ -83,7 +87,9 @@ Why the order: AgX cannot output a saturated cyan like #2CD3D9. Measured: the be
 
 **Backdrop:** a radial glow, **#B8D8E0** at the centre to **#2CD3D9** at the edges. It is a vertical ellipse (r² = 0.75·dx² + 0.6·dy², smoothstep to 1.05), packed as a float EXR at the render size. The lens distortion and bloom change the measured corners slightly, so measure every preview: the edges must be within ±10 per channel.
 
-## Environment shots (`beauty.py env`)
+## Environment shots (`beauty.py env`): REJECTED, do not use
+The client rejected photo/HDRI backgrounds (Dec 18 2026): every film uses only the aqua glow. The code is kept for reference only.
+
 - World = a Poly Haven HDRI (example: *Empty Warehouse 01*, Sergej Majboroda, CC0), rotated so the deep hall sits behind the character (40° for that HDRI).
 - **Floor** = an 80 m plane whose albedo is the HDRI ground projected from the capture point (1.6 m), × π / E_up (E_up = the HDRI's upward irradiance, computed), clamped at 0.9. Roughness 0.22, coat 0.35 at roughness 0.06, so you get real contact shadows and glossy reflections that blend with the background.
 - Key at 60 % on top, no fill, rim at 70 %. The grade is the same, with no backdrop.

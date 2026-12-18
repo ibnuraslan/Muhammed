@@ -27,13 +27,15 @@ from mathutils import Vector, Matrix
 
 LOOK = dict(
     # skin
-    sss_weight=0.20, sss_radius=(1.0, 0.35, 0.2), sss_scale=0.004, sss_ior=1.40, sss_aniso=0.0,
-    rough_tzone=0.35, rough_cheek=0.50, rough_body=0.46, rough_tripo_mix=0.25,
-    spec_level=0.5, coat_weight=0.07, coat_rough=0.30, coat_ior=1.45,
-    pore_scale=900.0, pore_strength=0.18, micro_scale=2600.0, micro_strength=0.10,
+    # skin v2 (Dec 18 21:40, client: soft clean Zack/Zohraiz skin, satin sheen, fine pores, Tripo albedo untinted)
+    sss_weight=0.13, sss_radius=(1.0, 0.42, 0.25), sss_scale=0.003, sss_ior=1.40, sss_aniso=0.0,
+    rough_tzone=0.42, rough_cheek=0.52, rough_body=0.50, rough_tripo_mix=0.25,
+    spec_level=0.45, spec_breakup=0.30, coat_weight=0.0, coat_rough=0.30, coat_ior=1.45,
+    pore_scale=1000.0, pore_strength=0.35, micro_scale=2600.0, micro_strength=0.05,
+    stubble=0.12, stubble_dots=0.45, stubble_scale=2200.0,
     bump_distance=0.00025, tripo_normal_strength=0.9,
-    red_color=(0.80, 0.30, 0.26), red_nose=0.18, red_cheek=0.12, red_ear=0.20,
-    skin_sat=1.06, skin_value=1.02,
+    red_color=(0.80, 0.30, 0.26), red_nose=0.08, red_cheek=0.0, red_ear=0.10,
+    skin_sat=1.0, skin_value=1.0,
     delight_strength=0.0,   # OFF: UV-atlas de-lighting made island patches (tested)
     delight_grid=64,
     # eyes
@@ -60,9 +62,10 @@ def _node(nt, ty, loc=(0, 0), **inputs):
         if k in n.inputs: n.inputs[k].default_value = v
     return n
 
-def _math(nt, op, a, b=None, loc=(0, 0), clamp=False):
+def _math(nt, op, a, b=None, c=None, loc=(0, 0), clamp=False):
+    if isinstance(c, tuple): loc, c = c, None          # old call style _math(nt, op, a, b, (x, y))
     n = nt.nodes.new('ShaderNodeMath'); n.operation = op; n.location = loc; n.use_clamp = clamp
-    for i, v in enumerate((a, b)):
+    for i, v in enumerate((a, b, c)):
         if v is None: continue
         if isinstance(v, (int, float)): n.inputs[i].default_value = v
         else: nt.links.new(v, n.inputs[i])
@@ -235,7 +238,19 @@ def upgrade_skin(P, fr, delight=True):
     lift = _node(nt, 'ShaderNodeMix', (100, 400)); lift.data_type = 'RGBA'; lift.blend_type = 'SCREEN'
     nt.links.new(_math(nt, 'MULTIPLY', red, 0.55), lift.inputs['Factor'])
     nt.links.new(mix.outputs['Result'], lift.inputs['A']); lift.inputs['B'].default_value = (0.55, 0.22, 0.18, 1)
-    nt.links.new(lift.outputs['Result'], bsdf.inputs['Base Color'])
+    # short stubble: lower face below the nose (lips excluded), slight shadow + fine dark dots
+    lowface = _math(nt, 'MULTIPLY', _ellipse(nt, s, u, 0.0, nu * 1.85, 1.05, abs(nu) * 1.0, 0.5), front)
+    lips = _ellipse(nt, s, u, 0.0, nu * 1.45, 0.42, 0.11, 0.5)
+    stub = _math(nt, 'MULTIPLY', lowface, _math(nt, 'SUBTRACT', 1.0, lips), clamp=True)
+    pst = _rest(nt, (-1600, 700))
+    dv = _node(nt, 'ShaderNodeTexVoronoi', (-1200, 700)); dv.inputs['Scale'].default_value = LOOK['stubble_scale']
+    nt.links.new(pst, dv.inputs['Vector'])
+    dots = _smooth_mask(nt, dv.outputs['Distance'], 0.08, 0.22)
+    dark = _math(nt, 'ADD', LOOK['stubble'], _math(nt, 'MULTIPLY', dots, LOOK['stubble_dots']))
+    sm = _node(nt, 'ShaderNodeMix', (300, 400)); sm.data_type = 'RGBA'; sm.blend_type = 'MULTIPLY'
+    nt.links.new(_math(nt, 'MULTIPLY', stub, dark), sm.inputs['Factor'])
+    nt.links.new(lift.outputs['Result'], sm.inputs['A']); sm.inputs['B'].default_value = (0.32, 0.26, 0.24, 1)
+    nt.links.new(sm.outputs['Result'], bsdf.inputs['Base Color'])
     # ---- roughness map
     r0 = LOOK['rough_body']
     rmap = _math(nt, 'ADD', r0, _math(nt, 'MULTIPLY', tz, LOOK['rough_tzone'] - r0))
@@ -246,7 +261,7 @@ def upgrade_skin(P, fr, delight=True):
     bsdf.inputs['Metallic'].default_value = 0.0
     # micro variation of roughness from the pore noise
     pr2 = _rest(nt, (-1600, -1300))
-    vor = _node(nt, 'ShaderNodeTexVoronoi', (-1200, -1300)); vor.feature = 'DISTANCE_TO_EDGE'
+    vor = _node(nt, 'ShaderNodeTexVoronoi', (-1200, -1300)); vor.feature = 'F1'
     vor.inputs['Scale'].default_value = LOOK['pore_scale']; nt.links.new(pr2, vor.inputs['Vector'])
     noi = _node(nt, 'ShaderNodeTexNoise', (-1200, -1550)); noi.inputs['Scale'].default_value = LOOK['micro_scale']
     noi.inputs['Detail'].default_value = 4.0; nt.links.new(pr2, noi.inputs['Vector'])
@@ -257,11 +272,12 @@ def upgrade_skin(P, fr, delight=True):
     for l in list(nm.inputs['Strength'].links): nt.links.remove(l)
     arm = [n for n in nt.nodes if n.type == 'ATTRIBUTE' and n.attribute_name == 'armskin']
     st = LOOK['tripo_normal_strength']
-    if arm: nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY_ADD', arm[0].outputs['Fac'], -0.85), st), nm.inputs['Strength'])
+    if arm: nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY_ADD', arm[0].outputs['Fac'], -0.85, 1.0), st), nm.inputs['Strength'])
     else: nm.inputs['Strength'].default_value = st
-    pores = _math(nt, 'POWER', _math(nt, 'MINIMUM', _math(nt, 'MULTIPLY', vor.outputs['Distance'], 3.0), 1.0), 0.35)
+    # pores = small round pits at the Voronoi cell centres (not a leathery cell grid)
+    pores = _math(nt, 'SUBTRACT', 1.0, _smooth_mask(nt, vor.outputs['Distance'], 0.0, 0.30))
     b1 = _node(nt, 'ShaderNodeBump', (200, -700)); b1.inputs['Distance'].default_value = LOOK['bump_distance']
-    b1.inputs['Strength'].default_value = LOOK['pore_strength']
+    nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY_ADD', front, 0.6, 0.4), LOOK['pore_strength']), b1.inputs['Strength'])  # finer on hands
     nt.links.new(pores, b1.inputs['Height']); nt.links.new(nm.outputs['Normal'], b1.inputs['Normal'])
     b2 = _node(nt, 'ShaderNodeBump', (400, -700)); b2.inputs['Distance'].default_value = LOOK['bump_distance'] * 0.5
     b2.inputs['Strength'].default_value = LOOK['micro_strength']
@@ -273,7 +289,10 @@ def upgrade_skin(P, fr, delight=True):
     bsdf.inputs['Subsurface Radius'].default_value = LOOK['sss_radius']
     bsdf.inputs['Subsurface Scale'].default_value = LOOK['sss_scale']
     bsdf.inputs['Subsurface IOR'].default_value = LOOK['sss_ior']
-    bsdf.inputs['Specular IOR Level'].default_value = LOOK['spec_level']
+    sb = _node(nt, 'ShaderNodeTexNoise', (-1200, -1800)); sb.inputs['Scale'].default_value = 300.0
+    nt.links.new(pr2, sb.inputs['Vector'])
+    k = LOOK['spec_breakup']
+    nt.links.new(_math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY_ADD', sb.outputs['Fac'], 2 * k, 1 - k), LOOK['spec_level']), bsdf.inputs['Specular IOR Level'])
     bsdf.inputs['IOR'].default_value = 1.4
     bsdf.inputs['Coat Weight'].default_value = LOOK['coat_weight']
     bsdf.inputs['Coat Roughness'].default_value = LOOK['coat_rough']
