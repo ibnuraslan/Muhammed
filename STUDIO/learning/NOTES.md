@@ -576,3 +576,10 @@ proportions that amplify personality, simplicity).
 - Vignette: ellipse mask (1 × 0.5) → blur 200 → Multiply at 0.5.
 - Put each node group in a labelled frame (Ctrl J).
 - To add to `lib/style.py`: subtle glare, lifted blacks, a vignette and grain, all as labelled groups.
+
+## Polygonartist — scattering with Geometry Nodes
+- If the base object can't have its scale applied (that would break its material mapping), duplicate it in place, apply scale on the duplicate, parent it to the original, and use it only as the hidden "scatter emitter". Give it a red "no texture" material so it shows up if it leaks into a render.
+- Node chain: Distribute Points on Faces (Poisson Disk; **always start density at 0** and raise it slowly to avoid a crash) → Instance on Points (instance = Object/Collection Info with Separate Children + Reset Children; Pick Instance on) → Transform. Random Value nodes go to rotation and scale. Expose density to the modifier.
+- Minimum distance stops instances intersecting; a Transform offset corrects any shift.
+- Duplicate the frame for a second scatter set (rocks), then Join Geometry. Label and colour each frame.
+- For us: use this for the palace floor debris, banners and crowd placeholders.
