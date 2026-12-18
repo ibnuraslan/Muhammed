@@ -243,3 +243,23 @@ proportions that amplify personality, simplicity).
   freestyle with few keys. Track-To with keyed influence. Long lens compresses, short lens widens/depth.
 - Shake: Camera Shakify add-on (free) presets, or Noise modifiers with offset per axis + restricted frame range.
 - DOF on the subject, motion blur for speed; comp: lens distortion, ellipse vignette, exposure, grain.
+
+## Julien Kaspar (Blender Studio) - Stylized character workflow (f-mx-Jfx9lA)
+- Define WHO the character is (ethnicity, age, period, occupation, attitude), research (actor refs, style refs,
+  technical refs, real anatomy/fabric), PureRef board, ideally a 2D concept first.
+- Blockout with primitives -> sculpt (dyntopo / voxel remesh, few brushes) -> merge -> vertex-colour preview
+  (paint brows/lashes for now) -> body in A/T pose -> clothes extracted from masks with compression/stretch folds.
+- Expression test EARLY on a rough retopo/quad-remeshed head with shape keys (closed eyes, open mouth, smile,
+  angry shout, extreme stretch/compress) -> it reveals proportion problems (eye shape, brow height, teeth size)
+  -> fix the design before final; add asymmetry for appeal; get sign-off.
+- Retopology for animation: quads, even sizes on deforming areas, loops follow muscles, poles <= 5 edges,
+  3-4 loops on eyelids, >= 3 loops at every joint and at creases you want to show (nasolabial, between brows),
+  model inner mouth/eyelids/teeth/tongue; multires + shrinkwrap to recover sculpt detail (exclude inner mouth).
+- UVs: few seams, hidden, minimal stretching, consistent texel density, symmetrical layout; clothes as rectangles.
+- Texturing: base colours -> secondary -> AO/cavity/noise/painted details (screen/multiply/mix), keep each as a
+  separate node, bake the final tree to images. Hair: anisotropic highlight with a tangent UV map.
+- Pose test with a quick Rigify rig + silhouette viewport (black shading) to check readability; corrective
+  shape keys from a posed state.
+- Lesson for us: Tripo meshes skip the whole retopo stage, which is why faces can't deform (no lid loops, no
+  mouth loops). Our MakeHuman head graft is the right shortcut (it has animation topology); expression tests
+  on it are the gate before rollout - matches what we did, but our texture/shading stage was missing.
