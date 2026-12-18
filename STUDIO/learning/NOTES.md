@@ -369,3 +369,29 @@ proportions that amplify personality, simplicity).
 - Moves: keyed transforms (Bezier ease by default; set Linear where constant speed is needed), turntable via a
   parent empty rotating 360, Follow Path on a curve (camera at origin first; Fixed Position 0..1 offset) +
   Track To an empty for a stable look-at while travelling.
+
+## Pau the Hueman - Start compositing in Blender 5.0 (kAWfjBKcgFC)
+- ALWAYS comp renders (3D is "digitally perfect"). Minimum graph: Glare BLOOM + vignette (node-group asset) +
+  colour correction to restore punch; order matters (left to right).
+- Image editor viewing the Viewer instead of the backdrop; GPU compositor device.
+- Passes: AO (multiply in EEVEE, or invert as a mask), CRYPTOMATTE = perfect per-object/material masks that update
+  every frame (e.g. brighten only the eyes, then glare makes them glow; grade one character).
+- Viewport compositor works with EEVEE passes -> design the look live.
+- KEY BUG FIX for us: pixel-based parameters (Kuwahara size, blur) differ between viewport/preview resolution and
+  final 1080p/4K -> use the "Relative to Pixel" node (size as a fraction of image width, e.g. 0.03).
+- Production: render dry multilayer EXRs (File Output node) and comp in a separate file from an image sequence,
+  so look tweaks never need a re-render. Masks via Mask editor; node groups for reusable comp tools; Blender 5
+  has a compositor modifier on VSE strips.
+
+## Brandon 3D - Export animation renders the right way (UH-zqJ2Jx64)
+- Never render straight to video: render an image sequence (PNG 16-bit / EXR) so a crash loses nothing and
+  frames can be inspected and partially re-rendered; overwrite ON; then assemble in the VSE (Sequencer post-
+  processing ON, compositor OFF) to MP4 / H.264, quality "perceptually lossless", audio AAC. Resolution % and
+  frame step for cheap tests; transparent film + RGBA PNG for overlays.
+
+## Daniel Bystedt - Multiple shots in one file (pxHGY_ZaQuQ)
+- One .blend: an "assets" scene with linked/instanced collections, one scene per shot (sequence/shot naming),
+  cameras bound to timeline markers for cuts inside a scene, and an EDIT scene where VSE scene strips play the
+  shot scenes live (pick any camera per strip, Ctrl+R refreshes) -> render the whole film from the edit.
+  "Copy Render Settings" add-on to set preview resolution % on all scenes at once.
+- For us: replaces the single 3,618-frame "one performance" file from the rejected preview.
