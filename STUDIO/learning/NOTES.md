@@ -49,3 +49,32 @@ that change how WE work.
 - Hand animation ON TWOS/THREES (stepped) gives the traditional-film choppiness.
 - Environments: simple geometry rendered from the shot camera, painted over, projected back (only valid from that
   camera - that is fine). Clouds hand-painted 2D cards. Grease pencil for drawn FX.
+
+## Bloop Animation - From script to storyboard (UtUwyU5wEEY)
+- Shot breakdown in small THUMBNAILS first (fast, whole-scene view), never straight to final frames.
+- Before boarding, answer: point of the scene, what happens, what is said vs SUBTEXT, what changes, what matters
+  to each character, how visuals show their feelings, how the audience should feel at start/middle/end, links to
+  previous/next scene, and what the production can actually film (only expensive shots the story justifies).
+- Establishing: widest first, then closer. Hide boring logistics with a cutaway (time compression).
+- Keep screen direction; know the key 180 line of the scene. Mark where dialogue lines break across shots.
+- Show a character THINKING through a discovery in steps (sees -> checks -> realises), not one shot.
+- Camera moves: green = start frame, red = end frame, A/B labels, arrows.
+- After pass 1: read the boards fresh without the script; check for flat compositions, variety of size/angle,
+  whether each shot serves the story point; get someone else's eyes; iterate while small.
+- Lesson for us: our 67-shot list was cut by a rule (every 1-3 s), not by these questions. Board in thumbnails,
+  then review with the user before any 3D.
+
+## BouncyBrain (DreamWorks artist) - Storyboarding in Blender (Xx68qcqMXS4)
+- Board directly in Blender with Grease Pencil over a 3D blockout: real camera moves on a rough set.
+- Rig: an empty ("cam rig") as parent of BOTH the camera and a grease-pencil "glass" plane -> draw characters on
+  the glass so they travel with the camera; orbit by rotating the empty, dolly by moving the camera on its local Z.
+- Storyboard at 6 fps, retime in the edit. One Blender scene per shot.
+
+## Pau the Hueman - Blender compositing for NPR, part 1 (bmemiGugZFQ) [Disney lighting/comp artist]
+- NPR looks are largely made in COMPOSITING. EEVEE viewport compositor (4.3+) is multipass: light + comp live.
+- Everyday nodes: Glare (bloom), vignette = Mix multiply by a heavily blurred Ellipse Mask, Hue/Sat/Value grade.
+- Passes (View Layer > Passes): Depth (Z) through Map Range (clamped!) as a mask, e.g. desaturate with distance.
+  Masks must be clamped to 0..1.
+- Kuwahara ANISOTROPIC (size ~ up to 30) = painterly simplification that respects shapes; blends values across
+  neighbouring objects, which shaders cannot do. (We already use Kuwahara; the lesson is to drive it per pass /
+  per depth instead of one global strength, and keep it off faces.)
