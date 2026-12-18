@@ -177,7 +177,9 @@ def recolour_stray_cards(E, reach=0.012):
                 for y in e.link_faces:
                     if y.index not in seen and y.material_index in fi: seen.add(y.index); st.append(y)
         near = sum(1 for g in comp if kd.find(g.calc_center_median())[2] < reach)
-        if near >= 0.5 * len(comp):
+        cc = sum((g.calc_center_median() for g in comp), Vector()) / len(comp)
+        in_head = (cc - HC).length < float(os.environ.get("HEAD_WHITE_R", "0.22"))     # a bald eagle's head has no brown cards
+        if near >= 0.5 * len(comp) or in_head:
             for g in comp: me.polygons[g.index].material_index = wi[0]; n += 1
     b.free()
     return n
@@ -213,8 +215,8 @@ def trout_skin(m):
     # Generated coords: the fish's bbox; back = high z (it is laid on its side in world, but Generated follows the mesh data)
     cr = N.new("ShaderNodeValToRGB"); cr.name = "tskin"
     L.new(sep.outputs[1], cr.inputs[0])
-    e = cr.color_ramp.elements; e[0].position = 0.0; e[0].color = lin("D9D6CF"); e[1].position = 1.0; e[1].color = lin("4F5E34")
-    e.new(0.42).color = lin("E7A9A0"); e.new(0.55).color = lin("C78F8C"); e.new(0.70).color = lin("7C8650")
+    e = cr.color_ramp.elements; e[0].position = 0.0; e[0].color = lin("D9D6CF"); e[1].position = 1.0; e[1].color = lin("4A5236")
+    e.new(0.42).color = lin("D8B6AE"); e.new(0.55).color = lin("B9A49A"); e.new(0.70).color = lin("6E7350")
     vo = N.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 160.0; L.new(tc.outputs["Object"], vo.inputs["Vector"])
     gt = N.new("ShaderNodeMath"); gt.operation = 'LESS_THAN'; gt.inputs[1].default_value = 0.18; L.new(vo.outputs["Distance"], gt.inputs[0])
     mk = N.new("ShaderNodeMath"); mk.operation = 'MULTIPLY'; L.new(gt.outputs[0], mk.inputs[0]); L.new(sep.outputs[1], mk.inputs[1])
@@ -239,6 +241,22 @@ def glue_subtle(cu):
         b = m.node_tree.nodes["Principled BSDF"]
         b.inputs["Base Color"].default_value = (0.93, 0.88, 0.72, 1); b.inputs["Transmission Weight"].default_value = 0.7
         b.inputs["Roughness"].default_value = 0.18; b.inputs["Coat Weight"].default_value = 0.3
+
+def plumage_opaque(E):
+    """the white feather cards are alpha-cut: through the cut-outs the dark inside of the head showed as black specks.
+    The cards become opaque, their cut-out areas filled with the feather white (one closed white coat)."""
+    n = 0
+    for m in E.data.materials:
+        if not m or "White_feather" not in m.name: continue
+        nt = m.node_tree; b = [x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'][0]
+        tex = [x for x in nt.nodes if x.type == 'TEX_IMAGE'][0]
+        for l in list(b.inputs["Alpha"].links): nt.links.remove(l)
+        b.inputs["Alpha"].default_value = 1.0
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'
+        nt.links.new(tex.outputs["Alpha"], mx.inputs["Factor"]); mx.inputs[6].default_value = (0.80, 0.81, 0.82, 1)
+        nt.links.new(tex.outputs["Color"], mx.inputs[7]); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+        n += 1
+    return n
 
 def plumage_no_shadow(E):
     """the white feather cards cast no shadows on each other (stacked cards otherwise draw dark slit lines)"""
