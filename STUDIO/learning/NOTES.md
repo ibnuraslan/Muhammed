@@ -124,3 +124,37 @@ that change how WE work.
 - Control bones with Limit Location (local, one axis, +-range) drive shape keys via drivers (var * k; the
   negative side drives the opposite shape, e.g. jaw open vs. compress). Copy the same driver to teeth/tongue
   shape keys so they follow. Matches our face-bone approach; confirms using bone-driven, ranged controls.
+
+## Mark McKay - Lip syncing in Blender (htSUzvC3drI)  [+ tmAUQVpvgKU, same method, long version]
+- Pose-library method: mouth poses (rest, AI, E, O, U, L, M/B/P, F/V, TH, ...) saved as Pose Assets from face
+  bones only (hide eye/nose/ear bones so poses never touch them); audio in the sequencer with waveform;
+  auto-key + click poses at sound times. Then NLA: separate strips for dialogue, body, blinks (blink action reused).
+- This is the BASIC method Sir Wade says to only use as a block-in. Useful parts for us: NLA layering of
+  body / mouth / blinks, teeth+tongue bones so L/N read.
+
+## Pierrick Picaut - Full animation tutorial (nxtMs6RN7Xk)
+- Work in a shot file that LINKS the character (Library Override "selected & content"), never a copy.
+- THE FIRST KEY POSE IS THE MOST IMPORTANT THING: "posing is more important than motion". Balance (not
+  falling), clear line of action/directionality, shoulders raised when arms go above ~90 deg, fingers wrapped
+  on props; prop parent switch (gun parented to torso) so the body can be re-posed.
+- Camera: camera rig add-on (Blender Extensions), passepartout opacity 1.0 (seeing outside the frame tricks you),
+  try 5-6 camera positions keyed on separate frames, pick one; rule-of-thirds guide; character looks into the
+  open side of frame; then RE-POSE THE CHARACTER FOR THE CAMERA ("what matters is what the camera sees").
+- Stepped/constant interpolation for the punchy look; find the PATTERN of an action (recoil: muzzle -> gun ->
+  shoulder -> torso, reset in cascade), repeat with variation, never identical cycles.
+- NLA tweak mode to edit a repeated action; follow-through on shoulders (offset return).
+- Graph editor Alt+D blend "scale average" to scale an action's amplitude live.
+- Lighting: HDRI for key direction, WARM rim + COLD rim on opposite sides, top rim on head, soft front fill,
+  cold background / warm foreground; practical point light keyed on muzzle flashes (stepped, varied power).
+- DOF via focus distance + show limits; camera shake = Noise modifier on camera-root location F-curves,
+  strength ~0.05, phase offset per axis.
+- 2D FX with Grease Pencil drawn through the camera, 1-frame drawings, guide layer, inner shapes, then glow comp
+  (stacked blurs + sharp core).
+
+## Dikko - Free mocap + retargeting in Blender (PG0qli4e82s)
+- CMU BVH: import with Scale FPS (source ~120 fps) and scale ~0.01-0.015. Retarget with the free Rokoko plugin
+  (bone list auto-build, fix duplicate shoulder/collar mapping), fix arm offsets with AnimAide offset mode,
+  convert to an editable control rig (Mixamo control-rig add-on) or retarget onto Rigify FK controls.
+- Lesson: mocap is a STARTING layer; the real work is cleanup + offsets on a control rig with IK/FK. Our
+  lib/mocap.py bakes straight onto deform bones (no editable control layer) - that is why walks could not be
+  polished. Need a control rig (FK/IK) on top of the MPFB rig, and additive offset layers.
