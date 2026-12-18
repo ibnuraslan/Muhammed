@@ -453,3 +453,16 @@ proportions that amplify personality, simplicity).
   colour filter, lattice deform.
 - For us: fire/torch flames, smoke, sparks, dust, blood/impact for Film 002 should move toward drawn 2D FX on 12s
   layered over 3D (as in Arcane), with these design rules; our fx_fire is procedural 3D.
+
+## Round Table Animation - Fight scene series (KF4xjq_i6l4)
+- Rigify rig, IK legs; reference clip simplified and flipped toward camera; strong readable first pose (balanced,
+  guard hands, action hand; fingers curled by scaling all finger controls).
+- Key all controls (Whole Character keying set) per pose; dope sheet with "only selected" OFF to move whole poses.
+- Robotic = everything arrives together. Fix by OFFSETTING keys bottom-up: centre of gravity leads, the foot
+  steps 1-2 frames later, the foot HOLDS while the punch lands, the return is delayed; punches get an
+  anticipation key (pull in) then snap; shoulder raises into the punch.
+- Combos: each blow has a clear extreme pose with exaggerated twist/stretch (looks odd still, right in motion);
+  add an in-between "explanation" pose where the computer's interpolation would take the wrong path (overhead
+  hammer needs the arm up first); 1 extra frame can fix a too-fast move; switch IK<->FK per action (kick in FK).
+- Lesson for us (Kaelen descending, taking the spear, Aldric kneeling): block clear extremes, then offset
+  COG->feet->torso->arms->head, add anticipation and in-between explanation poses; never move all parts at once.
