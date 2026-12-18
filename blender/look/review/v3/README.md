@@ -2,3 +2,9 @@
 - Model: Tripo text-to-model 01a28b31-efd3-79d6-b94d-4b79a4c9f52e (HD v3.5), GLB export 01a28b44-1174-7dd0-a5b8-c5f751073ca7 at 4096. It was split by `tripo_static.py` (skin / eyes / hair / shirt / trousers / footwear, checked with a colour-ID render) and shaded with `zack_look.py` skin v2. Tripo textures are used as is (no albedo tint). Cloth roughness is at least 0.72 (matte). Aqua glow only.
 - `v3_face_75mm_720x1280.png`: 75 mm, 0.85 m, 128 spp. `v3_hero_540x960.png`: 75 mm full body, 128 spp.
 - Self-check: the cloth is matte; the shirt's mottled light patches are in the Tripo albedo. The eyes have a catchlight, but the frame-right iris looks slightly milky (painted texture) and the lids are reddish (albedo). The HAIR still reads glossy and sculpted: that is the next fix. There are a few tiny hair-tip spikes (Tripo geometry). No other artefacts.
+
+## v3b fix pass (review of 22:40): `v3b_face_75mm_720x1280.png`, `v3b_hero_540x960.png`
+1. **Hair:** roughness 0.60, specular 0.15, anisotropic 0.2, sheen 0.30, plus a strand break-up noise bump (1100/m, strength 0.30) over the Tripo normal. It reads matte and soft now; a little spec remains on the clump edges from the rim light.
+2. **Skin colour:** skin saturation 0.97 in the shader. The compositor's global saturation 1.2 is now masked OFF the skin: `<P>_Body` gets pass index 7, and an Object Index ID mask (anti-aliased) mixes the un-saturated grade back in. The eyelids are desaturated by 0.20, and the nose/ear redness is down to 0.05/0.07. The first try at 0.85 went pale grey; 0.97 with the exclusion gives a net of about 20 % less than v3, which is warm and natural.
+3. **Eyebrows:** mixed 18 % toward a warm brown (0.16, 0.09, 0.05) with roughness 0.72, so they have less contrast. Limit: they are a raised solid strip in the Tripo sculpt, so a shader can't make them read as individual hairs.
+4. **Forehead:** T-zone roughness 0.50 (cheeks 0.54, rest 0.52). No hot shine.

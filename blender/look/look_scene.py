@@ -164,8 +164,20 @@ def compositor(backdrop=True, res=None):
     t.links.new(cd.outputs[0], cs.inputs[0])
     hs = t.nodes.new('CompositorNodeHueSat'); hs.inputs['Saturation'].default_value = STAGE['sat']
     t.links.new(cs.outputs[0], hs.inputs['Image'])
+    graded = hs.outputs[0]
+    skin_ix = STAGE.get('skin_pass_index', 7)
+    if any(o.pass_index == skin_ix for o in s.objects):
+        # keep the global saturation off the skin object (pass index), anti-aliased mask
+        s.view_layers[0].use_pass_object_index = True
+        idm = t.nodes.new('CompositorNodeIDMask'); idm.inputs['Index'].default_value = skin_ix
+        idm.inputs['Anti-Alias'].default_value = True
+        t.links.new(rl.outputs['Object Index'], idm.inputs['ID value'])
+        mx = t.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
+        t.links.new(idm.outputs['Alpha'], mx.inputs['Factor'])
+        t.links.new(hs.outputs[0], mx.inputs['A']); t.links.new(cs.outputs[0], mx.inputs['B'])
+        graded = mx.outputs['Result']
     sa = t.nodes.new('CompositorNodeSetAlpha')
-    t.links.new(hs.outputs[0], sa.inputs['Image']); t.links.new(rl.outputs['Alpha'], sa.inputs['Alpha'])
+    t.links.new(graded, sa.inputs['Image']); t.links.new(rl.outputs['Alpha'], sa.inputs['Alpha'])
     pm = t.nodes.new('CompositorNodePremulKey'); pm.inputs['Type'].default_value = 'To Premultiplied'
     t.links.new(sa.outputs[0], pm.inputs['Image'])
     img = pm.outputs[0]

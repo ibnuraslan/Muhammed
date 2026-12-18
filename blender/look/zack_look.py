@@ -29,20 +29,21 @@ LOOK = dict(
     # skin
     # skin v2 (Dec 18 21:40, client: soft clean Zack/Zohraiz skin, satin sheen, fine pores, Tripo albedo untinted)
     sss_weight=0.13, sss_radius=(1.0, 0.42, 0.25), sss_scale=0.003, sss_ior=1.40, sss_aniso=0.0,
-    rough_tzone=0.42, rough_cheek=0.52, rough_body=0.50, rough_tripo_mix=0.25,
+    rough_tzone=0.50, rough_cheek=0.54, rough_body=0.52, rough_tripo_mix=0.25,
     spec_level=0.45, spec_breakup=0.30, coat_weight=0.0, coat_rough=0.30, coat_ior=1.45,
     pore_scale=1000.0, pore_strength=0.35, micro_scale=2600.0, micro_strength=0.05,
     stubble=0.12, stubble_dots=0.45, stubble_scale=2200.0,
     bump_distance=0.00025, tripo_normal_strength=0.9,
-    red_color=(0.80, 0.30, 0.26), red_nose=0.08, red_cheek=0.0, red_ear=0.10,
-    skin_sat=1.0, skin_value=1.0,
+    red_color=(0.80, 0.30, 0.26), red_nose=0.05, red_cheek=0.0, red_ear=0.07,
+    skin_sat=0.97, skin_value=1.0, lid_desat=0.20, skin_pass_index=7,   # v3: skin excluded from the global sat 1.2
     delight_strength=0.0,   # OFF: UV-atlas de-lighting made island patches (tested)
     delight_grid=64,
     # eyes
     cornea_ior=1.376, cornea_rough=0.015, cornea_shell=1.012, cornea_bulge=0.0006,
     sclera=(0.82, 0.78, 0.74), vein=(0.62, 0.20, 0.18), vein_amount=0.35, eye_rough=0.35,
     # hair
-    hair_root=0.72, hair_tip=1.22, hair_aniso=0.45, hair_rough=0.48, hair_sheen=0.10, hair_spec=0.32,
+    hair_root=0.72, hair_tip=1.15, hair_aniso=0.2, hair_rough=0.60, hair_sheen=0.30, hair_spec=0.15,
+    hair_bump=0.30, hair_bump_scale=1100.0, brow_soften=0.18, brow_color=(0.16, 0.09, 0.05), brow_rough=0.72,
     flyaways=46, flyaway_radius=0.00007, flyaway_len=(0.025, 0.07),
     # cloth
     cloth_sheen=0.30, cloth_sheen_rough=0.45, cloth_rough_min=0.72, cloth_spec=0.30,
@@ -227,7 +228,9 @@ def upgrade_skin(P, fr, delight=True):
     ears = _math(nt, 'ADD', _sphere(nt, pr, fr['ears'][0], 0.55 * fr['d']), _sphere(nt, pr, fr['ears'][1], 0.55 * fr['d']))
     # ---- base colour: de-lit albedo, slight sat lift, redness masks
     hsv = _node(nt, 'ShaderNodeHueSaturation', (-300, 400))
-    hsv.inputs['Saturation'].default_value = LOOK['skin_sat']; hsv.inputs['Value'].default_value = LOOK['skin_value']
+    hsv.inputs['Value'].default_value = LOOK['skin_value']
+    lids = _math(nt, 'MULTIPLY', _math(nt, 'ADD', _ellipse(nt, s, u, 0.5, 0.05, 0.36, 0.26, 0.6), _ellipse(nt, s, u, -0.5, 0.05, 0.36, 0.26, 0.6)), front)
+    nt.links.new(_math(nt, 'SUBTRACT', LOOK['skin_sat'], _math(nt, 'MULTIPLY', lids, LOOK['lid_desat'])), hsv.inputs['Saturation'])
     nt.links.new(tex.outputs['Color'], hsv.inputs['Color'])
     red = _math(nt, 'ADD', _math(nt, 'MULTIPLY', nosetip, LOOK['red_nose']),
                 _math(nt, 'ADD', _math(nt, 'MULTIPLY', cheeks, LOOK['red_cheek']), _math(nt, 'MULTIPLY', ears, LOOK['red_ear'])))
@@ -440,6 +443,22 @@ def upgrade_hair(P, fr, flyaways=True):
     bsdf.inputs['Sheen Weight'].default_value = LOOK['hair_sheen']; bsdf.inputs['Sheen Roughness'].default_value = 0.35
     bsdf.inputs['Specular IOR Level'].default_value = LOOK['hair_spec']
     bsdf.inputs['Coat Weight'].default_value = 0.0
+    # strand break-up: fine noise bump over the Tripo normal
+    hn = _node(nt, 'ShaderNodeTexNoise', (-900, -600)); hn.inputs['Scale'].default_value = LOOK['hair_bump_scale']
+    hn.inputs['Detail'].default_value = 8.0; nt.links.new(p, hn.inputs['Vector'])
+    hb = _node(nt, 'ShaderNodeBump', (-300, -600)); hb.inputs['Strength'].default_value = LOOK['hair_bump']
+    hb.inputs['Distance'].default_value = 0.0004; nt.links.new(hn.outputs['Fac'], hb.inputs['Height'])
+    nm = nt.nodes.get('Normal Map')
+    if nm: nt.links.new(nm.outputs['Normal'], hb.inputs['Normal'])
+    nt.links.new(hb.outputs['Normal'], bsdf.inputs['Normal'])
+    # eyebrows (on a static Tripo mesh they sit in the hair part): lower contrast, rougher
+    s_, u_, f_ = _face_coords(nt, fr)
+    brow = _math(nt, 'MULTIPLY', _ellipse(nt, s_, u_, 0.0, 0.55, 1.35, 0.32, 0.5), _smooth_mask(nt, _math(nt, 'MULTIPLY', f_, -1.0), -0.1, 0.4))
+    bm = _node(nt, 'ShaderNodeMix', (0, 400)); bm.data_type = 'RGBA'
+    nt.links.new(_math(nt, 'MULTIPLY', brow, LOOK['brow_soften']), bm.inputs['Factor'])
+    nt.links.new(mul.outputs['Result'], bm.inputs['A']); bm.inputs['B'].default_value = (*LOOK['brow_color'], 1)
+    nt.links.new(bm.outputs['Result'], bsdf.inputs['Base Color'])
+    nt.links.new(_math(nt, 'ADD', LOOK['hair_rough'], _math(nt, 'MULTIPLY', brow, LOOK['brow_rough'] - LOOK['hair_rough'])), bsdf.inputs['Roughness'])
     if flyaways: _flyaways(P, hair, co, hc, r_out, mat)
     log('hair upgraded, root/tip radius %.3f/%.3f' % (r_in, r_out))
 
@@ -531,7 +550,9 @@ def upgrade(prefix=None, delight=True, flyaways=True):
     upgrade_eyes(P)
     upgrade_hair(P, fr, flyaways)
     upgrade_cloth(P)
-    bpy.context.scene['zack_look'] = 'v1'
+    body = bpy.data.objects.get(f'{P}_Body')
+    if body: body.pass_index = LOOK['skin_pass_index']   # compositor keeps the global saturation off the skin
+    bpy.context.scene['zack_look'] = 'v3'
     return P
 
 if __name__ == '__main__':

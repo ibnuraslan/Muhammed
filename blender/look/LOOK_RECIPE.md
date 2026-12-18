@@ -27,10 +27,10 @@ Target, from the client: Zack D / Zohraiz skin, which is soft, clean and slightl
 - **Tripo maps are wired (checked):**
   - Normal: `TEX_normal` (Non-Color) → Normal Map at strength **0.9** (rig arm skin uses the rig's `armskin` reduction) → pore bump → micro bump → BSDF.
   - Roughness: our map × 0.75 + Tripo `rm` G channel (Non-Color) × 0.25.
-- **Roughness map:** T-zone (forehead ellipse, nose band, chin) **0.42**, cheeks **0.52**, rest **0.50**, ±0.04 micro-noise. Satin range 0.42–0.55.
+- **Roughness map (v3b):** T-zone (forehead ellipse, nose band, chin) **0.50**, cheeks **0.54**, rest **0.52**, ±0.04 micro-noise. Satin range 0.42–0.55.
 - **Specular:** IOR level **0.45**, broken up ±30 % by noise (scale 300/m). **Coat: 0** (it caused the plastic look).
 - **Pores:** small round pits at Voronoi F1 cell centres (scale **1400**/m, about 0.7 mm spacing), bump strength **0.20** on the face and 0.08 on the hands/arms (×(0.4 + 0.6·face mask)), distance 0.25 mm. Micro noise bump at 2600/m, strength 0.05.
-- **Colour:** saturation and value ×1.0 (no tint). Faint redness at the nose tip **0.08** and ears **0.10**, none on the cheeks.
+- **Colour (v3b):** skin saturation **0.97**, lids −0.20. Faint redness at the nose tip **0.05** and ears **0.07**, none on the cheeks. The global compositor saturation 1.2 is **masked off the skin** (`<P>_Body` has pass index 7; Object Index ID mask in `look_scene.compositor`).
 - **Stubble:** in the lower face below the nose with the lips masked out: albedo multiplied toward (0.32, 0.26, 0.24) by **0.12**, plus fine dots (Voronoi 2600/m) **0.30**.
 - **Light for skin:** the key is **1.6 m** (softer), with fill at **40 %**, so there are no harsh highlights on hands.
 - **De-lighting: OFF.** Flattening the baked light in UV space printed light patches on the cheek, forehead and neck (atlas islands). The Tripo albedo is used as is.
@@ -44,7 +44,8 @@ Static Tripo meshes (painted eyes): the eye faces get `<P>_EyeSurface`: the text
 
 ## Hair (`<P>_Hair` mesh)
 - Base colour = Tripo texture × a root-to-tip ramp: distance from the head centre, 8th → 97th percentile mapped to **0.72 → 1.22** (darker roots, lighter tips).
-- Roughness **0.48**, anisotropic **0.45** (tangent: radial Z), specular 0.32, sheen 0.10. Metallic off.
+- Roughness **0.60**, anisotropic **0.2** (tangent: radial Z), specular **0.15**, sheen **0.30**. Metallic off. Strand break-up noise bump at 1100/m, strength 0.30.
+- Eyebrows (static meshes, inside the hair part): mixed 18 % toward (0.16, 0.09, 0.05), roughness 0.72.
 - **Flyaways:** **46** thin bevelled curves (radius **0.07 mm**, length 25–70 mm, tapering, with a slight curl and droop) seeded on the outer 15 % of the hair silhouette. They are parented to the Head bone (rigid) and use the hair material.
 - Limit: the Tripo hair is sculpted clumps with baked highlights, so up close it still reads as "sculpted hair". A real fix is curves hair, which is a later step.
 
