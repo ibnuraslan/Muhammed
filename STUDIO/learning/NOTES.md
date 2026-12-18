@@ -525,3 +525,19 @@ proportions that amplify personality, simplicity).
 - For us: our voxel-proxy weights in tripo_rig are an automated version of this; joints (shoulder, elbow,
   knee kneel) need the "block absolute, then smooth across the joint" pass and corrective checks in extreme
   poses (Aldric's kneel, Kaelen's cheek-on-hand).
+
+## PixelicaCG - Sculpting clothes (8nLT8z7iMKw)
+- Retopo-style base garment drawn over the body with Poly Build + face snapping + mirror; collar by extruding
+  edges; Solidify + Multires; sculpt BIG folds first at low subdivision (clay strips, inflate for round folds,
+  Ctrl-subtract beside a fold to pop it), then seams with the CREASE brush + stabilize stroke (pinch controls
+  sharpness), small folds between seams, objects pushing into cloth get surrounding folds; leather folds are
+  few and broad, cotton many and small; always from reference. Zippers: array along a curve.
+
+## PixelicaCG - Stylized hair with curves (QocAk6TNKp4)
+- Analyse the reference: layers, clumps, flow. Each lock = a path curve bevelled by a custom profile curve
+  (wavy cross-section for the painted-lock look; less is more), Alt+S radius per point (taper), Ctrl+T twist
+  (curls), extrude points, duplicate+reshape locks; place the biggest chunks first, cover the scalp, keep
+  gravity in the flow, ponytail high on the back; a scalp shell under it; a few thin accent strands with a
+  simpler profile. Shading: contact shadows ON (EEVEE) for strand separation, gradient-texture colour ramp.
+- For our characters: rebuilding Tripo hair helmets as curve-lock hair would give real silhouettes, rim light
+  through locks (Lightning Boy) and secondary motion (bones on curve locks).
