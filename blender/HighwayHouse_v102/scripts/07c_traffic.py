@@ -79,5 +79,23 @@ for li, lname in enumerate(('LANE_SA0', 'LANE_SA1', 'LANE_NA0', 'LANE_NA1')):
         blen = 19.0 if asset == 'TRUCK' else 5.2              # vehicle length + safe gap -> no overlap in lane
         fp += int((blen + rnd.uniform(5.0, 9.0)) / v * 60.0) + 1
 print('TRAFFIC_DENSE', n)
+
+# night falls while he watches the traffic: move the dusk ramp (world NIGHT, sun, fill, lamps) ~55 frames earlier
+SHIFT = -55
+def shift_keys(idb):
+    ad = getattr(idb, 'animation_data', None)
+    if not ad or not ad.action: return 0
+    n_ = 0
+    for fc in iter_fcurves(ad.action):
+        for k in fc.keyframe_points:
+            if 1570 <= k.co.x <= 1640:
+                k.co.x += SHIFT; k.handle_left.x += SHIFT; k.handle_right.x += SHIFT; n_ += 1
+    return n_
+ns = shift_keys(bpy.context.scene.world) + shift_keys(bpy.context.scene.world.node_tree)
+for o in bpy.data.objects:
+    if o.type == 'LIGHT': ns += shift_keys(o) + shift_keys(o.data)
+for m in bpy.data.materials:
+    if m.node_tree: ns += shift_keys(m.node_tree)
+print('NIGHT_SHIFTED keys', ns)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print('TRAFFIC_OK')
