@@ -342,3 +342,18 @@ proportions that amplify personality, simplicity).
   together as scene strips in the VSE; tweaks update live in the edit.
 - For us: our pipeline = set first (we have it), then a 3D-blockout animatic: one scene per shot linking the
   set, posed proxies, camera, temp audio, cut in the VSE -> review with the user BEFORE animation.
+
+## YakovlevArt - Cinematic animation full process, part 2 (Z2wTrR6rYQw)
+- Each shot has a narrative job (establishing -> closer reverse that REVEALS the severity). Scout the built set
+  like a camera operator on location to find angles; try plan B/C framings, then commit.
+- Foreground objects passing the lens (barrels, rails) = parallax and a "curtain" reveal; block empty/boring
+  areas with set dressing so the eye isn't pulled there; dress props to tell what happened (barricades).
+- On a reverse angle you may cheat set dressing - continuity is judged only on what the audience saw.
+- Bodies/poses: use reference (game physics, people sleeping deeply: limp, head fallen back); avoid
+  awkward foreshortening and TANGENTS (silhouettes just touching); one focal subject - move/obscure anything
+  that competes ("stealing the show"); desaturate/darken secondary figures so they read as silhouettes.
+- Light last: a narrow-beam spot (spread ~30 deg, low power) on the focal subject, foreground darker, top
+  highlights to separate from the background; spinning alarm light = light parented to an empty with linear /
+  cyclic extrapolated rotation; volumes (density 0.01-0.05) for atmosphere.
+- For S01: reveal shots (Kaelen on the throne seen past pillars / guards in the foreground), keep one focal
+  subject per shot, spot-key the faces, foreground darker.
