@@ -290,3 +290,22 @@ proportions that amplify personality, simplicity).
 - Blockout a room from a single reference photo with simple primitives + edge loops/extrudes; then flat base
   colours per object and painted light shapes (window light patches) with strong complementary lighting
   (orange window light vs blue interior; or blue vs red), i.e. light designed as graphic shapes.
+
+## Arcane - Bridging the Rift, part 1 (Mz4-38d3-AE)
+- Story first: Arcane started with an emotional question ("can a monster be forgiven?", siblings who can't
+  forgive each other); leadership stopped production when "you don't have the story yet". Character design served
+  the arc (Jinx's rig could blend toward her childhood face: rounder, bigger, sadder eyes).
+- Fortiche look: 3D animation at 24 fps + 2D FX drawn on 12s (smoke etc. hand-drawn frame by frame);
+  "How do you texture it to look like a painting? We paint!"; adult, live-action-like lighting (flares, haze);
+  a camera that feels like a human operator (imperfect, organic moves).
+- Process: small proof tests first (an acting test in Vi's apartment: "can we even do animation where acting
+  feels good?", then a fight test) before scaling. Changes are hugely expensive once a shot is in animation ->
+  lock story/boards before animating.
+
+## Blender Studio pipeline talk (IBTEBhAouKc)
+- Edit lives in Blender's VSE; a shot list (Kitsu) is synced from the edit (frame ranges, thumbnails) so animators
+  never animate the wrong range; contact-sheet add-on lays all shots of a sequence side by side to check lighting
+  consistency; assets are LINKED into shot files; task layers (rig / shading / grooming) publish independently and
+  a new asset version is made only on breaking rig changes so old shots keep working.
+- For us: one shot = one file that links character/set assets; the edit (VSE) is the source of shot frame ranges;
+  contact sheets per sequence for look consistency.
