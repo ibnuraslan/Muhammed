@@ -42,8 +42,8 @@ elif shot == 'closeup':
     if rig:
         LS.rot_world(rig, 'mixamorig:Head', (0, 0, 1), 8)
         LS.rot_world(rig, 'mixamorig:Neck', (1, 0, 0), -3)
-    tgt = E + Vector((0, 0, -0.10))
-    cam_at(34, E.z - 0.02, 1.05, tgt, 75)
+    tgt = E + Vector((-0.03, 0.0, -0.08))
+    cam_at(30, E.z - 0.03, 1.30, tgt, 75)
     LS.light_rig(E, key_az=28, key_el=24)
     LS.compositor(True, res)
 elif shot == 'face':

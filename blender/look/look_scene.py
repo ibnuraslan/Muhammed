@@ -119,25 +119,28 @@ def camera(loc, target, lens=75.0, fstop=None, focus=None):
     return c
 
 # ------------------------------------------------------------------ compositor
+def _hex(h):
+    h = h.lstrip('#'); return np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)], np.float32)
+
 def _bg_image(res):
+    """Radial glow written directly in display sRGB (8-bit PNG, colourspace sRGB): the output
+    view is Standard, so these pixels come out exactly as the hex values."""
     W, H = res
     name = f'ZackGlow_{W}x{H}'
     if name in bpy.data.images: return bpy.data.images[name]
-    c0 = np.array(STAGE.get('bg_center_lin') or hex2lin(STAGE['bg_center']), np.float32)
-    c1 = np.array(STAGE.get('bg_edge_lin') or hex2lin(STAGE['bg_edge']), np.float32)
+    c0, c1 = _hex(STAGE['bg_center']), _hex(STAGE['bg_edge'])
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     dx = (x + 0.5 - W / 2) / (W / 2); dy = (y + 0.5 - H / 2) / (H / 2)
-    # glow is a vertical-ish ellipse filling the 9:16 frame: corners = full edge colour
+    # vertical-ish ellipse filling the 9:16 frame: corners and side edges = full edge colour
     r = np.sqrt(dx * dx * 0.75 + dy * dy * 0.6); t = np.clip(r / 1.05, 0, 1); t = t * t * (3 - 2 * t)
     px = np.ones((H, W, 4), np.float32); px[..., :3] = c0 * (1 - t[..., None]) + c1 * t[..., None]
-    img = bpy.data.images.new(name, W, H, alpha=True, float_buffer=True)
-    img.colorspace_settings.name = 'Linear Rec.709'
+    img = bpy.data.images.new(name, W, H, alpha=True)
     img.pixels.foreach_set(px.ravel())
     import tempfile
-    tmp = os.path.join(tempfile.mkdtemp(), name + '.exr')
-    img.filepath_raw = tmp; img.file_format = 'OPEN_EXR'; img.save()
+    tmp = os.path.join(tempfile.mkdtemp(), name + '.png')
+    img.filepath_raw = tmp; img.file_format = 'PNG'; img.save()
     bpy.data.images.remove(img)
-    img = bpy.data.images.load(tmp); img.name = name; img.colorspace_settings.name = 'Linear Rec.709'
+    img = bpy.data.images.load(tmp); img.name = name; img.colorspace_settings.name = 'sRGB'
     img.pack()
     return img
 
