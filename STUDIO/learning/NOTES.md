@@ -395,3 +395,34 @@ proportions that amplify personality, simplicity).
   shot scenes live (pick any camera per strip, Ctrl+R refreshes) -> render the whole film from the edit.
   "Copy Render Settings" add-on to set preview resolution % on all scenes at once.
 - For us: replaces the single 3,618-frame "one performance" file from the rejected preview.
+
+## CG Boost - Weather effects in EEVEE (gd9S7Ln0vB4)
+- One particle emitter plane above the camera: normal velocity 0 + random, gravity weight ~0.05 (snow), negative
+  frame start (-200) so the air is already full at frame 1, render as a collection of 3 lumpy icospheres
+  (size 0.2, random 0.8), WIND field (~1.5) + TURBULENCE field (strength ~6, size 1; bigger size = longer curves),
+  bake, motion blur (longer shutter). Sand/snowstorm = children + much stronger fields. Rain = drop meshes,
+  rotation by velocity, normal velocity -1, high gravity, glossy+transparent with fresnel emission rim + bloom.
+- For us: dust motes in the throne-room shafts, snow/rain/smoke for exteriors (execution square), same rig.
+
+## Aneesh Arts - Cloth simulation (AbyfuW5Aocg)
+- Rules: cloth never intersects the body; work at large scale; clean quads; no Solidify BEFORE the sim (jitter),
+  add Solidify + Subsurf AFTER; animation must start from a REST/T-pose and blend into the action (preroll);
+  limbs must not pass through the body where cloth sits.
+- Settings: quality steps up for collisions; speed multiplier for fast moves; vertex mass (light = clings,
+  heavy = swings); tension/compression/bending (high = leather/stiff, low = silk); PIN GROUP painted (waistbands,
+  straps, collars) + blurred; self-collision with small distance; body Collision modifier ABOVE subsurf/solidify.
+- Layered garments: simulate inner to outer (shorts -> shirt -> jacket), each baked then given Collision for the
+  next; Surface Deform with a vertex group to glue cloth parts that clip; shape key on the body to shrink skin
+  under clothes. Wrinkles without a body: low pin weights painted where folds should form.
+- For us: robes/capes/coats (Kaelen, Seraphine's cloak, Aldric's coat) need preroll from rest pose + pin groups +
+  inner-to-outer order; that explains the flaring sleeves/cloak and kneel bunching in the preview.
+
+## LevelUp+ VFX - Crowds with Geometry Nodes, Blender 4.1+ (ewql7rmriNM)
+- Looping character animation -> joined mesh -> Alembic (face sets on) or Bake node (animation, custom range)
+  -> Distribute Points (Poisson disk, min distance ~2 m) -> Instance on Points with "Pick Instance" and
+  Instance Index = random value between (#frame - offset) and #frame per point -> every person plays the cycle at a
+  different time; Object Info random -> hue on shirts. Renders fast.
+- For us: execution-square crowd, Lower Quarter market, background guards/courtiers.
+
+## (07) M4WvcVyvzjg facial expression shape keys and (08) VONl13TuKNs Zuk3D: no usable narration (whisper
+   produced noise) -> to be studied from frames.
