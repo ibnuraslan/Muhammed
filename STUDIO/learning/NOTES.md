@@ -603,3 +603,48 @@ proportions that amplify personality, simplicity).
 - Shot numbers go up in 10s; shots start at frame 101 for handles; retimes are pushed back to the shot files. Grading is per shot in comp.
 - Delivery: a PNG sequence plus separate audio, muxed with ffmpeg, so a fix only re-renders the frames that changed.
 - For us: an edit .blend drives each shot file's frame range; one file per shot per task; versioned render folders; ffmpeg mux.
+
+## CGDive ch3/ch4 + TomCAT — Rigify body, face and hair
+- Metarig: Basic Human (no face) or Human (face and fingers). Apply scale (and Apply Pose as Rest after a rough pose).
+  - Knees and elbows slightly bent forward; heel bone at the back of the foot, as wide as it.
+  - **Drag-select joints and never disconnect them.** The "disjointed" and "mouth corner counts" errors come from bones that have come apart.
+- Generate, then parent the mesh to the generated rig with automatic weights. Edit the metarig and regenerate in place. Arms and legs default to IK; IK_FK is a property; pole toggle is available.
+- Face:
+  - jaw bone head = jaw pivot (critical)
+  - lip and lid joints mid-mass
+  - eye bone at the eye-sphere centre, tail pointing forward
+  - Upgrade Face Rig (modular, cannot be undone)
+- Fixes go on the **metarig parameters** so they survive regeneration:
+  - eyelids follow 0.3
+  - jaw bottom-lip influence 0.9
+  - inner-mouth bones 0.4 Ease
+  - mouth-corner B-bone segments 1
+  - bigger eye bone
+- Eyes and teeth: super_copy DEF copies (or DEF-eye/teeth), each part at weight 1 via empty groups; tongue gets auto-from-bones.
+- Lock the groups to keep, then Delete Unlocked (lashes, teeth). Paint out jaw influence on the collar.
+- Hair: a tail chain per clump, large bones at the root, parented to the head, sideways axis enabled, follow about 0.3–0.6.
+- **Range-of-motion test animation** before weight painting (arms, fingers, legs, spine, head, jaw, smile, O, brows, blink). Fix the armpits and pelvis first. Elbows, knees and lips still need corrective shape keys.
+- For us:
+  - script metarig placement from our joint landmarks plus MPFB vertex anchors (fixed topology)
+  - set child.head equal to parent.tail exactly
+  - set rigify_parameters in code
+  - `pose.rigify_generate`
+  - render a range-of-motion contact sheet per character as a regression test
+
+## Dikko — weight painting (cage method)
+- Automatic weights fail on multi-part or non-manifold meshes, which is the Tripo case.
+- Build a low-poly cage with edge loops at the joints, auto-weight the cage, then use a **Data Transfer** modifier (vertex groups, nearest-face interpolation) onto the real mesh, then apply and smooth.
+- Use the same cage for clothes and accessories, and for the MPFB-head/Tripo-neck graft seam, so the weights match and nothing tears.
+- Block in absolute weights first, then Smooth. Auto Normalize on. Armature modifier above Subdivision. Lock finished groups.
+
+## Mark McKay — shape-key lip-sync (long version)
+- Mouth-chart keys: AEI, CDGKNSTXYZ, E, L, MBP, O, U, QW, FV, TH, rest. Make each one by rotating the jaw-region verts around the hinge and then sculpting.
+- The teeth and tongue objects get a key with the same name, driven by the same driver.
+- Driver = the slider bone's local Y × 10, with a Limit Location of 0–0.1. Sliders live on a control-panel bone parented to the head. One pose asset per viseme; unlink the action between poses.
+- Process: audio in the VSE, Sync to Audio, a rest key at word boundaries, keys at sound changes, invisible sounds (H) borrow a neighbouring shape, shift key columns to fix timing. The Parrot add-on writes an NLA strip aligned to the audio.
+- For us:
+  - four channel slider bones (jaw, width, lips, tongue) with visemes as channel poses
+  - rest keys at silences; merge phonemes shorter than 2 frames
+  - lead the audio by 1–2 frames
+  - output an NLA strip per line
+  - zero the eye and neck weights on the face; teeth and tongue weighted to head or jaw
