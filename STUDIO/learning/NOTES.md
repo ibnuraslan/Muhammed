@@ -175,3 +175,18 @@ clearer, not distorted; fast motions need bigger extremes; push until too much, 
 proportions that amplify personality, simplicity).
 - Our preview failed 2 (no anticipation), 4 (no real key poses), 5 (no overlap), 7 (linear head turns),
   9 (every move same timing), 11 (twinned stances, hands on hips from idle mocap).
+
+## Allen Stark - Characters holding weapons (kcLdfoLG07o)
+- Prop on a hand = Child Of constraint (target armature + hand bone, Set Inverse). Pick-up / release / re-grip by
+  keying INFLUENCE 0<->1 on adjacent frames, and ALWAYS key the prop's own loc/rot/scale on the switch frame so
+  it doesn't snap back. Free flight keys linear; block the body first, add the prop after.
+- For S01: spear in guard's hands -> released -> Kaelen's hand = two Child Of constraints with keyed influence.
+
+## CGDive - Rigify Ch2: rigging basics (eoird3MVCNw)
+- Deform bones vs control bones (controls: Deform OFF). IK: separate IK control bone (no parent to the chain ->
+  avoids cyclic dependency), chain length 2, pole target bone + pole angle tuned so IK on/off match, lock IK Y/Z
+  on the shin, foot copies shin tail location then is parented to the IK control. Root bone parents IK + hips.
+  .L/.R naming + Symmetrize copies constraints. Bone collections + custom shapes + colours per side.
+- Lesson: our MPFB rig is a deform skeleton animated directly; for real animation we need a control layer
+  (Rigify on top of MPFB, or our own IK/FK controls: feet IK with poles, hips/COG, chest, head, arm IK/FK,
+  hand Child-Of prop sockets).
