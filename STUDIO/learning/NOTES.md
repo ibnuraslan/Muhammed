@@ -493,3 +493,17 @@ proportions that amplify personality, simplicity).
   an arch, stepped toes; check the SILHOUETTE often.
 - For our MakeHuman-head faces: check these proportions on each character (eye spacing, mouth width vs iris,
   side-profile depth) before painting; Seraphine's "flat" read is partly missing side-profile depth.
+
+## Kenny Praise masterclass - Sessions 9-10: UVs and hair grooming (qy-wwP-b9HY, 11:36-13:00)
+- UVs for animation characters: seams where clothes have seams, "minimum stretch" unwrap, UV checker, pin + scale
+  to zero to straighten strips, several objects share one UV grid; don't over-optimise space.
+- Hair (curves system): analyse the reference first: (1) split the style into separate parts/volumes,
+  (2) the FLOW/DIRECTION of each part. Few GUIDE curves control many children ("control many with few").
+  Scalp object = duplicated faces of the head, shrinkwrapped, applied, with UVs. Sculpt-mode curve brushes:
+  add (length/points), comb (projected for overall shape, sphere for refinement), selection (W), slide, grow/
+  shrink, pinch, puff, smooth. Essentials hair assets: Interpolate Hair Curves (surface + UV map, density, MASK
+  TEXTURE painted white where hair grows, saved to disk), Clump, Noise/Frizz, Set Hair Curve Profile (strip,
+  thinner tip). Workflow: guides -> interpolate -> clump -> noise/frizz. Eyebrows/lashes the same way with
+  their own scalp strips.
+- For our stylized look, hair stays as sculpted/ribbon masses (Arcane uses ribbons, see Lightning Boy notes);
+  curve grooming is for beards (Erwin, Garran, Aldric) and brows/lashes.
