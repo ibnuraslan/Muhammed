@@ -74,10 +74,23 @@ def prepare(glb, prefix='Hero', height=1.80):
     white = head & (L > 0.55) & (sat < 0.22) & (fwd > 0.06) & (z < 0.95 * Hh)
     ymid = np.median(fc[head, 1])
     eyes = []
-    for sgn in (1, -1):
-        sel = white & ((fc[:, 1] - ymid) * sgn > 0.012)
-        if sel.sum() < 20: continue
-        c = np.median(fc[sel], axis=0); eyes.append(c)
+    for thr_L, thr_s in ((0.55, 0.22), (0.45, 0.30), (0.38, 0.35)):
+        white = head & (L > thr_L) & (sat < thr_s) & (fwd > 0.06) & (z < 0.95 * Hh) & (z > 0.88 * Hh)
+        eyes = []
+        for sgn in (1, -1):
+            sel = white & ((fc[:, 1] - ymid) * sgn > 0.012) & ((fc[:, 1] - ymid) * sgn < 0.06)
+            if sel.sum() < 20: break
+            eyes.append(np.median(fc[sel], axis=0))
+        if len(eyes) == 2: break
+    if len(eyes) != 2:
+        # geometric fallback: eye line at 0.916 H, +-3.2 cm from the face centre, on the front surface
+        ze = 0.916 * Hh; band = head & (np.abs(z - ze) < 0.012)
+        eyes = []
+        for sgn in (1, -1):
+            sel = band & (np.abs((fc[:, 1] - ymid) - sgn * 0.032) < 0.008)
+            c = fc[sel][np.argmax(fwd[sel])].copy(); c[0] -= 0.004 * front_sign
+            eyes.append(c)
+        log('eyes: no sclera cluster found, using the geometric fallback')
     if len(eyes) == 2:
         for c in eyes:
             d = np.linalg.norm(fc - c, axis=1)
