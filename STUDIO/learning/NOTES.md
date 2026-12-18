@@ -424,5 +424,14 @@ proportions that amplify personality, simplicity).
   different time; Object Info random -> hue on shirts. Renders fast.
 - For us: execution-square crowd, Lower Quarter market, background guards/courtiers.
 
-## (07) M4WvcVyvzjg facial expression shape keys and (08) VONl13TuKNs Zuk3D: no usable narration (whisper
-   produced noise) -> to be studied from frames.
+## Facial expression rigging with shape keys (M4WvcVyvzjg) [non-English narration; learned from frames]
+- Stylized character: shape keys sculpted per feature (brow angry/sad, lids closed half/full, mouth), each driven
+  by a control bone's local location with Limit Location; separate L/R keys for asymmetry; drivers set via the
+  driver editor (var * factor); expression tests with both lids closed in steps (half-closed is its own key so
+  the blink in-between doesn't cut through the eyeball).
+
+## Zuk3D - How to animate characters (VONl13TuKNs) [Russian narration; learned from frames]
+- Walk built from the classic walk-cycle reference sheet (contact / down / passing / up, colour-coded legs) kept
+  on screen; keys only the key poses first (Insert Keyframe > Whole Character), checks each pose against the
+  sheet, then breakdowns; Individual Origins pivot to rotate several limbs; mirrored pose paste (Ctrl+Shift+V) for
+  the opposite step.
