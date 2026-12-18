@@ -21,8 +21,8 @@ ffmpeg -v error -y $IN $C540 -i $D/HighwayHouse_v102_MIX.wav -filter_complex_scr
 ffmpeg -v error -y $IN -i $D/HighwayHouse_v102_MIX.wav -map 0:v -map 1:a -c:v libx264 -crf 19 -pix_fmt yuv420p -r 60 \
   -c:a aac -b:a 192k -shortest $P/HighwayHouse_v102_preview_nocaptions.mp4
 ffmpeg -v error -y $IN $C2K -i $D/HighwayHouse_v102_MIX.wav -filter_complex_script $D/captions/filter_1440.txt \
-  -map "[v$NC]" -map $A:a -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -r 60 -c:a aac -b:a 192k -shortest \
-  $P/HighwayHouse_v102_preview_2K.mp4
+  -map "[v$NC]" -map $A:a -c:v libx264 -preset medium -b:v 15M -maxrate 20M -bufsize 30M -pix_fmt yuv420p -r 60 -c:a aac -b:a 192k -shortest \
+  $P/HighwayHouse_v102_preview_2K.mp4   # CRF 16 = 235 MB > GitHub's 100 MB file limit; 15 Mb/s keeps it ~85 MB
 for f in $OUT $P/HighwayHouse_v102_preview_2K.mp4; do
   ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,nb_frames -show_entries format=duration -of compact $f
 done
