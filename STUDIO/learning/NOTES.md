@@ -357,3 +357,15 @@ proportions that amplify personality, simplicity).
   cyclic extrapolated rotation; volumes (density 0.01-0.05) for atmosphere.
 - For S01: reveal shots (Kaelen on the throne seen past pillars / guards in the foreground), keep one focal
   subject per shot, spot-key the faces, foreground darker.
+
+## Proj Prod - Complete camera tutorial, Blender 5 (g_YOqMaoIyE)
+- Ctrl+Alt+Numpad0 snaps the ACTIVE camera to the view (set active with Ctrl+Numpad0; enable "object contents"
+  in the outliner filter to see which is active). Lock camera to view to "operate" it. Clip end for big sets.
+- Lens: low mm = wide/distorted, high mm = compressed portrait; shift X/Y reframes without moving the camera
+  (good for keeping verticals straight in architecture); sensor presets to match real cameras; safe areas;
+  passepartout ON; viewport "limits" shows clip range + focus point; composition guides (thirds, golden, diagonals).
+- DOF = focus distance (or focus object; use an EMPTY placed on the eyes, not the mesh origin) + f-stop
+  (lower = blurrier; longer lens = blurrier). Cheat in 3D but avoid extreme values (artifacts).
+- Moves: keyed transforms (Bezier ease by default; set Linear where constant speed is needed), turntable via a
+  parent empty rotating 360, Follow Path on a curve (camera at origin first; Fixed Position 0..1 offset) +
+  Track To an empty for a stable look-at while travelling.
