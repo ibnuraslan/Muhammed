@@ -105,3 +105,22 @@ that change how WE work.
   neighbouring-sound targets, lip rules (M/B/P closure timing incl. plosive pop, F/V), tongue flicks for L/T/D/N,
   breath before phrases, then hand-tuned "moment" per line. Face rig needs separate jaw / corner width /
   lip-curl / tongue controls, not only vis_A.. shapes.
+
+## Skill Brew - Facial animation: eyes and brows (jU4ZlWKo2OM)
+- Order: body first, then EYES (decide where the character looks at every moment; look at a prop BEFORE grabbing
+  it; head turns support big looks), then blinks, then brows, then mouth.
+- Eye darts are 1-2 frame jumps (eyes never pan slowly; scanning = series of jumps). Long stares get tiny
+  micro-darts (left, up, back) so the eyes read as thinking.
+- Blink = open -> 20% closed -> closed -> 20% -> open (~4 keys). Types: passive (time-based), EYE-DART blink
+  (always on big darts unless one just happened), reactionary (something comes close), acting blink (rapid =
+  nervous/scared). Squints for focus/determination.
+- Brows: pick a default brow state for the scene's emotion, then accents: looking left raises that side's brow
+  slightly more, looking up raises both, looking down lowers them. Sync brows with darts.
+- Tip: parent a camera to the head bone to review the face while it moves.
+- For our tools: blinks/darts in s01_face were random-timed; replace with dart-linked blinks + 1-2 frame darts +
+  brow accents tied to gaze direction.
+
+## Render Fiction - Faces with shape keys (ySvphRS10ws)
+- Control bones with Limit Location (local, one axis, +-range) drive shape keys via drivers (var * k; the
+  negative side drives the opposite shape, e.g. jaw open vs. compress). Copy the same driver to teeth/tongue
+  shape keys so they follow. Matches our face-bone approach; confirms using bone-driven, ranged controls.
