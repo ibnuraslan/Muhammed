@@ -141,7 +141,8 @@ if H and os.path.exists(H['blend']):
     strip(nla_track(hrig, 'h6'), ON + '_walk', ft0 + 1, ft1 + 1, blend_in=0)
     # S8: out of the inner mouth (x=15.2) into the yard, stop at x=11.1, pride; S9 looks back at the cars
     fy0 = 1190; xs = 14.4; fy1 = fy0 + int(round((xs - 11.1) / VH * 60.0))
-    R += [(fy0, xs, 0.25, -90, 0.0), (fy1, 11.1, 0.0, -90, 0.0), (1646, 11.1, 0.0, -90, 0.0)]
+    R += [(fy0, xs, 0.25, -90, 0.0), (fy1, 11.1, 0.0, -90, 0.0), (1414, 11.1, 0.0, -90, 0.0),
+          (1415, 11.4, 9.0, -80, 0.0), (1646, 11.4, 9.0, -80, 0.0)]   # S10: by the fence, busy road behind (cut on the whip)
     strip(nla_track(hrig, 'h7'), ON + '_walk', fy0, fy1 + 6, blend_out=10)
     strip(nla_track(hrig, 'h8'), ON + '_idle', fy1 - 4, 1395, blend_in=10, blend_out=8)
     strip(nla_track(hrig, 'h9'), ON + '_look_back', 1392, 1480, blend_in=8, blend_out=12, a0=1, a1=88)
@@ -176,7 +177,7 @@ if H and os.path.exists(H['blend']):
     for fc in iter_fcurves(hroot.animation_data.action):
         for kp in fc.keyframe_points:
             f = int(round(kp.co.x))
-            kp.interpolation = 'CONSTANT' if f in (1060, 1189, 1646, 2200) else 'LINEAR'
+            kp.interpolation = 'CONSTANT' if f in (1060, 1189, 1414, 1646, 2200) else 'LINEAR'
     if hbody.data.shape_keys.animation_data: hbody.data.shape_keys.animation_data.action = None
     face_beats(hbody, [(10, 'content', 12), (205, 'neutral', 8), (210, 'surprise', 5), (266, 'surprise', 4), (300, 'neutral', 10),
                        (378, 'suspicious', 10), (398, 'surprise', 4), (414, 'suspicious', 8), (436, 'stubborn', 5), (498, 'stubborn', 6), (600, 'smug', 14), (850, 'proud', 12),
