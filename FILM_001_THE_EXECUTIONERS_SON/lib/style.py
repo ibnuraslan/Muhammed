@@ -3,6 +3,8 @@ import math
 import bpy
 from look import toon, flat
 
+FACE_AOV = "face_mask"   # shader AOV written by face materials (lib/mh_face.py): no painterly filter there
+
 
 def setup_look(sc, test=False, ink=True, line=1.3):
     sc.render.engine = "BLENDER_EEVEE"
@@ -40,6 +42,11 @@ def setup_look(sc, test=False, ink=True, line=1.3):
             tree.nodes.clear()
             out = tree.nodes.new("CompositorNodeComposite")
             out_in = out.inputs[0]
+        for vl_ in sc.view_layers:
+            if FACE_AOV not in vl_.aovs:
+                a_ = vl_.aovs.add()
+                a_.name = FACE_AOV
+                a_.type = "VALUE"
         rl = tree.nodes.new("CompositorNodeRLayers")
         kuw = tree.nodes.new("CompositorNodeKuwahara")
         for nm, v in (("variation", "ANISOTROPIC"),):
@@ -69,7 +76,20 @@ def setup_look(sc, test=False, ink=True, line=1.3):
             except Exception as ex2:
                 print("glare type", ex2)
         tree.links.new(rl.outputs["Image"], kuw.inputs[0])
-        tree.links.new(kuw.outputs[0], glare.inputs[0])
+        kuw_out = kuw.outputs[0]
+        # faces (MakeHuman heads, eyes, teeth - lib/mh_face.py) write the shader AOV FACE_AOV = 1 and skip the
+        # Kuwahara paint filter: it smears eyes, lids and lip lines into mush
+        try:
+            if FACE_AOV in rl.outputs:
+                mx = tree.nodes.new("ShaderNodeMix")
+                mx.data_type = "RGBA"
+                tree.links.new(rl.outputs[FACE_AOV], mx.inputs["Factor"])
+                tree.links.new(kuw_out, mx.inputs["A"])
+                tree.links.new(rl.outputs["Image"], mx.inputs["B"])
+                kuw_out = mx.outputs["Result"]
+        except Exception as ex3:
+            print("face mask skipped", ex3)
+        tree.links.new(kuw_out, glare.inputs[0])
         tree.links.new(glare.outputs[0], out_in)
         print("COMPOSITOR OK", [i.name for i in kuw.inputs], [i.name for i in glare.inputs])
     except Exception as ex:

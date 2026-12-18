@@ -21,6 +21,9 @@ Config keys (all optional except glb/height):
   eyes          stylised eye design (half width/height in eye_w units, tilt, iris colour ...)
   scars         painted into a copy of the base texture (polylines in face-landmark space)
   face_rig      False for a helmeted face (only head/jaw)
+  mh_face       dict: replace the face skin with a conformed MakeHuman head (real eyes, lids, mouth; lib/mh_face.py):
+                macro (MPFB gender/age/...), targets (MPFB modelling targets), iris_col, skin/lip/brow colours,
+                unit_gain, lid_rest ... (see mh_face.install)
   robe          True: long garment between the legs -> leg weights blended across the hem
 """
 import os
@@ -93,6 +96,15 @@ CHARACTERS = {
         head_scale=0.96, leg_scale=1.0,
         sculpt=[dict(at="nose", off=(0, 0.06, 0.0), r=(0.09, 0.09, 0.08), scale=(0.85, 0.9, 0.95))],
         eyes=dict(w=0.85, h_top=0.5, h_bot=0.36, iris=1.3, iris_col=(0.09, 0.06, 0.045), lash=0.24, tilt=5.0),
+        # MakeHuman animation head (lib/mh_face.py) instead of the painted Tripo face
+        mh_face=dict(macro=dict(gender=1.0, age=0.62, muscle=0.5, weight=0.35),
+                     targets={"mouth/mouth-upperlip-volume-decr": 1.0, "mouth/mouth-lowerlip-volume-decr": 0.9,
+                              "eyebrows/eyebrows-trans-down": 0.15, "cheek/l-cheek-bones-incr": 0.4,
+                              "cheek/r-cheek-bones-incr": 0.4, "eyes/l-eye-corner2-up": 0.25,
+                              "eyes/r-eye-corner2-up": 0.25, "eyes/l-eye-scale-incr": 0.6,
+                              "eyes/r-eye-scale-incr": 0.6},
+                     cheek_fit=1.0, beard_shadow=0.45,
+                     iris_col=(0.13, 0.075, 0.045), lip_tint=(0.93, 0.80, 0.78)),
     ),
     # Erwin is also the base for Garran (prison re-dress): keep this entry plain; Garran = dict(CHARACTERS["erwin"], ...)
     "erwin": dict(
@@ -131,6 +143,13 @@ CHARACTERS = {
         eyes=dict(w=0.82, h_top=0.5, h_bot=0.36, iris_col=(0.08, 0.05, 0.04), lash=0.26, tilt=6.0, erase_r=(2.4, 2.8),
                   brow_keep=0.25),
         mouth_line_col=(0.45, 0.17, 0.17),
+        mh_face=dict(macro=dict(gender=0.0, age=0.45, muscle=0.5, weight=0.35),
+                     targets={"cheek/l-cheek-bones-incr": 0.6, "cheek/r-cheek-bones-incr": 0.6,
+                              "eyes/l-eye-corner2-up": 0.25, "eyes/r-eye-corner2-up": 0.25,
+                              "eyes/l-eye-scale-incr": 0.8, "eyes/r-eye-scale-incr": 0.8},
+                     cheek_fit=1.0, lid_rest=0.1, slit_rest=0.25, blush_amt=0.45,
+                     iris_col=(0.12, 0.07, 0.045), brow_thick=0.6, lip_tint=(0.89, 0.70, 0.68),
+                     tuck_ears=True),          # ears are under the hair
     ),
     "guard": dict(
         height=1.82,

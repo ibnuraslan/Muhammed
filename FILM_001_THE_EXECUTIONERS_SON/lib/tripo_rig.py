@@ -798,16 +798,18 @@ def build_character(name, glb, cfg, out_dir=None, stages=None, debug_dir=None):
                         zrange=(F["chin"].z - 0.06, F["top"].z + 0.01), size=700)
     if "face" in stages:
         sculpt(obj, F, L, cfg.get("sculpt", []))
-    if "facerig" in stages and cfg.get("face_rig", True):
+    mhf = cfg.get("mh_face")              # MakeHuman animation head replaces the Tripo face skin (lib/mh_face.py)
+    if "facerig" in stages and cfg.get("face_rig", True) and not mhf:
         mouth_rip(obj, F)
     store_rest(obj)
     if "texture" in stages:
-        ctx["img"] = img = paint_texture(obj, F, L, img, cfg.get("eyes"), cfg.get("scars"), cfg.get("stubble"),
-                                         out_name=name + "_paint", tints=cfg.get("tints"),
-                                         mouth_line=cfg.get("mouth_line", True),
+        ctx["img"] = img = paint_texture(obj, F, L, img, None if mhf else cfg.get("eyes"), cfg.get("scars"),
+                                         cfg.get("stubble"), out_name=name + "_paint", tints=cfg.get("tints"),
+                                         mouth_line=cfg.get("mouth_line", True) and not mhf,
                                          mouth_line_col=cfg.get("mouth_line_col", (0.36, 0.17, 0.14)))
     if "material" in stages:
-        ctx["mat"], ctx["looks"] = painted_material(obj, img, F, cfg.get("eyes"), **cfg.get("material", {}))
+        ctx["mat"], ctx["looks"] = painted_material(obj, img, None if mhf else F, None if mhf else cfg.get("eyes"),
+                                                    **cfg.get("material", {}))
     if "rig" in stages:
         rig = fit_rig(obj, L, F, name + "_rig", hands=cfg.get("hands"))
         ctx["rig"] = rig
@@ -818,7 +820,10 @@ def build_character(name, glb, cfg, out_dir=None, stages=None, debug_dir=None):
         rig["face_lm"] = {k: (list(v) if isinstance(v, Vector) else v) for k, v in F.items()
                           if isinstance(v, (Vector, float)) and not k.startswith("_")}
         rig["body_lm"] = {k: list(v) for k, v in L.items() if isinstance(v, Vector)}
-        if "facerig" in stages:
+        if "facerig" in stages and mhf:
+            import mh_face
+            ctx["mh"] = mh_face.install(name, obj, rig, F, dict(mhf), ctx["img0"])
+        elif "facerig" in stages:
             face_rig(obj, rig, F, cfg.get("eyes") or {}, ctx.get("looks"), cfg.get("jaw_deg", 20.0),
                      simple=not cfg.get("face_rig", True), teeth=cfg.get("teeth", True),
                      mouth_depth=cfg.get("mouth_depth", 0.0), beard=cfg.get("beard"), img=ctx.get("img0"))
@@ -1440,20 +1445,32 @@ def ink_characters(sc, objs=None, min_len=8.0, crease=False):
     """Character ink (Freestyle): dense, deformed Tripo meshes produce crease lines on every triangle fold,
     so characters get their own line set - silhouettes, open borders (hems, lips) and the external contour
     only, short fragments culled - and are excluded from the environment line set(s).
-    objs: character objects (default: every object tagged obj['ink_char'])."""
+    objs: character objects (default: every object tagged obj['ink_char']).
+    Objects tagged obj['ink_face'] (MakeHuman heads: lib/mh_face.py; eyes / teeth / tongue) get their own line
+    set with the OUTER contour only - no silhouette lines on nostrils, lips or lids."""
     objs = objs or [o for o in sc.objects if o.get("ink_char")]
-    if not objs or not sc.render.use_freestyle:
+    faces = [o for o in sc.objects if o.get("ink_face") is not None]
+    if not (objs or faces) or not sc.render.use_freestyle:
         return
-    coll = bpy.data.collections.get("INK_CHARACTERS") or bpy.data.collections.new("INK_CHARACTERS")
-    if coll.name not in sc.collection.children:
-        sc.collection.children.link(coll)
+
+    def _coll(name, parent):
+        c = bpy.data.collections.get(name) or bpy.data.collections.new(name)
+        if c.name not in parent.children:
+            parent.children.link(c)
+        return c
+    coll = _coll("INK_CHARACTERS", sc.collection)          # everything character: excluded from env line sets
+    bodies = _coll("INK_BODIES", coll)
+    fcoll = _coll("INK_FACES", coll)
     for o in objs:
-        if o.name not in coll.objects:
-            coll.objects.link(o)
+        if o.get("ink_face") is None and o.name not in bodies.objects:
+            bodies.objects.link(o)
+    for o in faces:
+        if o.name not in fcoll.objects:
+            fcoll.objects.link(o)
     vl = sc.view_layers[0]
     fs = vl.freestyle_settings
     for ls in fs.linesets:
-        if ls.name != "CharInk":
+        if ls.name not in ("CharInk", "FaceInk"):
             ls.select_by_collection = True
             ls.collection = coll
             ls.collection_negation = "EXCLUSIVE"
@@ -1461,7 +1478,7 @@ def ink_characters(sc, objs=None, min_len=8.0, crease=False):
     ls.select_by_visibility = True
     ls.select_by_edge_types = True
     ls.select_by_collection = True
-    ls.collection = coll
+    ls.collection = bodies
     ls.collection_negation = "INCLUSIVE"
     ls.select_silhouette = True
     ls.select_border = False          # Tripo meshes have open eye sockets / hems -> blotches; lips ink via silhouette
@@ -1478,6 +1495,27 @@ def ink_characters(sc, objs=None, min_len=8.0, crease=False):
     st.length_min = min_len
     st.use_chaining = True
     st.chaining = "PLAIN"
+    if faces:
+        fl = fs.linesets.get("FaceInk") or fs.linesets.new("FaceInk")
+        fl.select_by_visibility = True
+        fl.select_by_edge_types = True
+        fl.select_by_collection = True
+        fl.collection = fcoll
+        fl.collection_negation = "INCLUSIVE"
+        for k in ("select_border", "select_crease", "select_contour", "select_suggestive_contour",
+                  "select_ridge_valley", "select_material_boundary", "select_edge_mark"):
+            setattr(fl, k, False)
+        fl.select_external_contour = True
+        fl.select_silhouette = True           # jaw / cheek / nose outline; short chains (nostrils, lips) culled
+        fst = bpy.data.linestyles.get("FaceInkStyle") or bpy.data.linestyles.new("FaceInkStyle")
+        fst.color = st.color
+        fst.thickness = 0.9
+        fst.alpha = 0.85
+        fst.use_chaining = True
+        fst.chaining = "PLAIN"
+        fst.use_length_min = True
+        fst.length_min = max(3 * min_len, 0.06 * sc.render.resolution_y * sc.render.resolution_percentage / 100)
+        fl.linestyle = fst
 
 
 def shoot(sc, cam, path, pos, look_at, lens=85, res=(480, 480)):
@@ -2723,9 +2761,15 @@ def set_expression(rig, name=None, **vals):
     """Zero all face controls, then apply a preset (EXPRESSIONS) and/or explicit control values.
     'look_x'/'look_z' (-1..1) move the eye_target bone."""
     pb = rig.pose.bones["face"]
+    table = EXPRESSIONS
+    if rig.get("mh_face"):                 # MakeHuman head (lib/mh_face.py): own presets + extra controls
+        import mh_face
+        table = mh_face.MH_EXPRESSIONS
+        for p in mh_face.MH_EXTRA:
+            pb[p] = 0.0
     for p in CONTROLS:
         pb[p] = 0.0
-    v = dict(EXPRESSIONS.get(name, {})) if name else {}
+    v = dict(table.get(name, {})) if name else {}
     v.update(vals)
     et = rig.pose.bones["eye_target"]
     hh = rig.get("head_h", 0.25)
