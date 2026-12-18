@@ -419,7 +419,7 @@ def upgrade_eyes(P):
 # ---------------------------------------------------------------- hair
 def upgrade_hair(P, fr, flyaways=True):
     hair = bpy.data.objects.get(f'{P}_Hair')
-    if not hair: return
+    if not hair or bpy.context.scene.get('zack_hair_curves'): return   # real strands: shell is a dark under-layer
     _ensure_rest(hair)
     mat = bpy.data.materials.get(f'{P}_Hair') or hair.data.materials[0]; nt = mat.node_tree; bsdf = nt.nodes['Principled BSDF']
     co = _co(hair); hc = np.array(fr['head_center'])
@@ -545,13 +545,17 @@ def detect_prefix():
 
 def upgrade(prefix=None, delight=True, flyaways=True):
     P = prefix or detect_prefix()
+    if bpy.context.scene.get('zack_hair_curves'):     # real strands exist: no painted stubble, no flyaways
+        LOOK['stubble'] = 0.0; LOOK['stubble_dots'] = 0.0; flyaways = False
     fr = face_frame(P)
     upgrade_skin(P, fr, delight)
     upgrade_eyes(P)
     upgrade_hair(P, fr, flyaways)
     upgrade_cloth(P)
-    body = bpy.data.objects.get(f'{P}_Body')
-    if body: body.pass_index = LOOK['skin_pass_index']   # compositor keeps the global saturation off the skin
+    skin = bpy.data.materials.get(f'{P}_Skin')
+    for o in bpy.data.objects:               # every object wearing the skin (body, split brow strip, ...)
+        if o.type == 'MESH' and skin and skin.name in [m.name for m in o.data.materials if m]:
+            o.pass_index = LOOK['skin_pass_index']   # compositor keeps the global saturation off the skin
     bpy.context.scene['zack_look'] = 'v3'
     return P
 
