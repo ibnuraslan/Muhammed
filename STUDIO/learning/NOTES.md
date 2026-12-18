@@ -322,3 +322,23 @@ proportions that amplify personality, simplicity).
   TRANSLUCENT BSDF lit by a strong point light BEHIND the head (custom distance) = the cold Arcane rim through hair.
 - For us: our Tripo hair is a sculpted helmet; restyle it with tangent-normal-like ramp shading (one stroke per
   lock), painted gradient root->tip, broken soft specular and a back-light translucency rim.
+
+## Write for Animation - Piper in 3 acts (WIIAYnFxpbM)
+- Setup (likable, flawed protagonist) -> inciting incident -> resistance -> first turning point (no return; the
+  central dramatic question) -> midpoint (new path; character adopts a LIE) -> low point -> breakthrough (the TRUTH)
+  -> second turning point / climax -> resolution answers the question. We admire characters for TRYING.
+- Warning: don't build a story by filling structure slots; build it from the character's journey.
+- For our scripts: each scene should push the protagonist's lie/truth arc; the user writes the scripts, but shot
+  planning should know which beat each scene serves.
+
+## CrossMind Studio - Animatics in Grease Pencil (PRbxG9afpoE)
+- Animatic = storyboard panels in time, WITH SOUND (temp is fine) + extra in-betweens; it's where timing, camera
+  and edit are decided before production.
+- Know the SET LAYOUT first (floor plan: doors, counters, windows, tables) so every shot's background is
+  consistent and shots connect; start with thumbnails; use simple 3D blockout geometry / posed mannequins as
+  drawing reference.
+- Blender: grease-pencil objects grouped by depth (fg/mg/bg) placed in 3D so a real camera move gives parallax;
+  noise modifiers for secondary life; one Blender SCENE per shot (full copies sharing the set) and cut them
+  together as scene strips in the VSE; tweaks update live in the edit.
+- For us: our pipeline = set first (we have it), then a 3D-blockout animatic: one scene per shot linking the
+  set, posed proxies, camera, temp audio, cut in the VSE -> review with the user BEFORE animation.
