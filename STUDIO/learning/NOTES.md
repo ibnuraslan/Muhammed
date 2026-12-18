@@ -190,3 +190,26 @@ proportions that amplify personality, simplicity).
 - Lesson: our MPFB rig is a deform skeleton animated directly; for real animation we need a control layer
   (Rigify on top of MPFB, or our own IK/FK controls: feet IK with poles, hips/COG, chest, head, arm IK/FK,
   hand Child-Of prop sockets).
+
+## CGDive - Rigify Ch4: complex human rig with face (dXElhdXgFD8)
+- Model prep: real-world scale, applied transforms, centred, facing -Y front, legs straight, A/T pose, palms down,
+  neutral face. Metarig "Human" fitted in edit mode (pose-mode trick + Apply Pose as Rest Pose). Knee slightly
+  bent, shoulder bone moved up/deep into the body, spine centred, head pivot below the ear; fingers placed with
+  VOLUME snapping (knuckle below the finger, not into it), straight from top, slightly curled from side.
+- Face metarig: move the whole face via the face bone (only Y/Z), align centre line from side view first,
+  NEVER disconnect face bones (box-select joints and move together), brows on the brow, lid bones aligned
+  upper/lower in vertical lines, cheek point for puff, mouth corners mid-lip, JAW PIVOT bone at the jaw hinge
+  below the ear (most important), teeth T/B and tongue bones placed on the meshes, eye bone snapped to the
+  eyeball centre and scaled to eye size. Press "Upgrade face rig" (modular face) then Generate.
+- Weights: auto weights on skin; eyes/teeth/tongue as separate meshes -> parent with EMPTY groups and assign
+  100% to DEF-eye / teeth.T / teeth.B, tongue via "assign automatic from bones" limited to tongue bones.
+  Weight paint with Auto Normalize, low strength 0.1-0.15, Ctrl=subtract, Shift=blur, isolate eyelid vertices
+  + lid bones (Shift+H) and smooth; remove teeth/jaw influence from the skin/collar; neck bone lightly into the
+  collar to stop clipping.
+- Known Rigify face weaknesses: jaw-open mouth needs corner tweaks; eyelid follow -> set rigify param ~0.3 in
+  the METARIG (not on the generated rig); jaw "bottom lip influence" 0.9; inner-mouth bones without spherical
+  falloff; B-bone segments 1 on the chin bone to stop distortion; scale eye bone for a farther eye target.
+- Takeaway: Rigify gives a proper animator rig (IK/FK limbs, finger curl controls, face controls with lids
+  following the eyes). Our MPFB deform rig + one "face" custom-prop bone cannot be animated like this.
+  Option for us: MPFB "default" skeleton -> MPFB can add a Rigify metarig ("rigify" rig) for the body;
+  face stays shape-key + bone driven (ours) but gets proper controls.
