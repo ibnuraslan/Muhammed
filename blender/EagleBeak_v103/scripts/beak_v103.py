@@ -152,6 +152,94 @@ def clean_eyes(E):
     return nf
 EYE_SKIN_COL = []
 
+def recolour_stray_cards(E, reach=0.012):
+    """dark (brown) feather cards that sit inside the white head/neck plumage read as black specks: they take the white
+    feather material"""
+    import mathutils.kdtree as kdt
+    me = E.data
+    wi = [i for i, m in enumerate(me.materials) if m and "White_feather" in m.name]
+    fi = [i for i, m in enumerate(me.materials) if m and m.name.startswith("Feather_texture")]
+    if not wi or not fi: return 0
+    wv = list({v for p in me.polygons if p.material_index in wi for v in p.vertices})
+    kd = kdt.KDTree(len(wv))
+    for k, v in enumerate(wv): kd.insert(me.vertices[v].co, k)
+    kd.balance()
+    # whole cards (connected faces) move together
+    import bmesh as _bm
+    b = _bm.new(); b.from_mesh(me); b.faces.ensure_lookup_table()
+    seen = set(); n = 0
+    for f in b.faces:
+        if f.material_index not in fi or f.index in seen: continue
+        st = [f]; comp = []; seen.add(f.index)
+        while st:
+            x = st.pop(); comp.append(x)
+            for e in x.edges:
+                for y in e.link_faces:
+                    if y.index not in seen and y.material_index in fi: seen.add(y.index); st.append(y)
+        near = sum(1 for g in comp if kd.find(g.calc_center_median())[2] < reach)
+        if near >= 0.5 * len(comp):
+            for g in comp: me.polygons[g.index].material_index = wi[0]; n += 1
+    b.free()
+    return n
+
+def river_water_detail(nt):
+    """flow ripples at two scales, darker around the rocks (deep), lighter toward the banks (shallow)"""
+    N = nt.nodes; L = nt.links; b = N["Principled BSDF"]
+    if "rw2" in N: return
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (2.5, 9.0, 1.0)
+    L.new(tc.outputs["Object"], mp.inputs["Vector"])
+    n2 = N.new("ShaderNodeTexNoise"); n2.name = "rw2"; n2.inputs["Scale"].default_value = 22.0; n2.inputs["Detail"].default_value = 8
+    L.new(mp.outputs["Vector"], n2.inputs["Vector"])
+    old = [x for x in N if x.type == 'BUMP'][0]
+    bp2 = N.new("ShaderNodeBump"); bp2.inputs["Strength"].default_value = 0.45; bp2.inputs["Distance"].default_value = 0.01
+    L.new(n2.outputs["Fac"], bp2.inputs["Height"]); L.new(old.outputs["Normal"], bp2.inputs["Normal"])
+    old.inputs["Strength"].default_value = 0.5
+    L.new(bp2.outputs["Normal"], b.inputs["Normal"])
+    ln = N.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; L.new(tc.outputs["Object"], ln.inputs[0])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs[1].default_value = 0.8; mr.inputs[2].default_value = 5.0
+    L.new(ln.outputs["Value"], mr.inputs[0])
+    cr = N.new("ShaderNodeValToRGB"); L.new(mr.outputs[0], cr.inputs[0])
+    cr.color_ramp.elements[0].color = lin("27402E"); cr.color_ramp.elements[1].color = lin("7A9468")
+    L.new(cr.outputs[0], b.inputs["Base Color"])
+    b.inputs["Specular IOR Level"].default_value = 1.0; b.inputs["Roughness"].default_value = 0.012
+
+def trout_skin(m):
+    """rainbow-trout skin: olive back, silver-pink flank band, dark spots (over the model's own texture)"""
+    nt = m.node_tree; N = nt.nodes; L = nt.links
+    if "tskin" in N: return
+    b = [x for x in N if x.type == 'BSDF_PRINCIPLED'][0]; bc = b.inputs["Base Color"]
+    src = bc.links[0].from_socket if bc.links else None
+    tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Generated"], sep.inputs[0])
+    # Generated coords: the fish's bbox; back = high z (it is laid on its side in world, but Generated follows the mesh data)
+    cr = N.new("ShaderNodeValToRGB"); cr.name = "tskin"
+    L.new(sep.outputs[1], cr.inputs[0])
+    e = cr.color_ramp.elements; e[0].position = 0.0; e[0].color = lin("D9D6CF"); e[1].position = 1.0; e[1].color = lin("4F5E34")
+    e.new(0.42).color = lin("E7A9A0"); e.new(0.55).color = lin("C78F8C"); e.new(0.70).color = lin("7C8650")
+    vo = N.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 160.0; L.new(tc.outputs["Object"], vo.inputs["Vector"])
+    gt = N.new("ShaderNodeMath"); gt.operation = 'LESS_THAN'; gt.inputs[1].default_value = 0.18; L.new(vo.outputs["Distance"], gt.inputs[0])
+    mk = N.new("ShaderNodeMath"); mk.operation = 'MULTIPLY'; L.new(gt.outputs[0], mk.inputs[0]); L.new(sep.outputs[1], mk.inputs[1])
+    sp = N.new("ShaderNodeMix"); sp.data_type = 'RGBA'; L.new(mk.outputs[0], sp.inputs["Factor"]); L.new(cr.outputs[0], sp.inputs[6])
+    sp.inputs[7].default_value = lin("1E1A12")
+    fin = sp.outputs[2]
+    if src is not None:
+        mx = N.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs["Factor"].default_value = 0.35
+        L.new(sp.outputs[2], mx.inputs[6]); L.new(src, mx.inputs[7]); fin = mx.outputs[2]
+    L.new(fin, bc)
+    b.inputs["Metallic"].default_value = 0.12; b.inputs["Roughness"].default_value = 0.38
+
+def glue_subtle(cu):
+    """the dental-glue seam: thin, smoothed and slightly translucent"""
+    cu.bevel_depth = 0.0006
+    sp = cu.splines[0]; P = [Vector(p.co[:3]) for p in sp.points]
+    for _ in range(3):
+        P = [P[0]] + [(P[i - 1] + P[i] * 2 + P[i + 1]) / 4 for i in range(1, len(P) - 1)] + [P[-1]]
+    for p, q in zip(sp.points, P): p.co = (q.x, q.y, q.z, 1)
+    m = cu.materials[0] if cu.materials else None
+    if m:
+        b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (0.93, 0.88, 0.72, 1); b.inputs["Transmission Weight"].default_value = 0.7
+        b.inputs["Roughness"].default_value = 0.18; b.inputs["Coat Weight"].default_value = 0.3
+
 def plumage_no_shadow(E):
     """the white feather cards cast no shadows on each other (stacked cards otherwise draw dark slit lines)"""
     n = 0

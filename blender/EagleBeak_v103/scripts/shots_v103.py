@@ -728,6 +728,7 @@ def shot78():
     cu.bevel_depth = 0.0011; cu.bevel_resolution = 4; cu.use_fill_caps = True
     bead = bpy.data.objects.new("Glue_bead", cu); sc.collection.objects.link(bead)
     bead.data.materials.append(mat("Dental_glue", (0.93, 0.95, 1.0, 1), 0.06, spec=0.8, coat=0.8))
+    glue_subtle(cu)
     bead.matrix_world = EW.copy()
     bead.parent = RIG; bead.parent_type = 'BONE'; bead.parent_bone = "head"
     hb_ = RIG.data.bones["head"]
@@ -831,6 +832,8 @@ def shot9():
                 mx = m_.node_tree.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs["Factor"].default_value = 1.0
                 m_.node_tree.links.new(bc.links[0].from_socket, mx.inputs[6]); mx.inputs[7].default_value = (0.85, 0.9, 0.7, 1)
                 m_.node_tree.links.new(mx.outputs[2], bc)
+    for m_ in me.materials:
+        if m_ and m_.name.startswith("Material"): trout_skin(m_)
     FLESH = mat("Trout_flesh", lin("EDB9A6"), 0.5, spec=0.5, coat=0.2)
     me.materials.append(FLESH); fi = len(me.materials) - 1
     def cut(o, co, no, name):

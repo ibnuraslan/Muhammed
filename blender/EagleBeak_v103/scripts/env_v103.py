@@ -100,6 +100,7 @@ def water_material():
         for k in fc.keyframe_points: k.interpolation = 'LINEAR'
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.22; bp.inputs["Distance"].default_value = 0.02
     L.new(nz.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
+    river_water_detail(nt)
     return m
 
 def foam_ring(o, water_z, width=0.07, name=None):
