@@ -541,3 +541,17 @@ proportions that amplify personality, simplicity).
   simpler profile. Shading: contact shadows ON (EEVEE) for strand separation, gradient-texture colour ramp.
 - For our characters: rebuilding Tripo hair helmets as curve-lock hair would give real silhouettes, rim light
   through locks (Lightning Boy) and secondary motion (bones on curve locks).
+
+## JB 3D Studio - Complete animation course, modules 9-10 (IgpUXXg2Vbs)
+- Scene-level blocking: decide the story beats per frame range first (idle bob -> look around -> reach up ->
+  pick up -> throw -> glass breaks -> step out -> look down at the shards -> look left/right -> look up ->
+  look at camera + wink); every action gets HOLD frames before the next one ("if there are no frames between
+  actions the viewer can't understand what happened"); duplicate key pairs (Shift+D, Shift+R repeat) for
+  cycles; props follow hands by re-keying per frame where they drift, then fix the throw arc in the graph editor
+  (rotate handles for a fast start).
+- Any property can be keyed (material colour, IOR, shape-key values). Eye expressions via shape keys keyed
+  0->1->0 timed to the head turns; reaction looks (looking at falling shards) sell the event.
+- Cameras: lock camera to view for framing, numeric values for exact angles, render region for fast previews;
+  camera moves keyed and set to LINEAR (he prefers uniform speed for camera); DOF focus-distance pull keyed from
+  0.1 m to 10 m as a rack-focus opening.
+- (CG Boost's note above prefers asymmetric eases over linear/default for cameras - use per shot.)
