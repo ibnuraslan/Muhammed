@@ -91,7 +91,7 @@ for k, root in enumerate(HOLOS):
     vis_obj([root] + list(root.children), fa, L[2])
 # camera: orbit at 25 deg/s (MCU low 3/4), rise to look down on the halo, then push into the control monitor
 orbit(1, 240, (0, 0, 1.45), 1.25, 1.15, -38, 62, 1.3, 1.5, 30, 30, tz0=1.55, tz1=1.55)
-orbit(240, 285, (0, 0, 1.45), 1.15, 0.95, 62, 80, 1.5, 2.6, 30, 26, tz0=1.55, tz1=1.35)
+orbit(240, 285, (0, 0, 1.45), 1.15, 1.25, 62, 95, 1.5, 1.75, 30, 28, tz0=1.55, tz1=1.6)
 bpy.context.view_layer.update()
 mon_scr = mon_b.children[0]
 screen_push(300, f1, mon_scr, 1.2, 0.07, lens=30)
