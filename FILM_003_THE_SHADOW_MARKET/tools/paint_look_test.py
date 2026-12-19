@@ -27,6 +27,14 @@ CHARS = {  # glb, true height (m), eye height as fraction of height from top, he
     "officer": ("officer.glb", 1.80, 0.10, 0.07),
 }
 FACE_AOV = "face_mask"
+VERSION = int(os.environ.get("PAINT_VERSION", "2"))   # PAINT_VERSION=1 reproduces look_test_v1
+if VERSION >= 2:
+    OUT = os.path.join(FILM, "review", "look_test", "v2")
+    # director: Elias reads as a child (1.10 m); Merchant tall-thin 1.95 m, ONLY with legs (fixed model)
+    CHARS["elias"] = ("elias_v2.glb", 1.10, 0.15, 0.11)
+    if not os.path.exists(os.path.join(RAW, "merchant_v2_fixed.glb")):
+        raise SystemExit("merchant_v2_fixed.glb missing - never render the legless Merchant")
+    CHARS["merchant"] = ("merchant_v2_fixed.glb", 1.95, 0.10, 0.07)
 RES = (640, 360)
 
 # palette: coloured shadows / light (multipliers on the albedo)
@@ -456,16 +464,350 @@ def assemble():
     print("SHEET", out)
 
 
+# ============================================================================= v2 look (graphic toon, flat albedo)
+V2_SHADOW = (0.55, 0.47, 0.86)     # saturated violet-blue shadow multiplier (never black)
+V2_LIGHT = (1.22, 1.12, 0.98)      # warm light
+V2_CREASE = (0.42, 0.33, 0.62)
+V2_HAIR_SHADOW = (0.50, 0.42, 0.75)
+V2_REDNESS = (1.0, 0.55, 0.50)
+
+
+def flatten_albedo(img, strength=0.55, compress=0.30):
+    """Remove Tripo's baked lighting from the texture (numpy, once per image):
+    1) divide by a heavily blurred luminance (low-frequency shading) -> keeps hue + local detail,
+    2) compress the value range toward the mid-tones.  Also returns a per-texel skin mask image."""
+    from scipy.ndimage import gaussian_filter
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(h, w, 4)
+    rgb = px[..., :3]
+    Y = np.array([0.299, 0.587, 0.114], np.float32)
+    lum = rgb @ Y
+    blur = gaussian_filter(lum, sigma=w / 40.0)
+    mean = float(np.median(lum))
+    flat = rgb * ((mean / np.maximum(blur, 0.04)) ** strength)[..., None]
+    l2 = flat @ Y
+    target = mean + (l2 - mean) * (1 - compress)
+    flat = np.clip(flat * (target / np.maximum(l2, 1e-3))[..., None], 0, 1)
+    keep = np.clip((0.38 - lum) / 0.18, 0, 1)[..., None]       # dark texels (hair, cloth darks) keep their value
+    flat = flat * (1 - keep) + rgb * keep
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    sat = (mx - mn) / np.maximum(mx, 1e-4)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    hue_ok = (r > g) & (g > b * 0.9) & ((g - b) > 0.25 * (r - b))
+    skin = (hue_ok & (sat > 0.18) & (sat < 0.62) & (mx > 0.40)).astype(np.float32)
+    skin = np.clip(gaussian_filter(skin, 2.0) * 1.6, 0, 1)
+
+    def mk(name, arr3, cs):
+        im = bpy.data.images.new(name, w, h, alpha=False)
+        im.colorspace_settings.name = cs
+        o = np.ones((h, w, 4), np.float32); o[..., :3] = arr3
+        im.pixels.foreach_set(o.ravel()); im.pack()
+        return im
+    return (mk(img.name + "_flat", flat, img.colorspace_settings.name),
+            mk(img.name + "_skin", np.repeat(skin[..., None], 3, -1), "Non-Color"))
+
+
+def paint_material_v2(ob, head_world, head_r):
+    """v2: 2-band graphic toon, coloured violet shadow, flattened albedo, smooth painted skin with
+    low-frequency blotches + head-relative redness, separate hair treatment, big object-space patches on cloth."""
+    src = ob.data.materials[0]
+    img = next((n.image for n in src.node_tree.nodes if n.bl_idname == "ShaderNodeTexImage"), None)
+    m = bpy.data.materials.new(ob.name + "_paint2"); m.use_nodes = True
+    nt = m.node_tree; N, L = nt.nodes, nt.links; N.clear()
+
+    def node(t, **kw):
+        x = N.new(t)
+        for k, v in kw.items():
+            setattr(x, k, v)
+        return x
+
+    def link(v, sock):
+        if isinstance(v, (int, float)):
+            sock.default_value = v
+        elif isinstance(v, tuple):
+            sock.default_value = (*v, 1) if len(v) == 3 and len(sock.default_value) == 4 else v
+        else:
+            L.new(v, sock)
+
+    def math_(op, a, b=None, c=None):
+        x = node("ShaderNodeMath", operation=op)
+        for i, v in enumerate((a, b, c)):
+            if v is not None:
+                link(v, x.inputs[i])
+        return x.outputs[0]
+
+    def mix(mode, f, A, B):
+        x = node("ShaderNodeMix", data_type="RGBA", blend_type=mode)
+        link(f, x.inputs["Factor"]); link(A, x.inputs["A"]); link(B, x.inputs["B"])
+        return x.outputs["Result"]
+
+    def smooth(v, a, b):
+        r_ = node("ShaderNodeMapRange", interpolation_type="SMOOTHSTEP")
+        r_.inputs["From Min"].default_value = a; r_.inputs["From Max"].default_value = b
+        link(v, r_.inputs["Value"]); return r_.outputs["Result"]
+
+    def sphere(center, rad, soft=0.5):
+        d = node("ShaderNodeVectorMath", operation="DISTANCE")
+        L.new(geo.outputs["Position"], d.inputs[0]); d.inputs[1].default_value = tuple(center)
+        return smooth(d.outputs["Value"], rad, rad * (1 - soft))   # 1 inside, 0 outside
+
+    out = node("ShaderNodeOutputMaterial")
+    tc = node("ShaderNodeTexCoord")
+    geo = node("ShaderNodeNewGeometry")
+    if img:
+        flat, skinim = flatten_albedo(img)
+        t1 = node("ShaderNodeTexImage", image=flat); L.new(tc.outputs["UV"], t1.inputs[0])
+        t2 = node("ShaderNodeTexImage", image=skinim); L.new(tc.outputs["UV"], t2.inputs[0])
+        alb, skin_tex = t1.outputs["Color"], t2.outputs["Color"]
+    else:
+        rgb = node("ShaderNodeRGB"); rgb.outputs[0].default_value = (0.6, 0.5, 0.45, 1)
+        alb, skin_tex = rgb.outputs[0], 0.0
+
+    # ---- head-relative masks (world space; stills are static, characters face +X)
+    hx, hy, hz = head_world.x, head_world.y, head_world.z
+    r = head_r
+    cen = Vector((hx - r * 0.55, hy, hz - r * 0.1))
+    head = sphere(cen + Vector((0, 0, r * 0.3)), r * 1.7, 0.25)
+    skin = math_("MULTIPLY", skin_tex, sphere(cen, r * 1.6, 0.3))
+    sep = node("ShaderNodeSeparateXYZ"); L.new(geo.outputs["Position"], sep.inputs[0])
+    above = smooth(sep.outputs["Z"], hz + r * 0.05, hz + r * 0.35)
+    behind = smooth(sep.outputs["X"], hx - r * 0.55, hx - r * 0.95)
+    hair = math_("MULTIPLY", math_("MULTIPLY", head, math_("MAXIMUM", above, behind)), math_("SUBTRACT", 1.0, skin))
+    hair = math_("MINIMUM", math_("MULTIPLY", hair, 1.5), 1.0)
+    face = sphere(cen, r * 1.5, 0.3)
+    aov = node("ShaderNodeOutputAOV", aov_name=FACE_AOV); L.new(face, aov.inputs["Value"])
+
+    red = None
+    for off, rad, k in [((0.95, 0, -0.35), 0.28, 1.0), ((0.55, 0.45, -0.45), 0.33, 0.8),
+                        ((0.55, -0.45, -0.45), 0.33, 0.8), ((-0.2, 0.85, -0.15), 0.3, 0.9),
+                        ((-0.2, -0.85, -0.15), 0.3, 0.9), ((0.8, 0, -0.85), 0.18, 0.7)]:
+        sp = math_("MULTIPLY", sphere(cen + Vector(off) * r + Vector((r * 0.55, 0, 0.1 * r)), rad * r, 0.8), k)
+        red = sp if red is None else math_("MAXIMUM", red, sp)
+    red = math_("MULTIPLY", red, skin)
+    cool = math_("MULTIPLY", skin, math_("MAXIMUM", smooth(sep.outputs["Z"], hz - r * 0.6, hz - r * 1.0),
+                                          math_("MULTIPLY", sphere(cen + Vector((r * 0.85, 0, r * 0.12)), r * 0.55, 0.6), 0.5)))
+
+    diff = node("ShaderNodeBsdfDiffuse")
+    s2r = node("ShaderNodeShaderToRGB"); L.new(diff.outputs[0], s2r.inputs[0])
+    lum = node("ShaderNodeRGBToBW"); L.new(s2r.outputs["Color"], lum.inputs[0])
+
+    # low-frequency isotropic blotches (no stripes). Skin: head scale, 3 soft steps; cloth: big patches
+    nz_skin = node("ShaderNodeTexNoise"); nz_skin.inputs["Scale"].default_value = 1.6 / r
+    nz_skin.inputs["Detail"].default_value = 1.0; nz_skin.inputs["Roughness"].default_value = 0.4
+    L.new(geo.outputs["Position"], nz_skin.inputs["Vector"])
+    blot = math_("ADD", smooth(nz_skin.outputs["Fac"], 0.42, 0.48), smooth(nz_skin.outputs["Fac"], 0.55, 0.61))
+    blot = math_("SUBTRACT", math_("MULTIPLY", blot, 0.5), 0.5)
+    nz_c = node("ShaderNodeTexNoise"); nz_c.inputs["Scale"].default_value = 3.2
+    nz_c.inputs["Detail"].default_value = 2.0; nz_c.inputs["Distortion"].default_value = 0.6
+    L.new(geo.outputs["Position"], nz_c.inputs["Vector"])
+    vor = node("ShaderNodeTexVoronoi"); vor.inputs["Scale"].default_value = 5.0
+    vor.inputs["Randomness"].default_value = 0.8
+    L.new(nz_c.outputs["Color"], vor.inputs["Vector"])
+    patch = math_("SUBTRACT", math_("MULTIPLY_ADD", vor.outputs["Distance"], 0.6, math_("MULTIPLY", nz_c.outputs["Fac"], 0.5)), 0.55)
+    field = math_("ADD", math_("MULTIPLY", patch, math_("SUBTRACT", 1.0, skin)), math_("MULTIPLY", blot, skin))
+
+    term = math_("MULTIPLY_ADD", field, 0.10, lum.outputs[0])
+    lit = smooth(term, 0.17, 0.21)
+
+    curv = node("ShaderNodeAttribute", attribute_name="curv")
+    concave = smooth(curv.outputs["Fac"], 0.40, 0.18)
+    convex = smooth(curv.outputs["Fac"], 0.62, 0.85)
+    ao = node("ShaderNodeAmbientOcclusion"); ao.inputs["Distance"].default_value = 0.08
+    occ = math_("MAXIMUM", smooth(ao.outputs["AO"], 0.6, 0.4), math_("MULTIPLY", concave, 0.6))
+
+    a = mix("MULTIPLY", math_("MULTIPLY", red, 0.45), alb, V2_REDNESS)
+    a = mix("MULTIPLY", math_("MULTIPLY", cool, 0.25), a, (0.85, 0.88, 1.05))
+    a = mix("MULTIPLY", 1.0, a, mix("MIX", math_("MULTIPLY_ADD", field, 0.25, 0.5), (0.90, 0.88, 0.92), (1.08, 1.04, 0.98)))
+    hs = node("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.85
+    hs.inputs["Value"].default_value = 0.85; L.new(a, hs.inputs["Color"])
+    a = mix("MIX", hair, a, hs.outputs[0])
+
+    sh = mix("MULTIPLY", 1.0, a, mix("MIX", hair, V2_SHADOW, V2_HAIR_SHADOW))
+    lt = mix("MULTIPLY", 1.0, a, mix("MIX", hair, V2_LIGHT, (1.0, 0.97, 0.95)))
+    col = mix("MIX", lit, sh, lt)
+    col = mix("MIX", math_("MULTIPLY", occ, 0.5), col, mix("MULTIPLY", 1.0, a, V2_CREASE))
+    norm = mix("DIVIDE", 1.0, s2r.outputs["Color"], math_("MAXIMUM", lum.outputs[0], 0.05))
+    col = mix("MULTIPLY", math_("MULTIPLY", lit, 0.25), col, norm)
+    ehi = math_("MULTIPLY", math_("MULTIPLY", convex, lit), math_("MULTIPLY", math_("SUBTRACT", 1.0, hair), 0.30))
+    col = mix("SCREEN", ehi, col, mix("MULTIPLY", 1.0, a, EDGE_HI))
+    lw = node("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.4
+    band = math_("MULTIPLY", math_("MULTIPLY", smooth(lum.outputs[0], 0.55, 0.75), smooth(lw.outputs["Facing"], 0.15, 0.30)),
+                 smooth(lw.outputs["Facing"], 0.55, 0.40))
+    col = mix("SCREEN", math_("MULTIPLY", math_("MULTIPLY", band, hair), 0.22), col, mix("MULTIPLY", 1.0, a, (1.0, 0.92, 0.8)))
+    ink = math_("MULTIPLY", smooth(lw.outputs["Facing"], 0.78, 0.90), math_("MULTIPLY", hair, 0.8))
+    col = mix("MIX", ink, col, (0.04, 0.015, 0.03))
+    rr = smooth(lw.outputs["Facing"], 0.62, 0.72)
+    rim = math_("MULTIPLY", rr, math_("MULTIPLY_ADD", lum.outputs[0], 0.5, 0.1))
+    col = mix("SCREEN", math_("MINIMUM", rim, 0.6), col, RIM_COL)
+
+    em = node("ShaderNodeEmission"); L.new(col, em.inputs["Color"]); L.new(em.outputs[0], out.inputs[0])
+    ob.data.materials.clear(); ob.data.materials.append(m)
+    return m
+
+
+def setup_render_v2(sc, ink=True, line=1.2):
+    """Like v1 but Kuwahara size scales with resolution; faces get a light pass instead of none."""
+    setup_render(sc, kuwahara=0, ink=ink, line=line)
+    if ink:
+        st = bpy.data.linestyles[0]; st.color = (0.035, 0.012, 0.03); st.thickness = 1.7
+    tree = sc.compositing_node_group
+    N, L = tree.nodes, tree.links
+    rl = next(n for n in N if n.bl_idname == "CompositorNodeRLayers")
+    consumers = [lk.to_socket for lk in L if lk.from_socket == rl.outputs["Image"]]
+    for lk in [lk for lk in L if lk.from_socket == rl.outputs["Image"]]:
+        L.remove(lk)
+    k = RES[0] / 640.0
+    kb = N.new("CompositorNodeKuwahara"); kb.inputs["Size"].default_value = max(2, round(4 * k))
+    kf = N.new("CompositorNodeKuwahara"); kf.inputs["Size"].default_value = max(1, round(2 * k))
+    for kw in (kb, kf):
+        kw.inputs["Type"].default_value = "Anisotropic"
+        kw.inputs["Uniformity"].default_value = 4
+        kw.inputs["Sharpness"].default_value = 0.9
+        kw.inputs["Eccentricity"].default_value = 1.4
+        L.new(rl.outputs["Image"], kw.inputs["Image"])
+    fmx = N.new("ShaderNodeMix"); fmx.data_type = "RGBA"
+    L.new(rl.outputs[FACE_AOV], fmx.inputs["Factor"])
+    L.new(kb.outputs[0], fmx.inputs["A"]); L.new(kf.outputs[0], fmx.inputs["B"])
+    for to in consumers:
+        L.new(fmx.outputs["Result"], to)
+
+
+def face_camera(sc, ob, name):
+    """Close-up framed from the mesh: chin/neck to head top + headroom."""
+    hr = CHARS[name][1] * CHARS[name][3]
+    eye = head_point(ob, name)
+    top = bbox(ob)[1][2]
+    bot = eye.z - hr * 1.6
+    span = (top - bot) * 1.07
+    lens = 85
+    dist = (span / 2) * lens / (36 * 9 / 16 / 2)
+    return camera(sc, Vector((eye.x - hr * 0.4, eye.y, bot + span / 2)), dist, 25, 2, lens)
+
+
+def character_stills_v2(name):
+    sc = reset()
+    ob = load_character(name)
+    h = CHARS[name][1]
+    eye = head_point(ob, name)
+    bake_curvature(ob)
+    paint_material_v2(ob, eye, h * CHARS[name][3])
+    setup_world(sc)
+    setup_lights(Vector((0, 0, h / 2)), h)
+    setup_render_v2(sc)
+    camera(sc, Vector((0, 0, h * 0.52)), h * 2.3, 35, 4, 50)
+    shoot(sc, os.path.join(OUT, f"{name}_body.png"), line=0.45)
+    face_camera(sc, ob, name)
+    shoot(sc, os.path.join(OUT, f"{name}_face.png"), line=1.3)
+
+
+def group_still_v2():
+    """ORTHOGRAPHIC front lineup: all feet on z=0, same depth, packed by bbox width; 0.25 m height grid overlaid."""
+    sc = reset()
+    order = ["officer", "mara", "elias", "merchant"]
+    obs = [load_character(n) for n in order]
+    widths = [bbox(o)[1][1] - bbox(o)[0][1] for o in obs]
+    gap = 0.12
+    total = sum(widths) + gap * (len(obs) - 1)
+    y = -total / 2
+    for n, o, w in zip(order, obs, widths):
+        o.location.y += y + w / 2
+        bpy.context.view_layer.update()
+        y += w + gap
+        h = CHARS[n][1]
+        bake_curvature(o)
+        paint_material_v2(o, head_point(o, n), h * CHARS[n][3])
+    setup_world(sc)
+    setup_lights(Vector((0, 0, 1)), 2)
+    setup_render_v2(sc)
+    scale = max(total * 1.06, 2.35 * 16 / 9)
+    c = bpy.data.cameras.new("ortho"); c.type = "ORTHO"; c.ortho_scale = scale; c.clip_end = 100
+    co = bpy.data.objects.new("ortho", c); sc.collection.objects.link(co)
+    zc = scale * 9 / 16 / 2 - 0.12          # ground line 0.12 m above frame bottom
+    co.location = (6, 0, zc); co.rotation_euler = (math.radians(90), 0, math.radians(90))
+    sc.camera = co
+    path = os.path.join(OUT, "group.png")
+    shoot(sc, path, line=0.7)
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.open(path).convert("RGB"); im = im.resize((im.width * 2, im.height * 2), Image.LANCZOS)
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    try:
+        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 14)
+    except Exception:
+        f = ImageFont.load_default()
+    ppm = im.width / scale
+    for i in range(10):
+        z = i * 0.25
+        py = im.height / 2 - (z - zc) * ppm
+        if py < 0:
+            break
+        strong = abs(z - round(z)) < 1e-6
+        d.line([(0, py), (im.width, py)], fill=(220, 220, 200, 70 if strong else 30), width=1)
+        d.text((4, py - 16), f"{z:.2f} m", fill=(230, 220, 190, 210), font=f)
+    y = -total / 2
+    for n, w in zip(order, widths):
+        px = im.width / 2 + (y + w / 2) * ppm   # camera at +X looking -X: world +Y is screen right
+        d.text((px - 45, im.height - 20), f"{n.title()} {CHARS[n][1]:.2f} m", fill=(240, 200, 140, 235), font=f)
+        y += w + gap
+    Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB").save(path)
+
+
+def assemble_v2():
+    from PIL import Image, ImageDraw, ImageFont
+    names = list(CHARS)
+    tw, th, pad, lab = 480, 270, 12, 26
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16)
+        big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    except Exception:
+        font = big = ImageFont.load_default()
+    W = 4 * tw + 5 * pad
+    H = 50 + (th + lab + pad) * 5 + th + pad
+    sheet = Image.new("RGB", (W, H), (22, 24, 28)); d = ImageDraw.Draw(sheet)
+    d.text((pad, 14), "FILM 003 - The Shadow Market - painted look test v2 (EEVEE 640x360, low-res)", fill=(235, 225, 205), font=big)
+    V1 = os.path.join(FILM, "review", "look_test", "v1")
+
+    def put(path, x, y, w, h, label):
+        if os.path.exists(path):
+            sheet.paste(Image.open(path).convert("RGB").resize((w, h), Image.LANCZOS), (x, y + lab))
+        d.text((x + 2, y + 4), label, fill=(230, 200, 150), font=font)
+    y = 50 + pad
+    for kind in ["body", "face"]:
+        for i, n in enumerate(names):
+            put(os.path.join(OUT, f"{n}_{kind}.png"), pad + i * (tw + pad), y, tw, th,
+                f"{n.title()} {CHARS[n][1]:.2f} m - {'full body 3/4' if kind == 'body' else 'face close-up'}")
+        y += th + lab + pad
+    put(os.path.join(OUT, "group.png"), pad, y, 2 * tw + pad, th * 2, "Group - ORTHOGRAPHIC lineup, one ground line, grid 0.25 m")
+    put(os.path.join(V1, "mara_face.png"), pad * 3 + 2 * tw, y, tw, th, "Mara face - v1")
+    put(os.path.join(OUT, "mara_face.png"), pad * 4 + 3 * tw, y, tw, th, "Mara face - v2")
+    y2 = y + th + lab + pad
+    put(os.path.join(V1, "elias_face.png"), pad * 3 + 2 * tw, y2, tw, th, "Elias face - v1")
+    put(os.path.join(OUT, "elias_face.png"), pad * 4 + 3 * tw, y2, tw, th, "Elias face - v2")
+    y = y2 + th + lab + pad
+    out = os.path.join(FILM, "review", "look_test_v2.png")
+    sheet.crop((0, 0, W, y)).save(out)
+    print("SHEET", out)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
-    which = args or list(CHARS) + ["group", "raw", "sheet"]
-    for w in which:
-        if w in CHARS:
-            character_stills(w)
-        elif w == "group":
-            group_still()
-        elif w == "raw":
-            character_stills("mara", painted=False, suffix="_raw")
-        elif w == "sheet":
-            assemble()
+    if VERSION >= 2:
+        which = args or list(CHARS) + ["group", "sheet"]
+        for w in which:
+            if w in CHARS:
+                character_stills_v2(w)
+            elif w == "group":
+                group_still_v2()
+            elif w == "sheet":
+                assemble_v2()
+    else:
+        which = args or list(CHARS) + ["group", "raw", "sheet"]
+        for w in which:
+            if w in CHARS:
+                character_stills(w)
+            elif w == "group":
+                group_still()
+            elif w == "raw":
+                character_stills("mara", painted=False, suffix="_raw")
+            elif w == "sheet":
+                assemble()
