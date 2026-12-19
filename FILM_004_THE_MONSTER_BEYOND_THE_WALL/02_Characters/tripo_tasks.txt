@@ -19,3 +19,15 @@ elara_v2       01a29076-10b4-7420-a4e4-ebfd2459f06a  key f004-elara-v2  (v1 read
 # Review: review/characters_v1.png. Chosen: rowan, elara_v2, varen, 3 guards; beast A recommended (director to pick).
 
 DIRECTOR PICK 2026-12-19: Hollow Beast = variant C (thin, skull/beak mask face). Develop C.
+
+# ===== v2 round (2026-12-19, hd v3.1-20260211, geometry detailed, texture detailed 4K, delight) =====
+# Prompts: 02_Characters/prompts_v2.txt. Review exports at 2K -> raw/<name>.glb (gitignored, meshopt-decoded).
+beast_c2a      task 01a2909a-8035-7d47-945f-b7f4aca7e34c  model 01a2909c-e0bc-7bd2-bc18-48d08d31745f  key f004-beast-c2a-v1  (text: heavy cliff shoulders, amber eyes, horns)
+beast_c2b      task 01a2909a-83ba-795f-818b-31dac8095907  model 01a2909c-c233-7f1b-a539-3e8aedb617cb  key f004-beast-c2b-v1  (text: closest to C, beak mask, ribs, gold eyes)
+beast_c2c      task 01a2909f-7a89-7665-ba89-45244887f0da  key f004-beast-c2c-img-v1  (image_to_model from Blender kitbash of C: kitbash_beast_c.py)
+guard_gate_v2  task 01a2908d-06f2-72c5-942b-f69d5e6f9c1d  model 01a2908e-23d9-704f-a2e2-829bc96a5ddd  key f004-guard-gate-v2
+               NOTE: this key already existed when this session submitted (created 23:04 by an earlier run); prompt text not
+               verifiable - result is bald, no helmet, normal proportions, crest disc, but HOLDS A SPEAR.
+rowan_v2       task 01a2908d-0a9e-76e7-999b-129e84afd48b  model 01a2908e-3913-778d-837e-3fee7362bb24  key f004-rowan-v2  (same caveat as guard_gate_v2)
+rowan_v2b      task 01a290a2-25a8-7058-9564-69b5f72a8113  key f004-rowan-v2b-arcane
+guard_gate_v2b task 01a290a2-5017-774a-8250-58588a2b3dbb  key f004-guard-gate-v2b-nohelm  (empty hands, shoulder cloak)
