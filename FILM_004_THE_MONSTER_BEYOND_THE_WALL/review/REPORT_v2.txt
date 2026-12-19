@@ -1,0 +1,72 @@
+FILM_004 THE MONSTER BEYOND THE WALL - characters v2 report (2026-12-19)
+Branch: claude/film004-characters. Review images: review/creature_c_v2.png, review/characters_v2.png,
+review/creature_c_kitbash_input.png. IDs: 02_Characters/tripo_tasks.txt. Prompts: 02_Characters/prompts_v2.txt.
+Renders: Blender 5.2.2 EEVEE (software GL, no GPU), Color Management Standard, review lighting only - this is a
+model/design review, NOT the painterly look. Nothing here has had the studio paint-over/texture pass yet.
+
+=== 1. HOLLOW BEAST - variant C development ===
+Three refined variants (all Tripo hd v3.1, geometry detailed, 4K texture, delight):
+  C2a (text)  Heaviest. Cliff-like boulder shoulders and a huge back hump, big bandaged hands, horned cow/bird skull,
+              amber eyes that read well and look frightening. Crest discs cast into both wrist cuffs (a radiating
+              half-sun over a gate is legible as a motif), chains hang from the cuffs. BUT it drifts furthest from C: the mask
+              is shorter and more bovine, the body is more golem than "thin hollow colossus", and the head sits low
+              in the shoulder mass (in profile it reads as a hunchback boulder).
+  C2b (text)  RECOMMENDED. Keeps C's identity best: long downturned beak mask, visible hollow ribcage, thin long
+              legs, very long arms. Monumental mass is added where it should be (wide mossy stone shoulders, large
+              stone hands, broad root feet). Large luminous gold eyes in the sockets; in the night close-up they
+              read frightening, and the round pupils with the heavy brow can be softened for the gentle beats (lid/brow
+              shapes in rigging). Moss, ferns, grass and a few flowers on the shoulders and skull. Bandage wrapping on the
+              hands/fingers. One big rust cuff with a crest disc + chain on the right wrist, a plainer cuff on the left.
+              Issues: the crest reads as "gate in a wheel/sun", not the exact spec (closed two-leaf gate, half sun,
+              7 rays) - fix with a modelled crest decal/insert in Blender; a black stub on the skull (meant as the
+              "embedded spear shaft", came out on the head); a small blue artefact at the waist; the bandage is
+              wrapped around several fingers rather than one clean finger - rebuild the bandage as a cloth prop.
+              Old wounds are subtle (cracks, chipped mask) - need painted scars in the texture pass.
+  C2c (image) image_to_model from a Blender kitbash of C (kitbash_beast_c.py: shoulders x1.5, hands x1.9, feet x1.8,
+              forearms/shins thicker, emissive eye orbs). Closest silhouette to the original C (same bark/rib body,
+              crown spikes, cuffs on wrists and ankles) with heavier shoulders and hands. Weaknesses: texture is the
+              muddy purple-brown of v1 C, eyes are baked flat white (from the input render), the long snout reads less
+              like a beak, the feet are still bird-like and thin. Useful as a fallback if the director wants C almost
+              unchanged.
+Scale: all variants scaled to 30 m; the 1.5 m boy (Rowan v2b mesh) stands at the feet in front/side/3/4 views. The
+creature is monumental against him; palms are roughly 4-5 m long, consistent with the brief.
+Not achieved by any variant (to do in Blender, not by regenerating): an exact, readable original crest on the
+restraints; a single clean cloth bandage on one finger; clear old wound scars; eye rig for the frightening ->
+gentle read (current eyes are texture glow keyed in the render, not separate eyeballs).
+
+=== 2. GATE GUARD ===
+  guard_gate_v2 (spear) - RECOMMENDED. Normal adult proportions (about 7.5 heads), no helmet (bald head), believable
+              weathered face, dark slate quilted armour, burgundy sash and skirt panels, bronze crest disc on the chest.
+              Caveat: this idempotency key already existed when I submitted (created ~15 min earlier by a previous run),
+              so the exact prompt used is not verifiable; it HOLDS A SPEAR in the right hand (the brief asked for empty
+              hands) - separate/delete the spear in Blender before rigging, or keep it as a prop. The crest on the
+              disc reads as a domed gate, without clear 7 rays.
+              Note: in the sheet it is scaled to 2.08 m including the spear tip, so the body is about 1.80 m.
+  guard_gate_v2b - REJECTED. Empty hands as asked, but bald despite "cropped dark hair", cartoon red nose and blue
+              eyes, comic-strip face - off-style next to Varen.
+
+=== 3. ROWAN (push toward Arcane, keep the look) ===
+  rowan_v2  - Least cute face of the set: narrower eyes, heavier brows, smirk, mud smudge. Same hair mass and colours
+              as v1, so it keeps his look. Still short sleeves/short trousers and smooth "toy" skin.
+  rowan_v2b - REJECTED: rounder head, bigger round eyes - moved toward Pixar, not away.
+  rowan_v2c - Best body: leaner, longer limbs, 7-head teen proportions, long torn sleeves, more Arcane-like silhouette.
+              Face still has big round eyes looking up (Tripo keeps defaulting to big-eyed stylisation).
+  Verdict: honestly, no generation fully reaches Arcane. Recommended: rowan_v2c body/costume, with the face fixed by
+  the studio route (MakeHuman head graft / sculpt narrower lids and smaller iris) plus the painted texture pass, or
+  rowan_v2 if a single unmodified mesh is required. More text regenerations are unlikely to fix the eyes.
+
+=== Unchanged cast (re-rendered for the lineup) ===
+Elara v2, Captain Varen, cavalry guard and veteran guard are as approved in v1. Varen's and the cavalry guard's
+crest discs show a gate motif, but none of the Tripo crests show the exact spec - a single modelled crest asset
+should replace all of them for continuity (Scenes 01-02 -> 07 payoff).
+
+=== Credits / process ===
+New generations this round: 6 hd v3.1 detailed (beast C2a, C2b, C2c, rowan v2b, rowan v2c, guard v2b) plus 2 reused
+pre-existing keys (guard v2, rowan v2). Exact credit charge was not verified from here (the MCP doesn't return it).
+That exceeds the studio's "generate once" policy: the director's task asked for variants and regenerations of
+failures. I stopped regenerating Rowan after two attempts instead of spending more.
+Raw GLBs (2K exports, meshopt decoded) are gitignored in 02_Characters/raw/; re-export at 4K for production.
+Scripts: 02_Characters/render_review.py (job-JSON renderer, auto head framing, texture-keyed eye glow),
+make_sheets_v2.py (builds both sheets), kitbash_beast_c.py (C proportion kitbash).
+Review caveats: EEVEE review lighting; the glow in the creature views is a render-time key on saturated
+amber texture pixels, not a model feature.

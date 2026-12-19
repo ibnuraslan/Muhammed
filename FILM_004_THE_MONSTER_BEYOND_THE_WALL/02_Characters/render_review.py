@@ -53,6 +53,44 @@ def import_glb(path, height, loc, rotz=0.0):
     return root, s
 
 
+def add_texture_glow(root, strength=6.0, hue=(0.06, 0.18), sat=0.45, val=0.75):
+    """Emission keyed from the base-colour texture: warm, saturated, bright pixels (the painted eyes) glow."""
+    for o in root.children_recursive:
+        if o.type != "MESH":
+            continue
+        for m in o.data.materials:
+            if not (m and m.node_tree):
+                continue
+            nt = m.node_tree
+            bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if not bsdf or not bsdf.inputs["Base Color"].is_linked:
+                continue
+            src = bsdf.inputs["Base Color"].links[0].from_socket
+            sep = nt.nodes.new("ShaderNodeSeparateColor")
+            sep.mode = "HSV"
+            nt.links.new(src, sep.inputs[0])
+
+            def band(sock, lo, hi):
+                a = nt.nodes.new("ShaderNodeMath"); a.operation = "GREATER_THAN"; a.inputs[1].default_value = lo
+                b = nt.nodes.new("ShaderNodeMath"); b.operation = "LESS_THAN"; b.inputs[1].default_value = hi
+                nt.links.new(sock, a.inputs[0]); nt.links.new(sock, b.inputs[0])
+                m_ = nt.nodes.new("ShaderNodeMath"); m_.operation = "MULTIPLY"
+                nt.links.new(a.outputs[0], m_.inputs[0]); nt.links.new(b.outputs[0], m_.inputs[1])
+                return m_.outputs[0]
+
+            h = band(sep.outputs[0], *hue)
+            s_ = band(sep.outputs[1], sat, 1.01)
+            v = band(sep.outputs[2], val, 1.01)
+            m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = "MULTIPLY"
+            nt.links.new(h, m1.inputs[0]); nt.links.new(s_, m1.inputs[1])
+            m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = "MULTIPLY"
+            nt.links.new(m1.outputs[0], m2.inputs[0]); nt.links.new(v, m2.inputs[1])
+            m3 = nt.nodes.new("ShaderNodeMath"); m3.operation = "MULTIPLY"; m3.inputs[1].default_value = strength
+            nt.links.new(m2.outputs[0], m3.inputs[0])
+            nt.links.new(src, bsdf.inputs["Emission Color"])
+            nt.links.new(m3.outputs[0], bsdf.inputs["Emission Strength"])
+
+
 def emissive(name, col, strength):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -78,6 +116,8 @@ def flat(name, col):
 for it in job["items"]:
     if "glb" in it:
         root, s = import_glb(it["glb"], it["height"], it.get("loc", [0, 0, 0]), it.get("rotz", 0))
+        if it.get("glow"):
+            add_texture_glow(root, **it["glow"])
         # optional glowing eye orbs, given in normalised model space (fraction of height, root local after scale)
         for i, e in enumerate(it.get("eyes", [])):
             bpy.ops.mesh.primitive_uv_sphere_add(radius=e["r"], location=e["p"])
@@ -107,7 +147,7 @@ for it in job["items"]:
 bg = job.get("bg", [0.86, 0.83, 0.77])
 bpy.ops.mesh.primitive_plane_add(size=2000, location=(0, 0, 0))
 g = bpy.context.object
-g.data.materials.append(flat("ground", [c * 0.92 for c in bg]))
+g.data.materials.append(flat("ground", [c * job.get("ground_mul", 0.5) for c in bg]))
 if job.get("no_ground"):
     g.hide_render = True
 
@@ -145,6 +185,33 @@ cd.lens = cj.get("lens", 50)
 cd.clip_end = 5000
 co = bpy.data.objects.new("cam", cd)
 sc.collection.objects.link(co)
+if "auto_head" in cj:
+    # frame the top `frac` of the first GLB item: target = centre of those vertices, camera = target + offset
+    ah = cj["auto_head"]
+    bpy.context.view_layer.update()
+    first = [o for o in sc.objects if o.type == "MESH" and o.name not in ("Plane",) and not o.name.startswith("Sphere")]
+    import numpy as np
+    pts = []
+    for o in first:
+        if o.parent is None or not o.parent.name.startswith("root_" + job["items"][0]["glb"].split("/")[-1]):
+            continue
+        me = o.data
+        a = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", a); a = a.reshape(-1, 3)
+        M = np.array(o.matrix_world)
+        pts.append(a @ M[:3, :3].T + M[:3, 3])
+    P = np.concatenate(pts)
+    if "xhalf" in ah:  # ignore props beside the body (spears): keep a band around the median x
+        mx_ = np.median(P[:, 0])
+        P = P[np.abs(P[:, 0] - mx_) < ah["xhalf"]]
+    H = P[:, 2].max()
+    top = P[P[:, 2] > H * (1 - ah.get("frac", 0.15))]
+    # keep the forward-most part (the mask), ignore shoulders that rise as high as the head
+    fy = np.percentile(top[:, 1], 10)
+    face = top[top[:, 1] < fy + ah.get("depth", 3.0)]
+    t = Vector((float(np.median(face[:, 0])), float(face[:, 1].min()), float(np.median(face[:, 2]))))
+    cj["target"] = list(t + Vector(ah.get("tofs", [0, 0, -0.5])))
+    cj["loc"] = list(t + Vector(ah["ofs"]))
+    print("AUTO_HEAD", cj["target"], cj["loc"])
 co.location = cj["loc"]
 d = Vector(cj["target"]) - Vector(cj["loc"])
 co.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
