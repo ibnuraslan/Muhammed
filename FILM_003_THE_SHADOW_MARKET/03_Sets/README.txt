@@ -17,6 +17,15 @@ CURRENT / ACTIVE
                    factories, river glints/lamps, rigid airships, train on bridge for the whole clip.
                    Speed: only MoonKey casts shadows (area/rim shadows cost ~3 min/frame). Env: CAMZ/TGTZ camera,
                    NOFLICKER=1 (skip emission flicker), FRAMES=a-b. 1080p still: -- still --pct 200 --ver 1080_v2
+                   v3 pass (director: "toy-like, not studio"): LOW camera on a Lower City roof terrace (CAM const) looking up the
+                   gorge, foreground balustrade + shadow lantern (left); cliffs tower, urban hill = tall stacked tenement
+                   facades + 45-75 m tenement towers; mega-train scaled 1.35x on a wider bridge moved closer (BY=300), viaduct
+                   runs inland on both rims into arched iron terminal train sheds (train starts inside the left shed, never
+                   pops out of a building); painted smoke ribbon cards (fire-lit base, sooty plumes rising past the rims)
+                   replace the invisible smoke volumes; factory glass + forge point lights glow; river glints shrunk (they
+                   were the stray bright rectangles); Kuwahara 3 (was 6) so far detail stops smearing; Upper City: 2 extra
+                   palaces turned toward camera, more domes/towers/spires, rooftop statue rows, colonnaded fronts, varied
+                   floor counts. Env: LENS (24), TGTZ (150).
                    Fast Batch (lists + from_pydata) replaces env_tools.Batch, which is O(n^2) past ~5k primitives.
                    Output .blend: city_gorge.blend (gitignored, regenerate).
 

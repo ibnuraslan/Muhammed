@@ -77,7 +77,7 @@ def _build_one(name):
     bpy.ops.object.modifier_apply(modifier="dec")
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     if name == "merchant":   # fixed mesh surface is noisy: relax it a little
-        sm = ob.modifiers.new("sm", "SMOOTH"); sm.factor = 0.6; sm.iterations = 4
+        sm = ob.modifiers.new("sm", "SMOOTH"); sm.factor = 0.8; sm.iterations = 14
         bpy.ops.object.modifier_apply(modifier="sm")
         import bmesh
         bm = bmesh.new(); bm.from_mesh(ob.data)
@@ -101,8 +101,8 @@ def _build_one(name):
         bs.inputs["Base Color"].default_value = (0.035, 0.03, 0.035, 1); bs.inputs["Roughness"].default_value = 0.8
         skin = bpy.data.materials.new("merchant_skin"); skin.use_nodes = True
         bs = skin.node_tree.nodes["Principled BSDF"]
-        bs.inputs["Base Color"].default_value = (0.5, 0.42, 0.36, 1); bs.inputs["Roughness"].default_value = 0.7
-        bs.inputs["Emission Color"].default_value = (0.78, 0.68, 0.6, 1); bs.inputs["Emission Strength"].default_value = 0.05
+        bs.inputs["Base Color"].default_value = (0.42, 0.36, 0.33, 1); bs.inputs["Roughness"].default_value = 1.0
+        bs.inputs["Emission Color"].default_value = (0.62, 0.52, 0.46, 1); bs.inputs["Emission Strength"].default_value = 0.18
         gold = bpy.data.materials.new("merchant_gold"); gold.use_nodes = True
         gold.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.8, 0.55, 0.15, 1)
         for mm in (coat, skin):
@@ -251,6 +251,13 @@ POSES = {
     "walkB": {"thigh.R": (0.4, -0.03, -1), "shin.R": (0.1, 0, -1), "thigh.L": (-0.35, 0.03, -1), "shin.L": (-0.7, 0, -1),
               "uarm.R": (-0.3, -0.18, -1), "farm.R": (-0.15, -0.1, -1), "uarm.L": (0.35, 0.18, -1), "farm.L": (0.6, 0.1, -1),
               "spine": (0.08, 0, 1)},
+    # passing poses of the walk cycle: one leg planted under the body, the other swinging through, knee bent
+    "passR": {"thigh.L": (0.0, 0.03, -1), "shin.L": (0, 0, -1), "thigh.R": (0.25, -0.03, -1), "shin.R": (-0.45, 0, -1),
+              "uarm.L": (0.02, 0.18, -1), "farm.L": (0.15, 0.1, -1), "uarm.R": (0.02, -0.18, -1), "farm.R": (0.15, -0.1, -1),
+              "spine": (0.06, 0, 1)},
+    "passL": {"thigh.R": (0.0, -0.03, -1), "shin.R": (0, 0, -1), "thigh.L": (0.25, 0.03, -1), "shin.L": (-0.45, 0, -1),
+              "uarm.L": (0.02, 0.18, -1), "farm.L": (0.15, 0.1, -1), "uarm.R": (0.02, -0.18, -1), "farm.R": (0.15, -0.1, -1),
+              "spine": (0.06, 0, 1)},
     "runA": {"thigh.L": (0.9, 0.03, -0.6), "shin.L": (0.0, 0, -1), "thigh.R": (-0.5, -0.03, -1), "shin.R": (-1, 0, -0.5),
              "uarm.L": (-0.5, 0.2, -1), "farm.L": (0.4, 0.1, -0.2), "uarm.R": (0.6, -0.2, -1), "farm.R": (1, -0.1, 0.6),
              "spine": (0.25, 0, 1), "head": (0.1, 0, 1)},

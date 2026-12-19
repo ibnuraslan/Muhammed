@@ -1,0 +1,31 @@
+VEYR - CITY DESIGN (driven by the story, director's image = reference only)
+
+STORY NEEDS (from treatment + shotlist)
+- 010/330/380-430: Upper City is LIT by glass lanterns holding trapped shadows (amber-edged black silhouettes).
+  The city's gold light literally runs on the poor's stolen shadows. Lanterns everywhere: streets, shopfronts, towers.
+- 020/470: EWS of the whole city - the divide must read in ONE frame; at 470 the Upper City goes dark district by district.
+- 030-120: Lower City market - rain, smoke, factory whistle, workers, bakery, butcher, carriage passing, sign "SHADOWS PURCHASED".
+- 130-240: Shadow Market - hidden underground in the Lower City, below the cliff, where the extraction machine sends
+  shadows UP to the Upper City (crates stamped "UPPER CITY - LUMIERE JEWELLERS").
+- 300: Elias hides in a delivery cart crossing up into the Upper City -> a single guarded route up: freight lift/ramp + viaduct over the river.
+- 310-460: Upper City jewellery street, restaurant, Imperial officers, wealthy crowd - gold/emerald/bronze.
+- 480: escaped shadows pour DOWN the cliff like a black-amber waterfall and flow along the river into the Lower City.
+- 490-550: Lower City at night, shadows return to their owners; apartment window.
+
+DESIGN
+- VERTICAL DIVIDE: Upper City on a colossal cliff/plateau with monumental retaining walls; Lower City crammed at the
+  foot in river mist and factory smoke. One river + one guarded freight viaduct/lift connects them.
+- UPPER CITY: imperial, monumental, NOT fairy-tale. Cream limestone + bronze + gold trim, emerald-copper roofs, colonnades,
+  terraces, cypress gardens, a central Imperial palace/tower. Retro-futurist touch: brass airships docking, tram on viaducts,
+  and the SHADOW LANTERNS as the defining motif (tall brass-and-glass lantern posts, lantern-crowned towers).
+- LOWER CITY: charcoal brick tenements stacked against the cliff base, rust iron walkways, laundry lines, chimneys, muted blue
+  rain, warm small windows, market stalls under tarps. Always rain/smoke/mist.
+- TIME: film is dusk -> night. Upper City glows gold from the lanterns; Lower City lit only by small warm windows and cold sky.
+- MUST NOT: steampunk theme-park domes, cartoon ornament, empty streets, flat lighting, daylight postcard look.
+
+LOCKED LAYOUT (director's sketch + concept/city_LOCKED_gorge.png, 2026-12-19)
+- A deep river GORGE. Upper City sits on the tops of BOTH cliff walls, joined by a high iron bridge with a gold train.
+- Lower City fills the gorge floor: dense tenements, factories, chimneys and smoke, with the river running through it.
+- Cable lifts / freight lines run down the cliff faces (from the director's sketch) = the guarded freight route Elias rides.
+- Changes from the concept: film is dusk->night (not daylight); the Upper City glows gold from shadow lanterns;
+  the Lower City is cold blue-grey with sparse warm windows; painterly stylised; at 480 shadows pour down both cliffs into the river.

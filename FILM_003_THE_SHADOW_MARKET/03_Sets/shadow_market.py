@@ -54,6 +54,9 @@ def storm_mat(name):
 
 def build():
     sc = reset(samples=16)
+    for k, v in (("shadow_pool_size", "256"),):
+        try: setattr(sc.eevee, k, v)
+        except Exception: pass
     for k, v in (("volumetric_tile_size", "8"), ("volumetric_samples", 32), ("volumetric_end", 70.0)):
         try: setattr(sc.eevee, k, v)
         except Exception: pass
@@ -151,12 +154,12 @@ def build():
           cyl("Jar_Cork", (0, 0, 0.49), 0.05, 0.06, cork, verts=10),
           cyl("Jar_Rim", (0, 0, 0.455), 0.07, 0.02, brass, verts=12),
           st,
-          shadow_cutout("Jar_Shadow", (-0.03, 0, 0.05), 0.3, ink, rot=(R(90), 0, R(90)))]
+          ghost("crowd_a", (-0.02, 0, 0.04), 180, 0.18, label="Jar_Ghost")]
     move_to(jo, jc)
     jc2 = new_coll("JAR_POUND")
     jo2 = [o.copy() for o in jo[:5]]
     for o in jo2: bpy.context.scene.collection.objects.link(o)
-    jo2.append(shadow_cutout("Jar_Shadow2", (-0.03, 0, 0.05), 0.28, ink, rot=(R(90), 0, R(90)), pose="tear"))
+    jo2.append(ghost("crowd_b", (-0.02, 0, 0.04), 170, 0.17, label="Jar_Ghost2"))
     move_to(jo2, jc2)
     jc3 = new_coll("JAR_EMPTY")
     jo3 = [o.copy() for o in jo[:4]]
@@ -357,8 +360,8 @@ def build():
     md_ = person("mara", (5.2, -3.4, 1.2), 90, hunch=0)
     ed_ = person("elias", (4.6, -3.3, 1.2), 90, hunch=0)
 
-    giant = shadow_cutout("Shadow_MaraGiant", (cx - 0.4, 30.95, 0.6), 11, ink, pose="tear", rot=(R(90), 0, R(180)))
-    elias_floor = shadow_cutout("Shadow_EliasFloor", (1.75, 10.2, 0.01), 2.2, ink, rot=(0, 0, R(160)))
+    giant = ghost("crowd_a", (cx - 0.4, 30.7, 0.6), -90, 6.5, label="Shadow_MaraGiant", flat=0.05)
+    elias_floor = shadow_cutout("Shadow_EliasFloor", (1.75, 10.2, 0.01), 2.2, ghost_mat(), rot=(0, 0, R(160)))
     light("SM_Pool240", "SPOT", (2, 10, 12), 6000, (1, 0.75, 0.4), 0.05, spot=22, target=(2, 10, 0))
 
     fog_box("SM_GroundHaze", (0, 12, 0.6), (24, 40, 1.2), 0.06, (0.55, 0.45, 0.9))

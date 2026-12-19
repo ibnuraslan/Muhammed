@@ -23,6 +23,10 @@ def main(sid, still=False):
     shots._BAKED.clear()
     shots.SHOT_FN[sid](F)
     sc.frame_start, sc.frame_end = 1, F
+    for pre in filter(None, os.environ.get("ANIMATIC_HIDE", "").split(",")):   # debug: hide objects by prefix
+        for o in bpy.data.objects:
+            if o.name.startswith(pre):
+                o.hide_render = True
     t = time.time()
     if still:
         os.makedirs(os.path.join(OUT, "stills"), exist_ok=True)

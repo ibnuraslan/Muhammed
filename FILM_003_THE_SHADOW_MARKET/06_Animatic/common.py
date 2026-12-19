@@ -6,7 +6,8 @@ from mathutils import Vector, Matrix, Euler
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILM = os.path.dirname(HERE)
 FPS = 12
-RES = (640, 360)
+RES = (int(os.environ.get("ANIMATIC_W", "854")), int(os.environ.get("ANIMATIC_H", "480")))
+SAMPLES = int(os.environ.get("ANIMATIC_SAMPLES", "6"))
 
 
 def reset():
@@ -20,16 +21,20 @@ def reset():
     sc.render.resolution_percentage = 100
     sc.render.fps = FPS
     e = sc.eevee
-    e.taa_render_samples = 1
+    e.taa_render_samples = SAMPLES
     for k, v in (("use_raytracing", False), ("use_shadows", True), ("shadow_ray_count", 1), ("shadow_step_count", 2),
-                 ("use_gtao", False), ("volumetric_tile_size", "16"), ("volumetric_samples", 16)):
+                 ("use_gtao", True), ("volumetric_tile_size", "4"), ("volumetric_samples", 32),
+                 ("volumetric_end", 120.0), ("volumetric_light_clamp", 0.0), ("use_volumetric_shadows", False), ("bokeh_max_size", 6.0)):
         try:
             setattr(e, k, v)
         except Exception:
             pass
     sc.view_settings.view_transform = "AgX" if "AgX" in [i.identifier for i in
                                                          sc.view_settings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
-    sc.view_settings.look = "None"
+    try:
+        sc.view_settings.look = "AgX - Medium High Contrast"
+    except Exception:
+        sc.view_settings.look = "None"
     sc.render.image_settings.file_format = "PNG"
     sc.render.film_transparent = False
     random.seed(1)
@@ -208,18 +213,40 @@ def figure(loc, h=1.7, m=None, rot=0, seated=False):
 
 
 # ----------------------------------------------------------------------------- lights / world
-def world(color, strength=1.0, fog=0.0, fog_color=None):
+DEFAULT_FOG = [0.0]   # sets raise this; shots can override with world(..., fog=)
+
+
+def world(color, strength=1.0, fog=None, fog_color=None, aniso=0.55):
+    """background + volumetric haze (atmosphere in every shot). fog=None -> DEFAULT_FOG; fog<=0 -> none."""
     w = bpy.data.worlds.new("w"); bpy.context.scene.world = w
     w.use_nodes = True
     bg = w.node_tree.nodes["Background"]
     bg.inputs[0].default_value = (*color[:3], 1); bg.inputs[1].default_value = strength
+    fog = DEFAULT_FOG[0] if fog is None else fog
     if fog > 0:
         nt = w.node_tree
         v = nt.nodes.new("ShaderNodeVolumePrincipled")
         v.inputs["Density"].default_value = fog
+        v.inputs["Anisotropy"].default_value = aniso
         v.inputs["Color"].default_value = (*(fog_color or (0.6, 0.6, 0.7))[:3], 1)
         nt.links.new(v.outputs[0], nt.nodes["World Output"].inputs["Volume"])
     return w
+
+
+def fog_box(loc, size, density=0.08, color=(0.6, 0.65, 0.8), name="fogbox"):
+    """local volume (low-lying mist, light shafts, steam)."""
+    ob = box(loc, size, None, name=name)
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    o = nt.nodes.new("ShaderNodeOutputMaterial")
+    v = nt.nodes.new("ShaderNodeVolumePrincipled")
+    v.inputs["Density"].default_value = density
+    v.inputs["Color"].default_value = (*color[:3], 1)
+    v.inputs["Anisotropy"].default_value = 0.4
+    nt.links.new(v.outputs[0], o.inputs["Volume"])
+    ob.data.materials.append(m)
+    ob.visible_shadow = False
+    return ob
 
 
 def light(kind, loc, color, energy, target=None, size=0.5, spot=45, rot=None, shadow=True):

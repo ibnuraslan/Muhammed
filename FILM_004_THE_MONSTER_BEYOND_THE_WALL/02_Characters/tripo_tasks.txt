@@ -17,3 +17,5 @@ elara_v2       01a29076-10b4-7420-a4e4-ebfd2459f06a  key f004-elara-v2  (v1 read
 #   elara v1 01a29072-af20-72d1-9ca0-cad369b63e56 (rejected)
 # GLB exports at 1024 textures (review only) -> raw/<name>.glb (decoded, gitignored). Re-export 4K for production.
 # Review: review/characters_v1.png. Chosen: rowan, elara_v2, varen, 3 guards; beast A recommended (director to pick).
+
+DIRECTOR PICK 2026-12-19: Hollow Beast = variant C (thin, skull/beak mask face). Develop C.

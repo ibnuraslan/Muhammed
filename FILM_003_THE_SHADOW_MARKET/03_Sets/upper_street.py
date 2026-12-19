@@ -41,8 +41,112 @@ def front(nx, ny):
 
 
 # ------------------------------------------------------------------ materials
+def quad_uvs(o):
+    """Each quad face gets its own 0..1 UV square so the window shader can draw frames/mullions/curtains per pane."""
+    me = o.data; uv = me.uv_layers.new(name="UVMap")
+    c = ((0, 0), (1, 0), (1, 1), (0, 1))
+    for p in me.polygons:
+        for k, li in enumerate(p.loop_indices):
+            uv.data[li].uv = c[k % 4]
+    return o
+
+
+def window_mat():
+    """Lit window: recessed-looking pane with frame + mullion cross, curtains drawn to the sides with folds, warm room
+    glow brighter at the top (ceiling light), per-window random intensity + colour temperature, no blown slabs."""
+    m = bpy.data.materials.new("WindowInterior"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; Lk = nt.links.new
+    out = N("ShaderNodeOutputMaterial"); tc = N("ShaderNodeTexCoord"); sx = N("ShaderNodeSeparateXYZ"); Lk(tc.outputs["UV"], sx.inputs[0])
+    geo = N("ShaderNodeNewGeometry")
+    def math(op, a, b=None, v=None):
+        n = N("ShaderNodeMath"); n.operation = op
+        (Lk(a, n.inputs[0]) if not isinstance(a, float) else n.inputs[0].__setattr__("default_value", a))
+        if b is not None: (Lk(b, n.inputs[1]) if not isinstance(b, float) else n.inputs[1].__setattr__("default_value", b))
+        return n.outputs[0]
+    u, v = sx.outputs["X"], sx.outputs["Y"]
+    du = math("ABSOLUTE", math("SUBTRACT", u, 0.5)); dv = math("ABSOLUTE", math("SUBTRACT", v, 0.5))
+    frame = math("MAXIMUM", math("GREATER_THAN", du, 0.43), math("GREATER_THAN", dv, 0.45))
+    mull = math("MAXIMUM", math("LESS_THAN", du, 0.025), math("LESS_THAN", math("ABSOLUTE", math("SUBTRACT", v, 0.66)), 0.02))
+    bars = math("MAXIMUM", frame, mull)                                                     # 1 = frame/mullion (dark)
+    # curtains: side bands with sine folds
+    fold = math("MULTIPLY", math("ADD", math("SINE", math("MULTIPLY", u, 60.0)), 1.0), 0.5)
+    curt = math("GREATER_THAN", du, math("ADD", 0.22, math("MULTIPLY", v, 0.08)))
+    rnd = geo.outputs["Random Per Island"] if "Random Per Island" in geo.outputs else None
+    if rnd is None:
+        oi = N("ShaderNodeObjectInfo"); rnd = oi.outputs["Random"]
+    # room light: brighter at top, per-window intensity 0.25..1
+    room = math("ADD", 0.35, math("MULTIPLY", v, 0.8))
+    inten = math("ADD", 0.25, math("MULTIPLY", rnd, 0.9))
+    cr = N("ShaderNodeValToRGB"); c = cr.color_ramp
+    c.elements[0].color = (1.0, 0.36, 0.1, 1); c.elements[1].color = (1.0, 0.72, 0.42, 1); Lk(rnd, cr.inputs[0])
+    curt_col = N("ShaderNodeMix"); curt_col.data_type = "RGBA"; curt_col.blend_type = "MULTIPLY"
+    Lk(curt, curt_col.inputs["Factor"]); Lk(cr.outputs[0], curt_col.inputs["A"]); curt_col.inputs["B"].default_value = (0.75, 0.22, 0.12, 1)
+    lvl = math("MULTIPLY", math("MULTIPLY", room, inten), math("SUBTRACT", 1.0, math("MULTIPLY", curt, math("SUBTRACT", 1.0, math("MULTIPLY", fold, 0.6)))))
+    lvl = math("MULTIPLY", lvl, math("SUBTRACT", 1.0, bars))
+    em = N("ShaderNodeEmission"); Lk(curt_col.outputs["Result"], em.inputs[0])
+    Lk(math("MULTIPLY", lvl, 2.6), em.inputs[1])
+    Lk(em.outputs[0], out.inputs[0])
+    return m
+
+
+def ghost_mat():
+    """Trapped shadow: dark smoky translucent body, amber light bleeding through, glowing rim, wispy dissolve at the feet."""
+    m = bpy.data.materials.new("ShadowGhost"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; Lk = nt.links.new
+    out = N("ShaderNodeOutputMaterial"); tc = N("ShaderNodeTexCoord"); sx = N("ShaderNodeSeparateXYZ"); Lk(tc.outputs["Object"], sx.inputs[0])
+    nz = N("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 5; nz.inputs["Distortion"].default_value = 1.5
+    Lk(tc.outputs["Object"], nz.inputs[0])
+    lw = N("ShaderNodeLayerWeight"); lw.inputs[0].default_value = 0.25
+    rim = N("ShaderNodeValToRGB"); rim.color_ramp.elements[0].position = 0.55; rim.color_ramp.elements[0].color = (0.02, 0.008, 0.004, 1)
+    rim.color_ramp.elements[1].position = 0.95; rim.color_ramp.elements[1].color = (1.0, 0.42, 0.08, 1)
+    Lk(lw.outputs["Facing"], rim.inputs[0])
+    em = N("ShaderNodeEmission"); em.inputs[1].default_value = 4.0; Lk(rim.outputs[0], em.inputs[0])
+    # alpha: ~0.85 core, broken by smoke noise, fading out toward the feet (object z < 0.5 m) and at grazing edges
+    feet = N("ShaderNodeMapRange"); feet.inputs["From Min"].default_value = 0.0; feet.inputs["From Max"].default_value = 0.7
+    Lk(sx.outputs["Z"], feet.inputs[0])
+    sm = N("ShaderNodeMapRange"); sm.inputs["From Min"].default_value = 0.35; sm.inputs["From Max"].default_value = 0.6
+    sm.inputs["To Min"].default_value = 0.45; sm.inputs["To Max"].default_value = 0.92; Lk(nz.outputs["Fac"], sm.inputs[0])
+    mul = N("ShaderNodeMath"); mul.operation = "MULTIPLY"; Lk(feet.outputs[0], mul.inputs[0]); Lk(sm.outputs[0], mul.inputs[1])
+    tr = N("ShaderNodeBsdfTransparent"); mx = N("ShaderNodeMixShader")
+    Lk(mul.outputs[0], mx.inputs[0]); Lk(tr.outputs[0], mx.inputs[1]); Lk(em.outputs[0], mx.inputs[2]); Lk(mx.outputs[0], out.inputs[0])
+    for k, v in (("surface_render_method", "BLENDED"), ("blend_method", "BLEND"), ("use_backface_culling", True)):
+        try: setattr(m, k, v)
+        except Exception: pass
+    return m
+
+
+def storm_mat():
+    """Shadow-lantern interior (director ref ref_lantern_bottle_style): swirling amber vortex with crackling light veins.
+    Only the far inner wall renders (Backfacing), so the black figure stands in front of the storm."""
+    m = bpy.data.materials.new("LanternStorm"); nt = m.node_tree if m.node_tree else None
+    m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; Lk = nt.links.new
+    out = N("ShaderNodeOutputMaterial"); tc = N("ShaderNodeTexCoord")
+    mp = N("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (2.5, 2.5, 1.2)
+    Lk(tc.outputs["Object"], mp.inputs[0])
+    nz = N("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.2; nz.inputs["Detail"].default_value = 6; nz.inputs["Distortion"].default_value = 3.5
+    Lk(mp.outputs[0], nz.inputs[0])
+    rp = N("ShaderNodeValToRGB"); c = rp.color_ramp
+    c.elements[0].position = 0.3; c.elements[0].color = (0.12, 0.02, 0.0, 1)
+    c.elements[1].position = 0.75; c.elements[1].color = (1.0, 0.8, 0.35, 1)
+    c.elements.new(0.52).color = (1.0, 0.32, 0.04, 1)
+    Lk(nz.outputs["Fac"], rp.inputs[0])
+    vo = N("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 4.0
+    Lk(nz.outputs["Color"], vo.inputs[0])
+    vr = N("ShaderNodeMapRange"); vr.inputs["From Min"].default_value = 0.0; vr.inputs["From Max"].default_value = 0.03
+    vr.inputs["To Min"].default_value = 3.0; vr.inputs["To Max"].default_value = 0.0
+    Lk(vo.outputs["Distance"], vr.inputs[0])
+    add = N("ShaderNodeMath"); add.operation = "ADD"; add.inputs[1].default_value = 5.0
+    Lk(vr.outputs[0], add.inputs[0])
+    em = N("ShaderNodeEmission"); Lk(rp.outputs[0], em.inputs[0]); Lk(add.outputs[0], em.inputs[1])
+    geo = N("ShaderNodeNewGeometry"); tr = N("ShaderNodeBsdfTransparent"); mx = N("ShaderNodeMixShader")
+    Lk(geo.outputs["Backfacing"], mx.inputs[0]); Lk(tr.outputs[0], mx.inputs[1]); Lk(em.outputs[0], mx.inputs[2]); Lk(mx.outputs[0], out.inputs[0])
+    for k, v in (("surface_render_method", "BLENDED"), ("blend_method", "BLEND"), ("use_backface_culling", False)):
+        try: setattr(m, k, v)
+        except Exception: pass
+    return m
+
+
 def materials():
     M = CG.materials()
+    M["win_lit"] = window_mat()
     M["lacquer"] = toon("EmeraldLacquer", srgb("#1f5a48"), srgb("#06140f"), rim=(1, 0.75, 0.4), rim_amt=0.7, paint=0.15)
     M["velvet"] = toon("Velvet", srgb("#5a1420"), srgb("#14040a"), rim=(1, 0.6, 0.3), rim_amt=0.5)
     M["cobble"] = toon("Cobbles", srgb("#7a6a5a"), srgb("#1c1820"), rim=(1, 0.6, 0.3), rim_amt=0.3, paint=0.2)
@@ -51,9 +155,9 @@ def materials():
     M["paving"] = toon("Paving", srgb("#b8986c"), srgb("#2e2630"), rim=(1, 0.7, 0.4), rim_amt=0.3, paint=0.2)
     masonry(M["paving"], brick_w=1.2, row_h=0.9, mortar_col=(0.35, 0.3, 0.28), var=0.15, damp_h=0.0, streaks=False)
     M["hedge"] = toon("Hedge", srgb("#2c4a2a"), srgb("#08120a"), rim=(1, 0.7, 0.35), rim_amt=0.5, paint=0.45)
-    M["interior"] = flat("InteriorGlow", (1.0, 0.42, 0.14), 0.9)
+    M["interior"] = flat("InteriorGlow", (1.0, 0.42, 0.14), 1.6)
     M["interior_hot"] = flat("InteriorHot", (1.0, 0.7, 0.4), 9.0)
-    M["lantern_core"] = flat("LanternCore", (1.0, 0.52, 0.14), 18.0)
+    M["lantern_core"] = storm_mat()
     M["sign"] = flat("SignGold", (1.0, 0.72, 0.32), 14.0)
     M["bulb"] = flat("StringBulb", (1.0, 0.7, 0.35), 25.0)
     M["water"] = toon("FountainWater", srgb("#2a4a5a"), srgb("#0a1420"), rim=(1, 0.7, 0.4), rim_amt=0.9)
@@ -96,7 +200,7 @@ def materials():
 # ------------------------------------------------------------------ shadow lanterns (trapped silhouettes)
 def silhouette(b, loc, rz, s=1.0, pose="pound"):
     """Black human silhouette built from capsules. local +y = toward the glass the figure presses on."""
-    m = Batch.mat(loc, (0, 0, rz), (s, s, s))
+    m = Batch.mat(loc, (-13 if pose == "pound" else -5, 0, rz), (s, s, s))      # lean into the glass
     P = lambda x, y, z: tuple(m @ Vector((x, y, z)))
     def seg(a, c, r):
         a, c = Vector(a), Vector(c); d = c - a
@@ -110,16 +214,25 @@ def silhouette(b, loc, rz, s=1.0, pose="pound"):
     b.cyl(P(0, 0, 0.55), 0.24 * s, 0.6 * s, seg=10, r2=0.15 * s)                       # skirt / coat flare
     for sx in (-1, 1):
         seg((sx * 0.09, 0, 0.3), (sx * 0.1, 0.02, 0.03), 0.055)                        # shins
-        if pose == "pound":
-            seg((sx * 0.19, 0, 1.43), (sx * 0.3, 0.17, 1.55), 0.045)                   # upper arm
-            seg((sx * 0.3, 0.17, 1.55), (sx * 0.22, 0.3, 1.78), 0.04)                  # forearm up to the glass
-            b.sphere(P(sx * 0.21, 0.32, 1.84), 0.055 * s, (0.8, 0.35, 1.2), seg=6, rings=4)   # flat palm on glass
+        if pose == "pound" and sx > 0:                                                 # fist raised high, mid-blow
+            seg((0.19, 0, 1.43), (0.36, 0.05, 1.7), 0.047)
+            seg((0.36, 0.05, 1.7), (0.2, 0.3, 1.95), 0.042)
+            b.sphere(P(0.19, 0.33, 1.98), 0.065 * s, (1, 1, 1), seg=8, rings=5)
+        elif pose == "pound":                                                          # other palm splayed flat on the glass
+            seg((-0.19, 0, 1.43), (-0.4, 0.12, 1.32), 0.047)
+            seg((-0.4, 0.12, 1.32), (-0.27, 0.33, 1.5), 0.042)
+            b.sphere(P(-0.27, 0.36, 1.53), 0.07 * s, (1.0, 0.3, 1.2), seg=8, rings=5)
+            for k in range(4):                                                          # fingers
+                seg((-0.27, 0.36, 1.55), (-0.33 + k * 0.04, 0.37, 1.66), 0.012)
         else:
             seg((sx * 0.19, 0, 1.43), (sx * 0.24, 0.05, 1.1), 0.045)
             seg((sx * 0.24, 0.05, 1.1), (sx * 0.16, 0.25, 1.2), 0.04)
 
 
-def glass_lantern(L, loc, h, rz=0.0, pose="pound", fig_rz=None, hang=False, cage="bronze"):
+GHOSTS = []   # (cast name, feet location, height, facing deg) -> real posed cast mesh as translucent shadow
+
+
+def glass_lantern(L, loc, h, rz=0.0, pose="pound", fig_rz=None, hang=False, cage="bronze", ghost=None):
     """Bronze-caged glass lantern, h tall; amber core behind a trapped black silhouette."""
     x, y, z = loc
     r = h * 0.3
@@ -127,9 +240,12 @@ def glass_lantern(L, loc, h, rz=0.0, pose="pound", fig_rz=None, hang=False, cage
     fz = fig_rz if fig_rz is not None else rz
     d = Vector((math.sin(R(-fz)), math.cos(R(-fz)), 0))                              # figure faces local +y
     cb_ = d * (-r * 0.62)
-    L["core"].cyl((x + cb_.x, y + cb_.y, z + h * 0.5), r * 0.3, h * 0.86, seg=12)    # amber core BEHIND the figure (back-light)
+    L["core"].cyl((x, y, z + h * 0.5), r * 0.93, h * 0.97, seg=20)                   # amber storm (far wall only, see storm_mat)
     off = d * (r * 0.22)
-    silhouette(L["shadow"], (x + off.x, y + off.y, z + h * 0.06), fz, s=h * 0.86 / 1.9, pose=pose)
+    if ghost:
+        GHOSTS.append((ghost, (x + off.x * 0.3, y + off.y * 0.3, z + h * 0.04), h * 0.84, fz))
+    else:
+        silhouette(L["shadow"], (x + off.x, y + off.y, z + h * 0.06), fz, s=h * 0.86 / 1.9, pose=pose)
     cb = L[cage]
     cb.cyl((x, y, z - h * 0.04), r * 1.12, h * 0.08, seg=16)                         # base ring
     cb.cyl((x, y, z - h * 0.13), r * 0.7, h * 0.12, seg=16, r2=r * 1.0)
@@ -137,8 +253,16 @@ def glass_lantern(L, loc, h, rz=0.0, pose="pound", fig_rz=None, hang=False, cage
     cb.cyl((x, y, z + h * 1.14), r * 1.05, h * 0.16, seg=16, r2=r * 0.25)            # cupola
     L["gold"].sphere((x, y, z + h * 1.27), r * 0.14, seg=8, rings=5)
     for k in range(6):                                                               # cage ribs
-        a = 2 * math.pi * k / 6 + R(rz) + math.pi / 6
+        a = 2 * math.pi * k / 6 + R(rz)
         cb.box((x + math.cos(a) * r * 1.02, y + math.sin(a) * r * 1.02, z + h / 2), (r * 0.06, r * 0.06, h * 1.02), (0, 0, math.degrees(a)))
+    for fz_ in (0.33, 0.66):                                                         # filigree bands + scrolls
+        cb.cyl((x, y, z + h * fz_), r * 1.03, h * 0.018, seg=20)
+    for k in range(6):
+        a = 2 * math.pi * (k + 0.5) / 6 + R(rz)
+        for zz in (0.97, 0.06):
+            cb.cyl((x + math.cos(a) * r * 1.04, y + math.sin(a) * r * 1.04, z + h * zz), r * 0.13, r * 0.025,
+                   (90, 0, math.degrees(a) + 90), seg=10)
+        L["gold"].sphere((x + math.cos(a) * r * 1.18, y + math.sin(a) * r * 1.18, z + h * 1.1), r * 0.05, seg=6, rings=4)
     if hang:
         cb.cyl((x, y, z + h * 1.45), r * 0.12, h * 0.25, seg=8)                      # hanging ring
         cb.cyl((x, y, z + h * 1.6), r * 0.25, r * 0.06, (90, 0, 0), seg=10)
@@ -243,7 +367,13 @@ def person(name, loc, rot_z, pose="walk"):
             for md in c.modifiers:
                 if getattr(md, "object", None) in mp: md.object = mp[md.object]
         rig = next(c for c in mp.values() if c.type == "ARMATURE")
-    dirs, drop = CC.pose_defs()[pose]
+    if pose == "press":                                       # both palms forward-up against the glass, chest bowed in
+        dirs, drop = dict(CC.pose_defs()["arms_down"][0]), 0.0
+        for sd, sg in (("R", -1), ("L", 1)):
+            dirs.update({f"upper_arm.{sd}": (0.75, sg * 0.35, 0.35), f"forearm.{sd}": (0.55, sg * 0.05, 0.85), f"hand.{sd}": (0.25, 0, 1)})
+        dirs.update({"chest": ("lean", 10)})
+    else:
+        dirs, drop = CC.pose_defs()[pose]
     CC.apply_pose(rig, dirs, drop)
     rig.location = loc; rig.rotation_euler = (0, 0, rot_z)
     return rig
@@ -274,7 +404,7 @@ def lumiere(B, W, L, C, M):
             B["velvet"].box((x0 + 0.05, wy + dy, 1.35 + (0.25 if k == 1 else 0) / 2), (0.5, 0.5, 0.25 + (0.25 if k == 1 else 0)))
             g.box((x0 + 0.05, wy + dy, 1.35 + (0.25 if k == 1 else 0) + 0.06), (0.55, 0.55, 0.05))
             glass_lantern(L, (x0 + 0.05, wy + dy, 1.5 + (0.25 if k == 1 else 0)), hh, rz=-90, fig_rz=-90,
-                          pose="pound" if k == 1 else "press", cage="gold")
+                          pose="pound" if k == 1 else "press", cage="gold", ghost="baker" if k == 1 else None)
         for k in range(5):                                                       # necklaces / trays (gold glints)
             g.box((x0 - 0.75, wy - 1.8 + k * 0.9, 1.4), (0.3, 0.5, 0.04))
             L["warm"].sphere((x0 - 0.75, wy - 1.8 + k * 0.9, 1.45), 0.05, seg=6, rings=4)
@@ -296,7 +426,7 @@ def lumiere(B, W, L, C, M):
     # hero lantern under the sign (shot 330): Mara's shadow pressing
     B["bronze"].box((x0 + 1.8, yc - 1.6, 4.15), (2.0, 0.09, 0.09))
     B["bronze"].cyl((x0 + 1.2, yc - 1.6, 3.9), 0.25, 0.05, (90, 0, 0), seg=12)
-    glass_lantern(L, (x0 + 2.6, yc - 1.6, 2.65), 1.1, rz=-90, fig_rz=-90, pose="press", hang=True)
+    glass_lantern(L, (x0 + 2.6, yc - 1.6, 2.65), 1.1, rz=-90, fig_rz=-90, pose="press", hang=True, ghost="mara")
     L["light"].append(((x0 + 2.6, yc - 1.6, 3.2), 60, (1.0, 0.5, 0.15), 0.3))
 
 
@@ -355,7 +485,7 @@ def restaurant(B, W, L, C, M, diners):
     hy = yc - w / 2 + 2.4 + 1.0 * (w - 4.8) / 4
     B["bronze"].box((x0 - 1.4, hy, 4.35), (1.9, 0.1, 0.1))
     B["bronze"].cyl((x0 - 0.8, hy, 4.0), 0.3, 0.06, (90, 0, 0), seg=12)
-    glass_lantern(L, (x0 - 2.2, hy, 2.75), 1.0, rz=90, fig_rz=90, pose="pound", hang=True)
+    glass_lantern(L, (x0 - 2.2, hy, 2.75), 1.0, rz=90, fig_rz=90, pose="pound", hang=True, ghost="butcher")
     L["light"].append(((x0 - 2.2, hy, 3.25), 45, (1.0, 0.5, 0.15), 0.3))
     return Vector((x0 - 2.2, hy, 3.25))
 
@@ -463,8 +593,7 @@ def build():
         B["lacquer"].box((sx * 7.6, 31, 1.5), (1.3, 1.3, 3.0)); B["gold"].box((sx * 7.6, 31, 3.1), (1.5, 1.5, 0.2))
         frustum(B["copper"], lambda a, b_, c: Vector((sx * 7.6 + a, 31 + b_, c)), 1.5, 1.5, 3.2, 0.9, 0.7)
 
-    # ---- string lights across the street (catenaries of bulbs)
-    for y in range(-50, 34, 9):
+    for y in ():                                                                 # (garlands removed: lanterns carry the light)
         a = Vector((-11.8, y, 9.5)); b = Vector((11.8, y + 4, 9.5))
         for k in range(29):
             u = k / 28; p = a.lerp(b, u); p.z -= 1.6 * math.sin(math.pi * u)
@@ -475,7 +604,7 @@ def build():
         mm = {"trim": M["lime_trim"], "lime": M["lime"]}.get(nm, M.get(nm))
         B[nm].finish(f"Street_{nm}", mm, Cs if nm in ("lime", "trim", "copper", "paving") else Cd)
     B["win"].finish("CarriageGlass", M["win_lit"], Cd); B["lamp"].finish("Bulbs", M["bulb"], Cd)
-    W["lit"].finish("Windows_lit", M["win_lit"], Cs); W["warm"].finish("Windows_warm", M["win_warm"], Cs); W["dark"].finish("Windows_dark", M["win_dark"], Cs)
+    quad_uvs(W["lit"].finish("Windows_lit", M["win_lit"], Cs)); W["warm"].finish("Windows_warm", M["win_warm"], Cs); W["dark"].finish("Windows_dark", M["win_dark"], Cs)
     W["interior"].finish("Interior_glow", M["interior"], Cs); W["pane"].finish("Restaurant_glass", M["pane"], Cs); W["interior_hot"].finish("Chandeliers", M["interior_hot"], Cs)
     L["glass"].finish("ShadowLantern_glass", M["lglass"], Cd); L["core"].finish("ShadowLantern_core", M["lantern_core"], Cd)
     L["shadow"].finish("ShadowLantern_shadows", M["shadow"], Cd); L["warm"].finish("WarmGlints", M["interior_hot"], Cd)
@@ -514,24 +643,44 @@ def build():
     def sun(name, en, col, rot, sh=False):
         d = bpy.data.lights.new(name, "SUN"); d.energy = en; d.color = col; d.angle = R(3); d.use_shadow = sh
         o = bpy.data.objects.new(name, d); Cl.objects.link(o); o.rotation_euler = rot
-    sun("MoonKey", 0.35, (0.5, 0.62, 1.0), (R(50), 0, R(150)), True)
+    sun("MoonKey", 0.45, (0.3, 0.62, 0.75), (R(50), 0, R(150)), True)
     sun("DuskRim", 0.7, (1.0, 0.42, 0.22), (R(82), 0, R(190)))
-    sun("SkyFill", 0.12, (0.45, 0.5, 0.85), (R(20), 0, R(20)))
+    sun("SkyFill", 0.18, (0.25, 0.55, 0.6), (R(20), 0, R(20)))
     # world: dusk gradient (violet zenith -> ember horizon)
     w = bpy.data.worlds.new("Dusk"); sc.world = w; w.use_nodes = True; nt = w.node_tree
     bg = nt.nodes["Background"]; tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ")
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     nt.links.new(tc.outputs["Generated"], sp.inputs[0]); nt.links.new(sp.outputs["Z"], ramp.inputs[0])
-    cr = ramp.color_ramp; cr.elements[0].position = 0.48; cr.elements[0].color = (0.32, 0.12, 0.16, 1)
+    cr = ramp.color_ramp; cr.elements[0].position = 0.48; cr.elements[0].color = (0.1, 0.16, 0.26, 1)
     cr.elements[1].position = 0.68; cr.elements[1].color = (0.008, 0.01, 0.03, 1)
-    e = cr.elements.new(0.56); e.color = (0.06, 0.04, 0.13, 1)
+    e = cr.elements.new(0.56); e.color = (0.05, 0.05, 0.16, 1)
     nt.links.new(ramp.outputs[0], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 0.5
     # light street haze (gives the lanterns their glow halos and depth falloff toward the hall)
-    hz = Batch(); hz.box((0, 40, 14), (70, 230, 30)); ho = hz.finish("StreetHaze", None, Cl)
+    hz = Batch(); hz.box((0, 40, 14), (22, 230, 30)); ho = hz.finish("StreetHaze", None, Cl)
     vm = bpy.data.materials.new("Haze"); vm.use_nodes = True; vn = vm.node_tree; vn.nodes.clear()
     vo = vn.nodes.new("ShaderNodeOutputMaterial"); vp = vn.nodes.new("ShaderNodeVolumePrincipled")
-    vp.inputs["Density"].default_value = 0.004; vp.inputs["Color"].default_value = (0.5, 0.5, 0.75, 1); vp.inputs["Anisotropy"].default_value = 0.5
+    vp.inputs["Density"].default_value = 0.004; vp.inputs["Color"].default_value = (0.35, 0.6, 0.65, 1); vp.inputs["Anisotropy"].default_value = 0.5
     vn.links.new(vp.outputs[0], vo.inputs["Volume"]); ho.data.materials.append(vm)
+
+    # ---- rain + out-of-focus bokeh in front of the restaurant (shot 010 background)
+    rn = Batch(); bk = Batch(); rr = random.Random(5)
+    for k in range(2500):
+        rn.box((rr.uniform(-9, 11.5), rr.uniform(-8, 26), rr.uniform(0, 9)), (0.008, 0.008, rr.uniform(0.25, 0.5)), (6, 0, 0))
+    for k in range(70):
+        bk.sphere((rr.uniform(12.5, 15), rr.uniform(-2, 22), rr.uniform(1.0, 5.8)), rr.uniform(0.04, 0.09), seg=6, rings=4)
+    rm = flat("RainStreaks", (0.55, 0.8, 0.85), 0.8, alpha=0.35) if "alpha" in flat.__code__.co_varnames else flat("RainStreaks", (0.55, 0.8, 0.85), 0.8)
+    rn.finish("Rain", rm, Cd); bk.finish("InteriorBokeh", M["bulb"], Cd)
+
+    # ---- trapped shadows: real posed cast meshes as faded translucent ghosts (director note)
+    gm = ghost_mat()
+    for nm, loc, hh, fz in GHOSTS:
+        rig = crowd(nm, loc, R(fz + 90), "press")          # cast forward = local +x; lantern facing fz means local +y
+        if rig is None: continue
+        rig.scale = (hh / 1.75,) * 3
+        for o in rig.children_recursive if hasattr(rig, "children_recursive") else rig.children:
+            if o.type != "MESH": continue
+            for sl in o.material_slots:
+                sl.link = "OBJECT"; sl.material = gm
 
     # ---- people
     if os.environ.get("NOPEOPLE") != "1":
@@ -558,7 +707,7 @@ def build():
         return o
     h = hero010
     cam("CAM_010", (h.x - 5.6, h.y - 1.3, h.z - 0.35), (h.x, h.y, h.z - 0.05), 100, 1.8)       # ECU lantern, bokeh facade
-    cam("CAM_310", (2.0, -78, 34), (0, 20, 2), 24)                                                      # EWS high crane
+    cam("CAM_310", (2.5, -62, 13), (0, 30, 7), 24)                                                      # EWS high crane
     cam("CAM_330", (-4.2, 3.0, 1.0), (-9.4, 4.4, 3.6), 100, 2.8)                                       # low POV: lantern under sign
     cam("CAM_460", (-7.5, -6.0, 1.3), (12, 12, 7.5), 24)                                               # WS low on restaurant facade
     sc.camera = bpy.data.objects["CAM_010"]

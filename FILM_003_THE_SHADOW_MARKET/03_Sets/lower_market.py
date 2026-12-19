@@ -140,28 +140,39 @@ def materials():
     M["shutter_r"] = T("ShutterOxblood", "#6a3430", "#26161c")
     M["tarp_r"] = T("TarpOxblood", "#7c3a30", "#2c1820", rim=(1.0, 0.65, 0.4), ra=0.5, paint=0.4)
     M["tarp_o"] = T("TarpOchre", "#9a7440", "#382a26", rim=(1.0, 0.65, 0.4), ra=0.5, paint=0.4)
-    M["tarp_t"] = T("TarpTeal", "#3c6266", "#16262e", rim=(1.0, 0.65, 0.4), ra=0.5, paint=0.4)
+    M["tarp_t"] = T("TarpTeal", "#3a5054", "#16262e", rim=(1.0, 0.65, 0.4), ra=0.5, paint=0.4)
     M["tarp_c"] = T("TarpCanvas", "#8a8270", "#302e34", rim=(1.0, 0.65, 0.4), ra=0.5, paint=0.4)
     M["cloth"] = T("Laundry", "#b0a090", "#463c48", rim=(1.0, 0.8, 0.6), ra=0.5)
     M["cloth2"] = T("LaundryBlue", "#56688a", "#20283c", rim=(1.0, 0.8, 0.6), ra=0.5)
     M["cloth3"] = T("LaundryRust", "#8a4c34", "#301c20", rim=(1.0, 0.8, 0.6), ra=0.5)
     M["produce_r"] = T("ProduceRed", "#a03a2c", "#3a1418", rim=(1.0, 0.7, 0.4), ra=0.6)
-    M["produce_g"] = T("ProduceGreen", "#5a7a34", "#1c2a18", rim=(1.0, 0.7, 0.4), ra=0.6)
+    M["produce_g"] = T("ProduceGreen", "#4e6236", "#1c2a18", rim=(1.0, 0.7, 0.4), ra=0.6)
     M["produce_o"] = T("ProduceOrange", "#c07a2c", "#40220e", rim=(1.0, 0.7, 0.4), ra=0.6)
     M["sack"] = T("Burlap", "#8a7454", "#342a28", rim=(1.0, 0.7, 0.45), ra=0.4)
+    M["bread2"] = T("BreadDark", "#9a5a2a", "#3a1a0e", rim=(1.0, 0.75, 0.45), ra=0.6, paint=0.45)
+    M["bread3"] = T("BreadPale", "#d0a060", "#5a3418", rim=(1.0, 0.75, 0.45), ra=0.6, paint=0.45)
+    M["crust"] = T("BreadScore", "#e8cc90", "#6a4a2a", rim=(1.0, 0.8, 0.5), ra=0.4, paint=0.3)
     M["bread"] = T("Bread", "#c08440", "#4a2614", rim=(1.0, 0.75, 0.45), ra=0.6, paint=0.2)
     M["meat"] = T("Carcass", "#7e3434", "#301018", rim=(1.0, 0.7, 0.5), ra=0.6, paint=0.25)
+    M["skin"] = T("PluckedSkin", "#d8b49a", "#5a3a38", rim=(1.0, 0.8, 0.6), ra=0.5, paint=0.35)
+    M["polwood"] = T("PolishedWood", "#6e3220", "#22100c", rim=(1.0, 0.8, 0.5), ra=1.0, paint=0.08)
+    M["cream"] = T("CoachCream", "#d8c8a0", "#4a4038", rim=(1.0, 0.85, 0.6), ra=0.6, paint=0.1)
+    M["bronze"] = T("Bronze", "#8a5a2a", "#2a1810", rim=(1.0, 0.75, 0.4), ra=0.9, paint=0.12)
+    M["velvet"] = flat("VelvetGlow", (0.7, 0.08, 0.06), 1.4)
     M["fat"] = T("CarcassFat", "#d0b8a0", "#4a3a3c", rim=(1.0, 0.7, 0.5), ra=0.5)
     M["brass"] = T("Brass", "#b08a40", "#3a2814", rim=(1.0, 0.8, 0.5), ra=0.8, paint=0.15)
     M["gilt"] = T("Gilt", "#d4a248", "#4a2c12", rim=(1.0, 0.85, 0.5), ra=0.9, paint=0.15)
     M["lacquer"] = T("CarriageLacquer", "#2a2440", "#0e0c18", rim=(1.0, 0.8, 0.5), ra=0.8, paint=0.1)
-    M["coin"] = T("CoinBrass", "#d8a850", "#5a3818", rim=(1.0, 0.9, 0.6), ra=1.0, paint=0.05)
+    M["coin"] = bpy.data.materials.new("CoinMetal"); M["coin"].use_nodes = True
+    cb = M["coin"].node_tree.nodes["Principled BSDF"]; cb.inputs["Base Color"].default_value = (0.95, 0.66, 0.3, 1)
+    cb.inputs["Metallic"].default_value = 1.0; cb.inputs["Roughness"].default_value = 0.22
+    cb.inputs["Emission Color"].default_value = (0.5, 0.3, 0.1, 1); cb.inputs["Emission Strength"].default_value = 0.15
     M["flour"] = T("Flour", "#e0d8c8", "#6a6068", rim=(1.0, 0.85, 0.6), ra=0.3)
-    M["poster1"] = T("PosterRed", "#a8483a", "#3a1a1c", paint=0.6)
-    M["poster2"] = T("PosterCream", "#c8b490", "#463c3c", paint=0.6)
-    M["poster3"] = T("PosterTeal", "#4a7a7a", "#1c2a30", paint=0.6)
+    M["poster1"] = T("PosterRed", "#7a4a42", "#2a1a1e", paint=0.8)
+    M["poster2"] = T("PosterCream", "#9a9080", "#3a3438", paint=0.8)
+    M["poster3"] = T("PosterTeal", "#4a6060", "#1c2a30", paint=0.8)
     M["oven"] = flat("OvenFire", (1.0, 0.42, 0.1), 8.0)
-    M["win_warm"] = flat("WinWarm", (1.0, 0.55, 0.22), 3.0)
+    M["win_warm"] = flat("WinWarm", (1.0, 0.5, 0.2), 1.8)
     M["win_warm2"] = flat("WinWarmDim", (1.0, 0.45, 0.2), 1.2)
     M["win_dark"] = T("WinDark", "#2a3244", "#141824", rim=(0.7, 0.8, 1.0), ra=0.9, paint=0.1)
     M["shopglass"] = flat("ShopGlow", (1.0, 0.55, 0.26), 0.9)
@@ -229,7 +240,10 @@ def window(B, side, u, z, v0, lit, w=1.05, h=1.6, style=0):
         wbox(B["cloth" if rnd.random() < 0.5 else "cloth3"], side, u - w * 0.25, v0 + 0.015, z + h * 0.6, w * 0.45, 0.02, h * 0.75)
     if rnd.random() < 0.35:
         sm = "shutter_g" if rnd.random() < 0.5 else "shutter_r"
-        wbox(B[sm], side, u - w / 2 - 0.32, v0 + 0.05, z + h / 2, 0.55, 0.05, h + 0.05)
+        if rnd.random() < 0.3:     # broken shutter hanging off one hinge
+            B[sm].box(W(side, u - w / 2 - 0.3, v0 + 0.25, z + h / 2 - 0.25), S(0.55, 0.05, h), (0, rnd.choice((-25, 25)), 0))
+        else:
+            wbox(B[sm], side, u - w / 2 - 0.32, v0 + 0.05, z + h / 2, 0.55, 0.05, h + 0.05)
         if rnd.random() < 0.7:
             wbox(B[sm], side, u + w / 2 + 0.32, v0 + 0.05, z + h / 2 - (0.1 if rnd.random() < 0.3 else 0), 0.55, 0.05, h + 0.05)
     if rnd.random() < 0.12:
@@ -244,7 +258,7 @@ def tenement(B, side, u0, L, z0, floors, v0=0.0, depth=11.0, mat=None, roof=True
     for uu in (u0 + 0.2, u0 + L - 0.2):
         wbox(B["stone" if mat.startswith("plaster") else mat], side, uu, v0 + 0.06, z0 + H / 2, 0.4, 0.14, H)
     nwin = max(1, int((L - 0.8) / 2.3))
-    occ = rnd.uniform(0.3, 0.65)
+    occ = rnd.uniform(0.15, 0.4)
     style = rnd.random() < 0.3
     zf = z0 + (GF if gf else 0)
     if gf:
@@ -341,10 +355,33 @@ def wall_lamp(B, side, u, z, energy=90):
 
 
 def poster(B, side, u, z, w=0.6, h=0.85):
-    wbox(B[rnd.choice(("poster1", "poster2", "poster3", "poster2"))], side, u, 0.012, z, w, 0.01, h)
+    """layered, torn bills: older faded sheets under, a peeling corner curling off the wall"""
+    m1 = rnd.choice(("poster1", "poster2", "poster3", "poster2"))
+    wbox(B[rnd.choice(("poster2", "plaster"))], side, u + 0.1, 0.008, z + 0.05, w * 0.9, 0.008, h * 0.8)
+    wbox(B[m1], side, u, 0.012, z - h * 0.1, w, 0.01, h * 0.8)
+    pts = [W(side, u + w / 2, 0.016, z + h * 0.3), W(side, u, 0.016, z + h * 0.3), W(side, u + w / 2 - 0.05, 0.12, z + h * 0.55)]
+    B[m1].add([tuple(p) for p in pts], [(0, 1, 2)])
 
 
 # ============================================================ props
+def loaf(B, loc, r, scale=(1, 1, 1), seg=12, rings=8, rot=(0, 0, 0)):
+    """crusty loaf: colour variant + pale scored cuts across the top"""
+    B[rnd.choice(("bread", "bread", "bread2", "bread3"))].sphere(loc, r, (scale[0], scale[1], scale[2] * 0.85), seg=seg, rings=rings, rot=rot)
+    m = Batch.mat(loc, rot)
+    sx, sy, sz = scale[0] * r, scale[1] * r, scale[2] * r * 0.85
+    n = 3 if sx > sy * 1.3 or sy > sx * 1.3 else 2
+    long_x = sx >= sy
+    for k in range(n):
+        t = (k - (n - 1) / 2) / max(n, 2) * 1.2
+        if long_x:
+            a = Vector((t * sx - 0.25 * sy, -0.55 * sy, 0)); b = Vector((t * sx + 0.25 * sy, 0.55 * sy, 0))
+        else:
+            a = Vector((-0.55 * sx, t * sy - 0.25 * sx, 0)); b = Vector((0.55 * sx, t * sy + 0.25 * sx, 0))
+        for q in (a, b):
+            q.z = sz * math.sqrt(max(0.0, 1 - (q.x / sx) ** 2 - (q.y / sy) ** 2)) + 0.002
+        B["crust"].seg(m @ a, m @ b, max(0.006, r * 0.09))
+
+
 def crate(B, loc, s=0.6, rz=0):
     B["wood2"].box(loc, (s, s * 0.8, s * 0.7), (0, 0, rz))
     for dz in (-s * 0.3, s * 0.3):
@@ -395,7 +432,7 @@ def stall(B, side, u, L=3.0, depth=1.8, goods="produce"):
             produce_box(B, W(side, x, v1 - 0.4, 0.89 + 0.2), rnd.choice(("produce_r", "produce_g", "produce_o")))
         elif goods == "bread":
             for q in range(3):
-                B["bread"].sphere(W(side, x + rnd.uniform(-0.1, 0.1), v1 - 0.4 + rnd.uniform(-0.2, 0.2), 0.95), 0.12, (1.6, 0.8, 0.6))
+                loaf(B, W(side, x + rnd.uniform(-0.1, 0.1), v1 - 0.4 + rnd.uniform(-0.2, 0.2), 0.95), 0.12, (1.6, 0.8, 0.6))
         elif goods == "cloth":
             B[rnd.choice(("cloth", "cloth2", "cloth3", "tarp_r"))].box(W(side, x, v1 - 0.4, 0.98), (0.5, 0.5, 0.22))
         else:
@@ -416,7 +453,7 @@ def stall(B, side, u, L=3.0, depth=1.8, goods="produce"):
     lp = W(side, u, (v0 + v1) / 2, 2.05)
     B["iron"].seg(lp + Vector((0, 0, 0.5)), lp + Vector((0, 0, 0.12)), 0.02)
     B["bulb"].sphere(lp, 0.08, seg=8, rings=5)
-    WALL_LIGHTS.append((lp - Vector((0, 0, 0.15)), 70, (1.0, 0.6, 0.28)))
+    WALL_LIGHTS.append((lp - Vector((0, 0, 0.15)), 40, (1.0, 0.55, 0.25)))
 
 
 def gas_lamp(B, x, y, energy=120):
@@ -508,10 +545,10 @@ def bakery(B, M, Cp, u0, L):
     o = g.finish("Bakery_window_glass", gm, Cp); o.visible_shadow = False
     wbox(B["wood2"], side, (uw0 + uw1) / 2, -0.4, 0.95, uw1 - uw0 - 0.2, 0.6, 0.06)
     for k in range(9):
-        B["bread"].sphere(W(side, uw0 + 0.4 + k * 0.4, -0.4 + rnd.uniform(-0.12, 0.12), 1.06), 0.11, (1.7, 0.85, 0.65), rot=(0, 0, rnd.uniform(-20, 20)))
+        loaf(B, W(side, uw0 + 0.4 + k * 0.4, -0.4 + rnd.uniform(-0.12, 0.12), 1.06), 0.11, (1.7, 0.85, 0.65), rot=(0, 0, rnd.uniform(-20, 20)))
     wbox(B["wood2"], side, (uw0 + uw1) / 2, -0.4, 1.45, uw1 - uw0 - 0.2, 0.5, 0.05)
     for k in range(7):
-        B["bread"].sphere(W(side, uw0 + 0.5 + k * 0.5, -0.4, 1.58), 0.1, (1.0, 1.0, 0.7))
+        loaf(B, W(side, uw0 + 0.5 + k * 0.5, -0.4, 1.58), 0.1, (1.0, 1.0, 0.7))
     wbox(B["shutter_r"], side, uh1 + 0.15, 0.0, GF / 2, 0.3, 0.3, GF)
     wbox(B["shutter_r"], side, (uh0 + uh1) / 2, 0.0, GF - 0.35, uh1 - uh0 + 0.3, 0.3, 0.7)
     cl = uh1 - uh0
@@ -524,20 +561,25 @@ def bakery(B, M, Cp, u0, L):
     fl = Batch()
     for k in range(380):
         s_ = rnd.uniform(0.001, 0.0028)
-        fl.box(W(side, uh0 + rnd.uniform(0.2, cl * 0.6), rnd.uniform(-0.5, 0.2), COUNTER_Z + 0.001), (s_, s_, 0.002))
+        fl.box(W(side, uh0 + rnd.uniform(0.2, cl * 0.6), rnd.uniform(-0.5, 0.2), COUNTER_Z + 0.0004), (s_, s_ * 0.8, 0.0004))
     fl.finish("Bakery_flour_dust", M["flour"], Cp)
     ru = uh1 - 0.35
     for k in range(4):
         wbox(B["wood2"], side, ru, -0.3, COUNTER_Z + 0.08 + k * 0.28, 0.5, 0.5, 0.03)
         for q in range(2):
-            B["bread"].sphere(W(side, ru - 0.1 + q * 0.2, -0.3, COUNTER_Z + 0.16 + k * 0.28), 0.08, (1.0, 1.5, 0.7))
+            loaf(B, W(side, ru - 0.1 + q * 0.2, -0.3, COUNTER_Z + 0.16 + k * 0.28), 0.08, (1.0, 1.5, 0.7))
     for sx in (-0.24, 0.24):
         for sv in (-0.06, -0.54):
             wbox(B["wood2"], side, ru + sx, sv, COUNTER_Z + 0.55, 0.03, 0.03, 1.1)
-    loaf = Batch(); loaf.sphere(W(side, uh0 + 1.6, -0.35, COUNTER_Z + 0.08), 0.13, (1.8, 0.85, 0.65), seg=14, rings=9)
-    loaf.sphere(W(side, uh0 + 0.85, -0.42, COUNTER_Z + 0.07), 0.11, (1.7, 0.8, 0.6), seg=14, rings=9, rot=(0, 0, 30))
-    loaf.sphere(W(side, uh0 + 1.2, -0.25, COUNTER_Z + 0.06), 0.09, (1.0, 1.0, 0.7), seg=14, rings=9)
-    loaf.finish("Bakery_loaf_hero", M["bread"], Cp, smooth=True)
+    hl = Batch(); hl.sphere(W(side, uh0 + 1.6, -0.35, COUNTER_Z + 0.08), 0.13, (1.8, 0.85, 0.65), seg=14, rings=9)
+    hl.sphere(W(side, uh0 + 0.85, -0.42, COUNTER_Z + 0.07), 0.11, (1.7, 0.8, 0.6), seg=14, rings=9, rot=(0, 0, 30))
+    hl.sphere(W(side, uh0 + 1.2, -0.25, COUNTER_Z + 0.06), 0.09, (1.0, 1.0, 0.7), seg=14, rings=9)
+    hl.finish("Bakery_loaf_hero", M["bread"], Cp, smooth=True)
+    for (uu, vv, rr, sc3, zz) in ((uh0 + 1.6, -0.35, 0.13, (1.8, 0.85, 0.65), 0.08), (uh0 + 0.85, -0.42, 0.11, (1.7, 0.8, 0.6), 0.07)):
+        mm = Batch.mat(W(side, uu, vv, COUNTER_Z + zz), (0, 0, 90))
+        for k in range(3):
+            t = (k - 1) * 0.35 * rr * sc3[0]
+            B["crust"].seg(mm @ Vector((t - 0.06, -0.06, rr * sc3[2] * 0.98)), mm @ Vector((t + 0.06, 0.06, rr * sc3[2] * 0.98)), 0.01)
     sc_ = Batch(); sx_ = uh0 + 0.25; sv_ = -0.4                                           # brass pan scale
     sc_.box(W(side, sx_, sv_, COUNTER_Z + 0.02), (0.14, 0.24, 0.04))
     sc_.cyl(W(side, sx_, sv_, COUNTER_Z + 0.17), 0.012, 0.28, seg=10)
@@ -548,8 +590,19 @@ def bakery(B, M, Cp, u0, L):
             a_ = q * 2.094
             sc_.seg(W(side, sx_ + d_, sv_, COUNTER_Z + 0.31), W(side, sx_ + d_ + 0.08 * math.cos(a_), sv_ + 0.08 * math.sin(a_), COUNTER_Z + 0.13), 0.003)
     sc_.finish("Bakery_scale", M["brass"], Cp, smooth=True)
-    cl_ = Batch(); cl_.box(W(side, uh0 + 1.0, -0.05, COUNTER_Z + 0.004), S(0.45, 0.3, 0.008), (0, 0, 8))
-    cl_.finish("Bakery_cloth", M["tarp_c"], Cp)
+    st = Batch()
+    for k in range(40):                                                                  # knife scores / worn grain
+        a0 = W(side, uh0 + rnd.uniform(0.1, cl - 0.6), rnd.uniform(-0.55, 0.25), COUNTER_Z + 0.0008)
+        st.seg(a0, a0 + Vector((rnd.uniform(-0.02, 0.02), rnd.uniform(-0.12, 0.12), 0)), 0.0009)
+    sm = toon("CounterWear", srgb("#74502f"), srgb("#3a2620"), rim_amt=0.1, paint=0.4)
+    st.finish("Bakery_counter_wear", sm, Cp)
+    bk = Batch(); bc = W(side, uh0 + 0.2, -0.05, COUNTER_Z)                               # basket of rolls
+    bk.cyl(bc + Vector((0, 0, 0.05)), 0.13, 0.1, seg=16, r2=0.16)
+    bk.finish("Bakery_basket", M["wood2"], Cp)
+    for k in range(6):
+        loaf(B, bc + Vector((rnd.uniform(-0.07, 0.07), rnd.uniform(-0.07, 0.07), 0.12)), 0.045, (1.2, 1.0, 0.8))
+    B["iron"].box(W(side, uh0 + 1.35, -0.15, COUNTER_Z + 0.006), S(0.22, 0.025, 0.006))     # bread knife
+    B["wood"].box(W(side, uh0 + 1.2, -0.15, COUNTER_Z + 0.01), S(0.1, 0.03, 0.02))
     Cc = collection("Coins", Cp)
     base = W(side, uh0 + 0.55, -0.05, COUNTER_Z + 0.0011)
     for k in range(5):
@@ -576,7 +629,7 @@ def bakery(B, M, Cp, u0, L):
         for s in range(5):
             wbox(B["wood2"], side, rx, -D + 0.45, 0.35 + s * 0.45, 1.1, 0.6, 0.04)
             for q in range(4):
-                B["bread"].sphere(W(side, rx - 0.38 + q * 0.25, -D + 0.45 + rnd.uniform(-0.1, 0.1), 0.45 + s * 0.45), 0.1, (1.3, 0.9, 0.7))
+                loaf(B, W(side, rx - 0.38 + q * 0.25, -D + 0.45 + rnd.uniform(-0.1, 0.1), 0.45 + s * 0.45), 0.1, (1.3, 0.9, 0.7))
         for sx in (-0.55, 0.55):
             wbox(B["wood"], side, rx + sx, -D + 0.45, 1.15, 0.05, 0.6, 2.3)
     ou = u0 + L - 1.8
@@ -591,7 +644,7 @@ def bakery(B, M, Cp, u0, L):
         B["iron"].seg(lp + Vector((0, 0, 0.7)), lp + Vector((0, 0, 0.1)), 0.02)
         B["brass"].cyl(lp + Vector((0, 0, 0.08)), 0.2, 0.12, seg=12, r2=0.05)
         B["bulb"].sphere(lp, 0.07, seg=8, rings=5)
-    text(Cp, "shop_BAKERY", "BAKERY", 0.42, W(side, (uh0 + uh1) / 2 - 2, 0.17, GF - 0.35), (R(90), 0, R(-90)), M["gilt"])
+    text(Cp, "shop_BAKERY", "BAKERY", 0.42, W(side, (uh0 + uh1) / 2 - 2, 0.17, GF - 0.35), (R(90), 0, R(90)), M["gilt"])
     return [(W(side, (uh0 + uh1) / 2, -0.6, GF - 0.55), 160, (1.0, 0.62, 0.3), 0.3),
             (W(side, ou, -D + 2.4, 0.9), 120, (1.0, 0.42, 0.12), 0.2),
             (W(side, u0 + 2.2, -2.5, GF - 0.6), 140, (1.0, 0.6, 0.3), 0.3)]
@@ -611,29 +664,46 @@ def butcher(B, M, Cp, u0, L):
                 wbox(B["fat"], side, u0 + 0.15 + q * 0.3, -D + 0.12, 0.2 + r * 0.3, 0.28, 0.02, 0.28)
     wbox(B["stone"], side, u0 + L / 2, -0.4, 0.5, L - 1.0, 0.8, 1.0)
     wbox(B["fat"], side, u0 + L / 2, -0.4, 1.02, L - 0.9, 0.9, 0.05)
-    for k in range(8):
-        B["meat"].sphere(W(side, u0 + 1 + k * 0.65, -0.4, 1.12), 0.14, (1.3, 1.0, 0.6))
     B["iron"].seg(W(side, u0 + 0.5, 1.1, 2.85), W(side, u0 + L - 0.5, 1.1, 2.85), 0.06)
-    for k in range(5):
-        hu = u0 + 1.0 + k * 1.2
-        B["iron"].seg(W(side, hu, 1.1, 2.85), W(side, hu, 1.1, 2.55), 0.02)
-        size = rnd.uniform(0.85, 1.1); z = 2.05
-        if k % 2 == 0:      # half pig side: slim, hung by the hind leg
-            B["meat"].sphere(W(side, hu, 1.1, z), 0.13 * size, (1.0, 0.55, 3.0), seg=12, rings=8, rot=(0, rnd.uniform(-6, 6), 0))
-            B["fat"].sphere(W(side, hu, 1.13, z + 0.05), 0.1 * size, (0.9, 0.4, 2.8), seg=10, rings=6)
-            B["meat"].seg(W(side, hu, 1.1, z + 0.35), W(side, hu, 1.1, 2.55), 0.05)
-        else:               # hams + a string of sausages
-            B["meat"].sphere(W(side, hu - 0.15, 1.1, 2.2), 0.11, (1.0, 0.9, 1.6), seg=10, rings=6)
-            B["fat"].sphere(W(side, hu - 0.15, 1.1, 2.37), 0.05, seg=8, rings=5)
-            B["iron"].seg(W(side, hu - 0.15, 1.1, 2.4), W(side, hu - 0.15, 1.1, 2.55), 0.015)
-            for q in range(7):
-                B["meat"].sphere(W(side, hu + 0.15, 1.1, 2.5 - q * 0.09), 0.03, (1, 1, 1.6), seg=6, rings=4)
-    for k in range(3):
-        for q in range(6):
-            B["meat"].cyl(W(side, u0 + 1.0 + k * 0.4 + q * 0.06, -D + 0.6, 2.1), 0.04, 0.5, seg=6)
+    for k in range(9):
+        hu = u0 + 0.8 + k * 0.68
+        B["iron"].seg(W(side, hu, 1.1, 2.85), W(side, hu, 1.1, 2.62), 0.012)                         # S-hook
+        B["iron"].seg(W(side, hu, 1.1, 2.62), W(side, hu + 0.04, 1.1, 2.58), 0.012)
+        kind = ("side", "bird", "ham", "side", "bird", "ham", "side", "bird", "ham")[k]
+        if kind == "side":      # half carcass: long tapered red side, fat back, pale rib bones, hind shank + bone knuckle on the hook
+            top = 2.55
+            B["fat"].cyl(W(side, hu, 1.1, top - 0.03), 0.035, 0.07, seg=8)                               # knuckle bone
+            B["meat"].cyl(W(side, hu, 1.1, top - 0.2), 0.05, 0.3, seg=10, r2=0.04)                     # shank
+            B["meat"].sphere(W(side, hu, 1.1, top - 0.75), 0.1, (1.5, 0.75, 4.2), seg=14, rings=10)    # body
+            B["fat"].sphere(W(side, hu + 0.07, 1.07, top - 0.72), 0.08, (0.6, 0.7, 4.4), seg=10, rings=8)   # fat back
+            for r in range(7):
+                z = top - 0.45 - r * 0.075
+                B["fat"].seg(W(side, hu - 0.12, 1.19, z), W(side, hu + 0.06, 1.17, z - 0.03), 0.012)     # ribs
+        elif kind == "bird":    # plucked fowl hung by the feet, wings drooping, neck down
+            top = 2.55
+            for d in (-0.03, 0.03):
+                B["skin"].seg(W(side, hu + d, 1.1, top), W(side, hu + d * 1.5, 1.1, top - 0.17), 0.012)
+            B["skin"].sphere(W(side, hu, 1.1, top - 0.3), 0.085, (1.0, 0.9, 1.4), seg=10, rings=7)
+            B["skin"].sphere(W(side, hu, 1.1, top - 0.44), 0.05, (0.8, 0.8, 1.1), seg=8, rings=5)
+            B["skin"].seg(W(side, hu, 1.1, top - 0.48), W(side, hu + 0.02, 1.1, top - 0.66), 0.02)    # neck
+            for d in (-1, 1):
+                B["skin"].seg(W(side, hu, 1.1 + d * 0.08, top - 0.3), W(side, hu + 0.02, 1.1 + d * 0.11, top - 0.47), 0.025)
+        else:                   # ham: teardrop of red meat with fat rind and a white bone stub on the hook
+            top = 2.55
+            B["fat"].cyl(W(side, hu, 1.1, top - 0.08), 0.022, 0.14, seg=8)
+            B["meat"].sphere(W(side, hu, 1.1, top - 0.36), 0.13, (1.0, 0.85, 1.6), seg=12, rings=8)
+            B["fat"].sphere(W(side, hu + 0.05, 1.1, top - 0.33), 0.12, (0.7, 0.88, 1.55), seg=12, rings=8)
+            B["meat"].cyl(W(side, hu, 1.1, top - 0.18), 0.07, 0.14, seg=10, r2=0.03)
+    for k in range(3):                                            # sausage strings at the back
+        for q in range(8):
+            B["meat"].sphere(W(side, u0 + 1.0 + k * 0.5, -D + 0.6, 2.5 - q * 0.08), 0.03, (1, 1, 1.5), seg=6, rings=4)
+    for k in range(6):                                            # cuts on the marble slab, with fat edges
+        c_ = W(side, u0 + 1.0 + k * 0.8, -0.4, 1.08)
+        B["meat"].box(c_, (0.22, 0.16, 0.05), (0, 0, rnd.uniform(-20, 20)))
+        B["fat"].box(c_ + Vector((0.0, 0.09, 0)), (0.22, 0.03, 0.05), (0, 0, rnd.uniform(-20, 20)))
     lp = W(side, u0 + L / 2, -1.0, GF - 0.5)
     B["bulb"].sphere(lp, 0.09, seg=8, rings=5)
-    text(Cp, "shop_BUTCHER", "BUTCHER", 0.42, W(side, u0 + L / 2, 0.17, GF - 0.35), (R(90), 0, R(90)), M["gilt"])
+    text(Cp, "shop_BUTCHER", "BUTCHER", 0.42, W(side, u0 + L / 2, 0.17, GF - 0.35), (R(90), 0, R(-90)), M["gilt"])
     return [(lp - Vector((0, 0, 0.2)), 150, (1.0, 0.7, 0.4), 0.3)]
 
 
@@ -676,26 +746,177 @@ def factory_gate(B, Cp, M, y=-5.0):
 
 
 def carriage(B, x=-0.6, y=50.0, rz=180):
+    """Upper City steam carriage (director-locked design, 110): egg/teardrop polished-wood coach body with gilt bands,
+    glass windows onto red velvet, numbered plate; bronze mechanical chassis with ONE huge spoked rear drive wheel
+    (gear ring + chain), small front wheels on long curved iron arms, exposed gears, pistons, pipes, low steam. No horses.
+    Local frame: +Y = forward."""
     m = Batch.mat((x, y, 0), (0, 0, rz))
     P = lambda a, b, c: m @ Vector((a, b, c))
-    B["lacquer"].box(P(0, 0, 1.45), (1.6, 2.4, 1.3), (0, 0, rz))
-    B["lacquer"].box(P(0, 0, 2.18), (1.75, 2.6, 0.12), (0, 0, rz))
-    B["gilt"].box(P(0, 0, 2.28), (1.5, 2.3, 0.1), (0, 0, rz))
-    B["lacquer"].box(P(0, 1.85, 1.15), (1.5, 1.3, 0.7), (0, 0, rz))
-    B["brass"].cyl(P(0, 2.2, 1.95), 0.14, 0.9, (0, 0, rz), seg=12)
-    for sx in (-0.81, 0.81):
-        for by in (-0.9, 0.9):
-            B["gilt"].box(P(sx, by * 0.98, 1.45), (0.04, 0.08, 1.3), (0, 0, rz))
-        B["gilt"].box(P(sx, 0, 1.0), (0.04, 2.4, 0.08), (0, 0, rz))
-        B["gilt"].box(P(sx, 0, 2.06), (0.04, 2.4, 0.08), (0, 0, rz))
-        B["win_warm"].box(P(sx * 1.01, -0.2, 1.65), (0.02, 0.9, 0.6), (0, 0, rz))
-        for wy in (-0.8, 1.9):
-            B["lacquer"].cyl(P(sx * 1.05, wy, 0.55), 0.55, 0.1, (0, 90, rz), seg=18)
-            B["gilt"].cyl(P(sx * 1.1, wy, 0.55), 0.16, 0.06, (0, 90, rz), seg=12)
-            B["gilt"].cyl(P(sx * 1.05, wy, 0.55), 0.5, 0.11, (0, 90, rz), seg=18, r2=0.5)
-        B["brass"].cyl(P(sx * 0.7, 2.5, 1.5), 0.1, 0.25, (90, 0, rz), seg=10)
-        B["bulb"].sphere(P(sx * 0.7, 2.62, 1.5), 0.08)
-    WALL_LIGHTS.extend([(P(-0.7, 2.8, 1.5), 90, (1.0, 0.72, 0.4)), (P(0.7, 2.8, 1.5), 90, (1.0, 0.72, 0.4))])
+    # --- coach body: teardrop = big egg + tapering tail, gilt hoops, cream belly band
+    B["polwood"].sphere(P(0, 0.2, 1.75), 1.0, (0.82, 1.55, 0.82), seg=28, rings=16)
+    B["polwood"].sphere(P(0, -1.0, 1.85), 1.0, (0.55, 0.9, 0.6), seg=24, rings=12)
+    for k, yy in enumerate((-0.9, -0.2, 0.55, 1.2)):
+        rr = 0.82 * math.sqrt(max(0.05, 1 - ((yy - 0.2) / 1.6) ** 2))
+        B["gilt"].cyl(P(0, yy, 1.75), rr + 0.02, 0.05, (90, 0, rz), seg=28)
+    B["cream"].cyl(P(0, 0.2, 1.75), 0.835, 0.05, (0, 0, rz), seg=28)   # cream waist line
+    B["gilt"].sphere(P(0, 0.2, 2.58), 0.07, (1, 1, 1.6))                                            # crown finial
+    # windows: glass panes glowing onto red velvet interior
+    for sx in (-1, 1):
+        for wy in (-0.15, 0.65):
+            B["velvet"].sphere(P(sx * 0.77, wy, 1.95), 0.3, (0.12, 1.0, 0.85), seg=16, rings=8)
+            B["gilt"].sphere(P(sx * 0.775, wy, 1.95), 0.33, (0.08, 1.05, 0.9), seg=16, rings=8)
+        B["gilt"].sphere(P(sx * 0.8, -0.65, 1.55), 0.1, (0.3, 1, 1))                                   # door crest
+        B["brass"].seg(P(sx * 0.7, 1.4, 2.0), P(sx * 0.85, 1.6, 2.15), 0.03)                          # lamps
+        B["brass"].cyl(P(sx * 0.85, 1.62, 2.2), 0.08, 0.22, (0, 0, rz), seg=10, r2=0.1)
+        B["bulb"].cyl(P(sx * 0.85, 1.62, 2.2), 0.065, 0.15, (0, 0, rz), seg=10)
+    B["velvet"].sphere(P(0, 1.55, 1.95), 0.32, (1.0, 0.12, 0.6), seg=16, rings=8)                    # front glass
+    # --- bronze chassis spine + rear drive wheel (huge, single, centred), gear ring + chain
+    B["bronze"].seg(P(0, 2.4, 0.55), P(0, -1.6, 0.95), 0.14)
+    B["bronze"].box(P(0, -0.2, 0.9), (0.9, 2.2, 0.16), (0, 0, rz))
+    wc = P(0, -1.75, 1.05); R0 = 1.05
+    for k in range(36):
+        a0 = 2 * math.pi * k / 36; a1 = 2 * math.pi * (k + 1) / 36
+        B["bronze"].seg(P(0, -1.75 + R0 * math.cos(a0), 1.05 + R0 * math.sin(a0)), P(0, -1.75 + R0 * math.cos(a1), 1.05 + R0 * math.sin(a1)), 0.09)
+        B["iron"].seg(P(0.0, -1.75 + (R0 + 0.06) * math.cos(a0), 1.05 + (R0 + 0.06) * math.sin(a0)),
+                      P(0.0, -1.75 + (R0 + 0.06) * math.cos(a1), 1.05 + (R0 + 0.06) * math.sin(a1)), 0.07)    # tyre
+    for k in range(16):
+        a0 = 2 * math.pi * k / 16
+        B["gilt"].seg(wc, P(0, -1.75 + R0 * math.cos(a0), 1.05 + R0 * math.sin(a0)), 0.03)
+    for k in range(30):                                                                              # gear ring
+        a0 = 2 * math.pi * k / 30
+        B["brass"].box(P(0.1, -1.75 + 0.55 * math.cos(a0), 1.05 + 0.55 * math.sin(a0)), (0.06, 0.07, 0.07), (math.degrees(a0), 0, rz))
+    B["brass"].cyl(P(0.1, -1.75, 1.05), 0.5, 0.05, (0, 90, rz), seg=30)
+    B["gilt"].cyl(wc, 0.14, 0.4, (0, 90, rz), seg=14)
+    sp = (-0.35, 0.75)                                                                               # drive sprocket + chain
+    B["brass"].cyl(P(0.12, sp[0], sp[1]), 0.16, 0.06, (0, 90, rz), seg=14)
+    for t in (0.52, -0.52):
+        a_ = P(0.14, sp[0], sp[1] + t * 0.3); b_ = P(0.14, -1.75, 1.05 + t)
+        n = 14
+        for q in range(n):
+            B["iron"].box(a_.lerp(b_, (q + 0.5) / n), (0.03, 0.06, 0.03), (0, 0, rz))
+    # --- front wheels on long curved iron arms
+    for sx in (-1, 1):
+        pts = [P(sx * 0.35, 0.8, 0.95), P(sx * 0.6, 1.6, 0.95), P(sx * 0.75, 2.2, 0.75), P(sx * 0.8, 2.55, 0.45)]
+        for a_, b_ in zip(pts, pts[1:]):
+            B["iron"].seg(a_, b_, 0.07)
+        fc = P(sx * 0.85, 2.55, 0.42)
+        for k in range(20):
+            a0 = 2 * math.pi * k / 20; a1 = 2 * math.pi * (k + 1) / 20
+            B["iron"].seg(P(sx * 0.85, 2.55 + 0.42 * math.cos(a0), 0.42 + 0.42 * math.sin(a0)), P(sx * 0.85, 2.55 + 0.42 * math.cos(a1), 0.42 + 0.42 * math.sin(a1)), 0.06)
+        for k in range(10):
+            a0 = 2 * math.pi * k / 10
+            B["gilt"].seg(fc, P(sx * 0.85, 2.55 + 0.4 * math.cos(a0), 0.42 + 0.4 * math.sin(a0)), 0.02)
+        B["gilt"].cyl(fc, 0.07, 0.12, (0, 90, rz), seg=10)
+        # pistons + pipes along the chassis
+        B["bronze"].cyl(P(sx * 0.42, -0.2, 0.95), 0.1, 0.9, (90, 0, rz), seg=12)
+        B["iron"].seg(P(sx * 0.42, -0.65, 0.95), P(sx * 0.3, -1.75, 1.05), 0.035)
+        B["brass"].seg(P(sx * 0.3, 0.6, 1.25), P(sx * 0.45, -0.4, 1.0), 0.045)
+        B["brass"].seg(P(sx * 0.45, -0.4, 1.0), P(sx * 0.45, -0.9, 0.7), 0.045)
+        for gy, gr in ((0.3, 0.2), (-0.9, 0.14)):                                                    # exposed gears
+            B["brass"].cyl(P(sx * 0.5, gy, 0.75), gr, 0.05, (0, 90, rz), seg=16)
+            for k in range(12):
+                a0 = 2 * math.pi * k / 12
+                B["brass"].box(P(sx * 0.5, gy + (gr + 0.02) * math.cos(a0), 0.75 + (gr + 0.02) * math.sin(a0)), (0.05, 0.04, 0.04), (math.degrees(a0), 0, rz))
+    # boiler drum under the tail, firebox glow, exhaust stack
+    B["brass"].cyl(P(0, -0.9, 0.62), 0.28, 0.9, (90, 0, rz), seg=16)
+    B["furnace"].box(P(0, -1.36, 0.6), (0.2, 0.03, 0.12), (0, 0, rz))
+    B["brass"].cyl(P(0.4, -1.2, 2.3), 0.06, 1.0, (0, 0, rz), seg=10, r2=0.1)
+    # numbered plate on the tail
+    B["cream"].box(P(0, -1.88, 1.75), (0.36, 0.03, 0.16), (0, 0, rz))
+    WALL_LIGHTS.extend([(P(-0.85, 1.85, 2.2), 70, (1.0, 0.72, 0.4)), (P(0.85, 1.85, 2.2), 70, (1.0, 0.72, 0.4)),
+                        (P(0, -1.5, 0.6), 20, (1.0, 0.4, 0.12)), (P(0, 0.2, 1.9), 15, (1.0, 0.35, 0.25))])
+    PLATES.append((P(0, -1.91, 1.75), rz))
+    STEAM.append(P(0, -1.6, 0.35))
+    return P(0, 1.3, 1.3), rz
+
+
+PLATES = []
+STEAM = []
+
+
+def hero_carriage(Cp, M, xy, rz, length=4.5):
+    """shot 110 hero: 03_Sets/props/carriage_tripo.glb (Tripo image-to-model from the director's reference), scaled to
+    ~4.5 m, pivot bottom-centre; wet sheen + gold tint on its materials, lit lamps, rear steam. Returns (front, top, rear)."""
+    path = os.path.join(HERE, "props", "carriage_tripo.glb")
+    if not os.path.exists(path):
+        print("carriage_tripo.glb missing"); return None
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    meshes = [o for o in new if o.type == "MESH"]
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    dim = hi - lo
+    root = bpy.data.objects.new("Carriage_110", None); Cp.objects.link(root)
+    for o in new:
+        for c in o.users_collection: c.objects.unlink(o)
+        Cp.objects.link(o)
+        if o.parent is None:
+            o.parent = root
+    s_ = length / max(dim.x, dim.y)
+    long_axis_x = dim.x >= dim.y
+    off = -Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+    for o in new:
+        if o.parent is root:
+            o.location = o.location + off
+    root.scale = (s_, s_, s_)
+    root.location = (xy[0], xy[1], 0.0)
+    root.rotation_euler = (0, 0, R(rz + (90 if long_axis_x else 0)))
+    for o in meshes:
+        o.visible_shadow = True
+        for sl in o.material_slots:
+            m = sl.material
+            if not m or not m.use_nodes: continue
+            for n in m.node_tree.nodes:
+                if n.type == "BSDF_PRINCIPLED":
+                    r = n.inputs["Roughness"]
+                    if not r.is_linked: r.default_value = 0.28
+                    else:
+                        mm = m.node_tree.nodes.new("ShaderNodeMath"); mm.operation = "MULTIPLY"; mm.inputs[1].default_value = 0.55
+                        src = r.links[0].from_socket; m.node_tree.links.new(src, mm.inputs[0]); m.node_tree.links.new(mm.outputs[0], r)
+                    n.inputs["Coat Weight"].default_value = 0.6; n.inputs["Coat Roughness"].default_value = 0.08   # rain-wet lacquer
+    bpy.context.view_layer.update()
+    L = dim.y * s_ if not long_axis_x else dim.x * s_
+    H = dim.z * s_
+    fwd = Matrix.Rotation(R(rz), 3, "Z") @ Vector((0, 1, 0)); side_ = Matrix.Rotation(R(rz), 3, "Z") @ Vector((1, 0, 0))
+    c0 = Vector((xy[0], xy[1], 0))
+    front = c0 + fwd * L * 0.45; rear = c0 - fwd * L * 0.48
+    lb = Batch()
+    for sx in (-1, 1):
+        lp = front + side_ * sx * 0.55 + Vector((0, 0, H * 0.55))
+        lb.sphere(lp, 0.07, seg=10, rings=6)
+        WALL_LIGHTS.append((lp + fwd * 0.15, 80, (1.0, 0.72, 0.4)))
+    lb.finish("Carriage_lamps", M["bulb"], Cp)
+    WALL_LIGHTS.append((c0 + Vector((0, 0, H * 0.6)), 20, (1.0, 0.35, 0.25)))      # warm velvet interior glow
+    STEAM.append(rear + Vector((0, 0, 0.2)))
+    return front, c0 + Vector((0, 0, H)), rear, fwd
+
+
+
+
+def toy_bench(B, side, u):
+    """040 insert: plank on a crate under the tin shelter; scrap tin bird toy, wire coil, cut tin, pliers"""
+    c = W(side, u, 1.15, 0.62)
+    B["wood2"].box(c, (0.55, 0.85, 0.04), (0, 0, 3))
+    top = c.z + 0.02
+    B["brass"].cyl(Vector((c.x, c.y, top + 0.05)), 0.035, 0.1, (0, 90, 20), seg=14)          # tin-can body
+    B["rust"].cyl(Vector((c.x + 0.055, c.y + 0.02, top + 0.06)), 0.022, 0.03, (0, 90, 20), seg=10)   # head
+    B["iron"].seg(Vector((c.x + 0.075, c.y + 0.027, top + 0.06)), Vector((c.x + 0.11, c.y + 0.035, top + 0.055)), 0.006)  # beak
+    for sgn in (-1, 1):                                                                          # tin wings
+        B["poster2"].quad([Vector((c.x - 0.02, c.y, top + 0.08)), Vector((c.x + 0.03, c.y, top + 0.08)),
+                           Vector((c.x + 0.01, c.y + sgn * 0.09, top + 0.11)), Vector((c.x - 0.05, c.y + sgn * 0.07, top + 0.1))][::sgn])
+    B["iron"].seg(Vector((c.x - 0.04, c.y, top + 0.05)), Vector((c.x - 0.09, c.y + 0.01, top + 0.08)), 0.005)   # wire tail
+    for k in range(10):                                                                          # wire coil
+        a0 = k * 0.6
+        B["iron"].seg(Vector((c.x - 0.12 + 0.03 * math.cos(a0), c.y - 0.18 + 0.03 * math.sin(a0), top + 0.003)),
+                      Vector((c.x - 0.12 + 0.03 * math.cos(a0 + 0.6), c.y - 0.18 + 0.03 * math.sin(a0 + 0.6), top + 0.003)), 0.003)
+    for k in range(4):                                                                           # tin offcuts
+        B[rnd.choice(("brass", "rust", "poster3"))].box(Vector((c.x + rnd.uniform(-0.15, 0.15), c.y + rnd.uniform(0.1, 0.3), top + 0.002)), (0.05, 0.03, 0.002), (0, 0, rnd.uniform(0, 90)))
+    B["iron"].seg(Vector((c.x + 0.12, c.y - 0.2, top + 0.008)), Vector((c.x + 0.2, c.y - 0.12, top + 0.008)), 0.012)   # pliers
+    B["iron"].seg(Vector((c.x + 0.12, c.y - 0.2, top + 0.008)), Vector((c.x + 0.21, c.y - 0.16, top + 0.008)), 0.012)
+    WALL_LIGHTS.append((W(side, u - 0.6, 0.0, 1.6), 25, (1.0, 0.6, 0.3)))     # warm window spill on his fingers
 
 
 def scrap_shelter(B, side=1, u=7.0):
@@ -703,7 +924,8 @@ def scrap_shelter(B, side=1, u=7.0):
     B["rust"].quad([W(side, u - 1.2, 0.0, 2.2), W(side, u + 1.2, 0.0, 2.2), W(side, u + 1.2, 1.5, 1.4), W(side, u - 1.2, 1.5, 1.4)][::fl])
     for k in range(3):
         wbox(B["rust"], side, u - 1.1 + k * 1.1, 1.5, 0.7, 0.05, 0.05, 1.4)
-    crate(B, W(side, u - 0.6, 0.6, 0.3), 0.6); crate(B, W(side, u + 0.5, 1.0, 0.25), 0.5, 20)
+    crate(B, W(side, u - 0.9, 0.5, 0.3), 0.6); crate(B, W(side, u, 1.15, 0.3), 0.6)
+    toy_bench(B, side, u)
     wbox(B["sack"], side, u, 0.5, 0.2, 1.6, 0.9, 0.1)
     for k in range(6):
         B[rnd.choice(("rust", "iron", "brass"))].cyl(W(side, u + rnd.uniform(-1, 1), rnd.uniform(0.2, 1.2), 0.22), 0.05, 0.14, seg=8)
@@ -797,10 +1019,10 @@ def fog_volume(coll, name, loc, size, dens, color, aniso=0.2, noise=True, height
     sub = n.new("ShaderNodeVectorMath"); sub.operation = "SUBTRACT"; sub.inputs[1].default_value = (0.5, 0.5, 0.5)
     l.new(tc.outputs["Generated"], sub.inputs[0])
     ln = n.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; l.new(sub.outputs[0], ln.inputs[0])
-    ed = n.new("ShaderNodeMapRange"); ed.inputs["From Min"].default_value = 0.5; ed.inputs["From Max"].default_value = 0.3
+    ed = n.new("ShaderNodeMapRange"); ed.inputs["From Min"].default_value = 0.5; ed.inputs["From Max"].default_value = 0.12
     l.new(ln.outputs["Value"], ed.inputs["Value"])
     nm = n.new("ShaderNodeMapRange"); nm.inputs["From Min"].default_value = 0.3; nm.inputs["From Max"].default_value = 0.7
-    nm.inputs["To Min"].default_value = 0.2 if noise else 1.0; nm.inputs["To Max"].default_value = 1.5 if noise else 1.0
+    nm.inputs["To Min"].default_value = 0.45 if noise else 1.0; nm.inputs["To Max"].default_value = 1.3 if noise else 1.0
     l.new(nz.outputs["Fac"], nm.inputs["Value"])
     a = n.new("ShaderNodeMath"); a.operation = "MULTIPLY"; l.new(hf.outputs[0], a.inputs[0]); l.new(nm.outputs[0], a.inputs[1])
     a2 = n.new("ShaderNodeMath"); a2.operation = "MULTIPLY"; l.new(a.outputs[0], a2.inputs[0]); l.new(ed.outputs[0], a2.inputs[1])
@@ -860,7 +1082,51 @@ def laundry_lines(B, coll, M):
 
 
 # ============================================================ crowd placeholders (02_Characters/final), arms lowered
-def load_crowd(names):
+POSES = {
+    # bone: (axis, degrees) applied in order, world space, character faces +X, left = +Y
+    "walk":   [("upper_arm.L", "X", -80), ("upper_arm.R", "X", 80), ("thigh.L", "Y", -18), ("thigh.R", "Y", 14), ("shin.R", "Y", 12),
+               ("upper_arm.L", "Y", 12), ("upper_arm.R", "Y", -12), ("chest", "Y", 10), ("neck", "Y", 14), ("head", "Y", 12)],
+    "carry":  [("upper_arm.L", "X", -78), ("upper_arm.R", "X", 78), ("upper_arm.L", "Y", -35), ("upper_arm.R", "Y", -35),
+               ("forearm.L", "Y", -70), ("forearm.R", "Y", -70), ("chest", "Y", 18), ("neck", "Y", 10), ("thigh.L", "Y", -12), ("thigh.R", "Y", 8)],
+    "huddle": [("upper_arm.L", "X", -70), ("upper_arm.R", "X", 70), ("upper_arm.L", "Y", -25), ("upper_arm.R", "Y", -25),
+               ("forearm.L", "Z", -95), ("forearm.R", "Z", 95), ("chest", "Y", 22), ("neck", "Y", 18), ("head", "Y", 18)],
+    "sit":    [("upper_arm.L", "X", -75), ("upper_arm.R", "X", 75), ("upper_arm.L", "Y", -30), ("upper_arm.R", "Y", -30),
+               ("forearm.L", "Y", -50), ("forearm.R", "Y", -50), ("thigh.L", "Y", -88), ("thigh.R", "Y", -82), ("shin.L", "Y", 88),
+               ("shin.R", "Y", 82), ("chest", "Y", 25), ("neck", "Y", 20), ("head", "Y", 15)],
+    "haggle": [("upper_arm.L", "X", -80), ("upper_arm.R", "X", 55), ("upper_arm.R", "Y", -50), ("forearm.R", "Y", -60),
+               ("chest", "Y", 8), ("neck", "Y", 6), ("thigh.R", "Y", -8)],
+    "stand":  [("upper_arm.L", "X", -80), ("upper_arm.R", "X", 80), ("chest", "Y", 12), ("neck", "Y", 16), ("head", "Y", 14)],
+    "beg":    [("upper_arm.L", "X", -75), ("upper_arm.R", "X", 60), ("upper_arm.R", "Y", -60), ("forearm.R", "Y", -30),
+               ("thigh.L", "Y", -88), ("thigh.R", "Y", -88), ("shin.L", "Y", 88), ("shin.R", "Y", 88), ("chest", "Y", 30), ("neck", "Y", 25), ("head", "Y", 20)],
+}
+SEAT = {"sit": 0.46, "beg": 0.0}
+
+
+def _pose_rig(rig, pose):
+    bpy.context.view_layer.update()
+    for bn, ax, deg in POSES[pose]:
+        pb = rig.pose.bones.get(bn)
+        if not pb: continue
+        head = rig.matrix_world @ pb.head
+        Mx = Matrix.Translation(head) @ Matrix.Rotation(R(deg + rnd.uniform(-4, 4)), 4, ax) @ Matrix.Translation(-head)
+        pb.matrix = rig.matrix_world.inverted() @ Mx @ rig.matrix_world @ pb.matrix
+        bpy.context.view_layer.update()
+
+
+def _desaturate(mat, sat=0.4, val=0.8):
+    """grim Lower City: pull saturation/value out of the character textures"""
+    if not mat or not mat.use_nodes or mat.get("_desat"): return
+    nt = mat.node_tree
+    for n in list(nt.nodes):
+        if n.type == "TEX_IMAGE":
+            for lk in list(n.outputs["Color"].links):
+                hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val
+                ts = lk.to_socket; nt.links.new(n.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs[0], ts)
+    mat["_desat"] = 1
+
+
+def load_crowd(names, poses=("walk", "carry", "huddle", "stand", "haggle", "sit", "beg")):
+    """appends each character once and makes pose variants (own rig, shared mesh data) -> crowd[(name, pose)] collections"""
     src = collection("CrowdSrc")
     out = {}
     for nm in names:
@@ -869,32 +1135,54 @@ def load_crowd(names):
         with bpy.data.libraries.load(path, link=False) as (a, b):
             b.collections = [c for c in a.collections if c.upper() == nm.upper()]
         if not b.collections: continue
-        c = b.collections[0]; src.children.link(c)
-        rig = next((o for o in c.objects if o.type == "ARMATURE"), None)
-        bpy.context.view_layer.update()
-        if rig:
-            for bn, sgn in (("upper_arm.L", -1), ("upper_arm.R", 1)):
-                pb = rig.pose.bones.get(bn)
-                if not pb: continue
-                head = rig.matrix_world @ pb.head
-                Mx = Matrix.Translation(head) @ Matrix.Rotation(R(66) * sgn, 4, "X") @ Matrix.Translation(-head)
-                pb.matrix = rig.matrix_world.inverted() @ Mx @ rig.matrix_world @ pb.matrix
-                bpy.context.view_layer.update()
-        out[nm] = c
-    lc = bpy.context.view_layer.layer_collection.children.get("CrowdSrc")
-    if lc: lc.exclude = True
+        base = b.collections[0]; src.children.link(base)
+        rig = next((o for o in base.objects if o.type == "ARMATURE"), None)
+        mesh = next((o for o in base.objects if o.type == "MESH"), None)
+        for o in base.objects:
+            for sl in getattr(o, "material_slots", []):
+                _desaturate(sl.material, 0.35 if nm not in ("baker", "butcher", "officer") else 0.6, 0.78)
+        out[nm] = (rig, mesh, base, src)
+    bpy.context.view_layer.update()
     return out
 
 
-def place(coll, crowd, nm, loc, rz, s=1.0):
+def variant(crowd, nm, pose):
+    """pose variant on demand (own rig object, shared armature + mesh data)"""
+    key = (nm, pose)
+    if key in crowd: return crowd[key]
     if nm not in crowd: return None
-    e = bpy.data.objects.new(f"X_{nm}_{len(coll.objects):03d}", None); coll.objects.link(e)
-    e.instance_type = "COLLECTION"; e.instance_collection = crowd[nm]
-    e.location = loc; e.rotation_euler = (0, 0, R(rz)); e.scale = (s, s, s)
+    rig, mesh, base, src = crowd[nm]
+    c = bpy.data.collections.new(f"{nm.upper()}_{pose}"); src.children.link(c)
+    r2 = rig.copy(); c.objects.link(r2)
+    m2 = mesh.copy(); c.objects.link(m2); m2.parent = r2
+    for md in m2.modifiers:
+        if md.type == "ARMATURE": md.object = r2
+    if not any(md.type == "DECIMATE" for md in m2.modifiers):     # background extras: 25% tris keeps the set under ~4 GB
+        dm = m2.modifiers.new("lod", "DECIMATE"); dm.ratio = 0.25
+    _pose_rig(r2, pose)
+    crowd[key] = c
+    return c
+
+
+def finish_crowd(crowd):
+    for v in list(crowd.values()):
+        if isinstance(v, tuple):
+            base = v[2]
+            for o in list(base.objects): base.objects.unlink(o)
+    lc = bpy.context.view_layer.layer_collection.children.get("CrowdSrc")
+    if lc: lc.exclude = True
+
+
+def place(coll, crowd, nm, loc, rz, s=1.0, pose="walk"):
+    c = variant(crowd, nm, pose)
+    if c is None: return None
+    e = bpy.data.objects.new(f"X_{nm}_{pose}_{len(coll.objects):03d}", None); coll.objects.link(e)
+    e.instance_type = "COLLECTION"; e.instance_collection = c
+    e.location = Vector(loc) + Vector((0, 0, SEAT.get(pose, 0.0) * 0)); e.rotation_euler = (0, 0, R(rz)); e.scale = (s, s, s)
     return e
 
 
-CAM_POS = [(2.2, 10.6), (0.8, -9.5), (0.6, 61.0), (2.0, 41.0), (-2.8, 30.0)]
+CAM_POS = [(2.2, 10.6), (0.8, -10.5), (0.6, 61.0), (2.0, 41.0), (-2.8, 30.0)]
 
 
 def camera(name, lens, loc, look, fstop=None):
@@ -913,11 +1201,14 @@ def build():
     setup_look(sc, ink=False)
     sc.render.resolution_x, sc.render.resolution_y = 960, 540
     e = sc.eevee
-    for k, v in (("taa_render_samples", int(os.environ.get("SAMPLES", "16"))), ("use_gtao", True), ("volumetric_tile_size", "8"),
+    for k, v in (("taa_render_samples", int(os.environ.get("SAMPLES", "16"))), ("use_gtao", True), ("volumetric_tile_size", "16"),
                  ("volumetric_samples", 32), ("volumetric_end", 500.0), ("volumetric_start", 0.3), ("use_volumetric_shadows", False),
                  ("use_shadows", True), ("use_raytracing", True), ("ray_tracing_method", "SCREEN"), ("light_threshold", 0.03)):
         try: setattr(e, k, v)
         except Exception as ex: print("eevee", k, ex)
+    try:
+        o_ = e.ray_tracing_options; o_.resolution_scale = "1"; o_.screen_trace_quality = 1.0; o_.screen_trace_thickness = 2.0; o_.trace_max_roughness = 0.3
+    except Exception as ex: print("rt", ex)
     try: sc.view_settings.look = "AgX - Medium High Contrast"
     except Exception: pass
     M = materials()
@@ -961,7 +1252,7 @@ def build():
             else:
                 H = tenement(B, side, u, L, 0.0, floors)
                 if not (side == 1 and u == 7.0):
-                    shopfront(B, side, u, L, rnd.choice(("lit", "lit", "dark", "shutter")))
+                    shopfront(B, side, u, L, rnd.choice(("lit", "dark", "shutter", "shutter")))
             zt = H + 1.5; vb = -rnd.uniform(3, 6)
             for k in range(rnd.randint(1, 3)):             # stacked set-back tenements: the city climbs
                 du = rnd.uniform(-1.5, 1.5); LL = L * rnd.uniform(0.7, 1.15)
@@ -1001,7 +1292,7 @@ def build():
     hero += factory_gate(B, Cp, M)
     scrap_shelter(B, 1, 9.5)
     hero += shadow_sign(B, Cp, M, 1, 73.0)
-    carriage(B, -0.6, 50.0, 180)
+    coach = hero_carriage(Cp, M, (-0.8, 50.0), 145)
     for (side, u, goods) in ((-1, 8.0, "cloth"), (-1, 13.5, "produce"), (1, 23.5, "produce"), (-1, 19.5, "junk"), (1, 31.0, "bread"),
                              (1, 37.0, "junk"), (-1, 39.0, "produce"), (1, 43.5, "produce"), (-1, 58.0, "produce"), (1, 60.0, "cloth"),
                              (-1, 66.0, "junk"), (1, 84.0, "produce"), (-1, 80.0, "cloth"), (-1, 92.0, "produce"), (1, 98.0, "junk")):
@@ -1023,37 +1314,54 @@ def build():
         else:
             sacks(B, (x, y, 0.15), 2)
     for (txt, side, u, s) in (("PAWN", 1, 49.5, 0.35), ("TEA ROOM", -1, 54.7, 0.35), ("LODGINGS", 1, 97.0, 0.35), ("TINSMITH", -1, 79.5, 0.35)):
-        text(Cp, f"shop_{txt}", txt, s, W(side, u, 0.23, GF - 0.45), (R(90), 0, R(90 if side > 0 else -90)), M["poster2"])
+        text(Cp, f"shop_{txt}", txt, s, W(side, u, 0.23, GF - 0.45), (R(90), 0, R(-90 if side > 0 else 90)), M["poster2"])
 
+    for loc_, rz_ in PLATES:
+        text(Cp, "Carriage_plate", "No 7", 0.1, loc_, (R(90), 0, R(rz_ + 180)), M["gilt"], 0.005)
     TOP = far_city(B, Cf, M)
     laundry_lines(B, Cs, M)
     for nm, b in list(B.items()):
         b.finish(f"Set_{nm}", M[nm], Cs)
 
-    crowd = load_crowd(["baker", "butcher", "crowd_a", "crowd_b", "crowd_c", "crowd_d", "pedestrian"])
-    place(Cx, crowd, "baker", W(-1, 31.6, -1.1, 0.0), 0)
-    place(Cx, crowd, "butcher", W(1, 16.5, -1.0, 0.0), 180)
-    ex = ["crowd_a", "crowd_b", "crowd_c", "crowd_d", "pedestrian"]
-    for k in range(40):
+    crowd = load_crowd(["baker", "butcher", "crowd_a", "crowd_c", "crowd_d", "pedestrian", "officer"])
+    place(Cx, crowd, "baker", W(-1, 31.6, -1.1, 0.0), 0, pose="stand")
+    place(Cx, crowd, "butcher", W(1, 16.5, -1.0, 0.0), 180, pose="haggle")
+    ex = ["crowd_a", "crowd_c", "crowd_d", "pedestrian"]
+    def free(x, y): return not any((Vector((x, y)) - Vector(c[:2])).length < 4.5 for c in CAM_POS)
+    for k in range(34):                                   # tired workers trudging (mostly away from the gate), some hauling sacks
         y = rnd.uniform(-1, 70); x = rnd.uniform(-ROAD + 0.4, ROAD - 0.4)
-        if abs(y - 50) < 3.5 and x < 1.0: continue
-        if any((Vector((x, y)) - Vector(c[:2])).length < 4.5 for c in CAM_POS): continue
-        place(Cx, crowd, rnd.choice(ex), (x, y, 0.0), rnd.choice((90, 90, -90)) + rnd.uniform(-25, 25), rnd.uniform(0.94, 1.05))
-    for k in range(12):
-        side = rnd.choice((-1, 1)); y = rnd.uniform(5, 95)
+        if (abs(y - 50) < 3.5 and x < 1.0) or not free(x, y): continue
+        pose = "carry" if rnd.random() < 0.3 else "walk"
+        e_ = place(Cx, crowd, rnd.choice(ex), (x, y, 0.0), rnd.choice((90, 90, 90, -90)) + rnd.uniform(-25, 25), rnd.uniform(0.94, 1.03), pose)
+        if pose == "carry" and e_:
+            sk = Batch(); sk.sphere(Vector((x, y, 1.15)) + Matrix.Rotation(e_.rotation_euler.z, 3, "Z") @ Vector((0.32, 0, 0)), 0.22, (1.0, 0.8, 0.7), seg=8, rings=5)
+            sk.finish(f"CarrySack{k}", bpy.data.materials["Burlap"], Cx)
+    for k in range(16):                                   # huddled under awnings / haggling at stalls
+        side = rnd.choice((-1, 1)); y = rnd.uniform(4, 100)
         if side < 0 and 25 < y < 35: continue
-        if any((W(side, y, 3.0, 0).xy - Vector(c)).length < 4.5 for c in CAM_POS): continue
-        place(Cx, crowd, rnd.choice(ex), W(side, y, 3.0, 0.15), 180 if side < 0 else 0)
-    for k in range(7):
-        e_ = place(Cx, crowd, ex[k % 5], W(1, 71.8 - k * 0.85, 0.9 + rnd.uniform(-0.15, 0.15), 0.15), 90 + rnd.uniform(-10, 10), 0.97)
+        p = W(side, y, rnd.choice((1.0, 2.9)), 0.15)
+        if not free(p.x, p.y): continue
+        pose = rnd.choice(("huddle", "huddle", "haggle", "stand"))
+        place(Cx, crowd, rnd.choice(ex), p, (180 if side < 0 else 0) + rnd.uniform(-40, 40), rnd.uniform(0.94, 1.02), pose)
+    for k in range(7):                                    # beggars / sitters against the walls and on steps
+        side = rnd.choice((-1, 1)); y = rnd.uniform(2, 100)
+        if side < 0 and 25 < y < 35: continue
+        p = W(side, y, 0.45, 0.15)
+        if not free(p.x, p.y): continue
+        place(Cx, crowd, rnd.choice(ex), p, (0 if side < 0 else 180) + rnd.uniform(-20, 20), 0.97, rnd.choice(("beg", "sit")))
+    for k in range(7):                                    # the queue under the sign: heads down, no shadows
+        e_ = place(Cx, crowd, ex[k % 4], W(1, 71.8 - k * 0.85, 0.9 + rnd.uniform(-0.15, 0.15), 0.15), 90 + rnd.uniform(-10, 10), 0.97, "stand")
         if e_: e_.visible_shadow = False; e_["shadowless"] = True
+    place(Cx, crowd, "officer", W(1, 66.0, 1.2, 0.15), 230, 1.0, "stand")       # guard watching the queue
+    place(Cx, crowd, "officer", (-2.0, -2.5, 0.0), 60, 1.0, "stand")            # guard at the foundry gate
+    finish_crowd(crowd)
 
     world = bpy.data.worlds.new("LowerNight"); sc.world = world; world.use_nodes = True
     bg = world.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (0.06, 0.075, 0.13, 1); bg.inputs["Strength"].default_value = 1.0
     def sun(name, en, col, rot, shadow=False):
         d = bpy.data.lights.new(name, "SUN"); d.energy = en; d.color = col; d.angle = R(3); d.use_shadow = shadow
         o = bpy.data.objects.new(name, d); Cl.objects.link(o); o.rotation_euler = rot
-    sun("MoonKey", 1.6, (0.55, 0.68, 1.0), (R(35), R(10), R(160)), True)
+    sun("MoonKey", 1.3, (0.5, 0.64, 1.0), (R(35), R(10), R(160)), True)
     sun("SkyFill", 0.4, (0.5, 0.55, 0.85), (R(-30), 0, R(20)))
     d = bpy.data.lights.new("UpperCityGlow", "AREA"); d.energy = 8.0e5; d.color = (1.0, 0.55, 0.22); d.size = 500; d.use_shadow = False
     o = bpy.data.objects.new(d.name, d); Cl.objects.link(o); o.location = (0, 300, TOP + 80); o.rotation_euler = (R(-70), 0, 0)
@@ -1068,7 +1376,22 @@ def build():
     fog_volume(Ca, "AlleyHaze", (SW + 3.5, 73.2, 3.5), (7, 6, 7), 0.12, (0.6, 0.45, 1.0), 0.3)
     fog_volume(Ca, "GorgeHaze", (0, 230, 50), (320, 200, 110), 0.0009, (0.45, 0.48, 0.7), 0.4, noise=True, nscale=2.0)
     fog_volume(Ca, "CliffMist", (0, 318, 70), (600, 40, 120), 0.003, (0.6, 0.55, 0.7), 0.5)
+    fog_volume(Ca, "UpperGlowHaze", (0, 350, TOP + 35), (700, 90, 90), 0.006, (1.0, 0.65, 0.35), 0.6, nscale=2.0)
+    gc = Batch(); gc.quad([(-700, 470, TOP - 20), (700, 470, TOP - 20), (700, 470, TOP + 260), (-700, 470, TOP + 260)])
+    gm = bpy.data.materials.new("UpperSkyGlow"); gm.use_nodes = True; nt = gm.node_tree; nt.nodes.clear()
+    o_ = nt.nodes.new("ShaderNodeOutputMaterial"); em_ = nt.nodes.new("ShaderNodeEmission"); tc_ = nt.nodes.new("ShaderNodeTexCoord")
+    sp_ = nt.nodes.new("ShaderNodeSeparateXYZ"); rp_ = nt.nodes.new("ShaderNodeValToRGB")
+    nt.links.new(tc_.outputs["Generated"], sp_.inputs[0]); nt.links.new(sp_.outputs[1], rp_.inputs[0])
+    rp_.color_ramp.elements[0].color = (1.0, 0.45, 0.15, 1); rp_.color_ramp.elements[1].position = 0.6
+    rp_.color_ramp.elements[1].color = (0.06, 0.075, 0.13, 1)
+    nt.links.new(rp_.outputs[0], em_.inputs[0]); em_.inputs["Strength"].default_value = 1.0; nt.links.new(em_.outputs[0], o_.inputs[0])
+    gc.finish("UpperSkyGlow", gm, Ca)
+    for k in range(-3, 4):
+        d = bpy.data.lights.new(f"UpperRimGlow{k}", "POINT"); d.energy = 2.5e5; d.color = (1.0, 0.55, 0.2); d.use_shadow = False; d.shadow_soft_size = 20
+        o = bpy.data.objects.new(d.name, d); Cl.objects.link(o); o.location = (k * 70, 345, TOP + 25)
     smoke(Ca, CHIMNEYS[:70])
+    for k, p_ in enumerate(STEAM):
+        fog_volume(Ca, f"CarriageSteam{k}", p_ + Vector((0, 0.6, 0.3)), (2.4, 2.6, 0.9), 0.5, (0.8, 0.8, 0.88), 0.4, nscale=3.0)
     for k, (x, y) in enumerate(((0.8, 22.0), (-0.9, 57.0), (1.5, 81.0), (2.0, 37.0), (-0.3, 96.0))):
         B2 = Batch(); B2.cyl((x, y, 0.01), 0.35, 0.03, seg=14); B2.finish(f"Manhole{k}", M["iron"], Cs)
         o = fog_volume(Ca, f"Steam{k}", (x + 0.3, y, 1.8), (1.4, 1.4, 3.6), 0.5, (0.75, 0.75, 0.85), 0.4, nscale=3.0)
@@ -1077,11 +1400,11 @@ def build():
 
     cams = {
         "030": camera("CAM_030", 28, (0.8, -10.5, 4.0), (-0.3, 22, 2.6)),
-        "040": camera("CAM_040", 50, W(1, 9.5, 1.0, 1.35), W(1, 9.65, 0.9, 0.35)),
+        "040": camera("CAM_040", 50, W(1, 9.5, 1.3, 1.25), W(1, 9.5, 1.15, 0.64)),
         "050": camera("CAM_050", 85, W(1, 9.0, 1.6, 1.9), (0.0, 19, 1.4), 2.0),
         "060": camera("CAM_060", 24, (2.2, 10.6, 1.6), (-0.6, 40, 8.5)),
-        "070": camera("CAM_070", 85, W(-1, 29.0, -2.2, 1.35), W(-1, 28.6, 1.4, 1.15), 2.0),
-        "080": camera("CAM_080", 50, W(-1, 31.08, 0.42, COUNTER_Z + 0.3), W(-1, 31.12, -0.12, COUNTER_Z + 0.02), 5.6),
+        "070": camera("CAM_070", 85, W(-1, 28.3, -2.2, 1.35), W(-1, 28.0, 1.4, 1.15), 4.0),
+        "080": camera("CAM_080", 35, W(-1, 30.72, 0.32, COUNTER_Z + 0.14), W(-1, 31.45, -0.3, COUNTER_Z + 0.1), 4.0),
         "090": camera("CAM_090", 35, W(-1, 33.55, 0.95, 1.1), W(-1, 31.5, -1.1, 1.45), 4.0),
         "100": camera("CAM_100", 85, W(-1, 33.2, -0.4, 1.5), (-1.0, 28.5, 1.55), 2.0),
         "110": camera("CAM_110", 35, (2.0, 41.0, 0.45), (-0.4, 49, 1.4)),

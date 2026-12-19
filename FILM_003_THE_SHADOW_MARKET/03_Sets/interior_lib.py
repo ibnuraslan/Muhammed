@@ -117,6 +117,8 @@ def render_shots(cams, outdir, prefix, only=None, show=None):
     """cams: dict shot_id -> camera obj. show: dict shot_id -> list of objects only visible in that shot."""
     import os, time
     sc = bpy.context.scene
+    try: bpy.context.preferences.system.gl_texture_limit = "CLAMP_1024"   # memory on the shared render box
+    except Exception: pass
     allshow = {o for v in (show or {}).values() for o in v}
     for sid, cam in cams.items():
         if only and sid not in only: continue
@@ -219,3 +221,54 @@ def person(name, loc, face_deg, scale=1.0, pose="stand", hunch=12, label=None):
 
 
 CROWD = ["crowd_a", "crowd_b", "crowd_c", "crowd_d", "pedestrian", "baker", "butcher", "waiter"]
+
+
+def ghost_mat():
+    """Trapped shadow: faded translucent dark human, wispy smoky edges, faint amber glow through it."""
+    m = bpy.data.materials.get("GhostShadow")
+    if m: return m
+    m = bpy.data.materials.new("GhostShadow"); m.use_nodes = True
+    n = m.node_tree.nodes; l = m.node_tree.links
+    n.remove(n["Principled BSDF"]); out = n["Material Output"]
+    tc = n.new("ShaderNodeTexCoord")
+    nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 14; nz.inputs["Distortion"].default_value = 2.5
+    l.new(tc.outputs["Object"], nz.inputs["Vector"])
+    lw = n.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.45
+    # alpha: dense core, edges dissolve into smoke
+    core = n.new("ShaderNodeMath"); core.operation = "SUBTRACT"; core.inputs[0].default_value = 1.0
+    l.new(lw.outputs["Facing"], core.inputs[1])
+    wisp = n.new("ShaderNodeMath"); wisp.operation = "MULTIPLY"; l.new(core.outputs[0], wisp.inputs[0]); l.new(nz.outputs["Fac"], wisp.inputs[1])
+    a = n.new("ShaderNodeMapRange"); a.inputs["From Min"].default_value = 0.05; a.inputs["From Max"].default_value = 0.45
+    a.inputs["To Min"].default_value = 0.0; a.inputs["To Max"].default_value = 0.82
+    l.new(wisp.outputs[0], a.inputs["Value"])
+    em = n.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.45, 0.1, 1)
+    es = n.new("ShaderNodeMath"); es.operation = "MULTIPLY"; es.inputs[1].default_value = 2.5
+    l.new(lw.outputs["Facing"], es.inputs[0]); l.new(es.outputs[0], em.inputs["Strength"])
+    dark = n.new("ShaderNodeBsdfDiffuse"); dark.inputs["Color"].default_value = (0.0, 0.0, 0.0, 1)
+    add = n.new("ShaderNodeAddShader"); l.new(dark.outputs[0], add.inputs[0]); l.new(em.outputs[0], add.inputs[1])
+    tr = n.new("ShaderNodeBsdfTransparent")
+    mix = n.new("ShaderNodeMixShader"); l.new(a.outputs["Result"], mix.inputs[0])
+    l.new(tr.outputs[0], mix.inputs[1]); l.new(add.outputs[0], mix.inputs[2])
+    l.new(mix.outputs[0], out.inputs["Surface"])
+    try: m.surface_render_method = "BLENDED"
+    except Exception: pass
+    return m
+
+
+def ghost(name, loc, face_deg, scale=1.0, pose="ghost", label=None, flat=None):
+    """Instance a real posed cast mesh rendered as a translucent ghost shadow.
+    flat: squash depth (for a shadow thrown on a wall), e.g. 0.08."""
+    key = (name, pose)
+    fresh = key not in _CAST
+    c = load_cast(name, pose, 25)
+    if fresh:
+        gm = ghost_mat()
+        for o in c.objects:
+            if o.type == "MESH":
+                o.data = o.data.copy()
+                o.data.materials.clear(); o.data.materials.append(gm)
+                for md in o.modifiers:
+                    if md.type == "DECIMATE": md.ratio = 0.1
+    e = instance(c, loc, rot_z=math.radians(face_deg), scale=scale, name=label or f"G_{name}")
+    if flat: e.scale.x = scale * flat
+    return e

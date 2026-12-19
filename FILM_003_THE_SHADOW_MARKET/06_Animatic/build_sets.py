@@ -47,8 +47,147 @@ def backdrop(loc, size, top, bottom, rot=(90, 0, 0), strength=1.0):
     return plane(loc, size, gradient_mat("sky", top, bottom, strength, axis="Y"), rot=rot, name="backdrop")
 
 
+# ----------------------------------------------------------------------------- dressing helpers (v2)
+def towers(cx_range, cy_range, n, h_range, wall, lit, seed=0, strength=3.0, frac=0.5, spires=True, signs=None,
+           bridges=0, z0=0.0, width=(4, 10)):
+    """futuristic tower cluster: stepped setbacks, spires with beacons, vertical light strips, sky-bridges."""
+    rnd = random.Random(seed)
+    m = window_mat("tower%d" % seed, wall, lit, lit_strength=strength, frac=frac, seed=seed)
+    m2 = window_mat("towerb%d" % seed, tuple(c * 0.7 for c in wall), lit, lit_strength=strength * 0.6, frac=frac * 0.7,
+                    seed=seed + 1)
+    strip = emit_mat("strip%d" % seed, lit, strength * 2.5)
+    sigs = [emit_mat("tsign%d_%d" % (seed, i), c, 8.0) for i, c in enumerate(signs or [])]
+    beacon = emit_mat("beacon", (1.0, 0.25, 0.15), 15.0)
+    tops = []
+    for i in range(n):
+        x = rnd.uniform(*cx_range); y = rnd.uniform(*cy_range)
+        h = rnd.uniform(*h_range); w = rnd.uniform(*width); d = rnd.uniform(*width)
+        mm = m if rnd.random() < 0.6 else m2
+        z = z0
+        tiers = rnd.choice((1, 2, 3, 3))
+        for t in range(tiers):
+            th = h * (0.55, 0.3, 0.15)[t] if tiers > 1 else h
+            box((x, y, z + th / 2), (w, d, th), mm, name="tower")
+            if rnd.random() < 0.7:   # light strip on a corner
+                box((x - w / 2 - 0.05, y - d / 2 - 0.05, z + th / 2), (0.25, 0.25, th * 0.95), strip, name="strip")
+            box((x, y, z + th + 0.15), (w * 1.06, d * 1.06, 0.3), mat("ledge", tuple(c * 1.6 for c in wall), metal=0.5,
+                                                                         rough=0.3))
+            z += th; w *= 0.72; d *= 0.72
+        if spires and rnd.random() < 0.6:
+            sh = rnd.uniform(4, 14)
+            cyl((x, y, z + sh / 2), 0.25, sh, mat("spire", tuple(c * 1.5 for c in wall), metal=0.7, rough=0.3), verts=8)
+            sphere((x, y, z + sh), 0.45, beacon)
+        if sigs and rnd.random() < 0.45:   # big vertical glowing sign
+            sg = rnd.choice(sigs)
+            box((x + rnd.choice((-1, 1)) * (w / 2 + 0.3), y - d / 2 - 0.4, z0 + h * rnd.uniform(0.3, 0.6)),
+                (0.5, 0.2, rnd.uniform(4, 12)), sg, name="tsign")
+        tops.append((x, y, z))
+    for i in range(bridges):
+        a, b = rnd.sample(tops, 2)
+        zb = min(a[2], b[2]) * rnd.uniform(0.4, 0.8)
+        mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, zb)
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        if L < 40:
+            box(mid, (L, 1.6, 1.0), m2, rot=(0, 0, math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))), name="skybridge")
+    return tops
+
+
+def airship(loc, length=14, col=(1.0, 0.7, 0.35), name="airship"):
+    """dirigible: hull + gondola + glowing portholes + running lights; returns the root for animation."""
+    root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
+    root.location = loc
+    hull = sphere((0, 0, 0), length / 2, mat("hull", (0.12, 0.09, 0.07), metal=0.3, rough=0.5),
+                  scale=(1, 0.28, 0.28))
+    gond = box((0, 0, -length * 0.17), (length * 0.3, length * 0.08, length * 0.06), mat("gondola", (0.08, 0.05, 0.03)))
+    port = emit_mat("ports", col, 12.0)
+    obs = [hull, gond]
+    for k in range(6):
+        obs.append(box((-length * 0.12 + k * length * 0.05, -length * 0.041, -length * 0.17), (length * 0.025, 0.05,
+                                                                                               length * 0.02), port))
+    obs.append(sphere((length * 0.5, 0, 0), length * 0.02, emit_mat("nav", (1, 0.2, 0.1), 30)))
+    obs.append(sphere((-length * 0.5, 0, 0), length * 0.02, emit_mat("nav2", (0.3, 1, 0.5), 30)))
+    for fin in (1, -1):
+        obs.append(box((-length * 0.45, 0, fin * length * 0.1), (length * 0.12, 0.08, length * 0.12),
+                       mat("fin", (0.1, 0.07, 0.05))))
+    for o in obs:
+        o.parent = root
+    lt = light("SPOT", (0, 0, -length * 0.2), col, 3000, target=(0, 0, -100), spot=25, size=1, shadow=False)
+    lt.parent = root; lt.location = (0, 0, -length * 0.2)
+    return root
+
+
+def laundry(x, y0, y1, z, seed=0):
+    rnd = random.Random(seed)
+    cyl((x, (y0 + y1) / 2, z), 0.008, abs(y1 - y0), mat("rope", (0.05, 0.05, 0.05)), rot=(90, 0, 0), verts=4)
+    cols = ((0.35, 0.3, 0.25), (0.2, 0.22, 0.28), (0.4, 0.15, 0.1), (0.25, 0.25, 0.2), (0.5, 0.45, 0.4))
+    y = min(y0, y1) + 0.4
+    while y < max(y0, y1) - 0.4:
+        w = rnd.uniform(0.35, 0.8); hgt = rnd.uniform(0.4, 0.9)
+        box((x, y + w / 2, z - hgt / 2), (0.02, w, hgt), mat("cloth%d" % (seed % 5), rnd.choice(cols)),
+            rot=(rnd.uniform(-6, 6), 0, 0), name="laundry")
+        y += w + rnd.uniform(0.1, 0.6)
+
+
+def facade_dressing(x0, x1, y_face, side, h_range=(5, 10), seed=0, warm=(1.0, 0.6, 0.25)):
+    """lower-city clutter on a facade plane: pipes, balconies, shutters, small warm signs, awnings."""
+    rnd = random.Random(seed)
+    pipe = mat("pipe", (0.08, 0.07, 0.06), metal=0.6, rough=0.45)
+    rust = mat("rustbal", (0.12, 0.06, 0.03), metal=0.4)
+    wood = mat("shutter", (0.1, 0.07, 0.05))
+    x = x0
+    while x < x1:
+        if rnd.random() < 0.5:
+            cyl((x, y_face + side * 0.12, 4.5), 0.06, 9, pipe, verts=8)
+        if rnd.random() < 0.45:   # balcony
+            z = rnd.choice((3.2, 5.8, 8.2))
+            box((x + 0.8, y_face + side * 0.45, z), (1.6, 0.9, 0.06), rust)
+            for k in range(7):
+                cyl((x + k * 0.26, y_face + side * 0.88, z + 0.4), 0.012, 0.8, rust, verts=4)
+            box((x + 0.8, y_face + side * 0.88, z + 0.8), (1.6, 0.03, 0.03), rust)
+        if rnd.random() < 0.3:   # shop sign
+            sm = emit_mat("shopsign", rnd.choice((warm, (0.5, 0.75, 1.0), (0.9, 0.4, 0.2))), rnd.uniform(2, 5))
+            box((x + 0.5, y_face + side * 0.5, 2.9), (0.05, 0.6, 0.4) if False else (0.9, 0.05, 0.3), sm, name="shopsign")
+        if rnd.random() < 0.35:   # awning
+            box((x + 0.9, y_face + side * 0.6, 2.5), (1.8, 1.2, 0.04),
+                mat("awnl", rnd.choice(((0.15, 0.1, 0.08), (0.1, 0.12, 0.14), (0.18, 0.08, 0.06)))), rot=(side * 15, 0, 0))
+        if rnd.random() < 0.4:   # shutters / door
+            box((x + 0.5, y_face + side * 0.05, 1.1), (1.0, 0.08, 2.2), wood)
+        x += rnd.uniform(1.6, 3.2)
+
+
+def debris(center, size, n=30, seed=0, m=None):
+    rnd = random.Random(seed)
+    m = m or mat("debris", (0.07, 0.065, 0.06))
+    for i in range(n):
+        x = center[0] + rnd.uniform(-size[0] / 2, size[0] / 2); y = center[1] + rnd.uniform(-size[1] / 2, size[1] / 2)
+        k = rnd.random()
+        if k < 0.4:
+            box((x, y, 0.15), (0.4, 0.4, 0.3), mat("crate", (0.2, 0.13, 0.07)), rot=(0, 0, rnd.uniform(0, 90)))
+        elif k < 0.7:
+            cyl((x, y, 0.3), 0.22, 0.6, mat("barrel", (0.12, 0.08, 0.05), metal=0.3), verts=12)
+        else:
+            plane((x, y, 0.012), (rnd.uniform(0.6, 2), rnd.uniform(0.4, 1.2)),
+                  mat("puddle", (0.01, 0.012, 0.018), rough=0.05), rot=(0, 0, rnd.uniform(0, 180)), name="puddle")
+
+
+def motes(center, size, n=150, col=(1, 0.8, 0.5), strength=4.0, r=0.012, seed=0):
+    """dust / embers / spores hanging in the light (atmosphere)."""
+    import numpy as np
+    rnd = np.random.default_rng(seed)
+    me = bpy.data.meshes.new("motes"); verts, faces = [], []
+    for i in range(n):
+        c = np.array(center) + rnd.uniform(-0.5, 0.5, 3) * np.array(size)
+        k = len(verts)
+        verts += [tuple(c + (-r, 0, -r)), tuple(c + (r, 0, -r)), tuple(c + (r, 0, r)), tuple(c + (-r, 0, r))]
+        faces.append((k, k + 1, k + 2, k + 3))
+    me.from_pydata(verts, [], faces)
+    ob = bpy.data.objects.new("motes", me); bpy.context.scene.collection.objects.link(ob)
+    me.materials.append(emit_mat("mote", col, strength)); ob.visible_shadow = False
+    return ob
+
+
 # ----------------------------------------------------------------------------- LOWER CITY
-def lower(variant=(), fog=0.0):
+def lower(variant=(), fog=0.03):
     world((0.02, 0.03, 0.05), 1.0, fog=fog, fog_color=(0.5, 0.6, 0.8))
     cob = mat("cobble", (0.06, 0.07, 0.09), rough=0.35)
     plane((0, 0, 0), (120, 60), cob, name="ground")
@@ -63,10 +202,10 @@ def lower(variant=(), fog=0.0):
                 box((x + w / 2, side * (5 + rnd.uniform(0, 0.6) + 3), h / 2), (w, 6, h), wallm if rnd.random() < .5 else wallm2,
                     name="facade")
             x += w + 0.1
-    backdrop((0, 40, 10), (160, 40), (0.05, 0.07, 0.12), (0.2, 0.25, 0.35))
-    backdrop((0, -40, 10), (160, 40), (0.05, 0.07, 0.12), (0.2, 0.25, 0.35), rot=(90, 0, 180))
-    backdrop((60, 0, 10), (100, 40), (0.05, 0.07, 0.12), (0.22, 0.27, 0.38), rot=(90, 0, 90))
-    backdrop((-60, 0, 10), (100, 40), (0.05, 0.07, 0.12), (0.22, 0.27, 0.38), rot=(90, 0, -90))
+    backdrop((0, 160, 40), (500, 160), (0.02, 0.03, 0.06), (0.3, 0.22, 0.16))
+    backdrop((0, -160, 40), (500, 160), (0.02, 0.03, 0.06), (0.25, 0.2, 0.16), rot=(90, 0, 180))
+    backdrop((160, 0, 40), (400, 160), (0.02, 0.03, 0.06), (0.16, 0.2, 0.3), rot=(90, 0, 90))
+    backdrop((-160, 0, 40), (400, 160), (0.02, 0.03, 0.06), (0.16, 0.2, 0.3), rot=(90, 0, -90))
     # gas lamps
     post = mat("iron", (0.02, 0.02, 0.025))
     for x in range(-30, 31, 9):
@@ -74,8 +213,24 @@ def lower(variant=(), fog=0.0):
             px, py = x + (4.5 if side < 0 else 0), side * 4.2
             cyl((px, py, 1.6), 0.05, 3.2, post, verts=8)
             sphere((px, py, 3.3), 0.16, emit_mat("gaslamp", (0.75, 0.85, 1.0), 5.0))
-    light("SUN", (0, 0, 20), (0.55, 0.65, 0.9), 0.6, rot=(55, 0, 30))
-    light("AREA", (0, 0, 9), (0.5, 0.6, 0.9), 400, rot=(0, 0, 0), size=14)
+    light("SUN", (0, 0, 20), (0.55, 0.65, 0.9), 0.35, rot=(55, 0, 30))
+    light("AREA", (0, 0, 9), (0.5, 0.6, 0.9), 220, rot=(0, 0, 0), size=14)
+    # v2 dressing: real gas-lamp light pools (halos in the haze), clutter, laundry, puddles, and the gold
+    # Upper City towering over the slum roofs in the far haze (the divided city in one frame)
+    for x in range(-30, 31, 9):
+        if abs(x) <= 21:
+            light("POINT", (x, 4.2, 3.2), (0.65, 0.78, 1.0), 60, size=0.2, shadow=False)
+            light("POINT", (x + 4.5, -4.2, 3.2), (0.65, 0.78, 1.0), 60, size=0.2, shadow=False)
+    facade_dressing(-30, 30, 5.0, -1, seed=31)
+    facade_dressing(-30, 30, -5.0, 1, seed=32)
+    for i, x in enumerate((-17, -9, 13, 21)):
+        laundry(x, -5, 5, 6.0 + (i % 2) * 1.3, seed=i)
+    debris((0, 0), (50, 7), n=36, seed=7)
+    towers((-90, 90), (60, 110), 34, (40, 110), (0.16, 0.1, 0.04), (1, 0.7, 0.3), seed=41, strength=3.0, frac=0.5,
+           signs=[(1, 0.6, 0.2), (0.2, 0.9, 0.8)], z0=-2)
+    towers((-90, 90), (-110, -60), 26, (35, 90), (0.16, 0.1, 0.04), (1, 0.7, 0.3), seed=42, strength=3.0, frac=0.5,
+           signs=[(1, 0.6, 0.2)], z0=-2)
+    motes((0, 0, 3), (30, 9, 6), n=250, col=(0.75, 0.85, 1.0), strength=1.5, r=0.01, seed=3)
     P = {}
     if "bakery" in variant:   # bakery front on the north side at x=0, window plane facing -Y at y=4.5
         bw = mat("bakery_wall", (0.12, 0.09, 0.07))
@@ -134,7 +289,7 @@ def lower(variant=(), fog=0.0):
 
 
 # ----------------------------------------------------------------------------- SHADOW MARKET
-def market(fog=0.0):
+def market(fog=0.035):
     world((0.02, 0.015, 0.04), 1.0, fog=fog, fog_color=(0.4, 0.3, 0.7))
     plane((0, 0, 0), (40, 30), mat("mfloor", (0.05, 0.08, 0.09), rough=0.3), name="floor")
     wall = mat("mwall", (0.16, 0.14, 0.22))
@@ -204,7 +359,7 @@ def market(fog=0.0):
 
 # ----------------------------------------------------------------------------- APARTMENT
 def apartment(fire=True, candle=True, warm=1.0):
-    world((0.015, 0.01, 0.008), 1.0)
+    world((0.015, 0.01, 0.008), 1.0, fog=0.04, fog_color=(1.0, 0.75, 0.5))
     plane((0, 0, 0), (5, 4), mat("floorwood", (0.18, 0.1, 0.05)), name="floor")
     plas = mat("plaster", (0.55, 0.4, 0.28))
     box((0, 2.05, 1.4), (5.2, 0.1, 2.8), mat("shadow_wall_apt", (0.62, 0.45, 0.3)), name="back_wall")
@@ -249,7 +404,7 @@ def apartment(fire=True, candle=True, warm=1.0):
 
 # ----------------------------------------------------------------------------- UPPER CITY
 def upper(dark=False, lanterns=True):
-    world((0.008, 0.006, 0.004), 1.0)
+    world((0.008, 0.006, 0.004), 1.0, fog=0.025, fog_color=(1.0, 0.8, 0.55))
     plane((0, 0, 0), (120, 60), mat("stone_gold", (0.16, 0.11, 0.06), rough=0.3), name="ground")
     lit = (1.0, 0.7, 0.3) if not dark else (0.2, 0.12, 0.06)
     fac = window_mat("upper_facade", (0.2, 0.13, 0.06), lit, scale=4, lit_strength=3.0 if not dark else 0.3,
@@ -331,7 +486,7 @@ def upper(dark=False, lanterns=True):
 
 # ----------------------------------------------------------------------------- BRIDGE
 def bridge():
-    world((0.02, 0.015, 0.01), 1.0)
+    world((0.02, 0.015, 0.01), 1.0, fog=0.012, fog_color=(1.0, 0.8, 0.6))
     stone = mat("bridge_stone", (0.08, 0.07, 0.06))
     box((0, 0, -0.25), (40, 4, 0.5), stone, name="deck")
     for side in (1, -1):

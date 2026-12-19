@@ -62,18 +62,92 @@ def keyposes(arm, keys, interp="LINEAR", drops=True):
     set_interp("LINEAR")
 
 
-def walk(arm, a, b, F, run=False, step=3, f0=1, f1=None):
+WALK_SPEED = {"elias": 0.95, "mara": 1.15, "officer": 1.25, "merchant": 1.0}   # m/s, unhurried
+
+
+def walk(arm, a, b, F, run=False, step=None, f0=1, f1=None, speed=None, phase=0):
+    """Real walk cycle: contact / passing / contact / passing, stride matched to the distance so feet don't
+    slide, gentle body bob. The travel is clamped to a natural pace (a -> towards b)."""
     f1 = f1 or F
+    nm = arm.name.split("_rig")[0].split(".")[0]
+    Hh = H(arm)
+    a, b = Vector(a), Vector(b)
+    d = (b - a).length
+    sp = speed or (2.6 if run else WALK_SPEED.get(nm, 1.1)) * (Hh / 1.65) ** 0.5
+    secs = (f1 - f0) / FPS
+    if d > sp * secs:
+        b = a + (b - a).normalized() * sp * secs
+        d = sp * secs
+    step_len = Hh * (0.55 if run else 0.36)
+    nsteps = max(1.0, d / step_len)
+    fps_step = (f1 - f0) / nsteps          # frames per step
+    seq = ("runA", "stand", "runB", "stand") if run else ("walkA", "passR", "walkB", "passL")
     set_interp("LINEAR")
     arm.location = a; arm.keyframe_insert("location", frame=f0)
     arm.location = b; arm.keyframe_insert("location", frame=f1)
-    set_interp("CONSTANT")
-    ps = ("runA", "runB") if run else ("walkA", "walkB")
-    for k, f in enumerate(range(f0, f1 + 1, step)):
-        C.pose(arm, ps[k % 2], key=f)
+    set_interp("BEZIER")
+    k = phase
+    f = float(f0)
+    while f <= f1 + 0.01:
+        fr = int(round(f))
+        C.pose(arm, seq[k % 4], key=fr)
+        bob = (-0.018 if k % 2 == 0 else 0.008) * Hh
+        arm.delta_location = (0, 0, bob - (C.DROP.get(seq[k % 4], 0) * Hh if run else 0))
+        arm.keyframe_insert("delta_location", index=2, frame=fr)
+        k += 1
+        f += fps_step / 2
     set_interp("LINEAR")
-    if run:  # keep feet near ground
-        pass
+    return b
+
+
+_CYCLE = {}
+
+
+def walker(name, a, b, F, m=None, phase=0, rot=None, speed=None, scale=1.0, shadow=True):
+    """crowd walker = flipbook of 4 baked walk-cycle meshes moving a->b (cheap, no sliding)."""
+    a, b = Vector((*a[:2], 0)), Vector((*b[:2], 0))
+    key = (name, m.name if m else None)
+    if key not in _CYCLE:
+        arm = C.add_char(name, (0, 0, 0), 0, "stand")
+        mes = []
+        for p in ("walkA", "passR", "walkB", "passL"):
+            C.pose(arm, p)
+            st = C.bake_static(arm, "cyc_%s_%s" % (name, p), m)
+            mes.append(st.data); bpy.data.objects.remove(st)
+        arm.location = (0, 0, -300)
+        for o in [arm] + list(arm.children):
+            o.hide_render = True
+        _CYCLE[key] = (mes, arm["H"])
+    mes, Hh = _CYCLE[key]
+    Hh *= scale
+    root = bpy.data.objects.new("walker", None); bpy.context.scene.collection.objects.link(root)
+    dirv = (b - a)
+    ang = math.atan2(dirv.y, dirv.x) if rot is None else math.radians(rot)
+    root.rotation_euler = (0, 0, ang)
+    sp = (speed or WALK_SPEED.get(name, 1.1)) * (Hh / 1.65) ** 0.5
+    secs = F / FPS
+    if dirv.length > sp * secs:
+        b = a + dirv.normalized() * sp * secs
+    set_interp("LINEAR")
+    root.location = a; root.keyframe_insert("location", frame=1)
+    root.location = b; root.keyframe_insert("location", frame=F)
+    step_len = Hh * 0.36
+    fpp = max(1, int(round((F * step_len / max((b - a).length, 0.01)) / 2)))   # frames per pose
+    fpp = min(fpp, 6)
+    obs = []
+    for i, me in enumerate(mes):
+        o = bpy.data.objects.new("walker_p", me); bpy.context.scene.collection.objects.link(o)
+        o.parent = root; o.scale = (scale,) * 3; o.visible_shadow = shadow
+        rngs = []
+        for f in range(1, F + 1):
+            if ((f - 1) // fpp + phase) % 4 == i:
+                if rngs and rngs[-1][1] == f - 1:
+                    rngs[-1] = (rngs[-1][0], f)
+                else:
+                    rngs.append((f, f))
+        hide_keys(o, rngs or [(F + 5, F + 5)], F)
+        obs.append(o)
+    return root
 
 
 def jitter(ob, F, amp=0.006, step=1, seed=2):
@@ -311,7 +385,7 @@ def s080(F):
 
 @shot(90)
 def s090(F):
-    world((0.02, 0.012, 0.008), 1)
+    world((0.02, 0.012, 0.008), 1, fog=0.05, fog_color=(1.0, 0.75, 0.5))
     plane((0, 0, 0), (12, 12), mat("bfloor", (0.2, 0.12, 0.06)))
     box((0, 2.5, 2), (8, 0.2, 4), mat("bwall", (0.5, 0.32, 0.16)))
     wood = mat("rack", (0.15, 0.08, 0.04))

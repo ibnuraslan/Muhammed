@@ -90,6 +90,9 @@ GX = 95.0          # gorge half width at floor
 LEAN = 25.0        # extra half width at the rim
 RIM = GX + LEAN
 Y0, Y1 = -200.0, 1700.0
+BY = 300.0          # railway bridge / viaduct axis
+CAM = (-20.0, -170.0, 60.0)
+PALACE_SITES = []   # (x, y, r) footprints the street grid keeps clear
 FPS, NF = 12, 72
 
 
@@ -106,7 +109,7 @@ def materials():
     M["relief"] = toon("Relief", srgb("#b8a88c"), srgb("#2e2838"), rim=(1.0, 0.7, 0.4), rim_amt=0.7, paint=0.4)
     M["wall"] = toon("RimWall", srgb("#8c7c6c"), srgb("#22202c"), rim=(1.0, 0.65, 0.4), rim_amt=0.55, paint=0.35)
     masonry(M["wall"], brick_w=1.6, row_h=0.7, mortar_col=(0.3, 0.28, 0.3), var=0.3, damp_h=6.0, streaks=True)
-    M["win_dim"] = flat("FactoryGlass", (1.0, 0.45, 0.16), 0.25)
+    M["win_dim"] = flat("FactoryGlass", (1.0, 0.42, 0.12), 3.0)
     M["lime_trim"] = toon("LimeTrim", srgb("#e2c898"), srgb("#4a3c50"), rim_amt=0.6, paint=0.2)
     M["bronze"] = toon("Bronze", srgb("#8a5a22"), srgb("#2a1a14"), rim=(1.0, 0.7, 0.35), rim_amt=0.6)
     M["copper"] = toon("CopperRoof", srgb("#4a8a74"), srgb("#14262e"), rim_amt=0.4, paint=0.3)
@@ -135,6 +138,27 @@ def materials():
     M["lamp"] = flat("StreetLamp", (1.0, 0.65, 0.3), 12.0)
     M["clock"] = flat("ClockFace", (1.0, 0.85, 0.55), 5.0)
     M["rock_lit"] = M["rock"]
+    # windows: no flat clipped rectangles — per-window (world-position cell noise) variation of brightness and hue:
+    # bright warm / dim amber / candle-dark, plus a vertical gradient (lamp-lit lower sash, darker head = interior hint)
+    for nm, base in (("WinGold", 1.6), ("WinWarm", 1.4)):
+        mt = bpy.data.materials[nm]; n = mt.node_tree.nodes; l = mt.node_tree.links
+        em = next(x for x in n if x.type == "EMISSION")
+        geo = n.new("ShaderNodeNewGeometry"); vor = n.new("ShaderNodeTexVoronoi"); vor.inputs["Scale"].default_value = 0.55
+        l.new(geo.outputs["Position"], vor.inputs["Vector"])
+        st = n.new("ShaderNodeValToRGB"); l.new(vor.outputs["Color"], st.inputs[0]); r = st.color_ramp
+        r.elements[0].color = (0.08, 0.08, 0.08, 1); r.elements[1].position = 0.75; r.elements[1].color = (1, 1, 1, 1)
+        e = r.elements.new(0.35); e.color = (0.35, 0.35, 0.35, 1)
+        sep = n.new("ShaderNodeSeparateRGB") if hasattr(bpy.types, "ShaderNodeSeparateRGB") else n.new("ShaderNodeSeparateColor")
+        l.new(st.outputs[0], sep.inputs[0])
+        nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.8; l.new(geo.outputs["Position"], nz.inputs["Vector"])
+        mm = n.new("ShaderNodeMath"); mm.operation = "MULTIPLY_ADD"; mm.inputs[1].default_value = 0.6; mm.inputs[2].default_value = 0.6
+        l.new(nz.outputs["Fac"], mm.inputs[0])
+        sm = n.new("ShaderNodeMath"); sm.operation = "MULTIPLY"; l.new(sep.outputs[0], sm.inputs[0]); l.new(mm.outputs[0], sm.inputs[1])
+        sm2 = n.new("ShaderNodeMath"); sm2.operation = "MULTIPLY"; sm2.inputs[1].default_value = base; l.new(sm.outputs[0], sm2.inputs[0])
+        l.new(sm2.outputs[0], em.inputs["Strength"])
+        hue = n.new("ShaderNodeValToRGB"); l.new(vor.outputs["Distance"], hue.inputs[0]); hr = hue.color_ramp
+        hr.elements[0].color = (1.0, 0.62, 0.28, 1); hr.elements[1].color = (0.95, 0.36, 0.1, 1)
+        l.new(hue.outputs[0], em.inputs["Color"])
     M["river"] = toon("River", srgb("#26344c"), srgb("#0a0e18"), rim=(1.0, 0.6, 0.3), rim_amt=0.8)
     M["ground"] = toon("LowerGround", srgb("#22242e"), srgb("#08090e"))
     M["cypress"] = toon("Cypress", srgb("#1f3524"), srgb("#060c08"), rim=(1.0, 0.7, 0.4), rim_amt=0.4)
@@ -381,6 +405,16 @@ def shadow_lantern(B, L, x, y, z, h=6.0):
     L["shadow"].sphere((x, y, z + h + 0.45), 0.2, (0.8, 0.8, 2.0), seg=6, rings=5)
 
 
+def statues(B, x, y, z, w, d, side):
+    """Rooftop statue row on the gorge-facing cornice (pedestal, robed figure, head)."""
+    fx = x - side * (d / 2 - 0.6)
+    for k in range(rnd.choice((2, 3, 4))):
+        sy = y - w / 2 + 1.5 + k * (w - 3) / 3
+        B["trim"].box((fx, sy, z + 0.6), (1.4, 1.4, 1.2))
+        B["relief"].cyl((fx, sy, z + 2.6), 0.55, 2.8, seg=8, r2=0.35)
+        B["relief"].sphere((fx, sy, z + 4.3), 0.38, seg=6, rings=4)
+
+
 def cypress(B, x, y, z, h):
     B["cypress"].cyl((x, y, z + h / 2), h * 0.12, h, seg=8, r2=0.2)
 
@@ -404,18 +438,26 @@ def upper_city(B, W, L, side):
                 for k in range(4): bush(B, side * (RIM + gx + 12) + rnd.uniform(-8, 8), gy + rnd.uniform(-8, 8), TOP + 0.5, rnd.uniform(2, 3.5))
                 continue
             x = side * (RIM + gx + 12); y = gy + rnd.uniform(-1.5, 1.5)
-            if abs(y - 420) < 34: continue                               # railway corridor
+            if abs(y - BY) < 44: continue
+            if any(math.hypot(x - px, y - py) < pr for px, py, pr in PALACE_SITES): continue                               # railway corridor
             lev = min(7, max(0, int((gx - 40) / 55)))
             z = TOP + lev * 9                                           # terraces stepping back
             near = gx < 180 and gy < 1000
-            floors = rnd.choice((3, 4, 4, 5, 5, 6, 7)) + (1 if lev > 2 else 0)
-            w = rnd.uniform(17, 25); d = rnd.uniform(15, 21)
+            floors = rnd.choice((3, 3, 4, 5, 5, 6, 7, 8, 9)) + (1 if lev > 2 else 0)
+            w = rnd.uniform(15, 27); d = rnd.uniform(14, 22)
             h = neoclassical(B, W, x, y, z, w, d, floors, face, detail=near)
+            if near and gx < 70 and rnd.random() < 0.3:
+                ox = x - side * d / 2
+                colonnade_front(B, ox, y, z, w * 0.7, min(h * 0.8, 18), face, max(4, int(w / 3.5)))
+            if near or rnd.random() < 0.4:
+                statues(B, x, y, z + h + 0.5, w, d, side)
             r = rnd.random()
-            if r < 0.035:
-                dome(B, L, x, y, z + h + 1.0, rnd.uniform(5, 8))
-            elif r < 0.045 and gy > 200:
-                tower(B, L, x, y, z + h, 6, rnd.uniform(12, 22))
+            if r < 0.09:
+                dome(B, L, x, y, z + h + 1.0, rnd.uniform(4.5, 8.5), colonnaded=rnd.random() < 0.4)
+            elif r < 0.12 and gy > 100:
+                tower(B, L, x, y, z + h, rnd.uniform(5, 7), rnd.uniform(10, 26))
+            elif r < 0.16:
+                B["copper"].cyl((x, y, z + h + 4), min(w, d) * 0.28, 8, seg=4, r2=0.3)          # pyramidal spire roof
             if gi == 0 or rnd.random() < 0.08:
                 shadow_lantern(B, L, x + side * -14, y + 13, z)
             if rnd.random() < 0.35:
@@ -464,7 +506,18 @@ def tenement(B, W, x, y, z0, w, d, h, rz, detail=True):
     rh = rnd.uniform(1.5, 3.0)                                       # pitched roof w/ eaves (prism)
     pts = [(-w / 2 - 0.6, -d / 2 - 0.6, h), (w / 2 + 0.6, -d / 2 - 0.6, h), (w / 2 + 0.6, d / 2 + 0.6, h), (-w / 2 - 0.6, d / 2 + 0.6, h),
            (-w / 2 - 0.6, 0, h + rh), (w / 2 + 0.6, 0, h + rh)]
-    B["slate" if rnd.random() < 0.7 else "rust"].add([tuple(P(*p)) for p in pts], [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4)])
+    rt = rnd.random()
+    if rt < 0.22:                                                    # flat roof: parapet + water tank / rooftop shack
+        B["sill"].box(P(0, 0, h + 0.5), (w + 0.3, d + 0.3, 1.0), (0, 0, rz))
+        if rnd.random() < 0.5:
+            B["rust"].cyl(P(rnd.uniform(-w / 4, w / 4), rnd.uniform(-d / 4, d / 4), h + 3.2), 1.3, 2.6, seg=8)
+            B["rust"].cyl(P(0, 0, h + 4.8), 1.4, 0.8, seg=8, r2=0.1) if False else None
+        else:
+            B["plaster2"].box(P(rnd.uniform(-w / 4, w / 4), d / 5, h + 1.6), (w * 0.35, d * 0.35, 2.6), (0, 0, rz))
+    elif rt < 0.35:                                                  # mansard-ish garret
+        frustum(B["slate"], P, w + 0.6, d + 0.6, h, rh + 1.2, 1.4)
+    else:
+        B["slate" if rnd.random() < 0.7 else "rust"].add([tuple(P(*p)) for p in pts], [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4)])
     floors = max(2, int(h / 3.0))
     nwx = max(1, int(w / 2.4))
     occ = rnd.uniform(0.25, 0.65)
@@ -474,6 +527,12 @@ def tenement(B, W, x, y, z0, w, d, h, rz, detail=True):
             if rnd.random() < 0.75:
                 lit = rnd.random() < occ
                 W["warm" if lit else "dark"].box(P(px, -d / 2 - 0.05, 1.6 + f * 3.0), (0.9, 0.1, 1.4), (0, 0, rz))
+                if detail:
+                    B["sill"].box(P(px, -d / 2 - 0.1, 0.85 + f * 3.0), (1.2, 0.3, 0.14), (0, 0, rz))           # sill
+                    B["sill"].box(P(px, -d / 2 - 0.08, 2.4 + f * 3.0), (1.15, 0.2, 0.16), (0, 0, rz))           # lintel
+                    if not lit and rnd.random() < 0.5:                                                         # shutters
+                        sh = B["rust"] if rnd.random() < 0.5 else B["slate"]
+                        for e in (-1, 1): sh.box(P(px + e * 0.72, -d / 2 - 0.1, 1.6 + f * 3.0), (0.5, 0.08, 1.5), (0, 0, rz))
             if detail and rnd.random() < 0.25:
                 W["warm" if rnd.random() < occ * 0.6 else "dark"].box(P(-w / 2 - 0.05, -d / 2 + (i + 0.5) * d / nwx, 1.6 + f * 3.0), (0.1, 0.9, 1.4), (0, 0, rz))
         if detail:
@@ -497,17 +556,25 @@ def tenement(B, W, x, y, z0, w, d, h, rz, detail=True):
         B["brick"].box(P(w * rnd.uniform(-0.35, 0.35), d * 0.2, h + rh + 0.4), (0.8, 0.8, 2.6), (0, 0, rz))    # chimney stack
     if detail and rnd.random() < 0.25:
         B["rust"].box(P(rnd.uniform(-w / 3, w / 3), -d / 2 - 0.9, 3.0), (2.5, 1.8, 0.12), (12, 0, rz))       # shop awning
+    if detail:
+        B["iron"].box(P(rnd.choice((-1, 1)) * (w / 2 - 0.3), -d / 2 - 0.2, h / 2), (0.18, 0.18, h), (0, 0, rz))   # drainpipe
+        if rnd.random() < 0.4:                                                                         # shop sign, lit
+            W["warm" if rnd.random() < 0.6 else "dark"].box(P(rnd.uniform(-w / 4, w / 4), -d / 2 - 0.25, rnd.choice((3.6, 6.6))), (rnd.uniform(2, 4), 0.12, 0.8), (0, 0, rz))
+        if rnd.random() < 0.3:                                                                         # projecting blade sign
+            B["rust"].box(P(-w / 2 + 0.3, -d / 2 - 0.9, rnd.uniform(4, h - 2)), (0.12, 1.4, 2.4), (0, 0, rz))
 
 
 def lower_city(B, W, F):
     # urban hill: terraces of tenements climbing the cliff bases on both sides, stacked, with walkways and stairs
-    for i in range(3200):
+    for i in range(int(os.environ.get("NTEN", "2600"))):
         side = rnd.choice((-1, 1)); y = rnd.uniform(Y0 + 40, Y1 - 300)
         u = rnd.random() ** 1.2
-        zb = u * 80
+        zb = u * 62
         x = side * (GX - 36 + u * 42 + rnd.uniform(-3, 3))
         w, d, h = rnd.uniform(6, 12), rnd.uniform(6, 10), rnd.uniform(8, 18)
-        h += u * 22                                                                 # taller up the slope -> urban hill
+        h += u * 26                                                                 # taller up the slope -> urban hill
+        if rnd.random() < 0.18: w, d, h = rnd.uniform(8, 12), rnd.uniform(7, 10), rnd.uniform(34, 52)   # tenement towers
+        if abs(y - CAM[1]) < 110 and abs(x - CAM[0]) < 70: continue                      # keep camera terrace clear
         if y < 380: w, d, h = rnd.uniform(10, 16), rnd.uniform(8, 12), rnd.uniform(18, 34) + u * 15   # big tenements near camera
         # front (local -y) faces the gorge axis for half, the camera (-y) for the other half
         rz = ((-90 if side < 0 else 90) + rnd.uniform(-10, 10)) if rnd.random() < 0.5 else rnd.uniform(-10, 10)
@@ -525,9 +592,10 @@ def lower_city(B, W, F):
             B["rust"].box((x - side * 5, y + 5, zb * 0.5), (1.6, 1.6, zb + 2))  # stair tower
             W["warm"].box((x - side * 5, y + 4.15, zb * 0.5), (0.5, 0.1, zb * 0.8))
     # gorge floor: dense blocks along the river
-    for i in range(2400):
+    for i in range(int(os.environ.get("NFLOOR", "1700"))):
         y = rnd.uniform(Y0 + 40, Y1 - 200); x = rnd.uniform(-GX + 18, GX - 18)
         if abs(x - river_x(y)) < 15: continue
+        if y < CAM[1] + 130: continue
         w, d, h = rnd.uniform(6, 11), rnd.uniform(6, 10), rnd.uniform(7, 20)
         if y < 380: w, d, h = rnd.uniform(9, 15), rnd.uniform(8, 12), rnd.uniform(14, 28)
         tenement(B, W, x, y, 0, w, d, h, rnd.uniform(-12, 12) + rnd.choice((0, 0, 90)), y < 500)
@@ -558,9 +626,9 @@ def lower_city(B, W, F):
     for k in range(199):
         ya = Y0 + k * (Y1 - Y0) / 199; yb = Y0 + (k + 1) * (Y1 - Y0) / 199
         F["river"].add([(river_x(ya) - 14, ya, 0.3), (river_x(ya) + 14, ya, 0.3), (river_x(yb) + 14, yb, 0.3), (river_x(yb) - 14, yb, 0.3)], [(0, 1, 2, 3)])
-    for k in range(900):
+    for k in range(500):
         y = rnd.uniform(Y0 + 40, Y1 - 300); x = river_x(y) + rnd.choice((-1, 1)) * rnd.uniform(3, 13)
-        F["refl"].box((x, y, 0.35), (rnd.uniform(0.15, 0.5), rnd.uniform(3, 12), 0.02))
+        F["refl"].box((x, y, 0.35), (rnd.uniform(0.08, 0.25), rnd.uniform(0.8, 3.5), 0.02))
     for k in range(9):
         y = 40 + k * 150
         B["slate"].box((river_x(y), y, 6), (34, 6, 1.6))
@@ -616,11 +684,11 @@ def cliffs(coll, M):
 
 
 def bridge(B, W):
-    BY, BZ = 420.0, TOP + 8
+    BZ = TOP + 8
     span = 2 * RIM + 20
-    B["iron"].box((0, BY, BZ), (span, 32, 2.4))
+    B["iron"].box((0, BY, BZ), (span, 46, 2.4))
     for s in (-1, 1):
-        B["iron"].box((0, BY + s * 16, BZ + 1.6), (span, 0.5, 1.6))
+        B["iron"].box((0, BY + s * 23, BZ + 1.6), (span, 0.5, 1.6))
     n = 48
     pts = []
     for k in range(n + 1):
@@ -630,48 +698,87 @@ def bridge(B, W):
         for k in range(n):
             (x0, z0), (x1, z1) = pts[k], pts[k + 1]
             L = math.hypot(x1 - x0, z1 - z0); ang = math.degrees(math.atan2(z1 - z0, x1 - x0))
-            B["iron"].box(((x0 + x1) / 2, BY + s * 14, (z0 + z1) / 2), (L + 0.2, 1.6, 2.6), (0, -ang, 0))
+            B["iron"].box(((x0 + x1) / 2, BY + s * 20, (z0 + z1) / 2), (L + 0.2, 1.6, 2.6), (0, -ang, 0))
             if k % 2 == 0:
-                B["iron"].box((x0, BY + s * 14, (z0 + BZ) / 2), (0.4, 0.4, max(0.5, BZ - z0)))
+                B["iron"].box((x0, BY + s * 20, (z0 + BZ) / 2), (0.4, 0.4, max(0.5, BZ - z0)))
                 if k % 4 == 0 and 0 < k < n:   # X bracing
-                    B["iron"].box((x0, BY, (z0 + BZ) / 2), (0.4, 28, 0.4), (30, 0, 0))
+                    B["iron"].box((x0, BY, (z0 + BZ) / 2), (0.4, 40, 0.4), (30, 0, 0))
     # continuous railway: arched masonry viaduct from each bridge abutment inland to the horizon, rails + catenary
     for s in (-1, 1):
         x0 = s * (RIM - 8); n = 70
         for k in range(n):
             x = x0 + s * k * 12
-            B["wall"].box((x, BY, BZ - 0.8), (12.2, 32, 2.4))
-            B["trim"].box((x, BY - 16.2, BZ + 0.2), (12.2, 0.5, 1.4)); B["trim"].box((x, BY + 16.2, BZ + 0.2), (12.2, 0.5, 1.4))
-            B["wall"].box((x + s * 6, BY, (BZ + TOP) / 2 - 1), (3.2, 30, BZ - TOP))                # pier
+            B["wall"].box((x, BY, BZ - 0.8), (12.2, 46, 2.4))
+            B["trim"].box((x, BY - 23.2, BZ + 0.2), (12.2, 0.5, 1.4)); B["trim"].box((x, BY + 23.2, BZ + 0.2), (12.2, 0.5, 1.4))
+            B["wall"].box((x + s * 6, BY, (BZ + TOP) / 2 - 1), (3.2, 44, BZ - TOP))                # pier
             if k % 3 == 0:
-                B["iron"].box((x, BY - 15.6, BZ + 6), (0.4, 0.4, 12)); B["iron"].box((x, BY, BZ + 12), (0.3, 31, 0.3))
+                B["iron"].box((x, BY - 22.6, BZ + 6), (0.4, 0.4, 12)); B["iron"].box((x, BY, BZ + 12), (0.3, 45, 0.3))
         L = n * 12
         for o in (-11, -6, 6, 11):                                                                 # 4 broad-gauge tracks
             B["iron"].box((x0 + s * L / 2, BY + o, BZ + 0.7), (L, 0.4, 0.4))
             B["iron"].box((x0 + s * L / 2, BY + o * 0.2, BZ + 0.7), (L, 0.4, 0.4))
+    # grand terminal stations on both clifftops: arched iron train sheds the tracks run into, lit gable screens
+    for s in (-1, 1):
+        sx0 = s * (RIM + 30); L = 130
+        cx = sx0 + s * L / 2
+        for q in range(14):                                                                    # arched ribs
+            x = sx0 + s * q * L / 13
+            for a in range(12):
+                a0 = math.pi * a / 12; a1 = math.pi * (a + 1) / 12; rr = 30
+                p0 = (rr * math.cos(a0), BZ + 2 + rr * 0.8 * math.sin(a0)); p1 = (rr * math.cos(a1), BZ + 2 + rr * 0.8 * math.sin(a1))
+                ln = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); ang = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))
+                B["iron"].box((x, BY + (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2), (1.0, ln + 0.2, 1.0), (ang, 0, 0))
+        for a in range(12):                                                                    # roof skin bands (copper, glazed strips lit)
+            a0 = math.pi * (a + 0.5) / 12
+            yy = BY + 30 * math.cos(a0); zz = BZ + 2 + 24 * math.sin(a0)
+            (W["lit"] if a % 3 == 1 else B["copper"]).box((cx, yy, zz), (L, 7.6, 0.5), (math.degrees(a0) - 90, 0, 0))
+        B["lime"].box((cx, BY - 33, BZ - 2), (L, 6, 22)); B["lime"].box((cx, BY + 33, BZ - 2), (L, 6, 22))     # side halls
+        for q in range(12):
+            W["lit"].box((sx0 + s * (5 + q * 10), BY - 36.1, BZ + 1), (4.5, 0.2, 9))
+        for q in range(-5, 6):                                                                 # gable screen mullions facing the gorge
+            B["iron"].box((sx0, BY + q * 5, BZ + 2 + 12), (0.6, 0.5, 24 * math.cos(q / 6 * math.pi / 2) + 0.1))
+        for q in range(3):
+            W["lit"].box((sx0 + s * 2, BY, BZ + 4 + q * 7), (0.2, 40 - q * 10, 0.6))
     for o in (-11, -6, -2.2, 2.2, 6, 11):                                                          # rails over the bridge
         B["iron"].box((0, BY + o, BZ + 1.4), (2 * RIM + 20, 0.4, 0.4))
     return BY, BZ
 
 
 def train(coll, M, BY, BZ):
-    """Mega-train: enormous monolithic armoured body (as wide as 5 normal trains), smooth gold/cream shells per car,
-    bronze undercarriage skirts, a continuous lit window band + headlamp. One object so it can be keyed."""
+    """Mega-train (ref_train_megaship): ONE monolithic armoured hull lofted from superellipse sections, ~1/3 of the bridge
+    span; long tapered nose, blunt tail, bronze skirt, panel-line bands, gold trim strakes, continuous lit window band."""
     B = Batch(); W = Batch(); G = Batch()
-    CL = 46.0
-    for k in range(4):
-        x = k * (CL + 2)
-        B.sphere((x, 0, 6.5), 1.0, (CL / 2 + (6 if k == 3 else 0), 13, 6.5), seg=28, rings=12)   # smooth shell
-        G.box((x, 0, 2.2), (CL - 2, 26, 3.4))                                                     # armoured skirt
-        G.box((x + CL / 2 + 1, 0, 5), (3, 16, 6))                                                 # gangway
-        for sy in (-1, 1):
-            W.box((x, sy * 12.4, 6.6), (CL * 0.8, 0.1, 1.1), (0, 0, 0))                          # window band
-            G.box((x, sy * 13.05, 4.0), (CL * 0.9, 0.2, 0.5))
-    W.sphere((3 * (CL + 2) + CL / 2 + 5.5, 0, 6), 1.2, seg=10, rings=6)                           # headlamp
+    L = 66.0; NX, NA = 48, 28
+    def prof(t):            # t 0 (tail) .. 1 (nose): half-width, height scale
+        if t > 0.72: k = (1 - t) / 0.28; return 13 * math.sqrt(max(0.0, k)) ** 0.9, max(0.15, k ** 0.7)
+        if t < 0.08: k = t / 0.08; return 13 * (0.75 + 0.25 * k), 0.8 + 0.2 * k
+        return 13.0, 1.0
+    vs = []; fs = []
+    for i in range(NX + 1):
+        t = i / NX; x = -L / 2 + t * L; hw, hs = prof(t)
+        for a in range(NA):
+            th = 2 * math.pi * a / NA; c, sn = math.cos(th), math.sin(th)
+            yy = hw * math.copysign(abs(c) ** 0.5, c); zz = 8.5 * hs * math.copysign(abs(sn) ** 0.55, sn)
+            vs.append((x, yy, 6 + max(zz, -3.0)))
+        if i:
+            for a in range(NA):
+                b0 = (i - 1) * NA; b1 = i * NA
+                fs.append((b0 + a, b0 + (a + 1) % NA, b1 + (a + 1) % NA, b1 + a))
+    fs.append(tuple(range(NA - 1, -1, -1))); fs.append(tuple(NX * NA + a for a in range(NA)))
+    B.add(vs, fs)
+    G.box((-4, 0, 2.2), (L * 0.82, 27, 3.6))                                                     # armoured skirt
+    for q in range(-4, 4):                                                                         # panel-line bands
+        G.box((q * 6.5, 0, 6.2), (0.35, 26.4, 17.2))
+    for sy in (-1, 1):
+        W.box((-6, sy * 13.0, 9.0), (L * 0.6, 0.12, 1.3))                                         # window band
+        G.box((-6, sy * 13.05, 7.6), (L * 0.66, 0.2, 0.35)); G.box((-6, sy * 13.05, 10.4), (L * 0.66, 0.2, 0.35))
+    W.box((L / 2 - 9, 0, 12.6), (4, 14, 0.4), (0, -14, 0))                                         # cockpit slit
+    W.sphere((L / 2 - 1, 0, 6), 1.2, seg=10, rings=6)                                              # headlamp
     body = B.finish("MegaTrain", M["gold"], coll, smooth=True)
     w = W.finish("MegaTrainWindows", M["win_lit"], coll); w.parent = body
     g = G.finish("MegaTrainSkirts", M["bronze"], coll); g.parent = body
-    body.location = (-260, BY, BZ + 1.2)
+    body.scale = (1.35, 1.35, 1.35)
+    body.location = (-70, BY, BZ + 1.2)
     return body
 
 
@@ -742,6 +849,66 @@ def smoke_cards(coll, chim):
         rr.inputs["To Max"].default_value = 1.2; l.new(col.outputs[0], rr.inputs["Value"])
         l.new(rr.outputs[0], v.inputs["Density"]); l.new(v.outputs[0], n["Material Output"].inputs["Volume"])
         o.data.materials.append(m); o.display_type = "BOUNDS"
+        objs.append(o)
+    return objs
+
+
+def painted_smoke(coll, chim):
+    """Painted smoke plumes: leaning, widening ribbon cards facing the camera, noise-broken alpha, dark sooty body
+    with the factory fire glow on the underside. Cheap and they read as thick columns rising past the cliffs."""
+    m = bpy.data.materials.new("SmokeCard"); m.use_nodes = True; nt = m.node_tree; n = nt.nodes; l = nt.links
+    n.remove(n["Principled BSDF"])
+    uv = n.new("ShaderNodeUVMap"); sep = n.new("ShaderNodeSeparateXYZ"); l.new(uv.outputs[0], sep.inputs[0])
+    ob = n.new("ShaderNodeObjectInfo")
+    nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.5; nz.inputs["Detail"].default_value = 8; nz.inputs["Roughness"].default_value = 0.65
+    mp = n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.0, 7.0, 1.0)
+    l.new(uv.outputs[0], mp.inputs[0]); l.new(ob.outputs["Location"], mp.inputs["Location"])
+    l.new(mp.outputs[0], nz.inputs["Vector"])
+    # across: soft edge |u-0.5|
+    a1 = n.new("ShaderNodeMath"); a1.operation = "SUBTRACT"; a1.inputs[1].default_value = 0.5; l.new(sep.outputs[0], a1.inputs[0])
+    a2 = n.new("ShaderNodeMath"); a2.operation = "ABSOLUTE"; l.new(a1.outputs[0], a2.inputs[0])
+    ed = n.new("ShaderNodeMapRange"); ed.inputs["From Min"].default_value = 0.5; ed.inputs["From Max"].default_value = 0.1; l.new(a2.outputs[0], ed.inputs["Value"])
+    # along: fade in at the stack, fade out at the top
+    vf = n.new("ShaderNodeFloatCurve"); l.new(sep.outputs[1], vf.inputs["Value"])
+    c = vf.mapping.curves[0]; c.points[0].location = (0, 0.3); c.points[1].location = (1, 0.0); c.points.new(0.15, 1.0); c.points.new(0.6, 0.7)
+    nr = n.new("ShaderNodeMapRange"); nr.inputs["From Min"].default_value = 0.3; nr.inputs["From Max"].default_value = 0.58; l.new(nz.outputs["Fac"], nr.inputs["Value"])
+    m1 = n.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; l.new(ed.outputs[0], m1.inputs[0]); l.new(vf.outputs[0], m1.inputs[1])
+    m2 = n.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; l.new(m1.outputs[0], m2.inputs[0]); l.new(nr.outputs[0], m2.inputs[1])
+    m3 = n.new("ShaderNodeMath"); m3.operation = "MULTIPLY"; m3.inputs[1].default_value = 1.6; m3.use_clamp = True; l.new(m2.outputs[0], m3.inputs[0])
+    # colour: fire-lit base -> sooty grey-violet, lighter rim from the dusk sky on the noise peaks
+    cr = n.new("ShaderNodeValToRGB"); l.new(sep.outputs[1], cr.inputs[0]); r = cr.color_ramp
+    r.elements[0].color = (0.55, 0.16, 0.04, 1); r.elements[1].position = 0.35; r.elements[1].color = (0.022, 0.02, 0.026, 1)
+    e = r.elements.new(0.08); e.color = (0.16, 0.06, 0.03, 1)
+    hi = n.new("ShaderNodeMix"); hi.data_type = "RGBA"; hi.blend_type = "ADD"
+    l.new(nz.outputs["Fac"], hi.inputs["Factor"]); l.new(cr.outputs[0], hi.inputs["A"]); hi.inputs["B"].default_value = (0.012, 0.01, 0.016, 1)
+    em = n.new("ShaderNodeEmission"); l.new(hi.outputs["Result"], em.inputs["Color"]); em.inputs["Strength"].default_value = 1.0
+    tr = n.new("ShaderNodeBsdfTransparent"); mx = n.new("ShaderNodeMixShader")
+    l.new(m3.outputs[0], mx.inputs[0]); l.new(tr.outputs[0], mx.inputs[1]); l.new(em.outputs[0], mx.inputs[2])
+    l.new(mx.outputs[0], n["Material Output"].inputs["Surface"])
+    try: m.surface_render_method = "BLENDED"
+    except Exception: pass
+    objs = []
+    cam = Vector(CAM)
+    for i, (x, y, h) in enumerate(sorted(chim, key=lambda c: c[1])[:18]):
+        lean = rnd.uniform(0.35, 0.7); ang = rnd.uniform(-0.4, 0.4)
+        vs = []; fs = []; uvs = []
+        for k in range(16):                                   # puffs growing + drifting downwind
+            t = k / 15; r = 4 + t * rnd.uniform(26, 36) + rnd.uniform(-2, 2)
+            z = t * rnd.uniform(220, 260) ** 1.0; ox = lean * z * t + rnd.uniform(-4, 4)
+            c = Vector((ox * math.cos(ang), ox * math.sin(ang), z))
+            d = (cam - Vector((x, y, h)) - c); d.z = 0; d.normalize(); rt = Vector((-d.y, d.x, 0)); up = Vector((0, 0, 1))
+            rot = rnd.uniform(0, 6.28); ra = rt * math.cos(rot) + up * math.sin(rot); ua = -rt * math.sin(rot) + up * math.cos(rot)
+            o0 = len(vs)
+            for (su, sv) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                vs.append(tuple(c + (ra * su + ua * sv) * r - d * k * 0.3)); uvs.append(((su + 1) / 2, (sv + 1) / 2))
+            fs.append((o0, o0 + 1, o0 + 2, o0 + 3))
+        me = bpy.data.meshes.new(f"SmokeCard{i}"); me.from_pydata(vs, [], fs)
+        ul = me.uv_layers.new(name="UVMap")
+        for poly in me.polygons:
+            for li in poly.loop_indices: ul.data[li].uv = uvs[me.loops[li].vertex_index]
+        me.materials.append(m)
+        o = bpy.data.objects.new(f"SmokeCard{i}", me); coll.objects.link(o)
+        o.location = (x, y, h - 2); o.visible_shadow = False
         objs.append(o)
     return objs
 
@@ -819,8 +986,8 @@ def linear_all():
 
 def animate(sc, cam, trn, ships, cabins, smokes, mists, M):
     sc.frame_start, sc.frame_end = 1, NF; sc.render.fps = FPS
-    key(cam, 1, location=cam.location.copy()); key(cam, NF, location=cam.location + Vector((2, 40, -3)))
-    key(trn, 1, location=trn.location.copy()); key(trn, NF, location=trn.location + Vector((150, 0, 0)))
+    key(cam, 1, location=cam.location.copy()); key(cam, NF, location=cam.location + Vector((1.5, 14, 1.5)))
+    key(trn, 1, location=trn.location.copy()); key(trn, NF, location=trn.location + Vector((60, 0, 0)))
     for o, dv in ships:
         key(o, 1, location=o.location.copy()); key(o, NF, location=o.location + Vector(dv))
     for co, bot, top, i in cabins:
@@ -861,19 +1028,20 @@ def build():
     UB = {k: Batch() for k in ("lime", "trim", "wall", "banner", "relief", "copper", "gold", "bronze", "cypress", "iron")}
     UW = {"lit": Batch(), "dark": Batch()}
     UL = {"glass": Batch(), "shadow": Batch(), "warm": Batch(), "dark": Batch(), "clock": Batch()}
+    PAL = [(-(RIM + 75), 130, TOP + 1, (0.55, -0.83), 1.0), ((RIM + 80), 190, TOP + 1, (-0.6, -0.8), 0.9),
+           ((RIM + 70), 620, TOP + 1, (-1, 0), 0.85), (-(RIM + 150), 900, TOP + 19, (1, 0), 0.9), ((RIM + 170), 1150, TOP + 28, (-1, 0), 1.0)]
+    PALACE_SITES.extend((p[0], p[1], 75 * p[4]) for p in PAL)
     for side in (-1, 1):
         upper_city(UB, UW, UL, side)
+    for px, py, pz, pf, ps in PAL:
+        n_ = math.hypot(*pf); palace(UB, UW, UL, px, py, pz, (pf[0] / n_, pf[1] / n_), ps)
     # grand palaces (colonnade + portico + great dome) on the rims, facing the gorge / camera
-    palace(UB, UW, UL, -(RIM + 60), 330, TOP + 1, (1, 0))
-    palace(UB, UW, UL, (RIM + 70), 600, TOP + 1, (-1, 0), 0.85)
-    palace(UB, UW, UL, -(RIM + 150), 900, TOP + 19, (1, 0), 0.9)
-    palace(UB, UW, UL, (RIM + 170), 1150, TOP + 28, (-1, 0), 1.0)
     # a few ornate clock / bell towers as crowns
     for side, y, zt, h in ((-1, 470, TOP + 10, 62), (1, 380, TOP + 10, 50), (1, 820, TOP + 19, 70), (-1, 1250, TOP + 37, 60)):
         tower(UB, UL, side * (RIM + 120), y, zt, 13, h)
     BY, BZ = bridge(UB, UW)
     for k in range(-6, 7):
-        shadow_lantern(UB, UL, k * 18, BY - 16.6, BZ + 1.2, 5)
+        shadow_lantern(UB, UL, k * 18, BY - 23.6, BZ + 1.2, 5)
     for nm, b in UB.items():
         b.finish(f"Upper_{nm}", {"lime": M["lime"], "trim": M["lime_trim"], "wall": M["wall"], "banner": M["banner"], "relief": M["relief"], "copper": M["copper"], "gold": M["gold"],
                                  "bronze": M["bronze"], "cypress": M["cypress"], "iron": M["iron"]}[nm], Cu)
@@ -901,7 +1069,7 @@ def build():
              (airship(Cm, M, "Airship2", (-200, 1300, TOP + 150), 1.1), (12, 0, 0))]
     for o, _ in ships: o.rotation_euler.z = R(rnd.uniform(-25, 25))
     cabins = lifts(Cm, M)
-    smokes = smoke_cards(Ca, chim)
+    smokes = painted_smoke(Ca, chim)
     mists = [fog_volume(Ca, "GorgeMist", (0, 700, 14), (2 * GX + 60, Y1 - Y0, 28), 0.0016, (0.45, 0.5, 0.65))]
     for k, (cx, cy, cz, sx, sy) in enumerate(((-500, 2600, 650, 1600, 500), (600, 3000, 800, 1800, 600), (0, 2200, 520, 1200, 300), (-900, 1800, 900, 1400, 500))):
         fog_volume(Ca, f"Cloud{k}", (cx, cy, cz), (sx, sy, 160), 0.006, (0.8, 0.55, 0.55), 0.5, soft=True)
@@ -922,11 +1090,39 @@ def build():
             d = bpy.data.lights.new(f"UpperGlow{side}{y}", "AREA"); d.energy = 4.0e5; d.color = (1.0, 0.55, 0.2); d.size = 300; d.use_shadow = False
             o = bpy.data.objects.new(d.name, d); Cu.objects.link(o); o.location = (side * (RIM + 160), y, TOP + 120)
 
-    cd = bpy.data.cameras.new("CAM_020"); cd.lens = 26; cd.clip_end = 8000
+    # foreground: stone terrace balustrade with a shadow lantern (left), the camera stands on a Lower City roof terrace
+    fg = {k: Batch() for k in ("trim", "bronze", "sub")}; fl = {"glass": Batch(), "shadow": Batch()}
+    cx0, cy0, cz0 = CAM
+    p0 = Vector((cx0 - 22, cy0 + 6, cz0 - 5.5)); p1 = Vector((cx0 - 4, cy0 + 26, cz0 - 5.5))
+    dv = p1 - p0; L_ = dv.length; ang = math.degrees(math.atan2(dv.y, dv.x))
+    fg["sub"].box((p0 + p1) / 2 - Vector((0, 0, 30)), (L_ + 4, 5, 60), (0, 0, ang))
+    fg["trim"].box((p0 + p1) / 2 + Vector((0, 0, 0.3)), (L_ + 4, 3.2, 0.6), (0, 0, ang))
+    fg["trim"].box((p0 + p1) / 2 + Vector((0, 0, 3.3)), (L_ + 2, 1.6, 0.5), (0, 0, ang))
+    nbal = int(L_ / 0.9)
+    for k in range(nbal):
+        q = p0 + dv * (k + 0.5) / nbal
+        fg["trim"].cyl(q + Vector((0, 0, 1.0)), 0.32, 1.0, seg=8, r2=0.18); fg["trim"].cyl(q + Vector((0, 0, 2.2)), 0.18, 1.4, seg=8, r2=0.32)
+    lp = p0 + dv * 0.82
+    fg["trim"].box(lp + Vector((0, 0, 1.8)), (1.8, 1.8, 3.6))
+    fg["bronze"].cyl(lp + Vector((0, 0, 7.6)), 0.22, 8.0, seg=10, r2=0.14)
+    fg["bronze"].box(lp + Vector((0.9, 0.6, 11.0)), (2.4, 0.2, 0.2), (0, 0, ang))
+    for zz in (11.3, 14.0): fg["bronze"].cyl(lp + Vector((1.6, 1.2, zz)), 0.9 if zz > 12 else 0.75, 0.3, seg=8)
+    fg["bronze"].cyl(lp + Vector((1.6, 1.2, 14.6)), 0.7, 0.9, seg=8, r2=0.05)
+    fl["glass"].cyl(lp + Vector((1.6, 1.2, 12.65)), 0.7, 2.4, seg=8)
+    fl["shadow"].sphere(lp + Vector((1.6, 1.2, 12.6)), 0.32, (0.8, 0.8, 2.2), seg=8, rings=6)
+    for nm, bb in fg.items(): bb.finish(f"FG_{nm}", {"trim": M["lime_trim"], "bronze": M["bronze"], "sub": M["sub"]}[nm], Cl)
+    fl["glass"].finish("FG_lantern_glass", M["lantern"], Cl); fl["shadow"].finish("FG_lantern_shadow", M["shadow"], Cl)
+    pl = bpy.data.lights.new("FGLanternLight", "POINT"); pl.energy = 3000; pl.color = (1.0, 0.5, 0.15); pl.use_shadow = False
+    po = bpy.data.objects.new("FGLanternLight", pl); Cl.objects.link(po); po.location = lp + Vector((1.6, -0.5, 12.6))
+    for i, (x, y, h) in enumerate(sorted(chim, key=lambda c: c[1])[:10]):                                  # factory fire glow
+        fl_ = bpy.data.lights.new(f"Forge{i}", "POINT"); fl_.energy = 6.0e4; fl_.color = (1.0, 0.38, 0.1); fl_.use_shadow = False
+        fo = bpy.data.objects.new(fl_.name, fl_); Cl.objects.link(fo); fo.location = (x, y, 24)
+
+    cd = bpy.data.cameras.new("CAM_020"); cd.lens = float(os.environ.get("LENS", "24")); cd.clip_end = 8000
     cam = bpy.data.objects.new("CAM_020", cd); sc.collection.objects.link(cam)
-    cz = float(os.environ.get("CAMZ", "172")); tz = float(os.environ.get("TGTZ", "118"))
-    cam.location = (-15, -175, cz)
-    cam.rotation_euler = (Vector((5, 650, tz)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    tz = float(os.environ.get("TGTZ", "185"))
+    cam.location = CAM
+    cam.rotation_euler = (Vector((10, 650, tz)) - cam.location).to_track_quat("-Z", "Y").to_euler()
     sc.camera = cam
     animate(sc, cam, trn, ships, cabins, smokes, mists, M)
     return sc
@@ -941,11 +1137,12 @@ if __name__ == "__main__":
     tree = getattr(sc, "compositing_node_group", None) or getattr(sc, "node_tree", None)
     for nd in (tree.nodes if tree else []):
         if nd.bl_idname == "CompositorNodeKuwahara":
-            sz = min(8, int(round(6 * pct / 100)))
+            sz = max(2, min(5, int(round(3 * pct / 100))))
             if "Size" in nd.inputs: nd.inputs["Size"].default_value = sz
             if hasattr(nd, "size"): nd.size = sz
     sc.render.resolution_percentage = pct
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "city_gorge.blend"), compress=True)
+    if not os.environ.get("NOSAVE"):
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "city_gorge.blend"), compress=True)
     os.makedirs(OUT, exist_ok=True)
     import time; t = time.time()
     if mode == "still":
