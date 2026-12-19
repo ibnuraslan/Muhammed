@@ -153,8 +153,8 @@ for k, nm in enumerate(("pad_idle", "pad_scan", "pad_bad", "pad_ok")):
     pad_states.append(p_)
     p_ = plane("Pad_N_" + nm, 0.2, 0.26, (PAD.x, PAD.y + 0.062 + 0.0004 * k, PAD.z), (90, 0, 180), m=mat_img("PAD_" + nm, ui(nm + ".png"), 1.6))
     pad_states_n.append(p_)
-pad_msg_bad = plane("PadMsg_bad", 0.75, 0.32, (PAD.x, PAD.y - 0.07, 1.78), (90, 0, 0), m=mat_img("PADMSG_bad", ui("pad_msg_invalid.png"), 2.0, alpha=True))
-pad_msg_ok = plane("PadMsg_ok", 0.75, 0.32, (PAD.x, PAD.y + 0.07, 1.78), (90, 0, 180), m=mat_img("PADMSG_ok", ui("pad_msg_ok.png"), 2.0, alpha=True))
+pad_msg_bad = plane("PadMsg_bad", 0.44, 0.19, (PAD.x, PAD.y - 0.07, 1.72), (90, 0, 0), m=mat_img("PADMSG_bad", ui("pad_msg_invalid.png"), 2.0, alpha=True))
+pad_msg_ok = plane("PadMsg_ok", 0.44, 0.19, (PAD.x, PAD.y + 0.07, 1.72), (90, 0, 180), m=mat_img("PADMSG_ok", ui("pad_msg_ok.png"), 2.0, alpha=True))
 # EMP's desk (centre), chairs, tablet, monitor, button
 DESK = Vector((100.0, 0.0, 0))
 ph("metal_office_desk", (DESK.x, DESK.y, 0), 0, 0.95)
