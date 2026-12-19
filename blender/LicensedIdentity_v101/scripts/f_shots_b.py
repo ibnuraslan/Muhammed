@@ -109,7 +109,7 @@ tab_world(f0 + 10, TPOS, (0, 0, 180))
 LEAD.stand(f0, LV, 180, crouch=0.05, flex=22)
 TL = [(f0 + 28, Vector((LV.x, LV.y + 0.36, 1.18)), (75, 0, 180)), (3320, Vector((LV.x, LV.y + 0.40, 1.28)), (78, 0, 186)), (3335, Vector((LV.x + 0.03, LV.y + 0.40, 1.30)), (78, 0, 174)),
       (3350, Vector((LV.x - 0.03, LV.y + 0.40, 1.28)), (80, 0, 186)), (3365, Vector((LV.x, LV.y + 0.40, 1.29)), (78, 0, 180)), (3420, Vector((LV.x, LV.y + 0.42, 1.25)), (76, 0, 180)),
-      (3445, TPOS, (0, 0, 180))]
+      (3445, Vector((LV.x, LV.y + 0.52, DESK_TOP + 0.007)), (0, 0, 180))]
 for f, loc, rot in TL:
     tab_world(f, loc, rot)
 bpy.context.view_layer.update()
@@ -140,9 +140,10 @@ EMP.hand(3535, "R", (bc.x, bc.y + 0.06, bc.z + 0.12), (0, -1, -0.9), (0, 0.3, -1
 EMP.sit(3510, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=10)
 lm_ = lock_led.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 lm_.default_value = 0; lm_.keyframe_insert("default_value", frame=3516); lm_.default_value = 25; lm_.keyframe_insert("default_value", frame=3520)
-ck(f0, (DESK.x + 0.9, DESK.y + 0.65, 0.95), (LV.x, LV.y, 1.35), 24)
-ck(3400, (DESK.x + 0.55, DESK.y + 0.9, 1.15), (LV.x, LV.y, 1.45), 26)
-ck(3480, (DESK.x - 0.1, DESK.y + 0.85, 1.25), (LV.x, LV.y, 1.45), 28)
+ck(f0, (DESK.x + 1.0, DESK.y + 0.6, 0.95), (LV.x, LV.y, 1.35), 24)
+ck(3400, (DESK.x + 0.95, DESK.y + 0.75, 1.15), (LV.x, LV.y, 1.45), 26)
+ck(3480, (DESK.x + 0.85, DESK.y + 0.8, 1.25), (LV.x, LV.y, 1.45), 28)
+ck(3512, (DESK.x + 0.9, DESK.y + 0.75, 1.3), (LV.x, LV.y, 1.45), 28)
 ck(f1, (DESK.x + 1.5, DESK.y + 0.4, 1.5), (106.0, -0.4, 1.2), 26)
 
 # ================================================================== S14  FACE SCAN: IDENTITY NOT RECOGNIZED  3542-3916
@@ -363,11 +364,20 @@ DBL.walk([DN, (DESK.x + 0.4, DESK.y + 1.55), (DESK.x, DESK.y + 1.12)], 5700, 576
 DBL.sit(5790, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=10)
 desk_hands(DBL, 5795)
 EMP.stand(f0, (DESK.x - 0.4, DESK.y + 1.35), 300)
-EMP.walk([(DESK.x - 0.4, DESK.y + 1.35), (DESK.x - 0.85, DESK.y + 0.45)], 5690, 5740, stride=0.5)
-EMP.stand(5745, (DESK.x - 0.85, DESK.y + 0.45), 270 + 15); EMP.arms_idle(5745); EMP.spine(5745, flex=12, head=(10, 0)); EMP.face(5745, smile=0.7, brow=0.3)
-EMP.vis(1, END)
+TDROP = Vector((LV.x, LV.y + 0.52, DESK_TOP + 0.007))
 NEWTAB = Vector((DESK.x, DESK.y + 0.4, DESK_TOP + 0.007))
-tab_key(5700, TPOS, (0, 0, 180)); tab_key(5760, NEWTAB, (0, 0, 0))
+E2 = Vector((DESK.x + 0.95, DESK.y + 0.15))
+EMP.walk([(DESK.x - 0.4, DESK.y + 1.35), (DESK.x + 0.8, DESK.y + 1.2), E2], 5655, 5730, stride=0.55)
+EMP.stand(5736, E2, yaw_to(E2, TDROP)); EMP.spine(5736, flex=14, head=(14, 0)); EMP.face(5736, smile=0.7, brow=0.3)
+tab_key(5700, TDROP, (0, 0, 180)); tab_key(5752, TDROP, (0, 0, 180)); tab_key(5792, NEWTAB, (0, 0, 0))
+EMP.arms_idle(5736)
+for f in range(5744, 5800, 4):
+    u = min(1.0, max(0.0, (f - 5752) / 40.0)); u = u * u * (3 - 2 * u)
+    p_ = TDROP.lerp(NEWTAB, u) + Vector((0.12, 0, 0.03))
+    pc_ = world_to_char(EMP, p_)
+    EMP.hand(f, "R", (pc_.x, pc_.y + 0.05, pc_.z + 0.02), (0, -1, -0.3), (0, 0, -1), pose="flat_palm", pole_char=(-0.5, 0.2, DESK_TOP + 0.3))
+EMP.arms_idle(5815, sides="R")
+EMP.vis(1, END)
 for nm, a_, b_ in (("licnew_0", 5765, 5874), ("licnew_1", 5875, 5919), ("licnew_2", 5920, f1)):
     vis_obj([TAB_SCR[nm]], a_, b_)
 vis_obj([TAB_SCR["contract_4"]], 3211, 5764)
@@ -383,8 +393,8 @@ fd2.default_value = 0; fd2.keyframe_insert("default_value", frame=5845); fd2.def
 vis_obj([sig2], 5845, f1); vis_obj([sig], 652, L[13])
 DBL.face(5900, smile=1.0, brow=0.3); DBL.spine(5900, flex=12, head=(14, 0))
 ck(f0, (101.5, 0.0, 1.62), (101.7, 1.3, 1.7), 34)
-ck(5700, (100.9, -0.4, 1.4), (101.4, 1.4, 1.6), 30)
-ck(5790, (100.9, -0.55, 1.35), (DESK.x, DESK.y + 1.0, 1.25), 30)
+ck(5700, (101.7, -1.1, 1.5), (101.4, 1.4, 1.6), 28)
+ck(5790, (101.55, -1.15, 1.45), (DESK.x, DESK.y + 0.9, 1.15), 28)
 ck(5860, (DESK.x + 0.55, DESK.y - 0.1, 1.2), (DESK.x, DESK.y + 0.45, 0.85), 32)
 bpy.context.view_layer.update(); S.frame_set(5930); bpy.context.view_layer.update()
 lsM = TAB_SCR["licnew_2"].matrix_world; lsn = (lsM.to_3x3() @ Vector((0, 0, 1))).normalized()
