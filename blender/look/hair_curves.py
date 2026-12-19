@@ -28,7 +28,7 @@ HAIR = dict(
     head_count=100000, head_len=(0.028, 0.050), head_pts=12, head_root_depth=0.007, head_lift=0.004,
     head_radius=(0.00006, 0.00003), curl_radius=0.0025, curl_freq=10.0, clump_factor=0.75, clump_guide=0.012,
     brow_count=4800, brow_len=(0.006, 0.011), brow_radius=(0.000045, 0.000018),
-    lash_upper=80, lash_lower=45, lash_len=(0.0100, 0.0042), lash_radius=(0.00011, 0.00003),
+    lash_upper=100, lash_lower=50, lash_len=(0.0075, 0.0038), lash_radius=(0.00012, 0.00003),
     stubble_count=11000, stubble_len=(0.0007, 0.0014), stubble_radius=(0.000022, 0.000012),
     melanin=0.97, melanin_red=0.15, rough=0.35, radial=0.30,
     under_shrink=0.985,
@@ -272,17 +272,19 @@ def lashes(P, fr, rnd, col, mat):
     stored = bpy.context.scene.get('zack_eyes')
     for sg in (1, -1):
         if stored:                                       # eyes3d: symmetric measured openings
-            k = stored['L' if sg > 0 else 'R']; cs, cu, a, b, cf = k['cs'], k['cu'], k['a'], k['b'], k['cf']
+            k = stored['L' if sg > 0 else 'R']; cs, cu, a, b, cf = k['cs'], k['cu'], k.get('a_cut', k['a']), k['b'], k['cf']
+            bt, bb_ = k.get('b_top', b), k.get('b_bot', b)
         else:
             m = (s * sg) > 0.05
             if m.sum() < 10: continue
             cs, cu = np.median(s[m]), np.median(u[m]); a = max(np.percentile(np.abs(s[m] - cs), 98), 0.18); b = max(np.percentile(np.abs(u[m] - cu), 98), 0.07)
             cf = np.percentile(f[m], 90)
+            bt = bb_ = b
         for upper, cnt, Lm in ((True, HAIR['lash_upper'], HAIR['lash_len'][0]), (False, HAIR['lash_lower'], HAIR['lash_len'][1])):
             ang = np.linspace(0.12, math.pi - 0.12, cnt) if upper else np.linspace(math.pi + 0.25, 2 * math.pi - 0.25, cnt)
             ang = ang + rnd.normal(0, 0.01, cnt)
             for k, th in enumerate(ang):
-                ss = cs + a * 1.06 * math.cos(th); uu = cu + b * (1.12 if upper else 1.05) * math.sin(th)
+                ss = cs + a * 1.04 * math.cos(th); uu = cu + (bt * 1.10 if upper else bb_ * 1.05) * math.sin(th)   # on the cut lid edge
                 guess = E + S * ss * dd + U * uu * dd + F * (cf + 0.05) * dd
                 hit = bvh.find_nearest(Vector(guess))
                 if hit[0] is None: continue
@@ -294,8 +296,8 @@ def lashes(P, fr, rnd, col, mat):
                 K = 6; pts = []
                 for j in range(K):
                     t = j / (K - 1)
-                    dirv = unit(F * (0.9 - 0.6 * t) + up * ((0.25 + 0.9 * t) if upper else (0.10 + 0.45 * t)) + lat * t)
-                    pts.append(root - n_ * 0.0003 + dirv * L * t)
+                    dirv = unit(F * (1.25 - 0.5 * t) + up * ((0.10 + 0.75 * t) if upper else (0.05 + 0.40 * t)) + lat * t)
+                    pts.append(root + n_ * 0.0002 + F * 0.0004 + dirv * L * t)   # start just outside the lid, sweep forward then up
                 allpts.append(pts)
     if not allpts: return None
     return make_curves(f'{P}_LashCurves', np.array(allpts), np.linspace(*HAIR['lash_radius'], 6), mat, col)
@@ -377,7 +379,8 @@ def paint_out(P, fr, brow_obj):
     # brows -> forehead tone, keeping a little of the original fine luminance texture
     if brow_obj is not None:
         bt, _ = uv_tris(brow_obj, lambda cen, mi, o: np.ones(len(cen), bool))
-        mb = _box_blur(_raster_mask(bt, W, H), 6) if len(bt) else np.zeros((H, W), np.float32)
+        mb = (_box_blur(_raster_mask(bt, W, H), 10) > 0.02).astype(np.float32) if len(bt) else np.zeros((H, W), np.float32)
+        mb = _box_blur(mb, 4)                               # dilated + feathered: clears the warm rim
         hp = L / np.maximum(_box_blur(L, 12), 1e-3)
         fill = forehead[None, None, :] * np.clip(0.94 + 0.12 * (hp[..., None] - 1), 0.85, 1.1)
         rgb = rgb * (1 - mb[..., None]) + fill * mb[..., None]
@@ -407,7 +410,7 @@ def build(prefix=None, density=1.0, seed=11):
     if col.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(col)
     m_head = hair_material(f'{P}_HairStrands', HAIR['melanin'], HAIR['melanin_red'], HAIR['rough'], HAIR['radial'])
     m_brow = hair_material(f'{P}_BrowStrands', 0.985, 0.05, 0.45, 0.40, 0.05)
-    m_lash = hair_material(f'{P}_LashStrands', 0.95, 0.2, 0.30, 0.30, 0.0)
+    m_lash = hair_material(f'{P}_LashStrands', 0.99, 0.05, 0.55, 0.55, 0.0)   # rough: no white glints
     m_stub = hair_material(f'{P}_StubbleStrands', 0.95, 0.15, 0.45, 0.35)
     base = split_brows(P, fr)
     head_hair(P, fr, rnd, col, m_head, density)

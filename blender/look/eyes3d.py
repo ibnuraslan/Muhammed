@@ -21,8 +21,8 @@ from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zack_look as ZL
 
-EYE = dict(iris_color=(0.11, 0.055, 0.022), sclera=(0.66, 0.61, 0.57), pass_index=7, radius_min=0.0108, radius_max=0.0115, behind=0.0005, rim=0.0, hole=0.85,
-           cornea_shell=1.006, cornea_bulge=0.0004, socket_scale=1.05, lift=0.0012, veins=0.10)
+EYE = dict(iris_color=(0.11, 0.055, 0.022), sclera=(0.66, 0.61, 0.57), pass_index=7, radius_min=0.0108, radius_max=0.0115, behind=0.0005, rim=0.0, hole=0.85, hole_top=0.62, hole_bot=0.90,
+           cornea_shell=1.006, cornea_bulge=0.0004, socket_scale=1.05, lift=0.0020, veins=0.10, wide=1.08)
 
 def log(*a): print('[eyes3d]', *a, flush=True)
 
@@ -58,7 +58,7 @@ def build(prefix=None):
     # keep each eye's measured centre (mirroring moved the ellipse off one eye and cut its lid);
     # share only the size so both eyes and lash sets match
     for key in ('L', 'R'):
-        eyes[key].update(a=a, b=b)
+        eyes[key].update(a=a, b=b, a_cut=a * EYE['hole'], b_top=b * EYE['hole_top'], b_bot=b * EYE['hole_bot'])
     cs = (abs(eyes['L']['cs']) + abs(eyes['R']['cs'])) / 2; cu = eyes['L']['cu']
     bpy.context.scene['zack_eyes'] = {k: dict(v) for k, v in eyes.items()}
     log('opening (ipd units): half-width %.3f half-height %.3f, centre s=+-%.3f u=%.3f' % (a, b, cs, cu))
@@ -68,7 +68,8 @@ def build(prefix=None):
     # clean almond hole: every face whose centre is inside the measured ellipse (front of the head)
     inside = np.zeros(len(c), bool)
     for k in eyes.values():
-        e = ((s - k['cs']) / (k['a'] * EYE['hole'])) ** 2 + ((u - k['cu']) / (k['b'] * EYE['hole'])) ** 2
+        bb = np.where(u > k['cu'], k['b'] * EYE['hole_top'], k['b'] * EYE['hole_bot'])   # upper lid sits lower
+        e = ((s - k['cs']) / (k['a'] * EYE['hole'])) ** 2 + ((u - k['cu']) / bb) ** 2
         inside |= (e < 1.0) & (f > k['cf'] - 0.5)
     kill = {bm.faces[i] for i in np.where(inside | (mi == ei))[0]}
     ring = set()
@@ -128,7 +129,7 @@ def build(prefix=None):
         ctr = front - Vector(F) * (R + EYE['behind']) + Vector(U) * EYE['lift']   # upper lid tucks over the iris top
         for nm, rad, mat, scale in ((f'{P}_Eye_{key}', R, em, 1.0), (f'{P}_EyeSocket_{key}', R, sock, EYE['socket_scale'])):
             o = bpy.data.objects.new(nm, _sphere(nm, rad * scale)); body.users_collection[0].objects.link(o)
-            o.matrix_world = Matrix.Translation(ctr) @ rot
+            o.matrix_world = Matrix.Translation(ctr) @ rot @ Matrix.Diagonal((1.0, EYE['wide'], 1.0, 1.0))   # fills the lid corners
             if nm.startswith(f'{P}_EyeSocket'): o.location = ctr - Vector(F) * R * 0.6   # stays behind the eyeball's equator
             o.data.materials.append(mat); o.pass_index = EYE['pass_index']   # keep global saturation off the eyes
         # cornea shell with a bulge over the iris (local +X)
@@ -139,7 +140,7 @@ def build(prefix=None):
         v = v * EYE['cornea_shell'] + nrm * bulge[:, None]
         cmesh.vertices.foreach_set('co', v.ravel()); cmesh.update()
         co_ = bpy.data.objects.new(f'{P}_Cornea_{key}', cmesh); body.users_collection[0].objects.link(co_)
-        co_.matrix_world = Matrix.Translation(ctr) @ rot; cmesh.materials.append(cm); co_.visible_shadow = False
+        co_.matrix_world = Matrix.Translation(ctr) @ rot @ Matrix.Diagonal((1.0, EYE['wide'], 1.0, 1.0)); cmesh.materials.append(cm); co_.visible_shadow = False
         co_.pass_index = EYE['pass_index']
     log('eyeballs R=%.4f m, front %.1f mm behind the opening' % (R, EYE['behind'] * 1000))
     paint_lids(P, fr, eyes)

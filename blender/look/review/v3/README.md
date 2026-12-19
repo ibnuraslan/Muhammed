@@ -26,3 +26,11 @@ Built with `eyes3d.build()` and then `hair_curves.build()`:
 - **Lashes:** both eyes use the same measured opening size: 80 upper (10 mm, curling up) and 45 lower (4.2 mm, mostly forward), radius 0.11 mm, tapering. They are now present on both eyes.
 - **Problems found and fixed on the way:** a white ring around the iris came from the dark socket sphere poking out around the eyeball. Ragged white and dark bits at the eye corners came from mirrored ellipse centres cutting into one lid. A ragged hole edge came from the irregular painted-eye faces.
 - **Self-check:** the hair is a real curly volume. The eyes read as 3D with wet catchlights, but they still look a little wide and staring (sclera shows above the iris), and the upper lashes are thinner on the outer halves. The brow strip edge is still a little warm. The hero has not been re-rendered.
+
+## v3e: natural eyes and lashes (`v3e_face_75mm_720x1280.png`, `v3e_hero_540x960.png`, 128 spp)
+- **No more stare:** the opening is asymmetric (upper lid at 0.62 of the measured half-height, lower at 0.90) and the eyeball is raised 2 mm, so the upper lid covers the top of the iris the way a relaxed eye does.
+- **Far-eye corner:** the eyeball and cornea are 8 % wider along the eye line, which fills the oblique outer corner that showed a dark notch.
+- **Lashes:** rooted on the actual cut lid edge (they used to sit off the lid on the outer halves). They sweep forward, then up, starting just outside the lid. Upper 100 at 7.5 mm, lower 50 at 3.8 mm, radius 0.12 mm. Rough, near-black hair shader (melanin 0.99, roughness 0.55) so they don't flash white.
+- **Brows:** the paint-out mask is dilated and feathered, so the warm rim under the strands is gone.
+- **Hero:** re-rendered with the strand hair and 3D eyes.
+- **Self-check:** the eyes read as real and relaxed with wet highlights, and the lashes are present on both eyes. The far eye's outer corner is still slightly dark. The hair is a full curly volume. The shirt mottling is in the Tripo albedo.
