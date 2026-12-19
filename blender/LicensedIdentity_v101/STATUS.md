@@ -153,3 +153,20 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 - Measured since the restart (prev8, 2 processes × 2 threads, film_checks at nice 19 alongside): 8.4 s/frame per process = 4.3 s/frame aggregate. The earlier office pass ran at 5.7 s aggregate, so I plan with 5 s.
 - ETA: prev8 complete ≈00:30 UTC (1,773 × 5 s ≈ 2.5 h). Assembly + full watch (watch_pages) + style/clip/limb checks + captions/2K + package ≈01:30 UTC.
 - Next status ≈22:30 UTC, then every 30 min.
+
+## 22:50 UTC — FIRST HALF preview pushed: `review/first_half_preview.mp4`
+- Frames 1–2509 (S1–S10): 540×960, 30 fps, 41.8 s, VO trimmed to length, fixed-style captions (same `captions.py` + ffmpeg step as `finish.sh`). Assembled from prev3 (1–327, 713–783, 891–1355), prev6 (329–712, 785–889), prev7 (1357–2509). Built at nice 15; prev8 kept rendering.
+- Watched in full: all 1,255 frames on 13 contact pages, in order with the captions.
+- Known faults in this cut (fixed in the scripts for the final, unless marked open):
+
+| Scene | Frames | Fault | Status |
+|---|---|---|---|
+| S2 | ~649–669 | LEAD's pointing arm passes through the lens during the push onto the tablet (~0.35 s) | camera fix next |
+| S5 | ~1101–1111, ~1145–1163 | camera grazes LEAD's arm, then rises through his trousers around the phone insert | camera fix next |
+| S4/S5 | 961–1029, 1121–1128 | LEAD's feet slide when he stops/turns | fixed with stepping turns; re-render pending |
+| S9 bank | 1812–1855 | DBL's feet slide | step-fix; re-render pending |
+| S9 bank | — | DBL's duffel reads as a black log dragging on the floor | open |
+| S9 rally | — | the sign pole runs in front of the victim's face | open |
+| S7 end | 1613–1655 | ~0.7 s pan over an empty facade | minor |
+
+- Seating fixes (chairs, sofa, desk) are in this cut: S2 and S8/S10 checked 0 body/prop crossings.
