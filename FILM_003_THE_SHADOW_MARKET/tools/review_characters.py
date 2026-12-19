@@ -64,30 +64,37 @@ def shoot(path):
     bpy.ops.render.render(write_still=True)
 
 
-info = {}
-for n in NAMES:
+info = json.load(open(os.path.join(PAN, "dims.json"))) if os.environ.get("LINEUP_ONLY") else {}
+for n in ([] if os.environ.get("LINEUP_ONLY") else NAMES):
     reset()
     objs, lo, hi = load(n)
     h = hi.z - lo.z; c = (lo + hi) / 2
     info[n] = dict(height=round(h, 3), width=round(hi.x - lo.x, 3), depth=round(hi.y - lo.y, 3))
     lights(c, h)
-    for view, az in [("front", 0), ("34", 35), ("side", 90)]:
+    for view, az in [("front", 90), ("34", 55), ("side", 0)]:
         o = cam(c, 10, az, h * 1.08, 0.75); shoot(os.path.join(PAN, f"{n}_{view}.png"))
         bpy.data.objects.remove(o)
-    head = Vector((c.x, c.y, hi.z - h * 0.075))
-    cam(head, 10, 15, h * 0.17, 1.0); shoot(os.path.join(PAN, f"{n}_face.png"))
+    head = Vector((c.x, c.y, hi.z - h * 0.11))
+    cam(head, 10, 75, h * 0.2, 1.0); shoot(os.path.join(PAN, f"{n}_face.png"))
 
 # line-up at native import scale
 reset()
-x = 0.0; top = 0.0; allb = []
+# Tripo normalises every model to 1.0 m, so the line-up is scaled to the brief's target heights
+TARGET = dict(elias=1.25, mara=1.65, merchant=2.00, officer=1.80)
+y = 0.0; top = 0.0
 for n in NAMES:
     objs, lo, hi = load(n)
+    k = TARGET[n] / (hi.z - lo.z)
     roots = [o for o in objs if o.parent is None]
-    off = Vector((x - lo.x, -(lo.y + hi.y) / 2, -lo.z))
+    for r in roots:
+        r.scale *= k; r.location = r.location * k
+    bpy.context.view_layer.update()
+    off = Vector((-(lo.x + hi.x) / 2 * k, y - lo.y * k, -lo.z * k))
     for r in roots: r.location += off
-    x += (hi.x - lo.x) + 0.15; top = max(top, hi.z - lo.z)
-lights(Vector((x / 2, 0, top / 2)), top)
-cam(Vector((x / 2, 0, top / 2)), 10, 0, max(top * 1.1, x * 1.05 / 2.0), 2.0)
+    y += (hi.y - lo.y) * k + 0.05; top = max(top, TARGET[n])
+info["lineup_target_heights"] = TARGET
+lights(Vector((0, y / 2, top / 2)), top)
+cam(Vector((0, y / 2, top / 2)), 10, 90, max(top * 1.1 * 3.0, y * 1.05), 3.0)  # ortho_scale spans the wider (x) axis
 shoot(os.path.join(PAN, "lineup.png"))
 json.dump(info, open(os.path.join(PAN, "dims.json"), "w"), indent=1)
 print(json.dumps(info))
