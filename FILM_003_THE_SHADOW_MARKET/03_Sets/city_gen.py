@@ -957,6 +957,7 @@ if __name__ == "__main__":
         fr = os.path.join(FILM, "review", "sets_final", "_city_frames", "f_")
         os.makedirs(os.path.dirname(fr), exist_ok=True)
         sc.render.filepath = fr; sc.render.image_settings.file_format = "PNG"
+        sc.render.use_overwrite = False; sc.render.use_placeholder = True   # resumable: rerun skips finished frames
         if os.environ.get("FRAMES"): sc.frame_start, sc.frame_end = map(int, os.environ["FRAMES"].split("-"))
         bpy.ops.render.render(animation=True)
     print("DONE", mode, round(time.time() - t, 1))
