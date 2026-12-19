@@ -183,3 +183,9 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 
 - Also in the fix list (my own watch): S2 arm in the lens 640–712; S5 camera through LEAD 1090–1180; S9 duffel grab + rally pole; foot slides via `s04_step_fix`; the guards walking into the escort (5250–5330).
 - Rebuild + film_checks + step fix are running now. Then only the affected ranges re-render (list to follow). prev8 continues: 609/1,802.
+
+## 23:14 UTC — status
+- prev8 (2511–6113, final build before the director's notes): 834 of 1,802 frames. 805 frames in 72 min = 5.4 s/frame aggregate (2 processes; the rebuild and checks run alongside). Done ≈00:40 UTC.
+- Rebuild with all fixes done; desk clamp done. Full film_checks (slides) running, then the step fix and a verification check (≈00:00 UTC).
+- After that: re-render only the affected ranges on the fixed build (S2 640–712, S4/S5 891–1235, S9 1811–2161, portal ±3 at the cuts, and the step-fix and escort spans in 3600–5800). About 700 frames ≈ 1 h with both processes, after prev8.
+- ETA watched full preview + checks + MP4s + package: ≈02:30 UTC.
