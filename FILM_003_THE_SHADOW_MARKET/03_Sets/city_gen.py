@@ -620,7 +620,7 @@ if __name__ == "__main__":
     if mode == "still":
         sc.frame_set(36)
         sc.render.image_settings.file_format = "PNG"
-        sc.render.filepath = os.path.join(OUT, f"city_ews_{ver}.png")
+        sc.render.filepath = os.path.join(OUT, f"city_ews_{ver}.png" if pct != 200 else "city_ews_1080.png")
         bpy.ops.render.render(write_still=True)
     else:
         fr = os.path.join(FILM, "review", "sets_final", "_city_frames", "f_")
