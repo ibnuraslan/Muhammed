@@ -150,7 +150,7 @@ pmM = pm_scr.matrix_world; pn = (pmM.to_3x3() @ Vector((0, 0, 1))).normalized()
 ck(f0, pmM.translation + pn * 0.07, pmM.translation, 30)
 ck(f0 + 40, pmM.translation + pn * 1.6 + Vector((0.6, 0, -0.1)), pmM.translation + Vector((1.0, -2.5, -0.3)), 30)
 ck(430, (DESK.x - 0.75, DESK.y + 1.6, 1.78), (DESK.x + 0.15, DESK.y - 1.0, 1.15), 32)
-ck(520, (DESK.x + 1.9, DESK.y + 0.15, 1.35), (DESK.x + 0.05, DESK.y, 1.0), 26)
+ck(520, (DESK.x + 1.9, DESK.y + 0.15, 1.35), (DESK.x + 0.1, DESK.y - 0.7, 1.05), 26)
 ck(600, (DESK.x + 1.25, DESK.y + 0.65, 1.3), (DESK.x + 0.15, DESK.y - 0.85, 1.1), 30)
 ck(650, (DESK.x + 0.9, DESK.y - 0.75, 1.2), (DESK.x + 0.05, DESK.y - 0.18, 0.86), 35)
 bpy.context.view_layer.update()
@@ -180,7 +180,7 @@ bbn = Vector((0, -1, 0))
 ck(f0, BB + Vector((-1.5, -1.3, 0.45)), BB + Vector((-1.5, 0, 0.45)), 35)
 ck(f0 + 50, BB + Vector((-0.6, -6.0, -1.0)), BB + Vector((-0.6, 0, -1.2)), 30)
 ck(800, (210.8, -4.8, 0.55), (209.3, 1.2, 3.6), 22)
-ck(f1 - 8, (211.4, -4.2, 0.5), (209.2, 1.3, 3.4), 22)
+ck(f1 - 8, (212.4, -3.2, 0.85), (209.4, 1.3, 3.1), 25)
 
 # ================================================================== S4  ARCADE WINDOW  891-1031
 f0, f1 = L[4], L[5] - 1
