@@ -71,24 +71,38 @@ for f in range(5349, 5643, 2):
                     hits += 1; break
         if hits: res["ESCORT"].append((f, g, hits))
 
-# ---- SLIDE on every frame for each actor while rendered
-for n, r in RIGS.items():
-    events = 0; worst = 0.0; prev = {}
-    hist = {"L": [], "R": []}
-    frames = list(range(S.frame_start, S.frame_end + 1))
-    for f in frames:
-        S.frame_set(f)
+# ---- SLIDE: one pass over every frame for all actors (frame-major), then per-foot analysis
+# planted = ankle within 1 cm of its lowest height in a +-6 frame window and not rising (< 4 mm/frame);
+# a planted foot that moves > 4 mm horizontally in a frame = slide event. Jumps > 0.3 m/frame are cuts/teleports, skipped.
+# Only frames where the foot is inside the camera frame count (what the viewer can see).
+from bpy_extras.object_utils import world_to_camera_view
+F = list(range(S.frame_start, S.frame_end + 1))
+POS = {(n, s): {} for n in RIGS for s in "LR"}
+for f in F:
+    S.frame_set(f)
+    for n, r in RIGS.items():
         if not visible(n):
-            prev = {}; continue
+            continue
         for s in "LR":
             p = r.matrix_world @ r.pose.bones["foot." + s].head
-            q = prev.get(s)
-            if q is not None and abs(p.z - q.z) < 0.004 and p.z < 0.25:
-                h = (p.to_2d() - q.to_2d()).length
-                # planted: ankle low and not rising; slide if it moves while planted
-                if h > 0.004 and h < 0.5:
-                    events += 1; worst = max(worst, h)
-            prev[s] = p
-    res["SLIDE"][n] = {"events": events, "worst_mm": round(worst * 1000, 1)}
+            c = world_to_camera_view(S, S.camera, p)
+            POS[(n, s)][f] = (p.copy(), 0 <= c.x <= 1 and 0 <= c.y <= 1 and c.z > 0)
+for n in RIGS:
+    events = 0; worst = 0.0; where = []
+    for s in "LR":
+        P = POS[(n, s)]
+        for f in F:
+            if f not in P or (f - 1) not in P:
+                continue
+            p, vis = P[f]; q = P[f - 1][0]
+            if not vis:
+                continue
+            win = [P[g][0].z for g in range(f - 6, f + 7) if g in P]
+            if p.z > min(win) + 0.01 or abs(p.z - q.z) > 0.004:
+                continue
+            h = (p.to_2d() - q.to_2d()).length
+            if 0.004 < h < 0.3:
+                events += 1; worst = max(worst, h); where.append(f)
+    res["SLIDE"][n] = {"events": events, "worst_mm": round(worst * 1000, 1), "frames": sorted(set(where))[:400]}
 json.dump(res, open(OUT, "w"), indent=1)
 print("FILM_CHECKS", json.dumps({k: (v if k != "DOUBLE" else len(v)) for k, v in res.items() if k != "ESCORT"}), "ESCORT hits", len(res["ESCORT"]))
