@@ -160,8 +160,8 @@ scanner = cyl("Scanner_ring", 0.07, 0.03, (0, 0, -40), m=M_PLASTIC, verts=32, be
 lens_ring = cyl("Scanner_glow", 0.05, 0.034, (0, 0, 0), m=mat("ScanGlow", (0.1, 0.9, 1), emit=(0.2, 0.95, 1), estr=6), verts=32); lens_ring.parent = scanner
 handle = box("Scanner_handle", (0.035, 0.035, 0.13), (0, -0.0, -0.09), m=M_PLASTIC, bevel=0.008); handle.parent = scanner
 LEAD.stand(3600, LV, 180, crouch=0.0, flex=2); LEAD.arms_idle(3560)
-LEAD.walk([LV, (LV.x + 0.01, LV.y - 0.01)], 3640, 3660, stride=0.3, arms=False, yaw_fn=lambda f: 180 + (-48) * smooth((f - 3640) / 20))
-LEAD.stand(3662, LV, 132); LEAD.arms_idle(3662)
+LEAD.walk([LV, (LV.x + 0.01, LV.y - 0.01)], 3636, 3664, stride=0.3, arms=False, yaw_fn=lambda f: 180 + 138 * smooth((f - 3636) / 28))
+LEAD.stand(3666, LV, 318); LEAD.arms_idle(3666); LEAD.stand(L[23] + 2, LV, 318); LEAD.arms_idle(L[23] + 2)
 for f, hd, sm, br, sq, jw in ((3560, (0, 20), -0.6, -0.6, 0.0, 0.1), (3662, (-2, 0), -0.6, -0.4, 0.0, 0.1), (3700, (-4, -6), -0.5, -0.2, 0.9, 0.1),
                               (3790, (-6, 0), -0.8, 1.0, 0.0, 0.5), (3850, (-8, -4), -0.9, 1.0, 0.0, 0.45), (f1, (-6, 0), -0.9, 0.9, 0.0, 0.3)):
     LEAD.spine(f, flex=0, head=hd); LEAD.face(f, smile=sm, brow=br, squint=sq, jaw=jw)
@@ -173,15 +173,15 @@ scan_line = plane("Scan_line", 0.3, 0.012, (0, 0, -40), m=mat("ScanLine", (0.2, 
 # red holo panel above LEAD's head (top third of frame)
 S.frame_set(3790); bpy.context.view_layer.update()
 hd_w = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
-panel_red.location = hd_w + Vector((0.12, -0.25, 0.42)); panel_red.rotation_euler = (Vector((101.3, -1.95, 1.75)) - panel_red.location).to_track_quat('Z', 'Y').to_euler()
+panel_red.location = hd_w + Vector((-0.08, -0.22, 0.42)); panel_red.rotation_euler = (Vector((99.86, -2.36, 1.7)) - panel_red.location).to_track_quat('Z', 'Y').to_euler()
 panel_red.scale = (0.2, 0.2, 0.2); panel_red.keyframe_insert("scale", frame=3790)
 panel_red.scale = (1, 1, 1); panel_red.keyframe_insert("scale", frame=3798)
 vis_obj([panel_red], 3790, 3916)
 ck(f0, (106.8, -2.6, 1.7), (102.0, -0.4, 1.3), 24)
-ck(3662, (102.6, -3.2, 1.55), (100.5, -0.8, 1.45), 26)
-ck(3760, (101.6, -2.2, 1.6), (100.45, -0.7, 1.7), 30)
-ck(3800, (101.3, -1.95, 1.75), (100.4, -0.68, 1.95), 30)
-ck(f1, (101.2, -1.8, 1.7), (100.6, -0.2, 1.7), 30)
+ck(3662, (101.2, -3.2, 1.6), (100.3, -0.9, 1.5), 26)
+ck(3720, (99.95, -2.5, 1.66), (100.38, -0.74, 1.6), 30)
+ck(3790, (99.88, -2.38, 1.7), (100.36, -0.74, 1.78), 32)
+ck(f1, (99.85, -2.3, 1.72), (100.36, -0.72, 1.8), 32)
 
 # ================================================================== S15  THUMB: FINGERPRINT INVALID  3917-4143
 f0, f1 = L[23], L[25] - 1
@@ -478,9 +478,9 @@ vis_obj([lic_b], 4400, 4486); vis_obj([lic_f], 4345, 4399)
 # scan line sweeps the face 3700-3780
 S.frame_set(3700); bpy.context.view_layer.update()
 hz = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
-fw = Matrix.Rotation(R_(132), 3, 'Z') @ Vector((0, -1, 0))
+fw = Matrix.Rotation(R_(318), 3, 'Z') @ Vector((0, -1, 0))
 for f, dz in ((3700, 0.14), (3780, -0.08)):
-    scan_line.location = hz + fw * 0.16 + Vector((0, 0, dz)); scan_line.rotation_euler = (R_(90), 0, R_(132))
+    scan_line.location = hz + fw * 0.16 + Vector((0, 0, dz)); scan_line.rotation_euler = (R_(90), 0, R_(318))
     scan_line.keyframe_insert("location", frame=f); scan_line.keyframe_insert("rotation_euler", frame=f)
 vis_obj([scan_line], 3700, 3780)
 
