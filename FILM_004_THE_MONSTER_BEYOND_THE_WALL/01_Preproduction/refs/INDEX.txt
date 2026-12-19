@@ -1,0 +1,38 @@
+FILM_004 reference index — file -> master_plan reference number -> subject (verified visually 2026-12-19)
+Refs folder is ~39 MB: gitignored, only this INDEX is committed.
+img_00  Ref 04  Rowan direction: dark-haired boy, olive layered tunic, belt + diagonal strap, grass field
+img_01  Ref 05  Elara direction: braided dark hair, cream head covering/blouse, brown bodice
+img_02  Ref 11  Captain Varen: grey swept hair + beard, dark coat, mantle, gold insignia
+img_03  Ref 01  Forest colossus: mossy stone giant, antlers, spiral emblem (do NOT copy)
+img_04  Ref 02  Ominous giant: dark face, single luminous eye, many huge hands
+img_05  Ref 06  Armoured woman: engraved helmet, blue-grey long skirt, sword
+img_06  Ref 10  Imperial cavalry guard: dark braided hussar coat, burgundy, horse
+img_07  Ref 12  Armoured cloak guard: long muted-red cloak, blond, plate armour
+img_08  Ref 13  Veteran mounted guard: long hair, scale armour, caparisoned horse (cross insignia - replace)
+img_09  Ref 14  Rugged convoy worker: tan layers, rust sash, staff, wrapped boots
+img_10  Ref 15  Experienced stable worker: pale lace-up tunic, pouches, beard, staff
+img_11  Ref 16  Younger stable worker: grinning youth, pale tunic, guards behind
+img_12  Ref 17  Merchant/tradesman: cream shirt, red-brown leather apron
+img_13  Ref 18  Affluent merchant/supervisor: cream coat with dark-red edging
+img_14  Ref 19  Prosperous travelling merchant: high wrapped collar, cream, burgundy sash
+img_15  Ref 20  Formal logistics attire: cream coat, navy collar + asymmetric cape, brass
+img_16  Ref 07  Modest working woman: cap, slate-blue dress, shawl, apron
+img_17  Ref 08  Expressive civilian woman: arms raised, laughing, dark dress
+img_18  Ref 09  Market woman with basket: braids, cream blouse, dark bodice
+img_19  Ref 21  Prisoner: long dark hair, beard, olive/teal, iron chains
+img_20  Ref 22  City massing/skyline: circular city, pale towers, terracotta roofs
+img_21  Ref 23  Commercial street: awnings, canal, greenery
+img_22  Ref 24  Lower-city marketplace: timber-plaster facades, stalls, crowd
+img_23  Ref 27  Monumental imperial architecture: pale masonry, gold statue, red banners
+img_24  Ref 25  Public-square layout: aerial square, fountain, stalls
+img_25  Ref 29  Monumental gate from the city: layered arches, deep shadow ("South Gate")
+img_26  Ref 30  Ceremonial gateway approach: arches, gold accents, autumn trees
+img_27  Ref 31  Exterior colossal wall: single gate, mountains, causeway
+img_28  Ref 26  Imperial stable courtyard: oversized sloping roofs, red accents (cliff/snow ignored)
+img_29  Ref 32  Immense tree + valley scale
+img_30  Ref 33  Forest floor encounter: tall trunks, shallow water, giant creature, small figure
+img_31  Ref 34  Painterly forest colour: red canopy, mist, waterfall
+img_32  Ref 35  First creature reveal staging: giant in shadow, figures in red light
+img_33  Ref 36  Forest monument: carved monolith, ruined pillars, figure
+img_34  Ref 03  Vertical exile settlement: stacked red-brown timber towers on rock
+img_35  Ref 28  Convoy carriage: multi-axle timber wagon (elephants = scale only)

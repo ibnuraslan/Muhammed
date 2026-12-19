@@ -1,0 +1,19 @@
+# FILM_004 Tripo text_to_model, hd v3.1-20260211, texture detailed (4K), delight — submitted 2026-12-19
+# Prompts: see 01_Preproduction/design_briefs.txt (TRIPO PROMPT lines). Shared crest: closed fortress gate under a half sun, 7 rays.
+rowan          01a29071-5b40-7e1f-b05e-7bbb1951029a  key f004-rowan-v1
+elara          01a29071-5e8f-72d2-b387-80fffa632910  key f004-elara-v1
+varen          01a29071-61c5-7cb8-9d17-1c92b15a8368  key f004-varen-v1
+guard_gate     01a29071-6557-7734-9ccd-c240dd4cb826  key f004-guard-gate-v1   (the bitten guard)
+guard_cavalry  01a29071-68dd-7c7e-bac2-1d52be10a941  key f004-guard-cavalry-v1
+guard_veteran  01a29071-6c9c-7502-8c97-50226e8b2a81  key f004-guard-veteran-v1 (convoy guard)
+beast_a        01a29071-ac6b-7d64-9c09-7cc2abadd22b  key f004-beast-a-v1  (gaunt stone/bark, branch crown, 1 big eye + 1 scarred)
+beast_b        01a29071-afa8-7a1a-bdfa-11baf2121dc5  key f004-beast-b-v1  (rock-outcrop gorilla mass, single central eye)
+beast_c        01a29071-b348-719a-8dc3-eb98dfb9fa78  key f004-beast-c-v1  (thin hollow-chest colossus, two eyes)
+elara_v2       01a29076-10b4-7420-a4e4-ebfd2459f06a  key f004-elara-v2  (v1 read as a teenager; v2 more mature, flour prints)
+# model ids: rowan 01a29072-9562-799e-880a-720057707a0f | elara_v2 01a29077-2df9-7f1d-80d8-cbc4ad380263
+#   varen 01a29074-c0f1-7679-9a07-86598da4cdf1 | guard_gate 01a29074-d5a4-7690-b079-729c33ccea40
+#   guard_cavalry 01a29074-bb64-7ded-b753-33b079f771f7 | guard_veteran 01a29075-3429-7d84-9b60-39c7f98ce456
+#   beast_a 01a29073-4d17-7273-beb7-d1691b511dae | beast_b 01a29075-577e-7cb1-a76f-a4583733321d | beast_c 01a29075-2f3c-75f7-89fe-632e64f374c4
+#   elara v1 01a29072-af20-72d1-9ca0-cad369b63e56 (rejected)
+# GLB exports at 1024 textures (review only) -> raw/<name>.glb (decoded, gitignored). Re-export 4K for production.
+# Review: review/characters_v1.png. Chosen: rowan, elara_v2, varen, 3 guards; beast A recommended (director to pick).

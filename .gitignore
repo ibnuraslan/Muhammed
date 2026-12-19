@@ -15,3 +15,7 @@ FILM_003_THE_SHADOW_MARKET/03_Sets/props/
 FILM_003_THE_SHADOW_MARKET/03_Sets/tex/
 FILM_003_THE_SHADOW_MARKET/03_Sets/assets_dl/
 FILM_003_THE_SHADOW_MARKET/review/sets_final/_city_frames/
+
+# FILM_004: refs (~39 MB, user-supplied) and raw Tripo exports
+FILM_004_THE_MONSTER_BEYOND_THE_WALL/01_Preproduction/refs/*.png
+FILM_004_THE_MONSTER_BEYOND_THE_WALL/02_Characters/raw/

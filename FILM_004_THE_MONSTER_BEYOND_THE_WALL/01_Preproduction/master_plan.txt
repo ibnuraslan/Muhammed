@@ -1,0 +1,820 @@
+VEYR | Master film plan | Development draft
+Production status: All eight scenes are drafted. Scene 01 is the revised opening; Scenes 02–03 are content-approved with the user’s edits; Scenes 04–08 are current working versions. All shot timings and camera specifications remain provisional until detailed review and animatic testing. Next phase: visual development and reference collection. Keep this master tab as the source of truth for shared facts and update individual scene tabs after review.
+Film identity
+Genre: Dark fantasy, emotional thriller, social commentary.
+Format: YouTube landscape, 16:9. Initial target runtime was approximately 3 minutes; the eight developed scenes now suggest approximately 4 minutes 10 seconds to 4 minutes 35 seconds before animatic testing. No narrator. Dialogue only where needed; visual storytelling, physical action, atmosphere and incidental interactions are essential.
+Art direction: Original painterly stylized 3D animated cinema. Restrained monumental architecture; distinct character silhouettes and recognizable facial anatomy; hand-crafted texture and deliberate lighting. Arcane and Blue Eye Samurai are quality inspirations, not assets or designs to copy.
+Creative objective: Begin with urgency and fear, build suspense about the creature, reverse the audience’s assumptions about it, and deliver an emotional ending. Strong retention is an ambition, not a measured or guaranteed outcome.
+Story premise
+An imperial civilization has lived behind an enormous wall for generations. Its citizens believe an immortal creature inhabits the forest outside. People sentenced to exile are abandoned beyond the gate and presumed dead. Once a month, the empire leaves large quantities of food at an old monument in the wilderness, believing the tribute keeps the creature from attacking the city.
+Rowan, a young stable boy, sees his mother Elara exiled for stealing food. He forces his way through a crowded square; Captain Varen allows them a brief, painful goodbye before the gates close. Elara urges him to eat the bread hidden at home. Rowan notices the monthly tribute convoy, retrieves a discarded loaf, uses his knowledge of the stables to hide among the supplies, and travels beyond the wall. The beast collects the offering, catches Rowan when he falls, and carries him to a hidden refugee settlement. There, he discovers that the creature feeds and protects the empire’s outcasts, including his mother. A later exile repeats the opening situation, but Rowan now arrives with the creature to welcome the frightened prisoner.
+World and environments
+Imperial city. An enormous prosperous civilization, with distinct government, residential, commercial and service areas. Monumental, clean architectural silhouettes, weathered pale limestone, dark tiled roofs, rectangular columns and restrained bronze accents. It should feel historically layered rather than like a generic fantasy village. Advanced construction and organized institutions may be present without excessive futuristic decoration. Specific city layout, culture and history remain to be designed. The new skyline reference emphasizes large-scale district geometry, pale monumental landmarks and dense terracotta-roofed neighbourhoods; the civic architecture reference emphasizes long vertical bays, stepped masonry, sculptural accents and red banners. Use these as architectural language alongside the earlier two elevated upper-class districts connected by monorail above a cramped, shadowed lower city, not as a literal circular-city replacement. Market references supply varied textile awnings, lived-in façades and street life.
+Outer gate and public square. An imposing stone wall with integrated watchtowers, a wide iron gate, colossal imperial statues and a relief depicting the ruler defending citizens from a monstrous beast. The main square includes food stalls, carts, workshops, nearby homes and a small administrative station. Citizens come to witness the exile; ordinary business continues at the edges. Paving stones are worn by centuries of carts; shallow puddles, scattered grain, fallen leaves and pigeons make the place lived-in. A suggested 80-metre wall height is a design proposal, not locked. The new market and public-square images establish layered stalls, street activity, banners and clear spatial organization for crowd blocking. Stage the central gate approach around the established monumental wall, not a generic village plaza. Tribute convoy vehicle reference: large, covered, multi-wheel timber wagon with a functional load compartment; design around the concealment, gate passage and creature-lifting beats, retaining horse traction unless revised. Gate references establish immense layered stone arches, buttresses, pale sunlit masonry, deep shaded passages and a continuous monumental outer wall with a visually dominant gate. User clarification: the formerly assigned cliffside building image instead inspires the imperial stable courtyard, with oversized sloping timber roofs, muted-red details, galleries and covered functional spaces; design horse stalls, tack and feed storage, loading bays and wagon turning space. Exact snow/cliff site and ornamental details are not requirements.
+Wilderness. The road beyond the wall is old and neglected. Ancient monuments, cracked paving, enormous trees, irregular roots, damp vegetation and the remains of earlier civilization disappear into mist. Mystery comes from the scale and concealment, not from clutter. The old monument is where the food offerings are abandoned. New wilderness references establish immensely tall trees, broad atmospheric depth, moss and shallow water, layered trunks, huge overhanging branches and optional warm foliage accents against cool mist. Frame the first creature encounter with concealed scale and selective light. The selected monument reference establishes a weathered central carved monolith, surrounding ruined pillars, broken ceremonial paving, moss and vines in a forest clearing. Develop original symbolism and sufficient space for convoy access, tribute unloading and the creature’s arrival; exact architecture, scale and origin remain open.
+Hidden settlement. A vertical exile civilization integrated into steep rock formations, following the user’s selected architectural reference: tall, layered timber-and-stone dwellings, tiered roofs, red-brown structural timber, pale cliffs, bridges and walkways. Build a coherent, lived-in community with practical homes, workshops, communal cooking and food distribution spaces, water, storage and circulation routes. Design a large clear arrival area and creature-scale paths below the high dwellings. Its tallest roofline should align approximately with the standing creature’s head. Warm lantern light and human activity contrast with the surrounding wilderness and oppressive imperial city. Exact layout and construction design remain open.
+Main characters: working identities
+Rowan — protagonist
+13-year-old palace stable boy. Resourceful, quick, physically small enough to navigate the crowd, impulsive when frightened and fiercely attached to his mother. His opening shows urgency and improvisation before exposition. User-selected visual reference: expressive eyes, strong eyebrows, tousled dark hair, youthful distinctive face and lean build; dark earth-toned layered hooded tunic, leather belt and diagonal strap. Develop worn stable clothes, practical boots and muddy hems. Translate the reference into an original stylized 3D character; exact facial anatomy, proportions and wardrobe are not finalized.
+Reference search terms: medieval stable boy character concept; stylized fantasy street boy concept; historical working-class child costume; painterly 3D young adventurer; animated film child character silhouette exploration; expressive stylized facial anatomy.
+Elara — mother
+A palace kitchen worker sentenced to exile for stealing food. Affectionate, exhausted and emotionally restrained, trying to protect Rowan even as she is forced away. User-selected reference: dark braided hair, soft facial features, light head covering and practical cream-and-earth-toned working garments. Develop a mature, distinctive face appropriate to Rowan’s mother, with natural tiredness, warmth and a flour-stained apron. Retain the faded red scarf as a visual identifier. Exact design remains open.
+Reference search terms: medieval kitchen servant costume; historical working-class mother character art; stylized female villager concept; weathered feminine face character study; layered rural clothing; painterly animated film woman character design.
+Captain Varen — imperial officer
+A veteran officer responsible for the exile procedure and tribute convoy. Calm, authoritative and professional, with possible subtle discomfort at the separation. User-selected captain reference: swept-back grey hair, full grey beard and moustache, weathered angular face, heavy brows, broad commanding silhouette and dark formal military coat with restrained bronze/gold rank decoration and a substantial shoulder mantle. Develop his own original facial anatomy, rank insignia and imperial crest, and distinguish him from the ordinary guards. He is not the guard who grabs Rowan in the crowd.
+Reference search terms: aristocratic military officer concept; stylized veteran commander; Byzantine-inspired military clothing; historical ceremonial officer uniforms; asymmetric imperial military costume; distinctive military character silhouette.
+The Hollow Beast — guardian
+An ancient, humongous colossus with an ominous first silhouette and later behaviour that communicates patience, intelligence, exhaustion and compassion. User-selected visual direction combines the massive stone/bark-like form, moss and natural growth of a forest colossus with the unsettling sculptural face, luminous eye and immense hands of a darker creature reference. Its head should reach the roofline of the tallest dwelling in the exile civilization when standing at settlement ground level. Retain old injuries and broken imperial restraints; the creature never speaks. Exact eyes, horns, limb anatomy, absolute height, locomotion and final silhouette remain to be designed. Do not copy either reference’s distinctive markings or exact forms. The new encounter image is for cinematographic staging only: immense partially obscured silhouette, selective facial lighting and strong contrast with human figures, without adopting its unrelated creature anatomy or science-fiction props.
+Reference search terms: ancient forest colossus creature concept; uncanny benevolent giant; eldritch guardian creature; asymmetrical organic monster anatomy; long-limbed humanoid forest creature; expressive nonhuman eyes; ancient chained giant; creature silhouette exploration.
+Secondary cast
+Imperial guards of different ages and temperaments, ranging from refined cavalry coats to armoured cloak guards and rugged veteran mounted guards. Unify them with a consistent dark palette, original imperial crest and believable rank/assignment distinctions. Other characters: horse owner/wealthy merchant; offended woman and amused friend; vegetable merchant; roasted-nut vendor; imperial clerk (background only); prisoners; elderly prisoner and assisting woman; stable workers and convoy drivers; refugees, children, former palace guard, elderly musician, carpenter and community caregivers. Vary silhouettes, posture, faces, clothes and actions. Horses, pigeons and other animals need independent behaviour. The seven new convoy, stable and merchant reference images establish layered practical workwear, worn boots, straps and varied body types, contrasted with better-tailored merchant and logistics attire. Specific assignments are provisional and detailed in the Visual References & Inspiration subtab.
+Reference searches: historical civilian character lineup; fantasy crowd costume design; medieval merchant character sheets; working-class costume exploration; refugee character visual development; asymmetrical stylized character shape language.
+Scene index
+01 — The Sentence: Rowan races through the streets and a dense crowd, crawls between a woman’s legs and under a horse, escapes a guard, recognizes his mother and calls out. Scene ends with Elara turning; full shot approval pending.
+02 — The Last Goodbye: Varen permits a brief reunion, Elara tells Rowan where to find bread at home, the gates close, and the offering convoy gives Rowan a way to follow. Content approved, timing and camera details provisional.
+03 — The Offering: Rowan retrieves the discarded bread, uses his familiar stable duties to approach the tribute convoy, hides beneath its canvas, and travels beyond the gate. Content approved with the unnecessary loaf close-up removed; timing provisional.
+04 — Beyond the Wall: The convoy reaches the old monument, workers retreat when the creature approaches, and Rowan remains hidden as the creature lifts the final carriage. Current working version; timing provisional.
+05 — The Creature: The beast catches Rowan as he falls, carefully returns him to the carriage, and travels toward mysterious warm lights. Its call is answered by a bell. Current working version; timing provisional.
+06 — The Revelation: The creature brings Rowan and the offerings to a hidden settlement; villagers welcome it, and Rowan reunites with Elara and gives her the loaf. Current working version; timing provisional.
+07 — The Other Side: Elara explains the scouts’ rescue; Rowan discovers the imperial crest on the beast’s restraints, helps a caregiver and touches its hand without fear. Current working version; timing provisional.
+08 — The Next Exile: Several weeks later, Rowan welcomes a new exile alongside the creature and offers him bread; the final view reveals the hidden settlement. Current working version; timing provisional.
+Continuity and story logic
+The empire’s public narrative is that the creature is a lethal threat; the monthly tribute is intended to keep it away. The creature uses the supplies to sustain refugees. Scene 07 reveals that the empire once held it in chains; a matching imperial crest provides visual evidence. The settlement’s scouts watch the forest road for the newly banished. Decide how the creature escaped, whether senior officials know the full truth, and how the settlement has remained concealed; these questions are not resolved.
+Elara’s bread theft contrasts with the enormous monthly food tribute; Rowan retrieves a discarded loaf and brings it to her in Scene 06. Elara retains her faded red scarf through the exile and reunion. The creature’s call is answered by the settlement bell. Its hand becomes a recurring symbol, first threatening and later protective. The guards’ imperial crest must be established in the opening scenes to match the crest on the creature’s iron restraint in Scene 07.
+The opening must start in Rowan’s POV, already running. The rejected administrative stamp opening must not return. Preserve the user’s specified woman, horse, guard and hand-bite sequence. The reason Rowan is late, exact crowd geography, and the precise moment the gate closes must be locked in the scene plan. The horse owner and guard are having a normal conversation before Rowan interrupts it.
+VEYR scene-development standard
+Develop one scene at a time. Review it with Muhammed before treating it as approved. Do not rely on an outline as a production script. For each scene, establish purpose, start/end state, geography, environment, background population, character motivations, props, colour/light, dialogue and sound design. Then break it into individual shots with intended screen time, camera placement/height/angle, lens, movement, composition, foreground/midground/background action, facial expressions, body mechanics, lighting, sound and transition. Track continuity between shots and scenes. Develop story-specific assets, storyboard and animatic only after the scene’s direction is agreed.
+Background people should have their own activities and reactions. Not everything needs dialogue, and additional detail need not increase runtime if it is occurring simultaneously. Do not overload a short shot with more sequential actions than fit; test timings in an animatic.
+Open creative decisions
+Final designs of the four protagonists and the supporting cast; city geography and monumental gate; exact creature anatomy and backstory; empire’s laws, propaganda and knowledge of the refugees; final title design; visual reference boards; precise shot-by-shot camera choreography; music and sound motifs; production difficulty and final runtime. 
+Next work: collect character and environment references in the Visual References & Inspiration subtab, with each image labelled by subject and the design qualities it contributes. Develop original character and environment designs from the approved reference direction. Then return to each scene for exact shot-by-shot cinematography, blocking, storyboard and animatic review.
+SCENE 01 — THE SENTENCE
+Current working draft | Opening revised after user feedback
+Status: In development. The revised POV opening is the current working direction; additional camera and staging detail is still required. Preliminary duration: about 23 seconds, to be tested in an animatic. Scene 01 ends when Rowan recognizes his mother and screams, “MOTHER!” The previous continuation has been removed.
+Scene objectives and geography
+Start immediately in motion from Rowan’s perspective. Make the viewer feel his urgency without explaining why. The streets narrow into a busy civic square. The crowd becomes progressively denser toward the security boundary and gate. The horseback merchant and guard occupy the edge of that boundary. Rowan must navigate obstacles and ordinary human activity before he finally recognizes Elara. Establish the immense gate when he reaches the front. End on Rowan calling out and Elara turning.
+Imperial Outer Gate, early morning. The approximately 80-metre wall height is provisional. Weathered pale limestone, integrated watchtowers, colossal statues, dark tiled roofs, iron gate and subtle bronze fittings. A broad paved square is surrounded by shops, workshops and residences. Cart tracks, uneven paving, puddles, leaves, pigeons, scraps of grain, nearby market stalls and citizens create evidence of daily life. Beyond the gate, an abandoned road leads into a dark forest. Sunlit city versus cool wilderness. 
+Cast and choreography
+Rowan: worn stable clothing, muddy boots, urgent breathing; reacts to obstacles with quick decisions.
+Elara: kitchen clothes, flour-stained apron, faded red scarf (proposed), attempts to stay composed while being exiled.
+Captain Varen: supervises the exile near the gate, occasionally glances at what happens.
+Imperial guards at the crowd and gate: distinct ages, temperaments and posture. The guard who grabs Rowan near the horse interrupts an ordinary conversation with the horse owner; confirm casting later.
+Horse owner: wealthy merchant conversing with a guard, distracted from Rowan until the disruption.
+Horse: large black horse, chewing quietly while stationary, reacts distinctly to Rowan crawling underneath.
+Vegetable merchant, crate-carrying worker, offended woman, her gossiping friend, roasted-nut vendor, fruit merchant, curious child, other citizens, elderly prisoner, assisting prisoner, a stable worker, pigeons, carriages.
+Revised opening — current working screenplay
+00:00–00:04 — Through the streets
+The film begins from Rowan’s first-person perspective. He is already running. His breathing is heavy and irregular; his hands enter the frame as he pushes past pedestrians. A man carrying vegetables narrowly avoids colliding with him; several vegetables fall onto the pavement.
+MERCHANT: “Oi! Watch where you’re going!”
+Rowan continues running. A carriage crosses his path; he changes direction, squeezes between its rear wheel area and a stack of wooden barrels, and emerges into the enormous public square. The imperial wall dominates the skyline above the rooftops. A vast ceremonial bell echoes.
+Camera development proposal: child-height first-person tracking camera (around 1.35–1.5 m, adjust to final Rowan height), wide 24–28 mm equivalent. Controlled head bob, quick lateral movement and clear sightlines rather than nauseating shake. Pass close foreground bodies, then widen the view as the square opens. Test the obstacle sequence and dialogue for readability; the four-second timing is a placeholder.
+00:04–00:08 — The crowd
+Hundreds of citizens gather outside the imperial gates to witness the banishment. Some stand on wooden crates; others watch from upper windows. A vendor sells roasted nuts along the crowd’s edge. Rowan pushes between two men, but the bodies become progressively more compressed.
+ROWAN: “Let me through!”
+Nobody moves. An elegantly dressed woman is gossiping with another woman. Rowan crouches and squeezes between her legs, catching the hem of her dress. She jumps and screams.
+WOMAN: “YOU LITTLE CREEP!”
+Her friend bursts into laughter. Rowan emerges and continues without looking back.
+Camera development proposal: start in POV with obstructing shoulders and arms; dip rapidly as Rowan crouches. Brief external low-angle cut on the woman’s startled reaction if needed, then resume Rowan’s forward movement. Keep the staging comedic rather than voyeuristic. Foreground dress fabric momentarily occludes the lens; clear the frame as he escapes.
+00:08–00:13 — The horse
+A large black horse stands beside imperial guards. Its owner, a wealthy merchant, is engaged in a normal conversation with one of the guards.
+MERCHANT: “Any moment now, I suppose?”
+GUARD: “Once the bell sounds again.”
+Rowan cannot navigate around the horse. He gets onto his hands and knees and crawls beneath its belly. The camera briefly leaves his perspective. The horse stops chewing, slowly lowers its head and watches him emerge. Its ears turn backwards, nostrils flare, and it releases an irritated snort. Rowan looks up. For a brief moment they stare at one another. The horse swings its head away in annoyance.
+Camera development proposal: begin at Rowan’s eye level as horse and crowd block the route; transition to a near-ground side three-quarter angle for his crawl, then reverse to a child-height low angle looking up at the horse’s face. Capture the merchant and guard in the middle ground before Rowan disrupts their conversation. The animal’s reaction is funny because it is subtle and independent, not exaggerated cartoon acting.
+00:13–00:18 — The guard
+Rowan begins to stand. A gloved hand suddenly grabs the back of his clothing. The imperial guard lifts him partially off the ground.
+GUARD: “You filthy little rat! What are you doing here?”
+Rowan kicks and struggles. The merchant steps backwards, guarding his expensive clothing from Rowan’s muddy boots.
+MERCHANT: “Good heavens!”
+The guard tries to reposition his grip. Rowan bites his hand.
+GUARD: “ARGH! YOU LITTLE—”
+The guard releases him. Rowan lands awkwardly, almost falls, and sprints away. The horse watches him disappear before returning to chewing.
+Camera development proposal: tight three-quarter medium framing from Rowan’s side, keeping the guard’s arm, Rowan’s struggle and horse owner’s reaction readable. Brief close shot of the release, then a short low tracking move as Rowan runs. Keep the bite non-graphic and avoid making the sequence unnecessarily lengthy.
+00:18–00:23 — The revelation
+Rowan finally breaks through the crowd. The camera changes to a wide shot from behind him. For the first time, the sheer scale of the imperial gate is revealed. Towering statues overlook the square. Soldiers line the entrance; several prisoners are being escorted into the wilderness. Crowd conversations gradually quieten.
+Rowan scans the prisoners: an elderly man, a limping woman, a terrified young prisoner. Then he recognizes the faded red scarf around his mother’s shoulders. Everything else becomes momentarily irrelevant.
+ROWAN: “MOTHER!”
+Elara abruptly turns.
+Camera development proposal: wide behind Rowan, low enough to preserve the wall’s monumental scale; follow his gaze with a tighter long-lens view compressing the distant prisoners. Use the faded red scarf as a readable visual anchor. Cut to Elara’s recognition; music may enter here for the first time.
+Sound, colour and animation
+Opening without a score: Rowan’s breathing and pounding footsteps, passing conversations, falling vegetables, wheel squeak, fabric movement, marketplace bustle, roasted-nut vendor, bell, horse chewing and snorting, guard’s frustrated voice, crowd changes as the gates loom. A restrained emotional score may begin when Rowan recognizes Elara.
+Colour direction: warm weathered limestone; slate grey and cold forest green beyond the gate; faded red scarf as a controlled point of colour. Morning light with meaningful shadows, no overuse of gold. Character movement includes natural cloth, feet reacting to puddles, individual crowd reactions and horse behaviour.
+Asset checklist and outstanding work
+Imperial wall, gate, square and surrounding modular buildings; statues; crowded marketplace, vegetable stall, crates, barrels, carriage, horse tack, ropes, guards’ outfits, civilian wardrobe variety, prisoner costumes, red scarf, pigeons, horses and background characters; animation of running, crowd responses, horse, guard restraint, sound layers, cloth and environmental effects.
+Outstanding: precise shot list and frame-by-frame blocking, physically plausible gate/crowd layout, exact timings, dialogue revisions, character and location designs, storyboard and animatic. Proposed camera/lens values are suggestions rather than approved specs. Scene 01 ends when Rowan recognizes Elara and calls out. The following encounter belongs to the next scene and must be developed separately.
+SCENE 02 — THE LAST GOODBYE
+Content approved | Shot timings and camera specifications provisional
+Location: Imperial outer gate. Time: Immediately after Scene 01. Estimated duration: 40–45 seconds. Atmosphere: The urgency and brief humour of the opening gradually give way to emotional tension.
+SHOT 01 — 00:00–00:04
+Camera: Medium close-up from Elara’s front-right side, approximately shoulder height, 65 mm lens.
+Elara abruptly turns upon hearing Rowan’s voice.
+Behind her, another prisoner nearly bumps into her as she stops walking.
+PRISONER: “Keep moving!”
+An imperial soldier standing beside Elara places his hand against her shoulder, attempting to move her forward.
+She ignores him.
+Her eyes search through the crowd until she catches sight of Rowan running towards her.
+ELARA: “Rowan?”
+Cut to Rowan approaching the security perimeter.
+His clothes are covered in dirt, his hair is dishevelled, and one of his sleeves has been partially torn during his encounter with the guard.
+SHOT 02 — 00:04–00:09
+Camera: Low lateral tracking shot, moving alongside Rowan, approximately one metre above ground, 35 mm lens.
+Rowan rushes between two imperial soldiers.
+One soldier immediately catches him by the arm.
+Behind them, the guard Rowan previously bit emerges from the crowd, angrily examining his hand.
+GUARD: “THAT LITTLE FUCKER BIT ME! GRAB HIM!”
+Captain Varen, standing beside the gate, turns towards the commotion.
+Rowan continues struggling.
+ROWAN: “That’s my mother!”
+Varen looks towards Elara, then back at Rowan.
+He raises two fingers towards the soldiers.
+VAREN: “Let him through.”
+The guard who was bitten looks genuinely offended.
+SHOT 03 — 00:09–00:14
+Camera: Positioned behind Elara, slightly above her shoulder. Rowan runs towards the camera. As he reaches her, the camera moves gently around them.
+Elara kneels just before Rowan throws himself into her arms.
+The force of his arrival momentarily pushes her backwards.
+She holds him tightly.
+Behind them, prisoners continue walking through the enormous gateway. An elderly prisoner glances towards the reunion before lowering his eyes and continuing.
+In the background, a little girl standing beside her father asks a question.
+LITTLE GIRL: “Papa, what’s going to happen to them?”
+Her father doesn’t answer. He quietly removes her from his shoulders.
+The crowd continues murmuring.
+SHOT 04 — 00:14–00:21
+Camera: Intimate two-shot at Rowan’s eye level, with shallow depth of field, 85 mm lens.
+Elara pulls herself slightly away from Rowan.
+She notices mud across his face.
+Despite everything happening around her, she instinctively begins cleaning his cheek with her thumb.
+ELARA: “Look at you. What have you been doing?”
+Rowan struggles to speak through his breathing.
+ROWAN: “I’m coming with you.”
+Elara’s expression changes.
+Her thumb stops moving.
+ELARA: “No.”
+ROWAN: “But—”
+ELARA: “Listen to me, Rowan.”
+She holds his face between her hands.
+Her voice becomes quieter.
+ELARA: “There’s bread beneath the blue bowl at home. Don’t forget to eat.”
+This subtly connects her crime to her love for her son, without an explanatory speech.
+SHOT 05 — 00:21–00:27
+Camera: Medium shot from behind Rowan, with Elara in the foreground and Captain Varen approaching behind her.
+Varen examines the remaining prisoners entering the gateway.
+VAREN: “It’s time.”
+Elara closes her eyes briefly.
+Rowan immediately tightens his arms around her.
+She gently attempts to separate herself from him, but he refuses to let go.
+Varen signals to a soldier standing nearby.
+The soldier carefully takes hold of Rowan.
+ELARA: “Be brave, my darling.”
+She kisses his forehead.
+As the soldier pulls Rowan backwards, Elara stands.
+Her expression finally breaks.
+However, she quickly turns away so Rowan cannot see her crying.
+SHOT 06 — 00:27–00:34
+Camera: Wide composition from within the city, using a 24 mm lens. Rowan occupies the foreground, while Elara walks towards the dark wilderness in the distance.
+The great ceremonial bell sounds again.
+A worker high above the entrance begins operating the gate mechanism.
+Two massive chains begin moving.
+Dust falls from between the ancient stone joints.
+A nearby street merchant quickly moves his cart away from the machinery.
+The prisoners continue down the abandoned road.
+Elara looks over her shoulder one last time.
+Rowan tries to call out, but his voice is drowned beneath the grinding iron.
+The enormous gates slowly close.
+As the gap narrows, the camera cuts to a close-up of Rowan’s eyes, reflecting the disappearing strip of daylight.
+The gates meet.
+Silence.
+SHOT 07 — 00:34–00:39
+Camera: Static medium-wide shot from Rowan’s side.
+The guard releases Rowan.
+The crowd begins dispersing around him.
+The woman he crawled underneath earlier continues complaining to her companion, walking past without recognizing him.
+A merchant packs away his stall.
+Two soldiers exchange jokes while returning to their stations.
+Rowan remains motionless.
+An enormous supply carriage suddenly rolls across the foreground, momentarily obscuring him completely.
+A wooden crate on the carriage contains dozens of freshly baked loaves of bread.
+One falls onto the ground.
+A worker notices it, shrugs and continues walking.
+SHOT 08 — 00:39–00:45
+Camera: Close-up of the discarded loaf, followed by a slow upward tilt towards Rowan.
+Rowan stares at the bread lying beneath the carriage wheels.
+A second carriage passes, loaded with vegetables, grain and enormous barrels.
+Nearby, Captain Varen speaks to a convoy supervisor.
+VAREN: “Have the offerings ready before noon.”
+SUPERVISOR: “Yes, Captain.”
+Rowan looks towards the supply carriages.
+Then towards the imperial gate.
+His breathing gradually steadies.
+For the first time since arriving, his expression changes from helplessness to determination.
+Cut to Scene 03 — The Offering.
+Continuity and creative decisions
+Varen permits a brief farewell rather than being a one-dimensional cruel officer. Elara’s question about food and her instruction about the bread establish her relationship with her son through an ordinary concern. The discarded bread juxtaposes her sentence with the wealth of the tribute convoy. Rowan’s route beyond the gate follows from observing the convoy rather than a coincidence. The opening scene's guard returns, with the dialogue corrected to a much harsher line at the user's request. The scene’s shot timings, lens choices and blocking remain provisional until an animatic tests the compressed dialogue, performances and movements.
+SCENE 03 — THE OFFERING
+Content approved with requested cut | Shot timings and camera specifications provisional
+Estimated duration: 40 seconds. Location: Imperial supply yard, adjacent to the outer gate. Atmosphere: Suspense, ordinary working life and growing determination.
+Environmental design
+The supply yard is a large enclosed courtyard adjacent to the imperial stables. Three enormous covered carriages are being loaded with supplies.
+Workers carry vegetables, sacks of grain, barrels, baskets of bread and cages containing live chickens.
+Horses stand beneath wooden shelters. Leather harnesses hang from the walls. A blacksmith works in the corner, while two stable workers argue over a damaged carriage wheel.
+This is Rowan’s workplace. He knows the people, horses and daily routines.
+That familiarity is what allows him to approach the convoy without immediately attracting suspicion.
+SHOT 01 — 00:00–00:04 — The discarded bread
+Camera: Ground-level extreme close-up, 50 mm lens, approximately 15 centimetres above the pavement.
+Continuing directly from Scene 02, the carriage wheel rolls past the discarded loaf of bread.
+Rowan’s hand enters the frame.
+He picks it up, brushes away the dirt, wraps it inside a small piece of cloth and places it inside his coat.
+Rowan glances towards the supply carriages disappearing into the adjoining courtyard.
+He immediately follows them.
+Sound: Carriage wheels, horse hooves, distant conversations and footsteps. No dialogue.
+SHOT 02 — 00:04–00:09 — The supply yard
+Camera: Wide tracking shot from behind Rowan’s left shoulder, 24 mm lens. The camera gradually rises as he enters the courtyard, revealing the scale of the operation.
+Rowan enters through an open archway.
+A worker carrying a heavy sack passes close to the camera, momentarily obstructing the frame.
+Beyond him, dozens of workers are preparing the offerings.
+Two men struggle to lift a barrel onto a carriage.
+A woman counts baskets of vegetables while an impatient worker waits beside her.
+A chicken escapes from its cage and runs beneath a carriage.
+WORKER: “Oh, for fuck’s sake!”
+He drops what he’s carrying and runs after it.
+Another worker laughs.
+SECOND WORKER: “Careful! That one’s faster than you!”
+Rowan makes his way through the activity.
+An older stable supervisor suddenly recognizes him.
+SUPERVISOR: “ROWAN!”
+Rowan stops.
+SHOT 03 — 00:09–00:15 — Back to work
+Camera: Medium two-shot from the side, 50 mm lens. The stable supervisor dominates the foreground, while the loading operations remain visible behind Rowan.
+The supervisor approaches, holding a partially repaired leather harness.
+SUPERVISOR: “Where the bloody hell have you been? Harness the mare. We’re leaving shortly.”
+He thrusts the harness towards Rowan and immediately turns away to shout at another worker.
+Rowan looks down at the harness.
+Then towards the carriage.
+An idea begins forming.
+He approaches an elderly brown horse standing beside the final supply carriage.
+The horse recognizes him and gently nudges the side of his face.
+For the first time since his mother’s departure, Rowan almost smiles.
+ROWAN: “Hello, girl.”
+He begins attaching the harness.
+While working, his eyes repeatedly move towards the supplies being loaded behind the horse.
+SHOT 04 — 00:15–00:21 — The imperial orders
+Camera: Long-lens shot, 85 mm, filmed through a narrow gap between the carriage and the horse’s neck. Rowan remains partially visible in the foreground, while Captain Varen speaks in the middle distance.
+Captain Varen enters the courtyard accompanied by two imperial guards.
+The convoy supervisor approaches him.
+A worker carrying vegetables immediately steps aside to allow them through.
+VAREN: “Leave the offerings at the old monument. I want every man back within these walls before nightfall.”
+CONVOY SUPERVISOR: “And if the creature arrives before then?”
+Varen briefly looks towards him.
+VAREN: “Then I suggest you pray.”
+He walks away.
+The supervisor exhales slowly.
+Rowan overhears the entire conversation.
+His hands momentarily stop working.
+The audience now understands that the soldiers fear travelling beyond the wall themselves.
+SHOT 05 — 00:21–00:27 — Rowan disappears
+Camera: Elevated three-quarter angle from behind the supply carriage, approximately 2.5 metres above ground, 35 mm lens.
+Rowan completes the harness and briefly strokes the horse’s neck.
+Workers finish loading the final sacks of grain.
+The supervisor calls out from across the courtyard.
+SUPERVISOR: “Finish covering that carriage!”
+A worker throws a large canvas sheet towards another man.
+The sheet unfurls across the supplies.
+As they move around to secure the opposite side, Rowan climbs into the carriage.
+He squeezes into a narrow space between the sacks and wooden crates.
+From outside, the carriage appears completely normal.
+Camera transition: Cut from the bright exterior into the dark space underneath the canvas.
+Rowan pulls his legs towards his chest.
+The wrapped bread is visible inside his coat.
+Beside him, several chickens watch him through the bars of a wooden cage.
+One tilts its head.
+SHOT 06 — 00:27–00:33 — The inspection
+Camera: Starts inside the covered carriage beside Rowan’s face, using a wide 28 mm lens. Cut to an external medium shot when the guard lifts the covering.
+Heavy footsteps approach.
+Rowan stops moving.
+A guard grabs the canvas and lifts it.
+Sunlight floods into the carriage.
+Rowan presses himself against the sacks, terrified that the guard will discover him.
+One of the chickens suddenly begins clucking.
+The guard peers underneath the canvas.
+GUARD: “What’s making that bloody noise?”
+The carriage driver glances backwards.
+DRIVER: “A chicken. Unless the grain’s learned to speak.”
+The guard gives him an irritated stare.
+The driver looks away, pretending to be occupied with the reins.
+The guard drops the canvas.
+Darkness returns.
+Rowan slowly exhales.
+SHOT 07 — 00:33–00:40 — Leaving civilization
+Camera: Extreme wide shot from above the public square, 24 mm lens, descending gradually towards the convoy as it approaches the imperial gate.
+The ceremonial bell sounds again.
+The enormous gates reopen.
+The carriages begin moving one after another.
+Citizens step aside. A street sweeper pauses his work. A nearby merchant crosses himself according to the empire’s religious custom.
+The horse’s hooves strike the ancient stone road.
+Cut to Rowan’s perspective from underneath the canvas.
+Through a narrow opening, he watches the enormous imperial buildings slowly disappear behind him.
+The carriage passes underneath the gateway.
+The sunlight briefly vanishes.
+On the other side, Rowan sees towering trees, a deteriorating road and an unfamiliar wilderness.
+The sounds of the city gradually fade.
+Bird calls, creaking wheels and the movement of leaves replace them.
+Rowan holds the bread inside his coat.
+Cut to Scene 04 — Beyond the Wall.
+Continuity and creative decisions
+Rowan uses his knowledge as a stable boy to approach the offering convoy. The discarded loaf becomes an emotional recurring prop. Varen’s conversation establishes genuine danger before the creature is revealed. Workers and animals have independent personalities and activities. The change from the city to wilderness is a major atmospheric transition. The separate close-up of the loaf nestled inside Rowan's coat in Shot 01 was removed at the user’s request. Scene timing, performance, blocking and camera specifications must be tested in the animatic.
+SCENE 04 — BEYOND THE WALL
+Current working version | Shot timings and camera specifications provisional
+Estimated duration: 30–35 seconds. Atmosphere: Isolation, uncertainty and escalating fear.
+SHOT 01 — 00:00–00:05 — Entering the wilderness
+Camera: Extreme wide aerial tracking shot, 24 mm lens.
+The three carriages travel along a deteriorating stone road between enormous mountains.
+The imperial wall gradually disappears into the distance.
+The landscape transitions from open grassland into dense forest.
+Cut to a low camera beside a carriage wheel. The clean imperial paving is replaced by cracked stones, exposed roots and mud.
+As the wheel passes through a puddle, a small frog jumps into the surrounding vegetation.
+An imperial guard glances into the dark forest.
+GUARD: “I hate this fucking place.”
+His companion tightens his coat without responding.
+SHOT 02 — 00:05–00:11 — The ancient forest
+Camera: Rowan’s POV through a small opening in the canvas, at the height of the carriage.
+Enormous trees pass beside the carriage.
+Their roots have grown through abandoned buildings and ancient stone monuments.
+Two deer standing between the trees watch the convoy pass before disappearing into the forest.
+A chicken beside Rowan repeatedly pecks at his sleeve.
+Rowan gently moves it away.
+ROWAN (whispering): “Stop it.”
+The carriage suddenly stops.
+Rowan loses his balance and falls against a sack of grain.
+The chicken continues pecking at his sleeve.
+SHOT 03 — 00:11–00:17 — The monument
+Camera: Wide, low-angle composition from behind the convoy, 24 mm lens.
+An enormous, partially collapsed stone monument stands in the centre of a forest clearing.
+One section of its structure has been completely consumed by tree roots.
+The remains of previous offering crates lie scattered nearby.
+The convoy supervisor nervously examines the surrounding forest.
+SUPERVISOR: “Come on. Get everything unloaded.”
+Workers begin carrying sacks and barrels from the first two carriages.
+One worker accidentally drops a basket of vegetables.
+SUPERVISOR: “Leave it! Just hurry up!”
+Rowan watches through the canvas as the workers become increasingly nervous.
+SHOT 04 — 00:17–00:23 — Something approaches
+Camera: Close-up of the elderly brown mare Rowan harnessed earlier, followed by a slow rack focus towards the forest behind her.
+The mare suddenly stops moving.
+Her ears turn towards the trees.
+A deep cracking sound emerges from somewhere in the forest.
+An enormous tree sways in the distance.
+There is no wind.
+Another tree begins moving.
+The mare immediately panics, pulling against her harness.
+GUARD: “What the hell was that?”
+The supervisor stares towards the forest.
+A second, considerably louder impact shakes the ground.
+SUPERVISOR: “UNHITCH THE HORSES! NOW!”
+The workers abandon the remaining supplies.
+SHOT 05 — 00:23–00:28 — Abandoned
+Camera: Handheld-style tracking shot at waist height, moving through the chaotic workers.
+The guards hurriedly release the horses from the carriages.
+One worker drops an entire barrel, which rolls down the road and strikes a tree.
+The brown mare is led away.
+She briefly looks back towards the abandoned carriage where Rowan is hiding.
+The soldiers and workers retreat along the road.
+Their footsteps gradually become quieter.
+Cut inside the carriage.
+Rowan realizes he has been left behind.
+He reaches towards the canvas.
+Suddenly, the ground shakes.
+He freezes.
+SHOT 06 — 00:28–00:35 — The creature arrives
+Camera: Extreme close-up of the surface of water inside an open barrel.
+Small ripples develop across the water.
+Another impact.
+Larger ripples.
+The chickens inside Rowan’s carriage fall silent.
+An enormous shadow slowly covers the clearing.
+Cut to Rowan’s face.
+Something grips the wooden frame of the carriage.
+The wood begins creaking.
+The entire carriage rises several metres into the air.
+Rowan desperately grabs a nearby rope.
+Through a narrow gap in the canvas, he sees an enormous eye staring directly at him.
+Cut to black.
+A deep, unfamiliar breathing sound continues for a moment.
+Transition to Scene 05 — The Creature.
+Key direction and continuity
+Do not reveal the creature’s complete appearance yet. Communicate its presence through environmental reactions, enormous scale, sound and Rowan’s fear. The abandoned final carriage contains Rowan, the wrapped bread, the supplies and the chickens. The workers have removed the horses, allowing the creature to lift it. Keep the creature’s eye, wagon movement and sound consistent across the transition to Scene 05.
+SCENE 05 — THE CREATURE
+Current working version | Shot timings and camera specifications provisional
+Estimated duration: 30 seconds. Atmosphere: Intense fear gradually turning into confusion and curiosity. Dialogue: Minimal.
+SHOT 01 — 00:00–00:05 — Face to face
+Camera: Extreme close-up from Rowan’s perspective, 85 mm lens.
+Continuing from the previous scene, the creature’s enormous eye stares through the opening in the canvas.
+Its pupil contracts.
+Rowan slowly moves backwards.
+The eye follows his movement.
+A gigantic finger hooks underneath the canvas and gently lifts it away.
+Cold daylight floods the carriage.
+Rowan screams and desperately crawls backwards between the supplies.
+The creature slightly tilts its head.
+Its expression is difficult to interpret.
+SHOT 02 — 00:05–00:10 — The fall
+Camera: Wide exterior shot from slightly above the carriage, 28 mm lens.
+Rowan climbs over a wooden crate, attempting to escape through the opposite side.
+The carriage shifts.
+A sack of grain slides towards him.
+He steps backwards onto the unsupported edge of the carriage and loses his balance.
+Cut to Rowan’s POV.
+The forest floor rushes towards him.
+He screams.
+An enormous hand suddenly enters the frame and catches him.
+The impact knocks the breath out of him.
+Sound: The scream abruptly stops, replaced by Rowan’s desperate breathing.
+SHOT 03 — 00:10–00:16 — The monster revealed
+Camera: Low-angle wide shot from within the creature’s palm, looking upwards past Rowan.
+For the first time, the audience sees the creature’s enormous face and upper body.
+Weathered skin, asymmetrical facial anatomy, ancient scars and broken chains hanging from its body.
+Rowan frantically attempts to climb between its fingers.
+ROWAN: “DON’T EAT ME!”
+The creature raises Rowan closer to its face.
+Its nostrils expand slightly as it examines him.
+Rowan closes his eyes and covers his head.
+Several seconds pass.
+Nothing happens.
+He cautiously opens one eye.
+The creature is simply watching him.
+SHOT 04 — 00:16–00:23 — Unexpected behaviour
+Camera: Side-profile medium-wide composition showing the creature’s hand carefully returning Rowan to the carriage.
+The creature lowers Rowan onto a sack of grain.
+As its fingers withdraw, one of the chickens pecks its enormous fingertip through the bars of its cage.
+The creature momentarily stops.
+It looks at the chicken.
+The chicken pecks it again.
+The creature slowly withdraws its finger.
+Rowan notices an old piece of human cloth wrapped around another finger, covering a wound.
+He looks at it with confusion.
+The creature carefully adjusts the carriage to prevent the supplies from sliding.
+SHOT 05 — 00:23–00:30 — Deeper into the forest
+Camera: Monumental wide tracking shot from within the forest, approximately 3 metres above ground, 35 mm lens.
+The creature rises to its full height.
+Trees reach only partway up its body.
+It begins carrying the carriage through the forest.
+Small birds scatter from the branches as it passes. Leaves fall onto its shoulders. Broken chains move against its body with each step.
+Cut inside the carriage.
+Rowan remains pressed against the sacks, holding the bread inside his coat.
+The chicken beside him quietly returns to pecking his sleeve.
+This time, Rowan barely notices.
+Through an opening in the trees, a distant warm light becomes visible.
+Then another.
+And dozens more.
+The creature releases a deep, resonating call.
+A faint bell answers from somewhere ahead.
+Cut to Scene 06 — The Revelation.
+Key direction and continuity
+The creature’s gentle physical behaviour contradicts Rowan’s expectations without explaining its intentions. The chicken provides a subtle recurring interaction. The old bandage hints at human contact, and the answering bell suggests somebody in the forest is communicating with the creature. The carriage, chickens and wrapped bread continue into Scene 06.
+SCENE 06 — THE REVELATION
+Current working version | Shot timings and camera specifications provisional
+Estimated duration: 35–40 seconds. Atmosphere: Mystery, disbelief and emotional relief.
+SHOT 01 — 00:00–00:06 — The hidden civilization
+Camera: Over-the-shoulder shot from behind Rowan inside the carriage, transitioning into an expansive 24 mm wide shot.
+The creature pushes past several enormous branches.
+The forest opens up.
+An entire settlement becomes visible.
+Hundreds of wooden and stone buildings have been constructed between enormous trees and beneath natural rock formations. Suspended walkways connect elevated homes. Smoke rises from communal kitchens. Lanterns illuminate the narrow pathways.
+A watchman standing on a wooden platform rings a large bronze bell.
+WATCHMAN: “HE’S BACK!”
+People immediately emerge from their homes.
+Two children abandon their game and excitedly run towards the approaching creature.
+Rowan watches in disbelief.
+SHOT 02 — 00:06–00:12 — The protector
+Camera: Ground-level wide shot looking towards the creature’s approaching feet, 28 mm lens.
+Several children run directly into its path.
+The creature notices them and carefully places its enormous foot to one side.
+A woman emerges from a nearby building.
+WOMAN: “Children! Out of his way!”
+One little boy attempts to climb onto the creature’s foot.
+The creature gently shakes its foot until the boy climbs down.
+The boy bursts into laughter.
+The creature kneels and carefully lowers the supply carriage into the communal square.
+Workers immediately begin unloading it.
+Nobody appears frightened.
+SHOT 03 — 00:12–00:18 — The offerings
+Camera: Medium tracking shot alongside Rowan as he cautiously climbs down from the carriage.
+A man distributes bread to waiting families.
+An elderly woman examines a basket of vegetables.
+Several children gather around the chicken cages.
+CHILD: “Chickens! He brought us chickens!”
+Behind them, a carpenter repairing a roof pauses to greet the creature.
+The creature acknowledges him with a deep, quiet grunt.
+Rowan looks between the villagers and the enormous beast.
+He cannot understand what he’s witnessing.
+SHOT 04 — 00:18–00:24 — A familiar face
+Camera: Long-lens shot, 85 mm, looking across the settlement through moving foreground characters.
+Rowan notices the elderly prisoner from the imperial gate sitting beside a communal fireplace.
+Someone is carefully washing his injured feet.
+Another person hands him a wooden bowl containing soup.
+A woman wearing a faded red scarf approaches the elderly man with a cup of water.
+Rowan stops.
+The woman turns slightly.
+It is Elara.
+ROWAN: “Mama?”
+She looks towards him.
+The cup slips from her hand.
+SHOT 05 — 00:24–00:33 — The reunion
+Camera: Medium tracking shot from Elara’s side, transitioning into an intimate two-shot as she reaches Rowan.
+Elara rushes towards him and grabs his shoulders.
+ELARA: “Rowan?! What are you doing here?”
+Rowan struggles to speak.
+His eyes fill with tears.
+ROWAN: “I thought you were dead.”
+He reaches inside his coat and pulls out the wrapped bread.
+ROWAN: “I brought you something to eat.”
+Elara looks down at the damaged loaf.
+She realizes what her son has done.
+Her expression collapses.
+She pulls him into her arms.
+Behind them, an elderly woman quietly retrieves Elara’s fallen cup.
+SHOT 06 — 00:33–00:40 — The truth
+Camera: Slow pullback from Rowan and Elara, gradually revealing the entire communal square.
+The enormous creature sits peacefully beside the settlement.
+A group of villagers approach its injured hand with fresh cloth and a bucket of water.
+A little girl climbs onto its resting palm and sits comfortably between its fingers.
+The creature watches the mother and son embracing.
+Its enormous eyes soften.
+Life continues throughout the settlement.
+Food is distributed. Children play. Workers repair buildings. Families gather around fireplaces.
+Rowan looks over his mother’s shoulder towards the creature.
+For the first time, he sees it differently.
+Transition to Scene 07 — The Other Side.
+Key direction and continuity
+The important emotional payoff is the discarded loaf. The empire banished Elara for stealing bread to feed Rowan, and now Rowan has crossed the forbidden wilderness to bring bread to her. The prisoner from the gate provides a recognizable visual link between the two worlds. The answering bell, the creature’s injured hand and the returned offerings establish the community’s ongoing relationship with the creature. Elara still wears her red scarf; it was not thrown through the gate.
+SCENE 07 — THE OTHER SIDE
+Current working version | Shot timings and camera specifications provisional
+Estimated duration: 25–30 seconds. Atmosphere: Discovery, compassion and a darker realization about the empire.
+SHOT 01 — 00:00–00:06 — A different world
+Camera: Side-tracking medium-wide shot, 35 mm lens, following Rowan and Elara through the settlement.
+Elara walks beside Rowan, holding his hand.
+Two men arrive from the forest carrying empty stretchers and lanterns. One removes his muddy boots outside a wooden shelter while the other hangs his equipment against the wall.
+Elara gestures towards them.
+ELARA: “They were waiting in the forest when the gates closed. They brought us here.”
+Rowan watches one of the men greet the elderly prisoner they saw earlier.
+Nearby, a group of children play with wooden swords.
+One pretends to be an imperial soldier.
+CHILD: “You’re sentenced to exile!”
+The other child laughs and runs away.
+Rowan watches them for a moment before continuing.
+SHOT 02 — 00:06–00:12 — The wounded giant
+Camera: Wide shot from behind Rowan, slowly moving forward towards the creature’s resting hand.
+Several villagers are treating the creature’s injuries.
+An elderly man stands on a wooden platform, carefully removing the dirty bandage from its finger.
+As he cleans the wound, the creature releases a low groan.
+Its enormous fingers instinctively contract.
+ELDERLY MAN: “Easy, big fellow. Almost done.”
+The creature gradually relaxes its hand.
+Rowan notices enormous broken iron restraints hanging around its wrist.
+He moves closer.
+SHOT 03 — 00:12–00:19 — The imperial symbol
+Camera: Close-up of Rowan’s hand running across the rusted metal restraint, followed by a slow tilt towards his face.
+Beneath the rust is a familiar symbol.
+The imperial crest, the same emblem worn by the soldiers at the gate.
+ROWAN: “That’s the emperor’s crest.”
+The elderly man glances towards the restraint.
+ELDERLY MAN: “They used to keep him in chains.”
+He continues cleaning the creature’s wound.
+ELDERLY MAN: “Now they pay him to stay away.”
+Rowan looks at the enormous creature sitting quietly before him.
+The creature that citizens have been taught to fear was once a prisoner of their own empire.
+SHOT 04 — 00:19–00:25 — Trust
+Camera: Intimate low-angle shot beside the creature’s hand, 50 mm lens.
+The elderly man reaches towards a bucket of clean cloth.
+It is slightly beyond his reach.
+Rowan picks up a piece of cloth and hands it to him.
+The man smiles.
+ELDERLY MAN: “Thank you, lad.”
+Rowan cautiously places his hand against the creature’s enormous finger.
+The creature lowers its head towards him.
+Rowan instinctively takes half a step backwards.
+Then stops.
+He gently strokes its finger.
+The creature closes its eyes.
+SHOT 05 — 00:25–00:30 — A new beginning
+Camera: Wide silhouette composition as the last daylight filters through the forest canopy.
+Elara watches Rowan beside the creature.
+Behind her, families gather around communal fires. Someone plays a simple wooden flute. Workers carry the last remaining supplies into storage.
+Rowan sits beside the creature’s resting hand.
+A small child approaches and offers him a piece of fruit.
+He accepts it.
+The child sits beside him.
+The enormous creature remains motionless above them, like a guardian watching over the civilization.
+Fade to black.
+Transition to Scene 08 — The Next Exile.
+Key direction and continuity
+The imperial crest on the creature’s restraints provides a historical connection between the two worlds without a lengthy explanatory monologue. Establish that same emblem clearly on the guards’ uniforms in the opening scenes. The settlement’s scouts wait near the forest road for newly banished prisoners, explaining how Elara reached the settlement before Rowan. The scene pays off the creature’s bandage, broken restraints and Rowan’s fear of its hands.
+SCENE 08 — THE NEXT EXILE
+Final scene working version | Shot timings and camera specifications provisional
+Estimated duration: 25–30 seconds. Time: Several weeks later. Atmosphere: Initially threatening, followed by warmth and hope.
+SHOT 01 — 00:00–00:05 — Another prisoner
+Camera: Low-angle wide shot from outside the imperial gate, 24 mm lens.
+The enormous iron gates begin closing.
+This time, a frightened teenage prisoner stands alone outside.
+He turns towards the closing entrance.
+PRISONER: “Please! I’ll never do it again!”
+A guard ignores him and walks back into the city.
+The prisoner attempts to follow, but the gates slam shut.
+Dust falls from the stonework.
+He looks around.
+For the first time, the audience experiences imprisonment from the other side of the wall.
+SHOT 02 — 00:05–00:10 — A familiar sound
+Camera: Medium tracking shot from the prisoner’s front as he walks backwards along the abandoned forest road.
+He hears the same enormous roar from Scene 05.
+Birds scatter above the trees.
+He immediately turns and runs.
+His foot catches an exposed root, sending him sprawling onto the ground.
+An enormous shadow gradually covers him.
+He looks up.
+The creature emerges between the trees.
+PRISONER: “PLEASE!”
+He covers his head with both hands.
+SHOT 03 — 00:10–00:16 — Rowan
+Camera: Ground-level POV from the prisoner’s perspective, looking upwards at the creature.
+An enormous hand descends towards him.
+He closes his eyes.
+A human voice interrupts the silence.
+ROWAN: “Hey.”
+The prisoner cautiously opens his eyes.
+Rowan is standing within the creature’s enormous palm.
+His previously torn clothes have been repaired. A small leather satchel hangs across his shoulder.
+He climbs down from the creature’s resting hand.
+PRISONER: “Is it going to eat me?”
+Rowan smiles slightly.
+ROWAN: “I thought so too.”
+He reaches into his satchel and pulls out a loaf of bread.
+ROWAN: “Are you hungry?”
+SHOT 04 — 00:16–00:22 — Come with us
+Camera: Intimate medium shot at the prisoner’s eye level, 65 mm lens.
+The prisoner stares at the bread.
+Then at Rowan.
+He slowly takes it with trembling hands.
+Rowan extends his hand.
+ROWAN: “Come on. You’re safe now.”
+The creature lowers its palm towards the ground.
+Rowan climbs aboard and helps the frightened prisoner beside him.
+The creature gently raises them both.
+In the distance, partially concealed between trees, two settlement scouts wait with lanterns.
+SHOT 05 — 00:22–00:30 — The final image
+Camera: Grand cinematic wide shot from behind the creature, slowly ascending above the forest canopy.
+The creature walks deeper into the forest, carrying the two boys.
+The scouts follow along a narrow path.
+As dense branches obscure the characters, the camera continues rising.
+The monumental imperial wall stands in the distant background.
+The camera moves forward over the trees, revealing the warm lights of the hidden civilization beneath an enormous natural rock formation.
+The sound of the settlement’s bell echoes across the valley.
+The creature answers with its familiar roar.
+This time, the roar is comforting.
+Cut to black.
+THE MONSTER BEYOND THE WALL
+VEYR
+Key direction and continuity
+The bread connects the entire story: Elara steals bread to feed her son, Rowan risks everything to bring bread to her, and finally Rowan offers bread to another abandoned child. The final scene echoes the first exile and Rowan’s initial fear of the creature, reversing their meaning. The scouts and secluded forest settlement must be geographically consistent; the hidden settlement is visible to the ascending camera, not necessarily from the imperial wall. No narrator and no explanation of the moral.
+VISUAL REFERENCES & INSPIRATION
+The Monster Beyond the Wall | VEYR visual development
+Reference board for images supplied during character, creature and environment development. Images will be embedded under the most relevant section with a specific caption, the qualities we want to draw inspiration from, and the original source link when available. A reference is not an approval of an entire design. Use individual silhouettes, anatomy, clothing, materials, composition or atmosphere as inspiration for original assets.
+1. Main characters
+Rowan — The stable boy
+Reference 04 — Rowan’s character direction
+[IMG]
+Inspiration: youthful but distinctive facial structure, expressive heavy eyebrows and eyes, tousled dark hair, lean practical build, dark earth-toned layered tunic, hooded collar, leather belt and diagonal strap. Adapt into an original 13-year-old stable boy with worn fabric, practical footwear and an expressive, resourceful presence. Translate the painterly illustration into VEYR’s stylized 3D animation rather than reproducing the exact face or costume.
+Elara — The mother
+Reference 05 — Elara’s maternal character and costume direction
+[IMG]
+Inspiration: soft but distinctive facial anatomy, dark braided hair, light head covering, practical layered cream and earthy-brown fabric, fitted torso and everyday market/kitchen-worker details. Adapt the face to be convincingly the mother of a 13-year-old, with mature features, natural tiredness and expressive warmth. Retain Elara’s faded red scarf as the story-specific visual identifier; the exact costume and hair remain to be developed into an original design.
+Captain Varen — Imperial officer
+Reference 11 — Captain Varen
+[IMG]
+User-selected captain reference. Inspiration: swept-back grey hair, full grey beard and moustache, deeply lined angular face, heavy brows, authoritative mature expression and broad commanding silhouette. Dark formal military coat, restrained bronze or gold rank detailing and a substantial shoulder mantle communicate seniority. Translate into an original veteran officer in VEYR’s painterly 3D style; retain the commanding, experienced personality and design our own face, crest, medals and uniform.
+The Hollow Beast — The creature
+Reference 01 — Forest colossus
+[IMG]
+Design inspiration: Extraordinary scale, massive stone-like body, weathered surfaces, moss and vegetation integrated into the anatomy, monumental hands and an ancient nature-associated silhouette. Explore subtle crown or antler-like growths as an optional original design direction; do not copy the distinctive spiral emblem or exact silhouette.
+Reference 02 — Ominous giant
+[IMG]
+Design inspiration: Unsettling facial anatomy, deep shadows, an intense luminous eye, heavy sculptural features and enormous hands. Its first encounter must feel genuinely frightening, while its eyes and movements can later communicate intelligence and compassion. Exact face shape, number of eyes, limbs and ornamentation remain to be designed.
+Combined direction: An immense original creature, part ancient natural colossus and part unsettling dark-fantasy being. Use stone/bark-like textures, moss in selected areas, weighty limbs, expressive anatomy and restrained supernatural lighting. Retain the story’s old wounds and broken imperial restraints. Standing height must reach the roofline of the tallest settlement dwelling. Create an original design rather than reproducing either reference. Sources: user-supplied Pinterest references; original URLs not yet provided.
+2. Supporting characters and animals
+Imperial guards and uniforms
+Reference 06 — Armoured woman
+[IMG]
+Possible role: a female imperial guard, elite officer or ceremonial security character; no named casting decision yet. Inspiration: distinctive helmet and engraved metalwork, layered shoulder armour and long blue-grey fabric silhouette. Adapt armour to practical movement, coherent imperial rank and the original imperial crest; do not copy the exact costume.
+Reference 10 — Imperial cavalry guard
+[IMG]
+Inspiration: refined dark fitted military coat, richly structured fastenings, muted burgundy contrast, disciplined horse-riding posture and coordinated saddle cloth. Use this as a guard/cavalry uniform reference, not Varen’s face. Adapt equipment to our film’s established technology and original imperial crest; retain the visible artist attribution.
+Reference 12 — Armoured cloak guard
+[IMG]
+Inspiration: long muted-red cloak, dark torso layers, practical metal armour, leather belts, weathered textile and a younger, slender silhouette. Adapt into an original guard of a different rank or assignment. Do not reproduce the distinctive costume or existing emblems.
+Reference 13 — Veteran mounted guard
+[IMG]
+Inspiration: mature rugged face, longer untidy hair, layered dark scale-like armour, long cloak and practical horse covering. Useful for experienced convoy guards or cavalry stationed at the gate. The horse’s silhouette and tack are also useful reference directions, but the historical cross insignia should be replaced with our original imperial emblem.
+Shared design rule: unify the different guard references through the same imperial crest, coherent rank hierarchy, restrained dark palette and material language. Vary functional clothing, armour weight, silhouette and individual faces by assignment rather than copying the references directly.
+Stable staff, convoy workers and merchants
+Reference 14 — Rugged convoy worker
+[IMG]
+Possible role: a convoy driver, cargo handler or road worker. Inspiration: tan crossed layers, broad rust-brown sash, worn hems, forearm wraps, sturdy wrapped boots, tied-back hair and a weathered, alert face. Use functional garments that plausibly withstand loading, handling horses and travelling; adapt tools and accessories to the worker’s actual job.
+Reference 15 — Experienced stable or convoy worker
+[IMG]
+Possible role: mature stable hand, groom or convoy labourer. Inspiration: simple pale lace-up tunic, loosely fitted trousers, belt pouches, wrist wraps, beard and utilitarian silhouette. The practical outfit and broad, grounded proportions should contrast with the slimmer, more mobile workers.
+Reference 16 — Younger stable worker
+[IMG]
+Possible role: youthful stable assistant or convoy helper. Inspiration: tousled hair, loose pale tunic with rolled sleeves, layered waist belts, expressive grin and relaxed, playful body language. Use these qualities for lively background acting and an original civilian design; the sword and background soldiers are not required.
+Reference 17 — Merchant or skilled tradesman
+[IMG]
+Possible role: market merchant, stable-yard tradesman or blacksmith. Inspiration: sturdy build, open and cheerful facial expression, loose cream work shirt, reddish-brown leather apron, dark trousers and worn boots. Create a different original face and use the apron’s wear, pockets and tools to communicate the chosen occupation.
+Reference 18 — Affluent merchant or convoy supervisor
+[IMG]
+Possible role: travelling merchant, horse owner or convoy overseer. Inspiration: weathered cream outer coat, restrained dark-red textile edging, layered belts, practical boots and a more confident, prosperous silhouette. Differentiate wealth through fabric quality, tailoring and accessories rather than excessive decoration.
+Reference 19 — Prosperous travelling merchant
+[IMG]
+Possible role: well-established merchant or caravan proprietor. Inspiration: high wrapped collar, flowing cream layers, broad waist sash, burgundy accents, leather forearm wraps and an elegant but travel-ready silhouette. Use the clothing language rather than the named character, distinctive buckle or exact costume; retain the visible attribution.
+Reference 20 — Formal logistics or merchant attire
+[IMG]
+Possible role: senior convoy/logistics official or wealthy merchant in formal clothing. Inspiration: clean cream structured coat, high navy collar, asymmetric navy shoulder cape, restrained brass fastenings and tailored proportions. Use as a costume reference only; establish distinct civilian/logistics insignia so the design does not read as an imperial guard.
+Shared design rule: distinguish labourers, stable staff, merchants and supervisors through garment quality, occupational tools, posture, body type and wear. Keep the layered textiles and practical silhouettes coherent with the empire. These are suggested role assignments, not finalized cast designs. Sources: user-supplied references; original URLs not provided; retain visible credits.
+Civilians, prisoners and refugees
+Reference 07 — Modest working-class woman
+[IMG]
+Possible role: an imperial worker, a prisoner or a civilian in the exile settlement. Inspiration: short wavy hair, simple cloth cap, subdued slate-blue dress, shoulder wrap, dark apron and practical boots. The clean layered silhouette makes a believable ordinary person without elaborate costume.
+Reference 08 — Expressive civilian woman
+[IMG]
+Possible role: an animated marketplace or settlement character. Inspiration: an expressive smile, relaxed but energetic posture, voluminous hair, rolled sleeves and strong cloth movement. Use the reference to create personality and natural reactions, not merely another background model. Retain the artist credit visible in the supplied image.
+Reference 09 — Market woman with basket
+[IMG]
+Possible role: a market vendor, shopper or worker distributing food. Inspiration: neatly braided dark hair, woven basket, contrasting cream fabric and dark fitted bodice, a simple long skirt and a composed expression. Adapt clothing to the practical demands and social class of this original character. Retain visible source attribution.
+Reference 21 — Prisoner character and restraint direction
+[IMG]
+Inspiration: dishevelled shoulder-length dark hair, untrimmed beard, exhausted but defiant expression, muted olive and teal garments, worn layered fabric and heavy iron restraints. Use for one original adult prisoner; do not make every exile look alike. Vary ages, builds, clothing condition, posture and emotional reactions. Some prisoners were ordinary citizens before sentencing, so retain remnants of their previous livelihoods and social backgrounds. Source: user-supplied reference; original URL not provided.
+Civilian crowd direction: build a varied original population from the existing civilian and workwear references. Include elderly people, young adults, parents, children, market shoppers, labourers and people of different trades, using distinct faces, proportions, headwear, fabrics and personal belongings. Separate civilian designs from prisoners through the absence of restraints; individual civilian reference images are not required before concept development.
+Settlement scouts and caregivers
+The final exile
+Horses and other animals
+3. Environments
+Imperial city — architecture, skyline and streets
+Reference 22 — Imperial city massing and skyline
+[IMG]
+Inspiration: a vast fortified city organized by strong, legible geometric districts, monumental pale towers, terracotta-roofed neighbourhoods and elevated connections. Borrow the contrast between landmark architecture and the dense ordinary city, not the literal circular plan or tower designs. Preserve the earlier concept of two elevated upper-class districts linked by a monorail above a cramped lower city; exact terrain and urban plan remain open.
+Reference 23 — Layered commercial street atmosphere
+[IMG]
+Inspiration: intimate market-scale architecture, colourful weathered fabric awnings, irregular balconies, greenery, hanging signs, dappled sunlight and people engaged in everyday work. Use foreground vendors and baskets, midground trade and passing shoppers, distant buildings and moving fabric to give the street independent life. The canal is optional, not a mandatory city feature.
+Reference 24 — Busy lower-city marketplace
+[IMG]
+Inspiration: close-spaced timber-and-plaster façades, narrow passages, inhabited upper floors, hanging banners, stalls and expressive crowd silhouettes. Use the architectural density and layered foreground/midground/background activity for Rowan’s approach to the gate. The lower city should feel crowded, worn and often shadowed, but its people and stalls can still be colourful. Do not copy historical costumes or the exact street geometry.
+Reference 27 — Monumental imperial architecture
+[IMG]
+Inspiration: immense pale masonry planes, rhythmic narrow vertical openings, deep stepped terraces, restrained gold sculpture, repeated red banners and clear monumental geometry. Communicate the empire’s institutional power through architectural proportions and disciplined repetition rather than glowing technology, ornate clutter or visually noisy surfaces. Suitable for palace, civic or upper-district structures; exact placement remains provisional. Preserve the visible artist credit.
+Imperial outer gate, wall and public square
+Reference 25 — Public-square layout and elevated camera composition
+[IMG]
+Inspiration: an aerial view of a clearly shaped gathering space enclosed by dense buildings, small market stalls, a central landmark and fabric banners. Use the legible street entrances and open centre for crowd blocking in Scene 01. The exile square itself must terminate at the immense imperial wall and gate; adapt the square’s spatial organization rather than copying this village-scale layout or assuming a fountain is required.
+Reference 29 — Monumental gate viewed from the city
+[IMG]
+Inspiration: enormous layered stone arches, tall vertical recesses, structural buttresses, deep shaded passageways, inhabited-looking adjacent structures and tiny human silhouettes below. Use the low-angle, ground-level scale and alternating sunlit stone and deep shadows to make the imperial gate overwhelming from Rowan’s perspective. Railings, lanterns, pigeons and passing citizens provide human-scale detail. Do not reproduce the source title, exact façade or structure.
+Reference 30 — Ceremonial imperial gateway and public approach
+[IMG]
+Inspiration: broad approach framed by pale masonry, restrained warm-gold architectural accents, repeating arches, high terraces, autumnal trees and people dwarfed by the architecture. Explore layered depth and a legible crowd approach suitable for the exile square. Maintain the established functional heavy gate; the reference’s open decorative arch is a composition and architectural-language reference, not the actual security barrier.
+Reference 31 — Exterior face of the colossal wall
+[IMG]
+Inspiration: a massive continuous stone barrier anchored into rugged terrain, a single unmistakable gate, clear frontal symmetry, a monumental sculptural crown and a small human figure providing scale. Useful for showing the wall’s scale from beyond the city. Adapt to the actual terrain, convoy road, engineered gate mechanisms and original imperial relief. Mountain passes, blue circular accents and the narrow bridge are optional, not locked geographical features.
+Imperial stables and supply yard
+Reference 26 — Imperial stable courtyard and roof architecture
+[IMG]
+User clarification: this building is for the imperial courtyard and stables, not the exile settlement. Inspiration: bold oversized sloping roof forms, layered dark timber, muted red fabric and wood accents, projecting galleries, recessed entrances, stone foundations and a distinct clean silhouette. Adapt to a functional stable compound and supply yard: broad doors, sheltered horse stalls, tack and feed storage, covered loading areas, wagon turning clearance, worker circulation and a usable courtyard for Rowan’s route. Do not reproduce the exact dragon ornaments or cliff/snow site; the operating layout must serve the film. Preserve the earlier reference number.
+Road beyond the wall
+Ancient wilderness and forest
+Reference 32 — Immense trees and wilderness landscape scale
+[IMG]
+Inspiration: a gigantic old tree rising above mist and cloud layers, a broad green valley, distant mountain ridges and tiny landscape features establishing scale. Use for the sense that nature beyond the wall is vastly larger than the city’s inhabitants expect. An exceptionally massive tree or distant landmark is optional, not an established sacred world tree or exact settlement site.
+Reference 33 — Ancient forest floor and creature encounter
+[IMG]
+Inspiration: rhythmic tall tree trunks, soft shafts of light through mist, mossy ground, reflective shallow water and a small human silhouette contrasted with an enormous creature partly framed by trees. Use the spatial depth, sense of weight and restrained reveal composition, not the reptilian anatomy. The Hollow Beast retains its existing original stone-and-bark colossus direction and required settlement-scale height. Retain the visible artist attribution.
+Reference 34 — Painterly forest colour and atmosphere
+[IMG]
+Inspiration: oversized twisting branches, hanging vegetation, red-orange canopy, cool mist, waterfalls and a small human figure beneath a vast natural canopy. Explore local warm foliage or light accents contrasting with cool shadowed woodland. Use as a colour and atmosphere option for the journey; not every wilderness shot must be red, and the exact palette remains open.
+The old monument and tribute clearing
+Reference 35 — First creature reveal and ominous staging
+[IMG]
+Inspiration: extreme giant-to-human scale, deep cool shadows, selective light on the face, foreground silhouettes and a mostly obscured massive body. Use for the visual tension and camera composition of the tribute clearing and first creature encounter, especially revealing the beast gradually instead of showing its full body immediately. The red ground, unrelated science-fiction equipment, exact monster anatomy and location are not literal design requirements. This image does not establish the monument’s final architecture or replace the creature’s two primary design references.
+Reference 36 — Abandoned forest monument and tribute ground
+[IMG]
+Inspiration: a weathered upright stone monolith on a low ceremonial foundation, flanking ruined pillars, broken stone paving, moss, climbing vines, dense trees and warm sunlight filtering through the canopy. Adapt into an ancient, long-neglected ceremonial site where the imperial convoy leaves its monthly supplies. Create an original carved emblem that belongs to the film’s world rather than using the pictured symbol. Scale the clearing, monument and approach for multiple horse-drawn wagons, workers unloading crates and the Hollow Beast’s enormous reach. Keep the clearing visually readable, with overgrown edges and natural concealment for the beast’s entrance. The monument’s exact size, meaning and historical origin are not locked.
+Hidden refugee settlement — geography and overall layout
+Reference 03 — Vertical exile civilization
+[IMG]
+Design inspiration: Tall clusters of stacked timber-and-stone dwellings integrated with steep rock formations. Strong vertical silhouettes, layered roofs, red-brown structural timbers, pale cliff faces, bridges and walkways connecting separated towers. Develop a coherent, lived-in settlement with terraces, communal spaces, workshops, access routes and warm lighting rather than copying individual buildings or the block-model geometry. This is the visual direction for the exile civilization.
+Scale requirement: The creature’s standing head should reach approximately the roofline of the tallest habitation in the settlement, measured from its common ground level. Do not treat it as a typical giant only a few storeys tall. Establish a scale chart with a human, a typical dwelling, the highest dwelling and the creature before asset production. The absolute height and settlement elevation are not yet locked.
+Source: user-supplied Pinterest reference; original URL not provided. Visible artist attribution is retained in the image.
+Hidden settlement — homes, workshops and communal spaces
+4. World details and visual direction
+Props, carriages, restraints and imperial crest
+Reference 28 — Large convoy carriage and mobile structure
+[IMG]
+Inspiration: unusually substantial timber-bodied carriage on multiple axles, layered rooflines, covered load space, raised driver position, large spoked wheels, decorative but functional framing and clearly readable construction. Develop an original imperial tribute wagon that can hold food crates and sacks, conceal Rowan, travel through the gate and be lifted by the giant as established in the story. Plan loading access, hiding space, weight, harness, axle clearance and vehicle-to-human-to-creature scale before modelling. The depicted elephants are a scale reference only; the film’s established convoy animals remain horses unless revised. Preserve the visible artist attribution.
+Character materials, clothing and textures
+Lighting, atmosphere and cinematic framing
+Reference status
+Thirty-six distinct user-supplied image references are recorded. The latest additions are three monumental gate/wall references, three wilderness/forest references, one creature-reveal composition reference and one abandoned forest monument reference. Reference 26 has been reassigned by the user to the imperial stable courtyard rather than the exile settlement, without duplicating the image. Existing primary character, creature, exile-settlement, supporting cast, city, market and convoy references remain in place. Original source URLs have not been supplied; visible artist attribution is preserved. Final designs remain original; additional references are pending.

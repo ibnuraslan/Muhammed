@@ -1,0 +1,90 @@
+VEYR | THE MONSTER BEYOND THE WALL | Design briefs v1 (2026-12-19)
+Source of truth: master_plan.txt. Refs: refs/INDEX.txt (refs are inspiration only - every design is original).
+Studio look (overrides the doc's lighting/style hints): painterly stylised 3D, Arcane / Blue Eye Samurai quality,
+hand-painted textures, Color Management = Standard, painted form in face textures (see STUDIO/learning/NOTES.md).
+
+=== SCALE CHART (provisional, to lock before set modelling) ===
+  Rowan (13)                  1.50 m   (POV camera 1.35-1.45 m)
+  Elara                       1.65 m
+  Captain Varen               1.85 m   (broadest silhouette of the humans)
+  Guards                      1.75-1.82 m
+  Horse (draught mare)        1.65 m at withers
+  Tribute wagon               3.4 m tall to roof, 7.5 m long, 2.6 m wide, wheels 1.5 m
+  Typical settlement dwelling 2 storeys, ~7 m to ridge
+  Tallest settlement dwelling stacked tower on rock, ~30 m roofline above the arrival square
+  HOLLOW BEAST standing       ~30 m to top of head (= tallest roofline, per master plan); hand ~4.5 m long,
+                              palm holds 2 humans seated; eye ~0.6 m; kneeling ~17 m
+  Forest trees                40-60 m (creature reaches "partway up" only in thin young stands; old giants overtop it)
+  Imperial wall               80 m (provisional); gate leaves ~25 m high
+  -> Monument clearing must let a 30 m figure reach a wagon: clearing ~60 m across.
+
+=== CROSS-FILM PROP: IMPERIAL CREST (original) ===
+A closed two-leaf fortress gate beneath a half sun with seven straight rays, in a plain circle. Reads as "the gate
+protects the sun/the city". Bronze on guards (chest disc / shoulder badge), Varen's chest emblem, gate relief,
+convoy tack plates, and cast into the beast's iron restraints (Scene 07 close-up: rusted but readable).
+Must be legible at 1/20 frame height in Scenes 01-02 so the Scene 07 payoff lands.
+
+=== ROWAN (ref img_00 Ref 04) ===
+Story need: small, fast, impulsive; must crawl under a horse and through legs; readable in POV-heavy opening.
+Silhouette: thin, big head-to-body ratio slightly stylised (6 heads), big hands/feet of a growing boy, hair mass
+is his shape read. Face: large dark eyes, heavy straight brows (acting tool), narrow jaw, mud smudge.
+Costume: dark olive-brown layered tunic, short hood at collar, cracked belt + small pouch, diagonal strap,
+patched trousers with muddy hems, scuffed ankle boots. Torn sleeve from Scene 01 S4 through Scene 07;
+repaired clothes + leather satchel in Scene 08. Bread wrapped in cloth inside coat (Sc03-06).
+Differs from ref: no field/landscape costume read, younger, mud and stable wear, own face.
+TRIPO PROMPT: see 02_Characters/tripo_tasks.txt key f004-rowan-v1 (stable boy, A-pose, 1.5 m).
+
+=== ELARA (ref img_01 Ref 05) ===
+Need: mother of a 13-year-old; tired, warm, restrained. Readable from 40 m by the FADED RED SCARF (only
+saturated red on a human in the square). Braid over one shoulder, cream head covering, cream blouse, earth-brown
+bodice, long brown skirt, pale apron with flour handprints. Mature face with soft tired lines.
+Differs from ref: older, no anime styling, scarf added, flour apron, no basket/props.
+
+=== CAPTAIN VAREN (ref img_02 Ref 11) ===
+Need: calm authority, possible discomfort; separate from ordinary guards. Broadest human shape: long charcoal
+greatcoat + heavy one-shoulder mantle (asymmetric). Bronze, not gold: buttons, one rank cord, crest chest disc.
+Swept grey hair, short full grey beard, deep-lined angular face, heavy brows. Sword, tall riding boots.
+Differs from ref: no eagle, no sketch-sheet stylisation, own crest and medals, shorter beard.
+
+=== IMPERIAL GUARDS (refs img_05..08, Refs 06,10,12,13) ===
+Unify: dark slate/charcoal palette, muted burgundy as the corps colour, bronze crest everywhere.
+  A. Gate guard (bitten guard): burly, stubble, gambeson + breastplate with crest disc, open helmet, spear.
+  B. Cavalry guard (Varen's escort): young, slim, braided riding coat, burgundy cuffs, half cloak, sabre.
+  C. Veteran convoy guard (Sc04 "I hate this place"): grey long hair, scale vest, long cloak, shoulder badge.
+  Female elite guard (Ref 06) - brief only, not generated yet: engraved helm, blue-grey long coat.
+
+=== THE HOLLOW BEAST (refs img_03 Ref 01, img_04 Ref 02; staging img_30, img_32) ===
+Need: frightening first silhouette -> patient, tired, compassionate. Never speaks. Hands = recurring symbol.
+Must lift a wagon, hold a boy in the palm, kneel in the square, be tended on a platform at its finger.
+Body: weathered stone fused with dark bark, moss on shoulders/back only (keeps a readable stone silhouette),
+long arms and very large hands (hands must read as gentle AND threatening), heavy brow over deep sockets,
+luminous eye(s) - ONE lit eye is the Scene 04 reveal read. Old scars; rusted broken shackles with crest on wrists,
+dangling chain; grey cloth bandage on one finger (Sc05 -> Sc07).
+Avoid: spiral emblem and antlers of Ref 01, the many-hands/skull of Ref 02, reptile anatomy of Ref 33.
+Variants generated (A gaunt crown-branches + 1 big eye; B rock-outcrop mass + single central eye;
+C thin hollow-chest + two eyes). Pick one, then refine head/hands by image-to-model or sculpt.
+
+=== SECONDARY CAST (briefs, not generated) ===
+Convoy supervisor (Ref 18 cream coat/dark-red edge), stable supervisor (Ref 15 beard, pouches, partial harness),
+horse-owner merchant (Ref 19/20 cream + burgundy, tailored), offended woman + laughing friend (Ref 08 energy),
+vegetable merchant, nut vendor, workers (Ref 14/16), elderly prisoner + limping woman + young prisoner (Ref 21
+restraints, varied ages), teenage exile (Sc08), scouts (lanterns, stretchers, muddy boots), elder healer,
+carpenter, children, musician. Horses: black merchant horse; old brown mare (Rowan's friend). Chickens = recurring.
+
+=== ENVIRONMENTS ===
+OUTER GATE & SQUARE (img_25 Ref29, img_26 Ref30, img_27 Ref31, img_24 Ref25, img_22 Ref24): pale limestone wall
+80 m, layered arches, buttresses, one heavy iron two-leaf gate (chains + upper mechanism), colossal statues and a
+relief of the ruler fighting a beast (propaganda). Square: worn paving, cart ruts, puddles, grain, pigeons; stalls
+on the edges, admin station, homes. Lower streets: dense timber/plaster, shadowed. Beyond the gate: dark road.
+CITY (img_20 Ref22, img_23 Ref27, img_21 Ref23): two elevated upper districts + monorail over a cramped lower city;
+monumental vertical bays, red banners. Mattes only.
+STABLE / SUPPLY YARD (img_28 Ref26): oversized sloping dark-timber roofs, muted red, galleries, stalls, tack walls,
+blacksmith corner, loading bays, wagon turning circle (3 wagons).
+TRIBUTE WAGON (img_35 Ref28): 3-axle timber body, canvas-covered load bed, raised driver seat, 2-horse harness;
+hiding pocket between sacks and crates; strong top frame rails where the beast grips.
+ROAD & FOREST (img_29 Ref32, img_30 Ref33, img_31 Ref34): cracked paving, roots through ruins, giant trunks, mist,
+shallow water; optional warm foliage accent.
+MONUMENT CLEARING (img_33 Ref36, staging img_32 Ref35): carved monolith with an ORIGINAL older emblem (a hand
+cupping a flame - hints the beast's ancient role), ruined pillars, broken paving, old crates; ~60 m clearing.
+HIDDEN SETTLEMENT (img_34 Ref03): stacked timber-and-stone towers on pale rock pillars, red-brown timber,
+bridges, lantern light, communal kitchens, arrival square sized for the kneeling beast, bronze watch bell.
