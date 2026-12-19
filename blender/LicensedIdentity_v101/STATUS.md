@@ -71,3 +71,16 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
   - Office shots: 2510–5963 (EMP seated; background chairs in frame; DBL seated 5790–5963).
 - The 2511–6113 re-render started at 18:48 on the fixed build. 329–712 re-renders after range 1 reaches 2509.
 - body_prop_cross (chairs, desk, stool) is running on every seated frame: 1–328, 329–712, 2510–5000, 5643–5963, 5964–6113. Results will be added here.
+
+## 19:35 UTC — chair seating: fixed and verified (send_message still refused)
+- body_prop_cross on S2 (329–712) found more than the backrest. Hips sat 8 cm into the cushion (the chair seat was 0.525 m, above the character's 0.52 m knee height). Calves hit the front rail; the employee's shins hit the desk's low panel; fingertips dipped into the desk top.
+- Fixes:
+  - Desk chairs scaled to a real seat height: visitor chair 0.45 m, employee chair 0.41 m (the employee's knees are lower).
+  - Sit heights re-measured; feet placed in front of the knees.
+  - Desk hands raised and flattened; a lifted in-between key added on the reach to the tablet (frames 625–640).
+- body_prop_cross was itself counting MPFB helper geometry and the skin under the clothes, which never renders. It now skips vertices the render's MASK modifiers remove (`blender/pipeline/body_prop_cross.py`).
+- Result for S2, 329–712 (chairs + desk, LEAD + EMP, every 2nd frame; 621–712 every frame): **0 visible crossings**. Stills 385/450/520/600 checked: back against the backrest, facing the desk/laptop.
+- Hair: left unchanged, per the correction.
+- Re-render on this build (prev6): 329–712, 785–889, 2511–6113. Range 1 (old build) keeps only 1–327, 715–783 and 891–2509.
+- body_prop_cross is now running on the other seated ranges: S1 stool, S8/S10 sofa, S11–S17 and S20 office chairs, S21 stool.
+- ETA: rendering complete ≈23:40 UTC (~2,640 frames left × 5.7 s); watched preview + package ≈00:30 UTC.

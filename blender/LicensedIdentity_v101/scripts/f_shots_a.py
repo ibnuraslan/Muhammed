@@ -99,13 +99,14 @@ portal(L[2])
 
 # ================================================================== S2  OFFICE: THE DEAL  329-712
 f0, f1 = L[2], L[3] - 1
-SEAT_O = 0.47
-EMP.sit(f0, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=6)
-LEAD.sit(f0, (DESK.x + 0.15, DESK.y - 1.02), 180, SEAT_O, flex=8)
+SEAT_O = 0.50   # chairs at 0.82 scale: cushion top 0.45 (knee height 0.52) + buttock depth
+SEAT_E = 0.46   # EMP's chair at 0.74 scale: cushion 0.41 (EMP knee height 0.47); DBL also sits here in S20
+EMP.sit(f0, (DESK.x, DESK.y + 1.02), 0, SEAT_E, feet_fwd=0.50, flex=6)
+LEAD.sit(f0, (DESK.x + 0.15, DESK.y - 1.02), 180, SEAT_O, feet_fwd=0.56, flex=8)
 def desk_hands(a, f, side_y=0, pose="relaxed", reach=0.0):
     for s in "LR":
         sx = 1 if s == "L" else -1
-        a.hand(f, s, (sx * 0.2, -0.55 - reach, DESK_TOP + 0.05), (0, -1, -0.15), (0, 0, -1), pose=pose, pole_char=(sx * 0.6, 0.2, DESK_TOP + 0.2))
+        a.hand(f, s, (sx * 0.2, -0.55 - reach, DESK_TOP + 0.07), (0, -1, 0.0), (0, 0, -1), pose="flat_palm" if pose == "relaxed" else pose, pole_char=(sx * 0.6, 0.2, DESK_TOP + 0.2))
 desk_hands(EMP, f0, 1); desk_hands(LEAD, f0, -1)
 # EMP pitches with open hands
 for f, fl, hd, sm, br in ((f0, 6, (4, 0), 0.6, 0.3), (400, 10, (6, 8), 0.8, 0.5), (470, 12, (8, -4), 0.7, 0.4), (560, 8, (4, 6), 0.8, 0.5), (640, 10, (10, 0), 0.5, 0.2), (690, 8, (6, -4), 0.6, 0.8), (f1, 8, (6, 0), 0.7, 0.4)):
@@ -141,9 +142,11 @@ def world_to_char(a, p):
     return Matrix.Rotation(-R_(a.yaw), 3, 'Z') @ d
 for f, dx in ((640, -0.12), (652, -0.08), (668, 0.0), (684, 0.07), (700, 0.07)):
     p = world_to_char(LEAD, tab_pt + Vector((dx, 0, 0.02 if f in (640, 700) else 0.0)))
-    LEAD.hand(f, "R", (p.x, p.y + 0.05, p.z + 0.06), (0, -1, -0.8), (0, 0.4, -1), pose="point", pole_char=(-0.5, 0.1, DESK_TOP + 0.3))
+    LEAD.hand(f, "R", (p.x, p.y + 0.05, p.z + 0.11), (0, -1, -0.8), (0, 0.4, -1), pose="point", pole_char=(-0.5, 0.1, DESK_TOP + 0.3))
 desk_hands(LEAD, 625); desk_hands(LEAD, f1, -1)
-LEAD.hand(f1, "R", (-0.2, -0.55, DESK_TOP + 0.05), (0, -1, -0.15), (0, 0, -1), pose="relaxed", pole_char=(-0.6, 0.2, DESK_TOP + 0.2))
+p_ = world_to_char(LEAD, tab_pt + Vector((-0.14, -0.06, 0.0)))   # lift the hand off the desk on its way to the tablet
+LEAD.hand(632, "R", (p_.x, p_.y + 0.05, DESK_TOP + 0.16), (0, -1, -0.4), (0, 0.2, -1), pose="flat_palm", pole_char=(-0.5, 0.1, DESK_TOP + 0.3))
+LEAD.hand(f1, "R", (-0.2, -0.55, DESK_TOP + 0.07), (0, -1, 0.0), (0, 0, -1), pose="flat_palm", pole_char=(-0.6, 0.2, DESK_TOP + 0.2))
 # camera: pull out of the portal monitor -> over EMP's shoulder onto LEAD -> arc to a 3/4 two-shot -> push into the tablet
 pm_scr = PORTAL_MON.children[0]; bpy.context.view_layer.update()
 pmM = pm_scr.matrix_world; pn = (pmM.to_3x3() @ Vector((0, 0, 1))).normalized()

@@ -32,7 +32,17 @@ for r in RIGS:
         for v in c.data.vertices:
             gs = [g for g in v.groups if gi.get(g.group) in bones]
             lab.append(gi[max(gs, key=lambda g: g.weight).group] if gs else c.name)
-        WEAR.append((c, lab))
+        # vertices the render's MASK modifiers remove (MPFB helper geometry, skin under clothes) are not checked:
+        # the masks are switched off above only to keep the vertex order equal to the labels.
+        hid = set()
+        for m in c.modifiers:
+            if m.type == 'MASK' and m.mode == 'VERTEX_GROUP' and m.vertex_group in c.vertex_groups:
+                gidx = c.vertex_groups[m.vertex_group].index
+                for v in c.data.vertices:
+                    inside = any(g.group == gidx and g.weight > m.threshold for g in v.groups)
+                    if inside == m.invert_vertex_group:
+                        hid.add(v.index)
+        WEAR.append((c, lab, hid))
 res = {}
 for f in range(sc.frame_start, sc.frame_end + 1, STEP):
     sc.frame_set(f)
@@ -52,13 +62,13 @@ for f in range(sc.frame_start, sc.frame_end + 1, STEP):
             lo = Vector(map(min, lo, p)); hi = Vector(map(max, hi, p))
         trees.append((n, BVHTree.FromPolygons(vs, ps)))
     hits = {}
-    for c, lab in WEAR:
+    for c, lab, hid in WEAR:
         e = c.evaluated_get(dg); me = e.to_mesh(); mw = e.matrix_world
         vs = [mw @ v.co for v in me.vertices]
         near = {i for i, p in enumerate(vs) if all(lo[k] - 0.05 <= p[k] <= hi[k] + 0.05 for k in range(3))}
         for ed in me.edges:
             i, j = ed.vertices
-            if i not in near and j not in near:
+            if (i not in near and j not in near) or i in hid or j in hid:
                 continue
             p, q = vs[i], vs[j]; d = q - p; L = d.length
             if L < 1e-6:

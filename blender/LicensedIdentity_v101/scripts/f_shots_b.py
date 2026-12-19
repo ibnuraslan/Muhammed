@@ -13,7 +13,7 @@ door_key(1, False); el_key(1, False)
 for p_ in pad_states[1:] + pad_states_n[1:] + [pad_msg_bad, pad_msg_ok]:
     p_.hide_render = True
 LV = Vector((100.4, -0.72))      # LEAD's spot at the desk (faces +Y = yaw 180)
-EMP.sit(L[13] - 1, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=8)
+EMP.sit(L[13] - 1, (DESK.x, DESK.y + 1.02), 0, SEAT_E, feet_fwd=0.50, flex=8)
 CH_VIS.keyframe_insert("location", frame=L[13] - 1)
 CH_VIS.location = (98.6, -1.6, 0); CH_VIS.keyframe_insert("location", frame=L[13])
 
@@ -62,7 +62,7 @@ tab_key(f0 + 10, TAB_FLAT[0], (0, 0, 0)); tab_key(f0 + 55, TPOS, (0, 0, 180))
 EMP.hand(f0 + 10, "R", (-0.02, -0.64, DESK_TOP + 0.035), (0, -1, -0.2), (0, 0, -1), pose="flat_palm", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
 tp_c = world_to_char(EMP, TPOS + Vector((0, 0.13, 0.03))) if False else None
 EMP.stand  # (EMP stays seated)
-EMP.sit(f0 + 55, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=22)
+EMP.sit(f0 + 55, (DESK.x, DESK.y + 1.02), 0, SEAT_E, feet_fwd=0.50, flex=22)
 EMP.hand(f0 + 55, "R", (-0.20, -0.86, DESK_TOP + 0.035), (0, -1, -0.2), (0, 0, -1), pose="flat_palm", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
 EMP.hand(f0 + 70, "R", (-0.22, -0.80, DESK_TOP + 0.09), (0, -1, -0.4), (0, 0, -1), pose="relaxed", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
 EMP.hand(f0 + 10, "L", (0.2, -0.55, DESK_TOP + 0.05), (0, -1, -0.15), (0, 0, -1), pose="relaxed", pole_char=(0.6, 0.2, DESK_TOP + 0.2))
@@ -130,14 +130,14 @@ LEAD.hand(3478, "R", (-0.02, -0.26, 1.28), (0.35, 0.9, -0.1), (0, 0, -1), pose="
 LEAD.hand(3500, "R", (-0.02, -0.25, 1.29), (0.35, 0.9, -0.1), (0, 0, -1), pose="point", pole_char=(-0.6, -0.1, 1.0))
 LEAD.spine(3478, flex=-6, head=(-10, 0)); LEAD.arms_idle(3530, sides="R")
 LEAD.blink(f0, f1, seed=20)
-EMP.sit(3300, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=-4); EMP.spine(3300, flex=-6, head=(-6, 0)); EMP.face(3300, smile=0.6, brow=0.5)
+EMP.sit(3300, (DESK.x, DESK.y + 1.02), 0, SEAT_E, feet_fwd=0.50, flex=-4); EMP.spine(3300, flex=-6, head=(-6, 0)); EMP.face(3300, smile=0.6, brow=0.5)
 desk_hands(EMP, 3300)
 bpy.context.view_layer.update()
 bc = world_to_char(EMP, btn.location)
 EMP.hand(3505, "R", (bc.x, bc.y + 0.06, bc.z + 0.09), (0, -1, -0.9), (0, 0.3, -1), pose="point", pole_char=(-0.5, 0.2, DESK_TOP + 0.3))
 EMP.hand(3515, "R", (bc.x, bc.y + 0.06, bc.z + 0.07), (0, -1, -0.9), (0, 0.3, -1), pose="point", pole_char=(-0.5, 0.2, DESK_TOP + 0.3))
 EMP.hand(3535, "R", (bc.x, bc.y + 0.06, bc.z + 0.12), (0, -1, -0.9), (0, 0.3, -1), pose="point", pole_char=(-0.5, 0.2, DESK_TOP + 0.3))
-EMP.sit(3510, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=10)
+EMP.sit(3510, (DESK.x, DESK.y + 1.02), 0, SEAT_E, feet_fwd=0.50, flex=10)
 lm_ = lock_led.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 lm_.default_value = 0; lm_.keyframe_insert("default_value", frame=3516); lm_.default_value = 25; lm_.keyframe_insert("default_value", frame=3520)
 ck(f0, (DESK.x + 1.0, DESK.y + 0.6, 0.95), (LV.x, LV.y, 1.35), 24)
@@ -275,7 +275,7 @@ ck(f1, (100.5, 0.5, 1.55), (102.5, 2.35, 1.62), 34)
 
 # ================================================================== S18  SAME VOICE / PRINTS / NAME -> VERIFIED  4949-5348
 f0, f1 = L[31], L[36] - 1
-EMP.sit(f0 - 30, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=6)
+EMP.sit(f0 - 30, (DESK.x, DESK.y + 1.02), 0, SEAT_E, feet_fwd=0.50, flex=6)
 EMP.stand(f0 + 10, (DESK.x - 0.4, DESK.y + 1.35), 300); EMP.arms_idle(f0 + 10); EMP.face(f0 + 10, smile=0.8, brow=0.5)
 DBL.stand(f0, DP, yaw_to(DP, (DESK.x - 0.4, DESK.y + 1.35)))
 DBL.talk(f0 + 2, f0 + 40, amp=0.45, seed=31, base=dict(smile=0.4))
@@ -363,7 +363,7 @@ for g in (G1, G2, LEAD):
     g.vis(1, f0 + 2) if g is not LEAD else None
 DBL.stand(f0, DN, 270 - 30); DBL.spine(f0, head=(-2, -24)); DBL.face(f0, smile=0.3, brow=-0.1)
 DBL.walk([DN, (DESK.x + 0.4, DESK.y + 1.55), (DESK.x, DESK.y + 1.12)], 5700, 5760, stride=0.55)
-DBL.sit(5790, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=10)
+DBL.sit(5790, (DESK.x, DESK.y + 1.02), 0, SEAT_E, feet_fwd=0.50, flex=10)
 desk_hands(DBL, 5795)
 EMP.stand(f0, (DESK.x - 0.4, DESK.y + 1.35), 300)
 TDROP = Vector((LV.x, LV.y + 0.52, DESK_TOP + 0.007))

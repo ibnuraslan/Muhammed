@@ -159,8 +159,8 @@ pad_msg_ok = plane("PadMsg_ok", 0.44, 0.19, (PAD.x, PAD.y + 0.07, 1.72), (90, 0,
 DESK = Vector((100.0, 0.0, 0))
 ph("metal_office_desk", (DESK.x, DESK.y, 0), 0, 0.95)
 DESK_TOP = 0.79 * 0.95
-CH_EMP = ph("modern_arm_chair_01", (DESK.x, DESK.y + 0.90, 0), 0, 0.95)  # chair rot 0 faces -Y (backrest on +Y): EMP faces the desk
-CH_VIS = ph("modern_arm_chair_01", (DESK.x + 0.15, DESK.y - 0.90, 0), 180, 0.95)  # visitor faces +Y, back against the backrest
+CH_EMP = ph("modern_arm_chair_01", (DESK.x, DESK.y + 0.94, 0), 0, 0.74)  # chair rot 0 faces -Y (backrest on +Y): EMP faces the desk
+CH_VIS = ph("modern_arm_chair_01", (DESK.x + 0.15, DESK.y - 0.94, 0), 180, 0.82)  # visitor faces +Y, back against the backrest
 emp_mon_b, _ = device("Emp_monitor", 0.62, 0.36, 0.03, (DESK.x - 0.65, DESK.y + 0.15, DESK_TOP + 0.3), (90, 0, 200), ui("emp_mon.png"))
 emp_mon_name = screen_states(emp_mon_b, "Emp_monitor_name", 0.62, 0.36, 0.03, [ui("emp_mon.png"), ui("emp_mon_name.png")], [1, 99999])
 box("Emp_monitor_stand", (0.06, 0.06, 0.3), (DESK.x - 0.65, DESK.y + 0.18, DESK_TOP + 0.15), m=M_ALU)
