@@ -3,3 +3,10 @@ elias    01a28dbc-8749-7de7-9562-8659e3b724ef  key f003-elias-v1
 mara     01a28dbc-a633-794d-9006-7853ea51261a  key f003-mara-v1
 merchant 01a28dbc-b606-7d04-92ca-8abf23840a40  key f003-merchant-v1
 officer  01a28dbc-d4fe-740d-94a2-58a0f04607a3  key f003-officer-v1
+# chosen: elias v2 01a28de2-2867-7607-a285-283f8d404768 | mara v1 01a28dbd-ee29-738a-a548-aff67d3446dc
+#         merchant v2 01a28de1-9fa0-7db8-8a88-cd8d4a4e316a | officer v1 01a28dbe-4b5c-7d99-9e81-dda406fff2af
+# 4K texture upscale tasks (2026-12-19):
+elias_tex4k    01a28e2b-4a36-70c3-a69e-5ab1cc2ee486
+mara_tex4k     01a28e2b-4c92-7bc0-b6e9-4ff4ab00b391
+merchant_tex4k 01a28e2b-4f32-781f-a686-f40736669e62
+officer_tex4k  01a28e2b-5425-7730-aff9-bc6c5542f22b
