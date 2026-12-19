@@ -160,11 +160,11 @@ def overlay(name, img, f0, f1, lens, dist=0.3, alpha=True, strength=1.0, scale=1
 
 
 # portal flash = a bright dissolve, never a fully white frame (director note): emission mixed over transparency,
-# its strength keyed per flash below (peak 0.8: the scene always shows through)
+# its strength keyed per flash below (peak 0.55: the scene always shows through)
 FLASH = D.materials.new("FLASH"); FLASH.use_nodes = True
 _nt = FLASH.node_tree; [_nt.nodes.remove(n_) for n_ in list(_nt.nodes)]
 _out = _nt.nodes.new("ShaderNodeOutputMaterial"); _em = _nt.nodes.new("ShaderNodeEmission"); _tr = _nt.nodes.new("ShaderNodeBsdfTransparent")
-_mx = _nt.nodes.new("ShaderNodeMixShader"); _em.inputs["Color"].default_value = (1, 1, 1, 1); _em.inputs["Strength"].default_value = 1.6
+_mx = _nt.nodes.new("ShaderNodeMixShader"); _em.inputs["Color"].default_value = (1, 1, 1, 1); _em.inputs["Strength"].default_value = 1.0
 _nt.links.new(_tr.outputs[0], _mx.inputs[1]); _nt.links.new(_em.outputs[0], _mx.inputs[2]); _nt.links.new(_mx.outputs[0], _out.inputs["Surface"])
 FLASH_FAC = _mx.inputs[0]
 flash_pl = plane("PORTAL_FLASH", 0.3, 0.3, (0, 0, -0.05), m=FLASH); flash_pl.parent = CAM
@@ -291,7 +291,7 @@ for f0, f1 in FLASHES:
         flash_pl.keyframe_insert("hide_render", frame=f); flash_pl.keyframe_insert("hide_viewport", frame=f)
 set_interp(flash_pl, 'CONSTANT', "hide")
 for f0, f1 in FLASHES:          # f0 = f-2 .. f1 = f+1, teleport at f
-    for f, v in ((f0 - 1, 0.0), (f0, 0.5), (f0 + 1, 0.8), (f1 - 1, 0.8), (f1, 0.45), (f1 + 1, 0.0)):
+    for f, v in ((f0 - 1, 0.0), (f0, 0.35), (f0 + 1, 0.55), (f1 - 1, 0.55), (f1, 0.3), (f1 + 1, 0.0)):   # 0.8 still clipped to pure white
         FLASH_FAC.default_value = v; FLASH_FAC.keyframe_insert("default_value", frame=f)
 flash_pl.hide_render = True
 for idb in (CAM, CT, cd):
