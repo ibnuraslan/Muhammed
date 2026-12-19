@@ -39,5 +39,5 @@ Corrected line-start frames are in `scripts/li.py` (LINE_S).
   (child visibility now clipped to its parent); S16 restaged (LEAD steps clear of the kiosk, front camera), G1/G2 moved out of
   the S16/S17 lens; per-set render culling (only the active set is synced per frame).
 - Packaging pipeline tested: packed .blend = 68 MB (≤95 MB) with textures slimmed to ≤1024 px JPEG/8-bit PNG.
-- Preview: 0 / 3057 frames (restarted 12:05), measured 5.8 s/frame aggregate → ETA ≈ 17:00 UTC.
+- Preview restarted again 12:19 UTC after the style-gate fixes (office orange/teal grade, +38 % asset saturation, street relit; S5 phone shot restaged). ETA ≈ 17:15 UTC at 5.8 s/frame.
 - Known: S16 phone/license/passport screens face LEAD (viewer reads his reaction, not the UI); smiles are subtle.

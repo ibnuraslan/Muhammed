@@ -237,6 +237,45 @@ for o in list(D.objects):
             nset += 1
             break
 print("SET_VIS objects", nset)
+# style grade on asset textures (STYLE_BIBLE: +20-40 % saturation on environments; characters untouched)
+CHAR_MATS = set()
+for a in A.values():
+    for o in a.objs:
+        if o.type == 'MESH':
+            CHAR_MATS.update(m.name for m in o.data.materials if m)
+nsat = 0
+for m in D.materials:
+    if m.name in CHAR_MATS or not m.use_nodes or m.name.startswith(("SCR_", "OV_", "SIGN_", "PAD", "PANEL", "HOLO", "LIC", "PASS", "Logo", "Echoself")):
+        continue
+    nt_ = m.node_tree
+    for nd in list(nt_.nodes):
+        if nd.type == 'TEX_IMAGE' and nd.image and any(k in nd.image.name.lower() for k in ("diff", "albedo", "color", "col_")):
+            for lk in list(nd.outputs['Color'].links):
+                hs = nt_.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 1.38; hs.inputs['Value'].default_value = 1.06
+                nt_.links.new(nd.outputs['Color'], hs.inputs['Color']); nt_.links.new(hs.outputs['Color'], lk.to_socket); nsat += 1
+print("STYLE_SAT", nsat)
+
+
+def tint_mat(match, col, fac):
+    """mix an asset material's base colour toward a flat saturated colour (grey/black assets cannot be saturated by HSV)."""
+    n_ = 0
+    for o in D.objects:
+        if o.type != 'MESH' or not o.parent or not o.parent.name.startswith("PH_" + match): continue
+        for m in o.data.materials:
+            if not m or not m.use_nodes or m.get("tinted"): continue
+            b = m.node_tree.nodes.get("Principled BSDF")
+            if not b: continue
+            src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].is_linked else None
+            mx = m.node_tree.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'
+            mx.inputs['Factor'].default_value = fac; mx.inputs['B'].default_value = (*col, 1)
+            if src: m.node_tree.links.new(src, mx.inputs['A'])
+            else: mx.inputs['A'].default_value = b.inputs["Base Color"].default_value
+            m.node_tree.links.new(mx.outputs['Result'], b.inputs["Base Color"]); m["tinted"] = 1; n_ += 1
+    return n_
+
+
+print("TINT", tint_mat("metal_office_desk", (0.95, 0.42, 0.12), 0.55), tint_mat("modern_arm_chair", (0.85, 0.25, 0.08), 0.6),
+      tint_mat("sofa_02", (0.9, 0.35, 0.1), 0.5), tint_mat("steel_frame_shelves", (0.95, 0.6, 0.1), 0.5))
 finalize_vis()
 # ------------------------------------------------------------------ finish: flashes, camera cuts, interpolation, VO
 for f0, f1 in FLASHES:

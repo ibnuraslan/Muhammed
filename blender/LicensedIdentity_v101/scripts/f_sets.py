@@ -93,7 +93,7 @@ chart = plane("Booth_chart", 0.6, 0.45, (-2.0, -2.6, 1.35), (90, 0, -35), m=mat_
 
 # ================================================================== OFFICE (100,0)  S2, S11-S20
 O = Vector((100, 0, 0))
-M_FLOOR_O = mat("OfficeFloor", (0.42, 0.5, 0.56), rough=0.3, coat=0.2)
+M_FLOOR_O = mat("OfficeFloor", (0.62, 0.36, 0.18), rough=0.32, coat=0.25)
 box("Office_floor", (16, 13, 0.1), (100, 0.5, -0.05), m=M_FLOOR_O, bevel=0)
 box("Office_wallN", (16, 0.2, 3.4), (100, 6.1, 1.7), m=M_TEAL, bevel=0)
 box("Office_wallW", (0.2, 13, 3.4), (92.1, 0.5, 1.7), m=M_TEAL, bevel=0)
@@ -208,8 +208,8 @@ for nm in ("icon_wave", "icon_print", "icon_face", "icon_id"):
     p_.visible_shadow = False; ICON[nm] = p_
 
 # ================================================================== STREET (200,0)  S3-S7
-M_ASPH = mat("Asphalt", (0.16, 0.17, 0.19), rough=0.7)
-M_WALK = mat("Sidewalk", (0.72, 0.7, 0.66), rough=0.6)
+M_ASPH = mat("Asphalt", (0.22, 0.26, 0.32), rough=0.6)
+M_WALK = mat("Sidewalk", (0.78, 0.66, 0.52), rough=0.55)
 box("St_road", (80, 14, 0.1), (212, -4.0, -0.06), m=M_ASPH, bevel=0)
 box("St_walkN", (80, 3.6, 0.16), (212, 1.8, 0.0), m=M_WALK, bevel=0.02)
 box("St_walkS", (80, 3.0, 0.16), (212, -9.0, 0.0), m=M_WALK, bevel=0.02)
@@ -241,11 +241,11 @@ for x in (216.6, 223.6):
 CAFE = Vector((219.6, 1.6, STZ))
 ph("outdoor_table_chair_set_01", (CAFE.x, CAFE.y, STZ), 90, 1.0)
 ph("outdoor_table_chair_set_01", (CAFE.x + 2.2, CAFE.y + 0.6, STZ), 90, 1.0)
-ph("tea_set_01", (CAFE.x + 0.12, CAFE.y + 0.15, STZ + 0.74), 0, 1.0)
-cafe_phone, _ = device("Friend_phone", 0.075, 0.155, 0.009, (CAFE.x - 0.08, CAFE.y + 0.05, STZ + 0.74 + 0.08), (72, 0, 180), ui("phone_assist.png"), strength=1.6)
+ph("tea_set_01", (CAFE.x + 0.28, CAFE.y - 0.3, STZ + 0.74), 0, 1.0)
+cafe_phone, _ = device("Friend_phone", 0.075, 0.155, 0.009, (CAFE.x - 0.08, CAFE.y + 0.0, STZ + 0.74 + 0.05), (-30, 0, 0), ui("phone_assist.png"), strength=1.6)
 box("Friend_phone_stand", (0.06, 0.05, 0.05), (CAFE.x - 0.08, CAFE.y + 0.0, STZ + 0.74 + 0.025), m=M_ALU, bevel=0.008)
-for k in range(2):
-    area("St_fill%d" % k, (CAFE.x - 6 + 12 * k, -3.0, 3.5), (CAFE.x - 6 + 12 * k, 1.5, 1.2), 400, size=4)
+for k in range(4):
+    area("St_fill%d" % k, (200 + 8 * k, -3.0, 4.0), (200 + 8 * k, 2.0, 1.4), 700, size=5, col=(1.0, 0.92, 0.82))
 
 # ================================================================== APARTMENT (300,0)  S8, S10  (window on the south wall)
 AP = Vector((300, 0, 0))
