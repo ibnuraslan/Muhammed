@@ -1,0 +1,48 @@
+STUDIO PLAYBOOK — from analysis of 10 studio shorts (Old Knight, Alexander, R.A.S., Dinner for Few,
+Death and the Winemaker, Mum's Sweater, Get Jiro, Vikings vs Cannibals, VRDLK, Zombie Ship). Full analysis: user PC
+C:\Users\2005j\tutorials\studio_refs\analysis\ANALYSIS.txt
+
+TARGETS: about 3:10, 50–60 shots, average shot length about 3.3 s. Contrast matters more than the average:
+- Setup: 5–6 s shots.
+- Market and loss: about 3.5 s.
+- Heist and release: 1.5–2 s, with bursts of 0.3–0.5 s.
+- Reunion: 6–8 s; final shot 8–12 s.
+
+SHOT MIX: 10% extreme wide, 15% wide, 20% medium, 25% MCU/CU faces, 20% inserts (hands, eyes, lanterns, shadows), 10% POV/OTS.
+
+RULES
+1. Hook within 10 s: an ECU of a shadow pounding inside a golden lantern, then pull out.
+2. One big establishing extreme wide per act, with the character tiny in the frame.
+3. Colour script (never break it):
+   - home: warm amber
+   - Lower City: charcoal/blue
+   - market: teal/violet, with the gold lanterns the only warm accent
+   - heist: gold against black
+   - reunion: warm candlelight returns
+4. Elias carries one saturated accent no background uses (his brown coat with a rust-orange scarf or patch).
+5. Shadows are characters: pure black readable shapes on lit walls.
+6. A hand insert on every emotional beat: coins, Mara's hand, fingers on the glass, hair brush, hands meeting (8–10 in total).
+7. Tension through shot-size escalation MCU → CU → ECU with a locked camera (Merchant vs Mara).
+8. The Merchant and the Officer are shot from below; Elias from above, until the heist (then low).
+9. Foreground framing in at least half the shots, with three depth layers: dark foreground, lit subject, hazy background.
+10. Atmosphere in every shot: rain, haze, dust and ember particles, so static frames still feel alive.
+11. The brightest value in the frame is where the eye should go; rim light separates figures from the dark.
+12. At least four pure-silhouette compositions.
+13. Static or slow-push cameras in the setup and reunion; handheld and whip-pans only in the heist.
+14. The heist is a montage of impacts: 0.3–0.5 s cuts, a 1–2 frame white flash on each release.
+15. Two POV shots: up at the towering Merchant, and through the lantern glass.
+16. OTS for the confrontation and reunion; no flat 50/50 two-shots.
+17. Hold reactions 2–3 s with a slow blink and a visible breath; the eyes and brows act, the body stays still.
+18. Broad, full-body poses only at the peaks (the smash, the run home).
+19. Silence (room tone only) 1.5–2 s before the glass breaks, then everything hits at once.
+20. Sound density follows the tempo; strip down to music only for the reunion.
+21. One motif (Mara's theme): solo in the setup → distorted in the market → percussive in the heist → full at the reunion.
+22. J-cuts into new locations; L-cut the music over the final shot.
+23. Match cuts: lantern glow ↔ candle; shadow escaping ↔ shadow rejoining her feet.
+24. Minimal dialogue; tell the story with props.
+25. Reunion: wide with space between them → CU of each → hands → embrace → slow move to the two shadows embracing on the wall, held.
+26. Circular ending: the final image rhymes with the opening (a dark, empty lantern vs the embracing shadows).
+
+STORYBOARD METHOD: choose the angle first (power, vulnerability, intimacy or scale; never default to an eye-level medium).
+Then three depth layers, a key-light arrow, a two-value silhouette test, subject on a third with lead room, and leading lines.
+Every third or fourth panel is an insert. Alternate shot sizes.
