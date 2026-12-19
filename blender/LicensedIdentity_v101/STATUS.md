@@ -84,3 +84,26 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 - Re-render on this build (prev6): 329–712, 785–889, 2511–6113. Range 1 (old build) keeps only 1–327, 715–783 and 891–2509.
 - body_prop_cross is now running on the other seated ranges: S1 stool, S8/S10 sofa, S11–S17 and S20 office chairs, S21 stool.
 - ETA: rendering complete ≈23:40 UTC (~2,640 frames left × 5.7 s); watched preview + package ≈00:30 UTC.
+
+## Sofa scenes S8 / S10 (after the container restart)
+- The container restarted and stopped the renders. Frames already rendered were kept, and the renders resumed.
+- body_prop_cross on the sofa scenes (S8 1656–1810, S10 2162–2509) failed. The sofa had the same fault as the chairs: it was rotated 180°, so LEAD sat on the backrest.
+- Fixes:
+  - Sofa turned to face the room, depth 0.85, moved so his knees clear the seat front; sit height re-measured.
+  - Stand-up at 2500 moved between the sofa and the coffee table (his knees used to swing into the laptop lid).
+  - LEAD's arms at 2500: a comment I added earlier had commented out `arms_idle`, so his arms stretched sideways toward the office set. Fixed.
+  - Laptop UI moved onto the recessed screen glass. It used to cover the bezel and part of the keyboard in close-ups.
+- body_prop_cross results:
+
+| Range | Visible crossings |
+|---|---|
+| S1 stool, 1–328 | 0 |
+| S2 chairs/desk, 329–712 | 0 |
+| S8 sofa/table/laptop, 1656–1810 | 0 |
+| S10 sofa/table/laptop, 2162–2509 (2440–2509 every frame) | 0 |
+
+- Still running: S11–S17, S20, S21.
+- Renders:
+  - prev3 (old build): frames 1–327, 715–783, 891–1355
+  - prev6 (chair fix): 329–712, 785–889, 2511–6113
+  - prev7 (sofa fix): 1357–2509

@@ -292,8 +292,8 @@ sun_key(L[8], 68, 95, 0.0)
 
 # ================================================================== S8  NIGHT: SEARCHING  1656-1809  (apartment, window on the south wall)
 f0, f1 = L[8], L[9] - 1
-SOFA_H = 0.45
-LEAD.sit(f0, (300.0, 1.95), 0, SOFA_H, feet_fwd=0.5, flex=24)
+SOFA_H = 0.49   # cushion top 0.43 + buttock depth
+LEAD.sit(f0, (300.0, 1.95), 0, SOFA_H, feet_fwd=0.56, flex=24)
 def typing(a, fa, fb, seed=1):
     rr = random.Random(seed)
     for f in range(fa, fb, 8):
@@ -379,7 +379,7 @@ portal(L[11])
 # ================================================================== S10  SOMETHING WORSE: WANTED  2162-2509
 f0, f1 = L[11], L[12 + 1] - 1
 night_key(f0 - 1, 0.0); night_key(f0, 1.0)
-LEAD.sit(f0, (300.0, 1.95), 0, SOFA_H, feet_fwd=0.5, flex=24)
+LEAD.sit(f0, (300.0, 1.95), 0, SOFA_H, feet_fwd=0.56, flex=24)
 typing(LEAD, f0, 2230, seed=5)
 for k, p_ in enumerate(THUMBS): vis_obj([p_], L[8] + 40 + k * 8, 2239)
 wanted0 = plane("Lap_wanted0", 0.29, 0.19, (0, 0, 0.0015), m=mat_img("SCR_wanted0", ui("wanted_0.png"), 1.5)); wanted0.parent = LAP_SCR
@@ -388,15 +388,15 @@ vis_obj([LAP_SCR], 1, f1); vis_obj([wanted0], 2240, f1); vis_obj([wanted1], 2461
 # hand freezes, clicks, he leans back; hand to his mouth area (stays 5 cm off the face), eyes wide
 LEAD.spine(2200, flex=26, head=(30, 0)); LEAD.face(2200, smile=-0.3, brow=-0.8)
 LEAD.spine(2300, flex=18, head=(20, 0)); LEAD.face(2300, smile=-0.5, brow=0.9, jaw=0.3)
-LEAD.sit(2330, (300.0, 1.95), 0, SOFA_H, feet_fwd=0.5, flex=6)
+LEAD.sit(2330, (300.0, 1.95), 0, SOFA_H, feet_fwd=0.56, flex=6)
 LEAD.spine(2360, flex=-4, head=(8, 0)); LEAD.face(2400, smile=-0.8, brow=1.0, jaw=0.5); LEAD.face(2461, smile=-1.0, brow=1.0, jaw=0.7)
-LEAD.knee_hands(2330, SOFA_H, feet_fwd=0.5)
+LEAD.knee_hands(2330, SOFA_H, feet_fwd=0.56)
 LEAD.hand(2400, "R", (-0.08, -0.26, 1.18), (0.2, -0.3, 1), (0.2, -1, 0), pose="relaxed", pole_char=(-0.5, 0.0, 0.9))
 LEAD.hand(2460, "R", (-0.08, -0.27, 1.17), (0.2, -0.3, 1), (0.2, -1, 0), pose="relaxed", pole_char=(-0.5, 0.0, 0.9))
 # slams the laptop shut and stands
 lap_lid = [c for c in lap.children if "screen" in c.name]
-LEAD.sit(2470, (300.0, 1.95), 0, SOFA_H, feet_fwd=0.5, flex=26)
-LEAD.stand(2500, (300.0, 1.35), 0, crouch=0.02, flex=6); LEAD.arms_idle(2500)
+LEAD.sit(2470, (300.0, 1.95), 0, SOFA_H, feet_fwd=0.56, flex=26)
+LEAD.stand(2500, (300.0, 1.52), 0, crouch=0.0, flex=6); LEAD.arms_idle(2500)   # stands between the sofa front (1.55) and the coffee table (1.30)
 LEAD.face(2490, smile=-0.6, brow=-1.0, jaw=0.2)
 LEAD.blink(f0, f1, seed=16)
 # camera: back out of the screen over his shoulder, 140 deg arc to his face

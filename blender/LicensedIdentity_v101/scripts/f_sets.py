@@ -266,8 +266,9 @@ for nm_, dims_, loc_ in (("Ap_fac_l", (6.0, 0.1, 6.0), (296.0, -2.45, 3.0)), ("A
 point("Ap_porch", (300.0, -3.0, 2.6), 60, col=(1.0, 0.75, 0.45), r=0.2)
 for k, (dims, loc) in enumerate((((2.1, 0.12, 0.08), (300, -2.48, 2.22)), ((2.1, 0.12, 0.08), (300, -2.48, 0.88)), ((0.08, 0.12, 1.4), (298.98, -2.48, 1.55)), ((0.08, 0.12, 1.4), (301.02, -2.48, 1.55)), ((0.05, 0.1, 1.3), (300, -2.48, 1.55)))):
     box("Ap_winframe%d" % k, dims, loc, m=M_WHITE, bevel=0.005)
-ph("sofa_02", (300, 2.25, 0), 180, 1.1)
-ph("throw_pillows_01", (299.25, 2.25, 0.45), 200, 1.0)
+SOFA = ph("sofa_02", (300, 1.833, 0), 0, 1.1)   # rot 0 faces -Y (it was 180: LEAD sat on the backrest); depth 0.85 so knees clear the seat front
+SOFA.scale.y *= 0.85
+ph("throw_pillows_01", (299.3, 2.14, 0.45), 20, 1.0)
 ph("modern_coffee_table_01", (300, 1.0, 0), 0, 1.0)
 LAP = Vector((300.05, 1.05, 0.39))
 lap = ph("classic_laptop", (LAP.x, LAP.y, LAP.z), 180, 1.0)
@@ -289,7 +290,7 @@ area("Ap_key", (301.5, -1.0, 2.6), (300.0, 1.8, 1.0), 260, size=1.5, col=(1.0, 0
 area("Ap_fill", (298.5, -1.2, 2.4), (300.0, 1.8, 1.0), 120, size=2.0, col=(0.7, 0.9, 1.0))
 lap_glow = point("Ap_screenglow", (300.05, 1.25, 0.75), 6, col=(0.7, 0.9, 1.0), r=0.2)
 # laptop screen content: a screen plane over the PH screen (UI states + result grid built in the shots file)
-LAP_SCR = plane("Lap_screen_ui", 0.30, 0.20, (LAP.x, LAP.y + 0.04, LAP.z + 0.215), (90, 0, 180), m=mat_img("SCR_findface_bg", ui("findface_bg.png"), 1.5)); LAP_SCR.scale = (1.45, 1.45, 1.45)
+LAP_SCR = plane("Lap_screen_ui", 0.30, 0.20, (LAP.x, LAP.y + 0.009, LAP.z + 0.24), (90, 0, 180), m=mat_img("SCR_findface_bg", ui("findface_bg.png"), 1.5)); LAP_SCR.scale = (1.5, 1.5, 1.5)   # on the recessed glass (y 1.056, centre z 0.63), behind the bezel plane
 
 # ================================================================== BANK (400,0)  S9a (CCTV clip)
 box("Bank_floor", (14, 12, 0.1), (400, 0, -0.05), m=mat("Marble", (0.5, 0.42, 0.36), rough=0.35), bevel=0)
