@@ -231,7 +231,7 @@ arc_scr = plane("Arcade_screen", 1.6, 1.2, (ARC.x, ARC.y + 0.15, ARC.z), (90, 0,
 ph("utility_box_01", (207.0, 3.2, STZ), 180, 1.0)
 for k, x in enumerate((196.0, 206.0, 216.0, 226.0, 236.0)):
     ph("street_lamp_01", (x, 0.3, STZ), 180, 1.0)
-for k, x in enumerate((201.0, 213.5, 229.5)):
+for k, x in enumerate((201.0, 229.5)):   # the 213.5 tree blocked LEAD in S4/S5 (director note f1049)
     ph("island_tree_02", (x, 0.7, STZ), rnd.uniform(0, 360), 1.15, lod=1)
     box("St_treebed%d" % k, (1.1, 1.1, 0.04), (x, 0.7, STZ + 0.01), m=mat("Soil", (0.25, 0.17, 0.1), rough=0.9), bevel=0.0)
 ph("fire_hydrant", (204.3, 0.5, STZ), 0, 1.0)

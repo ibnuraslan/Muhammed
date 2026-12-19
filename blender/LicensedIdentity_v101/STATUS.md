@@ -170,3 +170,16 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 | S7 end | 1613–1655 | ~0.7 s pan over an empty facade | minor |
 
 - Seating fixes (chairs, sofa, desk) are in this cut: S2 and S8/S10 checked 0 body/prop crossings.
+
+## 22:55 UTC — director review of the first half: all 5 notes handled (send_message still refused)
+
+| # | Note | Fix | Re-render |
+|---|---|---|---|
+| 1 | White frame ~f300–330 | That is the portal flash at the 329 cut, which was a fully opaque white plane for 4 frames. It is now a bright dissolve (emission over transparency, keyed 0.5 → 0.8 → 0.45): no frame is ever fully white. Same for every portal cut. | ±3 frames at each cut: 329, 713, 1656, 1811, 1961, 2162, 2510, 5964 |
+| 2 | "Frame NNNN" burn-in | `preview.py` gets `PREVIEW_STAMP=0` (all new renders: no stamp). Frames already rendered: `finish.sh DELOGO=1` removes the stamp box before captions (checked on f1701: clean). The client preview will have no burn-in. | none |
+| 3 | f1049 tree trunk blocks LEAD | The middle street tree (x 213.5) is removed; it also crowded S4. | S4/S5 891–1235 |
+| 4 | f1229 head cropped | S5 1215/f1 camera keys aim higher with a wider lens. | 1200–1235 |
+| 5 | S8 fingers on the keyboard | Checked: body_prop_cross S8/S10 with the laptop = 0 visible crossings; 540 stills at 1745/1790/2190/2240 show fingertips on the keys, none inside. | none |
+
+- Also in the fix list (my own watch): S2 arm in the lens 640–712; S5 camera through LEAD 1090–1180; S9 duffel grab + rally pole; foot slides via `s04_step_fix`; the guards walking into the escort (5250–5330).
+- Rebuild + film_checks + step fix are running now. Then only the affected ranges re-render (list to follow). prev8 continues: 609/1,802.

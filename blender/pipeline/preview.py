@@ -24,7 +24,7 @@ r.use_simplify = True
 r.simplify_subdivision_render = 0
 r.image_settings.file_format = 'JPEG'
 # burn in the frame number so every review note can quote an exact frame
-r.use_stamp = True
+r.use_stamp = os.environ.get("PREVIEW_STAMP", "1") != "0"   # PREVIEW_STAMP=0 for client previews (no burn-in)
 for k in ("date", "time", "render_time", "camera", "lens", "scene", "filename", "memory", "hostname", "marker", "sequencer_strip", "note", "frame_range"):
     if hasattr(r, "use_stamp_" + k):
         setattr(r, "use_stamp_" + k, False)

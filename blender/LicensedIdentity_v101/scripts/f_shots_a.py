@@ -227,8 +227,8 @@ ck(1118, (219.52, 1.5, 1.3), (219.52, 1.64, 0.86), 32)
 ck(1138, (219.53, 1.52, 1.28), (219.52, 1.65, 0.86), 34)    # insert ends before he bends over the table (no lap in frame)
 ck(1158, (220.25, 0.75, 1.42), (219.5, 2.25, 1.45), 32)     # up to his face as he reacts
 ck(1180, (220.1, 0.55, 1.5), (219.5, 2.2, 1.4), 32)
-ck(1215, (220.4, 0.4, 1.45), (219.5, 2.3, 1.35), 32)
-ck(f1, (219.95, 1.2, 1.55), (219.45, 2.25, 1.25), 35)
+ck(1215, (220.5, 0.3, 1.5), (219.5, 2.3, 1.45), 30)      # head stays in frame (director note f1229)
+ck(f1, (220.1, 0.95, 1.58), (219.45, 2.25, 1.42), 32)
 # LEAD's phone: appears in his right hand at 1235 (pocket), held to the end of S6
 my_phone, _ = device("Lead_phone", 0.075, 0.155, 0.009, (0, 0, -40), (0, 0, 0), ui("pay_00.png"), strength=1.6)
 pay = screen_states(my_phone, "Lead_phone_pay", 0.075, 0.155, 0.009, [ui("pay_%02d.png" % i) for i in range(12)], [1] + [L[6] + 6 * i for i in range(1, 12)], end=L[7] + 30)
