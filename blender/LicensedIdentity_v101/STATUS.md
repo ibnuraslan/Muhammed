@@ -204,3 +204,8 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 - Portal flash: the first dissolve (peak 0.8) still clipped to white, so it was lowered to peak 0.55 with emission 1.0. Frame 328 is now a light grey haze (2 preview frames), not white.
 - prev9 (fixed build) re-renders 325–333, 641–1659, 1807–2165, 2507–2513, 3597–3641, 4659–4707, 5247–5333, 5757–5793 and 5959–5969 (≈810 frames). It starts automatically when prev8 finishes (2 processes; a 3rd OOMs).
 - prev8: 962/1,802 at 23:24, done ≈00:40. prev9 done ≈01:50. Then assembly + full watch + style/clip/limb checks + finish.sh (DELOGO=1) + package ≈02:45 UTC.
+
+## 23:55 UTC — status
+- prev8: 1,459 of 1,802 frames. 497 frames in the last 31 min = 3.7 s/frame aggregate. Done ≈00:16 UTC.
+- prev9 (≈810 frames, fixed build) starts automatically after prev8: ≈50 min at 3.7 s, done ≈01:10 UTC.
+- ETA watched full preview + checks + MP4s + package: ≈02:00 UTC.
