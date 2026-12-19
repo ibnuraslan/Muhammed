@@ -61,3 +61,13 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 - Fixed while watching: S19 opening (camera now on the escort, not only the double); S21 stranger missing for the first second and hologram head intersecting her face (now beside her face). S18–S20 also changed, so all of 3261–6113 is re-rendering on the current build (prev4).
 - Frames: 399/1,530 (range 1: 1–3059) + 2/1,427 (range 2: 3261–6113) + S12 block 3061–3259 kept = ~500/3,057 final frames; measured 5.7 s/frame aggregate over the last hour (631 frames/h, 2 processes).
 - ETA: rendering complete ≈22:20 UTC (~2,630 frames × 5.7 s); watched preview + checks + MP4s + packed .blend pushed ≈23:05 UTC.
+
+## 18:50 UTC — chair fault (director's client note) — send_message still refused, answer here
+- Cause: the office chair model faces -Y at rotation 0. The visitor chair (LEAD) and EMP's chair were both rotated the wrong way, so the backrest sat between the sitter and the desk. The 3 background desk chairs had the same fault.
+- Fix: chairs rotated to face the desk and moved 0.15 m closer. LEAD, EMP and DBL now sit with their backs against the backrest, facing the desk/laptop. Checked on test stills at frames 380, 440, 520 and 600.
+- Hair: left unchanged, per the correction.
+- Frames affected, all in the re-render list:
+  - S2: 329–712.
+  - Office shots: 2510–5963 (EMP seated; background chairs in frame; DBL seated 5790–5963).
+- The 2511–6113 re-render started at 18:48 on the fixed build. 329–712 re-renders after range 1 reaches 2509.
+- body_prop_cross (chairs, desk, stool) is running on every seated frame: 1–328, 329–712, 2510–5000, 5643–5963, 5964–6113. Results will be added here.

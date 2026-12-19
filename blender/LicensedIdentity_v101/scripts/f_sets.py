@@ -159,8 +159,8 @@ pad_msg_ok = plane("PadMsg_ok", 0.44, 0.19, (PAD.x, PAD.y + 0.07, 1.72), (90, 0,
 DESK = Vector((100.0, 0.0, 0))
 ph("metal_office_desk", (DESK.x, DESK.y, 0), 0, 0.95)
 DESK_TOP = 0.79 * 0.95
-CH_EMP = ph("modern_arm_chair_01", (DESK.x, DESK.y + 1.05, 0), 180, 0.95)
-CH_VIS = ph("modern_arm_chair_01", (DESK.x + 0.2, DESK.y - 1.05, 0), 0, 0.95)
+CH_EMP = ph("modern_arm_chair_01", (DESK.x, DESK.y + 0.90, 0), 0, 0.95)  # chair rot 0 faces -Y (backrest on +Y): EMP faces the desk
+CH_VIS = ph("modern_arm_chair_01", (DESK.x + 0.15, DESK.y - 0.90, 0), 180, 0.95)  # visitor faces +Y, back against the backrest
 emp_mon_b, _ = device("Emp_monitor", 0.62, 0.36, 0.03, (DESK.x - 0.65, DESK.y + 0.15, DESK_TOP + 0.3), (90, 0, 200), ui("emp_mon.png"))
 emp_mon_name = screen_states(emp_mon_b, "Emp_monitor_name", 0.62, 0.36, 0.03, [ui("emp_mon.png"), ui("emp_mon_name.png")], [1, 99999])
 box("Emp_monitor_stand", (0.06, 0.06, 0.3), (DESK.x - 0.65, DESK.y + 0.18, DESK_TOP + 0.15), m=M_ALU)
@@ -182,7 +182,7 @@ tab_stand = box("Tablet_stand", (0.12, 0.08, 0.1), (DESK.x, DESK.y - 0.05, DESK_
 # background desks, chairs, plants, shelves, lamps
 for k, (x, y, rz) in enumerate(((95.5, -2.8, 0), (104.8, -2.8, 0), (95.5, 2.6, 180))):
     ph("metal_office_desk", (x, y, 0), rz, 0.9)
-    ph("modern_arm_chair_01", (x + 0.2, y + (0.95 if rz == 0 else -0.95), 0), 180 + rz, 0.9)
+    ph("modern_arm_chair_01", (x + 0.2, y + (0.85 if rz == 0 else -0.85), 0), rz, 0.9)
     b_, s_ = device("Bg_mon%d" % k, 0.55, 0.32, 0.03, (x - 0.3, y + (0.2 if rz == 0 else -0.2), 0.75 * 0.9 + 0.3), (90, 0, 180 + rz), ui("dash_%d.png" % k))
     box("Bg_mon_stand%d" % k, (0.05, 0.05, 0.3), (x - 0.3, y + (0.23 if rz == 0 else -0.23), 0.75 * 0.9 + 0.15), m=M_ALU)
 for k, (x, y, nm, s_) in enumerate(((93.0, 5.3, "potted_plant_01", 1.2), (107.2, 5.3, "pachira_aquatica_01", 1.1), (107.2, -4.9, "potted_plant_01", 1.2),
