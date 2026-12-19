@@ -260,10 +260,10 @@ box("Ap_ceiling", (6, 5, 0.1), (300, 0.2, 2.95), m=mat("ApCeil", (0.9, 0.9, 0.88
 M_PL = mat("Plaster", (0.86, 0.8, 0.72), rough=0.8)
 box("Ap_wallS_l", (2.0, 0.2, 2.9), (298.0, -2.3, 1.45), m=M_PL, bevel=0); box("Ap_wallS_r", (2.0, 0.2, 2.9), (302.0, -2.3, 1.45), m=M_PL, bevel=0)
 box("Ap_wallS_b", (2.0, 0.2, 0.9), (300.0, -2.3, 0.45), m=M_PL, bevel=0); box("Ap_wallS_t", (2.0, 0.2, 0.7), (300.0, -2.3, 2.55), m=M_PL, bevel=0)
-box("Ap_facade", (14, 0.1, 12), (300, -2.45, 3.0), m=M_PL, bevel=0)  # big outer wall (window hole cut below)
-ap_fac = D.objects["Ap_facade"]
-bo = ap_fac.modifiers.new("hole", 'BOOLEAN'); cutter = box("Ap_hole", (2.0, 1.0, 1.3), (300, -2.4, 1.55), bevel=0); cutter.hide_render = True; cutter.hide_viewport = True
-bo.object = cutter
+for nm_, dims_, loc_ in (("Ap_fac_l", (6.0, 0.1, 6.0), (296.0, -2.45, 3.0)), ("Ap_fac_r", (6.0, 0.1, 6.0), (304.0, -2.45, 3.0)),
+                         ("Ap_fac_b", (2.0, 0.1, 0.9), (300.0, -2.45, 0.45)), ("Ap_fac_t", (2.0, 0.1, 3.8), (300.0, -2.45, 4.1))):
+    box(nm_, dims_, loc_, m=M_PL, bevel=0)
+point("Ap_porch", (300.0, -3.0, 2.6), 60, col=(1.0, 0.75, 0.45), r=0.2)
 for k, (dims, loc) in enumerate((((2.1, 0.12, 0.08), (300, -2.48, 2.22)), ((2.1, 0.12, 0.08), (300, -2.48, 0.88)), ((0.08, 0.12, 1.4), (298.98, -2.48, 1.55)), ((0.08, 0.12, 1.4), (301.02, -2.48, 1.55)), ((0.05, 0.1, 1.3), (300, -2.48, 1.55)))):
     box("Ap_winframe%d" % k, dims, loc, m=M_WHITE, bevel=0.005)
 ph("sofa_02", (300, 2.25, 0), 180, 1.1)
@@ -292,7 +292,7 @@ lap_glow = point("Ap_screenglow", (300.05, 1.25, 0.75), 6, col=(0.7, 0.9, 1.0), 
 LAP_SCR = plane("Lap_screen_ui", 0.30, 0.20, (LAP.x, LAP.y + 0.115, LAP.z + 0.155), (80, 0, 180), m=mat_img("SCR_findface_bg", ui("findface_bg.png"), 1.5))
 
 # ================================================================== BANK (400,0)  S9a (CCTV clip)
-box("Bank_floor", (14, 12, 0.1), (400, 0, -0.05), m=mat("Marble", (0.88, 0.88, 0.86), rough=0.15, coat=0.4), bevel=0)
+box("Bank_floor", (14, 12, 0.1), (400, 0, -0.05), m=mat("Marble", (0.5, 0.42, 0.36), rough=0.35), bevel=0)
 box("Bank_wallN", (14, 0.2, 4.0), (400, 6.0, 2.0), m=M_TEAL2, bevel=0)
 box("Bank_wallW", (0.2, 12, 4.0), (393.0, 0, 2.0), m=M_TEAL2, bevel=0)
 box("Bank_wallE", (0.2, 12, 4.0), (407.0, 0, 2.0), m=M_TEAL2, bevel=0)

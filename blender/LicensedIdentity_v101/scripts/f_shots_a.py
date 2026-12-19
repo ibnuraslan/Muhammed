@@ -314,13 +314,13 @@ for k in range(8):
     vis_obj([p_], f0 + 40 + k * 8, L[10] - 1)
 vis_obj([LAP_SCR], 1, L[10] - 1)
 # camera: through the window -> over the shoulder -> push into the CCTV thumbnail (k=5)
-ck(f0, (300.0, -3.6, 1.7), (300.0, 1.5, 1.1), 30)
-ck(1700, (300.0, -1.6, 1.45), (300.0, 1.6, 0.95), 30)
-ck(1745, (300.45, 2.55, 1.3), (300.05, 1.1, 0.55), 30)
+ck(f0, (300.45, -3.1, 1.62), (300.0, 1.5, 1.05), 30)
+ck(1700, (300.4, -1.5, 1.45), (300.0, 1.5, 0.95), 30)
+ck(1740, (300.75, 1.2, 0.95), (300.05, 1.6, 0.9), 30)
+ck(1775, (301.2, 1.0, 1.25), (300.05, 1.35, 0.8), 32)
 bpy.context.view_layer.update()
 tM = THUMBS[5].matrix_world; tn5 = (tM.to_3x3() @ Vector((0, 0, 1))).normalized()
-ck(1780, tM.translation + tn5 * 0.25, tM.translation, 32)
-ck(f1, tM.translation + tn5 * 0.03, tM.translation, 32)
+ck(f1, (301.05, 1.05, 1.15), (300.05, 1.25, 0.68), 40)
 portal(L[9])
 
 # ================================================================== S9  CLIPS  1810-2161: CCTV bank robbery, then a phone video of a rally
@@ -333,9 +333,9 @@ for s in "LR":
     sx = 1 if s == "L" else -1
     DBL.hand(f0 + 10, s, (sx * 0.18, -0.45, 1.16), (0, -1, -0.3), (0, 0, -1), pose="wrap_grip", pole_char=(sx * 0.6, 0.2, 1.2))
     DBL.hand(f0 + 40, s, (sx * 0.30, -0.30, 1.16), (0, -1, -0.3), (0, 0, -1), pose="wrap_grip", pole_char=(sx * 0.6, 0.2, 1.2))
-DBL.walk([(399.0, 2.7), (401.6, -0.4), (404.0, -3.8)], 1860, 1930, stride=0.95, lean=10)
+DBL.walk([(399.0, 2.7), (401.2, 0.2), (402.6, -1.9)], 1860, 1930, stride=0.95, lean=10)
 FREEZE = 1932
-DBL.stand(FREEZE, (404.0, -3.8), 140); DBL.spine(FREEZE, flex=4, head=(-12, -25))
+DBL.stand(FREEZE, (402.6, -1.9), 140); DBL.arms_idle(FREEZE); DBL.spine(FREEZE, flex=4, head=(-12, -25))
 DBL.face(f0, smile=0.0, brow=-0.6); DBL.face(FREEZE, smile=0.0, brow=-0.4)
 duf_w = (400.0, 3.25, 1.25)
 duffel.location = duf_w; duffel.keyframe_insert("location", frame=1); duffel.keyframe_insert("location", frame=f0)
@@ -344,10 +344,10 @@ for k in range(6):
     c_ = D.objects["Cash%d" % k]; vis_obj([c_], 1, f0 + 12 + 5 * k)
 # CCTV high-corner camera, slight push; freeze with a red MATCH box
 ck(f0, (405.4, -4.4, 3.35), (399.5, 2.6, 1.0), 16)
-ck(FREEZE, (405.2, -4.2, 3.3), (402.5, -1.0, 1.2), 18)
-ck(1960, (405.1, -4.1, 3.28), (403.4, -2.8, 1.35), 26)
+ck(FREEZE, (405.2, -4.2, 3.3), (402.6, -1.9, 1.65), 20)
+ck(1960, (405.1, -4.1, 3.28), (402.6, -1.9, 1.7), 34)
 overlay("cctv", ui("ov_cctv.png"), f0, 1960, 16)
-ov_m = overlay("match", ui("ov_match.png"), FREEZE + 2, 1960, 26, dist=0.29, scale=0.33, offset=(0.02, 0.12))
+ov_m = overlay("match", ui("ov_match.png"), FREEZE + 2, 1960, 34, dist=0.29, scale=0.3, offset=(-0.02, 0.07))
 # tab swipe -> rally phone video (portal)
 portal(L[10])
 f0r = L[10]
