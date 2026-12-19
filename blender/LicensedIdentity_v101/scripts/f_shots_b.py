@@ -257,7 +257,7 @@ el_key(f0, False); el_key(f0 + 35, True); el_key(4950, True); el_key(5000, False
 DBL.vis(f0 - 10, END)
 DBL.stand(f0 - 5, (EL.x, 6.85), 0); DBL.arms_idle(f0 - 5); DBL.spine(f0, flex=-2, head=(14, 0))
 DP = Vector((102.6, 2.3))
-DBL.walk([(EL.x, 6.85), (EL.x - 0.4, 4.6), DP], L[30], 4935, stride=0.78, lean=3)
+DBL.walk([(EL.x, 6.85), (EL.x - 0.4, 4.6), DP], 4705, 4935, stride=0.72, lean=3)
 DBL.stand(4940, DP, yaw_to(DP, (DESK.x, DESK.y))); DBL.arms_idle(4940)
 DBL.face(f0, smile=0.35, brow=-0.1); DBL.spine(4800, flex=-2, head=(-4, 0)); DBL.blink(f0, L[37], seed=28, every=(150, 260))
 LEAD.stand(f0, LP2, 160); LEAD.arms_idle(f0)
@@ -268,10 +268,10 @@ cd.dof.use_dof = True; cd.dof.aperture_fstop = 5.6; cd.dof.focus_distance = 3.0
 def focus(f, d):
     cd.dof.focus_distance = d; cd.dof.keyframe_insert("focus_distance", frame=f)
 focus(f0, 2.5); focus(L[30], 2.5); focus(L[30] + 20, 4.6); focus(f1, 2.6)
-ck(f0, (101.55, -0.8, 1.66), (103.8, 5.5, 1.6), 30)
-ck(L[30], (101.5, -0.75, 1.64), (104.1, 5.0, 1.62), 32)
-ck(4880, (100.8, 0.6, 1.55), (102.8, 2.8, 1.6), 32)
-ck(f1, (100.7, 1.0, 1.55), (102.4, 2.4, 1.62), 34)
+ck(f0, (100.8, -1.2, 1.74), (104.4, 6.0, 1.45), 32)
+ck(L[30], (100.95, -0.95, 1.72), (104.0, 5.2, 1.55), 38)
+ck(4880, (100.55, 0.25, 1.56), (102.6, 2.45, 1.62), 32)
+ck(f1, (100.5, 0.5, 1.55), (102.5, 2.35, 1.62), 34)
 
 # ================================================================== S18  SAME VOICE / PRINTS / NAME -> VERIFIED  4949-5348
 f0, f1 = L[31], L[36] - 1
@@ -313,7 +313,7 @@ LEAD.stand(f0, LP2, 160)
 for f, hd in ((f0, (-4, 30)), (4990, (-2, 50)), (5040, (-2, 30)), (5095, (-6, 70)), (5160, (-2, 40)), (5240, (-10, 34)), (f1, (-6, 38))):
     LEAD.spine(f, flex=-2, head=hd); LEAD.face(f, smile=-0.9, brow=1.0, jaw=0.35 + 0.2 * ((f // 50) % 2))
 LEAD.blink(f0, f1, seed=30, every=(90, 150))
-ck(f0, (100.6, 1.45, 1.6), (102.2, 2.0, 1.65), 32)
+ck(f0, (100.75, 1.2, 1.62), (102.6, 2.3, 1.62), 32)
 ck(5010, (100.7, 2.3, 1.55), (101.8, 1.5, 1.55), 34)
 ck(5100, (100.4, 2.6, 1.5), (100.8, 1.6, 1.55), 30)
 ck(5180, (100.4, 2.9, 1.65), (101.7, 1.6, 1.85), 28)
