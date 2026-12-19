@@ -25,10 +25,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zack_look as ZL
 
 HAIR = dict(
-    head_count=42000, head_len=(0.028, 0.050), head_pts=14, head_root_depth=0.007, head_lift=0.004,
+    head_count=100000, head_len=(0.028, 0.050), head_pts=12, head_root_depth=0.007, head_lift=0.004,
     head_radius=(0.00006, 0.00003), curl_radius=0.0025, curl_freq=10.0, clump_factor=0.75, clump_guide=0.012,
     brow_count=4800, brow_len=(0.006, 0.011), brow_radius=(0.000045, 0.000018),
-    lash_upper=80, lash_lower=45, lash_len=(0.0085, 0.0050), lash_radius=(0.00009, 0.000025),
+    lash_upper=80, lash_lower=45, lash_len=(0.0100, 0.0042), lash_radius=(0.00011, 0.00003),
     stubble_count=11000, stubble_len=(0.0007, 0.0014), stubble_radius=(0.000022, 0.000012),
     melanin=0.97, melanin_red=0.15, rough=0.35, radial=0.30,
     under_shrink=0.985,
@@ -104,42 +104,81 @@ def add_gn(ob, group_name, values):
     return md
 
 # ------------------------------------------------------------------ parts
+def _cap_field(co, hc, nth=72, nph=36, pct=12, inset=0.002):
+    """Smooth inner radius of the hair volume as a function of direction (no sculpt relief)."""
+    r = co - hc; rl = np.linalg.norm(r, axis=1); d = r / rl[:, None]
+    th = np.arctan2(d[:, 1], d[:, 0]); ph = np.arcsin(np.clip(d[:, 2], -1, 1))
+    it = np.clip(((th + math.pi) / (2 * math.pi) * nth).astype(int), 0, nth - 1)
+    ip = np.clip(((ph + math.pi / 2) / math.pi * nph).astype(int), 0, nph - 1)
+    g = np.full((nph, nth), np.nan)
+    key = ip * nth + it
+    order = np.argsort(key); ks = key[order]; rs = rl[order]
+    bounds = np.flatnonzero(np.diff(ks)) + 1
+    for grp_k, grp_r in zip(np.split(ks, bounds), np.split(rs, bounds)):
+        g.flat[grp_k[0]] = np.percentile(grp_r, pct)
+    fill = np.nanmedian(g)
+    for _ in range(40):                                   # grow into empty bins
+        m = np.isnan(g)
+        if not m.any(): break
+        nb = np.stack([np.roll(g, 1, 0), np.roll(g, -1, 0), np.roll(g, 1, 1), np.roll(g, -1, 1)])
+        with np.errstate(all='ignore'): mv = np.nanmean(nb, 0)
+        g[m] = mv[m]
+    g[np.isnan(g)] = fill
+    for _ in range(3):                                    # smooth (wrap in theta)
+        g = (g + np.roll(g, 1, 1) + np.roll(g, -1, 1) + np.vstack([g[:1], g[:-1]]) + np.vstack([g[1:], g[-1:]])) / 5
+    g = g - inset
+    def rcap(dirs):
+        dirs = np.atleast_2d(dirs)
+        th = np.arctan2(dirs[:, 1], dirs[:, 0]); ph = np.arcsin(np.clip(dirs[:, 2], -1, 1))
+        x = (th + math.pi) / (2 * math.pi) * nth - 0.5; y = (ph + math.pi / 2) / math.pi * nph - 0.5
+        x0 = np.floor(x).astype(int); y0 = np.clip(np.floor(y).astype(int), 0, nph - 1); fx = x - x0; fy = np.clip(y - y0, 0, 1)
+        x0 %= nth; x1 = (x0 + 1) % nth; y1 = np.clip(y0 + 1, 0, nph - 1)
+        return (g[y0, x0] * (1 - fx) + g[y0, x1] * fx) * (1 - fy) + (g[y1, x0] * (1 - fx) + g[y1, x1] * fx) * fy
+    return rcap
+
 def head_hair(P, fr, rnd, col, mat, density):
+    """Strands fill the whole hair volume: roots on a smooth scalp cap (the Tripo shell's inner
+    radius field, no sculpt relief), each strand rises to its own layer between cap and shell
+    surface and then follows the shell shape away from the crown."""
     hair = bpy.data.objects[f'{P}_Hair']
     co, tris, tpoly, _, _ = mesh_arrays(hair)
     hc = np.array(fr['head_center'])
+    rcap = _cap_field(co, hc)
     cen = co[tris].mean(1); nrm = unit(np.cross(co[tris[:, 1]] - co[tris[:, 0]], co[tris[:, 2]] - co[tris[:, 0]]))
     outward = ((cen - hc) * nrm).sum(1) > 0
     s, u, f = face_coords(fr, cen)
-    notbrow = ~((u < 1.05) & (f > -0.6))                       # brows handled separately
+    notbrow = ~((u < 1.05) & (f > -0.6))
     n = int(HAIR['head_count'] * density)
     p, nr, _ = sample_tris(co, tris, outward & notbrow, n, rnd)
-    nr = np.where(((p - hc) * nr).sum(1, keepdims=True) < 0, -nr, nr)
     crown = hc + np.array(fr['U']) * 0.10 - np.array(fr['F']) * 0.03
-    flow = (p - crown); flow[:, 2] -= 0.35 * np.linalg.norm(flow, axis=1)     # gravity
-    flow -= (flow * nr).sum(1, keepdims=True) * nr; flow = unit(flow)
-    K = HAIR['head_pts']; t = np.linspace(0, 1, K)
+    K = HAIR['head_pts']
     L = rnd.uniform(*HAIR['head_len'], n)
-    lift = HAIR['head_lift'] * rnd.uniform(0.5, 1.3, n)
-    # march every strand ALONG the shell (BVH projection each step) so it hugs the hair volume
+    layer = rnd.random(n) ** 0.6                          # 0 = scalp, 1 = outer surface (more strands outside)
     bvh = BVHTree.FromPolygons([tuple(v) for v in co], [tuple(tt) for tt in tris])
-    crown_v = Vector(crown)
+    hcv = Vector(hc); crown_v = Vector(crown)
     pts = np.zeros((n, K, 3))
     for i in range(n):
-        q = Vector(p[i]); nn = Vector(nr[i]); step = L[i] / (K - 1)
-        pts[i, 0] = q - nn * HAIR['head_root_depth']
+        q = Vector(p[i]); nn = Vector(nr[i])
+        if nn.dot(q - hcv) < 0: nn = -nn
+        dq = (q - hcv).normalized(); rin = float(rcap(np.array(dq))[0])
+        pts[i, 0] = hcv + dq * rin                          # root on the cap
+        step = L[i] / (K - 1)
         for j in range(1, K):
             fl = q - crown_v; fl.z -= 0.35 * fl.length
             fl = fl - nn * fl.dot(nn)
-            if fl.length < 1e-6: fl = Vector((0, 0, -1)) - nn * (-nn.z)
+            if fl.length < 1e-6: fl = Vector((0, 0, -1))
             q2 = q + fl.normalized() * step
             hit = bvh.find_nearest(q2)
             if hit[0] is not None:
-                n2 = hit[1] if hit[1].dot(q2 - Vector(hc)) > 0 else -hit[1]
+                n2 = hit[1] if hit[1].dot(q2 - hcv) > 0 else -hit[1]
                 q, nn = hit[0], n2
             else:
                 q = q2
-            pts[i, j] = q + nn * (lift[i] * (j / (K - 1)) ** 0.5 - HAIR['head_root_depth'] * (1 - j / (K - 1)) ** 2)
+            dq = (q - hcv); rout = dq.length; dq = dq / rout
+            rin = float(rcap(np.array(dq))[0])
+            rise = min(1.0, j / (0.3 * (K - 1)))            # first 30 % climbs from the cap to the layer
+            r = rin + (max(rout, rin + 0.001) - rin) * layer[i] * rise + 0.0006
+            pts[i, j] = hcv + dq * r
     rad = np.linspace(*HAIR['head_radius'], K)
     ob = make_curves(f'{P}_HairCurves', pts, rad, mat, col)
     add_gn(ob, 'Clump Hair Curves', {'Factor': HAIR['clump_factor'], 'Shape': 0.4, 'Tip Spread': 0.002,
@@ -147,13 +186,15 @@ def head_hair(P, fr, rnd, col, mat, density):
     add_gn(ob, 'Curl Hair Curves', {'Factor': 1.0, 'Radius': HAIR['curl_radius'], 'Frequency': HAIR['curl_freq'],
                                     'Curl Start': 0.15, 'Factor Start': 0.3, 'Factor End': 1.0, 'Random Offset': 1.0,
                                     'Guide Distance': HAIR['clump_guide'], 'Subdivision': 2, 'Seed': 5})
-    # under-layer: the Tripo shell, dark matte, slightly shrunk toward the skull
+    # scalp cap: the Tripo shell vertices moved onto the smooth inner field (no visible relief)
     me = hair.data
     v = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3)
-    v = hc + (v - hc) * HAIR['under_shrink']; me.vertices.foreach_set('co', v.ravel()); me.update()
-    um = bpy.data.materials.new(f'{P}_HairUnder'); um.use_nodes = True
-    b = um.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (0.012, 0.009, 0.008, 1)
-    b.inputs['Roughness'].default_value = 0.85; b.inputs['Specular IOR Level'].default_value = 0.1
+    dv = unit(v - hc); v = hc + dv * (rcap(dv) - 0.0005)[:, None]
+    me.vertices.foreach_set('co', v.ravel()); me.update()
+    hair.name = f'{P}_ScalpCap'
+    um = bpy.data.materials.new(f'{P}_ScalpCap'); um.use_nodes = True
+    b = um.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (0.02, 0.014, 0.011, 1)
+    b.inputs['Roughness'].default_value = 0.9; b.inputs['Specular IOR Level'].default_value = 0.05
     me.materials.clear(); me.materials.append(um)
     return ob
 
@@ -219,18 +260,24 @@ def lashes(P, fr, rnd, col, mat):
     co, tris, tpoly, _, mi = mesh_arrays(body)
     em = bpy.data.materials.get(f'{P}_EyeSurface')
     names = [m.name for m in body.data.materials]
-    if not em or em.name not in names: log('no eye faces, lashes skipped'); return None
-    ei = names.index(em.name)
-    eyeT = mi[tpoly] == ei
-    cen = co[tris[eyeT]].mean(1); s, u, f = face_coords(fr, cen)
+    if bpy.context.scene.get('zack_eyes'):
+        s = u = f = None
+    else:
+        if not em or em.name not in names: log('no eye faces, lashes skipped'); return None
+        ei = names.index(em.name); eyeT = mi[tpoly] == ei
+        cen = co[tris[eyeT]].mean(1); s, u, f = face_coords(fr, cen)
     bvh = BVHTree.FromPolygons([tuple(v) for v in co], [tuple(t) for t in tris])
     S = np.array(fr['S']); U = np.array(fr['U']); F = np.array(fr['F']); E = np.array(fr['E']); dd = fr['d']
     allpts = []
+    stored = bpy.context.scene.get('zack_eyes')
     for sg in (1, -1):
-        m = (s * sg) > 0.05
-        if m.sum() < 10: continue
-        cs, cu = np.median(s[m]), np.median(u[m]); a = max(np.percentile(np.abs(s[m] - cs), 98), 0.18); b = max(np.percentile(np.abs(u[m] - cu), 98), 0.07)
-        cf = np.percentile(f[m], 90)
+        if stored:                                       # eyes3d: symmetric measured openings
+            k = stored['L' if sg > 0 else 'R']; cs, cu, a, b, cf = k['cs'], k['cu'], k['a'], k['b'], k['cf']
+        else:
+            m = (s * sg) > 0.05
+            if m.sum() < 10: continue
+            cs, cu = np.median(s[m]), np.median(u[m]); a = max(np.percentile(np.abs(s[m] - cs), 98), 0.18); b = max(np.percentile(np.abs(u[m] - cu), 98), 0.07)
+            cf = np.percentile(f[m], 90)
         for upper, cnt, Lm in ((True, HAIR['lash_upper'], HAIR['lash_len'][0]), (False, HAIR['lash_lower'], HAIR['lash_len'][1])):
             ang = np.linspace(0.12, math.pi - 0.12, cnt) if upper else np.linspace(math.pi + 0.25, 2 * math.pi - 0.25, cnt)
             ang = ang + rnd.normal(0, 0.01, cnt)
@@ -247,7 +294,7 @@ def lashes(P, fr, rnd, col, mat):
                 K = 6; pts = []
                 for j in range(K):
                     t = j / (K - 1)
-                    dirv = unit(F * (0.9 - 0.6 * t) + up * (0.25 + 0.9 * t) + lat * t)
+                    dirv = unit(F * (0.9 - 0.6 * t) + up * ((0.25 + 0.9 * t) if upper else (0.10 + 0.45 * t)) + lat * t)
                     pts.append(root - n_ * 0.0003 + dirv * L * t)
                 allpts.append(pts)
     if not allpts: return None
