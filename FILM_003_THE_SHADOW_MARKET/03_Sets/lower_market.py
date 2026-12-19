@@ -196,7 +196,7 @@ def materials():
         print("cobbles skipped", ex)
     p = bpy.data.materials.new("Puddle"); p.use_nodes = True
     b = p.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.01, 0.012, 0.02, 1); b.inputs["Roughness"].default_value = 0.04
+    b.inputs["Base Color"].default_value = (0.004, 0.006, 0.012, 1); b.inputs["Roughness"].default_value = 0.04
     M["puddle"] = p
     r = bpy.data.materials.new("Rain"); r.use_nodes = True; nt = r.node_tree; nt.nodes.clear()
     o = nt.nodes.new("ShaderNodeOutputMaterial"); em = nt.nodes.new("ShaderNodeEmission"); tr = nt.nodes.new("ShaderNodeBsdfTransparent")
@@ -454,6 +454,10 @@ def stall(B, side, u, L=3.0, depth=1.8, goods="produce"):
     B["iron"].seg(lp + Vector((0, 0, 0.5)), lp + Vector((0, 0, 0.12)), 0.02)
     B["bulb"].sphere(lp, 0.08, seg=8, rings=5)
     WALL_LIGHTS.append((lp - Vector((0, 0, 0.15)), 40, (1.0, 0.55, 0.25)))
+    for du in (-L / 2 + 0.3, L / 2 - 0.3):                                     # extra string bulbs at the tarp ends
+        q = W(side, u + du, v1, 2.15)
+        B["bulb"].sphere(q, 0.05, seg=8, rings=5)
+        WALL_LIGHTS.append((q - Vector((0, 0, 0.1)), 15, (1.0, 0.6, 0.3)))
 
 
 def gas_lamp(B, x, y, energy=120):
@@ -742,7 +746,7 @@ def factory_gate(B, Cp, M, y=-5.0):
     text(Cp, "Gate_sign", "VEYR FOUNDRY No 4", 0.36, (0, y - 0.15, 6.6), (R(90), 0, 0), M["gilt"], 0.02)
     # foundry yard behind the camera: furnace glow spilling through
     B["furnace"].box((0, y - 14, 3), (8, 0.3, 5))
-    return [(Vector((0, y - 10, 3.5)), 700, (1.0, 0.4, 0.12), 2.0)]
+    return [(Vector((0, y - 10, 3.5)), 300, (1.0, 0.4, 0.12), 2.0)]
 
 
 def carriage(B, x=-0.6, y=50.0, rz=180):
@@ -1050,7 +1054,7 @@ def rain(coll, M, boxes):
         for k in range(n):
             p = Vector((rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(z0, z1)))
             if any((p.xy - Vector(c)).length < 2.2 for c in CAM_POS): continue
-            L = rnd.uniform(0.25, 0.5); t = 0.004
+            L = rnd.uniform(0.22, 0.45); t = 0.0025
             d = Vector((0.08, 0.02, -1)).normalized() * L
             for ax in (Vector((1, 0, 0)), Vector((0, 1, 0))):
                 b.quad([p - ax * t, p + ax * t, p + ax * t + d, p - ax * t + d])
@@ -1089,7 +1093,7 @@ POSES = {
     "carry":  [("upper_arm.L", "X", -78), ("upper_arm.R", "X", 78), ("upper_arm.L", "Y", -35), ("upper_arm.R", "Y", -35),
                ("forearm.L", "Y", -70), ("forearm.R", "Y", -70), ("chest", "Y", 18), ("neck", "Y", 10), ("thigh.L", "Y", -12), ("thigh.R", "Y", 8)],
     "huddle": [("upper_arm.L", "X", -70), ("upper_arm.R", "X", 70), ("upper_arm.L", "Y", -25), ("upper_arm.R", "Y", -25),
-               ("forearm.L", "Z", -95), ("forearm.R", "Z", 95), ("chest", "Y", 22), ("neck", "Y", 18), ("head", "Y", 18)],
+               ("forearm.L", "Y", -65), ("forearm.R", "Y", -65), ("chest", "Y", 22), ("neck", "Y", 18), ("head", "Y", 18)],
     "sit":    [("upper_arm.L", "X", -75), ("upper_arm.R", "X", 75), ("upper_arm.L", "Y", -30), ("upper_arm.R", "Y", -30),
                ("forearm.L", "Y", -50), ("forearm.R", "Y", -50), ("thigh.L", "Y", -88), ("thigh.R", "Y", -82), ("shin.L", "Y", 88),
                ("shin.R", "Y", 82), ("chest", "Y", 25), ("neck", "Y", 20), ("head", "Y", 15)],
@@ -1199,6 +1203,14 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     setup_look(sc, ink=False)
+    tree = getattr(sc, "compositing_node_group", None) or getattr(sc, "node_tree", None)
+    if tree and not os.environ.get("PAINTERLY"):       # director: true 3D render look -> bypass the Kuwahara paint filter
+        kw = next((n for n in tree.nodes if n.bl_idname == "CompositorNodeKuwahara"), None)
+        if kw:
+            src = kw.inputs[0].links[0].from_socket
+            for lk in list(kw.outputs[0].links):
+                tree.links.new(src, lk.to_socket)
+            tree.nodes.remove(kw)
     sc.render.resolution_x, sc.render.resolution_y = 960, 540
     e = sc.eevee
     for k, v in (("taa_render_samples", int(os.environ.get("SAMPLES", "16"))), ("use_gtao", True), ("volumetric_tile_size", "16"),
@@ -1331,7 +1343,7 @@ def build():
     for k in range(34):                                   # tired workers trudging (mostly away from the gate), some hauling sacks
         y = rnd.uniform(-1, 70); x = rnd.uniform(-ROAD + 0.4, ROAD - 0.4)
         if (abs(y - 50) < 3.5 and x < 1.0) or not free(x, y): continue
-        pose = "carry" if rnd.random() < 0.3 else "walk"
+        pose = rnd.choice(("carry", "carry", "walk", "walk", "walk", "huddle"))
         e_ = place(Cx, crowd, rnd.choice(ex), (x, y, 0.0), rnd.choice((90, 90, 90, -90)) + rnd.uniform(-25, 25), rnd.uniform(0.94, 1.03), pose)
         if pose == "carry" and e_:
             sk = Batch(); sk.sphere(Vector((x, y, 1.15)) + Matrix.Rotation(e_.rotation_euler.z, 3, "Z") @ Vector((0.32, 0, 0)), 0.22, (1.0, 0.8, 0.7), seg=8, rings=5)
@@ -1363,7 +1375,7 @@ def build():
         o = bpy.data.objects.new(name, d); Cl.objects.link(o); o.rotation_euler = rot
     sun("MoonKey", 1.3, (0.5, 0.64, 1.0), (R(35), R(10), R(160)), True)
     sun("SkyFill", 0.4, (0.5, 0.55, 0.85), (R(-30), 0, R(20)))
-    d = bpy.data.lights.new("UpperCityGlow", "AREA"); d.energy = 8.0e5; d.color = (1.0, 0.55, 0.22); d.size = 500; d.use_shadow = False
+    d = bpy.data.lights.new("UpperCityGlow", "AREA"); d.specular_factor = 0.0; d.energy = 8.0e5; d.color = (1.0, 0.55, 0.22); d.size = 500; d.use_shadow = False
     o = bpy.data.objects.new(d.name, d); Cl.objects.link(o); o.location = (0, 300, TOP + 80); o.rotation_euler = (R(-70), 0, 0)
     for k, (loc, en, col) in enumerate(WALL_LIGHTS):
         d = bpy.data.lights.new(f"Lamp{k:03d}", "POINT"); d.energy = en; d.color = col; d.shadow_soft_size = 0.15; d.use_shadow = False
@@ -1373,6 +1385,8 @@ def build():
         o = bpy.data.objects.new(d.name, d); Cl.objects.link(o); o.location = loc
 
     fog_volume(Ca, "StreetMist", (0, 55, 7), (2 * SW + 4, 140, 14), 0.03, (0.55, 0.62, 0.85), 0.35, nscale=6.0)
+    fog_volume(Ca, "MidMist", (0, 80, 2.5), (2 * SW + 2, 50, 5), 0.06, (0.55, 0.6, 0.8), 0.35, nscale=5.0)
+    fog_volume(Ca, "FarMist", (0, 112, 6), (16, 20, 12), 0.08, (0.55, 0.58, 0.78), 0.4, nscale=3.0)
     fog_volume(Ca, "AlleyHaze", (SW + 3.5, 73.2, 3.5), (7, 6, 7), 0.12, (0.6, 0.45, 1.0), 0.3)
     fog_volume(Ca, "GorgeHaze", (0, 230, 50), (320, 200, 110), 0.0009, (0.45, 0.48, 0.7), 0.4, noise=True, nscale=2.0)
     fog_volume(Ca, "CliffMist", (0, 318, 70), (600, 40, 120), 0.003, (0.6, 0.55, 0.7), 0.5)
@@ -1387,19 +1401,19 @@ def build():
     nt.links.new(rp_.outputs[0], em_.inputs[0]); em_.inputs["Strength"].default_value = 1.0; nt.links.new(em_.outputs[0], o_.inputs[0])
     gc.finish("UpperSkyGlow", gm, Ca)
     for k in range(-3, 4):
-        d = bpy.data.lights.new(f"UpperRimGlow{k}", "POINT"); d.energy = 2.5e5; d.color = (1.0, 0.55, 0.2); d.use_shadow = False; d.shadow_soft_size = 20
+        d = bpy.data.lights.new(f"UpperRimGlow{k}", "POINT"); d.energy = 2.5e5; d.color = (1.0, 0.55, 0.2); d.use_shadow = False; d.shadow_soft_size = 20; d.specular_factor = 0.0
         o = bpy.data.objects.new(d.name, d); Cl.objects.link(o); o.location = (k * 70, 345, TOP + 25)
     smoke(Ca, CHIMNEYS[:70])
     for k, p_ in enumerate(STEAM):
         fog_volume(Ca, f"CarriageSteam{k}", p_ + Vector((0, 0.6, 0.3)), (2.4, 2.6, 0.9), 0.5, (0.8, 0.8, 0.88), 0.4, nscale=3.0)
-    for k, (x, y) in enumerate(((0.8, 22.0), (-0.9, 57.0), (1.5, 81.0), (2.0, 37.0), (-0.3, 96.0))):
+    for k, (x, y) in enumerate(((-1.2, 6.0), (0.8, 22.0), (-0.9, 57.0), (1.5, 81.0), (2.0, 37.0), (-0.3, 96.0))):
         B2 = Batch(); B2.cyl((x, y, 0.01), 0.35, 0.03, seg=14); B2.finish(f"Manhole{k}", M["iron"], Cs)
         o = fog_volume(Ca, f"Steam{k}", (x + 0.3, y, 1.8), (1.4, 1.4, 3.6), 0.5, (0.75, 0.75, 0.85), 0.4, nscale=3.0)
         o.rotation_euler = (0, R(12), 0)
     rain(Ca, M, [(-SW, SW, -8, 112, 0, 18, 6000), (-1.8, 4.5, 64, 80, 0, 6, 400), (-4.6, -2.4, 27, 30, 0, 3.5, 200)])
 
     cams = {
-        "030": camera("CAM_030", 28, (0.8, -10.5, 4.0), (-0.3, 22, 2.6)),
+        "030": camera("CAM_030", 28, (0.8, -10.5, 4.0), (-0.3, 22, 5.2)),
         "040": camera("CAM_040", 50, W(1, 9.5, 1.3, 1.25), W(1, 9.5, 1.15, 0.64)),
         "050": camera("CAM_050", 85, W(1, 9.0, 1.6, 1.9), (0.0, 19, 1.4), 2.0),
         "060": camera("CAM_060", 24, (2.2, 10.6, 1.6), (-0.6, 40, 8.5)),
@@ -1412,6 +1426,13 @@ def build():
         "490": camera("CAM_490", 28, W(-1, 52.0, 0.2, 5.0), (0.5, 30, 1.0)),
     }
     sc.camera = cams["060"]
+    mx = int(os.environ.get("TEXMAX", "1024"))       # shared render box: cap texture size (characters + carriage) to stay < ~4 GB
+    for img in bpy.data.images:
+        try:
+            if img.size[0] > mx or img.size[1] > mx:
+                f = mx / max(img.size); img.scale(max(1, int(img.size[0] * f)), max(1, int(img.size[1] * f)))
+        except Exception as ex:
+            print("img", img.name, ex)
     return sc, cams
 
 
