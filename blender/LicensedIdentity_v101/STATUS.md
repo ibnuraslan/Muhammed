@@ -138,3 +138,18 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 | prev8 | 2511–6113 | final build; 2 processes, started 21:59 |
 
 - ETA: prev8 done ≈01:00 UTC; watched preview + checks + MP4s + package ≈02:00 UTC.
+
+## 22:02 UTC — status (director request; send_message is still refused)
+- Final preview = 3,057 frames at 30 fps (every 2nd frame of 1–6113). Done: 1,528. Left: 1,773 + S12 block (included in prev8).
+
+| Source | Frames | Status |
+|---|---|---|
+| prev3 | 1–327, 715–783, 891–1355 | done, 397 frames |
+| prev6 | 329–712, 785–889 | done, 245 frames |
+| prev7 | 1357–2509 | done, 577 frames |
+| prev8 a | 2511–4311 | rendering, 15/901 done |
+| prev8 b | 4313–6113 | rendering, 14/901 done |
+
+- Measured since the restart (prev8, 2 processes × 2 threads, film_checks at nice 19 alongside): 8.4 s/frame per process = 4.3 s/frame aggregate. The earlier office pass ran at 5.7 s aggregate, so I plan with 5 s.
+- ETA: prev8 complete ≈00:30 UTC (1,773 × 5 s ≈ 2.5 h). Assembly + full watch (watch_pages) + style/clip/limb checks + captions/2K + package ≈01:30 UTC.
+- Next status ≈22:30 UTC, then every 30 min.
