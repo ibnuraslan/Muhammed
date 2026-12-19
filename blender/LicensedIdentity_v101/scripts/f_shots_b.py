@@ -475,7 +475,13 @@ sc3 = scanner.copy(); link(sc3)
 for ch in scanner.children:
     c3 = ch.copy(); link(c3); c3.parent = sc3
 sc3.constraints.clear(); hold(sc3, G1, "R", 5155, 5255, along=0.06, out=0.03)
-hold(VSIGN, STR, "L", L[10] - 4, L[11] - 1, along=0.05, out=0.0)
+VSIGN.animation_data_clear()
+W_, d_, n_, a_ = wrist_frame(STR, "L", L[10] + 2)
+c_ = VSIGN.constraints.new('CHILD_OF'); c_.target = STR.obj; c_.subtarget = "wrist.L"; c_.inverse_matrix = W_.inverted()
+VSIGN.parent = None
+VSIGN.matrix_basis = Matrix.Translation(W_.translation + Vector((0, 0, 0.78))) @ Euler((R_(90), 0, R_(-30 + 0))).to_matrix().to_4x4()
+vpole.location = (0, -0.6, 0.0)
+vis_obj([VSIGN, vpole], L[10] - 4, L[11] - 1)
 vis_obj([lic_b], 4400, 4486); vis_obj([lic_f], 4345, 4399)
 # scan line sweeps the face 3700-3780
 S.frame_set(3700); bpy.context.view_layer.update()

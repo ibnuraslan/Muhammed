@@ -289,7 +289,7 @@ area("Ap_key", (301.5, -1.0, 2.6), (300.0, 1.8, 1.0), 260, size=1.5, col=(1.0, 0
 area("Ap_fill", (298.5, -1.2, 2.4), (300.0, 1.8, 1.0), 120, size=2.0, col=(0.7, 0.9, 1.0))
 lap_glow = point("Ap_screenglow", (300.05, 1.25, 0.75), 6, col=(0.7, 0.9, 1.0), r=0.2)
 # laptop screen content: a screen plane over the PH screen (UI states + result grid built in the shots file)
-LAP_SCR = plane("Lap_screen_ui", 0.30, 0.20, (LAP.x, LAP.y + 0.115, LAP.z + 0.155), (80, 0, 180), m=mat_img("SCR_findface_bg", ui("findface_bg.png"), 1.5))
+LAP_SCR = plane("Lap_screen_ui", 0.30, 0.20, (LAP.x, LAP.y + 0.04, LAP.z + 0.215), (90, 0, 180), m=mat_img("SCR_findface_bg", ui("findface_bg.png"), 1.5)); LAP_SCR.scale = (1.45, 1.45, 1.45)
 
 # ================================================================== BANK (400,0)  S9a (CCTV clip)
 box("Bank_floor", (14, 12, 0.1), (400, 0, -0.05), m=mat("Marble", (0.5, 0.42, 0.36), rough=0.35), bevel=0)
