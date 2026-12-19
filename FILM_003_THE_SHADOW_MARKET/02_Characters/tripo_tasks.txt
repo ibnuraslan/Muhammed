@@ -1,0 +1,5 @@
+# Tripo text_to_model, hd v3.1-20260211, texture, delight — submitted 2026-12-19
+elias    01a28dbc-8749-7de7-9562-8659e3b724ef  key f003-elias-v1
+mara     01a28dbc-a633-794d-9006-7853ea51261a  key f003-mara-v1
+merchant 01a28dbc-b606-7d04-92ca-8abf23840a40  key f003-merchant-v1
+officer  01a28dbc-d4fe-740d-94a2-58a0f04607a3  key f003-officer-v1
