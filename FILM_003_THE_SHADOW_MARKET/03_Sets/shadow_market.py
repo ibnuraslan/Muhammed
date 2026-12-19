@@ -15,6 +15,7 @@ from mathutils import Vector
 from setlib import *
 from interior_lib import *
 from interior_lib import lantern_simple
+CROWD = ["crowd_a", "crowd_b", "crowd_c", "crowd_d", "pedestrian"] * 2   # 5 cast files only (memory budget)
 
 R = math.radians
 FILM = os.path.dirname(HERE)
@@ -24,6 +25,31 @@ AMBER = (1.0, 0.42, 0.08)
 VIOLET = (0.42, 0.18, 1.0)
 TEAL = (0.12, 0.75, 0.8)
 COLD = (0.6, 0.85, 1.0)
+
+
+def storm_mat(name):
+    """Amber swirling storm with glowing light veins (ref_lantern_bottle_style)."""
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    n = m.node_tree.nodes; l = m.node_tree.links
+    n.remove(n["Principled BSDF"]); out = n["Material Output"]
+    tc = n.new("ShaderNodeTexCoord")
+    nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9; nz.inputs["Distortion"].default_value = 4
+    nz.inputs["Detail"].default_value = 4; l.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ramp = n.new("ShaderNodeValToRGB"); cr = ramp.color_ramp
+    cr.elements[0].position = 0.35; cr.elements[0].color = (0.35, 0.06, 0.01, 1)
+    cr.elements[1].position = 0.75; cr.elements[1].color = (1.0, 0.62, 0.18, 1)
+    l.new(nz.outputs["Fac"], ramp.inputs[0])
+    vo = n.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 7
+    l.new(nz.outputs["Color"], vo.inputs["Vector"])
+    vr = n.new("ShaderNodeMapRange"); vr.inputs["From Min"].default_value = 0.0; vr.inputs["From Max"].default_value = 0.04
+    vr.inputs["To Min"].default_value = 1.0; vr.inputs["To Max"].default_value = 0.0
+    l.new(vo.outputs["Distance"], vr.inputs["Value"])
+    mix = n.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "ADD"
+    l.new(vr.outputs["Result"], mix.inputs["Factor"]); l.new(ramp.outputs["Color"], mix.inputs["A"])
+    mix.inputs["B"].default_value = (1.0, 0.85, 0.5, 1)
+    em = n.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 7
+    l.new(mix.outputs["Result"], em.inputs["Color"]); l.new(em.outputs[0], out.inputs["Surface"])
+    return m
 
 
 def build():
@@ -45,7 +71,7 @@ def build():
     iron = mat("SM_Iron", (0.08, 0.075, 0.09), rough=0.45, metal=1)
     black = mat("SM_Black", (0.004, 0.003, 0.006), rough=1)
     ink = mat("ShadowInk", (0, 0, 0), rough=1)
-    violet_glow = mat("SM_VioletGlow", VIOLET, emit=10)
+    violet_glow = mat("SM_VioletGlow", VIOLET, emit=30)
     amber_glow = mat("SM_AmberGlow", AMBER, emit=7)
     red_glow = mat("SM_RedGlow", (1, 0.1, 0.05), emit=12)
     glass = mat("SM_JarGlass", (0.45, 0.42, 0.6), rough=0.05, alpha=0.12)
@@ -102,7 +128,7 @@ def build():
         box(f"SM_SkyHole{k}", (x, y, 20.45), (2.4, 2.4, 0.1), mat(f"sky{k}", COLD, emit=4))
         for j in range(5):
             box(f"SM_Grate{k}{j}", (x - 1.0 + j * 0.5, y, 20.4), (0.08, 2.5, 0.2), iron)
-        light(f"SM_Shaft{k}", "SPOT", (x, y, 20.2), (20000, 16000, 14000, 8000)[k], COLD, 0.3, spot=13 + k * 2, target=(x + 0.8, y - 2.5, 0))
+        light(f"SM_Shaft{k}", "SPOT", (x, y, 20.2), (30000, 24000, 20000, 12000)[k], COLD, 0.3, spot=13 + k * 2, target=(x + 0.8, y - 2.5, 0))
 
     # ------------------------------------------------ entrance stair + iron door
     for s in range(10):
@@ -116,19 +142,24 @@ def build():
 
     # ------------------------------------------------ shadow jars (collection instances)
     jc = new_coll("JAR")
-    jo = [cyl("Jar_Glass", (0, 0, 0.21), 0.15, 0.42, glass, verts=14),
-          cyl("Jar_Lid", (0, 0, 0.44), 0.16, 0.05, brass, verts=14),
-          cyl("Jar_Base", (0, 0, 0.015), 0.155, 0.03, brass, verts=14),
-          cyl("Jar_Back", (0.06, 0, 0.21), 0.12, 0.004, amber_glow, rot=(0, R(90), 0), verts=16),
-          shadow_cutout("Jar_Shadow", (0.0, 0, 0.04), 0.33, ink, rot=(R(90), 0, R(90)))]
+    storm = storm_mat("SM_JarStorm")
+    tglass = mat("SM_BottleGlass", (0.35, 0.75, 0.7), rough=0.03, alpha=0.22, emit=0.08, emit_color=TEAL)
+    cork = mat("SM_Cork", (0.35, 0.22, 0.12), rough=0.9)
+    st = cyl("Jar_Storm", (0.05, 0, 0.2), 0.11, 0.32, storm, verts=16); st.scale.x = 0.45
+    jo = [box("Jar_Glass", (0, 0, 0.2), (0.26, 0.26, 0.38), tglass, bevel=0.05),
+          cyl("Jar_Neck", (0, 0, 0.43), 0.06, 0.08, tglass, verts=12),
+          cyl("Jar_Cork", (0, 0, 0.49), 0.05, 0.06, cork, verts=10),
+          cyl("Jar_Rim", (0, 0, 0.455), 0.07, 0.02, brass, verts=12),
+          st,
+          shadow_cutout("Jar_Shadow", (-0.03, 0, 0.05), 0.3, ink, rot=(R(90), 0, R(90)))]
     move_to(jo, jc)
     jc2 = new_coll("JAR_POUND")
-    jo2 = [o.copy() for o in jo[:4]]
+    jo2 = [o.copy() for o in jo[:5]]
     for o in jo2: bpy.context.scene.collection.objects.link(o)
-    jo2.append(shadow_cutout("Jar_Shadow2", (0.0, 0, 0.04), 0.3, ink, rot=(R(90), 0, R(90)), pose="tear"))
+    jo2.append(shadow_cutout("Jar_Shadow2", (-0.03, 0, 0.05), 0.28, ink, rot=(R(90), 0, R(90)), pose="tear"))
     move_to(jo2, jc2)
     jc3 = new_coll("JAR_EMPTY")
-    jo3 = [o.copy() for o in jo[:3]]
+    jo3 = [o.copy() for o in jo[:4]]
     for o in jo3: bpy.context.scene.collection.objects.link(o)
     move_to(jo3, jc3)
 
@@ -170,8 +201,8 @@ def build():
     for k, (Rr, tilt, spd) in enumerate([(2.4, (R(90), 0, 0), 1), (3.0, (R(70), R(20), 0), -1), (3.6, (R(105), R(-15), R(30)), 1)]):
         e = bpy.data.objects.new(f"MX_RingPivot{k}", None); sc.collection.objects.link(e)
         e.location = (cx, cy, 2.4); e.rotation_euler = tilt
-        torus(f"MX_Ring{k}", (0, 0, 0), Rr, 0.11, brass).parent = e
-        torus(f"MX_RingGlow{k}", (0, 0, 0), Rr - 0.13, 0.035, violet_glow).parent = e
+        torus(f"MX_Ring{k}", (0, 0, 0), Rr, 0.2, brass).parent = e
+        torus(f"MX_RingGlow{k}", (0, 0, 0), Rr - 0.22, 0.07, violet_glow).parent = e
         for j in range(10):
             a = j * 2 * math.pi / 10
             sphere(f"MX_Stud{k}{j}", (math.cos(a) * Rr, math.sin(a) * Rr, 0), 0.13, brass).parent = e
@@ -289,7 +320,7 @@ def build():
     instance(jc, (7.35, 5.0, 0.62), rot_z=R(90), scale=1.4)
     box("Crate_Lid", (6.8, 4.5, 0.03), (0.95, 0.75, 0.05), crate_w, rot=(0, 0, 0.4))
     text("Crate_LidTxt", "UPPER CITY - LUMIERE JEWELLERS", (6.8, 4.5, 0.06), 0.06, stencil, rot=(0, 0, 0.4), extrude=0.002)
-    person("butcher", (7.4, 5.75, 0), -90, hunch=30)
+    person("pedestrian", (7.4, 5.75, 0), -90, hunch=30)
     light("SM_CrateLamp", "SPOT", (7.8, 4.5, 6), 900, GOLD, 0.2, spot=40, target=(7.6, 5, 0))
 
     # ------------------------------------------------ secondary extraction stations
@@ -310,7 +341,7 @@ def build():
     skin = mat("Q_skin", (0.22, 0.15, 0.13), rough=0.7)
     for i, (x, y) in enumerate(qpts):
         child = rnd.random() < 0.15
-        person(CROWD[(i * 3) % 8], (x + rnd.uniform(-0.15, 0.15), y, 0), 90 + rnd.uniform(-25, 25), 0.7 if child else rnd.uniform(0.92, 1.08), hunch=rnd.choice((10, 20, 30)))
+        person(CROWD[(i * 3) % 8], (x + rnd.uniform(-0.15, 0.15), y, 0), 90 + rnd.uniform(-25, 25), 0.7 if child else rnd.uniform(0.92, 1.08), hunch=30)
     for k in range(8):
         y = -1 + k * 1.6
         cyl(f"Q_Post{k}", (6.0, y, 0.5), 0.05, 1.0, brass, verts=8)
@@ -321,7 +352,7 @@ def build():
     rust_scarf = mat("Elias_Scarf", (0.75, 0.22, 0.05), rough=0.9)
     person("mara", (0.3, 15.7, 0), 90, hunch=5)
     person("elias", (-0.5, 15.5, 0), 80, hunch=0)
-    person("crowd_c", (3.2, 5.8, 0), 250, hunch=30, label="HollowWoman")
+    person("crowd_a", (3.2, 5.8, 0), 235, hunch=30, label="HollowWoman")
     light("SM_HollowTop", "SPOT", (3.2, 5.8, 9), 1800, (0.85, 0.9, 1.0), 0.05, spot=20, target=(3.2, 5.8, 0))
     md_ = person("mara", (5.2, -3.4, 1.2), 90, hunch=0)
     ed_ = person("elias", (4.6, -3.3, 1.2), 90, hunch=0)
@@ -332,9 +363,9 @@ def build():
 
     fog_box("SM_GroundHaze", (0, 12, 0.6), (24, 40, 1.2), 0.06, (0.55, 0.45, 0.9))
     particles_scatter((0, 14, 7), (20, 36, 13), 350, mat("SM_Motes", (0.7, 0.55, 1.0), emit=0.8), 0.005)
-    light("SM_TealRimL", "AREA", (-10, 6, 12), 3000, TEAL, 8, rot=(R(60), 0, R(-110)))
-    light("SM_TealRimR", "AREA", (10, 22, 12), 2500, TEAL, 8, rot=(R(60), 0, R(110)))
-    light("SM_Fill", "AREA", (0, 8, 19), 1500, (0.45, 0.35, 0.9), 20)
+    light("SM_TealRimL", "AREA", (-10, 6, 12), 1200, TEAL, 8, rot=(R(60), 0, R(-110)))
+    light("SM_TealRimR", "AREA", (10, 22, 12), 1000, TEAL, 8, rot=(R(60), 0, R(110)))
+    light("SM_Fill", "AREA", (0, 8, 19), 500, (0.45, 0.35, 0.9), 20)
 
     # crowd milling between stations / along shelves (dark silhouettes, tiny for scale)
     for i in range(28):

@@ -182,13 +182,30 @@ def load_cast(name, pose="stand", hunch=12):
         for o in coll.objects:
             if o.name not in c.objects: c.objects.link(o)
     rig = next(o for o in c.objects if o.type == "ARMATURE")
+    if name not in ("mara", "elias", "merchant"):   # memory/speed: crowd extras are small on screen
+        for o in c.objects:
+            if o.type == "MESH":
+                dm = o.modifiers.new("crowd_lod", "DECIMATE"); dm.ratio = 0.2
+    for o in c.objects:   # memory: shrink textures of appended cast (crowd renders small)
+        if o.type != "MESH": continue
+        for sl in o.material_slots:
+            if not sl.material or not sl.material.node_tree: continue
+            for n in sl.material.node_tree.nodes:
+                im = getattr(n, "image", None)
+                if im and im.size[0] > 1024 and not im.get("_shrunk"):
+                    im.scale(1024, 1024); im["_shrunk"] = 1
     bpy.context.view_layer.update()
     for sd in ("L", "R"):    # arms down at the sides
-        _bone_try(rig, f"upper_arm.{sd}", f"hand.{sd}", lambda p: -p.z, 72)
-        _bone_try(rig, f"forearm.{sd}", f"hand.{sd}", lambda p: p.x, 12 if pose != "clasp" else 60)
+        _bone_try(rig, f"upper_arm.{sd}", f"hand.{sd}", lambda p: -p.z, 84)
+        _bone_try(rig, f"forearm.{sd}", f"hand.{sd}", lambda p: p.x, 15)
     if hunch:
         _bone_try(rig, "spine", "head", lambda p: p.x, hunch * 0.6)
         _bone_try(rig, "neck", "head", lambda p: p.x - 0.0, hunch)
+    if "face" in rig.pose.bones and name != "merchant":   # grim market: sullen / fearful faces
+        fb = rig.pose.bones["face"]
+        for k, v in (("smile", 0.0), ("sad", 0.9), ("brows_down", 0.6), ("jaw_open", 0.0)):
+            if k in fb.keys(): fb[k] = v
+        rig.update_tag()
     _exclude(c)
     _CAST[key] = c
     return c
@@ -196,7 +213,7 @@ def load_cast(name, pose="stand", hunch=12):
 
 def person(name, loc, face_deg, scale=1.0, pose="stand", hunch=12, label=None):
     """Instance a posed cast member. face_deg: world heading (0 = +X, 90 = +Y)."""
-    hunch = 0 if name in ("mara", "elias", "merchant") else 18   # one posed copy per character (memory)
+    hunch = 0 if name in ("mara", "elias", "merchant") else 30   # one grim posed copy per character (memory)
     c = load_cast(name, pose, hunch)
     return instance(c, loc, rot_z=math.radians(face_deg), scale=scale, name=label or f"P_{name}")
 
