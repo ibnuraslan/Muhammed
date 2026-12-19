@@ -100,7 +100,7 @@ portal(L[2])
 # ================================================================== S2  OFFICE: THE DEAL  329-712
 f0, f1 = L[2], L[3] - 1
 SEAT_O = 0.50   # chairs at 0.82 scale: cushion top 0.45 (knee height 0.52) + buttock depth
-SEAT_E = 0.46   # EMP's chair at 0.74 scale: cushion 0.41 (EMP knee height 0.47); DBL also sits here in S20
+SEAT_E = 0.475  # EMP's chair at 0.74 scale: cushion 0.41 (EMP knee height 0.47); DBL also sits here in S20
 EMP.sit(f0, (DESK.x, DESK.y + 1.02), 0, SEAT_E, feet_fwd=0.50, flex=6)
 LEAD.sit(f0, (DESK.x + 0.15, DESK.y - 1.02), 180, SEAT_O, feet_fwd=0.56, flex=8)
 def desk_hands(a, f, side_y=0, pose="relaxed", reach=0.0):

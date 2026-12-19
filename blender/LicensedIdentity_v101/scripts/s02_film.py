@@ -312,6 +312,7 @@ for a in A.values():
                 if k0.co.x >= a0 - 0.5 and k1.co.x <= a1 + 0.5: k0.interpolation = 'CONSTANT'
     LOG.append(("teleports", a.name, sorted(jumps)))
     print("TELEPORTS", a.name, sorted(jumps))
+# desk clamp: done after saving, by s03_desk_clamp.py (needs the saved file's evaluation)
 se = S.sequence_editor_create()
 VO = os.path.join(HERE, "..", "LicensedIdentity_v101_VO.mp3")
 if os.path.exists(VO):

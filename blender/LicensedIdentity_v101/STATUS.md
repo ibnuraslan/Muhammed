@@ -107,3 +107,34 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
   - prev3 (old build): frames 1–327, 715–783, 891–1355
   - prev6 (chair fix): 329–712, 785–889, 2511–6113
   - prev7 (sofa fix): 1357–2509
+
+## 22:00 UTC — every seated range clean; final render running
+- body_prop_cross (all props near the actors, the masked geometry excluded):
+
+| Scene | Frames | Visible crossings |
+|---|---|---|
+| S1 stool | 1–330 | 0 |
+| S2 chairs/desk | 329–712 | 0 |
+| S8 sofa/table/laptop | 1656–1810 | 0 |
+| S10 sofa/table/laptop | 2162–2509 | 0 |
+| S11–S14 chairs/desk | 2510–3600 (every 2nd frame) | 0 |
+| S11–S19 chairs/desk | 2510–5963 (every 4th frame) | 0 apart from the EMP thigh graze, since fixed |
+| S20 chairs/desk | 5643–5963 | 0 |
+| S21 stool | 5964–6113 (every frame) | 0 |
+
+- New fixes in this round:
+  - `scripts/s03_desk_clamp.py`, a pass on the saved film: no fingertip below the office desk top. It measures every office frame, then keys a smoothed lift on every frame of each affected stretch; 3 passes. The relaxed/flat hand poses drooped the fingers 8–13 cm into the desk.
+  - S20: the employee's standing spot was on the desk edge. He now walks around the corner to the desk's side, and the tablet ends within reach of him and of the seated double.
+  - S14: LEAD steps back while turning (his leg brushed the desk).
+  - The employee's chair is wider and his seat 1.5 cm higher (thigh grazed the cushion).
+  - S21: the booth stool is scaled to the stranger's height behind the portal flash (her knees hung 30 cm below the seat).
+- Final assembly:
+
+| Source | Frames | Build |
+|---|---|---|
+| prev3 | 1–327, 715–783, 891–1355 | old build; those shots are unchanged |
+| prev6 | 329–712, 785–889 | chair fix; S2 checked 0 crossings |
+| prev7 | 1357–2509 | sofa fix |
+| prev8 | 2511–6113 | final build; 2 processes, started 21:59 |
+
+- ETA: prev8 done ≈01:00 UTC; watched preview + checks + MP4s + package ≈02:00 UTC.

@@ -26,8 +26,8 @@ LEAD.face(f0, smile=-0.8, brow=-1.0, jaw=0.15); LEAD.face(2700, smile=-0.9, brow
 # palms slap flat on the desk edge, lean in
 for s in "LR":
     sx = 1 if s == "L" else -1
-    LEAD.hand(2712, s, (sx * 0.36, -0.40, DESK_TOP + 0.035), (sx * 0.2, -1, -0.12), (0, 0, -1), pose="flat_palm", pole_char=(sx * 0.75, 0.2, DESK_TOP + 0.35))
-    LEAD.hand(f1, s, (sx * 0.36, -0.40, DESK_TOP + 0.035), (sx * 0.2, -1, -0.12), (0, 0, -1), pose="flat_palm", pole_char=(sx * 0.75, 0.2, DESK_TOP + 0.35))
+    LEAD.hand(2712, s, (sx * 0.36, -0.40, DESK_TOP + 0.06), (sx * 0.2, -1, -0.03), (0, 0, -1), pose="flat_palm", pole_char=(sx * 0.75, 0.2, DESK_TOP + 0.35))
+    LEAD.hand(f1, s, (sx * 0.36, -0.40, DESK_TOP + 0.06), (sx * 0.2, -1, -0.03), (0, 0, -1), pose="flat_palm", pole_char=(sx * 0.75, 0.2, DESK_TOP + 0.35))
 LEAD.stand(2716, LV, 180, crouch=0.06, flex=24); LEAD.spine(2716, flex=16, head=(-6, 0))
 LEAD.talk(2716, f1, amp=0.75, seed=21, base=dict(smile=-0.9, brow=-1.0))
 LEAD.blink(f0, f1, seed=17)
@@ -44,7 +44,7 @@ for f in range(f0, 2700, 10):
     rr = random.Random(f)
     for s in "LR":
         sx = 1 if s == "L" else -1
-        EMP.hand(f, s, (sx * 0.08 + rr.uniform(-0.01, 0.01), -0.62, DESK_TOP + 0.05 + rr.uniform(0, 0.012)), (0, -1, -0.4), (0, 0, -1), pose="relaxed",
+        EMP.hand(f, s, (sx * 0.08 + rr.uniform(-0.01, 0.01), -0.62, DESK_TOP + 0.075 + rr.uniform(0, 0.012)), (0, -1, -0.1), (0, 0, -1), pose="relaxed",
                  pole_char=(sx * 0.5, 0.2, DESK_TOP + 0.2))
 EMP.spine(f0, flex=14, head=(18, 0)); EMP.spine(2700, flex=8, head=(-4, 0)); EMP.face(2705, smile=0.45, brow=0.2)
 EMP.blink(f0, L[21], seed=18)
@@ -59,13 +59,13 @@ ck(f1, (101.35, 0.65, 1.0), (100.4, -0.7, 1.42), 26)
 f0, f1 = L[14], L[19] - 1
 TPOS = Vector((DESK.x + 0.05, DESK.y + 0.24, DESK_TOP + 0.007))
 tab_key(f0 + 10, TAB_FLAT[0], (0, 0, 0)); tab_key(f0 + 55, TPOS, (0, 0, 180))
-EMP.hand(f0 + 10, "R", (-0.02, -0.64, DESK_TOP + 0.035), (0, -1, -0.2), (0, 0, -1), pose="flat_palm", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
+EMP.hand(f0 + 10, "R", (-0.02, -0.64, DESK_TOP + 0.06), (0, -1, -0.03), (0, 0, -1), pose="flat_palm", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
 tp_c = world_to_char(EMP, TPOS + Vector((0, 0.13, 0.03))) if False else None
 EMP.stand  # (EMP stays seated)
 EMP.sit(f0 + 55, (DESK.x, DESK.y + 1.02), 0, SEAT_E, feet_fwd=0.50, flex=22)
-EMP.hand(f0 + 55, "R", (-0.20, -0.86, DESK_TOP + 0.035), (0, -1, -0.2), (0, 0, -1), pose="flat_palm", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
+EMP.hand(f0 + 55, "R", (-0.20, -0.86, DESK_TOP + 0.06), (0, -1, -0.03), (0, 0, -1), pose="flat_palm", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
 EMP.hand(f0 + 70, "R", (-0.22, -0.80, DESK_TOP + 0.09), (0, -1, -0.4), (0, 0, -1), pose="relaxed", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
-EMP.hand(f0 + 10, "L", (0.2, -0.55, DESK_TOP + 0.05), (0, -1, -0.15), (0, 0, -1), pose="relaxed", pole_char=(0.6, 0.2, DESK_TOP + 0.2))
+EMP.hand(f0 + 10, "L", (0.2, -0.55, DESK_TOP + 0.075), (0, -1, -0.05), (0, 0, -1), pose="relaxed", pole_char=(0.6, 0.2, DESK_TOP + 0.2))
 for nm, a_, b_ in (("emp_mon", 1, 2819), ("contract_0", 2820, 3030), ("contract_1", 3031, 3064), ("contract_2", 3065, 3114), ("contract_3", 3115, 3210), ("contract_4", 3211, L[20] + 20)):
     if nm != "emp_mon": vis_obj([TAB_SCR[nm]], a_, b_)
 vis_obj([TAB_SCR["emp_mon"]], L[3] + 2, 2819)
@@ -160,8 +160,9 @@ scanner = cyl("Scanner_ring", 0.07, 0.03, (0, 0, -40), m=M_PLASTIC, verts=32, be
 lens_ring = cyl("Scanner_glow", 0.05, 0.034, (0, 0, 0), m=mat("ScanGlow", (0.1, 0.9, 1), emit=(0.2, 0.95, 1), estr=6), verts=32); lens_ring.parent = scanner
 handle = box("Scanner_handle", (0.035, 0.035, 0.13), (0, -0.0, -0.09), m=M_PLASTIC, bevel=0.008); handle.parent = scanner
 LEAD.stand(3600, LV, 180, crouch=0.0, flex=2); LEAD.arms_idle(3560)
-LEAD.walk([LV, (LV.x + 0.01, LV.y - 0.01)], 3636, 3664, stride=0.3, arms=False, yaw_fn=lambda f: 180 + 138 * smooth((f - 3636) / 28))
-LEAD.stand(3666, LV, 318); LEAD.arms_idle(3666); LEAD.stand(L[23] + 2, LV, 318); LEAD.arms_idle(L[23] + 2)
+LVB = Vector((LV.x, LV.y - 0.15))   # he steps back from the desk while turning (legs cleared the desk edge by < 0)
+LEAD.walk([LV, LVB], 3636, 3664, stride=0.3, arms=False, yaw_fn=lambda f: 180 + 138 * smooth((f - 3636) / 28))
+LEAD.stand(3666, LVB, 318); LEAD.arms_idle(3666); LEAD.stand(L[23] + 2, LVB, 318); LEAD.arms_idle(L[23] + 2)
 for f, hd, sm, br, sq, jw in ((3560, (0, 20), -0.6, -0.6, 0.0, 0.1), (3662, (-2, 0), -0.6, -0.4, 0.0, 0.1), (3700, (-4, -6), -0.5, -0.2, 0.9, 0.1),
                               (3790, (-6, 0), -0.8, 1.0, 0.0, 0.5), (3850, (-8, -4), -0.9, 1.0, 0.0, 0.45), (f1, (-6, 0), -0.9, 0.9, 0.0, 0.3)):
     LEAD.spine(f, flex=0, head=hd); LEAD.face(f, smile=sm, brow=br, squint=sq, jaw=jw)
@@ -186,7 +187,7 @@ ck(f1, (99.85, -2.3, 1.72), (100.36, -0.72, 1.8), 32)
 # ================================================================== S15  THUMB: FINGERPRINT INVALID  3917-4143
 f0, f1 = L[23], L[25] - 1
 LP = Vector((PAD.x - 0.05, PAD.y - 0.52))
-LEAD.walk([LV, LP], f0 + 4, 3960, stride=0.55)
+LEAD.walk([LVB, LP], f0 + 4, 3960, stride=0.55)
 LEAD.stand(3966, LP, 180); LEAD.arms_idle(3966, sides="L")
 pc = world_to_char(LEAD, Vector((PAD.x - 0.02, PAD.y - 0.07, PAD.z)))
 LEAD.hand(3975, "R", (pc.x + 0.03, pc.y + 0.06, pc.z - 0.07), (0, -0.15, 1), (1, 0, 0), pose="flat_palm", pole_char=(-0.5, 0.25, 1.0))
@@ -367,10 +368,10 @@ DBL.sit(5790, (DESK.x, DESK.y + 1.02), 0, SEAT_E, feet_fwd=0.50, flex=10)
 desk_hands(DBL, 5795)
 EMP.stand(f0, (DESK.x - 0.4, DESK.y + 1.35), 300)
 TDROP = Vector((LV.x, LV.y + 0.52, DESK_TOP + 0.007))
-NEWTAB = Vector((DESK.x, DESK.y + 0.4, DESK_TOP + 0.007))
-E2 = Vector((DESK.x + 0.95, DESK.y + 0.15))
-EMP.walk([(DESK.x - 0.4, DESK.y + 1.35), (DESK.x + 0.8, DESK.y + 1.2), E2], 5655, 5730, stride=0.55)
-EMP.stand(5736, E2, yaw_to(E2, TDROP)); EMP.spine(5736, flex=14, head=(14, 0)); EMP.face(5736, smile=0.7, brow=0.3)
+NEWTAB = Vector((DESK.x + 0.3, DESK.y + 0.22, DESK_TOP + 0.007))   # within reach of EMP (side) and DBL (seated)
+E2 = Vector((DESK.x + 1.2, DESK.y + 0.0))     # beside the desk's short side (desk x edge = DESK.x + 0.95)
+EMP.walk([(DESK.x - 0.4, DESK.y + 1.35), (DESK.x + 0.9, DESK.y + 1.3), (DESK.x + 1.35, DESK.y + 0.8), E2], 5655, 5730, stride=0.55)
+EMP.stand(5736, E2, yaw_to(E2, TDROP)); EMP.spine(5736, flex=24, head=(14, 0)); EMP.face(5736, smile=0.7, brow=0.3)
 tab_key(5700, TDROP, (0, 0, 180)); tab_key(5752, TDROP, (0, 0, 180)); tab_key(5792, NEWTAB, (0, 0, 0))
 EMP.arms_idle(5736)
 for f in range(5744, 5800, 4):
@@ -407,7 +408,12 @@ portal(L[39])
 # ================================================================== S21  TO SOMEONE ELSE (LOOP)  5964-6113
 f0, f1 = L[39], END
 STR.vis(1, END)
-STR.sit(f0 - 2, (0, 0), 0, SEAT, flex=4); STR.knee_hands(f0 - 2, SEAT)
+# the booth stool fits LEAD (S1); for her (shorter legs) it is scaled to her height behind the portal flash at the cut
+SEAT_S = 0.12 + 0.46 * 0.87   # seat 0.52 (her knee height 0.53)
+stool.scale = (1.45,) * 3; stool.keyframe_insert("scale", frame=f0 - 3)
+stool.scale = (0.87,) * 3; stool.keyframe_insert("scale", frame=f0 - 2)
+set_interp(stool, 'CONSTANT', "scale")
+STR.sit(f0 - 2, (0, 0), 0, SEAT_S + 0.06, flex=4); STR.knee_hands(f0 - 2, SEAT_S + 0.06)
 for f, hd, sm, br, sq in ((f0, (-6, 14), 0.7, 0.4, 0.0), (6030, (-10, -10), 0.85, 0.5, 0.3), (6080, (-6, -30), 0.9, 0.6, 0.5), (f1, (-4, -32), 0.8, 0.5, 0.1)):
     STR.spine(f, flex=3, head=hd); STR.face(f, smile=sm, brow=br, squint=sq)
 STR.blink(f0, f1, seed=40)
@@ -419,7 +425,7 @@ for ch in hl.children:
     o = link(D.objects.new(ch.name + "_loop", ch.data)); o.parent = loop_h; o.location = ch.location; o.visible_shadow = False
 loop_h.location = (-1.3, -1.2, 1.75); loop_h.scale = (0.6, 0.6, 0.6); loop_h.rotation_euler = (0, 0, R_(140))
 for k_ in ("location", "scale", "rotation_euler"): loop_h.keyframe_insert(k_, frame=f0 + 10)
-STR_HEAD_Z = SEAT + 0.09 + (STR.head_h - STR.H.root_head.z) + 0.05
+STR_HEAD_Z = SEAT_S + 0.06 + 0.09 + (STR.head_h - STR.H.root_head.z) + 0.05
 loop_h.location = (-0.36, -0.26, STR_HEAD_Z); loop_h.scale = (0.9, 0.9, 0.9); loop_h.rotation_euler = (0, 0, R_(126))  # beside her face (camera side), looking at her
 for k_ in ("location", "scale", "rotation_euler"): loop_h.keyframe_insert(k_, frame=f1)
 vis_obj([loop_h] + list(loop_h.children), f0 + 10, f1)
