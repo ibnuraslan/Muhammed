@@ -52,3 +52,7 @@ on the tablet drop · S14 LEAD turned AWAY from the scanner, guard's back fillin
 twice, "FINGERPRINT INVALID" cropped to read "VALID" · S16 license card invisible in the pinch · S20 tablet sliding by itself
 (EMP now slides it by hand).
 Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:10 UTC, re-renders ≈20:30 UTC (5.8 s/frame).
+
+## 16:38 UTC — status (answer to the director's request; send_message is still refused)
+- 2,064 / 3,057 preview frames done + 1,470 queued re-renders (1–1398, 1656–1960, 3260–4500) = 2,064 / 4,527 total; measured 6.5 s/frame aggregate (8.1 s over the last 35 min while fixes were test-rendered).
+- ETA: rendering complete ≈21:05 UTC (2,463 frames × 6.5 s); watched preview + checks + captioned/2K MP4s + packed .blend pushed ≈21:50 UTC.
