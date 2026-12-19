@@ -25,7 +25,13 @@ CURRENT / ACTIVE
                    replace the invisible smoke volumes; factory glass + forge point lights glow; river glints shrunk (they
                    were the stray bright rectangles); Kuwahara 3 (was 6) so far detail stops smearing; Upper City: 2 extra
                    palaces turned toward camera, more domes/towers/spires, rooftop statue rows, colonnaded fronts, varied
-                   floor counts. Env: LENS (24), TGTZ (150).
+                   floor counts. Env: LENS (24), TGTZ (185), NOSAVE=1 (skip .blend save), NTEN/NFLOOR (tenement counts,
+                   memory: ~6 GB peak at 960, more at 1080 — wait for free RAM). Director round 2: train is ONE lofted
+                   superellipse hull (~1/3 bridge span, tapered nose, panel bands, window band); smoke = billowing puff
+                   sprites (noise-lumped edge, fire-lit from below, sooty above); tenement facades get sills/lintels/
+                   shutters/drainpipes/signs + flat/garret/pitched roof mix; windows vary per pane (bright/dim/dark,
+                   warm hue spread, no clipping); Kuwahara paint filter MUTED by default (PAINT=1 to re-enable) for a
+                   true 3D look. Still: review/sets_final/city_ews_1080_v3.png
                    Fast Batch (lists + from_pydata) replaces env_tools.Batch, which is O(n^2) past ~5k primitives.
                    Output .blend: city_gorge.blend (gitignored, regenerate).
 

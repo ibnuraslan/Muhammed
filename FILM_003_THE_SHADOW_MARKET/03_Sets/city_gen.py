@@ -858,43 +858,41 @@ def painted_smoke(coll, chim):
     with the factory fire glow on the underside. Cheap and they read as thick columns rising past the cliffs."""
     m = bpy.data.materials.new("SmokeCard"); m.use_nodes = True; nt = m.node_tree; n = nt.nodes; l = nt.links
     n.remove(n["Principled BSDF"])
-    uv = n.new("ShaderNodeUVMap"); sep = n.new("ShaderNodeSeparateXYZ"); l.new(uv.outputs[0], sep.inputs[0])
-    ob = n.new("ShaderNodeObjectInfo")
-    nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.5; nz.inputs["Detail"].default_value = 8; nz.inputs["Roughness"].default_value = 0.65
-    mp = n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.0, 7.0, 1.0)
-    l.new(uv.outputs[0], mp.inputs[0]); l.new(ob.outputs["Location"], mp.inputs["Location"])
-    l.new(mp.outputs[0], nz.inputs["Vector"])
-    # across: soft edge |u-0.5|
-    a1 = n.new("ShaderNodeMath"); a1.operation = "SUBTRACT"; a1.inputs[1].default_value = 0.5; l.new(sep.outputs[0], a1.inputs[0])
-    a2 = n.new("ShaderNodeMath"); a2.operation = "ABSOLUTE"; l.new(a1.outputs[0], a2.inputs[0])
-    ed = n.new("ShaderNodeMapRange"); ed.inputs["From Min"].default_value = 0.5; ed.inputs["From Max"].default_value = 0.1; l.new(a2.outputs[0], ed.inputs["Value"])
-    # along: fade in at the stack, fade out at the top
-    vf = n.new("ShaderNodeFloatCurve"); l.new(sep.outputs[1], vf.inputs["Value"])
-    c = vf.mapping.curves[0]; c.points[0].location = (0, 0.3); c.points[1].location = (1, 0.0); c.points.new(0.15, 1.0); c.points.new(0.6, 0.7)
-    nr = n.new("ShaderNodeMapRange"); nr.inputs["From Min"].default_value = 0.3; nr.inputs["From Max"].default_value = 0.58; l.new(nz.outputs["Fac"], nr.inputs["Value"])
-    m1 = n.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; l.new(ed.outputs[0], m1.inputs[0]); l.new(vf.outputs[0], m1.inputs[1])
-    m2 = n.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; l.new(m1.outputs[0], m2.inputs[0]); l.new(nr.outputs[0], m2.inputs[1])
-    m3 = n.new("ShaderNodeMath"); m3.operation = "MULTIPLY"; m3.inputs[1].default_value = 1.6; m3.use_clamp = True; l.new(m2.outputs[0], m3.inputs[0])
-    # colour: fire-lit base -> sooty grey-violet, lighter rim from the dusk sky on the noise peaks
-    cr = n.new("ShaderNodeValToRGB"); l.new(sep.outputs[1], cr.inputs[0]); r = cr.color_ramp
-    r.elements[0].color = (0.55, 0.16, 0.04, 1); r.elements[1].position = 0.35; r.elements[1].color = (0.022, 0.02, 0.026, 1)
-    e = r.elements.new(0.08); e.color = (0.16, 0.06, 0.03, 1)
-    hi = n.new("ShaderNodeMix"); hi.data_type = "RGBA"; hi.blend_type = "ADD"
-    l.new(nz.outputs["Fac"], hi.inputs["Factor"]); l.new(cr.outputs[0], hi.inputs["A"]); hi.inputs["B"].default_value = (0.012, 0.01, 0.016, 1)
-    em = n.new("ShaderNodeEmission"); l.new(hi.outputs["Result"], em.inputs["Color"]); em.inputs["Strength"].default_value = 1.0
+    uv = n.new("ShaderNodeUVMap"); geo = n.new("ShaderNodeNewGeometry")
+    sub = n.new("ShaderNodeVectorMath"); sub.operation = "SUBTRACT"; sub.inputs[1].default_value = (0.5, 0.5, 0); l.new(uv.outputs[0], sub.inputs[0])
+    ln = n.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; l.new(sub.outputs[0], ln.inputs[0])
+    nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.08; nz.inputs["Detail"].default_value = 6; nz.inputs["Roughness"].default_value = 0.6
+    l.new(geo.outputs["Position"], nz.inputs["Vector"])
+    off = n.new("ShaderNodeMath"); off.operation = "MULTIPLY_ADD"; off.inputs[1].default_value = 0.34; off.inputs[2].default_value = 0.12
+    l.new(nz.outputs["Fac"], off.inputs[0])
+    df = n.new("ShaderNodeMath"); df.operation = "SUBTRACT"; l.new(off.outputs[0], df.inputs[0]); l.new(ln.outputs["Value"], df.inputs[1])
+    a = n.new("ShaderNodeMapRange"); a.inputs["From Min"].default_value = 0.0; a.inputs["From Max"].default_value = 0.12; l.new(df.outputs[0], a.inputs["Value"])
+    sz = n.new("ShaderNodeSeparateXYZ"); l.new(geo.outputs["Position"], sz.inputs[0])
+    hf = n.new("ShaderNodeMapRange"); hf.inputs["From Min"].default_value = 380; hf.inputs["From Max"].default_value = 180; l.new(sz.outputs[2], hf.inputs["Value"])
+    al = n.new("ShaderNodeMath"); al.operation = "MULTIPLY"; l.new(a.outputs[0], al.inputs[0]); l.new(hf.outputs[0], al.inputs[1])
+    al2 = n.new("ShaderNodeMath"); al2.operation = "MULTIPLY"; al2.inputs[1].default_value = 0.85; l.new(al.outputs[0], al2.inputs[0])
+    cr = n.new("ShaderNodeMapRange"); cr.inputs["From Min"].default_value = 45; cr.inputs["From Max"].default_value = 110; l.new(sz.outputs[2], cr.inputs["Value"])
+    ramp = n.new("ShaderNodeValToRGB"); l.new(cr.outputs[0], ramp.inputs[0]); r = ramp.color_ramp
+    r.elements[0].color = (0.32, 0.09, 0.025, 1); r.elements[1].position = 0.6; r.elements[1].color = (0.018, 0.016, 0.022, 1)
+    e = r.elements.new(0.25); e.color = (0.08, 0.035, 0.025, 1)
+    sh = n.new("ShaderNodeMapRange"); sh.inputs["From Min"].default_value = 0.35; sh.inputs["From Max"].default_value = 0.75; l.new(nz.outputs["Fac"], sh.inputs["Value"])
+    mx_ = n.new("ShaderNodeMix"); mx_.data_type = "RGBA"; mx_.blend_type = "ADD"
+    l.new(sh.outputs[0], mx_.inputs["Factor"]); l.new(ramp.outputs[0], mx_.inputs["A"]); mx_.inputs["B"].default_value = (0.03, 0.026, 0.04, 1)
+    em = n.new("ShaderNodeEmission"); l.new(mx_.outputs["Result"], em.inputs["Color"])
     tr = n.new("ShaderNodeBsdfTransparent"); mx = n.new("ShaderNodeMixShader")
-    l.new(m3.outputs[0], mx.inputs[0]); l.new(tr.outputs[0], mx.inputs[1]); l.new(em.outputs[0], mx.inputs[2])
+    l.new(al2.outputs[0], mx.inputs[0]); l.new(tr.outputs[0], mx.inputs[1]); l.new(em.outputs[0], mx.inputs[2])
     l.new(mx.outputs[0], n["Material Output"].inputs["Surface"])
     try: m.surface_render_method = "BLENDED"
     except Exception: pass
     objs = []
     cam = Vector(CAM)
     for i, (x, y, h) in enumerate(sorted(chim, key=lambda c: c[1])[:18]):
+        if abs(y - BY) < 60: continue
         lean = rnd.uniform(0.35, 0.7); ang = rnd.uniform(-0.4, 0.4)
         vs = []; fs = []; uvs = []
         for k in range(16):                                   # puffs growing + drifting downwind
-            t = k / 15; r = 4 + t * rnd.uniform(26, 36) + rnd.uniform(-2, 2)
-            z = t * rnd.uniform(220, 260) ** 1.0; ox = lean * z * t + rnd.uniform(-4, 4)
+            t = k / 15; r = 4 + t * rnd.uniform(18, 26) + rnd.uniform(-2, 2)
+            z = t * rnd.uniform(170, 210); ox = lean * z * t + rnd.uniform(-4, 4)
             c = Vector((ox * math.cos(ang), ox * math.sin(ang), z))
             d = (cam - Vector((x, y, h)) - c); d.z = 0; d.normalize(); rt = Vector((-d.y, d.x, 0)); up = Vector((0, 0, 1))
             rot = rnd.uniform(0, 6.28); ra = rt * math.cos(rot) + up * math.sin(rot); ua = -rt * math.sin(rot) + up * math.cos(rot)
@@ -1064,7 +1062,7 @@ def build():
     sky_and_mountains(Cg, M)
 
     trn = train(Cm, M, BY, BZ)
-    ships = [(airship(Cm, M, "Airship0", (-70, 330, TOP + 62), 2.0), (26, 6, 0)),
+    ships = [(airship(Cm, M, "Airship0", (75, 560, TOP + 95), 2.0), (18, 6, 0)),
              (airship(Cm, M, "Airship1", (130, 820, TOP + 110), 2.2), (-15, -4, 2)),
              (airship(Cm, M, "Airship2", (-200, 1300, TOP + 150), 1.1), (12, 0, 0))]
     for o, _ in ships: o.rotation_euler.z = R(rnd.uniform(-25, 25))
@@ -1111,7 +1109,7 @@ def build():
     fl["glass"].cyl(lp + Vector((1.6, 1.2, 12.65)), 0.7, 2.4, seg=8)
     fl["shadow"].sphere(lp + Vector((1.6, 1.2, 12.6)), 0.32, (0.8, 0.8, 2.2), seg=8, rings=6)
     for nm, bb in fg.items(): bb.finish(f"FG_{nm}", {"trim": M["lime_trim"], "bronze": M["bronze"], "sub": M["sub"]}[nm], Cl)
-    fl["glass"].finish("FG_lantern_glass", M["lantern"], Cl); fl["shadow"].finish("FG_lantern_shadow", M["shadow"], Cl)
+    fl["glass"].finish("FG_lantern_glass", flat("FGLanternGlass", (1.0, 0.45, 0.12), 4.0), Cl); fl["shadow"].finish("FG_lantern_shadow", M["shadow"], Cl)
     pl = bpy.data.lights.new("FGLanternLight", "POINT"); pl.energy = 3000; pl.color = (1.0, 0.5, 0.15); pl.use_shadow = False
     po = bpy.data.objects.new("FGLanternLight", pl); Cl.objects.link(po); po.location = lp + Vector((1.6, -0.5, 12.6))
     for i, (x, y, h) in enumerate(sorted(chim, key=lambda c: c[1])[:10]):                                  # factory fire glow
@@ -1140,6 +1138,7 @@ if __name__ == "__main__":
             sz = max(2, min(5, int(round(3 * pct / 100))))
             if "Size" in nd.inputs: nd.inputs["Size"].default_value = sz
             if hasattr(nd, "size"): nd.size = sz
+            nd.mute = not os.environ.get("PAINT")     # director: true 3D look, paint filter off by default
     sc.render.resolution_percentage = pct
     if not os.environ.get("NOSAVE"):
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "city_gorge.blend"), compress=True)
