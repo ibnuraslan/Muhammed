@@ -41,3 +41,14 @@ Corrected line-start frames are in `scripts/li.py` (LINE_S).
 - Packaging pipeline tested: packed .blend = 68 MB (≤95 MB) with textures slimmed to ≤1024 px JPEG/8-bit PNG.
 - Preview restarted again 12:19 UTC after the style-gate fixes (office orange/teal grade, +38 % asset saturation, street relit; S5 phone shot restaged). ETA ≈ 17:15 UTC at 5.8 s/frame.
 - Known: S16 phone/license/passport screens face LEAD (viewer reads his reaction, not the UI); smiles are subtle.
+
+## 16:10 UTC — watching the preview as it renders (1,802 / 3,057 preview frames)
+Faults found by watching and fixed in the scripts (each verified on stills; those ranges re-render after the main pass):
+S1 camera rise through a holo head + white-floor frame · S2 camera through EMP's head, LEAD out of frame, 12 white/blur
+frames into the billboard · S5 camera through a tree trunk, ~1 s empty frames, illegible phone (now a top-down insert) ·
+S6 orbit opened on LEAD's back · S8 grey/black frames entering the apartment (boolean facade), camera through LEAD's arm,
+blurred thumbnail · S9 bank floor blown out, MATCH box on empty floor · S13 black frames (camera inside EMP), arms flaring
+on the tablet drop · S14 LEAD turned AWAY from the scanner, guard's back filling the lens · S15 camera through LEAD's torso
+twice, "FINGERPRINT INVALID" cropped to read "VALID" · S16 license card invisible in the pinch · S20 tablet sliding by itself
+(EMP now slides it by hand).
+Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:10 UTC, re-renders ≈20:30 UTC (5.8 s/frame).
