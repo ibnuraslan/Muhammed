@@ -11,6 +11,12 @@ CURRENT / ACTIVE
                    Animated 6 s @ 12 fps (camera push, train, airships, lift cabins, smoke, mist, window/lantern flicker).
                      still:  -- still --pct 100 --ver v4   -> review/sets_final/city_ews_v4.png   (~1 min build + 1-2.5 min render)
                      anim:   SAMPLES=6 VTILE=16 ... -- anim  -> review/sets_final/_city_frames/ (then ffmpeg -> city_020_test.mp4)
+                   v2 pass: arcaded ground floors, pedimented piano nobile + balconies, giant pilasters, avant-corps,
+                   mansards with dormers + chimneys, 4 palaces (portico + colonnaded great dome), 4 clock/bell towers,
+                   strata/buttressed cliffs + arcaded rim wall + vegetation, tenement balconies/laundry/stairs, sawtooth
+                   factories, river glints/lamps, rigid airships, train on bridge for the whole clip.
+                   Speed: only MoonKey casts shadows (area/rim shadows cost ~3 min/frame). Env: CAMZ/TGTZ camera,
+                   NOFLICKER=1 (skip emission flicker), FRAMES=a-b. 1080p still: -- still --pct 200 --ver 1080_v2
                    Fast Batch (lists + from_pydata) replaces env_tools.Batch, which is O(n^2) past ~5k primitives.
                    Output .blend: city_gorge.blend (gitignored, regenerate).
 
