@@ -10,3 +10,11 @@ elias_tex4k    01a28e2b-4a36-70c3-a69e-5ab1cc2ee486
 mara_tex4k     01a28e2b-4c92-7bc0-b6e9-4ff4ab00b391
 merchant_tex4k 01a28e2b-4f32-781f-a686-f40736669e62
 officer_tex4k  01a28e2b-5425-7730-aff9-bc6c5542f22b
+# 4K export tasks (2026-12-19): elias 01a28ef0-0189-7320-8ee1-18b261b804fb | mara 01a28ef0-03e7-7982-8238-03203f207097
+#   merchant 01a28ef0-0641-737c-8042-ffd5b3395fff | officer 01a28ef0-0875-72d8-950c-e94632528064
+# minor characters text_to_model hd v3.1, texture, delight (2026-12-19):
+baker      01a28ef0-404b-72d5-99fb-ef65800762c0  key f003-baker-v1
+butcher    01a28ef0-4371-72be-a380-824c9b1f73cb  key f003-butcher-v1
+pedestrian 01a28ef0-4690-79a8-a516-5375ccef1549  key f003-pedestrian-v1
+waiter     01a28ef0-4982-7aac-8407-4a9bedfce047  key f003-waiter-v1
+crowd_a    01a28ef0-4ca6-7d38-aa27-a0f76cbfd8e5  key f003-crowd-a-v1
