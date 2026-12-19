@@ -408,7 +408,7 @@ portal(L[39])
 f0, f1 = L[39], END
 STR.vis(1, END)
 STR.sit(f0 - 2, (0, 0), 0, SEAT, flex=4); STR.knee_hands(f0 - 2, SEAT)
-for f, hd, sm, br, sq in ((f0, (-6, 14), 0.7, 0.4, 0.0), (6030, (-10, -16), 0.85, 0.5, 0.3), (6080, (-14, 10), 0.9, 0.6, 0.5), (f1, (-8, 12), 0.8, 0.5, 0.1)):
+for f, hd, sm, br, sq in ((f0, (-6, 14), 0.7, 0.4, 0.0), (6030, (-10, -10), 0.85, 0.5, 0.3), (6080, (-6, -30), 0.9, 0.6, 0.5), (f1, (-4, -32), 0.8, 0.5, 0.1)):
     STR.spine(f, flex=3, head=hd); STR.face(f, smile=sm, brow=br, squint=sq)
 STR.blink(f0, f1, seed=40)
 EMP.stand(f0 - 2, (emp_p.x, emp_p.y), emp_y); EMP.arms_idle(f0 - 2); EMP.spine(f0, flex=8, head=(10, 0)); EMP.face(f0, smile=0.4)
@@ -417,10 +417,10 @@ hl = HOLOS[0]
 loop_h = link(D.objects.new("Holo_loop", None))
 for ch in hl.children:
     o = link(D.objects.new(ch.name + "_loop", ch.data)); o.parent = loop_h; o.location = ch.location; o.visible_shadow = False
-loop_h.location = (0.9, -1.3, 1.6); loop_h.scale = (0.6, 0.6, 0.6); loop_h.rotation_euler = (0, 0, R_(200))
+loop_h.location = (-1.3, -1.2, 1.75); loop_h.scale = (0.6, 0.6, 0.6); loop_h.rotation_euler = (0, 0, R_(140))
 for k_ in ("location", "scale", "rotation_euler"): loop_h.keyframe_insert(k_, frame=f0 + 10)
 STR_HEAD_Z = SEAT + 0.09 + (STR.head_h - STR.H.root_head.z) + 0.05
-loop_h.location = (0.36, -0.26, STR_HEAD_Z); loop_h.scale = (0.9, 0.9, 0.9); loop_h.rotation_euler = (0, 0, R_(234))  # beside her face, looking at her
+loop_h.location = (-0.36, -0.26, STR_HEAD_Z); loop_h.scale = (0.9, 0.9, 0.9); loop_h.rotation_euler = (0, 0, R_(126))  # beside her face (camera side), looking at her
 for k_ in ("location", "scale", "rotation_euler"): loop_h.keyframe_insert(k_, frame=f1)
 vis_obj([loop_h] + list(loop_h.children), f0 + 10, f1)
 bpy.context.view_layer.update()
@@ -429,7 +429,7 @@ mM = mon_scr2.matrix_world; mn = (mM.to_3x3() @ Vector((0, 0, 1))).normalized()
 mon_scr2.data.materials[0] = mat_img("SCR_licnew_2", ui("licnew_2.png"), 1.5) if False else mon_scr2.data.materials[0]
 ck(f0, mM.translation + mn * 0.07, mM.translation, 30)
 ck(f0 + 24, mM.translation + mn * 1.9 + Vector((0, 0, 0.1)), (0.1, -0.2, STR_HEAD_Z - 0.1), 30)
-orbit(f0 + 40, f1, (0, 0, STR_HEAD_Z), 1.5, 1.25, -40, -12, STR_HEAD_Z - 0.2, STR_HEAD_Z - 0.15, 30, 30, tz0=STR_HEAD_Z - 0.02, tz1=STR_HEAD_Z, step=10)
+orbit(f0 + 40, f1, (-0.16, -0.1, STR_HEAD_Z), 1.5, 1.25, -40, -12, STR_HEAD_Z - 0.2, STR_HEAD_Z - 0.15, 30, 30, tz0=STR_HEAD_Z - 0.02, tz1=STR_HEAD_Z, step=10)
 
 # ================================================================== props in hands (Child Of the wrist, placed from the hand frame)
 def wrist_frame(actor, s, f):
