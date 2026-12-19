@@ -1,0 +1,7 @@
+# ElevenLabs cast (chosen 2026-12-19; Claude picked on director's request, from measured delivery/pacing)
+mara      wbg45365RnZoHAokQOOI   Voice Design take3 (tender, unhurried pauses)
+merchant  xdVsnZdfqzbCqbmmjhSB   Voice Design take3 ("It doesn't hurt. Much." pause)
+officer   7EGPjwMBNBLDzlWoUowG   Voice Design take1 (barked exclamations)
+elias     1tDEBGOo8EqEPApM49eJ   Library "Leo - Cute Energetic Young Kid" (child-voice design is blocked by ElevenLabs)
+music     score_take1            energy follows the arc: quiet open, build, dip, heist peak, quiet end
+Audio lives on the director's PC: C:\Users\2005j\tutorials\{voices,sfx,music}
