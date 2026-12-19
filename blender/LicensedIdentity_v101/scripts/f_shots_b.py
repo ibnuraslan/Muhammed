@@ -352,7 +352,7 @@ LEAD.spine(f0, flex=6, twist=10, head=(-6, 8)); LEAD.spine(5500, flex=8, twist=1
 DBL.stand(f0, DN, 270 - 20); DBL.arms_idle(f0); DBL.face(f0, smile=0.25, brow=-0.2); DBL.spine(f0, head=(-2, -10))
 DBL.spine(5500, head=(-2, -20))
 EMP.face(f0, smile=0.5, brow=0.0)
-ck(f0, (100.6, 2.6, 1.15), (102.6, 0.1, 1.45), 28)
+ck(f0, (100.5, 2.7, 1.3), (102.0, 0.0, 1.42), 28)  # opens on the escort, DBL watching in the foreground
 ck(5480, (100.5, 2.7, 1.25), (104.8, -0.1, 1.5), 30)
 ck(f1, (100.4, 2.6, 1.4), (106.5, 0.0, 1.5), 32)
 focus(f0, 2.6); focus(5480, 4.2); focus(f1, 6.0)
@@ -420,7 +420,7 @@ for ch in hl.children:
 loop_h.location = (0.9, -1.3, 1.6); loop_h.scale = (0.6, 0.6, 0.6); loop_h.rotation_euler = (0, 0, R_(200))
 for k_ in ("location", "scale", "rotation_euler"): loop_h.keyframe_insert(k_, frame=f0 + 10)
 STR_HEAD_Z = SEAT + 0.09 + (STR.head_h - STR.H.root_head.z) + 0.05
-loop_h.location = (0.05, -0.33, STR_HEAD_Z); loop_h.scale = (0.95, 0.95, 0.95); loop_h.rotation_euler = (0, 0, R_(180))
+loop_h.location = (0.36, -0.26, STR_HEAD_Z); loop_h.scale = (0.9, 0.9, 0.9); loop_h.rotation_euler = (0, 0, R_(234))  # beside her face, looking at her
 for k_ in ("location", "scale", "rotation_euler"): loop_h.keyframe_insert(k_, frame=f1)
 vis_obj([loop_h] + list(loop_h.children), f0 + 10, f1)
 bpy.context.view_layer.update()
@@ -428,8 +428,8 @@ mon_scr2 = mon_b.children[0]
 mM = mon_scr2.matrix_world; mn = (mM.to_3x3() @ Vector((0, 0, 1))).normalized()
 mon_scr2.data.materials[0] = mat_img("SCR_licnew_2", ui("licnew_2.png"), 1.5) if False else mon_scr2.data.materials[0]
 ck(f0, mM.translation + mn * 0.07, mM.translation, 30)
-ck(f0 + 40, mM.translation + mn * 1.9 + Vector((0, 0, 0.1)), (0.4, -0.5, 1.2), 30)
-orbit(f0 + 60, f1, (0, 0, STR_HEAD_Z), 1.5, 1.25, -40, -12, STR_HEAD_Z - 0.2, STR_HEAD_Z - 0.15, 30, 30, tz0=STR_HEAD_Z - 0.02, tz1=STR_HEAD_Z, step=10)
+ck(f0 + 24, mM.translation + mn * 1.9 + Vector((0, 0, 0.1)), (0.1, -0.2, STR_HEAD_Z - 0.1), 30)
+orbit(f0 + 40, f1, (0, 0, STR_HEAD_Z), 1.5, 1.25, -40, -12, STR_HEAD_Z - 0.2, STR_HEAD_Z - 0.15, 30, 30, tz0=STR_HEAD_Z - 0.02, tz1=STR_HEAD_Z, step=10)
 
 # ================================================================== props in hands (Child Of the wrist, placed from the hand frame)
 def wrist_frame(actor, s, f):

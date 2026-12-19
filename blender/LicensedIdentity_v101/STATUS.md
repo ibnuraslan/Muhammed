@@ -56,3 +56,8 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 ## 16:38 UTC — status (answer to the director's request; send_message is still refused)
 - 2,064 / 3,057 preview frames done + 1,470 queued re-renders (1–1398, 1656–1960, 3260–4500) = 2,064 / 4,527 total; measured 6.5 s/frame aggregate (8.1 s over the last 35 min while fixes were test-rendered).
 - ETA: rendering complete ≈21:05 UTC (2,463 frames × 6.5 s); watched preview + checks + captioned/2K MP4s + packed .blend pushed ≈21:50 UTC.
+
+## 18:08 UTC — status
+- Fixed while watching: S19 opening (camera now on the escort, not only the double); S21 stranger missing for the first second and hologram head intersecting her face (now beside her face). S18–S20 also changed, so all of 3261–6113 is re-rendering on the current build (prev4).
+- Frames: 399/1,530 (range 1: 1–3059) + 2/1,427 (range 2: 3261–6113) + S12 block 3061–3259 kept = ~500/3,057 final frames; measured 5.7 s/frame aggregate over the last hour (631 frames/h, 2 processes).
+- ETA: rendering complete ≈22:20 UTC (~2,630 frames × 5.7 s); watched preview + checks + MP4s + packed .blend pushed ≈23:05 UTC.
