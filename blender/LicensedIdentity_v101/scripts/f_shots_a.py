@@ -155,10 +155,10 @@ ck(f0 + 40, pmM.translation + pn * 1.6 + Vector((0.6, 0, -0.1)), pmM.translation
 ck(430, (DESK.x - 0.75, DESK.y + 1.6, 1.78), (DESK.x + 0.15, DESK.y - 1.0, 1.15), 32)
 ck(520, (DESK.x + 1.9, DESK.y + 0.15, 1.35), (DESK.x + 0.1, DESK.y - 0.7, 1.05), 26)
 ck(600, (DESK.x + 1.25, DESK.y + 0.65, 1.3), (DESK.x + 0.15, DESK.y - 0.85, 1.1), 30)
-ck(650, (DESK.x + 0.9, DESK.y - 0.75, 1.2), (DESK.x + 0.05, DESK.y - 0.18, 0.86), 35)
+ck(650, (DESK.x - 0.7, DESK.y - 0.62, 1.22), (DESK.x + 0.05, DESK.y - 0.18, 0.86), 35)   # his LEFT side: the pointing right arm stays out of the lens
 bpy.context.view_layer.update()
 tsM = TAB_SCR["pitch_3"].matrix_world; tn = (tsM.to_3x3() @ Vector((0, 0, 1))).normalized()
-ck(690, tsM.translation + tn * 0.45 + Vector((0.05, 0, 0.05)), tsM.translation, 35)
+ck(690, tsM.translation + tn * 0.45 + Vector((-0.16, 0, 0.08)), tsM.translation, 35)
 ck(f1, tsM.translation + tn * 0.14, tsM.translation + Vector((-0.05, 0, 0)), 35)
 portal(L[3])
 
@@ -188,7 +188,7 @@ ck(f1 - 8, (212.4, -3.2, 0.85), (209.4, 1.3, 3.1), 25)
 # ================================================================== S4  ARCADE WINDOW  891-1031
 f0, f1 = L[4], L[5] - 1
 LEAD.walk([(208.3, 1.3), (211.0, 2.75)], f0 + 4, 960, stride=0.7)
-LEAD.stand(968, (211.0, 2.75), 172); LEAD.arms_idle(968)
+LEAD.stand(976, (211.0, 2.75), 172); LEAD.arms_idle(968)   # the turn becomes two small steps in s04_step_fix
 LEAD.spine(968, flex=-2, head=(-4, 0)); LEAD.face(f0, smile=0.8, brow=0.5); LEAD.face(970, smile=1.0, brow=1.0, jaw=0.3)
 # mimics the game hero's victory pose: right fist up to the side of his head (hand clear of the head), left fist at hip
 LEAD.hand(990, "R", (-0.42, -0.12, 1.62), (0, -0.2, 1), (0, -1, 0), pose="power_fist", pole_char=(-0.8, 0.2, 1.2))
@@ -205,7 +205,7 @@ ck(f1, (213.4, -0.2, 1.4), (211.4, 3.0, 1.45), 30)
 # ================================================================== S5  CAFE: FRIEND'S PHONE  1032-1265
 f0, f1 = L[5], L[6] - 1
 LEAD.walk([(211.0, 2.75), (215.0, 2.9), (219.5, 2.3)], f0 + 4, 1120, stride=0.78)
-LEAD.stand(1128, (219.5, 2.3), 0); LEAD.arms_idle(1128)
+LEAD.stand(1136, (219.5, 2.3), 0); LEAD.arms_idle(1128)
 # leans in over the table toward the propped phone; laughs; points at it
 LEAD.stand(1160, (219.5, 2.3), 0, crouch=0.06, flex=12)
 LEAD.spine(1160, flex=22, head=(16, -6)); LEAD.face(1140, smile=0.6, brow=0.9, jaw=0.4); LEAD.face(1165, smile=1.0, brow=0.5, jaw=0.55)
@@ -221,10 +221,12 @@ LEAD.blink(f0, f1, seed=9)
 cph = cafe_phone
 ck(f0 + 2, (213.6, -0.8, 1.45), (211.4, 2.6, 1.4), 28)
 ck(1070, (215.6, -0.9, 1.45), (215.4, 2.8, 1.3), 24)
-ck(1100, (218.6, 0.2, 1.5), (219.4, 2.3, 1.3), 30)
+ck(1100, (218.3, 0.0, 1.55), (219.4, 2.3, 1.3), 30)     # wide while he arrives (he stays >= 1.5 m from the lens)
+ck(1110, (219.3, 0.95, 1.45), (219.52, 1.64, 0.9), 32)
 ck(1118, (219.52, 1.5, 1.3), (219.52, 1.64, 0.86), 32)
-ck(1150, (219.53, 1.52, 1.28), (219.52, 1.65, 0.86), 34)
-ck(1180, (220.1, 0.55, 1.5), (219.5, 2.2, 1.35), 32)
+ck(1138, (219.53, 1.52, 1.28), (219.52, 1.65, 0.86), 34)    # insert ends before he bends over the table (no lap in frame)
+ck(1158, (220.25, 0.75, 1.42), (219.5, 2.25, 1.45), 32)     # up to his face as he reacts
+ck(1180, (220.1, 0.55, 1.5), (219.5, 2.2, 1.4), 32)
 ck(1215, (220.4, 0.4, 1.45), (219.5, 2.3, 1.35), 32)
 ck(f1, (219.95, 1.2, 1.55), (219.45, 2.25, 1.25), 35)
 # LEAD's phone: appears in his right hand at 1235 (pocket), held to the end of S6
@@ -340,9 +342,14 @@ DBL.walk([(399.0, 2.7), (401.2, 0.2), (402.6, -1.9)], 1860, 1930, stride=0.95, l
 FREEZE = 1932
 DBL.stand(FREEZE, (402.6, -1.9), 140); DBL.arms_idle(FREEZE); DBL.spine(FREEZE, flex=4, head=(-12, -25))
 DBL.face(f0, smile=0.0, brow=-0.6); DBL.face(FREEZE, smile=0.0, brow=-0.4)
-duf_w = (400.0, 3.25, 1.25)
+duf_w = (399.3, 3.12, 1.22)   # on the counter edge within his reach; he grabs it at 1842-1851 (overrides the f0+40 key) (hold() from 1853)
 duffel.location = duf_w; duffel.keyframe_insert("location", frame=1); duffel.keyframe_insert("location", frame=f0)
 vis_obj([duffel, strap], f0, 1960)
+_pp, _yy = DBL.pos, DBL.yaw; DBL.pos = Vector((399.0, 2.7, 0.0)); DBL.yaw = 180   # where he stands at the counter
+_dc = world_to_char(DBL, Vector(duf_w) + Vector((0, 0, 0.17)))
+DBL.hand(1842, "R", (_dc.x, _dc.y, _dc.z), (0, 0.2, -1), (0, 1, 0), pose="wrap_grip", pole_char=(-0.6, 0.2, 1.2))
+DBL.hand(1851, "R", (_dc.x, _dc.y, _dc.z + 0.02), (0, 0.2, -1), (0, 1, 0), pose="wrap_grip", pole_char=(-0.6, 0.2, 1.2))
+DBL.pos, DBL.yaw = _pp, _yy
 for k in range(6):
     c_ = D.objects["Cash%d" % k]; vis_obj([c_], 1, f0 + 12 + 5 * k)
 # CCTV high-corner camera, slight push; freeze with a red MATCH box
@@ -359,7 +366,7 @@ STR.stand(f0r, (501.2, 4.2), -30); STR.spine(f0r, flex=-2, head=(-6, 0))
 VSIGN.location = (0, 0, -30); VSIGN.keyframe_insert("location", frame=1)
 for s, dz in (("L", 0.0), ("R", -0.25)):
     sx = 1 if s == "L" else -1
-    STR.hand(f0r, s, (0.02 * sx, -0.3, 1.0 + dz * 0.6), (0, 0, 1), (sx * -1, 0, 0), pose="wrap_grip", pole_char=(sx * 0.6, 0.2, 0.8))
+    STR.hand(f0r, s, (-0.17, -0.28, 1.0 + dz * 0.6), (0, 0, 1), (sx * -1, 0, 0), pose="wrap_grip", pole_char=(sx * 0.6, 0.2, 0.8))   # pole at her right side, clear of her face
 STR.face(f0r, smile=0.3, brow=0.2); STR.face(2070, smile=-0.5, brow=1.0, jaw=0.6)
 G1.stand(f0r, (503.6, 6.6), 10); G1.arms_idle(f0r); G1.face(2070, smile=-0.3, brow=1.0, jaw=0.4)
 G1.walk([(503.6, 6.6), (504.4, 7.4)], 2075, 2110, stride=0.5, backward=True, arms=False)

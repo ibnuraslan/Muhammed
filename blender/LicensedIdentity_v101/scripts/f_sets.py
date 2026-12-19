@@ -312,7 +312,7 @@ for k in range(5):
 ph("security_camera_01", (405.6, -4.6, 3.6), 135, 1.0)
 area("Bank_key", (400, -2, 3.8), (400, 2, 1), 900, size=4)
 area("Bank_fill", (404, 3, 3.8), (399, 2, 1), 400, size=3)
-duffel = cyl("Duffel", 0.15, 0.55, (400, 0, -30), m=mat("DuffelBlack", (0.03, 0.03, 0.035), rough=0.6), rot=(0, 90, 0), verts=24, bevel=0.06)
+duffel = cyl("Duffel", 0.12, 0.5, (400, 0, -30), m=mat("DuffelNavy", (0.04, 0.07, 0.2), rough=0.55), rot=(0, 90, 0), verts=24, bevel=0.06)
 strap = box("Duffel_strap", (0.04, 0.02, 0.22), (0, 0.0, 0.16), m=M_PLASTIC, bevel=0.005); strap.parent = duffel
 for k in range(6):
     box("Cash%d" % k, (0.16, 0.07, 0.03), (398.0 + 0.2 * k, 3.45, 1.18), m=mat("Cash", (0.35, 0.65, 0.35), rough=0.6), bevel=0.004)
