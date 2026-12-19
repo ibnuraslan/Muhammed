@@ -18,5 +18,16 @@ Plan markers are right through line 19; **from line 20 on they are ~2 s early** 
 line 20 starts 59.02 s). Speech ends 101.65 s → no silent 2.5 s logo tail; the logo reads during line 39.
 Corrected line-start frames are in `scripts/li.py` (LINE_S).
 
-## Progress
-- frames rendered: 0 / 6113 · s/frame: not yet measured · ETA: after the first 30 preview frames.
+## 11:35 UTC — film built, full preview rendering
+- All 21 shots built (`scripts/s02_film.py` + `f_sets.py`, `f_shots_a.py`, `f_shots_b.py`), one camera, 8 portal flashes.
+  Sets: booth, ECHOSELF office (S2, S11–S20), street (billboard/arcade/café), apartment, bank CCTV, rally phone video.
+- Fixed before rendering (from 1-per-second check sheets): Poly Haven textures missing, actors sliding between sets,
+  camera inside LEAD (S11 whip, S16), crossed hands on the tablet grip, mirrored holo panels, visibility keys overwriting
+  each other, MakeHuman logo print on the tees (readable brand), teeth-baring "smile" (now closed-mouth smile).
+- Sky: Standard view + "Medium High Contrast" hits #2CD3D9 / #B8D8E0 exactly (AgX cannot reach #2CD3D9: red ≥147).
+- **Measured preview speed (first 30 frames, 540×960, 4 spp + OIDN): 5.2 s/frame booth, 8.6 s/frame office (1 process);
+  2 processes in parallel: 5.8 s/frame aggregate.** 3,057 preview frames (30 fps) → ETA for the full preview ≈ 16:20 UTC.
+- Preview frames done: 117 / 3057 (film frames 1–6113 at step 2).
+- Known open items: faces read through MPFB face-bone nudges (anger/shock strong, smiles subtle); LEAD's hair is short02
+  (MPFB's only curly hair, afro01, rendered as a blocky helmet — a listed reject); walks are the studio procedural
+  planted-foot walk (anim_lib.Human.walk), not CMU mocap.

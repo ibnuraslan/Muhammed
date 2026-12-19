@@ -1,0 +1,281 @@
+{
+ "fps": 60,
+ "frame_start": 1,
+ "frame_end": 6113,
+ "vo": "LicensedIdentity_v101_VO.mp3",
+ "beats": [
+  {
+   "beat": "S01",
+   "line": 1,
+   "frame": 1,
+   "seconds": 0.0,
+   "first_words": "He sat inside the scanning booth"
+  },
+  {
+   "beat": "S02",
+   "line": 2,
+   "frame": 329,
+   "seconds": 5.47,
+   "first_words": "The company told him they would"
+  },
+  {
+   "beat": "S03",
+   "line": 3,
+   "frame": 713,
+   "seconds": 11.86,
+   "first_words": "A few weeks later, he saw"
+  },
+  {
+   "beat": "S04",
+   "line": 4,
+   "frame": 891,
+   "seconds": 14.84,
+   "first_words": "Then as a character in a"
+  },
+  {
+   "beat": "S05",
+   "line": 5,
+   "frame": 1032,
+   "seconds": 17.18,
+   "first_words": "Then as a virtual assistant answering"
+  },
+  {
+   "beat": "S06",
+   "line": 6,
+   "frame": 1266,
+   "seconds": 21.08,
+   "first_words": "The money was incredible."
+  },
+  {
+   "beat": "S07",
+   "line": 7,
+   "frame": 1399,
+   "seconds": 23.3,
+   "first_words": "Until one morning, someone stopped him"
+  },
+  {
+   "beat": "S08",
+   "line": 8,
+   "frame": 1656,
+   "seconds": 27.59,
+   "first_words": "That night, he searched his face"
+  },
+  {
+   "beat": "S09",
+   "line": 9,
+   "frame": 1811,
+   "seconds": 30.16,
+   "first_words": "Security footage showed him robbing a"
+  },
+  {
+   "beat": "S09",
+   "line": 10,
+   "frame": 1961,
+   "seconds": 32.67,
+   "first_words": "Another video showed him attacking someone"
+  },
+  {
+   "beat": "S10",
+   "line": 11,
+   "frame": 2162,
+   "seconds": 36.01,
+   "first_words": "Then he found something worse."
+  },
+  {
+   "beat": "S10",
+   "line": 12,
+   "frame": 2288,
+   "seconds": 38.12,
+   "first_words": "Police were looking for a man"
+  },
+  {
+   "beat": "S11",
+   "line": 13,
+   "frame": 2510,
+   "seconds": 41.82,
+   "first_words": "He rushed back to the company"
+  },
+  {
+   "beat": "S12",
+   "line": 14,
+   "frame": 2760,
+   "seconds": 45.98,
+   "first_words": "The employee calmly opened his contract."
+  },
+  {
+   "beat": "S12",
+   "line": 15,
+   "frame": 2916,
+   "seconds": 48.58,
+   "first_words": "He had given them permission to"
+  },
+  {
+   "beat": "S12",
+   "line": 16,
+   "frame": 3060,
+   "seconds": 50.99,
+   "first_words": "His voice."
+  },
+  {
+   "beat": "S12",
+   "line": 17,
+   "frame": 3110,
+   "seconds": 51.81,
+   "first_words": "His fingerprints."
+  },
+  {
+   "beat": "S12",
+   "line": 18,
+   "frame": 3180,
+   "seconds": 52.98,
+   "first_words": "Even his name."
+  },
+  {
+   "beat": "S13",
+   "line": 19,
+   "frame": 3260,
+   "seconds": 54.32,
+   "first_words": "He grabbed the contract and told"
+  },
+  {
+   "beat": "S14",
+   "line": 20,
+   "frame": 3542,
+   "seconds": 59.02,
+   "first_words": "Security immediately entered the room."
+  },
+  {
+   "beat": "S14",
+   "line": 21,
+   "frame": 3681,
+   "seconds": 61.34,
+   "first_words": "One guard scanned his face."
+  },
+  {
+   "beat": "S14",
+   "line": 22,
+   "frame": 3790,
+   "seconds": 63.15,
+   "first_words": "IDENTITY NOT RECOGNIZED."
+  },
+  {
+   "beat": "S15",
+   "line": 23,
+   "frame": 3917,
+   "seconds": 65.26,
+   "first_words": "He pressed his thumb against the"
+  },
+  {
+   "beat": "S15",
+   "line": 24,
+   "frame": 4041,
+   "seconds": 67.34,
+   "first_words": "FINGERPRINT INVALID."
+  },
+  {
+   "beat": "S16",
+   "line": 25,
+   "frame": 4144,
+   "seconds": 69.05,
+   "first_words": "Panicking, he opened his banking app."
+  },
+  {
+   "beat": "S16",
+   "line": 26,
+   "frame": 4275,
+   "seconds": 71.23,
+   "first_words": "Account unavailable."
+  },
+  {
+   "beat": "S16",
+   "line": 27,
+   "frame": 4371,
+   "seconds": 72.83,
+   "first_words": "His driver's license no longer matched"
+  },
+  {
+   "beat": "S16",
+   "line": 28,
+   "frame": 4506,
+   "seconds": 75.09,
+   "first_words": "Even his passport showed a different"
+  },
+  {
+   "beat": "S17",
+   "line": 29,
+   "frame": 4669,
+   "seconds": 77.8,
+   "first_words": "Then the elevator opened."
+  },
+  {
+   "beat": "S17",
+   "line": 30,
+   "frame": 4784,
+   "seconds": 79.71,
+   "first_words": "A man walked out wearing his"
+  },
+  {
+   "beat": "S18",
+   "line": 31,
+   "frame": 4949,
+   "seconds": 82.46,
+   "first_words": "Same voice."
+  },
+  {
+   "beat": "S18",
+   "line": 32,
+   "frame": 5007,
+   "seconds": 83.43,
+   "first_words": "Same fingerprints."
+  },
+  {
+   "beat": "S18",
+   "line": 33,
+   "frame": 5088,
+   "seconds": 84.78,
+   "first_words": "Same name."
+  },
+  {
+   "beat": "S18",
+   "line": 34,
+   "frame": 5154,
+   "seconds": 85.89,
+   "first_words": "The scanner looked at him."
+  },
+  {
+   "beat": "S18",
+   "line": 35,
+   "frame": 5234,
+   "seconds": 87.22,
+   "first_words": "IDENTITY VERIFIED."
+  },
+  {
+   "beat": "S19",
+   "line": 36,
+   "frame": 5349,
+   "seconds": 89.13,
+   "first_words": "As security dragged the real man"
+  },
+  {
+   "beat": "S20",
+   "line": 37,
+   "frame": 5643,
+   "seconds": 94.03,
+   "first_words": "The other man watched him leave..."
+  },
+  {
+   "beat": "S20",
+   "line": 38,
+   "frame": 5756,
+   "seconds": 95.92,
+   "first_words": "then sat down at his desk"
+  },
+  {
+   "beat": "S21",
+   "line": 39,
+   "frame": 5964,
+   "seconds": 99.38,
+   "first_words": "This time licensing the face to"
+  }
+ ]
+}

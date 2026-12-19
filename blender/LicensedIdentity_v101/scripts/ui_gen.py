@@ -1,6 +1,6 @@
 """All in-film UI / screen graphics (fictional brands only). python3 ui_gen.py PORTRAIT_DIR OUT_DIR FONT"""
 import sys, os, math, random
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageEnhance
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageEnhance, ImageChops
 
 PD, OUT, FONT = sys.argv[1:4]
 os.makedirs(OUT, exist_ok=True)
@@ -20,7 +20,7 @@ def portrait(name, size, circle=False, bg=None):
     p = Image.open(os.path.join(PD, name + ".png")).convert("RGBA")
     w, h = p.size
     # crop to head and shoulders
-    p = p.crop((int(w * 0.18), int(h * 0.02), int(w * 0.82), int(h * 0.66)))
+    p = p.crop((int(w * 0.14), 0, int(w * 0.86), int(h * 0.72)))
     p = p.resize(size, Image.LANCZOS)
     if bg:
         b = Image.new("RGBA", size, bg); b.alpha_composite(p); p = b
@@ -300,7 +300,9 @@ def panel(lines, col, size=(1400, 520)):
     rrect(d, (8, 8, size[0] - 8, size[1] - 8), 40, fill=col + (150,), outline=col + (255,), width=14)
     n = len(lines)
     for i, s in enumerate(lines):
-        text(d, (size[0] // 2, int(size[1] * (i + 0.5) / n + (0 if n == 1 else (-20 if i == 0 else 20)))), s, 150, WHITE, "mm")
+        px = 150
+        while font(px).getlength(s) > size[0] - 90: px -= 4
+        text(d, (size[0] // 2, int(size[1] * (i + 0.5) / n + (0 if n == 1 else (-20 if i == 0 else 20)))), s, px, WHITE, "mm")
     return im
 
 
@@ -434,11 +436,14 @@ for s in range(3):
     save(lic_new(s), "licnew_%d.png" % s)
 
 # booth monitor / face-mesh screen (16:9) and a generic "scan" screen
-fm = Image.open(os.path.join(PD, "lead_facemesh.png")).convert("RGBA")
+fm0 = Image.open(os.path.join(PD, "lead_neutral.png")).convert("RGBA")
+edges = ImageOps.grayscale(fm0.convert("RGB")).filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 18 else 0)
+fm = Image.new("RGBA", fm0.size, (60, 240, 255, 0)); fm.putalpha(ImageChops.multiply(edges, fm0.split()[3]))
 im = grad((1600, 900), (6, 40, 60), (10, 80, 100)); d = ImageDraw.Draw(im)
 for i in range(0, 1600, 50): d.line((i, 0, i, 900), fill=(25, 195, 201, 40))
 for i in range(0, 900, 50): d.line((0, i, 1600, i), fill=(25, 195, 201, 40))
 fmr = fm.resize((900, 900), Image.LANCZOS); im.alpha_composite(fmr, (350, 0))
 text(d, (40, 50), "capture 36/36  ·  mesh 98%", 44, TEAL + (255,), "lm"); im.alpha_composite(echoself((360, 80), WHITE), (1200, 790))
 save(im, "scr_facemesh.png")
+im = Image.new("RGBA", (1360, 240), (18, 90, 70, 255)); d = ImageDraw.Draw(im); text(d, (680, 120), "CIVIC SAVINGS", 140, WHITE, "mm"); save(im, "sign_civic.png")
 print("UI_DONE", len(os.listdir(OUT)))

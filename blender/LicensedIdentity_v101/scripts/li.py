@@ -22,8 +22,15 @@ def Fs(t): return 1 + round(t * FPS)
 def fwd_of(yaw): return Matrix.Rotation(R_(yaw), 3, 'Z') @ Vector((0, -1, 0))
 def left_of(yaw): return Matrix.Rotation(R_(yaw), 3, 'Z') @ Vector((1, 0, 0))
 def yaw_to(a, b):
-    d = Vector(b) - Vector(a)
+    d = Vector((b[0] - a[0], b[1] - a[1]))
     return math.degrees(math.atan2(d.x, -d.y))
+
+
+def ground_z(x, y):
+    """walkable surface height: street sidewalks 0.08, booth platform 0.12, else 0."""
+    if 170 < x < 255 and (y > 0.0 or y < -7.5): return 0.08
+    if x * x + y * y < 2.3 ** 2: return 0.12
+    return 0.0
 
 
 class Actor:
@@ -48,12 +55,26 @@ class Actor:
 
     def stand(self, f, pos, yaw, crouch=0.0, flex=0.0, side=0.0, spread=1.0, feet=True, stagger=0.0):
         pos = Vector((pos[0], pos[1], 0)); self.pos = pos; self.yaw = yaw
-        self.H.key_root(f, Vector((pos.x, pos.y, self.H.root_head.z - crouch)), yaw=yaw, flex=flex, side=side)
+        self.H.key_root(f, Vector((pos.x, pos.y, ground_z(pos.x, pos.y) + self.H.root_head.z - crouch)), yaw=yaw, flex=flex, side=side)
         if feet:
             for s in "LR":
                 xy = self.H.foot_xy(s, pos, yaw)
                 o = left_of(yaw) * (0.025 * spread * (1 if s == "L" else -1)) + fwd_of(yaw) * (stagger * (1 if s == "L" else -1))
                 self.H.key_foot(s, f, Vector((xy.x + o.x, xy.y + o.y)), yaw + (5 if s == "L" else -5))
+
+    def sit(self, f, pos, yaw, seat_h, feet_fwd=0.42, flex=0.0, spread=0.13, side=0.0):
+        pos = Vector((pos[0], pos[1], 0)); self.pos = pos; self.yaw = yaw
+        self.H.key_root(f, Vector((pos.x, pos.y, seat_h + 0.09)), yaw=yaw, flex=flex, side=side)
+        for s in "LR":
+            sx = 1 if s == "L" else -1
+            xy = pos + fwd_of(yaw) * feet_fwd + left_of(yaw) * (sx * spread)
+            self.H.key_foot(s, f, Vector((xy.x, xy.y)), yaw + 4 * sx)
+
+    def knee_hands(self, f, seat_h, feet_fwd=0.42, pose="relaxed"):
+        for s in "LR":
+            sx = 1 if s == "L" else -1
+            self.hand(f, s, (sx * 0.15, -feet_fwd + 0.12, seat_h + 0.17), (0, -1, -0.35), (0, 0, -1), pose=pose,
+                      pole_char=(sx * 0.55, 0.3, seat_h + 0.3))
 
     def spine(self, f, flex=0.0, twist=0.0, side=0.0, head=(0.0, 0.0)):
         self.H.key_spine(f, flex=flex, twist=twist, side=side, head=head)
@@ -75,7 +96,7 @@ class Actor:
         for s in sides:
             sx = 1 if s == "L" else -1
             sh = self.sh[s]
-            p = Vector((sh.x + sx * out, sh.y - fwd, sh.z - 0.56 + drop))
+            p = Vector((sh.x + sx * out, sh.y - fwd, sh.z - 0.56 + drop + ground_z(self.pos.x, self.pos.y)))
             self.hand(f, s, p, (0.0, -0.08, -1), (-sx, 0.15, 0), pose=pose)
 
     def walk(self, pts, f0, f1, stride=0.74, step=2, arms=True, backward=False, lean=6.0, yaw_fn=None, **kw):
@@ -120,11 +141,13 @@ class Actor:
                     sx = 1 if s == "L" else -1
                     sw = 0.13 * ph * (1 if s == "R" else -1) * (-1 if backward else 1)
                     sh = self.sh[s]
-                    self.hand(f, s, (sh.x + sx * 0.07, sh.y - sw - 0.02, sh.z - 0.55 + abs(sw) * 0.25), (0, -sw * 0.6, -1), (-sx, 0.1, 0))
+                    self.hand(f, s, (sh.x + sx * 0.07, sh.y - sw - 0.02, sh.z - 0.55 + abs(sw) * 0.25 + ground_z(p.x, p.y)), (0, -sw * 0.6, -1), (-sx, 0.1, 0))
         self.pos = path_e(f1); self.yaw = yf(f1)
         return f1
 
     def face(self, f, smile=0.0, jaw=0.0, brow=0.0, squint=0.0):
+        if smile > 0.3:  # a smile reads only with relaxed brows and raised cheeks (Duchenne); never bared teeth
+            brow = min(brow, 0.2); squint = min(1.0, squint + 0.35 * smile); jaw = min(jaw, 0.3)
         key_face(self.obj, f, smile=smile, jaw=jaw, brow=brow, squint=squint)
 
     def talk(self, f0, f1, amp=0.5, seed=1, base=None):
@@ -144,12 +167,7 @@ class Actor:
         blinks(self.obj, fr)
 
     def vis(self, f0, f1):
-        for o in self.objs:
-            for f, v in ((1, f0 <= 1 <= f1), (f0, True), (f1 + 1, False)):
-                if f < 1: continue
-                o.hide_render = not v; o.hide_viewport = not v
-                o.keyframe_insert("hide_render", frame=f); o.keyframe_insert("hide_viewport", frame=f)
-            set_interp(o, 'CONSTANT', "hide")
+        vis_obj(self.objs, f0, f1)
 
 
 def prime_faces(actors):
@@ -240,12 +258,34 @@ def cyl(name, r, h, loc, m=None, col=None, verts=48, rot=(0, 0, 0), bevel=0.0):
     return link(o, col)
 
 
+VIS = {}
+
+
 def vis_obj(objs, f0, f1):
+    """register a visible range; keys are written once by finalize_vis() (ranges of the same object merge)."""
     for o in objs:
-        for f, v in ((1, f0 <= 1 <= f1), (f0, True), (f1 + 1, False)):
+        VIS.setdefault(o.name, []).append((int(f0), int(f1)))
+
+
+def finalize_vis():
+    for nm, rngs in VIS.items():
+        o = D.objects.get(nm)
+        if o is None: continue
+        rngs = sorted(rngs); merged = []
+        for a_, b_ in rngs:
+            if merged and a_ <= merged[-1][1] + 1:
+                merged[-1][1] = max(merged[-1][1], b_)
+            else:
+                merged.append([a_, b_])
+        keys = {1: any(a_ <= 1 <= b_ for a_, b_ in merged)}
+        for a_, b_ in merged:
+            if a_ > 1: keys[a_] = True
+            keys[b_ + 1] = False
+        for f, v in sorted(keys.items()):
             o.hide_render = not v; o.hide_viewport = not v
             o.keyframe_insert("hide_render", frame=f); o.keyframe_insert("hide_viewport", frame=f)
         set_interp(o, 'CONSTANT', "hide")
+        o.hide_viewport = False
 
 
 def key_val(sock_owner, attr, f, v, interp=None):

@@ -184,17 +184,17 @@ def key_face(rig, f, smile=0.0, jaw=0.0, brow=0.0, squint=0.0, pucker=0.0):
     up = Vector((0, 0, 1))
     for s, sx in (("L", 1), ("R", -1)):
         out = Vector((sx, 0, 0))
-        for b, amt in (("risorius03." + s, 14), ("levator05." + s, 10), ("oris04." + s, 8)):
+        for b, amt, amt_neg in (("risorius03." + s, 30, 26), ("levator05." + s, 4, 18), ("oris04." + s, 6, 12)):
             if b in rig.pose.bones:
-                q = nudge_q(rig, b, up + out * 0.7, amt) if smile >= 0 else nudge_q(rig, b, -up + out * 0.2, amt)
+                q = nudge_q(rig, b, up * 1.2 + out * 0.6, amt) if smile >= 0 else nudge_q(rig, b, -up + out * 0.2, amt_neg)
                 pb = rig.pose.bones[b]; pb.rotation_quaternion = Quaternion().slerp(q, abs(smile)); pb.keyframe_insert("rotation_quaternion", frame=f)
         for b in ("oculi01." + s, "oculi02." + s):
             if b in rig.pose.bones:
-                q = nudge_q(rig, b, up, 10) if brow >= 0 else nudge_q(rig, b, -up - out * 0.5, 10)
+                q = nudge_q(rig, b, up, 20) if brow >= 0 else nudge_q(rig, b, -up - out * 0.5, 18)
                 pb = rig.pose.bones[b]; pb.rotation_quaternion = Quaternion().slerp(q, abs(brow)); pb.keyframe_insert("rotation_quaternion", frame=f)
         b = "orbicularis04." + s     # lower lid up for squint
         if b in rig.pose.bones:
-            q = nudge_q(rig, b, up, 12); pb = rig.pose.bones[b]; pb.rotation_quaternion = Quaternion().slerp(q, squint); pb.keyframe_insert("rotation_quaternion", frame=f)
+            q = nudge_q(rig, b, up, 18); pb = rig.pose.bones[b]; pb.rotation_quaternion = Quaternion().slerp(q, squint); pb.keyframe_insert("rotation_quaternion", frame=f)
     q = nudge_q(rig, "jaw", -up, 14); pb = rig.pose.bones["jaw"]; pb.rotation_quaternion = Quaternion().slerp(q, jaw); pb.keyframe_insert("rotation_quaternion", frame=f)
 
 def blinks(rig, frames, close_deg=26):

@@ -1,0 +1,482 @@
+# exec'd by s02_film.py - shots 11-21 (office climax, loop) + props in hands + micro-motion.
+def door_key(f, open_):
+    for d_, y0, y1 in ((door_L, -0.5, -1.45), (door_R, 0.5, 1.45)):
+        d_.location.y = y1 if open_ else y0; d_.keyframe_insert("location", index=1, frame=f)
+
+
+def el_key(f, open_):
+    for d_, x0, x1 in ((el_dl, EL.x - 0.34, EL.x - 1.02), (el_dr, EL.x + 0.34, EL.x + 1.02)):
+        d_.location.x = x1 if open_ else x0; d_.keyframe_insert("location", index=0, frame=f)
+
+
+door_key(1, False); el_key(1, False)
+for p_ in pad_states[1:] + pad_states_n[1:] + [pad_msg_bad, pad_msg_ok]:
+    p_.hide_render = True
+LV = Vector((100.4, -0.72))      # LEAD's spot at the desk (faces +Y = yaw 180)
+EMP.sit(L[13] - 1, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=8)
+CH_VIS.keyframe_insert("location", frame=L[13] - 1)
+CH_VIS.location = (98.6, -1.6, 0); CH_VIS.keyframe_insert("location", frame=L[13])
+
+# ================================================================== S11  RUSHING BACK  2510-2759
+f0, f1 = L[13], L[14] - 1
+door_key(f0 - 30, False); door_key(f0, True); door_key(2620, True); door_key(2660, False)
+LEAD.walk([(107.6, -0.2), (103.5, -0.9), (LV.x, LV.y)], f0 + 2, 2700, stride=0.95, lean=10)
+LEAD.stand(2706, LV, 180, flex=6)
+LEAD.face(f0, smile=-0.8, brow=-1.0, jaw=0.15); LEAD.face(2700, smile=-0.9, brow=-1.0, jaw=0.5)
+# palms slap flat on the desk edge, lean in
+for s in "LR":
+    sx = 1 if s == "L" else -1
+    LEAD.hand(2712, s, (sx * 0.24, -0.42, DESK_TOP + 0.035), (0, -1, -0.12), (0, 0, -1), pose="flat_palm", pole_char=(sx * 0.65, 0.2, DESK_TOP + 0.35))
+    LEAD.hand(f1, s, (sx * 0.24, -0.42, DESK_TOP + 0.035), (0, -1, -0.12), (0, 0, -1), pose="flat_palm", pole_char=(sx * 0.65, 0.2, DESK_TOP + 0.35))
+LEAD.stand(2716, LV, 180, crouch=0.06, flex=24); LEAD.spine(2716, flex=16, head=(-6, 0))
+LEAD.talk(2716, f1, amp=0.75, seed=21, base=dict(smile=-0.9, brow=-1.0))
+LEAD.blink(f0, f1, seed=17)
+# EMP keeps typing on the flat tablet, then looks up with a small smile
+S.frame_set(0)
+TAB_FLAT = (Vector((DESK.x, DESK.y + 0.38, DESK_TOP + 0.007)), Vector((0, 0, 0)))
+def tab_key(f, loc, rot):
+    tablet.location = loc; tablet.rotation_euler = [R_(a) for a in rot]
+    tablet.keyframe_insert("location", frame=f); tablet.keyframe_insert("rotation_euler", frame=f)
+tab_key(L[3] + 2, TAB_FLAT[0], (0, 0, 0))
+tab_key(L[3] + 1, (DESK.x + 0.05, DESK.y - 0.18, DESK_TOP + 0.1), (-62, 0, 180))
+vis_obj([TAB_SCR["emp_mon"]], L[3] + 2, L[14] + 40)
+for f in range(f0, 2700, 10):
+    rr = random.Random(f)
+    for s in "LR":
+        sx = 1 if s == "L" else -1
+        EMP.hand(f, s, (sx * 0.08 + rr.uniform(-0.01, 0.01), -0.62, DESK_TOP + 0.05 + rr.uniform(0, 0.012)), (0, -1, -0.4), (0, 0, -1), pose="relaxed",
+                 pole_char=(sx * 0.5, 0.2, DESK_TOP + 0.2))
+EMP.spine(f0, flex=14, head=(18, 0)); EMP.spine(2700, flex=8, head=(-4, 0)); EMP.face(2705, smile=0.45, brow=0.2)
+EMP.blink(f0, L[21], seed=18)
+# camera: steadicam behind him through the door, then a whip-orbit to the front, low, desk edge in the foreground
+ck(f0, (109.6, 0.4, 1.55), (106.5, -0.3, 1.4), 28)
+ck(2620, (105.2, -1.9, 1.5), (101.8, -0.6, 1.3), 28)
+ck(2690, (102.2, -2.0, 1.2), (100.4, -0.3, 1.25), 26)
+ck(2712, (101.45, 0.55, 1.05), (100.4, -0.72, 1.4), 24)
+ck(f1, (101.35, 0.65, 1.0), (100.4, -0.7, 1.42), 26)
+
+# ================================================================== S12  THE CONTRACT  2760-3259
+f0, f1 = L[14], L[19] - 1
+TPOS = Vector((DESK.x + 0.18, DESK.y - 0.05, DESK_TOP + 0.007))
+tab_key(f0 + 10, TAB_FLAT[0], (0, 0, 0)); tab_key(f0 + 55, TPOS, (0, 0, 180))
+EMP.hand(f0 + 10, "R", (-0.02, -0.64, DESK_TOP + 0.035), (0, -1, -0.2), (0, 0, -1), pose="flat_palm", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
+tp_c = world_to_char(EMP, TPOS + Vector((0, 0.13, 0.03))) if False else None
+EMP.stand  # (EMP stays seated)
+EMP.sit(f0 + 55, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=22)
+EMP.hand(f0 + 55, "R", (-0.20, -0.86, DESK_TOP + 0.035), (0, -1, -0.2), (0, 0, -1), pose="flat_palm", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
+EMP.hand(f0 + 70, "R", (-0.22, -0.80, DESK_TOP + 0.09), (0, -1, -0.4), (0, 0, -1), pose="relaxed", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
+EMP.hand(f0 + 10, "L", (0.2, -0.55, DESK_TOP + 0.05), (0, -1, -0.15), (0, 0, -1), pose="relaxed", pole_char=(0.6, 0.2, DESK_TOP + 0.2))
+for nm, a_, b_ in (("emp_mon", 1, 2819), ("contract_0", 2820, 3030), ("contract_1", 3031, 3064), ("contract_2", 3065, 3114), ("contract_3", 3115, 3210), ("contract_4", 3211, L[20] + 20)):
+    if nm != "emp_mon": vis_obj([TAB_SCR[nm]], a_, b_)
+vis_obj([TAB_SCR["emp_mon"]], L[3] + 2, 2819)
+bpy.context.view_layer.update()
+# row taps: index fingertip just above the row, one per noun
+rows_y = [0.055, 0.020, -0.015, -0.05]  # tablet-local y of the rows (screen 0.21 tall)
+for k, (ft, icon) in enumerate(((3031, "icon_face"), (3065, "icon_wave"), (3115, "icon_print"), (3211, "icon_id"))):
+    S.frame_set(ft)
+    rw = tablet.matrix_world @ Vector((0.06, rows_y[k], 0.004))
+    pc = world_to_char(EMP, rw)
+    EMP.hand(ft - 12, "R", (pc.x, pc.y + 0.06, pc.z + 0.10), (0, -1, -0.9), (0, 0.3, -1), pose="point", pole_char=(-0.5, 0.2, DESK_TOP + 0.3))
+    EMP.hand(ft - 2, "R", (pc.x, pc.y + 0.06, pc.z + 0.075), (0, -1, -0.9), (0, 0.3, -1), pose="point", pole_char=(-0.5, 0.2, DESK_TOP + 0.3))
+    EMP.hand(ft + 8, "R", (pc.x, pc.y + 0.06, pc.z + 0.11), (0, -1, -0.9), (0, 0.3, -1), pose="point", pole_char=(-0.5, 0.2, DESK_TOP + 0.3))
+    ic = ICON[icon]; tw = tablet.matrix_world @ Vector((-0.08, rows_y[k], 0.02))
+    ic.location = tw; ic.rotation_euler = (R_(70), 0, 0); ic.scale = (0.3, 0.3, 0.3)
+    ic.keyframe_insert("location", frame=ft); ic.keyframe_insert("scale", frame=ft)
+    ic.location = tw + Vector((-0.25 + 0.17 * k, 0.55, 0.55)); ic.scale = (1, 1, 1)
+    ic.keyframe_insert("location", frame=ft + 30); ic.keyframe_insert("scale", frame=ft + 30)
+    ic.location = tw + Vector((-0.3 + 0.18 * k, 0.75, 0.62)); ic.keyframe_insert("location", frame=L[19] + 60)
+    vis_obj([ic], ft, L[19] + 60)
+for f, sm, br in ((f0, 0.3, 0.1), (2900, 0.45, 0.3), (3100, 0.5, 0.2), (f1, 0.55, 0.4)):
+    EMP.face(f, smile=sm, brow=br); EMP.spine(f, flex=20, head=(24, 0))
+# LEAD: anger draining to disbelief, hands still on the desk, eyes on each icon
+LEAD.stand(f0, LV, 180, crouch=0.05, flex=22)
+for f, hd, sm, br, jw in ((f0, (10, 0), -0.8, -0.9, 0.2), (2900, (24, 0), -0.6, -0.4, 0.1), (3040, (14, -8), -0.5, 0.4, 0.3), (3080, (10, 6), -0.6, 0.6, 0.35),
+                          (3130, (6, -10), -0.7, 0.8, 0.4), (3220, (2, 4), -0.8, 1.0, 0.5), (f1, (4, 0), -0.8, 1.0, 0.5)):
+    LEAD.spine(f, flex=18, head=hd); LEAD.face(f, smile=sm, brow=br, jaw=jw)
+LEAD.blink(f0, f1, seed=19)
+# camera: top-down 45 deg over the desk, four stepped push-ins
+for f, h, lens in ((f0, 2.5, 28), (3000, 2.25, 30), (3045, 2.05, 32), (3095, 1.9, 34), (3190, 1.75, 36), (f1, 1.7, 36)):
+    ck(f, (DESK.x + 0.15 + 0.1 * math.sin(f / 90), DESK.y - 1.25, h), (DESK.x + 0.15, DESK.y + 0.05, DESK_TOP + 0.1), lens)
+
+# ================================================================== S13  "I'M THE ORIGINAL"  3260-3541
+f0, f1 = L[19], L[20] - 1
+# LEAD snatches the tablet in a two-hand grip, lifts and shakes it, slaps it down, then points at his own chest
+def tab_world(f, loc, rot):
+    tab_key(f, loc, rot)
+
+
+tab_world(f0 + 10, TPOS, (0, 0, 180))
+LEAD.stand(f0, LV, 180, crouch=0.05, flex=22)
+TL = [(f0 + 28, Vector((LV.x, LV.y + 0.36, 1.18)), (75, 0, 180)), (3320, Vector((LV.x, LV.y + 0.40, 1.28)), (78, 0, 186)), (3335, Vector((LV.x + 0.03, LV.y + 0.40, 1.30)), (78, 0, 174)),
+      (3350, Vector((LV.x - 0.03, LV.y + 0.40, 1.28)), (80, 0, 186)), (3365, Vector((LV.x, LV.y + 0.40, 1.29)), (78, 0, 180)), (3420, Vector((LV.x, LV.y + 0.42, 1.25)), (76, 0, 180)),
+      (3445, TPOS, (0, 0, 180))]
+for f, loc, rot in TL:
+    tab_world(f, loc, rot)
+bpy.context.view_layer.update()
+for f, loc, rot in [(f0 + 10, TPOS, (0, 0, 180))] + TL:
+    S.frame_set(f); M = tablet.matrix_world
+    for s, ex in (("L", 1), ("R", -1)):
+        sx = 1 if s == "L" else -1
+        edge = M @ Vector((ex * (TAB_W / 2 + 0.012), -0.02, -0.004))
+        pc = world_to_char(LEAD, edge)
+        LEAD.hand(f, s, (pc.x + sx * 0.02, pc.y + 0.03, pc.z - 0.01), (-sx * 0.6, -0.5, 0.3), (-sx, 0, 0.2), pose="wrap_grip", pole_char=(sx * 0.6, 0.25, 0.9))
+LEAD.stand(3290, LV, 180, crouch=0.0, flex=4); LEAD.spine(3290, flex=4, head=(-4, 0))
+LEAD.talk(3300, 3520, amp=0.8, seed=22, base=dict(smile=-0.9, brow=-1.0))
+for f in (3330, 3360, 3390):
+    LEAD.spine(f, flex=2, twist=(6 if f % 60 else -6), head=(-6, 10 if f % 60 else -10))
+# drop the tablet, point at his own chest on "original" (fingertip 4 cm off the tee)
+LEAD.arms_idle(3462, sides="L")
+LEAD.hand(3478, "R", (-0.02, -0.26, 1.28), (0.35, 0.9, -0.1), (0, 0, -1), pose="point", pole_char=(-0.6, -0.1, 1.0))
+LEAD.hand(3500, "R", (-0.02, -0.25, 1.29), (0.35, 0.9, -0.1), (0, 0, -1), pose="point", pole_char=(-0.6, -0.1, 1.0))
+LEAD.spine(3478, flex=-6, head=(-10, 0)); LEAD.arms_idle(3530, sides="R")
+LEAD.blink(f0, f1, seed=20)
+EMP.sit(3300, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=-4); EMP.spine(3300, flex=-6, head=(-6, 0)); EMP.face(3300, smile=0.6, brow=0.5)
+desk_hands(EMP, 3300)
+bpy.context.view_layer.update()
+bc = world_to_char(EMP, btn.location)
+EMP.hand(3505, "R", (bc.x, bc.y + 0.06, bc.z + 0.09), (0, -1, -0.9), (0, 0.3, -1), pose="point", pole_char=(-0.5, 0.2, DESK_TOP + 0.3))
+EMP.hand(3515, "R", (bc.x, bc.y + 0.06, bc.z + 0.07), (0, -1, -0.9), (0, 0.3, -1), pose="point", pole_char=(-0.5, 0.2, DESK_TOP + 0.3))
+EMP.hand(3535, "R", (bc.x, bc.y + 0.06, bc.z + 0.12), (0, -1, -0.9), (0, 0.3, -1), pose="point", pole_char=(-0.5, 0.2, DESK_TOP + 0.3))
+EMP.sit(3510, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=10)
+lm_ = lock_led.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+lm_.default_value = 0; lm_.keyframe_insert("default_value", frame=3516); lm_.default_value = 25; lm_.keyframe_insert("default_value", frame=3520)
+ck(f0, (DESK.x + 0.9, DESK.y + 0.65, 0.95), (LV.x, LV.y, 1.35), 24)
+ck(3400, (DESK.x + 0.55, DESK.y + 0.9, 1.15), (LV.x, LV.y, 1.45), 26)
+ck(3480, (DESK.x - 0.1, DESK.y + 0.85, 1.25), (LV.x, LV.y, 1.45), 28)
+ck(f1, (DESK.x + 1.5, DESK.y + 0.4, 1.5), (106.0, -0.4, 1.2), 26)
+
+# ================================================================== S14  FACE SCAN: IDENTITY NOT RECOGNIZED  3542-3916
+f0, f1 = L[20], L[23] - 1
+door_key(f0 - 5, False); door_key(f0 + 15, True); door_key(3700, True); door_key(3740, False)
+G1P, G2P = Vector((99.75, -1.45)), Vector((101.2, -1.5))
+for g, st, en, sd in ((G1, (107.8, -0.35), G1P, 23), (G2, (108.3, 0.35), G2P, 24)):
+    g.vis(f0 - 10, L[37] - 1)
+    g.walk([st, (104.5, -1.0), en], f0 + 8, 3655, stride=0.82)
+    g.stand(3662, en, yaw_to(en, LV)); g.arms_idle(3662)
+    g.face(f0, smile=0.0, brow=-0.3); g.blink(f0, L[37], seed=sd)
+# G1 lifts the handheld scanner (lens ring) to LEAD's face
+scanner = cyl("Scanner_ring", 0.07, 0.03, (0, 0, -40), m=M_PLASTIC, verts=32, bevel=0.008, rot=(90, 0, 0))
+lens_ring = cyl("Scanner_glow", 0.05, 0.034, (0, 0, 0), m=mat("ScanGlow", (0.1, 0.9, 1), emit=(0.2, 0.95, 1), estr=6), verts=32); lens_ring.parent = scanner
+handle = box("Scanner_handle", (0.035, 0.035, 0.13), (0, -0.0, -0.09), m=M_PLASTIC, bevel=0.008); handle.parent = scanner
+LEAD.stand(3600, LV, 180, crouch=0.0, flex=2); LEAD.arms_idle(3560)
+LEAD.walk([LV, (LV.x + 0.01, LV.y - 0.01)], 3640, 3660, stride=0.3, arms=False, yaw_fn=lambda f: 180 + (-48) * smooth((f - 3640) / 20))
+LEAD.stand(3662, LV, 132); LEAD.arms_idle(3662)
+for f, hd, sm, br, sq, jw in ((3560, (0, 20), -0.6, -0.6, 0.0, 0.1), (3662, (-2, 0), -0.6, -0.4, 0.0, 0.1), (3700, (-4, -6), -0.5, -0.2, 0.9, 0.1),
+                              (3790, (-6, 0), -0.8, 1.0, 0.0, 0.5), (3850, (-8, -4), -0.9, 1.0, 0.0, 0.45), (f1, (-6, 0), -0.9, 0.9, 0.0, 0.3)):
+    LEAD.spine(f, flex=0, head=hd); LEAD.face(f, smile=sm, brow=br, squint=sq, jaw=jw)
+LEAD.blink(f0, f1, seed=25)
+G1.hand(3690, "R", (-0.08, -0.42, 1.48), (0, 0, 1), (1, 0, 0), pose="power_fist", pole_char=(-0.6, 0.2, 1.1))
+G1.hand(3780, "R", (-0.08, -0.40, 1.46), (0, 0, 1), (1, 0, 0), pose="power_fist", pole_char=(-0.6, 0.2, 1.1))
+G1.hand(3830, "R", (-0.20, -0.14, 1.0), (0, -0.2, -1), (1, 0, 0), pose="power_fist")
+scan_line = plane("Scan_line", 0.3, 0.012, (0, 0, -40), m=mat("ScanLine", (0.2, 1, 1), emit=(0.2, 1, 1), estr=12)); scan_line.visible_shadow = False
+# red holo panel above LEAD's head (top third of frame)
+S.frame_set(3790); bpy.context.view_layer.update()
+hd_w = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
+panel_red.location = hd_w + Vector((0.12, -0.25, 0.42)); panel_red.rotation_euler = (Vector((101.3, -1.95, 1.75)) - panel_red.location).to_track_quat('Z', 'Y').to_euler()
+panel_red.scale = (0.2, 0.2, 0.2); panel_red.keyframe_insert("scale", frame=3790)
+panel_red.scale = (1, 1, 1); panel_red.keyframe_insert("scale", frame=3798)
+vis_obj([panel_red], 3790, 3916)
+ck(f0, (106.8, -2.6, 1.7), (102.0, -0.4, 1.3), 24)
+ck(3662, (102.6, -3.2, 1.55), (100.5, -0.8, 1.45), 26)
+ck(3760, (101.6, -2.2, 1.6), (100.45, -0.7, 1.7), 30)
+ck(3800, (101.3, -1.95, 1.75), (100.4, -0.68, 1.95), 30)
+ck(f1, (101.2, -1.8, 1.7), (100.6, -0.2, 1.7), 30)
+
+# ================================================================== S15  THUMB: FINGERPRINT INVALID  3917-4143
+f0, f1 = L[23], L[25] - 1
+LP = Vector((PAD.x - 0.05, PAD.y - 0.52))
+LEAD.walk([LV, LP], f0 + 4, 3960, stride=0.55)
+LEAD.stand(3966, LP, 180); LEAD.arms_idle(3966, sides="L")
+pc = world_to_char(LEAD, Vector((PAD.x - 0.02, PAD.y - 0.07, PAD.z)))
+LEAD.hand(3975, "R", (pc.x + 0.03, pc.y + 0.06, pc.z - 0.07), (0, -0.15, 1), (1, 0, 0), pose="flat_palm", pole_char=(-0.5, 0.25, 1.0))
+LEAD.hand(4120, "R", (pc.x + 0.03, pc.y + 0.06, pc.z - 0.07), (0, -0.15, 1), (1, 0, 0), pose="flat_palm", pole_char=(-0.5, 0.25, 1.0))
+LEAD.arms_idle(4140, sides="R")
+LEAD.spine(3975, flex=8, head=(10, 4)); LEAD.face(3975, smile=-0.5, brow=0.3); LEAD.face(4041, smile=-0.9, brow=1.0, jaw=0.4); LEAD.spine(4060, flex=10, head=(-12, 0))
+LEAD.blink(f0, f1, seed=26)
+vis_obj([pad_states[1]], 3985, 4040); vis_obj([pad_states[2]], 4041, L[29]); vis_obj([pad_msg_bad], 4041, L[25] - 1)
+for g, pos_ in ((G1, Vector((100.9, -0.5))), (G2, Vector((102.5, -0.4)))):
+    g.walk([G1P if g is G1 else G2P, pos_], f0 + 20, 3990, stride=0.6)
+    g.stand(3996, pos_, yaw_to(pos_, LP)); g.arms_idle(3996)
+S.frame_set(3990); bpy.context.view_layer.update()
+ck(f0, (101.4, -1.7, 1.55), (101.0, -0.6, 1.4), 28)
+ck(3970, (102.25, 0.25, 1.3), (PAD.x, PAD.y - 0.07, PAD.z), 40)
+ck(4030, (102.15, 0.36, 1.32), (PAD.x, PAD.y - 0.07, PAD.z + 0.05), 45)
+ck(4060, (102.3, 0.15, 1.55), (PAD.x, PAD.y - 0.07, 1.7), 34)
+ck(f1, (102.5, -0.1, 1.45), (101.6, 0.2, 1.2), 30)
+
+# ================================================================== S16  APP, LICENSE, PASSPORT  4144-4668
+f0, f1 = L[25], L[29] - 1
+LEAD.stand(f0, LP, 180); LEAD.spine(f0, flex=10, head=(24, 0))
+HOLD = (-0.02, -0.33, 1.2)
+def hold_r(f, p=HOLD, pose="wrap_grip"):
+    LEAD.hand(f, "R", p, (0.1, -0.4, 1), (0, -1, 0.25), pose=pose, pole_char=(-0.5, 0.25, 1.0))
+LEAD.hand(f0 + 5, "R", (-0.16, -0.1, 0.92), (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
+hold_r(f0 + 30); hold_r(4320)
+LEAD.hand(4335, "R", (-0.16, -0.1, 0.92), (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
+hold_r(4360, pose="pinch"); hold_r(4480, pose="pinch")
+LEAD.hand(4492, "R", (-0.16, -0.1, 0.92), (0, -0.2, -1), (1, 0, 0), pose="pinch")
+for s, x in (("R", -0.13), ("L", 0.13)):
+    LEAD.hand(4515 if s == "R" else 4505, s, (x, -0.33, 1.18), (0, -0.3, 1), (-x * 7, -1, 0.2), pose="pinch", pole_char=(x * 4, 0.25, 1.0))
+    LEAD.hand(4640, s, (x, -0.33, 1.18), (0, -0.3, 1), (-x * 7, -1, 0.2), pose="pinch", pole_char=(x * 4, 0.25, 1.0))
+LEAD.arms_idle(4498, sides="L")
+for f, hd, sm, br, jw in ((f0, (24, 0), -0.7, 0.6, 0.1), (4275, (26, -4), -0.9, 1.0, 0.45), (4330, (10, 20), -0.9, 0.8, 0.3), (4371, (24, 4), -0.8, 0.9, 0.3),
+                          (4420, (26, 0), -1.0, 1.0, 0.5), (4506, (24, 0), -0.9, 1.0, 0.35), (4560, (26, -2), -1.0, 1.0, 0.6), (4650, (-12, 20), -0.8, 1.0, 0.4), (f1, (-14, 24), -0.8, 1.0, 0.4)):
+    LEAD.spine(f, flex=8, head=hd); LEAD.face(f, smile=sm, brow=br, jaw=jw)
+LEAD.blink(f0, f1, seed=27, every=(60, 110))
+G1.walk([Vector((100.9, -0.5)), Vector((101.1, -0.25))], 4290, 4310, stride=0.3); G1.stand(4312, (101.1, -0.25), yaw_to((101.1, -0.25), LP)); G1.arms_idle(4312)
+G2.walk([Vector((102.5, -0.4)), Vector((102.35, -0.15))], 4460, 4480, stride=0.3); G2.stand(4482, (102.35, -0.15), yaw_to((102.35, -0.15), LP)); G2.arms_idle(4482)
+G1.hand(4390, "R", (-0.1, -0.42, 1.3), (0, 0, 1), (1, 0, 0), pose="power_fist", pole_char=(-0.6, 0.2, 1.1))
+G1.hand(4470, "R", (-0.1, -0.42, 1.3), (0, 0, 1), (1, 0, 0), pose="power_fist", pole_char=(-0.6, 0.2, 1.1))
+G1.arms_idle(4500, sides="R")
+lead_phone2, _ = device("Lead_phone2", 0.075, 0.155, 0.009, (0, 0, -40), (0, 0, 0), ui("bankapp_load.png"), strength=1.6)
+screen_states(lead_phone2, "Lead_phone2_app", 0.075, 0.155, 0.009, [ui("bankapp_load.png"), ui("bankapp_bad.png")], [1, 4275], end=4328)
+lic = box("License_card", (0.0856, 0.054, 0.0012), (0, 0, -40), m=M_WHITE, bevel=0.0)
+lic_f = plane("License_face", 0.0856, 0.054, (0, 0, 0.0007), m=mat_img("LIC", ui("license.png"), 0.6, emissive=False)); lic_f.parent = lic
+lic_b = plane("License_bad", 0.0856, 0.054, (0, 0, 0.0009), m=mat_img("LICBAD", ui("license_bad.png"), 1.2)); lic_b.parent = lic
+pas = box("Passport", (0.25, 0.088, 0.008), (0, 0, -40), m=mat("PassCover", (0.45, 0.08, 0.12), rough=0.5), bevel=0.003)
+pas_p = plane("Passport_page", 0.24, 0.085, (0, 0, 0.0045), m=mat_img("PASS", ui("passport_page.png"), 0.7, emissive=False)); pas_p.parent = pas
+el_l = el_ding.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+el_l.default_value = 0; el_l.keyframe_insert("default_value", frame=4640); el_l.default_value = 20; el_l.keyframe_insert("default_value", frame=4645)
+ck(f0, (102.8, 1.3, 1.75), (101.66, 0.5, 1.38), 32)
+ck(4300, (102.75, 1.35, 1.72), (101.66, 0.52, 1.36), 33)
+ck(4371, (102.7, 1.3, 1.75), (101.64, 0.5, 1.38), 34)
+ck(4506, (102.75, 1.25, 1.72), (101.66, 0.5, 1.36), 33)
+ck(4640, (101.0, 0.05, 1.62), (102.8, 3.0, 1.9), 28)
+ck(f1, (100.95, -0.05, 1.58), (103.8, 5.0, 1.5), 28)
+
+# ================================================================== S17  THE ELEVATOR: THE DOUBLE  4669-4948
+f0, f1 = L[29], L[31] - 1
+el_key(f0, False); el_key(f0 + 35, True); el_key(4950, True); el_key(5000, False)
+DBL.vis(f0 - 10, END)
+DBL.stand(f0 - 5, (EL.x, 6.85), 0); DBL.arms_idle(f0 - 5); DBL.spine(f0, flex=-2, head=(14, 0))
+DP = Vector((102.6, 2.3))
+DBL.walk([(EL.x, 6.85), (EL.x - 0.4, 4.6), DP], L[30], 4935, stride=0.78, lean=3)
+DBL.stand(4940, DP, yaw_to(DP, (DESK.x, DESK.y))); DBL.arms_idle(4940)
+DBL.face(f0, smile=0.35, brow=-0.1); DBL.spine(4800, flex=-2, head=(-4, 0)); DBL.blink(f0, L[37], seed=28, every=(150, 260))
+LEAD.stand(f0, LP, 160); LEAD.arms_idle(f0)
+LEAD.face(4700, smile=-0.6, brow=0.8, jaw=0.3); LEAD.face(4800, smile=-1.0, brow=1.0, jaw=0.8); LEAD.face(f1, smile=-1.0, brow=1.0, jaw=0.7)
+LEAD.spine(4700, flex=-2, head=(-12, 18)); LEAD.spine(4800, flex=-4, head=(-8, 14)); LEAD.spine(f1, flex=-4, head=(-4, 26))
+LEAD.blink(f0, f1, seed=29, every=(120, 200))
+cd.dof.use_dof = True; cd.dof.aperture_fstop = 5.6; cd.dof.focus_distance = 3.0
+def focus(f, d):
+    cd.dof.focus_distance = d; cd.dof.keyframe_insert("focus_distance", frame=f)
+focus(f0, 2.5); focus(L[30], 2.5); focus(L[30] + 20, 4.6); focus(f1, 2.6)
+ck(f0, (101.35, -0.15, 1.62), (103.8, 5.5, 1.6), 30)
+ck(L[30], (101.25, -0.05, 1.6), (104.1, 5.0, 1.62), 32)
+ck(4880, (100.8, 0.6, 1.55), (102.8, 2.8, 1.6), 32)
+ck(f1, (100.7, 1.0, 1.55), (102.4, 2.4, 1.62), 34)
+
+# ================================================================== S18  SAME VOICE / PRINTS / NAME -> VERIFIED  4949-5348
+f0, f1 = L[31], L[36] - 1
+EMP.sit(f0 - 30, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=6)
+EMP.stand(f0 + 10, (DESK.x - 0.4, DESK.y + 1.35), 300); EMP.arms_idle(f0 + 10); EMP.face(f0 + 10, smile=0.8, brow=0.5)
+DBL.stand(f0, DP, yaw_to(DP, (DESK.x - 0.4, DESK.y + 1.35)))
+DBL.talk(f0 + 2, f0 + 40, amp=0.45, seed=31, base=dict(smile=0.4))
+DBL.face(f0 + 45, smile=0.45, brow=0.0)
+DN = Vector((PAD.x - 0.03, PAD.y + 0.55))
+DBL.walk([DP, DN], 4975, 5000, stride=0.6)
+DBL.stand(5002, DN, 0)
+pcn = world_to_char(DBL, Vector((PAD.x, PAD.y + 0.07, PAD.z)))
+DBL.hand(5004, "R", (pcn.x, pcn.y + 0.06, pcn.z + 0.02), (0, -1, 0.1), (1, 0, 0), pose="point", pole_char=(-0.5, 0.25, 1.1))
+DBL.hand(5040, "R", (pcn.x, pcn.y + 0.06, pcn.z + 0.02), (0, -1, 0.1), (1, 0, 0), pose="point", pole_char=(-0.5, 0.25, 1.1))
+DBL.arms_idle(5060, sides="R"); DBL.arms_idle(5002, sides="L")
+vis_obj([pad_states_n[3], pad_msg_ok], 5007, 5150)
+vis_obj([emp_mon_name[1]], 5088, L[37])
+DBL.spine(5100, flex=-2, head=(-6, 0)); DBL.face(5160, smile=0.5, brow=0.1)
+# floating icons mirror the contract rows onto the double
+for icon, fa in (("icon_wave", f0), ("icon_print", 5007), ("icon_id", 5088)):
+    ic = ICON[icon]
+    ic.keyframe_insert("location", frame=fa - 1)
+    S.frame_set(fa); bpy.context.view_layer.update()
+    hw = DBL.obj.matrix_world @ DBL.R.PB["head"].head
+    ic.location = hw + Vector((0.35 - 0.3 * ["icon_wave", "icon_print", "icon_id"].index(icon), -0.3, 0.38)); ic.rotation_euler = (R_(90), 0, 0)
+    ic.keyframe_insert("location", frame=fa); ic.keyframe_insert("rotation_euler", frame=fa)
+    vis_obj([ic], fa, 5233)
+# G1 turns the scanner on him; green panel above his head
+G1.stand(5150, (101.1, -0.25), yaw_to((101.1, -0.25), DN))
+G1.hand(5160, "R", (-0.08, -0.45, 1.5), (0, 0, 1), (1, 0, 0), pose="power_fist", pole_char=(-0.6, 0.2, 1.1))
+G1.hand(5230, "R", (-0.08, -0.45, 1.5), (0, 0, 1), (1, 0, 0), pose="power_fist", pole_char=(-0.6, 0.2, 1.1))
+G1.arms_idle(5260, sides="R")
+S.frame_set(5234); bpy.context.view_layer.update()
+hdd = DBL.obj.matrix_world @ DBL.R.PB["head"].head
+panel_grn.location = hdd + Vector((-0.1, 0.25, 0.42)); panel_grn.rotation_euler = (Vector((100.6, 3.2, 1.75)) - panel_grn.location).to_track_quat('Z', 'Y').to_euler()
+panel_grn.scale = (0.2, 0.2, 0.2); panel_grn.keyframe_insert("scale", frame=5234); panel_grn.scale = (1, 1, 1); panel_grn.keyframe_insert("scale", frame=5242)
+vis_obj([panel_grn], 5234, f1)
+LEAD.stand(f0, LP, 160)
+for f, hd in ((f0, (-4, 30)), (4990, (-2, 50)), (5040, (-2, 30)), (5095, (-6, 70)), (5160, (-2, 40)), (5240, (-10, 34)), (f1, (-6, 38))):
+    LEAD.spine(f, flex=-2, head=hd); LEAD.face(f, smile=-0.9, brow=1.0, jaw=0.35 + 0.2 * ((f // 50) % 2))
+LEAD.blink(f0, f1, seed=30, every=(90, 150))
+ck(f0, (100.6, 1.45, 1.6), (102.2, 2.0, 1.65), 32)
+ck(5010, (100.7, 2.3, 1.55), (101.8, 1.5, 1.55), 34)
+ck(5100, (100.4, 2.6, 1.5), (100.8, 1.6, 1.55), 30)
+ck(5180, (100.4, 2.9, 1.65), (101.7, 1.6, 1.85), 28)
+ck(5240, (100.6, 3.2, 1.75), (101.7, 1.45, 2.05), 28)
+ck(f1, (100.8, 3.25, 1.7), (101.6, 1.3, 1.95), 30)
+focus(f0, 2.0); focus(5100, 2.0); focus(5180, 2.1); focus(f1, 2.0)
+
+# ================================================================== S19  DRAGGED AWAY  5349-5642
+f0, f1 = L[36], L[37] - 1
+door_key(f0, False); door_key(5520, True); door_key(5600, True); door_key(5636, False)
+G1.stand(f0 - 40, (100.95, 0.2), yaw_to((100.95, 0.2), (108, 0))); G2.stand(f0 - 40, (102.2, 0.0), yaw_to((102.2, 0.0), (108, 0)))
+LEAD.stand(f0 - 40, (101.55, 0.2), 270 + 25)
+ESC = [(101.55, 0.2), (104.0, -0.05), (107.2, -0.1), (109.3, 0.0)]
+LEAD.walk(ESC, f0, 5610, stride=0.55, backward=True, arms=False, lean=-2)
+for g, off in ((G1, Vector((0.0, -0.42))), (G2, Vector((0.0, 0.42)))):
+    g.walk([Vector(p) + off for p in ESC], f0, 5610, stride=0.62)
+# guards' hands on him: G1 cups his left upper arm, G2 lays a flat palm on his back (followed per frame)
+for f in range(f0, 5612, 3):
+    S.frame_set(f); bpy.context.view_layer.update()
+    ua = LEAD.obj.matrix_world @ LEAD.R.PB["upperarm02.L"].head
+    bk = LEAD.obj.matrix_world @ LEAD.R.PB["spine03"].head
+    fwd_l = Matrix.Rotation(R_(LEAD.yaw if False else 0), 3, 'Z') @ Vector((0, 0, 0))
+    ry = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3() @ Vector((0, 1, 0))
+    g1p = world_to_char(G1, ua + Vector((0, -0.07, -0.02)))
+    G1.hand(f, "R", (g1p.x, g1p.y, g1p.z), (0, 1, -0.3), (0, 0, 1), pose="wrap_grip", pole_char=(-0.55, 0.2, 1.0))
+    g2p = world_to_char(G2, bk + Vector((0, 0.15, 0.05)))
+    G2.hand(f, "L", (g2p.x, g2p.y, g2p.z), (0, -0.2, 1), (0, 1, 0), pose="flat_palm", pole_char=(0.55, 0.2, 1.0))
+for g in (G1, G2):
+    g.arms_idle(5625)
+LEAD.hand(5370, "R", (-0.28, -0.55, 1.42), (-0.2, -1, 0.15), (0.2, 0, -1), pose="open_alarm", pole_char=(-0.7, 0.2, 1.2))
+LEAD.hand(5500, "R", (-0.32, -0.58, 1.45), (-0.2, -1, 0.2), (0.2, 0, -1), pose="open_alarm", pole_char=(-0.7, 0.2, 1.2))
+LEAD.hand(5600, "R", (-0.30, -0.56, 1.42), (-0.2, -1, 0.2), (0.2, 0, -1), pose="open_alarm", pole_char=(-0.7, 0.2, 1.2))
+LEAD.arms_idle(f0, sides="L", out=0.16)
+LEAD.talk(f0 + 10, 5600, amp=1.0, seed=33, base=dict(smile=-1.0, brow=1.0))
+LEAD.spine(f0, flex=6, twist=10, head=(-6, 8)); LEAD.spine(5500, flex=8, twist=14, head=(-4, 10))
+DBL.stand(f0, DN, 270 - 20); DBL.arms_idle(f0); DBL.face(f0, smile=0.25, brow=-0.2); DBL.spine(f0, head=(-2, -10))
+DBL.spine(5500, head=(-2, -20))
+EMP.face(f0, smile=0.5, brow=0.0)
+ck(f0, (100.6, 2.6, 1.15), (102.6, 0.1, 1.45), 28)
+ck(5480, (100.5, 2.7, 1.25), (104.8, -0.1, 1.5), 30)
+ck(f1, (100.4, 2.6, 1.4), (106.5, 0.0, 1.5), 32)
+focus(f0, 2.6); focus(5480, 4.2); focus(f1, 6.0)
+
+# ================================================================== S20  HE SIGNS ANOTHER CONTRACT  5643-5963
+f0, f1 = L[37], L[39] - 1
+for g in (G1, G2, LEAD):
+    g.vis(1, f0 + 2) if g is not LEAD else None
+DBL.stand(f0, DN, 270 - 30); DBL.spine(f0, head=(-2, -24)); DBL.face(f0, smile=0.3, brow=-0.1)
+DBL.walk([DN, (DESK.x + 0.4, DESK.y + 1.55), (DESK.x, DESK.y + 1.12)], 5700, 5760, stride=0.55)
+DBL.sit(5790, (DESK.x, DESK.y + 1.02), 0, SEAT_O, flex=10)
+desk_hands(DBL, 5795)
+EMP.stand(f0, (DESK.x - 0.4, DESK.y + 1.35), 300)
+EMP.walk([(DESK.x - 0.4, DESK.y + 1.35), (DESK.x - 0.85, DESK.y + 0.45)], 5690, 5740, stride=0.5)
+EMP.stand(5745, (DESK.x - 0.85, DESK.y + 0.45), 270 + 15); EMP.arms_idle(5745); EMP.spine(5745, flex=12, head=(10, 0)); EMP.face(5745, smile=0.7, brow=0.3)
+EMP.vis(1, END)
+NEWTAB = Vector((DESK.x, DESK.y + 0.4, DESK_TOP + 0.007))
+tab_key(5700, TPOS, (0, 0, 180)); tab_key(5760, NEWTAB, (0, 0, 0))
+for nm, a_, b_ in (("licnew_0", 5765, 5874), ("licnew_1", 5875, 5919), ("licnew_2", 5920, f1)):
+    vis_obj([TAB_SCR[nm]], a_, b_)
+vis_obj([TAB_SCR["contract_4"]], 3211, 5764)
+S.frame_set(5850); bpy.context.view_layer.update()
+sp = tablet.matrix_world @ Vector((-0.02, -0.07, 0.006))
+for f, dx in ((5830, -0.08), (5845, -0.07), (5862, 0.0), (5878, 0.07), (5895, 0.07)):
+    p = world_to_char(DBL, sp + Vector((dx, 0, 0.03 if f in (5830, 5895) else 0.0)))
+    DBL.hand(f, "R", (p.x, p.y + 0.05, p.z + 0.07), (0, -1, -0.8), (0, 0.4, -1), pose="point", pole_char=(-0.5, 0.1, DESK_TOP + 0.3))
+desk_hands(DBL, 5915)
+sig2 = sig.copy(); link(sig2); sig2.parent = tablet; sig2.data = sig.data.copy()
+sig2.data.materials[0] = sig.data.materials[0].copy(); fd2 = sig2.data.materials[0].node_tree.nodes["FADE"].inputs[1]
+fd2.default_value = 0; fd2.keyframe_insert("default_value", frame=5845); fd2.default_value = 1; fd2.keyframe_insert("default_value", frame=5878)
+vis_obj([sig2], 5845, f1); vis_obj([sig], 652, L[13])
+DBL.face(5900, smile=1.0, brow=0.3); DBL.spine(5900, flex=12, head=(14, 0))
+ck(f0, (101.5, 0.0, 1.62), (101.7, 1.3, 1.7), 34)
+ck(5700, (100.9, -0.4, 1.4), (101.4, 1.4, 1.6), 30)
+ck(5790, (100.9, -0.55, 1.35), (DESK.x, DESK.y + 1.0, 1.25), 30)
+ck(5860, (DESK.x + 0.55, DESK.y - 0.1, 1.2), (DESK.x, DESK.y + 0.45, 0.85), 32)
+bpy.context.view_layer.update(); S.frame_set(5930); bpy.context.view_layer.update()
+lsM = TAB_SCR["licnew_2"].matrix_world; lsn = (lsM.to_3x3() @ Vector((0, 0, 1))).normalized()
+ck(5925, lsM.translation + lsn * 0.4 + Vector((0.0, -0.1, 0)), lsM.translation, 34)
+ck(f1, lsM.translation + lsn * 0.05, lsM.translation + Vector((0.05, -0.02, 0)), 34)
+portal(L[39])
+
+# ================================================================== S21  TO SOMEONE ELSE (LOOP)  5964-6113
+f0, f1 = L[39], END
+STR.vis(1, END)
+STR.sit(f0 - 2, (0, 0), 0, SEAT, flex=4); STR.knee_hands(f0 - 2, SEAT)
+for f, hd, sm, br, sq in ((f0, (-6, 14), 0.7, 0.4, 0.0), (6030, (-10, -16), 0.85, 0.5, 0.3), (6080, (-14, 10), 0.9, 0.6, 0.5), (f1, (-8, 12), 0.8, 0.5, 0.1)):
+    STR.spine(f, flex=3, head=hd); STR.face(f, smile=sm, brow=br, squint=sq)
+STR.blink(f0, f1, seed=40)
+EMP.stand(f0 - 2, (emp_p.x, emp_p.y), emp_y); EMP.arms_idle(f0 - 2); EMP.spine(f0, flex=8, head=(10, 0)); EMP.face(f0, smile=0.4)
+# one holo copy of LEAD's head drifts toward her (stops 30 cm in front of her face)
+hl = HOLOS[0]
+loop_h = link(D.objects.new("Holo_loop", None))
+for ch in hl.children:
+    o = link(D.objects.new(ch.name + "_loop", ch.data)); o.parent = loop_h; o.location = ch.location; o.visible_shadow = False
+loop_h.location = (0.9, -1.3, 1.6); loop_h.scale = (0.6, 0.6, 0.6); loop_h.rotation_euler = (0, 0, R_(200))
+for k_ in ("location", "scale", "rotation_euler"): loop_h.keyframe_insert(k_, frame=f0 + 10)
+STR_HEAD_Z = SEAT + 0.09 + (STR.head_h - STR.H.root_head.z) + 0.05
+loop_h.location = (0.05, -0.33, STR_HEAD_Z); loop_h.scale = (0.95, 0.95, 0.95); loop_h.rotation_euler = (0, 0, R_(180))
+for k_ in ("location", "scale", "rotation_euler"): loop_h.keyframe_insert(k_, frame=f1)
+vis_obj([loop_h] + list(loop_h.children), f0 + 10, f1)
+bpy.context.view_layer.update()
+mon_scr2 = mon_b.children[0]
+mM = mon_scr2.matrix_world; mn = (mM.to_3x3() @ Vector((0, 0, 1))).normalized()
+mon_scr2.data.materials[0] = mat_img("SCR_licnew_2", ui("licnew_2.png"), 1.5) if False else mon_scr2.data.materials[0]
+ck(f0, mM.translation + mn * 0.07, mM.translation, 30)
+ck(f0 + 40, mM.translation + mn * 1.9 + Vector((0, 0, 0.1)), (0.4, -0.5, 1.2), 30)
+orbit(f0 + 60, f1, (0, 0, STR_HEAD_Z), 1.5, 1.25, -40, -12, STR_HEAD_Z - 0.2, STR_HEAD_Z - 0.15, 30, 30, tz0=STR_HEAD_Z - 0.02, tz1=STR_HEAD_Z, step=10)
+
+# ================================================================== props in hands (Child Of the wrist, placed from the hand frame)
+def wrist_frame(actor, s, f):
+    S.frame_set(f); bpy.context.view_layer.update()
+    W = actor.obj.matrix_world @ actor.R.PB["wrist." + s].matrix
+    B = actor.R.PB
+    d = (actor.obj.matrix_world @ B["finger3-1." + s].head - actor.obj.matrix_world @ B["wrist." + s].head).normalized()
+    a = (actor.obj.matrix_world @ B["finger2-1." + s].head - actor.obj.matrix_world @ B["finger5-1." + s].head).normalized()
+    n = d.cross(a) if s == "L" else a.cross(d)
+    return W, d, n.normalized(), a
+
+
+def hold(obj, actor, s, f0, f1, along=0.07, out=0.035, screen_out=True, roll=0.0, prev_parent=None):
+    """prop sits in the palm from f0..f1 (Child Of the wrist bone); hidden otherwise."""
+    W, d, n, a = wrist_frame(actor, s, f0 + 2)
+    p = W.translation + d * along + n * out
+    z = (n if screen_out else -n)
+    y = d
+    x = y.cross(z)
+    Mp = Matrix((x, y, z)).transposed().to_4x4(); Mp.translation = p
+    c = obj.constraints.new('CHILD_OF'); c.target = actor.obj; c.subtarget = "wrist." + s
+    c.inverse_matrix = W.inverted()
+    obj.matrix_basis = Matrix.Identity(4)
+    obj.parent = None
+    obj.matrix_basis = Mp
+    c.influence = 1.0
+    vis_obj([obj] + list(obj.children), f0, f1)
+    return c
+
+
+hold(my_phone, LEAD, "R", 1236, L[7] + 30, along=0.075, out=0.022)
+hold(gphone, G2, "L", 1530, L[8] - 1, along=0.075, out=0.022)
+hold(duffel, DBL, "R", L[9] + 42, 1960, along=0.22, out=0.0)
+hold(lead_phone2, LEAD, "R", L[25] + 18, 4328, along=0.075, out=0.022)
+hold(lic, LEAD, "R", 4345, 4486, along=0.085, out=0.015)
+hold(pas, LEAD, "R", 4512, L[29] + 10, along=0.08, out=0.02)
+hold(scanner, G1, "R", 3672, 3840, along=0.06, out=0.03)
+sc2 = scanner.copy(); link(sc2)
+for ch in scanner.children:
+    c2 = ch.copy(); link(c2); c2.parent = sc2
+sc2.constraints.clear(); hold(sc2, G1, "R", 4385, 4498, along=0.06, out=0.03)
+sc3 = scanner.copy(); link(sc3)
+for ch in scanner.children:
+    c3 = ch.copy(); link(c3); c3.parent = sc3
+sc3.constraints.clear(); hold(sc3, G1, "R", 5155, 5255, along=0.06, out=0.03)
+hold(VSIGN, STR, "L", L[10] - 4, L[11] - 1, along=0.05, out=0.0)
+vis_obj([lic_b], 4400, 4486); vis_obj([lic_f], 4345, 4399)
+# scan line sweeps the face 3700-3780
+S.frame_set(3700); bpy.context.view_layer.update()
+hz = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
+fw = Matrix.Rotation(R_(132), 3, 'Z') @ Vector((0, -1, 0))
+for f, dz in ((3700, 0.14), (3780, -0.08)):
+    scan_line.location = hz + fw * 0.16 + Vector((0, 0, dz)); scan_line.rotation_euler = (R_(90), 0, R_(132))
+    scan_line.keyframe_insert("location", frame=f); scan_line.keyframe_insert("rotation_euler", frame=f)
+vis_obj([scan_line], 3700, 3780)
+
+# ================================================================== micro-motion: nobody is ever static
+for a in A.values():
+    ad_ = a.obj.animation_data
+    if not ad_ or not ad_.action: continue
+    for fc in iter_fcurves(ad_.action):
+        dp = fc.data_path
+        if dp.endswith('rotation_quaternion') and any(b in dp for b in ('"spine02"', '"spine04"', '"neck02"', '"head"')) and fc.array_index in (1, 3):
+            m_ = fc.modifiers.new('NOISE'); m_.scale = 70.0 if '"head"' in dp else 110.0; m_.strength = 0.018 if '"head"' in dp else 0.012
+            m_.phase = rnd.uniform(0, 100); m_.blend_in = 0
+print("SHOTS_DONE")
