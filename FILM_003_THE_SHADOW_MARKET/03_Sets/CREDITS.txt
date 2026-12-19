@@ -1,0 +1,24 @@
+VEYR — The Shadow Market — set asset credits
+=============================================
+
+POLY HAVEN (CC0, https://polyhaven.com) — no attribution required, recorded for provenance
+  Textures (1k, diffuse/normal-GL/roughness): cobblestone_floor_08, red_brick_03, wood_planks_grey,
+    rusty_metal_02, castle_brick_07, plastered_wall_04, wood_table_001
+  HDRIs (1k): moonless_golf, dikhololo_night
+
+SKETCHFAB (CC Attribution 4.0 — credit REQUIRED in film end credits)
+  "Medieval Market Asset Pack" by vmatthew — https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2
+  "Fantasy City Buldings Street Parts Pack" by Scol3D — https://sketchfab.com/3d-models/fantasy-city-buldings-street-parts-pack-4b6cb28bd71d4698ab475d8665863b86
+  "Airship" by Shinsin — https://sketchfab.com/3d-models/airship-7e749c4115af497a85d39265b3a33ae5
+  Downloaded, evaluated, NOT used in final sets (too heavy for the shared 15 GB box / off-style):
+    "City Steampunk Scene" by marrkfb (CC BY), "Victorian Street Lamp" by Discover (CC BY),
+    "Victorian era-inspired modular environment" by Ignacio (CC BY), "The Blackfriar Pub" by artfletch (CC BY)
+
+TRIPO STUDIO (own account, text_to_model; generated for this production)
+  HD v3.1: jewel_shopfront, upper_facade, upper_tower, upper_airship, gold_statue, lower_tenement,
+           market_stall, bakery_counter, shadow_jars, merchant_desk, restaurant_facade
+  Smart Mesh Nexus v2: extraction_machine, golden_lantern
+
+TRIPO (round 3, own account, HD v3.1): limestone_block, palace, viaduct, retaining_wall, brick_factory, linden_tree, tram
+POLY HAVEN (CC0) round 3: large_sandstone_blocks_01, patterned_paving, cliff_side, beige_wall_001, evening_road_01_puresky (HDRI)
+city_gen.py (current wide city) uses NO downloaded assets: all geometry and materials are procedural (FILM_001 lib look/toon).

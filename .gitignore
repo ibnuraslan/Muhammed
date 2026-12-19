@@ -7,3 +7,11 @@ FILM_003_THE_SHADOW_MARKET/02_Characters/raw/
 FILM_003_THE_SHADOW_MARKET/review/panels/
 FILM_003_THE_SHADOW_MARKET/review/panels_v2/
 FILM_003_THE_SHADOW_MARKET/review/look_test/
+
+# FILM_003 sets: regenerable binaries / downloaded assets
+FILM_003_THE_SHADOW_MARKET/03_Sets/*.blend
+FILM_003_THE_SHADOW_MARKET/03_Sets/*.blend1
+FILM_003_THE_SHADOW_MARKET/03_Sets/props/
+FILM_003_THE_SHADOW_MARKET/03_Sets/tex/
+FILM_003_THE_SHADOW_MARKET/03_Sets/assets_dl/
+FILM_003_THE_SHADOW_MARKET/review/sets_final/_city_frames/
