@@ -1,0 +1,11 @@
+# shot  character  pick  (transcript | duration s / shot s | peak dBFS) -- auto-picked
+060  butcher    take3  ("That's Robbery!" | 1.65/3 | -0.5)
+090  baker      take3  ("You're three short." | 2.35/3.5 | -1.6)
+100  mara       take3  ('Come along, darling.' | 1.23/3.5 | -1.5)
+150  merchant   take3  ('first time.' | 0.91/3.5 | -1.2)
+210  merchant   take3  ("You'll feel the cold, everyone does." | 3.63/3.5 | -0.9)  !! no take passed all checks
+220  merchant   take1  ('Pleasure doing business.' | 2.12/3 | -3.6)
+320  pedestrian take3  ('MOVE, BOY!' | 1.65/3 | -1.7)
+340  elias      take1  ('Mama?' | 1.65/2.5 | -5.1)
+360  officer    take3  ('Get down from there!' | 1.57/2 | -0.5)
+530  mara       take2  ('Darling...' | 2.12/6 | -2.9)
