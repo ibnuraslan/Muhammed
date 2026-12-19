@@ -49,7 +49,7 @@ def building(x0, y, bays, floors, facing=0, shop=None, col_tint=None):
 
 # ================================================================== BOOTH  (0,0)  S1 + S21
 B0 = Vector((0, 0, 0))
-floor = cyl("Booth_floor", 9.0, 0.02, (0, 0, -0.01), m=mat("StudioFloor", (0.78, 0.86, 0.88), rough=0.35), verts=96)
+floor = cyl("Booth_floor", 9.0, 0.02, (0, 0, -0.01), m=mat("StudioFloor", (0.35, 0.62, 0.66), rough=0.35), verts=96)
 plat = cyl("Booth_platform", 2.3, 0.12, (0, 0, 0.06), m=M_WHITE, verts=96, bevel=0.02)
 ringm = mat("TealLight", (0.1, 0.8, 0.85), emit=(0.15, 0.9, 1.0), estr=4.0)
 bpy.ops.mesh.primitive_torus_add(major_radius=2.32, minor_radius=0.025, location=(0, 0, 0.125), major_segments=128, minor_segments=8)
@@ -78,7 +78,7 @@ for i, p in enumerate(cam_pts):
     fl.visible_diffuse = fl.visible_glossy = True
     BOOTH_FLASH.append(fl)
 for k, (pos, tg) in enumerate((((2.6, -2.2, 2.2), (0, 0, 1.2)), ((-2.6, -2.0, 2.0), (0, 0, 1.2)), ((0.0, 3.0, 2.6), (0, 0, 1.3)))):
-    area("Booth_soft%d" % k, pos, tg, 420, size=1.6)
+    area("Booth_soft%d" % k, pos, tg, 230, size=1.8)
 
 stool = ph("metal_stool_02", (0, 0, 0.12), 0, 1.45)
 # control desk + monitor (portal screen) to the sitter's front-right

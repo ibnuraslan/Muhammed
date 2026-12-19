@@ -51,11 +51,14 @@ ho = hn.nodes.new("ShaderNodeOutputMaterial"); he = hn.nodes.new("ShaderNodeEmis
 lw = hn.nodes.new("ShaderNodeLayerWeight"); lw.inputs[0].default_value = 0.3
 ad = hn.nodes.new("ShaderNodeMath"); ad.operation = 'ADD'; ad.inputs[1].default_value = 0.25; hn.links.new(lw.outputs["Facing"], ad.inputs[0])
 ht = hn.nodes.new("ShaderNodeBsdfTransparent"); hm = hn.nodes.new("ShaderNodeMixShader")
-hn.links.new(ad.outputs[0], hm.inputs[0]); hn.links.new(ht.outputs[0], hm.inputs[1]); hn.links.new(he.outputs[0], hm.inputs[2]); hn.links.new(hm.outputs[0], ho.inputs[0])
+geo = hn.nodes.new("ShaderNodeNewGeometry"); inv = hn.nodes.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+hn.links.new(geo.outputs["Backfacing"], inv.inputs[1])
+mfac = hn.nodes.new("ShaderNodeMath"); mfac.operation = 'MULTIPLY'; hn.links.new(ad.outputs[0], mfac.inputs[0]); hn.links.new(inv.outputs[0], mfac.inputs[1])
+hn.links.new(mfac.outputs[0], hm.inputs[0]); hn.links.new(ht.outputs[0], hm.inputs[1]); hn.links.new(he.outputs[0], hm.inputs[2]); hn.links.new(hm.outputs[0], ho.inputs[0])
 dg = bpy.context.evaluated_depsgraph_get()
 head_parts = []
 for o in LEAD.objs:
-    if o.type == 'MESH' and (o.name.endswith(".body") or "short" in o.name or "eyebrow" in o.name):
+    if o.type == 'MESH' and (o.name.endswith(".body") or "short" in o.name or "eyebrow" in o.name or "high-poly" in o.name):
         me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
         me.transform(o.matrix_world)
         import bmesh as _bm2
@@ -76,9 +79,10 @@ c0 = Vector(PARK["LEAD"]) .to_3d(); c0.z = LEAD.head_h - 0.02
 for k, root in enumerate(HOLOS):
     for ch in root.children: ch.location = -c0
     fa = 60 + k * 14
-    ang = R_(k * 137.5); rr = 0.75 + 0.15 * (k % 3); zz = 1.45 + 0.18 * (k % 4)
+    ang = R_(150 + k * 30); rr = 0.85 + 0.12 * (k % 3); zz = 1.85 + 0.14 * (k % 3)
     root.rotation_euler = (0, 0, ang + R_(180))
-    root.location = (0, 0, 1.3); root.scale = (0.3, 0.3, 0.3)
+    sp = cam_pts[(k * 3) % len(cam_pts)]
+    root.location = (sp.x * 0.8, sp.y * 0.8 if sp.y > -0.5 else 0.6, max(1.8, sp.z * 0.8)); root.scale = (0.3, 0.3, 0.3)
     root.keyframe_insert("location", frame=fa); root.keyframe_insert("scale", frame=fa); root.keyframe_insert("rotation_euler", frame=fa)
     root.location = (rr * math.sin(ang), -rr * math.cos(ang), zz); root.scale = (0.85, 0.85, 0.85)
     root.keyframe_insert("location", frame=fa + 40); root.keyframe_insert("scale", frame=fa + 40)

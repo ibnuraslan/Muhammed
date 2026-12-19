@@ -26,8 +26,8 @@ LEAD.face(f0, smile=-0.8, brow=-1.0, jaw=0.15); LEAD.face(2700, smile=-0.9, brow
 # palms slap flat on the desk edge, lean in
 for s in "LR":
     sx = 1 if s == "L" else -1
-    LEAD.hand(2712, s, (sx * 0.24, -0.42, DESK_TOP + 0.035), (0, -1, -0.12), (0, 0, -1), pose="flat_palm", pole_char=(sx * 0.65, 0.2, DESK_TOP + 0.35))
-    LEAD.hand(f1, s, (sx * 0.24, -0.42, DESK_TOP + 0.035), (0, -1, -0.12), (0, 0, -1), pose="flat_palm", pole_char=(sx * 0.65, 0.2, DESK_TOP + 0.35))
+    LEAD.hand(2712, s, (sx * 0.36, -0.40, DESK_TOP + 0.035), (sx * 0.2, -1, -0.12), (0, 0, -1), pose="flat_palm", pole_char=(sx * 0.75, 0.2, DESK_TOP + 0.35))
+    LEAD.hand(f1, s, (sx * 0.36, -0.40, DESK_TOP + 0.035), (sx * 0.2, -1, -0.12), (0, 0, -1), pose="flat_palm", pole_char=(sx * 0.75, 0.2, DESK_TOP + 0.35))
 LEAD.stand(2716, LV, 180, crouch=0.06, flex=24); LEAD.spine(2716, flex=16, head=(-6, 0))
 LEAD.talk(2716, f1, amp=0.75, seed=21, base=dict(smile=-0.9, brow=-1.0))
 LEAD.blink(f0, f1, seed=17)
@@ -57,7 +57,7 @@ ck(f1, (101.35, 0.65, 1.0), (100.4, -0.7, 1.42), 26)
 
 # ================================================================== S12  THE CONTRACT  2760-3259
 f0, f1 = L[14], L[19] - 1
-TPOS = Vector((DESK.x + 0.18, DESK.y - 0.05, DESK_TOP + 0.007))
+TPOS = Vector((DESK.x + 0.05, DESK.y + 0.24, DESK_TOP + 0.007))
 tab_key(f0 + 10, TAB_FLAT[0], (0, 0, 0)); tab_key(f0 + 55, TPOS, (0, 0, 180))
 EMP.hand(f0 + 10, "R", (-0.02, -0.64, DESK_TOP + 0.035), (0, -1, -0.2), (0, 0, -1), pose="flat_palm", pole_char=(-0.5, 0.2, DESK_TOP + 0.25))
 tp_c = world_to_char(EMP, TPOS + Vector((0, 0.13, 0.03))) if False else None
@@ -95,8 +95,8 @@ for f, hd, sm, br, jw in ((f0, (10, 0), -0.8, -0.9, 0.2), (2900, (24, 0), -0.6, 
     LEAD.spine(f, flex=18, head=hd); LEAD.face(f, smile=sm, brow=br, jaw=jw)
 LEAD.blink(f0, f1, seed=19)
 # camera: top-down 45 deg over the desk, four stepped push-ins
-for f, h, lens in ((f0, 2.5, 28), (3000, 2.25, 30), (3045, 2.05, 32), (3095, 1.9, 34), (3190, 1.75, 36), (f1, 1.7, 36)):
-    ck(f, (DESK.x + 0.15 + 0.1 * math.sin(f / 90), DESK.y - 1.25, h), (DESK.x + 0.15, DESK.y + 0.05, DESK_TOP + 0.1), lens)
+for f, h, lens in ((f0, 2.25, 28), (3000, 2.05, 30), (3045, 1.95, 32), (3095, 1.88, 34), (3190, 1.8, 36), (f1, 1.78, 36)):
+    ck(f, (DESK.x + 0.95 + 0.05 * math.sin(f / 90), DESK.y - 0.55, h), (TPOS.x, TPOS.y, DESK_TOP + 0.05), lens)
 
 # ================================================================== S13  "I'M THE ORIGINAL"  3260-3541
 f0, f1 = L[19], L[20] - 1
@@ -206,8 +206,10 @@ ck(f1, (102.5, -0.1, 1.45), (101.6, 0.2, 1.2), 30)
 
 # ================================================================== S16  APP, LICENSE, PASSPORT  4144-4668
 f0, f1 = L[25], L[29] - 1
-LEAD.stand(f0, LP, 180); LEAD.spine(f0, flex=10, head=(24, 0))
-HOLD = (-0.02, -0.33, 1.2)
+LP2 = Vector((101.3, 0.0))
+LEAD.walk([LP, LP2], f0, f0 + 22, stride=0.45, backward=True, arms=False)
+LEAD.stand(f0 + 24, LP2, 220); LEAD.spine(f0, flex=10, head=(24, 0))
+HOLD = (-0.04, -0.32, 1.3)
 def hold_r(f, p=HOLD, pose="wrap_grip"):
     LEAD.hand(f, "R", p, (0.1, -0.4, 1), (0, -1, 0.25), pose=pose, pole_char=(-0.5, 0.25, 1.0))
 LEAD.hand(f0 + 5, "R", (-0.16, -0.1, 0.92), (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
@@ -216,15 +218,16 @@ LEAD.hand(4335, "R", (-0.16, -0.1, 0.92), (0, -0.2, -1), (1, 0, 0), pose="wrap_g
 hold_r(4360, pose="pinch"); hold_r(4480, pose="pinch")
 LEAD.hand(4492, "R", (-0.16, -0.1, 0.92), (0, -0.2, -1), (1, 0, 0), pose="pinch")
 for s, x in (("R", -0.13), ("L", 0.13)):
-    LEAD.hand(4515 if s == "R" else 4505, s, (x, -0.33, 1.18), (0, -0.3, 1), (-x * 7, -1, 0.2), pose="pinch", pole_char=(x * 4, 0.25, 1.0))
-    LEAD.hand(4640, s, (x, -0.33, 1.18), (0, -0.3, 1), (-x * 7, -1, 0.2), pose="pinch", pole_char=(x * 4, 0.25, 1.0))
+    LEAD.hand(4515 if s == "R" else 4505, s, (x, -0.32, 1.28), (0, -0.3, 1), (-x * 7, -1, 0.2), pose="pinch", pole_char=(x * 4, 0.25, 1.0))
+    LEAD.hand(4640, s, (x, -0.32, 1.28), (0, -0.3, 1), (-x * 7, -1, 0.2), pose="pinch", pole_char=(x * 4, 0.25, 1.0))
 LEAD.arms_idle(4498, sides="L")
 for f, hd, sm, br, jw in ((f0, (24, 0), -0.7, 0.6, 0.1), (4275, (26, -4), -0.9, 1.0, 0.45), (4330, (10, 20), -0.9, 0.8, 0.3), (4371, (24, 4), -0.8, 0.9, 0.3),
                           (4420, (26, 0), -1.0, 1.0, 0.5), (4506, (24, 0), -0.9, 1.0, 0.35), (4560, (26, -2), -1.0, 1.0, 0.6), (4650, (-12, 20), -0.8, 1.0, 0.4), (f1, (-14, 24), -0.8, 1.0, 0.4)):
     LEAD.spine(f, flex=8, head=hd); LEAD.face(f, smile=sm, brow=br, jaw=jw)
 LEAD.blink(f0, f1, seed=27, every=(60, 110))
-G1.walk([Vector((100.9, -0.5)), Vector((101.1, -0.25))], 4290, 4310, stride=0.3); G1.stand(4312, (101.1, -0.25), yaw_to((101.1, -0.25), LP)); G1.arms_idle(4312)
-G2.walk([Vector((102.5, -0.4)), Vector((102.35, -0.15))], 4460, 4480, stride=0.3); G2.stand(4482, (102.35, -0.15), yaw_to((102.35, -0.15), LP)); G2.arms_idle(4482)
+LEAD.stand(4642, LP2, 220); LEAD.stand(4664, LP2, 170)
+G1.walk([Vector((100.9, -0.5)), Vector((100.25, -1.05))], 4150, 4180, stride=0.45); G1.stand(4184, (100.25, -1.05), yaw_to((100.25, -1.05), LP2)); G1.arms_idle(4184)
+G2.walk([Vector((102.5, -0.4)), Vector((103.0, -0.65))], 4460, 4480, stride=0.3); G2.stand(4482, (103.0, -0.65), yaw_to((103.0, -0.65), LP2)); G2.arms_idle(4482)
 G1.hand(4390, "R", (-0.1, -0.42, 1.3), (0, 0, 1), (1, 0, 0), pose="power_fist", pole_char=(-0.6, 0.2, 1.1))
 G1.hand(4470, "R", (-0.1, -0.42, 1.3), (0, 0, 1), (1, 0, 0), pose="power_fist", pole_char=(-0.6, 0.2, 1.1))
 G1.arms_idle(4500, sides="R")
@@ -237,12 +240,13 @@ pas = box("Passport", (0.25, 0.088, 0.008), (0, 0, -40), m=mat("PassCover", (0.4
 pas_p = plane("Passport_page", 0.24, 0.085, (0, 0, 0.0045), m=mat_img("PASS", ui("passport_page.png"), 0.7, emissive=False)); pas_p.parent = pas
 el_l = el_ding.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 el_l.default_value = 0; el_l.keyframe_insert("default_value", frame=4640); el_l.default_value = 20; el_l.keyframe_insert("default_value", frame=4645)
-ck(f0, (102.8, 1.3, 1.75), (101.66, 0.5, 1.38), 32)
-ck(4300, (102.75, 1.35, 1.72), (101.66, 0.52, 1.36), 33)
-ck(4371, (102.7, 1.3, 1.75), (101.64, 0.5, 1.38), 34)
-ck(4506, (102.75, 1.25, 1.72), (101.66, 0.5, 1.36), 33)
-ck(4640, (101.0, 0.05, 1.62), (102.8, 3.0, 1.9), 28)
-ck(f1, (100.95, -0.05, 1.58), (103.8, 5.0, 1.5), 28)
+FRONT = ((100.38, 1.1, 1.58), (101.28, 0.02, 1.38))
+SIDE = ((100.45, -0.55, 1.72), (101.05, 0.2, 1.3))
+OTS = ((101.84, -0.13, 1.8), (101.1, 0.27, 1.27))
+for f, (pos, tg), ln in ((f0, FRONT, 30), (4275, FRONT, 32), (4371, FRONT, 33), (4506, FRONT, 32), (4615, FRONT, 30)):
+    ck(f, pos, tg, ln)
+ck(4640, (101.0, -0.65, 1.62), (102.8, 3.0, 1.9), 28)
+ck(f1, (101.05, -0.7, 1.58), (103.8, 5.0, 1.5), 28)
 
 # ================================================================== S17  THE ELEVATOR: THE DOUBLE  4669-4948
 f0, f1 = L[29], L[31] - 1
@@ -253,7 +257,7 @@ DP = Vector((102.6, 2.3))
 DBL.walk([(EL.x, 6.85), (EL.x - 0.4, 4.6), DP], L[30], 4935, stride=0.78, lean=3)
 DBL.stand(4940, DP, yaw_to(DP, (DESK.x, DESK.y))); DBL.arms_idle(4940)
 DBL.face(f0, smile=0.35, brow=-0.1); DBL.spine(4800, flex=-2, head=(-4, 0)); DBL.blink(f0, L[37], seed=28, every=(150, 260))
-LEAD.stand(f0, LP, 160); LEAD.arms_idle(f0)
+LEAD.stand(f0, LP2, 160); LEAD.arms_idle(f0)
 LEAD.face(4700, smile=-0.6, brow=0.8, jaw=0.3); LEAD.face(4800, smile=-1.0, brow=1.0, jaw=0.8); LEAD.face(f1, smile=-1.0, brow=1.0, jaw=0.7)
 LEAD.spine(4700, flex=-2, head=(-12, 18)); LEAD.spine(4800, flex=-4, head=(-8, 14)); LEAD.spine(f1, flex=-4, head=(-4, 26))
 LEAD.blink(f0, f1, seed=29, every=(120, 200))
@@ -261,8 +265,8 @@ cd.dof.use_dof = True; cd.dof.aperture_fstop = 5.6; cd.dof.focus_distance = 3.0
 def focus(f, d):
     cd.dof.focus_distance = d; cd.dof.keyframe_insert("focus_distance", frame=f)
 focus(f0, 2.5); focus(L[30], 2.5); focus(L[30] + 20, 4.6); focus(f1, 2.6)
-ck(f0, (101.35, -0.15, 1.62), (103.8, 5.5, 1.6), 30)
-ck(L[30], (101.25, -0.05, 1.6), (104.1, 5.0, 1.62), 32)
+ck(f0, (101.55, -0.8, 1.66), (103.8, 5.5, 1.6), 30)
+ck(L[30], (101.5, -0.75, 1.64), (104.1, 5.0, 1.62), 32)
 ck(4880, (100.8, 0.6, 1.55), (102.8, 2.8, 1.6), 32)
 ck(f1, (100.7, 1.0, 1.55), (102.4, 2.4, 1.62), 34)
 
@@ -293,7 +297,7 @@ for icon, fa in (("icon_wave", f0), ("icon_print", 5007), ("icon_id", 5088)):
     ic.keyframe_insert("location", frame=fa); ic.keyframe_insert("rotation_euler", frame=fa)
     vis_obj([ic], fa, 5233)
 # G1 turns the scanner on him; green panel above his head
-G1.stand(5150, (101.1, -0.25), yaw_to((101.1, -0.25), DN))
+G1.stand(5150, (100.25, -1.05), yaw_to((100.25, -1.05), DN))
 G1.hand(5160, "R", (-0.08, -0.45, 1.5), (0, 0, 1), (1, 0, 0), pose="power_fist", pole_char=(-0.6, 0.2, 1.1))
 G1.hand(5230, "R", (-0.08, -0.45, 1.5), (0, 0, 1), (1, 0, 0), pose="power_fist", pole_char=(-0.6, 0.2, 1.1))
 G1.arms_idle(5260, sides="R")
@@ -302,7 +306,7 @@ hdd = DBL.obj.matrix_world @ DBL.R.PB["head"].head
 panel_grn.location = hdd + Vector((-0.1, 0.25, 0.42)); panel_grn.rotation_euler = (Vector((100.6, 3.2, 1.75)) - panel_grn.location).to_track_quat('Z', 'Y').to_euler()
 panel_grn.scale = (0.2, 0.2, 0.2); panel_grn.keyframe_insert("scale", frame=5234); panel_grn.scale = (1, 1, 1); panel_grn.keyframe_insert("scale", frame=5242)
 vis_obj([panel_grn], 5234, f1)
-LEAD.stand(f0, LP, 160)
+LEAD.stand(f0, LP2, 160)
 for f, hd in ((f0, (-4, 30)), (4990, (-2, 50)), (5040, (-2, 30)), (5095, (-6, 70)), (5160, (-2, 40)), (5240, (-10, 34)), (f1, (-6, 38))):
     LEAD.spine(f, flex=-2, head=hd); LEAD.face(f, smile=-0.9, brow=1.0, jaw=0.35 + 0.2 * ((f // 50) % 2))
 LEAD.blink(f0, f1, seed=30, every=(90, 150))
@@ -317,9 +321,9 @@ focus(f0, 2.0); focus(5100, 2.0); focus(5180, 2.1); focus(f1, 2.0)
 # ================================================================== S19  DRAGGED AWAY  5349-5642
 f0, f1 = L[36], L[37] - 1
 door_key(f0, False); door_key(5520, True); door_key(5600, True); door_key(5636, False)
-G1.stand(f0 - 40, (100.95, 0.2), yaw_to((100.95, 0.2), (108, 0))); G2.stand(f0 - 40, (102.2, 0.0), yaw_to((102.2, 0.0), (108, 0)))
-LEAD.stand(f0 - 40, (101.55, 0.2), 270 + 25)
-ESC = [(101.55, 0.2), (104.0, -0.05), (107.2, -0.1), (109.3, 0.0)]
+G1.stand(f0 - 40, (101.3, -0.42), yaw_to((101.3, -0.42), (108, 0))); G2.stand(f0 - 40, (101.3, 0.42), yaw_to((101.3, 0.42), (108, 0)))
+LEAD.stand(f0 - 40, (101.3, 0.0), 270 + 25)
+ESC = [(101.3, 0.0), (104.0, -0.05), (107.2, -0.1), (109.3, 0.0)]
 LEAD.walk(ESC, f0, 5610, stride=0.55, backward=True, arms=False, lean=-2)
 for g, off in ((G1, Vector((0.0, -0.42))), (G2, Vector((0.0, 0.42)))):
     g.walk([Vector(p) + off for p in ESC], f0, 5610, stride=0.62)

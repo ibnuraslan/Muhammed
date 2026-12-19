@@ -267,7 +267,29 @@ def vis_obj(objs, f0, f1):
         VIS.setdefault(o.name, []).append((int(f0), int(f1)))
 
 
+def _merge(rngs):
+    rngs = sorted(rngs); merged = []
+    for a_, b_ in rngs:
+        if merged and a_ <= merged[-1][1] + 1: merged[-1][1] = max(merged[-1][1], b_)
+        else: merged.append([a_, b_])
+    return merged
+
+
 def finalize_vis():
+    # a child is never visible while its (registered) parent is hidden
+    for nm in list(VIS.keys()):
+        o = D.objects.get(nm)
+        if o is None: continue
+        p = o.parent
+        while p is not None:
+            if p.name in VIS:
+                pr = _merge(VIS[p.name]); out = []
+                for a0, b0 in _merge(VIS[nm]):
+                    for a1, b1 in pr:
+                        lo, hi = max(a0, a1), min(b0, b1)
+                        if lo <= hi: out.append((lo, hi))
+                VIS[nm] = out if out else [(END + 5, END + 5)]
+            p = p.parent
     for nm, rngs in VIS.items():
         o = D.objects.get(nm)
         if o is None: continue

@@ -31,3 +31,13 @@ Corrected line-start frames are in `scripts/li.py` (LINE_S).
 - Known open items: faces read through MPFB face-bone nudges (anger/shock strong, smiles subtle); LEAD's hair is short02
   (MPFB's only curly hair, afro01, rendered as a blocky helmet — a listed reject); walks are the studio procedural
   planted-foot walk (anim_lib.Human.walk), not CMU mocap.
+
+## 12:06 UTC — preview restarted on the fixed build
+- Fixed after watching the first rendered pages: holo head copies spawned over LEAD's face (now a halo above head height,
+  eyes included, back faces transparent); booth softbox panels removed and booth light −45 %; S12 tablet moved within EMP's
+  reach (he now taps the rows), LEAD's palms off the tablet, camera high from the side; stray phone screen plane in LEAD's hand
+  (child visibility now clipped to its parent); S16 restaged (LEAD steps clear of the kiosk, front camera), G1/G2 moved out of
+  the S16/S17 lens; per-set render culling (only the active set is synced per frame).
+- Packaging pipeline tested: packed .blend = 68 MB (≤95 MB) with textures slimmed to ≤1024 px JPEG/8-bit PNG.
+- Preview: 0 / 3057 frames (restarted 12:05), measured 5.8 s/frame aggregate → ETA ≈ 17:00 UTC.
+- Known: S16 phone/license/passport screens face LEAD (viewer reads his reaction, not the UI); smiles are subtle.
