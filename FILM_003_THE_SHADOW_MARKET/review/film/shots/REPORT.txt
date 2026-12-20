@@ -1,0 +1,45 @@
+VEYR — FILM_003 seq01 — render node B report (shots 060, 070, 080)
+=====================================================================
+
+DELIVERABLES (review/film/shots/)
+  060.mp4   1920x1080  h264 crf 16  24 fps  72 frames (3.0 s)   36 drawings on twos
+  070.mp4   1920x1080  h264 crf 16  24 fps  84 frames (3.5 s)   42 drawings on twos
+  080.mp4   1920x1080  h264 crf 16  24 fps  84 frames (3.5 s)   42 drawings on twos
+  Durations match the seq01 EDL (060 = 3 s, 070/080 = 3.5 s). Video only (the sound mix lives in edit_seq.py).
+
+ENVIRONMENT
+  Blender 5.3.1 (CPU; EEVEE through Mesa llvmpipe — libegl/mesa installed for headless GL).
+  Set: blender -b -P 03_Sets/lower_market.py with TEXMAX=1024 (build 250 s).
+  Carriage: Tripo model 01a29072-… exported as GLB (export_model -> get_model_task -> get_model_export),
+  decoded with `npx @gltf-transform/cli copy` -> 03_Sets/props/carriage_tripo.glb (gitignored). Signed URL not logged.
+  Software EEVEE leaks GPU buffers and segfaults after ~9 frames in one process, so shots render in short runs:
+    07_Animation/render_chunks.sh <shot> --pct 150 --chunk 8      (one Blender process at a time, resumable)
+    07_Animation/encode_shot.sh <shot>
+  Render cost at 1080p: 060 ~110 s/frame, 070 ~45 s/frame, 080 ~55 s/frame.
+
+TEST PASSES (--test, half res, every 6th frame) — what was rejected and fixed in seq01_lower.py
+  080  REJECTED: Mara's hand was the rig's one-bone mitten — a flat pink blob; coins blew out to white discs;
+       no shopkeeper reaction in the shot.
+       FIX: new 07_Animation/hand_lib.py builds real hands (palm with thenar pad, four 3-segment fingers,
+       opposable thumb, fingernails, sleeve) as lofted rings + subdivision; finger poses are shape keys
+       (relax / pinch / open / cup / flat / press) on one topology, the pinch thumb is solved so the pads
+       actually meet the index tip. The mitten hands are removed with a Mask modifier on the hand.* groups.
+       The rig's arms are too short to reach the counter at insert scale, so the hands are placed directly
+       (long sleeves run out of frame toward her shoulders) and Mara's body is hidden from this camera
+       (still casts shadow). New action: Mara counts coins from her cupped left palm onto the counter, one by
+       one and slower each time; the 4th coin is stood on edge and rolls away toward the Baker's side; she
+       reaches after it — and the Baker's flour-dusted hand slaps down flat on it, Mara flinches back.
+       Coins: emission off, roughness up; key light moved so it no longer mirrors into the lens.
+       Camera re-set to an oblique top from Mara's left so her forearm doesn't fill the lens.
+  060  REJECTED: crowd/extras' skin read lilac/purple (sat 0.35 desaturation under cold street light);
+       the shouting Butcher stood just outside the 24 mm frame (NDC x ~1.05).
+       FIX: resaturate_extras() lifts the extras' desaturation to 0.65 for 060-080; Butcher moved to his
+       counter edge (W(1, 17.0, 0.05)) — now in shot, gesturing with the cleaver arm.
+  070  REJECTED: whole frame milky — camera is inside the bakery and the emissive window-glass plane
+       veiled everything. FIX: glass emission x0.15 for this shot; warm bakery key raised above eye level
+       with shadows. Note: Elias's pointed chin at 85 mm is the character's design (checked in rest pose
+       with no face keys), not a deformation.
+  Checked on every final frame set: no black frames (luma scan), no T-poses, no purple skin, hands read
+  as hands. Walkers use the existing procedural walk with foot plants.
+
+COMMITS (branch claude/veyr-render-b): 060 + script fixes, then 070, then 080, then this report.
