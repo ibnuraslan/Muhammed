@@ -829,7 +829,7 @@ def shot_090(sc, test):
     herself.  'You're three short.'  v2: full-body pose-to-pose acting, splined key poses sampled on twos, head leads /
     chest / hips drag, real foot step, loaf locked to the hand while carried."""
     frs = frames("090")
-    bloc = W(-1, 31.6, -0.85, 0.0)
+    bloc = W(-1, 31.6, -1.0, 0.0)
     hide_near(bloc, 0.8)
     bk = hero("baker", 2048, (0.6, 0.78))
     place(bk, bloc, 0)
@@ -862,10 +862,10 @@ def shot_090(sc, test):
     l0 = 1.45
     # ---- timing (s)
     TG, TR, TS0, TS1, TOFF = 0.70, 1.38, 2.02, 2.72, 2.86      # grab, release on counter, slide start/end, hand off
-    cz = COUNTER_Z + 0.068
-    loaf_counter = [(TR, (0.56, -0.04, cz)), (TS0, (0.56, -0.04, cz)), (TS0 + 0.25, (0.49, -0.02, cz)), (TS1, (0.36, 0.02, cz))]
+    cz = COUNTER_Z + 0.0705
+    loaf_counter = [(TR, (0.74, -0.04, cz)), (TS0, (0.74, -0.04, cz)), (TS0 + 0.25, (0.67, -0.02, cz)), (TS1, (0.56, 0.02, cz))]
     loaf_rz = [(TG, 0.0), (1.0, 0.6), (TR, 0.15), (TS1, 0.25)]
-    HOFF = Vector((-0.03, 0.0, 0.065))                           # hand tip sits on the top-back of the loaf
+    HOFF = Vector((-0.05, 0.0, 0.082))                           # hand tip sits on the top-back of the loaf
     K = {
         "head_turn": [(0, 0), (.12, -7), (.30, 42), (.48, 64), (.60, 58), (.78, 50), (.90, 38), (1.05, 4), (1.20, -9), (1.36, -3),
                       (1.48, -16), (1.62, -24), (1.76, -20), (1.92, -2), (2.07, -22), (2.22, -4), (2.38, -15), (2.55, -9),
@@ -879,27 +879,31 @@ def shot_090(sc, test):
         "chest_lean": [(0, 4), (.17, 9), (.45, 0), (.60, -5), (.74, -2), (.86, 8), (1.0, 4), (1.28, 13), (1.42, 19), (1.58, 21),
                        (1.72, 15), (2.0, 15), (2.4, 13), (2.7, 7), (2.95, 3), (3.5, 4)],
         "root": [(0, (0, 0, 0)), (.17, (0.012, -0.02, -0.028)), (.48, (-0.06, 0.05, 0.004)), (.62, (-0.075, 0.055, 0.016)),
-                 (.84, (-0.07, 0.05, -0.034)), (1.0, (-0.03, 0.03, -0.012)), (1.2, (0.03, 0.0, -0.01)), (1.38, (0.06, -0.015, -0.04)),
-                 (1.6, (0.065, -0.01, -0.022)), (1.78, (0.06, -0.005, -0.008)), (2.05, (0.06, 0.0, -0.016)), (2.7, (0.035, 0.01, -0.028)),
-                 (3.0, (0.03, 0.0, -0.006)), (3.5, (0.025, -0.005, -0.01))],
+                 (.84, (-0.07, 0.05, -0.034)), (1.0, (-0.03, 0.03, -0.012)), (1.2, (0.03, 0.0, -0.01)), (1.38, (0.03, -0.015, -0.04)),
+                 (1.6, (0.035, -0.01, -0.022)), (1.78, (0.035, -0.005, -0.008)), (2.05, (0.035, 0.0, -0.016)), (2.7, (0.02, 0.01, -0.028)),
+                 (3.0, (0.02, 0.0, -0.006)), (3.5, (0.015, -0.005, -0.01))],
         # R hand target (local) in the free phases; L hand
-        "handR_pre": [(0, (0.36, -0.2, 1.035)), (.17, (0.32, -0.22, 1.07)), (.40, (-0.12, 0.10, 1.40)),
+        "handR_pre": [(0, (0.42, -0.2, 1.145)), (.17, (0.4, -0.22, 1.16)), (.40, (-0.12, 0.10, 1.40)),
                       (.60, tuple(Vector(loaf_shelf - bloc) + HOFF + Vector((-0.04, 0.02, 0.02)))),
                       (TG, tuple(Vector(loaf_shelf - bloc) + HOFF))],
         "handR_carry": [(TG, tuple(Vector(loaf_shelf - bloc) + HOFF)), (.80, tuple(Vector(loaf_shelf - bloc) + HOFF + Vector((0.03, 0, 0.05)))),
-                        (.90, tuple(Vector(loaf_shelf - bloc) + HOFF + Vector((0.12, -0.02, 0.0)))), (1.06, (-0.05, 0.22, 1.36)),
-                        (1.22, (0.46, 0.08, 1.24)), (TR, tuple(Vector(loaf_counter[0][1]) + HOFF))],
-        "handR_post": [(TOFF, None), (3.05, (0.44, -0.08, 1.16)), (3.25, (0.33, -0.2, 1.05)), (3.5, (0.34, -0.2, 1.04))],
-        "handL": [(0, (0.36, 0.22, 1.035)), (.20, (0.36, 0.22, 1.05)), (.45, (0.05, 0.36, 0.95)), (.65, (-0.12, 0.38, 0.92)),
-                  (.85, (-0.18, 0.36, 0.95)), (1.1, (0.12, 0.30, 0.98)), (1.35, (0.34, 0.24, 1.07)), (1.6, (0.34, 0.22, 1.04)),
-                  (2.1, (0.34, 0.24, 1.04)), (2.6, (0.30, 0.2, 1.035)), (3.5, (0.31, 0.2, 1.035))],
+                        (.90, tuple(Vector(loaf_shelf - bloc) + HOFF + Vector((0.16, -0.06, 0.03)))), (1.06, (0.22, 0.44, 1.42)),
+                        (1.20, (0.56, 0.06, 1.34)), (1.30, (0.70, -0.02, 1.27)), (TR, tuple(Vector(loaf_counter[0][1]) + HOFF))],
+        "handR_post": [(TOFF, None), (3.05, (0.56, -0.1, 1.24)), (3.25, (0.44, -0.2, 1.135)), (3.5, (0.43, -0.2, 1.125))],
+        "handL": [(0, (0.42, 0.22, 1.145)), (.20, (0.42, 0.22, 1.14)), (.45, (0.12, 0.34, 0.86)), (.65, (0.10, 0.36, 0.84)),
+                  (.85, (0.14, 0.14, 0.86)), (1.1, (0.24, 0.18, 1.08)), (1.25, (0.36, 0.26, 1.21)), (1.35, (0.44, 0.24, 1.18)), (1.6, (0.43, 0.22, 1.125)),
+                  (2.1, (0.43, 0.24, 1.125)), (2.6, (0.43, 0.2, 1.125)), (3.5, (0.43, 0.2, 1.125))],
     }
+    import json
+    fixp = os.path.join(HERE, "090_contact_fix.json")         # per-frame hand-on-loaf correction written by --check
+    FIX = {int(k): v for k, v in json.load(open(fixp)).items()} if os.path.exists(fixp) else {}
     lead = {"head_turn": 0.0, "head_nod": 0.0, "head_tilt": 0.0, "chest_turn": 0.0, "chest_lean": 0.0, "hip_yaw": 0.0}
     loafs = []
     last_tip = None
     held_off = None
     for f in frs:
         t = T(f)
+        HF = HOFF + Vector((0, 0, FIX.get(f, 0.0)))
         P = A.base_pose(bk, 0.0)
         br = math.sin(t * 2 * math.pi / 2.4)
         exhale = A.smooth((t - 1.42) / 0.12) * (1 - A.smooth((t - 1.6) / 0.3))
@@ -938,19 +942,29 @@ def shot_090(sc, test):
         elif t < TR:
             hR = _cr(K["handR_carry"], t)
         elif t < TOFF:
-            hR = _cr(loaf_counter, t) + HOFF
+            hR = _cr(loaf_counter, t) + HF
         else:
             kk = list(K["handR_post"]); kk[0] = (TOFF, tuple(_cr(loaf_counter, TOFF) + HOFF))
             hR = _cr(kk, t)
         shR = bk.posed_point(P, "upper_arm.R")
-        P.update(bk.arm_dirs("R", shR, hR, pole=Vector((-0.3, -1, -0.8)) if t < TR else Vector((-0.2, -1, -1))))
-        _, mats = bk.solve(P)
-        tipR = mats["hand.R"] @ Vector((0, bk.len["hand.R"] * 0.92, 0))
+        on_loaf = t >= TG - 0.06 and t < TOFF + 0.08
+        hd = None
+        if on_loaf:                                   # mitten lies flat along the top of the loaf, fingers forward-down
+            hz = hR - shR; hd = Vector((hz.x, hz.y, 0)).normalized() + Vector((0, 0, -0.35))
+        poleR = Vector((-0.3, -1, -0.8)) if t < TR else Vector((-0.3, -1, 0.15))
+        tgt = hR.copy()
+        for _it in range(5):                         # bent wrist: correct the IK target until the tip lands on hR
+            P.update(bk.arm_dirs("R", shR, tgt, pole=poleR, hand_dir=hd))
+            _, mats = bk.solve(P)
+            tipR = mats["hand.R"] @ Vector((0, bk.len["hand.R"] * 0.92, 0))
+            err = hR - tipR
+            if err.length < 0.002: break
+            tgt = tgt + err
         # loaf: on the shelf / locked to the hand / on the counter
         if t < TG:
             lp = Vector(loaf_shelf); lrz = 0.0
         elif t < TR:
-            lp = bk.ob.matrix_world @ (tipR - HOFF); lrz = _cr(loaf_rz, t)
+            lp = bk.ob.matrix_world @ (tipR - HF); lrz = _cr(loaf_rz, t)
             lp.z = max(lp.z, cz) if t > 1.25 else lp.z
         else:
             lp = bk.ob.matrix_world @ _cr(loaf_counter, t)
@@ -962,12 +976,12 @@ def shot_090(sc, test):
         A.key_obj(lo, f, loc=lp - Vector((0, 0, 0.072 * sq)), rot=(0, 0, lrz))
         # ---- L arm: swings back as she turns, joins the carry, rests on the counter
         hL = _cr(K["handL"], t)
-        if 0.84 < t < TR:
-            sup = bk.ob.matrix_world.inverted() @ lp + Vector((0.0, 0.15, -0.01))
+        if False:                                    # L-hand support removed: it intersected the loaf (QA)
+            sup = bk.ob.matrix_world.inverted() @ lp + Vector((0.0, 0.05, -0.115))
             w = A.smooth((t - 0.84) / 0.12) * (1 - A.smooth((t - TR + 0.14) / 0.14))
             hL = hL.lerp(sup, w)
         shL = bk.posed_point(P, "upper_arm.L")
-        P.update(bk.arm_dirs("L", shL, hL, pole=Vector((-0.3, 1, -0.8))))
+        P.update(bk.arm_dirs("L", shL, hL, pole=Vector((-0.3, 1, -0.8)) if 0.3 < t < 1.3 else Vector((-0.3, 1, 0.15))))
         # ---- face
         face = {"smile": 0.25 * (1 - A.smooth((t - 0.2) / 0.3)) + 0.18 * A.smooth((t - 3.0) / 0.3),
                 "brows_down": 0.25 * A.smooth((t - 0.3) / 0.2) * (1 - A.smooth((t - 1.4) / 0.2)),
@@ -1036,6 +1050,113 @@ def shot_100(sc, test):
         key_cam(cam, f, camp + Vector((0.0, 0.04 * u, 0.0)), eye + Vector((0, 0, -0.06)))
 
 
+# ------------------------------------------------------------------ QA: penetration check (090)
+def _aabb(o):
+    vs = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    return (Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs))),
+            Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs))))
+
+
+def _box_bvh(lo, hi):
+    from mathutils.bvhtree import BVHTree
+    vs = [Vector((x, y, z)) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
+    fs = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    return BVHTree.FromPolygons(vs, fs)
+
+
+def penetration_check_090(sc, frs, out_path, tol=0.01):
+    """per frame: BVHTree overlap of the baker's evaluated (deformed) mesh against the counter (top, body, back lip),
+    the shelf boards/posts, the hero loaf and the shelf loaves; penetration depth = deepest baker vertex inside the
+    obstacle solid (boxes: distance to the nearest face; loaves: ellipsoid radial depth).  Fails above `tol`."""
+    import numpy as np
+    from mathutils.bvhtree import BVHTree
+    side = -1; uh0, uh1 = 26 + 4.5, 26 + 8 - 0.3; cl = uh1 - uh0
+    Wv = lambda u, v, z: W(side, u, v, z)
+    boxes = {}
+    ct = bpy.data.objects.get("Bakery_counter_top")
+    if ct: boxes["counter_top"] = _aabb(ct)
+    c = Wv((uh0 + uh1) / 2, -0.25, COUNTER_Z / 2 - 0.03)
+    boxes["counter_body"] = (c - Vector((0.3, cl / 2, (COUNTER_Z - 0.06) / 2)), c + Vector((0.3, cl / 2, (COUNTER_Z - 0.06) / 2)))
+    c = Wv((uh0 + uh1) / 2, -0.58, COUNTER_Z + 0.03)
+    boxes["counter_lip"] = (c - Vector((0.03, cl / 2, 0.03)), c + Vector((0.03, cl / 2, 0.03)))
+    for o in bpy.data.objects:
+        if o.name.startswith("BakerShelf"): boxes[o.name] = _aabb(o)
+    loaves = [o for o in bpy.data.objects if o.name.startswith("ShelfLoaf_") or o.name == "HeroLoaf"]
+    bk_mesh = bpy.data.objects["baker"]
+    gi_hand = bk_mesh.vertex_groups["hand.R"].index
+    hand_idx = np.array([v.index for v in bk_mesh.data.vertices
+                         if v.groups and max(v.groups, key=lambda g: g.weight).group == gi_hand])
+    gaps = []; gap_tol = 0.015
+    lines = []; worst_all = 0.0; fails = 0
+    for f in frs:
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        ev = bk_mesh.evaluated_get(dg); me = ev.to_mesh()
+        n = len(me.vertices); co = np.empty(n * 3, dtype=np.float64); me.vertices.foreach_get("co", co)
+        M = np.array(ev.matrix_world); P = co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+        bvh = BVHTree.FromPolygons([Vector(p) for p in P], [tuple(p.vertices) for p in me.polygons])
+        ev.to_mesh_clear()
+        hits = []
+        for nm, (lo, hi) in boxes.items():
+            lo_ = np.array(lo); hi_ = np.array(hi)
+            ins = np.all((P > lo_) & (P < hi_), axis=1)
+            d = 0.0
+            if ins.any():
+                Q = P[ins]; d = float(np.max(np.min(np.concatenate([Q - lo_, hi_ - Q], axis=1), axis=1)))
+            ov = len(bvh.overlap(_box_bvh(lo, hi)))
+            if d > 0 or ov: hits.append((d, nm, ov))
+        for o in loaves:
+            Mi = np.array(o.matrix_world.inverted())
+            L_ = (P @ Mi[:3, :3].T + Mi[:3, 3]) / 0.12
+            r = np.linalg.norm(L_, axis=1); ins = r < 1.0
+            d = 0.0
+            if ins.any():
+                semi = 0.12 * min(o.scale)
+                d = float(np.max((1.0 - r[ins]) * semi))
+            if d > 0:
+                gi = int(np.flatnonzero(ins)[np.argmax((1.0 - r[ins]))])
+                vg = bk_mesh.data.vertices[gi].groups
+                gname = bk_mesh.vertex_groups[max(vg, key=lambda g: g.weight).group].name if len(vg) else "?"
+                hits.append((d, f"{o.name}<{gname}>", 0))
+        t = T(f); held = 0.70 <= t <= 2.86
+        if held:
+            o = bpy.data.objects["HeroLoaf"]
+            Mi = np.array(o.matrix_world.inverted()); Sv = np.array(o.scale)
+            Lh = (P[hand_idx] @ Mi[:3, :3].T + Mi[:3, 3]) / 0.12
+            rh = np.linalg.norm(Lh, axis=1); k = int(np.argmin(rh))
+            gap = (rh[k] - 1.0) / rh[k] * float(np.linalg.norm(Sv * Lh[k])) * 0.12
+            if gap > gap_tol: hits.append((gap, "GAP_hand_to_loaf", 0))
+            gaps.append((f, gap))
+        lf = bpy.data.objects.get("HeroLoaf")
+        if lf:
+            lev = lf.evaluated_get(dg); lme = lev.to_mesh()
+            LP = np.array([tuple(lev.matrix_world @ v.co) for v in lme.vertices]); lev.to_mesh_clear()
+            for nm, (lo, hi) in boxes.items():
+                lo_ = np.array(lo); hi_ = np.array(hi)
+                ins = np.all((LP > lo_) & (LP < hi_), axis=1)
+                if ins.any():
+                    Q = LP[ins]; d = float(np.max(np.min(np.concatenate([Q - lo_, hi_ - Q], axis=1), axis=1)))
+                    hits.append((d, "LOAF_in_" + nm, 0))
+        hits.sort(reverse=True)
+        gtxt = f" gap {gaps[-1][1] * 100:+.2f}cm" if gaps and gaps[-1][0] == f else ""
+        worst = hits[0][0] if hits else 0.0
+        pen = max([d for d, nm, _ in hits if not nm.startswith("GAP")] or [0.0])
+        worst_all = max(worst_all, pen); bad = pen > tol or any(nm.startswith("GAP") for _, nm, _ in hits); fails += bad
+        lines.append(f"f{f:03d} {'FAIL' if bad else 'ok  '} max {worst * 100:5.2f} cm{gtxt}  " +
+                     ", ".join(f"{nm} {d * 100:.2f}cm/ov{ov}" for d, nm, ov in hits[:4]))
+    import json
+    fixp = os.path.join(HERE, "090_contact_fix.json")
+    fix = {int(k): v for k, v in json.load(open(fixp)).items()} if os.path.exists(fixp) else {}
+    for f, g in gaps:
+        fix[f] = round(fix.get(f, 0.0) - (g - 0.005), 4)       # aim for 5 mm of air between mitten and crust
+    json.dump({str(k): v for k, v in sorted(fix.items())}, open(fixp, "w"), indent=0)
+    head = (f"PENETRATION + CONTACT CHECK 090: {len(frs)} frames, penetration tol {tol * 100:.1f} cm, hand-loaf gap tol "
+            f"{gap_tol * 100:.1f} cm while held/on loaf (f18-f69), fails {fails}, worst penetration {worst_all * 100:.2f} cm")
+    txt = head + "\n" + "\n".join(lines) + "\n"
+    open(out_path, "w").write(txt); print(txt, flush=True)
+    return fails
+
+
 SHOTS = {"030": shot_030, "040": shot_040, "050": shot_050, "060": shot_060, "070": shot_070, "080": shot_080,
          "090": shot_090, "100": shot_100}
 
@@ -1053,13 +1174,17 @@ if __name__ == "__main__":
     animate_idle_extras(frs)
     atmosphere(shot)
     SHOTS[shot](sc, test)
-    if shot not in ("030", "050", "060"):          # close shots: frozen mid-stride extras in the background walk too
+    if shot not in ("030", "050", "060") and not ("--check" in a and "--norender" in a):          # close shots: frozen mid-stride extras in the background walk too
         bpy.context.view_layer.update(); sc.frame_set(1)
         left = [o for (o, nm, pose) in static_instances() if pose in ("walk", "carry") and not o.hide_render
                 and in_view(sc.camera, o.location + Vector((0, 0, 1.0)), 0.3, 60)]
         if left:
             replace_static_walkers(Crowd(), [sc.camera], frs, maxd=60, maxn=12)
     print(f"SETUP {shot} {time.time() - t0:.1f}s", flush=True)
+    if "--check" in a and shot == "090":
+        fails = penetration_check_090(sc, frs, os.path.join(FILM, "review", "film", "shots", "090_penetration.txt"))
+        if "--norender" in a or fails:
+            print("CHECK_FAILS", fails); sys.exit(0 if not fails else 3)
     if "--frames" in a:
         f0, f1 = map(int, a[a.index("--frames") + 1].split("-")); sc.frame_start, sc.frame_end = f0, f1
     if "--step" in a:

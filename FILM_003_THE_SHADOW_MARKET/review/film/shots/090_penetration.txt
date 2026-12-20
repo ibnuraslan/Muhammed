@@ -1,0 +1,43 @@
+PENETRATION + CONTACT CHECK 090: 42 frames, penetration tol 1.0 cm, hand-loaf gap tol 1.5 cm while held/on loaf (f18-f69), fails 0, worst penetration 0.79 cm
+f001 ok   max  0.49 cm  counter_lip 0.49cm/ov46
+f003 ok   max  0.79 cm  counter_lip 0.79cm/ov61
+f005 ok   max  0.00 cm  
+f007 ok   max  0.20 cm  counter_lip 0.20cm/ov37
+f009 ok   max  0.00 cm  
+f011 ok   max  0.00 cm  
+f013 ok   max  0.00 cm  
+f015 ok   max  0.00 cm  
+f017 ok   max  0.00 cm  
+f019 ok   max  0.00 cm gap +0.49cm  
+f021 ok   max  0.00 cm gap +0.50cm  
+f023 ok   max  0.67 cm gap +0.50cm  HeroLoaf<upper_arm.L> 0.67cm/ov0
+f025 ok   max  0.00 cm gap +0.50cm  
+f027 ok   max  0.00 cm gap +0.50cm  
+f029 ok   max  0.00 cm gap +0.53cm  
+f031 ok   max  0.00 cm gap +0.54cm  
+f033 ok   max  0.00 cm gap +0.54cm  
+f035 ok   max  0.00 cm gap +0.74cm  
+f037 ok   max  0.00 cm gap +0.65cm  
+f039 ok   max  0.00 cm gap +0.54cm  
+f041 ok   max  0.00 cm gap +0.57cm  
+f043 ok   max  0.00 cm gap +0.54cm  
+f045 ok   max  0.00 cm gap +0.55cm  
+f047 ok   max  0.00 cm gap +0.54cm  
+f049 ok   max  0.00 cm gap +0.55cm  
+f051 ok   max  0.00 cm gap +0.59cm  
+f053 ok   max  0.00 cm gap +0.51cm  
+f055 ok   max  0.00 cm gap +0.50cm  
+f057 ok   max  0.00 cm gap +0.50cm  
+f059 ok   max  0.00 cm gap +0.50cm  
+f061 ok   max  0.00 cm gap +0.50cm  
+f063 ok   max  0.00 cm gap +0.51cm  
+f065 ok   max  0.00 cm gap +0.50cm  
+f067 ok   max  0.00 cm gap +0.50cm  
+f069 ok   max  0.00 cm gap +0.50cm  
+f071 ok   max  0.00 cm  
+f073 ok   max  0.00 cm  
+f075 ok   max  0.00 cm  
+f077 ok   max  0.00 cm  
+f079 ok   max  0.00 cm  
+f081 ok   max  0.00 cm  
+f083 ok   max  0.00 cm  

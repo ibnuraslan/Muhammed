@@ -25,5 +25,45 @@ Failures found in test frames and fixed:
 
 Known remaining issues (no time):
 - Mitten hands: the "grip" is a hand on top/back of the loaf, not a closed fist.
-- Hands resting at the start sink ~1 cm into the counter's back lip.
 - Lighting kept from v1 (warm key, cold street fill); render at 3 samples -> slight noise in the dark wall.
+
+=== PASS 2: automatic penetration check (director's note: "she goes THROUGH the counter, shelf, loaf") ===
+07_Animation/seq01_lower.py 090 --check [--norender]: on every rendered frame (on twos = every displayed frame)
+the baker's evaluated, deformed mesh is tested against the counter top, counter body, counter back lip, the shelf
+boards and posts, the hero loaf and the shelf loaves. A BVHTree overlap counts the intersecting triangles, and the
+depth is the deepest baker vertex inside the solid (boxes: distance to the nearest face; loaves: ellipsoid depth,
+reported with the bone that vertex is weighted to). The hero loaf mesh is also tested against counter and shelves.
+Fail = anything deeper than 1 cm. The full per-frame log (final run) is in 090_penetration.txt.
+
+Iterations (fails / 42 frames, worst depth):
+ run 1: 38 fails, 12.8 cm - belly 12 cm into the counter body (she stood 0.30 m from it and the lean pushed the
+        root forward), the hand 5-6 cm inside the loaf, hands/forearms 3 cm through the counter top and back lip.
+        Fix: baker moved 15 cm back, forward root travel halved, the hand-on-loaf offset raised.
+ run 2: 34 fails, 6.1 cm - forearms through the 6 cm back lip whenever the hands rest on the counter or loaf.
+        Fix: resting hands sit on top of the lip edge, elbows pole out/up when the hands are on the counter, and
+        the mitten lies flat along the loaf top (fingers forward-down) instead of stabbing down into it.
+ run 3: 9 fails, 6.2 cm - the loaf dipped through the counter top/lip on the way down; hands at f1-3 still 2 cm
+        into the lip. Fix: the carry path comes down onto the counter from above; resting hands raised.
+ run 4: 5 fails, 6.3 cm - the bone readout showed the LEFT forearm/upper arm and the spine inside the loaf
+        during the carry. Fix: the left arm stays low and out of the way, and the carry arcs wider around the body.
+ run 5: 5 fails, 5.2 cm - left-hand palm support under the loaf still intersected; the left hand's path went through
+        the counter edge. Fix: support removed; the left-hand path goes up and over the edge.
+ run 6: 2 fails, 3.5 cm - the loaf brushed the left arm on the turn back. Fix: left hand tucked in, loaf arc wider.
+ run 7: 0 fails, worst 0.90 cm (hand resting on the counter lip at f3). PASS.
+
+
+=== PASS 3: contact (no floating) ===
+In the run 7 render the loaf hung ~5 cm under the hand while carried, and the hand hovered over it on the counter:
+the clearance fixes had traded penetration for air. Causes: (a) with the wrist bent flat, the IK no longer put the
+fingertip on its target; (b) nothing measured contact.
+Fix: (a) the R-arm IK target is corrected iteratively until the solved fingertip lands on the target (< 2 mm);
+(b) the check now also measures the hand.R-to-loaf gap on every frame where the loaf is held or under her hand
+(f18-f69) and fails above 1.5 cm. It writes a per-frame correction of the hand-on-loaf offset
+(07_Animation/090_contact_fix.json, aiming for 5 mm of air) that the shot reads.
+ run 8:  gap tol added -> 25 fails (steady 5.4 cm gap). Global offset lowered 4.8 cm.
+ run 9:  11 fails: gap from -5.1 cm (inside) to +4.1 cm, depending on the hand's orientation per frame.
+ run 10/11: per-frame correction -> 0 fails, gap 0.5-1.4 cm.
+ run 12: verification with the correction file used for the render: 0 fails, gap 0.49-0.74 cm on all 26 held
+         frames, worst penetration anywhere 0.79 cm.
+Final render made from the run 12 animation (the correction file it used is the one committed).
+Trade-off: the two-handed carry is gone (the left hand kept going into the loaf); the weight now reads through the body dip.
