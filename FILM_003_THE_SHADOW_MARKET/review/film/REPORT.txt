@@ -115,3 +115,9 @@ v2 FINAL (supersedes the "1080p conform" v2 above; same file name veyr_seq01_v2.
   QC: blackdetect/freezedetect clean; contact sheet veyr_seq01_v2_contact.png checked: no duplicates, T-poses or missing shots.
   Known: 030 v2 is dark with heavy foreground gate bars; 080's coin SFX was timed for the old counting action, not the
   new single drop; see each animator's <shot>_QA.txt on its branch for per-shot caveats.
+
+v3 (veyr_seq01_v3.mp4 + _contact.png, 1920x1080, 46.0 s, first built 14:41 UTC)
+  Same edit and sound mix as v2 final, with the re-deliveries pushed after 12:55: penetration-checked 070 and 100
+  (claude/veyr-v2-070-100, 13:30) and an updated 090 (claude/veyr-v2-090, interpenetration check against the counter).
+  Dialogue offsets re-verified against each animator's keyed l0: 060 0.25 s, 090 1.45 s, 100 1.6 s (unchanged).
+  The editor (07_Animation/editor_v2.py --ver v3 --period 600) keeps polling every 10 min and re-pushes v3 on new *_v2 drops.
