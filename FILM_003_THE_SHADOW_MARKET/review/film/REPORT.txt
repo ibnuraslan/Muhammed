@@ -1,0 +1,88 @@
+VEYR - The Shadow Market  |  seq01 (Scene 1 + start of Scene 2, shots 010-100)  |  veyr_seq01_v1.mp4
+=====================================================================================================
+
+DELIVERABLES (review/film/)
+  veyr_seq01_v1.mp4           46.0 s, 1280x720, 24 fps (animated on twos: every rendered frame held 2 frames), H.264 + AAC 48 kHz
+  veyr_seq01_v1_contact.png   one frame every 0.5 s, labelled shot / time
+  veyr_seq01_v1_edl.json      cut list (shot, in-time, duration)
+  shots/<shot>.mp4            per-shot movies delivered by the render nodes (where used)
+
+CUT (shot-list timings, shotlist_v2.py)
+  010  0.0- 6.0  ECU lantern: trapped shadow pounds the glass, blows slow and weaken, palms press, head drops (slump); lantern
+                 sways on every blow, amber storm swirls, smoke aura shimmers, rain falls; camera pulls 100mm -> 62mm to
+                 reveal the lantern on its bracket against the teal bokeh street.            [rendered here]
+  020  6.0-12.0  EWS gorge city (city_gen.py anim): camera push, mega-train crossing the bridge, airships, cable cabins,
+                 rising smoke, mist, window flicker. 12 fps renders held x2. Rendered at 960x540, upscaled to 720p.  [here]
+  030 12.0-18.0  WS locked through the foundry gate bars: tide of workers walking out (procedural walk, planted feet,
+                 some hauling sacks); Mara walks, stops in a cold gas-lamp pool, scans left/right, tired exhale puff.
+  040 18.0-23.0  INSERT top: Elias's hands twist wire / turn the tin-can bird; the tin wing is fetched and fitted.
+  050 23.0-29.0  MCU push+pan: Elias looks up, brows up, held breath, grin; pockets the toy, scrambles up, runs; Mara
+                 crosses, opens her arms, crouches and lifts him (reunion hug on screen, rack focus).
+  060 29.0-32.0  WS pan: Mara and Elias walk hand in hand (arm IK joins the hands) into the market crowd; butcher
+                 gestures and shouts "That's robbery!" (jaw from audio).
+  070 32.0-35.5  MCU through the bakery window, bread soft in the foreground: heavy-lidded stare, slow blink, swallow,
+                 stomach growl (hand to tummy), embarrassed glance up at his mother.
+  080 35.5-39.0  INSERT top: Mara's hand counts coins onto the counter one by one, slower each time; the last coin is
+                 tipped onto its edge, rolls away, wobbles and falls; the hand hesitates.
+  090 39.0-42.5  MS low: the Baker - regretful brows, short exhale, head shake, slides the loaf back; "You're three short."
+  100 42.5-46.0  CU Mara: jaw tight -> forced smile, sad brows (eyes don't smile), looks down to Elias; "Come along, darling."
+  (provenance per shot - rendered here vs. render node - is listed at the end)
+
+SOUND
+  Per-shot SFX beds (05_Audio/sfx/<shot>_sfx.mp3) level-matched by measured loudness; J-cut pre-rolls of 0.6 s where the
+  shot list marks J-cut (020->030, 050->060). Dialogue picks from picks.txt at the frames the jaw was keyed to:
+  060 butcher take3 @ +0.25 s, 090 baker take3 @ +0.6 s, 100 mara take3 @ +1.6 s. score_take1 (first 46 s) underneath,
+  side-chain ducked under dialogue, fade in/out, limiter at -1 dBFS. 100 has no SFX take - the 090 street bed is reused low.
+
+HOW IT WAS MADE (all re-runnable)
+  07_Animation/anim_lib.py      analytic pose solver for the 22-bone rigs (no depsgraph round trips), procedural walk with
+                                two-bone leg IK (stance foot fixed in space, heel strike / toe off, hip bob/sway, pelvis
+                                yaw, counter-rotating chest, arm swing), arm IK (combined segment for Mara's rig, whose
+                                mesh forearm is skinned to the hand bone), face keys (blinks, brows, smile, sad), lip-sync
+                                jaw from audio RMS, fog-noise drift, rain motion. Everything keyed on twos.
+  07_Animation/seq01_lantern.py shot 010 on 03_Sets/upper_insert.py (lantern insert set from claude/veyr-upper-street)
+  07_Animation/seq01_lower.py   shots 030-100 on 03_Sets/lower_market.blend: frozen mid-stride extras replaced by walking
+                                low-poly extras on the same lines, idle breathing/haggling on posed extras, hero rigs,
+                                per-shot cameras/lights/props (toy, coins, loaf), steam/smoke/fog drift, rain.
+  07_Animation/edit_seq.py      conform + grade (vignette, fine grain) + sound mix + contact sheet
+  07_Animation/editor_loop.py   pulls render-node shots, rebuilds the partial cut, local fallback renders
+  07_Animation/render_queue.sh  one shot per Blender process (EEVEE, CPU / Mesa llvmpipe)
+
+HONEST LIMITATIONS
+  * Render speed: CPU EEVEE costs ~22-35 s per frame here (scene sync of the big procedural set dominates, not samples),
+    so everything is on twos, 8-16 samples. Some EEVEE noise/flicker in volumes and soft shadows is visible.
+  * Hands are single "mitten" bones (no fingers): 040 and 080 hands read as hands but do not articulate fingers;
+    the 040 toy is a crude kit of primitives; the wing pieces are flat quads.
+  * The Tripo heads have fused lips: lip-sync is jaw open/close driving a painted dark mouth band, not visemes.
+  * No dog (shot list mentions a dog in 060/110) - no dog asset exists; kids chasing it are omitted.
+  * 010: the reveal shows lantern + bracket against a bokeh street; there is no restaurant facade with laughing diners.
+  * 020 is rendered at 960x540 and upscaled (memory/time); it is softer than the other shots.
+  * 050: Mara's lift is approximate (no contact solve) - it reads as a hug from the camera angle, not from every angle.
+  * 060: the butcher is mostly hidden behind his stall from this camera; his line plays as off-screen, as written.
+  * Faces/costumes of extras are the minor-cast Tripo models re-coloured; several repeats are visible in the wides.
+  * Crowd walkers can pass through each other / props (no avoidance).
+
+PROVENANCE (who rendered what)
+  010  this branch, 07_Animation/seq01_lantern.py, 72 frames on twos, 16 samples, 1280x720
+  020  this branch, 03_Sets/city_gen.py anim, 72 frames @12 fps, 960x540 -> upscaled
+  030  render node A (claude/veyr-render-a), shots/030.mp4 (1920x1080, 6.0 s), conformed to 720p
+  040  this branch, seq01_lower.py v1 render. Node C was asked to redo 040 (the hand reads as a "blob"/mitten); its redo had not
+       arrived when v1 was cut. To swap it in later: drop it at review/film/shots/040.mp4 and run
+       `python3 07_Animation/edit_seq.py seq01 --ver v2` (node movies automatically take priority over local renders).
+  050  render node A, shots/050.mp4 (same staging as seq01_lower.py; a local fallback render was stopped when it arrived)
+  060  render node B (claude/veyr-render-b), shots/060.mp4 - the butcher is visible and gesturing in this version
+  070  this branch (local fallback after node B had not yet appeared), 42 frames, 12 samples
+  080  this branch (local fallback), 42 frames, 12 samples
+  090  render node C (claude/veyr-render-c), shots/090.mp4
+  100  render node C, shots/100.mp4
+
+QC DONE ON v1
+  * blackdetect / freezedetect over the whole movie: no black frames and no frozen stretches > 0.6 s.
+  * Contact sheet (every 0.5 s) checked by eye: no T-poses, no missing characters, no shots popping between holds;
+    walk cycles plant their feet; lip-sync sits on 060/090/100.
+  * Duration exactly 46.0 s; audio peaks limited to -1 dBFS; dialogue sits ~10 dB above the SFX beds, score ducks under it.
+  * Not checked: playback on the director's own display/speakers; 040's hands remain the weakest picture in the cut.
+
+NOT DONE
+  * seq02 (shots 110-240) was not started: this session's CPU time went into seq01 renders (~22-35 s per frame) and the
+    editor/fallback loop. The pipeline (anim_lib + seq01_lower pattern + edit_seq) carries over; it needs Shadow Market staging.
