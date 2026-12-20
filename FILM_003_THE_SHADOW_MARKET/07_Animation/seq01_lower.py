@@ -288,7 +288,29 @@ def hero(name, tex=2048, sat=None):
     return A.Rig(rig, mesh)
 
 
+SKIP_GROUND = ("Smoke", "Steam", "Fog", "Rain", "Haze", "Volume")
+
+
+def ground_z(x, y, top=1.0):
+    """height of the set's walkable surface under (x, y): first solid hit going down (skips volumes, rain, heroes)"""
+    sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    o = Vector((x, y, top))
+    for _ in range(12):
+        hit, loc, nrm, idx, ob, mtx = sc.ray_cast(dg, o, Vector((0, 0, -1)), distance=top + 1.0)
+        if not hit: return 0.0
+        if ob.name.startswith(SKIP_GROUND) or ob.parent and ob.parent.type == "ARMATURE" or ob.hide_render or nrm.z < 0.5:
+            o = loc + Vector((0, 0, -0.002)); continue
+        return loc.z
+    return 0.0
+
+
 def place(R_, loc, heading_deg):
+    loc = Vector(loc)
+    sole = min(v.co.z for v in R_.mesh.data.vertices) if R_.mesh else 0.0     # lowest shoe vertex relative to the rig origin
+    gz = ground_z(loc.x, loc.y) - sole + 0.003
+    if abs(gz - loc.z) > 0.005:
+        print(f"GROUND {R_.ob.name}: z {loc.z:.3f} -> {gz:.3f} (feet were {'in' if gz > loc.z else 'above'} the set)", flush=True)
+        loc.z = gz
     R_.ob.location = loc; R_.ob.rotation_euler = (0, 0, R(heading_deg))
     bpy.context.view_layer.update()
 
@@ -684,8 +706,20 @@ def sg_(s):
     return 1 if s == "L" else -1
 
 
+def spread_arms(P, out=0.42, fwd=0.1):
+    """hanging arms clear of a wide coat/hips (v2 penetration fix): upper arm out to the side, forearm/hand follow"""
+    for s in "LR":
+        P[f"upper_arm.{s}"] = (fwd, out * sg_(s), -1)
+        P[f"forearm.{s}"] = (fwd + 0.15, (out - 0.08) * sg_(s), -1)
+        P[f"hand.{s}"] = (fwd + 0.12, (out - 0.14) * sg_(s), -1)
+
+
 def bump(t, t0, up, hold, down):
     return A.smooth((t - t0) / up) * (1 - A.smooth((t - t0 - up - hold) / down))
+
+
+SILL_DZ = float(os.environ.get("SILL_DZ", "0.062"))
+TUMMY_X = float(os.environ.get("TUMMY_X", "0.195"))
 
 
 def shot_070(sc, test):
@@ -694,7 +728,7 @@ def shot_070(sc, test):
     anticipation, overshoot/settle, head saccades, blinks on head turns, quick hungry breathing, no holds > ~0.5 s."""
     frs = frames("070")
     el = hero("elias", 2048); mara = hero("mara", 1024, (0.7, 0.85))
-    eloc = W(-1, 28.0, 0.75, 0.0)
+    eloc = W(-1, 28.0, 0.52, 0.0)      # v2: close enough to put a palm on the window glass (x = -4.85)
     place(el, eloc, 180)     # facing -X world = toward the bakery window
     place(mara, W(-1, 28.55, 1.05, 0.0), 180 + 15)
     eye = el.ob.matrix_world @ Vector(el.mesh.get("eye_world", (0.1, 0, 0.93)))
@@ -719,10 +753,10 @@ def shot_070(sc, test):
         dart = kv(t, [(0, 0), (0.62, 0), (0.68, 3.0), (0.92, 3.4), (0.98, -2.2), (1.22, -2.6), (1.28, 0.8), (1.6, 0.4), (3.5, 0)])
         swallow = bump(t, 1.55, 0.12, 0.08, 0.2)
         # embarrassed glance: anticipation dip (2.55), head leads up/turn to mum (2.95) with overshoot, settle
-        g_turn = kv(t, [(0, 0), (2.55, -2), (2.92, 31), (3.1, 27), (3.5, 28.5)])
+        g_turn = kv(t, [(0, 0), (2.55, 3), (2.92, -44), (3.1, -38), (3.5, -40)])   # - = toward +Y world = screen-left = Mara
         g_nod = kv(t, [(0, 0), (2.55, 4), (2.92, -20), (3.1, -16.5), (3.5, -17.5)])
         P["spine"] = [P["spine"], ("lean", 0.4 * lean + 7 * hunch)]
-        P["chest"] = [P["chest"], ("lean", 0.6 * lean + 9 * hunch + 4 * jolt), ("nod", -1.6 * br)]
+        P["chest"] = [P["chest"], ("lean", 0.6 * lean + 9 * hunch + 4 * jolt), ("nod", -1.6 * br), ("turn", 0.25 * g_turn)]
         P["neck"] = [P["neck"], ("nod", 0.3 * lean + 5 * swallow - 6 * hunch + 0.35 * g_nod), ("turn", 0.3 * g_turn)]
         P["head"] = [P["head"], ("nod", 4 - 0.5 * lean + 6 * swallow - 3 * jolt + 0.65 * g_nod + 0.8 * wob(t, 1.0)),
                      ("turn", dart + 0.7 * g_turn + 0.8 * wob(t, 4.0)), ("tilt", -3 * swallow + 5 * hunch * (1 - A.smooth((t - 2.6) / 0.3)) + 0.6 * wob(t, 7.0))]
@@ -730,15 +764,22 @@ def shot_070(sc, test):
             P[f"shoulder.{s}"] = [("rot", (1, 0, 0), sg_(s) * 7 * hunch), ("turn", -sg_(s) * 6 * hunch)]
         # right hand: hangs, then flies to the tummy (overshoot into the belly) as it growls; left hand to the sill/glass
         sh = el.posed_point(P, "upper_arm.R")
-        rest_h = sh + Vector((0.05, -0.08, -0.36 + 0.01 * br))
-        tummy = Vector((0.13, -0.01, 0.52))
-        over = kv(t, [(0, 0), (2.25, 0), (2.35, 0.025), (2.5, 0), (3.5, 0.005)])
-        hp = rest_h.lerp(tummy + Vector((over, 0, 0.01 * br)), growl)
-        P.update(el.arm_dirs("R", sh, hp, pole=Vector((0, -1, -0.5))))
+        rest_h = sh + Vector((0.08, -0.15, -0.34 + 0.01 * br))
+        tummy = Vector((TUMMY_X, -0.05, 0.53))      # on the belly surface (v1 target was 6-7 cm inside the body)
+        over = kv(t, [(0, 0), (2.25, 0), (2.35, -0.008), (2.5, 0), (3.5, 0.0)])          # presses in, settles
+        over -= 0.034 * (1 - A.smooth((t - 2.3) / 0.6))           # belly surface comes forward as the hunch builds: keep contact
+        over -= 0.012 * bump(t, 2.45, 0.15, 0.15, 0.2)
+        _, mats_ = el.solve(P)            # the contact point rides on the posed spine, so the hunch can't fold the belly over the hand
+        tummy_p = mats_["spine"] @ el.rest["spine"].inverted() @ (tummy + Vector((over, 0, 0.01 * br)))
+        hp = rest_h.lerp(tummy_p, growl)
+        P.update(el.arm_dirs("R", sh, hp, pole=Vector((0.3, -1, -0.4)), hand_dir=None))   # hand stays in line with the forearm: the forearm mesh rides on the hand bone, so a bent wrist drives it into the belly
         shL = el.posed_point(P, "upper_arm.L")
         press = kv(t, [(0, 0), (0.3, 0), (0.6, 1), (2.0, 1), (2.3, 0.35), (3.5, 0.3)])
-        sill = Vector((0.32, 0.12, 0.72 + 0.008 * math.sin(t * 2.3)))
-        P.update(el.arm_dirs("L", shL, (shL + Vector((0.05, 0.08, -0.36))).lerp(sill, press), pole=Vector((0, 1, -0.6))))
+        # window sill ledge: top z 0.90, front edge x -4.855, glass set back at x -5.01 (probed).  Palm rests on the ledge.
+        sill_lx = el.ob.location.x - (-4.92)
+        sill = Vector((sill_lx - push, 0.13, 0.90 - el.ob.location.z + SILL_DZ + 0.003 * math.sin(t * 2.3)))
+        P.update(el.arm_dirs("L", shL, (shL + Vector((0.08, 0.15, -0.34))).lerp(sill, press), pole=Vector((0, 1, -0.6)),
+                             hand_dir=None if press < 0.5 else Vector((1, 0.05, -0.12))))
         # face: eyes go wide (lids up, brows up), lock; slow blink; swallow; growl wince; glance with sheepish smile
         wide = kv(t, [(0, 0.2), (0.3, 0.15), (0.5, 0.75), (0.65, 0.65), (2.0, 0.55), (2.6, 0.2), (3.5, 0.2)])
         blink = max(A.blinks(t, [0.12], 0.14), A.blinks(t, [1.05], 0.5), A.blinks(t, [2.62], 0.15))
@@ -754,6 +795,7 @@ def shot_070(sc, test):
     for f in frs:
         t = T(f)
         P = A.stand_pose(mara, t, tired=0.5, breathe=1.3)
+        spread_arms(P)
         P["head"] = [P["head"], ("nod", 12 + 1.5 * wob(t, 2.0)), ("turn", 10 + 3 * wob(t, 5.0) - 8 * A.smooth((t - 3.0) / 0.4))]
         P["chest"] = [P["chest"], ("turn", 2 * wob(t, 9.0))]
         mara.key(P, f, blink_face(t, [0.7, 2.3, 3.2]))
@@ -888,7 +930,7 @@ def shot_100(sc, test):
     'Come along, darling.' (jaw from 100_mara_take3 at l0).  Elias's shoulder soft in the foreground.  v2 acting."""
     frs = frames("100")
     mara = hero("mara", 2048, (0.8, 0.9)); el = hero("elias", 1024)
-    mloc = W(-1, 31.2, 0.55, 0.0)
+    mloc = W(-1, 31.2, 0.72, 0.0)        # v2: 17 cm off the counter - at 0.55 her right arm hung inside the counter cabinet
     place(mara, mloc, -78)               # turned to her son (and the lens behind him)
     place(el, W(-1, 30.25, 0.75, 0.0), 102)
     for nm in ("Bakery_scale",):
@@ -902,6 +944,9 @@ def shot_100(sc, test):
     for f in frs:
         t = T(f)
         P = A.stand_pose(mara, t, tired=0.2, breathe=0.0)
+        spread_arms(P)
+        # her right side faces the bakery counter: that arm hangs forward and in, clear of the counter and her coat
+        P["upper_arm.R"] = (0.16, -0.2, -1); P["forearm.R"] = (0.42, -0.1, -1); P["hand.R"] = (0.36, -0.06, -1)
         # visible breathing: a held breath while the jaw is clenched, a deep in-breath before the line, a long out after
         br = kv(t, [(0, 0.2), (0.5, 0.5), (0.9, 0.45), (1.25, 1.0), (1.55, 0.85), (2.9, -0.4), (3.5, 0.1)]) + 0.25 * math.sin(2 * math.pi * t / 2.8)
         P["@root"] = Vector(P["@root"]) + Vector((0, 0, 0.006 * br))
@@ -939,9 +984,10 @@ def shot_100(sc, test):
     for f in frs:
         t = T(f)
         P = A.stand_pose(el, t, tired=0.2, breathe=1.3)
+        spread_arms(P, out=0.36)
         P["head"] = [P["head"], ("nod", -22 + 1.5 * wob(t, 1.5)), ("turn", 4 + 2 * wob(t, 3.5))]
         sh = el.posed_point(P, "upper_arm.R")
-        P.update(el.arm_dirs("R", sh, sh + Vector((0.05, -0.08, -0.25 + 0.12 * A.smooth((t - 2.0) / 0.5))), pole=Vector((0, -1, -1))))
+        P.update(el.arm_dirs("R", sh, sh + Vector((0.08, -0.15, -0.24 + 0.12 * A.smooth((t - 2.0) / 0.5))), pole=Vector((0, -1, -1))))
         el.key(P, f, blink_face(t, [1.9]))
     el.finish()
     light("MaraColdKey", "AREA", W(-1, 29.0, 2.6, 1.8), 30, (0.45, 0.6, 1.0), 1.2, target=eye)
@@ -953,6 +999,159 @@ def shot_100(sc, test):
         key_cam(cam, f, camp + Vector((0.0, 0.05 * u, -0.01 * u)), eye + Vector((0, 0, -0.06 - 0.03 * A.smooth((u - 0.3) / 0.4))))
     for fc in A.iter_fcurves(cam.animation_data.action):
         for kp in fc.keyframe_points: kp.interpolation = "BEZIER"
+
+
+# ------------------------------------------------------------------ QA: interpenetration
+PEN_BODY = ("hips", "spine", "chest", "thigh.L", "thigh.R")
+PEN_HAND = ("forearm.L", "hand.L", "forearm.R", "hand.R")
+PEN_FOOT = ("shin.L", "foot.L", "toe.L", "shin.R", "foot.R", "toe.R")
+
+
+def _dominant_groups(mesh_ob):
+    names = {g.index: g.name for g in mesh_ob.vertex_groups}
+    dom = []
+    for v in mesh_ob.data.vertices:
+        best = max(v.groups, key=lambda g: g.weight, default=None)
+        dom.append(names.get(best.group) if best else None)
+    return dom
+
+
+def key_name(R_):
+    return R_.ob.name.split("_")[0]
+
+
+def penetration_check(shot, rigs, frs, tol=0.01, report=None):
+    """Per-frame BVHTree check: every hand vertex (forearm/hand groups) against every character's torso/thighs and the
+    set geometry around the actors (window, sill, counter), and every hair vertex (head-weighted, below the neck joint)
+    against the torso.  Inside test = nearest-surface normal sign; fails on any depth > tol (1 cm)."""
+    from mathutils.bvhtree import BVHTree
+    sc = bpy.context.scene
+    info = []
+    for R_ in rigs:
+        dom = _dominant_groups(R_.mesh)
+        neck_z = R_.head["neck"].z
+        rest = [v.co for v in R_.mesh.data.vertices]
+        hand_i = [i for i, g in enumerate(dom) if g in PEN_HAND]
+        hair_i = [i for i, g in enumerate(dom) if g in ("head", "neck") and rest[i].z < R_.head["head"].z - 0.02 and abs(rest[i].x - R_.head["head"].x) > 0.0 and (rest[i].x < R_.head["head"].x - 0.02 or abs(rest[i].y - R_.head["head"].y) > 0.06)]
+        body_f = [p.index for p in R_.mesh.data.polygons if all(dom[k] in PEN_BODY for k in p.vertices)]
+        R_._foot = [i for i, g in enumerate(dom) if g in PEN_FOOT]
+        info.append((R_, hand_i, hair_i, body_f)); R_._dom = dom
+    # static set geometry near the actors
+    sc.frame_set(frs[0]); dg = bpy.context.evaluated_depsgraph_get()
+    cen = [R_.ob.matrix_world.translation.copy() for R_ in rigs]
+    lo = Vector((min(c.x for c in cen) - 1.2, min(c.y for c in cen) - 1.2, -0.1))
+    hi = Vector((max(c.x for c in cen) + 1.2, max(c.y for c in cen) + 1.2, 2.2))
+    hero_obs = {R_.mesh.name for R_ in rigs}
+    sv, sp = [], []
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o.hide_render or o.name in hero_obs or o.name.startswith(("Smoke", "Steam", "Fog", "Rain", "X_")):
+            continue
+        if any(m.type == "ARMATURE" for m in o.modifiers):
+            continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        if any(max(b[k] for b in bb) < lo[k] or min(b[k] for b in bb) > hi[k] for k in range(3)):
+            continue
+        oe = o.evaluated_get(dg); me = oe.to_mesh(); mw = o.matrix_world
+        base = len(sv); vv = [mw @ v.co for v in me.vertices]; sv += vv
+        for p in me.polygons:                       # keep a polygon if its bounds overlap the box (big sill/counter faces too)
+            pv = [vv[k] for k in p.vertices]
+            if all(min(v[k] for v in pv) <= hi[k] and max(v[k] for v in pv) >= lo[k] for k in range(3)):
+                sp.append([base + k for k in p.vertices])
+                if "--pendebug" in sys.argv and len(sp) % 400 == 1: print("PENSET", o.name, flush=True)
+        oe.to_mesh_clear()
+    set_bvh = BVHTree.FromPolygons(sv, sp) if sp else None
+    print(f"PENCHECK {shot}: set polys near actors {len(sp)}", flush=True)
+
+    HOR = [Vector(d) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0))]
+    VER = [Vector((0, 0, 1)), Vector((0, 0, -1))]
+
+    def inside(V, idx, bvh):
+        """inside = behind the nearest surface (normal sign) AND enclosed: rays in all 4 horizontal directions and at
+        least one vertical direction hit the surface.  The enclosure test stops open cloth (collar undersides, coat
+        hems) from flagging points that are merely 'behind' a one-sided panel."""
+        out = {}
+        for i in idx:
+            p = V[i]
+            hit = bvh.find_nearest(p, 0.08)
+            if hit[0] is None or (p - hit[0]).dot(hit[1]) >= 0 or hit[3] <= tol: continue
+            if all(bvh.ray_cast(p, d, 1.0)[0] is not None for d in HOR) and any(bvh.ray_cast(p, d, 1.0)[0] is not None for d in VER):
+                out[i] = hit[3]
+        return out
+    def through(R_, V, idx, bvh):
+        """thin set geometry (window glass, sill, counter edge) has no inside: a hand vertex is THROUGH it when the ray
+        from its own shoulder to the vertex hits set geometry more than tol before reaching the vertex"""
+        out = {}
+        mw = R_.ob.matrix_world
+        shs = {s_: mw @ R_.ob.pose.bones[f"{'thigh' if R_._dom[idx[0]] in PEN_FOOT else 'upper_arm'}.{s_}"].head for s_ in "LR"} if idx else {}
+        for i in idx:
+            s_ = "L" if R_._dom[i].endswith(".L") else "R"
+            o = shs[s_]; d = V[i] - o; L_ = d.length
+            if L_ < 1e-4: continue
+            hit = bvh.ray_cast(o, d / L_, L_)
+            if hit[0] is not None and L_ - hit[3] > tol: out[i] = L_ - hit[3]
+        return out
+
+    # baseline: vertices that already sit inside the torso in the bind pose are layered model geometry (cuffs under the
+    # coat, hair tucked into the collar) - excluded, so the check measures what the ANIMATION pushes through
+    for R_ in rigs: R_.ob.data.pose_position = "REST"
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    for n, (R_, hand_i, hair_i, body_f) in enumerate(info):
+        oe = R_.mesh.evaluated_get(dg); me = oe.to_mesh(); mw = R_.mesh.matrix_world
+        V = [mw @ v.co for v in me.vertices]; bvh = BVHTree.FromPolygons(V, [list(me.polygons[i].vertices) for i in body_f])
+        oe.to_mesh_clear()
+        bad = set(inside(V, hand_i, bvh)) | set(inside(V, hair_i, bvh))
+        info[n] = (R_, [i for i in hand_i if i not in bad], [i for i in hair_i if i not in bad], body_f)
+        print(f"PENCHECK {shot}: {R_.ob.name} hand {len(hand_i)} hair {len(hair_i)} verts, {len(bad)} inside at bind pose (excluded)", flush=True)
+    for R_ in rigs: R_.ob.data.pose_position = "POSE"
+    if "--penframes" in sys.argv:
+        f0, f1 = map(int, sys.argv[sys.argv.index("--penframes") + 1].split("-")); frs = [f for f in frs if f0 <= f <= f1]
+    fails, worst = [], {}
+    for f in frs:
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
+        posed = []
+        for R_, hand_i, hair_i, body_f in info:
+            oe = R_.mesh.evaluated_get(dg); me = oe.to_mesh(); mw = R_.mesh.matrix_world
+            V = [mw @ v.co for v in me.vertices]
+            polys = [list(me.polygons[i].vertices) for i in body_f]
+            oe.to_mesh_clear()
+            posed.append((R_, V, BVHTree.FromPolygons(V, polys), hand_i, hair_i))
+        for R_, V, _, hand_i, hair_i in posed:
+            tests = [("hand", hand_i, [(o.ob.name.split("_")[0] + " body", b) for o, _, b, _, _ in posed])]
+            if set_bvh: tests[0][2].append(("set/window", set_bvh))
+            if set_bvh: tests.append(("feet", R_._foot, [("set/window", set_bvh)]))
+            tests.append(("hair", hair_i, [(R_.ob.name.split("_")[0] + " body", next(b for o, _, b, _, _ in posed if o is R_))]))
+            for part, idx, targets in tests:
+                for tname, bvh in targets:
+                    if tname == "set/window":
+                        ins = through(R_, V, idx, bvh)
+                    else:
+                        ins = inside(V, idx, bvh)
+                    if part == "hand" and "--pendebug" in sys.argv:
+                        gap = min((h[3] for h in (bvh.find_nearest(V[i], 0.3) for i in idx) if h[0] is not None), default=None)
+                        print(f"PENGAP f{f} {key_name(R_)} hand -> {tname}: closest {gap if gap is None else round(gap * 100, 2)} cm", flush=True)
+                        if tname == "set/window" and key_name(R_) == "elias" and f in (1, 31):
+                            pL = R_.ob.matrix_world @ R_.ob.pose.bones["hand.L"].tail
+                            for dd in ((-1, 0, 0), (0, 0, -1), (-1, 0, -1)):
+                                h = bvh.ray_cast(pL, Vector(dd).normalized(), 2.0)
+                                print("PENPROBE", f, tuple(round(x, 3) for x in pL), dd, None if h[0] is None else (tuple(round(x, 3) for x in h[0]), round(h[3], 3)), flush=True)
+                    d_max = max(ins.values(), default=0.0)
+                    if d_max > tol and "--pendebug" in sys.argv:
+                        i = max(ins, key=ins.get)
+                        pb = R_.ob.pose.bones["hand.R"]; mw_ = R_.ob.matrix_world
+                        print(f"PENDBG f{f} {key_name(R_)} {part} vs {tname}: v{i} [{R_._dom[i]}] at {tuple(round(x, 3) for x in V[i])} depth {d_max:.3f} n={len(ins)} handR head {tuple(round(x, 3) for x in mw_ @ pb.head)} tail {tuple(round(x, 3) for x in mw_ @ pb.tail)} rig {tuple(round(x,3) for x in mw_.translation)}", flush=True)
+                    key = (R_.ob.name.split("_")[0], part, tname)
+                    worst[key] = max(worst.get(key, 0.0), d_max)
+                    if d_max > tol: fails.append((f, key, d_max))
+    lines = [f"PENCHECK {shot}: {len(frs)} frames, tol {tol * 100:.0f} cm"]
+    for k, v in sorted(worst.items()):
+        lines.append(f"  {k[0]:7s} {k[1]:5s} vs {k[2]:12s} max depth {v * 100:5.2f} cm  {'FAIL' if v > tol else 'ok'}")
+    for f, k, d in fails[:40]:
+        lines.append(f"  FAIL frame {f}: {k[0]} {k[1]} in {k[2]} {d * 100:.2f} cm")
+    lines.append(f"PENCHECK {shot}: {'FAIL' if fails else 'PASS'} ({len(fails)} frame-pairs over tolerance)")
+    txt = "\n".join(lines); print(txt, flush=True)
+    if report:
+        with open(report, "w") as fh: fh.write(txt + "\n")
+    return not fails
 
 
 SHOTS = {"030": shot_030, "040": shot_040, "050": shot_050, "060": shot_060, "070": shot_070, "080": shot_080,
@@ -971,7 +1170,16 @@ if __name__ == "__main__":
     frs = list(frames(shot))
     animate_idle_extras(frs)
     atmosphere(shot)
+    RIGS = []
+    _orig_hero = hero
+    def hero(name, tex=2048, sat=None):            # record the shot's hero rigs for the penetration check
+        r = _orig_hero(name, tex, sat); RIGS.append(r); return r
+    globals()["hero"] = hero
     SHOTS[shot](sc, test)
+    if (shot in ("070", "100") or "--check" in a) and "--nocheck" not in a:
+        ok = penetration_check(shot, RIGS, frs, report=os.path.join(FILM, "review", "film", "_logs", f"pen_{shot}.txt") if os.path.isdir(os.path.join(FILM, "review", "film", "_logs")) else None)
+        if not ok and "--force" not in a:
+            print("PENCHECK FAILED - not rendering", flush=True); sys.exit(3)
     if shot not in ("030", "050", "060"):          # close shots: frozen mid-stride extras in the background walk too
         bpy.context.view_layer.update(); sc.frame_set(1)
         left = [o for (o, nm, pose) in static_instances() if pose in ("walk", "carry") and not o.hide_render
