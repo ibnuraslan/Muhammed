@@ -20,3 +20,10 @@ FILM_003_THE_SHADOW_MARKET/review/sets_final/_city_frames/
 FILM_004_THE_MONSTER_BEYOND_THE_WALL/01_Preproduction/refs/*.png
 FILM_004_THE_MONSTER_BEYOND_THE_WALL/02_Characters/raw/
 FILM_004_THE_MONSTER_BEYOND_THE_WALL/**/*.blend1
+
+# FILM_004 sets: regenerable binaries / downloads (Tripo hero props are tracked in 03_Sets/props_tracked/)
+FILM_004_THE_MONSTER_BEYOND_THE_WALL/03_Sets/*.blend
+FILM_004_THE_MONSTER_BEYOND_THE_WALL/03_Sets/props/
+FILM_004_THE_MONSTER_BEYOND_THE_WALL/03_Sets/raw/
+FILM_004_THE_MONSTER_BEYOND_THE_WALL/03_Sets/tex/
+FILM_004_THE_MONSTER_BEYOND_THE_WALL/03_Sets/assets_dl/

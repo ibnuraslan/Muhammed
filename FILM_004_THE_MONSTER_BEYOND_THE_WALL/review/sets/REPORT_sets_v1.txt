@@ -1,0 +1,47 @@
+FILM_004 sets v1 - scenes 01-03 (town, wall + gate, square, sentencing place, stable/supply yard) - 2026-12-20
+Script: 03_Sets/town_gate.py (+ setkit.py). Stills: town_gate_<shot>.png, 1920x1080, Cycles 48 spp + OIDN, AgX.
+One camera per shotlist.py shot (010-200), each rendered at its own frame (per-shot Rowan/wagons/loaf/gate angle).
+
+SCALE (checked in frame): wall 40 m (director), gatehouse 46 m + roof pavilion, towers 56 m, passage 11 x 18 m,
+gate leaves 5.4 x 16.8 m, statues 23 m, Rowan 1.50 m, Elara 1.65 m, Varen 1.85 m, guards 1.75-1.82 m, wagon 3.6 m.
+Crest (closed two-leaf gate under a half sun with 7 rays) is built procedurally: bronze over the passage arch, on both
+tower banners; the Tripo statues and bell carry it too.
+
+SHOT -> CAMERA (lens per shotlist)
+ 010 POV street 26mm      wall + gate fill the end of Rowan's timber street; wagon crossing; vegetable man
+ 020 POV crowd 26mm       shoulders, the women, statues + passage ahead
+ 030 near-ground 28mm     Rowan crawling under the black horse; merchant + guard midground
+ 040 MCU 3/4 40mm         guard grabs Rowan by the horse (pose blocking only)
+ 050 EWS low 24mm         gate reveal behind Rowan (re-framed: first version tilted up and cut him off)
+ 060 MCU 65mm             Elara turns (red scarf the only saturated red)
+ 070 low lateral 35mm     Rowan between soldiers at the barrier; Varen side
+ 080 OTS 35mm             over kneeling Elara: Rowan runs in, crowd behind the barrier
+ 090 2-shot CU 85mm       shallow DOF
+ 100 MS 50mm              behind Rowan: Elara walking into the passage, road + forest beyond
+ 110 WS 24mm              gates half closed (leaves keyed per frame)
+ 120 MWS 35mm             crowd dispersing, wagon wipes the foreground
+ 130/140 ground 50mm      discarded loaf under the wheels; Rowan's hand reaching
+ 150 WS 24mm              behind Rowan through the archway into the supply yard
+ 160 2-shot 50mm          stable supervisor, the old mare, Rowan, final wagon
+ 170 LONG 85mm            past the mare's head: Varen + 2 guards with the convoy supervisor
+ 180 high 3/4 35mm        behind the carriage, Rowan slipping round the tail
+ 190 inside wagon 28mm    canvas hoops, daylight sliver, sacks, hen cage, Rowan crouched
+ 200 EWS high 24mm        the square and gate from above (matte in the shot list; built in 3D here)
+
+FIXED DURING REVIEW
+ - black slabs inside the arches (coplanar faces self-shadowing in Cycles); same bug at the dais steps
+ - street rows built the wrong way (into the square and the wall); west row / admin block origins
+ - crowd blocking cameras: keep-clear discs + camera->subject sight lines; dispersing crowd for 120-140
+ - 170 camera was inside a wagon; 080 OTS height; 090 framing; 140 focus; 190 layout
+ - faceted trees -> smooth canopies with a leaf-cluster shader; oversized black puddles; roofs too blue/shiny
+ - plain end walls -> real recessed windows; stable roof broken up with cross-gables; yard dressing + workers
+ - build time 15 min -> 3 min (pose variants shared armature data and re-evaluated each other)
+ - full-res OIDN didn't fit in the 15 GB container: frames render as 3 bands, stitched with a feathered overlap
+
+KNOWN WEAKNESSES (next pass)
+ - background frontages (080, 140) read as a regular window grid: vary floor heights, bay rhythm, add signs/ivy
+ - loaf still too smooth/stylised; chicken cages and wagon-interior crates are simple boxes (190)
+ - 170: archway interior falls to flat black; give it a bounce light or interior detail
+ - crowd/extras are A-pose variants with 6 poses; no props in hands (vegetables, sacks); acting is for animation
+ - paving is bright in the high wide (200); far city is low-detail filler (fine at this distance)
+ - no pigeons, leaves or grain on the ground yet; the gate mechanism chains are not modelled

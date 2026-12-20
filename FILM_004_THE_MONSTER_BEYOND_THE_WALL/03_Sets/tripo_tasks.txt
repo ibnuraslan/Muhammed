@@ -1,0 +1,15 @@
+# FILM_004 sets - Tripo text_to_model, hd v3.1-20260211, geometry detailed, texture detailed (4K), delight. Submitted 2026-12-20.
+statue      task 01a293eb-1aa0-764b-8ffc-ab16e5fb3139  key f004-set-statue-v1   colossal emperor statue on plinth (crest on chest)
+wagon       task 01a293eb-1e23-7418-88e1-62011a4e9961  key f004-set-wagon-v1    3-axle tribute wagon, canvas cover
+stall_veg   task 01a293eb-2aef-7600-a893-a4cd3daa3480  key f004-set-stall-veg-v1  vegetable stall with awning
+relief      task 01a293eb-2ebe-7771-99aa-d63d73108727  key f004-set-relief-v1   gate relief: emperor vs beast (propaganda)
+bell        task 01a293ee-2dfc-71d3-8d50-bf8dcfaf455d  key f004-set-bell-v1     ceremonial bronze bell in timber frame (crest band)
+nutcart     task 01a293ee-31bb-761a-9c6e-b68caefdb6af  key f004-set-nutcart-v1  roasted-nut vendor hand cart
+gateleaf    task 01a293ee-3531-7b1f-b94a-d7d8bd9192e4  key f004-set-gateleaf-v1 one leaf of the great gate (iron bands, crest boss)
+stall_cloth task 01a293ee-404c-7cd2-89dc-aa4553696fb8  key f004-set-stall-cloth-v1  FAILED (Tripo-side), resubmitted shorter:
+stall_cloth task 01a293fa-c7a0-7a7b-852c-4434970534fa  key f004-set-stall-cloth-v2  bread/textile stall, indigo-cream canvas
+# model ids: statue 01a293ec-3102-7c9b-84be-dda82f3ce6ea | wagon 01a293ec-ffd7-711f-835a-0877b2f660fa | stall_veg 01a293ed-b19c-7a5d-b5ab-2b6cb20d9995
+#   relief 01a293ed-d977-72ce-acf3-8a806cf4a6f7 | bell 01a293ef-e24e-7d56-aee6-950bd921ad51 | nutcart 01a293f0-1799-74c7-8b58-7207cdc5d077
+#   gateleaf 01a293f0-aa27-78ad-ad3f-2a65e6cba841 | stall_cloth 01a293fd-a627-704c-b6fe-5f32c2861488
+# Exports: GLB 2K textures, meshopt-decoded with `npx @gltf-transform/cli copy` -> props/ (gitignored) and copied to props_tracked/ (all < 8 MB).
+# Orientation: Tripo props face +X (gateleaf faces -Y). Pivot bottom-centre, normalised to ~1 m: scaled in town_gate.py.
