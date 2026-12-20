@@ -237,3 +237,7 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 ## 01:35 UTC — status
 - prev10: 531 of 1,735 frames. 3.4 s/frame aggregate over the last 30 min. Done ≈02:45 UTC.
 - ETA watched full preview + checks + MP4s + package: ≈04:00 UTC.
+
+## 02:06 UTC — status
+- prev10: 1,068 of 1,735 frames (3.5 s/frame aggregate). Done ≈02:45 UTC; then 1139–1157 (S5 tilt fix, ~1 min).
+- ETA watched full preview + checks + MP4s + package: ≈04:00 UTC.
