@@ -158,10 +158,10 @@ def mat_skin():
     # child skin, cold-flushed knuckles: base + noise mottling
     nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 260; nz.inputs["Detail"].default_value = 6
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.52, 0.25, 0.15, 1); ramp.color_ramp.elements[1].color = (0.68, 0.38, 0.25, 1)
+    ramp.color_ramp.elements[0].color = (0.50, 0.24, 0.15, 1); ramp.color_ramp.elements[1].color = (0.64, 0.33, 0.22, 1)
     nt.links.new(nz.outputs["Fac"], ramp.inputs[0]); nt.links.new(ramp.outputs[0], b.inputs["Base Color"])
-    b.inputs["Roughness"].default_value = 0.52
-    for k, v in (("Subsurface Weight", 0.15), ("Subsurface Scale", 0.003)):
+    b.inputs["Roughness"].default_value = 0.45
+    for k, v in (("Subsurface Weight", 0.35), ("Subsurface Scale", 0.004)):
         try: b.inputs[k].default_value = v
         except Exception: pass
     try: b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
@@ -188,11 +188,19 @@ def _obj(name, bm, mat, coll, smooth=True):
     return o
 
 
-def ellipsoid(name, r, ly, mat, coll, offset=(0, 0, 0), seg=14, flat=1.0):
-    """finger segment: ellipsoid from y=0 to y=ly (pivot at the joint), radius r, z squashed by flat"""
-    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=max(6, seg // 2), radius=1.0)
+def ellipsoid(name, r, ly, mat, coll, offset=(0, 0, 0), seg=18, flat=1.0, taper=1.0, pad=0.0):
+    """finger segment: soft capsule from y=0 to y=ly (pivot at the joint), radius r tapering to r*taper, z squashed by
+    flat; pad>0 fattens the palm side (fleshy pads) so the finger is not a mechanical tube"""
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=max(8, seg // 2), radius=1.0)
     for v in bm.verts:
-        v.co = Vector((v.co.x * r, (v.co.y + 1) * 0.5 * (ly + r * 0.9) - r * 0.45, v.co.z * r * flat)) + Vector(offset)
+        rho = math.hypot(v.co.x, v.co.z)
+        if rho > 1e-6:   # capsule profile: full radius along the length, round only at the very ends
+            tgt = (max(0.0, 1.0 - abs(v.co.y) ** 3)) ** (1.0 / 3.0)
+            v.co.x *= tgt / rho; v.co.z *= tgt / rho
+        u = (v.co.y + 1) * 0.5
+        k = 1.0 + (taper - 1.0) * u
+        zz = v.co.z * flat * (1.0 + pad * max(0.0, -v.co.z) * math.sin(math.pi * u))
+        v.co = Vector((v.co.x * r * k, u * (ly + r * 0.9) - r * 0.45, zz * r * k)) + Vector(offset)
     return _obj(name, bm, mat, coll)
 
 
@@ -200,10 +208,10 @@ def ellipsoid(name, r, ly, mat, coll, offset=(0, 0, 0), seg=14, flat=1.0):
 # proportions for a 1.1 m child (metres); hand frame: wrist at origin, +Y toward fingertips, +Z = back of hand,
 # thumb on the -X side for the RIGHT hand (palm down), mirrored for the left.
 FINGERS = [  # name, knuckle x (thumb side negative for R), knuckle y, radius, segment lengths
-    ("index", -0.0170, 0.058, 0.0074, (0.023, 0.015, 0.012)),
-    ("middle", -0.0056, 0.060, 0.0077, (0.025, 0.017, 0.013)),
-    ("ring", 0.0058, 0.058, 0.0072, (0.023, 0.016, 0.012)),
-    ("pinky", 0.0165, 0.053, 0.0063, (0.018, 0.012, 0.011)),
+    ("index", -0.0170, 0.058, 0.0084, (0.022, 0.015, 0.012)),
+    ("middle", -0.0056, 0.060, 0.0087, (0.024, 0.016, 0.013)),
+    ("ring", 0.0058, 0.058, 0.0082, (0.022, 0.015, 0.012)),
+    ("pinky", 0.0165, 0.053, 0.0072, (0.017, 0.012, 0.011)),
 ]
 
 
@@ -216,7 +224,7 @@ class Hand:
         bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
         for v in bm.verts:
             x, y, z = v.co
-            v.co = Vector((x * 0.046, (y + 0.5) * 0.062 - 0.002, z * (0.016 - 0.003 * (y + 0.5))))
+            v.co = Vector((x * 0.048, (y + 0.5) * 0.062 - 0.002, z * (0.020 - 0.004 * (y + 0.5))))
         bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
         for v in bm.verts:   # taper to the wrist, dome the back, cup the palm
             u = max(0.0, min(1.0, v.co.y / 0.06))
@@ -231,17 +239,18 @@ class Hand:
         self.wrist.parent = self.root
         self.segs = {}
         for (nm, kx, ky, r, lens) in FINGERS:     # knuckle bumps on the back of the hand
-            kb = ellipsoid(f"ElKnuckle_{side}_{nm}", r * 0.95, 0.006, skin, coll, offset=(kx if side == "R" else -kx, ky - 0.009, 0.006), flat=0.7)
+            kb = ellipsoid(f"ElKnuckle_{side}_{nm}", r * 0.8, 0.008, skin, coll, offset=(kx if side == "R" else -kx, ky - 0.010, 0.004), flat=0.45)
             kb.parent = self.root
         for (nm, kx, ky, r, lens) in FINGERS:
             par = self.root; chain = []
             for i, L in enumerate(lens):
-                rr = r * (1.0 - 0.1 * i)
-                o = ellipsoid(f"ElF_{side}_{nm}{i}", rr, L, skin, coll, flat=0.85)
+                rr = r * (1.0 - 0.09 * i)
+                tp = (0.93, 0.92, 0.72)[i]
+                o = ellipsoid(f"ElF_{side}_{nm}{i}", rr, L, skin, coll, flat=0.88, taper=tp, pad=0.25)
                 o.parent = par; o.rotation_mode = "XYZ"
                 o.location = (kx if side == "R" else -kx, ky, 0.002) if i == 0 else (0, lens[i - 1], 0)
                 if i == 2:
-                    n_ = ellipsoid(f"ElNail_{side}_{nm}", rr * 0.72, L * 0.62, nail, coll, offset=(0, L * 0.28, rr * 0.62), flat=0.3)
+                    n_ = ellipsoid(f"ElNail_{side}_{nm}", rr * 0.6, L * 0.55, nail, coll, offset=(0, L * 0.33, rr * 0.58), flat=0.22, taper=0.85)
                     n_.parent = o
                 chain.append(o); par = o
             self.segs[nm] = chain
@@ -249,7 +258,7 @@ class Hand:
         tx = -0.021 if side == "R" else 0.021
         par = self.root; chain = []
         for i, (L, r) in enumerate(((0.026, 0.0085), (0.018, 0.0075), (0.015, 0.007))):
-            o = ellipsoid(f"ElF_{side}_thumb{i}", r, L, skin, coll, flat=0.85)
+            o = ellipsoid(f"ElF_{side}_thumb{i}", r * 1.12, L, skin, coll, flat=0.88, taper=(0.95, 0.9, 0.74)[i], pad=0.25)
             o.parent = par; o.rotation_mode = "XYZ"
             o.location = (tx, 0.014, -0.004) if i == 0 else (0, (0.026, 0.018)[i - 1], 0)
             if i == 2:
@@ -257,6 +266,9 @@ class Hand:
                 n_.parent = o
             chain.append(o); par = o
         self.segs["thumb"] = chain
+        # fleshy thenar pad at the thumb root on the palm side
+        pad_ = ellipsoid(f"ElThenar_{side}", 0.012, 0.028, skin, coll, offset=(tx * 0.62, 0.008, -0.006), flat=0.75)
+        pad_.parent = self.root
         self.ts = -1 if side == "R" else 1        # thumb splay direction (x)
         self.scale = scale
         self.root.scale = (scale, scale, scale)
@@ -268,6 +280,8 @@ class Hand:
         for nm, chain in self.segs.items():
             if nm == "thumb": continue
             c = curl.get(nm, (10, 10, 5))
+            var = {"index": (-3, -2, 0), "middle": (0, 1, 2), "ring": (4, 4, 3), "pinky": (8, 7, 5)}[nm]
+            c = (c[0] + var[0], c[1] + var[1], max(c[2], 0.62 * c[1]) + var[2])
             for i, o in enumerate(chain):
                 z = R(splay * sp[nm] * (1 if self.side == "L" else -1)) if i == 0 else 0
                 o.rotation_euler = (-R(c[i]), 0, z)

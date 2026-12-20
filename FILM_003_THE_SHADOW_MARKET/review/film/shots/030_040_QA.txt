@@ -48,3 +48,14 @@ Checks:
 4 Robotic/identical walkers — varied speed bands, phases, heavy factors, sacks, four cast sources.
 1 Workers through each other / the gate — spawn positions are random, so some overlap is possible. Not separated
   in this pass (no time). See the 030 frame review notes appended below.
+
+040 hand rebuild (director note: "robot hands")
+- The fingers are now soft tapered capsules: chubby child radii (+15%), the tips taper to 72%, and the palm side of
+  each segment is fattened into a fleshy pad.
+- A smooth sphere fills each joint so no mechanical seam shows in a bend.
+- The palm is thicker, with a fleshy thenar pad at the thumb root. The knuckles are flattened into subtle bumps
+  instead of bolt-like discs. The nails are smaller, flatter and close to skin tone.
+- The skin shader is warmer, with subsurface 0.35 and roughness 0.45.
+- The curl is natural: each finger gets its own offset (index -3° ... pinky +8°), and the DIP joint couples to the PIP
+  joint (at least 0.62 of it), so the fingers bend as a cascade instead of rigid hinges.
+- The v2a frames from before this rebuild are kept locally only. The delivered 040_v2.mp4 is the rebuilt-hands render.
