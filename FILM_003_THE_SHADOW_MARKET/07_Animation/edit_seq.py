@@ -29,6 +29,8 @@ SEQS = {
 # dialogue: shot -> (file, offset into the shot in s) - offsets match the jaw keys in seq01_lower.py
 DIALOGUE = {"060": ("060_butcher_take3.mp3", 0.25), "090": ("090_baker_take3.mp3", 0.6), "100": ("100_mara_take3.mp3", 1.6)}
 # measured mean levels (volumedetect) -> gains that sit each SFX bed around -24..-28 dBFS under ~-14 dBFS dialogue
+# v2 re-animations that moved the line (offset of the audio file start into the shot, as keyed by their l0)
+DIALOGUE_V2 = {"090": 1.45, "100": 1.6}
 SFX_GAIN = {"010": 0.65, "020": 1.75, "030": 0.2, "040": 5.0, "050": 1.5, "060": 0.65, "070": 0.27, "080": 1.25, "090": 0.65, "100": 0.4}
 DLG_GAIN = {"060": 1.4, "090": 2.2, "100": 1.3}
 JPRE = 0.6       # J-cut pre-roll of the incoming shot's sound (s)
@@ -43,9 +45,12 @@ SHOTS_DIR = os.path.join(FILM, "review", "film", "shots")     # finished shot mo
 
 def node_frames(sid):
     """frames of review/film/shots/<sid>.mp4 (render-node delivery), extracted at 24 fps -> (paths, hold=1)"""
-    mp4 = os.path.join(SHOTS_DIR, f"{sid}.mp4")
+    mp4 = os.path.join(SHOTS_DIR, f"{sid}_v2.mp4")           # re-animated v2 shot wins over the v1 delivery
+    tag = f"{sid}_v2"
+    if not os.path.exists(mp4) or os.path.getsize(mp4) < 10000:
+        mp4 = os.path.join(SHOTS_DIR, f"{sid}.mp4"); tag = sid
     if not os.path.exists(mp4) or os.path.getsize(mp4) < 10000: return None
-    d = os.path.join(OUTD, "_node_frames", sid)
+    d = os.path.join(OUTD, "_node_frames", tag)
     stamp = os.path.join(d, ".src"); key = f"{os.path.getsize(mp4)}:{os.path.getmtime(mp4)}:{W}x{H}"
     if not (os.path.exists(stamp) and open(stamp).read() == key):
         shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
@@ -104,6 +109,8 @@ def build_audio(seq, cuts, total, out_wav):
         mix.append(f"[s{i}]")
         if sid in DIALOGUE:
             fn, off = DIALOGUE[sid]
+            if os.path.exists(os.path.join(SHOTS_DIR, f"{sid}_v2.mp4")) and sid in DIALOGUE_V2:
+                off = DIALOGUE_V2[sid]          # re-animated shot: jaw keyed to a different line start
             kd = add(os.path.join(AUD, "dialogue", fn))
             ds = int((t0 + off) * 1000)
             filt.append(f"[{kd}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={DLG_GAIN.get(sid, 1.5)},adelay={ds}|{ds}[d{i}]")

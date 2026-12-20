@@ -1,0 +1,4 @@
+veyr_seq01_v2.mp4 rebuilt 2026-12-20 10:58 UTC (deadline cut, v2 shots: 010,020,050,060,070,080,090,100)
+re-animated v2 shots in the cut: 010, 020, 050, 060, 070, 080, 090, 100
+still v1 (waiting for v2): 030, 040
+010 and 020 v2 come from claude/veyr-v2-010 and -020 if delivered.
