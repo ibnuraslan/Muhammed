@@ -48,10 +48,10 @@ def open_set():
     return sc
 
 
-def render_setup(sc, shot, samples=8, pct=100):
+def render_setup(sc, shot, samples=8, pct=100, res=(1280, 720)):
     sc.render.fps = FPS
     sc.frame_start = 1; sc.frame_end = nframes(shot); sc.frame_step = A.STEP
-    sc.render.resolution_x, sc.render.resolution_y = 1280, 720; sc.render.resolution_percentage = pct
+    sc.render.resolution_x, sc.render.resolution_y = res; sc.render.resolution_percentage = pct
     e = sc.eevee
     e.taa_render_samples = samples
     try: e.volumetric_samples = 24
@@ -161,7 +161,8 @@ class Crowd:
         R_ = A.Rig(r2, mesh)
         return R_, m2
 
-    def walker(self, nm, loc, heading, frs, speed=1.1, phase=None, tired=0.3, carry=False, scale=1.0, stop=None, look=0.0):
+    def walker(self, nm, loc, heading, frs, speed=1.1, phase=None, tired=0.3, carry=False, scale=1.0, stop=None, look=0.0,
+               heavy=0.0):
         R_, m2 = self.make(nm, loc, heading, scale)
         phase = rnd.random() if phase is None else phase
         sack = None
@@ -177,7 +178,15 @@ class Crowd:
                     P2.update(R_.leg_dirs(s, hip, ank))
                 P = P2
             else:
-                P, x = A.walk_pose(R_, t, speed=speed, phase=phase, tired=tired, carry=("L", "R") if carry else None, look=look)
+                P, x = A.walk_pose(R_, t, speed=speed, phase=phase, tired=tired, carry=("L", "R") if carry else None, look=look,
+                                   arm_amp=1.0 - 0.55 * heavy, bob=1.0 + 0.8 * heavy + (0.6 if carry else 0.0))
+            if heavy or carry:
+                # exhausted: rounded shoulders, head hanging, a drag in each step; sack: lean back against the weight
+                per = 2 * 0.36 * R_.H / speed; ph = ((t / per + phase) % 1.0)
+                sag = math.sin(4 * math.pi * ph)
+                P["chest"] = [P["chest"], ("nod", 10 * heavy + 2.5 * heavy * sag - (9 if carry else 0))]
+                P["neck"] = [P.get("neck", (0, 0, 1)), ("nod", 14 * heavy + 3 * sag * heavy)]
+                P["head"] = [P["head"], ("nod", 8 * heavy - 2 * sag), ("tilt", 3 * heavy * math.sin(t * 0.7 + phase * 6))]
             if carry:
                 for s in "LR":
                     P[f"upper_arm.{s}"] = (0.25, 0.12 * A.sg(s), -1); P[f"forearm.{s}"] = (1, -0.35 * A.sg(s), 0.55)
@@ -279,11 +288,25 @@ def atmosphere(shot):
 
 
 # ------------------------------------------------------------------ heroes
+def warm_paint(mesh, shadow=(0.52, 0.38, 0.37), mid=(0.88, 0.76, 0.72)):
+    """the paint shader's violet shadow / lavender mid tints turn skin purple in the dim Lower City light: warm them
+    (shadow band 'Mix', mid band 'Mix.001' of the final-character paint material)"""
+    for sl in mesh.material_slots:
+        m = sl.material
+        if not m or not m.use_nodes or m.get("_warm"): continue
+        for nm, col, bt in (("Mix", shadow, "MULTIPLY"), ("Mix.001", mid, "MULTIPLY"), ("Mix.017", (0.2, 0.06, 0.045), "MIX")):
+            n = m.node_tree.nodes.get(nm)       # Mix.017 = open-mouth mask colour (was a purple-black)
+            if n and n.type == "MIX" and n.blend_type == bt:
+                next(i for i in n.inputs if i.identifier == "B_Color").default_value = (*col, 1.0)
+        m["_warm"] = 1
+
+
 def hero(name, tex=2048, sat=None):
     C = coll("Heroes")
     rig, mesh = A.load_hero(name, C)
     if sat:
         for sl in mesh.material_slots: desaturate(sl.material, sat[0], sat[1])
+    warm_paint(mesh)
     cap_textures(tex)
     return A.Rig(rig, mesh)
 
@@ -330,39 +353,61 @@ def shot_030(sc, test):
     cam = bpy.data.objects["CAM_030"]; sc.camera = cam
     crowd = Crowd()
     replace_static_walkers(crowd, [cam], frs, maxd=60)
-    # the tide: workers pouring out through the gate (just past the bars), walking away up the street
-    for k in range(22):
-        x = rnd.uniform(-3.0, 3.0); y = rnd.uniform(-4.0, 9.0)
-        hd = R(90 + rnd.uniform(-12, 12))
-        if abs(x - 0.4) < 0.75: continue          # keep a lane around Mara so she reads in the tide
-        crowd.walker(rnd.choice(list(crowd.src)), (x, y - 3.5, 0), hd, frs, speed=rnd.uniform(1.0, 1.35),
-                     tired=rnd.uniform(0.35, 0.6), carry=rnd.random() < 0.25)
+    # the tide: workers pouring out through the gate, walking away up the street; heavy, varied speeds, sacks
+    for k in range(26):
+        x = rnd.uniform(-3.0, 3.0); y = rnd.uniform(-5.0, 9.0)
+        hd = R(90 + rnd.uniform(-10, 10))
+        if abs(x - 0.4) < 0.8 and y < 4.0: continue    # keep a lane around Mara so she reads in the tide
+        carry = rnd.random() < 0.3
+        sp = rnd.uniform(0.75, 1.0) if carry else rnd.choice((rnd.uniform(0.8, 1.0), rnd.uniform(1.0, 1.25), rnd.uniform(1.25, 1.45)))
+        crowd.walker(rnd.choice(list(crowd.src)), (x, y - 3.5, 0), hd, frs, speed=sp,
+                     tired=rnd.uniform(0.45, 0.75), carry=carry, heavy=rnd.uniform(0.5, 1.0))
     mara = hero("mara", 1024, (0.7, 0.85))
     place(mara, (0.4, -3.2, 0), 90)
-    stop = 3.0
+    # beats: walk out 0-2.4 (slowing) | stop + weight settle 2.4-2.9 | neck roll 2.9-3.75 | scan L 3.75-4.45
+    #        scan R 4.45-5.15 | tired exhale 5.15-6.0 (chest rises, shoulders drop, head sinks)
+    stop = 2.4
+    def sm(t, a, b): return A.smooth((t - a) / (b - a))
     for f in frs:
         t = T(f)
         if t < stop:
-            P, x = A.walk_pose(mara, t, speed=1.05, tired=0.55)
-            face = blink_face(t, [1.1])
+            P, x = A.walk_pose(mara, t, speed=1.0 - 0.12 * sm(t, 1.4, 2.4), tired=0.6, arm_amp=0.7, bob=1.3)
+            P["chest"] = [P["chest"], ("nod", 8)]
+            face = blink_face(t, [1.1], {"sad": 0.25})
         else:
-            P0, x = A.walk_pose(mara, stop, speed=1.05, tired=0.55)
-            P = A.stand_pose(mara, t, tired=0.6, breathe=1.6)
-            P["@root"] = Vector((x, 0, P["@root"].z))
-            for s in "LR":
-                P.update(mara.leg_dirs(s, mara.hipj[s] + P["@root"], mara.ankle[s] + Vector((x + (0.12 if s == "L" else -0.1), 0, 0))))
-            # scanning: head turns left, then right, then a tired exhale (shoulders drop)
+            P0, x = A.walk_pose(mara, stop, speed=0.88, tired=0.6)
             u = t - stop
-            turn = 38 * math.sin(min(u / 2.2, 1) * math.pi * 1.5) if u < 2.2 else -38 + 30 * A.smooth((u - 2.2) / 0.8)
-            P["head"] = [P["head"], ("turn", turn)]
-            P["neck"] = [P["neck"], ("turn", turn * 0.4)]
-            P["chest"] = [P["chest"], ("lean", 6 * A.smooth((u - 1.6) / 0.6))]
-            face = blink_face(t, [3.5, 5.2], {"sad": 0.4, "brows_up": 0.25})
+            inhale = sm(t, 5.15, 5.45) * (1 - sm(t, 5.5, 6.0))
+            drop = sm(t, 5.45, 5.95)
+            P = A.stand_pose(mara, t, tired=0.6 + 0.2 * drop, breathe=1.6)
+            settle = 0.03 * math.exp(-6 * u) * math.sin(9 * u) + 0.02 * math.exp(-5 * u)    # knees soak the stop
+            P["@root"] = Vector((x + 0.03 * (1 - math.exp(-8 * u)), 0.01 * math.sin(t * 0.9), P["@root"].z - settle * mara.H * 0.5 + 0.008 * inhale * mara.H - 0.006 * drop * mara.H))
+            for s_ in "LR":
+                P.update(mara.leg_dirs(s_, mara.hipj[s_] + P["@root"], mara.ankle[s_] + Vector((x + (0.12 if s_ == "L" else -0.1), 0, 0))))
+            # neck roll: tilt L -> down -> tilt R -> up, one slow circle
+            rr = sm(t, 2.9, 3.75); ang = rr * 2 * math.pi; env = math.sin(math.pi * rr)
+            roll_tilt = 16 * math.sin(ang) * env; roll_nod = 12 * (1 - math.cos(ang)) * 0.5 * env
+            # scan: anticipation dip, look L, drift; snap to R with overshoot; settle front as she sighs
+            scanL = sm(t, 3.75, 4.05); scanR = sm(t, 4.45, 4.75); back = sm(t, 5.15, 5.7)
+            turn = 45 * scanL - 92 * scanR + 47 * back + 4 * math.sin(t * 2.1) * (scanL - back)
+            if t > 4.45: turn += -8 * math.exp(-7 * (t - 4.75)) * math.sin(10 * (t - 4.45)) * (t > 4.6)
+            dip = -5 * (sm(t, 3.6, 3.75) - sm(t, 3.75, 3.95))
+            P["head"] = [P["head"], ("turn", turn * 0.65), ("tilt", roll_tilt + 3 * scanL - 3 * scanR), ("nod", roll_nod + dip + 10 * drop - 6 * inhale)]
+            P["neck"] = [P["neck"], ("turn", turn * 0.35), ("tilt", roll_tilt * 0.5), ("nod", roll_nod * 0.4)]
+            P["chest"] = [P["chest"], ("turn", turn * 0.15), ("nod", -7 * inhale + 9 * drop + 3 * env)]
+            P["spine"] = [P["spine"], ("nod", 4 * drop)]
+            for s_ in "LR":   # shoulders up with the breath in, then fall heavy; arms hang and swing a touch
+                sw = 0.04 * math.exp(-4 * u) * math.sin(7 * u + (0 if s_ == "L" else 1.3)) + 0.02 * env * A.sg(s_)
+                P[f"upper_arm.{s_}"] = (0.05 + sw - 0.04 * inhale, (0.2 - 0.06 * inhale + 0.04 * drop) * A.sg(s_), -1)
+                P[f"forearm.{s_}"] = (0.16 + sw * 1.4, 0.1 * A.sg(s_), -1)
+            face = blink_face(t, [3.0, 4.42, 5.6], {"sad": 0.35 + 0.25 * drop, "brows_up": 0.3 * (scanL + scanR) * (1 - back),
+                                                     "jaw_open": 0.25 * sm(t, 5.4, 5.55) * (1 - sm(t, 5.8, 6.0)), "blink_L": 0.35 * drop, "blink_R": 0.35 * drop})
         mara.key(P, f, face)
     mara.finish()
-    breath_puff(mara, [3.9, 5.4])
+    breath_puff(mara, [5.45])
     # the single cold gas-lamp pool she stops in (isolates her in the grey tide)
-    light("MaraPool", "SPOT", Vector((0.6, 0.6, 4.6)), 900, (0.55, 0.7, 1.0), 0.3, target=Vector((0.4, 0.0, 0.8)))
+    ps = mara.ob.matrix_world @ Vector((x, 0, 0)); ps.z = 0.0
+    light("MaraPool", "SPOT", ps + Vector((0.2, 0.6, 4.6)), 900, (0.55, 0.7, 1.0), 0.3, target=ps + Vector((0, 0, 0.8)))
     bpy.data.lights["MaraPool"].spot_size = R(32); bpy.data.lights["MaraPool"].spot_blend = 0.6
 
 
@@ -427,63 +472,287 @@ def strip_set_toy():
     return c, top
 
 
+def arm_to_wrist(R_, P, s, wrist, pole, hand_dir):
+    """two-bone arm IK that lands the WRIST (hand bone head) exactly on `wrist` (armature space)"""
+    sh = R_.posed_point(P, f"upper_arm.{s}")
+    A1, A2 = R_.A1[s], R_.A2[s]
+    d = wrist - sh; dist = min(max(d.length, abs(A1 - A2) + 1e-4), (A1 + A2) * 0.999)
+    u = d.normalized()
+    a = (A1 * A1 - A2 * A2 + dist * dist) / (2 * dist); h = math.sqrt(max(0.0, A1 * A1 - a * a))
+    f = pole - pole.dot(u) * u
+    f = f.normalized() if f.length > 1e-6 else Vector((0, 0, -1))
+    elbow = sh + u * a + f * h
+    return {f"upper_arm.{s}": elbow - sh, f"forearm.{s}": sh + u * dist - elbow, f"hand.{s}": hand_dir}
+
+
 def shot_040(sc, test):
-    """HAND INSERT 1, top: Elias's small fingers twist wire + a tin can into a scrap bird; the wing goes on."""
+    """HAND INSERT 1, top: Elias's small fingers twist wire round a tin can into a scrap bird; the paper wing goes on.
+    Rebuilt: jointed skin-toned 5-finger hands ride the rig wrists (mitten hand skin masked), modelled tin-can bird with
+    printed label, folded printed-paper wings, wire collar + twisted loose end, printed scraps/card on the bench."""
+    import insert040 as I
     frs = frames("040")
     c, top = strip_set_toy()
     el = hero("elias", 2048)
-    # Elias sits on the sack right behind the bench (wall side), facing the street (-X world), leaning in
-    seat = W(1, 9.5, 0.86, 0.0)
+    # he stands at the plank (0.64 m = waist height for a 1.1 m child), stepped back off the crate, leaning in
+    seat = W(1, 9.5, 0.56, 0.0)
     place(el, seat, 180)
-    sit_drop = 0.22
-    body, wl, wr = toy_objects()
-    hold0 = el.ob.matrix_world @ Vector((0.33, 0.0, 0.0)); hold0.z = top + 0.07
-    for o in (body, wl, wr): o.scale = (0.65, 0.65, 0.65)
-    cam = camera("CAM040", 50, hold0 + Vector((-0.05, 0.0, 0.36)), hold0 + Vector((-0.05, 0.0, 0.0)), fstop=3.5)
-    cam.rotation_euler = (R(-8), 0, R(90))
+    C = coll("Heroes")
+    MW = el.ob.matrix_world; MWi = MW.inverted(); MW3 = MW.to_3x3()
+    Fw = (MW3 @ Vector((1, 0, 0))).normalized()          # his forward (toward the street)
+    Lw = (MW3 @ Vector((0, 1, 0))).normalized()          # his left
+    Z = Vector((0, 0, 1))
+    I.mask_rig_hands(el, cut=-0.008)
+    skin = I.mat_skin(); nail = I.mat_plain("ElNail", (0.86, 0.66, 0.58), 0.35)
+    HL = I.Hand("L", C, skin, nail); HR = I.Hand("R", C, skin, nail)
+    B = I.build_bird(C)
+    body, wl, wr, wtail = B["body"], B["wingL"], B["wingR"], B["wtail"]
+    r, L = B["r"], B["L"]
+    hold0 = MW @ Vector((0.30, 0.0, 0.0)); hold0.z = top + 0.05
+    rest_bench = MW @ Vector((0.315, -0.01, 0.0)); rest_bench.z = top + r * 1.04
+    I.bench_scraps(C, MW @ Vector((0.47, 0.0, 0.0)), top, B["paper"], B["card"])
+    lay = rest_bench - Lw * 0.11 + Fw * 0.02; lay.z = top + 0.0016    # spare wing lies on the bench, his right side
+
+    def bird_q(yaw_deg, roll_deg):
+        fwd = (Matrix.Rotation(R(yaw_deg), 3, "Z") @ Fw).normalized()
+        up = (Matrix.Rotation(R(roll_deg), 3, fwd) @ Z).normalized()
+        left = up.cross(fwd)
+        return Matrix((left, up, fwd)).transposed().to_quaternion()
+
+    WING_ATT = {"L": (Matrix(((0, 1, 0), (0, 0, 1), (1, 0, 0))), Vector((r * 0.35, r * 0.92, 0.004))),
+                "R": (Matrix(((0, 1, 0), (0, 0, 1), (1, 0, 0))), Vector((-r * 0.35, r * 0.92, 0.004)))}
+
+    def wing_world(side, bq, bloc):
+        m3, off = WING_ATT[side]
+        return bloc + bq.to_matrix() @ off, (bq.to_matrix() @ m3).to_quaternion()
+
+    lay_q = (Matrix.Rotation(R(-55), 3, "Z") @ Matrix(((Fw.x, Lw.x, 0), (Fw.y, Lw.y, 0), (0, 0, 1)))).to_quaternion()
+    cam_look = hold0 + Vector((0, 0, -0.02)) - Lw * 0.01
+    cam_look = cam_look - Fw * 0.03 - Lw * 0.0 + Z * 0.005
+    cam = camera("CAM040", 60, cam_look + Fw * 0.26 - Lw * 0.1 + Z * 0.46, cam_look, fstop=8.0)
+    if os.environ.get("DBG040"):
+        cam.location = cam_look + Fw * 0.9 + Z * 0.5 + Lw * 0.6; cam.data.lens = 35; cam.data.dof.use_dof = False; A.look_at(cam, cam_look)
+    sc.camera = cam
+    # ---------------------------------------------------------------- v2 choreography (feature-acting pass)
+    # beats (s): 0.0-0.3 settle+pinch | 0.3-2.0 four tight wire twists (tug each turn, bird counter-rolls)
+    # 2.0-2.35 release, follow-through shake, anticipation lift | 2.35-2.7 reach + pinch the bench wing
+    # 2.7-3.15 carry up (wing lags) and TRY it at a wrong angle | 3.15-3.55 pull back, ADJUST angle
+    # 3.55-3.8 wind-up + SNAP on (bird jolts in the left hand) | 3.8-4.15 release, finger to wing tip
+    # 4.15-5.0 test flaps x3 with decay, bird lifted in an arc to look at it
+    from mathutils import Quaternion
+    TOP = top
+    # wire tail: a tight helix (rolling it around its axis reads as the wire twisting)
+    sp0 = wtail.data.splines[0]; wtail.data.splines.remove(sp0)
+    sp = wtail.data.splines.new("POLY"); NP = 48; sp.points.add(NP - 1)
+    for i in range(NP):
+        u = i / (NP - 1); a = u * 2 * math.pi * 5
+        sp.points[i].co = (0.05 * math.cos(a) * (1 - 0.5 * u), u, 0.05 * math.sin(a) * (1 - 0.5 * u), 1)
+    wtail.data.bevel_depth = 0.0009
+    GRIP_L = Vector((0.004, 0.034, 0.006))      # leading edge, mid span (wing local)
+    TIP_L = Vector((-0.010, 0.072, 0.013))      # wing tip (wing local)
+
+    def seg(t, t0, t1): return A.smooth((t - t0) / (t1 - t0))
+
+    def ring(t, t0, amp, freq=11.0, damp=7.0):
+        """damped oscillation after an impulse at t0 (follow-through / settle)"""
+        if t < t0: return 0.0
+        u = t - t0; return amp * math.exp(-damp * u) * math.sin(freq * u)
+
+    def mix(a_, b_, u): return tuple(lerp(x, y, u) for x, y in zip(a_, b_))
+
+    def blend_pose(poses, ws):
+        out = {}
+        tot = sum(ws) or 1.0
+        for k in poses[0]:
+            out[k] = tuple(sum(p[k][i] * w for p, w in zip(poses, ws)) / tot for i in range(3))
+        return out
+
+    OPEN = {"index": (6, 6, 3), "middle": (8, 8, 4), "ring": (10, 10, 5), "pinky": (12, 12, 6)}
+    PINCH = {"index": (34, 38, 22), "middle": (40, 48, 28), "ring": (50, 56, 32), "pinky": (56, 60, 34)}
+    GRIPW = {"index": (24, 22, 10), "middle": (38, 44, 26), "ring": (52, 58, 34), "pinky": (58, 62, 36)}
+    POINT = {"index": (4, 2, 0), "middle": (62, 72, 44), "ring": (68, 76, 46), "pinky": (72, 78, 48)}
+    CRADLE = {"index": (30, 36, 22), "middle": (34, 40, 24), "ring": (38, 44, 26), "pinky": (42, 46, 28)}
+    hand_min = [9.0, None]
+    hold_base = hold0.copy(); hold_base.z = TOP + 0.085     # bird held well clear of the plank
     for f in frs:
         t = T(f)
-        P = A.base_pose(el, 0.5)
-        P["@root"] = Vector((0.02, 0, -sit_drop))
-        for s in "LR":
-            P[f"thigh.{s}"] = (1, 0.15 * A.sg(s), -0.12); P[f"shin.{s}"] = (0.1, 0.03 * A.sg(s), -1)
-        P["spine"] = (0.12, 0, 1); P["chest"] = (0.15, 0, 1); P["neck"] = (0.15, 0, 1)
-        P["head"] = [(0.35, 0, 1), ("turn", 6 * math.sin(t * 1.3))]
-        hold = hold0 + Vector((0, 0.01 * math.sin(t * 2.0), 0.01 * math.sin(t * 3)))
-        if t > 3.9:
-            hold = hold.lerp(Vector((hold0.x - 0.06, hold0.y, top + 0.036)), A.smooth((t - 3.9) / 0.5))
-        twist = math.sin(t * 2 * math.pi * 1.6) * (1.0 if t < 2.6 else 0.3)
-        tl = to_local(el, hold)
-        shL = el.posed_point(P, "upper_arm.L"); shR = el.posed_point(P, "upper_arm.R")
-        hl = tl + Vector((0.0, 0.035, -0.005))
-        hr = tl + Vector((0.01 + 0.01 * twist, -0.035 + 0.01 * math.cos(t * 7), 0.02 + 0.012 * twist))
-        if 2.6 < t < 3.9:      # fit the wing: right hand fetches it from the bench and presses it on
-            u = A.smooth((t - 2.6) / 0.9)
-            hr = (tl + Vector((0.03, -0.09, -0.06))).lerp(tl + Vector((0.0, -0.03, 0.02)), u)
-        if t >= 3.9:
-            off = A.smooth((t - 4.3) / 0.4)
-            hr = tl + Vector((0.0, -0.03, 0.02)) + Vector((-0.06, -0.04, 0.04)) * off
-            hl = tl + Vector((0.0, 0.035, -0.005)) + Vector((-0.06, 0.04, 0.04)) * off
-        P.update(el.arm_dirs("L", shL, hl, pole=Vector((-0.3, 1, -1)), hand_dir=Vector((0.4, -0.7, -0.3))))
-        P.update(el.arm_dirs("R", shR, hr, pole=Vector((-0.3, -1, -1)), hand_dir=Vector((0.4, 0.7 + 0.3 * twist, -0.2))))
-        el.key(P, f, blink_face(t, [1.4, 3.3], {"brows_down": 0.3}))
-        yaw = R(-90 + 10 * math.sin(t * 2))
-        A.key_obj(body, f, loc=hold, rot=Euler((R(8 * twist), R(90), yaw)))
-        wpos = hold + Vector((0.0, 0.0, 0.03))
-        A.key_obj(wr, f, loc=wpos, rot=Euler((0, 0, yaw)))
-        lay = hold0 + Vector((-0.02, -0.09, -0.068))
-        if t < 2.6:
-            wl_loc = lay; wl_rot = Euler((0, 0, R(40)))
-        elif t < 3.5:
-            u = A.smooth((t - 2.6) / 0.9)
-            wl_loc = lay.lerp(wpos, u); wl_rot = Euler((0, 0, lerp(R(40), yaw, u)))
+        P = A.stand_pose(el, t, tired=0.2, breathe=1.0)
+        lean = 0.04 * seg(t, 2.7, 3.2) - 0.05 * seg(t, 4.1, 4.5)
+        P["spine"] = (0.22 + lean, 0, 1); P["chest"] = (0.32 + lean, 0, 1); P["neck"] = (0.45, 0, 1)
+        head_turn = -14 * (seg(t, 2.05, 2.35) - seg(t, 2.65, 2.95)) + 4 * math.sin(t * 1.3)
+        P["head"] = [(0.9 - 0.25 * seg(t, 4.1, 4.5), 0, 1), ("turn", head_turn)]
+        # ---- phases
+        tw_u = seg(t, 0.3, 2.0) if t < 2.0 else 1.0
+        tw_a = 2 * math.pi * 4 * ((t - 0.3) / 1.7 if 0.3 <= t < 2.0 else (0.0 if t < 0.3 else 1.0))
+        twisting = 0.3 <= t < 2.0
+        tw_env = seg(t, 0.25, 0.45) * (1 - seg(t, 1.85, 2.05))
+        snap_t = 3.68
+        flap_on = t >= 4.15
+        fu = max(0.0, t - 4.2)
+        flap = (32 * math.exp(-1.6 * fu) * max(0.0, math.sin(fu * 2 * math.pi * 2.6))) if flap_on else 0.0
+        flap += 6 * seg(t, 4.1, 4.25) * (1 - seg(t, 4.85, 5.0))
+        # ---- bird (in the left hand): counter-roll with each twist, jolt at the snap, lifted for the test flap
+        lift = seg(t, 4.05, 4.55)
+        bl = hold_base + Vector((0, 0, 0.004 * math.sin(t * 2.3))) - Lw * 0.003 * math.sin(t * 3.1)
+        bl += Z * 0.035 * lift + Fw * 0.025 * lift - Lw * 0.015 * lift
+        bl += Z * 0.006 * math.sin(fu * 2 * math.pi * 2.6) * math.exp(-1.6 * fu) * (1 if flap_on else 0)
+        bl += -Lw * 0.004 * math.sin(tw_a) * tw_env                    # tug of each turn pulls the bird
+        jolt = ring(t, snap_t, 0.006)
+        roll = -9 * math.sin(tw_a) * tw_env + 600 * ring(t, snap_t, 0.006) * 0.0 + 900 * jolt / 1.0 * 0.01
+        yaw = 6 * math.sin(t * 1.4) - 18 * seg(t, 2.6, 3.0) * (1 - seg(t, 3.9, 4.2)) + 10 * lift
+        pitch_lift = 14 * lift
+        bq = bird_q(yaw, roll - 8)
+        bq = Quaternion((bq.to_matrix() @ Vector((1, 0, 0))), R(-pitch_lift)) @ bq
+        bm3 = bq.to_matrix()
+        bl += -(bm3 @ Vector((0, 1, 0))) * jolt                          # snap pushes the can down into the palm
+        up = bm3 @ Vector((0, 1, 0)); fwd = bm3 @ Vector((0, 0, 1)); lft = bm3 @ Vector((1, 0, 0))
+        neck = bl + fwd * (L / 2 - 0.006) + up * r * 1.05
+        wing_on, wing_on_q = wing_world("L", bq, bl)
+        hinge = fwd
+        # ---- right hand target (pinch point between index and thumb tips)
+        tail_len = lerp(0.034, 0.012, tw_u)
+        ddir = (up + 0.55 * (lft * math.cos(tw_a) + fwd * math.sin(tw_a)) * tw_env).normalized()
+        tug = 0.003 * max(0.0, math.sin(2 * tw_a)) * tw_env
+        p_twist = neck + ddir * (tail_len + tug)
+        wing_pick = lay + q_world_off(lay_q, GRIP_L) if False else lay + lay_q.to_matrix() @ GRIP_L
+        # "try": wing held near the slot but 28 deg off and 1.2 cm proud; "adjust": rotate into the slot
+        q_try = Quaternion(fwd, R(28)) @ Quaternion(up, R(-18)) @ wing_on_q
+        q_adj = Quaternion(fwd, R(-6)) @ wing_on_q
+        p_try = wing_on + up * 0.012 - lft * 0.004 + Fw * 0.006
+        p_adj = wing_on + up * 0.007
+        p_wind = wing_on + up * 0.010 + lft * 0.006                     # anticipation before the snap
+        if t < 2.0:
+            pinch = p_twist
+        elif t < 2.35:                                                  # release + shake + lift (anticipation)
+            u = seg(t, 2.0, 2.35)
+            pinch = neck + up * 0.012 + (up * 0.04 + Fw * 0.01 - Lw * 0.02) * math.sin(math.pi * u * 0.5) + Fw * 0.004 * math.sin(t * 40) * (1 - u)
+            pinch = pinch.lerp(wing_pick + Z * 0.05, u * u)
+        elif t < 2.7:                                                   # swoop down onto the wing (arc)
+            u = seg(t, 2.35, 2.62)
+            pinch = (wing_pick + Z * 0.05).lerp(wing_pick + Z * 0.002, u) + Fw * 0.012 * math.sin(math.pi * u)
         else:
-            wl_loc = wpos; wl_rot = Euler((0, 0, yaw))
-        A.key_obj(wl, f, loc=wl_loc, rot=wl_rot)
+            pinch = None                                                # wing-driven below
+        # wing (left) pose in the world
+        if t < 2.62:
+            wq = lay_q; wloc_grip = wing_pick
+        elif t < 3.15:                                                  # carry up, lagging + fluttering
+            u = seg(t, 2.62, 3.1)
+            wloc_grip = (wing_pick + Z * 0.002).lerp(p_try + q_try.to_matrix() @ GRIP_L, u) + Z * 0.035 * math.sin(math.pi * u)
+            wq = lay_q.slerp(q_try, seg(t, 2.7, 3.15))
+            wq = Quaternion(Fw, R(10 * math.sin(t * 30) * (1 - u))) @ wq
+        elif t < 3.55:                                                  # try -> pull back -> adjust
+            u = seg(t, 3.15, 3.55)
+            back = math.sin(math.pi * u) * 0.008
+            wq = q_try.slerp(q_adj, u)
+            gp = p_try.lerp(p_adj, u) + up * back
+            wloc_grip = gp + wq.to_matrix() @ GRIP_L
+            wq = Quaternion(fwd, R(4 * math.sin(t * 22) * math.sin(math.pi * u))) @ wq
+        elif t < snap_t:                                                # wind up
+            u = seg(t, 3.55, snap_t)
+            wq = q_adj.slerp(Quaternion(fwd, R(-10)) @ wing_on_q, u)
+            gp = p_adj.lerp(p_wind, u)
+            wloc_grip = gp + wq.to_matrix() @ GRIP_L
+        else:                                                           # SNAP: on, with a little overshoot ring
+            ov = ring(t, snap_t, 14.0, 22.0, 9.0)
+            wq = Quaternion(hinge, R(ov + flap)) @ wing_on_q
+            wloc_grip = wing_on + wq.to_matrix() @ GRIP_L
+        held_wing = 2.62 <= t < snap_t
+        if pinch is None:
+            if t < 3.85:
+                pinch = wloc_grip + up * 0.0
+            elif t < 4.15:                                             # release, open, slide to the wing tip
+                u = seg(t, 3.85, 4.15)
+                tipw = wing_on + wq.to_matrix() @ TIP_L
+                pinch = wloc_grip.lerp(tipw - up * 0.004, u) + up * 0.012 * math.sin(math.pi * u)
+            else:                                                      # index lifts the wing tip: flaps
+                tipw = wing_on + wq.to_matrix() @ TIP_L
+                pinch = tipw - up * 0.005
+        # ---- right hand wrist from the pinch point
+        reachR = seg(t, 2.0, 2.4) * (1 - seg(t, 2.6, 2.9))
+        wR = pinch - Lw * 0.06 - Fw * 0.05 + Z * (0.012 + 0.01 * reachR)
+        fR = (pinch + Z * 0.004 - wR).normalized()
+        dR = (Z * 1.0 - Lw * 0.45).normalized()
+        roll_tw = 38 * math.sin(tw_a) * tw_env
+        dR = Matrix.Rotation(R(roll_tw), 3, fR) @ dR
+        # ---- left hand: palm up under the can, fingers wrapping its sides
+        wL = bl - Fw * 0.055 + Lw * 0.03 - Z * (r + 0.016)
+        fL = (Fw * 1.0 - Lw * 0.45 + Z * 0.08).normalized()
+        dL = (-Z + Lw * 0.25).normalized()
+        P.update(arm_to_wrist(el, P, "L", MWi @ wL, Vector((-0.2, 1, -1)), MW3.inverted() @ fL))
+        P.update(arm_to_wrist(el, P, "R", MWi @ wR, Vector((-0.2, -1, -1)), MW3.inverted() @ fR))
+        face = blink_face(t, [1.0, 2.3, 4.45], {"brows_down": 0.35 * (1 - lift), "smile": 0.45 * seg(t, 4.2, 4.6), "brows_up": 0.3 * seg(t, 4.2, 4.5)})
+        mats = el.key(P, f, face)
+        wLa = MW @ mats["hand.L"].translation; wRa = MW @ mats["hand.R"].translation
+        # props follow the ACTUAL wrist (the IK may fall short): keeps the can seated in the palm
+        dLoff = wLa - wL
+        bl = bl + dLoff; neck = neck + dLoff; wing_on = wing_on + dLoff
+        if not held_wing: wloc_grip = wloc_grip + dLoff
+        HL.place(wLa, fL, dL); HR.place(wRa, fR, dR)
+        squeeze = 10 * math.exp(-8 * max(0.0, t - snap_t)) * (1 if t >= snap_t else 0) + 6 * abs(math.sin(tw_a)) * tw_env
+        HL.pose({k: (v[0] + squeeze, v[1] + squeeze * 0.6, v[2]) for k, v in CRADLE.items()},
+                thumb=(18 + squeeze, 18, 12), thumb_opp=30, splay=8)
+        # right hand finger poses by beat
+        wP = 1.0 if t < 2.0 else 0.0
+        wO = seg(t, 1.95, 2.15) * (1 - seg(t, 2.45, 2.62)) + seg(t, 3.8, 3.95) * (1 - seg(t, 4.0, 4.15))
+        wG = seg(t, 2.5, 2.64) * (1 - seg(t, 3.8, 3.95))
+        wPt = seg(t, 4.0, 4.15)
+        if t < 2.0: wO = 1 - seg(t, 0.0, 0.3); wP = seg(t, 0.0, 0.3)
+        ws = [wP + 1e-4, wO, wG, wPt]
+        cur = blend_pose([PINCH, OPEN, GRIPW, POINT], ws)
+        if twisting:   # fingers roll the wire: index/thumb flex alternately each turn
+            k = 8 * math.sin(tw_a)
+            cur["index"] = (cur["index"][0] + k, cur["index"][1] + k, cur["index"][2])
+        thumbP = blend_pose([{"t": (25, 28, 18)}, {"t": (5, 5, 5)}, {"t": (22, 24, 14)}, {"t": (30, 40, 30)}], ws)["t"]
+        HR.pose(cur, thumb=thumbP, thumb_opp=lerp(58, 25, ws[1] / (sum(ws) or 1)))
+        HL.key(f); HR.key(f)
+        sc.frame_set(f)
+        # ---- table check: no hand part may dip below the plank top; lift the hand if it does
+        for H in (HL, HR):
+            mz = min(min(o.matrix_world.translation.z for o in H.all), min(H.tip(n).z for n in H.segs))
+            need = (TOP + 0.007) - mz
+            if need > 0:
+                H.root.location = H.root.location + Z * need; H.root.keyframe_insert("location", frame=f)
+                if H is HL:
+                    bl += Z * need; neck += Z * need; wing_on += Z * need
+                sc.frame_set(f)
+                mz += need
+            if mz - TOP < hand_min[0]: hand_min[:] = [mz - TOP, (H.side, f)]
+        tipm = (HR.tip("index") + HR.tip("thumb")) * 0.5
+        # ---- bird keyed from the hand
+        body.location = bl; body.rotation_quaternion = bq
+        body.keyframe_insert("location", frame=f); body.keyframe_insert("rotation_quaternion", frame=f)
+        # wire tail: collar -> fingertips while twisting (rolls about its own axis), then tucked down the neck
+        root = neck - up * 0.002
+        if t < 2.0:
+            tgt = tipm
+        else:
+            tgt = root + (fwd * 0.012 + up * 0.004 + lft * 0.003)
+        d = tgt - root
+        wtail.location = root
+        wq_t = d.to_track_quat("Y", "Z")
+        wtail.rotation_quaternion = wq_t @ Quaternion((0, 1, 0), tw_a)
+        wtail.scale = (0.12, max(0.004, d.length), 0.12)
+        wtail.keyframe_insert("location", frame=f); wtail.keyframe_insert("rotation_quaternion", frame=f); wtail.keyframe_insert("scale", frame=f)
+        # wings: right one rides the bird and flaps with the left after the snap; left one is in the fingers while held
+        wrl, wrq = wing_world("R", bq, bl)
+        wr.location = wrl; wr.rotation_quaternion = Quaternion(hinge, R(-flap * 0.85)) @ wrq
+        if held_wing:
+            wl.rotation_quaternion = wq; wl.location = tipm - wq.to_matrix() @ GRIP_L
+        elif t < 2.62:
+            wl.location = lay; wl.rotation_quaternion = lay_q
+        else:
+            wl.location = wing_on; wl.rotation_quaternion = wq
+        for o in (wl, wr):
+            o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_quaternion", frame=f)
+    cam.location = cam.location + Z * (hold_base.z - hold0.z)      # keep the raised hold framed + in focus
+    back = cam.matrix_world.to_3x3() @ Vector((0, 0, 1))          # pull back + longer lens: hands no longer fill the lens
+    cam.location = cam.location + back * 0.14; cam.data.dof.focus_distance += 0.14; cam.data.lens = 70
+    print("HANDCHECK min clearance above plank %.4f m at %s" % (hand_min[0], hand_min[1]), flush=True)
+    assert hand_min[0] > 0.0, "hand below the table top"
     el.finish()
-    for o in (body, wl, wr): A.set_constant(o)
-    light("ToyWarmSpill", "AREA", W(1, 9.0, 0.3, 1.2), 30, (1.0, 0.6, 0.3), 0.6, target=hold0)
-    light("ToyRim", "SPOT", W(1, 10.4, 1.8, 1.3), 25, (0.5, 0.65, 1.0), 0.1, target=hold0)
+    for o in [body, wl, wr, wtail] + HL.all + HR.all: A.set_constant(o)
+    light("ToyWarmSpill", "AREA", hold0 + Fw * 0.3 - Lw * 0.25 + Z * 0.5, 5, (1.0, 0.6, 0.3), 0.5, target=hold0, shadow=True)
+    light("ToyRim", "SPOT", hold0 - Fw * 0.3 + Lw * 0.45 + Z * 0.35, 6, (0.6, 0.7, 1.0), 0.05, target=hold0)
+    light("ToyFill", "AREA", cam.location + Z * 0.1, 0.8, (1.0, 0.85, 0.7), 0.4, target=hold0)
 
 
 def lerp(a, b, t):
@@ -799,6 +1068,7 @@ def shot_090(sc, test):
     lp0 = W(-1, 31.75, -0.12, COUNTER_Z + 0.06); lp1 = W(-1, 31.65, -0.62, COUNTER_Z + 0.06)
     eye = bk.ob.matrix_world @ Vector(bk.mesh.get("eye_world", (0.1, 0, 1.46)))
     cam = camera("CAM090", 35, W(-1, 32.9, 0.75, 1.22), eye + Vector((0, 0.3, -0.28)), fstop=4.0)
+    cam.data.clip_start = 0.4          # rain drops crossing right at the lens read as a white bar
     for f in frs:
         t = T(f)
         P = A.stand_pose(bk, t, tired=0.0, breathe=1.2)
@@ -818,7 +1088,8 @@ def shot_090(sc, test):
         face = face_mix(lipsync(env, t, l0), blink_face(t, [0.4, 2.9]), {"brows_down": 0.2, "sad": 0.7, "brows_up": 0.35})
         bk.key(P, f, face)
     bk.finish(); A.set_constant(lo)
-    light("BakerKey", "AREA", W(-1, 30.2, 0.6, 1.9), 70, (1.0, 0.62, 0.3), 0.8, target=eye)
+    light("BakerKey", "AREA", W(-1, 30.2, 0.6, 1.9), 140, (1.0, 0.66, 0.36), 0.8, target=eye)
+    light("BakerFace", "AREA", W(-1, 32.2, 0.3, 1.6), 35, (1.0, 0.8, 0.6), 0.6, target=eye)
     light("BakerRim", "SPOT", W(-1, 32.8, -2.8, 2.2), 70, (1.0, 0.55, 0.25), 0.1, target=eye)
     light("BakerCold", "AREA", W(-1, 33.0, 2.5, 1.6), 20, (0.5, 0.6, 1.0), 1.0, target=eye)
 
@@ -839,6 +1110,7 @@ def shot_100(sc, test):
     eye = mara.ob.matrix_world @ Vector(mara.mesh.get("eye_world", (0.12, 0, 1.477)))
     camp = W(-1, 29.55, 0.92, 1.22)
     cam = camera("CAM100", 85, camp, eye + Vector((0, 0, -0.06)), fstop=2.0)
+    cam.data.clip_start = 0.3
     for f in frs:
         t = T(f)
         P = A.stand_pose(mara, t, tired=0.2, breathe=1.2)
@@ -880,9 +1152,10 @@ if __name__ == "__main__":
     test = "--test" in a
     pct = int(a[a.index("--pct") + 1]) if "--pct" in a else 100
     samples = int(a[a.index("--samples") + 1]) if "--samples" in a else 8
+    res = tuple(map(int, a[a.index("--res") + 1].split("x"))) if "--res" in a else (1280, 720)
     t0 = time.time()
     sc = open_set()
-    render_setup(sc, shot, samples, pct)
+    render_setup(sc, shot, samples, pct, res)
     frs = list(frames(shot))
     animate_idle_extras(frs)
     atmosphere(shot)

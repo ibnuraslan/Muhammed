@@ -1,0 +1,50 @@
+VEYR seq01 — shots 030 / 040 v2 — self-review QA log
+=====================================================
+Render: 1280x720 EEVEE (Vulkan/lavapipe, CPU), 4 TAA samples, on twos, h264 crf 16 24 fps.
+Scripts: 07_Animation/seq01_lower.py (shot_030, shot_040, Crowd.walker), 07_Animation/insert040.py (bird).
+
+SHOT 040 — hand insert, the tin-can bird
+----------------------------------------
+Choreography (v2): settle + pinch 0-0.3 s | four tight wire twists 0.3-2.0 s (wrist roll ±38°, a tug on each turn,
+the bird counter-rolls in the left hand, the wire tail is a helix rolling about its axis and shortening as it wraps)
+| release, finger shake and lift (anticipation) 2.0-2.35 | swoop to the bench wing, pinch 2.35-2.7 | carry up with lag
++ flutter, TRY it 28° off 2.7-3.15 | pull back and ADJUST 3.15-3.55 | wind-up, SNAP on with overshoot ring, the can
+jolts down into the palm 3.55-3.8 | release, index slides to the wing tip 3.8-4.15 | three test flaps with decay, both
+wings on the hinge, the bird lifted in an arc to look at it, smile + brows up 4.15-5.0.
+
+Checks (frames 1, 17, 31, 39, 61 reviewed at full size):
+1 Interpenetration (hand/bench) — FIXED. v1 hands went through the plank. The bird is now held at plank+8.5 cm, and
+  the script runs a per-frame check: every hand segment and fingertip must be at least 7 mm above the plank top, or the
+  hand (and the bird with it, for the left hand) is lifted. The script asserts on failure. Logged minimum clearance:
+  48.9 mm (HANDCHECK line in the setup log).
+2 Finger contact — PARTLY FIXED. The bird is keyed from the ACTUAL rig wrist each frame (props follow the IK result, so
+  the can stays seated in the left palm). The held wing is placed from the measured index/thumb tip midpoint, so it
+  sits in the pinch with no gap. The wire tail ends between the fingertips while twisting.
+  STILL WEAK: from this top angle the right hand wraps the upper can body rather than clearly at the neck, so the twist
+  reads as a hand rolling the can more than as fingers twisting wire. Next pass: move the pinch to the neck and further
+  forward, and thicken the wire tail so it reads at 720p.
+3 Foot sliding — n/a (insert, feet out of frame).
+6 Lighting/skin — the jointed hands are a lighter skin tone than ideal next to the warm-painted rig sleeve; the
+  readable warm key from the left is fine. Next pass: darken ElHandSkin about 15% and add knuckle redness.
+7 Framing — FIXED. The first test had the hand filling the lens and the bird out of focus (raised hold height). The
+  camera now follows the hold height, pulls back 14 cm on a 70 mm lens and refocuses. Hands, bird and bench all read.
+Toy — upgraded: crimped, pleated tin beak; button eyes (rimmed disc, two thread holes, glint); wire legs with
+  three-toed feet tucked back in flight; folded newsprint wings with thickness; can label, rims, wire collar, card tail.
+  Tripo was not used (no time inside the deadline).
+Known render issue: lavapipe crashed once mid-render. Rendering now resumes from the next missing frame.
+
+SHOT 030 — wide through the foundry gate
+----------------------------------------
+Tide: 26 added workers plus the set's walkers. Speeds are drawn from three bands (0.8-1.0 / 1.0-1.25 / 1.25-1.45 m/s),
+with random phases and tiredness 0.45-0.75. A "heavy" factor per worker gives rounded shoulders, a hanging head, a
+deeper bob, reduced arm swing and a per-step sag. 30% haul sacks: slower (0.75-1.0 m/s), leaning back against the
+weight, extra bob.
+Mara: walks out slowing 0-2.4 s | stop with a knee soak and settle 2.4-2.9 | slow neck roll (tilt, drop, tilt) 2.9-3.75
+| anticipation dip, scan LEFT with drift 3.75-4.45 | whip RIGHT with overshoot 4.45-5.15 | tired exhale 5.15-6.0
+(chest and shoulders rise, then fall heavy, head sinks, eyes half close, mouth opens, breath puff). The gas-lamp
+pool now follows her actual stop point.
+Checks:
+3 Foot sliding — stride-locked procedural walk (planted feet). Mara's stop keeps the stance feet fixed.
+4 Robotic/identical walkers — varied speed bands, phases, heavy factors, sacks, four cast sources.
+1 Workers through each other / the gate — spawn positions are random, so some overlap is possible. Not separated
+  in this pass (no time). See the 030 frame review notes appended below.
