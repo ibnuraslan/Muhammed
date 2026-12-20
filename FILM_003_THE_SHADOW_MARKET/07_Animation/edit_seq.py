@@ -38,7 +38,26 @@ def shot(sid):
     return next(s for s in SHOTS if s["id"] == sid)
 
 
+SHOTS_DIR = os.path.join(FILM, "review", "film", "shots")     # finished shot movies from the render nodes
+
+
+def node_frames(sid):
+    """frames of review/film/shots/<sid>.mp4 (render-node delivery), extracted at 24 fps -> (paths, hold=1)"""
+    mp4 = os.path.join(SHOTS_DIR, f"{sid}.mp4")
+    if not os.path.exists(mp4) or os.path.getsize(mp4) < 10000: return None
+    d = os.path.join(OUTD, "_node_frames", sid)
+    stamp = os.path.join(d, ".src"); key = f"{os.path.getsize(mp4)}:{os.path.getmtime(mp4)}"
+    if not (os.path.exists(stamp) and open(stamp).read() == key):
+        shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+        subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-vf", f"fps={FPS},scale={W}:{H}:flags=lanczos", os.path.join(d, "f_%04d.png")], check=True)
+        open(stamp, "w").write(key)
+    fs = sorted(glob.glob(os.path.join(d, "f_*.png")))
+    return (fs, 1) if fs else None
+
+
 def src_frames(sid):
+    nf = node_frames(sid)
+    if nf: return nf
     if sid == "020":
         fs = sorted(glob.glob(os.path.join(FILM, "review", "sets_final", "_city_frames", "f_*.png")))
         return fs, 2          # 12 fps renders -> hold 2
