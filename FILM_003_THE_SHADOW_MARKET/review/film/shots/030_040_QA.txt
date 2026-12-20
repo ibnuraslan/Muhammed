@@ -59,3 +59,14 @@ Checks:
 - The curl is natural: each finger gets its own offset (index -3° ... pinky +8°), and the DIP joint couples to the PIP
   joint (at least 0.62 of it), so the fingers bend as a cascade instead of rigid hinges.
 - The v2a frames from before this rebuild are kept locally only. The delivered 040_v2.mp4 is the rebuilt-hands render.
+
+030 frame review (f_0001, f_0031, f_0053, f_0073, f_0093 at full size)
+- Framing — OK. The gate bars frame the street, the tide walks away up the lane, and Mara is centre in her kept lane.
+- Robotic walkers — much improved. Mixed speeds, sacks and slumped shoulders read, and nobody moves in lockstep.
+- Interpenetration — no gate clipping seen. A couple of pairs at the frame bottom brush shoulders; no full overlaps
+  seen in the reviewed frames.
+- Mara's acting — STILL WEAK at this size. The camera is behind her, so the neck roll, the scan and the exhale read
+  only as head turns and a shoulder drop on a small figure. Next pass: a separate MS of her face, or a
+  CAM_030 variant with her at three-quarter. The gas-lamp pool does not visibly isolate her. Next pass: raise its
+  energy or narrow the cone.
+- Lighting — the set's warm street lights and cold haze carry the shot. Skin is n/a at this size.
