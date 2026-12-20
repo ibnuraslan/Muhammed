@@ -29,6 +29,17 @@ CURRENT / ACTIVE
                    Fast Batch (lists + from_pydata) replaces env_tools.Batch, which is O(n^2) past ~5k primitives.
                    Output .blend: city_gorge.blend (gitignored, regenerate).
 
+  upper_street.py  Upper City close set v2 (shots 310 street / 460 restaurant square), dusk->night, street-level cams.
+                   Facade grammar in upper_facades.py (real recessed windows with frames/mullions/glazing bars, reflective
+                   glass, curtains and a warm/dim/dark room behind every window; shopfronts; balconies; pilasters; cornices;
+                   mansards). Brass shadow-lantern posts with storm glass + baked Mara ghost, real cast crowd (LOD meshes,
+                   instanced pose variants), steam carriages, banners, wet cobbles, per-shot frustum culling.
+                     blender -b -P 03_Sets/upper_street.py -- all|310|460      (~85 s build, 310 ~2 min, 460 ~1.3 min)
+  upper_insert.py  Shadow-lantern inserts 010 / 330 (ghost of a real posed cast mesh in a filigree brass lantern, teal bokeh).
+                     blender -b -P 03_Sets/upper_insert.py -- both|010|330     (~40 s/frame)
+  upper_lantern.py Lantern + ghost library (lathe/curve brass, storm + glass + ghost/aura materials, cast posing).
+                   Report: review/sets_final/UPPER_STREET_REPORT.txt
+
 EARLIER PASSES (kept for reference; superseded by director decisions)
   setlib.py        shared helpers (textured Poly Haven materials, window grid shader, fog boxes, GN rain/motes, prop import)
   build_sets.py    v1 primitive sets (apartment, bakery, bridge, shadow market, restaurant...) — greybox quality, rejected

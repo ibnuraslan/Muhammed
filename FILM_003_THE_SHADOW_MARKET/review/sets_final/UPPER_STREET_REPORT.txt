@@ -1,0 +1,74 @@
+UPPER STREET — set report (shots 010, 310, 330, 460)          branch claude/veyr-upper-street
+=================================================================================================
+
+HOW TO BUILD / RENDER (run from FILM_003_THE_SHADOW_MARKET/, Blender 5.2.2, EEVEE, CPU)
+  blender -b -P 03_Sets/upper_street.py -- all        -> upper_street_310.png, upper_street_460.png
+  blender -b -P 03_Sets/upper_insert.py -- both       -> upper_street_010.png, upper_street_330.png
+  The container needed libegl1/libegl-mesa0 (apt) for headless EEVEE; renders run on llvmpipe (4 CPU cores).
+
+FILES
+  03_Sets/upper_street.py    street + square set (layout, materials, lantern posts, crowd, carriages, lights, cameras,
+                             per-shot frustum culling). Rewritten (v2); the v1 WIP is in git history.
+  03_Sets/upper_facades.py   NEW close-up facade grammar (windows/rooms, shopfronts, balconies, pilasters, cornices,
+                             mansards with dormers, quoins). Self-contained, reusable by other sets.
+  03_Sets/upper_lantern.py   NEW shadow lantern + ghost: filigree brass lantern, storm glass, real posed cast ghost.
+  03_Sets/upper_insert.py    NEW small dedicated set for the lantern inserts 010 / 330.
+
+RENDER TIMES (960x540, 16 spp street / 32 spp inserts, measured in a fresh process incl. shader compile)
+  310  127 s    460  77 s    010  35 s    330  44 s        (all < 3 min/frame)
+  Set build (once per session): street ~85 s (crowd LODs ~50 s of that), inserts ~2 s.
+  Biggest costs found while profiling: sun shadow maps over the whole set (-75 %) and blended transparency
+  (window + lantern glass) -> both removed (no sun shadows; glass is dithered).
+
+DIRECTOR NOTES — WHAT WAS DONE
+ 1. 010 + 330 shadow lantern
+    - Dedicated insert set instead of a crop of the street (the old 330 was a 4-min render of a whole street).
+    - Ornate brass lantern: lathe-turned foot/crown/finial, curved ribs following a swelling glass profile,
+      running-scroll filigree bands + bead rings (bevelled curves), gilt bosses, hanging ring, wrought-iron bracket.
+    - Thick glass = two shells; fresnel reflection, hot amber edge glow, two camera-locked curved highlight streaks,
+      strip lights for real glossy highlights, rain beads on the camera side.
+    - Hot amber storm inside: spiral-sheared noise + large dark/bright masses + crackling vein highlights, hottest low.
+    - Ghost = REAL posed cast mesh (010: pedestrian "pound" pose, 330: Mara "press" pose) from 02_Characters/final,
+      dark semi-transparent body (dithered alpha ~0.7-0.9), amber rim where the body thins, legs dissolving to smoke,
+      three noise-displaced soft-alpha "aura" shells for wispy smoky edges.
+    - Background: smooth dark-teal gradient, soft dark facade masses with a few warm windows, ~130 emissive bokeh
+      points (teal + amber) at f/0.8-0.9 equivalent, thin rain streaks. 330 has the LUMIERE JEWELLERS sign soft behind.
+ 2. 310 + 460 street / square
+    - Blue-violet dusk sky (rose horizon -> violet -> deep navy, faint cloud bands), night toon shadow tones.
+    - Windows: true openings in a 0.42 m wall (reveals), painted frames (cream/green/black), mullion, transom, glazing
+      bars, sills on consoles, architraves, hoods (pediment/cornice/segmental/keystone), reflective glass with a soft
+      warm sheer glow for lit rooms (no flat white slabs), a real room behind EVERY window (back/side walls, ceiling,
+      floor, gilt frames/mirrors or bookshelves, chandeliers or sconces + lamp, some figures), velvet curtains drawn to
+      the sides with folds + valance; per-room level dark/dim/warm/bright and wallpaper palette; closed shutters on
+      some dark upper windows.
+    - Shopfronts: lacquered timber (emerald/oxblood/black), gilt fascia names (LUMIERE JEWELLERS + 14 others),
+      velvet display decks with jewellery trays, busts with necklaces, glowing mini shadow-lanterns, striped awnings,
+      lit interiors and interior lights.
+    - Ornate facades: rusticated ground floor, giant pilasters, string courses, modillion + dentil cornice, piano
+      nobile pedimented French windows with balustraded stone balconies, iron balconies, quoins, copper mansards
+      with dormers + chimney stacks, attic balustrades with urns.
+    - Brass shadow-lantern posts (turned plinth, fluted shaft, scrolled cross-arm, 3 glass lantern heads each with the
+      storm and a baked low-poly Mara ghost inside), wall-bracket lanterns on the restaurant; no garland bulbs.
+    - Crowd: ~120 instances of the real cast (crowd_a-d, pedestrian, merchant, officer, waiter, Mara) in walking,
+      standing, talking, pointing, window-shopping and seated poses (arms down/at sides), near/far LOD meshes,
+      diners in the restaurant, terrace patrons, waiters, officers. Lens kept clear of random extras.
+    - Steam carriages (director-locked lower_market design), emerald/crimson banners with gold border + emblem
+      (uplit on the restaurant), wet cobbles with mirror puddles (screen-space reflections), street-level cameras.
+
+HONEST ASSESSMENT vs. benchmark lower_market_030
+  - 460 and 310 are, in my view, at or above the benchmark for architecture, window realism, light design and
+    population; the benchmark still has more atmosphere (rain, hanging cloth, denser haze/smoke) than 310.
+  - 010 is the strongest insert. 330 reads as "a woman's shadow in the lantern" but Mara's palms are less legible
+    than in 010 (the rigs have single-bone mitten hands, so fingers can't spread on the glass).
+
+KNOWN ISSUES / NEXT STEPS
+  - No cast shadows from sun or lanterns (render budget). Characters are grounded only by the wet reflections.
+    A couple of shadowed key lamps near each camera would help if budget allows on the farm.
+  - Upper-floor windows far down the street at grazing angles read as soft warm strips (correct optically, but
+    flatter than the near ones).
+  - Banners on the 310 facades sit in darkness; uplight them or move them lower if they should read.
+  - The steam carriage's front lamps read a bit like eyes in profile (design is locked in lower_market.py).
+  - The 330 ghost pose could be re-posed by hand for clearer palms; 010/330 storm and ghost are static (no animation
+    of the swirl yet - drive the storm noise W / ghost aura offsets over time for the moving shots).
+  - EEVEE did not render a mesh-to-volume smoke halo here; replaced by displaced alpha shells (kept the code path off).
+  - Depth of field on 010/330 uses deliberately low f-numbers (0.8-0.9) to get the big painterly bokeh.

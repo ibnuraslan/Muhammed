@@ -96,6 +96,24 @@ def window_glass_mat():
     return m
 
 
+def night_shadows(mats, k=0.45, tint=(0.85, 0.9, 1.2)):
+    """darken the painted-toon shadow tone (the unlit floor colour) for the night set, nudged toward blue-violet"""
+    for m in mats:
+        if not m or not m.use_nodes or m.get("_night"): continue
+        nt = m.node_tree
+        if not any(n.type == "SHADERTORGB" for n in nt.nodes): continue
+        for n in nt.nodes:
+            if n.type == "VALTORGB" and len(n.color_ramp.elements) == 4 and n.color_ramp.interpolation == "EASE":
+                e = n.color_ramp.elements[0]; sh = tuple(e.color[:3])
+                e.color = (*(c * k * t for c, t in zip(sh, tint)), 1)
+                for n2 in nt.nodes:
+                    if n2.type == "MIX" and n2.blend_type == "MULTIPLY" and getattr(n2, "data_type", "") == "RGBA":
+                        b = n2.inputs["B"]
+                        if not b.is_linked and all(abs(x - y) < 1e-4 for x, y in zip(b.default_value[:3], sh)):
+                            b.default_value = e.color
+        m["_night"] = 1
+
+
 def materials():
     M = CG.materials()
     T = lambda n, b, s, rim=(1.0, 0.7, 0.4), ra=0.5, paint=0.25: toon(n, srgb(b), srgb(s), rim=rim, rim_amt=ra, paint=paint)
@@ -149,6 +167,10 @@ def materials():
     except Exception as e: print("banner trim", e)
     M["brass"] = UL.mat_brass("PostBrass", (0.7, 0.45, 0.18), 0.35)
     M["lglass"] = UL.mat_glass("StreetLanternGlass", edge=2.0, streak=0.6)
+    for k, v in (("surface_render_method", "DITHERED"), ("blend_method", "HASHED")):
+        try: setattr(M["lglass"], k, v)
+        except Exception: pass
+    night_shadows(list(M.values()), float(os.environ.get("NIGHT", "0.45")))
     return M
 
 
@@ -250,8 +272,10 @@ def _pose_rig(rig, pose, rng):
 
 
 class Crowd:
+    FAR = 0.06
+
     def __init__(self, names, lod=0.22):
-        self.src = collection("CrowdSrc"); self.c = {}; self.lod = lod; self.rng = random.Random(3)
+        self.src = collection("CrowdSrc"); self.c = {}; self.lod = lod; self.rng = random.Random(3); self.me = {}
         for nm in names:
             path = os.path.join(CHARS, f"{nm}.blend")
             if not os.path.exists(path): continue
@@ -261,22 +285,37 @@ class Crowd:
             base = b.collections[0]; self.src.children.link(base)
             rig = next((o for o in base.objects if o.type == "ARMATURE"), None); mesh = next((o for o in base.objects if o.type == "MESH"), None)
             self.c[nm] = (rig, mesh, base)
+            for r_ in (lod, self.FAR):                      # bake one decimated mesh per LOD (vertex groups kept, shared by all poses)
+                tmp = mesh.copy(); tmp.data = mesh.data.copy(); base.objects.link(tmp)
+                if tmp.data.shape_keys: tmp.shape_key_clear()
+                for md in list(tmp.modifiers): tmp.modifiers.remove(md)
+                d = tmp.modifiers.new("lod", "DECIMATE"); d.ratio = r_
+                dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+                me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+                me.name = f"{nm}_lod{int(r_ * 100)}"
+                old = tmp.data; bpy.data.objects.remove(tmp); bpy.data.meshes.remove(old)
+                self.me[(nm, r_)] = me
 
-    def variant(self, nm, pose):
-        key = (nm, pose)
+    def variant(self, nm, pose, lod=None):
+        lod = lod or self.lod
+        key = (nm, pose, lod)
         if key in self.c: return self.c[key]
         if nm not in self.c: return None
         rig, mesh, base = self.c[nm]
-        c = bpy.data.collections.new(f"{nm.upper()}_{pose}"); self.src.children.link(c)
-        r2 = rig.copy(); c.objects.link(r2); m2 = mesh.copy(); c.objects.link(m2); m2.parent = r2
-        for md in m2.modifiers:
+        c = bpy.data.collections.new(f"{nm.upper()}_{pose}_{int(lod * 100)}"); self.src.children.link(c)
+        r2 = rig.copy(); c.objects.link(r2); m2 = mesh.copy(); m2.data = self.me[(nm, lod)]; c.objects.link(m2); m2.parent = r2
+        for md in list(m2.modifiers):
             if md.type == "ARMATURE": md.object = r2
-        dm = m2.modifiers.new("lod", "DECIMATE"); dm.ratio = self.lod
+            else: m2.modifiers.remove(md)
         _pose_rig(r2, pose, self.rng)
         self.c[key] = c; return c
 
-    def place(self, coll, nm, loc, rz, pose="walk", s=1.0):
-        c = self.variant(nm, pose)
+    CAMS = []
+
+    def place(self, coll, nm, loc, rz, pose="walk", s=1.0, force=False):
+        d = min((Vector(loc) - Vector(c_)).length for c_ in self.CAMS) if self.CAMS else 0
+        if d < 9.0 and not force: return None                     # keep the lens clear of random extras
+        c = self.variant(nm, pose, self.lod if d < 24 else self.FAR)
         if c is None: return None
         e = bpy.data.objects.new(f"X_{nm}_{pose}", None); coll.objects.link(e)
         e.instance_type = "COLLECTION"; e.instance_collection = c
@@ -311,7 +350,7 @@ def restaurant(B, f, L, rng, M):
         for s in (-1, 1):
             f.box(B["rustic"], u + s * (ow / 2 + 0.2), -T / 2, spring + ow / 4, 0.4, T, ow / 2)
         # gilt window frame + glazing
-        g = B["glass"]; g.cur["lvl"] = 1.6
+        g = B["glass"]; g.cur["lvl"] = 0.7
         f.box(g, u, -0.3, (0.5 + spring) / 2, ow, 0.01, spring - 0.5)
         for j in range(8):
             a = math.pi * j / 8; a2 = math.pi * (j + 1) / 8
@@ -338,7 +377,7 @@ def restaurant(B, f, L, rng, M):
         B["crystal"].sphere(c - Vector((0, 0, 0.25)), 0.18, (1, 1, 1.7), seg=10, rings=6)
         UF.LIGHTS.append((c - Vector((0, 0, 0.4)), 180, (1.0, 0.62, 0.3), 0.6, False))
     # dining room shell: warm panelled walls, gilt mirrors
-    sb = B["shopin"]; sb.cur.update(lvl=1.5, rnd=0.1, shade=1.0)
+    sb = B["shopin"]; sb.cur.update(lvl=0.75, rnd=0.36, shade=1.0)
     f.box(sb, L / 2, -3.9, gz / 2, L, 0.1, gz); sb.cur["shade"] = 0.6; f.box(sb, L / 2, -2.2, gz - 0.05, L, 3.4, 0.1)
     sb.cur["shade"] = 0.35; f.box(sb, L / 2, -2.2, 0.02, L, 3.4, 0.05)
     for k in range(nb * 2):
@@ -347,12 +386,23 @@ def restaurant(B, f, L, rng, M):
     # cornice, sign, canopy over the door bay, terrace
     f.box(tb, L / 2, 0.25, gz + 0.15, L + 0.4, 0.7, 0.3)
     f.box(B["lacquer"], L / 2, 0.3, gz - 0.4, L * 0.55, 0.12, 0.62)
-    UF.TEXTS.append(("MAISON DOREE", f.P(L / 2, 0.38, gz - 0.42), (R(90), 0, R(f.rz)), 0.48, "sign"))
+    UF.TEXTS.append(("MAISON DOREE", f.P(L / 2, 0.38, gz - 0.42), (R(90), 0, R(f.rz)), 0.62, "sign"))
+    # banquettes + dark panelled wainscot inside
+    f.box(B["velvet"], L / 2, -3.5, 0.45, L - 0.5, 0.6, 0.9); f.box(B["wood"], L / 2, -3.84, 0.6, L, 0.06, 1.2)
+    brackets = []
+    for k in range(nb + 1):                                                   # wall-bracket shadow lanterns between the arches
+        u = k * bay
+        if k in (0, nb): continue
+        f.box(B["bronze"], u, 0.6, 4.6, 0.06, 1.2, 0.06)
+        for j in range(10):
+            t_ = j / 9; a = math.pi * 1.5 * t_; r_ = 0.28 * (1 - 0.6 * t_)
+            B["bronze"].sphere(f.P(u, 0.25 + 0.3 * t_ + r_ * 0.4 * math.sin(a), 4.3 + r_ * math.cos(a)), 0.025, seg=6, rings=4)
+        brackets.append(f.P(u, 1.1, 4.58))
     for k in range(6):
         tp = f.P(1.6 + k * (L - 3.2) / 5, 3.0, 0.0)
         B["cream"].cyl(tp + Vector((0, 0, 0.76)), 0.42, 0.04, seg=14); B["bronze"].cyl(tp + Vector((0, 0, 0.38)), 0.03, 0.76, seg=6)
         B["candle"].sphere(tp + Vector((0, 0, 0.86)), 0.025, seg=6, rings=4)
-    return diners, gz
+    return diners, gz, brackets
 
 
 # ------------------------------------------------------------------ build
@@ -383,16 +433,17 @@ def sky(sc):
     nm = t.n("ShaderNodeVectorMath", operation="NORMALIZE"); t.l(tc.outputs["Generated"], nm.inputs[0])
     sz = t.n("ShaderNodeSeparateXYZ"); t.l(nm.outputs[0], sz.inputs[0])
     el = sz.outputs["Z"]
-    col = t.ramp(el, [(0.0, (0.06, 0.04, 0.08)), (0.47, (0.08, 0.06, 0.11)), (0.5, (0.6, 0.3, 0.36)), (0.52, (0.42, 0.24, 0.42)),
-                      (0.57, (0.16, 0.13, 0.38)), (0.68, (0.05, 0.06, 0.24)), (1.0, (0.012, 0.016, 0.07))])
+    col = t.ramp(el, [(0.0, (0.5, 0.26, 0.32)), (0.05, (0.36, 0.22, 0.4)), (0.13, (0.15, 0.12, 0.36)), (0.3, (0.045, 0.055, 0.22)),
+                      (0.6, (0.018, 0.024, 0.1)), (1.0, (0.008, 0.01, 0.05))])
     mp = t.n("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.0, 1.0, 6.0); t.l(nm.outputs[0], mp.inputs[0])
     cl = t.n("ShaderNodeTexNoise", i_Scale=2.2, i_Detail=5.0, i_Roughness=0.55, i_Distortion=0.4); t.l(mp.outputs[0], cl.inputs["Vector"])
-    cm = t.math("MULTIPLY", t.smooth(cl.outputs["Fac"], 0.5, 0.75), t.math("MULTIPLY", t.smooth(el, 0.5, 0.56), t.smooth(el, 0.85, 0.62)))
+    cm = t.math("MULTIPLY", t.math("MULTIPLY", t.smooth(cl.outputs["Fac"], 0.5, 0.75), 0.6), t.math("MULTIPLY", t.smooth(el, 0.02, 0.08), t.smooth(el, 0.45, 0.2)))
     mix = t.n("ShaderNodeMix", data_type="RGBA"); t.l(cm, mix.inputs["Factor"]); t.l(col, mix.inputs["A"])
-    mix.inputs["B"].default_value = (0.42, 0.26, 0.4, 1)
+    mix.inputs["B"].default_value = (0.3, 0.2, 0.36, 1)
     t.l(mix.outputs["Result"], bg.inputs["Color"])
     lp = t.n("ShaderNodeLightPath")
-    t.l(t.math("ADD", t.math("MULTIPLY", lp.outputs["Is Camera Ray"], 0.85), 0.15), bg.inputs["Strength"])
+    wl = float(os.environ.get("WL", "0.15"))
+    t.l(t.math("ADD", t.math("MULTIPLY", lp.outputs["Is Camera Ray"], 1.0 - wl), wl), bg.inputs["Strength"])
     t.l(bg.outputs[0], out.inputs["Surface"])
 
 
@@ -409,6 +460,17 @@ def build():
     M = materials()
     Cs = collection("Street"); Cd = collection("Dressing"); Cl = collection("Lights"); Cx = collection("Crowd")
     Csrc = collection("LanternSrc")
+    CAM = {"310": ((-2.2, -46.0, 1.65), (0.8, 30.0, 7.5), 26), "460": ((6.0, 53.0, 1.25), (30.0, 65.0, 7.2), 24)}
+    cw = None
+    if os.environ.get("NOPEOPLE") != "1":
+        t0 = time.time()
+        cw = Crowd(["crowd_a", "crowd_b", "crowd_c", "crowd_d", "pedestrian", "merchant", "officer", "waiter", "mara"],
+                   lod=float(os.environ.get("CROWD_LOD", "0.22")))
+        Crowd.CAMS = [v[0] for v in CAM.values()]
+        for nm in list(cw.c.keys()):
+            for ps in POSES:
+                for lod in (cw.lod, cw.FAR): cw.variant(nm, ps, lod)
+        print("CROWD VARIANTS", round(time.time() - t0, 1), flush=True)
     B = UF.Bank()
     UF.TEXTS.clear(); UF.LIGHTS.clear(); UF.SILH.clear()
     rng = random.Random(21)
@@ -452,11 +514,13 @@ def build():
         UF.building(B, UF.F((-30, y, 0), (0, 1, 0), (1, 0, 0)), L, 4, rng, kind="arcade", near=False, roof="attic", gfH=5.6)
     # restaurant block: x = 30 facing -X, y 50..78
     fR = UF.F((30, 78, 0), (0, -1, 0), (-1, 0, 0))
-    diners, rgz = restaurant(B, fR, 28.0, rng, M)
+    diners, rgz, rest_brackets = restaurant(B, fR, 28.0, rng, M)
     UF.building(B, UF.F((30, 78, 0), (0, -1, 0), (-1, 0, 0)), 28.0, 4, rng, kind="custom", near=True, roof="mansard", gfH=rgz,
                 palette=("stucco", "lime_trim", "frame_w"))
     for (y0, L) in ((40, 10), (78, 26)):
         UF.building(B, UF.F((30, y0 + L, 0), (0, -1, 0), (1 * -1, 0, 0)), L, 4, rng, kind="arcade", near=False, roof="attic", gfH=5.6)
+    for sx in (-1, 1):                                                  # north corners of the square beside the hall
+        UF.building(B, UF.F((sx * 30 if sx < 0 else 17.5, 106, 0), (1, 0, 0), (0, -1, 0)), 12.5, 5, rng, kind="arcade", near=False, roof="mansard", gfH=5.6)
     # corner returns so the street mouth is closed
     for sx in (-1, 1):
         B["lime"].box((sx * (FX + 10.5), 40.0, 12), (21, 0.6, 24))
@@ -496,11 +560,14 @@ def build():
         lamp_pts += lantern_post(B, Cd, head, 9.0 * math.cos(a), 74 + 9.0 * math.sin(a), 5.2, 2, math.degrees(a) + 90)
     for (x, y) in ((-24, 46), (24, 46), (-24, 98), (24, 98), (16, 52), (16, 76)):
         lamp_pts += lantern_post(B, Cd, head, x, y, 5.6, 2, 0)
+    for p in rest_brackets:
+        e = bpy.data.objects.new("LanternInst", None); Cd.objects.link(e)
+        e.instance_type = "COLLECTION"; e.instance_collection = head; e.location = p; e.scale = (0.85,) * 3; lamp_pts.append(p)
 
     # ---- steam carriages (director-locked design from lower_market) + a fiacre-style parked one
     import lower_market as LM
-    LMM = LM.materials(); LB = LM.Bank()
-    for (x, y, rz) in ((-3.2, -27, 28), (3.4, 4, 205), (-2.6, 28, 15), (7, 58, 120), (3.2, -12, 160)):
+    LMM = LM.materials(); night_shadows(list(LMM.values()), 0.5); LB = LM.Bank()
+    for (x, y, rz) in ((-3.2, -27, 28), (3.4, 4, 205), (-2.6, 28, 15), (15.5, 63.5, 55), (3.2, -12, 160)):
         LM.carriage(LB, x, y, rz)
     for nm, b in list(LB.items()): b.finish(f"Carriage_{nm}", LMM[nm], Cd)
 
@@ -511,6 +578,11 @@ def build():
             o = cloth_banner(f"Banner{k}{sx}", Cd, m, (sx * (FX - 0.9), y + 2.0, 15.0), 1.5, 5.5, seed=k * 2 + (sx > 0))
             o.rotation_euler.z = R(90 if sx < 0 else -90)
             B["bronze"].box((sx * (FX - 0.5), y + 2.0, 15.05), (1.0, 0.06, 0.06))
+    for k, uu in enumerate((4.5, 9.5, 18.5, 23.5)):                       # restaurant banners (emerald / crimson)
+        p = fR.P(uu, 0.55, rgz + 8.2)
+        o = cloth_banner(f"RestBanner{k}", Cd, M["banner"] if k % 3 == 0 else M["banner_red"], tuple(p), 1.4, 6.5, seed=60 + k)
+        o.rotation_euler.z = R(fR.rz)
+        B["bronze"].box(tuple(fR.P(uu, 0.4, rgz + 8.25)), (0.06, 0.9, 0.06), (0, 0, fR.rz))
     for k in range(3):
         for sx in (-1, 1):
             cloth_banner(f"HallBanner{sx}{k}", Cd, M["banner"], (sx * (5 + k * 4.2), 106.2, 16), 2.0, 9.0, seed=40 + k)
@@ -527,9 +599,7 @@ def build():
         o.location = loc; o.rotation_euler = rot
 
     # ---- crowd: real cast, instanced pose variants (arms down / at sides)
-    if os.environ.get("NOPEOPLE") != "1":
-        cw = Crowd(["crowd_a", "crowd_b", "crowd_c", "crowd_d", "pedestrian", "merchant", "officer", "waiter", "mara"],
-                   lod=float(os.environ.get("CROWD_LOD", "0.2")))
+    if cw is not None:
         ex = ["crowd_a", "crowd_b", "crowd_c", "crowd_d", "pedestrian", "merchant"]
         def walker(x, y, rz):
             cw.place(Cx, rng.choice(ex), (x, y, 0.16 if abs(x) > ROAD else 0.0), rz + rng.uniform(-12, 12), rng.choice(("walk", "walk2")), rng.uniform(0.95, 1.04))
@@ -564,28 +634,48 @@ def build():
 
     # ---- lights
     for i, p in enumerate(lamp_pts):
-        d = bpy.data.lights.new(f"Lantern{i:03d}", "POINT"); d.energy = 70; d.color = (1.0, 0.5, 0.16); d.shadow_soft_size = 0.35
+        d = bpy.data.lights.new(f"Lantern{i:03d}", "POINT"); d.energy = 110; d.color = (1.0, 0.5, 0.16); d.shadow_soft_size = 0.35
         d.use_shadow = False; o = bpy.data.objects.new(d.name, d); Cl.objects.link(o); o.location = p - Vector((0, 0, 0.9))
     for i, (loc, en, col, rad, shd) in enumerate(UF.LIGHTS):
         d = bpy.data.lights.new(f"Int{i:03d}", "POINT"); d.energy = en; d.color = col; d.shadow_soft_size = rad; d.use_shadow = shd
         o = bpy.data.objects.new(d.name, d); Cl.objects.link(o); o.location = loc
+    for k, uu in enumerate((4.5, 9.5, 14.0, 18.5, 23.5)):                   # warm facade uplights from the restaurant cornice
+        d = bpy.data.lights.new(f"Uplight{k}", "SPOT"); d.energy = 900; d.color = (1.0, 0.6, 0.3); d.spot_size = R(50); d.spot_blend = 0.8
+        d.use_shadow = False; d.shadow_soft_size = 0.3
+        o = bpy.data.objects.new(d.name, d); Cl.objects.link(o); o.location = fR.P(uu, 1.2, rgz + 0.5)
+        o.rotation_euler = (fR.P(uu, 0.0, rgz + 14) - o.location).to_track_quat("-Z", "Y").to_euler()
     def sun(name, en, col, rot, sh=False):
         d = bpy.data.lights.new(name, "SUN"); d.energy = en; d.color = col; d.angle = R(2); d.use_shadow = sh
         o = bpy.data.objects.new(name, d); Cl.objects.link(o); o.rotation_euler = rot
-    sun("DuskKey", float(os.environ.get("KEY", "0.22")), (0.5, 0.48, 1.0), (R(62), 0, R(205)), False)   # cool violet sky light
-    sun("SkyFill", 0.12, (0.45, 0.45, 0.85), (R(-25), 0, R(30)))
+    sun("DuskKey", float(os.environ.get("KEY", "0.07")), (0.5, 0.48, 1.0), (R(62), 0, R(205)), False)   # cool violet sky light
+    sun("SkyFill", float(os.environ.get("FILL", "0.07")), (0.4, 0.45, 0.9), (R(-25), 0, R(30)))
     sun("WarmBounce", 0.08, (1.0, 0.55, 0.3), (R(180), 0, 0))                # street-lamp bounce from below
-    fog(Cl, "StreetHaze", (0, 20, 14), (70, 200, 30), 0.0012, (0.45, 0.42, 0.75))
+    fog(Cl, "StreetHaze", (0, 20, 14), (80, 220, 32), float(os.environ.get("HAZE", "0.004")), (0.5, 0.48, 0.8))
 
     # ---- cameras
     def cam(name, loc, tgt, lens):
         cd = bpy.data.cameras.new(name); cd.lens = lens; cd.clip_end = 1500; cd.clip_start = 0.1
         o = bpy.data.objects.new(name, cd); sc.collection.objects.link(o); o.location = loc
         o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); return o
-    cam("CAM_310", (-2.2, -46.0, 1.65), (0.8, 30.0, 7.5), 26)             # street level, down the jewellery street to the square
-    cam("CAM_460", (-13.0, 50.0, 1.4), (30.0, 66.0, 6.5), 24)             # in the square, low on the restaurant facade
+    for k, (loc, tgt, lens) in CAM.items(): cam("CAM_" + k, loc, tgt, lens)
     sc.camera = bpy.data.objects["CAM_310"]
     return sc
+
+
+def cull(sc, cam):
+    """per-shot visibility: hide instanced crowd/lanterns and point lights outside the camera frustum (render cost)"""
+    from bpy_extras.object_utils import world_to_camera_view
+    bpy.context.view_layer.update()
+    n = 0
+    for o in sc.objects:
+        if not ((o.type == "EMPTY" and o.instance_collection) or (o.type == "LIGHT" and o.data.type == "POINT")):
+            continue
+        p = world_to_camera_view(sc, cam, o.location)
+        d = (o.location - cam.location).length
+        vis = p.z > -1.0 and -0.35 < p.x < 1.35 and -0.6 < p.y < 1.6 and d < (90 if o.type == "LIGHT" else 160)
+        if o.type == "LIGHT" and d < 7: vis = True
+        o.hide_render = not vis; n += (not vis)
+    print("CULLED", cam.name, n)
 
 
 if __name__ == "__main__":
@@ -598,7 +688,7 @@ if __name__ == "__main__":
     if which != "none":
         os.makedirs(OUT, exist_ok=True)
         for s in (("310", "460") if which == "all" else which.split(",")):
-            sc.camera = bpy.data.objects["CAM_" + s]
+            sc.camera = bpy.data.objects["CAM_" + s]; cull(sc, sc.camera)
             sc.render.image_settings.file_format = "PNG"
             sc.render.filepath = os.path.join(OUT, f"upper_street_{s}.png")
             t = time.time(); bpy.ops.render.render(write_still=True); print("RENDER", s, round(time.time() - t, 1), "s", flush=True)
