@@ -290,3 +290,7 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 - Honest note: the license is held up in front of his fingers (fingers underneath, touching nothing inside), not pinched with the thumb on top. Gripping it with the thumb on the card face put the thumb through the card at every angle I tried.
 - Re-render running (prev14): 1,382 frames in 17 spans from an exact signature diff vs the build behind full_cut_v1, plus S16 and the S21 holo. ETA ≈07:40 UTC → assemble, watch, full_cut_v2 ≈08:10 UTC.
 - limb_check + clip_scan re-check on the new build running alongside (low priority).
+
+## 07:28 UTC — status
+- limb_check + clip_scan re-check on the fixed build: clip_scan 14 spans → 2 single frames (1123, 2497); limb_check ARMBACK 196 → 6 frames. The worst ARMBODY (LEAD S14 turn 3621–3645, G2 5337) came from on-the-spot turns not moving the arms; `Actor.turn` now carries the arms. That build changes 133 more frames (3573–3667, 5143–5263, 5299–5345) → prev15, queued after prev14.
+- prev14: 731/1,382 frames. Done ≈08:15, prev15 ≈08:25, then assemble + watch + full_cut_v2 ≈08:50 UTC.
