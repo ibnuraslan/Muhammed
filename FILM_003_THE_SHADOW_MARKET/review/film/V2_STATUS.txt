@@ -1,4 +1,4 @@
-veyr_seq01_v2.mp4 rebuilt 2026-12-20 11:10 UTC (late v2 shots landed: 040)
+veyr_seq01_v2.mp4 rebuilt 2026-12-20 11:48 UTC (late v2 shots landed: 040)
 re-animated v2 shots in the cut: 010, 020, 040, 060, 070, 080, 090, 100
 still v1 (waiting for v2): 030, 050
 050 v2 (claude/veyr-v2-050, first delivery) rejected by the editor: a duplicate Elias stands in the foreground for the first ~4 s (flagged unfixed in its own QA). v1 050 stays until a fixed 050 v2 is pushed.
