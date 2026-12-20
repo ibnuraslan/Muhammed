@@ -50,7 +50,7 @@ def build_push(reason):
         f"re-animated v2 shots in the cut: {', '.join(have) or 'none yet'}\n"
         f"still v1 (waiting for v2): {', '.join(s for s in ALL if s not in have) or 'none'}\n"
         "050 v2 first delivery was rejected (duplicate Elias in the foreground for ~4 s); "
-        + ("the fixed re-delivery is in the cut.\n" if "050" in have else "v1 050 stays until a fixed one lands.\n") +010 and 020 v2 come from claude/veyr-v2-010 and -020 if delivered.\n")
+        + ("the fixed re-delivery is in the cut.\n" if "050" in have else "v1 050 stays until a fixed one lands.\n") + "010 and 020 v2 come from claude/veyr-v2-010 and -020 if delivered.\n")
     git("add", "-f", "FILM_003_THE_SHADOW_MARKET/review/film/veyr_seq01_v2.mp4", "FILM_003_THE_SHADOW_MARKET/review/film/veyr_seq01_v2_contact.png",
         "FILM_003_THE_SHADOW_MARKET/review/film/veyr_seq01_v2_edl.json", "FILM_003_THE_SHADOW_MARKET/review/film/V2_STATUS.txt",
         "FILM_003_THE_SHADOW_MARKET/review/film/shots", "FILM_003_THE_SHADOW_MARKET/07_Animation")
