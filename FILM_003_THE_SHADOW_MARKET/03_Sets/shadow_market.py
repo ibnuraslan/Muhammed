@@ -44,7 +44,12 @@ AMBER = (1.0, 0.45, 0.1)
 def materials():
     M = {}
     cold = (0.45, 0.75, 1.0)
-    def T(n, b, s, rim=cold, ra=0.5, paint=0.3): return toon(n, srgb(b), srgb(s), rim=rim, rim_amt=ra, paint=paint)
+    def T(n, b, s, rim=None, ra=None, paint=None):
+        lo = n.lower()
+        met = 1.0 if any(k in lo for k in ("iron", "brass", "gilt", "coin", "tin", "bronze")) else (0.6 if "rust" in lo else 0.0)
+        rough = 0.32 if "floor" in lo and "sm_" in lo else 0.38 if any(k in lo for k in ("polwood", "gilt", "coin", "brass")) else \
+            0.5 if met else 0.85
+        return pbr(n, srgb(b), rough=rough, metal=met)
     M["brick"] = T("SM_Brick", "#4c4458", "#1a1828"); masonry(M["brick"], brick_w=0.44, row_h=0.2, mortar_col=(0.26, 0.26, 0.34), var=0.35, damp_h=5.0)
     M["brick2"] = T("SM_BrickRed", "#5a4046", "#1e1824"); masonry(M["brick2"], brick_w=0.42, row_h=0.2, mortar_col=(0.26, 0.24, 0.3), var=0.35, damp_h=4.0)
     M["vault"] = T("SM_VaultBrick", "#3e3a50", "#151422"); masonry(M["vault"], brick_w=0.5, row_h=0.24, mortar_col=(0.22, 0.22, 0.3), var=0.3, damp_h=0.0)
@@ -83,6 +88,7 @@ def materials():
     M["sky"] = flat("SM_SkyGrate", (0.65, 0.85, 1.0), 9.0)
     M["door"] = flat("SM_TunnelGlow", (0.45, 0.62, 0.9), 3.0)
     M["lens"] = flat("SM_Lens", (1.0, 0.9, 0.7), 40.0)
+    finalize_all()
     return M
 
 

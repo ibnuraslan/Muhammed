@@ -55,7 +55,12 @@ def plaster_mat(name, c0, c1, stain=(0.18, 0.13, 0.08)):
 
 def materials():
     M = {}
-    def T(n, b, s, rim=(0.5, 0.7, 1.0), ra=0.5, paint=0.3): return toon(n, srgb(b), srgb(s), rim=rim, rim_amt=ra, paint=paint)
+    def T(n, b, s, rim=None, ra=None, paint=None):
+        lo = n.lower()
+        met = 1.0 if any(k in lo for k in ("iron", "brass", "gilt", "coin", "tin", "bronze")) else (0.6 if "rust" in lo else 0.0)
+        rough = 0.32 if "floor" in lo and "sm_" in lo else 0.38 if any(k in lo for k in ("polwood", "gilt", "coin", "brass")) else \
+            0.5 if met else 0.85
+        return pbr(n, srgb(b), rough=rough, metal=met)
     M["plaster"] = plaster_mat("AP_Plaster", srgb("#7a6a54"), srgb("#9a8a6e"))
     M["plaster2"] = plaster_mat("AP_PlasterPale", srgb("#80705a"), srgb("#a49478"))
     M["brick"] = T("AP_Brick", "#7a4a3c", "#2a1a1e"); masonry(M["brick"], brick_w=0.23, row_h=0.075, mortar_col=(0.4, 0.36, 0.32), var=0.35, damp_h=0.0)
@@ -84,6 +89,7 @@ def materials():
     M["upper2"] = flat("AP_UpperGoldDim", (1.0, 0.5, 0.18), 5.0)
     M["winwarm"] = flat("AP_WinWarm", (1.0, 0.5, 0.2), 2.0)
     M["sky"] = None
+    finalize_all()
     return M
 
 

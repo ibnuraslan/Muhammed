@@ -433,6 +433,68 @@ def cone_shaft(coll, name, top, bottom, r_top, r_bot, m, seg=16):
     return o
 
 
+
+# ------------------------------------------------------------------ true-3D materials (director update: no paint filter)
+METALS = ("iron", "brass", "gilt", "coin", "tin", "rust", "bronze")
+
+
+def pbr(name, base, shadow=None, rim=None, rim_amt=None, paint=None, rough=0.75, metal=0.0, var=0.18, nscale=3.0, **kw):
+    """Drop-in for look.toon(): a Principled material with procedural tone variation. It keeps the toon node interface
+    (an Emission 'carrier' whose Color input the env_tools overlays - masonry/planks/cobbles - write into, and a Diffuse
+    node whose Normal they bump), so the overlays work unchanged; finalize_pbr() then routes both into the Principled."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; n = nt.nodes; l = nt.links
+    n.clear(); out = n.new("ShaderNodeOutputMaterial")
+    pb = n.new("ShaderNodeBsdfPrincipled"); l.new(pb.outputs[0], out.inputs["Surface"])
+    pb.inputs["Roughness"].default_value = rough; pb.inputs["Metallic"].default_value = metal
+    tc = n.new("ShaderNodeTexCoord"); nz = n.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = nscale; nz.inputs["Detail"].default_value = 6; nz.inputs["Roughness"].default_value = 0.6
+    l.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ramp = n.new("ShaderNodeValToRGB")
+    lo = tuple(c * (1 - var) for c in base); hi = tuple(min(1, c * (1 + var * 0.6)) for c in base)
+    ramp.color_ramp.elements[0].color = (*lo, 1); ramp.color_ramp.elements[1].color = (*hi, 1)
+    ramp.color_ramp.elements[0].position = 0.3; ramp.color_ramp.elements[1].position = 0.7
+    l.new(nz.outputs["Fac"], ramp.inputs[0])
+    em = n.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 0.0
+    l.new(ramp.outputs[0], em.inputs["Color"])
+    n.new("ShaderNodeBsdfDiffuse")
+    # fine roughness / micro bump breakup
+    rn = n.new("ShaderNodeTexNoise"); rn.inputs["Scale"].default_value = 25; l.new(tc.outputs["Object"], rn.inputs["Vector"])
+    rm = n.new("ShaderNodeMapRange"); rm.inputs["To Min"].default_value = max(0.02, rough - 0.15); rm.inputs["To Max"].default_value = min(1, rough + 0.15)
+    l.new(rn.outputs["Fac"], rm.inputs["Value"]); l.new(rm.outputs["Result"], pb.inputs["Roughness"])
+    m["pbr"] = 1
+    return m
+
+
+def finalize_pbr(m):
+    if not m or not m.get("pbr") or m.get("pbr_done"): return
+    nt = m.node_tree; n = nt.nodes; l = nt.links
+    pb = next(x for x in n if x.type == "BSDF_PRINCIPLED")
+    em = next((x for x in n if x.type == "EMISSION"), None)
+    if em and em.inputs["Color"].links:
+        l.new(em.inputs["Color"].links[0].from_socket, pb.inputs["Base Color"])
+    df = next((x for x in n if x.type == "BSDF_DIFFUSE"), None)
+    if df and df.inputs["Normal"].links:
+        l.new(df.inputs["Normal"].links[0].from_socket, pb.inputs["Normal"])
+    m["pbr_done"] = 1
+
+
+def finalize_all():
+    for m in bpy.data.materials: finalize_pbr(m)
+
+
+def no_paint_filter(sc, bloom=0.25):
+    """bypass the Kuwahara paint filter from style.setup_look (keep a soft bloom)."""
+    tree = getattr(sc, "compositing_node_group", None) or getattr(sc, "node_tree", None)
+    if not tree: return
+    rl = next((x for x in tree.nodes if x.bl_idname == "CompositorNodeRLayers"), None)
+    gl = next((x for x in tree.nodes if x.bl_idname == "CompositorNodeGlare"), None)
+    if rl and gl:
+        tree.links.new(rl.outputs["Image"], gl.inputs[0])
+        if "Strength" in gl.inputs:
+            try: gl.inputs["Strength"].default_value = bloom
+            except Exception: pass
+
+
 # ------------------------------------------------------------------ storm jars
 def bottle_mesh(name, h=0.36, w=0.24, neck=0.05, square=0.75, inner=1.0, seg=24):
     """Square-shouldered thick bottle (ref_lantern_bottle_style) as a lathe with a squircle cross-section."""
@@ -550,6 +612,8 @@ def setup_render(sc, samples=16, vol_end=120.0, look="AgX - Medium High Contrast
     except Exception as ex: print("rt", ex)
     try: sc.view_settings.look = look
     except Exception: pass
+    if os.environ.get("PAINT", "0") != "1":
+        no_paint_filter(sc)
     if kuwahara is not None:
         tree = getattr(sc, "compositing_node_group", None) or getattr(sc, "node_tree", None)
         if tree:
