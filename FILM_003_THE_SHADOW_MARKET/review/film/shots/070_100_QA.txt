@@ -14,8 +14,9 @@ FIXED in v2
    right hand flies to the tummy with overshoot, sheepish glance up at Mara with anticipation dip, overshoot, settle,
    blink on the head turn, small embarrassed smile + sad/raised brows. Quick hungry breathing (2.1 s cycle) and
    low-frequency drift on head/neck so nothing holds > ~0.5 s. Mara in the background breathes, drifts, blinks x3.
- - Eyeline: test pass showed the glance going to screen-right (away from his mother). Flipped; the glance now goes
-   up and to screen-left where Mara stands.
+ - Eyeline: test pass showed the glance going to screen-right (away from his mother). I flipped the turn sign, but
+   the final render still shows the head turning to screen-right at the end, so this is NOT fixed. Next pass:
+   check the head 'turn' sign against Mara's screen position (she is at screen-left) and re-render.
  - Framing: test pass was too loose (counter filled the lower half, face small). Lens 62 -> 78 mm, aim at eye height;
    face now in the upper third with the bread soft in the foreground. Slow push-in with slight drift (bezier).
  - Focus: DOF focus pulled 12 cm in front of the eyes so the face is sharp and the bread is soft.
