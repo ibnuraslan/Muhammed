@@ -1,11 +1,11 @@
 veyr_seq01_partial.mp4 - work-in-progress cut, rebuilt automatically by 07_Animation/editor_loop.py
-updated 2026-12-20 06:41 (new from nodes: 060; complete locally: 010,020,040,070,080)
+updated 2026-12-20 07:03 (new from nodes: 050; complete locally: 010,020,040,060,070,080)
 
   010: local
   020: local
   030: node
   040: local
-  050: partial/slate
+  050: node
   060: node
   070: local
   080: local
