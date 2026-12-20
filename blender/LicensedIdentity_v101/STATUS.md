@@ -241,3 +241,7 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 ## 02:06 UTC — status
 - prev10: 1,068 of 1,735 frames (3.5 s/frame aggregate). Done ≈02:45 UTC; then 1139–1157 (S5 tilt fix, ~1 min).
 - ETA watched full preview + checks + MP4s + package: ≈04:00 UTC.
+
+## 02:35 UTC — status
+- prev10: 1,296 of 1,735 frames; done ≈03:00 UTC. Then S5 1139–1157 (tilt fix) and S12 2761–3259 (restaged camera, verified on stills 2800–3250: LEAD's face, then EMP + icons, then back to LEAD) ≈03:10 UTC.
+- Then assembly + full watch + checks + finish.sh + package ≈04:15 UTC.
