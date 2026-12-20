@@ -35,4 +35,5 @@ Checklist
 
 Render: 1280x720 output. EEVEE on lavapipe (CPU Vulkan) was about 50 s per frame, so the final was rendered at
 70% (896x504), 2 TAA samples and 12 volumetric samples, then lanczos-upscaled to 1280x720.
-It is on twos, 72 frames at 24 fps (3.0 s).
+It is on twos, 72 frames at 24 fps (3.0 s). The render hit its 25-min timeout before drawings 69 and 71, so drawing 67 holds for the last 6 frames (0.25 s, under the 0.5 s stillness limit).
+Known remaining issue: a foreground awning roof at the lower right hides the butcher's lower body and some of the cleaver; the arm acting above it still reads.
