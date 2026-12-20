@@ -435,9 +435,13 @@ ck(5700, (101.7, -1.1, 1.5), (101.4, 1.4, 1.6), 28)
 ck(5790, (101.55, -1.15, 1.45), (DESK.x, DESK.y + 0.9, 1.15), 28)
 ck(5860, (DESK.x + 0.55, DESK.y - 0.1, 1.2), (DESK.x, DESK.y + 0.45, 0.85), 32)
 bpy.context.view_layer.update(); S.frame_set(5930); bpy.context.view_layer.update()
+for _o in [TAB_SCR["licnew_2"]] + list(TAB_SCR["licnew_2"].children):      # close-up: screen emission 0.8 so the white page is not blown out
+    for _m in _o.data.materials:
+        for _n in _m.node_tree.nodes:
+            if _n.type == 'EMISSION': _n.inputs[1].default_value = min(_n.inputs[1].default_value, 0.8)
 lsM = TAB_SCR["licnew_2"].matrix_world; lsn = (lsM.to_3x3() @ Vector((0, 0, 1))).normalized()
-ck(5925, lsM.translation + lsn * 0.4 + Vector((0.0, -0.1, 0)), lsM.translation, 34)
-ck(f1, lsM.translation + lsn * 0.14, lsM.translation + Vector((0.05, -0.02, 0)), 34)
+ck(5925, lsM.translation + lsn * 0.55 + Vector((0.0, -0.1, 0)), lsM.translation, 34)
+ck(f1, lsM.translation + lsn * 0.3, lsM.translation + Vector((0.03, -0.02, 0)), 34)    # stops at 30 cm: the licence page stays readable (14 cm burned out white)
 portal(L[39])
 
 # ================================================================== S21  TO SOMEONE ELSE (LOOP)  5964-6113
@@ -554,8 +558,9 @@ def item_at(f):
     if f <= 4490: return lic
     return pas
 LEAD.at_frame(4150); _hz = (LEAD.obj.matrix_world @ LEAD.R.PB["head"].head).z
-ck(4144, LEAD.cw((-1.05, -0.45, _hz - 0.05)), LEAD.cw((0.0, -0.25, _hz - 0.3)), 30)     # opens from his right side, on his face
-for f in [f_ for f_ in list(range(4172, 4613, 4)) + [4612] if not (4316 < f_ < 4352 or 4476 < f_ < 4506)]:   # no keys while the hand goes to the pocket
+ck(4144, LEAD.cw((-1.7, -0.9, _hz + 0.1)), LEAD.cw((0.0, -0.1, _hz - 0.2)), 30)     # opens wide on his right side (he steps back into place)
+LEAD.at_frame(4168); ck(4168, LEAD.cw((-1.2, -0.5, _hz + 0.2)), LEAD.cw((0.0, -0.3, _hz - 0.4)), 32)
+for f in [f_ for f_ in list(range(4180, 4613, 4)) + [4612] if not (4316 < f_ < 4352 or 4476 < f_ < 4506)]:   # no keys while the hand goes to the pocket
     S.frame_set(f); bpy.context.view_layer.update()
     hd = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
     yw = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
@@ -565,7 +570,8 @@ for f in [f_ for f_ in list(range(4172, 4613, 4)) + [4612] if not (4316 < f_ < 4
     if 4340 < f < 4492: tg = tg - Vector((0, 0, 0.025))      # keep the pinching fingers in frame
     ck(f, cpos, tg, 30 if 4340 < f < 4492 else (40 if f < 4492 else 36))
 _c = pov_cam(4612); _yy = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
-ck(4626, _c + _yy @ Vector((-0.1, 0.25, 0.35)), Vector((102.8, 3.0, 1.7)), 30)     # rises over his head before turning to the elevator
+ck(4622, _c + _yy @ Vector((-0.2, 0.15, 0.6)), _c + _yy @ Vector((-0.1, -0.6, -0.4)), 32)    # straight up, clear of his head
+ck(4632, _c + _yy @ Vector((-0.35, 0.5, 0.55)), Vector((102.8, 3.0, 1.7)), 30)     # rises over his head before turning to the elevator
 hold(scanner, G1, "R", 3672, 3840, along=0.06, out=0.03)
 sc2 = scanner.copy(); link(sc2)
 for ch in scanner.children:
