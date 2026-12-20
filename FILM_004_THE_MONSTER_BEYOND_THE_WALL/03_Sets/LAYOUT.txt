@@ -1,0 +1,37 @@
+FILM_004 - BEYOND THE WALL: set geography (scenes 04-08)            v1 2026-12-20
+Source: 01_Preproduction/master_plan.txt (Sc04-08), design_briefs.txt (scale chart), shotlist.py (cameras).
+
+WORLD MAP (metres, +Y = north = away from the city; Z up)
+  y = 0        IMPERIAL WALL, E-W, 80 m high, 28 m thick, buttresses /40 m, towers /500 m. City to the south.
+               Single gate at x = 0 in a projecting 70 m gatehouse: three recessed round arches, iron-strapped
+               two-leaf timber gate 17 m x 25 m, bronze IMPERIAL CREST (closed two-leaf gate under a half sun,
+               seven rays, in a circle - design_briefs) 7 m across above the arches.      -> build_valley.py (430)
+  y 0-1150     CAUSEWAY + GRASSLAND. Road (9 m, then 7 m) leaves the gate north; paving breaks up after 200 m.
+  y 1150       FOREST EDGE. Ancient forest: 50-62 m giants, 18-26 m young stands, a high canopy 40-60 m.
+  y 1150-3500  FOREST ROAD. Ruins with roots grown through them line the road.           -> build_forest_road.py
+  y ~3500      OLD MONUMENT CLEARING (tribute drop), 64 m across, road enters from the south. -> build_monument.py
+  (1800, 5200) HIDDEN SETTLEMENT inside an overhanging limestone alcove (~150-260 m cliff) on the valley's east
+               flank: invisible from the wall, visible to the ascending camera in 470.   -> build_settlement.py
+  |x| > 1.1 km MOUNTAINS (slate rock, forested lower slopes); valley closes north of y 9 km.
+
+SET-LOCAL FRAMES (each script is built around its own origin)
+  build_forest_road.py  origin on the road ~1.3 km from the wall. Road = lib04.road_curve(y) (+Y = away from wall).
+                        Forest edge at local y = -150 (grassland beyond). Shots 220, 310, 440, 450, 460.
+  build_monument.py     origin = clearing centre; monument at (0, 4), 21 m; road enters along -Y;
+                        convoy stopped at y -14/-24/-34 (Rowan's carriage = the last, y -34). Shots 230-300.
+  build_settlement.py   origin = arrival square centre (r 22 m); alcove centre (0, 70) r 120 m; beast seated at
+                        (0, 36) facing -Y, hands on the square's north rim; elder's platform at its right
+                        (bandaged) claw; entrance path + bronze bell platform to the south (9, -34). Shots 320-420.
+  build_valley.py       world frame above (km scale). Shots 210, 430, 470.
+
+SCALE (design_briefs scale chart; locked beast = 02_Characters/final/beast.blend)
+  Hollow Beast crouched 23 m (rest pose of the locked model), ~30 m standing; hand ~4.5 m; eye ~0.55 m.
+  Rowan 1.5 m. Tribute wagon 7.5 m long (Tripo). Settlement house 7 m to ridge, towers on rock pillars to ~30-55 m.
+  Giant trees overtop the beast (old giants 50-62 m); young stands are 10-24 m so it stands above them (Sc05 S5).
+
+CONTINUITY NOTES
+  * Same wagon asset for the convoy (Sc03-04), Rowan's carriage (Sc04-05) and the delivered carriage (Sc06).
+  * The bronze bell (Sc05 S5 answer, Sc06 S1 watchman, Sc08 S5) hangs on the platform at the settlement entrance.
+  * The crest on the gate (430) matches the crest cast on the beast's shackles (400).
+  * 470 still = END of the crane (settlement revealed under the rock, creature in a canopy gap below). The wall is
+    behind this camera; it reads in 210 and would read at the START of the 470 move (camera facing back south).

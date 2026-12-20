@@ -1,0 +1,72 @@
+FILM_004 - SETS, SCENES 04-08 (beyond the wall / the creature's domain / the revelation / the other side)  v1 2026-12-20
+Stills: review/sets/shot_<id>.jpg (1920x1080, Cycles CPU, 32 samples, OIDN), contact_sheet.jpg. Scripts: 03_Sets/ (README.md).
+Cameras: one per shotlist.py shot for scenes 04-08 (210-470, 27 stills); lens = shotlist lens_mm.
+
+PROCESS
+Every set went through 3-6 review passes at half size (24 samples), each critiqued and fixed before the final 1080p pass.
+Main problems found and fixed along the way:
+  * forest read as "lollipop" trees -> rebuilt mid trees (low crown, thick trunk, limbs, stacked leaf masses, smooth subdiv)
+  * global fog volume washed and grained every frame -> local sun-shaft key lights under canopy holes, mist pass for depth
+  * ferns as worm-like tubes -> flat pinnate frond ribbons; columns as brick chimneys -> stacked sandstone drums on plinths
+  * cameras inside geometry (wagon, horse, drum, barrel lid, beast drape) -> re-blocked shots + lib04.clear_lens guard
+  * beast placed on top of the monument -> re-blocked: it steps out of the east forest beside Rowan's carriage
+  * settlement under a closed overhang = a cave (dark, purple) -> shorter lip, brighter sky, neutral grade
+  * smoke volumes = noisy white pillars, procedural rock pillars = white eggs -> removed (thin alcove haze; Tripo towers keep
+    their own limestone pillars)
+  * A-posed characters -> lib04.relax_arms lowers the arms of every appended character (beast/horses untouched)
+  * gate: voussoir boxes rotated into spikes, then gapped into black stripes -> solid extruded arch rings
+  * valley: everything south of the wall flattened by a bug (no mountains) -> fixed; floating canopy clumps -> real trees
+  * 470 alcove as a striped curtain / floating slab -> one sculpted overhanging rock mass on two buttresses
+
+PER SHOT (final critique)
+210  Aerial over the causeway looking back at the 80 m wall: mountains frame it, three wagons + horses on the cracked road.
+     OK. Grassland still a little plain from this height; the forest the convoy enters is behind camera (move = turn later).
+220  Rowan's POV through a soft-edged canvas opening: root-split ruin, colossal trunks, ferns, sun-shaft key. OK. No deer yet.
+230  Low behind the convoy: the 28 m root-eaten monolith, pillar ring, old offering crates, supervisor/worker. Good.
+240  CU of the old mare (focus on her eye/head; rack-start), wagon and monument soft behind. Good; dark, moody.
+250  Waist-height among the abandoned wagons, barrels; the road out. Acceptable; no fleeing workers (animation).
+260  ECU of the water in an open barrel (rings in the surface), the clearing in the beast's shadow. Re-rendered with an open
+     barrel (first pass showed a closed lid).
+270  The eye through the canvas gap (eye glow 0.3). Reads; the locked beast albedo is very pale under overcast fill and looks
+     plastic up close -> look-dev note for the creature, not the set.
+280  From above: the carriage at the beast's hand, its shadow on the broken plaza, cuff + bandaged claw. Good.
+290  From the palm: first full reveal of face + upper body against the canopy, face key + rim. Strong. Rowan sits just out of
+     frame at this lens.
+300  Profile: hand by Rowan's carriage, the monument and pillars, the head above. Good.
+310  Monumental wide 3 m up: the beast (crouched, seen from behind) above a young stand carrying the carriage. Reads the scale;
+     it is crouched, not at full height (rig limit). Warm settlement specks too faint at this distance.
+320  OTS from the carriage high in the beast's hand: the village under the limestone alcove, towers, seated beast, bell
+     platform, square. Good reveal; the cliff surface is a bit soft/papery.
+330  Ground level: the planted hand, children in its path. Acceptable; dark under the drape.
+340  Rowan climbing down beside the delivered wagon, carpenter, elder, fires, houses. Good.
+350  85 mm across the square: elderly prisoner by the communal fire, Elara (red scarf) with the water, a soft foreground
+     mover. Good.
+360  Reunion two-shot, square + fires behind. Good (rest-pose acting only).
+370  End of the pull-back: whole square, seated beast, elder on his platform at its claw, tiny Rowan + Elara. The key
+     scale frame - reads very well. Hearth stones a touch too white.
+380  Side track: Rowan + Elara, scout returning with lantern and stretcher poles. Good.
+390  Behind Rowan: the elder on his treatment platform at the bandaged claw, crest cuff above. Good.
+400  Insert: the imperial crest (closed gate under a seven-ray half sun) on the cuff, raking warm key. Reads clearly; matches
+     the crest on the gate in 430.
+410  Low beside the giant claw and bandage, platform edge, Rowan. Good; bandage still a pale roll (creature look-dev).
+420  Dusk silhouette: the beast over Rowan + child, lantern post, warm windows. Good mood; small figures.
+430  Low outside the gate: three stepped round arches, iron-strapped leaves almost closed, warm city light in the gap, the
+     boy alone at the foot. Re-rendered with solid arch rings (first pass showed black gaps between voussoir boxes).
+440  Prisoner backing along the abandoned road between ferns, ruins and colossi. Good.
+450  Ground POV: the beast's hand and face above the root-split ruin. Strong.
+460  65 mm, prisoner's eye level: two scout lanterns glow in the trees (bokeh). Good.
+470  Crane end-frame over a golden-hour canopy (warm accent species): the hidden village glowing under an enormous rock
+     overhang on the valley flank, mountains in haze. Good. The beast is in a canopy gap below but hidden by branches (as
+     scripted); the wall belongs to the start of the move and is behind this camera.
+
+SCALE CHECK
+Beast crouched 23 m / ~30 m standing vs 50-62 m giant trees (overtop it), 10-24 m young stands (it towers over them),
+28 m monument, 7 m houses, 30-48 m towers, 80 m wall, 25 m gate leaves, 7.5 m wagon, 1.5 m Rowan. 370, 450, 290 and 320 read the
+30 m scale best.
+
+NOT DONE / NEXT
+* The beast standing, reaching or holding (needs the arm weight-paint + finger bones from REPORT_v4). Every shot uses its rest pose.
+* Deer, chickens, birds, smoke plumes, falling leaves, ripples in motion; posed/animated crowd.
+* Look-dev: the beast's pale albedo + plastic sheen under daylight; the bandage value; the settlement cliff surface
+  could use a sculpted strata pass; the grassland in 210 needs more large-scale shape (paths, field edges).
+* Cameras are blocking positions for review; the animatic decides the final moves (310, 320, 370 and 470 are moving shots).

@@ -20,3 +20,8 @@ FILM_003_THE_SHADOW_MARKET/review/sets_final/_city_frames/
 FILM_004_THE_MONSTER_BEYOND_THE_WALL/01_Preproduction/refs/*.png
 FILM_004_THE_MONSTER_BEYOND_THE_WALL/02_Characters/raw/
 FILM_004_THE_MONSTER_BEYOND_THE_WALL/**/*.blend1
+
+# FILM_004 sets: downloaded textures, raw Tripo exports, regenerable set .blends
+FILM_004_THE_MONSTER_BEYOND_THE_WALL/03_Sets/tex/
+FILM_004_THE_MONSTER_BEYOND_THE_WALL/03_Sets/raw/
+FILM_004_THE_MONSTER_BEYOND_THE_WALL/03_Sets/*.blend

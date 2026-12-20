@@ -1,0 +1,14 @@
+# FILM_004 03_Sets (beyond the wall) - Tripo text_to_model, hd v3.1-20260211, geometry detailed, texture detailed (4K),
+# PBR, delight. Submitted 2026-12-20. Prompts: see tripo_prompts in this file's git history / below (verbatim in session).
+# Exported GLB 2K -> raw/ (gitignored) -> decoded with `npx @gltf-transform/cli copy` -> reduced copies in props_tracked/.
+# name           task_id                               model_id                              key
+giant_tree      01a293eb-3ce3-7851-b4f6-66ad7a5a9711  01a293ed-106c-737e-b0c7-7cd103a0fa14  f004-set-giant-tree-v1
+monument        01a293eb-4073-7915-93a2-c6618970757d  01a293ee-06c5-739f-836e-aa3aa70d7fe9  f004-set-monument-v1
+tribute_wagon   01a293eb-444c-7d09-8f33-79d11d7e71d6  01a293ee-0832-7b71-96bd-d6c975ab5cd8  f004-set-tribute-wagon-v1
+settle_tower    01a293eb-484f-7f25-ab2a-a9e00ffa3978  01a293ed-3f41-76d9-8ef4-755a9bcd7c75  f004-set-settle-tower-v1
+mossy_boulder   01a293eb-8e9a-721d-b09f-c546804e9170  01a293ee-63ac-76d8-b607-940dacdb0145  f004-set-mossy-boulder-v1
+ruin_arch_roots 01a293eb-9281-7292-a59d-288ef1b19be0  01a293ed-6931-7263-8234-40e39498fb72  f004-set-ruin-arch-roots-v1
+bell_platform   01a293eb-960f-7290-904e-6d1f90319d68  01a293ed-cbb3-77f2-b04b-d267ad8c13dd  f004-set-bell-platform-v1
+offering_crates 01a293eb-99f9-74ad-a2cc-6715389e3e1e  01a293ee-d97f-7e25-888f-55a7b80084cf  f004-set-offering-crates-v1
+settle_house    01a293eb-cfd2-7741-94ca-9e54bac77957  01a293ef-11c6-7d71-8683-c1a01bd216c7  f004-set-settle-house-v1
+forest_tree     01a293eb-d3ab-7a3a-a884-3e8573e53894  01a293ee-39b4-7554-a870-eec83708b362  f004-set-forest-tree-v1
