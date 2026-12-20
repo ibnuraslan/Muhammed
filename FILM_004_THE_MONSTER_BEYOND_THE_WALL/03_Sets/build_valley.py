@@ -127,11 +127,29 @@ for k in range(-175, 176):         # buttresses every 40 m, crenellations
     if abs(x) < 2600:
         for j in range(4):
             L.box(f"cren{k}_{j}", (x + j * 10 - 15, -1, WALL_H + 2.2), (5, 4, 4.4), M["wall_trim"])
+# wall-face detail that reads at distance: string courses, arrow slits, machicolation corbels, weathering bands
+SLIT = L.flat_mat("slit", (0.015, 0.014, 0.013), 0.9)
+STAIN = L.flat_mat("wall_stain", (0.32, 0.29, 0.25), 0.95, noise_var=0.4, noise_scale=0.05)
+for zc in (20.0, 42.0, 62.0):
+    L.box(f"course{zc}", (0, 0.6, zc), (2 * WX, 1.4, 1.2), M["wall_trim"])
+for k in range(-60, 61):
+    x = k * 40.0 + 20
+    if abs(x) < 60: continue
+    for zr in (30.0, 52.0, 70.0):
+        L.box(f"slit{k}_{zr}", (x, 0.15, zr), (0.9, 0.5, 3.2), SLIT)
+    for j in range(8):
+        L.box(f"corbel{k}_{j}", (x - 17.5 + j * 5, 0.9, WALL_H - 3.0), (1.4, 2.0, 2.4), M["wall_trim"])
+for k in range(-40, 41):   # dark rain streaks under the parapet (value break-up at distance)
+    x = k * 40.0 + rnd.uniform(-10, 10)
+    if abs(x) < 50: continue
+    L.box(f"stain{k}", (x, 0.12, WALL_H - 18), (rnd.uniform(4, 10), 0.3, rnd.uniform(14, 30)), STAIN)
 for k in range(-14, 15):            # towers every 500 m
     x = k * 500.0
     if abs(x) < 10: continue
     L.box(f"tower{k}", (x, -6, WALL_H * 0.6), (34, 40, WALL_H * 1.2), M["wall"], bevel=0.5)
     L.box(f"towercap{k}", (x, -6, WALL_H * 1.2 + 2.5), (38, 44, 5), M["wall_trim"], bevel=0.3)
+    for zr in (40.0, 60.0, 80.0):
+        L.box(f"tslit{k}_{zr}", (x, 14.2, zr), (1.2, 0.5, 4.0), SLIT)
 
 # gatehouse: projecting mass, layered recessed arches, closing iron leaves, crest relief
 GH_W, GH_D = 70.0, 20.0
@@ -238,10 +256,12 @@ for i, (x, y) in enumerate(pts):
     z = height(x, y)
     L.instance(MT[4] if i % 23 == 0 else MT[i % 4], (x, y, z), rot_z=rnd.uniform(0, 6.28), scale=rnd.uniform(0.8, 1.25))
 # scattered trees + boulders in the grassland
-for i, (cx, cy) in enumerate(L.scatter_points(26, lambda r: (lambda x, y: (x, y) if abs(x - road_x(y)) > 70 else None)(r.uniform(-1300, 1300), r.uniform(250, FOREST_Y - 80)), seed=10, min_d=160)):
-    for j in range(rnd.randint(4, 14)):
-        x, y = cx + rnd.gauss(0, 22), cy + rnd.gauss(0, 22)
-        L.instance(MT[(i + j) % 5], (x, y, height(x, y)), rot_z=rnd.uniform(0, 6.28), scale=rnd.uniform(0.35, 0.7))
+copses = L.scatter_points(26, lambda r: (lambda x, y: (x, y) if abs(x - road_x(y)) > 70 else None)(r.uniform(-1300, 1300), r.uniform(250, FOREST_Y - 80)), seed=10, min_d=160)
+copses += [(road_x(760) - 90, 770), (road_x(780) + 110, 800)]   # foreground copses for scale in 210
+for i, (cx, cy) in enumerate(copses):
+    for j in range(rnd.randint(8, 18)):
+        x, y = cx + rnd.gauss(0, 26), cy + rnd.gauss(0, 26)
+        L.instance(MT[(i + j) % 5], (x, y, height(x, y)), rot_z=rnd.uniform(0, 6.28), scale=rnd.uniform(0.7, 1.1))
 BOULDER = L.prop_proto("mossy_boulder.glb", height=3.0, grade=(0.5, 0.75, (0.85, 0.9, 0.85)))
 for i, (x, y) in enumerate(L.scatter_points(120, lambda r: (lambda x, y: (x, y) if abs(x - road_x(y)) > 12 else None)(r.uniform(-900, 900), r.uniform(150, FOREST_Y)), seed=12, min_d=20)):
     L.instance(BOULDER, (x, y, height(x, y) - 0.5), rot_z=rnd.uniform(0, 6.28), scale=rnd.uniform(1.0, 3.5))
@@ -308,13 +328,15 @@ def horses(x, y, rz):
 def s_210():
     # Extreme wide aerial over the forest edge looking back south: three carriages on the cracked road leaving the
     # grassland for the forest, the colossal wall receding behind, mountains closing in.
-    L.mist(400, 9000)
+    L.mist(120, 4200)       # stronger aerial perspective: wall lighter/bluer than the foreground, mountains fade
+    SUN.data.energy = 3.6; SUN.data.color = (1.0, 0.9, 0.76)
+    SUN.rotation_euler = [math.radians(a) for a in (72, 0, 111)]   # low raking sun from the east: buttress shadows
     for k in range(3):
         y = 700 - k * 16; x = road_x(y)
         L.instance(WAGON, (x, y, height(x, y)), rot_z=math.radians(90), name=f"wagon{k}")
         horses(x, y, math.radians(90))
     y0 = 700
-    return L.camera("210", (road_x(y0) - 45, y0 + 130, height(0, y0) + 48), (road_x(y0) + 20, 0, 45))
+    return L.camera("210", (road_x(y0) - 28, y0 + 70, height(0, y0) + 24), (road_x(y0) + 10, 0, 58))
 
 
 @shot
@@ -346,7 +368,7 @@ def s_470():
 
 
 if not os.environ.get("NOCOMP"):
-    L.comp(fog_color=(0.62, 0.66, 0.7), fog=0.7, bloom=0.5, vignette=0.25, lift=(0.99, 1.0, 1.02), gain=(1.03, 1.0, 0.97))
+    L.comp(fog_color=(0.66, 0.71, 0.77), fog=0.8, bloom=0.5, vignette=0.25, lift=(0.99, 1.0, 1.02), gain=(1.03, 1.0, 0.97))
 if "--save" in A:
     L.save("valley.blend")
 

@@ -70,3 +70,15 @@ NOT DONE / NEXT
 * Look-dev: the beast's pale albedo + plastic sheen under daylight; the bandage value; the settlement cliff surface
   could use a sculpted strata pass; the grassland in 210 needs more large-scale shape (paths, field edges).
 * Cameras are blocking positions for review; the animatic decides the final moves (310, 320, 370 and 470 are moving shots).
+
+=== v2 (review notes from the scene-review session, 2026-12-20) ===
+* Creature = locked beast v8 everywhere: merged claude/film004-characters (same beast_v3img body; v8 = user-marked eye
+  placement + glow shader: gradient iris, slit pupil, cornea, socket light). Every set appends 02_Characters/final/beast.blend,
+  so all beast shots use it; the shots where the eyes read were re-rendered: 270, 290, 300, 330, 370, 420, 450 (+280).
+* Relit (moody key + rim, never black): 220 (bigger canvas opening, warm key + cool rim on the ruin, +0.5 EV), 250 (sun-shaft key
+  across the wheel, cool rim from the road, fill), 260 (open barrel from further back: warm low key on rim/water, cool rim on the
+  staves; the eye glow + canopy reflect in the rippled water), 280 (wagon key, face key + rim), 290 (face key, strong cool rim,
+  body fill, palm key).
+* 210: lower camera nearer the convoy, full-size foreground copses for scale, low raking sun from the east (buttress shadows),
+  stronger aerial perspective (mist 120-4200 m, bluer fog), wall-face detail: string courses at 20/42/62 m, arrow-slit rows,
+  machicolation corbels, rain streaks under the parapet, tower slits.

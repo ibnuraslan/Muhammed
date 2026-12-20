@@ -244,7 +244,14 @@ def s_220():
     tx, ty = c.x + 30, y + 13
     L.shaft_spot("shaft_key", (tx, ty, gz(tx, ty) + 2), SUN_DIR, energy=60000, spread=14)   # (volume dropped: grain at this range)
     cam = L.camera("220", eye, (c.x + 40, y + 14, gz(c.x, y) + 7))
-    L.canvas_sheet(cam, opening=(0.52, 0.32), center=(0.03, 0.02), dist=0.5)
+    L.canvas_sheet(cam, opening=(0.72, 0.44), center=(0.03, 0.03), dist=0.5, color=(0.42, 0.34, 0.24))
+    # relight: warm key on the ruin + giant base, cool rim, sky fill up
+    ruin_p = Vector((c.x + 30, y + 14, gz(c.x + 30, y + 14) + 4))
+    k = L.point("ruin_key", ruin_p + Vector((-10, -16, 14)), 2.5e5, (1.0, 0.82, 0.6), kind="SPOT", radius=1.0)
+    k.data.spot_size = math.radians(30); k.rotation_euler = (ruin_p - k.location).to_track_quat("-Z", "Y").to_euler()
+    r_ = L.point("ruin_rim", ruin_p + Vector((14, 18, 10)), 1.5e5, (0.6, 0.75, 1.0), kind="SPOT", radius=1.0)
+    r_.data.spot_size = math.radians(35); r_.rotation_euler = (ruin_p - r_.location).to_track_quat("-Z", "Y").to_euler()
+    bpy.context.scene.view_settings.exposure = 0.85
     return cam
 
 
@@ -325,6 +332,7 @@ for sid in IDS:
     L.render_cam(cam)
     for o in veg.objects:
         o.scale, o.hide_render = veg_state[o.name]
+    bpy.context.scene.view_settings.exposure = 0.35
     for o in list(bpy.data.objects):
         if o not in base_objs: bpy.data.objects.remove(o, do_unlink=True)
     for c in list(bpy.data.collections):

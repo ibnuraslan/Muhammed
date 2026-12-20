@@ -260,6 +260,11 @@ def s_250():
     for k, (x, y) in enumerate([(-2.0, -18), (1.5, -21)]):
         barrel(f"b{k}", (x, y, height(x, y)))
     o = L.cyl("rolling_barrel", (4.5, -30, height(4.5, -30) + 0.38), 0.38, 0.9, BARREL_M, verts=24, rot=(math.pi / 2, 0, 0.5))
+    # moody key: warm sun shaft raking across the wagon wheel + road; cool rim from the open road behind
+    L.shaft_spot("shaft_key", (0.5, -20, height(0.5, -20)), SUN_DIR, energy=1.2e5, spread=22)
+    key_spot("rim", (road_x(-20), -20, 1.5), (-6, -18, 5), energy=1.5e4, size=40, color=(0.62, 0.75, 1.0))
+    key_spot("fill", (1.5, -16, 1.0), (6, 6, 3), energy=2500, size=60, color=(0.8, 0.85, 0.95))
+    bpy.context.scene.view_settings.exposure = 0.75
     return L.camera("250", (2.6, -8, height(2.6, -8) + 1.0), (road_x(-60), -60, 2.5), roll=4)
 
 
@@ -274,8 +279,12 @@ def s_260():
     z = height(x, y) + 0.9
     head = bone_world(rig, "head", tail=False)
     wz = z - 0.05
-    cp = Vector((x - 0.05, y - 0.42, wz + 0.42)); tg = Vector((x, y + 0.02, wz))
-    return L.camera("260", cp, tg, fstop=11, focus=(tg - cp).length)
+    # moody key: low warm light on the rim + water (reflected), cool rim on the staves; the eye's glow reflects in the water
+    key_spot("rim_key", (x, y, wz), (-1.4, -0.6, 1.1), energy=180, size=45, color=(1.0, 0.75, 0.5))
+    key_spot("cool_rim", (x, y, wz - 0.2), (1.2, 1.0, 0.4), energy=120, size=50, color=(0.6, 0.72, 1.0))
+    bpy.context.scene.view_settings.exposure = 1.0
+    cp = Vector((x - 0.15, y - 0.95, wz + 0.62)); tg = Vector((x, y + 0.05, wz))
+    return L.camera("260", cp, tg, fstop=8, focus=(tg - cp).length)
 
 
 @shot
@@ -299,6 +308,11 @@ def s_280():
     h = bone_world(rig, "hand.R")
     w = L.instance(WAGON, (h.x - 4.5, h.y, h.z + 5.5), rot_z=math.radians(95), tilt=(0.2, -0.15), name="held_wagon")
     convoy(skip_last=True)
+    key_spot("wagon_key", (h.x - 4.5, h.y, h.z + 5), (-10, -14, 16), energy=5e4, size=24)
+    head = bone_world(rig, "head", tail=False)
+    key_spot("face_key", head, (-14, -12, 8), energy=3e5, size=18)
+    key_spot("rim", head, (10, 12, 12), energy=2.5e5, size=24, color=(0.6, 0.75, 1.0))
+    bpy.context.scene.view_settings.exposure = 0.7
     return L.camera("280", (h.x - 13, h.y - 9, h.z + 14), (h.x - 4, h.y, h.z + 2))
 
 
@@ -310,8 +324,10 @@ def s_290():
     top = surface_below(h)
     L.append_char("rowan.blend", (top.x, top.y, top.z), rot_z=math.radians(0))
     head = bone_world(rig, "head", tail=False)
-    key_spot("face_key", head, (-14, -10, 6), energy=4e5, size=16)
-    key_spot("rim", head, (8, 14, 14), energy=3e5, size=18, color=(0.6, 0.75, 1.0))
+    key_spot("face_key", head, (-14, -10, 6), energy=2.5e5, size=18)
+    key_spot("rim", head, (8, 14, 14), energy=4e5, size=20, color=(0.6, 0.75, 1.0))
+    key_spot("body_fill", head - Vector((0, 0, 8)), (-16, -4, -2), energy=6e4, size=40, color=(0.8, 0.82, 0.95))
+    key_spot("palm_key", top, (-4, -5, 6), energy=3000, size=30)
     return L.camera("290", (top.x - 2.2, top.y - 0.8, top.z + 0.45), head + Vector((0, 0, 1)))
 
 
@@ -339,6 +355,7 @@ for sid in IDS:
     cam = SETUPS[sid]()
     L.render_cam(cam)
     bpy.data.objects["sun"].data.energy = sun_e
+    bpy.context.scene.view_settings.exposure = 0.35
     for o in list(bpy.data.objects):
         if o not in base_objs: bpy.data.objects.remove(o, do_unlink=True)
     for c in list(bpy.data.collections):
