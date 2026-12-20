@@ -245,3 +245,11 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 ## 02:35 UTC — status
 - prev10: 1,296 of 1,735 frames; done ≈03:00 UTC. Then S5 1139–1157 (tilt fix) and S12 2761–3259 (restaged camera, verified on stills 2800–3250: LEAD's face, then EMP + icons, then back to LEAD) ≈03:10 UTC.
 - Then assembly + full watch + checks + finish.sh + package ≈04:15 UTC.
+
+## 03:30 UTC — full assembled preview watched (all 3,057 frames, with captions)
+- Assembled from prev3/6/7/8 + the exact re-renders prev10/11/12: no missing frames. Stamp removed (DELOGO), captions burned.
+- Fixes found while watching the full cut:
+  - Blurred close-ups at the end of S2 (≈700–711) and S20 (≈5935–5963), and a soft S21. Depth-of-field focus was only keyed in S17/S19, so it sat at 2.5–6 m in 0.15–1.4 m close-ups.
+  - New `scripts/s06_focus_follow.py`: focus follows the camera target in 640–712 and 5643–6113. Re-render prev13 (272 frames, ≈12 min).
+- Still not changed (noted): S13 (3260–3510) is a ~4 s hold on LEAD bent over the tablet with a slow camera; a dome strut crosses the lens for 2 frames in S21.
+- Next: re-assemble → watch S2/S20/S21 again → final 540 + 2K MP4s, style_check / clip_scan / limb_check, package (already running) → push ≈04:15 UTC.
