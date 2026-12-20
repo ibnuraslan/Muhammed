@@ -1,45 +1,66 @@
-SHOT 050 v2 - self-review (test passes at 640x360, frames 1/13/25/33/37/49/61/65/97/129)
+SHOT 050 v2 (rev B) - QA log
+============================
+Script: FILM_003_THE_SHADOW_MARKET/07_Animation/seq01_lower.py  (shot_050 + run_pose, kv, strip_props_near,
+furniture_boxes, penetration_check).  Run the check alone with:
+    blender -b -P 07_Animation/seq01_lower.py -- 050 --check --norender     (exit 1 on any failure)
 
-Rewrite: shot_050 in FILM_003_THE_SHADOW_MARKET/07_Animation/seq01_lower.py is now keyed pose-to-pose (kv() eased
-tracks) instead of a few blends: tinker bob -> anticipation head dip -> head snap with overshoot and settle -> held
-breath (shoulders hunch, brows up) -> grin with giggle bounce -> toy lifted, then arced into the pocket with a chest
-twist -> lean and push on the sack (anticipation) -> hop down and turn -> new run cycle (run_pose: flight phase, knee
-drive, heel kick, pumping bent arms, forward lean, counter-rotating chest, acceleration ramp, plants keyed by distance
-so the feet don't slide) -> leap -> catch anchored to Mara's chest (moves with her squash, lift and sway) -> legs
-dangle with decaying follow-through.  Mara: walks in, straightens up when she sees him, calls him (jaw), stop with a
-weight settle, drops onto her right knee with her arms thrown open (overshoot, beckoning pump), squash on impact,
-rises lifting him, then sways (yaw + side shift + head tilt).  Her arms IK onto his back.
+EDITOR / DIRECTOR NOTES ON REV A, AND WHAT WAS DONE
+1. Two Eliases in frame.  The set ships posed copies of the heroes as collection instances (X_elias_hold_002 at
+   (3.25, 9.49), about 0.9 m from his seat, plus seven X_mara_* copies along the street).  Shot 050 now hides every
+   X_elias_* and X_mara_* instance.  Re-checked all test frames: one Elias and one Mara only.
+2. Elias inside the bench/table.  Measured the furniture from the set's merged meshes: the table runs x 3.55-4.15 with
+   a solid crate under it (z 0.09-0.51), and his old seat (x 4.14) put his legs and lower body inside it.  His run
+   path also crossed it.  First move (onto the sack) failed the new check: the sack is a raised slab (z 0.15-0.25)
+   and his legs passed through it once he stood.
+   FINAL: he sits on the front edge of the crate stack (lid z 0.57) with his legs dangling and kicking (they kick
+   harder when he lights up).  To get down he pushes with his hands, slides his butt along the lid to the edge,
+   drops off the front with a landing squash, turns and runs.  Mara's approach and his run are in the open street
+   on the side away from the table.  Small baked props on the crate were removed.
+3. Automatic penetration check (new, runs on every frame of the shot):
+   - furniture_boxes(): AABBs of every bench/table/crate/sack island in Set_wood / Set_wood2 / Set_sack within
+     2.6 m of the action and below 1.3 m (12 boxes).
+   - penetration_check(): per frame, frame_set + evaluated (skinned) meshes of Elias and Mara, a BVHTree overlap
+     test against each box (logged pair count), and the depth of every vertex inside a box (distance to the
+     nearest face).  Fails above 1 cm.
+   Iterations (72 frames each):
+     a) sack seat ............................ 41 fails, 5.0 cm (legs in the sack slab while seated and standing)
+     b) crate seat, x 4.47 ................... 151 fails, 13 cm (shins hanging inside the crate front)
+     c) crate seat moved to the edge (x 4.31) 12/12 sampled fails, 4.1 cm (thighs 4 cm into the lid)
+     d) seat raised 5 cm ..................... 3 fails: f45 2.5 cm (joy kick swings the calves back under the edge),
+                                                f63 1.6 cm (the anticipation dip sinks his seat into the lid)
+     e) calf back-swing clamped, dip removed (anticipation now from the lean and hand push) ... PASS
+   FINAL: PENCHECK frames=72 boxes=12 worst=0.000 m fails=0
+4. Proper hug, as briefed: Mara drops onto her right knee (thigh vertical, shin flat, back foot on its toes,
+   front foot planted) with her arms open, overshoot, then a small beckoning pump.  Elias leaps and is caught.
+   His placement is solved every frame from measured body depths (Mara front 0.152 m, Elias front 0.145 m,
+   back 0.108 m) so chest meets chest with no gap.  He's shifted 11 cm to her right so his head goes over her
+   right shoulder; neck and head nod and tilt onto it.  His arms IK round the back of her neck.  Her arms IK round
+   his back, hands on his spine, elbows out.  She takes the impact with a squash (dip + lean back), rises with him
+   lifted off the ground, legs dangling with decaying follow-through, then sways (yaw, side shift, head tilt).
+   He rides with her because his position is anchored to her chest transform.
 
-Failures found and fixed:
- 1. Mara started BEHIND Elias at frame 1 (walk-direction sign flipped) -> she now walks in from the street.
- 2. A foreground extra (second boy in a brown coat) filled half of frame 1 -> tried hiding objects near the lens.
-    NOT FIXED in the final: after the camera move the extra (probably baked into the set's merged meshes) is still
-    in the lower right of the opening seconds and overlaps Elias's eyeline. Next pass: delete it from the set or
-    re-aim the opening camera.
- 3. Bench hid Elias up to the chin -> camera raised. Still only partly fixed: he reads from the chest up.
- 4. Face rig tore at the mouth with mouth_O / jaw_open above ~0.15 -> mouth shapes capped low; emotion now carried
-    by brows, smile and blinks.
- 5. Ending camera was jammed into the characters' waists -> it now pans to a profile two-shot of the hug.
- 6. Director note: the catch was a squat -> Mara now drops to one knee (back foot on toes, front foot forward).
- 7. Mara's lean at the kneel was too deep (30 deg) and pushed her head into his -> reduced to 16 deg.
+SELF-REVIEW CHECKLIST (test frames 1/17/33/49/65/81/97/113/129 at 640x360, then the final frames)
+ 1 Interpenetration ... bench/table/crate: automated check passes on all 72 frames.  Character-vs-character
+                        contact at the hug: chest-to-chest from measured depths; checked visually at f97/113/129.
+ 2 Contact ............ toy parented to hand.L until it scales away in the pocket; hands push on the lid; Mara's
+                        hands on his back, his hands behind her neck.
+ 3 Feet ............... seated feet dangle (no ground contact needed); run plants are keyed by distance, so
+                        stance feet don't slide; Mara's stop and kneel are planted.  The slide-off landing is a
+                        direct-angle pose, not IK: a small foot shift on landing is possible.
+ 4 Stiff/idle ......... no holds over 0.5 s: tinker bob and fiddle -> anticipation dip -> head snap with overshoot
+                        -> held breath -> grin + giggle bounce + leg kicks -> pocket arc -> push/slide/land ->
+                        run -> leap -> squash -> lift -> sway.
+ 5 Silhouette ......... the opening is now a 40 mm medium shot (rev A at 50 mm cut his head against the awning).
+ 6 Face ............... mouth shapes capped (mouth_O / jaw above ~0.15 tears the mouth on this rig); brows, smile
+                        and blinks carry it: focused -> startled brows up -> big smile.
+ 7 Eyelines ........... head turn computed from his facing to Mara's position (LOOK); reads screen-right toward
+                        her entrance.  Mara's head turns toward him in the hug.
+ 8 Props .............. toy on the hand bone; the wing pieces are hidden in this shot.
+ 9 Lighting ........... rim/fill unchanged from rev A, retargeted to the new seat.
+10 Camera ............. push on Elias, pan with the run, settles on a street-side profile two-shot of the hug.
 
-Known / not verified (deadline):
- - The hug was NOT re-checked at full size after the camera change. In the last test frames Elias's boots were near
-   the ground and his arms hadn't clearly wrapped her neck. There may still be interpenetration or gaps at
-   the contact.
- - The bench/run path wasn't checked for clipping in the first strides.
- - Rendered at 640x360 (EEVEE, 4 samples, on twos) and upscaled to 1280x720 to fit the render budget on CPU EEVEE
-   (~20 s per frame at half res).
-
-Final-render review (frames 81/97/113/143) - FAILURES STILL IN v2:
- - Catch (f97): Mara's leg IK splays her legs into a lunge or split rather than a clean one-knee kneel. Elias's and
-   Mara's heads overlap face to face (interpenetration) instead of his head resting on her shoulder.
-   Fix: put HUG_OFF z higher and y-offset his head to her right shoulder; add a real kneel pose (thigh vertical, shin
-   flat) instead of ankle IK.
- - Lift (f113-143): he ends standing beside her with his boots near the ground. The lift does not read, so the
-   anchor needs to be higher once she stands (crouch -> -0.03 with HUG_OFF z of about -0.35*He).
- - f113: a background walker crosses right in front of the lens (black blur on the left half). Exclude walkers
-   near the camera's path.
- - Opening: the foreground boy extra (see 2.) is still in shot.
- Acting before the catch (tinker, anticipation dip, head snap, held breath, grin, pocket, push-off, hop-down, run
- with flight phase) reads. The catch and hug need a v3 pass.
+KNOWN LIMITS
+ - Rendered at 640x360 (EEVEE, 4 samples, on twos) and upscaled to 1280x720 (lanczos): CPU EEVEE takes about 20 s
+   per frame.
+ - As the camera pans during the run (around f75-85) he passes briefly behind a barrel and the table corner.
+ - Character-vs-character penetration isn't in the automated check (furniture only).

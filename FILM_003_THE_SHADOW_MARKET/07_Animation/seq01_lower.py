@@ -427,6 +427,77 @@ def strip_set_toy():
     return c, top
 
 
+def strip_props_near(p, r, zmax=0.34):
+    """delete small baked props (tins, scrap) from the batched set meshes around a seat"""
+    import bmesh
+    for nm in ("Set_iron", "Set_rust", "Set_brass"):
+        o = bpy.data.objects.get(nm)
+        if not o: continue
+        mw = o.matrix_world; bm = bmesh.new(); bm.from_mesh(o.data)
+        dv = [v for v in bm.verts if ((mw @ v.co).xy - Vector(p).xy).length < r and (mw @ v.co).z < zmax]
+        if dv:
+            bmesh.ops.delete(bm, geom=dv, context="VERTS"); bm.to_mesh(o.data); o.data.update()
+        bm.free()
+
+
+def furniture_boxes(center, radius=2.6, names=("Set_wood", "Set_wood2", "Set_sack")):
+    """world AABBs of the bench / table / crate / sack islands around `center` (from the batched set meshes)"""
+    import bmesh
+    boxes = []
+    for nm in names:
+        o = bpy.data.objects.get(nm)
+        if not o: continue
+        mw = o.matrix_world; bm = bmesh.new(); bm.from_mesh(o.data); seen = set()
+        for v in bm.verts:
+            if v.index in seen or ((mw @ v.co).xy - Vector(center).xy).length > radius: continue
+            st = [v]; isl = []; seen.add(v.index)
+            while st:
+                x = st.pop(); isl.append(mw @ x.co)
+                for e in x.link_edges:
+                    y = e.other_vert(x)
+                    if y.index not in seen: seen.add(y.index); st.append(y)
+            mn = Vector([min(q[i] for q in isl) for i in range(3)]); mx = Vector([max(q[i] for q in isl) for i in range(3)])
+            if (mx - mn).length > 0.15 and mn.z < 1.3: boxes.append((nm, mn, mx))
+        bm.free()
+    return boxes
+
+
+def penetration_check(sc, chars, boxes, frs, tol=0.01, log=None):
+    """per frame: evaluated character meshes vs furniture boxes.  BVHTree overlap finds touching triangles; the depth
+    of every vertex inside a box (distance to the nearest box face) must stay under `tol`."""
+    from mathutils.bvhtree import BVHTree
+    bvs = []
+    for nm, mn, mx in boxes:
+        vs = [Vector((x, y, z)) for x in (mn.x, mx.x) for y in (mn.y, mx.y) for z in (mn.z, mx.z)]
+        fs = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        bvs.append((nm, mn, mx, BVHTree.FromPolygons(vs, fs)))
+    worst_all = 0.0; fails = []
+    for f in frs:
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
+        for ch_ in chars:
+            ev = ch_.evaluated_get(dg); me = ev.to_mesh(); mw = ch_.matrix_world
+            V = [mw @ v.co for v in me.vertices]
+            cb = BVHTree.FromPolygons(V, [tuple(p.vertices) for p in me.polygons])
+            for nm, mn, mx, bt in bvs:
+                pairs = len(cb.overlap(bt))
+                d = 0.0; dq = None
+                for q in V:
+                    if mn.x < q.x < mx.x and mn.y < q.y < mx.y and mn.z < q.z < mx.z:
+                        dd = min(q.x - mn.x, mx.x - q.x, q.y - mn.y, mx.y - q.y, q.z - mn.z, mx.z - q.z)
+                        if dd > d: d = dd; dq = q
+                if d > 0: worst_all = max(worst_all, d)
+                if d > tol:
+                    fails.append((f, ch_.name, nm, round(d, 3), pairs, tuple(round(c, 2) for c in mn), tuple(round(c, 2) for c in dq)))
+            ev.to_mesh_clear()
+    msg = "PENCHECK frames=%d boxes=%d worst=%.3f m fails=%d" % (len(frs), len(boxes), worst_all, len(fails))
+    print(msg, flush=True)
+    for x in fails[:40]: print("PENFAIL", x, flush=True)
+    if log:
+        with open(log, "w") as fh:
+            fh.write(msg + "\n"); fh.writelines("PENFAIL %s\n" % (x,) for x in fails)
+    return fails
+
+
 def shot_040(sc, test):
     """HAND INSERT 1, top: Elias's small fingers twist wire + a tin can into a scrap bird; the wing goes on."""
     frs = frames("040")
@@ -552,9 +623,10 @@ def shot_050(sc, test):
     el = hero("elias", 2048)
     mara = hero("mara", 1024, (0.7, 0.85))
     crowd = Crowd()
-    S = W(1, 9.5, 0.86, 0.0)                       # his seat (sack under the shelter), facing the street (-X)
+    S = Vector((4.31, 8.66, 0.0))                  # his seat: front edge of the crate (lid z 0.57), legs dangling, facing the street
     place(el, S, 180)
-    dirv = Vector((-0.65, -0.76, 0.0)).normalized()      # the line from his seat to his mum
+    strip_props_near(S, 0.5, zmax=0.75)
+    dirv = Vector((-0.8, -0.6, 0.0)).normalized()       # his mum comes from the open street (path misses table and crates)
     M = S + dirv * 2.5                             # where she stops, facing him
     hdM = math.degrees(math.atan2(S.y - M.y, S.x - M.x))
     hdE = hdM + 180.0
@@ -567,10 +639,13 @@ def shot_050(sc, test):
     body.scale = (0.65, 0.65, 0.65)
     body.parent = el.ob; body.parent_type = "BONE"; body.parent_bone = "hand.L"
     body.location = (0.0, -0.02, 0.03); body.rotation_euler = (0, 0, R(90))
-    head0 = S + Vector((-0.08, 0, 0.7))
-    C0 = Vector((2.0, 10.45, 1.85))
-    cam = camera("CAM050", 50, C0, head0, fstop=2.2)
+    head0 = S + Vector((-0.1, 0, 1.12))
+    C0 = Vector((2.3, 9.5, 1.45))
+    cam = camera("CAM050", 40, C0, head0 + Vector((0, 0, -0.1)), fstop=2.4)
     heroes = set(coll("Heroes").all_objects)
+    for o in bpy.data.objects:            # the set carries posed copies of the heroes (X_elias_*, X_mara_*): remove all
+        if o.name.startswith(("X_elias", "X_mara")):
+            o.hide_render = True; o.hide_viewport = True
     for o in bpy.data.objects:            # clear foreground extras/props that block the lens
         if o.type in ("CAMERA", "LIGHT") or o.name.startswith("Set_") or o in heroes: continue
         if (o.matrix_world.translation.xy - C0.xy).length < 1.4 or (o.parent and (o.parent.matrix_world.translation.xy - C0.xy).length < 1.4):
@@ -583,7 +658,28 @@ def shot_050(sc, test):
     VMAX, ACC = 2.7, 0.35
     # hug anchor: Elias's object origin relative to Mara's chest (her armature space)
     ch = mara.head["chest"].copy()
-    HUG_OFF = Vector((0.13 * Hm + 0.07 * He, 0.0, -0.58 * He))
+    def depth(R_, z):
+        vs = [v.co for v in R_.mesh.data.vertices if abs(v.co.z - z) < 0.04 and abs(v.co.y) < 0.12]
+        return max(v.x for v in vs), -min(v.x for v in vs)
+    shc = lambda R_: (R_.head["upper_arm.L"] + R_.head["upper_arm.R"]) * 0.5
+    m_front, _ = depth(mara, shc(mara).z - 0.12)
+    e_front, e_back = depth(el, el.head["chest"].z + 0.06)
+    e_sc = shc(el); e_ch = el.head["chest"].copy() + Vector((0, 0, 0.06))
+    print("050 depths mara front %.3f  elias front %.3f back %.3f" % (m_front, e_front, e_back), flush=True)
+    R180 = Matrix.Rotation(math.pi, 3, "Z")
+
+    def hug_place(mats, D):
+        """Elias's origin (Mara armature space) so his chest meets hers, shoulders level, shifted to her right so his
+        head can rest on her right shoulder; plus the points her hands and his hands hold"""
+        D3 = D.to_3x3()
+        msc = (mats["upper_arm.L"].translation + mats["upper_arm.R"].translation) * 0.5
+        tgt = msc + D3 @ Vector((m_front + e_front + 0.005, -0.11, 0.03))
+        org = tgt - R180 @ e_sc
+        chest_c = org + R180 @ e_ch
+        back = chest_c + D3 @ Vector((e_back + 0.015, 0, -0.02))
+        neck = mats["neck"].translation + D3 @ Vector((-0.07, 0, 0.04))
+        return org, back, neck
+    HUG_OFF = None
     # the catch distance (Mara crouched) -> run length
     def mara_D(P):
         _, mats = mara.solve(P)
@@ -613,22 +709,29 @@ def shot_050(sc, test):
         P["@root"] = Vector((x_end + 0.04 * A.smooth(u / 0.2) - 0.02 * A.smooth((u - 0.2) / 0.2),
                              0.035 * Hm * sway, -0.4 * Hm * max(0.0, crouch)))
         P["@yaw"] = 14 * sway
-        kn = max(0.0, min(1.0, crouch / 0.6))          # drops onto her right knee
+        kn = A.smooth(max(0.0, min(1.0, crouch / 0.6)))     # drops onto her right knee
+        kz = (mara.L1["R"] + 0.045) - mara.hipj["R"].z        # root drop for knee-on-ground, thigh vertical
+        P["@root"].z = lerp(P["@root"].z * 0.5, kz, kn) - 0.03 * Hm * kv([(tc - m_walk - 0.02, 0), (tc - m_walk + 0.08, 1), (tc - m_walk + 0.3, 0)], u)
+        rz = Matrix.Rotation(R(P["@yaw"]), 3, "Z")
         for sd in "LR":
+            hip = rz @ mara.hipj[sd] + P["@root"]
             if sd == "L":
-                off = Vector((0.13 + 0.12 * kn * Hm, 0.05, 0)); ta = 0.0
+                std = mara.leg_dirs(sd, hip, mara.ankle[sd] + Vector((x_end + 0.13, 0.05, 0)))
+                kne = mara.leg_dirs(sd, hip, mara.ankle[sd] + Vector((x_end + 0.33 * Hm, 0.06, 0)))
+                for k_ in std: P[k_] = Vector(std[k_]).lerp(Vector(kne[k_]), kn)
             else:
-                off = Vector((-0.11 - 0.3 * kn * Hm, -0.03, 0.02 * kn)); ta = 65 * kn
-            hip = Matrix.Rotation(R(P["@yaw"]), 3, "Z") @ mara.hipj[sd] + P["@root"]
-            P.update(mara.leg_dirs(sd, hip, mara.ankle[sd] + Vector((x_end, 0, 0)) + off, toe_angle=ta))
-        lean = kv([(0.0, 6), (0.2, -4), (0.55, 16), (tc - m_walk, 14), (tc - m_walk + 0.1, 12), (tc - m_walk + 0.4, 2),
+                std = mara.leg_dirs(sd, hip, mara.ankle[sd] + Vector((x_end - 0.11, -0.05, 0)))
+                kne = {"thigh.R": Vector((0.12, -0.03, -1)), "shin.R": Vector((-1, 0, -0.1)),
+                       "foot.R": Vector((-0.15, 0, -1)), "toe.R": Vector((1, 0, -0.05))}
+                for k_ in kne: P[k_] = Vector(std[k_]).lerp(kne[k_], kn)
+        lean = kv([(0.0, 6), (0.2, -4), (0.55, 16), (tc - m_walk - 0.02, 12), (tc - m_walk + 0.1, 2), (tc - m_walk + 0.4, 4),
                    (tc - m_walk + 0.8, -6), (tc - m_walk + 1.0, -3)], u)
         P["spine"] = [(0.02, 0, 1), ("lean", lean * 0.45), ("tilt", -5 * sway)]
         P["chest"] = [(0.02, 0, 1), ("lean", lean * 0.55), ("tilt", -4 * sway)]
         P["neck"] = [(0.08, 0, 1), ("nod", -lean * 0.35)]
         hn = kv([(0.0, 0), (0.5, -8), (tc - m_walk, -6), (tc - m_walk + 0.3, 10), (tc - m_walk + 0.8, 14)], u)
-        P["head"] = [(0.02, 0, 1), ("nod", hn), ("turn", kv([(0, 0), (tc - m_walk + 0.4, 0), (tc - m_walk + 0.8, 22)], u) + 5 * sway),
-                     ("tilt", 8 * sway_amt)]
+        P["head"] = [(0.02, 0, 1), ("nod", hn), ("turn", kv([(0, 0), (tc - m_walk - 0.1, 0), (tc - m_walk + 0.2, 18)], u) + 4 * sway),
+                     ("tilt", kv([(tc - m_walk, 0), (tc - m_walk + 0.3, 9)], u))]
         # arms: open wide (overshoot), a little beckoning pump, then wrap around him
         op = kv([(0.15, 0.0), (0.55, 1.15), (0.75, 0.95), (1.0, 1.05), (1.2, 0.95), (tc - m_walk - 0.1, 1.0)], u)
         for sd in "LR":
@@ -642,12 +745,12 @@ def shot_050(sc, test):
     global T_CATCH
     T_CATCH = 9.0
     Pc = mara_pose(m_walk + 0.9)
-    Dc, _ = mara_D(Pc)
-    anchor_c = mara.ob.matrix_world @ (Dc @ (ch + HUG_OFF))
+    Dc, mc = mara_D(Pc)
+    anchor_c = mara.ob.matrix_world @ hug_place(mc, Dc)[0]
     dist = (anchor_c - S).xy.length
     LEAP = 0.38
     tau = 0.0
-    while run_x(tau) < dist - LEAP: tau += 0.005
+    while run_x(tau) + 0.42 < dist - LEAP: tau += 0.005
     T_LEAP = T_RUN + tau
     T_CATCH = T_LEAP + 0.2
     print("050 timing: run dist %.2f  leap %.2f  catch %.2f" % (dist, T_LEAP, T_CATCH), flush=True)
@@ -664,15 +767,17 @@ def shot_050(sc, test):
         else:
             P = mara_pose(t)
         D, mats = mara_D(P)
-        if t >= T_CATCH - 0.12:                        # arms wrap around his back
+        org, back, neck = hug_place(mats, D)
+        if t >= T_CATCH - 0.14:                        # arms wrap around his back
             shL = mats["upper_arm.L"].translation; shR = mats["upper_arm.R"].translation
-            w = A.smooth((t - (T_CATCH - 0.12)) / 0.22)
+            w = A.smooth((t - (T_CATCH - 0.14)) / 0.24)
+            D3 = D.to_3x3()
             for sd, sh in (("L", shL), ("R", shR)):
                 g = A.sg(sd)
-                back = D @ (ch + HUG_OFF + Vector((0.09 * He, 0.05 * g, 0.52 * He)))
+                bk = back + D3 @ Vector((0, 0.035 * g + (-0.11 if sd == "L" else 0.11) * 0.0, 0.03 if sd == "L" else -0.06))
                 open_tip = mats[f"hand.{sd}"] @ Vector((0, mara.len[f"hand.{sd}"], 0))
-                tgt = open_tip.lerp(back, w)
-                P.update(mara.arm_dirs(sd, sh, tgt, pole=Vector((-0.3, g, -0.5)), hand_dir=Vector((0.1, -g, 0.05))))
+                tgt = open_tip.lerp(bk, w)
+                P.update(mara.arm_dirs(sd, sh, tgt, pole=Vector((0.1, g, -0.35)), hand_dir=D3 @ Vector((0.05, -g, -0.1))))
         face = blink_face(t, [1.6, 5.2], {
             "jaw_open": kv([(0.45, 0), (0.55, 0.55), (0.7, 0.2), (0.8, 0.5), (0.95, 0.0), (T_CATCH - 0.1, 0.0), (T_CATCH, 0.35),
                             (T_CATCH + 0.4, 0.12)], t),
@@ -684,18 +789,26 @@ def shot_050(sc, test):
             mara.key(P, f, face)
         else:
             mara.key_face(face, f)
-        mara_frames[f] = (D, P)
+        mara_frames[f] = (D, P, org, neck)
     mara.finish()
 
     # ---------------- Elias
+    LOOK = ((hdE - 180.0 + 180.0) % 360.0) - 180.0      # head turn from his seated facing to her
+    SEAT_DZ = float(os.environ.get("SEAT_DZ", "0.512"))   # butt on the crate lid z 0.57 (measured under-hip min z)
+    XOFF = 0.42                                           # how far he slides forward off the crate before running
     def seated(t):
         P = A.base_pose(el, 0.3)
         bounce = (kv([(1.55, 0.0), (1.62, 0.025), (1.72, 0.0), (1.8, 0.018), (1.9, 0.0)], t)
                   + 0.004 * math.sin(t * 7.0) * (1 - A.smooth((t - 0.7) / 0.2)))
-        dip = kv([(2.3, 0.0), (2.62, -0.035)], t)
-        P["@root"] = Vector((0.0, 0, -0.22 + bounce * He + dip * He))
+        dip = 0.0          # (anticipation comes from the forward lean + hand push; the seat can't sink into the lid)
+        P["@root"] = Vector((0.0, 0, -0.22 + SEAT_DZ + bounce * He + dip * He))
+        kick = 1.0 + 1.6 * A.smooth((t - 1.6) / 0.3) * (1 - A.smooth((t - 2.2) / 0.3))   # happy kicking when he lights up
         for sd in "LR":
-            P[f"thigh.{sd}"] = (1, 0.15 * A.sg(sd), -0.12); P[f"shin.{sd}"] = (0.1, 0.03 * A.sg(sd), -1)
+            ph = 0.0 if sd == "L" else math.pi
+            sw = max(-0.18, 0.22 * math.sin(t * 2 * math.pi * (0.7 + 0.8 * (kick > 1.2)) + ph) * kick)   # calves stay clear of the crate
+            P[f"thigh.{sd}"] = (1, 0.15 * A.sg(sd), -0.1)
+            P[f"shin.{sd}"] = (0.35 + sw, 0.03 * A.sg(sd), -1)
+            P[f"foot.{sd}"] = (0.5 + sw, 0, -0.4)
         # head: tinkering bob -> anticipation dip -> SNAP up & round (overshoot) -> settle
         look = kv([(T_HEAR, 0.0), (T_SNAP, -0.12), (T_SNAP + 0.14, 1.12), (T_SNAP + 0.34, 0.96), (T_SNAP + 0.5, 1.0)], t)
         tink = 0.06 * math.sin(t * 2 * math.pi * 1.4) * (1 - A.smooth((t - T_HEAR) / 0.15))
@@ -706,7 +819,7 @@ def shot_050(sc, test):
         P["chest"] = [(0.0, 0, 1), ("lean", lean * 0.5), ("turn", twist * 0.6)]
         P["neck"] = [(0.0, 0, 1), ("nod", 25 * (1 - look) + tink * 40)]
         P["head"] = [(0.0, 0, 1), ("nod", 22 * (1 - look) + tink * 30 - lean * 0.3 * look),
-                     ("turn", 40 * look - twist * 0.8), ("tilt", 6 * math.sin(t * 2.5) * (1 - look) + kv([(1.6, 0), (1.75, -8), (2.0, 0)], t))]
+                     ("turn", LOOK * look - twist * 0.8), ("tilt", 6 * math.sin(t * 2.5) * (1 - look) + kv([(1.6, 0), (1.75, -8), (2.0, 0)], t))]
         # shoulders hunch with the held breath, then drop
         sh = kv([(1.2, 0.0), (1.45, 1.0), (1.65, 0.0)], t)
         for sd in "LR":
@@ -732,20 +845,24 @@ def shot_050(sc, test):
         u = (t - T_PUSH) / (T_RUN - T_PUSH)
         P = seated(T_PUSH)
         Pst = A.base_pose(el, 0.0)
-        up = kv([(0.0, -0.22 - 0.035 * He), (0.45, 0.03), (0.75, -0.02), (1.0, -0.06 * He)], u)
-        P["@root"] = Vector((kv([(0, 0.0), (1, 0.12)], u), 0, up))
+        seat = -0.22 + SEAT_DZ
+        # hands push, butt slides along the lid to the edge, drops, lands with a squash (knees bend), rises into the run
+        up = kv([(0.0, seat), (0.3, seat + 0.012), (0.42, seat - 0.02), (0.68, -0.13 * He), (0.82, -0.09 * He),
+                 (1.0, -0.06 * He)], u)
+        P["@root"] = Vector((kv([(0, 0.0), (0.38, 0.3), (0.7, XOFF), (1, XOFF)], u), 0, up))
         for sd in "LR":
             g = A.sg(sd)
-            P[f"thigh.{sd}"] = kv([(0.0, Vector((1, 0.15 * g, -0.12))), (0.5, Vector((0.3, 0.08 * g, -1))),
-                                   (0.8, Vector((0.25, 0.05 * g, -1))), (1.0, Vector((0.45 if sd == "L" else 0.05, 0.05 * g, -1)))], u)
-            P[f"shin.{sd}"] = kv([(0.0, Vector((0.1, 0, -1))), (0.5, Vector((-0.1, 0, -1))), (0.8, Vector((-0.45, 0, -1))),
-                                  (1.0, Vector((-0.3, 0, -1)))], u)
-            P[f"foot.{sd}"] = el.footvec[sd].copy()
+            P[f"thigh.{sd}"] = kv([(0.0, Vector((1, 0.15 * g, -0.1))), (0.36, Vector((1, 0.12 * g, -0.25))),
+                                   (0.6, Vector((0.35, 0.08 * g, -1))), (0.72, Vector((0.7, 0.08 * g, -1))),
+                                   (1.0, Vector((0.45 if sd == "L" else 0.05, 0.05 * g, -1)))], u)
+            P[f"shin.{sd}"] = kv([(0.0, Vector((0.35, 0, -1))), (0.36, Vector((0.4, 0, -1))), (0.6, Vector((0.05, 0, -1))),
+                                  (0.72, Vector((-0.45, 0, -1))), (1.0, Vector((-0.3, 0, -1)))], u)
+            P[f"foot.{sd}"] = kv([(0.0, Vector((0.5, 0, -0.4))), (0.6, Vector((0.6, 0, -0.3))), (0.72, el.footvec[sd].copy())], u)
         lean = kv([(0.0, 26), (0.4, 6), (0.75, 22), (1.0, 18)], u)
         P["spine"] = [(0.0, 0, 1), ("lean", lean * 0.5)]
         P["chest"] = [(0.0, 0, 1), ("lean", lean * 0.5), ("turn", kv([(0, 28), (0.5, -8), (1, 0)], u))]
         P["neck"] = [(0.0, 0, 1), ("lean", -lean * 0.3)]
-        P["head"] = [(0.0, 0, 1), ("nod", -lean * 0.4), ("turn", kv([(0, 18), (0.5, 12), (1, 0)], u))]
+        P["head"] = [(0.0, 0, 1), ("nod", -lean * 0.4), ("turn", kv([(0, LOOK * 0.45), (0.5, LOOK * 0.3), (1, 0)], u))]
         for sd in "LR":
             g = A.sg(sd)
             a = kv([(0.0, -0.1), (0.4, 0.6 if sd == "L" else -0.5), (1.0, -0.6 if sd == "L" else 0.7)], u)
@@ -767,10 +884,11 @@ def shot_050(sc, test):
             P[f"upper_arm.{sd}"] = (0.6, 0.55 * g, 0.55)
             P[f"forearm.{sd}"] = (0.3, -0.95 * g, 0.2)
             P[f"hand.{sd}"] = (-0.1, -0.9 * g, 0.0)
-        P["spine"] = [(0.0, 0, 1), ("lean", 6)]
-        P["chest"] = [(0.0, 0, 1), ("lean", 4)]
-        P["neck"] = [(0.0, 0, 1), ("nod", 8)]
-        P["head"] = [(0.0, 0, 1), ("turn", -28), ("nod", 10 + 4 * math.sin(t * 3)), ("tilt", -10)]
+        P["spine"] = [(0.0, 0, 1), ("lean", 4)]
+        P["chest"] = [(0.0, 0, 1), ("lean", 3)]
+        nz = kv([(T_CATCH - 0.1, 0.0), (T_CATCH + 0.25, 1.0)], t)       # head settles onto her right shoulder
+        P["neck"] = [(0.0, 0, 1), ("nod", 22 * nz), ("tilt", -16 * nz)]
+        P["head"] = [(0.0, 0, 1), ("nod", (14 + 3 * math.sin(t * 2.6)) * nz), ("tilt", -14 * nz), ("turn", 28 * nz)]
         return P
 
     dE = Vector((math.cos(R(hdE)), math.sin(R(hdE)), 0))
@@ -781,30 +899,44 @@ def shot_050(sc, test):
             P = seated(t)
         elif t < T_RUN:
             P = scramble(t)
-            u = A.smooth((t - T_PUSH - 0.05) / (T_RUN - T_PUSH - 0.05))
+            u = A.smooth((t - T_PUSH - 0.45 * (T_RUN - T_PUSH)) / (0.55 * (T_RUN - T_PUSH)))   # turns once off the crate
             rot = lerp(180.0, hdE + 360 if hdE < 0 else hdE, u)
         else:
             rot = hdE + 360 if hdE < 0 else hdE
             tau = t - T_RUN
             x = run_x(tau)
-            Prun = run_pose(el, min(x, dist - LEAP + 0.25), lean=kv([(0, 26), (0.35, 18)], tau), arm=kv([(0, 0.6), (0.3, 1.1)], tau))
+            Prun = run_pose(el, min(x + XOFF, dist - LEAP + 0.25), lean=kv([(0, 26), (0.35, 18)], tau), arm=kv([(0, 0.6), (0.3, 1.1)], tau))
             Prun["@root"] = Vector((0, Prun["@root"].y, Prun["@root"].z))
+            x = x + XOFF
             run_loc = S + dE * min(x, dist)
             if tau < 0.12:              # blend out of the scramble pose
                 Psc = scramble(T_RUN - 1e-3)
                 Psc["@root"] = Vector((0, 0, Psc["@root"].z))
                 P = ("blend", A.blend_pose(el, Psc, Prun, A.smooth(tau / 0.12)))
                 loc = S + dE * x
+                Psc["@root"] = Vector((0, 0, Psc["@root"].z))
             elif t < T_LEAP:
                 P = Prun; loc = run_loc
             else:
-                D, _ = mara_frames[f]
-                anchor = mara.ob.matrix_world @ (D @ (ch + HUG_OFF))
+                D, _, org, neck = mara_frames[f]
+                anchor = mara.ob.matrix_world @ org
                 Ph = hug_pose(t)
+                # his arms wrap round her neck: IK in his armature space (object placed as it will be keyed)
+                sway0 = math.sin((t - T_CATCH - 0.75) * 2 * math.pi * 0.85) * A.smooth((t - T_CATCH - 0.75) / 0.4)
+                rot_h = rot + (14 * sway0 if t >= T_CATCH else 0.0)
+                Mw = Matrix.Translation(anchor) @ Matrix.Rotation(R(rot_h), 4, "Z")
+                nk = Mw.inverted() @ (mara.ob.matrix_world @ neck)
+                wa = A.smooth((t - (T_CATCH - 0.12)) / 0.25)
+                for sd in "LR":
+                    g = A.sg(sd)
+                    shp = el.posed_point(Ph, f"upper_arm.{sd}")
+                    reach = shp + Vector((0.25, 0.05 * g, 0.12))
+                    tgt = reach.lerp(nk + Vector((0, -0.05 * g, 0)), wa)
+                    Ph.update(el.arm_dirs(sd, shp, tgt, pole=Vector((0, g, -1)), hand_dir=Vector((0.2, -g, 0))))
                 w = A.smooth((t - T_LEAP) / (T_CATCH - T_LEAP + 0.05))
                 hop = 0.12 * He * math.sin(math.pi * min(1.0, (t - T_LEAP) / (T_CATCH - T_LEAP + 0.05)))
                 leap_loc = S + dE * min(dist, x)
-                loc = leap_loc.lerp(anchor, w) + Vector((0, 0, hop))
+                loc = leap_loc.lerp(anchor, w) + Vector((0, 0, hop * (1 - w)))
                 Prun["@root"] = Vector((0, 0, Prun["@root"].z * (1 - w)))
                 P = ("blend", A.blend_pose(el, Prun, Ph, w))
                 if t >= T_CATCH:
@@ -829,14 +961,14 @@ def shot_050(sc, test):
 
     replace_static_walkers(crowd, [cam], frs, maxd=40, maxn=10)
     for k in range(5):
-        crowd.walker(rnd.choice(list(crowd.src)), (rnd.choice((-2.4, -1.5, 0.5)), rnd.uniform(4, 18), 0), R(rnd.choice((90, -90))), frs,
+        crowd.walker(rnd.choice(list(crowd.src)), (rnd.choice((-2.4, -1.5)), rnd.uniform(4, 18), 0), R(rnd.choice((90, -90))), frs,
                      speed=rnd.uniform(1.0, 1.3), tired=0.4)
     # camera: slow push on him; follows the run with a pan and settles on the reunion
     hug = Vector((anchor_c.x, anchor_c.y, 1.0))
     side = Vector((-dirv.y, dirv.x, 0))             # profile on the hug
-    if side.dot(C0 - hug) < 0: side = -side
+    if side.x > 0: side = -side                     # stay on the street side
     endc = hug + side * 3.3 + Vector((0, 0, 0.45))
-    keys = [(0.0, C0, head0), (T_RUN - 0.1, C0 + Vector((0.15, -0.08, -0.08)), head0 + Vector((0, 0, 0.04))),
+    keys = [(0.0, C0, head0 + Vector((0, 0, -0.1))), (T_RUN - 0.1, C0 + Vector((0.15, -0.08, -0.08)), head0 + Vector((0, 0, -0.06))),
             (T_CATCH + 0.2, endc + side * 0.3, hug + Vector((0, 0, -0.05))),
             (SHOT_SEC["050"], endc, hug + Vector((0, 0, 0.12)))]
     for (tk, loc, look) in keys:
@@ -1134,6 +1266,20 @@ if __name__ == "__main__":
         if left:
             replace_static_walkers(Crowd(), [sc.camera], frs, maxd=60, maxn=12)
     print(f"SETUP {shot} {time.time() - t0:.1f}s", flush=True)
+    if "--check" in a and shot == "050":
+        cen = Vector((3.9, 10.0, 0))
+        bx = furniture_boxes(cen)
+        for b in bx: print("BOX", b[0], tuple(round(x, 2) for x in b[1]), tuple(round(x, 2) for x in b[2]))
+        heroes = [o for o in coll("Heroes").objects if o.type == "MESH" and o.name.split(".")[0] in ("elias", "mara")]
+        cs = int(os.environ.get("CHECK_STEP", "1"))
+        fails = penetration_check(sc, heroes, bx, frs[::cs], log=os.path.join(FILM, "review", "film", "shots", "050_pencheck.txt"))
+        sc.frame_set(1); dg = bpy.context.evaluated_depsgraph_get()
+        el_ = heroes[0] if heroes[0].name.startswith("elias") else heroes[1]; me = el_.evaluated_get(dg).to_mesh()
+        zs = [(el_.matrix_world @ v.co) for v in me.vertices]
+        rg = bpy.data.objects[el_.parent.name]; hj = rg.matrix_world @ rg.pose.bones["thigh.L"].head
+        seat = [q.z for q in zs if (q.xy - hj.xy).length < 0.12 and q.z < hj.z + 0.05]
+        print("SEATZ hip joint %s  min z under hip: %.3f" % (tuple(round(c, 2) for c in hj), min(seat)), flush=True)
+        if "--norender" in a or fails: sys.exit(1 if fails else 0)
     if "--frames" in a:
         f0, f1 = map(int, a[a.index("--frames") + 1].split("-")); sc.frame_start, sc.frame_end = f0, f1
     if "--step" in a:
