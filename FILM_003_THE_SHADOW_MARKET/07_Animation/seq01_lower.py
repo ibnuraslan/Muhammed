@@ -54,7 +54,7 @@ def render_setup(sc, shot, samples=8, pct=100):
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720; sc.render.resolution_percentage = pct
     e = sc.eevee
     e.taa_render_samples = samples
-    try: e.volumetric_samples = 24
+    try: e.volumetric_samples = int(os.environ.get("VOLSAMP", "24"))
     except Exception: pass
     try: e.shadow_pool_size = "1024"
     except Exception: pass
@@ -667,45 +667,105 @@ def shot_060(sc, test):
         for kp in fc.keyframe_points: kp.interpolation = "BEZIER"
 
 
+def kv(t, pts):
+    """acting curve: (time, value) keys, eased (smoothstep) between successive keys; author overshoot as extra keys"""
+    if t <= pts[0][0]: return pts[0][1]
+    for (t0, v0), (t1, v1) in zip(pts, pts[1:]):
+        if t <= t1: return v0 + (v1 - v0) * A.smooth((t - t0) / max(1e-6, t1 - t0))
+    return pts[-1][1]
+
+
+def wob(t, seed, amp=1.0):
+    """low-frequency organic drift (sum of incommensurate sines) - keeps a held pose alive"""
+    return amp * (0.55 * math.sin(t * 1.7 + seed) + 0.3 * math.sin(t * 3.1 + seed * 2.3) + 0.15 * math.sin(t * 5.3 + seed * 0.7))
+
+
+def sg_(s):
+    return 1 if s == "L" else -1
+
+
+def bump(t, t0, up, hold, down):
+    return A.smooth((t - t0) / up) * (1 - A.smooth((t - t0 - up - hold) / down))
+
+
 def shot_070(sc, test):
-    """MCU from inside the bakery window: Elias's face lit warm; eyes on bread, slow blink, a swallow, stomach growl,
-    embarrassed glance up at his mother."""
+    """MCU from inside the bakery window (bread soft in the foreground): Elias presses close, eyes go wide and lock on the
+    bread, slow blink, swallow; stomach growls -> hand to tummy, hunch; embarrassed glance up at his mother.  v2 acting:
+    anticipation, overshoot/settle, head saccades, blinks on head turns, quick hungry breathing, no holds > ~0.5 s."""
     frs = frames("070")
     el = hero("elias", 2048); mara = hero("mara", 1024, (0.7, 0.85))
     eloc = W(-1, 28.0, 0.75, 0.0)
     place(el, eloc, 180)     # facing -X world = toward the bakery window
     place(mara, W(-1, 28.55, 1.05, 0.0), 180 + 15)
     eye = el.ob.matrix_world @ Vector(el.mesh.get("eye_world", (0.1, 0, 0.93)))
-    cam = camera("CAM070", 85, W(-1, 28.08, -1.6, 1.3), eye + Vector((0, 0, -0.03)), fstop=2.2)
+    aim = eye + Vector((0, 0, 0.0))
+    cam = camera("CAM070", 78, W(-1, 28.08, -1.6, 1.22), aim, fstop=2.0)
+    cam.data.dof.focus_distance = (eye - cam.location).length - 0.12
     for f in frs:
         t = T(f)
-        P = A.stand_pose(el, t, tired=0.1, breathe=1.3)
-        swallow = A.smooth((t - 1.4) / 0.15) * (1 - A.smooth((t - 1.75) / 0.2))
-        growl = A.smooth((t - 1.8) / 0.25) * (1 - A.smooth((t - 2.6) / 0.3))
-        glance = A.smooth((t - 2.5) / 0.35)
-        P["head"] = [P["head"], ("nod", 6 + 7 * swallow - 22 * glance), ("turn", -28 * glance)]
-        P["neck"] = [P["neck"], ("nod", 4 * swallow - 8 * glance), ("turn", -8 * glance)]
-        # hand to the tummy when it growls, hides it
+        P = A.stand_pose(el, t, tired=0.05, breathe=0.0)
+        # quick, shallow hungry breathing (~2.1 s), held during the swallow, a catch on the growl
+        br = math.sin(2 * math.pi * t / 2.1) * (1 - 0.8 * bump(t, 1.55, 0.1, 0.25, 0.15))
+        # press close: anticipation back (0-0.25), surge in with overshoot (0.55), settle (0.8); recoil a hair on the growl
+        lean = kv(t, [(0, 0), (0.22, -3.5), (0.55, 11), (0.8, 8.5), (2.0, 9.5), (2.25, 6), (2.6, 13), (2.95, 10), (3.5, 9)])
+        push = kv(t, [(0, 0), (0.22, -0.015), (0.55, 0.06), (0.8, 0.05), (3.5, 0.045)])
+        P["@root"] = Vector(P["@root"]) + Vector((push, 0, 0.004 * br - 0.02 * bump(t, 2.15, 0.2, 0.5, 0.4)))
+        for s in "LR":
+            P.update(el.leg_dirs(s, el.hipj[s] + Vector(P["@root"]), el.ankle[s].copy()))
+        growl = bump(t, 2.05, 0.3, 0.9, 0.4)                     # hand on tummy
+        jolt = bump(t, 1.98, 0.05, 0.0, 0.18)                    # the growl hits the body first
+        hunch = kv(t, [(0, 0), (2.0, 0), (2.12, 0.6), (2.35, 1.15), (2.55, 1.0), (3.5, 0.85)])
+        # eye darts across the loaves = head saccades (the painted eyes have no aim control): fast move, hold, drift
+        dart = kv(t, [(0, 0), (0.62, 0), (0.68, 3.0), (0.92, 3.4), (0.98, -2.2), (1.22, -2.6), (1.28, 0.8), (1.6, 0.4), (3.5, 0)])
+        swallow = bump(t, 1.55, 0.12, 0.08, 0.2)
+        # embarrassed glance: anticipation dip (2.55), head leads up/turn to mum (2.95) with overshoot, settle
+        g_turn = kv(t, [(0, 0), (2.55, -2), (2.92, 31), (3.1, 27), (3.5, 28.5)])
+        g_nod = kv(t, [(0, 0), (2.55, 4), (2.92, -20), (3.1, -16.5), (3.5, -17.5)])
+        P["spine"] = [P["spine"], ("lean", 0.4 * lean + 7 * hunch)]
+        P["chest"] = [P["chest"], ("lean", 0.6 * lean + 9 * hunch + 4 * jolt), ("nod", -1.6 * br)]
+        P["neck"] = [P["neck"], ("nod", 0.3 * lean + 5 * swallow - 6 * hunch + 0.35 * g_nod), ("turn", 0.3 * g_turn)]
+        P["head"] = [P["head"], ("nod", 4 - 0.5 * lean + 6 * swallow - 3 * jolt + 0.65 * g_nod + 0.8 * wob(t, 1.0)),
+                     ("turn", dart + 0.7 * g_turn + 0.8 * wob(t, 4.0)), ("tilt", -3 * swallow + 5 * hunch * (1 - A.smooth((t - 2.6) / 0.3)) + 0.6 * wob(t, 7.0))]
+        for s in "LR":       # shoulders come up and forward with the hunch
+            P[f"shoulder.{s}"] = [("rot", (1, 0, 0), sg_(s) * 7 * hunch), ("turn", -sg_(s) * 6 * hunch)]
+        # right hand: hangs, then flies to the tummy (overshoot into the belly) as it growls; left hand to the sill/glass
         sh = el.posed_point(P, "upper_arm.R")
-        if growl > 0.01:
-            P.update(el.arm_dirs("R", sh, Vector((0.12, -0.02, 0.5)).lerp(sh + Vector((0.02, -0.06, -0.38)), 1 - growl), pole=Vector((0, -1, -0.5))))
-        P["chest"] = [P["chest"], ("lean", 6 * growl)]
-        face = blink_face(t, [0.9], {"brows_up": 0.35 * glance + 0.15, "sad": 0.25 * glance, "jaw_open": 0.08 * swallow})
-        b = A.blinks(t, [0.9], dur=0.45)        # slow blink
-        face["blink_L"] = face["blink_R"] = max(b, 0.25 * (1 - glance))      # heavy lids on the bread
+        rest_h = sh + Vector((0.05, -0.08, -0.36 + 0.01 * br))
+        tummy = Vector((0.13, -0.01, 0.52))
+        over = kv(t, [(0, 0), (2.25, 0), (2.35, 0.025), (2.5, 0), (3.5, 0.005)])
+        hp = rest_h.lerp(tummy + Vector((over, 0, 0.01 * br)), growl)
+        P.update(el.arm_dirs("R", sh, hp, pole=Vector((0, -1, -0.5))))
+        shL = el.posed_point(P, "upper_arm.L")
+        press = kv(t, [(0, 0), (0.3, 0), (0.6, 1), (2.0, 1), (2.3, 0.35), (3.5, 0.3)])
+        sill = Vector((0.32, 0.12, 0.72 + 0.008 * math.sin(t * 2.3)))
+        P.update(el.arm_dirs("L", shL, (shL + Vector((0.05, 0.08, -0.36))).lerp(sill, press), pole=Vector((0, 1, -0.6))))
+        # face: eyes go wide (lids up, brows up), lock; slow blink; swallow; growl wince; glance with sheepish smile
+        wide = kv(t, [(0, 0.2), (0.3, 0.15), (0.5, 0.75), (0.65, 0.65), (2.0, 0.55), (2.6, 0.2), (3.5, 0.2)])
+        blink = max(A.blinks(t, [0.12], 0.14), A.blinks(t, [1.05], 0.5), A.blinks(t, [2.62], 0.15))
+        face = {"brows_up": max(wide, kv(t, [(0, 0), (2.7, 0), (3.0, 0.6), (3.5, 0.5)])),
+                "sad": kv(t, [(0, 0.1), (2.0, 0.15), (2.3, 0.45), (2.8, 0.55), (3.5, 0.5)]),
+                "brows_down": 0.45 * bump(t, 2.0, 0.12, 0.25, 0.3),
+                "smile": kv(t, [(0, 0), (2.8, 0), (3.1, 0.3), (3.5, 0.24)]),
+                "jaw_open": 0.12 * kv(t, [(0, 0), (0.45, 0.6), (0.7, 0.4), (1.5, 0.3), (1.6, 0), (1.8, 0), (1.95, 0.15), (3.5, 0.05)]) + 0.08 * swallow,
+                "mouth_O": 0.25 * bump(t, 0.4, 0.15, 0.5, 0.4),
+                "blink_L": blink, "blink_R": blink}
         el.key(P, f, face)
     el.finish()
     for f in frs:
         t = T(f)
-        P = A.stand_pose(mara, t, tired=0.5)
-        P["head"] = [P["head"], ("nod", 12), ("turn", 10)]
-        mara.key(P, f, blink_face(t, [1.6]))
+        P = A.stand_pose(mara, t, tired=0.5, breathe=1.3)
+        P["head"] = [P["head"], ("nod", 12 + 1.5 * wob(t, 2.0)), ("turn", 10 + 3 * wob(t, 5.0) - 8 * A.smooth((t - 3.0) / 0.4))]
+        P["chest"] = [P["chest"], ("turn", 2 * wob(t, 9.0))]
+        mara.key(P, f, blink_face(t, [0.7, 2.3, 3.2]))
     mara.finish()
     light("BakeryGlowFace", "AREA", W(-1, 28.0, -1.2, 1.0), 55, (1.0, 0.58, 0.25), 0.8, target=eye)
     light("StreetRimCold", "SPOT", W(-1, 27.0, 3.5, 2.6), 90, (0.45, 0.6, 1.0), 0.1, target=eye)
-    for f in (1, nframes("070")):
+    # slow push in, a touch of drift
+    for f in (1, 30, 60, nframes("070")):
         u = (f - 1) / (nframes("070") - 1)
-        key_cam(cam, f, W(-1, 28.08 - 0.03 * u, -1.6 + 0.12 * u, 1.3), eye + Vector((0, 0, -0.03)))
+        key_cam(cam, f, W(-1, 28.08 - 0.04 * u + 0.006 * math.sin(6 * u), -1.6 + 0.16 * u, 1.22 + 0.004 * math.sin(5 * u)), aim)
+    for fc in A.iter_fcurves(cam.animation_data.action):
+        for kp in fc.keyframe_points: kp.interpolation = "BEZIER"
 
 
 def shot_080(sc, test):
@@ -824,8 +884,8 @@ def shot_090(sc, test):
 
 
 def shot_100(sc, test):
-    """CU Mara: pride swallowed - jaw tight, then a forced smile; eyes don't smile. 'Come along, darling.'
-    Elias's shoulder (rust scarf) soft in the foreground; cold street behind."""
+    """CU Mara: pride swallowed - jaw tightens, swallow, forced smile (eyes don't smile, sad brows), looks down to Elias:
+    'Come along, darling.' (jaw from 100_mara_take3 at l0).  Elias's shoulder soft in the foreground.  v2 acting."""
     frs = frames("100")
     mara = hero("mara", 2048, (0.8, 0.9)); el = hero("elias", 1024)
     mloc = W(-1, 31.2, 0.55, 0.0)
@@ -841,33 +901,57 @@ def shot_100(sc, test):
     cam = camera("CAM100", 85, camp, eye + Vector((0, 0, -0.06)), fstop=2.0)
     for f in frs:
         t = T(f)
-        P = A.stand_pose(mara, t, tired=0.2, breathe=1.2)
-        look_down = A.smooth((t - 1.1) / 0.4)
-        P["head"] = [P["head"], ("nod", 4 + 18 * look_down), ("turn", -6 * look_down), ("tilt", 5 * look_down)]
-        P["neck"] = [P["neck"], ("nod", 5 * look_down)]
-        # she takes his hand (left hand down toward him)
+        P = A.stand_pose(mara, t, tired=0.2, breathe=0.0)
+        # visible breathing: a held breath while the jaw is clenched, a deep in-breath before the line, a long out after
+        br = kv(t, [(0, 0.2), (0.5, 0.5), (0.9, 0.45), (1.25, 1.0), (1.55, 0.85), (2.9, -0.4), (3.5, 0.1)]) + 0.25 * math.sin(2 * math.pi * t / 2.8)
+        P["@root"] = Vector(P["@root"]) + Vector((0, 0, 0.006 * br))
+        for s in "LR":
+            P.update(mara.leg_dirs(s, mara.hipj[s] + Vector(P["@root"]), mara.ankle[s].copy()))
+        tight = kv(t, [(0, 0.15), (0.25, 0.2), (0.55, 1.0), (0.85, 0.9), (1.1, 0.25), (1.4, 0.0)])
+        swallow = bump(t, 0.82, 0.12, 0.1, 0.2)
+        # head: pride lift with the clench, swallow dip, anticipation up, then leads down to Elias with overshoot/settle
+        nod = kv(t, [(0, 2), (0.55, -3.5), (0.85, -2.5), (1.0, 1.5), (1.2, -2.5), (1.55, 19), (1.75, 16), (2.0, 17)])
+        turn = kv(t, [(0, 0), (1.2, 2), (1.6, -9), (1.8, -7), (3.5, -8)])
+        tilt = kv(t, [(0, 0), (1.25, -1), (1.7, 7), (1.9, 5.5), (3.0, 7.5), (3.5, 6.5)])
+        # speech accents: head nods into the stressed syllables
+        acc = A.jaw_at(env, t - 0.06, FPS, l0)
+        P["spine"] = [P["spine"], ("lean", 1.5 * br * 0.3)]
+        P["chest"] = [P["chest"], ("nod", -2.4 * br), ("lean", 3 * A.smooth((t - 1.3) / 0.5))]
+        P["neck"] = [P["neck"], ("nod", 0.3 * nod + 4 * swallow), ("turn", 0.3 * turn)]
+        P["head"] = [P["head"], ("nod", 0.7 * nod + 4 * swallow + 3.5 * acc + 0.9 * wob(t, 3.0)),
+                     ("turn", 0.7 * turn + 0.9 * wob(t, 6.0)), ("tilt", tilt + 0.5 * wob(t, 8.0))]
+        for s in "LR":
+            P[f"shoulder.{s}"] = ("rot", (1, 0, 0), sg_(s) * (2.5 * tight + 1.5 * br))
+        # she reaches her left hand down toward him (anticipation, then follow-through)
         sh = mara.posed_point(P, "upper_arm.L")
         hand_w = el.ob.matrix_world @ Vector((0.05, -0.2, 0.55))
-        P.update(mara.arm_dirs("L", sh, sh.lerp(to_local(mara, hand_w), 0.2 + 0.8 * A.smooth((t - 0.9) / 0.6)), pole=Vector((-0.3, 0.4, -1))))
-        tight = 1 - A.smooth((t - 0.9) / 0.5)
-        smile = A.smooth((t - 1.0) / 0.5) * 0.75
-        face = face_mix(lipsync(env, t, l0), blink_face(t, [0.5, 3.1]),
-                        {"sad": 0.55 + 0.2 * tight, "brows_down": 0.35 * tight, "smile": smile, "mouth_wide": 0.2 * tight})
+        reach = kv(t, [(0, 0.15), (1.5, 0.12), (2.2, 1.0), (2.45, 0.93), (3.5, 0.97)])
+        P.update(mara.arm_dirs("L", sh, sh.lerp(to_local(mara, hand_w), 0.15 + 0.85 * reach), pole=Vector((-0.3, 0.4, -1))))
+        smile = kv(t, [(0, 0), (1.0, 0), (1.3, 0.72), (1.45, 0.62), (2.9, 0.55), (3.2, 0.38), (3.5, 0.42)])
+        blink = max(A.blinks(t, [0.15], 0.15), A.blinks(t, [1.22], 0.17), A.blinks(t, [3.05], 0.16))
+        face = face_mix(lipsync(env, t, l0),
+                        {"sad": 0.6 + 0.15 * tight, "brows_up": kv(t, [(0, 0.15), (0.9, 0.1), (1.3, 0.45), (3.5, 0.4)]),
+                         "brows_down": 0.45 * tight, "smile": smile * (1 - 0.35 * A.jaw_at(env, t, FPS, l0)),
+                         "mouth_wide": 0.3 * tight, "jaw_open": 0.1 * swallow, "blink_L": blink, "blink_R": blink})
+        face["jaw_open"] = face.get("jaw_open", 0) * (1 - 0.8 * tight)       # clenched jaw stays shut
         mara.key(P, f, face)
     mara.finish()
     for f in frs:
         t = T(f)
-        P = A.stand_pose(el, t, tired=0.2)
-        P["head"] = [P["head"], ("nod", -22), ("turn", 4)]
+        P = A.stand_pose(el, t, tired=0.2, breathe=1.3)
+        P["head"] = [P["head"], ("nod", -22 + 1.5 * wob(t, 1.5)), ("turn", 4 + 2 * wob(t, 3.5))]
         sh = el.posed_point(P, "upper_arm.R")
-        P.update(el.arm_dirs("R", sh, sh + Vector((0.05, -0.08, -0.25 + 0.1 * A.smooth((t - 1.2) / 0.5))), pole=Vector((0, -1, -1))))
+        P.update(el.arm_dirs("R", sh, sh + Vector((0.05, -0.08, -0.25 + 0.12 * A.smooth((t - 2.0) / 0.5))), pole=Vector((0, -1, -1))))
         el.key(P, f, blink_face(t, [1.9]))
     el.finish()
     light("MaraColdKey", "AREA", W(-1, 29.0, 2.6, 1.8), 60, (0.45, 0.6, 1.0), 1.2, target=eye)
     light("MaraWarmRim", "SPOT", W(-1, 32.4, -1.6, 1.9), 80, (1.0, 0.58, 0.25), 0.1, target=eye)
-    for f in (1, nframes("100")):
+    # slow push, tilting down a touch as she looks down
+    for f in (1, 40, nframes("100")):
         u = (f - 1) / (nframes("100") - 1)
-        key_cam(cam, f, camp + Vector((0.0, 0.04 * u, 0.0)), eye + Vector((0, 0, -0.06)))
+        key_cam(cam, f, camp + Vector((0.0, 0.05 * u, -0.01 * u)), eye + Vector((0, 0, -0.06 - 0.03 * A.smooth((u - 0.3) / 0.4))))
+    for fc in A.iter_fcurves(cam.animation_data.action):
+        for kp in fc.keyframe_points: kp.interpolation = "BEZIER"
 
 
 SHOTS = {"030": shot_030, "040": shot_040, "050": shot_050, "060": shot_060, "070": shot_070, "080": shot_080,

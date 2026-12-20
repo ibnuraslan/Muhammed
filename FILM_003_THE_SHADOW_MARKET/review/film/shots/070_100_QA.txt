@@ -1,0 +1,32 @@
+VEYR seq01 — shots 070 / 100 v2 self-review (animator QA)
+=========================================================
+Render: EEVEE (Vulkan backend on CPU lavapipe; no GPU in the render box), 3 TAA samples, volumetric samples 8,
+on twos (42 drawings / 84 frames), rendered at 45% (576x324) and lanczos-upscaled to 1280x720 to hit the deadline
+(~16-19 s/frame regardless of resolution). h264 crf 16, 24 fps, 84 frames = 3.500 s. Video only (dialogue is laid in
+by edit_seq.py at l0 = 1.6 s, the same offset the jaw is keyed to).
+
+SHOT 070 — checked frames 1, 15, 19, 27, 29, 33, 43, 57, 71 at full render size
+-------------------------------------------------------------------------------
+FIXED in v2
+ - "no animation": rebuilt the whole performance on eased acting curves (kv) with authored anticipation and overshoot:
+   lean back -> surge to the glass (overshoot 0.55 s, settle 0.8 s), head saccades across the loaves (0.65 s, 0.95 s),
+   slow blink (1.05-1.55 s), swallow (head dip + jaw blip, breath held), growl jolt -> shoulders up/forward hunch,
+   right hand flies to the tummy with overshoot, sheepish glance up at Mara with anticipation dip, overshoot, settle,
+   blink on the head turn, small embarrassed smile + sad/raised brows. Quick hungry breathing (2.1 s cycle) and
+   low-frequency drift on head/neck so nothing holds > ~0.5 s. Mara in the background breathes, drifts, blinks x3.
+ - Eyeline: test pass showed the glance going to screen-right (away from his mother). Flipped; the glance now goes
+   up and to screen-left where Mara stands.
+ - Framing: test pass was too loose (counter filled the lower half, face small). Lens 62 -> 78 mm, aim at eye height;
+   face now in the upper third with the bread soft in the foreground. Slow push-in with slight drift (bezier).
+ - Focus: DOF focus pulled 12 cm in front of the eyes so the face is sharp and the bread is soft.
+OPEN / KNOWN
+ - Eye darts: the painted eyes have no aim control on the final rigs, so darts are head saccades + blink timing.
+ - Hand-to-tummy: the contact happens but sits below the window sill/counter line, so it reads through the
+   shoulder/elbow pull and the hunch, not the hand itself.
+ - Faint cheek crease lines on Elias's face in some frames (mesh deform/face texture), and rain streaks crossing the
+   face in a few frames. Not fixed (deadline).
+ - Skin colour: warm bakery key reads healthy-warm; acceptable.
+ - Hair: no hair bones on the rig; hair follows the head (rigidly skinned), so secondary is only from head motion.
+
+SHOT 100 — see below
+--------------------
