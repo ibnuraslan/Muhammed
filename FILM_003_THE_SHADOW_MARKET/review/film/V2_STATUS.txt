@@ -1,5 +1,5 @@
-veyr_seq01_v2.mp4 rebuilt 2026-12-20 12:40 UTC (late v2 shots landed: 060)
-re-animated v2 shots in the cut: 010, 020, 040, 050, 060, 070, 080, 090, 100
-still v1 (waiting for v2): 030
+veyr_seq01_v2.mp4 rebuilt 2026-12-20 12:52 UTC (late v2 shots landed: 030)
+re-animated v2 shots in the cut: 010, 020, 030, 040, 050, 060, 070, 080, 090, 100
+still v1 (waiting for v2): none
 050 v2 first delivery was rejected (duplicate Elias in the foreground for ~4 s); the fixed re-delivery is in the cut.
 010 and 020 v2 come from claude/veyr-v2-010 and -020 if delivered.
