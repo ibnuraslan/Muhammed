@@ -30,3 +30,24 @@ OPEN / KNOWN
 
 SHOT 100 — see below
 --------------------
+Checked frames 1, 15, 21, 25, 35, 41, 49, 61, 73 at full render size.
+FIXED in v2
+ - Acting rebuilt on eased curves: held breath + jaw clench with a slight proud head lift (0.25-0.85 s), swallow
+   (head dip, jaw blip), deep visible in-breath before the line (chest + shoulders rise), forced smile rising
+   with overshoot (1.0-1.45 s) while the sad brows (inner brows up) stay, so the eyes don't smile; anticipation
+   head-up then head leads down to Elias with overshoot/settle and tilt, head nods into the stressed syllables,
+   long out-breath after the line, blinks at 0.15 / 1.22 (on the head move) / 3.05 s, organic drift throughout.
+   Left hand reaches down toward him with follow-through. Elias (foreground) breathes, drifts, blinks.
+ - Lip-sync: jaw keyed from 100_mara_take3.mp3 RMS at l0 = 1.6 s (same offset edit_seq.py uses); jaw is held shut
+   while clenched; smile reduced while the mouth is open so vowels read.
+ - Eyeline/occlusion: test pass had her turn toward screen-left and her face slid behind Elias's foreground
+   shoulder during the line. Turn reversed/reduced; the face stays clear for the whole shot.
+ - Skin colour: test pass read lilac under the cold key. Cold key 60 -> 30 W, added a soft warm fill; skin now warm.
+ - Camera: slow push with a slight tilt down as she looks down (bezier).
+OPEN / KNOWN
+ - The forced smile is subtle at this size; it reads more as a tight, sad mouth than a clear smile.
+ - Hair: no hair bones; hair follows the head only.
+ - Eyes have no aim control; the look down is carried by head/neck.
+
+Both shots: rendered at 45% and upscaled (see top). Lavapipe crashed once per shot (frames 57 / 59); the render
+was resumed from the crash frame with the same settings, so the sequence is continuous.

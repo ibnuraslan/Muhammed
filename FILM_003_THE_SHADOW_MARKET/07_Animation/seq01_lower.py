@@ -911,7 +911,7 @@ def shot_100(sc, test):
         swallow = bump(t, 0.82, 0.12, 0.1, 0.2)
         # head: pride lift with the clench, swallow dip, anticipation up, then leads down to Elias with overshoot/settle
         nod = kv(t, [(0, 2), (0.55, -3.5), (0.85, -2.5), (1.0, 1.5), (1.2, -2.5), (1.55, 19), (1.75, 16), (2.0, 17)])
-        turn = kv(t, [(0, 0), (1.2, 2), (1.6, -9), (1.8, -7), (3.5, -8)])
+        turn = kv(t, [(0, 0), (1.2, -3), (1.6, 7), (1.8, 5), (3.5, 6)])
         tilt = kv(t, [(0, 0), (1.25, -1), (1.7, 7), (1.9, 5.5), (3.0, 7.5), (3.5, 6.5)])
         # speech accents: head nods into the stressed syllables
         acc = A.jaw_at(env, t - 0.06, FPS, l0)
@@ -944,8 +944,9 @@ def shot_100(sc, test):
         P.update(el.arm_dirs("R", sh, sh + Vector((0.05, -0.08, -0.25 + 0.12 * A.smooth((t - 2.0) / 0.5))), pole=Vector((0, -1, -1))))
         el.key(P, f, blink_face(t, [1.9]))
     el.finish()
-    light("MaraColdKey", "AREA", W(-1, 29.0, 2.6, 1.8), 60, (0.45, 0.6, 1.0), 1.2, target=eye)
+    light("MaraColdKey", "AREA", W(-1, 29.0, 2.6, 1.8), 30, (0.45, 0.6, 1.0), 1.2, target=eye)
     light("MaraWarmRim", "SPOT", W(-1, 32.4, -1.6, 1.9), 80, (1.0, 0.58, 0.25), 0.1, target=eye)
+    light("MaraWarmFill", "AREA", W(-1, 29.6, -0.6, 1.6), 25, (1.0, 0.78, 0.6), 1.0, target=eye)   # v2: keeps skin from going lilac
     # slow push, tilting down a touch as she looks down
     for f in (1, 40, nframes("100")):
         u = (f - 1) / (nframes("100") - 1)
