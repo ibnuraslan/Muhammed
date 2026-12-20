@@ -193,7 +193,7 @@ LEAD.spine(968, flex=-2, head=(-4, 0)); LEAD.face(f0, smile=0.8, brow=0.5); LEAD
 # mimics the game hero's victory pose: right fist up to the side of his head (hand clear of the head), left fist at hip
 LEAD.hand(990, "R", (-0.42, -0.12, 1.62), (0, -0.2, 1), (0, -1, 0), pose="power_fist", pole_char=(-0.8, 0.2, 1.2))
 LEAD.hand(990, "L", (0.26, -0.12, 1.0), (0, -0.4, -1), (-1, 0, 0), pose="power_fist")
-LEAD.hand(f1, "R", (-0.44, -0.10, 1.66), (0, -0.2, 1), (0, -1, 0), pose="power_fist", pole_char=(-0.8, 0.2, 1.2))
+LEAD.hand(1012, "R", (-0.44, -0.10, 1.66), (0, -0.2, 1), (0, -1, 0), pose="power_fist", pole_char=(-0.8, 0.2, 1.2))
 LEAD.spine(1000, flex=-3, side=-4, head=(-6, -10)); LEAD.face(1000, smile=1.0, brow=0.6, jaw=0.45)
 LEAD.blink(f0, f1, seed=8)
 # camera: whip right from the billboard wide to the arcade window, then a lateral slide
@@ -204,7 +204,7 @@ ck(f1, (213.4, -0.2, 1.4), (211.4, 3.0, 1.45), 30)
 
 # ================================================================== S5  CAFE: FRIEND'S PHONE  1032-1265
 f0, f1 = L[5], L[6] - 1
-LEAD.walk([(211.0, 2.75), (215.0, 2.9), (219.5, 2.3)], f0 + 4, 1120, stride=0.78)
+LEAD.walk([(211.0, 2.75), (215.0, 2.9), (219.5, 2.3)], 1016, 1120, stride=0.85)   # leaves the window at the end of S4: 8.5 m in 104 frames (was a 7 m/s sprint)
 LEAD.stand(1136, (219.5, 2.3), 0); LEAD.arms_idle(1128)
 # leans in over the table toward the propped phone; laughs; points at it
 LEAD.stand(1160, (219.5, 2.3), 0, crouch=0.06, flex=12)

@@ -223,3 +223,13 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 - Noted, not changed: S13 (3260–3510) and S16 (4170–4600) are long holds with a slow camera; the character keeps moving.
 - Because the walk timing changed, the re-render list is now computed exactly: a per-frame signature (camera + every actor's root/hands/feet/head + visibility) of each old render build is compared with the new build, and every frame that differs re-renders. The tree, flash and panel spans are added by hand.
 - Rebuild + checks running now. New ETA follows the diff (≈00:50).
+
+## 01:06 UTC — all checks pass on the fixed build; exact re-render running
+- film_checks on the fixed build (all 6113 frames):
+  - DOUBLE: 0 (closest 0.889 m)
+  - ESCORT: 0
+  - JUMP: 0 for every actor
+  - SLIDE: only single-frame step landings ≤13 mm (LEAD 3, DBL 6, G1 3, G2 3)
+- The new JUMP test also caught S5 (1056–1101): LEAD crossed 8.5 m in 84 frames (a 7 m/s sprint). The walk now starts at 1016, after the S4 victory pose (fist kept to 1012).
+- Re-render list computed, not guessed: per-frame signatures of the old render builds vs the new build, counting only actors in shot. Thresholds: camera 6 mm; root/head/feet 1 cm; hands/fingers 2 cm. Plus the tree, flash and panel spans. Result: 1,735 frames in 41 spans → prev10 (2 processes, 913 + 822 frames).
+- ETA: prev10 ≈03:00 UTC. Then assembly + full watch + style/clip/limb checks + finish.sh (captions, 2K, DELOGO) + package ≈04:15 UTC.
