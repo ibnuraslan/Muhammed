@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.join(HERE, "b3lib"))
 exec(open(os.path.join(PIPE, "anim_lib.py")).read())
 exec(open(os.path.join(PIPE, "hand_poses.py")).read())
 exec(open(os.path.join(HERE, "b3lib", "lib_anim.py")).read())
+# card pinch: thumb pad 2 cm from the index tip (finger radius x2 + card), so the card fits between them without clipping
+POSES["card_pinch"] = dict(curl={2: (40, 45, 25), 3: (32, 45, 25), 4: (40, 60, 35), 5: (48, 68, 40)}, spread=0.0, thumb=("index_tip", 0.020))
 D = bpy.data
 FPS = 60
 LINE_S = [0.00, 5.47, 11.86, 14.84, 17.18, 21.08, 23.30, 27.59, 30.16, 32.67, 36.01, 38.12, 41.82, 45.98, 48.58,

@@ -228,7 +228,7 @@ def palm_up(f, s, p, pose="flat_palm"):
     sx = 1 if s == "L" else -1
     LEAD.hand(f, s, p, (0.12 * -sx, -1, 0.42), (0.1 * sx, 0.45, 1), pose=pose, pole_char=(sx * 0.55, 0.15, 0.95))
 def card_up(f, p):      # thumb on the front of the card, fingers curled behind it (client note)
-    LEAD.hand(f, "R", p, (0.35, -0.15, 0.92), (-0.12, 0.72, 0.68), pose="pinch", pole_char=(-0.55, 0.15, 1.0))
+    LEAD.hand(f, "R", p, (0.35, -0.15, 0.92), (-0.12, 0.72, 0.68), pose="card_pinch", pole_char=(-0.55, 0.15, 1.0))
 LEAD.hand(f0 + 5, "R", POCKET, (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
 P_PHONE = (-0.07, -0.36, 1.12)
 palm_up(4160, "R", P_PHONE); palm_up(4320, "R", (-0.07, -0.37, 1.13))
@@ -499,7 +499,7 @@ def grip_card(obj, actor, s, f0, f1, cam_pt, gap=0.003):
     c = (Vector(cam_pt) - P).normalized()
     up = (Vector((0, 0, 1)) - c * c.z).normalized(); x = up.cross(c)
     # card plane just behind the thumb tip (thumb rests on the printed face), fingers behind the card
-    plane_pt = (T + F) * 0.5 if (T - F).dot(c) > 0.004 else T - c * (gap + 0.0006)
+    plane_pt = (T + F) * 0.5      # card midway between thumb pad and index pad
     ctr = plane_pt + up * (0.027 - 0.008) - x * 0.018
     Mp = Matrix((x, up, c)).transposed().to_4x4(); Mp.translation = ctr
     W = M @ PB["wrist." + s].matrix
