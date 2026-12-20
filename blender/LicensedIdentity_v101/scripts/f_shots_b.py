@@ -228,7 +228,7 @@ def palm_up(f, s, p, pose="flat_palm"):
     sx = 1 if s == "L" else -1
     LEAD.hand(f, s, p, (0.12 * -sx, -1, 0.42), (0.1 * sx, 0.45, 1), pose=pose, pole_char=(sx * 0.55, 0.15, 0.95))
 def card_up(f, p):      # thumb on the front of the card, fingers curled behind it (client note)
-    LEAD.hand(f, "R", p, (0.35, -0.15, 0.92), (-0.12, 0.72, 0.68), pose="hold_flat_object", pole_char=(-0.55, 0.15, 1.0))
+    LEAD.hand(f, "R", p, (0.35, -0.15, 0.92), (-0.12, 0.72, 0.68), pose="pinch", pole_char=(-0.55, 0.15, 1.0))
 LEAD.hand(f0 + 5, "R", POCKET, (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
 P_PHONE = (-0.07, -0.36, 1.12)
 palm_up(4160, "R", P_PHONE); palm_up(4320, "R", (-0.07, -0.37, 1.13))
@@ -494,12 +494,12 @@ def grip_card(obj, actor, s, f0, f1, cam_pt, gap=0.003):
     S.frame_set(f0 + 2); bpy.context.view_layer.update()
     M = actor.obj.matrix_world; PB = actor.R.PB
     T = M @ PB["finger1-3." + s].tail
-    F = sum((M @ PB["finger%d-3.%s" % (i, s)].tail for i in (2, 3, 4)), Vector()) / 3.0
+    F = M @ PB["finger2-3." + s].tail          # pinch: the card edge sits between thumb tip and index tip
     P = (T + F) * 0.5
     c = (Vector(cam_pt) - P).normalized()
     up = (Vector((0, 0, 1)) - c * c.z).normalized(); x = up.cross(c)
     # card plane just behind the thumb tip (thumb rests on the printed face), fingers behind the card
-    plane_pt = T - c * (gap + 0.0006)
+    plane_pt = (T + F) * 0.5 if (T - F).dot(c) > 0.004 else T - c * (gap + 0.0006)
     ctr = plane_pt + up * (0.027 - 0.008) - x * 0.018
     Mp = Matrix((x, up, c)).transposed().to_4x4(); Mp.translation = ctr
     W = M @ PB["wrist." + s].matrix
@@ -553,17 +553,17 @@ def item_at(f):
     if f <= 4330: return lead_phone2
     if f <= 4490: return lic
     return pas
-S.frame_set(4150); bpy.context.view_layer.update()
-_h = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head; _y = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
-ck(4144, _h + _y @ Vector((-1.0, -0.35, -0.05)), _h + _y @ Vector((0.0, -0.3, -0.35)), 32)     # opens from his right side
-for f in [f_ for f_ in list(range(4172, 4613, 4)) + [4612] if not (4324 < f_ < 4348 or 4482 < f_ < 4504)]:   # no keys while the hand goes to the pocket
+LEAD.at_frame(4150); _hz = (LEAD.obj.matrix_world @ LEAD.R.PB["head"].head).z
+ck(4144, LEAD.cw((-1.05, -0.45, _hz - 0.05)), LEAD.cw((0.0, -0.25, _hz - 0.3)), 30)     # opens from his right side, on his face
+for f in [f_ for f_ in list(range(4172, 4613, 4)) + [4612] if not (4316 < f_ < 4352 or 4476 < f_ < 4506)]:   # no keys while the hand goes to the pocket
     S.frame_set(f); bpy.context.view_layer.update()
     hd = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
     yw = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
     cpos = pov_cam(f)
     tg = item_at(f).matrix_world.translation
     if 4492 < f < 4536: tg = tg + (pas.matrix_world.to_3x3() @ Vector((0.0, 0, 0)))
-    ck(f, cpos, tg, 32 if 4340 < f < 4492 else (40 if f < 4492 else 36))
+    if 4340 < f < 4492: tg = tg - Vector((0, 0, 0.025))      # keep the pinching fingers in frame
+    ck(f, cpos, tg, 30 if 4340 < f < 4492 else (40 if f < 4492 else 36))
 _c = pov_cam(4612); _yy = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
 ck(4626, _c + _yy @ Vector((-0.1, 0.25, 0.35)), Vector((102.8, 3.0, 1.7)), 30)     # rises over his head before turning to the elevator
 hold(scanner, G1, "R", 3672, 3840, along=0.06, out=0.03)
