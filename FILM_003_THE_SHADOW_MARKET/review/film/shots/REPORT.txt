@@ -1,0 +1,56 @@
+VEYR — FILM_003 seq01 render node C — shots 090, 100, 040 (redo)
+==================================================================
+Deliverables (review/film/shots/): 1920x1080, h264 crf 16, 24 fps, animated on twos (each drawing held 2 frames).
+  090.mp4  3.5 s  42 drawings   MS low, the Baker: regretful exhale, head shake, slides the loaf back ("You're three short.")
+  100.mp4  3.5 s  42 drawings   CU Mara: jaw tight -> forced smile, looks down to Elias ("Come along, darling.")
+  040.mp4  5.0 s  60 drawings   HAND INSERT: Elias twists wire round a tin-can bird and presses the paper wing on.
+Encode: 07_Animation/encode_shot.sh <shot> (12 drawings/s -> fps=24, refuses black frames).
+Render: Blender 5.0.1, CPU EEVEE (Mesa llvmpipe), 12 TAA samples, `seq01_lower.py -- <shot> --res 1920x1080 --samples 12`.
+        ~54-75 s/frame at 1080p; 090 38 min, 100 51 min, 040 50 min (+4 min setup).
+
+Set: 03_Sets/lower_market.py built with TEXMAX=1024. Carriage: Tripo model 01a29072-… exported as GLB through the Tripo
+tools, decoded with `npx @gltf-transform/cli copy` into 03_Sets/props/carriage_tripo.glb (gitignored), so it's in the set
+(only visible in 110). The signed download URL wasn't written to any log.
+
+Test passes (--test, 50 %, sparse frames) and what they caught
+--------------------------------------------------------------
+090  REJECTED v1: purple/lavender skin (the paint shader's violet shadow 0.26,0.25,0.5 and lavender mid-tone
+     0.72,0.66,0.78 take over in the dim Lower City light) and a white vertical bar from rain drops crossing the lens.
+     FIX: warm_paint() warms the shadow and mid-tone tints on every hero character; camera clip_start 0.4; stronger warm key + face fill.
+     v2 passed: warm skin, real reach + loaf slide, head shake, lip-sync, no black frames / T-pose (feet out of frame).
+100  Passed apart from the open-mouth mask, which read purple-black -> warmed to dark red-brown (Mix.017). Checked on
+     the final dialogue frames. Note: Elias's shoulder (the "rust scarf soft in the foreground" in the shot notes) isn't in
+     frame, probably below the bottom edge; not changed (the near clip is 0.3 m, and he stands ~0.7 m from the lens).
+040  Rebuilt (see below). Four test passes:
+     t1 hands near-white, boxy; sleeves dominated  ->  darker, warmer skin; less light; camera pulled back
+     t2 wide debug view: Elias was SEATED INSIDE THE BENCH (0.64 m plank cut through his chest, forearms came up
+        through the wood)  ->  he now stands at the plank (waist height for a 1.1 m child), stepped back, leaning in
+     t3 back-of-fist view read as a mitten  ->  thinner tapered palm + knuckles; left hand palm-up cradling the bird
+        (all five fingers read), right hand pinches the wire from above with index + thumb
+     t4 passed. First full render REJECTED (a last framing nudge cropped the hands at the top edge and the bird left
+        frame when set down)  ->  back to that framing with a 60mm lens, bird set down below where it's held; re-rendered
+        and checked across the whole shot.
+
+040 rebuild (07_Animation/insert040.py + shot_040 in seq01_lower.py)
+---------------------------------------------------------------------
+* Hands: the final rigs have no finger bones (single hand bone, mitten mesh). For this insert the rig's hand skin is
+  hidden past the wrist (Mask modifier) and a jointed, skin-toned hand takes over: tapered palm, 4 fingers x 3 phalanges +
+  3-segment thumb, knuckle bumps, nails, mottled subsurface skin. It follows the rig's hand bone at the wrist every frame,
+  so arm, sleeve and wrist are still Elias's rig (arm IK lands the wrist exactly; new helper arm_to_wrist()).
+  Finger curl is keyed per frame (cradle, pinch/twist, pick up wing, press, open + lift away).
+* Bird: modelled tin can with a printed paper label (fish stamp, brand text, red/gold bands, scuffs), rolled rims, cap
+  head, nail beak, rivet eyes, playing-card tail fan, wire collar coils + a loose wire end running to his pinch while he
+  twists. Wings: folded, cambered printed newsprint with thickness; one is pre-fitted, the other is picked up from the
+  bench and pressed on. Printed newsprint scraps + a worn playing card on the bench.
+* All paper/tin textures are generated procedurally (numpy -> packed bpy images); nothing downloaded.
+
+Script changes (all pushed): seq01_lower.py (warm_paint, --res flag, 090/100 clip + light, shot_040 rewrite, DBG040 env
+for a wide debug camera), insert040.py (new), encode_shot.sh (new).
+
+Known / not done
+----------------
+* warm_paint() applies to every hero in seq01_lower.py, so any shot re-rendered from now on (030-080) also loses the
+  violet skin. The shots already cut were rendered before this change.
+* 050 seats Elias in the same spot as the old 040, so it probably has the same bench overlap. Not touched (not in scope).
+* The jointed hands use a Principled skin material, not the paint shader. They read as a clean, slightly toy-like hand
+  next to the painted characters; fine in a macro insert, but worth a director look.
