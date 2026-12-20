@@ -32,7 +32,7 @@ VZ = 17.0         # springing line of the vault
 VR = 13.0         # vault rise
 DESK = Vector((5.5, 34.0, 0.0))
 MX = Vector((0.0, 50.0, 0.0))
-DOOR = Vector((-W, 20.0, 6.6))
+DOOR = Vector((-W, 24.0, 6.6))
 CHAIR = Vector((0.0, 49.4, 0.9))
 VIOLET = (0.5, 0.25, 1.0)
 TEAL = (0.15, 0.8, 0.85)
@@ -50,7 +50,7 @@ def materials():
     M["vault"] = T("SM_VaultBrick", "#3e3a50", "#151422"); masonry(M["vault"], brick_w=0.5, row_h=0.24, mortar_col=(0.22, 0.22, 0.3), var=0.3, damp_h=0.0)
     M["rock"] = T("SM_Rock", "#45404e", "#16141e", ra=0.4); masonry(M["rock"], brick_w=5.0, row_h=1.6, mortar_col=(0.12, 0.12, 0.16), var=0.4, damp_h=0.0, streaks=True)
     M["stone"] = T("SM_Stone", "#5e5a66", "#1e1c28")
-    M["stonedk"] = T("SM_StoneDk", "#3a3846", "#14121c")
+    M["stonedk"] = T("SM_StoneDk", "#3a3846", "#14121c"); masonry(M["stonedk"], brick_w=0.9, row_h=0.4, mortar_col=(0.12, 0.12, 0.16), var=0.3, damp_h=0.0, streaks=False)
     M["floor"] = T("SM_Floor", "#34323e", "#121018", rim=(1.0, 0.7, 0.4), ra=0.3)
     masonry(M["floor"], brick_w=1.3, row_h=0.9, mortar_col=(0.08, 0.08, 0.1), var=0.3, damp_h=0.0, streaks=False)
     p = bpy.data.materials.new("SM_Puddle"); p.use_nodes = True; b = p.node_tree.nodes["Principled BSDF"]
@@ -60,11 +60,11 @@ def materials():
     M["halo2"] = flat("SM_HaloRim", (0.85, 0.75, 1.0), 9.0)
     M["iron"] = T("SM_Iron", "#33323e", "#101018", rim=(0.6, 0.8, 1.0), ra=0.5)
     M["rust"] = T("SM_Rust", "#6a4232", "#22161a", ra=0.45)
-    M["wood"] = T("SM_Wood", "#4e3a2e", "#1c1418", rim=(1.0, 0.7, 0.45), ra=0.4); planks(M["wood"], width=0.16, var=0.25)
+    M["wood"] = T("SM_Wood", "#3a2c26", "#141012", rim=(1.0, 0.7, 0.45), ra=0.4); planks(M["wood"], width=0.16, var=0.25)
     M["crate"] = T("SM_Crate", "#8a6c4c", "#30242a", rim=(1.0, 0.7, 0.45), ra=0.4); planks(M["crate"], width=0.14, var=0.2)
     M["brass"] = T("SM_Brass", "#b08a40", "#3a2814", rim=(1.0, 0.8, 0.5), ra=0.9, paint=0.15)
     M["gilt"] = T("SM_Gilt", "#d4a248", "#4a2c12", rim=(1.0, 0.85, 0.5), ra=0.9, paint=0.15)
-    M["polwood"] = T("SM_PolWood", "#5e2a1c", "#1c0c0a", rim=(1.0, 0.8, 0.5), ra=1.0, paint=0.08)
+    M["polwood"] = T("SM_PolWood", "#3e1c14", "#120806", rim=(1.0, 0.8, 0.5), ra=1.0, paint=0.08)
     M["felt"] = T("SM_Felt", "#1e4a3a", "#0a1a16", ra=0.3)
     M["paper"] = T("SM_Paper", "#c8b890", "#4a4038", rim=(1.0, 0.85, 0.6), ra=0.3)
     M["leather"] = T("SM_Leather", "#4a1e18", "#180a0a", ra=0.6)
@@ -114,7 +114,8 @@ def vault(B):
 
 def side_walls(B):
     for sd in (-1, 1):
-        B["rock"].box((sd * (W + 1.0), (Y0 + Y1) / 2, VZ / 2 + 2), (2.0, Y1 - Y0, VZ + 4))
+        B["brick"].box((sd * (W + 1.0), (Y0 + Y1) / 2, VZ / 2), (2.0, Y1 - Y0, VZ))
+        B["rock"].box((sd * (W + 1.4), (Y0 + Y1) / 2, VZ + 2), (2.0, Y1 - Y0, 5))
         for k in range(14):                                 # rough rock bulges above the shelving
             B["rock"].sphere((sd * (W + 0.2), rnd.uniform(Y0, Y1), rnd.uniform(16, 21)), rnd.uniform(1.8, 3.6), (0.5, 1.4, 0.8), seg=8, rings=5)
         # brick pilasters + arcade where the vault springs
@@ -131,7 +132,7 @@ def side_walls(B):
         a = math.pi * k / 10
         B["stone"].box((-W + 0.1, DOOR.y - 1.9 * math.cos(a), DOOR.z + 3.2 + 1.5 * math.sin(a)), (0.6, 0.6, 0.5), (math.degrees(a) - 90, 0, 0))
     B["stonedk"].box((-W + 2.2, DOOR.y, DOOR.z - 0.2), (4.4, 4.0, 0.4))
-    steps = 18; ys, ye = DOOR.y - 2.0, 6.0
+    steps = 18; ys, ye = DOOR.y - 2.0, 8.0
     for s in range(steps):
         t = s / (steps - 1); y = ys + (ye - ys) * t; z = DOOR.z * (1 - t)
         B["stonedk"].box((-W + 2.2, y, z / 2 - 0.1), (2.6, abs(ye - ys) / steps + 0.02, z + 0.2))
@@ -146,8 +147,9 @@ def far_jar(B, loc, s=1.0, ghost=True):
     """batched low-poly storm jar (one mesh for the whole hall): body + shoulder + neck in storm/glass, dark huddled
     silhouette inside, cork."""
     x, y, z = loc
-    B["storm"].cyl((x, y, z + 0.13 * s), 0.1 * s, 0.24 * s, seg=8)
-    B["storm"].cyl((x, y, z + 0.28 * s), 0.1 * s, 0.06 * s, seg=8, r2=0.035 * s)
+    st = "storm" if rnd.random() < 0.7 else "storm_dim"
+    B[st].cyl((x, y, z + 0.13 * s), 0.09 * s, 0.22 * s, seg=8)
+    B[st].cyl((x, y, z + 0.27 * s), 0.09 * s, 0.05 * s, seg=8, r2=0.035 * s)
     B["glass"].cyl((x, y, z + 0.33 * s), 0.03 * s, 0.06 * s, seg=6)
     B["cork"].cyl((x, y, z + 0.37 * s), 0.024 * s, 0.03 * s, seg=6)
     if ghost:
@@ -167,7 +169,7 @@ def shelving(B, coll, jars):
     n_inst = 0
     for sd in (-1, 1):
         for ti, (z0, z1) in enumerate(tiers):
-            if ti > 0:   # gantry deck + rail
+            if ti > 0 and not (sd < 0 and ti == 1):   # gantry deck + rail
                 B["iron"].box((sd * (x_face - 0.9), (Y0 + Y1) / 2, z0 - 0.08), (1.8, Y1 - Y0 - 2, 0.12))
                 for k in (0.5, 1.05):
                     B["iron"].box((sd * (x_face - 1.75), (Y0 + Y1) / 2, z0 + k), (0.05, Y1 - Y0 - 2, 0.05))
@@ -177,17 +179,22 @@ def shelving(B, coll, jars):
                     B["iron"].seg((sd * (x_face - 1.75), y, z0 - 0.1), (sd * (W - 0.6), y, z0 - 1.6), 0.07)
                 for y in range(int(Y0) + 5, int(Y1), 12):
                     B["red" if (y // 12) % 2 else "amber"].sphere((sd * (x_face - 1.75), y, z0 - 0.2), 0.07, seg=6, rings=4)
+            gap = (sd < 0 and ti < 2)            # entrance stair + tunnel mouth on the left wall
+            ya, yb = (Y0, Y1)
+            segs = [(Y0 + 1, 5.0), (27.5, Y1 - 1)] if gap else [(Y0 + 1, Y1 - 1)]
             rows = int((z1 - z0 - 0.3) / 0.62)
-            for r in range(rows + 1):
-                z = z0 + 0.3 + r * 0.62
-                B["wood"].box((sd * (x_face + 0.35), (Y0 + Y1) / 2, z), (0.75, Y1 - Y0 - 2, 0.05))
+            for (sa, sb) in segs:
+                for r in range(rows + 1):
+                    B["wood"].box((sd * (x_face + 0.35), (sa + sb) / 2, z0 + 0.3 + r * 0.62), (0.75, sb - sa, 0.05))
+                B["black"].box((sd * (x_face + 0.78), (sa + sb) / 2, (z0 + z1) / 2), (0.05, sb - sa, z1 - z0))
             for y in range(int(Y0) + 1, int(Y1), 3):
+                if gap and 5.0 < y < 27.5: continue
                 B["wood"].box((sd * (x_face + 0.35), y, (z0 + z1) / 2), (0.8, 0.1, z1 - z0))
-            B["black"].box((sd * (x_face + 0.78), (Y0 + Y1) / 2, (z0 + z1) / 2), (0.05, Y1 - Y0 - 2, z1 - z0))
             for r in range(rows):
                 z = z0 + 0.3 + r * 0.62 + 0.03
                 y = Y0 + 1.4
                 while y < Y1 - 1.4:
+                    if gap and 4.8 < y < 27.7: y += 0.4; continue
                     if rnd.random() > 0.1:
                         x = sd * (x_face + rnd.uniform(0.25, 0.45)); sc_ = rnd.uniform(1.15, 1.45)
                         if near(sd, ti, r, y):
@@ -227,10 +234,12 @@ def machine(B, coll, M):
             B["brass"].box((x + 6.4 * sd, y + 1.5, z), (0.9, 0.9, 0.2))
         B["iron"].seg((x + 6.4 * sd, y + 1.5, 15.5), (x + 2.0 * sd, y + 1.5, 17.0), 0.25)
     B["iron"].box((x, y + 1.5, 16.0), (13.5, 0.8, 0.8))
-    # lamp hood on a jointed arm
-    B["brass"].seg((x, y + 1.5, 15.7), (cx, cy - 0.3, 7.6), 0.22)
-    B["brass"].cyl((cx, cy - 0.3, 7.0), 1.3, 1.1, seg=32, r2=0.55)
-    B["lens"].cyl((cx, cy - 0.3, 6.43), 1.1, 0.05, seg=32)
+    # beam lamp on a side arm (front-left, angled down at the chair) - keeps the column above the chair clear
+    LP = Vector((cx - 3.2, cy - 2.4, 7.2)); d = (Vector((cx, cy, cz + 0.8)) - LP).normalized()
+    B["brass"].seg((x - 6.4, y + 1.5, 12.0), LP - d * 0.9, 0.2)
+    rot_ = (0, math.degrees(math.acos(max(-1, min(1, d.z)))), math.degrees(math.atan2(d.y, d.x)))
+    B["brass"].cyl(tuple(LP), 0.45, 1.1, rot_, seg=24, r2=1.05)
+    B["lens"].cyl(tuple(LP + d * 0.5), 0.95, 0.04, rot_, seg=24)
     # funnel above the chair (the shadow is sucked up through it into the vessel)
     B["brass"].cyl((cx, cy + 0.6, 11.6), 0.35, 1.6, seg=24, r2=1.3)
     B["brass"].seg((cx, cy + 0.6, 12.4), (x, y + 1.5, 16.6), 0.3)
@@ -244,6 +253,7 @@ def machine(B, coll, M):
     # pipes
     for k in range(12):
         a = R(-75 + k * 13.6)
+        if abs(math.sin(a)) < 0.62: continue           # keep the halo clear behind the chair
         px, py = x + math.sin(a) * 7.0, y + 3.2 + math.cos(a) * 2.6
         r = 0.18 + 0.08 * (k % 3)
         B["rust" if k % 2 else "brass"].cyl((px, py, (VZ + VR) / 2 + 1), r, VZ + VR + 2, seg=12)
@@ -305,7 +315,7 @@ def rings(coll, M, centre, radii=(2.4, 3.1, 3.8), frames=240):
     for k, (Rr, tilt, spd) in enumerate(zip(radii, ((90, 0, 0), (68, 22, 0), (108, -16, 30)), (1, -1, 1))):
         e = bpy.data.objects.new(f"MX_RingPivot{k}", None); coll.objects.link(e)
         e.location = centre; e.rotation_euler = tuple(R(t) for t in tilt)
-        for nm, rad, th, m in ((f"MX_Ring{k}", Rr, 0.2, M["brass"]), (f"MX_RingGlow{k}", Rr - 0.23, 0.07, M["violet"])):
+        for nm, rad, th, m in ((f"MX_Ring{k}", Rr, 0.13, M["brass"]), (f"MX_RingGlow{k}", Rr - 0.16, 0.05, M["violet"])):
             bm = bmesh.new(); bmesh.ops.create_circle(bm, segments=64, radius=rad)
             me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free()
             o = bpy.data.objects.new(nm, me); coll.objects.link(o); o.parent = e; me.materials.append(m)
@@ -348,7 +358,7 @@ def desk(B, coll, M, jars):
         B["brass"].cyl((lx, dy - 0.1, 1.2), 0.1, 0.06, seg=12); B["brass"].cyl((lx, dy - 0.1, 1.45), 0.015, 0.5, seg=6)
         B["gold"].sphere((lx, dy - 0.1, 1.72), 0.09, seg=10, rings=6); B["brass"].cyl((lx, dy - 0.1, 1.84), 0.14, 0.08, seg=12, r2=0.06)
     for k in range(3):
-        inst(coll, jars[k % len(jars)], (dx - 1.0 + k * 0.28, dy + 0.35, 1.17), rz=R(rnd.uniform(0, 360)), s=1.3)
+        inst(coll, jars[k % len(jars)], (dx + 0.6 + k * 0.26, dy + 0.4, 1.17), rz=R(rnd.uniform(0, 360)), s=1.0)
     # chair + tall jar rack behind him
     B["velvet"].box((dx, dy + 1.4, 1.5), (0.9, 0.12, 1.9)); B["polwood"].box((dx, dy + 1.25, 0.5), (0.9, 0.8, 0.12))
     ry = dy + 2.6
@@ -399,7 +409,7 @@ def crate_text(coll, M, loc, rz, s=1.0):
 
 
 # ------------------------------------------------------------------ build
-QPATH = [(-15.0, 6.6), (-12.6, 9.6), (-9.8, 12.6), (-7.2, 15.8), (-5.0, 19.6), (-3.1, 23.2), (-1.3, 26.8), (0.6, 30.0),
+QPATH = [(-15.6, 8.4), (-13.0, 10.6), (-10.0, 12.8), (-7.2, 15.8), (-5.0, 19.6), (-3.1, 23.2), (-1.3, 26.8), (0.6, 30.0),
          (2.8, 32.0), (4.6, 32.5)]
 ST = [((-10.0, 26.0), 0), ((-11.0, 38.0), 0), ((10.0, 18.0), 180), ((7.2, 27.2), 180), ((11.0, 40.0), 180)]
 OX, OY = 8.6, 6.4      # open crate (230)
@@ -444,9 +454,9 @@ def place_cast(cast, Cx, Cfx):
     H = {}
     H["mara_desk"] = cast.place(Cx, "mara", "stand", (DESK.x - 0.1, DESK.y - 1.55, 0), 90, label="Mara_desk")
     H["elias_desk"] = cast.place(Cx, "elias", "stand", (DESK.x - 0.75, DESK.y - 1.85, 0), 70, label="Elias_desk")
-    H["merchant"] = cast.place(Cx, "merchant", "merchant", (DESK.x, DESK.y + 0.75, 0), -90, label="Merchant")
-    H["mara_door"] = cast.place(Cx, "mara", "walk", (DOOR.x + 2.2, DOOR.y - 0.4, DOOR.z), -40, label="Mara_door")
-    H["elias_door"] = cast.place(Cx, "elias", "walk2", (DOOR.x + 2.0, DOOR.y + 0.3, DOOR.z), -40, label="Elias_door")
+    H["merchant"] = cast.place(Cx, "merchant", "merchant", (DESK.x, DESK.y + 0.75, 0), -90, 1.08, label="Merchant")
+    H["mara_door"] = cast.place(Cx, "mara", "walk", (-17.2, 8.9, 0), 15, label="Mara_door")       # just down the stair
+    H["elias_door"] = cast.place(Cx, "elias", "walk2", (-16.8, 8.3, 0), 15, label="Elias_door")
     H["mara_chair"] = cast.place(Cx, "mara", "sit_rigid", (CHAIR.x, CHAIR.y + 0.05, CHAIR.z + 0.06), -90, label="Mara_chair")
     H["anon_chair"] = cast.place(Cx, "crowd_b", "sit_rigid", (CHAIR.x, CHAIR.y + 0.05, CHAIR.z + 0.06), -90, label="Anon_chair")
     H["hollow"] = cast.place(Cx, "crowd_b", "stagger", (-11.6, 4.0, 0), 35, 1.0, label="HollowWoman", shadow=False)
@@ -454,7 +464,7 @@ def place_cast(cast, Cx, Cfx):
     H["elias_240"] = cast.place(Cx, "elias", "walk2", (-1.55, 7.6, 0), -110, label="Elias_240")
     # 200: Mara's shadow torn out of her, stretched, sucked up toward the funnel (real posed mesh as a ghost)
     g = cast.place(Cfx, "mara", "torn", (CHAIR.x, CHAIR.y + 0.5, CHAIR.z + 2.0), -90, 1.0, kind="ghost", seed="hero", label="Ghost200")
-    g.scale = (2.4, 2.4, 3.3); H["g200"] = g
+    g.scale = (2.6, 2.6, 3.5); H["g200"] = g
     g2 = cast.place(Cfx, "crowd_b", "reach", (CHAIR.x, CHAIR.y + 0.5, CHAIR.z + 2.4), -90, 1.0, kind="ghost", seed="hero", label="Ghost130")
     g2.scale = (2.0, 2.0, 2.6); H["g130"] = g2
     wm = smoke_mat("WispDark", (1.0, 0.42, 0.1), 0.65, 3.0, dark=True)
@@ -464,17 +474,19 @@ def place_cast(cast, Cx, Cfx):
         x0 = CHAIR.x + math.cos(a) * 0.7; y0 = CHAIR.y + 0.4 + math.sin(a) * 0.4
         pts = [(x0 + math.sin(j * 1.3 + k) * 0.9 * (1 - j / 8), y0 + math.cos(j * 0.9 + k) * 0.5 * (1 - j / 8), CHAIR.z + 0.3 + j * 1.35) for j in range(8)]
         pts[-1] = (CHAIR.x, CHAIR.y + 0.6, 10.9)
-        H["wisps"].append(ribbon(Cfx, f"Wisp200_{k}", pts, [0.5, 0.65, 0.6, 0.5, 0.4, 0.3, 0.22, 0.12], wm))
+        if k % 2 == 0: H["wisps"].append(ribbon(Cfx, f"Wisp200_{k}", pts, [0.5, 0.65, 0.6, 0.5, 0.4, 0.3, 0.22, 0.12], wm))
     return H
 
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
-    setup_render(sc, samples=16, vol_end=110.0)
+    setup_render(sc, samples=16, vol_end=110.0, look="AgX - Punchy")
     sc.frame_start, sc.frame_end = 1, 240
     M = materials()
-    M["storm"] = storm_mat(); M["glass"] = glass_mat()
+    M["storm"] = storm_mat("JarStormFar", strength=4.0, c0=(0.06, 0.006, 0.001), c1=(1.0, 0.2, 0.02))
+    M["storm_dim"] = storm_mat("JarStormFarDim", strength=1.2, c0=(0.04, 0.005, 0.001), c1=(1.0, 0.25, 0.03))
+    M["glass"] = glass_mat("JarGlassFar", tint=(0.2, 0.6, 0.6), rim=0.35)
     Cs = collection("Set"); Cp = collection("Props"); Cj = collection("Jars"); Ca = collection("Atmos")
     Cx = collection("Cast"); Cl = collection("Lights"); Cc = collection("Cams"); Cfx = collection("FX")
     B = Bank()
@@ -547,7 +559,7 @@ def build():
 
     for nm, b in list(B.items()):
         o = b.finish(f"Set_{nm}", M[nm], Cs)
-        if o and nm in ("violet", "violet2", "gold", "amber", "red", "sky", "lens", "door", "teal", "storm", "glass", "halo", "halo2"):
+        if o and nm in ("violet", "violet2", "gold", "amber", "red", "sky", "lens", "door", "teal", "storm", "storm_dim", "glass", "halo", "halo2"):
             o.visible_shadow = False
     print(f"batched {time.time() - t0:.1f}s", flush=True)
 
@@ -563,9 +575,9 @@ def build():
         for j in range(6): gi.box((x - 1.25 + j * 0.5, y, top.z - 0.15), (0.1, 2.7, 0.25))
         gi.finish(f"SkyGrateBars{k}", M["iron"], Cs)
         cone_shaft(Ca, f"ShaftCard{k}", top - Vector((0, 0, 0.3)), bot, 1.2, 3.0, sm, seg=24)
-        light(Cl, f"SkyShaft{k}", "SPOT", tuple(top - Vector((0, 0, 0.4))), 45000, COLD, 0.6, target=tuple(bot), spot=11, blend=0.3,
+        light(Cl, f"SkyShaft{k}", "SPOT", tuple(top - Vector((0, 0, 0.4))), 26000, COLD, 0.6, target=tuple(bot), spot=11, blend=0.3,
               shadow=(k < 2), volume=2.0)
-    light(Cl, "MX_Beam", "SPOT", (chair.x, chair.y - 0.3, 6.3), 12000, (1.0, 0.88, 0.65), 0.2, target=tuple(chair), spot=30, blend=0.3, shadow=True, volume=1.0)
+    light(Cl, "MX_Beam", "SPOT", (chair.x - 3.0, chair.y - 2.25, 6.9), 12000, (1.0, 0.88, 0.65), 0.2, target=tuple(chair), spot=26, blend=0.3, shadow=True, volume=4.0)
     light(Cl, "MX_Core", "POINT", (chair.x, chair.y, chair.z + 2.2), 2500, VIOLET, 1.0, volume=0.3)
     light(Cl, "MX_Vessel", "POINT", (MX.x, MX.y + 1.5, 19.0), 8000, AMBER, 2.0, volume=0.3)
     light(Cl, "MX_HaloWash", "AREA", (MX.x, Y1 - 2.0, 10.0), 30000, (0.7, 0.5, 1.0), 12, target=(MX.x, MX.y - 6, 2), volume=0.2)
@@ -573,11 +585,11 @@ def build():
     for sd in (-1, 1):
         for y in range(int(Y0) + 4, int(Y1), 12):
             for z in (2.5, 8.0, 13.2):
-                light(Cl, f"JarWash{sd}_{y}_{z}", "AREA", (sd * (W - 4.0), y, z), 350, AMBER, 6, rot=(0, R(90 * sd), 0), volume=0.0)
-        light(Cl, f"TealRim{sd}", "AREA", (sd * 14, 20, 24), 16000, TEAL, 30, target=(-sd * 4, 30, 0), volume=0.3)
-    light(Cl, "VioletFill", "AREA", (0, 20, VZ + VR - 1), 9000, VIOLET, 40, rot=(0, 0, 0), volume=0.3)
+                light(Cl, f"JarWash{sd}_{y}_{z}", "AREA", (sd * (W - 4.0), y, z), 60, AMBER, 6, rot=(0, R(90 * sd), 0), volume=0.0)
+        light(Cl, f"TealRim{sd}", "AREA", (sd * 14, 20, 24), 8000, TEAL, 30, target=(-sd * 4, 30, 0), volume=0.3)
+    light(Cl, "VioletFill", "AREA", (0, 20, VZ + VR - 1), 3500, VIOLET, 40, rot=(0, 0, 0), volume=0.3)
     light(Cl, "DoorSpill", "AREA", (DOOR.x + 0.6, DOOR.y, DOOR.z + 2.5), 4000, (0.5, 0.65, 1.0), 2.5, target=(DOOR.x + 6, DOOR.y - 2, DOOR.z))
-    light(Cl, "DeskUnder", "AREA", (DESK.x, DESK.y - 0.9, 1.25), 260, GOLD, 0.8, target=(DESK.x, DESK.y + 0.8, 2.6))
+    light(Cl, "DeskUnder", "AREA", (DESK.x, DESK.y - 0.2, 1.3), 450, GOLD, 0.6, target=(DESK.x, DESK.y + 0.8, 2.3))
     light(Cl, "DeskUnderMara", "AREA", (DESK.x - 0.2, DESK.y - 0.75, 1.3), 120, GOLD, 0.6, target=(DESK.x - 0.1, DESK.y - 1.6, 1.6))
     light(Cl, "HollowTop", "SPOT", (-11.6, 4.0, 9.0), 6000, (0.85, 0.9, 1.0), 0.05, target=(-11.6, 4.0, 0), spot=22, blend=0.25, shadow=True, volume=0.6)
     light(Cl, "Pool240", "SPOT", (-1.9, 7.5, 14.0), 14000, (1.0, 0.75, 0.42), 0.05, target=(-1.9, 7.5, 0), spot=20, blend=0.3, shadow=True, volume=0.4)
@@ -585,6 +597,7 @@ def build():
     for k, (p, r) in enumerate(ST):
         light(Cl, f"StGlow{k}", "POINT", (p[0], p[1], 2.2), 700, VIOLET, 0.5, volume=0.2)
     light(Cl, "Ghost200Glow", "POINT", (chair.x, chair.y + 1.0, 5.0), 1500, AMBER, 1.5, volume=0.2)
+    light(Cl, "ChairFront", "SPOT", (chair.x - 1.5, chair.y - 6.0, 3.0), 2500, (1.0, 0.85, 0.7), 0.3, target=(chair.x, chair.y, chair.z + 0.9), spot=14, blend=0.5, volume=0.0)
 
     fog_volume(Ca, "HallHaze", (0, (Y0 + Y1) / 2, (VZ + VR) / 2), (2 * W, Y1 - Y0, VZ + VR), 0.009, (0.6, 0.58, 0.95), 0.6, height=True, nscale=3.0)
     fog_volume(Ca, "FloorHaze", (0, 26, 0.9), (2 * W - 4, 70, 2.4), 0.03, (0.55, 0.5, 0.9), 0.3, nscale=5.0)
@@ -593,20 +606,20 @@ def build():
     cams = {
         "130": camera(Cc, "CAM_130", 24, (5.0, -9.0, 9.5), (-1.5, 45.0, 4.5)),
         "140": camera(Cc, "CAM_140", 35, (-8.6, 0.4, 1.55), (-11.6, 4.3, 1.05), 2.8),
-        "150": camera(Cc, "CAM_150", 18, (DESK.x - 0.6, DESK.y - 1.75, 0.85), (DESK.x, DESK.y + 0.8, 2.6)),
+        "150": camera(Cc, "CAM_150", 18, (DESK.x - 0.35, DESK.y - 0.85, 0.95), (DESK.x, DESK.y + 0.75, 2.2)),
         "160": camera(Cc, "CAM_160", 50, (DESK.x + 0.45, DESK.y + 0.8, 2.05), (DESK.x - 0.1, DESK.y - 1.55, 1.45), 2.8),
         "170": camera(Cc, "CAM_170", 85, (DESK.x - 0.15, DESK.y - 1.3, 1.45), (DESK.x, DESK.y + 0.75, 1.92), 2.0),
         "180": camera(Cc, "CAM_180", 100, (DESK.x - 0.05, DESK.y - 0.55, 1.55), (DESK.x - 0.1, DESK.y - 1.55, 1.53), 2.0),
         "190": camera(Cc, "CAM_190", 50, (chair.x + 0.6, chair.y - 0.4, chair.z + 2.0), (chair.x + 0.46, chair.y - 0.05, chair.z + 0.9), 2.8),
-        "200": camera(Cc, "CAM_200", 24, (5.5, MX.y - 16.5, 1.3), (MX.x, MX.y, 7.5)),
-        "210": camera(Cc, "CAM_210", 50, (DESK.x - 0.3, DESK.y - 0.35, 2.0), (DESK.x - 0.3, DESK.y - 0.25, 1.2), 2.8),
-        "220": camera(Cc, "CAM_220", 35, (DESK.x - 0.4, DESK.y - 2.6, 1.15), (DESK.x, DESK.y + 0.8, 1.85), 2.8),
+        "200": camera(Cc, "CAM_200", 24, (-1.8, MX.y - 13.5, 0.9), (MX.x, MX.y, 7.0)),
+        "210": camera(Cc, "CAM_210", 50, (DESK.x + 0.2, DESK.y - 0.55, 2.35), (DESK.x + 0.2, DESK.y - 0.1, 1.18), 4.0),
+        "220": camera(Cc, "CAM_220", 35, (DESK.x - 0.35, DESK.y - 1.75, 1.2), (DESK.x, DESK.y + 0.75, 1.9), 2.8),
         "230": camera(Cc, "CAM_230", 35, (OX - 1.8, OY - 2.0, 2.6), (OX, OY + 0.2, 0.7), 4.0),
-        "240": camera(Cc, "CAM_240", 28, (-1.9, 7.5, 13.5), (-1.9, 7.6, 0.0)),
+        "240": camera(Cc, "CAM_240", 28, (-1.9, 7.0, 7.5), (-1.9, 7.25, 0.0)),
     }
-    fgc = Batch(); cog(fgc, (3.6, MX.y - 14.6, 0.55), 0.9, 25); fgc.box((4.6, MX.y - 14.3, 0.4), (0.4, 0.4, 0.8))
+    fgc = Batch(); cog(fgc, (-2.9, MX.y - 12.0, 0.45), 0.8, 25); cog(fgc, (-1.5, MX.y - 11.6, 0.25), 0.5, 10); fgc.box((-2.4, MX.y - 11.7, 0.3), (0.4, 0.4, 0.6))
     fg_cog = fgc.finish("FG_Cog200", M["iron"], Cs)
-    fgb = Batch(); fgb.box((0.5, -7.0, 10.6), (14, 0.35, 0.45), (0, -4, 6)); fgb.box((-4.0, -6.8, 8.0), (0.3, 0.3, 5.5), (0, 8, 0))
+    fgb = Batch(); fgb.box((-1.2, -6.2, 10.6), (9.0, 0.22, 0.3), (0, -22, 8)); fgb.box((-3.6, -6.0, 9.4), (0.18, 0.18, 3.0), (0, 10, 0))
     fg_beam = fgb.finish("FG_Beam130", M["iron"], Cs)
     show = {"130": [H["mara_door"], H["elias_door"], H["g130"], H["anon_chair"], fg_beam] + H["wisps"],
             "!130": [H["mara_desk"], H["elias_desk"]],

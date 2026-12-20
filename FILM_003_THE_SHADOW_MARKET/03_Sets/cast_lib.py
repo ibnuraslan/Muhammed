@@ -62,6 +62,11 @@ POSES = {
     "hug":    STAND + _arms((0.75, 0.45, -0.45), (0.25, -1, 0.1)) + [("chest", "Y", 8), ("neck", "Y", 12), ("head", "Y", 8)],
     "kneel":  _legs((0.9, 0.12, -0.35), (-0.2, 0.05, -1), (0.0, -0.1, -1), (-1, -0.05, -0.1)) + _arms((0.5, 0.2, -1), (1, -0.2, 0.0)) +
               [("chest", "Y", 8), ("neck", "Y", 8)],
+    "lie":    _legs((1, 0.1, 0.3), (-0.45, 0.04, -1)) + _arms((0.8, 0.25, -0.55), (0.45, -0.55, 0.35)) +
+              [("chest", "Y", 14), ("neck", "Y", 14), ("head", "Y", 8)],
+    "eat":    SIT + _arms((0.45, 0.2, -1), (0.75, -0.25, 0.55), (0.4, -0.2, -1), (1, 0.1, -0.1)) + [("chest", "Y", 8), ("neck", "Y", 10), ("head", "Y", 14)],
+    "slice":  STAND + _arms((0.6, 0.25, -1), (1, -0.35, -0.25), (0.55, -0.3, -1), (1, 0.2, -0.3)) + [("spine", "Y", 8), ("chest", "Y", 10), ("neck", "Y", 14), ("head", "Y", 16)],
+    "brush":  STAND + _arms((0.75, -0.1, -0.45), (0.5, -0.5, -0.5), (0.0, -0.13, -1), (0.08, -0.06, -1)) + [("chest", "Y", 10), ("neck", "Y", 14), ("head", "Y", 18)],
     # ---- ghost poses (trapped shadows): hands on the glass, curled up, reaching up, torn upward
     "pound":  _legs((0.12, 0.08, -1), (0.0, 0.06, -1), (-0.1, -0.08, -1), (-0.25, -0.06, -1)) +
               _arms((1, 0.42, 0.3), (0.45, -0.05, 1), (1, -0.38, 0.45), (0.3, 0.05, 1)) + [("chest", "Y", 6), ("neck", "Y", -4), ("head", "Y", -8)],
@@ -120,14 +125,14 @@ class Cast:
         rig, mesh, base = self.base[name]
         c = bpy.data.collections.new(f"{name.upper()}_{pose}_{kind}{seed}"); self.src.children.link(c)
         r2 = rig.copy(); c.objects.link(r2); r2.location = (0, 0, 0)
-        m2 = mesh.copy(); c.objects.link(m2); m2.parent = r2
+        m2 = mesh.copy(); m2.parent = r2      # linked after posing: bone updates then don't re-deform the mesh
         for md in m2.modifiers:
             if md.type == "ARMATURE": md.object = r2
         lod = mesh.get("lod", 0.25)
         if kind == "ghost":
             m2.data = mesh.data.copy(); m2.data.materials.clear()
             gm = ghost_mat("GhostJar", core_alpha=0.97, glow=1.6) if "jar" in str(seed) else (
-                ghost_mat("GhostHero", core_alpha=0.92, glow=2.6) if "hero" in str(seed) else ghost_mat())
+                ghost_mat("GhostHero", core_alpha=0.95, glow=0.7) if "hero" in str(seed) else ghost_mat())
             m2.data.materials.append(gm)
             lod = 0.08 if kind == "ghost" else lod
             if pose in ("pound", "crouch", "press") and "jar" in str(seed): lod = 0.03
@@ -135,23 +140,34 @@ class Cast:
         if lod < 1.0:
             dm = m2.modifiers.new("lod", "DECIMATE"); dm.ratio = lod
         rr = random.Random(hash(key) & 0xffff)
-        bpy.context.view_layer.update()
+        # pure matrix posing (one depsgraph update at the end): W = armature-space pose matrix per bone
+        bones = r2.data.bones
+        W = {bn.name: bn.matrix_local.copy() for bn in bones}
+        kids = {bn.name: [c_.name for c_ in bn.children_recursive] for bn in bones}
+        def rot(bn, Mx):
+            for nm_ in [bn] + kids[bn]: W[nm_] = Mx @ W[nm_]
         for ent in POSES[pose]:
             if ent[0] == "aim":
-                _, bn, vec = ent; pb = r2.pose.bones.get(bn)
-                if not pb: continue
-                head = r2.matrix_world @ pb.head; cur = (r2.matrix_world @ pb.tail - head).normalized()
+                _, bn, vec = ent
+                if bn not in W: continue
+                head = W[bn].translation.copy(); tail = W[bn] @ Vector((0, bones[bn].length, 0))
+                cur = (tail - head).normalized()
                 tgt = (Vector(vec).normalized() + Vector([rr.uniform(-1, 1) * jitter * 0.012 for _ in range(3)])).normalized()
-                Mx = Matrix.Translation(head) @ cur.rotation_difference(tgt).to_matrix().to_4x4() @ Matrix.Translation(-head)
-                pb.matrix = r2.matrix_world.inverted() @ Mx @ r2.matrix_world @ pb.matrix
-                bpy.context.view_layer.update(); continue
+                rot(bn, Matrix.Translation(head) @ cur.rotation_difference(tgt).to_matrix().to_4x4() @ Matrix.Translation(-head))
+                continue
             bn, ax, deg = ent
-            pb = r2.pose.bones.get(bn)
-            if not pb: continue
-            head = r2.matrix_world @ pb.head
-            Mx = Matrix.Translation(head) @ Matrix.Rotation(R(deg + rr.uniform(-jitter, jitter)), 4, ax) @ Matrix.Translation(-head)
-            pb.matrix = r2.matrix_world.inverted() @ Mx @ r2.matrix_world @ pb.matrix
-            bpy.context.view_layer.update()
+            if bn not in W: continue
+            head = W[bn].translation.copy()
+            rot(bn, Matrix.Translation(head) @ Matrix.Rotation(R(deg + rr.uniform(-jitter, jitter)), 4, ax) @ Matrix.Translation(-head))
+        for bn in bones:
+            pb = r2.pose.bones[bn.name]
+            if bn.parent:
+                basis = (bn.parent.matrix_local.inverted() @ bn.matrix_local).inverted() @ W[bn.parent.name].inverted() @ W[bn.name]
+            else:
+                basis = bn.matrix_local.inverted() @ W[bn.name]
+            pb.matrix_basis = basis
+        bpy.context.view_layer.update()
+        c.objects.link(m2)
         self.var[key] = c
         return c
 
@@ -241,7 +257,7 @@ def ghost_mat(name="GhostShadow", amber=(1.0, 0.38, 0.06), core_alpha=0.78, glow
     return m
 
 
-def storm_mat(name="JarStorm", strength=1.3, c0=(0.06, 0.008, 0.002), c1=(1.0, 0.24, 0.025)):
+def storm_mat(name="JarStorm", strength=2.0, c0=(0.07, 0.01, 0.002), c1=(1.0, 0.34, 0.045)):
     """Amber swirling storm with bright light veins, drawn on the INSIDE (back faces) of the inner shell;
     front faces are almost clear, so whatever is inside (the ghost) reads as a silhouette against the storm."""
     m = bpy.data.materials.get(name)
@@ -483,12 +499,14 @@ def text(coll, name, body, size, loc, rot, m, extrude=0.004, align="CENTER"):
     return o
 
 
-def light(coll, name, kind, loc, energy, color, size=0.2, rot=None, target=None, spot=None, blend=0.3, shadow=False, volume=1.0):
+def light(coll, name, kind, loc, energy, color, size=0.2, rot=None, target=None, spot=None, blend=0.3, shadow=False, volume=1.0, cutoff=None):
     d = bpy.data.lights.new(name, kind); d.energy = energy; d.color = color
     if kind == "AREA": d.size = size
     elif kind != "SUN": d.shadow_soft_size = size
     if kind == "SPOT": d.spot_size = R(spot or 45); d.spot_blend = blend
     d.use_shadow = shadow
+    try: d.use_custom_distance = True; d.cutoff_distance = cutoff or 400.0
+    except Exception: pass
     try: d.volume_factor = volume
     except Exception: pass
     o = bpy.data.objects.new(name, d); coll.objects.link(o); o.location = loc
@@ -517,7 +535,7 @@ def setup_render(sc, samples=16, vol_end=120.0, look="AgX - Medium High Contrast
     e = sc.eevee
     for k, v in (("taa_render_samples", int(os.environ.get("SAMPLES", samples))), ("use_gtao", True), ("volumetric_tile_size", "8"),
                  ("volumetric_samples", 48), ("volumetric_end", vol_end), ("volumetric_start", 0.1), ("use_volumetric_shadows", False),
-                 ("use_shadows", True), ("use_raytracing", True), ("ray_tracing_method", "SCREEN"), ("light_threshold", 0.02),
+                 ("use_shadows", True), ("use_raytracing", True), ("ray_tracing_method", "SCREEN"), ("light_threshold", 0.004),
                  ("shadow_ray_count", 1), ("shadow_step_count", 4)):
         try: setattr(e, k, v)
         except Exception as ex: print("eevee", k, ex)
@@ -539,7 +557,7 @@ def render_shots(sc, cams, prefix, shots, show=None, pct=100):
     import time
     os.makedirs(OUT, exist_ok=True)
     sc.render.resolution_percentage = pct; sc.render.image_settings.file_format = "PNG"
-    allshow = {o for v in (show or {}).values() for o in v}
+    allshow = {o for k, v in (show or {}).items() if not k.startswith("!") for o in v}
     for s in shots:
         if s not in cams: continue
         for o in allshow: o.hide_render = True
