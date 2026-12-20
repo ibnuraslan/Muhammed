@@ -45,6 +45,8 @@ _SEC = _json.load(open(os.path.join(FILM, "02_Characters", "prompts_secondary.js
 for _k, _v in _SEC.items():
     if not _k.startswith("_"):
         C["sec_" + _k] = dict(glb=f"sec_{_k}.glb", h=_v["h"], minor=True, **ADULT)
+# per-character fixes found in review/final_checks (metres below the eye line)
+C["sec_woman_friend"]["mouth_override"] = 0.095
 
 
 def P(*a):
@@ -236,25 +238,57 @@ def _patch_shape_keys():
 add_shape_keys = _patch_shape_keys()
 
 
-def rigid_spear(ob, J, spec):
-    """the spear is fused into the Tripo mesh: find its axis from the verts above the head, take a thin cylinder
-    round it and pin those verts 100% to the nearest hand bone so the shaft moves rigidly (no whip bending)."""
+def split_spear(ob, rig, J, spec):
+    """the spear is fused into the Tripo mesh. Cut it out (thin cylinder round the axis found from the verts above the
+    head) into its own object, bone-parented to the nearest hand: a rigid prop (no whip bending, no stretched faces),
+    and animators can unparent / hide it. Must run BEFORE skinning so the body weights ignore it."""
+    import bmesh
     V = B.world_co(ob)
     bh = spec["body_h"]
     tip = V[V[:, 2] > bh * 1.02]
     if len(tip) < 20:
-        P("spear: no verts above the head - skipped"); return
-    ax = np.median(tip[:, :2], 0)
-    r = np.linalg.norm(V[:, :2] - ax, axis=1)
+        P("spear: no verts above the head - skipped"); return None
+    ax_top = np.median(tip[:, :2], 0)
+    # track the shaft downward slice by slice (thin cluster near the previous centre), then fit xy(z) linearly
+    xy = ax_top.copy(); pts = []
+    for z in np.arange(bh * 1.05, bh * 0.08, -0.025 * bh):
+        sl = V[np.abs(V[:, 2] - z) < 0.006 * bh]
+        near = sl[np.linalg.norm(sl[:, :2] - xy, axis=1) < 0.035 * bh]
+        if len(near) >= 8 and np.ptp(near[:, 0]) < 0.05 * bh and np.ptp(near[:, 1]) < 0.05 * bh:
+            xy = np.median(near[:, :2], 0); pts.append((z, xy[0], xy[1]))
+    pts = np.array(pts)
+    if len(pts) >= 6:
+        A = np.c_[pts[:, 0], np.ones(len(pts))]
+        cx = np.linalg.lstsq(A, pts[:, 1], rcond=None)[0]; cy = np.linalg.lstsq(A, pts[:, 2], rcond=None)[0]
+        axis = np.c_[V[:, 2] * cx[0] + cx[1], V[:, 2] * cy[0] + cy[1]]
+    else:
+        axis = np.tile(ax_top, (len(V), 1))
+    r = np.linalg.norm(V[:, :2] - axis, axis=1)
+    P("spear: tracked %d slices; axis at z=0.3 %s, at top %s" % (len(pts), np.round([0.3 * cx[0] + cx[1], 0.3 * cy[0] + cy[1]], 3) if len(pts) >= 6 else "-", np.round(ax_top, 3)))
+    ax = ax_top
+    sel = (r < 0.022 * bh) | ((r < 0.07 * bh) & (V[:, 2] > bh * 0.92))
     side = min(("L", "R"), key=lambda s_: np.linalg.norm(np.array(J["wrist." + s_][:2]) - ax))
-    hz = J["wrist." + side][2]
-    sel = (r < 0.035 * bh) & (np.abs(V[:, 2] - hz) > 0.06 * bh)
-    sel |= (r < 0.06 * bh) & (V[:, 2] > bh * 1.0)          # the wider spear head
-    idx = np.nonzero(sel)[0].tolist()
-    for g in ob.vertex_groups:
-        g.remove(idx)
-    ob.vertex_groups["hand." + side].add(idx, 1.0, "REPLACE")
-    P("spear: %d verts pinned to hand.%s (axis %s)" % (len(idx), side, np.round(ax, 3)))
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.objects.active = ob; ob.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_mode(type="VERT")
+    bpy.ops.mesh.select_all(action="DESELECT")
+    bm = bmesh.from_edit_mesh(ob.data)
+    bm.verts.ensure_lookup_table()
+    for v in bm.verts:
+        v.select = bool(sel[v.index])
+    bm.select_flush_mode()
+    bmesh.update_edit_mesh(ob.data)
+    bpy.ops.mesh.separate(type="SELECTED")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    sp = next(o for o in bpy.context.selected_objects if o is not ob)
+    assert len(ob.data.vertices) > 10 * len(sp.data.vertices), "spear split took too much of the body"
+    sp.name = ob.name + "_spear"
+    mw = sp.matrix_world.copy()
+    sp.parent = rig; sp.parent_type = "BONE"; sp.parent_bone = "hand." + side
+    sp.matrix_world = mw
+    P("spear: %d verts split into %s, parented to hand.%s" % (int(sel.sum()), sp.name, side))
+    return sp
 
 
 def build(name):
@@ -283,13 +317,12 @@ def build(name):
         return
     J = B.fit_joints(ob, spec)
     rig = B.build_armature(name, J, H)
+    spear = split_spear(ob, rig, J, spec) if spec.get("spear") else None
     B.skin(ob, rig, H)
-    if spec.get("spear"):
-        rigid_spear(ob, J, spec)
     add_shape_keys(ob, spec, rig)
     pbr_look(ob, rig)
     col = bpy.data.collections.new(name.upper()); sc.collection.children.link(col)
-    for o in (rig, ob):
+    for o in [x for x in (rig, ob, spear) if x]:
         for c in list(o.users_collection):
             c.objects.unlink(o)
         col.objects.link(o)

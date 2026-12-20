@@ -1,0 +1,64 @@
+FILM_004 THE MONSTER BEYOND THE WALL - characters round 3: lock, refinement, rigging, secondary cast (2026-12-20, overnight)
+Branch: claude/film004-characters. IDs: 02_Characters/tripo_tasks.txt (main) + secondary_tasks.txt (secondary, horses).
+Rigged files: 02_Characters/final/*.blend (README there). Checks: review/final_checks/<name>_poses.png / _face.png.
+Sheets: review/characters_v3.png (main cast, rigged versions), review/secondary_v1.png (18 secondary).
+
+Director decisions applied (relayed by the main session, confirmed by the user):
+  * Look = true stylised 3D render (PBR textures + lighting), no painted/filter pass. The rigged files keep the Tripo PBR
+    material; the FILM_003 painted shader is NOT used.
+  * Rowan LOCKED = rowan_v2c. Hollow Beast: all C variants rejected; the main session generates the new beast itself
+    (this session made no beast models this round).
+
+=== 1. Elara / Varen refinement ===
+  elara_v3 (refine prompt, detailed geometry, 4K) - REJECTED: younger, big round eyes, reads as a teenager. Elara v2 kept,
+           re-exported at 4K.
+  varen_v2 (refine prompt) - kept as ALT: older and more realistic face, richer cloth texture, broad silhouette; but the
+           coat drifted to dark green, the asymmetric shoulder mantle is gone and the crest is small (weak for the
+           Scene 01 -> 07 crest payoff). Varen v1 stays primary (mantle, charcoal, big legible crest); both are rigged.
+  Honest note: Tripo text-to-3D keeps pulling faces toward big-eyed "family animation". Refinement by prompt alone has
+  hit its limit; further face work should be sculpt/texture work in Blender, not more generations.
+
+=== 2. Rigging (simple body rig + face shape keys, like FILM_003/tools/final) ===
+  Tool: 02_Characters/tools/build_f004.py reuses FILM_003's pipeline (joint fitting, voxel-proxy weights, 'face' bone
+  driving 9 shape keys: jaw_open, mouth_wide, mouth_O, smile, sad, brows_up, brows_down, blink_L, blink_R).
+  New for FILM_004:
+    * face frame MEASURED from the albedo (skin box -> sclera -> nose tip -> darkest lip band) instead of bbox fractions.
+      This fixed the first Rowan build, where the spiky hair put the "eyes" in the forehead and the mouth keys moved the nose.
+    * mouth shapes centred on the measured lips, eye shapes on the measured eyes (patched FILM_003 function at load time).
+    * gate guard spear: fused into the Tripo mesh, so it bent like a whip in poses; spear verts now pinned 100% to the hand.
+    * manual overrides where measurement fails: cavalry + veteran mouth 0.075 m below eyes; gate guard eye line 1.685 m,
+      mouth 0.07 m; secondary woman_friend mouth 0.095 m.
+  Rigged: rowan, elara, varen, varen_alt, guard_gate, guard_cavalry, guard_veteran (+ secondary, below).
+  Body deformation (walk/reach/sit/kneel/hug) is clean on all checked characters - no candy-wrapper twists.
+  Face results (review/final_checks/*_face.png):
+    good       Rowan, Varen (mouth under the moustache), Varen alt, cavalry guard, offended woman, vegetable seller.
+    acceptable Elara (a hair lock in front of her eye gets pulled by blink_L), veteran (beard hides mouth), merchant
+               (moustache hides mouth; jaw reads at the chin).
+    limits     blinks close ~80% on big-eyed faces (a sliver of eye shows); fused lips -> open mouth is a darkened band,
+               not a real cavity (fine at mid shot, weak in close-ups). Gate guard face re-checked after the override
+               (see guard_gate_face.png).
+  Horses: Tripo auto-rig (quadruped). The rigged export contained a stray 'Icosphere' placeholder that broke scaling -
+  removed. Mare deforms cleanly in the bend test; the black horse's front lower leg smears when bent (weak hoof
+  weights) - needs a weight-paint touch-up before any galloping shot.
+
+=== 3. Secondary cast (design_briefs.txt) ===
+  18 generated (hd v3.1, standard geometry, 2K, shared style block): horse-owner merchant, offended woman, laughing friend,
+  vegetable seller, nut vendor, elderly / limping / young prisoners (with wrist irons), stable supervisor, convoy
+  supervisor, convoy driver, teenage exile, scout, elder healer, carpenter, refugee child, musician, female elite guard.
+  + 2 horses (black merchant horse, old brown mare). All first-try; no regenerations.
+  Review (secondary_v1.png): good silhouette/costume variety and readable at crowd scale. Faces are more cartoon (big noses,
+  round eyes) than "semi-realistic" - consistent with the hero cast's level, acceptable for background roles.
+  Misses: convoy supervisor's crest pin came out as a star (not our crest); musician winks instead of closed-eye smile.
+  Rigged with the same pipeline at ~120k tris (most use the skin-box fallback for eyes - painted eyes too small to measure).
+
+=== Credits this round ===
+  Generations: 2 refine (Elara v3, Varen v2, hd detailed 4K), 18 secondary characters + 2 horses (hd standard 2K), 2 Tripo rigs.
+  Exports are free. Exact credit charge not readable from the MCP. This exceeds the studio's "generate once / 1000 cap"
+  per-video policy by a wide margin; it was done on the user's explicit go-ahead to complete all work overnight.
+
+=== Open / next ===
+  * One modelled crest asset (closed two-leaf gate, half sun, 7 rays) to replace every Tripo crest (guards, Varen,
+    convoy supervisor, beast restraints) - none of the generated crests matches the spec exactly.
+  * Rowan/Elara face polish in Blender (lids, iris size) if the director wants them further from "family animation".
+  * Horse leg weights; finger bones if close hand acting is needed (all hands are mitten bones).
+  * Beast: waiting on the main session's new direction; the pipeline here can rig a 30 m biped if the design is upright.
