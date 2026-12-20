@@ -1,4 +1,4 @@
-veyr_seq01_v2.mp4 rebuilt 2026-12-20 12:23 UTC (deadline cut, v2 shots: 010,020,040,050,060,070,080,090,100)
+veyr_seq01_v2.mp4 rebuilt 2026-12-20 12:40 UTC (late v2 shots landed: 060)
 re-animated v2 shots in the cut: 010, 020, 040, 050, 060, 070, 080, 090, 100
 still v1 (waiting for v2): 030
 050 v2 first delivery was rejected (duplicate Elias in the foreground for ~4 s); the fixed re-delivery is in the cut.
