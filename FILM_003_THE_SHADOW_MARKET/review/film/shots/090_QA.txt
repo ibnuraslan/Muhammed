@@ -1,0 +1,29 @@
+SHOT 090 v2 - self-review (baker MS low, 3.5 s / 84 f, on twos, 1280x720 EEVEE)
+
+Action: anticipation (dip + head turns away, R hand lifts) -> head leads the turn left, chest then hips follow,
+L foot steps back, R heel peels -> reach up to shelf with overshoot -> grab, loaf sinks with its weight (body dips) ->
+L hand joins to support -> head leads the turn back, loaf arcs over -> set down (squash, body dip) -> glance down at
+coins, brows soften, short exhale -> "You're three short." (take3, jaw from RMS) with head shake -> slides loaf back
+toward herself -> lifts hand off, looks up at Mara, small regretful smile. Poses splined (Catmull-Rom) through
+~15-20 keys per channel, sampled every 2 frames; no hold longer than ~0.3 s.
+
+Failures found in test frames and fixed:
+1. FRAMING: test 1 camera at counter height - customer counter filled half the frame, baker hidden below the
+   lip. Camera raised to 1.42 m, moved in, 28 mm; small move follows the reach and the return.
+2. SHELF: no shelf existed behind her (the set's racks are 5 m back). Added a 3-board shelf back-left of her,
+   with a gap where her loaf sits. First pass rendered untextured white -> now uses the counter oak material.
+3. LOAVES: too big and flat (read as pancakes) -> smaller, rounder.
+4. GRIP / FLOATING: loaf position is taken from the solved hand-tip matrix every frame while carried (locked to
+   hand.R, can't drift even if IK clamps); on the counter the hand target follows the loaf.  Test 2 showed the
+   hand short of the loaf at set-down (out of reach at 0.74 m) -> loaf set-down/slide path moved to 0.56 -> 0.36 m.
+5. EYELINES: first pass glanced straight down, not at the coins (they're to her right) -> head turns -24 deg
+   and nods down onto the coins; the shake is centred on the coins; ends looking up/right toward Mara.
+6. EXPRESSION: friendly slight smile at start, focused brows during the reach, then sad 0.65 + brows up (soft,
+   regretful) from the glance, apologetic small smile at the end.
+7. LIP-SYNC: speech in take3 is 0.13-1.88 s; placed at 1.45 s so the first syllable lands right after the set-down
+   exhale and ends inside the shot.
+
+Known remaining issues (no time):
+- Mitten hands: the "grip" is a hand on top/back of the loaf, not a closed fist.
+- Hands resting at the start sink ~1 cm into the counter's back lip.
+- Lighting kept from v1 (warm key, cold street fill); render at 3 samples -> slight noise in the dark wall.

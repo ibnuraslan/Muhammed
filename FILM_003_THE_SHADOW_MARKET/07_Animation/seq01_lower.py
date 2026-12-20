@@ -776,51 +776,217 @@ def shot_080(sc, test):
         key_cam(cam, f, cc + Vector((0.04, -0.02, 0.6 - 0.04 * u)), cc + Vector((0, 0.02 * u, 0)))
 
 
+def _cr(keys, t):
+    """Catmull-Rom through (time, value) keys; value may be float or tuple. Clamped at the ends."""
+    ts = [k[0] for k in keys]
+    vals = [Vector(k[1]) if isinstance(k[1], (tuple, list, Vector)) else Vector((k[1], 0.0)) for k in keys]
+    scalar = not isinstance(keys[0][1], (tuple, list, Vector))
+    if t <= ts[0]: v = vals[0]
+    elif t >= ts[-1]: v = vals[-1]
+    else:
+        i = max(j for j in range(len(ts) - 1) if ts[j] <= t)
+        t0, t1 = ts[i], ts[i + 1]; u = (t - t0) / (t1 - t0)
+        p0 = vals[i - 1] if i > 0 else vals[i]; p1 = vals[i]; p2 = vals[i + 1]
+        p3 = vals[i + 2] if i + 2 < len(vals) else vals[i + 1]
+        d0 = (ts[i + 1] - ts[i - 1]) if i > 0 else (t1 - t0)
+        d1 = (ts[i + 2] - ts[i]) if i + 2 < len(ts) else (t1 - t0)
+        m1 = (p2 - p0) * ((t1 - t0) / d0); m2 = (p3 - p1) * ((t1 - t0) / d1)
+        u2, u3 = u * u, u * u * u
+        v = p1 * (2 * u3 - 3 * u2 + 1) + m1 * (u3 - 2 * u2 + u) + p2 * (-2 * u3 + 3 * u2) + m2 * (u3 - u2)
+    return v[0] if scalar else v
+
+
+def _step(t, t0, t1, a, b, lift):
+    u = A.smooth((t - t0) / (t1 - t0))
+    p = Vector(a).lerp(Vector(b), u)
+    if t0 < t < t1: p.z += lift * math.sin(math.pi * (t - t0) / (t1 - t0))
+    return p
+
+
+def _box(name, loc, size, mat, C):
+    import bmesh
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    if mat: me.materials.append(mat)
+    o = bpy.data.objects.new(name, me); C.objects.link(o); o.location = loc; o.scale = size
+    return o
+
+
+def _loaf(name, loc, mat, C, s=1.0, rz=0.0):
+    import bmesh
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=18, v_segments=11, radius=0.12)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    if mat: me.materials.append(mat)
+    for p in me.polygons: p.use_smooth = True
+    o = bpy.data.objects.new(name, me); C.objects.link(o)
+    o.scale = (0.62 * s, 1.05 * s, 0.58 * s); o.location = loc; o.rotation_euler = (0, 0, rz)
+    return o
+
+
 def shot_090(sc, test):
-    """MS low: the Baker, kind but firm - brows knit with regret, short exhale, shakes his head, slides the loaf back.
-    'You're three short.'"""
+    """MS low: the Baker turns, takes a loaf from the shelf behind her (reach, grab, weight), turns back, sets it on
+    the counter, glances at the coins - brows soften, short exhale, head shake - and slides the loaf back toward
+    herself.  'You're three short.'  v2: full-body pose-to-pose acting, splined key poses sampled on twos, head leads /
+    chest / hips drag, real foot step, loaf locked to the hand while carried."""
     frs = frames("090")
-    bloc = W(-1, 31.6, -1.1, 0.0)
-    hide_near(bloc, 0.6)
+    bloc = W(-1, 31.6, -0.85, 0.0)
+    hide_near(bloc, 0.8)
     bk = hero("baker", 2048, (0.6, 0.78))
     place(bk, bloc, 0)
-    for nm in ("Bakery_loaf_hero", "Set_crust"):          # the slid loaf replaces the static hero loaves
+    for nm in ("Bakery_loaf_hero", "Set_crust"):
         o = bpy.data.objects.get(nm)
         if o: o.hide_render = True
+    hl = bpy.data.objects.get("Bakery_loaf_hero")
+    bread = (hl.data.materials[0] if hl and hl.data.materials else None) or bpy.data.materials.get("Bread") \
+        or bpy.data.materials.get("BreadDark")
+    ct = bpy.data.objects.get("Bakery_counter_top")
+    wood = (ct.data.materials[0] if ct and ct.data.materials else None) or next(
+        (m for m in bpy.data.materials if "wood" in m.name.lower()), None)
+    C = coll("Heroes")
+    L = lambda x, y, z: bloc + Vector((x, y, z))          # baker-local (faces +X) -> world (heading 0)
+    # ---- the shelf behind her (back-left), loaves on it
+    shx, shy = -0.82, 0.48
+    for z in (0.78, 1.20, 1.62):
+        _box(f"BakerShelf_{z:.2f}", L(shx, shy, z), (0.42, 1.25, 0.035), wood, C)
+    for dy in (-0.6, 0.6):
+        _box(f"BakerShelfPost_{dy}", L(shx, shy + dy, 0.9), (0.04, 0.04, 1.8), wood, C)
+    rr = random.Random(9)
+    for z in (0.78, 1.20, 1.62):
+        for k in range(4):
+            yy = shy - 0.45 + k * 0.3
+            if z == 1.20 and k == 1: continue                  # the gap she takes the loaf from
+            _loaf(f"ShelfLoaf_{z}_{k}", L(shx + rr.uniform(-0.04, 0.04), yy, z + 0.09), bread, C, rr.uniform(0.85, 1.0), rr.uniform(-0.3, 0.3))
+    loaf_shelf = L(shx + 0.02, shy - 0.15, 1.20 + 0.0175 + 0.068)
+    lo = _loaf("HeroLoaf", loaf_shelf, bread, C, 1.0, 0.0)
     env = A.audio_env(os.path.join(DLG, "090_baker_take3.mp3"))
-    l0 = 0.6
-    # a separate loaf he slides back
-    import bmesh
-    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.12)
-    me = bpy.data.meshes.new("SlideLoaf"); bm.to_mesh(me); bm.free()
-    me.materials.append(bpy.data.materials.get("Bread") or bpy.data.materials[0])
-    for p in me.polygons: p.use_smooth = True
-    lo = bpy.data.objects.new("SlideLoaf", me); coll("Heroes").objects.link(lo); lo.scale = (0.5, 1.05, 0.48)
-    lp0 = W(-1, 31.75, -0.12, COUNTER_Z + 0.06); lp1 = W(-1, 31.65, -0.62, COUNTER_Z + 0.06)
-    eye = bk.ob.matrix_world @ Vector(bk.mesh.get("eye_world", (0.1, 0, 1.46)))
-    cam = camera("CAM090", 35, W(-1, 32.9, 0.75, 1.22), eye + Vector((0, 0.3, -0.28)), fstop=4.0)
+    l0 = 1.45
+    # ---- timing (s)
+    TG, TR, TS0, TS1, TOFF = 0.70, 1.38, 2.02, 2.72, 2.86      # grab, release on counter, slide start/end, hand off
+    cz = COUNTER_Z + 0.068
+    loaf_counter = [(TR, (0.56, -0.04, cz)), (TS0, (0.56, -0.04, cz)), (TS0 + 0.25, (0.49, -0.02, cz)), (TS1, (0.36, 0.02, cz))]
+    loaf_rz = [(TG, 0.0), (1.0, 0.6), (TR, 0.15), (TS1, 0.25)]
+    HOFF = Vector((-0.03, 0.0, 0.065))                           # hand tip sits on the top-back of the loaf
+    K = {
+        "head_turn": [(0, 0), (.12, -7), (.30, 42), (.48, 64), (.60, 58), (.78, 50), (.90, 38), (1.05, 4), (1.20, -9), (1.36, -3),
+                      (1.48, -16), (1.62, -24), (1.76, -20), (1.92, -2), (2.07, -22), (2.22, -4), (2.38, -15), (2.55, -9),
+                      (2.9, -12), (3.2, -16), (3.5, -14)],
+        "chest_turn": [(0, 0), (.17, -6), (.40, 34), (.60, 52), (.76, 50), (.92, 40), (1.15, 6), (1.30, -5), (1.45, 0),
+                       (1.95, 3), (2.10, -3), (2.28, 2), (2.5, 0), (3.5, 0)],
+        "hip_yaw": [(0, 0), (.22, -4), (.47, 26), (.66, 36), (.86, 33), (1.02, 24), (1.26, 2), (1.42, -2), (1.6, 0), (3.5, 0)],
+        "head_nod": [(0, 4), (.17, 7), (.40, -4), (.58, -8), (.74, 4), (.90, 6), (1.18, 10), (1.36, 16), (1.55, 28), (1.68, 26),
+                     (1.85, 14), (2.2, 12), (2.55, 20), (2.88, 4), (3.2, 1), (3.5, 3)],
+        "head_tilt": [(0, 0), (.5, -6), (.8, 0), (1.55, 6), (1.85, 2), (2.9, -5), (3.5, -3)],
+        "chest_lean": [(0, 4), (.17, 9), (.45, 0), (.60, -5), (.74, -2), (.86, 8), (1.0, 4), (1.28, 13), (1.42, 19), (1.58, 21),
+                       (1.72, 15), (2.0, 15), (2.4, 13), (2.7, 7), (2.95, 3), (3.5, 4)],
+        "root": [(0, (0, 0, 0)), (.17, (0.012, -0.02, -0.028)), (.48, (-0.06, 0.05, 0.004)), (.62, (-0.075, 0.055, 0.016)),
+                 (.84, (-0.07, 0.05, -0.034)), (1.0, (-0.03, 0.03, -0.012)), (1.2, (0.03, 0.0, -0.01)), (1.38, (0.06, -0.015, -0.04)),
+                 (1.6, (0.065, -0.01, -0.022)), (1.78, (0.06, -0.005, -0.008)), (2.05, (0.06, 0.0, -0.016)), (2.7, (0.035, 0.01, -0.028)),
+                 (3.0, (0.03, 0.0, -0.006)), (3.5, (0.025, -0.005, -0.01))],
+        # R hand target (local) in the free phases; L hand
+        "handR_pre": [(0, (0.36, -0.2, 1.035)), (.17, (0.32, -0.22, 1.07)), (.40, (-0.12, 0.10, 1.40)),
+                      (.60, tuple(Vector(loaf_shelf - bloc) + HOFF + Vector((-0.04, 0.02, 0.02)))),
+                      (TG, tuple(Vector(loaf_shelf - bloc) + HOFF))],
+        "handR_carry": [(TG, tuple(Vector(loaf_shelf - bloc) + HOFF)), (.80, tuple(Vector(loaf_shelf - bloc) + HOFF + Vector((0.03, 0, 0.05)))),
+                        (.90, tuple(Vector(loaf_shelf - bloc) + HOFF + Vector((0.12, -0.02, 0.0)))), (1.06, (-0.05, 0.22, 1.36)),
+                        (1.22, (0.46, 0.08, 1.24)), (TR, tuple(Vector(loaf_counter[0][1]) + HOFF))],
+        "handR_post": [(TOFF, None), (3.05, (0.44, -0.08, 1.16)), (3.25, (0.33, -0.2, 1.05)), (3.5, (0.34, -0.2, 1.04))],
+        "handL": [(0, (0.36, 0.22, 1.035)), (.20, (0.36, 0.22, 1.05)), (.45, (0.05, 0.36, 0.95)), (.65, (-0.12, 0.38, 0.92)),
+                  (.85, (-0.18, 0.36, 0.95)), (1.1, (0.12, 0.30, 0.98)), (1.35, (0.34, 0.24, 1.07)), (1.6, (0.34, 0.22, 1.04)),
+                  (2.1, (0.34, 0.24, 1.04)), (2.6, (0.30, 0.2, 1.035)), (3.5, (0.31, 0.2, 1.035))],
+    }
+    lead = {"head_turn": 0.0, "head_nod": 0.0, "head_tilt": 0.0, "chest_turn": 0.0, "chest_lean": 0.0, "hip_yaw": 0.0}
+    loafs = []
+    last_tip = None
+    held_off = None
     for f in frs:
         t = T(f)
-        P = A.stand_pose(bk, t, tired=0.0, breathe=1.2)
-        exhale = A.smooth((t - 0.2) / 0.3) * (1 - A.smooth((t - 0.8) / 0.4))
-        shake = math.sin((t - 1.0) * 2 * math.pi * 2.2) * (1 if 1.0 < t < 2.4 else 0) * (1 - A.smooth((t - 1.8) / 0.6))
-        P["chest"] = [P["chest"], ("lean", 6 - 3 * exhale)]
-        P["head"] = [P["head"], ("turn", 14 * shake), ("nod", 6 + 3 * exhale)]
-        slide = A.smooth((t - 1.7) / 0.9)
-        lpos = lp0.lerp(lp1, slide)
-        hand = to_local(bk, lpos + Vector((0.12, 0, 0.06)))
-        sh = bk.posed_point(P, "upper_arm.R")
-        if t > 1.2:
-            reach = A.smooth((t - 1.2) / 0.5)
-            rest_hand = sh + Vector((0.1, -0.1, -0.55))
-            P.update(bk.arm_dirs("R", sh, rest_hand.lerp(hand, reach * (1 - A.smooth((t - 2.8) / 0.5))), pole=Vector((0, -1, -1)), hand_dir=Vector((1, 0, -0.6))))
-        A.key_obj(lo, f, loc=lpos)
-        face = face_mix(lipsync(env, t, l0), blink_face(t, [0.4, 2.9]), {"brows_down": 0.2, "sad": 0.7, "brows_up": 0.35})
+        P = A.base_pose(bk, 0.0)
+        br = math.sin(t * 2 * math.pi / 2.4)
+        exhale = A.smooth((t - 1.42) / 0.12) * (1 - A.smooth((t - 1.6) / 0.3))
+        root = _cr(K["root"], t) + Vector((0, 0, 0.003 * br - 0.012 * exhale))
+        P["@root"] = root
+        P["@yaw"] = _cr(K["hip_yaw"], t)
+        P["spine"] = [P["spine"], ("lean", 0.35 * _cr(K["chest_lean"], t - 0.03))]
+        P["chest"] = [P["chest"], ("nod", -1.5 * br + 4 * exhale), ("lean", 0.65 * _cr(K["chest_lean"], t)),
+                      ("turn", _cr(K["chest_turn"], t))]
+        P["neck"] = [P["neck"], ("turn", 0.3 * _cr(K["head_turn"], t + 0.04)), ("nod", 0.3 * _cr(K["head_nod"], t + 0.04))]
+        P["head"] = [P["head"], ("tilt", _cr(K["head_tilt"], t)), ("nod", 0.7 * _cr(K["head_nod"], t + 0.04)),
+                     ("turn", 0.7 * _cr(K["head_turn"], t + 0.04))]
+        # ---- legs: L steps back toward the shelf and returns; R pivots
+        aL0 = bk.ankle["L"].copy(); aR0 = bk.ankle["R"].copy()
+        if t < 1.0:
+            aL = _step(t, 0.22, 0.46, aL0, aL0 + Vector((-0.2, 0.1, 0)), 0.07); yL = 38 * A.smooth((t - 0.22) / 0.24)
+        else:
+            aL = _step(t, 1.02, 1.26, aL0 + Vector((-0.2, 0.1, 0)), aL0 + Vector((0.03, 0.0, 0)), 0.06)
+            yL = 38 * (1 - A.smooth((t - 1.02) / 0.24))
+        yR = 22 * A.smooth((t - 0.3) / 0.3) * (1 - A.smooth((t - 1.05) / 0.3))
+        heelR = 18 * (A.smooth((t - 0.38) / 0.18) - A.smooth((t - 0.9) / 0.2))      # R heel peels up while she reaches
+        for s, ank, yw, ta in (("L", aL, yL, 25 * math.sin(math.pi * max(0, min(1, (t - 0.22) / 0.24))) if t < 1 else
+                                 25 * math.sin(math.pi * max(0, min(1, (t - 1.02) / 0.24)))),
+                               ("R", aR0, yR, heelR)):
+            hip = bk.posed_point(P, f"thigh.{s}")
+            fw = Matrix.Rotation(R(yw), 3, "Z") @ Vector((1, 0, 0))
+            a2 = ank.copy()
+            if ta > 0: a2.z += 0.05 * bk.len[f"foot.{s}"] * ta / 18 * 2
+            d = bk.leg_dirs(s, hip, a2, fwd=fw, toe_angle=ta)
+            rz = Matrix.Rotation(R(yw), 3, "Z")
+            d[f"foot.{s}"] = rz @ Vector(d[f"foot.{s}"]); d[f"toe.{s}"] = rz @ Vector(d[f"toe.{s}"])
+            P.update(d)
+        # ---- R arm: reach / carry / slide / release
+        if t < TG:
+            hR = _cr(K["handR_pre"], t)
+        elif t < TR:
+            hR = _cr(K["handR_carry"], t)
+        elif t < TOFF:
+            hR = _cr(loaf_counter, t) + HOFF
+        else:
+            kk = list(K["handR_post"]); kk[0] = (TOFF, tuple(_cr(loaf_counter, TOFF) + HOFF))
+            hR = _cr(kk, t)
+        shR = bk.posed_point(P, "upper_arm.R")
+        P.update(bk.arm_dirs("R", shR, hR, pole=Vector((-0.3, -1, -0.8)) if t < TR else Vector((-0.2, -1, -1))))
+        _, mats = bk.solve(P)
+        tipR = mats["hand.R"] @ Vector((0, bk.len["hand.R"] * 0.92, 0))
+        # loaf: on the shelf / locked to the hand / on the counter
+        if t < TG:
+            lp = Vector(loaf_shelf); lrz = 0.0
+        elif t < TR:
+            lp = bk.ob.matrix_world @ (tipR - HOFF); lrz = _cr(loaf_rz, t)
+            lp.z = max(lp.z, cz) if t > 1.25 else lp.z
+        else:
+            lp = bk.ob.matrix_world @ _cr(loaf_counter, t)
+            lrz = _cr(loaf_rz, t)
+        # weight of the bread: squash on set-down
+        sq = math.exp(-((t - TR - 0.04) / 0.06) ** 2) * 0.12
+        lo.scale = (0.62 * (1 + sq * 0.5), 1.05 * (1 + sq * 0.5), 0.58 * (1 - sq))
+        lo.keyframe_insert("scale", frame=f)
+        A.key_obj(lo, f, loc=lp - Vector((0, 0, 0.072 * sq)), rot=(0, 0, lrz))
+        # ---- L arm: swings back as she turns, joins the carry, rests on the counter
+        hL = _cr(K["handL"], t)
+        if 0.84 < t < TR:
+            sup = bk.ob.matrix_world.inverted() @ lp + Vector((0.0, 0.15, -0.01))
+            w = A.smooth((t - 0.84) / 0.12) * (1 - A.smooth((t - TR + 0.14) / 0.14))
+            hL = hL.lerp(sup, w)
+        shL = bk.posed_point(P, "upper_arm.L")
+        P.update(bk.arm_dirs("L", shL, hL, pole=Vector((-0.3, 1, -0.8))))
+        # ---- face
+        face = {"smile": 0.25 * (1 - A.smooth((t - 0.2) / 0.3)) + 0.18 * A.smooth((t - 3.0) / 0.3),
+                "brows_down": 0.25 * A.smooth((t - 0.3) / 0.2) * (1 - A.smooth((t - 1.4) / 0.2)),
+                "brows_up": 0.45 * A.smooth((t - 1.45) / 0.2),
+                "sad": 0.65 * A.smooth((t - 1.45) / 0.25),
+                "jaw_open": 0.18 * exhale, "mouth_O": 0.35 * exhale}
+        face = face_mix(lipsync(env, t, l0), blink_face(t, [0.30, 1.02, 2.95]), face)
         bk.key(P, f, face)
     bk.finish(); A.set_constant(lo)
-    light("BakerKey", "AREA", W(-1, 30.2, 0.6, 1.9), 70, (1.0, 0.62, 0.3), 0.8, target=eye)
-    light("BakerRim", "SPOT", W(-1, 32.8, -2.8, 2.2), 70, (1.0, 0.55, 0.25), 0.1, target=eye)
-    light("BakerCold", "AREA", W(-1, 33.0, 2.5, 1.6), 20, (0.5, 0.6, 1.0), 1.0, target=eye)
+    eye = bk.ob.matrix_world @ Vector(bk.mesh.get("eye_world", (0.1, 0, 1.46)))
+    camp = L(1.6, 1.0, 1.42)
+    cam = camera("CAM090", 28, camp, L(-0.15, 0.2, 1.18), fstop=4.0)
+    for (f, dp, look) in ((1, (0, 0, 0), (-0.1, 0.15, 1.16)), (18, (-0.03, 0.03, 0.0), (-0.3, 0.26, 1.2)),
+                          (36, (0.02, -0.03, 0.0), (0.05, 0.05, 1.14)), (nframes("090"), (-0.12, -0.06, -0.02), (0.12, 0.0, 1.16))):
+        key_cam(cam, f, camp + Vector(dp), L(*look), focus=(Vector(L(0, 0.1, 1.3)) - (camp + Vector(dp))).length)
+    light("BakerKey", "AREA", L(1.5, -1.2, 1.9), 70, (1.0, 0.62, 0.3), 0.8, target=eye)
+    light("BakerRim", "SPOT", L(-1.4, -1.6, 2.2), 70, (1.0, 0.55, 0.25), 0.1, target=eye)
+    light("BakerCold", "AREA", L(2.6, 1.4, 1.6), 20, (0.5, 0.6, 1.0), 1.0, target=eye)
+    light("ShelfFill", "AREA", L(-0.1, 1.0, 2.0), 25, (1.0, 0.7, 0.4), 0.8, target=L(shx, shy, 1.2))
 
 
 def shot_100(sc, test):
