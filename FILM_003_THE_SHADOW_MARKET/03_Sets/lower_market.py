@@ -723,6 +723,7 @@ def meat_prop(Cp, kind, loc, rz=0.0, hang=True, lie=False):
     tpl = _meat_template(kind)
     if tpl is None: return None
     o = tpl.copy(); o.name = f"Meat_{kind}"; Cp.objects.link(o)
+    o.rotation_mode = "XYZ"                               # glTF import leaves quaternion mode; Euler tilt needs XYZ
     o.visible_shadow = True
     if lie:
         o.rotation_euler = (R(MEAT_LIE.get(kind, 90)), 0, R(rz))   # vertical (hanging) extent -> lying along the slab
