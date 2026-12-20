@@ -124,6 +124,15 @@ def lineup(cast, outname, title, disp=None):
     print("SHEET", out)
 
 
+def final_cast():
+    cast = [("rowan_v2c_4k", 1.50, "Rowan (locked v2c)"), ("elara_v2_4k", 1.65, "Elara"),
+            ("varen_v1_4k", 1.85, "Capt. Varen"), ("varen_v2_4k", 1.85, "Varen alt"),
+            ("guard_gate_v2", 2.08, "Gate guard"), ("guard_cavalry_2k", 1.78, "Cavalry guard"),
+            ("guard_veteran_2k", 1.82, "Veteran guard"), ("sec_guard_elite", 1.78, "Elite guard")]
+    lineup(cast, "characters_v3.png", "FILM_004  main cast v3 (rigged versions)  -  front at design heights (grid 0.5 m); faces below",
+           disp={"guard_gate_v2": 1.80})
+
+
 def characters():
     cast = [  # name, glb, height, label
         ("rowan_v1", 1.50, "Rowan v1 (ref)"),
@@ -182,3 +191,5 @@ if __name__ == "__main__":
         characters()
     if "secondary" in what:
         secondary()
+    if "final" in what:
+        final_cast()

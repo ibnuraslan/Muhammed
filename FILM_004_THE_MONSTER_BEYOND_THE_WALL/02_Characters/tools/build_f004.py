@@ -34,7 +34,7 @@ C = {
     "varen": dict(glb="varen_v1_4k.glb", h=1.85, **ADULT),           # brief match: mantle, charcoal, big crest
     "varen_alt": dict(glb="varen_v2_4k.glb", h=1.85, **ADULT),       # v2 refine: older/realer face, green coat
     # guards
-    "guard_gate": dict(glb="guard_gate_v2.glb", h=2.08, body_h=1.80, spear=True, **ADULT),   # bbox includes the spear tip
+    "guard_gate": dict(glb="guard_gate_v2.glb", h=2.08, body_h=1.80, spear=True, eye_z_override=1.685, mouth_override=0.07, **ADULT),   # bbox includes the spear tip
     "guard_cavalry": dict(glb="guard_cavalry_2k.glb", h=1.78, mouth_override=0.075, **ADULT),
     "guard_veteran": dict(glb="guard_veteran_2k.glb", h=1.82, mouth_override=0.075, **ADULT),
 }
@@ -152,9 +152,11 @@ def auto_face(ob, spec):
         ey_mid = 0.5 * (out["L"][1] + out["R"][1])
         ok = (0.010 * bh < half < 0.034 * bh) and abs(out["L"][2] - out["R"][2]) < 0.012 * bh and \
             abs(ey_mid - ycen) < 0.022 * bh
+    if "eye_z_override" in spec:   # metres, measured by eye where the sclera can't be found (tiny eyes)
+        ok = False
     if not ok:
         P("auto_face: sclera implausible", {k: np.round(v, 3).tolist() for k, v in out.items()}, "-> skin-box proportions")
-        ez = lo + 0.60 * R; half = 0.018 * bh; ey_mid = ycen; rads = [0.009 * bh]
+        ez = spec.get("eye_z_override", lo + 0.60 * R); half = 0.018 * bh; ey_mid = ycen; rads = [0.009 * bh]
     band = V[(np.abs(V[:, 2] - ez) < 0.01 * bh) & (np.abs(V[:, 1] - ycen) < 0.12 * bh) & (V[:, 0] > xf - 0.2 * bh)]
     hw = 0.5 * (np.percentile(band[:, 1], 97) - np.percentile(band[:, 1], 3))
     hr = 0.88 * hw
