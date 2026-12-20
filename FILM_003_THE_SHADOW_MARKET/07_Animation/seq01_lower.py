@@ -1354,6 +1354,22 @@ if __name__ == "__main__":
         import penetration_check
         bpy.context.view_layer.update()
         pf = penetration_check.run(shot, frs, 0.01)
+        for rnd_ in range(3):
+            if not pf or shot != "030": break
+            # crowd: drop the later-placed walker of each failing pair (with its sack) and verify again
+            drop = set()
+            for (_f, an, bn, _n, _m) in pf:
+                cand = [x for x in (an, bn) if x[:1] == "W" and x[1:3].isdigit()]
+                if cand: drop.add(max(cand))
+            if not drop: break
+            for nm in drop:
+                o = bpy.data.objects.get(nm)
+                if o: o.hide_render = True; o.hide_viewport = True
+                rig = bpy.data.objects.get(nm + "_rig")
+                sk = bpy.data.objects.get("Sack_" + nm + "_rig")
+                if sk: sk.hide_render = True; sk.hide_viewport = True
+            print("PENCHECK dropped walkers:", sorted(drop), flush=True)
+            pf = penetration_check.run(shot, frs, 0.01)
         if pf and "--allow-pen" not in a:
             raise SystemExit(f"PENETRATION CHECK FAILED for {shot}: {len(pf)} failing pairs; not rendering")
     if "--frames" in a:

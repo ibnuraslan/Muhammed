@@ -111,3 +111,7 @@ render a failing shot (unless --allow-pen is passed, which is for diagnosis only
   furniture (BVH at 0.3 / 0.75 / 1.1 / 1.5 m, +10 cm for arm swing). Rejected walkers are re-tried with other
   speeds, offsets and lanes, or dropped.
   Second run: 17 pairs. Third run: 3 pairs (lead feet at frame 1, one arm on a far stall).
+  Fourth run (lead-foot lobe at +0.6 m, +10 cm static reach): 1 pair (W18 x W31, feet at f61, 1.7 cm). The automatic
+  resolver in seq01_lower.py drops the later-placed walker of each failing pair (with its sack) and re-checks the shot.
+  W31 was dropped.
+  RESULT: PENCHECK 72 frames, 0 failing pairs (22 planned tide workers + 12 street walkers + Mara, one dropped).
