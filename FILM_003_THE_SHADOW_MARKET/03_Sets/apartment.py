@@ -305,26 +305,33 @@ def build():
     elias_tab = cast.place(Cx, "elias", "eat", (SX - 0.05, SY, 0.24), 0, label="Elias_table")
     mara_tab = cast.place(Cx, "mara", "slice", (TX + 0.05, TY + 0.62, 0), -90, label="Mara_table", shadow=False)
     mara_sit = cast.place(Cx, "mara", "sit", (TX - 0.55, TY + 0.62, 0.0), -35, label="Mara_sit", shadow=False)
-    mara_bed = cast.place(Cx, "mara", "lie", (bx + 0.0, by - 0.6, 0.44), 0, label="Mara_bed", shadow=False)
-    mara_bed.rotation_euler = (R(-90), 0, 0)
-    mara_brush = cast.place(Cx, "mara", "brush", (SX - 0.62, SY + 0.12, 0), -8, label="Mara_brush", shadow=False)
+    mara_bed = cast.place(Cx, "mara", "lie_back", (bx + 0.0, by - 0.78, 0.36), 0, label="Mara_bed", shadow=False)
+    mara_bed.rotation_euler = Matrix(((0, 1, 0), (0, 0, 1), (1, 0, 0))).to_euler()      # on her back, head on the pillow (+Y)
+    elias_290 = cast.place(Cx, "elias", "stare", (SX - 0.05, SY, 0.24), 0, label="Elias_290")
+    elias_280 = cast.place(Cx, "elias", "sit", (SX - 0.05, SY, 0.24), 0, label="Elias_280")
+    mara_kneel = cast.place(Cx, "mara", "kneel_take", (DOOR_X + 0.05, Y0 + 0.95, 0), -90, label="Mara_kneel")
+    elias_give = cast.place(Cx, "elias", "give", (DOOR_X + 0.02, Y0 + 0.2, 0), 90, label="Elias_give")
+    toy = Batch(); toy.sphere((DOOR_X + 0.03, Y0 + 0.52, 0.66), 0.028, (0.8, 1.6, 0.8), seg=8, rings=5)
+    toy.box((DOOR_X + 0.03, Y0 + 0.5, 0.68), (0.1, 0.03, 0.004), (0, 18, 0)); toy_o = toy.finish("BrokenToy", M["tin"], Cp)
+    mara_brush = cast.place(Cx, "mara", "brush", (SX - 0.44, SY + 0.2, 0), -14, label="Mara_brush", shadow=False)
     mara_door = cast.place(Cx, "mara", "stand", (DOOR_X + 0.2, Y0 + 1.05, 0), -95, label="Mara_door")
     elias_door = cast.place(Cx, "elias", "stand", (DOOR_X, Y0 - 0.35, 0), 90, label="Elias_door")
     mara_hug = cast.place(Cx, "mara", "hug", (-1.25, -0.55, 0), 180, label="Mara_hug")
     elias_hug = cast.place(Cx, "elias", "hug", (-1.62, -0.5, 0), 0, label="Elias_hug")
     # 500: Mara's shadow slides back under the door to her feet (flattened ghost on the floor)
-    g500 = cast.place(Cx, "mara", "reach", (DOOR_X + 0.05, Y0 + 0.15, 0.01), 90, 1.0, kind="ghost", label="Ghost500")
-    g500.rotation_euler = (0, R(-88), R(90)); g500.scale = (1.0, 1.0, 1.35)
+    g500 = cast.place(Cx, "mara", "reach", (DOOR_X + 0.2, Y0 + 1.0, 0.006), 0, 1.0, kind="ghost", label="Ghost500")
+    g500.rotation_euler = Matrix(((0, -1, 0), (0, 0, -1), (1, 0, 0))).to_euler()     # lying flat from her feet out under the door
+    g500.scale = (0.03, 1.0, 1.3)
     cast.finish()
 
     # ---------------------------------------------------------------- light: warm candle vs cold window
     world = bpy.data.worlds.new("AptNight"); sc.world = world; world.use_nodes = True
     bg = world.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (0.02, 0.025, 0.045, 1); bg.inputs["Strength"].default_value = 1.0
-    light(Cl, "CandleKey", "POINT", (cx, cy, TZ + 0.2), 30, CANDLE, 0.012, shadow=True)
-    light(Cl, "CandleBounce", "AREA", (TX, TY, H - 0.1), 3, (1.0, 0.6, 0.35), 1.5, rot=(0, 0, 0))
+    light(Cl, "CandleKey", "POINT", (cx, cy, TZ + 0.2), 42, CANDLE, 0.012, shadow=True)
+    light(Cl, "CandleBounce", "AREA", (TX, TY, H - 0.1), 1.6, (1.0, 0.6, 0.35), 1.5, rot=(0, 0, 0))
     light(Cl, "WindowCold", "AREA", (WX, Y1 + 0.3, WZ), 55, MOON, 1.0, target=(WX - 0.6, -0.4, 0.4), shadow=True)
     light(Cl, "MoonSpill", "SPOT", (WX + 0.5, Y1 + 3.0, WZ + 2.2), 600, MOON, 0.3, target=(bx + 0.2, by - 0.4, 0.2), spot=26, blend=0.5, shadow=True)
-    light(Cl, "ColdFill", "AREA", (0.5, -1.0, H - 0.2), 2.5, (0.5, 0.6, 0.9), 2.0, rot=(0, 0, 0))
+    light(Cl, "ColdFill", "AREA", (0.5, -1.0, H - 0.2), 1.5, (0.5, 0.6, 0.9), 2.0, rot=(0, 0, 0))
     light(Cl, "Embers", "POINT", (sx - 0.42, sy, 0.3), 4, (1, 0.3, 0.05), 0.1)
     light(Cl, "StairCold", "POINT", (DOOR_X + 0.3, Y0 - 1.7, 2.1), 4, MOON, 0.2)
     light(Cl, "UpperGlow", "AREA", (0, 110, 70), 4.0e5, (1.0, 0.55, 0.22), 200, target=(0, 0, 0))
@@ -334,19 +341,19 @@ def build():
     cams = {
         "250": camera(Cc, "CAM_250", 50, (1.05, -0.75, 1.0), (X0, 0.55, 1.15), 2.8, focus=3.0),
         "260": camera(Cc, "CAM_260", 24, (DOOR_X + 0.15, Y0 + 0.18, 2.1), (0.3, 0.9, 0.5)),
-        "270": camera(Cc, "CAM_270", 85, (bx + 0.95, by + 0.15, 1.4), (bx + 0.06, by + 0.7, 0.5), 4.0),
-        "280": camera(Cc, "CAM_280", 50, (SX + 0.55, SY - 0.75, 1.3), (SX - 0.12, SY, 1.08), 2.8),
-        "290": camera(Cc, "CAM_290", 85, (TX + 1.0, TY - 0.9, 0.95), (SX, SY, 0.9), 2.0),
-        "500": camera(Cc, "CAM_500", 50, (1.75, -0.55, 0.45), (DOOR_X, Y0 + 0.4, 0.35), 2.8),
+        "270": camera(Cc, "CAM_270", 85, (bx + 0.35, by - 0.55, 1.35), (bx, by + 0.62, 0.45), 4.0),
+        "280": camera(Cc, "CAM_280", 50, (SX + 0.45, SY - 0.7, 1.32), (SX - 0.15, SY + 0.02, 1.1), 2.8),
+        "290": camera(Cc, "CAM_290", 85, (TX + 1.1, TY - 0.55, 1.1), (SX - 0.05, SY + 0.02, 1.06), 2.0),
+        "500": camera(Cc, "CAM_500", 35, (1.7, 0.6, 1.0), (DOOR_X + 0.1, Y0 + 0.55, 0.55), 2.8),
         "510": camera(Cc, "CAM_510", 35, (DOOR_X + 0.45, Y0 + 1.6, 1.85), (DOOR_X, Y0 - 0.3, 0.9), 2.8),
-        "520": camera(Cc, "CAM_520", 85, (DOOR_X + 0.15, Y0 + 2.1, 1.0), (DOOR_X, Y0 - 0.35, 0.95), 2.0),
+        "520": camera(Cc, "CAM_520", 85, (DOOR_X + 0.6, Y0 + 1.6, 1.0), (DOOR_X, Y0 - 0.35, 0.95), 2.0),
         "530": camera(Cc, "CAM_530", 85, (DOOR_X + 0.35, Y0 - 0.1, 1.5), (DOOR_X + 0.2, Y0 + 1.05, 1.5), 2.0),
-        "540": camera(Cc, "CAM_540", 50, (DOOR_X + 0.75, Y0 + 0.5, 1.15), (DOOR_X + 0.1, Y0 + 0.4, 0.8), 2.0),
-        "550": camera(Cc, "CAM_550", 50, (0.75, -0.35, 1.15), (X0, -0.45, 1.15), 2.8, focus=3.0),
+        "540": camera(Cc, "CAM_540", 50, (DOOR_X + 0.75, Y0 + 0.5, 0.95), (DOOR_X + 0.03, Y0 + 0.52, 0.68), 2.8),
+        "550": camera(Cc, "CAM_550", 35, (-0.35, 1.25, 1.35), (X0, -0.85, 1.05), 4.0),
     }
-    show = {"250": [elias_tab, mara_sit, dc], "260": [elias_tab, mara_tab, dc], "270": [mara_bed, dc], "280": [elias_tab, mara_brush, dc],
-            "290": [elias_tab, mara_brush, dc], "500": [g500, mara_door, dc], "510": [mara_door, elias_door, do], "520": [elias_door, do, mara_door],
-            "530": [mara_door, do], "540": [mara_door, elias_door, do], "550": [mara_hug, elias_hug, do]}
+    show = {"250": [elias_tab, mara_sit, dc], "260": [elias_tab, mara_tab, dc], "270": [mara_bed, dc], "280": [elias_280, mara_brush, dc],
+            "290": [elias_290, mara_sit, dc], "500": [g500, mara_door, dc], "510": [mara_door, elias_door, do], "520": [elias_door, do],
+            "530": [mara_door, do], "540": [mara_kneel, elias_give, toy_o, do], "550": [mara_hug, elias_hug, do]}
     sc.camera = cams["260"]
     return sc, cams, show
 

@@ -1,0 +1,82 @@
+VEYR - FILM_003 - SHADOW MARKET + APARTMENT interior sets : honest report   (branch claude/veyr-shadow-market)
+
+WHAT WAS DONE
+- Both sets rebuilt from scratch, procedurally in code, on the same painted pipeline that produced the director's benchmark
+  (lower_market_030): FILM_001 lib look.toon + masonry/planks, Kuwahara + bloom post, AgX. The earlier WIP depended on Poly
+  Haven textures in the gitignored 03_Sets/tex/ folder, which is not in the repo, so it could not render as written.
+  Files: 03_Sets/cast_lib.py (new, shared), 03_Sets/shadow_market.py, 03_Sets/apartment.py, README.txt section "INTERIORS".
+- Render box note: EEVEE needs a GPU context. EGL is missing here; use the Vulkan backend on lavapipe:
+     export VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json; unset VK_DRIVER_FILES
+     blender -b --gpu-backend vulkan -P 03_Sets/shadow_market.py -- render 130,200   (build ~1.5 min)
+     blender -b --gpu-backend vulkan -P 03_Sets/apartment.py -- render 250,550        (build ~20 s)
+- Render times at 960x540 (EEVEE, 16/24 samples, CPU): market 40-115 s per frame (130 is the slowest, ~110 s), apartment
+  25-40 s per frame. All are under the 3-minute limit.
+- Stills: review/sets_final/shadow_market_{130,140,150,160,170,180,190,200,210,220,230,240}.png
+          review/sets_final/apartment_{250,260,270,280,290,500,510,520,530,540,550}.png
+
+SHADOW MARKET - against the director's notes
++ Vast cavern: 40 x 78 m brick barrel vault on iron trusses, rock above, three tiers of shelving with gantries, ladders and
+  red/amber indicator lamps on both walls (megaship-hangar scaffolding language). The figures are tiny against it.
++ 130 establishing: high wide shot down the hall. A diagonal queue of ~30 real cast members along a brass-post rope line
+  leads the eye to the Merchant's desk and the extraction machine. The machine is the focal point: a 16 m brass frame,
+  three violet-lit spinning rings (keyed linearly over frames 1-240), a giant amber storm vessel, and a lit violet halo
+  behind it. Also in frame: extraction stations, gold hanging lamps, cold skylight shafts in haze, crates bottom right.
++ Queue: real characters (crowd_a-d, pedestrian, baker, waiter, butcher) in four hunched waiting poses. Arms are down,
+  heads bowed, poses face along the line, nobody faces the camera. Faces are driven via the face-bone props: sad 0.95 +
+  brows_down 0.6, no smile, and some characters get the "fear" set. Poses are aimed limb directions, which is robust to
+  each rig's rest pose; posing is pure matrix maths (~0.7 s per pose instead of ~9 s).
++ Shadow jars: about 1,300 instanced near-camera jars in the ref_lantern_bottle_style look: thick cold-teal glass,
+  swirling amber storm with light veins inside, and a real posed cast mesh as a dark ghost silhouette against the storm
+  (pounding on the glass, pressed, crouched, reaching). Read best in 150/170/220. The far shelves are batched low-poly
+  storm jars with a dark core, one mesh for speed.
++ 200 extraction reads: Mara small and rigid in the chair under a side beam lamp. Her shadow is a real Mara mesh in a torn,
+  arms-up pose, rendered as a translucent dark ghost with amber edges, stretched upward against the lit halo, with smoky
+  wisps streaming into the funnel. The rings encircle her; dark cogs are in the foreground.
++ Merchant's desk: ledger, coins, scale, gold lamps, jar rack behind, Merchant with a thin practised half-smile.
+  Crates are stamped "UPPER CITY / LUMIERE JEWELLERS" (text on every crate and on the lid in 230).
++ Light: violet/teal ambience, gold lamps the only warm accent, amber jars, cold shafts.
+- Honest weaknesses:
+  * 130 vs the benchmark: it beats the WIP and has much more scale, but it is lit flatter and hazier than
+    lower_market_030. The jar walls read as rows of glowing amber shapes ("loaves") more than glass jars at that
+    distance, and the skylight shafts are soft columns rather than crisp god-rays. Mara and Elias at the stair foot are
+    too small to find.
+  * The 200 ghost reads as a figure but is still somewhat amber-mottled rather than a clean dark body; the chair back and
+    rings partly overlap Mara.
+  * 150 POV: the Merchant leans over the desk but does not "tower" as strongly as described.
+  * 190: Mara's hand rests beside the armrest rather than gripping it.
+  * 210: coins and ledger only; there are no hands (the Merchant's ringed hand and Mara's palm are animation work).
+  * 240 top shot: the pool of light and both figures are there; the one-shadow read is subtle at this size.
+  * Station ghosts and the hollow woman (140) work; the hollow woman casts no shadow (by design).
+
+APARTMENT - against the director's notes
++ Cramped poor top-floor room (4.6 x 3.6 x 2.45 m): peeling plaster (brick showing through, curling flakes, damp tide
+  marks and ceiling stain), small table with candle, bread loaf, slices, knife, tin plates and cups, stool and crate seat,
+  floor mattress with two thin blankets (rust + grey), leak dripping into a tin, cold stove with embers, coat and shawl
+  on hooks, tin toy birds on the sill, door + dark stairwell (closed for 250-500, open for 510-550).
++ Window: rain streaks and drops, wet slate roofs below, the dark Lower City hill, and the gold Upper City glowing far up
+  on the cliff (gold glow band in the sky).
++ Warm candle vs cold window; values read (260 is the strongest frame). The candle casts real shadows: Elias's shadow is
+  on the wall in 250 while Mara's instance casts none (her shadow was sold); in 550 both cast and the embracing pair's
+  shadow is on the candlelit wall. 500: her returning shadow is a flattened ghost of her own mesh lying from her feet out
+  under the door.
++ Real Mara and Elias in posed variants: eating, slicing bread, lying on her back under the blankets, staring at the wall,
+  doorway, kneel/give, hug. Faces sad (530 tears CU and 270 read well).
+- Honest weaknesses:
+  * 280 insert: Mara's hand reaches toward Elias but does not land on his hair.
+  * 540: the toy is a crude tin shape and the hands nearly meet rather than touch.
+  * 500: the floor shadow is a faint amber smear; it needs a stronger key or a 2D FX pass to read as "sliding back".
+  * The 550 shadows are soft and lower-contrast than "the brightest value on the shadows"; the candle could be hotter or
+    the fill lower.
+  * The window's Upper City reads only in wide frames (260); close shots don't show it.
+
+DOES IT BEAT THE BENCHMARK?
+  Apartment: the 260 wide and the 250/530/550 character frames are at or above the lower_market_030 level for an interior.
+  Shadow Market: scale, story props and focal point clearly beat the WIP and the old shadow_market_130. The establishing
+  shot is not yet as crisp or well-graded as lower_market_030 (haze/flatness, jar read at distance). The close shots
+  (160, 170, 180, 220, 230) are at benchmark level. Suggested next pass: stronger key/fill contrast in 130 (darken the
+  vault fill, punch the shafts with volumetric shadows), a per-jar glass highlight that survives at distance, and hand
+  poses for the inserts (190/210/280/540).
+
+ASSETS
+  No Tripo props were used; every set piece is modelled in code. Cast from 02_Characters/final/*.blend (11 characters).
+  .blend outputs are gitignored and regenerate from the scripts.

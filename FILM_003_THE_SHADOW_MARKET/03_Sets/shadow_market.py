@@ -223,9 +223,9 @@ def machine(B, coll, M):
     B["iron"].box((cx, cy, cz + 0.5), (0.8, 0.75, 0.12)); B["iron"].box((cx, cy + 0.42, cz + 1.4), (0.8, 0.12, 1.8))
     B["brass"].box((cx, cy + 0.36, cz + 2.4), (0.55, 0.25, 0.3)); B["brass"].cyl((cx, cy, cz + 0.2), 0.2, 0.5, seg=16)
     for sd in (-1, 1):
-        B["brass"].box((cx + 0.46 * sd, cy - 0.05, cz + 0.85), (0.12, 0.8, 0.1))
-        B["iron"].box((cx + 0.46 * sd, cy - 0.38, cz + 0.65), (0.08, 0.08, 0.4))
-        B["leather"].box((cx + 0.46 * sd, cy - 0.12, cz + 0.915), (0.15, 0.1, 0.03))
+        B["brass"].box((cx + 0.3 * sd, cy - 0.05, cz + 0.85), (0.1, 0.8, 0.1))
+        B["iron"].box((cx + 0.3 * sd, cy - 0.38, cz + 0.65), (0.08, 0.08, 0.4))
+        B["leather"].box((cx + 0.3 * sd, cy - 0.12, cz + 0.915), (0.13, 0.1, 0.03))
     # great frame: two brass-banded towers and a crossbeam carrying the vessel
     for sd in (-1, 1):
         B["iron"].box((x + 6.4 * sd, y + 1.5, 8.0), (0.7, 0.7, 16))
@@ -455,6 +455,7 @@ def place_cast(cast, Cx, Cfx):
     H["mara_desk"] = cast.place(Cx, "mara", "stand", (DESK.x - 0.1, DESK.y - 1.55, 0), 90, label="Mara_desk")
     H["elias_desk"] = cast.place(Cx, "elias", "stand", (DESK.x - 0.75, DESK.y - 1.85, 0), 70, label="Elias_desk")
     H["merchant"] = cast.place(Cx, "merchant", "merchant", (DESK.x, DESK.y + 0.75, 0), -90, 1.08, label="Merchant")
+    H["merchant150"] = cast.place(Cx, "merchant", "lean_in", (DESK.x, DESK.y + 0.62, 0), -90, 1.1, label="Merchant150")
     H["mara_door"] = cast.place(Cx, "mara", "walk", (-17.2, 8.9, 0), 15, label="Mara_door")       # just down the stair
     H["elias_door"] = cast.place(Cx, "elias", "walk2", (-16.8, 8.3, 0), 15, label="Elias_door")
     H["mara_chair"] = cast.place(Cx, "mara", "sit_rigid", (CHAIR.x, CHAIR.y + 0.05, CHAIR.z + 0.06), -90, label="Mara_chair")
@@ -463,7 +464,7 @@ def place_cast(cast, Cx, Cfx):
     H["mara_240"] = cast.place(Cx, "mara", "walk", (-2.2, 7.4, 0), -110, label="Mara_240", shadow=False)
     H["elias_240"] = cast.place(Cx, "elias", "walk2", (-1.55, 7.6, 0), -110, label="Elias_240")
     # 200: Mara's shadow torn out of her, stretched, sucked up toward the funnel (real posed mesh as a ghost)
-    g = cast.place(Cfx, "mara", "torn", (CHAIR.x, CHAIR.y + 0.5, CHAIR.z + 2.0), -90, 1.0, kind="ghost", seed="hero", label="Ghost200")
+    g = cast.place(Cfx, "mara", "torn", (CHAIR.x, CHAIR.y + 0.35, CHAIR.z + 1.3), -90, 1.0, kind="ghost", seed="hero", label="Ghost200")
     g.scale = (2.6, 2.6, 3.5); H["g200"] = g
     g2 = cast.place(Cfx, "crowd_b", "reach", (CHAIR.x, CHAIR.y + 0.5, CHAIR.z + 2.4), -90, 1.0, kind="ghost", seed="hero", label="Ghost130")
     g2.scale = (2.0, 2.0, 2.6); H["g130"] = g2
@@ -513,7 +514,8 @@ def build():
 
     # wet floor puddles (reflect the lamps / machine)
     pb = Batch()
-    for (x, y, r) in [(rnd.uniform(-14, 14), rnd.uniform(-8, 60), rnd.uniform(0.6, 2.0)) for _ in range(26)] + [(1.5, 40.0, 2.4), (-2.0, 12.0, 1.8), (3.0, 22.0, 1.5)]:
+    pts = [(rnd.uniform(-14, 14), rnd.uniform(-8, 60), rnd.uniform(0.6, 2.0)) for _ in range(26)] + [(1.5, 40.0, 2.4), (-2.0, 13.0, 1.8), (3.0, 22.0, 1.5)]
+    for (x, y, r) in [p for p in pts if (Vector(p[:2]) - Vector((-1.8, 7.3))).length > 4.5]:
         n = 16; vs = [(x, y, 0.004)]
         for i in range(n):
             a = 2 * math.pi * i / n; rr = r * rnd.uniform(0.7, 1.0)
@@ -590,9 +592,9 @@ def build():
     light(Cl, "VioletFill", "AREA", (0, 20, VZ + VR - 1), 3500, VIOLET, 40, rot=(0, 0, 0), volume=0.3)
     light(Cl, "DoorSpill", "AREA", (DOOR.x + 0.6, DOOR.y, DOOR.z + 2.5), 4000, (0.5, 0.65, 1.0), 2.5, target=(DOOR.x + 6, DOOR.y - 2, DOOR.z))
     light(Cl, "DeskUnder", "AREA", (DESK.x, DESK.y - 0.2, 1.3), 450, GOLD, 0.6, target=(DESK.x, DESK.y + 0.8, 2.3))
-    light(Cl, "DeskUnderMara", "AREA", (DESK.x - 0.2, DESK.y - 0.75, 1.3), 120, GOLD, 0.6, target=(DESK.x - 0.1, DESK.y - 1.6, 1.6))
+    light(Cl, "DeskUnderMara", "AREA", (DESK.x - 0.2, DESK.y - 0.75, 1.3), 300, GOLD, 0.6, target=(DESK.x - 0.1, DESK.y - 1.6, 1.6))
     light(Cl, "HollowTop", "SPOT", (-11.6, 4.0, 9.0), 6000, (0.85, 0.9, 1.0), 0.05, target=(-11.6, 4.0, 0), spot=22, blend=0.25, shadow=True, volume=0.6)
-    light(Cl, "Pool240", "SPOT", (-1.9, 7.5, 14.0), 14000, (1.0, 0.75, 0.42), 0.05, target=(-1.9, 7.5, 0), spot=20, blend=0.3, shadow=True, volume=0.4)
+    light(Cl, "Pool240", "SPOT", (-0.2, 9.5, 9.0), 9000, (1.0, 0.75, 0.42), 0.05, target=(-1.9, 7.3, 0), spot=28, blend=0.3, shadow=True, volume=0.4)
     light(Cl, "CrateLamp", "SPOT", (OX, OY - 0.5, 6.0), 3000, GOLD, 0.2, target=(OX, OY, 0.6), spot=40, shadow=True, volume=0.4)
     for k, (p, r) in enumerate(ST):
         light(Cl, f"StGlow{k}", "POINT", (p[0], p[1], 2.2), 700, VIOLET, 0.5, volume=0.2)
@@ -600,28 +602,28 @@ def build():
     light(Cl, "ChairFront", "SPOT", (chair.x - 1.5, chair.y - 6.0, 3.0), 2500, (1.0, 0.85, 0.7), 0.3, target=(chair.x, chair.y, chair.z + 0.9), spot=14, blend=0.5, volume=0.0)
 
     fog_volume(Ca, "HallHaze", (0, (Y0 + Y1) / 2, (VZ + VR) / 2), (2 * W, Y1 - Y0, VZ + VR), 0.009, (0.6, 0.58, 0.95), 0.6, height=True, nscale=3.0)
-    fog_volume(Ca, "FloorHaze", (0, 26, 0.9), (2 * W - 4, 70, 2.4), 0.03, (0.55, 0.5, 0.9), 0.3, nscale=5.0)
+    fog_volume(Ca, "FloorHaze", (0, 26, 0.7), (2 * W - 4, 70, 1.6), 0.02, (0.55, 0.5, 0.9), 0.3, nscale=5.0)
 
     # ---------------------------------------------------------------- cameras
     cams = {
         "130": camera(Cc, "CAM_130", 24, (5.0, -9.0, 9.5), (-1.5, 45.0, 4.5)),
         "140": camera(Cc, "CAM_140", 35, (-8.6, 0.4, 1.55), (-11.6, 4.3, 1.05), 2.8),
-        "150": camera(Cc, "CAM_150", 18, (DESK.x - 0.35, DESK.y - 0.85, 0.95), (DESK.x, DESK.y + 0.75, 2.2)),
-        "160": camera(Cc, "CAM_160", 50, (DESK.x + 0.45, DESK.y + 0.8, 2.05), (DESK.x - 0.1, DESK.y - 1.55, 1.45), 2.8),
+        "150": camera(Cc, "CAM_150", 18, (DESK.x - 0.3, DESK.y - 1.05, 1.08), (DESK.x, DESK.y + 0.5, 2.15)),
+        "160": camera(Cc, "CAM_160", 50, (DESK.x + 0.4, DESK.y + 1.18, 2.08), (DESK.x - 0.1, DESK.y - 1.55, 1.45), 2.8),
         "170": camera(Cc, "CAM_170", 85, (DESK.x - 0.15, DESK.y - 1.3, 1.45), (DESK.x, DESK.y + 0.75, 1.92), 2.0),
-        "180": camera(Cc, "CAM_180", 100, (DESK.x - 0.05, DESK.y - 0.55, 1.55), (DESK.x - 0.1, DESK.y - 1.55, 1.53), 2.0),
-        "190": camera(Cc, "CAM_190", 50, (chair.x + 0.6, chair.y - 0.4, chair.z + 2.0), (chair.x + 0.46, chair.y - 0.05, chair.z + 0.9), 2.8),
+        "180": camera(Cc, "CAM_180", 100, (DESK.x - 0.08, DESK.y - 0.6, 1.46), (DESK.x - 0.1, DESK.y - 1.55, 1.44), 2.8),
+        "190": camera(Cc, "CAM_190", 50, (chair.x + 0.5, chair.y - 0.55, chair.z + 1.9), (chair.x + 0.28, chair.y - 0.15, chair.z + 0.9), 2.8),
         "200": camera(Cc, "CAM_200", 24, (-1.8, MX.y - 13.5, 0.9), (MX.x, MX.y, 7.0)),
         "210": camera(Cc, "CAM_210", 50, (DESK.x + 0.2, DESK.y - 0.55, 2.35), (DESK.x + 0.2, DESK.y - 0.1, 1.18), 4.0),
-        "220": camera(Cc, "CAM_220", 35, (DESK.x - 0.35, DESK.y - 1.75, 1.2), (DESK.x, DESK.y + 0.75, 1.9), 2.8),
+        "220": camera(Cc, "CAM_220", 35, (DESK.x - 0.95, DESK.y - 1.6, 1.15), (DESK.x, DESK.y + 0.75, 1.9), 2.8),
         "230": camera(Cc, "CAM_230", 35, (OX - 1.8, OY - 2.0, 2.6), (OX, OY + 0.2, 0.7), 4.0),
-        "240": camera(Cc, "CAM_240", 28, (-1.9, 7.0, 7.5), (-1.9, 7.25, 0.0)),
+        "240": camera(Cc, "CAM_240", 28, (-1.6, 7.1, 5.2), (-1.7, 7.3, 0.0)),
     }
     fgc = Batch(); cog(fgc, (-2.9, MX.y - 12.0, 0.45), 0.8, 25); cog(fgc, (-1.5, MX.y - 11.6, 0.25), 0.5, 10); fgc.box((-2.4, MX.y - 11.7, 0.3), (0.4, 0.4, 0.6))
     fg_cog = fgc.finish("FG_Cog200", M["iron"], Cs)
     fgb = Batch(); fgb.box((-1.2, -6.2, 10.6), (9.0, 0.22, 0.3), (0, -22, 8)); fgb.box((-3.6, -6.0, 9.4), (0.18, 0.18, 3.0), (0, 10, 0))
     fg_beam = fgb.finish("FG_Beam130", M["iron"], Cs)
-    show = {"130": [H["mara_door"], H["elias_door"], H["g130"], H["anon_chair"], fg_beam] + H["wisps"],
+    show = {"150": [H["merchant150"]], "!150": [H["merchant"]], "130": [H["mara_door"], H["elias_door"], H["g130"], H["anon_chair"], fg_beam] + H["wisps"],
             "!130": [H["mara_desk"], H["elias_desk"]],
             "200": [H["mara_chair"], H["g200"], fg_cog] + H["wisps"], "190": [H["mara_chair"]], "240": [H["mara_240"], H["elias_240"]]}
     sc.camera = cams["130"]

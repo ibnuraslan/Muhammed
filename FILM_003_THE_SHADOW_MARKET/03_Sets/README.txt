@@ -29,6 +29,26 @@ CURRENT / ACTIVE
                    Fast Batch (lists + from_pydata) replaces env_tools.Batch, which is O(n^2) past ~5k primitives.
                    Output .blend: city_gorge.blend (gitignored, regenerate).
 
+INTERIORS (Shadow Market 130-240, apartment 250-290 / 500-550) - same painted pipeline as lower_market.py
+  Render on this CPU box with the Vulkan backend (lavapipe), EGL is not available:
+     export VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json; unset VK_DRIVER_FILES
+     blender -b --gpu-backend vulkan -P 03_Sets/shadow_market.py -- render 130,200 [--nosave]
+     blender -b --gpu-backend vulkan -P 03_Sets/apartment.py -- render 250,260,550 [--nosave]
+  cast_lib.py      shared: real cast from 02_Characters/final (appended once, posed variants by aimed limbs + world-axis
+                   spine/neck rotations, pure matrix maths = ~0.7 s per pose), grim faces via the face-bone props
+                   (sad + brows_down, no smile; Merchant keeps a thin half-smile), ghost shadows (real posed mesh with a
+                   translucent dark/amber smoky material), storm jars (teal thick glass + amber swirling storm inside with
+                   a ghost silhouetted against it), god-ray frustums, smoke ribbons, render_shots(show/hide per shot:
+                   "!<shot>" lists objects hidden in that shot only).
+  shadow_market.py vast vaulted cavern (40 x 78 m, vault crown 30 m), three tiers of jar shelving with gantries (near
+                   boards: ~1300 instanced jars with real ghosts; the rest batched low-poly storm jars), queue of ~30 real
+                   cast in hunched waiting poses along a rope line, Merchant's desk + jar rack, monumental extraction
+                   machine (rings keyed 1-240) in front of a lit halo, extraction stations with seated customers and small
+                   ghosts, LUMIERE JEWELLERS crates, skylight shafts in haze. Build ~1.5 min, EEVEE 40-115 s/frame.
+  apartment.py     cramped top-floor room: candle (real shadow: Elias casts, Mara's instance does not until 500/550),
+                   bread, two thin blankets on a floor mattress, peeling plaster (brick patches, flakes, damp), leak into a
+                   tin, rain window with the gold Upper City far above. Build 1 s (+cast), EEVEE 25-40 s/frame.
+
 EARLIER PASSES (kept for reference; superseded by director decisions)
   setlib.py        shared helpers (textured Poly Haven materials, window grid shader, fog boxes, GN rain/motes, prop import)
   build_sets.py    v1 primitive sets (apartment, bakery, bridge, shadow market, restaurant...) — greybox quality, rejected
