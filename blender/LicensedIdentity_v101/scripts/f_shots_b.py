@@ -227,8 +227,8 @@ POCKET = (-0.16, -0.1, 0.92)
 def palm_up(f, s, p, pose="flat_palm"):
     sx = 1 if s == "L" else -1
     LEAD.hand(f, s, p, (0.12 * -sx, -1, 0.42), (0.1 * sx, 0.45, 1), pose=pose, pole_char=(sx * 0.55, 0.15, 0.95))
-def card_up(f, p):
-    LEAD.hand(f, "R", p, (0.05, -0.55, 0.85), (-0.45, 0.75, 0.5), pose="flat_palm", pole_char=(-0.55, 0.15, 1.0))
+def card_up(f, p):      # thumb on the front of the card, fingers curled behind it (client note)
+    LEAD.hand(f, "R", p, (0.35, -0.15, 0.92), (-0.12, 0.72, 0.68), pose="hold_flat_object", pole_char=(-0.55, 0.15, 1.0))
 LEAD.hand(f0 + 5, "R", POCKET, (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
 P_PHONE = (-0.07, -0.36, 1.12)
 palm_up(4160, "R", P_PHONE); palm_up(4320, "R", (-0.07, -0.37, 1.13))
@@ -488,6 +488,26 @@ def pov_cam(f):
     hd = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
     yw = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
     return hd + yw @ Vector((-0.16, 0.2, 0.16))
+def grip_card(obj, actor, s, f0, f1, cam_pt, gap=0.003):
+    """card pinched at its lower edge: thumb tip on the FRONT face, finger tips behind; card faces the camera.
+    Placed from the measured finger bones at the grip frame, then Child Of the wrist."""
+    S.frame_set(f0 + 2); bpy.context.view_layer.update()
+    M = actor.obj.matrix_world; PB = actor.R.PB
+    T = M @ PB["finger1-3." + s].tail
+    F = sum((M @ PB["finger%d-3.%s" % (i, s)].tail for i in (2, 3, 4)), Vector()) / 3.0
+    P = (T + F) * 0.5
+    c = (Vector(cam_pt) - P).normalized()
+    up = (Vector((0, 0, 1)) - c * c.z).normalized(); x = up.cross(c)
+    # card plane just behind the thumb tip (thumb rests on the printed face), fingers behind the card
+    plane_pt = T - c * (gap + 0.0006)
+    ctr = plane_pt + up * (0.027 - 0.008) - x * 0.018
+    Mp = Matrix((x, up, c)).transposed().to_4x4(); Mp.translation = ctr
+    W = M @ PB["wrist." + s].matrix
+    k = obj.constraints.new('CHILD_OF'); k.target = actor.obj; k.subtarget = "wrist." + s; k.inverse_matrix = W.inverted()
+    obj.parent = None; obj.matrix_basis = Mp
+    vis_obj([obj] + list(obj.children), f0, f1)
+    print("GRIP_CARD thumb-front %.3f fingers-behind %.3f" % ((T - plane_pt).dot(c), (F - plane_pt).dot(c)))
+    return k
 PH_OUT, LIC_OUT, PAS_OUT, PAS_FINGER = 0.05, 0.04, 0.045, 0.03
 def hold(obj, actor, s, f0, f1, along=0.07, out=0.035, screen_out=True, roll=0.0, prev_parent=None, face_to=None):
     """prop sits in the palm from f0..f1 (Child Of the wrist bone); hidden otherwise."""
@@ -515,7 +535,7 @@ hold(my_phone, LEAD, "R", 1236, L[7] + 30, along=0.075, out=0.022)
 hold(gphone, G2, "L", 1530, L[8] - 1, along=0.075, out=0.022)
 hold(duffel, DBL, "R", L[9] + 42, 1960, along=0.22, out=0.0)
 hold(lead_phone2, LEAD, "R", 4160, 4322, along=0.07, out=PH_OUT, roll=90)
-hold(lic, LEAD, "R", 4345, 4480, along=0.1, out=LIC_OUT, face_to=pov_cam(4347))
+grip_card(lic, LEAD, "R", 4345, 4480, pov_cam(4347))
 hold(pas, LEAD, "L", 4500, L[29] + 10, along=0.085, out=PAS_OUT, roll=90)
 vis_obj([pas_hinge, pas_cov, pas_cf, pas_ci], 4500, L[29] + 10)
 # right hand turns the passport cover: fingertips under the free edge, following it over the spine
@@ -533,7 +553,10 @@ def item_at(f):
     if f <= 4330: return lead_phone2
     if f <= 4490: return lic
     return pas
-for f in list(range(4144, 4613, 4)) + [4612]:
+S.frame_set(4150); bpy.context.view_layer.update()
+_h = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head; _y = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
+ck(4144, _h + _y @ Vector((-1.0, -0.35, -0.05)), _h + _y @ Vector((0.0, -0.3, -0.35)), 32)     # opens from his right side
+for f in [f_ for f_ in list(range(4172, 4613, 4)) + [4612] if not (4324 < f_ < 4348 or 4482 < f_ < 4504)]:   # no keys while the hand goes to the pocket
     S.frame_set(f); bpy.context.view_layer.update()
     hd = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
     yw = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
@@ -541,6 +564,8 @@ for f in list(range(4144, 4613, 4)) + [4612]:
     tg = item_at(f).matrix_world.translation
     if 4492 < f < 4536: tg = tg + (pas.matrix_world.to_3x3() @ Vector((0.0, 0, 0)))
     ck(f, cpos, tg, 32 if 4340 < f < 4492 else (40 if f < 4492 else 36))
+_c = pov_cam(4612); _yy = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
+ck(4626, _c + _yy @ Vector((-0.1, 0.25, 0.35)), Vector((102.8, 3.0, 1.7)), 30)     # rises over his head before turning to the elevator
 hold(scanner, G1, "R", 3672, 3840, along=0.06, out=0.03)
 sc2 = scanner.copy(); link(sc2)
 for ch in scanner.children:

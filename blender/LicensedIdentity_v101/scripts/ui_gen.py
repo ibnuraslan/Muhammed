@@ -366,13 +366,11 @@ save(bank_app("load"), "bankapp_load.png"); save(bank_app("bad"), "bankapp_bad.p
 def license(nomatch=False):
     im = grad((856, 540), (190, 225, 240), (240, 250, 255), vertical=False); d = ImageDraw.Draw(im)
     rrect(d, (0, 0, 856, 110), 0, fill=(20, 60, 120)); text(d, (30, 55), "DRIVER LICENSE", 52, WHITE, "lm")
-    im.alpha_composite(portrait("g1_neutral", (260, 300), bg=(210, 220, 230, 255)), (30, 140))   # the photo is NOT his face (client note)
+    im.alpha_composite(portrait("id_license", (260, 300), bg=(210, 220, 230, 255)), (30, 140))   # a different man of his age and skin tone (client note)
     for i, (a, b) in enumerate((("NAME", "THEO MARLOW"), ("DOB", "04-11-1991"), ("CLASS", "C"))):
         text(d, (330, 170 + i * 100), a, 28, (90, 100, 120)); text(d, (330, 205 + i * 100), b, 46, NAVY)
     if nomatch:
-        for k in range(8):
-            y = random.Random(k).randint(160, 420); sl = im.crop((330, y, 856, y + 18)); im.paste(sl, (330 + random.Random(k + 9).randint(-40, 40), y))
-        d = ImageDraw.Draw(im)
+        d = ImageDraw.Draw(im)     # (no glitch slices: the text stays clean and readable - client note)
         d.rectangle((10, 10, 846, 530), outline=RED, width=16)
         st = Image.new("RGBA", (600, 170), (0, 0, 0, 0)); ds = ImageDraw.Draw(st); rrect(ds, (0, 0, 600, 170), 20, fill=RED + (230,))
         text(ds, (300, 85), "NO MATCH", 110, WHITE, "mm"); st = st.resize((500, 142)); im.alpha_composite(st, (330, 380))   # on the text, the photo stays clear
@@ -387,7 +385,7 @@ def passport_page():
     im = Image.new("RGBA", (700, 500), (236, 230, 214, 255)); d = ImageDraw.Draw(im)
     for i in range(0, 700, 14): d.line((i, 0, i + 200, 500), fill=(226, 218, 200), width=2)
     text(d, (30, 30), "PASSPORT", 44, (120, 40, 50))
-    im.alpha_composite(portrait("friend_neutral", (230, 280), bg=(215, 222, 228, 255)), (30, 100))
+    im.alpha_composite(portrait("id_passport", (230, 280), bg=(215, 222, 228, 255)), (30, 100))
     for i, (a, b) in enumerate((("SURNAME", "MARLOW"), ("GIVEN NAMES", "THEO"), ("NATIONALITY", "UTOPIA"))):
         text(d, (290, 110 + i * 95), a, 22, (110, 100, 90)); text(d, (290, 140 + i * 95), b, 40, (30, 30, 40))
     text(d, (30, 420), "P<UTOMARLOW<<THEO<<<<<<<<<<<<<<<<<", 30, (60, 60, 70))

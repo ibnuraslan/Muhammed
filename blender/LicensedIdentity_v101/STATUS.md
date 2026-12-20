@@ -297,3 +297,11 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 
 ## 07:57 UTC — status
 - prev14: 1,151/1,382 (13.8 frames/min with 2 processes). Done ≈08:15; prev15 (133 frames) ≈08:25; full_cut_v2 ≈08:50 UTC.
+
+## 08:45 UTC — director review of the S16 stills
+- License: new ID faces built with MPFB (`scripts/s01b_idfaces.py`): two men of LEAD's age and skin tone with different face shape and hair. They're used for the license (dark slicked hair, fuller face) and the passport (light brown fringe, thin face). The read is "not him", not race.
+- License text: the glitch slices are removed. Name and DOB are clean; NO MATCH stamp on the text column only.
+- License grip: `grip_card()` places the card between the measured thumb tip (on the printed face) and the curled fingers (behind), pose `hold_flat_object`. Child Of the wrist at the grip frame.
+- Passport: fingers on the cover edges. body_prop_cross hands vs passport/cover = 0 (the right hand lifts the cover to vertical and lets go).
+- S16 camera: opens from his right side (it used to start inside his shirt), glides between items (no dip to the pocket), rises over his head before turning to the elevator.
+- prev14 + prev15 (1,515 frames) done. Remaining for full_cut_v2: re-render S16 (≈262 frames) on this build → assemble → watch → push.
