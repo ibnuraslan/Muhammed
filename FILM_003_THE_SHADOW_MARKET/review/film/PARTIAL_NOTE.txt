@@ -1,5 +1,5 @@
 veyr_seq01_partial.mp4 - work-in-progress cut, rebuilt automatically by 07_Animation/editor_loop.py
-updated 2026-12-20 05:36 (complete locally: 010,020,040)
+updated 2026-12-20 05:58 (new from nodes: 100; complete locally: 010,020,040,070)
 
   010: local
   020: local
@@ -7,10 +7,10 @@ updated 2026-12-20 05:36 (complete locally: 010,020,040)
   040: local
   050: partial/slate
   060: partial/slate
-  070: partial/slate
+  070: local
   080: partial/slate
   090: node
-  100: partial/slate
+  100: node
 
 node = shot movie delivered by a render node (review/film/shots/<shot>.mp4); local = rendered on this branch;
 partial/slate = not finished yet (held frame or 'not rendered' slate). Sound mix is complete throughout.
