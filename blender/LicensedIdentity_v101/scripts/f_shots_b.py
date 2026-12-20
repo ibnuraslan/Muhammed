@@ -52,8 +52,8 @@ EMP.blink(f0, L[21], seed=18)
 ck(f0, (109.6, 0.4, 1.55), (106.5, -0.3, 1.4), 28)
 ck(2620, (105.2, -1.9, 1.5), (101.8, -0.6, 1.3), 28)
 ck(2690, (102.2, -2.0, 1.2), (100.4, -0.3, 1.25), 26)
-ck(2712, (101.45, 0.55, 1.2), (100.4, -0.72, 1.55), 24)     # v3: his head in frame (was cut at the plant)
-ck(f1, (101.35, 0.65, 1.2), (100.4, -0.7, 1.55), 26)
+ck(2712, (101.45, 0.55, 1.25), (100.4, -0.72, 1.62), 24)     # v3: his head in frame (was cut at the plant)
+ck(f1, (101.35, 0.65, 1.25), (100.4, -0.7, 1.62), 26)
 
 # ================================================================== S12  THE CONTRACT  2760-3259
 f0, f1 = L[14], L[19] - 1
@@ -96,8 +96,8 @@ for f, hd, sm, br, jw in ((f0, (10, 0), -0.8, -0.9, 0.2), (2900, (24, 0), -0.6, 
 LEAD.blink(f0, f1, seed=19)
 # camera: from LEAD's right-front (3/4 face + the floating terms icons), drifting toward the icons, then onto his face
 # (was a static top-down hold over his back for ~9 s)
-ck(f0, (101.05, -1.3, 1.75), (100.0, 0.75, 1.0), 28)     # v3: over LEAD's shoulder onto the employee calmly opening the contract       # LEAD's face: he leans over the desk, head at (100.4, -0.2, 1.45)
-ck(2990, (101.0, -1.2, 1.72), (100.0, 0.7, 1.0), 30)
+ck(f0, (101.45, -1.05, 1.8), (100.0, 0.85, 1.0), 28)     # v3: over LEAD's shoulder onto the employee calmly opening the contract       # LEAD's face: he leans over the desk, head at (100.4, -0.2, 1.45)
+ck(2990, (101.4, -0.95, 1.78), (100.0, 0.85, 1.0), 30)
 ck(3060, (101.25, -0.25, 1.5), (100.15, 0.6, 1.32), 28)       # pan to EMP and the floating terms icons
 ck(3140, (101.1, 0.0, 1.55), (100.1, 0.75, 1.38), 30)
 ck(3200, (101.45, 0.4, 1.56), (100.4, -0.18, 1.44), 32)
@@ -266,7 +266,7 @@ pas_hinge.rotation_euler = (0, R_(-140), 0); pas_hinge.keyframe_insert("rotation
 el_l = el_ding.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 el_l.default_value = 0; el_l.keyframe_insert("default_value", frame=4640); el_l.default_value = 20; el_l.keyframe_insert("default_value", frame=4645)
 FRONT = ((100.38, 1.1, 1.58), (101.28, 0.02, 1.38))
-ck(4640, (101.0, -0.65, 1.62), (102.8, 3.0, 1.9), 28)
+ck(4640, (101.0, -0.75, 1.65), (102.2, 1.6, 1.6), 28)
 ck(f1, (101.05, -0.7, 1.58), (103.8, 5.0, 1.5), 28)
 
 # ================================================================== S17  THE ELEVATOR: THE DOUBLE  4669-4948
@@ -575,7 +575,7 @@ for f in [f_ for f_ in list(range(4180, 4613, 4)) + [4612] if not (4316 < f_ < 4
     if 4340 < f < 4492: tg = tg - Vector((0, 0, 0.025))      # keep the pinching fingers in frame
     ck(f, cpos, tg, 30 if 4340 < f < 4492 else (40 if f < 4492 else 36))
 _c = pov_cam(4612); _yy = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
-ck(4630, _c + _yy @ Vector((-0.25, 0.3, 0.1)), Vector((102.6, 3.0, 1.55)), 30)      # v3: from behind him, swing to the elevator
+ck(4630, (100.9, -0.95, 1.75), (101.4, 0.3, 1.55), 30)      # v3: on him from behind, then the elevator beyond him
 hold(scanner, G1, "R", 3672, 3840, along=0.06, out=0.03)
 sc2 = scanner.copy(); link(sc2)
 for ch in scanner.children:

@@ -180,8 +180,8 @@ LEAD.hand(812, "L", (0.25, -0.05, 0.98), (0, -0.2, -1), (-1, 0, 0), pose="relaxe
 LEAD.blink(f0, f1, seed=7)
 # camera: from the billboard eyes, pull back and crane down to a low wide with LEAD under his giant face
 bbn = Vector((0, -1, 0))
-ck(f0, BB + Vector((-0.9, -6.6, -1.1)), BB + Vector((-0.8, 0, -0.9)), 30)     # v3: opens on the whole billboard over the street (no half-ad frame)
-ck(f0 + 50, BB + Vector((-0.6, -6.0, -1.0)), BB + Vector((-0.6, 0, -1.2)), 30)
+ck(f0, BB + Vector((-0.9, -9.5, -1.6)), BB + Vector((-0.8, 0, -1.4)), 24)     # v3: opens on the whole billboard over the street (no half-ad frame)
+ck(f0 + 50, BB + Vector((-0.6, -9.0, -1.6)), BB + Vector((-0.6, 0, -1.8)), 24)
 ck(800, (210.8, -4.8, 0.55), (209.3, 1.2, 3.6), 22)
 ck(f1 - 8, (212.4, -3.2, 0.85), (209.4, 1.3, 3.1), 25)
 
@@ -198,7 +198,7 @@ LEAD.spine(1000, flex=-3, side=-4, head=(-6, -10)); LEAD.face(1000, smile=1.0, b
 LEAD.blink(f0, f1, seed=8)
 # camera: whip right from the billboard wide to the arcade window, then a lateral slide
 ck(f0 + 2, (211.6, -4.0, 0.6), (213.0, 1.6, 2.0), 22)
-ck(f0 + 14, (210.6, -1.9, 1.35), (209.4, 2.0, 1.35), 28)     # v3: on LEAD as he walks in (he was cut off at the left edge)
+ck(f0 + 14, (210.3, -2.0, 1.35), (208.6, 1.6, 1.35), 26)     # v3: on LEAD as he walks in (he was cut off at the left edge)
 ck(940, (211.2, -1.4, 1.4), (210.5, 2.6, 1.4), 28)
 ck(975, (212.6, -0.4, 1.45), (211.0, 3.0, 1.45), 30)
 ck(1016, (212.9, -0.3, 1.4), (211.3, 3.0, 1.45), 30)
