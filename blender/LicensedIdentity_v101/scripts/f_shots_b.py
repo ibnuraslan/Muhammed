@@ -518,13 +518,14 @@ hold(pas, LEAD, "L", 4500, L[29] + 10, along=0.085, out=PAS_OUT, roll=90)
 vis_obj([pas_hinge, pas_cov, pas_cf, pas_ci], 4500, L[29] + 10)
 # right hand turns the passport cover: fingertips under the free edge, following it over the spine
 S.frame_set(4520); bpy.context.view_layer.update()
-for f in list(range(4520, 4580, 2)) + [4600, 4636]:
+for f in range(4520, 4554, 2):      # lifts the cover to vertical, lets go; the cover falls open by itself
     S.frame_set(min(f, 4572)); bpy.context.view_layer.update()
     edge = pas_cov.matrix_world @ Vector((0.0625, 0.0, -0.0009 - PAS_FINGER))
     up = (pas_cov.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
     pe = world_to_char(LEAD, edge)
-    LEAD.hand(f, "R", (pe.x - 0.07, pe.y + 0.09, pe.z - 0.045), (0.25, -1, 0.15), (0, 0, 1), pose="relaxed", pole_char=(-0.55, 0.2, 1.0))
+    LEAD.hand(f, "R", (pe.x - 0.07, pe.y + 0.09, pe.z - (-0.005 if 4544 <= f <= 4568 else 0.045)), (0.25, -1, 0.15), (0, 0, 1), pose="relaxed", pole_char=(-0.55, 0.2, 1.0))
 LEAD.hand(4510, "R", (-0.12, -0.3, 1.02), (0.25, -1, 0.15), (0, 0, 1), pose="relaxed", pole_char=(-0.55, 0.2, 1.0))
+LEAD.at_frame(4568); LEAD.arms_side(4568, sides="R"); LEAD.arms_side(4636, sides="R")
 # POV camera: right-behind-above his head, aimed at the item in his hands (keys every 4 frames)
 def item_at(f):
     if f <= 4330: return lead_phone2

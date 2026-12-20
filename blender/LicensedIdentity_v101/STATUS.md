@@ -283,3 +283,10 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 - **Everywhere:** limb_check over the whole film found ARMBACK in 5077–5577 (S18/S19): LEAD's left arm 25–49 cm behind his back. Cause: arm keys written after `walk()` used the END of the escort path. New `Actor.at_frame()`: his arms follow his body every 4 frames. S18 no longer has drifting T-pose arms; there is a protest gesture instead.
 - Director notes (grey frame, S2 lap close-up, S5 phone insert, S18 arms, S21 holo) and the 14 clip_scan spans (`s07_clip_fix`) are in the same build.
 - Next: rebuild (running) → full-res S16 stills for review → limb_check + clip_scan re-check → exact re-render list → full_cut_v2.
+
+## 06:25 UTC — S16 full-res stills for review: `review/s16_fullres/` (1080×1920)
+- 4300 phone "ACCOUNT UNAVAILABLE"; 4420 license held up (photo = a different man, NO MATCH on the text); 4548 passport cover turning; 4590 passport open on a different man's photo.
+- body_prop_cross, hands vs phone/license/passport/cover, every frame 4144–4668: **0**. To get there the right hand lifts the cover to vertical, then lets go and the cover falls open; the hand goes to his side at 4568.
+- Honest note: the license is held up in front of his fingers (fingers underneath, touching nothing inside), not pinched with the thumb on top. Gripping it with the thumb on the card face put the thumb through the card at every angle I tried.
+- Re-render running (prev14): 1,382 frames in 17 spans from an exact signature diff vs the build behind full_cut_v1, plus S16 and the S21 holo. ETA ≈07:40 UTC → assemble, watch, full_cut_v2 ≈08:10 UTC.
+- limb_check + clip_scan re-check on the new build running alongside (low priority).
