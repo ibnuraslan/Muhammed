@@ -56,6 +56,10 @@ Director decisions applied (relayed by the main session, confirmed by the user):
   measure). Walk/sit checked for 13 in one composite: all plausible; long skirts stretch when sitting (offended woman,
   healer) - needs cloth sim or a corrective shape for seated shots.
 
+  Re-check after overrides: healer, child, musician mouths now land on the mouth; the healer's blink is barely
+  visible (very small painted eyes) - acceptable for a background role.
+  Final count: 7 main rigs (rowan, elara, varen, varen_alt, 3 guards) + 18 secondary + 2 horses = 27 rigged files.
+
 === Credits this round ===
   Generations: 2 refine (Elara v3, Varen v2, hd detailed 4K), 18 secondary characters + 2 horses (hd standard 2K), 2 Tripo rigs.
   Exports are free. Exact credit charge not readable from the MCP. This exceeds the studio's "generate once / 1000 cap"
