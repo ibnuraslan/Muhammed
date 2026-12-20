@@ -40,3 +40,19 @@ WIDER SELF-REVIEW (everything treated as wrong until checked)
   banding (top-left purple cloud). The emission flicker is deliberate and subtle.
 
 FRAMES CHECKED (full size): 1, 5 (test), 36 (mid), last. Results are listed at the bottom of this file.
+
+FRAME CHECK RESULTS (full size, 1280x720)
+- f001: whole train on the left half of the bridge, 7 units (loco + 6 cars) with gaps. No airship or smoke in front. PASS
+- f033 (mid): train centred on the span, clear sky behind it, smoke stays below the deck. PASS
+- f069 (last): train at the right end of the span, still fully on the bridge. The push has moved the foreground
+  lantern out of frame. PASS
+- 3x crop at f001/f036: each car reads separately and couplers/gaps are visible. Window slots read as gold dots. PASS
+- Airships: the two remaining ships are a few pixels high in the upper sky, never near the bridge. PASS
+
+TIMING / CADENCE — KNOWN SHORTFALL
+CPU EEVEE (lavapipe) ran ~65 s per frame at 1280x720, 3 samples. In the 55-minute window only every 4th frame of the
+12 fps animation could be rendered (18 unique frames). The 24 fps file holds each one x8, so motion is 3 unique
+frames per second, not the requested 12 fps held x2. The motion is linear, so it steps evenly. To finish:
+    FRAMEDIR=<dir> RES=1280x720 SAMPLES=3 NOSAVE=1 VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json \
+    blender -b --gpu-backend vulkan -P 03_Sets/city_gen.py -- anim
+(resumable: existing frames are skipped; ~80 min more for full 12 fps, ~160 min for FPS=24).
