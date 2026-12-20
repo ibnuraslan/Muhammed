@@ -984,7 +984,7 @@ def linear_all():
 
 def animate(sc, cam, trn, ships, cabins, smokes, mists, M):
     sc.frame_start, sc.frame_end = 1, NF; sc.render.fps = FPS
-    key(cam, 1, location=cam.location.copy()); key(cam, NF, location=cam.location + Vector((1.5, 14, 1.5)))
+    key(cam, 1, location=cam.location.copy()); key(cam, NF, location=cam.location + Vector((0.5, 4, 0.5)))   # small push: keep the foreground lantern in frame
     key(trn, 1, location=trn.location.copy()); key(trn, NF, location=trn.location + Vector((60, 0, 0)))
     for o, dv in ships:
         key(o, 1, location=o.location.copy()); key(o, NF, location=o.location + Vector(dv))
