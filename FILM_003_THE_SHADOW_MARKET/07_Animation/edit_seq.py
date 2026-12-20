@@ -59,9 +59,9 @@ def src_frames(sid):
     nf = node_frames(sid)
     if nf: return nf
     if sid == "020":
-        fs = sorted(glob.glob(os.path.join(FILM, "review", "sets_final", "_city_frames", "f_*.png")))
+        fs = sorted(f for f in glob.glob(os.path.join(FILM, "review", "sets_final", "_city_frames", "f_*.png")) if os.path.getsize(f) > 0)
         return fs, 2          # 12 fps renders -> hold 2
-    fs = sorted(glob.glob(os.path.join(FR, sid, "f_*.png")))
+    fs = sorted(f for f in glob.glob(os.path.join(FR, sid, "f_*.png")) if os.path.getsize(f) > 0)   # skip in-progress placeholders
     return fs, 2
 
 
@@ -153,6 +153,10 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", os.path.join(tmp, "%05d.png"), "-i", wav,
                     "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", "-shortest", out], check=True)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out],
+                               capture_output=True, text=True).stdout or 0)
+    if dur < total - 0.5:
+        raise SystemExit(f"encode too short: {dur} < {total}")
     contact(out, os.path.join(OUTD, f"veyr_{seq}_{ver}_contact.png"), cuts, total)
     shutil.rmtree(tmp, ignore_errors=True)
     json.dump({"cuts": cuts, "total": total}, open(os.path.join(OUTD, f"veyr_{seq}_{ver}_edl.json"), "w"), indent=1)
