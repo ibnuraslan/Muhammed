@@ -328,19 +328,22 @@ def eye_frames(ob):
     rel = hv - np.array(back)
     lo_ = rel @ np.array(lat)
     cl = float(np.median(lo_))                         # centre line offset
-    ze = 0.575 * H
+    ze = float(os.environ.get("EYE_Z", "0.565")) * H      # v6: on the SIDES of the skull (user note)
+    ang = math.radians(float(os.environ.get("EYE_ANGLE", "75")))
     band = hv[np.abs(hv[:, 2] - ze) < 0.02 * H]
     ce = Vector(band.mean(0)); ce.z = ze
     ce = ce + lat * (cl - (np.array(ce) - np.array(back)) @ np.array(lat))   # onto the centre line
     dg = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene
     out = {}
     for s, sg in (("R", -1), ("L", 1)):
-        d = (f * math.cos(math.radians(40)) + lat * sg * math.sin(math.radians(40))).normalized()
+        d = (f * math.cos(ang) + lat * sg * math.sin(ang)).normalized()
         start = ce + d * 15.0
         ok, loc, nrm, idx, hit_ob, _ = sc.ray_cast(dg, start, -d)
         tries = 0
         while ok and hit_ob is not ob and tries < 5:     # skip non-body hits
             ok, loc, nrm, idx, hit_ob, _ = sc.ray_cast(dg, loc - d * 0.01, -d); tries += 1
+        if ok and (Vector(loc) - ce).dot(f) < -0.06 * H:   # hit a tendril/neck behind the skull: start inside
+            ok, loc, nrm, idx, hit_ob, _ = sc.ray_cast(dg, ce + d * 0.09 * H, -d)
         if not ok:
             loc = ce + d * 2.0
         out[s] = (Vector(loc), d)

@@ -59,3 +59,9 @@ skull surface; each eye is recessed into a dark socket under a sunken brow ridge
 lid shells follow the new eye axes; eye_glow unchanged. Everything else in the design is untouched.
 Tool: tools/fix_beast_eyes.py patches final/beast.blend in place (build_beast.py contains the same code for rebuilds).
 First v5 pass had flat pale "cartoon eyebrow" brows sticking out of the silhouette - sunk, narrowed and darkened.
+
+=== v6 (user note: eyes still on the forehead, should be on the sides) - review/beast_v6.png ===
+The v5 rays came in 40 deg off the skull's forward axis, which put the eyes on the front/forehead of the dome. v6 uses 75 deg
+(almost lateral) at height 0.565 H: one eye on each side of the skull, facing outward-forward, same height, recessed under
+the brow ridge. Both still read in the front view (on the dome's left/right edges) and clearly in side and 3/4.
+Parameters: EYE_ANGLE / EYE_Z env vars in build_beast.eye_frames (defaults 75 / 0.565); patch with tools/fix_beast_eyes.py.
