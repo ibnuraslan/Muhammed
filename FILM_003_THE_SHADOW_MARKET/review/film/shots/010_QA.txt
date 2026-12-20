@@ -35,3 +35,7 @@ KNOWN LIMITS (not fixed in this pass, deadline)
  - The cast rig has no finger bones: palms read as flat hands, no fist curl.
  - At ECU distance the ghost reads mostly as a silhouette; hand contact is clearest from frame ~20 on.
  - Rain/bokeh layout unchanged from v1 apart from the aperture fix.
+ - Final frame (f143): arm -> hook -> chain -> ring -> lantern all read as connected, but the arm sits against the top
+   edge and the foot finial is cut at the bottom. Next pass: about 5% more pull-out, or move the end target up.
+ - Final render crashed in lavapipe after frame 83 (a driver crash, not the scene); frames 85-144 were re-rendered
+   with the same script and settings.
