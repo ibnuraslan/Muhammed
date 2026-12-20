@@ -1,0 +1,109 @@
+{
+  "_style": "Stylised 3D animated feature film character, detailed hand-crafted textures (fabric weave, leather, wear, dirt), semi-realistic mature art direction, natural-size eyes, original design. Neutral A-pose, front view, full body, nothing in hands, plain background. Realistic proportions, NOT chibi.",
+  "_neg": "chibi, cute, big eyes, anime, toy, plastic, weapon in hand, holding object, text, logo, cross symbol",
+  "_settings": "hd v3.1-20260211, geometry standard, texture standard (2K), delight; key f004-sec-<name>-v1",
+  "merchant_horse": {
+    "h": 1.76,
+    "scene": "01",
+    "p": "Wealthy horse-owner merchant, man about 50, 1.76 m, well-fed, 7.5 heads tall. Clean-shaven round face, neat grey-streaked dark hair, small trimmed moustache, haughty bored expression. Tailored cream wool long coat with dark burgundy edging and a high wrapped collar, burgundy silk sash, fine dark trousers, polished brown riding boots, leather gloves, one gold ring. Clean, expensive, fussy about mud."
+  },
+  "woman_offended": {
+    "h": 1.66,
+    "scene": "01",
+    "p": "Elegantly dressed city woman about 35, 1.66 m, 7.5 heads tall. Sharp pretty face, dark hair pinned up in an elaborate braided bun, startled offended expression. Long layered dress in deep teal with a fitted bodice and full skirt to the ground, cream lace collar, short fitted jacket, small leather purse at the belt, low heeled shoes. Fashionable but not noble."
+  },
+  "woman_friend": {
+    "h": 1.62,
+    "scene": "01",
+    "p": "Plump cheerful city woman about 40, 1.62 m, 7 heads tall. Round friendly face, laughing expression, rosy cheeks, auburn hair in a loose low bun under a small cream cap. Mustard-yellow wool dress with rolled sleeves, brown shawl knotted at the chest, cream apron, sturdy shoes. Warm earthy colours."
+  },
+  "vegetable_merchant": {
+    "h": 1.72,
+    "scene": "01",
+    "p": "Market vegetable seller, wiry man about 45, 1.72 m. Long weathered face, stubble, bushy eyebrows, short cap of dark hair, annoyed expression. Faded green linen shirt with rolled sleeves, brown leather vest, rust-coloured canvas apron with pockets, patched grey trousers, worn boots. Dirt on the apron."
+  },
+  "nut_vendor": {
+    "h": 1.68,
+    "scene": "01",
+    "p": "Roasted-nut street vendor, old man about 65, 1.68 m, slightly stooped. Thin face, white stubble, big hooked nose, kind crinkled eyes, bald with a fringe of white hair, knitted brown cap. Layered patched coat in brown and ochre, scarf, fingerless gloves, a small brazier tray hanging from a strap at his belly (empty), soot on his sleeves, worn shoes."
+  },
+  "prisoner_elderly": {
+    "h": 1.7,
+    "scene": "01-02",
+    "p": "Elderly exiled prisoner, frail man about 70, 1.70 m, bent posture. Gaunt lined face, long untidy white hair and beard, sunken tired eyes, resigned expression. Torn undyed rough linen tunic to the knees, rope belt, ragged grey trousers, bare dirty feet. Iron manacles on both wrists joined by a short chain."
+  },
+  "prisoner_woman": {
+    "h": 1.63,
+    "scene": "01-02",
+    "p": "Exiled prisoner woman about 30, 1.63 m, limping (left leg bandaged). Tired thin face, dirt smudges, dark hair tied back with a rag, worried determined expression. Plain stained grey-brown shift dress, torn hem, faded blue shawl, cloth bandage wrapped around the left shin, worn sandals. Iron manacles on both wrists."
+  },
+  "prisoner_young": {
+    "h": 1.74,
+    "scene": "01-02 / 08",
+    "p": "Terrified young exiled prisoner, thin man about 18, 1.74 m. Narrow young face, wide frightened eyes of natural size, messy light brown hair, fresh bruise on cheek. Oversized dirty cream shirt with a torn collar, brown trousers too short, bare feet. Iron manacles on both wrists with a short chain."
+  },
+  "stable_supervisor": {
+    "h": 1.8,
+    "scene": "03",
+    "p": "Imperial stable supervisor, big bearded man about 50, 1.80 m, barrel chest. Broad weathered face, thick brown beard with grey, bald head, gruff but fair expression. Pale lace-up linen tunic, heavy brown leather work apron, many belt pouches, a partial leather harness over one shoulder, rolled sleeves showing strong forearms, dark trousers, tall muddy work boots."
+  },
+  "convoy_supervisor": {
+    "h": 1.78,
+    "scene": "03-04",
+    "p": "Imperial convoy supervisor, lean organised man about 40, 1.78 m. Clean narrow face, short neat dark hair, thin beard line, stern focused expression. Cream wool coat to the knee with dark red edging and brass buttons, a dark slate high collar, leather satchel strap across the chest, dark trousers, black boots. A small bronze crest pin (closed two-leaf gate under a half sun with seven rays) on the collar."
+  },
+  "convoy_driver": {
+    "h": 1.75,
+    "scene": "03-04",
+    "p": "Rugged convoy wagon driver, stocky man about 35, 1.75 m. Square sunburnt face, short scruffy beard, tousled sandy hair, tired expression. Layered tan canvas tunic, rust-coloured sash, leather bracers, wrapped lower legs with cloth strips, scuffed boots, a brown hood down on the shoulders."
+  },
+  "teen_exile": {
+    "h": 1.7,
+    "scene": "08",
+    "p": "Frightened teenage exile, boy about 16, 1.70 m, skinny. Thin face, cropped dark curly hair, scared wide eyes of natural size, scratches on the arms. Plain undyed tunic that is too big, rope belt, grey trousers, barefoot. Iron manacle marks on wrists (no chains)."
+  },
+  "scout": {
+    "h": 1.74,
+    "scene": "06-08",
+    "p": "Refugee settlement scout, athletic woman about 28, 1.74 m. Angular freckled face, short choppy auburn hair, alert calm expression. Hooded forest-green and brown patched cloak, layered leather vest, wrapped forearms, belt with pouches and a small rolled rope, dark trousers, soft muddy boots, a lantern hook on the belt (empty)."
+  },
+  "elder_healer": {
+    "h": 1.58,
+    "scene": "06-07",
+    "p": "Elder healer of the refugee settlement, small old woman about 70, 1.58 m. Wrinkled kind face, long silver hair in a thick braid wrapped with cloth, calm wise expression. Layered handwoven robes in faded indigo and ochre, a sash with small herb pouches, a woven shawl, wooden bead necklace, soft leather shoes."
+  },
+  "carpenter": {
+    "h": 1.82,
+    "scene": "06-07",
+    "p": "Settlement carpenter, tall broad man about 45, 1.82 m. Warm open face, short black beard, shaved head with a cloth headband, sawdust on his clothes, friendly expression. Rolled-sleeve brown work shirt, thick leather tool apron with empty loops, dark trousers patched at the knees, sturdy boots."
+  },
+  "child_refugee": {
+    "h": 1.2,
+    "scene": "06-08",
+    "p": "Refugee child, girl about 8, 1.20 m, child proportions 5.5 heads tall. Round face with freckles, curious expression, dark hair in two short braids. Oversized patched brown tunic dress belted with string, small knitted red-brown shawl, bare feet with dirt."
+  },
+  "musician": {
+    "h": 1.68,
+    "scene": "06",
+    "p": "Elderly settlement musician, thin man about 68, 1.68 m. Long gentle face, wispy white beard, tied-back long grey hair, closed-eye peaceful smile. Faded maroon patched coat over a cream shirt, colourful woven scarf, soft trousers, worn slippers."
+  },
+  "guard_elite": {
+    "h": 1.78,
+    "scene": "01-02",
+    "p": "Female elite imperial guard, tall strong woman about 32, 1.78 m. Strong jaw, high cheekbones, short dark hair, cool focused expression, bare head. Engraved dark steel breastplate with a round bronze crest disc (closed two-leaf fortress gate beneath a half sun with seven straight rays), long blue-grey wool coat split at the front to below the knee, muted burgundy sash, black leather gloves, tall black boots, short dark cloak on one shoulder."
+  },
+  "_animals": {
+    "_style": "Stylised 3D animated feature film animal, detailed hand-crafted textures, semi-realistic anatomy, original design. Side-standing neutral pose, all four legs straight and visible, plain background.",
+    "_neg": "cartoon, chibi, cute, big eyes, rider, person, unicorn, wings, text, logo (+ saddle for the mare)",
+    "horse_black": {
+      "withers": 1.7,
+      "scene": "01",
+      "p": "A large glossy black riding horse, 1.70 m at the withers, muscular, long black mane and tail, small white star on the forehead, calm slightly bored expression. Fine dark leather saddle with burgundy saddle cloth and bronze fittings, bridle and reins resting on the neck, stirrups. Realistic horse proportions, NOT cartoon."
+    },
+    "horse_mare": {
+      "withers": 1.65,
+      "scene": "03",
+      "p": "An old brown draught mare, 1.65 m at the withers, heavy sturdy body, feathered hooves with long hair, greying muzzle, thick shaggy dark brown mane, gentle tired eyes. Worn leather work harness with a padded collar, simple bridle, dust and mud on the legs. Realistic horse proportions, NOT cartoon."
+    }
+  }
+}

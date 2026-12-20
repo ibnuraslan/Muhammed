@@ -34,11 +34,17 @@ C = {
     "varen": dict(glb="varen_v1_4k.glb", h=1.85, **ADULT),           # brief match: mantle, charcoal, big crest
     "varen_alt": dict(glb="varen_v2_4k.glb", h=1.85, **ADULT),       # v2 refine: older/realer face, green coat
     # guards
-    "guard_gate": dict(glb="guard_gate_v2.glb", h=2.08, body_h=1.80, **ADULT),   # bbox includes the spear tip
-    "guard_cavalry": dict(glb="guard_cavalry_2k.glb", h=1.78, **ADULT),
-    "guard_veteran": dict(glb="guard_veteran_2k.glb", h=1.82, **ADULT),
+    "guard_gate": dict(glb="guard_gate_v2.glb", h=2.08, body_h=1.80, spear=True, **ADULT),   # bbox includes the spear tip
+    "guard_cavalry": dict(glb="guard_cavalry_2k.glb", h=1.78, mouth_override=0.075, **ADULT),
+    "guard_veteran": dict(glb="guard_veteran_2k.glb", h=1.82, mouth_override=0.075, **ADULT),
 }
 TARGET_TRIS = 240000
+# secondary cast: sec_<name> -> raw/sec_<name>.glb, height from prompts_secondary.json, lighter mesh
+import json as _json
+_SEC = _json.load(open(os.path.join(FILM, "02_Characters", "prompts_secondary.json")))
+for _k, _v in _SEC.items():
+    if not _k.startswith("_"):
+        C["sec_" + _k] = dict(glb=f"sec_{_k}.glb", h=_v["h"], minor=True, **ADULT)
 
 
 def P(*a):
@@ -111,48 +117,58 @@ def vertex_albedo(ob):
 
 
 def auto_face(ob, spec):
-    """measure eye level / spacing / head radius from the sclera (bright, unsaturated texels on the front of the
-    head). Hair spikes and hats make bbox-relative eye fractions wrong (Rowan v2c), so measure instead."""
+    """measure the face frame from the albedo instead of trusting bbox fractions (hair spikes, hats, grey hair):
+    1. skin box: skin-hued texels on the front of the head column -> face z-range and centre line
+    2. sclera: bright unsaturated texels INSIDE the skin box's eye band, split left/right of the centre line
+    3. mouth: darkest / reddest band on the centre line between nose and chin
+    Implausible results fall back to standard proportions of the skin box."""
     H = spec["h"]; bh = spec.get("body_h", H)
     V = B.world_co(ob)
     col = vertex_albedo(ob)
     hh, ss, vv = B.rgb_to_hsv(col)
-    top = V[:, 2] > bh * 0.80
-    # face front: within the head column (median y of the top region +- 0.08 body heights)
+    top = V[:, 2] > bh * 0.78
     cy = np.median(V[top, 1])
     col_ = top & (np.abs(V[:, 1] - cy) < 0.07 * bh)
     xf = np.percentile(V[col_, 0], 97)
-    front = col_ & (V[:, 0] > xf - 0.06 * bh)
-    white = front & (vv > 0.70) & (ss < 0.22)
-    out = {}
+    front = col_ & (V[:, 0] > xf - 0.05 * bh)
+    skin = front & ((hh < 0.11) | (hh > 0.96)) & (ss > 0.18) & (ss < 0.78) & (vv > 0.22)
+    if skin.sum() < 50:
+        P("auto_face: no skin found - keeping spec"); return spec
+    sz = V[skin, 2]
+    lo, hi = np.percentile(sz, 4), np.percentile(sz, 97)
+    R = hi - lo
+    ycen = np.median(V[skin & (V[:, 2] > lo + 0.5 * R), 1])
+    white = front & (vv > 0.72) & (ss < 0.22) & (V[:, 2] > lo + 0.35 * R) & (V[:, 2] < hi - 0.08 * R)
+    out, rads = {}, []
     for sg, s in ((1, "L"), (-1, "R")):
-        w = white & ((V[:, 1] - cy) * sg > 0.006 * bh) & ((V[:, 1] - cy) * sg < 0.06 * bh)
-        if w.sum() >= 8:
-            out[s] = np.median(V[w], 0)
-    if len(out) < 2:
-        P("auto_face: sclera not found (", {k: int(v.sum()) for k, v in [("white", white)]}, ") - keeping spec")
-        return spec
-    ez = 0.5 * (out["L"][2] + out["R"][2])
-    half = 0.5 * abs(out["L"][1] - out["R"][1])
-    # head radius from the head width at eye level (skin + hair), trimmed
-    band = V[(np.abs(V[:, 2] - ez) < 0.01 * bh) & (np.abs(V[:, 1] - cy) < 0.12 * bh) & (V[:, 0] > xf - 0.2 * bh)]
+        w = white & ((V[:, 1] - ycen) * sg > 0.004 * bh) & ((V[:, 1] - ycen) * sg < 0.045 * bh)
+        if w.sum() >= 6:
+            Wv = V[w]; out[s] = np.median(Wv, 0)
+            rads.append(0.5 * max(np.percentile(Wv[:, 1], 92) - np.percentile(Wv[:, 1], 8),
+                                  np.percentile(Wv[:, 2], 92) - np.percentile(Wv[:, 2], 8)))
+    ok = len(out) == 2
+    if ok:
+        ez = 0.5 * (out["L"][2] + out["R"][2]); half = 0.5 * abs(out["L"][1] - out["R"][1])
+        ey_mid = 0.5 * (out["L"][1] + out["R"][1])
+        ok = (0.010 * bh < half < 0.034 * bh) and abs(out["L"][2] - out["R"][2]) < 0.012 * bh and \
+            abs(ey_mid - ycen) < 0.022 * bh
+    if not ok:
+        P("auto_face: sclera implausible", {k: np.round(v, 3).tolist() for k, v in out.items()}, "-> skin-box proportions")
+        ez = lo + 0.60 * R; half = 0.018 * bh; ey_mid = ycen; rads = [0.009 * bh]
+    band = V[(np.abs(V[:, 2] - ez) < 0.01 * bh) & (np.abs(V[:, 1] - ycen) < 0.12 * bh) & (V[:, 0] > xf - 0.2 * bh)]
     hw = 0.5 * (np.percentile(band[:, 1], 97) - np.percentile(band[:, 1], 3))
     hr = 0.88 * hw
-    ey_mid = 0.5 * (out["L"][1] + out["R"][1])
-    # eye radius from the sclera cluster extent (median of both eyes)
-    rads = []
-    for sg, s in ((1, "L"), (-1, "R")):
-        w = white & ((V[:, 1] - cy) * sg > 0.006 * bh) & ((V[:, 1] - cy) * sg < 0.06 * bh)
-        Wv = V[w]
-        rads.append(0.5 * max(np.percentile(Wv[:, 1], 95) - np.percentile(Wv[:, 1], 5),
-                              np.percentile(Wv[:, 2], 95) - np.percentile(Wv[:, 2], 5)))
     er = float(np.median(rads))
-    # mouth line: darkest / reddest band on the face centre line below the eyes
-    cen = front & (np.abs(V[:, 1] - ey_mid) < 0.5 * half) & (V[:, 2] < ez - 0.45 * hr) & (V[:, 2] > ez - 1.3 * hr)
+    ipd = 2 * half
+    # nose tip = most forward point on the centre line below the eyes; the mouth is searched below it
+    # (nostril shadows are the darkest band otherwise - Varen)
+    col_c = front & (np.abs(V[:, 1] - ey_mid) < 0.35 * half) & (V[:, 2] < ez - 0.2 * ipd) & (V[:, 2] > ez - 0.95 * ipd)
+    nose_z = float(V[col_c][np.argmax(V[col_c, 0]), 2]) if col_c.sum() > 10 else ez - 0.45 * ipd
+    cen = front & (np.abs(V[:, 1] - ey_mid) < 0.45 * half) & (V[:, 2] < nose_z - 0.2 * ipd) & (V[:, 2] > nose_z - 0.9 * ipd)
     zs = V[cen, 2]; val = vv[cen] - 0.5 * ss[cen] * ((hh[cen] < 0.06) | (hh[cen] > 0.92))
     mz = None
     if len(zs) > 30:
-        bins = np.linspace(zs.min(), zs.max(), 24)
+        bins = np.linspace(zs.min(), zs.max(), 20)
         best = None
         for i in range(len(bins) - 1):
             m = (zs >= bins[i]) & (zs < bins[i + 1])
@@ -161,17 +177,28 @@ def auto_face(ob, spec):
                 if best is None or v_ < best[0]:
                     best = (v_, 0.5 * (bins[i] + bins[i + 1]))
         mz = best[1] if best else None
-    spec["mouth"] = float((ez - mz) / hr) if mz is not None else spec["mouth"]
+    if mz is None:
+        mz = nose_z - 0.45 * ipd
+    if "mouth_override" in spec:   # metres below the eye line, measured by eye where detection fails
+        mz = ez - spec["mouth_override"]
+    spec["mouth"] = float((ez - mz) / hr)
+    lips = front & (np.abs(V[:, 2] - mz) < 0.12 * ipd) & (np.abs(V[:, 1] - ey_mid) < 0.9 * half)
+    if lips.sum() > 20:
+        lv_ = vv[lips] - 0.5 * ss[lips]
+        dark = lips.copy(); dark[lips] = lv_ < np.percentile(lv_, 35)
+        my = float(np.median(V[dark, 1]))
+        spec["mouth_dy"] = float(np.clip(my - ey_mid, -0.35 * half, 0.35 * half))
+    else:
+        spec["mouth_dy"] = 0.0
     xe = np.percentile(V[front & (np.abs(V[:, 2] - ez) < 0.01 * bh) & (np.abs(V[:, 1] - ey_mid) < half), 0], 98)
     spec["eye_pt"] = [float(xe), float(ey_mid), float(ez)]
-    spec["eye_r_abs"] = er
     spec["eye"] = float((H - ez) / H)
     spec["hr"] = float(hr / H)
     spec["eye_dy"] = float(half / hr)
     spec["eye_dz"] = 0.0
-    spec["eye_r"] = float(min(0.32, max(0.1, 1.55 * er / hr)))
-    P("auto_face: eye z %.3f (frac %.3f) half-spacing %.3f hr %.3f -> eye_dy %.2f eye_r %.2f mouth %.2f" % (
-        ez, spec["eye"], half, hr, spec["eye_dy"], spec["eye_r"], spec["mouth"]))
+    spec["eye_r"] = float(min(0.24, max(0.1, 1.55 * er / hr)))
+    P("auto_face: skin z %.3f-%.3f eye z %.3f half %.3f hr %.3f -> eye_dy %.2f eye_r %.2f mouth %.2f mouth_dy %.3f%s" % (
+        lo, hi, ez, half, hr, spec["eye_dy"], spec["eye_r"], spec["mouth"], spec["mouth_dy"], "" if ok else " (FALLBACK)"))
     return spec
 
 
@@ -186,6 +213,46 @@ def face_frame(ob, spec):
 
 
 B.face_frame = face_frame
+
+
+def _patch_shape_keys():
+    import inspect, textwrap
+    src = textwrap.dedent(inspect.getsource(B.add_shape_keys))
+    a = "    fx, fy, fz = rel[:, 0], rel[:, 1], rel[:, 2]\n"
+    b = "    # eye centres: measured from the albedo"
+    assert a in src and b in src, "FILM_003 add_shape_keys changed - update the patch"
+    src = src.replace(a, a + "    fye = fy; fy = fy - spec.get('mouth_dy', 0.0)\n", 1)
+    src = src.replace(b, "    fy = fye\n" + b, 1)
+    c = "mm = front * np.clip(1 - np.sqrt((fy / (0.36 * hr))"
+    assert c in src, "FILM_003 mouth_mask line changed - update the patch"
+    src = src.replace(c, "mm = front * np.clip(1 - np.sqrt(((fy - spec.get('mouth_dy', 0.0)) / (0.36 * hr))", 1)
+    ns = dict(B.__dict__)
+    exec(compile(src, "add_shape_keys_f004", "exec"), ns)
+    return ns["add_shape_keys"]
+
+
+add_shape_keys = _patch_shape_keys()
+
+
+def rigid_spear(ob, J, spec):
+    """the spear is fused into the Tripo mesh: find its axis from the verts above the head, take a thin cylinder
+    round it and pin those verts 100% to the nearest hand bone so the shaft moves rigidly (no whip bending)."""
+    V = B.world_co(ob)
+    bh = spec["body_h"]
+    tip = V[V[:, 2] > bh * 1.02]
+    if len(tip) < 20:
+        P("spear: no verts above the head - skipped"); return
+    ax = np.median(tip[:, :2], 0)
+    r = np.linalg.norm(V[:, :2] - ax, axis=1)
+    side = min(("L", "R"), key=lambda s_: np.linalg.norm(np.array(J["wrist." + s_][:2]) - ax))
+    hz = J["wrist." + side][2]
+    sel = (r < 0.035 * bh) & (np.abs(V[:, 2] - hz) > 0.06 * bh)
+    sel |= (r < 0.06 * bh) & (V[:, 2] > bh * 1.0)          # the wider spear head
+    idx = np.nonzero(sel)[0].tolist()
+    for g in ob.vertex_groups:
+        g.remove(idx)
+    ob.vertex_groups["hand." + side].add(idx, 1.0, "REPLACE")
+    P("spear: %d verts pinned to hand.%s (axis %s)" % (len(idx), side, np.round(ax, 3)))
 
 
 def build(name):
@@ -205,14 +272,19 @@ def build(name):
         if n and n.image:
             a = B.img_np(n.image)
             n.image = B.np_to_image(a, f"{name}_albedo_{i}", os.path.join(TEX, f"{name}_albedo_{i}.png"))
-    B.decimate(ob, TARGET_TRIS)
+    if not os.environ.get("MEASURE_ONLY"):
+        B.decimate(ob, 120000 if spec.get("minor") else TARGET_TRIS)
     bpy.ops.object.shade_smooth()
     B.C[name] = spec  # FILM_003 helpers look the spec up by name in places
     spec = auto_face(ob, spec); B.C[name] = spec
+    if os.environ.get("MEASURE_ONLY"):
+        return
     J = B.fit_joints(ob, spec)
     rig = B.build_armature(name, J, H)
     B.skin(ob, rig, H)
-    B.add_shape_keys(ob, spec, rig)
+    if spec.get("spear"):
+        rigid_spear(ob, J, spec)
+    add_shape_keys(ob, spec, rig)
     pbr_look(ob, rig)
     col = bpy.data.collections.new(name.upper()); sc.collection.children.link(col)
     for o in (rig, ob):

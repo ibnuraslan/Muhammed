@@ -1,0 +1,25 @@
+# FILM_004 secondary cast - Tripo text_to_model hd v3.1-20260211, geometry standard, texture standard 2K, delight
+# Prompts: prompts_secondary.json (_style + per-character text, _neg). name  task  [model]  key  verdict
+merchant_horse      01a29105-edca-7e0a-bf2b-f4ce439807a3  model 01a29107-602e-7056-8537-729335644dba  key f004-sec-merchant_horse-v1
+woman_offended      01a29105-f132-77fd-b4ff-7d2095576eb3  model 01a29107-002d-7c64-994e-2da002b143bc  key f004-sec-woman_offended-v1
+woman_friend        01a29105-f476-792d-8862-b95e83d650c1  model 01a29107-8439-78cd-9670-d139861f922b  key f004-sec-woman_friend-v1
+vegetable_merchant  01a29105-f7f3-770c-8503-abe6aae4bae1  model 01a29107-5b1b-72bb-ac38-b8e4bf72598a  key f004-sec-vegetable_merchant-v1
+nut_vendor          01a29110-543e-7144-9c93-e7aaa61b4728  model 01a29111-ff3c-7797-bd33-f80e93b74b3a  key f004-sec-nut_vendor-v1
+prisoner_elderly    01a29110-57e9-75f6-b43d-5d83e741b27a  model 01a29112-15d1-774d-8715-2e0a139cff10  key f004-sec-prisoner_elderly-v1
+prisoner_woman      01a29110-5b84-7cd1-aa29-834efadec77a  model 01a29111-c063-7318-b149-384ab30d4080  key f004-sec-prisoner_woman-v1
+prisoner_young      01a29110-5efc-7767-86eb-4e495f64620b  model 01a29111-699b-7a83-a75e-000cde847c90  key f004-sec-prisoner_young-v1
+stable_supervisor   01a29119-6481-7cbe-865f-58284a40f728  model 01a2911a-ca68-7a90-94dd-8ee9e9d3f8dd  key f004-sec-stable_supervisor-v1
+convoy_supervisor   01a29119-6812-7300-8a89-d0031e0fa071  model 01a2911a-8005-7401-b504-ee6df639d745  key f004-sec-convoy_supervisor-v1
+convoy_driver       01a29119-6b81-7c5e-bf37-36464c54b864  model 01a2911a-876e-7954-8b79-d21b2d1cfbb2  key f004-sec-convoy_driver-v1
+teen_exile          01a29119-6eba-72e4-a4f8-732587e7f95c  model 01a2911a-6b58-7f2d-93b5-f7f8b79775f5  key f004-sec-teen_exile-v1
+scout               01a2911e-954d-7403-b4f1-02f6c7665bb0  model 01a29120-767d-71ce-9315-ac3bfe0eb605  key f004-sec-scout-v1
+elder_healer        01a2911e-98d8-7362-bdb2-d020db94b56c  model 01a29120-99e4-7055-94f6-575a94bd856d  key f004-sec-elder_healer-v1
+carpenter           01a2911e-9c69-75de-afc9-eb7f3adaa6f3  model 01a29120-9dbb-78d0-95e8-c433c24c4e13  key f004-sec-carpenter-v1
+child_refugee       01a2911e-9ff6-7ea3-84e1-d615e47987f5  model 01a29120-794a-7c02-bfa8-92e0bb9b99a7  key f004-sec-child_refugee-v1
+musician            01a29123-6414-7af7-9037-efb9fb0bea01  model 01a29124-fe3b-72e1-91d0-243ddca8c725  key f004-sec-musician-v1
+guard_elite         01a29123-6773-7aae-869d-b689b0a232d9  model 01a29124-ef3f-766a-a534-78f4ce6035bd  key f004-sec-guard_elite-v1
+horse_black         01a29123-6ad8-7090-a676-34bc8ae2a666  model 01a29124-d953-7546-bb3b-533c76b4f650  key f004-sec-horse_black-v1   (animal prompt, see prompts_animals in prompts_secondary.json)
+horse_mare          01a29123-6e2d-7623-89c2-82a1a0dae262  model 01a29125-4ae7-76dc-bf7f-d97c3857ccf5  key f004-sec-horse_mare-v1
+# horses: Tripo auto-rig (quadruped, tripo spec) - the in-house rig is biped-only
+horse_black_rig     task 01a29129-0029-7616-8a77-ce67fbe49f78  key f004-horse_black-rig-quad
+horse_mare_rig      task 01a29129-028c-75bb-a7df-d5a92f5aa12d  key f004-horse_mare-rig-quad

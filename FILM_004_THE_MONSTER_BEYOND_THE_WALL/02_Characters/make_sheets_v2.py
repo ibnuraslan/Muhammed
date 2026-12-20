@@ -82,6 +82,48 @@ def creature():
     print("SHEET", out)
 
 
+def secondary():
+    """lineup of the secondary cast from prompts_secondary.json (only those with a raw/sec_<name>.glb)."""
+    js = json.load(open(os.path.join(HERE, "prompts_secondary.json")))
+    cast = [(f"sec_{k}", v["h"], k.replace("_", " ")) for k, v in js.items()
+            if not k.startswith("_") and os.path.exists(f"{RAW}/sec_{k}.glb")]
+    lineup(cast, "secondary_v1.png", "FILM_004  secondary cast v1  -  front at design heights (grid 0.5 m); faces below")
+
+
+def lineup(cast, outname, title, disp=None):
+    disp = disp or {}
+    PW, PH = 380, 760
+    FW, FH = 380, 420
+    sheet = Image.new("RGB", (PW * len(cast) + 40, 100 + PH + 60 + FH + 70), (236, 233, 226))
+    d = ImageDraw.Draw(sheet)
+    d.text((20, 18), title, fill=(20, 20, 20), font=FONT_B)
+    top = 80
+    ppm = PH / 2.1
+    for k in range(5):
+        yy = top + PH - int(k * 0.5 * ppm)
+        d.line([(20, yy), (20 + PW * len(cast), yy)], fill=(200, 196, 188), width=1)
+        d.text((22, yy - 20), f"{k * 0.5:.1f} m", fill=(130, 130, 130), font=FONT_S)
+    for i, (n, h, label) in enumerate(cast):
+        it = {"glb": f"{RAW}/{n}.glb", "height": h, "loc": [0, 0, 0], "rotz": -90}
+        render(f"ch_{n}_f", dict(res=[PW, PH], engine="EEVEE", samples=24, bg=[236 / 255, 233 / 255, 226 / 255],
+                                 no_ground=True, transparent=True, sun=SUN, fill=0.9,
+                                 cam={"type": "ORTHO", "loc": [0, -50, 1.05], "target": [0, 0, 1.05], "ortho": 2.1},
+                                 items=[it]))
+        rgba = Image.open(os.path.join(TMP, f"ch_{n}_f.png")).convert("RGBA")
+        sheet.paste(rgba, (20 + i * PW, top), rgba)
+        d.text((24 + i * PW, top + PH + 8), f"{label} {disp.get(n, h):.2f} m", fill=(20, 20, 20), font=FONT_S)
+        fim = render(f"ch_{n}_face", dict(res=[FW, FH], engine="EEVEE", samples=32, bg=[0.2, 0.2, 0.22], fill=0.35,
+                                          no_ground=True, sun={"rot": [65, 0, -40], "strength": 3.0},
+                                          rim={"rot": [70, 0, 140], "strength": 2.5, "col": [0.7, 0.8, 1.0]},
+                                          cam={"type": "PERSP", "auto_head": {"frac": 0.16, "ofs": [-0.35, -1.6, 0.0],
+                                               "depth": 0.25, "tofs": [0, 0, -0.04], "xhalf": 0.3}, "lens": 85},
+                                          items=[it]))
+        sheet.paste(fim, (20 + i * PW, top + PH + 50))
+    out = os.path.join(REV, outname)
+    sheet.save(out)
+    print("SHEET", out)
+
+
 def characters():
     cast = [  # name, glb, height, label
         ("rowan_v1", 1.50, "Rowan v1 (ref)"),
@@ -138,3 +180,5 @@ if __name__ == "__main__":
         creature()
     if "characters" in what:
         characters()
+    if "secondary" in what:
+        secondary()
