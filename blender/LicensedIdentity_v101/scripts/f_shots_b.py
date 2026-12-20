@@ -167,6 +167,8 @@ handle = box("Scanner_handle", (0.035, 0.035, 0.13), (0, -0.0, -0.09), m=M_PLAST
 LEAD.stand(3600, LV, 180, crouch=0.0, flex=2); LEAD.arms_idle(3560)
 LVB = Vector((LV.x, LV.y - 0.15))   # he steps back from the desk while turning (legs cleared the desk edge by < 0)
 LEAD.walk([LV, LVB], 3636, 3664, stride=0.3, arms=False, yaw_fn=lambda f: 180 + 138 * smooth((f - 3636) / 28))
+for f_ in list(range(3630, 3668, 4)):      # arms follow the body through the turn (right arm went through his torso)
+    LEAD.at_frame(f_); LEAD.arms_side(f_)
 LEAD.stand(3666, LVB, 318); LEAD.arms_idle(3666); LEAD.stand(L[23] + 2, LVB, 318); LEAD.arms_idle(L[23] + 2)
 for f, hd, sm, br, sq, jw in ((3560, (0, 20), -0.6, -0.6, 0.0, 0.1), (3662, (-2, 0), -0.6, -0.4, 0.0, 0.1), (3700, (-4, -6), -0.5, -0.2, 0.9, 0.1),
                               (3790, (-6, 0), -0.8, 1.0, 0.0, 0.5), (3850, (-8, -4), -0.9, 1.0, 0.0, 0.45), (f1, (-6, 0), -0.9, 0.9, 0.0, 0.3)):

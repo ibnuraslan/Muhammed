@@ -162,12 +162,15 @@ class Actor:
             p = Vector((sh.x + sx * out, sh.y - fwd, sh.z - 0.55 + drop + ground_z(self.pos.x, self.pos.y)))
             self.hand(f, s, p, (0.0, -0.1, -1), (-sx, 0.1, 0), pose=pose, pole_char=(p.x + sx * 0.4, 0.18, p.z + 0.35))
 
-    def turn(self, f0, f1, pos, y0, y1):
+    def turn(self, f0, f1, pos, y0, y1, arms=True):
         """turn on the spot with small steps (no pivot-slide): a 4 mm walk whose heading eases y0 -> y1."""
         dy = ((y1 - y0 + 180.0) % 360.0) - 180.0
         self.walk([pos, (pos[0] + 0.004, pos[1] + 0.004)], f0, f1, stride=0.3, arms=False,
                   yaw_fn=lambda f: y0 + dy * smooth(min(1.0, max(0.0, (f - f0) / max(1, f1 - f0)))))
         self.yaw = y0 + dy
+        if arms:                       # arms follow the turning body (keys written before the turn stay behind otherwise)
+            for f in list(range(f0, f1, 4)) + [f1]:
+                self.at_frame(f); self.arms_side(f)
         return f1
 
     def face(self, f, smile=0.0, jaw=0.0, brow=0.0, squint=0.0):
