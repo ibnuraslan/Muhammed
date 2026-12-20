@@ -146,7 +146,7 @@ def main():
         cam.location = c0.lerp(c1, u); A.look_at(cam, t0_.lerp(t1_, u))
         cam.data.lens = 100 - 38 * u
         cam.data.dof.focus_distance = (t0_.lerp(t1_, u) - cam.location).length
-        cam.data.dof.aperture_fstop = 0.9 + 1.3 * u
+        cam.data.dof.aperture_fstop = 0.9 + 0.45 * u
         cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
         cam.data.keyframe_insert("lens", frame=f)
         cam.data.dof.keyframe_insert("focus_distance", frame=f); cam.data.dof.keyframe_insert("aperture_fstop", frame=f)

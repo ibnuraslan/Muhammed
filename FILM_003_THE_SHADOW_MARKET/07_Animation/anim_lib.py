@@ -191,15 +191,29 @@ class Rig:
         return {f"thigh.{s}": knee - hip, f"shin.{s}": ank - knee, f"foot.{s}": fv, f"toe.{s}": Vector((fv.x, 0, min(fv.z, 0) * 0.2))}
 
     def arm_dirs(self, s, shoulder, target, pole=Vector((0, 0, -1)), hand_dir=None):
+        """two-segment arm IK to put the hand TIP at target.  Rigs whose upper_arm/forearm bones are short compared with
+        the hand (Mara: the mesh forearm is skinned to the hand bone) get upper_arm+forearm as one straight segment."""
         A1, A2 = self.A1[s], self.A2[s]
-        d = target - shoulder; dist = min(max(d.length, abs(A1 - A2) + 1e-3), (A1 + A2) * 0.999)
+        Hn = self.len[f"hand.{s}"]
+        combine = A1 < 0.6 * Hn
+        if combine:
+            S1, S2 = A1 + A2, Hn * 0.95
+        else:
+            S1, S2 = A1, A2 + Hn * 0.9
+        d = target - shoulder; dist = min(max(d.length, abs(S1 - S2) + 1e-3), (S1 + S2) * 0.999)
         u = d.normalized()
-        a = (A1 * A1 - A2 * A2 + dist * dist) / (2 * dist); h = math.sqrt(max(0.0, A1 * A1 - a * a))
+        a = (S1 * S1 - S2 * S2 + dist * dist) / (2 * dist); h = math.sqrt(max(0.0, S1 * S1 - a * a))
         f = (pole - pole.dot(u) * u)
         f = f.normalized() if f.length > 1e-6 else Vector((0, 0, -1))
         elbow = shoulder + u * a + f * h
-        hd = hand_dir if hand_dir is not None else (shoulder + u * dist - elbow)
-        return {f"upper_arm.{s}": elbow - shoulder, f"forearm.{s}": shoulder + u * dist - elbow, f"hand.{s}": hd}
+        tip = shoulder + u * dist
+        if combine:
+            return {f"upper_arm.{s}": elbow - shoulder, f"forearm.{s}": elbow - shoulder,
+                    f"hand.{s}": hand_dir if hand_dir is not None else tip - elbow}
+        # conventional: elbow joint, forearm + hand roughly straight to the tip
+        fa = tip - elbow
+        hd = hand_dir if hand_dir is not None else fa
+        return {f"upper_arm.{s}": elbow - shoulder, f"forearm.{s}": fa, f"hand.{s}": hd}
 
     def posed_point(self, P, bone, which="head"):
         _, mats = self.solve(P)
