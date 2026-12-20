@@ -77,7 +77,7 @@ for f in range(5349, 5643, 2):
 # Only frames where the foot is inside the camera frame count (what the viewer can see).
 from bpy_extras.object_utils import world_to_camera_view
 F = list(range(S.frame_start, S.frame_end + 1))
-POS = {(n, s): {} for n in RIGS for s in "LR"}
+POS = {(n, s): {} for n in RIGS for s in ("L", "R", "ROOT")}
 for f in F:
     S.frame_set(f)
     for n, r in RIGS.items():
@@ -87,6 +87,7 @@ for f in F:
             p = r.matrix_world @ r.pose.bones["foot." + s].head
             c = world_to_camera_view(S, S.camera, p)
             POS[(n, s)][f] = (p.copy(), 0 <= c.x <= 1 and 0 <= c.y <= 1 and c.z > 0)
+        POS[(n, 'ROOT')][f] = r.matrix_world @ r.pose.bones['root'].head
 for n in RIGS:
     events = 0; worst = 0.0; where = []
     for s in "LR":
@@ -104,5 +105,10 @@ for n in RIGS:
             if 0.004 < h < 0.3:
                 events += 1; worst = max(worst, h); where.append(f)
     res["SLIDE"][n] = {"events": events, "worst_mm": round(worst * 1000, 1), "frames": sorted(set(where))[:400]}
+# ---- JUMP: a body may not move 0.12-4 m in one frame (walk/run < 0.1 m/frame at 60 fps; > 4 m = a set teleport)
+res["JUMP"] = {}
+for n in RIGS:
+    P = POS[(n, "ROOT")]; bad = [f for f in F if f in P and (f - 1) in P and 0.12 < (P[f] - P[f - 1]).length < 4.0]
+    res["JUMP"][n] = bad[:200]
 json.dump(res, open(OUT, "w"), indent=1)
 print("FILM_CHECKS", json.dumps({k: (v if k != "DOUBLE" else len(v)) for k, v in res.items() if k != "ESCORT"}), "ESCORT hits", len(res["ESCORT"]))

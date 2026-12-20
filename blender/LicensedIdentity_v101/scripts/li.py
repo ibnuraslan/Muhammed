@@ -115,7 +115,7 @@ class Actor:
             ue = u + 0.0
             ramp = min(0.25, 30.0 / max(1, f1 - f0))
             if u < ramp: ue = u * u / (2 * ramp)
-            elif u > 1 - ramp: ue = 1 - (1 - u) ** 2 / (2 * ramp) - ramp / 2 + ramp / 2
+            elif u > 1 - ramp: ue = (1 - ramp) - (1 - u) ** 2 / (2 * ramp)   # continuous with the cruise segment (was +ramp: every walk jumped forward)
             else: ue = u - ramp / 2
             ue = ue / (1 - ramp)
             d = min(1.0, max(0.0, ue)) * tot

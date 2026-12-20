@@ -94,9 +94,13 @@ for f, hd, sm, br, jw in ((f0, (10, 0), -0.8, -0.9, 0.2), (2900, (24, 0), -0.6, 
                           (3130, (6, -10), -0.7, 0.8, 0.4), (3220, (2, 4), -0.8, 1.0, 0.5), (f1, (4, 0), -0.8, 1.0, 0.5)):
     LEAD.spine(f, flex=18, head=hd); LEAD.face(f, smile=sm, brow=br, jaw=jw)
 LEAD.blink(f0, f1, seed=19)
-# camera: top-down 45 deg over the desk, four stepped push-ins
-for f, h, lens in ((f0, 2.25, 28), (3000, 2.05, 30), (3045, 1.95, 32), (3095, 1.88, 34), (3190, 1.8, 36), (f1, 1.78, 36)):
-    ck(f, (DESK.x + 0.95 + 0.05 * math.sin(f / 90), DESK.y - 0.55, h), (TPOS.x, TPOS.y, DESK_TOP + 0.05), lens)
+# camera: from LEAD's right-front (3/4 face + the floating terms icons), drifting toward the icons, then onto his face
+# (was a static top-down hold over his back for ~9 s)
+ck(f0, (101.4, -0.6, 1.55), (100.2, 0.55, 1.3), 26)
+ck(2950, (101.25, -0.25, 1.5), (100.15, 0.6, 1.32), 28)
+ck(3100, (101.1, 0.0, 1.55), (100.1, 0.75, 1.38), 30)
+ck(3200, (101.15, -0.15, 1.55), (100.38, -0.45, 1.42), 32)
+ck(f1, (101.05, -0.2, 1.55), (100.38, -0.48, 1.42), 34)
 
 # ================================================================== S13  "I'M THE ORIGINAL"  3260-3541
 f0, f1 = L[19], L[20] - 1
@@ -174,9 +178,9 @@ scan_line = plane("Scan_line", 0.3, 0.012, (0, 0, -40), m=mat("ScanLine", (0.2, 
 # red holo panel above LEAD's head (top third of frame)
 S.frame_set(3790); bpy.context.view_layer.update()
 hd_w = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
-panel_red.location = hd_w + Vector((-0.08, -0.22, 0.42)); panel_red.rotation_euler = (Vector((99.86, -2.36, 1.7)) - panel_red.location).to_track_quat('Z', 'Y').to_euler()
+panel_red.location = hd_w + Vector((-0.08, -0.22, 0.34)); panel_red.rotation_euler = (Vector((99.86, -2.36, 1.7)) - panel_red.location).to_track_quat('Z', 'Y').to_euler()
 panel_red.scale = (0.2, 0.2, 0.2); panel_red.keyframe_insert("scale", frame=3790)
-panel_red.scale = (1, 1, 1); panel_red.keyframe_insert("scale", frame=3798)
+panel_red.scale = (0.62, 0.62, 0.62); panel_red.keyframe_insert("scale", frame=3798)   # fits the frame (was cropped)
 vis_obj([panel_red], 3790, 3916)
 ck(f0, (106.8, -2.6, 1.7), (102.0, -0.4, 1.3), 24)
 ck(3662, (101.2, -3.2, 1.6), (100.3, -0.9, 1.5), 26)
@@ -407,7 +411,7 @@ ck(5860, (DESK.x + 0.55, DESK.y - 0.1, 1.2), (DESK.x, DESK.y + 0.45, 0.85), 32)
 bpy.context.view_layer.update(); S.frame_set(5930); bpy.context.view_layer.update()
 lsM = TAB_SCR["licnew_2"].matrix_world; lsn = (lsM.to_3x3() @ Vector((0, 0, 1))).normalized()
 ck(5925, lsM.translation + lsn * 0.4 + Vector((0.0, -0.1, 0)), lsM.translation, 34)
-ck(f1, lsM.translation + lsn * 0.05, lsM.translation + Vector((0.05, -0.02, 0)), 34)
+ck(f1, lsM.translation + lsn * 0.14, lsM.translation + Vector((0.05, -0.02, 0)), 34)
 portal(L[39])
 
 # ================================================================== S21  TO SOMEONE ELSE (LOOP)  5964-6113
