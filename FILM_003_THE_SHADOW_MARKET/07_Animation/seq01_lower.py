@@ -477,7 +477,7 @@ def shot_040(sc, test):
     body, wl, wr, wtail = B["body"], B["wingL"], B["wingR"], B["wtail"]
     r, L = B["r"], B["L"]
     hold0 = MW @ Vector((0.30, 0.0, 0.0)); hold0.z = top + 0.05
-    rest_bench = MW @ Vector((0.37, 0.0, 0.0)); rest_bench.z = top + r * 1.04
+    rest_bench = MW @ Vector((0.315, -0.01, 0.0)); rest_bench.z = top + r * 1.04
     I.bench_scraps(C, MW @ Vector((0.47, 0.0, 0.0)), top, B["paper"], B["card"])
     lay = rest_bench - Lw * 0.11 + Fw * 0.02; lay.z = top + 0.0016    # spare wing lies on the bench, his right side
 
@@ -496,8 +496,8 @@ def shot_040(sc, test):
 
     lay_q = (Matrix.Rotation(R(-55), 3, "Z") @ Matrix(((Fw.x, Lw.x, 0), (Fw.y, Lw.y, 0), (0, 0, 1)))).to_quaternion()
     cam_look = hold0 + Vector((0, 0, -0.02)) - Lw * 0.01
-    cam_look = cam_look - Fw * 0.005 - Lw * 0.02 - Z * 0.01
-    cam = camera("CAM040", 70, cam_look + Fw * 0.26 - Lw * 0.1 + Z * 0.46, cam_look, fstop=8.0)
+    cam_look = cam_look - Fw * 0.03 - Lw * 0.0 + Z * 0.005
+    cam = camera("CAM040", 60, cam_look + Fw * 0.26 - Lw * 0.1 + Z * 0.46, cam_look, fstop=8.0)
     if os.environ.get("DBG040"):
         cam.location = cam_look + Fw * 0.9 + Z * 0.5 + Lw * 0.6; cam.data.lens = 35; cam.data.dof.use_dof = False; A.look_at(cam, cam_look)
     sc.camera = cam
