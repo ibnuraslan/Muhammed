@@ -47,6 +47,11 @@ for _k, _v in _SEC.items():
         C["sec_" + _k] = dict(glb=f"sec_{_k}.glb", h=_v["h"], minor=True, **ADULT)
 # per-character fixes found in review/final_checks (metres below the eye line)
 C["sec_woman_friend"]["mouth_override"] = 0.095
+C["sec_elder_healer"]["mouth_override"] = 0.09
+C["sec_musician"]["mouth_override"] = 0.125
+# measured by hand from the sclera hits printed by auto_face (braid biases the child's centre line; musician winks)
+C["sec_child_refugee"].update(eye_z_override=1.016, half_override=0.034, face_y_override=0.0, mouth_override=0.06)
+C["sec_musician"].update(eye_z_override=1.50, half_override=0.0575, face_y_override=-0.0035)
 
 
 def P(*a):
@@ -148,17 +153,24 @@ def auto_face(ob, spec):
             Wv = V[w]; out[s] = np.median(Wv, 0)
             rads.append(0.5 * max(np.percentile(Wv[:, 1], 92) - np.percentile(Wv[:, 1], 8),
                                   np.percentile(Wv[:, 2], 92) - np.percentile(Wv[:, 2], 8)))
+    if len(out) == 1:   # one eye hidden (hair, wink): mirror the found one across the skin centre line
+        (s1, e1), = out.items()
+        e2 = e1.copy(); e2[1] = 2 * ycen - e1[1]
+        out["R" if s1 == "L" else "L"] = e2
+        rads = rads * 2
+        P("auto_face: one eye found (%s) - mirrored" % s1)
     ok = len(out) == 2
     if ok:
         ez = 0.5 * (out["L"][2] + out["R"][2]); half = 0.5 * abs(out["L"][1] - out["R"][1])
         ey_mid = 0.5 * (out["L"][1] + out["R"][1])
-        ok = (0.010 * bh < half < 0.034 * bh) and abs(out["L"][2] - out["R"][2]) < 0.012 * bh and \
+        ok = (0.010 * bh < half < (0.05 if bh < 1.4 else 0.034) * bh) and abs(out["L"][2] - out["R"][2]) < 0.012 * bh and \
             abs(ey_mid - ycen) < 0.022 * bh
     if "eye_z_override" in spec:   # metres, measured by eye where the sclera can't be found (tiny eyes)
         ok = False
     if not ok:
         P("auto_face: sclera implausible", {k: np.round(v, 3).tolist() for k, v in out.items()}, "-> skin-box proportions")
-        ez = spec.get("eye_z_override", lo + 0.60 * R); half = 0.018 * bh; ey_mid = ycen; rads = [0.009 * bh]
+        ez = spec.get("eye_z_override", lo + 0.60 * R); half = spec.get("half_override", 0.018 * bh)
+        ey_mid = ycen = spec.get("face_y_override", ycen); rads = [0.45 * half]
     band = V[(np.abs(V[:, 2] - ez) < 0.01 * bh) & (np.abs(V[:, 1] - ycen) < 0.12 * bh) & (V[:, 0] > xf - 0.2 * bh)]
     hw = 0.5 * (np.percentile(band[:, 1], 97) - np.percentile(band[:, 1], 3))
     hr = 0.88 * hw

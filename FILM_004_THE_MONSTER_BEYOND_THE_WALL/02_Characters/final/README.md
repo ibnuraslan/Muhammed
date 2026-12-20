@@ -18,10 +18,11 @@ there is no painted shader. Light and grade it in the shot.
 | elara.blend | Elara | 1.65 m | elara_v2, 4K (v3 refine rejected – read as a teenager) |
 | varen.blend | Captain Varen | 1.85 m | varen v1, 4K (brief match: mantle, charcoal, big crest) |
 | varen_alt.blend | Captain Varen (alt) | 1.85 m | varen_v2 refine, 4K (older/realer face, coat drifted green, no mantle) |
-| guard_gate.blend | gate guard (bitten guard) | 1.80 m body | guard_gate_v2, 2K – **holds a spear** (part of the mesh; bbox 2.08 m incl. spear) |
+| guard_gate.blend | gate guard (bitten guard) | 1.80 m body | guard_gate_v2, 2K – spear cut out of the fused mesh into `guard_gate_spear`, bone-parented to `hand.R` (rigid prop; unparent/hide to drop it) |
 | guard_cavalry.blend | cavalry guard | 1.78 m | v1, 2K |
 | guard_veteran.blend | veteran convoy guard | 1.82 m | v1, 2K |
-| sec_*.blend | secondary cast | see `../prompts_secondary.json` | Tripo hd v3.1 standard geometry, 2K, ~120k tris |
+| sec_*.blend | secondary cast (18) | see `../prompts_secondary.json` | Tripo hd v3.1 standard geometry, 2K, ~120k tris |
+| horse_black.blend, horse_mare.blend | merchant horse, old draught mare | 1.70 / 1.65 m withers | Tripo auto-rig (quadruped, Tripo skeleton), `../tools/build_horse.py` |
 
 Textures in `textures/` (relative paths).
 
@@ -44,8 +45,9 @@ rise (Tripo lips are fused, no mouth cavity).
 FILM_004 addition: the face frame (eye level, eye spacing, eye radius, mouth line, mouth centre) is **measured from
 the albedo** (`auto_face` in build_f004.py): skin box → sclera inside the eye band → nose tip → darkest lip band
 below it. Mouth shapes are centred on the measured lips, eye/brow shapes on the measured eyes.
-Fallbacks: if no plausible sclera is found (small/dark eyes: gate guard, veteran, Varen alt) standard proportions
-of the skin box are used; cavalry + veteran use a manual eye-to-mouth distance of 0.075 m.
+Fallbacks: one eye found -> mirrored; no plausible sclera (small/dark eyes) -> skin-box proportions. Manual overrides
+(eye height / spacing / centre line / eye-to-mouth distance, in metres) live in the `C` table of build_f004.py:
+gate guard, cavalry, veteran, woman_friend, elder_healer, musician, child_refugee.
 
 Known limits: blinks close ~80% (a sliver of eye remains on big-eyed faces); hair locks in front of the eyes
 (Elara) get pulled by the blink; bearded mouths (Varen, veteran, elderly prisoner) are hidden – the darkening is

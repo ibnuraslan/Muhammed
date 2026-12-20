@@ -25,9 +25,12 @@ Director decisions applied (relayed by the main session, confirmed by the user):
     * face frame MEASURED from the albedo (skin box -> sclera -> nose tip -> darkest lip band) instead of bbox fractions.
       This fixed the first Rowan build, where the spiky hair put the "eyes" in the forehead and the mouth keys moved the nose.
     * mouth shapes centred on the measured lips, eye shapes on the measured eyes (patched FILM_003 function at load time).
-    * gate guard spear: fused into the Tripo mesh, so it bent like a whip in poses; spear verts now pinned 100% to the hand.
+    * gate guard spear: fused into the Tripo mesh, so it bent like a whip. Pinning its verts to the hand stretched huge
+      faces; final fix = the shaft is tracked slice by slice (it is tilted), cut out into its own object and
+      bone-parented to hand.R (rigid prop, animators can unparent/hide it).
     * manual overrides where measurement fails: cavalry + veteran mouth 0.075 m below eyes; gate guard eye line 1.685 m,
-      mouth 0.07 m; secondary woman_friend mouth 0.095 m.
+      mouth 0.07 m; secondary woman_friend 0.095, elder_healer 0.09, musician 0.125 (+ manual eye frame, he winks),
+      child_refugee manual eye frame (her braid biases the centre line). One-eye-found -> mirrored.
   Rigged: rowan, elara, varen, varen_alt, guard_gate, guard_cavalry, guard_veteran (+ secondary, below).
   Body deformation (walk/reach/sit/kneel/hug) is clean on all checked characters - no candy-wrapper twists.
   Face results (review/final_checks/*_face.png):
@@ -49,7 +52,9 @@ Director decisions applied (relayed by the main session, confirmed by the user):
   Review (secondary_v1.png): good silhouette/costume variety and readable at crowd scale. Faces are more cartoon (big noses,
   round eyes) than "semi-realistic" - consistent with the hero cast's level, acceptable for background roles.
   Misses: convoy supervisor's crest pin came out as a star (not our crest); musician winks instead of closed-eye smile.
-  Rigged with the same pipeline at ~120k tris (most use the skin-box fallback for eyes - painted eyes too small to measure).
+  All 18 rigged with the same pipeline at ~120k tris (most use the skin-box fallback for eyes - painted eyes too small to
+  measure). Walk/sit checked for 13 in one composite: all plausible; long skirts stretch when sitting (offended woman,
+  healer) - needs cloth sim or a corrective shape for seated shots.
 
 === Credits this round ===
   Generations: 2 refine (Elara v3, Varen v2, hd detailed 4K), 18 secondary characters + 2 horses (hd standard 2K), 2 Tripo rigs.
