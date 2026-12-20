@@ -19,3 +19,11 @@ FILM_003_THE_SHADOW_MARKET/review/sets_final/_city_frames/
 # FILM_004: refs (~39 MB, user-supplied) and raw Tripo exports
 FILM_004_THE_MONSTER_BEYOND_THE_WALL/01_Preproduction/refs/*.png
 FILM_004_THE_MONSTER_BEYOND_THE_WALL/02_Characters/raw/
+
+# FILM_003 film renders (regenerable; deliverables are review/film/*.mp4 + contact sheets)
+FILM_003_THE_SHADOW_MARKET/review/film/frames/
+FILM_003_THE_SHADOW_MARKET/review/film/_tests/
+FILM_003_THE_SHADOW_MARKET/review/film/_pic_*/
+FILM_003_THE_SHADOW_MARKET/review/film/_contact_tmp/
+FILM_003_THE_SHADOW_MARKET/review/film/_*_mix.wav
+FILM_003_THE_SHADOW_MARKET/07_Animation/_shot_*.blend
