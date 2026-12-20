@@ -664,6 +664,79 @@ def bakery(B, M, Cp, u0, L):
             (W(side, u0 + 2.2, -2.5, GF - 0.6), 140, (1.0, 0.6, 0.3), 0.3)]
 
 
+MEAT_DIR = os.path.join(HERE, "props_tracked")
+MEAT_SIZE = {"ham": 0.55, "fowl": 0.62, "ribs": 0.62, "sausage": 0.85}   # longest extent in metres
+_MEAT_TPL = {}
+MEAT_LIE = {"ham": 90, "fowl": 90, "ribs": -90, "sausage": 90}   # X tilt when laid on the slab
+
+
+def _meat_template(kind):
+    """import props_tracked/meat_<kind>.glb once (Tripo text-to-model), join to one mesh, normalise to MEAT_SIZE with the
+    origin at the top-centre of its vertical (hanging) extent; returns the template object (unlinked) or None."""
+    if kind in _MEAT_TPL: return _MEAT_TPL[kind]
+    path = os.path.join(MEAT_DIR, f"meat_{kind}.glb")
+    if not os.path.exists(path):
+        print(f"meat_{kind}.glb missing"); _MEAT_TPL[kind] = None; return None
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    meshes = [o for o in new if o.type == "MESH"]
+    bpy.context.view_layer.update()
+    for o in meshes:                                     # bake transforms into mesh data, then join
+        o.data = o.data.copy() if o.data.users > 1 else o.data
+        o.data.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix.Identity(4)
+    tpl = meshes[0]
+    if len(meshes) > 1:
+        bm = bmesh.new()
+        for o in meshes: bm.from_mesh(o.data)
+        bm.to_mesh(tpl.data); bm.free()
+    for o in new:
+        if o is not tpl: bpy.data.objects.remove(o, do_unlink=True)
+    me = tpl.data
+    if kind == "ribs":                                   # Tripo delivers the rack lying flat: stand it on end to hang
+        me.transform(Matrix.Rotation(R(90), 4, "X"))
+    xs = [v.co.x for v in me.vertices]; ys = [v.co.y for v in me.vertices]; zs = [v.co.z for v in me.vertices]
+    dim = max(max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs))
+    f = MEAT_SIZE[kind] / dim
+    me.transform(Matrix.Translation((-(min(xs) + max(xs)) / 2, -(min(ys) + max(ys)) / 2, -max(zs))))
+    me.transform(Matrix.Diagonal((f, f, f, 1)))
+    for p in me.polygons: p.use_smooth = True
+    for c in tpl.users_collection: c.objects.unlink(tpl)
+    tpl.name = f"meat_{kind}_tpl"
+    for sl in tpl.material_slots:                         # wet glisten on raw meat
+        m = sl.material
+        if not m or not m.use_nodes: continue
+        for n in m.node_tree.nodes:
+            if n.type == "BSDF_PRINCIPLED":
+                r = n.inputs["Roughness"]
+                if not r.is_linked: r.default_value = 0.4
+                n.inputs["Specular IOR Level"].default_value = 0.55
+                try: n.inputs["Subsurface Weight"].default_value = 0.08
+                except KeyError: pass
+    _MEAT_TPL[kind] = tpl
+    return tpl
+
+
+def meat_prop(Cp, kind, loc, rz=0.0, hang=True, lie=False):
+    """place a linked copy of a butcher meat prop: hang=True -> top of the piece at loc (on a hook);
+    lie=True -> laid flat on a surface at height loc.z."""
+    tpl = _meat_template(kind)
+    if tpl is None: return None
+    o = tpl.copy(); o.name = f"Meat_{kind}"; Cp.objects.link(o)
+    o.visible_shadow = True
+    if lie:
+        o.rotation_euler = (R(MEAT_LIE.get(kind, 90)), 0, R(rz))   # vertical (hanging) extent -> lying along the slab
+        o.location = loc
+        bpy.context.view_layer.update()
+        pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        cx = sum(p.x for p in pts) / 8; cy = sum(p.y for p in pts) / 8; mz = min(p.z for p in pts)
+        o.location += Vector((loc[0] - cx, loc[1] - cy, loc[2] - mz))
+    else:
+        o.location = loc; o.rotation_euler = (0, 0, R(rz))
+    return o
+
+
+
 def butcher(B, M, Cp, u0, L):
     side = 1; D = 4.5
     wbox(B["stone"], side, u0 + L / 2, -D / 2, 0.02, L, D, 0.04)
@@ -683,38 +756,23 @@ def butcher(B, M, Cp, u0, L):
         hu = u0 + 0.8 + k * 0.68
         B["iron"].seg(W(side, hu, 1.1, 2.85), W(side, hu, 1.1, 2.62), 0.012)                         # S-hook
         B["iron"].seg(W(side, hu, 1.1, 2.62), W(side, hu + 0.04, 1.1, 2.58), 0.012)
-        kind = ("side", "bird", "ham", "side", "bird", "ham", "side", "bird", "ham")[k]
-        if kind == "side":      # half carcass: long tapered red side, fat back, pale rib bones, hind shank + bone knuckle on the hook
-            top = 2.55
-            B["fat"].cyl(W(side, hu, 1.1, top - 0.03), 0.035, 0.07, seg=8)                               # knuckle bone
-            B["meat"].cyl(W(side, hu, 1.1, top - 0.2), 0.05, 0.3, seg=10, r2=0.04)                     # shank
-            B["meat"].sphere(W(side, hu, 1.1, top - 0.75), 0.1, (1.5, 0.75, 4.2), seg=14, rings=10)    # body
-            B["fat"].sphere(W(side, hu + 0.07, 1.07, top - 0.72), 0.08, (0.6, 0.7, 4.4), seg=10, rings=8)   # fat back
-            for r in range(7):
-                z = top - 0.45 - r * 0.075
-                B["fat"].seg(W(side, hu - 0.12, 1.19, z), W(side, hu + 0.06, 1.17, z - 0.03), 0.012)     # ribs
-        elif kind == "bird":    # plucked fowl hung by the feet, wings drooping, neck down
-            top = 2.55
-            for d in (-0.03, 0.03):
-                B["skin"].seg(W(side, hu + d, 1.1, top), W(side, hu + d * 1.5, 1.1, top - 0.17), 0.012)
-            B["skin"].sphere(W(side, hu, 1.1, top - 0.3), 0.085, (1.0, 0.9, 1.4), seg=10, rings=7)
-            B["skin"].sphere(W(side, hu, 1.1, top - 0.44), 0.05, (0.8, 0.8, 1.1), seg=8, rings=5)
-            B["skin"].seg(W(side, hu, 1.1, top - 0.48), W(side, hu + 0.02, 1.1, top - 0.66), 0.02)    # neck
-            for d in (-1, 1):
-                B["skin"].seg(W(side, hu, 1.1 + d * 0.08, top - 0.3), W(side, hu + 0.02, 1.1 + d * 0.11, top - 0.47), 0.025)
-        else:                   # ham: teardrop of red meat with fat rind and a white bone stub on the hook
-            top = 2.55
-            B["fat"].cyl(W(side, hu, 1.1, top - 0.08), 0.022, 0.14, seg=8)
-            B["meat"].sphere(W(side, hu, 1.1, top - 0.36), 0.13, (1.0, 0.85, 1.6), seg=12, rings=8)
-            B["fat"].sphere(W(side, hu + 0.05, 1.1, top - 0.33), 0.12, (0.7, 0.88, 1.55), seg=12, rings=8)
-            B["meat"].cyl(W(side, hu, 1.1, top - 0.18), 0.07, 0.14, seg=10, r2=0.03)
-    for k in range(3):                                            # sausage strings at the back
-        for q in range(8):
-            B["meat"].sphere(W(side, u0 + 1.0 + k * 0.5, -D + 0.6, 2.5 - q * 0.08), 0.03, (1, 1, 1.5), seg=6, rings=4)
-    for k in range(6):                                            # cuts on the marble slab, with fat edges
-        c_ = W(side, u0 + 1.0 + k * 0.8, -0.4, 1.08)
-        B["meat"].box(c_, (0.22, 0.16, 0.05), (0, 0, rnd.uniform(-20, 20)))
-        B["fat"].box(c_ + Vector((0.0, 0.09, 0)), (0.22, 0.03, 0.05), (0, 0, rnd.uniform(-20, 20)))
+        kind = ("ham", "fowl", "ribs", "sausage", "ham", "fowl", "ribs", "fowl", "ham")[k]
+        meat_prop(Cp, kind, W(side, hu, 1.1, 2.60), rz=rnd.uniform(-25, 25) + 90, hang=True)
+    for k in range(3):                                            # sausage strings on the back wall
+        hu = u0 + 1.0 + k * 0.55
+        B["iron"].seg(W(side, hu, -D + 0.45, 2.75), W(side, hu, -D + 0.12, 2.75), 0.012)
+        meat_prop(Cp, "sausage", W(side, hu, -D + 0.45, 2.75), rz=90 + rnd.uniform(-15, 15), hang=True)
+    for k in range(2):                                            # hams on the back wall hooks
+        hu = u0 + L - 1.2 - k * 0.7
+        B["iron"].seg(W(side, hu, -D + 0.4, 2.85), W(side, hu, -D + 0.12, 2.85), 0.012)
+        meat_prop(Cp, "ham", W(side, hu, -D + 0.4, 2.85), rz=90 + rnd.uniform(-20, 20), hang=True)
+    cz = COUNTER_Z + 0.025                                        # on the marble slab: rib racks, a ham, a fowl, sausage
+    meat_prop(Cp, "ribs", W(side, u0 + 1.2, -0.4, cz), rz=80, lie=True)
+    meat_prop(Cp, "ribs", W(side, u0 + 2.1, -0.35, cz), rz=100, lie=True)
+    meat_prop(Cp, "ham", W(side, u0 + 3.2, -0.45, cz), rz=15, lie=True)
+    meat_prop(Cp, "fowl", W(side, u0 + 4.3, -0.4, cz), rz=-70, lie=True)
+    meat_prop(Cp, "sausage", W(side, u0 + 5.3, -0.4, cz), rz=10, lie=True)
+    meat_prop(Cp, "ribs", W(side, u0 + 6.0, -0.45, cz), rz=95, lie=True)
     lp = W(side, u0 + L / 2, -1.0, GF - 0.5)
     B["bulb"].sphere(lp, 0.09, seg=8, rings=5)
     text(Cp, "shop_BUTCHER", "BUTCHER", 0.42, W(side, u0 + L / 2, 0.17, GF - 0.35), (R(90), 0, R(-90)), M["gilt"])
@@ -1527,6 +1585,7 @@ def build():
         "040": camera("CAM_040", 70, W(1, 9.15, 0.45, 0.78), W(1, 9.5, 1.5, 0.69), 4.0),
         "050": camera("CAM_050", 85, W(1, 9.0, 1.6, 1.9), (0.0, 19, 1.4), 2.0),
         "060": camera("CAM_060", 24, (2.2, 10.6, 1.6), (-0.6, 40, 8.5)),
+        "butcher": camera("CAM_BUTCHER", 32, (0.9, 12.4, 1.75), (5.6, 16.6, 1.75), 5.6),
         "070": camera("CAM_070", 85, W(-1, 28.3, -2.2, 1.35), W(-1, 28.0, 1.4, 1.15), 11.0),
         "080": camera("CAM_080", 32, (-4.3, 31.78, 1.34), (-5.38, 31.2, 1.12), 5.6),
         "090": camera("CAM_090", 35, W(-1, 33.55, 0.95, 1.1), W(-1, 31.5, -1.1, 1.45), 4.0),
@@ -1552,7 +1611,7 @@ def render(sc, cams, shots, pct):
     sc.render.image_settings.file_format = "PNG"
     for s in shots:
         sc.camera = cams[s]
-        sc.render.filepath = os.path.join(OUT, f"lower_market_{s}.png")
+        sc.render.filepath = os.path.join(OUT, "butcher_meat_v2.png" if s == "butcher" else f"lower_market_{s}.png")
         t = time.time(); bpy.ops.render.render(write_still=True)
         print(f"RENDERED {s} {time.time() - t:.1f}s", flush=True)
 
