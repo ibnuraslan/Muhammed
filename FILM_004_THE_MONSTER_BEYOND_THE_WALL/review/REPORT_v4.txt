@@ -50,3 +50,12 @@ the crest is the first one in the project that matches the spec. The rig is a BL
 eyes and small arm moves; not production-ready for stand / reach / lower-hand. Next: manual weight paint of the arms,
 drape split into its own cloth-sim or helper-bone rig, finger bones for the palm beats, reposition the chain stubs,
 darker iron material.
+
+=== v5 (director note: eyes mismatched) - review/beast_v5.png ===
+v4 placed the eyes relative to world +X, but the skull is turned/asymmetric, so one eye landed on the side of the skull and
+the other on the forehead. v5 measures the skull's own frame (forward = skull back -> snout tip, centre line = median of
+the dome) and places both eyes at the same height (0.575 H), one per side, where a forward-outward ray (40 deg) hits the
+skull surface; each eye is recessed into a dark socket under a sunken brow ridge, size 0.010 H (was 0.012). Lid bones and
+lid shells follow the new eye axes; eye_glow unchanged. Everything else in the design is untouched.
+Tool: tools/fix_beast_eyes.py patches final/beast.blend in place (build_beast.py contains the same code for rebuilds).
+First v5 pass had flat pale "cartoon eyebrow" brows sticking out of the silhouette - sunk, narrowed and darkened.

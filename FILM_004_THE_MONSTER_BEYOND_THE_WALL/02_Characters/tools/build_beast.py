@@ -312,40 +312,103 @@ def bandage(ob_body, rig):
     return ob
 
 
-def eyes(rig):
-    """emissive eyes in dark sockets + lid shells; glow driven by head bone props."""
+EYE_R2 = 0.010   # v5: slightly smaller than v4 (0.012)
+
+
+def eye_frames(ob):
+    """v5 (director note): eyes symmetric about the SKULL's own centre line, same height, facing forward-outward.
+    The head is turned relative to world +X, so the frame is measured: forward = skull back -> snout tip (xy),
+    centre = median lateral offset of the dome; each eye = surface hit of a ray coming in from forward-outward (40 deg)."""
+    V = B.world_co(ob)
+    hv = V[(V[:, 0] > 0.30 * H) & (V[:, 2] > 0.44 * H) & (V[:, 2] < 0.66 * H) & (np.abs(V[:, 1] + 0.065 * H) < 0.10 * H)]
+    px = hv[:, 0]
+    tip = hv[px > np.percentile(px, 98)].mean(0); back = hv[px < np.percentile(px, 10)].mean(0)
+    f = Vector((tip[0] - back[0], tip[1] - back[1], 0)).normalized()
+    lat = Vector((-f.y, f.x, 0))                       # points to the creature's left (+Y side)
+    rel = hv - np.array(back)
+    lo_ = rel @ np.array(lat)
+    cl = float(np.median(lo_))                         # centre line offset
+    ze = 0.575 * H
+    band = hv[np.abs(hv[:, 2] - ze) < 0.02 * H]
+    ce = Vector(band.mean(0)); ce.z = ze
+    ce = ce + lat * (cl - (np.array(ce) - np.array(back)) @ np.array(lat))   # onto the centre line
+    dg = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene
+    out = {}
+    for s, sg in (("R", -1), ("L", 1)):
+        d = (f * math.cos(math.radians(40)) + lat * sg * math.sin(math.radians(40))).normalized()
+        start = ce + d * 15.0
+        ok, loc, nrm, idx, hit_ob, _ = sc.ray_cast(dg, start, -d)
+        tries = 0
+        while ok and hit_ob is not ob and tries < 5:     # skip non-body hits
+            ok, loc, nrm, idx, hit_ob, _ = sc.ray_cast(dg, loc - d * 0.01, -d); tries += 1
+        if not ok:
+            loc = ce + d * 2.0
+        out[s] = (Vector(loc), d)
+    P("eyes v5: forward %s, centre %s, R %s, L %s" % (np.round(f, 2), np.round(ce, 2), np.round(out["R"][0], 2), np.round(out["L"][0], 2)))
+    return out, f, lat
+
+
+def eyes(rig, ob, frames):
+    """emissive eyes recessed in dark sockets under a brow ridge, lids on bones; glow driven by head bone props."""
     obs = []
-    eye_m = mat("beast_eye", (1.0, 0.55, 0.18), 0.3, emit=(1.0, 0.55, 0.18))
-    sock_m = mat("beast_socket", (0.02, 0.015, 0.015), 0.9)
-    lid_m = mat("beast_lid", (0.42, 0.44, 0.47), 0.6)
-    # drivers: emission strength = 30 * eye_glow ; colour toward warm-gold with eye_warm
+    eye_m = bpy.data.materials.get("beast_eye") or mat("beast_eye", (1.0, 0.55, 0.18), 0.3, emit=(1.0, 0.55, 0.18))
+    sock_m = bpy.data.materials.get("beast_socket") or mat("beast_socket", (0.02, 0.015, 0.015), 0.9)
+    lid_m = bpy.data.materials.get("beast_lid") or mat("beast_lid", (0.42, 0.44, 0.47), 0.6)
+    brow_m = bpy.data.materials.get("beast_brow") or mat("beast_brow", (0.27, 0.29, 0.33), 0.65)
     nt = eye_m.node_tree; b = nt.nodes["Principled BSDF"]
-    fc = b.inputs["Emission Strength"].driver_add("default_value"); d = fc.driver; d.type = "SCRIPTED"
-    d.expression = "1.4 * g"
-    v = d.variables.new(); v.name = "g"; v.type = "SINGLE_PROP"
-    v.targets[0].id = rig; v.targets[0].data_path = 'pose.bones["head"]["eye_glow"]'
-    for s, p in EYES.items():
-        c = Vector(p) * H; r = EYE_R * H
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=r * 1.35, location=c - Vector((r * 0.5, 0, 0)), segments=24, ring_count=12)
-        so = bpy.context.object; so.name = "beast_socket." + s; so.data.materials.append(sock_m); so.scale.x = 0.6
+    if not (nt.animation_data and nt.animation_data.drivers):
+        fc = b.inputs["Emission Strength"].driver_add("default_value"); d_ = fc.driver; d_.type = "SCRIPTED"
+        d_.expression = "1.4 * g"
+        v = d_.variables.new(); v.name = "g"; v.type = "SINGLE_PROP"
+        v.targets[0].id = rig; v.targets[0].data_path = 'pose.bones["head"]["eye_glow"]'
+    r = EYE_R2 * H
+    up = Vector((0, 0, 1))
+    for s, (hit, d) in frames.items():
+        c = hit - d * (r * 0.55)                          # eye recessed into the skull
+        side = d.cross(up).normalized()
+        q = d.to_track_quat("Z", "Y")                     # local Z = look direction
+        # socket: dark flattened bowl behind/around the eye
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r * 1.5, location=c - d * (r * 0.35), segments=24, ring_count=12)
+        so = bpy.context.object; so.name = "beast_socket." + s; so.data.materials.append(sock_m)
+        so.rotation_mode = "QUATERNION"; so.rotation_quaternion = q; so.scale = (1.0, 0.85, 0.55)
+        # eye
         bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=c, segments=32, ring_count=16)
         eo = bpy.context.object; eo.name = "beast_eye." + s; eo.data.materials.append(eye_m)
         bpy.ops.object.shade_smooth()
-        # lid: upper hemisphere shell, parented to lid bone; open = rotated up/back
+        # brow ridge: elongated bony ridge over the socket, following the skull sideways
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=hit + up * (r * 1.1) - d * (r * 0.25), segments=24, ring_count=12)
+        bo = bpy.context.object; bo.name = "beast_brow." + s; bo.data.materials.append(brow_m)
+        bo.rotation_mode = "QUATERNION"
+        bo.rotation_quaternion = side.to_track_quat("X", "Z") @ Vector((1, 0, 0)).rotation_difference(Vector((1, 0, 0)))
+        bo.scale = (1.45, 0.6, 0.5); bpy.ops.object.shade_smooth()
+        # lid: hemisphere shell; open = folded up/back under the brow; lid bone rotates it down over the eye
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=r * 1.12)
         bmesh.ops.delete(bm, geom=[v_ for v_ in bm.verts if v_.co.z < -0.02 * r], context="VERTS")
         me = bpy.data.meshes.new("lid." + s); bm.to_mesh(me); bm.free(); me.materials.append(lid_m)
         lo = bpy.data.objects.new("beast_lid." + s, me); bpy.context.scene.collection.objects.link(lo)
         lo.location = c
-        lo.rotation_euler = (0, math.radians(-95), 0)   # open: shell tipped back over the brow
+        lo.rotation_mode = "QUATERNION"
+        lo.rotation_quaternion = (-d * 0.9 + up * 0.45).normalized().to_track_quat("Z", "Y")
         for p_ in me.polygons:
             p_.use_smooth = True
-        for o_ in (so, eo):
+        for o_ in (so, eo, bo):
             bone_parent(o_, rig, "head")
         bone_parent(lo, rig, "lid." + s)
-        obs += [so, eo, lo]
+        obs += [so, eo, bo, lo]
     return obs
+
+
+def add_lid_bones(rig, frames):
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = rig.data.edit_bones
+    for s, (hit, d) in frames.items():
+        e = eb.get("lid." + s) or eb.new("lid." + s)
+        c = hit - d * (EYE_R2 * H * 0.55)
+        e.head = c; e.tail = c + d * 0.6; e.parent = eb["head"]; e.use_deform = False
+        e.align_roll(Vector((0, 0, 1)))
+    bpy.ops.object.mode_set(mode="OBJECT")
 
 
 def bone_parent(ob, rig, bone):
@@ -380,9 +443,6 @@ def build_rig():
             e.parent = eb[par]; e.use_connect = (e.head - eb[par].tail).length < 1e-3
         e.align_roll(Vector((0, 0, 1)) if nm.startswith(("upper_arm", "forearm", "hand", "shoulder")) else Vector((1, 0, 0)))
         e.use_deform = nm != "root"
-    for s, p in EYES.items():   # lid bones: pivot at the eye, pointing forward; rotate about local X to close
-        e = eb.new("lid." + s); e.head = U(p); e.tail = U(p) + Vector((0.6, 0, 0)); e.parent = eb["head"]; e.use_deform = False
-        e.align_roll(Vector((0, 0, 1)))
     bpy.ops.object.mode_set(mode="OBJECT")
     rig.show_in_front = True
     pb = rig.pose.bones["head"]
@@ -409,7 +469,9 @@ def main():
     # jaw: keep its influence to the lower jaw region (below the mouth line, in front of the jaw pivot)
     shackles = [shackle(s, rig) for s in "RL"]
     band = bandage(ob, rig)
-    eye_obs = eyes(rig)
+    frames, _, _ = eye_frames(ob)
+    add_lid_bones(rig, frames)
+    eye_obs = eyes(rig, ob, frames)
     for m in ob.data.materials[:1]:
         bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         bsdf.inputs["Roughness"].default_value = 0.65
