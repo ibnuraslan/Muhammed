@@ -1,5 +1,5 @@
 veyr_seq01_partial.mp4 - work-in-progress cut, rebuilt automatically by 07_Animation/editor_loop.py
-updated 2026-12-20 05:22 (complete locally: 010,020,040)
+updated 2026-12-20 05:36 (complete locally: 010,020,040)
 
   010: local
   020: local
