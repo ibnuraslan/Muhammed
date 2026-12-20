@@ -47,3 +47,16 @@ Checked on the test frames and OK: no T-poses, no black frames. The walk cycle i
 foot static). The hands are the rig's mitten hands, but they read as hands, not blobs, at these sizes.
 Known, left as is: the fused-lip mouth line on the Tripo heads (character design, see 02_Characters/final/README.md).
 The brief elbow lift while Elias pockets the toy (~3 rendered frames) reads as a natural stuffing motion.
+
+Final renders (1920x1080, EEVEE 8 samples, CPU llvmpipe, one Blender process at a time)
+  030: 72 frames in 5744 s (~80 s/frame, dense crowd). All 72 checked for black frames, none; contact-sheet reviewed.
+  050: 72 frames in ~38 min (~32 s/frame). The first run was stopped by the session's 30-min background-job limit after
+       f_0105 (53 frames, all fully written). It was resumed with --frames 107-144, which gives the same frame
+       sequence, settings and output folder. The seam between 105 and 107 was checked and is continuous.
+  The PNG frames stay in review/film/frames/ (gitignored, not committed).
+
+Not adopted: midway through the 030 final, another session suggested rebuilding the set from an improved
+lower_market.py on branch claude/affectionate-volta-k95qb1 "if the full 030 render hasn't started". It had started,
+and switching would have meant restarting a ~95 min render. That set also adds its own skin-hue masking, which would
+need testing against fix 1 above. Both shots use the lower_market.py on this branch. Re-rendering on the newer set is
+a follow-up decision for the director.
