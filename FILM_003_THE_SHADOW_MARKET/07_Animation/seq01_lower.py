@@ -92,6 +92,20 @@ def desaturate(mat, sat=0.4, val=0.8):
     mat["_desat"] = 1
 
 
+def resaturate_extras(sat=0.65, val=0.85):
+    """the set / crowd extras are desaturated (sat .35) for depth; under the cold street light their skin then reads
+    lilac.  Lift every desaturation node that feeds an image texture to `sat` (060-080)."""
+    n_ = 0
+    for mat in bpy.data.materials:
+        if not mat.use_nodes: continue
+        for nd in mat.node_tree.nodes:
+            if nd.type == "HUE_SAT" and nd.inputs["Color"].is_linked and \
+                    nd.inputs["Color"].links[0].from_node.type == "TEX_IMAGE":
+                if nd.inputs["Saturation"].default_value < sat:
+                    nd.inputs["Saturation"].default_value = sat; nd.inputs["Value"].default_value = max(val, nd.inputs["Value"].default_value); n_ += 1
+    print("resaturated", n_)
+
+
 def camera(name, lens, loc, look, fstop=None, focus=None):
     cd = bpy.data.cameras.new(name); cd.lens = lens; cd.clip_start = 0.02; cd.clip_end = 3000
     o = bpy.data.objects.new(name, cd); bpy.context.scene.collection.objects.link(o)
@@ -643,7 +657,8 @@ def shot_060(sc, test):
         mara.key(Pm, f, blink_face(t, [1.2])); el.key(Pe, f, blink_face(t, [0.6, 2.4]))
     mara.finish(); el.finish()
     # Butcher: animated rig replaces the posed one, shouting at a customer with a cleaver-arm gesture
-    bu_loc = W(1, 16.5, -1.0, 0.0)
+    hide_near(W(1, 16.5, -1.0, 0.0), 0.6)
+    bu_loc = W(1, 17.0, 0.05, 0.0)               # a step forward to his counter edge, so he is inside the 24 mm frame
     hide_near(bu_loc, 0.6)
     bu = hero("butcher", 1024, (0.6, 0.78))
     place(bu, bu_loc, 180)
@@ -701,79 +716,195 @@ def shot_070(sc, test):
         P["head"] = [P["head"], ("nod", 12), ("turn", 10)]
         mara.key(P, f, blink_face(t, [1.6]))
     mara.finish()
-    light("BakeryGlowFace", "AREA", W(-1, 28.0, -1.2, 1.0), 55, (1.0, 0.58, 0.25), 0.8, target=eye)
+    gm = bpy.data.materials.get("ShopWindowGlass")       # emissive window veil: reads as a lit window from the street,
+    if gm and gm.use_nodes:                               # but as milky haze from inside the bakery -> mostly clear glass
+        for nd in gm.node_tree.nodes:
+            for nm in ("Strength", "Emission Strength"):
+                if nm in nd.inputs and not nd.inputs[nm].is_linked: nd.inputs[nm].default_value *= 0.15
+    # warm bakery key from above the loaves (shadowed) so the chin separates from the neck; soft low fill
+    light("BakeryGlowFace", "AREA", W(-1, 27.85, -1.0, eye.z + 0.62), 70, (1.0, 0.58, 0.25), 0.6, target=eye, shadow=True)
     light("StreetRimCold", "SPOT", W(-1, 27.0, 3.5, 2.6), 90, (0.45, 0.6, 1.0), 0.1, target=eye)
     for f in (1, nframes("070")):
         u = (f - 1) / (nframes("070") - 1)
         key_cam(cam, f, W(-1, 28.08 - 0.03 * u, -1.6 + 0.12 * u, 1.3), eye + Vector((0, 0, -0.03)))
 
 
+def _cam_oblique(name, lens, pos, target, fstop):
+    """camera looking from Mara's side (+X) down at the counter; image up = the baker's side (-X)"""
+    cd = bpy.data.cameras.new(name); cd.lens = lens; cd.clip_start = 0.01; cd.clip_end = 200
+    o = bpy.data.objects.new(name, cd); bpy.context.scene.collection.objects.link(o)
+    cd.dof.use_dof = True; cd.dof.aperture_fstop = fstop
+    bpy.context.scene.camera = o
+    return o
+
+
+def _aim(cam, f, pos, target, focus=None):
+    fw = (Vector(target) - Vector(pos)).normalized()
+    right = fw.cross(Vector((0, 0, 1))).normalized()
+    up = (-fw).cross(right)
+    M = Matrix((right, up, -fw)).transposed().to_4x4(); M.translation = pos
+    cam.matrix_world = M
+    cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
+    cam.data.dof.focus_distance = focus or (Vector(target) - Vector(pos)).length
+    cam.data.dof.keyframe_insert("focus_distance", frame=f)
+
+
+def _constant_all(ob):
+    A.set_constant(ob)
+    if getattr(ob.data, "shape_keys", None): A.set_constant(ob.data.shape_keys)
+
+
 def shot_080(sc, test):
-    """HAND INSERT 2, top: Mara's hand counts coins onto the counter, one by one, slower; the last one rolls away."""
+    """HAND INSERT 2, top: Mara counts coins from her cupped left palm onto the oak counter, one by one, slower each
+    time; the last one rolls away on its edge - and the Baker's flour-dusted hand slaps down flat on it.
+    The rig's mitten hands are masked out and replaced by articulated procedural hands (07_Animation/hand_lib.py)."""
+    import hand_lib as H
     frs = frames("080")
     mara = hero("mara", 2048, (0.7, 0.85))
     mloc = W(-1, 31.22, 0.42, 0.0)
     place(mara, mloc, 180)
-    cx, cy = mloc.x - 0.36, mloc.y + 0.24          # in front of her right hand, on the oak top
+    H.hide_mitten(mara.mesh, "R"); H.hide_mitten(mara.mesh, "L")
+    mara.mesh.visible_camera = False             # insert: only her hands/sleeves are in shot; the body still casts shadow
+    cx, cy = mloc.x - 0.34, mloc.y + 0.16         # counting spot in front of her, a little to the right
     zc = COUNTER_Z + 0.0011
-    coins = [bpy.data.objects[f"Coin_{k:02d}"] for k in range(1, 6)]
-    slots = [Vector((cx, cy + (k - 1.5) * 0.034, zc)) for k in range(4)]
-    roll_start = Vector((cx + 0.01, cy + 2.7 * 0.034, zc + 0.0109))
-    for cn in coins: cn.rotation_euler = (0, 0, cn.rotation_euler.z)
-    cc = Vector((cx + 0.06, cy + 0.06, COUNTER_Z))
-    cam = camera("CAM080", 50, cc + Vector((0.04, -0.02, 0.6)), cc, fstop=4.5)
-    times = [0.45, 1.1, 1.85, 2.7]        # each coin slower
-    pouch = Vector((cx + 0.2, cy - 0.12, COUNTER_Z + 0.12))
+    C = coll("Hands")
+    skin = H.skin_material("MaraHandSkin", (0.46, 0.235, 0.165))
+    cloak = H.flat_material("MaraSleeve", (0.012, 0.011, 0.014), rough=0.95, sheen=0.0)
+    SLV = (-0.03, -0.62, 0.033, 0.055)
+    rh = H.build_hand("MaraHand_R", C, poses=("relax", "pinch", "open"), skin=skin, sleeve=SLV, sleeve_mat=cloak)
+    lh = H.build_hand("MaraHand_L", C, poses=("cup", "relax"), left=True, skin=skin, sleeve=SLV, sleeve_mat=cloak)
+    bskin = H.skin_material("BakerHandSkin", (0.40, 0.165, 0.10), rough=0.55)
+    linen = H.flat_material("BakerSleeve", (0.62, 0.58, 0.50), rough=0.85, sheen=0.3)
+    bh = H.build_hand("BakerHand", C, poses=("flat", "press", "open"), scale=1.16, skin=bskin,
+                      sleeve=(-0.10, -0.85, 0.040, 0.056), sleeve_mat=linen, forearm=0.075)
+    cm = bpy.data.materials.get("CoinMetal")
+    if cm:                                       # the set's coins glow for the wide shots - kill it for the macro
+        b = cm.node_tree.nodes["Principled BSDF"]
+        b.inputs["Emission Strength"].default_value = 0.0; b.inputs["Roughness"].default_value = 0.42
+        b.inputs["Base Color"].default_value = (0.62, 0.40, 0.16, 1)
+    coins = {k: bpy.data.objects[f"Coin_{k:02d}"] for k in range(1, 6)}
+    stack = [4, 5, 3, 2, 1]                      # bottom -> top in her left palm
+    picks = [1, 2, 3, 5]                         # counted in this order; Coin_05 is the one that rolls
+    tp = [0.08, 0.72, 1.40, 2.10]                # pick from the palm
+    tq = [0.42, 1.08, 1.82, 2.52]                # set down (each one slower)
+    slots = [Vector((cx, cy + (k - 1.0) * 0.034, zc)) for k in range(3)]
+    roll0 = Vector((cx - 0.004, cy + 2.15 * 0.034, zc + 0.012 - 0.0011))    # rolls toward the Baker (-X)
+    t_slap = 3.0
+
+    def roll_dist(t):
+        u = max(0.0, t - tq[3])
+        if t >= t_slap: u = t_slap - tq[3]
+        return 0.30 * u - 0.10 * u * u
+    slap_pt = roll0 + Vector((-roll_dist(t_slap), 0, 0))
+
+    def env(x0, x1, t):
+        return A.smooth((t - x0) / max(1e-4, x1 - x0))
+    # virtual shoulders (the rig's arms are too short to reach the counter at insert scale; the long sleeves run
+    # out of frame toward them)
+    S_R = Vector((mloc.x - 0.02, mloc.y + 0.19, 1.40)); S_L = Vector((mloc.x - 0.02, mloc.y - 0.17, 1.40))
+    palmL0 = Vector((cx + 0.085, cy - 0.13, COUNTER_Z + 0.07))
+    rnd_t = [random.Random(k).uniform(-0.3, 0.3) for k in range(6)]
+    SPILL = [Vector((0.006, -0.004, 0)), Vector((-0.010, 0.010, 0)), Vector((0.012, 0.016, 0)), Vector((-0.004, 0.024, 0)),
+             Vector((0.004, 0.006, 0))]
     for f in frs:
         t = T(f)
-        P = A.stand_pose(mara, t, tired=0.3)
-        P["chest"] = [P["chest"], ("lean", 22)]; P["head"] = [P["head"], ("nod", 25)]
-        k = min(4, sum(1 for x in times if t >= x - 0.45))
-        if k < 4:
-            tgt = slots[k] + Vector((0.0, 0.0, 0.012))
-            prev = slots[k - 1] + Vector((0.01, 0, 0.03)) if k > 0 else pouch
-            u = A.smooth((t - (times[k] - 0.45)) / 0.4)
-            hand = prev.lerp(tgt, u) + Vector((0, 0, 0.02 * math.sin(math.pi * u)))
+        # ---- left hand: cupped, palm up, holding the coin stack
+        lift = 0.006 * sum(math.exp(-((t - x) / 0.12) ** 2) for x in tp)        # rises to meet each pick
+        pl = palmL0 + Vector((0, 0, lift + 0.003 * math.sin(t * 2.1)))
+        fl = pl - S_L; fl.z *= 0.25; fl = fl.normalized() + Vector((0, 0.25, 0))
+        Ml0 = H.hand_matrix(Vector((0, 0, 0)), fl, Vector((0, 0.3, -1)))
+        Ml = Ml0.copy(); Ml.translation = pl - Ml0.to_3x3() @ Vector(lh["palm"])
+        # coins lie loosely in the cupped palm (a small overlapping spill, not a neat stack)
+        top_of = lambda n: Ml @ (Vector(lh["palm"]) + SPILL[n]) + Vector((0, 0, 0.0024 * (n % 3) + 0.0055))
+        # ---- right hand: where the pinch point goes
+        k = sum(1 for x in tp if t >= x - 0.30)
+        if k == 0:
+            goal = top_of(len(stack) - 1) + Vector((0.01, 0.01, 0.05)) * (1 - env(-0.3, tp[0], t)); w = {"pinch": env(tp[0] - 0.1, tp[0], t)}
         else:
-            hand = (slots[3] + Vector((0.01, 0.0, 0.03))).lerp(roll_start + Vector((0.0, -0.015, 0.02)), A.smooth((t - 2.75) / 0.25))
-            hand = hand.lerp(slots[3] + Vector((0.07, 0.02, 0.06)), A.smooth((t - 3.15) / 0.3))
-        sh = mara.posed_point(P, "upper_arm.R")
-        P.update(mara.arm_dirs("R", sh, to_local(mara, hand), pole=Vector((0.0, -1, -0.4)), hand_dir=None))
-        mats = mara.key(P, f, blink_face(t, [1.3], {"sad": 0.5}))
-        tip = mara.ob.matrix_world @ (mats["hand.R"] @ Vector((0, mara.len["hand.R"] * 0.92, 0)))
-        for i, cn in enumerate(coins[:4]):
-            ti = times[i]
-            if t < ti - 0.45:
-                cn.location = (tip + Vector((0, 0, -0.012))) if i == k else slots[i] + Vector((0, 0, -0.5))
-            elif t < ti:
-                cn.location = tip + Vector((0, 0, -0.012))
-                cn.location.z = max(cn.location.z, zc)
+            i = k - 1
+            src = top_of(len(stack) - 1 - i)
+            dst = (slots[i] if i < 3 else roll0) + Vector((0, 0, 0.0011 if i < 3 else 0.0))
+            if t < tq[i] - 0.05:
+                u = env(tp[i] + 0.02, tq[i] - 0.05, t)
+                goal = src.lerp(dst, u) + Vector((0, 0, 0.045 * math.sin(math.pi * u)))
+                w = {"pinch": 1.0}
             else:
-                cn.location = slots[i]
-            cn.keyframe_insert("location", frame=f)
-        c5 = coins[4]
-        if t < 2.25:
-            c5.location = Vector((0, 0, -5)); c5.rotation_euler = (0, 0, 0)
-        elif t < 2.95:
-            c5.location = tip + Vector((0, 0, -0.012)); c5.location.z = max(c5.location.z, roll_start.z)
-            c5.rotation_euler = (R(90), 0, R(90)) if t > 2.75 else (0, 0, 0)
-        else:
-            u = t - 2.95
-            dist = min(0.24, 0.2 * u + 0.04 * u * u)
-            c5.location = roll_start + Vector((0.0, dist, 0))
-            wob = R(90)
-            if u > 0.35: wob = R(90) - R(min(25, 60 * (u - 0.35)))
-            c5.rotation_euler = Euler((wob, dist / 0.012, R(90)))
-            if u > 0.5:
-                fall = A.smooth((u - 0.5) / 0.12)
-                c5.location.z = lerp(roll_start.z, zc, fall); c5.rotation_euler.x = lerp(wob, 0.0, fall)
-        c5.keyframe_insert("location", frame=f); c5.keyframe_insert("rotation_euler", frame=f)
+                r = env(tq[i], tq[i] + 0.10, t)
+                w = {"pinch": 1 - r, "open": 0.55 * r}
+                if i < 3 and t < tp[i + 1]:
+                    nxt = top_of(len(stack) - 2 - i)
+                    u = env(tq[i] + 0.08, tp[i + 1], t)
+                    goal = dst.lerp(nxt, u) + Vector((0, 0, 0.04 * math.sin(math.pi * u) + 0.012 * r * (1 - u)))
+                    w = {"pinch": env(tp[i + 1] - 0.1, tp[i + 1], t), "open": 0.55 * r * (1 - u)}
+                elif i == 3:
+                    # she reaches after the rolling coin ... and flinches back when the Baker's hand comes down
+                    reach = env(tq[3] + 0.08, t_slap - 0.02, t); back = env(t_slap, t_slap + 0.18, t)
+                    goal = dst + Vector((0.01 - 0.025 * reach + 0.07 * back, 0.01 * back, 0.02 + 0.015 * reach + 0.05 * back))
+                    w = {"pinch": 0.0, "open": 0.55 + 0.35 * back}
+                else:
+                    goal = dst + Vector((0, 0, 0.02 * r))
+        pinch_l = H.pose_point(rh, w)
+        fr = goal - S_R; fr.z *= 0.8
+        M0 = H.hand_matrix(Vector((0, 0, 0)), fr, Vector((0.35, 0.45, 1.0)))
+        M = M0.copy(); M.translation = goal - M0.to_3x3() @ pinch_l
+        PIN = goal
+        # body: arms aimed at the (virtual) wrists so the shadow on the counter roughly matches
+        P = A.stand_pose(mara, t, tired=0.3)
+        P["chest"] = [P["chest"], ("lean", 16)]; P["head"] = [P["head"], ("nod", 28)]
+        for sd, wpt in (("R", M.translation), ("L", Ml.translation)):
+            sh = mara.posed_point(P, f"upper_arm.{sd}")
+            P.update(mara.arm_dirs(sd, sh, to_local(mara, wpt), pole=Vector((0.0, -1 if sd == "R" else 1, -0.4))))
+        mara.key(P, f, blink_face(t, [1.3], {"sad": 0.5}))
+        H.key_hand(rh, f, M, w)
+        H.key_hand(lh, f, Ml, {"relax": 0.15 * math.sin(t * 1.3) ** 2})
+        # ---- coins
+        for n, c in enumerate(stack):
+            if c in picks:
+                i = picks.index(c)
+                if t < tp[i]:
+                    c_loc = top_of(n) - Vector((0, 0, 0.004)); c_rot = Euler((0, 0, rnd_t[c]))
+                elif t < tq[i]:
+                    c_loc = PIN + (M.to_3x3() @ Vector((0, 0.006, -0.002)))
+                    up_u = env(tp[i] + 0.1, tq[i] - 0.1, t) if c == 5 else 0.0
+                    c_rot = Euler((R(90) * up_u, 0, rnd_t[c] * (1 - up_u)))
+                    if c != 5: c_loc.z = max(c_loc.z, zc)
+                elif c != 5:
+                    c_loc = slots[i]; c_rot = Euler((0, 0, rnd_t[c]))
+                else:
+                    dist = roll_dist(t); u = t - tq[3]
+                    c_loc = roll0 + Vector((-dist, 0, 0))
+                    wob = R(90) - R(min(12, 30 * max(0, u - 0.25)) * math.sin(u * 22))
+                    c_rot = Euler((wob, -dist / 0.012, 0))
+                    if t >= t_slap:
+                        fall = env(t_slap, t_slap + 0.05, t)
+                        c_loc.z = lerp(roll0.z, zc, fall); c_rot.x = lerp(wob, 0.0, fall); c_rot.y = lerp(c_rot.y, 0, fall)
+            else:
+                c_loc = top_of(n) - Vector((0, 0, 0.004)); c_rot = Euler((0, 0, rnd_t[c]))
+            A.key_obj(coins[c], f, loc=c_loc, rot=c_rot)
+        # ---- Baker's hand: in from across the counter, slams flat on the rolling coin
+        a_in = env(2.55, t_slap - 0.06, t); slam = env(t_slap - 0.07, t_slap, t)
+        fwd = Vector((1, -0.12, -0.08 + 0.08 * slam)).normalized()
+        Mb0 = H.hand_matrix(Vector((0, 0, 0)), fwd, Vector((0, 0, 1)))
+        palm_w = slap_pt + Vector((0, 0, 0.0035))
+        start = palm_w + Vector((-0.42, 0.05, 0.22))
+        hover = palm_w + Vector((-0.03, 0.0, 0.045))
+        pc = start.lerp(hover, a_in).lerp(palm_w, slam) + Vector((0, 0, 0.002 * math.sin(max(0, t - t_slap) * 9) * (t > t_slap)))
+        Mb = Mb0.copy(); Mb.translation = pc - Mb0.to_3x3() @ Vector(bh["palm"])
+        H.key_hand(bh, f, Mb, {"press": slam * (0.7 + 0.3 * env(t_slap, t_slap + 0.2, t)), "open": 0.3 * a_in * (1 - slam)})
     mara.finish()
-    for cn in coins: A.set_constant(cn)
-    light("CounterKey", "AREA", Vector((cx - 0.4, cy, COUNTER_Z + 1.4)), 40, (1.0, 0.65, 0.35), 0.8, target=cc, shadow=True)
-    for f in (1, nframes("080")):
-        u = (f - 1) / (nframes("080") - 1)
-        key_cam(cam, f, cc + Vector((0.04, -0.02, 0.6 - 0.04 * u)), cc + Vector((0, 0.02 * u, 0)))
+    for o in [rh, lh, bh] + list(coins.values()): _constant_all(o)
+    for o in (rh, lh, bh): o.pop("_q", None)
+    # lights: warm key over the counter (shadows ground the hands), cold street bounce from Mara's side
+    cc = Vector((cx + 0.03, cy - 0.01, COUNTER_Z))
+    light("CounterKey", "AREA", Vector((cx - 0.15, cy + 0.85, COUNTER_Z + 1.0)), 24, (1.0, 0.66, 0.38), 0.6, target=cc, shadow=True, spec=0.2)
+    light("CounterFill", "AREA", Vector((cx + 0.6, cy - 0.3, COUNTER_Z + 0.7)), 10, (0.55, 0.65, 1.0), 1.0, target=cc)
+    cam = _cam_oblique("CAM080", 40, None, None, 6.3)
+    for f in (1, 55, nframes("080")):
+        u = max(0.0, (f - 55) / (nframes("080") - 55))
+        tgt = cc + Vector((-0.06 * A.smooth(u), 0.02 * A.smooth(u), 0.0))
+        _aim(cam, f, tgt + Vector((0.07, -0.21, 0.50 - 0.02 * u)), tgt)
+    for fc in A.iter_fcurves(cam.animation_data.action):
+        for kp in fc.keyframe_points: kp.interpolation = "BEZIER"
 
 
 def shot_090(sc, test):
@@ -894,6 +1025,8 @@ if __name__ == "__main__":
         if left:
             replace_static_walkers(Crowd(), [sc.camera], frs, maxd=60, maxn=12)
     print(f"SETUP {shot} {time.time() - t0:.1f}s", flush=True)
+    if shot in ("060", "070", "080"):
+        resaturate_extras()
     if "--frames" in a:
         f0, f1 = map(int, a[a.index("--frames") + 1].split("-")); sc.frame_start, sc.frame_end = f0, f1
     if "--step" in a:
