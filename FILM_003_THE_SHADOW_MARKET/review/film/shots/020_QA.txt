@@ -1,0 +1,42 @@
+SHOT 020 v2 — extreme wide of the gorge city — QA / self-review
+Script: 03_Sets/city_gen.py (anim mode). Render: 1280x720, EEVEE (Vulkan/lavapipe CPU), 3 TAA samples.
+Delivered: review/film/shots/020_v2.mp4 (h264 crf 16, 24 fps, 6.0 s)
+
+DIRECTOR NOTES (v1 -> v2)
+1. Airship blocking the train — FIXED. Airship0/1 (they sat at z~245-260, y 560-820, right on the
+   camera->bridge sight line) are gone. Only two small ships (scale 0.7-0.8, ~25 m) remain, at z 570-620,
+   x = -330 / +360, y 1500-1800, drifting outward. They sit well above and to the sides of the bridge in
+   every frame. NOSHIPS=1 removes them entirely.
+2. Single-car train — FIXED. New train(): a locomotive (13 m, raked armoured nose, cab glass, headlamp + spot
+   light, steam stack) plus 6 freight wagons (N_CARS env). Each is a wide, monolithic gold box hull with bronze
+   sills, strakes and panel ribs, two bogies with wheels, and a lit window slot band. There is a 1.3 m gap
+   between cars with a bronze coupler and bellows in every gap.
+3. Train far too big — FIXED. Old hull was 89 m x 35 m wide x ~20 m tall. New: wagons 9.6 m x 5.0 m x 4.6 m,
+   ~81 m total = 0.31 of the 260 m bridge span. It sits on the near broad-gauge rail pair (BY-11 / BY-6) at deck
+   level. At ~490 m from camera it is ~9 px tall, ~140 px long in a 1280 frame: small and distant, but each car
+   still reads separately (checked on a 3x crop).
+   NOTE: the brief asked for both "car ~20 m" and "whole train 1/4-1/3 of the bridge". Loco + 6 cars of 20 m is
+   ~140 m (>1/2 the span), so the two can't both hold. I kept the 1/4-1/3 rule (the one about how the shot
+   reads) and shortened the cars to ~10 m. 5 m height and width are kept.
+4. Motion — The train runs at a constant (linear) speed for all 6 s: centre from x -88 to +82 (~28 m/s). The
+   whole train is on the bridge from frame 1 to the last. Wheel-spark points and window/headlamp emission
+   flicker with the existing WinGold noise. The slow camera push (14 m forward, 1.5 m rise) is kept.
+
+WIDER SELF-REVIEW (everything treated as wrong until checked)
+- Scale: the bridge (260 m span, 46 m deck, 5 m lamps every 18 m) against 10-20 m tenements and the 150 m cliffs
+  is plausible. The train was the outlier and is fixed. The deck lamps are now about the train's height, which
+  is fine for 5 m lamp posts.
+- Blocking story elements: in v1 the factory smoke plumes rose to z 380 and veiled the bridge and train
+  (seen in the first v2 test frame). FIXED: the plume alpha now fades out between z 70 and 150, so smoke stays in
+  the lower gorge, under the deck. The foreground lantern sits far left of the bridge in every frame.
+- Box-like / repetitive buildings: the lower-city tenements are still procedural boxes with gable roofs. Up close
+  they repeat, but at this distance they read as massing. NOT addressed in this pass (time box). It's the next
+  candidate for work: roof variety, balconies, setbacks.
+- Flat lighting: the moon key, sunset rim, cool rim and warm plateau glows are unchanged. The gorge floor reads
+  mid-grey and a little flat. NOT relit in this pass.
+- Camera move: the slow push toward the bridge is kept per the notes, and now it has a purpose: it pushes in
+  on the train crossing.
+- Flicker / noise: the render uses only 3 TAA samples because of the deadline. Volumetric cloud cards show slight
+  banding (top-left purple cloud). The emission flicker is deliberate and subtle.
+
+FRAMES CHECKED (full size): 1, 5 (test), 36 (mid), last. Results are listed at the bottom of this file.

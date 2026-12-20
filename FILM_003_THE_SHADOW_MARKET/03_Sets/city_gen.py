@@ -93,7 +93,7 @@ Y0, Y1 = -200.0, 1700.0
 BY = 300.0          # railway bridge / viaduct axis
 CAM = (-20.0, -170.0, 60.0)
 PALACE_SITES = []   # (x, y, r) footprints the street grid keeps clear
-FPS, NF = 12, 72
+FPS = int(os.environ.get("FPS", "12")); NF = FPS * 6
 
 
 def river_x(y):
@@ -745,40 +745,58 @@ def bridge(B, W):
 
 
 def train(coll, M, BY, BZ):
-    """Mega-train (ref_train_megaship): ONE monolithic armoured hull lofted from superellipse sections, ~1/3 of the bridge
-    span; long tapered nose, blunt tail, bronze skirt, panel-line bands, gold trim strakes, continuous lit window band."""
-    B = Batch(); W = Batch(); G = Batch()
-    L = 66.0; NX, NA = 48, 28
-    def prof(t):            # t 0 (tail) .. 1 (nose): half-width, height scale
-        if t > 0.72: k = (1 - t) / 0.28; return 13 * math.sqrt(max(0.0, k)) ** 0.9, max(0.15, k ** 0.7)
-        if t < 0.08: k = t / 0.08; return 13 * (0.75 + 0.25 * k), 0.8 + 0.2 * k
-        return 13.0, 1.0
-    vs = []; fs = []
-    for i in range(NX + 1):
-        t = i / NX; x = -L / 2 + t * L; hw, hs = prof(t)
-        for a in range(NA):
-            th = 2 * math.pi * a / NA; c, sn = math.cos(th), math.sin(th)
-            yy = hw * math.copysign(abs(c) ** 0.5, c); zz = 8.5 * hs * math.copysign(abs(sn) ** 0.55, sn)
-            vs.append((x, yy, 6 + max(zz, -3.0)))
-        if i:
-            for a in range(NA):
-                b0 = (i - 1) * NA; b1 = i * NA
-                fs.append((b0 + a, b0 + (a + 1) % NA, b1 + (a + 1) % NA, b1 + a))
-    fs.append(tuple(range(NA - 1, -1, -1))); fs.append(tuple(NX * NA + a for a in range(NA)))
-    B.add(vs, fs)
-    G.box((-4, 0, 2.2), (L * 0.82, 27, 3.6))                                                     # armoured skirt
-    for q in range(-4, 4):                                                                         # panel-line bands
-        G.box((q * 6.5, 0, 6.2), (0.35, 26.4, 17.2))
-    for sy in (-1, 1):
-        W.box((-6, sy * 13.0, 9.0), (L * 0.6, 0.12, 1.3))                                         # window band
-        G.box((-6, sy * 13.05, 7.6), (L * 0.66, 0.2, 0.35)); G.box((-6, sy * 13.05, 10.4), (L * 0.66, 0.2, 0.35))
-    W.box((L / 2 - 9, 0, 12.6), (4, 14, 0.4), (0, -14, 0))                                         # cockpit slit
-    W.sphere((L / 2 - 1, 0, 6), 1.2, seg=10, rings=6)                                              # headlamp
-    body = B.finish("MegaTrain", M["gold"], coll, smooth=True)
-    w = W.finish("MegaTrainWindows", M["win_lit"], coll); w.parent = body
-    g = G.finish("MegaTrainSkirts", M["bronze"], coll); g.parent = body
-    body.scale = (1.35, 1.35, 1.35)
-    body.location = (-70, BY, BZ + 1.2)
+    """Gold freight train at true scale (director notes 020 v2): one wide, heavy, monolithic-style design, but a locomotive
+    plus N_CARS separate wagons with visible gaps and couplers. Car ~10 m x 5 m wide x 4.6 m tall on bogies; whole train
+    ~80 m, about 0.3 of the 260 m bridge span, running on the near broad-gauge pair (rails BY-11 / BY-6)."""
+    B = Batch(); W = Batch(); G = Batch(); S = Batch()
+    n_cars = int(os.environ.get("N_CARS", "6"))
+    CL, CW, CH, GAP = 9.6, 5.0, 4.6, 1.3
+    LL = 13.0
+    z0 = 1.0                                                        # body floor above rail (bogies below)
+    def wagon(x0, L, loco=False):
+        cx = x0 + L / 2
+        B.box((cx, 0, z0 + CH / 2), (L, CW, CH))                                     # monolithic gold hull
+        B.box((cx, 0, z0 + CH + 0.25), (L - 0.8, CW - 0.6, 0.5))                       # roof step
+        G.box((cx, 0, z0 + 0.35), (L + 0.1, CW + 0.15, 0.7))                           # bronze sill
+        G.box((cx, 0, z0 + CH - 0.3), (L + 0.1, CW + 0.12, 0.25))                      # top strake
+        for q in range(1, int(L // 2.4)):                                             # panel ribs
+            G.box((x0 + q * L / int(L // 2.4), 0, z0 + CH / 2), (0.18, CW + 0.1, CH - 0.8))
+        for bx in (x0 + 1.8, x0 + L - 1.8):                                           # bogies + wheels
+            G.box((bx, 0, 0.55), (2.6, CW - 0.6, 0.6))
+            for wx in (bx - 0.75, bx + 0.75):
+                for sy in (-1, 1): G.cyl((wx, sy * 2.2, 0.5), 0.5, 0.25, (90, 0, 0), seg=8)
+        nw = int(L // 1.6)
+        for sy in (-1, 1):                                                             # lit window slots
+            for q in range(nw):
+                W.box((x0 + 0.9 + q * (L - 1.8) / max(1, nw - 1), sy * (CW / 2 + 0.03), z0 + CH * 0.62), (0.7, 0.06, 0.8))
+    x = 0.0
+    starts = []
+    for i in range(n_cars):                                         # wagons tail -> head, loco last (front, +X)
+        wagon(x, CL); starts.append(x); x += CL + GAP
+    lx = x
+    wagon(lx, LL, loco=True)
+    B.box((lx + LL + 1.2, 0, z0 + CH * 0.42), (2.4, CW - 0.4, CH * 0.84), (0, 18, 0))  # raked armoured nose
+    G.box((lx + LL + 2.2, 0, 0.7), (1.6, CW, 0.5))                                       # cow-catcher
+    W.box((lx + LL - 0.6, 0, z0 + CH * 0.8), (0.3, CW - 1.2, 0.7))                       # cab glass
+    W.sphere((lx + LL + 2.3, 0, z0 + 1.4), 0.45, seg=10, rings=6)                         # headlamp
+    G.cyl((lx + 3.0, 0, z0 + CH + 1.0), 0.6, 1.6, seg=10)                                 # steam stack
+    for i in range(n_cars):                                         # couplers + bellows across each gap
+        gx = starts[i] + CL + GAP / 2
+        G.box((gx, 0, z0 + 0.5), (GAP + 0.4, 0.35, 0.35))
+        G.box((gx, 0, z0 + 0.5), (0.5, 0.7, 0.6))
+    total = lx + LL + 3.0
+    for k in range(10):                                             # wheel sparks (flicker via WinGold noise)
+        S.sphere((rnd.uniform(0, total), rnd.choice((-2.4, 2.4)), 0.25), 0.12, seg=6, rings=4)
+    off = Matrix.Translation((-total / 2, 0, 0))
+    body = B.finish("FreightTrain", M["gold"], coll)
+    w = W.finish("FreightTrainWindows", M["win_lit"], coll); w.parent = body
+    g = G.finish("FreightTrainRunningGear", M["bronze"], coll); g.parent = body
+    sp = S.finish("FreightTrainSparks", flat("TrainSparks", (1.0, 0.75, 0.35), 25.0), coll); sp.parent = body
+    for o in (body, w, g, sp): o.data.transform(off)
+    hl = bpy.data.lights.new("TrainHeadlamp", "SPOT"); hl.energy = 2.0e4; hl.color = (1.0, 0.85, 0.6); hl.spot_size = R(40); hl.use_shadow = False
+    ho = bpy.data.objects.new("TrainHeadlamp", hl); coll.objects.link(ho); ho.parent = body
+    ho.location = (total / 2, 0, z0 + 1.4); ho.rotation_euler = (0, R(90), 0)
+    body.location = (float(os.environ.get("TRAIN_X0", "-88")), BY - 8.5, BZ + 1.6)
     return body
 
 
@@ -868,7 +886,8 @@ def painted_smoke(coll, chim):
     df = n.new("ShaderNodeMath"); df.operation = "SUBTRACT"; l.new(off.outputs[0], df.inputs[0]); l.new(ln.outputs["Value"], df.inputs[1])
     a = n.new("ShaderNodeMapRange"); a.inputs["From Min"].default_value = 0.0; a.inputs["From Max"].default_value = 0.12; l.new(df.outputs[0], a.inputs["Value"])
     sz = n.new("ShaderNodeSeparateXYZ"); l.new(geo.outputs["Position"], sz.inputs[0])
-    hf = n.new("ShaderNodeMapRange"); hf.inputs["From Min"].default_value = 380; hf.inputs["From Max"].default_value = 180; l.new(sz.outputs[2], hf.inputs["Value"])
+    hf = n.new("ShaderNodeMapRange"); hf.inputs["From Min"].default_value = 150; hf.inputs["From Max"].default_value = 70;   # 020 v2: plumes die out below the bridge deck (z~158) so they never veil the train
+    l.new(sz.outputs[2], hf.inputs["Value"])
     al = n.new("ShaderNodeMath"); al.operation = "MULTIPLY"; l.new(a.outputs[0], al.inputs[0]); l.new(hf.outputs[0], al.inputs[1])
     al2 = n.new("ShaderNodeMath"); al2.operation = "MULTIPLY"; al2.inputs[1].default_value = 0.85; l.new(al.outputs[0], al2.inputs[0])
     cr = n.new("ShaderNodeMapRange"); cr.inputs["From Min"].default_value = 45; cr.inputs["From Max"].default_value = 110; l.new(sz.outputs[2], cr.inputs["Value"])
@@ -985,7 +1004,7 @@ def linear_all():
 def animate(sc, cam, trn, ships, cabins, smokes, mists, M):
     sc.frame_start, sc.frame_end = 1, NF; sc.render.fps = FPS
     key(cam, 1, location=cam.location.copy()); key(cam, NF, location=cam.location + Vector((1.5, 14, 1.5)))
-    key(trn, 1, location=trn.location.copy()); key(trn, NF, location=trn.location + Vector((60, 0, 0)))
+    key(trn, 1, location=trn.location.copy()); key(trn, NF, location=trn.location + Vector((float(os.environ.get("TRAIN_DX", "170")), 0, 0)))
     for o, dv in ships:
         key(o, 1, location=o.location.copy()); key(o, NF, location=o.location + Vector(dv))
     for co, bot, top, i in cabins:
@@ -1012,7 +1031,7 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     setup_look(sc, ink=False)
-    sc.render.resolution_x, sc.render.resolution_y = 960, 540
+    sc.render.resolution_x, sc.render.resolution_y = map(int, os.environ.get("RES", "960x540").split("x"))
     e = sc.eevee
     for k, v in (("taa_render_samples", int(os.environ.get("SAMPLES", "16"))), ("use_gtao", True), ("volumetric_tile_size", os.environ.get("VTILE", "8")), ("volumetric_samples", 32),
                  ("volumetric_end", 4000.0), ("use_volumetric_shadows", False), ("use_shadows", True)):
@@ -1062,9 +1081,11 @@ def build():
     sky_and_mountains(Cg, M)
 
     trn = train(Cm, M, BY, BZ)
-    ships = [(airship(Cm, M, "Airship0", (75, 560, TOP + 95), 2.0), (18, 6, 0)),
-             (airship(Cm, M, "Airship1", (130, 820, TOP + 110), 2.2), (-15, -4, 2)),
-             (airship(Cm, M, "Airship2", (-200, 1300, TOP + 150), 1.1), (12, 0, 0))]
+    # director 020 v2: no airship may cross the bridge / train. Only two small, distant ships high in the sky, far to the
+    # sides, drifting outward (away from the bridge line).
+    ships = [] if os.environ.get("NOSHIPS") else [
+        (airship(Cm, M, "Airship0", (-330, 1500, TOP + 420), 0.8), (-10, 0, 0)),
+        (airship(Cm, M, "Airship1", (360, 1800, TOP + 470), 0.7), (10, 0, 0))]
     for o, _ in ships: o.rotation_euler.z = R(rnd.uniform(-25, 25))
     cabins = lifts(Cm, M)
     smokes = painted_smoke(Ca, chim)
@@ -1150,10 +1171,11 @@ if __name__ == "__main__":
         sc.render.filepath = os.path.join(OUT, f"city_ews_{ver}.png")
         bpy.ops.render.render(write_still=True)
     else:
-        fr = os.path.join(FILM, "review", "sets_final", "_city_frames", "f_")
+        fr = os.path.join(os.environ.get("FRAMEDIR") or os.path.join(FILM, "review", "sets_final", "_city_frames"), "f_")
         os.makedirs(os.path.dirname(fr), exist_ok=True)
         sc.render.filepath = fr; sc.render.image_settings.file_format = "PNG"
         sc.render.use_overwrite = False; sc.render.use_placeholder = True   # resumable: rerun skips finished frames
         if os.environ.get("FRAMES"): sc.frame_start, sc.frame_end = map(int, os.environ["FRAMES"].split("-"))
+        sc.frame_step = int(os.environ.get("STEP", "1"))
         bpy.ops.render.render(animation=True)
     print("DONE", mode, round(time.time() - t, 1))
