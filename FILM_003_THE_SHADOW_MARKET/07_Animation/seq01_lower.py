@@ -1,6 +1,6 @@
 """VEYR seq01 — animated Lower City shots 030-100 on the procedural lower_market set.
 
-    blender -b -P 07_Animation/seq01_lower.py -- <shot> [--test] [--frames a-b] [--pct N] [--samples N]
+    blender -b -P 07_Animation/seq01_lower.py -- <shot> [--test] [--frames a-b] [--step N] [--pct N] [--samples N] [--res 1920x1080]
 
 Opens 03_Sets/lower_market.blend (build it first: blender -b -P 03_Sets/lower_market.py), replaces the static mid-stride
 extras with walking ones (procedural walk, real foot plants), adds idle motion to the posed extras, loads the hero rigs
@@ -48,10 +48,10 @@ def open_set():
     return sc
 
 
-def render_setup(sc, shot, samples=8, pct=100):
+def render_setup(sc, shot, samples=8, pct=100, res=(1280, 720)):
     sc.render.fps = FPS
     sc.frame_start = 1; sc.frame_end = nframes(shot); sc.frame_step = A.STEP
-    sc.render.resolution_x, sc.render.resolution_y = 1280, 720; sc.render.resolution_percentage = pct
+    sc.render.resolution_x, sc.render.resolution_y = res; sc.render.resolution_percentage = pct
     e = sc.eevee
     e.taa_render_samples = samples
     try: e.volumetric_samples = 24
@@ -90,6 +90,122 @@ def desaturate(mat, sat=0.4, val=0.8):
                 hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val
                 ts = lk.to_socket; nt.links.new(n.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs[0], ts)
     mat["_desat"] = 1
+
+
+def _sock(socks, ident):
+    return next(x for x in socks if x.identifier == ident)
+
+
+def _skin_mask(nt, src):
+    """1 on skin-coloured texels (warm hue, mid saturation, bright) of image socket src, else 0"""
+    sep = nt.nodes.new("ShaderNodeSeparateColor"); sep.mode = "HSV"; nt.links.new(src, sep.inputs[0])
+    def m(op, a, b=None, v=None):
+        n = nt.nodes.new("ShaderNodeMath"); n.operation = op
+        nt.links.new(a, n.inputs[0])
+        if b is not None: nt.links.new(b, n.inputs[1])
+        else: n.inputs[1].default_value = v
+        return n.outputs[0]
+    h, s, v = sep.outputs[0], sep.outputs[1], sep.outputs[2]
+    # thresholds are in LINEAR texture space (measured on the 02_Characters albedos: skin H .02-.04, S .80-.92, V > .5;
+    # brown leather/cloth has the same hue but V < .3)
+    hm = m("MAXIMUM", m("LESS_THAN", h, v=0.07), m("GREATER_THAN", h, v=0.98))
+    sm = m("MULTIPLY", m("GREATER_THAN", s, v=0.68), m("LESS_THAN", s, v=0.96))
+    return m("MULTIPLY", m("MULTIPLY", hm, sm), m("GREATER_THAN", v, v=0.4))
+
+
+def protect_skin(mat, sat=0.9, val=0.92):
+    """render-node fix (purple skin): the character paint shader multiplies the albedo by a 3-band toon ramp whose
+    shadow (0.26,0.25,0.5) and mid (0.72,0.66,0.78) tints are blue-violet/lilac; on top, the crowd 'grey tide'
+    desaturation (sat 0.35) greyed the salmon skin. In the moonlit street every face and hand read mauve/purple.
+    Skin texels only (mask from the albedo) now get a gentle desaturation and warm shadow/mid tints of the same
+    luminance; clothing keeps the cold palette and the grey-tide desaturation."""
+    if not mat or not mat.node_tree or mat.get("_skin"): return False
+    nt = mat.node_tree
+    texs = [n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image]
+    if not texs: return False
+    src = texs[0].outputs["Color"]
+    mask = _skin_mask(nt, src)
+    # 1) desaturation: skin bypasses the grey-tide HueSat nodes
+    for hs in [n for n in nt.nodes if n.type == "HUE_SAT"]:
+        if hs.inputs["Saturation"].default_value > 0.99 or not hs.inputs["Color"].is_linked: continue
+        if hs.inputs["Color"].links[0].from_socket != src: continue
+        outs = [lk.to_socket for lk in hs.outputs[0].links]
+        sk = nt.nodes.new("ShaderNodeHueSaturation"); sk.inputs["Saturation"].default_value = sat; sk.inputs["Value"].default_value = val
+        nt.links.new(src, sk.inputs["Color"])
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"
+        nt.links.new(mask, _sock(mx.inputs, "Factor_Float")); nt.links.new(hs.outputs[0], _sock(mx.inputs, "A_Color"))
+        nt.links.new(sk.outputs[0], _sock(mx.inputs, "B_Color"))
+        for ts in outs: nt.links.new(_sock(mx.outputs, "Result_Color"), ts)
+    # 2) toon ramp: cold multiply tints (B channel dominant) -> warm tint of equal luminance on skin
+    n_t = 0
+    for n in list(nt.nodes):
+        if n.type != "MIX" or n.data_type != "RGBA" or n.blend_type != "MULTIPLY": continue
+        a_in, b_in = _sock(n.inputs, "A_Color"), _sock(n.inputs, "B_Color")
+        if b_in.is_linked or not a_in.is_linked: continue
+        if a_in.links[0].from_node.type not in ("HUE_SAT", "MIX", "TEX_IMAGE"): continue
+        r, g, b, _ = b_in.default_value
+        if b < max(r, g) + 0.05: continue
+        lum = (r + g + b) / 3
+        warm = (min(1.0, lum * 1.22), lum * 1.0, lum * 0.86, 1.0)
+        tm = nt.nodes.new("ShaderNodeMix"); tm.data_type = "RGBA"
+        _sock(tm.inputs, "A_Color").default_value = (r, g, b, 1.0); _sock(tm.inputs, "B_Color").default_value = warm
+        nt.links.new(mask, _sock(tm.inputs, "Factor_Float")); nt.links.new(_sock(tm.outputs, "Result_Color"), b_in)
+        n_t += 1
+    mat["_skin"] = 1
+    return n_t > 0
+
+
+def protect_skin_all():
+    n = 0
+    for mat in bpy.data.materials:
+        if "_paint" in mat.name and not mat.get("_skin"):
+            n += bool(protect_skin(mat))
+    print("skin-protected materials", n)
+
+
+def walk_ankles(rig, t, speed=1.0, stride=None, phase=0.0):
+    """ankle targets (armature space) and stance flags of A.walk_pose at time t (same maths, start=0)"""
+    H = rig.H
+    stride = stride or 0.36 * H
+    period = 2 * stride / speed; v = 2 * stride / period
+    tt = t + phase * period
+    out = {}
+    for s, off in (("L", 0.0), ("R", 0.5)):
+        c = tt / period + off; k = math.floor(c); f = c - k
+        plant = lambda kk: v * period * (kk - off) - v * phase * period + 0.3 * stride * 2
+        ank = rig.ankle[s]
+        fz = ank.z
+        if f < 0.6:
+            fx = plant(k); stance = True
+        else:
+            uu = (f - 0.6) / 0.4
+            fx = A.lerp(plant(k), plant(k + 1), A.smooth(uu)); stance = False
+            fz = ank.z + 0.09 * H * 0.55 * math.sin(math.pi * uu) ** 1.2
+        out[s] = (Vector((fx + ank.x, ank.y, fz)), stance)
+    return out
+
+
+def settle_stop(rig, P, t, stop, speed, offs, dur=0.55, phase=0.0):
+    """render-node fix (sliding/popping feet): when a walker stops, the stance foot stays planted where it was and the
+    other foot takes one small lifted step beside it, while the root eases over; previously both feet snapped from
+    mid-stride to a fixed stance in a single frame. Sets P['@root'].x and the leg chains; returns the root x."""
+    _, x0 = A.walk_pose(rig, stop, speed=speed, phase=phase)
+    S0 = walk_ankles(rig, stop, speed, phase=phase)
+    st = "L" if S0["L"][1] and (not S0["R"][1] or S0["L"][0].x > S0["R"][0].x) else "R"
+    xb = S0[st][0].x - rig.ankle[st].x - offs[st]
+    u = A.smooth((t - stop) / dur)
+    xr = A.lerp(x0, xb, A.smooth((t - stop + 0.08) / dur))
+    P["@root"] = Vector((xr, P["@root"].y, P["@root"].z))
+    for s in "LR":
+        fin = rig.ankle[s] + Vector((xb + offs[s], 0, 0))
+        if s == st:
+            ank = Vector((S0[s][0].x, fin.y, fin.z))
+        else:
+            ank = S0[s][0].lerp(fin, u)
+            airborne = S0[s][0].z > fin.z + 0.01          # cut mid-swing: carry its height down, no second lift
+            ank.z = A.lerp(S0[s][0].z, fin.z, u) + (0.0 if airborne else 0.05 * rig.H * math.sin(math.pi * u))
+        P.update(rig.leg_dirs(s, rig.hipj[s] + P["@root"], ank))
+    return xr
 
 
 def camera(name, lens, loc, look, fstop=None, focus=None):
@@ -348,9 +464,7 @@ def shot_030(sc, test):
         else:
             P0, x = A.walk_pose(mara, stop, speed=1.05, tired=0.55)
             P = A.stand_pose(mara, t, tired=0.6, breathe=1.6)
-            P["@root"] = Vector((x, 0, P["@root"].z))
-            for s in "LR":
-                P.update(mara.leg_dirs(s, mara.hipj[s] + P["@root"], mara.ankle[s] + Vector((x + (0.12 if s == "L" else -0.1), 0, 0))))
+            settle_stop(mara, P, t, stop, 1.05, {"L": 0.12, "R": -0.1})
             # scanning: head turns left, then right, then a tired exhale (shoulders drop)
             u = t - stop
             turn = 38 * math.sin(min(u / 2.2, 1) * math.pi * 1.5) if u < 2.2 else -38 + 30 * A.smooth((u - 2.2) / 0.8)
@@ -527,12 +641,16 @@ def shot_050(sc, test):
             P["spine"] = (0.15 - 0.1 * look, 0, 1); P["chest"] = (0.25 - 0.2 * look, 0, 1)
             P["neck"] = (0.5 - 0.45 * look, 0, 0.8 + 0.2 * look)
             P["head"] = [(0.75 - 0.72 * look, 0, 0.6 + 0.4 * look), ("turn", 38 * look)]
-            # hands: toy in the lap, then the left hand slips it into the coat pocket
-            pocket = A.smooth((t - 2.5) / 0.45)
+            # hands: tinkering with the toy ON his workbench crate (top z~0.62, spans 0..0.6 m in front of him) -- render
+            # fix: in the lap the crate hid hands + toy for the whole push-in -- then the left hand draws it back off the
+            # crate and down into the coat pocket (back first, then down, so it never passes through the crate)
+            back = A.smooth((t - 2.5) / 0.22); down = A.smooth((t - 2.68) / 0.3)
             shL = el.posed_point(P, "upper_arm.L"); shR = el.posed_point(P, "upper_arm.R")
-            lap = Vector((0.26, 0.0, 0.36))
-            P.update(el.arm_dirs("L", shL, lap.lerp(Vector((0.06, 0.15, 0.25)), pocket) + Vector((0, 0.03, 0)), pole=Vector((-0.3, 1, -1))))
-            P.update(el.arm_dirs("R", shR, lap + Vector((0.0, -0.04, 0.01)) if pocket < 0.5 else shR + Vector((0.08, -0.06, -0.3)), pole=Vector((-0.3, -1, -1))))
+            lap = Vector((0.25, 0.0, 0.655)) + Vector((0.015 * math.sin(t * 7.1), 0.01 * math.sin(t * 5.3), 0.008 * math.sin(t * 9.0))) * (1 - look)
+            tL = lap.lerp(Vector((0.1, 0.12, 0.64)), back).lerp(Vector((0.06, 0.15, 0.25)), down) + Vector((0, 0.03, 0))
+            tR = (lap + Vector((0.0, -0.06, 0.005))).lerp(Vector((0.0, -0.12, 0.66)), back).lerp(shR + Vector((-0.02, -0.08, -0.3)), down)
+            P.update(el.arm_dirs("L", shL, tL, pole=Vector((-0.4, 0.5, -1))))
+            P.update(el.arm_dirs("R", shR, tR, pole=Vector((-0.3, -1, -1))))
             if t > stand_t:            # scramble up, turning toward her
                 u = A.smooth((t - stand_t) / (run_t0 - stand_t))
                 P["@root"] = Vector((0.05 * u, 0, -0.22 * (1 - u)))
@@ -554,10 +672,13 @@ def shot_050(sc, test):
             else:
                 v = A.smooth((u - run_dur) / 0.45)
                 P = A.base_pose(el, 0.0)
-                P["@root"] = Vector((dist + 0.2 * v, 0, 0.5 * v))
+                # render fix (hug): lifted less and offset to one side so his head goes over her shoulder instead of
+                # into her face/bun; arms wrap round her neck at shoulder height (they used to point up over her head)
+                P["@root"] = Vector((dist + 0.08 * v, 0.14 * v, 0.34 * v))
                 for sd in "LR":
-                    P[f"upper_arm.{sd}"] = Vector((0.05, 0.22 * A.sg(sd), -1)).lerp(Vector((0.7, 0.4 * A.sg(sd), 0.6)), v)
-                    P[f"forearm.{sd}"] = Vector((0.18, 0.1 * A.sg(sd), -1)).lerp(Vector((0.4, -1 * A.sg(sd), 0.3)), v)
+                    P[f"upper_arm.{sd}"] = Vector((0.05, 0.22 * A.sg(sd), -1)).lerp(Vector((0.85, 0.3 * A.sg(sd), 0.12)), v)
+                    P[f"forearm.{sd}"] = Vector((0.18, 0.1 * A.sg(sd), -1)).lerp(Vector((0.3, -1 * A.sg(sd), 0.05)), v)
+                    P[f"hand.{sd}"] = P[f"forearm.{sd}"]
                     P[f"thigh.{sd}"] = Vector((0, 0.03 * A.sg(sd), -1)).lerp(Vector((0.45, 0.12 * A.sg(sd), -1)), v)
                     P[f"shin.{sd}"] = Vector((0, 0, -1)).lerp(Vector((-0.5, 0, -1)), v)
                 P["head"] = [(0.25 * v, 0, 1), ("turn", -25 * v)]
@@ -580,8 +701,8 @@ def shot_050(sc, test):
             lift = A.smooth((u - (run_t0 + run_dur - m_walk) - 0.05) / 0.45)
             crouch = A.smooth((u - 0.2) / 0.4) * (1 - lift * 0.85)
             P["@root"] = Vector((x, 0, -0.2 * crouch))
+            settle_stop(mara, P, t, m_walk, 1.0, {"L": 0.16, "R": -0.12})
             for sd in "LR":
-                P.update(mara.leg_dirs(sd, mara.hipj[sd] + P["@root"], mara.ankle[sd] + Vector((x + (0.16 if sd == "L" else -0.12), 0, 0))))
                 op = A.smooth((u - 0.1) / 0.4)
                 P[f"upper_arm.{sd}"] = Vector((0.05, 0.22 * A.sg(sd), -1)).lerp(Vector((0.6, 0.55 * A.sg(sd), -0.45)), op).lerp(Vector((0.7, 0.35 * A.sg(sd), 0.05)), lift)
                 P[f"forearm.{sd}"] = Vector((0.18, 0.1 * A.sg(sd), -1)).lerp(Vector((0.8, 0.35 * A.sg(sd), -0.1)), op).lerp(Vector((0.3, -1 * A.sg(sd), 0.2)), lift)
@@ -880,9 +1001,10 @@ if __name__ == "__main__":
     test = "--test" in a
     pct = int(a[a.index("--pct") + 1]) if "--pct" in a else 100
     samples = int(a[a.index("--samples") + 1]) if "--samples" in a else 8
+    res = tuple(map(int, a[a.index("--res") + 1].split("x"))) if "--res" in a else (1280, 720)
     t0 = time.time()
     sc = open_set()
-    render_setup(sc, shot, samples, pct)
+    render_setup(sc, shot, samples, pct, res)
     frs = list(frames(shot))
     animate_idle_extras(frs)
     atmosphere(shot)
@@ -893,6 +1015,7 @@ if __name__ == "__main__":
                 and in_view(sc.camera, o.location + Vector((0, 0, 1.0)), 0.3, 60)]
         if left:
             replace_static_walkers(Crowd(), [sc.camera], frs, maxd=60, maxn=12)
+    protect_skin_all()
     print(f"SETUP {shot} {time.time() - t0:.1f}s", flush=True)
     if "--frames" in a:
         f0, f1 = map(int, a[a.index("--frames") + 1].split("-")); sc.frame_start, sc.frame_end = f0, f1

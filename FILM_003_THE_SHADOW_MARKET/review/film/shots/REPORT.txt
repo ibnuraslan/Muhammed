@@ -1,0 +1,49 @@
+VEYR seq01 — render node A: shots 030 + 050 (final quality)
+===========================================================
+
+Deliverables
+  030.mp4  WS through the foundry gate — the grey tide pours out, Mara stops and scans   (6.0 s)
+  050.mp4  MCU push + pan — Elias sees Mara, pockets the toy, runs into her coat, she lifts him   (6.0 s)
+  Both: 1920x1080, H.264 (libx264, crf 16, yuv420p), 24 fps. Animation is keyed and rendered on twos
+  (frames 1,3,5,...,143), and each rendered frame is held for 2 frames in the encode so the timing matches.
+
+How they were made
+  Blender 5.0.1 (CPU; EEVEE through Mesa llvmpipe, since EEVEE needs an EGL context and the box has no GPU)
+  TEXMAX=1024 blender -b -P FILM_003_THE_SHADOW_MARKET/03_Sets/lower_market.py                 (set, 185 s build)
+  blender -b -P 07_Animation/seq01_lower.py -- <shot> --samples 8 --res 1920x1080               (render_queue settings)
+  Carriage: 03_Sets/props/carriage_tripo.glb exported from Tripo model 01a29072-... (GLB, 1024 textures) and decoded
+  with `npx @gltf-transform/cli copy` (meshopt -> plain glTF). It stays gitignored; it is in the set but out of frame
+  in 030/050.
+
+Test pass + what I fixed (07_Animation/seq01_lower.py)
+  1. PURPLE SKIN (030 + 050, every character). On the 030 test frames every face, arm and hand in the crowd read
+     lilac/mauve. Cause: the character paint shader multiplies the albedo by a 3-band toon ramp whose shadow
+     (0.26,0.25,0.50) and mid (0.72,0.66,0.78) tints are blue-violet/lilac. On top of that, the crowd "grey tide"
+     desaturation (sat 0.35) greyed the salmon skin, and the blue moon key finished the job.
+     Fix: protect_skin()/protect_skin_all() build a skin mask from each albedo (thresholds measured in LINEAR texture
+     space on the 02_Characters textures: hue .02-.04, sat .80-.92, value > .5; brown leather has the same hue but
+     value < .3). On skin texels only, the grey-tide desaturation is replaced by a gentle one (sat .9) and the cold
+     shadow/mid/AO ramp tints become warm tints of the same luminance. Clothing keeps the cold palette and the
+     desaturation. Applied to every *_paint* material (crowd, Mara, Elias) after the shot is set up.
+     A first attempt with sRGB thresholds silently matched nothing; the before/after was checked on frame 1.
+  2. SLIDING / POPPING FEET when Mara stops (030 at 3.0 s, 050 at 3.3 s). Both feet snapped from mid-stride to a
+     fixed stance in one frame, a jump of up to ±0.6 stride. Fix: settle_stop() + walk_ankles(). The stance foot stays
+     planted exactly where the walk put it, the other foot takes one lifted step beside it (or, if it was cut
+     mid-swing, carries its height down with no second hop), and the root eases over in sync. Verified numerically:
+     per-frame foot travel is 0.000 on the planted foot, and the step is a single smooth arc.
+  3. 050: TOY / HANDS HIDDEN. Elias's hands and toy were "in the lap", below the top of his workbench crate
+     (W(1, 9.5, 1.15), top z 0.6, directly in front of him), so for the whole push-in you saw a head over a plank box
+     and never the toy he "looks up from". Fix: he now tinkers with the toy on the crate top (small fiddling motion
+     that stops when he looks up). The left hand draws it back off the crate and then down into the pocket (back
+     first, so it never passes through the crate). The right hand used to teleport at pocket > 0.5; it is now
+     interpolated.
+  4. 050: BROKEN HUG. Once Mara lifted him, Elias's upper arms pointed up and back (0.7,0.4,0.6), so a stretched
+     sleeve arced over the top of her head with his hands on her face, and his face clipped into her hair bun.
+     Fix: he is lifted 0.34 m (was 0.5) and offset 0.14 m to the side so his head goes over her shoulder; his arms
+     wrap round her neck at shoulder height.
+  5. 1920x1080: render_setup() hard-coded 1280x720. Added --res WxH (default unchanged) and documented --step.
+
+Checked on the test frames and OK: no T-poses, no black frames. The walk cycle itself has correct foot plants (stance
+foot static). The hands are the rig's mitten hands, but they read as hands, not blobs, at these sizes.
+Known, left as is: the fused-lip mouth line on the Tripo heads (character design, see 02_Characters/final/README.md).
+The brief elbow lift while Elias pockets the toy (~3 rendered frames) reads as a natural stuffing motion.
