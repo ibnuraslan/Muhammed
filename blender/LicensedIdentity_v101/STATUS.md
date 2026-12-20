@@ -233,3 +233,7 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 - The new JUMP test also caught S5 (1056–1101): LEAD crossed 8.5 m in 84 frames (a 7 m/s sprint). The walk now starts at 1016, after the S4 victory pose (fist kept to 1012).
 - Re-render list computed, not guessed: per-frame signatures of the old render builds vs the new build, counting only actors in shot. Thresholds: camera 6 mm; root/head/feet 1 cm; hands/fingers 2 cm. Plus the tree, flash and panel spans. Result: 1,735 frames in 41 spans → prev10 (2 processes, 913 + 822 frames).
 - ETA: prev10 ≈03:00 UTC. Then assembly + full watch + style/clip/limb checks + finish.sh (captions, 2K, DELOGO) + package ≈04:15 UTC.
+
+## 01:35 UTC — status
+- prev10: 531 of 1,735 frames. 3.4 s/frame aggregate over the last 30 min. Done ≈02:45 UTC.
+- ETA watched full preview + checks + MP4s + package: ≈04:00 UTC.
