@@ -1364,7 +1364,7 @@ def build():
     for k in range(7):                                    # the queue under the sign: heads down, no shadows
         e_ = place(Cx, crowd, ex[k % 4], W(1, 71.8 - k * 0.85, 0.9 + rnd.uniform(-0.15, 0.15), 0.15), 90 + rnd.uniform(-10, 10), 0.97, "stand")
         if e_: e_.visible_shadow = False; e_["shadowless"] = True
-    place(Cx, crowd, "officer", W(1, 66.0, 1.2, 0.15), 230, 1.0, "stand")       # guard watching the queue
+    place(Cx, crowd, "officer", W(1, 68.8, 2.9, 0.0), 300, 1.0, "stand")       # guard watching the queue
     place(Cx, crowd, "officer", (-2.0, -2.5, 0.0), 60, 1.0, "stand")            # guard at the foundry gate
     finish_crowd(crowd)
 
