@@ -48,10 +48,10 @@ def open_set():
     return sc
 
 
-def render_setup(sc, shot, samples=8, pct=100):
+def render_setup(sc, shot, samples=8, pct=100, res=(1280, 720)):
     sc.render.fps = FPS
     sc.frame_start = 1; sc.frame_end = nframes(shot); sc.frame_step = A.STEP
-    sc.render.resolution_x, sc.render.resolution_y = 1280, 720; sc.render.resolution_percentage = pct
+    sc.render.resolution_x, sc.render.resolution_y = res; sc.render.resolution_percentage = pct
     e = sc.eevee
     e.taa_render_samples = samples
     try: e.volumetric_samples = 24
@@ -279,11 +279,25 @@ def atmosphere(shot):
 
 
 # ------------------------------------------------------------------ heroes
+def warm_paint(mesh, shadow=(0.52, 0.38, 0.37), mid=(0.88, 0.76, 0.72)):
+    """the paint shader's violet shadow / lavender mid tints turn skin purple in the dim Lower City light: warm them
+    (shadow band 'Mix', mid band 'Mix.001' of the final-character paint material)"""
+    for sl in mesh.material_slots:
+        m = sl.material
+        if not m or not m.use_nodes or m.get("_warm"): continue
+        for nm, col in (("Mix", shadow), ("Mix.001", mid)):
+            n = m.node_tree.nodes.get(nm)
+            if n and n.type == "MIX" and n.blend_type == "MULTIPLY":
+                next(i for i in n.inputs if i.identifier == "B_Color").default_value = (*col, 1.0)
+        m["_warm"] = 1
+
+
 def hero(name, tex=2048, sat=None):
     C = coll("Heroes")
     rig, mesh = A.load_hero(name, C)
     if sat:
         for sl in mesh.material_slots: desaturate(sl.material, sat[0], sat[1])
+    warm_paint(mesh)
     cap_textures(tex)
     return A.Rig(rig, mesh)
 
@@ -427,63 +441,148 @@ def strip_set_toy():
     return c, top
 
 
+def arm_to_wrist(R_, P, s, wrist, pole, hand_dir):
+    """two-bone arm IK that lands the WRIST (hand bone head) exactly on `wrist` (armature space)"""
+    sh = R_.posed_point(P, f"upper_arm.{s}")
+    A1, A2 = R_.A1[s], R_.A2[s]
+    d = wrist - sh; dist = min(max(d.length, abs(A1 - A2) + 1e-4), (A1 + A2) * 0.999)
+    u = d.normalized()
+    a = (A1 * A1 - A2 * A2 + dist * dist) / (2 * dist); h = math.sqrt(max(0.0, A1 * A1 - a * a))
+    f = pole - pole.dot(u) * u
+    f = f.normalized() if f.length > 1e-6 else Vector((0, 0, -1))
+    elbow = sh + u * a + f * h
+    return {f"upper_arm.{s}": elbow - sh, f"forearm.{s}": sh + u * dist - elbow, f"hand.{s}": hand_dir}
+
+
 def shot_040(sc, test):
-    """HAND INSERT 1, top: Elias's small fingers twist wire + a tin can into a scrap bird; the wing goes on."""
+    """HAND INSERT 1, top: Elias's small fingers twist wire round a tin can into a scrap bird; the paper wing goes on.
+    Rebuilt: jointed skin-toned 5-finger hands ride the rig wrists (mitten hand skin masked), modelled tin-can bird with
+    printed label, folded printed-paper wings, wire collar + twisted loose end, printed scraps/card on the bench."""
+    import insert040 as I
     frs = frames("040")
     c, top = strip_set_toy()
     el = hero("elias", 2048)
-    # Elias sits on the sack right behind the bench (wall side), facing the street (-X world), leaning in
     seat = W(1, 9.5, 0.86, 0.0)
     place(el, seat, 180)
     sit_drop = 0.22
-    body, wl, wr = toy_objects()
-    hold0 = el.ob.matrix_world @ Vector((0.33, 0.0, 0.0)); hold0.z = top + 0.07
-    for o in (body, wl, wr): o.scale = (0.65, 0.65, 0.65)
-    cam = camera("CAM040", 50, hold0 + Vector((-0.05, 0.0, 0.36)), hold0 + Vector((-0.05, 0.0, 0.0)), fstop=3.5)
-    cam.rotation_euler = (R(-8), 0, R(90))
+    C = coll("Heroes")
+    MW = el.ob.matrix_world; MWi = MW.inverted(); MW3 = MW.to_3x3()
+    Fw = (MW3 @ Vector((1, 0, 0))).normalized()          # his forward (toward the street)
+    Lw = (MW3 @ Vector((0, 1, 0))).normalized()          # his left
+    Z = Vector((0, 0, 1))
+    I.mask_rig_hands(el, cut=0.004)
+    skin = I.mat_skin(); nail = I.mat_plain("ElNail", (0.86, 0.66, 0.58), 0.35)
+    HL = I.Hand("L", C, skin, nail); HR = I.Hand("R", C, skin, nail)
+    B = I.build_bird(C)
+    body, wl, wr, wtail = B["body"], B["wingL"], B["wingR"], B["wtail"]
+    r, L = B["r"], B["L"]
+    hold0 = MW @ Vector((0.25, 0.0, 0.0)); hold0.z = top + 0.075
+    rest_bench = Vector((c.x, c.y, top + r * 1.04))
+    I.bench_scraps(C, Vector((hold0.x, hold0.y, top)), top, B["paper"], B["card"])
+    lay = rest_bench - Lw * 0.11 + Fw * 0.02; lay.z = top + 0.0016    # spare wing lies on the bench, his right side
+
+    def bird_q(yaw_deg, roll_deg):
+        fwd = (Matrix.Rotation(R(yaw_deg), 3, "Z") @ Fw).normalized()
+        up = (Matrix.Rotation(R(roll_deg), 3, fwd) @ Z).normalized()
+        left = up.cross(fwd)
+        return Matrix((left, up, fwd)).transposed().to_quaternion()
+
+    WING_ATT = {"L": (Matrix(((0, 1, 0), (0, 0, 1), (1, 0, 0))), Vector((r * 0.35, r * 0.92, 0.004))),
+                "R": (Matrix(((0, 1, 0), (0, 0, 1), (1, 0, 0))), Vector((-r * 0.35, r * 0.92, 0.004)))}
+
+    def wing_world(side, bq, bloc):
+        m3, off = WING_ATT[side]
+        return bloc + bq.to_matrix() @ off, (bq.to_matrix() @ m3).to_quaternion()
+
+    lay_q = (Matrix.Rotation(R(-55), 3, "Z") @ Matrix(((Fw.x, Lw.x, 0), (Fw.y, Lw.y, 0), (0, 0, 1)))).to_quaternion()
+    cam_look = hold0 + Vector((0, 0, -0.02)) - Lw * 0.01
+    cam = camera("CAM040", 50, cam_look + Fw * 0.17 + Z * 0.33, cam_look, fstop=5.6)
+    sc.camera = cam
     for f in frs:
         t = T(f)
         P = A.base_pose(el, 0.5)
         P["@root"] = Vector((0.02, 0, -sit_drop))
         for s in "LR":
             P[f"thigh.{s}"] = (1, 0.15 * A.sg(s), -0.12); P[f"shin.{s}"] = (0.1, 0.03 * A.sg(s), -1)
-        P["spine"] = (0.12, 0, 1); P["chest"] = (0.15, 0, 1); P["neck"] = (0.15, 0, 1)
-        P["head"] = [(0.35, 0, 1), ("turn", 6 * math.sin(t * 1.3))]
-        hold = hold0 + Vector((0, 0.01 * math.sin(t * 2.0), 0.01 * math.sin(t * 3)))
-        if t > 3.9:
-            hold = hold.lerp(Vector((hold0.x - 0.06, hold0.y, top + 0.036)), A.smooth((t - 3.9) / 0.5))
-        twist = math.sin(t * 2 * math.pi * 1.6) * (1.0 if t < 2.6 else 0.3)
-        tl = to_local(el, hold)
-        shL = el.posed_point(P, "upper_arm.L"); shR = el.posed_point(P, "upper_arm.R")
-        hl = tl + Vector((0.0, 0.035, -0.005))
-        hr = tl + Vector((0.01 + 0.01 * twist, -0.035 + 0.01 * math.cos(t * 7), 0.02 + 0.012 * twist))
-        if 2.6 < t < 3.9:      # fit the wing: right hand fetches it from the bench and presses it on
-            u = A.smooth((t - 2.6) / 0.9)
-            hr = (tl + Vector((0.03, -0.09, -0.06))).lerp(tl + Vector((0.0, -0.03, 0.02)), u)
-        if t >= 3.9:
-            off = A.smooth((t - 4.3) / 0.4)
-            hr = tl + Vector((0.0, -0.03, 0.02)) + Vector((-0.06, -0.04, 0.04)) * off
-            hl = tl + Vector((0.0, 0.035, -0.005)) + Vector((-0.06, 0.04, 0.04)) * off
-        P.update(el.arm_dirs("L", shL, hl, pole=Vector((-0.3, 1, -1)), hand_dir=Vector((0.4, -0.7, -0.3))))
-        P.update(el.arm_dirs("R", shR, hr, pole=Vector((-0.3, -1, -1)), hand_dir=Vector((0.4, 0.7 + 0.3 * twist, -0.2))))
-        el.key(P, f, blink_face(t, [1.4, 3.3], {"brows_down": 0.3}))
-        yaw = R(-90 + 10 * math.sin(t * 2))
-        A.key_obj(body, f, loc=hold, rot=Euler((R(8 * twist), R(90), yaw)))
-        wpos = hold + Vector((0.0, 0.0, 0.03))
-        A.key_obj(wr, f, loc=wpos, rot=Euler((0, 0, yaw)))
-        lay = hold0 + Vector((-0.02, -0.09, -0.068))
-        if t < 2.6:
-            wl_loc = lay; wl_rot = Euler((0, 0, R(40)))
-        elif t < 3.5:
-            u = A.smooth((t - 2.6) / 0.9)
-            wl_loc = lay.lerp(wpos, u); wl_rot = Euler((0, 0, lerp(R(40), yaw, u)))
+        P["spine"] = (0.12, 0, 1); P["chest"] = (0.18, 0, 1); P["neck"] = (0.2, 0, 1)
+        P["head"] = [(0.45, 0, 1), ("turn", 6 * math.sin(t * 1.3))]
+        twist = math.sin(t * 2 * math.pi * 1.6) * (1.0 if t < 2.6 else 0.25)
+        # --- the bird: held in front of him, twisted a little as he works; set down on the bench at the end
+        bl = hold0 + Vector((0, 0, 0.006 * math.sin(t * 2.0))) - Lw * 0.004 * math.sin(t * 3)
+        down = A.smooth((t - 3.95) / 0.45)
+        bl = bl.lerp(rest_bench, down)
+        yaw = 8 * math.sin(t * 1.7) - 14 * twist * (1 - down)
+        bq = bird_q(yaw, -10 * (1 - down) + 6 * twist * (1 - down))
+        bm3 = bq.to_matrix()
+        body.location = bl; body.rotation_quaternion = bq
+        body.keyframe_insert("location", frame=f); body.keyframe_insert("rotation_quaternion", frame=f)
+        up = bm3 @ Vector((0, 1, 0)); fwd = bm3 @ Vector((0, 0, 1)); lft = bm3 @ Vector((1, 0, 0))
+        neck = bl + fwd * (L / 2 - 0.006) + up * r * 1.05
+        # --- left hand: cups the can from his left side, fingers wrapping under, thumb over the top
+        lift = A.smooth((t - 4.3) / 0.45)
+        wL = bl + Lw * 0.052 - Fw * 0.03 - Z * 0.006 + (Lw * 0.03 + Z * 0.05 - Fw * 0.02) * lift
+        fL = (bl - Fw * 0.005 - Z * 0.012 - wL).normalized()
+        dL = (Lw * 1.0 + Z * 0.75).normalized()
+        # --- right hand: pinches the loose wire end at the neck and twists it; then fetches the paper wing
+        pinch = neck + up * 0.016 - Lw * 0.012 + lft * 0.0 + fwd * 0.004
+        pinch += (fwd * 0.006 * math.cos(t * 2 * math.pi * 1.6) + up * 0.004 * twist) * (1.0 if t < 2.6 else 0.2)
+        wing_pick = lay + Fw * 0.012 + Z * 0.004
+        wing_on, wing_on_q = wing_world("L", bq, bl)
+        if 2.6 <= t < 3.9:
+            u1 = A.smooth((t - 2.6) / 0.35)                  # reach to the wing
+            u2 = A.smooth((t - 3.0) / 0.5)                   # carry it up to the bird
+            u3 = A.smooth((t - 3.5) / 0.3)                   # press it on
+            pinch = pinch.lerp(wing_pick, u1).lerp(wing_on + up * 0.006 - Lw * 0.0, u2).lerp(wing_on + up * 0.002, u3)
+        elif t >= 3.9:
+            pinch = wing_on + up * 0.002
+        pinch_hand = pinch - Lw * 0.0
+        wR = pinch_hand - Lw * 0.05 - Fw * 0.045 + Z * 0.035 + (-Lw * 0.03 + Z * 0.06 - Fw * 0.02) * lift
+        fR = (pinch_hand + Z * 0.004 - wR).normalized()
+        dR = (Z * 1.0 - Lw * 0.45).normalized()
+        dR = Matrix.Rotation(R(22 * twist * (1.0 if t < 2.6 else 0.3)), 3, fR) @ dR
+        # rig arms: wrists exactly where the jointed hands go
+        P.update(arm_to_wrist(el, P, "L", MWi @ wL, Vector((-0.2, 1, -1)), MW3.inverted() @ fL))
+        P.update(arm_to_wrist(el, P, "R", MWi @ wR, Vector((-0.2, -1, -1)), MW3.inverted() @ fR))
+        mats = el.key(P, f, blink_face(t, [1.4, 3.3], {"brows_down": 0.3}))
+        wLa = MW @ mats["hand.L"].translation; wRa = MW @ mats["hand.R"].translation
+        HL.place(wLa, fL, dL); HR.place(wRa, fR, dR)
+        relax = lift
+        def mix(a_, b_, u): return tuple(lerp(x, y, u) for x, y in zip(a_, b_))
+        open_ = (8, 8, 4)
+        HL.pose({k: mix(v, open_, relax) for k, v in {"index": (48, 52, 30), "middle": (55, 60, 35), "ring": (60, 62, 36), "pinky": (64, 64, 38)}.items()},
+                thumb=mix((20, 25, 20), (5, 5, 5), relax), thumb_opp=lerp(55, 20, relax))
+        pinchc = 0.5 + 0.5 * (1 if t < 2.6 else 0.8)
+        HR.pose({"index": mix((32 * pinchc, 42, 28), open_, relax), "middle": mix((62, 72, 45), open_, relax),
+                 "ring": mix((72, 82, 50), open_, relax), "pinky": mix((76, 86, 50), open_, relax)},
+                thumb=mix((25, 28, 18), (5, 5, 5), relax), thumb_opp=lerp(58, 20, relax))
+        HL.key(f); HR.key(f)
+        sc.frame_set(f)              # evaluate the keys just inserted (view_layer.update would re-apply frame 1's keys)
+        tipm = (HR.tip("index") + HR.tip("thumb")) * 0.5
+        # wire tail: from the collar to between his thumb and index (while twisting); then tucked along the neck
+        root = neck - up * 0.002
+        tgt = tipm if t < 2.6 else root + fwd * 0.018 + up * 0.006
+        d = tgt - root
+        wtail.location = root
+        wtail.rotation_quaternion = d.to_track_quat("Y", "Z")
+        wtail.scale = (1, max(0.004, d.length), 1)
+        wtail.keyframe_insert("location", frame=f); wtail.keyframe_insert("rotation_quaternion", frame=f); wtail.keyframe_insert("scale", frame=f)
+        # wings: right wing is already on; the left one waits on the bench, is pinched up and pressed on
+        wrl, wrq = wing_world("R", bq, bl)
+        wr.location = wrl; wr.rotation_quaternion = wrq
+        if t < 2.95:
+            wl.location = lay; wl.rotation_quaternion = lay_q
+        elif t < 3.75:
+            u = A.smooth((t - 2.95) / 0.8)
+            wl.location = lay.lerp(wing_on, u) + Z * 0.03 * math.sin(math.pi * u); wl.rotation_quaternion = lay_q.slerp(wing_on_q, u)
         else:
-            wl_loc = wpos; wl_rot = Euler((0, 0, yaw))
-        A.key_obj(wl, f, loc=wl_loc, rot=wl_rot)
+            wl.location = wing_on; wl.rotation_quaternion = wing_on_q
+        for o in (wl, wr):
+            o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_quaternion", frame=f)
     el.finish()
-    for o in (body, wl, wr): A.set_constant(o)
-    light("ToyWarmSpill", "AREA", W(1, 9.0, 0.3, 1.2), 30, (1.0, 0.6, 0.3), 0.6, target=hold0)
-    light("ToyRim", "SPOT", W(1, 10.4, 1.8, 1.3), 25, (0.5, 0.65, 1.0), 0.1, target=hold0)
+    for o in [body, wl, wr, wtail] + HL.all + HR.all: A.set_constant(o)
+    light("ToyWarmSpill", "AREA", hold0 + Fw * 0.25 - Lw * 0.3 + Z * 0.45, 9, (1.0, 0.62, 0.32), 0.5, target=hold0, shadow=True)
+    light("ToyRim", "SPOT", hold0 - Fw * 0.3 + Lw * 0.45 + Z * 0.35, 18, (0.5, 0.65, 1.0), 0.05, target=hold0)
+    light("ToyFill", "AREA", cam.location + Z * 0.1, 2.5, (0.85, 0.85, 1.0), 0.4, target=hold0)
 
 
 def lerp(a, b, t):
@@ -799,6 +898,7 @@ def shot_090(sc, test):
     lp0 = W(-1, 31.75, -0.12, COUNTER_Z + 0.06); lp1 = W(-1, 31.65, -0.62, COUNTER_Z + 0.06)
     eye = bk.ob.matrix_world @ Vector(bk.mesh.get("eye_world", (0.1, 0, 1.46)))
     cam = camera("CAM090", 35, W(-1, 32.9, 0.75, 1.22), eye + Vector((0, 0.3, -0.28)), fstop=4.0)
+    cam.data.clip_start = 0.4          # rain drops crossing right at the lens read as a white bar
     for f in frs:
         t = T(f)
         P = A.stand_pose(bk, t, tired=0.0, breathe=1.2)
@@ -818,7 +918,8 @@ def shot_090(sc, test):
         face = face_mix(lipsync(env, t, l0), blink_face(t, [0.4, 2.9]), {"brows_down": 0.2, "sad": 0.7, "brows_up": 0.35})
         bk.key(P, f, face)
     bk.finish(); A.set_constant(lo)
-    light("BakerKey", "AREA", W(-1, 30.2, 0.6, 1.9), 70, (1.0, 0.62, 0.3), 0.8, target=eye)
+    light("BakerKey", "AREA", W(-1, 30.2, 0.6, 1.9), 140, (1.0, 0.66, 0.36), 0.8, target=eye)
+    light("BakerFace", "AREA", W(-1, 32.2, 0.3, 1.6), 35, (1.0, 0.8, 0.6), 0.6, target=eye)
     light("BakerRim", "SPOT", W(-1, 32.8, -2.8, 2.2), 70, (1.0, 0.55, 0.25), 0.1, target=eye)
     light("BakerCold", "AREA", W(-1, 33.0, 2.5, 1.6), 20, (0.5, 0.6, 1.0), 1.0, target=eye)
 
@@ -839,6 +940,7 @@ def shot_100(sc, test):
     eye = mara.ob.matrix_world @ Vector(mara.mesh.get("eye_world", (0.12, 0, 1.477)))
     camp = W(-1, 29.55, 0.92, 1.22)
     cam = camera("CAM100", 85, camp, eye + Vector((0, 0, -0.06)), fstop=2.0)
+    cam.data.clip_start = 0.3
     for f in frs:
         t = T(f)
         P = A.stand_pose(mara, t, tired=0.2, breathe=1.2)
@@ -880,9 +982,10 @@ if __name__ == "__main__":
     test = "--test" in a
     pct = int(a[a.index("--pct") + 1]) if "--pct" in a else 100
     samples = int(a[a.index("--samples") + 1]) if "--samples" in a else 8
+    res = tuple(map(int, a[a.index("--res") + 1].split("x"))) if "--res" in a else (1280, 720)
     t0 = time.time()
     sc = open_set()
-    render_setup(sc, shot, samples, pct)
+    render_setup(sc, shot, samples, pct, res)
     frs = list(frames(shot))
     animate_idle_extras(frs)
     atmosphere(shot)
