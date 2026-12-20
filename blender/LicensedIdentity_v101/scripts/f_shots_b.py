@@ -491,7 +491,8 @@ def pov_cam(f):
     S.frame_set(f); bpy.context.view_layer.update()
     hd = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
     yw = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
-    return hd + yw @ Vector((-0.16, 0.2, 0.16))
+    u = min(1.0, max(0.0, (f - 4580) / 32.0)); u = u * u * (3 - 2 * u)     # backs off over his shoulder before the turn to the elevator
+    return hd + yw @ Vector((-0.16 - 0.3 * u, 0.2 + 0.55 * u, 0.16 + 0.3 * u))
 def grip_card(obj, actor, s, f0, f1, cam_pt, gap=0.003):
     """card pinched at its lower edge: thumb tip on the FRONT face, finger tips behind; card faces the camera.
     Placed from the measured finger bones at the grip frame, then Child Of the wrist."""
@@ -570,8 +571,7 @@ for f in [f_ for f_ in list(range(4180, 4613, 4)) + [4612] if not (4316 < f_ < 4
     if 4340 < f < 4492: tg = tg - Vector((0, 0, 0.025))      # keep the pinching fingers in frame
     ck(f, cpos, tg, 30 if 4340 < f < 4492 else (40 if f < 4492 else 36))
 _c = pov_cam(4612); _yy = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
-ck(4622, _c + _yy @ Vector((-0.2, 0.15, 0.6)), _c + _yy @ Vector((-0.1, -0.6, -0.4)), 32)    # straight up, clear of his head
-ck(4632, _c + _yy @ Vector((-0.35, 0.5, 0.55)), Vector((102.8, 3.0, 1.7)), 30)     # rises over his head before turning to the elevator
+ck(4630, _c + _yy @ Vector((-0.25, 0.3, 0.1)), Vector((102.6, 3.0, 1.55)), 30)      # from behind him, swing to the elevator     # rises over his head before turning to the elevator
 hold(scanner, G1, "R", 3672, 3840, along=0.06, out=0.03)
 sc2 = scanner.copy(); link(sc2)
 for ch in scanner.children:
