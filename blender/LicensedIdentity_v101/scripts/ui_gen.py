@@ -366,7 +366,7 @@ save(bank_app("load"), "bankapp_load.png"); save(bank_app("bad"), "bankapp_bad.p
 def license(nomatch=False):
     im = grad((856, 540), (190, 225, 240), (240, 250, 255), vertical=False); d = ImageDraw.Draw(im)
     rrect(d, (0, 0, 856, 110), 0, fill=(20, 60, 120)); text(d, (30, 55), "DRIVER LICENSE", 52, WHITE, "lm")
-    im.alpha_composite(portrait("lead_neutral", (260, 300), bg=(210, 220, 230, 255)), (30, 140))
+    im.alpha_composite(portrait("g1_neutral", (260, 300), bg=(210, 220, 230, 255)), (30, 140))   # the photo is NOT his face (client note)
     for i, (a, b) in enumerate((("NAME", "THEO MARLOW"), ("DOB", "04-11-1991"), ("CLASS", "C"))):
         text(d, (330, 170 + i * 100), a, 28, (90, 100, 120)); text(d, (330, 205 + i * 100), b, 46, NAVY)
     if nomatch:
@@ -375,7 +375,7 @@ def license(nomatch=False):
         d = ImageDraw.Draw(im)
         d.rectangle((10, 10, 846, 530), outline=RED, width=16)
         st = Image.new("RGBA", (600, 170), (0, 0, 0, 0)); ds = ImageDraw.Draw(st); rrect(ds, (0, 0, 600, 170), 20, fill=RED + (230,))
-        text(ds, (300, 85), "NO MATCH", 110, WHITE, "mm"); im.alpha_composite(st, (128, 185))
+        text(ds, (300, 85), "NO MATCH", 110, WHITE, "mm"); st = st.resize((500, 142)); im.alpha_composite(st, (330, 380))   # on the text, the photo stays clear
     rrect(d, (0, 0, 855, 539), 30, outline=(255, 255, 255), width=4)
     return im
 

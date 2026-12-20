@@ -28,6 +28,18 @@ for n, a in A.items():
     a.hand(3, "L", (a.sh["L"].x + 0.10, 0.02, a.sh["L"].z - 0.45), (0, 0, -1), (-1, 0, 0), pose="relaxed")
 
 
+def g1_iris():
+    """license photo: G1 has the default grey iris (reads as white eyes in a close portrait) -> dark brown here."""
+    for c in bpy.data.objects["G1"].children:
+        if c.type == 'MESH' and "high-poly" in c.name.lower():
+            for m in c.data.materials:
+                for n in m.node_tree.nodes:
+                    if n.type == 'GROUP' and "IrisMajorColor" in n.inputs:
+                        n.inputs["IrisMajorColor"].default_value = (0.12, 0.06, 0.03, 1)
+                    if n.type == 'GROUP' and "IrisMinorColor" in n.inputs:
+                        n.inputs["IrisMinorColor"].default_value = (0.05, 0.03, 0.02, 1)
+
+
 def shot(name, who, frame, dist=1.25, lens=85, res=(600, 600), z=None, full=False):
     for n, a in A.items():
         for o in a.objs: o.hide_render = (n != who)
@@ -42,7 +54,8 @@ def shot(name, who, frame, dist=1.25, lens=85, res=(600, 600), z=None, full=Fals
 
 
 shot("lead_neutral", "LEAD", 1); shot("lead_smile", "LEAD", 2); shot("lead_cold", "DBL", 1)
-shot("friend_neutral", "G2", 1); shot("stranger_smile", "STRANGER", 2); shot("emp_smile", "EMP", 2)
+shot("friend_neutral", "G2", 1); g1_iris()
+shot("g1_neutral", "G1", 1, z=A["G1"].head_h + 0.1); shot("stranger_smile", "STRANGER", 2); shot("emp_smile", "EMP", 2)
 shot("lead_full_victory", "LEAD", 3, res=(600, 900), lens=50, full=True)
 holo = D.materials.new("PW_holo"); holo.use_nodes = True; nt = holo.node_tree
 for nd in list(nt.nodes): nt.nodes.remove(nd)

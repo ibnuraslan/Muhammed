@@ -218,18 +218,25 @@ f0, f1 = L[25], L[29] - 1
 LP2 = Vector((101.3, 0.0))
 LEAD.walk([LP, LP2], f0, f0 + 22, stride=0.45, backward=True, arms=False)
 LEAD.stand(f0 + 24, LP2, 220); LEAD.spine(f0, flex=10, head=(24, 0))
-HOLD = (-0.04, -0.32, 1.3)
-def hold_r(f, p=HOLD, pose="wrap_grip"):
-    LEAD.hand(f, "R", p, (0.1, -0.4, 1), (0, -1, 0.25), pose=pose, pole_char=(-0.5, 0.25, 1.0))
-LEAD.hand(f0 + 5, "R", (-0.16, -0.1, 0.92), (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
-hold_r(f0 + 30); hold_r(4320)
-LEAD.hand(4335, "R", (-0.16, -0.1, 0.92), (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
-hold_r(4360, pose="pinch"); hold_r(4480, pose="pinch")
-LEAD.hand(4492, "R", (-0.16, -0.1, 0.92), (0, -0.2, -1), (1, 0, 0), pose="pinch")
-for s, x in (("R", -0.13), ("L", 0.13)):
-    LEAD.hand(4515 if s == "R" else 4505, s, (x, -0.32, 1.28), (0, -0.3, 1), (-x * 7, -1, 0.2), pose="pinch", pole_char=(x * 4, 0.25, 1.0))
-    LEAD.hand(4640, s, (x, -0.32, 1.28), (0, -0.3, 1), (-x * 7, -1, 0.2), pose="pinch", pole_char=(x * 4, 0.25, 1.0))
-LEAD.arms_idle(4498, sides="L")
+# POV staging (client note): over his right shoulder, looking down at his hands; every item readable.
+# Grips: phone and license lie on the open palm/fingers (fingers underneath, thumb along the edge), tilted to his eyes;
+# passport base in the left palm, right hand turns the cover (animated page turn). Props: Child Of the wrist (hold()).
+POCKET = (-0.16, -0.1, 0.92)
+def palm_up(f, s, p, pose="flat_palm"):
+    sx = 1 if s == "L" else -1
+    LEAD.hand(f, s, p, (0.12 * -sx, -1, 0.42), (0.1 * sx, 0.45, 1), pose=pose, pole_char=(sx * 0.55, 0.15, 0.95))
+def card_up(f, p):
+    LEAD.hand(f, "R", p, (0.05, -0.55, 0.85), (-0.45, 0.75, 0.5), pose="flat_palm", pole_char=(-0.55, 0.15, 1.0))
+LEAD.hand(f0 + 5, "R", POCKET, (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
+P_PHONE = (-0.07, -0.36, 1.12)
+palm_up(4160, "R", P_PHONE); palm_up(4320, "R", (-0.07, -0.37, 1.13))
+LEAD.hand(4335, "R", POCKET, (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
+P_LIC = (-0.06, -0.36, 1.2)
+card_up(4345, P_LIC); card_up(4480, (-0.06, -0.37, 1.21))
+LEAD.hand(4492, "R", POCKET, (0, -0.2, -1), (1, 0, 0), pose="wrap_grip")
+P_PAS = (0.02, -0.36, 1.12)
+palm_up(4500, "L", P_PAS); palm_up(4640, "L", (0.02, -0.37, 1.13))
+LEAD.arms_idle(f0 + 5, sides="L"); LEAD.arms_idle(4492 - 4, sides="L")
 for f, hd, sm, br, jw in ((f0, (24, 0), -0.7, 0.6, 0.1), (4275, (26, -4), -0.9, 1.0, 0.45), (4330, (10, 20), -0.9, 0.8, 0.3), (4371, (24, 4), -0.8, 0.9, 0.3),
                           (4420, (26, 0), -1.0, 1.0, 0.5), (4506, (24, 0), -0.9, 1.0, 0.35), (4560, (26, -2), -1.0, 1.0, 0.6), (4650, (-12, 20), -0.8, 1.0, 0.4), (f1, (-14, 24), -0.8, 1.0, 0.4)):
     LEAD.spine(f, flex=8, head=hd); LEAD.face(f, smile=sm, brow=br, jaw=jw)
@@ -245,15 +252,18 @@ screen_states(lead_phone2, "Lead_phone2_app", 0.075, 0.155, 0.009, [ui("bankapp_
 lic = box("License_card", (0.0856, 0.054, 0.0012), (0, 0, -40), m=M_WHITE, bevel=0.0)
 lic_f = plane("License_face", 0.0856, 0.054, (0, 0, 0.0007), m=mat_img("LIC", ui("license.png"), 0.6, emissive=False)); lic_f.parent = lic
 lic_b = plane("License_bad", 0.0856, 0.054, (0, 0, 0.0009), m=mat_img("LICBAD", ui("license_bad.png"), 1.2)); lic_b.parent = lic
-pas = box("Passport", (0.25, 0.088, 0.008), (0, 0, -40), m=mat("PassCover", (0.45, 0.08, 0.12), rough=0.5), bevel=0.003)
-pas_p = plane("Passport_page", 0.24, 0.085, (0, 0, 0.0045), m=mat_img("PASS", ui("passport_page.png"), 0.7, emissive=False)); pas_p.parent = pas
+M_PASS = mat("PassCover", (0.45, 0.08, 0.12), rough=0.5); M_CREAM = mat("PassInner", (0.93, 0.9, 0.82), rough=0.7)
+pas = box("Passport", (0.125, 0.088, 0.004), (0, 0, -40), m=M_PASS, bevel=0.001)          # back cover + data page (in his left palm)
+pas_p = plane("Passport_page", 0.12, 0.085, (0, 0, 0.0021), m=mat_img("PASS", ui("passport_page.png"), 0.8, emissive=False)); pas_p.parent = pas
+pas_hinge = link(D.objects.new("Passport_hinge", None)); pas_hinge.parent = pas; pas_hinge.location = (-0.0625, 0, 0.0025)
+pas_cov = box("Passport_cover", (0.125, 0.088, 0.0018), (0.0625, 0, 0.0009), m=M_PASS, bevel=0.0008); pas_cov.parent = pas_hinge
+pas_cf = plane("Passport_cover_face", 0.12, 0.085, (0, 0, 0.001), m=mat_img("PASSC", ui("passport_cover.png"), 0.8, emissive=False)); pas_cf.parent = pas_cov
+pas_ci = plane("Passport_cover_inner", 0.12, 0.085, (0, 0, -0.001), (0, 180, 0), m=M_CREAM); pas_ci.parent = pas_cov
+pas_hinge.rotation_euler = (0, 0, 0); pas_hinge.keyframe_insert("rotation_euler", frame=4536)
+pas_hinge.rotation_euler = (0, R_(-165), 0); pas_hinge.keyframe_insert("rotation_euler", frame=4572)   # not onto his left forearm
 el_l = el_ding.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 el_l.default_value = 0; el_l.keyframe_insert("default_value", frame=4640); el_l.default_value = 20; el_l.keyframe_insert("default_value", frame=4645)
 FRONT = ((100.38, 1.1, 1.58), (101.28, 0.02, 1.38))
-SIDE = ((100.45, -0.55, 1.72), (101.05, 0.2, 1.3))
-OTS = ((101.84, -0.13, 1.8), (101.1, 0.27, 1.27))
-for f, (pos, tg), ln in ((f0, FRONT, 30), (4275, FRONT, 32), (4371, FRONT, 33), (4506, FRONT, 32), (4615, FRONT, 30)):
-    ck(f, pos, tg, ln)
 ck(4640, (101.0, -0.65, 1.62), (102.8, 3.0, 1.9), 28)
 ck(f1, (101.05, -0.7, 1.58), (103.8, 5.0, 1.5), 28)
 
@@ -266,7 +276,12 @@ DP = Vector((102.6, 2.3))
 DBL.walk([(EL.x, 6.85), (EL.x - 0.4, 4.6), DP], 4705, 4935, stride=0.72, lean=3)
 DBL.stand(4940, DP, yaw_to(DP, (DESK.x, DESK.y))); DBL.arms_idle(4940)
 DBL.face(f0, smile=0.35, brow=-0.1); DBL.spine(4800, flex=-2, head=(-4, 0)); DBL.blink(f0, L[37], seed=28, every=(150, 260))
-LEAD.stand(f0, LP2, 160); LEAD.arms_idle(f0)
+LEAD.stand(f0, LP2, 160); LEAD.arms_side(f0)      # natural arms (the idle pole bent his right arm out behind his back)
+for f, dr, pz in ((4745, 0.0, None), (4775, 0.0, 1.2), (4840, 0.0, 1.18), (4900, 0.0, None)):
+    if pz is None: LEAD.arms_side(f)
+    else:
+        for s_, sx in (("L", 1), ("R", -1)):
+            LEAD.hand(f, s_, (sx * 0.2, -0.3, pz), (sx * 0.1, -1, 0.35), (-sx * 0.3, -0.2, -1), pose="open_alarm", pole_char=(sx * 0.6, 0.2, 1.0))
 LEAD.face(4700, smile=-0.6, brow=0.8, jaw=0.3); LEAD.face(4800, smile=-1.0, brow=1.0, jaw=0.8); LEAD.face(f1, smile=-1.0, brow=1.0, jaw=0.7)
 LEAD.spine(4700, flex=-2, head=(-12, 18)); LEAD.spine(4800, flex=-4, head=(-8, 14)); LEAD.spine(f1, flex=-4, head=(-4, 26))
 LEAD.blink(f0, f1, seed=29, every=(120, 200))
@@ -315,12 +330,12 @@ hdd = DBL.obj.matrix_world @ DBL.R.PB["head"].head
 panel_grn.location = hdd + Vector((-0.1, 0.25, 0.42)); panel_grn.rotation_euler = (Vector((100.6, 3.2, 1.75)) - panel_grn.location).to_track_quat('Z', 'Y').to_euler()
 panel_grn.scale = (0.2, 0.2, 0.2); panel_grn.keyframe_insert("scale", frame=5234); panel_grn.scale = (1, 1, 1); panel_grn.keyframe_insert("scale", frame=5242)
 vis_obj([panel_grn], 5234, f1)
-LEAD.stand(f0, LP2, 160); LEAD.arms_idle(f0)    # (no hand keys here made his arms drift out sideways: T-pose)
+LEAD.stand(f0, LP2, 160); LEAD.arms_side(f0)    # (no hand keys here made his arms drift out sideways: T-pose)
 # protest: he reaches toward the double on "same name", palms open, then drops his arms as the scanner verifies the double
 for f, dx in ((5050, 0.0), (5090, 0.04), (5125, 0.0)):
     LEAD.hand(f, "R", (-0.22 + dx, -0.42, 1.22), (-0.3, -1, 0.15), (0.3, 0, -1), pose="open_alarm", pole_char=(-0.6, 0.2, 1.0))
     LEAD.hand(f, "L", (0.18, -0.3, 1.08), (0.2, -1, 0.0), (-0.3, 0, -1), pose="open_alarm", pole_char=(0.6, 0.2, 1.0))
-LEAD.arms_idle(5175); LEAD.arms_idle(5330)
+LEAD.arms_side(5175); LEAD.arms_side(5330)
 for f, hd in ((f0, (-4, 30)), (4990, (-2, 50)), (5040, (-2, 30)), (5095, (-6, 70)), (5160, (-2, 40)), (5240, (-10, 34)), (f1, (-6, 38))):
     LEAD.spine(f, flex=-2, head=hd); LEAD.face(f, smile=-0.9, brow=1.0, jaw=0.35 + 0.2 * ((f // 50) % 2))
 LEAD.blink(f0, f1, seed=30, every=(90, 150))
@@ -359,10 +374,13 @@ for f in range(f0, 5612, 3):
     G2.hand(f, "L", (g2p.x, g2p.y, g2p.z), (0, -0.2, 1), (0, 1, 0), pose="flat_palm", pole_char=(0.55, 0.2, 1.0))
 for g in (G1, G2):
     g.arms_idle(5625)
-LEAD.hand(5370, "R", (-0.28, -0.55, 1.42), (-0.2, -1, 0.15), (0.2, 0, -1), pose="open_alarm", pole_char=(-0.7, 0.2, 1.2))
-LEAD.hand(5500, "R", (-0.32, -0.58, 1.45), (-0.2, -1, 0.2), (0.2, 0, -1), pose="open_alarm", pole_char=(-0.7, 0.2, 1.2))
-LEAD.hand(5600, "R", (-0.30, -0.56, 1.42), (-0.2, -1, 0.2), (0.2, 0, -1), pose="open_alarm", pole_char=(-0.7, 0.2, 1.2))
-LEAD.arms_idle(f0, sides="L", out=0.16)
+# his arms follow his body along the escort path (keys computed from the evaluated root every 4 frames; computing them
+# after walk() used the END of the path and bent his left arm 25-49 cm behind his back)
+for f in range(f0, 5612, 4):
+    LEAD.at_frame(f)
+    LEAD.arms_side(f, sides="L", out=0.15)
+    rz = 1.42 + 0.03 * math.sin(f / 23.0)
+    LEAD.hand(f, "R", (-0.28, -0.55, rz), (-0.2, -1, 0.15), (0.2, 0, -1), pose="open_alarm", pole_char=(-0.7, 0.2, 1.2))
 LEAD.talk(f0 + 10, 5600, amp=1.0, seed=33, base=dict(smile=-1.0, brow=1.0))
 LEAD.spine(f0, flex=6, twist=10, head=(-6, 8)); LEAD.spine(5500, flex=8, twist=14, head=(-4, 10))
 DBL.stand(f0, DN, 270 - 20); DBL.arms_idle(f0); DBL.face(f0, smile=0.25, brow=-0.2); DBL.spine(f0, head=(-2, -10))
@@ -463,7 +481,13 @@ def wrist_frame(actor, s, f):
     return W, d, n.normalized(), a
 
 
-def hold(obj, actor, s, f0, f1, along=0.07, out=0.035, screen_out=True, roll=0.0, prev_parent=None):
+def pov_cam(f):
+    S.frame_set(f); bpy.context.view_layer.update()
+    hd = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
+    yw = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
+    return hd + yw @ Vector((-0.16, 0.2, 0.16))
+PH_OUT, LIC_OUT, PAS_OUT, PAS_FINGER = 0.05, 0.04, 0.045, 0.03
+def hold(obj, actor, s, f0, f1, along=0.07, out=0.035, screen_out=True, roll=0.0, prev_parent=None, face_to=None):
     """prop sits in the palm from f0..f1 (Child Of the wrist bone); hidden otherwise."""
     W, d, n, a = wrist_frame(actor, s, f0 + 2)
     p = W.translation + d * along + n * out
@@ -471,6 +495,10 @@ def hold(obj, actor, s, f0, f1, along=0.07, out=0.035, screen_out=True, roll=0.0
     y = d
     x = y.cross(z)
     Mp = Matrix((x, y, z)).transposed().to_4x4(); Mp.translation = p
+    if roll: Mp = Mp @ Matrix.Rotation(R_(roll), 4, 'Z')     # turn the printed face upright for the viewer
+    if face_to is not None:      # printed face turned to a point (the POV camera), text up = world up
+        z = (Vector(face_to) - p).normalized(); y = (Vector((0, 0, 1)) - z * z.z).normalized(); x = y.cross(z)
+        Mp = Matrix((x, y, z)).transposed().to_4x4(); Mp.translation = p + z * 0.035 - x * 0.03   # in front of the fingers, photo clear of the hand
     c = obj.constraints.new('CHILD_OF'); c.target = actor.obj; c.subtarget = "wrist." + s
     c.inverse_matrix = W.inverted()
     obj.matrix_basis = Matrix.Identity(4)
@@ -484,9 +512,32 @@ def hold(obj, actor, s, f0, f1, along=0.07, out=0.035, screen_out=True, roll=0.0
 hold(my_phone, LEAD, "R", 1236, L[7] + 30, along=0.075, out=0.022)
 hold(gphone, G2, "L", 1530, L[8] - 1, along=0.075, out=0.022)
 hold(duffel, DBL, "R", L[9] + 42, 1960, along=0.22, out=0.0)
-hold(lead_phone2, LEAD, "R", L[25] + 18, 4328, along=0.075, out=0.022)
-hold(lic, LEAD, "R", 4345, 4486, along=0.15, out=0.012)
-hold(pas, LEAD, "R", 4512, L[29] + 10, along=0.08, out=0.02)
+hold(lead_phone2, LEAD, "R", 4160, 4322, along=0.07, out=PH_OUT, roll=90)
+hold(lic, LEAD, "R", 4345, 4480, along=0.1, out=LIC_OUT, face_to=pov_cam(4347))
+hold(pas, LEAD, "L", 4500, L[29] + 10, along=0.085, out=PAS_OUT, roll=90)
+vis_obj([pas_hinge, pas_cov, pas_cf, pas_ci], 4500, L[29] + 10)
+# right hand turns the passport cover: fingertips under the free edge, following it over the spine
+S.frame_set(4520); bpy.context.view_layer.update()
+for f in list(range(4520, 4580, 2)) + [4600, 4636]:
+    S.frame_set(min(f, 4572)); bpy.context.view_layer.update()
+    edge = pas_cov.matrix_world @ Vector((0.0625, 0.0, -0.0009 - PAS_FINGER))
+    up = (pas_cov.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
+    pe = world_to_char(LEAD, edge)
+    LEAD.hand(f, "R", (pe.x - 0.07, pe.y + 0.09, pe.z - 0.045), (0.25, -1, 0.15), (0, 0, 1), pose="relaxed", pole_char=(-0.55, 0.2, 1.0))
+LEAD.hand(4510, "R", (-0.12, -0.3, 1.02), (0.25, -1, 0.15), (0, 0, 1), pose="relaxed", pole_char=(-0.55, 0.2, 1.0))
+# POV camera: right-behind-above his head, aimed at the item in his hands (keys every 4 frames)
+def item_at(f):
+    if f <= 4330: return lead_phone2
+    if f <= 4490: return lic
+    return pas
+for f in list(range(4144, 4613, 4)) + [4612]:
+    S.frame_set(f); bpy.context.view_layer.update()
+    hd = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
+    yw = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
+    cpos = pov_cam(f)
+    tg = item_at(f).matrix_world.translation
+    if 4492 < f < 4536: tg = tg + (pas.matrix_world.to_3x3() @ Vector((0.0, 0, 0)))
+    ck(f, cpos, tg, 32 if 4340 < f < 4492 else (40 if f < 4492 else 36))
 hold(scanner, G1, "R", 3672, 3840, along=0.06, out=0.03)
 sc2 = scanner.copy(); link(sc2)
 for ch in scanner.children:
@@ -503,7 +554,7 @@ VSIGN.parent = None
 VSIGN.matrix_basis = Matrix.Translation(W_.translation + Vector((0, 0, 0.78))) @ Euler((R_(90), 0, R_(-30 + 0))).to_matrix().to_4x4()
 vpole.location = (0, -0.6, 0.0)
 vis_obj([VSIGN, vpole], L[10] - 4, L[11] - 1)
-vis_obj([lic_b], 4400, 4486); vis_obj([lic_f], 4345, 4399)
+vis_obj([lic_b], 4400, 4480); vis_obj([lic_f], 4345, 4399)
 # scan line sweeps the face 3700-3780
 S.frame_set(3700); bpy.context.view_layer.update()
 hz = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head

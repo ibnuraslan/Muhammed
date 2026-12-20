@@ -270,3 +270,16 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
   - DBL: 5131–5149
   - Fix: push the hand targets out of the body, then re-render only those spans.
 - Packed `LicensedIdentity_v101_60fps.blend` (72 MB) opens with --factory-startup, 0 unpacked files, VO packed. Full-res test frames 1700 and 5950 are sharp; 196 s and 17 s per frame on 4 CPU threads. Not pushed yet; it gets the clip fixes first.
+
+## 05:35 UTC — client notes on full_cut_v1: in progress (send_message still refused)
+- **S16 restaged as LEAD's POV** (over his right shoulder, camera follows the item in his hands, frames 4144–4612):
+  1. phone in his open palm, "ACCOUNT UNAVAILABLE" readable;
+  2. license held up facing the camera; its photo is now a different man (G1 portrait; NO MATCH stamp moved onto the text so the photo stays clear);
+  3. passport in his left palm. New hinged passport (back cover + data page, cover on a hinge, animated 165° page turn 4536–4572, right hand following the cover edge) opens onto the photo of a different man (G2).
+  - Props attached with Child Of the wrist at the grip pose (`hold()`; new `roll` / `face_to` options so every printed face is upright for the viewer).
+  - body_prop_cross hands vs phone/license/passport/cover: 0 except 2 single frames of the right hand at 4548/4562 (being cleared now); final check runs on every frame.
+  - DOF: f-stop opens to f/16 for close targets so props in hand are sharp.
+- **S17 arm:** the idle-arm pole bent his right arm out behind his back. New `Actor.arms_side()` (elbow out and slightly back); his arms rise in shock as the double walks out (4775–4840), then drop.
+- **Everywhere:** limb_check over the whole film found ARMBACK in 5077–5577 (S18/S19): LEAD's left arm 25–49 cm behind his back. Cause: arm keys written after `walk()` used the END of the escort path. New `Actor.at_frame()`: his arms follow his body every 4 frames. S18 no longer has drifting T-pose arms; there is a protest gesture instead.
+- Director notes (grey frame, S2 lap close-up, S5 phone insert, S18 arms, S21 holo) and the 14 clip_scan spans (`s07_clip_fix`) are in the same build.
+- Next: rebuild (running) → full-res S16 stills for review → limb_check + clip_scan re-check → exact re-render list → full_cut_v2.

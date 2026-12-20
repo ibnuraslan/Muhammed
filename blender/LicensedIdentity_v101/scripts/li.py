@@ -145,6 +145,23 @@ class Actor:
         self.pos = path_e(f1); self.yaw = yf(f1)
         return f1
 
+    def at_frame(self, f):
+        """set self.pos / self.yaw from the evaluated root at frame f (hand keys during a walk must use these)."""
+        sc.frame_set(f)
+        pb = self.obj.pose.bones["root"]
+        M = self.obj.matrix_world @ pb.matrix; Mr = self.obj.matrix_world @ pb.bone.matrix_local
+        R = (M.to_3x3() @ Mr.to_3x3().inverted())
+        fw = R @ Vector((0, -1, 0))
+        self.pos = Vector((M.translation.x, M.translation.y, 0)); self.yaw = math.degrees(math.atan2(fw.x, -fw.y))
+
+    def arms_side(self, f, sides="LR", out=0.12, fwd=0.05, drop=0.0, pose="relaxed"):
+        """arms hanging naturally at the sides, elbows pointing out and slightly back (never behind the body)."""
+        for s in sides:
+            sx = 1 if s == "L" else -1
+            sh = self.sh[s]
+            p = Vector((sh.x + sx * out, sh.y - fwd, sh.z - 0.55 + drop + ground_z(self.pos.x, self.pos.y)))
+            self.hand(f, s, p, (0.0, -0.1, -1), (-sx, 0.1, 0), pose=pose, pole_char=(p.x + sx * 0.4, 0.18, p.z + 0.35))
+
     def turn(self, f0, f1, pos, y0, y1):
         """turn on the spot with small steps (no pivot-slide): a 4 mm walk whose heading eases y0 -> y1."""
         dy = ((y1 - y0 + 180.0) % 360.0) - 180.0
