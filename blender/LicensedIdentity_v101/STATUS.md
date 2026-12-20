@@ -253,3 +253,20 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
   - New `scripts/s06_focus_follow.py`: focus follows the camera target in 640–712 and 5643–6113. Re-render prev13 (272 frames, ≈12 min).
 - Still not changed (noted): S13 (3260–3510) is a ~4 s hold on LEAD bent over the tablet with a slow camera; a dome strut crosses the lens for 2 frames in S21.
 - Next: re-assemble → watch S2/S20/S21 again → final 540 + 2K MP4s, style_check / clip_scan / limb_check, package (already running) → push ≈04:15 UTC.
+
+## 04:35 UTC — FULL CUT pushed: `review/full_cut_v1.mp4`
+- 540×960, 30 fps, 101.9 s (3,056 frames), client VO, fixed-style captions, no frame stamp. Includes the prev13 focus fix (S2/S20/S21 close-ups sharp).
+- Watched start to end (all 3,057 frames on contact pages, with captions). style_check: PASS 5/5.
+- film_checks on the final build:
+  - DOUBLE: 0 (closest 0.889 m)
+  - ESCORT (5 mm): 0
+  - JUMP: 0
+  - SLIDE: only single-frame landings ≤13 mm
+- body_prop_cross on every seated range: 0 visible.
+- **Known, being fixed next:** clip_scan (2 cm depth) flags hands/forearms inside a body in 14 spans:
+  - LEAD's own torso: 1219–1231, 1429–1495, 1513–1579, 2317–2329, 2395–2431, 2473, 3475–3511, 3583–3619, 4171–4417 (mostly arms crossed or resting against the belly: forearm sinking into the tee)
+  - G1: 3643–3661
+  - G2: 4147–4153, 5113–5251 (own body); 5407–5515 (G2's palm on LEAD's back sinks in during the escort)
+  - DBL: 5131–5149
+  - Fix: push the hand targets out of the body, then re-render only those spans.
+- Packed `LicensedIdentity_v101_60fps.blend` (72 MB) opens with --factory-startup, 0 unpacked files, VO packed. Full-res test frames 1700 and 5950 are sharp; 196 s and 17 s per frame on 4 CPU threads. Not pushed yet; it gets the clip fixes first.
