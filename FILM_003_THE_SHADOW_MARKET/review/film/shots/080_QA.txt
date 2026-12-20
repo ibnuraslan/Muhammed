@@ -1,0 +1,38 @@
+SHOT 080 v2 - self-review (Mara: pocket -> handful of coins -> clatter/spread -> roller -> hesitation -> push)
+Action keyed procedurally on twos (spline curves through ~20 hand keys + body/head curves), head leads body by ~2 frames.
+
+Test pass 1 (12 frames, 1-67 step 6) - failures found and fixed:
+ 1. Contact/reach: right hand could not reach the coin landing spot (~13 cm short); coins appeared on the
+    counter with no hand on them, and the push missed the pile.  FIX: all counter targets pulled 13 cm toward
+    her, chest lean on slam/push raised (26-28 deg), Mara moved 4 cm closer to the counter, coin landing spot
+    moved under the hand tip.
+ 2. Camera: the high over-shoulder angle was mostly coat/hood, so the story (hand, pocket, coins) was small.
+    FIX: camera moved round to her right side (35 mm, high 3/4), framed on pocket + counter + pile.
+ 3. Push end key was out of reach (hand straightened and stopped = freeze).  FIX: push end 4.90 -> reachable.
+Test pass 2 (frames 43/61/79): hand still ~10 cm short -> fix 1 extended (move + landing spot).
+
+Checked OK:
+ - Props attached: coins in the fist are computed from the hand bone matrix every frame (constrained, no float);
+   they only appear once the hand leaves the pocket.  Pocket flap is bone-parented to the hips.
+ - Coins: clatter (decaying bounce + tilt), spread with friction decay, one stacked coin; roller rolls without
+   slipping (spin = distance / radius), curves as it slows, Euler-disk wobble, falls flat with a small bounce.
+ - Left hand planted on the counter (world-fixed IK target), feet planted (leg IK), breathing, 3 blinks,
+   weight shift into the right hip during the dig.
+ - Lighting: warm counter key + cool rim on coin edges; skin reads warm.
+
+Known limits (no time left before the deadline):
+ - Mara's hand is a mitten (no finger bones) - no finger curl on the grab or spread on the push.
+ - No cloth sim on the coat; sleeve follows the skin only.
+ - Rendered at 640x360 (EEVEE software GL, ~20 s/frame here) and upscaled to 1280x720 to hit the deadline.
+ - Rendered in 4 chunks: Blender ran out of memory after ~8-20 frames per process (memory grows each frame).
+
+Final render review (frames checked after encode) - STILL FAILING, not fixed in time:
+ A. Contact: after the drop the right hand ends at the counter's near edge, ~5-8 cm short of the pile, so the
+    slow push does not touch the coins (they slide without visible contact). The hand also reads low/in front of
+    the coat rather than flat on the top. Next fix: put the coins where the IK tip actually lands (read back the
+    solved tip and use it), or bend her forward from the hips so she can reach.
+ B. Camera: at the slam (f37-45) the coat bulk hides the hand and the coins as they hit. The camera needs to sit
+    more to the front (baker's side) or lower so the hand/pile is clear of the coat.
+ C. Coat/hood fills ~40% of frame on the left; it should be pushed out of frame.
+ Working: the pocket dig (hand dives into the coat at the hip, wiggles, pulls out), coins held in the fist on
+ the up-arc, the spread on the counter, the roller wobbling and falling flat, the left hand planted.

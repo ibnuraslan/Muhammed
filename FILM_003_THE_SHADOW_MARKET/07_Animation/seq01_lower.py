@@ -11,7 +11,7 @@ import os, sys, math, random, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bpy
-from mathutils import Vector, Matrix, Euler
+from mathutils import Vector, Matrix, Euler, Quaternion
 import anim_lib as A
 
 R = math.radians
@@ -708,72 +708,243 @@ def shot_070(sc, test):
         key_cam(cam, f, W(-1, 28.08 - 0.03 * u, -1.6 + 0.12 * u, 1.3), eye + Vector((0, 0, -0.03)))
 
 
+def spl(keys, t):
+    """Catmull-Rom spline through (time, value) keys; value = float or Vector. Clamped at the ends."""
+    if t <= keys[0][0]: return keys[0][1].copy() if hasattr(keys[0][1], "copy") else keys[0][1]
+    if t >= keys[-1][0]: return keys[-1][1].copy() if hasattr(keys[-1][1], "copy") else keys[-1][1]
+    for i in range(len(keys) - 1):
+        t0, p1 = keys[i]; t1, p2 = keys[i + 1]
+        if t0 <= t <= t1: break
+    p0 = keys[i - 1][1] if i > 0 else p1
+    p3 = keys[i + 2][1] if i + 2 < len(keys) else p2
+    tm0 = keys[i - 1][0] if i > 0 else t0 - (t1 - t0)
+    tm3 = keys[i + 2][0] if i + 2 < len(keys) else t1 + (t1 - t0)
+    dt = t1 - t0; u = (t - t0) / dt
+    m1 = (p2 - p0) * (dt / (t1 - tm0)); m2 = (p3 - p1) * (dt / (tm3 - t0))
+    u2, u3 = u * u, u * u * u
+    return p1 * (2 * u3 - 3 * u2 + 1) + m1 * (u3 - 2 * u2 + u) + p2 * (-2 * u3 + 3 * u2) + m2 * (u3 - u2)
+
+
+def coat_point(R_, z, side_dir_local):
+    """outermost evaluated-mesh point of the character at height z in a local direction (for the pocket flap)."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = R_.mesh.evaluated_get(dg).to_mesh()
+    mw = R_.mesh.matrix_world; inv = R_.ob.matrix_world.inverted()
+    d = side_dir_local.normalized(); best = None; bd = -1
+    for v in me.vertices:
+        p = inv @ (mw @ v.co)
+        if abs(p.z - z) < 0.025:
+            s = p.dot(d)
+            if s > bd: bd, best = s, p.copy()
+    R_.mesh.evaluated_get(dg).to_mesh_clear()
+    return best
+
+
 def shot_080(sc, test):
-    """HAND INSERT 2, top: Mara's hand counts coins onto the counter, one by one, slower; the last one rolls away."""
+    """HAND INSERT 2, high 3/4: Mara digs in her coat pocket, pulls out a small handful of coins and sets them down in one
+    motion - they clatter and spread, one rolls away on its edge, wobbles, falls flat. Her hand hesitates, then slowly
+    pushes the little pile forward."""
     frs = frames("080")
     mara = hero("mara", 2048, (0.7, 0.85))
-    mloc = W(-1, 31.22, 0.42, 0.0)
+    mloc = W(-1, 31.22, 0.38, 0.0)
     place(mara, mloc, 180)
-    cx, cy = mloc.x - 0.36, mloc.y + 0.24          # in front of her right hand, on the oak top
-    zc = COUNTER_Z + 0.0011
-    coins = [bpy.data.objects[f"Coin_{k:02d}"] for k in range(1, 6)]
-    slots = [Vector((cx, cy + (k - 1.5) * 0.034, zc)) for k in range(4)]
-    roll_start = Vector((cx + 0.01, cy + 2.7 * 0.034, zc + 0.0109))
-    for cn in coins: cn.rotation_euler = (0, 0, cn.rotation_euler.z)
-    cc = Vector((cx + 0.06, cy + 0.06, COUNTER_Z))
-    cam = camera("CAM080", 50, cc + Vector((0.04, -0.02, 0.6)), cc, fstop=4.5)
-    times = [0.45, 1.1, 1.85, 2.7]        # each coin slower
-    pouch = Vector((cx + 0.2, cy - 0.12, COUNTER_Z + 0.12))
+    H = mara.H
+    zc = COUNTER_Z + 0.0021            # coin centre lying flat
+    RC = 0.026                         # coin radius
+    wl = lambda p: mara.ob.matrix_world @ Vector(p)
+
+    # ---- the coat pocket: outermost coat point at the right hip, a dark flap parented to the hips bone
+    hipR = mara.hipj["R"]
+    pz = hipR.z + 0.02
+    cp = coat_point(mara, pz, Vector((0.55, -1.0, 0.0))) or (hipR + Vector((0.08, -0.16, 0.02)))
+    pocket_mouth = cp + Vector((0.01, -0.01, 0.0))                 # local
+    pocket_in = cp + Vector((-0.02, 0.05, -0.07))                  # tip inside the pocket
+    bpy.ops.mesh.primitive_plane_add(size=1.0)
+    flap = bpy.context.active_object; flap.name = "MaraPocketFlap"
+    flap.scale = (0.13, 0.055, 1)
+    nrm = Vector((0.55, -1.0, 0.0)).normalized()
+    flap.matrix_world = mara.ob.matrix_world @ (Matrix.Translation(cp + nrm * 0.008 + Vector((0, 0, 0.02))) @
+                        nrm.to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Diagonal((0.13, 0.055, 1, 1)))
+    fm = bpy.data.materials.new("PocketFlap"); fm.diffuse_color = (0.05, 0.045, 0.04, 1)
+    try:
+        bsdf = fm.node_tree.nodes.get("Principled BSDF"); bsdf.inputs["Base Color"].default_value = (0.045, 0.04, 0.035, 1)
+        bsdf.inputs["Roughness"].default_value = 0.9
+    except Exception: pass
+    flap.data.materials.append(fm)
+    mwf = flap.matrix_world.copy()
+    flap.parent = mara.ob; flap.parent_type = "BONE"; flap.parent_bone = "hips"
+    bpy.context.view_layer.update(); flap.matrix_world = mwf
+
+    # ---- world targets
+    drop = Vector((-4.85, 31.42, COUNTER_Z))
+    hz = COUNTER_Z + 0.04                # hand tip height when flat on the top
+    PMw, PIw = wl(pocket_mouth), wl(pocket_in)
+    HAND = [  # (t, world tip target) - anticipation, dive, dig, pull, wind-up, slam, recoil, hesitate, push
+        (0.00, Vector((-4.720, 31.40, hz + 0.005))),
+        (0.18, Vector((-4.720, 31.40, hz + 0.012))),
+        (0.36, Vector((-4.700, 31.42, hz + 0.075))),     # anticipation: lifts off the top
+        (0.58, Vector((-4.640, 31.52, 1.00))),           # arcs out round the counter edge
+        (0.76, PMw + Vector((0.0, 0.0, 0.04))),
+        (0.88, PIw),                                    # in the pocket
+        (0.96, PIw + Vector((0.015, 0.005, 0.015))),    # digs
+        (1.04, PIw + Vector((-0.012, -0.004, -0.012))),
+        (1.12, PIw + Vector((0.006, 0.0, 0.004))),      # grabs
+        (1.26, PMw + Vector((0.01, 0.02, 0.09))),       # yanks out, up
+        (1.42, Vector((-4.710, 31.46, 1.20))),           # big arc over the top
+        (1.56, Vector((-4.770, 31.43, 1.235))),          # wind-up peak
+        (1.667, Vector((-4.825, 31.42, hz))),           # SLAM - coins out
+        (1.76, Vector((-4.820, 31.425, hz + 0.022))),    # recoil
+        (1.90, Vector((-4.805, 31.43, hz + 0.012))),
+        (2.20, Vector((-4.795, 31.435, hz + 0.04))),    # hesitates, hovers, watching the coin
+        (2.55, Vector((-4.785, 31.43, hz + 0.055))),
+        (2.80, Vector((-4.775, 31.43, hz + 0.05))),
+        (2.98, Vector((-4.800, 31.425, hz + 0.008))),    # lowers behind the pile
+        (3.40, Vector((-4.90, 31.42, hz + 0.004))),     # slowly pushes it forward
+        (3.50, Vector((-4.905, 31.42, hz + 0.004))),
+    ]
+    T_SLAM = 1.667
+    # hand direction (armature-local aims): relaxed down -> down into pocket -> palm flat forward on the counter
+    fwd = Vector((1, 0, 0)); down = Vector((0, 0, -1))
+    HDIR = [(0.0, Vector((0.9, -0.05, -0.45))), (0.36, Vector((0.7, -0.1, -0.7))), (0.7, Vector((0.25, -0.2, -1))),
+            (1.12, Vector((0.1, -0.15, -1))), (1.30, Vector((0.6, -0.1, -0.6))), (1.56, Vector((0.6, 0.0, -0.75))),
+            (1.667, Vector((1.0, -0.05, -0.35))), (1.9, Vector((1.0, -0.05, -0.4))), (2.5, Vector((0.95, -0.05, -0.55))),
+            (2.98, Vector((1.0, 0.0, -0.3))), (3.5, Vector((1.0, 0.05, -0.25)))]
+    # body curves (seconds -> value). head leads the body by ~2 frames.
+    CH_LEAN = [(0, 14), (0.3, 12), (0.55, 6), (0.9, 8), (1.2, 6), (1.5, 9), (1.667, 26), (1.8, 22), (2.1, 18),
+               (2.6, 17), (2.95, 20), (3.5, 28)]
+    CH_TURN = [(0, 0), (0.3, 3), (0.7, -16), (1.1, -18), (1.4, -6), (1.62, 4), (1.75, 2), (2.4, -4), (2.9, 0), (3.5, 3)]
+    CH_TILT = [(0, 0), (0.5, 0), (0.85, -9), (1.15, -8), (1.45, 0), (2.0, 1), (3.5, 0)]
+    WEIGHT = [(0, 0.0), (0.4, 0.15), (0.9, -0.75), (1.2, -0.6), (1.6, -0.1), (1.75, 0.05), (2.5, -0.1), (3.5, 0.25)]
+    DIP = [(0, 0.0), (0.36, 0.01), (0.9, -0.03), (1.2, -0.02), (1.5, 0.008), (1.667, -0.022), (1.85, -0.012),
+           (2.4, -0.008), (3.5, -0.015)]
+    HD_NOD = [(0, 28), (0.2, 34), (0.5, 40), (0.95, 38), (1.25, 28), (1.5, 22), (1.6, 30), (1.75, 34), (2.1, 30),
+              (2.5, 26), (2.85, 34), (3.5, 38)]
+    HD_TURN = [(0, 0), (0.25, -6), (0.55, -22), (1.0, -24), (1.3, -8), (1.55, 2), (1.8, 6), (2.15, 22), (2.55, 26),
+               (2.8, 20), (3.0, 2), (3.5, -2)]
+    lhand = Vector((-4.82, 31.03, hz))      # left hand planted on the counter for support
+
+    # coins: 6 in the handful (one is the roller)
+    src = [bpy.data.objects[f"Coin_{k:02d}"] for k in range(1, 6)]
+    coins = list(src)
+    for k in range(2):
+        c = src[k].copy(); c.data = src[k].data; bpy.data.collections["Coins"].objects.link(c); coins.append(c)
+    for c in coins:
+        c.rotation_mode = "QUATERNION"
+        if c.animation_data: c.animation_data_clear()
+    rr = random.Random(80)
+    in_hand = [Vector((rr.uniform(-0.018, 0.018), rr.uniform(-0.06, -0.025), rr.uniform(-0.018, 0.0))) for _ in coins]
+    in_rot = [Quaternion((1, 0, 0), R(rr.uniform(40, 120))) @ Quaternion((0, 0, 1), R(rr.uniform(0, 360))) for _ in coins]
+    ROLL = 5
+    # scatter: final offsets from the slam point (world xy), decay time, bounce, layer
+    spread = [((-0.035, 0.03), 0), ((0.01, -0.035), 0), ((-0.075, -0.01), 0), ((0.03, 0.03), 0), ((-0.02, -0.005), 1),
+              (None, 0), ((-0.11, 0.055), 0)]
+    slam_xy = Vector((-4.80, 31.43, 0))
+    tau = 0.11
+
+    def push_dx(t):
+        if t < 2.98: return 0.0
+        return min(0.0, spl(HAND, t).x - spl(HAND, 3.02).x)
+
+    def coin_pose(i, t, tipM):
+        """world matrix of coin i at time t"""
+        if t < 1.18:
+            return None
+        if t < T_SLAM:
+            return tipM @ Matrix.Translation(in_hand[i]) @ in_rot[i].to_matrix().to_4x4()
+        u = t - T_SLAM
+        if i == ROLL:
+            return roll_pose(u)
+        off, layer = spread[i]
+        k = 1 - math.exp(-u / tau)
+        p = slam_xy + Vector((off[0], off[1], 0)) * k
+        p.x += push_dx(t)
+        bounce = 0.014 * abs(math.sin(u * 38 + i)) * math.exp(-u / 0.07)
+        p.z = zc + 0.0042 * layer + bounce
+        tilt = R(35) * math.exp(-u / 0.06) * math.cos(u * 40 + i)
+        spin = R(200) * (i - 2.5) / 3 * k
+        q = Quaternion((math.cos(i), math.sin(i), 0), tilt + (R(4) if layer else 0)) @ Quaternion((0, 0, 1), spin + i)
+        return Matrix.Translation(p) @ q.to_matrix().to_4x4()
+
+    def roll_pose(u):
+        # rolls off the pile along -X (toward the baker), curving to +Y as it slows; wobbles down and falls flat
+        L = 0.42 * (1 - math.exp(-u / 0.75))
+        head = R(8) + R(28) * min(1, u / 1.2) ** 2                       # path heading drift
+        p = slam_xy + Vector((-L * math.cos(head * 0.5), L * math.sin(head * 0.5), 0))
+        spin = -L / RC                                                    # rolling without slipping
+        if u < 0.65:
+            th = R(4) + R(10) * (u / 0.65) ** 2 + R(3) * math.sin(u * 20)
+            phi = 0.0
+        elif u < 1.1:
+            w = (u - 0.65) / 0.45
+            th = R(14) + R(66) * w ** 1.6                                 # wobble (Euler's disk), faster as it falls
+            phi = (u - 0.65) * (10 + 30 * w)
+        else:
+            th = R(90); phi = 0.45 * (10 + 30)
+        flat_bounce = 0.0
+        if u >= 1.1:
+            v = u - 1.1
+            flat_bounce = 0.006 * abs(math.sin(v * 45)) * math.exp(-v / 0.05)
+        th_c = min(th, R(90))
+        zcen = RC * math.cos(th_c) + 0.002 * math.sin(th_c) + COUNTER_Z + flat_bounce
+        p.z = zcen
+        trav = Vector((-math.cos(head * 0.5), math.sin(head * 0.5), 0))
+        side = Vector((0, 0, 1)).cross(trav)
+        lean_axis = (trav * math.cos(phi) + side * math.sin(phi)).normalized()
+        upright = trav.to_track_quat("Y", "Z") @ Quaternion((0, 1, 0), R(90))   # disk axis horizontal, sideways
+        q = Quaternion(lean_axis, th_c) @ upright @ Quaternion((0, 0, 1), spin)
+        return Matrix.Translation(p) @ q.to_matrix().to_4x4()
+
+    def dly(keys, t, d):
+        return spl(keys, t - d)
+
     for f in frs:
         t = T(f)
-        P = A.stand_pose(mara, t, tired=0.3)
-        P["chest"] = [P["chest"], ("lean", 22)]; P["head"] = [P["head"], ("nod", 25)]
-        k = min(4, sum(1 for x in times if t >= x - 0.45))
-        if k < 4:
-            tgt = slots[k] + Vector((0.0, 0.0, 0.012))
-            prev = slots[k - 1] + Vector((0.01, 0, 0.03)) if k > 0 else pouch
-            u = A.smooth((t - (times[k] - 0.45)) / 0.4)
-            hand = prev.lerp(tgt, u) + Vector((0, 0, 0.02 * math.sin(math.pi * u)))
-        else:
-            hand = (slots[3] + Vector((0.01, 0.0, 0.03))).lerp(roll_start + Vector((0.0, -0.015, 0.02)), A.smooth((t - 2.75) / 0.25))
-            hand = hand.lerp(slots[3] + Vector((0.07, 0.02, 0.06)), A.smooth((t - 3.15) / 0.3))
+        P = A.stand_pose(mara, t, tired=0.25, breathe=1.0, weight=spl(WEIGHT, t - 0.06))
+        P["@root"] = Vector(P["@root"]) + Vector((0, 0, spl(DIP, t - 0.04) * H))
+        for s in "LR":
+            hip = mara.hipj[s] + Vector(P["@root"])
+            P.update(mara.leg_dirs(s, hip, mara.ankle[s].copy()))
+        lean, turn, tilt = dly(CH_LEAN, t, 0.06), dly(CH_TURN, t, 0.06), dly(CH_TILT, t, 0.06)
+        P["spine"] = [P["spine"], ("lean", 0.45 * lean), ("turn", 0.4 * turn), ("tilt", 0.5 * tilt)]
+        P["chest"] = [P["chest"], ("lean", 0.6 * lean), ("turn", 0.6 * turn), ("tilt", 0.5 * tilt)]
+        hn, ht = spl(HD_NOD, t), spl(HD_TURN, t)
+        P["neck"] = [P["neck"], ("nod", 0.35 * hn), ("turn", 0.3 * ht)]
+        P["head"] = [P["head"], ("nod", 0.65 * hn), ("turn", 0.7 * ht), ("tilt", -4 * math.sin(t * 1.7))]
+        # right arm: IK to the hand path (shoulder posed with the spine), hand aim spline
         sh = mara.posed_point(P, "upper_arm.R")
-        P.update(mara.arm_dirs("R", sh, to_local(mara, hand), pole=Vector((0.0, -1, -0.4)), hand_dir=None))
-        mats = mara.key(P, f, blink_face(t, [1.3], {"sad": 0.5}))
-        tip = mara.ob.matrix_world @ (mats["hand.R"] @ Vector((0, mara.len["hand.R"] * 0.92, 0)))
-        for i, cn in enumerate(coins[:4]):
-            ti = times[i]
-            if t < ti - 0.45:
-                cn.location = (tip + Vector((0, 0, -0.012))) if i == k else slots[i] + Vector((0, 0, -0.5))
-            elif t < ti:
-                cn.location = tip + Vector((0, 0, -0.012))
-                cn.location.z = max(cn.location.z, zc)
+        tgt = to_local(mara, spl(HAND, t))
+        hd = spl(HDIR, t)
+        P.update(mara.arm_dirs("R", sh, tgt, pole=Vector((-0.3, -1, -0.6)), hand_dir=hd))
+        shl = mara.posed_point(P, "upper_arm.L")
+        lt = to_local(mara, lhand + Vector((0, 0, 0.003 * math.sin(t * 2))))
+        P.update(mara.arm_dirs("L", shl, lt, pole=Vector((-0.2, 1, -0.7)), hand_dir=Vector((1, 0.1, -0.4))))
+        face = blink_face(t, [0.42, 2.05, 2.95], {"sad": 0.35 + 0.25 * A.smooth((t - 2.0) / 0.5), "brows_up": 0.2})
+        mats = mara.key(P, f, face)
+        hm = mara.ob.matrix_world @ mats["hand.R"]
+        tipM = hm @ Matrix.Translation((0, mara.len["hand.R"] * 0.72, 0))
+        for i, c in enumerate(coins):
+            M = coin_pose(i, t, tipM)
+            if M is None:
+                c.location = (0, 0, -5); c.rotation_quaternion = (1, 0, 0, 0)
             else:
-                cn.location = slots[i]
-            cn.keyframe_insert("location", frame=f)
-        c5 = coins[4]
-        if t < 2.25:
-            c5.location = Vector((0, 0, -5)); c5.rotation_euler = (0, 0, 0)
-        elif t < 2.95:
-            c5.location = tip + Vector((0, 0, -0.012)); c5.location.z = max(c5.location.z, roll_start.z)
-            c5.rotation_euler = (R(90), 0, R(90)) if t > 2.75 else (0, 0, 0)
-        else:
-            u = t - 2.95
-            dist = min(0.24, 0.2 * u + 0.04 * u * u)
-            c5.location = roll_start + Vector((0.0, dist, 0))
-            wob = R(90)
-            if u > 0.35: wob = R(90) - R(min(25, 60 * (u - 0.35)))
-            c5.rotation_euler = Euler((wob, dist / 0.012, R(90)))
-            if u > 0.5:
-                fall = A.smooth((u - 0.5) / 0.12)
-                c5.location.z = lerp(roll_start.z, zc, fall); c5.rotation_euler.x = lerp(wob, 0.0, fall)
-        c5.keyframe_insert("location", frame=f); c5.keyframe_insert("rotation_euler", frame=f)
+                loc, q, _ = M.decompose()
+                c.location = loc
+                pq = c.get("_q")
+                if pq is not None and Quaternion(pq).dot(q) < 0: q = -q
+                c["_q"] = list(q); c.rotation_quaternion = q
+            c.keyframe_insert("location", frame=f); c.keyframe_insert("rotation_quaternion", frame=f)
     mara.finish()
-    for cn in coins: A.set_constant(cn)
-    light("CounterKey", "AREA", Vector((cx - 0.4, cy, COUNTER_Z + 1.4)), 40, (1.0, 0.65, 0.35), 0.8, target=cc, shadow=True)
-    for f in (1, nframes("080")):
+    for c in coins:
+        A.set_constant(c)
+        if "_q" in c: del c["_q"]
+
+    cc = Vector((-4.80, 31.36, 0.99))
+    light("CounterKey", "AREA", Vector((-5.3, 31.1, COUNTER_Z + 1.3)), 45, (1.0, 0.65, 0.35), 0.8, target=drop, shadow=True)
+    light("CoinRim", "SPOT", Vector((-5.6, 31.9, COUNTER_Z + 0.5)), 25, (0.55, 0.7, 1.0), 0.1, target=drop)
+    cam = camera("CAM080", 35, Vector((-4.88, 32.22, 1.62)), cc, fstop=4.0)
+    for f in (1, 40, nframes("080")):
         u = (f - 1) / (nframes("080") - 1)
-        key_cam(cam, f, cc + Vector((0.04, -0.02, 0.6 - 0.04 * u)), cc + Vector((0, 0.02 * u, 0)))
+        key_cam(cam, f, Vector((-4.88 - 0.04 * u, 32.22 - 0.06 * u, 1.62 - 0.03 * u)), cc + Vector((-0.06 * u, 0, 0.01 * u)))
 
 
 def shot_090(sc, test):
