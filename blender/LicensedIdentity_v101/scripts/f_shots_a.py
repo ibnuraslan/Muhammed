@@ -127,7 +127,7 @@ for f, fl, hd, sm, br in ((f0, 8, (8, 0), 0.4, 0.3), (460, 12, (12, 6), 0.6, 0.5
 LEAD.blink(f0, f1, seed=6)
 # tablet: on the stand, screen toward LEAD (states pitch_0..3)
 S.frame_set(0)
-tablet.location = (DESK.x + 0.05, DESK.y - 0.18, DESK_TOP + 0.1); tablet.rotation_euler = (R_(-62), 0, R_(180))
+tablet.location = (DESK.x + 0.05, DESK.y - 0.18, DESK_TOP + 0.1); tablet.rotation_euler = (R_(62), 0, 0)   # v3: screen upright for LEAD (was upside down)
 tablet.keyframe_insert("location", frame=1); tablet.keyframe_insert("rotation_euler", frame=1)
 for nm, a_, b_ in (("pitch_0", f0, 559), ("pitch_1", 560, 599), ("pitch_2", 600, 639), ("pitch_3", 640, f1)):
     vis_obj([TAB_SCR[nm]], a_, b_)
@@ -180,7 +180,7 @@ LEAD.hand(812, "L", (0.25, -0.05, 0.98), (0, -0.2, -1), (-1, 0, 0), pose="relaxe
 LEAD.blink(f0, f1, seed=7)
 # camera: from the billboard eyes, pull back and crane down to a low wide with LEAD under his giant face
 bbn = Vector((0, -1, 0))
-ck(f0, BB + Vector((-1.5, -1.3, 0.45)), BB + Vector((-1.5, 0, 0.45)), 35)
+ck(f0, BB + Vector((-0.9, -6.6, -1.1)), BB + Vector((-0.8, 0, -0.9)), 30)     # v3: opens on the whole billboard over the street (no half-ad frame)
 ck(f0 + 50, BB + Vector((-0.6, -6.0, -1.0)), BB + Vector((-0.6, 0, -1.2)), 30)
 ck(800, (210.8, -4.8, 0.55), (209.3, 1.2, 3.6), 22)
 ck(f1 - 8, (212.4, -3.2, 0.85), (209.4, 1.3, 3.1), 25)
@@ -225,9 +225,9 @@ ck(f0 + 2, (213.6, -0.8, 1.45), (212.4, 2.85, 1.4), 28)
 ck(1050, (214.2, -0.7, 1.45), (213.6, 2.85, 1.35), 26)
 ck(1070, (215.6, -0.9, 1.45), (215.4, 2.8, 1.3), 24)
 ck(1100, (218.3, 0.0, 1.55), (219.4, 2.3, 1.3), 30)     # wide while he arrives (he stays >= 1.5 m from the lens)
-ck(1110, (219.75, 0.75, 1.1), (219.5, 2.0, 1.2), 30)       # across the cafe table: phone screen in the foreground, LEAD's face above it
-ck(1138, (219.68, 0.95, 1.08), (219.5, 2.05, 1.25), 32)
-ck(1144, (219.75, 0.9, 1.2), (219.5, 2.2, 1.4), 32)
+ck(1110, (219.85, 0.5, 1.28), (219.5, 2.05, 1.3), 24)       # v3: across the cafe table, wide enough for his face and the phone
+ck(1138, (219.8, 0.62, 1.28), (219.5, 2.05, 1.32), 25)
+ck(1144, (219.85, 0.6, 1.35), (219.5, 2.2, 1.42), 26)
 ck(1158, (220.25, 0.75, 1.42), (219.5, 2.25, 1.45), 32)     # up to his face as he reacts
 ck(1180, (220.1, 0.55, 1.5), (219.5, 2.2, 1.4), 32)
 ck(1215, (220.5, 0.3, 1.5), (219.5, 2.3, 1.45), 30)      # head stays in frame (director note f1229)
@@ -254,7 +254,7 @@ LEAD.hand(f1, "R", (-0.14, -0.34, 1.2), (0.1, -0.4, 1), (0, -1, 0.2), pose="wrap
 LEAD.spine(1348, flex=-8, head=(-14, -6)); LEAD.spine(f1, flex=4, head=(8, 0))
 LEAD.face(f1, smile=1.0, brow=0.4, jaw=0.1); LEAD.blink(f0, f1, seed=10)
 # camera: over-the-shoulder macro on the counter, then a 150 deg orbit with the celebration
-orbit(f0, f1, (219.5, 2.3, 1.4), 1.15, 1.5, 140, -30, 1.9, 1.5, 32, 28, tz0=1.25, tz1=1.5)
+orbit(f0, f1, (219.5, 2.3, 1.4), 1.6, 1.5, 55, -30, 1.6, 1.5, 28, 28, tz0=1.45, tz1=1.5)     # v3: from his front-right (it opened on his back)
 
 # ================================================================== S7  MORNING: "THIEF"  1399-1655
 f0, f1 = L[7], L[8] - 1
@@ -289,8 +289,8 @@ ck(1480, (222.2, 0.9, 1.0), (220.2, 2.2, 1.35), 26)
 ck(1560, (221.0, 0.75, 1.1), (219.5, 2.3, 1.55), 30)
 ck(1610, (220.6, 1.05, 1.45), (219.5, 2.35, 1.62), 38)
 # rise up the facade toward the apartment window (sky grades to dusk) -> portal
-ck(f1 - 20, (220.4, 0.6, 3.2), (219.6, 3.62, 4.8), 28)
-ck(f1, (219.6, 2.8, 5.6), (219.6, 3.62, 5.6), 28)
+ck(f1 - 20, (220.7, 0.95, 1.5), (219.5, 2.35, 1.6), 34)     # v3: stays on LEAD into the cut (it panned up an empty facade)
+ck(f1, (220.6, 1.1, 1.55), (219.5, 2.35, 1.62), 36)
 night_key(f1 - 40, 0.0); night_key(f1, 1.0)
 portal(L[8])
 sun_key(L[8], 68, 95, 0.0)
@@ -418,5 +418,5 @@ ck(2300, (301.3, 2.0, 1.25), (300.0, 1.3, 0.8), 30)
 ck(2380, (300.9, 0.2, 1.05), (300.0, 1.85, 1.1), 32)
 ck(2460, (300.6, 0.3, 1.15), (300.0, 1.9, 1.12), 36)
 ck(2500, (301.2, -0.6, 1.3), (300.0, 1.4, 1.3), 28)
-ck(f1, (302.4, -0.6, 1.5), (302.9, -0.9, 1.4), 26)
+ck(f1, (301.0, -0.35, 1.45), (300.0, 1.5, 1.5), 30)     # v3: stays on LEAD (it turned to an empty wall)
 portal(L[13])
