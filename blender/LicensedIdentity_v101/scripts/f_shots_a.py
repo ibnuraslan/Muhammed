@@ -94,7 +94,7 @@ orbit(1, 240, (0, 0, 1.45), 1.25, 1.15, -38, 62, 1.3, 1.5, 30, 30, tz0=1.55, tz1
 orbit(240, 285, (0, 0, 1.45), 1.15, 1.25, 62, 95, 1.5, 1.75, 30, 28, tz0=1.55, tz1=1.6)
 bpy.context.view_layer.update()
 mon_scr = mon_b.children[0]
-screen_push(300, f1, mon_scr, 1.2, 0.07, lens=30)
+screen_push(300, f1, mon_scr, 1.2, 0.32, lens=30)   # stops with the face-mesh UI readable (no screen-filling grey before the cut)
 portal(L[2])
 
 # ================================================================== S2  OFFICE: THE DEAL  329-712
@@ -150,11 +150,12 @@ LEAD.hand(f1, "R", (-0.2, -0.55, DESK_TOP + 0.07), (0, -1, 0.0), (0, 0, -1), pos
 # camera: pull out of the portal monitor -> over EMP's shoulder onto LEAD -> arc to a 3/4 two-shot -> push into the tablet
 pm_scr = PORTAL_MON.children[0]; bpy.context.view_layer.update()
 pmM = pm_scr.matrix_world; pn = (pmM.to_3x3() @ Vector((0, 0, 1))).normalized()
-ck(f0, pmM.translation + pn * 0.07, pmM.translation, 30)
-ck(f0 + 40, pmM.translation + pn * 1.6 + Vector((0.6, 0, -0.1)), pmM.translation + Vector((1.0, -2.5, -0.3)), 30)
+ck(f0, pmM.translation + pn * 0.32, pmM.translation, 30)
+ck(f0 + 30, pmM.translation + pn * 1.6 + Vector((0.6, 0, -0.1)), pmM.translation + Vector((1.0, -2.5, -0.3)), 30)
 ck(430, (DESK.x - 0.75, DESK.y + 1.6, 1.78), (DESK.x + 0.15, DESK.y - 1.0, 1.15), 32)
 ck(520, (DESK.x + 1.9, DESK.y + 0.15, 1.35), (DESK.x + 0.1, DESK.y - 0.7, 1.05), 26)
 ck(600, (DESK.x + 1.25, DESK.y + 0.65, 1.3), (DESK.x + 0.15, DESK.y - 0.85, 1.1), 30)
+ck(625, (DESK.x + 0.3, DESK.y + 0.05, 1.8), (DESK.x + 0.1, DESK.y - 0.45, 0.95), 32)   # over the desk, not through his lap
 ck(650, (DESK.x - 0.7, DESK.y - 0.62, 1.22), (DESK.x + 0.05, DESK.y - 0.18, 0.86), 35)   # his LEFT side: the pointing right arm stays out of the lens
 bpy.context.view_layer.update()
 tsM = TAB_SCR["pitch_3"].matrix_world; tn = (tsM.to_3x3() @ Vector((0, 0, 1))).normalized()
@@ -222,10 +223,9 @@ cph = cafe_phone
 ck(f0 + 2, (213.6, -0.8, 1.45), (211.4, 2.6, 1.4), 28)
 ck(1070, (215.6, -0.9, 1.45), (215.4, 2.8, 1.3), 24)
 ck(1100, (218.3, 0.0, 1.55), (219.4, 2.3, 1.3), 30)     # wide while he arrives (he stays >= 1.5 m from the lens)
-ck(1110, (219.3, 0.95, 1.45), (219.52, 1.64, 0.9), 32)
-ck(1118, (219.52, 1.5, 1.3), (219.52, 1.64, 0.86), 32)
-ck(1138, (219.53, 1.52, 1.28), (219.52, 1.65, 0.86), 34)    # insert ends before he bends over the table (no lap in frame)
-ck(1144, (219.95, 1.05, 1.4), (219.5, 2.25, 1.5), 32)      # quick tilt up past his waist
+ck(1110, (219.75, 0.75, 1.1), (219.5, 2.0, 1.2), 30)       # across the cafe table: phone screen in the foreground, LEAD's face above it
+ck(1138, (219.68, 0.95, 1.08), (219.5, 2.05, 1.25), 32)
+ck(1144, (219.75, 0.9, 1.2), (219.5, 2.2, 1.4), 32)
 ck(1158, (220.25, 0.75, 1.42), (219.5, 2.25, 1.45), 32)     # up to his face as he reacts
 ck(1180, (220.1, 0.55, 1.5), (219.5, 2.2, 1.4), 32)
 ck(1215, (220.5, 0.3, 1.5), (219.5, 2.3, 1.45), 30)      # head stays in frame (director note f1229)
