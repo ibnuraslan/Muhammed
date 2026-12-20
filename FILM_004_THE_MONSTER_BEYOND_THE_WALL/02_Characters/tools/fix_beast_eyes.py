@@ -7,7 +7,7 @@ import build_beast as BB  # noqa
 path = os.path.join(BB.FINAL, "beast.blend")
 bpy.ops.wm.open_mainfile(filepath=path)
 rig = bpy.data.objects["beast_rig"]; ob = bpy.data.objects["beast"]
-for o in [o for o in bpy.data.objects if o.name.startswith(("beast_eye.", "beast_socket.", "beast_lid.", "beast_brow."))]:
+for o in [o for o in bpy.data.objects if o.name.startswith(("beast_eye.", "beast_socket.", "beast_lid.", "beast_brow.", "beast_cornea.", "beast_eyeglow."))]:
     bpy.data.objects.remove(o)
 # eye frames must be measured on the rest pose
 for pb in rig.pose.bones:

@@ -312,6 +312,82 @@ def bandage(ob_body, rig):
     return ob
 
 
+def eye_material(rig):
+    """v7 'next level' eye: emissive radial gradient (white-hot core -> amber -> orange -> deep red rim), fibrous iris
+    streaks, a dark vertical slit pupil; strength driven by head.eye_glow. Works in object space of the eye sphere
+    (local +Z = look direction)."""
+    m = bpy.data.materials.get("beast_eye_v7")
+    if m:
+        return m
+    m = bpy.data.materials.new("beast_eye_v7"); m.use_nodes = True
+    nt = m.node_tree; N, L = nt.nodes, nt.links
+    bsdf = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord")
+    nrm = N.new("ShaderNodeVectorMath"); nrm.operation = "NORMALIZE"; L.new(tc.outputs["Object"], nrm.inputs[0])
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(nrm.outputs["Vector"], sep.inputs[0])
+    def math_(op, a, b=None, v=None):
+        n = N.new("ShaderNodeMath"); n.operation = op
+        L.new(a, n.inputs[0]) if not isinstance(a, float) else n.inputs[0].__setattr__("default_value", a)
+        if b is not None:
+            L.new(b, n.inputs[1]) if not isinstance(b, float) else n.inputs[1].__setattr__("default_value", b)
+        return n.outputs[0]
+    x, y = sep.outputs["X"], sep.outputs["Y"]
+    rad = math_("SQRT", math_("ADD", math_("MULTIPLY", x, x), math_("MULTIPLY", y, y)))
+    # iris fibres: noise in (angle, radius) space
+    ang = math_("ARCTAN2", y, x)
+    cmb = N.new("ShaderNodeCombineXYZ"); L.new(math_("MULTIPLY", ang, 9.0), cmb.inputs["X"]); L.new(math_("MULTIPLY", rad, 2.5), cmb.inputs["Y"])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.6; nz.inputs["Detail"].default_value = 6.0
+    L.new(cmb.outputs["Vector"], nz.inputs["Vector"])
+    fib = math_("ADD", math_("MULTIPLY", nz.outputs["Fac"], 0.9), 0.55)
+    ramp = N.new("ShaderNodeValToRGB"); cr = ramp.color_ramp
+    stops = [(0.0, (1.0, 0.97, 0.80)), (0.22, (1.0, 0.78, 0.25)), (0.45, (1.0, 0.42, 0.06)), (0.70, (0.62, 0.08, 0.02)), (0.92, (0.06, 0.01, 0.01))]
+    cr.elements[0].position, cr.elements[0].color = stops[0][0], (*stops[0][1], 1)
+    cr.elements[1].position, cr.elements[1].color = stops[-1][0], (*stops[-1][1], 1)
+    for pos, col in stops[1:-1]:
+        e = cr.elements.new(pos); e.color = (*col, 1)
+    L.new(rad, ramp.inputs["Fac"])
+    col = N.new("ShaderNodeMix"); col.data_type = "RGBA"; col.blend_type = "MULTIPLY"; col.inputs["Factor"].default_value = 1.0
+    L.new(ramp.outputs["Color"], col.inputs["A"]); fv = N.new("ShaderNodeCombineColor")
+    for k in ("Red", "Green", "Blue"):
+        L.new(fib, fv.inputs[k])
+    L.new(fv.outputs["Color"], col.inputs["B"])
+    # vertical slit pupil (dark), soft edge
+    pr = math_("SQRT", math_("ADD", math_("POWER", math_("DIVIDE", x, 0.11), 2.0), math_("POWER", math_("DIVIDE", y, 0.55), 2.0)))
+    mr = N.new("ShaderNodeMapRange"); L.new(pr, mr.inputs["Value"])
+    mr.inputs["From Min"].default_value = 0.8; mr.inputs["From Max"].default_value = 1.1
+    pupil = N.new("ShaderNodeMix"); pupil.data_type = "RGBA"; L.new(mr.outputs["Result"], pupil.inputs["Factor"])
+    pupil.inputs["A"].default_value = (0.01, 0.0, 0.0, 1); L.new(col.outputs["Result"], pupil.inputs["B"])
+    L.new(pupil.outputs["Result"], bsdf.inputs["Emission Color"])
+    base = N.new("ShaderNodeMix"); base.data_type = "RGBA"; base.blend_type = "MULTIPLY"; base.inputs["Factor"].default_value = 1.0
+    L.new(pupil.outputs["Result"], base.inputs["A"]); base.inputs["B"].default_value = (0.3, 0.3, 0.3, 1)
+    L.new(base.outputs["Result"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.35
+    fc = bsdf.inputs["Emission Strength"].driver_add("default_value"); d = fc.driver; d.type = "SCRIPTED"; d.expression = "2.6 * g"
+    v = d.variables.new(); v.name = "g"; v.type = "SINGLE_PROP"
+    v.targets[0].id = rig; v.targets[0].data_path = 'pose.bones["head"]["eye_glow"]'
+    return m
+
+
+def cornea_material():
+    m = bpy.data.materials.get("beast_cornea")
+    if m:
+        return m
+    m = bpy.data.materials.new("beast_cornea"); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1); b.inputs["Roughness"].default_value = 0.03
+    b.inputs["Alpha"].default_value = 0.12
+    if "Coat Weight" in b.inputs:
+        b.inputs["Coat Weight"].default_value = 1.0
+    if "Specular IOR Level" in b.inputs:
+        b.inputs["Specular IOR Level"].default_value = 1.0
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        m.blend_method = "BLEND"
+    return m
+
+
+EYE_R_MARK = ((10.804, -1.675, 12.53), (0.997, 0.042, 0.061))   # user-marked R eye (world m, normal)
 EYE_R2 = 0.010   # v5: slightly smaller than v4 (0.012)
 
 
@@ -347,7 +423,27 @@ def eye_frames(ob):
         if not ok:
             loc = ce + d * 2.0
         out[s] = (Vector(loc), d)
-    P("eyes v5: forward %s, centre %s, R %s, L %s" % (np.round(f, 2), np.round(ce, 2), np.round(out["R"][0], 2), np.round(out["L"][0], 2)))
+    # v7 (user note): the L (+Y) eye is right; the R ray hit the forehead ridge because the dome is not symmetric about
+    # the median centre line. Find the dome's real mid-plane from its left/right edges at eye height (near the L eye's
+    # depth) and MIRROR the L eye across it, then snap onto the surface.
+    Lh, dL = out["L"]
+    ring = hv[(np.abs(hv[:, 2] - ze) < 0.012 * H) & (np.abs(hv[:, 0] - Lh.x) < 0.03 * H)]
+    lat_np = np.array(lat); b_np = np.array(back)
+    lv = (ring - b_np) @ lat_np
+    mid = 0.5 * (np.percentile(lv, 3) + np.percentile(lv, 97))
+    tL = float((np.array(Lh) - b_np) @ lat_np - mid)
+    Pm = Lh - lat * (2 * tL)
+    dm = (dL - lat * (2 * dL.dot(lat))).normalized()
+    ok, loc, nrm, idx, hit_ob, _ = sc.ray_cast(dg, Pm + dm * 0.06 * H, -dm)
+    if ok and (Vector(loc) - Pm).length < 0.03 * H:
+        Pm = Vector(loc)
+    out["R"] = (Pm, dm)
+    # v8: the user marked the exact spot for this eye on the face close-up; mapped onto the skull by ray-casting the
+    # v6 face camera through the marked pixel (scratch tool circle.py) -> hit point + surface normal
+    if EYE_R_MARK:
+        out["R"] = (Vector(EYE_R_MARK[0]), Vector(EYE_R_MARK[1]).normalized())
+    P("eyes v7: forward %s, dome mid-plane offset %.2f m, half-width at eye %.2f m, R %s, L %s" % (
+        np.round(f, 2), mid, abs(tL), np.round(out["R"][0], 2), np.round(out["L"][0], 2)))
     return out, f, lat
 
 
@@ -375,9 +471,28 @@ def eyes(rig, ob, frames):
         so = bpy.context.object; so.name = "beast_socket." + s; so.data.materials.append(sock_m)
         so.rotation_mode = "QUATERNION"; so.rotation_quaternion = q; so.scale = (1.0, 0.85, 0.55)
         # eye
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=c, segments=32, ring_count=16)
-        eo = bpy.context.object; eo.name = "beast_eye." + s; eo.data.materials.append(eye_m)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=c, segments=48, ring_count=24)
+        eo = bpy.context.object; eo.name = "beast_eye." + s; eo.data.materials.append(eye_material(rig))
+        eo.rotation_mode = "QUATERNION"; eo.rotation_quaternion = q
         bpy.ops.object.shade_smooth()
+        # glossy cornea over the front of the eye
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=r * 1.07)
+        bmesh.ops.delete(bm, geom=[v_ for v_ in bm.verts if v_.co.z < r * 0.15], context="VERTS")
+        cme = bpy.data.meshes.new("cornea." + s); bm.to_mesh(cme); bm.free(); cme.materials.append(cornea_material())
+        co_ = bpy.data.objects.new("beast_cornea." + s, cme); bpy.context.scene.collection.objects.link(co_)
+        co_.location = c; co_.rotation_mode = "QUATERNION"; co_.rotation_quaternion = q
+        for p_ in cme.polygons:
+            p_.use_smooth = True
+        # warm light spilling onto the socket / brow, dimmed with the glow
+        ld = bpy.data.lights.new("eyeglow." + s, "POINT"); ld.color = (1.0, 0.5, 0.12); ld.shadow_soft_size = r * 0.6
+        ld.energy = 400.0
+        fcl = ld.driver_add("energy"); dl = fcl.driver; dl.type = "SCRIPTED"; dl.expression = "400 * g"
+        vl = dl.variables.new(); vl.name = "g"; vl.type = "SINGLE_PROP"
+        vl.targets[0].id = rig; vl.targets[0].data_path = 'pose.bones["head"]["eye_glow"]'
+        lo_l = bpy.data.objects.new("beast_eyeglow." + s, ld); bpy.context.scene.collection.objects.link(lo_l)
+        lo_l.location = c + d * (r * 1.8)
+        bone_parent(co_, rig, "head"); bone_parent(lo_l, rig, "head")
+        obs += [co_, lo_l]
         # brow ridge: elongated bony ridge over the socket, following the skull sideways
         bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=hit + up * (r * 1.1) - d * (r * 0.25), segments=24, ring_count=12)
         bo = bpy.context.object; bo.name = "beast_brow." + s; bo.data.materials.append(brow_m)
