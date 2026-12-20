@@ -14,16 +14,15 @@ FIXED in v2
    right hand flies to the tummy with overshoot, sheepish glance up at Mara with anticipation dip, overshoot, settle,
    blink on the head turn, small embarrassed smile + sad/raised brows. Quick hungry breathing (2.1 s cycle) and
    low-frequency drift on head/neck so nothing holds > ~0.5 s. Mara in the background breathes, drifts, blinks x3.
- - Eyeline: test pass showed the glance going to screen-right (away from his mother). I flipped the turn sign, but
-   the final render still shows the head turning to screen-right at the end, so this is NOT fixed. Next pass:
-   check the head 'turn' sign against Mara's screen position (she is at screen-left) and re-render.
+ - Eyeline: the glance went screen-right, away from his mother. Measured in the rig: a negative head 'turn' rotates
+   toward world +Y, which is screen-left, where Mara stands slightly behind him. My v2 'flip' was the bug. The glance
+   now turns -44 deg (overshoot) and settles at -40, with chest/neck sharing the turn. Verified in the render:
+   frames 60-84 turn up and to screen-left, toward Mara.
  - Framing: test pass was too loose (counter filled the lower half, face small). Lens 62 -> 78 mm, aim at eye height;
    face now in the upper third with the bread soft in the foreground. Slow push-in with slight drift (bezier).
  - Focus: DOF focus pulled 12 cm in front of the eyes so the face is sharp and the bread is soft.
 OPEN / KNOWN
  - Eye darts: the painted eyes have no aim control on the final rigs, so darts are head saccades + blink timing.
- - Hand-to-tummy: the contact happens but sits below the window sill/counter line, so it reads through the
-   shoulder/elbow pull and the hunch, not the hand itself.
  - Faint cheek crease lines on Elias's face in some frames (mesh deform/face texture), and rain streaks crossing the
    face in a few frames. Not fixed (deadline).
  - Skin colour: warm bakery key reads healthy-warm; acceptable.
@@ -52,3 +51,43 @@ OPEN / KNOWN
 
 Both shots: rendered at 45% and upscaled (see top). Lavapipe crashed once per shot (frames 57 / 59); the render
 was resumed from the crash frame with the same settings, so the sequence is continuous.
+
+=====================================================================================================
+PENETRATION PASS (director rule: nothing passes through anything) — both shots re-rendered
+=====================================================================================================
+Check: seq01_lower.penetration_check(), run on every frame (all 42 drawings) before rendering. Any failure stops the
+render (exit 3). Report: review/film/_logs/pen_<shot>.txt. Tolerance 1 cm.
+  - hands (forearm/hand vertex groups) vs every character's torso + thighs: inside = behind the nearest surface
+    AND enclosed (rays in all 4 horizontal directions plus one vertical hit the surface). The enclosure test is
+    needed because the coats/collars are open, one-sided cloth: a plain normal-sign test flagged phantom
+    6 cm "hits" behind collar undersides.
+  - hands vs set geometry within 1.2 m (window glass, sill, counter) and feet vs set: thin geometry has no
+    inside, so this uses a crossing test (ray from the shoulder/hip to each vertex hits the set > 1 cm early).
+  - hair (head/neck-weighted vertices below the head joint, behind/beside the head) vs own torso.
+  - Vertices already inside at the bind pose are excluded as model layering (none were found once the
+    enclosure test was in).
+
+Failures found and fixed:
+  070  - BOTH characters' feet were 15 cm inside the pavement (set floor at z 0.15, heroes placed at z 0).
+         place() now snaps every hero to the solid ground under it, using the mesh's lowest sole vertex.
+       - Elias hand-to-tummy was 5.6-7.4 cm inside the belly (target 13 cm in front of the spine; the
+         forearm mesh rides on the hand bone, so a bent wrist drove the forearm into his flank). The target now
+         rides on the posed spine (the hunch can't fold the belly over the hand), the hand stays in line with the
+         forearm, the elbow goes out/forward, and the overshoot presses IN. Contact gap now 1.0-2.4 cm through
+         the hold (sleeve/coat thickness), 0 penetration.
+       - Elias's left hand "on the window" was floating 27 cm from any set geometry. Probed the set: the sill
+         ledge top is z 0.90, its front edge x -4.855, glass set back at x -5.01. Moved Elias 23 cm closer and
+         rested the palm on the sill: gap 0.7-1 cm, 0 penetration (first try sank 3.8 cm; contact raised and
+         the hand flattened).
+       - Mara's hanging hands were 6 cm inside her coat skirt: arms spread clear (spread_arms).
+  100  - Feet 15 cm in the pavement (same fix).
+       - Mara's right hand hung 20 cm inside the bakery counter cabinet (her right side faces the counter):
+         moved her 17 cm off the counter; the right arm hangs forward and in.
+       - Elias's hanging left forearm was 3 cm inside his coat: arms spread clear.
+Final: 070 PASS, 100 PASS (0 frame-pairs over 1 cm, every pair at 0.00 cm max depth).
+Side effects: the new standing positions re-framed both shots. 070: Elias now fills more of the frame with his
+face and scarf above the counter. 100: Mara is against the street with Elias's shoulder low in the foreground;
+her face stays clear the whole shot.
+Still open: Elias's cheek crease lines; no hair bones (the hair is only checked against the body, it does not
+move on its own); eyes have no aim control; forced smile subtle; 45% render, upscaled. Lavapipe crashed once
+in each render, and each was resumed from the missing frame with identical settings.
