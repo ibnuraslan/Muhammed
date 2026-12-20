@@ -21,6 +21,7 @@ import upper_lantern as UL
 R = math.radians
 OUT = os.path.join(FILM, "review", "sets_final")
 rr = random.Random(11)
+UI_RIG = {}   # hanging-rig joints of the last build (used by 07_Animation/seq01_lantern.py)
 
 
 def coll(name):
@@ -138,24 +139,62 @@ def beads(C, lan_mtx, H, rng, n=70, facing=-90.0):
     ob.matrix_world = lan_mtx @ Matrix.Diagonal((H, H, H, 1))
 
 
-def bracket(C, M, top, toward, length=1.1):
-    """ornate wrought-iron wall bracket the lantern hangs from: arm with a big scroll underneath, chain"""
-    side = Vector((toward.y, -toward.x, 0)).normalized()
-    wall = top + toward * length
-    pts = [tuple(wall + Vector((0, 0, 0.15))), tuple(top + Vector((0, 0, 0.2)))]
-    curves = [[tuple(wall + Vector((0, 0, 0.18))), tuple(wall.lerp(top, 0.5) + Vector((0, 0, 0.2))), tuple(top + Vector((0, 0, 0.18)))]]
-    sp = UL.spiral(0, 0, 0.32, 1.6, sign=-1, start=R(90), shrink=0.55, n=30)
-    curves.append([tuple(wall + toward * (-u) * 0.9 + Vector((0, 0, -0.3 + v))) for u, v in [(p[0] * 0.9 + 0.4, p[1] - 0.05) for p in sp]])
-    sp2 = UL.spiral(0, 0, 0.12, 1.2, sign=1, start=R(-90), shrink=0.5, n=20)
-    curves.append([tuple(top + toward * (0.35 - u) + Vector((0, 0, 0.05 + v))) for u, v in sp2])
-    o = UL.curve_obj("Bracket", curves, 0.018, C, M["iron"]); o.data.bevel_resolution = 3
-    ch = []
-    for k in range(5):
-        z0 = top.z + 0.2 - k * 0.06
-        ch.append([(top.x + 0.02 * math.cos(a), top.y + 0.02 * math.sin(a) * 0.3, z0 + 0.03 * math.sin(a)) for a in [2 * math.pi * i / 10 for i in range(10)]])
-    c = UL.curve_obj("Chain", ch, 0.004, C, M["brass"], cyclic=True)
-    plate = UL.lathe("WallRose", [(0.0, 0.0), (0.12, 0.0), (0.12, 0.03), (0.06, 0.06), (0.0, 0.07)], 24, C, M["brass"],
-                     mtx=Matrix.Translation(wall + Vector((0, 0, 0.0))) @ toward.to_track_quat("-Z", "Y").to_matrix().to_4x4())
+def bracket(C, M, top, toward, length=1.1, H=1.0):
+    """Physically linked hanging rig (v2): wrought-iron wall arm -> forged hook (twisted eye wrapped round the arm,
+    J-bend below) -> 3 interlocking oval chain links (alternating planes) -> the lantern's own hanging ring (plane XZ,
+    centre `top`, radius 0.05H).  Every contact is solved from wire radii so nothing floats or interpenetrates.
+    Returns the joint points (world) bottom-up: ring contact, link joints, hook contact; and the object names."""
+    toward = Vector((toward.x, toward.y, 0)).normalized()
+    side = Vector((-toward.y, toward.x, 0))
+    X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+    rr_, rw = 0.05 * H, 0.012 * H                       # lantern hanging ring radius / wire (upper_lantern)
+    lw, lh, lr = 0.022, 0.09, 0.0065                    # link half-width, height, wire radius
+    hr, hb = 0.009, 0.028                               # hook wire radius, bend radius
+    ring_top = top.z + rr_
+    def link(name, bottom, plane_u):
+        pts = []
+        for i in range(13):                             # bottom semicircle
+            a = math.pi + math.pi * i / 12
+            pts.append(Vector((0, 0, bottom + lw)) + plane_u * (lw * math.cos(a)) + Z * (lw * math.sin(a)))
+        for i in range(13):                             # top semicircle
+            a = math.pi * i / 12
+            pts.append(Vector((0, 0, bottom + lh - lw)) + plane_u * (lw * math.cos(a)) + Z * (lw * math.sin(a)))
+        pts = [tuple(Vector((top.x, top.y, 0)) + p) for p in pts]
+        o = UL.curve_obj(name, [pts], lr, C, M["iron"], cyclic=True); o.data.bevel_resolution = 2
+        return o
+    b0 = ring_top - (rw + lr); b1 = b0 + lh - 2 * lr; b2 = b1 + lh - 2 * lr
+    L0 = link("Chain0", b0, Y); L1 = link("Chain1", b1, X); L2 = link("Chain2", b2, Y)
+    l2top = b2 + lh
+    bendc = l2top - lr - hr + hb                        # hook bend centre (bend bottom wire sits under link 2's top wire)
+    arm_z = bendc + 0.13 + 0.026
+    c = Vector((top.x, top.y, 0))
+    hook = []
+    for i in range(19):                                 # J bend in plane XZ: tip side (-X) round the bottom to the shank (+X)
+        a = math.pi + math.pi * i / 18
+        hook.append(c + Vector((hb * math.cos(a), 0, bendc + hb * math.sin(a))))
+    hook = list(reversed(hook))                         # start at the shank
+    tip = [c + Vector((-hb, 0, bendc)), c + Vector((-hb - 0.004, 0, bendc + 0.03)), c + Vector((-hb + 0.006, 0, bendc + 0.045))]
+    shank = [c + Vector((hb, 0, arm_z - 0.026))]
+    polyl = [tuple(p) for p in shank + hook + tip[1:]]
+    eye_c = c + Vector((hb, 0, arm_z)); er = 0.026
+    eye = [tuple(eye_c + side * (er * math.sin(2 * math.pi * i / 16)) - Z * (er * math.cos(2 * math.pi * i / 16))) for i in range(16)]
+    ho = UL.curve_obj("HookJ", [polyl], hr, C, M["iron"]); ho.data.bevel_resolution = 2
+    UL.curve_obj("HookEye", [eye], 0.008, C, M["iron"], cyclic=True)
+    # arm through the eye centre, from the wall to a curled end just past the hook
+    wall = eye_c + toward * length
+    endp = eye_c - toward * 0.09
+    curl = [tuple(endp - toward * (0.035 * math.sin(a)) + Z * (0.035 - 0.035 * math.cos(a)) * -1) for a in [math.pi * 1.4 * i / 12 for i in range(13)]]
+    arm = [tuple(wall), tuple(eye_c), tuple(endp)]
+    sp = UL.spiral(0, 0, 0.3, 1.6, sign=-1, start=R(90), shrink=0.55, n=30)
+    scroll = [tuple(wall - toward * (p[0] * 0.9 + 0.4) + Z * (p[1] - 0.33)) for p in sp]
+    brace = [tuple(wall + Z * -0.42), tuple(wall.lerp(eye_c, 0.45) + Z * -0.02), tuple(wall.lerp(eye_c, 0.62))]
+    o = UL.curve_obj("BracketArm", [arm, curl, scroll, brace], 0.018, C, M["iron"]); o.data.bevel_resolution = 3
+    UL.lathe("WallRose", [(0.0, 0.0), (0.12, 0.0), (0.12, 0.03), (0.06, 0.06), (0.0, 0.07)], 24, C, M["brass"],
+             mtx=Matrix.Translation(wall) @ toward.to_track_quat("-Z", "Y").to_matrix().to_4x4())
+    joints = [Vector((top.x, top.y, ring_top)), Vector((top.x, top.y, b0 + lh)), Vector((top.x, top.y, b1 + lh)),
+              Vector((top.x, top.y, l2top))]
+    return dict(joints=joints, links=["Chain0", "Chain1", "Chain2"], static=["HookJ", "HookEye", "BracketArm", "WallRose"],
+                arm_z=arm_z, hook=eye_c)
 
 
 def setup(sc):
@@ -208,7 +247,7 @@ def build(shot):
     mtx = Matrix.Translation(lan_loc)                           # ghost faces -Y = toward camera
     lan = UL.lantern(Cs, mtx, H, cast, var, M, detail=1.0, smoke=True, tag="Hero", storm_seed=seed, ghost_h=H * (0.86 if shot == "330" else 0.8))
     beads(Cs, mtx, H, rr, n=90)
-    bracket(Cs, M, lan["top"], Vector((0, 1, 0)) if shot == "330" else Vector((1, 0.35, 0)).normalized(), 1.2)
+    UI_RIG.clear(); UI_RIG.update(bracket(Cs, M, lan["top"], Vector((0, 1, 0)) if shot == "330" else Vector((1, 0.35, 0)).normalized(), 1.2))
     # inner amber light (lights the brass from inside + spills) and the cold teal world around it
     light(Cl, "LanternCore", "POINT", lan["light"], 60, (1.0, 0.5, 0.15), 0.12, shadow=False)
     light(Cl, "LanternCoreLow", "POINT", lan_loc + Vector((0, 0, 0.12)), 25, (1.0, 0.4, 0.08), 0.1, shadow=False)

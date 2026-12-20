@@ -1,0 +1,37 @@
+SHOT 010 v2 — self-review / QA log
+Render: 1280x720 EEVEE (CPU, lavapipe Vulkan), 8 TAA samples, on twos (72 rendered frames, each held 2), 24 fps, 6.0 s.
+
+Frames reviewed full size before the final render:
+  check close-ups (frame 41, mid-swing): front + side of arm / hook / chain / ring
+  test pass: f1, f21, f37, f47, f97, f143
+
+FAILURES FOUND IN v1 -> FIX
+ 1. HANGING: lantern floated under the bracket; a decorative "chain" of tiny horizontal loops did not touch the
+    ring or the arm; the bracket itself was parented to the swing pivot, so the wall iron swung with the lantern.
+    -> new rig in 03_Sets/upper_insert.py bracket(): straight iron arm -> forged hook whose twisted eye wraps the arm
+       (eye radius = arm radius + wire) -> J-bend -> 3 oval links in alternating planes -> the lantern's own ring.
+       Every contact height is solved from wire radii (no float, no interpenetration). Checked in two close-up
+       angles (front + side): each link passes through the next, the hook bend carries the top link.
+ 2. SWING: v1 rotated the whole lantern (and the bracket) with a hand-made decaying sine about the ring.
+    -> pendulum sim (w0 3.3 rad/s, damped) about the hook contact, fore/aft + side + twist, impulses at every blow
+       and at the first palm slap; parent chain PivHook -> PivL1 -> PivL0 -> PivRing, each joint lags 2 frames
+       (chain follow-through); lantern rattles on its ring for ~0.3 s after each impact. Bracket/hook stay static.
+ 3. ACTING: v1 was a linear blend of 3 poses with a sine wobble; stiff, cut-out-like.
+    -> monotone-cubic spline channels per beat (no overshoot through the glass, "hit" keys carry velocity into the
+       impact and bounce out); palms solved by IK onto the CURVED inner glass surface (contact every frame);
+       beats: asleep/slumped -> anticipation dip -> head snaps up -> lunge, both palms slap the glass -> searching
+       look L/R -> 7 alternating blows (wind-up: hand pulls back + wrist cocks, body coils and twists; impact: body
+       uncoils and leans in; recoil bounce; settle) with slowing rhythm and falling strength -> both palms slide
+       down, right hand falls away, left hand trails down the glass, knees fold (feet planted by leg IK), head drops.
+       Overlap/follow-through: chest lean, twist, head nod/turn run through 2nd-order springs (lag + overshoot).
+ 4. STORM: v1 ran the noise at a constant linear rate. -> swirl speed integrates an impact-energy envelope (each
+    blow accelerates it, then it calms); core light flares with each impact.
+ 5. CAMERA: v1 end frame cut off the hook/arm (the rig was never shown connected). -> pull-out starts at 1.0 s
+    (ECU holds through the wake + first slap), ends 100 mm -> 50 mm with the arm, hook and chain in frame.
+ 6. BOKEH: test f143 showed the background bokeh going hard/diamond-shaped as the f-stop opened up during the pull.
+    -> aperture now goes 0.9 -> 0.65 over the pull so the teal street stays soft.
+
+KNOWN LIMITS (not fixed in this pass, deadline)
+ - The cast rig has no finger bones: palms read as flat hands, no fist curl.
+ - At ECU distance the ghost reads mostly as a silhouette; hand contact is clearest from frame ~20 on.
+ - Rain/bokeh layout unchanged from v1 apart from the aperture fix.
