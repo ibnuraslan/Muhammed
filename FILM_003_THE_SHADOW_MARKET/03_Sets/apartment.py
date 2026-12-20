@@ -1,228 +1,334 @@
-"""VEYR - THE SHADOW MARKET : Mara & Elias's apartment (shots 250-280, 500-550).
-blender -b -P 03_Sets/apartment.py -- [--norender] [--only 250,550]
-Writes 03_Sets/apartment.blend (cameras CAM_<id>) + review/sets_final/apartment_<id>.png.
+"""VEYR - THE SHADOW MARKET : Mara & Elias's apartment (shots 250-290, 500-550).  Procedural, painted look
+(FILM_001 lib look.toon + masonry/planks, Kuwahara + bloom post - same pipeline as lower_market.py / shadow_market.py).
 
-Room 5 x 4 x 2.6 m, +Y = back wall with the rain window (gold Upper City glowing far above).
-Left wall x=-2.5 = the candlelit "shadow wall".  Door in the front wall (x=-1.3, y=-2) onto a dark stairwell.
-Candle on the table between the people and the shadow wall; warm candle vs cold window."""
-import os, sys, math, random
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import bpy
-from setlib import *
-from interior_lib import *
+    blender -b -P 03_Sets/apartment.py -- [render 250,260,270] [--pct 100] [--nosave]
+Output: 03_Sets/apartment.blend (gitignored), review/sets_final/apartment_<shot>.png, cameras CAM_250..CAM_550.
+
+Brief: a cramped, poor top-floor room. Candle on a small table with bread, two thin blankets on a floor mattress,
+peeling plaster walls (brick showing through, damp stains, curling flakes), a leak dripping into a tin, a cold stove,
+a rain-streaked window: wet slate roofs below, the dark Lower City hill, and the gold Upper City glowing FAR above.
+Warm candle vs cold window. The candle casts REAL shadows: Elias's shadow on the left wall; Mara's instance casts none
+(her shadow was sold) until the reunion (500/550), where her shadow returns.
+
+Room (metres): x -2.3..2.3, y -1.8..1.8, z 0..2.45. +Y back wall with the window (x=0.55). Left wall x=-2.3 = the
+"shadow wall". Front wall y=-1.8 with the door (x=-1.15) onto a dark stairwell. Table (0.2, 0.15), candle on it."""
+import os, sys, math, random, time
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import bpy, bmesh
+from mathutils import Vector, Matrix
+from cast_lib import *
 
 R = math.radians
-FILM = os.path.dirname(HERE)
-OUT = os.path.join(FILM, "review", "sets_final")
-CANDLE = (1.0, 0.5, 0.18)
-MOON = (0.45, 0.62, 1.0)
-GOLD = (1.0, 0.62, 0.22)
+rnd = random.Random(5)
+X0, X1, Y0, Y1, H = -2.3, 2.3, -1.8, 1.8, 2.45
+WX, WZ, WW, WH = 0.55, 1.55, 0.95, 1.1      # window centre x, centre z, width, height
+TX, TY, TZ = 0.2, 0.15, 0.74                # table
+CANDLE = (1.0, 0.5, 0.17)
+MOON = (0.42, 0.6, 1.0)
+GOLD = (1.0, 0.6, 0.22)
+DOOR_X = -1.15
+
+
+def materials():
+    M = {}
+    def T(n, b, s, rim=(0.5, 0.7, 1.0), ra=0.5, paint=0.3): return toon(n, srgb(b), srgb(s), rim=rim, rim_amt=ra, paint=paint)
+    M["plaster"] = T("AP_Plaster", "#8a7a64", "#2e2630"); masonry(M["plaster"], brick_w=1.6, row_h=0.9, mortar_col=(0.42, 0.38, 0.34), var=0.45, damp_h=1.1)
+    M["plaster2"] = T("AP_PlasterPale", "#9a8c74", "#363038"); masonry(M["plaster2"], brick_w=1.2, row_h=0.7, mortar_col=(0.45, 0.4, 0.36), var=0.4, damp_h=0.8)
+    M["brick"] = T("AP_Brick", "#7a4a3c", "#2a1a1e"); masonry(M["brick"], brick_w=0.23, row_h=0.075, mortar_col=(0.4, 0.36, 0.32), var=0.35, damp_h=0.0)
+    M["floor"] = T("AP_Floor", "#5c4636", "#20161a", rim=(1.0, 0.7, 0.45), ra=0.4); planks(M["floor"], width=0.16, var=0.3)
+    M["wood"] = T("AP_Wood", "#6a4c34", "#241a1c", rim=(1.0, 0.7, 0.45), ra=0.4); planks(M["wood"], width=0.12, var=0.2)
+    M["woodold"] = T("AP_WoodOld", "#4e4038", "#1c1618", rim=(1.0, 0.7, 0.45), ra=0.4); planks(M["woodold"], width=0.18, var=0.3)
+    M["iron"] = T("AP_Iron", "#2e2e36", "#0e0e14", rim=(0.6, 0.8, 1.0), ra=0.5)
+    M["rust"] = T("AP_Rust", "#6a4232", "#22161a")
+    M["tin"] = T("AP_Tin", "#7a7a80", "#26262e", rim=(0.7, 0.85, 1.0), ra=0.8, paint=0.1)
+    M["blanket1"] = T("AP_BlanketRust", "#7a3a2a", "#2a1218", rim=(1.0, 0.7, 0.5), ra=0.4, paint=0.4)
+    M["blanket2"] = T("AP_BlanketGrey", "#5a6070", "#1e2028", rim=(1.0, 0.7, 0.5), ra=0.4, paint=0.4)
+    M["linen"] = T("AP_Linen", "#b0a490", "#3e3638", rim=(1.0, 0.8, 0.6), ra=0.4)
+    M["bread"] = T("AP_Bread", "#b07838", "#4a2410", rim=(1.0, 0.75, 0.45), ra=0.6, paint=0.3)
+    M["crumb"] = T("AP_Crumb", "#e0c890", "#6a5030", rim=(1.0, 0.8, 0.5), ra=0.4)
+    M["wax"] = T("AP_Wax", "#e8dcc0", "#7a6a50", rim=(1.0, 0.8, 0.5), ra=0.6)
+    M["cloth"] = T("AP_Cloth", "#5a5048", "#201c1e")
+    M["scarf"] = T("AP_Scarf", "#a0381a", "#3a1008")
+    M["slate"] = T("AP_Slate", "#30364a", "#10121c", rim=(0.6, 0.8, 1.0), ra=0.7)
+    M["far"] = T("AP_FarCity", "#262a3a", "#0e1018", ra=0.3)
+    M["cliff"] = T("AP_Cliff", "#2a2a38", "#0e0e16", ra=0.3)
+    M["stain"] = flat("AP_Stain", (0.02, 0.015, 0.01), 1.0)
+    M["flame"] = flat("AP_Flame", (1.0, 0.62, 0.22), 60.0)
+    M["flamecore"] = flat("AP_FlameCore", (1.0, 0.9, 0.7), 120.0)
+    M["ember"] = flat("AP_Ember", (1.0, 0.28, 0.04), 10.0)
+    M["upper"] = flat("AP_UpperGold", (1.0, 0.58, 0.2), 14.0)
+    M["upper2"] = flat("AP_UpperGoldDim", (1.0, 0.5, 0.18), 5.0)
+    M["winwarm"] = flat("AP_WinWarm", (1.0, 0.5, 0.2), 2.0)
+    M["sky"] = None
+    return M
+
+
+def peel_patch(B, M, wall, c, size, seed):
+    """irregular exposed-brick patch + curling plaster flakes on a wall. wall: 'L','R','B','F'; c = (u, z) on that wall."""
+    r = random.Random(seed); u0, z0 = c; w, h = size
+    n = 11
+    pts = []
+    for k in range(n):
+        a = 2 * math.pi * k / n; rr = r.uniform(0.6, 1.0)
+        pts.append((u0 + math.cos(a) * w / 2 * rr, z0 + math.sin(a) * h / 2 * rr))
+    def P(u, z, off):
+        if wall == "L": return (X0 + off, u, z)
+        if wall == "R": return (X1 - off, u, z)
+        if wall == "B": return (u, Y1 - off, z)
+        return (u, Y0 + off, z)
+    vs = [P(u0, z0, 0.004)] + [P(u, z, 0.004) for (u, z) in pts]
+    B["brick"].add(vs, [(0, 1 + k, 1 + (k + 1) % n) for k in range(n)])
+    for k in range(n):                       # flakes curling off the rim
+        if r.random() < 0.55:
+            u, z = pts[k]; du = r.uniform(0.04, 0.1); dz = r.uniform(0.03, 0.08)
+            lift = r.uniform(0.01, 0.03)
+            B["plaster2"].quad([P(u, z, 0.006), P(u + du, z, 0.006), P(u + du, z + dz, 0.006 + lift), P(u, z + dz, 0.006 + lift)])
 
 
 def build():
-    sc = reset(samples=32)
-    world((0.01, 0.014, 0.025), fog=0.015, fog_color=(0.8, 0.7, 0.6), aniso=0.4)
-    rnd = random.Random(5)
-    floor = texmat("AP_Floor", "wood_planks_grey", 0.9, (0.42, 0.32, 0.24), bump=0.4)
-    plaster = texmat("AP_Plaster", "plastered_wall_04", 0.5, (0.62, 0.52, 0.42), bump=0.5)
-    brick = texmat("AP_Brick", "red_brick_03", 1.2, (0.5, 0.33, 0.27), bump=0.6)
-    wood = texmat("AP_Wood", "wood_table_001", 0.8, (0.5, 0.34, 0.22))
-    wood_old = texmat("AP_WoodOld", "wood_planks_grey", 1.2, (0.35, 0.27, 0.2))
-    rustm = texmat("AP_Rust", "rusty_metal_02", 1.5, (0.5, 0.38, 0.32))
-    iron = mat("AP_Iron", (0.05, 0.05, 0.055), rough=0.5, metal=1)
-    ink = mat("ShadowInk", (0, 0, 0), rough=1)
-    blanket1 = mat("AP_Blanket1", (0.32, 0.12, 0.08), rough=1)
-    blanket2 = mat("AP_Blanket2", (0.22, 0.22, 0.25), rough=1)
-    linen = mat("AP_Linen", (0.55, 0.5, 0.42), rough=0.95)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    setup_render(sc, samples=24, vol_end=40.0, look="AgX - Medium High Contrast")
+    M = materials()
+    Cs = collection("Room"); Cp = collection("Props"); Co = collection("Outside"); Cx = collection("Cast")
+    Cl = collection("Lights"); Cc = collection("Cams"); Ca = collection("Atmos")
+    B = Bank()
 
-    # ------------------------------------------------ shell
-    plane("AP_FloorP", (0, 0, 0), (5, 4), floor)
-    wall_back = box("AP_WallBack", (0, 2.07, 1.3), (5.2, 0.14, 2.6), plaster)
-    box("AP_WallL", (-2.57, 0, 1.3), (0.14, 4.2, 2.6), plaster)
-    box("AP_WallR", (2.57, 0, 1.3), (0.14, 4.2, 2.6), plaster)
-    box("AP_WallFrontA", (-2.15, -2.07, 1.3), (0.8, 0.14, 2.6), plaster)
-    box("AP_WallFrontB", (0.8, -2.07, 1.3), (3.3, 0.14, 2.6), plaster)
-    box("AP_WallFrontTop", (-1.3, -2.07, 2.3), (0.9, 0.14, 0.6), plaster)
-    box("AP_Ceiling", (0, 0, 2.62), (5.2, 4.2, 0.08), wood_old)
-    for k in range(6):
-        box(f"AP_Joist{k}", (-2.2 + k * 0.88, 0, 2.52), (0.12, 4.2, 0.14), wood)
-    for nm, loc, sz in (("SkB", (0, 1.98, 0.06), (5, 0.03, 0.12)), ("SkL", (-2.48, 0, 0.06), (0.03, 4, 0.12)), ("SkR", (2.48, 0, 0.06), (0.03, 4, 0.12))):
-        box("AP_" + nm, loc, sz, wood)
-    # peeling plaster: exposed brick + curling flakes + damp stains
-    stain = mat("AP_Stain", (0.12, 0.1, 0.07), rough=1, alpha=0.55)
-    for k, (wall, a, b, w, h) in enumerate([("L", -1.4, 1.95, 0.7, 0.5), ("L", 1.3, 0.6, 0.5, 0.35), ("B", -1.6, 1.6, 0.8, 0.5),
-                                              ("B", 2.0, 0.5, 0.45, 0.6), ("R", 0.3, 1.9, 0.9, 0.45), ("R", -0.6, 0.4, 0.4, 0.3)]):
-        if wall == "L": loc, size = (-2.495, a, b), (0.01, w, h)
-        elif wall == "R": loc, size = (2.495, a, b), (0.01, w, h)
-        else: loc, size = (a, 1.995, b), (w, 0.01, h)
-        box(f"AP_BrickPatch{k}", loc, size, brick)
-        for f in range(6):
-            fx, fz = rnd.uniform(-0.6, 0.6), rnd.uniform(-0.6, 0.6)
-            if wall == "B":
-                plane(f"AP_Flake{k}{f}", (a + fx * w, 1.975, b + fz * h), (0.12, 0.08), plaster, rot=(R(90 - rnd.uniform(10, 40)), 0, 0))
-            else:
-                sx = 1 if wall == "L" else -1
-                plane(f"AP_Flake{k}{f}", (-2.475 * sx, a + fx * w, b + fz * h), (0.08, 0.12), plaster, rot=(0, R(90 - sx * rnd.uniform(10, 40)), 0))
-    box("AP_DampCeil", (0.6, 1.3, 2.575), (0.9, 0.7, 0.005), stain)
-    box("AP_DampWall", (0.6, 1.995, 1.9), (0.5, 0.005, 1.2), stain)
+    # ---------------------------------------------------------------- shell
+    B["floor"].box((0, 0, -0.05), (X1 - X0, Y1 - Y0, 0.1))
+    B["woodold"].box((0, 0, H + 0.05), (X1 - X0 + 0.2, Y1 - Y0 + 0.2, 0.1))
+    for k in range(6): B["wood"].box((X0 + 0.3 + k * 0.8, 0, H - 0.07), (0.12, Y1 - Y0, 0.14))
+    B["plaster"].box((X0 - 0.07, 0, H / 2), (0.14, Y1 - Y0 + 0.28, H))           # left: the shadow wall
+    B["plaster2"].box((X1 + 0.07, 0, H / 2), (0.14, Y1 - Y0 + 0.28, H))
+    # back wall with the window hole
+    wl, wr, wb, wt = WX - WW / 2, WX + WW / 2, WZ - WH / 2, WZ + WH / 2
+    B["plaster"].box(((X0 + wl) / 2, Y1 + 0.07, H / 2), (wl - X0, 0.14, H))
+    B["plaster"].box(((wr + X1) / 2, Y1 + 0.07, H / 2), (X1 - wr, 0.14, H))
+    B["plaster"].box((WX, Y1 + 0.07, wb / 2), (WW, 0.14, wb)); B["plaster"].box((WX, Y1 + 0.07, (wt + H) / 2), (WW, 0.14, H - wt))
+    # front wall with door opening
+    dl, dr, dt = DOOR_X - 0.45, DOOR_X + 0.45, 2.02
+    B["plaster2"].box(((X0 + dl) / 2, Y0 - 0.07, H / 2), (dl - X0, 0.14, H))
+    B["plaster2"].box(((dr + X1) / 2, Y0 - 0.07, H / 2), (X1 - dr, 0.14, H))
+    B["plaster2"].box((DOOR_X, Y0 - 0.07, (dt + H) / 2), (0.9, 0.14, H - dt))
+    for (x, sx) in ((dl - 0.04, 0.08), (dr + 0.04, 0.08)): B["wood"].box((x, Y0 + 0.01, dt / 2), (sx, 0.18, dt))
+    B["wood"].box((DOOR_X, Y0 + 0.01, dt + 0.04), (1.0, 0.18, 0.08))
+    for loc, sz in (((0, Y1 - 0.01, 0.06), (X1 - X0, 0.03, 0.12)), ((X0 + 0.01, 0, 0.06), (0.03, Y1 - Y0, 0.12)), ((X1 - 0.01, 0, 0.06), (0.03, Y1 - Y0, 0.12))):
+        B["wood"].box(loc, sz)
+    # peeling: brick patches, flakes, damp stains
+    for k, (wall, c, s) in enumerate([("L", (1.2, 1.9), (0.8, 0.5)), ("L", (-0.6, 0.45), (0.55, 0.35)), ("B", (-1.4, 1.75), (0.9, 0.6)),
+                                      ("B", (1.7, 0.5), (0.5, 0.6)), ("R", (0.3, 1.9), (1.0, 0.5)), ("R", (-1.0, 0.4), (0.4, 0.3)),
+                                      ("F", (0.8, 1.6), (0.7, 0.45)), ("B", (WX + 0.75, 2.1), (0.35, 0.3))]):
+        peel_patch(B, M, wall, c, s, k)
+    st = Batch()
+    for (x, z, w, h) in ((WX + 0.1, 0.4, 0.5, 0.7), (-1.8, 1.6, 0.4, 1.4), (1.5, 1.9, 0.6, 1.0)):
+        st.quad([(x - w / 2, Y1 - 0.006, z - h / 2), (x + w / 2, Y1 - 0.006, z - h / 2), (x + w / 3, Y1 - 0.006, z + h / 2), (x - w / 3, Y1 - 0.006, z + h / 2)])
+    st.quad([(0.3, 0.9, H - 0.003), (1.2, 0.9, H - 0.003), (1.2, 1.7, H - 0.003), (0.3, 1.7, H - 0.003)])
+    stm = flat("AP_StainA", (0.0, 0.0, 0.0), 1.0, alpha=0.35)
+    try: stm.surface_render_method = "BLENDED"
+    except Exception: pass
+    st.finish("DampStains", stm, Cs).visible_shadow = False
 
-    # ------------------------------------------------ window, rain, Upper City far above
-    wx, wz = 0.9, 1.55
-    hole = box("AP_WinHole", (wx, 2.07, wz), (1.0, 0.4, 1.1))
-    hole.hide_render = True; hole.hide_viewport = True
-    md = wall_back.modifiers.new("win", "BOOLEAN"); md.object = hole
-    for k, (x, z, sx, sz) in enumerate(((wx - 0.53, wz, 0.08, 1.22), (wx + 0.53, wz, 0.08, 1.22), (wx, wz + 0.58, 1.14, 0.08))):
-        box(f"AP_WinFrame{k}", (x, 2.0, z), (sx, 0.18, sz), wood)
-    for dx in (-0.25, 0.25):
-        box(f"AP_WinBarV{dx}", (wx + dx, 2.04, wz), (0.035, 0.05, 1.1), wood)
-    box("AP_WinBarH", (wx, 2.04, wz + 0.1), (1.0, 0.05, 0.035), wood)
-    box("AP_Sill", (wx, 1.9, wz - 0.58), (1.3, 0.3, 0.06), wood)
-    box("AP_WinGlass", (wx, 2.06, wz), (1.0, 0.01, 1.1), mat("AP_WinGlass", (0.5, 0.6, 0.8), rough=0.08, alpha=0.12))
-    dropm = mat("AP_Drop", (0.8, 0.85, 1.0), rough=0.02, alpha=0.5, emit=0.6, emit_color=MOON)
-    for d in range(120):
-        sphere(f"AP_Drop{d}", (wx + rnd.uniform(-0.48, 0.48), 2.05, wz + rnd.uniform(-0.53, 0.53)), rnd.uniform(0.004, 0.011), dropm, (1, 0.4, 1.6))
-    box("AP_CrackTape", (wx - 0.3, 2.05, wz + 0.3), (0.25, 0.005, 0.03), mat("tape", (0.6, 0.55, 0.4)), rot=(0, R(35), 0))
-    box("AP_OutTenement", (wx - 6, 9, 3), (8, 1, 14), window_mat("AP_OutWin", (0.05, 0.06, 0.08), (1.0, 0.55, 0.2), density=0.15, emit=3))
-    plane("AP_Sky", (wx, 80, 25), (220, 120), backdrop_mat("AP_SkyM", (0.02, 0.04, 0.09), (0.12, 0.16, 0.26), 1.0, 0.3, 0.3), rot=(R(90), 0, 0))
-    box("AP_Cliff", (wx, 60, 12), (140, 4, 34), texmat("AP_CliffM", "cliff_side", 0.05, (0.08, 0.08, 0.12)))
-    up = window_mat("AP_UpperWin", (0.12, 0.08, 0.04), GOLD, density=0.6, scale=(0.9, 0.7), emit=14)
-    silhouette_skyline("AP_Upper", wx - 50, wx + 50, 56, 29, 6, 22, up, count=40, depth=2, seed=3)
-    for k in range(6):
-        sphere(f"AP_UpperGlow{k}", (wx - 30 + k * 12, 57, 31), 6, mat(f"upglow{k}", GOLD, emit=3, alpha=0.25), (2.5, 0.3, 0.6))
-    rain((wx, 5.5, 3), (8, 6, 10), count=2500, length=0.4, m=mat("AP_Rain", (0.7, 0.8, 1.0), emit=1.5, alpha=0.5))
-    light("AP_Moon", "AREA", (wx, 3.2, 2.4), 150, MOON, 1.2, target=(-0.6, -0.3, 0.3))
-    light("AP_WinSky", "AREA", (wx, 2.4, wz), 40, MOON, 1.0, target=(wx, -1, wz))
+    # ---------------------------------------------------------------- window, rain, the view up to the Upper City
+    for (x, z, sx, sz) in ((wl - 0.04, WZ, 0.08, WH + 0.16), (wr + 0.04, WZ, 0.08, WH + 0.16), (WX, wt + 0.04, WW + 0.16, 0.08), (WX, wb - 0.03, WW + 0.3, 0.06)):
+        B["wood"].box((x, Y1 + 0.02, z), (sx, 0.16, sz))
+    B["wood"].box((WX, Y1 - 0.1, wb - 0.06), (WW + 0.36, 0.26, 0.04))            # sill
+    for dx in (-WW / 4, WW / 4): B["wood"].box((WX + dx, Y1 + 0.06, WZ), (0.03, 0.04, WH))
+    B["wood"].box((WX, Y1 + 0.06, WZ + 0.12), (WW, 0.04, 0.03))
+    glass = glass_mat("AP_WindowGlass", tint=(0.3, 0.45, 0.7), rim=0.4)
+    g = Batch(); g.box((WX, Y1 + 0.08, WZ), (WW, 0.005, WH)); g.finish("WindowGlass", glass, Cs).visible_shadow = False
+    dm = flat("AP_Drops", (0.6, 0.75, 1.0), 1.2)
+    dp = Batch()
+    for k in range(160):
+        x = WX + rnd.uniform(-WW / 2, WW / 2); z = WZ + rnd.uniform(-WH / 2, WH / 2); r = rnd.uniform(0.003, 0.008)
+        dp.sphere((x, Y1 + 0.075, z), r, (1, 0.4, 1.7), seg=6, rings=4)
+        if rnd.random() < 0.25: dp.box((x, Y1 + 0.075, z - 0.05), (0.002, 0.002, rnd.uniform(0.05, 0.15)))
+    dp.finish("RainDrops", dm, Cs).visible_shadow = False
+    # outside: slate roofs below, chimneys, the dark Lower City hill, cliff, Upper City glowing far above
+    O = Bank()
+    for k in range(9):
+        x = -16 + k * 4 + rnd.uniform(-1, 1); y = 7 + rnd.uniform(0, 8); z = rnd.uniform(-4.5, -1.0)
+        O["slate"].box((x, y, z), (rnd.uniform(3, 5), 5, 0.3), (rnd.uniform(-25, -15), 0, rnd.uniform(-10, 10)))
+        O["far"].box((x, y + 1.5, z - 4), (rnd.uniform(3, 5), 4, 8))
+        if rnd.random() < 0.7:
+            O["far"].box((x + rnd.uniform(-1, 1), y, z + 1.2), (0.5, 0.5, 2.0))
+        for j in range(rnd.randint(0, 2)):
+            O["winwarm"].box((x + rnd.uniform(-1.5, 1.5), y - 0.6, z - rnd.uniform(1.5, 4)), (0.5, 0.05, 0.7))
+    for k in range(40):                                   # the Lower City hill climbing toward the cliff
+        x = rnd.uniform(-90, 90); y = rnd.uniform(40, 110); z = (y - 40) * 0.25 + rnd.uniform(-3, 3)
+        O["far"].box((x, y, z), (rnd.uniform(5, 12), 6, rnd.uniform(8, 18)))
+        for j in range(rnd.randint(0, 3)):
+            O["winwarm"].box((x + rnd.uniform(-4, 4), y - 3.1, z + rnd.uniform(-3, 6)), (0.9, 0.1, 1.2))
+    O["cliff"].box((0, 135, 22), (420, 20, 60))
+    for k in range(70):                                   # Upper City skyline on the cliff top, gold
+        x = rnd.uniform(-150, 150); w = rnd.uniform(5, 14); h = rnd.uniform(6, 22)
+        O["far"].box((x, 128, 52 + h / 2), (w, 8, h))
+        for j in range(rnd.randint(3, 9)):
+            O["upper" if rnd.random() < 0.6 else "upper2"].box((x + rnd.uniform(-w / 2.5, w / 2.5), 123.9, 52 + rnd.uniform(1, h - 1)), (0.9, 0.1, 1.3))
+        if rnd.random() < 0.25:
+            O["upper2"].sphere((x, 128, 52 + h + 3), 3.5, (1, 1, 1.4), seg=10, rings=6)
+    for nm, b in O.items():
+        o = b.finish(f"Out_{nm}", M[nm], Co); o.visible_shadow = False
+    sky = bpy.data.materials.new("AP_Sky"); sky.use_nodes = True; nt = sky.node_tree; nt.nodes.clear()
+    o_ = nt.nodes.new("ShaderNodeOutputMaterial"); em = nt.nodes.new("ShaderNodeEmission"); tc = nt.nodes.new("ShaderNodeTexCoord")
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ"); rp = nt.nodes.new("ShaderNodeValToRGB")
+    nt.links.new(tc.outputs["Generated"], sp.inputs[0]); nt.links.new(sp.outputs[2], rp.inputs[0])
+    rp.color_ramp.elements[0].position = 0.25; rp.color_ramp.elements[0].color = (0.03, 0.045, 0.09, 1)
+    rp.color_ramp.elements[1].position = 0.55; rp.color_ramp.elements[1].color = (0.6, 0.32, 0.1, 1)
+    e3 = rp.color_ramp.elements.new(0.85); e3.color = (0.05, 0.06, 0.12, 1)
+    nt.links.new(rp.outputs[0], em.inputs[0]); em.inputs["Strength"].default_value = 1.0; nt.links.new(em.outputs[0], o_.inputs[0])
+    sb = Batch(); sb.box((0, 160, 50), (600, 2, 160)); sb.finish("Sky", sky, Co).visible_shadow = False
+    rm = smoke_mat("AP_RainStreak", (0.6, 0.72, 1.0), 0.35, 1.4)
+    rb = Batch(); uv = []
+    for k in range(900):
+        p = Vector((WX + rnd.uniform(-5, 5), rnd.uniform(Y1 + 0.4, 9), rnd.uniform(-2, 6)))
+        L = rnd.uniform(0.3, 0.6); t = 0.004; d = Vector((0.06, 0.0, -1)) * L
+        rb.quad([p - Vector((t, 0, 0)), p + Vector((t, 0, 0)), p + Vector((t, 0, 0)) + d, p - Vector((t, 0, 0)) + d])
+    rr = rb.finish("Rain", flat("AP_RainM", (0.55, 0.65, 0.95), 0.8), Co); rr.visible_shadow = False
+    fog_volume(Ca, "OutsideMist", (0, 60, 20), (260, 110, 60), 0.006, (0.5, 0.55, 0.75), 0.4, nscale=2.0)
+    fog_volume(Ca, "UpperGlowMist", (0, 122, 58), (360, 14, 30), 0.02, (1.0, 0.6, 0.3), 0.5, nscale=2.0)
 
-    # ------------------------------------------------ table, candle, bread
-    tx, ty = 0.0, 0.3
-    box("AP_Table", (tx, ty, 0.74), (1.1, 0.7, 0.05), wood, bevel=0.01)
-    for px, py in ((-0.48, -0.3), (0.48, -0.3), (-0.48, 0.3), (0.48, 0.3)):
-        box(f"AP_TableLeg{px}{py}", (tx + px, ty + py, 0.36), (0.05, 0.05, 0.72), wood)
-    box("AP_TableShim", (tx + 0.48, ty - 0.3, 0.01), (0.07, 0.07, 0.02), mat("folded_paper", (0.6, 0.55, 0.45)))
-    cx_, cy_ = tx + 0.15, ty + 0.05
-    cyl("AP_CandleDish", (cx_, cy_, 0.775), 0.06, 0.012, iron, verts=16)
-    cyl("AP_Candle", (cx_, cy_, 0.84), 0.022, 0.12, mat("AP_Wax", (0.92, 0.85, 0.7), rough=0.5, emit=0.3, emit_color=CANDLE), verts=12)
-    for d in range(4):
-        sphere(f"AP_WaxDrip{d}", (cx_ + 0.022 * math.cos(d * 1.6), cy_ + 0.022 * math.sin(d * 1.6), 0.8 + d * 0.01), 0.008, mat("wax2", (0.9, 0.82, 0.65)), (1, 1, 2.2))
-    sphere("AP_Flame", (cx_, cy_, 0.925), 0.012, mat("AP_FlameM", (1, 0.65, 0.25), emit=80), (1, 1, 2.6))
-    light("AP_CandleKey", "POINT", (cx_, cy_, 0.95), 60, CANDLE, 0.01)
-    light("AP_CandleBounce", "AREA", (tx, ty, 2.3), 10, CANDLE, 1.5)
-    bread = mat("AP_Bread", (0.55, 0.32, 0.12), rough=0.8)
-    box("AP_Board", (tx - 0.25, ty, 0.775), (0.35, 0.22, 0.02), wood)
-    sphere("AP_Loaf", (tx - 0.28, ty, 0.82), 0.09, bread, (1.4, 0.8, 0.55))
-    for k in range(3):
-        cyl(f"AP_Slice{k}", (tx - 0.08 + k * 0.03, ty - 0.05, 0.8), 0.045, 0.012, mat("crumb", (0.78, 0.65, 0.42)), rot=(R(80), 0, R(10)), verts=12)
-    box("AP_Knife", (tx - 0.2, ty - 0.14, 0.79), (0.18, 0.018, 0.004), mat("knife", (0.5, 0.5, 0.52), rough=0.3, metal=1), rot=(0, 0, 0.3))
+    # ---------------------------------------------------------------- table, candle, bread
+    B["wood"].box((TX, TY, TZ), (1.0, 0.66, 0.04))
+    for px, py in ((-0.44, -0.28), (0.44, -0.28), (-0.44, 0.28), (0.44, 0.28)):
+        B["wood"].box((TX + px, TY + py, TZ / 2), (0.05, 0.05, TZ - 0.02))
+    cx, cy = TX - 0.12, TY + 0.12                           # candle (between the people and the shadow wall side)
+    B["tin"].cyl((cx, cy, TZ + 0.03), 0.06, 0.012, seg=16)
+    B["wax"].cyl((cx, cy, TZ + 0.1), 0.02, 0.13, seg=12)
+    for d in range(4): B["wax"].sphere((cx + 0.02 * math.cos(d * 1.7), cy + 0.02 * math.sin(d * 1.7), TZ + 0.08 + d * 0.012), 0.007, (1, 1, 2.2), seg=6, rings=4)
+    fl = Batch(); fl.sphere((cx, cy, TZ + 0.19), 0.011, (1, 1, 2.6), seg=10, rings=8); fl.finish("CandleFlame", M["flame"], Cp).visible_shadow = False
+    fc = Batch(); fc.sphere((cx, cy, TZ + 0.183), 0.005, (1, 1, 2.0), seg=8, rings=6); fc.finish("CandleCore", M["flamecore"], Cp).visible_shadow = False
+    B["woodold"].box((TX + 0.2, TY - 0.02, TZ + 0.03), (0.34, 0.22, 0.02))       # bread board, loaf, slices, knife
+    B["bread"].sphere((TX + 0.24, TY - 0.0, TZ + 0.08), 0.09, (1.4, 0.8, 0.55), seg=14, rings=8)
+    for k in range(3): B["crumb"].cyl((TX + 0.06 - k * 0.035, TY - 0.06, TZ + 0.065), 0.045, 0.012, (78, 0, 10), seg=12)
+    B["tin"].box((TX + 0.1, TY - 0.15, TZ + 0.045), (0.18, 0.016, 0.004), (0, 0, 20))
     for k in range(2):
-        cyl(f"AP_Cup{k}", (tx + 0.35 - k * 0.6, ty + 0.2, 0.81), 0.035, 0.08, rustm, verts=12)
-        cyl(f"AP_Plate{k}", (tx + 0.3 - k * 0.65, ty - 0.12, 0.775), 0.1, 0.01, mat("tinplate", (0.4, 0.4, 0.42), rough=0.4, metal=0.8), verts=20)
-    box("AP_Stool", (tx - 0.3, ty - 0.6, 0.45), (0.35, 0.35, 0.04), wood)
+        B["tin"].cyl((TX - 0.32 + k * 0.62, TY - 0.18, TZ + 0.03), 0.1, 0.01, seg=20)
+        B["rust"].cyl((TX - 0.36 + k * 0.7, TY + 0.2, TZ + 0.06), 0.035, 0.08, seg=12)
+    B["woodold"].box((TX - 0.35, TY - 0.6, 0.44), (0.34, 0.34, 0.04))             # stool
     for px, py in ((-0.13, -0.13), (0.13, -0.13), (-0.13, 0.13), (0.13, 0.13)):
-        box(f"AP_StoolLeg{px}{py}", (tx - 0.3 + px, ty - 0.6 + py, 0.22), (0.035, 0.035, 0.44), wood)
-    box("AP_CrateSeat", (tx + 0.5, ty - 0.55, 0.22), (0.45, 0.4, 0.44), wood_old)
+        B["woodold"].box((TX - 0.35 + px, TY - 0.6 + py, 0.21), (0.035, 0.035, 0.42))
+    B["woodold"].box((TX + 0.55, TY - 0.5, 0.22), (0.44, 0.38, 0.44))             # crate seat
 
-    # ------------------------------------------------ bed on floor, two thin blankets
-    bx, by = -1.65, 1.15
-    box("AP_Pallet", (bx, by, 0.06), (1.0, 1.8, 0.12), wood_old)
-    box("AP_Mattress", (bx, by, 0.17), (0.92, 1.75, 0.1), linen, bevel=0.04)
-    sphere("AP_Body", (bx, by - 0.1, 0.27), 0.25, blanket2, (1.2, 2.6, 0.4))   # Mara curled under (270)
-    b1 = box("AP_BlanketA", (bx + 0.03, by - 0.25, 0.3), (0.98, 1.2, 0.03), blanket1, bevel=0.012)
-    b2 = box("AP_BlanketB", (bx - 0.05, by - 0.1, 0.34), (0.85, 1.0, 0.03), blanket2, bevel=0.012, rot=(0, 0, 0.06))
-    for b in (b1, b2):
-        sd = b.modifiers.new("sub", "SUBSURF"); sd.levels = 3; sd.render_levels = 3
-        d = b.modifiers.new("disp", "DISPLACE"); t_ = bpy.data.textures.new(b.name + "n", "CLOUDS"); t_.noise_scale = 0.25
-        d.texture = t_; d.strength = 0.08
-    sphere("AP_Pillow", (bx, by + 0.7, 0.28), 0.2, linen, (1.6, 0.8, 0.45))
-    sphere("AP_MaraHead", (bx + 0.05, by + 0.55, 0.36), 0.1, mat("AP_Hair", (0.06, 0.04, 0.03), rough=0.8))
+    # ---------------------------------------------------------------- floor mattress, two thin blankets
+    bx, by = -1.6, 1.0
+    B["woodold"].box((bx, by, 0.05), (0.95, 1.85, 0.1))
+    B["linen"].box((bx, by, 0.15), (0.9, 1.8, 0.1))
+    B["linen"].sphere((bx, by + 0.72, 0.24), 0.2, (1.7, 0.75, 0.42), seg=12, rings=7)
+    def blanket(name, m, loc, size, rz, lift, seed):
+        bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=24, y_segments=30, size=0.5)
+        r = random.Random(seed)
+        for v in bm.verts:
+            u, w = v.co.x * size[0], v.co.y * size[1]
+            hump = lift * math.exp(-((u / (size[0] * 0.33)) ** 2 + ((w + 0.05) / (size[1] * 0.42)) ** 2))
+            edge = max(abs(v.co.x) * 2, 0) ** 6
+            v.co = Vector((u, w, hump - edge * 0.12 + 0.015 * math.sin(u * 23 + seed) * math.cos(w * 17)))
+        me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+        for p_ in me.polygons: p_.use_smooth = True
+        o = bpy.data.objects.new(name, me); Cp.objects.link(o); me.materials.append(m)
+        o.location = loc; o.rotation_euler = (0, 0, R(rz))
+        so = o.modifiers.new("solid", "SOLIDIFY"); so.thickness = 0.012
+        return o
+    bl1 = blanket("BlanketRust", M["blanket1"], (bx + 0.02, by - 0.18, 0.22), (1.0, 1.35), 2, 0.2, 1)
+    bl2 = blanket("BlanketGrey", M["blanket2"], (bx - 0.03, by - 0.05, 0.24), (0.85, 1.1), -5, 0.2, 2)
+    B["linen"].sphere((bx, by + 0.1, 0.24), 0.26, (1.0, 2.2, 0.35), seg=10, rings=6)   # the shape of the bed when empty
 
-    # ------------------------------------------------ leak, stove/embers, dressing
-    for d in range(3):
-        sphere(f"AP_Drip{d}", (0.6, 1.3, 2.5 - d * 0.55), 0.012, mat("drip", (0.7, 0.8, 1.0), rough=0.02, alpha=0.6, emit=0.5, emit_color=MOON), (1, 1, 1.8))
-    cyl("AP_Tin", (0.6, 1.3, 0.08), 0.13, 0.16, rustm, verts=20)
-    cyl("AP_TinWater", (0.6, 1.3, 0.13), 0.12, 0.01, mat("water", (0.02, 0.03, 0.05), rough=0.02), verts=20)
-    sx, sy = 2.1, -1.2
-    box("AP_Stove", (sx, sy, 0.35), (0.6, 0.5, 0.7), iron, bevel=0.03)
-    box("AP_StoveMouth", (sx - 0.31, sy, 0.3), (0.02, 0.3, 0.2), mat("embers", (1, 0.3, 0.05), emit=8))
-    cyl("AP_Flue", (sx + 0.1, sy, 1.6), 0.07, 1.9, iron, verts=10)
-    light("AP_EmberGlow", "AREA", (sx - 0.4, sy, 0.3), 8, (1, 0.3, 0.05), 0.3, rot=(0, R(-90), 0))
-    for e in range(12):
-        sphere(f"AP_Ember{e}", (sx - 0.36 + rnd.uniform(-0.05, 0.05), sy + rnd.uniform(-0.12, 0.12), 0.22 + rnd.uniform(0, 0.05)), 0.012, mat("ember", (1, 0.35, 0.05), emit=15))
-    cyl("AP_Pot", (sx, sy, 0.78), 0.12, 0.14, iron, verts=16)
-    box("AP_Shelf", (-0.9, 1.88, 1.75), (1.1, 0.22, 0.03), wood)
-    for i in range(5):
-        cyl(f"AP_ShelfJar{i}", (-1.35 + i * 0.22, 1.88, 1.83), 0.045 + 0.01 * (i % 2), 0.13 + 0.04 * (i % 3), mat(f"apj{i}", (0.25 + 0.05 * i, 0.22, 0.18), rough=0.5), verts=10)
-    for k in range(3):
-        cyl(f"AP_Hook{k}", (2.47, 0.4 + k * 0.3, 1.7), 0.01, 0.1, iron, rot=(0, R(90), 0), verts=6)
-    box("AP_Coat", (2.43, 0.4, 1.25), (0.08, 0.35, 0.9), mat("AP_CoatM", (0.15, 0.13, 0.14), rough=1), bevel=0.04)
-    box("AP_Scarf", (2.42, 0.72, 1.4), (0.05, 0.12, 0.6), mat("AP_ScarfM", (0.75, 0.22, 0.05), rough=0.9))
-    cyl("AP_Line", (0.4, -0.2, 2.25), 0.004, 4.9, mat("string", (0.5, 0.45, 0.35)), rot=(0, R(90), R(8)), verts=4)
+    # ---------------------------------------------------------------- leak, stove, dressing
+    for d in range(3): B["tin"].sphere((0.95, 1.2, H - 0.12 - d * 0.6), 0.009, (1, 1, 1.9), seg=6, rings=4)
+    B["tin"].cyl((0.95, 1.2, 0.08), 0.13, 0.16, seg=20)
+    B["iron"].cyl((0.95, 1.2, 0.14), 0.12, 0.01, seg=20)
+    sx, sy = 1.85, -1.1
+    B["iron"].box((sx, sy, 0.36), (0.6, 0.5, 0.72)); B["iron"].cyl((sx + 0.1, sy, 1.6), 0.07, 1.8, seg=10)
+    B["ember"].box((sx - 0.31, sy, 0.3), (0.02, 0.3, 0.16))
+    for e in range(10): B["ember"].sphere((sx - 0.35 + rnd.uniform(-0.04, 0.04), sy + rnd.uniform(-0.12, 0.12), 0.2 + rnd.uniform(0, 0.04)), 0.01, seg=5, rings=3)
+    B["iron"].cyl((sx, sy, 0.79), 0.12, 0.14, seg=16)
+    B["wood"].box((-0.9, Y1 - 0.12, 1.75), (1.1, 0.22, 0.03))                      # shelf + jars/crockery
+    for i in range(5): B["rust" if i % 2 else "tin"].cyl((-1.35 + i * 0.22, Y1 - 0.12, 1.83), 0.045 + 0.01 * (i % 2), 0.13 + 0.04 * (i % 3), seg=10)
+    for k in range(3): B["iron"].cyl((X1 - 0.03, 0.3 + k * 0.3, 1.7), 0.01, 0.1, (0, 90, 0), seg=6)
+    B["cloth"].box((X1 - 0.07, 0.3, 1.25), (0.08, 0.35, 0.9))                       # Mara's coat on a hook
+    B["scarf"].box((X1 - 0.08, 0.62, 1.4), (0.05, 0.12, 0.55))
+    B["rust"].box((X0 + 0.15, Y0 + 0.35, 0.15), (0.25, 0.25, 0.3))                  # bucket
+    B["iron"].seg((X0 + 0.02, -0.2, 2.15), (X1 - 0.02, 0.3, 2.2), 0.004)               # laundry line
     for k in range(4):
-        box(f"AP_Laundry{k}", (1.0 + k * 0.32, -0.12 + k * 0.045, 2.0), (0.26, 0.01, 0.45 - 0.05 * k),
-            mat(f"laundry{k}", [(0.5, 0.45, 0.38), (0.3, 0.32, 0.38), (0.45, 0.2, 0.14), (0.55, 0.52, 0.45)][k], rough=1))
-    tin = mat("AP_ToyTin", (0.55, 0.55, 0.5), rough=0.4, metal=0.8)
-    for k in range(3):
-        sphere(f"AP_Toy{k}", (wx - 0.4 + k * 0.25, 1.88, wz - 0.53), 0.03, tin, (1.6, 0.8, 0.8))
-        box(f"AP_ToyWing{k}", (wx - 0.4 + k * 0.25, 1.88, wz - 0.5), (0.08, 0.02, 0.004), tin, rot=(0, R(15), 0))
-    box("AP_Bucket", (-2.2, -1.5, 0.15), (0.25, 0.25, 0.3), rustm)
-    for k in range(6):
-        plane(f"AP_Rag{k}", (rnd.uniform(-2.2, 1.6), rnd.uniform(-1.8, 1.8), 0.004 + k * 0.001), (rnd.uniform(0.2, 0.4), rnd.uniform(0.15, 0.3)),
-              mat(f"rag{k}", (0.35, 0.3, 0.25), rough=1), rot=(0, 0, rnd.uniform(0, 3)))
-    # door (ajar, swung into the stairwell) + stairwell
-    door = box("AP_Door", (-1.72, -2.45, 1.0), (0.05, 0.85, 1.98), wood_old)
-    door.rotation_euler.z = R(-15)
-    for k, x in enumerate((-1.76, -0.84)):
-        box(f"AP_DoorJamb{k}", (x, -2.07, 1.0), (0.07, 0.18, 2.0), wood)
-    box("AP_DoorHead", (-1.3, -2.07, 2.02), (1.0, 0.18, 0.07), wood)
-    box("AP_StairFloor", (-1.3, -3.2, -0.02), (2.0, 2.2, 0.04), wood_old)
-    box("AP_StairWallL", (-2.3, -3.2, 1.3), (0.1, 2.2, 2.6), plaster); box("AP_StairWallR", (-0.3, -3.2, 1.3), (0.1, 2.2, 2.6), plaster)
-    for s in range(6):
-        box(f"AP_StairStep{s}", (-1.8, -3.0 - s * 0.25, -0.1 - s * 0.18), (0.9, 0.28, 0.18), wood_old)
-    box("AP_StairBack", (-1.3, -4.3, 1.0), (2.0, 0.1, 3.2), plaster)
-    light("AP_StairCold", "POINT", (-1.0, -3.9, 2.2), 6, MOON, 0.2)
+        B[("linen", "blanket2", "cloth", "linen")[k]].box((0.4 + k * 0.3, 0.05 + k * 0.03, 1.92), (0.24, 0.01, 0.45 - 0.05 * k))
+    for k in range(3):                                                                  # tin birds (Elias's toys) on the sill
+        B["tin"].sphere((WX - 0.3 + k * 0.22, Y1 - 0.1, wb - 0.01), 0.025, (1.6, 0.8, 0.8), seg=8, rings=5)
+    # door: closed (250-290, 500) and open (510-550); dark stairwell beyond
+    door_closed = Batch(); door_closed.box((DOOR_X, Y0 - 0.02, dt / 2), (0.88, 0.05, dt - 0.02))
+    door_closed.box((DOOR_X + 0.34, Y0 + 0.02, 1.0), (0.04, 0.04, 0.04))
+    dc = door_closed.finish("DoorClosed", M["woodold"], Cp)
+    door_open = Batch(); door_open.box((DOOR_X - 0.44 + 0.025, Y0 - 0.46, dt / 2), (0.05, 0.88, dt - 0.02), (0, 0, 12))
+    do = door_open.finish("DoorOpen", M["woodold"], Cp)
+    B["woodold"].box((DOOR_X, Y0 - 1.2, -0.02), (1.6, 2.2, 0.04))
+    B["plaster2"].box((DOOR_X - 0.85, Y0 - 1.2, 1.3), (0.1, 2.2, 2.6)); B["plaster2"].box((DOOR_X + 0.85, Y0 - 1.2, 1.3), (0.1, 2.2, 2.6))
+    B["plaster2"].box((DOOR_X, Y0 - 2.3, 1.3), (1.8, 0.1, 2.6))
+    for s in range(6): B["woodold"].box((DOOR_X - 0.4, Y0 - 1.0 - s * 0.25, -0.1 - s * 0.18), (0.8, 0.28, 0.18))
 
-    # ------------------------------------------------ stand-ins + 2D shadows (per-shot)
-    rust_scarf = mat("AP_EliasScarf", (0.75, 0.22, 0.05), rough=0.9)
-    mara_cl = mat("AP_MaraCoat", (0.2, 0.16, 0.16), rough=0.9)
-    skin = mat("AP_Skin", (0.62, 0.42, 0.32), rough=0.6)
-    elias_tab = person("elias", (tx - 0.3, ty - 0.6, 0), 90)
-    mara_tab = person("mara", (tx + 0.45, ty + 0.75, 0), -100)
-    elias_door = person("elias", (-1.3, -2.4, 0), 90, label="P_elias_door")
-    mara_door = person("mara", (-1.1, -0.95, 0), -95, label="P_mara_door")
-    wall_rot = (R(90), 0, R(-90))
-    sh_elias = shadow_cutout("SH_EliasWall", (-2.485, 0.55, 0.55), 1.55, ink, rot=wall_rot)
-    sh_mara_floor = shadow_cutout("SH_MaraUnderDoor", (-1.3, -1.6, 0.003), 1.8, ink, rot=(0, 0, R(180)), stretch=1.6)
-    sh_embrace = shadow_cutout("SH_Embrace", (-2.485, -0.2, 0.45), 2.1, ink, rot=wall_rot, pose="embrace")
-    light("AP_WallWash", "SPOT", (0.4, 0.2, 1.0), 120, CANDLE, 0.05, spot=70, target=(-2.5, 0.2, 1.1))
-    particles_scatter((0, 0.2, 1.3), (4.6, 3.6, 2.4), 250, mat("AP_Dust", (1, 0.8, 0.6), emit=1.0), 0.002)
+    for nm, b in list(B.items()):
+        o = b.finish(f"Room_{nm}", M[nm], Cs)
+        if o and nm in ("ember", "flame", "flamecore", "winwarm", "upper", "upper2"): o.visible_shadow = False
 
+    # ---------------------------------------------------------------- cast (Mara's shadow was sold: no shadow until 500)
+    cast = Cast()
+    cast.load("mara", face="default", desat=0.85, val=0.95, lod=1.0)
+    cast.load("elias", face="default", desat=0.9, val=0.98, lod=1.0)
+    elias_tab = cast.place(Cx, "elias", "sit", (TX - 0.38, TY - 0.6, 0.24), 90, label="Elias_table")
+    mara_tab = cast.place(Cx, "mara", "carry", (TX + 0.55, TY + 0.55, 0), -115, label="Mara_table", shadow=False)
+    mara_bed = cast.place(Cx, "mara", "crouch", (bx - 0.05, by - 0.05, 0.36), 0, label="Mara_bed", shadow=False)
+    mara_bed.rotation_euler = (R(-90), 0, R(-90)); mara_bed.location = (bx + 0.05, by + 0.55, 0.36)
+    mara_brush = cast.place(Cx, "mara", "stand", (TX - 0.75, TY - 0.85, 0), 30, label="Mara_brush", shadow=False)
+    mara_door = cast.place(Cx, "mara", "stand", (DOOR_X + 0.2, Y0 + 1.05, 0), -95, label="Mara_door")
+    elias_door = cast.place(Cx, "elias", "stand", (DOOR_X, Y0 - 0.35, 0), 90, label="Elias_door")
+    mara_hug = cast.place(Cx, "mara", "hug", (-1.25, -0.55, 0), 180, label="Mara_hug")
+    elias_hug = cast.place(Cx, "elias", "hug", (-1.62, -0.5, 0), 0, label="Elias_hug")
+    # 500: Mara's shadow slides back under the door to her feet (flattened ghost on the floor)
+    g500 = cast.place(Cx, "mara", "reach", (DOOR_X + 0.05, Y0 + 0.15, 0.01), 90, 1.0, kind="ghost", label="Ghost500")
+    g500.rotation_euler = (0, R(-88), R(90)); g500.scale = (1.0, 1.0, 1.35)
+    cast.finish()
+
+    # ---------------------------------------------------------------- light: warm candle vs cold window
+    world = bpy.data.worlds.new("AptNight"); sc.world = world; world.use_nodes = True
+    bg = world.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (0.02, 0.025, 0.045, 1); bg.inputs["Strength"].default_value = 1.0
+    light(Cl, "CandleKey", "POINT", (cx, cy, TZ + 0.2), 22, CANDLE, 0.015, shadow=True)
+    light(Cl, "CandleSoft", "POINT", (cx, cy, TZ + 0.22), 10, CANDLE, 0.25)
+    light(Cl, "CandleBounce", "AREA", (TX, TY, H - 0.1), 6, (1.0, 0.6, 0.35), 1.5, rot=(0, 0, 0))
+    light(Cl, "WindowCold", "AREA", (WX, Y1 + 0.3, WZ), 55, MOON, 1.0, target=(WX - 0.6, -0.4, 0.4), shadow=True)
+    light(Cl, "MoonSpill", "SPOT", (WX + 0.5, Y1 + 3.0, WZ + 2.2), 600, MOON, 0.3, target=(bx + 0.2, by - 0.4, 0.2), spot=26, blend=0.5, shadow=True)
+    light(Cl, "ColdFill", "AREA", (0.5, -1.0, H - 0.2), 6, (0.5, 0.6, 0.9), 2.0, rot=(0, 0, 0))
+    light(Cl, "Embers", "POINT", (sx - 0.42, sy, 0.3), 4, (1, 0.3, 0.05), 0.1)
+    light(Cl, "StairCold", "POINT", (DOOR_X + 0.3, Y0 - 1.7, 2.1), 4, MOON, 0.2)
+    light(Cl, "UpperGlow", "AREA", (0, 110, 70), 4.0e5, (1.0, 0.55, 0.22), 200, target=(0, 0, 0))
+    fog_volume(Ca, "RoomHaze", (0, 0, H / 2), (X1 - X0, Y1 - Y0, H), 0.03, (0.9, 0.8, 0.7), 0.4, nscale=3.0)
+
+    # ---------------------------------------------------------------- cameras
     cams = {
-        "250": add_cam("CAM_250", (0.55, 0.0, 1.05), (-2.45, 0.5, 1.05), 50, 2.0, 3.0),
-        "260": add_cam("CAM_260", (-1.3, -2.6, 2.15), (0.3, 1.0, 0.55), 24),
-        "270": add_cam("CAM_270", (-1.0, 0.1, 1.2), (-1.62, 1.6, 0.38), 85, 2.0, 1.8),
-        "280": add_cam("CAM_280", (-0.05, -0.05, 1.25), (-0.3, -0.25, 0.95), 50, 2.0, 0.42),
-        "500": add_cam("CAM_500", (1.75, -1.0, 0.45), (-1.6, -1.2, 0.5), 50, 2.8, 3.4),
-        "510": add_cam("CAM_510", (-0.75, -0.45, 1.75), (-1.3, -2.3, 1.05), 35, 2.8, 1.95),
-        "520": add_cam("CAM_520", (-0.95, -0.4, 1.2), (-1.3, -2.35, 1.0), 85, 2.0, 2.0),
-        "530": add_cam("CAM_530", (-1.25, -1.75, 1.45), (-1.05, -0.9, 1.5), 85, 2.0, 0.85),
-        "540": add_cam("CAM_540", (-0.75, -1.35, 1.35), (-1.2, -1.75, 0.85), 50, 2.0, 0.65),
-        "550": add_cam("CAM_550", (0.6, -0.5, 1.15), (-2.45, -0.1, 1.15), 50, 2.8, 3.1),
+        "250": camera(Cc, "CAM_250", 50, (0.85, -0.25, 1.05), (X0, 0.35, 1.15), 2.0, focus=2.9),
+        "260": camera(Cc, "CAM_260", 24, (DOOR_X + 0.1, Y0 - 0.25, 2.05), (0.4, 0.9, 0.55)),
+        "270": camera(Cc, "CAM_270", 85, (bx + 0.6, by - 1.2, 1.25), (bx + 0.05, by + 0.45, 0.35), 2.0),
+        "280": camera(Cc, "CAM_280", 50, (TX + 0.15, TY - 1.15, 1.05), (TX - 0.38, TY - 0.6, 0.95), 2.0),
+        "290": camera(Cc, "CAM_290", 85, (TX + 1.0, TY - 1.25, 1.0), (TX - 0.35, TY - 0.6, 0.95), 2.0),
+        "500": camera(Cc, "CAM_500", 50, (1.75, -0.55, 0.45), (DOOR_X, Y0 + 0.4, 0.35), 2.8),
+        "510": camera(Cc, "CAM_510", 35, (DOOR_X + 0.45, Y0 + 1.6, 1.85), (DOOR_X, Y0 - 0.3, 0.9), 2.8),
+        "520": camera(Cc, "CAM_520", 85, (DOOR_X + 0.15, Y0 + 2.1, 1.0), (DOOR_X, Y0 - 0.35, 0.95), 2.0),
+        "530": camera(Cc, "CAM_530", 85, (DOOR_X + 0.35, Y0 - 0.1, 1.5), (DOOR_X + 0.2, Y0 + 1.05, 1.5), 2.0),
+        "540": camera(Cc, "CAM_540", 50, (DOOR_X + 0.75, Y0 + 0.5, 1.15), (DOOR_X + 0.1, Y0 + 0.4, 0.8), 2.0),
+        "550": camera(Cc, "CAM_550", 50, (0.75, -0.35, 1.15), (X0, -0.45, 1.15), 2.8, focus=3.0),
     }
-    def grp(*roots):
-        out = []
-        for r in roots: out += [r, *r.children]
-        return out
-    show = {"250": [sh_elias] + grp(elias_tab), "260": grp(elias_tab, mara_tab) + [sh_elias], "280": grp(elias_tab),
-            "500": [sh_mara_floor], "510": grp(elias_door, mara_door), "520": grp(elias_door), "530": grp(mara_door),
-            "540": grp(elias_door, mara_door), "550": [sh_embrace]}
+    show = {"250": [elias_tab, mara_tab, dc], "260": [elias_tab, mara_tab, dc], "270": [mara_bed, dc], "280": [elias_tab, mara_brush, dc],
+            "290": [elias_tab, mara_brush, dc], "500": [g500, mara_door, dc], "510": [mara_door, elias_door, do], "520": [elias_door, do, mara_door],
+            "530": [mara_door, do], "540": [mara_door, elias_door, do], "550": [mara_hug, elias_hug, do]}
     sc.camera = cams["260"]
     return sc, cams, show
 
 
 if __name__ == "__main__":
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    only = argv[argv.index("--only") + 1].split(",") if "--only" in argv else None
+    a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    pct = int(a[a.index("--pct") + 1]) if "--pct" in a else 100
+    t = time.time()
     sc, cams, show = build()
-    save(os.path.join(HERE, "apartment.blend"))
-    if "--norender" not in argv:
-        os.makedirs(OUT, exist_ok=True)
-        render_shots(cams, OUT, "apartment", only, show)
+    print(f"BUILD {time.time() - t:.1f}s", flush=True)
+    if "--nosave" not in a:
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "apartment.blend"), compress=True)
+    if a and a[0] == "render":
+        shots = a[1].split(",") if len(a) > 1 and not a[1].startswith("--") else ["250", "260", "270"]
+        render_shots(sc, cams, "apartment", shots, show, pct)
