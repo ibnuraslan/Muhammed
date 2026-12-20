@@ -1,5 +1,5 @@
 veyr_seq01_partial.mp4 - work-in-progress cut, rebuilt automatically by 07_Animation/editor_loop.py
-updated 2026-12-20 03:52 (complete locally: 010,040)
+updated 2026-12-20 04:54 (new from nodes: 090; complete locally: 010,040)
 
   010: local
   020: partial/slate
@@ -9,7 +9,7 @@ updated 2026-12-20 03:52 (complete locally: 010,040)
   060: partial/slate
   070: partial/slate
   080: partial/slate
-  090: partial/slate
+  090: node
   100: partial/slate
 
 node = shot movie delivered by a render node (review/film/shots/<shot>.mp4); local = rendered on this branch;
