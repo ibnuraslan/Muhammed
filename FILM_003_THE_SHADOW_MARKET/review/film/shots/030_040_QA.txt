@@ -52,7 +52,9 @@ Checks:
 040 hand rebuild (director note: "robot hands")
 - The fingers are now soft tapered capsules: chubby child radii (+15%), the tips taper to 72%, and the palm side of
   each segment is fattened into a fleshy pad.
-- A smooth sphere fills each joint so no mechanical seam shows in a bend.
+- Each segment has a capsule profile (full radius along its length, rounded only at the ends), and neighbouring
+  segments overlap at the joint, so no seam or ring shows in a bend. A first try with joint-fill spheres made visible
+  rings and was removed.
 - The palm is thicker, with a fleshy thenar pad at the thumb root. The knuckles are flattened into subtle bumps
   instead of bolt-like discs. The nails are smaller, flatter and close to skin tone.
 - The skin shader is warmer, with subsurface 0.35 and roughness 0.45.
@@ -63,10 +65,49 @@ Checks:
 030 frame review (f_0001, f_0031, f_0053, f_0073, f_0093 at full size)
 - Framing — OK. The gate bars frame the street, the tide walks away up the lane, and Mara is centre in her kept lane.
 - Robotic walkers — much improved. Mixed speeds, sacks and slumped shoulders read, and nobody moves in lockstep.
-- Interpenetration — no gate clipping seen. A couple of pairs at the frame bottom brush shoulders; no full overlaps
-  seen in the reviewed frames.
+- Interpenetration — by eye there was no gate clipping. The automatic check below found 440 real failing pairs in this
+  first v2, so eyeballing was not enough. See PENETRATION CHECK.
 - Mara's acting — STILL WEAK at this size. The camera is behind her, so the neck roll, the scan and the exhale read
   only as head turns and a shoulder drop on a small figure. Next pass: a separate MS of her face, or a
   CAM_030 variant with her at three-quarter. The gas-lamp pool does not visibly isolate her. Next pass: raise its
   energy or narrow the cone.
 - Lighting — the set's warm street lights and cold haze carry the shot. Skin is n/a at this size.
+
+PENETRATION CHECK (director rule: nothing may pass through anything; fail on anything deeper than 1 cm)
+------------------------------------------------------------------------------------------------------
+Tool: 07_Animation/penetration_check.py. seq01_lower.py runs it automatically after setting up 030/040 and refuses to
+render a failing shot (unless --allow-pen is passed, which is for diagnosis only).
+- Every frame on twos, each body is evaluated (armature-deformed) in world space and put in a BVHTree. Pairs whose
+  boxes overlap and whose BVHTree.overlap() hits are measured as vertex depth inside the other body. Candidates
+  must pass a nearest-face normal test AND a three-ray parity inside test.
+- Open shells (the can's label sleeve and rims) have no inside, so only their vertices are tested against closed
+  bodies.
+- Hand vertices within 4 cm of the wrist may sit inside Elias's own sleeve cuff; that is how a hand leaves a sleeve.
+- A pair fails at 3 or more vertices deeper than 1 cm.
+- Sanity test, to prove the check catches real hits on a clean passing frame (f31): planting the bird into the left
+  palm gives FAIL (HandL x Bird_can 2.3 cm, Bird_head 1.4 cm). Pushing the right hand into the plank gives FAIL
+  (HandR x Bench 2.0 cm). The clean frame passes.
+- Two false positives found and fixed in the check itself:
+  (a) a palm point beside the can's cap ring read as "behind" the cap; fixed by the ray-parity test.
+  (b) the open label sleeve had no inside; fixed by testing it the other way round.
+
+040 — first run 242 failing pairs, worst 6.0 cm. Fixes:
+  1 Fingers through the can (left cradle up to 4 cm). Added a contact solver: each finger's curl is binary-searched
+    until its segments meet the can's capsule proxy (at most 5 mm soft contact). The can is first pushed out of the
+    palm. Where un-curling isn't enough, the free right hand moves off the can, or the can moves off the holding left
+    hand. Logged max finger-in-can after the solve: 4.8 mm.
+  2 Right hand through the pre-attached wing while twisting. The pre-attached wing moved to the far side (the bird's
+    left), and he now fits the wing on the side of his working right hand.
+  3 Index finger through the wing during the test flaps. The wing angle is now driven by the hand: the wing rests on
+    the highest hand point under it (fingertip radius + 2.5 mm).
+  4 Elias's shins inside a low rusty crate behind him (3.0-5.6 cm, off camera). A per-shot set cheat removes those
+    10 crate faces for 040 only. Moving him back 4 cm, tried first, made it worse.
+  5 Spare wing lying half over the plank edge (floating). Moved 6 cm onto the plank.
+  RESULT: PENCHECK 60 frames, 0 failing pairs. Hands also stay at least 64 mm above the plank (HANDCHECK).
+030 — first run 440 failing pairs, worst 6.0 cm (walkers through each other, sacks through walkers, arms through the
+  gate and stalls). Fix: crowd path planner (Traffic in seq01_lower.py). Every walker path is sampled per frame as
+  body + fore/aft lobes + lead-foot lobe (+ sack lobe for carriers). It is accepted only if it never comes within the
+  sum of radii + 6 cm of an accepted path (Mara is registered first), and never within reach of the gate or street
+  furniture (BVH at 0.3 / 0.75 / 1.1 / 1.5 m, +10 cm for arm swing). Rejected walkers are re-tried with other
+  speeds, offsets and lanes, or dropped.
+  Second run: 17 pairs. Third run: 3 pairs (lead feet at frame 1, one arm on a far stall).

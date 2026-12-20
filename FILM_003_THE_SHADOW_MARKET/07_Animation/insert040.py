@@ -364,10 +364,12 @@ def build_bird(coll):
         f = bm.faces.new((ring[i][0], ring[i + 1][0], ring[i + 1][1], ring[i][1]))
         for lp, (u, v) in zip(f.loops, ((i / seg, 0), ((i + 1) / seg, 0), ((i + 1) / seg, 1), (i / seg, 1))):
             lp[uv].uv = (u, v)
+    bm.normal_update(); bmesh.ops.reverse_faces(bm, faces=[f for f in bm.faces if f.calc_center_median().xy.dot(f.normal.xy) < 0])   # outward normals
     lab = _obj("Bird_label", bm, label, coll); lab.parent = body
     for z in (-L / 2, L / 2):                                         # rolled rims
         bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=False, segments=40, radius1=r * 1.04, radius2=r * 1.04, depth=0.003)
         bmesh.ops.translate(bm, verts=bm.verts, vec=(0, 0, z))
+        bm.normal_update(); bmesh.ops.reverse_faces(bm, faces=[f for f in bm.faces if f.calc_center_median().xy.dot(f.normal.xy) < 0])
         o = _obj("Bird_rim", bm, tin, coll); o.parent = body
     # head: bottle-cap dome on a short neck, beak = cone (a bent nail), rivet eyes
     bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=0.016)

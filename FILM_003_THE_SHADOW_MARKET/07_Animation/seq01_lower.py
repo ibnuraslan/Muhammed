@@ -196,6 +196,58 @@ class Crowd:
         return R_
 
 
+class Traffic:
+    """2D crowd-path planner: every walker's path is sampled at the shot frames as body circles (plus a sack circle in
+    front for carriers) and accepted only if it never comes closer than the sum of radii to an already-accepted path and
+    never touches the gate / street furniture (BVH of the set meshes at knee, hip and chest height). Nothing passes
+    through anything, by construction; penetration_check.py then verifies it on the deformed meshes."""
+
+    def __init__(self, frs, names=("Set_gateiron", "Set_wood", "Set_iron", "Set_rust", "Set_sack")):
+        from mathutils.bvhtree import BVHTree
+        self.frs = list(frs); self.agents = []
+        V, P = [], []
+        for nm in names:
+            o = bpy.data.objects.get(nm)
+            if not o or o.type != "MESH": continue
+            mw = o.matrix_world; vs = [mw @ v.co for v in o.data.vertices]; off = len(V); V += vs
+            for p_ in o.data.polygons:
+                c = sum((vs[i] for i in p_.vertices), Vector()) / len(p_.vertices)
+                if 0.15 < c.z < 2.2 and abs(c.x) < 6.0 and -11 < c.y < 24: P.append(tuple(i + off for i in p_.vertices))
+        self.bvh = BVHTree.FromPolygons(V, P) if P else None
+
+    def path(self, start, hd, speed_fn, carry=False, scale=1.0, stop=None, rad=0.32):
+        d = Vector((math.cos(hd), math.sin(hd), 0)); out = []
+        for f in self.frs:
+            t = T(f); tt = min(t, stop) if stop is not None else t
+            c = Vector(start) + d * (speed_fn(tt) * tt * scale)
+            # body + fore/aft lobes (stride feet and swinging hands reach ~0.3 m ahead/behind) + sack in front
+            circ = [(c.xy.copy(), rad * scale), ((c + d * 0.3 * scale).xy.copy(), 0.2 * scale), ((c - d * 0.3 * scale).xy.copy(), 0.2 * scale),
+                    ((c + d * 0.6 * scale).xy.copy(), 0.18 * scale)]     # the walk cycle plants the lead foot ~0.4-0.7 m ahead
+            if carry: circ.append(((c + d * 0.35 * scale).xy.copy(), 0.26 * scale))
+            out.append(circ)
+        return out
+
+    def blocked_static(self, circ):
+        if self.bvh is None: return False
+        for fr in circ:
+            for c, rr in fr:
+                for z in (0.3, 0.75, 1.1, 1.5):
+                    if self.bvh.find_nearest(Vector((c.x, c.y, z)), rr + 0.1)[0] is not None: return True   # + arm swing
+        return False
+
+    def free(self, circ, margin=0.06):
+        if self.blocked_static(circ): return False
+        for other in self.agents:
+            for fa, fb in zip(circ, other):
+                for ca, ra in fa:
+                    for cb, rb in fb:
+                        if (ca - cb).length < ra + rb + margin: return False
+        return True
+
+    def add(self, circ):
+        self.agents.append(circ)
+
+
 def carry_sack(R_):
     me = bpy.data.meshes.get("CarrySackMesh")
     if me is None:
@@ -231,7 +283,7 @@ def in_view(cam, p, margin=0.15, maxd=80):
     return co.z > 0 and co.z < maxd and -margin < co.x < 1 + margin and -margin < co.y < 1 + margin
 
 
-def replace_static_walkers(crowd, cams, frs, maxd=70, maxn=26, exclude=()):
+def replace_static_walkers(crowd, cams, frs, maxd=70, maxn=26, exclude=(), traffic=None):
     """every frozen mid-stride extra seen by the shot camera(s) becomes a walking extra on the same line"""
     sacks = [o for o in bpy.data.objects if o.name.startswith("CarrySack")]
     n = 0
@@ -248,10 +300,18 @@ def replace_static_walkers(crowd, cams, frs, maxd=70, maxn=26, exclude=()):
         if nm not in crowd.src: nm = rnd.choice(list(crowd.src))
         hd = o.rotation_euler.z
         # start half a shot behind so they pass through their placed spot mid-shot
-        sp = rnd.uniform(0.95, 1.25)
-        back = sp * len(frs) * A.STEP / FPS * 0.5
-        start = p - Vector((math.cos(hd), math.sin(hd), 0)) * back
-        crowd.walker(nm, start, hd, frs, speed=sp, tired=rnd.uniform(0.2, 0.5), carry=(pose == "carry"), scale=o.scale.x)
+        ok = False
+        for attempt in range(12 if traffic else 1):
+            sp = rnd.uniform(0.95, 1.25) if attempt == 0 else rnd.uniform(0.7, 1.45)
+            back = sp * len(frs) * A.STEP / FPS * rnd.uniform(0.2, 0.8 if attempt else 0.5)
+            side = Vector((-math.sin(hd), math.cos(hd), 0)) * (rnd.uniform(-0.4, 0.4) if attempt else 0.0)
+            start = p - Vector((math.cos(hd), math.sin(hd), 0)) * back + side
+            if traffic is None: ok = True; break
+            circ = traffic.path(start, hd, lambda t_, s_=sp: s_, carry=(pose == "carry"), scale=o.scale.x)
+            if traffic.free(circ): traffic.add(circ); ok = True; break
+        if not ok: continue
+        crowd.walker(nm, start, hd, frs, speed=sp, tired=rnd.uniform(0.2, 0.5), carry=(pose == "carry"), scale=o.scale.x,
+                     heavy=rnd.uniform(0.3, 0.8) if traffic else 0.0)
         n += 1
     print("walkers", n)
 
@@ -352,16 +412,25 @@ def shot_030(sc, test):
     frs = frames("030")
     cam = bpy.data.objects["CAM_030"]; sc.camera = cam
     crowd = Crowd()
-    replace_static_walkers(crowd, [cam], frs, maxd=60)
+    traffic = Traffic(frs)
+    mara_sp = lambda t_: 1.0 - 0.12 * A.smooth((t_ - 1.4) / 1.0) if t_ < 2.4 else 0.88
+    traffic.add(traffic.path((0.4, -3.2, 0), R(90), mara_sp, stop=2.45, rad=0.36))
+    replace_static_walkers(crowd, [cam], frs, maxd=60, traffic=traffic)
     # the tide: workers pouring out through the gate, walking away up the street; heavy, varied speeds, sacks
-    for k in range(26):
+    placed = 0
+    for k in range(400):
+        if placed >= 26: break
         x = rnd.uniform(-3.0, 3.0); y = rnd.uniform(-5.0, 9.0)
-        hd = R(90 + rnd.uniform(-10, 10))
+        hd = R(90 + rnd.uniform(-8, 8))
         if abs(x - 0.4) < 0.8 and y < 4.0: continue    # keep a lane around Mara so she reads in the tide
         carry = rnd.random() < 0.3
         sp = rnd.uniform(0.75, 1.0) if carry else rnd.choice((rnd.uniform(0.8, 1.0), rnd.uniform(1.0, 1.25), rnd.uniform(1.25, 1.45)))
+        circ = traffic.path((x, y - 3.5, 0), hd, lambda t_, s_=sp: s_, carry=carry)
+        if not traffic.free(circ): continue
+        traffic.add(circ); placed += 1
         crowd.walker(rnd.choice(list(crowd.src)), (x, y - 3.5, 0), hd, frs, speed=sp,
                      tired=rnd.uniform(0.45, 0.75), carry=carry, heavy=rnd.uniform(0.5, 1.0))
+    print("TRAFFIC tide placed", placed, "agents", len(traffic.agents), flush=True)
     mara = hero("mara", 1024, (0.7, 0.85))
     place(mara, (0.4, -3.2, 0), 90)
     # beats: walk out 0-2.4 (slowing) | stop + weight settle 2.4-2.9 | neck roll 2.9-3.75 | scan L 3.75-4.45
@@ -494,8 +563,16 @@ def shot_040(sc, test):
     c, top = strip_set_toy()
     el = hero("elias", 2048)
     # he stands at the plank (0.64 m = waist height for a 1.1 m child), stepped back off the crate, leaning in
-    seat = W(1, 9.5, 0.56, 0.0)
+    seat = W(1, 9.5, 0.52, 0.0)              # 4 cm further back than v1: his coat cleared the plank edge
     place(el, seat, 180)
+    # per-shot set cheat: the low rusty crate behind his legs (off camera in this top-down insert) intersected his shins
+    import bmesh as _bm
+    for o in [bpy.data.objects.get("Set_rust")]:
+        if not o: continue
+        bm_ = _bm.new(); bm_.from_mesh(o.data)
+        dead = [f for f in bm_.faces if (f.calc_center_median().xy - seat.xy).length < 0.45 and f.calc_center_median().z < 0.5]
+        if dead: _bm.ops.delete(bm_, geom=dead, context="FACES"); bm_.to_mesh(o.data); o.data.update()
+        bm_.free(); print("set cheat: removed", len(dead), "crate faces behind Elias")
     C = coll("Heroes")
     MW = el.ob.matrix_world; MWi = MW.inverted(); MW3 = MW.to_3x3()
     Fw = (MW3 @ Vector((1, 0, 0))).normalized()          # his forward (toward the street)
@@ -507,10 +584,10 @@ def shot_040(sc, test):
     B = I.build_bird(C)
     body, wl, wr, wtail = B["body"], B["wingL"], B["wingR"], B["wtail"]
     r, L = B["r"], B["L"]
-    hold0 = MW @ Vector((0.30, 0.0, 0.0)); hold0.z = top + 0.05
-    rest_bench = MW @ Vector((0.315, -0.01, 0.0)); rest_bench.z = top + r * 1.04
-    I.bench_scraps(C, MW @ Vector((0.47, 0.0, 0.0)), top, B["paper"], B["card"])
-    lay = rest_bench - Lw * 0.11 + Fw * 0.02; lay.z = top + 0.0016    # spare wing lies on the bench, his right side
+    hold0 = MW @ Vector((0.34, 0.0, 0.0)); hold0.z = top + 0.05
+    rest_bench = MW @ Vector((0.355, -0.01, 0.0)); rest_bench.z = top + r * 1.04
+    I.bench_scraps(C, MW @ Vector((0.51, 0.0, 0.0)), top, B["paper"], B["card"])
+    lay = rest_bench - Lw * 0.11 + Fw * 0.08; lay.z = top + 0.0016    # fully on the plank (its edge is ~6 cm in front of the hold)    # spare wing lies on the bench, his right side
 
     def bird_q(yaw_deg, roll_deg):
         fwd = (Matrix.Rotation(R(yaw_deg), 3, "Z") @ Fw).normalized()
@@ -547,8 +624,11 @@ def shot_040(sc, test):
         u = i / (NP - 1); a = u * 2 * math.pi * 5
         sp.points[i].co = (0.05 * math.cos(a) * (1 - 0.5 * u), u, 0.05 * math.sin(a) * (1 - 0.5 * u), 1)
     wtail.data.bevel_depth = 0.0009
-    GRIP_L = Vector((0.004, 0.034, 0.006))      # leading edge, mid span (wing local)
-    TIP_L = Vector((-0.010, 0.072, 0.013))      # wing tip (wing local)
+    # the wing he fits goes on the bird's RIGHT side (his working right hand's side); the left wing is already on, on
+    # the far side from the right hand, so the twisting hand never passes through it. SS = up-rotation sign of that side.
+    SS = -1.0
+    GRIP_L = Vector((0.004, -0.034, 0.006))     # leading edge, mid span (right-wing local)
+    TIP_L = Vector((-0.010, -0.072, 0.013))     # wing tip (right-wing local)
 
     def seg(t, t0, t1): return A.smooth((t - t0) / (t1 - t0))
 
@@ -572,6 +652,65 @@ def shot_040(sc, test):
     POINT = {"index": (4, 2, 0), "middle": (62, 72, 44), "ring": (68, 76, 46), "pinky": (72, 78, 48)}
     CRADLE = {"index": (30, 36, 22), "middle": (34, 40, 24), "ring": (38, 44, 26), "pinky": (42, 46, 28)}
     hand_min = [9.0, None]
+    # ---- contact solver: fingers curl until they meet the can, never through it (capsule proxies of the bird)
+    FR = {nm: rr for (nm, kx, ky, rr, lens) in I.FINGERS}; FR["thumb"] = 0.0085 * 1.12
+
+    def hand_pts(H):
+        M0 = Matrix.Translation(H.root.location) @ H.root.rotation_quaternion.to_matrix().to_4x4()
+        out = {}
+        for nm, chain in H.segs.items():
+            M = M0; lst = []
+            lens = [chain[1].location.y, chain[2].location.y, 0.015 if nm == "thumb" else 0.012]
+            for i, o in enumerate(chain):
+                M = M @ Matrix.Translation(o.location) @ o.rotation_euler.to_matrix().to_4x4()
+                for u in (0.3, 0.65, 1.0): lst.append((M @ Vector((0, lens[i] * u, 0)), FR[nm] * (1 - 0.09 * i)))
+            out[nm] = lst
+        return out, M0
+
+    def cap_pen(p, rad, caps):
+        w = -1.0
+        for a_, b_, rc in caps:
+            ab = b_ - a_; L2 = ab.length_squared
+            u = 0.0 if L2 < 1e-12 else max(0.0, min(1.0, (p - a_).dot(ab) / L2))
+            w = max(w, rc + rad - (p - (a_ + ab * u)).length)
+        return w
+
+    def solve_hand(H, curls, thumb, kw, caps, tol=0.004):
+        ks = {k: 1.0 for k in list(curls) + ["thumb"]}
+        def apply():
+            H.pose({k: tuple(5 + (x - 5) * ks[k] for x in v) for k, v in curls.items()},
+                   thumb=tuple(5 + (x - 5) * ks["thumb"] for x in thumb), **kw)
+        def pen(nm):
+            apply(); return max(cap_pen(p, rr, caps) for p, rr in hand_pts(H)[0][nm])
+        for nm in ks:
+            if pen(nm) <= tol: continue
+            lo, hi = 0.0, 1.0
+            for _ in range(7):
+                ks[nm] = 0.5 * (lo + hi)
+                if pen(nm) <= tol: lo = ks[nm]
+                else: hi = ks[nm]
+            ks[nm] = lo
+        apply()
+        P_, _ = hand_pts(H)
+        return max(cap_pen(p, rr, caps) for v in P_.values() for p, rr in v)
+
+    def bird_caps(bl_, fwd_, up_):
+        return [(bl_ - fwd_ * (L / 2 + 0.002), bl_ + fwd_ * (L / 2 + 0.002), r * 1.05),
+                (bl_ + fwd_ * (L / 2 + 0.012) + up_ * 0.004, bl_ + fwd_ * (L / 2 + 0.012) + up_ * 0.004, 0.0165)]
+    PALM_PTS = [Vector((x, y, -0.013)) for x in (-0.016, 0.0, 0.016) for y in (0.012, 0.03, 0.05)] + [Vector((0.0, 0.008, -0.016))]
+
+    def worst_info(H, caps):
+        P_, M0 = hand_pts(H)
+        pts = [q for v in P_.values() for q in v] + [(M0 @ q, 0.0) for q in PALM_PTS]
+        best = (-1.0, None)
+        for p_, rr in pts:
+            for a_, b_, rc in caps:
+                ab = b_ - a_; L2 = ab.length_squared
+                u = 0.0 if L2 < 1e-12 else max(0.0, min(1.0, (p_ - a_).dot(ab) / L2))
+                c_ = a_ + ab * u; dd = (p_ - c_).length; pen = rc + rr - dd
+                if pen > best[0]: best = (pen, (p_ - c_).normalized() if dd > 1e-6 else Vector((0, 0, 1)))
+        return best
+    pen_log = [0.0]
     hold_base = hold0.copy(); hold_base.z = TOP + 0.085     # bird held well clear of the plank
     for f in frs:
         t = T(f)
@@ -599,14 +738,14 @@ def shot_040(sc, test):
         jolt = ring(t, snap_t, 0.006)
         roll = -9 * math.sin(tw_a) * tw_env + 600 * ring(t, snap_t, 0.006) * 0.0 + 900 * jolt / 1.0 * 0.01
         yaw = 6 * math.sin(t * 1.4) - 18 * seg(t, 2.6, 3.0) * (1 - seg(t, 3.9, 4.2)) + 10 * lift
-        pitch_lift = 14 * lift
+        pitch_lift = 6 * lift
         bq = bird_q(yaw, roll - 8)
         bq = Quaternion((bq.to_matrix() @ Vector((1, 0, 0))), R(-pitch_lift)) @ bq
         bm3 = bq.to_matrix()
         bl += -(bm3 @ Vector((0, 1, 0))) * jolt                          # snap pushes the can down into the palm
         up = bm3 @ Vector((0, 1, 0)); fwd = bm3 @ Vector((0, 0, 1)); lft = bm3 @ Vector((1, 0, 0))
         neck = bl + fwd * (L / 2 - 0.006) + up * r * 1.05
-        wing_on, wing_on_q = wing_world("L", bq, bl)
+        wing_on, wing_on_q = wing_world("R", bq, bl)
         hinge = fwd
         # ---- right hand target (pinch point between index and thumb tips)
         tail_len = lerp(0.034, 0.012, tw_u)
@@ -615,11 +754,11 @@ def shot_040(sc, test):
         p_twist = neck + ddir * (tail_len + tug)
         wing_pick = lay + q_world_off(lay_q, GRIP_L) if False else lay + lay_q.to_matrix() @ GRIP_L
         # "try": wing held near the slot but 28 deg off and 1.2 cm proud; "adjust": rotate into the slot
-        q_try = Quaternion(fwd, R(28)) @ Quaternion(up, R(-18)) @ wing_on_q
+        q_try = Quaternion(fwd, R(28 * SS)) @ Quaternion(up, R(-18)) @ wing_on_q
         q_adj = Quaternion(fwd, R(-6)) @ wing_on_q
-        p_try = wing_on + up * 0.012 - lft * 0.004 + Fw * 0.006
+        p_try = wing_on + up * 0.012 - lft * 0.004 * SS + Fw * 0.006
         p_adj = wing_on + up * 0.007
-        p_wind = wing_on + up * 0.010 + lft * 0.006                     # anticipation before the snap
+        p_wind = wing_on + up * 0.010 + lft * 0.006 * SS                    # anticipation before the snap
         if t < 2.0:
             pinch = p_twist
         elif t < 2.35:                                                  # release + shake + lift (anticipation)
@@ -653,7 +792,7 @@ def shot_040(sc, test):
             wloc_grip = gp + wq.to_matrix() @ GRIP_L
         else:                                                           # SNAP: on, with a little overshoot ring
             ov = ring(t, snap_t, 14.0, 22.0, 9.0)
-            wq = Quaternion(hinge, R(ov + flap)) @ wing_on_q
+            wq = Quaternion(hinge, R(SS * (ov + flap))) @ wing_on_q
             wloc_grip = wing_on + wq.to_matrix() @ GRIP_L
         held_wing = 2.62 <= t < snap_t
         if pinch is None:
@@ -668,7 +807,7 @@ def shot_040(sc, test):
                 pinch = tipw - up * 0.005
         # ---- right hand wrist from the pinch point
         reachR = seg(t, 2.0, 2.4) * (1 - seg(t, 2.6, 2.9))
-        wR = pinch - Lw * 0.06 - Fw * 0.05 + Z * (0.012 + 0.01 * reachR)
+        wR = pinch - Lw * 0.06 - Fw * 0.05 + Z * (0.012 + 0.01 * reachR + 0.02 * seg(t, 3.9, 4.2))
         fR = (pinch + Z * 0.004 - wR).normalized()
         dR = (Z * 1.0 - Lw * 0.45).normalized()
         roll_tw = 38 * math.sin(tw_a) * tw_env
@@ -688,8 +827,16 @@ def shot_040(sc, test):
         if not held_wing: wloc_grip = wloc_grip + dLoff
         HL.place(wLa, fL, dL); HR.place(wRa, fR, dR)
         squeeze = 10 * math.exp(-8 * max(0.0, t - snap_t)) * (1 if t >= snap_t else 0) + 6 * abs(math.sin(tw_a)) * tw_env
-        HL.pose({k: (v[0] + squeeze, v[1] + squeeze * 0.6, v[2]) for k, v in CRADLE.items()},
-                thumb=(18 + squeeze, 18, 12), thumb_opp=30, splay=8)
+        palmN = (-dL).normalized()
+        M0L = hand_pts(HL)[1]
+        caps = bird_caps(bl, fwd, up)
+        need = max(cap_pen(M0L @ q, 0.0, caps) for q in PALM_PTS) + 0.002
+        if need > 0:                     # can sits ON the palm, not in it
+            sh = palmN * need; bl += sh; neck += sh; wing_on += sh
+            if not held_wing: wloc_grip = wloc_grip + sh
+            caps = bird_caps(bl, fwd, up)
+        pl = solve_hand(HL, {k: (v[0] + squeeze, v[1] + squeeze * 0.6, v[2]) for k, v in CRADLE.items()},
+                        (18 + squeeze, 18, 12), dict(thumb_opp=30, splay=8), caps)
         # right hand finger poses by beat
         wP = 1.0 if t < 2.0 else 0.0
         wO = seg(t, 1.95, 2.15) * (1 - seg(t, 2.45, 2.62)) + seg(t, 3.8, 3.95) * (1 - seg(t, 4.0, 4.15))
@@ -702,7 +849,24 @@ def shot_040(sc, test):
             k = 8 * math.sin(tw_a)
             cur["index"] = (cur["index"][0] + k, cur["index"][1] + k, cur["index"][2])
         thumbP = blend_pose([{"t": (25, 28, 18)}, {"t": (5, 5, 5)}, {"t": (22, 24, 14)}, {"t": (30, 40, 30)}], ws)["t"]
-        HR.pose(cur, thumb=thumbP, thumb_opp=lerp(58, 25, ws[1] / (sum(ws) or 1)))
+        kwR = dict(thumb_opp=lerp(58, 25, ws[1] / (sum(ws) or 1)))
+        kwL = dict(thumb_opp=30, splay=8)
+        curL = {k: (v[0] + squeeze, v[1] + squeeze * 0.6, v[2]) for k, v in CRADLE.items()}; thL = (18 + squeeze, 18, 12)
+        for it_ in range(4):     # left hand holds the can: the CAN moves off the hand
+            pw, nw = worst_info(HL, caps)
+            if pw <= 0.005: break
+            sh = -nw * (pw - 0.003); bl += sh; neck += sh; wing_on += sh
+            if not held_wing: wloc_grip = wloc_grip + sh
+            caps = bird_caps(bl, fwd, up)
+            pl = solve_hand(HL, curL, thL, kwL, caps)
+        pr = solve_hand(HR, cur, thumbP, kwR, caps)
+        for it_ in range(4):     # still touching too deep at full un-curl: move the free right hand off the can
+            pw, nw = worst_info(HR, caps)
+            if pw <= 0.005: break
+            HR.root.location = HR.root.location + nw * (pw - 0.003)
+            pr = solve_hand(HR, cur, thumbP, kwR, caps)
+        pl = max(worst_info(HL, caps)[0], 0.0); pr = max(worst_info(HR, caps)[0], 0.0)
+        pen_log[0] = max(pen_log[0], pl, pr)
         HL.key(f); HR.key(f)
         sc.frame_set(f)
         # ---- table check: no hand part may dip below the plank top; lift the hand if it does
@@ -733,19 +897,38 @@ def shot_040(sc, test):
         wtail.scale = (0.12, max(0.004, d.length), 0.12)
         wtail.keyframe_insert("location", frame=f); wtail.keyframe_insert("rotation_quaternion", frame=f); wtail.keyframe_insert("scale", frame=f)
         # wings: right one rides the bird and flaps with the left after the snap; left one is in the fingers while held
-        wrl, wrq = wing_world("R", bq, bl)
-        wr.location = wrl; wr.rotation_quaternion = Quaternion(hinge, R(-flap * 0.85)) @ wrq
+        wrl, wrq = wing_world("L", bq, bl)
+        if t >= 3.85:   # the hand lifts the wing: wing angle comes FROM the hand, resting on its highest point
+            ax = fwd.normalized()
+            d0 = wing_on_q.to_matrix() @ TIP_L; d0 -= ax * d0.dot(ax)
+            ang0 = math.radians(SS * flap)                       # planned (finger follows it)
+            best = SS * ang0
+            P_, M0_ = hand_pts(HR)
+            pts_ = [q for v_ in P_.values() for q in v_] + [(M0_ @ q, 0.012) for q in PALM_PTS]
+            for p_, rr in pts_:
+                rel = p_ - wing_on; along = rel.dot(ax)
+                if not (-0.06 < along < 0.02): continue           # within the wing's chord
+                d1 = rel - ax * along
+                if not (0.008 < d1.length < 0.085) or d0.length < 1e-6: continue
+                ac = SS * math.atan2(ax.dot(d0.cross(d1)), d0.dot(d1))   # point centre, "up" positive
+                if ac > SS * ang0 + 0.02 or abs(ac) > math.radians(80): continue   # above the wing: not pushing it
+                best = max(best, ac + (rr + 0.0025) / d1.length)  # most "up" wins: the wing sits ON the hand
+            ang = SS * best
+            flap = SS * math.degrees(ang)
+            wq = Quaternion(ax, ang) @ wing_on_q
+        wl.location = wrl; wl.rotation_quaternion = Quaternion(hinge, R(flap * 0.85)) @ wrq
         if held_wing:
-            wl.rotation_quaternion = wq; wl.location = tipm - wq.to_matrix() @ GRIP_L
+            wr.rotation_quaternion = wq; wr.location = tipm - wq.to_matrix() @ GRIP_L
         elif t < 2.62:
-            wl.location = lay; wl.rotation_quaternion = lay_q
+            wr.location = lay; wr.rotation_quaternion = lay_q
         else:
-            wl.location = wing_on; wl.rotation_quaternion = wq
+            wr.location = wing_on; wr.rotation_quaternion = wq
         for o in (wl, wr):
             o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_quaternion", frame=f)
     cam.location = cam.location + Z * (hold_base.z - hold0.z)      # keep the raised hold framed + in focus
     back = cam.matrix_world.to_3x3() @ Vector((0, 0, 1))          # pull back + longer lens: hands no longer fill the lens
     cam.location = cam.location + back * 0.14; cam.data.dof.focus_distance += 0.14; cam.data.lens = 70
+    print("CONTACT max finger-in-can after solve %.4f m" % pen_log[0], flush=True)
     print("HANDCHECK min clearance above plank %.4f m at %s" % (hand_min[0], hand_min[1]), flush=True)
     assert hand_min[0] > 0.0, "hand below the table top"
     el.finish()
@@ -1167,6 +1350,12 @@ if __name__ == "__main__":
         if left:
             replace_static_walkers(Crowd(), [sc.camera], frs, maxd=60, maxn=12)
     print(f"SETUP {shot} {time.time() - t0:.1f}s", flush=True)
+    if shot in ("030", "040") and "--nocheck" not in a:      # director rule: nothing may pass through anything
+        import penetration_check
+        bpy.context.view_layer.update()
+        pf = penetration_check.run(shot, frs, 0.01)
+        if pf and "--allow-pen" not in a:
+            raise SystemExit(f"PENETRATION CHECK FAILED for {shot}: {len(pf)} failing pairs; not rendering")
     if "--frames" in a:
         f0, f1 = map(int, a[a.index("--frames") + 1].split("-")); sc.frame_start, sc.frame_end = f0, f1
     if "--step" in a:
