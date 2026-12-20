@@ -19,8 +19,13 @@ def git(*a, check=True):
     if check and r.returncode: raise RuntimeError(r.stderr.decode()[-300:])
     return r
 
+def rejected():
+    """md5s of deliveries the editor rejected (review/film/shots/<shot>_v2_rejected*.mp4): only a NEW push replaces them"""
+    import glob
+    return {hashlib.md5(open(f, "rb").read()).hexdigest() for f in glob.glob(os.path.join(SHOTS, "*_v2_rejected*.mp4"))}
+
 def poll():
-    new = []
+    new = []; rej = rejected()
     for br, shots in BRANCHES.items():
         if git("fetch", "-q", "--depth=1", "origin", br, check=False).returncode: continue
         for sid in shots:
@@ -29,7 +34,9 @@ def poll():
                 if r.returncode == 0 and len(r.stdout) > 10000:
                     dst = os.path.join(SHOTS, f"{sid}_v2.mp4")
                     old = hashlib.md5(open(dst, "rb").read()).hexdigest() if os.path.exists(dst) else None
-                    if hashlib.md5(r.stdout).hexdigest() != old:
+                    h = hashlib.md5(r.stdout).hexdigest()
+                    if h in rej: break
+                    if h != old:
                         open(dst, "wb").write(r.stdout); new.append(sid); log("new", sid, "from", br, len(r.stdout))
                     break
     return new
@@ -41,7 +48,9 @@ def build_push(reason):
     open(os.path.join(FILM, "review", "film", "V2_STATUS.txt"), "w").write(
         f"veyr_seq01_v2.mp4 rebuilt {datetime.datetime.utcnow():%Y-%m-%d %H:%M} UTC ({reason})\n"
         f"re-animated v2 shots in the cut: {', '.join(have) or 'none yet'}\n"
-        f"still v1 (waiting for v2): {', '.join(s for s in ALL if s not in have) or 'none'}\n010 and 020 v2 come from claude/veyr-v2-010 and -020 if delivered.\n")
+        f"still v1 (waiting for v2): {', '.join(s for s in ALL if s not in have) or 'none'}\n"
+        "050 v2 (claude/veyr-v2-050, first delivery) rejected by the editor: a duplicate Elias stands in the foreground for the "
+        "first ~4 s (flagged unfixed in its own QA). v1 050 stays until a fixed 050 v2 is pushed.\n010 and 020 v2 come from claude/veyr-v2-010 and -020 if delivered.\n")
     git("add", "-f", "FILM_003_THE_SHADOW_MARKET/review/film/veyr_seq01_v2.mp4", "FILM_003_THE_SHADOW_MARKET/review/film/veyr_seq01_v2_contact.png",
         "FILM_003_THE_SHADOW_MARKET/review/film/veyr_seq01_v2_edl.json", "FILM_003_THE_SHADOW_MARKET/review/film/V2_STATUS.txt",
         "FILM_003_THE_SHADOW_MARKET/review/film/shots", "FILM_003_THE_SHADOW_MARKET/07_Animation")
