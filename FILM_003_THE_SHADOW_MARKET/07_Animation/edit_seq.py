@@ -28,7 +28,9 @@ SEQS = {
 }
 # dialogue: shot -> (file, offset into the shot in s) - offsets match the jaw keys in seq01_lower.py
 DIALOGUE = {"060": ("060_butcher_take3.mp3", 0.25), "090": ("090_baker_take3.mp3", 0.6), "100": ("100_mara_take3.mp3", 1.6)}
-SFX_GAIN = {"010": 0.7, "020": 0.8, "030": 0.9, "040": 0.8, "050": 0.8, "060": 0.85, "070": 0.8, "080": 1.0, "090": 0.7, "100": 0.5}
+# measured mean levels (volumedetect) -> gains that sit each SFX bed around -24..-28 dBFS under ~-14 dBFS dialogue
+SFX_GAIN = {"010": 0.65, "020": 1.75, "030": 0.2, "040": 5.0, "050": 1.5, "060": 0.65, "070": 0.27, "080": 1.25, "090": 0.65, "100": 0.4}
+DLG_GAIN = {"060": 1.4, "090": 2.2, "100": 1.3}
 JPRE = 0.6       # J-cut pre-roll of the incoming shot's sound (s)
 
 
@@ -85,7 +87,7 @@ def build_audio(seq, cuts, total, out_wav):
             fn, off = DIALOGUE[sid]
             kd = add(os.path.join(AUD, "dialogue", fn))
             ds = int((t0 + off) * 1000)
-            filt.append(f"[{kd}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.6,adelay={ds}|{ds}[d{i}]")
+            filt.append(f"[{kd}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={DLG_GAIN.get(sid, 1.5)},adelay={ds}|{ds}[d{i}]")
             dlg.append(f"[d{i}]")
     km = add(os.path.join(AUD, "music", "score_take1.mp3"))
     filt.append(f"[{km}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
