@@ -1,0 +1,45 @@
+SHOT 050 v2 - self-review (test passes at 640x360, frames 1/13/25/33/37/49/61/65/97/129)
+
+Rewrite: shot_050 in FILM_003_THE_SHADOW_MARKET/07_Animation/seq01_lower.py is now keyed pose-to-pose (kv() eased
+tracks) instead of a few blends: tinker bob -> anticipation head dip -> head snap with overshoot and settle -> held
+breath (shoulders hunch, brows up) -> grin with giggle bounce -> toy lifted, then arced into the pocket with a chest
+twist -> lean and push on the sack (anticipation) -> hop down and turn -> new run cycle (run_pose: flight phase, knee
+drive, heel kick, pumping bent arms, forward lean, counter-rotating chest, acceleration ramp, plants keyed by distance
+so the feet don't slide) -> leap -> catch anchored to Mara's chest (moves with her squash, lift and sway) -> legs
+dangle with decaying follow-through.  Mara: walks in, straightens up when she sees him, calls him (jaw), stop with a
+weight settle, drops onto her right knee with her arms thrown open (overshoot, beckoning pump), squash on impact,
+rises lifting him, then sways (yaw + side shift + head tilt).  Her arms IK onto his back.
+
+Failures found and fixed:
+ 1. Mara started BEHIND Elias at frame 1 (walk-direction sign flipped) -> she now walks in from the street.
+ 2. A foreground extra (second boy in a brown coat) filled half of frame 1 -> tried hiding objects near the lens.
+    NOT FIXED in the final: after the camera move the extra (probably baked into the set's merged meshes) is still
+    in the lower right of the opening seconds and overlaps Elias's eyeline. Next pass: delete it from the set or
+    re-aim the opening camera.
+ 3. Bench hid Elias up to the chin -> camera raised. Still only partly fixed: he reads from the chest up.
+ 4. Face rig tore at the mouth with mouth_O / jaw_open above ~0.15 -> mouth shapes capped low; emotion now carried
+    by brows, smile and blinks.
+ 5. Ending camera was jammed into the characters' waists -> it now pans to a profile two-shot of the hug.
+ 6. Director note: the catch was a squat -> Mara now drops to one knee (back foot on toes, front foot forward).
+ 7. Mara's lean at the kneel was too deep (30 deg) and pushed her head into his -> reduced to 16 deg.
+
+Known / not verified (deadline):
+ - The hug was NOT re-checked at full size after the camera change. In the last test frames Elias's boots were near
+   the ground and his arms hadn't clearly wrapped her neck. There may still be interpenetration or gaps at
+   the contact.
+ - The bench/run path wasn't checked for clipping in the first strides.
+ - Rendered at 640x360 (EEVEE, 4 samples, on twos) and upscaled to 1280x720 to fit the render budget on CPU EEVEE
+   (~20 s per frame at half res).
+
+Final-render review (frames 81/97/113/143) - FAILURES STILL IN v2:
+ - Catch (f97): Mara's leg IK splays her legs into a lunge or split rather than a clean one-knee kneel. Elias's and
+   Mara's heads overlap face to face (interpenetration) instead of his head resting on her shoulder.
+   Fix: put HUG_OFF z higher and y-offset his head to her right shoulder; add a real kneel pose (thigh vertical, shin
+   flat) instead of ankle IK.
+ - Lift (f113-143): he ends standing beside her with his boots near the ground. The lift does not read, so the
+   anchor needs to be higher once she stands (crouch -> -0.03 with HUG_OFF z of about -0.35*He).
+ - f113: a background walker crosses right in front of the lens (black blur on the left half). Exclude walkers
+   near the camera's path.
+ - Opening: the foreground boy extra (see 2.) is still in shot.
+ Acting before the catch (tinker, anticipation dip, head snap, held breath, grin, pocket, push-off, hop-down, run
+ with flight phase) reads. The catch and hug need a v3 pass.

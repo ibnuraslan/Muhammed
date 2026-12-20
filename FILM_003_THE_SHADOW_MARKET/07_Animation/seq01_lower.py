@@ -490,9 +490,63 @@ def lerp(a, b, t):
     return a + (b - a) * t
 
 
+def kv(keys, t):
+    """keyed track: [(time, value), ...] eased in/out between keys (smoothstep) - values float or Vector"""
+    if t <= keys[0][0]: return keys[0][1]
+    for (t0, a), (t1, b) in zip(keys, keys[1:]):
+        if t <= t1:
+            u = A.smooth((t - t0) / max(1e-6, t1 - t0))
+            if isinstance(a, Vector): return a.lerp(b, u)
+            return a + (b - a) * u
+    return keys[-1][1]
+
+
+def run_pose(rig, d, lean=18.0, stride=None, arm=1.0):
+    """run cycle parametrised by distance travelled d (feet stay planted in stance): short stance, flight phase,
+    knee drive, heel kick, pumping bent arms, forward lean, counter-rotating chest."""
+    H = rig.H
+    stride = stride or 0.5 * H
+    cyc = 2 * stride
+    p = (d / cyc) % 1.0
+    P = A.base_pose(rig, 0.0)
+    zb = -0.035 * H - 0.03 * H * math.cos(4 * math.pi * (p - 0.15)) * -1    # low in stance, high in flight
+    zb = -0.03 * H - 0.028 * H * math.cos(4 * math.pi * (p - 0.15))
+    root = Vector((d, 0.01 * H * math.sin(2 * math.pi * p), zb))
+    P["@root"] = root
+    P["@yaw"] = 7.0 * math.sin(2 * math.pi * p)
+    st = 0.34
+    for s, off in (("L", 0.0), ("R", 0.5)):
+        c = d / cyc + off; k = math.floor(c); f = c - k
+        plant = lambda kk: cyc * (kk - off + st * 0.5) + 0.02 * H
+        a0 = rig.ankle[s]
+        if f < st:
+            fx = plant(k); fz = a0.z; ta = lerp(-8, 30, A.smooth(f / st))
+        else:
+            u = (f - st) / (1 - st)
+            fx = lerp(plant(k), plant(k + 1), A.smooth(u))
+            fz = a0.z + 0.16 * H * math.sin(math.pi * u) ** 0.8          # heel kick / knee drive
+            ta = lerp(30, -8, A.smooth(u))
+        ankle = Vector((fx + a0.x, a0.y, fz))
+        rot = Matrix.Rotation(R(P["@yaw"]), 3, "Z")
+        hip = rot @ rig.hipj[s] + root
+        P.update(rig.leg_dirs(s, hip, ankle, toe_angle=ta))
+    sw = math.sin(2 * math.pi * p)
+    for s in "LR":
+        a = (-sw if s == "L" else sw) * 0.85 * arm
+        P[f"upper_arm.{s}"] = (math.sin(a), 0.25 * A.sg(s), -math.cos(a))
+        fb = a + 1.45
+        P[f"forearm.{s}"] = (math.sin(fb), 0.05 * A.sg(s), -math.cos(fb))
+        P[f"hand.{s}"] = P[f"forearm.{s}"]
+    P["spine"] = [(0.0, 0, 1), ("lean", lean * 0.5)]
+    P["chest"] = [(0.0, 0, 1), ("lean", lean * 0.5), ("turn", -10 * sw * arm)]
+    P["neck"] = [(0.0, 0, 1), ("lean", -lean * 0.4)]
+    P["head"] = [(0.0, 0, 1), ("nod", -lean * 0.35 + 3 * math.cos(4 * math.pi * p)), ("turn", 4 * sw)]
+    return P
+
+
 def shot_050(sc, test):
-    """MCU, push + pan: Elias looks up from his toy, sees her - eyes widen, brows up, a held breath, then the grin; he
-    pockets the toy, scrambles out and runs into her coat; she lifts him off his feet."""
+    """MCU, push + pan: Elias tinkers, hears her, head-snap, face lights up, pockets the toy, scrambles down and runs
+    into her arms; she crouches, catches him (squash), lifts him and sways the hug.  Pose-to-pose keyed acting."""
     frs = frames("050")
     c, top = strip_set_toy()
     el = hero("elias", 2048)
@@ -500,105 +554,291 @@ def shot_050(sc, test):
     crowd = Crowd()
     S = W(1, 9.5, 0.86, 0.0)                       # his seat (sack under the shelter), facing the street (-X)
     place(el, S, 180)
-    M = Vector((3.2, 8.4, 0.0))                   # where she stops, facing him
+    dirv = Vector((-0.65, -0.76, 0.0)).normalized()      # the line from his seat to his mum
+    M = S + dirv * 2.5                             # where she stops, facing him
     hdM = math.degrees(math.atan2(S.y - M.y, S.x - M.x))
-    m_walk = 3.3
-    m_start = M - Vector((math.cos(R(hdM)), math.sin(R(hdM)), 0)) * (1.0 * m_walk)
+    hdE = hdM + 180.0
+    m_walk = 2.55; m_speed = 1.05
+    m_start = M + dirv * (m_walk * m_speed)
     place(mara, m_start, hdM)
+    He, Hm = el.H, mara.H
     body, wl, wr = toy_objects()
     for o in (wl, wr): o.hide_render = True
     body.scale = (0.65, 0.65, 0.65)
     body.parent = el.ob; body.parent_type = "BONE"; body.parent_bone = "hand.L"
     body.location = (0.0, -0.02, 0.03); body.rotation_euler = (0, 0, R(90))
     head0 = S + Vector((-0.08, 0, 0.7))
-    C0 = Vector((2.25, 10.25, 1.32))
+    C0 = Vector((2.0, 10.45, 1.85))
     cam = camera("CAM050", 50, C0, head0, fstop=2.2)
-    stand_t, run_t0 = 3.3, 3.85
-    dEM = (M - S); hdE = math.degrees(math.atan2(dEM.y, dEM.x)); dist = dEM.length - 0.42
-    run_dur = dist / 2.2
-    for f in frs:
-        t = T(f)
-        if t < run_t0:
-            P = A.base_pose(el, 0.3)
-            P["@root"] = Vector((0, 0, -0.22))
-            for sd in "LR":
-                P[f"thigh.{sd}"] = (1, 0.15 * A.sg(sd), -0.12); P[f"shin.{sd}"] = (0.1, 0.03 * A.sg(sd), -1)
-            look = A.smooth((t - 0.9) / 0.35)
-            P["spine"] = (0.15 - 0.1 * look, 0, 1); P["chest"] = (0.25 - 0.2 * look, 0, 1)
-            P["neck"] = (0.5 - 0.45 * look, 0, 0.8 + 0.2 * look)
-            P["head"] = [(0.75 - 0.72 * look, 0, 0.6 + 0.4 * look), ("turn", 38 * look)]
-            # hands: toy in the lap, then the left hand slips it into the coat pocket
-            pocket = A.smooth((t - 2.5) / 0.45)
-            shL = el.posed_point(P, "upper_arm.L"); shR = el.posed_point(P, "upper_arm.R")
-            lap = Vector((0.26, 0.0, 0.36))
-            P.update(el.arm_dirs("L", shL, lap.lerp(Vector((0.06, 0.15, 0.25)), pocket) + Vector((0, 0.03, 0)), pole=Vector((-0.3, 1, -1))))
-            P.update(el.arm_dirs("R", shR, lap + Vector((0.0, -0.04, 0.01)) if pocket < 0.5 else shR + Vector((0.08, -0.06, -0.3)), pole=Vector((-0.3, -1, -1))))
-            if t > stand_t:            # scramble up, turning toward her
-                u = A.smooth((t - stand_t) / (run_t0 - stand_t))
-                P["@root"] = Vector((0.05 * u, 0, -0.22 * (1 - u)))
-                for sd in "LR":
-                    P[f"thigh.{sd}"] = Vector((1, 0.15 * A.sg(sd), -0.12)).lerp(Vector((0.25, 0.03 * A.sg(sd), -1)), u)
-                    P[f"shin.{sd}"] = Vector((0.1, 0, -1)).lerp(Vector((-0.1, 0, -1)), u)
-                P["chest"] = (0.3, 0, 1)
-            grin = A.smooth((t - 1.65) / 0.45)
-            held = look * (1 - A.smooth((t - 1.6) / 0.25))
-            face = blink_face(t, [0.5, 2.9], {"brows_up": 0.9 * look * (1 - 0.4 * grin), "smile": grin,
-                                              "jaw_open": 0.04 * held + 0.06 * grin, "mouth_O": 0.15 * held, "mouth_wide": 0.35 * grin})
-            el.ob.location = S; el.ob.rotation_euler = (0, 0, R(180 if t < stand_t else lerp(180, hdE + 360 if hdE < 0 else hdE, A.smooth((t - stand_t) / 0.5))))
-        else:
-            u = t - run_t0
-            el.ob.location = S; el.ob.rotation_euler = (0, 0, R(hdE))
-            if u < run_dur:
-                P, x = A.walk_pose(el, u, speed=2.2, stride=0.5 * el.H, tired=-0.2, arm_amp=1.6, bob=1.5)
-                face = {"smile": 1.0, "jaw_open": 0.08, "mouth_wide": 0.4}
-            else:
-                v = A.smooth((u - run_dur) / 0.45)
-                P = A.base_pose(el, 0.0)
-                P["@root"] = Vector((dist + 0.2 * v, 0, 0.5 * v))
-                for sd in "LR":
-                    P[f"upper_arm.{sd}"] = Vector((0.05, 0.22 * A.sg(sd), -1)).lerp(Vector((0.7, 0.4 * A.sg(sd), 0.6)), v)
-                    P[f"forearm.{sd}"] = Vector((0.18, 0.1 * A.sg(sd), -1)).lerp(Vector((0.4, -1 * A.sg(sd), 0.3)), v)
-                    P[f"thigh.{sd}"] = Vector((0, 0.03 * A.sg(sd), -1)).lerp(Vector((0.45, 0.12 * A.sg(sd), -1)), v)
-                    P[f"shin.{sd}"] = Vector((0, 0, -1)).lerp(Vector((-0.5, 0, -1)), v)
-                P["head"] = [(0.25 * v, 0, 1), ("turn", -25 * v)]
-                face = {"smile": 1.0, "jaw_open": 0.06}
-            face = blink_face(t, [5.3], face)
-        el.ob.keyframe_insert("location", frame=f); el.ob.keyframe_insert("rotation_euler", frame=f)
-        el.key(P, f, face)
-        A.key_obj(body, f, scale=Vector((0.65, 0.65, 0.65)) * (1 - 0.999 * A.smooth((t - 2.85) / 0.12)))
-    el.finish(); A.set_constant(el.ob); A.set_constant(body)
-    # Mara: walks across to him, sees him, stops, opens her arms, crouches and lifts him
-    for f in frs:
-        t = T(f)
+    heroes = set(coll("Heroes").all_objects)
+    for o in bpy.data.objects:            # clear foreground extras/props that block the lens
+        if o.type in ("CAMERA", "LIGHT") or o.name.startswith("Set_") or o in heroes: continue
+        if (o.matrix_world.translation.xy - C0.xy).length < 1.4 or (o.parent and (o.parent.matrix_world.translation.xy - C0.xy).length < 1.4):
+            o.hide_render = True; o.hide_viewport = True
+    try: sc.eevee.volumetric_samples = 12
+    except Exception: pass
+
+    # ---------------- timing (seconds)
+    T_HEAR, T_SNAP, T_POCK, T_POCKED, T_PUSH, T_RUN = 0.72, 0.98, 1.95, 2.32, 2.62, 3.02
+    VMAX, ACC = 2.7, 0.35
+    # hug anchor: Elias's object origin relative to Mara's chest (her armature space)
+    ch = mara.head["chest"].copy()
+    HUG_OFF = Vector((0.13 * Hm + 0.07 * He, 0.0, -0.58 * He))
+    # the catch distance (Mara crouched) -> run length
+    def mara_D(P):
+        _, mats = mara.solve(P)
+        return mats["chest"] @ mara.rest["chest"].inverted(), mats
+
+    def run_x(tau):
+        if tau < ACC: return VMAX * tau * tau / (2 * ACC)
+        return VMAX * (tau - ACC * 0.5)
+
+    # ---------------- Mara poses
+    def mara_pose(t):
+        """returns pose dict, plus the 'catch' factor info"""
+        x_end = m_walk * m_speed
         if t < m_walk:
-            P, x = A.walk_pose(mara, t, speed=1.0, tired=0.4 * (1 - A.smooth((t - 1.6) / 1.0)), arm_amp=0.8)
-            face = blink_face(t, [1.0], {"smile": 0.5 * A.smooth((t - 2.0) / 0.8)})
+            tired = 0.45 * (1 - A.smooth((t - 0.9) / 0.6))          # she straightens when she sees him
+            P, x = A.walk_pose(mara, t, speed=m_speed, tired=tired, arm_amp=0.8 + 0.3 * A.smooth((t - 1.0) / 0.5),
+                               look=8 * math.sin(t * 1.7) * (1 - A.smooth((t - 0.8) / 0.4)))
+            return P
+        P = A.base_pose(mara, 0.0)
+        u = t - m_walk
+        tc = T_CATCH
+        crouch = kv([(0.0, 0.05), (0.25, 0.0), (0.55, 0.62), (0.75, 0.52), (tc - m_walk - 0.05, 0.55),
+                     (tc - m_walk + 0.1, 0.78), (tc - m_walk + 0.32, 0.6), (tc - m_walk + 0.7, -0.03),
+                     (tc - m_walk + 0.85, 0.04), (tc - m_walk + 1.0, 0.0)], u)
+        sway_amt = A.smooth((t - tc - 0.75) / 0.4)
+        sway = math.sin((t - tc - 0.75) * 2 * math.pi * 0.85) * sway_amt
+        P["@root"] = Vector((x_end + 0.04 * A.smooth(u / 0.2) - 0.02 * A.smooth((u - 0.2) / 0.2),
+                             0.035 * Hm * sway, -0.4 * Hm * max(0.0, crouch)))
+        P["@yaw"] = 14 * sway
+        kn = max(0.0, min(1.0, crouch / 0.6))          # drops onto her right knee
+        for sd in "LR":
+            if sd == "L":
+                off = Vector((0.13 + 0.12 * kn * Hm, 0.05, 0)); ta = 0.0
+            else:
+                off = Vector((-0.11 - 0.3 * kn * Hm, -0.03, 0.02 * kn)); ta = 65 * kn
+            hip = Matrix.Rotation(R(P["@yaw"]), 3, "Z") @ mara.hipj[sd] + P["@root"]
+            P.update(mara.leg_dirs(sd, hip, mara.ankle[sd] + Vector((x_end, 0, 0)) + off, toe_angle=ta))
+        lean = kv([(0.0, 6), (0.2, -4), (0.55, 16), (tc - m_walk, 14), (tc - m_walk + 0.1, 12), (tc - m_walk + 0.4, 2),
+                   (tc - m_walk + 0.8, -6), (tc - m_walk + 1.0, -3)], u)
+        P["spine"] = [(0.02, 0, 1), ("lean", lean * 0.45), ("tilt", -5 * sway)]
+        P["chest"] = [(0.02, 0, 1), ("lean", lean * 0.55), ("tilt", -4 * sway)]
+        P["neck"] = [(0.08, 0, 1), ("nod", -lean * 0.35)]
+        hn = kv([(0.0, 0), (0.5, -8), (tc - m_walk, -6), (tc - m_walk + 0.3, 10), (tc - m_walk + 0.8, 14)], u)
+        P["head"] = [(0.02, 0, 1), ("nod", hn), ("turn", kv([(0, 0), (tc - m_walk + 0.4, 0), (tc - m_walk + 0.8, 22)], u) + 5 * sway),
+                     ("tilt", 8 * sway_amt)]
+        # arms: open wide (overshoot), a little beckoning pump, then wrap around him
+        op = kv([(0.15, 0.0), (0.55, 1.15), (0.75, 0.95), (1.0, 1.05), (1.2, 0.95), (tc - m_walk - 0.1, 1.0)], u)
+        for sd in "LR":
+            g = A.sg(sd)
+            ua = Vector((0.05, 0.22 * g, -1)).lerp(Vector((0.55, 0.75 * g, -0.3)), op)
+            fa = Vector((0.18, 0.1 * g, -1)).lerp(Vector((0.85, 0.45 * g, 0.05)), op)
+            P[f"upper_arm.{sd}"] = ua; P[f"forearm.{sd}"] = fa; P[f"hand.{sd}"] = fa
+        return P
+
+    # pre-compute catch time: Mara is crouched waiting at M; Elias runs until his origin reaches the hug anchor
+    global T_CATCH
+    T_CATCH = 9.0
+    Pc = mara_pose(m_walk + 0.9)
+    Dc, _ = mara_D(Pc)
+    anchor_c = mara.ob.matrix_world @ (Dc @ (ch + HUG_OFF))
+    dist = (anchor_c - S).xy.length
+    LEAP = 0.38
+    tau = 0.0
+    while run_x(tau) < dist - LEAP: tau += 0.005
+    T_LEAP = T_RUN + tau
+    T_CATCH = T_LEAP + 0.2
+    print("050 timing: run dist %.2f  leap %.2f  catch %.2f" % (dist, T_LEAP, T_CATCH), flush=True)
+
+    # ---------------- key Mara first (Elias reads her chest in the hug)
+    mara_frames = {}
+    for f in frs:
+        t = T(f)
+        if m_walk - 0.0 <= t < m_walk + 0.3:          # blend walk -> stop
+            Pw = A.walk_pose(mara, m_walk, speed=m_speed, tired=0.0, arm_amp=1.1)[0]
+            Ps = mara_pose(t)
+            bas = A.blend_pose(mara, Pw, Ps, A.smooth((t - m_walk) / 0.3))
+            A.key_basis(mara, bas, f); P = Ps
         else:
-            P0, x = A.walk_pose(mara, m_walk, speed=1.0, tired=0.0)
-            P = A.stand_pose(mara, t, tired=0.0)
-            u = t - m_walk
-            lift = A.smooth((u - (run_t0 + run_dur - m_walk) - 0.05) / 0.45)
-            crouch = A.smooth((u - 0.2) / 0.4) * (1 - lift * 0.85)
-            P["@root"] = Vector((x, 0, -0.2 * crouch))
-            for sd in "LR":
-                P.update(mara.leg_dirs(sd, mara.hipj[sd] + P["@root"], mara.ankle[sd] + Vector((x + (0.16 if sd == "L" else -0.12), 0, 0))))
-                op = A.smooth((u - 0.1) / 0.4)
-                P[f"upper_arm.{sd}"] = Vector((0.05, 0.22 * A.sg(sd), -1)).lerp(Vector((0.6, 0.55 * A.sg(sd), -0.45)), op).lerp(Vector((0.7, 0.35 * A.sg(sd), 0.05)), lift)
-                P[f"forearm.{sd}"] = Vector((0.18, 0.1 * A.sg(sd), -1)).lerp(Vector((0.8, 0.35 * A.sg(sd), -0.1)), op).lerp(Vector((0.3, -1 * A.sg(sd), 0.2)), lift)
-                P[f"hand.{sd}"] = P[f"forearm.{sd}"]
-            P["chest"] = [P["chest"], ("lean", 28 * crouch - 6 * lift)]
-            P["head"] = [P["head"], ("nod", 18 * crouch - 12 * lift)]
-            face = blink_face(t, [5.6], {"smile": 0.6 + 0.4 * lift, "brows_up": 0.35, "jaw_open": 0.15 * lift})
-        mara.key(P, f, face)
+            P = mara_pose(t)
+        D, mats = mara_D(P)
+        if t >= T_CATCH - 0.12:                        # arms wrap around his back
+            shL = mats["upper_arm.L"].translation; shR = mats["upper_arm.R"].translation
+            w = A.smooth((t - (T_CATCH - 0.12)) / 0.22)
+            for sd, sh in (("L", shL), ("R", shR)):
+                g = A.sg(sd)
+                back = D @ (ch + HUG_OFF + Vector((0.09 * He, 0.05 * g, 0.52 * He)))
+                open_tip = mats[f"hand.{sd}"] @ Vector((0, mara.len[f"hand.{sd}"], 0))
+                tgt = open_tip.lerp(back, w)
+                P.update(mara.arm_dirs(sd, sh, tgt, pole=Vector((-0.3, g, -0.5)), hand_dir=Vector((0.1, -g, 0.05))))
+        face = blink_face(t, [1.6, 5.2], {
+            "jaw_open": kv([(0.45, 0), (0.55, 0.55), (0.7, 0.2), (0.8, 0.5), (0.95, 0.0), (T_CATCH - 0.1, 0.0), (T_CATCH, 0.35),
+                            (T_CATCH + 0.4, 0.12)], t),
+            "mouth_O": kv([(0.45, 0), (0.55, 0.3), (0.95, 0)], t),
+            "smile": kv([(0.0, 0.0), (1.0, 0.0), (1.8, 0.7), (T_CATCH, 0.85), (T_CATCH + 0.4, 1.0)], t),
+            "brows_up": kv([(0.4, 0.0), (0.6, 0.6), (1.2, 0.35), (T_CATCH, 0.5), (T_CATCH + 0.6, 0.2)], t),
+            "sad": 0.25 * (1 - A.smooth((t - 1.0) / 0.6))})
+        if not (m_walk <= t < m_walk + 0.3):
+            mara.key(P, f, face)
+        else:
+            mara.key_face(face, f)
+        mara_frames[f] = (D, P)
     mara.finish()
+
+    # ---------------- Elias
+    def seated(t):
+        P = A.base_pose(el, 0.3)
+        bounce = (kv([(1.55, 0.0), (1.62, 0.025), (1.72, 0.0), (1.8, 0.018), (1.9, 0.0)], t)
+                  + 0.004 * math.sin(t * 7.0) * (1 - A.smooth((t - 0.7) / 0.2)))
+        dip = kv([(2.3, 0.0), (2.62, -0.035)], t)
+        P["@root"] = Vector((0.0, 0, -0.22 + bounce * He + dip * He))
+        for sd in "LR":
+            P[f"thigh.{sd}"] = (1, 0.15 * A.sg(sd), -0.12); P[f"shin.{sd}"] = (0.1, 0.03 * A.sg(sd), -1)
+        # head: tinkering bob -> anticipation dip -> SNAP up & round (overshoot) -> settle
+        look = kv([(T_HEAR, 0.0), (T_SNAP, -0.12), (T_SNAP + 0.14, 1.12), (T_SNAP + 0.34, 0.96), (T_SNAP + 0.5, 1.0)], t)
+        tink = 0.06 * math.sin(t * 2 * math.pi * 1.4) * (1 - A.smooth((t - T_HEAR) / 0.15))
+        lean = kv([(0.0, 14), (T_HEAR, 16), (T_SNAP, 19), (T_SNAP + 0.2, 2), (1.5, 0), (1.62, -6), (1.9, -2),
+                   (T_POCK + 0.15, 4), (T_POCKED, 4), (T_PUSH, 26)], t)
+        twist = kv([(T_POCK, 0.0), (T_POCK + 0.2, 14), (T_POCKED, 10), (T_PUSH, 28)], t)
+        P["spine"] = [(0.0, 0, 1), ("lean", lean * 0.5), ("turn", twist * 0.4)]
+        P["chest"] = [(0.0, 0, 1), ("lean", lean * 0.5), ("turn", twist * 0.6)]
+        P["neck"] = [(0.0, 0, 1), ("nod", 25 * (1 - look) + tink * 40)]
+        P["head"] = [(0.0, 0, 1), ("nod", 22 * (1 - look) + tink * 30 - lean * 0.3 * look),
+                     ("turn", 40 * look - twist * 0.8), ("tilt", 6 * math.sin(t * 2.5) * (1 - look) + kv([(1.6, 0), (1.75, -8), (2.0, 0)], t))]
+        # shoulders hunch with the held breath, then drop
+        sh = kv([(1.2, 0.0), (1.45, 1.0), (1.65, 0.0)], t)
+        for sd in "LR":
+            P[f"shoulder.{sd}"] = (0.0, A.sg(sd), 0.25 * sh)
+        shL = el.posed_point(P, "upper_arm.L"); shR = el.posed_point(P, "upper_arm.R")
+        lap = Vector((0.26, 0.0, 0.36))
+        fid = Vector((0.0, 0.0, 0.012 * math.sin(t * 9))) * (1 - A.smooth((t - T_HEAR) / 0.2))
+        # left hand (holds the toy): lap -> lifts it to chest when he lights up -> arcs to the coat pocket
+        hl = kv([(0.0, lap + Vector((0, 0.03, 0))), (1.4, lap + Vector((0, 0.03, 0.0))), (1.7, lap + Vector((-0.04, 0.03, 0.12))),
+                 (T_POCK, lap + Vector((-0.04, 0.03, 0.12))), (T_POCK + 0.18, Vector((0.12, 0.2, 0.42))),
+                 (T_POCKED, Vector((0.03, 0.17, 0.2))), (T_PUSH, Vector((0.1, 0.2, 0.05)))], t) + fid
+        # right hand: fiddles the wing, clenches up with joy, then braces on the sack to push off
+        hr = kv([(0.0, lap + Vector((0.02, -0.05, 0.02))), (1.4, lap + Vector((0.02, -0.05, 0.02))),
+                 (1.62, Vector((0.22, -0.08, 0.5))), (1.9, Vector((0.2, -0.1, 0.42))), (T_POCK + 0.1, Vector((0.12, -0.2, 0.28))),
+                 (T_PUSH, Vector((0.1, -0.22, 0.05)))], t)
+        hr = hr + Vector((0.012 * math.sin(t * 11), 0.01 * math.cos(t * 9), 0.015 * math.sin(t * 13))) * (1 - A.smooth((t - T_HEAR) / 0.2))
+        P.update(el.arm_dirs("L", shL, hl, pole=Vector((-0.3, 1, -1))))
+        P.update(el.arm_dirs("R", shR, hr, pole=Vector((-0.3, -1, -1))))
+        return P
+
+    def scramble(t):
+        """push off the sack, hop down, swing round toward her, landing in a low run-ready crouch"""
+        u = (t - T_PUSH) / (T_RUN - T_PUSH)
+        P = seated(T_PUSH)
+        Pst = A.base_pose(el, 0.0)
+        up = kv([(0.0, -0.22 - 0.035 * He), (0.45, 0.03), (0.75, -0.02), (1.0, -0.06 * He)], u)
+        P["@root"] = Vector((kv([(0, 0.0), (1, 0.12)], u), 0, up))
+        for sd in "LR":
+            g = A.sg(sd)
+            P[f"thigh.{sd}"] = kv([(0.0, Vector((1, 0.15 * g, -0.12))), (0.5, Vector((0.3, 0.08 * g, -1))),
+                                   (0.8, Vector((0.25, 0.05 * g, -1))), (1.0, Vector((0.45 if sd == "L" else 0.05, 0.05 * g, -1)))], u)
+            P[f"shin.{sd}"] = kv([(0.0, Vector((0.1, 0, -1))), (0.5, Vector((-0.1, 0, -1))), (0.8, Vector((-0.45, 0, -1))),
+                                  (1.0, Vector((-0.3, 0, -1)))], u)
+            P[f"foot.{sd}"] = el.footvec[sd].copy()
+        lean = kv([(0.0, 26), (0.4, 6), (0.75, 22), (1.0, 18)], u)
+        P["spine"] = [(0.0, 0, 1), ("lean", lean * 0.5)]
+        P["chest"] = [(0.0, 0, 1), ("lean", lean * 0.5), ("turn", kv([(0, 28), (0.5, -8), (1, 0)], u))]
+        P["neck"] = [(0.0, 0, 1), ("lean", -lean * 0.3)]
+        P["head"] = [(0.0, 0, 1), ("nod", -lean * 0.4), ("turn", kv([(0, 18), (0.5, 12), (1, 0)], u))]
+        for sd in "LR":
+            g = A.sg(sd)
+            a = kv([(0.0, -0.1), (0.4, 0.6 if sd == "L" else -0.5), (1.0, -0.6 if sd == "L" else 0.7)], u)
+            P[f"upper_arm.{sd}"] = (math.sin(a), 0.35 * g, -math.cos(a))
+            P[f"forearm.{sd}"] = (math.sin(a + 1.3), 0.1 * g, -math.cos(a + 1.3))
+            P[f"hand.{sd}"] = P[f"forearm.{sd}"]
+        return P
+
+    def hug_pose(t):
+        P = A.base_pose(el, 0.0)
+        P["@root"] = Vector((0, 0, 0))
+        k = t - T_CATCH
+        swing = math.exp(-k * 2.2) * math.sin(k * 2 * math.pi * 1.4)          # dangling legs follow through
+        for sd in "LR":
+            g = A.sg(sd)
+            P[f"thigh.{sd}"] = (0.3 + 0.12 * swing * g, 0.18 * g, -1)
+            P[f"shin.{sd}"] = (-0.35 - 0.35 * swing * g + 0.1 * math.sin(t * 5 + g), 0, -1)
+            P[f"foot.{sd}"] = (0.3, 0, -0.3)
+            P[f"upper_arm.{sd}"] = (0.6, 0.55 * g, 0.55)
+            P[f"forearm.{sd}"] = (0.3, -0.95 * g, 0.2)
+            P[f"hand.{sd}"] = (-0.1, -0.9 * g, 0.0)
+        P["spine"] = [(0.0, 0, 1), ("lean", 6)]
+        P["chest"] = [(0.0, 0, 1), ("lean", 4)]
+        P["neck"] = [(0.0, 0, 1), ("nod", 8)]
+        P["head"] = [(0.0, 0, 1), ("turn", -28), ("nod", 10 + 4 * math.sin(t * 3)), ("tilt", -10)]
+        return P
+
+    dE = Vector((math.cos(R(hdE)), math.sin(R(hdE)), 0))
+    for f in frs:
+        t = T(f)
+        loc, rot = S.copy(), 180.0
+        if t < T_PUSH:
+            P = seated(t)
+        elif t < T_RUN:
+            P = scramble(t)
+            u = A.smooth((t - T_PUSH - 0.05) / (T_RUN - T_PUSH - 0.05))
+            rot = lerp(180.0, hdE + 360 if hdE < 0 else hdE, u)
+        else:
+            rot = hdE + 360 if hdE < 0 else hdE
+            tau = t - T_RUN
+            x = run_x(tau)
+            Prun = run_pose(el, min(x, dist - LEAP + 0.25), lean=kv([(0, 26), (0.35, 18)], tau), arm=kv([(0, 0.6), (0.3, 1.1)], tau))
+            Prun["@root"] = Vector((0, Prun["@root"].y, Prun["@root"].z))
+            run_loc = S + dE * min(x, dist)
+            if tau < 0.12:              # blend out of the scramble pose
+                Psc = scramble(T_RUN - 1e-3)
+                Psc["@root"] = Vector((0, 0, Psc["@root"].z))
+                P = ("blend", A.blend_pose(el, Psc, Prun, A.smooth(tau / 0.12)))
+                loc = S + dE * x
+            elif t < T_LEAP:
+                P = Prun; loc = run_loc
+            else:
+                D, _ = mara_frames[f]
+                anchor = mara.ob.matrix_world @ (D @ (ch + HUG_OFF))
+                Ph = hug_pose(t)
+                w = A.smooth((t - T_LEAP) / (T_CATCH - T_LEAP + 0.05))
+                hop = 0.12 * He * math.sin(math.pi * min(1.0, (t - T_LEAP) / (T_CATCH - T_LEAP + 0.05)))
+                leap_loc = S + dE * min(dist, x)
+                loc = leap_loc.lerp(anchor, w) + Vector((0, 0, hop))
+                Prun["@root"] = Vector((0, 0, Prun["@root"].z * (1 - w)))
+                P = ("blend", A.blend_pose(el, Prun, Ph, w))
+                if t >= T_CATCH:
+                    sway = math.sin((t - T_CATCH - 0.75) * 2 * math.pi * 0.85) * A.smooth((t - T_CATCH - 0.75) / 0.4)
+                    rot += 14 * sway
+        face = blink_face(t, [0.35, 2.05, 4.9], {
+            "brows_up": kv([(T_SNAP, 0.0), (T_SNAP + 0.15, 1.0), (1.6, 0.9), (2.0, 0.5), (T_RUN, 0.6), (T_CATCH + 0.3, 0.3)], t),
+            "brows_down": kv([(0.0, 0.35), (T_HEAR, 0.35), (T_SNAP + 0.1, 0.0)], t),
+            "mouth_O": kv([(T_SNAP + 0.1, 0.0), (T_SNAP + 0.25, 0.1), (1.5, 0.08), (1.65, 0.0)], t),
+            "jaw_open": kv([(T_SNAP + 0.1, 0.0), (T_SNAP + 0.25, 0.05), (1.5, 0.04), (1.7, 0.08), (2.0, 0.04), (T_RUN, 0.08),
+                            (T_CATCH, 0.1), (T_CATCH + 0.3, 0.03)], t),
+            "smile": kv([(1.5, 0.0), (1.75, 1.0), (T_CATCH + 0.2, 1.0), (T_CATCH + 0.5, 0.85)], t),
+            "mouth_wide": kv([(1.5, 0.0), (1.75, 0.25), (T_CATCH, 0.2)], t)})
+        el.ob.location = loc; el.ob.rotation_euler = (0, 0, R(rot))
+        el.ob.keyframe_insert("location", frame=f); el.ob.keyframe_insert("rotation_euler", frame=f)
+        if isinstance(P, tuple):
+            A.key_basis(el, P[1], f); el.key_face(face, f)
+        else:
+            el.key(P, f, face)
+        A.key_obj(body, f, scale=Vector((0.65, 0.65, 0.65)) * (1 - 0.999 * A.smooth((t - (T_POCKED - 0.1)) / 0.1)))
+    el.finish(); A.set_constant(el.ob); A.set_constant(body)
+
     replace_static_walkers(crowd, [cam], frs, maxd=40, maxn=10)
     for k in range(5):
         crowd.walker(rnd.choice(list(crowd.src)), (rnd.choice((-2.4, -1.5, 0.5)), rnd.uniform(4, 18), 0), R(rnd.choice((90, -90))), frs,
                      speed=rnd.uniform(1.0, 1.3), tired=0.4)
-    # camera: slow push on him; as he runs, pan right onto the reunion and rack focus
-    hug = (M + S) * 0.5 + Vector((-0.1, -0.15, 1.0))
-    keys = [(0.0, C0, head0), (run_t0 - 0.1, C0 + Vector((0.35, -0.12, -0.06)), head0 + Vector((0, 0, 0.02))),
-            (run_t0 + run_dur + 0.5, C0 + Vector((-1.0, -0.85, 0.15)), hug + Vector((0, 0, 0.25))), (SHOT_SEC["050"], C0 + Vector((-1.25, -1.0, 0.2)), hug + Vector((0, 0, 0.3)))]
+    # camera: slow push on him; follows the run with a pan and settles on the reunion
+    hug = Vector((anchor_c.x, anchor_c.y, 1.0))
+    side = Vector((-dirv.y, dirv.x, 0))             # profile on the hug
+    if side.dot(C0 - hug) < 0: side = -side
+    endc = hug + side * 3.3 + Vector((0, 0, 0.45))
+    keys = [(0.0, C0, head0), (T_RUN - 0.1, C0 + Vector((0.15, -0.08, -0.08)), head0 + Vector((0, 0, 0.04))),
+            (T_CATCH + 0.2, endc + side * 0.3, hug + Vector((0, 0, -0.05))),
+            (SHOT_SEC["050"], endc, hug + Vector((0, 0, 0.12)))]
     for (tk, loc, look) in keys:
         f = 1 + int(round(tk * FPS))
         key_cam(cam, f, loc, look, focus=(look - loc).length)
@@ -608,7 +848,7 @@ def shot_050(sc, test):
         for kp in fc.keyframe_points: kp.interpolation = "BEZIER"
     light("ElRim", "SPOT", W(1, 11.5, 1.2, 2.2), 60, (1.0, 0.7, 0.4), 0.1, target=head0)
     light("ElFill", "AREA", Vector((2.6, 9.8, 1.4)), 18, (0.6, 0.7, 1.0), 0.8, target=head0)
-    light("HugRim", "SPOT", Vector((4.4, 6.8, 2.6)), 80, (1.0, 0.65, 0.35), 0.1, target=hug)
+    light("HugRim", "SPOT", hug + Vector((1.2, -1.5, 1.6)), 80, (1.0, 0.65, 0.35), 0.1, target=hug)
 
 
 def mara_pos_at(start, stop_t, speed):
