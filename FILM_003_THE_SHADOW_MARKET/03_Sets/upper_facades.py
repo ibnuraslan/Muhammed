@@ -184,8 +184,9 @@ def window(f, B, u, z, w, h, frame="frame_w", trim="lime_trim", hood="cornice", 
         f.box(fb, u, vf + 0.005, z + (tz - z) * k / nb, w, 0.05, 0.035)          # glazing bars
     for s in (-1, 1): f.box(fb, u + s * w / 4, vf + 0.005, z + h / 2, 0.035, 0.05, h)
     if door: f.box(fb, u, vf, z + 0.45, w, 0.1, 0.9)                            # solid lower panels of the french door
-    g = B["glass"]; g.cur["lvl"] = lvl
-    f.box(g, u, vf - 0.01, z + h / 2, w - 0.05, 0.01, h - 0.05)
+    if lvl < 0.1:                                       # glass only where the room is dark (lit rooms read straight through)
+        g = B["glass"]; g.cur["lvl"] = lvl
+        f.box(g, u, vf - 0.01, z + h / 2, w - 0.05, 0.01, h - 0.05)
     if shutters and lvl < 0.1 and not door:                                    # closed louvred shutters on dark ones
         for s in (-1, 1):
             f.box(B["shutter"], u + s * (w / 4 + 0.02), 0.02, z + h / 2, w / 2 - 0.02, 0.06, h)
@@ -283,7 +284,7 @@ def shopfront(f, B, u0, L, z0, H, kind, name, rng, lac="lacquer", near=True):
         f.box(lb, a, 0.0, z0 + 0.62 + wh / 2, 0.1, 0.12, wh); f.box(lb, b, 0.0, z0 + 0.62 + wh / 2, 0.1, 0.12, wh)
         f.box(lb, cu, 0.0, z0 + 0.62 + wh * 0.8, ww, 0.1, 0.06)                 # transom
         for k in range(1, 3): f.box(lb, a + ww * k / 3, -0.01, z0 + 0.62 + wh * 0.8 + 0.25, 0.04, 0.06, wh * 0.2)
-        g = B["glass"]; g.cur["lvl"] = 1.5; f.box(g, cu, -0.04, z0 + 0.62 + wh / 2, ww, 0.01, wh)
+
         # display: velvet stepped deck, trays, busts, lanterns
         f.box(B["velvet"], cu, -0.6, z0 + 0.7, ww, 1.0, 0.16)
         f.box(B["velvet"], cu, -0.95, z0 + 0.95, ww, 0.5, 0.5)
@@ -318,8 +319,7 @@ def shopfront(f, B, u0, L, z0, H, kind, name, rng, lac="lacquer", near=True):
     # door: panelled, glazed upper, fanlight, brass handle, step
     f.box(lb, uc - dw / 2, 0.0, z0 + (H - 1.0) / 2, 0.12, 0.14, H - 1.0); f.box(lb, uc + dw / 2, 0.0, z0 + (H - 1.0) / 2, 0.12, 0.14, H - 1.0)
     f.box(lb, uc, -0.5, z0 + 1.15, dw - 0.1, 0.08, 2.3)
-    g = B["glass"]; g.cur["lvl"] = 1.2; f.box(g, uc, -0.44, z0 + 1.6, dw - 0.4, 0.01, 1.0)
-    f.box(g, uc, -0.1, z0 + 2.75, dw - 0.15, 0.01, H - 1.0 - 2.5)
+
     sb.cur["shade"] = 0.9; f.box(sb, uc, -1.6, z0 + 1.4, dw, 0.04, 2.8)
     B["glint"].sphere(f.P(uc + 0.35, -0.42, z0 + 1.1), 0.035, seg=6, rings=4)
     f.box(B["trim"], uc, 0.2, z0 + 0.08, dw + 0.4, 0.5, 0.16)

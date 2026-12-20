@@ -28,6 +28,7 @@ from look import toon, flat
 from style import setup_look
 import upper_facades as UF
 import upper_lantern as UL
+import upper_pbr as UP
 
 R = math.radians
 OUT = os.path.join(FILM, "review", "sets_final")
@@ -114,6 +115,34 @@ def night_shadows(mats, k=0.45, tint=(0.85, 0.9, 1.2)):
         m["_night"] = 1
 
 
+def pbr_set():
+    """physically-based replacements for the painted-toon set materials (director: true 3D look)"""
+    P = {}
+    P["lime"] = UP.stone("PBR_Limestone", (0.6, 0.5, 0.38), mortar=(0.32, 0.28, 0.24), brick=(1.4, 0.6), var=0.08, bump=0.35, rough=0.7)
+    P["stucco"] = UP.plaster("PBR_StuccoOchre", (0.6, 0.47, 0.32))
+    P["stucco2"] = UP.plaster("PBR_StuccoRose", (0.55, 0.42, 0.38))
+    P["rustic"] = UP.stone("PBR_Rustic", (0.5, 0.41, 0.31), mortar=(0.06, 0.05, 0.05), brick=(1.1, 0.55), var=0.18, bump=1.0, rough=0.8, dirt=0.35)
+    P["lime_trim"] = UP.plaster("PBR_DressedStone", (0.7, 0.6, 0.46), rough=0.6, bump=0.15); P["trim"] = P["lime_trim"]
+    P["body"] = UP.plaster("PBR_Body", (0.2, 0.18, 0.18))
+    P["paving"] = UP.stone("PBR_Flagstones", (0.3, 0.28, 0.29), mortar=(0.03, 0.03, 0.03), brick=(1.0, 0.7), var=0.25, bump=0.5, rough=0.35, dirt=0.1)
+    P["cobble"] = UP.cobbles("PBR_WetCobbles")
+    P["frame_w"] = UP.paint("PBR_FrameCream", (0.72, 0.66, 0.54), 0.4); P["frame_g"] = UP.paint("PBR_FrameGreen", (0.05, 0.12, 0.08), 0.35)
+    P["frame_k"] = UP.paint("PBR_FrameBlack", (0.02, 0.02, 0.025), 0.3)
+    P["lacquer"] = UP.paint("PBR_Emerald", (0.02, 0.16, 0.1), 0.2, clear=1.0); P["oxblood"] = UP.paint("PBR_Oxblood", (0.2, 0.02, 0.02), 0.2, clear=1.0)
+    P["lacquer_k"] = UP.paint("PBR_BlackLacquer", (0.01, 0.01, 0.012), 0.15, clear=1.0)
+    P["bronze"] = UP.paint("PBR_Bronze", (0.5, 0.3, 0.12), 0.32, metal=1.0, bump=0.15); P["iron"] = UP.paint("PBR_Iron", (0.04, 0.045, 0.05), 0.45, metal=0.85)
+    P["gold"] = UP.paint("PBR_GoldLeaf", (0.9, 0.62, 0.25), 0.25, metal=1.0)
+    P["copper"] = UP.copper("PBR_Verdigris"); P["slate"] = UP.paint("PBR_Slate", (0.06, 0.065, 0.08), 0.5, bump=0.3)
+    P["brick"] = UP.stone("PBR_Brick", (0.34, 0.14, 0.1), mortar=(0.3, 0.28, 0.26), brick=(0.25, 0.075), var=0.25, bump=0.6, rough=0.85)
+    P["terracotta"] = UP.paint("PBR_Terracotta", (0.4, 0.16, 0.08), 0.8)
+    P["wood"] = UP.paint("PBR_Mahogany", (0.16, 0.06, 0.035), 0.35, clear=0.6)
+    P["velvet"] = UP.paint("PBR_Velvet", (0.28, 0.015, 0.03), 0.95); P["velvet_k"] = UP.paint("PBR_BlackVelvet", (0.015, 0.012, 0.015), 0.95)
+    P["cream"] = UP.paint("PBR_Linen", (0.78, 0.72, 0.6), 0.85)
+    P["awn_a"] = UP.paint("PBR_AwningCream", (0.7, 0.64, 0.5), 0.85); P["awn_b"] = UP.paint("PBR_AwningEmerald", (0.03, 0.18, 0.12), 0.85)
+    P["shutter"] = UP.paint("PBR_Shutter", (0.08, 0.16, 0.12), 0.5)
+    return P
+
+
 def materials():
     M = CG.materials()
     T = lambda n, b, s, rim=(1.0, 0.7, 0.4), ra=0.5, paint=0.25: toon(n, srgb(b), srgb(s), rim=rim, rim_amt=ra, paint=paint)
@@ -148,6 +177,8 @@ def materials():
     M["cream"] = T("TableLinen", "#efe4cc", "#5a4a52", rim=(1, 0.8, 0.5), ra=0.4, paint=0.1)
     M["room"] = attr_room_mat("RoomInterior"); M["shopin"] = attr_room_mat("ShopInterior"); M["curtain"] = attr_room_mat("Curtains", "curtain")
     M["glass"] = window_glass_mat()
+    if os.environ.get("TOON") != "1":                       # dark panes only: opaque reflective glass, no dither noise
+        M["glass"] = UP.paint("PBR_DarkGlass", (0.008, 0.009, 0.012), 0.03, bump=0.0)
     M["sign"] = flat("SignGilt", (1.0, 0.72, 0.34), 3.0)
     M["cobble"] = T("UpperCobbles", "#6a6070", "#1c1a28", rim=(1.0, 0.65, 0.4), ra=0.3, paint=0.15)
     try: cobbles(M["cobble"], scale=3.4, gap_col=(0.12, 0.12, 0.16), puddle_col=(0.08, 0.08, 0.14), puddle_amt=0.6, sky_col=(0.2, 0.18, 0.35))
@@ -171,6 +202,8 @@ def materials():
         try: setattr(M["lglass"], k, v)
         except Exception: pass
     night_shadows(list(M.values()), float(os.environ.get("NIGHT", "0.45")))
+    if os.environ.get("TOON") != "1":
+        M.update(pbr_set())
     return M
 
 
@@ -181,7 +214,7 @@ def lantern_head(M, Csrc, ghost_mesh, name="LanternHead", H=0.9):
     c = bpy.data.collections.new(name); Csrc.children.link(c)
     base = Matrix.Translation((0, 0, -1.7 * H)) @ Matrix.Diagonal((H, H, H, 1))
     gp = UL.GLASS
-    UL.lathe(f"{name}_glass", gp, 20, c, M["lglass"], mtx=base)
+    if os.environ.get("TOON") == "1": UL.lathe(f"{name}_glass", gp, 20, c, M["lglass"], mtx=base)
     UL.lathe(f"{name}_storm", [(r * 0.93, z) for r, z in gp[1:-1]], 20, c, UL.mat_storm(f"{name}_StormMat", strength=2.2, seed=2.0), mtx=base, flip=True, cap=True)
     UL.lathe(f"{name}_base", [(0.0, -0.3), (0.06, -0.28), (0.1, -0.22), (0.2, -0.16), (0.3, -0.1), (0.27, -0.04), (0.27, 0.0), (0.2, 0.01)], 20, c, M["brass"], mtx=base)
     UL.lathe(f"{name}_crown", [(0.17, 0.985), (0.24, 1.0), (0.25, 1.06), (0.2, 1.1), (0.21, 1.15), (0.16, 1.26), (0.09, 1.35), (0.05, 1.45),
@@ -350,12 +383,6 @@ def restaurant(B, f, L, rng, M):
         for s in (-1, 1):
             f.box(B["rustic"], u + s * (ow / 2 + 0.2), -T / 2, spring + ow / 4, 0.4, T, ow / 2)
         # gilt window frame + glazing
-        g = B["glass"]; g.cur["lvl"] = 0.7
-        f.box(g, u, -0.3, (0.5 + spring) / 2, ow, 0.01, spring - 0.5)
-        for j in range(8):
-            a = math.pi * j / 8; a2 = math.pi * (j + 1) / 8
-            g.quad([f.P(u, -0.3, spring), f.P(u + math.cos(a) * ow / 2, -0.3, spring + math.sin(a) * ow / 2),
-                    f.P(u + math.cos(a2) * ow / 2, -0.3, spring + math.sin(a2) * ow / 2), f.P(u, -0.3, spring)])
         for s in (-1, 1): f.box(gl, u + s * ow / 2, -0.28, (0.5 + spring) / 2, 0.08, 0.1, spring - 0.5)
         f.box(gl, u, -0.28, spring, ow, 0.1, 0.07); f.box(gl, u, -0.28, 0.5, ow, 0.12, 0.08)
         f.box(gl, u, -0.29, (0.5 + spring) / 2, 0.05, 0.06, spring - 0.5)
@@ -423,6 +450,7 @@ def setup_render(sc):
     except Exception: pass
     sc.view_settings.exposure = float(os.environ.get("EXPO", "-0.3"))
     r = sc.render; r.use_simplify = True; r.simplify_subdivision_render = 0
+    if os.environ.get("TOON") != "1": UP.real3d(sc)
 
 
 def sky(sc):
@@ -442,7 +470,7 @@ def sky(sc):
     mix.inputs["B"].default_value = (0.3, 0.2, 0.36, 1)
     t.l(mix.outputs["Result"], bg.inputs["Color"])
     lp = t.n("ShaderNodeLightPath")
-    wl = float(os.environ.get("WL", "0.15"))
+    wl = float(os.environ.get("WL", "0.15" if os.environ.get("TOON") == "1" else "0.25"))
     t.l(t.math("ADD", t.math("MULTIPLY", lp.outputs["Is Camera Ray"], 1.0 - wl), wl), bg.inputs["Strength"])
     t.l(bg.outputs[0], out.inputs["Surface"])
 
@@ -567,6 +595,9 @@ def build():
     # ---- steam carriages (director-locked design from lower_market) + a fiacre-style parked one
     import lower_market as LM
     LMM = LM.materials(); night_shadows(list(LMM.values()), 0.5); LB = LM.Bank()
+    if os.environ.get("TOON") != "1":
+        LMM.update({"polwood": UP.paint("PBR_CoachWood", (0.2, 0.06, 0.03), 0.18, clear=1.0), "gilt": M["gold"], "brass": M["gold"],
+                    "bronze": M["bronze"], "iron": M["iron"], "cream": M["cream"], "lacquer": M["lacquer_k"]})
     for (x, y, rz) in ((-3.2, -27, 28), (3.4, 4, 205), (-2.6, 28, 15), (15.5, 63.5, 55), (3.2, -12, 160)):
         LM.carriage(LB, x, y, rz)
     for nm, b in list(LB.items()): b.finish(f"Carriage_{nm}", LMM[nm], Cd)
@@ -640,14 +671,14 @@ def build():
         d = bpy.data.lights.new(f"Int{i:03d}", "POINT"); d.energy = en; d.color = col; d.shadow_soft_size = rad; d.use_shadow = shd
         o = bpy.data.objects.new(d.name, d); Cl.objects.link(o); o.location = loc
     for k, uu in enumerate((4.5, 9.5, 14.0, 18.5, 23.5)):                   # warm facade uplights from the restaurant cornice
-        d = bpy.data.lights.new(f"Uplight{k}", "SPOT"); d.energy = 900; d.color = (1.0, 0.6, 0.3); d.spot_size = R(50); d.spot_blend = 0.8
+        d = bpy.data.lights.new(f"Uplight{k}", "SPOT"); d.energy = 600; d.color = (1.0, 0.6, 0.3); d.spot_size = R(50); d.spot_blend = 0.8
         d.use_shadow = False; d.shadow_soft_size = 0.3
         o = bpy.data.objects.new(d.name, d); Cl.objects.link(o); o.location = fR.P(uu, 1.2, rgz + 0.5)
         o.rotation_euler = (fR.P(uu, 0.0, rgz + 14) - o.location).to_track_quat("-Z", "Y").to_euler()
     def sun(name, en, col, rot, sh=False):
         d = bpy.data.lights.new(name, "SUN"); d.energy = en; d.color = col; d.angle = R(2); d.use_shadow = sh
         o = bpy.data.objects.new(name, d); Cl.objects.link(o); o.rotation_euler = rot
-    sun("DuskKey", float(os.environ.get("KEY", "0.07")), (0.5, 0.48, 1.0), (R(62), 0, R(205)), False)   # cool violet sky light
+    sun("DuskKey", float(os.environ.get("KEY", "0.07" if os.environ.get("TOON") == "1" else "0.16")), (0.5, 0.48, 1.0), (R(62), 0, R(205)), False)   # cool violet sky light
     sun("SkyFill", float(os.environ.get("FILL", "0.07")), (0.4, 0.45, 0.9), (R(-25), 0, R(30)))
     sun("WarmBounce", 0.08, (1.0, 0.55, 0.3), (R(180), 0, 0))                # street-lamp bounce from below
     fog(Cl, "StreetHaze", (0, 20, 14), (80, 220, 32), float(os.environ.get("HAZE", "0.004")), (0.5, 0.48, 0.8))
@@ -675,7 +706,11 @@ def cull(sc, cam):
         vis = p.z > -1.0 and -0.35 < p.x < 1.35 and -0.6 < p.y < 1.6 and d < (90 if o.type == "LIGHT" else 160)
         if o.type == "LIGHT" and d < 7: vis = True
         o.hide_render = not vis; n += (not vis)
-    print("CULLED", cam.name, n)
+    lam = sorted((o for o in sc.objects if o.type == "LIGHT" and o.data.type == "POINT" and not o.hide_render),
+                 key=lambda o: (o.location - cam.location).length)
+    ns = int(os.environ.get("NSHADOW", "10"))
+    for i, o in enumerate(lam): o.data.use_shadow = i < ns and o.name.startswith("Lantern")
+    print("CULLED", cam.name, n, "shadowed", ns)
 
 
 if __name__ == "__main__":

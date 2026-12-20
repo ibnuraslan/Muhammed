@@ -14,8 +14,19 @@ FILES
   03_Sets/upper_lantern.py   NEW shadow lantern + ghost: filigree brass lantern, storm glass, real posed cast ghost.
   03_Sets/upper_insert.py    NEW small dedicated set for the lantern inserts 010 / 330.
 
-RENDER TIMES (960x540, 16 spp street / 32 spp inserts, measured in a fresh process incl. shader compile)
-  310  127 s    460  77 s    010  35 s    330  44 s        (all < 3 min/frame)
+REAL-3D PASS (director update relayed by the lead session: true 3D look, no smeared paint filter)
+  - Kuwahara paint filter bypassed in my scripts (upper_pbr.real3d; the shared FILM_001 style.py is untouched), soft
+    bloom kept, gentle lift/gain grade, EEVEE fast GI (bounce + AO) on.
+  - Set materials are now physically based procedural textures (03_Sets/upper_pbr.py): triplanar dressed limestone and
+    rusticated blocks with mortar/bump/dirt streaks, ochre/rose plaster, red brick, wet cobbles with mirror puddle mask,
+    flagstones, painted/lacquered timber with clear coat, brass/bronze/iron/gold metals, verdigris copper, slate, linen,
+    velvet. TOON=1 restores the painted-toon look.
+  - Soft shadows on the 10 lanterns nearest each camera; dark windows get opaque glossy glass (sky reflections), lit
+    windows are open panes (no dither noise). Street lantern heads drop the glass shell (noise) - storm + ghost remain.
+  - Inserts: 64 spp to clean the dithered ghost smoke now that no filter hides it.
+
+RENDER TIMES (960x540, 16 spp street / 64 spp inserts, fresh process incl. shader compile)
+  310  155 s    460  130 s    010  65 s    330  92 s        (all < 3 min/frame)
   Set build (once per session): street ~85 s (crowd LODs ~50 s of that), inserts ~2 s.
   Biggest costs found while profiling: sun shadow maps over the whole set (-75 %) and blended transparency
   (window + lantern glass) -> both removed (no sun shadows; glass is dithered).
@@ -62,8 +73,8 @@ HONEST ASSESSMENT vs. benchmark lower_market_030
     than in 010 (the rigs have single-bone mitten hands, so fingers can't spread on the glass).
 
 KNOWN ISSUES / NEXT STEPS
-  - No cast shadows from sun or lanterns (render budget). Characters are grounded only by the wet reflections.
-    A couple of shadowed key lamps near each camera would help if budget allows on the farm.
+  - Only the 10 nearest lanterns cast (soft) shadows; no sky/moon shadow (that alone tripled render time on CPU).
+  - Wet-cobble specular glints sparkle a little at 16 spp; the cast keep their own painted character shader.
   - Upper-floor windows far down the street at grazing angles read as soft warm strips (correct optically, but
     flatter than the near ones).
   - Banners on the 310 facades sit in darkness; uplight them or move them lower if they should read.

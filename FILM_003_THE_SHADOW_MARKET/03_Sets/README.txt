@@ -37,6 +37,7 @@ CURRENT / ACTIVE
                      blender -b -P 03_Sets/upper_street.py -- all|310|460      (~85 s build, 310 ~2 min, 460 ~1.3 min)
   upper_insert.py  Shadow-lantern inserts 010 / 330 (ghost of a real posed cast mesh in a filigree brass lantern, teal bokeh).
                      blender -b -P 03_Sets/upper_insert.py -- both|010|330     (~40 s/frame)
+  upper_pbr.py     PBR procedural set materials + real3d() (Kuwahara bypass, grade, fast GI). TOON=1 = old painted look.
   upper_lantern.py Lantern + ghost library (lathe/curve brass, storm + glass + ghost/aura materials, cast posing).
                    Report: review/sets_final/UPPER_STREET_REPORT.txt
 

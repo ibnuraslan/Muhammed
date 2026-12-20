@@ -17,6 +17,7 @@ from style import setup_look
 from look import toon, flat
 from env_tools import srgb
 import upper_lantern as UL
+import upper_pbr as UP
 
 R = math.radians
 OUT = os.path.join(FILM, "review", "sets_final")
@@ -162,7 +163,7 @@ def setup(sc):
     setup_look(sc, ink=False)
     sc.render.resolution_x, sc.render.resolution_y = 960, 540
     e = sc.eevee
-    for k, v in (("taa_render_samples", int(os.environ.get("SAMPLES", "32"))), ("use_gtao", True), ("use_shadows", True),
+    for k, v in (("taa_render_samples", int(os.environ.get("SAMPLES", "64"))), ("use_gtao", True), ("use_shadows", True),
                  ("volumetric_tile_size", "4"), ("volumetric_samples", 48), ("volumetric_start", 0.5), ("volumetric_end", 12.0),
                  ("use_volumetric_shadows", False), ("use_raytracing", True), ("ray_tracing_method", "SCREEN"),
                  ("bokeh_max_size", 200.0)):
@@ -171,6 +172,7 @@ def setup(sc):
     try: sc.view_settings.look = "AgX - Medium High Contrast"
     except Exception: pass
     sc.view_settings.exposure = float(os.environ.get("EXPO", "0.0"))
+    UP.real3d(sc)
     w = bpy.data.worlds.new("TealNight"); sc.world = w; w.use_nodes = True
     w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.02, 0.06, 0.065, 1)
     w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.6
