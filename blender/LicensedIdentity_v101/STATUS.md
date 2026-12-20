@@ -209,3 +209,17 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 - prev8: 1,459 of 1,802 frames. 497 frames in the last 31 min = 3.7 s/frame aggregate. Done ≈00:16 UTC.
 - prev9 (≈810 frames, fixed build) starts automatically after prev8: ≈50 min at 3.7 s, done ≈01:10 UTC.
 - ETA watched full preview + checks + MP4s + package: ≈02:00 UTC.
+
+## 00:30 UTC — second half watched (prev8, 2511–6113, all 1,802 frames); new faults found and fixed in the scripts
+- Root cause found: the walk end-ease in `Actor.walk` (li.py) had a discontinuity (+1 ramp). Every walk jumped forward where it started to decelerate, and the character arrived early. At 2672 LEAD's body jumped 0.7 m while his IK foot stayed behind, so his leg stretched like a grey tube across the desk (2671–2697). Fixed (continuous trapezoid ease). `film_checks.py` now also has a JUMP test: a root moving 0.12–4 m in one frame. The SLIDE test had skipped these as "teleports".
+- Faults found and fixed:
+
+| Scene | Frames | Fault | Fix |
+|---|---|---|---|
+| S12 | ~2760–3259 | ~9 s of an almost static top-down shot over LEAD's back | restaged: from his right-front (3/4 face + the terms icons), drifting to the icons, then onto his face |
+| S14 | 3790–3916 | the IDENTITY NOT RECOGNIZED panel was cut off at the frame edges | scaled 0.62, lowered |
+| S20 end | 5935–5963 | the push into the tablet ended in a white blur | it now stops 14 cm from the screen |
+
+- Noted, not changed: S13 (3260–3510) and S16 (4170–4600) are long holds with a slow camera; the character keeps moving.
+- Because the walk timing changed, the re-render list is now computed exactly: a per-frame signature (camera + every actor's root/hands/feet/head + visibility) of each old render build is compared with the new build, and every frame that differs re-renders. The tree, flash and panel spans are added by hand.
+- Rebuild + checks running now. New ETA follows the diff (≈00:50).
