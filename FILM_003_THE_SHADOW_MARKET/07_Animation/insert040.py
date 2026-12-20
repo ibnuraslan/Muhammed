@@ -158,10 +158,10 @@ def mat_skin():
     # child skin, cold-flushed knuckles: base + noise mottling
     nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 260; nz.inputs["Detail"].default_value = 6
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.70, 0.44, 0.33, 1); ramp.color_ramp.elements[1].color = (0.86, 0.60, 0.47, 1)
+    ramp.color_ramp.elements[0].color = (0.52, 0.25, 0.15, 1); ramp.color_ramp.elements[1].color = (0.68, 0.38, 0.25, 1)
     nt.links.new(nz.outputs["Fac"], ramp.inputs[0]); nt.links.new(ramp.outputs[0], b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.52
-    for k, v in (("Subsurface Weight", 0.35), ("Subsurface Scale", 0.004)):
+    for k, v in (("Subsurface Weight", 0.15), ("Subsurface Scale", 0.003)):
         try: b.inputs[k].default_value = v
         except Exception: pass
     try: b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
@@ -200,10 +200,10 @@ def ellipsoid(name, r, ly, mat, coll, offset=(0, 0, 0), seg=14, flat=1.0):
 # proportions for a 1.1 m child (metres); hand frame: wrist at origin, +Y toward fingertips, +Z = back of hand,
 # thumb on the -X side for the RIGHT hand (palm down), mirrored for the left.
 FINGERS = [  # name, knuckle x (thumb side negative for R), knuckle y, radius, segment lengths
-    ("index", -0.0175, 0.060, 0.0068, (0.022, 0.014, 0.011)),
-    ("middle", -0.0058, 0.062, 0.0071, (0.024, 0.016, 0.012)),
-    ("ring", 0.0060, 0.060, 0.0066, (0.022, 0.015, 0.011)),
-    ("pinky", 0.0170, 0.055, 0.0057, (0.017, 0.011, 0.010)),
+    ("index", -0.0170, 0.058, 0.0074, (0.023, 0.015, 0.012)),
+    ("middle", -0.0056, 0.060, 0.0077, (0.025, 0.017, 0.013)),
+    ("ring", 0.0058, 0.058, 0.0072, (0.023, 0.016, 0.012)),
+    ("pinky", 0.0165, 0.053, 0.0063, (0.018, 0.012, 0.011)),
 ]
 
 
@@ -216,17 +216,23 @@ class Hand:
         bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
         for v in bm.verts:
             x, y, z = v.co
-            v.co = Vector((x * 0.046, (y + 0.5) * 0.064 - 0.002, z * (0.021 - 0.004 * (y + 0.5))))
-        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=2, use_grid_fill=True)
-        for v in bm.verts:   # cup the palm (underside), round the back
-            v.co.z += 0.003 * (1 - (v.co.x / 0.023) ** 2) * (1 if v.co.z > 0 else 0.6)
+            v.co = Vector((x * 0.046, (y + 0.5) * 0.062 - 0.002, z * (0.016 - 0.003 * (y + 0.5))))
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
+        for v in bm.verts:   # taper to the wrist, dome the back, cup the palm
+            u = max(0.0, min(1.0, v.co.y / 0.06))
+            v.co.x *= 0.72 + 0.28 * u
+            dome = max(0.0, 1 - (v.co.x / 0.024) ** 2)
+            v.co.z += (0.004 * dome) if v.co.z > 0 else (0.002 * dome)
         self.palm = _obj(f"ElPalm_{side}", bm, skin, coll)
         sub = self.palm.modifiers.new("sub", "SUBSURF"); sub.levels = 2; sub.render_levels = 2
         self.palm.parent = self.root
         # wrist stub so the sleeve cuff overlaps skin, never a gap
-        self.wrist = ellipsoid(f"ElWrist_{side}", 0.016, 0.03, skin, coll, offset=(0, -0.022, 0), flat=0.75)
+        self.wrist = ellipsoid(f"ElWrist_{side}", 0.016, 0.045, skin, coll, offset=(0, -0.035, 0), flat=0.75)
         self.wrist.parent = self.root
         self.segs = {}
+        for (nm, kx, ky, r, lens) in FINGERS:     # knuckle bumps on the back of the hand
+            kb = ellipsoid(f"ElKnuckle_{side}_{nm}", r * 0.95, 0.006, skin, coll, offset=(kx if side == "R" else -kx, ky - 0.009, 0.006), flat=0.7)
+            kb.parent = self.root
         for (nm, kx, ky, r, lens) in FINGERS:
             par = self.root; chain = []
             for i, L in enumerate(lens):
