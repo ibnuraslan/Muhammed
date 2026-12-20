@@ -131,6 +131,7 @@ def materials():
     M["stone"] = T("TrimStone", "#7c7a7c", "#2c2c38")
     M["slate"] = T("SlateRoof", "#3c4254", "#181c28", ra=0.6)
     M["rust"] = T("RustIron", "#7a4a34", "#2a1a1c", ra=0.45)
+    M["gateiron"] = T("GateIronDark", "#3a2c28", "#120c0e", rim=(0.6, 0.65, 0.85), ra=0.35)
     M["iron"] = T("Iron", "#383c48", "#14161e", rim=(1.0, 0.7, 0.4), ra=0.45)
     M["wood"] = T("WetWood", "#5e4634", "#241a1c", rim=(1.0, 0.7, 0.45), ra=0.4)
     planks(M["wood"], width=0.16, var=0.25)
@@ -166,7 +167,7 @@ def materials():
     M["coin"] = bpy.data.materials.new("CoinMetal"); M["coin"].use_nodes = True
     cb = M["coin"].node_tree.nodes["Principled BSDF"]; cb.inputs["Base Color"].default_value = (0.95, 0.66, 0.3, 1)
     cb.inputs["Metallic"].default_value = 1.0; cb.inputs["Roughness"].default_value = 0.22
-    cb.inputs["Emission Color"].default_value = (0.5, 0.3, 0.1, 1); cb.inputs["Emission Strength"].default_value = 0.15
+    cb.inputs["Emission Color"].default_value = (0.6, 0.38, 0.12, 1); cb.inputs["Emission Strength"].default_value = 0.35
     M["flour"] = T("Flour", "#e0d8c8", "#6a6068", rim=(1.0, 0.85, 0.6), ra=0.3)
     M["poster1"] = T("PosterRed", "#7a4a42", "#2a1a1e", paint=0.8)
     M["poster2"] = T("PosterCream", "#9a9080", "#3a3438", paint=0.8)
@@ -579,11 +580,18 @@ def bakery(B, M, Cp, u0, L):
     hl.sphere(W(side, uh0 + 0.85, -0.42, COUNTER_Z + 0.07), 0.11, (1.7, 0.8, 0.6), seg=14, rings=9, rot=(0, 0, 30))
     hl.sphere(W(side, uh0 + 1.2, -0.25, COUNTER_Z + 0.06), 0.09, (1.0, 1.0, 0.7), seg=14, rings=9)
     hl.finish("Bakery_loaf_hero", M["bread"], Cp, smooth=True)
-    for (uu, vv, rr, sc3, zz) in ((uh0 + 1.6, -0.35, 0.13, (1.8, 0.85, 0.65), 0.08), (uh0 + 0.85, -0.42, 0.11, (1.7, 0.8, 0.6), 0.07)):
-        mm = Batch.mat(W(side, uu, vv, COUNTER_Z + zz), (0, 0, 90))
-        for k in range(3):
-            t = (k - 1) * 0.35 * rr * sc3[0]
-            B["crust"].seg(mm @ Vector((t - 0.06, -0.06, rr * sc3[2] * 0.98)), mm @ Vector((t + 0.06, 0.06, rr * sc3[2] * 0.98)), 0.01)
+    for (uu, vv, rr, sc3, zz, rz_) in ((uh0 + 1.6, -0.35, 0.13, (1.8, 0.85, 0.65), 0.08, 0), (uh0 + 0.85, -0.42, 0.11, (1.7, 0.8, 0.6), 0.07, 30)):
+        mm = Batch.mat(W(side, uu, vv, COUNTER_Z + zz), (0, 0, rz_))          # diagonal scores hugging the crust
+        ax, ay, az = rr * sc3[0], rr * sc3[1], rr * sc3[2]
+        for k in range(4):
+            t = (k - 1.5) * 0.42 * ax
+            pts = []
+            for q in range(7):
+                f = (q / 6 - 0.5) * 1.3
+                x, y = t + f * 0.35 * ay, f * ay
+                pts.append(mm @ Vector((x, y, az * math.sqrt(max(0.0, 1 - (x / ax) ** 2 - (y / ay) ** 2)) + 0.003)))
+            for p0, p1 in zip(pts, pts[1:]):
+                B["crust"].seg(p0, p1, 0.011)
     sc_ = Batch(); sx_ = uh0 + 0.25; sv_ = -0.4                                           # brass pan scale
     sc_.box(W(side, sx_, sv_, COUNTER_Z + 0.02), (0.14, 0.24, 0.04))
     sc_.cyl(W(side, sx_, sv_, COUNTER_Z + 0.17), 0.012, 0.28, seg=10)
@@ -608,22 +616,24 @@ def bakery(B, M, Cp, u0, L):
     B["iron"].box(W(side, uh0 + 1.35, -0.15, COUNTER_Z + 0.006), S(0.22, 0.025, 0.006))     # bread knife
     B["wood"].box(W(side, uh0 + 1.2, -0.15, COUNTER_Z + 0.01), S(0.1, 0.03, 0.02))
     Cc = collection("Coins", Cp)
-    base = W(side, uh0 + 0.55, -0.05, COUNTER_Z + 0.0011)
+    base = W(side, uh0 + 0.55, 0.0, COUNTER_Z + 0.002)
     for k in range(5):
         me = bpy.data.meshes.new(f"Coin_{k + 1:02d}")
-        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.012, radius2=0.012, depth=0.0022)
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.026, radius2=0.026, depth=0.004)
         for f in [f for f in bm.faces if abs(f.normal.z) > 0.9]:            # raised rim, recessed field, embossed head
             sgn = 1 if f.normal.z > 0 else -1
-            r1 = bmesh.ops.inset_region(bm, faces=[f], thickness=0.0016)
-            bmesh.ops.translate(bm, vec=(0, 0, -0.0003 * sgn), verts=list(f.verts))
-            r2 = bmesh.ops.inset_region(bm, faces=[f], thickness=0.0035)
-            bmesh.ops.translate(bm, vec=(0, 0, 0.00025 * sgn), verts=list(f.verts))
-            bmesh.ops.translate(bm, vec=(0.0012, 0, 0), verts=list(f.verts))
+            r1 = bmesh.ops.inset_region(bm, faces=[f], thickness=0.0032)
+            bmesh.ops.translate(bm, vec=(0, 0, -0.0006 * sgn), verts=list(f.verts))
+            r2 = bmesh.ops.inset_region(bm, faces=[f], thickness=0.007)
+            bmesh.ops.translate(bm, vec=(0, 0, 0.0006 * sgn), verts=list(f.verts))
+            bmesh.ops.translate(bm, vec=(0.0025, 0, 0), verts=list(f.verts))
         bm.to_mesh(me); bm.free()
         for pl in me.polygons: pl.use_smooth = abs(pl.normal.z) < 0.5
         c = bpy.data.objects.new(me.name, me); Cc.objects.link(c); me.materials.append(M["coin"])
-        c.location = base + Vector((0, k * 0.032, 0)); c.rotation_euler = (0, 0, R(rnd.uniform(0, 360)))
-    c.location = base + Vector((0.01, 4 * 0.032 + 0.02, 0.012 - 0.0011)); c.rotation_euler = (R(90), 0, R(25))
+        c.location = base + Vector((0, 0.03 + k * 0.062, 0)); c.rotation_euler = (0, 0, R(rnd.uniform(0, 360)))
+    c.location = base + Vector((0.03, 4 * 0.062 + 0.07, 0.026 - 0.002)); c.rotation_euler = (R(80), R(12), R(20))   # rolling, leaning
+    WALL_LIGHTS.append((base + Vector((-0.5, 0.25, 0.45)), 6, (1.0, 0.8, 0.55)))      # rim kick on the coin edges from inside
+    COIN_HAND[:] = [base]
     e = bpy.data.objects.new("CoinRoll_path", None); Cc.objects.link(e)
     e.location = base + Vector((0, 0.2, 0)); e.empty_display_type = "SINGLE_ARROW"; e.empty_display_size = 0.15
     e.rotation_euler = (R(-90), 0, 0)
@@ -728,25 +738,25 @@ def shadow_sign(B, Cp, M, side=1, u=73.0):
 
 def factory_gate(B, Cp, M, y=-5.0):
     for sx in (-1, 1):
-        B["brickred"].box((sx * 4.2, y, 3.5), (1.6, 1.6, 7.0))
+        B["gateiron"].box((sx * 4.2, y, 3.5), (1.1, 1.1, 7.0))
         B["stone"].box((sx * 4.2, y, 7.15), (1.9, 1.9, 0.3))
         B["iron"].sphere((sx * 4.2, y, 7.6), 0.45, seg=10, rings=6)
         B["brickred"].box((sx * 9.0, y, 3.2), (8.0, 1.0, 6.4))
-    B["rust"].box((0, y, 6.6), (6.8, 0.25, 0.6))
-    B["rust"].box((0, y, 5.9), (6.8, 0.12, 0.12))
+    B["gateiron"].box((0, y, 6.6), (6.8, 0.25, 0.6))
+    B["gateiron"].box((0, y, 5.9), (6.8, 0.12, 0.12))
     for sx in (-1, 1):                         # two leaves swung open toward the camera side
         hinge = Vector((sx * 3.4, y, 0)); ang = R(40 if sx < 0 else 55)
         dirv = Vector((-sx * math.cos(ang), -math.sin(ang), 0))
         for k in range(15):
             p = hinge + dirv * (k * 0.22 + 0.05)
-            B["rust"].box((p.x, p.y, 2.6), (0.05, 0.05, 5.2))
+            B["gateiron"].box((p.x, p.y, 2.6), (0.05, 0.05, 5.2))
         for zz in (0.3, 2.6, 4.9):
             b = hinge + dirv * 3.2
-            B["rust"].seg((hinge.x, hinge.y, zz), (b.x, b.y, zz), 0.09)
+            B["gateiron"].seg((hinge.x, hinge.y, zz), (b.x, b.y, zz), 0.09)
     text(Cp, "Gate_sign", "VEYR FOUNDRY No 4", 0.36, (0, y - 0.15, 6.6), (R(90), 0, 0), M["gilt"], 0.02)
     # foundry yard behind the camera: furnace glow spilling through
     B["furnace"].box((0, y - 14, 3), (8, 0.3, 5))
-    return [(Vector((0, y - 10, 3.5)), 300, (1.0, 0.4, 0.12), 2.0)]
+    return [(Vector((0, y - 10, 3.5)), 110, (1.0, 0.5, 0.25), 2.0)]
 
 
 def carriage(B, x=-0.6, y=50.0, rz=180):
@@ -836,6 +846,9 @@ def carriage(B, x=-0.6, y=50.0, rz=180):
 
 PLATES = []
 STEAM = []
+COIN_HAND = []
+BIRD = []
+COACH_SEAT = []
 
 
 def hero_carriage(Cp, M, xy, rz, length=4.5):
@@ -895,9 +908,44 @@ def hero_carriage(Cp, M, xy, rz, length=4.5):
     lb.finish("Carriage_lamps", M["bulb"], Cp)
     WALL_LIGHTS.append((c0 + Vector((0, 0, H * 0.6)), 20, (1.0, 0.35, 0.25)))      # warm velvet interior glow
     STEAM.append(rear + Vector((0, 0, 0.2)))
+    # coachman's box seat: bounding box of the carriage verts in the front band (0.15..0.42 L along fwd) -> its top
+    band = []
+    for o in meshes:
+        mw = o.matrix_world
+        for v in list(o.data.vertices)[::3]:
+            w = mw @ v.co; t = (w - c0).dot(fwd)
+            if 0.15 * L < t < 0.42 * L and abs((w - c0).dot(side_)) < 0.5: band.append((t, w.z))
+    if band:
+        zs = sorted(z for _, z in band); ztop = zs[int(len(zs) * 0.9)]
+        ts = [t for t, z in band if z > ztop - 0.15]; tm = sum(ts) / len(ts)
+        COACH_SEAT[:] = [c0 + fwd * tm + Vector((0, 0, ztop)), fwd]
+        print("COACH SEAT", COACH_SEAT, "L", L, "H", H)
     return front, c0 + Vector((0, 0, H)), rear, fwd
 
 
+
+
+def scrap_bird(B, p):
+    """040 hero toy: scrap-tin bird ~17 cm, body along +Y (head +Y), riveted tin wings raised in a V, cone beak, wire legs, wind-up key"""
+    BIRD[:] = [Vector(p)]
+    P = lambda x, y, z: Vector(p) + Vector((x, y, z))
+    B["brass"].sphere(P(0, 0, 0), 0.05, (0.85, 1.45, 0.8), seg=16, rings=10)                     # tin-can body
+    for k in range(5): B["rust"].cyl(P(0, -0.05 + k * 0.025, 0), 0.0435 - abs(k - 2) * 0.006, 0.004, (90, 0, 0), seg=16)   # seam bands
+    B["brass"].sphere(P(0, 0.078, 0.035), 0.032, seg=14, rings=9)                                  # head
+    B["iron"].cyl(P(0, 0.122, 0.032), 0.012, 0.035, (-90, 0, 0), seg=10, r2=0.0)                  # beak
+    for sx in (-1, 1):
+        B["iron"].sphere(P(sx * 0.024, 0.093, 0.045), 0.006, seg=8, rings=5)                     # rivet eyes
+        for k in range(3):                                                                           # wing: 3 overlapping tin feathers
+            B["rust" if k == 1 else "brass"].box(P(sx * (0.06 + k * 0.012), -0.005 - k * 0.018, 0.045 + k * 0.012),
+                                                  (0.085, 0.05 - k * 0.006, 0.004), (0, sx * -35, sx * (8 + k * 6)))
+        for k in range(3):
+            B["iron"].sphere(P(sx * 0.045, 0.01 - k * 0.02, 0.035), 0.004, seg=6, rings=4)
+        B["iron"].seg(P(sx * 0.015, 0.0, -0.035), P(sx * 0.018, 0.005, -0.075), 0.0025)        # wire legs
+        B["iron"].seg(P(sx * 0.018, 0.005, -0.075), P(sx * 0.018, 0.03, -0.077), 0.0025)
+    for k in range(3):                                                                               # tail fan
+        B["rust"].box(P((k - 1) * 0.018, -0.09, 0.02), (0.016, 0.06, 0.003), (25, 0, (k - 1) * 18))
+    B["iron"].cyl(P(0, -0.02, 0.05), 0.003, 0.03, seg=6)                                          # wind-up key
+    B["brass"].box(P(0, -0.02, 0.068), (0.004, 0.03, 0.016))
 
 
 def toy_bench(B, side, u):
@@ -905,13 +953,7 @@ def toy_bench(B, side, u):
     c = W(side, u, 1.15, 0.62)
     B["wood2"].box(c, (0.55, 0.85, 0.04), (0, 0, 3))
     top = c.z + 0.02
-    B["brass"].cyl(Vector((c.x, c.y, top + 0.05)), 0.035, 0.1, (0, 90, 20), seg=14)          # tin-can body
-    B["rust"].cyl(Vector((c.x + 0.055, c.y + 0.02, top + 0.06)), 0.022, 0.03, (0, 90, 20), seg=10)   # head
-    B["iron"].seg(Vector((c.x + 0.075, c.y + 0.027, top + 0.06)), Vector((c.x + 0.11, c.y + 0.035, top + 0.055)), 0.006)  # beak
-    for sgn in (-1, 1):                                                                          # tin wings
-        B["poster2"].quad([Vector((c.x - 0.02, c.y, top + 0.08)), Vector((c.x + 0.03, c.y, top + 0.08)),
-                           Vector((c.x + 0.01, c.y + sgn * 0.09, top + 0.11)), Vector((c.x - 0.05, c.y + sgn * 0.07, top + 0.1))][::sgn])
-    B["iron"].seg(Vector((c.x - 0.04, c.y, top + 0.05)), Vector((c.x - 0.09, c.y + 0.01, top + 0.08)), 0.005)   # wire tail
+    scrap_bird(B, W(side, u, 1.5, 0.74))
     for k in range(10):                                                                          # wire coil
         a0 = k * 0.6
         B["iron"].seg(Vector((c.x - 0.12 + 0.03 * math.cos(a0), c.y - 0.18 + 0.03 * math.sin(a0), top + 0.003)),
@@ -921,13 +963,14 @@ def toy_bench(B, side, u):
     B["iron"].seg(Vector((c.x + 0.12, c.y - 0.2, top + 0.008)), Vector((c.x + 0.2, c.y - 0.12, top + 0.008)), 0.012)   # pliers
     B["iron"].seg(Vector((c.x + 0.12, c.y - 0.2, top + 0.008)), Vector((c.x + 0.21, c.y - 0.16, top + 0.008)), 0.012)
     WALL_LIGHTS.append((W(side, u - 0.6, 0.0, 1.6), 25, (1.0, 0.6, 0.3)))     # warm window spill on his fingers
+    WALL_LIGHTS.append((W(side, u - 0.35, 0.9, 1.05), 12, (1.0, 0.7, 0.45)))   # warm key on hands + bird (040)
 
 
 def scrap_shelter(B, side=1, u=7.0):
     fl = 1 if side > 0 else -1
     B["rust"].quad([W(side, u - 1.2, 0.0, 2.2), W(side, u + 1.2, 0.0, 2.2), W(side, u + 1.2, 1.5, 1.4), W(side, u - 1.2, 1.5, 1.4)][::fl])
-    for k in range(3):
-        wbox(B["rust"], side, u - 1.1 + k * 1.1, 1.5, 0.7, 0.05, 0.05, 1.4)
+    for k in (0, 2):                                   # no centre post: it would stand in front of the 040 bird
+        wbox(B["rust"], side, u - 1.15 + k * 1.15, 1.5, 0.7, 0.05, 0.05, 1.4)
     crate(B, W(side, u - 0.9, 0.5, 0.3), 0.6); crate(B, W(side, u, 1.15, 0.3), 0.6)
     toy_bench(B, side, u)
     wbox(B["sack"], side, u, 0.5, 0.2, 1.6, 0.9, 0.1)
@@ -1065,7 +1108,7 @@ def rain(coll, M, boxes):
 def laundry_lines(B, coll, M):
     lines = list(LAUNDRY)
     for y in (6, 21, 37, 44, 58, 66, 83, 95, 104):
-        z = rnd.uniform(7.5, 15.0)
+        z = rnd.uniform(7.5, 11.0)                      # kept low: the sky gap above the street shows the Upper City (030)
         lines.append((Vector((-SW, y, z)), Vector((SW, y + rnd.uniform(-2.5, 2.5), z + rnd.uniform(-1.5, 1.5)))))
     cu = bpy.data.curves.new("LaundryLines", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.01
     for a, b in lines:
@@ -1103,7 +1146,22 @@ POSES = {
     "beg":    [("upper_arm.L", "X", -75), ("upper_arm.R", "X", 60), ("upper_arm.R", "Y", -60), ("forearm.R", "Y", -30),
                ("thigh.L", "Y", -88), ("thigh.R", "Y", -88), ("shin.L", "Y", 88), ("shin.R", "Y", 88), ("chest", "Y", 30), ("neck", "Y", 25), ("head", "Y", 20)],
 }
+POSES["reach"] = [("upper_arm.L", "X", -80), ("upper_arm.R", "Z", 80), ("upper_arm.R", "Y", -15), ("hand.R", "Y", 25),
+                  ("neck", "Y", 18), ("head", "Y", 20)]
+POSES["hold"] = [("upper_arm.L", "Z", -88), ("upper_arm.R", "Z", 88), ("upper_arm.L", "Y", 5), ("upper_arm.R", "Y", 5),
+                 ("forearm.L", "Z", -34), ("forearm.R", "Z", 34), ("hand.L", "Z", -14), ("hand.R", "Z", 14),
+                 ("neck", "Y", 20), ("head", "Y", 25)]
+POSES["lookdown"] = [("upper_arm.L", "X", -70), ("upper_arm.R", "X", 70), ("forearm.L", "Y", -40), ("forearm.R", "Y", -40),
+                     ("chest", "Y", 14), ("neck", "Y", 24), ("head", "Y", 26)]
+HERO_POSES = ("reach", "hold", "lookdown")
 SEAT = {"sit": 0.46, "beg": 0.0}
+
+
+def hand_world(e, crowd, nm, pose, bone):
+    """world position of a bone tail of a placed collection instance"""
+    bpy.context.view_layer.update()
+    c = crowd[(nm, pose)]; rig = next(o for o in c.objects if o.type == "ARMATURE")
+    return e.matrix_world @ rig.matrix_world @ rig.pose.bones[bone].tail
 
 
 def _pose_rig(rig, pose):
@@ -1112,21 +1170,54 @@ def _pose_rig(rig, pose):
         pb = rig.pose.bones.get(bn)
         if not pb: continue
         head = rig.matrix_world @ pb.head
-        Mx = Matrix.Translation(head) @ Matrix.Rotation(R(deg + rnd.uniform(-4, 4)), 4, ax) @ Matrix.Translation(-head)
+        Mx = Matrix.Translation(head) @ Matrix.Rotation(R(deg + (0 if pose in HERO_POSES else rnd.uniform(-4, 4))), 4, ax) @ Matrix.Translation(-head)
         pb.matrix = rig.matrix_world.inverted() @ Mx @ rig.matrix_world @ pb.matrix
         bpy.context.view_layer.update()
 
 
-def _desaturate(mat, sat=0.4, val=0.8):
-    """grim Lower City: pull saturation/value out of the character textures"""
+def _desaturate(mat, sat=0.8, val=0.95):
+    """grim Lower City: desaturate CLOTHING only (skin-hue mask keeps natural skin tones) and multiply clothing by a
+    per-instance tint read from the instancing empty's custom property "tint" (Attribute node, INSTANCER)"""
     if not mat or not mat.use_nodes or mat.get("_desat"): return
     nt = mat.node_tree
     for n in list(nt.nodes):
-        if n.type == "TEX_IMAGE":
-            for lk in list(n.outputs["Color"].links):
-                hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val
-                ts = lk.to_socket; nt.links.new(n.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs[0], ts)
+        if n.type != "TEX_IMAGE" or not n.outputs["Color"].links: continue
+        def N(t, **kw):
+            x = nt.nodes.new(t)
+            for k, v in kw.items(): setattr(x, k, v)
+            return x
+        sep = N("ShaderNodeSeparateColor", mode="HSV"); nt.links.new(n.outputs["Color"], sep.inputs[0])
+        def mr(src, a, b, inv=False):
+            m = N("ShaderNodeMapRange", interpolation_type="SMOOTHSTEP"); nt.links.new(src, m.inputs[0])
+            m.inputs[1].default_value = a; m.inputs[2].default_value = b
+            m.inputs[3].default_value = 1.0 if inv else 0.0; m.inputs[4].default_value = 0.0 if inv else 1.0
+            return m.outputs[0]
+        def mul(x, y):
+            m = N("ShaderNodeMath", operation="MULTIPLY"); nt.links.new(x, m.inputs[0]); nt.links.new(y, m.inputs[1]); return m.outputs[0]
+        hue = mul(mr(sep.outputs[0], 0.1, 0.15, True), mr(sep.outputs[0], -0.02, 0.0))   # orange/peach hues
+        sk = mul(mul(hue, mr(sep.outputs[1], 0.05, 0.12)), mul(mr(sep.outputs[1], 0.7, 0.85, True), mr(sep.outputs[2], 0.18, 0.3)))
+        hs = N("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = val
+        nt.links.new(n.outputs["Color"], hs.inputs["Color"])
+        at = N("ShaderNodeAttribute", attribute_type="INSTANCER", attribute_name="tint")
+        tm = N("ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY"); tm.inputs[0].default_value = 1.0
+        nt.links.new(hs.outputs[0], tm.inputs[6]); nt.links.new(at.outputs["Color"], tm.inputs[7])
+        mx = N("ShaderNodeMix", data_type="RGBA"); nt.links.new(sk, mx.inputs[0])
+        nt.links.new(tm.outputs[2], mx.inputs[6]); nt.links.new(n.outputs["Color"], mx.inputs[7])
+        for lk in list(n.outputs["Color"].links):
+            if lk.to_node in (sep, hs, mx): continue
+            ts = lk.to_socket; nt.links.new(mx.outputs[2], ts)
     mat["_desat"] = 1
+
+
+def _sad_face(mesh):
+    kb = mesh.data.shape_keys.key_blocks if mesh and mesh.data.shape_keys else {}
+    for k, v in (("sad", 0.75), ("brows_down", 0.55), ("smile", 0.0), ("mouth_wide", 0.0), ("jaw_open", 0.0)):
+        if k in kb: kb[k].value = v
+
+
+MARA_COATS = [(0.55, 0.62, 0.78), (0.72, 0.55, 0.45), (0.5, 0.6, 0.5)]
+TINTS = [(1, 1, 1), (0.88, 0.9, 0.95), (1.0, 0.9, 0.78), (0.8, 0.85, 0.78), (0.9, 0.85, 0.8), (0.78, 0.8, 0.84), (1.0, 0.95, 0.9),
+         (0.7, 0.72, 0.7), (0.92, 0.85, 0.75), (0.85, 0.78, 0.7)]
 
 
 def load_crowd(names, poses=("walk", "carry", "huddle", "stand", "haggle", "sit", "beg")):
@@ -1144,7 +1235,8 @@ def load_crowd(names, poses=("walk", "carry", "huddle", "stand", "haggle", "sit"
         mesh = next((o for o in base.objects if o.type == "MESH"), None)
         for o in base.objects:
             for sl in getattr(o, "material_slots", []):
-                _desaturate(sl.material, 0.35 if nm not in ("baker", "butcher", "officer") else 0.6, 0.78)
+                _desaturate(sl.material, 0.72 if nm not in ("baker", "butcher", "officer") else 0.85, 0.92)
+        _sad_face(mesh)
         out[nm] = (rig, mesh, base, src)
     bpy.context.view_layer.update()
     return out
@@ -1161,7 +1253,7 @@ def variant(crowd, nm, pose):
     m2 = mesh.copy(); c.objects.link(m2); m2.parent = r2
     for md in m2.modifiers:
         if md.type == "ARMATURE": md.object = r2
-    if not any(md.type == "DECIMATE" for md in m2.modifiers):     # background extras: 25% tris keeps the set under ~4 GB
+    if pose not in HERO_POSES and not any(md.type == "DECIMATE" for md in m2.modifiers):     # background extras: 25% tris keeps the set under ~4 GB
         dm = m2.modifiers.new("lod", "DECIMATE"); dm.ratio = 0.25
     _pose_rig(r2, pose)
     crowd[key] = c
@@ -1177,12 +1269,13 @@ def finish_crowd(crowd):
     if lc: lc.exclude = True
 
 
-def place(coll, crowd, nm, loc, rz, s=1.0, pose="walk"):
+def place(coll, crowd, nm, loc, rz, s=1.0, pose="walk", tint=None):
     c = variant(crowd, nm, pose)
     if c is None: return None
     e = bpy.data.objects.new(f"X_{nm}_{pose}_{len(coll.objects):03d}", None); coll.objects.link(e)
     e.instance_type = "COLLECTION"; e.instance_collection = c
     e.location = Vector(loc) + Vector((0, 0, SEAT.get(pose, 0.0) * 0)); e.rotation_euler = (0, 0, R(rz)); e.scale = (s, s, s)
+    e["tint"] = tint if tint else (TINTS[0] if nm == "officer" else rnd.choice(MARA_COATS) if nm == "mara" else rnd.choice(TINTS[1:]))
     return e
 
 
@@ -1284,22 +1377,19 @@ def build():
     B["sidewalk"].box((SW + 1.5, 73.2, 0.0), (3, 5.4, 0.3))
     for k in range(3):
         WALL_LIGHTS.append((Vector((SW + 3 + k * 1.5, 73.2, 3.0 + k)), 30, (0.6, 0.35, 1.0)))
-    for (y, z) in ((19.5, 9.5), (47.0, 12.5), (63.0, 7.6), (88.0, 11.0), (101.0, 15.0)):
+    for (y, z) in ((19.5, 9.5), (47.0, 12.5), (63.0, 7.6)):
         walkway(B, y, z)
-    stair(B, -1, 40.0, 12.5); stair(B, 1, 54.5, 7.6, 2); stair(B, 1, 89.0, 11.0)
+    stair(B, -1, 40.0, 12.5); stair(B, 1, 54.5, 7.6, 2); pass
     for side in (-1, 1):
         pipes_along(B, side, -3, 110, 5.2 + (0.6 if side > 0 else 0), 0.12)
     for y in (33.5, 80.0):
         B["rust"].cyl((0, y, 6.4), 0.22, 2 * SW, (0, 90, 0), seg=12)
     # cross block at the end, with an arch
     tenement(B, -1, 112, 8, 0, 6); tenement(B, 1, 112, 8, 0, 7)
-    B["brick2"].box((0, 118, 15), (10, 6, 14))
+    B["brick2"].box((0, 118, 9.5), (10, 6, 3))       # low lintel only: the gap above shows the cliff + Upper City (030)
     for k in range(9):
         a = math.pi * k / 8
         B["stone"].box((-3.2 * math.cos(a), 114.9, 6 + 2.4 * math.sin(a)), (0.7, 0.4, 0.6), (0, math.degrees(a) - 90, 0))
-    for f in range(3):
-        for i in range(4):
-            B["win_warm2" if rnd.random() < 0.45 else "win_dark"].box((-3.6 + i * 2.4, 114.95, 11 + f * 3.2), (1.0, 0.04, 1.5))
 
     hero += factory_gate(B, Cp, M)
     scrap_shelter(B, 1, 9.5)
@@ -1335,16 +1425,29 @@ def build():
     for nm, b in list(B.items()):
         b.finish(f"Set_{nm}", M[nm], Cs)
 
-    crowd = load_crowd(["baker", "butcher", "crowd_a", "crowd_c", "crowd_d", "pedestrian", "officer"])
-    place(Cx, crowd, "baker", W(-1, 31.6, -1.1, 0.0), 0, pose="stand")
-    place(Cx, crowd, "butcher", W(1, 16.5, -1.0, 0.0), 180, pose="haggle")
-    ex = ["crowd_a", "crowd_c", "crowd_d", "pedestrian"]
+    crowd = load_crowd(["baker", "butcher", "crowd_a", "crowd_b", "crowd_c", "crowd_d", "pedestrian", "waiter", "officer", "mara", "elias"])
+    place(Cx, crowd, "baker", W(-1, 31.6, -1.1, 0.0), 0, pose="lookdown", tint=(1, 1, 1))
+    if COIN_HAND:                                         # 080: Mara's hand placing the coin row (body behind CAM_080)
+        tgt = COIN_HAND[0] + Vector((0, 0, 0.035))
+        e_ = place(Cx, crowd, "mara", (0, 0, 0), 180, 1.06, "reach", tint=(0.55, 0.62, 0.78))
+        if e_: e_.location = tgt - hand_world(e_, crowd, "mara", "reach", "hand.R")
+    if BIRD:                                              # 040: Elias's hands holding the scrap bird over the bench edge
+        e_ = place(Cx, crowd, "elias", (0, 0, 0), 0, 1.0, "hold", tint=(1, 1, 1))
+        if e_:
+            mid = (hand_world(e_, crowd, "elias", "hold", "hand.L") + hand_world(e_, crowd, "elias", "hold", "hand.R")) / 2
+            e_.location = BIRD[0] - mid + Vector((0.07, 0, -0.045))    # hands cradle the belly, under the wings
+    place(Cx, crowd, "butcher", W(1, 16.5, -1.0, 0.0), 180, pose="haggle", tint=(1, 1, 1))
+    ex = ["crowd_a", "crowd_b", "crowd_c", "crowd_d", "pedestrian", "waiter", "baker", "butcher", "mara"]
+    def pick(y):                                          # no clone of the hero baker/butcher near their own stalls
+        nm_ = rnd.choice(ex)
+        if (nm_ == "butcher" and abs(y - 16.5) < 14) or (nm_ == "baker" and abs(y - 31.6) < 14): nm_ = "crowd_b"
+        return nm_
     def free(x, y): return not any((Vector((x, y)) - Vector(c[:2])).length < 4.5 for c in CAM_POS)
     for k in range(34):                                   # tired workers trudging (mostly away from the gate), some hauling sacks
         y = rnd.uniform(-1, 70); x = rnd.uniform(-ROAD + 0.4, ROAD - 0.4)
         if (abs(y - 50) < 3.5 and x < 1.0) or not free(x, y): continue
         pose = rnd.choice(("carry", "carry", "walk", "walk", "walk", "huddle"))
-        e_ = place(Cx, crowd, rnd.choice(ex), (x, y, 0.0), rnd.choice((90, 90, 90, -90)) + rnd.uniform(-25, 25), rnd.uniform(0.94, 1.03), pose)
+        e_ = place(Cx, crowd, pick(y), (x, y, 0.0), rnd.choice((90, 90, 90, -90)) + rnd.uniform(-25, 25), rnd.uniform(0.92, 1.06), pose)
         if pose == "carry" and e_:
             sk = Batch(); sk.sphere(Vector((x, y, 1.15)) + Matrix.Rotation(e_.rotation_euler.z, 3, "Z") @ Vector((0.32, 0, 0)), 0.22, (1.0, 0.8, 0.7), seg=8, rings=5)
             sk.finish(f"CarrySack{k}", bpy.data.materials["Burlap"], Cx)
@@ -1354,18 +1457,25 @@ def build():
         p = W(side, y, rnd.choice((1.0, 2.9)), 0.15)
         if not free(p.x, p.y): continue
         pose = rnd.choice(("huddle", "huddle", "haggle", "stand"))
-        place(Cx, crowd, rnd.choice(ex), p, (180 if side < 0 else 0) + rnd.uniform(-40, 40), rnd.uniform(0.94, 1.02), pose)
+        place(Cx, crowd, pick(y), p, (180 if side < 0 else 0) + rnd.uniform(-40, 40), rnd.uniform(0.92, 1.06), pose)
     for k in range(7):                                    # beggars / sitters against the walls and on steps
         side = rnd.choice((-1, 1)); y = rnd.uniform(2, 100)
         if side < 0 and 25 < y < 35: continue
         p = W(side, y, 0.45, 0.15)
         if not free(p.x, p.y): continue
-        place(Cx, crowd, rnd.choice(ex), p, (0 if side < 0 else 180) + rnd.uniform(-20, 20), 0.97, rnd.choice(("beg", "sit")))
+        place(Cx, crowd, pick(y), p, (0 if side < 0 else 180) + rnd.uniform(-20, 20), 0.97, rnd.choice(("beg", "sit")))
     for k in range(7):                                    # the queue under the sign: heads down, no shadows
-        e_ = place(Cx, crowd, ex[k % 4], W(1, 71.8 - k * 0.85, 0.9 + rnd.uniform(-0.15, 0.15), 0.15), 90 + rnd.uniform(-10, 10), 0.97, "stand")
+        e_ = place(Cx, crowd, ex[k % len(ex)], W(1, 71.8 - k * 0.85, 0.9 + rnd.uniform(-0.15, 0.15), 0.15), 90 + rnd.uniform(-10, 10), 0.97, "stand")
         if e_: e_.visible_shadow = False; e_["shadowless"] = True
     place(Cx, crowd, "officer", W(1, 68.8, 2.9, 0.0), 300, 1.0, "stand")       # guard watching the queue
     place(Cx, crowd, "officer", (-2.0, -2.5, 0.0), 60, 1.0, "stand")            # guard at the foundry gate
+    if COACH_SEAT:                                        # 110: coachman hunched on the box seat, reins in hand
+        sp, fw = COACH_SEAT
+        e_ = place(Cx, crowd, "pedestrian", (0, 0, 0), math.degrees(math.atan2(fw.y, fw.x)), 1.0, "sit", tint=(0.62, 0.6, 0.56))
+        if e_:
+            kn = (hand_world(e_, crowd, "pedestrian", "sit", "thigh.L") + hand_world(e_, crowd, "pedestrian", "sit", "thigh.R")) / 2
+            hip = Vector((0, 0, 0)) + (kn - fw * 0.0)
+            e_.location = Vector((sp.x, sp.y, sp.z)) - Vector((0, 0, kn.z + 0.16)) - fw * 0.3
     finish_crowd(crowd)
 
     world = bpy.data.worlds.new("LowerNight"); sc.world = world; world.use_nodes = True
@@ -1413,14 +1523,14 @@ def build():
     rain(Ca, M, [(-SW, SW, -8, 112, 0, 18, 6000), (-1.8, 4.5, 64, 80, 0, 6, 400), (-4.6, -2.4, 27, 30, 0, 3.5, 200)])
 
     cams = {
-        "030": camera("CAM_030", 28, (0.8, -10.5, 4.0), (-0.3, 22, 5.2)),
-        "040": camera("CAM_040", 50, W(1, 9.5, 1.3, 1.25), W(1, 9.5, 1.15, 0.64)),
+        "030": camera("CAM_030", 24, (0.8, -10.5, 2.4), (-0.3, 22, 7.6)),
+        "040": camera("CAM_040", 70, W(1, 9.15, 0.45, 0.78), W(1, 9.5, 1.5, 0.69), 4.0),
         "050": camera("CAM_050", 85, W(1, 9.0, 1.6, 1.9), (0.0, 19, 1.4), 2.0),
         "060": camera("CAM_060", 24, (2.2, 10.6, 1.6), (-0.6, 40, 8.5)),
-        "070": camera("CAM_070", 85, W(-1, 28.3, -2.2, 1.35), W(-1, 28.0, 1.4, 1.15), 4.0),
-        "080": camera("CAM_080", 35, W(-1, 30.72, 0.32, COUNTER_Z + 0.14), W(-1, 31.45, -0.3, COUNTER_Z + 0.1), 4.0),
+        "070": camera("CAM_070", 85, W(-1, 28.3, -2.2, 1.35), W(-1, 28.0, 1.4, 1.15), 11.0),
+        "080": camera("CAM_080", 32, (-4.3, 31.78, 1.34), (-5.38, 31.2, 1.12), 5.6),
         "090": camera("CAM_090", 35, W(-1, 33.55, 0.95, 1.1), W(-1, 31.5, -1.1, 1.45), 4.0),
-        "100": camera("CAM_100", 85, W(-1, 33.2, -0.4, 1.5), (-1.0, 28.5, 1.55), 2.0),
+        "100": camera("CAM_100", 85, W(-1, 33.2, -0.4, 1.5), (-1.0, 28.5, 1.55), 8.0),
         "110": camera("CAM_110", 35, (2.0, 41.0, 0.45), (-0.4, 49, 1.4)),
         "120": camera("CAM_120", 35, (0.6, 61.0, 1.6), (4.6, 73.0, 3.4)),
         "490": camera("CAM_490", 28, W(-1, 52.0, 0.2, 5.0), (0.5, 30, 1.0)),

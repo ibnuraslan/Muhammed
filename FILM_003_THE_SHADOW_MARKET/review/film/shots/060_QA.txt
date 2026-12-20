@@ -1,0 +1,38 @@
+SHOT 060 v2 - QA self-review (test pass: 8 full-size frames, 1/11/21/31/41/51/61/71; final: frame 5 checked)
+
+Animation changes v1 -> v2
+- Butcher: keyed acting with ease curves. Slow rise and extra cock of the cleaver (anticipation, 0.10-0.40 s),
+  accelerating slam into the block at 0.46 s with a body squash and chest lean, a rebound and settle,
+  the left arm cocked back and then flung at the customer on "rob-be-ry" with overshoot, a cleaver jab,
+  a head shake, then fists to hips (follow-through). Jaw comes from the take3 RMS envelope at the edit offset of 0.25 s.
+  He now holds a cleaver prop (bone-parented to hand.R). There is a 2-frame camera jolt on the slam.
+- Customer (new rig): flinches back at the slam, raises both hands, then argues back palms-up with a head shake.
+- Mara + Elias: the held hands now swing forward and back on the step rhythm. Elias's step is bouncier (bob 1.7).
+  His head gawks left, snaps right to the slam (startle hop, brows up, mouth O), holds, then glances up at his mum.
+  Mara looks toward the shout a beat after him, with her chest counter-turning on the swing.
+- Crowd: the carry-pose bug is fixed. Every frozen "carry" instance and every CarrySack is hidden, and the ones in
+  view are replaced by walkers with a normal arm swing (carry_ok=False). No arm sticks out sideways any more.
+  Haggling extras now gesture in accented beats (fast in, ease out) with alternating hands, head nods on the beat
+  and chest leans, instead of a metronome sine. Standing and huddled extras add a spine sway.
+
+Checklist
+1 Interpenetration: FAIL in the test pass, partly fixed. The customer stands close to the stall front and is partly
+  hidden by a foreground crate. There is no person-through-person contact in the checked frames. The walkers are
+  procedural and paths can still cross in the deep background.
+2 Hand-in-hand: the hands are solved with IK to one shared point every frame (Mara arm_dirs L and Elias arm_dirs R),
+  so the contact is held while the arms swing.
+3 Foot sliding: plants come from analytic leg IK, with the stance foot fixed. The butcher's legs are re-solved under
+  the squash and rise, so his feet stay planted.
+4 Extras: walkers get random speed, phase, tiredness and head look. The posed variants are still shared per variant rig
+  (a known limit: instances of the same variant move in sync).
+5 Butcher readability: FAIL in v1 framing, fixed. The v1 camera sat about 2 m behind Mara, so her back filled the
+  frame and the butcher was a sliver. The camera is now pulled back (y 7.4 to 9.0, z 1.85) and the look target
+  moved, so the pair is mid-left and the butcher is clear on the right with his cleaver silhouetted against the wall.
+6 Silhouettes: the cleaver raise and the arm throw read against the brick wall. A foreground awning roof at the lower
+  right covers a little of the stall front (accepted).
+7 Lighting and skin: unchanged set lighting. Skin reads warm under the stall lamps and the extras are desaturated as before.
+8 Framing: fixed (see 5).
+
+Render: 1280x720 output. EEVEE on lavapipe (CPU Vulkan) was about 50 s per frame, so the final was rendered at
+70% (896x504), 2 TAA samples and 12 volumetric samples, then lanczos-upscaled to 1280x720.
+It is on twos, 72 frames at 24 fps (3.0 s).

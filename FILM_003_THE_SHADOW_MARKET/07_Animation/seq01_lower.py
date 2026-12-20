@@ -54,7 +54,7 @@ def render_setup(sc, shot, samples=8, pct=100):
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720; sc.render.resolution_percentage = pct
     e = sc.eevee
     e.taa_render_samples = samples
-    try: e.volumetric_samples = 24
+    try: e.volumetric_samples = int(os.environ.get('VOLSAMP', '24'))
     except Exception: pass
     try: e.shadow_pool_size = "1024"
     except Exception: pass
@@ -222,7 +222,7 @@ def in_view(cam, p, margin=0.15, maxd=80):
     return co.z > 0 and co.z < maxd and -margin < co.x < 1 + margin and -margin < co.y < 1 + margin
 
 
-def replace_static_walkers(crowd, cams, frs, maxd=70, maxn=26, exclude=()):
+def replace_static_walkers(crowd, cams, frs, maxd=70, maxn=26, exclude=(), carry_ok=True):
     """every frozen mid-stride extra seen by the shot camera(s) becomes a walking extra on the same line"""
     sacks = [o for o in bpy.data.objects if o.name.startswith("CarrySack")]
     n = 0
@@ -242,7 +242,7 @@ def replace_static_walkers(crowd, cams, frs, maxd=70, maxn=26, exclude=()):
         sp = rnd.uniform(0.95, 1.25)
         back = sp * len(frs) * A.STEP / FPS * 0.5
         start = p - Vector((math.cos(hd), math.sin(hd), 0)) * back
-        crowd.walker(nm, start, hd, frs, speed=sp, tired=rnd.uniform(0.2, 0.5), carry=(pose == "carry"), scale=o.scale.x)
+        crowd.walker(nm, start, hd, frs, speed=sp, tired=rnd.uniform(0.2, 0.5), carry=(pose == "carry" and carry_ok), scale=o.scale.x)
         n += 1
     print("walkers", n)
 
@@ -260,9 +260,21 @@ def animate_idle_extras(frs):
                 t = T(f) + ph
                 rots = {"chest": ("X", 1.5 * math.sin(t * 2 * math.pi / 3.4)), "head": ("Z", 6 * math.sin(t * 2 * math.pi / 5.1))}
                 if pose == "haggle":
-                    rots["forearm.R"] = ("X", 18 * math.sin(t * 2 * math.pi / 1.3))
-                    rots["upper_arm.R"] = ("Z", 10 * math.sin(t * 2 * math.pi / 2.6))
-                    rots["head"] = ("Z", 10 * math.sin(t * 2 * math.pi / 1.9))
+                    # haggling beats: quick accent then ease back (not a metronome sine), head nods on the beat,
+                    # the other hand comes up on alternate beats (palm-up 'come on!'), chest leans into the argument
+                    per = 1.15 + 0.4 * ((ph * 7) % 1)
+                    bt = (t % per) / per; k = int(t // per)
+                    acc = (1 - (1 - min(1, bt / 0.18)) ** 3) * (1 - A.smooth((bt - 0.35) / 0.6))
+                    sgn = 1 if k % 2 else -0.6
+                    rots["forearm.R"] = ("X", 34 * acc * sgn + 6 * math.sin(t * 5.1))
+                    rots["upper_arm.R"] = ("X", 16 * acc)
+                    rots["head"] = ("X", 10 * acc * (1 if k % 3 else -1))
+                    rots["chest"] = ("X", 5 * acc + 1.5 * math.sin(t * 2 * math.pi / 3.4))
+                    if k % 2 == 0:
+                        rots["forearm.L"] = ("X", 40 * acc)
+                        rots["upper_arm.L"] = ("X", 14 * acc)
+                elif pose in ("stand", "huddle"):
+                    rots["spine"] = ("Z", 3 * math.sin(t * 2 * math.pi / 2.7))
                 for bn, (ax, deg) in rots.items():
                     pb = o.pose.bones.get(bn)
                     if not pb: continue
@@ -616,55 +628,210 @@ def mara_pos_at(start, stop_t, speed):
     return Vector(start) + Vector((0, -_x, 0))
 
 
+def ease_keys(keys, t, default=None):
+    """keyed acting: keys = [(time, {bone: dir}, ease)], ease in 'io' (in-out), 'o' (snap out, fast start), 'i' (accelerate in).
+    Bone directions are lerped and normalised between the two surrounding keys -> clean arcs + held poses."""
+    if t <= keys[0][0]: return dict(keys[0][1])
+    for (t0, k0, _), (t1, k1, e) in zip(keys, keys[1:]):
+        if t <= t1:
+            u = (t - t0) / max(1e-6, t1 - t0)
+            if e == "o": u = 1 - (1 - u) ** 3
+            elif e == "i": u = u ** 2.2
+            else: u = A.smooth(u)
+            out = {}
+            for bn in set(k0) | set(k1):
+                va = Vector(k0.get(bn, k1.get(bn))); vb = Vector(k1.get(bn, k0.get(bn)))
+                if isinstance(va, Vector) and len(va) == 3 and bn[0] != "@":
+                    out[bn] = va.normalized().lerp(vb.normalized(), u)
+                else:
+                    out[bn] = va.lerp(vb, u)
+            return out
+    return dict(keys[-1][1])
+
+
+def ease_val(keys, t):
+    """scalar channel [(time, value, ease)] with the same easing as ease_keys"""
+    if t <= keys[0][0]: return keys[0][1]
+    for (t0, v0, _), (t1, v1, e) in zip(keys, keys[1:]):
+        if t <= t1:
+            u = (t - t0) / max(1e-6, t1 - t0)
+            if e == "o": u = 1 - (1 - u) ** 3
+            elif e == "i": u = u ** 2.2
+            else: u = A.smooth(u)
+            return v0 + (v1 - v0) * u
+    return keys[-1][1]
+
+
+def cleaver(R_):
+    """small cleaver prop in the butcher's right hand (bone-parented, blade below the fist)"""
+    import bmesh
+    iron = bpy.data.materials.get("iron") or bpy.data.materials.get("Iron")
+    wood = bpy.data.materials.get("planks") or bpy.data.materials.get("wood")
+    objs = []
+    for nm, size, off, mat in (("CleaverBlade", (0.012, 0.20, 0.11), (0.0, 0.10, -0.07), iron),
+                               ("CleaverHandle", (0.028, 0.11, 0.03), (0.0, -0.03, 0.0), wood)):
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+        me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free()
+        if mat: me.materials.append(mat)
+        o = bpy.data.objects.new(nm, me); coll("Heroes").objects.link(o)
+        o.parent = R_.ob; o.parent_type = "BONE"; o.parent_bone = "hand.R"
+        o.scale = size; o.location = (off[0], off[1] - R_.len["hand.R"] * 0.5, off[2])
+        objs.append(o)
+    return objs
+
+
 def shot_060(sc, test):
-    """WS pan: mother and son weave through the crowded market; the Butcher shouts 'That's robbery!' at a customer."""
-    frs = frames("060")
+    """WS pan: Mara and Elias walk hand in hand into the market crowd, Elias swinging their arms and gawking; extras
+    haggle; the Butcher winds up, slams his cleaver into the block and roars 'That's robbery!' at a customer."""
+    frs = frames("060"); N = nframes("060")
     cam = bpy.data.objects["CAM_060"]; sc.camera = cam
+    # carry-pose bug: the frozen 'carry' extras stick an arm out sideways -> hide every one (and its sack); the ones the
+    # camera sees are replaced by walking extras with a natural arm swing
+    for (o, nm, pose) in static_instances():
+        if pose == "carry":
+            o.hide_render = True; o.hide_viewport = True
+            for s_ in bpy.data.objects:
+                if s_.name.startswith("CarrySack") and (s_.location.xy - o.location.xy).length < 0.7:
+                    s_.hide_render = True; s_.hide_viewport = True
+    for s_ in bpy.data.objects:
+        if s_.name.startswith("CarrySack"): s_.hide_render = True; s_.hide_viewport = True
     crowd = Crowd()
-    replace_static_walkers(crowd, [cam], frs, maxd=60, maxn=22)
+    for (o, nm, pose) in static_instances():         # let replace_static_walkers treat hidden carry poses as walkers too
+        if pose == "carry" and in_view(cam, o.location + Vector((0, 0, 1.0)), 0.3, 60):
+            o.hide_render = False
+    replace_static_walkers(crowd, [cam], frs, maxd=60, maxn=22, carry_ok=False)
     for k in range(10):
         crowd.walker(rnd.choice(list(crowd.src)), (rnd.uniform(-3, 3), rnd.uniform(16, 40), 0), R(rnd.choice((90, -90)) + rnd.uniform(-10, 10)),
-                     frs, speed=rnd.uniform(1.0, 1.3), tired=0.4, carry=rnd.random() < 0.3)
+                     frs, speed=rnd.uniform(1.0, 1.3), tired=0.3, carry=False, look=rnd.uniform(-15, 15))
+
+    # ---------------- Mara + Elias, hand in hand
     mara = hero("mara", 1024, (0.7, 0.85)); el = hero("elias", 1024)
     m0 = Vector((0.9, 12.6, 0)); hd = 92
     place(mara, m0, hd); place(el, m0 + Vector((-0.42, 0.0, 0)), hd)
+    m_speed = 1.05
+    m_period = 2 * (0.36 * mara.H) / m_speed
+    # Elias's head: gawks left at the stalls, SNAPS right to the butcher's slam (startle), holds, then glances up at mum
+    el_look = [(0.0, 10, "io"), (0.15, 4, "io"), (0.42, -38, "io"), (0.46, -38, "io"), (0.56, 52, "o"), (0.66, 45, "io"),
+               (1.5, 40, "io"), (1.75, 46, "io"), (2.2, 8, "io"), (2.45, -12, "o"), (2.7, -8, "io"), (3.1, -10, "io")]
+    el_nod = [(0.0, 0, "io"), (0.42, -4, "io"), (0.56, -14, "o"), (0.8, -6, "io"), (2.2, 0, "io"), (2.45, -18, "o"), (3.1, -15, "io")]
     for f in frs:
         t = T(f)
-        Pm, xm = A.walk_pose(mara, t, speed=1.05, tired=0.45, arm_amp=0.6)
-        Pe, xe = A.walk_pose(el, t, speed=1.05, stride=0.45 * el.H, tired=0.0, arm_amp=0.8, look=20 * math.sin(t * 2))
-        # holding hands: Mara's left hand meets Elias's right hand between them
+        Pm, xm = A.walk_pose(mara, t, speed=m_speed, tired=0.4, arm_amp=0.7, look=8 * math.sin(t * 1.7 + 0.5))
+        # Elias: shorter legs -> takes quicker, bouncier steps to keep up (same ground speed)
+        Pe, xe = A.walk_pose(el, t, speed=m_speed, stride=0.42 * el.H, tired=0.0, arm_amp=1.2, bob=1.7, look=ease_val(el_look, t))
+        startle = A.smooth((t - 0.44) / 0.06) * (1 - A.smooth((t - 0.75) / 0.35))
+        Pe["head"] = [Pe["head"], ("nod", ease_val(el_nod, t))]
+        Pe["chest"] = [Pe["chest"], ("lean", -7 * startle), ("turn", ease_val(el_look, t) * 0.25)]
+        Pe["@root"] = Vector(Pe["@root"]) + Vector((0, 0, 0.025 * startle))       # little hop of surprise
+        # the held hands: Elias swings them big, forward/back on his step rhythm (lags Mara's swing -> follow-through)
+        ph = 2 * math.pi * t / m_period
+        swing = math.sin(ph) * (1 - 0.6 * startle)
         el_off = to_local(mara, el.ob.matrix_world @ Vector((0, 0, 0)))
-        hand_pt = Vector((xm + 0.12, el_off.y * 0.55, 0.62))
+        hand_pt = Vector((xm + 0.10 + 0.22 * swing, el_off.y * 0.55, 0.64 + 0.07 * swing * swing + 0.03 * math.sin(2 * ph)))
         sh = mara.posed_point(Pm, "upper_arm.L")
         Pm.update(mara.arm_dirs("L", sh, hand_pt, pole=Vector((-0.5, 0.3, -1))))
+        Pm["chest"] = [Pm["chest"], ("turn", 4 * swing), ("lean", 3 * startle)]
         hp_e = to_local(el, mara.ob.matrix_world @ hand_pt)
         she = el.posed_point(Pe, "upper_arm.R")
         Pe.update(el.arm_dirs("R", she, hp_e, pole=Vector((-0.5, -0.3, -1))))
-        mara.key(Pm, f, blink_face(t, [1.2])); el.key(Pe, f, blink_face(t, [0.6, 2.4]))
+        # Mara glances toward the shout a beat later than her son, tightens her grip (lean in), then looks ahead
+        mlook = 30 * A.smooth((t - 0.62) / 0.25) * (1 - A.smooth((t - 1.7) / 0.4))
+        Pm["head"] = [Pm["head"], ("turn", -mlook)]
+        el.key(Pe, f, blink_face(t, [0.38, 2.0], {"brows_up": 0.25 + 0.7 * startle + 0.3 * A.smooth((t - 2.3) / 0.2),
+                                                   "mouth_O": 0.5 * startle, "jaw_open": 0.3 * startle, "smile": 0.35 * (1 - startle)}))
+        mara.key(Pm, f, blink_face(t, [1.05, 2.6], {"brows_down": 0.3 * A.smooth((t - 0.7) / 0.2), "sad": 0.2}))
     mara.finish(); el.finish()
-    # Butcher: animated rig replaces the posed one, shouting at a customer with a cleaver-arm gesture
+
+    # ---------------- Butcher: wind-up, cleaver SLAM, 'That's robbery!' with a big arm throw, follow-through
     bu_loc = W(1, 16.5, -1.0, 0.0)
     hide_near(bu_loc, 0.6)
     bu = hero("butcher", 1024, (0.6, 0.78))
     place(bu, bu_loc, 180)
+    cleaver(bu)
     env = A.audio_env(os.path.join(DLG, "060_butcher_take3.mp3"))
-    l0 = 0.25
+    l0 = 0.25          # edit places the line at 0.25 s: 'That's' ~0.45 s, 'rob-be-ry' ~0.75-1.45 s
+    REST = {"upper_arm.R": (0.35, -0.35, -1), "forearm.R": (1, -0.15, -0.15), "hand.R": (1, 0, -0.3),
+            "upper_arm.L": (0.3, 0.35, -1), "forearm.L": (1, 0.1, -0.2), "hand.L": (1, 0.05, -0.4)}
+    UP = {"upper_arm.R": (0.0, -0.55, 1), "forearm.R": (-0.6, -0.2, 0.6), "hand.R": (-0.9, 0, 0.2),
+          "upper_arm.L": (0.5, 0.45, -0.6), "forearm.L": (1, 0.15, 0.1), "hand.L": (1, 0.1, 0)}
+    UP2 = {"upper_arm.R": (-0.15, -0.5, 1), "forearm.R": (-0.8, -0.2, 0.45), "hand.R": (-1, 0, 0),
+           "upper_arm.L": (0.55, 0.45, -0.55), "forearm.L": (1, 0.15, 0.15), "hand.L": (1, 0.1, 0)}
+    SLAM = {"upper_arm.R": (0.85, -0.3, -0.55), "forearm.R": (0.75, -0.05, -0.75), "hand.R": (0.6, 0, -0.9),
+            "upper_arm.L": (0.55, 0.4, -0.5), "forearm.L": (1, 0.0, -0.3), "hand.L": (1, 0, -0.5)}
+    BOUNCE = {"upper_arm.R": (0.8, -0.3, -0.45), "forearm.R": (0.85, -0.05, -0.5), "hand.R": (0.8, 0, -0.6),
+              "upper_arm.L": (0.5, 0.4, -0.55), "forearm.L": (1, 0.0, -0.3), "hand.L": (1, 0, -0.5)}
+    THROW_A = {"upper_arm.R": (0.75, -0.35, -0.5), "forearm.R": (0.9, -0.1, -0.35), "hand.R": (0.9, 0, -0.5),
+               "upper_arm.L": (0.2, 0.9, 0.1), "forearm.L": (-0.2, 0.6, 0.9), "hand.L": (-0.3, 0.3, 1)}       # cock it back
+    THROW = {"upper_arm.R": (0.75, -0.35, -0.5), "forearm.R": (0.9, -0.1, -0.3), "hand.R": (0.9, 0, -0.4),
+             "upper_arm.L": (0.9, 0.35, 0.55), "forearm.L": (1, 0.1, 0.45), "hand.L": (1, 0.0, 0.25)}         # flung at customer
+    THROW_O = {"upper_arm.R": (0.75, -0.35, -0.5), "forearm.R": (0.9, -0.1, -0.3), "hand.R": (0.9, 0, -0.4),
+               "upper_arm.L": (0.95, 0.3, 0.35), "forearm.L": (1, 0.05, 0.2), "hand.L": (1, -0.05, 0.05)}      # overshoot
+    POINT = {"upper_arm.R": (0.9, -0.2, 0.05), "forearm.R": (1, 0.05, 0.15), "hand.R": (1, 0.05, 0.1),
+             "upper_arm.L": (0.2, 0.6, -0.7), "forearm.L": (0.6, -0.2, 0.0), "hand.L": (0.3, -0.5, -0.2)}     # cleaver jab, fist on hip
+    AKIMBO = {"upper_arm.R": (0.45, -0.4, -0.85), "forearm.R": (0.9, -0.1, -0.2), "hand.R": (0.9, 0, -0.4),
+              "upper_arm.L": (-0.15, 0.6, -0.75), "forearm.L": (0.55, -0.35, -0.1), "hand.L": (0.3, -0.6, -0.3)}
+    arm_keys = [(0.0, REST, "io"), (0.10, REST, "io"), (0.34, UP, "io"), (0.40, UP2, "io"),      # anticipation: slow rise + extra cock
+                (0.46, SLAM, "i"),                                                            # SLAM (accelerating down)
+                (0.54, BOUNCE, "o"), (0.62, SLAM, "io"),                                       # rebound + settle on the block
+                (0.80, THROW_A, "io"), (0.98, THROW, "o"), (1.12, THROW_O, "io"), (1.40, THROW, "io"),   # 'rob-be-ry!'
+                (1.75, POINT, "io"), (1.86, POINT, "io"), (2.05, dict(POINT, **{"upper_arm.R": (0.95, -0.2, -0.05)}), "o"),
+                (2.2, POINT, "io"), (2.55, AKIMBO, "io"), (3.2, AKIMBO, "io")]
+    lean = [(0.0, 4, "io"), (0.10, 4, "io"), (0.40, -12, "io"), (0.46, 22, "i"), (0.54, 16, "o"), (0.62, 19, "io"),
+            (0.80, 6, "io"), (0.98, 20, "o"), (1.4, 16, "io"), (1.86, 18, "io"), (2.05, 23, "o"), (2.55, 6, "io"), (3.2, 4, "io")]
+    rootz = [(0.0, 0.0, "io"), (0.34, 0.03, "io"), (0.46, -0.05, "i"), (0.56, -0.015, "o"), (0.8, -0.02, "io"), (1.0, -0.035, "o"),
+             (1.6, -0.02, "io"), (2.6, -0.01, "io"), (3.2, -0.005, "io")]
+    turn = [(0.0, -6, "io"), (0.4, 14, "io"), (0.46, -6, "i"), (0.8, 18, "io"), (1.0, -16, "o"), (1.6, -10, "io"), (2.05, -14, "o"), (2.6, -2, "io"), (3.2, 0, "io")]
     for f in frs:
         t = T(f)
-        P = A.stand_pose(bu, t, tired=0.0, breathe=1.5)
-        g = math.sin(max(0, t - l0) * 2 * math.pi * 1.4) * (1 if l0 < t < l0 + 1.8 else 0.2)
-        P["upper_arm.R"] = (0.7, -0.6, 0.1 + 0.25 * g); P["forearm.R"] = (0.6, 0.1, 0.8 + 0.3 * g); P["hand.R"] = (0.5, 0, 1)
-        P["upper_arm.L"] = (0.3, 0.3, -1); P["forearm.L"] = (0.8, 0.0, -0.2)
-        P["chest"] = [P["chest"], ("lean", 8 + 6 * A.jaw_at(env, t, FPS, l0))]
-        P["head"] = [P["head"], ("nod", -8 * A.jaw_at(env, t, FPS, l0)), ("turn", 10 * math.sin(t * 3))]
-        bu.key(P, f, face_mix(lipsync(env, t, l0), {"brows_down": 0.9}))
+        P = A.stand_pose(bu, t, tired=0.0, breathe=2.2)
+        P.update(ease_keys(arm_keys, t))
+        j = A.jaw_at(env, t, FPS, l0)
+        P["@root"] = Vector(P["@root"]) + Vector((0, 0, ease_val(rootz, t) * bu.H))
+        for s in "LR":                     # re-solve legs for the squash / rise so the feet stay planted
+            hip = bu.hipj[s] + P["@root"]; P.update(bu.leg_dirs(s, hip, bu.ankle[s].copy()))
+        P["chest"] = [P["chest"], ("lean", ease_val(lean, t) + 4 * j), ("turn", ease_val(turn, t))]
+        hshake = 9 * math.sin((t - 2.2) * 2 * math.pi * 2.4) * A.smooth((t - 2.2) / 0.2) * (1 - A.smooth((t - 2.9) / 0.2))
+        P["head"] = [P["head"], ("nod", -10 * j - 6 * A.smooth((t - 0.4) / 0.06) * (1 - A.smooth((t - 0.7) / 0.2))),
+                     ("turn", -0.5 * ease_val(turn, t) + hshake)]
+        P["neck"] = [P["neck"], ("nod", 6 * j)]
+        rage = A.smooth((t - 0.3) / 0.15)
+        bu.key(P, f, face_mix(lipsync(env, t, l0), {"brows_down": 0.5 + 0.5 * rage, "mouth_wide": 0.25 * rage,
+                                                    "blink_L": A.blinks(t, [0.44, 2.4], 0.12), "blink_R": A.blinks(t, [0.44, 2.4], 0.12)}))
     bu.finish()
-    # camera pan following the pair up the street
-    for f in (1, nframes("060")):
+
+    # ---------------- the customer: flinches at the slam, then argues back (palms up, head shaking)
+    try:
+        cu, _m = crowd.make("crowd_c" if "crowd_c" in crowd.src else list(crowd.src)[0], W(1, 16.65, 0.15, 0.0), 0.0)
+        cu_lean = [(0.0, 8, "io"), (0.44, 8, "io"), (0.5, -16, "o"), (0.8, -8, "io"), (1.5, -6, "io"), (1.9, 10, "io"), (2.3, 6, "io"), (3.2, 8, "io")]
+        PL = {"upper_arm.L": (0.2, 0.3, -1), "forearm.L": (0.8, 0.2, -0.4), "upper_arm.R": (0.2, -0.3, -1), "forearm.R": (0.8, -0.2, -0.4)}
+        FL = {"upper_arm.L": (0.5, 0.5, -0.4), "forearm.L": (0.3, 0.2, 0.9), "upper_arm.R": (0.5, -0.5, -0.4), "forearm.R": (0.3, -0.2, 0.9)}
+        AR = {"upper_arm.L": (0.5, 0.6, -0.6), "forearm.L": (0.9, 0.5, 0.1), "upper_arm.R": (0.5, -0.6, -0.6), "forearm.R": (0.9, -0.5, 0.1)}
+        AR2 = {"upper_arm.L": (0.4, 0.7, -0.5), "forearm.L": (0.8, 0.7, 0.3), "upper_arm.R": (0.4, -0.7, -0.5), "forearm.R": (0.8, -0.7, 0.3)}
+        ck = [(0.0, PL, "io"), (0.44, PL, "io"), (0.52, FL, "o"), (0.9, FL, "io"), (1.4, PL, "io"), (1.7, AR, "io"), (1.9, AR2, "o"),
+              (2.15, AR, "io"), (2.4, AR2, "io"), (2.7, AR, "io"), (3.2, PL, "io")]
+        for f in frs:
+            t = T(f)
+            P = A.stand_pose(cu, t, tired=0.2, breathe=1.5, weight=math.sin(t * 1.3))
+            P.update(ease_keys(ck, t))
+            for s in "LR":
+                P[f"hand.{s}"] = P[f"forearm.{s}"]
+            P["@root"] = Vector(P["@root"]) + Vector((-0.06 * A.smooth((t - 0.44) / 0.1), 0, 0))
+            P["chest"] = [P["chest"], ("lean", ease_val(cu_lean, t))]
+            P["head"] = [P["head"], ("turn", 12 * math.sin((t - 1.6) * 2 * math.pi * 1.7) * A.smooth((t - 1.6) / 0.2)), ("nod", -8 * A.smooth((t - 0.45) / 0.08))]
+            cu.key(P, f)
+        cu.finish()
+    except Exception as ex:
+        print("customer skipped", ex)
+
+    # ---------------- camera: eased pan following the pair, a tiny jolt on the slam
+    def look_at_t(t):
+        u = A.smooth(t / 3.0) * 0.7 + 0.3 * t / 3.0
+        return Vector((1.2 + 0.9 * u, 40, 6.0)).lerp(m0 + Vector((0.6, 3.2 * u + 3, 0.9)), 0.62)
+    for f in range(1, N + 1, 2):
         t = T(f)
-        key_cam(cam, f, Vector((2.2, 10.6, 1.6)), Vector((-0.6 + 0.9 * t / 3, 40, 8.5 - 5.5 * 0)).lerp(m0 + Vector((0, 3.2 * t / 3 + 3, 1.0)), 0.55))
-    for fc in A.iter_fcurves(cam.animation_data.action):
-        for kp in fc.keyframe_points: kp.interpolation = "BEZIER"
+        jolt = 0.035 * math.sin((t - 0.46) * 60) * math.exp(-max(0, t - 0.46) * 12) if t > 0.46 else 0.0
+        key_cam(cam, f, Vector((2.6 + 0.3 * A.smooth(t / 3), 7.4 + 1.6 * A.smooth(t / 3), 1.85 + jolt)), look_at_t(t))   # v2: pulled back -> pair mid-frame, butcher readable
+    A.set_constant(cam)
 
 
 def shot_070(sc, test):
