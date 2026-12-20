@@ -294,3 +294,6 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 ## 07:28 UTC — status
 - limb_check + clip_scan re-check on the fixed build: clip_scan 14 spans → 2 single frames (1123, 2497); limb_check ARMBACK 196 → 6 frames. The worst ARMBODY (LEAD S14 turn 3621–3645, G2 5337) came from on-the-spot turns not moving the arms; `Actor.turn` now carries the arms. That build changes 133 more frames (3573–3667, 5143–5263, 5299–5345) → prev15, queued after prev14.
 - prev14: 731/1,382 frames. Done ≈08:15, prev15 ≈08:25, then assemble + watch + full_cut_v2 ≈08:50 UTC.
+
+## 07:57 UTC — status
+- prev14: 1,151/1,382 (13.8 frames/min with 2 processes). Done ≈08:15; prev15 (133 frames) ≈08:25; full_cut_v2 ≈08:50 UTC.
