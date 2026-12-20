@@ -285,9 +285,9 @@ def warm_paint(mesh, shadow=(0.52, 0.38, 0.37), mid=(0.88, 0.76, 0.72)):
     for sl in mesh.material_slots:
         m = sl.material
         if not m or not m.use_nodes or m.get("_warm"): continue
-        for nm, col in (("Mix", shadow), ("Mix.001", mid)):
-            n = m.node_tree.nodes.get(nm)
-            if n and n.type == "MIX" and n.blend_type == "MULTIPLY":
+        for nm, col, bt in (("Mix", shadow, "MULTIPLY"), ("Mix.001", mid, "MULTIPLY"), ("Mix.017", (0.2, 0.06, 0.045), "MIX")):
+            n = m.node_tree.nodes.get(nm)       # Mix.017 = open-mouth mask colour (was a purple-black)
+            if n and n.type == "MIX" and n.blend_type == bt:
                 next(i for i in n.inputs if i.identifier == "B_Color").default_value = (*col, 1.0)
         m["_warm"] = 1
 
