@@ -104,13 +104,13 @@ def views():
     except OSError:
         F = f = ImageFont.load_default()
     S = Image.new("RGB", (W * 5 + 40, Hh + 130), (236, 233, 226)); d = ImageDraw.Draw(S)
-    d.text((20, 16), "FILM_004  HOLLOW BEAST v4 (locked beast_v3img + story details)  -  crouched 23 m (~30 m standing); boy = Rowan 1.5 m",
+    d.text((20, 16), "FILM_004  HOLLOW BEAST v8 (locked beast_v3img + story details, eye placed at the user mark, new eye shader)  -  crouched 23 m (~30 m standing); boy = Rowan 1.5 m",
            fill=(20, 20, 20), font=F)
     for i, (n, p) in enumerate(shots):
         S.paste(Image.open(p).convert("RGB"), (20 + i * W, 60))
         d.text((24 + i * W, 60 + Hh + 10), {"front": "front (ortho)", "three_quarter": "3/4 low (Rowan at its hand)",
                                            "side": "side (ortho)", "face": "face close-up, eyes at full glow", "details": "right wrist: crest shackle (bandage: claw of this hand, see 3/4)"}[n], fill=(20, 20, 20), font=f)
-    out = os.path.join(REV, "beast_v4.png"); S.save(out); print("SHEET", out)
+    out = os.path.join(REV, os.environ.get("BEAST_SHEET", "beast_v8.png")); S.save(out); print("SHEET", out)
 
 
 # ----------------------------------------------------------------------------- poses

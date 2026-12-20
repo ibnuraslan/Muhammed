@@ -50,3 +50,29 @@ the crest is the first one in the project that matches the spec. The rig is a BL
 eyes and small arm moves; not production-ready for stand / reach / lower-hand. Next: manual weight paint of the arms,
 drape split into its own cloth-sim or helper-bone rig, finger bones for the palm beats, reposition the chain stubs,
 darker iron material.
+
+=== v5 (director note: eyes mismatched) - review/beast_v5.png ===
+v4 placed the eyes relative to world +X, but the skull is turned/asymmetric, so one eye landed on the side of the skull and
+the other on the forehead. v5 measures the skull's own frame (forward = skull back -> snout tip, centre line = median of
+the dome) and places both eyes at the same height (0.575 H), one per side, where a forward-outward ray (40 deg) hits the
+skull surface; each eye is recessed into a dark socket under a sunken brow ridge, size 0.010 H (was 0.012). Lid bones and
+lid shells follow the new eye axes; eye_glow unchanged. Everything else in the design is untouched.
+Tool: tools/fix_beast_eyes.py patches final/beast.blend in place (build_beast.py contains the same code for rebuilds).
+First v5 pass had flat pale "cartoon eyebrow" brows sticking out of the silhouette - sunk, narrowed and darkened.
+
+=== v6 (user note: eyes still on the forehead, should be on the sides) - review/beast_v6.png ===
+The v5 rays came in 40 deg off the skull's forward axis, which put the eyes on the front/forehead of the dome. v6 uses 75 deg
+(almost lateral) at height 0.565 H: one eye on each side of the skull, facing outward-forward, same height, recessed under
+the brow ridge. Both still read in the front view (on the dome's left/right edges) and clearly in side and 3/4.
+Parameters: EYE_ANGLE / EYE_Z env vars in build_beast.eye_frames (defaults 75 / 0.565); patch with tools/fix_beast_eyes.py.
+
+=== v7/v8 (user notes on the v6 face close-up) - review/beast_v8.png ===
+* Placement: the user marked where the wrong (creature-right, -Y) eye belongs on the v6 face close-up. The mark was mapped
+  onto the skull by rebuilding the v6 face camera, matching the screenshot to it with the two visible eyes (the phone
+  screenshot was scaled 2.59 x horizontally, 2.24 x vertically) and ray-casting through the marked pixel:
+  hit (10.80, -1.68, 12.53) m, surface normal ~ +X. The eye now sits there (EYE_R_MARK in build_beast.py); the other
+  eye (+Y) is unchanged as the user said it was right. Honest note: from straight ahead the two eyes are not level
+  (the marked one is ~0.5 m lower and further onto the front of the skull) - easy to adjust if wanted.
+* Eye quality: new emissive eye shader - white-hot core -> amber -> orange -> deep-red rim, fibrous iris streaks,
+  dark vertical slit pupil; glossy clear cornea with a highlight; a small warm point light in each socket spills glow
+  onto the brow/skull. Glow, cornea light and socket light all scale with head.eye_glow (gentle = 0.25).
