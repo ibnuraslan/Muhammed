@@ -1,0 +1,438 @@
+"""FILM_004 Hollow Beast v4: locked Tripo beast_v3img (model 01a290f2-a06f-7856-b13a-fc6e18399d18) + story kitbash + rig.
+
+    blender -b -P FILM_004_THE_MONSTER_BEYOND_THE_WALL/02_Characters/tools/build_beast.py
+Out: 02_Characters/final/beast.blend (+ final/textures/beast_albedo_scarred.png)
+
+Shape and pose of the Tripo model are kept exactly (no sculpt changes). Added:
+  * glowing eyes (the model's dome head has no eyes): emissive orbs in dark sockets; strength driven by the rig
+    property  beast_rig.pose.bones["head"]["eye_glow"]  (1 = menacing, ~0.25 = gentle)
+  * eyelids: shell meshes on bones lid.L / lid.R (rotate X to close)
+  * heavy broken iron shackles on both wrists with chain stubs, embossed with the ORIGINAL crest (closed two-leaf gate
+    under a half sun with seven rays) - rigid, parented to the hand bones
+  * an old cloth bandage round one finger of the left hand (parented to hand.L)
+  * moss clumps + small leaf plants on up-facing shoulder/back surfaces (joined into the skinned body, so they deform)
+  * old scars painted into the albedo (UV-space strokes on arms, chest and back)
+Scale: crouched bbox 23 m = ~30 m when standing (leg + spine + head chain measured on the mesh, x1.3).
+Rig: root, hips, spine, chest, neck, head, jaw, lid.L/R, shoulder/upper_arm/forearm/hand.L|R, thigh/shin/foot/toe.L|R.
+Joints measured on the mesh (unit-height slices, see REPORT_v4); weights = FILM_003 voxel-proxy diffusion.
+Facing +X, left = +Y?  NOTE: this model's anatomical left arm is on -Y (it faces +X), so .L = -Y here... see JOINTS.
+"""
+import os, sys, math
+os.environ.setdefault("PAINT_VERSION", "1")
+import numpy as np
+import bpy, bmesh
+from mathutils import Vector, Matrix
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FILM = os.path.dirname(os.path.dirname(HERE))
+REPO = os.path.dirname(FILM)
+F3 = os.path.join(REPO, "FILM_003_THE_SHADOW_MARKET", "tools")
+sys.path.insert(0, F3); sys.path.insert(0, os.path.join(F3, "final"))
+import build_character as B  # noqa: E402
+
+RAW = os.path.join(FILM, "02_Characters", "raw")
+FINAL = os.path.join(FILM, "02_Characters", "final")
+TEX = os.path.join(FINAL, "textures")
+GLB = os.path.join(RAW, "beast_v3img_4k.glb")
+H = 23.0          # crouched bbox height (m)
+RNG = np.random.default_rng(4)
+
+# Joints in UNIT space (bbox height 1, bbox-centred x/y, feet z=0), measured on slices of the mesh.
+# The creature faces +X. Its RIGHT side is -Y (viewer's left in the front view), so .R = -Y, .L = +Y
+# (same convention as FILM_003: facing +X, left = +Y).
+J = {
+    "root": (-0.05, 0.0, 0.0), "hips": (-0.14, 0.0, 0.45), "spine": (-0.08, 0.0, 0.66), "chest": (0.00, 0.0, 0.74),
+    "neck": (0.12, -0.03, 0.66), "head": (0.30, -0.06, 0.58), "snout": (0.46, -0.08, 0.54),
+    "jaw": (0.31, -0.06, 0.52), "jaw_tip": (0.44, -0.07, 0.42),
+    # right arm (-Y): wrist thinnest slice at z 0.16-0.20
+    "clav.R": (0.02, -0.08, 0.70), "shoulder.R": (0.07, -0.29, 0.64), "elbow.R": (0.10, -0.45, 0.42),
+    "wrist.R": (0.137, -0.394, 0.17), "tip.R": (0.25, -0.38, 0.03),
+    # left arm (+Y)
+    "clav.L": (0.02, 0.08, 0.70), "shoulder.L": (0.07, 0.28, 0.65), "elbow.L": (0.07, 0.40, 0.45),
+    "wrist.L": (0.035, 0.38, 0.22), "tip.L": (0.06, 0.47, 0.03),
+    # legs (crouched, under the drape)
+    "hip.R": (-0.12, -0.14, 0.42), "knee.R": (0.14, -0.26, 0.36), "ankle.R": (0.02, -0.26, 0.08), "toe.R": (0.12, -0.26, 0.0),
+    "hip.L": (-0.12, 0.14, 0.42), "knee.L": (0.10, 0.13, 0.34), "ankle.L": (0.0, 0.26, 0.08), "toe.L": (0.10, 0.26, 0.0),
+}
+WRIST_R = {"R": 0.026, "L": 0.036}      # wrist radius (unit) from slices
+EYES = {"R": (0.445, -0.105, 0.575), "L": (0.445, -0.035, 0.575)}
+EYE_R = 0.012
+
+
+def P(*a):
+    print("[beast]", *a, flush=True)
+
+
+def U(p):
+    return Vector(p) * H
+
+
+# ----------------------------------------------------------------------------- materials
+def mat(name, col, rough=0.7, metal=0.0, emit=None, noise=None):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*col, 1)
+    b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal
+    if noise:   # colour variation (rust, moss)
+        tx = nt.nodes.new("ShaderNodeTexNoise"); tx.inputs["Scale"].default_value = noise[0]
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = (*noise[1], 1); ramp.color_ramp.elements[1].color = (*noise[2], 1)
+        nt.links.new(tx.outputs["Fac"], ramp.inputs["Fac"]); nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    if emit:
+        b.inputs["Emission Color"].default_value = (*emit, 1); b.inputs["Emission Strength"].default_value = 8.0
+    return m
+
+
+# ----------------------------------------------------------------------------- import / normalise
+def load():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=GLB)
+    meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+    for o in [o for o in bpy.data.objects if o.type != "MESH"]:
+        bpy.data.objects.remove(o)
+    ob = meshes[0]
+    bpy.context.view_layer.objects.active = ob; ob.select_set(True)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    me = ob.data
+    co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+    lo, hi = co.min(0), co.max(0); k = H / (hi[2] - lo[2]); c = (lo + hi) / 2
+    co = (co - [c[0], c[1], lo[2]]) * k
+    me.vertices.foreach_set("co", co.ravel()); me.update()
+    ob.name = "beast"; me.name = "beast_mesh"
+    P("loaded", len(me.vertices), "verts; extent", np.round(co.max(0) - co.min(0), 2))
+    return ob
+
+
+def decimate(ob, target=400000):
+    n = len(ob.data.polygons)
+    if n > target:
+        md = ob.modifiers.new("dec", "DECIMATE"); md.ratio = target / n
+        bpy.context.view_layer.objects.active = ob
+        bpy.ops.object.modifier_apply(modifier=md.name)
+    P("faces", len(ob.data.polygons))
+
+
+# ----------------------------------------------------------------------------- scars (albedo edit)
+def scars(ob):
+    from PIL import Image, ImageDraw
+    m0 = ob.data.materials[0]
+    tn = next(n for n in m0.node_tree.nodes if n.bl_idname == "ShaderNodeTexImage")
+    img = tn.image; w, h = img.size
+    a = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(a); a = a.reshape(h, w, 4)
+    pil = Image.fromarray((np.clip(a[::-1, :, :3], 0, 1) * 255).astype(np.uint8))
+    d = ImageDraw.Draw(pil)
+    me = ob.data
+    uv = me.uv_layers.active.data
+    uvs = np.empty(len(uv) * 2, np.float32); uv.foreach_get("uv", uvs); uvs = uvs.reshape(-1, 2)
+    pc = np.empty(len(me.polygons) * 3); me.polygons.foreach_get("center", pc); pc = pc.reshape(-1, 3)
+    pn = np.empty(len(me.polygons) * 3); me.polygons.foreach_get("normal", pn); pn = pn.reshape(-1, 3)
+    # candidate faces: forearms/upper arms (near the arm bones), chest front, upper back
+    cand = []
+    for s in "RL":
+        A, Bv = np.array(U(J["shoulder." + s])), np.array(U(J["wrist." + s]))
+        dv = Bv - A; t = np.clip(((pc - A) @ dv) / (dv @ dv), 0, 1)
+        dist = np.linalg.norm(pc - (A + t[:, None] * dv), axis=1)
+        cand.append(np.nonzero(dist < 1.6)[0])
+    chest = np.nonzero((pc[:, 0] > 1.0) & (pc[:, 2] > 12) & (pc[:, 2] < 16.5) & (np.abs(pc[:, 1]) < 4) & (pn[:, 0] > 0.3))[0]
+    back = np.nonzero((pc[:, 2] > 17) & (pn[:, 2] > 0.4))[0]
+    pool = np.concatenate(cand + [chest, back])
+    n = 0
+    for fi in RNG.choice(pool, size=min(40, len(pool)), replace=False):
+        p = me.polygons[int(fi)]
+        u0 = uvs[p.loop_indices[0]]
+        x, y = u0[0] * w, (1 - u0[1]) * h
+        L = RNG.uniform(0.012, 0.035) * w
+        ang = RNG.uniform(0, math.pi)
+        pts = []
+        for i in range(9):
+            t = i / 8.0
+            jit = RNG.normal(0, 0.06 * L)
+            pts.append((x + math.cos(ang) * L * (t - 0.5) - math.sin(ang) * jit,
+                        y + math.sin(ang) * L * (t - 0.5) + math.cos(ang) * jit))
+        wid = max(2, int(0.0016 * w))
+        d.line(pts, fill=(150, 140, 135), width=wid * 3)        # pale healed rim
+        d.line(pts, fill=(70, 38, 40), width=wid)               # dark scar core
+        n += 1
+    out = np.asarray(pil).astype(np.float32) / 255
+    a[::-1, :, :3] = out
+    os.makedirs(TEX, exist_ok=True)
+    im2 = bpy.data.images.new("beast_albedo_scarred", w, h, alpha=False)
+    im2.pixels.foreach_set(a.ravel()); im2.filepath_raw = os.path.join(TEX, "beast_albedo_scarred.png")
+    im2.file_format = "PNG"; im2.save()
+    tn.image = im2
+    P("scars painted:", n)
+
+
+# ----------------------------------------------------------------------------- moss + plants (joined into body)
+def moss(ob):
+    me = ob.data
+    pc = np.empty(len(me.polygons) * 3); me.polygons.foreach_get("center", pc); pc = pc.reshape(-1, 3)
+    pn = np.empty(len(me.polygons) * 3); me.polygons.foreach_get("normal", pn); pn = pn.reshape(-1, 3)
+    ar = np.empty(len(me.polygons)); me.polygons.foreach_get("area", ar)
+    ok = (pn[:, 2] > 0.55) & (pc[:, 2] > 0.55 * H) & (pc[:, 0] < 0.3 * H)        # up-facing shoulders / back, not the head
+    idx = np.nonzero(ok)[0]
+    w_ = ar[idx] / ar[idx].sum()
+    bm = bmesh.new()
+    mo = mat("moss", (0.07, 0.11, 0.04), 0.95, noise=(5.0, (0.04, 0.06, 0.03), (0.13, 0.17, 0.06)))
+    lf = mat("leaf", (0.08, 0.14, 0.05), 0.85)
+    ob.data.materials.append(mo); ob.data.materials.append(lf)
+    mi_moss = len(ob.data.materials) - 2; mi_leaf = mi_moss + 1
+    picks = RNG.choice(idx, size=900, p=w_)
+    for k, fi in enumerate(picks):
+        c = Vector(pc[fi]); nrm = Vector(pn[fi])
+        r = RNG.uniform(0.08, 0.26)
+        q = nrm.to_track_quat("Z", "Y")
+        if k % 12 == 11:   # small leaf plant: 3 crossed blades
+            for b_ in range(3):
+                rot = q @ Matrix.Rotation(b_ * 2.1 + RNG.uniform(-0.3, 0.3), 4, "Z").to_quaternion()
+                hgt = RNG.uniform(0.3, 0.7)
+                vs = [bm.verts.new(c + rot @ Vector(v)) for v in
+                      ((-0.06, 0, 0), (0.06, 0, 0), (0.09, 0.02, hgt * 0.6), (0.0, 0.05, hgt), (-0.09, 0.02, hgt * 0.6))]
+                f = bm.faces.new(vs); f.material_index = mi_leaf
+        else:            # moss clump: squashed icosphere
+            res = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
+            M = Matrix.Translation(c + nrm * r * 0.15) @ q.to_matrix().to_4x4() @ Matrix.Diagonal((1.0, RNG.uniform(0.7, 1.3), 0.18, 1))
+            bmesh.ops.transform(bm, matrix=M, verts=res["verts"])
+            for f in {f for v in res["verts"] for f in v.link_faces}:
+                f.material_index = mi_moss
+    mm = bpy.data.meshes.new("moss_tmp"); bm.to_mesh(mm); bm.free()
+    mob = bpy.data.objects.new("moss_tmp", mm); bpy.context.scene.collection.objects.link(mob)
+    for m in ob.data.materials:
+        mm.materials.append(m)
+    bpy.ops.object.select_all(action="DESELECT")
+    mob.select_set(True); ob.select_set(True); bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.join()
+    P("moss: %d clumps/plants on %d candidate faces" % (len(picks), len(idx)))
+
+
+# ----------------------------------------------------------------------------- crest + shackles + chains + bandage
+def crest_mesh(bm, M, r, mi):
+    """the film's ORIGINAL crest in relief: disc, closed two-leaf gate (two leaves + arch), half sun with 7 rays."""
+    def box(cx, cy, sx, sy, sz):
+        res = bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.transform(bm, matrix=M @ Matrix.Translation((cx * r, cy * r, sz * r / 2)) @ Matrix.Diagonal((sx * r, sy * r, sz * r, 1)),
+                            verts=res["verts"])
+        for f in {f for v in res["verts"] for f in v.link_faces}:
+            f.material_index = mi
+    res = bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=r, radius2=r * 0.95, depth=r * 0.12)
+    bmesh.ops.transform(bm, matrix=M @ Matrix.Translation((0, 0, r * 0.06)), verts=res["verts"])
+    for f in {f for v in res["verts"] for f in v.link_faces}:
+        f.material_index = mi
+    for sx in (-1, 1):                                  # two closed gate leaves with a centre seam
+        box(sx * 0.17, -0.22, 0.32, 0.55, 0.26)
+    box(0, 0.08, 0.72, 0.08, 0.26)                     # lintel / arch line
+    res = bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=r * 0.22, radius2=r * 0.22, depth=r * 0.22)  # sun disc
+    bmesh.ops.transform(bm, matrix=M @ Matrix.Translation((0, r * 0.22, r * 0.2)), verts=res["verts"])
+    for f in {f for v in res["verts"] for f in v.link_faces}:
+        f.material_index = mi
+    for i in range(7):                                  # seven straight rays over the upper half
+        a = math.radians(10 + i * 160 / 6)
+        cx, cy = math.cos(a) * 0.5, 0.22 + math.sin(a) * 0.5 * 0.9
+        res = bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.transform(bm, matrix=M @ Matrix.Translation((cx * r, cy * r, r * 0.13)) @ Matrix.Rotation(a, 4, "Z")
+                            @ Matrix.Diagonal((0.26 * r, 0.06 * r, 0.24 * r, 1)), verts=res["verts"])
+        for f in {f for v in res["verts"] for f in v.link_faces}:
+            f.material_index = mi
+
+
+def shackle(side, rig):
+    """heavy broken iron cuff round the wrist + crest plate + 3 dangling chain links (last one broken)."""
+    wr = Vector(J["wrist." + side]) * H; el = Vector(J["elbow." + side]) * H
+    axis = (wr - el).normalized()
+    r = WRIST_R[side] * H * 1.3
+    bm = bmesh.new()
+    iron = bpy.data.materials.get("iron") or mat("iron", (0.07, 0.06, 0.05), 0.7, 0.7, noise=(7.0, (0.05, 0.045, 0.04), (0.24, 0.11, 0.05)))
+    q = axis.to_track_quat("Z", "Y")
+    base = Matrix.Translation(wr + axis * (-0.15 * r)) @ q.to_matrix().to_4x4()
+    # cuff: thick open band (gap = broken), as a lathed ring
+    res = bmesh.ops.create_cone(bm, cap_ends=False, segments=40, radius1=r * 1.12, radius2=r * 1.12, depth=r * 1.3)
+    inner = bmesh.ops.create_cone(bm, cap_ends=False, segments=40, radius1=r * 0.98, radius2=r * 0.98, depth=r * 1.3)
+    bmesh.ops.transform(bm, matrix=base, verts=res["verts"] + inner["verts"])
+    for e in [e for e in bm.edges if e.is_boundary]:
+        pass
+    # rims (torus-like) so the cuff reads heavy
+    for zz in (-0.65, 0.65):
+        tor = bmesh.ops.create_cone(bm, cap_ends=True, segments=40, radius1=r * 1.16, radius2=r * 1.16, depth=r * 0.12)
+        bmesh.ops.transform(bm, matrix=base @ Matrix.Translation((0, 0, zz * r)), verts=tor["verts"])
+    # crest plate on the outer side (facing away from the body centre, y sign) tilted to face outward/forward
+    out = Vector((0.55, -1.0 if side == "R" else 1.0, 0.2)).normalized()
+    side_dir = (out - axis * out.dot(axis)).normalized()
+    pc = wr + axis * (-0.15 * r) + side_dir * r * 1.14
+    Mq = side_dir.to_track_quat("Z", "Y").to_matrix().to_4x4()
+    crest_mesh(bm, Matrix.Translation(pc) @ Mq, r * 0.85, 0)
+    # chain stubs hanging down from the cuff bottom
+    hang = wr + axis * (-0.15 * r) - Vector((0, 0, 1)) * r * 0.9 + Vector((0.3, 0, 0)) * r
+    link_r = r * 0.36
+    for i in range(3):
+        tor = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=link_r, radius2=link_r, depth=link_r * 0.35)
+        rot = Matrix.Rotation(math.radians(90 if i % 2 else 0), 4, "Z") @ Matrix.Rotation(math.radians(90), 4, "X")
+        bmesh.ops.transform(bm, matrix=Matrix.Translation(hang - Vector((0, 0, 1)) * i * link_r * 1.5) @ rot
+                            @ Matrix.Diagonal((1.0, 1.6 if i < 2 else 1.2, 1.0, 1)), verts=tor["verts"])
+    me = bpy.data.meshes.new("shackle." + side); bm.to_mesh(me); bm.free()
+    me.materials.append(iron)
+    ob = bpy.data.objects.new("beast_shackle." + side, me); bpy.context.scene.collection.objects.link(ob)
+    for p in me.polygons:
+        p.use_smooth = True
+    bone_parent(ob, rig, "forearm." + side)
+    P("shackle", side, "r=%.2f m" % r)
+    return ob
+
+
+def bandage(ob_body, rig):
+    """old grey-beige cloth wrapped round one claw-finger of the right hand (-Y)."""
+    V = B.world_co(ob_body)
+    # right hand finger tips: verts near ground, in front of the wrist
+    wr = Vector(J["wrist.R"]) * H
+    sel = (V[:, 2] < 0.05 * H) & (V[:, 0] > wr.x + 0.06 * H) & (np.abs(V[:, 1] - wr.y) < 0.06 * H)
+    tipv = V[sel]
+    if len(tipv) < 10:
+        P("bandage: no finger verts found"); return None
+    tip = tipv[np.argmax(tipv[:, 0])]
+    seg = V[(np.linalg.norm(V - tip, axis=1) < 0.06 * H)]
+    c = seg.mean(0)
+    u, s_, vt = np.linalg.svd(seg - c, full_matrices=False)
+    ax = Vector(vt[0]); ax = ax if ax.dot(Vector(tip - c)) > 0 else -ax
+    centre = Vector(c) - ax * 0.015 * H
+    rr = float(np.percentile(np.linalg.norm(np.cross(seg - np.array(centre), np.array(ax)), axis=1), 45)) * 1.05 + 0.02
+    bm = bmesh.new()
+    cloth = mat("bandage_cloth", (0.42, 0.39, 0.33), 0.95, noise=(40.0, (0.30, 0.28, 0.23), (0.50, 0.47, 0.40)))
+    q = ax.to_track_quat("Z", "Y").to_matrix().to_4x4()
+    for i in range(5):   # overlapping wraps, slightly tilted
+        res = bmesh.ops.create_cone(bm, cap_ends=False, segments=24, radius1=rr * (1.05 + 0.03 * (i % 2)),
+                                    radius2=rr * (1.02 + 0.03 * (i % 2)), depth=rr * 0.7)
+        bmesh.ops.transform(bm, matrix=Matrix.Translation(centre + ax * (i - 2) * rr * 0.5) @ q
+                            @ Matrix.Rotation(math.radians(12 * (1 if i % 2 else -1)), 4, "X"), verts=res["verts"])
+    # loose hanging end
+    vs = [bm.verts.new(centre + Vector(v)) for v in ((0, rr, 0), (0.25, rr * 1.1, -0.1), (0.3, rr * 1.0, -0.9), (0.05, rr * 0.9, -0.8))]
+    bm.faces.new(vs)
+    me = bpy.data.meshes.new("bandage"); bm.to_mesh(me); bm.free(); me.materials.append(cloth)
+    ob = bpy.data.objects.new("beast_bandage", me); bpy.context.scene.collection.objects.link(ob)
+    bone_parent(ob, rig, "hand.R")
+    P("bandage on right-hand finger at", np.round(np.array(centre), 2), "r=%.2f" % rr)
+    return ob
+
+
+def eyes(rig):
+    """emissive eyes in dark sockets + lid shells; glow driven by head bone props."""
+    obs = []
+    eye_m = mat("beast_eye", (1.0, 0.55, 0.18), 0.3, emit=(1.0, 0.55, 0.18))
+    sock_m = mat("beast_socket", (0.02, 0.015, 0.015), 0.9)
+    lid_m = mat("beast_lid", (0.42, 0.44, 0.47), 0.6)
+    # drivers: emission strength = 30 * eye_glow ; colour toward warm-gold with eye_warm
+    nt = eye_m.node_tree; b = nt.nodes["Principled BSDF"]
+    fc = b.inputs["Emission Strength"].driver_add("default_value"); d = fc.driver; d.type = "SCRIPTED"
+    d.expression = "1.4 * g"
+    v = d.variables.new(); v.name = "g"; v.type = "SINGLE_PROP"
+    v.targets[0].id = rig; v.targets[0].data_path = 'pose.bones["head"]["eye_glow"]'
+    for s, p in EYES.items():
+        c = Vector(p) * H; r = EYE_R * H
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r * 1.35, location=c - Vector((r * 0.5, 0, 0)), segments=24, ring_count=12)
+        so = bpy.context.object; so.name = "beast_socket." + s; so.data.materials.append(sock_m); so.scale.x = 0.6
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=c, segments=32, ring_count=16)
+        eo = bpy.context.object; eo.name = "beast_eye." + s; eo.data.materials.append(eye_m)
+        bpy.ops.object.shade_smooth()
+        # lid: upper hemisphere shell, parented to lid bone; open = rotated up/back
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=r * 1.12)
+        bmesh.ops.delete(bm, geom=[v_ for v_ in bm.verts if v_.co.z < -0.02 * r], context="VERTS")
+        me = bpy.data.meshes.new("lid." + s); bm.to_mesh(me); bm.free(); me.materials.append(lid_m)
+        lo = bpy.data.objects.new("beast_lid." + s, me); bpy.context.scene.collection.objects.link(lo)
+        lo.location = c
+        lo.rotation_euler = (0, math.radians(-95), 0)   # open: shell tipped back over the brow
+        for p_ in me.polygons:
+            p_.use_smooth = True
+        for o_ in (so, eo):
+            bone_parent(o_, rig, "head")
+        bone_parent(lo, rig, "lid." + s)
+        obs += [so, eo, lo]
+    return obs
+
+
+def bone_parent(ob, rig, bone):
+    mw = ob.matrix_world.copy()
+    ob.parent = rig; ob.parent_type = "BONE"; ob.parent_bone = bone
+    ob.matrix_world = mw
+
+
+# ----------------------------------------------------------------------------- rig
+BONES = [  # name, head joint, tail joint, parent
+    ("root", "root", None, None), ("hips", "hips", "spine", "root"), ("spine", "spine", "chest", "hips"),
+    ("chest", "chest", "neck", "spine"), ("neck", "neck", "head", "chest"), ("head", "head", "snout", "neck"),
+    ("jaw", "jaw", "jaw_tip", "head"),
+]
+for s in "RL":
+    BONES += [(f"shoulder.{s}", f"clav.{s}", f"shoulder.{s}", "chest"), (f"upper_arm.{s}", f"shoulder.{s}", f"elbow.{s}", f"shoulder.{s}"),
+              (f"forearm.{s}", f"elbow.{s}", f"wrist.{s}", f"upper_arm.{s}"), (f"hand.{s}", f"wrist.{s}", f"tip.{s}", f"forearm.{s}"),
+              (f"thigh.{s}", f"hip.{s}", f"knee.{s}", "hips"), (f"shin.{s}", f"knee.{s}", f"ankle.{s}", f"thigh.{s}"),
+              (f"foot.{s}", f"ankle.{s}", f"toe.{s}", f"shin.{s}")]
+
+
+def build_rig():
+    arm = bpy.data.armatures.new("beast_rig"); rig = bpy.data.objects.new("beast_rig", arm)
+    bpy.context.scene.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = arm.edit_bones
+    for nm, a, b, par in BONES:
+        e = eb.new(nm); e.head = U(J[a])
+        e.tail = U(J[b]) if b else e.head + Vector((0, 0, 2.5))
+        if par:
+            e.parent = eb[par]; e.use_connect = (e.head - eb[par].tail).length < 1e-3
+        e.align_roll(Vector((0, 0, 1)) if nm.startswith(("upper_arm", "forearm", "hand", "shoulder")) else Vector((1, 0, 0)))
+        e.use_deform = nm != "root"
+    for s, p in EYES.items():   # lid bones: pivot at the eye, pointing forward; rotate about local X to close
+        e = eb.new("lid." + s); e.head = U(p); e.tail = U(p) + Vector((0.6, 0, 0)); e.parent = eb["head"]; e.use_deform = False
+        e.align_roll(Vector((0, 0, 1)))
+    bpy.ops.object.mode_set(mode="OBJECT")
+    rig.show_in_front = True
+    pb = rig.pose.bones["head"]
+    pb["eye_glow"] = 1.0; pb.id_properties_ui("eye_glow").update(min=0.0, max=2.0, soft_min=0.0, soft_max=1.5,
+                                                               description="1 menacing, ~0.25 gentle, 0 off")
+    return rig
+
+
+def main():
+    ob = load()
+    decimate(ob, 400000)
+    scars(ob)
+    moss(ob)
+    bpy.ops.object.shade_smooth()
+    rig = build_rig()
+    # finer voxel proxy (H/260 instead of H/170) + light smoothing: in this crouch the hands touch the knees, and the
+    # coarse proxy fused arm and leg so the weights bled between them
+    os.environ["WEIGHT_SMOOTH"] = "6"
+    import inspect, textwrap
+    src = textwrap.dedent(inspect.getsource(B.skin)).replace("voxel_size = H / 170", "voxel_size = H / 260")
+    src = src.replace("40000 / max(len(prx.data.polygons), 1)", "70000 / max(len(prx.data.polygons), 1)")
+    ns = dict(B.__dict__); exec(compile(src, "skin_beast", "exec"), ns)
+    ns["skin"](ob, rig, H)
+    # jaw: keep its influence to the lower jaw region (below the mouth line, in front of the jaw pivot)
+    shackles = [shackle(s, rig) for s in "RL"]
+    band = bandage(ob, rig)
+    eye_obs = eyes(rig)
+    for m in ob.data.materials[:1]:
+        bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        bsdf.inputs["Roughness"].default_value = 0.65
+    sc = bpy.context.scene
+    col = bpy.data.collections.new("HOLLOW_BEAST"); sc.collection.children.link(col)
+    for o in [rig, ob] + shackles + [band] + eye_obs:
+        if o is None:
+            continue
+        for c in list(o.users_collection):
+            c.objects.unlink(o)
+        col.objects.link(o)
+    ob["height_crouched_m"] = H; ob["height_standing_est_m"] = 30.0; ob["facing"] = "+X"
+    for im in bpy.data.images:
+        if im.filepath_raw and im.filepath_raw.startswith(TEX):
+            im.filepath = bpy.path.relpath(im.filepath_raw, start=FINAL)
+    for im in list(bpy.data.images):
+        if im.users == 0:
+            bpy.data.images.remove(im)
+    sc.view_settings.view_transform = "Standard"
+    path = os.path.join(FINAL, "beast.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=path, compress=True, relative_remap=True)
+    P("SAVED", path, round(os.path.getsize(path) / 1e6, 1), "MB")
+
+
+if __name__ == "__main__":
+    main()

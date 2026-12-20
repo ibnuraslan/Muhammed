@@ -1,0 +1,52 @@
+FILM_004 - HOLLOW BEAST v4 (locked design) report, 2026-12-20
+Source: director-locked Tripo model 01a290f2-a06f-7856-b13a-fc6e18399d18 (beast_v3img, row 1 of review/beast_v3.png on
+claude/affectionate-volta-k95qb1), exported at 4K (raw/beast_v3img_4k.glb, gitignored). Brief relayed by the main session.
+Files: 02_Characters/final/beast.blend (+ textures/beast_albedo_scarred.png), tools/build_beast.py, tools/beast_sheet.py.
+Review: review/beast_v4.png (front, 3/4 low, side, face close-up, wrist detail; Rowan 1.5 m for scale),
+        review/final_checks/beast_poses.png (rig check).
+
+=== Shape / scale ===
+Shape and pose are the Tripo model's, untouched (only decimated 2.07M -> 400k faces). Crouched bbox = 23 m; standing height
+estimated from the mesh's own leg + spine + head chain (x1.3) = ~30 m. The 1.5 m boy is ~1/15 of the crouched height.
+
+=== Story details added in Blender ===
+  * Eyes: the model's head is an eyeless dome, so two emissive amber orbs were set into dark sockets on the dome above the
+    teeth. Glow is driven by beast_rig > pose bone "head" > custom prop "eye_glow" (1 = menacing, ~0.25 = gentle, 0 = off).
+    First passes blew out to pure white (emission 30 / 5); now 1.4 x eye_glow keeps the amber.
+  * Eyelids: shell meshes on bones lid.R / lid.L (rotate local X, negative = close).
+  * Shackles: heavy iron cuffs on both wrists (rigid, parented to the forearm bones), with the ORIGINAL crest in relief on an
+    outward plate: disc, closed two-leaf gate with seam and lintel, half sun, seven straight rays (modelled, not generated -
+    this is the first crest in the project that matches the spec). Three chain links hang under each cuff, but they sit
+    inside the arm silhouette and do not read in the sheet - need repositioning.
+    The iron material reads as rusted brown bronze rather than dark iron (the noise colour ramp does not show in EEVEE as
+    intended) - fix in look-dev.
+  * Bandage: grey-beige cloth wrapped round a claw of the right hand (-Y side), parented to hand.R, loose hanging end.
+    Visible in the 3/4 view; still reads a bit like a pale roll - lower its value further in look-dev.
+  * Moss + small plants: 900 flattened moss clumps / leaf clusters on up-facing shoulder and back surfaces, joined into the
+    skinned body so they deform. First pass (1600, bright green) looked like toy foliage; now dark and sparse.
+  * Old scars: 40 jagged scar strokes (dark core, pale healed rim) painted into the albedo on arms, chest and back.
+    Small at sheet scale; visible in close-ups.
+
+=== Rig ===
+Bones: root, hips, spine, chest, neck, head, jaw, lid.R/L, shoulder/upper_arm/forearm/hand.R|L, thigh/shin/foot.R|L.
+Joints measured on mesh slices (arms traced slice by slice from the claws up; wrists at the thinnest slice).
+Weights: FILM_003 voxel-proxy diffusion with a finer proxy (H/260) and light smoothing (see below).
+Pose check (crouch / stand / reach / carry / lower hand / gentle eyes) - honest result:
+  * crouch, carry, gentle-eyes: OK.
+  * stand: the upper body rises but the drape stays on the ground and stretches (its hem lies on the floor) - a standing
+    shot needs cloth simulation or a separate drape rig.
+  * reach / lower hand: the arm moves, but tendrils/webbing between arm and body stretch, and in the first build the arm and
+    knee weights bled into each other (the crouch has the hands planted right in front of the knees). Rebuilt with a finer
+    proxy (H/260) and light smoothing: NO visible improvement - large drape/tendril sheets still stretch in stand, reach and
+    lower-hand. Automatic nearest-bone weights have reached their limit on this mesh (cloak, hundreds of tendrils, limbs
+    interleaved in the crouch).
+  * No finger bones (the claws are one 'hand' bone); spines/tendrils are not separately rigged (no secondary motion).
+  For the story beats (lift a wagon, hold Rowan in the palm, lower the hand to the platform) the hand/arm region needs a
+  proper weight-paint pass and finger bones; this automated rig is a blocking rig, not final.
+
+=== Verdict ===
+Look-development of the locked design is in place (eyes, crest shackles, bandage, moss, scars) and reads at sheet scale;
+the crest is the first one in the project that matches the spec. The rig is a BLOCKING rig: fine for the crouch, head/jaw,
+eyes and small arm moves; not production-ready for stand / reach / lower-hand. Next: manual weight paint of the arms,
+drape split into its own cloth-sim or helper-bone rig, finger bones for the palm beats, reposition the chain stubs,
+darker iron material.
