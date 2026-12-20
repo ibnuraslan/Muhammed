@@ -325,3 +325,10 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
   - S12: he leans far over the desk, so mostly the top of his head is visible.
   - S21: ~2 frames of dome strut in the lens.
 - Next: 2K MP4 + packed .blend from this build.
+
+## 15:15 UTC — FINAL package = full_cut_v2 (director: v3 cancelled, "finished as it is")
+- Scripts are back at the v2 state (commit dc5652a); no v3 changes are in the package.
+- `LicensedIdentity_v101_preview_540x960.mp4` = `review/full_cut_v2.mp4` (540×960, 30 fps, 101.9 s, VO, captions).
+- `LicensedIdentity_v101_2K_1440x2560.mp4`: 2K upscale of exactly that cut (lanczos + unsharp, captions drawn after scaling), 3,056 frames, 91 MB (crf 24). Spot-checked against the 540 at 6/30/60/90 s.
+- `LicensedIdentity_v101_60fps.blend`: packed, 69 MB, built from the v2 scripts + post passes. Opens with --factory-startup, 0 unpacked images, VO packed. Full-res test frames 1700 (180 s) and 5950 (71 s) render clean.
+- SETTINGS.md (render check filled in), CREDITS.md, README.md (checks + known issues), beats.json.
