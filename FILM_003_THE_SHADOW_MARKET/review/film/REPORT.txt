@@ -86,3 +86,13 @@ QC DONE ON v1
 NOT DONE
   * seq02 (shots 110-240) was not started: this session's CPU time went into seq01 renders (~22-35 s per frame) and the
     editor/fallback loop. The pipeline (anim_lib + seq01_lower pattern + edit_seq) carries over; it needs Shadow Market staging.
+
+v2 (veyr_seq01_v2.mp4, 1920x1080, 24 fps, 46.0 s, same sound mix as v1)
+  * 040 -> render node C rebuild (jointed hands with fingers, modelled tin-can bird with paper wings) replaces the v1 mitten hands.
+  * 070 -> render node B version (same staging as v1, native 1080p, the glance up at the end lands clearly).
+  * 080 -> render node B version: real fingers; one hand holds the coins cupped, the other counts them onto the counter,
+           the last coin rolls away. Clearly better than the v1 mitten hand, so it replaces it.
+  * Conformed up to 1080p: node shots (030, 040, 050, 060, 070, 080, 090, 100) come from 1080p masters; 010 (rendered 720p)
+    and 020 (rendered 960x540) are upscaled and are visibly softer than the rest.
+  * QC: blackdetect/freezedetect clean; contact sheet veyr_seq01_v2_contact.png checked - no T-poses, no missing shots.
+  * Note on 080 sound: the coin SFX bed was timed to the v1 counting rhythm; node B's counting is similar but not frame-matched.

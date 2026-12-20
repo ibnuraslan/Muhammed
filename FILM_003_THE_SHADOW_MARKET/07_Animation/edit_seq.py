@@ -46,7 +46,7 @@ def node_frames(sid):
     mp4 = os.path.join(SHOTS_DIR, f"{sid}.mp4")
     if not os.path.exists(mp4) or os.path.getsize(mp4) < 10000: return None
     d = os.path.join(OUTD, "_node_frames", sid)
-    stamp = os.path.join(d, ".src"); key = f"{os.path.getsize(mp4)}:{os.path.getmtime(mp4)}"
+    stamp = os.path.join(d, ".src"); key = f"{os.path.getsize(mp4)}:{os.path.getmtime(mp4)}:{W}x{H}"
     if not (os.path.exists(stamp) and open(stamp).read() == key):
         shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
         subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-vf", f"fps={FPS},scale={W}:{H}:flags=lanczos", os.path.join(d, "f_%04d.png")], check=True)
@@ -141,6 +141,9 @@ def contact(video, out, cuts, total, step=0.5, cols=10, tw=256):
 def main():
     seq = sys.argv[1] if len(sys.argv) > 1 else "seq01"
     ver = sys.argv[sys.argv.index("--ver") + 1] if "--ver" in sys.argv else "v1"
+    global W, H
+    if "--res" in sys.argv:                     # e.g. --res 1920x1080 (conform up from shot movies / renders)
+        W, H = map(int, sys.argv[sys.argv.index("--res") + 1].split("x"))
     tmp = os.path.join(OUTD, f"_pic_{seq}")
     shutil.rmtree(tmp, ignore_errors=True)
     n, cuts, total = build_picture(seq, tmp)
