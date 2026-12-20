@@ -94,7 +94,7 @@ orbit(1, 240, (0, 0, 1.45), 1.25, 1.15, -38, 62, 1.3, 1.5, 30, 30, tz0=1.55, tz1
 orbit(240, 285, (0, 0, 1.45), 1.15, 1.25, 62, 95, 1.5, 1.75, 30, 28, tz0=1.55, tz1=1.6)
 bpy.context.view_layer.update()
 mon_scr = mon_b.children[0]
-screen_push(300, f1, mon_scr, 1.2, 0.32, lens=30)   # stops with the face-mesh UI readable (no screen-filling grey before the cut)
+ck(f1, (0.95, 0.08, 1.68), (0, 0, 1.6), 32)     # v3: holds on LEAD under the halo into the cut (the screen push left an empty grey frame)
 portal(L[2])
 
 # ================================================================== S2  OFFICE: THE DEAL  329-712
@@ -150,13 +150,12 @@ LEAD.hand(f1, "R", (-0.2, -0.55, DESK_TOP + 0.07), (0, -1, 0.0), (0, 0, -1), pos
 # camera: pull out of the portal monitor -> over EMP's shoulder onto LEAD -> arc to a 3/4 two-shot -> push into the tablet
 pm_scr = PORTAL_MON.children[0]; bpy.context.view_layer.update()
 pmM = pm_scr.matrix_world; pn = (pmM.to_3x3() @ Vector((0, 0, 1))).normalized()
-ck(f0, pmM.translation + pn * 0.32, pmM.translation, 30)
-ck(f0 + 30, pmM.translation + pn * 1.6 + Vector((0.6, 0, -0.1)), pmM.translation + Vector((1.0, -2.5, -0.3)), 30)
+ck(f0, (DESK.x - 1.7, DESK.y + 2.7, 1.95), (DESK.x + 0.1, DESK.y - 0.6, 1.1), 28)     # v3: opens on the whole deal (both men at the desk)
 ck(430, (DESK.x - 0.75, DESK.y + 1.6, 1.78), (DESK.x + 0.15, DESK.y - 1.0, 1.15), 32)
 ck(520, (DESK.x + 1.9, DESK.y + 0.15, 1.35), (DESK.x + 0.1, DESK.y - 0.7, 1.05), 26)
 ck(600, (DESK.x + 1.25, DESK.y + 0.65, 1.3), (DESK.x + 0.15, DESK.y - 0.85, 1.1), 30)
-ck(625, (DESK.x + 0.3, DESK.y + 0.05, 1.8), (DESK.x + 0.1, DESK.y - 0.45, 0.95), 32)   # over the desk, not through his lap
-ck(650, (DESK.x - 0.7, DESK.y - 0.62, 1.22), (DESK.x + 0.05, DESK.y - 0.18, 0.86), 35)   # his LEFT side: the pointing right arm stays out of the lens
+ck(625, (DESK.x + 1.05, DESK.y + 0.2, 1.42), (DESK.x + 0.15, DESK.y - 0.8, 1.12), 30)   # v3: his face and hands (the top-down view read as an arm and knee)
+ck(650, (DESK.x + 0.85, DESK.y - 0.3, 1.32), (DESK.x + 0.05, DESK.y - 0.2, 0.86), 35)   # his LEFT side: the pointing right arm stays out of the lens
 bpy.context.view_layer.update()
 tsM = TAB_SCR["pitch_3"].matrix_world; tn = (tsM.to_3x3() @ Vector((0, 0, 1))).normalized()
 ck(690, tsM.translation + tn * 0.45 + Vector((-0.16, 0, 0.08)), tsM.translation, 35)
@@ -199,9 +198,11 @@ LEAD.spine(1000, flex=-3, side=-4, head=(-6, -10)); LEAD.face(1000, smile=1.0, b
 LEAD.blink(f0, f1, seed=8)
 # camera: whip right from the billboard wide to the arcade window, then a lateral slide
 ck(f0 + 2, (211.6, -4.0, 0.6), (213.0, 1.6, 2.0), 22)
-ck(f0 + 14, (211.6, -1.6, 1.35), (211.3, 3.8, 1.45), 28)
+ck(f0 + 14, (210.6, -1.9, 1.35), (209.4, 2.0, 1.35), 28)     # v3: on LEAD as he walks in (he was cut off at the left edge)
+ck(940, (211.2, -1.4, 1.4), (210.5, 2.6, 1.4), 28)
 ck(975, (212.6, -0.4, 1.45), (211.0, 3.0, 1.45), 30)
-ck(f1, (213.4, -0.2, 1.4), (211.4, 3.0, 1.45), 30)
+ck(1016, (212.9, -0.3, 1.4), (211.3, 3.0, 1.45), 30)
+ck(f1, (213.4, -0.4, 1.4), (212.3, 2.85, 1.4), 28)     # v3: follows him as he walks off
 
 # ================================================================== S5  CAFE: FRIEND'S PHONE  1032-1265
 f0, f1 = L[5], L[6] - 1
@@ -220,7 +221,8 @@ LEAD.hand(1255, "R", (-0.12, -0.36, 1.22), (0.1, -0.4, 1), (0, -1, 0.2), pose="w
 LEAD.spine(1255, flex=6, head=(18, 0)); LEAD.face(1255, smile=0.8, brow=0.5)
 LEAD.blink(f0, f1, seed=9)
 cph = cafe_phone
-ck(f0 + 2, (213.6, -0.8, 1.45), (211.4, 2.6, 1.4), 28)
+ck(f0 + 2, (213.6, -0.8, 1.45), (212.4, 2.85, 1.4), 28)
+ck(1050, (214.2, -0.7, 1.45), (213.6, 2.85, 1.35), 26)
 ck(1070, (215.6, -0.9, 1.45), (215.4, 2.8, 1.3), 24)
 ck(1100, (218.3, 0.0, 1.55), (219.4, 2.3, 1.3), 30)     # wide while he arrives (he stays >= 1.5 m from the lens)
 ck(1110, (219.75, 0.75, 1.1), (219.5, 2.0, 1.2), 30)       # across the cafe table: phone screen in the foreground, LEAD's face above it

@@ -334,9 +334,10 @@ panel_grn.scale = (0.2, 0.2, 0.2); panel_grn.keyframe_insert("scale", frame=5234
 vis_obj([panel_grn], 5234, f1)
 LEAD.stand(f0, LP2, 160); LEAD.arms_side(f0)    # (no hand keys here made his arms drift out sideways: T-pose)
 # protest: he reaches toward the double on "same name", palms open, then drops his arms as the scanner verifies the double
-for f, dx in ((5050, 0.0), (5090, 0.04), (5125, 0.0)):
-    LEAD.hand(f, "R", (-0.22 + dx, -0.42, 1.22), (-0.3, -1, 0.15), (0.3, 0, -1), pose="open_alarm", pole_char=(-0.6, 0.2, 1.0))
-    LEAD.hand(f, "L", (0.18, -0.3, 1.08), (0.2, -1, 0.0), (-0.3, 0, -1), pose="open_alarm", pole_char=(0.6, 0.2, 1.0))
+# v3: a natural point at the double - elbow bent, hand in front of his chest (the extended reach read as a T-pose)
+for f, dx in ((5050, 0.0), (5090, 0.02), (5125, 0.0)):
+    LEAD.hand(f, "R", (-0.16 + dx, -0.3, 1.14), (-0.25, -1, 0.1), (0.2, 0, -1), pose="point", pole_char=(-0.45, 0.25, 0.85))
+    LEAD.hand(f, "L", (0.16, -0.18, 1.0), (0.1, -1, -0.3), (-0.3, 0, -1), pose="relaxed", pole_char=(0.45, 0.25, 0.85))
 LEAD.arms_side(5175); LEAD.arms_side(5330)
 for f, hd in ((f0, (-4, 30)), (4990, (-2, 50)), (5040, (-2, 30)), (5095, (-6, 70)), (5160, (-2, 40)), (5240, (-10, 34)), (f1, (-6, 38))):
     LEAD.spine(f, flex=-2, head=hd); LEAD.face(f, smile=-0.9, brow=1.0, jaw=0.35 + 0.2 * ((f // 50) % 2))
