@@ -19,3 +19,7 @@ elara_v2       01a29076-10b4-7420-a4e4-ebfd2459f06a  key f004-elara-v2  (v1 read
 # Review: review/characters_v1.png. Chosen: rowan, elara_v2, varen, 3 guards; beast A recommended (director to pick).
 
 DIRECTOR PICK 2026-12-19: Hollow Beast = variant C (thin, skull/beak mask face). Develop C.
+
+DIRECTOR LOCK 2026-12-20: Hollow Beast = beast_v3img (image_to_model of concept/ref_beast_director.jpg)
+  task 01a290ee-7cad-73ae-9803-ef9216679537  model 01a290f2-a06f-7856-b13a-fc6e18399d18
+  rejected: v3a (model 01a290f1-05d7-7c66-834f-748a03b79d77), v3b (model 01a290f1-32ba-7b00-8ad1-bb6ecf708cbe), all C variants
