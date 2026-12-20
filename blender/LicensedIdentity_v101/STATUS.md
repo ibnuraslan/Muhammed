@@ -305,3 +305,7 @@ Re-render list: frames 1–1398, 1656–1960, 3260–4500. ETA: main pass ≈18:
 - Passport: fingers on the cover edges. body_prop_cross hands vs passport/cover = 0 (the right hand lifts the cover to vertical and lets go).
 - S16 camera: opens from his right side (it used to start inside his shirt), glides between items (no dip to the pocket), rises over his head before turning to the elevator.
 - prev14 + prev15 (1,515 frames) done. Remaining for full_cut_v2: re-render S16 (≈262 frames) on this build → assemble → watch → push.
+
+## 10:05 UTC — license grip done
+- `scripts/s08_card_fit.py` searches the card placement in the wrist's space: no hand edge crosses the card, thumb tip on the front face. body_prop_cross S16 (phone, license, passport, cover; every frame 4144–4668): **0**. Full-res stills `review/s16_fullres/license_f_4360/4420/4470.jpg`: thumb on the front edge, fingers behind, new face, clean text.
+- S16 re-render running (prev16, 266 frames, ≈20 min) → assemble → watch → full_cut_v2.
