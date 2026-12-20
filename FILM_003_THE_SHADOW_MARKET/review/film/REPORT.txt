@@ -96,3 +96,22 @@ v2 (veyr_seq01_v2.mp4, 1920x1080, 24 fps, 46.0 s, same sound mix as v1)
     and 020 (rendered 960x540) are upscaled and are visibly softer than the rest.
   * QC: blackdetect/freezedetect clean; contact sheet veyr_seq01_v2_contact.png checked - no T-poses, no missing shots.
   * Note on 080 sound: the coin SFX bed was timed to the v1 counting rhythm; node B's counting is similar but not frame-matched.
+
+v2 FINAL (supersedes the "1080p conform" v2 above; same file name veyr_seq01_v2.mp4, last rebuilt 12:53 UTC)
+  The director rejected v1 ("no animation at all"). Every shot was re-animated by dedicated animator sessions; this branch
+  only edited. Sources (review/film/shots/<shot>_v2.mp4, pulled with depth=1 fetches from the branches below):
+    010 claude/veyr-v2-010 (linked hanging rig, pendulum swing with chain follow-through)
+    020 claude/veyr-v2-020 (true-scale gold freight train, crane)
+    030 / 040 claude/veyr-v2-030-040        050 claude/veyr-v2-050 (re-delivery)        060 claude/veyr-v2-060
+    070 / 100 claude/veyr-v2-070-100        080 claude/veyr-v2-080 (handful of coins from the pocket, one rolls)
+    090 claude/veyr-v2-090 (baker takes the loaf from the shelf)
+  Editorial decisions:
+    * 050 first delivery REJECTED: a duplicate Elias stood in the foreground for the first ~4 s (its own QA listed it as
+      unfixed). v1 050 stayed in until the fixed re-delivery landed at 12:10 UTC, now in the cut (single Elias, run, hug).
+    * Dialogue re-timed to the new jaw keys: 090 line now starts 1.45 s into the shot (was 0.6 s), as keyed by the 090
+      animator; 060 (0.25 s) and 100 (1.6 s) unchanged. SFX beds and ducked score unchanged.
+    * Output 1920x1080, 24 fps, 46.0 s. Most v2 shots were rendered at 640x360 .. 1280x720 and upscaled, so the 1080p
+      file is an upscale, not native detail.
+  QC: blackdetect/freezedetect clean; contact sheet veyr_seq01_v2_contact.png checked: no duplicates, T-poses or missing shots.
+  Known: 030 v2 is dark with heavy foreground gate bars; 080's coin SFX was timed for the old counting action, not the
+  new single drop; see each animator's <shot>_QA.txt on its branch for per-shot caveats.
