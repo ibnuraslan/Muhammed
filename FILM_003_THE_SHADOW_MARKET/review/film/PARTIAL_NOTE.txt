@@ -1,0 +1,5 @@
+veyr_seq01_partial.mp4 — WORK-IN-PROGRESS cut pushed on request while the final render queue runs.
+Rendered so far: 010 (complete, animated), 040 (first ~1.3 s, then holds), 020 (one still frame held).
+All other shots (030, 050, 060, 070, 080, 090, 100) show a "not rendered" slate.
+Full sound mix is already in place (SFX per shot with J-cut pre-rolls, dialogue on 060/090/100, ducked score).
+The complete cut will be veyr_seq01_v1.mp4 with REPORT.txt.
