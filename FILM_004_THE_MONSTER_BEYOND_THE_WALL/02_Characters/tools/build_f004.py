@@ -31,8 +31,8 @@ C = {
     # heroes (4K textures where exported at 4K)
     "rowan": dict(glb=os.environ.get("ROWAN_GLB", "rowan_v2c_4k.glb"), h=1.50, eye=0.115, hr=0.078, eye_dy=0.32, eye_dz=0.0, eye_r=0.15, mouth=0.60),
     "elara": dict(glb="elara_v2_4k.glb", h=1.65, **ADULT),           # v3 refine rejected (read as a teenager)
-    "varen": dict(glb="varen_v1_4k.glb", h=1.85, **ADULT),           # brief match: mantle, charcoal, big crest
-    "varen_alt": dict(glb="varen_v2_4k.glb", h=1.85, **ADULT),       # v2 refine: older/realer face, green coat
+    "varen": dict(glb="varen_v1_4k.glb", h=1.85, **ADULT),           # LOCKED by director 2026-12-20 (first version)
+    "varen_alt": dict(glb="varen_v2_4k.glb", h=1.85, **ADULT),       # REJECTED by director (reference only)
     # guards
     "guard_gate": dict(glb="guard_gate_v2.glb", h=2.08, body_h=1.80, spear=True, eye_z_override=1.685, mouth_override=0.07, **ADULT),   # bbox includes the spear tip
     "guard_cavalry": dict(glb="guard_cavalry_2k.glb", h=1.78, mouth_override=0.075, **ADULT),

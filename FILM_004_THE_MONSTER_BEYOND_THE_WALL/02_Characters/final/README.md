@@ -16,8 +16,8 @@ there is no painted shader. Light and grade it in the shot.
 |---|---|---|---|
 | rowan.blend | Rowan (LOCKED v2c) | 1.50 m | rowan_v2c, 4K |
 | elara.blend | Elara | 1.65 m | elara_v2, 4K (v3 refine rejected – read as a teenager) |
-| varen.blend | Captain Varen | 1.85 m | varen v1, 4K (brief match: mantle, charcoal, big crest) |
-| varen_alt.blend | Captain Varen (alt) | 1.85 m | varen_v2 refine, 4K (older/realer face, coat drifted green, no mantle) |
+| varen.blend | Captain Varen (**LOCKED**, director 2026-12-20) | 1.85 m | varen v1, 4K (mantle, charcoal, big crest) |
+| varen_alt.blend | Captain Varen v2 (**REJECTED**, reference only) | 1.85 m | varen_v2 refine, 4K |
 | guard_gate.blend | gate guard (bitten guard) | 1.80 m body | guard_gate_v2, 2K – spear cut out of the fused mesh into `guard_gate_spear`, bone-parented to `hand.R` (rigid prop; unparent/hide to drop it) |
 | guard_cavalry.blend | cavalry guard | 1.78 m | v1, 2K |
 | guard_veteran.blend | veteran convoy guard | 1.82 m | v1, 2K |
