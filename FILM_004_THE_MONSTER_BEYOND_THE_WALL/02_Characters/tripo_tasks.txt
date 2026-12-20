@@ -34,3 +34,13 @@ guard_gate_v2b task 01a290a2-5017-774a-8250-58588a2b3dbb  model 01a290a4-b127-7a
 rowan_v2c      task 01a290af-fc30-7f06-9f5e-e34e340dbf08  model 01a290b1-632c-7a83-ad01-926aa7fdd395  key f004-rowan-v2c-semireal  (best silhouette, eyes still round)
 # v2 review: review/creature_c_v2.png, review/characters_v2.png (make_sheets_v2.py). Verdicts: review/REPORT_v2.txt
 # Recommended: beast C2b (refine), rowan_v2 face / v2c body (see report), guard_gate_v2 (remove spear), others unchanged.
+
+# ===== 2026-12-20: director decisions + refinement / rigging round =====
+# LOCKED Rowan = rowan_v2c (model 01a290b1-632c-7a83-ad01-926aa7fdd395). Beast: all C variants rejected; the main
+# session is generating the new beast direction itself (not this session).
+# Look: true stylised 3D render (PBR textures + lighting), no painted/filter pass.
+elara_v3       task 01a290f0-7dc8-7a5d-b8f6-37181345a9eb  model 01a290f2-8a32-76d4-91b5-b222212fa801  key f004-elara-v3-refine  REJECTED (reads as a teenager, big round eyes)
+varen_v2       task 01a290f0-8181-70f1-be3f-508df19a11db  model 01a290f2-e281-79f0-b821-6789914de730  key f004-varen-v2-refine  ALT (older, more realistic face, richer texture; coat drifted green, mantle lost, small crest)
+# Final rig sources (4K exports for heroes, 2K guards): rowan_v2c_4k, elara_v2_4k (model 01a29077-...), varen_v1_4k
+#   (model 01a29074-c0f1-...), varen_alt = varen_v2_4k, guard_gate_v2 (2K), guard_cavalry_2k, guard_veteran_2k.
+# Rigged .blend files: 02_Characters/final/ (tools/build_f004.py, checks tools/check_f004.py -> review/final_checks/).
