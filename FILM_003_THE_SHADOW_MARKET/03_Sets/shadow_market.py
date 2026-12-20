@@ -73,7 +73,7 @@ def materials():
     M["felt"] = T("SM_Felt", "#1e4a3a", "#0a1a16", ra=0.3)
     M["paper"] = T("SM_Paper", "#c8b890", "#4a4038", rim=(1.0, 0.85, 0.6), ra=0.3)
     M["leather"] = T("SM_Leather", "#4a1e18", "#180a0a", ra=0.6)
-    M["velvet"] = T("SM_Velvet", "#5a1028", "#1a0410", ra=0.6)
+    M["velvet"] = T("SM_Velvet", "#2a0610", "#0e0206", ra=0.6)
     M["rope"] = T("SM_Rope", "#6a1a20", "#200808", ra=0.4)
     M["stencil"] = T("SM_Stencil", "#1a120c", "#0a0604", paint=0.6)
     M["cork"] = T("SM_Cork", "#6a4a30", "#2a1a14")

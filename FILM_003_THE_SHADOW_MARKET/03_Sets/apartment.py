@@ -246,13 +246,13 @@ def build():
     B["linen"].box((bx, by, 0.15), (0.9, 1.8, 0.1))
     B["linen"].sphere((bx, by + 0.72, 0.24), 0.2, (1.7, 0.75, 0.42), seg=12, rings=7)
     def blanket(name, m, loc, size, rz, lift, seed):
-        bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=24, y_segments=30, size=0.5)
+        bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=48, y_segments=60, size=0.5)
         r = random.Random(seed)
         for v in bm.verts:
             u, w = v.co.x * size[0], v.co.y * size[1]
             hump = lift * math.exp(-((u / (size[0] * 0.3)) ** 2) - ((w + 0.05) / (size[1] * 0.42)) ** 6)
             edge = max(abs(v.co.x) * 2, 0) ** 6
-            v.co = Vector((u, w, hump - edge * 0.12 + 0.015 * math.sin(u * 23 + seed) * math.cos(w * 17)))
+            v.co = Vector((u, w, hump - edge * 0.12 + 0.03 * math.sin(u * 19 + seed + 3 * math.sin(w * 7)) * math.cos(w * 11 + u * 3) + 0.012 * math.sin(w * 41 + u * 13)))
         me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
         for p_ in me.polygons: p_.use_smooth = True
         o = bpy.data.objects.new(name, me); Cp.objects.link(o); me.materials.append(m)

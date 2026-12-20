@@ -8,8 +8,8 @@ LOOK UPDATE (director note relayed 2026-12-20: true 3D render look, no smeared p
   shadows, DOF, volumetric haze and the AgX grade do the rest. The characters keep their own hand-painted texture shader.
 - All 12 market and 11 apartment stills were re-rendered with this look (market 45-90 s/frame, apartment ~30 s/frame).
   It is a clear step up: crisper, with readable jar walls and real reflections. 130 now sits much closer to the benchmark.
-- New nits from the re-render: the Merchant's velvet chair back reads salmon-pink (should be deep oxblood), the 270
-  blankets look like a smooth beige slab, and the 210 ledger is bright and flat.
+- Follow-up: the velvet chair back was darkened (under the gold desk light it now reads as dark leather) and the blankets
+  were re-meshed with real folds (150/170/220/260/270 re-rendered). Still open: the 210 ledger insert is bright and flat.
 
 WHAT WAS DONE
 - Both sets rebuilt from scratch, procedurally in code, on the same painted pipeline that produced the director's benchmark
