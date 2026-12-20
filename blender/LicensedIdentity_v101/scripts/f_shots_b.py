@@ -38,7 +38,7 @@ def tab_key(f, loc, rot):
     tablet.location = loc; tablet.rotation_euler = [R_(a) for a in rot]
     tablet.keyframe_insert("location", frame=f); tablet.keyframe_insert("rotation_euler", frame=f)
 tab_key(L[3] + 2, TAB_FLAT[0], (0, 0, 0))
-tab_key(L[3] + 1, (DESK.x + 0.05, DESK.y - 0.18, DESK_TOP + 0.1), (62, 0, 0))
+tab_key(L[3] + 1, (DESK.x + 0.05, DESK.y - 0.18, DESK_TOP + 0.1), (-62, 0, 180))
 vis_obj([TAB_SCR["emp_mon"]], L[3] + 2, L[14] + 40)
 for f in range(f0, 2700, 10):
     rr = random.Random(f)
@@ -52,8 +52,8 @@ EMP.blink(f0, L[21], seed=18)
 ck(f0, (109.6, 0.4, 1.55), (106.5, -0.3, 1.4), 28)
 ck(2620, (105.2, -1.9, 1.5), (101.8, -0.6, 1.3), 28)
 ck(2690, (102.2, -2.0, 1.2), (100.4, -0.3, 1.25), 26)
-ck(2712, (101.45, 0.55, 1.25), (100.4, -0.72, 1.62), 24)     # v3: his head in frame (was cut at the plant)
-ck(f1, (101.35, 0.65, 1.25), (100.4, -0.7, 1.62), 26)
+ck(2712, (101.45, 0.55, 1.05), (100.4, -0.72, 1.4), 24)
+ck(f1, (101.35, 0.65, 1.0), (100.4, -0.7, 1.42), 26)
 
 # ================================================================== S12  THE CONTRACT  2760-3259
 f0, f1 = L[14], L[19] - 1
@@ -96,8 +96,8 @@ for f, hd, sm, br, jw in ((f0, (10, 0), -0.8, -0.9, 0.2), (2900, (24, 0), -0.6, 
 LEAD.blink(f0, f1, seed=19)
 # camera: from LEAD's right-front (3/4 face + the floating terms icons), drifting toward the icons, then onto his face
 # (was a static top-down hold over his back for ~9 s)
-ck(f0, (101.45, -1.05, 1.8), (100.0, 0.85, 1.0), 28)     # v3: over LEAD's shoulder onto the employee calmly opening the contract       # LEAD's face: he leans over the desk, head at (100.4, -0.2, 1.45)
-ck(2990, (101.4, -0.95, 1.78), (100.0, 0.85, 1.0), 30)
+ck(f0, (101.55, 0.55, 1.58), (100.4, -0.18, 1.42), 30)       # LEAD's face: he leans over the desk, head at (100.4, -0.2, 1.45)
+ck(2980, (101.5, 0.45, 1.56), (100.4, -0.18, 1.42), 32)
 ck(3060, (101.25, -0.25, 1.5), (100.15, 0.6, 1.32), 28)       # pan to EMP and the floating terms icons
 ck(3140, (101.1, 0.0, 1.55), (100.1, 0.75, 1.38), 30)
 ck(3200, (101.45, 0.4, 1.56), (100.4, -0.18, 1.44), 32)
@@ -149,7 +149,7 @@ ck(f0, (DESK.x + 1.0, DESK.y + 0.6, 0.95), (LV.x, LV.y, 1.35), 24)
 ck(3400, (DESK.x + 0.95, DESK.y + 0.75, 1.15), (LV.x, LV.y, 1.45), 26)
 ck(3480, (DESK.x + 0.85, DESK.y + 0.8, 1.25), (LV.x, LV.y, 1.45), 28)
 ck(3512, (DESK.x + 0.9, DESK.y + 0.75, 1.3), (LV.x, LV.y, 1.45), 28)
-ck(f1, (DESK.x + 1.5, DESK.y + 0.6, 1.5), (LV.x, LV.y, 1.4), 24)     # v3: stays on LEAD (it panned to an empty office)
+ck(f1, (DESK.x + 1.5, DESK.y + 0.4, 1.5), (106.0, -0.4, 1.2), 26)
 
 # ================================================================== S14  FACE SCAN: IDENTITY NOT RECOGNIZED  3542-3916
 f0, f1 = L[20], L[23] - 1
@@ -262,11 +262,11 @@ pas_cov = box("Passport_cover", (0.125, 0.088, 0.0018), (0.0625, 0, 0.0009), m=M
 pas_cf = plane("Passport_cover_face", 0.12, 0.085, (0, 0, 0.001), m=mat_img("PASSC", ui("passport_cover.png"), 0.8, emissive=False)); pas_cf.parent = pas_cov
 pas_ci = plane("Passport_cover_inner", 0.12, 0.085, (0, 0, -0.001), (0, 180, 0), m=M_CREAM); pas_ci.parent = pas_cov
 pas_hinge.rotation_euler = (0, 0, 0); pas_hinge.keyframe_insert("rotation_euler", frame=4536)
-pas_hinge.rotation_euler = (0, R_(-140), 0); pas_hinge.keyframe_insert("rotation_euler", frame=4572)   # v3: stays clear of his left forearm
+pas_hinge.rotation_euler = (0, R_(-165), 0); pas_hinge.keyframe_insert("rotation_euler", frame=4572)   # not onto his left forearm
 el_l = el_ding.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 el_l.default_value = 0; el_l.keyframe_insert("default_value", frame=4640); el_l.default_value = 20; el_l.keyframe_insert("default_value", frame=4645)
 FRONT = ((100.38, 1.1, 1.58), (101.28, 0.02, 1.38))
-ck(4640, (101.0, -0.75, 1.65), (102.2, 1.6, 1.6), 28)
+ck(4640, (101.0, -0.65, 1.62), (102.8, 3.0, 1.9), 28)
 ck(f1, (101.05, -0.7, 1.58), (103.8, 5.0, 1.5), 28)
 
 # ================================================================== S17  THE ELEVATOR: THE DOUBLE  4669-4948
@@ -291,8 +291,8 @@ cd.dof.use_dof = True; cd.dof.aperture_fstop = 5.6; cd.dof.focus_distance = 3.0
 def focus(f, d):
     cd.dof.focus_distance = d; cd.dof.keyframe_insert("focus_distance", frame=f)
 focus(f0, 2.5); focus(L[30], 2.5); focus(L[30] + 20, 4.6); focus(f1, 2.6)
-ck(f0, (100.45, -1.75, 1.82), (104.4, 6.0, 1.45), 32)     # v3: further back over his shoulder (his head filled the frame)
-ck(L[30], (100.55, -1.6, 1.8), (104.0, 5.2, 1.55), 36)
+ck(f0, (100.8, -1.2, 1.74), (104.4, 6.0, 1.45), 32)
+ck(L[30], (100.95, -0.95, 1.72), (104.0, 5.2, 1.55), 38)
 ck(4880, (100.55, 0.25, 1.56), (102.6, 2.45, 1.62), 32)
 ck(f1, (100.5, 0.5, 1.55), (102.5, 2.35, 1.62), 34)
 
@@ -334,16 +334,15 @@ panel_grn.scale = (0.2, 0.2, 0.2); panel_grn.keyframe_insert("scale", frame=5234
 vis_obj([panel_grn], 5234, f1)
 LEAD.stand(f0, LP2, 160); LEAD.arms_side(f0)    # (no hand keys here made his arms drift out sideways: T-pose)
 # protest: he reaches toward the double on "same name", palms open, then drops his arms as the scanner verifies the double
-# v3: a natural point at the double - elbow bent, hand in front of his chest (the extended reach read as a T-pose)
-for f, dx in ((5050, 0.0), (5090, 0.02), (5125, 0.0)):
-    LEAD.hand(f, "R", (-0.16 + dx, -0.3, 1.14), (-0.25, -1, 0.1), (0.2, 0, -1), pose="point", pole_char=(-0.45, 0.25, 0.85))
-    LEAD.hand(f, "L", (0.16, -0.18, 1.0), (0.1, -1, -0.3), (-0.3, 0, -1), pose="relaxed", pole_char=(0.45, 0.25, 0.85))
+for f, dx in ((5050, 0.0), (5090, 0.04), (5125, 0.0)):
+    LEAD.hand(f, "R", (-0.22 + dx, -0.42, 1.22), (-0.3, -1, 0.15), (0.3, 0, -1), pose="open_alarm", pole_char=(-0.6, 0.2, 1.0))
+    LEAD.hand(f, "L", (0.18, -0.3, 1.08), (0.2, -1, 0.0), (-0.3, 0, -1), pose="open_alarm", pole_char=(0.6, 0.2, 1.0))
 LEAD.arms_side(5175); LEAD.arms_side(5330)
 for f, hd in ((f0, (-4, 30)), (4990, (-2, 50)), (5040, (-2, 30)), (5095, (-6, 70)), (5160, (-2, 40)), (5240, (-10, 34)), (f1, (-6, 38))):
     LEAD.spine(f, flex=-2, head=hd); LEAD.face(f, smile=-0.9, brow=1.0, jaw=0.35 + 0.2 * ((f // 50) % 2))
 LEAD.blink(f0, f1, seed=30, every=(90, 150))
-ck(f0, (100.55, 0.95, 1.65), (102.6, 2.3, 1.62), 30)
-ck(5010, (100.2, 2.75, 1.6), (101.6, 1.4, 1.55), 30)     # v3: the double walks past at a distance (his suit filled the frame)
+ck(f0, (100.75, 1.2, 1.62), (102.6, 2.3, 1.62), 32)
+ck(5010, (100.7, 2.3, 1.55), (101.8, 1.5, 1.55), 34)
 ck(5100, (100.4, 2.6, 1.5), (100.8, 1.6, 1.55), 30)
 ck(5180, (100.4, 2.9, 1.65), (101.7, 1.6, 1.85), 28)
 ck(5240, (100.6, 3.2, 1.75), (101.7, 1.45, 2.05), 28)
@@ -442,7 +441,7 @@ for _o in [TAB_SCR["licnew_2"]] + list(TAB_SCR["licnew_2"].children):      # clo
             if _n.type == 'EMISSION': _n.inputs[1].default_value = min(_n.inputs[1].default_value, 0.8)
 lsM = TAB_SCR["licnew_2"].matrix_world; lsn = (lsM.to_3x3() @ Vector((0, 0, 1))).normalized()
 ck(5925, lsM.translation + lsn * 0.55 + Vector((0.0, -0.1, 0)), lsM.translation, 34)
-ck(f1, lsM.translation + lsn * 0.3 + Vector((0.0, -0.13, 0)), lsM.translation + Vector((0.03, -0.02, 0)), 34)   # v3: text upright (top-down view rolled it sideways)    # stops at 30 cm: the licence page stays readable (14 cm burned out white)
+ck(f1, lsM.translation + lsn * 0.3, lsM.translation + Vector((0.03, -0.02, 0)), 34)    # stops at 30 cm: the licence page stays readable (14 cm burned out white)
 portal(L[39])
 
 # ================================================================== S21  TO SOMEONE ELSE (LOOP)  5964-6113
@@ -492,8 +491,7 @@ def pov_cam(f):
     S.frame_set(f); bpy.context.view_layer.update()
     hd = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
     yw = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
-    u = min(1.0, max(0.0, (f - 4580) / 32.0)); u = u * u * (3 - 2 * u)     # v3: backs off over his shoulder before the turn to the elevator
-    return hd + yw @ Vector((-0.16 - 0.3 * u, 0.2 + 0.55 * u, 0.16 + 0.3 * u))
+    return hd + yw @ Vector((-0.16, 0.2, 0.16))
 def grip_card(obj, actor, s, f0, f1, cam_pt, gap=0.003):
     """card pinched at its lower edge: thumb tip on the FRONT face, finger tips behind; card faces the camera.
     Placed from the measured finger bones at the grip frame, then Child Of the wrist."""
@@ -515,7 +513,7 @@ def grip_card(obj, actor, s, f0, f1, cam_pt, gap=0.003):
     print("GRIP_CARD thumb-front %.3f fingers-behind %.3f" % ((T - plane_pt).dot(c), (F - plane_pt).dot(c)))
     return k
 PH_OUT, LIC_OUT, PAS_OUT, PAS_FINGER = 0.05, 0.04, 0.045, 0.03
-def hold(obj, actor, s, f0, f1, along=0.07, out=0.035, screen_out=True, roll=0.0, prev_parent=None, face_to=None, zaxis_a=False):
+def hold(obj, actor, s, f0, f1, along=0.07, out=0.035, screen_out=True, roll=0.0, prev_parent=None, face_to=None):
     """prop sits in the palm from f0..f1 (Child Of the wrist bone); hidden otherwise."""
     W, d, n, a = wrist_frame(actor, s, f0 + 2)
     p = W.translation + d * along + n * out
@@ -523,9 +521,6 @@ def hold(obj, actor, s, f0, f1, along=0.07, out=0.035, screen_out=True, roll=0.0
     y = d
     x = y.cross(z)
     Mp = Matrix((x, y, z)).transposed().to_4x4(); Mp.translation = p
-    if zaxis_a:
-        z2 = a.normalized(); y2 = d - z2 * d.dot(z2); y2.normalize(); x2 = y2.cross(z2)
-        Mp = Matrix((x2, y2, z2)).transposed().to_4x4(); Mp.translation = p
     if roll: Mp = Mp @ Matrix.Rotation(R_(roll), 4, 'Z')     # turn the printed face upright for the viewer
     if face_to is not None:      # printed face turned to a point (the POV camera), text up = world up
         z = (Vector(face_to) - p).normalized(); y = (Vector((0, 0, 1)) - z * z.z).normalized(); x = y.cross(z)
@@ -542,7 +537,7 @@ def hold(obj, actor, s, f0, f1, along=0.07, out=0.035, screen_out=True, roll=0.0
 
 hold(my_phone, LEAD, "R", 1236, L[7] + 30, along=0.075, out=0.022)
 hold(gphone, G2, "L", 1530, L[8] - 1, along=0.075, out=0.022)
-hold(duffel, DBL, "R", L[9] + 42, 1960, along=0.2, out=0.0, zaxis_a=True)   # v3: bag hangs from the hand (its axis stuck out of the palm)
+hold(duffel, DBL, "R", L[9] + 42, 1960, along=0.22, out=0.0)
 hold(lead_phone2, LEAD, "R", 4160, 4322, along=0.07, out=PH_OUT, roll=90)
 grip_card(lic, LEAD, "R", 4345, 4480, pov_cam(4347))
 hold(pas, LEAD, "L", 4500, L[29] + 10, along=0.085, out=PAS_OUT, roll=90)
@@ -575,7 +570,8 @@ for f in [f_ for f_ in list(range(4180, 4613, 4)) + [4612] if not (4316 < f_ < 4
     if 4340 < f < 4492: tg = tg - Vector((0, 0, 0.025))      # keep the pinching fingers in frame
     ck(f, cpos, tg, 30 if 4340 < f < 4492 else (40 if f < 4492 else 36))
 _c = pov_cam(4612); _yy = LEAD.obj.matrix_world.to_3x3() @ LEAD.R.PB["root"].matrix.to_3x3()
-ck(4630, (100.9, -0.95, 1.75), (101.4, 0.3, 1.55), 30)      # v3: on him from behind, then the elevator beyond him
+ck(4622, _c + _yy @ Vector((-0.2, 0.15, 0.6)), _c + _yy @ Vector((-0.1, -0.6, -0.4)), 32)    # straight up, clear of his head
+ck(4632, _c + _yy @ Vector((-0.35, 0.5, 0.55)), Vector((102.8, 3.0, 1.7)), 30)     # rises over his head before turning to the elevator
 hold(scanner, G1, "R", 3672, 3840, along=0.06, out=0.03)
 sc2 = scanner.copy(); link(sc2)
 for ch in scanner.children:
@@ -598,8 +594,7 @@ S.frame_set(3700); bpy.context.view_layer.update()
 hz = LEAD.obj.matrix_world @ LEAD.R.PB["head"].head
 fw = Matrix.Rotation(R_(318), 3, 'Z') @ Vector((0, -1, 0))
 for f, dz in ((3700, 0.14), (3780, -0.08)):
-    scan_line.location = hz + fw * 0.27 + Vector((0, 0, dz));     # v3: in front of his face with a gap
-    scan_line.rotation_euler = (R_(90), 0, R_(318))
+    scan_line.location = hz + fw * 0.16 + Vector((0, 0, dz)); scan_line.rotation_euler = (R_(90), 0, R_(318))
     scan_line.keyframe_insert("location", frame=f); scan_line.keyframe_insert("rotation_euler", frame=f)
 vis_obj([scan_line], 3700, 3780)
 
