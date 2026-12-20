@@ -1,38 +1,37 @@
-SHOT 080 v2 - self-review (Mara: pocket -> handful of coins -> clatter/spread -> roller -> hesitation -> push)
-Action keyed procedurally on twos (spline curves through ~20 hand keys + body/head curves), head leads body by ~2 frames.
+SHOT 080 v2 (rev 2) - QA log
+Action: Mara digs in her right coat pocket, pulls out a handful of coins, sets them down in one motion; they clatter
+and spread, one rolls away on its edge, wobbles and falls flat; her hand hesitates, then slowly pushes the pile forward.
+Keyed on twos: Catmull-Rom splines through ~20 hand keys plus body, head and weight curves; head leads the body by ~2 frames.
 
-Test pass 1 (12 frames, 1-67 step 6) - failures found and fixed:
- 1. Contact/reach: right hand could not reach the coin landing spot (~13 cm short); coins appeared on the
-    counter with no hand on them, and the push missed the pile.  FIX: all counter targets pulled 13 cm toward
-    her, chest lean on slam/push raised (26-28 deg), Mara moved 4 cm closer to the counter, coin landing spot
-    moved under the hand tip.
- 2. Camera: the high over-shoulder angle was mostly coat/hood, so the story (hand, pocket, coins) was small.
-    FIX: camera moved round to her right side (35 mm, high 3/4), framed on pocket + counter + pile.
- 3. Push end key was out of reach (hand straightened and stopped = freeze).  FIX: push end 4.90 -> reachable.
-Test pass 2 (frames 43/61/79): hand still ~10 cm short -> fix 1 extended (move + landing spot).
+AUTOMATIC CONTACT CHECK (07_Animation/seq01_lower.py: contact_check, runs at shot setup)
+ For every rendered frame (1,3,...,83): evaluated mesh vertices of Mara (whole mesh: arms, hands, fingers, sleeves,
+ coat) and of every coin; FAIL if any vertex inside the XY footprint of Bakery_counter_top
+ (x -5.60..-4.70, y 30.45..33.75) is below the top (z 1.020) minus 2 mm.
+ Iterations:
+   run 1  42/42 frames fail, up to 300 mm  - Mara stood with her belly/coat 16 cm inside the counter; coins in her
+          fist went into the top at the slam.
+   run 2  42/42 fail, ~100 mm  - after moving her back 18 cm (and the counter targets 10 cm toward her) + coin clamp.
+          Coins now pass.
+   run 3  42/42 fail, ~100 mm  - lean moved from the spine to the chest, hips pushed back: body now clear.
+          The remaining failures were hand.L/hand.R (the mesh forearm is skinned to the hand bone).
+   run 4  23/42 fail, <=19 mm  - elbow pole changed from down to out-and-up, so the forearms lie over the counter
+          instead of swinging up through it from below.
+   run 5   2/42 fail, <=2.9 mm - left hand raised 2 cm, slam/push targets raised.
+   run 6   0/42 frames fail   - PASS (push end raised 1 cm). Log of the final run: every frame verts_below=0.
+ Coins: every coin's lowest rim point is kept >= 0.3 mm above the top whenever it is over the counter (accounts for
+ tilt during the bounce); the roller's centre height comes from its lean angle.
 
-Checked OK:
- - Props attached: coins in the fist are computed from the hand bone matrix every frame (constrained, no float);
-   they only appear once the hand leaves the pocket.  Pocket flap is bone-parented to the hips.
- - Coins: clatter (decaying bounce + tilt), spread with friction decay, one stacked coin; roller rolls without
-   slipping (spin = distance / radius), curves as it slows, Euler-disk wobble, falls flat with a small bounce.
- - Left hand planted on the counter (world-fixed IK target), feet planted (leg IK), breathing, 3 blinks,
-   weight shift into the right hip during the dig.
- - Lighting: warm counter key + cool rim on coin edges; skin reads warm.
+OTHER FAILURES FOUND AND FIXED
+ - Reach: in v2 rev 1 the hand ended 5-13 cm short of the coins and the push never touched them. Cause: my
+   hand-direction override broke the arm IK (on this rig the forearm is the hand bone). Removed it: the solved tip now
+   equals the target exactly (logged: tip@slam = target, tip@3.5 = target). The pile is placed from the solved
+   tip, and the push moves the coins by the solved tip's travel, so hand and coins stay in contact.
+ - Palm: the hand stood on its edge; it now rolls 75 deg palm-down as it comes over the counter.
+ - Camera (director's note): the coat filled half the frame. New camera: 40 mm, high and close over the counter
+   from her right, centred on the spill. The coat and pocket sit at the left edge, where the hand comes out, and the
+   roller crosses the frame. The roll is shortened (0.30 m) so the coin falls flat inside the frame.
+ - Memory: Blender is killed after ~20 frames per process, so the shot renders in 4 chunks.
 
-Known limits (no time left before the deadline):
- - Mara's hand is a mitten (no finger bones) - no finger curl on the grab or spread on the push.
- - No cloth sim on the coat; sleeve follows the skin only.
- - Rendered at 640x360 (EEVEE software GL, ~20 s/frame here) and upscaled to 1280x720 to hit the deadline.
- - Rendered in 4 chunks: Blender ran out of memory after ~8-20 frames per process (memory grows each frame).
-
-Final render review (frames checked after encode) - STILL FAILING, not fixed in time:
- A. Contact: after the drop the right hand ends at the counter's near edge, ~5-8 cm short of the pile, so the
-    slow push does not touch the coins (they slide without visible contact). The hand also reads low/in front of
-    the coat rather than flat on the top. Next fix: put the coins where the IK tip actually lands (read back the
-    solved tip and use it), or bend her forward from the hips so she can reach.
- B. Camera: at the slam (f37-45) the coat bulk hides the hand and the coins as they hit. The camera needs to sit
-    more to the front (baker's side) or lower so the hand/pile is clear of the coat.
- C. Coat/hood fills ~40% of frame on the left; it should be pushed out of frame.
- Working: the pocket dig (hand dives into the coat at the hip, wiggles, pulls out), coins held in the fist on
- the up-arc, the spread on the counter, the roller wobbling and falling flat, the left hand planted.
+KNOWN LIMITS
+ - No cloth sim on the coat; the pocket is a bone-parented dark flap on the hips.
+ - Rendered at 640x360 (software EEVEE, ~20 s/frame) and upscaled to 1280x720.

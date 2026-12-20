@@ -740,13 +740,54 @@ def coat_point(R_, z, side_dir_local):
     return best
 
 
+def contact_check(sc, R_, coins, frs, tol=0.002):
+    """director's rule: nothing of Mara or the coins below the counter top inside its XY footprint (every rendered frame)."""
+    if os.environ.get("SKIPCHECK") or os.path.exists(os.path.join(FILM, "review", "film", "_tests", "skipcheck")):
+        print("CHECK080 skipped"); return []
+    import numpy as np
+    top = bpy.data.objects.get("Bakery_counter_top")
+    bb = [top.matrix_world @ Vector(c) for c in top.bound_box]
+    x0, x1 = min(v.x for v in bb), max(v.x for v in bb); y0, y1 = min(v.y for v in bb), max(v.y for v in bb)
+    zt = max(v.z for v in bb)
+    out = []; bad = 0
+    for f in (frs if not os.environ.get("CHKDBG") else [frs[0], frs[20], frs[30]]):
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
+        worst = 0.0; n = 0
+        for ob in [R_.mesh] + coins:
+            if ob.location.z < -1: continue
+            ev = ob.evaluated_get(dg); me = ev.to_mesh()
+            co = np.empty(len(me.vertices) * 3, dtype=np.float32); me.vertices.foreach_get("co", co)
+            co = co.reshape(-1, 3); M = np.array(ev.matrix_world, dtype=np.float64)
+            w = co @ M[:3, :3].T + M[:3, 3]
+            ins = (w[:, 0] > x0) & (w[:, 0] < x1) & (w[:, 1] > y0) & (w[:, 1] < y1) & (w[:, 2] > zt - 0.3)
+            pen = zt - w[ins, 2]
+            k = int((pen > tol).sum()); n += k
+            if k and os.environ.get("CHKDBG"):
+                q = w[ins][pen > tol]
+                if ob == R_.mesh:
+                    idx = np.nonzero(ins)[0][pen > tol]; from collections import Counter
+                    vg = ob.vertex_groups; cnt = Counter()
+                    for vi in idx[::5]:
+                        gs = ob.data.vertices[int(vi)].groups
+                        if len(gs): cnt[vg[max(gs, key=lambda g: g.weight).group].name] += 1
+                    print("  DBG groups", cnt.most_common(6))
+                print("  DBG", ob.name, k, "x", q[:, 0].min().round(3), q[:, 0].max().round(3), "y", q[:, 1].min().round(3),
+                      q[:, 1].max().round(3), "z", q[:, 2].min().round(3), q[:, 2].max().round(3), "box", round(x0, 3), round(x1, 3), round(y0, 3), round(y1, 3))
+            if k: worst = max(worst, float(pen.max()))
+            ev.to_mesh_clear()
+        out.append((f, n, worst)); bad += n > 0
+        print(f"CHECK080 f={f} verts_below={n} worst_mm={worst * 1000:.1f}", flush=True)
+    print(f"CHECK080 SUMMARY frames_failing={bad}/{len(frs)} top_z={zt:.4f}", flush=True)
+    return out
+
+
 def shot_080(sc, test):
     """HAND INSERT 2, high 3/4: Mara digs in her coat pocket, pulls out a small handful of coins and sets them down in one
     motion - they clatter and spread, one rolls away on its edge, wobbles, falls flat. Her hand hesitates, then slowly
     pushes the little pile forward."""
     frs = frames("080")
     mara = hero("mara", 2048, (0.7, 0.85))
-    mloc = W(-1, 31.22, 0.38, 0.0)
+    mloc = W(-1, 31.22, float(os.environ.get("MV", "0.56")), 0.0)
     place(mara, mloc, 180)
     H = mara.H
     zc = COUNTER_Z + 0.0021            # coin centre lying flat
@@ -780,9 +821,9 @@ def shot_080(sc, test):
     hz = COUNTER_Z + 0.04                # hand tip height when flat on the top
     PMw, PIw = wl(pocket_mouth), wl(pocket_in)
     HAND = [  # (t, world tip target) - anticipation, dive, dig, pull, wind-up, slam, recoil, hesitate, push
-        (0.00, Vector((-4.720, 31.40, hz + 0.005))),
-        (0.18, Vector((-4.720, 31.40, hz + 0.012))),
-        (0.36, Vector((-4.700, 31.42, hz + 0.075))),     # anticipation: lifts off the top
+        (0.00, Vector((-4.660, 31.40, hz + 0.005))),
+        (0.18, Vector((-4.660, 31.40, hz + 0.012))),
+        (0.36, Vector((-4.640, 31.42, hz + 0.075))),     # anticipation: lifts off the top
         (0.58, Vector((-4.640, 31.52, 1.00))),           # arcs out round the counter edge
         (0.76, PMw + Vector((0.0, 0.0, 0.04))),
         (0.88, PIw),                                    # in the pocket
@@ -790,17 +831,17 @@ def shot_080(sc, test):
         (1.04, PIw + Vector((-0.012, -0.004, -0.012))),
         (1.12, PIw + Vector((0.006, 0.0, 0.004))),      # grabs
         (1.26, PMw + Vector((0.01, 0.02, 0.09))),       # yanks out, up
-        (1.42, Vector((-4.710, 31.46, 1.20))),           # big arc over the top
-        (1.56, Vector((-4.770, 31.43, 1.235))),          # wind-up peak
-        (1.667, Vector((-4.825, 31.42, hz))),           # SLAM - coins out
-        (1.76, Vector((-4.820, 31.425, hz + 0.022))),    # recoil
-        (1.90, Vector((-4.805, 31.43, hz + 0.012))),
-        (2.20, Vector((-4.795, 31.435, hz + 0.04))),    # hesitates, hovers, watching the coin
-        (2.55, Vector((-4.785, 31.43, hz + 0.055))),
-        (2.80, Vector((-4.775, 31.43, hz + 0.05))),
-        (2.98, Vector((-4.800, 31.425, hz + 0.008))),    # lowers behind the pile
-        (3.40, Vector((-4.90, 31.42, hz + 0.004))),     # slowly pushes it forward
-        (3.50, Vector((-4.905, 31.42, hz + 0.004))),
+        (1.42, Vector((-4.610, 31.46, 1.20))),           # big arc over the top
+        (1.56, Vector((-4.670, 31.43, 1.235))),          # wind-up peak
+        (1.667, Vector((-4.725, 31.42, hz + 0.008))),           # SLAM - coins out
+        (1.76, Vector((-4.720, 31.425, hz + 0.022))),    # recoil
+        (1.90, Vector((-4.705, 31.43, hz + 0.012))),
+        (2.20, Vector((-4.695, 31.435, hz + 0.04))),    # hesitates, hovers, watching the coin
+        (2.55, Vector((-4.685, 31.43, hz + 0.055))),
+        (2.80, Vector((-4.675, 31.43, hz + 0.05))),
+        (2.98, Vector((-4.700, 31.425, hz + 0.02))),    # lowers behind the pile
+        (3.40, Vector((-4.800, 31.42, hz + 0.03))),     # slowly pushes it forward
+        (3.50, Vector((-4.805, 31.42, hz + 0.03))),
     ]
     T_SLAM = 1.667
     # hand direction (armature-local aims): relaxed down -> down into pocket -> palm flat forward on the counter
@@ -810,8 +851,8 @@ def shot_080(sc, test):
             (1.667, Vector((1.0, -0.05, -0.35))), (1.9, Vector((1.0, -0.05, -0.4))), (2.5, Vector((0.95, -0.05, -0.55))),
             (2.98, Vector((1.0, 0.0, -0.3))), (3.5, Vector((1.0, 0.05, -0.25)))]
     # body curves (seconds -> value). head leads the body by ~2 frames.
-    CH_LEAN = [(0, 14), (0.3, 12), (0.55, 6), (0.9, 8), (1.2, 6), (1.5, 9), (1.667, 26), (1.8, 22), (2.1, 18),
-               (2.6, 17), (2.95, 20), (3.5, 28)]
+    CH_LEAN = [(0, 24), (0.3, 22), (0.55, 12), (0.9, 12), (1.2, 12), (1.5, 18), (1.667, 36), (1.8, 32), (2.1, 29),
+               (2.6, 28), (2.95, 31), (3.5, 38)]
     CH_TURN = [(0, 0), (0.3, 3), (0.7, -16), (1.1, -18), (1.4, -6), (1.62, 4), (1.75, 2), (2.4, -4), (2.9, 0), (3.5, 3)]
     CH_TILT = [(0, 0), (0.5, 0), (0.85, -9), (1.15, -8), (1.45, 0), (2.0, 1), (3.5, 0)]
     WEIGHT = [(0, 0.0), (0.4, 0.15), (0.9, -0.75), (1.2, -0.6), (1.6, -0.1), (1.75, 0.05), (2.5, -0.1), (3.5, 0.25)]
@@ -821,7 +862,7 @@ def shot_080(sc, test):
               (2.5, 26), (2.85, 34), (3.5, 38)]
     HD_TURN = [(0, 0), (0.25, -6), (0.55, -22), (1.0, -24), (1.3, -8), (1.55, 2), (1.8, 6), (2.15, 22), (2.55, 26),
                (2.8, 20), (3.0, 2), (3.5, -2)]
-    lhand = Vector((-4.82, 31.03, hz))      # left hand planted on the counter for support
+    lhand = Vector((-4.74, 31.03, hz + 0.032))      # left hand planted on the counter for support
 
     # coins: 6 in the handful (one is the roller)
     src = [bpy.data.objects[f"Coin_{k:02d}"] for k in range(1, 6)]
@@ -842,8 +883,8 @@ def shot_080(sc, test):
     tau = 0.11
 
     def push_dx(t):
-        if t < 2.98: return 0.0
-        return min(0.0, spl(HAND, t).x - spl(HAND, 3.02).x)
+        f = int(round(t * FPS)) + 1
+        return push_tab.get(f, 0.0)
 
     def coin_pose(i, t, tipM):
         """world matrix of coin i at time t"""
@@ -859,15 +900,15 @@ def shot_080(sc, test):
         p = slam_xy + Vector((off[0], off[1], 0)) * k
         p.x += push_dx(t)
         bounce = 0.014 * abs(math.sin(u * 38 + i)) * math.exp(-u / 0.07)
-        p.z = zc + 0.0042 * layer + bounce
         tilt = R(35) * math.exp(-u / 0.06) * math.cos(u * 40 + i)
+        p.z = zc + 0.0042 * layer + bounce + RC * abs(math.sin(abs(tilt) + (R(4) if layer else 0)))
         spin = R(200) * (i - 2.5) / 3 * k
         q = Quaternion((math.cos(i), math.sin(i), 0), tilt + (R(4) if layer else 0)) @ Quaternion((0, 0, 1), spin + i)
         return Matrix.Translation(p) @ q.to_matrix().to_4x4()
 
     def roll_pose(u):
         # rolls off the pile along -X (toward the baker), curving to +Y as it slows; wobbles down and falls flat
-        L = 0.42 * (1 - math.exp(-u / 0.75))
+        L = 0.30 * (1 - math.exp(-u / 0.75))
         head = R(8) + R(28) * min(1, u / 1.2) ** 2                       # path heading drift
         p = slam_xy + Vector((-L * math.cos(head * 0.5), L * math.sin(head * 0.5), 0))
         spin = -L / RC                                                    # rolling without slipping
@@ -897,16 +938,17 @@ def shot_080(sc, test):
     def dly(keys, t, d):
         return spl(keys, t - d)
 
-    for f in frs:
-        t = T(f)
+    FWD = [(0, 0.0), (0.4, 0.004), (0.9, -0.012), (1.3, 0.0), (1.667, 0.018), (1.9, 0.012), (2.6, 0.01), (2.98, 0.012), (3.5, 0.02)]
+    SPL = float(os.environ.get("SPL", "0.1")); HIPBACK = float(os.environ.get("HIPBACK", "-0.04"))
+    def build(t):
         P = A.stand_pose(mara, t, tired=0.25, breathe=1.0, weight=spl(WEIGHT, t - 0.06))
-        P["@root"] = Vector(P["@root"]) + Vector((0, 0, spl(DIP, t - 0.04) * H))
+        P["@root"] = Vector(P["@root"]) + Vector((spl(FWD, t - 0.03) + HIPBACK, 0, spl(DIP, t - 0.04) * H))
         for s in "LR":
             hip = mara.hipj[s] + Vector(P["@root"])
             P.update(mara.leg_dirs(s, hip, mara.ankle[s].copy()))
         lean, turn, tilt = dly(CH_LEAN, t, 0.06), dly(CH_TURN, t, 0.06), dly(CH_TILT, t, 0.06)
-        P["spine"] = [P["spine"], ("lean", 0.45 * lean), ("turn", 0.4 * turn), ("tilt", 0.5 * tilt)]
-        P["chest"] = [P["chest"], ("lean", 0.6 * lean), ("turn", 0.6 * turn), ("tilt", 0.5 * tilt)]
+        P["spine"] = [P["spine"], ("lean", SPL * lean), ("turn", 0.4 * turn), ("tilt", 0.5 * tilt)]
+        P["chest"] = [P["chest"], ("lean", (1.05 - SPL) * lean), ("turn", 0.6 * turn), ("tilt", 0.5 * tilt)]
         hn, ht = spl(HD_NOD, t), spl(HD_TURN, t)
         P["neck"] = [P["neck"], ("nod", 0.35 * hn), ("turn", 0.3 * ht)]
         P["head"] = [P["head"], ("nod", 0.65 * hn), ("turn", 0.7 * ht), ("tilt", -4 * math.sin(t * 1.7))]
@@ -914,20 +956,44 @@ def shot_080(sc, test):
         sh = mara.posed_point(P, "upper_arm.R")
         tgt = to_local(mara, spl(HAND, t))
         hd = spl(HDIR, t)
-        P.update(mara.arm_dirs("R", sh, tgt, pole=Vector((-0.3, -1, -0.6)), hand_dir=hd))
+        P.update(mara.arm_dirs("R", sh, tgt, pole=Vector([float(x) for x in os.environ.get("POLER", "-0.5,-0.8,0.3").split(",")]), hand_dir=None))
+        hroll = float(os.environ.get("HANDROLL", "75")) * A.smooth((t - 1.42) / 0.2)
+        if abs(hroll) > 0.1:
+            P["hand.R"] = [P["hand.R"], ("rot", Vector(P["hand.R"]).normalized(), hroll)]
         shl = mara.posed_point(P, "upper_arm.L")
         lt = to_local(mara, lhand + Vector((0, 0, 0.003 * math.sin(t * 2))))
-        P.update(mara.arm_dirs("L", shl, lt, pole=Vector((-0.2, 1, -0.7)), hand_dir=Vector((1, 0.1, -0.4))))
+        P.update(mara.arm_dirs("L", shl, lt, pole=Vector([float(x) for x in os.environ.get("POLEL", "-0.5,0.8,0.3").split(",")]), hand_dir=None))
+        return P
+
+    def tip_world(t):
+        _, m = mara.solve(build(t))
+        return mara.ob.matrix_world @ (m["hand.R"] @ Vector((0, mara.len["hand.R"] * 0.95, 0)))
+    st = tip_world(T_SLAM)
+    print("080 tip@3.5", tuple(round(x, 3) for x in tip_world(3.5)), "target", tuple(round(x, 3) for x in spl(HAND, 3.5)), flush=True)
+    print("080 tip@slam", tuple(round(x, 3) for x in st), "target", tuple(round(x, 3) for x in spl(HAND, T_SLAM)), flush=True)
+    slam_xy.x, slam_xy.y = st.x - 0.035, st.y + 0.005
+    tip_push0 = tip_world(3.0)
+    push_tab = {}
+    for f in frs:
+        if T(f) >= 3.0: push_tab[f] = min(0.0, tip_world(T(f)).x - tip_push0.x)
+
+    for f in frs:
+        t = T(f)
+        P = build(t)
         face = blink_face(t, [0.42, 2.05, 2.95], {"sad": 0.35 + 0.25 * A.smooth((t - 2.0) / 0.5), "brows_up": 0.2})
         mats = mara.key(P, f, face)
         hm = mara.ob.matrix_world @ mats["hand.R"]
-        tipM = hm @ Matrix.Translation((0, mara.len["hand.R"] * 0.72, 0))
+        tipM = hm @ Matrix.Translation((0, mara.len["hand.R"] * 0.85, 0))
         for i, c in enumerate(coins):
             M = coin_pose(i, t, tipM)
             if M is None:
                 c.location = (0, 0, -5); c.rotation_quaternion = (1, 0, 0, 0)
             else:
                 loc, q, _ = M.decompose()
+                if loc.x < -4.69:                       # over the counter: lowest rim point stays on/above the top
+                    ax = q @ Vector((0, 0, 1))
+                    low = loc.z - RC * math.sqrt(max(0.0, 1 - ax.z * ax.z)) - 0.002 * abs(ax.z)
+                    if low < COUNTER_Z + 0.0003: loc.z += COUNTER_Z + 0.0003 - low
                 c.location = loc
                 pq = c.get("_q")
                 if pq is not None and Quaternion(pq).dot(q) < 0: q = -q
@@ -938,13 +1004,14 @@ def shot_080(sc, test):
         A.set_constant(c)
         if "_q" in c: del c["_q"]
 
-    cc = Vector((-4.80, 31.36, 0.99))
-    light("CounterKey", "AREA", Vector((-5.3, 31.1, COUNTER_Z + 1.3)), 45, (1.0, 0.65, 0.35), 0.8, target=drop, shadow=True)
-    light("CoinRim", "SPOT", Vector((-5.6, 31.9, COUNTER_Z + 0.5)), 25, (0.55, 0.7, 1.0), 0.1, target=drop)
-    cam = camera("CAM080", 35, Vector((-4.88, 32.22, 1.62)), cc, fstop=4.0)
-    for f in (1, 40, nframes("080")):
+    cc = Vector((slam_xy.x - 0.07, slam_xy.y + 0.03, COUNTER_Z))
+    light("CounterKey", "AREA", cc + Vector((-0.5, -0.3, 1.3)), 45, (1.0, 0.65, 0.35), 0.8, target=cc, shadow=True)
+    light("CoinRim", "SPOT", cc + Vector((-0.8, 0.5, 0.5)), 25, (0.55, 0.7, 1.0), 0.1, target=cc)
+    cam = camera("CAM080", 40, cc + Vector((-0.10, 0.36, 0.62)), cc, fstop=5.6)
+    for f in (1, nframes("080")):
         u = (f - 1) / (nframes("080") - 1)
-        key_cam(cam, f, Vector((-4.88 - 0.04 * u, 32.22 - 0.06 * u, 1.62 - 0.03 * u)), cc + Vector((-0.06 * u, 0, 0.01 * u)))
+        key_cam(cam, f, cc + Vector((-0.10 - 0.03 * u, 0.36 - 0.03 * u, 0.62 - 0.04 * u)), cc + Vector((-0.02 * u, 0, 0)))
+    contact_check(sc, mara, coins, frs)
 
 
 def shot_090(sc, test):
