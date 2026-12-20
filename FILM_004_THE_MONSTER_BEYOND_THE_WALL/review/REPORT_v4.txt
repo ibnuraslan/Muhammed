@@ -76,3 +76,9 @@ Parameters: EYE_ANGLE / EYE_Z env vars in build_beast.eye_frames (defaults 75 / 
 * Eye quality: new emissive eye shader - white-hot core -> amber -> orange -> deep-red rim, fibrous iris streaks,
   dark vertical slit pupil; glossy clear cornea with a highlight; a small warm point light in each socket spills glow
   onto the brow/skull. Glow, cornea light and socket light all scale with head.eye_glow (gentle = 0.25).
+
+=== v9 (user marked BOTH eyes on the v6 face close-up) - review/beast_v9.png, beast_v9_eyes_check.png ===
+Both marks were mapped onto the skull with the same camera-match + ray-cast as v8:
+  eye R (-Y): (9.78, -2.72, 13.01) m, facing (0.23, -0.84, 0.49);  eye L: (10.81, -1.71, 12.53) m, facing +X.
+The old eye that peeked at the dome edge is gone. beast_v9_eyes_check.png = same camera as the user's screenshot
+(left), straight front (middle), side (right) for direct comparison with the marks. Values: EYE_MARKS in build_beast.py.

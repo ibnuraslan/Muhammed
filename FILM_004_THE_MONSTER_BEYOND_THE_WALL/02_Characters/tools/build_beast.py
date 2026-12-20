@@ -387,7 +387,11 @@ def cornea_material():
     return m
 
 
-EYE_R_MARK = ((10.804, -1.675, 12.53), (0.997, 0.042, 0.061))   # user-marked R eye (world m, normal)
+# v9: BOTH eye positions marked by the user on the v6 face close-up, mapped onto the skull by ray-casting the v6 face
+# camera through each mark (hit point m, surface normal). The old +Y eye peeking at the dome edge is gone.
+EYE_MARKS = {"R": ((9.781, -2.723, 13.008), (0.231, -0.839, 0.493)),
+             "L": ((10.805, -1.711, 12.533), (0.999, 0.03, 0.031))}
+EYE_R_MARK = None
 EYE_R2 = 0.010   # v5: slightly smaller than v4 (0.012)
 
 
@@ -442,6 +446,8 @@ def eye_frames(ob):
     # v6 face camera through the marked pixel (scratch tool circle.py) -> hit point + surface normal
     if EYE_R_MARK:
         out["R"] = (Vector(EYE_R_MARK[0]), Vector(EYE_R_MARK[1]).normalized())
+    for s_, (p_, n_) in EYE_MARKS.items():
+        out[s_] = (Vector(p_), Vector(n_).normalized())
     P("eyes v7: forward %s, dome mid-plane offset %.2f m, half-width at eye %.2f m, R %s, L %s" % (
         np.round(f, 2), mid, abs(tL), np.round(out["R"][0], 2), np.round(out["L"][0], 2)))
     return out, f, lat
