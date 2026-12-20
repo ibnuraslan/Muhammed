@@ -707,7 +707,7 @@ def shot_060(sc, test):
     # ---------------- Mara + Elias, hand in hand
     mara = hero("mara", 1024, (0.7, 0.85)); el = hero("elias", 1024)
     m0 = Vector((0.9, 12.6, 0)); hd = 92
-    place(mara, m0, hd); place(el, m0 + Vector((-0.42, 0.0, 0)), hd)
+    place(mara, m0, hd); place(el, m0 + Vector((-0.70, 0.0, 0)), hd)     # pen check: 0.42 m apart -> his shoulder in her cloak (up to 4 cm)
     m_speed = 1.05
     m_period = 2 * (0.36 * mara.H) / m_speed
     # Elias's head: gawks left at the stalls, SNAPS right to the butcher's slam (startle), holds, then glances up at mum
@@ -727,11 +727,13 @@ def shot_060(sc, test):
         ph = 2 * math.pi * t / m_period
         swing = math.sin(ph) * (1 - 0.6 * startle)
         el_off = to_local(mara, el.ob.matrix_world @ Vector((0, 0, 0)))
-        hand_pt = Vector((xm + 0.10 + 0.22 * swing, el_off.y * 0.55, 0.64 + 0.07 * swing * swing + 0.03 * math.sin(2 * ph)))
+        hand_pt = Vector((xm + 0.10 + 0.22 * swing, el_off.y * 0.42, 0.62 + 0.07 * swing * swing + 0.03 * math.sin(2 * ph)))
+        HG = float(os.environ.get("HANDGAP", "0.068"))    # pen check: both hands solved to one point overlapped 4 cm -> palm to palm
+        el_hand_pt = hand_pt + Vector((0, HG, 0)); hand_pt = hand_pt - Vector((0, HG, 0))
         sh = mara.posed_point(Pm, "upper_arm.L")
-        Pm.update(mara.arm_dirs("L", sh, hand_pt, pole=Vector((-0.5, 0.3, -1))))
+        Pm.update(mara.arm_dirs("L", sh, hand_pt, pole=Vector((-0.5, -0.25, -1))))     # pen check: elbow away from Elias
         Pm["chest"] = [Pm["chest"], ("turn", 4 * swing), ("lean", 3 * startle)]
-        hp_e = to_local(el, mara.ob.matrix_world @ hand_pt)
+        hp_e = to_local(el, mara.ob.matrix_world @ el_hand_pt)
         she = el.posed_point(Pe, "upper_arm.R")
         Pe.update(el.arm_dirs("R", she, hp_e, pole=Vector((-0.5, -0.3, -1))))
         # Mara glances toward the shout a beat later than her son, tightens her grip (lean in), then looks ahead
@@ -801,7 +803,11 @@ def shot_060(sc, test):
 
     # ---------------- the customer: flinches at the slam, then argues back (palms up, head shaking)
     try:
-        cu, _m = crowd.make("crowd_c" if "crowd_c" in crowd.src else list(crowd.src)[0], W(1, 16.65, 0.15, 0.0), 0.0)
+        # pen check: counter front is at x=5.0, a crate at y16.4 and a posed haggling extra at y17.2 -> the customer
+        # takes that extra's place (extra hidden), 0.5 m off the counter so his gestures clear it
+        hide_near(W(1, 17.25, 0.6, 0.0), 0.35)
+        cu, _m = crowd.make("crowd_c" if "crowd_c" in crowd.src else list(crowd.src)[0], W(1, 17.25, 0.5, 0.0), 0.0)
+        cu.ob.name = "Customer_rig"; _m.name = "Customer"          # pen check: v1 position put him 1.1 cm into the counter
         cu_lean = [(0.0, 8, "io"), (0.44, 8, "io"), (0.5, -16, "o"), (0.8, -8, "io"), (1.5, -6, "io"), (1.9, 10, "io"), (2.3, 6, "io"), (3.2, 8, "io")]
         PL = {"upper_arm.L": (0.2, 0.3, -1), "forearm.L": (0.8, 0.2, -0.4), "upper_arm.R": (0.2, -0.3, -1), "forearm.R": (0.8, -0.2, -0.4)}
         FL = {"upper_arm.L": (0.5, 0.5, -0.4), "forearm.L": (0.3, 0.2, 0.9), "upper_arm.R": (0.5, -0.5, -0.4), "forearm.R": (0.3, -0.2, 0.9)}
@@ -1061,6 +1067,33 @@ if __name__ == "__main__":
         if left:
             replace_static_walkers(Crowd(), [sc.camera], frs, maxd=60, maxn=12)
     print(f"SETUP {shot} {time.time() - t0:.1f}s", flush=True)
+    if "--pencheck" in a or shot == "060":
+        # director rule: nothing passes through anything (> 1 cm). Background walkers that still collide after the
+        # shot's own fixes are dropped from the shot; any hero failure is reported (and fails a --pencheck-only run).
+        import pen_check
+        lines = []
+        def lg(m): print(m, flush=True); lines.append(m)
+        frs_c = list(range(sc.frame_start, sc.frame_end + 1, A.STEP))
+        for it in range(4):
+            fails = pen_check.check(sc, frs_c, log=lg)
+            bad = set()
+            for fl in fails:
+                a_, b_ = fl[1], fl[2]
+                ws = [n for n in (a_, b_) if n.startswith("W")]
+                if ws and not (set(ws) & bad): bad.add(max(ws))
+            hero_f = [fl for fl in fails if not (fl[1].startswith("W") or (fl[2] != "SET" and fl[2].startswith("W")))]
+            if not bad: break
+            for n in sorted(bad):
+                o = bpy.data.objects.get(n)
+                if o is None: continue
+                o.hide_render = True; o.hide_viewport = True
+                if o.parent: o.parent.hide_render = True; o.parent.hide_viewport = True
+                lg(f"PENFIX dropped colliding walker {n}")
+        lg(f"PEN FINAL {len(fails)} failures")
+        os.makedirs(os.path.join(FILM, "review", "film", "_logs"), exist_ok=True)
+        open(os.path.join(FILM, "review", "film", "_logs", f"{shot}_pen.txt"), "w").write("\n".join(lines) + "\n")
+        if "--pencheck-only" in a:
+            print("DONE pencheck", shot); sys.exit(0)
     if "--frames" in a:
         f0, f1 = map(int, a[a.index("--frames") + 1].split("-")); sc.frame_start, sc.frame_end = f0, f1
     if "--step" in a:

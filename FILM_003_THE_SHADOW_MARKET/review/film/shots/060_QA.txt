@@ -35,5 +35,31 @@ Checklist
 
 Render: 1280x720 output. EEVEE on lavapipe (CPU Vulkan) was about 50 s per frame, so the final was rendered at
 70% (896x504), 2 TAA samples and 12 volumetric samples, then lanczos-upscaled to 1280x720.
-It is on twos, 72 frames at 24 fps (3.0 s). The render hit its 25-min timeout before drawings 69 and 71, so drawing 67 holds for the last 6 frames (0.25 s, under the 0.5 s stillness limit).
+It is on twos, 72 frames at 24 fps (3.0 s). Re-render after the penetration pass: all 36 drawings rendered (no held frames).
 Known remaining issue: a foreground awning roof at the lower right hides the butcher's lower body and some of the cleaver; the arm acting above it still reads.
+
+==== Interpenetration pass (director rule: nothing passes through anything, fail > 1 cm) ====
+Tool: 07_Animation/pen_check.py, run automatically by seq01_lower.py for 060 before the render on every drawing
+(36 drawings, on twos). It builds world-space BVHTrees of every character mesh (Heroes and AnimCrowd, with the cleaver
+counting as part of the butcher) against each other and against all visible set geometry and instances (stalls,
+counters, crates, barrels, carts, posed extras, walls). Overlapping triangle pairs give candidate vertices; a vertex
+behind the other surface counts as penetrating, and its distance is the depth, checked both ways.
+Ground contact (upward faces below 0.35 m), fog volumes and rain are excluded.
+Log: review/film/_logs/060_pen.txt (gitignored render log). For a quick check without rendering:
+  blender -b --gpu-backend vulkan -P 07_Animation/seq01_lower.py -- 060 --pencheck-only    [PEN_ONLY=mara,elias,...]
+
+First run: 224 failures. Fixes:
+- Mara x Elias, 36/36 drawings, up to 4.2 cm. Both hands were solved to one point, and his right shoulder sat
+  inside her cloak (forearm.L / hand.L x upper_arm.R / forearm.R). Fixes: Elias walks 0.70 m from her (was 0.42),
+  her elbow pole now points away from him, the clasp point moved toward her (0.42 of the gap, z 0.62), and the hands
+  are solved palm to palm 2 x 6.8 cm apart. Intermediate runs: 4.2 -> 3.4 -> 1.1 -> 0 cm.
+- Customer x stall, 1.1 cm (hands into the counter top). The first moves hit a crate (y 16.4) and then a posed
+  haggling extra (y 17.2); I found both by ray probe. He now takes that extra's place (extra hidden) at y 17.25,
+  0.5 m off the counter front (x 5.0). Also renamed "Customer" so the auto-drop can never remove him.
+- Butcher and cleaver: no failures; the slam stops on the block surface.
+- Background walkers: 12 of them walk through stalls, counters or posed extras along the sidewalk edges (up to 33 cm),
+  or through each other (up to 7 cm). The script drops a walker that hits the set, and only one walker of each
+  colliding pair: W02/W24, W04/W09, W07/W08, W14, W15, W16/W19, W18/W22, W06, W11, W23, W25, W26.
+  This makes the background crowd lighter.
+Final verification pass on the rendered state: 0 failures over 36 drawings, 21 characters.
+The posed static extras are part of the set geometry (checked as obstacles, not against each other).
