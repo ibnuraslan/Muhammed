@@ -389,7 +389,8 @@ def cornea_material():
 
 # v9: BOTH eye positions marked by the user on the v6 face close-up, mapped onto the skull by ray-casting the v6 face
 # camera through each mark (hit point m, surface normal). The old +Y eye peeking at the dome edge is gone.
-EYE_MARKS = {"R": ((9.781, -2.723, 13.008), (0.231, -0.839, 0.493)),
+EYE_MARKS = {   # LOCKED - approved by the user 2026-12-21
+             "R": ((9.781, -2.723, 13.008), (0.231, -0.839, 0.493)),
              "L": ((10.805, -1.711, 12.533), (0.999, 0.03, 0.031))}
 EYE_R_MARK = None
 EYE_R2 = 0.010   # v5: slightly smaller than v4 (0.012)
