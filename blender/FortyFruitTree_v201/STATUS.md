@@ -62,3 +62,16 @@
 - S03 (f185–255): camera ~25% closer (78 mm); the bud + pink outline now read, the hand still places it.
 - Re-rendering only f185–255 and f1201–1399 (body keys interpolate into the neighbouring shots), spliced into pass 2.
   Pass-2 ETA moves to ≈01:15 UTC. (A direct reply to the director session was refused by the platform, so it is logged here.)
+
+## 22:00 UTC (T+4:33)
+- Pass 2 had reached 397/1173 frames (film 1–397, 1173–1567). Recent rate with the parallel range re-render: 48 s/frame per
+  worker; without it 28.7 s/frame per worker = 14.3 s/frame overall.
+- Watched the new frames (film 237–397 and 1409–1567). Faults found and fixed:
+  - S12 f1372–1525: the trunk sap pulses read as straight glowing sticks off the bark → trunk pulses removed (branch pulses
+    stay on the bark); the trunk highlight is now a 3D cyan ring round the trunk at f1478–1522 (index-pass outlines on the tree
+    instance never showed). Same for the S14 tree beat (lime ring f1680–1716).
+  - S03 f256–336 (peach tree): grey blurred blob bottom-left and blotchy lime fills on small peaches → camera raised, one lime
+    ring on a single peach instead.
+- Director notes (S11 face hold, S03 bud size): fixed and spliced in (f185–255, f1201–1357 re-rendered).
+- Workers restarted at 22:00 on the fixed file; they skip finished frames, and f257–335 + f1359–1525 were cleared to re-render.
+  283/1173 frames valid now. 890 left × 14.3 s → **ETA ≈ 01:35 UTC**.

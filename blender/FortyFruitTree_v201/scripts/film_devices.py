@@ -22,6 +22,10 @@ ring('Ring_Cut2', G2 + N2 * (R2 + 0.004), N2, 0.03, LIME, 944, 962)
 ring('Ring_Cut3', G3 + N3 * (R3 + 0.004), N3, 0.03, LIME, 969, 990)
 FORK_C = (SH1['fruits'][0].location + PLUMS[3].location + SH2['fruits'][0].location + SH3['fruits'][0].location) / 4
 ring('Ring_Peach', SH1['fruits'][1].location, Vector((0.1, -1, -0.3)), 0.05, LIME, 1191, 1220)
+_pk = max(PEACHES, key=lambda o: -(o.location - Vector((0.6, -1.4, 1.5))).length)
+ring('Ring_PeachTree', _pk.location, (Vector((0.6, -1.4, 1.5)) - _pk.location).normalized(), 0.09, LIME, 274, 330, 0.005)
+ring('Ring_Trunk', Vector((0.02, 0.03, 0.36)), Vector((0, 0, 1)), 0.38, CYAN, 1478, 1522, 0.006)
+ring('Ring_Trunk2', Vector((0.07, 0.18, 1.25)), Vector((0, 0, 1)), 0.34, LIME, 1680, 1716, 0.006)
 ring('Ring_Fork', FORK_C, Vector((0, -1, 0.25)), 0.16, CYAN, 1936, 1985, 0.003)
 # dotted cyan arc "closely related": from the peach bud to the plum cluster, with a small leaf icon at the top
 a0 = BUD.matrix_world.translation + N1 * 0.01; a1 = PLUMS[2].location
@@ -81,7 +85,6 @@ def on(f, hold=36, peak=1.0, r=8): return [(1, 0.0), (f, 0.0), (f + r, peak), (f
 dev('cut_T', 1, LIME, 'outline', on(42, 34))
 dev('plums', 2, LIME, 'outline', on(124, 34))
 dev('bud', 3, PINK, 'outline', on(210, 24))
-dev('peaches_bg', 4, LIME, 'outline', on(272, 44))
 dev('bud_fill', 3, LIME, 'fill', on(517, 30, 0.8))
 dev('shoot1', 6, LIME, 'outline', on(812, 44))
 dev('cherries', 8, RED, 'outline', on(1090, 28))
@@ -91,8 +94,6 @@ for k in range(3):
     dev('canopy_fill%d' % k, 12 + k, LIME, 'fill', on(1276 + k * 10, 26, 0.7))
 for k, f0 in enumerate((1791, 1821, 1851, 1881)):
     dev('canopy_fill_b%d' % k, 12 + k % 3, LIME, 'fill', on(f0, 10, 0.6))
-dev('trunk', 20, CYAN, 'outline', on(1478, 26))
-dev('tree', 20, LIME, 'outline', on(1688, 14))
 # object indices (instances take the index of their instancer)
 bpy.data.objects['HeroTree'].pass_index = 20
 for o in SH1['fruits']: o.pass_index = 10

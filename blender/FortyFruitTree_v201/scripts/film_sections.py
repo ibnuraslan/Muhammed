@@ -110,8 +110,8 @@ PULSES = []
 for k, (o, x_off) in enumerate(((PB, 0.05), (bpy.data.objects['BranchB'], -0.07), (bpy.data.objects['BranchC'], 0.12))):
     bp = [o.matrix_world @ p.co for p in o.data.splines[0].bezier_points][::-1]
     rr = [p.radius for p in o.data.splines[0].bezier_points][::-1]
-    pts = [p + Vector((0, -1, 0.6)).normalized() * (r + 0.004) for p, r in zip(bp, rr)] + trunk_line(x_off, bp[-1].z - 0.05)
-    cu = bpy.data.curves.new('Pulse%d' % k, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.007; cu.bevel_resolution = 2
+    pts = [p + Vector((0.3, -1, 0.7)).normalized() * (r + 0.003) for p, r in zip(bp, rr)]   # on the bark, branch tip -> trunk
+    cu = bpy.data.curves.new('Pulse%d' % k, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.006; cu.bevel_resolution = 2
     sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
     for i, p in enumerate(pts): sp.points[i].co = (*p, 1)
     po = bpy.data.objects.new('Pulse%d' % k, cu); C_FX.objects.link(po); cu.materials.append(M_CYAN)
