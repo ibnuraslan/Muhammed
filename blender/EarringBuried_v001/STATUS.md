@@ -26,3 +26,14 @@
 - Full preview render started 21:47 UTC from the exact package: 540x960, every 2nd frame (30 fps), 8 spp + OIDN, motion blur.
   Measured: 22-23 s/frame on side shots (rear macros ~35-40 s). 707 frames => ETA ~02:30 UTC.
 - Next: watch every frame as pages come in, fix, re-render changed ranges, captions, NEG test, style_check, clip_scan, 2K upscale.
+
+## 22:35 UTC: status 3
+- Watching preview page 1 (frames 1-99) found a rejection-level fault: the side->rear whip (f45-f87) flew the camera through the
+  hanging hair (fog/blur frames). Render stopped. New `scripts/clearance_check.py` measures camera distance to skin and hair on
+  every frame: whips now route under the lobe on the stud side, the rear camera looks from below (away from the neck), and
+  1 044 hair strands that came within 2.5 cm of the camera path are hidden. Result: no frame closer than 1.17 cm to skin
+  (only the rear macro push onto the lobe) and 0 hair frames. Low-res whip test frames confirmed clean.
+- Grade (NL-K, test stills): luma 115 (90-120 ok), sd 50 (>=48 ok), colourfulness 60 (38-70 ok), p98 201 ok; key light lowered
+  further so the lobe no longer reads milky.
+- Full preview restarted 22:33 UTC from the exact package (md5 1358bf18...), 540x960 30 fps, 8 spp: measured 21-38 s/frame
+  (avg ~28 s) => ETA ~04:00 UTC. I keep watching pages as they render and will stop early for any further fault.

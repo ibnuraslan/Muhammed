@@ -761,7 +761,7 @@ def area(name, loc, target, size, energy, col, spread=None):
     o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc
     o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     return o
-KEY = area('Key', Lm + Vector((0.10, -0.12, 0.16)), Lm, 0.06, 0.22, (1.0, 0.86, 0.74), 55)
+KEY = area('Key', Lm + Vector((0.10, -0.12, 0.16)), Lm, 0.06, 0.15, (1.0, 0.86, 0.74), 55)
 UNDER = area('KeyUnder', Lm + Vector((-0.02, -0.12, -0.13)), O, 0.07, 0.70, (1.0, 0.88, 0.78))
 RIM = area('Rim', Lm + Vector((0.06, 0.16, 0.06)), Lm, 0.08, 0.60, (0.55, 0.92, 1.0))
 REARF = area('RearFill', O + (N - Vector((0, 0, 0.8)) - Vector((0, 0.2, 0))).normalized() * 0.09 + Vector((0, -0.02, 0.0)), O, 0.05, 0.85, (1.0, 0.93, 0.88))

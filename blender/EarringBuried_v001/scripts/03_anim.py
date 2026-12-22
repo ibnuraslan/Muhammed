@@ -149,21 +149,22 @@ def rot(v, yaw, pitch):
     ax = v.cross(Z).normalized()
     return (Matrix.Rotation(math.radians(pitch), 3, ax) @ v).normalized()
 SIDE = (Np * math.cos(math.radians(8)) + ZB * math.sin(math.radians(8)) + A * 0.08).normalized()
-REAR = (N - Z * 0.8 - Vector((0, 1, 0)) * 0.2).normalized()
+REAR = (N * 0.75 - Z * 1.0 + Vector((0, 1, 0)) * 0.1).normalized()
+LOW = (A * 0.55 - Z * 1.0 + Np * 0.25).normalized()
 R34 = (-Z + Np * 0.3 + N * 0.45).normalized()
 LAT = (A + Np * 0.5 - Z * 0.2).normalized()
 L34 = (A * 0.6 + Np * 0.8 - Z * 0.2).normalized()
 TS = Lm - ZB * 0.004 + Np * 0.008
 CAM = [  # (t, base dir, yaw, pitch, dist, target)
-    (0.00, SIDE, 0, 0, 0.130, TS), (0.62, SIDE, -7, 2, 0.112, TS),
-    (0.95, REAR, 6, 0, 0.078, O), (1.90, REAR, -4, 0, 0.064, O), (2.65, REAR, -12, 6, 0.054, O), (3.10, REAR, -16, 8, 0.050, O),
-    (RESET, LAT, -10, 0, 0.090, Lc), (3.78, SIDE, 12, 0, 0.115, TS), (4.55, SIDE, 4, -3, 0.103, TS - A * 0.006), (5.25, SIDE, -6, -5, 0.098, TS),
+    (0.00, SIDE, 0, 0, 0.130, TS), (0.62, SIDE, -7, 2, 0.112, TS), (0.80, LOW, 0, 0, 0.085, Lm),
+    (0.95, REAR, 6, 0, 0.078, O), (1.90, REAR, -4, 0, 0.064, O), (2.65, REAR, -12, 6, 0.054, O), (3.10, REAR, -16, 8, 0.050, O), (3.25, LOW, 10, 0, 0.080, Lm),
+    (RESET, LAT, -10, 0, 0.090, Lc), (3.78, SIDE, 12, 0, 0.115, TS), (4.55, SIDE, 4, -3, 0.103, TS - A * 0.006), (5.25, SIDE, -6, -5, 0.098, TS), (5.45, LOW, 6, 0, 0.088, Lm),
     (5.65, R34, -10, 0, 0.085, O), (6.60, R34, 8, 4, 0.077, O), (7.55, R34, 24, 6, 0.070, O),
     (8.05, SIDE, -6, 0, 0.160, TS), (9.00, SIDE, 6, 2, 0.150, TS), (9.95, SIDE, 10, 0, 0.128, TS + A * 0.008),
     (10.75, L34, 0, 0, 0.088, Lc), (11.35, SIDE, 8, 0, 0.118, TS), (12.45, SIDE, -6, -3, 0.104, TS),
     (13.35, SIDE, -2, -6, 0.088, TS - A * 0.010), (14.05, SIDE, 4, -4, 0.080, O + Np * 0.0), (15.00, SIDE, 10, 0, 0.074, O),
-    (15.60, SIDE, 2, 0, 0.100, TS), (16.05, REAR, -10, 0, 0.072, O), (17.00, REAR, 4, 4, 0.061, O), (18.00, REAR, 12, 6, 0.053, O),
-    (18.90, REAR, 4, 2, 0.049, O), (19.40, SIDE, -12, 0, 0.140, TS), (19.95, SIDE, -4, 0, 0.118, TS), (20.85, SIDE, 5, -2, 0.135, TS),
+    (15.60, SIDE, 2, 0, 0.100, TS), (15.82, LOW, 0, 0, 0.085, Lm), (16.05, REAR, -10, 0, 0.072, O), (17.00, REAR, 4, 4, 0.061, O), (18.00, REAR, 12, 6, 0.053, O),
+    (18.90, REAR, 4, 2, 0.049, O), (19.15, LOW, 0, 0, 0.090, Lm), (19.40, SIDE, -12, 0, 0.140, TS), (19.95, SIDE, -4, 0, 0.118, TS), (20.85, SIDE, 5, -2, 0.135, TS),
     (21.65, SIDE, 0, -4, 0.094, O), (22.55, SIDE, 8, -2, 0.100, TS), (23.55, SIDE, 0, 0, 0.130, TS)]
 for t, d, yw, pt, dist, tg in CAM:
     dd = rot(d, yw, pt)
@@ -179,6 +180,23 @@ for t, d, yw, pt, dist, tg in CAM:
     camd.dof.aperture_fstop = 32.0 if d is REAR or d is R34 else 16.0
     camd.dof.keyframe_insert('aperture_fstop', frame=F(t))
 json.dump([(t, tuple(rot(d, yw, pt)), dist, tuple(tg)) for t, d, yw, pt, dist, tg in CAM], open(os.path.join(HERE, 'camera_keys.json'), 'w'))
+# hair strands that come within 2.5 cm (model units) of the camera path are hidden (radius 0)
+from mathutils.kdtree import KDTree
+cps = []
+for fr_ in range(sc.frame_start, sc.frame_end + 1, 2):
+    cps.append(Vector([fc.evaluate(fr_) for fc in sorted([c for c in iter_fcurves(cam.animation_data.action) if c.data_path == 'location'], key=lambda c: c.array_index)]))
+kd = KDTree(len(cps))
+for i, p in enumerate(cps): kd.insert(p, i)
+kd.balance()
+hc = ob['Hair'].data; HPn = hc.curves[0].points_length if hasattr(hc.curves[0], 'points_length') else 14
+pos = hc.attributes['position'].data; rad = hc.attributes['radius'].data
+n_cut = 0
+for c in range(len(hc.curves)):
+    st0 = c * HPn
+    if any(kd.find(Vector(pos[st0 + j].vector))[2] < 0.025 for j in range(HPn)):
+        for j in range(HPn): rad[st0 + j].value = 0.0
+        n_cut += 1
+print('hair strands hidden near camera path', n_cut)
 sc.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=ARGS[0])
 print('ANIM_DONE', sc.frame_start, sc.frame_end)
