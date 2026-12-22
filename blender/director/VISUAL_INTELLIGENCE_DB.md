@@ -58,3 +58,10 @@ Status: seeded from general craft and our own 100+ films. Reference-video findin
 - **VI-125** · #twist #ui · Word-swap reveal: the twist word physically replaces the expected word in on-screen text (strike-through, letters reshuffle). · Makes a verbal twist visual and legible. · LicensedIdentity plan
 - **VI-126** · #double #staging · Same-rig double: tell two instances of one rig apart by silhouette wardrobe (warm tee vs dark suit), tempo (fast asymmetric vs slow symmetric), rim colour, and depth separation with rack focus. Never a mirrored side-by-side two-shot. · Reads 'same face, different man' instantly with no duplicate-rig confusion. · LicensedIdentity v2 plan
 - **VI-127** · #contact #escort · Safe 'drag': a backward escort with one bicep cup + flat palms on the back, camera on the flat-palm side, the victim's free arm reaching. Reads as dragged without lifts or wrist grabs. · Cuts the studio's most-rejected contact fault. · LicensedIdentity v2 plan
+
+### VI-EAR-01 · Peel cutaway as a no-cut transition · tags: transition, x-ray, macro, one-camera
+Why: a diagonal alpha wipe with a curling skin flap swaps the outside for the inside at the exact VO word, and the eye reads it as a reveal rather than a cut. How: a Gradient mask at 35° driven by `Peel` plus a Simple Deform flap on the wipe edge; the camera keeps moving through it. Source: competitor earring reel (12M), reference/earring/BREAKDOWN.md.
+### VI-EAR-02 · Word-synced object outline · tags: highlight, attention
+Why: a 3-frame pop of a yellow emissive hull on the object at the noun ties word to object instantly. Use it 3–4× per film, 0.5–0.9 s each. Source: same.
+### VI-EAR-03 · One-float deformation story · tags: rig, deformation
+Why: driving every shape key from one `depth` float keeps a slow, uncomfortable process monotonic and continuous across shots. Source: EarringBuried plan.
