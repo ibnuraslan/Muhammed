@@ -33,3 +33,7 @@ Mark each test PASS or FAIL with a reason, fix the failures, and re-run.
 - SFX only for visible sources.
 - No gore, and the stylised clean look is kept.
 - Factual accuracy is checked against the research sources.
+
+## NEG test: negative reference (client, Dec 22 2026, reference/negative/)
+FAIL if any shot shows: a static camera/framing over about 1 s · ball-pit particle clutter (loose jittering spheres/capsules) · waxy doll skin or painted-dot detail ·
+a static texture close-up ending · an object named in the VO without an outline highlight on its word.

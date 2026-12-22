@@ -227,3 +227,16 @@ PAYOFF PASS · REWATCH PASS · PRODUCTION PASS (risks below) · ORIGINALITY PASS
   5. Hair render time → 18k children, with simplify children at 0.5 in previews.
   6. The VO is not recorded yet → every key in this plan is estimated: retime all keys from the real VO word timings (whisper) before the build.
 - `style_check.py` must PASS on the test frames: S1 f1, S3 f260, S8 f1000 and S9 f1240.
+
+## Phase E addendum: NEGATIVE-REFERENCE test (client, Dec 22 2026)
+Source: `blender/director/reference/negative/` (PimpleSqueeze, "the definition of low quality"). New test **NEG**: no shot may show its symptoms.
+**Pass 1 against NEG**
+| Symptom | Result in v1 | Fix |
+|---|---|---|
+| Static camera or framing held for more than about 1 s (theirs: 7 s) | PASS: every shot has a push or orbit, and the framing or move direction changes every 0.75–2.0 s. **FAIL** for S9 (4.0 s on one section framing) | S9 is split at f1160: the camera orbits 20° and pushes in on the empty channel as the post exits, so no framing lasts over 2 s with motion, and no static camera lasts over 1 s anywhere |
+| Ball-pit particle clutter | **RISK**: S6–S9 GN fat globules could read as loose spheres | Fat is packed into **lobules bounded by thin septa** (cells meet, flattened 0.3 on the normal, Poisson min distance = radius, so no gaps or floating). There is NO jitter or idle motion on instances: they only move when the back displaces them. Max 1 500, single hue family. There are no free-floating cells, bacteria or capsules anywhere |
+| Waxy doll skin / painted-dot detail | **RISK** | Gate: on the test frames, pores must be visible at preview scale, roughness breakup ≥ ±0.08, SSS backlight visible on the rim, and skin hue 18–22° at S 0.55–0.65 (the reference measured #CC7F5C). A flat, uniform specular sheen fails |
+| Static end texture | PASS: S10 ends on a moving front 3/4 with hair motion, a push, the green gap outline and the logo. It is not a texture close-up | none |
+| A named object without an outline | **FAIL**: v1 outlined only the back (S1, S7, S9), the stud (S5) and the gap (S10) | Outlines now land on every named object, on its word: **earlobe** S2 f150 (a rim-only hull on the lobe silhouette, 30 f) · **hole** S3 f240 (a ring hull on the channel opening) · **post** S4 f340 (the post hull, 30 f) · **lobe** S5 f500 (rim, 24 f) · **stud** S5 f590 · **skin** S6 f720 (an outline on the split epidermis edge) · **back** S7 f750 · **gold loops** S8 f930 (both loops outlined just BEFORE each vanishes, so the eye watches them disappear) · **stud** S9 f1110 (as it starts to withdraw) · **back** S9 f1230 · **gap** S10 f1350 (green). Duration 0.5–0.9 s each, never two at once |
+**Pass 2 against NEG:** static holds PASS · clutter PASS (lobule packing, no idle jitter) · skin PASS (gated at the test frames) · end PASS ·
+outlines PASS (11 outlines, one per named object). Status stays **AUDITED**. The build session must re-check NEG on the moving preview, not on stills.
