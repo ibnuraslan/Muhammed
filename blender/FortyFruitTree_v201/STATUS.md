@@ -48,3 +48,10 @@
 - **Preview pass 2 started 20:00**, same settings (540×960, 30 fps, 6 spp + OIDN, motion blur). Measured 14.3 s/frame →
   **ETA ≈ 00:40 UTC**. Package trial: 71 MB packed (JPEG recompression of non-alpha textures, debris decimation).
 - SFX: 68 CC0 Freesound cues on visible actions (knife, tape, whips, pops, rustles, root/vein shimmer, palm pat) + a low leaf bed.
+
+## 20:57 UTC (T+3:30)
+- Pass 2: 234/1173 frames (film frames 1–~235 and 1173–~1407), 28.7 s/frame per worker → 14.3 s/frame overall, **ETA ≈ 00:40 UTC**.
+- Watched every pass-2 frame so far (contact pages): the S01 hook (knife scoring the T, sap, lime outline) is clean; the hand now
+  leaves upward; the S02 pull-back passes the plums cleanly; S03 pinch shows the whole hand placing the bud (pink outline);
+  S10 almond / peach ring / plum outline clean (no speckle); S11 canopy burst with the Grafter looking up; S12 branch ride clear.
+- Open notes: S03 bud is small in frame (the hand carries the beat); S11 face holds ~1.6 s with little expression change.
