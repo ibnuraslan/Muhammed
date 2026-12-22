@@ -21,6 +21,7 @@ def ring(name, loc, normal, radius, col, f_in, f_out, minor=0.0025):
 ring('Ring_Cut2', G2 + N2 * (R2 + 0.004), N2, 0.03, LIME, 944, 962)
 ring('Ring_Cut3', G3 + N3 * (R3 + 0.004), N3, 0.03, LIME, 969, 990)
 FORK_C = (SH1['fruits'][0].location + PLUMS[3].location + SH2['fruits'][0].location + SH3['fruits'][0].location) / 4
+ring('Ring_Peach', SH1['fruits'][1].location, Vector((0.1, -1, -0.3)), 0.05, LIME, 1191, 1220)
 ring('Ring_Fork', FORK_C, Vector((0, -1, 0.25)), 0.16, CYAN, 1936, 1985, 0.003)
 # dotted cyan arc "closely related": from the peach bud to the plum cluster, with a small leaf icon at the top
 a0 = BUD.matrix_world.translation + N1 * 0.01; a1 = PLUMS[2].location
@@ -85,7 +86,6 @@ dev('bud_fill', 3, LIME, 'fill', on(517, 30, 0.8))
 dev('shoot1', 6, LIME, 'outline', on(812, 44))
 dev('cherries', 8, RED, 'outline', on(1090, 28))
 dev('almonds', 9, LIME, 'outline', on(1150, 16))
-dev('peaches', 10, LIME, 'outline', on(1190, 14))
 dev('plums2', 2, LIME, 'outline', on(1229, 14))
 for k in range(3):
     dev('canopy_fill%d' % k, 12 + k, LIME, 'fill', on(1276 + k * 10, 26, 0.7))
@@ -108,7 +108,8 @@ def comp_dev(name, idx, col, kind, ramp):
     mb_.inputs['Size'].default_value = (4, 4)
     try: mb_.inputs['Type'].default_value = 'Fast Gaussian'
     except Exception: pass
-    msk = mb_.outputs['Image']
+    th = N.new('ShaderNodeMapRange'); th.clamp = True; th.inputs['From Min'].default_value = 0.3; th.inputs['From Max'].default_value = 0.65
+    Lk.new(mb_.outputs['Image'], th.inputs['Value']); msk = th.outputs['Result']
     st = N.new('ShaderNodeValue'); st.name = 'STR_' + name
     for f, v in ramp:
         st.outputs[0].default_value = v; st.outputs[0].keyframe_insert('default_value', frame=f)

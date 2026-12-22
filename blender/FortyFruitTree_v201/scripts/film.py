@@ -145,8 +145,8 @@ for f, k in ((1, 5), (10, 7), (20, 9), (30, 11), (38, 12)):
 key_knife(41, Hh[0] + N1 * 0.012, knife_frame(G1, D1, N1, -0.36))
 for f, k in ((44, 0), (50, 3), (56, 6), (61, 9), (66, 12)):
     key_knife(f, Hh[k] + N1 * 0.0005, knife_frame(G1, D1, N1, -0.36 + 0.72 * k / 12))
-key_knife(74, Hh[12] + N1 * 0.03 + Vector((0, -0.02, 0.01)), knife_frame(G1, D1, N1, 0.2))
-key_knife(110, S1 + Vector((-0.12, -0.18, -0.12)), knife_frame(G1, D1, N1, 0.4))
+key_knife(74, Hh[12] + N1 * 0.04 + Vector((0, 0, 0.03)), knife_frame(G1, D1, N1, 0.2))
+key_knife(110, S1 + N1 * 0.16 + Vector((-0.1, 0.04, 0.12)), knife_frame(G1, D1, N1, 0.4))
 # the knife is put away off-screen after S02 (hand below frame); visible again for the S08 cuts
 kn_w = Matrix.Translation(Vector((0, 0, 0)))
 

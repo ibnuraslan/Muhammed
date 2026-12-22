@@ -24,8 +24,8 @@ body(1, 10, 26, -8); body(60, 10, 28, -6); body(95, 9, 24, -4)
 grip(rig, 1, 'R', 'fist'); grip(rig, 1, 'L', 'relaxed')
 # ---------------- S02 face behind the branch: squint, blink, jaw shift; hand lowers off-frame
 body(130, 7, 18, 4, 2); body(150, 8, 22, 6, 3); body(184, 7, 20, 2, 1)
-key_ik(IKT, 'R', 140, knife_tip_to_wrist(S1 + Vector((-0.2, -0.22, -0.35)), knife_frame(G1, D1, N1, 0.5)), eul(knife_frame(G1, D1, N1, 0.5)), pole('R', 140), 1.0)
-key_ik(IKT, 'R', 158, knife_tip_to_wrist(S1 + Vector((-0.2, -0.22, -0.40)), knife_frame(G1, D1, N1, 0.5)), eul(knife_frame(G1, D1, N1, 0.5)), pole('R', 158), 0.0)
+key_ik(IKT, 'R', 140, knife_tip_to_wrist(S1 + N1 * 0.2 + Vector((-0.15, 0.05, -0.15)), knife_frame(G1, D1, N1, 0.5)), eul(knife_frame(G1, D1, N1, 0.5)), pole('R', 140), 1.0)
+key_ik(IKT, 'R', 158, knife_tip_to_wrist(S1 + N1 * 0.2 + Vector((-0.2, 0.05, -0.35)), knife_frame(G1, D1, N1, 0.5)), eul(knife_frame(G1, D1, N1, 0.5)), pole('R', 158), 0.0)
 key_hide(kn, 1, False); key_hide(kn, 150, True); key_hide(kn, 930, False); key_hide(kn, 1001, True)
 for o in (kh, kb): key_hide(o, 1, False); key_hide(o, 150, True); key_hide(o, 930, False); key_hide(o, 1001, True)
 # ---------------- S03 pinch: the bud shield slides down into the T (185 -> 228), release, hand away

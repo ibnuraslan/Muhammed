@@ -35,3 +35,16 @@
   p98 208, SD 50–54, colourfulness 42–43, HSV S 0.40. Final numbers will be taken on the preview.
 - **Preview render started 18:54**: 540×960, every 2nd frame (30 fps), 6 spp + OIDN, motion blur.
   Measured 11 s/frame at 4 threads; 1173 frames → **ETA ≈ 22:30 UTC**. Then: watch every page, checks, fixes.
+
+## 20:00 UTC (T+2:33)
+- Preview pass 1 (started 19:03) reached 223/1173 frames at 28.1 s/frame per worker (2 workers × 2 threads = 14.3 s/frame).
+  Watching those frames found faults, so it was stopped and restarted after fixes:
+  - S01 end: the knife hand retracted toward the lens (giant blurred fingers, ~8 frames) → now retracts toward him, out of frame top.
+  - S02: the pull-back passed through the plum branch (1 black frame + a lime smear) → routed over/clear of the branch.
+  - S03: pinch hand filled ~45% of the frame → wider framing; the whole hand + arm-to-edge now reads cleanly.
+  - S10: lime speckle on motion-blurred fruit outlines → coverage threshold on the index masks; peach outline replaced by a 3D ring.
+  - S12: an almond swept past the lens on the branch ride → camera path moved clear.
+  - Fruit close-ups (S09/S10/S15/S16) to f/8–f/11 (the earlier f/5.6 left the fruit soft).
+- **Preview pass 2 started 20:00**, same settings (540×960, 30 fps, 6 spp + OIDN, motion blur). Measured 14.3 s/frame →
+  **ETA ≈ 00:40 UTC**. Package trial: 71 MB packed (JPEG recompression of non-alpha textures, debris decimation).
+- SFX: 68 CC0 Freesound cues on visible actions (knife, tape, whips, pops, rustles, root/vein shimmer, palm pat) + a low leaf bed.
