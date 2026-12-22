@@ -11,3 +11,13 @@
   turns, fists: no tears, no melted joints). Hands: Tripo fingers are partly fused, so finger bones come from the main-hand
   template; close-up hand check is pending with the actual grips.
 - Next: orchard set + shots, then the preview render. No render timing yet (no s/frame measured).
+
+## 19:00 UTC (T+1:33)
+- Set built (`scripts/b1_set.py`): Poly Haven CC0 orchard (island_tree_02 GN instances in 8 rows, 3 depth layers), dense GN ground
+  scatter (grass, celandine, dandelion, fern, shrub, bark debris), textured ground, pure-sky HDRIs (noon → late-afternoon mix),
+  props (ladder, crates, basket, watering can, trowel), 40 procedural stone-fruit varieties, procedural bark branches.
+- Hero tree rotated so the work side is open to the sun; the graft branch sits at chest height in the open.
+- Grafter in the scene: IK arms with keyable targets, knife-in-fist grip checked from 4 sides, right-hand pinch solved
+  (thumb tip meets index tip within 2.4 mm), mustard tee via the ShirtSwap node.
+- Test stills: s/frame at 360×640, 24 spp ≈ 8–10 s (whole orchard + character). Preview estimate not measured yet.
+- Now writing the film script (props, cross-section, root cutaway, growth, devices, camera).
