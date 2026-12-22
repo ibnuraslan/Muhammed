@@ -75,3 +75,10 @@
 - Director notes (S11 face hold, S03 bud size): fixed and spliced in (f185–255, f1201–1357 re-rendered).
 - Workers restarted at 22:00 on the fixed file; they skip finished frames, and f257–335 + f1359–1525 were cleared to re-render.
   283/1173 frames valid now. 890 left × 14.3 s → **ETA ≈ 01:35 UTC**.
+
+## 23:02 UTC (T+5:35)
+- **Lost ~1 h**: the container was reclaimed at ~22:05 (the session went idle when the background wait job hit its 2 h limit),
+  so both render workers died after 20 frames. Container rebooted 23:01; workers relaunched at 23:01 (they resume, finished
+  frames are kept) and a background keep-alive wait task now runs continuously.
+- 303/1173 frames valid. Rate 27.5 s/frame per worker → 13.8 s/frame overall. 870 left → **ETA ≈ 02:25 UTC**.
+- Watched the 20 new frames (S03 peach-tree view f257–277 with the new single-peach ring, S12 start f1359–1375): clean.
