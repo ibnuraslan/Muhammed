@@ -10,6 +10,7 @@ sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounc
 r.use_persistent_data = True; r.use_motion_blur = True; r.compositor_device = 'CPU'
 for n in sc.compositing_node_group.nodes:
     if n.name.startswith('DIL_'): n.inputs['Size'].default_value = 3
+    if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (max(1, round(4 * 0.5)),) * 2
     if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (2, 2)
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93
 frames = list(range(sc.frame_start, sc.frame_end + 1, step)); k = int(len(frames) * off); frames = frames[k:] + frames[:k]

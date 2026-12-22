@@ -15,7 +15,8 @@ ng = sc.compositing_node_group
 if ng:
     for n in ng.nodes:
         if n.name.startswith('DIL_'): n.inputs['Size'].default_value = max(1, round(5 * k))
-        if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (max(1, round(3 * k)),) * 2
+        if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (max(1, round(4 * k)),) * 2
+    if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (max(1, round(3 * k)),) * 2
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
 for f in frames:
     sc.frame_set(f); r.filepath = f'{out}/f_{f:04d}.jpg'; t = time.time(); bpy.ops.render.render(write_still=True)

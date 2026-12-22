@@ -76,22 +76,23 @@ cur = rl_.outputs['Image']
 DEV = []   # (name, index, colour, kind, [(frame, strength)...])
 def dev(name, idx, col, kind, ramp):
     DEV.append((name, idx, col, kind, ramp))
-def on(f, hold=36, peak=1.0, r=12): return [(1, 0.0), (f - r, 0.0), (f, peak), (f + hold, peak * 0.85), (f + hold + r, 0.0)]
-dev('cut_T', 1, LIME, 'outline', on(44, 40))
-dev('plums', 2, LIME, 'outline', on(127, 34) + [])
-dev('bud', 3, PINK, 'outline', on(215, 28))
-dev('peaches_bg', 4, LIME, 'outline', on(280, 44))
-dev('bud_fill', 3, LIME, 'fill', on(521, 34, 0.8))
-dev('shoot1', 6, LIME, 'outline', on(817, 44))
-dev('cherries', 8, RED, 'outline', on(1095, 38))
-dev('almonds', 9, LIME, 'outline', on(1150, 30))
-dev('peaches', 10, LIME, 'outline', on(1190, 30))
-dev('plums2', 2, LIME, 'outline', on(1229, 26))
+def on(f, hold=36, peak=1.0, r=8): return [(1, 0.0), (f, 0.0), (f + r, peak), (f + r + hold, peak * 0.85), (f + 2 * r + hold, 0.0)]
+dev('cut_T', 1, LIME, 'outline', on(42, 34))
+dev('plums', 2, LIME, 'outline', on(124, 34))
+dev('bud', 3, PINK, 'outline', on(210, 24))
+dev('peaches_bg', 4, LIME, 'outline', on(272, 44))
+dev('bud_fill', 3, LIME, 'fill', on(517, 30, 0.8))
+dev('shoot1', 6, LIME, 'outline', on(812, 44))
+dev('cherries', 8, RED, 'outline', on(1090, 28))
+dev('almonds', 9, LIME, 'outline', on(1150, 16))
+dev('peaches', 10, LIME, 'outline', on(1190, 14))
+dev('plums2', 2, LIME, 'outline', on(1229, 14))
 for k in range(3):
-    dev('canopy_fill%d' % k, 12 + k, LIME, 'fill', on(1279 + k * 10, 26, 0.7) )
-    dev('canopy_fill_b%d' % k, 12 + k, LIME, 'fill', on(1800 + k * 35, 24, 0.6))
-dev('trunk', 20, CYAN, 'outline', on(1489, 30))
-dev('tree', 20, LIME, 'outline', on(1725, 40))
+    dev('canopy_fill%d' % k, 12 + k, LIME, 'fill', on(1276 + k * 10, 26, 0.7))
+for k, f0 in enumerate((1791, 1821, 1851, 1881)):
+    dev('canopy_fill_b%d' % k, 12 + k % 3, LIME, 'fill', on(f0, 10, 0.6))
+dev('trunk', 20, CYAN, 'outline', on(1478, 26))
+dev('tree', 20, LIME, 'outline', on(1688, 14))
 # object indices (instances take the index of their instancer)
 bpy.data.objects['HeroTree'].pass_index = 20
 for o in SH1['fruits']: o.pass_index = 10
@@ -103,20 +104,25 @@ def comp_dev(name, idx, col, kind, ramp):
     idm = N.new('CompositorNodeIDMask'); idm.name = 'IDM_' + name
     Lk.new(rl_.outputs['Object Index'] if 'Object Index' in rl_.outputs else rl_.outputs['IndexOB'], idm.inputs['ID value'])
     idm.inputs['Index'].default_value = idx; idm.inputs['Anti-Alias'].default_value = True
+    mb_ = N.new('CompositorNodeBlur'); mb_.name = 'MBL_' + name; Lk.new(idm.outputs['Alpha'], mb_.inputs['Image'])
+    mb_.inputs['Size'].default_value = (4, 4)
+    try: mb_.inputs['Type'].default_value = 'Fast Gaussian'
+    except Exception: pass
+    msk = mb_.outputs['Image']
     st = N.new('ShaderNodeValue'); st.name = 'STR_' + name
     for f, v in ramp:
         st.outputs[0].default_value = v; st.outputs[0].keyframe_insert('default_value', frame=f)
     if kind == 'outline':
         dl = N.new('CompositorNodeDilateErode'); dl.name = 'DIL_' + name
-        Lk.new(idm.outputs['Alpha'], dl.inputs['Mask'])
+        Lk.new(msk, dl.inputs['Mask'])
         try: dl.inputs['Type'].default_value = 'Distance'
         except Exception: pass
         dl.inputs['Size'].default_value = 5
-        sub = N.new('ShaderNodeMath'); sub.operation = 'SUBTRACT'; Lk.new(dl.outputs['Mask'], sub.inputs[0]); Lk.new(idm.outputs['Alpha'], sub.inputs[1])
+        sub = N.new('ShaderNodeMath'); sub.operation = 'SUBTRACT'; sub.use_clamp = True; Lk.new(dl.outputs['Mask'], sub.inputs[0]); Lk.new(msk, sub.inputs[1])
         bl = N.new('CompositorNodeBlur'); bl.name = 'BLR_' + name; Lk.new(sub.outputs[0], bl.inputs['Image']); bl.inputs['Size'].default_value = (3, 3)
         src = bl.outputs['Image']; gain = 1.6
     else:
-        src = idm.outputs['Alpha']; gain = 0.45
+        src = msk; gain = 0.35
     mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; Lk.new(src, mul.inputs[0]); Lk.new(st.outputs[0], mul.inputs[1])
     mul2 = N.new('ShaderNodeMath'); mul2.operation = 'MULTIPLY'; mul2.use_clamp = False; Lk.new(mul.outputs[0], mul2.inputs[0]); mul2.inputs[1].default_value = gain
     mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'ADD' if kind == 'outline' else 'SCREEN'

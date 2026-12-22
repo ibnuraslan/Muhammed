@@ -81,7 +81,7 @@ fork = FORK_C
 SC1 = SH1['fruits'][1].location; SC2 = SH2['fruits'][2].location; SC3 = SH3['fruits'][1].location; PL = PLUMS[2].location
 # keys: (frame, cam_loc, target, lens, fstop, focus_override_distance or None)
 K = {
- 1: [(1, S1 + D1 * 0.21 + N1 * 0.09 + V3((0, 0, -0.03)), S1 - D1 * 0.004, 85, 9.0),
+ 1: [(1, S1 + D1 * 0.22 + N1 * 0.08 + V3((0, 0, -0.045)), S1 - D1 * 0.004 - V3((0, 0, 0.004)), 85, 9.0),
      (40, S1 + D1 * 0.20 + N1 * 0.11 + V3((0, 0, -0.035)), S1 - D1 * 0.006, 90, 9.0),
      (70, S1 + D1 * 0.19 + N1 * 0.12 + V3((0, 0, -0.035)), S1 - D1 * 0.008, 95, 9.0),
      (95, S1 + D1 * 0.25 + N1 * 0.12 + V3((0, 0, -0.02)), S1 - D1 * 0.02, 80, 9.0)],
