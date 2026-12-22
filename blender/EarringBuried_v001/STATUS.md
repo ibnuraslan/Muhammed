@@ -1,6 +1,6 @@
 # EarringBuried v001: build status (appended hourly)
 
-## 21:15 UTC: status 1 (build start 19:46 UTC)
+## 20:43 UTC: status 1 (build start 19:46 UTC)
 - Tripo bust 01a29ea0 exported (glb, 4096 textures) and downloaded. glTF split UV seams were merged; the head is trimmed to the
   left-ear region (never shows the flat-cut right side) and decimated away from the ear; the lobe is subdivided 2x and the
   piercing channel rebuilt as a clean round tunnel with flat openings.
@@ -13,3 +13,16 @@
 - Measured: 270x480 @16 spp = 21-40 s/frame (4 CPU cores). Preview 540x960 @30 fps (707 frames) is estimated at
   ~45-60 s/frame => ~9-11 h at full quality; the preview will use fewer samples to keep it to ~4-5 h.
 - ETA: first full moving preview ~05:00 UTC; package + 2K upscale after the watch-through.
+
+## 21:52 UTC: status 2
+- Fixed since status 1: cross-section now a clean planar cut (lobe copy bounded by planes, Manifold boolean, dermis cap + epidermis
+  rim + packed fat lobules + vessels + dark pocket lining); seal rebuilt as an "iris" (skin rises over the back from the rim inward,
+  left loop then right loop) so the cut never breaks; Tripo hair cards no longer shaded as skin; camera views the section slightly
+  from above (no horizontal cut face visible); focus on the near skin surface with an animated f-stop (f/16 side, f/32 rear macro);
+  saturated yellow outlines with compositor fog glow; grade: AgX -0.3 EV, focused key (spread 55), S-curve, vignette.
+- Checks so far: camera_check.py (package) PASS: longest near-static run 0.13 s, no 2 s window without a framing change.
+  style_check on test stills: side/section frames 3/5, rear macro 3/5 (teal backdrop is rarely in frame; tuning highlights).
+- Package: EarringBuried_v001_60fps.blend, 1080x1920 60 fps, frames 1-1413, 24.7 MB packed.
+- Full preview render started 21:47 UTC from the exact package: 540x960, every 2nd frame (30 fps), 8 spp + OIDN, motion blur.
+  Measured: 22-23 s/frame on side shots (rear macros ~35-40 s). 707 frames => ETA ~02:30 UTC.
+- Next: watch every frame as pages come in, fix, re-render changed ranges, captions, NEG test, style_check, clip_scan, 2K upscale.

@@ -44,9 +44,14 @@ def classify(co, nrm):
     return 2
 cls = me.attributes.new('cls', 'FLOAT', 'POINT') if 'cls' not in me.attributes else me.attributes['cls']
 lob = me.attributes.new('lobe', 'FLOAT', 'POINT') if 'lobe' not in me.attributes else me.attributes['lobe']
-# lobe region: connected, within 0.036 of Lm and z < 0.552 (same rule as LobeSrc)
+# lobe region: connected, inside planes around the lobe (same planes cut LobeSrc, so their fills never cross the section)
+ZB0 = (Np.cross(A)).normalized()
+if ZB0.z < 0: ZB0 = -ZB0
+REG = ((ZB0, 0.024), (-ZB0, 0.034), (Np, 0.062), (-Np, 0.030), (A, 0.030), (-A, 0.030))
+def okr(co):
+    q = co - Lm
+    return all(q.dot(n_) < d_ for n_, d_ in REG)
 bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
-def okr(co): return (co - Lm).length < 0.036 and co.z < 0.552
 seed = min(bm.verts, key=lambda v: (v.co - (Lc + Vector((0, 0, -0.012)))).length)
 keep = {seed.index}; st = [seed]
 while st:
@@ -65,13 +70,35 @@ for i in range(_n):
     if i in keep or (c - Lm).length < 0.03: _cl[i] = classify(c, Vector(_no[i]))
     if i in keep: _lb[i] = 1.0
 cls.data.foreach_set('value', _cl); lob.data.foreach_set('value', _lb)
+# islands: the largest connected part is the skin; the rest are Tripo hair cards
+_ev = np.empty(len(me.edges) * 2, dtype=np.int64); me.edges.foreach_get('vertices', _ev); _ev = _ev.reshape(-1, 2)
+_par = np.arange(_n)
+def _find(x):
+    while _par[x] != x:
+        _par[x] = _par[_par[x]]; x = _par[x]
+    return x
+for a_, b_ in _ev:
+    ra, rb = _find(a_), _find(b_)
+    if ra != rb: _par[ra] = rb
+_roots = np.array([_find(i) for i in range(_n)])
+_u, _cnt = np.unique(_roots, return_counts=True); _main = _u[np.argmax(_cnt)]
+_hc = (_roots != _main).astype(np.float32)
+hca = me.attributes.new('hairc', 'FLOAT', 'POINT'); hca.data.foreach_set('value', _hc)
+print('hair-card verts', int(_hc.sum()), 'islands', len(_u))
 print('lobe region verts', len(keep))
 
-# LobeSrc: closed copy of the lobe (input for section caps and the lobe outline)
-bm = bmesh.new(); bm.from_mesh(me)
-bm.verts.ensure_lookup_table()
-bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in keep], context='VERTS')
+# LobeSrc: closed copy of the lobe: keep the connected region grown by one ring, bisect on the region planes, fill flat
+bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
+grow = set(keep)
+for i in list(keep):
+    for e in bm.verts[i].link_edges: grow.add(e.other_vert(bm.verts[i]).index)
+bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in grow], context='VERTS')
+for n_, d_ in REG:
+    geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    bmesh.ops.bisect_plane(bm, geom=geom, plane_co=Lm + n_ * d_, plane_no=n_, clear_outer=True)
 bmesh.ops.holes_fill(bm, edges=bm.edges, sides=0)
+bmesh.ops.triangulate(bm, faces=[f_ for f_ in bm.faces if len(f_.verts) > 4])
+print('LobeSrc nonmanifold edges', sum(1 for e in bm.edges if not e.is_manifold))
 lsm = bpy.data.meshes.new('LobeSrc'); bm.to_mesh(lsm); bm.free()
 for p in lsm.polygons: p.use_smooth = True
 LS = bpy.data.objects.new('LobeSrc', lsm); sc.collection.objects.link(LS)
@@ -118,21 +145,16 @@ def build_deform():
     brkD = brk * 0.0012 * gauss(g, rho, RB + 0.0007, 0.0006)
     D0 = (s + clr) * B + lip + puck + rings + brkD
     y0 = hm - D0
-    # seal (S-fold of the crater lip over the back), per side
+    # seal: the skin over the crater rises above the back from the rim inward (an iris), per side; no overhang
     sig = lerp(g, sL, sR, smooth(g, -0.35, 0.35, f(g, 'SINE', th - 0.0)))
-    s1 = clamp01(g, sig * 2.0); s2 = clamp01(g, sig * 2.0 - 1.0)
-    u = clamp01(g, (rho - RB) / W)
-    u1, u2, u3 = 0.15, 0.5, 0.58
-    t1 = clamp01(g, u / u1); t2 = clamp01(g, (u - u1) / (u2 - u1)); t3 = clamp01(g, (u - u2) / (u3 - u2))
-    t4r = clamp01(g, (u - u3) / (1 - u3)); t4 = t4r * t4r * (3.0 - t4r * 2.0)
-    hu = -s + TB + 0.0005; ht = hu + 0.0016
-    y1 = lerp(g, -(s + clr), hu, t1) + (ht - hu) * t3 - ht * t4 + hm * u
-    REND = RB + W - 0.003
-    r1 = (RPIN - (RB + 0.0005)) * t2 + (RB + 0.0005) - f(g, 'SINE', t3 * math.pi) * 0.0004 + (REND - RPIN) * t4
-    zr = smooth(g, RB - 0.0002, RB, rho)
-    y = lerp(g, y0, y1, s1 * zr)
-    drift = s2 * 0.003 * (1.0 - smooth(g, RB + W, RB + W + 0.01, rho)) * smooth(g, RB + W - 0.0001, RB + W, rho)
-    r = lerp(g, rho, r1, s2 * zr) - drift
+    prog = clamp01(g, sig * 1.6 - (1.0 - rho / RB) * 0.6)
+    prog = prog * prog * (3.0 - prog * 2.0)
+    hu = -s + TB + 0.0006
+    dimple = (1.0 - smooth(g, RPIN, RPIN + 0.0012, rho)) * 0.0007
+    y1 = hu - dimple + f(g, 'COSINE', th * 10.0) * 0.00012 * smooth(g, RPIN, RB, rho)
+    wz = 1.0 - smooth(g, RB, RB + 0.004, rho)
+    y = lerp(g, y0, f(g, 'MAXIMUM', y1, y0), prog * wz)
+    r = rho
     Pm = X(g, tuple(O), True) + X(g, tuple(N), True) * y + e * r
     # channel / interior: compress toward the lateral face
     hA2 = T - (T - hA) * (T - (s + clr) * B) / T
@@ -208,11 +230,11 @@ def skin_material():
     rho = geoattr(g, 'rho')
     lobe = geoattr(g, 'lobe')
     # procedural colour variation
-    n1 = g.node('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 60.0; n1.inputs['Detail'].default_value = 6
+    n1 = g.node('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 60.0; n1.inputs['Detail'].default_value = 3
     rp._feed(n1.inputs['Vector'])
     nv = X(g, n1.outputs['Fac'], False)
-    base = mixc(g, hexrgb('#E39A7A'), hexrgb('#C9785C'), clamp01(g, (nv - 0.35) * 2.0))
-    texw = clamp01(g, (lum - 0.25) * 1.6) * 0.35 * smooth(g, 0.012, 0.02, rho)  # fade the tint out near the piercing
+    base = mixc(g, hexrgb('#E6A88C'), hexrgb('#CF8C70'), clamp01(g, (nv - 0.35) * 2.0))
+    texw = clamp01(g, (lum - 0.25) * 1.6) * 0.22 * smooth(g, 0.012, 0.02, rho)  # fade the tint out near the piercing
     tinted = mixc(g, base, mixc(g, hexrgb('#B86A50'), hexrgb('#F0B095'), clamp01(g, lum * 1.8)), texw)
     # freckle/pigment micro-variation
     v2 = g.node('ShaderNodeTexVoronoi'); v2.inputs['Scale'].default_value = 400.0; rp._feed(v2.inputs['Vector'])
@@ -224,22 +246,22 @@ def skin_material():
     g.link(col.v, bs.inputs['Base Color'])
     bs.inputs['Subsurface Weight'].default_value = 1.0
     bs.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.18)
-    bs.inputs['Subsurface Scale'].default_value = 0.004
+    bs.inputs['Subsurface Scale'].default_value = 0.003
     bs.inputs['IOR'].default_value = 1.4
-    bs.inputs['Coat Weight'].default_value = 0.12; bs.inputs['Coat Roughness'].default_value = 0.35
-    bs.inputs['Sheen Weight'].default_value = 0.15; bs.inputs['Sheen Roughness'].default_value = 0.4
+    bs.subsurface_method = 'BURLEY'
     # roughness breakup
     n2 = g.node('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 180.0; rp._feed(n2.inputs['Vector'])
-    (X(g, n2.outputs['Fac'], False) * 0.22 + 0.33)._feed(bs.inputs['Roughness'])
+    (X(g, n2.outputs['Fac'], False) * 0.2 + 0.24)._feed(bs.inputs['Roughness'])
+    bs.inputs['Specular IOR Level'].default_value = 0.62
     # pores + fine wrinkles -> bump
     vp = g.node('ShaderNodeTexVoronoi'); vp.inputs['Scale'].default_value = 900.0; vp.inputs['Randomness'].default_value = 0.9
     rp._feed(vp.inputs['Vector'])
     pore = smooth(g, 0.0, 0.22, X(g, vp.outputs['Distance'], False))
     wv = g.node('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 140.0; wv.inputs['Distortion'].default_value = 7.0
-    wv.inputs['Detail'].default_value = 3.0; rp._feed(wv.inputs['Vector'])
+    wv.inputs['Detail'].default_value = 1.0; rp._feed(wv.inputs['Vector'])
     n3 = g.node('ShaderNodeTexNoise'); n3.inputs['Scale'].default_value = 1400.0; rp._feed(n3.inputs['Vector'])
     height = pore * 0.6 + X(g, wv.outputs['Fac'], False) * 0.12 + X(g, n3.outputs['Fac'], False) * 0.25
-    bump = g.node('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.45; bump.inputs['Distance'].default_value = 0.00025
+    bump = g.node('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.65; bump.inputs['Distance'].default_value = 0.00025
     height._feed(bump.inputs['Height'])
     g.link(bump.outputs[0], bs.inputs['Normal'])
     # ---- peel mask: lobe verts on the camera side of the section plane, inside the cut box, behind the wipe
@@ -280,11 +302,14 @@ def head_material():
     bw = g.node('ShaderNodeRGBToBW'); g.link(tex.outputs[0], bw.inputs[0])
     lum = X(g, bw.outputs[0], False)
     lobe = geoattr(g, 'lobe')
-    hairy = smooth(g, 0.16, 0.08, lum) * (1.0 - lobe)
+    tcq = g.node('ShaderNodeTexCoord'); qh = X(g, tcq.outputs['Object'], True) - tuple(Lm)
+    zone = smooth(g, 0.03, 0.045, vf(g, 'DOT_PRODUCT', qh, tuple(Np)))
+    hairy = smooth(g, 0.20, 0.12, lum) * (1.0 - lobe) * zone
     hc = g.node('ShaderNodeHueSaturation'); g.link(tex.outputs[0], hc.inputs['Color'])
-    hc.inputs['Saturation'].default_value = 1.4; hc.inputs['Value'].default_value = 1.6; hc.inputs['Hue'].default_value = 0.49
+    hc.inputs['Saturation'].default_value = 1.2; hc.inputs['Value'].default_value = 0.75
+    hcol = mixc(g, hexrgb('#2E1A10'), X(g, hc.outputs[0], True), 0.35)
     nd = g.node('ShaderNodeMix', data_type='RGBA'); hairy._feed(nd.inputs['Factor'])
-    g.link(cur, nd.inputs[6]); g.link(hc.outputs[0], nd.inputs[7])
+    g.link(cur, nd.inputs[6]); g.link(hcol.v, nd.inputs[7])
     g.link(nd.outputs[2], bs.inputs['Base Color'])
     hs = g.node('ShaderNodeMath', operation='MULTIPLY'); hairy._feed(hs.inputs[0]); hs.inputs[1].default_value = -1.0
     ad = g.node('ShaderNodeMath', operation='ADD'); g.link(hs.outputs[0], ad.inputs[0]); ad.inputs[1].default_value = 1.0
@@ -299,14 +324,14 @@ def gold_material(name, tint='#F2B544', rough=0.16):
     bs.inputs['Base Color'].default_value = hexrgb(tint); bs.inputs['Metallic'].default_value = 1.0
     bs.inputs['Roughness'].default_value = rough; bs.inputs['Anisotropic'].default_value = 0.3
     glow = objattr(g, 'glow')
-    bs.inputs['Emission Color'].default_value = hexrgb('#FFE060')
-    (glow * 1.2)._feed(bs.inputs['Emission Strength'])
+    bs.inputs['Emission Color'].default_value = (1.0, 0.68, 0.02, 1)
+    (glow * 0.5)._feed(bs.inputs['Emission Strength'])
     return m
 GOLD = gold_material('Gold')
-def hull_material(name='Outline', col='#FFE53A'):
+def hull_material(name='Outline', col='#FFD21A'):
     m, nt = mat(name); nt.nodes.clear(); g = G(nt)
     out = g.node('ShaderNodeOutputMaterial')
-    em = g.node('ShaderNodeEmission'); em.inputs[0].default_value = hexrgb(col); em.inputs[1].default_value = 7.0
+    em = g.node('ShaderNodeEmission'); em.inputs[0].default_value = (1.0, 0.62, 0.0, 1); em.inputs[1].default_value = 1.5
     tr = g.node('ShaderNodeBsdfTransparent')
     geo = g.node('ShaderNodeNewGeometry')
     glow = objattr(g, 'glow')
@@ -446,8 +471,12 @@ def build_hull_group():
     g = G(ng); gi = g.node('NodeGroupInput'); go = g.node('NodeGroupOutput')
     oi = g.node('GeometryNodeObjectInfo'); oi.inputs['Object'].default_value = LS; oi.transform_space = 'RELATIVE'
     sp = g.node('GeometryNodeSetPosition'); g.link(oi.outputs['Geometry'], sp.inputs['Geometry'])
-    (X(g, g.node('GeometryNodeInputNormal').outputs[0], True) * 0.0008)._feed(sp.inputs['Offset'])
-    fl = g.node('GeometryNodeFlipFaces'); g.link(sp.outputs[0], fl.inputs[0])
+    (X(g, g.node('GeometryNodeInputNormal').outputs[0], True) * 0.0006)._feed(sp.inputs['Offset'])
+    dl = g.node('GeometryNodeDeleteGeometry', domain='FACE'); g.link(sp.outputs[0], dl.inputs[0])
+    Pd = X(g, g.node('GeometryNodeInputPosition').outputs[0], True) - tuple(Lm)
+    f(g, 'MAXIMUM', f(g, 'GREATER_THAN', vf(g, 'DOT_PRODUCT', Pd, tuple(ZB)), 0.012),
+      f(g, 'GREATER_THAN', f(g, 'ABSOLUTE', vf(g, 'DOT_PRODUCT', Pd, tuple(Np))), 0.05))._feed(dl.inputs['Selection'])
+    fl = g.node('GeometryNodeFlipFaces'); g.link(dl.outputs[0], fl.inputs[0])
     sm = g.node('GeometryNodeSetMaterial'); sm.inputs['Material'].default_value = HULL; g.link(fl.outputs[0], sm.inputs[0])
     g.link(sm.outputs[0], go.inputs[0])
     return ng
@@ -491,6 +520,8 @@ VES.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = 
 VES.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0.15
 
 def build_section_group():
+    """one Manifold boolean per frame: caps on the section plane and on the cut-box top (dermis), plus an epidermis
+    rim tube along the cut contour, and a darker pocket lining near the back"""
     ng = bpy.data.node_groups.new('SectionGN', 'GeometryNodeTree')
     ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
     ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
@@ -499,38 +530,36 @@ def build_section_group():
     box = g.node('GeometryNodeObjectInfo'); box.inputs['Object'].default_value = CUT; box.transform_space = 'RELATIVE'
     bo = g.node('GeometryNodeObjectInfo'); bo.inputs['Object'].default_value = BackCtrl
     join = g.node('GeometryNodeJoinGeometry')
-    layers = [(0.0, EPI, 0.0), (0.00055, DER, 0.00004)]
-    for off, mt, lift in layers:
-        geo = src.outputs['Geometry']
-        if off > 0:
-            sp = g.node('GeometryNodeSetPosition'); g.link(geo, sp.inputs['Geometry'])
-            nz = g.node('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900.0
-            Pp = X(g, g.node('GeometryNodeInputPosition').outputs[0], True)
-            Pp._feed(nz.inputs['Vector'])
-            amt = X(g, nz.outputs['Fac'], False) * 0.0005 + off
-            (X(g, g.node('GeometryNodeInputNormal').outputs[0], True) * (-amt))._feed(sp.inputs['Offset'])
-            geo = sp.outputs[0]
-        mb = g.node('GeometryNodeMeshBoolean', operation='DIFFERENCE', solver='MANIFOLD')
-        g.link(geo, mb.inputs['Mesh 1']); g.link(box.outputs['Geometry'], mb.inputs['Mesh 2'])
-        P = X(g, g.node('GeometryNodeInputPosition').outputs[0], True)
-        d = vf(g, 'DOT_PRODUCT', P - tuple(Lm), tuple(Np))
-        onplane = f(g, 'LESS_THAN', f(g, 'ABSOLUTE', d), 1e-6)
-        sg = g.node('GeometryNodeSeparateGeometry', domain='FACE'); g.link(mb.outputs['Mesh'], sg.inputs['Geometry'])
-        onplane._feed(sg.inputs['Selection'])
-        tr = g.node('GeometryNodeTransform'); g.link(sg.outputs['Selection'], tr.inputs['Geometry'])
-        tr.inputs['Translation'].default_value = tuple(Np * lift)
-        # pocket darkening near the back (distance to the back's centre line)
-        Pq = X(g, g.node('GeometryNodeInputPosition').outputs[0], True)
-        bl = X(g, bo.outputs['Location'], True)
-        rel = Pq - bl
-        along = vf(g, 'DOT_PRODUCT', rel, tuple(N))
-        radial = vf(g, 'LENGTH', rel - X(g, tuple(N), True) * along)
-        pk = (1.0 - smooth(g, RB + 0.0003, RB + 0.0025, radial)) * smooth(g, -0.0025, 0.0, along) * (1.0 - smooth(g, TB, TB + 0.002, along))
-        stn = g.node('GeometryNodeStoreNamedAttribute', data_type='FLOAT', domain='POINT'); stn.inputs['Name'].default_value = 'pocket'
-        g.link(tr.outputs[0], stn.inputs['Geometry']); pk._feed(stn.inputs['Value'])
-        sm = g.node('GeometryNodeSetMaterial'); sm.inputs['Material'].default_value = mt
-        g.link(stn.outputs[0], sm.inputs['Geometry'])
-        g.link(sm.outputs[0], join.inputs[0])
+    mb = g.node('GeometryNodeMeshBoolean', operation='DIFFERENCE', solver='MANIFOLD')
+    g.link(src.outputs['Geometry'], mb.inputs['Mesh 1']); g.link(box.outputs['Geometry'], mb.inputs['Mesh 2'])
+    P = X(g, g.node('GeometryNodeInputPosition').outputs[0], True)
+    q = P - tuple(Lm)
+    d1 = vf(g, 'DOT_PRODUCT', q, tuple(Np)); d2 = vf(g, 'DOT_PRODUCT', q, tuple(ZB)) - BOX_HI
+    on1 = f(g, 'LESS_THAN', f(g, 'ABSOLUTE', d1), 2e-6)
+    on2 = f(g, 'LESS_THAN', f(g, 'ABSOLUTE', d2), 2e-6) * f(g, 'GREATER_THAN', d1, 0.0)
+    sg = g.node('GeometryNodeSeparateGeometry', domain='FACE'); g.link(mb.outputs['Mesh'], sg.inputs['Geometry'])
+    f(g, 'MAXIMUM', on1, on2)._feed(sg.inputs['Selection'])
+    # pocket darkening near the back
+    Pq = X(g, g.node('GeometryNodeInputPosition').outputs[0], True)
+    rel = Pq - X(g, bo.outputs['Location'], True)
+    along = vf(g, 'DOT_PRODUCT', rel, tuple(N))
+    radial = vf(g, 'LENGTH', rel - X(g, tuple(N), True) * along)
+    pk = (1.0 - smooth(g, RB + 0.0002, RB + 0.0022, radial)) * smooth(g, -0.0022, 0.0, along) * (1.0 - smooth(g, TB, TB + 0.0022, along))
+    stn = g.node('GeometryNodeStoreNamedAttribute', data_type='FLOAT', domain='POINT'); stn.inputs['Name'].default_value = 'pocket'
+    g.link(sg.outputs['Selection'], stn.inputs['Geometry']); pk._feed(stn.inputs['Value'])
+    sm = g.node('GeometryNodeSetMaterial'); sm.inputs['Material'].default_value = DER
+    g.link(stn.outputs[0], sm.inputs['Geometry'])
+    tr = g.node('GeometryNodeTransform'); g.link(sm.outputs[0], tr.inputs[0]); tr.inputs['Translation'].default_value = tuple(Np * 0.00002)
+    g.link(tr.outputs[0], join.inputs[0])
+    # epidermis rim: tube along the cut contour (boolean intersection edges)
+    se = g.node('GeometryNodeSeparateGeometry', domain='EDGE'); g.link(mb.outputs['Mesh'], se.inputs['Geometry'])
+    g.link(mb.outputs['Intersecting Edges'], se.inputs['Selection'])
+    m2c = g.node('GeometryNodeMeshToCurve'); g.link(se.outputs['Selection'], m2c.inputs[0])
+    cc = g.node('GeometryNodeCurvePrimitiveCircle'); cc.inputs['Resolution'].default_value = 8; cc.inputs['Radius'].default_value = 0.0005
+    c2m = g.node('GeometryNodeCurveToMesh'); g.link(m2c.outputs[0], c2m.inputs['Curve']); g.link(cc.outputs['Curve'], c2m.inputs['Profile Curve'])
+    sm2 = g.node('GeometryNodeSetMaterial'); sm2.inputs['Material'].default_value = EPI; g.link(c2m.outputs[0], sm2.inputs[0])
+    ss = g.node('GeometryNodeSetShadeSmooth'); g.link(sm2.outputs[0], ss.inputs[0])
+    g.link(ss.outputs[0], join.inputs[0])
     g.link(join.outputs[0], go.inputs[0])
     return ng
 secm = bpy.data.meshes.new('Section'); SEC = bpy.data.objects.new('Section', secm); sc.collection.objects.link(SEC)
@@ -555,14 +584,14 @@ dirs = [(ZB * math.cos(a) + A * math.sin(a)).normalized() for a in (0.3, 1.9, 3.
 pts = []
 tries = 0
 import collections; rej = collections.Counter()
-while len(pts) < 700 and tries < 30000:
+while len(pts) < 1400 and tries < 40000:
     tries += 1
     p = Lm + A * random.uniform(-0.015, 0.015) + ZB * random.uniform(-0.028, BOX_HI)
     if p.dot(ZB) - Lm.dot(ZB) > BOX_HI - 0.002: continue
     if not plane_slice_contains(p, bvh, dirs): rej['out'] += 1; continue
     loc, nrm, idx, dist = bvh.find_nearest(p)
-    r = random.uniform(0.0011, 0.0024) * (1.0 + 0.25 * (1 if (p - Lm).length < 0.015 else 0))
-    if dist < 0.0024 + r * 0.3: rej['dist'] += 1; continue
+    r = random.uniform(0.0006, 0.0013) * (1.0 + 0.2 * (1 if (p - Lm).length < 0.015 else 0))
+    if dist < 0.0019 + r * 0.6: rej['dist'] += 1; continue
     q = p - O; hA = q.dot(A); rho = (q - A * hA).length
     if rho < RCH + 0.0012 + r * 0.5: continue           # keep the channel lining clear
     if any((p - c).length < (r + rr) * 0.92 for c, rr in pts): rej['ovl'] += 1; continue
@@ -583,7 +612,7 @@ def build_lobule_group():
     dist = X(g, px.outputs['Distance'], False)
     ra = g.node('GeometryNodeInputNamedAttribute', data_type='FLOAT'); ra.inputs['Name'].default_value = 'rad'
     rad = X(g, ra.outputs['Attribute'], False)
-    k = smooth(g, 0.0022, 0.0042, dist)
+    k = smooth(g, 0.0016, 0.0030, dist)
     ico = g.node('GeometryNodeMeshIcoSphere'); ico.inputs['Radius'].default_value = 1.0; ico.inputs['Subdivisions'].default_value = 3
     rnd = g.node('FunctionNodeRandomValue', data_type='FLOAT_VECTOR'); rnd.inputs['Min'].default_value = (0, 0, 0); rnd.inputs['Max'].default_value = (0, 0, 6.28)
     al = g.node('FunctionNodeAlignEulerToVector'); al.axis = 'Z'; al.inputs['Vector'].default_value = tuple(Np)
@@ -726,15 +755,19 @@ sw = HAIR.modifiers.new('Sway', 'NODES'); sw.node_group = build_sway()
 print('hair strands', len(strands))
 
 # ---------------------------------------------------------------- lights, world (aqua backdrop for camera rays only)
-def area(name, loc, target, size, energy, col):
+def area(name, loc, target, size, energy, col, spread=None):
     l = bpy.data.lights.new(name, 'AREA'); l.size = size; l.energy = energy; l.color = col
+    if spread: l.spread = math.radians(spread)
     o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc
     o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     return o
-KEY = area('Key', Lm + Vector((0.10, -0.12, 0.16)), Lm, 0.09, 0.36, (1.0, 0.86, 0.74))
-UNDER = area('KeyUnder', Lm + Vector((-0.02, -0.12, -0.13)), O, 0.07, 0.18, (1.0, 0.88, 0.78))
-RIM = area('Rim', Lm + Vector((0.06, 0.16, 0.06)), Lm, 0.08, 0.30, (0.55, 0.92, 1.0))
-FILL = area('Fill', Lm + Vector((0.16, -0.02, -0.02)), Lm, 0.12, 0.07, (1.0, 0.95, 0.92))
+KEY = area('Key', Lm + Vector((0.10, -0.12, 0.16)), Lm, 0.06, 0.22, (1.0, 0.86, 0.74), 55)
+UNDER = area('KeyUnder', Lm + Vector((-0.02, -0.12, -0.13)), O, 0.07, 0.50, (1.0, 0.88, 0.78))
+RIM = area('Rim', Lm + Vector((0.06, 0.16, 0.06)), Lm, 0.08, 0.60, (0.55, 0.92, 1.0))
+REARF = area('RearFill', O + (N - Vector((0, 0, 0.8)) - Vector((0, 0.2, 0))).normalized() * 0.09 + Vector((0, -0.02, 0.0)), O, 0.05, 0.45, (1.0, 0.93, 0.88))
+gl = bpy.data.lights.new('RearGlint', 'POINT'); gl.energy = 0.12; gl.shadow_soft_size = 0.002; gl.color = (1.0, 0.96, 0.9)
+GL = bpy.data.objects.new('RearGlint', gl); sc.collection.objects.link(GL); GL.location = O + N * 0.05 - Vector((0, 0, 0.035)) - Vector((0, 0.015, 0))
+FILL = area('Fill', Lm + Vector((0.16, -0.02, -0.02)), Lm, 0.12, 0.02, (1.0, 0.95, 0.92))
 wd = bpy.data.worlds.new('Backdrop'); sc.world = wd; wd.use_nodes = True
 wt = wd.node_tree; wt.nodes.clear(); g = G(wt)
 wo = g.node('ShaderNodeOutputWorld')
@@ -749,7 +782,7 @@ bgc = g.node('ShaderNodeMix', data_type='RGBA'); gl._feed(bgc.inputs['Factor'])
 bgc.inputs[6].default_value = (0.03, 0.62, 0.68, 1); bgc.inputs[7].default_value = (0.47, 0.68, 0.75, 1)
 bgc.name = 'BackdropMix'
 cam_bg = g.node('ShaderNodeBackground'); g.link(bgc.outputs[2], cam_bg.inputs[0]); cam_bg.inputs[1].default_value = 1.0
-amb = g.node('ShaderNodeBackground'); amb.inputs[0].default_value = (0.25, 0.55, 0.6, 1); amb.inputs[1].default_value = 0.25
+amb = g.node('ShaderNodeBackground'); amb.inputs[0].default_value = (0.25, 0.55, 0.6, 1); amb.inputs[1].default_value = 0.08
 lp = g.node('ShaderNodeLightPath')
 mxw = g.node('ShaderNodeMixShader'); g.link(lp.outputs['Is Camera Ray'], mxw.inputs[0])
 g.link(amb.outputs[0], mxw.inputs[1]); g.link(cam_bg.outputs[0], mxw.inputs[2]); g.link(mxw.outputs[0], wo.inputs[0])
@@ -772,8 +805,41 @@ sc.view_settings.view_transform = 'AgX'
 for lk in ('AgX - Medium High Contrast', 'Medium High Contrast', 'AgX - Punchy', 'Punchy'):
     try: sc.view_settings.look = lk; break
     except Exception: pass
-sc.view_settings.exposure = 0.0
+sc.view_settings.exposure = -0.3
 r.image_settings.file_format = 'PNG'
+r.compositor_device = 'CPU'
+ct = bpy.data.node_groups.new('Comp', 'CompositorNodeTree'); sc.compositing_node_group = ct
+ct.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+rl = ct.nodes.new('CompositorNodeRLayers'); gl_ = ct.nodes.new('CompositorNodeGlare')
+for k_, v_ in (('Type', 'Fog Glow'), ('Quality', 'Medium')):
+    try: gl_.inputs[k_].default_value = v_
+    except Exception as ex: print('glare attr', k_, ex)
+for nm_, v_ in (('Threshold', 1.0), ('Strength', 0.45), ('Size', 0.3)):
+    if nm_ in gl_.inputs: gl_.inputs[nm_].default_value = v_
+go_ = ct.nodes.new('NodeGroupOutput')
+ct.links.new(rl.outputs['Image'], gl_.inputs['Image'])
+cv_ = ct.nodes.new('CompositorNodeCurveRGB')
+cm_ = cv_.mapping.curves[3]
+cm_.points[0].location = (0.0, 0.0); cm_.points[1].location = (1.0, 1.0)
+cm_.points.new(0.10, 0.03); cm_.points.new(0.45, 0.42); cm_.points.new(0.74, 0.86)
+cv_.mapping.update()
+ct.links.new(gl_.outputs['Image'], cv_.inputs['Image'])
+em_ = ct.nodes.new('CompositorNodeEllipseMask')
+for nm_, v_ in (('Width', 1.15), ('Height', 1.05)):
+    if nm_ in em_.inputs: em_.inputs[nm_].default_value = v_
+bl_ = ct.nodes.new('CompositorNodeBlur')
+for nm_, v_ in (('Size', (160, 160)),):
+    try: bl_.inputs[nm_].default_value = v_
+    except Exception as ex: print('blur', ex, [i.name for i in bl_.inputs])
+ct.links.new(em_.outputs[0], bl_.inputs[0])
+mx_ = ct.nodes.new('ShaderNodeMix'); mx_.data_type = 'RGBA'; mx_.blend_type = 'MULTIPLY'
+mr_ = ct.nodes.new('ShaderNodeMapRange'); mr_.inputs['To Min'].default_value = 0.80; mr_.inputs['To Max'].default_value = 1.0
+ct.links.new(bl_.outputs[0], mr_.inputs['Value'])
+ct.links.new(cv_.outputs['Image'], mx_.inputs[6])
+ct.links.new(mr_.outputs[0], mx_.inputs[7]); mx_.inputs['Factor'].default_value = 1.0
+ct.links.new(mx_.outputs[2], go_.inputs[0])
+print('comp nodes', [n.bl_idname for n in ct.nodes])
+print('glare inputs', [i.name for i in gl_.inputs])
 r.filepath = '//render/EarringBuried_'
 json.dump({'O': tuple(O), 'A': tuple(A), 'T': T, 'Np': tuple(Np), 'ZB': tuple(ZB), 'Lm': tuple(Lm), 'N': tuple(N), 'U': tuple(U), 'V': tuple(V)},
           open(os.path.join(HERE, 'frame.json'), 'w'), indent=1)

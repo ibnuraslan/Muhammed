@@ -31,10 +31,11 @@ def key(o, path, t, val, index=-1, interp=None):
         ad = o.animation_data
         for fc in ad.action.fcurves if hasattr(ad.action, 'fcurves') else []:
             pass
-def set_interp(o, mode):
+def set_interp(o, mode, only=None):
     ad = o.animation_data
     if not ad or not ad.action: return
     for fc in iter_fcurves(ad.action):
+        if only and only not in fc.data_path: continue
         for kp in fc.keyframe_points: kp.interpolation = mode
 def iter_fcurves(act):
     if hasattr(act, 'fcurves'):
@@ -107,7 +108,7 @@ for o in SECTION:
     for a_, b_ in wins:
         vis_key(o, a_, False)
         if b_ < 90: vis_key(o, b_, True)
-    set_interp(o, 'CONSTANT')
+    set_interp(o, 'CONSTANT', only='hide')
 
 # ------------------------------------------------------------------ outlines: 3-frame pop, hold, 8-frame fade
 GROUPS = {'back': ['BackPlate', 'BackLoops'], 'loops': ['BackLoops'], 'lobe': ['LobeHull'], 'hole': ['HoleHull'],
@@ -123,6 +124,11 @@ for grp, t0, t1 in EVENTS:
         o = ob[name]
         for fr_, v in ((F(t0) - 1, 0.0), (F(t0) + 2, 1.0), (F(t1) - 8, 1.0), (F(t1), 0.0)):
             o['glow'] = v; o.keyframe_insert('["glow"]', frame=fr_)
+for nm in ('LobeHull', 'HoleHull'):
+    o = ob[nm]; vis_key(o, 0.0, True)
+    for grp, t0, t1 in EVENTS:
+        if nm in GROUPS[grp]: vis_key(o, t0 - 0.05, False); vis_key(o, t1 + 0.05, True)
+    set_interp(o, 'CONSTANT', only='hide')
 json.dump({'events': EVENTS, 'peel': peel_pts, 'reset': RESET}, open(os.path.join(HERE, 'events.json'), 'w'), indent=1)
 
 # ------------------------------------------------------------------ hair sway phase (keyed, so it survives a VO retime)
@@ -136,23 +142,23 @@ for fc in iter_fcurves(PH.animation_data.action):
 camd = bpy.data.cameras.new('Cam'); cam = bpy.data.objects.new('Cam', camd); sc.collection.objects.link(cam); sc.camera = cam
 camd.lens = 40; camd.sensor_fit = 'VERTICAL'; camd.sensor_height = 36; camd.clip_start = 0.002; camd.clip_end = 5
 tgt = bpy.data.objects.new('CamTgt', None); sc.collection.objects.link(tgt); tgt.empty_display_size = 0.003
-camd.dof.use_dof = True; camd.dof.focus_object = tgt; camd.dof.aperture_fstop = 4.0
+camd.dof.use_dof = True; camd.dof.focus_object = tgt; camd.dof.aperture_fstop = 16.0
 con = cam.constraints.new('TRACK_TO'); con.target = tgt; con.track_axis = 'TRACK_NEGATIVE_Z'; con.up_axis = 'UP_Y'
 def rot(v, yaw, pitch):
     v = Matrix.Rotation(math.radians(yaw), 3, 'Z') @ v
     ax = v.cross(Z).normalized()
     return (Matrix.Rotation(math.radians(pitch), 3, ax) @ v).normalized()
-SIDE = (Np + A * 0.35 - Z * 0.2).normalized()
+SIDE = (Np * math.cos(math.radians(8)) + ZB * math.sin(math.radians(8)) + A * 0.08).normalized()
 REAR = (N - Z * 0.8 - Vector((0, 1, 0)) * 0.2).normalized()
-R34 = (N * 0.7 + Np * 0.7 - Z * 0.5).normalized()
+R34 = (-Z + Np * 0.3 + N * 0.45).normalized()
 LAT = (A + Np * 0.5 - Z * 0.2).normalized()
 L34 = (A * 0.6 + Np * 0.8 - Z * 0.2).normalized()
-TS = Lm - ZB * 0.004
+TS = Lm - ZB * 0.004 + Np * 0.008
 CAM = [  # (t, base dir, yaw, pitch, dist, target)
     (0.00, SIDE, 0, 0, 0.130, TS), (0.62, SIDE, -7, 2, 0.112, TS),
     (0.95, REAR, 6, 0, 0.078, O), (1.90, REAR, -4, 0, 0.064, O), (2.65, REAR, -12, 6, 0.054, O), (3.10, REAR, -16, 8, 0.050, O),
     (RESET, LAT, -10, 0, 0.090, Lc), (3.78, SIDE, 12, 0, 0.115, TS), (4.55, SIDE, 4, -3, 0.103, TS - A * 0.006), (5.25, SIDE, -6, -5, 0.098, TS),
-    (5.65, R34, -10, 0, 0.088, O), (6.60, R34, 8, 4, 0.074, O), (7.55, R34, 24, 6, 0.064, O),
+    (5.65, R34, -10, 0, 0.085, O), (6.60, R34, 8, 4, 0.077, O), (7.55, R34, 24, 6, 0.070, O),
     (8.05, SIDE, -6, 0, 0.160, TS), (9.00, SIDE, 6, 2, 0.150, TS), (9.95, SIDE, 10, 0, 0.128, TS + A * 0.008),
     (10.75, L34, 0, 0, 0.088, Lc), (11.35, SIDE, 8, 0, 0.118, TS), (12.45, SIDE, -6, -3, 0.104, TS),
     (13.35, SIDE, -2, -6, 0.088, TS - A * 0.010), (14.05, SIDE, 4, -4, 0.080, O + Np * 0.0), (15.00, SIDE, 10, 0, 0.074, O),
@@ -161,12 +167,17 @@ CAM = [  # (t, base dir, yaw, pitch, dist, target)
     (21.65, SIDE, 0, -4, 0.094, O), (22.55, SIDE, 8, -2, 0.100, TS), (23.55, SIDE, 0, 0, 0.130, TS)]
 for t, d, yw, pt, dist, tg in CAM:
     dd = rot(d, yw, pt)
+    if d is SIDE: dist *= 1.22
     cam.location = tg + dd * dist; tgt.location = tg
     cam.keyframe_insert('location', frame=F(t)); tgt.keyframe_insert('location', frame=F(t))
 for o in (cam, tgt):
     for fc in iter_fcurves(o.animation_data.action):
         for kp in fc.keyframe_points:
             kp.interpolation = 'BEZIER'; kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
+# f-stop per framing: deeper on the rear macros (high magnification)
+for t, d, yw, pt, dist, tg in CAM:
+    camd.dof.aperture_fstop = 32.0 if d is REAR or d is R34 else 16.0
+    camd.dof.keyframe_insert('aperture_fstop', frame=F(t))
 json.dump([(t, tuple(rot(d, yw, pt)), dist, tuple(tg)) for t, d, yw, pt, dist, tg in CAM], open(os.path.join(HERE, 'camera_keys.json'), 'w'))
 sc.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=ARGS[0])
