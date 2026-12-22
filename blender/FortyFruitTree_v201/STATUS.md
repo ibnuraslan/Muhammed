@@ -55,3 +55,10 @@
   leaves upward; the S02 pull-back passes the plums cleanly; S03 pinch shows the whole hand placing the bud (pink outline);
   S10 almond / peach ring / plum outline clean (no speckle); S11 canopy burst with the Grafter looking up; S12 branch ride clear.
 - Open notes: S03 bud is small in frame (the hand carries the beat); S11 face holds ~1.6 s with little expression change.
+
+## 21:10 UTC: director notes (S11 face hold, S03 bud size) fixed
+- S11 (f1259–1357): face beats every 14–18 f (hopeful → aha brow raise → awe, eyes wide + jaw open → awe smile → knowing →
+  aha → warm), blinks f1298/f1340, head tilts alternating ±3–4° on keys about every 25 f. Checked on test frames.
+- S03 (f185–255): camera ~25% closer (78 mm); the bud + pink outline now read, the hand still places it.
+- Re-rendering only f185–255 and f1201–1399 (body keys interpolate into the neighbouring shots), spliced into pass 2.
+  Pass-2 ETA moves to ≈01:15 UTC. (A direct reply to the director session was refused by the platform, so it is logged here.)

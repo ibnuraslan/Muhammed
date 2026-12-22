@@ -89,7 +89,8 @@ for f, slide in ((1007, 0.03), (1020, 0.018), (1032, 0.008), (1040, 0.0)): key_p
 key_pinch2(1052, SEAT2, 1.0, N2 * 0.04); key_pinch2(1075, SEAT2, 0.0, N2 * 0.2 + Vector((0, -0.1, -0.3)))
 body(1007, 9, 26, -5); body(1060, 6, 12, 0); body(1146, 3, -10, 0)
 # ---------------- S10-S13 (off camera): idle at stance B, looking up at the canopy
-body(1200, 2, -14, 4); body(1400, 2, -10, -4); body(1600, 2, -6, 0)
+body(1200, 2, -14, 4); body(1262, 2, -16, 2, -2); body(1286, 2, -20, -3, 4); body(1312, 1, -22, 4, -3); body(1336, 2, -18, -2, 3); body(1356, 2, -14, 0, 0)
+body(1400, 2, -10, -4); body(1600, 2, -6, 0)
 arm_rest(1150, 'R'); arm_rest(1150, 'L')
 # ---------------- S14 low angle: looking up at the loaded tree, awe peak, blink, slow smile
 body(1674, 0, -24, 6, 0); body(1700, -2, -30, 2, -2); body(1730, -3, -34, -2, -3); body(1760, -3, -30, -6, 2); body(1788, -2, -26, -8, 3)
@@ -136,12 +137,13 @@ CH.face_beats(bpy.data.objects['Main_Body'], [
     (462, 'concentrate', 8), (505, 'hopeful', 10), (521, 'relief', 8), (560, 'halfsmile', 10),
     (887, 'halfsmile', 8), (900, 'knowing', 8), (918, 'aha', 6), (925, 'determined', 8), (950, 'focus', 8), (975, 'concentrate', 8),
     (1007, 'focus', 8), (1050, 'halfsmile', 10),
+    (1259, 'hopeful', 6), (1272, 'aha', 6), (1290, 'awe', 8), (1306, 'awe_smile', 8), (1322, 'knowing', 6), (1336, 'aha', 6), (1348, 'warm', 6),
     (1674, 'hopeful', 8), (1700, 'awe', 10), (1730, 'awe', 8), (1752, 'awe_smile', 10), (1775, 'warm', 10),
     (1911, 'halfsmile', 8), (1960, 'warm', 10), (1990, 'proud', 10),
     (2013, 'concentrate', 8), (2030, 'effort', 8), (2055, 'focus', 8), (2080, 'relief', 8), (2100, 'warm', 8), (2130, 'proud', 10),
     (2161, 'warm', 8), (2200, 'halfsmile', 8), (2232, 'proud', 6), (2238, 'proud_peak', 8), (2258, 'proud', 10), (2290, 'warm', 10), (2320, 'halfsmile', 10)],
     FEND)
-CH.blinks(bpy.data.objects['Main_Body'], [24, 112, 170, 250, 318, 360, 395, 452, 530, 650, 780, 912, 1030, 1120, 1250, 1450, 1690, 1760,
+CH.blinks(bpy.data.objects['Main_Body'], [24, 112, 170, 250, 318, 360, 395, 452, 530, 650, 780, 912, 1030, 1120, 1250, 1298, 1340, 1450, 1690, 1760,
                                         1900, 1985, 2045, 2092, 2140, 2185, 2262, 2305])
 # visemes during "concentrate"/"effort" are part of the composites; jaw opens from vis/A via the rig drivers.
 
