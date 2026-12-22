@@ -6,7 +6,7 @@ python3 captions.py WORDS.json OUT_DIR  -> OUT_DIR/captions.json, OUT_DIR/{540,1
 import json, sys, os, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 WJ, OUT = sys.argv[1], sys.argv[2]
-FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
+FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
 words = json.load(open(WJ))
 mw = []
 for w in words:                                   # merge transcript splits like "$200" ",000"
@@ -16,12 +16,12 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """his house stood|directly in the path|of a new road|so developers|offered him more than|$200,000 to move|he refused|
-so instead of|demolishing the house|they built the highway|around it|the road surrounded|the property|and a concrete tunnel|
-had to be installed|just so he could|still enter and leave|his own home|at first|he had managed|to keep the house|but then|
-the traffic started|cars passed beside him|all day and night|while heavy trucks|created enough|vibration to make|the house shake|
-eventually living there|became so miserable|that he moved|out anyway|by then|the road was|already finished|around the property|
-and he regretted|not accepting the money|when he had|the chance"""
+CHUNKS = """he cut a small|opening into|the branch of|a plum tree|and inserted a bud|taken from|a peach tree|because the trees|
+were closely related|the peach bud|didn't die|instead it fused|with the plum tree|and began growing|as one of|its own branches|
+so he repeated|the process|he added buds|and branches from|cherries almonds|peaches plums|and other|related fruits|
+every new branch|continued using|the same trunk|and the same|root system|underneath the ground|eventually one tree|
+was growing dozens|of completely|different varieties|at the same time|and after years|of grafting|a single tree|was able to|
+produce around|40 different fruits"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n

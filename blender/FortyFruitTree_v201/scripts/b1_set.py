@@ -53,7 +53,7 @@ T = AS + '/'
 M_BARK = tex_mat('Bark', T + 'tree_bark_03/textures/tree_bark_03_diff_2k.jpg', None, T + 'tree_bark_03/textures/tree_bark_03_disp_2k.png',
                  scale=6.0, bump_str=0.9, rough_val=0.85, tint=(0.55, 0.47, 0.42))
 M_BARK_FINE = tex_mat('BarkFine', T + 'bark_brown_02/textures/bark_brown_02_diff_2k.jpg', T + 'bark_brown_02/textures/bark_brown_02_rough_2k.jpg',
-                      T + 'bark_brown_02/textures/bark_brown_02_disp_2k.png', scale=32.0, bump_str=1.2, tint=(0.62, 0.5, 0.46))
+                      T + 'bark_brown_02/textures/bark_brown_02_disp_2k.png', scale=32.0, bump_str=1.2, tint=(0.50, 0.42, 0.36))
 M_GROUND = tex_mat('Ground', T + 'forest_ground_04/textures/forest_ground_04_diff_2k.jpg', None, T + 'forest_ground_04/textures/forest_ground_04_disp_2k.png',
                    scale=0.45, bump_str=0.5, rough_val=0.9, proj='FLAT', tint=(0.42, 0.40, 0.30))
 

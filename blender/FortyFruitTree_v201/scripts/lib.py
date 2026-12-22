@@ -37,7 +37,13 @@ def flat(name, hexc, rough=0.5, emit=0.0, metal=0.0, spec=0.5):
     return m
 
 def key_hide(o, frame, hidden):
-    """key hide_render + hide_viewport together (LESSONS 2.14)"""
+    """key hide_render + hide_viewport together (LESSONS 2.14). The first key after frame 1 also keys the
+    opposite state at frame 1, so an object is never hidden before its first event by extrapolation."""
+    ad = o.animation_data
+    has = ad is not None and ad.action is not None and any(fc.data_path == 'hide_render' for fc in iter_fcurves(ad.action))
+    if not has and frame > 1:
+        o.hide_render = not hidden; o.hide_viewport = not hidden
+        o.keyframe_insert('hide_render', frame=1); o.keyframe_insert('hide_viewport', frame=1)
     o.hide_render = hidden; o.hide_viewport = hidden
     o.keyframe_insert('hide_render', frame=frame); o.keyframe_insert('hide_viewport', frame=frame)
     for fc in (o.animation_data.action.fcurves if hasattr(o.animation_data.action, 'fcurves') else []):
