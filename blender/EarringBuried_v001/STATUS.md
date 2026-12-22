@@ -37,3 +37,8 @@
   further so the lobe no longer reads milky.
 - Full preview restarted 22:33 UTC from the exact package (md5 1358bf18...), 540x960 30 fps, 8 spp: measured 21-38 s/frame
   (avg ~28 s) => ETA ~04:00 UTC. I keep watching pages as they render and will stop early for any further fault.
+
+## 23:22 UTC: partial review (requested by the director)
+- `review/partial_now.mp4`: every preview frame rendered so far in film order, 540x960 30 fps, captions burned, no audio.
+  36 frames = film frames 1-71 (0.00-1.17 s, 1.2 s of 23.55 s). From the package md5 daa9f34d (render restarted 23:08 after
+  lighting/glow fixes). NOT a full watch-through and not for delivery; the render keeps running (ETA ~04:30 UTC).
