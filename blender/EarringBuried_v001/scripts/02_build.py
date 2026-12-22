@@ -233,7 +233,7 @@ def skin_material():
     n1 = g.node('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 60.0; n1.inputs['Detail'].default_value = 3
     rp._feed(n1.inputs['Vector'])
     nv = X(g, n1.outputs['Fac'], False)
-    base = mixc(g, hexrgb('#D3936F'), hexrgb('#B97556'), clamp01(g, (nv - 0.35) * 2.0))
+    base = mixc(g, hexrgb('#DC8C6E'), hexrgb('#C26C56'), clamp01(g, (nv - 0.35) * 2.0))
     texw = clamp01(g, (lum - 0.25) * 1.6) * 0.22 * smooth(g, 0.012, 0.02, rho)  # fade the tint out near the piercing
     tinted = mixc(g, base, mixc(g, hexrgb('#B86A50'), hexrgb('#F0B095'), clamp01(g, lum * 1.8)), texw)
     # freckle/pigment micro-variation
@@ -251,8 +251,8 @@ def skin_material():
     bs.subsurface_method = 'BURLEY'
     # roughness breakup
     n2 = g.node('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 180.0; rp._feed(n2.inputs['Vector'])
-    (X(g, n2.outputs['Fac'], False) * 0.2 + 0.24)._feed(bs.inputs['Roughness'])
-    bs.inputs['Specular IOR Level'].default_value = 0.62
+    (X(g, n2.outputs['Fac'], False) * 0.18 + 0.36)._feed(bs.inputs['Roughness'])
+    bs.inputs['Specular IOR Level'].default_value = 0.40
     # pores + fine wrinkles -> bump
     vp = g.node('ShaderNodeTexVoronoi'); vp.inputs['Scale'].default_value = 900.0; vp.inputs['Randomness'].default_value = 0.9
     rp._feed(vp.inputs['Vector'])
@@ -761,16 +761,16 @@ def area(name, loc, target, size, energy, col, spread=None):
     o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc
     o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     return o
-KEY = area('Key', Lm + Vector((0.10, -0.12, 0.16)), Lm, 0.02, 0.16, (1.0, 0.86, 0.74), 55)
-UNDER = area('KeyUnder', Lm + Vector((-0.02, -0.12, -0.13)), O, 0.07, 0.40, (1.0, 0.88, 0.78))
-RIM = area('Rim', Lm + Vector((0.06, 0.16, 0.06)), Lm, 0.08, 0.60, (0.55, 0.92, 1.0))
-REARF = area('RearFill', O + (N - Vector((0, 0, 0.8)) - Vector((0, 0.2, 0))).normalized() * 0.09 + Vector((0, -0.02, 0.0)), O, 0.05, 0.22, (1.0, 0.93, 0.88))
+KEY = area('Key', Lm + Vector((0.10, -0.12, 0.16)), Lm, 0.14, 0.42, (1.0, 0.82, 0.66), 70)
+UNDER = area('KeyUnder', Lm + Vector((-0.02, -0.12, -0.13)), O, 0.07, 0.80, (1.0, 0.88, 0.78))
+RIM = area('Rim', Lm + Vector((0.06, 0.16, 0.06)), Lm, 0.08, 0.55, (0.55, 0.92, 1.0))
+REARF = area('RearFill', O + (N - Vector((0, 0, 0.8)) - Vector((0, 0.2, 0))).normalized() * 0.09 + Vector((0, -0.02, 0.0)), O, 0.05, 0.45, (1.0, 0.93, 0.88))
 gl = bpy.data.lights.new('RearGlint', 'POINT'); gl.energy = 0.08; gl.shadow_soft_size = 0.002; gl.color = (1.0, 0.96, 0.9)
 GL = bpy.data.objects.new('RearGlint', gl); sc.collection.objects.link(GL); GL.location = O + N * 0.05 - Vector((0, 0, 0.035)) - Vector((0, 0.015, 0))
-GLINT = area('Glint', Lm + Vector((0.03, -0.14, 0.09)), Lm, 0.008, 0.9, (1.0, 0.97, 0.92))
+GLINT = area('Glint', Lm + Vector((0.03, -0.14, 0.09)), Lm, 0.008, 0.25, (1.0, 0.97, 0.92))
 try: GLINT.visible_diffuse = False
 except Exception: pass
-FILL = area('Fill', Lm + Vector((0.16, -0.02, -0.02)), Lm, 0.12, 0.02, (1.0, 0.95, 0.92))
+FILL = area('Fill', Lm + Vector((0.16, -0.02, -0.02)), Lm, 0.12, 0.05, (1.0, 0.90, 0.80))
 wd = bpy.data.worlds.new('Backdrop'); sc.world = wd; wd.use_nodes = True
 wt = wd.node_tree; wt.nodes.clear(); g = G(wt)
 wo = g.node('ShaderNodeOutputWorld')
@@ -808,7 +808,7 @@ sc.view_settings.view_transform = 'AgX'
 for lk in ('AgX - Medium High Contrast', 'Medium High Contrast', 'AgX - Punchy', 'Punchy'):
     try: sc.view_settings.look = lk; break
     except Exception: pass
-sc.view_settings.exposure = -0.35
+sc.view_settings.exposure = -1.2
 r.image_settings.file_format = 'PNG'
 r.compositor_device = 'CPU'
 ct = bpy.data.node_groups.new('Comp', 'CompositorNodeTree'); sc.compositing_node_group = ct
@@ -824,7 +824,7 @@ ct.links.new(rl.outputs['Image'], gl_.inputs['Image'])
 cv_ = ct.nodes.new('CompositorNodeCurveRGB')
 cm_ = cv_.mapping.curves[3]
 cm_.points[0].location = (0.0, 0.0); cm_.points[1].location = (1.0, 1.0)
-cm_.points.new(0.11, 0.02); cm_.points.new(0.45, 0.41); cm_.points.new(0.78, 0.91)
+cm_.points.new(0.11, 0.02); cm_.points.new(0.45, 0.41); cm_.points.new(0.80, 0.86)
 cv_.mapping.update()
 ct.links.new(gl_.outputs['Image'], cv_.inputs['Image'])
 em_ = ct.nodes.new('CompositorNodeEllipseMask')
@@ -840,7 +840,7 @@ mr_ = ct.nodes.new('ShaderNodeMapRange'); mr_.inputs['To Min'].default_value = 0
 ct.links.new(bl_.outputs[0], mr_.inputs['Value'])
 bw_ = ct.nodes.new('CompositorNodeRGBToBW')
 ct.links.new(cv_.outputs['Image'], bw_.inputs[0])
-ds_ = ct.nodes.new('ShaderNodeMix'); ds_.data_type = 'RGBA'; ds_.blend_type = 'MIX'; ds_.inputs['Factor'].default_value = 0.32
+ds_ = ct.nodes.new('ShaderNodeMix'); ds_.data_type = 'RGBA'; ds_.blend_type = 'MIX'; ds_.inputs['Factor'].default_value = 0.2
 ct.links.new(cv_.outputs['Image'], ds_.inputs[6]); ct.links.new(bw_.outputs[0], ds_.inputs[7])
 ct.links.new(ds_.outputs[2], mx_.inputs[6])
 ct.links.new(mr_.outputs[0], mx_.inputs[7]); mx_.inputs['Factor'].default_value = 1.0

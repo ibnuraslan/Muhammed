@@ -177,7 +177,7 @@ for o in (cam, tgt):
             kp.interpolation = 'BEZIER'; kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
 # f-stop per framing: deeper on the rear macros (high magnification)
 for t, d, yw, pt, dist, tg in CAM:
-    camd.dof.aperture_fstop = 32.0 if d is REAR or d is R34 else 16.0
+    camd.dof.aperture_fstop = 32.0 if d is REAR or d is R34 or d is LOW else 16.0
     camd.dof.keyframe_insert('aperture_fstop', frame=F(t))
 json.dump([(t, tuple(rot(d, yw, pt)), dist, tuple(tg)) for t, d, yw, pt, dist, tg in CAM], open(os.path.join(HERE, 'camera_keys.json'), 'w'))
 # hair strands that come within 2.5 cm (model units) of the camera path are hidden (radius 0)

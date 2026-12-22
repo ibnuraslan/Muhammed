@@ -42,3 +42,10 @@
 - `review/partial_now.mp4`: every preview frame rendered so far in film order, 540x960 30 fps, captions burned, no audio.
   36 frames = film frames 1-71 (0.00-1.17 s, 1.2 s of 23.55 s). From the package md5 daa9f34d (render restarted 23:08 after
   lighting/glow fixes). NOT a full watch-through and not for delivery; the render keeps running (ETA ~04:30 UTC).
+
+## 23:33 UTC: director note on partial_now (blown-out skin) applied
+- Director: skin blown out / milky / plastic. Applied: exposure -0.35 -> -1.2 EV; key light 2 cm -> 14 cm (soft) with warmer colour;
+  specular 0.62 -> 0.40, roughness +0.12; highlight curve eased; warmer, pinker albedo toward #CC7F5C; less cool rim/ambient;
+  f/32 on the under-lobe whip. Test stills (review/teststills_2330/, f1/f49/f61/f751): luma 109-125, no clipping, pores
+  visible in the rear macro, lobe no longer white. Skin samples #B98968 (side) / #B05F39 (rear macro).
+- Full preview restarted 23:33 UTC from package md5 4b9676ea..., same 540x960 30 fps 8 spp; ~23-30 s/frame => ETA ~05:00 UTC.
