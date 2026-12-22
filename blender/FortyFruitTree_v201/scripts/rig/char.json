@@ -1,0 +1,73 @@
+{
+ "height": 1.78,
+ "parts": {
+  "shirt": [
+   0
+  ],
+  "legR": [
+   1
+  ],
+  "legL": [
+   2
+  ],
+  "footR": [
+   6
+  ],
+  "footL": [
+   7
+  ],
+  "head": [
+   8
+  ],
+  "hair": [
+   3
+  ],
+  "armR": [
+   4
+  ],
+  "armL": [
+   5
+  ],
+  "handR": [
+   9
+  ],
+  "handL": [
+   10
+  ]
+ },
+ "face": {
+  "mouth_corners": [
+   -0.0135,
+   0.0095
+  ],
+  "iris": [
+   [
+    0.05,
+    0.025,
+    0.01
+   ],
+   [
+    0.15,
+    0.085,
+    0.035
+   ]
+  ],
+  "jaw_halfwidth": 0.03,
+  "chin_depth": 0.045
+ },
+ "feet_skin_split": true,
+ "skin_rgb": [
+  0.8,
+  0.58,
+  0.48
+ ],
+ "skin_tol": 0.22,
+ "arm_radius": 0.048,
+ "sleeve_radius": 0.08,
+ "shirt_default": [
+  0.585,
+  0.3,
+  0.013
+ ],
+ "hand_template": "/tmp/claude-0/s/343149946085/scratchpad/castv2/main_s3_joints.json"
+}
