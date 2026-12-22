@@ -82,3 +82,9 @@
   frames are kept) and a background keep-alive wait task now runs continuously.
 - 303/1173 frames valid. Rate 27.5 s/frame per worker → 13.8 s/frame overall. 870 left → **ETA ≈ 02:25 UTC**.
 - Watched the 20 new frames (S03 peach-tree view f257–277 with the new single-peach ring, S12 start f1359–1375): clean.
+
+## 23:23 UTC: partial preview for the director (requested "client wants to see it now")
+- `review/partial_now.mp4`: every pass-2 frame rendered so far, in film order, gaps skipped: film f1–429 (S01–S04 start),
+  f1173–1461 (S10–S12), f1527–1579 (S13 start) = 387 frames, 12.9 s, 540×960 30 fps, with the VO+SFX mix slice and
+  the fixed-style captions for each run (sync holds inside each run; the cuts between runs are gaps, not edits).
+- Not a delivery: not yet watched as one film, S05–S09 and S13 end–S18 still rendering (ETA ≈ 02:25 UTC). Render keeps running.
