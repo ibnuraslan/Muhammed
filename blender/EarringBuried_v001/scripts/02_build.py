@@ -233,7 +233,7 @@ def skin_material():
     n1 = g.node('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 60.0; n1.inputs['Detail'].default_value = 3
     rp._feed(n1.inputs['Vector'])
     nv = X(g, n1.outputs['Fac'], False)
-    base = mixc(g, hexrgb('#E6A88C'), hexrgb('#CF8C70'), clamp01(g, (nv - 0.35) * 2.0))
+    base = mixc(g, hexrgb('#D3936F'), hexrgb('#B97556'), clamp01(g, (nv - 0.35) * 2.0))
     texw = clamp01(g, (lum - 0.25) * 1.6) * 0.22 * smooth(g, 0.012, 0.02, rho)  # fade the tint out near the piercing
     tinted = mixc(g, base, mixc(g, hexrgb('#B86A50'), hexrgb('#F0B095'), clamp01(g, lum * 1.8)), texw)
     # freckle/pigment micro-variation
@@ -762,11 +762,14 @@ def area(name, loc, target, size, energy, col, spread=None):
     o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     return o
 KEY = area('Key', Lm + Vector((0.10, -0.12, 0.16)), Lm, 0.06, 0.22, (1.0, 0.86, 0.74), 55)
-UNDER = area('KeyUnder', Lm + Vector((-0.02, -0.12, -0.13)), O, 0.07, 0.50, (1.0, 0.88, 0.78))
+UNDER = area('KeyUnder', Lm + Vector((-0.02, -0.12, -0.13)), O, 0.07, 0.70, (1.0, 0.88, 0.78))
 RIM = area('Rim', Lm + Vector((0.06, 0.16, 0.06)), Lm, 0.08, 0.60, (0.55, 0.92, 1.0))
-REARF = area('RearFill', O + (N - Vector((0, 0, 0.8)) - Vector((0, 0.2, 0))).normalized() * 0.09 + Vector((0, -0.02, 0.0)), O, 0.05, 0.45, (1.0, 0.93, 0.88))
-gl = bpy.data.lights.new('RearGlint', 'POINT'); gl.energy = 0.12; gl.shadow_soft_size = 0.002; gl.color = (1.0, 0.96, 0.9)
+REARF = area('RearFill', O + (N - Vector((0, 0, 0.8)) - Vector((0, 0.2, 0))).normalized() * 0.09 + Vector((0, -0.02, 0.0)), O, 0.05, 0.85, (1.0, 0.93, 0.88))
+gl = bpy.data.lights.new('RearGlint', 'POINT'); gl.energy = 0.2; gl.shadow_soft_size = 0.002; gl.color = (1.0, 0.96, 0.9)
 GL = bpy.data.objects.new('RearGlint', gl); sc.collection.objects.link(GL); GL.location = O + N * 0.05 - Vector((0, 0, 0.035)) - Vector((0, 0.015, 0))
+GLINT = area('Glint', Lm + Vector((0.03, -0.14, 0.09)), Lm, 0.008, 0.9, (1.0, 0.97, 0.92))
+try: GLINT.visible_diffuse = False
+except Exception: pass
 FILL = area('Fill', Lm + Vector((0.16, -0.02, -0.02)), Lm, 0.12, 0.02, (1.0, 0.95, 0.92))
 wd = bpy.data.worlds.new('Backdrop'); sc.world = wd; wd.use_nodes = True
 wt = wd.node_tree; wt.nodes.clear(); g = G(wt)
@@ -821,7 +824,7 @@ ct.links.new(rl.outputs['Image'], gl_.inputs['Image'])
 cv_ = ct.nodes.new('CompositorNodeCurveRGB')
 cm_ = cv_.mapping.curves[3]
 cm_.points[0].location = (0.0, 0.0); cm_.points[1].location = (1.0, 1.0)
-cm_.points.new(0.10, 0.03); cm_.points.new(0.45, 0.42); cm_.points.new(0.74, 0.86)
+cm_.points.new(0.11, 0.02); cm_.points.new(0.45, 0.41); cm_.points.new(0.80, 0.88)
 cv_.mapping.update()
 ct.links.new(gl_.outputs['Image'], cv_.inputs['Image'])
 em_ = ct.nodes.new('CompositorNodeEllipseMask')
@@ -835,7 +838,11 @@ ct.links.new(em_.outputs[0], bl_.inputs[0])
 mx_ = ct.nodes.new('ShaderNodeMix'); mx_.data_type = 'RGBA'; mx_.blend_type = 'MULTIPLY'
 mr_ = ct.nodes.new('ShaderNodeMapRange'); mr_.inputs['To Min'].default_value = 0.80; mr_.inputs['To Max'].default_value = 1.0
 ct.links.new(bl_.outputs[0], mr_.inputs['Value'])
-ct.links.new(cv_.outputs['Image'], mx_.inputs[6])
+bw_ = ct.nodes.new('CompositorNodeRGBToBW')
+ct.links.new(cv_.outputs['Image'], bw_.inputs[0])
+ds_ = ct.nodes.new('ShaderNodeMix'); ds_.data_type = 'RGBA'; ds_.blend_type = 'MIX'; ds_.inputs['Factor'].default_value = 0.22
+ct.links.new(cv_.outputs['Image'], ds_.inputs[6]); ct.links.new(bw_.outputs[0], ds_.inputs[7])
+ct.links.new(ds_.outputs[2], mx_.inputs[6])
 ct.links.new(mr_.outputs[0], mx_.inputs[7]); mx_.inputs['Factor'].default_value = 1.0
 ct.links.new(mx_.outputs[2], go_.inputs[0])
 print('comp nodes', [n.bl_idname for n in ct.nodes])
