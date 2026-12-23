@@ -130,3 +130,18 @@
   - S09 pinch hand too large → same wider macro as S03.
 - Workers restarted 02:55 on the fixed file; ±3 frames around all 25 camera jumps + f1005–1051 cleared (99 frames).
   900/1173 valid, 273 left × ~16 s → **ETA ≈ 04:10 UTC**.
+
+## 03:55 UTC (T+10:28)
+- 1149 frames had rendered by 03:47 (rate 24.9 s/frame per worker). Watched the 249 new ones: transitions are clean now (no
+  ghost frames), S08 side-medium cuts, S09 cherries, S10–S11, S13 roots, S14 awe face, S15 fruit track, S16 fork + cupping
+  hand, S17 profile: all read.
+- **S18 (payoff) re-staged**: in the orbit he was hidden behind the trunk's leaning stems, the "40" counter was above the
+  frame and the palm-on-trunk ending was lost in branches → he now stands clear in front of the loaded tree, the orbit runs on
+  the open side, the counter (camera-facing) counts 1→40 beside him, he presents the tree on "40", then looks up with a
+  proud smile while the camera rises into the fruit (the palm/scar loop is dropped, simplify rule). The crate with the
+  DA KRAS FILMS stamp is in the foreground of the opening orbit (f2161–~2240, ≈1.3–1.5 s readable).
+- Grade measured on the 1078 finished frames (every 3rd): luma mean 91.8 / median 84 (target 90–120), p2 5.6 (8–25),
+  p98 194, SD 53 (≥48), colourfulness 51 (38–70), HSV S 0.54 (0.30–0.48). Slightly dark median and slightly saturated; the
+  preview reflects the .blend exactly (no separate post grade).
+- SFX cues updated to the final staging (whips replace the leaf wipes, no palm pat). Workers restarted 03:53 for S18 only
+  (95 frames) → **ETA ≈ 04:20 UTC**; checks (clip_scan, limb_check_film) running at low priority.

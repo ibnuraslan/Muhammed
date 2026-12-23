@@ -30,16 +30,8 @@ cup_c = PCH + V3((0, 0, -0.012))
 key_ik(IKT, 'R', 1944, hand_target(cup_c + V3((0, -0.05, -0.16)), CM, C_CUP), eul(CM), pole('R', 1944), 0.0)
 key_ik(IKT, 'R', 1958, hand_target(cup_c + V3((0, 0, -0.03)), CM, C_CUP), eul(CM), pole('R', 1958), 1.0)
 for f in (1972, 1995, 2010): key_ik(IKT, 'R', f, hand_target(cup_c + V3((0, 0, 0.002 if f > 1975 else 0)), CM, C_CUP), eul(CM), pole('R', f), 1.0)
-# S18 right palm flat on the trunk next to the old scar
-xG2, yG2, yawG2 = stance_at(2290)
-PALM_P = SCAR_P + V3((0, 0, 0.09)) + SCAR_N * 0.006
-FM = frame_from(V3((0, 0, 1)), SCAR_N.cross(V3((0, 0, 1))))     # fingers up the trunk, palm (-Z) onto the bark
-if (FM @ V3((0, 0, -1))).dot(-SCAR_N) < 0: FM = frame_from(V3((0, 0, 1)), -SCAR_N.cross(V3((0, 0, 1))))
-grip(rig, 2270, 'R', 'relaxed'); grip(rig, 2292, 'R', 'flat')
-key_ik(IKT, 'R', 2270, hand_target(PALM_P + SCAR_N * 0.2 + V3((0, 0, -0.3)), FM, C_PALM), eul(FM), pole('R', 2270), 0.0)
-key_ik(IKT, 'R', 2292, hand_target(PALM_P, FM, C_PALM), eul(FM), pole('R', 2292), 1.0)
-key_ik(IKT, 'R', 2345, hand_target(PALM_P, FM, C_PALM), eul(FM), pole('R', 2345), 1.0)
-
+# S18: no palm on the trunk (he stands clear of the tree); the right arm stays relaxed
+arm_rest(2161, 'R')
 # ---------------- light: noon key; S17 sun sweeps to golden; S18 golden (graded back to mid-key)
 sun = bpy.data.objects['Sun']; wn = sc.world.node_tree.nodes
 def key_light(f, elev, azim, energy, col, gold, skyg, hdr):
@@ -132,12 +124,13 @@ K = {
  18: [],
 }
 # S18 orbit around him under the loaded tree, push on "40", follow the palm to the trunk, push into the scar
-OC = V3((0.55, 0.25, 1.5))
-for f, ang, rad, z, lens, tgt in ((2161, -128, 2.6, 1.35, 28, None), (2200, -112, 2.5, 1.5, 28, None), (2238, -98, 2.2, 1.55, 35, 'face'),
-                                  (2262, -90, 1.8, 1.6, 45, 'face'), (2290, -80, 1.5, 1.45, 40, 'palm'), (2320, -72, 0.8, 1.25, 40, 'palm'),
-                                  (2345, -70, 0.42, 1.12, 50, 'scar')):
+OC = V3((0.95, 0.0, 1.5))
+CANOPY_T = V3((0.25, 0.1, 2.35))
+for f, ang, rad, z, lens, tgt in ((2161, -78, 2.7, 1.0, 28, 'low'), (2212, -70, 2.55, 1.0, 30, 'low'), (2246, -60, 2.2, 1.3, 35, 'face'),
+                                  (2266, -52, 1.8, 1.55, 45, 'face'), (2292, -44, 1.6, 1.6, 40, 'face'), (2320, -36, 1.7, 1.75, 32, 'canopy'),
+                                  (2345, -30, 1.5, 1.95, 30, 'canopy')):
     a = math.radians(ang); loc = OC + V3((math.cos(a) * rad, math.sin(a) * rad, 0)); loc.z = z
-    t = {'face': FACE(f), 'palm': PALM_P, 'scar': SCAR_P, None: V3((0.45, 0.3, 1.7))}[tgt]
+    t = {'face': FACE(f), 'canopy': CANOPY_T, 'low': V3((1.0, -0.2, 1.05)), None: V3((0.8, 0.15, 1.55))}[tgt]
     K[18].append((f, loc, t, lens, 3.2 if tgt else 4.5))
 # transitions at shot starts: W = whip (deg, axis 'Z' horizontal / 'X' vertical), L = leaf lens-wipe, P = push-through
 TRANS = {96: 'P', 185: ('W', 36, 'X'), 256: ('W', -45, 'Z'), 337: ('W', 40, 'Z'), 462: ('W', -36, 'Z'), 573: 'P', 720: 'P', 887: ('W', -38, 'Z'), 941: ('W', 36, 'Z'),
@@ -213,6 +206,9 @@ sc.render.motion_blur_position = 'START'   # blur samples [f, f+0.5]: a frame ne
 for o in sc.objects:
     if o.type in ('MESH', 'CURVE') and o.name.startswith(('Ground', 'Scatter', 'Soil', 'Pit', 'CutTop', 'CutScatter')):
         o.cycles.use_motion_blur = False
+cnt = bpy.data.objects['Counter40']; cnt.location = (0.75, 0.25, 2.15); cnt.rotation_euler = (0, 0, 0)
+tt = cnt.constraints.new('TRACK_TO'); tt.target = cam; tt.track_axis = 'TRACK_Z'; tt.up_axis = 'UP_Y'
+cnt.scale = (0.38, 0.38, 0.38)
 sc.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print('FILM_SAVED', OUT)

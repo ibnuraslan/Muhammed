@@ -7,7 +7,7 @@ def ray_surface(origin, direction):
     return (loc, nrm, ob) if hit else (None, None, None)
 
 STANCES = [(1, -0.02, -0.98, 0), (941, 0.14, -1.25, 0), (966, 0.26, -1.48, 0), (1007, 0.14, -1.25, 0),
-           (1674, -0.35, -1.45, 90), (1911, 0.32, -1.50, 72), (2013, -0.72, -1.02, 90), (2161, 0.62, 0.48, -90)]
+           (1674, -0.35, -1.45, 90), (1911, 0.32, -1.50, 72), (2013, -0.72, -1.02, 90), (2161, 1.0, 0.02, -90)]
 root_keys(root, STANCES)
 def stance_at(f):
     s = [x for x in STANCES if x[0] <= f][-1]; return s[1], s[2], s[3]
@@ -100,7 +100,7 @@ body(1911, 4, 10, 0); body(1960, 6, 18, -6); body(2012, 6, 16, -4)
 # ---------------- S17 wrapping a tape band on branch B, looks up, smiles (time passing)
 body(2013, 6, 16, -6); body(2040, 7, 20, -8); body(2075, 4, 4, 10, 3); body(2100, 3, -4, 14, 4); body(2130, 3, 2, 6, 0); body(2160, 3, 0, 0)
 # ---------------- S18 under the tree: present the tree on "40" (left open palm), proud peak, then right palm on the trunk
-body(2161, 2, 0, 0); body(2200, 1, -6, -10, 2); body(2232, 0, -4, -18, 4); body(2256, 0, -2, -12, 2); body(2290, 4, 8, 22, -2); body(2345, 4, 10, 26, -2)
+body(2161, 2, 0, 0); body(2200, 1, -6, -10, 2); body(2232, 0, -4, -18, 4); body(2256, 0, -2, -12, 2); body(2290, 0, -20, -24, 3); body(2320, -1, -26, -16, -2); body(2345, -1, -22, -10, 2)
 grip(rig, 2226, 'L', 'relaxed'); grip(rig, 2236, 'L', 'flat'); grip(rig, 2275, 'L', 'flat'); grip(rig, 2288, 'L', 'relaxed')
 xG, yG, yawG = stance_at(2200)
 fwdG = Matrix.Rotation(math.radians(yawG), 3, 'Z') @ Vector((1, 0, 0)); leftG = Matrix.Rotation(math.radians(yawG), 3, 'Z') @ Vector((0, 1, 0))
@@ -141,7 +141,7 @@ CH.face_beats(bpy.data.objects['Main_Body'], [
     (1674, 'hopeful', 8), (1700, 'awe', 10), (1730, 'awe', 8), (1752, 'awe_smile', 10), (1775, 'warm', 10),
     (1911, 'halfsmile', 8), (1960, 'warm', 10), (1990, 'proud', 10),
     (2013, 'concentrate', 8), (2030, 'effort', 8), (2055, 'focus', 8), (2080, 'relief', 8), (2100, 'warm', 8), (2130, 'proud', 10),
-    (2161, 'warm', 8), (2200, 'halfsmile', 8), (2232, 'proud', 6), (2238, 'proud_peak', 8), (2258, 'proud', 10), (2290, 'warm', 10), (2320, 'halfsmile', 10)],
+    (2161, 'warm', 8), (2200, 'halfsmile', 8), (2232, 'proud', 6), (2238, 'proud_peak', 8), (2258, 'proud', 10), (2290, 'awe_smile', 10), (2312, 'proud', 8), (2330, 'warm', 8)],
     FEND)
 CH.blinks(bpy.data.objects['Main_Body'], [24, 112, 170, 250, 318, 360, 395, 452, 530, 650, 780, 912, 1030, 1120, 1250, 1298, 1340, 1450, 1690, 1760,
                                         1900, 1985, 2045, 2092, 2140, 2185, 2262, 2305])

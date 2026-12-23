@@ -224,7 +224,7 @@ for nm, a, b in (('ScarV', SCAR_P + up * 0.02, SCAR_P - up * 0.03), ('ScarH', SC
     o = bpy.data.objects.new(nm, cu); C_FX.objects.link(o); cu.materials.append(M_SCAR)
 print('SCAR', SCAR_P, SCAR_N)
 crate = bpy.data.objects.get('Crate2')
-crate.location = (1.15, 0.05, 0); crate.rotation_euler = (0, 0, 0.0)
+crate.location = (1.3, -0.85, 0); crate.rotation_euler = (0, 0, 0.45)
 logo_img = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'brand', 'DaKrasFilms_logo_white.png'))
 M_LOGO = bpy.data.materials.new('LogoStamp'); M_LOGO.use_nodes = True; N = M_LOGO.node_tree.nodes; L = M_LOGO.node_tree.links
 ti = N.new('ShaderNodeTexImage'); ti.image = logo_img; pl = N['Principled BSDF']
@@ -232,7 +232,7 @@ L.new(ti.outputs['Color'], pl.inputs['Base Color']); L.new(ti.outputs['Alpha'], 
 aspect = logo_img.size[0] / max(1, logo_img.size[1])
 bpy.ops.mesh.primitive_plane_add(size=1); lg = bpy.context.object; lg.name = 'LogoStamp'; link(lg, C_FX)
 lg.data.materials.append(M_LOGO)
-lg.rotation_euler = (math.radians(90), 0, 0); lg.scale = (0.46, 0.46 / aspect, 1)
-lg.location = (1.15, 0.05 - 0.41 * 0.9 / 2 - 0.003, 0.17)
+lg.rotation_euler = (math.radians(90), 0, 0.45); lg.scale = (0.46, 0.46 / aspect, 1)
+lg.location = Vector((1.3, -0.85, 0.17)) + Matrix.Rotation(0.45, 3, 'Z') @ Vector((0, -(0.41 * 0.9 / 2 + 0.003), 0))
 print('LOGO aspect', aspect)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'film_devices.py')).read())

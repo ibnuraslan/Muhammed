@@ -42,11 +42,11 @@ C += [(1144, 'whoosh', -17), (1185, 'whoosh', -17), (1224, 'whoosh', -17), (1232
 C += [(f, 'pop2', -22) for f in (1276, 1286, 1296, 1306, 1316)] + [(1300, 'rustle', -25)]
 # S12 sap pulses glow down the trunk; S13 soil edge + roots light up; S14 leaf wipe
 C += [(1372, 'shimmer', -22, 0.0, 3.0), (1400, 'creak', -26, 0.5, 1.6), (1530, 'crumble', -19), (1545, 'shimmer', -20, 0.0, 3.5), (1600, 'shimmer', -24, 1.0, 2.0)]
-C += [(1716, 'rustle', -21)]
+C += [(182, 'whoosh', -17), (459, 'whoosh', -17), (1256, 'whoosh', -17)]
 # S15 lateral fruit track with whips; S16 whip, cupping the peach rustles the branch
-C += [(1786, 'rustle', -21), (1816, 'whoosh', -18), (1846, 'whoosh', -18), (1876, 'whoosh', -18), (1908, 'whoosh', -17), (1958, 'rustle', -24), (1985, 'creak', -27, 2.0, 1.2)]
+C += [(1786, 'whoosh', -17), (1816, 'whoosh', -18), (1846, 'whoosh', -18), (1876, 'whoosh', -18), (1908, 'whoosh', -17), (1958, 'rustle', -24), (1985, 'creak', -27, 2.0, 1.2)]
 # S17 tape band, leaves falling; S18 whip, present gesture, counter glow, palm on the trunk
-C += [(2010, 'rustle', -21), (2026, 'tape', -18, 0.3, 1.8), (2055, 'rustle', -27), (2158, 'whoosh', -17), (2232, 'cloth', -20), (2236, 'shimmer', -24, 0.0, 1.6), (2292, 'pat', -16)]
+C += [(2010, 'whoosh', -17), (2026, 'tape', -18, 0.3, 1.8), (2055, 'rustle', -27), (2158, 'whoosh', -17), (2232, 'cloth', -20), (2236, 'shimmer', -24, 0.0, 1.6)]
 for c in C: cue(*c)
 bed = norm(dec(f'{SFX}/bed.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
 mix += fade(bed, 1.0, 1.5) * 10 ** (-31 / 20)
