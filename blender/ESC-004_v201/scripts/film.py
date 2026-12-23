@@ -887,7 +887,7 @@ cmp = N.new('FunctionNodeCompare'); cmp.data_type = 'FLOAT'; cmp.operation = 'LE
 L.new(vlen.outputs['Value'], cmp.inputs['A'])
 dl = N.new('GeometryNodeDeleteGeometry'); L.new(tr_.outputs[0], dl.inputs['Geometry']); L.new(cmp.outputs['Result'], dl.inputs['Selection'])
 oi_ = N.new('GeometryNodeObjectInfo'); oi_.inputs['Object'].default_value = SHIP_BIG
-ip = N.new('GeometryNodeInstanceOnPoints'); L.new(dl.outputs[0], ip.inputs['Points']); L.new(oi_.outputs['Geometry'], ip.inputs['Instance'])
+ip = N.new('GeometryNodeInstanceOnPoints'); L.new(dl.outputs[0], ip.inputs['Points']); L.new(oi_.outputs['Geometry'], ip.inputs['Instance']); ip.inputs['Scale'].default_value = (3.0, 3.0, 3.0)   # ~30 m 'enormous' cargo ships
 # wave: height = max(0, Launch - dist/40)^2 * 60 (front rows lift first)
 dist = N.new('ShaderNodeVectorMath'); dist.operation = 'LENGTH'; L.new(pos.outputs[0], dist.inputs[0])
 dv = N.new('ShaderNodeMath'); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = 60.0; L.new(dist.outputs['Value'], dv.inputs[0])
@@ -901,7 +901,7 @@ L.new(ti.outputs[0], go.inputs[0])
 FLEET.modifiers.new('GN', 'NODES').node_group = ng
 gn_key(FLEET, 'Launch', 1, 0.0); gn_key(FLEET, 'Launch', 4020, 0.0); gn_key(FLEET, 'Launch', 4200, 7.0)
 ranges_visible(FLEET, [(J_TO_EARTH2, J_TO_SPACE2 - 1)])
-HSHIP = ship_inst('HeroShip', SHIP_BIG, C_FX); HSHIP.location = FLEET0 + V((0, 0, 0.0)); HSHIP.pass_index = 6
+HSHIP = ship_inst('HeroShip', SHIP_BIG, C_FX); HSHIP.location = FLEET0 + V((0, 0, 0.0)); HSHIP.pass_index = 6; HSHIP.scale = (3.0, 3.0, 3.0)
 hf = flame(HSHIP, 40 * 0.35, 'HeroFlame')
 for f, z in ((J_TO_EARTH2, 0.0), (4020, 0.0), (4060, 10.0), (4120, 80.0), (4200, 320.0)):
     HSHIP.location = FLEET0 + V((0, 0, z)); HSHIP.keyframe_insert('location', frame=f)
@@ -1210,10 +1210,10 @@ ck(3540, MID + V((-120.0, -230.0, 0.0)), MID, 22)
 ck(3640, MID + V((-50.0, -200.0, 0.0)), MID + V((0, 0, 10)), 24)
 ck(3725, MID + V((-35.0, -185.0, 0.0)), MID + V((0, 0, 10)), 26)
 # ---- B09 Earth fleet: low on the hero hull (stencil) with MAIN, pull out along the row, rise high, wave launch, follow up; space swarm
-ck(J_TO_EARTH2, FLEET0 + V((-22.0, -34.0, 2.0)), FLEET0 + V((0.0, 0.0, 6.0)), 24, jump=True)
-ck(3790, FLEET0 + V((-12.0, -30.0, 3.0)), FLEET0 + V((0.0, 0.0, 8.0)), 26)
-ck(3850, FLEET0 + V((-40.0, -60.0, 10.0)), FLEET0 + V((60.0, 60.0, 8.0)), 22)
-ck(3920, FLEET0 + V((-120.0, -200.0, 90.0)), FLEET0 + V((300.0, 300.0, 0.0)), 22)
+ck(J_TO_EARTH2, FLEET0 + V((-9.0, -34.0, 4.5)), FLEET0 + V((0.0, -9.0, 13.0)), 26, jump=True)
+ck(3790, FLEET0 + V((-3.0, -26.0, 9.0)), FLEET0 + V((0.0, -9.0, 15.0)), 28)
+ck(3850, FLEET0 + V((-36.0, -60.0, 16.0)), FLEET0 + V((60.0, 60.0, 14.0)), 22)
+ck(3920, FLEET0 + V((-120.0, -220.0, 120.0)), FLEET0 + V((300.0, 300.0, 0.0)), 22)
 ck(4000, FLEET0 + V((-200.0, -420.0, 380.0)), FLEET0 + V((585.0, 360.0, 0.0)), 22)
 ck(4080, FLEET0 + V((-160.0, -460.0, 420.0)), FLEET0 + V((585.0, 360.0, 60.0)), 22)
 ck(4150, FLEET0 + V((-120.0, -480.0, 480.0)), FLEET0 + V((585.0, 360.0, 260.0)), 22)
@@ -1314,8 +1314,8 @@ for o in C_CH.objects:
 # (Earth set) the MAIN-visible objects done; stencil + hull logo placement on the hero ship (computed from its bounds)
 bb = [V(c) for c in SHIP_BIG.bound_box]; mn = V([min(p[i] for p in bb) for i in range(3)]); mx = V([max(p[i] for p in bb) for i in range(3)])
 print('SHIP_BIG bounds', mn, mx)
-STO.location = (mx.x + 0.05, (mn.y + mx.y) / 2, (mn.z + mx.z) / 2 + 2.0); STO.rotation_euler = (math.radians(90), 0, math.radians(90))
-hl = logo_plane('HeroLogo', LOGO_DARK, 9.0, HSHIP, (mx.x + 0.06, (mn.y + mx.y) / 2, (mn.z + mx.z) / 2 - 4.0), (math.radians(90), 0, math.radians(90)))
+STO.location = ((mn.x + mx.x) / 2, mn.y - 0.04, (mn.z + mx.z) / 2 + 2.2); STO.rotation_euler = (math.radians(90), 0, 0); STEN.size = 1.6   # on the camera-facing (-Y) hull side
+hl = logo_plane('HeroLogo', LOGO_DARK, 3.6, HSHIP, ((mn.x + mx.x) / 2, mn.y - 0.05, (mn.z + mx.z) / 2 - 1.2), (math.radians(90), 0, 0))
 vis_tree(HSHIP, [(J_TO_EARTH2, J_TO_SPACE2 - 1)])
 bbs = [V(c) for c in SHIP_SM.bound_box]; mns = V([min(p[i] for p in bbs) for i in range(3)]); mxs = V([max(p[i] for p in bbs) for i in range(3)])
 ls = OB['LaunchShipLogo']; ls.location = (mxs.x + 0.03, (mns.y + mxs.y) / 2, (mns.z + mxs.z) / 2); ls.rotation_euler = (math.radians(90), 0, math.radians(90))
