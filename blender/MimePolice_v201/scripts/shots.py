@@ -19,13 +19,13 @@ def hide_ranges(a, ranges):
 TX0 = -5.4
 car_keys(TAXI, [(1, TX0, -2.0, 0, 'CONSTANT'), (291, TX0, -2.0, 0, 'BEZIER'), (373, 26.0, -2.0, 0, 'CONSTANT'),
                 (1296, -30.0, -2.0, 0, 'BEZIER'), (1352, -4.2, -2.0, 0, 'CONSTANT'),
-                (2016, -4.2, -2.0, 0, 'CONSTANT'), (2189, 24.0, 2.0, 180, 'LINEAR'), (2200, 24.0, 2.0, 180, 'LINEAR'), (2290, 0.0, 2.0, 180, 'BEZIER'), (2376, -9.0, 2.0, 180, 'CONSTANT'),
+                (2015, -4.2, -2.0, 0, 'CONSTANT'), (2016, 70.0, 2.0, 180, 'CONSTANT'), (2189, 24.0, 2.0, 180, 'LINEAR'), (2200, 24.0, 2.0, 180, 'LINEAR'), (2290, 0.0, 2.0, 180, 'BEZIER'), (2376, -9.0, 2.0, 180, 'CONSTANT'),
                 (2377, 5.0, 2.0, 180, 'CONSTANT'), (FEND, 5.0, 2.0, 180, 'CONSTANT')], wheels=TAXI_W)
 show_ranges(TAXI, [(1, 373), (1296, FEND)])
 for o in list(TAXI.children): show_ranges(o, [(1, 373), (1296, FEND)])
 # beetle (S10): north lane heading -X, brakes hard for the jaywalker at f1580
 BEETLE.rotation_mode = 'XYZ'
-for f, x in ((1540, 8.0), (1580, -5.6), (1600, -6.2), (1681, -6.2)):
+for f, x in ((1540, 9.0), (1580, -4.3), (1600, -4.8), (1681, -4.8)):
     BEETLE.location = (x, 2.0, 0); BEETLE.rotation_euler = (0, 0, BEETLE_ROT + math.radians(180)); BEETLE.keyframe_insert('location', frame=f); BEETLE.keyframe_insert('rotation_euler', frame=f)
 show_ranges(BEETLE, [(1540, 1681)])
 BMW.location = (-17.5, -3.05, 0.0); BMW.rotation_euler = (0, 0, 0)
@@ -316,13 +316,13 @@ WOMAN.blink(1848, 1940)
 WOMAN.body(1860, 8, 10, 0, 6); WOMAN.body(1890, 6, 6, 0, -3)
 WOMAN.walk(1920, 2015, (-3.2, 5.6), (-0.4, 4.55), steps_per_s=1.7)
 # S12: takes a card from the crate (f2085), joins the line on the kerb, raises it at the taxi (f2299)
-WOMAN.stance(2016, -2.95, 5.05, 180, z=0.15); WOMAN.legs(2016, 'stand'); WOMAN.body(2016, 10, 10, 0)
+WOMAN.stance(2016, -2.55, 5.1, 180, z=0.15); WOMAN.legs(2016, 'stand'); WOMAN.body(2016, 10, 10, 0)
 CRATE_P = V((TBL.x, TBL.y, 0.15 + 0.84))
-WOMAN.hand('R', 2070, CRATE_P + V((0.05, 0.0, 0.30)), (0, 0, -1), (0, -1, 0), pk='low'); WOMAN.grip(2070, 'R', 'cup')
-WOMAN.hand('R', 2082, CRATE_P + V((0.05, 0.0, 0.22)), (0, 0, -1), (0, -1, 0), pk='low'); WOMAN.grip(2084, 'R', 'fist')
-WOMAN.hand('R', 2110, CRATE_P + V((0.25, -0.20, 0.30)), (0.3, 0, -1), (0, -1, 0), pk='low')
+WOMAN.hand('R', 2070, CRATE_P + V((0.20, -0.05, 0.46)), (0, 0, -1), (0, -1, 0), pk='low'); WOMAN.grip(2070, 'R', 'cup')
+WOMAN.hand('R', 2082, CRATE_P + V((0.20, -0.05, 0.31)), (0, 0, -1), (0, -1, 0), pk='low'); WOMAN.grip(2084, 'R', 'fist')
+WOMAN.hand('R', 2110, CRATE_P + V((0.42, -0.20, 0.70)), (0.3, 0, -1), (0, -1, 0), pk='low')
 WOMAN.rest('R', 2060)
-WOMAN.walk(2131, 2190, (-2.95, 5.05), (-1.6, 4.75), steps_per_s=1.7)
+WOMAN.walk(2131, 2190, (-2.55, 5.1), (-1.6, 4.75), steps_per_s=1.7)
 WOMAN.stance(2191, -1.6, 4.75, -90, z=0.15); WOMAN.legs(2191, 'stand')
 WOMAN.hand_local('R', 2140, (0.22, -0.20, 0.95), (0, 0, 1), (1, 0, 0), pk='low')
 WOMAN.hand_local('R', 2296, (0.25, -0.22, 0.98), (0, 0, 1), (1, 0, 0), pk='low')
@@ -395,7 +395,8 @@ for i, c in enumerate(CARDS):
     c.rotation_mode = 'XYZ'
     c.location = CRATE_P + V(((i % 5 - 2) * 0.07, (i // 5 - 0.5) * 0.10, 0.03)); c.rotation_euler = (math.radians(rnd.uniform(-8, 8)), math.radians(rnd.uniform(-6, 6)), 0)
     show_ranges(c, [(2016, 2376)])
-ROT_OFF[CARDS[0].name] = Euler((math.radians(90), 0, 0), 'XYZ').to_matrix()
+ROT_OFF[CARDS[0].name] = Euler((math.radians(90), 0, 0), 'XYZ').to_matrix().to_4x4() @ Matrix.Translation((0, 0, -0.27))
+CARDS[0].location = CRATE_P + V((0.20, -0.05, 0.03)); CARDS[0].rotation_euler = (0, 0, 0)
 c0_home = (CARDS[0].location.copy(), CARDS[0].rotation_euler.copy())
 CARDS[0].keyframe_insert('location', frame=2016); CARDS[0].keyframe_insert('rotation_euler', frame=2016)
 CARDS[0].keyframe_insert('location', frame=2083); CARDS[0].keyframe_insert('rotation_euler', frame=2083)

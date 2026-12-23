@@ -127,7 +127,7 @@ for f in range(2590, FEND + 1, 2):
 for fcu in iter_fcurves(cnt2.animation_data.action):
     for k in fcu.keyframe_points: k.interpolation = 'CONSTANT'
 cnt2.location = (0.30, -4.0, 1.3); cnt2.rotation_euler = (math.radians(90), 0, math.radians(90))
-show_ranges(cnt2, [(2598, FEND)])
+show_ranges(cnt2, [(2598, 2640)])
 # the last bar glows lime once it is under half (f2600+): its own material with keyed emission
 M_BAR = mat_basic('BarLime', '#F4F4EE', 0.45)
 pb_ = M_BAR.node_tree.nodes['Principled BSDF']; pb_.inputs['Emission Color'].default_value = (*srgb(LIME), 1)

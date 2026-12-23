@@ -97,3 +97,13 @@
   reassembly command and a SHA-256 in README/SETTINGS.
 - Done meanwhile: CREDITS.md, the on-screen CC-BY credit line (35-40 s, small, under the captions), packaging script wired
   to the size pass.
+
+## 18:40 UTC (T+6:15)
+- Bookkeeping bug found and fixed: real-rig body names (`WOMAN_Woman`, `OLDER_Older`) did not match the frame filter, so
+  WOMAN's frames had never been queued. Frame lists are now built from normalised names: 364 more frames queued at 18:13.
+- Continuity fixes from watching: the taxi stayed parked in S12's background before "speeding in" (now off-screen at the S12
+  cut); the beetle's bumper reached WOMAN's path in S10 (stops 1.5 m earlier); WOMAN stood inside the card crate at the table
+  (moved back, card picked from the near side, held by its stick).
+- Package trial with the size pass verified frame-identical to the source on 7 close-ups (the trim keeps every driver-read
+  shape key: a first try had lost WOMAN's jaw opening). 164 MB -> two git parts (see 18:00 note).
+- Frames on disk 898 / 1350. YOUNG: still WIP only.

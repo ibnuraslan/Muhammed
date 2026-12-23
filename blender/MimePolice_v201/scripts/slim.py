@@ -10,6 +10,16 @@
 import bpy, bmesh, re
 CH = [c for c in bpy.data.collections if c.name in ('MAIN', 'SECOND', 'OLDER', 'WOMAN', 'YOUNG')]
 DROP = ('rigid_w', 'jaw_w', 'vpart', 'part', 'mouth_dark')
+DRIVEN = set()                    # every shape key that any driver in the file reads (jaw drivers, correctives)
+for idb in list(bpy.data.objects) + list(bpy.data.shape_keys) + list(bpy.data.armatures):
+    ad = getattr(idb, 'animation_data', None)
+    if not ad: continue
+    for d in ad.drivers:
+        for v in d.driver.variables:
+            for t in v.targets:
+                m = re.search(r'key_blocks\["(.+?)"\]', t.data_path or '')
+                if m: DRIVEN.add(m.group(1))
+print('SLIM driven keys', sorted(DRIVEN))
 seen = set()
 for c in CH:
     for o in c.all_objects:
@@ -35,7 +45,7 @@ for c in CH:
                     m = re.search(r'key_blocks\["(.+?)"\]', d.data_path)
                     if m: used.add(m.group(1))
             for kb in list(sk.key_blocks)[1:]:
-                if kb.name not in used and not kb.name.startswith('shoulder_corr'):
+                if kb.name not in used and kb.name not in DRIVEN and not kb.name.startswith('shoulder_corr'):
                     o.shape_key_remove(kb)
         elif len(me.vertices) > 8000 and any(w in o.name for w in ('Hair', 'Trousers', 'Footwear')):
             vis = [(m, m.show_viewport, m.show_render) for m in o.modifiers]
