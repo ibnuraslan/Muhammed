@@ -43,3 +43,4 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 |---|---|---|
 
 - EarringBuried (Dec 22 2026): no DCU appearances (client rule: narrated story only).
+- CantBlink C25 (Dec 23 2026): no DCU appearances (client rule: narrated story only). MAIN = surgeon, 13/25 shots.
