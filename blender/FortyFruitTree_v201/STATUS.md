@@ -100,10 +100,10 @@
   - S06 vein fusion checked at f615/630/660/700: the cambium ring + radial fusion lines glow as planned (no change).
 - Workers restarted 00:05 on the fixed file; 113 affected frames cleared. 498/1173 valid, 675 left → **ETA ≈ 02:30 UTC**.
 
-## 01:20 UTC (T+7:53)
+## 01:01 UTC (T+7:34)
 - Container restarted at 00:41 (not an idle reclaim); workers + keep-alive relaunched 00:41, all frames on disk verified intact.
 - Rate 23.5 s/frame per worker → 11.7 s/frame overall.
 - Watched the 255 frames rendered since 00:05 (S03/S05 whips, S05 tape, S06 cross-section, S07 shoot growth + outline, S08 start,
   S13 roots, S14, S15 fruit landings). Fixed: S14 crane still grazed branches and the awe close-up sat under his chin (eyes hidden)
   → crane moved to his left clear of the plum branch, face camera raised (eyes + awe now read). S14 (f1673–1789) re-rendering.
-- Workers restarted 01:19 on the fixed file. ~700/1173 valid; **ETA ≈ 02:50 UTC**.
+- Workers restarted 01:01 on the fixed file. 702/1173 valid, 471 left × 11.7 s → **ETA ≈ 02:35 UTC**.
