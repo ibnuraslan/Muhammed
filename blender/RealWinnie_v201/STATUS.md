@@ -97,7 +97,7 @@ Faults and fixes (build v10, md5 1132d438…):
 7. Warm/bright interiors → bedroom and study light −40 % and cooler, interior sky strength 1.6 → 1.15, cooler study walls.
 - Re-rendering f1–240 and f400–2760 (≈1180 preview frames, 2 workers), then watch every frame, new preview, checks, package.
 
-## 23:45 UTC: natural-posture rule, split rendering, hook re-staged
+## 23:40 UTC: natural-posture rule, split rendering, hook re-staged
 - NATURAL POSTURE (brief 2369d772): the hunter's kneel (B3a) replaced by a standing hip-bend over the cub; camera lowered so his face reads.
   MAIN's crate squat kept (a real squat, heels down).
 - SPLIT RENDERING (brief d05f9ff1): packed preview-ready build v12 + `render_range.sh` + `RENDER_READY.md` pushed (23:28). No helper
@@ -106,8 +106,8 @@ Faults and fixes (build v10, md5 1132d438…):
   then passed through his raised arm (f51–55). Fixed in `film.py` (build v13): camera over his RIGHT shoulder, the mother clear past
   his head, the move goes outside his arm. f13–240 re-render from v13; everything else is unchanged from v12.
 
-## 00:10 UTC: posture stills, two more faults fixed
-- Posture stills (front/side/¾, `checks/posture_*.jpg`): the hunter's B3a pose is a natural standing bend. MAIN's crate squat (B4)
+## 23:55 UTC: posture stills, two more faults fixed
+- Posture stills (front/side/¾, `checks/posture_v13_hunter_main.jpg`, `checks/posture_v14_main_squat.jpg`): the hunter's B3a pose is a natural standing bend. MAIN's crate squat (B4)
   had his free LEFT arm folded up over his shoulder (a standing rest target while crouched; off camera, but a posture fault) →
   left hand now rests on his knee as in B5/B8 (build v14). Re-rendering f527–641.
 - End card (f2735–2760): the push cut the stamp at the right edge and "Winnie" at the left → gentle dolly along the 2650 framing;
