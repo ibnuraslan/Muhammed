@@ -8,19 +8,19 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 2345
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 2190
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 12
-r.use_motion_blur = True; r.motion_blur_shutter = 0.5
+r.use_motion_blur = True; r.motion_blur_shutter = 0.5; r.motion_blur_position = 'START'
 r.use_persistent_data = True; r.use_compositing = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
-r.filepath = '//render/FortyFruitTree_'
+r.filepath = '//render/MosquitoPrinter_'
 r.use_stamp = False
 # compositor sizes are in pixels: the film was tuned at 1080 wide
 for n in sc.compositing_node_group.nodes:
-    if n.name.startswith('DIL_'): n.inputs['Size'].default_value = 5
+    if n.name.startswith('DIL_'): n.inputs['Size'].default_value = 6
     if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (3, 3)
     if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (4, 4)
 # ---- VO in the sequencer (sound only, for sync reference; muted image strips none)
@@ -40,19 +40,21 @@ for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and le
 # ---- textures
 seen = {}
 for im in list(bpy.data.images):
-    if im.source != 'FILE' or im.users == 0: continue
-    key = os.path.basename(im.filepath).replace('.001', '')
+    if im.source not in ('FILE', 'GENERATED') and not im.packed_file: continue
+    if im.users == 0 or im.source == 'GENERATED': continue
+    key = os.path.basename(im.filepath).replace('.001', '') or im.name
     if key in seen and seen[key].size[:] == im.size[:]:
         im.user_remap(seen[key]); continue
     seen[key] = im
     name = os.path.basename(im.filepath) or im.name
     is_hdr = name.lower().endswith('.hdr')
     has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
-                                            any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo')))
+                                            any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo', 'hair', 'lash', 'brow', 'eye', 'opacity')))
     big = im.size[0] * im.size[1] >= 1024 * 1024
     if is_hdr or has_alpha or not big:
         continue
     w, h = im.size
+    if w > 4096: im.scale(4096, int(4096 * h / w)); w, h = im.size
     if 'normal' in name.lower() and w > 2048: im.scale(2048, 2048)
     p = os.path.join(TMP, os.path.splitext(name)[0] + '.jpg')
     cs = im.colorspace_settings.name

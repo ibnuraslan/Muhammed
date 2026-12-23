@@ -9,7 +9,7 @@ def dec(p, start=0.0, dur=None):
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
 vo = dec(VO)
-N = len(vo) + SR
+N = int(36.6 * SR)
 mix = np.zeros((N, 2))
 mix[:len(vo)] += vo
 def fade(x, fi=0.004, fo=0.05):
@@ -26,40 +26,26 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     i = int((frame - 1) / 60 * SR)
     j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 C = []
-W = lambda *fs: [(f, 'whoosh', -19) for f in fs]
-# S1 hook: drone dive, the logo truck roars past, cars, the mug trembles
-C += W(2, 108) + [(18, 'truckpass', -15, 2.0, 5.0), (40, 'carpass', -22, 3.0, 2.5), (70, 'carpass', -23, 3.0, 2.5), (86, 'mug', -24)]
-# S2 offer: survey dashes, the cheque slides, counter ticks, pickup
-C += W(122, 176, 232, 262) + [(182, 'paper_slide', -15), (276, 'paper_slide', -20)] + [(f, 'tick', -33) for f in range(262, 301, 6)]
-# S3 refusal: no-palm swish, the tear, pieces flutter
-C += W(343, 395, 430, 470, 510) + [(432, 'cloth', -24, 2.0, 0.6), (480, 'paper_tear', -11, 0.0, 1.2), (498, 'paper_tear', -13, 2.0, 1.0), (515, 'paper_flutter', -24, 0.0, 1.0)]
-# S4 construction: loader pushes dirt, excavator, roller laying the road
-C += W(560, 600, 640, 690, 745) + [(521, 'loader', -17, 0.0, 2.6), (545, 'dirt', -17, 0.0, 1.0), (620, 'hydraulic', -21, 0.0, 1.5), (690, 'roller', -19, 0.0, 2.0)]
-# S5 the empty road, the walk to the pipe
-C += W(789, 830) + [(790, 'wind', -26, 0.0, 2.0), (880, 'steps_gravel', -20, 4.0, 1.0)]
-# S6 the pipe: palm on the rim, steps inside, out into the yard
-C += W(937, 965, 1010, 1101, 1158) + [(975, 'pat', -18), (1012, 'steps_concrete', -20, 2.0, 1.5), (1103, 'steps_concrete', -21, 6.0, 0.9), (1172, 'cloth', -24, 4.0, 0.6)]
-# S7 pats the rail, thumbs-up
-C += W(1260, 1315) + [(1230, 'pat', -18), (1270, 'pat', -19), (1297, 'pat', -16), (1318, 'cloth', -24, 6.0, 0.5)]
-# S8 traffic starts; S9 wheels at the parapet
-C += W(1371, 1381, 1438, 1485, 1520) + [(1395, 'carpass', -18, 3.0, 2.5), (1415, 'carpass', -19, 3.0, 2.5), (1432, 'carpass', -20, 3.0, 2.5),
-      (1488, 'carpass', -15, 3.0, 2.5), (1500, 'truckpass', -17, 4.0, 3.0), (1560, 'carpass', -24, 3.0, 2.5)]
-# S10 kitchen: the truck outside, dishes rattle, the frame falls
-C += W(1647, 1690, 1736, 1790, 1847) + [(1680, 'truckpass', -11, 1.0, 6.0), (1738, 'dishes', -12, 0.0, 2.2), (1806, 'pat', -24), (1838, 'frame_fall', -10)]
-# S11 picks up the frame, hands on head; S12 box, carry
-C += W(1890, 1940, 1990, 2070, 2099) + [(1900, 'cloth', -23, 8.0, 0.6), (1906, 'pat', -25), (2003, 'cloth', -24, 10.0, 0.5), (2078, 'box', -19, 2.0, 1.5), (2102, 'steps_gravel', -22, 8.0, 1.0)]
-# S13 car: engine start, crane over the traffic; S14 drive away, ghost cheque
-C += W(2163, 2200, 2262, 2334, 2367, 2441, 2492) + [(2205, 'car_start', -17), (2370, 'car_drive', -18), (2423, 'shimmer', -15), (2462, 'shimmer', -18), (2480, 'shimmer', -20), (2505, 'truckpass', -22, 2.0, 3.0)]
+W = lambda *fs: [(f, 'whoosh', -21) for f in fs]
+# every cue has its source on screen at that frame (client rule): no decorative sounds
+C += [(4, 'buzz', -22, 1.0, 0.25), (12, 'buzz', -24, 2.0, 0.2)] + W(41)                                # wings twitch / pull-back
+C += [(98, 'glass_clink', -24), (99, 'tick', -24), (118, 'snick', -20)] + W(111)                       # tweezers touch the slide, close, lift
+C += [(162, 'cloth', -27), (238, 'cloth', -27)] + W(216, 291)                                          # lifts off the eyepieces, points
+C += W(341, 497) + [(413, 'whoosh_air', -20, 0.0, 1.5), (522, 'pop', -24), (528, 'pop', -24)]            # bore fly-through, labels pop
+C += [(640, 'creak_flex', -30, 0.0, 0.6), (690, 'creak_flex', -30, 0.4, 0.5), (703, 'snick', -15)] + W(701) + [(772, 'cloth', -26)]
+C += [(845, 'plip', -20), (850, 'flow', -32, 0.0, 1.0), (910, 'tick', -21)] + W(823, 891)                 # resin bead, coat, probe tap
+C += [(955, 'slide_metal', -26), (1026, 'click_seat', -17, 0.0, 0.4)] + W(951, 1011)                     # luer slides, seats
+C += [(f, 'rail_click', -24, 0.0, 0.35) for f in (1076, 1090, 1100, 1114, 1122, 1130)] + W(1066)          # printer pieces click in
+C += [(1136, 'stepper_whir', -25, 0.0, 1.55), (1144, 'cloth', -27)]                                    # gantry moves, he presents
+C += [(1262, 'motor_tick', -22, 0.0, 0.6), (1301, 'flow', -30, 0.0, 1.2)] + W(1231, 1301)                # plunger pushed, ink runs
+C += [(1385, 'glass_scratch', -30, 0.0, 1.4), (1471, 'glass_scratch', -32, 0.0, 1.4)] + W(1381, 1471)    # tip on glass
+C += [(1575, 'motor_tick', -27, 0.5, 1.4), (1708, 'cloth', -27), (1745, 'servo', -26), (1770, 'squish', -24)] + W(1571, 1661, 1741)
+C += [(1880, 'buzz', -25, 3.0, 0.2), (1885, 'leaf', -30)] + W(1871, 1941)                               # wings twitch, leaf
+C += [(1995, 'stepper_whir', -27, 2.0, 1.3), (2104, 'cloth', -27), (2100, 'stepper_whir', -29, 4.0, 1.5)] + W(2076, 2100)
 for c in C: cue(*c)
-bed = norm(dec(f'{SFX}/traffic_bed.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
-env = np.zeros(N)
-for (fa, fb, db) in ((1, 121, -24), (1381, 1646, -26), (1647, 1889, -36), (2163, 2543, -27)):
-    i0 = int((fa - 1) / 60 * SR); i1 = min(N, int((fb - 1) / 60 * SR)); r_ = int(0.25 * SR)
-    seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_); env[i0:i1] = np.maximum(env[i0:i1], seg)
-mix += bed * env[:, None]
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
-mix = mix[:len(vo) + SR // 2]
+if pk > 0: mix *= 0.89 / pk   # peak -1 dBFS
+mix = mix[:int(36.5 * SR)]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))

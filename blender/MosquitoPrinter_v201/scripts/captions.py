@@ -16,11 +16,10 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """his house stood|directly in the path|of a new road|so developers offered|him more than|$200,000 to move|he refused|
-so instead of|demolishing the house|they built the highway|around it|the road surrounded|the property|and a concrete tunnel|had to be installed|
-just so he could|still enter and leave|his own home|at first he had|managed to keep|the house|but then the|traffic started|cars passed beside him|
-all day and night|while heavy trucks|created enough|vibration to make|the house shake|eventually living there|became so miserable|that he moved|out anyway|
-by then the road|was already finished|around the property|and he regretted|not accepting the money|when he had|the chance"""
+CHUNKS = """scientists removed the|feeding tube from|a mosquito and|discovered something|extremely useful|the tube was hollow|perfectly straight|and incredibly thin|
+the problem was|that it was|far too fragile|to use|on its own|so they coated it|in resin|to strengthen it|attached it to|the end|of a needle|and built a tiny|printing system|around it|
+when ink was|pushed through|the mosquito tube|the printer could|create lines|thinner than|a grain of sand|that allowed it|to build structures|far smaller than|most normal printers|could produce|
+so one of|the smallest|feeding tools|in nature|ended up becoming|the nozzle|of a 3d printer"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
@@ -51,15 +50,26 @@ def draw(W, H, txt, path):
     im.save(path)
     return x1 - x0 + 2 * sw
 
+FEND_S = float(os.environ.get('FILM_END_S', '36.5'))
+CREDIT = "3d models: sketchfab creators (cc by 4.0) + poly haven (cc0), full list in the description"
+def draw_credit(W, H, path):
+    k = H / 960.0; font = ImageFont.truetype(FP, round(H * 0.0135))
+    tmp = ImageDraw.Draw(Image.new("L", (1, 1))); x0, y0, x1, y1 = tmp.textbbox((0, 0), CREDIT, font=font)
+    x = (W - (x1 - x0)) / 2 - x0; y = H * 0.86 - y0
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d_ = ImageDraw.Draw(im)
+    d_.text((x, y), CREDIT, font=font, fill=(255, 255, 255, 235), stroke_width=max(1, round(k)), stroke_fill=(20, 20, 20, 200)); im.save(path)
 for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))
     ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
+    draw_credit(W, H, os.path.join(d, f"c_{len(caps) + 1:02d}.png"))
     assert max(ws) <= 0.86 * W, max(ws)                        # one line, never touching the edges
     pre = "scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "null"
     g = [f"[0:v]{pre}[v0]"]
     for n, (a, b, _) in enumerate(caps, 1):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
+    n = len(caps) + 1
+    g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{FEND_S - 10:.3f},{FEND_S - 5:.3f})'[v{n}]")
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")
