@@ -520,6 +520,8 @@ def hold_gaps(idb, gap=40, path_filter=None):
         kp = fc.keyframe_points
         for i in range(len(kp) - 1):
             if kp[i + 1].co.x - kp[i].co.x > gap: kp[i].interpolation = 'CONSTANT'
+for g in (GA, GB):     # the guards' IK on/off states must not ramp across long gaps (an arm crept toward the door for 2,400 frames)
+    hold_gaps(g.rig, 40, ['constraints'])
 for a in ACTORS:
     hold_gaps(a.rig, 60, ['Hips', 'UpLeg', 'Leg"', 'Foot'])
     for s_ in ('R', 'L'):
