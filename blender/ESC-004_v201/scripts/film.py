@@ -418,7 +418,7 @@ body(5330, 4, 30, 10); body(5400, 4, 34, 4); body(5480, 2, 26, -6); body(5520, 0
 legs(5330, 0.02)
 # B16 Earth: the next pile, one more bite (loop of frame 1)
 body(J_TO_EARTH4, 2, 6, 0); legs(J_TO_EARTH4, 0.03)
-dig(6560, FEND, 76, 'filters')
+dig(J_TO_EARTH4, FEND, 76, 'filters')
 
 # bake: shovel + hands + dig body every 2 frames inside dig ranges; idle hands outside
 GN_CLUMP = []
@@ -487,6 +487,16 @@ for f, dx in ((2770, 0.0), (2782, 0.07), (2794, -0.05), (2806, 0.07), (2818, -0.
     Mh = Matrix((Xh, Yh, Zh)).transposed()
     key_ik(IKT, 'R', f, hp, [math.degrees(a) for a in Mh.to_euler('XYZ')], W(f, -0.3, -1.0, 1.0), 1.0)
 grip(rig, 2770, 'R', 'flat'); grip(rig, 2830, 'R', 'flat')
+# hold the wave target at its first pose while the IK fades in (no sweep across the body)
+for fh in (2700, 2762):
+    for ch in ('location', 'rotation_euler'):
+        IKT['R'][0].keyframe_insert(ch, frame=2770)
+_t = IKT['R'][0]; _p = IKT['R'][1]
+_loc = _t.location.copy(); _rot = _t.rotation_euler.copy(); _pl = _p.location.copy()
+sc.frame_set(2770); vl.update(); _loc = _t.location.copy(); _rot = _t.rotation_euler.copy(); _pl = _p.location.copy()
+for fh in (2692, 2762):
+    _t.location = _loc; _t.rotation_euler = _rot; _p.location = _pl
+    _t.keyframe_insert('location', frame=fh); _t.keyframe_insert('rotation_euler', frame=fh); _p.keyframe_insert('location', frame=fh)
 rest('R', 2762); rest('R', 2846); grip(rig, 2846, 'R', 'relaxed'); rest('L', 2700)
 IKT['R'][2].influence = 1.0; IKT['R'][2].keyframe_insert('influence', frame=2770); IKT['R'][3].influence = 1.0; IKT['R'][3].keyframe_insert('influence', frame=2770)
 
