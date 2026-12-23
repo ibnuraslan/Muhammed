@@ -52,6 +52,12 @@ mx_ = Nt.new('ShaderNodeMix'); mx_.data_type = 'RGBA'; mx_.blend_type = 'MULTIPL
 Lt.new(Nt['TEX_color'].outputs['Color'], mx_.inputs[6]); mx_.inputs[7].default_value = (*srgb('#F07A2C'), 1)
 Lt.new(mx_.outputs[2], Pt.inputs['Base Color'])
 
+# MAIN skin: albedo x0.6 (measured face V 0.78-0.89 on the preview vs NL-K target 0.55-0.70; F9 'waxy/bleached')
+ms_ = bpy.data.materials['Main_Skin']; Ns_ = ms_.node_tree.nodes; Ls_ = ms_.node_tree.links
+Ps_ = [n for n in Ns_ if n.type == 'BSDF_PRINCIPLED'][0]
+src_ = Ps_.inputs['Base Color'].links[0].from_socket
+mk_ = Ns_.new('ShaderNodeMix'); mk_.data_type = 'RGBA'; mk_.blend_type = 'MULTIPLY'; mk_.inputs['Factor'].default_value = 1.0
+Ls_.new(src_, mk_.inputs[6]); mk_.inputs[7].default_value = (0.64, 0.58, 0.54, 1.0); Ls_.new(mk_.outputs[2], Ps_.inputs['Base Color'])
 # JUDGE (OLDER, rigged here: black cap + robe)
 JC = append_coll(JUDGE_B, 'Judge', 'JudgeC')
 JRIG = [o for o in JC.objects if o.type == 'ARMATURE'][0]; JBODY = OB['Judge_Body']
@@ -113,7 +119,7 @@ for y in (0.5, 3.5, 6.5):
     area('C_WinLight', (-4.7, y, 2.4), (0, y + 1.0, 1.0), 1.4, 420, '#FFE9CF', 'RECTANGLE', 2.0)
 area('C_Fill', (1.5, 3.0, 4.0), (0, 4.0, 0.8), 4.0, 230, '#DCEBFF')
 area('C_JudgeKey', (-1.6, 5.0, 2.6), (0, 7.4, 1.6), 1.2, 260, '#FFE2C4')
-area('C_DefKey', (-1.4, 3.6, 2.2), (0, 1.6, 1.1), 1.0, 170, '#FFE2C4')
+area('C_DefKey', (-1.4, 3.6, 2.2), (0, 1.6, 1.1), 1.0, 120, '#FFE2C4')
 area('C_DefRim', (1.6, 0.2, 2.0), (0, 1.6, 1.2), 0.8, 120, '#BFE4FF')
 # cell: window sun (cool before Wednesday, warm Wednesday morning), ceiling fill, warm front key, soft corridor spill
 sun = OB.new('CellSun', bpy.data.lights.new('CellSun', 'SUN')); C_LT.objects.link(sun)
@@ -128,7 +134,7 @@ for f, e in ((1, 230), (2272, 230), (2330, 150), (FEND, 150)):
     CELL_KEY.data.energy = e; CELL_KEY.data.keyframe_insert('energy', frame=f)
 BOARD_KEY = area('Cell_BoardKey', (30.35, 3.55, 2.35), (29.85, 2.55, 1.62), 1.0, 0, '#FFE6CC')     # faces him while he faces the board
 BOARD_FILL = area('Cell_BoardFill', (29.2, 3.5, 1.4), (29.85, 2.55, 1.6), 0.8, 0, '#DDF6FF')
-for f, e, e2 in ((1, 0, 0), (944, 0, 0), (946, 190, 70), (2022, 190, 70), (2023, 0, 0)):
+for f, e, e2 in ((1, 0, 0), (944, 0, 0), (946, 130, 55), (2022, 130, 55), (2023, 0, 0)):
     BOARD_KEY.data.energy = e; BOARD_KEY.data.keyframe_insert('energy', frame=f)
     BOARD_FILL.data.energy = e2; BOARD_FILL.data.keyframe_insert('energy', frame=f)
 for l_ in (BOARD_KEY, BOARD_FILL):

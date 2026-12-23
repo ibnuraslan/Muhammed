@@ -79,3 +79,14 @@
   (f945–2022), checked on test frames.
 - Worker restarted on build p9; frames 951–2030 cleared and re-rendering. 475/1635 frames valid.
   At 14.7 s/frame → **ETA ≈ 22:10 UTC**. Each fix only re-renders its own range.
+
+## 18:00 UTC (T+5:30)
+- **Face skin measured too bright** on the preview (face V 0.78–0.89 vs NL-K 0.55–0.70, the "bleached face" fault): MAIN's skin
+  albedo ×0.6 (warm), the board-side face light and the court key trimmed. Test frames now read as natural tanned skin with
+  modelling (V 0.72–0.80 on the red-dominant measure, visibly no longer white).
+- Because that changes every shot with his face, all such frames were cleared; the 245 frames without MAIN (gavel macros, judge
+  shots, week strip, card inserts) are kept. **Preview pass restarted 17:59** on build p10 at 4 spp + OIDN (was 5) to recover time:
+  1390 frames × ~12.5 s → **ETA ≈ 22:50 UTC**.
+- Packaging (`scripts/package.py`) fixed and trial-run on the build: **91.4 MB** packed (was 180 MB). A real bug was caught here:
+  GLB textures have empty file paths, so the old name-based dedupe would have merged the judge's and guards' normal/roughness maps
+  into one basecolor; now hash-based. Two guards share one mesh (object-level colours), supporting meshes halved, book covers 512 px.
