@@ -53,10 +53,22 @@ def draw(W, H, txt, path):
     im.save(path)
     return x1 - x0 + 2 * sw
 
+CREDIT = 'CC BY 4.0 models: "Piper PA-18" by helijah,\n"Landmine" by AdamKozakGrafika, "Old Soviet Backpack" by TwilightFox'
+FILM_T = 2820 / 60.0
+def draw_credit(W, H, path):
+    k = H / 960.0; font = ImageFont.truetype(FP, round(H * 0.0125))
+    tmp = ImageDraw.Draw(Image.new("L", (1, 1))); x0, y0, x1, y1 = tmp.multiline_textbbox((0, 0), CREDIT, font=font, align='center')
+    x = (W - (x1 - x0)) / 2 - x0; y = H * 0.875 - y0
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).multiline_text((x + k, y + 2 * k), CREDIT, font=font, fill=200, align='center'); sh = sh.filter(ImageFilter.GaussianBlur(2 * k)); im.putalpha(sh)
+    ImageDraw.Draw(im).multiline_text((x, y), CREDIT, font=font, fill=(255, 255, 255, 235), align='center'); im.save(path)
+    assert x1 - x0 <= 0.95 * W, (x1 - x0)
+caps.append([round(FILM_T - 10, 3), round(FILM_T - 5, 3), '__CREDIT__'])
 for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))
-    ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
+    ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) if t != '__CREDIT__' else (draw_credit(W, H, os.path.join(d, f"c_{n:02d}.png")) or 0)
+          for n, (_, _, t) in enumerate(caps, 1)]
     assert max(ws) <= 0.86 * W, max(ws)                        # one line, never touching the edges
     pre = "scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "null"
     g = [f"[0:v]{pre}[v0]"]
@@ -65,4 +77,4 @@ for W, H in ((540, 960), (1440, 2560)):
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")
-print("CAPTIONS", len(caps), "words min/max", min(len(t.split()) for *_, t in caps), max(len(t.split()) for *_, t in caps), "widest px@540", wmax)
+print("CAPTIONS", len(caps) - 1, "+ credit line, widest px@540", wmax)

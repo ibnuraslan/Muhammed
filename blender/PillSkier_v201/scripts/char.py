@@ -87,8 +87,11 @@ def costume(body, rig, coll_, assets):
     hand_any = N.new('ShaderNodeMath'); hand_any.operation = 'MAXIMUM'; L.new(sgR, hand_any.inputs[0]); L.new(sgL, hand_any.inputs[1])
     glove = N.new('ShaderNodeMath'); glove.operation = 'MAXIMUM'; L.new(mr.outputs[0], glove.inputs[0]); L.new(ml.outputs[0], glove.inputs[1])
     sl0 = attr('c_sleeve'); bt = attr('c_boot')
-    nh = N.new('ShaderNodeMath'); nh.operation = 'SUBTRACT'; nh.inputs[0].default_value = 1.0; L.new(hand_any.outputs[0], nh.inputs[1])
-    sl = sl0
+    # the sleeve ends a little past the glove start (no skin gap under a glove; bare hand below it when the glove is off)
+    hR2 = step(attr('c_gloveR'), 0.92, 0.935); hL2 = step(attr('c_gloveL'), 0.92, 0.935)
+    h2 = N.new('ShaderNodeMath'); h2.operation = 'MAXIMUM'; L.new(hR2, h2.inputs[0]); L.new(hL2, h2.inputs[1])
+    nh = N.new('ShaderNodeMath'); nh.operation = 'SUBTRACT'; nh.inputs[0].default_value = 1.0; L.new(h2.outputs[0], nh.inputs[1])
+    slm = N.new('ShaderNodeMath'); slm.operation = 'MULTIPLY'; L.new(sl0, slm.inputs[0]); L.new(nh.outputs[0], slm.inputs[1]); sl = slm.outputs[0]
     def tinted(hexc, lo, hi):
         rr = N.new('ShaderNodeMapRange'); L.new(knit_v, rr.inputs['Value']); rr.inputs['To Min'].default_value = lo; rr.inputs['To Max'].default_value = hi
         mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0

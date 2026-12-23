@@ -278,7 +278,7 @@ rig.location = (0, 0, 0); rig.keyframe_insert('location', frame=2212)
 # rescue: his R hand rises (IK in root-local space), the rescuer grips the wrist; he sits up a little
 def to_local(f, w):
     return root_world(S, f).inverted() @ w
-RH_UP = [(2722, LY + Vector((-0.82, -0.42, 0.22))), (2742, LY + Vector((-0.74, -0.52, 0.62))), (2790, LY + Vector((-0.62, -0.58, 0.86))), (FEND, LY + Vector((-0.60, -0.58, 0.88)))]
+RH_UP = [(2722, LY + Vector((-0.82, -0.42, 0.22))), (2742, LY + Vector((-0.80, -0.50, 0.55))), (2790, LY + Vector((-0.76, -0.55, 0.66))), (FEND, LY + Vector((-0.75, -0.55, 0.67)))]
 tgtR, poR, ikR, crR = S['T']['R']
 for f, w in RH_UP:
     loc = to_local(f, w)

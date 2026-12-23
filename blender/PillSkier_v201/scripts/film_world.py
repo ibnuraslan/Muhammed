@@ -192,24 +192,26 @@ rr_ = Mr[root]; rgr = Mr[rig]
 for c in list(Mr.values()):
     if ('Ski_' in c.name or 'Pole_' in c.name or 'Rucksack' in c.name or 'bag_' in c.name.lower()) and c.type in ('MESH', 'EMPTY'):
         c.hide_render = True; c.hide_viewport = True
-RSP = Vector((LY.x - 0.62, LY.y - 1.22, 0.0))
+RSP = Vector((LY.x - 1.22, LY.y - 0.98, 0.0))
 rr_.location = RSP; rr_.rotation_euler = (0, 0, math.radians(90)); vl.update()
 for pb in rgr.pose.bones:
     pb.location = (0, 0, 0)
     for con in pb.constraints:
         if con.type == 'IK' or con.name == 'HandRot': con.influence = 0.0
-rgr.location = (0, 0, 0)
+rgr.location = (0, 0, -0.20)
 def rs_spine(f, lean, yaw=0):
     key_pose(rgr, f, {'Spine': (lean * 0.45, yaw * 0.3, 0), 'Spine1': (lean * 0.33, yaw * 0.3, 0), 'Spine2': (lean * 0.22, yaw * 0.3, 0),
                       'Neck': (-lean * 0.25, 0, 0), 'Head': (-lean * 0.2, yaw * 0.3, 0)})
-rs_spine(1, 48); rs_spine(2760, 50); rs_spine(2800, 40); rs_spine(FEND, 36)
-key_pose(rgr, 1, {'LeftUpLeg': (-14, 0, 0), 'LeftLeg': (-22, 0, 0), 'RightUpLeg': (4, 0, 0), 'RightLeg': (-8, 0, 0)})      # weight on the back leg
-key_pose(rgr, 1, {'LeftArm': (20, 0, -12), 'LeftForeArm': (0, 0, -25)})                                                 # L hand on his own thigh
+rs_spine(1, 44); rs_spine(2760, 46); rs_spine(2800, 38); rs_spine(FEND, 34)
+key_pose(rgr, 1, {'LeftUpLeg': (40, 0, -4), 'LeftLeg': (-70, 0, 0), 'RightUpLeg': (40, 0, 4), 'RightLeg': (-70, 0, 0), 'LeftFoot': (28, 0, 0), 'RightFoot': (28, 0, 0)})   # crouch beside him
 ikRr = [con for con in rgr.pose.bones['mixamorig:RightForeArm'].constraints if con.type == 'IK'][0]
 tgtRr = Mr[S['T']['R'][0]]; poRr = Mr[S['T']['R'][1]]
 grip(rgr, 1, 'R', 'relaxed'); grip(rgr, 2742, 'R', 'palm'); grip(rgr, 2754, 'R', 'cup'); grip(rgr, 1, 'L', 'relaxed')
 ikRr.influence = 0.0; ikRr.keyframe_insert('influence', frame=1); ikRr.keyframe_insert('influence', frame=2730)
 ikRr.influence = 1.0; ikRr.keyframe_insert('influence', frame=2742)
+window(Mr, 2730, FEND + 1)
+for c in Mr.values():
+    if ('Ski_' in c.name or 'Pole_' in c.name or 'Rucksack' in c.name or 'bag_' in c.name.lower()): key_hide(c, 2730, True)
 # ======================= MINE + BLAST =======================
 mroot, mobjs = import_glb(AS + '/../sf/models/mine.glb', C_PR, 'Mine')
 mroot.scale = (0.6, 0.6, 0.6); mroot.location = MINE + Vector((0, 0, -0.05))
