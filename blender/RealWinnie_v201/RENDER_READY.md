@@ -8,7 +8,7 @@
   Push only the `.mkv` (frames folders are git-ignored).
 - **Total film range:** 1–2760 (60 fps). Preview frames needed: the odd frames.
 - **Already rendered by the build session (do not re-render):** 1–240, 241–352 (rendering now), 353–399, 1301–1745.
-  The build session renders **range 0 = 400–850** itself now.
+  The build session renders **range 0 = 400–850** and **range 4 = 2431–2760** itself now (helpers: take ranges 1–3).
 
 ## The four helper ranges (frames still to render)
 | Range | Film frames | Preview frames | Set(s) | Expected s/frame (540×960, 2 threads) |
