@@ -60,3 +60,15 @@
     her big smiles squeezed the eyes into slits -> softer smile keys for her.
 - Re-render on film_r5 from 17:56: 506 frames kept, 639 queued (every frame with MAIN on camera + the changed ranges),
   ~25-30 s/frame per worker -> **ETA ~20:10 UTC**.
+
+## 20:15 UTC (T+7:40)
+- Full preview assembled (1145 frames, 38.17 s, VO + SFX + captions + credit line) and **watched start to finish** on 23 contact
+  pages (every frame, with captions). Faults found on that watch and fixed in `film_r7`:
+  - OR: MAIN's resting hand at the pillow edge entered the S09 rise frame next to her head -> hands on his own thighs.
+  - S12: his raised palm entered the over-the-shoulder frame huge just before the cut -> gesture starts after the cut;
+    the whip from him to her drifted over an empty wall -> shorter.
+  - S20: caption sat over the logo sticker -> sticker smaller/higher, camera lower (logo above the caption band).
+  - S22: the like-heart flew across his face -> routed beside the monitor. S23: hearts hugged the bottom corners -> they now
+    rise around her face. S24: two lime sling ticks showed through the skin -> sling hidden outside the cutaway shots.
+- Re-render of only those ranges (300 frames) on film_r7 from 20:02 -> ETA ~21:05 UTC, then re-assemble, re-watch the changed
+  ranges, checks (style_check, grade, limb check on the final file), package, push.

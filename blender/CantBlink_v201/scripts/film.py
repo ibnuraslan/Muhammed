@@ -194,7 +194,7 @@ LHINGE = OB.new('LaptopHinge', None); C_FX.objects.link(LHINGE); LHINGE.parent =
 LHINGE.rotation_euler = (0, math.radians(-105 + 90), 0)
 LLID = rbox('LaptopLid', (0.008, 0.33, 0.225), (0.004, 0, 0.1125), alu, C_FX, 0.004, LHINGE)
 LSCREEN = plane('LaptopScreen', 0.30, 0.19, (-0.0006, 0, 0.115), (math.radians(90), 0, math.radians(-90)), img_emit('LaptopScreen_M', TEX + 'post_compose.png', 1.5), C_FX, LHINGE)
-STICKER = plane('LogoSticker', 0.11, 0.11, (0.0086, 0.0, 0.118), (math.radians(90), 0, math.radians(90)), img_surface('Sticker', TEX + 'sticker.png', 0.35, alpha=True, coat=0.5), C_FX, LHINGE)
+STICKER = plane('LogoSticker', 0.085, 0.085, (0.0086, 0.0, 0.172), (math.radians(90), 0, math.radians(90)), img_surface('Sticker', TEX + 'sticker.png', 0.35, alpha=True, coat=0.5), C_FX, LHINGE)
 # screen content swap: compose -> posted (after "shared", f2062)
 scr_img_posted = bpy.data.images.load(TEX + 'post_posted.png'); scr_img_compose = LSCREEN.data.materials[0].node_tree.nodes['IMG'].image
 SCREEN_POSTED = plane('LaptopScreenPosted', 0.30, 0.19, (-0.0007, 0, 0.115), (math.radians(90), 0, math.radians(-90)), img_emit('LaptopScreenP_M', TEX + 'post_posted.png', 1.5), C_FX, LHINGE)

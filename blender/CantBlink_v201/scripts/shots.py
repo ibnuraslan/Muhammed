@@ -85,7 +85,7 @@ for f, e, r in ((520, 'concentrate', 8), (555, 'determined', 6), (575, 'resolve'
     M.fb(f, e, r)
 # ---- S08-S11 (606-947) OR: seated at the head end, leaning in; hands below the table edge (out of frame)
 for f in (606, 640, 700, 760, 820, 886):
-    seat_hands(M, f, fwd=0.36, out=0.16, z=0.62)
+    seat_hands(M, f, fwd=0.24, out=0.17, z=0.60)   # hands on his own thighs, well clear of her head
 M.body(606, 14, 22, 0); M.body(625, 15, 24, 4, 1, 3); M.body(640, 15, 26, -3, -1, -3); M.body(652, 15, 25, 3, 1, 3); M.body(665, 14, 22, -24, 0)
 M.body(676, 15, 26, -2, 0, -2); M.body(690, 14, 18, -30, 2); M.body(712, 14, 20, -34, 2); M.body(735, 15, 24, -6, 0)
 M.body(887, 13, 20, 0); M.body(900, 6, 6, 4, 2); M.body(915, 4, 2, 6, 0); M.body(924, 5, 10, 6, 0); M.body(934, 4, 0, 8, -2); M.body(947, 4, 2, 6, 0)
@@ -98,10 +98,10 @@ for f, e, r in ((606, 'focus', 6), (624, 'concentrate', 8), (640, 'squint', 6), 
 seat_hands(M, 948, z=0.76, fwd=0.32); seat_hands(M, 968, z=0.76, fwd=0.32)
 M.body(948, 6, 4, 0); M.body(968, 4, 0, 6, 2); M.body(985, 2, -8, 4, 0); M.body(1005, 3, -6, 2, 0); M.body(1022, 6, 6, 8, 3); M.body(1045, 8, 8, 4, 0)
 M.body(1079, 7, 6, 2, 0)
-for f, z in ((978, 0.95), (990, 1.18), (1004, 1.20)):
+for f, z in ((988, 0.95), (998, 1.18), (1010, 1.20)):
     for s, sg in (('R', -1), ('L', 1)):
         M.hand_local(s, f, (0.34, sg * 0.22, z), (0.8, sg * 0.25, 0.3), (0, 0, 1), 1.0, 'low'); M.grip(f, s, 'flat')
-seat_hands(M, 1020, z=0.76, fwd=0.32)
+seat_hands(M, 1024, z=0.76, fwd=0.32)
 for f, e, r in ((948, 'warm', 6), (962, 'explain', 6), (976, 'explain_O', 6), (986, 'browsup_peak', 6), (1006, 'browsup_peak', 4), (1016, 'explain', 6),
                 (1030, 'hopeful', 6), (1046, 'halfsmile', 6), (1062, 'warm', 6)):
     M.fb(f, e, r)

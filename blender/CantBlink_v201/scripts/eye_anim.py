@@ -30,7 +30,7 @@ klid([(338, -0.07), (339, -0.07), (343, 0.37), (348, 0.37), (356, 0.02), (364, -
 kbrow([(338, 0.004), (360, 0.01), (364, 0.032), (370, 0.008), (377, 0.03), (384, 0.006), (400, 0.005)])
 # ---- S10 (756-886): the sling grows from the lid plate up under the skin to the frontalis; the brow muscle lights cyan
 kv('SlingGlow', 'SLING', [(1, 0.0), (755, 0.0), (756, 1.0), (858, 1.0), (862, 2.2), (870, 1.0), (1082, 1.0), (1087, 1.9), (1096, 1.0),
-                          (1450, 1.0), (1455, 2.2), (1464, 1.0)])
+                          (1450, 1.0), (1455, 2.2), (1464, 1.0), (1476, 1.0), (1477, 0.0)])
 for f, v in ((1, 0.0), (760, 0.0), (845, 1.0)):
     SLINGC.data.bevel_factor_end = v; SLINGC.data.keyframe_insert('bevel_factor_end', frame=f)
 kv('Frontalis', 'MUSCLE', [(1, 0.0), (850, 0.0), (857, 1.0), (886, 0.8), (887, 0.0), (1094, 0.0), (1104, 1.0), (1200, 1.0), (1227, 1.0), (1240, 0.0),
@@ -195,7 +195,7 @@ for j, (f0, x, y) in enumerate([(1817, 59.7, 9.3), (1830, 60.4, 9.9), (1845, 60.
 # ------------------------------------------------------------------ hearts + comment bubbles (S22-S24)
 H0 = heart_mesh('HeartOffice', 0.06, '#FF3D7F', C_FX)
 H0.rotation_euler = (math.radians(90), 0, 0)
-for f, p_ in ((2163, HEART_BTN + V((0, -0.02, 0))), (2172, HEART_BTN + V((0.22, -0.18, 0.12))), (2183, HEART_BTN + V((0.55, -0.45, 0.26)))):
+for f, p_ in ((2163, HEART_BTN + V((0.0, -0.03, 0.11))), (2172, HEART_BTN + V((0.18, 0.02, 0.28))), (2183, HEART_BTN + V((0.42, 0.10, 0.46)))):
     H0.location = p_; H0.keyframe_insert('location', frame=f)
 pop(H0, 2163, 6, s1=1.0, over=1.35); key_hide(H0, 2184, True)
 SCR_C = V((81.72, -0.35, 0.95))
@@ -203,9 +203,9 @@ HEARTS = []
 for j in range(12):
     h = heart_mesh(f'HeartBed{j}', 0.035 + 0.012 * (j % 3), '#FF3D7F', C_FX)
     f0 = 2186 + j * 5
-    side = 1 if j % 2 else -1; spread = 0.30 + 0.07 * ((j * 5) % 4)
-    p0 = SCR_C + V((-0.09, 0.06 * side, 0.13)); p1 = SCR_C + V((-0.12 - 0.04 * (j % 3), spread * side, 0.32 + 0.09 * (j % 4)))
-    p2 = p1 + V((-0.10, 0.12 * side, 0.40))
+    side = 1 if j % 2 else -1; spread = 0.19 + 0.04 * ((j * 5) % 4)
+    p0 = SCR_C + V((-0.12, 0.12 * side, 0.10)); p1 = SCR_C + V((-0.30 - 0.04 * (j % 3), spread * side, 0.24 + 0.08 * (j % 4)))
+    p2 = p1 + V((-0.05, 0.06 * side, 0.45))
     for f, p_ in ((f0, p0), (f0 + 24, p1), (FEND, p2)):
         h.location = p_; h.keyframe_insert('location', frame=f)
     h.rotation_euler = (math.radians(90), 0, math.radians(-90)); h.keyframe_insert('rotation_euler', frame=f0)
@@ -221,6 +221,11 @@ for j in range(0):   # v201: the comment bubbles rendered blank and crossed her 
         b.location = p_; b.keyframe_insert('location', frame=f)
     b.rotation_euler = (0, 0, math.radians(-90 + 10 * side))
     pop(b, f0, 8, s1=1.0, over=1.2)
+# years later the tablet is gone from his desk (his reaching arm would cross it in S22)
+for _n in ('EX_tablet', 'EX_tablet_screen', 'EX_tablet_stand', 'EX_tablet_post', 'TabLoop'):
+    _o = OB.get(_n)
+    if _o:
+        for _f, _h in ((1, False), (2099, True), (2184, False)): key_hide(_o, _f, _h)
 # Share button ring on the laptop screen (S21, "shared" f2011): rounded lime frame on the lid, in front of the screen
 cu = bpy.data.curves.new('ShareRing', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.0016; cu.bevel_resolution = 2
 sp = cu.splines.new('POLY'); sp.points.add(47); sp.use_cyclic_u = True
